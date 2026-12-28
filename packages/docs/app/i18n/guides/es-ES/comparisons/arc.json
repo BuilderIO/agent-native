@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:arc:lead": {
-      "h": "28e7d6052e73",
-      "t": "**Zen trae tus pestañas fijadas de Arc pero deja el resto atrás.** La lista de enlaces de Arc puede ayudarte a reconstruirlas."
+      "h": "952101b0b324",
+      "t": "**Zen dice que puede importar las pestañas fijadas de Arc.** Guarda la lista de enlaces de Arc para poder volver a abrir las pestañas no fijadas por tu cuenta."
     },
     "alt:arc:quickTake": {
-      "h": "ee3940986102",
-      "t": "**Zen** para espacios, fijadas y vistas previas de enlaces de Arc. **Brave** para extensiones de Chrome y app móvil, grupos reconstruidos. Deja **Arc** instalado hasta probar sesiones."
+      "h": "f5545a44f328",
+      "t": "**Zen** para espacios, pestañas fijadas y vistas previas de enlaces. No pudimos verificar la importación desde Arc. **Brave** para usar extensiones de Chrome y tener una app móvil. Tendrás que volver a crear los grupos a mano. Deja **Arc** instalado hasta comprobar que puedes iniciar sesión en tus sitios."
     },
     "alt:arc:overview": {
       "h": "a3e0034bd980",
@@ -137,8 +137,8 @@
       "t": "Un navegador de código abierto basado en Firefox, con **barra lateral, espacios y vistas previas de enlaces** que reconocerán quienes usan Arc."
     },
     "alt:arc:app:zen.good": {
-      "h": "ce90a2bcaae1",
-      "t": "**Tus proyectos pueden conservar sus espacios.** Zen afirma que importa los espacios, las pestañas fijadas, las carpetas y los nombres de las pestañas de Arc. Zen dice que puedes usar credenciales distintas en cada espacio y abrir un enlace encima de la página que estás leyendo."
+      "h": "03ce3b936d27",
+      "t": "**Zen ofrece un importador para Arc.** Zen afirma que importa los espacios, las pestañas fijadas, las carpetas y los nombres de las pestañas de Arc. Zen dice que puedes usar credenciales distintas en cada espacio y abrir un enlace encima de la página que estás leyendo."
     },
     "alt:arc:app:zen.bad": {
       "h": "62a7bc83ef78",
@@ -153,8 +153,8 @@
       "t": "**Zen es lo más parecido a Arc que todavía puedes instalar**, siempre que puedas prescindir de tus extensiones de Chrome."
     },
     "alt:arc:app:zen.rev.good[0]": {
-      "h": "17d49d6925f8",
-      "t": "**Tus pestañas fijadas pueden venir contigo.** Zen dice que importa los espacios de Arc, las pestañas fijadas, las carpetas y los nombres de pestañas, aunque esa importación no se ha probado."
+      "h": "54ba82e90f90",
+      "t": "**Comprueba tus pestañas fijadas antes de eliminar Arc.** Zen para Mac ofreció importarlas. No pudimos probar la transferencia con espacios reales de Arc."
     },
     "alt:arc:app:zen.rev.good[1]": {
       "h": "bb8abaa49c42",
@@ -373,8 +373,8 @@
       "t": "¿Puede conservar sus pestañas y ajustes de Arc?"
     },
     "alt:arc:compat.body": {
-      "h": "68849c4dc888",
-      "t": "**Mantenga Arc instalado hasta que haya comprobado su nuevo navegador.** Zen importa datos desde una copia instalada de Arc."
+      "h": "161f7cec1c39",
+      "t": "**Mantenga Arc instalado hasta que haya comprobado su nuevo navegador.** Zen dice que su importador necesita una copia instalada de Arc."
     },
     "alt:arc:compat.evidence": {
       "h": "9b6ac96df1f5",
@@ -449,8 +449,8 @@
       "t": "del creador de Arc, para importar espacios y contraseñas"
     },
     "orig:arc:perf.summary": {
-      "h": "a56643c261a0",
-      "t": "**Zen dibujó una página de miniaturas mucho más rápido que Chrome o Brave**, y también terminó primero el manual largo y la tabla grande. Chrome y Brave estuvieron cerca en las tres tareas."
+      "h": "80b89a621d60",
+      "t": "**Zen terminó las tres tareas por delante de Chrome y Brave.** La mayor diferencia estuvo al dibujar miniaturas."
     },
     "orig:arc:perf.scope": {
       "h": "57778abae4c2",
@@ -485,12 +485,12 @@
       "t": "**Zen se parece más a Arc**: tiene sus espacios, carpetas de pestañas, vistas previas de enlaces e importación desde Arc.\n\nBrave mantiene las extensiones de Chrome y las aplicaciones para móviles, pero tendrás que volver a crear tus espacios como grupos de pestañas y perderás el archivado automático de pestañas."
     },
     "cmp:arc:takeaway": {
-      "h": "90bffc1a4668",
-      "t": "**Elige Zen primero** si usabas Arc por sus espacios, pestañas fijadas y vistas previas de enlaces.\n\n**Elige Brave** si dependes de una extensión de Chrome o quieres usar el mismo navegador en el móvil.\n\n**Elige Dia** si quieres importar contraseñas y extensiones desde Arc y prefieres seguir con la misma empresa."
+      "h": "7a9855fb3596",
+      "t": "**Elige Zen primero** si usabas Arc por sus espacios, pestañas fijadas y vistas previas de enlaces.\n\n**Elige Brave** si dependes de una extensión de Chrome o quieres usar el mismo navegador en el móvil.\n\n**Valora Dia** si lo que más te importa son las contraseñas y las extensiones. The Browser Company dice que Dia importa ambas desde Arc. No probamos ni cronometramos esa transferencia."
     },
     "cmp:arc:method": {
-      "h": "313b3f786d49",
-      "t": "Última actualización: diciembre de 2026. La tabla de funciones cubre Arc, Zen y Brave. Sus respuestas proceden de los sitios web, la documentación, las notas de versión y el código público de los creadores, y de informes publicados sobre Arc. Probamos Brave 1.101.68 nosotros mismos el 23 de diciembre de 2026 para las pestañas antiguas, las vistas previas de enlaces y la apertura de enlaces en un espacio elegido. Probamos Glance de Zen en Zen 1.27.1b nosotros mismos el 23 de diciembre de 2026: Mayús+clic abrió nuestro enlace de prueba sobre la página. En Zen 1.28b en un Mac, usamos un script para crear un espacio y una regla que coincidía con parte de una dirección web. Comprobamos dónde se abrían los enlaces, sin configurar la regla desde Ajustes. No pudimos confirmar qué ocurre al hacer clic en un enlace que no coincide dentro de una página. El 27 de diciembre también reprodujimos vídeos de prueba públicos de Widevine en un Mac en Zen 1.28b, una versión posterior a la 1.27.1b que revisamos, y en Brave 1.101.68. Todo lo que respecta al cierre de Arc procede del sitio de su creador, leído el día en que cerró. No pudimos usar Arc ni probar la importación a Zen, porque Arc ya había cerrado. Dejamos los marcadores y la sincronización entre ordenadores fuera de la tabla de funciones, porque no pudimos comprobarlos en Arc. Lo que Zen importa procede de sus notas de versión y su código fuente. La lista refleja lo que algunos usuarios de Arc desean, como traer los espacios de Arc, así que estas notas difieren de las de nuestra página de Chrome. La comprobación de vídeo cubre solo Mac. El no de Brave para los espacios de Arc procede del código de importación para Mac de la versión 1.101.67. También abrimos las ventanas de importación de Zen 1.28b y Brave 1.101.68. Dos filas dan cero puntos a Arc. No pudimos verificar la reproducción de Netflix, y la importación de espacios desde Arc solo se aplica a los navegadores a los que cambias."
+      "h": "6413b9449a6a",
+      "t": "Última actualización: diciembre de 2026. La tabla de funciones cubre Arc, Zen y Brave. Sus respuestas proceden de los sitios web, la documentación, las notas de versión y el código público de los creadores, y de informes publicados sobre Arc. Probamos Brave 1.101.68 nosotros mismos el 23 de diciembre de 2026 para las pestañas antiguas, las vistas previas de enlaces y la apertura de enlaces en un espacio elegido. Probamos Glance de Zen en Zen 1.27.1b nosotros mismos el 23 de diciembre de 2026: Mayús+clic abrió nuestro enlace de prueba sobre la página. En Zen 1.28b en un Mac, usamos un script para crear un espacio y una regla que coincidía con parte de una dirección web. Comprobamos dónde se abrían los enlaces, sin configurar la regla desde Ajustes. No pudimos confirmar qué ocurre al hacer clic en un enlace que no coincide dentro de una página. El 27 de diciembre también reprodujimos vídeos de prueba públicos de Widevine en un Mac en Zen 1.28b, una versión posterior a la 1.27.1b que revisamos, y en Brave 1.101.68. Todo lo que respecta al cierre de Arc procede del sitio de su creador, leído el día en que cerró. Arc ya había cerrado, así que no pudimos probar a mover espacios reales de Arc a Zen. La nota de compatibilidad mide si los títulos de marcadores y carpetas editados sobrevivieron a la exportación e importación en 20 enlaces de proyectos. Dejamos los marcadores y la sincronización entre ordenadores fuera de la tabla de funciones, porque no pudimos comprobarlos en Arc. Lo que Zen importa procede de sus notas de versión y su código fuente. La lista refleja lo que algunos usuarios de Arc desean, como traer los espacios de Arc, así que estas notas difieren de las de nuestra página de Chrome. La comprobación de vídeo cubre solo Mac. El no de Brave para los espacios de Arc procede del código de importación para Mac de la versión 1.101.67. También abrimos las ventanas de importación de Zen 1.28b y Brave 1.101.68. Dos filas dan cero puntos a Arc. No pudimos verificar la reproducción de Netflix, y la importación de espacios desde Arc solo se aplica a los navegadores a los que cambias."
     },
     "cmp:arc:row:a-space-for-each-project.note": {
       "h": "7954db48262c",
@@ -629,8 +629,8 @@
       "t": "Hacker News, 2025"
     },
     "cmp:arc:trial.summary": {
-      "h": "a56643c261a0",
-      "t": "**Zen dibujó una página de miniaturas mucho más rápido que Chrome o Brave**, y también terminó primero el manual largo y la tabla grande. Chrome y Brave estuvieron cerca en las tres tareas."
+      "h": "80b89a621d60",
+      "t": "**Zen terminó las tres tareas por delante de Chrome y Brave.** La mayor diferencia estuvo al dibujar miniaturas."
     },
     "cmp:arc:trial.method": {
       "h": "1bd078dc1e7d",

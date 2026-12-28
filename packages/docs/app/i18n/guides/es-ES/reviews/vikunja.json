@@ -109,8 +109,8 @@
       "t": "Qué importa"
     },
     "rev:vikunja:compat.table.takeaway": {
-      "h": "9bbd4aa84447",
-      "t": "**Comprueba las fechas y las prioridades antes de confiar en una importación CSV.** Solo sobrevivieron dos de nuestras seis fechas de vencimiento, y las prioridades se invirtieron."
+      "h": "e8a15714489e",
+      "t": "**No confíes en una importación CSV para las fechas de vencimiento.** Ninguna de las 16 fechas que escribimos en Todoist llegó bien, y las prioridades se invirtieron. Parte de la pérdida se debe a la exportación de Todoist, que no incluye la próxima fecha de una tarea repetida. «Cada viernes» perdió tanto la fecha como la repetición. Los títulos de las tareas sí llegaron en las 10 plantillas que abrimos, que no tenían fechas."
     },
     "rev:vikunja:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -129,12 +129,12 @@
       "t": "En un servidor autoalojado, el importador de Todoist de Vikunja está desactivado de forma predeterminada. El administrador del servidor debe registrarlo en Todoist y habilitarlo. No probamos esta vía."
     },
     "rev:vikunja:compat.table.row[1].c[0]": {
-      "h": "d41f2804a855",
-      "t": "Se perdieron algunas fechas"
+      "h": "91dea5418caf",
+      "t": "Fechas perdidas o erróneas"
     },
     "rev:vikunja:compat.table.row[1].c[1]": {
-      "h": "53f679f840d9",
-      "t": "En una muestra independiente de dos filas, elegir las columnas de título y fecha de vencimiento y dejar la prioridad en blanco conservó tanto los nombres de las tareas como la fecha ordinaria. @Rooms permaneció en el título, y **«every Friday» perdió tanto la fecha como la repetición**."
+      "h": "5aaec6e5e2be",
+      "t": "En una muestra independiente de dos filas, elegir las columnas de título y fecha de vencimiento y dejar la prioridad en blanco conservó los nombres de las dos tareas. @Rooms permaneció en el título, y **«every Friday» perdió tanto la fecha como la repetición**."
     },
     "rev:vikunja:story:sharing-in-vikunja.heading": {
       "h": "8ca830222fe8",
@@ -361,8 +361,8 @@
       "t": "El plan gratuito de Todoist guarda tres."
     },
     "rev:vikunja:note:import": {
-      "h": "84d0b92365c9",
-      "t": "Todoist acepta archivos CSV y listas de Microsoft To Do. En un servidor autoalojado, el importador de Todoist de Vikunja está desactivado de forma predeterminada. El administrador del servidor debe registrarlo en Todoist y habilitarlo. Vikunja importó nuestro CSV de Todoist, pero perdió cuatro fechas de vencimiento e invirtió las prioridades."
+      "h": "1dfc96a5aa0c",
+      "t": "Todoist acepta archivos CSV y listas de Microsoft To Do. En un servidor autoalojado, el importador de Todoist de Vikunja está desactivado de forma predeterminada. El administrador del servidor debe registrarlo en Todoist y habilitarlo. Vikunja importó nuestro CSV de Todoist, pero ninguna fecha de vencimiento llegó bien y las prioridades se invirtieron."
     },
     "orig:todoist:plans": {
       "h": "a02571f881b4",
@@ -433,8 +433,8 @@
       "t": "Vikunja 2.9.1 autohospedado con la lista de proyectos Autumn Launch donde Share this project abre un diálogo de enlace compartido con permiso de solo lectura, y luego Cancel cierra el diálogo de vuelta a la lista de proyectos"
     },
     "rev:vikunja:story:repeating-in-vikunja.clip.alt": {
-      "h": "c69cfa268cd4",
-      "t": "Vikunja 2.9.1 autohospedado con una lista ficticia de mantenimiento del estudio donde escribir Water studio ferns every 2 weeks crea una tarea con vencimiento en 2 horas, abrir su detalle muestra Repeat Every 2 weeks, y luego borrarla restaura la lista"
+      "h": "6a12207e4538",
+      "t": "Los detalles de la tarea en Vikunja muestran que la tarea se repite cada dos semanas."
     },
     "rev:vikunja:quickTake": {
       "h": "15fc118ff564",

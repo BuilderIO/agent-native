@@ -1,8 +1,8 @@
 {
   "units": {
     "rev:openslide:title": {
-      "h": "50a9bd47b89c",
-      "t": "Open Slide im Test: Kann es PowerPoint 2027 ersetzen?"
+      "h": "e5c2d2a2dc26",
+      "t": "Open Slide im Test 2027: KI-erstellte Präsentationen für Entwickler"
     },
     "rev:openslide:edition": {
       "h": "72f2560678de",
@@ -29,8 +29,8 @@
       "t": "Die Terminal-Version läuft im Browser. Ihre Präsentation bleibt in einem Ordner auf Ihrem Computer."
     },
     "rev:openslide:snag": {
-      "h": "3785466cffa0",
-      "t": "Für die Version mit Agent-Panel installieren Sie Node.js und lassen während der Arbeit ein Terminalfenster geöffnet."
+      "h": "872d7d0e72e8",
+      "t": "Über Get wird Open Slide ohne Agent-Panel installiert. Installieren Sie dafür Node.js und lassen Sie während der Arbeit ein Terminalfenster geöffnet."
     },
     "rev:openslide:comparison": {
       "h": "c3cfb8ca5ffb",
@@ -45,8 +45,8 @@
       "t": "**Wähle die Agent-Native-Version**, um mit einer Beispielpräsentation zu starten und Änderungen selbst vorzunehmen. **Wähle die Terminal-Version**, um Claude Code oder Codex einen ersten Entwurf schreiben zu lassen.\n\nBehalte PowerPoint, wenn deine Arbeit meist mit einer PPTX-Datei beginnt. Muss dein Kunde die Zahlen in einem Diagramm aktualisieren, erstelle es in PowerPoint. Unser exportiertes Diagramm war ein Bild."
     },
     "rev:openslide:feedback": {
-      "h": "dc19383ff66c",
-      "t": "Die Noten von Open Slide umfassen Funktionen, Kompatibilität und Entwicklung. Die Note für Funktionen gibt Teilpunkte für Aufgaben mit Einschränkungen oder die einen Mod erfordern. Die Mods zum Überspringen von Folien und zum Drucken von Handouts funktionieren in der Agent-Native-Version. Wir fanden keinen PowerPoint-Import im Quellcode von Open Slide 2.6.0. Wir haben versucht, eine PowerPoint-Datei in der Agent-Native-Version zu importieren. Außerdem haben wir einen Kommentar an unsere eigene Beispielfolie in einem lokalen Build der Agent-Native-Version angeheftet. Die übrigen Details zu dieser Version stammen aus ihrem Quellcode. Die anderen Funktionen haben wir anhand der Dokumentation der Hersteller und des Codes von Open Slide geprüft. Claude Code folgte der von Open Slide 2.6.0 mit CLI 2.0.1 installierten Anleitung zum Schreiben von Folien. Die exportierte PowerPoint-Datei haben wir getrennt vom Test mit drei Folien geprüft. Das integrierte Agentenpanel haben wir nicht verwendet. Für Entwicklung zählen wir, in wie vielen der letzten 12 vollen Monate es ein datiertes Release gab, beginnend mit dem ersten vollen Monat nach dem Start bei neueren Apps. Zitate stammen aus der öffentlichen Issue-Liste von Open Slide, wohin Menschen gehen, wenn etwas kaputtgeht, und beeinflussen keine Note."
+      "h": "aa33648413ab",
+      "t": "Die Noten von Open Slide umfassen Funktionen, Kompatibilität, Leistung, Entwicklung und Nutzerfeedback. Die Note für Funktionen gibt Teilpunkte für Aufgaben mit Einschränkungen oder die einen Mod erfordern. Die Mods zum Überspringen von Folien und zum Drucken von Handouts funktionieren in der Agent-Native-Version. Wir fanden keinen PowerPoint-Import im Quellcode von Open Slide 2.6.0. Wir haben versucht, eine PowerPoint-Datei in der Agent-Native-Version zu importieren. Außerdem haben wir einen Kommentar an unsere eigene Beispielfolie in einem lokalen Build der Agent-Native-Version angeheftet. Die übrigen Details zu dieser Version stammen aus ihrem Quellcode. Die anderen Funktionen haben wir anhand der Dokumentation der Hersteller und des Codes von Open Slide geprüft. Claude Code folgte der von Open Slide 2.6.0 mit CLI 2.0.1 installierten Anleitung zum Schreiben von Folien. Die exportierte PowerPoint-Datei haben wir getrennt vom Test mit drei Folien geprüft. Das integrierte Agentenpanel haben wir nicht verwendet. Zitate stammen aus der öffentlichen Issue-Liste von Open Slide, wohin Menschen gehen, wenn etwas kaputtgeht, und beeinflussen keine Note."
     },
     "rev:openslide:desc": {
       "h": "6b440dc88cfa",
@@ -281,16 +281,16 @@
       "t": "So funktioniert die Agent-Native-Version"
     },
     "rev:openslide:qa[5][0]": {
-      "h": "10661b8e3939",
-      "t": "Kann ich eine Open-Slide-Präsentation als Webseite teilen?"
+      "h": "d1c3bc2ff1e8",
+      "t": "Was erstellt sonst noch Folien aus Code?"
     },
     "rev:openslide:qa[5][1]": {
-      "h": "5875fe00612f",
-      "t": "**Ja.** Damit erstellen Sie eine kleine Website, die Sie auf jedem gewöhnlichen Webhost ablegen können. Sie können auch eine PDF-Datei exportieren. Verwenden Sie dafür Chrome, da Safari sie nicht erstellen kann."
+      "h": "dd7f236d5c43",
+      "t": "**Mit Slidev können Entwickler Folien in Markdown schreiben.** Wir haben es für diesen Test nicht ausprobiert."
     },
     "rev:openslide:qa[5][2]": {
-      "h": "df9e0051ef43",
-      "t": "Open Slide zum Export"
+      "h": "3b0fff5ff699",
+      "t": "Slidev"
     },
     "rev:openslide:rep:fb[0].love": {
       "h": "bcd3c91d6236",
@@ -441,12 +441,24 @@
       "t": "Das Deck, das Open Slide exportierte, geöffnet in PowerPoint mit ausgewählter SCIENCE-Textbox zum Bearbeiten"
     },
     "rev:openslide:perf": {
-      "h": "e1a4f2ab86b2",
-      "t": "**PowerPoint erstellte am frühesten ein PDF aus einer Präsentation mit 465 Folien.** Es brauchte wenige Sekunden, Open Slide etwa neun und die Webversion von DeckCraft fast vier Minuten. DeckCraft speicherte eine PowerPoint-Datei etwas früher als PowerPoint, und PowerPoint öffnete die Präsentation zuerst."
+      "h": "4b5740128a43",
+      "t": "**PowerPoint erstellte am frühesten ein PDF aus einer Präsentation mit 465 Folien.** Es brauchte wenige Sekunden, Open Slide etwa neun und die Webversion von DeckCraft fast vier Minuten. DeckCraft speicherte eine PowerPoint-Datei etwas früher als PowerPoint, und PowerPoint öffnete die Präsentation zuerst. Der PDF-Export von DeckCraft ist inzwischen etwa doppelt so schnell geworden."
     },
     "rev:openslide:quickTake": {
       "h": "24e4e6711523",
       "t": "Baue ein Deck von Hand in **Open Slide** oder bitte einen Codieragenten, es aus dem Terminal zu entwerfen."
+    },
+    "rev:openslide:qa[6][0]": {
+      "h": "10661b8e3939",
+      "t": "Kann ich eine Open-Slide-Präsentation als Webseite teilen?"
+    },
+    "rev:openslide:qa[6][1]": {
+      "h": "5875fe00612f",
+      "t": "**Ja.** Damit erstellen Sie eine kleine Website, die Sie auf jedem gewöhnlichen Webhost ablegen können. Sie können auch eine PDF-Datei exportieren. Verwenden Sie dafür Chrome, da Safari sie nicht erstellen kann."
+    },
+    "rev:openslide:qa[6][2]": {
+      "h": "df9e0051ef43",
+      "t": "Open Slide zum Export"
     }
   }
 }

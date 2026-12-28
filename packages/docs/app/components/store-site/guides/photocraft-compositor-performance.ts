@@ -20,9 +20,9 @@ export const photocraftCompositorTrial: Trial = {
   timedVersions: [{ app: "Compositor", timed: "1.9.5", checked: "2.1.1" }],
   gradeNotes: {
     Compositor:
-      "These Mac results compare Compositor with PhotoCraft in a browser. Photoshop wasn’t in this test.",
+      "This chart compares Compositor with PhotoCraft in a browser. Compositor also opened a large PSD far sooner than Photoshop did.",
     PhotoCraft:
-      "These Mac results compare Compositor with PhotoCraft in a browser. Photoshop wasn’t in this test.",
+      "This chart compares Compositor with PhotoCraft in a browser. Photoshop exported a PNG far sooner than PhotoCraft did.",
   },
   images: [],
   runs: [

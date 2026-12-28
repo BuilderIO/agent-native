@@ -49,8 +49,8 @@
       "t": "**如果你總是關掉 Warp 的額外功能，可以改用 Ghostty。**它適合熟悉 shell、主要使用 Mac，而且不介意在一般視窗中執行 Claude Code 等程式碼代理的人。\n\n如果你使用 Linux，請考量自己多常重新開啟滿是窗格的視窗。\n\n**如果你仰賴 Warp 的文字方框**、會和團隊分享結果，或使用 Windows，就繼續使用 Warp。"
     },
     "rev:ghostty:activity": {
-      "h": "30df9c2c12f0",
-      "t": "**從 2026 年 6 月到 11 月，Ghostty 每個月都有程式碼變更。** 但截至 11 月，穩定版更新在這一年只有兩個月推出：3 月和 10 月。因此它的開發評分偏低。"
+      "h": "0e1fc67bf253",
+      "t": "**從 2026 年 6 月到 11 月，Ghostty 每個月都有程式碼變更。** 因此它的開發評分偏低。"
     },
     "rev:ghostty:desc": {
       "h": "1532235a59d7",
@@ -73,8 +73,8 @@
       "t": "**它可以滑出來覆蓋在其他應用程式上。**設定快捷鍵後，Ghostty 就會出現，讓你快速輸入指令，接著再隱藏起來。Mac 和部分 Linux 桌面環境都能使用，但 GNOME 或 X11 不行。\n\nWarp 也有這項功能。"
     },
     "rev:ghostty:v.bad[0]": {
-      "h": "95653cd459fe",
-      "t": "**指令得靠你自己處理。**fish 等 shell 會在你輸入時建議後續內容，但我們尚未確認 Ghostty 是否會自行提供這項功能。若沒有費工安裝的 Mac 模組，它就無法根據描述撰寫指令。\n\nWarp 兩者都能做到，也能讓你像編輯段落一樣編輯長指令。"
+      "h": "73c07cd3c2a0",
+      "t": "**指令得靠你自己處理。**Ghostty 不會在你輸入時建議指令；fish 等 shell 可以。若沒有費工安裝的 Mac 模組，它就無法根據描述撰寫指令。\n\nWarp 兩者都能做到，也能讓你像編輯段落一樣編輯長指令。"
     },
     "rev:ghostty:v.bad[1]": {
       "h": "0288e9431fd2",
@@ -109,14 +109,10 @@
       "t": "2026 年 12 月，我們在 M2 Pro Mac 上比較了 Ghostty 1.4.0 和 Warp Stable。在 Ghostty 中，我們自行使用搜尋、分割窗格和指令面板。\n\nGhostty 的其他功能、所有 Linux 相關資訊，以及 Warp 除速度以外的所有資訊，皆來自各自開發者的文件和使用者。我們在 Mac 上測量了兩款終端機的速度。"
     },
     "rev:ghostty:method[1][0]": {
-      "h": "2097f8a6aa28",
-      "t": "「開發」評分是根據 2025 年 12 月至 2026 年 11 月期間，有日期的公開版本發布月份計算。Warp 在這十二個月都有發布版本。\n\nGhostty 的測試版本不列入計算。"
-    },
-    "rev:ghostty:method[2][0]": {
       "h": "e28cebe6a0ef",
       "t": "發布這篇評測的 Agent-Native 也製作了 Suggest commands 模組。"
     },
-    "rev:ghostty:method[3][0]": {
+    "rev:ghostty:method[2][0]": {
       "h": "1ae75edbcf4d",
       "t": "這篇評測由 Claude 模型撰寫、GPT 模型編輯，並由 Gemini 和 Muse 模型協助整理使用者評論。它們的製作者 Anthropic、OpenAI、Google 和 Meta 都有推出與 Warp 內建代理競爭的程式開發代理。"
     },

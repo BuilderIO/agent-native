@@ -465,8 +465,8 @@
       "t": "**如果您要錄製和清理人聲，請選 Audacity**，例如 Podcast、旁白、課程和訪談。大部分這類工作都不會用到 Audition 的功能。\n\n**如果錄音已經乾淨，而且想搭配音樂仔細混音，請選 SoundCraft。**\n\n**如果您以修復困難的錄音為業、仰賴特定外掛程式，或需要和使用 Adobe 應用程式的團隊交換專案，就繼續使用 Audition。**這兩款免費應用程式都無法單獨完成 Audition 的兩種主要用途。\n\n若要從 Audition 移出專案，請預留時間，將每個音軌分別匯出成 WAV。"
     },
     "cmp:audition:method": {
-      "h": "54f2003ca9f5",
-      "t": "這 20 段錄音是取自一個供聲音辨識研究使用的公開資料集，每段長 5 秒。我們在 Audacity 編輯的 20 段錄音，都能在 Audition 中開啟，且編輯內容完整保留。\n\n在 Linux 上，我們使用 Audacity 4.0.2，將 20 段 5 秒單聲道錄音各自其中 1 秒的音量降低 3 dB，接著在 Audition 中開啟 WAV 副本。\n\n我們在 SoundCraft 網頁版編輯的 20 段錄音，都能在 Audition 中開啟，且編輯內容完整保留。\n\n我們比較了 Audition、Audacity 和 SoundCraft 的功能、使用者評價、價格及開發活躍度。功能評分來自實際操作應用程式、檢視原始碼，以及參考開發者自己的說明頁面。\n\n我們彙整不同來源的第一手意見。錯誤追蹤系統和支援論壇能幫助我們找出問題，但不計入使用者回饋評分。\n\nAgent-Native 會安裝 SoundCraft 網頁版。在 Mac 上，我們混合了 6 段人聲片段和 3 段音樂。\n\n它的最大化器將混音音量調整到 −16 LUFS。仍選取其中 1 段片段時，SoundCraft 匯出的只有這段 4 分鐘節目中的 20 秒。\n\n我們使用 SoundCraft 命令列工具匯出個別音軌。\n\n在 Mac 上，SoundCraft 0.21.0 在 48 kHz 工作階段中，將一段將近 2 小時、取樣率為 44.1 kHz 的錄音，最後 22 分鐘截掉了。在 Linux 上，它的 Bounce Mix 指令會把單聲道錄音轉成立體聲，而且左右聲道的音量都降低 3 dB。\n\n我們提到的 Audacity 3 版本是 3.7.9。測試版 4.1 於 2026 年 12 月 18 日推出。\n\n在 SoundCraft 網頁版（0.21.0）中，我們將 20 段短單聲道錄音各自其中 1 秒的音量降低 3 dB。接著使用 Export Clips as Files，並在 Audition 中開啟 WAV 副本。\n\n我們沒有用耳朵判斷音質。\n\n在 Audition 中，我們也對同樣的 20 段錄音做了相同修改：將其中 1 秒的音量降低 3 dB，存成 WAV，關閉後再重新開啟。其中 20 段中的 20 段全都能正確還原。\n\n每個檔案中，編輯的那 1 秒以外都沒有變動，而且 20 段錄音的修改幅度全都是 3 dB。這只測試了短單聲道錄音的一種編輯方式，無法說明多軌專案、效果、立體聲或長檔案的情況。\n\nAI 模型判斷的是波形圖片，而不是聲音，也沒有人聽過這些檔案。其中 1 個檔案獲得 3 票中的 2 票，判定通過。\n\n錄音來源：Karol J. Piczak 的 ESC-50（ESC-10 子集），CC BY 3.0，片段取自 Freesound，https://github.com/karolpiczak/ESC-50。\n\n我們調整了音量。\n\n在 SoundCraft 網頁版中，使用一次 Normalize 後，兩段片段的可見峰值相同：波形高度從 14 和 27 像素變成各 29 像素。我們沒有進行音訊測量，也不宣稱兩者的主觀響度相同。"
+      "h": "bfbe39dc14b4",
+      "t": "在安裝 Surge XT 的情況下，我們在 Agent-Native 中重新載入了 SoundCraft 0.21.0。它的 VST3 與 CLAP 清單都是空的。這 20 段錄音是取自一個供聲音辨識研究使用的公開資料集，每段長 5 秒。我們在 Audacity 編輯的 20 段錄音，都能在 Audition 中開啟，且編輯內容完整保留。\n\n在 Linux 上，我們使用 Audacity 4.0.2，將 20 段 5 秒單聲道錄音各自其中 1 秒的音量降低 3 dB，接著在 Audition 中開啟 WAV 副本。\n\n我們在 SoundCraft 網頁版編輯的 20 段錄音，都能在 Audition 中開啟，且編輯內容完整保留。\n\n我們比較了 Audition、Audacity 和 SoundCraft 的功能、使用者評價、價格及開發活躍度。功能評分來自實際操作應用程式、檢視原始碼，以及參考開發者自己的說明頁面。\n\n我們彙整不同來源的第一手意見。錯誤追蹤系統和支援論壇能幫助我們找出問題，但不計入使用者回饋評分。\n\nAgent-Native 會安裝 SoundCraft 網頁版。在 Mac 上，我們混合了 6 段人聲片段和 3 段音樂。\n\n它的最大化器將混音音量調整到 −16 LUFS。仍選取其中 1 段片段時，SoundCraft 匯出的只有這段 4 分鐘節目中的 20 秒。\n\n我們使用 SoundCraft 命令列工具匯出個別音軌。\n\n在 Mac 上，SoundCraft 0.21.0 在 48 kHz 工作階段中，將一段將近 2 小時、取樣率為 44.1 kHz 的錄音，最後 22 分鐘截掉了。在 Linux 上，它的 Bounce Mix 指令會把單聲道錄音轉成立體聲，而且左右聲道的音量都降低 3 dB。\n\n我們提到的 Audacity 3 版本是 3.7.9。測試版 4.1 於 2026 年 12 月 18 日推出。\n\n在 SoundCraft 網頁版（0.21.0）中，我們將 20 段短單聲道錄音各自其中 1 秒的音量降低 3 dB。接著使用 Export Clips as Files，並在 Audition 中開啟 WAV 副本。\n\n我們沒有用耳朵判斷音質。\n\n在 Audition 中，我們也對同樣的 20 段錄音做了相同修改：將其中 1 秒的音量降低 3 dB，存成 WAV，關閉後再重新開啟。其中 20 段中的 20 段全都能正確還原。\n\n每個檔案中，編輯的那 1 秒以外都沒有變動，而且 20 段錄音的修改幅度全都是 3 dB。這只測試了短單聲道錄音的一種編輯方式，無法說明多軌專案、效果、立體聲或長檔案的情況。\n\nAI 模型判斷的是波形圖片，而不是聲音，也沒有人聽過這些檔案。其中 1 個檔案獲得 3 票中的 2 票，判定通過。\n\n錄音來源：Karol J. Piczak 的 ESC-50（ESC-10 子集），CC BY 3.0，片段取自 Freesound，https://github.com/karolpiczak/ESC-50。\n\n我們調整了音量。\n\n在 SoundCraft 網頁版中，使用一次 Normalize 後，兩段片段的可見峰值相同：波形高度從 14 和 27 像素變成各 29 像素。我們沒有進行音訊測量，也不宣稱兩者的主觀響度相同。"
     },
     "cmp:audition:row:recording.note": {
       "h": "3399c4527614",
@@ -609,8 +609,8 @@
       "t": "我可以使用自己的 VST 外掛程式嗎？"
     },
     "cmp:audition:qa[2][1]": {
-      "h": "54cc81712370",
-      "t": "**從 Audacity 官網下載的版本支援 VST3。** Agent-Native 版本的 Audacity 不包含外部外掛。\n\nSoundCraft 桌面應用程式應該也支援 VST3。我們尚未在任何一種 SoundCraft 版本中測試外掛。"
+      "h": "7f02e5d6aba0",
+      "t": "**從 Audacity 官網下載的版本支援 VST3。** Agent-Native 版本的 Audacity 不包含外部外掛。\n\nAgent-Native 中的 SoundCraft 未列出 VST3 或 CLAP 外掛程式。如果你的混音依賴這些外掛，請保留 Audition。"
     },
     "cmp:audition:qa[2][2]": {
       "h": "08f4c670bc1d",
@@ -659,6 +659,22 @@
     "cmp:audition:fb[1].q[1].source": {
       "h": "0a1dccdc95a6",
       "t": "Audacity Forum，2026"
+    },
+    "orig:audition:ch[0].fit": {
+      "h": "539a71332cc8",
+      "t": "適合完整的多軌錄音室環境，個人與小型企業使用為 $60；它並非開源"
+    },
+    "orig:audition:ch[1].fit": {
+      "h": "308fff605e67",
+      "t": "適合使用影片剪輯軟體內建的免費 Fairlight 音訊工具；它並非開源"
+    },
+    "orig:audition:ch[2].fit": {
+      "h": "d1c727b2d195",
+      "t": "適合快速編輯單一檔案，免費但非開源"
+    },
+    "orig:audition:ch[3].fit": {
+      "h": "6d10a1cc5a50",
+      "t": "適合在 Mac 上錄音與混音，免費但非開源"
     }
   }
 }

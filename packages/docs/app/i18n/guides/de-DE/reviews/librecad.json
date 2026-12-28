@@ -69,8 +69,8 @@
       "t": "**Exportieren Sie einen Plan im Maßstab.** Unser PDF im Maßstab 1:50 behielt die gemessene Strecke auf den nächsten Millimeter genau."
     },
     "rev:librecad:v.bad[0]": {
-      "h": "e01d8837a937",
-      "t": "**Keine unserer DWGs ließ sich öffnen.** Selbst DXFs, die in AutoCAD korrekt aussahen, kamen mit Änderungen zurück."
+      "h": "a18a62a64947",
+      "t": "**Keine unserer DWGs ließ sich öffnen.** Die FAQ von LibreCAD verweist auf den kostenlosen ODA File Converter, um sie in DXF umzuwandeln. Prüfen Sie das Ergebnis, denn unsere DXFs kamen verändert zurück."
     },
     "rev:librecad:v.bad[1]": {
       "h": "8a0643c4b74c",

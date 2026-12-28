@@ -473,8 +473,8 @@
       "t": "VectorCraft で Summit.svg を表示。山の尾根が重なり、太陽が目標の中点に揃っています。個々のベクターパスは「レイヤー」パネルに保持されています。"
     },
     "rev:vectorcraft:story:print-and-type.clip.alt": {
-      "h": "14dc8d77b324",
-      "t": "VectorCraft 0.25.3 で Separations Preview を開いた多色 CMYK ポスターを表示し、Magenta、Yellow、Black プレートをオフにして Cyan のみを有効にするとキャンバスにモノクロのプレート濃度が描画され、4 プレートをすべて戻すとフルカラーに戻ります"
+      "h": "8e8b48b3b5d8",
+      "t": "VectorCraft は黒版だけを表示してから、4色すべてを元に戻します。"
     },
     "rev:vectorcraft:story:print-and-type.b[3].img[0].alt": {
       "h": "60aa4ecd2aac",

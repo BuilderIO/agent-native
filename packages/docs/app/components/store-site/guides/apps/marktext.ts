@@ -8,7 +8,7 @@ export const marktext: AppGuide = {
   name: "MarkText",
   path: "/apps/reviews/marktext/",
   quickTake:
-    "Choose **MarkText** for notes that show formatting as you type. macOS may block the unsigned download.",
+    "Choose **MarkText** for notes that show formatting as you type. Our Mac blocked the unsigned download.",
   title: "MarkText review: can a free app replace Typora in 2027?",
   description:
     "MarkText is a free, open-source Markdown editor that formats your writing in place, like Typora. It suits simple notes, but check tables before you save, and its Mac download is rejected by Mac checks.",
@@ -24,7 +24,7 @@ export const marktext: AppGuide = {
     ],
     bad: [
       "**Make a copy before editing a table with a | inside a cell.** Saving one file lost about 8,000 words across 212 rows. Switching to source view (Ctrl+E) before editing kept the text.",
-      "**Your Mac may block it at first.** The Mac download is unsigned, so macOS may refuse to open it until you allow it.",
+      "**Our Mac blocked the download.** It’s unsigned, so you may have to allow it before it opens.",
       "**Pasted table rows and exported pictures can break.** Tab-separated text pasted into a table collapsed rows into a single cell, and an exported web page linked to a picture on our own computer.",
     ],
   },
@@ -243,7 +243,7 @@ export const marktext: AppGuide = {
     ],
     [
       "Can MarkText handle long documents?",
-      "We haven’t measured long documents ourselves. Its makers say recent releases speed up large files, but one user still reports freezes while scrolling.",
+      "With a whole novel on a Mac, MarkText was the slowest of three editors to open it and the fastest to save it as a PDF. One user reports freezes while scrolling.",
       "The report about scrolling",
       "https://github.com/marktext/marktext/issues/6247",
     ],

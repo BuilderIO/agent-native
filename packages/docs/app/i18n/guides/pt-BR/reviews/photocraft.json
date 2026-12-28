@@ -53,8 +53,8 @@
       "t": "**O PhotoCraft funciona bem como segundo editor de PSD para projetos pessoais.** Ele está em alfa inicial, e usuários relatam travamentos durante a edição.\n\n**Mantenha o Photoshop para plug-ins, recortes limpos, Generative Fill ou Smart Objects deformados.** Nossa imagem substituta perdeu a deformação e saiu plana."
     },
     "rev:photocraft:activity": {
-      "h": "fe7af1f4f9a4",
-      "t": "O gráfico de atividade inclui alterações de código automatizadas. **Ele não mostra quantos recursos novos foram lançados.**"
+      "h": "8e5bdf03d487",
+      "t": "**Ele não mostra quantos recursos novos foram lançados.**"
     },
     "rev:photocraft:desc": {
       "h": "08f769c42f0a",
@@ -73,16 +73,16 @@
       "t": "**PhotoCraft é gratuito e de código aberto, sem necessidade de conta.** Você pode trabalhar offline no Mac, Windows e Linux."
     },
     "rev:photocraft:v.bad[0]": {
+      "h": "47cbbf4e6f8d",
+      "t": "**O tamanho e a dureza do pincel não fizeram efeito na versão que você instala aqui.** Uma curva rápida continuou parecendo suave. No app para Mac, um pincel pequeno e duro deixou cantos em curvas fechadas."
+    },
+    "rev:photocraft:v.bad[1]": {
       "h": "ccb9eae94774",
       "t": "**Usuários relatam travamentos durante a edição**, inclusive ao mesclar camadas. Alguns também relatam menus e ajustes lentos."
     },
-    "rev:photocraft:v.bad[1]": {
+    "rev:photocraft:v.bad[2]": {
       "h": "88bfb781e9a4",
       "t": "**Recortes e remoções grandes exigem trabalho manual.** Uma estrela pequena desapareceu sem deixar marcas, mas remover um ônibus deixou uma área irregular que precisou de retoques com o Carimbo de Clonagem."
-    },
-    "rev:photocraft:v.bad[2]": {
-      "h": "41aa3c389d84",
-      "t": "**Traços rápidos podem parecer serrilhados no app para Mac.** Um pincel pequeno e duro deixou cantos em loops apertados. Uma curva rápida na edição web ficou suave. Na versão que você instala aqui, os controles de tamanho e dureza do pincel não alteraram o traço."
     },
     "rev:photocraft:win.alt": {
       "h": "df83bf45bd30",
@@ -149,8 +149,8 @@
       "t": "Etapas e resultados"
     },
     "rev:photocraft:method[6][0]": {
-      "h": "f8b74d54423d",
-      "t": "Recortes, remoção de objetos, trocas de Objetos Inteligentes, traços de pincel e Preenchimento Generativo não contam para a nota de recursos. Se você depende deles, avalie-os por conta própria."
+      "h": "64d01d312b80",
+      "t": "A nota de recursos conta se o recorte, a remoção de objetos, o Preenchimento Generativo e os pincéis funcionam totalmente ou só em parte. As trocas de Objetos Inteligentes não contam. Se você depende deles, avalie-os por conta própria."
     },
     "rev:photocraft:method[7][0]": {
       "h": "42b2b046748a",
@@ -181,22 +181,14 @@
       "t": ". Não conseguimos reproduzi-los."
     },
     "rev:photocraft:method[8][0]": {
-      "h": "44d93ce0c6cd",
-      "t": "Contamos os meses com uma versão lançada e datada nos últimos 12 meses completos, começando pelo primeiro mês completo em que o app esteve disponível. PhotoCraft teve apenas um até agora, novembro de 2026. Um app com menos de seis meses também precisa de duas atualizações públicas após a primeira versão, com pelo menos duas semanas de intervalo. "
-    },
-    "rev:photocraft:method[8][1]": {
-      "h": "91cba5ac5c49",
-      "t": "Versões do PhotoCraft"
-    },
-    "rev:photocraft:method[9][0]": {
       "h": "69db6b40e753",
       "t": "A nota de Compatibilidade do PhotoCraft abrange 19 modelos publicados."
     },
-    "rev:photocraft:method[10][0]": {
+    "rev:photocraft:method[9][0]": {
       "h": "88228928ff72",
       "t": "No PhotoCraft para Mac, um clique deixou grande parte do fundo ao redor da coruja. Desenhar uma caixa ajudou, mas ainda tivemos que limpar as bordas."
     },
-    "rev:photocraft:method[11][0]": {
+    "rev:photocraft:method[10][0]": {
       "h": "959e3228a011",
       "t": "Imagem do Photoshop: o título é uma imagem neste arquivo, então, para mudar o texto, é preciso substituir as letras."
     },
@@ -747,10 +739,6 @@
     "rev:photocraft:story:brush-strokes.clip.alt": {
       "h": "be818efaafa0",
       "t": "O editor web do PhotoCraft em uma tela branca em branco com a ferramenta Pincel selecionada onde arrastar pela tela pinta uma curva em S preta suave e atualiza o histograma, e desfazer limpa a tela de volta ao branco"
-    },
-    "rev:photocraft:story:cutouts.clip.alt": {
-      "h": "14b2225b4fec",
-      "t": "O editor web do PhotoCraft em loopback com uma forma de retângulo preto sintética onde arrastar uma caixa de Object Selection e adicionar uma máscara de camada oculta tudo fora do recorte em transparência xadrez, e desfazer restaura o retângulo sobre branco"
     },
     "rev:photocraft:story:removing-objects.clip.alt": {
       "h": "f8c755c8441d",

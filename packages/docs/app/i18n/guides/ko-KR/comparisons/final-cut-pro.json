@@ -637,20 +637,20 @@
       "t": "Kevin MacLeod"
     },
     "orig:final-cut-pro:ch[0].fit": {
+      "h": "69c06f9593bf",
+      "t": "편집, 색보정, 사운드를 하나의 무료 앱에서 처리할 때, 오픈 소스는 아님"
+    },
+    "orig:final-cut-pro:ch[1].fit": {
+      "h": "3f0a18996336",
+      "t": "Mac에서 간단한 컷 편집용, 무료이지만 오픈 소스는 아님"
+    },
+    "orig:final-cut-pro:ch[2].fit": {
       "h": "2b8471cbe88a",
       "t": "Concat 제작진에 따르면, 켜서 사용할 수 있는 마그네틱 타임라인이 필요할 때"
     },
-    "orig:final-cut-pro:ch[1].fit": {
-      "h": "fb2893e3e94f",
-      "t": "Linux에서 전체 기능을 갖춘 편집기가 필요할 때"
-    },
-    "orig:final-cut-pro:ch[2].fit": {
-      "h": "b1698dd99176",
-      "t": "영상을 다시 인코딩하지 않고 녹화본을 자르고 싶을 때"
-    },
     "orig:final-cut-pro:perf.summary": {
-      "h": "c1f47f90b201",
-      "t": "**Final Cut Pro는 무료 편집기보다 훨씬 빠르게 내보냈습니다.** 1분짜리 영상에 약 6초가 걸렸고, Kdenlive는 17초, Shotcut은 32초, FilmCraft는 74초였습니다.\n\n10분짜리 프로젝트를 열고 그 안에서 이동하는 것은 FilmCraft가 가장 빨랐습니다."
+      "h": "e6c5d9d89e5c",
+      "t": "**Final Cut Pro는 무료 편집기보다 훨씬 빠르게 내보냈습니다.** 1분짜리 영상을 ProRes로 내보내는 데 약 6초가 걸렸고, Kdenlive는 17초, Shotcut은 32초, FilmCraft는 74초였습니다.\n\n10분짜리 프로젝트를 열고 그 안에서 이동하는 것은 FilmCraft가 가장 빨랐습니다."
     },
     "orig:final-cut-pro:perf.scope": {
       "h": "687ff6d246bd",
@@ -677,8 +677,8 @@
       "t": "**기존 라이브러리를 수정해야 하거나** 연결 클립이 장면과 함께 움직이는 방식에 의존한다면 Final Cut Pro를 계속 사용하세요. 테스트에서 무료 편집기 중 어느 것도 Final Cut Pro XML 파일을 온전히 열지 못했습니다.\n\n**Windows나 Linux에서 여러 대의 카메라로 촬영한다면 Kdenlive를 살펴보세요.** 재생 중에 각도를 클릭하면 그 각도로 컷이 들어갑니다. Mac에서 넣은 두 컷 모두 내보낸 MP4에 그대로 반영되었습니다.\n\n**자막이 있는 단일 카메라 편집이라면 Shotcut을 선택하세요.** SRT 파일을 가져오기 전에 재생 헤드를 처음으로 옮기세요. 그렇게 하면 자막 시간이 그대로 유지되었습니다. 재생 헤드가 10초에 있을 때는 모든 자막이 10초 뒤로 밀렸습니다. 자동 받아쓰기는 시험해 보지 않았습니다.\n\n**Premiere Pro 레이아웃에 익숙하다면 짧은 새 편집에 FilmCraft를 사용해 보세요.** 제작사는 이를 알파라고 부르며, Final Cut Pro에서 그 파일을 열어 보지는 않았습니다."
     },
     "cmp:final-cut-pro:method": {
-      "h": "92b4f38d69d2",
-      "t": "FilmCraft 0.21.1 웹 버전에서 8초 동안 속도가 100%에서 25%로 느려지도록 설정한 클립은 미리보기와 내보낸 MOV 모두에서 정상 속도로 재생됐습니다. 같은 버전에서 자막 두 개를 가져와 새 SRT 파일에 모두 저장했습니다. FCPXML 파일 11개도 읽었습니다.\n\nFilmCraft 클립과 이미지는 Mac 앱을 보여 줍니다.\n\n같은 스크립트로 만든 프로젝트를 Mac에서 Kdenlive, 독립 실행형 FilmCraft Mac 앱, Shotcut으로 열었습니다. 자막은 영상에서 가져왔습니다.\n\nKdenlive의 컬러 휠과 스코프를 함께 확인했습니다. FilmCraft와 Shotcut에서는 스코프를 확인하고 문서에서 컬러 휠을 확인했습니다.\n\n빠진 기능이 있는지 세 편집기의 메뉴와 도구도 살펴봤습니다. Get을 선택하면 FilmCraft 0.21.1 웹 버전이 설치됩니다.\n\nmacOS 26.6.2에서 Chrome 159.0.8154.113으로 데스크톱 앱 외부에서 실행했습니다. FilmCraft는 SRT 자막을 가져와 별도의 SRT 파일로 저장할 수 있습니다.\n\n웹 버전에서 내보낸 MP4와 MOV에는 자막과 소리가 모두 유지됐습니다. 나머지 기능 확인은 제작진의 문서와 공개 소스 코드를 참고했습니다.\n\nFilmCraft의 명령줄 도구로 FilmCraft 편집본 하나를 FCPXML로 내보낸 뒤 FilmCraft에서 다시 열었습니다. Final Cut Pro 13.0.1은 속도 테스트와 같은 편집본의 이미지 캡처에만 사용했으며, Final Cut Pro 프로젝트를 FilmCraft에서 열어 보지는 않았습니다.\n\nShotcut이나 Kdenlive의 음성 인식, Kdenlive의 인물 제거도 사용해 보지 않았습니다. Final Cut Pro은(는) 자체 형식의 기준이므로 호환성에 ‘네이티브 형식’이라고 표시합니다.\n\n종합 등급에는 반영하지 않습니다. 공개 FCPXML 샘플 파일 하나를 Linux의 Shotcut 26.11.15에서 열어 보았지만 열리지 않았습니다.\n\nKdenlive 26.12.0에서 자체 FCPXML 1.13 테스트 프로젝트를 Open, OpenTimelineIO 가져오기, Add Clip, 드래그 앤 드롭 방식으로 열어 보았지만 모두 실패했습니다. Kdenlive 매뉴얼에는 .kdenlive 프로젝트를 여는 Open과 별도의 선택 항목인 OpenTimelineIO 가져오기가 나와 있습니다.\n\nFinal Cut Pro의 기능 정보는 Apple에서, 사용자 의견은 링크된 보고서에서 가져왔습니다. GitHub에서 확인한 공개 사본은 미러이므로 Kdenlive에는 코드 변경 내역 차트가 없습니다.\n\n위의 12월 22일 내보내기 시간은 따로 마친 테스트의 결과이며 여전히 유효합니다. 2026년 12월."
+      "h": "c95a7d41c650",
+      "t": "FilmCraft 0.21.1 웹 버전에서 8초 동안 속도가 100%에서 25%로 느려지도록 설정한 클립은 미리보기와 내보낸 MOV 모두에서 정상 속도로 재생됐습니다. 같은 버전에서 자막 두 개를 가져와 새 SRT 파일에 모두 저장했습니다. FCPXML 파일 11개도 읽었습니다.\n\nFilmCraft 클립과 이미지는 Mac 앱을 보여 줍니다.\n\n같은 스크립트로 만든 프로젝트를 Mac에서 Kdenlive, 독립 실행형 FilmCraft Mac 앱, Shotcut으로 열었습니다. 자막은 영상에서 가져왔습니다.\n\nKdenlive의 컬러 휠과 스코프를 함께 확인했습니다. FilmCraft와 Shotcut에서는 스코프를 확인하고 문서에서 컬러 휠을 확인했습니다.\n\n빠진 기능이 있는지 세 편집기의 메뉴와 도구도 살펴봤습니다. Get을 선택하면 FilmCraft 0.21.1 웹 버전이 설치됩니다.\n\nmacOS 26.6.2에서 Chrome 159.0.8154.113으로 데스크톱 앱 외부에서 실행했습니다. FilmCraft는 SRT 자막을 가져와 별도의 SRT 파일로 저장할 수 있습니다.\n\n웹 버전에서 내보낸 MP4와 MOV에는 자막과 소리가 모두 유지됐습니다. 나머지 기능 확인은 제작진의 문서와 공개 소스 코드를 참고했습니다.\n\nFilmCraft의 명령줄 도구로 FilmCraft 편집본 하나를 FCPXML로 내보낸 뒤 FilmCraft에서 다시 열었습니다. Final Cut Pro 13.0.1은 속도 테스트와 같은 편집본의 이미지 캡처에만 사용했으며, Final Cut Pro 프로젝트를 FilmCraft에서 열어 보지는 않았습니다.\n\nShotcut이나 Kdenlive의 음성 인식, Kdenlive의 인물 제거도 사용해 보지 않았습니다. Final Cut Pro은(는) 자체 형식의 기준이므로 호환성에 ‘네이티브 형식’이라고 표시합니다.\n\n종합 등급에는 반영하지 않습니다. 공개 FCPXML 샘플 파일 하나를 Linux의 Shotcut 26.11.15에서 열어 보았지만 열리지 않았습니다.\n\nKdenlive 26.12.0에서 자체 FCPXML 1.13 테스트 프로젝트를 Open, OpenTimelineIO 가져오기, Add Clip, 드래그 앤 드롭 방식으로 열어 보았지만 모두 실패했습니다. Kdenlive 매뉴얼에는 .kdenlive 프로젝트를 여는 Open과 별도의 선택 항목인 OpenTimelineIO 가져오기가 나와 있습니다.\n\nFinal Cut Pro의 기능 정보는 Apple에서, 사용자 의견은 링크된 보고서에서 가져왔습니다.\n\n위의 12월 22일 내보내기 시간은 따로 마친 테스트의 결과이며 여전히 유효합니다. 2026년 12월."
     },
     "cmp:final-cut-pro:row:magnetic.note": {
       "h": "ec1e9e337b08",
@@ -853,8 +853,8 @@
       "t": "Linux 앱 스토어, 2026년 5월"
     },
     "cmp:final-cut-pro:trial.summary": {
-      "h": "c1f47f90b201",
-      "t": "**Final Cut Pro는 무료 편집기보다 훨씬 빠르게 내보냈습니다.** 1분짜리 영상에 약 6초가 걸렸고, Kdenlive는 17초, Shotcut은 32초, FilmCraft는 74초였습니다.\n\n10분짜리 프로젝트를 열고 그 안에서 이동하는 것은 FilmCraft가 가장 빨랐습니다."
+      "h": "e6c5d9d89e5c",
+      "t": "**Final Cut Pro는 무료 편집기보다 훨씬 빠르게 내보냈습니다.** 1분짜리 영상을 ProRes로 내보내는 데 약 6초가 걸렸고, Kdenlive는 17초, Shotcut은 32초, FilmCraft는 74초였습니다.\n\n10분짜리 프로젝트를 열고 그 안에서 이동하는 것은 FilmCraft가 가장 빨랐습니다."
     },
     "cmp:final-cut-pro:trial.method": {
       "h": "bc658f622c70",
@@ -967,6 +967,26 @@
     "cmp:final-cut-pro:speed[Shotcut]": {
       "h": "513c992f88fc",
       "t": "Shotcut은 CapCut과의 테스트에서 속도 등급을 받았습니다. 그 테스트에는 Final Cut Pro가 포함되지 않았습니다. 등급은 여러 작업을 포괄하며, 이 페이지의 내보내기 시간은 별도 측정입니다. Shotcut의 열기 시간에는 프로젝트가 나타난 뒤 몇 초 동안 계속 표시되는 “Opening” 메시지가 포함됩니다. 그 메시지가 없었다면 Shotcut은 23.9점이 아닌 45.1점을 받았을 것이고, 여전히 D 등급이었을 것입니다."
+    },
+    "orig:final-cut-pro:ch[3].fit": {
+      "h": "fb2893e3e94f",
+      "t": "Linux에서 전체 기능을 갖춘 편집기가 필요할 때"
+    },
+    "orig:final-cut-pro:ch[4].fit": {
+      "h": "b1698dd99176",
+      "t": "영상을 다시 인코딩하지 않고 녹화본을 자르고 싶을 때"
+    },
+    "alt:final-cut-pro:app:filmcraft.rev.bad[3]": {
+      "h": "923c27f2a199",
+      "t": "**이 중에서 내보내기가 가장 느렸습니다.** 1분짜리 ProRes 영상에 약 74초가 걸렸으며, Final Cut Pro는 약 6초였습니다."
+    },
+    "alt:final-cut-pro:app:filmcraft.rev.bad[4]": {
+      "h": "ec8351968a80",
+      "t": "**4K 작업 중 멈출 수 있습니다.** FilmCraft는 4K 클립을 다루는 동안 두 번 멈췄고, 그중 한 번은 내보내기 끝부분에서 발생했습니다."
+    },
+    "alt:final-cut-pro:app:shotcut.rev.bad[3]": {
+      "h": "034ced982e8f",
+      "t": "**종료하기 전에 프로젝트를 닫으세요.** 그렇지 않을 때마다 Shotcut이 강제 종료됐습니다."
     }
   }
 }

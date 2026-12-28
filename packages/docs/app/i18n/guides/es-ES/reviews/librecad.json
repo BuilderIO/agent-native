@@ -69,8 +69,8 @@
       "t": "**Exporta un plano a escala.** Nuestro PDF a 1:50 conservó el tramo medido con precisión al milímetro más cercano."
     },
     "rev:librecad:v.bad[0]": {
-      "h": "e01d8837a937",
-      "t": "**Ninguno de nuestros DWG se abrió.** Incluso DXF que se veían bien en AutoCAD volvieron con cambios."
+      "h": "a18a62a64947",
+      "t": "**Ninguno de nuestros DWG se abrió.** Las preguntas frecuentes de LibreCAD recomiendan el conversor gratuito ODA File Converter para pasarlos a DXF. Revisa el resultado, porque nuestros DXF volvieron con cambios."
     },
     "rev:librecad:v.bad[1]": {
       "h": "8a0643c4b74c",

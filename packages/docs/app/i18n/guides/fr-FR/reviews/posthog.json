@@ -41,8 +41,8 @@
       "t": "**Réfléchissez aux personnes que vous souhaitez suivre.** L’offre gratuite de PostHog vous permet d’enregistrer des groupes selon les actions effectuées, par exemple les personnes qui ont visité la page d’inscription sans terminer leur inscription. Amplitude propose les groupes enregistrés dans son offre Plus.\n\nL’offre gratuite de PostHog propose des parcours de base. Les fonctionnalités avancées, comme le regroupement de pages similaires, nécessitent une offre payante. Vérifiez donc si la vue de base montre le parcours que vous souhaitez suivre."
     },
     "rev:posthog:takeaway": {
-      "h": "bb1966e9644c",
-      "t": "**Choisissez PostHog si les ingénieurs cherchent à résoudre des problèmes dans votre parcours d’inscription.** Ils peuvent consulter les enregistrements, attribuer les erreurs et tester une correction avec un indicateur de fonctionnalité.\n\nAvant de changer d’outil, estimez le coût en fonction de la part d’événements liés à des personnes identifiées.\n\n**Gardez Amplitude si l’équipe s’appuie déjà sur ses tableaux de bord** et si l’offre gratuite répond à vos besoins. Vous pouvez enregistrer davantage de visites gratuitement et vous n’aurez pas à recréer ces graphiques."
+      "h": "f7a0171141fc",
+      "t": "**Choisissez PostHog si les ingénieurs cherchent à résoudre des problèmes dans votre parcours d’inscription.** Ils peuvent consulter les enregistrements, attribuer les erreurs et tester une correction avec un indicateur de fonctionnalité.\n\nAvant de changer d’outil, estimez le coût en fonction de la part d’événements liés à des personnes identifiées. Dans PostHog auto-hébergé, chaque événement importé indiquait la version du système d’exploitation de l’outil d’importation au lieu de celle du visiteur.\n\n**Gardez Amplitude si l’équipe s’appuie déjà sur ses tableaux de bord** et si l’offre gratuite répond à vos besoins. Vous pouvez enregistrer davantage de visites gratuitement et vous n’aurez pas à recréer ces graphiques."
     },
     "rev:posthog:feedback": {
       "h": "7005c5c2166b",
@@ -453,8 +453,8 @@
       "t": "Les deux permettent d’ouvrir le profil d’une personne et d’afficher ses événements. Amplitude les regroupe par session, du plus récent au plus ancien. PostHog permet aussi de les rechercher et de les filtrer."
     },
     "rev:posthog:perf": {
-      "h": "9a2cd42072f0",
-      "t": "PostHog Cloud a ouvert les rapports de tendances et de rétention en environ 1,8 seconde chacun. Amplitude a mis environ 3,3 secondes pour chacun. L'entonnoir en trois étapes a pris environ 1,5 seconde dans Amplitude et 1,8 seconde dans PostHog Cloud."
+      "h": "d1c69d2ea1b9",
+      "t": "PostHog Cloud a ouvert plus vite la tendance quotidienne et le rapport de rétention. Amplitude a ouvert un peu plus vite l'entonnoir en trois étapes."
     },
     "hl:posthog[0].text": {
       "h": "aeebf4557278",

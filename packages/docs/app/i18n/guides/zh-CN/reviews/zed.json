@@ -45,8 +45,8 @@
       "t": "**如果您经常同时编辑多个文件，不妨试试 Zed**，或者想在代码旁使用 Claude Code 或 Codex，也可以试试。**如果您需要笔记本、合并编辑器，或某个无法替代的扩展，请继续使用 VS Code。**如果您会想念 Cursor 的 Tab 建议功能，就继续用 Cursor。\n\n在 Zed 中打开一个实际项目用一周，记下每次需要切回其他应用的情况。"
     },
     "rev:zed:feedback": {
-      "h": "05fcd98af65a",
-      "t": "评分比较的是 Zed 和 VS Code。我们用这两款 Mac 应用编辑文件、在终端运行程序、调试、检查 Git 更改并解决合并冲突。\n\n其他功能的信息来自文档和公开代码。关于从 Cursor 切换的建议，则参考了 Cursor 的文档、图片和用户反馈。\n\n开发活跃度按有日期的公开版本发布情况统计，时间范围为 2025 年 12 月至 2026 年 11 月。关于 Zed 运行速度的说法来自用户反馈。"
+      "h": "3a4395ea33ed",
+      "t": "评分比较的是 Zed 和 VS Code。我们用这两款 Mac 应用编辑文件、在终端运行程序、调试、检查 Git 更改并解决合并冲突。\n\n其他功能的信息来自文档和公开代码。关于从 Cursor 切换的建议，则参考了 Cursor 的文档、图片和用户反馈。\n\n关于 Zed 运行速度的说法来自用户反馈。"
     },
     "rev:zed:desc": {
       "h": "5a0bf8250836",
@@ -89,8 +89,8 @@
       "t": "Zed 中打开了排期项目，中间显示 round-robin.ts 代码，右侧显示项目文件"
     },
     "rev:zed:perf": {
-      "h": "496a02263bba",
-      "t": "**在三项大文件任务中，Zed 都快得多。** VS Code 第二，Cursor 其次，VS Code (OSS) 是四者中最慢的。"
+      "h": "3ced30af05fc",
+      "t": "**Zed 最先完成全部三项大文件编辑**，其次是 Microsoft 的 VS Code、Cursor 和 VS Code (OSS)。这些编辑无需登录即可完成。该评级不反映 Tab 提供代码建议或智能体完成任务的速度。"
     },
     "rev:zed:method[0][0]": {
       "h": "a92319ca80eb",
@@ -697,8 +697,8 @@
       "t": "用于基于相同开放核心构建的桌面应用"
     },
     "orig:vs-code:perf.summary": {
-      "h": "496a02263bba",
-      "t": "**在三项大文件任务中，Zed 都快得多。** VS Code 第二，Cursor 其次，VS Code (OSS) 是四者中最慢的。"
+      "h": "3ced30af05fc",
+      "t": "**Zed 最先完成全部三项大文件编辑**，其次是 Microsoft 的 VS Code、Cursor 和 VS Code (OSS)。这些编辑无需登录即可完成。该评级不反映 Tab 提供代码建议或智能体完成任务的速度。"
     },
     "orig:vs-code:perf.scope": {
       "h": "cd6454198007",

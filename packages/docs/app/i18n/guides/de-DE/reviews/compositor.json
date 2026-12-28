@@ -409,8 +409,8 @@
       "t": "Compositors Code liest Gradationskurven-Einstellungen aus. In unserer Beispieldatei war jedoch kein sichtbarer Unterschied festzustellen. Beim PSD-Export lässt Compositor Einstellungsebenen außerdem weg."
     },
     "rev:compositor:note:smart-filters": {
-      "h": "9055b0177b27",
-      "t": "In Photoshop bleiben Smart Objects und Filter bearbeitbar. Compositor wandelt importierte Smart Objects in einfache Pixelebenen um."
+      "h": "cbbdae994797",
+      "t": "Eine Filterebene mit Gaußschem Weichzeichner blieb bearbeitbar, nachdem wir die Datei in Compositor 2.2.1 für Mac gespeichert, die App beendet und die Datei erneut geöffnet hatten. Wir haben nur diesen Filter ausprobiert. Importierte Smart Objects aus Photoshop werden zu Pixelebenen."
     },
     "rev:compositor:note:history": {
       "h": "ef4a7290d06a",
@@ -681,8 +681,8 @@
       "t": "OSXDaily, 2026"
     },
     "rev:compositor:method[6][0]": {
-      "h": "cc1f058044a1",
-      "t": "Für das Freistellen und Entfernen von Objekten behielten wir die Standardeinstellungen bei. Beim Freistellen probierten wir außerdem „Advanced“ aus. Diese Ergebnisse fließen nicht in die Bewertung der Funktionen ein. "
+      "h": "da5df6de8837",
+      "t": "Für das Freistellen und Entfernen von Objekten behielten wir die Standardeinstellungen bei. Beim Freistellen probierten wir außerdem „Advanced“ aus. In der Funktionsnote zählt ein nur teilweise funktionierendes Werkzeug halb."
     },
     "rev:compositor:method[6][1]": {
       "h": "4aa70c3663f9",

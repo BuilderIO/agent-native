@@ -7,10 +7,10 @@ export const dropbox: OriginalGuide = {
   name: "Dropbox",
   icon: "/store-preview/brands/dropbox.png",
   window: {
-    src: "/store-preview/guides/dropbox/search-name.png",
-    width: 883,
-    height: 774,
-    alt: "Dropbox showing Packing list.csv in the search results",
+    src: "/store-preview/guides/dropbox/garden-club-files.png",
+    width: 881,
+    height: 768,
+    alt: "Dropbox showing ten files in the Garden Club folder in list view.",
   },
   slides: [
     {

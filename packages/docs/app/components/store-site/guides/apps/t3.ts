@@ -11,11 +11,11 @@ export const t3: AppGuide = {
   path: "/apps/reviews/t3/",
   quickTake:
     "Use **T3 Code** to answer agents from your phone while your computer stays awake.",
-  title: "T3 Code review 2027: Can it replace Conductor?",
+  title: "T3 Code review 2027: Claude Code and Codex in one app",
   description:
     "T3 Code brings your coding agents into one inbox. You can follow their work from your phone, but your computer has to stay on.",
   intro:
-    "T3 Code is a free inbox for coding agents, with phone apps to check in from away. **What keeps the work going once you close your laptop?**",
+    "T3 Code is a free inbox for coding agents, with phone apps to check in from away. Agent-Native Desktop, which we make, is built on T3 Code. **What keeps the work going once you close your laptop?**",
   verdict: {
     intro:
       "Separate coding jobs in **T3 Code** can change the same files. Choose a new worktree to keep edits apart.",
@@ -32,7 +32,7 @@ export const t3: AppGuide = {
   },
   edition:
     "Checked December 2026 · T3 Code 0.1.17 (Beta) · Mac, Windows and Linux",
-  choice: "A free, open-source alternative to Conductor",
+  choice: "Claude Code and Codex in one app",
   reason:
     "T3 Code lets you change agents in the middle of a job and carry on from your phone. **It runs on Mac, Windows and Linux, with iPhone and Android apps.**",
   window: {
@@ -331,7 +331,7 @@ export const t3: AppGuide = {
     },
   },
   takeaway:
-    "**Switch to T3 Code if you work on Windows or Linux**, carry an Android phone, or want an open-source app you can change.\n\n**Stay with Conductor if you want agents running in the cloud** without looking after a machine, or like having the last steps before a merge laid out for you.\n\nBoth are free on your own computer, so you can try T3 Code for a week before you decide.\n\nAgent-Native Desktop, which we make, is built on T3 Code.",
+    "**Switch to T3 Code if you work on Windows or Linux**, carry an Android phone, or want an open-source app you can change.\n\n**Stay with Conductor if you want agents running in the cloud** without looking after a machine, or like having the last steps before a merge laid out for you.\n\nBoth are free on your own computer, so you can try T3 Code for a week before you decide.",
   activity:
     "**T3 Code shipped an update every full month from April through November 2026.** It first came out in March. Conductor shipped updates in all twelve months checked.",
   method: [
@@ -343,9 +343,6 @@ export const t3: AppGuide = {
     ],
     [
       "We compared the apps that manage the work. We didn’t grade the code written by the agents you connect.",
-    ],
-    [
-      "For Development we checked dated releases from December 2025 through November 2026. We counted only full months after each app’s first release.",
     ],
     [
       "A Claude model wrote this review, a GPT model edited it, and Gemini and Muse models helped sort the user reviews. Conductor is now part of Meta, which also makes Muse, and Anthropic, Google and OpenAI have their own apps for running coding agents.",

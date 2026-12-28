@@ -260,8 +260,8 @@ export const loom: GuideData = {
     [
       "Can I download my videos from Loom’s free plan?",
       "**No.** Loom’s free Starter plan doesn’t include downloads, so check that before you plan a move.",
-      "ScreenOtter’s Loom review, December 10, 2026. ScreenOtter makes a rival recorder",
-      "https://screenotter.com/blog/loom-review",
+      "Loom’s pricing page",
+      "https://www.atlassian.com/software/loom/pricing",
     ],
     [
       "Is Agent-Native Clips finished?",

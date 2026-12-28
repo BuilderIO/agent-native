@@ -6,7 +6,6 @@ import {
 import {
   clipSlide,
   squooshFormatsLimits,
-  squooshManyImages,
   squooshQuality,
   squooshResize,
   squooshTransparent,
@@ -258,12 +257,14 @@ export const squoosh: AppGuide = {
             {
               label: "Squoosh",
               detail: "with the mod",
-              ...workflowImage(squooshBatch),
+              src: squooshBatch.alone.poster,
+              alt: "Squoosh compressed three photos from 2.06 MB to 558 kB.",
+              width: squooshBatch.width,
+              height: squooshBatch.height,
             },
           ],
         },
       ],
-      clip: squooshManyImages,
       credit: [
         "Shown with our ",
         {

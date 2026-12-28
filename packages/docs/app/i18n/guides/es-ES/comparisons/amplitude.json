@@ -637,8 +637,8 @@
       "t": "Imágenes de Umami: datos de ejemplo de una tienda de muebles ficticia."
     },
     "orig:amplitude:perf.summary": {
-      "h": "9a2cd42072f0",
-      "t": "PostHog Cloud abrió los informes de tendencias y de retención en unos 1,8 segundos cada uno. Amplitude tardó unos 3,3 segundos en cada uno. El embudo de tres pasos tardó unos 1,5 segundos en Amplitude y 1,8 segundos en PostHog Cloud."
+      "h": "d1c69d2ea1b9",
+      "t": "PostHog Cloud abrió antes la tendencia diaria y el informe de retención. Amplitude abrió el embudo de tres pasos un poco antes."
     },
     "orig:amplitude:perf.scope": {
       "h": "d63962c323e7",
@@ -661,8 +661,8 @@
       "t": "Mediana de tres rondas por tarea · Mac · 27 de diciembre de 2026"
     },
     "cmp:amplitude:trial.summary": {
-      "h": "9a2cd42072f0",
-      "t": "PostHog Cloud abrió los informes de tendencias y de retención en unos 1,8 segundos cada uno. Amplitude tardó unos 3,3 segundos en cada uno. El embudo de tres pasos tardó unos 1,5 segundos en Amplitude y 1,8 segundos en PostHog Cloud."
+      "h": "d1c69d2ea1b9",
+      "t": "PostHog Cloud abrió antes la tendencia diaria y el informe de retención. Amplitude abrió el embudo de tres pasos un poco antes."
     },
     "cmp:amplitude:trial.method": {
       "h": "378a7f8123f0",
@@ -685,8 +685,8 @@
       "t": "Espera mediana en cinco rondas · 27 de diciembre de 2026"
     },
     "cmp:amplitude:add[0].summary": {
-      "h": "b16c5d601dd8",
-      "t": "**Los dos quedaron muy cerca, con PostHog algo más rápido** al abrir la tabla de páginas y el embudo de registro. Con la décima parte de los datos, Umami fue más rápido en las tres tareas.\n\nEstos resultados son de las versiones autoalojadas."
+      "h": "497e08a03c4f",
+      "t": "**PostHog y Umami autoalojados quedaron muy cerca, con PostHog algo más rápido** al abrir la tabla de páginas y el embudo de registro. Con la décima parte de los datos, Umami fue más rápido en las tres tareas."
     },
     "cmp:amplitude:add[0].method": {
       "h": "3f687e84ce70",

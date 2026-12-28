@@ -105,8 +105,8 @@
       "t": "Las 20 grabaciones son fragmentos de cinco segundos de una colección pública creada para investigar el reconocimiento de sonidos. Las 20 grabaciones que editamos en la versión web se abrieron en Audition con los cambios intactos."
     },
     "rev:soundcraft:method[1][0]": {
-      "h": "c1968d36ea26",
-      "t": "En un Mac mezclamos seis clips con la voz de un narrador y tres piezas musicales. Creamos los archivos separados de voz y música con la herramienta de línea de comandos de SoundCraft, y coincidían con la mezcla tal como estaba antes de subir la sonoridad."
+      "h": "84ad46e497ef",
+      "t": "Con Surge XT instalado, recargamos SoundCraft 0.21.0 en Agent-Native. Sus listas de VST3 y CLAP estaban vacías. En un Mac mezclamos seis clips con la voz de un narrador y tres piezas musicales. Creamos los archivos separados de voz y música con la herramienta de línea de comandos de SoundCraft, y coincidían con la mezcla tal como estaba antes de subir la sonoridad."
     },
     "rev:soundcraft:method[2][0]": {
       "h": "46be9d89b39b",
@@ -301,8 +301,8 @@
       "t": "¿Puede SoundCraft ejecutar mis plugins?"
     },
     "rev:soundcraft:qa[2][1]": {
-      "h": "a5809452470c",
-      "t": "**La app de escritorio de su propio sitio enumera compatibilidad con VST3, CLAP y Audio Units.** No hemos probado ningún complemento allí ni en la versión Agent-Native."
+      "h": "d157cb48baf6",
+      "t": "**Conserva Audition si dependes de plug-ins.** SoundCraft en Agent-Native no mostraba plug-ins VST3 ni CLAP. El creador enumera VST3, CLAP y Audio Units para su aplicación de escritorio independiente."
     },
     "rev:soundcraft:qa[2][2]": {
       "h": "c9ba9fa8ea83",

@@ -156,26 +156,6 @@
       "h": "7699e2e2189d",
       "t": "WordCraft 0.21.0 中的 Open Studio Handbook 範本。點 Why share a studio? 標題，選 Center align 把標題置中到頁面，再點 Left align 回到左邊距。最後一點把游標放回標題。"
     },
-    "alt:google-docs:app:wordcraft.slides[3].alt": {
-      "h": "557798b1e2b6",
-      "t": "WordCraft 0.21.0 中一份虛構四行 Harbor 清單備忘錄。選三行清單點 Bullets，把它們變成縮排項目清單，再點 Bullets 還原成普通行。"
-    },
-    "alt:google-docs:app:wordcraft.slides[3].clip.alt": {
-      "h": "557798b1e2b6",
-      "t": "WordCraft 0.21.0 中一份虛構四行 Harbor 清單備忘錄。選三行清單點 Bullets，把它們變成縮排項目清單，再點 Bullets 還原成普通行。"
-    },
-    "alt:google-docs:app:wordcraft.slides[4].alt": {
-      "h": "c8fdaeeaf7c5",
-      "t": "WordCraft 中一份帶修訂追蹤和留言的攝影合約"
-    },
-    "alt:google-docs:app:wordcraft.slides[5].alt": {
-      "h": "a7870ccd7a51",
-      "t": "WordCraft 中一篇帶方程式的研究論文"
-    },
-    "alt:google-docs:app:wordcraft.slides[6].alt": {
-      "h": "564dd1dd5b34",
-      "t": "WordCraft 中一份帶寬幅星雲照片的電子報"
-    },
     "alt:google-docs:app:wordcraft.rev.intro": {
       "h": "f35c32a0fd92",
       "t": "WordCraft 適合需要編號圖表、註腳和參考書目的報告。Get 會安裝網頁版編輯器，我們能儲存 Word 檔案，卻無法匯出 PDF。"
@@ -369,8 +349,8 @@
       "t": "LibreOffice 的授權頁面"
     },
     "alt:google-docs:app:onlyoffice.intro": {
-      "h": "a5fa15c2e2b6",
-      "t": "ONLYOFFICE 是免費的電腦辦公套件，也能**連接雲端服務或您自己的伺服器**。"
+      "h": "de496920128f",
+      "t": "ONLYOFFICE 是免費的電腦辦公套件，也能**連接開發商提供的免費雲端（2 GB）或您自己的伺服器**。"
     },
     "alt:google-docs:app:onlyoffice.slides[0].alt": {
       "h": "ef25646b1b68",
@@ -569,8 +549,8 @@
       "t": "我可以帶著草稿一起使用嗎？"
     },
     "alt:google-docs:compat.body": {
-      "h": "d7566a203a9d",
-      "t": "**先處理留言和建議。**它們在下載時帶過去得多好，我們尚未測試。"
+      "h": "ef2c909872b2",
+      "t": "**留言和建議可以一起帶過去。** 在我們的測試中，一則留言、一項插入建議與一項刪除建議在四款應用程式中仍可正常運作。我們未測試回覆或已解決的留言，請先處理那些。"
     },
     "alt:google-docs:compat.evidence": {
       "h": "284631ccd89c",
@@ -737,8 +717,8 @@
       "t": "五款都能在整份文件中給標題換樣式。Google Docs 用其內建標題和標題來做。"
     },
     "cmp:google-docs:row:live-coauthoring.note": {
-      "h": "7da7d9f1e57c",
-      "t": "Google Docs 讓每個人在同一份文件中打字。ONLYOFFICE 透過其雲端或你自己的伺服器提供這點，不是只靠免費桌面應用程式。WordCraft、LibreOffice Writer 和 GenOffice Docs 中，你來回傳檔案。"
+      "h": "7522036c32db",
+      "t": "Google Docs 讓每個人在同一份文件中打字。ONLYOFFICE 透過自家的免費 2 GB 雲端或你自己的伺服器提供這點，無法單靠免費桌面應用程式實現。在 WordCraft、LibreOffice Writer 和 GenOffice Docs 中，你需要來回傳送檔案。"
     },
     "cmp:google-docs:row:comments.note": {
       "h": "8e589a0de871",
@@ -997,8 +977,8 @@
       "t": "我能把我的文件帶走嗎？"
     },
     "cmp:google-docs:qa[1][1]": {
-      "h": "f9829b5e50d7",
-      "t": "**可以。Google Docs 能把文件下載為 Word 檔案**，四款應用程式都能開啟那些。要一次搬全部，Google Takeout 能匯出你的整個 Drive。先處理未決留言和建議，因為它們帶過去得多好我們尚未測試。"
+      "h": "3145233b3935",
+      "t": "**可以。Google Docs 能把文件下載為 Word 檔案**，四款應用程式都能開啟那些。要一次搬全部，Google Takeout 能匯出你的整個 Drive。在我們的測試中，一則留言與兩項建議有一起帶過去，而且在四款應用程式中仍可正常運作。我們未測試回覆或已解決的留言，請先處理那些。"
     },
     "cmp:google-docs:qa[1][2]": {
       "h": "834ccb921cb1",
@@ -1061,8 +1041,8 @@
       "t": "編輯並儲存一個 116,000 字詞的 Word 檔案"
     },
     "cmp:google-docs:trial.summary": {
-      "h": "7cb7bfc0bea2",
-      "t": "**在 Mac 上，把一個詞取代 3,599 次、復原、儲存 Word 檔案，WordCraft 和 LibreOffice Writer 都比 Google Docs 快。**取代和儲存以 LibreOffice Writer 最快，復原以 WordCraft 最快。我們原本也打算測貼上，但在網頁版 WordCraft 0.21.0 中，兩次用 Command-V 貼上後頁面都是空白。"
+      "h": "b4418ca68867",
+      "t": "**在 Mac 上，把一個詞取代 3,599 次、復原、儲存 Word 檔案，WordCraft 和 LibreOffice Writer 都比 Google Docs 快。**取代和儲存以 LibreOffice Writer 最快，復原以 WordCraft 最快。我們排除了貼上測試，因為在開發者發布的 WordCraft 網頁版中，文字沒有顯示。在透過 Get 安裝的版本中，用 Command-V 貼上一行純文字則正常運作。"
     },
     "cmp:google-docs:trial.method": {
       "h": "4afb1eaa7405",
@@ -1087,6 +1067,22 @@
     "cmp:google-docs:add[0].method": {
       "h": "70ea7bbe3e89",
       "t": "2026年12月27日，我們在一台配備 M4 晶片、16 GB 記憶體的 Mac 上測量 Chrome 中的 Google Docs、LibreOffice Writer 26.8.4.1、ONLYOFFICE 10.0.0 和 GenOffice Docs 0.14.1121。四款應用程式開啟同一個 Word 檔案，內含 3,600 個短段落、約 116,000 個單字。Google Docs 在線上運作。我們把「glacier」取代為「icefield」，復原，再把取代後的文字儲存為 Word 檔。取代從按下 Replace All 開始計時，復原從按下鍵盤快速鍵開始。兩者都在螢幕最後一次大變化時結束，之後靜止的十秒不計入。儲存從點擊開始，到整個檔案寫入磁碟結束。我們檢查了全部 24 個儲存檔中的單字。第 1 和第 3 輪依此順序執行，第 2 輪順序相反。每項工作取中間的時間。"
+    },
+    "orig:google-docs:ch[0].fit": {
+      "h": "dd3f02615382",
+      "t": "適合多人協作編輯的開源端對端加密文件；提供免費公開伺服器"
+    },
+    "alt:google-docs:app:wordcraft.slides[3].alt": {
+      "h": "c8fdaeeaf7c5",
+      "t": "WordCraft 中一份帶修訂追蹤和留言的攝影合約"
+    },
+    "alt:google-docs:app:wordcraft.slides[4].alt": {
+      "h": "a7870ccd7a51",
+      "t": "WordCraft 中一篇帶方程式的研究論文"
+    },
+    "alt:google-docs:app:wordcraft.slides[5].alt": {
+      "h": "564dd1dd5b34",
+      "t": "WordCraft 中一份帶寬幅星雲照片的電子報"
     }
   }
 }

@@ -261,16 +261,6 @@ const siteClips: Record<string, ModClip> = {
     },
   },
   "squoosh-batch-compression": squooshBatch,
-  "squoosh-crop-freely": {
-    src: "/store-preview/mods/squoosh-crop-freely.mp4?v=24d1f2de82",
-    width: 1280,
-    height: 800,
-    alone: {
-      poster:
-        "/store-preview/mods/squoosh-crop-freely-result.webp?v=25b375c82a",
-      alt: "In Squoosh, a mountain photo is cropped to a 640 by 440 section of the ridge, then restored.",
-    },
-  },
   "squoosh-limit-size": squooshLimit,
   "vectorcraft-flag-fractional-edges": {
     src: "/store-preview/mods/vectorcraft-flag-fractional-edges.mp4?v=5f6615f2fb",
@@ -322,16 +312,6 @@ const siteClips: Record<string, ModClip> = {
     },
   },
   "lightcraft-blink-compare": lightcraftBlinkCompare,
-  "pdfcraft-agent-mentions": {
-    src: "/store-preview/mods/pdfcraft-agent-mentions.mp4?v=c4495995ad",
-    width: 1280,
-    height: 800,
-    alone: {
-      poster:
-        "/store-preview/mods/pdfcraft-agent-mentions-result.webp?v=4da606b8a9",
-      alt: "A contract clause in PdfCraft. In the Comments panel, a comment tags @Claude asking what would trigger a renewal, and the comment posts to the thread.",
-    },
-  },
   "pdfcraft-find-blanks": {
     src: "/store-preview/mods/pdfcraft-find-blanks.mp4?v=5dc700228f",
     width: 1280,
@@ -903,16 +883,6 @@ const siteClips: Record<string, ModClip> = {
       alt: "A made-up Harbor fares note in StackEdit, with the text next to its preview. Pasted spreadsheet cells become a table, then undo removes it.",
     },
   },
-  "pdfcraft-interleave-scans": {
-    src: "/store-preview/mods/pdfcraft-interleave-scans.mp4?v=579cd536cd",
-    width: 1280,
-    height: 800,
-    alone: {
-      poster:
-        "/store-preview/mods/pdfcraft-interleave-scans-result.webp?v=3041ef5b38",
-      alt: "A made-up Harbor PDF in PdfCraft. Interleave scans previews how three front pages and three reversed back pages will alternate into a six-page file, creates the combined file, and closes it without saving.",
-    },
-  },
   "opendesign-check-tap-targets": {
     src: "/store-preview/mods/opendesign-check-tap-targets.mp4?v=9df47d973f",
     width: 1280,
@@ -1158,16 +1128,6 @@ const siteClips: Record<string, ModClip> = {
       poster:
         "/store-preview/mods/audacity-detect-plosives-result.webp?v=103c28e905",
       alt: "In Audacity, the Detect plosives mod labels three low thumps in a synthetic voice recording. Undo removes the labels and restores the waveform view.",
-    },
-  },
-  "audacity-tame-sibilance": {
-    src: "/store-preview/mods/audacity-tame-sibilance.mp4?v=6a07be4158",
-    width: 1280,
-    height: 800,
-    alone: {
-      poster:
-        "/store-preview/mods/audacity-tame-sibilance-result.webp?v=c1bb960a4b",
-      alt: "In Audacity, Tame sibilance softens three harsh sibilant bursts in synthetic harmonic voice tones. Undo restores the original waveform.",
     },
   },
 };

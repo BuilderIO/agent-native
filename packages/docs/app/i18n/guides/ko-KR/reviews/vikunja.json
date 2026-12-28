@@ -109,8 +109,8 @@
       "t": "가져올 항목"
     },
     "rev:vikunja:compat.table.takeaway": {
-      "h": "9bbd4aa84447",
-      "t": "**CSV 가져오기에 의존하기 전에 날짜와 우선순위를 확인하세요.** 6개 마감일 중 2개만 유지되었고, 우선순위는 반대로 바뀌었습니다."
+      "h": "e8a15714489e",
+      "t": "**마감일은 CSV 가져오기에 맡기지 마세요.** Todoist에 입력한 날짜 16개 중 올바르게 들어온 것은 없었고, 우선순위는 반대로 바뀌었습니다. 손실의 일부는 반복 작업의 다음 날짜를 빼놓는 Todoist 내보내기 때문입니다. ‘매주 금요일’은 날짜와 반복 설정이 모두 사라졌습니다. 날짜가 없는 템플릿 10개를 열었을 때는 작업 제목이 모두 들어왔습니다."
     },
     "rev:vikunja:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -129,12 +129,12 @@
       "t": "자체 호스팅 서버에서는 Vikunja의 Todoist 가져오기 도구가 기본적으로 꺼져 있습니다. 서버 관리자가 Todoist에 등록하고 활성화해야 합니다. 저희는 이 경로를 시도하지 않았습니다."
     },
     "rev:vikunja:compat.table.row[1].c[0]": {
-      "h": "d41f2804a855",
-      "t": "일부 날짜 누락"
+      "h": "91dea5418caf",
+      "t": "마감일 누락 또는 오류"
     },
     "rev:vikunja:compat.table.row[1].c[1]": {
-      "h": "53f679f840d9",
-      "t": "별도의 2행 샘플에서 제목과 마감일 열을 선택하고 우선순위를 비워 두면 작업 이름과 일반 날짜가 모두 유지됐습니다. @Rooms는 제목에 남았고, **“every Friday”에서는 날짜와 반복이 모두 사라졌습니다.**"
+      "h": "5aaec6e5e2be",
+      "t": "별도의 2행 샘플에서 제목과 마감일 열을 선택하고 우선순위를 비워 두면 두 작업 이름이 유지됐습니다. @Rooms는 제목에 남았고, **“every Friday”에서는 날짜와 반복이 모두 사라졌습니다.**"
     },
     "rev:vikunja:story:sharing-in-vikunja.heading": {
       "h": "8ca830222fe8",
@@ -361,8 +361,8 @@
       "t": "Todoist 무료 플랜에서는 3개까지 저장할 수 있습니다."
     },
     "rev:vikunja:note:import": {
-      "h": "84d0b92365c9",
-      "t": "Todoist는 CSV 파일과 Microsoft To Do 목록을 허용합니다. 자체 호스팅 서버에서는 Vikunja의 Todoist 가져오기 도구가 기본적으로 꺼져 있습니다. 서버 관리자가 Todoist에 등록하고 활성화해야 합니다. Vikunja는 저희 Todoist CSV를 가져왔지만 마감일 4개를 잃고 우선순위를 반대로 바꿨습니다."
+      "h": "1dfc96a5aa0c",
+      "t": "Todoist는 CSV 파일과 Microsoft To Do 목록을 허용합니다. 자체 호스팅 서버에서는 Vikunja의 Todoist 가져오기 도구가 기본적으로 꺼져 있습니다. 서버 관리자가 Todoist에 등록하고 활성화해야 합니다. Vikunja는 저희 Todoist CSV를 가져왔지만 올바르게 들어온 마감일은 없었고 우선순위를 반대로 바꿨습니다."
     },
     "orig:todoist:plans": {
       "h": "a02571f881b4",
@@ -433,8 +433,8 @@
       "t": "Autumn Launch 프로젝트 목록이 있는 셀프 호스팅 Vikunja 2.9.1에서 Share this project가 읽기 전용 권한으로 설정된 링크 공유 대화상자를 열고, Cancel을 누르면 대화상자가 닫혀 프로젝트 목록으로 돌아갑니다"
     },
     "rev:vikunja:story:repeating-in-vikunja.clip.alt": {
-      "h": "c69cfa268cd4",
-      "t": "가상의 Studio upkeep 목록이 있는 셀프 호스팅 Vikunja 2.9.1에서 Water studio ferns every 2 weeks를 입력하면 2시간 안에 마감인 작업이 만들어지고, 세부 정보를 열면 Repeat Every 2 weeks가 나타나며, 삭제하면 목록으로 복원됩니다"
+      "h": "6a12207e4538",
+      "t": "Vikunja의 작업 세부 정보는 작업이 2주마다 반복됨을 보여 줍니다."
     },
     "rev:vikunja:quickTake": {
       "h": "15fc118ff564",

@@ -5,8 +5,8 @@
       "t": "**ループに合わせて歌っていますか？** openDAW の Web サイトでは声を録音できますが、Get でインストールする版にはその機能がありません。"
     },
     "alt:ableton-live:quickTake": {
-      "h": "751c58031a70",
-      "t": "**openDAW** はブラウザでのループスケッチや授業に。**Helio** はスマホでメロディを始めます。**Ableton Live** はボーカルのコンピングと VST 用に残ります。"
+      "h": "7a8db4883418",
+      "t": "内蔵音源を試すなら **openDAW** がおすすめです。ボーカルを録音するにはウェブサイトを使ってください。VST のパートはオーディオとして取り込みます。"
     },
     "alt:ableton-live:overview": {
       "h": "b7d362996d65",
@@ -357,8 +357,8 @@
       "t": "**どちらの無料アプリも Live Sets (.als) を開けません。** 完成したサウンドにはオーディオを、書き直したいパートには MIDI を書き出してください。"
     },
     "alt:ableton-live:compat.table.caption": {
-      "h": "d9ea629efe59",
-      "t": "Helio では空の Live Set を選択できましたが、開くことはできませんでした。Live からエクスポートされた MIDI はまだテストしていません。"
+      "h": "b59dd3d8eeef",
+      "t": "Helio では空の Live Set を選択できましたが、開くことはできませんでした。Live からエクスポートした短い MIDI メロディは、8音すべてが Helio に取り込まれました。"
     },
     "alt:ableton-live:compat.table.col[0]": {
       "h": "ef0fe3b2c1c6",
@@ -507,14 +507,6 @@
     "cmp:ableton-live:row:arpeggios.note": {
       "h": "a056b2c66ed8",
       "t": "openDAW には、押さえたコードを1ノートずつ再生する Arpeggio デバイスがあります。Helio 向け Arpeggio patterns Mod は、選択したコードに5つのパターンを試行します。"
-    },
-    "cmp:ableton-live:row:linux.note": {
-      "h": "c9bf2349b0a1",
-      "t": "openDAW はそこではブラウザで動作します。一部の人々は Wine 経由で Linux 上で Ableton Live を実行しますが、Ableton 自身は提供していません。"
-    },
-    "cmp:ableton-live:row:phone.note": {
-      "h": "bb27a4c106cc",
-      "t": "openDAW にはパソコンの画面が必要です。"
     },
     "cmp:ableton-live:fb[0].love": {
       "h": "f20e7146bf90",
@@ -667,6 +659,26 @@
     "cmp:ableton-live:gridIntro": {
       "h": "8618928886f2",
       "t": "**ここで音声録音、テイクのコンピング、VST プラグインを1つのスタジオにまとめているのは Ableton Live だけです。** 3つとも音符の編集、オートメーションの描画、完成したミックスの書き出しができます。\n\nopenDAW はブラウザーでループ起動とオーディオのワープに対応していますが、録音できるのはウェブサイト版だけで、VST は読み込めません。Helio はスマートフォンで動作し、パソコンでは VST を使えますが、扱えるのは MIDI の音符で、録音したオーディオには対応していません。"
+    },
+    "orig:ableton-live:ch[0].fit": {
+      "h": "493756abe326",
+      "t": "Mac での曲作り向け（無料、オープンソースではない）"
+    },
+    "orig:ableton-live:ch[1].fit": {
+      "h": "c9f8231d8efe",
+      "t": "Windows、Mac、Linux でのビート制作や MIDI 向け（無料・オープンソース）"
+    },
+    "orig:ableton-live:ch[2].fit": {
+      "h": "ea7ef870748a",
+      "t": "VST プラグイン対応の本格的なスタジオ向け（無料、オープンソースではない）"
+    },
+    "cmp:ableton-live:row:instruments.note": {
+      "h": "1017cb7ea3f2",
+      "t": "Helio にはピアノと、手持ちの音を鳴らす SoundFont プレーヤーがあります。"
+    },
+    "cmp:ableton-live:row:effects.note": {
+      "h": "770896ff4ff4",
+      "t": "Helio には独自のエフェクトがありません。エフェクトは VST プラグインで追加します。"
     }
   }
 }

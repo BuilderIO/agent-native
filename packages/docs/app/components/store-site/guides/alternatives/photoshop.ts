@@ -266,7 +266,7 @@ export const photoshopAlternatives: AlternativesGuide = {
           },
           {
             q: "Will Compositor open all my PSDs?",
-            a: "Compositor 2.1.1 rejected our 32-bit PSDs and flattened Smart Objects in both small samples that used them. Read the import warnings before working on a copy.\n\nThe code accepts 8-bit and 16-bit RGB or CMYK files but rejects grayscale. The README still lists only 8-bit RGB.",
+            a: "**No.** Compositor rejected our 32-bit PSDs and flattened Smart Objects in both samples that contained them. Check the import warnings and keep your original PSD.",
             sources: [
               [
                 "What Compositor imports",
@@ -284,7 +284,7 @@ export const photoshopAlternatives: AlternativesGuide = {
           },
           {
             q: "Can Compositor edit RAW photos?",
-            a: "Compositor documents RAW development, but we haven’t opened a RAW file. In Compositor 1.9.5 for Mac, we used the Camera Raw filter on a synthetic image. Setting Exposure to +1 brightened the exported pixels and −1 darkened them. At zero and after Undo, the pixels matched the original.",
+            a: "**Yes.** On a Mac, open the RAW file with Compositor, adjust the exposure in Develop and import it to keep editing. This worked with a Sony A7 III .ARW file.",
             sources: [
               [
                 "Opening RAW photos",

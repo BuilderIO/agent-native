@@ -45,8 +45,8 @@
       "t": "**SolidCraft 適合你要列印的新零件。**草圖可繼續編輯，它也可以匯出 STL、3MF 和多視圖圖紙。\n\n對於嗜好專案，SOLIDWORKS 也提供每年 48 美元的 Makers 版。商業版 SOLIDWORKS 無法打開 Makers 原生檔案。\n\n**如果客戶需要修改你的草圖或組件，請保留 SOLIDWORKS。**STEP 副本不會保留設計歷史。\n\n如果你需要為銑床規劃切割，SOLIDWORKS 的訂閱包含基本銑削功能。FreeCAD 是這項工作的免費選項。"
     },
     "rev:solidcraft:feedback": {
-      "h": "2b4360fb678d",
-      "t": "我們將 SolidCraft 0.69.1 與 SOLIDWORKS Design Standard 進行比較。對於快捷鍵、工程圖紙與桌面端聊天功能，我們依據 SolidCraft 的文件。"
+      "h": "37000571f7df",
+      "t": "我們將 SolidCraft 0.69.1 與 SOLIDWORKS Design Standard 進行比較。我們在 Mac 上嘗試在 Agent-Native 0.2.2439 和 SolidCraft 0.62.0 中使用 Codex 建立零件。聊天看得到設計，但沒有工具可以修改它。對於快捷鍵、工程圖紙與桌面端聊天功能，我們依據 SolidCraft 的文件。"
     },
     "rev:solidcraft:desc": {
       "h": "a94af6c76380",
@@ -81,8 +81,8 @@
       "t": "**銑削需要另一套工具。** SOLIDWORKS 訂閱方案包含基本銑削功能，而 SolidCraft 將加工功能列在開發規劃中。"
     },
     "rev:solidcraft:perf": {
-      "h": "c3f52fcdce09",
-      "t": "**SolidCraft 在 Windows 上開啟大型模型、移動零件和匯出模型的速度最快。** SOLIDWORKS 開啟模型和移動零件都比 FreeCAD 快，但 FreeCAD 匯出要快得多。該模型使用了許多相同的零件，因此其他設計的結果可能不同。"
+      "h": "6e5d10d8cab3",
+      "t": "**SolidCraft 在 Windows 上開啟大型模型、移動零件和匯出模型的速度最快。** SOLIDWORKS 開啟模型和移動零件都比 FreeCAD 快，但 FreeCAD 匯出要快得多。該模型使用了許多相同的零件，因此其他設計的結果可能不同。\n\nFreeCAD 的移動操作只有第一次較慢，而在較早前的 Mac 測試中，它開啟同一個檔案花了約 8 秒。"
     },
     "rev:solidcraft:method[0][0]": {
       "h": "df3c66419458",
@@ -213,12 +213,12 @@
       "t": "AI 能幫我繪製零件嗎？"
     },
     "rev:solidcraft:story:build-with-ai.b[0].t[0]": {
-      "h": "02f6a9f5125b",
-      "t": "**在我們透過「取得」安裝的版本中，SolidCraft 的內建聊天已被停用。** 有位使用者提供 Codex 一張鉛筆草圖照片和一段文字，取得了 3D 模型。"
+      "h": "6a3740e5123f",
+      "t": "**Agent-Native 的聊天無法為我們建立零件。** 它看得到設計，但沒有工具可以修改它。SolidCraft 的內建助理則已被停用。"
     },
     "rev:solidcraft:story:build-with-ai.b[1].t[0]": {
-      "h": "43ed8fa54d2f",
-      "t": "在桌面應用程式中，您可以"
+      "h": "bf0a665e02e4",
+      "t": "在 SolidCraft 自己的桌面應用程式中，您可以 "
     },
     "rev:solidcraft:story:build-with-ai.b[1].t[1]": {
       "h": "94b740d182ac",
@@ -229,8 +229,8 @@
       "t": "。您可以復原單次請求所做的所有變更。"
     },
     "rev:solidcraft:story:build-with-ai.b[2].t[0]": {
-      "h": "e7d68a8fb270",
-      "t": "我們尚未在 Agent-Native 本身的聊天中測試建立零件，也尚未檢查 AI 生成零件的尺寸。"
+      "h": "81536e8f9ccf",
+      "t": "有位使用者回報使用 Codex 將一張鉛筆草圖與一段文字轉成 3D 模型。我們尚未檢查該零件的尺寸。"
     },
     "rev:solidcraft:story:3d-printing.heading": {
       "h": "6127fee7e1e3",
@@ -361,8 +361,8 @@
       "t": "一位使用者用鉛筆草圖和簡短描述取得了**3D 模型**。另一位則用 SolidCraft 製作零件，在家列印。"
     },
     "rev:solidcraft:rep:fb[1].miss": {
-      "h": "7dd400f60967",
-      "t": "一位使用者在 SolidCraft 遇到**錯誤和速度變慢**後，改用 FreeCAD。"
+      "h": "7793f32d2e9c",
+      "t": "一位使用者在 SolidCraft 遇到**錯誤和速度變慢**後，改用 FreeCAD，不過在處理單一大型檔案時，SolidCraft 是三者中最快的。"
     },
     "rev:solidcraft:rep:fb[1].q[0].text": {
       "h": "1f0fff9737e4",
@@ -401,8 +401,8 @@
       "t": "請索取 SLDPRT 零件或 SLDASM 組合件的 STEP 副本。"
     },
     "rev:solidcraft:note:ai-assistant": {
-      "h": "4e71f840ec94",
-      "t": "SolidCraft 的內建聊天需要其獨立的桌面應用程式。我們尚未嘗試使用 Agent-Native 本身的聊天來建立零件。SOLIDWORKS 展示了助理如何根據提示加入孔洞，以及將 STEP 和 IGES 零件轉成可編輯狀態，但我們無法確認它能否根據描述製作完整零件。"
+      "h": "f072034d97d9",
+      "t": "Agent-Native 的聊天看得到我們的設計，但無法建立零件。SolidCraft 自己的助理需要其獨立的桌面應用程式。SOLIDWORKS 展示了助理如何根據提示加入孔洞，以及將 STEP 和 IGES 零件轉成可編輯狀態，但我們無法確認它能否根據描述製作完整零件。"
     },
     "rev:solidcraft:note:machining": {
       "h": "f7931d842743",
@@ -597,8 +597,8 @@
       "t": "SolidCraft 中有一塊帶孔的板子。Check bed fit 顯示零件在六種位置下都放得進列印平台。將間隙改為 25 mm 後，對話框關閉。"
     },
     "rev:solidcraft:story:revise-a-part.clip.alt": {
-      "h": "f0f907738db2",
-      "t": "SolidCraft 網頁應用程式正在編輯 Sample Plate 上的 Holes 草圖，將一個螺栓孔的直徑從 10.10 mm 改為 16.00 mm，使 3D 板件重新建構，然後復原變更並回到原始尺寸"
+      "h": "06c3b995cee5",
+      "t": "SolidCraft 草圖中的一個孔改變了大小。在完成草圖前，這項編輯會被復原。"
     },
     "rev:solidcraft:story:inspect-a-section.clip.alt": {
       "h": "c2f9cf3ad4cd",

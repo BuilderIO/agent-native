@@ -2,7 +2,6 @@ import {
   clipSlide,
   photocraftBrightness,
   photocraftBrushStrokes,
-  photocraftCutouts,
   photocraftRemovingObjects,
 } from "../clips";
 import { photocraftCompositorPerformance } from "../photocraft-compositor-performance";
@@ -31,9 +30,9 @@ export const photocraft: AppGuide = {
       "**PhotoCraft is free and open source, with no account required.** You can work offline on Mac, Windows and Linux.",
     ],
     bad: [
+      "**Brush size and hardness did nothing in the version you install here.** A quick curve still looked smooth. In the Mac app, a small hard brush left corners in tight loops.",
       "**Users report crashes while editing**, including when merging layers. Some also report slow menus and adjustments.",
       "**Cutouts and big removals take handwork.** A small star disappeared cleanly, but removing a bus left a rough patch to repair with the Clone Stamp.",
-      "**Fast strokes can look jagged in the Mac app.** A small hard brush left corners in tight loops. A quick curve in the web edition looked smooth. In the version you install here, the brush size and hardness controls didn’t change the stroke.",
     ],
   },
   edition: "Reviewed December 2026 · Early alpha",
@@ -115,7 +114,7 @@ export const photocraft: AppGuide = {
       },
     ],
     [
-      "Cutouts, object removal, Smart Object swaps, brush strokes and Generative Fill don’t count toward the features grade. If you rely on them, weigh them yourself.",
+      "The features grade counts whether cutouts, object removal, Generative Fill and brushes work fully or only partly. Smart Object swaps don’t count. If you rely on them, weigh them yourself.",
     ],
     [
       "The crash and slowdown reports are on GitHub: ",
@@ -135,13 +134,6 @@ export const photocraft: AppGuide = {
       },
       ". We haven’t reproduced them ourselves.",
     ],
-    [
-      "We count months with a dated release over the past 12 full months, starting with the first full month the app was available. PhotoCraft has had only one so far, November 2026. An app with fewer than six also needs two public updates after its first release, at least two weeks apart. ",
-      {
-        text: "PhotoCraft releases",
-        href: "https://github.com/storytold/photocraft/releases",
-      },
-    ],
     ["PhotoCraft’s Compatibility grade covers 19 published templates."],
     [
       "In PhotoCraft for Mac, one click left much of the background around the owl. Drawing a box helped, but we still had to clean up the edges.",
@@ -153,8 +145,7 @@ export const photocraft: AppGuide = {
   credits: [
     { text: "The hue and brightness clips show the version available here." },
   ],
-  activity:
-    "The activity chart includes automated code changes. **It doesn’t tell you how many new features shipped.**",
+  activity: "**It doesn’t tell you how many new features shipped.**",
   original: "photoshop",
   reports: [photoshopReports],
   stories: [
@@ -214,7 +205,6 @@ export const photocraft: AppGuide = {
           ],
         },
       ],
-      clip: photocraftCutouts,
       credit: [...creditParts([works.owl])],
     },
     {

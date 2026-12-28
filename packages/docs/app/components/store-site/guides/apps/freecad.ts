@@ -29,7 +29,7 @@ export const freecad: AppGuide = {
       "**Native SOLIDWORKS parts didn’t open, and STEP geometry can break silently.** None of our 10 SOLIDWORKS parts opened, and a reopened STEP assembly passed FreeCAD’s validity check while reporting an impossible negative volume.",
       "**A change can break downstream features.** Resizing a part can drop a rounded edge’s reference, and older FreeCAD files can fail to convert.",
       "**Sheet metal takes extra setup.** You need the SheetMetal add-on and a Python dependency, which had to be installed by hand when FreeCAD’s built-in catalog wouldn’t load.",
-      "**FreeCAD crashed while scaling a large model.** It crashed once in our four timed runs and again in an earlier try, though retrying succeeded.",
+      "**FreeCAD can crash when you resize a very large model.** It happened in our tests on both Mac and Windows.",
     ],
   },
   window: {
@@ -247,7 +247,7 @@ export const freecad: AppGuide = {
     ],
     [
       "Can I use an existing STL or 3MF in FreeCAD?",
-      "**Yes, if you need to reposition a mesh.** We moved both kinds and reopened the saved FreeCAD copies.\n\nA script checked the coordinates and facet counts. We didn’t check whether a slicer would keep its print settings.",
+      "**Yes, you can reposition an STL or 3MF mesh.** Both meshes stayed in place when we reopened the saved FreeCAD files. We didn’t check whether a slicer would keep the print settings.",
       "FreeCAD’s file formats",
       "https://wiki.freecad.org/Import_Export",
     ],

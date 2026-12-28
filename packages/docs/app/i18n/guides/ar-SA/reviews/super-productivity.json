@@ -65,8 +65,8 @@
       "t": "**لا توجد تكاليف إضافية.** لا إصدار مدفوع ولا إعلانات ولا حساب، ويمكنك اختيار وقت التذكير لكل مهمة؛ أما الخطة المجانية في Todoist فتستخدم إعداد تذكير واحدًا لكل المهام المحددة بوقت، ويتطلب إعداد تذكير منفصل لكل مهمة اشتراك Pro."
     },
     "rev:super-productivity:v.good[3]": {
-      "h": "aef2cdd4c884",
-      "t": "**استخدم تطبيق Mac الرسمي للاستيراد من Todoist.** لم تفتح أداة الاستيراد في إصدار Store لدينا. تنتقل المشاريع والمهام والتصنيفات وتواريخ الاستحقاق، وتستمر معظم المهام الإنجليزية المتكررة في التكرار. أما الأقسام والتذكيرات والمهام المكتملة فلا تنتقل، لذا تحقّق من مشروع أو مشروعين قبل إلغاء Todoist."
+      "h": "3953ea2db873",
+      "t": "**استخدم تطبيق Mac الرسمي للاستيراد من Todoist.** لم تفتح أداة الاستيراد في Agent-Native. تنتقل المشاريع والمهام والتصنيفات وتواريخ الاستحقاق، وتستمر معظم المهام الإنجليزية المتكررة في التكرار. أما الأقسام والتذكيرات والمهام المكتملة فلا تنتقل، لذا تحقّق من مشروع أو مشروعين قبل إلغاء Todoist."
     },
     "rev:super-productivity:v.bad[0]": {
       "h": "bed6e3ebaad4",
@@ -97,20 +97,20 @@
       "t": "هل يمكنك نقل مهام Todoist إلى Super Productivity؟"
     },
     "rev:super-productivity:compat.body": {
-      "h": "223893964ed4",
-      "t": "في تطبيق Mac الرسمي، يتصل المستورِد بحسابك باستخدام مفتاح تنسخه من إعدادات Todoist. **تعامل مع هذا المفتاح كما تتعامل مع كلمة مرور.**\n\nيعرض لك Super Productivity ما عثر عليه قبل إضافة أي شيء."
+      "h": "d5f2fedaa4ae",
+      "t": "في تطبيق Mac، ابحث في Settings عن **Todoist** واختر **Import from Todoist**.\n\nفي Todoist، افتح **Settings → Integrations → Developer** وانسخ رمز API المميز الخاص بك. **تعامل معه كما تتعامل مع كلمة مرور.** والصقه في Super Productivity واختر **Load preview** لتحديد المشاريع قبل الاستيراد."
     },
     "rev:super-productivity:compat.evidence": {
-      "h": "ec2e2d8646d8",
-      "t": "ما الذي يستورده Super Productivity من Todoist"
+      "h": "a3afd41eb11d",
+      "t": "تنزيل Super Productivity لنظام Mac"
     },
     "rev:super-productivity:compat.table.rowLabel": {
       "h": "910d55dffc5e",
       "t": "ما الذي تنقله"
     },
     "rev:super-productivity:compat.table.takeaway": {
-      "h": "6af26e243880",
-      "t": "**هذه النتائج خاصة بتطبيق Mac الرسمي.** لم يتمكن الإصدار المثبت عبر Get من فتح أداة استيراد Todoist أو Microsoft To Do."
+      "h": "25558a03d72d",
+      "t": "**هذه النتائج خاصة بتطبيق Mac الرسمي.** في Agent-Native، لم تفتح أداة استيراد Todoist ولا أداة استيراد Microsoft To Do."
     },
     "rev:super-productivity:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -159,10 +159,6 @@
     "rev:super-productivity:story:plan-a-day.b[2].t[0]": {
       "h": "004ea8d7199a",
       "t": "يتطلب Todoist جهدًا أقل. يمكنك تدوين المواعيد المستحقة من دون تخمين المدة اللازمة، لكن تحديد مدة للمهام فيه يتطلب اشتراك Pro."
-    },
-    "rev:super-productivity:story:plan-a-day.clip.alt": {
-      "h": "0573cddd2d89",
-      "t": "عرض اليوم في تطبيق Super Productivity على الويب مع ثلاث مهام خيالية مجموع تقديرها نحو تسع ساعات حيث تؤدي جدولة Order supplies للغد إلى إزالتها تاركة مهمتين بنحو سبع ساعات، ثم تعيد جدولتها لليوم من Inbox ثلاث مهام بنحو تسع ساعات"
     },
     "rev:super-productivity:story:track-time.heading": {
       "h": "b0674261b1cf",
@@ -217,8 +213,8 @@
       "t": "هل يعمل Super Productivity مع Jira وGitHub؟"
     },
     "rev:super-productivity:qa[2][1]": {
-      "h": "6b84dd8a131b",
-      "t": "**استخدم التطبيق الرسمي لـ GitHub.** يفتقر إصدار Store لدينا إلى تلك الإضافة. يذكر المستخدمون تسجيل الوقت مرة أخرى في Jira في التطبيق الرسمي. لم نختبر Jira في إصدار Store."
+      "h": "c0fa264b6d4e",
+      "t": "**استخدم التطبيق الرسمي لـ GitHub.** إضافة GitHub غير متوفرة في Agent-Native. يذكر المستخدمون تسجيل الوقت مرة أخرى في Jira في التطبيق الرسمي. لم نختبر Jira في Agent-Native."
     },
     "rev:super-productivity:qa[2][2]": {
       "h": "0b231b93ddc4",
@@ -277,8 +273,8 @@
       "t": "وصلت أداة Super Productivity المصغّرة لـ iPhone في ديسمبر 2026."
     },
     "rev:super-productivity:note:import": {
-      "h": "50c8813264eb",
-      "t": "يفتح Todoist ملفات CSV وقوائم Microsoft To Do. استورد تطبيق Mac الرسمي لـ Super Productivity مهام Todoist الخاصة بنا. لم يتمكن إصدار Store من فتح أي من أداتي الاستيراد."
+      "h": "3f7266244cc8",
+      "t": "يفتح Todoist ملفات CSV وقوائم Microsoft To Do. استورد تطبيق Mac الرسمي لـ Super Productivity مهام Todoist الخاصة بنا. لم تفتح أي من أداتي الاستيراد في Agent-Native."
     },
     "orig:todoist:plans": {
       "h": "a02571f881b4",
@@ -305,8 +301,8 @@
       "t": "هل أستطيع تخطيط يوم حول مشكلات من Jira أو GitHub؟"
     },
     "rev:super-productivity:story:integrations-and-focus.b[0].t[0]": {
-      "h": "2990f8b7db0f",
-      "t": "**لمشكلات GitHub، استخدم التطبيق الرسمي.** يفتقر إصدار Store لدينا إلى إضافة GitHub. فعّل "
+      "h": "635ce106a8a2",
+      "t": "**لمشكلات GitHub، استخدم التطبيق الرسمي.** إضافة GitHub غير متوفرة في Agent-Native. فعّل "
     },
     "rev:super-productivity:story:integrations-and-focus.b[0].t[1]": {
       "h": "047cfdebdd83",
@@ -496,10 +492,6 @@
       "h": "702cd22f85b1",
       "t": "تطبيق ويب Super Productivity 20.4.0WB على Linux، 27 ديسمبر 2026. قص أصلي لأعلى شاشة Today. أدى فتح Settings دون اتصال إلى خطأ NG0750 أسفل القص، لذا لا يظهر Focus mode وSchedule."
     },
-    "rev:super-productivity:story:track-time.clip.alt": {
-      "h": "a0a5a80212bb",
-      "t": "قائمة Super Productivity اليوم حيث يؤدي بدء المؤقت المباشر على Sketch garden layout إلى التشغيل حتى يصل Working today إلى 1m مقابل تقديره 30m، ثم تعيد الإيقاف المؤقت وإعادة ضبط Time Spent إلى 0m العرض البدئي"
-    },
     "rev:super-productivity:story:integrations-and-focus.clip.alt": {
       "h": "25ed5ba470b7",
       "t": "تطبيق Super Productivity على الويب 20.4.0WB مع مهمتين خياليتين لليوم حيث تُدرج Settings ثم Plugins ثم Integrations إضافات موفر المشكلات بما فيها GitHub Issues دون توصيل أي منها، ثم يعيد Today قائمة البداية"
@@ -515,6 +507,10 @@
     "rev:super-productivity:quickTake": {
       "h": "c961dd2715f8",
       "t": "للمزامنة مع الهاتف، احصل على **Super Productivity** من صانعها. تحتفظ نسخة Agent-Native بالمهام على حاسوب واحد."
+    },
+    "rev:super-productivity:story:plan-a-day.b[3].img[0].alt": {
+      "h": "54a1fe6d1211",
+      "t": "يعرض Super Productivity ثلاث مهام يتبقى لإنجازها اليوم نحو تسع ساعات من العمل."
     }
   }
 }

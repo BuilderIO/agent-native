@@ -281,8 +281,8 @@
       "t": "**Algunos controles le resultarán familiares.** Lee las instrucciones del proyecto en AGENTS.md, permite elegir los ajustes de aprobación y entorno aislado, y muestra las habilidades, los agentes auxiliares, las herramientas conectadas, los hooks y los plugins en la terminal."
     },
     "alt:claude-code:app:codex-cli.rev.bad[0]": {
-      "h": "4d4aae12f39d",
-      "t": "**No hay forma de deshacer las ediciones de archivos.** Pulsar Esc dos veces retrocede en el chat, pero no restaura los archivos. Guarda tu trabajo en Git y revisa cada cambio. Un modelo local pequeño rompió el código en un intento antes de que una edición posterior superara las pruebas."
+      "h": "709fe48c24bb",
+      "t": "**No hay forma de deshacer las ediciones de archivos.** Pulsar Esc dos veces retrocede en el chat, pero no restaura los archivos. Guarda tu trabajo en Git y revisa cada cambio."
     },
     "alt:claude-code:app:codex-cli.rev.bad[1]": {
       "h": "5f1e0ee0001c",
@@ -501,8 +501,8 @@
       "t": "**Cambia a OpenCode** si quieres usar proveedores de modelos distintos o ejecutar un modelo en local, incluido un modelo gratuito en un proyecto público.\n\n**Cambia a Codex CLI** si quieres los modelos de OpenAI en la terminal, un modelo en tu propio ordenador mediante Ollama o LM Studio, o una sesión en Codex Cloud. Los modelos de OpenAI necesitan un plan de ChatGPT o crédito de API; un modelo local no necesita ninguno de los dos. **Codex CLI no tiene deshacer para las ediciones de archivos, así que Git es tu forma de volver atrás.**\n\n**Quédate con Claude Code** si dependes de tu configuración y tus hooks de Claude o quieres que Anthropic ejecute tareas programadas mientras tu portátil está cerrado."
     },
     "cmp:claude-code:method": {
-      "h": "703336e64028",
-      "t": "Revisamos Codex CLI 0.180.0, Claude Code 2.1.355 y OpenCode 2.6.7 en diciembre de 2026. Consultamos la documentación y el código público de sus creadores para conocer las funciones, y sus listas de precios para calcular los costes. Las notas no miden qué aplicación escribe mejor código.\n\nCronometramos tres tareas programadas en la terminal, sin ningún modelo de IA en ejecución, en las tres aplicaciones.\n\nCada función recibe un punto si tiene compatibilidad completa y medio punto si tiene compatibilidad parcial. OpenCode recibe medio punto por las tareas programadas con el ordenador apagado, porque hay que mantener otra máquina encendida. Codex CLI recibe medio punto en la misma fila porque permite usar sesiones en la nube, pero la CLI no tiene un comando para programar tareas.\n\nOpiniones de los usuarios. Las fuentes de cada aplicación aparecen junto a sus opiniones. Una opinión positiva vale un punto y una mixta, medio punto.\n\nClaude Code y OpenCode tuvieron una versión numerada y fechada cada mes entre diciembre de 2025 y noviembre de 2026. Codex CLI también tuvo una versión estable en cada uno de esos meses, desde rust-v0.65.0 del 4 de diciembre de 2025 hasta rust-v0.170.0 del 18 de noviembre de 2026.\n\nLas capturas de Claude Code y OpenCode son de sus creadores y muestran proyectos distintos. Algunas muestran modelos anteriores. Tomamos las dos capturas de Codex CLI el 24 de diciembre de 2026, con la versión 0.180.0 y el modelo qwen3:8b en el mismo Mac, sin iniciar sesión. Un archivo del proyecto indicaba al modelo cómo realizar cada tarea. Los intentos anteriores de la prueba fallaron. En uno, el modelo cambió el código de la tienda y aun así dijo que todas las pruebas habían pasado.\n\nAnthropic desarrolla Claude Code y el modelo Claude que redactó esta guía. El GPT de OpenAI la editó. Gemini de Google y Muse de Meta ayudaron a clasificar las opiniones de los usuarios. OpenAI, Google y Meta también desarrollan herramientas de programación."
+      "h": "57bd1dd71d3b",
+      "t": "Revisamos Codex CLI 0.180.0, Claude Code 2.1.355 y OpenCode 2.6.7 en diciembre de 2026. Consultamos la documentación y el código público de sus creadores para conocer las funciones, y sus listas de precios para calcular los costes. Las notas no miden qué aplicación escribe mejor código.\n\nCronometramos tres tareas programadas en la terminal, sin ningún modelo de IA en ejecución, en las tres aplicaciones.\n\nCada función recibe un punto si tiene compatibilidad completa y medio punto si tiene compatibilidad parcial. OpenCode recibe medio punto por las tareas programadas con el ordenador apagado, porque hay que mantener otra máquina encendida. Codex CLI recibe medio punto en la misma fila porque permite usar sesiones en la nube, pero la CLI no tiene un comando para programar tareas.\n\nOpiniones de los usuarios. Las fuentes de cada aplicación aparecen junto a sus opiniones. Una opinión positiva vale un punto y una mixta, medio punto.\n\nLas capturas de Claude Code y OpenCode son de sus creadores y muestran proyectos distintos. Algunas muestran modelos anteriores. Tomamos las dos capturas de Codex CLI el 24 de diciembre de 2026, con la versión 0.180.0 y el modelo qwen3:8b en el mismo Mac, sin iniciar sesión. Un archivo del proyecto indicaba al modelo cómo realizar cada tarea. Los intentos anteriores de la prueba fallaron. En uno, el modelo cambió el código de la tienda y aun así dijo que todas las pruebas habían pasado.\n\nAnthropic desarrolla Claude Code y el modelo Claude que redactó esta guía. El GPT de OpenAI la editó. Gemini de Google y Muse de Meta ayudaron a clasificar las opiniones de los usuarios. OpenAI, Google y Meta también desarrollan herramientas de programación."
     },
     "cmp:claude-code:row:project-instructions.note": {
       "h": "f21dd8818d8b",
@@ -755,6 +755,14 @@
     "alt:claude-code:app:opencode.rev.clip.alt": {
       "h": "424dd7fdf5a2",
       "t": "Edición web de OpenCode con un proyecto ficticio de Summit Studio abierto. Al escribir @src/ en el cuadro de mensajes se abre el selector de mención de archivos y se desplaza por archivos TypeScript y CSS; luego se cierra y vacía el campo de redacción."
+    },
+    "orig:claude-code:ch[1].fit": {
+      "h": "20cd4534d173",
+      "t": "para un asistente de terminal gratuito y de código abierto que guarda cada cambio en Git, usando el modelo que elijas"
+    },
+    "orig:claude-code:ch[2].fit": {
+      "h": "6a1059012a0e",
+      "t": "para un agente gratuito y de código abierto que funciona con el modelo que elijas"
     }
   }
 }

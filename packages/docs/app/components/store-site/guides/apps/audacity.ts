@@ -1,5 +1,4 @@
 import { auditionPerformance } from "../audition-performance";
-import { audacitySteadyNoise } from "../clips";
 import { auditionQuote } from "../review-quotes";
 import type { AppGuide } from "../types";
 import { works } from "../works";
@@ -158,7 +157,6 @@ export const audacity: AppGuide = {
           ],
         },
       ],
-      clip: audacitySteadyNoise,
       credit: [
         "Source: ",
         {

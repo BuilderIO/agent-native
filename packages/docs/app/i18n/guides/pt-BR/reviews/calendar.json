@@ -397,8 +397,8 @@
       "t": "O Google Calendar envia esses lembretes em alguns planos, como Google One Premium e Workspace Business Standard. O Agent-Native Calendar envia lembretes por e-mail às pessoas que fazem agendamentos."
     },
     "rev:calendar:note:questions": {
-      "h": "a35a93131730",
-      "t": "As páginas de agendamento do Agent-Native Calendar também fazem perguntas personalizadas. No Google Calendar, você adiciona perguntas à sua página de agendamento. Os planos Workspace Frontline e Essentials não incluem uma página de agendamento."
+      "h": "d8f445658d77",
+      "t": "O código do Agent-Native Calendar oferece suporte a perguntas personalizadas de agendamento. Ainda não as testamos ao vivo. No Google Calendar, você adiciona perguntas à sua página de agendamento. Os planos Workspace Frontline e Essentials não incluem uma página de agendamento."
     },
     "rev:calendar:note:payments": {
       "h": "51db7d381423",
@@ -469,8 +469,8 @@
       "t": "Vista semanal do Agent-Native Calendar com dois fusos horários ao lado de três eventos, Studio planning, Review new concepts e Design workshop"
     },
     "rev:calendar:perf": {
-      "h": "6d7e8494cf11",
-      "t": "**O Agent-Native Calendar importou um calendário inteiro em segundos. O Thunderbird levou quase três minutos.** No mesmo Mac, o Agent-Native Calendar também trocava de mês mais rápido, enquanto o Thunderbird era um pouco mais rápido ao encontrar eventos."
+      "h": "4c05a5453748",
+      "t": "**O Agent-Native Calendar encontrou cinco eventos conhecidos em cerca de um terço do tempo que o Google Calendar levou.**"
     },
     "rev:calendar:story:week-planning.b[0].t[0]": {
       "h": "6ea373b478fc",
@@ -499,10 +499,6 @@
     "rev:calendar:story:week-planning.b[3].img[0].alt": {
       "h": "25c1d8a13c42",
       "t": "Uma semana sintética no Agent-Native Calendar mostrando a barra lateral com Scheduling, Meet with e My calendars, Find a new time no painel do evento, e o mod opcional Conflict Preview sugerindo 1 PM e 2 PM para uma reunião sobreposta"
-    },
-    "rev:calendar:story:week-planning.clip.alt": {
-      "h": "5e64d4eab2a2",
-      "t": "No Agent-Native Calendar, uma busca por “Orchid 30” abre sobre a grade semanal. Fechar a busca mostra a mesma semana novamente."
     },
     "rev:calendar:quickTake": {
       "h": "a220dc4c2619",

@@ -6,6 +6,7 @@ import { reviewFor, reviewOriginal } from "./guides";
 import { guideData } from "./guides/comparisons";
 import { alternatives } from "./store-alternatives-data";
 import { speedScores, type Trial } from "./store-fieldwork";
+import { guideScore } from "./store-file-results";
 
 vi.mock("../../../scripts/store-evidence/ranking.json", async (original) => {
   const { default: ranking } = await original<{ default: object }>();
@@ -105,4 +106,22 @@ it("shows one set of Mac grades on the Typora guide and the MarkText and Zettlr 
     expect(report.trials[0]?.platform).toBe("mac");
   }
   expect(scores.order).toEqual(scores.rows.map((row) => row.id));
+});
+
+it("counts all 20 Markdown files for Zettlr on both pages and 18 for the other editors", () => {
+  const guide = alternatives.find(({ slug }) => slug === "typora");
+  const review = reviewFor("zettlr");
+  assert(guide && review);
+  const { rows, originalScores } = guideScores(guide);
+  const zettlr = rows.find(({ app }) => app === "Zettlr");
+  const marktext = rows.find(({ app }) => app === "MarkText");
+  assert(zettlr && marktext);
+  const files = guideScore(zettlr).compatibility;
+  expect(files).toMatchObject({ passed: 4, total: 20 });
+  expect(guideScore(reviewReport(review).score).compatibility).toEqual(files);
+  expect(guideScore(marktext).compatibility).toMatchObject({
+    passed: 8,
+    total: 18,
+  });
+  expect(originalScores.compatibility).toMatchObject({ passed: 7, total: 18 });
 });

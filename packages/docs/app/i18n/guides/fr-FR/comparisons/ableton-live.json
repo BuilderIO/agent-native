@@ -5,8 +5,8 @@
       "t": "**Vous chantez sur une boucle ?** Vous pouvez enregistrer votre voix sur le site web d’openDAW, mais la version installée avec Get l’exclut."
     },
     "alt:ableton-live:quickTake": {
-      "h": "751c58031a70",
-      "t": "**openDAW** convient aux esquisses de boucles et à l'enseignement dans le navigateur. **Helio** commence les mélodies sur téléphone. **Ableton Live** reste pour assembler les voix et les VST."
+      "h": "7a8db4883418",
+      "t": "Essayez **openDAW** pour ses instruments intégrés. Pour enregistrer des voix, utilisez le site web. Importez vos parties VST en audio."
     },
     "alt:ableton-live:overview": {
       "h": "b7d362996d65",
@@ -357,8 +357,8 @@
       "t": "**Aucune des deux apps gratuites n’ouvre les Live Sets (.als).** Exportez l’audio pour les sons terminés et le MIDI pour les parties à réécrire."
     },
     "alt:ableton-live:compat.table.caption": {
-      "h": "d9ea629efe59",
-      "t": "Helio nous a permis de sélectionner un Live Set vide mais ne l'a pas ouvert. Nous n'avons pas testé le MIDI exporté depuis Live."
+      "h": "b59dd3d8eeef",
+      "t": "Helio nous a permis de sélectionner un Live Set vide mais ne l’a pas ouvert. Une courte mélodie MIDI exportée depuis Live s’est ouverte dans Helio avec ses 8 notes."
     },
     "alt:ableton-live:compat.table.col[0]": {
       "h": "ef0fe3b2c1c6",
@@ -507,14 +507,6 @@
     "cmp:ableton-live:row:arpeggios.note": {
       "h": "a056b2c66ed8",
       "t": "openDAW a un périphérique Arpeggio qui joue un accord tenu une note à la fois. Le mod Arpeggio patterns pour Helio essaie cinq motifs sur l’accord sélectionné."
-    },
-    "cmp:ableton-live:row:linux.note": {
-      "h": "c9bf2349b0a1",
-      "t": "openDAW y tourne dans un navigateur. Certaines personnes exécutent Ableton Live sur Linux via Wine, qu’Ableton n’offre pas lui-même."
-    },
-    "cmp:ableton-live:row:phone.note": {
-      "h": "bb27a4c106cc",
-      "t": "openDAW nécessite un écran d’ordinateur."
     },
     "cmp:ableton-live:fb[0].love": {
       "h": "f20e7146bf90",
@@ -667,6 +659,26 @@
     "cmp:ableton-live:gridIntro": {
       "h": "8618928886f2",
       "t": "**Ableton Live est le seul des trois à réunir l’enregistrement audio, le montage des prises et les plug-ins VST dans un même studio.** Les trois applications permettent de modifier les notes, de dessiner l’automation et d’exporter un mix final.\n\nopenDAW ajoute le lancement de boucles et le time stretching audio dans un navigateur, mais l’enregistrement fonctionne uniquement sur son site Web et l’application ne charge pas les VST. Helio fonctionne sur téléphone et peut héberger des VST sur un ordinateur, mais il travaille avec des notes MIDI plutôt qu’avec des enregistrements audio."
+    },
+    "orig:ableton-live:ch[0].fit": {
+      "h": "493756abe326",
+      "t": "pour composer des morceaux sur Mac, gratuit mais pas open source"
+    },
+    "orig:ableton-live:ch[1].fit": {
+      "h": "c9f8231d8efe",
+      "t": "pour les rythmes et le MIDI sur Windows, Mac ou Linux, gratuit et open source"
+    },
+    "orig:ableton-live:ch[2].fit": {
+      "h": "ea7ef870748a",
+      "t": "pour un studio complet avec des plug-ins VST, gratuit mais pas open source"
+    },
+    "cmp:ableton-live:row:instruments.note": {
+      "h": "1017cb7ea3f2",
+      "t": "Helio propose un piano et un lecteur SoundFont pour les sons que vous ajoutez."
+    },
+    "cmp:ableton-live:row:effects.note": {
+      "h": "770896ff4ff4",
+      "t": "Helio n’a pas d’effets intégrés. Vous ajoutez des effets sous forme de plug-ins VST."
     }
   }
 }

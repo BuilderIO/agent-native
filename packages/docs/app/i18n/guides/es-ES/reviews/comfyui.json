@@ -45,8 +45,8 @@
       "t": "**En ComfyUI eliges el modelo** para cada tarea, ya sea dibujar un cómic, ampliar una foto o crear un vídeo. En Midjourney puedes empezar con unas pocas palabras y orientar el estilo clasificando imágenes."
     },
     "rev:comfyui:takeaway": {
-      "h": "6f20fcc29a38",
-      "t": "**Elige ComfyUI si repites las mismas ediciones en todo un catálogo** o necesitas que las imágenes del cliente se queden en tu ordenador. Los flujos de trabajo guardados te permiten reutilizar los mismos pasos en cada foto.\n\n**Quédate con Midjourney si prefieres explorar ideas desde una indicación en lugar de elegir modelos.** La generación local necesita Apple silicon y memoria suficiente (16 GB recomendados en un Mac) en lugar del plan Basic mensual de $10 de Midjourney.\n\nSi quieres generación local con un formulario más sencillo y un modelo inicial guiado, InvokeAI es otra opción gratuita."
+      "h": "74e4cccfb421",
+      "t": "**Elige ComfyUI si repites las mismas ediciones en todo un catálogo** o necesitas que las imágenes del cliente se queden en tu ordenador. Los flujos de trabajo guardados te permiten reutilizar los mismos pasos en cada foto.\n\n**Quédate con Midjourney si prefieres explorar ideas desde una indicación en lugar de elegir modelos.** La generación local necesita una tarjeta gráfica reciente, o un Mac con Apple silicon y 16 GB de memoria, en lugar del plan Basic mensual de $10 de Midjourney.\n\nSi quieres generación local con un formulario más sencillo y un modelo inicial guiado, InvokeAI es otra opción gratuita."
     },
     "rev:comfyui:feedback": {
       "h": "cc2c8a9399ec",
@@ -533,8 +533,8 @@
       "t": "El lienzo en blanco de ComfyUI donde soltar una PNG de flujo de trabajo guardada restaura cuatro nodos conectados (Load Image, Upscale Image, Sharpen Image y Preview Image) con sus ajustes y una vista previa vacía, y luego borrar el flujo de trabajo devuelve el lienzo en blanco"
     },
     "rev:comfyui:story:boxes.clip.alt": {
-      "h": "aa85733958a4",
-      "t": "ComfyUI 0.50.0 frontend 1.62.4 en CPU de bucle local con un flujo de trabajo de imagen de jardín sintético donde explorar la caja central Upscale Image de 512 a 1024 y arrastrarla a la derecha y de vuelta mantiene los enlaces conectados, y luego escribir 512 restaura el flujo inicial"
+      "h": "5f9785cc6a28",
+      "t": "Mover el nodo Upscale Image en ComfyUI mantiene intactas sus conexiones."
     },
     "rev:comfyui:story:many-pictures.b[2].img[0].alt": {
       "h": "5931a4b655de",

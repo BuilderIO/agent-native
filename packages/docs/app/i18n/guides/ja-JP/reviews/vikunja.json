@@ -109,8 +109,8 @@
       "t": "取り込むデータ"
     },
     "rev:vikunja:compat.table.takeaway": {
-      "h": "9bbd4aa84447",
-      "t": "**CSV インポートに頼る前に、日付と優先度を確認してください。** 6 つの期限のうち残ったのは 2 つだけで、優先度は逆転しました。"
+      "h": "e8a15714489e",
+      "t": "**期限については CSV インポートに頼らないでください。** Todoist に入力した 16 の日付はどれも正しく届かず、優先度は逆転しました。欠落の一部は Todoist の書き出しが原因で、繰り返しタスクの次の日付が含まれません。「毎週金曜日」は日付と繰り返し設定の両方が失われました。開いた10件のテンプレート（期限なし）では、タスク名はすべて取り込まれました。"
     },
     "rev:vikunja:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -129,12 +129,12 @@
       "t": "セルフホストのサーバーでは、Vikunja の Todoist インポーターは初期状態でオフになっています。サーバー管理者が Todoist に登録して有効にする必要があります。この方法は試していません。"
     },
     "rev:vikunja:compat.table.row[1].c[0]": {
-      "h": "d41f2804a855",
-      "t": "一部の日付が消失"
+      "h": "91dea5418caf",
+      "t": "期限が消失または誤り"
     },
     "rev:vikunja:compat.table.row[1].c[1]": {
-      "h": "53f679f840d9",
-      "t": "別の 2 行のサンプルでは、タイトルと期日の列を選び、優先度を空白のままにすると、タスク名と通常の日付が保持されました。@Rooms はタイトルに残り、**「every Friday」では日付も繰り返しも失われました**。"
+      "h": "5aaec6e5e2be",
+      "t": "別の 2 行のサンプルでは、タイトルと期日の列を選び、優先度を空白のままにすると、2つのタスク名が保持されました。@Rooms はタイトルに残り、**「every Friday」では日付も繰り返しも失われました**。"
     },
     "rev:vikunja:story:sharing-in-vikunja.heading": {
       "h": "8ca830222fe8",
@@ -361,8 +361,8 @@
       "t": "Todoist の無料プランでは3件まで保存できます。"
     },
     "rev:vikunja:note:import": {
-      "h": "84d0b92365c9",
-      "t": "Todoist は CSV ファイルと Microsoft To Do リストを受け入れます。セルフホストのサーバーでは、Vikunja の Todoist インポーターは初期状態でオフになっています。サーバー管理者が Todoist に登録して有効にする必要があります。Vikunja は当社の Todoist CSV をインポートしましたが、4 つの期限を失い、優先度が逆転しました。"
+      "h": "1dfc96a5aa0c",
+      "t": "Todoist は CSV ファイルと Microsoft To Do リストを受け入れます。セルフホストのサーバーでは、Vikunja の Todoist インポーターは初期状態でオフになっています。サーバー管理者が Todoist に登録して有効にする必要があります。Vikunja は当社の Todoist CSV をインポートしましたが、正しく届いた期限はなく、優先度が逆転しました。"
     },
     "orig:todoist:plans": {
       "h": "a02571f881b4",
@@ -433,8 +433,8 @@
       "t": "Autumn Launch プロジェクト一覧を表示するセルフホスト Vikunja 2.9.1 で、Share this project が読み取り専用権限に設定されたリンク共有ダイアログを開き、Cancel でダイアログが閉じてプロジェクト一覧に戻ります"
     },
     "rev:vikunja:story:repeating-in-vikunja.clip.alt": {
-      "h": "c69cfa268cd4",
-      "t": "架空の Studio upkeep リストを表示するセルフホスト Vikunja 2.9.1 で、Water studio ferns every 2 weeks と入力すると2時間後に期限のタスクが作成され、その詳細を開くと Repeat Every 2 weeks が表示され、削除するとリストに戻ります"
+      "h": "6a12207e4538",
+      "t": "Vikunja のタスク詳細には、そのタスクが2週間ごとに繰り返されることが示されています。"
     },
     "rev:vikunja:quickTake": {
       "h": "15fc118ff564",

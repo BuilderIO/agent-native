@@ -637,8 +637,8 @@
       "t": "Imagens do Umami: dados de exemplo de uma loja de móveis fictícia."
     },
     "orig:amplitude:perf.summary": {
-      "h": "9a2cd42072f0",
-      "t": "O PostHog Cloud abriu os relatórios de tendência e de retenção em cerca de 1.8 segundos cada. O Amplitude levou cerca de 3.3 segundos em cada um. O funil de três etapas levou cerca de 1.5 segundos no Amplitude e 1.8 segundos no PostHog Cloud."
+      "h": "d1c69d2ea1b9",
+      "t": "O PostHog Cloud abriu a tendência diária e o relatório de retenção mais rápido. O Amplitude abriu o funil de três etapas um pouco mais rápido."
     },
     "orig:amplitude:perf.scope": {
       "h": "d63962c323e7",
@@ -661,8 +661,8 @@
       "t": "Mediana de três rodadas por tarefa · Mac · 27 de dezembro de 2026"
     },
     "cmp:amplitude:trial.summary": {
-      "h": "9a2cd42072f0",
-      "t": "O PostHog Cloud abriu os relatórios de tendência e de retenção em cerca de 1.8 segundos cada. O Amplitude levou cerca de 3.3 segundos em cada um. O funil de três etapas levou cerca de 1.5 segundos no Amplitude e 1.8 segundos no PostHog Cloud."
+      "h": "d1c69d2ea1b9",
+      "t": "O PostHog Cloud abriu a tendência diária e o relatório de retenção mais rápido. O Amplitude abriu o funil de três etapas um pouco mais rápido."
     },
     "cmp:amplitude:trial.method": {
       "h": "378a7f8123f0",
@@ -685,8 +685,8 @@
       "t": "Espera mediana em cinco rodadas · 27 de dezembro de 2026"
     },
     "cmp:amplitude:add[0].summary": {
-      "h": "b16c5d601dd8",
-      "t": "**Os dois ficaram próximos, com o PostHog um pouco mais rápido** para abrir a tabela de páginas e o funil de cadastro. Com um décimo dos dados, o Umami foi mais rápido nas três tarefas.\n\nEsses resultados são das versões auto-hospedadas."
+      "h": "497e08a03c4f",
+      "t": "**O PostHog e o Umami auto-hospedados ficaram próximos, com o PostHog um pouco mais rápido** para abrir a tabela de páginas e o funil de cadastro. Com um décimo dos dados, o Umami foi mais rápido nas três tarefas."
     },
     "cmp:amplitude:add[0].method": {
       "h": "3f687e84ce70",

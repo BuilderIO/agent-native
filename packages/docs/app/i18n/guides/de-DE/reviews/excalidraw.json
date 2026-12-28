@@ -57,20 +57,20 @@
       "t": "Kann ein Teammitglied das PNG bearbeiten, das Sie gesendet haben? In **Excalidraw** hängt das davon ab, ob Sie die Szene eingebettet haben."
     },
     "rev:excalidraw:v.good[0]": {
+      "h": "555a465df623",
+      "t": "**Gäste treten per Link bei und zeichnen ohne Konto.**"
+    },
+    "rev:excalidraw:v.good[1]": {
       "h": "4b5cfbc59391",
       "t": "**Mit einer Gliederung beginnen.** Wandeln Sie ein kurzes Mermaid-Flussdiagramm in bearbeitbare Formen um."
     },
-    "rev:excalidraw:v.good[1]": {
+    "rev:excalidraw:v.good[2]": {
       "h": "c9252bcad33f",
       "t": "**Eine Entscheidung hervorheben.** Ändern Sie die Farbe und den Umriss eines einzelnen Kästchens, ohne das ganze Diagramm neu zu gestalten."
     },
-    "rev:excalidraw:v.good[2]": {
+    "rev:excalidraw:v.good[3]": {
       "h": "835b33fd8dac",
       "t": "**Eine statische Kopie teilen.** Mit PNG- und SVG-Exporten kann jemand das Diagramm ansehen, ohne den Editor zu öffnen."
-    },
-    "rev:excalidraw:v.good[3]": {
-      "h": "1077e26aa124",
-      "t": "**Dort weitermachen, wo Sie aufgehört haben.** Ein verschobenes Kästchen und die daran befestigten Pfeile blieben nach dem erneuten Laden online an ihrem Platz."
     },
     "rev:excalidraw:v.bad[0]": {
       "h": "762f7a76d504",
@@ -568,10 +568,6 @@
       "h": "ce34a9f90f87",
       "t": "Excalidraw öffnete ein volles Board fast sofort aus dem Browser wieder. Miro lud es über das Internet in knapp über drei Sekunden. Kleinere Boards können sich viel ähnlicher anfühlen."
     },
-    "rev:excalidraw:story:arrows-stay-attached.clip.alt": {
-      "h": "7b1af0df49ff",
-      "t": "Die Excalidraw-Zeichenfläche mit den Feldern Draft, Review und Publish, bei der das Ziehen des Review-Felds nach unten beide gebundenen Pfeile streckt, sodass sie an ihm haften bleiben, und Undo Review und beide Pfeile dann an ihre Ausgangspositionen zurückbringt"
-    },
     "rev:excalidraw:story:many-drawings.clip.alt": {
       "h": "ef890eae25c7",
       "t": "Die Excalidraw-Webapp mit einem Draft-, Review- und Publish-Diagramm, bei dem sich der Save-to-Dialog mit den Optionen Save to disk, Shareable link und Excalidraw+ öffnet und Escape den Dialog dann zurück zum Diagramm schließt"
@@ -583,6 +579,10 @@
     "rev:excalidraw:quickTake": {
       "h": "882c939979ab",
       "t": "Wählen Sie **Excalidraw** für schnelle gemeinsame Skizzen. Kostenlose Workshops brauchen einen anderen Weg für Abstimmungen und Zeitnahme."
+    },
+    "rev:excalidraw:v.good[4]": {
+      "h": "1077e26aa124",
+      "t": "**Dort weitermachen, wo Sie aufgehört haben.** Ein verschobenes Kästchen und die daran befestigten Pfeile blieben nach dem erneuten Laden online an ihrem Platz."
     }
   }
 }

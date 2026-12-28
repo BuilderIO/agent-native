@@ -181,12 +181,12 @@
       "t": "**Tus notas se pueden leer fuera de Memos.** Su formato de exportación guarda cada nota como un archivo Markdown y conserva los adjuntos por separado."
     },
     "alt:apple-notes:app:memos.rev.bad[0]": {
-      "h": "688d8fbc17e9",
-      "t": "**Las listas compartidas son débiles.** Un usuario de Memos contó que las personas con las que compartió una lista no podían marcar elementos."
+      "h": "5ab98dfe40d0",
+      "t": "**Las notas largas requieren cambiar un ajuste.** Por defecto, una nota tiene un límite de 8 KiB. Un administrador puede subir ese límite."
     },
     "alt:apple-notes:app:memos.rev.bad[1]": {
-      "h": "3f03cbdf7d16",
-      "t": "**Tú eres quien lo mantiene en marcha.** Las copias de seguridad de la base de datos y los adjuntos importan antes de las actualizaciones, y la exportación deja fuera cuentas y ajustes."
+      "h": "688d8fbc17e9",
+      "t": "**Las listas compartidas son débiles.** Un usuario de Memos contó que las personas con las que compartió una lista no podían marcar elementos."
     },
     "alt:apple-notes:app:memos.rev.q[0].text": {
       "h": "0925073638b3",
@@ -361,8 +361,8 @@
       "t": "**Elige Memos para organizar notas cortas con etiquetas** en un servidor que controlas, o **elige AFFiNE** si quieres una pizarra junto a tus notas y aplicaciones para Windows o Android.\n\n**Conserva Apple Notes para las listas familiares compartidas, el escaneo, las grabaciones y la escritura a mano.** Si te preocupa tener que cambiar más adelante, exporta las notas importantes como Markdown varias veces al año."
     },
     "cmp:apple-notes:method": {
-      "h": "be0834c2e1d6",
-      "t": "Confirmamos dos actualizaciones de Apple Notes en Mac, pero no pudimos saber si Notes cambió en otros cinco meses.\n\nLa nota de Desarrollo de AFFiNE bajó de C a D después de excluir vistas previas, actualizaciones móviles y números de versión sin notas de versión.\n\nEn Memos 26.11.3 en Linux, dibujamos un boceto y anotamos una imagen adjunta en el navegador. Tras iniciar sesión de nuevo en una sesión limpia del navegador, pudimos volver a abrir ambos para editarlos con nuestros trazos intactos. No probamos un lápiz óptico ni un dispositivo móvil. También usamos la documentación, el código publicado y los informes de usuarios de Memos. Su imagen muestra nuestra propia nota inventada en la versión 26.11.3. Creamos nosotros mismos el tablero y la página de AFFiNE de las imágenes, en la versión 0.27.4 en un Mac; las demás funciones de AFFiNE, el alcance de la aplicación para teléfono, los planes y las licencias proceden de su documentación, sus páginas de descarga y precios, y su código público.\n\nEn un Mac importamos artículos Markdown publicados por otras personas con licencias abiertas en Apple Notes. Exportamos cada nota como Markdown. Para las 19 notas que se abrieron en la aplicación de escritorio de AFFiNE 0.27.4, cambiamos el primer título y tratamos de importar el Markdown editado de vuelta a Apple Notes 4.13.\n\nNinguna de las 20 notas que probamos pasó. Para pasar, una nota tenía que verse correctamente en AFFiNE, conservar una pequeña edición y verse correctamente de vuelta en Apple Notes. Para una nota, AFFiNE no creó ningún documento. Las otras 19 no se veían correctamente en AFFiNE antes de editarlas. Por ejemplo, las palabras se juntaban en algunas notas.\n\nDos de los 22 artículos que probamos no aparecieron en Apple Notes en cinco minutos. Los sustituimos por artículos de repuesto que habíamos elegido de antemano. AFFiNE no había abierto ningún artículo en ese momento. Dejamos fuera artículos con un bloque de ajustes en la parte superior, una línea que empezaba con ::: justo debajo de una tabla, o un número de lista superior a 99999, porque sospechábamos que estos podían impedir que Apple Notes los importara.\n\nEl título apareció dos veces en las 19 notas en AFFiNE y en las 18 devoluciones que pudimos inspeccionar. Ignoramos los títulos repetidos al decidir si una nota pasaba. Para una nota, no apareció ninguna copia nueva en Apple Notes en cinco minutos. Los modelos de IA ejecutaron la prueba y juzgaron sus imágenes, dos de ellos por separado para cada nota. Para 19 notas, uno de esos dos procedía de la misma familia de modelos que el modelo que ejecutó la prueba, con un ajuste distinto.\n\nUsamos la descripción de Apple en la App Store, su guía de importación y exportación en Mac e informes de personas que usan Notes. Creamos la lista de verificación, las notas etiquetadas, y creamos un título, texto en negrita y una lista con viñetas en Apple Notes 4.13 en un Mac.\n\nCada informe es una persona que describe su propio uso. Las fuentes de opiniones de usuarios de cada aplicación se enumeran con sus informes. Las listas de informes de errores nunca se puntúan, porque la gente acude allí cuando algo se rompe."
+      "h": "1c2b977a9a84",
+      "t": "En Memos 26.11.3 en Linux, dibujamos un boceto y anotamos una imagen adjunta en el navegador. Tras iniciar sesión de nuevo en una sesión limpia del navegador, pudimos volver a abrir ambos para editarlos con nuestros trazos intactos. No probamos un lápiz óptico ni un dispositivo móvil. También usamos la documentación, el código publicado y los informes de usuarios de Memos. Su imagen muestra nuestra propia nota inventada en la versión 26.11.3. Creamos nosotros mismos el tablero y la página de AFFiNE de las imágenes, en la versión 0.27.4 en un Mac; las demás funciones de AFFiNE, el alcance de la aplicación para teléfono, los planes y las licencias proceden de su documentación, sus páginas de descarga y precios, y su código público.\n\nEn un Mac importamos artículos Markdown publicados por otras personas con licencias abiertas en Apple Notes. Exportamos cada nota como Markdown. Para las 19 notas que se abrieron en la aplicación de escritorio de AFFiNE 0.27.4, cambiamos el primer título y tratamos de importar el Markdown editado de vuelta a Apple Notes 4.13.\n\nNinguna de las 20 notas que probamos pasó. Para pasar, una nota tenía que verse correctamente en AFFiNE, conservar una pequeña edición y verse correctamente de vuelta en Apple Notes. Para una nota, AFFiNE no creó ningún documento. Las otras 19 no se veían correctamente en AFFiNE antes de editarlas. Por ejemplo, las palabras se juntaban en algunas notas.\n\nDos de los 22 artículos que probamos no aparecieron en Apple Notes en cinco minutos. Los sustituimos por artículos de repuesto que habíamos elegido de antemano. AFFiNE no había abierto ningún artículo en ese momento. Dejamos fuera artículos con un bloque de ajustes en la parte superior, una línea que empezaba con ::: justo debajo de una tabla, o un número de lista superior a 99999, porque sospechábamos que estos podían impedir que Apple Notes los importara.\n\nEl título apareció dos veces en las 19 notas en AFFiNE y en las 18 devoluciones que pudimos inspeccionar. Ignoramos los títulos repetidos al decidir si una nota pasaba. Para una nota, no apareció ninguna copia nueva en Apple Notes en cinco minutos. Los modelos de IA ejecutaron la prueba y juzgaron sus imágenes, dos de ellos por separado para cada nota. Para 19 notas, uno de esos dos procedía de la misma familia de modelos que el modelo que ejecutó la prueba, con un ajuste distinto.\n\nUsamos la descripción de Apple en la App Store, su guía de importación y exportación en Mac e informes de personas que usan Notes. Creamos la lista de verificación, las notas etiquetadas, y creamos un título, texto en negrita y una lista con viñetas en Apple Notes 4.13 en un Mac.\n\nCada informe es una persona que describe su propio uso. Las fuentes de opiniones de usuarios de cada aplicación se enumeran con sus informes. Las listas de informes de errores nunca se puntúan, porque la gente acude allí cuando algo se rompe."
     },
     "cmp:apple-notes:row:search.note": {
       "h": "7ae73b9873e1",
@@ -591,6 +591,22 @@
     "gr:alternatives/apple-notes:Apple Notes:Overall.st": {
       "h": "6cd49c0652e4",
       "t": "Aún no se puede probar"
+    },
+    "alt:apple-notes:app:memos.rev.bad[2]": {
+      "h": "3f03cbdf7d16",
+      "t": "**Tú eres quien lo mantiene en marcha.** Las copias de seguridad de la base de datos y los adjuntos importan antes de las actualizaciones, y la exportación deja fuera cuentas y ajustes."
+    },
+    "orig:apple-notes:ch[0].fit": {
+      "h": "d6e8178a6e17",
+      "t": "para notas gratuitas guardadas como archivos Markdown en tu dispositivo; no es de código abierto"
+    },
+    "orig:apple-notes:ch[1].fit": {
+      "h": "53aecb435330",
+      "t": "para notas gratuitas y de código abierto que puedes sincronizar entre dispositivos"
+    },
+    "orig:apple-notes:ch[2].fit": {
+      "h": "c2249043c094",
+      "t": "para notas rápidas y listas compartidas gratis; no es de código abierto"
     }
   }
 }

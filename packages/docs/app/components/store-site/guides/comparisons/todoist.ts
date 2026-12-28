@@ -185,7 +185,7 @@ export const todoist: GuideData = {
           "https://vikunja.io/docs/setup-todoist-migration/",
         ],
         tested: [1, 2],
-        note: "Todoist accepts CSV files and lists from Microsoft To Do. Super Productivity’s official Mac app imported our Todoist tasks. The Store version couldn’t open the importer. Self-hosted Vikunja requires setup for direct import.",
+        note: "Todoist accepts CSV files and lists from Microsoft To Do. Super Productivity’s official Mac app imported our Todoist tasks. The importer didn’t open in Agent-Native. Self-hosted Vikunja requires setup for direct import.",
       },
       {
         id: "widget",
@@ -349,9 +349,9 @@ export const todoist: GuideData = {
     ],
     [
       "Can I move my tasks out of Todoist?",
-      "**Download Super Productivity from its maker to import from Todoist.** The importer didn’t open in our Store version. It needs a key from Todoist’s settings and can’t read CSV files. Our tasks, dates and subtask came across.\n\nOn a self-hosted server, Vikunja’s Todoist importer is off by default. The server administrator needs to register it with Todoist and enable it. Our CSV import lost four of six due dates.",
-      "How to switch from Todoist to Super Productivity",
-      "https://super-productivity.com/compare/todoist-vs-super-productivity/",
+      "**Use the maker’s Mac app.** The importer didn’t open in Agent-Native. Search Settings for **Todoist**, choose **Import from Todoist** and use your Todoist API token to load a preview. The importer can’t read CSV files.\n\nOn a self-hosted server, Vikunja’s Todoist importer is off by default. The server administrator needs to register it with Todoist and enable it. If you use a CSV instead, check every due date.",
+      "Download Super Productivity for Mac",
+      "https://super-productivity.com/download/",
     ],
     [
       "Does Super Productivity work on iPhone?",
@@ -369,5 +369,5 @@ export const todoist: GuideData = {
   takeaway:
     "**Switch to Super Productivity** if you bill by the hour, lose track of your day or want more than a list.\n\n**Switch to Vikunja** if you share projects and want them on your own server.\n\n**Who should stay with Todoist?** Stay if you add most tasks from your phone, or if family and coworkers already share lists with you. Those are the hard parts to replace. If the free plan does the job, there’s nothing to gain by leaving.",
   method:
-    "On a Mac, we imported a test project from Todoist into the official Super Productivity 20.3.2 app and its CSV export into self-hosted Vikunja 2.9.1. We mapped the columns manually and compared tasks, dates, priorities and subtasks. We also tried a separate two-row sample with a repeating date in Vikunja. We didn’t test Vikunja’s direct Todoist importer. We checked the apps’ guides and pricing pages for plan limits and features we couldn’t try. The exhibition in our pictures is a sample plan.\n\nEach report is one person describing their own use. Each app’s sources are listed with its reports. The reports show patterns, not what everyone thinks. The score counts praise as one and mixed feelings as half, so 100 would mean praise from everyone. An app only gets a grade once we have 3 reports about it, and lists of bug reports never count, because people go there when something breaks.",
+    "On a Mac, we imported a test project from Todoist into the official Super Productivity 20.3.2 app and its CSV export into self-hosted Vikunja 2.9.1. In that earlier CSV check, seven tasks became eleven rows, none of six due dates came through correctly and priorities were reversed. The grade comes from a separate CSV check of 16 tasks with dates entered in Todoist. In Pacific time, 14 dates were missing and two appeared a day early. We also tried a separate two-row sample with a repeating date in Vikunja. We didn’t test Vikunja’s direct Todoist importer. We checked the apps’ guides and pricing pages for plan limits and features we couldn’t try. The exhibition in our pictures is a sample plan.\n\nEach report is one person describing their own use. Each app’s sources are listed with its reports. The reports show patterns, not what everyone thinks. The score counts praise as one and mixed feelings as half, so 100 would mean praise from everyone. An app only gets a grade once we have 3 reports about it, and lists of bug reports never count, because people go there when something breaks.",
 };

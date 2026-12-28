@@ -1,6 +1,5 @@
 import {
   clipSlide,
-  excalidrawArrowsAttached,
   excalidrawJoinLive,
   excalidrawManyDrawings,
   excalidrawCustomerReady,
@@ -28,6 +27,7 @@ export const excalidraw: AppGuide = {
     intro:
       "Can a teammate edit the PNG you sent? In **Excalidraw**, that depends on whether you embedded the scene.",
     good: [
+      "**Guests join by link and draw without an account.**",
       "**Start from an outline.** Convert a short Mermaid flowchart into shapes you can edit.",
       "**Highlight one decision.** Change a single box’s color and outline without restyling the whole diagram.",
       "**Share a static copy.** PNG and SVG exports let someone see the diagram without opening the editor.",
@@ -239,7 +239,6 @@ export const excalidraw: AppGuide = {
           ],
         },
       ],
-      clip: excalidrawArrowsAttached,
     },
     {
       kind: "story",

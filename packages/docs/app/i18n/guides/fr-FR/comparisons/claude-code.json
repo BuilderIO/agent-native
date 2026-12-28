@@ -281,8 +281,8 @@
       "t": "**Une partie des commandes familières est toujours disponible.** Codex lit les instructions de projet AGENTS.md, vous permet de choisir les paramètres d’approbation et de bac à sable, et affiche dans son terminal les skills, agents auxiliaires, outils connectés, hooks et plugins."
     },
     "alt:claude-code:app:codex-cli.rev.bad[0]": {
-      "h": "4d4aae12f39d",
-      "t": "**Il n’y a pas d’annulation pour les modifications de fichiers.** Appuyer deux fois sur Échap permet de revenir en arrière dans la conversation, mais cela ne restaure pas les fichiers. Conservez votre travail dans Git et vérifiez chaque modification. Un petit modèle local a cassé le code lors d’une tentative, avant qu’une modification ultérieure ne passe les tests."
+      "h": "709fe48c24bb",
+      "t": "**Il n’y a pas d’annulation pour les modifications de fichiers.** Appuyer deux fois sur Échap permet de revenir en arrière dans la conversation, mais cela ne restaure pas les fichiers. Conservez votre travail dans Git et vérifiez chaque modification."
     },
     "alt:claude-code:app:codex-cli.rev.bad[1]": {
       "h": "5f1e0ee0001c",
@@ -501,8 +501,8 @@
       "t": "**Passez à OpenCode** si vous voulez utiliser différents fournisseurs de modèles ou exécuter un modèle en local, y compris un modèle gratuit sur un projet public. \n\n**Passez à Codex CLI** si vous voulez les modèles d’OpenAI dans le terminal, un modèle sur votre propre ordinateur via Ollama ou LM Studio, ou une session sur Codex Cloud. Les modèles d’OpenAI nécessitent un forfait ChatGPT ou du crédit API ; un modèle local ne nécessite ni l’un ni l’autre. **Codex CLI n’a pas de fonction d’annulation pour les modifications de fichiers, donc Git est votre moyen de revenir en arrière.**\n\n**Restez avec Claude Code** si vous comptez sur vos paramètres et vos hooks Claude ou si vous voulez qu’Anthropic exécute des tâches planifiées pendant que votre portable est fermé."
     },
     "cmp:claude-code:method": {
-      "h": "703336e64028",
-      "t": "Nous avons évalué Codex CLI 0.180.0, Claude Code 2.1.355 et OpenCode 2.6.7 en décembre 2026. Pour les fonctionnalités, nous avons consulté la documentation des créateurs et le code public. Pour les coûts, nous avons consulté leurs grilles tarifaires. Les notes ne mesurent pas la qualité du code écrit par chaque application.\n\nNous avons chronométré trois tâches prédéfinies dans le terminal, sans modèle d’IA en cours d’exécution pour les trois applications.\n\nChaque fonctionnalité rapporte un point si elle est entièrement prise en charge et un demi-point si elle l’est partiellement. OpenCode obtient un demi-point pour les tâches planifiées lorsque votre ordinateur est éteint, car vous devez laisser une autre machine allumée. Codex CLI obtient un demi-point pour cette même ligne, car les sessions cloud existent, mais l’interface CLI n’a pas de commande de tâche planifiée.\n\nAvis des utilisateurs. Les sources de chaque application sont indiquées avec ses avis. Un avis positif rapporte un point et un avis mitigé, un demi-point.\n\nClaude Code et OpenCode ont chacun publié une version datée et numérotée chaque mois, de décembre 2025 à novembre 2026. Codex CLI a également publié une version stable chaque mois sur cette période, de rust-v0.65.0 le 4 décembre 2025 à rust-v0.170.0 le 18 novembre 2026.\n\nLes captures d’écran de Claude Code et d’OpenCode proviennent de leurs créateurs et montrent des projets différents. Certaines présentent des modèles antérieurs. Nous avons pris les deux captures de Codex CLI le 24 décembre 2026, avec la version 0.180.0 et le modèle qwen3:8b sur le même Mac, sans nous connecter. Un fichier du projet indiquait au modèle comment effectuer chaque tâche. Les premières tentatives de test ont échoué. Lors de l’une d’elles, le modèle a modifié le code de la boutique tout en affirmant que tous les tests avaient réussi.\n\nAnthropic crée Claude Code et le modèle Claude qui a rédigé ce guide. GPT d’OpenAI l’a modifié. Gemini de Google et Muse de Meta ont aidé à trier les avis des utilisateurs. OpenAI, Google et Meta créent aussi des outils de programmation."
+      "h": "57bd1dd71d3b",
+      "t": "Nous avons évalué Codex CLI 0.180.0, Claude Code 2.1.355 et OpenCode 2.6.7 en décembre 2026. Pour les fonctionnalités, nous avons consulté la documentation des créateurs et le code public. Pour les coûts, nous avons consulté leurs grilles tarifaires. Les notes ne mesurent pas la qualité du code écrit par chaque application.\n\nNous avons chronométré trois tâches prédéfinies dans le terminal, sans modèle d’IA en cours d’exécution pour les trois applications.\n\nChaque fonctionnalité rapporte un point si elle est entièrement prise en charge et un demi-point si elle l’est partiellement. OpenCode obtient un demi-point pour les tâches planifiées lorsque votre ordinateur est éteint, car vous devez laisser une autre machine allumée. Codex CLI obtient un demi-point pour cette même ligne, car les sessions cloud existent, mais l’interface CLI n’a pas de commande de tâche planifiée.\n\nAvis des utilisateurs. Les sources de chaque application sont indiquées avec ses avis. Un avis positif rapporte un point et un avis mitigé, un demi-point.\n\nLes captures d’écran de Claude Code et d’OpenCode proviennent de leurs créateurs et montrent des projets différents. Certaines présentent des modèles antérieurs. Nous avons pris les deux captures de Codex CLI le 24 décembre 2026, avec la version 0.180.0 et le modèle qwen3:8b sur le même Mac, sans nous connecter. Un fichier du projet indiquait au modèle comment effectuer chaque tâche. Les premières tentatives de test ont échoué. Lors de l’une d’elles, le modèle a modifié le code de la boutique tout en affirmant que tous les tests avaient réussi.\n\nAnthropic crée Claude Code et le modèle Claude qui a rédigé ce guide. GPT d’OpenAI l’a modifié. Gemini de Google et Muse de Meta ont aidé à trier les avis des utilisateurs. OpenAI, Google et Meta créent aussi des outils de programmation."
     },
     "cmp:claude-code:row:project-instructions.note": {
       "h": "f21dd8818d8b",
@@ -755,6 +755,14 @@
     "alt:claude-code:app:opencode.rev.clip.alt": {
       "h": "424dd7fdf5a2",
       "t": "Édition web d’OpenCode avec un projet fictif Summit Studio ouvert. La saisie de @src/ dans la zone de message ouvre le sélecteur de mention de fichiers et fait défiler des fichiers TypeScript et CSS, puis le ferme et vide le champ de saisie."
+    },
+    "orig:claude-code:ch[1].fit": {
+      "h": "20cd4534d173",
+      "t": "pour un assistant de terminal gratuit et open source qui valide chaque modification dans Git, avec le modèle de votre choix"
+    },
+    "orig:claude-code:ch[2].fit": {
+      "h": "6a1059012a0e",
+      "t": "pour un agent gratuit et open source qui fonctionne avec le modèle de votre choix"
     }
   }
 }

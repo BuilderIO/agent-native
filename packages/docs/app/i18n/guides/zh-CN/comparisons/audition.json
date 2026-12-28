@@ -465,8 +465,8 @@
       "t": "**如果你要录制和清理人声**，例如播客、旁白、讲座和访谈，就选择 Audacity。大多数这类工作都不需要 Audition。\n\n**如果录音已经干净，**而你想配上音乐认真混音，就选择 SoundCraft。\n\n**如果你靠修复难处理的录音谋生、依赖特定插件，或需要与使用 Adobe 应用的团队交换项目，就继续使用 Audition。** 这两款免费应用都无法单独完成 Audition 的全部两类工作。\n\n要从 Audition 转移项目，请计划为每条音轨分别导出 WAV 文件。"
     },
     "cmp:audition:method": {
-      "h": "54f2003ca9f5",
-      "t": "这 20 段录音每段长 5 秒，来自一个用于声音识别研究的公开集合。我们在 Audacity 中编辑的 20 段录音，在 Audition 中打开时都保留了编辑内容。\n\n在 Linux 上，我们使用 Audacity 4.0.2，把 20 段单声道录音中每段的 1 秒音量调低 3 dB，然后在 Audition 中打开 WAV 副本。\n\n我们在 SoundCraft 网页版中编辑的 20 段录音，在 Audition 中打开时都保留了编辑内容。\n\n我们比较了 Audition、Audacity 和 SoundCraft 的功能、用户评价、价格和开发活跃度。功能评分来自应用实测、源代码和开发者自己的帮助页面。\n\n我们综合多个来源的第一手评价。问题跟踪器和支持论坛帮助我们发现问题，但不计入反馈评分。\n\nAgent-Native 会安装 SoundCraft 网页版。在 Mac 上，我们混合了 6 段人声片段和 3 段音乐。\n\n它的最大化器将混音调到 −16 LUFS。仍选中一个片段时，SoundCraft 导出的只有这段 4 分钟节目中的 20 秒。\n\n我们使用 SoundCraft 的命令行工具导出了各条独立音轨。\n\n在 Mac 上，SoundCraft 0.21.0 在 48 kHz 会话中处理一段接近 2 小时、采样率为 44.1 kHz 的录音时，漏掉了最后 22 分钟。在 Linux 上，它的 Bounce Mix 命令把单声道录音变成了立体声，而且左右声道的音量都低了 3 dB。\n\n我们所说的 Audacity 3 版本是 3.7.9。测试版 4.1 于 2026 年 12 月 18 日发布。\n\n在 SoundCraft 网页版（0.21.0）中，我们把 20 段短单声道录音中每段的 1 秒音量调低 3 dB。我们使用 Export Clips as Files，然后在 Audition 中打开 WAV 副本。\n\n我们没有凭耳朵判断声音。\n\n在 Audition 中，我们对同样的 20 段录音做了相同的调整：每段调低 1 秒、降低 3 dB，保存为 WAV，关闭后再重新打开。其中 20 段中的 20 段都正常恢复。\n\n每个文件中，编辑的那 1 秒以外的内容都没有变化，而且 20 段录音的编辑幅度都测得为 3 dB。这只是对短单声道录音进行的一种编辑，因此不能说明多轨项目、效果、立体声或长文件的情况。\n\nAI 模型评估的是波形图片，不是声音，也没有人听过这些文件。有 1 个文件获得了 3 票中的 2 票，通过了评估。\n\n录音来源：Karol J. Piczak 的 ESC-50（ESC-10 子集），CC BY 3.0，片段来自 Freesound，https://github.com/karolpiczak/ESC-50。\n\n我们调整了音量。\n\n在 SoundCraft 网页版中，使用一次 Normalize 后，两个片段的可见峰值变得相同：波形高度从 14 和 27 像素变为各 29 像素。我们没有进行音频测量，也不声称两者的主观响度相同。"
+      "h": "bfbe39dc14b4",
+      "t": "在安装了 Surge XT 的情况下，我们在 Agent-Native 中重新加载了 SoundCraft 0.21.0。它的 VST3 和 CLAP 列表都是空的。这 20 段录音每段长 5 秒，来自一个用于声音识别研究的公开集合。我们在 Audacity 中编辑的 20 段录音，在 Audition 中打开时都保留了编辑内容。\n\n在 Linux 上，我们使用 Audacity 4.0.2，把 20 段单声道录音中每段的 1 秒音量调低 3 dB，然后在 Audition 中打开 WAV 副本。\n\n我们在 SoundCraft 网页版中编辑的 20 段录音，在 Audition 中打开时都保留了编辑内容。\n\n我们比较了 Audition、Audacity 和 SoundCraft 的功能、用户评价、价格和开发活跃度。功能评分来自应用实测、源代码和开发者自己的帮助页面。\n\n我们综合多个来源的第一手评价。问题跟踪器和支持论坛帮助我们发现问题，但不计入反馈评分。\n\nAgent-Native 会安装 SoundCraft 网页版。在 Mac 上，我们混合了 6 段人声片段和 3 段音乐。\n\n它的最大化器将混音调到 −16 LUFS。仍选中一个片段时，SoundCraft 导出的只有这段 4 分钟节目中的 20 秒。\n\n我们使用 SoundCraft 的命令行工具导出了各条独立音轨。\n\n在 Mac 上，SoundCraft 0.21.0 在 48 kHz 会话中处理一段接近 2 小时、采样率为 44.1 kHz 的录音时，漏掉了最后 22 分钟。在 Linux 上，它的 Bounce Mix 命令把单声道录音变成了立体声，而且左右声道的音量都低了 3 dB。\n\n我们所说的 Audacity 3 版本是 3.7.9。测试版 4.1 于 2026 年 12 月 18 日发布。\n\n在 SoundCraft 网页版（0.21.0）中，我们把 20 段短单声道录音中每段的 1 秒音量调低 3 dB。我们使用 Export Clips as Files，然后在 Audition 中打开 WAV 副本。\n\n我们没有凭耳朵判断声音。\n\n在 Audition 中，我们对同样的 20 段录音做了相同的调整：每段调低 1 秒、降低 3 dB，保存为 WAV，关闭后再重新打开。其中 20 段中的 20 段都正常恢复。\n\n每个文件中，编辑的那 1 秒以外的内容都没有变化，而且 20 段录音的编辑幅度都测得为 3 dB。这只是对短单声道录音进行的一种编辑，因此不能说明多轨项目、效果、立体声或长文件的情况。\n\nAI 模型评估的是波形图片，不是声音，也没有人听过这些文件。有 1 个文件获得了 3 票中的 2 票，通过了评估。\n\n录音来源：Karol J. Piczak 的 ESC-50（ESC-10 子集），CC BY 3.0，片段来自 Freesound，https://github.com/karolpiczak/ESC-50。\n\n我们调整了音量。\n\n在 SoundCraft 网页版中，使用一次 Normalize 后，两个片段的可见峰值变得相同：波形高度从 14 和 27 像素变为各 29 像素。我们没有进行音频测量，也不声称两者的主观响度相同。"
     },
     "cmp:audition:row:recording.note": {
       "h": "3399c4527614",
@@ -609,8 +609,8 @@
       "t": "我可以使用自己的 VST 插件吗？"
     },
     "cmp:audition:qa[2][1]": {
-      "h": "54cc81712370",
-      "t": "**从 Audacity 官网下载的版本支持 VST3。** Agent-Native 版 Audacity 不支持外部插件。\n\nSoundCraft 桌面应用应该也能运行 VST3 插件。我们还没有在 SoundCraft 的任何一个版本中测试插件。"
+      "h": "7f02e5d6aba0",
+      "t": "**从 Audacity 官网下载的版本支持 VST3。** Agent-Native 版 Audacity 不支持外部插件。\n\nAgent-Native 中的 SoundCraft 没有列出 VST3 或 CLAP 插件。如果你的混音依赖它们，请保留 Audition。"
     },
     "cmp:audition:qa[2][2]": {
       "h": "08f4c670bc1d",
@@ -659,6 +659,22 @@
     "cmp:audition:fb[1].q[1].source": {
       "h": "0a1dccdc95a6",
       "t": "Audacity Forum, 2026"
+    },
+    "orig:audition:ch[0].fit": {
+      "h": "539a71332cc8",
+      "t": "适合需要完整多轨音频工作室的用户，个人与小型企业授权 $60，非开源"
+    },
+    "orig:audition:ch[1].fit": {
+      "h": "308fff605e67",
+      "t": "适合使用视频剪辑软件内自带的免费 Fairlight 音频工具，非开源"
+    },
+    "orig:audition:ch[2].fit": {
+      "h": "d1c727b2d195",
+      "t": "适合快速编辑单个音频文件，免费但非开源"
+    },
+    "orig:audition:ch[3].fit": {
+      "h": "6d10a1cc5a50",
+      "t": "适合在 Mac 上录音和混音，免费但非开源"
     }
   }
 }

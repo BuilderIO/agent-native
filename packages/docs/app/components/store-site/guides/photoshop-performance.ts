@@ -152,7 +152,7 @@ export const photoshopCompositorTrial: Trial = {
 };
 
 const overview =
-  "**Compositor opened a large PSD and saved a PNG sooner than Photoshop** on a Mac. In another Mac test on a smaller file, Photoshop was fastest of it, GIMP and PhotoCraft.";
+  "**Compositor opened a large PSD and saved a PNG sooner than Photoshop** on a Mac. In another Mac test on a smaller file, Photoshop beat GIMP and PhotoCraft.";
 
 export const photoshopPerformance = {
   ...photocraftCompositorPerformance,

@@ -333,7 +333,7 @@ export const brave: AppGuide = {
     ],
     [
       "Does Netflix work?",
-      "**Turn on Widevine for protected video.** After we did, a protected test video played in Brave 1.101.68 on a Mac. We didn’t try Netflix itself.",
+      "**Turn on Widevine for protected video.** Our protected clip played, but we didn’t check Netflix itself.",
       "Brave on how it installs Widevine",
       "https://brave.com/blog/native-arm64-windows-support/",
     ],

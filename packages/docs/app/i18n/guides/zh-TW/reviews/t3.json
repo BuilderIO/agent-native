@@ -1,20 +1,20 @@
 {
   "units": {
     "rev:t3:title": {
-      "h": "4f80f0266eed",
-      "t": "T3 Code 評測 2027：能取代 Conductor 嗎？"
+      "h": "65477c7c16e9",
+      "t": "T3 Code 2027 年評測：在同一款應用程式中使用 Claude Code 和 Codex"
     },
     "rev:t3:edition": {
       "h": "0302aa551754",
       "t": "檢查日期：2026 年 12 月 · T3 Code 0.1.17 (Beta) · Mac、Windows 和 Linux"
     },
     "rev:t3:intro": {
-      "h": "1241838f7065",
-      "t": "T3 Code 是 coding agent 的免費收件匣，也有手機 App，讓您不在電腦旁時也能查看進度。**合上筆電後，工作要怎麼繼續？**"
+      "h": "cc64a89e0283",
+      "t": "T3 Code 是 coding agent 的免費收件匣，也有手機 App，讓您不在電腦旁時也能查看進度。我們製作的 Agent-Native Desktop 是以 T3 Code 為基礎打造。**合上筆電後，工作要怎麼繼續？**"
     },
     "rev:t3:choice": {
-      "h": "1bacb52c602f",
-      "t": "Conductor 的免費開源替代方案"
+      "h": "a9b0bfeecd1c",
+      "t": "在同一款應用程式中使用 Claude Code 和 Codex"
     },
     "rev:t3:reason": {
       "h": "2a7e1fa2f515",
@@ -45,8 +45,8 @@
       "t": "兩款 App 都能讓你並行執行代理、檢查修改內容並合併提取請求。**你會少了 Conductor Cloud。** 如果你想在工作執行期間闔上筆電，就得在另一台保持開機的電腦或伺服器上執行 T3 Code。"
     },
     "rev:t3:takeaway": {
-      "h": "c511634880e0",
-      "t": "**如果您使用 Windows 或 Linux、使用 Android 手機，或想要一款可以自行修改的開源 App，請改用 T3 Code。**\n\n**如果您想讓代理程式在雲端執行，不必照看電腦，或喜歡有人幫您整理合併前的最後步驟，請繼續使用 Conductor。**\n\n兩款 App 在自己的電腦上都免費，您可以先試用 T3 Code 一週再決定。\n\n我們製作的 Agent-Native Desktop 是以 T3 Code 為基礎打造。"
+      "h": "f5dd9d0d9863",
+      "t": "**如果您使用 Windows 或 Linux**、使用 Android 手機，或想要一款可以自行修改的開源 App，請改用 T3 Code。\n\n**如果您想讓代理程式在雲端執行**，不必照看電腦，或喜歡有人幫您整理合併前的最後步驟，請繼續使用 Conductor。\n\n兩款 App 在自己的電腦上都免費，您可以先試用 T3 Code 一週再決定。"
     },
     "rev:t3:activity": {
       "h": "f49a95f4f536",
@@ -101,10 +101,6 @@
       "t": "我們比較的是管理工作的 App，沒有評分你連接的代理所寫的程式碼。"
     },
     "rev:t3:method[3][0]": {
-      "h": "5983a6ff6e29",
-      "t": "評估開發時，我們檢查了 2025 年 12 月至 2026 年 11 月間有日期的版本更新。只計算每款 App 首次發布後的完整月份。"
-    },
-    "rev:t3:method[4][0]": {
       "h": "5b5f1a15c9da",
       "t": "這篇評測由 Claude 模型撰寫、GPT 模型編輯，並由 Gemini 和 Muse 模型協助整理使用者評論。Conductor 現已加入 Meta，Meta 也開發 Muse；Anthropic、Google 和 OpenAI 也各自推出了執行程式設計代理的 App。"
     },

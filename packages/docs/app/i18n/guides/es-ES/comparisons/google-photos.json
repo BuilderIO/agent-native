@@ -5,8 +5,8 @@
       "t": "**¿Buscas una foto por el rostro?** Immich lo admite en tu propio servidor, pero la edición de Agent-Native lo omite."
     },
     "alt:google-photos:quickTake": {
-      "h": "e1e4d95d7e32",
-      "t": "**Google Photos** para copias familiares automáticas sin servidor propio. **Ente Photos** para copias cifradas alojadas. **Immich** para una biblioteca grande si ejecutas el servidor completo en tu propio hardware."
+      "h": "a6c16c9387d8",
+      "t": "**Google Photos** para copias familiares automáticas sin servidor propio. **Ente Photos** para copias cifradas alojadas. Para una biblioteca grande en tu propio hardware, ejecuta el servidor completo desde **immich.app**."
     },
     "alt:google-photos:overview": {
       "h": "ea445216d57e",
@@ -489,8 +489,8 @@
       "t": "**Sigue usando Google Photos para las copias de seguridad familiares automáticas** si te parece bien pagar por el almacenamiento y quieres que otra persona se encargue de mantenerlo todo en funcionamiento.\n\n**Elige Ente Photos para tener copias de seguridad cifradas sin gestionar un servidor.** Su plan alojado empieza con 10 GB gratis, y más adelante puedes pasar a tu propio servidor.\n\n**Elige Immich para guardar una biblioteca grande en tus propios discos.** Desde el primer día, planifica tener una segunda copia en otro lugar.\n\nLas dos apps completas ofrecen cronologías, álbumes y grupos de caras conocidos. Usa la opción que elijas junto con Google Photos durante unos meses antes de decidir."
     },
     "cmp:google-photos:method": {
-      "h": "b0362b86a4e4",
-      "t": "Comparamos la versión completa de Immich y Ente Photos con Google Photos mediante las guías de sus creadores, el código público y los detalles de los planes. Ente Photos no está disponible en Agent-Native, así que contamos íntegramente sus versiones alojada y autoalojada cuando ofrecen la función. La versión de Immich que instalas aquí solo acepta conexiones desde el mismo ordenador. La copia de seguridad del móvil y los álbumes compartidos no obtuvieron puntos. Revisamos los ajustes del servidor sin subir fotos desde un móvil ni invitar a nadie.\n\nLas imágenes de Google Photos son de Google y proceden de su página de Google Photos. Recortamos la principal. Hicimos las dos capturas de Ente Photos el 24 de diciembre de 2026, en su aplicación web, conectada a una copia del servidor de Ente que ejecutamos nosotros. Las fotos que aparecen tienen licencias abiertas.\n\nPara Desarrollo, contamos los meses con un lanzamiento fechado entre diciembre de 2025 y noviembre de 2026. Immich tuvo lanzamientos en 9 de esos 12 meses. Hubo lanzamientos de Ente Photos para escritorio en 11 de esos 12 meses.\n\nEn funciones, un sí completo cuenta como uno, un sí parcial como medio y un no como cero. Google Photos obtiene 13.5 de 16. Immich obtiene 9.5 de 16. Ente Photos obtiene 12.5 de 16.\n\nLas fuentes de opiniones de los usuarios de cada aplicación aparecen en sus reseñas. Un producto necesita al menos 3 informes para recibir una nota. No convertimos las listas públicas de errores en puntuaciones, porque la gente las usa para informar de problemas.\n\nUn modelo de Gemini nos ayudó a clasificar las opiniones de los usuarios de esta página. Google, su creador, también desarrolla Google Photos.\n\nGoogle Photos es una marca comercial de Google LLC. Esta guía no está respaldada por Google ni está afiliada a la empresa de ninguna manera.\n\nPara la lista de funciones de esta página, confirmamos 13 de 16 funciones completas en Google Photos, cinco completas y nueve parciales en Immich, y nueve completas y siete parciales en Ente Photos."
+      "h": "70693a298c80",
+      "t": "Comparamos Immich y Ente Photos con Google Photos mediante las guías de sus creadores, el código público y los detalles de los planes. Ente Photos no está disponible en Agent-Native, así que contamos íntegramente sus versiones alojada y autoalojada cuando ofrecen la función. La versión de Immich que instalas aquí solo acepta conexiones desde el mismo ordenador. La copia de seguridad del móvil y los álbumes compartidos no obtuvieron puntos. Revisamos los ajustes del servidor sin subir fotos desde un móvil ni invitar a nadie. Immich se califica según la versión que instalas aquí.\n\nLas imágenes de Google Photos son de Google y proceden de su página de Google Photos. Recortamos la principal. Hicimos las dos capturas de Ente Photos el 24 de diciembre de 2026, en su aplicación web, conectada a una copia del servidor de Ente que ejecutamos nosotros. Las fotos que aparecen tienen licencias abiertas.\n\nEn funciones, un sí completo cuenta como uno, un sí parcial como medio y un no como cero. Google Photos obtiene 13.5 de 16. Immich obtiene 9.5 de 16. Ente Photos obtiene 12.5 de 16.\n\nLas fuentes de opiniones de los usuarios de cada aplicación aparecen en sus reseñas. Un producto necesita al menos 3 informes para recibir una nota. No convertimos las listas públicas de errores en puntuaciones, porque la gente las usa para informar de problemas.\n\nUn modelo de Gemini nos ayudó a clasificar las opiniones de los usuarios de esta página. Google, su creador, también desarrolla Google Photos.\n\nGoogle Photos es una marca comercial de Google LLC. Esta guía no está respaldada por Google ni está afiliada a la empresa de ninguna manera.\n\nPara la lista de funciones de esta página, confirmamos 13 de 16 funciones completas en Google Photos, cinco completas y cuatro parciales en Immich, y nueve completas y siete parciales en Ente Photos."
     },
     "cmp:google-photos:row:automatic-phone-backup.note": {
       "h": "b527b9429e96",
@@ -771,10 +771,6 @@
     "cmp:google-photos:trial.gn[Immich]": {
       "h": "0ae40a7b38e3",
       "t": "Accedimos al servidor alquilado de Immich a través de un relay. La prueba en Linux frente a Ente Photos utilizó una configuración distinta y tareas diferentes."
-    },
-    "alt:google-photos:app:immich.rev.clip.alt": {
-      "h": "eff54c48bc1d",
-      "t": "El álbum Landscapes de Immich con 13 fotos en una cuadrícula. La primera foto, casas blancas sobre una costa verde, se abre a pantalla completa, luego pasa a un valle crepuscular y a un páramo brumoso antes de volver a la cuadrícula."
     },
     "cmp:google-photos:trial.gn[Google Photos]": {
       "h": "0447b4507ec0",

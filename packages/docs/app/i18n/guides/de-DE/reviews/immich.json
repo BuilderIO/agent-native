@@ -25,8 +25,8 @@
       "t": "Was brauchen Sie, um Immich zu betreiben?"
     },
     "rev:immich:body": {
-      "h": "514ece683d98",
-      "t": "**Die Zeitleiste und die Alben kommen Ihnen bekannt vor, aber Sie betreiben den Server selbst.** Im Clip öffnet sich das erste Foto in unserem Landscapes-Testalbum im Vollbildmodus und geht zu den nächsten beiden Fotos weiter, bevor es zum Raster zurückkehrt. Die Agent-Native-Version bleibt einfacher, weil sie Sie auf Kopien auf einem Linux-Computer beschränkt."
+      "h": "088f5ad3e5d0",
+      "t": "**Die Zeitleiste und die Alben kommen Ihnen bekannt vor, aber Sie betreiben den Server selbst.** Die Agent-Native-Version bleibt einfacher, weil sie Sie auf Kopien auf einem Linux-Computer beschränkt."
     },
     "rev:immich:result": {
       "h": "5ac7aac23bbb",
@@ -507,14 +507,6 @@
     "rev:immich:perf": {
       "h": "96bf9481dadf",
       "t": "Google Photos lud die Fotos etwa anderthalb Sekunden schneller hoch. Immich lud das Album deutlich schneller herunter und war in weniger als einem Fünftel der Zeit fertig. Ein Album zu erstellen dauerte in beiden Apps etwa drei Sekunden."
-    },
-    "rev:immich:slides[3].alt": {
-      "h": "eff54c48bc1d",
-      "t": "Das Landscapes-Album von Immich mit 13 Fotos in einem Raster. Das erste Foto, weiße Häuser über einer grünen Küste, öffnet sich im Vollbildmodus und geht dann zu einem düsteren Tal und einer nebligen Heide weiter, bevor es zum Raster zurückkehrt."
-    },
-    "rev:immich:slides[3].clip.alt": {
-      "h": "eff54c48bc1d",
-      "t": "Das Landscapes-Album von Immich mit 13 Fotos in einem Raster. Das erste Foto, weiße Häuser über einer grünen Küste, öffnet sich im Vollbildmodus und geht dann zu einem düsteren Tal und einer nebligen Heide weiter, bevor es zum Raster zurückkehrt."
     },
     "rev:immich:win.alt": {
       "h": "6824363fc8da",

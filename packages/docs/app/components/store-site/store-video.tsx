@@ -10,7 +10,6 @@ import {
   type StoreClip,
 } from "../../../../mods/desktop/store/videoPlayback";
 import { pictureCredit } from "./guides/picture-credits";
-import { joinPlayback } from "./store-demo-playback";
 import { pictureCopies } from "./store-picture-copies";
 
 /** Up to a full-width picture. Smaller places name their own size. */
@@ -90,7 +89,6 @@ export function StoreVideo({
   const button = useRef<HTMLButtonElement>(null);
   const [paused, setPaused] = useState(true);
   const [covered, setCovered] = useState(false);
-  const [picture, setPicture] = useState<string>();
   useEffect(() => {
     const element = video.current;
     if (!element || !button.current) return;
@@ -108,22 +106,19 @@ export function StoreVideo({
         setPaused(next);
         if (next) {
           setCovered(false);
-          setPicture(undefined);
         }
         // "playing" can fire before a frame is on screen. Hiding the still
         // then would flash the page behind it.
         else if ("requestVideoFrameCallback" in element)
           element.requestVideoFrameCallback(() => setCovered(!element.paused));
       },
-      () => setPicture(element.src),
-      joinPlayback,
+      true,
     );
     return () => {
       detach?.();
       if (clip) release(src, clip);
       setPaused(true);
       setCovered(false);
-      setPicture(undefined);
     };
   }, [src, still]);
   const srcSet = pictureCopies(poster, posterWidth);
@@ -163,18 +158,6 @@ export function StoreVideo({
           {/* Browsers can round a video down to a whole pixel. It reaches past the
           frame, which clips it, so no edge or corner is left uncovered. */}
           <span className="pointer-events-none absolute inset-0 overflow-hidden rounded-[inherit]">
-            {/* Safari can play an MP4 as a picture, even while it keeps videos from
-            starting. Other browsers report an error, and the still stays. */}
-            {picture && !covered && (
-              <img
-                src={picture}
-                alt=""
-                loading="lazy"
-                decoding="async"
-                onError={() => setPicture(undefined)}
-                className={`absolute -inset-px size-[calc(100%+2px)] max-w-none object-cover ${crop}`}
-              />
-            )}
             {/* React leaves muted out of server HTML; attachVideo sets it before playing. */}
             <video
               ref={video}
@@ -187,7 +170,6 @@ export function StoreVideo({
               disablePictureInPicture
               onEmptied={() => {
                 setCovered(false);
-                setPicture(undefined);
               }}
               className={`absolute -inset-px size-[calc(100%+2px)] max-w-none object-cover opacity-0 data-playing:opacity-100 ${crop}`}
             />

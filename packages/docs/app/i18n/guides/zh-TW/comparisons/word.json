@@ -136,42 +136,6 @@
       "h": "7699e2e2189d",
       "t": "WordCraft 0.21.0 中的 Open Studio Handbook 範本。按一下 Why share a studio? 標題並選擇 Center align，標題就會在頁面上置中；再按一下 Left align，標題就會回到左邊界。最後再按一下，將游標移回標題。"
     },
-    "alt:word:app:wordcraft.slides[3].alt": {
-      "h": "557798b1e2b6",
-      "t": "WordCraft 0.21.0 中一份虛構的 Harbor 四行清單備忘錄。選取三行清單內容並按一下 Bullets，文字就會變成縮排的項目符號清單；再按一次 Bullets，便會恢復成一般文字。"
-    },
-    "alt:word:app:wordcraft.slides[3].clip.alt": {
-      "h": "557798b1e2b6",
-      "t": "WordCraft 0.21.0 中一份虛構的 Harbor 四行清單備忘錄。選取三行清單內容並按一下 Bullets，文字就會變成縮排的項目符號清單；再按一次 Bullets，便會恢復成一般文字。"
-    },
-    "alt:word:app:wordcraft.slides[4].alt": {
-      "h": "c8fdaeeaf7c5",
-      "t": "WordCraft 中一份含有追蹤修訂和留言的攝影合約"
-    },
-    "alt:word:app:wordcraft.slides[5].alt": {
-      "h": "a7870ccd7a51",
-      "t": "WordCraft 中一篇含有方程式的研究論文"
-    },
-    "alt:word:app:wordcraft.slides[6].alt": {
-      "h": "564dd1dd5b34",
-      "t": "WordCraft 中一份配有寬幅星雲照片的電子報"
-    },
-    "alt:word:app:wordcraft.slides[7].alt": {
-      "h": "51ff8b13ab39",
-      "t": "在 WordCraft 中輸入一句話，內容來自一份虛構的服務協議。"
-    },
-    "alt:word:app:wordcraft.slides[7].clip.alt": {
-      "h": "51ff8b13ab39",
-      "t": "在 WordCraft 中輸入一句話，內容來自一份虛構的服務協議。"
-    },
-    "alt:word:app:wordcraft.slides[8].alt": {
-      "h": "e50ab0e0b087",
-      "t": "在 WordCraft 中將一份虛構的季節性模型文件的紙張大小從 Letter 改成 A4，再改回 Letter。"
-    },
-    "alt:word:app:wordcraft.slides[8].clip.alt": {
-      "h": "e50ab0e0b087",
-      "t": "在 WordCraft 中將一份虛構的季節性模型文件的紙張大小從 Letter 改成 A4，再改回 Letter。"
-    },
     "alt:word:app:wordcraft.rev.intro": {
       "h": "37d5cae0674c",
       "t": "WordCraft 用於修訂草稿時讓人感到熟悉，從邊距批註到 References 分頁都能上手。PDF 匯出在桌面應用程式中可行，但在 Get 安裝的版本中失敗。"
@@ -597,8 +561,8 @@
       "t": "在 Word 中編輯並重新開啟的 12 份 GOV.UK 文件，外加一份獨立的 22 檔案 PDF 檢查（GenOffice 完成了 21 份）。每個應用程式用的版本或工具見 How we grade。"
     },
     "alt:word:compat.table.col[0]": {
-      "h": "523eccd52744",
-      "t": "在 Word 中開啟後顯示正常"
+      "h": "ce8c9bff91dd",
+      "t": "在兩款應用程式中都顯示正常"
     },
     "alt:word:compat.table.col[1]": {
       "h": "86941b7832f4",
@@ -609,8 +573,8 @@
       "t": "測試結果"
     },
     "alt:word:compat.table.row[0].c[0]": {
-      "h": "1b2b26bb5426",
-      "t": "12 份中有 9 份"
+      "h": "00bc00b667ab",
+      "t": "12 份中有 4 份"
     },
     "alt:word:compat.table.row[0].c[1]": {
       "h": "4373c0a057ee",
@@ -621,8 +585,8 @@
       "t": "其中一份文件的表格失去黑色底紋，因此白色標題在 Word 中變成黑字白底。"
     },
     "alt:word:compat.table.row[1].c[0]": {
-      "h": "e6fbbbc070d6",
-      "t": "12 份中有 3 份"
+      "h": "4b51f2c50447",
+      "t": "12 份中有 2 份"
     },
     "alt:word:compat.table.row[1].c[1]": {
       "h": "fa9eded4271d",
@@ -633,8 +597,8 @@
       "t": "大多數文件在 Word 中看起來都不一樣。有一份文件的**註腳從 8 開始，而不是 1**。"
     },
     "alt:word:compat.table.row[2].c[0]": {
-      "h": "1b2b26bb5426",
-      "t": "12 份中有 9 份"
+      "h": "00bc00b667ab",
+      "t": "12 份中有 4 份"
     },
     "alt:word:compat.table.row[2].c[1]": {
       "h": "4373c0a057ee",
@@ -645,8 +609,8 @@
       "t": "其他一些從桌面視窗儲存的檔案中，**隱藏註解與頁面的連結消失了**，圖片說明中的文字也連在一起。"
     },
     "alt:word:compat.table.row[3].c[0]": {
-      "h": "884529cd532b",
-      "t": "12 份中有 11 份"
+      "h": "fe07d64b91d0",
+      "t": "12 份中有 6 份"
     },
     "alt:word:compat.table.row[3].c[1]": {
       "h": "614f4f4597ec",
@@ -1145,8 +1109,8 @@
       "t": "編輯一份 2,400 頁的 Word 文件"
     },
     "cmp:word:add[0].summary": {
-      "h": "b8f59e0e0c40",
-      "t": "**LibreOffice Writer 花了 2.74 秒開啟文件並編輯最後一行。GenOffice Docs 花了 34.92 秒。** GenOffice 的文字較早出現，但我們需要的是最後一頁。約 33 秒花在等待全部 2,400 頁載入完成。較短的文件感受可能不同。\n\nGenOffice 的三次開啟時間為 32.26 秒至 46.86 秒，差距為中位數的 42%。三輪後我們便停下來，因為這樣的差異不會改變任一評級。即使在兩款應用程式的每次執行中都扣除載入等待時間，GenOffice 仍是 D 級（20.6 分）。\n\nGenOffice Docs 得到 D 級，LibreOffice Writer 得到 A 級。圖示的 Word 測試使用了不同的檔案與任務，因此不同測試之間的評級無法直接比較。"
+      "h": "13be2ba058dc",
+      "t": "**LibreOffice Writer 花了 2.74 秒開啟文件並編輯最後一行。GenOffice Docs 花了 34.92 秒。** GenOffice 的文字較早出現，但我們需要的是最後一頁。約 33 秒花在等待全部 2,400 頁載入完成。較短的文件感受可能不同。\n\nGenOffice Docs 得到 D 級，LibreOffice Writer 得到 A 級。圖示的 Word 測試使用了不同的檔案與任務，因此不同測試之間的評級無法直接比較。"
     },
     "cmp:word:add[0].method": {
       "h": "2dc4e3c5370b",
@@ -1155,6 +1119,38 @@
     "cmp:word:trial.gn[GenOffice Docs]": {
       "h": "dac4aeaccd5b",
       "t": "在 Mac 上，我們比較了 GenOffice Docs 與 LibreOffice Writer 在一份 2,400 頁文件中開啟、編輯、儲存和取代文字。"
+    },
+    "orig:word:ch[0].fit": {
+      "h": "00d40f964434",
+      "t": "適合在瀏覽器中免費即時編輯；非開放原始碼"
+    },
+    "alt:word:app:wordcraft.slides[3].alt": {
+      "h": "c8fdaeeaf7c5",
+      "t": "WordCraft 中一份含有追蹤修訂和留言的攝影合約"
+    },
+    "alt:word:app:wordcraft.slides[4].alt": {
+      "h": "a7870ccd7a51",
+      "t": "WordCraft 中一篇含有方程式的研究論文"
+    },
+    "alt:word:app:wordcraft.slides[5].alt": {
+      "h": "564dd1dd5b34",
+      "t": "WordCraft 中一份配有寬幅星雲照片的電子報"
+    },
+    "alt:word:app:wordcraft.slides[6].alt": {
+      "h": "51ff8b13ab39",
+      "t": "在 WordCraft 中輸入一句話，內容來自一份虛構的服務協議。"
+    },
+    "alt:word:app:wordcraft.slides[6].clip.alt": {
+      "h": "51ff8b13ab39",
+      "t": "在 WordCraft 中輸入一句話，內容來自一份虛構的服務協議。"
+    },
+    "alt:word:app:wordcraft.slides[7].alt": {
+      "h": "e50ab0e0b087",
+      "t": "在 WordCraft 中將一份虛構的季節性模型文件的紙張大小從 Letter 改成 A4，再改回 Letter。"
+    },
+    "alt:word:app:wordcraft.slides[7].clip.alt": {
+      "h": "e50ab0e0b087",
+      "t": "在 WordCraft 中將一份虛構的季節性模型文件的紙張大小從 Letter 改成 A4，再改回 Letter。"
     }
   }
 }

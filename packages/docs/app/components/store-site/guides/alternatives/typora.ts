@@ -111,7 +111,7 @@ export const typoraAlternatives: AlternativesGuide = {
           "**It can lose table text without warning.** Saving after a title change can erase extra cells in rows wider than their headings for good, and Undo doesn’t bring them back; editing in source view (Ctrl+E) first kept the text.",
           "**An exported web page can link to a picture on your own computer.** Anyone opening it elsewhere would miss the picture.",
           "**A Word file takes extra setup.** MarkText requires a separate free tool called Pandoc, with its menu switched on in settings.",
-          "**Your Mac may block MarkText at first.** The Mac download is unsigned, so macOS may refuse to open it until you allow it.",
+          "**Our Mac blocked the MarkText download.** It’s unsigned, so you may have to allow it before it opens.",
         ],
         quotes: [
           {
@@ -258,7 +258,7 @@ export const typoraAlternatives: AlternativesGuide = {
       takeaway:
         "Markdown files move; **themes and some table details do not come along unchanged**.",
       caption:
-        "Fewer than half the 18 public Markdown files passed in any editor. MarkText passed eight and Zettlr three on Linux. Typora passed seven on a Mac.",
+        "Keep a backup and check how tables look after you reopen the file.",
       columns: ["Markdown folder", "Tables", "What to expect"],
       rows: [
         {
@@ -274,7 +274,7 @@ export const typoraAlternatives: AlternativesGuide = {
           cells: [
             { status: "verified", text: "Opens the folder" },
             { status: "partial", text: "Some tables look like code" },
-            "On Linux, changing a heading left the rest of the file intact, but some tables showed as plain text.",
+            "Check tables before you share a document. In one file, Zettlr showed HTML tags such as <table> as text before and after a heading edit.",
           ],
         },
       ],

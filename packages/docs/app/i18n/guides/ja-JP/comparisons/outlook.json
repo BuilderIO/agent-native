@@ -9,8 +9,8 @@
       "t": "**Outlook** は会議と Quick Steps が1日を回す場合に合います。**Thunderbird** はアカウント横断で無料で、メールは自分で仕分けます。**MailCraft** は旧 Outlook 向けで、IT 許可と送信テスト合格後です。"
     },
     "alt:outlook:overview": {
-      "h": "2087a004f490",
-      "t": "Thunderbird と MailCraft はどちらも、月額料金なしでメールとカレンダーをまとめて使えますが、出発点は正反対です。Thunderbird では Gmail、Outlook.com、Microsoft 365 の仕事用アカウントのメールをひとつの一覧にまとめられ、Google カレンダーも表示できます。\n\nMailCraft は昔ながらの Outlook のレイアウトを再現し、古い .pst アーカイブをコマンドラインからインポートできます。"
+      "h": "14a1bc71fb17",
+      "t": "Thunderbird と MailCraft はどちらも、月額料金なしでメールとカレンダーをまとめて使えますが、出発点は正反対です。Thunderbird では Gmail、Outlook.com、Microsoft 365 の仕事用アカウントのメールをひとつの一覧にまとめられ、Google カレンダーも表示できます。\n\nMailCraft は昔ながらの Outlook のレイアウトを再現しています。Agent-Native 内のバージョンではテスト用の .pst アーカイブが拒否されました。"
     },
     "alt:outlook:orig.intro": {
       "h": "5aa73f64427a",
@@ -157,8 +157,8 @@
       "t": "古い Outlook ファイルの内容がどこに行くかの選択肢がある MailCraft のインポートウィンドウ"
     },
     "alt:outlook:app:mailcraft.slides[1].caption": {
-      "h": "36741f4190dd",
-      "t": "自分の .pst ファイルをインポートするには、デスクトップアプリのコマンドラインツールを使います。"
+      "h": "776d60c2a241",
+      "t": "読み込みウィンドウで合成した .pst ファイルが拒否されました。"
     },
     "alt:outlook:app:mailcraft.slides[2].alt": {
       "h": "574a3d03d394",
@@ -185,28 +185,28 @@
       "t": "**昔ながらのOutlookを懐かしく思う人にはMailCraftが向いています**。実際に使えるかどうかは、職場のアカウントでサインインできるかがポイントです。"
     },
     "alt:outlook:app:mailcraft.rev.good[0]": {
-      "h": "14e719f90b41",
-      "t": "**古い Outlook のアーカイブを取り込めます。** コマンドラインツールはテスト用の .pst ファイルからメールをインポートしました。Mac の読み込みウィンドウでは何も取り込まれませんでした。"
-    },
-    "alt:outlook:app:mailcraft.rev.good[1]": {
       "h": "f5efc8799459",
       "t": "**デスクトップアプリで会議を予定できます。** Microsoft 365 の仕事用アカウントでは、招待の送信と返信、同僚の空き時間の確認、Teams リンクの追加ができると MailCraft は説明しています。"
+    },
+    "alt:outlook:app:mailcraft.rev.good[1]": {
+      "h": "6f341c10bade",
+      "t": "**新しい Outlook からの脱出です。** クラシックなレイアウトを保持し、無料で、Windows、Mac、Linux で動作します。"
     },
     "alt:outlook:app:mailcraft.rev.good[2]": {
       "h": "6f341c10bade",
       "t": "**新しい Outlook からの脱出です。** クラシックなレイアウトを保持し、無料で、Windows、Mac、Linux で動作します。"
     },
     "alt:outlook:app:mailcraft.rev.bad[0]": {
-      "h": "d99ad76daa3e",
-      "t": "**会社が入れてくれない場合があります。** 勤務先が外部アプリを許可していないため、仕事用アカウントが拒否した人もいます。まず IT チームに確認してください。"
+      "h": "c8847e4ad9b6",
+      "t": "**新しいアプリです。** MailCraft は 2026 年 10 月に初めて公開されました。"
     },
     "alt:outlook:app:mailcraft.rev.bad[1]": {
-      "h": "8317456cf415",
-      "t": "**一部の Outlook.com アカウントでは、送信メールが Outbox に滞ってしまいます。** MailCraft の製作者もこれについて警告しています。"
+      "h": "44fcf9429045",
+      "t": "**元の Outlook アーカイブは残しておいてください。** Agent-Native の MailCraft 0.19.0 は、Mac でテスト用の .pst ファイルを拒否しました。別のコマンドラインツールは、以前のテストでメールを読み込めました。"
     },
     "alt:outlook:app:mailcraft.rev.bad[2]": {
-      "h": "5c948ee38f15",
-      "t": "**日常の道具がいくつか不足しています。** スヌーズボタン、Quick Steps、Focused Inbox はなく、メールを .pst として保存し戻すこともできません。"
+      "h": "d99ad76daa3e",
+      "t": "**会社が入れてくれない場合があります。** 勤務先が外部アプリを許可していないため、仕事用アカウントが拒否した人もいます。まず IT チームに確認してください。"
     },
     "alt:outlook:app:mailcraft.rev.q[0].text": {
       "h": "330ad7bd855a",
@@ -245,8 +245,8 @@
       "t": "MailCraft は古い Outlook アーカイブの良い居場所ですか？"
     },
     "alt:outlook:app:mailcraft.rev.qa[0].a": {
-      "h": "0af5c6114783",
-      "t": "**可能性はありますが、戻れない移行と考えてください。** コマンドラインツールは .pst のメールを別のコピーとしてインポートします（0.19.0 の確認では Mac の読み込みウィンドウは何も取り込みませんでした）。その後の Outlook の変更は反映されず、MailCraft は .pst として保存し直せないため、元のファイルは残してください。"
+      "h": "c7eb14ea7215",
+      "t": "**アーカイブ用にOutlookを残しておきましょう。** Mac 版の Agent-Native で使う MailCraft では、手元の .pst ファイルを開けませんでした。以前のテストでは別のコマンドラインツールではメールを取り込めましたが、MailCraftから.pst形式で書き戻すことはできません。"
     },
     "alt:outlook:app:mailcraft.rev.qa[0].sources[0]": {
       "h": "d6d8def42958",
@@ -285,12 +285,12 @@
       "t": "MailCraft のドキュメント"
     },
     "alt:outlook:compat.table.takeaway": {
-      "h": "a0d211dc77de",
-      "t": "**古い .pst アーカイブを移行するには、Windows 上の Outlook 自体が必要です。**"
+      "h": "0680c838b946",
+      "t": "**Thunderbird には Windows 上の Outlook が必要です。Agent-Native を通じてインストールした MailCraft ではこちらの .pst が拒否されました。**"
     },
     "alt:outlook:compat.table.caption": {
-      "h": "538a287fec54",
-      "t": "MailCraft 0.19.0 のコマンドラインツールは Mac でテスト用の .pst をインポートしました。読み込みウィンドウでは何も取り込まれませんでした。ブラウザ版はサンプルの受信トレイを開きます。"
+      "h": "0705d829823d",
+      "t": "Agent-Native を通じてインストールした MailCraft 0.19.0 では、Mac 上で合成した .pst が拒否されました。以前のテストでは、別のコマンドラインツールがメールをインポートしました。"
     },
     "alt:outlook:compat.table.col[0]": {
       "h": "8afea86dc948",
@@ -317,24 +317,28 @@
       "t": "別のメールアプリを使うには勤務先の許可が必要な場合があります。また、**仕事用アカウントでメールを受信するだけでなく、送信できることも必要です**。"
     },
     "alt:outlook:compat.table.row[1].c[0]": {
-      "h": "1a8478716764",
-      "t": "開発元によるとデスクトップ版で対応"
+      "h": "9968951a5537",
+      "t": "テスト用アーカイブは拒否されました"
     },
     "alt:outlook:compat.table.row[1].c[1]": {
       "h": "bfcc14cf4248",
       "t": "デスクトップアプリは同じサーバーメールを表示できます (ドキュメント)"
     },
     "alt:outlook:compat.table.row[1].c[2]": {
-      "h": "5b14ef28e912",
-      "t": "インポートした .pst は独立したコピーなので、**その後の変更は反映されません**。クイック操作に相当する機能もありません。"
+      "h": "5df33e569475",
+      "t": "別のコマンドラインツールはコピーをインポートします。**その後の変更は反映されません。** クイック操作に相当する機能もありません。"
     },
     "alt:outlook:cred[0].text": {
-      "h": "4b34b9f76eec",
-      "t": "MailCraft の画像: .pst ファイルのインポートにはデスクトップアプリが必要です。"
+      "h": "fcaa0e750873",
+      "t": "Outlook の画像: サンプルの受信トレイからメールアドレスとアバターを削除しています。"
+    },
+    "alt:outlook:cred[1].text": {
+      "h": "0f2cf04c5929",
+      "t": "MailCraft の画像: 読み込みウィンドウでテスト用 .pst が拒否されました。"
     },
     "orig:outlook:win.alt": {
-      "h": "32113473c534",
-      "t": "Mac 版 Outlook の左側に受信トレイ、右側にカレンダー"
+      "h": "22cbbb62a7c9",
+      "t": "Mac 版 Outlook で Northpier Ferry の受信トレイを表示し、右側に春の運航に関するメッセージを開いている画面。"
     },
     "orig:outlook:plans": {
       "h": "82727664e8c6",
@@ -377,12 +381,12 @@
       "t": "3つのアプリと各ラウンドの計測方法"
     },
     "cmp:outlook:takeaway": {
-      "h": "eeff121fd906",
-      "t": "複数のアカウントで使える無料のメール・カレンダーアプリを探しているなら、**まず Thunderbird を試してください**。\n\n昔ながらの Outlook が恋しい場合は、**MailCraft のデスクトップアプリを試し**、その間は Outlook も残しておきましょう。古い .pst ファイルには、コマンドラインツールを使うことになります。\n\n勤務先が別のメールアプリを許可していない場合は、Outlook を使い続けてください。"
+      "h": "645f35b77bd7",
+      "t": "複数のアカウントで使える無料のメール・カレンダーアプリを探しているなら、**まず Thunderbird を試してください**。\n\n昔ながらの Outlook が恋しい場合は、**MailCraft のデスクトップアプリを試し**、その間は Outlook も残しておきましょう。元の .pst ファイルは残しておいてください。Agent-Native がインストールするバージョンでは、こちらのファイルをインポートできませんでした。\n\n勤務先が別のメールアプリを許可していない場合は、Outlook を使い続けてください。"
     },
     "cmp:outlook:method": {
-      "h": "7d3f43c3d212",
-      "t": "Microsoft のヘルプ ページと MailCraft のドキュメント、リリース ノート、既知の不足事項のリストを比較しました。Outlook for Mac 16.118 については、アプリのファイルにある英語のメニュー コマンドとアカウントの選択肢を確認しました。メールボックスを接続したり、メッセージを送信したり、会議室を予約したりはしませんでした。ブラウザ版の 0.17.1 では、.pst インポート コマンドを選択しました。MailCraft は、ブラウザではファイルをインポートできないと言いました。ファイルを選択したり、アカウントを接続したりはしませんでした。サインイン、メールの送信、会議の手配については、ドキュメントとユーザーのレポートに依拠しました。Thunderbird の回答は、現在の安定版リリースにおける開発者によるコードに基づいています。画像については、Linux 上で架空のメールとイベントを用いて、Thunderbird 153.9、その長期リリースを開きました。そこではアカウントを接続したり、その機能をテストしたりはしませんでした。機能の比較には、メールの検索やファイルの添付は含まれません。"
+      "h": "e59a80d476f9",
+      "t": "Microsoft のヘルプ ページと MailCraft のドキュメント、リリース ノート、既知の不足事項のリストを比較しました。Outlook for Mac 16.118 については、アプリのファイルにある英語のメニュー コマンドとアカウントの選択肢を確認しました。メールボックスを接続したり、メッセージを送信したり、会議室を予約したりはしませんでした。ブラウザ版の 0.17.1 では、.pst インポート コマンドを選択しました。MailCraft は、ブラウザではファイルをインポートできないと言いました。ファイルを選択したり、アカウントを接続したりはしませんでした。Mac 上で、Agent-Native を通じてインストールした MailCraft 0.19.0 に、メッセージ 2 件を含む合成 .pst のインポートも試しました。Outlook が作成したアーカイブは試していません。サインイン、メールの送信、会議の手配については、ドキュメントとユーザーのレポートに依拠しました。Thunderbird の回答は、現在の安定版リリースにおける開発者によるコードに基づいています。画像については、Linux 上で架空のメールとイベントを用いて、Thunderbird 153.9、その長期リリースを開きました。そこではアカウントを接続したり、その機能をテストしたりはしませんでした。機能の比較には、メールの検索やファイルの添付は含まれません。架空のメール10万件を使ったLinuxでの別のテストでは、MailCraftのデスクトップ版はフォルダーを開く、並べ替える、探すの各作業を0.5秒以内で終え、Thunderbirdは各約2.5秒かかりました。このテストにOutlookは含まれていません。"
     },
     "cmp:outlook:row:all-inboxes.note": {
       "h": "4d8516cdd836",
@@ -429,8 +433,8 @@
       "t": "Outlook for Mac は証明書を使った S/MIME に対応しています。MailCraft のデスクトップアプリではメールに署名して暗号化できますが、暗号化されたメッセージに添付されたファイルは、まだ開くことも保存することもできません。Thunderbird でもメールに署名して暗号化できます。最初に自分の鍵または証明書を設定してください。"
     },
     "cmp:outlook:row:pst.note": {
-      "h": "177d6e9597c2",
-      "t": "Outlook for MacはWindowsの.pstアーカイブ用のインポートコマンドを提供します。確認では、MailCraft 0.19.0 の Mac の読み込みウィンドウは何も取り込みませんでした。コマンドラインツールはメールをインポートしました。MailCraft は .pst を保存できません。ここのbrowser editionではインポートできません。Thunderbirdは、同じWindowsコンピューター上でOutlook自体を通してインポートします。.pstファイル単体では不十分です。"
+      "h": "ba2e8252570d",
+      "t": "Outlook for Mac は Windows の .pst アーカイブをインポートできます。Agent-Native を通じてインストールした MailCraft 0.19.0 では、Mac 上で合成した .pst が拒否されました。以前のテストでは、別のコマンドラインツールがメールをインポートしました。Thunderbird には同じ Windows PC 上に Outlook が必要です。"
     },
     "cmp:outlook:row:m365.note": {
       "h": "0a52dcf350be",
@@ -533,8 +537,8 @@
       "t": "古い Outlook のメールを MailCraft に移せますか？"
     },
     "cmp:outlook:qa[1][1]": {
-      "h": "b94c2ec060cb",
-      "t": "**確認ではコマンドラインからのみ可能でした。** MailCraft 0.19.0 の Mac の読み込みウィンドウは何も取り込みませんでした。コマンドラインツールはメールをインポートしました。"
+      "h": "c7eb14ea7215",
+      "t": "**アーカイブ用にOutlookを残しておきましょう。** Mac 版の Agent-Native で使う MailCraft では、手元の .pst ファイルを開けませんでした。以前のテストでは別のコマンドラインツールではメールを取り込めましたが、MailCraftから.pst形式で書き戻すことはできません。"
     },
     "cmp:outlook:qa[1][2]": {
       "h": "050e37712135",
@@ -611,6 +615,18 @@
     "alt:outlook:orig.rev.qa[0].sources[0]": {
       "h": "fc263971e9d7",
       "t": "Thunderbird 向け Quick Steps"
+    },
+    "alt:outlook:app:mailcraft.rev.bad[3]": {
+      "h": "8317456cf415",
+      "t": "**一部の Outlook.com アカウントでは、送信メールが Outbox に滞ってしまいます。** MailCraft の製作者もこれについて警告しています。"
+    },
+    "alt:outlook:app:mailcraft.rev.bad[4]": {
+      "h": "5c948ee38f15",
+      "t": "**日常の道具がいくつか不足しています。** スヌーズボタン、Quick Steps、Focused Inbox はなく、メールを .pst として保存し戻すこともできません。"
+    },
+    "cmp:outlook:link[0]": {
+      "h": "e66b7cb7c071",
+      "t": "メール10万件でのMailCraftとThunderbird"
     }
   }
 }

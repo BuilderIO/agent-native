@@ -5,8 +5,8 @@
       "t": "**Nextcloud a besoin d'un serveur pour des liens de partage façon Dropbox.** Syncthing garde des copies sur vos ordinateurs sans serveur central."
     },
     "alt:dropbox:quickTake": {
-      "h": "e340312492e8",
-      "t": "**Dropbox** quand vos clients ouvrent vos liens partagés chaque jour. **Nextcloud** pour ces liens plus une copie en ligne sur votre serveur. **Syncthing** pour une synchronisation privée entre vos machines."
+      "h": "d0a0fef6ca17",
+      "t": "**Google Drive** pour un lien que tout le monde peut ouvrir. **Nextcloud** pour partager depuis votre propre serveur. **Syncthing** pour une synchronisation privée entre vos ordinateurs."
     },
     "alt:dropbox:overview": {
       "h": "b6464aff823a",
@@ -497,8 +497,8 @@
       "t": "Les fichiers en streaming comptent quand même dans votre espace Google si vous en êtes propriétaire. Les fichiers supprimés restent dans la corbeille pendant 30 jours, puis sont définitivement supprimés. Restaurez-les depuis la corbeille avant cette échéance. **Les 17 fichiers d’une archive ZIP téléchargée ont conservé leur nom, leur emplacement et leur contenu.**"
     },
     "orig:dropbox:win.alt": {
-      "h": "09adb6282a4f",
-      "t": "Dropbox affiche Packing list.csv dans les résultats de recherche"
+      "h": "19362bbb2618",
+      "t": "Dropbox affiche dix fichiers dans le dossier Garden Club en vue liste."
     },
     "orig:dropbox:plans": {
       "h": "6330249a3be0",

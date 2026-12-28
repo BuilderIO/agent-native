@@ -21,7 +21,13 @@ The mods list, mod page, app page, review and comparison page each have one shar
 
 ## Reviewing comparisons
 
+When editing a guide or a new page, jump straight to each changed section without reading the introduction. Can a reader name the app, see what they gain, choose the right edition and take the first step? Follow the link and check the destination and the named control. Repeat on the relevant promotion, detail page, website and Desktop paths. Keep platform and setup details here only when they change what to do. Put test setup in the method.
+
+Judge the words and the footage separately. A clear PhotoCraft demo still needs a label such as “Edit text in PhotoCraft” and a direct link to the standalone edition when that is the one readers need. Say what stayed editable in the finished example.
+
 Read the whole rendered article at desktop and phone widths. From the opening alone, can a newcomer explain the choice and why each tool might suit them? Introduce the problem before recommending anything. Compare the same everyday tasks side by side. Say how good each app is at the job, compared with the app the reader knows, and who should care. Use an example only to back that judgment. Put setup details, exceptions and FAQs where the reader needs them. Keep consequential limits near the decision they affect.
+
+For practical questions, lead with what to do and what happens next. Keep details that change the steps, the price or what the reader might lose. Put test versions, setup and execution steps in the method. Include a version in the answer when it matters, for example for a safety update or an installation requirement.
 
 Check claims against primary sources and real use. Read the opening, Quick take, verdict, FAQs and captions without the test script. Can a reader tell what worked, what failed and what to choose or do next? Replace sequences of actions and unexplained sample names with the result that answers that question. Keep the procedure in the evidence. Read just the headings and highlighted phrases in order, then read the transitions aloud. Compare against a strong independent article and identify what this one helps a reader decide more easily. Check the same issue in related comparisons, reviews, shared components and translations. Compare the result with the original in context. Keep the stronger wording when a rewrite loses a useful detail, a qualification or the writer’s voice.
 
@@ -49,7 +55,8 @@ These apply when writing or checking listings, mods, reviews, comparisons, ranki
 - On apps used by designers and developers, cover developer handoff. Say what each side offers, including MCP where it matters.
 - Prefer what we saw by using the app or reading its code to “according to its docs”. Keep the attribution until someone has checked, and never present a claim from the docs as something we tested.
 - A picture or clip must show what its heading and text claim, at a size people can read on the page. Use a clip for motion and a still for a result.
-- Use polished, realistic examples instead of test files.
+- Use real, relevant footage and photos with a recorded source and license. Avoid title cards and test charts. Show the action and hold the result long enough to read it. Leave out cleanup.
+- Before playing a new clip, inspect decoded frames offscreen, including across the loop boundary. Reject flashes, rapid toggles, blank resets and abrupt jumps. Keep a stable still in place until a replacement passes. Check several loops in context at 390 and 1440 pixels for cropping, legibility and caption accuracy.
 - For before-and-after videos across mods, listings and guides, hold the original view, then reveal the result with a smooth left-to-right wipe (about 0.65 seconds). Hold the result longer. Match the canvas, zoom and theme, keep the menus closed and check readability at card and page sizes. Show real motion when the action itself teaches the reader something.
 - Keep questions and answers on the left and illustrations on the right throughout desktop reviews. On phones, stack the answer before its visual.
 - Spread illustrated sections among the text-only ones where the order still makes sense, such as first and third of five. Keep a sequence that builds on itself, and keep each picture with the text it supports.

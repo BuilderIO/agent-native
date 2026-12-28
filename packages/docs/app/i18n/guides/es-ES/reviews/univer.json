@@ -101,8 +101,8 @@
       "t": "Homebrew muestra una nueva versión de Excel para Mac en cada uno de los 12 meses que comprobamos."
     },
     "rev:univer:method[4][0]": {
-      "h": "d4bc4cc0e539",
-      "t": "Revisamos la lista de funciones, los precios y la documentación de Univer para la edición de código abierto y las herramientas de pago. Los detalles de Quick pivot proceden de las notas del mod, el problema del teléfono de un informe público de errores y el funcionamiento del guardado de la versión de Agent-Native de su ficha. Un script usó Univer Sheets gratis, 1.6.3, en un navegador. En una lista inventada de 24 ventas, escribió nueve fórmulas, ordenó la lista y eliminó las filas filtradas. Abrió un comentario y escribió un borrador, pero no lo publicó. También cambió un número en un presupuesto de muestra en una página web que creamos. No probamos la versión de pago ni hojas grandes. En la versión de Agent-Native, probamos formatos de fecha y moneda, un color de relleno y un borde el 24 de diciembre. Compilamos Univer Sheets 1.6.3 a partir de los paquetes gratuitos de su creador y abrimos todos los menús. No hay ninguna opción para abrir o guardar un archivo de Excel. Revisamos los menús dos veces, incluidas las cuatro flechas que se nos pasaron por alto la primera vez. No probamos los atajos de teclado, los paneles laterales ni arrastrar un archivo a la hoja. La versión que instalas aquí tiene cuatro componentes gratuitos más. No probamos archivos de Excel en esa versión, pero buscamos en el código que su creador publica para la misma versión y no encontramos ninguna forma de abrir o guardar archivos de Excel."
+      "h": "2e30dbdea51a",
+      "t": "Revisamos la lista de funciones, los precios y la documentación de Univer para la edición de código abierto y las herramientas de pago. Los detalles de Quick pivot proceden de las notas del mod, el problema del teléfono de un informe público de errores y el funcionamiento del guardado de la versión de Agent-Native de su ficha. Un script usó Univer Sheets gratis, 1.6.3, en un navegador. En una lista inventada de 24 ventas, escribió nueve fórmulas, ordenó la lista y eliminó las filas filtradas. Abrió un comentario y escribió un borrador, pero no lo publicó. También cambió un número en un presupuesto de muestra en una página web que creamos. No probamos la versión de pago. En la versión de Agent-Native, probamos formatos de fecha y moneda, un color de relleno y un borde el 24 de diciembre. Compilamos Univer Sheets 1.6.3 a partir de los paquetes gratuitos de su creador y abrimos todos los menús. No hay ninguna opción para abrir o guardar un archivo de Excel. Revisamos los menús dos veces, incluidas las cuatro flechas que se nos pasaron por alto la primera vez. No probamos los atajos de teclado, los paneles laterales ni arrastrar un archivo a la hoja. La versión que instalas aquí tiene cuatro componentes gratuitos más. No probamos archivos de Excel en esa versión, pero buscamos en el código que su creador publica para la misma versión y no encontramos ninguna forma de abrir o guardar archivos de Excel."
     },
     "rev:univer:cred[0].text": {
       "h": "ca0584aff9a2",
@@ -281,64 +281,64 @@
       "t": "SUMIF permite calcular gratis el total de una región. Si necesita una tabla dinámica o un gráfico para una reunión mensual, Univer cobra por ambos."
     },
     "rev:univer:qa[0][0]": {
+      "h": "4057730e3f53",
+      "t": "¿Qué más pueden integrar los desarrolladores?"
+    },
+    "rev:univer:qa[0][1]": {
+      "h": "25ec2993f6a8",
+      "t": "**Jspreadsheet CE y FortuneSheet son bibliotecas gratuitas de hojas de cálculo con licencia MIT.** No hemos probado ninguna de las dos."
+    },
+    "rev:univer:qa[0][2]": {
+      "h": "cb7d2cc86ba7",
+      "t": "Jspreadsheet CE"
+    },
+    "rev:univer:qa[1][0]": {
       "h": "05097b899d38",
       "t": "¿De verdad Univer Sheets es gratis?"
     },
-    "rev:univer:qa[0][1]": {
+    "rev:univer:qa[1][1]": {
       "h": "b71085b306e2",
       "t": "**Las funciones básicas sí lo son, incluso en un producto que vendes.** Es de código abierto con licencia Apache 2.0. Los archivos de Excel, los gráficos, las tablas dinámicas, la impresión y la edición en tiempo real requieren la versión comercial, desde $99 al mes."
     },
-    "rev:univer:qa[0][2]": {
+    "rev:univer:qa[1][2]": {
       "h": "72ec454057a4",
       "t": "los precios de Univer"
     },
-    "rev:univer:qa[1][0]": {
+    "rev:univer:qa[2][0]": {
       "h": "e1794132175a",
       "t": "¿Puedo usar Univer Sheets sin escribir código?"
     },
-    "rev:univer:qa[1][1]": {
+    "rev:univer:qa[2][1]": {
       "h": "464146d7b3a7",
       "t": "**Sí, para algo sencillo.** La versión de Agent-Native se abre como una hoja de cálculo básica y guarda los archivos en su ordenador. Univer incluye los archivos y gráficos de Excel entre sus funciones de pago."
     },
-    "rev:univer:qa[1][2]": {
+    "rev:univer:qa[2][2]": {
       "h": "c17c11ee8f82",
       "t": "Consigue Univer Sheets"
     },
-    "rev:univer:qa[2][0]": {
+    "rev:univer:qa[3][0]": {
       "h": "5286ede38a0b",
       "t": "¿Pueden varias personas editar la misma hoja de Univer?"
     },
-    "rev:univer:qa[2][1]": {
+    "rev:univer:qa[3][1]": {
       "h": "fef0e9cfd710",
       "t": "**Solo en la versión comercial.** Necesita el servidor de Univer, que debe poner en marcha usted mismo. Si quiere editar en tiempo real gratis, Google Sheets es una opción más sencilla."
     },
-    "rev:univer:qa[2][2]": {
+    "rev:univer:qa[3][2]": {
       "h": "72ec454057a4",
-      "t": "Precios de Univer"
+      "t": "los precios de Univer"
     },
-    "rev:univer:qa[3][0]": {
+    "rev:univer:qa[4][0]": {
       "h": "bae0aaeac364",
       "t": "¿Funciona Univer Sheets en un teléfono?"
     },
-    "rev:univer:qa[3][1]": {
+    "rev:univer:qa[4][1]": {
       "h": "dab6022186fb",
       "t": "**El menú de edición puede desaparecer en una pantalla pequeña.** Un usuario informó de la ausencia del menú Copiar, Cortar y Pegar en un navegador del tamaño de un teléfono, algo que no hemos probado nosotros mismos."
     },
-    "rev:univer:qa[3][2]": {
+    "rev:univer:qa[4][2]": {
       "h": "23d5d98d4bac",
       "t": "El informe sobre teléfonos"
-    },
-    "rev:univer:qa[4][0]": {
-      "h": "ce60f3904045",
-      "t": "¿Puedo añadir funciones a Univer Sheets?"
-    },
-    "rev:univer:qa[4][1]": {
-      "h": "a4f41a99809b",
-      "t": "**Sí.** Puede modificar el código fuente, crear su propio complemento o empezar con un mod gratuito de Apps & Mods, como uno que compara dos hojas."
-    },
-    "rev:univer:qa[4][2]": {
-      "h": "0a0253568185",
-      "t": "Ver mods para Univer Sheets"
     },
     "rev:univer:rep:fb[0].love": {
       "h": "885598f6cf7b",
@@ -568,13 +568,9 @@
       "h": "6505a284c0f2",
       "t": "La tabla ficticia Regional sales de Univer Sheets donde el desplegable del filtro Region borra la selección y marca solo West para que Confirm deje solo los tres pedidos de West, y luego Select All y Confirm restauran los nueve pedidos"
     },
-    "rev:univer:story:in-your-own-page.clip.alt": {
-      "h": "4893f4674c97",
-      "t": "Univer Sheets 0.6.6 en bucle local en una página de presupuesto ficticia de Northwind Furniture donde cambiar la cantidad de Oak side chair de 4 a 5 actualiza el total en vivo a $3,360 y el depósito a $1,008 junto a la hoja, y luego deshacer restaura $3,140"
-    },
     "rev:univer:story:what-costs-extra.clip.alt": {
-      "h": "a808ac6ffc46",
-      "t": "Univer Sheets 1.6.3 en bucle local con una tabla ficticia de ventas regionales seleccionada donde el elemento Quick pivot con clic derecho abre la barra lateral del complemento gratuito con los campos Region, Month y Sales inferidos, Update pivot escribe la hoja de totales con Grand Total 3,767, y luego Undo vuelve a la hoja original"
+      "h": "6d2d5e6ff180",
+      "t": "Quick pivot en Univer Sheets agrupa las ventas por región y mes."
     },
     "rev:univer:quickTake": {
       "h": "1041f4a2ed6a",
@@ -591,6 +587,18 @@
     "orig:excel:perf.short[aa369bfccc60]": {
       "h": "f3380f7b44bd",
       "t": "Pegar"
+    },
+    "rev:univer:qa[5][0]": {
+      "h": "ce60f3904045",
+      "t": "¿Puedo añadir funciones a Univer Sheets?"
+    },
+    "rev:univer:qa[5][1]": {
+      "h": "a4f41a99809b",
+      "t": "**Sí.** Puede modificar el código fuente, crear su propio complemento o empezar con un mod gratuito de Apps & Mods, como uno que compara dos hojas."
+    },
+    "rev:univer:qa[5][2]": {
+      "h": "0a0253568185",
+      "t": "Ver mods para Univer Sheets"
     }
   }
 }

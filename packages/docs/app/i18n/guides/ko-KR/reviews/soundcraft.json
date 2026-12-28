@@ -105,8 +105,8 @@
       "t": "20개 녹음은 음향 인식 연구용 공개 컬렉션에서 가져온 5초 발췌본입니다. 웹 버전에서 편집한 20개 녹음은 모두 편집 내용이 유지된 채 Audition에서 열렸습니다."
     },
     "rev:soundcraft:method[1][0]": {
-      "h": "c1968d36ea26",
-      "t": "Mac에서 내레이터 한 명의 음성 클립 6개와 음악 3개를 믹싱했습니다. SoundCraft의 명령줄 도구로 음성과 음악을 별도 파일로 만들었고, 음량을 높이기 전 믹스와 잘 맞았습니다."
+      "h": "84ad46e497ef",
+      "t": "Surge XT가 설치된 상태에서 Agent-Native에서 SoundCraft 0.21.0을 다시 로드했습니다. VST3와 CLAP 목록이 모두 비어 있었습니다. Mac에서 내레이터 한 명의 음성 클립 6개와 음악 3개를 믹싱했습니다. SoundCraft의 명령줄 도구로 음성과 음악을 별도 파일로 만들었고, 음량을 높이기 전 믹스와 잘 맞았습니다."
     },
     "rev:soundcraft:method[2][0]": {
       "h": "46be9d89b39b",
@@ -301,8 +301,8 @@
       "t": "SoundCraft에서 플러그인을 실행할 수 있나요?"
     },
     "rev:soundcraft:qa[2][1]": {
-      "h": "a5809452470c",
-      "t": "**자체 사이트의 데스크톱 앱은 VST3, CLAP, Audio Units 지원을 나열합니다.** 거기서나 Agent-Native 버전에서는 플러그인을 시도하지 않았습니다."
+      "h": "d157cb48baf6",
+      "t": "**플러그인을 주로 사용한다면 Audition을 유지하세요.** Agent-Native의 SoundCraft에는 VST3나 CLAP 플러그인이 표시되지 않았습니다. 제작사는 별도의 데스크톱 앱에 VST3, CLAP, Audio Units를 지원한다고 명시하고 있습니다."
     },
     "rev:soundcraft:qa[2][2]": {
       "h": "c9ba9fa8ea83",

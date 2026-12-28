@@ -59,7 +59,7 @@ export const vsCode: GuideData = {
         id: "ai",
         name: "AI assistant",
         values: ["verified", "missing", "verified", "verified"],
-        note: "VS Code includes Copilot. Zed and Cursor have their own agents. VS Code (OSS) includes no Copilot. Microsoft does not open-source the Copilot backend services, and the OSS build has no Microsoft sign-in for them.",
+        note: "VS Code includes Copilot. Zed and Cursor have their own agents. VS Code (OSS) in Agent-Native includes GitHub Copilot. We reached GitHub sign-in but couldn’t verify suggestions or agent mode.",
         sources: [
           "https://code.visualstudio.com/docs/setup/copilot",
           "https://code.visualstudio.com/docs/supporting/faq",
@@ -71,7 +71,7 @@ export const vsCode: GuideData = {
         id: "predictions",
         name: "Edit predictions",
         values: ["verified", "missing", "verified", "verified"],
-        note: "In VS Code, Copilot suggests your next edit. Zed lets you choose the provider. Cursor Tab does this too, even across files. VS Code (OSS) has no Copilot, so it has no edit predictions of its own.",
+        note: "In VS Code, Copilot suggests your next edit. Zed lets you choose the provider. Cursor Tab does this too, even across files. We couldn’t confirm that VS Code (OSS) offers them.",
         sources: [
           "https://code.visualstudio.com/docs/editing/ai-powered-suggestions",
           "https://code.visualstudio.com/docs/supporting/faq",
@@ -178,8 +178,9 @@ export const vsCode: GuideData = {
       {
         id: "models",
         name: "Choice of AI models",
-        values: ["verified", "verified", "verified", "verified"],
-        note: "VS Code and Zed let you switch models. For suggestions in VS Code (OSS), the free Twinny extension supports Mistral, DeepSeek and OpenRouter. Cursor switches models too, but other companies’ models in its agent need a $30 monthly plan or higher on new individual plans, plus usage. Providers may charge for use.",
+        values: ["verified", "verified", "verified", "partial"],
+        tested: [3],
+        note: "VS Code and Zed let you switch models. For suggestions in VS Code (OSS), the free Twinny extension supports Mistral, DeepSeek and OpenRouter. Cursor 3.36.4 asked us to upgrade to a paid plan for more models. Other companies’ models in its agent need a $30 monthly plan or higher on new individual plans, plus usage. Providers may charge for use.",
         sources: [
           "https://code.visualstudio.com/docs/agent-customization/language-models",
           "https://docs.twinny.dev/providers/hosted-apis/",
@@ -324,7 +325,7 @@ export const vsCode: GuideData = {
         id: "ai-off",
         name: "Turn off all AI",
         values: ["verified", "partial", "verified", "partial"],
-        note: "VS Code and Zed each have one setting to hide the built-in AI tools. VS Code (OSS) bundles no Copilot, so there is no built-in AI to hide, and its chat view can be turned off in settings. In Cursor, you can turn off Tab suggestions.",
+        note: "VS Code and Zed each have one setting to hide the built-in AI tools. In VS Code (OSS), you can turn off the chat view in settings. In Cursor, you can turn off Tab suggestions.",
         sources: [
           "https://code.visualstudio.com/docs/setup/copilot",
           "https://github.com/microsoft/vscode/wiki/Differences-between-the-repository-and-Visual-Studio-Code",
@@ -473,5 +474,5 @@ export const vsCode: GuideData = {
   takeaway:
     "If VS Code has started to feel slow or crowded, **look at Zed first**. Its users praise its speed and its Vim mode, and it still has the big features. If you like VS Code and want one you can open up and change, **go with VS Code (OSS)**. In our large-file test it took about 1.3 to 2 times as long as VS Code.\n\nLeave VS Code installed for the first few weeks. Some people who’ve tried Zed still **go back to VS Code for its extensions**.\n\nTry **Cursor** if you want Tab to suggest your next edit across files. Check the cost of the models you use before you switch.\n\nStay put if you rely on Pylance or Microsoft’s remote tools. If you rely on Jupyter notebooks, keep VS Code installed.",
   method:
-    "For VS Code (OSS), we compared the Agent-Native version, which runs code-server 4.150.0. We compared two files twice in Cursor 3.36.4 on a Mac using the built-in command.\n\nFeatures come from each project’s documentation, source code and extension pages. All four are checked against the same 28 features, including ones people ask for in their comments. An editor gets a full point for each one it has and half a point for partial support. A feature added by a free extension counts in full. We haven’t tried Cursor signed in, so its column relies on documentation, its terms and extension pages.\n\nWe took the pictures of VS Code and Zed. The VS Code (OSS) picture comes from the listing of the Vertical Tabs mod. For VS Code (OSS), we checked extension listings in Open VSX.\n\nDevelopment tracks months with a dated public release from December 2025 through November 2026. The charts show changes to the code, which aren’t graded.\n\nUser feedback comes from people describing their own use in public posts and comments. Positive ones count in full and mixed ones as half. An editor needs at least 3 reports in total to get a grade.\n\nClaude drafted this guide, GPT edited it, and Gemini and Muse helped sort the user reports. Their makers, Anthropic, OpenAI, Google and Meta, all make coding agents that compete with GitHub Copilot, one of the coding agents in VS Code.",
+    "For VS Code (OSS), we compared the Agent-Native version, which runs code-server 4.150.0. We compared two files twice in Cursor 3.36.4 on a Mac using the built-in command.\n\nFeatures come from each project’s documentation, source code and extension pages. All four are checked against the same 28 features, including ones people ask for in their comments. An editor gets a full point for each one it has and half a point for partial support. A feature added by a free extension counts in full. We haven’t tried Cursor signed in, so its column relies on documentation, its terms and extension pages.\n\nWe took the pictures of VS Code and Zed. The VS Code (OSS) picture comes from the listing of the Vertical Tabs mod. For VS Code (OSS), we checked extension listings in Open VSX.\n\nUser feedback comes from people describing their own use in public posts and comments. Positive ones count in full and mixed ones as half. An editor needs at least 3 reports in total to get a grade.\n\nClaude drafted this guide, GPT edited it, and Gemini and Muse helped sort the user reports. Their makers, Anthropic, OpenAI, Google and Meta, all make coding agents that compete with GitHub Copilot, one of the coding agents in VS Code.",
 };

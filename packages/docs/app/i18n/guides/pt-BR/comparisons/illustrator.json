@@ -477,8 +477,8 @@
       "t": "**O VectorCraft atende a logos, ícones, pôsteres e mapas**, com malha de gradiente, vetorização de imagens e várias pranchetas em um único arquivo. Não tem links de revisão para clientes e não consegue criar desenhos a partir de uma descrição escrita.\n\nO SVG-Edit oferece formas, curvas, texto, camadas e gradientes. Não consegue recortar uma forma de outra, vetorizar uma imagem ou trabalhar com várias pranchetas.\n\nO Inkscape é uma boa opção para SVGs editáveis e desenhos com várias páginas. Nós o testamos no Linux."
     },
     "cmp:illustrator:takeaway": {
-      "h": "44f61d158a0a",
-      "t": "**Escolha o VectorCraft para logotipos, ícones, pôsteres e mapas** se você entrega PDFs ou SVGs. Ele consegue abrir muitos arquivos .ai antigos, embora o Illustrator continue necessário quando clientes precisam de arquivos .ai editáveis de volta ou para trabalho diário com tablet.\n\nEscolha o Inkscape para SVGs editáveis e desenhos com várias páginas. Use o SVG-Edit para o reparo ocasional de uma cor, curva ou palavra em um ícone.\n\nO mantenedor do SVG-Edit anunciou que está procurando um sucessor, então a manutenção a longo prazo é incerta."
+      "h": "aa590cbe3b28",
+      "t": "**Escolha o VectorCraft para logotipos, ícones, pôsteres e mapas** se você entrega PDFs ou SVGs. Seus criadores dizem que ele abre muitos arquivos .ai, embora o Illustrator continue necessário quando clientes precisam de arquivos .ai editáveis de volta ou para trabalho diário com tablet.\n\nEscolha o Inkscape para SVGs editáveis e desenhos com várias páginas. Use o SVG-Edit para o reparo ocasional de uma cor, curva ou palavra em um ícone.\n\nO mantenedor do SVG-Edit anunciou que está procurando um sucessor, então a manutenção a longo prazo é incerta."
     },
     "cmp:illustrator:method": {
       "h": "4b9ef7cda625",
@@ -699,6 +699,10 @@
     "orig:illustrator:win.alt": {
       "h": "e9645ce91f5f",
       "t": "Adobe Illustrator com um veleiro selecionado em um pôster de lago de montanha e o painel de Camadas aberto"
+    },
+    "orig:illustrator:ch[0].fit": {
+      "h": "abfa6d279424",
+      "t": "para trabalho vetorial gratuito que importa arquivos do Illustrator, se código fechado não for um problema. Exige uma conta gratuita do Canva"
     }
   }
 }

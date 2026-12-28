@@ -28,7 +28,23 @@ export const excel: OriginalGuide = {
   ],
   plans:
     "Microsoft 365 Personal costs $9.99 a month, or $99.99 a year. **Excel on the web is free.** Checked December 2026.",
-  choices: [],
+  choices: [
+    {
+      name: "Google Sheets",
+      href: "https://workspace.google.com/products/sheets/",
+      fit: "for free shared spreadsheets online; it isn’t open source",
+    },
+    {
+      name: "ONLYOFFICE Spreadsheet Editor",
+      href: "https://www.onlyoffice.com/spreadsheet-editor.aspx",
+      fit: "for a free, open-source spreadsheet that opens Excel files",
+    },
+    {
+      name: "Excel for the web",
+      href: "https://www.microsoft.com/en-us/microsoft-365/excel",
+      fit: "for Microsoft’s own free browser version; it isn’t open source",
+    },
+  ],
   guideLink: "Compare Excel alternatives",
   performance: {
     summary: excelTrial.summary,

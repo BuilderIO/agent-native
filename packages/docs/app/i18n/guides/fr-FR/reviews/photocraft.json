@@ -53,8 +53,8 @@
       "t": "**PhotoCraft fonctionne bien comme second éditeur PSD pour des projets personnels.** Il est en alpha précoce, et les utilisateurs signalent des plantages pendant l’édition.\n\n**Gardez Photoshop pour les plugins, des détourages propres, Generative Fill ou des objets dynamiques déformés.** Notre image de remplacement a perdu la déformation et est ressortie plate."
     },
     "rev:photocraft:activity": {
-      "h": "fe7af1f4f9a4",
-      "t": "Le graphique d’activité inclut les modifications de code automatisées. **Il ne vous indique pas combien de nouvelles fonctionnalités ont été publiées.**"
+      "h": "8e5bdf03d487",
+      "t": "**Il ne vous indique pas combien de nouvelles fonctionnalités ont été publiées.**"
     },
     "rev:photocraft:desc": {
       "h": "08f769c42f0a",
@@ -73,16 +73,16 @@
       "t": "**PhotoCraft est gratuit et open source, sans compte requis.** Vous pouvez l’utiliser hors ligne sur Mac, Windows et Linux."
     },
     "rev:photocraft:v.bad[0]": {
+      "h": "47cbbf4e6f8d",
+      "t": "**La taille et la dureté du pinceau n’avaient aucun effet dans la version installée ici.** Une courbe rapide restait fluide. Dans l’application Mac, un petit pinceau dur laissait des angles dans les boucles serrées."
+    },
+    "rev:photocraft:v.bad[1]": {
       "h": "ccb9eae94774",
       "t": "**Les utilisateurs signalent des plantages pendant l’édition**, y compris lors de la fusion de calques. Certains signalent aussi des menus et des réglages lents."
     },
-    "rev:photocraft:v.bad[1]": {
+    "rev:photocraft:v.bad[2]": {
       "h": "88bfb781e9a4",
       "t": "**Les détourages et les grandes suppressions demandent du travail manuel.** Une petite étoile a disparu proprement, mais la suppression d’un bus a laissé une zone irrégulière à réparer avec le tampon de duplication."
-    },
-    "rev:photocraft:v.bad[2]": {
-      "h": "41aa3c389d84",
-      "t": "**Les traits rapides peuvent paraître dentelés dans l’application Mac.** Un petit pinceau dur a laissé des angles dans les boucles serrées. Une courbe rapide dans l’édition web paraissait lisse. Dans la version que vous installez ici, les commandes de taille et de dureté du pinceau n’ont pas modifié le trait."
     },
     "rev:photocraft:win.alt": {
       "h": "df83bf45bd30",
@@ -149,8 +149,8 @@
       "t": "Étapes et résultats"
     },
     "rev:photocraft:method[6][0]": {
-      "h": "f8b74d54423d",
-      "t": "Les détourages, la suppression d’objets, le remplacement d’images dans les objets dynamiques, les coups de pinceau et Generative Fill ne comptent pas dans la note des fonctionnalités. Si vous en avez besoin, évaluez-les selon vos propres critères."
+      "h": "64d01d312b80",
+      "t": "La note des fonctionnalités compte si le détourage, la suppression d’objets, Generative Fill et les pinceaux fonctionnent entièrement ou en partie seulement. Le remplacement d’images dans les objets dynamiques ne compte pas. Si vous en avez besoin, évaluez-les selon vos propres critères."
     },
     "rev:photocraft:method[7][0]": {
       "h": "42b2b046748a",
@@ -181,22 +181,14 @@
       "t": ". Nous n’avons pas reproduit ces problèmes nous-mêmes."
     },
     "rev:photocraft:method[8][0]": {
-      "h": "44d93ce0c6cd",
-      "t": "Nous comptons les mois avec une version datée publiée au cours des 12 derniers mois complets, à partir du premier mois complet de disponibilité de l’application. PhotoCraft n’en a connu qu’un seul jusqu’ici, novembre 2026. Une application qui en compte moins de six doit aussi avoir reçu deux mises à jour publiques après sa première version, espacées d’au moins deux semaines. "
-    },
-    "rev:photocraft:method[8][1]": {
-      "h": "91cba5ac5c49",
-      "t": "Versions de PhotoCraft"
-    },
-    "rev:photocraft:method[9][0]": {
       "h": "69db6b40e753",
       "t": "La note de compatibilité de PhotoCraft porte sur 19 modèles publiés."
     },
-    "rev:photocraft:method[10][0]": {
+    "rev:photocraft:method[9][0]": {
       "h": "88228928ff72",
       "t": "Dans PhotoCraft pour Mac, un clic a laissé une grande partie de l’arrière-plan autour du hibou. Tracer un cadre a aidé, mais nous avons quand même dû nettoyer les bords."
     },
-    "rev:photocraft:method[11][0]": {
+    "rev:photocraft:method[10][0]": {
       "h": "959e3228a011",
       "t": "Image Photoshop : le titre est une image dans ce fichier. Pour en changer le texte, il faut donc remplacer le lettrage."
     },
@@ -747,10 +739,6 @@
     "rev:photocraft:story:brush-strokes.clip.alt": {
       "h": "be818efaafa0",
       "t": "L’éditeur web PhotoCraft sur un canevas blanc vierge avec l’outil Pinceau sélectionné où glisser sur le canevas peint une courbe en S noire lisse et met à jour l’histogramme, puis annuler vide le canevas jusqu’au blanc"
-    },
-    "rev:photocraft:story:cutouts.clip.alt": {
-      "h": "14b2225b4fec",
-      "t": "L’éditeur web PhotoCraft en boucle locale avec une forme de rectangle noir synthétique où glisser un cadre Object Selection et ajouter un masque de calque masque tout ce qui est hors du détourage sur transparence en damier, puis annuler restaure le rectangle sur blanc"
     },
     "rev:photocraft:story:removing-objects.clip.alt": {
       "h": "f8c755c8441d",

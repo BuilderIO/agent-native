@@ -73,16 +73,16 @@
       "t": "**您可以在 Memos 之外读取这些文件。**导出格式会将笔记保存为 Markdown 文件，并把附件单独保存。"
     },
     "rev:memos:v.bad[0]": {
+      "h": "5ab98dfe40d0",
+      "t": "**写长笔记需要修改设置。** 默认情况下，单条备忘录上限为 8 KiB，管理员可以提高该限制。"
+    },
+    "rev:memos:v.bad[1]": {
       "h": "b0bc4fe76650",
       "t": "**把家庭清单留在 Apple Notes。**一位 Memos 用户反映，与他共享清单的人无法勾选已完成的项目。"
     },
-    "rev:memos:v.bad[1]": {
+    "rev:memos:v.bad[2]": {
       "h": "6be491507c0b",
       "t": "**请选择您信任的服务器。** 即使标记为私密的笔记，服务器运营者也能读取；如果自己运行服务器，则需要管理更新和备份。"
-    },
-    "rev:memos:v.bad[2]": {
-      "h": "e2ba5e96b6cc",
-      "t": "**Apple Notes 归档无法导入。** Memos 的导入页面只接受其自己的 ZIP 备份，并拒绝了我们的 Apple Notes Markdown 文件。"
     },
     "rev:memos:perf": {
       "h": "b1ae652c95e6",
@@ -544,21 +544,21 @@
       "h": "d4b805380569",
       "t": "带有 Tags 侧边栏的 Memos 完整时间线动态中，点击 #garden 会把动态过滤到只剩 Balcony garden 清单这一条笔记，然后再次点击 #garden 恢复全部笔记"
     },
-    "rev:memos:story:find-a-note.clip.alt": {
-      "h": "c9f13d5311af",
-      "t": "Memos 动态显示三条虚构笔记，在 Search 中输入 notebook 会过滤到两条匹配笔记并高亮 notebook，然后移除过滤条件恢复全部三条笔记"
-    },
     "rev:memos:story:look-after-memos.clip.alt": {
-      "h": "1ed528be868a",
-      "t": "本地回环中的 Memos 26.11.3 有一篇虚构的 Weekend camping pack list 备忘录，从其时间戳打开备忘录详情会在这台自己的服务器上显示 Edit、Write a comment 和 Share 操作，然后 Home 回到时间线"
+      "h": "0148243b8619",
+      "t": "在 Memos 中打开笔记会显示编辑、评论和分享选项。"
     },
     "rev:memos:story:capture-and-platforms.clip.alt": {
-      "h": "f607c64f4158",
-      "t": "本地回环中的 Memos 26.11.3 有一篇虚构的 Weekend camping pack list 备忘录，从时间戳打开其详情并展开 Share 会显示 Copy Link、Share as image 和 Manage share links 且不创建链接，然后 Home 回到时间线"
+      "h": "96e9a0f5e94d",
+      "t": "Memos 支持将笔记作为图片或链接分享。"
     },
     "rev:memos:quickTake": {
       "h": "4ff22562c05d",
       "t": "用 **Memos** 写快速的个人笔记。若每个人都需要勾选条目，共享清单请放在别处。"
+    },
+    "rev:memos:v.bad[3]": {
+      "h": "e2ba5e96b6cc",
+      "t": "**Apple Notes 归档无法导入。** Memos 的导入页面只接受其自己的 ZIP 备份，并拒绝了我们的 Apple Notes Markdown 文件。"
     }
   }
 }

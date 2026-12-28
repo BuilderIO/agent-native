@@ -23,7 +23,7 @@ export const ghostty: AppGuide = {
       "**It can drop down over your other apps.** Give it a shortcut and Ghostty appears for a quick command, then hides again. That works on a Mac and some Linux desktops, but not on GNOME or X11.\n\nWarp can do this too.",
     ],
     bad: [
-      "**You’re on your own with commands.** Some shells, such as fish, suggest the rest as you type, but we haven’t confirmed whether Ghostty does it by itself. It can’t write a command from a description without a Mac mod that takes some work to install.\n\nWarp does both, and lets you edit a long command like a paragraph.",
+      "**You’re on your own with commands.** Ghostty doesn’t suggest commands as you type; a shell such as fish can. It can’t write a command from a description without a Mac mod that takes some work to install.\n\nWarp does both, and lets you edit a long command like a paragraph.",
       "**You change settings by editing text.** Each option has a name to look up before you can use it. A settings window is planned, but it isn’t here yet.",
       "**You can’t restore your layout on Linux.** Ghostty’s settings let you reopen tabs and panes on a Mac. On Linux you’ll have to arrange them again, and there’s no Windows version.",
     ],
@@ -374,13 +374,10 @@ export const ghostty: AppGuide = {
   takeaway:
     "**Switch to Ghostty if you keep turning off Warp’s extras.** It suits people who know their shell, work mostly on a Mac and are happy to run a coding agent such as Claude Code in a plain window.\n\nIf you use Linux, weigh how often you reopen a window full of panes.\n\n**Stay with Warp if you rely on its text box**, share results with teammates or use Windows.",
   activity:
-    "**Ghostty’s code changed every month from June through November 2026.** But stable updates came out in only two months of the year through November: March and October. That’s why its Development grade is low.",
+    "**Ghostty’s code changed every month from June through November 2026.** That’s why its Development grade is low.",
   method: [
     [
       "In December 2026 we compared Ghostty 1.4.0 on an M2 Pro Mac with Warp Stable. In Ghostty we used search, split panes and the command palette ourselves.\n\nThe other Ghostty features, everything about Linux and everything about Warp except its speed come from each maker’s documentation and from people who use them. We timed both terminals on a Mac.",
-    ],
-    [
-      "For Development we counted months with dated public releases from December 2025 through November 2026. Warp shipped in all twelve.\n\nGhostty’s test builds don’t count.",
     ],
     [
       "Agent-Native, which publishes this review, also makes the Suggest commands mod.",

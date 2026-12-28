@@ -637,8 +637,8 @@
       "t": "Umami-Bilder: Beispieldaten eines erfundenen Möbelgeschäfts."
     },
     "orig:amplitude:perf.summary": {
-      "h": "9a2cd42072f0",
-      "t": "PostHog Cloud hat die Trend- und Retention-Berichte in jeweils etwa 1.8 Sekunden geöffnet. Amplitude brauchte dafür jeweils etwa 3.3 Sekunden. Der dreistufige Trichter dauerte in Amplitude etwa 1.5 Sekunden und in PostHog Cloud 1.8 Sekunden."
+      "h": "d1c69d2ea1b9",
+      "t": "PostHog Cloud hat den Tagestrend und den Retention-Bericht schneller geöffnet. Amplitude hat den dreistufigen Trichter etwas schneller geöffnet."
     },
     "orig:amplitude:perf.scope": {
       "h": "d63962c323e7",
@@ -661,8 +661,8 @@
       "t": "Median von drei Durchgängen pro Aufgabe · Mac · 27. Dezember 2026"
     },
     "cmp:amplitude:trial.summary": {
-      "h": "9a2cd42072f0",
-      "t": "PostHog Cloud hat die Trend- und Retention-Berichte in jeweils etwa 1.8 Sekunden geöffnet. Amplitude brauchte dafür jeweils etwa 3.3 Sekunden. Der dreistufige Trichter dauerte in Amplitude etwa 1.5 Sekunden und in PostHog Cloud 1.8 Sekunden."
+      "h": "d1c69d2ea1b9",
+      "t": "PostHog Cloud hat den Tagestrend und den Retention-Bericht schneller geöffnet. Amplitude hat den dreistufigen Trichter etwas schneller geöffnet."
     },
     "cmp:amplitude:trial.method": {
       "h": "378a7f8123f0",
@@ -685,8 +685,8 @@
       "t": "Mittlere Wartezeit über fünf Runden · 27. Dezember 2026"
     },
     "cmp:amplitude:add[0].summary": {
-      "h": "b16c5d601dd8",
-      "t": "**Beide lagen nah beieinander, PostHog war beim Öffnen der Seitentabelle und des Anmeldetrichters etwas schneller.** Mit einem Zehntel der Daten war Umami bei allen drei Aufgaben schneller.\n\nDiese Ergebnisse gelten für selbst gehostete Versionen."
+      "h": "497e08a03c4f",
+      "t": "**Selbst gehostetes PostHog und Umami lagen nah beieinander, wobei PostHog etwas schneller** beim Öffnen der Seitentabelle und des Anmeldetrichters war. Mit einem Zehntel der Daten war Umami bei allen drei Aufgaben schneller."
     },
     "cmp:amplitude:add[0].method": {
       "h": "3f687e84ce70",

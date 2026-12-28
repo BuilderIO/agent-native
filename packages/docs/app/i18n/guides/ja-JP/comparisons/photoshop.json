@@ -333,8 +333,8 @@
       "t": "Compositor はすべての PSD を開けますか？"
     },
     "alt:photoshop:app:compositor.rev.qa[1].a": {
-      "h": "834b3b982978",
-      "t": "Compositor 2.1.1 は、テストした32ビット PSD を開けませんでした。また、Smart Objects を使った2つの小規模なサンプルでは、どちらも統合されました。コピーで作業を始める前に、読み込み時の警告を確認してください。\n\nコードは8ビットと16ビットの RGB または CMYK ファイルに対応していますが、グレースケールは開けません。README には、今も8ビット RGB のみと記載されています。"
+      "h": "c8947b261774",
+      "t": "**いいえ。** Compositor はテストした 32 ビット PSD を拒否し、Smart Objects を含む両方のサンプルでこれらを統合しました。インポート時の警告を確認し、元の PSD を保持してください。"
     },
     "alt:photoshop:app:compositor.rev.qa[1].sources[0]": {
       "h": "c847bd470969",
@@ -353,8 +353,8 @@
       "t": "Compositor で RAW 写真を編集できますか？"
     },
     "alt:photoshop:app:compositor.rev.qa[2].a": {
-      "h": "b6d67438dd2f",
-      "t": "Compositor は RAW 現像をドキュメントに記載していますが、RAW ファイル自体は開いていません。Mac 版 Compositor 1.9.5 で合成画像に Camera Raw フィルターを使いました。Exposure を +1 にすると書き出したピクセルが明るくなり、−1 で暗くなりました。ゼロおよび Undo 後のピクセルは元の画像と一致しました。"
+      "h": "62632a019381",
+      "t": "**はい。** Mac で Compositor を使って RAW ファイルを開き、Develop で露出を調整してから読み込むと編集を続けられます。これは Sony A7 III の .ARW ファイルで機能しました。"
     },
     "alt:photoshop:app:compositor.rev.qa[2].sources[0]": {
       "h": "699856419c03",
@@ -457,16 +457,16 @@
       "t": "Photoshopで同じレイヤーを使ったRivieraのポスター"
     },
     "orig:photoshop:ch[0].fit": {
+      "h": "ac90e3857fc0",
+      "t": "PSDを編集して完成画像を納品したい方向け。ポスター内で唯一編集可能だったテキストは、PSDに書き戻すとピクセル化しました。Affinityは個人利用が無料で、クローズドソースであり、Canvaアカウントが必要です。生成AIにはプレミアムプランが必要です"
+    },
+    "orig:photoshop:ch[1].fit": {
       "h": "3ef03d63a654",
       "t": "インストールせずにブラウザーで編集したい方に"
     },
-    "orig:photoshop:ch[1].fit": {
-      "h": "71358098e51e",
-      "t": "描画やデジタルペイントをしたい方に"
-    },
     "orig:photoshop:perf.summary": {
-      "h": "6067ec3fa046",
-      "t": "**Mac では、Compositor が Photoshop より早く大きな PSD を開き、PNG を保存しました。** より小さいファイルを使った別の Mac テストでは、Photoshop、GIMP、PhotoCraft の中で Photoshop が最速でした。"
+      "h": "4fcb925bd71a",
+      "t": "Mac では **Compositor が Photoshop より早く大きな PSD を開き、PNG を保存しました**。より小さいファイルを使った別の Mac テストでは、Photoshop が GIMP と PhotoCraft を上回りました。"
     },
     "orig:photoshop:perf.scope": {
       "h": "b5b2bf470a5c",
@@ -787,6 +787,10 @@
     "cmp:photoshop:add[1].gn[Compositor]": {
       "h": "3125940ea1ef",
       "t": "この比較は、1台の Mac 上の Compositor と Photoshop で、大きな PSD を開き、PNG を保存し、サイズを変える作業を対象にしています。"
+    },
+    "orig:photoshop:ch[2].fit": {
+      "h": "71358098e51e",
+      "t": "描画やデジタルペイントをしたい方に"
     }
   }
 }

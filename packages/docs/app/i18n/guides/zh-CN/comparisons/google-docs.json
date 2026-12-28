@@ -156,26 +156,6 @@
       "h": "7699e2e2189d",
       "t": "WordCraft 0.21.0 里的 Open Studio Handbook 模板。点 Why share a studio? 标题并选 Center align，标题居中到页面上，再点 Left align 回到左边距。最后一次点击把光标放回标题里。"
     },
-    "alt:google-docs:app:wordcraft.slides[3].alt": {
-      "h": "557798b1e2b6",
-      "t": "WordCraft 0.21.0 里一份虚构的四行 Harbor 清单备忘录。选中三行清单，点 Bullets 变成带缩进的项目列表，再点一次 Bullets 恢复普通行。"
-    },
-    "alt:google-docs:app:wordcraft.slides[3].clip.alt": {
-      "h": "557798b1e2b6",
-      "t": "WordCraft 0.21.0 里一份虚构的四行 Harbor 清单备忘录。选中三行清单，点 Bullets 变成带缩进的项目列表，再点一次 Bullets 恢复普通行。"
-    },
-    "alt:google-docs:app:wordcraft.slides[4].alt": {
-      "h": "c8fdaeeaf7c5",
-      "t": "WordCraft 里一份带修订和评论的摄影合同"
-    },
-    "alt:google-docs:app:wordcraft.slides[5].alt": {
-      "h": "a7870ccd7a51",
-      "t": "WordCraft 里一篇带公式的研究论文"
-    },
-    "alt:google-docs:app:wordcraft.slides[6].alt": {
-      "h": "564dd1dd5b34",
-      "t": "WordCraft 里一份带宽幅星云照片的新闻简报"
-    },
     "alt:google-docs:app:wordcraft.rev.intro": {
       "h": "f35c32a0fd92",
       "t": "WordCraft 适合需要编号图表、脚注和参考书目的报告。Get 会安装网页版编辑器，我们可以在其中保存 Word 文件，但无法导出 PDF。"
@@ -369,8 +349,8 @@
       "t": "LibreOffice 的许可证页面"
     },
     "alt:google-docs:app:onlyoffice.intro": {
-      "h": "a5fa15c2e2b6",
-      "t": "ONLYOFFICE 是一套免费的电脑办公软件，也可以**连接云服务或您自己的服务器**。"
+      "h": "de496920128f",
+      "t": "ONLYOFFICE 是一套免费的电脑办公软件，也可以**连接开发商提供的免费云服务（2 GB）或您自己的服务器**。"
     },
     "alt:google-docs:app:onlyoffice.slides[0].alt": {
       "h": "ef25646b1b68",
@@ -569,8 +549,8 @@
       "t": "我可以随身带走草稿吗？"
     },
     "alt:google-docs:compat.body": {
-      "h": "d7566a203a9d",
-      "t": "**先处理好评论和建议。** 我们还没有测试它们下载后保留得有多好。"
+      "h": "ef2c909872b2",
+      "t": "**评论和建议可以一并保留。** 在我们的测试中，一条评论、一条插入建议和一条删除建议在四款应用中依然正常可用。我们没有测试回复或已解决的评论，请先处理这些内容。"
     },
     "alt:google-docs:compat.evidence": {
       "h": "284631ccd89c",
@@ -737,8 +717,8 @@
       "t": "五款都能在整份文档里重新设定标题样式。Google Docs 靠它内置的标题和标题级别来做。"
     },
     "cmp:google-docs:row:live-coauthoring.note": {
-      "h": "7da7d9f1e57c",
-      "t": "Google Docs 让所有人都能在同一文档里输入。ONLYOFFICE 通过自家云或你自己的服务器提供这个功能，单靠免费桌面应用不行。用 WordCraft、LibreOffice Writer 和 GenOffice Docs 时，你们来回传文件。"
+      "h": "7522036c32db",
+      "t": "Google Docs 让所有人都能在同一文档里输入。ONLYOFFICE 通过自家免费的 2 GB 云或你自己的服务器提供这个功能，单靠免费桌面应用不行。用 WordCraft、LibreOffice Writer 和 GenOffice Docs 时，你们来回传文件。"
     },
     "cmp:google-docs:row:comments.note": {
       "h": "8e589a0de871",
@@ -997,8 +977,8 @@
       "t": "我能把文档带走吗？"
     },
     "cmp:google-docs:qa[1][1]": {
-      "h": "f9829b5e50d7",
-      "t": "**可以。Google Docs 能把文档下载成 Word 文件**，四款应用都能打开。在 Google Takeout 里能一次导出整个 Drive。先处理未决的评论和建议，因为我们还没测它们保留得有多好。"
+      "h": "3145233b3935",
+      "t": "**可以。Google Docs 能把文档下载成 Word 文件**，四款应用都能打开。在 Google Takeout 里能一次导出整个 Drive。在我们的测试中，一条评论和两条建议随之保留下来，并且在四款应用中依然正常可用。我们没有测试回复或已解决的评论，请先处理这些内容。"
     },
     "cmp:google-docs:qa[1][2]": {
       "h": "834ccb921cb1",
@@ -1061,8 +1041,8 @@
       "t": "编辑并保存一个 116,000 词的 Word 文件"
     },
     "cmp:google-docs:trial.summary": {
-      "h": "7cb7bfc0bea2",
-      "t": "**在 Mac 上，把一个词替换 3,599 次、撤销、保存 Word 文件，WordCraft 和 LibreOffice Writer 都比 Google Docs 快。**替换和保存以 LibreOffice Writer 最快，撤销以 WordCraft 最快。我们原本还打算测粘贴，但在网页版 WordCraft 0.21.0 中，两次用 Command-V 粘贴后页面都是空白。"
+      "h": "b4418ca68867",
+      "t": "**在 Mac 上，把一个词替换 3,599 次、撤销、保存 Word 文件，WordCraft 和 LibreOffice Writer 都比 Google Docs 快。**替换和保存以 LibreOffice Writer 最快，撤销以 WordCraft 最快。我们没有计入粘贴，因为在开发者发布的 WordCraft 网页版中，粘贴后文本没有出现。在通过 Get 安装的版本中，用 Command-V 粘贴一行纯文本可以正常显示。"
     },
     "cmp:google-docs:trial.method": {
       "h": "4afb1eaa7405",
@@ -1087,6 +1067,22 @@
     "cmp:google-docs:add[0].method": {
       "h": "70ea7bbe3e89",
       "t": "2026年12月27日，我们在一台搭载 M4 芯片、16 GB 内存的 Mac 上测量了 Chrome 中的 Google Docs、LibreOffice Writer 26.8.4.1、ONLYOFFICE 10.0.0 和 GenOffice Docs 0.14.1121。四款应用打开同一个 Word 文件，内含 3,600 个短段落、约 116,000 个单词。Google Docs 在线运行。我们把“glacier”替换为“icefield”，撤销，再把替换后的文本保存为 Word 文件。替换从点击 Replace All 开始计时，撤销从按下键盘快捷键开始。两者都在屏幕最后一次大变化时结束，之后静止的十秒不计入。保存从点击开始，到整个文件写入磁盘结束。我们检查了全部 24 个保存文件中的单词。第 1 和第 3 轮按此顺序运行，第 2 轮顺序相反。每项任务取中间的时间。"
+    },
+    "orig:google-docs:ch[0].fit": {
+      "h": "dd3f02615382",
+      "t": "适合开源、端到端加密的多人协作文档，并提供免费公共服务器"
+    },
+    "alt:google-docs:app:wordcraft.slides[3].alt": {
+      "h": "c8fdaeeaf7c5",
+      "t": "WordCraft 里一份带修订和评论的摄影合同"
+    },
+    "alt:google-docs:app:wordcraft.slides[4].alt": {
+      "h": "a7870ccd7a51",
+      "t": "WordCraft 里一篇带公式的研究论文"
+    },
+    "alt:google-docs:app:wordcraft.slides[5].alt": {
+      "h": "564dd1dd5b34",
+      "t": "WordCraft 里一份带宽幅星云照片的新闻简报"
     }
   }
 }

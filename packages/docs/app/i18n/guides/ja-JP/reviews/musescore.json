@@ -85,8 +85,8 @@
       "t": "MuseScore Studio で開いたベートーヴェンの弦楽四重奏曲「大フーガ」第1ページ"
     },
     "rev:musescore:perf": {
-      "h": "8db54711d5e0",
-      "t": "Mac では MuseScore Studio が長い楽譜を開くのが最も速く、Sibelius First が調を少し速く変えましたが、両方とも1秒未満でした。LilyPond と Frescobaldi では数秒かかりました。"
+      "h": "6f746a7cc5de",
+      "t": "Mac では MuseScore Studio が楽譜を開くのが最も速く、Sibelius First が調を少し速く変えましたが、両方とも1秒未満でした。LilyPond と Frescobaldi では数秒かかりました。"
     },
     "rev:musescore:method[0][0]": {
       "h": "5c3c0ca46012",

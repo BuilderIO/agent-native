@@ -5,8 +5,8 @@
       "t": "**Thunderbird 可以编辑你的 Google 日程。** 你的公开预约页面和付款留在应用之外。"
     },
     "alt:google-calendar:quickTake": {
-      "h": "9667196964ab",
-      "t": "**Google Calendar** 适合客户预约或你按时间收费时。**Thunderbird** 在桌面免费显示同一批日程。**Agent-Native Calendar** 处理访客选时间；收款未确认。"
+      "h": "821937283989",
+      "t": "在符合条件的套餐上进行付费预约，请**继续使用 Google Calendar**。**Thunderbird** 可让你在桌面端编辑 Google 日程。**Agent-Native Calendar** 可让访客自主选择时间。"
     },
     "alt:google-calendar:overview": {
       "h": "c0503cb92edf",
@@ -180,10 +180,6 @@
       "h": "09cf945c4bfe",
       "t": "我们开发了 Agent-Native Calendar。这里介绍的是它的**较新版网页应用，与开源版本分开**。"
     },
-    "alt:google-calendar:app:calendar.rev.clip.alt": {
-      "h": "5e64d4eab2a2",
-      "t": "在 Agent-Native Calendar 中，周视图网格上方会打开对“Orchid 30”的搜索。关闭搜索后会再次显示同一周。"
-    },
     "alt:google-calendar:app:calendar.rev.good[0]": {
       "h": "d7388aa5a584",
       "t": "**继续使用你的 Google Calendar。**你所做的更改会与它同步。"
@@ -197,8 +193,8 @@
       "t": "**受邀者可以选择时间。**他们可以在 Agent-Native Calendar 中，从你开放预约的时段里选择。"
     },
     "alt:google-calendar:app:calendar.rev.bad[0]": {
-      "h": "32ac46b937d4",
-      "t": "**收款和自定义问题尚未确认。** 我们无法确认 Agent-Native Calendar 是否可以收款，或向访客提出你自己的问题。"
+      "h": "b00d82490b23",
+      "t": "**访客能看到无法预订的时段。** 在我们的本地副本中，有两个时段看起来空闲，但尝试预订时却返回已被占用。我们尚未检查实时 Google 同步或托管预订。"
     },
     "alt:google-calendar:app:calendar.rev.qa[0].q": {
       "h": "a0004c7e5575",
@@ -269,8 +265,8 @@
       "t": "如果您想为 Google 日程找一款免费的桌面日历，**建议先试试 Thunderbird**。如果您对 Agent-Native Calendar 的模组感兴趣，而且有一个没有重要内容的 Google 账号，可以试试它。如果客户会预约您、您会收取预约费用，或者您习惯用手机安排日程，建议继续使用 Google Calendar。"
     },
     "cmp:google-calendar:method": {
-      "h": "6d2f1d666a58",
-      "t": "关于 Google Calendar 的信息来自 Google 帮助页面。本文介绍的是较新的 Agent-Native Calendar 网页应用。Focus Blocks 模组的信息来自我们发布的图片。我们将无法确认的功能标记为未知。我们用四个包含重复事件的日历文件测试时，Agent-Native Calendar 无法导入，并提示我们改用 Google Calendar 导入。我们尝试的两个不含重复事件的文件则成功导入。Agent-Native Calendar 由我们开发。关于 Thunderbird 的信息依据其开发者提供的代码，评估的是当前稳定版中的免费桌面日历。Appointment 仅作为开发者提供的独立预约登录服务提及。为制作图片，我们在 Linux 上打开了 Thunderbird 153.9（长期支持版），使用虚构的邮件和日程。我们没有连接账号，也没有测试其功能。\n\n本页的用户评价由 Gemini 模型协助整理。它的开发者 Google 也开发了 Google Calendar。\n\nGoogle Calendar 是 Google LLC 的商标。本指南与 Google 没有任何关联，也未获其认可。"
+      "h": "53ba4a5a842a",
+      "t": "关于 Google Calendar 的信息来自 Google 帮助页面。本文介绍的是较新的 Agent-Native Calendar 网页应用。Focus Blocks 模组的信息来自我们发布的图片。我们将无法确认的功能标记为未知。Agent-Native Calendar 导入了 12 个已发布的日历文件，以及我们自制的两个不含重复事件的文件。我们为测试制作的四个含重复事件的文件无法导入，它提示我们改用 Google Calendar 导入。Agent-Native Calendar 由我们开发。关于 Thunderbird 的信息依据其开发者提供的代码，评估的是当前稳定版中的免费桌面日历。Appointment 仅作为开发者提供的独立预约登录服务提及。为制作图片，我们在 Linux 上打开了 Thunderbird 153.9（长期支持版），使用虚构的邮件和日程。我们没有连接账号，也没有测试其功能。\n\n本页的用户评价由 Gemini 模型协助整理。它的开发者 Google 也开发了 Google Calendar。\n\nGoogle Calendar 是 Google LLC 的商标。本指南与 Google 没有任何关联，也未获其认可。"
     },
     "cmp:google-calendar:row:views.note": {
       "h": "8f4b346f3235",
@@ -325,8 +321,8 @@
       "t": "Google Calendar 在部分套餐中提供这些邮件，例如 Google One Premium 和 Workspace Business Standard。Agent-Native Calendar 会向预约者发送提醒邮件。Thunderbird 桌面日历没有预约页面。预约者在预约或预约发生更改时，会收到 Appointment 的邮件。我们没有在 Appointment 中找到会议开始前发送提醒邮件的功能。"
     },
     "cmp:google-calendar:row:questions.note": {
-      "h": "f90eba39ed98",
-      "t": "Agent-Native Calendar 的预约页面也可以设置自定义问题。在 Google Calendar 中，您可以向预约页面添加问题。Workspace Frontline 和 Essentials 不包含预约页面。Thunderbird 桌面日历没有预约页面。Appointment 只会向预约者询问姓名、电子邮件地址、时区和语言，且没有自定义问题的设置。"
+      "h": "a1290fd01aca",
+      "t": "Agent-Native Calendar 的代码支持自定义预约问题，但我们尚未实际测试。在 Google Calendar 中，您可以向预约页面添加问题。Workspace Frontline 和 Essentials 不包含预约页面。Thunderbird 桌面日历没有预约页面。Appointment 只会向预约者询问姓名、电子邮件地址、时区和语言，且没有自定义问题的设置。"
     },
     "cmp:google-calendar:row:payments.note": {
       "h": "cbec70e4f702",
@@ -583,6 +579,14 @@
     "cmp:google-calendar:add[1].gn[Thunderbird]": {
       "h": "36b8afe0db88",
       "t": "我们将 Thunderbird 的日历与 Agent-Native Calendar 进行了计时比较。它的邮件结果来自另一项测试。"
+    },
+    "alt:google-calendar:app:calendar.rev.bad[1]": {
+      "h": "3abc55b7e469",
+      "t": "**不支持收款、任务列表或手机应用。** 需要这些功能请继续使用 Google Calendar。"
+    },
+    "alt:google-calendar:app:calendar.rev.bad[2]": {
+      "h": "d7ad789d8f94",
+      "t": "**无法从文件导入重复日程。** 我们测试的四项全部被拒绝。"
     }
   }
 }

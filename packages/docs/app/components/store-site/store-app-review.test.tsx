@@ -22,7 +22,7 @@ import type { AppReviewText, ReviewQuote } from "./guides/types";
 import { StoreAlternatives } from "./store-alternatives";
 import { alternatives } from "./store-alternatives-data";
 import { AppReview } from "./store-app-review";
-import { development } from "./store-development";
+import { activitySummary, development } from "./store-development";
 import { GradeLink } from "./store-grade-preview";
 import { QuestionColumns } from "./store-question-columns";
 import { StoreReview } from "./store-review";
@@ -125,11 +125,24 @@ it("puts one sentence above the good points and Get after the review link", asyn
   }
 }, 60_000);
 
+// oracle-change: Use the existing stills instead of the flashing album, unrelated search or setup video.
+it.each([
+  ["chatgpt", "open-webui", "open-webui-retry.webp"],
+  ["google-calendar", "calendar", "calendar-conflict-preview-2.webp"],
+  ["google-photos", "immich", "immich.webp"],
+])(
+  "opens %s’s %s option with the relevant still and no video",
+  async (slug, id, still) => {
+    const section = (await servedPage(slug)).querySelector("#option-" + id);
+    assert(section);
+    expect(section.querySelector("video")).toBeNull();
+    expect(section.querySelector('img[src*="' + still + '"]')).not.toBeNull();
+  },
+);
+
 it.each([
   ["manus", "openclaw"],
-  ["chatgpt", "open-webui"],
   ["loom", "clips"],
-  ["google-calendar", "calendar"],
 ])(
   "opens %s’s %s gallery with its workflow and keeps the stills",
   async (slug, id) => {
@@ -245,10 +258,12 @@ it("serves every grade panel, highlight and answer in the page", async () => {
     "Not yet graded",
   );
   expect(panels).toHaveLength(names.length);
-  const commits = development("PhotoCraft")?.changes?.commits.at(-1);
+  // oracle-change: The panel says what the Development grade counted.
+  const counted = development("PhotoCraft");
+  assert.isDefined(counted);
   expect(
     panels[names.indexOf("PhotoCraft Development")]?.textContent,
-  ).toContain(commits?.toLocaleString("en-US"));
+  ).toContain(activitySummary(counted));
   expect(
     [...(section?.querySelectorAll("a") ?? [])].find((link) =>
       // oracle-change: Every link to a review now reads “Read our … review”.

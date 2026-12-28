@@ -66,7 +66,7 @@ export const materialcraft: AppGuide = {
               status: "partial",
               text: "7 of 12 kept edits, 4 looked right",
             },
-            "All 12 projects opened, but **five lost edits and block connections on the way back to Designer**. Seven returned intact, and four matched the original look.",
+            "All 12 projects opened, but **five lost edits and block connections on the way back to Designer**. Seven kept our edit, and four of those also looked right.",
           ],
         },
         {

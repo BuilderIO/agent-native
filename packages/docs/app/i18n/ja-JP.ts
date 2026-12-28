@@ -7,7 +7,7 @@ const jaJP = {
     intro:
       "今のアプリから乗り換えるなら、どれが合うでしょうか？ 機能や対応ファイル形式を比べ、作業の進め方がどう変わるかを確認できます。",
     linkTitle: "{{product}} の代替アプリ",
-    hub: "オープンソースの代替アプリ",
+    hub: "無料の代替アプリ",
     title: "{{product}} に代わるオープンソースアプリ",
     compareApps: "アプリを比較",
     guideTitle: "2027年版 {{product}} のおすすめ無料代替アプリ",
@@ -688,6 +688,15 @@ const jaJP = {
       },
     },
     listing: {
+      handy: {
+        overview:
+          "ショートカットを押して話すと、Handy が入力中の場所に言葉を貼り付けます。音声認識モデルはお使いのパソコン上で動きます。\n\n「Get」で Apple シリコン搭載の Mac に Handy をインストールできます。Handy はマイクとアクセシビリティの許可を求め、最初の音声入力の前に選んだモデルをダウンロードします。\n\n音声スニペットと音声書式は、Handy の履歴から貼り付けたテキストのコピーに対して働きます。スニペットは保存した語句を展開します。書式は「new line」と「new paragraph」を改行にします。どちらも、音声入力中に Handy が打ち込む内容は変えません。",
+        features: {
+          "0": "入力中のアプリに音声で入力",
+          "1": "ローカルの音声認識モデルを選ぶ",
+          "2": "履歴から最近の文字起こしをコピー",
+        },
+      },
       openwhispr: {
         overview:
           "作業中のアプリに直接音声で入力したり、録音をテキストに変換したりできます。音声をパソコンの外に送らずに処理するには、ローカルの音声認識モデルを選びます。クラウドサービスに接続することもできます。\n\n「Get」で Apple シリコン搭載の Mac に OpenWhispr をインストールできます。動画は Linux 版の画面です。\n\n10.7 秒の録音を Ribbon で文字起こししたところ、書き出した SRT 字幕は冒頭の 3 秒間しか表示されませんでした。",
@@ -1575,6 +1584,7 @@ const jaJP = {
     scrollMod: "スクロールバーをつかみやすくします。",
     craftTagline: "{{product}} に代わるオープンソースアプリ",
     summaries: {
+      handy: "パソコン上の音声認識で、どのアプリにも音声入力できます。",
       openwhispr: "音声入力や録音の文字起こしをパソコン上で行えます。",
       meetily: "会議の録音を文字起こしと要約に変換します。",
       hex: "Hexで音声をオフラインでテキストに変換します。",
@@ -1638,7 +1648,7 @@ const jaJP = {
       loopcraft: "ビートを組み曲をアレンジ。",
       stencilcraft: "カット用の型紙を作成。",
       opencode: "好みの AI モデルでコードを作成・編集できます。",
-      t3: "コーディングエージェントとプロジェクトを管理。",
+      t3: "Claude Code と Codex をひとつのアプリで。",
       excalidraw: "手描き風のホワイトボードで図をスケッチできます。",
       mermaid: "文章をフローチャートやシーケンス図に変換。",
       squoosh: "画像を圧縮して画質を比較。",
@@ -1802,6 +1812,8 @@ const jaJP = {
       "否定的な報告は2件とも、Mac（macOS Sequoia）で起動できなかった人によるものです。",
     alternativeToSince2023: "AlternativeToの報告は2023年以降のものです。",
     ownVideo: "当社の動画に寄せられたコメントを数えたものです。",
+    rustyFilesPlatforms:
+      "92件の報告のうち35件はWindows利用者から、1件はWindowsとMacの両方でRustyFilesを使った人から寄せられました。残り56件はOSの記載がなく、Mac版の使い勝手はほとんどわかりません。",
     trackerVerdicts:
       "これらの報告の多くはプロジェクト自身の GitHub トラッカーから取ったもので、そこには主に問題を抱えた人が訪れます。全体の評価がないクラッシュ報告やバグ報告は数えていません。",
     trackerEarly:
@@ -3996,10 +4008,10 @@ const jaJP = {
     openMods: "Mod を開く",
     setupApp: "{{app}} を自分好みに",
     setupIntro:
-      "新しい機能を追加して、作業スタイルに合わせて {{app}} をカスタマイズできます。",
+      "**新しい機能を追加**して、作業スタイルに合わせて {{app}} をカスタマイズできます。",
     getVia: "Agent-Native で入手",
     customizeApp:
-      "希望を伝えるだけで、{{app}} をカスタマイズして機能を追加できます。",
+      "希望を伝えるだけで、{{app}} をカスタマイズして**機能を追加**できます。",
     appOnly: "アプリのみ",
     appOnlyNote:
       "Agent-Native のカスタマイズツールなしで {{app}} をダウンロードします。",
@@ -4763,6 +4775,8 @@ const jaJP = {
     levelFullSource: "ソースコード全体",
     levelExtensions: "拡張機能",
     levelSettings: "設定",
+    oneNoteImportUnavailable:
+      "Agent-Native の NoteCraft では OneNote ファイルを読み込めませんでした。",
     noImport: "開く操作のみ · インポートなし",
     overallBreakdown: "{{app}} の総合評価の内訳",
     scoreBreakdown: "{{app}} の現時点のスコアの内訳",
@@ -4774,6 +4788,11 @@ const jaJP = {
     openingCount: "{{total}} ファイル中 {{passed}} 件 · 開く操作のみ",
     otherFilesCount: "別のファイル {{total}} 件中 {{passed}} 件 · 開く操作のみ",
     fileCount: "{{total}} ファイル中 {{passed}} 件",
+    dueDateCount: "{{total}} 件中 {{passed}} 件のタスクで正しい期限を維持",
+    folderCopyCount:
+      "フォルダのコピー {{total}} 件中 {{passed}} 件が Finder のコピーと一致",
+    folderZipCount:
+      "フォルダコピーとZIP操作の{{total}}件中{{passed}}件がFinderと一致",
     saveProjectCount:
       "{{total}}件中{{passed}}件のプロジェクト（保存の再現性のみ）",
     openFormatCount:
@@ -4792,6 +4811,39 @@ const jaJP = {
     separateFileTest: "この別テストは総合評価やランキングには含まれません。",
     quickTake: "要点まとめ",
     bookmarkCount: "{{total}} ブックマーク中 {{passed}} 件",
+    importAfterEffectsHyperFrames:
+      "HyperFrames では After Effects プロジェクト（.aep）を開けません。",
+    importPremiereProFilmCraft:
+      "FilmCraft の Web 版は Premiere Pro プロジェクト（.prproj）に対応していません。",
+    importPremiereProKdenlive:
+      "Mac 版の Kdenlive は Premiere Pro プロジェクトファイル（.prproj）を直接開くことに対応していません。",
+    importPremiereProShotcut:
+      "このアプリでは Premiere Pro プロジェクトを開けません。",
+    importCapcutFilmCraft:
+      "FilmCraft の Web 版では CapCut プロジェクトを開けません。",
+    importCapcutKdenlive:
+      "Kdenlive では CapCut プロジェクトを編集可能なタイムラインとして開くことはできません。",
+    importCapcutShotcut: "このアプリでは CapCut プロジェクトを開けません。",
+    importFinalCutProKdenlive:
+      "このアプリでは Final Cut Pro プロジェクトを開けません。",
+    importTldrawExcalidraw: "このアプリでは tldraw ファイルを開けません。",
+    importPowerpointOpenSlide:
+      "このアプリでは PowerPoint ファイルを開けません。",
+    importOmnigraffleExcalidraw:
+      "このアプリでは OmniGraffle ファイルを開けません。",
+    importOmnigraffleGraphvizOnline:
+      "エディタが DOT テキストを想定しているため、このアプリでは OmniGraffle ファイルを開けません。試した 2 つの .graffle ファイルはいずれも構文エラーになりました。",
+    importAbletonLiveopenDAW: "このアプリでは Ableton Live Sets を開けません。",
+    importSubstance3dDesignerMaterialMaker:
+      "このアプリでは Substance 3D Designer プロジェクトを開けません。",
+    importAppleNotesMemos:
+      "Memos では Apple Notes の Markdown ファイルをインポートできません。",
+    importGmailAgentNativeMail:
+      "Agent-Native Mail にはメールファイル（.eml または .mbox）を開く方法がありません。",
+    importTodoistSuperProductivity:
+      "Agent-Native 内の Super Productivity では、Todoist の CSV ファイルのインポートや Todoist インポーターの起動ができません。開発元の Mac アプリではタスクをインポートし、期日も保持されました。",
+    importAmplitudeUmami:
+      "Umami には Amplitude イベントをインポートする方法がありません。",
     notYetGraded: "まだ評価されていません",
     noLongerAvailable: "提供終了",
     doesNotApply: "該当なし",
@@ -4818,6 +4870,8 @@ const jaJP = {
       "Agent-Nativeデスクトップアプリでは、AIアカウントを接続した上で、AIに{{name}}への変更を依頼できます。下のモッドはまだインストールできません。",
   },
   guideSections: {
+    devChartsWeekly:
+      "週ごとに数えた変更の数を同じ目盛りで表示しています。各グラフはそのアプリの最初の集計週から始まります。",
     downloadMeasurements: "{{count}} 件の計測データをダウンロード（CSV）",
     publisherImage: "提供元の画像",
     appWithMod: "{{mod}} モッドを使った {{app}}",
@@ -4839,20 +4893,7 @@ const jaJP = {
     roundOther: "{{count}}ラウンド",
     activeDevelopment: "活発な開発状況",
     howWeGradeDevelopment: "開発状況の評価方法",
-    devChartAllSameScale:
-      "{{period}}における各プロジェクトの公開コードの月別変更数（すべて同一縮尺）。",
-    devChartOneLine: "{{period}}における公開コードの月別変更数。",
-    devChartSingleMonth: "公開コードの変更数（自動化された変更を含む）。",
-    devChartMixed: "公開コードの月別変更数。",
-    devChartMixedSameScale:
-      "公開コードの月別変更数。すべての折れ線グラフは同一縮尺を使用しています。",
-    devChartsFootnote:
-      "このグラフは各プロジェクトのメインブランチにおける変更数（自動化された変更を含む）を集計したものです。評価グレードには影響しません。",
     dataAndMethod: "データと手法",
-    secondSource: "2つ目の出典",
-    sinceMonth: "{{month}}以降",
-    changeInPeriodOne: "{{period}}内の変更",
-    changeInPeriodOther: "{{period}}内の変更",
     moreTasks: "その他のタスク",
     performanceComparison: "パフォーマンス比較",
     methodology: "検証方法",
@@ -4868,24 +4909,36 @@ const jaJP = {
     sheetsSample:
       "この評価は Excel ワークブックを正しい内容で開けるかを対象としています。グラフ、画像、色、または変更を Google Sheets へ保存し戻すことは対象外です。",
     developmentRule:
-      "現在も販売・サポートされている定番の商用製品は、日付入りのリリースと継続的なサポートを確認できた場合に A を付けます。その他のアプリでは、公開開始以降の過去 1 年間で、日付入りのリリースが 1 件以上あった満了月の割合を数えます。記録が欠けている場合は、不明なすべての月に更新があった場合となかった場合の両方で評価文字を確認します。両方の評価文字が一致するときだけ低い方のスコアを表示します。一致しない場合は、更新があった月の最小数だけを表示し、評価は空欄にします。満了月が 6 か月未満のアプリでは、初回リリース後に 2 週間以上空けて少なくとも 2 回の公開アップデートも必要です。すべての評価が総合評価に含まれます。期間の短い記録は確実性が低くなります。",
+      "オープンソースのアプリ：直近26週間（新しいアプリは開始以降）にマージされたコードを調べます。評価の60%は実際に取り込まれた作業の量で、マージされたプルリクエストと直接の変更をそれぞれ1回ずつ数えます。40%は変更があった週の数です。ボット、生成ファイル、翻訳、ごく小さな編集は数えません。クローズドソースのアプリ：提供元が2025年12月から2026年11月に発表した実質的な改善を数えます。評価の60%はその件数で、12件で満点です。40%は改善があった月の数で、6か月で満点です。記録のある修正だけの月は半分として数えます。",
     developmentLimits:
-      "Mac アプリの Mac App Store 履歴を含め、バージョン番号の有無にかかわらず、開発元による日付入りのリリースノートを使用します。開発元のノートを読めない場合は、Homebrew などの公開バージョン履歴やリリースを報じる日付入りニュース記事も認めます。Web アプリでは、アプリ内で利用者の目に触れる変化があったと示せる場合、公開デプロイの成功も数えます。定番製品では、モバイルアプリ、OS、または公式プラグインの更新が継続サポートの根拠になります。月次カウントでは、日付のない発表、段階的展開、プレビュー、ナイトリービルド、スマートフォンやタブレット向け更新、コミュニティまとめ、コード変更のみ、ライブラリやパッケージ単体のリリースを除外します。",
+      "オープンソースでは、100行以上のコードの変更を1、10～99行の変更を0.5と数えます。1週間の上限は20です。クローズドソースでは、年1回の更新だけの場合はCより上になりません。提供を終了したアプリや何もリリースしていないアプリはFです。集計が終わっていないアプリは以前の評価のままです。",
   },
   gradePreview: {
+    activity: {
+      fromChangeLog:
+        "draw.ioは各リリースを1つのコード変更として公開するため、変更履歴にある改善を数えています。",
+      shipsVsCode:
+        "このアプリはMicrosoftのオープンソースエディターVS Codeをそのまま提供しているため、VS Codeでの作業を数えています。",
+      fromNotes:
+        "ONLYOFFICEはコードをまとめて公開するため、リリースノートにある改善を数えています。",
+      pullRequests:
+        "同じ期間にマージされたプルリクエスト：{{merged}}件。作成：{{opened}}件。",
+      newApp:
+        "このアプリは公開から26週未満のため、開始以降の丸1週間をすべて数えています。",
+      fixMonths: "修正のみの月：{{months}}か月。",
+      open: "数えた変更：{{changes}}件。変更があった週：{{weeks}}週中{{busy}}週。",
+      closed:
+        "2025年12月から2026年11月に発表された改善：{{count}}件。改善があった月：{{months}}か月。",
+      closedAtLeast:
+        "2025年12月から2026年11月に発表された改善：少なくとも{{count}}件。改善があった月：少なくとも{{months}}か月。",
+      fixOnly: "2025年12月から2026年11月に公開されたのは修正のみです。",
+      ended: "{{date}}にサービスを終了しました。",
+      nothing: "2025年12月から2026年11月には何も公開されていません。",
+      kept: "最近の作業の集計が終わっていないため、以前の評価のままです。",
+      uncounted: "{{app}}の最近の作業はまだ集計していません。",
+    },
+    weeklyChanges: "週ごとに数えた変更の数（{{from}}～{{to}}）。",
     can: "{{app}}にできること",
-    releases: "{{app}}の{{summary}}",
-    noReleases: "{{app}}の公開リリース履歴は見つかりませんでした。",
-    tooFewMonths: "{{app}}のリリース履歴のすべての月を確認できませんでした。",
-    noVersions: "{{app}}の日付付きリリースノートは見つかりませんでした。",
-    noMonth: "{{app}}には、まだ確認できる1か月分のリリースがありません。",
-    fewUpdates:
-      "{{app}}は新しいアプリで、2週間以上あいた2回の更新を確認できませんでした。",
-    changes: "公開コードへの毎月の変更（{{period}}、自動変更を含む）。 ",
-    scale: "すべての折れ線グラフは同じスケールを使用しています。 ",
-    line: "評価には影響しません。",
-    oneLine: "この線は評価には影響しません。",
-    month: "この数には公開コードへの自動変更も含まれます。 ",
     half: "部分的な対応やmodは半分として数えます。",
     share:
       "評価には3件の直接報告が必要です。10件未満はサンプル数が少なく、賛否が混ざった報告は半分として数えます。",
@@ -4921,54 +4974,10 @@ const jaJP = {
     feedbackShare: "{{total}}件の報告（肯定的{{pct}}%）",
     feedbackOneReport: "報告1件",
     feedbackNoReports: "公開報告はまだありません",
-    commercialActive:
-      "長く提供されている商用製品で、今も定期的に更新されています。",
     borderlineRange:
       "この評価はボーダーラインです。1回分を除くと、スコアは{{low}}から{{high}}の範囲になります。",
     partlyTested:
       "{{done}}件 / {{total}}件の評価項目をこれまでにテストしました。",
-    commercialMacOS:
-      "定評のある商用製品で、定期的に更新されています。{{app}} は macOS の一部で、Apple は {{date}} に macOS を更新しました。",
-    commercialTinyPNG:
-      "定評のある商用製品で、定期的に更新されています。TinyPNG は {{date}} に WordPress プラグインを 3.9.1 に更新しました。",
-    commercialAutoCAD:
-      "定評のある商用製品で、定期的に更新されています。Autodesk は {{date}} に AutoCAD 2027 をリリースし、その後 2027.1 を発表しました。",
-    commercialSkydive:
-      "Skydive は Mac 向け ChatGPT のモードです。この評価は ChatGPT を対象としており、新しいデスクトップアプリは {{chatgptDate}} に公開されました。OpenAI は {{skydiveDate}} に Skydive を追加しました。",
-    gradeNoteArc:
-      "Arc は {{period}} 以降、毎月リリースがありました。{{date}} にサービスを終了しました。",
-    gradeNoteSvgEdit:
-      "SVG-Edit のリリース一覧には {{period}} の間にリリースがありません。その後、バージョン 7.5.0 が {{date}} に公開されました。",
-    partialOneUnknown:
-      "過去 {{counted}} か月のうち、少なくとも {{released}} か月には日付のあるリリースがありました。1 か月分のリリース日が見つかりませんでした。",
-    partialOtherUnknown:
-      "過去 {{counted}} か月のうち、少なくとも {{released}} か月には日付のあるリリースがありました。残りの {{unknown}} か月についてはリリース日が見つかりませんでした。",
-    partialManyUnknown:
-      "過去 {{counted}} か月のうち、少なくとも {{released}} か月には日付のあるリリースがありました。{{unknown}} か月分のリリース日が見つかりませんでした。",
-    releasesEveryLast:
-      "{{app}} は過去 {{counted}} か月のすべてで公開リリースがありました。",
-    releasesOfLast:
-      "{{app}} は過去 {{counted}} か月のうち {{released}} か月で公開リリースがありました。",
-    releasesPhotoshopNote:
-      "Adobe は 27.11 を 9 月リリースとしていますが、公開されたのは {{date}} でした。",
-    releasesOfOneFull:
-      "{{app}} はまる 1 か月分（{{period}}）のうち {{released}} か月で公開リリースがありました。",
-    releasesOfShortFull:
-      "{{app}} はまる {{counted}} か月分（{{period}}）のうち {{released}} か月で公開リリースがありました。",
-    releasesAllFull:
-      "{{app}} はまる {{counted}} か月分（{{period}}）のすべてで公開リリースがありました。",
-    releasesOfItsFull:
-      "{{app}} はまる {{counted}} か月分（{{period}}）のうち {{released}} か月で公開リリースがありました。",
-    newSinceOnlyMonth:
-      "初回リリースは {{date}} でした。これまでの唯一のまる 1 か月分で公開アップデートがありました。",
-    newSinceBothMonths:
-      "初回リリースは {{date}} でした。これまでのまる 2 か月分の両方で公開アップデートがありました。",
-    newSinceAllMonths:
-      "初回リリースは {{date}} でした。これまでのまる {{counted}} か月分すべてで公開アップデートがありました。",
-    newSinceSomeMonths:
-      "初回リリースは {{date}} でした。これまでのまる {{counted}} か月分のうち {{released}} か月で公開アップデートがありました。",
-    periodRange: "{{start}} から {{end}}",
-    periodBetween: "{{start}} と {{end}}",
     theGood: "良い点",
     theBad: "気になる点",
   },
@@ -4979,6 +4988,7 @@ const jaJP = {
     performance: "パフォーマンス",
     userFeedback: "ユーザーからの評価",
     development: "開発",
+    rawSupport: "RAW 対応",
   },
   status: {
     notTested: "未テスト",

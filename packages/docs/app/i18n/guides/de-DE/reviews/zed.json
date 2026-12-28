@@ -45,8 +45,8 @@
       "t": "**Probieren Sie Zed aus, wenn Sie oft mehrere Dateien gemeinsam bearbeiten** oder Claude Code oder Codex neben Ihrem Code nutzen möchten. **Bleiben Sie bei VS Code, wenn Sie Notebooks, den Merge-Editor oder eine Erweiterung brauchen, für die es keinen Ersatz gibt.** Bleiben Sie bei Cursor, wenn Ihnen dessen Tab-Vorschläge fehlen würden.\n\nÖffnen Sie eine Woche lang ein echtes Projekt in Zed und notieren Sie jedes Mal, wenn Sie zurückwechseln."
     },
     "rev:zed:feedback": {
-      "h": "05fcd98af65a",
-      "t": "Die Bewertungen vergleichen Zed mit VS Code. Wir haben beide Mac-Apps verwendet, um Dateien zu bearbeiten, ein Programm im Terminal auszuführen, Fehler zu beheben, Git-Änderungen zu prüfen und einen Merge-Konflikt zu lösen.\n\nWeitere Funktionen stammen aus der Dokumentation und öffentlichem Code. Für die Empfehlungen zum Wechsel von Cursor haben wir die Dokumentation, Bilder und Nutzerberichte zu Cursor herangezogen.\n\nBei der Entwicklung zählen Monate mit einer datierten öffentlichen Veröffentlichung von Dezember 2025 bis November 2026. Einschätzungen dazu, wie schnell sich Zed anfühlt, stammen von Nutzern."
+      "h": "3a4395ea33ed",
+      "t": "Die Bewertungen vergleichen Zed mit VS Code. Wir haben beide Mac-Apps verwendet, um Dateien zu bearbeiten, ein Programm im Terminal auszuführen, Fehler zu beheben, Git-Änderungen zu prüfen und einen Merge-Konflikt zu lösen.\n\nWeitere Funktionen stammen aus der Dokumentation und öffentlichem Code. Für die Empfehlungen zum Wechsel von Cursor haben wir die Dokumentation, Bilder und Nutzerberichte zu Cursor herangezogen.\n\nEinschätzungen dazu, wie schnell sich Zed anfühlt, stammen von Nutzern."
     },
     "rev:zed:desc": {
       "h": "5a0bf8250836",
@@ -89,8 +89,8 @@
       "t": "Zed mit geöffnetem Terminplanungsprojekt, dem Code aus round-robin.ts in der Mitte und den Projektdateien rechts"
     },
     "rev:zed:perf": {
-      "h": "496a02263bba",
-      "t": "**Zed war bei allen drei Aufgaben mit großen Dateien deutlich schneller.** VS Code kam auf Platz zwei, danach Cursor. VS Code (OSS) war der langsamste der vier."
+      "h": "3ced30af05fc",
+      "t": "**Zed hat alle drei Bearbeitungen großer Dateien als Erster abgeschlossen**, gefolgt von Microsofts VS Code, Cursor und VS Code (OSS). Diese Bearbeitungen funktionieren ohne Anmeldung. Die Bewertung sagt nichts darüber aus, wie schnell Tab Code vorschlägt oder ein Agent eine Aufgabe abschließt."
     },
     "rev:zed:method[0][0]": {
       "h": "a92319ca80eb",
@@ -697,8 +697,8 @@
       "t": "für eine Desktop-App auf derselben Open-Core-Basis"
     },
     "orig:vs-code:perf.summary": {
-      "h": "496a02263bba",
-      "t": "**Zed war bei allen drei Aufgaben mit großen Dateien deutlich schneller.** VS Code kam auf Platz zwei, danach Cursor. VS Code (OSS) war der langsamste der vier."
+      "h": "3ced30af05fc",
+      "t": "**Zed hat alle drei Bearbeitungen großer Dateien als Erster abgeschlossen**, gefolgt von Microsofts VS Code, Cursor und VS Code (OSS). Diese Bearbeitungen funktionieren ohne Anmeldung. Die Bewertung sagt nichts darüber aus, wie schnell Tab Code vorschlägt oder ein Agent eine Aufgabe abschließt."
     },
     "orig:vs-code:perf.scope": {
       "h": "cd6454198007",

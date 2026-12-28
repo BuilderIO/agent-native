@@ -5,8 +5,8 @@
       "t": "**Handouts in DeckCraft zu drucken ist ein Umweg.** Du ordnest die Folien auf jedem Blatt in einem PDF-Viewer an."
     },
     "alt:powerpoint:quickTake": {
-      "h": "c4d1ae48e0b7",
-      "t": "Behalte **Microsoft PowerPoint** für Video und komplexe Animationen. Bearbeite bestehende Decks offline mit **DeckCraft**. Entwürfe gemeinsam in **Google Slides**."
+      "h": "09049e5cdc5a",
+      "t": "Für einfache Bearbeitungen ist **PowerPoint im Web** kostenlos. Behalte die Desktop-App für Video und komplexe Animationen. **DeckCraft** für Offline-Bearbeitungen, **Google Slides** für die Zusammenarbeit."
     },
     "alt:powerpoint:overview": {
       "h": "94adb8b896df",
@@ -773,28 +773,28 @@
       "t": "Drei oder fünf Durchgänge pro Aufgabe · Mac · 27. und 28. Dezember 2026"
     },
     "cmp:powerpoint:add[2].summary": {
-      "h": "4e1d772077af",
-      "t": "**PowerPoint speichert eine lange Präsentation in wenigen Sekunden als PDF, während die Web-Edition von DeckCraft fast vier Minuten braucht.** DeckCraft dupliziert jede Folie in etwa einem Fünftel der Zeit, die PowerPoint benötigt. PowerPoint öffnet die Präsentation etwa eine Sekunde schneller."
+      "h": "c3c54803c115",
+      "t": "**PowerPoint speichert eine lange Präsentation in wenigen Sekunden als PDF, während die Web-Edition von DeckCraft fast vier Minuten braucht.** DeckCraft dupliziert jede Folie in etwa einem Fünftel der Zeit, die PowerPoint benötigt. PowerPoint öffnet die Präsentation etwa eine Sekunde schneller. Der PDF-Export von DeckCraft ist inzwischen etwa doppelt so schnell geworden."
     },
     "cmp:powerpoint:trial.summary": {
-      "h": "e1a4f2ab86b2",
-      "t": "**PowerPoint erstellte am frühesten ein PDF aus einer Präsentation mit 465 Folien.** Es brauchte wenige Sekunden, Open Slide etwa neun und die Webversion von DeckCraft fast vier Minuten. DeckCraft speicherte eine PowerPoint-Datei etwas früher als PowerPoint, und PowerPoint öffnete die Präsentation zuerst."
+      "h": "4b5740128a43",
+      "t": "**PowerPoint erstellte am frühesten ein PDF aus einer Präsentation mit 465 Folien.** Es brauchte wenige Sekunden, Open Slide etwa neun und die Webversion von DeckCraft fast vier Minuten. DeckCraft speicherte eine PowerPoint-Datei etwas früher als PowerPoint, und PowerPoint öffnete die Präsentation zuerst. Der PDF-Export von DeckCraft ist inzwischen etwa doppelt so schnell geworden."
     },
     "cmp:powerpoint:add[0].metric": {
       "h": "db9cc2ae2182",
       "t": "Öffnen und Exportieren einer Präsentation mit 465 Folien"
     },
     "cmp:powerpoint:add[0].scope": {
-      "h": "f3a525350424",
-      "t": "Drei Runden zum Öffnen und fünf für jeden Export · Mac · 27. Dezember 2026"
+      "h": "6eca7df8aacc",
+      "t": "Drei Runden zum Öffnen und fünf für jeden Export · Mac · 27. und 28. Dezember 2026"
     },
     "cmp:powerpoint:add[0].summary": {
-      "h": "f983c451735e",
-      "t": "**Google Slides speicherte eine lange Präsentation in wenigen Sekunden als PDF. DeckCraft brauchte über drei Minuten.** Bei einer PowerPoint-Datei drehte sich der Vorteil um. DeckCraft speicherte fast sofort, während Google Slides etwa sechs Sekunden brauchte."
+      "h": "2ab664384aa4",
+      "t": "**Google Slides speicherte eine lange Präsentation in etwa 20 Sekunden als PDF. DeckCraft brauchte unter zwei Minuten.** Bei einer PowerPoint-Datei drehte sich der Vorteil um. DeckCraft speicherte fast sofort, während Google Slides etwa sechs Sekunden brauchte."
     },
     "cmp:powerpoint:add[0].method": {
-      "h": "f4e7b6fa4283",
-      "t": "Wir haben frische Kopien derselben PowerPoint-Präsentation mit 465 Folien in Chrome 159 auf einem Mac geöffnet. Google Slides lief online und DeckCraft web 0.20.0 lief lokal. Google hat die Datei vor der Zeitmessung umgewandelt und dabei 310 Foliennummern verloren. DeckCraft hat Schriftarten ersetzt. Wir haben gestoppt, als die letzte Folie und ihr Logo erschienen und ihre Miniaturansicht ausgewählt war. Für Exporte haben wir bis zum abgeschlossenen Download gemessen. Wir haben ein Platzhalter-PDF von Google in Runde eins erneut versucht. Alle 20 abgeschlossenen Exporte hatten 465 Seiten oder Folien und stimmten mit dem Text überein, den jede App importiert hatte. Wir haben abgewechselt, welche App zuerst an der Reihe war, beginnend mit Google. Wir haben drei Runden durchgeführt und für beide Exporte zwei hinzugefügt, weil die Zeiten um mehr als 15% schwankten. Googles PowerPoint-Download enthielt die Netzwerkwartezeit und reichte von 5.1 bis 9.1 Sekunden. Die Spanne geteilt durch den Median betrug 65.4% für diesen Download, 23.3% für Googles PDF und 15.2% für DeckCrafts PowerPoint-Datei."
+      "h": "e484ecb53467",
+      "t": "Wir haben frische Kopien derselben PowerPoint-Präsentation mit 465 Folien in Chrome 159 geöffnet. Google Slides lief online und DeckCraft web 0.20.0 lief lokal. Die Zeiten von Google Slides stammen vom 27. Dezember 2026 und die von DeckCraft vom 28. Dezember, auf zwei Mac minis desselben Modells mit jeweils einem M4-Chip und 16 GB Arbeitsspeicher.\n\nBeide Apps liefen am 27. Dezember, DeckCraft jedoch in der Edition, die seine Entwickler veröffentlichen. Get installiert den eigenen Build von Agent-Native, der PDFs in etwa der halben Zeit erstellt, daher haben wir stattdessen diesen gemessen. Um die beiden Macs zu vergleichen, führten wir die Edition der Entwickler zunächst einmal auf dem zweiten Mac aus. Sie erstellte das PDF in 195.9 Sekunden gegenüber 196.7 auf dem ersten Mac, und auch die anderen beiden Aufgaben lagen dicht beieinander.\n\nGoogle hat die Datei vor der Zeitmessung umgewandelt und dabei 310 Foliennummern verloren. DeckCraft hat Schriftarten ersetzt. Auf den Seiten, die wir verglichen haben, sahen die Bilder in beiden DeckCraft-PDFs bei 200% Zoom gleich aus. Der Build von Get verwendet eine fettere Schriftart, sodass einige Beschriftungen auf eine zusätzliche Zeile umbrechen. Wir haben gestoppt, als die letzte Folie und ihr Logo erschienen und ihre Miniaturansicht ausgewählt war. Für Exporte haben wir bis zum abgeschlossenen Download gemessen, und jede gezählte Datei hatte 465 Seiten oder Folien. Wir haben ein Platzhalter-PDF von Google in Runde eins erneut versucht. Wir haben drei Runden durchgeführt und für beide Exporte zwei hinzugefügt, weil Googles Zeiten um mehr als 15% schwankten. Googles PowerPoint-Download enthielt die Netzwerkwartezeit und reichte von 5.1 bis 9.1 Sekunden. Die Spanne geteilt durch den Median betrug 65.4% für diesen Download und 23.3% für Googles PDF. Bei DeckCraft waren es 12.2% für die PowerPoint-Datei und unter 1% für das PDF."
     },
     "cmp:powerpoint:add[1].summary": {
       "h": "1769609c7c2f",
@@ -813,8 +813,8 @@
       "t": "Öffnen, Duplizieren und Speichern einer Präsentation mit 31 Folien in der Mac-App von DeckCraft"
     },
     "orig:powerpoint:perf.summary": {
-      "h": "e1a4f2ab86b2",
-      "t": "**PowerPoint erstellte am frühesten ein PDF aus einer Präsentation mit 465 Folien.** Es brauchte wenige Sekunden, Open Slide etwa neun und die Webversion von DeckCraft fast vier Minuten. DeckCraft speicherte eine PowerPoint-Datei etwas früher als PowerPoint, und PowerPoint öffnete die Präsentation zuerst."
+      "h": "4b5740128a43",
+      "t": "**PowerPoint erstellte am frühesten ein PDF aus einer Präsentation mit 465 Folien.** Es brauchte wenige Sekunden, Open Slide etwa neun und die Webversion von DeckCraft fast vier Minuten. DeckCraft speicherte eine PowerPoint-Datei etwas früher als PowerPoint, und PowerPoint öffnete die Präsentation zuerst. Der PDF-Export von DeckCraft ist inzwischen etwa doppelt so schnell geworden."
     },
     "orig:powerpoint:perf.scope": {
       "h": "89bc25f3d5f9",
@@ -833,8 +833,8 @@
       "t": "Dies ist eine lange, bildlastige Präsentation. Mit 31 Folien öffneten PowerPoint und die Mac-App von DeckCraft in etwa der gleichen Zeit. Das Abspielen einer Diashow haben wir nicht verglichen."
     },
     "cmp:powerpoint:add[2].method": {
-      "h": "a7ff47a8dd3e",
-      "t": "27. Dezember 2026 · Wir haben PowerPoint für Mac 16.118 und die Web-Edition 0.20.0 von DeckCraft in Chrome verwendet, lokal ausgeführt auf einem Mac mit M4 Max. Beide Apps haben frische Kopien derselben Präsentation mit 465 Folien geöffnet, und wir haben abgewechselt, welche App zuerst startete. Für jede Aufgabe haben wir den mittleren Wert verwendet.\n\nDas Öffnen besteht aus zwei gemessenen Schritten zusammen: Datei öffnen, dann End drücken, bis Folie 465 dargestellt war. Das Duplizieren begann mit Command-D in PowerPoint und einem Klick auf „Duplicate Selected Slides“ in DeckCraft und endete, als sich auf dem Bildschirm nichts mehr änderte. Das PDF war fertig, sobald die Datei vollständig gespeichert war. Jedes PDF hatte 465 Seiten.\n\nPowerPoint bietet zwei Arten von PDFs. Wir haben „Best for printing“ gezählt, das auf dem Mac erstellt wird. In fünf früheren Durchläufen hat unser Klick diese Option verfehlt, und Microsofts Online-Dienst hat die Datei in 20 bis 58 Sekunden erstellt. Diese Zeiten zählen wir nicht mit, und beide Bewertungen wären mit ihnen gleich geblieben.\n\nAuf diesem Mac liefen noch andere Aufgaben, daher haben wir einen Job nur gestartet, wenn der Prozessor mindestens zur Hälfte im Leerlauf war. Wir haben fünf Durchläufe gemacht, weil die Zeiten um mehr als 15 % schwankten. Die Spannweite, geteilt durch den Median, betrug 43,2 % für das Duplizieren in PowerPoint, 20,6 % für DeckCraft und 15,5 % für das PDF in PowerPoint. Speichern und Rückgängig dauerten in beiden Apps unter einer Sekunde, zu kurz für eine Bewertung."
+      "h": "ceacdab1ac91",
+      "t": "27. Dezember 2026 · Wir haben PowerPoint für Mac 16.118 und die Web-Edition 0.20.0 von DeckCraft in Chrome verwendet, lokal ausgeführt auf einem Mac mit M4 Max. Beide Apps haben frische Kopien derselben Präsentation mit 465 Folien geöffnet, und wir haben abgewechselt, welche App zuerst startete. Für jede Aufgabe haben wir den mittleren Wert verwendet.\n\nDas Öffnen besteht aus zwei gemessenen Schritten zusammen: Datei öffnen, dann End drücken, bis Folie 465 dargestellt war. Das Duplizieren begann mit Command-D in PowerPoint und einem Klick auf „Duplicate Selected Slides“ in DeckCraft und endete, als sich auf dem Bildschirm nichts mehr änderte. Das PDF war fertig, sobald die Datei vollständig gespeichert war. Jedes PDF hatte 465 Seiten.\n\nPowerPoint bietet zwei Arten von PDFs. Wir haben „Best for printing“ gezählt, das auf dem Mac erstellt wird. In fünf früheren Durchläufen hat unser Klick diese Option verfehlt, und Microsofts Online-Dienst hat die Datei in 20 bis 58 Sekunden erstellt. Diese Zeiten zählen wir nicht mit, und beide Bewertungen wären mit ihnen gleich geblieben.\n\nAuf diesem Mac liefen noch andere Aufgaben, daher haben wir einen Job nur gestartet, wenn der Prozessor mindestens zur Hälfte im Leerlauf war. Wir haben fünf Durchläufe gemacht, weil die Zeiten um mehr als 15 % schwankten. Die Spannweite, geteilt durch den Median, betrug 43,2 % für das Duplizieren in PowerPoint, 20,6 % für DeckCraft und 15,5 % für das PDF in PowerPoint. Speichern und Rückgängig dauerten in beiden Apps unter einer Sekunde, zu kurz für eine Bewertung.\n\nNach diesem Test erhielt DeckCraft einen neuen PDF-Export. Wir haben ihn am 28. Dezember auf einem anderen, langsameren Mac ausprobiert, wo dieselben 465 Folien etwa 104 Sekunden dauerten. Diese Zeit fließt nicht in die Bewertung ein."
     },
     "cmp:powerpoint:trial.method": {
       "h": "e6d4d12ad81c",
@@ -843,6 +843,22 @@
     "cmp:powerpoint:add[2].metric": {
       "h": "4c08ebdd687a",
       "t": "PowerPoint und die Webversion von DeckCraft, mit Duplizieren"
+    },
+    "cmp:powerpoint:add[3].metric": {
+      "h": "d91f65f829fe",
+      "t": "LibreOffice Impress, DeckCraft und Open Slide"
+    },
+    "cmp:powerpoint:add[3].scope": {
+      "h": "2aeab90d0f88",
+      "t": "Drei Runden für jede Aufgabe · Mac · 28. Dezember 2026"
+    },
+    "cmp:powerpoint:add[3].summary": {
+      "h": "c326cff2fdfa",
+      "t": "**LibreOffice Impress erstellte eine PDF eines sehr langen Decks mehr als dreimal so schnell wie DeckCraft.** Open Slide benötigte nur etwa ein Viertel der Zeit von Impress. Impress und DeckCraft öffneten das Deck ungefähr gleich schnell, und DeckCraft speicherte eine PowerPoint-Kopie am schnellsten. PowerPoint wurde in diesem Test nicht gemessen, vergleichen Sie die Note von Impress also nicht mit der von PowerPoint."
+    },
+    "cmp:powerpoint:add[3].method": {
+      "h": "bcd1f3e23bcf",
+      "t": "28. Dezember 2026 · Wir verwendeten LibreOffice Impress 26.8.4.1, die Edition von DeckCraft 0.20.0, die Get installiert, und Open Slide 2.6.0 auf einem Mac mini mit einem M4-Chip, 16 GB Arbeitsspeicher und macOS 26.6.2. DeckCraft und Open Slide liefen in Chrome 159.0.8154.113 auf demselben Mac. Die Apps wechselten sich über drei Runden ab, und wir verwendeten die mittlere Zeit für jede Aufgabe. Die stärkste Abweichung einer Aufgabe lag bei 10%.\n\nImpress und DeckCraft öffneten jedes Mal eine frische Kopie derselben PowerPoint-Datei mit 465 Folien. Open Slide kann diese nicht öffnen, sodass es eine Kopie des Decks verwendete, die in seinem eigenen Format neu aufgebaut wurde. Wir addierten die Zeit zum Öffnen des Decks und die Zeit zum Springen zur letzten Folie. Open Slide benötigte einen Klick mehr für den Sprung. Beide Exporte endeten, als die fertige Datei aufhörte zu wachsen. Jede PDF hatte 465 Seiten und jede PowerPoint-Kopie 465 Folien.\n\nWir ließen PowerPoint aus, weil dieser Mac keine Lizenz dafür hatte. Die eigenen Zeiten von PowerPoint auf dieser Seite stammen von einem schnelleren Mac, sodass die Zeiten nicht direkt verglichen werden können. Die PDFs waren 38 MB von Impress, 55 MB von Open Slide und 285 MB von DeckCraft. Das Auslassen einer beliebigen Runde ergibt dieselben Buchstaben."
     }
   }
 }

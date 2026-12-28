@@ -41,8 +41,8 @@
       "t": "**保留 Acrobat 來取得可信任的簽署時間戳記。** PdfCraft 可用來閱讀、留言和重新排列頁面，但掃描紙本文件需要另外使用其他應用程式。"
     },
     "rev:pdfcraft:takeaway": {
-      "h": "5cb7685161c4",
-      "t": "**若要閱讀、填寫普通表格和整理頁面，可以選 PdfCraft。** 你可以合併檔案、重新排列頁面並新增註解。\n\n更改一個字可能會使版面移位，而且列印會透過你電腦的 PDF 檢視器進行。\n\n**若需要受信任的時間戳記，請保留 Acrobat。** Adobe 說明了如何新增時間戳記。\n\n**機敏內容的塗銷請改用其他工具。** 頁面上的黑色方塊可能遮住仍存在於檔案中的字詞。"
+      "h": "b3ae239813f0",
+      "t": "**若要閱讀、填寫普通表格和整理頁面，可以選 PdfCraft。** 你可以合併檔案、重新排列頁面並新增註解。\n\n更改一個字可能會使版面移位，而且列印會透過你電腦的 PDF 檢視器進行。\n\n**若需要受信任的時間戳記，請保留 Acrobat。** Adobe 說明了如何新增時間戳記。\n\n**請勿依賴 PdfCraft 移除私人資料。**請勿在有相片的頁面上使用此功能。它可能會刪除整張相片。"
     },
     "rev:pdfcraft:activity": {
       "h": "d394e115e481",
@@ -73,24 +73,24 @@
       "t": "**網頁編輯器會另外儲存複本。**請到「下載」資料夾尋找編輯後的 PDF，您的原始檔案會留在原地不動。"
     },
     "rev:pdfcraft:v.bad[0]": {
-      "h": "6c7563f57f47",
-      "t": "**不要依賴 PdfCraft 處理機敏內容的塗銷。** 被塗黑的姓名可能仍留在螢幕閱讀器會朗讀的圖片說明中，而且塗銷一個字詞可能會把後面的照片也一起抹掉（我們的測試在 Mac 上就是如此）。"
+      "h": "6f03118c841d",
+      "t": "**只標記一個詞並不會將它刪除。**在 PdfCraft 中，儲存前先按「…」再選「Apply」，然後在儲存的副本中搜尋這個詞。請勿在有相片的頁面上使用此功能。它可能會刪除整張相片。"
     },
     "rev:pdfcraft:v.bad[1]": {
       "h": "4dd455d724a2",
       "t": "**更改一個字可能會移動一整個清單。** 在一次單字編輯後，某一頁的項目符號和縮排移位了。PdfCraft 也警告，匯出為 Word 會遺失版面。"
     },
     "rev:pdfcraft:v.bad[2]": {
+      "h": "4fd090295922",
+      "t": "**儲存大量頁面可能會無聲失敗。** 在 PdfCraft 網頁版中，將 600 頁 PDF 的第 100–300 頁另存時，既沒有產生檔案也沒有錯誤訊息。"
+    },
+    "rev:pdfcraft:v.bad[3]": {
       "h": "b13e80e2f59d",
       "t": "**在 Agent-Native 中列印多一個步驟。**Print 會在你電腦的 PDF 檢視器中開啟一份 PDF。請在那裡選 Print，或在瀏覽器中使用 Chrome 的列印對話框。"
     },
-    "rev:pdfcraft:v.bad[3]": {
+    "rev:pdfcraft:v.bad[4]": {
       "h": "e13702d686f7",
       "t": "**紙張尺寸和顏色可能出錯。** 使用者回報，應該是 A4 時卻得到 A3，而且選了灰階時卻印出彩色頁面。"
-    },
-    "rev:pdfcraft:v.bad[4]": {
-      "h": "b0fa578969d2",
-      "t": "**指令列工具預設會覆寫你的原始檔案。** 若你想讓原始 PDF 保持不變，請傳入新的檔案名稱。"
     },
     "rev:pdfcraft:win.alt": {
       "h": "9d671fbf382f",
@@ -99,50 +99,6 @@
     "rev:pdfcraft:slides[0].alt": {
       "h": "9998b5e8c7fc",
       "t": "在 PdfCraft 中開啟 NASA 的《Earth at Night》，左側為工具清單，中間為雙頁跨頁檢視，右側為書籤"
-    },
-    "rev:pdfcraft:slides[1].alt": {
-      "h": "021490284b6d",
-      "t": "PdfCraft 的「整理頁面」檢視畫面，開啟一份虛構的三頁 PDF。點擊第二頁下方的旋轉按鈕會順時針旋轉，經過四次九十度旋轉後回到正向。"
-    },
-    "rev:pdfcraft:slides[1].clip.alt": {
-      "h": "021490284b6d",
-      "t": "PdfCraft 的「整理頁面」檢視畫面，開啟一份虛構的三頁 PDF。點擊第二頁下方的旋轉按鈕會順時針旋轉，經過四次九十度旋轉後回到正向。"
-    },
-    "rev:pdfcraft:slides[2].alt": {
-      "h": "6454c9a4c2ff",
-      "t": "PdfCraft 的「整理頁面」檢視畫面，開啟一份虛構的兩頁 PDF。點擊第 2 頁縮圖會選取該頁並將 Pages selected 從 1 變為 2，接著點擊第 1 頁則會重新選取第 1 頁。"
-    },
-    "rev:pdfcraft:slides[2].clip.alt": {
-      "h": "6454c9a4c2ff",
-      "t": "PdfCraft 的「整理頁面」檢視畫面，開啟一份虛構的兩頁 PDF。點擊第 2 頁縮圖會選取該頁並將 Pages selected 從 1 變為 2，接著點擊第 1 頁則會重新選取第 1 頁。"
-    },
-    "rev:pdfcraft:slides[3].alt": {
-      "h": "4636059a8485",
-      "t": "PdfCraft 的文字校正檢視畫面，開啟一頁純圖片的虛構頁面。執行 OCR 會辨識出 Harbor ferry at nine 這行字，並在四個單字周圍各畫出一個框。"
-    },
-    "rev:pdfcraft:slides[4].alt": {
-      "h": "05f1fb7959f0",
-      "t": "PdfCraft for Mac 中的頁面縮圖，已選取介紹 Mount Etna 的頁面。"
-    },
-    "rev:pdfcraft:slides[4].credit.text": {
-      "h": "06552eff6885",
-      "t": "NASA"
-    },
-    "rev:pdfcraft:slides[5].alt": {
-      "h": "23884d1c08c4",
-      "t": "在 PdfCraft 中遮蔽 PDF 頁面的部分內容。"
-    },
-    "rev:pdfcraft:slides[5].clip.alt": {
-      "h": "23884d1c08c4",
-      "t": "在 PdfCraft 中遮蔽 PDF 頁面的部分內容。"
-    },
-    "rev:pdfcraft:slides[6].alt": {
-      "h": "a813b78ade76",
-      "t": "PdfCraft for Mac 中選取了一段文字，位於 Mount Etna 照片上方。"
-    },
-    "rev:pdfcraft:slides[6].credit.text": {
-      "h": "06552eff6885",
-      "t": "NASA"
     },
     "rev:pdfcraft:perf": {
       "h": "8680d21d4302",
@@ -285,8 +241,8 @@
       "t": "我能在不影響排版的情況下修正錯字嗎？"
     },
     "rev:pdfcraft:story:edit-text.body": {
-      "h": "1ced940e4bf7",
-      "t": "**換掉一個字後，我們頁面上的項目符號和縮排跟著移位**，儘管字體維持不變。若你有原始文件，請在那裡編輯，再製作一份新的 PDF。\n\n在 Mac 上，會以方框標示可編輯的文字。PdfCraft 只使用電腦上已安裝的開放授權字體，因此換上的文字外觀可能不同。"
+      "h": "85a603e96aed",
+      "t": "**如果有原稿，請在原稿中修正錯字，再匯出新的 PDF。**PdfCraft 的 Mac 應用程式儲存了小幅文字修改，但我們沒有檢查版面配置。用 PdfCraft 的命令列工具替換一個詞後，有一頁的項目符號和縮排發生了偏移。\n\n在 Mac 上，會以方框標示可編輯的文字。PdfCraft 只使用電腦上已安裝的開放授權字體，因此換上的文字外觀可能不同。"
     },
     "rev:pdfcraft:story:edit-text.img[0].alt": {
       "h": "ca8eb72e99b9",
@@ -321,8 +277,8 @@
       "t": "PdfCraft 可以遮蔽私人資訊嗎？"
     },
     "rev:pdfcraft:story:redaction.body": {
-      "h": "10c6291332a8",
-      "t": "**敏感內容遮蔽請改用其他工具。塗黑一個字可能會抹掉整個字背後的照片。** Acrobat 保留了照片，但移除了其他頁面附近的文字。\n\n**該字可能在頁面之外存活下來。** 它仍留在書籤中（應用程式有提出警告），也留在隱藏的圖片說明中，即使清理之後也是如此。\n\nAcrobat 的預設清理功能在我們檢查的每個地方都移除了該字，但大多數頁面失去了可選取的文字，變成了圖片。"
+      "h": "5d688138003b",
+      "t": "**只標記一個詞並不會將它刪除。**在 PdfCraft 中，儲存前先按「…」再選「Apply」，然後在儲存的副本中搜尋這個詞。請勿在有相片的頁面上使用此功能。它可能會刪除整張相片。\n\n按下「Apply」之前就儲存，詞仍留在 PDF 中，應用程式沒有發出警告。按下後儲存的副本中搜尋不到這個詞。影片展示的是 PdfCraft 網頁版。\n\nAcrobat 保留了照片，但移除了其他頁面附近的文字。Acrobat 的預設清理功能在我們檢查的每個地方都移除了該字，但大多數頁面失去了可選取的文字，變成了圖片。\n\nPdfCraft 的命令列工具移除了頁面上的詞，但書籤和隱藏的圖片描述中仍有這個詞。清理後書籤被刪除了，描述裡卻還留著這個詞。"
     },
     "rev:pdfcraft:story:redaction.img[0].alt": {
       "h": "c3dac168bd72",
@@ -361,8 +317,8 @@
       "t": "PdfCraft 適合處理私人文件嗎？"
     },
     "rev:pdfcraft:qa[1][1]": {
-      "h": "21efbd494ef0",
-      "t": "**離線作業不代表遮蔽內容會永久移除。** PdfCraft 的開發者表示，桌面應用程式不會收集使用資料。遮蔽後仍有隱藏文字，因此分享前若要移除私人資訊，請勿依賴它。"
+      "h": "492ecdded088",
+      "t": "**請勿依賴 PdfCraft 移除私人資料。**PdfCraft 的開發者表示，桌面應用程式不會收集使用資料。PdfCraft 的命令列工具移除了頁面上的詞，但書籤和隱藏的圖片描述中仍有這個詞。"
     },
     "rev:pdfcraft:qa[1][2]": {
       "h": "057a240dcad4",
@@ -517,8 +473,8 @@
       "t": "塗黑頁面後，哪些內容會消失？"
     },
     "orig:acrobat:st:redacting-a-page-with-a-photo.body": {
-      "h": "7d22d5cd4036",
-      "t": "**塗黑姓名後，看看還剩下什麼。**我們在 PdfCraft 的 Mac 應用程式中移除 “Etna” 時，標籤後方的整張照片也消失了。Acrobat Pro 保留了照片，卻移除了書中其他位置的一些相鄰文字。\n\n**這個詞仍留在隱藏的圖片描述中**，即使用 PdfCraft 命令列工具建立副本並清理後也是如此。Acrobat Pro 在關閉清理功能時也保留了這個詞。使用預設的清理功能後，Acrobat 移除了我們檢查到的所有位置中的這個詞，但書中 200 頁有 155 頁失去了可選取的文字。"
+      "h": "bc182f4396f7",
+      "t": "**只標記一個詞並不會將它刪除。**在 PdfCraft 中，儲存前先按「…」再選「Apply」，然後在儲存的副本中搜尋這個詞。請勿在有相片的頁面上使用此功能。它可能會刪除整張相片。\n\n**塗黑姓名後，看看還剩下什麼。**我們在 PdfCraft 的 Mac 應用程式中移除 “Etna” 時，標籤後方的整張照片也消失了。Acrobat Pro 保留了照片，卻移除了書中其他位置的一些相鄰文字。\n\n**這個詞仍留在隱藏的圖片描述中**，即使用 PdfCraft 命令列工具建立副本並清理後也是如此。Acrobat Pro 在關閉清理功能時也保留了這個詞。使用預設的清理功能後，Acrobat 移除了我們檢查到的所有位置中的這個詞，但書中 200 頁有 155 頁失去了可選取的文字。"
     },
     "orig:acrobat:st:redacting-a-page-with-a-photo.img[0].alt": {
       "h": "9fca459605cb",
@@ -549,8 +505,8 @@
       "t": "我們在三份儲存表單中檢查的欄位裡找到了文字。我們沒有驗證每個字元。它僅部分支援某些政府使用的較舊表單類型。在 Acrobat Pro 中，一份表單的文字、核取方塊和清單選取在儲存並重新開啟後仍可編輯。"
     },
     "rev:pdfcraft:note:edit-text": {
-      "h": "0cd757ca5e24",
-      "t": "替換一個字讓一頁的項目符號和縮排移位，而且已簽署的檔案完全無法編輯。開發者提醒，文字編輯功能有限。在 Acrobat Pro 中，更改一個字後，重新開啟時行距保持相同。分欄、表格和掃描檔沒有測試。"
+      "h": "920bdee2ae23",
+      "t": "PdfCraft 的 Mac 應用程式儲存了小幅文字修改，但我們沒有檢查版面配置。用 PdfCraft 的命令列工具替換一個詞後，有一頁的項目符號和縮排發生了偏移。這個工具無法編輯已簽署的檔案。開發者提醒，文字編輯功能有限。在 Acrobat Pro 中，更改一個字後，重新開啟時換行位置保持相同。分欄、表格和掃描檔沒有測試。"
     },
     "rev:pdfcraft:note:review-comments": {
       "h": "f47430769771",
@@ -589,8 +545,8 @@
       "t": "PdfCraft 內建的辨識器會漏掉重音符號，因此請務必檢查像 José 這類的名稱。安裝免費文字辨識工具 Tesseract 可新增更多語言支援。"
     },
     "rev:pdfcraft:note:permanent-redaction": {
-      "h": "8dc2834e3a61",
-      "t": "掃描檔、照片和敏感細節請避開 PdfCraft。塗黑一個字會刪掉它背後的整張照片，而且該字仍留在隱藏的圖片說明中。Acrobat 保留了照片：開啟清理功能時，它移除了隱藏字，但讓大多數頁面變成沒有可選取文字的圖片；關閉清理功能時，隱藏字仍在。"
+      "h": "e5fc9f8b0e8b",
+      "t": "在 PdfCraft 中，儲存前先按「…」再選「Apply」，然後在儲存的副本中搜尋這個詞。請勿在有相片的頁面上使用此功能。它可能會刪除整張相片。PdfCraft 的命令列工具移除了頁面上的詞，但書籤和隱藏的圖片描述中仍有這個詞。Acrobat 保留了照片：開啟清理功能時，它移除了隱藏字，但讓大多數頁面變成沒有可選取文字的圖片；關閉清理功能時，隱藏字仍在。"
     },
     "rev:pdfcraft:note:trusted-timestamps": {
       "h": "a7d10919ffe7",
@@ -600,21 +556,9 @@
       "h": "06552eff6885",
       "t": "NASA"
     },
-    "rev:pdfcraft:slides[3].caption": {
-      "h": "0f07397b7d54",
-      "t": "此頁面為虛構內容。"
-    },
-    "rev:pdfcraft:slides[3].clip.alt": {
-      "h": "4636059a8485",
-      "t": "PdfCraft 的文字校正檢視畫面，開啟一頁純圖片的虛構頁面。執行 OCR 會辨識出 Harbor ferry at nine 這行字，並在四個單字周圍各畫出一個框。"
-    },
-    "rev:pdfcraft:slides[3].clip.caption": {
-      "h": "0f07397b7d54",
-      "t": "此頁面為虛構內容。"
-    },
     "rev:pdfcraft:method[6][0]": {
-      "h": "3fa7b4612c15",
-      "t": "我們試用了 Mac 版 PdfCraft 0.23.2 和 Mac 版 Acrobat Pro 26.003.22210。我們在 Mac 上用 PdfCraft 的命令列工具進行文字編輯、表單、簽名、留言和讀取掃描，這些是獨立檢查，不列入檔案計數。我們在兩款 Mac 應用程式和 PdfCraft 的命令列工具中測試了遮蔽處理。其他功能來自廠商文件。PdfCraft 公開議題清單上的問題不影響評級。"
+      "h": "1d3c5e437ff2",
+      "t": "我們試用了 Mac 版 PdfCraft 0.23.2 和 Mac 版 Acrobat Pro 26.003.22210。我們在 Mac 上用 PdfCraft 的命令列工具進行文字編輯、表單、簽名、留言和讀取掃描，這些是獨立檢查，不列入檔案計數。我們在兩款 Mac 應用程式和 PdfCraft 的命令列工具中測試了遮蔽處理。其他功能來自廠商文件。PdfCraft 公開議題清單上的問題不影響評級。\n\n我們在透過 Agent-Native Desktop 0.2.2458 安裝的 PdfCraft 中標記了一個詞，然後從「…」選單選取「Apply」。按下「Apply」之前就儲存，詞仍留在 PDF 中，應用程式沒有發出警告。按下後儲存的副本中搜尋不到這個詞。"
     },
     "rev:pdfcraft:method[7][0]": {
       "h": "e2dcbac9fc21",
@@ -629,12 +573,8 @@
       "t": "在 PdfCraft 網頁版中，把綠色頁面從第 2 頁拖到第 4 頁，黃色和紫色頁面就會往上移。"
     },
     "rev:pdfcraft:story:edit-text.clip.alt": {
-      "h": "98a0d95a1cd5",
-      "t": "本機 loopback 的 PdfCraft 網頁版 0.23.2 裡有一份只有一列字的合成 PDF，內容為 The quick invented fox visits the harbor，雙擊並拖過 invented 輸入 curious 會原地取代該詞，然後一次復原即恢復 invented"
-    },
-    "rev:pdfcraft:story:redaction.clip.alt": {
-      "h": "bdc1a389c1be",
-      "t": "本機 loopback 的 PdfCraft 網頁版 0.23.2 裡有一份合成實地報告 PDF，在虛構的 Account code PINE-4082 上畫塗黑標記並套用塗黑會用一條實心黑條蓋住它，然後復原兩次即移除標記並恢復頁面"
+      "h": "d58d21589023",
+      "t": "在 PdfCraft 中直接就地修改單字。"
     },
     "forms": {
       "h": "baf2be633c1c",
@@ -643,6 +583,58 @@
     "rev:pdfcraft:quickTake": {
       "h": "f85201d4a444",
       "t": "用 **PdfCraft** 整理頁面和填寫表單。塗黑敏感資訊時請選擇其他工具。"
+    },
+    "rev:pdfcraft:v.bad[5]": {
+      "h": "b0fa578969d2",
+      "t": "**指令列工具預設會覆寫你的原始檔案。** 若你想讓原始 PDF 保持不變，請傳入新的檔案名稱。"
+    },
+    "rev:pdfcraft:slides[1].alt": {
+      "h": "6454c9a4c2ff",
+      "t": "PdfCraft 的「整理頁面」檢視畫面，開啟一份虛構的兩頁 PDF。點擊第 2 頁縮圖會選取該頁並將 Pages selected 從 1 變為 2，接著點擊第 1 頁則會重新選取第 1 頁。"
+    },
+    "rev:pdfcraft:slides[1].clip.alt": {
+      "h": "6454c9a4c2ff",
+      "t": "PdfCraft 的「整理頁面」檢視畫面，開啟一份虛構的兩頁 PDF。點擊第 2 頁縮圖會選取該頁並將 Pages selected 從 1 變為 2，接著點擊第 1 頁則會重新選取第 1 頁。"
+    },
+    "rev:pdfcraft:slides[2].alt": {
+      "h": "4636059a8485",
+      "t": "PdfCraft 的文字校正檢視畫面，開啟一頁純圖片的虛構頁面。執行 OCR 會辨識出 Harbor ferry at nine 這行字，並在四個單字周圍各畫出一個框。"
+    },
+    "rev:pdfcraft:slides[2].caption": {
+      "h": "0f07397b7d54",
+      "t": "此頁面為虛構內容。"
+    },
+    "rev:pdfcraft:slides[2].clip.alt": {
+      "h": "4636059a8485",
+      "t": "PdfCraft 的文字校正檢視畫面，開啟一頁純圖片的虛構頁面。執行 OCR 會辨識出 Harbor ferry at nine 這行字，並在四個單字周圍各畫出一個框。"
+    },
+    "rev:pdfcraft:slides[2].clip.caption": {
+      "h": "0f07397b7d54",
+      "t": "此頁面為虛構內容。"
+    },
+    "rev:pdfcraft:slides[3].alt": {
+      "h": "05f1fb7959f0",
+      "t": "PdfCraft for Mac 中的頁面縮圖，已選取介紹 Mount Etna 的頁面。"
+    },
+    "rev:pdfcraft:slides[3].credit.text": {
+      "h": "06552eff6885",
+      "t": "NASA"
+    },
+    "rev:pdfcraft:slides[4].alt": {
+      "h": "23884d1c08c4",
+      "t": "在 PdfCraft 中遮蔽 PDF 頁面的部分內容。"
+    },
+    "rev:pdfcraft:slides[4].clip.alt": {
+      "h": "23884d1c08c4",
+      "t": "在 PdfCraft 中遮蔽 PDF 頁面的部分內容。"
+    },
+    "rev:pdfcraft:slides[5].alt": {
+      "h": "a813b78ade76",
+      "t": "PdfCraft for Mac 中選取了一段文字，位於 Mount Etna 照片上方。"
+    },
+    "rev:pdfcraft:slides[5].credit.text": {
+      "h": "06552eff6885",
+      "t": "NASA"
     }
   }
 }

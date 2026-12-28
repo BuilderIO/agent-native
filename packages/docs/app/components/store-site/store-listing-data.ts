@@ -7,6 +7,11 @@ export const listings: Readonly<Record<string, Listing | undefined>> = {
     overview: enUS.store.listing.hex.overview,
     features: Object.values(enUS.store.listing.hex.features),
   },
+  handy: {
+    alternative: "Wispr Flow",
+    overview: enUS.store.listing.handy.overview,
+    features: Object.values(enUS.store.listing.handy.features),
+  },
   meetily: {
     alternative: "Granola",
     overview: enUS.store.listing.meetily.overview,
@@ -476,8 +481,9 @@ export const listings: Readonly<Record<string, Listing | undefined>> = {
   },
   t3: {
     alternative: "Conductor",
+    leadWithSummary: true,
     overview:
-      "T3 Code is a free, open-source alternative to Conductor for working with AI coding agents. It brings agents, project files and Git into one workspace, so you can review each change beside the conversation.",
+      "T3 Code is a free, open-source workspace for Claude Code and Codex. Review changes to your files beside the conversation.",
     features: [
       "Describe a change and let an agent make it",
       "Follow the agent’s work as it happens",

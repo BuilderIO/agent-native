@@ -65,8 +65,8 @@
       "t": "**किसी चीज़ के लिए अतिरिक्त पैसे नहीं लगते।** कोई पेड वर्शन, विज्ञापन या अकाउंट नहीं है, और आप हर काम के लिए रिमाइंडर का समय चुन सकते हैं। Todoist के मुफ़्त प्लान में समय वाले सभी कामों के लिए रिमाइंडर की एक ही सेटिंग होती है। हर काम के लिए अलग रिमाइंडर लगाने के लिए Pro चाहिए।"
     },
     "rev:super-productivity:v.good[3]": {
-      "h": "aef2cdd4c884",
-      "t": "**Todoist से इंपोर्ट करने के लिए आधिकारिक Mac ऐप का उपयोग करें।** हमारे Store वर्शन में इंपोर्टर नहीं खुला। प्रोजेक्ट, काम, लेबल और नियत तारीखें आ जाती हैं। ज़्यादातर अंग्रेज़ी में दोहराए जाने वाले काम आगे भी दोहराए जाते हैं, जबकि सेक्शन, रिमाइंडर और पूरे हो चुके काम नहीं आते। इसलिए Todoist रद्द करने से पहले एक-दो प्रोजेक्ट जाँच लें।"
+      "h": "3953ea2db873",
+      "t": "**Todoist से इंपोर्ट करने के लिए आधिकारिक Mac ऐप का उपयोग करें।** Agent-Native में इंपोर्टर नहीं खुला। प्रोजेक्ट, काम, लेबल और नियत तारीखें आ जाती हैं। ज़्यादातर अंग्रेज़ी में दोहराए जाने वाले काम आगे भी दोहराए जाते हैं, जबकि सेक्शन, रिमाइंडर और पूरे हो चुके काम नहीं आते। इसलिए Todoist रद्द करने से पहले एक-दो प्रोजेक्ट जाँच लें।"
     },
     "rev:super-productivity:v.bad[0]": {
       "h": "bed6e3ebaad4",
@@ -97,20 +97,20 @@
       "t": "क्या आप अपने Todoist टास्क Super Productivity में ला सकते हैं?"
     },
     "rev:super-productivity:compat.body": {
-      "h": "223893964ed4",
-      "t": "आधिकारिक Mac ऐप में, इंपोर्टर Todoist की सेटिंग से कॉपी की गई key के ज़रिए आपके अकाउंट से जुड़ता है। **उस key को पासवर्ड की तरह सुरक्षित रखें।**\n\nकुछ भी जोड़ने से पहले Super Productivity आपको दिखाता है कि उसे क्या मिला।"
+      "h": "d5f2fedaa4ae",
+      "t": "Mac ऐप में, Settings में **Todoist** खोजें और **Import from Todoist** चुनें।\n\nTodoist में, **Settings → Integrations → Developer** खोलें और अपना API टोकन कॉपी करें। **इसे पासवर्ड की तरह सुरक्षित रखें।** इसे Super Productivity में पेस्ट करें और इंपोर्ट करने से पहले प्रोजेक्ट चुनने के लिए **Load preview** चुनें।"
     },
     "rev:super-productivity:compat.evidence": {
-      "h": "ec2e2d8646d8",
-      "t": "Todoist से Super Productivity में क्या इम्पोर्ट होता है"
+      "h": "a3afd41eb11d",
+      "t": "Mac के लिए Super Productivity डाउनलोड करें"
     },
     "rev:super-productivity:compat.table.rowLabel": {
       "h": "910d55dffc5e",
       "t": "आप क्या ला सकते हैं"
     },
     "rev:super-productivity:compat.table.takeaway": {
-      "h": "6af26e243880",
-      "t": "**ये परिणाम आधिकारिक Mac ऐप के लिए हैं।** Get से इंस्टॉल किया गया वर्शन Todoist या Microsoft To Do इंपोर्टर नहीं खोल सका।"
+      "h": "25558a03d72d",
+      "t": "**ये परिणाम आधिकारिक Mac ऐप के लिए हैं।** Agent-Native में, न तो Todoist और न ही Microsoft To Do इंपोर्टर खुला।"
     },
     "rev:super-productivity:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -159,10 +159,6 @@
     "rev:super-productivity:story:plan-a-day.b[2].t[0]": {
       "h": "004ea8d7199a",
       "t": "Todoist में कम मेहनत लगती है। आप यह सूची बना सकते हैं कि क्या-क्या करना है, बिना यह अंदाज़ा लगाए कि उसमें कितना समय लगेगा। वहाँ काम के लिए समय तय करने हेतु Pro चाहिए।"
-    },
-    "rev:super-productivity:story:plan-a-day.clip.alt": {
-      "h": "0573cddd2d89",
-      "t": "लगभग नौ घंटे अनुमानित कुल तीन काल्पनिक कार्यों के साथ Super Productivity वेब ऐप Today दृश्य जहाँ Order supplies को कल के लिए नियोजित करने से वह हट जाता है और लगभग सात घंटे के दो कार्य बचते हैं, फिर Inbox से उसे आज के लिए नियोजित करने पर लगभग नौ घंटे के तीन कार्य वापस आ जाते हैं"
     },
     "rev:super-productivity:story:track-time.heading": {
       "h": "b0674261b1cf",
@@ -217,8 +213,8 @@
       "t": "क्या Super Productivity Jira और GitHub के साथ काम करता है?"
     },
     "rev:super-productivity:qa[2][1]": {
-      "h": "6b84dd8a131b",
-      "t": "**GitHub के लिए आधिकारिक ऐप का उपयोग करें।** हमारे Store वर्शन में वह प्लगइन नहीं है। उपयोगकर्ता आधिकारिक ऐप में Jira पर रिकॉर्ड किया गया समय वापस दर्ज करने की रिपोर्ट करते हैं। हमने Store वर्शन में Jira का परीक्षण नहीं किया।"
+      "h": "c0fa264b6d4e",
+      "t": "**GitHub के लिए आधिकारिक ऐप का उपयोग करें।** Agent-Native में GitHub प्लगइन मौजूद नहीं है। उपयोगकर्ता आधिकारिक ऐप में Jira पर रिकॉर्ड किया गया समय वापस दर्ज करने की रिपोर्ट करते हैं। हमने Agent-Native में Jira का परीक्षण नहीं किया।"
     },
     "rev:super-productivity:qa[2][2]": {
       "h": "0b231b93ddc4",
@@ -277,8 +273,8 @@
       "t": "Super Productivity का iPhone विजेट दिसंबर 2026 में आया।"
     },
     "rev:super-productivity:note:import": {
-      "h": "50c8813264eb",
-      "t": "Todoist CSV फ़ाइलें और Microsoft To Do की सूचियाँ खोलता है। Super Productivity के आधिकारिक Mac ऐप ने हमारे Todoist टास्क इंपोर्ट किए। Store वर्शन दोनों में से कोई भी इंपोर्टर नहीं खोल सका।"
+      "h": "3f7266244cc8",
+      "t": "Todoist CSV फ़ाइलें और Microsoft To Do की सूचियाँ खोलता है। Super Productivity के आधिकारिक Mac ऐप ने हमारे Todoist टास्क इंपोर्ट किए। Agent-Native में दोनों में से कोई भी इंपोर्टर नहीं खुला।"
     },
     "orig:todoist:plans": {
       "h": "a02571f881b4",
@@ -305,8 +301,8 @@
       "t": "क्या मैं Jira या GitHub की समस्याओं के आधार पर दिन की योजना बना सकता हूँ?"
     },
     "rev:super-productivity:story:integrations-and-focus.b[0].t[0]": {
-      "h": "2990f8b7db0f",
-      "t": "**GitHub समस्याओं के लिए, आधिकारिक ऐप का उपयोग करें।** हमारे Store वर्शन में GitHub प्लगइन नहीं है। चालू करें "
+      "h": "635ce106a8a2",
+      "t": "**GitHub समस्याओं के लिए, आधिकारिक ऐप का उपयोग करें।** Agent-Native में GitHub प्लगइन मौजूद नहीं है। चालू करें "
     },
     "rev:super-productivity:story:integrations-and-focus.b[0].t[1]": {
       "h": "047cfdebdd83",
@@ -496,10 +492,6 @@
       "h": "702cd22f85b1",
       "t": "Linux पर Super Productivity 20.4.0WB वेब ऐप, 27 दिसंबर 2026। Today स्क्रीन के ऊपर वाले हिस्से का मूल क्रॉप। ऑफ़लाइन Settings खोलने पर क्रॉप के नीचे NG0750 त्रुटि आई, इसलिए Focus mode और Schedule नहीं दिखाए गए हैं।"
     },
-    "rev:super-productivity:story:track-time.clip.alt": {
-      "h": "a0a5a80212bb",
-      "t": "Super Productivity Today सूची जहाँ Sketch garden layout पर लाइव टाइमर शुरू करने से यह तब तक चलता है जब तक Working today उसके 30m अनुमान के विरुद्ध 1m नहीं हो जाता, फिर पॉज़ करके Time Spent को 0m रीसेट करने से शुरुआती दृश्य वापस आ जाता है"
-    },
     "rev:super-productivity:story:integrations-and-focus.clip.alt": {
       "h": "25ed5ba470b7",
       "t": "दो काल्पनिक Today कार्यों के साथ Super Productivity वेब ऐप 20.4.0WB जहाँ Settings, Plugins और Integrations GitHub Issues सहित कोई जुड़ा न होने पर इश्यू प्रोवाइडर प्लगइन सूचीबद्ध करता है, फिर Today शुरुआती सूची पर वापस आता है"
@@ -515,6 +507,10 @@
     "rev:super-productivity:quickTake": {
       "h": "c961dd2715f8",
       "t": "फ़ोन सिंक के लिए **Super Productivity** उसके निर्माता से लें। Agent-Native संस्करण कार्यों को एक ही कंप्यूटर पर रखता है।"
+    },
+    "rev:super-productivity:story:plan-a-day.b[3].img[0].alt": {
+      "h": "54a1fe6d1211",
+      "t": "Super Productivity में आज के तीन काम दिख रहे हैं, जिन्हें पूरा करने में लगभग नौ घंटे और लगेंगे।"
     }
   }
 }

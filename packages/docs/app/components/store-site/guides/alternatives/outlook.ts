@@ -4,13 +4,16 @@ import type { AlternativesGuide } from "../types";
 export const outlookAlternatives: AlternativesGuide = {
   slug: "outlook",
   credits: [
-    { text: "MailCraft picture: importing .pst files needs the desktop app." },
+    {
+      text: "Outlook picture: we removed email addresses and avatars from the sample inbox.",
+    },
+    { text: "MailCraft picture: the Import window rejected our test .pst." },
   ],
   lead: "**Taking an old mail archive to Thunderbird?** Importing a .pst file requires Outlook on Windows.",
   quickTake:
     "**Outlook** fits when meetings and Quick Steps run your day. **Thunderbird** is free across accounts, with mail sorted by you. **MailCraft** suits classic Outlook, once IT allows it and sending tests pass.",
   overview:
-    "Thunderbird and MailCraft both keep mail and calendar together without a monthly bill, but they start from opposite ends. Thunderbird can show mail from Gmail, Outlook.com and Microsoft 365 work accounts in one list, and it can show Google calendars too.\n\nMailCraft recreates the classic Outlook layout, and it can import old .pst archives from the command line.",
+    "Thunderbird and MailCraft both keep mail and calendar together without a monthly bill, but they start from opposite ends. Thunderbird can show mail from Gmail, Outlook.com and Microsoft 365 work accounts in one list, and it can show Google calendars too.\n\nMailCraft recreates the classic Outlook layout. The version in Agent-Native rejected our test .pst archive.",
   original: {
     intro:
       "Outlook is Microsoft’s mail and calendar app, with contacts and tasks in the same place.",
@@ -141,8 +144,7 @@ export const outlookAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/outlook-alternatives/mailcraft-import-pst.webp",
           alt: "MailCraft’s import window with choices for where an old Outlook file’s contents go",
-          caption:
-            "To import your own .pst file, use the desktop app’s command-line tool.",
+          caption: "The Import window rejected our synthetic .pst file.",
           source: "https://github.com/UCSLabs/mailcraft",
         },
         {
@@ -156,11 +158,12 @@ export const outlookAlternatives: AlternativesGuide = {
         intro:
           "**MailCraft is for people who miss classic Outlook**, and the real test is whether your workplace lets it sign in.",
         good: [
-          "**It can bring in an old Outlook archive.** Its command-line tool imported mail from a test .pst file. The Mac Import window brought nothing in.",
           "**You can plan meetings in the desktop app.** With a Microsoft 365 work account, MailCraft says you can send and answer invitations and see when colleagues are free, with a Teams link.",
           "**It’s an escape from the new Outlook.** It keeps the classic layout, costs nothing and runs on Windows, Mac and Linux.",
         ],
         bad: [
+          "**It’s new.** MailCraft first came out in October 2026.",
+          "**Keep your original Outlook archive.** MailCraft 0.19.0 in Agent-Native rejected our test .pst on a Mac. The separate command-line tool imported mail in an earlier test.",
           "**Your company may not let it in.** One person’s work account refused it because their employer doesn’t allow outside apps. Ask your IT team first.",
           "**Some Outlook.com accounts leave outgoing mail stuck in the Outbox.** MailCraft’s makers warn of this.",
           "**Some everyday tools are missing.** There’s no Snooze button, Quick Steps or Focused Inbox, and it can’t save your mail back out as a .pst.",
@@ -198,7 +201,7 @@ export const outlookAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Is MailCraft a good home for old Outlook archives?",
-            a: "**Possibly, but treat it as a one-way move.** Its command-line tool imports .pst mail as a separate copy (the Mac Import window brought nothing in during our test of 0.19.0): later Outlook changes won’t carry over and MailCraft can’t save back out as .pst, so keep the original file.",
+            a: "**Keep Outlook for your archives.** MailCraft in Agent-Native couldn’t open our .pst file on Mac. A separate command-line tool imported mail in an earlier test, but MailCraft can’t save it back to a .pst.",
             sources: [
               [
                 "MailCraft’s documentation",
@@ -228,7 +231,7 @@ export const outlookAlternatives: AlternativesGuide = {
     heading: "Can you move your Outlook mail and archives?",
     table: {
       takeaway:
-        "**An old .pst archive needs Outlook itself on Windows to move.**",
+        "**Thunderbird needs Outlook on Windows. MailCraft installed through Agent-Native rejected our .pst.**",
       columns: [
         "Old .pst archive",
         "Server mail (Microsoft 365 / Gmail)",
@@ -250,20 +253,20 @@ export const outlookAlternatives: AlternativesGuide = {
           app: "MailCraft",
           cells: [
             {
-              status: "verified",
-              text: "Desktop app, per its makers",
+              status: "missing",
+              text: "Our test archive was rejected",
               source: "https://github.com/storytold/mailcraft#readme",
             },
             {
               status: "partial",
               text: "Desktop app can show the same server mail (documentation)",
             },
-            "An imported .pst is a separate copy, so **later changes won’t carry over**. Quick Steps have no equivalent.",
+            "The separate command-line tool imports a copy. **Later changes won’t carry over.** Quick Steps have no equivalent.",
           ],
         },
       ],
       caption:
-        "MailCraft 0.19.0’s command-line tool imported a test .pst on a Mac; its Import window brought nothing in. The browser edition opens a sample inbox.",
+        "MailCraft 0.19.0 installed through Agent-Native rejected our synthetic .pst on a Mac. The separate command-line tool imported mail in an earlier test.",
     },
     body: "**Mail on a server moves itself.** When you connect a Microsoft 365 or Gmail account, that mail comes down on its own, so a .pst file only matters for mail stored on your computer.",
     evidence: {

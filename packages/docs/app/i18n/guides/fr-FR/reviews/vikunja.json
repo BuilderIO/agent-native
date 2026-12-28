@@ -109,8 +109,8 @@
       "t": "Ce que vous importez"
     },
     "rev:vikunja:compat.table.takeaway": {
-      "h": "9bbd4aa84447",
-      "t": "**Vérifiez les dates et les priorités avant de vous fier à une importation CSV.** Seules deux de nos six dates d'échéance ont survécu, et les priorités ont été inversées."
+      "h": "e8a15714489e",
+      "t": "**Ne comptez pas sur une importation CSV pour les échéances.** Aucune des 16 dates saisies dans Todoist n’est arrivée correctement, et les priorités ont été inversées. Une partie de la perte vient de l’export de Todoist, qui omet la prochaine date d’une tâche récurrente. La tâche « chaque vendredi » a perdu sa date et sa récurrence. Les titres des tâches sont bien arrivés dans les 10 modèles ouverts, qui n’avaient pas de dates."
     },
     "rev:vikunja:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -129,12 +129,12 @@
       "t": "Sur un serveur auto-hébergé, l'importateur Todoist de Vikunja est désactivé par défaut. L'administrateur du serveur doit l'enregistrer auprès de Todoist et l'activer. Nous n'avons pas essayé cette méthode."
     },
     "rev:vikunja:compat.table.row[1].c[0]": {
-      "h": "d41f2804a855",
-      "t": "Certaines dates ont été perdues"
+      "h": "91dea5418caf",
+      "t": "Échéances perdues ou fausses"
     },
     "rev:vikunja:compat.table.row[1].c[1]": {
-      "h": "53f679f840d9",
-      "t": "Dans un échantillon distinct de deux lignes, choisir les colonnes titre et date d'échéance et laisser la priorité vide a préservé à la fois les noms de tâches et la date ordinaire. @Rooms est resté dans le titre, et **« every Friday » a perdu à la fois la date et la répétition**."
+      "h": "5aaec6e5e2be",
+      "t": "Dans un échantillon distinct de deux lignes, choisir les colonnes titre et date d'échéance et laisser la priorité vide a préservé les noms des deux tâches. @Rooms est resté dans le titre, et **« every Friday » a perdu à la fois la date et la répétition**."
     },
     "rev:vikunja:story:sharing-in-vikunja.heading": {
       "h": "8ca830222fe8",
@@ -361,8 +361,8 @@
       "t": "L’offre gratuite de Todoist enregistre trois éléments."
     },
     "rev:vikunja:note:import": {
-      "h": "84d0b92365c9",
-      "t": "Todoist accepte les fichiers CSV et les listes Microsoft To Do. Sur un serveur auto-hébergé, l'importateur Todoist de Vikunja est désactivé par défaut. L'administrateur du serveur doit l'enregistrer auprès de Todoist et l'activer. Vikunja a importé notre CSV Todoist mais a perdu quatre dates d'échéance et a inversé les priorités."
+      "h": "1dfc96a5aa0c",
+      "t": "Todoist accepte les fichiers CSV et les listes Microsoft To Do. Sur un serveur auto-hébergé, l'importateur Todoist de Vikunja est désactivé par défaut. L'administrateur du serveur doit l'enregistrer auprès de Todoist et l'activer. Vikunja a importé notre CSV Todoist mais aucune échéance n’est arrivée correctement et les priorités ont été inversées."
     },
     "orig:todoist:plans": {
       "h": "a02571f881b4",
@@ -433,8 +433,8 @@
       "t": "Vikunja 2.9.1 auto-hébergé avec la liste de projets Autumn Launch où Share this project ouvre une boîte de partage par lien réglée en lecture seule, puis Cancel ferme la boîte et revient à la liste de projets"
     },
     "rev:vikunja:story:repeating-in-vikunja.clip.alt": {
-      "h": "c69cfa268cd4",
-      "t": "Vikunja 2.9.1 auto-hébergé avec une liste fictive d’entretien du studio où taper Water studio ferns every 2 weeks crée une tâche due dans 2 heures, ouvrir son détail affiche Repeat Every 2 weeks, puis la supprimer restaure la liste"
+      "h": "6a12207e4538",
+      "t": "Les détails de la tâche dans Vikunja indiquent qu’elle se répète toutes les deux semaines."
     },
     "rev:vikunja:quickTake": {
       "h": "15fc118ff564",

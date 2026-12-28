@@ -281,8 +281,8 @@
       "t": "**Vertraute Steuerelemente sind teilweise verfügbar.** Codex liest Projektanweisungen aus AGENTS.md, lässt Sie Einstellungen für Genehmigungen und Sandbox auswählen und listet Skills, Helferagenten, verbundene Tools, Hooks und Plugins im Terminal auf."
     },
     "alt:claude-code:app:codex-cli.rev.bad[0]": {
-      "h": "4d4aae12f39d",
-      "t": "**Es gibt kein Rückgängig für Dateiänderungen.** Zweimaliges Drücken von Esc geht im Chat zurück, stellt die Dateien aber nicht wieder her. Bewahre deine Arbeit in Git auf und prüfe jede Änderung. Ein kleines lokales Modell zerbrach den Code bei einem Versuch, bevor eine spätere Bearbeitung die Tests bestand."
+      "h": "709fe48c24bb",
+      "t": "**Es gibt kein Rückgängig für Dateiänderungen.** Zweimaliges Drücken von Esc geht im Chat zurück, stellt die Dateien aber nicht wieder her. Bewahre deine Arbeit in Git auf und prüfe jede Änderung."
     },
     "alt:claude-code:app:codex-cli.rev.bad[1]": {
       "h": "5f1e0ee0001c",
@@ -501,8 +501,8 @@
       "t": "**Wechsle zu OpenCode**, wenn du verschiedene Modellanbieter nutzen oder ein Modell lokal ausführen willst, auch ein kostenloses Modell für ein öffentliches Projekt.\n\n**Wechsle zu Codex CLI**, wenn du OpenAIs Modelle im Terminal willst, ein Modell auf deinem eigenen Computer über Ollama oder LM Studio, oder eine Sitzung in Codex Cloud. OpenAIs Modelle brauchen einen ChatGPT-Plan oder API-Guthaben; ein lokales Modell braucht keines von beiden. **Codex CLI hat keine Rückgängig-Funktion für Dateibearbeitungen, deshalb ist Git dein Weg zurück.**\n\n**Bleibe bei Claude Code**, wenn du dich auf deine Claude-Einstellungen und Hooks verlässt oder willst, dass Anthropic geplante Aufgaben ausführt, während dein Laptop geschlossen ist."
     },
     "cmp:claude-code:method": {
-      "h": "703336e64028",
-      "t": "Wir haben Codex CLI 0.180.0, Claude Code 2.1.355 und OpenCode 2.6.7 im Dezember 2026 geprüft. Für Funktionen haben wir die Dokumentation und den öffentlichen Code der Entwickler verwendet, für die Kosten deren Preislisten. Die Bewertungen geben nicht an, welche App besseren Code schreibt.\n\nWir haben drei skriptgesteuerte Aufträge im Terminal gemessen, ohne dass in einer der drei Apps ein KI-Modell lief.\n\nFür jede vollständig unterstützte Funktion gibt es einen Punkt, für teilweise Unterstützung einen halben Punkt. OpenCode erhält für geplante Aufgaben bei ausgeschaltetem Computer einen halben Punkt, weil dafür ein weiterer Rechner eingeschaltet bleiben muss. Codex CLI erhält für dieselbe Zeile ebenfalls einen halben Punkt, weil es zwar Cloud-Sitzungen gibt, die CLI aber keinen Befehl für geplante Aufgaben hat.\n\nNutzer-Feedback: Die Quellen zu jeder App sind bei den jeweiligen Berichten aufgeführt. Ein positiver Bericht zählt einen Punkt, ein gemischter einen halben Punkt.\n\nClaude Code und OpenCode hatten von Dezember 2025 bis November 2026 in jedem Monat eine datierte Version mit Versionsnummer. Auch Codex CLI hatte in jedem dieser Monate eine stabile Version, von rust-v0.65.0 am 4. Dezember 2025 bis rust-v0.170.0 am 18. November 2026.\n\nDie Screenshots von Claude Code und OpenCode stammen von den Entwicklern und zeigen unterschiedliche Projekte. Einige zeigen ältere Modelle. Beide Bilder von Codex CLI haben wir am 24. Dezember 2026 mit Version 0.180.0 und dem Modell qwen3:8b auf demselben Mac aufgenommen, ohne uns anzumelden. Eine Datei im Projekt erklärte dem Modell, wie es den jeweiligen Auftrag ausführen sollte. Frühere Versuche mit dem Test schlugen fehl. In einem Fall änderte das Modell den Code des Shops und behauptete trotzdem, alle Tests seien bestanden.\n\nAnthropic entwickelt Claude Code und das Claude-Modell, das den Entwurf dieses Leitfadens erstellt hat. OpenAIs GPT hat den Text bearbeitet. Googles Gemini und Metas Muse haben beim Sortieren von Nutzerberichten geholfen. OpenAI, Google und Meta entwickeln auch Programmierwerkzeuge."
+      "h": "57bd1dd71d3b",
+      "t": "Wir haben Codex CLI 0.180.0, Claude Code 2.1.355 und OpenCode 2.6.7 im Dezember 2026 geprüft. Für Funktionen haben wir die Dokumentation und den öffentlichen Code der Entwickler verwendet, für die Kosten deren Preislisten. Die Bewertungen geben nicht an, welche App besseren Code schreibt.\n\nWir haben drei skriptgesteuerte Aufträge im Terminal gemessen, ohne dass in einer der drei Apps ein KI-Modell lief.\n\nFür jede vollständig unterstützte Funktion gibt es einen Punkt, für teilweise Unterstützung einen halben Punkt. OpenCode erhält für geplante Aufgaben bei ausgeschaltetem Computer einen halben Punkt, weil dafür ein weiterer Rechner eingeschaltet bleiben muss. Codex CLI erhält für dieselbe Zeile ebenfalls einen halben Punkt, weil es zwar Cloud-Sitzungen gibt, die CLI aber keinen Befehl für geplante Aufgaben hat.\n\nNutzer-Feedback: Die Quellen zu jeder App sind bei den jeweiligen Berichten aufgeführt. Ein positiver Bericht zählt einen Punkt, ein gemischter einen halben Punkt.\n\nDie Screenshots von Claude Code und OpenCode stammen von den Entwicklern und zeigen unterschiedliche Projekte. Einige zeigen ältere Modelle. Beide Bilder von Codex CLI haben wir am 24. Dezember 2026 mit Version 0.180.0 und dem Modell qwen3:8b auf demselben Mac aufgenommen, ohne uns anzumelden. Eine Datei im Projekt erklärte dem Modell, wie es den jeweiligen Auftrag ausführen sollte. Frühere Versuche mit dem Test schlugen fehl. In einem Fall änderte das Modell den Code des Shops und behauptete trotzdem, alle Tests seien bestanden.\n\nAnthropic entwickelt Claude Code und das Claude-Modell, das den Entwurf dieses Leitfadens erstellt hat. OpenAIs GPT hat den Text bearbeitet. Googles Gemini und Metas Muse haben beim Sortieren von Nutzerberichten geholfen. OpenAI, Google und Meta entwickeln auch Programmierwerkzeuge."
     },
     "cmp:claude-code:row:project-instructions.note": {
       "h": "f21dd8818d8b",
@@ -755,6 +755,14 @@
     "alt:claude-code:app:opencode.rev.clip.alt": {
       "h": "424dd7fdf5a2",
       "t": "OpenCode-Webversion mit einem geöffneten fiktiven Summit-Studio-Projekt. Durch die Eingabe von @src/ im Nachrichtenfeld öffnet sich die Dateierwähnungs-Auswahl und scrollt durch TypeScript- und CSS-Dateien; anschließend wird sie geschlossen und das Eingabefeld geleert."
+    },
+    "orig:claude-code:ch[1].fit": {
+      "h": "20cd4534d173",
+      "t": "für einen kostenlosen Open-Source-Terminalhelfer, der jede Änderung in Git committet, mit einem Modell deiner Wahl"
+    },
+    "orig:claude-code:ch[2].fit": {
+      "h": "6a1059012a0e",
+      "t": "für einen kostenlosen Open-Source-Agenten, der mit dem Modell deiner Wahl arbeitet"
     }
   }
 }

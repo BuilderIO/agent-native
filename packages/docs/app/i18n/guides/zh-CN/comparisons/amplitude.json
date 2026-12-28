@@ -637,8 +637,8 @@
       "t": "Umami 图片：虚构家具店的示例数据。"
     },
     "orig:amplitude:perf.summary": {
-      "h": "9a2cd42072f0",
-      "t": "PostHog Cloud 打开趋势报告和留存报告各约需 1.8 秒。Amplitude 每份报告约需 3.3 秒。包含三个步骤的漏斗报告在 Amplitude 中约需 1.5 秒，在 PostHog Cloud 中约需 1.8 秒。"
+      "h": "d1c69d2ea1b9",
+      "t": "PostHog Cloud 打开每日趋势和留存报告更快。Amplitude 打开三步漏斗稍快一些。"
     },
     "orig:amplitude:perf.scope": {
       "h": "d63962c323e7",
@@ -661,8 +661,8 @@
       "t": "每项任务三轮的中位数 · Mac · 2026年12月27日"
     },
     "cmp:amplitude:trial.summary": {
-      "h": "9a2cd42072f0",
-      "t": "PostHog Cloud 打开趋势报告和留存报告各约需 1.8 秒。Amplitude 每份报告约需 3.3 秒。包含三个步骤的漏斗报告在 Amplitude 中约需 1.5 秒，在 PostHog Cloud 中约需 1.8 秒。"
+      "h": "d1c69d2ea1b9",
+      "t": "PostHog Cloud 打开每日趋势和留存报告更快。Amplitude 打开三步漏斗稍快一些。"
     },
     "cmp:amplitude:trial.method": {
       "h": "378a7f8123f0",
@@ -685,8 +685,8 @@
       "t": "五轮等待时间的中位数 · 2026 年 12 月 27 日"
     },
     "cmp:amplitude:add[0].summary": {
-      "h": "b16c5d601dd8",
-      "t": "**两者很接近，打开页面表格和注册漏斗时 PostHog 稍快。** 数据量只有十分之一时，Umami 三项任务都更快。\n\n这些结果来自自托管版本。"
+      "h": "497e08a03c4f",
+      "t": "**自托管的 PostHog 和 Umami 体验很接近，打开页面表格和注册漏斗时 PostHog 稍快。** 数据量只有十分之一时，Umami 三项任务都更快。"
     },
     "cmp:amplitude:add[0].method": {
       "h": "3f687e84ce70",

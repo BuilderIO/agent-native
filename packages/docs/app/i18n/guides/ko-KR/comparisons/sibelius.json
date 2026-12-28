@@ -205,8 +205,8 @@
       "t": "**음악을 클릭해서 입력하지 않고 직접 타이핑합니다.** Frescobaldi는 LilyPond 파일용 텍스트 편집기이며, 음표를 클릭하면 해당 텍스트 위치로 커서가 이동합니다. 마우스로 듣고 그려 가며 곡을 만드는 사람은 매일 이 차이를 느낄 수 있습니다."
     },
     "alt:sibelius:app:lilypond.rev.bad[1]": {
-      "h": "058d2f4e03d9",
-      "t": "**악보를 옮긴 뒤 손볼 준비를 하세요.** 확인한 대부분의 악보에서 붙임줄이 빠지거나 가사가 잘못된 음표 아래에 놓이는 등의 문제가 있었고, 일부는 페이지가 전혀 나오지 않았습니다. 악보를 MusicXML로 다시 내보내는 기능은 아직 실험 단계입니다."
+      "h": "9de783a0c5ce",
+      "t": "**악보를 옮긴 뒤 손볼 준비를 하세요.** 확인한 대부분의 악보에서 가사가 잘못된 음표 아래에 놓이는 등의 문제가 있었고, 일부는 페이지가 전혀 나오지 않았습니다. 악보를 MusicXML로 다시 내보내는 기능은 아직 실험 단계입니다."
     },
     "alt:sibelius:app:lilypond.rev.bad[2]": {
       "h": "ac50e4bf2522",
@@ -321,8 +321,8 @@
       "t": "성악, 플루트, 첼로 악보 두 페이지를 연 Sibelius First"
     },
     "orig:sibelius:plans": {
-      "h": "917b9d8b7c60",
-      "t": "Sibelius First는 오선이 최대 8개인 악보까지 무료입니다. 더 큰 악보를 편집하려면 유료 에디션이 필요하며, 현재 가격은 Avid 공식 페이지에서 확인할 수 있습니다. 2026년 12월 확인."
+      "h": "2916cf237e65",
+      "t": "Sibelius First는 오선이 최대 8개인 악보까지 무료입니다. Sibelius Artist는 연 $99, Ultimate는 연 $199입니다. 2026년 12월 확인."
     },
     "orig:sibelius:guideLink": {
       "h": "dd0235db5035",
@@ -337,8 +337,8 @@
       "t": "유료 Ultimate 에디션입니다. Sibelius는 Avid의 상표이며, Avid는 이 가이드와 관련이 없습니다."
     },
     "orig:sibelius:perf.summary": {
-      "h": "abb26c6a64aa",
-      "t": "**MuseScore Studio가 긴 악보를 가장 빨리 열었습니다. Sibelius First가 조를 바꾸는 속도가 가장 빨랐습니다.** Mac에서 둘 다 1초 이내에 이조했고 MIDI를 거의 즉시 내보냈습니다. LilyPond와 Frescobaldi는 악보를 열고 이조하는 데 몇 초가 걸렸습니다."
+      "h": "979fb5394231",
+      "t": "**MuseScore Studio가 악보를 가장 빨리 열었습니다. Sibelius First가 조를 바꾸는 속도가 가장 빨랐습니다.** Mac에서 둘 다 1초 이내에 이조했고 MIDI를 거의 즉시 내보냈습니다. LilyPond와 Frescobaldi는 악보를 열고 이조하는 데 몇 초가 걸렸습니다.\n\n훨씬 긴 악보에서는 Sibelius가 이조 속도가 훨씬 빨랐고, MuseScore는 열기와 붙여넣기가 훨씬 빨랐습니다."
     },
     "orig:sibelius:perf.scope": {
       "h": "b2708a5328cf",
@@ -473,8 +473,8 @@
       "t": "**더 부드러운 노트 입력을 그리워합니다.**"
     },
     "cmp:sibelius:trial.summary": {
-      "h": "abb26c6a64aa",
-      "t": "**MuseScore Studio가 긴 악보를 가장 빨리 열었습니다. Sibelius First가 조를 바꾸는 속도가 가장 빨랐습니다.** Mac에서 둘 다 1초 이내에 이조했고 MIDI를 거의 즉시 내보냈습니다. LilyPond와 Frescobaldi는 악보를 열고 이조하는 데 몇 초가 걸렸습니다."
+      "h": "979fb5394231",
+      "t": "**MuseScore Studio가 악보를 가장 빨리 열었습니다. Sibelius First가 조를 바꾸는 속도가 가장 빨랐습니다.** Mac에서 둘 다 1초 이내에 이조했고 MIDI를 거의 즉시 내보냈습니다. LilyPond와 Frescobaldi는 악보를 열고 이조하는 데 몇 초가 걸렸습니다.\n\n훨씬 긴 악보에서는 Sibelius가 이조 속도가 훨씬 빨랐고, MuseScore는 열기와 붙여넣기가 훨씬 빨랐습니다."
     },
     "cmp:sibelius:trial.method": {
       "h": "06d7d07b0ab1",
@@ -628,10 +628,6 @@
       "h": "a19bd6d1c9ee",
       "t": "Hacker News, 2022"
     },
-    "alt:sibelius:app:musescore.rev.clip.alt": {
-      "h": "f5674e63a97a",
-      "t": "MuseScore Studio의 G장조 현악 4중주 4단 악보입니다. 파란 재생 헤드가 마디를 가로질러 이동한 뒤 시작으로 돌아갑니다."
-    },
     "cmp:sibelius:add[0].scope": {
       "h": "2d40577dd474",
       "t": "2026년 12월 27일 · Mac"
@@ -647,6 +643,10 @@
     "cmp:sibelius:add[0].method": {
       "h": "52de488fa5e6",
       "t": "무료 Sibelius First 26.11과 MuseScore Studio 4.7.8을 M4 Mac 한 대에서 테스트했습니다. 각 작업은 화면의 마지막 변화까지 재고 결과를 화면에서 확인했습니다. 4단 MusicXML 악보는 1,920마디, 음표 61,440개로 대부분의 악보보다 훨씬 깁니다. 짧은 곡에서는 차이가 대개 더 작습니다. Sibelius 정식판은 재지 않았습니다. 붙여넣기는 악보를 조옮김한 뒤 원래의 1,920마디를 그 위에 다시 붙여넣어 쟀습니다. 먼저 실행하는 앱은 회차마다 번갈아 바꿨습니다."
+    },
+    "orig:sibelius:ch[0].fit": {
+      "h": "202f79ce1fcf",
+      "t": "최대 8명의 연주자용 악보에 적합하며 무료이지만 오픈 소스는 아닙니다"
     }
   }
 }

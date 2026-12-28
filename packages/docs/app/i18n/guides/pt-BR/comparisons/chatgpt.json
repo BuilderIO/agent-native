@@ -5,8 +5,8 @@
       "t": "**Sair do ChatGPT não significa começar com um histórico de conversa vazio.** Você prefere rodar a próxima conversa no seu laptop ou deixar outra pessoa hospedá-la?"
     },
     "alt:chatgpt:quickTake": {
-      "h": "4c2f21bd045e",
-      "t": "**Open WebUI** para seu próprio servidor, memória e prompts agendados. **Jan** para modelo local sem servidor. **ChatGPT** para imagens, vídeo ao vivo e app no celular."
+      "h": "f2f1222e2494",
+      "t": "**Open WebUI** para seu próprio servidor, memória e prompts agendados. **Jan** para modelo local sem servidor. **Gemini** para perguntas rápidas em texto sem fazer login. **ChatGPT** para imagens, vídeo ao vivo e app no celular."
     },
     "alt:chatgpt:overview": {
       "h": "e7de0c28406c",
@@ -473,8 +473,8 @@
       "t": "**Mude para o Open WebUI** se você quer a maioria das ferramentas do dia a dia do ChatGPT em um servidor que você roda, incluindo voz, memória entre conversas e prompts em um horário, ou conversa para uma família ou equipe.   **Mude para o Jan** se você quer baixar um app e conversar com um modelo no seu próprio computador, sem servidor para rodar. Conversas com seu modelo próprio ficam no seu computador, mas esse modelo é pequeno, então confira os fatos que ele dá.\n\nExperimente o **Gemini** para tirar dúvidas rápidas no navegador sem fazer login. Para anexar arquivos ou guardar as conversas, você precisa de uma Conta do Google.\n\n**Fique com o ChatGPT** se você quer um modelo pronto para usar, ou depende de criação de imagens, vídeo ao vivo ou um app para celular.  Você também pode usar o ChatGPT para ferramentas integradas e rodar o Open WebUI ou o Jan com um modelo local para conversas que você quer manter no seu computador."
     },
     "cmp:chatgpt:method": {
-      "h": "85e6d92ba687",
-      "t": "Verificamos recursos e limites na documentação da OpenAI, do Open WebUI, do Jan e do Google. Avaliamos a versão do Open WebUI que você instala aqui e o aplicativo de desktop estável do Jan. Também tentamos o Jan 0.8.8 com seu próprio modelo em um Mac mini com 16 GB de memória.\n\nFizemos 10 conversas de duas mensagens com dados de receitas do OpenAI Cookbook e salvamos no formato conversations.json do ChatGPT. O Open WebUI 0.14.3 importou todas as 10 no Linux. Conferimos os títulos salvos, as duas mensagens de cada conversa, quem disse o quê e a ordem. Em um teste separado, o seletor de arquivos do Linux ocultou o ZIP. Extraímos conversations.json e importamos. As duas conversas desse arquivo reabriram após recarregar a página. Não testamos anexos nem levar conversas de volta para o ChatGPT. Apenas o teste de dez conversas conta para a nota de importação. Ele não afeta o ranking.\n\nFeedback de usuários. As fontes de cada aplicativo são listadas com seus relatórios. Um relatório positivo vale um ponto e um misto vale meio.\n\nDesenvolvimento conta meses com um lançamento datado do aplicativo. As notas de lançamento e os anúncios do Workspace do Google mostram atualizações do aplicativo web Gemini em todos os 12 meses.\n\nImagens. As imagens do ChatGPT são da própria OpenAI, de sua página na App Store. As duas imagens do Jan são nossas.\n\nA OpenAI faz o ChatGPT e o modelo GPT que editou este guia. O Claude, da Anthropic, redigiu o texto, e dois outros assistentes concorrentes, Gemini, do Google, e Muse, da Meta, ajudaram a organizar relatórios de usuários."
+      "h": "10ddba30476b",
+      "t": "Verificamos recursos e limites na documentação da OpenAI, do Open WebUI, do Jan e do Google. Avaliamos a versão do Open WebUI que você instala aqui e o aplicativo de desktop estável do Jan. Também tentamos o Jan 0.8.8 com seu próprio modelo em um Mac mini com 16 GB de memória.\n\nFizemos 10 conversas de duas mensagens com dados de receitas do OpenAI Cookbook e salvamos no formato conversations.json do ChatGPT. O Open WebUI 0.14.3 importou todas as 10 no Linux. Conferimos os títulos salvos, as duas mensagens de cada conversa, quem disse o quê e a ordem. Em um teste separado, o seletor de arquivos do Linux ocultou o ZIP. Extraímos conversations.json e importamos. As duas conversas desse arquivo reabriram após recarregar a página. Não testamos anexos nem levar conversas de volta para o ChatGPT. Apenas o teste de dez conversas conta para a nota de importação. Ele não afeta o ranking.\n\nFeedback de usuários. As fontes de cada aplicativo são listadas com seus relatórios. Um relatório positivo vale um ponto e um misto vale meio.\n\nImagens. As imagens do ChatGPT são da própria OpenAI, de sua página na App Store. As duas imagens do Jan são nossas.\n\nA OpenAI faz o ChatGPT e o modelo GPT que editou este guia. O Claude, da Anthropic, redigiu o texto, e dois outros assistentes concorrentes, Gemini, do Google, e Muse, da Meta, ajudaram a organizar relatórios de usuários."
     },
     "cmp:chatgpt:row:web-search.note": {
       "h": "e8807c43fc7b",
@@ -739,6 +739,38 @@
     "cmp:chatgpt:speed[Open WebUI]": {
       "h": "5ec5824b87f1",
       "t": "Esta nota cobre a edição de um rascunho em comparação com o ChatGPT. O teste de conversas salvas com o Jan usou outro Mac e outras tarefas."
+    },
+    "orig:chatgpt:ch[1].chk": {
+      "h": "7c05274264fb",
+      "t": "Dezembro de 2026"
+    },
+    "orig:chatgpt:ch[3].chk": {
+      "h": "7c05274264fb",
+      "t": "Dezembro de 2026"
+    },
+    "orig:chatgpt:ch[1].fit": {
+      "h": "f8056a0c6fb5",
+      "t": "para criar arquivos ou executar código em um chat hospedado gratuito. Não é código aberto"
+    },
+    "orig:chatgpt:ch[1].src": {
+      "h": "cc78c77260ce",
+      "t": "Preços do Claude"
+    },
+    "orig:chatgpt:ch[2].fit": {
+      "h": "924664657f7e",
+      "t": "para chat gratuito com uma conta Microsoft, dentro dos limites; não é de código aberto"
+    },
+    "orig:chatgpt:ch[3].fit": {
+      "h": "2e8354e46825",
+      "t": "para rodar modelos no seu próprio computador, gratuito em casa e no trabalho; o app não é de código aberto"
+    },
+    "orig:chatgpt:ch[3].src": {
+      "h": "15ac130efe5c",
+      "t": "Aviso de uso gratuito do LM Studio"
+    },
+    "orig:chatgpt:ch[4].fit": {
+      "h": "6ab59ef1b36b",
+      "t": "para um app desktop gratuito e de código aberto que roda no seu dispositivo sem precisar de conta"
     }
   }
 }

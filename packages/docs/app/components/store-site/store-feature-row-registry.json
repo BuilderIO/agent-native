@@ -49,17 +49,17 @@
         "english": "Ready-made arpeggios",
         "name": "Arpegios predefinidos"
       },
-      "browser": {
-        "english": "Runs in a browser",
-        "name": "Funciona en un navegador"
+      "instruments": {
+        "english": "Built-in instruments",
+        "name": "Instrumentos integrados"
       },
-      "linux": {
-        "english": "Runs on Linux",
-        "name": "Funciona en Linux"
+      "effects": {
+        "english": "Built-in audio effects",
+        "name": "Efectos de audio integrados"
       },
-      "phone": {
-        "english": "Runs on a phone",
-        "name": "Funciona en un teléfono"
+      "sidechain": {
+        "english": "Sidechain compression",
+        "name": "Compresión sidechain"
       }
     },
     "acrobat": {
@@ -3771,21 +3771,9 @@
         "english": "Turning a surface into a solid",
         "name": "Convertir una superficie en un sólido"
       },
-      "mesh-import": {
-        "english": "STL and OBJ models",
-        "name": "Modelos STL y OBJ"
-      },
-      "3mf-printing": {
-        "english": "3MF for 3D printing",
-        "name": "3MF para impresión 3D"
-      },
       "iges-files": {
         "english": "IGES files",
         "name": "Archivos IGES"
-      },
-      "glb-export": {
-        "english": "GLB models for the web",
-        "name": "Modelos GLB para la web"
       },
       "product-renders": {
         "english": "Product renders",
@@ -3842,6 +3830,26 @@
       "tracker:Integrated CNC machining": {
         "english": "Integrated CNC machining",
         "name": "Mecanizado CNC integrado"
+      },
+      "mesh-files": {
+        "english": "Mesh files (STL, OBJ, 3MF, GLB)",
+        "name": "Archivos de malla (STL, OBJ, 3MF, GLB)"
+      },
+      "stress-analysis": {
+        "english": "Stress analysis",
+        "name": "Análisis de tensiones"
+      },
+      "bill-of-materials": {
+        "english": "Bill of materials",
+        "name": "Lista de materiales"
+      },
+      "patterns-mirrors": {
+        "english": "Patterns and mirrors",
+        "name": "Patrones y simetrías"
+      },
+      "hole-tables": {
+        "english": "Hole tables on drawings",
+        "name": "Tablas de agujeros en planos"
       }
     },
     "substance-3d-designer": {
@@ -4947,9 +4955,29 @@
         "english": "Editable filters",
         "name": "Filtros editables"
       },
-      "history": {
-        "english": "Compare edits",
-        "name": "Comparar ediciones"
+      "cutout": {
+        "english": "Cut out a subject",
+        "name": "Recortar un sujeto"
+      },
+      "object-removal": {
+        "english": "Remove large objects",
+        "name": "Eliminar objetos grandes"
+      },
+      "generative-fill": {
+        "english": "Generative Fill",
+        "name": "Relleno generativo"
+      },
+      "raw": {
+        "english": "Open camera RAW photos",
+        "name": "Abrir fotos RAW de cámara"
+      },
+      "brushes": {
+        "english": "Brush size and hardness",
+        "name": "Tamaño y dureza del pincel"
+      },
+      "layer-styles": {
+        "english": "Layer styles",
+        "name": "Estilos de capa"
       },
       "psd-handoff": {
         "english": "Text and masks in saved PSDs",
@@ -5042,10 +5070,6 @@
       "tracker:Content-Aware Fill workspace": {
         "english": "Content-Aware Fill workspace",
         "name": "Espacio de trabajo de Relleno según el contenido"
-      },
-      "divider": {
-        "english": "Before and after slider",
-        "name": "Control deslizante de antes y después"
       }
     },
     "openai-skydive": {
@@ -5229,17 +5253,17 @@
         "english": "Ready-made arpeggios",
         "name": "Arpèges prêts à l’emploi"
       },
-      "browser": {
-        "english": "Runs in a browser",
-        "name": "Fonctionne dans un navigateur"
+      "instruments": {
+        "english": "Built-in instruments",
+        "name": "Instruments intégrés"
       },
-      "linux": {
-        "english": "Runs on Linux",
-        "name": "Fonctionne sous Linux"
+      "effects": {
+        "english": "Built-in audio effects",
+        "name": "Effets audio intégrés"
       },
-      "phone": {
-        "english": "Runs on a phone",
-        "name": "Fonctionne sur un téléphone"
+      "sidechain": {
+        "english": "Sidechain compression",
+        "name": "Compression sidechain"
       }
     },
     "acrobat": {
@@ -8987,21 +9011,9 @@
         "english": "Turning a surface into a solid",
         "name": "Transformer une surface en solide"
       },
-      "mesh-import": {
-        "english": "STL and OBJ models",
-        "name": "Modèles STL et OBJ"
-      },
-      "3mf-printing": {
-        "english": "3MF for 3D printing",
-        "name": "3MF pour impression 3D"
-      },
       "iges-files": {
         "english": "IGES files",
         "name": "Fichiers IGES"
-      },
-      "glb-export": {
-        "english": "GLB models for the web",
-        "name": "Modèles GLB pour le web"
       },
       "product-renders": {
         "english": "Product renders",
@@ -9058,6 +9070,26 @@
       "tracker:Integrated CNC machining": {
         "english": "Integrated CNC machining",
         "name": "Usinage CNC intégré"
+      },
+      "mesh-files": {
+        "english": "Mesh files (STL, OBJ, 3MF, GLB)",
+        "name": "Fichiers de maillage (STL, OBJ, 3MF, GLB)"
+      },
+      "stress-analysis": {
+        "english": "Stress analysis",
+        "name": "Analyse de contraintes"
+      },
+      "bill-of-materials": {
+        "english": "Bill of materials",
+        "name": "Nomenclature"
+      },
+      "patterns-mirrors": {
+        "english": "Patterns and mirrors",
+        "name": "Répétitions et symétries"
+      },
+      "hole-tables": {
+        "english": "Hole tables on drawings",
+        "name": "Tableaux de perçages sur les plans"
       }
     },
     "substance-3d-designer": {
@@ -10187,13 +10219,29 @@
         "english": "Editable filters",
         "name": "Filtres modifiables"
       },
-      "history": {
-        "english": "Compare edits",
-        "name": "Comparer des modifications"
+      "cutout": {
+        "english": "Cut out a subject",
+        "name": "Détourer un sujet"
       },
-      "divider": {
-        "english": "Before and after slider",
-        "name": "Curseur avant/après"
+      "object-removal": {
+        "english": "Remove large objects",
+        "name": "Supprimer de grands objets"
+      },
+      "generative-fill": {
+        "english": "Generative Fill",
+        "name": "Remplissage génératif"
+      },
+      "raw": {
+        "english": "Open camera RAW photos",
+        "name": "Ouvrir des photos RAW"
+      },
+      "brushes": {
+        "english": "Brush size and hardness",
+        "name": "Taille et dureté du pinceau"
+      },
+      "layer-styles": {
+        "english": "Layer styles",
+        "name": "Styles de calque"
       },
       "psd-handoff": {
         "english": "Text and masks in saved PSDs",
@@ -10469,17 +10517,17 @@
         "english": "Ready-made arpeggios",
         "name": "Fertige Arpeggien"
       },
-      "browser": {
-        "english": "Runs in a browser",
-        "name": "Läuft im Browser"
+      "instruments": {
+        "english": "Built-in instruments",
+        "name": "Integrierte Instrumente"
       },
-      "linux": {
-        "english": "Runs on Linux",
-        "name": "Läuft unter Linux"
+      "effects": {
+        "english": "Built-in audio effects",
+        "name": "Integrierte Audioeffekte"
       },
-      "phone": {
-        "english": "Runs on a phone",
-        "name": "Läuft auf dem Handy"
+      "sidechain": {
+        "english": "Sidechain compression",
+        "name": "Sidechain-Kompression"
       }
     },
     "acrobat": {
@@ -14223,21 +14271,9 @@
         "english": "Turning a surface into a solid",
         "name": "Fläche in Volumenkörper verwandeln"
       },
-      "mesh-import": {
-        "english": "STL and OBJ models",
-        "name": "STL- und OBJ-Modelle"
-      },
-      "3mf-printing": {
-        "english": "3MF for 3D printing",
-        "name": "3MF für 3D-Druck"
-      },
       "iges-files": {
         "english": "IGES files",
         "name": "IGES-Dateien"
-      },
-      "glb-export": {
-        "english": "GLB models for the web",
-        "name": "GLB-Modelle für das Web"
       },
       "product-renders": {
         "english": "Product renders",
@@ -14294,6 +14330,26 @@
       "tracker:Integrated CNC machining": {
         "english": "Integrated CNC machining",
         "name": "Integrierte CNC-Bearbeitung"
+      },
+      "mesh-files": {
+        "english": "Mesh files (STL, OBJ, 3MF, GLB)",
+        "name": "Netzdateien (STL, OBJ, 3MF, GLB)"
+      },
+      "stress-analysis": {
+        "english": "Stress analysis",
+        "name": "Spannungsanalyse"
+      },
+      "bill-of-materials": {
+        "english": "Bill of materials",
+        "name": "Stückliste"
+      },
+      "patterns-mirrors": {
+        "english": "Patterns and mirrors",
+        "name": "Muster und Spiegelungen"
+      },
+      "hole-tables": {
+        "english": "Hole tables on drawings",
+        "name": "Bohrungstabellen in Zeichnungen"
       }
     },
     "substance-3d-designer": {
@@ -15423,9 +15479,29 @@
         "english": "Editable filters",
         "name": "Editierbare Filter"
       },
-      "history": {
-        "english": "Compare edits",
-        "name": "Änderungen vergleichen"
+      "cutout": {
+        "english": "Cut out a subject",
+        "name": "Motiv freistellen"
+      },
+      "object-removal": {
+        "english": "Remove large objects",
+        "name": "Große Objekte entfernen"
+      },
+      "generative-fill": {
+        "english": "Generative Fill",
+        "name": "Generatives Füllen"
+      },
+      "raw": {
+        "english": "Open camera RAW photos",
+        "name": "Kamera-RAW-Fotos öffnen"
+      },
+      "brushes": {
+        "english": "Brush size and hardness",
+        "name": "Pinselgröße und -härte"
+      },
+      "layer-styles": {
+        "english": "Layer styles",
+        "name": "Ebenenstile"
       },
       "psd-handoff": {
         "english": "Text and masks in saved PSDs",
@@ -15518,10 +15594,6 @@
       "tracker:Content-Aware Fill workspace": {
         "english": "Content-Aware Fill workspace",
         "name": "Arbeitsbereich „Inhaltsbasierte Füllung“"
-      },
-      "divider": {
-        "english": "Before and after slider",
-        "name": "Vorher-Nachher-Slider"
       }
     },
     "openai-skydive": {
@@ -15705,17 +15777,17 @@
         "english": "Ready-made arpeggios",
         "name": "Arpejos prontos"
       },
-      "browser": {
-        "english": "Runs in a browser",
-        "name": "Roda no navegador"
+      "instruments": {
+        "english": "Built-in instruments",
+        "name": "Instrumentos integrados"
       },
-      "linux": {
-        "english": "Runs on Linux",
-        "name": "Roda no Linux"
+      "effects": {
+        "english": "Built-in audio effects",
+        "name": "Efeitos de áudio integrados"
       },
-      "phone": {
-        "english": "Runs on a phone",
-        "name": "Roda no celular"
+      "sidechain": {
+        "english": "Sidechain compression",
+        "name": "Compressão sidechain"
       }
     },
     "acrobat": {
@@ -19427,21 +19499,9 @@
         "english": "Turning a surface into a solid",
         "name": "Transformar uma superfície em sólido"
       },
-      "mesh-import": {
-        "english": "STL and OBJ models",
-        "name": "Modelos STL e OBJ"
-      },
-      "3mf-printing": {
-        "english": "3MF for 3D printing",
-        "name": "3MF para impressão 3D"
-      },
       "iges-files": {
         "english": "IGES files",
         "name": "Arquivos IGES"
-      },
-      "glb-export": {
-        "english": "GLB models for the web",
-        "name": "Modelos GLB para a web"
       },
       "product-renders": {
         "english": "Product renders",
@@ -19498,6 +19558,26 @@
       "tracker:Integrated CNC machining": {
         "english": "Integrated CNC machining",
         "name": "Usinagem CNC integrada"
+      },
+      "mesh-files": {
+        "english": "Mesh files (STL, OBJ, 3MF, GLB)",
+        "name": "Arquivos de malha (STL, OBJ, 3MF, GLB)"
+      },
+      "stress-analysis": {
+        "english": "Stress analysis",
+        "name": "Análise de tensão"
+      },
+      "bill-of-materials": {
+        "english": "Bill of materials",
+        "name": "Lista de materiais"
+      },
+      "patterns-mirrors": {
+        "english": "Patterns and mirrors",
+        "name": "Padrões e espelhamentos"
+      },
+      "hole-tables": {
+        "english": "Hole tables on drawings",
+        "name": "Tabelas de furos em desenhos"
       }
     },
     "substance-3d-designer": {
@@ -20599,9 +20679,29 @@
         "english": "Editable filters",
         "name": "Filtros editáveis"
       },
-      "history": {
-        "english": "Compare edits",
-        "name": "Comparar edições"
+      "cutout": {
+        "english": "Cut out a subject",
+        "name": "Recortar um objeto principal"
+      },
+      "object-removal": {
+        "english": "Remove large objects",
+        "name": "Remover objetos grandes"
+      },
+      "generative-fill": {
+        "english": "Generative Fill",
+        "name": "Preenchimento generativo"
+      },
+      "raw": {
+        "english": "Open camera RAW photos",
+        "name": "Abrir fotos RAW"
+      },
+      "brushes": {
+        "english": "Brush size and hardness",
+        "name": "Tamanho e dureza do pincel"
+      },
+      "layer-styles": {
+        "english": "Layer styles",
+        "name": "Estilos de camada"
       },
       "psd-handoff": {
         "english": "Text and masks in saved PSDs",
@@ -20694,10 +20794,6 @@
       "tracker:Content-Aware Fill workspace": {
         "english": "Content-Aware Fill workspace",
         "name": "Espaço de trabalho do Content-Aware Fill"
-      },
-      "divider": {
-        "english": "Before and after slider",
-        "name": "Slider de antes e depois"
       }
     },
     "openai-skydive": {
@@ -20881,17 +20977,17 @@
         "english": "Ready-made arpeggios",
         "name": "预置琶音"
       },
-      "browser": {
-        "english": "Runs in a browser",
-        "name": "在浏览器中运行"
+      "instruments": {
+        "english": "Built-in instruments",
+        "name": "内置乐器"
       },
-      "linux": {
-        "english": "Runs on Linux",
-        "name": "支持 Linux"
+      "effects": {
+        "english": "Built-in audio effects",
+        "name": "内置音频效果器"
       },
-      "phone": {
-        "english": "Runs on a phone",
-        "name": "在手机上运行"
+      "sidechain": {
+        "english": "Sidechain compression",
+        "name": "侧链压缩"
       }
     },
     "acrobat": {
@@ -24635,21 +24731,9 @@
         "english": "Turning a surface into a solid",
         "name": "曲面转实体"
       },
-      "mesh-import": {
-        "english": "STL and OBJ models",
-        "name": "STL 和 OBJ 模型"
-      },
-      "3mf-printing": {
-        "english": "3MF for 3D printing",
-        "name": "面向 3D 打印的 3MF"
-      },
       "iges-files": {
         "english": "IGES files",
         "name": "IGES 文件"
-      },
-      "glb-export": {
-        "english": "GLB models for the web",
-        "name": "面向网页的 GLB 模型"
       },
       "product-renders": {
         "english": "Product renders",
@@ -24706,6 +24790,26 @@
       "tracker:Integrated CNC machining": {
         "english": "Integrated CNC machining",
         "name": "集成 CNC 加工"
+      },
+      "mesh-files": {
+        "english": "Mesh files (STL, OBJ, 3MF, GLB)",
+        "name": "网格文件（STL、OBJ、3MF、GLB）"
+      },
+      "stress-analysis": {
+        "english": "Stress analysis",
+        "name": "应力分析"
+      },
+      "bill-of-materials": {
+        "english": "Bill of materials",
+        "name": "物料清单"
+      },
+      "patterns-mirrors": {
+        "english": "Patterns and mirrors",
+        "name": "阵列与镜像"
+      },
+      "hole-tables": {
+        "english": "Hole tables on drawings",
+        "name": "工程图中的孔表"
       }
     },
     "substance-3d-designer": {
@@ -25835,13 +25939,29 @@
         "english": "Editable filters",
         "name": "可编辑滤镜"
       },
-      "history": {
-        "english": "Compare edits",
-        "name": "对比编辑"
+      "cutout": {
+        "english": "Cut out a subject",
+        "name": "抠出主体"
       },
-      "divider": {
-        "english": "Before and after slider",
-        "name": "前后对比滑杆"
+      "object-removal": {
+        "english": "Remove large objects",
+        "name": "移除大型物体"
+      },
+      "generative-fill": {
+        "english": "Generative Fill",
+        "name": "生成式填充"
+      },
+      "raw": {
+        "english": "Open camera RAW photos",
+        "name": "打开相机 RAW 照片"
+      },
+      "brushes": {
+        "english": "Brush size and hardness",
+        "name": "画笔大小和硬度"
+      },
+      "layer-styles": {
+        "english": "Layer styles",
+        "name": "图层样式"
       },
       "psd-handoff": {
         "english": "Text and masks in saved PSDs",
@@ -26117,17 +26237,17 @@
         "english": "Ready-made arpeggios",
         "name": "現成的琶音"
       },
-      "browser": {
-        "english": "Runs in a browser",
-        "name": "在瀏覽器中執行"
+      "instruments": {
+        "english": "Built-in instruments",
+        "name": "內建樂器"
       },
-      "linux": {
-        "english": "Runs on Linux",
-        "name": "在 Linux 上執行"
+      "effects": {
+        "english": "Built-in audio effects",
+        "name": "內建音訊效果"
       },
-      "phone": {
-        "english": "Runs on a phone",
-        "name": "在手機上執行"
+      "sidechain": {
+        "english": "Sidechain compression",
+        "name": "側鏈壓縮"
       }
     },
     "acrobat": {
@@ -29779,21 +29899,9 @@
         "english": "Turning a surface into a solid",
         "name": "將表面轉為實體"
       },
-      "mesh-import": {
-        "english": "STL and OBJ models",
-        "name": "STL 與 OBJ 模型"
-      },
-      "3mf-printing": {
-        "english": "3MF for 3D printing",
-        "name": "3MF 3D 列印格式"
-      },
       "iges-files": {
         "english": "IGES files",
         "name": "IGES 檔案"
-      },
-      "glb-export": {
-        "english": "GLB models for the web",
-        "name": "供網路使用的 GLB 模型"
       },
       "product-renders": {
         "english": "Product renders",
@@ -29934,6 +30042,26 @@
       "tracker:OpenColorIO configuration": {
         "english": "OpenColorIO configuration",
         "name": "OpenColorIO 設定"
+      },
+      "mesh-files": {
+        "english": "Mesh files (STL, OBJ, 3MF, GLB)",
+        "name": "網格檔案（STL、OBJ、3MF、GLB）"
+      },
+      "stress-analysis": {
+        "english": "Stress analysis",
+        "name": "應力分析"
+      },
+      "bill-of-materials": {
+        "english": "Bill of materials",
+        "name": "材料清單"
+      },
+      "patterns-mirrors": {
+        "english": "Patterns and mirrors",
+        "name": "陣列與鏡射"
+      },
+      "hole-tables": {
+        "english": "Hole tables on drawings",
+        "name": "工程圖中的孔表"
       }
     },
     "substance-3d-designer": {
@@ -30991,13 +31119,29 @@
         "english": "Editable filters",
         "name": "可編輯的濾鏡"
       },
-      "history": {
-        "english": "Compare edits",
-        "name": "比較編輯"
+      "cutout": {
+        "english": "Cut out a subject",
+        "name": "主體去背"
       },
-      "divider": {
-        "english": "Before and after slider",
-        "name": "前後對比滑桿"
+      "object-removal": {
+        "english": "Remove large objects",
+        "name": "移除大型物件"
+      },
+      "generative-fill": {
+        "english": "Generative Fill",
+        "name": "生成填色"
+      },
+      "raw": {
+        "english": "Open camera RAW photos",
+        "name": "開啟相機 RAW 相片"
+      },
+      "brushes": {
+        "english": "Brush size and hardness",
+        "name": "筆刷尺寸與硬度"
+      },
+      "layer-styles": {
+        "english": "Layer styles",
+        "name": "圖層樣式"
       },
       "psd-handoff": {
         "english": "Text and masks in saved PSDs",
@@ -31273,17 +31417,17 @@
         "english": "Ready-made arpeggios",
         "name": "既製アルペジオ"
       },
-      "browser": {
-        "english": "Runs in a browser",
-        "name": "ブラウザで実行"
+      "instruments": {
+        "english": "Built-in instruments",
+        "name": "内蔵音源"
       },
-      "linux": {
-        "english": "Runs on Linux",
-        "name": "Linuxで実行"
+      "effects": {
+        "english": "Built-in audio effects",
+        "name": "内蔵オーディオエフェクト"
       },
-      "phone": {
-        "english": "Runs on a phone",
-        "name": "スマホで実行"
+      "sidechain": {
+        "english": "Sidechain compression",
+        "name": "サイドチェインコンプレッション"
       }
     },
     "acrobat": {
@@ -34995,21 +35139,9 @@
         "english": "Turning a surface into a solid",
         "name": "サーフェスをソリッドに変換"
       },
-      "mesh-import": {
-        "english": "STL and OBJ models",
-        "name": "STL/OBJモデル"
-      },
-      "3mf-printing": {
-        "english": "3MF for 3D printing",
-        "name": "3Dプリント用3MF"
-      },
       "iges-files": {
         "english": "IGES files",
         "name": "IGESファイル"
-      },
-      "glb-export": {
-        "english": "GLB models for the web",
-        "name": "ウェブ用GLBモデル"
       },
       "product-renders": {
         "english": "Product renders",
@@ -35066,6 +35198,26 @@
       "tracker:Integrated CNC machining": {
         "english": "Integrated CNC machining",
         "name": "統合CNC加工"
+      },
+      "mesh-files": {
+        "english": "Mesh files (STL, OBJ, 3MF, GLB)",
+        "name": "メッシュファイル（STL、OBJ、3MF、GLB）"
+      },
+      "stress-analysis": {
+        "english": "Stress analysis",
+        "name": "応力解析"
+      },
+      "bill-of-materials": {
+        "english": "Bill of materials",
+        "name": "部品表"
+      },
+      "patterns-mirrors": {
+        "english": "Patterns and mirrors",
+        "name": "パターンとミラー"
+      },
+      "hole-tables": {
+        "english": "Hole tables on drawings",
+        "name": "図面の穴テーブル"
       }
     },
     "substance-3d-designer": {
@@ -36167,13 +36319,29 @@
         "english": "Editable filters",
         "name": "編集可能なフィルター"
       },
-      "history": {
-        "english": "Compare edits",
-        "name": "編集を比較"
+      "cutout": {
+        "english": "Cut out a subject",
+        "name": "被写体の切り抜き"
       },
-      "divider": {
-        "english": "Before and after slider",
-        "name": "ビフォア/アフタースライダー"
+      "object-removal": {
+        "english": "Remove large objects",
+        "name": "大きな対象の削除"
+      },
+      "generative-fill": {
+        "english": "Generative Fill",
+        "name": "生成塗りつぶし"
+      },
+      "raw": {
+        "english": "Open camera RAW photos",
+        "name": "カメラ RAW 写真を開く"
+      },
+      "brushes": {
+        "english": "Brush size and hardness",
+        "name": "ブラシのサイズと硬さ"
+      },
+      "layer-styles": {
+        "english": "Layer styles",
+        "name": "レイヤースタイル"
       },
       "psd-handoff": {
         "english": "Text and masks in saved PSDs",
@@ -36449,17 +36617,17 @@
         "english": "Ready-made arpeggios",
         "name": "바로 쓰는 아르페지오"
       },
-      "browser": {
-        "english": "Runs in a browser",
-        "name": "브라우저에서 실행"
+      "instruments": {
+        "english": "Built-in instruments",
+        "name": "내장 악기"
       },
-      "linux": {
-        "english": "Runs on Linux",
-        "name": "Linux에서 실행"
+      "effects": {
+        "english": "Built-in audio effects",
+        "name": "내장 오디오 효과"
       },
-      "phone": {
-        "english": "Runs on a phone",
-        "name": "휴대폰에서 실행"
+      "sidechain": {
+        "english": "Sidechain compression",
+        "name": "사이드체인 컴프레션"
       }
     },
     "acrobat": {
@@ -40171,21 +40339,9 @@
         "english": "Turning a surface into a solid",
         "name": "표면을 솔리드로 변환"
       },
-      "mesh-import": {
-        "english": "STL and OBJ models",
-        "name": "STL 및 OBJ 모델"
-      },
-      "3mf-printing": {
-        "english": "3MF for 3D printing",
-        "name": "3D 프린팅용 3MF"
-      },
       "iges-files": {
         "english": "IGES files",
         "name": "IGES 파일"
-      },
-      "glb-export": {
-        "english": "GLB models for the web",
-        "name": "웹용 GLB 모델"
       },
       "product-renders": {
         "english": "Product renders",
@@ -40242,6 +40398,26 @@
       "tracker:Integrated CNC machining": {
         "english": "Integrated CNC machining",
         "name": "통합 CNC 가공"
+      },
+      "mesh-files": {
+        "english": "Mesh files (STL, OBJ, 3MF, GLB)",
+        "name": "메시 파일(STL, OBJ, 3MF, GLB)"
+      },
+      "stress-analysis": {
+        "english": "Stress analysis",
+        "name": "응력 해석"
+      },
+      "bill-of-materials": {
+        "english": "Bill of materials",
+        "name": "부품 목록(BOM)"
+      },
+      "patterns-mirrors": {
+        "english": "Patterns and mirrors",
+        "name": "패턴과 대칭 복사"
+      },
+      "hole-tables": {
+        "english": "Hole tables on drawings",
+        "name": "도면의 구멍 표"
       }
     },
     "substance-3d-designer": {
@@ -41347,9 +41523,29 @@
         "english": "Editable filters",
         "name": "편집 가능한 필터"
       },
-      "history": {
-        "english": "Compare edits",
-        "name": "편집 비교"
+      "cutout": {
+        "english": "Cut out a subject",
+        "name": "피사체 오려내기"
+      },
+      "object-removal": {
+        "english": "Remove large objects",
+        "name": "큰 개체 제거"
+      },
+      "generative-fill": {
+        "english": "Generative Fill",
+        "name": "생성형 채우기"
+      },
+      "raw": {
+        "english": "Open camera RAW photos",
+        "name": "카메라 RAW 사진 열기"
+      },
+      "brushes": {
+        "english": "Brush size and hardness",
+        "name": "브러시 크기와 경도"
+      },
+      "layer-styles": {
+        "english": "Layer styles",
+        "name": "레이어 스타일"
       },
       "psd-handoff": {
         "english": "Text and masks in saved PSDs",
@@ -41442,10 +41638,6 @@
       "tracker:Content-Aware Fill workspace": {
         "english": "Content-Aware Fill workspace",
         "name": "Content-Aware Fill 워크스페이스"
-      },
-      "divider": {
-        "english": "Before and after slider",
-        "name": "전후 비교 슬라이더"
       }
     },
     "openai-skydive": {
@@ -41629,17 +41821,17 @@
         "english": "Ready-made arpeggios",
         "name": "तैयार आर्पेजियो"
       },
-      "browser": {
-        "english": "Runs in a browser",
-        "name": "ब्राउज़र में चलता है"
+      "instruments": {
+        "english": "Built-in instruments",
+        "name": "बिल्ट-इन वाद्य यंत्र"
       },
-      "linux": {
-        "english": "Runs on Linux",
-        "name": "Linux पर चलता है"
+      "effects": {
+        "english": "Built-in audio effects",
+        "name": "बिल्ट-इन ऑडियो इफ़ेक्ट"
       },
-      "phone": {
-        "english": "Runs on a phone",
-        "name": "फ़ोन पर चलता है"
+      "sidechain": {
+        "english": "Sidechain compression",
+        "name": "साइडचेन कम्प्रेशन"
       }
     },
     "acrobat": {
@@ -45383,21 +45575,9 @@
         "english": "Turning a surface into a solid",
         "name": "सतह को ठोस में बदलना"
       },
-      "mesh-import": {
-        "english": "STL and OBJ models",
-        "name": "STL और OBJ मॉडल"
-      },
-      "3mf-printing": {
-        "english": "3MF for 3D printing",
-        "name": "3D प्रिंटिंग के लिए 3MF"
-      },
       "iges-files": {
         "english": "IGES files",
         "name": "IGES फ़ाइलें"
-      },
-      "glb-export": {
-        "english": "GLB models for the web",
-        "name": "वेब के लिए GLB मॉडल"
       },
       "product-renders": {
         "english": "Product renders",
@@ -45454,6 +45634,26 @@
       "tracker:Integrated CNC machining": {
         "english": "Integrated CNC machining",
         "name": "एकीकृत CNC मशीनिंग"
+      },
+      "mesh-files": {
+        "english": "Mesh files (STL, OBJ, 3MF, GLB)",
+        "name": "मेश फ़ाइलें (STL, OBJ, 3MF, GLB)"
+      },
+      "stress-analysis": {
+        "english": "Stress analysis",
+        "name": "स्ट्रेस विश्लेषण"
+      },
+      "bill-of-materials": {
+        "english": "Bill of materials",
+        "name": "सामग्री सूची (BOM)"
+      },
+      "patterns-mirrors": {
+        "english": "Patterns and mirrors",
+        "name": "पैटर्न और मिरर"
+      },
+      "hole-tables": {
+        "english": "Hole tables on drawings",
+        "name": "ड्रॉइंग में होल टेबल"
       }
     },
     "substance-3d-designer": {
@@ -46587,9 +46787,29 @@
         "english": "Editable filters",
         "name": "संपादन योग्य फ़िल्टर"
       },
-      "history": {
-        "english": "Compare edits",
-        "name": "संपादनों की तुलना करना"
+      "cutout": {
+        "english": "Cut out a subject",
+        "name": "विषय को काटकर अलग करें"
+      },
+      "object-removal": {
+        "english": "Remove large objects",
+        "name": "बड़ी वस्तुएँ हटाएँ"
+      },
+      "generative-fill": {
+        "english": "Generative Fill",
+        "name": "जनरेटिव फ़िल"
+      },
+      "raw": {
+        "english": "Open camera RAW photos",
+        "name": "कैमरा RAW फ़ोटो खोलें"
+      },
+      "brushes": {
+        "english": "Brush size and hardness",
+        "name": "ब्रश का आकार और कठोरता"
+      },
+      "layer-styles": {
+        "english": "Layer styles",
+        "name": "लेयर स्टाइल"
       },
       "psd-handoff": {
         "english": "Text and masks in saved PSDs",
@@ -46682,10 +46902,6 @@
       "tracker:Content-Aware Fill workspace": {
         "english": "Content-Aware Fill workspace",
         "name": "Content-Aware Fill कार्यक्षेत्र"
-      },
-      "divider": {
-        "english": "Before and after slider",
-        "name": "पहले और बाद का स्लाइडर"
       }
     },
     "openai-skydive": {
@@ -46869,17 +47085,17 @@
         "english": "Ready-made arpeggios",
         "name": "أربيجيوهات جاهزة"
       },
-      "browser": {
-        "english": "Runs in a browser",
-        "name": "يعمل في المتصفح"
+      "instruments": {
+        "english": "Built-in instruments",
+        "name": "آلات موسيقية مدمجة"
       },
-      "linux": {
-        "english": "Runs on Linux",
-        "name": "يعمل على Linux"
+      "effects": {
+        "english": "Built-in audio effects",
+        "name": "مؤثرات صوتية مدمجة"
       },
-      "phone": {
-        "english": "Runs on a phone",
-        "name": "يعمل على الهاتف"
+      "sidechain": {
+        "english": "Sidechain compression",
+        "name": "ضغط السلسلة الجانبية"
       }
     },
     "acrobat": {
@@ -50623,21 +50839,9 @@
         "english": "Turning a surface into a solid",
         "name": "تحويل سطح إلى مجسّم"
       },
-      "mesh-import": {
-        "english": "STL and OBJ models",
-        "name": "نماذج STL وOBJ"
-      },
-      "3mf-printing": {
-        "english": "3MF for 3D printing",
-        "name": "صيغة 3MF للطباعة ثلاثية الأبعاد"
-      },
       "iges-files": {
         "english": "IGES files",
         "name": "ملفات IGES"
-      },
-      "glb-export": {
-        "english": "GLB models for the web",
-        "name": "نماذج GLB للويب"
       },
       "product-renders": {
         "english": "Product renders",
@@ -50694,6 +50898,26 @@
       "tracker:Integrated CNC machining": {
         "english": "Integrated CNC machining",
         "name": "تصنيع CNC متكامل"
+      },
+      "mesh-files": {
+        "english": "Mesh files (STL, OBJ, 3MF, GLB)",
+        "name": "ملفات الشبكات (STL وOBJ و3MF وGLB)"
+      },
+      "stress-analysis": {
+        "english": "Stress analysis",
+        "name": "تحليل الإجهاد"
+      },
+      "bill-of-materials": {
+        "english": "Bill of materials",
+        "name": "قائمة المواد"
+      },
+      "patterns-mirrors": {
+        "english": "Patterns and mirrors",
+        "name": "الأنماط والنسخ المعكوسة"
+      },
+      "hole-tables": {
+        "english": "Hole tables on drawings",
+        "name": "جداول الثقوب في الرسومات"
       }
     },
     "substance-3d-designer": {
@@ -51823,13 +52047,29 @@
         "english": "Editable filters",
         "name": "فلاتر قابلة للتحرير"
       },
-      "history": {
-        "english": "Compare edits",
-        "name": "مقارنة التعديلات"
+      "cutout": {
+        "english": "Cut out a subject",
+        "name": "قصّ العنصر الرئيسي"
       },
-      "divider": {
-        "english": "Before and after slider",
-        "name": "منزلق قبل وبعد"
+      "object-removal": {
+        "english": "Remove large objects",
+        "name": "إزالة العناصر الكبيرة"
+      },
+      "generative-fill": {
+        "english": "Generative Fill",
+        "name": "التعبئة التوليدية"
+      },
+      "raw": {
+        "english": "Open camera RAW photos",
+        "name": "فتح صور RAW من الكاميرا"
+      },
+      "brushes": {
+        "english": "Brush size and hardness",
+        "name": "حجم الفرشاة وصلابتها"
+      },
+      "layer-styles": {
+        "english": "Layer styles",
+        "name": "أنماط الطبقات"
       },
       "psd-handoff": {
         "english": "Text and masks in saved PSDs",

@@ -440,11 +440,14 @@ it("counts the twelve verified Office release months on guides and their reviews
     ]) {
       const { originalScores } = guideScores(guide, review);
       const product = originalValues(originalScores);
-      // oracle-change: The stable Mac histories now cover all twelve months.
-      expect(originalScores.development).toBe(100);
+      // oracle-change: Excel, Word, PowerPoint and Outlook announced enough for an A, and OneNote enough for a B.
+      expect(originalScores.development).toBeGreaterThanOrEqual(75);
       expect(product.cells.at(-1)?.reason).toBeUndefined();
       expect(gradeText(product.cells.at(-1) ?? { value: null })).toBe(
-        "A · 100/100",
+        (Number(originalScores.development) >= 90 ? "A" : "B") +
+          " · " +
+          originalScores.development +
+          "/100",
       );
       // Overall still requires a Features grade.
       const withheld = originalScores.features === null;
@@ -475,10 +478,9 @@ it("counts the twelve verified Office release months on guides and their reviews
 
 it("shows Development grades with a release note only when needed", () => {
   for (const [app, expected] of [
-    // oracle-change: The release note uses a typographic apostrophe.
-    ["SVG-Edit", "F · 0/100. SVG-Edit’s release list"],
-    // oracle-change: drawDB shipped public updates in all twelve months.
-    ["drawDB", "Development · A · 100/100"],
+    // oracle-change: Development grades now count how much work landed and how steadily.
+    ["SVG-Edit", "Development · D · 36.8/100"],
+    ["drawDB", "Development · C · 58.3/100"],
   ] as const) {
     const product = graded({ app });
     expect(product.cells.at(-1)?.reason).toBeUndefined();
@@ -617,7 +619,6 @@ it("shows separate file grades without changing Overall or file-only rankings", 
     ["photoshop", "GIMP", 6, 12, true],
     ["illustrator", "Inkscape", 11, 12, true],
     // oracle-change: Google Slides now has the same full return test as DeckCraft.
-    ["dbdiagram-io", "ChartDB", 4, 10, true],
     // oracle-change: Both editors saved a one-word edit. Zed also added a final newline in one project.
     ["vs-code", "Zed", 9, 10, false],
     ["cursor", "Zed", 9, 10, false],
@@ -628,7 +629,7 @@ it("shows separate file grades without changing Overall or file-only rankings", 
     ["claude-code", "Codex CLI", 10, 10, false],
     ["chatgpt", "Open WebUI", 10, 10, true],
     ["chatgpt", "Gemini", 10, 10, true],
-    ["warp", "iTerm2", 20, 20, false],
+    // oracle-change: iTerm2’s themes now count toward Overall, as Ghostty’s do.
     ["conductor", "T3 Code", 10, 10, false],
     // oracle-change: Emdash saved the same ten edits without a return test.
     ["conductor", "Emdash", 10, 10, false],
@@ -675,7 +676,6 @@ it("shows separate file grades without changing Overall or file-only rankings", 
     ["photoshop", "GIMP", 6, 12],
     // oracle-change: The shared 19-deck test replaces opening 11 different decks.
     ["illustrator", "Inkscape", 11, 12],
-    ["dbdiagram-io", "ChartDB", 4, 10],
   ] as const) {
     const other = fileGrade(slug, app);
     assert(other);
@@ -685,7 +685,8 @@ it("shows separate file grades without changing Overall or file-only rankings", 
   }
   const themes = fileGrade("warp", "iTerm2");
   assert(themes);
-  expect(fileSample(themes)).toBe("20 of 20 themes, saved colors only");
+  // oracle-change: iTerm2’s count reads like Ghostty’s now that both count.
+  expect(fileSample(themes)).toBe("20 of 20 files");
   const chats = fileGrade("chatgpt", "Open WebUI");
   assert(chats);
   expect(fileSample(chats)).toBe("10 of 10 chats, JSON import only");
@@ -696,9 +697,10 @@ it("shows separate file grades without changing Overall or file-only rankings", 
   expect(imported.total).toBe(imported.passed + 10);
   expect(fileSample(imported)).toBe("263 of 273 import checks");
   expect(imported.detail).toContain("OS version");
+  // oracle-change: drawDB and ChartDB are graded on the same ten designs.
   expect(fileGrade("dbdiagram-io", "drawDB")).toMatchObject({
-    passed: 2,
-    total: 16,
+    passed: 7,
+    total: 10,
   });
 });
 
@@ -1127,8 +1129,8 @@ it("ranks every app with a Features grade, on the grades it has", () => {
     files: number | null,
   ) => ({
     ...full,
-    // oracle-change: Keep Development at 100 with a full year of evidence.
-    app: "Brave",
+    // oracle-change: Keep Development at 100 with an app that earns it under the new rule.
+    app: "Zed",
     id: name,
     original: name,
     features,
@@ -1162,7 +1164,7 @@ it("ranks every app with a Features grade, on the grades it has", () => {
   expect(result.ranked.at(1)?.score).toBeCloseTo(
     (3200 + 1200 + 1660 + 1000 + 510) / 100,
   );
-  expect(result.ungraded).toEqual(["Brave", "MaterialCraft"]);
+  expect(result.ungraded).toEqual(["MaterialCraft", "Zed"]);
   expect(rankingNote(result)).toBe(
     "When a grade is missing, the others share its weight, and the overall score can still change.",
   );
@@ -1183,7 +1185,8 @@ it("ranks every app with a Features grade, on the grades it has", () => {
       { ...entry("a", 80, 80), performance: 80, feedback: null },
       { ...entry("b", 80, 80), performance: 80, feedback: 80 },
       { ...entry("testing", 100, null), performance: 100, feedback: null },
-    ].map((item) => ({ ...item, app: "MaterialCraft" })),
+      // oracle-change: Every listed app has a Development grade now, so these rows use a made-up one.
+    ].map((item) => ({ ...item, app: "Unlisted" })),
   );
   expect(even.ranked.map(({ id, rank }) => [id, rank])).toEqual([
     ["b", 1],
@@ -1460,7 +1463,7 @@ it("shows Compatibility when only the original has a grade in it", () => {
   expect(tested.note ?? "").not.toContain("Only Figma");
 });
 
-it("dates Arc’s release history without a letter, an Overall grade or a rank", () => {
+it("gives Arc an F for Development, without an Overall grade or a rank", () => {
   const guide = alternatives.find((item) => item.slug === "arc");
   assert.isDefined(guide);
   const arc = originalGrades(
@@ -1471,13 +1474,12 @@ it("dates Arc’s release history without a letter, an Overall grade or a rank",
     "reports",
   );
   const view = render(<GradeTable products={[arc]} />);
-  // oracle-change: a shut-down app keeps its release months, without a letter.
-  const cell = view.getByText("12/2025–11/2026").closest("td");
-  expect(cell?.textContent).toContain("No longer available");
+  // oracle-change: An app that shut down gets an F for Development. It still has no Overall or rank.
+  expect(view.container.textContent).toContain("F0");
   expect(gradesMarkdown(arc, [true, true, true, true, true, true])).toContain(
-    "- Development · No longer available. Arc had a release every month from December 2025 to November 2026. It shut down on December 22, 2026.",
+    "- Development · F · 0/100",
   );
-  expect(arc.cells[4]?.value ?? null).toBeNull();
+  expect(arc.cells[4]?.value ?? null).toBe(0);
   expect(arc.overall).toBeNull();
   expect(overallLine(arc)).toBe("- Overall · No longer available");
   expect(
@@ -1498,9 +1500,8 @@ it("doesn’t wait for grades of a product that’s no longer available", () => 
     discontinued: true,
   });
   expect(arc.pending).toBeUndefined();
-  // oracle-change: a shut-down app shows no Development letter.
-  expect(arc.cells[4]?.value ?? null).toBeNull();
-  expect(arc.cells[4]?.reason?.status).toBe("No longer available");
+  // oracle-change: A shut-down app shows its Development grade.
+  expect(arc.cells[4]?.value).toBe(100);
   expect(arc.cells[3]?.reason?.status).not.toBe("No longer available");
   expect(overallLine(arc)).toBe("- Overall · No longer available");
   const zen = graded({ slug: "arc" });
@@ -1828,7 +1829,7 @@ it.each([
     "excel",
     "D",
     // oracle-change: The Excel test now times GridCraft’s web edition.
-    "GridCraft’s speed grade comes from our test against Excel. Its web edition also ran in our separate test against Google Sheets. This grade covers opening, pasting and saving in GridCraft’s web edition. It leaves out recalculating, filtering, sorting and PivotTables. Update Agent-Native Desktop to 0.2.2395 or later before pasting large tables. In older versions, Command-V can leave out most of the rows without showing an error.",
+    "GridCraft’s speed grade comes from our test against Excel. Its web edition also ran in our separate test against Google Sheets. This grade covers opening, pasting and saving in GridCraft’s web edition. It leaves out recalculating, filtering, sorting and PivotTables.",
   ],
 ] as const)(
   "links the %s speed grade to its original test",
@@ -2346,6 +2347,62 @@ it("names Firefox in the Chrome Quick take and counts bookmark imports", () => {
   }
 });
 
+it.each(DOCS_LOCALES)(
+  "keeps the folder copy scope in the compatibility cell, preview and panel in %s",
+  async (locale) => {
+    const guide = alternatives.find((g) => g.slug === "finder");
+    assert(guide);
+    const scores = guideScores(guide);
+    // oracle-change: RustyFiles' count now includes making and unpacking a ZIP, which lost a link.
+    for (const [id, passed, total, key] of [
+      ["rustyfiles", "10", "12", "folderZipCount"],
+      ["mucommander", "0", "10", "folderCopyCount"],
+    ] as const) {
+      const app = [
+        ...guide.apps,
+        ...(alternativesGuide("finder")?.outside ?? []),
+      ].find((a) => a.id === id);
+      assert(app, id);
+      const row = scores.rows.find((r) => r.id === app.id);
+      assert(row, id);
+      const product = appGrades(
+        app,
+        app.name,
+        row,
+        scores.fieldwork,
+        "reports-" + app.id,
+      );
+      const products = [product];
+      const messages = await loadDocsMessages(locale);
+      assert(messages);
+      const expected = messages.grades[key]
+        .replace("{{passed}}", passed)
+        .replace("{{total}}", total);
+      const panel = gradePanels({ product, products }).find(
+        (p) => p.label === "Compatibility",
+      )?.panel;
+      const view = testingRender(
+        <AgentNativeI18nProvider
+          catalog={docsI18nCatalog}
+          initialLocale={locale}
+          initialMessages={messages}
+        >
+          <GradeTable products={products} />
+          <PreviewGrades product={product} products={products} />
+          <section>{panel}</section>
+        </AgentNativeI18nProvider>,
+      );
+      expect(
+        view.getAllByText(expected).filter((el) => el.closest(".sr-only")),
+      ).toHaveLength(2);
+      expect(view.container.querySelector("section")?.textContent).toContain(
+        expected,
+      );
+      view.unmount();
+    }
+  },
+);
+
 it.each(DOCS_LOCALES.filter((locale) => locale !== "en-US"))(
   "keeps the localized save scope in the compatibility cell, preview and panel in %s",
   async (locale) => {
@@ -2398,7 +2455,6 @@ it.each(DOCS_LOCALES.filter((locale) => locale !== "en-US"))(
 
 it("selects the translation for each specific file test", () => {
   for (const [slug, app, key] of [
-    ["warp", "iTerm2", "themeColorCount"],
     ["chatgpt", "Open WebUI", "chatJsonCount"],
     ["chatgpt", "Gemini", "markdownTextCount"],
     ["chatgpt", "Jan", "markdownIndexCount"],

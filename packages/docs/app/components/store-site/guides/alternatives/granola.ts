@@ -1,4 +1,3 @@
-import { clipSlide, meetilyImportAudio } from "../clips";
 import type { AlternativesGuide } from "../types";
 // i18n-copy-ignore: i18n-raw-literal-disable-file for English source translated by the guide loader.
 const granolaDocs = "https://docs.granola.ai/help-center";
@@ -232,7 +231,6 @@ export const granolaAlternatives: AlternativesGuide = {
           width: 2000,
           height: 1250,
         },
-        clipSlide(meetilyImportAudio),
       ],
       review: {
         intro:

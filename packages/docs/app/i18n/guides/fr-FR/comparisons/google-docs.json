@@ -156,26 +156,6 @@
       "h": "7699e2e2189d",
       "t": "Le modèle Open Studio Handbook dans WordCraft 0.21.0. Cliquer sur le titre Why share a studio? et choisir Center align centre le titre sur la page, puis cliquer sur Left align le ramène à la marge gauche. Un dernier clic remet le curseur dans le titre."
     },
-    "alt:google-docs:app:wordcraft.slides[3].alt": {
-      "h": "557798b1e2b6",
-      "t": "Un mémo fictif de quatre lignes Harbor checklist dans WordCraft 0.21.0. Sélectionner les trois lignes de la liste et cliquer sur Bullets les transforme en liste à puces indentée, puis cliquer à nouveau sur Bullets restaure des lignes simples."
-    },
-    "alt:google-docs:app:wordcraft.slides[3].clip.alt": {
-      "h": "557798b1e2b6",
-      "t": "Un mémo fictif de quatre lignes Harbor checklist dans WordCraft 0.21.0. Sélectionner les trois lignes de la liste et cliquer sur Bullets les transforme en liste à puces indentée, puis cliquer à nouveau sur Bullets restaure des lignes simples."
-    },
-    "alt:google-docs:app:wordcraft.slides[4].alt": {
-      "h": "c8fdaeeaf7c5",
-      "t": "Un contrat de photographie avec des changements suivis et des commentaires dans WordCraft"
-    },
-    "alt:google-docs:app:wordcraft.slides[5].alt": {
-      "h": "a7870ccd7a51",
-      "t": "Un article de recherche avec des équations dans WordCraft"
-    },
-    "alt:google-docs:app:wordcraft.slides[6].alt": {
-      "h": "564dd1dd5b34",
-      "t": "Un bulletin d’information avec une large photographie de nébuleuse dans WordCraft"
-    },
     "alt:google-docs:app:wordcraft.rev.intro": {
       "h": "f35c32a0fd92",
       "t": "WordCraft convient à un rapport avec des figures numérotées, des notes de bas de page et une bibliographie. Get installe l’éditeur web, avec lequel nous avons pu enregistrer un fichier Word, mais pas exporter un PDF."
@@ -369,8 +349,8 @@
       "t": "La page de licence de LibreOffice"
     },
     "alt:google-docs:app:onlyoffice.intro": {
-      "h": "a5fa15c2e2b6",
-      "t": "ONLYOFFICE est une suite bureautique gratuite pour votre ordinateur qui peut aussi **se connecter à un service cloud ou à votre propre serveur**."
+      "h": "de496920128f",
+      "t": "ONLYOFFICE est une suite bureautique gratuite pour votre ordinateur qui peut aussi **se connecter au cloud gratuit de son éditeur (2 Go) ou à votre propre serveur**."
     },
     "alt:google-docs:app:onlyoffice.slides[0].alt": {
       "h": "ef25646b1b68",
@@ -569,8 +549,8 @@
       "t": "Puis-je emporter mes brouillons avec moi ?"
     },
     "alt:google-docs:compat.body": {
-      "h": "d7566a203a9d",
-      "t": "**Réglez d’abord les commentaires et suggestions.** Nous n’avons pas testé dans quelle mesure ils survivent à un téléchargement."
+      "h": "ef2c909872b2",
+      "t": "**Les commentaires et suggestions peuvent suivre.** Lors de notre test, un commentaire, une insertion suggérée et une suppression suggérée fonctionnaient toujours dans les quatre applications. Nous n’avons pas essayé les réponses ni les commentaires résolus, réglez-les donc d’abord."
     },
     "alt:google-docs:compat.evidence": {
       "h": "284631ccd89c",
@@ -737,8 +717,8 @@
       "t": "Les cinq vous permettent de restyler les titres dans tout un document. Google Docs le fait avec ses titres et en-têtes intégrés."
     },
     "cmp:google-docs:row:live-coauthoring.note": {
-      "h": "7da7d9f1e57c",
-      "t": "Google Docs laisse tout le monde taper dans le même document. ONLYOFFICE offre cela via son propre cloud ou votre propre serveur, pas dans la seule application de bureau gratuite. Avec WordCraft, LibreOffice Writer et GenOffice Docs, vous vous passez des fichiers."
+      "h": "7522036c32db",
+      "t": "Google Docs laisse tout le monde taper dans le même document. ONLYOFFICE offre cela via son propre cloud gratuit de 2 Go ou votre propre serveur, pas dans la seule application de bureau gratuite. Avec WordCraft, LibreOffice Writer et GenOffice Docs, vous vous échangez des fichiers."
     },
     "cmp:google-docs:row:comments.note": {
       "h": "8e589a0de871",
@@ -997,8 +977,8 @@
       "t": "Puis-je emporter mes documents avec moi ?"
     },
     "cmp:google-docs:qa[1][1]": {
-      "h": "f9829b5e50d7",
-      "t": "**Oui. Google Docs peut télécharger un document au format Word**, et les quatre applications les ouvrent. Pour tout déplacer d’un coup, Google Takeout peut exporter tout votre Drive. Réglez d’abord les commentaires et suggestions ouverts, car nous n’avons pas testé dans quelle mesure ils survivent."
+      "h": "3145233b3935",
+      "t": "**Oui. Google Docs peut télécharger un document au format Word**, et les quatre applications les ouvrent. Pour tout déplacer d’un coup, Google Takeout peut exporter tout votre Drive. Lors de notre test, un commentaire et deux suggestions ont suivi et fonctionnaient toujours dans les quatre applications. Nous n’avons pas essayé les réponses ni les commentaires résolus, réglez-les donc d’abord."
     },
     "cmp:google-docs:qa[1][2]": {
       "h": "834ccb921cb1",
@@ -1061,8 +1041,8 @@
       "t": "Modification et enregistrement d’un fichier Word de 116,000 mots"
     },
     "cmp:google-docs:trial.summary": {
-      "h": "7cb7bfc0bea2",
-      "t": "**WordCraft et LibreOffice Writer ont remplacé un mot 3,599 fois, l’ont annulé et ont enregistré un fichier Word plus vite que Google Docs sur un Mac.** LibreOffice Writer a été le plus rapide pour remplacer et enregistrer, WordCraft pour annuler. Nous comptions aussi chronométrer le collage, mais dans WordCraft 0.21.0 sur le web, coller avec Command-V a laissé la page vide lors de nos deux essais."
+      "h": "b4418ca68867",
+      "t": "**WordCraft et LibreOffice Writer ont remplacé un mot 3,599 fois, l’ont annulé et ont enregistré un fichier Word plus vite que Google Docs sur un Mac.** LibreOffice Writer a été le plus rapide pour remplacer et enregistrer, WordCraft pour annuler. Nous avons exclu le collage car le texte n’apparaissait pas dans l’édition web de WordCraft publiée par ses créateurs. Dans la version installée par Get, une ligne de texte brut s’est collée normalement avec Command-V."
     },
     "cmp:google-docs:trial.method": {
       "h": "4afb1eaa7405",
@@ -1087,6 +1067,22 @@
     "cmp:google-docs:add[0].method": {
       "h": "70ea7bbe3e89",
       "t": "Le 27 décembre 2026, nous avons chronométré Google Docs dans Chrome, LibreOffice Writer 26.8.4.1, ONLYOFFICE 10.0.0 et GenOffice Docs 0.14.1121 sur un Mac avec puce M4 et 16 Go de mémoire. Les quatre ont ouvert le même fichier Word, avec 3 600 courts paragraphes et environ 116 000 mots. Google Docs fonctionnait en ligne. Nous avons remplacé « glacier » par « icefield », annulé, puis enregistré un fichier Word du texte remplacé. Le remplacement commençait au clic sur Replace All et l’annulation au raccourci clavier. Les deux se terminaient au dernier grand changement à l’écran, suivi de dix secondes de calme non comptées. L’enregistrement commençait au clic et se terminait quand le fichier entier était sur le disque. Nous avons vérifié les mots des 24 fichiers enregistrés. Les applications sont passées dans cet ordre aux séries 1 et 3, et dans l’ordre inverse à la série 2. Chaque tâche retient le temps du milieu."
+    },
+    "orig:google-docs:ch[0].fit": {
+      "h": "dd3f02615382",
+      "t": "pour des documents open source chiffrés de bout en bout modifiables à plusieurs ; des serveurs publics gratuits sont disponibles"
+    },
+    "alt:google-docs:app:wordcraft.slides[3].alt": {
+      "h": "c8fdaeeaf7c5",
+      "t": "Un contrat de photographie avec des changements suivis et des commentaires dans WordCraft"
+    },
+    "alt:google-docs:app:wordcraft.slides[4].alt": {
+      "h": "a7870ccd7a51",
+      "t": "Un article de recherche avec des équations dans WordCraft"
+    },
+    "alt:google-docs:app:wordcraft.slides[5].alt": {
+      "h": "564dd1dd5b34",
+      "t": "Un bulletin d’information avec une large photographie de nébuleuse dans WordCraft"
     }
   }
 }

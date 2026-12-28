@@ -267,7 +267,7 @@ export const notionAlternatives: AlternativesGuide = {
         },
       ],
       caption:
-        "The two apps got different Notion export formats, so don’t compare their counts directly. Compatibility grades come from a separate check of opening ten published Markdown files in each app.",
+        "The grade reflects how pages looked back in Notion. The apps used different export formats, so their counts aren’t directly comparable.",
     },
     body: "**Compare each moved page, especially its dates, with the original** before you delete anything.",
     evidence: {

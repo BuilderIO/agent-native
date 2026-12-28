@@ -69,16 +69,16 @@
       "t": "**수정 사항을 하나씩 검토할 수 있습니다.** 검토자마다 색상이 지정되며, 페이지 위에 Accept와 Reject가 표시됩니다."
     },
     "rev:onlyoffice:v.bad[0]": {
+      "h": "42ec13dd00d7",
+      "t": "**수천 건의 바꾸기 작업은 매우 느립니다.** 836,000단어 문서를 Word보다 빨리 열었지만, 5,168개의 일치 항목을 바꾸는 데 Word는 4초가 걸린 반면 5분 넘게 걸렸습니다."
+    },
+    "rev:onlyoffice:v.bad[1]": {
       "h": "871ed1eb5eee",
       "t": "**실시간 공동 편집에는 공유 서비스가 필요합니다.** ONLYOFFICE는 2GB 무료 자체 클라우드를 제공하며, Nextcloud나 자체 서버를 연결할 수도 있습니다. 자체 ONLYOFFICE Docs 서버에서 두 개의 브라우저 세션으로 Word 문서 하나를 함께 편집했습니다. Desktop Editors의 공동 작성은 테스트하지 않았습니다."
     },
-    "rev:onlyoffice:v.bad[1]": {
+    "rev:onlyoffice:v.bad[2]": {
       "h": "866668be691b",
       "t": "**로컬 편지 병합과 VBA 매크로에는 Word를 사용하세요.** ONLYOFFICE는 온라인 문서에서만 편지 병합을 지원한다고 안내하며, 매크로에는 JavaScript를 사용합니다."
-    },
-    "rev:onlyoffice:v.bad[2]": {
-      "h": "9656bc3fde6c",
-      "t": "한 사람은 **개별 단어와 구를 스타일링하는 데 어려움을 겪었습니다.**"
     },
     "rev:onlyoffice:win.alt": {
       "h": "b3aa44bb9092",
@@ -715,6 +715,10 @@
     "rev:onlyoffice:quickTake": {
       "h": "f4dede00ccaa",
       "t": "혼자 오프라인으로 **ONLYOFFICE Document Editor**를 사용하세요. 함께 편집하려면 연결된 서비스나 서버가 필요합니다."
+    },
+    "rev:onlyoffice:v.bad[3]": {
+      "h": "9656bc3fde6c",
+      "t": "한 사람은 **개별 단어와 구를 스타일링하는 데 어려움을 겪었습니다.**"
     }
   }
 }

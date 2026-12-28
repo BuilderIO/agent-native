@@ -15,7 +15,7 @@ export const rustyfiles: AppGuide = {
   edition: "Tested December 2026 · RustyFiles 1.3.3 · macOS 26 or later",
   choice: "A free dual-pane file manager to use alongside Finder",
   reason:
-    "RustyFiles is a free, open-source file manager for Mac, for sorting files between two folders side by side and looking inside ZIPs without unpacking them first. The Mac version is still in beta, and a ZIP it creates can leave out linked files, so check what arrives before deleting originals.",
+    "RustyFiles is a free, open-source file manager for Mac, for sorting files between two folders side by side and looking inside ZIPs without unpacking them first. The Mac version is still in beta.",
   window: {
     src: "/store-preview/guides/finder/rustyfiles-dual.webp",
     width: 2560,
@@ -49,14 +49,13 @@ export const rustyfiles: AppGuide = {
   snag: "Watch the Return key. RustyFiles’ Mac keyboard shortcuts list Return for opening a file. In Finder it starts a rename.",
   comparison: "Features",
   tradeoff:
-    "**RustyFiles saves a step when you’re looking for a file in a ZIP.** Finder unpacks the whole archive when you open it. RustyFiles lets you browse first.\n\nIt can also open existing Smart Folders. Its Mac version is still in beta, and a ZIP it creates can leave out linked files, so check what arrives before deleting originals.",
+    "**RustyFiles saves a step when you’re looking for a file in a ZIP.** Finder unpacks the whole archive when you open it. RustyFiles lets you browse first.\n\nIt can also open existing Smart Folders. Its Mac version is still in beta.",
   performance: finderPerformance.summary,
   compatibility: {
     heading: "Using it beside Finder",
     table: {
       rowLabel: "What you bring",
-      takeaway:
-        "**Your folders carry over unchanged, but its ZIPs can lose linked files.**",
+      takeaway: "**Your folders carry over unchanged.**",
       columns: ["Result", "What to expect"],
       rows: [
         {
@@ -89,7 +88,7 @@ export const rustyfiles: AppGuide = {
     },
   },
   takeaway:
-    "**Add RustyFiles if you often sort photos between folders or look inside ZIP files.** Its ZIPs can leave out linked files, so apps and code projects are safer in Finder.\n\n**Stick with Finder if you rely on iCloud or use a Mac running anything older than macOS 26.**",
+    "**Add RustyFiles if you often sort photos between folders or look inside ZIP files.**\n\n**Stick with Finder if you rely on iCloud or use a Mac running anything older than macOS 26.**",
   original: "finder",
   studies: {},
   method: [

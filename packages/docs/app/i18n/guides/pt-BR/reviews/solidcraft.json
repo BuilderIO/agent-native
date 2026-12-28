@@ -45,8 +45,8 @@
       "t": "**O SolidCraft serve para peças novas que você planeja imprimir.** Os rascunhos continuam editáveis e ele exporta STL, 3MF e desenhos de múltiplas vistas.\n\nPara projetos de hobby, o SOLIDWORKS também oferece uma edição Makers anual de $48. O SOLIDWORKS comercial não pode abrir arquivos nativos do Makers.\n\n**Mantenha o SOLIDWORKS se os clientes precisarem revisar seus rascunhos ou montagens.** Uma cópia STEP deixa o histórico de design para trás.\n\nSe você precisar planejar cortes para uma fresadora, o SOLIDWORKS inclui fresamento básico com uma assinatura. O FreeCAD é uma opção gratuita para essa tarefa."
     },
     "rev:solidcraft:feedback": {
-      "h": "2b4360fb678d",
-      "t": "Comparamos o SolidCraft 0.69.1 com o SOLIDWORKS Design Standard. Para atalhos, folhas de desenho e chat no desktop, nos baseamos na documentação do SolidCraft."
+      "h": "37000571f7df",
+      "t": "Comparamos o SolidCraft 0.69.1 com o SOLIDWORKS Design Standard. Em um Mac, tentamos criar uma peça com o Codex no Agent-Native 0.2.2439 e no SolidCraft 0.62.0. O chat conseguia ver o design, mas não tinha ferramentas para alterá-lo. Para atalhos, folhas de desenho e chat no desktop, nos baseamos na documentação do SolidCraft."
     },
     "rev:solidcraft:desc": {
       "h": "a94af6c76380",
@@ -81,8 +81,8 @@
       "t": "**Você precisará de outra ferramenta para fresamento.** O SOLIDWORKS inclui fresamento básico com uma assinatura, enquanto o SolidCraft lista usinagem no roteiro de desenvolvimento."
     },
     "rev:solidcraft:perf": {
-      "h": "c3f52fcdce09",
-      "t": "**O SolidCraft foi o mais rápido para abrir um modelo grande, mover uma peça e exportar o modelo no Windows.** O SOLIDWORKS abriu o modelo e moveu uma peça mais rápido que o FreeCAD, mas o FreeCAD o exportou muito mais rápido. O modelo usava muitas peças idênticas, então outros projetos podem dar resultados diferentes."
+      "h": "6e5d10d8cab3",
+      "t": "**O SolidCraft foi o mais rápido para abrir um modelo grande, mover uma peça e exportar o modelo no Windows.** O SOLIDWORKS abriu o modelo e moveu uma peça mais rápido que o FreeCAD, mas o FreeCAD o exportou muito mais rápido. O modelo usava muitas peças idênticas, então outros projetos podem dar resultados diferentes.\n\nA movimentação no FreeCAD foi lenta apenas na primeira vez e, em um teste anterior em um Mac, ele abriu o mesmo arquivo em cerca de 8 segundos."
     },
     "rev:solidcraft:method[0][0]": {
       "h": "df3c66419458",
@@ -213,12 +213,12 @@
       "t": "A IA pode criar um rascunho de uma peça para mim?"
     },
     "rev:solidcraft:story:build-with-ai.b[0].t[0]": {
-      "h": "02f6a9f5125b",
-      "t": "**O chat integrado do SolidCraft estava desativado na versão que instalamos com o Get.** Um usuário enviou ao Codex uma foto de um esboço a lápis e um parágrafo e recebeu um modelo 3D."
+      "h": "6a3740e5123f",
+      "t": "**O chat do Agent-Native não conseguiu criar uma peça para nós.** Ele conseguia ver o design, mas não tinha ferramentas para alterá-lo. O assistente integrado do SolidCraft estava desativado."
     },
     "rev:solidcraft:story:build-with-ai.b[1].t[0]": {
-      "h": "43ed8fa54d2f",
-      "t": "No app para desktop, "
+      "h": "bf0a665e02e4",
+      "t": "No próprio app para desktop do SolidCraft, "
     },
     "rev:solidcraft:story:build-with-ai.b[1].t[1]": {
       "h": "94b740d182ac",
@@ -229,8 +229,8 @@
       "t": ". Você pode desfazer todas as alterações de uma solicitação."
     },
     "rev:solidcraft:story:build-with-ai.b[2].t[0]": {
-      "h": "e7d68a8fb270",
-      "t": "Não testamos a criação de uma peça no próprio chat do Agent-Native nem verificamos as dimensões de uma peça gerada por IA."
+      "h": "81536e8f9ccf",
+      "t": "Um usuário relatou ter transformado um esboço a lápis e um parágrafo em um modelo 3D com o Codex. Não verificamos as dimensões dessa peça."
     },
     "rev:solidcraft:story:3d-printing.heading": {
       "h": "6127fee7e1e3",
@@ -361,8 +361,8 @@
       "t": "Um usuário obteve um **modelo 3D a partir de um esboço a lápis** e uma descrição curta. Outro usou o SolidCraft para criar peças e imprimir em casa."
     },
     "rev:solidcraft:rep:fb[1].miss": {
-      "h": "7dd400f60967",
-      "t": "Um usuário preferiu o FreeCAD depois de encontrar **bugs e lentidão** no SolidCraft."
+      "h": "7793f32d2e9c",
+      "t": "Um usuário preferiu o FreeCAD depois de encontrar **bugs e lentidão** no SolidCraft, embora ele tenha sido o mais rápido dos três com um arquivo grande."
     },
     "rev:solidcraft:rep:fb[1].q[0].text": {
       "h": "1f0fff9737e4",
@@ -401,8 +401,8 @@
       "t": "Peça uma cópia STEP de uma peça SLDPRT ou de uma montagem SLDASM."
     },
     "rev:solidcraft:note:ai-assistant": {
-      "h": "4e71f840ec94",
-      "t": "O chat integrado do SolidCraft requer seu aplicativo para desktop separado. Não tentamos criar uma peça no próprio chat do Agent-Native. O SOLIDWORKS mostra seu assistente adicionando furos a partir de um comando e tornando peças STEP e IGES editáveis, mas não conseguimos confirmar se ele cria uma peça inteira a partir de uma descrição."
+      "h": "f072034d97d9",
+      "t": "O chat do Agent-Native conseguia ver nosso design, mas não conseguiu criar uma peça. O próprio assistente do SolidCraft requer seu aplicativo para desktop separado. O SOLIDWORKS mostra seu assistente adicionando furos a partir de um comando e tornando peças STEP e IGES editáveis, mas não conseguimos confirmar se ele cria uma peça inteira a partir de uma descrição."
     },
     "rev:solidcraft:note:machining": {
       "h": "f7931d842743",
@@ -597,8 +597,8 @@
       "t": "Uma placa com furos no SolidCraft. O Check bed fit mostra que a peça se encaixa na mesa da impressora em todas as seis posições. A folga é alterada para 25 mm e depois a caixa de diálogo fecha."
     },
     "rev:solidcraft:story:revise-a-part.clip.alt": {
-      "h": "f0f907738db2",
-      "t": "O app web do SolidCraft edita o esboço Holes na Sample Plate, altera o diâmetro de um furo de parafuso de 10.10 mm para 16.00 mm para que a placa 3D seja reconstruída e depois desfaz a alteração de volta ao tamanho original"
+      "h": "06c3b995cee5",
+      "t": "Um furo muda de tamanho no esboço do SolidCraft. A edição é desfeita antes de o esboço ser concluído."
     },
     "rev:solidcraft:story:inspect-a-section.clip.alt": {
       "h": "c2f9cf3ad4cd",

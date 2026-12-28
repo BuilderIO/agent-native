@@ -7,7 +7,7 @@ const frFR = {
     intro:
       "Quelle application pourrait remplacer celle que vous utilisez ? Comparez les fonctions et les formats de fichiers pour voir ce qui changerait dans votre travail.",
     linkTitle: "Alternatives à {{product}}",
-    hub: "Alternatives open source",
+    hub: "Alternatives gratuites",
     title: "Alternatives open source à {{product}}",
     compareApps: "Comparer les applications",
     guideTitle: "Meilleures alternatives gratuites à {{product}} en 2027",
@@ -701,6 +701,15 @@ const frFR = {
       },
     },
     listing: {
+      handy: {
+        overview:
+          "Appuyez sur un raccourci, parlez, et Handy colle vos mots là où vous écrivez. Le modèle vocal s’exécute sur votre ordinateur.\n\nGet installe Handy sur les Mac avec puce Apple. Handy demande l’accès au micro et à l’accessibilité, puis télécharge le modèle vocal choisi avant votre première dictée.\n\nLes extraits vocaux et la mise en forme dictée travaillent sur une copie du texte que vous collez depuis l’historique de Handy. Les extraits remplacent une expression enregistrée. La mise en forme transforme « new line » et « new paragraph » en sauts. Aucun des deux ne modifie ce que Handy écrit pendant la dictée.",
+        features: {
+          "0": "Dicter dans l’application où vous écrivez",
+          "1": "Choisir un modèle vocal local",
+          "2": "Copier une transcription récente depuis l’historique",
+        },
+      },
       openwhispr: {
         overview:
           "Dictez directement dans l’application où vous écrivez ou convertissez un enregistrement en texte. Choisissez un modèle de reconnaissance vocale local pour garder l’audio sur votre ordinateur, ou connectez un service cloud.\n\nLe bouton « Get » installe OpenWhispr sur les Mac avec puce Apple. La vidéo montre l’application Linux.\n\nLors de notre transcription avec Ribbon, le sous-titre exporté au format SRT ne couvrait que les trois premières secondes d’un enregistrement de 10,7 secondes.",
@@ -1606,6 +1615,8 @@ const frFR = {
     scrollMod: "Saisissez plus facilement les barres de défilement.",
     craftTagline: "Alternative open source à {{product}}",
     summaries: {
+      handy:
+        "Dictez dans n’importe quelle application avec une reconnaissance vocale sur votre ordinateur.",
       openwhispr: "Dictez du texte ou transcrivez un enregistrement en local.",
       meetily:
         "Transformez l'enregistrement d'une réunion en transcription et résumé.",
@@ -1681,7 +1692,7 @@ const frFR = {
       stencilcraft: "Dessinez des pochoirs à découper.",
       opencode:
         "Écrivez et modifiez du code avec le modèle d’IA de votre choix.",
-      t3: "Gérez agents de programmation et projets.",
+      t3: "Claude Code et Codex dans une seule application.",
       excalidraw:
         "Dessinez des schémas sur un tableau blanc au rendu dessiné à la main.",
       mermaid:
@@ -1861,6 +1872,8 @@ const frFR = {
     alternativeToSince2023:
       "Ses avis sur AlternativeTo datent de 2023 ou après.",
     ownVideo: "Compté à partir de commentaires sous notre propre vidéo.",
+    rustyFilesPlatforms:
+      "Sur 92 avis, 35 viennent de personnes qui utilisent Windows et un autre d’une personne qui a utilisé RustyFiles sur Windows et sur Mac. Les 56 autres ne précisent pas le système. Ces avis en disent donc peu sur la version Mac.",
     trackerVerdicts:
       "La plupart de ces témoignages viennent du suivi GitHub du projet, où l’on vient surtout signaler des problèmes. Les signalements de plantages et de bugs sans avis d’ensemble ne sont pas comptés.",
     trackerEarly:
@@ -4090,10 +4103,10 @@ const frFR = {
     openMods: "Ouvrir Mods",
     setupApp: "{{app}} à votre façon",
     setupIntro:
-      "Ajoutez des fonctionnalités et adaptez {{app}} à votre façon de travailler.",
+      "**Ajoutez des fonctionnalités** et adaptez {{app}} à votre façon de travailler.",
     getVia: "Obtenir via Agent-Native",
     customizeApp:
-      "Personnalisez {{app}} et ajoutez des fonctionnalités en décrivant ce que vous voulez.",
+      "Personnalisez {{app}} et **ajoutez des fonctionnalités** en décrivant ce que vous voulez.",
     appOnly: "Application uniquement",
     appOnlyNote:
       "Téléchargez {{app}} sans les outils de personnalisation d’Agent-Native.",
@@ -4859,6 +4872,8 @@ const frFR = {
     levelFullSource: "Code source complet",
     levelExtensions: "Extensions",
     levelSettings: "Paramètres",
+    oneNoteImportUnavailable:
+      "Dans Agent-Native, NoteCraft n’a pas pu importer de fichiers OneNote.",
     noImport: "Ouverture seule · sans importation",
     overallBreakdown: "Comment est calculée la note globale de {{app}}",
     scoreBreakdown: "Comment est calculé pour l’instant le score de {{app}}",
@@ -4871,6 +4886,12 @@ const frFR = {
     otherFilesCount:
       "{{passed}} fichiers différents sur {{total}} · Ouverture uniquement",
     fileCount: "{{passed}} fichiers sur {{total}}",
+    dueDateCount:
+      "{{passed}} tâches sur {{total}} ont gardé la bonne date d’échéance",
+    folderCopyCount:
+      "{{passed}} copies de dossiers sur {{total}} étaient identiques à celles du Finder",
+    folderZipCount:
+      "{{passed}} copies de dossiers et opérations ZIP sur {{total}} identiques au Finder",
     saveProjectCount:
       "{{passed}} projets sur {{total}}, fidélité d’enregistrement uniquement",
     openFormatCount:
@@ -4893,6 +4914,42 @@ const frFR = {
       "Ce test séparé ne compte pas dans la note globale ni dans les classements.",
     quickTake: "En bref",
     bookmarkCount: "{{passed}} favoris sur {{total}}",
+    importAfterEffectsHyperFrames:
+      "HyperFrames ne peut pas ouvrir les projets After Effects (.aep).",
+    importPremiereProFilmCraft:
+      "L’édition web de FilmCraft ne prend pas en charge les projets Premiere Pro (.prproj).",
+    importPremiereProKdenlive:
+      "Sur Mac, Kdenlive ne prend pas en charge l’ouverture directe des fichiers de projet Premiere Pro (.prproj).",
+    importPremiereProShotcut:
+      "Cette application ne peut pas ouvrir les projets Premiere Pro.",
+    importCapcutFilmCraft:
+      "L’édition web de FilmCraft ne peut pas ouvrir les projets CapCut.",
+    importCapcutKdenlive:
+      "Kdenlive ne peut pas ouvrir les projets CapCut sous forme de pistes de montage modifiables.",
+    importCapcutShotcut:
+      "Cette application ne peut pas ouvrir les projets CapCut.",
+    importFinalCutProKdenlive:
+      "Cette application ne peut pas ouvrir les projets Final Cut Pro.",
+    importTldrawExcalidraw:
+      "Cette application ne peut pas ouvrir les fichiers tldraw.",
+    importPowerpointOpenSlide:
+      "Cette application ne peut pas ouvrir les fichiers PowerPoint.",
+    importOmnigraffleExcalidraw:
+      "Cette application ne peut pas ouvrir les fichiers OmniGraffle.",
+    importOmnigraffleGraphvizOnline:
+      "Cette application ne peut pas ouvrir les fichiers OmniGraffle car l’éditeur attend du texte DOT. Les deux fichiers .graffle que nous avons essayés ont renvoyé une erreur de syntaxe.",
+    importAbletonLiveopenDAW:
+      "Cette application ne peut pas ouvrir les Sets Ableton Live.",
+    importSubstance3dDesignerMaterialMaker:
+      "Cette application ne peut pas ouvrir les projets Substance 3D Designer.",
+    importAppleNotesMemos:
+      "Memos ne peut pas importer les fichiers Markdown d’Apple Notes.",
+    importGmailAgentNativeMail:
+      "Agent-Native Mail ne propose aucun moyen d’ouvrir des fichiers de messagerie (.eml ou .mbox).",
+    importTodoistSuperProductivity:
+      "Dans Agent-Native, Super Productivity ne peut pas importer les fichiers CSV Todoist ni ouvrir l’outil d’importation Todoist. L’application Mac de l’éditeur a importé nos tâches et conservé leurs dates.",
+    importAmplitudeUmami:
+      "Umami ne propose aucun moyen d’importer les événements Amplitude.",
     notYetGraded: "Pas encore noté",
     noLongerAvailable: "Plus disponible",
     doesNotApply: "Sans objet",
@@ -4921,6 +4978,8 @@ const frFR = {
       "Dans l’application de bureau Agent-Native, vous pouvez demander à l’IA de modifier {{name}}, avec un compte IA connecté. Les mods ci-dessous ne sont pas encore disponibles à l’installation.",
   },
   guideSections: {
+    devChartsWeekly:
+      "Changements comptés par semaine, à la même échelle. Chaque graphique commence à la première semaine comptée de l’application.",
     downloadMeasurements: "Télécharger les {{count}} mesures (CSV)",
     publisherImage: "Image fournie par l’éditeur",
     appWithMod: "{{app}} avec le mod {{mod}}",
@@ -4945,22 +5004,7 @@ const frFR = {
     roundOther: "{{count}} tours",
     activeDevelopment: "Développement actif",
     howWeGradeDevelopment: "Comment nous évaluons le développement",
-    devChartAllSameScale:
-      "Modifications apportées au code public de chaque projet par mois, {{period}}, toutes à la même échelle.",
-    devChartOneLine:
-      "Modifications apportées à son code public par mois, {{period}}.",
-    devChartSingleMonth:
-      "Modifications apportées à son code public, y compris les modifications automatisées.",
-    devChartMixed: "Modifications mensuelles du code public.",
-    devChartMixedSameScale:
-      "Modifications mensuelles du code public. Tous les graphiques linéaires utilisent la même échelle.",
-    devChartsFootnote:
-      "Le graphique comptabilise les modifications sur la branche principale de chaque projet, y compris les modifications automatisées. Cela n'influe pas sur la note.",
     dataAndMethod: "Données et méthodologie",
-    secondSource: "deuxième source",
-    sinceMonth: "Depuis {{month}}",
-    changeInPeriodOne: "modification sur {{period}}",
-    changeInPeriodOther: "modifications sur {{period}}",
     moreTasks: "Autres tâches",
     performanceComparison: "Comparaison des performances",
     methodology: "Méthodologie",
@@ -4976,29 +5020,38 @@ const frFR = {
     sheetsSample:
       "La note porte sur l’ouverture de classeurs Excel avec le bon contenu. Elle ne couvre pas les graphiques, les images, les couleurs ni l’enregistrement des modifications dans Google Sheets.",
     developmentRule:
-      "Les produits commerciaux établis toujours vendus et pris en charge obtiennent un A lorsque nous vérifions une version datée et un suivi continu. Pour les autres applications, nous comptons la part de mois complets comportant au moins une version datée au cours de l’année écoulée, à partir de la sortie de l’application. Si des données manquent, nous vérifions la lettre avec et sans mises à jour pour chaque mois inconnu. Nous n’affichons le score le plus bas que si les deux lettres concordent. Sinon, nous indiquons le nombre minimal de mois avec mises à jour et laissons la note vide. Une application comptant moins de six mois complets doit aussi avoir au moins deux mises à jour publiques après sa première version, espacées d’au moins deux semaines. Chaque note compte dans la note globale. Les historiques courts sont moins certains.",
+      "Applications open source : nous regardons le code fusionné au cours des 26 dernières semaines, ou depuis le lancement si l’application est plus récente. 60 % de la note reflètent la quantité de vrai travail intégré : pull requests fusionnées et changements directs, chacun compté une fois. 40 % reflètent le nombre de semaines qui en ont eu. Les bots, les fichiers générés, les traductions et les retouches minimes ne comptent pas. Applications propriétaires : nous comptons les vraies améliorations annoncées par l’éditeur de décembre 2025 à novembre 2026. 60 % de la note reflètent leur nombre, avec le maximum à partir de 12. 40 % reflètent le nombre de mois qui en ont eu au moins une, avec le maximum à partir de six. Un mois avec seulement des corrections documentées compte pour moitié.",
     developmentLimits:
-      "Nous utilisons les notes de version datées de l’éditeur pour l’application, avec ou sans numéros de version, y compris l’historique du Mac App Store pour les applications Mac. Lorsque nous ne pouvons pas consulter les notes de l’éditeur, nous acceptons aussi des historiques publics comme celui de Homebrew et des articles de presse datés annonçant une sortie. Pour les applications web, nous comptons également un déploiement public réussi lorsque nous pouvons montrer qu’il a changé quelque chose de visible dans l’application. Pour les produits établis, les mises à jour de l’application mobile, du système d’exploitation ou d’un module officiel peuvent montrer un suivi continu. Pour le décompte mensuel, nous excluons les annonces non datées, les déploiements partiels, les aperçus, les builds nocturnes, les mises à jour téléphone et tablette, les bilans communautaires, les seuls changements de code et les sorties isolées d’une bibliothèque ou d’un paquet.",
+      "Pour les applications open source, un changement de 100 lignes de code ou plus compte pour un, et de 10 à 99 lignes pour un demi. Une semaine compte au maximum pour 20. Pour les applications propriétaires, une seule mise à jour annuelle sans rien d’autre ne peut pas dépasser C. Une application arrêtée ou qui n’a rien publié reçoit F. Une application dont le décompte n’est pas terminé garde sa note précédente.",
   },
   gradePreview: {
+    activity: {
+      fromChangeLog:
+        "draw.io publie chaque version en un seul changement de code : nous comptons donc les améliorations de son journal des modifications.",
+      shipsVsCode:
+        "Cette application distribue l’éditeur open source VS Code de Microsoft : nous comptons donc le travail fait sur celui-ci.",
+      fromNotes:
+        "ONLYOFFICE publie son code par lots : nous comptons donc les améliorations de ses notes de version.",
+      pullRequests:
+        "Pull requests fusionnées pendant les mêmes semaines : {{merged}}. Ouvertes : {{opened}}.",
+      newApp:
+        "Cette application a moins de 26 semaines : nous comptons chaque semaine complète depuis son lancement.",
+      fixMonths: "Mois avec des corrections seulement : {{months}}.",
+      open: "Changements comptés : {{changes}}. Semaines avec au moins un : {{busy}} sur {{weeks}}.",
+      closed:
+        "Améliorations annoncées de décembre 2025 à novembre 2026 : {{count}}. Mois avec au moins une : {{months}}.",
+      closedAtLeast:
+        "Améliorations annoncées de décembre 2025 à novembre 2026 : au moins {{count}}. Mois avec au moins une : au moins {{months}}.",
+      fixOnly:
+        "Seuls des correctifs sont sortis de décembre 2025 à novembre 2026.",
+      ended: "Elle a fermé le {{date}}.",
+      nothing: "Rien n’est sorti de décembre 2025 à novembre 2026.",
+      kept: "Nous n’avons pas fini de compter son travail récent, elle garde donc sa note précédente.",
+      uncounted:
+        "Nous n’avons pas encore compté le travail récent sur {{app}}.",
+    },
+    weeklyChanges: "Changements comptés par semaine, du {{from}} au {{to}}.",
     can: "Ce que {{app}} sait faire",
-    releases: "{{app}} a connu {{summary}}",
-    noReleases:
-      "Nous n’avons trouvé aucun historique public des versions de {{app}}.",
-    tooFewMonths:
-      "Nous n’avons pas pu vérifier chaque mois de l’historique des versions de {{app}}.",
-    noVersions:
-      "Nous n’avons trouvé aucune note de version datée pour {{app}}.",
-    noMonth:
-      "{{app}} ne compte pas encore un mois complet de versions à vérifier.",
-    fewUpdates:
-      "{{app}} est nouveau, et nous n’avons pas confirmé deux mises à jour espacées d’au moins deux semaines.",
-    changes:
-      "Modifications de son code public chaque mois, {{period}}, automatisées comprises. ",
-    scale: "Tous les graphiques linéaires utilisent la même échelle. ",
-    line: "Cela n’affecte pas la note.",
-    oneLine: "La ligne n’affecte pas la note.",
-    month: "Ce total inclut les modifications automatisées du code public. ",
     half: "Une prise en charge partielle ou un mod compte pour moitié.",
     share:
       "Une note exige 3 témoignages directs. En dessous de 10, l’échantillon est petit. Les avis mitigés comptent pour moitié.",
@@ -5038,53 +5091,9 @@ const frFR = {
     feedbackShare: "{{total}} témoignages ({{pct}} % positifs)",
     feedbackOneReport: "1 témoignage",
     feedbackNoReports: "Aucun témoignage public pour le moment",
-    commercialActive:
-      "Produit commercial établi, toujours mis à jour régulièrement.",
     borderlineRange:
       "Cette note est limite. Le score va de {{low}} à {{high}} en excluant un cycle.",
     partlyTested: "Testée sur {{done}} des {{total}} zones notées jusqu’ici.",
-    commercialMacOS:
-      "Produit commercial bien établi, toujours mis à jour régulièrement. {{app}} fait partie de macOS, qu’Apple a mis à jour le {{date}}.",
-    commercialTinyPNG:
-      "Produit commercial bien établi, toujours mis à jour régulièrement. TinyPNG a mis à jour son plugin WordPress vers la version 3.9.1 le {{date}}.",
-    commercialAutoCAD:
-      "Produit commercial bien établi, toujours mis à jour régulièrement. Autodesk a publié AutoCAD 2027 le {{date}} et a depuis annoncé la version 2027.1.",
-    commercialSkydive:
-      "Skydive est un mode de ChatGPT pour Mac. La note concerne ChatGPT, dont la nouvelle application de bureau est sortie le {{chatgptDate}}. OpenAI a ajouté Skydive le {{skydiveDate}}.",
-    gradeNoteArc:
-      "Arc a publié une nouvelle version chaque mois à partir de {{period}}. Il a cessé son activité le {{date}}.",
-    gradeNoteSvgEdit:
-      "La liste des versions de SVG-Edit ne montre rien entre {{period}}. La version 7.5.0 est sortie le {{date}}.",
-    partialOneUnknown:
-      "Au moins {{released}} des {{counted}} derniers mois ont eu une version datée. Nous n’avons pas trouvé de date de publication pour 1 mois.",
-    partialOtherUnknown:
-      "Au moins {{released}} des {{counted}} derniers mois ont eu une version datée. Nous n’avons pas trouvé de dates de publication pour les {{unknown}} autres mois.",
-    partialManyUnknown:
-      "Au moins {{released}} des {{counted}} derniers mois ont eu une version datée. Nous n’avons pas trouvé de dates de publication pour {{unknown}} mois.",
-    releasesEveryLast:
-      "{{app}} a publié une version publique chaque mois au cours des {{counted}} derniers mois.",
-    releasesOfLast:
-      "{{app}} a publié des versions publiques au cours de {{released}} des {{counted}} derniers mois.",
-    releasesPhotoshopNote:
-      "Adobe présente la 27.11 comme sa version de septembre, mais elle est sortie le {{date}}.",
-    releasesOfOneFull:
-      "{{app}} a publié des versions publiques dans {{released}} sur 1 mois complet, {{period}}.",
-    releasesOfShortFull:
-      "{{app}} a publié des versions publiques dans {{released}} sur {{counted}} mois complets, {{period}}.",
-    releasesAllFull:
-      "{{app}} a publié une version publique dans chacun de ses {{counted}} mois complets, {{period}}.",
-    releasesOfItsFull:
-      "{{app}} a publié des versions publiques dans {{released}} de ses {{counted}} mois complets, {{period}}.",
-    newSinceOnlyMonth:
-      "Première version publiée le {{date}}. Il a eu une mise à jour publique au cours de son seul mois complet à ce jour.",
-    newSinceBothMonths:
-      "Première version publiée le {{date}}. Il a eu des mises à jour publiques au cours de ses deux mois complets à ce jour.",
-    newSinceAllMonths:
-      "Première version publiée le {{date}}. Il a eu des mises à jour publiques dans chacun de ses {{counted}} mois complets à ce jour.",
-    newSinceSomeMonths:
-      "Première version publiée le {{date}}. Il a eu des mises à jour publiques dans {{released}} de ses {{counted}} mois complets à ce jour.",
-    periodRange: "{{start}} à {{end}}",
-    periodBetween: "{{start}} et {{end}}",
     theGood: "Les points forts",
     theBad: "Les points faibles",
   },
@@ -5095,6 +5104,7 @@ const frFR = {
     performance: "Performance",
     userFeedback: "Avis des utilisateurs",
     development: "Développement",
+    rawSupport: "Prise en charge RAW",
   },
   status: {
     notTested: "Non testé",

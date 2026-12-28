@@ -1,20 +1,20 @@
 {
   "units": {
     "rev:t3:title": {
-      "h": "4f80f0266eed",
-      "t": "T3 Code im Test 2027: Kann es Conductor ersetzen?"
+      "h": "65477c7c16e9",
+      "t": "T3 Code im Test 2027: Claude Code und Codex in einer App"
     },
     "rev:t3:edition": {
       "h": "0302aa551754",
       "t": "Geprüft im Dezember 2026 · T3 Code 0.1.17 (Beta) · Mac, Windows und Linux"
     },
     "rev:t3:intro": {
-      "h": "1241838f7065",
-      "t": "T3 Code ist ein kostenloser Posteingang für Coding-Agenten. Mit den Smartphone-Apps können Sie auch unterwegs nach dem Rechten sehen. **Was hält die Arbeit am Laufen, wenn Sie den Laptop zuklappen?**"
+      "h": "cc64a89e0283",
+      "t": "T3 Code ist ein kostenloser Posteingang für Coding-Agenten. Mit den Smartphone-Apps können Sie auch unterwegs nach dem Rechten sehen. Agent-Native Desktop, unsere eigene App, basiert auf T3 Code. **Was hält die Arbeit am Laufen, wenn Sie den Laptop zuklappen?**"
     },
     "rev:t3:choice": {
-      "h": "1bacb52c602f",
-      "t": "Eine kostenlose, quelloffene Alternative zu Conductor"
+      "h": "a9b0bfeecd1c",
+      "t": "Claude Code und Codex in einer App"
     },
     "rev:t3:reason": {
       "h": "2a7e1fa2f515",
@@ -45,8 +45,8 @@
       "t": "Mit beiden Apps können Sie Agenten parallel ausführen, ihre Änderungen überprüfen und einen Pull Request zusammenführen. **Auf Conductor Cloud müssen Sie verzichten.** Wenn Ihr Laptop während einer laufenden Aufgabe geschlossen bleiben soll, müssen Sie T3 Code auf einem anderen Computer oder Server ausführen, der eingeschaltet bleibt."
     },
     "rev:t3:takeaway": {
-      "h": "c511634880e0",
-      "t": "**Wechseln Sie zu T3 Code, wenn Sie mit Windows oder Linux arbeiten**, ein Android-Smartphone nutzen oder eine quelloffene App möchten, die Sie anpassen können.\n\n**Bleiben Sie bei Conductor, wenn Ihre Agenten in der Cloud laufen sollen**, ohne dass Sie einen Computer betreuen müssen, oder wenn Sie die letzten Schritte vor dem Zusammenführen übersichtlich dargestellt haben möchten.\n\nBeide Apps sind auf Ihrem eigenen Computer kostenlos. Sie können T3 Code also eine Woche lang ausprobieren, bevor Sie sich entscheiden.\n\nAgent-Native Desktop, unsere App, basiert auf T3 Code."
+      "h": "f5dd9d0d9863",
+      "t": "**Wechseln Sie zu T3 Code, wenn Sie mit Windows oder Linux arbeiten**, ein Android-Smartphone nutzen oder eine quelloffene App möchten, die Sie anpassen können.\n\n**Bleiben Sie bei Conductor, wenn Ihre Agenten in der Cloud laufen sollen**, ohne dass Sie einen Computer betreuen müssen, oder wenn Sie die letzten Schritte vor dem Zusammenführen übersichtlich dargestellt haben möchten.\n\nBeide Apps sind auf Ihrem eigenen Computer kostenlos. Sie können T3 Code also eine Woche lang ausprobieren, bevor Sie sich entscheiden."
     },
     "rev:t3:activity": {
       "h": "f49a95f4f536",
@@ -101,10 +101,6 @@
       "t": "Wir haben die Apps verglichen, die die Arbeit verwalten. Den von den verbundenen Agenten geschriebenen Code haben wir nicht bewertet."
     },
     "rev:t3:method[3][0]": {
-      "h": "5983a6ff6e29",
-      "t": "Für Entwicklung haben wir datierte Veröffentlichungen von Dezember 2025 bis November 2026 geprüft. Gezählt haben wir nur volle Monate nach der ersten Veröffentlichung jeder App."
-    },
-    "rev:t3:method[4][0]": {
       "h": "5b5f1a15c9da",
       "t": "Ein Claude-Modell hat diesen Test verfasst, ein GPT-Modell hat ihn bearbeitet, und Gemini- und Muse-Modelle haben beim Sortieren der Nutzerbewertungen geholfen. Conductor gehört inzwischen zu Meta, das auch Muse entwickelt. Anthropic, Google und OpenAI haben eigene Apps zum Ausführen von Coding-Agenten."
     },

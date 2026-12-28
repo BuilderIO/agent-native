@@ -101,8 +101,8 @@
       "t": "我們檢查的 12 個月份中，Homebrew 每個月都有列出新版 Mac 版 Excel。"
     },
     "rev:univer:method[4][0]": {
-      "h": "d4bc4cc0e539",
-      "t": "我們查閱了 Univer 開源版本和付費工具的功能清單、價格與說明文件。Quick pivot 的詳細資訊來自模組說明，手機問題來自公開錯誤回報，而 Agent-Native 版本的儲存方式則來自其上架頁面。有個指令碼在瀏覽器中使用 Univer Sheets 免費版 1.6.3。它在一份虛構的 24 筆銷售清單中輸入了九個公式、排序清單並刪除篩選後的列。它開啟了一則留言並輸入草稿，但沒有發布。它也在我們製作的網頁範例報價中修改了一個數字。我們沒有測試付費版或大型試算表。在 12 月 24 日，我們於 Agent-Native 版本中試用了日期和貨幣格式、填滿色彩及框線。我們使用製作者提供的免費套件組建 Univer Sheets 1.6.3，並開啟每個選單。裡面沒有任何功能可以開啟或儲存 Excel 檔案。我們檢查了兩次選單，包括第一次漏看的四個箭頭。我們沒有試用鍵盤快捷鍵、側邊面板或將檔案拖到工作表中。您在此安裝的版本另外有四個免費部分。我們沒有在該版本中試用 Excel 檔案，但搜尋了製作者公開的相同版本程式碼，沒有找到開啟或儲存 Excel 檔案的方式。"
+      "h": "2e30dbdea51a",
+      "t": "我們查閱了 Univer 開源版本和付費工具的功能清單、價格與說明文件。Quick pivot 的詳細資訊來自模組說明，手機問題來自公開錯誤回報，而 Agent-Native 版本的儲存方式則來自其上架頁面。有個指令碼在瀏覽器中使用 Univer Sheets 免費版 1.6.3。它在一份虛構的 24 筆銷售清單中輸入了九個公式、排序清單並刪除篩選後的列。它開啟了一則留言並輸入草稿，但沒有發布。它也在我們製作的網頁範例報價中修改了一個數字。我們沒有測試付費版。在 12 月 24 日，我們於 Agent-Native 版本中試用了日期和貨幣格式、填滿色彩及框線。我們使用製作者提供的免費套件組建 Univer Sheets 1.6.3，並開啟每個選單。裡面沒有任何功能可以開啟或儲存 Excel 檔案。我們檢查了兩次選單，包括第一次漏看的四個箭頭。我們沒有試用鍵盤快捷鍵、側邊面板或將檔案拖到工作表中。您在此安裝的版本另外有四個免費部分。我們沒有在該版本中試用 Excel 檔案，但搜尋了製作者公開的相同版本程式碼，沒有找到開啟或儲存 Excel 檔案的方式。"
     },
     "rev:univer:cred[0].text": {
       "h": "ca0584aff9a2",
@@ -281,64 +281,64 @@
       "t": "SUMIF 可免費計算地區總額。如果每月會議需要樞紐分析表或圖表，Univer 這兩項都要收費。"
     },
     "rev:univer:qa[0][0]": {
+      "h": "4057730e3f53",
+      "t": "開發者還能嵌入哪些工具？"
+    },
+    "rev:univer:qa[0][1]": {
+      "h": "25ec2993f6a8",
+      "t": "**Jspreadsheet CE 和 FortuneSheet 都是採用 MIT 授權的免費試算表函式庫。**我們尚未試用這兩者。"
+    },
+    "rev:univer:qa[0][2]": {
+      "h": "cb7d2cc86ba7",
+      "t": "Jspreadsheet CE"
+    },
+    "rev:univer:qa[1][0]": {
       "h": "05097b899d38",
       "t": "Univer Sheets 真的是免費的嗎？"
     },
-    "rev:univer:qa[0][1]": {
+    "rev:univer:qa[1][1]": {
       "h": "b71085b306e2",
       "t": "**核心功能免費，即使是用於你販售的產品也一樣。**它採用 Apache 2.0 授權的開源程式碼。Excel 檔案、圖表、樞紐分析表、列印和即時共同編輯需要商業版，月費 $99 起。"
     },
-    "rev:univer:qa[0][2]": {
+    "rev:univer:qa[1][2]": {
       "h": "72ec454057a4",
       "t": "Univer 的價格"
     },
-    "rev:univer:qa[1][0]": {
+    "rev:univer:qa[2][0]": {
       "h": "e1794132175a",
       "t": "不寫程式也能使用 Univer Sheets 嗎？"
     },
-    "rev:univer:qa[1][1]": {
+    "rev:univer:qa[2][1]": {
       "h": "464146d7b3a7",
       "t": "**可以，適合簡單用途。**Agent-Native 版本會以一般試算表開啟，並將檔案儲存在你的電腦上。Univer 將 Excel 檔案和圖表列為付費功能。"
     },
-    "rev:univer:qa[1][2]": {
+    "rev:univer:qa[2][2]": {
       "h": "c17c11ee8f82",
       "t": "取得 Univer Sheets"
     },
-    "rev:univer:qa[2][0]": {
+    "rev:univer:qa[3][0]": {
       "h": "5286ede38a0b",
       "t": "多人可以同時編輯同一份 Univer 試算表嗎？"
     },
-    "rev:univer:qa[2][1]": {
+    "rev:univer:qa[3][1]": {
       "h": "fef0e9cfd710",
       "t": "**只有商業版可以。**它需要由你自行架設的 Univer 伺服器。若想免費即時共同編輯，Google Sheets 是比較簡單的選擇。"
     },
-    "rev:univer:qa[2][2]": {
+    "rev:univer:qa[3][2]": {
       "h": "72ec454057a4",
       "t": "Univer 的價格"
     },
-    "rev:univer:qa[3][0]": {
+    "rev:univer:qa[4][0]": {
       "h": "bae0aaeac364",
       "t": "Univer Sheets 能在手機上使用嗎？"
     },
-    "rev:univer:qa[3][1]": {
+    "rev:univer:qa[4][1]": {
       "h": "dab6022186fb",
       "t": "**在小螢幕上，編輯選單可能會消失。** 一位使用者回報，在手機尺寸的瀏覽器中看不到「複製、剪下和貼上」選單，我們自己尚未測試。"
     },
-    "rev:univer:qa[3][2]": {
+    "rev:univer:qa[4][2]": {
       "h": "23d5d98d4bac",
       "t": "手機使用報告"
-    },
-    "rev:univer:qa[4][0]": {
-      "h": "ce60f3904045",
-      "t": "可以為 Univer Sheets 加入功能嗎？"
-    },
-    "rev:univer:qa[4][1]": {
-      "h": "a4f41a99809b",
-      "t": "**可以。**你可以修改原始碼、撰寫自己的外掛，或從「應用程式與模組」挑選免費模組開始，例如比較兩個工作表的模組。"
-    },
-    "rev:univer:qa[4][2]": {
-      "h": "0a0253568185",
-      "t": "查看 Univer Sheets 的模組"
     },
     "rev:univer:rep:fb[0].love": {
       "h": "885598f6cf7b",
@@ -568,13 +568,9 @@
       "h": "6505a284c0f2",
       "t": "Univer Sheets 虛構的 Regional sales 表格中，Region 篩選下拉選單清除選取並僅勾選 West，按下 Confirm 後只剩下三筆 West 訂單，然後 Select All 和 Confirm 恢復全部九筆訂單"
     },
-    "rev:univer:story:in-your-own-page.clip.alt": {
-      "h": "4893f4674c97",
-      "t": "本機 loopback 的虛構 Northwind Furniture 報價頁面中執行 Univer Sheets 0.6.6，把 Oak side chair 數量從 4 改為 5 會把表格旁的即時總價更新為 $3,360、定金更新為 $1,008，然後復原即恢復 $3,140"
-    },
     "rev:univer:story:what-costs-extra.clip.alt": {
-      "h": "a808ac6ffc46",
-      "t": "本機 loopback 中的 Univer Sheets 1.6.3 裡選取了一張虛構的 Regional sales 表，右擊 Quick pivot 項會開啟帶推斷出的 Region、Month 和 Sales 欄位免費外掛側邊欄，Update pivot 寫出總計為 Grand Total 3,767 的彙總表，然後復原即回到原表"
+      "h": "6d2d5e6ff180",
+      "t": "Univer Sheets 中的 Quick pivot 依地區與月份分組銷售數據。"
     },
     "rev:univer:quickTake": {
       "h": "1041f4a2ed6a",
@@ -591,6 +587,18 @@
     "orig:excel:perf.short[aa369bfccc60]": {
       "h": "f3380f7b44bd",
       "t": "貼上"
+    },
+    "rev:univer:qa[5][0]": {
+      "h": "ce60f3904045",
+      "t": "可以為 Univer Sheets 加入功能嗎？"
+    },
+    "rev:univer:qa[5][1]": {
+      "h": "a4f41a99809b",
+      "t": "**可以。**你可以修改原始碼、撰寫自己的外掛，或從「應用程式與模組」挑選免費模組開始，例如比較兩個工作表的模組。"
+    },
+    "rev:univer:qa[5][2]": {
+      "h": "0a0253568185",
+      "t": "查看 Univer Sheets 的模組"
     }
   }
 }

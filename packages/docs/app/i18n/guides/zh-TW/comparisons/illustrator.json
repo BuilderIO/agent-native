@@ -477,8 +477,8 @@
       "t": "**VectorCraft 適合製作標誌、圖示、海報和地圖**，支援漸層網格、影像描繪，以及在同一個檔案中使用多個畫板。它沒有提供給客戶審閱的連結，也無法根據文字描述繪圖。\n\nSVG-Edit 支援形狀、曲線、文字、圖層和漸層。它無法從一個形狀中挖除另一個形狀、描繪圖片，也無法處理多個畫板。\n\nInkscape 適合製作可編輯的 SVG 和多頁繪圖。我們在 Linux 上測試了它。"
     },
     "cmp:illustrator:takeaway": {
-      "h": "44f61d158a0a",
-      "t": "若交付的是 PDF 或 SVG，**請選 VectorCraft 做標誌、圖示、海報和地圖**。它能開啟許多舊版 .ai 檔案，但當客戶需要可編輯的 .ai 檔案回傳，或需日常使用手寫板時，仍需要 Illustrator。\n\n需要可編輯的 SVG 和多頁圖稿時，請選 Inkscape。若只是偶爾修補圖示中的顏色、曲線或文字，請用 SVG-Edit。\n\nSVG-Edit 的維護者已宣布正在尋找接手者，因此長期維護狀況不明。"
+      "h": "aa590cbe3b28",
+      "t": "若交付的是 PDF 或 SVG，**請選 VectorCraft 做標誌、圖示、海報和地圖**。其開發者表示它能開啟許多 .ai 檔案，但當客戶需要可編輯的 .ai 檔案回傳，或需日常使用手寫板時，仍需要 Illustrator。\n\n需要可編輯的 SVG 和多頁圖稿時，請選 Inkscape。若只是偶爾修補圖示中的顏色、曲線或文字，請用 SVG-Edit。\n\nSVG-Edit 的維護者已宣布正在尋找接手者，因此長期維護狀況不明。"
     },
     "cmp:illustrator:method": {
       "h": "4b9ef7cda625",
@@ -699,6 +699,10 @@
     "orig:illustrator:win.alt": {
       "h": "e9645ce91f5f",
       "t": "Adobe Illustrator，畫面顯示山湖海報上選取了一艘帆船，圖層面板已開啟"
+    },
+    "orig:illustrator:ch[0].fit": {
+      "h": "abfa6d279424",
+      "t": "適合可匯入 Illustrator 檔案的免費向量設計工作（若不介意閉源）。需要免費的 Canva 帳號"
     }
   }
 }

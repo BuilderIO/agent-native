@@ -73,16 +73,16 @@
       "t": "**您可以在 Memos 之外讀取檔案。**匯出格式會將筆記存成 Markdown 檔案，並將附件分開儲存。"
     },
     "rev:memos:v.bad[0]": {
+      "h": "5ab98dfe40d0",
+      "t": "**長筆記需要修改設定。** 預設情況下每則備忘錄上限為 8 KiB，管理員可以提高這個限制。"
+    },
+    "rev:memos:v.bad[1]": {
       "h": "b0bc4fe76650",
       "t": "**家庭清單繼續留在 Apple Notes。**有位 Memos 使用者表示，獲分享檢查清單的人無法勾選項目。"
     },
-    "rev:memos:v.bad[1]": {
+    "rev:memos:v.bad[2]": {
       "h": "6be491507c0b",
       "t": "**請選擇您信任的伺服器。** 即使是標記為私人內容的筆記，伺服器營運者也能讀取；自行架設則需要管理更新和備份。"
-    },
-    "rev:memos:v.bad[2]": {
-      "h": "e2ba5e96b6cc",
-      "t": "**Apple Notes 封存檔無路可入。**Memos 的匯入頁面只接受它自己的 ZIP 備份，並拒絕了我們的 Apple Notes Markdown 檔案。"
     },
     "rev:memos:perf": {
       "h": "b1ae652c95e6",
@@ -544,21 +544,21 @@
       "h": "d4b805380569",
       "t": "帶有 Tags 側邊欄的 Memos 完整時間軸動態中，點選 #garden 會把動態篩選到只剩 Balcony garden 清單這一條筆記，然後再次點選 #garden 即恢復全部筆記"
     },
-    "rev:memos:story:find-a-note.clip.alt": {
-      "h": "c9f13d5311af",
-      "t": "Memos 動態顯示三條虛構筆記，在 Search 中輸入 notebook 會篩選到兩條相符筆記並標示 notebook，然後移除篩選條件即恢復全部三條筆記"
-    },
     "rev:memos:story:look-after-memos.clip.alt": {
-      "h": "1ed528be868a",
-      "t": "本機 loopback 中的 Memos 26.11.3 有一篇虛構的 Weekend camping pack list 備忘錄，從其時間戳開啟備忘錄詳情會在這台自己的伺服器上顯示 Edit、Write a comment 和 Share 操作，然後 Home 即回到時間軸"
+      "h": "0148243b8619",
+      "t": "在 Memos 中開啟筆記會顯示編輯、評論與分享選項。"
     },
     "rev:memos:story:capture-and-platforms.clip.alt": {
-      "h": "f607c64f4158",
-      "t": "本機 loopback 中的 Memos 26.11.3 有一篇虛構的 Weekend camping pack list 備忘錄，從時間戳開啟其詳情並展開 Share 會顯示 Copy Link、Share as image 和 Manage share links 且不建立連結，然後 Home 即回到時間軸"
+      "h": "96e9a0f5e94d",
+      "t": "Memos 可讓您以圖片或連結分享筆記。"
     },
     "rev:memos:quickTake": {
       "h": "4ff22562c05d",
       "t": "用 **Memos** 寫快速的個人筆記。若每個人都需要勾選條目，共享清單請放在別處。"
+    },
+    "rev:memos:v.bad[3]": {
+      "h": "e2ba5e96b6cc",
+      "t": "**Apple Notes 封存檔無路可入。**Memos 的匯入頁面只接受它自己的 ZIP 備份，並拒絕了我們的 Apple Notes Markdown 檔案。"
     }
   }
 }

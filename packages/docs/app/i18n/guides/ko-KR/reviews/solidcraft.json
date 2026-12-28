@@ -45,8 +45,8 @@
       "t": "**SolidCraft는 출력할 부품을 계획하는 신규 제작에 잘 맞습니다.** 스케치는 편집 가능하게 유지되며 STL, 3MF, 다중 뷰 도면을 내보냅니다.\n\n취미 프로젝트의 경우 SOLIDWORKS는 연간 $48짜리 Makers 에디션도 제공합니다. 상용 SOLIDWORKS는 네이티브 Makers 파일을 열 수 없습니다.\n\n**고객이 스케치나 어셈블리를 수정해야 한다면 SOLIDWORKS를 유지하세요.** STEP 사본은 설계 이력을 남기지 않습니다.\n\n밀링용 절삭을 계획해야 한다면 SOLIDWORKS는 구독에 기본 밀링 기능을 포함합니다. FreeCAD는 그 작업에 쓸 수 있는 무료 옵션입니다."
     },
     "rev:solidcraft:feedback": {
-      "h": "2b4360fb678d",
-      "t": "SolidCraft 0.69.1을 SOLIDWORKS Design Standard와 비교했습니다. 단축키, 도면 시트, 데스크톱 채팅은 SolidCraft 문서를 참고했습니다."
+      "h": "37000571f7df",
+      "t": "SolidCraft 0.69.1을 SOLIDWORKS Design Standard와 비교했습니다. Mac에서 Agent-Native 0.2.2439와 SolidCraft 0.62.0의 Codex로 부품을 만들어 보았습니다. 채팅이 디자인을 볼 수는 있었지만 변경할 도구가 없었습니다. 단축키, 도면 시트, 데스크톱 채팅은 SolidCraft 문서를 참고했습니다."
     },
     "rev:solidcraft:desc": {
       "h": "a94af6c76380",
@@ -81,8 +81,8 @@
       "t": "**밀링에는 다른 도구가 필요합니다.** SOLIDWORKS는 구독 시 기본 밀링 기능을 제공하지만, SolidCraft는 가공 기능을 로드맵에 포함하고 있습니다."
     },
     "rev:solidcraft:perf": {
-      "h": "c3f52fcdce09",
-      "t": "**SolidCraft는 Windows에서 큰 모델을 열고, 부품을 이동하고, 모델을 내보내는 모든 작업에서 가장 빨랐습니다.** SOLIDWORKS는 FreeCAD보다 모델을 열고 부품을 더 빨리 이동했지만, FreeCAD가 내보내기는 훨씬 빨랐습니다. 이 모델에는 동일한 부품이 많이 사용되어 다른 설계에서는 결과가 달라질 수 있습니다."
+      "h": "6e5d10d8cab3",
+      "t": "**SolidCraft는 Windows에서 큰 모델을 열고, 부품을 이동하고, 모델을 내보내는 모든 작업에서 가장 빨랐습니다.** SOLIDWORKS는 FreeCAD보다 모델을 열고 부품을 더 빨리 이동했지만, FreeCAD가 내보내기는 훨씬 빨랐습니다. 이 모델에는 동일한 부품이 많이 사용되어 다른 설계에서는 결과가 달라질 수 있습니다.\n\nFreeCAD의 부품 이동은 처음 한 번만 느렸고, 이전 Mac 테스트에서는 같은 파일을 약 8초 만에 열었습니다."
     },
     "rev:solidcraft:method[0][0]": {
       "h": "df3c66419458",
@@ -213,12 +213,12 @@
       "t": "AI가 부품 설계를 도와줄 수 있나요?"
     },
     "rev:solidcraft:story:build-with-ai.b[0].t[0]": {
-      "h": "02f6a9f5125b",
-      "t": "**Get으로 설치한 버전에서는 SolidCraft의 내장 채팅 기능이 비활성화되어 있었습니다.** 한 사용자는 연필 스케치 사진과 설명을 Codex에 입력해 3D 모델을 받았습니다."
+      "h": "6a3740e5123f",
+      "t": "**Agent-Native의 채팅으로는 부품을 만들지 못했습니다.** 디자인을 볼 수는 있었지만 변경할 도구가 없었습니다. SolidCraft의 내장 어시스턴트는 비활성화되어 있었습니다."
     },
     "rev:solidcraft:story:build-with-ai.b[1].t[0]": {
-      "h": "43ed8fa54d2f",
-      "t": "데스크톱 앱에서 "
+      "h": "bf0a665e02e4",
+      "t": "SolidCraft 자체 데스크톱 앱에서 "
     },
     "rev:solidcraft:story:build-with-ai.b[1].t[1]": {
       "h": "94b740d182ac",
@@ -229,8 +229,8 @@
       "t": ". 요청 한 번으로 적용한 변경 사항은 모두 실행 취소할 수 있습니다."
     },
     "rev:solidcraft:story:build-with-ai.b[2].t[0]": {
-      "h": "e7d68a8fb270",
-      "t": "저희는 Agent-Native 자체 채팅에서 부품을 만들어 보거나 AI가 생성한 부품의 치수를 확인해 보지 않았습니다."
+      "h": "81536e8f9ccf",
+      "t": "한 사용자는 연필 스케치와 설명 한 문단을 Codex에 입력해 3D 모델로 만들었다고 보고했습니다. 해당 부품의 치수는 확인해 보지 않았습니다."
     },
     "rev:solidcraft:story:3d-printing.heading": {
       "h": "6127fee7e1e3",
@@ -361,8 +361,8 @@
       "t": "한 사용자는 연필 스케치와 짧은 설명으로 **3D 모델을 만들었습니다**. 다른 사용자는 SolidCraft로 집에서 출력할 부품을 만들었습니다."
     },
     "rev:solidcraft:rep:fb[1].miss": {
-      "h": "7dd400f60967",
-      "t": "한 사용자는 SolidCraft에서 **버그와 속도 저하**를 겪은 뒤 FreeCAD를 더 선호했습니다."
+      "h": "7793f32d2e9c",
+      "t": "한 사용자는 SolidCraft에서 **버그와 속도 저하**를 겪은 뒤 FreeCAD를 더 선호했지만, 큰 파일 하나에서는 세 앱 중 SolidCraft가 가장 빨랐습니다."
     },
     "rev:solidcraft:rep:fb[1].q[0].text": {
       "h": "1f0fff9737e4",
@@ -401,8 +401,8 @@
       "t": "SLDPRT 부품이나 SLDASM 어셈블리의 STEP 사본을 요청하세요."
     },
     "rev:solidcraft:note:ai-assistant": {
-      "h": "4e71f840ec94",
-      "t": "SolidCraft의 내장 채팅은 별도의 데스크톱 앱이 필요합니다. 저희는 Agent-Native 자체 채팅으로 부품을 제작해 보지 않았습니다. SOLIDWORKS는 프롬프트로 구멍을 추가하고 STEP 및 IGES 부품을 편집 가능한 상태로 만드는 어시스턴트를 소개하지만, 설명만으로 부품 전체를 만드는지는 확인하지 못했습니다."
+      "h": "f072034d97d9",
+      "t": "Agent-Native의 채팅은 디자인을 볼 수는 있었지만 부품을 만들지 못했습니다. SolidCraft 자체 어시스턴트는 별도의 데스크톱 앱이 필요합니다. SOLIDWORKS는 프롬프트로 구멍을 추가하고 STEP 및 IGES 부품을 편집 가능한 상태로 만드는 어시스턴트를 소개하지만, 설명만으로 부품 전체를 만드는지는 확인하지 못했습니다."
     },
     "rev:solidcraft:note:machining": {
       "h": "f7931d842743",
@@ -597,8 +597,8 @@
       "t": "SolidCraft에서 구멍이 있는 플레이트입니다. Check bed fit에서는 부품이 여섯 가지 위치 모두에서 프린터 베드에 맞는 것으로 표시됩니다. 간격을 25 mm로 변경한 뒤 대화 상자가 닫힙니다."
     },
     "rev:solidcraft:story:revise-a-part.clip.alt": {
-      "h": "f0f907738db2",
-      "t": "SolidCraft 웹 앱이 Sample Plate의 Holes 스케치를 편집하고 볼트 구멍 하나의 지름을 10.10 mm에서 16.00 mm로 변경하여 3D 플레이트가 다시 구축되도록 한 다음 원래 크기로 되돌립니다"
+      "h": "06c3b995cee5",
+      "t": "SolidCraft 스케치에서 구멍 크기가 바뀝니다. 스케치를 마치기 전에 편집이 실행 취소됩니다."
     },
     "rev:solidcraft:story:inspect-a-section.clip.alt": {
       "h": "c2f9cf3ad4cd",

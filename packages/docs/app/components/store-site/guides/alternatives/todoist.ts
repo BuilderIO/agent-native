@@ -12,7 +12,7 @@ export const todoistAlternatives: AlternativesGuide = {
   quickTake:
     "Choose **Super Productivity** to bill by the hour and plan around estimates. Use **Vikunja** for shared projects on your own server. Keep **Todoist** for phone-first lists already shared.",
   overview:
-    "Super Productivity adds a timer and a plan for each day, and keeps your tasks on your own devices. Vikunja supports shared projects with other people.\n\nSuper Productivity’s official Mac app kept our due dates. The Todoist importer didn’t open in our Store version. Vikunja lost four of six dates when we used a CSV file.",
+    "Super Productivity adds a timer and a plan for each day, and keeps your tasks on your own devices. Vikunja supports shared projects with other people.\n\nSuper Productivity’s official Mac app kept our due dates. The Todoist importer didn’t open in Agent-Native. If you move to Vikunja by CSV, check your due dates after importing.",
   original: {
     intro:
       "Todoist turns a plain typed sentence into **a repeating task with the date already set**.",
@@ -238,7 +238,7 @@ export const todoistAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Can Vikunja import my Todoist account?",
-            a: "On a self-hosted server, Vikunja’s Todoist importer is off by default. The server administrator needs to register it with Todoist and enable it. We tried CSV instead. Even after we matched the columns, some due dates disappeared and priorities were reversed.",
+            a: "On a self-hosted server, Vikunja’s Todoist importer is off by default. The server administrator needs to register it with Todoist and enable it. We tried CSV instead. Even after we matched the columns, no due date arrived right and priorities were reversed. Todoist’s export causes part of that loss.",
             sources: [
               ["Vikunja’s guide", "https://vikunja.io/docs/config-options/"],
               ["Vikunja’s guide", "https://vikunja.io/help/import-and-export/"],
@@ -277,7 +277,7 @@ export const todoistAlternatives: AlternativesGuide = {
         {
           app: "Super Productivity",
           cells: [
-            { status: "missing", text: "Unavailable in the Store version" },
+            { status: "missing", text: "Unavailable in Agent-Native" },
             { status: "missing", text: "Can’t read CSV files" },
             "The official Mac app kept our tasks and dates. **Sections, reminders and attachments stay behind**, according to the import guide.",
           ],
@@ -286,13 +286,13 @@ export const todoistAlternatives: AlternativesGuide = {
           app: "Vikunja",
           cells: [
             { status: "partial", text: "Setup required" },
-            { status: "partial", text: "Some dates lost" },
+            { status: "partial", text: "Due dates lost or wrong" },
             "The server administrator must set up direct import. With CSV, **check dates and priorities** even if you mapped the columns yourself.",
           ],
         },
       ],
     },
-    body: "**Seven tasks became eleven rows in Vikunja.** Only two of six due dates survived, and the priorities were reversed. We didn’t test Vikunja’s direct Todoist importer.",
+    body: "**Check your due dates after importing a CSV into Vikunja.** Dates can disappear or shift a day early, and priorities can reverse. We didn’t try the direct Todoist importer.",
     evidence: {
       label: "Vikunja’s guide to import and export",
       href: "https://vikunja.io/help/import-and-export/",

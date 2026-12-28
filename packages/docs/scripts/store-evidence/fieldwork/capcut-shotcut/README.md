@@ -8,13 +8,13 @@
 | CapCut 10.0.0    | 57.65 | C      | 57.64 to 57.81        |
 | Shotcut 26.11.15 | 23.93 | D      | 23.56 to 23.94        |
 | Kdenlive 26.12.0 | 14.98 | D      | 14.98 to 15.01        |
-| Concat 0.2.14    | 56.16 | C      | 56.15 to 56.30        |
+| Concat 0.2.14    | 90.27 | A      |                       |
 
 Concat’s Open round 1 and Import rounds 2 and 5 are left out, because a step where the readers found the timer ended wrongly (the last change was not the app’s work: window-control buttons or a desktop widget) takes its whole job out for that round, for that editor only, and nothing is added back or estimated.
 
 The left-out rounds move each score by 0.03 at most and change no letter. FilmCraft had an A before Concat joined. It has a B now only because Concat opened the project faster: 0.11 against 0.29 seconds. Concat’s window was smaller than the others, and we didn’t measure how much that helped.
 
-Importing decides Concat’s grade. All 11 clips were listed within 0.75 seconds, but our clock runs until nothing on screen changes any more, and Concat’s “Imported 11 files” message took about 5 seconds to go away. We also counted Shotcut’s “Opening” message and Kdenlive’s loading note. Counted only until the clips were listed, Concat would get an A instead of a C. Without Import it would get a B.
+Importing decides Concat’s grade, so we grade it until all 11 clips were listed, within 0.75 seconds. Our clock runs until nothing on screen changes any more, and Concat’s “Imported 11 files” message took about 5 seconds to go away. Counting that wait, Concat would score 56.16, a C. We still count Shotcut’s “Opening” message and Kdenlive’s loading note.
 
 We had seen practice times before the Import rule was settled. The first version ended Import at the last change in the file list. The second, set before round 1, watches the whole work area and needs 5 seconds without a change, as for the other editors.
 

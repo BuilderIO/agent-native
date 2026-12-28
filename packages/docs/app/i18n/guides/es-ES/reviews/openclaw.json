@@ -41,16 +41,16 @@
       "t": "**La versión que instalas aquí desactiva las tareas programadas y las apps de chat; la descarga propia de OpenClaw incluye ambas.** Manus explica cómo editar presentaciones y sitios web en la app, pero en la guía de OpenClaw no aparece un editor comparable."
     },
     "rev:openclaw:takeaway": {
-      "h": "b2c948461aa5",
-      "t": "**Elige la versión completa de OpenClaw si quieres gestionar tú mismo las tareas recurrentes.** Los costes de los modelos alojados varían mucho según el modelo, desde unos 25¢ a la semana con un modelo económico hasta unos $500 en el primer día de un usuario con un modelo caro.\n\n**Quédate con Manus si necesitas que el trabajo continúe mientras tu portátil está en suspensión** y no tienes otro ordenador que dejar encendido. Manus los ejecuta en la nube."
+      "h": "ef68ba2bdb75",
+      "t": "**Elige la descarga propia de OpenClaw para tareas recurrentes.** La edición de Agent-Native desactiva la programación de tareas. Los costes de los modelos alojados varían mucho según el modelo, desde unos 25¢ a la semana con un modelo económico hasta unos $500 en el primer día de un usuario con un modelo caro.\n\n**Quédate con Manus si necesitas que el trabajo continúe mientras tu portátil está en suspensión** y no tienes otro ordenador que dejar encendido. Manus los ejecuta en la nube."
     },
     "rev:openclaw:feedback": {
       "h": "39d7f9a65e2e",
       "t": "La tabla de funciones se basa tanto en la documentación de ambas empresas como en los ajustes públicos de la versión Agent-Native de OpenClaw. Los chats sobre la factura y el viaje son ejemplos de OpenClaw. Las imágenes de Manus provienen de sus guías."
     },
     "rev:openclaw:activity": {
-      "h": "3f78e3363905",
-      "t": "**El código público de OpenClaw cambió más de 7.000 veces al mes** entre junio y noviembre de 2026. El gráfico incluye cambios automatizados en el proyecto original. La nota de Desarrollo cuenta los meses con una versión publicada y fechada."
+      "h": "557e5bd2b0d8",
+      "t": "**El código público de OpenClaw cambió más de 7.000 veces al mes** entre junio y noviembre de 2026."
     },
     "rev:openclaw:desc": {
       "h": "371fec7b3272",
@@ -341,8 +341,8 @@
       "t": "¿Es seguro OpenClaw?"
     },
     "rev:openclaw:qa[0][1]": {
-      "h": "66f3b810f349",
-      "t": "**Usa un ordenador o una cuenta de usuario separados y expón solo los archivos que necesita.** Está documentado que “Read only” bloquea la edición de archivos y los comandos en ese chat, mientras que las tareas programadas usan permisos separados."
+      "h": "cb6a1888f797",
+      "t": "**Usa un ordenador o una cuenta de usuario separados y expón solo los archivos que necesita.** Lee cualquier skill de terceros antes de activarla. Puede incluir scripts. Está documentado que “Read only” bloquea la edición de archivos y los comandos en ese chat, mientras que las tareas programadas usan permisos separados."
     },
     "rev:openclaw:qa[0][2]": {
       "h": "6acd1f1ad09b",

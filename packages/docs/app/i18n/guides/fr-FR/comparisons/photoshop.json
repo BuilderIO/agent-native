@@ -333,8 +333,8 @@
       "t": "Compositor ouvrira-t-il tous mes PSD ?"
     },
     "alt:photoshop:app:compositor.rev.qa[1].a": {
-      "h": "834b3b982978",
-      "t": "Compositor 2.1.1 a refusé nos PSD 32 bits et aplati les objets dynamiques dans les deux petits exemples qui en contenaient. Lisez les avertissements d’importation avant de travailler sur une copie.\n\nLe code accepte les fichiers RGB ou CMJN en 8 bits et 16 bits, mais refuse les niveaux de gris. Le README n’indique toujours que la prise en charge du RGB 8 bits."
+      "h": "c8947b261774",
+      "t": "**Non.** Compositor a refusé nos PSD 32 bits et aplati les Smart Objects dans les deux exemples qui en contenaient. Vérifiez les avertissements d'importation et conservez votre PSD d'origine."
     },
     "alt:photoshop:app:compositor.rev.qa[1].sources[0]": {
       "h": "c847bd470969",
@@ -353,8 +353,8 @@
       "t": "Compositor peut-il retoucher les photos RAW ?"
     },
     "alt:photoshop:app:compositor.rev.qa[2].a": {
-      "h": "b6d67438dd2f",
-      "t": "Compositor documente le développement RAW, mais nous n’avons pas ouvert de fichier RAW. Dans Compositor 1.9.5 pour Mac, nous avons utilisé le filtre Camera Raw sur une image synthétique. Régler Exposure sur +1 a éclairci les pixels exportés et −1 les a assombris. À zéro et après Undo, les pixels correspondaient à l’original."
+      "h": "62632a019381",
+      "t": "**Oui.** Sur Mac, ouvrez le fichier RAW avec Compositor, ajustez l’exposition dans Develop et importez-le pour continuer à le modifier. Cela a fonctionné avec un fichier .ARW d’un Sony A7 III."
     },
     "alt:photoshop:app:compositor.rev.qa[2].sources[0]": {
       "h": "699856419c03",
@@ -457,16 +457,16 @@
       "t": "Affiche Riviera avec les mêmes calques dans Photoshop"
     },
     "orig:photoshop:ch[0].fit": {
+      "h": "ac90e3857fc0",
+      "t": "pour modifier un PSD et livrer une image finie. Le seul texte modifiable de notre affiche s’est transformé en pixels lorsque nous l’avons réexportée en PSD. Affinity est gratuit pour les particuliers, à code source fermé et nécessite un compte Canva. L’IA générative nécessite un forfait premium"
+    },
+    "orig:photoshop:ch[1].fit": {
       "h": "3ef03d63a654",
       "t": "pour modifier des images dans un navigateur sans rien installer"
     },
-    "orig:photoshop:ch[1].fit": {
-      "h": "71358098e51e",
-      "t": "pour le dessin et la peinture numérique"
-    },
     "orig:photoshop:perf.summary": {
-      "h": "6067ec3fa046",
-      "t": "**Compositor a ouvert un gros PSD et enregistré un PNG plus tôt que Photoshop** sur un Mac. Dans un autre test sur Mac avec un fichier plus petit, Photoshop a été le plus rapide face à GIMP et PhotoCraft."
+      "h": "4fcb925bd71a",
+      "t": "**Compositor a ouvert un gros PSD et enregistré un PNG plus tôt que Photoshop** sur un Mac. Dans un autre test sur Mac avec un fichier plus petit, Photoshop a battu GIMP et PhotoCraft."
     },
     "orig:photoshop:perf.scope": {
       "h": "b5b2bf470a5c",
@@ -787,6 +787,10 @@
     "cmp:photoshop:add[1].gn[Compositor]": {
       "h": "3125940ea1ef",
       "t": "Cette comparaison porte sur l’ouverture d’un grand PSD, l’enregistrement d’un PNG et son redimensionnement dans Compositor et Photoshop sur un même Mac."
+    },
+    "orig:photoshop:ch[2].fit": {
+      "h": "71358098e51e",
+      "t": "pour le dessin et la peinture numérique"
     }
   }
 }

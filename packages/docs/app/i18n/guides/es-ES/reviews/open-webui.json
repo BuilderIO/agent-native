@@ -105,8 +105,8 @@
       "t": "Comprobamos qué funciones ofrecen las aplicaciones. La calidad de una respuesta depende del modelo que elija."
     },
     "rev:open-webui:method[3][0]": {
-      "h": "452183266835",
-      "t": "El gráfico de actividad cuenta los cambios de código. La nota de Desarrollo cuenta los meses en los que se publicó una versión de la aplicación con fecha."
+      "h": "d1a5366dce5b",
+      "t": "El gráfico de actividad cuenta los cambios de código."
     },
     "rev:open-webui:method[4][0]": {
       "h": "03e9926f9894",
@@ -149,8 +149,8 @@
       "t": "10 de 10 chats de muestra"
     },
     "rev:open-webui:compat.table.row[0].c[1]": {
-      "h": "a59a4b036325",
-      "t": "Descomprime tu exportación y selecciona conversations.json en Settings → Data Controls → Import Chats. Nuestra prueba solo incluyó texto."
+      "h": "3ae98a566192",
+      "t": "Solo comprobamos el texto de conversations.json."
     },
     "rev:open-webui:compat.table.row[1].c[0]": {
       "h": "e34d04022186",
@@ -649,8 +649,8 @@
       "t": "**Los diez chats de ejemplo conservaron sus títulos, ambos mensajes y quién decía qué.** Los mensajes se mantuvieron en orden. Creamos los ejemplos en el formato de archivo de ChatGPT y los importamos en Linux."
     },
     "rev:open-webui:story:bring-chats.b[1].t[0]": {
-      "h": "815436e36908",
-      "t": "Descomprime la exportación de ChatGPT y elige conversations.json en Settings → Data Controls → Import Chats. En Linux, el selector de archivos mostró el archivo JSON y ocultó el ZIP. Ambos chats de nuestra prueba separada de dos chats volvieron a abrirse tras recargar la página. No probamos archivos adjuntos."
+      "h": "acb204847c7a",
+      "t": "Descomprime la exportación de ChatGPT y elige conversations.json en Settings → Data Controls → Import Chats. En otra prueba, los dos chats importados seguían ahí al recargar la página."
     },
     "rev:open-webui:story:bring-chats.b[2].img[0].alt": {
       "h": "9d065c737d4d",

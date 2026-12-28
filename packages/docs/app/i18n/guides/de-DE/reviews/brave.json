@@ -101,8 +101,8 @@
       "t": "Eine erfundene Notizseite für ein Picknick am Hafen in Brave. Die Seite scrollt an farbigen Karten vorbei nach unten, hält kurz an und scrollt dann wieder nach oben."
     },
     "rev:brave:perf": {
-      "h": "a56643c261a0",
-      "t": "**Zen zeichnete eine Seite mit Miniaturansichten viel schneller als Chrome oder Brave** und fertigte auch das lange Handbuch und die große Tabelle als Erster fertig. Chrome und Brave lagen bei allen drei Aufgaben eng beieinander."
+      "h": "80b89a621d60",
+      "t": "**Zen erledigte alle drei Aufgaben schneller als Chrome und Brave.** Der größte Abstand zeigte sich beim Zeichnen von Miniaturen."
     },
     "rev:brave:method[0][0]": {
       "h": "cf1ef947663f",
@@ -365,8 +365,8 @@
       "t": "Funktioniert Netflix?"
     },
     "rev:brave:qa[4][1]": {
-      "h": "b283f0e04a0c",
-      "t": "**Schalten Sie für geschützte Videos Widevine ein.** Danach lief ein geschütztes Testvideo in Brave 1.101.68 auf einem Mac. Netflix selbst haben wir nicht ausprobiert."
+      "h": "5ffe79e18ec5",
+      "t": "**Aktivieren Sie Widevine für geschützte Videos.** Unser geschützter Clip lief, Netflix selbst haben wir aber nicht getestet."
     },
     "rev:brave:qa[4][2]": {
       "h": "49309385a3e5",

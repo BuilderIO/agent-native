@@ -41,8 +41,8 @@
       "t": "**Considere quais grupos de pessoas você quer acompanhar.** O plano gratuito do PostHog permite salvar grupos com base no que as pessoas fizeram, como visitar a página de cadastro sem concluir o processo. O Amplitude lista grupos salvos no Plus.\n\nO plano gratuito do PostHog inclui jornadas básicas. Os recursos avançados, como agrupar páginas semelhantes, exigem um plano pago. Confira se a visualização básica mostra a jornada que você quer acompanhar."
     },
     "rev:posthog:takeaway": {
-      "h": "bb1966e9644c",
-      "t": "**Escolha o PostHog se os engenheiros investigam problemas no fluxo de cadastro.** Eles podem conferir gravações, atribuir erros e testar uma correção com um sinalizador de recurso.\n\nAntes de trocar, estime o custo com base na proporção de eventos associados a pessoas identificadas.\n\n**Continue com o Amplitude se a equipe já depende dos painéis dele** e o plano gratuito atende às suas necessidades. Você pode gravar mais visitas de graça e não precisa recriar esses gráficos."
+      "h": "f7a0171141fc",
+      "t": "**Escolha o PostHog se os engenheiros investigam problemas no fluxo de cadastro.** Eles podem conferir gravações, atribuir erros e testar uma correção com um sinalizador de recurso.\n\nAntes de trocar, estime o custo com base na proporção de eventos associados a pessoas identificadas. No PostHog auto-hospedado, todos os eventos importados mostraram a versão do sistema operacional do importador em vez da versão usada pelo visitante.\n\n**Continue com o Amplitude se a equipe já depende dos painéis dele** e o plano gratuito atende às suas necessidades. Você pode gravar mais visitas de graça e não precisa recriar esses gráficos."
     },
     "rev:posthog:feedback": {
       "h": "7005c5c2166b",
@@ -453,8 +453,8 @@
       "t": "Ambos abrem o perfil de uma pessoa e listam os eventos dela. O Amplitude os agrupa por sessão, começando pelos mais recentes. O PostHog também permite pesquisar e filtrar os eventos."
     },
     "rev:posthog:perf": {
-      "h": "9a2cd42072f0",
-      "t": "O PostHog Cloud abriu os relatórios de tendência e de retenção em cerca de 1.8 segundos cada. O Amplitude levou cerca de 3.3 segundos em cada um. O funil de três etapas levou cerca de 1.5 segundos no Amplitude e 1.8 segundos no PostHog Cloud."
+      "h": "d1c69d2ea1b9",
+      "t": "O PostHog Cloud abriu a tendência diária e o relatório de retenção mais rápido. O Amplitude abriu o funil de três etapas um pouco mais rápido."
     },
     "hl:posthog[0].text": {
       "h": "aeebf4557278",

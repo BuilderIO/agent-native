@@ -333,8 +333,8 @@
       "t": "Compositor 能打开我所有的 PSD 文件吗？"
     },
     "alt:photoshop:app:compositor.rev.qa[1].a": {
-      "h": "834b3b982978",
-      "t": "Compositor 2.1.1 无法打开我们的 32 位 PSD 文件；在两个包含智能对象的小样本中，智能对象都被合并了。请先阅读导入警告，并在副本上操作。\n\n代码支持 8 位和 16 位 RGB 或 CMYK 文件，但不支持灰度文件。README 仍只列出 8 位 RGB。"
+      "h": "c8947b261774",
+      "t": "**不行。** Compositor 拒绝了我们的 32 位 PSD 文件，并在包含 Smart Objects 的两个样本中都将其合并了。请检查导入警告并保留你的原始 PSD。"
     },
     "alt:photoshop:app:compositor.rev.qa[1].sources[0]": {
       "h": "c847bd470969",
@@ -353,8 +353,8 @@
       "t": "Compositor 能编辑 RAW 照片吗？"
     },
     "alt:photoshop:app:compositor.rev.qa[2].a": {
-      "h": "b6d67438dd2f",
-      "t": "Compositor 在文档中说明了 RAW 显影功能，但我们尚未打开过 RAW 文件。在 Mac 版 Compositor 1.9.5 中，我们对一张合成图片使用了 Camera Raw 滤镜。将 Exposure 设为 +1 会让导出的像素变亮，设为 −1 则变暗。在 0 以及执行 Undo 后，像素与原图一致。"
+      "h": "62632a019381",
+      "t": "**可以。** 在 Mac 上用 Compositor 打开 RAW 文件，在 Develop 中调整曝光，然后导入以继续编辑。这在 Sony A7 III 的 .ARW 文件上测试通过。"
     },
     "alt:photoshop:app:compositor.rev.qa[2].sources[0]": {
       "h": "699856419c03",
@@ -457,16 +457,16 @@
       "t": "Photoshop 中图层相同的 Riviera 海报"
     },
     "orig:photoshop:ch[0].fit": {
+      "h": "ac90e3857fc0",
+      "t": "适合编辑 PSD 并交付成品图像。我们将海报导出回 PSD 时，其中唯一的可编辑文字变成了像素。Affinity 对个人免费，属闭源软件，且需要 Canva 账号。生成式 AI 需要付费方案"
+    },
+    "orig:photoshop:ch[1].fit": {
       "h": "3ef03d63a654",
       "t": "适合无需安装、直接在浏览器中编辑"
     },
-    "orig:photoshop:ch[1].fit": {
-      "h": "71358098e51e",
-      "t": "适合绘画和数字绘画"
-    },
     "orig:photoshop:perf.summary": {
-      "h": "6067ec3fa046",
-      "t": "**在 Mac 上，Compositor 比 Photoshop 更早打开大型 PSD 并存好 PNG。** 在另一项使用较小文件的 Mac 测试中，Photoshop 在它与 GIMP、PhotoCraft 之间最快。"
+      "h": "4fcb925bd71a",
+      "t": "在 Mac 上，**Compositor 比 Photoshop 更早打开大型 PSD 并保存好 PNG**。在另一项使用较小文件的 Mac 测试中，Photoshop 胜过了 GIMP 和 PhotoCraft。"
     },
     "orig:photoshop:perf.scope": {
       "h": "b5b2bf470a5c",
@@ -787,6 +787,10 @@
     "cmp:photoshop:add[1].gn[Compositor]": {
       "h": "3125940ea1ef",
       "t": "本比较涵盖在同一台 Mac 上用 Compositor 和 Photoshop 打开大型 PSD、保存 PNG 并调整其大小。"
+    },
+    "orig:photoshop:ch[2].fit": {
+      "h": "71358098e51e",
+      "t": "适合绘画和数字绘画"
     }
   }
 }

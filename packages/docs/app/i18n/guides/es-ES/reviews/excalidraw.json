@@ -57,20 +57,20 @@
       "t": "¿Puede un compañero editar el PNG que enviaste? En **Excalidraw**, depende de si incrustaste la escena."
     },
     "rev:excalidraw:v.good[0]": {
+      "h": "555a465df623",
+      "t": "**Los invitados se unen mediante un enlace y dibujan sin cuenta.**"
+    },
+    "rev:excalidraw:v.good[1]": {
       "h": "4b5cfbc59391",
       "t": "**Empieza con un esquema.** Convierte un diagrama de flujo breve de Mermaid en formas que puedes editar."
     },
-    "rev:excalidraw:v.good[1]": {
+    "rev:excalidraw:v.good[2]": {
       "h": "c9252bcad33f",
       "t": "**Destaca una decisión.** Cambia el color y el contorno de un solo cuadro sin modificar el estilo de todo el diagrama."
     },
-    "rev:excalidraw:v.good[2]": {
+    "rev:excalidraw:v.good[3]": {
       "h": "835b33fd8dac",
       "t": "**Comparte una copia estática.** Las exportaciones PNG y SVG permiten ver el diagrama sin abrir el editor."
-    },
-    "rev:excalidraw:v.good[3]": {
-      "h": "1077e26aa124",
-      "t": "**Retoma el trabajo donde lo dejaste.** Un cuadro movido y sus flechas conectadas permanecieron en su sitio después de recargar la página."
     },
     "rev:excalidraw:v.bad[0]": {
       "h": "762f7a76d504",
@@ -568,10 +568,6 @@
       "h": "ce34a9f90f87",
       "t": "Excalidraw reabrió un tablero concurrido casi al instante desde el navegador. Miro lo cargó por internet en poco más de tres segundos. Los tableros más pequeños pueden sentirse mucho más parecidos."
     },
-    "rev:excalidraw:story:arrows-stay-attached.clip.alt": {
-      "h": "7b1af0df49ff",
-      "t": "El lienzo de Excalidraw con cuadros Draft, Review y Publish donde arrastrar el cuadro Review hacia abajo estira ambas flechas vinculadas para que sigan unidas a él, y luego Undo devuelve Review y ambas flechas a su sitio"
-    },
     "rev:excalidraw:story:many-drawings.clip.alt": {
       "h": "ef890eae25c7",
       "t": "La aplicación web de Excalidraw con un diagrama Draft, Review y Publish donde se abre el diálogo Save to mostrando las opciones Save to disk, Shareable link y Excalidraw+, y luego Escape cierra el diálogo de vuelta al diagrama"
@@ -583,6 +579,10 @@
     "rev:excalidraw:quickTake": {
       "h": "882c939979ab",
       "t": "Elige **Excalidraw** para bocetos compartidos rápidos. Los talleres gratuitos necesitan otra forma de votar y llevar el tiempo."
+    },
+    "rev:excalidraw:v.good[4]": {
+      "h": "1077e26aa124",
+      "t": "**Retoma el trabajo donde lo dejaste.** Un cuadro movido y sus flechas conectadas permanecieron en su sitio después de recargar la página."
     }
   }
 }

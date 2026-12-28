@@ -6,7 +6,7 @@ export const dbdiagramIoAlternatives: AlternativesGuide = {
   slug: "dbdiagram-io",
   lead: "**Rename a column in drawDB and an index can still point to the old name**, even after you save.",
   quickTake:
-    "**dbdiagram.io** for small teams, VS Code, and publishing. **drawDB** for solo typing with free SQL. **ChartDB** for SQL in, SQL out workflows.",
+    "**dbdiagram.io** for small teams, VS Code, and publishing. **drawDB** for new designs you type in DBML and export to SQL for free. **ChartDB** for SQL in, SQL out workflows.",
   overview:
     "ChartDB can start from SQL or a live database and write SQL without an account. For teams editing the same diagram, a dbdiagram.io Personal Pro subscriber can invite up to four free editors.",
   compatibility: {
@@ -14,7 +14,7 @@ export const dbdiagramIoAlternatives: AlternativesGuide = {
       "Can you edit a diagram in drawDB or ChartDB and take it back to dbdiagram.io?",
     table: {
       takeaway:
-        "The grades measure different things: drawDB on the round trip, ChartDB only on opening files. Keep your original DBML beside any copy you move.",
+        "Both grades count the same 10 published designs, opening only. Keep your original DBML beside any copy you move.",
       columns: [
         "DBML from dbdiagram.io",
         "Saving and reopening",

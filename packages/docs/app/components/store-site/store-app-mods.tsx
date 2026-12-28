@@ -20,7 +20,8 @@ export function ModHost({ mod }: { mod: { app: string; id: string } }) {
   const path = useStorePath();
   const host = apps.find((item) => item.id === mod.app);
   if (!host) return <StoreMods appId={mod.app} current={mod} />;
-  const product = listingCopy(host.id)?.alternative;
+  const listing = listingCopy(host.id);
+  const product = !listing?.leadWithSummary && listing?.alternative;
   const summary = listingText(host.id, t).summary;
   return (
     <div className="mt-4 flex min-w-0 flex-col gap-10 border-t border-solid border-[var(--b-border-subtle)] pt-8">

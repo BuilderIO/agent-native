@@ -2,7 +2,6 @@ import {
   clipSlide,
   wordcraftAlign,
   wordcraftItalic,
-  wordcraftList,
   wordcraftReport,
 } from "../clips";
 import type { AlternativesGuide } from "../types";
@@ -128,7 +127,6 @@ export const googleDocsAlternatives: AlternativesGuide = {
         clipSlide(wordcraftReport),
         clipSlide(wordcraftItalic),
         clipSlide(wordcraftAlign),
-        clipSlide(wordcraftList),
         {
           src: "/store-preview/guides/word/contract-wordcraft.webp",
           alt: "A photography contract with tracked changes and comments in WordCraft",
@@ -308,7 +306,7 @@ export const googleDocsAlternatives: AlternativesGuide = {
     },
     onlyoffice: {
       intro:
-        "ONLYOFFICE is a free office suite for your computer that can also **connect to a cloud service or your own server**.",
+        "ONLYOFFICE is a free office suite for your computer that can also **connect to its maker’s free cloud (2 GB) or your own server**.",
       slides: [
         {
           src: "/store-preview/guides/word/report-onlyoffice.webp",
@@ -507,7 +505,7 @@ export const googleDocsAlternatives: AlternativesGuide = {
       caption:
         "PDF page counts come from 22 published Word files (GenOffice finished 21). Get installs WordCraft’s web edition, which wasn’t in that count.",
     },
-    body: "**Settle comments and suggestions first.** We haven’t tested how well they carry over in a download.",
+    body: "**Comments and suggestions can come along.** In our test, a comment, a suggested insertion and a suggested deletion still worked in all four apps. We didn’t try replies or resolved comments, so settle those first.",
     evidence: {
       label: "Google on downloading a document",
       href: "https://support.google.com/docs/answer/49114",

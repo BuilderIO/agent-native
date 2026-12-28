@@ -193,8 +193,8 @@
       "t": "在 VS Code (OSS) 里你能得到什么 AI 帮助？"
     },
     "alt:cursor:app:code-server.rev.qa[0].a": {
-      "h": "9484e49c5b62",
-      "t": "**比 Cursor 少，而且要你自己拼。** 我们无法确认 Get 安装的版本包含 Copilot，所以如果你依赖它，切换前先确认。免费 Twinny 扩展接受 Mistral、DeepSeek 或 OpenRouter 的密钥，给你输入时的建议，不过那些服务商可能按使用收费。"
+      "h": "9d2f43514e71",
+      "t": "**内置 GitHub Copilot。** 我们到达了 GitHub 登录页面，但无法验证代码建议或智能体模式。免费的 Twinny 扩展也可以配合 Mistral、DeepSeek 或 OpenRouter 密钥提供建议。这些提供商可能会按用量收费。"
     },
     "alt:cursor:app:code-server.rev.qa[0].sources[0]": {
       "h": "8dffc492e80f",
@@ -357,8 +357,8 @@
       "t": "能把我的设置和扩展一起带走吗？"
     },
     "alt:cursor:compat.body": {
-      "h": "76afd7bc4e2c",
-      "t": "**Cursor Tab 和云代理留在 Cursor。** 两者都不会搬到其他编辑器。"
+      "h": "653da81afe2c",
+      "t": "**要迁移到 Microsoft 的 VS Code 吗？** 先将你的 Cursor 配置文件导出为本地文件。在 VS Code 中打开 Profiles，选择 Import Profile，然后切换到新配置文件。主题、设置和两项自定义快捷键都成功迁移了过来，但 Cursor 的 Remote Containers 扩展并未迁移。如果需要，请单独安装 Microsoft 的 Dev Containers。\n\nAgent-Native 中的 VS Code (OSS) 版本使用 Open VSX。请在该目录中查看你需要的扩展。Cursor Tab 和云代理留在 Cursor。"
     },
     "alt:cursor:compat.evidence": {
       "h": "a41d989e383b",
@@ -409,8 +409,8 @@
       "t": "Zed 有自己的扩展目录，而且扩展无法添加自定义面板，因此**有些 VS Code 扩展完全无法在 Zed 中实现**。"
     },
     "orig:cursor:win.alt": {
-      "h": "c3ff6df73305",
-      "t": "Cursor 在项目文件旁显示购物车的 JavaScript 代码"
+      "h": "cd7f3fdbe4fc",
+      "t": "Cursor 显示 cart.js 和 index.js 的 Git 更改，并在终端中显示通过的测试。"
     },
     "orig:cursor:plans": {
       "h": "40f902672f8b",
@@ -433,8 +433,8 @@
       "t": "在 Cursor 中审查代理所做的更改。"
     },
     "orig:cursor:ch[0].fit": {
-      "h": "57478d024f27",
-      "t": "如果您主要想用代理，可以在桌面应用或终端中使用"
+      "h": "fe64cef649a7",
+      "t": "如果您想使用 Cursor 所源自的编辑器，软件免费并附带有限额的免费 Copilot 套餐"
     },
     "orig:cursor:st:agents.heading": {
       "h": "279b44d2ab4b",
@@ -501,24 +501,24 @@
       "t": "Cursor"
     },
     "cmp:cursor:gridIntro": {
-      "h": "01baed81e8a9",
-      "t": "**在 Cursor 中，您可以点击页面的一部分，让它的代理进行修改。**它的 Tab 补全建议也是一些人继续使用它的原因。\n\n**Zed 允许您选择代理**，但对笔记本和测试的支持较少。对于 VS Code (OSS)，我们无法确认它是否包含 Copilot。"
+      "h": "708140b9d917",
+      "t": "**Cursor 允许你点击页面的一部分并让其智能体进行修改。** 它的 Tab 建议也是一些人继续使用它的原因。\n\n**Zed 允许你选择智能体**，但对笔记本和测试的支持较少。Agent-Native 中的 VS Code (OSS) 包含 GitHub Copilot。我们到达了 GitHub 登录页面，但无法验证代码建议或智能体模式。"
     },
     "cmp:cursor:takeaway": {
       "h": "4369f4935b2e",
       "t": "如果 Cursor 的账单不断涨，或者你反正常用 Claude Code 或 Codex，**先试 Zed**。你保留了代理，还能得到免费开源编辑器包着它们。想要眼熟的布局，**试 VS Code (OSS)**，切换前检查你的扩展。如果你每几分钟就会想念 Tab，**留在 Cursor**。\n\n**主要就想要代理？** 你可能不需要另一个编辑器。OpenCode 是免费开源编程代理，可作桌面应用或在终端运行，而且兼容多家公司的模型。\n\n不用第一天就选。这些都能打开同一个项目，所以**先试一周**再取消任何东西。"
     },
     "cmp:cursor:method": {
-      "h": "2b32190b7c13",
-      "t": "对于 VS Code (OSS)，我们对比的是 Agent-Native 版本，其运行 code-server 4.150.0。我们在 Mac 上使用内置命令在 Cursor 3.36.4 中对比了两次两个文件。Cursor 的云端智能体计半分，因为它需要更高价格的套餐。\n\n功能依据各产品的文档、源代码和扩展页面。三款编辑器按相同的 36 项功能核查，包括用户在评论中要求的功能。编辑器只要具备某项功能即得 1 分，即使该功能由免费扩展提供；部分支持得 0.5 分。\n\nCursor 的图片来自其官网。Zed 并行智能体的图片来自 Zed 官网。其他 Zed 图片由我们拍摄。VS Code (OSS) 的图片来自 Vertical Tabs 模组的页面。我们核查了 VS Code (OSS) 在 Open VSX 上的扩展列表。\n\n开发活跃度统计 2025 年 12 月至 2026 年 11 月中发布了带日期公开版本的月份。我们查看了 Cursor 的更新日志，以及 VS Code (OSS) 和 Zed 的公开发布。图表展示代码变更，不计入评级。\n\n用户反馈来自人们在公开帖子和评论中描述自身使用情况的报告。正面报告计满分，混合报告计半分。一款编辑器至少需要 3 份报告才能获得评级。\n\nClaude 起草了本指南，GPT 进行了编辑，Gemini 和 Muse 协助整理了用户报告。其厂商 Anthropic、OpenAI、Google 和 Meta 都制作了与 Cursor 竞争的编程智能体。"
+      "h": "ed4b3515bebc",
+      "t": "我们在未登录状态下计时测试了三项大文件编辑。另外，我们在登录状态下使用 Cursor 免费套餐尝试了一项编程任务。结果通过了全部四项测试。我们没有在每款编辑器中运行同一项任务，因此该项不计入速度评分。在 Mac 上，我们还在两者均未登录的状态下，将一个测试配置文件从 Cursor 3.36.4 迁移到了 Microsoft 的 VS Code 1.151.1。对于 VS Code (OSS)，我们对比的是 Agent-Native 版本，其运行 code-server 4.150.0。我们在 Mac 上使用内置命令在 Cursor 3.36.4 中对比了两次两个文件。Cursor 的云端智能体计半分，因为它需要更高价格的套餐。\n\n功能依据各产品的文档、源代码和扩展页面。三款编辑器按相同的 36 项功能核查，包括用户在评论中要求的功能。编辑器只要具备某项功能即得 1 分，即使该功能由免费扩展提供；部分支持得 0.5 分。\n\nCursor 的图片来自其官网。Zed 并行智能体的图片来自 Zed 官网。其他 Zed 图片由我们拍摄。VS Code (OSS) 的图片来自 Vertical Tabs 模组的页面。我们核查了 VS Code (OSS) 在 Open VSX 上的扩展列表。\n\n用户反馈来自人们在公开帖子和评论中描述自身使用情况的报告。正面报告计满分，混合报告计半分。一款编辑器至少需要 3 份报告才能获得评级。\n\nClaude 起草了本指南，GPT 进行了编辑，Gemini 和 Muse 协助整理了用户报告。其厂商 Anthropic、OpenAI、Google 和 Meta 都制作了与 Cursor 竞争的编程智能体。"
     },
     "cmp:cursor:row:ai.note": {
-      "h": "2fdce071550e",
-      "t": "Cursor 和 Zed 都有能够读取项目并编辑多个文件的智能体。VS Code (OSS) 不包含 Copilot。Microsoft 没有开源 Copilot 的后端服务，OSS 版本也无法通过 Microsoft 账户登录使用这些服务。"
+      "h": "9886ceb31f15",
+      "t": "Cursor 和 Zed 拥有可以读取项目并编辑多个文件的智能体。Agent-Native 中的 VS Code (OSS) 包含 GitHub Copilot。我们到达了 GitHub 登录页面，但无法验证代码建议或智能体模式。"
     },
     "cmp:cursor:row:predictions.note": {
-      "h": "eb7057f91049",
-      "t": "Cursor Tab 会预测你的下一处编辑，即使是在另一个文件中。Zed 允许你选择服务提供商。VS Code (OSS) 没有 Copilot，因此不具备自己的编辑预测功能。"
+      "h": "82f56d6df168",
+      "t": "Cursor Tab 会预测你的下一处编辑，即使是在另一个文件中。Zed 允许你选择服务提供商。我们无法确认 VS Code (OSS) 是否提供这项功能。"
     },
     "cmp:cursor:row:review-ai.note": {
       "h": "57ae7d1df9cf",
@@ -581,8 +581,8 @@
       "t": "三者都可改快捷键。如果你自己托管 code-server，你的浏览器可能拦截一些快捷键。把它装为 Chrome 网页应用就能拿回来。"
     },
     "cmp:cursor:row:models.note": {
-      "h": "a3a993f0d624",
-      "t": "Cursor Plus 提供 Grok Build 自家模型的选择。在新个人套餐上，Cursor 代理里用其他服务商需要每月 $30 的 Premium 加用量。Cursor 和 VS Code (OSS) 的建议方面，免费的 Twinny 扩展支持 Mistral、DeepSeek 和 OpenRouter。Zed 也支持多家服务商。服务商可能按使用收费。"
+      "h": "418ecd470118",
+      "t": "Cursor 3.36.4 要求我们升级到付费套餐才能使用更多模型。在新个人套餐上，Cursor 代理里用其他服务商需要每月 $30 的 Premium 加用量。Cursor 和 VS Code (OSS) 的建议方面，免费的 Twinny 扩展支持 Mistral、DeepSeek 和 OpenRouter。Zed 也支持多家服务商。服务商可能按使用收费。"
     },
     "cmp:cursor:row:rules.note": {
       "h": "4bcaaa54fd4b",
@@ -649,12 +649,12 @@
       "t": "Zed 自己通过 Ollama 之类的工具做。在 Cursor 和 VS Code (OSS) 里，叫 Cline 的免费扩展做。对 VS Code (OSS) 来说，那就是托管它的电脑。Cursor 自己的代理做不到。"
     },
     "cmp:cursor:row:ai-off.note": {
-      "h": "61da5ea5f17d",
-      "t": "Zed 提供一个设置项，可隐藏其 AI 工具。Cursor 允许你关闭 Tab 建议，但没有一个统一开关可以关闭所有功能。VS Code (OSS) 不包含 Copilot，因此没有内置 AI 需要隐藏；你也可以在设置中关闭聊天视图。"
+      "h": "f94c27f04560",
+      "t": "Zed 提供一个设置项，可隐藏其 AI 工具。Cursor 允许你关闭 Tab 建议，但没有一个统一开关可以关闭所有功能。在 VS Code (OSS) 中，你可以在设置中关闭聊天视图。"
     },
     "cmp:cursor:row:browser.note": {
-      "h": "995dfae8cfa0",
-      "t": "你可以自己托管 code-server，在浏览器里用 VS Code (OSS)。Cursor 网站让你从任何设备启动代理并检查它们的工作，但编辑器本身是桌面应用。Zed 也是。"
+      "h": "a437f0016d0f",
+      "t": "你可以自己托管 code-server，在浏览器里用 VS Code (OSS)。使用免费账户时，Cursor 网站提示需要升级才能使用云端代理。Cursor 和 Zed 编辑器都是桌面应用。"
     },
     "cmp:cursor:row:open-source.note": {
       "h": "ce42faca9cc6",
@@ -821,8 +821,8 @@
       "t": "你在 Cursor 中的设置能带到其他编辑器吗？"
     },
     "cmp:cursor:qa[5][1]": {
-      "h": "b284059feb8d",
-      "t": "**大部分可以，前提是你切换到 VS Code (OSS)。** 它从同一个 Open VSX 目录获取扩展，但 Cursor 自带的快捷键以及对部分 Microsoft 扩展的替代品无法带过去。Zed 不能运行你的扩展，不过可以恢复 Cursor 的快捷键。"
+      "h": "68a896562f63",
+      "t": "**Microsoft 的 VS Code 导入了我们的设置和两项自定义快捷键**，但跳过了 Cursor 的 Remote Containers 扩展。VS Code (OSS) 使用 Open VSX 目录。Zed 提供 Cursor 键位映射，但不能运行 VS Code 扩展。"
     },
     "cmp:cursor:qa[5][2]": {
       "h": "510aff26ef80",
@@ -865,8 +865,8 @@
       "t": "每项任务三轮 · Mac · 2026 年 12 月 28 日"
     },
     "cmp:cursor:trial.summary": {
-      "h": "496a02263bba",
-      "t": "**在三项大文件任务中，Zed 都快得多。** VS Code 第二，Cursor 其次，VS Code (OSS) 是四者中最慢的。"
+      "h": "3ced30af05fc",
+      "t": "**Zed 最先完成全部三项大文件编辑**，其次是 Microsoft 的 VS Code、Cursor 和 VS Code (OSS)。这些编辑无需登录即可完成。该评级不反映 Tab 提供代码建议或智能体完成任务的速度。"
     },
     "cmp:cursor:trial.method": {
       "h": "20fe9bcc4dd1",
@@ -883,6 +883,18 @@
     "cmp:cursor:trial.gn[VS Code (OSS)]": {
       "h": "122546e6cdcb",
       "t": "排序并保存 800,000 行时，VS Code (OSS) 比 VS Code 多用了大约三分之一的时间。"
+    },
+    "orig:cursor:ch[0].chk": {
+      "h": "7c05274264fb",
+      "t": "2026 年 12 月"
+    },
+    "orig:cursor:ch[1].fit": {
+      "h": "57478d024f27",
+      "t": "如果您主要想用代理，可以在桌面应用或终端中使用"
+    },
+    "orig:cursor:ch[0].src": {
+      "h": "739196b7a8dd",
+      "t": "Copilot 套餐"
     }
   }
 }

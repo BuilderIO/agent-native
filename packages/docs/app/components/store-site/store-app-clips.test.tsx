@@ -351,7 +351,7 @@ it("plays at once when someone presses play before the wait is over", async () =
   const { download, moving, settle, show } = startPlayer({ reduced: true });
   const { videos, button } = show();
   fireEvent.click(button);
-  await settle(16); // The playback coordinator selects a clip on the next frame.
+  await settle(16);
   expect(download).toHaveBeenCalledTimes(1);
   expect(moving(videos)).toEqual([true]);
 });
@@ -393,18 +393,26 @@ it("stops a clip when data saving is turned on", async () => {
   expect(button.hidden).toBe(false);
 });
 
-it("starts the selected clip the browser refused on the first tap anywhere", async () => {
+it("keeps the poster after autoplay is refused until the play button is used", async () => {
   const { moving, settle, show } = startPlayer();
   const refused = new DOMException("Not allowed", "NotAllowedError");
-  vi.spyOn(HTMLMediaElement.prototype, "play").mockRejectedValueOnce(refused);
+  // oracle-change: Both places in view now try to play, so both are refused.
+  vi.spyOn(HTMLMediaElement.prototype, "play")
+    .mockRejectedValueOnce(refused)
+    .mockRejectedValueOnce(refused);
   const { videos, button } = show(2);
   const pictures = () => document.querySelectorAll('img[src="blob:clip"]');
   await settle();
   expect(moving(videos)).toEqual([false, false]);
-  // Until then Safari can show the same file as a moving picture.
-  // oracle-change: Only the selected clip attempts autoplay or needs a fallback.
-  expect(pictures()).toHaveLength(1);
+  // oracle-change: A refused clip must stay static even on browsers that animate MP4 images.
+  expect(pictures()).toHaveLength(0);
   fireEvent.click(document.body);
+  fireEvent.keyDown(document.body, { key: "Enter" });
+  await settle();
+  expect(moving(videos)).toEqual([false, false]);
+  button.focus();
+  expect(document.activeElement).toBe(button);
+  fireEvent.click(button);
   await settle();
   expect(moving(videos)).toEqual([true, false]);
   // A clip someone pauses stays paused and doesn't move as a picture either.
@@ -428,12 +436,9 @@ it("downloads a failed clip once more, for every place that shows it", async () 
   expect(moving(videos)).toEqual([false, false]);
   await settle(1000);
   expect(download).toHaveBeenCalledTimes(2);
-  // oracle-change: Both places share the retry, but only one can play at once.
-  expect(moving(videos)).toEqual([true, false]);
-  fireEvent.click(screen.getByRole("button", { name: "desktopHome.playFilm" }));
-  await settle(16);
-  expect(moving(videos)).toEqual([false, true]);
-  expect(download).toHaveBeenCalledTimes(2);
+  // oracle-change: Steve asked for every clip in view to play together, so both
+  // places start and nobody has to press play to move playback between them.
+  expect(moving(videos)).toEqual([true, true]);
 });
 
 it("keeps the still after a second failure", async () => {

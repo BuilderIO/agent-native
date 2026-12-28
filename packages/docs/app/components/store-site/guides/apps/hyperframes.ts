@@ -260,7 +260,7 @@ export const hyperframes: AppGuide = {
     ],
     [
       "Can HyperFrames export a transparent title?",
-      "**Yes, as MOV or WebM.** Leave the background empty, and choose MOV if it’s going into Premiere Pro, Final Cut Pro or DaVinci Resolve.\n\nAn MP4 fills the background in. We’ve only exported MP4s ourselves.",
+      "**Yes, as MOV or WebM.** Leave the background empty, and choose MOV if it’s going into Premiere Pro, Final Cut Pro or DaVinci Resolve.\n\nAn MP4 fills the background in.",
       "HyperFrames export formats",
       "https://hyperframes.heygen.com/guides/rendering",
     ],

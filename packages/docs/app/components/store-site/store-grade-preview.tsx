@@ -9,28 +9,19 @@ import {
   reportKinds,
   type Reports,
 } from "./store-community-data";
+import { development } from "./store-development";
 import {
-  currentCommercialRelease,
-  development,
-  developmentStartMonth,
-  formatDevelopmentDate,
-  formatDevelopmentMonth,
-  formatDevelopmentPeriod,
-  months as developmentMonths,
-  newSince,
-  partialReleaseNote,
-  releaseGradeNotes,
-  releaseSummary,
-  type ProductDevelopment,
-} from "./store-development";
-import {
-  ChangesLine,
   chartPeak,
+  chartRange,
+  ChangesLine,
   hasChanges,
-  hasLine,
+  useActivityText,
 } from "./store-development-chart";
-import { useEvidenceLabel } from "./store-evidence-labels";
-import { matchedTasks, type Trial } from "./store-fieldwork";
+import {
+  matchedTasks,
+  separateTestExtras,
+  type Trial,
+} from "./store-fieldwork";
 import { fileGrade, guideScore } from "./store-file-results";
 import { Grade, Native } from "./store-grade";
 import {
@@ -62,19 +53,8 @@ import {
 // i18n-ignore: English comparison guides.
 const copy = {
   can: "What {{app}} can do",
-  releases: "{{app}} had ",
-  noReleases: "We haven’t found a public release history for {{app}}.",
-  tooFewMonths: "We couldn’t check every month of {{app}}’s release history.",
-  noVersions: "We found no dated release notes for {{app}}.",
-  noMonth: "{{app}} has no full month of releases to check yet.",
-  fewUpdates:
-    "{{app}} is new, and we haven’t confirmed two updates at least two weeks apart.",
-  changes:
-    "Changes to its public code each month, {{period}}, automated ones included. ",
-  scale: "All line charts use the same scale. ",
-  line: "It doesn’t affect the grade.",
-  oneLine: "The line doesn’t affect the grade.",
-  month: "This count includes automated changes to public code. ",
+  uncounted: "We haven’t counted {{app}}’s recent work yet.",
+  changes: "Counted changes per week, {{from}} to {{to}}.",
   half: "Partial support or a mod counts as half.",
   share:
     "A grade needs 3 firsthand reports. Fewer than 10 is a small sample. Mixed reports count half.",
@@ -403,268 +383,49 @@ function DevelopmentPanel({
   products: GradedProduct[];
 }) {
   const { t, locale, english } = usePreviewLocale();
-  const label = useEvidenceLabel();
+  const sentence = useActivityText();
   const item = development(product.name) ?? development(product.listed);
   if (!item)
     return (
       <p className={line}>
         {english
-          ? about(copy.noReleases, product)
-          : t("gradePreview.noReleases", { app: product.name })}
+          ? about(copy.uncounted, product)
+          : t("gradePreview.activity.uncounted", { app: product.name })}
       </p>
     );
-  const since = newSince(item);
   const charted = hasChanges(item) ? item : undefined;
   const charts = products
     .flatMap(
       ({ name, listed }) => development(name) ?? development(listed) ?? [],
     )
     .filter(hasChanges);
-  const formatRange = (start: string, end: string) =>
-    t("gradePreview.periodRange", { start, end });
-  const formatBetween = (start: string, end: string) =>
-    t("gradePreview.periodBetween", { start, end });
-  const summaryLine = (() => {
-    if (english) return about(releaseLine(item), product);
-    const { name, releases, score, status } = item;
-    if (currentCommercialRelease(releases)) {
-      if (name === "Apple Notes" || name === "Finder")
-        return t("gradePreview.commercialMacOS", {
-          app: name,
-          date: formatDevelopmentDate("2026-12-21", locale),
-        });
-      if (name === "TinyPNG")
-        return t("gradePreview.commercialTinyPNG", {
-          date: formatDevelopmentDate("2026-12-10", locale),
-        });
-      if (name === "AutoCAD")
-        return t("gradePreview.commercialAutoCAD", {
-          date: formatDevelopmentDate("2026-03-25", locale),
-        });
-      if (name === "Skydive")
-        return t("gradePreview.commercialSkydive", {
-          chatgptDate: formatDevelopmentDate("2026-07-09", locale),
-          skydiveDate: formatDevelopmentDate("2026-12-14", locale, false),
-        });
-      return t("gradePreview.commercialActive");
-    }
-    if (releases?.discontinued && releaseGradeNotes[name] && score !== null) {
-      if (name === "Arc")
-        return t("gradePreview.gradeNoteArc", {
-          period: formatDevelopmentPeriod("2025-12", locale, formatRange),
-          date: formatDevelopmentDate("2026-12-22", locale),
-        });
-      if (name === "SVG-Edit")
-        return t("gradePreview.gradeNoteSvgEdit", {
-          period: formatDevelopmentPeriod("2025-12", locale, formatBetween),
-          date: formatDevelopmentDate("2026-12-07", locale),
-        });
-    }
-    if (releases?.unknown && releases.released && !releases.unversioned) {
-      const { counted, released, unknown } = releases;
-      if (unknown === 1)
-        return t("gradePreview.partialOneUnknown", { released, counted });
-      if (released + unknown === counted)
-        return t("gradePreview.partialOtherUnknown", {
-          released,
-          counted,
-          unknown,
-        });
-      return t("gradePreview.partialManyUnknown", {
-        released,
-        counted,
-        unknown,
-      });
-    }
-    if (score !== null && releases) {
-      const { counted, released, first } = releases;
-      const every = released === counted;
-      if (counted >= 12 || !first) {
-        const base = every
-          ? t("gradePreview.releasesEveryLast", { app: product.name, counted })
-          : t("gradePreview.releasesOfLast", {
-              app: product.name,
-              released,
-              counted,
-            });
-        if (name === "Photoshop")
-          return (
-            base +
-            " " +
-            t("gradePreview.releasesPhotoshopNote", {
-              date: formatDevelopmentDate("2026-10-05", locale, false),
-            })
-          );
-        return base;
-      }
-      const period = formatDevelopmentPeriod(
-        developmentStartMonth(counted),
-        locale,
-        formatRange,
-      );
-      if (counted < 6)
-        return counted === 1
-          ? t("gradePreview.releasesOfOneFull", {
-              app: product.name,
-              released,
-              period,
-            })
-          : t("gradePreview.releasesOfShortFull", {
-              app: product.name,
-              released,
-              counted,
-              period,
-            });
-      return every
-        ? t("gradePreview.releasesAllFull", {
-            app: product.name,
-            counted,
-            period,
-          })
-        : t("gradePreview.releasesOfItsFull", {
-            app: product.name,
-            released,
-            counted,
-            period,
-          });
-    }
-    if (status === "No dated releases")
-      return t("gradePreview.noVersions", { app: product.name });
-    if (!releases) return t("gradePreview.noReleases", { app: product.name });
-    if (status !== "New")
-      return t("gradePreview.tooFewMonths", { app: product.name });
-    return releases.counted
-      ? t("gradePreview.fewUpdates", { app: product.name })
-      : t("gradePreview.noMonth", { app: product.name });
-  })();
-  const localizedSince = (() => {
-    if (english) return since;
-    if (!since || item.score === null || !item.releases?.first) return;
-    const { first, counted, released } = item.releases;
-    const date = formatDevelopmentDate(first, locale);
-    if (counted === 1 && released === 1)
-      return t("gradePreview.newSinceOnlyMonth", { date });
-    if (released === counted && counted === 2)
-      return t("gradePreview.newSinceBothMonths", { date });
-    if (released === counted)
-      return t("gradePreview.newSinceAllMonths", { date, counted });
-    return t("gradePreview.newSinceSomeMonths", { date, released, counted });
-  })();
-  const devCell = product.cells.at(4);
-  const englishPartial = partialReleaseNote(item.releases);
-  const englishGradeNote = releaseGradeNotes[item.name];
-  const headingLine = english
-    ? (devCell?.reason?.sentence ?? devCell?.sourceNote ?? summaryLine)
-    : ((devCell?.reason?.sentence && devCell.reason.sentence !== englishPartial
-        ? devCell.reason.sentence
-        : undefined) ??
-      (devCell?.sourceNote &&
-      devCell.sourceNote !== englishPartial &&
-      devCell.sourceNote !== englishGradeNote
-        ? devCell.sourceNote
-        : undefined) ??
-      summaryLine);
-  const chartPeriod = charted
-    ? english
-      ? charted.changes.period
-      : formatDevelopmentPeriod(
-          developmentMonths[charted.changes.start] ?? "",
-          locale,
-          formatRange,
-        )
-    : "";
+  const reason = product.cells.at(4)?.reason?.sentence;
   return (
     <>
-      <p className={title}>{headingLine}</p>
-      {item.score !== null && localizedSince && (
-        <p className={line + " mt-1.5"}>{localizedSince}</p>
-      )}
+      <p className={title}>{reason ?? sentence(item)}</p>
       {charted && (
         <>
           <div className="mt-3">
-            <ChangesLine
-              item={charted}
-              peak={chartPeak(charts)}
-              alone
-              {...(english
-                ? {}
-                : {
-                    ariaLabel: `${t("gradePreview.changes", { period: chartPeriod })} ${charted.changes.commits
-                      .map((count, i) => {
-                        const monthKey =
-                          developmentMonths[charted.changes.start + i];
-                        const label = monthKey
-                          ? formatDevelopmentMonth(monthKey, locale, "short")
-                          : charted.changes.labels[i];
-                        return `${label} ${count.toLocaleString(locale)}`;
-                      })
-                      .join(", ")}`,
-                  })}
-            />
+            <ChangesLine item={charted} peak={chartPeak(charts)} />
           </div>
-          {hasLine(charted) && (
-            <ol
-              aria-hidden
-              className={
-                "m-0 mt-1.5 flex list-none justify-between p-0 text-xs tabular-nums " +
-                muted
-              }
-            >
-              {charted.changes.commits.map((count, i) => {
-                const monthKey = developmentMonths[charted.changes.start + i];
-                const label =
-                  english || !monthKey
-                    ? charted.changes.labels[i]
-                    : formatDevelopmentMonth(monthKey, locale, "short");
-                return (
-                  <li key={charted.changes.labels[i]} className="text-center">
-                    <span className="block text-[var(--b-text-primary)]">
-                      {count.toLocaleString(locale)}
-                    </span>
-                    {label}
-                  </li>
-                );
-              })}
-            </ol>
-          )}
           <p className={line + " mt-2"}>
-            {hasLine(charted)
-              ? english
-                ? copy.changes.replace("{{period}}", chartPeriod)
-                : t("gradePreview.changes", { period: chartPeriod })
-              : english
-                ? copy.month
-                : t("gradePreview.month")}
-            {charted.changes.scope ? label(charted.changes.scope) + " " : ""}
-            {!hasLine(charted)
-              ? english
-                ? copy.line
-                : t("gradePreview.line")
-              : charts.filter(hasLine).length > 1
-                ? (english ? copy.scale : t("gradePreview.scale")) +
-                  (english ? copy.oneLine : t("gradePreview.oneLine"))
-                : english
-                  ? copy.oneLine
-                  : t("gradePreview.oneLine")}
+            {english
+              ? copy.changes
+                  .replace("{{from}}", chartRange(charted, locale).from)
+                  .replace("{{to}}", chartRange(charted, locale).to)
+              : t("gradePreview.weeklyChanges", chartRange(charted, locale))}
           </p>
         </>
       )}
     </>
   );
 }
-function releaseLine(item: ProductDevelopment) {
-  if (item.score !== null) return copy.releases + releaseSummary(item);
-  if (item.status === "No dated releases") return copy.noVersions;
-  if (!item.releases) return copy.noReleases;
-  if (item.status !== "New") return copy.tooFewMonths;
-  return item.releases.counted ? copy.fewUpdates : copy.noMonth;
-}
 
 /** Medians for the tasks this app and the original both ran. */
 function PerformancePanel({
   product,
   products,
-  trials,
+  trials: allTrials,
   taskLabels,
 }: {
   product: GradedProduct;
@@ -675,6 +436,21 @@ function PerformancePanel({
   const { t, locale, english } = usePreviewLocale();
   const hasApp = (trial: Trial, item: { name: string; listed: string }) =>
     trial.runs.some(({ app }) => app === item.name || app === item.listed);
+  // When the main trial grades the pair, only pooled tasks contribute.
+  // A smaller, separate comparison may include the very same app.
+  const main = allTrials.at(0);
+  const extras = allTrials.slice(1);
+  const pageApp = products.find(({ id }) => !id);
+  const separate = main ? separateTestExtras(main, extras) : [];
+  const trials =
+    main && pageApp && hasApp(main, pageApp) && hasApp(main, product)
+      ? [
+          main,
+          ...extras.filter(
+            (trial) => trial.graded && !separate.includes(trial),
+          ),
+        ]
+      : allTrials;
   const timed = products.filter((item) =>
     trials.some((trial) => hasApp(trial, item)),
   );
@@ -1060,6 +836,8 @@ function CompatibilityPanel({
     );
   }
   if (compatibility?.instead) {
+    if (compatibility.insteadKey)
+      return <p className={line}>{t(compatibility.insteadKey)}</p>;
     if (!english && product.name === "Univer Sheets") {
       const sheets =
         compatibility.instead ===
@@ -1090,8 +868,13 @@ function CompatibilityPanel({
       passed: String(compatibility.passed),
       total: String(compatibility.total),
     };
-    if (compatibility.bookmarks)
-      return <p className={line}>{t("grades.bookmarkCount", vars)}</p>;
+    if (compatibility.bookmarks || compatibility.sampleLabel)
+      return (
+        <p className={line}>
+          {localizedFileSample(compatibility, t)}
+          {english && compatibility.detail ? ". " + compatibility.detail : null}
+        </p>
+      );
     const fileTestKey = fileTestKeys[slug ?? ""];
     const countLine = english
       ? (

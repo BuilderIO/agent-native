@@ -1,8 +1,6 @@
 import {
   clipSlide,
-  superProductivityPlanDay,
   superProductivityPriority,
-  superProductivityTrackTime,
   superProductivityIntegrationsFocus,
 } from "../clips";
 import { localTasksPerformance } from "../todoist-performance";
@@ -33,7 +31,7 @@ export const superProductivity: AppGuide = {
       "**You can compare your estimate with the time you spent.** A timer on each task shows where the hours went, which helps if you bill by the hour.",
       "**You can see if the work will fit.** The planner adds up your estimates for each day, and a task without an estimate adds nothing to the total, so allow for those yourself.",
       "**Nothing costs extra.** No paid version, ads or account, and you choose each task’s reminder time; Todoist’s free plan uses one reminder setting for all timed tasks, and a separate one per task takes Pro.",
-      "**Use the official Mac app to import from Todoist.** The importer didn’t open in our Store version. Projects, tasks, labels and due dates come across and most English repeating tasks keep repeating, while sections, reminders and finished tasks stay behind, so check a project or two before you cancel Todoist.",
+      "**Use the official Mac app to import from Todoist.** The importer didn’t open in Agent-Native. Projects, tasks, labels and due dates come across and most English repeating tasks keep repeating, while sections, reminders and finished tasks stay behind, so check a project or two before you cancel Todoist.",
     ],
     bad: [
       "**The Agent-Native version keeps tasks on one computer.** To see the same list on your phone, get Super Productivity from its maker and set up syncing on each device.",
@@ -54,7 +52,7 @@ export const superProductivity: AppGuide = {
     table: {
       rowLabel: "What you bring",
       takeaway:
-        "**These results are for the official Mac app.** The version installed with Get couldn’t open the Todoist or Microsoft To Do importer.",
+        "**These results are for the official Mac app.** In Agent-Native, neither the Todoist nor the Microsoft To Do importer opened.",
       columns: ["Result", "What to expect"],
       rows: [
         {
@@ -85,10 +83,10 @@ export const superProductivity: AppGuide = {
         },
       ],
     },
-    body: "In the official Mac app, the importer connects to your account with a key you copy from Todoist’s settings. **Treat that key like a password.**\n\nSuper Productivity shows you what it found before adding anything.",
+    body: "In the Mac app, search Settings for **Todoist** and choose **Import from Todoist**.\n\nIn Todoist, open **Settings → Integrations → Developer** and copy your API token. **Treat it like a password.** Paste it into Super Productivity and choose **Load preview** to select projects before importing.",
     evidence: {
-      label: "What Super Productivity imports from Todoist",
-      href: "https://super-productivity.com/docs/how-to/import-from-todoist/",
+      label: "Download Super Productivity for Mac",
+      href: "https://super-productivity.com/download/",
     },
   },
   takeaway:
@@ -115,8 +113,18 @@ export const superProductivity: AppGuide = {
             "Todoist asks for less. You can list what’s due without guessing how long it takes, but giving tasks a length there needs Pro.",
           ],
         },
+        {
+          images: [
+            {
+              label: "Super Productivity",
+              src: "/store-preview/guides/super-productivity/super-productivity-plan-a-day.webp?v=99e11de807",
+              alt: "Super Productivity shows three tasks with about nine hours of work remaining today.",
+              width: 1280,
+              height: 800,
+            },
+          ],
+        },
       ],
-      clip: superProductivityPlanDay,
     },
     {
       kind: "story",
@@ -145,7 +153,6 @@ export const superProductivity: AppGuide = {
           ],
         },
       ],
-      clip: superProductivityTrackTime,
       credit: [
         "Super Productivity 20.4.0WB web app on Linux, December 27, 2026. Native crop of the top of the Today screen. Opening Settings offline raised an NG0750 error below the crop, so Focus mode and Schedule are not shown.",
       ],
@@ -191,7 +198,7 @@ export const superProductivity: AppGuide = {
       blocks: [
         {
           text: [
-            "**For GitHub issues, use the official app.** Our Store version lacks the GitHub plugin. Turn on ",
+            "**For GitHub issues, use the official app.** The GitHub plugin is missing in Agent-Native. Turn on ",
             {
               text: "Focus mode",
               href: "https://super-productivity.com/docs/explanation/timers-and-focus-mode/",
@@ -239,7 +246,7 @@ export const superProductivity: AppGuide = {
     ],
     [
       "Does Super Productivity work with Jira and GitHub?",
-      "**Use the official app for GitHub.** Our Store version lacks that plugin. Users report logging time back to Jira in the official app. We didn’t test Jira in the Store version.",
+      "**Use the official app for GitHub.** The GitHub plugin is missing in Agent-Native. Users report logging time back to Jira in the official app. We didn’t test Jira in Agent-Native.",
       "Services Super Productivity connects to",
       "https://super-productivity.com/docs/reference/issue-integration-comparison/",
     ],
@@ -340,7 +347,7 @@ export const superProductivity: AppGuide = {
     offline: "",
     repeating: "",
     import:
-      "Todoist opens CSV files and Microsoft To Do lists. Super Productivity’s official Mac app imported our Todoist tasks. The Store version couldn’t open either importer.",
+      "Todoist opens CSV files and Microsoft To Do lists. Super Productivity’s official Mac app imported our Todoist tasks. Neither importer opened in Agent-Native.",
   },
   method: [
     [

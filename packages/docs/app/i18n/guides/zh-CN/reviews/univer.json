@@ -101,8 +101,8 @@
       "t": "在我们检查的 12 个月里，Homebrew 每个月都列出了一个新的 Mac 版 Excel。"
     },
     "rev:univer:method[4][0]": {
-      "h": "d4bc4cc0e539",
-      "t": "我们查看了 Univer 开源版和付费工具的功能列表、价格和文档。Quick pivot 的详细信息来自模组说明，手机问题来自公开错误报告，Agent-Native 版本的保存方式则来自其应用介绍。一个脚本在浏览器中使用 Univer Sheets 1.6.3 免费版。它在一份虚构的 24 笔销售记录中输入了九个公式、对列表排序并删除筛选后的行。它打开了一条评论并输入草稿，但没有发布。它还在我们制作的网页上的示例报价中修改了一个数字。我们没有测试付费版或大型表格。December 24，我们在 Agent-Native 版本中试用了日期和货币格式、填充颜色和边框。我们用开发者提供的免费软件包编译了 Univer Sheets 1.6.3，并打开了每个菜单。其中没有任何选项可以打开或保存 Excel 文件。我们检查了两遍菜单，包括第一次漏看的四个箭头。我们没有尝试键盘快捷键、侧边栏或将文件拖到工作表中。在此处安装的版本还包含四个免费组件。我们没有在该版本中试用 Excel 文件，但搜索了开发者发布的同版本代码，未找到打开或保存 Excel 文件的方法。"
+      "h": "2e30dbdea51a",
+      "t": "我们查看了 Univer 开源版和付费工具的功能列表、价格和文档。Quick pivot 的详细信息来自模组说明，手机问题来自公开错误报告，Agent-Native 版本的保存方式则来自其应用介绍。一个脚本在浏览器中使用 Univer Sheets 1.6.3 免费版。它在一份虚构的 24 笔销售记录中输入了九个公式、对列表排序并删除筛选后的行。它打开了一条评论并输入草稿，但没有发布。它还在我们制作的网页上的示例报价中修改了一个数字。我们没有测试付费版。12 月 24 日，我们在 Agent-Native 版本中试用了日期和货币格式、填充颜色和边框。我们用开发者提供的免费软件包编译了 Univer Sheets 1.6.3，并打开了每个菜单。其中没有任何选项可以打开或保存 Excel 文件。我们检查了两遍菜单，包括第一次漏看的四个箭头。我们没有尝试键盘快捷键、侧边栏或将文件拖到工作表中。在此处安装的版本还包含四个免费组件。我们没有在该版本中试用 Excel 文件，但搜索了开发者发布的同版本代码，未找到打开或保存 Excel 文件的方法。"
     },
     "rev:univer:cred[0].text": {
       "h": "ca0584aff9a2",
@@ -281,64 +281,64 @@
       "t": "SUMIF 可以免费计算地区总额。如果你需要在月度会议上使用数据透视表或图表，Univer 这两项都要收费。"
     },
     "rev:univer:qa[0][0]": {
+      "h": "4057730e3f53",
+      "t": "开发者还可以嵌入哪些工具？"
+    },
+    "rev:univer:qa[0][1]": {
+      "h": "25ec2993f6a8",
+      "t": "**Jspreadsheet CE 和 FortuneSheet 是采用 MIT 许可证的免费电子表格库。** 我们尚未试用这两款库。"
+    },
+    "rev:univer:qa[0][2]": {
+      "h": "cb7d2cc86ba7",
+      "t": "Jspreadsheet CE"
+    },
+    "rev:univer:qa[1][0]": {
       "h": "05097b899d38",
       "t": "Univer Sheets 真的是免费的吗？"
     },
-    "rev:univer:qa[0][1]": {
+    "rev:univer:qa[1][1]": {
       "h": "b71085b306e2",
       "t": "**核心功能免费，即使您将产品出售也一样。**它采用 Apache 2.0 许可证开源。Excel 文件、图表、数据透视表、打印和实时协作需要商业版，价格从每月 $99 起。"
     },
-    "rev:univer:qa[0][2]": {
+    "rev:univer:qa[1][2]": {
       "h": "72ec454057a4",
       "t": "Univer 的价格"
     },
-    "rev:univer:qa[1][0]": {
+    "rev:univer:qa[2][0]": {
       "h": "e1794132175a",
       "t": "不写代码也能使用 Univer Sheets 吗？"
     },
-    "rev:univer:qa[1][1]": {
+    "rev:univer:qa[2][1]": {
       "h": "464146d7b3a7",
       "t": "**可以，适合简单用途。**Agent-Native 版本会以普通电子表格的形式打开，并将文件保存在您的电脑上。Univer 将 Excel 文件和图表列为付费功能。"
     },
-    "rev:univer:qa[1][2]": {
+    "rev:univer:qa[2][2]": {
       "h": "c17c11ee8f82",
       "t": "获取 Univer Sheets"
     },
-    "rev:univer:qa[2][0]": {
+    "rev:univer:qa[3][0]": {
       "h": "5286ede38a0b",
       "t": "多人可以同时编辑同一份 Univer 表格吗？"
     },
-    "rev:univer:qa[2][1]": {
+    "rev:univer:qa[3][1]": {
       "h": "fef0e9cfd710",
       "t": "**只有商业版支持。**它需要由您自行运行的 Univer 服务器。如果您想免费实时协作，Google Sheets 是更简单的选择。"
     },
-    "rev:univer:qa[2][2]": {
+    "rev:univer:qa[3][2]": {
       "h": "72ec454057a4",
       "t": "Univer 的价格"
     },
-    "rev:univer:qa[3][0]": {
+    "rev:univer:qa[4][0]": {
       "h": "bae0aaeac364",
       "t": "Univer Sheets 能在手机上使用吗？"
     },
-    "rev:univer:qa[3][1]": {
+    "rev:univer:qa[4][1]": {
       "h": "dab6022186fb",
       "t": "**在小屏幕上，编辑菜单可能会消失。** 一位用户报告，在手机尺寸的浏览器里缺少 Copy、Cut 和 Paste 菜单，我们自己还没有测试过这一点。"
     },
-    "rev:univer:qa[3][2]": {
+    "rev:univer:qa[4][2]": {
       "h": "23d5d98d4bac",
       "t": "手机使用报告"
-    },
-    "rev:univer:qa[4][0]": {
-      "h": "ce60f3904045",
-      "t": "可以为 Univer Sheets 添加功能吗？"
-    },
-    "rev:univer:qa[4][1]": {
-      "h": "a4f41a99809b",
-      "t": "**可以。**您可以修改源代码、编写自己的插件，或从“应用和模组”中选择免费模组，例如比较两张工作表的模组。"
-    },
-    "rev:univer:qa[4][2]": {
-      "h": "0a0253568185",
-      "t": "查看 Univer Sheets 模组"
     },
     "rev:univer:rep:fb[0].love": {
       "h": "885598f6cf7b",
@@ -568,13 +568,9 @@
       "h": "6505a284c0f2",
       "t": "Univer Sheets 虚构的 Regional sales 表中，Region 筛选下拉菜单清除选择并仅勾选 West，点击 Confirm 后只剩下三笔 West 订单，然后 Select All 和 Confirm 恢复全部九笔订单"
     },
-    "rev:univer:story:in-your-own-page.clip.alt": {
-      "h": "4893f4674c97",
-      "t": "本地回环的虚构 Northwind Furniture 报价页面中运行 Univer Sheets 0.6.6，把 Oak side chair 数量从 4 改为 5 会把表格旁的实时总价更新为 $3,360、定金更新为 $1,008，然后撤销恢复 $3,140"
-    },
     "rev:univer:story:what-costs-extra.clip.alt": {
-      "h": "a808ac6ffc46",
-      "t": "本地回环中的 Univer Sheets 1.6.3 里选定了一张虚构的 Regional sales 表，右击 Quick pivot 项会打开带推断出的 Region、Month 和 Sales 字段的免费插件侧边栏，Update pivot 写出总计为 Grand Total 3,767 的汇总表，然后撤销回到原表"
+      "h": "6d2d5e6ff180",
+      "t": "Univer Sheets 中的 Quick pivot 按地区和月份对销售额进行分组。"
     },
     "rev:univer:quickTake": {
       "h": "1041f4a2ed6a",
@@ -591,6 +587,18 @@
     "orig:excel:perf.short[aa369bfccc60]": {
       "h": "f3380f7b44bd",
       "t": "粘贴"
+    },
+    "rev:univer:qa[5][0]": {
+      "h": "ce60f3904045",
+      "t": "可以为 Univer Sheets 添加功能吗？"
+    },
+    "rev:univer:qa[5][1]": {
+      "h": "a4f41a99809b",
+      "t": "**可以。**您可以修改源代码、编写自己的插件，或从“应用和模组”中选择免费模组，例如比较两张工作表的模组。"
+    },
+    "rev:univer:qa[5][2]": {
+      "h": "0a0253568185",
+      "t": "查看 Univer Sheets 模组"
     }
   }
 }

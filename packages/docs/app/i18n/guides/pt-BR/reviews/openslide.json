@@ -1,8 +1,8 @@
 {
   "units": {
     "rev:openslide:title": {
-      "h": "50a9bd47b89c",
-      "t": "Análise do Open Slide: ele pode substituir o PowerPoint em 2027?"
+      "h": "e5c2d2a2dc26",
+      "t": "Análise do Open Slide 2027: apresentações criadas com IA para desenvolvedores"
     },
     "rev:openslide:edition": {
       "h": "72f2560678de",
@@ -29,8 +29,8 @@
       "t": "A versão de terminal funciona no navegador e mantém sua apresentação em uma pasta no computador."
     },
     "rev:openslide:snag": {
-      "h": "3785466cffa0",
-      "t": "Para usar a versão com painel de agente, instale o Node.js e deixe uma janela do terminal aberta enquanto trabalha."
+      "h": "872d7d0e72e8",
+      "t": "O Get instala o Open Slide sem o painel de agente. Para tê-lo, instale o Node.js e deixe uma janela do terminal aberta enquanto trabalha."
     },
     "rev:openslide:comparison": {
       "h": "c3cfb8ca5ffb",
@@ -45,8 +45,8 @@
       "t": "**Escolha a versão do Agent-Native** para começar de uma apresentação de exemplo e fazer as alterações você mesmo. **Escolha a versão de terminal** para o Claude Code ou o Codex escrever um primeiro rascunho.\n\nMantenha o PowerPoint se a maior parte do seu trabalho começa com um arquivo PPTX. Se o seu cliente precisar atualizar os números de um gráfico, monte-o no PowerPoint. Nosso gráfico exportado era uma imagem."
     },
     "rev:openslide:feedback": {
-      "h": "dc19383ff66c",
-      "t": "As notas do Open Slide cobrem recursos, compatibilidade e desenvolvimento. A nota de recursos concede crédito parcial para tarefas que têm limites ou precisam de um mod. Os mods para pular slides e imprimir apostilas funcionam na versão do Agent-Native. Não encontramos nenhum importador de PowerPoint no código-fonte 2.6.0 do Open Slide. Tentamos importar um arquivo do PowerPoint na versão do Agent-Native. Também fixamos um comentário no nosso próprio slide de exemplo em uma compilação local da versão do Agent-Native. Os demais detalhes sobre essa versão vêm do seu código-fonte. Verificamos os outros recursos na documentação dos criadores e no código do Open Slide. O Claude Code seguiu o guia de escrita de slides instalado pelo Open Slide 2.6.0 com o CLI 2.0.1. Inspecionamos o arquivo PowerPoint exportado separadamente do teste de três slides. Não usamos o painel de agente integrado. Para Desenvolvimento, contamos em quantos dos últimos 12 meses completos houve um lançamento datado, começando pelo primeiro mês completo após o lançamento para apps mais novos. As citações vêm da lista pública de issues do Open Slide, para onde as pessoas vão quando algo quebra, e não afetam nenhuma nota."
+      "h": "aa33648413ab",
+      "t": "As notas do Open Slide cobrem recursos, compatibilidade, desempenho, desenvolvimento e feedback dos usuários. A nota de recursos concede crédito parcial para tarefas que têm limites ou precisam de um mod. Os mods para pular slides e imprimir apostilas funcionam na versão do Agent-Native. Não encontramos nenhum importador de PowerPoint no código-fonte 2.6.0 do Open Slide. Tentamos importar um arquivo do PowerPoint na versão do Agent-Native. Também fixamos um comentário no nosso próprio slide de exemplo em uma compilação local da versão do Agent-Native. Os demais detalhes sobre essa versão vêm do seu código-fonte. Verificamos os outros recursos na documentação dos criadores e no código do Open Slide. O Claude Code seguiu o guia de escrita de slides instalado pelo Open Slide 2.6.0 com o CLI 2.0.1. Inspecionamos o arquivo PowerPoint exportado separadamente do teste de três slides. Não usamos o painel de agente integrado. As citações vêm da lista pública de issues do Open Slide, para onde as pessoas vão quando algo quebra, e não afetam nenhuma nota."
     },
     "rev:openslide:desc": {
       "h": "6b440dc88cfa",
@@ -281,16 +281,16 @@
       "t": "Como funciona a versão Agent-Native"
     },
     "rev:openslide:qa[5][0]": {
-      "h": "10661b8e3939",
-      "t": "Posso compartilhar uma apresentação do Open Slide como página da web?"
+      "h": "d1c3bc2ff1e8",
+      "t": "O que mais cria slides a partir de código?"
     },
     "rev:openslide:qa[5][1]": {
-      "h": "5875fe00612f",
-      "t": "**Sim.** Ele cria um site pequeno que você pode colocar em qualquer serviço comum de hospedagem na web, ou exportar um PDF. Use o Chrome para criar o PDF, pois o Safari não consegue fazer isso."
+      "h": "dd7f236d5c43",
+      "t": "**O Slidev permite que desenvolvedores escrevam slides em Markdown.** Não o testamos para esta análise."
     },
     "rev:openslide:qa[5][2]": {
-      "h": "df9e0051ef43",
-      "t": "O Open Slide sobre exportação"
+      "h": "3b0fff5ff699",
+      "t": "Slidev"
     },
     "rev:openslide:rep:fb[0].love": {
       "h": "bcd3c91d6236",
@@ -441,12 +441,24 @@
       "t": "A apresentação exportada pelo Open Slide, aberta no PowerPoint com sua caixa de texto SCIENCE selecionada para edição"
     },
     "rev:openslide:perf": {
-      "h": "e1a4f2ab86b2",
-      "t": "**O PowerPoint foi o primeiro a criar um PDF de uma apresentação de 465 slides.** Levou alguns segundos, o Open Slide cerca de nove e a edição web do DeckCraft quase quatro minutos. O DeckCraft salvou um arquivo do PowerPoint um pouco antes do PowerPoint, e o PowerPoint abriu a apresentação primeiro."
+      "h": "4b5740128a43",
+      "t": "**O PowerPoint foi o primeiro a criar um PDF de uma apresentação de 465 slides.** Levou alguns segundos, o Open Slide cerca de nove e a edição web do DeckCraft quase quatro minutos. O DeckCraft salvou um arquivo do PowerPoint um pouco antes do PowerPoint, e o PowerPoint abriu a apresentação primeiro. Desde então, a exportação em PDF do DeckCraft ficou cerca de duas vezes mais rápida."
     },
     "rev:openslide:quickTake": {
       "h": "24e4e6711523",
       "t": "Crie uma apresentação à mão no **Open Slide** ou peça a um agente de código para redigi-la do terminal."
+    },
+    "rev:openslide:qa[6][0]": {
+      "h": "10661b8e3939",
+      "t": "Posso compartilhar uma apresentação do Open Slide como página da web?"
+    },
+    "rev:openslide:qa[6][1]": {
+      "h": "5875fe00612f",
+      "t": "**Sim.** Ele cria um site pequeno que você pode colocar em qualquer serviço comum de hospedagem na web, ou exportar um PDF. Use o Chrome para criar o PDF, pois o Safari não consegue fazer isso."
+    },
+    "rev:openslide:qa[6][2]": {
+      "h": "df9e0051ef43",
+      "t": "O Open Slide sobre exportação"
     }
   }
 }

@@ -3,7 +3,7 @@ const enUS = {
     intro:
       "Which app could replace the one you use now? Compare features, file support and what you’d have to do differently.",
     linkTitle: "{{product}} alternatives",
-    hub: "Open-source alternatives",
+    hub: "Free alternatives",
     title: "Open-source alternatives to {{product}}",
     compareApps: "Compare the apps",
     guideTitle: "Best free {{product}} alternatives in 2027",
@@ -704,6 +704,15 @@ const enUS = {
           "0": "Paste dictated text at the cursor",
           "1": "Remove filler words",
           "2": "Add names to your vocabulary",
+        },
+      },
+      handy: {
+        overview:
+          "Press a shortcut, speak, and Handy pastes your words where you’re typing. The speech model runs on your computer.\n\nGet installs Handy on Macs with Apple silicon. Handy asks for microphone and accessibility access, and downloads the speech model you choose before your first dictation.\n\nVoice snippets and Spoken formatting work on a copy of text you paste from Handy’s History. Snippets expand a saved phrase. Formatting turns “new line” and “new paragraph” into breaks. Neither one changes what Handy types while you dictate.",
+        features: {
+          "0": "Dictate into the app you’re typing in",
+          "1": "Choose a local speech model",
+          "2": "Copy a recent transcript from History",
         },
       },
       openwhispr: {
@@ -1578,6 +1587,7 @@ const enUS = {
     summaries: {
       hex: "Turn speech into text offline with Hex.",
       meetily: "Turn a meeting recording into a transcript and summary.",
+      handy: "Dictate into any app with speech recognition on your computer.",
       openwhispr: "Dictate text or transcribe a recording locally.",
       opendesign: "Pin feedback to individual parts of a prototype.",
       pireel: "Trim clips, add captions and export an MP4.",
@@ -1634,7 +1644,7 @@ const enUS = {
       loopcraft: "Sequence beats and arrange songs.",
       stencilcraft: "Design stencils and prepare cuts.",
       opencode: "Write and edit code with your choice of AI model.",
-      t3: "Manage coding agents and projects in one workspace.",
+      t3: "Claude Code and Codex in one app.",
       excalidraw: "Sketch diagrams on a whiteboard with a hand-drawn look.",
       mermaid: "Turn text into flowcharts and sequence diagrams.",
       squoosh: "Compress images and compare quality side by side.",
@@ -1794,6 +1804,8 @@ const enUS = {
       "Both negative reports are from people whose Mac couldn’t open it (macOS Sequoia).",
     alternativeToSince2023: "Its AlternativeTo reports are from 2023 on.",
     ownVideo: "Counted from comments on our own video.",
+    rustyFilesPlatforms:
+      "Of 92 reports, 35 came from people on Windows and one from someone who used RustyFiles on both Windows and Mac. The other 56 didn’t say, so these reports tell you little about the Mac version.",
     trackerVerdicts:
       "Most of these reports come from the project’s own GitHub tracker, where people mostly go with problems. Crash and bug reports with no overall verdict aren’t counted.",
     trackerEarly:
@@ -3981,10 +3993,10 @@ const enUS = {
       "Describe the change to your agent. Try it before you keep it.",
     openMods: "Open Mods",
     setupApp: "{{app}}, your way",
-    setupIntro: "Add new features and tailor {{app}} to how you work.",
+    setupIntro: "**Add features** and tailor {{app}} to how you work.",
     getVia: "Get via Agent-Native",
     customizeApp:
-      "Customize {{app}} and add features by describing what you want.",
+      "Customize {{app}} and **add features** by describing what you want.",
     appOnly: "App only",
     appOnlyNote: "Download {{app}} without Agent-Native’s customization tools.",
     viaTitle: "Get {{app}} via Agent-Native",
@@ -4742,6 +4754,10 @@ const enUS = {
     levelExtensions: "Extensions",
     levelSettings: "Settings",
     fileCount: "{{passed}} of {{total}} files",
+    dueDateCount: "{{passed}} of {{total}} tasks kept the right due date",
+    folderCopyCount: "{{passed}} of {{total}} folder copies matched Finder",
+    folderZipCount:
+      "{{passed}} of {{total}} folder copies and ZIP jobs matched Finder",
     saveProjectCount: "{{passed}} of {{total}} projects, save fidelity only",
     openFormatCount: "{{passed}} of {{total}} · opening {{format}} files only",
     otherFormatCount:
@@ -4757,6 +4773,35 @@ const enUS = {
       "This separate test doesn’t count toward Overall or the rankings.",
     quickTake: "Quick take",
     bookmarkCount: "{{passed}} of {{total}} bookmarks",
+    importAfterEffectsHyperFrames:
+      "HyperFrames can’t open After Effects projects (.aep).",
+    importPremiereProFilmCraft:
+      "FilmCraft’s web edition doesn’t support Premiere Pro projects (.prproj).",
+    importPremiereProKdenlive:
+      "Kdenlive on Mac doesn’t support opening Premiere Pro project files (.prproj) directly.",
+    importPremiereProShotcut: "This app can’t open Premiere Pro projects.",
+    importCapcutFilmCraft:
+      "FilmCraft’s web edition can’t open CapCut projects.",
+    importCapcutKdenlive:
+      "Kdenlive can’t open CapCut projects as editable timelines.",
+    importCapcutShotcut: "This app can’t open CapCut projects.",
+    importFinalCutProKdenlive: "This app can’t open Final Cut Pro projects.",
+    importTldrawExcalidraw: "This app can’t open tldraw files.",
+    importPowerpointOpenSlide: "This app can’t open PowerPoint files.",
+    importOmnigraffleExcalidraw: "This app can’t open OmniGraffle files.",
+    importOmnigraffleGraphvizOnline:
+      "This app can’t open OmniGraffle files because the editor expects DOT text. Both .graffle files we tried gave a syntax error.",
+    importAbletonLiveopenDAW: "This app can’t open Ableton Live Sets.",
+    importSubstance3dDesignerMaterialMaker:
+      "This app can’t open Substance 3D Designer projects.",
+    importAppleNotesMemos: "Memos can’t import Apple Notes Markdown files.",
+    importGmailAgentNativeMail:
+      "Agent-Native Mail has no way to open mail files (.eml or .mbox).",
+    importTodoistSuperProductivity:
+      "Super Productivity in Agent-Native can’t import Todoist CSV files or open the Todoist importer. The maker’s Mac app imported our tasks and kept their dates.",
+    importAmplitudeUmami: "Umami has no way to import Amplitude events.",
+    oneNoteImportUnavailable:
+      "NoteCraft in Agent-Native couldn’t import OneNote files.",
     noImport: "Opening only · no import",
     overallBreakdown: "How {{app}}’s overall grade adds up",
     scoreBreakdown: "How {{app}}’s score adds up for now",
@@ -4794,6 +4839,8 @@ const enUS = {
       "In the Agent-Native desktop app, you can ask AI for changes to {{name}}, with an AI account connected. The mods below aren’t available to install yet.",
   },
   guideSections: {
+    devChartsWeekly:
+      "Counted changes per week, on the same scale. Each chart starts with the app’s first counted week.",
     downloadMeasurements: "Download {{count}} measurements (CSV)",
     publisherImage: "Image from the publisher",
     appWithMod: "{{app}} with the {{mod}} mod",
@@ -4815,21 +4862,7 @@ const enUS = {
     roundOther: "{{count}} rounds",
     activeDevelopment: "Active development",
     howWeGradeDevelopment: "How we grade development",
-    devChartAllSameScale:
-      "Changes to each project’s public code per month, {{period}}, all on the same scale.",
-    devChartOneLine: "Changes to its public code per month, {{period}}.",
-    devChartSingleMonth:
-      "Changes to its public code, including automated changes.",
-    devChartMixed: "Monthly changes to public code.",
-    devChartMixedSameScale:
-      "Monthly changes to public code. All line charts use the same scale.",
-    devChartsFootnote:
-      "The chart counts changes on each project’s main branch, including automated changes. It doesn’t affect the grade.",
     dataAndMethod: "Data and method",
-    secondSource: "second source",
-    sinceMonth: "Since {{month}}",
-    changeInPeriodOne: "change in {{period}}",
-    changeInPeriodOther: "changes in {{period}}",
     moreTasks: "More tasks",
     performanceComparison: "Performance comparison",
     methodology: "Methodology",
@@ -4845,25 +4878,36 @@ const enUS = {
     sheetsSample:
       "The grade covers opening Excel workbooks with the right contents. It doesn’t cover charts, pictures, colors or saving changes back to Google Sheets.",
     developmentRule:
-      "Established commercial products still sold and supported get an A when we verify a dated release and continued support. For other apps, we count the share of full months with at least one dated release in the past year, starting when the app came out. If records are missing, we check the letter both with and without updates in every unknown month. We show the lower score only if both letters agree. Otherwise we show the minimum number of months with updates and leave the grade blank. An app with fewer than six full months also needs at least two public updates after its first release, two weeks or more apart. Every grade counts toward Overall. Short records are less certain.",
+      "Open source apps: We look at the code merged in the last 26 weeks, or since the app started if it’s newer. 60% of the grade is how much real work landed: merged pull requests and direct changes, each counted once. 40% is how many weeks had some. Bots, generated files, translations and tiny edits don’t count. Closed source apps: We count the real improvements the maker announced from December 2025 to November 2026. 60% of the grade is how many there were, with full marks at 12. 40% is how many months had one, with full marks at six. A month with only documented fixes counts half.",
     developmentLimits:
-      "We use the maker’s dated release notes for the app, with or without version numbers, including Mac App Store histories for Mac apps. When we can’t read the maker’s notes, we also accept public version histories such as Homebrew’s and dated news reports of a release. For web apps, we also count a successful public deployment when we can show that it changed something people see in the app. For established products, updates to the mobile app, operating system or official plugin can show continued support. For monthly counts we exclude undated announcements, partial rollouts, previews, nightly builds, phone and tablet updates, community roundups, code changes alone and releases of a library or package alone.",
+      "For open source apps, a change to 100 or more lines of code counts as one, and a change to 10 to 99 lines as half. One week counts for at most 20. For closed source apps, one yearly update with nothing else can’t get above a C. An app that has ended or released nothing gets an F. An app we haven’t finished counting keeps its earlier grade.",
   },
   gradePreview: {
+    activity: {
+      fromChangeLog:
+        "draw.io publishes each release as one code change, so we count the improvements in its change log.",
+      shipsVsCode:
+        "This app ships Microsoft’s open-source VS Code editor, so we count the work done there.",
+      fromNotes:
+        "ONLYOFFICE publishes its code in batches, so we count the improvements in its release notes.",
+      pullRequests:
+        "Pull requests merged in the same weeks: {{merged}}. Opened: {{opened}}.",
+      newApp:
+        "This app is newer than 26 weeks, so we count every full week since it started.",
+      fixMonths: "Months with only fixes: {{months}}.",
+      open: "Changes counted: {{changes}}. Weeks with at least one: {{busy}} out of {{weeks}}.",
+      closed:
+        "Improvements announced from December 2025 to November 2026: {{count}}. Months with one: {{months}}.",
+      closedAtLeast:
+        "Improvements announced from December 2025 to November 2026: at least {{count}}. Months with one: at least {{months}}.",
+      fixOnly: "Only fixes came out from December 2025 to November 2026.",
+      ended: "It shut down on {{date}}.",
+      nothing: "Nothing came out from December 2025 to November 2026.",
+      kept: "We haven’t finished counting its recent work, so it keeps its earlier grade.",
+      uncounted: "We haven’t counted {{app}}’s recent work yet.",
+    },
+    weeklyChanges: "Counted changes per week, {{from}} to {{to}}.",
     can: "What {{app}} can do",
-    releases: "{{app}} had {{summary}}",
-    noReleases: "We haven’t found a public release history for {{app}}.",
-    tooFewMonths: "We couldn’t check every month of {{app}}’s release history.",
-    noVersions: "We found no dated release notes for {{app}}.",
-    noMonth: "{{app}} has no full month of releases to check yet.",
-    fewUpdates:
-      "{{app}} is new, and we haven’t confirmed two updates at least two weeks apart.",
-    changes:
-      "Changes to its public code each month, {{period}}, automated ones included. ",
-    scale: "All line charts use the same scale. ",
-    line: "It doesn’t affect the grade.",
-    oneLine: "The line doesn’t affect the grade.",
-    month: "This count includes automated changes to public code. ",
     half: "Partial support or a mod counts as half.",
     share:
       "A grade needs 3 firsthand reports. Fewer than 10 is a small sample. Mixed reports count half.",
@@ -4900,53 +4944,9 @@ const enUS = {
     feedbackShare: "{{total}} reports ({{pct}}% positive)",
     feedbackOneReport: "1 report",
     feedbackNoReports: "No public reports yet",
-    commercialActive:
-      "Established commercial product, still updated regularly.",
     borderlineRange:
       "This grade is borderline. The score runs from {{low}} to {{high}} with one round left out.",
     partlyTested: "Tested on {{done}} of {{total}} graded areas so far.",
-    commercialMacOS:
-      "Established commercial product, still updated regularly. {{app}} is part of macOS, which Apple updated on {{date}}.",
-    commercialTinyPNG:
-      "Established commercial product, still updated regularly. TinyPNG updated its WordPress plugin to 3.9.1 on {{date}}.",
-    commercialAutoCAD:
-      "Established commercial product, still updated regularly. Autodesk released AutoCAD 2027 on {{date}} and has since announced 2027.1.",
-    commercialSkydive:
-      "Skydive is a mode of ChatGPT for Mac. The grade covers ChatGPT, whose new desktop app came out on {{chatgptDate}}. OpenAI added Skydive on {{skydiveDate}}.",
-    gradeNoteArc:
-      "Arc had a release every month from {{period}}. It shut down on {{date}}.",
-    gradeNoteSvgEdit:
-      "SVG-Edit’s release list shows nothing between {{period}}. Version 7.5.0 followed on {{date}}.",
-    partialOneUnknown:
-      "At least {{released}} of the last {{counted}} months had a dated release. We couldn’t find release dates for 1 month.",
-    partialOtherUnknown:
-      "At least {{released}} of the last {{counted}} months had a dated release. We couldn’t find release dates for the other {{unknown}} months.",
-    partialManyUnknown:
-      "At least {{released}} of the last {{counted}} months had a dated release. We couldn’t find release dates for {{unknown}} months.",
-    releasesEveryLast:
-      "{{app}} had a public release in each of the last {{counted}} months.",
-    releasesOfLast:
-      "{{app}} had public releases in {{released}} of the last {{counted}} months.",
-    releasesPhotoshopNote:
-      "Adobe calls 27.11 its September release, but it came out on {{date}}.",
-    releasesOfOneFull:
-      "{{app}} had public releases in {{released}} of 1 full month, {{period}}.",
-    releasesOfShortFull:
-      "{{app}} had public releases in {{released}} of {{counted}} full months, {{period}}.",
-    releasesAllFull:
-      "{{app}} had a public release in all {{counted}} of its full months, {{period}}.",
-    releasesOfItsFull:
-      "{{app}} had public releases in {{released}} of its {{counted}} full months, {{period}}.",
-    newSinceOnlyMonth:
-      "First released on {{date}}. It had a public update in its only full month so far.",
-    newSinceBothMonths:
-      "First released on {{date}}. It had public updates in both of its full months so far.",
-    newSinceAllMonths:
-      "First released on {{date}}. It had public updates in all {{counted}} of its full months so far.",
-    newSinceSomeMonths:
-      "First released on {{date}}. It had public updates in {{released}} of its {{counted}} full months so far.",
-    periodRange: "{{start}} to {{end}}",
-    periodBetween: "{{start}} and {{end}}",
     theGood: "The good",
     theBad: "The bad",
   },
@@ -4957,6 +4957,7 @@ const enUS = {
     performance: "Performance",
     userFeedback: "User feedback",
     development: "Development",
+    rawSupport: "RAW support",
   },
   status: {
     notTested: "Not tested",

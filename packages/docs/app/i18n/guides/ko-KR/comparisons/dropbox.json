@@ -5,8 +5,8 @@
       "t": "**Nextcloud는 Dropbox식 공유 링크에 서버가 필요합니다.** Syncthing은 중앙 서버 없이 내 컴퓨터들에 사본을 둡니다."
     },
     "alt:dropbox:quickTake": {
-      "h": "e340312492e8",
-      "t": "**Dropbox**는 고객이 공유 링크를 매일 열 때. **Nextcloud**는 그 링크와 내 서버의 온라인 사본용. **Syncthing**은 내 컴퓨터끼리 비공개 동기화용."
+      "h": "d0a0fef6ca17",
+      "t": "**Google Drive**는 누구나 열 수 있는 공유 링크용. **Nextcloud**는 내 서버에서 공유할 때. **Syncthing**은 내 컴퓨터끼리 비공개 동기화용."
     },
     "alt:dropbox:overview": {
       "h": "b6464aff823a",
@@ -497,8 +497,8 @@
       "t": "스트리밍 파일은 소유자가 사용자라면 Google 저장 공간을 차지해요. 삭제한 파일은 휴지통에 30일 동안 보관된 뒤 영구 삭제돼요. 그 전에 휴지통에서 복원하세요. **다운로드한 ZIP 안의 파일 17개 모두 이름, 위치, 내용이 그대로 유지됐어요.**"
     },
     "orig:dropbox:win.alt": {
-      "h": "09adb6282a4f",
-      "t": "Dropbox 검색 결과에 표시된 Packing list.csv"
+      "h": "19362bbb2618",
+      "t": "목록 보기에서 Garden Club 폴더의 파일 10개를 표시한 Dropbox."
     },
     "orig:dropbox:plans": {
       "h": "6330249a3be0",

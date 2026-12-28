@@ -637,8 +637,8 @@
       "t": "Umami 이미지: 가상의 가구 매장에서 가져온 샘플 데이터입니다."
     },
     "orig:amplitude:perf.summary": {
-      "h": "9a2cd42072f0",
-      "t": "PostHog Cloud는 트렌드 보고서와 리텐션 보고서를 각각 약 1.8초 만에 열었습니다. Amplitude는 각각 약 3.3초가 걸렸습니다. 3단계 퍼널은 Amplitude에서 약 1.5초, PostHog Cloud에서 약 1.8초가 걸렸습니다."
+      "h": "d1c69d2ea1b9",
+      "t": "일별 트렌드와 리텐션 보고서는 PostHog Cloud가 더 빨리 열었습니다. 3단계 퍼널은 Amplitude가 조금 더 빨리 열었습니다."
     },
     "orig:amplitude:perf.scope": {
       "h": "d63962c323e7",
@@ -661,8 +661,8 @@
       "t": "작업당 세 번의 라운드 중앙값 · Mac · 2026년 12월 27일"
     },
     "cmp:amplitude:trial.summary": {
-      "h": "9a2cd42072f0",
-      "t": "PostHog Cloud는 트렌드 보고서와 리텐션 보고서를 각각 약 1.8초 만에 열었습니다. Amplitude는 각각 약 3.3초가 걸렸습니다. 3단계 퍼널은 Amplitude에서 약 1.5초, PostHog Cloud에서 약 1.8초가 걸렸습니다."
+      "h": "d1c69d2ea1b9",
+      "t": "일별 트렌드와 리텐션 보고서는 PostHog Cloud가 더 빨리 열었습니다. 3단계 퍼널은 Amplitude가 조금 더 빨리 열었습니다."
     },
     "cmp:amplitude:trial.method": {
       "h": "378a7f8123f0",
@@ -685,8 +685,8 @@
       "t": "다섯 번 대기 시간의 중앙값 · 2026년 12월 27일"
     },
     "cmp:amplitude:add[0].summary": {
-      "h": "b16c5d601dd8",
-      "t": "**두 앱은 비슷했고, 페이지 표와 가입 퍼널을 여는 것은 PostHog가 조금 빨랐습니다.** 데이터를 10분의 1로 줄이면 세 작업 모두 Umami가 빨랐습니다.\n\n직접 호스팅한 버전의 결과입니다."
+      "h": "497e08a03c4f",
+      "t": "**직접 호스팅한 PostHog와 Umami는 비슷했고, PostHog가 페이지 표와 가입 퍼널을 여는 데 조금 더 빨랐습니다.** 데이터를 10분의 1로 줄이면 세 작업 모두 Umami가 빨랐습니다."
     },
     "cmp:amplitude:add[0].method": {
       "h": "3f687e84ce70",

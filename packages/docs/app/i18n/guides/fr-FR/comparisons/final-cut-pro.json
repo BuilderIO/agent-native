@@ -637,20 +637,20 @@
       "t": "Kevin MacLeod"
     },
     "orig:final-cut-pro:ch[0].fit": {
+      "h": "69c06f9593bf",
+      "t": "pour le montage, la couleur et le son dans une seule application gratuite ; ce n’est pas open source"
+    },
+    "orig:final-cut-pro:ch[1].fit": {
+      "h": "3f0a18996336",
+      "t": "pour des montages simples sur Mac, gratuit mais pas open source"
+    },
+    "orig:final-cut-pro:ch[2].fit": {
       "h": "2b8471cbe88a",
       "t": "pour une timeline magnétique que vous pouvez activer, selon les créateurs de Concat"
     },
-    "orig:final-cut-pro:ch[1].fit": {
-      "h": "fb2893e3e94f",
-      "t": "pour un éditeur complet sous Linux"
-    },
-    "orig:final-cut-pro:ch[2].fit": {
-      "h": "b1698dd99176",
-      "t": "pour découper des enregistrements sans réencoder la vidéo"
-    },
     "orig:final-cut-pro:perf.summary": {
-      "h": "c1f47f90b201",
-      "t": "**Final Cut Pro a exporté bien plus vite que les éditeurs gratuits.** Un film d’une minute lui a pris environ 6 secondes, 17 à Kdenlive, 32 à Shotcut et 74 à FilmCraft.\n\nFilmCraft a été le plus rapide pour ouvrir un projet de dix minutes et s’y déplacer."
+      "h": "e6c5d9d89e5c",
+      "t": "**Final Cut Pro a exporté bien plus vite que les éditeurs gratuits.** Exporter un film d’une minute en ProRes lui a pris environ 6 secondes, 17 à Kdenlive, 32 à Shotcut et 74 à FilmCraft.\n\nFilmCraft a été le plus rapide pour ouvrir un projet de dix minutes et s’y déplacer."
     },
     "orig:final-cut-pro:perf.scope": {
       "h": "687ff6d246bd",
@@ -677,8 +677,8 @@
       "t": "**Restez avec Final Cut Pro si vous devez réviser des bibliothèques existantes** ou si vous comptez sur la façon dont les clips connectés suivent une scène. Aucun des éditeurs gratuits n’a ouvert intact un fichier XML de Final Cut Pro lors de nos tests.\n\n**Regardez du côté de Kdenlive si vous filmez à plusieurs caméras sous Windows ou Linux.** Cliquez sur un angle pendant la lecture pour y basculer. Les deux coupes que nous avons faites sur Mac ont été conservées dans le MP4 exporté.\n\n**Choisissez Shotcut pour un montage à une caméra avec sous-titres.** Placez la tête de lecture au début avant d’importer un fichier SRT. Cela a gardé intactes nos heures de sous-titres. Avec la tête de lecture à 10 secondes, chaque sous-titre s’est décalé de 10 secondes plus tard. Nous n’avons pas essayé la transcription automatique.\n\n**Essayez FilmCraft pour un court nouveau montage** si vous connaissez la disposition de Premiere Pro. Ses créateurs le qualifient de version alpha, et nous n’avons pas ouvert ses fichiers dans Final Cut Pro."
     },
     "cmp:final-cut-pro:method": {
-      "h": "92b4f38d69d2",
-      "t": "Dans la version web de FilmCraft 0.21.1, un plan réglé pour ralentir de 100% à 25% en huit secondes a été lu à vitesse normale dans l’aperçu comme dans le fichier MOV exporté. Cette même version a importé deux sous-titres et les a enregistrés dans un nouveau fichier SRT. Elle a également lu les 11 fichiers FCPXML.\n\nLe plan et les images de FilmCraft montrent l’application Mac.\n\nNous avons ouvert les mêmes projets créés par script dans Kdenlive, l’application FilmCraft autonome pour Mac et Shotcut sur un Mac. Les sous-titres provenaient du film.\n\nNous avons vu les roues chromatiques et les oscilloscopes de Kdenlive côte à côte. Dans FilmCraft et Shotcut, nous avons vu les oscilloscopes et consulté la documentation pour vérifier la présence des roues chromatiques.\n\nNous avons aussi parcouru les menus et les outils des trois éditeurs pour repérer les fonctionnalités manquantes. Get installe la version web de FilmCraft 0.21.1.\n\nNous l’avons utilisée en dehors de l’application de bureau, dans Chrome 159.0.8154.113 sur macOS 26.6.2. FilmCraft peut importer des sous-titres SRT et les enregistrer dans un fichier SRT séparé.\n\nDans la version web, les fichiers MP4 et MOV exportés ont conservé les sous-titres et le son. Les autres vérifications de fonctionnalités reposent sur la documentation des créateurs et le code source public.\n\nNous avons utilisé l’outil en ligne de commande de FilmCraft pour exporter un montage FilmCraft au format FCPXML, puis le rouvrir dans FilmCraft. Nous avons utilisé Final Cut Pro 13.0.1 uniquement pour le test de vitesse et pour prendre des images des mêmes montages. Nous n’avons pas ouvert dans FilmCraft de projet provenant de Final Cut Pro.\n\nNous n’avons pas non plus essayé la transcription dans Shotcut ou Kdenlive, ni le détourage d’une personne dans Kdenlive. Final Cut Pro sert de référence pour son propre format : sa compatibilité indique donc « Format natif ».\n\nLa note globale n’en tient pas compte. Nous avons essayé un fichier FCPXML d’exemple public dans Shotcut 26.11.15 sous Linux, mais il ne s’est pas ouvert.\n\nNous avons essayé notre propre projet de test FCPXML 1.13 dans Kdenlive 26.12.0 avec Open, l’importation OpenTimelineIO, Add Clip et le glisser-déposer. Aucune de ces méthodes ne l’a ouvert. Le manuel de Kdenlive indique que Open sert aux projets .kdenlive et que l’importation OpenTimelineIO est une option distincte.\n\nLes détails des fonctionnalités de Final Cut Pro proviennent d’Apple, et les commentaires des utilisateurs proviennent des avis liés. Kdenlive ne présente pas de graphique des changements de code, car la copie publique que nous avons consultée sur GitHub est un miroir.\n\nLes temps d’export du 22 décembre ci-dessus viennent d’un test distinct et terminé, et restent valables. Décembre 2026."
+      "h": "c95a7d41c650",
+      "t": "Dans la version web de FilmCraft 0.21.1, un plan réglé pour ralentir de 100% à 25% en huit secondes a été lu à vitesse normale dans l’aperçu comme dans le fichier MOV exporté. Cette même version a importé deux sous-titres et les a enregistrés dans un nouveau fichier SRT. Elle a également lu les 11 fichiers FCPXML.\n\nLe plan et les images de FilmCraft montrent l’application Mac.\n\nNous avons ouvert les mêmes projets créés par script dans Kdenlive, l’application FilmCraft autonome pour Mac et Shotcut sur un Mac. Les sous-titres provenaient du film.\n\nNous avons vu les roues chromatiques et les oscilloscopes de Kdenlive côte à côte. Dans FilmCraft et Shotcut, nous avons vu les oscilloscopes et consulté la documentation pour vérifier la présence des roues chromatiques.\n\nNous avons aussi parcouru les menus et les outils des trois éditeurs pour repérer les fonctionnalités manquantes. Get installe la version web de FilmCraft 0.21.1.\n\nNous l’avons utilisée en dehors de l’application de bureau, dans Chrome 159.0.8154.113 sur macOS 26.6.2. FilmCraft peut importer des sous-titres SRT et les enregistrer dans un fichier SRT séparé.\n\nDans la version web, les fichiers MP4 et MOV exportés ont conservé les sous-titres et le son. Les autres vérifications de fonctionnalités reposent sur la documentation des créateurs et le code source public.\n\nNous avons utilisé l’outil en ligne de commande de FilmCraft pour exporter un montage FilmCraft au format FCPXML, puis le rouvrir dans FilmCraft. Nous avons utilisé Final Cut Pro 13.0.1 uniquement pour le test de vitesse et pour prendre des images des mêmes montages. Nous n’avons pas ouvert dans FilmCraft de projet provenant de Final Cut Pro.\n\nNous n’avons pas non plus essayé la transcription dans Shotcut ou Kdenlive, ni le détourage d’une personne dans Kdenlive. Final Cut Pro sert de référence pour son propre format : sa compatibilité indique donc « Format natif ».\n\nLa note globale n’en tient pas compte. Nous avons essayé un fichier FCPXML d’exemple public dans Shotcut 26.11.15 sous Linux, mais il ne s’est pas ouvert.\n\nNous avons essayé notre propre projet de test FCPXML 1.13 dans Kdenlive 26.12.0 avec Open, l’importation OpenTimelineIO, Add Clip et le glisser-déposer. Aucune de ces méthodes ne l’a ouvert. Le manuel de Kdenlive indique que Open sert aux projets .kdenlive et que l’importation OpenTimelineIO est une option distincte.\n\nLes détails des fonctionnalités de Final Cut Pro proviennent d’Apple, et les commentaires des utilisateurs proviennent des avis liés.\n\nLes temps d’export du 22 décembre ci-dessus viennent d’un test distinct et terminé, et restent valables. Décembre 2026."
     },
     "cmp:final-cut-pro:row:magnetic.note": {
       "h": "ec1e9e337b08",
@@ -853,8 +853,8 @@
       "t": "Boutique d’applications Linux, mai 2026"
     },
     "cmp:final-cut-pro:trial.summary": {
-      "h": "c1f47f90b201",
-      "t": "**Final Cut Pro a exporté bien plus vite que les éditeurs gratuits.** Un film d’une minute lui a pris environ 6 secondes, 17 à Kdenlive, 32 à Shotcut et 74 à FilmCraft.\n\nFilmCraft a été le plus rapide pour ouvrir un projet de dix minutes et s’y déplacer."
+      "h": "e6c5d9d89e5c",
+      "t": "**Final Cut Pro a exporté bien plus vite que les éditeurs gratuits.** Exporter un film d’une minute en ProRes lui a pris environ 6 secondes, 17 à Kdenlive, 32 à Shotcut et 74 à FilmCraft.\n\nFilmCraft a été le plus rapide pour ouvrir un projet de dix minutes et s’y déplacer."
     },
     "cmp:final-cut-pro:trial.method": {
       "h": "bc658f622c70",
@@ -967,6 +967,26 @@
     "cmp:final-cut-pro:speed[Shotcut]": {
       "h": "513c992f88fc",
       "t": "Shotcut a obtenu sa note de vitesse dans notre test avec CapCut. Final Cut Pro ne faisait pas partie de ce test. La note couvre plusieurs tâches, et les temps d'exportation de cette page sont une mesure distincte. Le temps d'ouverture de Shotcut inclut son message \"Opening\", qui reste affiché plusieurs secondes après l'apparition du projet. Sans ce message, Shotcut obtiendrait 45.1 au lieu de 23.9, toujours un D."
+    },
+    "orig:final-cut-pro:ch[3].fit": {
+      "h": "fb2893e3e94f",
+      "t": "pour un éditeur complet sous Linux"
+    },
+    "orig:final-cut-pro:ch[4].fit": {
+      "h": "b1698dd99176",
+      "t": "pour découper des enregistrements sans réencoder la vidéo"
+    },
+    "alt:final-cut-pro:app:filmcraft.rev.bad[3]": {
+      "h": "923c27f2a199",
+      "t": "**Les exportations étaient les plus lentes ici.** Un film ProRes d’une minute a pris environ 74 secondes, contre environ 6 dans Final Cut Pro."
+    },
+    "alt:final-cut-pro:app:filmcraft.rev.bad[4]": {
+      "h": "ec8351968a80",
+      "t": "**Il peut s’arrêter en travaillant en 4K.** FilmCraft s’est arrêté deux fois avec des séquences 4K, dont une à la fin d’une exportation."
+    },
+    "alt:final-cut-pro:app:shotcut.rev.bad[3]": {
+      "h": "034ced982e8f",
+      "t": "**Fermez votre projet avant de quitter.** Shotcut a planté chaque fois que nous ne l’avons pas fait."
     }
   }
 }

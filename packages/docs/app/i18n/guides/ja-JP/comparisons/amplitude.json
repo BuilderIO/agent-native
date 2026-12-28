@@ -637,8 +637,8 @@
       "t": "Umami の画像：架空の家具店のサンプルデータ。"
     },
     "orig:amplitude:perf.summary": {
-      "h": "9a2cd42072f0",
-      "t": "PostHog Cloud はトレンドレポートとリテンションレポートをそれぞれ約 1.8 秒で開きました。Amplitude ではそれぞれ約 3.3 秒かかりました。3 ステップのファネルは Amplitude で約 1.5 秒、PostHog Cloud で約 1.8 秒でした。"
+      "h": "d1c69d2ea1b9",
+      "t": "日次トレンドとリテンションレポートは PostHog Cloud のほうが早く開きました。3 ステップのファネルは Amplitude のほうがやや早く開きました。"
     },
     "orig:amplitude:perf.scope": {
       "h": "d63962c323e7",
@@ -661,8 +661,8 @@
       "t": "作業ごとに3ラウンドの中央値 · Mac · 2026年12月27日"
     },
     "cmp:amplitude:trial.summary": {
-      "h": "9a2cd42072f0",
-      "t": "PostHog Cloud はトレンドレポートとリテンションレポートをそれぞれ約 1.8 秒で開きました。Amplitude ではそれぞれ約 3.3 秒かかりました。3 ステップのファネルは Amplitude で約 1.5 秒、PostHog Cloud で約 1.8 秒でした。"
+      "h": "d1c69d2ea1b9",
+      "t": "日次トレンドとリテンションレポートは PostHog Cloud のほうが早く開きました。3 ステップのファネルは Amplitude のほうがやや早く開きました。"
     },
     "cmp:amplitude:trial.method": {
       "h": "378a7f8123f0",
@@ -685,8 +685,8 @@
       "t": "5回の待ち時間の中央値 · 2026年12月27日"
     },
     "cmp:amplitude:add[0].summary": {
-      "h": "b16c5d601dd8",
-      "t": "**両者は近く、ページの表と登録ファネルを開くのは PostHog がやや速い結果でした。** データを10分の1にすると、3つの処理すべてで Umami が速くなりました。\n\nこの結果はセルフホスト版のものです。"
+      "h": "497e08a03c4f",
+      "t": "**セルフホスト版の PostHog と Umami は僅差で、PostHog の方がやや速く**ページの表と登録ファネルを開けました。データを10分の1にすると、3つの処理すべてで Umami が速くなりました。"
     },
     "cmp:amplitude:add[0].method": {
       "h": "3f687e84ce70",

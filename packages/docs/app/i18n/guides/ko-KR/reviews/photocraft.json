@@ -53,8 +53,8 @@
       "t": "**PhotoCraft는 개인 프로젝트용 두 번째 PSD 편집기로 잘 작동합니다.** 초기 알파 단계이고, 사용자는 편집 중 충돌을 보고합니다.\n\n**플러그인, 깨끗한 오려내기, Generative Fill, 뒤틀린 Smart Objects에는 Photoshop을 계속 사용하세요.** 교체 사진은 뒤틀림을 잃고 평평하게 나왔습니다."
     },
     "rev:photocraft:activity": {
-      "h": "fe7af1f4f9a4",
-      "t": "활동 차트에는 자동화된 코드 변경도 포함되어 있습니다. **새 기능이 몇 개 출시되었는지는 알 수 없습니다.**"
+      "h": "8e5bdf03d487",
+      "t": "**새 기능이 몇 개 출시되었는지는 알 수 없습니다.**"
     },
     "rev:photocraft:desc": {
       "h": "08f769c42f0a",
@@ -73,16 +73,16 @@
       "t": "**PhotoCraft는 무료 오픈 소스이며 계정이 필요하지 않습니다.** Mac, Windows, Linux에서 오프라인으로 작업할 수 있습니다."
     },
     "rev:photocraft:v.bad[0]": {
+      "h": "47cbbf4e6f8d",
+      "t": "**여기서 설치하는 버전에서는 브러시 크기와 경도가 전혀 작동하지 않았습니다.** 빠르게 그린 곡선은 여전히 매끄럽게 보였습니다. Mac 앱에서는 작고 단단한 브러시가 좁은 고리 모양에 각진 모서리를 남겼습니다."
+    },
+    "rev:photocraft:v.bad[1]": {
       "h": "ccb9eae94774",
       "t": "**사용자는 편집 중 충돌을 보고합니다.** 레이어를 합칠 때를 포함합니다. 일부는 메뉴와 조정이 느리다고도 보고합니다."
     },
-    "rev:photocraft:v.bad[1]": {
+    "rev:photocraft:v.bad[2]": {
       "h": "88bfb781e9a4",
       "t": "**오려내기와 큰 영역 제거에는 직접 손봐야 합니다.** 작은 별은 깔끔하게 사라졌지만, 버스를 제거한 자리에는 Clone Stamp로 보정해야 하는 거친 흔적이 남았습니다."
-    },
-    "rev:photocraft:v.bad[2]": {
-      "h": "41aa3c389d84",
-      "t": "**Mac 앱에서는 빠른 획이 거칠게 보일 수 있습니다.** 작은 하드 브러시는 촘촘한 루프에 모서리를 남겼습니다. 웹 에디션에서 빠르게 그린 곡선은 부드럽게 보였습니다. 여기서 설치하는 버전에서는 브러시 크기와 경도 조절이 스트로크를 변경하지 못했습니다."
     },
     "rev:photocraft:win.alt": {
       "h": "df83bf45bd30",
@@ -149,8 +149,8 @@
       "t": "절차와 결과"
     },
     "rev:photocraft:method[6][0]": {
-      "h": "f8b74d54423d",
-      "t": "오려내기, 개체 제거, Smart Object 교체, 브러시 선과 Generative Fill은 기능 등급에 반영하지 않습니다. 이 기능이 중요하다면 직접 평가해 보세요."
+      "h": "64d01d312b80",
+      "t": "기능 등급은 오려내기, 개체 제거, Generative Fill, 브러시가 온전히 작동하는지 일부만 작동하는지를 셉니다. Smart Object 교체는 반영하지 않습니다. 이 기능이 중요하다면 직접 평가해 보세요."
     },
     "rev:photocraft:method[7][0]": {
       "h": "42b2b046748a",
@@ -181,22 +181,14 @@
       "t": "입니다. 직접 재현하지는 못했습니다."
     },
     "rev:photocraft:method[8][0]": {
-      "h": "44d93ce0c6cd",
-      "t": "최근 12개월 전체 기간을 기준으로 날짜가 표시된 릴리스가 있었던 달을 셉니다. 앱을 사용할 수 있게 된 첫 달 전체부터 계산합니다. PhotoCraft는 지금까지 한 달, 2026년 11월에만 릴리스가 있었습니다. 릴리스 기간이 6개월 미만인 앱은 첫 출시 이후 최소 2주 간격으로 공개 업데이트를 두 번 이상 제공해야 합니다. "
-    },
-    "rev:photocraft:method[8][1]": {
-      "h": "91cba5ac5c49",
-      "t": "PhotoCraft 릴리스"
-    },
-    "rev:photocraft:method[9][0]": {
       "h": "69db6b40e753",
       "t": "PhotoCraft의 호환성 등급은 공개된 템플릿 19개를 기준으로 합니다."
     },
-    "rev:photocraft:method[10][0]": {
+    "rev:photocraft:method[9][0]": {
       "h": "88228928ff72",
       "t": "Mac용 PhotoCraft에서는 한 번의 클릭으로 올빼미 주변 배경이 많이 남았습니다. 상자를 그려 선택하니 도움이 됐지만, 여전히 가장자리를 다듬어야 했습니다."
     },
-    "rev:photocraft:method[11][0]": {
+    "rev:photocraft:method[10][0]": {
       "h": "959e3228a011",
       "t": "Photoshop 이미지: 이 파일에서 제목은 이미지이므로 문구를 바꾸려면 글자를 교체해야 합니다."
     },
@@ -747,10 +739,6 @@
     "rev:photocraft:story:brush-strokes.clip.alt": {
       "h": "be818efaafa0",
       "t": "붓 도구가 선택된 빈 흰색 캔버스의 PhotoCraft 웹 편집기에서 캔버스를 가로질러 끌면 부드러운 검은 S자 곡선이 그려지고 히스토그램이 업데이트되며, 실행 취소하면 캔버스가 빈 상태로 돌아갑니다"
-    },
-    "rev:photocraft:story:cutouts.clip.alt": {
-      "h": "14b2225b4fec",
-      "t": "루프백의 PhotoCraft 웹 편집기에서 합성 검은 직사각형 모양을 보여주며, Object Selection 상자를 끌고 레이어 마스크를 추가하면 컷아웃 바깥이 체커보드 투명도로 숨겨지고, 실행 취소하면 흰색 위 직사각형으로 복원됩니다"
     },
     "rev:photocraft:story:removing-objects.clip.alt": {
       "h": "f8c755c8441d",

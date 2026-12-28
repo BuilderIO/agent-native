@@ -53,8 +53,8 @@
       "t": "**PhotoCraft 作为个人项目的第二 PSD 编辑器表现不错。** 它处于早期 alpha 阶段，用户报告编辑时会崩溃。\n\n**插件、干净抠图、Generative Fill 或带翘曲的智能对象请保留 Photoshop。** 我们的替换图片丢失了翘曲，出来效果扁平。"
     },
     "rev:photocraft:activity": {
-      "h": "fe7af1f4f9a4",
-      "t": "活动图表包含自动生成的代码更改。**它不能说明发布了多少项新功能。**"
+      "h": "8e5bdf03d487",
+      "t": "**它不能说明发布了多少项新功能。**"
     },
     "rev:photocraft:desc": {
       "h": "08f769c42f0a",
@@ -73,16 +73,16 @@
       "t": "**PhotoCraft 免费且开源，无需注册账号。**您可以在 Mac、Windows 和 Linux 上离线使用。"
     },
     "rev:photocraft:v.bad[0]": {
+      "h": "47cbbf4e6f8d",
+      "t": "**你在此处安装的版本中，画笔大小和硬度没有任何效果。** 快速画出的曲线看起来仍然平滑。在 Mac 应用中，小号硬边画笔在紧凑回环处会留下折角。"
+    },
+    "rev:photocraft:v.bad[1]": {
       "h": "ccb9eae94774",
       "t": "**用户报告编辑时会崩溃**，包括合并图层时。还有人报告菜单和调整很慢。"
     },
-    "rev:photocraft:v.bad[1]": {
+    "rev:photocraft:v.bad[2]": {
       "h": "88bfb781e9a4",
       "t": "**抠图和大面积移除需要手动处理。**一个小星星可以干净地去掉，但移除一辆公交车后留下了粗糙的痕迹，需要用 Clone Stamp 修补。"
-    },
-    "rev:photocraft:v.bad[2]": {
-      "h": "41aa3c389d84",
-      "t": "**快速描线在 Mac 应用里可能有锯齿。** 小号硬边画笔在紧密的圈形里留下了拐角。用鼠标在网页版里快速描个弧线则很顺滑。在此处安装的版本中，画笔大小和硬度控制不会改变描边。"
     },
     "rev:photocraft:win.alt": {
       "h": "df83bf45bd30",
@@ -149,8 +149,8 @@
       "t": "步骤和结果"
     },
     "rev:photocraft:method[6][0]": {
-      "h": "f8b74d54423d",
-      "t": "抠图、移除对象、替换 Smart Object、笔刷笔触和 Generative Fill 不计入功能评分。如果您依赖这些功能，请自行评估。"
+      "h": "64d01d312b80",
+      "t": "功能评分会计入抠图、移除对象、Generative Fill 和笔刷是完全可用还是仅部分可用。替换 Smart Object 不计入。如果您依赖这些功能，请自行评估。"
     },
     "rev:photocraft:method[7][0]": {
       "h": "42b2b046748a",
@@ -181,22 +181,14 @@
       "t": "。我们自己尚未复现这些问题。"
     },
     "rev:photocraft:method[8][0]": {
-      "h": "44d93ce0c6cd",
-      "t": "我们统计过去 12 个完整月份中有发布日期的月份，从应用正式可用后的第一个完整月份开始计算。PhotoCraft 目前只有一个这样的月份：2026 年 11 月。少于六个月的应用还需要在首次发布后有两次公开更新，且两次更新至少间隔两周。"
-    },
-    "rev:photocraft:method[8][1]": {
-      "h": "91cba5ac5c49",
-      "t": "PhotoCraft 发布记录"
-    },
-    "rev:photocraft:method[9][0]": {
       "h": "69db6b40e753",
       "t": "PhotoCraft 的兼容性评分基于 19 个已发布模板。"
     },
-    "rev:photocraft:method[10][0]": {
+    "rev:photocraft:method[9][0]": {
       "h": "88228928ff72",
       "t": "在 PhotoCraft for Mac 里，点一下后猫头鹰周围还留着不少背景。框选有帮助，但我们还是得修干净边缘。"
     },
-    "rev:photocraft:method[11][0]": {
+    "rev:photocraft:method[10][0]": {
       "h": "959e3228a011",
       "t": "Photoshop 图片：此文件中的标题是图片，因此要修改文字就得替换这部分字样。"
     },
@@ -747,10 +739,6 @@
     "rev:photocraft:story:brush-strokes.clip.alt": {
       "h": "be818efaafa0",
       "t": "PhotoCraft 网页版编辑器在空白的白色画布上选中了画笔工具，拖过画布会画出一条平滑的黑色 S 形曲线并更新直方图，然后撤销把画布清空回空白"
-    },
-    "rev:photocraft:story:cutouts.clip.alt": {
-      "h": "14b2225b4fec",
-      "t": "本地回环中的 PhotoCraft 网页版编辑器有一个合成的黑色矩形，拖出 Object Selection 框并添加图层蒙版后，抠图外的一切都会在棋盘格透明背景上隐藏，然后撤销恢复白底矩形"
     },
     "rev:photocraft:story:removing-objects.clip.alt": {
       "h": "f8c755c8441d",

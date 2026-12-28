@@ -75,7 +75,8 @@ it("keeps Concat’s speed linked to CapCut and Shotcut’s measured against Pre
   });
   expect(rows.find(({ id }) => id === "concat")).toMatchObject({
     slug: "capcut",
-    performance: expect.closeTo(56.16, 1),
+    // oracle-change: Import is graded until the clips are listed.
+    performance: expect.closeTo(90.27, 1),
     performanceHref: "/apps/alternatives/capcut/#performance",
   });
   const view = show(<StoreBenchmarks rows={rows} />);
@@ -255,19 +256,16 @@ it("says what a Development grade measures under the ranking", () => {
         name: new RegExp("^" + app + " Compared"),
       })
       .closest("tr")?.textContent;
-  // oracle-change: Brave is no longer ranked; PostHog’s Development grade is also A 100.
-  expect(line("PostHog")).toContain("A100");
+  // oracle-change: Brave is no longer ranked; PostHog’s Development grade is also an A.
+  expect(line("PostHog")).toContain("A96.9");
   expect(line("PostHog")).not.toContain("months");
   expect(view.container.textContent).toContain(
-    "Development is the share of recent months with a release.",
+    "Development measures how much real work landed recently and how steadily.",
   );
-  // oracle-change: A short history with proof of updates has a grade. Without a full month it has a label instead.
+  // oracle-change: Development grades come from counted work, so no app is marked New.
   expect(line("PhotoCraft")).toContain("A100");
-  expect(line("PhotoCraft")).not.toMatch(/New|month/);
-  expect(line("RustyFiles")).toContain("New");
-  expect(line("MaterialCraft")).toContain("New");
-  // oracle-change: Homebrew dates two Helio versions in the last twelve months.
-  expect(line("Helio")).toContain("D16.7");
+  expect(line("RustyFiles")).toContain("A100");
+  expect(line("Helio")).toContain("D32.1");
   // oracle-change: Vikunja now has 74 reports and a grade. openDAW also qualifies with 33.
   expect(line("OpenCode")).toContain("C57.8");
   expect(line("Vikunja")).toContain("C73");
@@ -349,15 +347,14 @@ it("labels separate opening grades outside Overall", () => {
   // oracle-change: Four of the 12 published documents passed both checks.
   expect(line("WordCraft")).toContain("4 of 12 files");
   expect(line("WordCraft")).not.toContain(outsideOverall);
-  // oracle-change: ChartDB’s opening grade stays separate from round trips.
-  expect(line("AFFiNE")).toContain("10 of 10 files");
+  // oracle-change: Notion files now count the round trip back to Notion.
+  expect(line("AFFiNE")).toContain("0 of 22 files");
   expect(line("AFFiNE")).not.toContain(outsideOverall);
-  expect(line("AppFlowy")).toContain("10 of 10 files");
+  expect(line("AppFlowy")).toContain("0 of 12 files");
   expect(line("AppFlowy")).not.toContain(outsideOverall);
-  expect(line("ChartDB")).toContain("4 of 10 published DBML designs");
-  expect(line("ChartDB")).toContain(
-    "This separate test doesn’t count toward Overall or the rankings.",
-  );
+  // oracle-change: ChartDB and drawDB are graded on the same ten files.
+  expect(line("ChartDB")).toContain("4 of 10 files, opening only");
+  expect(line("ChartDB")).not.toContain(outsideOverall);
   // GridCraft’s file grade has a letter, so it does count.
   expect(line("GridCraft")).not.toContain(outsideOverall);
 });

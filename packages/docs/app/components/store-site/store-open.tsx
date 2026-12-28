@@ -20,6 +20,9 @@ import {
   useStorePath,
 } from "./store-site-flag";
 
+export const sourceLink =
+  "inline-flex w-fit items-center gap-1 text-sm font-normal text-[var(--b-text-secondary)] no-underline! underline-offset-4 hover:text-[var(--b-text-primary)] hover:underline! focus-visible:underline!";
+
 export function StoreActions({
   align,
   guide,

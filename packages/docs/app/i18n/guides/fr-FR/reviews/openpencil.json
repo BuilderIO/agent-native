@@ -152,10 +152,6 @@
       "h": "c6cd6f6d03d4",
       "t": " et des paramètres de la version Agent-Native. Nous n’avons pas testé la modification en direct ni le chat IA."
     },
-    "rev:openpencil:method[7][0]": {
-      "h": "e2f0698615e4",
-      "t": "Le développement correspond à la part des mois civils complets ayant connu une version publique depuis la première sortie, dans la limite des 12 derniers mois. OpenPencil est sorti pour la première fois le 1er mars 2026 et n’a publié aucune version en juin ni en juillet."
-    },
     "rev:openpencil:compat.heading": {
       "h": "9286d9b4a3c7",
       "t": "Un collègue peut-il ouvrir le fichier dans Figma ?"
@@ -249,8 +245,8 @@
       "t": "**Vous pouvez réutiliser un composant importé, mais OpenPencil ne peut pas se connecter aux bibliothèques d’équipe de Figma.** L’en-tête IT-Wallet propose toujours les options Color, Navigation et User Status, avec des avertissements concernant cinq polices."
     },
     "rev:openpencil:story:design-system.b[1].t[0]": {
-      "h": "f5f1f0c4b737",
-      "t": "Vous pouvez appliquer des styles existants, mais pas créer de nouveaux styles de texte ou de couleur. Pour partager des composants entre fichiers, publiez une bibliothèque OpenPencil ou conservez la bibliothèque existante de l’équipe dans Figma."
+      "h": "2cbed4bff895",
+      "t": "Vous pouvez appliquer des styles existants, mais pas créer de nouveaux styles de texte ou de couleur. Publiez une bibliothèque OpenPencil pour réutiliser des composants sur cet ordinateur. Conservez la bibliothèque partagée de l’équipe dans Figma."
     },
     "rev:openpencil:story:design-system.b[2].img[0].alt": {
       "h": "24131582a67f",
@@ -317,8 +313,8 @@
       "t": "Puis-je transférer notre système de design dans OpenPencil ?"
     },
     "rev:openpencil:qa[1][1]": {
-      "h": "6a59eafc9b91",
-      "t": "**Vous pouvez réutiliser les styles existants et définir des variables pour les couleurs et les tailles, mais vous ne pouvez pas créer ni modifier un style.** Les bibliothèques d’équipe de Figma ne sont pas connectées. Pour partager des éléments entre fichiers, vous devrez donc publier une bibliothèque OpenPencil."
+      "h": "3d0cd643f1d1",
+      "t": "**Vous pouvez réutiliser les styles existants et définir des variables pour les couleurs et les tailles, mais vous ne pouvez pas créer ni modifier un style.** Les bibliothèques d’équipe de Figma ne sont pas connectées. Publier une bibliothèque OpenPencil ici vous permet de réutiliser des éléments entre fichiers sur le même ordinateur."
     },
     "rev:openpencil:qa[1][2]": {
       "h": "2c8235daaf19",
@@ -413,8 +409,8 @@
       "t": "OpenPencil ouvre un espace de travail en direct à partir d’un lien, sans compte. Nous n’en avons pas essayé, et la version Agent-Native ne les inclut pas."
     },
     "rev:openpencil:note:version-history": {
-      "h": "728c3f121424",
-      "t": "OpenPencil propose un historique des versions uniquement pour les fichiers de son service cloud, où cette fonctionnalité est encore en aperçu."
+      "h": "d2165fe7b8a8",
+      "t": "Nous n'avons trouvé aucun historique des versions pour les fichiers locaux dans la version d'OpenPencil installée par Agent-Native. Son service cloud propose un aperçu de l'historique des versions."
     },
     "rev:openpencil:note:handoff": {
       "h": "e299be37b930",

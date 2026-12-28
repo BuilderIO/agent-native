@@ -136,42 +136,6 @@
       "h": "7699e2e2189d",
       "t": "La plantilla Open Studio Handbook en WordCraft 0.21.0. Al hacer clic en el título Why share a studio? y elegir Center align, el título queda centrado en la página; al hacer clic en Left align, vuelve al margen izquierdo. Un último clic coloca el cursor en el título."
     },
-    "alt:word:app:wordcraft.slides[3].alt": {
-      "h": "557798b1e2b6",
-      "t": "Un memorando inventado de Harbor con una lista de comprobación de cuatro líneas en WordCraft 0.21.0. Al seleccionar las tres líneas de la lista y hacer clic en Bullets, se convierten en una lista con viñetas y sangría; al volver a hacer clic en Bullets, vuelven a ser líneas normales."
-    },
-    "alt:word:app:wordcraft.slides[3].clip.alt": {
-      "h": "557798b1e2b6",
-      "t": "Un memorando inventado de Harbor con una lista de comprobación de cuatro líneas en WordCraft 0.21.0. Al seleccionar las tres líneas de la lista y hacer clic en Bullets, se convierten en una lista con viñetas y sangría; al volver a hacer clic en Bullets, vuelven a ser líneas normales."
-    },
-    "alt:word:app:wordcraft.slides[4].alt": {
-      "h": "c8fdaeeaf7c5",
-      "t": "Un contrato de fotografía con cambios registrados y comentarios en WordCraft"
-    },
-    "alt:word:app:wordcraft.slides[5].alt": {
-      "h": "a7870ccd7a51",
-      "t": "Un artículo de investigación con ecuaciones en WordCraft"
-    },
-    "alt:word:app:wordcraft.slides[6].alt": {
-      "h": "564dd1dd5b34",
-      "t": "Un boletín con una amplia fotografía de una nebulosa en WordCraft"
-    },
-    "alt:word:app:wordcraft.slides[7].alt": {
-      "h": "51ff8b13ab39",
-      "t": "Escribir una frase en un contrato de servicios inventado en WordCraft."
-    },
-    "alt:word:app:wordcraft.slides[7].clip.alt": {
-      "h": "51ff8b13ab39",
-      "t": "Escribir una frase en un contrato de servicios inventado en WordCraft."
-    },
-    "alt:word:app:wordcraft.slides[8].alt": {
-      "h": "e50ab0e0b087",
-      "t": "Cambiar el tamaño del papel de Letter a A4 y volver a Letter en un documento inventado sobre un modelo de temporada en WordCraft."
-    },
-    "alt:word:app:wordcraft.slides[8].clip.alt": {
-      "h": "e50ab0e0b087",
-      "t": "Cambiar el tamaño del papel de Letter a A4 y volver a Letter en un documento inventado sobre un modelo de temporada en WordCraft."
-    },
     "alt:word:app:wordcraft.rev.intro": {
       "h": "37d5cae0674c",
       "t": "WordCraft resulta familiar para revisar un borrador, desde los comentarios en el margen hasta la pestaña Referencias. La exportación a PDF funcionó en la aplicación de escritorio, pero falló en la versión que instala Get."
@@ -597,8 +561,8 @@
       "t": "12 documentos de GOV.UK editados y vueltos a abrir en Word, más una comprobación independiente de PDF con 22 archivos (GenOffice terminó 21). Consulta Cómo calificamos para ver la edición o herramienta usada por app."
     },
     "alt:word:compat.table.col[0]": {
-      "h": "523eccd52744",
-      "t": "Volvió correctamente en Word"
+      "h": "ce8c9bff91dd",
+      "t": "Se vio bien en ambas apps"
     },
     "alt:word:compat.table.col[1]": {
       "h": "86941b7832f4",
@@ -609,8 +573,8 @@
       "t": "Qué puede esperar"
     },
     "alt:word:compat.table.row[0].c[0]": {
-      "h": "1b2b26bb5426",
-      "t": "9 de 12"
+      "h": "00bc00b667ab",
+      "t": "4 de 12"
     },
     "alt:word:compat.table.row[0].c[1]": {
       "h": "4373c0a057ee",
@@ -621,8 +585,8 @@
       "t": "En un documento, una tabla perdió el sombreado negro y los encabezados blancos quedaron en negro sobre blanco."
     },
     "alt:word:compat.table.row[1].c[0]": {
-      "h": "e6fbbbc070d6",
-      "t": "3 de 12"
+      "h": "4b51f2c50447",
+      "t": "2 de 12"
     },
     "alt:word:compat.table.row[1].c[1]": {
       "h": "fa9eded4271d",
@@ -633,8 +597,8 @@
       "t": "La mayoría de los documentos se veían diferentes en Word. En uno, las **notas al pie empezaban por el 8 en vez de por el 1**."
     },
     "alt:word:compat.table.row[2].c[0]": {
-      "h": "1b2b26bb5426",
-      "t": "9 de 12"
+      "h": "00bc00b667ab",
+      "t": "4 de 12"
     },
     "alt:word:compat.table.row[2].c[1]": {
       "h": "4373c0a057ee",
@@ -645,8 +609,8 @@
       "t": "En algunos otros archivos guardados desde su ventana de escritorio, **los comentarios ocultos perdieron los enlaces a la página** y las palabras aparecían juntas en los pies de foto."
     },
     "alt:word:compat.table.row[3].c[0]": {
-      "h": "884529cd532b",
-      "t": "11 de 12"
+      "h": "fe07d64b91d0",
+      "t": "6 de 12"
     },
     "alt:word:compat.table.row[3].c[1]": {
       "h": "614f4f4597ec",
@@ -1145,8 +1109,8 @@
       "t": "Edición de un documento de Word de 2,400 páginas"
     },
     "cmp:word:add[0].summary": {
-      "h": "b8f59e0e0c40",
-      "t": "**LibreOffice Writer tardó 2.74 segundos en abrir el documento y editar la última línea. GenOffice Docs tardó 34.92 segundos.** El texto apareció antes en GenOffice, pero necesitábamos la última página. Unos 33 segundos se fueron en esperar a que cargaran las 2,400 páginas. Los documentos más cortos pueden parecer distintos.\n\nLos tres tiempos de apertura de GenOffice oscilaron entre 32.26 y 46.86 segundos, una diferencia del 42% respecto a la mediana. Paramos después de tres rondas porque la variación no podía cambiar ninguna de las dos notas. Incluso si restamos la espera de carga de cada ejecución en ambas aplicaciones, GenOffice sigue obteniendo una D (20.6 puntos).\n\nGenOffice Docs obtuvo una D y LibreOffice Writer una A. Usamos archivos y tareas distintos en la prueba de Word ilustrada, así que las notas no son comparables entre pruebas."
+      "h": "13be2ba058dc",
+      "t": "**LibreOffice Writer tardó 2.74 segundos en abrir el documento y editar la última línea. GenOffice Docs tardó 34.92 segundos.** El texto apareció antes en GenOffice, pero necesitábamos la última página. Unos 33 segundos se fueron en esperar a que cargaran las 2,400 páginas. Los documentos más cortos pueden parecer distintos.\n\nGenOffice Docs obtuvo una D y LibreOffice Writer una A. Usamos archivos y tareas distintos en la prueba de Word ilustrada, así que las notas no son comparables entre pruebas."
     },
     "cmp:word:add[0].method": {
       "h": "2dc4e3c5370b",
@@ -1155,6 +1119,38 @@
     "cmp:word:trial.gn[GenOffice Docs]": {
       "h": "dac4aeaccd5b",
       "t": "En un Mac, comparamos GenOffice Docs con LibreOffice Writer al abrir, editar, guardar y reemplazar texto en un documento de 2,400 páginas."
+    },
+    "orig:word:ch[0].fit": {
+      "h": "00d40f964434",
+      "t": "para edición en directo gratuita en el navegador; no es de código abierto"
+    },
+    "alt:word:app:wordcraft.slides[3].alt": {
+      "h": "c8fdaeeaf7c5",
+      "t": "Un contrato de fotografía con cambios registrados y comentarios en WordCraft"
+    },
+    "alt:word:app:wordcraft.slides[4].alt": {
+      "h": "a7870ccd7a51",
+      "t": "Un artículo de investigación con ecuaciones en WordCraft"
+    },
+    "alt:word:app:wordcraft.slides[5].alt": {
+      "h": "564dd1dd5b34",
+      "t": "Un boletín con una amplia fotografía de una nebulosa en WordCraft"
+    },
+    "alt:word:app:wordcraft.slides[6].alt": {
+      "h": "51ff8b13ab39",
+      "t": "Escribir una frase en un contrato de servicios inventado en WordCraft."
+    },
+    "alt:word:app:wordcraft.slides[6].clip.alt": {
+      "h": "51ff8b13ab39",
+      "t": "Escribir una frase en un contrato de servicios inventado en WordCraft."
+    },
+    "alt:word:app:wordcraft.slides[7].alt": {
+      "h": "e50ab0e0b087",
+      "t": "Cambiar el tamaño del papel de Letter a A4 y volver a Letter en un documento inventado sobre un modelo de temporada en WordCraft."
+    },
+    "alt:word:app:wordcraft.slides[7].clip.alt": {
+      "h": "e50ab0e0b087",
+      "t": "Cambiar el tamaño del papel de Letter a A4 y volver a Letter en un documento inventado sobre un modelo de temporada en WordCraft."
     }
   }
 }

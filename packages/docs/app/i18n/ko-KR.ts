@@ -7,7 +7,7 @@ const koKR = {
     intro:
       "지금 쓰는 앱을 어떤 앱으로 바꿀 수 있을까요? 기능과 지원 파일 형식을 비교하고 작업 방식이 어떻게 달라지는지 살펴보세요.",
     linkTitle: "{{product}} 대안",
-    hub: "오픈 소스 대안",
+    hub: "무료 대안",
     title: "{{product}} 대체 오픈 소스 앱",
     compareApps: "앱 비교",
     guideTitle: "2027년 {{product}} 무료 대체 앱 추천",
@@ -685,6 +685,15 @@ const koKR = {
       },
     },
     listing: {
+      handy: {
+        overview:
+          "단축키를 누르고 말하면 Handy가 입력 중인 위치에 말한 내용을 붙여넣습니다. 음성 모델은 컴퓨터에서 실행됩니다.\n\nGet을 누르면 Apple silicon Mac에 Handy가 설치됩니다. Handy는 마이크와 손쉬운 사용 권한을 요청하고, 첫 받아쓰기 전에 선택한 음성 모델을 내려받습니다.\n\n음성 스니펫과 말로 하는 서식은 Handy 기록에서 붙여넣은 텍스트의 사본에서 작동합니다. 스니펫은 저장한 문구를 펼칩니다. 서식은 “new line”과 “new paragraph”를 줄 바꿈으로 바꿉니다. 둘 다 받아쓰는 동안 Handy가 입력하는 내용은 바꾸지 않습니다.",
+        features: {
+          "0": "입력 중인 앱에 받아쓰기",
+          "1": "로컬 음성 모델 선택",
+          "2": "기록에서 최근 전사문 복사",
+        },
+      },
       openwhispr: {
         overview:
           "글을 쓰는 앱에 바로 음성으로 입력하거나 녹음을 텍스트로 바꿀 수 있습니다. 오디오를 컴퓨터 밖으로 보내지 않으려면 로컬 음성 인식 모델을 선택하세요. 클라우드 서비스에 연결할 수도 있습니다.\n\nApple Silicon이 탑재된 Mac에서 ‘Get’을 누르면 OpenWhispr가 설치됩니다. 동영상은 Linux 버전의 화면입니다.\n\nRibbon으로 10.7초짜리 녹음을 텍스트로 변환해 보니 내보낸 SRT 자막은 처음 3초에만 표시됐습니다.",
@@ -1571,6 +1580,7 @@ const koKR = {
     scrollMod: "스크롤 막대를 더 쉽게 잡으세요.",
     craftTagline: "{{product}}의 오픈 소스 대안",
     summaries: {
+      handy: "컴퓨터의 음성 인식으로 어떤 앱에든 받아쓰세요.",
       openwhispr: "컴퓨터에서 음성으로 입력하거나 녹음을 텍스트로 변환하세요.",
       meetily: "회의 녹음을 텍스트와 요약으로 변환합니다.",
       hex: "Hex를 사용해 음성을 오프라인 텍스트로 변환하세요.",
@@ -1630,7 +1640,7 @@ const koKR = {
       loopcraft: "비트 제작과 편곡.",
       stencilcraft: "절단용 도안 제작.",
       opencode: "원하는 AI 모델로 코드를 작성하고 편집하세요.",
-      t3: "코딩 에이전트와 프로젝트 관리.",
+      t3: "한 앱에서 사용하는 Claude Code와 Codex.",
       excalidraw: "손으로 그린 듯한 화이트보드에서 다이어그램을 스케치하세요.",
       mermaid: "텍스트로 순서도와 시퀀스 다이어그램 만들기.",
       squoosh: "이미지 압축과 화질 비교.",
@@ -1789,6 +1799,8 @@ const koKR = {
       "부정적인 후기 2건은 모두 Mac(macOS Sequoia)에서 앱을 열지 못한 사람들의 것입니다.",
     alternativeToSince2023: "AlternativeTo 후기는 2023년 이후의 것입니다.",
     ownVideo: "저희 동영상에 달린 댓글을 센 것입니다.",
+    rustyFilesPlatforms:
+      "후기 92건 중 35건은 Windows 사용자가, 1건은 Windows와 Mac에서 모두 RustyFiles를 써 본 사용자가 작성했습니다. 나머지 56건은 운영체제를 밝히지 않아 Mac 버전에 대한 정보는 거의 없습니다.",
     trackerVerdicts:
       "이 보고의 대부분은 프로젝트 자체 GitHub 트래커에서 가져온 것으로, 그곳에는 주로 문제가 있는 사람들이 찾아옵니다. 전체 평가가 없는 충돌 및 버그 보고는 세지 않습니다.",
     trackerEarly:
@@ -3965,10 +3977,11 @@ const koKR = {
       "에이전트에게 원하는 변경 사항을 설명하고 저장하기 전에 테스트하세요.",
     openMods: "모드 열기",
     setupApp: "나만의 {{app}}",
-    setupIntro: "새 기능을 추가하고 작업 방식에 맞게 {{app}} 앱을 꾸며 보세요.",
+    setupIntro:
+      "**새 기능을 추가**하고 작업 방식에 맞게 {{app}} 앱을 꾸며 보세요.",
     getVia: "Agent-Native로 받기",
     customizeApp:
-      "원하는 내용을 설명해 {{app}}를 맞춤 설정하고 기능을 추가하세요.",
+      "원하는 내용을 설명해 {{app}}를 맞춤 설정하고 **기능을 추가**하세요.",
     appOnly: "앱만 사용",
     appOnlyNote: "Agent-Native 맞춤 설정 도구 없이 {{app}}를 다운로드하세요.",
     viaTitle: "Agent-Native로 {{app}} 받기",
@@ -4723,6 +4736,8 @@ const koKR = {
     levelFullSource: "전체 소스",
     levelExtensions: "확장 프로그램",
     levelSettings: "설정",
+    oneNoteImportUnavailable:
+      "Agent-Native의 NoteCraft에서 OneNote 파일을 가져올 수 없었습니다.",
     noImport: "열기만 테스트 · 가져오기는 하지 않음",
     overallBreakdown: "{{app}} 종합 등급 산출 방식",
     scoreBreakdown: "{{app}} 현재 점수 산출 방식",
@@ -4734,6 +4749,11 @@ const koKR = {
     openingCount: "파일 {{total}}개 중 {{passed}}개 · 열기만 테스트",
     otherFilesCount: "다른 파일 {{total}}개 중 {{passed}}개 · 열기만 테스트",
     fileCount: "파일 {{total}}개 중 {{passed}}개",
+    dueDateCount: "작업 {{total}}개 중 {{passed}}개의 마감일이 정확하게 유지됨",
+    folderCopyCount:
+      "폴더 복사본 {{total}}개 중 {{passed}}개가 Finder의 복사본과 일치",
+    folderZipCount:
+      "폴더 복사와 ZIP 작업 {{total}}건 중 {{passed}}건이 Finder와 일치",
     saveProjectCount:
       "{{total}}개 중 {{passed}}개 프로젝트, 저장 충실도만 확인",
     openFormatCount:
@@ -4753,6 +4773,36 @@ const koKR = {
       "이 별도 테스트는 종합 등급이나 순위에 반영되지 않습니다.",
     quickTake: "핵심 요약",
     bookmarkCount: "북마크 {{total}}개 중 {{passed}}개",
+    importAfterEffectsHyperFrames:
+      "HyperFrames는 After Effects 프로젝트(.aep)를 열 수 없습니다.",
+    importPremiereProFilmCraft:
+      "FilmCraft 웹 에디션은 Premiere Pro 프로젝트(.prproj)를 지원하지 않습니다.",
+    importPremiereProKdenlive:
+      "Mac용 Kdenlive는 Premiere Pro 프로젝트 파일(.prproj)을 직접 여는 기능을 지원하지 않습니다.",
+    importPremiereProShotcut: "이 앱은 Premiere Pro 프로젝트를 열 수 없습니다.",
+    importCapcutFilmCraft:
+      "FilmCraft 웹 에디션은 CapCut 프로젝트를 열 수 없습니다.",
+    importCapcutKdenlive:
+      "Kdenlive는 CapCut 프로젝트를 편집 가능한 타임라인으로 열 수 없습니다.",
+    importCapcutShotcut: "이 앱은 CapCut 프로젝트를 열 수 없습니다.",
+    importFinalCutProKdenlive:
+      "이 앱은 Final Cut Pro 프로젝트를 열 수 없습니다.",
+    importTldrawExcalidraw: "이 앱은 tldraw 파일을 열 수 없습니다.",
+    importPowerpointOpenSlide: "이 앱은 PowerPoint 파일을 열 수 없습니다.",
+    importOmnigraffleExcalidraw: "이 앱은 OmniGraffle 파일을 열 수 없습니다.",
+    importOmnigraffleGraphvizOnline:
+      "이 앱은 편집기가 DOT 텍스트를 요구하므로 OmniGraffle 파일을 열 수 없습니다. 시도한 .graffle 파일 두 개 모두 구문 오류가 발생했습니다.",
+    importAbletonLiveopenDAW: "이 앱은 Ableton Live Sets를 열 수 없습니다.",
+    importSubstance3dDesignerMaterialMaker:
+      "이 앱은 Substance 3D Designer 프로젝트를 열 수 없습니다.",
+    importAppleNotesMemos:
+      "Memos는 Apple Notes Markdown 파일을 가져올 수 없습니다.",
+    importGmailAgentNativeMail:
+      "Agent-Native Mail에는 메일 파일(.eml 또는 .mbox)을 여는 방법이 없습니다.",
+    importTodoistSuperProductivity:
+      "Agent-Native의 Super Productivity는 Todoist CSV 파일을 가져오거나 Todoist 가져오기 도구를 열 수 없습니다. 제작사의 Mac 앱은 작업을 가져오고 날짜를 유지했습니다.",
+    importAmplitudeUmami:
+      "Umami에는 Amplitude 이벤트를 가져오는 방법이 없습니다.",
     notYetGraded: "아직 등급 없음",
     noLongerAvailable: "더 이상 사용할 수 없음",
     doesNotApply: "해당 없음",
@@ -4779,6 +4829,8 @@ const koKR = {
       "Agent-Native 데스크톱 앱에서는 앱에 연결된 AI 계정으로 AI에게 {{name}} 변경을 요청할 수 있습니다. 아래 모드는 아직 설치할 수 없습니다.",
   },
   guideSections: {
+    devChartsWeekly:
+      "주별로 센 변경 수를 같은 눈금으로 표시합니다. 각 차트는 앱에서 처음 센 주부터 시작합니다.",
     downloadMeasurements: "측정값 {{count}}개 다운로드(CSV)",
     publisherImage: "제작사 제공 이미지",
     appWithMod: "{{mod}} 모드를 적용한 {{app}}",
@@ -4800,21 +4852,7 @@ const koKR = {
     roundOther: "{{count}}회",
     activeDevelopment: "개발 활성도",
     howWeGradeDevelopment: "개발 활동 평가 방식",
-    devChartAllSameScale:
-      "{{period}} 동안 각 프로젝트의 공개 코드에 반영된 월별 변경 사항 (모두 동일한 기준 스케일 적용).",
-    devChartOneLine: "{{period}} 동안 공개 코드에 반영된 월별 변경 사항.",
-    devChartSingleMonth:
-      "공개 코드에 반영된 변경 사항 (자동 생성된 변경 사항 포함).",
-    devChartMixed: "공개 코드에 반영된 월별 변경 사항.",
-    devChartMixedSameScale:
-      "공개 코드에 반영된 월별 변경 사항입니다. 모든 선형 차트는 동일한 스케일을 사용합니다.",
-    devChartsFootnote:
-      "이 차트는 자동 생성된 변경 사항을 포함하여 각 프로젝트의 메인 브랜치에 반영된 변경 건수를 집계합니다. 등급 평가에는 영향을 미치지 않습니다.",
     dataAndMethod: "데이터 및 산출 방식",
-    secondSource: "두 번째 출처",
-    sinceMonth: "{{month}} 이후",
-    changeInPeriodOne: "{{period}} 동안의 변경 사항",
-    changeInPeriodOther: "{{period}} 동안의 변경 사항",
     moreTasks: "더 많은 작업",
     performanceComparison: "성능 비교",
     methodology: "측정 방법",
@@ -4830,24 +4868,36 @@ const koKR = {
     sheetsSample:
       "이 등급은 Excel 통합 문서를 올바른 내용으로 여는 작업을 다룹니다. 차트, 그림, 색상 또는 변경 내용을 Google Sheets로 다시 저장하는 것은 포함하지 않습니다.",
     developmentRule:
-      "계속 판매되고 지원되는 기존 상용 제품은 날짜가 명시된 릴리스와 지속적인 지원을 확인하면 A를 받습니다. 다른 앱은 출시 시점부터 지난 1년간 날짜가 명시된 릴리스가 하나 이상 있는 온전한 달의 비율을 계산합니다. 기록이 누락된 경우 알 수 없는 모든 달에 업데이트가 있다고 가정한 경우와 없다고 가정한 경우의 등급 문자를 모두 확인합니다. 두 등급 문자가 일치할 때만 더 낮은 점수를 표시합니다. 그렇지 않으면 업데이트가 있는 최소 개월 수를 표시하고 등급은 비워 둡니다. 온전한 달이 6개월 미만인 앱은 첫 릴리스 이후 2주 이상 간격으로 최소 두 번의 공개 업데이트도 필요합니다. 모든 등급은 종합 점수에 반영됩니다. 짧은 기록은 확실성이 낮습니다.",
+      "오픈 소스 앱: 최근 26주(더 새로운 앱은 시작 이후)에 병합된 코드를 봅니다. 등급의 60%는 실제로 반영된 작업의 양으로, 병합된 풀 리퀘스트와 직접 변경을 각각 한 번씩 셉니다. 40%는 변경이 있었던 주의 수입니다. 봇, 생성된 파일, 번역, 아주 작은 수정은 세지 않습니다. 비공개 소스 앱: 제작사가 2025년 12월부터 2026년 11월까지 발표한 실질적인 개선을 셉니다. 등급의 60%는 그 개수로, 12개면 만점입니다. 40%는 개선이 있었던 달의 수로, 6개월이면 만점입니다. 문서화된 수정만 있었던 달은 절반으로 셉니다.",
     developmentLimits:
-      "Mac 앱의 Mac App Store 기록을 포함해 버전 번호 유무와 관계없이 제작사의 날짜가 명시된 릴리스 노트를 사용합니다. 제작사의 노트를 읽을 수 없는 경우 Homebrew 같은 공개 버전 기록과 릴리스를 다룬 날짜 있는 뉴스 보도도 인정합니다. 웹 앱의 경우 사용자가 앱에서 보는 요소가 바뀌었음을 입증할 수 있으면 성공적인 공개 배포도 포함합니다. 기존 상용 제품은 모바일 앱, 운영체제 또는 공식 플러그인 업데이트로 지속적인 지원을 입증할 수 있습니다. 월별 집계에서는 날짜 없는 공지, 부분 배포, 프리뷰, 나이틀리 빌드, 스마트폰 및 태블릿 업데이트, 커뮤니티 요약, 코드 변경만 있는 경우, 라이브러리나 패키지만 단독으로 릴리스된 경우는 제외합니다.",
+      "오픈 소스 앱에서는 코드 100줄 이상을 바꾼 변경을 1, 10~99줄을 바꾼 변경을 0.5로 셉니다. 한 주는 최대 20까지 셉니다. 비공개 소스 앱은 1년에 한 번의 업데이트뿐이면 C를 넘을 수 없습니다. 서비스가 끝났거나 아무것도 출시하지 않은 앱은 F입니다. 아직 다 세지 못한 앱은 이전 등급을 유지합니다.",
   },
   gradePreview: {
+    activity: {
+      fromChangeLog:
+        "draw.io는 각 릴리스를 코드 변경 한 건으로 공개하므로 변경 기록의 개선 사항을 셉니다.",
+      shipsVsCode:
+        "이 앱은 Microsoft의 오픈 소스 편집기 VS Code를 제공하므로 그 프로젝트의 작업을 셉니다.",
+      fromNotes:
+        "ONLYOFFICE는 코드를 묶어서 공개하므로 릴리스 노트의 개선 사항을 셉니다.",
+      pullRequests:
+        "같은 기간에 병합된 풀 리퀘스트: {{merged}}건. 열린 요청: {{opened}}건.",
+      newApp:
+        "이 앱은 나온 지 26주가 안 되어, 시작 이후의 모든 온전한 주를 셉니다.",
+      fixMonths: "수정만 있었던 달: {{months}}개월.",
+      open: "센 변경: {{changes}}건. 변경이 있었던 주: {{weeks}}주 중 {{busy}}주.",
+      closed:
+        "2025년 12월부터 2026년 11월까지 발표된 개선: {{count}}건. 개선이 있었던 달: {{months}}개월.",
+      closedAtLeast:
+        "2025년 12월부터 2026년 11월까지 발표된 개선: 최소 {{count}}건. 개선이 있었던 달: 최소 {{months}}개월.",
+      fixOnly: "2025년 12월부터 2026년 11월까지 수정 사항만 나왔습니다.",
+      ended: "{{date}}에 서비스를 종료했습니다.",
+      nothing: "2025년 12월부터 2026년 11월까지 아무것도 나오지 않았습니다.",
+      kept: "최근 작업 집계를 마치지 못해 이전 등급을 유지합니다.",
+      uncounted: "아직 {{app}}의 최근 작업을 집계하지 않았습니다.",
+    },
+    weeklyChanges: "주별로 센 변경 수, {{from}}~{{to}}.",
     can: "{{app}}가 할 수 있는 것",
-    releases: "{{app}}에는 {{summary}}가 있었습니다",
-    noReleases: "{{app}}의 공개 릴리스 기록을 찾지 못했습니다.",
-    tooFewMonths: "{{app}}의 릴리스 기록에서 모든 달을 확인하지 못했습니다.",
-    noVersions: "{{app}}의 날짜가 있는 릴리스 노트를 찾지 못했습니다.",
-    noMonth: "{{app}}에는 아직 확인할 수 있는 한 달 분량의 릴리스가 없습니다.",
-    fewUpdates:
-      "{{app}}는 새 앱이며, 최소 2주 간격으로 이뤄진 업데이트 2건을 확인하지 못했습니다.",
-    changes: "매월 공개 코드에 대한 변경 사항({{period}}, 자동 변경 포함). ",
-    scale: "모든 선 차트에 동일한 척도를 사용합니다. ",
-    line: "등급에는 영향을 주지 않습니다.",
-    oneLine: "이 선은 등급에 영향을 주지 않습니다.",
-    month: "이 수치에는 공개 코드에 대한 자동 변경이 포함됩니다. ",
     half: "부분 지원 또는 모드는 절반으로 계산합니다.",
     share:
       "등급을 매기려면 직접 확인한 보고가 3건 필요합니다. 10건 미만은 표본이 작습니다. 의견이 엇갈리는 보고는 절반으로 계산합니다.",
@@ -4884,54 +4934,10 @@ const koKR = {
     feedbackShare: "보고 {{total}}건 ({{pct}}% 긍정)",
     feedbackOneReport: "보고 1건",
     feedbackNoReports: "아직 공개 보고 없음",
-    commercialActive:
-      "오래된 상용 제품으로, 여전히 정기적으로 업데이트되고 있습니다.",
     borderlineRange:
       "이 등급은 경계선상에 있습니다. 한 라운드를 제외하면 점수는 {{low}}에서 {{high}} 사이입니다.",
     partlyTested:
       "지금까지 등급이 매겨진 영역 {{total}}개 중 {{done}}개를 테스트했습니다.",
-    commercialMacOS:
-      "오랫동안 자리 잡은 상업용 제품이며 여전히 정기적으로 업데이트됩니다. {{app}}은 macOS의 일부이며, Apple이 {{date}}에 업데이트했습니다.",
-    commercialTinyPNG:
-      "오랫동안 자리 잡은 상업용 제품이며 여전히 정기적으로 업데이트됩니다. TinyPNG가 {{date}}에 WordPress 플러그인을 3.9.1로 업데이트했습니다.",
-    commercialAutoCAD:
-      "오랫동안 자리 잡은 상업용 제품이며 여전히 정기적으로 업데이트됩니다. Autodesk가 {{date}}에 AutoCAD 2027을 출시했고 이후 2027.1을 발표했습니다.",
-    commercialSkydive:
-      "Skydive는 Mac용 ChatGPT의 모드입니다. 이 등급은 새 데스크톱 앱이 {{chatgptDate}}에 출시된 ChatGPT를 기준으로 합니다. OpenAI는 {{skydiveDate}}에 Skydive를 추가했습니다.",
-    gradeNoteArc:
-      "Arc는 {{period}} 매달 릴리스를 내놓았습니다. {{date}}에 서비스를 종료했습니다.",
-    gradeNoteSvgEdit:
-      "SVG-Edit의 릴리스 목록에는 {{period}}에 릴리스가 없습니다. 이후 7.5.0 버전이 {{date}}에 출시되었습니다.",
-    partialOneUnknown:
-      "최근 {{counted}}개월 중 최소 {{released}}개월은 날짜가 기록된 릴리스가 있었습니다. 1개월에 대해서는 릴리스 날짜를 찾을 수 없었습니다.",
-    partialOtherUnknown:
-      "최근 {{counted}}개월 중 최소 {{released}}개월은 날짜가 기록된 릴리스가 있었습니다. 나머지 {{unknown}}개월에 대해서는 릴리스 날짜를 찾을 수 없었습니다.",
-    partialManyUnknown:
-      "최근 {{counted}}개월 중 최소 {{released}}개월은 날짜가 기록된 릴리스가 있었습니다. {{unknown}}개월에 대해서는 릴리스 날짜를 찾을 수 없었습니다.",
-    releasesEveryLast:
-      "{{app}}은 최근 {{counted}}개월 동안 매달 공개 릴리스가 있었습니다.",
-    releasesOfLast:
-      "{{app}}은 최근 {{counted}}개월 중 {{released}}개월에 공개 릴리스가 있었습니다.",
-    releasesPhotoshopNote:
-      "Adobe는 27.11을 9월 릴리스라고 부르지만, 실제로는 {{date}}에 출시되었습니다.",
-    releasesOfOneFull:
-      "{{app}}은 온전한 1개월인 {{period}} 중 {{released}}개월에 공개 릴리스가 있었습니다.",
-    releasesOfShortFull:
-      "{{app}}은 온전한 {{counted}}개월인 {{period}} 중 {{released}}개월에 공개 릴리스가 있었습니다.",
-    releasesAllFull:
-      "{{app}}은 온전한 달 {{counted}}개월인 {{period}} 모두에 공개 릴리스가 있었습니다.",
-    releasesOfItsFull:
-      "{{app}}은 온전한 달 {{counted}}개월인 {{period}} 중 {{released}}개월에 공개 릴리스가 있었습니다.",
-    newSinceOnlyMonth:
-      "{{date}}에 처음 출시되었습니다. 지금까지 온전한 달은 1개월뿐이며 그 기간에 공개 업데이트가 있었습니다.",
-    newSinceBothMonths:
-      "{{date}}에 처음 출시되었습니다. 지금까지 온전한 달 2개월 모두에 공개 업데이트가 있었습니다.",
-    newSinceAllMonths:
-      "{{date}}에 처음 출시되었습니다. 지금까지 온전한 달 {{counted}}개월 모두에 공개 업데이트가 있었습니다.",
-    newSinceSomeMonths:
-      "{{date}}에 처음 출시되었습니다. 지금까지 온전한 달 {{counted}}개월 중 {{released}}개월에 공개 업데이트가 있었습니다.",
-    periodRange: "{{start}}~{{end}}",
-    periodBetween: "{{start}}와 {{end}} 사이",
     theGood: "좋은 점",
     theBad: "아쉬운 점",
   },
@@ -4942,6 +4948,7 @@ const koKR = {
     performance: "성능",
     userFeedback: "사용자 피드백",
     development: "개발",
+    rawSupport: "RAW 지원",
   },
   status: {
     notTested: "테스트하지 않음",

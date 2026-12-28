@@ -101,8 +101,8 @@
       "t": "Une page de notes fictive sur un pique-nique à Harbor dans Brave. La page défile vers le bas, passe devant des cartes colorées, marque une pause, puis remonte en haut."
     },
     "rev:brave:perf": {
-      "h": "a56643c261a0",
-      "t": "**Zen a dessiné une page de vignettes beaucoup plus vite que Chrome ou Brave**, et il a aussi terminé en premier le long manuel et le grand tableau. Chrome et Brave étaient proches sur les trois tâches."
+      "h": "80b89a621d60",
+      "t": "**Zen a terminé les trois tâches devant Chrome et Brave.** L’écart le plus marqué concernait l’affichage des miniatures."
     },
     "rev:brave:method[0][0]": {
       "h": "cf1ef947663f",
@@ -365,8 +365,8 @@
       "t": "Netflix fonctionne-t-il ?"
     },
     "rev:brave:qa[4][1]": {
-      "h": "b283f0e04a0c",
-      "t": "**Activez Widevine pour la vidéo protégée.** Ensuite, une vidéo de test protégée a fonctionné dans Brave 1.101.68 sur un Mac. Nous n’avons pas essayé Netflix."
+      "h": "5ffe79e18ec5",
+      "t": "**Activez Widevine pour les vidéos protégées.** Notre extrait protégé a bien été lu, mais nous n’avons pas testé Netflix directement."
     },
     "rev:brave:qa[4][2]": {
       "h": "49309385a3e5",

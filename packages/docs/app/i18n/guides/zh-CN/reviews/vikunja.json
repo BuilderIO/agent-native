@@ -109,8 +109,8 @@
       "t": "导入内容"
     },
     "rev:vikunja:compat.table.takeaway": {
-      "h": "9bbd4aa84447",
-      "t": "**在依赖 CSV 导入之前，请先检查日期和优先级。** 我们的六个截止日期中只有两个得以保留，且优先级被颠倒了。"
+      "h": "e8a15714489e",
+      "t": "**截止日期不要依赖 CSV 导入。** 我们在 Todoist 中输入的 16 个日期没有一个正确导入，且优先级被颠倒了。部分损失源于 Todoist 的导出：它不包含重复任务的下一个日期。“每周五”这项任务的日期和重复设置都丢失了。在我们打开的 10 个不含日期的模板中，任务标题都正确导入了。"
     },
     "rev:vikunja:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -129,12 +129,12 @@
       "t": "在自建服务器上，Vikunja 的 Todoist 导入器默认处于关闭状态。服务器管理员需要向 Todoist 注册并将其启用。我们没有尝试这种途径。"
     },
     "rev:vikunja:compat.table.row[1].c[0]": {
-      "h": "d41f2804a855",
-      "t": "部分日期丢失"
+      "h": "91dea5418caf",
+      "t": "截止日期丢失或错误"
     },
     "rev:vikunja:compat.table.row[1].c[1]": {
-      "h": "53f679f840d9",
-      "t": "在另一个两行示例中，选择标题和截止日期列并将优先级留空，保留了两个任务名称和普通日期。@Rooms 保留在标题中，而**“every Friday”同时丢失了日期和重复设置**。"
+      "h": "5aaec6e5e2be",
+      "t": "在另一个两行示例中，选择标题和截止日期列并将优先级留空，保留了两个任务名称。@Rooms 保留在标题中，而**“every Friday”同时丢失了日期和重复设置**。"
     },
     "rev:vikunja:story:sharing-in-vikunja.heading": {
       "h": "8ca830222fe8",
@@ -361,8 +361,8 @@
       "t": "Todoist 免费版可保存 3 个。"
     },
     "rev:vikunja:note:import": {
-      "h": "84d0b92365c9",
-      "t": "Todoist 支持 CSV 文件和 Microsoft To Do 列表。在自建服务器上，Vikunja 的 Todoist 导入器默认处于关闭状态。服务器管理员需要向 Todoist 注册并将其启用。Vikunja 导入了我们的 Todoist CSV，但丢失了四个截止日期，且优先级被颠倒了。"
+      "h": "1dfc96a5aa0c",
+      "t": "Todoist 支持 CSV 文件和 Microsoft To Do 列表。在自建服务器上，Vikunja 的 Todoist 导入器默认处于关闭状态。服务器管理员需要向 Todoist 注册并将其启用。Vikunja 导入了我们的 Todoist CSV，但没有一个截止日期正确导入，且优先级被颠倒了。"
     },
     "orig:todoist:plans": {
       "h": "a02571f881b4",
@@ -433,8 +433,8 @@
       "t": "自托管 Vikunja 2.9.1 的 Autumn Launch 项目列表中，Share this project 会打开一个设为只读权限的链接共享对话框，然后 Cancel 关闭对话框回到项目列表"
     },
     "rev:vikunja:story:repeating-in-vikunja.clip.alt": {
-      "h": "c69cfa268cd4",
-      "t": "自托管 Vikunja 2.9.1 里有一份虚构的 Studio upkeep 列表，输入 Water studio ferns every 2 weeks 会创建时间在 2 小时后的任务，打开其详情显示 Repeat Every 2 weeks，然后删除后恢复列表"
+      "h": "6a12207e4538",
+      "t": "Vikunja 中的任务详情显示该任务每两周重复一次。"
     },
     "rev:vikunja:quickTake": {
       "h": "15fc118ff564",

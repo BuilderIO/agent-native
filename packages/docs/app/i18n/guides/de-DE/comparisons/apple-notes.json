@@ -181,12 +181,12 @@
       "t": "**Ihre Notizen sind außerhalb von Memos lesbar.** Sein Exportformat speichert jede Notiz als Markdown-Datei und behält Anhänge separat."
     },
     "alt:apple-notes:app:memos.rev.bad[0]": {
-      "h": "688d8fbc17e9",
-      "t": "**Gemeinsame Checklisten sind schwach.** Ein Memos-Nutzer berichtete, dass Personen, mit denen er eine Checkliste geteilt hatte, Punkte nicht abhaken konnten."
+      "h": "5ab98dfe40d0",
+      "t": "**Lange Notizen erfordern eine Einstellungsänderung.** Standardmäßig endet ein Memo bei 8 KiB. Ein Administrator kann das Limit anheben."
     },
     "alt:apple-notes:app:memos.rev.bad[1]": {
-      "h": "3f03cbdf7d16",
-      "t": "**Sie sind derjenige, der es am Laufen hält.** Backups der Datenbank und der Anhänge sind vor Updates wichtig, und der Export lässt Accounts und Einstellungen aus."
+      "h": "688d8fbc17e9",
+      "t": "**Gemeinsame Checklisten sind schwach.** Ein Memos-Nutzer berichtete, dass Personen, mit denen er eine Checkliste geteilt hatte, Punkte nicht abhaken konnten."
     },
     "alt:apple-notes:app:memos.rev.q[0].text": {
       "h": "0925073638b3",
@@ -361,8 +361,8 @@
       "t": "**Wählen Sie Memos für kurze Notizen, die Sie mit Tags organisieren**, auf einem Server, den Sie selbst kontrollieren, oder **wählen Sie AFFiNE** für ein Whiteboard neben den Notizen und Apps für Windows oder Android.\n\n**Behalten Sie Apple Notes für gemeinsame Familienlisten, Scans, Aufnahmen und handschriftliche Notizen.** Wenn Sie sich Sorgen um einen späteren Wechsel machen, exportieren Sie wichtige Notizen ein paar Mal im Jahr als Markdown."
     },
     "cmp:apple-notes:method": {
-      "h": "be0834c2e1d6",
-      "t": "Wir bestätigten zwei Apple Notes-Updates auf dem Mac, konnten aber nicht sagen, ob sich Notes in fünf anderen Monaten änderte.\n\nDie Entwicklungsnote von AFFiNE fiel von C auf D, nachdem wir Vorschauen, mobile Updates und Versionsnummern ohne Veröffentlichungsnotizen ausgeschlossen hatten.\n\nIn Memos 26.11.3 unter Linux haben wir im Browser eine Skizze gezeichnet und ein angehängtes Bild markiert. Nach einer erneuten Anmeldung in einer frischen Browsersitzung konnten wir beides mit erhaltenen Strichen wieder zum Bearbeiten öffnen. Einen Stift oder ein Mobilgerät haben wir nicht ausprobiert. Außerdem nutzten wir die Dokumentation, den veröffentlichten Code und Nutzerberichte von Memos. Sein Bild zeigt unsere selbst erstellte Notiz in Version 26.11.3. Das AFFiNE-Board und die Seite auf den Bildern haben wir selbst erstellt, in Version 0.27.4 auf einem Mac; die anderen Funktionen von AFFiNE, der Umfang der Handy-App, Pläne und Lizenzen stammen aus seiner Dokumentation, seinen Download- und Preisseiten und seinem öffentlichen Code.\n\nAuf einem Mac importierten wir von anderen Personen unter offenen Lizenzen veröffentlichte Markdown-Artikel in Apple Notes. Jede Notiz exportierten wir als Markdown. Bei den 19 Notizen, die sich in der Desktop-App von AFFiNE 0.27.4 öffneten, änderten wir die erste Überschrift und versuchten, das bearbeitete Markdown zurück in Apple Notes 4.13 zu importieren.\n\nKeine der 20 getesteten Notizen bestand. Um zu bestehen, musste eine Notiz in AFFiNE richtig aussehen, eine kleine Bearbeitung behalten und zurück in Apple Notes richtig aussehen. Bei einer Notiz erstellte AFFiNE gar kein Dokument. Die anderen 19 sahen in AFFiNE vor unserer Bearbeitung nicht richtig aus. In einigen Notizen liefen Wörter zum Beispiel zusammen.\n\nZwei der 22 von uns probierten Artikel erschienen innerhalb von fünf Minuten nicht in Apple Notes. Wir ersetzten sie durch Ersatzartikel, die wir im Voraus ausgewählt hatten. AFFiNE hatte zu diesem Zeitpunkt noch keinen Artikel geöffnet. Wir ließen Artikel mit einem Einstellungsblock oben, einer Zeile, die direkt unter einer Tabelle mit ::: beginnt, oder einer Listennummer über 99999 aus, weil wir vermuteten, dass diese Apple Notes vom Import abhalten könnten.\n\nDer Titel erschien in allen 19 Notizen in AFFiNE und in allen 18 Rückgaben, die wir einsehen konnten, zweimal. Wiederholte Titel ignorierten wir bei der Entscheidung, ob eine Notiz bestand. Bei einer Notiz erschien innerhalb von fünf Minuten keine neue Kopie in Apple Notes. KI-Modelle führten den Test aus und beurteilten seine Bilder, zwei davon getrennt für jede Notiz. Bei 19 Notizen stammte eines dieser beiden aus derselben Modellfamilie wie das Modell, das den Test ausführte, bei einer anderen Einstellung.\n\nWir nutzten Apples App Store-Beschreibung, seine Anleitung zum Import und Export auf dem Mac und Berichte von Notes-Nutzern. Wir erstellten die Checkliste, taggten Notizen und machten eine Überschrift, Fetttext und eine Aufzählung in Apple Notes 4.13 auf einem Mac.\n\nJeder Bericht stammt von einer Person, die ihre eigene Nutzung beschreibt. Die Quellen für Nutzerfeedback jeder App sind bei ihren Berichten aufgeführt. Listen von Fehlerberichten werden nie gewertet, weil Menschen dorthin gehen, wenn etwas kaputtgeht."
+      "h": "1c2b977a9a84",
+      "t": "In Memos 26.11.3 unter Linux haben wir im Browser eine Skizze gezeichnet und ein angehängtes Bild markiert. Nach einer erneuten Anmeldung in einer frischen Browsersitzung konnten wir beides mit erhaltenen Strichen wieder zum Bearbeiten öffnen. Einen Stift oder ein Mobilgerät haben wir nicht ausprobiert. Außerdem nutzten wir die Dokumentation, den veröffentlichten Code und Nutzerberichte von Memos. Sein Bild zeigt unsere selbst erstellte Notiz in Version 26.11.3. Das AFFiNE-Board und die Seite auf den Bildern haben wir selbst erstellt, in Version 0.27.4 auf einem Mac; die anderen Funktionen von AFFiNE, der Umfang der Handy-App, Pläne und Lizenzen stammen aus seiner Dokumentation, seinen Download- und Preisseiten und seinem öffentlichen Code.\n\nAuf einem Mac importierten wir von anderen Personen unter offenen Lizenzen veröffentlichte Markdown-Artikel in Apple Notes. Jede Notiz exportierten wir als Markdown. Bei den 19 Notizen, die sich in der Desktop-App von AFFiNE 0.27.4 öffneten, änderten wir die erste Überschrift und versuchten, das bearbeitete Markdown zurück in Apple Notes 4.13 zu importieren.\n\nKeine der 20 getesteten Notizen bestand. Um zu bestehen, musste eine Notiz in AFFiNE richtig aussehen, eine kleine Bearbeitung behalten und zurück in Apple Notes richtig aussehen. Bei einer Notiz erstellte AFFiNE gar kein Dokument. Die anderen 19 sahen in AFFiNE vor unserer Bearbeitung nicht richtig aus. In einigen Notizen liefen Wörter zum Beispiel zusammen.\n\nZwei der 22 von uns probierten Artikel erschienen innerhalb von fünf Minuten nicht in Apple Notes. Wir ersetzten sie durch Ersatzartikel, die wir im Voraus ausgewählt hatten. AFFiNE hatte zu diesem Zeitpunkt noch keinen Artikel geöffnet. Wir ließen Artikel mit einem Einstellungsblock oben, einer Zeile, die direkt unter einer Tabelle mit ::: beginnt, oder einer Listennummer über 99999 aus, weil wir vermuteten, dass diese Apple Notes vom Import abhalten könnten.\n\nDer Titel erschien in allen 19 Notizen in AFFiNE und in allen 18 Rückgaben, die wir einsehen konnten, zweimal. Wiederholte Titel ignorierten wir bei der Entscheidung, ob eine Notiz bestand. Bei einer Notiz erschien innerhalb von fünf Minuten keine neue Kopie in Apple Notes. KI-Modelle führten den Test aus und beurteilten seine Bilder, zwei davon getrennt für jede Notiz. Bei 19 Notizen stammte eines dieser beiden aus derselben Modellfamilie wie das Modell, das den Test ausführte, bei einer anderen Einstellung.\n\nWir nutzten Apples App Store-Beschreibung, seine Anleitung zum Import und Export auf dem Mac und Berichte von Notes-Nutzern. Wir erstellten die Checkliste, taggten Notizen und machten eine Überschrift, Fetttext und eine Aufzählung in Apple Notes 4.13 auf einem Mac.\n\nJeder Bericht stammt von einer Person, die ihre eigene Nutzung beschreibt. Die Quellen für Nutzerfeedback jeder App sind bei ihren Berichten aufgeführt. Listen von Fehlerberichten werden nie gewertet, weil Menschen dorthin gehen, wenn etwas kaputtgeht."
     },
     "cmp:apple-notes:row:search.note": {
       "h": "7ae73b9873e1",
@@ -591,6 +591,22 @@
     "gr:alternatives/apple-notes:Apple Notes:Overall.st": {
       "h": "6cd49c0652e4",
       "t": "Noch nicht testbar"
+    },
+    "alt:apple-notes:app:memos.rev.bad[2]": {
+      "h": "3f03cbdf7d16",
+      "t": "**Sie sind derjenige, der es am Laufen hält.** Backups der Datenbank und der Anhänge sind vor Updates wichtig, und der Export lässt Accounts und Einstellungen aus."
+    },
+    "orig:apple-notes:ch[0].fit": {
+      "h": "d6e8178a6e17",
+      "t": "für kostenlose Notizen als Markdown-Dateien auf Ihrem Gerät; es ist nicht Open Source"
+    },
+    "orig:apple-notes:ch[1].fit": {
+      "h": "53aecb435330",
+      "t": "für kostenlose Open-Source-Notizen, die Sie zwischen Geräten synchronisieren können"
+    },
+    "orig:apple-notes:ch[2].fit": {
+      "h": "c2249043c094",
+      "t": "für kostenlose schnelle Notizen und gemeinsame Listen; es ist nicht Open Source"
     }
   }
 }

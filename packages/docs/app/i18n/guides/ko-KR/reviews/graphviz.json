@@ -73,20 +73,20 @@
       "t": "**자동 레이아웃은 무료입니다.** OmniGraffle도 레이아웃에 Graphviz를 사용하며, 그림을 손으로 다듬을 수 있는 도구를 제공합니다."
     },
     "rev:graphviz:v.bad[0]": {
+      "h": "508a57b5f2c9",
+      "t": "**업데이트가 거의 이루어지지 않습니다.**"
+    },
+    "rev:graphviz:v.bad[1]": {
       "h": "735f4fd9c2cc",
       "t": "**라벨을 끌어서 옮길 수 없습니다.** Graphviz 문서에는 일부 배치 방식에서 도형 위치를 고정하는 방법이 있지만, 좌표를 직접 입력해야 합니다."
     },
-    "rev:graphviz:v.bad[1]": {
+    "rev:graphviz:v.bad[2]": {
       "h": "6f67001de6f2",
       "t": "**순서도가 복잡해 보일 수 있습니다.** 선이 제목을 가로지르거나 멀리 돌아갈 수 있고, 끌어서 정리할 수도 없습니다."
     },
-    "rev:graphviz:v.bad[2]": {
+    "rev:graphviz:v.bad[3]": {
       "h": "bf4a829bede6",
       "t": "**오프라인이 되기 전에 PNG 또는 SVG로 저장하세요.** 인터넷에 연결되지 않으면 편집기를 다시 불러올 수 없습니다. PDF 옵션은 없으며, 나중에 수정하려면 DOT 텍스트가 필요합니다."
-    },
-    "rev:graphviz:v.bad[3]": {
-      "h": "7e39f6df81ed",
-      "t": "**매우 큰 맵은 브라우저에서 실패할 수 있습니다.** 한 사람은 2022년에 큰 다이어그램이 웹 편집기에서 실패했다고 보고했습니다."
     },
     "rev:graphviz:win.alt": {
       "h": "f0205664809a",
@@ -157,8 +157,8 @@
       "t": "Graphviz Online과 OmniGraffle 사이에서 다이어그램을 옮길 수 있나요?"
     },
     "rev:graphviz:compat.body": {
-      "h": "4359ee24dd95",
-      "t": "OmniGraffle은 DOT를 내보내기 형식으로 안내하지 않습니다. 반대 방향으로는 **OmniGraffle이 부분적인 DOT 지원을 안내하며**, Omni 계정 없이 시도한 DOT 파일 하나는 열리지 않았습니다."
+      "h": "677128cba6b8",
+      "t": "OmniGraffle은 DOT를 내보내기 형식으로 안내하지 않습니다. 반대 방향으로는 **OmniGraffle이 부분적인 DOT 지원을 안내합니다**."
     },
     "rev:graphviz:compat.evidence": {
       "h": "dd0d3b016a74",
@@ -193,8 +193,8 @@
       "t": "DOT 파일을 가져옴"
     },
     "rev:graphviz:compat.table.row[1].c[1]": {
-      "h": "8c44db4a2b06",
-      "t": "OmniGraffle은 DOT 언어의 일부만 지원한다고 안내합니다. OmniGraffle 7.26.1은 테스트 DOT 파일을 레이블까지 가져왔지만, Omni 계정 없이 했던 이전 시도에서는 파일이 열리지 않았습니다."
+      "h": "9f6282664aa9",
+      "t": "OmniGraffle은 DOT 언어의 일부만 지원한다고 안내합니다. OmniGraffle 7.26.1은 저희 DOT 파일을 레이블까지 함께 가져왔습니다."
     },
     "rev:graphviz:compat.table.row[2].c[0]": {
       "h": "4285c3b25dc4",
@@ -556,17 +556,9 @@
       "h": "193ca7001e06",
       "t": "Graphviz Online에서 fdp 엔진으로 네트워크처럼 배치한 항공 노선으로, 왼쪽에는 DOT 텍스트, 오른쪽에는 그래프가 있습니다. 드래그하면 네트워크 전체가 프레임 안에서 이동한 뒤 시작 위치로 돌아갑니다."
     },
-    "rev:graphviz:story:exact.clip.alt": {
-      "h": "bbbcbd78c577",
-      "t": "dot 레이아웃의 가상의 원형 경로 그래프가 있는 Graphviz Online에서 Engine을 neato로 바꾸고 HillStation [pos=\"1,5!\"]을 입력하면 HillStation이 상단 중앙에 고정되고 다른 장소들이 그 주변에 자리 잡으며, 실행 취소하고 dot으로 돌아가면 레이아웃이 복원됩니다"
-    },
     "rev:graphviz:story:flowchart.clip.alt": {
       "h": "05d89f29c88f",
       "t": "가상의 항공편 지연 순서도를 보여주는 Graphviz Online에서 C -> D;를 입력하면 미리보기에서 Announce가 Board에 실시간으로 연결되고, 원래 텍스트로 복원하면 Board가 다시 분리됩니다"
-    },
-    "rev:graphviz:story:share.clip.alt": {
-      "h": "87d36aa625fe",
-      "t": "DOT 편집기 옆에 가상의 원형 경로 지도가 있는 Graphviz Online에서 지도를 팬하고 편집기를 숨기면 지도가 전체 창을 차지하고, 편집기를 다시 표시하면 분할 보기로 복원됩니다"
     },
     "rev:graphviz:story:arrange.clip.alt": {
       "h": "c9546fc67fc1",
@@ -599,6 +591,10 @@
     "rev:graphviz:quickTake": {
       "h": "44f46f902761",
       "t": "다이어그램이 연결 목록에서 시작될 때 **Graphviz Online**을 선택하세요. 민감한 다이어그램은 공유 링크에 올리지 마세요."
+    },
+    "rev:graphviz:v.bad[4]": {
+      "h": "7e39f6df81ed",
+      "t": "**매우 큰 맵은 브라우저에서 실패할 수 있습니다.** 한 사람은 2022년에 큰 다이어그램이 웹 편집기에서 실패했다고 보고했습니다."
     }
   }
 }

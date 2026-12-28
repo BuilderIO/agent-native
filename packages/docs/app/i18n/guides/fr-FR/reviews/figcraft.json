@@ -93,12 +93,12 @@
       "t": "Une page de voyage dans FigCraft avec une carte de titre et six cartes de voyage. La page se rétrécit, les cartes passent à moins de colonnes, puis la page s’élargit de nouveau."
     },
     "rev:figcraft:slides[1].alt": {
-      "h": "9e1dd906a2f0",
-      "t": "Liens de prototype FigCraft reliant les écrans d’une maquette fictive d’application de ferry."
+      "h": "8da06631b857",
+      "t": "Un lien de prototype relie deux cadres vides dans FigCraft."
     },
     "rev:figcraft:slides[1].clip.alt": {
-      "h": "9e1dd906a2f0",
-      "t": "Liens de prototype FigCraft reliant les écrans d’une maquette fictive d’application de ferry."
+      "h": "8da06631b857",
+      "t": "Un lien de prototype relie deux cadres vides dans FigCraft."
     },
     "rev:figcraft:slides[2].alt": {
       "h": "2ee0c68984a5",
@@ -389,8 +389,8 @@
       "t": "Les plugins Figma ne fonctionnent pas dans FigCraft, qui dispose de son propre système de plugins, limité."
     },
     "rev:figcraft:note:libraries": {
-      "h": "d0d021329560",
-      "t": "FigCraft prend en charge les bibliothèques via un serveur d’équipe. La version que vous installez ici bloque cette connexion, et nous n’avons pas pu joindre de fichier de bibliothèque local."
+      "h": "b63cc8e07db5",
+      "t": "FigCraft prend en charge les bibliothèques via un serveur d’équipe. La version que vous installez ici bloque cette connexion, et nous n’avons pas pu vérifier la réutilisation dans un second fichier."
     },
     "rev:figcraft:note:live-editing": {
       "h": "3c927b554c26",
@@ -533,8 +533,8 @@
       "t": "L’alpha de **FigCraft** vous permet de relier les écrans dans un prototype. Sans collaboration en direct, convenez de qui garde le fichier le plus récent."
     },
     "rev:figcraft:method[4][0]": {
-      "h": "cde22e985d96",
-      "t": "Nous n’avons pas essayé de session en direct ni de serveur d’équipe. Le navigateur nous a permis de publier un composant dans un même fichier, mais a refusé d’y joindre une bibliothèque locale."
+      "h": "14aac4ad2678",
+      "t": "Dans l’application web publique de FigCraft, deux navigateurs ont pu modifier un fichier ensemble à l’aide d’un code sans expiration. Nous n’avons pas pu confirmer la réutilisation d’une bibliothèque publiée dans un autre fichier. L’édition Agent-Native bloque ce serveur."
     },
     "rev:figcraft:method[5][0]": {
       "h": "55d34d7a01f2",
