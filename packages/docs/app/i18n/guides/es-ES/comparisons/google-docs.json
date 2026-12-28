@@ -1061,8 +1061,8 @@
       "t": "Editar y guardar un archivo Word de 116,000 palabras"
     },
     "cmp:google-docs:trial.summary": {
-      "h": "7cb7bfc0bea2",
-      "t": "**WordCraft y LibreOffice Writer reemplazaron una palabra 3,599 veces, lo deshicieron y guardaron un archivo Word antes que Google Docs en un Mac.** LibreOffice Writer fue el más rápido al reemplazar y guardar, y WordCraft al deshacer. También pensábamos medir el pegado, pero en WordCraft 0.21.0 en la web, pegar con Command-V dejó la página en blanco en nuestros dos intentos."
+      "h": "9cf69fc83d02",
+      "t": "**WordCraft y LibreOffice Writer reemplazaron una palabra 3,599 veces, lo deshicieron y guardaron un archivo Word antes que Google Docs en un Mac.** LibreOffice Writer fue el más rápido al reemplazar y guardar, y WordCraft al deshacer. Dejamos fuera el pegado porque el texto no aparecía en la edición web de WordCraft que publican sus creadores. En la versión que instala Get, tanto el texto sin formato como el texto con formato se pegaron con Command-V como debían."
     },
     "cmp:google-docs:trial.method": {
       "h": "4afb1eaa7405",

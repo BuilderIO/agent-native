@@ -1061,8 +1061,8 @@
       "t": "تحرير ملف Word من 116,000 كلمة وحفظه"
     },
     "cmp:google-docs:trial.summary": {
-      "h": "7cb7bfc0bea2",
-      "t": "**استبدل WordCraft وLibreOffice Writer كلمة 3,599 مرة وتراجعا عن ذلك وحفظا ملف Word أسرع من Google Docs على Mac.** وكان LibreOffice Writer الأسرع في الاستبدال والحفظ، وWordCraft في التراجع. خططنا أيضًا لقياس اللصق، لكن في إصدار الويب 0.21.0 من WordCraft، ترك اللصق بـ Command-V الصفحة فارغة في محاولتينا كلتيهما."
+      "h": "9cf69fc83d02",
+      "t": "**استبدل WordCraft وLibreOffice Writer كلمة 3,599 مرة وتراجعا عن ذلك وحفظا ملف Word أسرع من Google Docs على Mac.** وكان LibreOffice Writer الأسرع في الاستبدال والحفظ، وWordCraft في التراجع. استبعدنا اللصق لأن النص لم يظهر في إصدار الويب من WordCraft الذي ينشره مطوّروه. وفي الإصدار الذي يثبته Get، لُصق النص العادي والمنسّق باستخدام Command-V كما ينبغي."
     },
     "cmp:google-docs:trial.method": {
       "h": "4afb1eaa7405",
