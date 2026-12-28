@@ -4876,7 +4876,7 @@ const koKR = {
       shipsVsCode:
         "이 앱은 Microsoft의 오픈 소스 편집기 VS Code를 제공하므로 그 프로젝트의 작업을 셉니다.",
       fromNotes:
-        "이 앱의 작업은 공개 코드에 거의 드러나지 않아, 릴리스 노트의 개선 사항을 셉니다.",
+        "ONLYOFFICE는 코드를 묶어서 공개하므로 릴리스 노트의 개선 사항을 셉니다.",
       pullRequests:
         "같은 기간에 병합된 풀 리퀘스트: {{merged}}건. 열린 요청: {{opened}}건.",
       newApp:

@@ -4988,7 +4988,7 @@ const esES = {
       shipsVsCode:
         "Esta app distribuye el editor de código abierto VS Code de Microsoft, así que contamos el trabajo hecho allí.",
       fromNotes:
-        "Poco del trabajo de esta app se ve en su código público, así que contamos las mejoras de sus notas de versión.",
+        "ONLYOFFICE publica su código por lotes, así que contamos las mejoras de sus notas de versión.",
       pullRequests:
         "Pull requests fusionadas en las mismas semanas: {{merged}}. Abiertas: {{opened}}.",
       newApp:

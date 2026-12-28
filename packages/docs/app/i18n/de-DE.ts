@@ -4994,7 +4994,7 @@ const deDE = {
       shipsVsCode:
         "Diese App liefert Microsofts Open-Source-Editor VS Code aus, deshalb zählen wir die Arbeit dort.",
       fromNotes:
-        "Von der Arbeit an dieser App ist im öffentlichen Code wenig zu sehen, deshalb zählen wir die Verbesserungen in ihren Versionshinweisen.",
+        "ONLYOFFICE veröffentlicht seinen Code in Schüben, deshalb zählen wir die Verbesserungen in den Versionshinweisen.",
       pullRequests:
         "In denselben Wochen gemergte Pull Requests: {{merged}}. Geöffnet: {{opened}}.",
       newApp:

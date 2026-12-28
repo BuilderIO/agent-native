@@ -5029,7 +5029,7 @@ const frFR = {
       shipsVsCode:
         "Cette application distribue l’éditeur open source VS Code de Microsoft : nous comptons donc le travail fait sur celui-ci.",
       fromNotes:
-        "Le travail sur cette application se voit peu dans son code public : nous comptons donc les améliorations de ses notes de version.",
+        "ONLYOFFICE publie son code par lots : nous comptons donc les améliorations de ses notes de version.",
       pullRequests:
         "Pull requests fusionnées pendant les mêmes semaines : {{merged}}. Ouvertes : {{opened}}.",
       newApp:

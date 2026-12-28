@@ -4887,7 +4887,7 @@ const enUS = {
       shipsVsCode:
         "This app ships Microsoft’s open-source VS Code editor, so we count the work done there.",
       fromNotes:
-        "Little of this app’s work shows in its public code, so we count the improvements in its release notes.",
+        "ONLYOFFICE publishes its code in batches, so we count the improvements in its release notes.",
       pullRequests:
         "Pull requests merged in the same weeks: {{merged}}. Opened: {{opened}}.",
       newApp:

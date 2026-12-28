@@ -4656,8 +4656,7 @@ const zhCN = {
     activity: {
       shipsVsCode:
         "该应用发布的是微软开源的 VS Code 编辑器，因此我们统计那里完成的工作。",
-      fromNotes:
-        "该应用的工作很少体现在公开代码中，因此我们统计其发行说明中的改进。",
+      fromNotes: "ONLYOFFICE 分批发布代码，因此我们统计其发行说明中的改进。",
       pullRequests:
         "同一时期合并的拉取请求：{{merged}} 个。新开：{{opened}} 个。",
       newApp: "该应用问世不足 26 周，因此我们统计它开始以来的每个完整周。",

@@ -23,7 +23,7 @@ export type ActivityRecord = {
   repo?: string;
   /** Pull request totals cover more than this app, so we don’t show them. */
   partOfRepo?: boolean;
-  /** Counted from release notes, because the public code isn’t where the work shows. */
+  /** ONLYOFFICE’s grade comes from release notes, because its code comes out in batches. */
   fromNotes?: boolean;
   /** Ships VS Code’s editor, so that project’s work is counted. */
   shipsVsCode?: boolean;
@@ -166,7 +166,7 @@ function englishFact({
     case "shipsVsCode":
       return "This app ships Microsoft’s open-source VS Code editor, so we count the work done there.";
     case "fromNotes":
-      return "Little of this app’s work shows in its public code, so we count the improvements in its release notes.";
+      return "ONLYOFFICE publishes its code in batches, so we count the improvements in its release notes.";
     case "closed":
       return `Improvements announced from December 2025 to November 2026: ${count("count")}. Months with one: ${count("months")}.`;
     case "closedAtLeast":

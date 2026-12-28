@@ -4961,7 +4961,7 @@ const ptBR = {
       shipsVsCode:
         "Este app distribui o editor de código aberto VS Code, da Microsoft, então contamos o trabalho feito nele.",
       fromNotes:
-        "Pouco do trabalho deste app aparece no código público, então contamos as melhorias das notas de versão.",
+        "O ONLYOFFICE publica o código em lotes, então contamos as melhorias das notas de versão.",
       pullRequests:
         "Pull requests mesclados nas mesmas semanas: {{merged}}. Abertos: {{opened}}.",
       newApp:

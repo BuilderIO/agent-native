@@ -4918,7 +4918,7 @@ const jaJP = {
       shipsVsCode:
         "このアプリはMicrosoftのオープンソースエディターVS Codeをそのまま提供しているため、VS Codeでの作業を数えています。",
       fromNotes:
-        "このアプリの作業は公開コードにほとんど表れないため、リリースノートにある改善を数えています。",
+        "ONLYOFFICEはコードをまとめて公開するため、リリースノートにある改善を数えています。",
       pullRequests:
         "同じ期間にマージされたプルリクエスト：{{merged}}件。作成：{{opened}}件。",
       newApp:
