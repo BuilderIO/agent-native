@@ -202,7 +202,7 @@ export const arc: GuideData = {
     {
       name: "Zen",
       love: "**It feels like Arc.**",
-      miss: "**High memory use and slowdowns.** One person found Zen slow on an M1 Max. Another said it ran well on an older computer.",
+      miss: "**High memory use and slowdowns.** One M1 Max owner found Zen slow. Another said it ran well on an older computer.",
       quotes: [
         {
           text: "a near drop-in replacement for Arc, albeit built on Firefox",

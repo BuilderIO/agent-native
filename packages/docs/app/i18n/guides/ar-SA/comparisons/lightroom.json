@@ -905,8 +905,8 @@
       "t": "حصل darktable على C، وحصل Lightroom Classic و RawTherapee و LightCraft على D. تغطي هذه النتائج Lightroom Classic، تطبيق سطح المكتب المشمول في خطة Adobe نفسها."
     },
     "cmp:lightroom:trial.gn[LightCraft]": {
-      "h": "fafefff6a76c",
-      "t": "Agent-Native 0.2.2233 · Chrome 159 · LightCraft 0.23.0"
+      "h": "1f37ff26f5aa",
+      "t": "تغطي درجة سرعة LightCraft إصدار الويب من Agent-Native مع إصلاح لتصدير ملفات RAW الكبيرة."
     },
     "cmp:lightroom:qa[0][0]": {
       "h": "a6a781d50690",

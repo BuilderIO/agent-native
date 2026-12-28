@@ -476,7 +476,7 @@ export const capcutAlternatives: AlternativesGuide = {
     heading: "Can you bring your CapCut projects with you?",
     table: {
       takeaway:
-        "Only **Concat** opened our CapCut projects. Simple cuts survived, but a clip playing at double speed disappeared in a separate test.",
+        "Only **Concat** opened our CapCut projects. Simple cuts survived. In another project, a clip playing at double speed disappeared.",
       columns: ["CapCut project", "Caption file (SRT)", "What to expect"],
       rows: [
         {

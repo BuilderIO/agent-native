@@ -16,7 +16,7 @@ export const acrobatTrial: Trial = {
     other: "Adobe Acrobat",
     extra: "ONLYOFFICE Document Editor",
     sentence:
-      "ONLYOFFICE’s speed grade comes from a separate PDF test with PdfCraft, Stirling PDF and Preview. PdfCraft keeps its grade from the Acrobat test.",
+      "Compare ONLYOFFICE’s speed with PdfCraft, Stirling PDF and Preview in the four-app table. PdfCraft keeps its grade from the Acrobat test.",
   },
   gradeNotes: {
     "ONLYOFFICE Document Editor":

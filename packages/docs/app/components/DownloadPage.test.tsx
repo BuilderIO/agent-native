@@ -327,13 +327,16 @@ describe("DownloadPage", () => {
     ] as const) {
       render(<DownloadPage hash={"#store=" + target} />);
       // oracle-change: A shared Immich link must not offer a Mac installer.
-      if (count && role === "link") {
-        await screen.findByRole("link", { name: "Download for Linux (x64)" });
-        expect(screen.queryByRole("link", { name })).toBeNull();
-        expect(screen.queryByRole("link", { name: /arm64/ })).toBeNull();
-      } else {
-        await screen.findByRole(role, { name });
-      }
+      const linuxOnly = count === 1 && role === "link";
+      await screen.findByRole(role, {
+        name: linuxOnly ? "Download for Linux (x64)" : name,
+      });
+      expect(screen.queryAllByRole("link", { name })).toHaveLength(
+        role === "link" && !linuxOnly ? 1 : 0,
+      );
+      expect(screen.queryAllByRole("link", { name: /arm64/ })).toHaveLength(
+        role === "link" && !linuxOnly ? 1 : 0,
+      );
       expect(screen.queryAllByText("store.linuxOnly")).toHaveLength(count);
       cleanup();
     }

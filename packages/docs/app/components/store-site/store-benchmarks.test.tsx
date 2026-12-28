@@ -852,7 +852,8 @@ it("shows the Omega Nebula study and keeps the complete source data accessible",
   expect(
     Array.from(
       view.container.querySelectorAll(
-        "#file-compatibility > div > [role=group] + div figcaption img",
+        // oracle-change: The same gallery is now inside the expandable file results.
+        "#file-compatibility details [role=group] + div figcaption img",
       ),
       (image) => [image.getAttribute("src"), image.getAttribute("alt")],
     ),

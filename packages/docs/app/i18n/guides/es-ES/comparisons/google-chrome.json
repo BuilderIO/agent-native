@@ -525,8 +525,8 @@
       "t": "Google Chrome con cinco pestañas en la parte superior, tres de ellas en un grupo de pestañas azul llamado Winter trip, que muestra un artículo ficticio de Larkhollow Journal con una foto de un faro en la costa"
     },
     "orig:google-chrome:perf.summary": {
-      "h": "27129c298264",
-      "t": "**Firefox y Zen dibujaron miniaturas unas cuatro veces más rápido que Chrome y Brave.** Esa fue la mayor diferencia en tres páginas exigentes guardadas en nuestro Mac. Firefox y Zen también abrieron un manual largo y ordenaron una tabla grande más rápido. Chrome y Brave estuvieron muy igualados en todo momento."
+      "h": "978d55c0630e",
+      "t": "**Firefox y Zen dibujaron miniaturas unas cuatro veces más rápido que Chrome y Brave.** Esa fue la mayor diferencia en tres páginas locales exigentes en macOS. Firefox y Zen también abrieron un manual largo y ordenaron una tabla grande más rápido. Chrome y Brave estuvieron muy igualados en todo momento."
     },
     "orig:google-chrome:perf.scope": {
       "h": "566b0b4dc2e0",
@@ -717,8 +717,8 @@
       "t": "Hacker News, 2026"
     },
     "cmp:google-chrome:trial.summary": {
-      "h": "27129c298264",
-      "t": "**Firefox y Zen dibujaron miniaturas unas cuatro veces más rápido que Chrome y Brave.** Esa fue la mayor diferencia en tres páginas exigentes guardadas en nuestro Mac. Firefox y Zen también abrieron un manual largo y ordenaron una tabla grande más rápido. Chrome y Brave estuvieron muy igualados en todo momento."
+      "h": "978d55c0630e",
+      "t": "**Firefox y Zen dibujaron miniaturas unas cuatro veces más rápido que Chrome y Brave.** Esa fue la mayor diferencia en tres páginas locales exigentes en macOS. Firefox y Zen también abrieron un manual largo y ordenaron una tabla grande más rápido. Chrome y Brave estuvieron muy igualados en todo momento."
     },
     "cmp:google-chrome:trial.method": {
       "h": "8ad0495ce7a8",

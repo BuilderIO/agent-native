@@ -174,8 +174,7 @@ it("draws an app's icon the same way everywhere on a guide", async () => {
 });
 
 it.each([
-  // oracle-change: A clip shows a short credit and no caption, and this one uses an archive photo.
-  ["photoshop", "photocraft", "https://www.loc.gov/item/2011630340/"],
+  // oracle-change: Only Lightroom still opens with the archive clip.
   ["lightroom", "lightcraft", "https://www.loc.gov/item/2015630916/"],
 ])(
   "opens the gallery in the %s guide with the clip and its credit",
@@ -206,6 +205,16 @@ it.each([
       expect(text).toContain(credit);
   },
 );
+
+// oracle-change: Hold the rapid blend-mode previews and keep the mountain still.
+it("opens the PhotoCraft comparison with a still rather than the flashing preview", async () => {
+  const root = await servedPage("photoshop");
+  const section = root.querySelector("#option-photocraft");
+  expect(
+    section?.querySelector('img[src*="photocraft-blend-clip.webp"]'),
+  ).toBeTruthy();
+  expect(section?.querySelector("figure video")).toBeNull();
+});
 
 it("takes the clip off the page while a picture is open", () => {
   const clip = {

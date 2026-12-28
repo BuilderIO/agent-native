@@ -569,8 +569,8 @@
       "t": "Como salvar legendas do CapCut"
     },
     "alt:capcut:compat.table.takeaway": {
-      "h": "2c518c5a564e",
-      "t": "Só o **Concat** abriu nossos projetos do CapCut. Cortes simples sobreviveram, mas um clipe reproduzido em velocidade dupla desapareceu em um teste separado."
+      "h": "b4604ede5439",
+      "t": "Só o **Concat** abriu nossos projetos do CapCut. Cortes simples sobreviveram. Em outro projeto, um clipe reproduzido em velocidade dupla desapareceu."
     },
     "alt:capcut:compat.table.caption": {
       "h": "e5cecd7ddea4",
@@ -729,8 +729,8 @@
       "t": "O CapCut exigiu o Pro para exportar vídeo estabilizado. O Concat reduziu o tremido na nossa exportação. O Kdenlive estabilizou um clipe com tremido de câmera simulado aplicando corte e zoom. O Warp Stabilizer do FilmCraft manteve o tremido na exportação."
     },
     "cmp:capcut:row:noise.note": {
-      "h": "f9ba974aee14",
-      "t": "O CapCut permitiu ativar o Reduce noise, mas pediu o Pro na exportação. Não conseguimos avaliar a qualidade do som. Medimos menos ruído na exportação do Concat. O Kdenlive tem um efeito de remoção de ruído. O DeNoise do FilmCraft reduziu o chiado nas pausas em sons sintéticos; ainda não testamos com fala real."
+      "h": "2b08bc899ad7",
+      "t": "O CapCut permitiu ativar o Reduce noise, mas pediu o Pro na exportação. Não conseguimos avaliar a qualidade do som. O nível de ruído caiu na exportação do Concat. O Kdenlive tem um efeito de remoção de ruído. O DeNoise do FilmCraft reduziu o chiado nas pausas em sons sintéticos; ainda não testamos com fala real."
     },
     "cmp:capcut:row:cutout.note": {
       "h": "5a37b993a3c9",
@@ -953,8 +953,8 @@
       "t": "Qual alternativa cria legendas automaticamente?"
     },
     "cmp:capcut:qa[1][1]": {
-      "h": "6ae9da7284f5",
-      "t": "**O Concat e o Kdenlive criaram legendas no nosso Mac.** Baixe um modelo de fala primeiro. O Kdenlive também precisa do seu plugin Speech to Text. O Shotcut também oferece o download de um modelo.\n\nO Concat permite escolher um estilo de legenda antes de posicionar as palavras na linha do tempo. O FilmCraft precisa de um arquivo de legendas ou de legendas digitadas."
+      "h": "449db6aa6b64",
+      "t": "**O Concat e o Kdenlive podem gerar legendas no Mac.** Baixe um modelo de fala primeiro. O Kdenlive também precisa do seu plugin Speech to Text. O Shotcut também oferece o download de um modelo.\n\nO Concat permite escolher um estilo de legenda antes de posicionar as palavras na linha do tempo. O FilmCraft precisa de um arquivo de legendas ou de legendas digitadas."
     },
     "cmp:capcut:qa[1][2]": {
       "h": "d9aa5f00e4d7",

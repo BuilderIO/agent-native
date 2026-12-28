@@ -173,11 +173,11 @@ const charts: Partial<Record<string, Chart>> = {
   ),
   lightcraft: results(
     "RAW photo exports",
-    "web batches that included a 42 MP photo",
-    8,
-    2,
-    "Didn’t crash",
-    "Crashed",
+    "photos in a mixed batch on a 16 GB Mac",
+    7,
+    7,
+    "Opened at full size from the ZIP",
+    "Didn’t open at full size",
   ),
   designcraft: results(
     "InDesign layouts",

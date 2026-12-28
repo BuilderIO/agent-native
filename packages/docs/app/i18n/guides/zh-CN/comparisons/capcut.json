@@ -569,8 +569,8 @@
       "t": "如何从 CapCut 保存字幕"
     },
     "alt:capcut:compat.table.takeaway": {
-      "h": "2c518c5a564e",
-      "t": "只有 **Concat** 打开了我们的 CapCut 项目。简单剪辑得以保留，但在另一项测试中，一个以两倍速播放的片段消失了。"
+      "h": "b4604ede5439",
+      "t": "只有 **Concat** 打开了我们的 CapCut 项目。简单剪辑得以保留。在另一个项目中，一个以两倍速播放的片段消失了。"
     },
     "alt:capcut:compat.table.caption": {
       "h": "e5cecd7ddea4",
@@ -729,8 +729,8 @@
       "t": "CapCut 导出防抖视频需要 Pro。Concat 在我们的导出视频中减少了抖动。Kdenlive 通过裁剪和放大稳定了带有模拟相机抖动的片段。FilmCraft 的 Warp Stabilizer 在导出视频中依然保留了抖动。"
     },
     "cmp:capcut:row:noise.note": {
-      "h": "f9ba974aee14",
-      "t": "CapCut 允许我们开启 Reduce noise，但在导出时要求 Pro。我们无法判断音质。我们在 Concat 的导出文件中测得噪声更少。Kdenlive 具有降噪特效。对于合成音效，FilmCraft 的 DeNoise 减少了停顿处的嘶声；尚未用真实语音测试。"
+      "h": "2b08bc899ad7",
+      "t": "CapCut 允许我们开启 Reduce noise，但在导出时要求 Pro。我们无法判断音质。Concat 导出文件中的噪声水平有所下降。Kdenlive 具有降噪特效。对于合成音效，FilmCraft 的 DeNoise 减少了停顿处的嘶声；尚未用真实语音测试。"
     },
     "cmp:capcut:row:cutout.note": {
       "h": "5a37b993a3c9",
@@ -953,8 +953,8 @@
       "t": "哪款替代应用能自动生成字幕？"
     },
     "cmp:capcut:qa[1][1]": {
-      "h": "6ae9da7284f5",
-      "t": "**Concat 和 Kdenlive 都在我们的 Mac 上生成了字幕。** 请先下载语音模型。Kdenlive 还需要其 Speech to Text 插件。Shotcut 也提供模型下载。\n\nConcat 可以在将文字放置到时间线之前选择字幕样式。FilmCraft 需要字幕文件或手动输入字幕。"
+      "h": "449db6aa6b64",
+      "t": "**Concat 和 Kdenlive 可以在 Mac 上生成字幕。** 请先下载语音模型。Kdenlive 还需要其 Speech to Text 插件。Shotcut 也提供模型下载。\n\nConcat 可以在将文字放置到时间线之前选择字幕样式。FilmCraft 需要字幕文件或手动输入字幕。"
     },
     "cmp:capcut:qa[1][2]": {
       "h": "d9aa5f00e4d7",

@@ -905,8 +905,8 @@
       "t": "darktable को C मिला, और Lightroom Classic, RawTherapee और LightCraft को D। ये नतीजे Lightroom Classic को कवर करते हैं, वही Adobe plan में शामिल desktop app।"
     },
     "cmp:lightroom:trial.gn[LightCraft]": {
-      "h": "fafefff6a76c",
-      "t": "Agent-Native 0.2.2233 · Chrome 159 · LightCraft 0.23.0"
+      "h": "1f37ff26f5aa",
+      "t": "LightCraft का गति ग्रेड बड़े RAW निर्यात के सुधार वाले Agent-Native वेब संस्करण पर लागू होता है।"
     },
     "cmp:lightroom:qa[0][0]": {
       "h": "a6a781d50690",

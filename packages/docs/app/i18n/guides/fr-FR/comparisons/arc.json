@@ -449,8 +449,8 @@
       "t": "du créateur d’Arc, pour importer les espaces et les mots de passe"
     },
     "orig:arc:perf.summary": {
-      "h": "98975f99f10d",
-      "t": "**Zen a affiché les miniatures plus vite que Chrome et Brave.** C'était la différence la plus marquée sur trois pages exigeantes stockées sur notre Mac. Zen a également ouvert un long manuel et trié un grand tableau plus rapidement."
+      "h": "84afbc615f21",
+      "t": "**Zen a affiché les miniatures plus vite que Chrome et Brave.** C'était la différence la plus marquée sur trois pages locales exigeantes sous macOS. Zen a également ouvert un long manuel et trié un grand tableau plus rapidement."
     },
     "orig:arc:perf.scope": {
       "h": "566b0b4dc2e0",
@@ -577,8 +577,8 @@
       "t": "**On dirait Arc.**"
     },
     "cmp:arc:fb[1].miss": {
-      "h": "b64e8dc6fb74",
-      "t": "**Utilisation élevée de la mémoire et ralentissements.** Une personne a trouvé Zen lent sur un M1 Max. Une autre a indiqué qu'il fonctionnait bien sur un ordinateur plus ancien."
+      "h": "ef7c5cd8b8bb",
+      "t": "**Utilisation élevée de la mémoire et ralentissements.** Un propriétaire de M1 Max a trouvé Zen lent. Un autre a indiqué qu'il fonctionnait bien sur un ordinateur plus ancien."
     },
     "cmp:arc:fb[1].q[0].text": {
       "h": "ee82122657af",
@@ -629,8 +629,8 @@
       "t": "Hacker News, 2025"
     },
     "cmp:arc:trial.summary": {
-      "h": "98975f99f10d",
-      "t": "**Zen a affiché les miniatures plus vite que Chrome et Brave.** C'était la différence la plus marquée sur trois pages exigeantes stockées sur notre Mac. Zen a également ouvert un long manuel et trié un grand tableau plus rapidement."
+      "h": "84afbc615f21",
+      "t": "**Zen a affiché les miniatures plus vite que Chrome et Brave.** C'était la différence la plus marquée sur trois pages locales exigeantes sous macOS. Zen a également ouvert un long manuel et trié un grand tableau plus rapidement."
     },
     "cmp:arc:trial.method": {
       "h": "1bd078dc1e7d",

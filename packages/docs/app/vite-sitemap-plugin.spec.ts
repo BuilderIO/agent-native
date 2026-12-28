@@ -302,9 +302,17 @@ describe("docs agent web generation", () => {
     const acrobat = pages.find(
       ({ path }) => path === "/apps/alternatives/acrobat/",
     )?.markdown;
-    expect(acrobat).toContain("ONLYOFFICE earned a C and PdfCraft an A");
+    // oracle-change: All four editors now have whole-window results in the PDF table.
+    expect(acrobat).toContain(
+      "ONLYOFFICE was slightly quicker at deleting a page and saving a copy",
+    );
     expect(acrobat).not.toContain("We haven’t timed ONLYOFFICE");
-    for (const app of ["ONLYOFFICE Document Editor", "PdfCraft"])
+    for (const app of [
+      "ONLYOFFICE Document Editor",
+      "PdfCraft",
+      "Stirling PDF",
+      "Preview",
+    ])
       expect(acrobat).toContain("- Jump to eight pages · " + app + " · ");
     const sheets = pages.find(
       ({ path }) => path === "/apps/alternatives/google-sheets/",

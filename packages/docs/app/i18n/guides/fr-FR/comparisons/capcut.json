@@ -569,8 +569,8 @@
       "t": "Comment enregistrer les sous-titres de CapCut"
     },
     "alt:capcut:compat.table.takeaway": {
-      "h": "2c518c5a564e",
-      "t": "Seul **Concat** a ouvert nos projets CapCut. Les coupes simples ont survécu, mais un clip lu à double vitesse a disparu lors d’un test séparé."
+      "h": "b4604ede5439",
+      "t": "Seul **Concat** a ouvert nos projets CapCut. Les coupes simples ont survécu. Dans un autre projet, un clip lu à double vitesse a disparu."
     },
     "alt:capcut:compat.table.caption": {
       "h": "e5cecd7ddea4",
@@ -729,8 +729,8 @@
       "t": "CapCut a exigé Pro pour exporter une vidéo stabilisée. Concat a réduit les tremblements dans notre export. Kdenlive a stabilisé un clip avec des tremblements de caméra simulés en recadrant et en zoomant. Le Warp Stabilizer de FilmCraft a laissé les tremblements dans l’export."
     },
     "cmp:capcut:row:noise.note": {
-      "h": "f9ba974aee14",
-      "t": "CapCut nous a permis d’activer Reduce noise mais a demandé Pro à l’export. Nous n’avons pas pu juger de la qualité sonore. Nous avons mesuré moins de bruit dans l’export de Concat. Kdenlive propose un effet de réduction du bruit. DeNoise de FilmCraft a laissé moins de souffle pendant les pauses sur des sons synthétiques ; la parole réelle n’a pas été testée dans ce logiciel."
+      "h": "2b08bc899ad7",
+      "t": "CapCut nous a permis d’activer Reduce noise mais a demandé Pro à l’export. Nous n’avons pas pu juger de la qualité sonore. Le niveau de bruit a baissé dans l’export de Concat. Kdenlive propose un effet de réduction du bruit. DeNoise de FilmCraft a laissé moins de souffle pendant les pauses sur des sons synthétiques ; la parole réelle n’a pas été testée dans ce logiciel."
     },
     "cmp:capcut:row:cutout.note": {
       "h": "5a37b993a3c9",
@@ -953,8 +953,8 @@
       "t": "Quelle alternative génère automatiquement des sous-titres ?"
     },
     "cmp:capcut:qa[1][1]": {
-      "h": "6ae9da7284f5",
-      "t": "**Concat et Kdenlive ont tous deux créé des sous-titres sur notre Mac.** Téléchargez d’abord un modèle vocal. Kdenlive nécessite également son plugin Speech to Text. Shotcut propose aussi le téléchargement d’un modèle.\n\nConcat vous permet de choisir un style de sous-titres avant de placer les mots sur la timeline. FilmCraft nécessite un fichier de sous-titres ou des sous-titres saisis."
+      "h": "449db6aa6b64",
+      "t": "**Concat et Kdenlive peuvent générer des sous-titres sur Mac.** Téléchargez d’abord un modèle vocal. Kdenlive nécessite également son plugin Speech to Text. Shotcut propose aussi le téléchargement d’un modèle.\n\nConcat vous permet de choisir un style de sous-titres avant de placer les mots sur la timeline. FilmCraft nécessite un fichier de sous-titres ou des sous-titres saisis."
     },
     "cmp:capcut:qa[1][2]": {
       "h": "d9aa5f00e4d7",

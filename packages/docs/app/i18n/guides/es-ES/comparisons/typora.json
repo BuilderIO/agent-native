@@ -549,12 +549,12 @@
       "t": "¿Una novela entera ralentizará mi escritura?"
     },
     "cmp:typora:qa[3][1]": {
-      "h": "f8721bb9b759",
-      "t": "**No ocurrió en ninguna de las tres apps.** Abrimos Moby-Dick como un solo archivo en un Mac con chip M4. En Typora, MarkText y Zettlr, cada letra que escribimos en el medio apareció en menos de un octavo de segundo. Buscar una palabra cerca del final tardó alrededor de un cuarto de segundo o menos."
+      "h": "656082d5ec09",
+      "t": "**No ocurrió en ninguna de las tres apps.** Con Moby-Dick en un solo archivo, escribir en mitad del libro se sintió rápido en Typora, MarkText y Zettlr. Cada letra apareció en menos de un octavo de segundo. Buscar una palabra cerca del final tardó alrededor de un cuarto de segundo o menos."
     },
     "cmp:typora:qa[3][2]": {
-      "h": "068a541cc9ab",
-      "t": "Cómo lo medimos"
+      "h": "dd20f0902248",
+      "t": "Resultados de escritura y búsqueda (M4 Mac)"
     },
     "cmp:typora:qa[4][0]": {
       "h": "c654b53f351e",

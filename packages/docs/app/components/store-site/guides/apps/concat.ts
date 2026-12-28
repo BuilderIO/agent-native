@@ -195,7 +195,7 @@ export const concat: AppGuide = {
     },
   },
   takeaway:
-    "**We’d switch to Concat to correct captions for a voiceover.** Concat lets you correct the captions, put the words on screen and keep a separate subtitle file for the next version.\n\n**Check your mix before sharing.** All three takes played at the right times in one export. We measured timing without listening or checking lip sync.\n\n**Keep CapCut if you edit on an iPhone, rely on its phone templates, need automatic motion tracking or share editable projects with other CapCut users.**",
+    "**We’d switch to Concat to correct captions for a voiceover.** Concat lets you correct the captions, put the words on screen and keep a separate subtitle file for the next version.\n\n**Check your mix before sharing.** All three takes played at the right times in one export. We checked timing only, without listening or checking lip sync.\n\n**Keep CapCut if you edit on an iPhone, rely on its phone templates, need automatic motion tracking or share editable projects with other CapCut users.**",
   activity:
     "Concat first came out in August 2026. It had **a public release in September, October and November**, its first three full months. That’s a short history for a beta.",
   method: [
@@ -282,7 +282,7 @@ export const concat: AppGuide = {
     color:
       "Concat has Lift, Gamma and Gain wheels under Adjust. We found no scopes there. CapCut’s scopes are free, but exporting with the color wheels needs Pro.",
     noise:
-      "CapCut asked for Pro to export with Reduce noise. We measured less noise in Concat’s export but didn’t judge the sound by ear.",
+      "CapCut asked for Pro to export with Reduce noise. The noise level dropped in Concat’s export, but we didn’t judge the sound by ear.",
     steady:
       "CapCut asked for Pro to export stabilized video on Mac. Concat reduced shake in our exported test clip.",
     tracking:
