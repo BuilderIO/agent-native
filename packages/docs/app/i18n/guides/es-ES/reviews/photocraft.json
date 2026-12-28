@@ -149,8 +149,8 @@
       "t": "Pasos y resultados"
     },
     "rev:photocraft:method[6][0]": {
-      "h": "f8b74d54423d",
-      "t": "Los recortes, la eliminación de objetos, los cambios de objetos inteligentes, los trazos de pincel y Generative Fill no cuentan para la nota de funciones. Si dependes de ellos, valora su importancia por tu cuenta."
+      "h": "64d01d312b80",
+      "t": "La nota de funciones cuenta si el recorte, la eliminación de objetos, Generative Fill y los pinceles funcionan del todo o solo en parte. Los cambios de objetos inteligentes no cuentan. Si dependes de ellos, valora su importancia por tu cuenta."
     },
     "rev:photocraft:method[7][0]": {
       "h": "42b2b046748a",

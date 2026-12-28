@@ -115,7 +115,7 @@ export const photocraft: AppGuide = {
       },
     ],
     [
-      "Cutouts, object removal, Smart Object swaps, brush strokes and Generative Fill don’t count toward the features grade. If you rely on them, weigh them yourself.",
+      "The features grade counts whether cutouts, object removal, Generative Fill and brushes work fully or only partly. Smart Object swaps don’t count. If you rely on them, weigh them yourself.",
     ],
     [
       "The crash and slowdown reports are on GitHub: ",

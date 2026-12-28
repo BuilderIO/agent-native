@@ -681,8 +681,8 @@
       "t": "OSXDaily, 2026"
     },
     "rev:compositor:method[6][0]": {
-      "h": "cc1f058044a1",
-      "t": "Nous avons gardé les réglages par défaut pour le détourage et la suppression d’objet, puis nous avons aussi essayé le mode Advanced pour le détourage. Ces résultats ne comptent pas dans la note des fonctionnalités. "
+      "h": "da5df6de8837",
+      "t": "Nous avons gardé les réglages par défaut pour le détourage et la suppression d’objet, puis nous avons aussi essayé le mode Advanced pour le détourage. Dans la note des fonctionnalités, un outil qui ne fonctionne qu’en partie compte pour moitié."
     },
     "rev:compositor:method[6][1]": {
       "h": "4aa70c3663f9",

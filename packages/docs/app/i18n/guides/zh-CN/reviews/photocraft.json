@@ -149,8 +149,8 @@
       "t": "步骤和结果"
     },
     "rev:photocraft:method[6][0]": {
-      "h": "f8b74d54423d",
-      "t": "抠图、移除对象、替换 Smart Object、笔刷笔触和 Generative Fill 不计入功能评分。如果您依赖这些功能，请自行评估。"
+      "h": "64d01d312b80",
+      "t": "功能评分会计入抠图、移除对象、Generative Fill 和笔刷是完全可用还是仅部分可用。替换 Smart Object 不计入。如果您依赖这些功能，请自行评估。"
     },
     "rev:photocraft:method[7][0]": {
       "h": "42b2b046748a",

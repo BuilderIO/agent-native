@@ -4955,9 +4955,29 @@
         "english": "Editable filters",
         "name": "Filtros editables"
       },
-      "history": {
-        "english": "Compare edits",
-        "name": "Comparar ediciones"
+      "cutout": {
+        "english": "Cut out a subject",
+        "name": "Recortar un sujeto"
+      },
+      "object-removal": {
+        "english": "Remove large objects",
+        "name": "Eliminar objetos grandes"
+      },
+      "generative-fill": {
+        "english": "Generative Fill",
+        "name": "Relleno generativo"
+      },
+      "raw": {
+        "english": "Open camera RAW photos",
+        "name": "Abrir fotos RAW de cámara"
+      },
+      "brushes": {
+        "english": "Brush size and hardness",
+        "name": "Tamaño y dureza del pincel"
+      },
+      "layer-styles": {
+        "english": "Layer styles",
+        "name": "Estilos de capa"
       },
       "psd-handoff": {
         "english": "Text and masks in saved PSDs",
@@ -5050,10 +5070,6 @@
       "tracker:Content-Aware Fill workspace": {
         "english": "Content-Aware Fill workspace",
         "name": "Espacio de trabajo de Relleno según el contenido"
-      },
-      "divider": {
-        "english": "Before and after slider",
-        "name": "Control deslizante de antes y después"
       }
     },
     "openai-skydive": {
@@ -10203,13 +10219,29 @@
         "english": "Editable filters",
         "name": "Filtres modifiables"
       },
-      "history": {
-        "english": "Compare edits",
-        "name": "Comparer des modifications"
+      "cutout": {
+        "english": "Cut out a subject",
+        "name": "Détourer un sujet"
       },
-      "divider": {
-        "english": "Before and after slider",
-        "name": "Curseur avant/après"
+      "object-removal": {
+        "english": "Remove large objects",
+        "name": "Supprimer de grands objets"
+      },
+      "generative-fill": {
+        "english": "Generative Fill",
+        "name": "Remplissage génératif"
+      },
+      "raw": {
+        "english": "Open camera RAW photos",
+        "name": "Ouvrir des photos RAW"
+      },
+      "brushes": {
+        "english": "Brush size and hardness",
+        "name": "Taille et dureté du pinceau"
+      },
+      "layer-styles": {
+        "english": "Layer styles",
+        "name": "Styles de calque"
       },
       "psd-handoff": {
         "english": "Text and masks in saved PSDs",
@@ -15447,9 +15479,29 @@
         "english": "Editable filters",
         "name": "Editierbare Filter"
       },
-      "history": {
-        "english": "Compare edits",
-        "name": "Änderungen vergleichen"
+      "cutout": {
+        "english": "Cut out a subject",
+        "name": "Motiv freistellen"
+      },
+      "object-removal": {
+        "english": "Remove large objects",
+        "name": "Große Objekte entfernen"
+      },
+      "generative-fill": {
+        "english": "Generative Fill",
+        "name": "Generatives Füllen"
+      },
+      "raw": {
+        "english": "Open camera RAW photos",
+        "name": "Kamera-RAW-Fotos öffnen"
+      },
+      "brushes": {
+        "english": "Brush size and hardness",
+        "name": "Pinselgröße und -härte"
+      },
+      "layer-styles": {
+        "english": "Layer styles",
+        "name": "Ebenenstile"
       },
       "psd-handoff": {
         "english": "Text and masks in saved PSDs",
@@ -15542,10 +15594,6 @@
       "tracker:Content-Aware Fill workspace": {
         "english": "Content-Aware Fill workspace",
         "name": "Arbeitsbereich „Inhaltsbasierte Füllung“"
-      },
-      "divider": {
-        "english": "Before and after slider",
-        "name": "Vorher-Nachher-Slider"
       }
     },
     "openai-skydive": {
@@ -20631,9 +20679,29 @@
         "english": "Editable filters",
         "name": "Filtros editáveis"
       },
-      "history": {
-        "english": "Compare edits",
-        "name": "Comparar edições"
+      "cutout": {
+        "english": "Cut out a subject",
+        "name": "Recortar um objeto principal"
+      },
+      "object-removal": {
+        "english": "Remove large objects",
+        "name": "Remover objetos grandes"
+      },
+      "generative-fill": {
+        "english": "Generative Fill",
+        "name": "Preenchimento generativo"
+      },
+      "raw": {
+        "english": "Open camera RAW photos",
+        "name": "Abrir fotos RAW"
+      },
+      "brushes": {
+        "english": "Brush size and hardness",
+        "name": "Tamanho e dureza do pincel"
+      },
+      "layer-styles": {
+        "english": "Layer styles",
+        "name": "Estilos de camada"
       },
       "psd-handoff": {
         "english": "Text and masks in saved PSDs",
@@ -20726,10 +20794,6 @@
       "tracker:Content-Aware Fill workspace": {
         "english": "Content-Aware Fill workspace",
         "name": "Espaço de trabalho do Content-Aware Fill"
-      },
-      "divider": {
-        "english": "Before and after slider",
-        "name": "Slider de antes e depois"
       }
     },
     "openai-skydive": {
@@ -25875,13 +25939,29 @@
         "english": "Editable filters",
         "name": "可编辑滤镜"
       },
-      "history": {
-        "english": "Compare edits",
-        "name": "对比编辑"
+      "cutout": {
+        "english": "Cut out a subject",
+        "name": "抠出主体"
       },
-      "divider": {
-        "english": "Before and after slider",
-        "name": "前后对比滑杆"
+      "object-removal": {
+        "english": "Remove large objects",
+        "name": "移除大型物体"
+      },
+      "generative-fill": {
+        "english": "Generative Fill",
+        "name": "生成式填充"
+      },
+      "raw": {
+        "english": "Open camera RAW photos",
+        "name": "打开相机 RAW 照片"
+      },
+      "brushes": {
+        "english": "Brush size and hardness",
+        "name": "画笔大小和硬度"
+      },
+      "layer-styles": {
+        "english": "Layer styles",
+        "name": "图层样式"
       },
       "psd-handoff": {
         "english": "Text and masks in saved PSDs",
@@ -31039,13 +31119,29 @@
         "english": "Editable filters",
         "name": "可編輯的濾鏡"
       },
-      "history": {
-        "english": "Compare edits",
-        "name": "比較編輯"
+      "cutout": {
+        "english": "Cut out a subject",
+        "name": "主體去背"
       },
-      "divider": {
-        "english": "Before and after slider",
-        "name": "前後對比滑桿"
+      "object-removal": {
+        "english": "Remove large objects",
+        "name": "移除大型物件"
+      },
+      "generative-fill": {
+        "english": "Generative Fill",
+        "name": "生成填色"
+      },
+      "raw": {
+        "english": "Open camera RAW photos",
+        "name": "開啟相機 RAW 相片"
+      },
+      "brushes": {
+        "english": "Brush size and hardness",
+        "name": "筆刷尺寸與硬度"
+      },
+      "layer-styles": {
+        "english": "Layer styles",
+        "name": "圖層樣式"
       },
       "psd-handoff": {
         "english": "Text and masks in saved PSDs",
@@ -36223,13 +36319,29 @@
         "english": "Editable filters",
         "name": "編集可能なフィルター"
       },
-      "history": {
-        "english": "Compare edits",
-        "name": "編集を比較"
+      "cutout": {
+        "english": "Cut out a subject",
+        "name": "被写体の切り抜き"
       },
-      "divider": {
-        "english": "Before and after slider",
-        "name": "ビフォア/アフタースライダー"
+      "object-removal": {
+        "english": "Remove large objects",
+        "name": "大きな対象の削除"
+      },
+      "generative-fill": {
+        "english": "Generative Fill",
+        "name": "生成塗りつぶし"
+      },
+      "raw": {
+        "english": "Open camera RAW photos",
+        "name": "カメラ RAW 写真を開く"
+      },
+      "brushes": {
+        "english": "Brush size and hardness",
+        "name": "ブラシのサイズと硬さ"
+      },
+      "layer-styles": {
+        "english": "Layer styles",
+        "name": "レイヤースタイル"
       },
       "psd-handoff": {
         "english": "Text and masks in saved PSDs",
@@ -41411,9 +41523,29 @@
         "english": "Editable filters",
         "name": "편집 가능한 필터"
       },
-      "history": {
-        "english": "Compare edits",
-        "name": "편집 비교"
+      "cutout": {
+        "english": "Cut out a subject",
+        "name": "피사체 오려내기"
+      },
+      "object-removal": {
+        "english": "Remove large objects",
+        "name": "큰 개체 제거"
+      },
+      "generative-fill": {
+        "english": "Generative Fill",
+        "name": "생성형 채우기"
+      },
+      "raw": {
+        "english": "Open camera RAW photos",
+        "name": "카메라 RAW 사진 열기"
+      },
+      "brushes": {
+        "english": "Brush size and hardness",
+        "name": "브러시 크기와 경도"
+      },
+      "layer-styles": {
+        "english": "Layer styles",
+        "name": "레이어 스타일"
       },
       "psd-handoff": {
         "english": "Text and masks in saved PSDs",
@@ -41506,10 +41638,6 @@
       "tracker:Content-Aware Fill workspace": {
         "english": "Content-Aware Fill workspace",
         "name": "Content-Aware Fill 워크스페이스"
-      },
-      "divider": {
-        "english": "Before and after slider",
-        "name": "전후 비교 슬라이더"
       }
     },
     "openai-skydive": {
@@ -46659,9 +46787,29 @@
         "english": "Editable filters",
         "name": "संपादन योग्य फ़िल्टर"
       },
-      "history": {
-        "english": "Compare edits",
-        "name": "संपादनों की तुलना करना"
+      "cutout": {
+        "english": "Cut out a subject",
+        "name": "विषय को काटकर अलग करें"
+      },
+      "object-removal": {
+        "english": "Remove large objects",
+        "name": "बड़ी वस्तुएँ हटाएँ"
+      },
+      "generative-fill": {
+        "english": "Generative Fill",
+        "name": "जनरेटिव फ़िल"
+      },
+      "raw": {
+        "english": "Open camera RAW photos",
+        "name": "कैमरा RAW फ़ोटो खोलें"
+      },
+      "brushes": {
+        "english": "Brush size and hardness",
+        "name": "ब्रश का आकार और कठोरता"
+      },
+      "layer-styles": {
+        "english": "Layer styles",
+        "name": "लेयर स्टाइल"
       },
       "psd-handoff": {
         "english": "Text and masks in saved PSDs",
@@ -46754,10 +46902,6 @@
       "tracker:Content-Aware Fill workspace": {
         "english": "Content-Aware Fill workspace",
         "name": "Content-Aware Fill कार्यक्षेत्र"
-      },
-      "divider": {
-        "english": "Before and after slider",
-        "name": "पहले और बाद का स्लाइडर"
       }
     },
     "openai-skydive": {
@@ -51903,13 +52047,29 @@
         "english": "Editable filters",
         "name": "فلاتر قابلة للتحرير"
       },
-      "history": {
-        "english": "Compare edits",
-        "name": "مقارنة التعديلات"
+      "cutout": {
+        "english": "Cut out a subject",
+        "name": "قصّ العنصر الرئيسي"
       },
-      "divider": {
-        "english": "Before and after slider",
-        "name": "منزلق قبل وبعد"
+      "object-removal": {
+        "english": "Remove large objects",
+        "name": "إزالة العناصر الكبيرة"
+      },
+      "generative-fill": {
+        "english": "Generative Fill",
+        "name": "التعبئة التوليدية"
+      },
+      "raw": {
+        "english": "Open camera RAW photos",
+        "name": "فتح صور RAW من الكاميرا"
+      },
+      "brushes": {
+        "english": "Brush size and hardness",
+        "name": "حجم الفرشاة وصلابتها"
+      },
+      "layer-styles": {
+        "english": "Layer styles",
+        "name": "أنماط الطبقات"
       },
       "psd-handoff": {
         "english": "Text and masks in saved PSDs",
