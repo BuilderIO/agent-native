@@ -1,0 +1,659 @@
+diff --git a/apps/server/src/mcp/toolkits/project/handlers.ts b/apps/server/src/mcp/toolkits/project/handlers.ts
+index d59ae88..ac14300 100644
+--- a/apps/server/src/mcp/toolkits/project/handlers.ts
++++ b/apps/server/src/mcp/toolkits/project/handlers.ts
+@@ -597,6 +597,8 @@ const launchesThread = McpToolAccess.startsThreads(
+         interactionMode,
+         // A worker gets its caller's tools as they are now; later changes stay with the caller.
+         ...(caller?.toolOverrides === undefined ? {} : { toolOverrides: caller.toolOverrides }),
++        // Not inherited: a compacted coordinator still launches full-context workers.
++        ...(input.compactionMode === undefined ? {} : { compactionMode: input.compactionMode }),
+         workspaceStrategy: strategy ?? { type: "root" },
+         // A blank message is no message: clients that fill every optional field send "".
+         ...(!input.message?.trim() && attachments.length === 0
+diff --git a/apps/server/src/mcp/toolkits/project/tools.ts b/apps/server/src/mcp/toolkits/project/tools.ts
+index 6657277..fc07775 100644
+--- a/apps/server/src/mcp/toolkits/project/tools.ts
++++ b/apps/server/src/mcp/toolkits/project/tools.ts
+@@ -4,6 +4,7 @@ import {
+   NonNegativeInt,
+   ModelSelection,
+   TrimmedNonEmptyString,
++  ThreadCompactionMode,
+   ThreadId,
+   RunId,
+   OrchestrationV2DelegatedFrom,
+@@ -153,6 +154,11 @@ const ThreadLaunchTool = Tool.make("t3_thread_launch", {
+     modelSelection: Schema.optional(OrchestratorMcpModelSelection),
+     runtimeMode: Schema.optional(RuntimeMode),
+     interactionMode: Schema.optional(ProviderInteractionMode),
++    compactionMode: Schema.optional(
++      ThreadCompactionMode.annotate({
++        description: "As in `t3_thread_configure`.",
++      }),
++    ),
+     workspaceStrategy: Schema.optional(
+       OrchestrationV2ThreadLaunchWorkspaceStrategy.annotate({
+         description:
+diff --git a/apps/server/src/mcp/toolkits/thread/handlers.ts b/apps/server/src/mcp/toolkits/thread/handlers.ts
+index a30f4fa..2f141c2 100644
+--- a/apps/server/src/mcp/toolkits/thread/handlers.ts
++++ b/apps/server/src/mcp/toolkits/thread/handlers.ts
+@@ -303,7 +303,7 @@ export const layer = McpToolAccess.toLayer(ThreadToolkit, {
+     ),
+   ),
+   t3_thread_configure: McpToolAccess.either(
+-    (input) => input.modelSelection === undefined,
++    (input) => input.modelSelection === undefined && input.compactionMode === undefined,
+     McpToolAccess.reads((input) =>
+       Effect.gen(function* () {
+         const {
+@@ -314,33 +314,53 @@ export const layer = McpToolAccess.toLayer(ThreadToolkit, {
+           modelSelection: thread.modelSelection,
+           runtimeMode: thread.runtimeMode,
+           interactionMode: thread.interactionMode,
++          compactionMode: thread.compactionMode ?? "standard",
+         };
+       }),
+     ),
+     writesThread((input) =>
+       Effect.gen(function* () {
+-        const modelSelection = yield* required(input.modelSelection, "modelSelection");
++        const { modelSelection, compactionMode } = input;
+         const {
+           threads,
+           projection: { thread },
+         } = yield* readThread(input.threadId);
+-        const providers = yield* (yield* ProviderRegistry.ProviderRegistry).getProviders;
+-        yield* refuseAgentModePick({
+-          callerRuntimeMode: (yield* readCaller()).limits.runtimeMode,
+-          picked: modelSelection.options,
+-          descriptors: providerOptionDescriptors(
+-            providers.find((provider) => provider.instanceId === modelSelection.instanceId),
+-          ),
+-          held:
+-            thread.modelSelection.instanceId === modelSelection.instanceId
+-              ? thread.modelSelection.options
+-              : undefined,
+-        });
+-        const type = modelSelectionCommandType(thread.providerInstanceId, modelSelection);
+-        const result = yield* threads
+-          .dispatch({ type, threadId: thread.id, commandId: yield* newCommandId(), modelSelection })
+-          .pipe(Effect.mapError(dispatchFailure));
+-        return { sequence: result.sequence };
++        let sequence = 0;
++        if (modelSelection !== undefined) {
++          const providers = yield* (yield* ProviderRegistry.ProviderRegistry).getProviders;
++          yield* refuseAgentModePick({
++            callerRuntimeMode: (yield* readCaller()).limits.runtimeMode,
++            picked: modelSelection.options,
++            descriptors: providerOptionDescriptors(
++              providers.find((provider) => provider.instanceId === modelSelection.instanceId),
++            ),
++            held:
++              thread.modelSelection.instanceId === modelSelection.instanceId
++                ? thread.modelSelection.options
++                : undefined,
++          });
++          const type = modelSelectionCommandType(thread.providerInstanceId, modelSelection);
++          ({ sequence } = yield* threads
++            .dispatch({
++              type,
++              threadId: thread.id,
++              commandId: yield* newCommandId(),
++              modelSelection,
++            })
++            .pipe(Effect.mapError(dispatchFailure)));
++        }
++        // After the model, so a refused model pick changes nothing.
++        if (compactionMode !== undefined) {
++          ({ sequence } = yield* threads
++            .dispatch({
++              type: "thread.metadata.update",
++              threadId: thread.id,
++              commandId: yield* newCommandId(),
++              compactionMode,
++            })
++            .pipe(Effect.mapError(dispatchFailure)));
++        }
++        return { sequence };
+       }),
+     ),
+   ),
+diff --git a/apps/server/src/mcp/toolkits/thread/tools.ts b/apps/server/src/mcp/toolkits/thread/tools.ts
+index ee60078..93b3973 100644
+--- a/apps/server/src/mcp/toolkits/thread/tools.ts
++++ b/apps/server/src/mcp/toolkits/thread/tools.ts
+@@ -17,6 +17,7 @@ import {
+   OrchestratorMcpModelSelection,
+   OrchestrationV2DispatchCommandResult,
+   ThreadGroup,
++  ThreadCompactionMode,
+   ThreadId,
+   RunId,
+   NonNegativeInt,
+@@ -171,15 +172,22 @@ const threadConfiguration = Schema.Struct({
+   modelSelection: ModelSelection,
+   runtimeMode: RuntimeMode,
+   interactionMode: ProviderInteractionMode,
++  compactionMode: ThreadCompactionMode,
+ });
+ const ThreadConfigureTool = Tool.make("t3_thread_configure", {
+   ...commandTool,
+   description:
+-    "Read a thread's provider, model, and modes, or set its provider, model, and options with `modelSelection`. Omit `threadId` for this thread. Permission modes stay. Values from `orchestrator_capabilities`.",
++    "Read a thread's provider, model, and modes, or set `modelSelection` (values from `orchestrator_capabilities`) or `compactionMode`. Omit `threadId` for this thread. Permission modes stay.",
+   parameters: Schema.Struct({
+     environmentId: OrchestratorMcpEnvironmentTarget,
+     threadId: Schema.optional(ThreadId),
+     modelSelection: Schema.optional(OrchestratorMcpModelSelection),
++    compactionMode: Schema.optional(
++      ThreadCompactionMode.annotate({
++        description:
++          "eager: compact early. stateless: each new turn starts with no history (watchdogs, relays).",
++      }),
++    ),
+   }),
+   success: Schema.Union([threadConfiguration, OrchestrationV2DispatchCommandResult]),
+   dependencies: [...commandTool.dependencies, ProviderRegistry.ProviderRegistry],
+diff --git a/apps/server/src/orchestration-v2/Adapters/ClaudeAdapterV2.test.ts b/apps/server/src/orchestration-v2/Adapters/ClaudeAdapterV2.test.ts
+index 802fc49..9adc6a4 100644
+--- a/apps/server/src/orchestration-v2/Adapters/ClaudeAdapterV2.test.ts
++++ b/apps/server/src/orchestration-v2/Adapters/ClaudeAdapterV2.test.ts
+@@ -317,6 +317,28 @@ describe("ClaudeAdapterV2 runtime query policy", () => {
+     assert.isUndefined(options.extraArgs?.["dangerously-skip-permissions"]);
+   });
+ 
++  it("lowers the compaction threshold only for a thread in eager mode", () => {
++    const options = (eagerCompaction: boolean) =>
++      ClaudeAdapterV2.makeClaudeQueryOptions({
++        modelSelection: CLAUDE_TEST_MODEL_SELECTION,
++        nativeThreadId: "native-eager",
++        resume: false,
++        cwd: "/workspace",
++        settings: AUTO_COMPACT_CLAUDE_SETTINGS,
++        environment: { PATH: "/bin" },
++        ...(eagerCompaction ? { eagerCompaction } : {}),
++      });
++    const eager = options(true);
++    assert.equal(eager.env?.CLAUDE_AUTOCOMPACT_PCT_OVERRIDE, "35");
++    assert.equal(
++      typeof eager.settings === "object"
++        ? eager.settings.env?.CLAUDE_AUTOCOMPACT_PCT_OVERRIDE
++        : undefined,
++      "35",
++    );
++    assert.notInclude(JSON.stringify(options(false)), "CLAUDE_AUTOCOMPACT_PCT_OVERRIDE");
++  });
++
+   it("passes the thread's other folders and every --add-dir and --plugin-dir launch directory to Claude", () => {
+     const options = ClaudeAdapterV2.makeClaudeQueryOptions({
+       modelSelection: CLAUDE_TEST_MODEL_SELECTION,
+diff --git a/apps/server/src/orchestration-v2/Adapters/ClaudeAdapterV2.ts b/apps/server/src/orchestration-v2/Adapters/ClaudeAdapterV2.ts
+index d80b5b1..5a30ee8 100644
+--- a/apps/server/src/orchestration-v2/Adapters/ClaudeAdapterV2.ts
++++ b/apps/server/src/orchestration-v2/Adapters/ClaudeAdapterV2.ts
+@@ -309,6 +309,8 @@ function claudePromptCacheTtlMs(
+ // Below that, Claude compacts 33,000 tokens short of the window: Claude Code 2.1.305's
+ // getContextUsage reports a 150,000 window as a 117,000 threshold, for every catalog model.
+ const CLAUDE_AUTO_COMPACT_RESERVE_TOKENS = 33_000;
++/** Share of the context window at which an `eager` thread compacts. Claude only lets it lower. */
++const CLAUDE_EAGER_COMPACT_PCT = "35";
+ 
+ // A /compact of a large session takes minutes; one still running after this is stuck.
+ const CLAUDE_BACKGROUND_COMPACTION_TIMEOUT = "20 minutes";
+@@ -2827,6 +2829,7 @@ export function makeClaudeQueryOptions(input: {
+   readonly cwd: string | null;
+   /** The thread's other folders: listed in the system prompt and granted as directories. */
+   readonly workspace?: ProviderAdapter.ProviderAdapterV2RuntimePolicy["workspace"];
++  readonly eagerCompaction?: boolean;
+   readonly attachmentsDir?: string;
+   readonly settings?: ClaudeSettings;
+   readonly promptSuggestions?: boolean;
+@@ -2919,11 +2922,15 @@ export function makeClaudeQueryOptions(input: {
+           [`ANTHROPIC_DEFAULT_${compiledSelection.pinnedAlias.toUpperCase()}_MODEL`]:
+             compiledSelection.pinnedAlias,
+         };
++  const eagerCompactionEnv = input.eagerCompaction
++    ? { CLAUDE_AUTOCOMPACT_PCT_OVERRIDE: CLAUDE_EAGER_COMPACT_PCT }
++    : undefined;
+   // A settings file path cannot take extra keys, so it goes through unchanged.
+   const effectiveQuerySettings =
+     (input.toolSearchOverride === undefined &&
+       aliasOverrideEnv === undefined &&
+-      autoCompactWindow === undefined) ||
++      autoCompactWindow === undefined &&
++      eagerCompactionEnv === undefined) ||
+     typeof compactQuerySettings === "string"
+       ? compactQuerySettings
+       : ({
+@@ -2931,6 +2938,7 @@ export function makeClaudeQueryOptions(input: {
+           env: {
+             ...compactQuerySettings?.env,
+             ...aliasOverrideEnv,
++            ...eagerCompactionEnv,
+             // Claude Code ranks this env var above the autoCompactWindow setting.
+             ...(autoCompactWindow === undefined
+               ? {}
+@@ -2943,6 +2951,10 @@ export function makeClaudeQueryOptions(input: {
+   const browserInstructions =
+     input.mcpServers !== undefined && input.browserToolsAvailable === true;
+   const deviceInstructions = input.mcpServers !== undefined && input.deviceToolsAvailable === true;
++  const environment =
++    eagerCompactionEnv === undefined || input.environment === undefined
++      ? input.environment
++      : { ...input.environment, ...eagerCompactionEnv };
+   const agentFeedback = input.mcpServers === undefined ? "off" : (input.agentFeedback ?? "off");
+   const options: ClaudeAgentSdkQueryOptions = {
+     model: compiledSelection.apiModelId,
+@@ -2991,7 +3003,7 @@ export function makeClaudeQueryOptions(input: {
+     ...(input.settings?.binaryPath
+       ? { pathToClaudeCodeExecutable: input.settings.binaryPath }
+       : {}),
+-    ...(input.environment === undefined ? {} : { env: input.environment }),
++    ...(environment === undefined ? {} : { env: environment }),
+     ...(input.mcpServers === undefined ? {} : { mcpServers: input.mcpServers }),
+     systemPrompt: {
+       type: "preset" as const,
+@@ -4547,9 +4559,12 @@ export function claudeEffectiveQueryPolicyKey(
+   },
+   // Folders are fixed when a query starts, so a changed list needs a new one.
+   workspace?: ProviderAdapter.ProviderAdapterV2RuntimePolicy["workspace"],
++  // The threshold is fixed when a query starts, so a changed mode needs a new one.
++  eagerCompaction?: boolean,
+ ): string {
+   return JSON.stringify({
+     workspace,
++    ...(eagerCompaction ? { eagerCompaction } : {}),
+     runtimePolicy: claudeRuntimeQueryPolicyKey({
+       ...queryPolicy,
+       ...(mcpOverrides.allowedTools === undefined
+@@ -15178,10 +15193,13 @@ export const makeClaudeAdapterV2 = Effect.fn("makeClaudeAdapterV2")(function* (
+             queryPolicy,
+             mcpOverrides,
+             turnInput.runtimePolicy.workspace,
++            turnInput.runtimePolicy.eagerCompaction,
+           );
+           const queryPolicyKeyWithoutWorkspace = claudeEffectiveQueryPolicyKey(
+             queryPolicy,
+             mcpOverrides,
++            undefined,
++            turnInput.runtimePolicy.eagerCompaction,
+           );
+           const resumeSessionAt = yield* getNativeConversationHeadId(turnInput.providerThread);
+           const existing = yield* Ref.get(queryContext);
+@@ -15417,6 +15435,7 @@ export const makeClaudeAdapterV2 = Effect.fn("makeClaudeAdapterV2")(function* (
+             ...(turnInput.runtimePolicy.workspace === undefined
+               ? {}
+               : { workspace: turnInput.runtimePolicy.workspace }),
++            ...(turnInput.runtimePolicy.eagerCompaction ? { eagerCompaction: true } : {}),
+             attachmentsDir,
+             settings: adapterOptions.settings,
+             // Delegated threads have no one typing, so they never ask for suggestions.
+diff --git a/apps/server/src/orchestration-v2/Adapters/CodexAdapterV2.test.ts b/apps/server/src/orchestration-v2/Adapters/CodexAdapterV2.test.ts
+index 550052c..e36749a 100644
+--- a/apps/server/src/orchestration-v2/Adapters/CodexAdapterV2.test.ts
++++ b/apps/server/src/orchestration-v2/Adapters/CodexAdapterV2.test.ts
+@@ -90,6 +90,25 @@ const isProviderAdapterEventStreamError = Schema.is(
+ );
+ const encodeUnknownJson = Schema.encodeUnknownSync(Schema.fromJsonString(Schema.Unknown));
+ 
++describe("CodexAdapterV2 eager compaction", () => {
++  it("sets the compact limit only for a thread in eager mode", () => {
++    const config = (eagerCompaction: boolean) =>
++      CodexAdapterV2.codexThreadRuntimeParams({
++        threadId: null,
++        mcpSession: undefined,
++        backgroundCompaction: false,
++        runtimePolicy: {
++          runtimeMode: "full-access",
++          interactionMode: "default",
++          cwd: null,
++          ...(eagerCompaction ? { eagerCompaction } : {}),
++        },
++      }).config;
++    assert.equal(config(true).model_auto_compact_token_limit, 75_000);
++    assert.notProperty(config(false), "model_auto_compact_token_limit");
++  });
++});
++
+ describe("CodexAdapterV2 context usage", () => {
+   it("uses the current context rather than cumulative processed tokens", () => {
+     const usage = CodexAdapterV2.codexProviderTurnTokenUsage(
+diff --git a/apps/server/src/orchestration-v2/Adapters/CodexAdapterV2.ts b/apps/server/src/orchestration-v2/Adapters/CodexAdapterV2.ts
+index f8400c5..325f25c 100644
+--- a/apps/server/src/orchestration-v2/Adapters/CodexAdapterV2.ts
++++ b/apps/server/src/orchestration-v2/Adapters/CodexAdapterV2.ts
+@@ -1876,7 +1876,10 @@ function codexMcpServerNames(mcpServers: unknown): CodexMcpServerNames {
+   };
+ }
+ 
+-function codexThreadRuntimeParams(input: {
++/** Tokens at which an `eager` thread compacts. */
++const CODEX_EAGER_COMPACT_TOKEN_LIMIT = 75_000;
++
++export function codexThreadRuntimeParams(input: {
+   readonly threadId: ThreadId | null;
+   readonly mcpSession: McpProviderSession.McpProviderSessionConfig | undefined;
+   readonly mcpServerNames?: CodexMcpServerNames;
+@@ -1884,6 +1887,8 @@ function codexThreadRuntimeParams(input: {
+   readonly runtimePolicy?: ProviderAdapter.ProviderAdapterV2RuntimePolicy;
+   readonly reasoningEffort?: string | undefined;
+   readonly backgroundCompaction: boolean;
++  /** For reloads that pass no `runtimePolicy`. */
++  readonly eagerCompaction?: boolean | undefined;
+ }): {
+   readonly cwd?: string;
+   readonly model?: string;
+@@ -1899,6 +1904,7 @@ function codexThreadRuntimeParams(input: {
+           http_headers: { Authorization: mcpSession.authorizationHeader },
+         };
+   const tools = mcpSession?.tools ?? McpProviderSession.EMPTY_MCP_PROVIDER_SESSION_TOOLS;
++  const eagerCompaction = input.eagerCompaction ?? input.runtimePolicy?.eagerCompaction === true;
+   const mcpServerConfig: Record<string, Schema.Json> =
+     t3Server === undefined
+       ? {}
+@@ -1931,6 +1937,9 @@ function codexThreadRuntimeParams(input: {
+       ...(input.reasoningEffort === undefined
+         ? {}
+         : { model_reasoning_effort: input.reasoningEffort }),
++      ...(eagerCompaction
++        ? { model_auto_compact_token_limit: CODEX_EAGER_COMPACT_TOKEN_LIMIT }
++        : {}),
+       // One app-server serves many threads, so the id goes in per-thread shell config, not its env.
+       ...(input.threadId === null
+         ? {}
+@@ -2704,18 +2713,20 @@ export const makeCodexAdapterV2 = Effect.fn("makeCodexAdapterV2")(function* (
+         // fails every turn once one names a stdio MCP server the config no longer defines.
+         const loadedConfig = new Map<
+           string,
+-          { servers: ReadonlySet<string>; backgroundCompaction: boolean }
++          { servers: ReadonlySet<string>; backgroundCompaction: boolean; eagerCompaction: boolean }
+         >();
+         const recordLoad = (
+           id: string,
+           names: CodexMcpServerNames,
+           backgroundCompaction: boolean,
++          eagerCompaction: boolean,
+         ) => {
+           const previous = loadedConfig.get(id);
+           loadedConfig.set(id, {
+             servers: new Set([...(previous?.servers ?? []), ...names.all]),
+             // An in-place resume cannot change async compaction.
+             backgroundCompaction: previous?.backgroundCompaction ?? backgroundCompaction,
++            eagerCompaction: previous?.eagerCompaction ?? eagerCompaction,
+           });
+         };
+         /** Codex acceptForSession covers only the exact command or patch, not future commands. */
+@@ -8751,6 +8762,7 @@ export const makeCodexAdapterV2 = Effect.fn("makeCodexAdapterV2")(function* (
+                   threadId,
+                   mcpServerNames,
+                   params.config["features.async_compaction"] === true,
++                  Object.hasOwn(params.config, "model_auto_compact_token_limit"),
+                 ),
+               ),
+             ),
+@@ -8844,9 +8856,10 @@ export const makeCodexAdapterV2 = Effect.fn("makeCodexAdapterV2")(function* (
+               pinned !== undefined &&
+               mcpServerNames !== undefined &&
+               (pinned.backgroundCompaction !== asyncCompaction ||
++                pinned.eagerCompaction !== (turnInput.runtimePolicy.eagerCompaction === true) ||
+                 [...pinned.servers].some((name) => !mcpServerNames.all.includes(name)))
+             ) {
+-              // Only a fresh load drops the removed server's override or changes async compaction.
++              // Only a fresh load drops the removed server's override or changes compaction.
+               // Like withLoadedThread, resume with the thread's saved model and cwd.
+               yield* unsubscribeNativeThread(threadId);
+               loadedConfig.delete(threadId);
+@@ -8854,6 +8867,7 @@ export const makeCodexAdapterV2 = Effect.fn("makeCodexAdapterV2")(function* (
+                 excludeTurns: true,
+                 ...codexThreadRuntimeParams({
+                   backgroundCompaction: asyncCompaction,
++                  eagerCompaction: turnInput.runtimePolicy.eagerCompaction === true,
+                   threadId: turnInput.threadId,
+                   mcpSession,
+                   mcpServerNames,
+@@ -9496,7 +9510,12 @@ export const makeCodexAdapterV2 = Effect.fn("makeCodexAdapterV2")(function* (
+                   .pipe(
+                     Effect.tap((response) =>
+                       Effect.sync(() => {
+-                        recordLoad(response.thread.id, mcpServerNames, backgroundCompaction);
++                        recordLoad(
++                          response.thread.id,
++                          mcpServerNames,
++                          backgroundCompaction,
++                          threadInput.runtimePolicy.eagerCompaction === true,
++                        );
+                       }),
+                     ),
+                   ),
+@@ -10871,7 +10890,12 @@ export const makeCodexAdapterV2 = Effect.fn("makeCodexAdapterV2")(function* (
+                     }),
+                 ),
+               );
+-              recordLoad(response.thread.id, mcpServerNames, forkBackgroundCompaction);
++              recordLoad(
++                response.thread.id,
++                mcpServerNames,
++                forkBackgroundCompaction,
++                threadInput.runtimePolicy?.eagerCompaction === true,
++              );
+               let forkedThread = response.thread;
+               if (boundary.rollbackTurnCount > 0) {
+                 const { historyMode } = yield* ensureInitialized.pipe(
+diff --git a/apps/server/src/orchestration-v2/Orchestrator.control-reads.test.ts b/apps/server/src/orchestration-v2/Orchestrator.control-reads.test.ts
+index b811568..372fda6 100644
+--- a/apps/server/src/orchestration-v2/Orchestrator.control-reads.test.ts
++++ b/apps/server/src/orchestration-v2/Orchestrator.control-reads.test.ts
+@@ -506,6 +506,57 @@ it.effect("a change to a thread's tool overrides waits for its work and replaces
+   }).pipe(Effect.provide(layerTest)),
+ );
+ 
++it.effect("a stateless thread starts every later turn in a fresh session", () =>
++  Effect.gen(function* () {
++    const orchestrator = yield* Orchestrator.OrchestratorV2;
++    const projections = yield* ProjectionStore.ProjectionStoreV2;
++    const threadId = ThreadId.make("thread:stateless");
++    yield* orchestrator.dispatch({
++      type: "thread.create",
++      commandId: CommandId.make("create-stateless"),
++      threadId,
++      projectId: ProjectId.make("project:stateless"),
++      title: "Watchdog",
++      modelSelection,
++      runtimeMode: "full-access",
++      interactionMode: "default",
++      compactionMode: "stateless",
++      branch: null,
++      worktreePath: null,
++      createdBy: "user",
++      creationSource: "web",
++    });
++    const send = (id: string) =>
++      orchestrator.dispatch({
++        type: "message.dispatch",
++        commandId: CommandId.make(`send-${id}`),
++        threadId,
++        messageId: MessageId.make(`message-${id}`),
++        text: "Check the build",
++        attachments: [],
++        dispatchMode: { type: "queue_after_active" },
++        createdBy: "user",
++        creationSource: "web",
++      });
++    yield* send("first");
++    yield* send("second");
++    yield* orchestrator.dispatch({
++      type: "thread.metadata.update",
++      commandId: CommandId.make("back-to-standard"),
++      threadId,
++      compactionMode: "standard",
++    });
++    yield* send("third");
++
++    const { thread, runs } = yield* projections.getThreadProjection(threadId);
++    assert.equal(thread.compactionMode, "standard");
++    assert.deepEqual(
++      runs.toSorted((a, b) => a.ordinal - b.ordinal).map((run) => run.freshContext === true),
++      [false, true, false],
++    );
++  }).pipe(Effect.provide(layerTest)),
++);
++
+ it.effect("marks a never-visited thread's first completion unread", () =>
+   Effect.gen(function* () {
+     const orchestrator = yield* Orchestrator.OrchestratorV2;
+diff --git a/apps/server/src/orchestration-v2/Orchestrator.ts b/apps/server/src/orchestration-v2/Orchestrator.ts
+index 7662ab2..a9c6fd3 100644
+--- a/apps/server/src/orchestration-v2/Orchestrator.ts
++++ b/apps/server/src/orchestration-v2/Orchestrator.ts
+@@ -4481,6 +4481,7 @@ const makeOrchestrator = Effect.fn("orchestrationV2.Orchestrator.layer")(functio
+       branch: command.branch,
+       worktreePath: command.worktreePath,
+       ...(command.toolOverrides === undefined ? {} : { toolOverrides: command.toolOverrides }),
++      ...(command.compactionMode === undefined ? {} : { compactionMode: command.compactionMode }),
+       ...(group === undefined ? {} : { group }),
+       activeProviderThreadId: null,
+       pullRequests: [],
+@@ -5737,6 +5738,9 @@ const makeOrchestrator = Effect.fn("orchestrationV2.Orchestrator.layer")(functio
+                 : {}),
+             ...(command.branch === undefined ? {} : { branch: command.branch }),
+             ...(command.worktreePath === undefined ? {} : { worktreePath: command.worktreePath }),
++            ...(command.compactionMode === undefined
++              ? {}
++              : { compactionMode: command.compactionMode }),
+             ...(command.linkedPullRequest === undefined
+               ? {}
+               : {
+@@ -8484,7 +8488,7 @@ const makeOrchestrator = Effect.fn("orchestrationV2.Orchestrator.layer")(functio
+     ) {
+       dispatchMode = { type: "start_immediately" };
+     }
+-    const freshContext = command.freshContext === true;
++    let freshContext = command.freshContext === true;
+     // A result is asked of one whole turn, so a send that declares one never joins a running turn.
+     // A run that continues one cut short still owes that run's result.
+     const continuedRunId =
+@@ -8840,6 +8844,25 @@ const makeOrchestrator = Effect.fn("orchestrationV2.Orchestrator.layer")(functio
+       return;
+     }
+ 
++    // A stateless thread starts each new turn clean. Messages that carry on earlier work keep
++    // its session, as do steers (returned above) and the first turn, which holds launch context.
++    if (
++      projection.thread.compactionMode === "stateless" &&
++      projection.runs.length > 0 &&
++      goalCommand === null &&
++      !isSlashCommand(command) &&
++      command.notification === undefined &&
++      delegatedCompletion === undefined &&
++      command.idleCompaction === undefined &&
++      continuedRunId === undefined &&
++      command.steerFollowUpOfRunId === undefined &&
++      // A pending fork or merge still has context to deliver, which a fresh session refuses.
++      pendingForkTransferForThread(projection) === undefined &&
++      pendingMergeBackTransfersForThread(projection).length === 0
++    ) {
++      freshContext = true;
++    }
++
+     const activeProviderThread = dispatchProviderThread(
+       projection,
+       { ...command, delegatedCompletion },
+diff --git a/apps/server/src/orchestration-v2/RuntimePolicy.ts b/apps/server/src/orchestration-v2/RuntimePolicy.ts
+index 3ba0baa..143a2fd 100644
+--- a/apps/server/src/orchestration-v2/RuntimePolicy.ts
++++ b/apps/server/src/orchestration-v2/RuntimePolicy.ts
+@@ -194,6 +194,7 @@ export const layerFromProjectStore: Layer.Layer<
+           runtimeMode: providerRuntimeMode(input.thread.runtimeMode, supportedRuntimeModes),
+           interactionMode: input.thread.interactionMode,
+           cwd,
++          ...(input.thread.compactionMode === "eager" ? { eagerCompaction: true } : {}),
+           ...(maxRuntimeMode === undefined ? {} : { maxRuntimeMode }),
+           ...(workspace === undefined || workspace.folders.length === 0 ? {} : { workspace }),
+         });
+diff --git a/apps/server/src/orchestration-v2/ThreadLaunchService.ts b/apps/server/src/orchestration-v2/ThreadLaunchService.ts
+index 5f6a980..668740e 100644
+--- a/apps/server/src/orchestration-v2/ThreadLaunchService.ts
++++ b/apps/server/src/orchestration-v2/ThreadLaunchService.ts
+@@ -17,6 +17,7 @@ import {
+   type ProviderDriverKind,
+   type ProviderInteractionMode,
+   type ThreadGroup,
++  type ThreadCompactionMode,
+   type ThreadToolOverrides,
+   ProjectId,
+   type RunId,
+@@ -115,6 +116,7 @@ export interface ThreadLaunchInput {
+   readonly runtimeMode: RuntimeMode;
+   readonly interactionMode: ProviderInteractionMode;
+   readonly toolOverrides?: ThreadToolOverrides;
++  readonly compactionMode?: ThreadCompactionMode;
+   /** The group a new thread starts in. */
+   readonly group?: ThreadGroup;
+   readonly workspaceStrategy: ThreadLaunchWorkspaceStrategy;
+@@ -1648,6 +1650,9 @@ const make = Effect.gen(function* () {
+               branch: initialBranch,
+               worktreePath: initialWorktreePath,
+               ...(input.toolOverrides === undefined ? {} : { toolOverrides: input.toolOverrides }),
++              ...(input.compactionMode === undefined
++                ? {}
++                : { compactionMode: input.compactionMode }),
+               ...(input.group === undefined ? {} : { group: input.group }),
+               ...(input.importedNativeThread === undefined
+                 ? {}
+diff --git a/packages/contracts/src/orchestrationV2.ts b/packages/contracts/src/orchestrationV2.ts
+index fc22eb0..d6e1e74 100644
+--- a/packages/contracts/src/orchestrationV2.ts
++++ b/packages/contracts/src/orchestrationV2.ts
+@@ -578,6 +578,13 @@ export const ThreadGroup = Schema.Struct({
+ });
+ export type ThreadGroup = typeof ThreadGroup.Type;
+ 
++/**
++ * How hard a thread keeps its context small. `eager` compacts the provider session early;
++ * `stateless` starts every new turn in a fresh session. Absent reads as `standard`.
++ */
++export const ThreadCompactionMode = Schema.Literals(["standard", "eager", "stateless"]);
++export type ThreadCompactionMode = typeof ThreadCompactionMode.Type;
++
+ export const OrchestrationV2AppThread = Schema.Struct({
+   ...OrchestrationV2CreationFields,
+   id: ThreadId,
+@@ -639,6 +646,7 @@ export const OrchestrationV2AppThread = Schema.Struct({
+   group: Schema.optional(Schema.NullOr(ThreadGroup)),
+   /** MCP servers and skills this thread switches on or off. Absent: tools follow settings. */
+   toolOverrides: Schema.optional(ThreadToolOverrides),
++  compactionMode: Schema.optional(ThreadCompactionMode),
+   lastVisitedAt: Schema.NullOr(Schema.DateTimeUtc).pipe(
+     Schema.withDecodingDefault(Effect.succeed(null)),
+   ),
+@@ -3709,6 +3717,7 @@ export const OrchestrationV2Command = Schema.Union([
+     interactionMode: ProviderInteractionMode,
+     branch: Schema.NullOr(GitRefName),
+     worktreePath: Schema.NullOr(TrimmedNonEmptyString),
++    compactionMode: Schema.optional(ThreadCompactionMode),
+     toolOverrides: Schema.optional(ThreadToolOverrides),
+     /** The group the new thread starts in. Ignored while Thread groups is off. */
+     group: Schema.optional(ThreadGroup),
+@@ -3892,6 +3901,7 @@ export const OrchestrationV2Command = Schema.Union([
+     limitRecovery: Schema.optional(Schema.NullOr(OrchestrationV2LimitRecoveryUpdate)),
+     /** Link (object) or unlink (null) a pull request; absent leaves it unchanged. */
+     linkedPullRequest: Schema.optional(Schema.NullOr(ThreadLinkedPullRequest)),
++    compactionMode: Schema.optional(ThreadCompactionMode),
+   }),
+   Schema.Struct({
+     type: Schema.Literal("thread.pull-request.link"),
+diff --git a/packages/provider-core/src/server/ProviderAdapter.ts b/packages/provider-core/src/server/ProviderAdapter.ts
+index ce8f4e3..f181cd0 100644
+--- a/packages/provider-core/src/server/ProviderAdapter.ts
++++ b/packages/provider-core/src/server/ProviderAdapter.ts
+@@ -73,6 +73,8 @@ export const ProviderAdapterV2RuntimePolicy = Schema.Struct({
+    * it; adapters use it to refuse native mode choices a user makes beside T3 Code's own.
+    */
+   maxRuntimeMode: Schema.optional(RuntimeMode),
++  /** The thread's compaction mode is `eager`: compact this session early. */
++  eagerCompaction: Schema.optional(Schema.Boolean),
+   workspace: Schema.optional(ProviderAdapterV2RuntimeWorkspace),
+ });
+ export type ProviderAdapterV2RuntimePolicy = typeof ProviderAdapterV2RuntimePolicy.Type;
