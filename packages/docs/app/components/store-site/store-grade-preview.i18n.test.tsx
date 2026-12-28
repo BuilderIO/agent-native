@@ -136,7 +136,15 @@ describe("store-grade-preview i18n", () => {
   });
 
   it("localizes Development panels (openDAW, Helio, PdfCraft), chart ranges, and caveats in German and Hindi", async () => {
-    for (const locale of ["de-DE", "hi-IN"] as const) {
+    for (const [locale, november, autumn, summer] of [
+      [
+        "de-DE",
+        "November 2026",
+        "September bis November 2026",
+        "Juni bis November 2026",
+      ],
+      ["hi-IN", "नवंबर 2026", "सितंबर से नवंबर 2026", "जून से नवंबर 2026"],
+    ] as const) {
       const ableton = await renderGuidePreviews("ableton-live", locale);
       expect(ableton.html).not.toContain(
         "a public release in each of the last 12 months",
@@ -158,15 +166,9 @@ describe("store-grade-preview i18n", () => {
       expect(acrobat.html).not.toContain("First released on");
       expect(acrobat.html).toContain("PdfCraft");
 
-      if (locale === "de-DE") {
-        expect(acrobat.html).toContain("November 2026");
-        expect(acrobat.html).toContain("September bis November 2026");
-        expect(ableton.html).toContain("Juni bis November 2026");
-      } else {
-        expect(acrobat.html).toContain("नवंबर 2026");
-        expect(acrobat.html).toContain("सितंबर से नवंबर 2026");
-        expect(ableton.html).toContain("जून से नवंबर 2026");
-      }
+      expect(acrobat.html).toContain(november);
+      expect(acrobat.html).toContain(autumn);
+      expect(ableton.html).toContain(summer);
     }
   });
 
@@ -229,10 +231,8 @@ describe("store-grade-preview i18n", () => {
       );
       expect(html).toContain(good);
       expect(html).toContain(bad);
-      if (locale !== "en-US") {
-        expect(html).not.toContain("The good");
-        expect(html).not.toContain("The bad");
-      }
+      expect(html.includes("The good")).toBe(locale === "en-US");
+      expect(html.includes("The bad")).toBe(locale === "en-US");
     }
   });
 });
