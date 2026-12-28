@@ -1312,6 +1312,15 @@ export const deckcraftPresenting: StudyClip = {
   alt: "DeckCraft web editor on the Northern Lights deck where the Transitions tab applies a Push transition to slide 1 and changes Duration from 0.7s to 1s, then undoing and opening the Home tab restores the starting view",
 };
 
+export const deckcraftCopyPaste: StudyClip = {
+  src: "/store-preview/guides/powerpoint/deckcraft-copy-and-paste.mp4?v=357eab4b87",
+  poster:
+    "/store-preview/guides/powerpoint/deckcraft-copy-and-paste.webp?v=df8a692404",
+  width: 1280,
+  height: 800,
+  alt: "DeckCraft web editor with the Northern Lights title selected on slide 1 where Command-V pastes the plain text Aurora Season Guide in matching styling, then undoing restores Northern Lights",
+};
+
 export const effectcraftGraph: StudyClip = {
   src: "/store-preview/guides/after-effects/effectcraft-graph-clip.mp4?v=85f5bffbce",
   poster:

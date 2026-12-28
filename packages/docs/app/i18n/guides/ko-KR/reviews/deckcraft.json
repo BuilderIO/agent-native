@@ -511,6 +511,10 @@
     "rev:deckcraft:story:presenting-with-deckcraft.clip.alt": {
       "h": "bffb5a880a5a",
       "t": "Northern Lights 덱의 DeckCraft 웹 편집기에서 Transitions 탭이 슬라이드 1에 Push 전환을 적용하고 Duration을 0.7s에서 1s로 바꾸며, 실행 취소하고 Home 탭을 열면 시작 화면으로 복원됩니다"
+    },
+    "rev:deckcraft:story:copy-and-paste-in-deckcraft.clip.alt": {
+      "h": "0424a72cc18a",
+      "t": "슬라이드 1에서 Northern Lights 제목이 선택된 DeckCraft 웹 편집기에서 Command-V가 일치하는 스타일로 일반 텍스트 Aurora Season Guide를 붙여 넣고, 실행 취소하면 Northern Lights로 복원됩니다"
     }
   }
 }

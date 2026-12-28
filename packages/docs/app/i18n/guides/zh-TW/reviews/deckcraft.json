@@ -511,6 +511,10 @@
     "rev:deckcraft:story:presenting-with-deckcraft.clip.alt": {
       "h": "bffb5a880a5a",
       "t": "DeckCraft 網頁版編輯器的 Northern Lights 文稿中，Transitions 標籤頁給第 1 張投影片套用 Push 轉場，並把 Duration 從 0.7s 改為 1s，然後復原並開啟 Home 標籤頁即恢復初始檢視"
+    },
+    "rev:deckcraft:story:copy-and-paste-in-deckcraft.clip.alt": {
+      "h": "0424a72cc18a",
+      "t": "DeckCraft 網頁版編輯器裡第 1 張投影片選取了 Northern Lights 標題，Command-V 會以相符樣式貼上純文字 Aurora Season Guide，然後復原即恢復 Northern Lights"
     }
   }
 }

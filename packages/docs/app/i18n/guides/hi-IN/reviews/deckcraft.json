@@ -511,6 +511,10 @@
     "rev:deckcraft:story:presenting-with-deckcraft.clip.alt": {
       "h": "bffb5a880a5a",
       "t": "Northern Lights डेक पर DeckCraft वेब एडिटर जहाँ Transitions टैब स्लाइड 1 पर Push ट्रांज़िशन लगाता है और Duration को 0.7s से 1s बदलता है, फिर Undo करके Home टैब खोलने से शुरुआती दृश्य वापस आ जाता है"
+    },
+    "rev:deckcraft:story:copy-and-paste-in-deckcraft.clip.alt": {
+      "h": "0424a72cc18a",
+      "t": "स्लाइड 1 पर Northern Lights टाइटल चयनित के साथ DeckCraft वेब एडिटर जहाँ Command-V मिलते-जुलते स्टाइल में सादा पाठ Aurora Season Guide पेस्ट करता है, फिर Undo करने से Northern Lights वापस आ जाता है"
     }
   }
 }

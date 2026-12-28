@@ -3502,3 +3502,7 @@ guides/open-webui/open-webui-bring-chats.webp
 guides/super-productivity/super-productivity-track-time.mp4
 guides/super-productivity/super-productivity-track-time.webp
   Super Productivity web app with fictional Today tasks; a live timer runs on Sketch garden layout to 1m and is reset. Captured frame by frame and sped up.
+
+guides/powerpoint/deckcraft-copy-and-paste.mp4
+guides/powerpoint/deckcraft-copy-and-paste.webp
+  DeckCraft web 0.21.0 built-in Northern Lights deck; Command-V pastes plain text Aurora Season Guide over the selected title. Captured frame by frame and sped up.
