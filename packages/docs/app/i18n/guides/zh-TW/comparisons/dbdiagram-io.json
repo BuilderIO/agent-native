@@ -668,14 +668,6 @@
       "h": "e0ca338739e9",
       "t": "不用帳戶試用 drawDB"
     },
-    "gr:alternatives/dbdiagram-io:drawDB:Compatibility.s": {
-      "h": "b2a68d0fc18e",
-      "t": "因為 SQL 是由腳本從我們自己應用程式的設計產生的，我們無法給出字母評級。"
-    },
-    "gr:alternatives/dbdiagram-io:drawDB:Compatibility.st": {
-      "h": "f83d298e6751",
-      "t": "未評級"
-    },
     "orig:dbdiagram-io:win.alt": {
       "h": "1f6d9d62d313",
       "t": "dbdiagram.io 以程式碼形式顯示資料庫結構圖，旁邊是它所描述的相關聯資料表"
@@ -683,6 +675,14 @@
     "cmp:dbdiagram-io:trial.gn[dbdiagram.io]": {
       "h": "b33ee17b64ae",
       "t": "這個 C 級是險險過關。dbdiagram.io 得到 74.4 分，而 B 級是從 75 分開始。只要去掉任何一輪，成績就會落在 74.2 到 74.8 之間。"
+    },
+    "gr:alternatives/dbdiagram-io:ChartDB:User feedback.s": {
+      "h": "2bea91673a3a",
+      "t": "13 則回報中有 10 則是 G2 評論，而 G2 的表單要求每位評論者都填寫不喜歡的地方，因此我們不給字母評級。"
+    },
+    "gr:alternatives/dbdiagram-io:ChartDB:User feedback.st": {
+      "h": "f83d298e6751",
+      "t": "未評級"
     }
   }
 }

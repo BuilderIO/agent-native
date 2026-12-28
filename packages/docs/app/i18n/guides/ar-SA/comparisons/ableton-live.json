@@ -508,14 +508,6 @@
       "h": "a056b2c66ed8",
       "t": "لدى openDAW جهاز Arpeggio يعزف وترًا محمولًا نوتة بنوتة. يجرب تعديل Arpeggio patterns لـ Helio خمسة أنماط على الوتر الذي اخترته."
     },
-    "cmp:ableton-live:row:linux.note": {
-      "h": "c9bf2349b0a1",
-      "t": "يعمل openDAW هناك في متصفح. يشغّل بعض الناس Ableton Live على Linux عبر Wine، الذي لا توفره Ableton نفسها."
-    },
-    "cmp:ableton-live:row:phone.note": {
-      "h": "bb27a4c106cc",
-      "t": "يحتاج openDAW إلى شاشة كمبيوتر."
-    },
     "cmp:ableton-live:fb[0].love": {
       "h": "f20e7146bf90",
       "t": "**يبقي الأمور بسيطة.** يشيد المستخدمون بسير العمل الواضح وغياب التعديلات غير الضرورية."
@@ -679,6 +671,14 @@
     "orig:ableton-live:ch[2].fit": {
       "h": "ea7ef870748a",
       "t": "لاستوديو متكامل مع إضافات VST، مجاني لكنه ليس مفتوح المصدر"
+    },
+    "cmp:ableton-live:row:instruments.note": {
+      "h": "1017cb7ea3f2",
+      "t": "يضم Helio بيانو ومشغّل SoundFont للأصوات التي تضيفها."
+    },
+    "cmp:ableton-live:row:effects.note": {
+      "h": "770896ff4ff4",
+      "t": "لا يضم Helio مؤثرات خاصة به. تضيف المؤثرات على شكل إضافات VST."
     }
   }
 }

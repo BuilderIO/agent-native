@@ -30,6 +30,7 @@ export const filesNeeded = 10;
 export type FileResult = {
   passed: number;
   openingOnly?: boolean;
+  rawOnly?: boolean;
   bookmarks?: boolean;
   importChecks?: boolean;
   separate?: boolean;

@@ -668,14 +668,6 @@
       "h": "e0ca338739e9",
       "t": "बिना अकाउंट के drawDB आज़माएँ"
     },
-    "gr:alternatives/dbdiagram-io:drawDB:Compatibility.s": {
-      "h": "b2a68d0fc18e",
-      "t": "हम अक्षर नहीं दे सकते क्योंकि स्क्रिप्ट ने हमारे स्वयं के ऐपों के डिज़ाइनों से SQL बनाया।"
-    },
-    "gr:alternatives/dbdiagram-io:drawDB:Compatibility.st": {
-      "h": "f83d298e6751",
-      "t": "ग्रेड नहीं दिया गया"
-    },
     "orig:dbdiagram-io:win.alt": {
       "h": "1f6d9d62d313",
       "t": "dbdiagram.io किसी डेटाबेस स्कीमा को कोड के रूप में दिखाता है, उसके साथ जुड़ी हुई उन टेबल्स के बगल में जिनका वह वर्णन करता है"
@@ -683,6 +675,14 @@
     "cmp:dbdiagram-io:trial.gn[dbdiagram.io]": {
       "h": "b33ee17b64ae",
       "t": "यह C बहुत करीबी है। dbdiagram.io को 74.4 अंक मिले, और B 75 से शुरू होता है। किसी भी एक राउंड को छोड़ देने पर 74.2 से 74.8 तक अंक मिलते हैं।"
+    },
+    "gr:alternatives/dbdiagram-io:ChartDB:User feedback.s": {
+      "h": "2bea91673a3a",
+      "t": "13 में से 10 रिपोर्ट G2 समीक्षाएँ हैं, और G2 का फ़ॉर्म हर समीक्षक से कोई नापसंद बात पूछता है, इसलिए हम कोई अक्षर नहीं देते।"
+    },
+    "gr:alternatives/dbdiagram-io:ChartDB:User feedback.st": {
+      "h": "f83d298e6751",
+      "t": "ग्रेड नहीं दिया गया"
     }
   }
 }

@@ -508,14 +508,6 @@
       "h": "a056b2c66ed8",
       "t": "O openDAW tem um dispositivo Arpeggio que toca um acorde sustentado uma nota de cada vez. O mod Arpeggio patterns para o Helio experimenta cinco padrões no acorde que você selecionou."
     },
-    "cmp:ableton-live:row:linux.note": {
-      "h": "c9bf2349b0a1",
-      "t": "O openDAW roda lá em um navegador. Algumas pessoas rodam o Ableton Live no Linux pelo Wine, que a Ableton não oferece."
-    },
-    "cmp:ableton-live:row:phone.note": {
-      "h": "bb27a4c106cc",
-      "t": "O openDAW precisa da tela de um computador."
-    },
     "cmp:ableton-live:fb[0].love": {
       "h": "f20e7146bf90",
       "t": "**Ele mantém tudo simples.** As pessoas elogiam o fluxo de trabalho direto e a ausência de ajustes desnecessários."
@@ -679,6 +671,14 @@
     "orig:ableton-live:ch[2].fit": {
       "h": "ea7ef870748a",
       "t": "para um estúdio completo com plug-ins VST, gratuito, mas não de código aberto"
+    },
+    "cmp:ableton-live:row:instruments.note": {
+      "h": "1017cb7ea3f2",
+      "t": "O Helio tem um piano e um player SoundFont para sons que você adicionar."
+    },
+    "cmp:ableton-live:row:effects.note": {
+      "h": "770896ff4ff4",
+      "t": "O Helio não tem efeitos próprios. Os efeitos são adicionados como plug-ins VST."
     }
   }
 }

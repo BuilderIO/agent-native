@@ -260,7 +260,8 @@ it("keeps app links and visible switching advice in the generated guides", async
   // oracle-change: Mods link to their own pages.
   expect(html).toContain("/apps/mods/photocraft-history-wipe/");
   expect(html).toContain("Partial");
-  expect(html).toContain("Toggle Last State");
+  // oracle-change: Compare edits left the graded Photoshop rows.
+  expect(html).toContain("Brush size and hardness");
   // oracle-change: The feature summary keeps the version and method in the linked evidence.
   // oracle-change: The file count moved from the feature note to PSD compatibility.
   // oracle-change: The files now run in both Mac apps, so the grade names each app's count.
@@ -969,11 +970,14 @@ it("keeps the CapCut and Shotcut speed grades together with the explanation in H
     expect(html).toContain('href="#performance"');
     expect(html).toContain('id="performance"');
     expect(markdown).not.toMatch(/#performance|id="performance"/);
+    // oracle-change: Concat’s speed is an A from the time its clips were listed.
     expect(markdown).not.toMatch(
-      /We timed opening|4\.94 s|43\.23|Performance · A/,
+      /We timed opening|4\.94 s|43\.23|CapCut · Performance · A/,
     );
     expect(html).toContain("4.94 s");
-    expect(html).not.toMatch(/We timed opening|43\.23|Performance · A/);
+    expect(html).not.toMatch(
+      /We timed opening|43\.23|CapCut · Performance · A/,
+    );
   }
 });
 
@@ -1109,7 +1113,14 @@ it("gives every English comparison a table and sourced questions that start clos
     expect(
       graded.map(([column]) => [
         column,
-        table.includes(">" + column + "</th>"),
+        table.includes(
+          ">" +
+            // oracle-change: Lightroom’s file test is camera RAW only.
+            (slug === "lightroom" && column === "Compatibility"
+              ? "RAW support"
+              : column) +
+            "</th>",
+        ),
       ]),
     ).toEqual(graded.map(([name, show]) => [name, hasGrades && show]));
     const columns = graded.flatMap(([column, shown]) =>

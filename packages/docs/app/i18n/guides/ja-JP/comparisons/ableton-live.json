@@ -508,14 +508,6 @@
       "h": "a056b2c66ed8",
       "t": "openDAW には、押さえたコードを1ノートずつ再生する Arpeggio デバイスがあります。Helio 向け Arpeggio patterns Mod は、選択したコードに5つのパターンを試行します。"
     },
-    "cmp:ableton-live:row:linux.note": {
-      "h": "c9bf2349b0a1",
-      "t": "openDAW はそこではブラウザで動作します。一部の人々は Wine 経由で Linux 上で Ableton Live を実行しますが、Ableton 自身は提供していません。"
-    },
-    "cmp:ableton-live:row:phone.note": {
-      "h": "bb27a4c106cc",
-      "t": "openDAW にはパソコンの画面が必要です。"
-    },
     "cmp:ableton-live:fb[0].love": {
       "h": "f20e7146bf90",
       "t": "**シンプルに使えます。** わかりやすいワークフローと、余計な調整が少ないところが好評です。"
@@ -679,6 +671,14 @@
     "orig:ableton-live:ch[2].fit": {
       "h": "ea7ef870748a",
       "t": "VST プラグイン対応の本格的なスタジオ向け（無料、オープンソースではない）"
+    },
+    "cmp:ableton-live:row:instruments.note": {
+      "h": "1017cb7ea3f2",
+      "t": "Helio にはピアノと、手持ちの音を鳴らす SoundFont プレーヤーがあります。"
+    },
+    "cmp:ableton-live:row:effects.note": {
+      "h": "770896ff4ff4",
+      "t": "Helio には独自のエフェクトがありません。エフェクトは VST プラグインで追加します。"
     }
   }
 }

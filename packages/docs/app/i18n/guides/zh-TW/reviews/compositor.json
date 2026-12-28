@@ -681,8 +681,8 @@
       "t": "OSXDaily, 2026"
     },
     "rev:compositor:method[6][0]": {
-      "h": "cc1f058044a1",
-      "t": "去背和物件移除都使用預設設定，去背也另外試了 Advanced。這些項目不列入功能評分。 "
+      "h": "da5df6de8837",
+      "t": "去背和物件移除都使用預設設定，去背也另外試了 Advanced。在功能評分中，只能部分運作的工具以一半計分。"
     },
     "rev:compositor:method[6][1]": {
       "h": "4aa70c3663f9",

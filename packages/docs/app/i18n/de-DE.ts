@@ -5078,6 +5078,7 @@ const deDE = {
     performance: "Leistung",
     userFeedback: "Nutzer-Feedback",
     development: "Entwicklung",
+    rawSupport: "RAW-Unterstützung",
   },
   status: {
     notTested: "Nicht getestet",

@@ -5070,6 +5070,7 @@ const esES = {
     performance: "Rendimiento",
     userFeedback: "Opiniones de los usuarios",
     development: "Desarrollo",
+    rawSupport: "Compatibilidad con RAW",
   },
   status: {
     notTested: "Sin probar",

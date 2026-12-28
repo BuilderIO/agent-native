@@ -192,14 +192,14 @@ export const gradeReasons: Partial<
     DbGate: {},
   },
   "alternatives/dbdiagram-io": {
-    drawDB: {
-      Compatibility: {
+    drawDB: {},
+    ChartDB: {
+      "User feedback": {
         sentence:
-          "We can’t give a letter because a script generated the SQL from our own apps’ designs.",
+          "Ten of the 13 reports are G2 reviews, and G2’s form asks every reviewer for a dislike, so we don’t give a letter.",
         status: "Not graded",
       },
     },
-    ChartDB: {},
   },
   "alternatives/dropbox": {
     Dropbox: {

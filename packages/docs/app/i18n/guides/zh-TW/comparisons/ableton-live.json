@@ -508,14 +508,6 @@
       "h": "a056b2c66ed8",
       "t": "openDAW 有一個 Arpeggio 裝置，把按住的和弦逐音符演奏。Helio 的 Arpeggio patterns 模組在你選定的和弦上試五種圖案。"
     },
-    "cmp:ableton-live:row:linux.note": {
-      "h": "c9bf2349b0a1",
-      "t": "openDAW 在瀏覽器中於那裡執行。有些人透過 Wine 在 Linux 上執行 Ableton Live，而 Ableton 本身不提供那個版本。"
-    },
-    "cmp:ableton-live:row:phone.note": {
-      "h": "bb27a4c106cc",
-      "t": "openDAW 需要使用電腦螢幕。"
-    },
     "cmp:ableton-live:fb[0].love": {
       "h": "f20e7146bf90",
       "t": "**它讓一切保持簡單。** 使用者稱讚它的工作流程直接明瞭，不必做多餘的調整。"
@@ -679,6 +671,14 @@
     "orig:ableton-live:ch[2].fit": {
       "h": "ea7ef870748a",
       "t": "適合搭配 VST 外掛程式的完整工作室環境，免費但非開源"
+    },
+    "cmp:ableton-live:row:instruments.note": {
+      "h": "1017cb7ea3f2",
+      "t": "Helio 內建一架鋼琴和一個播放自備音色的 SoundFont 播放器。"
+    },
+    "cmp:ableton-live:row:effects.note": {
+      "h": "770896ff4ff4",
+      "t": "Helio 沒有自己的效果器，需要以 VST 外掛程式加入。"
     }
   }
 }

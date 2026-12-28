@@ -169,6 +169,10 @@ export const reportNote = (note: string | undefined) =>
 export const feedbackMeaning =
   "These reports describe individual experiences. They don’t represent everyone who uses the app.";
 
+// Their reports mostly come from one form that asks every reviewer for a
+// dislike, so the counts show without a letter.
+const countsOnly = new Set(["ChartDB"]);
+
 // Tables shorten "Brave Browser" to "Brave". The counts keep the full name.
 const countedName = (name: string) =>
   isRecounted(name + " Browser") ? name + " Browser" : name;
@@ -187,6 +191,7 @@ export function currentReports<T extends Reports>(
           ...source,
           counts: triple(source.counts, name),
           ...("finalCheck" in rest && { finalCheck: rest.finalCheck === true }),
+          ...(countsOnly.has(name) && { countsOnly: true }),
         }),
       ),
       searched: true,
@@ -385,7 +390,10 @@ export function isSupportSource(label: string) {
   );
 }
 
-type Counted = Pick<Source, "label" | "counts" | "finalCheck" | "own">;
+type Counted = Pick<
+  Source,
+  "label" | "counts" | "finalCheck" | "own" | "countsOnly"
+>;
 /** Why there’s no letter: a search found too few reports, or none. */
 export type FeedbackGap = "few";
 
@@ -434,6 +442,8 @@ export function benchmarkFeedback(sources: readonly Counted[]): {
 } {
   const outside = sources.filter(({ own }) => !own);
   const { total, score } = pool(outside);
+  if (outside.some(({ countsOnly }) => countsOnly))
+    return { total, score: null };
   if (total < reportsNeeded)
     return {
       total,

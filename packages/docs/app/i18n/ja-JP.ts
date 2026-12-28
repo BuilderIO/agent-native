@@ -4993,6 +4993,7 @@ const jaJP = {
     performance: "パフォーマンス",
     userFeedback: "ユーザーからの評価",
     development: "開発",
+    rawSupport: "RAW 対応",
   },
   status: {
     notTested: "未テスト",

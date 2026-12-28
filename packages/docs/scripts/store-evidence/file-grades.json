@@ -94,26 +94,17 @@
     "note": "The grade counts projects with video clips that looked right in EffectCraft and again in After Effects. EffectCraft shows the clips only after you choose them again."
   },
   "dbdiagram-io": {
-    "label": "Published designs that came back complete",
-    "total": 20,
+    "label": "DBML designs that opened with every table",
+    "openingOnly": true,
+    "total": 10,
     "passed": {
-      "drawDB": 2
+      "drawDB": 7,
+      "ChartDB": 4
     },
-    "totals": {
-      "drawDB": 16
-    },
+    "note": "Graded on the same 10 published DBML designs, opening only. A design passes when every table appears.",
     "notes": {
-      "drawDB": "Only 2 of 16 published designs came back complete after a column rename (and 1 of 20 of our own designs, which don’t earn a letter, with most failing to open, failing to reopen, or losing empty-text defaults). In a matched opening-only check on 10 published designs, 7 opened in drawDB with every table, 1 lost a table in both editors, and 2 were refused at import (ChartDB opened 4 of the same 10)."
-    },
-    "separate": {
-      "ChartDB": {
-        "method": "open",
-        "otherFiles": true,
-        "passed": 4,
-        "total": 10,
-        "label": "DBML designs that opened with every table",
-        "detail": "4 of 10 published DBML designs opened with every table in ChartDB, opening only. One lost a table, two were refused for an invalid relationship and three failed validation. drawDB opened 7 of the same 10."
-      }
+      "drawDB": "In a separate round trip, only 2 of 16 published designs came back complete after a column rename, and 1 of 20 of our own designs.",
+      "ChartDB": "One design lost a table, two were refused for an invalid relationship and three failed validation."
     }
   },
   "datagrip": {
@@ -618,6 +609,7 @@
   },
   "lightroom": {
     "label": "RAW photos that opened and passed our export checks, opening only",
+    "rawOnly": true,
     "total": 10,
     "openingOnly": true,
     "passed": {

@@ -13,11 +13,11 @@ export const filmcraftNote =
   "FilmCraft’s speed grade applies to the Mac app. Get installs the web edition, so it may feel different.";
 
 export const concatNote =
-  "Importing decides Concat’s grade. Its “Imported 11 files” notice lingered for about 5 seconds after the clips appeared, and without that wait Concat would score an A instead of a C. With Scrub copies left on (the default), importing can take longer." +
+  "Concat’s speed grade counts import only until the clips are listed. The import time shown also includes its “Imported 11 files” message, which stays up for several seconds after that. With Scrub copies left on (the default), importing can take longer." +
   concatWindowNote;
 
 const concatDetailNote =
-  "We timed Concat 0.2.14, built by us from the maker’s source. All 11 clips were listed within 0.75 seconds before the “Imported 11 files” message cleared (we also counted Shotcut’s “Opening” message and Kdenlive’s loading note). We turned off Scrub copies, which is on by default. Concat opens its preview at half quality; we left it there for opening, importing and exporting, and switched to Full for the jumps (even at half, it draws more pixels than the preview area shows). We set the export rate to 35 Mbit/s, because 20 gave a file below the range we set for all apps. Concat exports sound at 48 kHz and has no setting to change it.";
+  "We timed Concat 0.2.14, built by us from the maker’s source. All 11 clips were listed within 0.75 seconds. The “Imported 11 files” message cleared later, and the grade leaves that wait out (the times for Shotcut and Kdenlive still include their “Opening” message and loading note). We turned off Scrub copies, which is on by default. Concat opens its preview at half quality; we left it there for opening, importing and exporting, and switched to Full for the jumps (even at half, it draws more pixels than the preview area shows). We set the export rate to 35 Mbit/s, because 20 gave a file below the range we set for all apps. Concat exports sound at 48 kHz and has no setting to change it.";
 
 export const startScreens =
   "CapCut starts on its home screen and has to build its editor. FilmCraft, Shotcut and Kdenlive start with an empty editor already open.";
@@ -179,6 +179,9 @@ export const capcutTrial: Trial = {
               5010.2791666686535, 8339.69775006175,
             ],
           ),
+          // Grades the 749 ms it took to list the clips, not the 5,010 ms median
+          // that also waits for the “Imported 11 files” message.
+          addedMs: 749 - 5010.2791666686535,
         },
         {
           task: "Jump to 8 points in a 10-minute edit",

@@ -137,12 +137,12 @@
       "t": "Mit einem Skript haben wir 20 Datenbankentwürfe aus unseren eigenen Apps in SQL umgewandelt. Wir haben jede SQL-Datei in dbdiagram.io importiert und den DBML-Text aus dem Editor gespeichert, da das Menü „Export“ kein DBML anbietet. Wir haben geprüft, ob sich das DBML in drawDB importieren, eine Spalte umbenennen, das DBML exportieren und in beiden Editoren erneut öffnen ließ, ohne andere Teile der Datenbankstruktur zu verlieren. Bei einem Entwurf wurde ein Schlüssel aus drei Spalten nach dem Export auf jeder Spalte einzeln statt in einer Zeile angezeigt. dbdiagram.io zeigte weiterhin dieselben drei Schlüsselspalten. Wir geben die Anzahl ohne Buchstabennote an, da diese Dateien aus unserem Skript stammen."
     },
     "rev:drawdb:method[6][0]": {
-      "h": "9ca545c48081",
-      "t": "Wir haben mit 24 veröffentlichten Entwürfen begonnen: 19 in SQL und 5 in DBML. Wir haben das DBML aus den 16 Entwürfen, die dbdiagram.io öffnen konnte, in drawDB ausprobiert. Bei den 6, die sich öffnen ließen, haben wir eine Spalte umbenannt, DBML exportiert und versucht, jeden Export in beiden Editoren erneut zu öffnen. Nur 2 von 16 wurden vollständig übernommen. Für die Bewertung zählen nur die veröffentlichten Entwürfe. Vor dem Laden von dbdiagram.io haben wir Sentry, Crisp und community.dbdiagram.io blockiert. Von diesen drei Seiten versuchte nur Sentry, eine Verbindung herzustellen."
+      "h": "dcc9beccb513",
+      "t": "Wir haben mit 24 veröffentlichten Entwürfen begonnen: 19 in SQL und 5 in DBML. Wir haben das DBML aus den 16 Entwürfen, die dbdiagram.io öffnen konnte, in drawDB ausprobiert. Bei den 6, die sich öffnen ließen, haben wir eine Spalte umbenannt, DBML exportiert und versucht, jeden Export in beiden Editoren erneut zu öffnen. Nur 2 von 16 wurden vollständig übernommen. Vor dem Laden von dbdiagram.io haben wir Sentry, Crisp und community.dbdiagram.io blockiert. Von diesen drei Seiten versuchte nur Sentry, eine Verbindung herzustellen."
     },
     "rev:drawdb:method[7][0]": {
-      "h": "325e70e32e4e",
-      "t": "Test nur zum Öffnen, 26. Dezember 2026: Wir haben dieselben 10 veröffentlichten DBML-Entwürfe in drawDB und ChartDB unter Linux geöffnet. Ein Entwurf zählte nur, wenn jede Tabelle aus der Datei im Diagramm erschien. drawDB öffnete 7, ChartDB 4. Eine veröffentlichte Datei enthielt keine Tabellen. Deshalb haben wir sie beiseitegelegt und ein Ersatzschema mit 4 Tabellen festgelegt, bevor wir es in einem der beiden Editoren getestet haben. Bei diesem Test werden Dateien geöffnet, aber keine Spalten umbenannt und keine Kopien zurückexportiert. Die oben genannten Werte für den vollständigen Rundlauf bleiben daher unverändert."
+      "h": "ab636ac18b7a",
+      "t": "Test nur zum Öffnen, 26. Dezember 2026: Wir haben dieselben 10 veröffentlichten DBML-Entwürfe in drawDB und ChartDB unter Linux geöffnet. Ein Entwurf zählte nur, wenn jede Tabelle aus der Datei im Diagramm erschien. drawDB öffnete 7, ChartDB 4. Eine veröffentlichte Datei enthielt keine Tabellen. Deshalb haben wir sie beiseitegelegt und ein Ersatzschema mit 4 Tabellen festgelegt, bevor wir es in einem der beiden Editoren getestet haben. Bei diesem Test werden Dateien geöffnet, aber keine Spalten umbenannt und keine Kopien zurückexportiert. Die Note beruht auf diesen Öffnungswerten, weil beide Editoren dieselben Dateien erhielten."
     },
     "rev:drawdb:method[8][0]": {
       "h": "b707eb5d6594",
@@ -165,8 +165,8 @@
       "t": "Was Sie mitbringen"
     },
     "rev:drawdb:compat.table.takeaway": {
-      "h": "b50c6c27cfae",
-      "t": "Nur veröffentlichte Entwürfe, die nach einer Umbenennung einer Spalte intakt zurückkamen, zählen für die Note. Behalte dein ursprüngliches DBML neben jeder Kopie, die du verschiebst."
+      "h": "e2675200ea80",
+      "t": "Für die Note zählt nur das Öffnen von 10 veröffentlichten Entwürfen, nicht der Rundlauf nach dem Umbenennen einer Spalte. Behalte dein ursprüngliches DBML neben jeder Kopie, die du verschiebst."
     },
     "rev:drawdb:compat.table.col[0]": {
       "h": "6e7d50e84f47",

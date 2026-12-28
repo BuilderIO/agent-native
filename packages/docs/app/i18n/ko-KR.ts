@@ -4956,6 +4956,7 @@ const koKR = {
     performance: "성능",
     userFeedback: "사용자 피드백",
     development: "개발",
+    rawSupport: "RAW 지원",
   },
   status: {
     notTested: "테스트하지 않음",

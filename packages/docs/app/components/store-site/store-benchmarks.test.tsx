@@ -75,7 +75,8 @@ it("keeps Concat’s speed linked to CapCut and Shotcut’s measured against Pre
   });
   expect(rows.find(({ id }) => id === "concat")).toMatchObject({
     slug: "capcut",
-    performance: expect.closeTo(56.16, 1),
+    // oracle-change: Import is graded until the clips are listed.
+    performance: expect.closeTo(90.27, 1),
     performanceHref: "/apps/alternatives/capcut/#performance",
   });
   const view = show(<StoreBenchmarks rows={rows} />);
@@ -349,16 +350,14 @@ it("labels separate opening grades outside Overall", () => {
   // oracle-change: Four of the 12 published documents passed both checks.
   expect(line("WordCraft")).toContain("4 of 12 files");
   expect(line("WordCraft")).not.toContain(outsideOverall);
-  // oracle-change: ChartDB’s opening grade stays separate from round trips.
   // oracle-change: Notion files now count the round trip back to Notion.
   expect(line("AFFiNE")).toContain("0 of 22 files");
   expect(line("AFFiNE")).not.toContain(outsideOverall);
   expect(line("AppFlowy")).toContain("0 of 12 files");
   expect(line("AppFlowy")).not.toContain(outsideOverall);
-  expect(line("ChartDB")).toContain("4 of 10 published DBML designs");
-  expect(line("ChartDB")).toContain(
-    "This separate test doesn’t count toward Overall or the rankings.",
-  );
+  // oracle-change: ChartDB and drawDB are graded on the same ten files.
+  expect(line("ChartDB")).toContain("4 of 10 files, opening only");
+  expect(line("ChartDB")).not.toContain(outsideOverall);
   // GridCraft’s file grade has a letter, so it does count.
   expect(line("GridCraft")).not.toContain(outsideOverall);
 });

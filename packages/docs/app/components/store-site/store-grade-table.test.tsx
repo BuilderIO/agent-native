@@ -617,7 +617,6 @@ it("shows separate file grades without changing Overall or file-only rankings", 
     ["photoshop", "GIMP", 6, 12, true],
     ["illustrator", "Inkscape", 11, 12, true],
     // oracle-change: Google Slides now has the same full return test as DeckCraft.
-    ["dbdiagram-io", "ChartDB", 4, 10, true],
     // oracle-change: Both editors saved a one-word edit. Zed also added a final newline in one project.
     ["vs-code", "Zed", 9, 10, false],
     ["cursor", "Zed", 9, 10, false],
@@ -675,7 +674,6 @@ it("shows separate file grades without changing Overall or file-only rankings", 
     ["photoshop", "GIMP", 6, 12],
     // oracle-change: The shared 19-deck test replaces opening 11 different decks.
     ["illustrator", "Inkscape", 11, 12],
-    ["dbdiagram-io", "ChartDB", 4, 10],
   ] as const) {
     const other = fileGrade(slug, app);
     assert(other);
@@ -697,9 +695,10 @@ it("shows separate file grades without changing Overall or file-only rankings", 
   expect(imported.total).toBe(imported.passed + 10);
   expect(fileSample(imported)).toBe("263 of 273 import checks");
   expect(imported.detail).toContain("OS version");
+  // oracle-change: drawDB and ChartDB are graded on the same ten designs.
   expect(fileGrade("dbdiagram-io", "drawDB")).toMatchObject({
-    passed: 2,
-    total: 16,
+    passed: 7,
+    total: 10,
   });
 });
 

@@ -4936,6 +4936,7 @@ const arSA = {
     performance: "الأداء",
     userFeedback: "آراء المستخدمين",
     development: "التطوير",
+    rawSupport: "دعم RAW",
   },
   status: {
     notTested: "لم يُختبر",

@@ -14,7 +14,7 @@ export const dbdiagramIoAlternatives: AlternativesGuide = {
       "Can you edit a diagram in drawDB or ChartDB and take it back to dbdiagram.io?",
     table: {
       takeaway:
-        "The grades measure different things: drawDB on the round trip, ChartDB only on opening files. Keep your original DBML beside any copy you move.",
+        "Both grades count the same 10 published designs, opening only. Keep your original DBML beside any copy you move.",
       columns: [
         "DBML from dbdiagram.io",
         "Saving and reopening",
