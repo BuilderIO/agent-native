@@ -691,6 +691,10 @@
     "rev:compositor:method[7][0]": {
       "h": "959e3228a011",
       "t": "Imagen de Photoshop: El título es una imagen en este archivo, así que para cambiar el texto hay que sustituir las letras."
+    },
+    "rev:compositor:story:daily-editing.clip.alt": {
+      "h": "131851b927e3",
+      "t": "Compositor 1.9.5 para Mac con un póster sintético en capas de degradado de mar y arena, disco solar y capas de texto de titular WORKSHOP donde hacer doble clic en el titular y escribir ATELIER edita la palabra del lienzo mientras el nombre de la capa sigue siendo WORKSHOP, y luego deshacer restaura WORKSHOP"
     }
   }
 }

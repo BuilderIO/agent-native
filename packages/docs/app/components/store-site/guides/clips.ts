@@ -911,6 +911,15 @@ export const calendarWeekPlanning: StudyClip = {
   alt: "Agent-Native Calendar web Week view with a synthetic Orchid and Seed events week where D opens Day view for December 28 and W returns to Week, then Command-K searching Orchid 30 shows the event search over the week grid before Escape restores the week",
 };
 
+export const compositorDailyEditing: StudyClip = {
+  src: "/store-preview/guides/compositor/compositor-daily-editing.mp4?v=be74e67518",
+  poster:
+    "/store-preview/guides/compositor/compositor-daily-editing.webp?v=ad276e6301",
+  width: 1280,
+  height: 800,
+  alt: "Compositor 1.9.5 for Mac with a synthetic layered poster of sea and sand gradient, sun disc and WORKSHOP headline text layers where double-clicking the headline and typing ATELIER edits the canvas word while the layer name stays WORKSHOP, then undoing restores WORKSHOP",
+};
+
 export const braveScroll: StudyClip = {
   src: "/store-preview/apps/brave-clip.mp4?v=290bcb2bd2",
   poster: "/store-preview/apps/brave-clip.webp?v=9f7cddf280",

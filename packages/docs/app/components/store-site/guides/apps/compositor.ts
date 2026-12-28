@@ -1,3 +1,4 @@
+import { compositorDailyEditing } from "../clips";
 import { photocraftCompositorPerformance } from "../photocraft-compositor-performance";
 import { photoshopReports } from "../review-quotes";
 import type { AppGuide } from "../types";
@@ -186,6 +187,7 @@ export const compositor: AppGuide = {
           ],
         },
       ],
+      clip: compositorDailyEditing,
     },
     {
       kind: "story",
