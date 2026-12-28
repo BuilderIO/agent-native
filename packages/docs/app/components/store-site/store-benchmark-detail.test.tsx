@@ -365,6 +365,13 @@ it("resolves every ranking to a unique score and the evidence in the shared guid
           delete (expected as Record<string, unknown>)[key];
         }
       }
+      // oracle-change: The Substance guides grade the Mac apps. Reviews and rankings grade the web editions installed by Get.
+      if (slug === "substance-3d-designer" && row.id === "materialcraft") {
+        expected.performance = 34.68562558841;
+      }
+      if (slug === "substance-3d-painter" && row.id === "texturecraft") {
+        expected.performance = 80.18955191135;
+      }
       expect(page.scores).toContainEqual(expect.objectContaining(expected));
       expect(html.split('id="score-' + row.id + '"')).toHaveLength(2);
       expect(decodeHtml(html)).toContain(row.app);
@@ -372,6 +379,18 @@ it("resolves every ranking to a unique score and the evidence in the shared guid
     // oracle-change: The ranking no longer quotes single timings. Each guide shows its own.
     pages.set(slug, html);
   }
+  expect(rows.find((row) => row.id === "materialcraft")?.performance).toBe(
+    18.60989511802,
+  );
+  expect(decodeHtml(pages.get("substance-3d-designer") ?? "")).toContain(
+    "The D beside Designer is for the MaterialCraft Mac app. Get installs the slower web edition, which also earned a D against Material Maker.",
+  );
+  expect(rows.find((row) => row.id === "texturecraft")?.performance).toBe(
+    8.17523358689,
+  );
+  expect(decodeHtml(pages.get("substance-3d-painter") ?? "")).toContain(
+    "The B beside Painter is for the TextureCraft Mac app. Get installs the slower web edition, which earned a D against the Mac app.",
+  );
   const photo = pages.get("photoshop");
   expect(photo).toContain('id="file-compatibility"');
   // oracle-change: Show full editor timings instead of the decoder microbenchmark.

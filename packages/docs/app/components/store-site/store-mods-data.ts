@@ -957,7 +957,7 @@ const siteClips: Record<string, ModClip> = {
     width: 1280,
     height: 800,
     alone: {
-      poster: "/store-preview/mods/drawdb-copy-join-result.webp?v=70aaf0b3ed",
+      poster: "/store-preview/mods/drawdb-copy-join-poster.webp?v=c9c54714c1",
       alt: "Copy join in drawDB: from bookings to harbors, the mod writes the three-table SQL join, ready to copy.",
     },
   },
@@ -2061,6 +2061,8 @@ export function modPicture(name: string) {
 export function modImage(mod: Mod) {
   // The old screenshot showed invented fares on real rail sites.
   if (mod.id === "zen-ask-my-tabs") return undefined;
+  if (mod.id === "drawdb-copy-join")
+    return "/store-preview/mods/drawdb-copy-join-result.webp?v=70aaf0b3ed";
   if (mod.id === "photocraft-darkroom")
     return "/store-preview/mods/photocraft-darkroom.webp?v=b9eda91446";
   if (mod.id === "photocraft-history-wipe")
