@@ -317,16 +317,16 @@
       "t": "**在 Mac 上，MailCraft 桌面应用显示收件箱、搜索和打开邮件的速度最快。** Outlook 打开一批邮件比 MailCraft 和 Thunderbird 慢。它显示收件箱比 Thunderbird 快，但搜索较慢。"
     },
     "orig:outlook:perf.scope": {
-      "h": "9db6bfcfacc0",
-      "t": "每项任务三轮测试的中间时间 · Mac · 2026年12月28日"
+      "h": "d78645debc43",
+      "t": "每项任务三轮或五轮测试的中间时间 · Mac · 2026年12月28日"
     },
     "orig:outlook:perf.method": {
-      "h": "97903f87af3a",
-      "t": "2026年12月28日，我们在同一台 Mac mini（M2，16 GB，macOS 26.6.2）上对 Microsoft Outlook 16.118、Thunderbird 162.0 和 MailCraft 0.19.0 Mac 桌面应用计时。三者都使用我们本地服务器上的虚构邮件：收件箱 6,001 封、Archive 2,000 封、已发送 300 封。每次先退出三个应用，再启动其中一个，收件箱列表不再变化时停止计时。在 Archive 中，我们粘贴三个查找已知便笺的搜索词，相符的结果出现时停止。我们打开七封已下载的邮件，从每次点击计时到阅读窗格不再变化。每项任务的等待时间相加，不含操作之间的停顿。应用顺序每轮更换。"
+      "h": "45f579407fe9",
+      "t": "2026年12月28日，我们在同一台 Mac mini（M2，16 GB，macOS 26.6.2）上对 Microsoft Outlook 16.118、Thunderbird 162.0 和 MailCraft 0.19.0 Mac 桌面应用计时。三者都使用我们本地服务器上的虚构邮件：收件箱 6,001 封、Archive 2,000 封、已发送 300 封。每次先退出三个应用，再启动其中一个，收件箱列表不再变化时停止计时。在 Archive 中，我们粘贴三个查找已知便笺的搜索词，相符的结果出现时停止。我们打开七封已下载的邮件，从每次点击计时到阅读窗格不再变化。每项任务的等待时间相加，不含操作之间的停顿。应用顺序每轮更换。启动测试进行了五次，其他任务各三次。最后两次启动在当天晚些时候使用新的本地测试证书完成。"
     },
     "orig:outlook:perf.limits": {
-      "h": "1374ed324cbe",
-      "t": "Thunderbird 使用快速过滤器搜索，Outlook 在选中“当前文件夹”时搜索，MailCraft 使用其搜索框。在 Outlook 中我们还按了回车。每个应用打开的是自己 Archive 排序中的前七封邮件，因此并非同一批邮件，而且练习时已经打开过。我们在 MailCraft 和 Thunderbird 中核对了三个文件夹的数量；在 Outlook 中没有核对 Archive 的总数。有一轮 Thunderbird 启动用了约五秒：收件箱各行在此前不久已可阅读，随后迟到的回复计数才让列表完成。每次去掉一轮，Thunderbird 会得到 C 或 D。打开附件在三个应用中都不到一秒，因此不计分。Outlook 和 MailCraft 通过本地加密中继连接服务器，Thunderbird 直接连接。远程服务器可能会改变这些时间。我们没有逐轮记录后台活动。"
+      "h": "431ad580a0be",
+      "t": "Thunderbird 使用快速过滤器搜索，Outlook 在选中“当前文件夹”时搜索，MailCraft 使用其搜索框。在 Outlook 中我们还按了回车。每个应用打开的是自己 Archive 排序中的前七封邮件，因此并非同一批邮件，而且练习时已经打开过。我们在 MailCraft 和 Thunderbird 中核对了三个文件夹的数量；在 Outlook 中没有核对 Archive 的总数。有一轮 Thunderbird 启动用了约五秒：收件箱各行在此前不久已可阅读，随后迟到的回复计数才让列表完成。每次去掉一轮，Thunderbird 仍是 C。打开附件在三个应用中都不到一秒，因此不计分。Outlook 和 MailCraft 通过本地加密中继连接服务器，Thunderbird 直接连接。远程服务器可能会改变这些时间。我们没有逐轮记录后台活动。"
     },
     "orig:outlook:perf.evidence": {
       "h": "b389f939781e",
