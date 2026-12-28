@@ -1,24 +1,19 @@
 import type { Trial } from "../store-fieldwork";
 
 const summary =
-  "**Choose Final Cut Pro if you’re often waiting on exports.** Kdenlive kept us waiting longer even for a one-minute film, and the gap was wider with a five-minute one.\n\nMoving around the timeline won’t hold you up in either. Kdenlive was a little quicker there, and both took about five seconds to open a ten-minute project.";
+  "**Final Cut Pro exported far faster than the free editors.** A one-minute film took it about 6 seconds, Kdenlive 17, Shotcut 32 and FilmCraft 74.\n\nFilmCraft was the quickest to open a ten-minute project and to jump around it.";
 const method =
-  "We timed Final Cut Pro 13.0.1 on December 25, 2026, and Kdenlive 26.12.0 on December 26, on the same MacBook Pro model (M5 Pro, 18 cores, 48 GB of memory, macOS 27.2). Final Cut Pro did five rounds and Kdenlive three, and the middle time counts. Each app gets a tenth of a second per job without a deduction, for the jumps a tenth per jump, and a job only counts if at least one app needed a second or more. Opening runs from the first command until the finished ten-minute edit has stopped changing on screen, with the app already running. For the jumps we clicked the same eight places on the timeline in both apps and added up the eight waits, each until the final picture was there. The export is a separate one-minute edit at 1080p and 25 frames a second in H.264. It ends when the finished file last changes. The edits use 4K clips, a title and music.";
+  "We timed Final Cut Pro 13.0.1, Kdenlive 26.12.0, FilmCraft 0.21.1’s Mac app and Shotcut 26.11.15 on December 27 and 28, 2026, in one sitting on one MacBook Pro (M5 Pro, 18 cores, 48 GB of memory, macOS 27.2). Each did three rounds, taking turns, and the middle time counts. Each app gets a tenth of a second per job without a deduction, for the jumps a tenth per jump, and a job only counts if at least one app needed a second or more. Opening runs from confirming the switch to a ten-minute edit until all of it has stopped changing on screen, with the app already running. Final Cut Pro needed three actions for that and the others one, and our pauses between actions aren’t counted. For the jumps we clicked the same eight places on the timeline and added up the eight waits, each until the final picture was there. The export is a separate one-minute edit at 1080p and 25 frames a second in ProRes 422 Proxy with stereo sound. It ends when the finished file last changes. The edits use the same source files, a title and music.";
 const limits =
-  "The two apps ran on different days. Our CapCut comparison timed Kdenlive on another Mac model. Kdenlive ran on mains power. We didn’t record the power source for Final Cut Pro. Final Cut Pro’s project opening varied most, from 4.5 to 6.8 seconds. Final Cut Pro’s picture was larger during the jumps, 597 by 336 points against 420 by 236 in Kdenlive. Final Cut Pro exported with its faster single-pass H.264 setting, which picks the data rate itself. Kdenlive exported with Apple’s hardware encoder at an average of 20 Mb/s. We checked every exported file, but didn’t compare picture quality.";
+  "Kdenlive quit twice while we were setting up. Shotcut quit twice while we were setting up and once during a recording that we then repeated. No counted time was affected. We don’t know whether the apps or our test tool caused it. Shotcut stopped quitting once the tool stopped scanning its file window. We opened Kdenlive’s projects from inside the app, and one of them without its saved window layout. All four showed the picture at the same size. We checked all 12 exported files for length, format, title and sound, but didn’t compare picture quality.";
 const source =
-  "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/final-cut-pro-kdenlive/README.md";
+  "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/final-cut-pro-editors/README.md";
 
 export const finalCutProTrial: Trial = {
   platform: "mac",
-  ownSession: ["Kdenlive"],
   summary,
   method: method + " " + limits,
   source,
-  gradeNotes: {
-    Kdenlive:
-      "This letter compares Kdenlive with Final Cut Pro. It’s lower in our CapCut comparison, which covers different jobs.",
-  },
   images: [],
   runs: [
     {
@@ -26,19 +21,19 @@ export const finalCutProTrial: Trial = {
       tasks: [
         {
           task: "Open a 10-minute project",
-          ms: [4873.2, 4490.1, 6792.1, 5426.3, 4666.2],
-          rounds: [1, 2, 3, 4, 5],
+          ms: [1432.4, 1394.0, 1398.1],
+          rounds: [1, 2, 3],
         },
         {
           task: "Jump to 8 points in a 10-minute edit",
-          ms: [3378.1, 3411.2, 3407.8, 3405.4, 3407.3],
-          rounds: [1, 2, 3, 4, 5],
+          ms: [3297.5, 3323.8, 3364.6],
+          rounds: [1, 2, 3],
           actions: 8,
         },
         {
           task: "Export 1 minute of 1080p video",
-          ms: [9315.7, 8453.6, 9344.2, 9558.0, 9319.3],
-          rounds: [1, 2, 3, 4, 5],
+          ms: [5840.0, 5899.0, 5793.5],
+          rounds: [1, 2, 3],
         },
       ],
     },
@@ -47,18 +42,60 @@ export const finalCutProTrial: Trial = {
       tasks: [
         {
           task: "Open a 10-minute project",
-          ms: [5126.2, 5118.1, 5005.1],
+          ms: [3955.2, 4061.5, 4003.5],
           rounds: [1, 2, 3],
         },
         {
           task: "Jump to 8 points in a 10-minute edit",
-          ms: [2224.2, 2250.2, 2240.1],
+          ms: [2063.1, 2046.8, 2037.6],
           rounds: [1, 2, 3],
           actions: 8,
         },
         {
           task: "Export 1 minute of 1080p video",
-          ms: [13889.3, 13937.3, 14045.5],
+          ms: [16760.9, 16607.8, 16610.1],
+          rounds: [1, 2, 3],
+        },
+      ],
+    },
+    {
+      app: "FilmCraft",
+      tasks: [
+        {
+          task: "Open a 10-minute project",
+          ms: [691.6, 687.8, 687.4],
+          rounds: [1, 2, 3],
+        },
+        {
+          task: "Jump to 8 points in a 10-minute edit",
+          ms: [1575.3, 1589.8, 1608.0],
+          rounds: [1, 2, 3],
+          actions: 8,
+        },
+        {
+          task: "Export 1 minute of 1080p video",
+          ms: [73287.1, 74171.0, 73576.5],
+          rounds: [1, 2, 3],
+        },
+      ],
+    },
+    {
+      app: "Shotcut",
+      tasks: [
+        {
+          task: "Open a 10-minute project",
+          ms: [5079.2, 5562.9, 5469.3],
+          rounds: [1, 2, 3],
+        },
+        {
+          task: "Jump to 8 points in a 10-minute edit",
+          ms: [2222.8, 2278.6, 2292.2],
+          rounds: [1, 2, 3],
+          actions: 8,
+        },
+        {
+          task: "Export 1 minute of 1080p video",
+          ms: [31984.9, 32341.7, 32673.0],
           rounds: [1, 2, 3],
         },
       ],
@@ -71,6 +108,6 @@ export const finalCutProPerformance = {
   method,
   limits,
   scope:
-    "Median times for three jobs, five rounds in Final Cut Pro and three in Kdenlive · December 25 and 26, 2026",
+    "Median times for three jobs, three rounds each in four editors on one Mac · December 27 and 28, 2026",
   evidence: "How we timed it, and every run",
 };

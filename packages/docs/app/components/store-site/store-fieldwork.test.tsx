@@ -843,10 +843,9 @@ it("shares FilmCraft’s CapCut speed grade with the Final Cut Pro page and its 
   const shared = guideScores(finalCut).rows.find(
     (item) => item.app === "FilmCraft",
   );
-  expect(shared?.performance).toBe(source.performance);
-  expect(shared?.performanceNote).toContain(startScreens);
-  expect(shared?.performanceNote?.split(macApp)).toHaveLength(2);
-  expect(shared?.performanceNote).not.toContain("Concat");
+  // oracle-change: Final Cut Pro’s page now grades FilmCraft from its own test with Final Cut Pro.
+  expect(shared?.performance).toBeCloseTo(43.22, 2);
+  expect(shared?.performanceNote).toBeUndefined();
   // oracle-change: The Premiere Pro comparison now takes every letter from its own speed test.
   const premiere = alternatives.find((page) => page.slug === "premiere-pro");
   assert(premiere);
@@ -1620,36 +1619,36 @@ it("keeps the old database timings out of the archive and the guide", () => {
 });
 
 // oracle-change: Three shared jobs now grade Final Cut Pro and Kdenlive. The older export and opening times stay ungraded.
-it("grades Final Cut Pro and Kdenlive on three jobs and leaves the older times ungraded", () => {
+// oracle-change: One test on December 27 and 28 timed all four editors and replaced the two-editor test.
+it("grades all four editors on the Final Cut Pro page from one test", () => {
   const data = storeFieldwork("en-US", "final-cut-pro");
   assert.isDefined(data?.trial);
-  const [exporting, opening] = data.additionalTrials ?? [];
+  const [exporting, ...rest] = data.additionalTrials ?? [];
   assert.isDefined(exporting);
-  assert.isDefined(opening);
-  const timed = ["Final Cut Pro", "Kdenlive"];
+  expect(rest).toEqual([]);
+  const timed = ["Final Cut Pro", "Kdenlive", "FilmCraft", "Shotcut"];
   expect(data.trial.runs.map(({ app }) => app)).toEqual(timed);
-  expect(matchedTasks(timed, data.trial).map(({ values }) => values)).toEqual([
-    [4873.2, 5118.1],
-    [3407.3, 2240.1],
-    [9319.3, 13937.3],
-  ]);
+  expect(matchedTasks(timed, data.trial).map(({ values }) => values)).toEqual(
+    [
+      [1398.1, 4003.5, 687.8, 5469.3],
+      [3323.8, 2046.8, 1589.8, 2278.6],
+      [5840, 16610.1, 73576.5, 32341.7],
+    ].map((row) => row.map((value) => expect.closeTo(value, 1))),
+  );
   const editors = ["Final Cut Pro", "Kdenlive", "Shotcut"];
   expect(exporting.unranked).toBe(true);
   expect(matchedTasks(editors, exporting).map(({ values }) => values)).toEqual([
     [42800, 98700, 186100],
   ]);
-  const free = ["Kdenlive", "Shotcut"];
-  expect(opening.unranked).toBe(true);
-  expect(opening.runs.map(({ app }) => app)).toEqual(free);
-  expect(matchedTasks(free, opening).map(({ values }) => values)).toEqual([
-    [1167, 1084],
-  ]);
   const guide = alternatives.find((page) => page.slug === "final-cut-pro");
   assert(guide);
   const { originalScores, rows } = guideScores(guide);
-  expect(originalScores.performance).toBeCloseTo(96.27, 2);
-  const kdenlive = rows.find((row) => row.app === "Kdenlive");
-  expect(kdenlive?.performance).toBeCloseTo(86.92, 2);
+  expect(originalScores.performance).toBeCloseTo(73.99, 2);
+  const speed = (app: string) =>
+    rows.find((row) => row.app === app)?.performance;
+  expect(speed("Kdenlive")).toBeCloseTo(41.29, 2);
+  expect(speed("FilmCraft")).toBeCloseTo(43.22, 2);
+  expect(speed("Shotcut")).toBeCloseTo(29.8, 2);
 });
 
 it("uses the same PSD import and PNG write observations for all three native editors", () => {
@@ -2037,7 +2036,7 @@ it("keeps unlinked speed tests out of a speed column", () => {
     "after-effects": ["HyperFrames"],
     // oracle-change: Painter was timed on a Mac, so the earlier Linux test of these two is the unlinked one.
     "substance-3d-painter": ["ArmorPaint", "Material Maker"],
-    "final-cut-pro": ["FilmCraft", "Shotcut"],
+    // oracle-change: All four Final Cut Pro page editors are now timed in one test.
     word: ["GenOffice Docs"],
     excel: ["GenOffice Sheets", "Univer Sheets"],
     // oracle-change: Univer Sheets now sits on Google Sheets’ scale through GridCraft.
