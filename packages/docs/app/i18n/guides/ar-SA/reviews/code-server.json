@@ -899,6 +899,10 @@
     "hl:code-server[5].source": {
       "h": "8bdfbd742036",
       "t": "GitHub، 2026"
+    },
+    "rev:code-server:story:feel.clip.alt": {
+      "h": "f8964a7595e2",
+      "t": "محرر VS Code على slots.ts حيث يصفّي Cmd+P Quick Open للوصول إلى SlotPicker.tsx، ويؤدي النقر عليه إلى تحويل المحرر إلى ذلك الملف والتمرير داخله، ثم تعيد إغلاق التبويب الملف slots.ts"
     }
   }
 }

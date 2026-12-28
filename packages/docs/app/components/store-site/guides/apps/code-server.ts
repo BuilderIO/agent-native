@@ -1,5 +1,10 @@
 import { verticalTabs, workflowImage } from "../../workflow-clips";
-import { clipSlide, codeServerEdit, codeServerFold } from "../clips";
+import {
+  clipSlide,
+  codeServerEdit,
+  codeServerFold,
+  codeServerQuickOpen,
+} from "../clips";
 import type { AppGuide } from "../types";
 import { vsCodePerformance } from "../vs-code-performance";
 
@@ -140,6 +145,7 @@ export const codeServer: AppGuide = {
           ],
         },
       ],
+      clip: codeServerQuickOpen,
       credit: [
         "Sources: ",
         {

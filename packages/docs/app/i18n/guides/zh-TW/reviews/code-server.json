@@ -899,6 +899,10 @@
     "hl:code-server[5].source": {
       "h": "8bdfbd742036",
       "t": "GitHub, 2026"
+    },
+    "rev:code-server:story:feel.clip.alt": {
+      "h": "f8964a7595e2",
+      "t": "slots.ts 的 VS Code 編輯器中，Cmd+P Quick Open 篩選到 SlotPicker.tsx，點選後編輯器切換到該檔案並在其中捲動，然後關閉標籤頁回到 slots.ts"
     }
   }
 }
