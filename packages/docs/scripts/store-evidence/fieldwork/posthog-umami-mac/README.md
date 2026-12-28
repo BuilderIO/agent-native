@@ -12,14 +12,14 @@ Unexplained: the Linux test's Umami funnel took 89.7 to 91.6 s at 78,750 views; 
 
 Rule set before timing: if a job took under 1 s in both apps, use ten times the data. Ten-times set, ms, rounds 1 to 5:
 
-| App | Job | 1 | 2 | 3 | 4 | 5 |
-| --- | --- | ---: | ---: | ---: | ---: | ---: |
-| PostHog | Open a 90-day table of page views | 885 | 938 | 787 | 817 | 876 |
+| App     | Job                               |    1 |    2 |    3 |    4 |    5 |
+| ------- | --------------------------------- | ---: | ---: | ---: | ---: | ---: |
+| PostHog | Open a 90-day table of page views |  885 |  938 |  787 |  817 |  876 |
 | PostHog | Change the start date eight times | 3663 | 3487 | 3387 | 3613 | 3557 |
-| PostHog | Open a three-step signup funnel | 806 | 1119 | 879 | 887 | 889 |
-| Umami | Open a 90-day table of page views | 1437 | 1443 | 1477 | 1460 | 1462 |
-| Umami | Change the start date eight times | 4408 | 4388 | 4340 | 4425 | 4422 |
-| Umami | Open a three-step signup funnel | 1122 | 1134 | 1121 | 1123 | 1117 |
+| PostHog | Open a three-step signup funnel   |  806 | 1119 |  879 |  887 |  889 |
+| Umami   | Open a 90-day table of page views | 1437 | 1443 | 1477 | 1460 | 1462 |
+| Umami   | Change the start date eight times | 4408 | 4388 | 4340 | 4425 | 4422 |
+| Umami   | Open a three-step signup funnel   | 1122 | 1134 | 1121 | 1123 | 1117 |
 
 Scores: PostHog 100 (A), Umami 83.46 (B); Umami 82.4 to 83.9 without any one round.
 
