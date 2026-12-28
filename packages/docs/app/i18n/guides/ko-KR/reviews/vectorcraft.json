@@ -61,8 +61,8 @@
       "t": "여기서 로고나 포스터를 만든 뒤 고객이 Illustrator에서 열면 **그림의 어느 부분까지 편집할 수 있을까요**? 유료 작업에 쓸 만큼 알파 버전이 안정적일까요?"
     },
     "rev:vectorcraft:v.good[0]": {
-      "h": "09d09dacb4b1",
-      "t": "**네이티브 .ai 가져오기가 내장돼 있습니다.** VectorCraft는 많은 Illustrator 파일을 연다고 말하지만, 저희는 아직 테스트하지 않았습니다."
+      "h": "f624030f515e",
+      "t": "**Illustrator 도면을 직접 편집할 수 있었습니다.** 원본 .ai 파일을 열어 오두막 하나를 옮기고 이동을 실행 취소했습니다."
     },
     "rev:vectorcraft:v.good[1]": {
       "h": "324fa3493a4c",
@@ -109,8 +109,8 @@
       "t": "Illustrator은(는) 자체 형식의 기준이므로 호환성에 ‘네이티브 형식’이라고 표시합니다. 종합 등급에는 반영하지 않습니다."
     },
     "rev:vectorcraft:method[1][0]": {
-      "h": "aa08bc46c4a9",
-      "t": "웹용 VectorCraft 0.25.3에서 너비 2,000픽셀 나비 이미지에 16색 Image Trace와 Expand를 시험했습니다. SVG에서 Direct Selection으로 점 하나를 옮기자 인접한 곡선도 함께 움직였습니다. Separations Preview에서는 시안 잉크만 회색조로 볼 수 있었습니다. 그림을 인쇄하지는 않았습니다. .ai 지원 정보는 제작사 문서를 참고했고, MCP 서버 소스는 실행하지 않고 읽었습니다. 헤드리스 Chromium에서 진행한 별도 테스트에서는 서로 다른 아트보드에 원과 사각형을 저장하고 새 세션에서 파일을 다시 열었습니다. 각 아트보드를 PNG와 SVG로 내보냈습니다. 이 CMYK 문서에서는 일부 견본이 선택기에서는 파란색으로 보였지만 저장된 파일과 내보내기에서는 다른 색으로 나왔습니다. 헤드리스 Chrome에서 직사각형에 Object > Create Gradient Mesh를 사용해 3행 3열을 설정하고 세 점의 색상을 바꾼 뒤 가운데 점을 옮겼습니다. 새 세션에서 프로젝트를 다시 열어 메시와 색상을 확인했습니다. 내보낸 SVG에는 폴리곤 113개만 들어 있었고 그레이디언트 메시는 없었습니다."
+      "h": "eeb11c439b9d",
+      "t": "웹용 VectorCraft 0.25.3에서 너비 2,000픽셀 나비 이미지에 16색 Image Trace와 Expand를 시험했습니다. SVG에서 Direct Selection으로 점 하나를 옮기자 인접한 곡선도 함께 움직였습니다. Separations Preview에서는 시안 잉크만 회색조로 볼 수 있었습니다. 도면을 인쇄하지는 않았습니다. MCP 서버 소스는 실행하지 않고 읽기만 했습니다. 헤드리스 Chromium에서 진행한 별도 테스트에서는 서로 다른 아트보드에 원과 사각형을 저장하고 새 세션에서 파일을 다시 열었습니다. 각 아트보드를 PNG와 SVG로 내보냈습니다. 이 CMYK 문서에서는 색상 선택기에서 파랗게 보이던 일부 견본이 저장된 파일과 내보내기 결과에서는 다른 색으로 나왔습니다. 헤드리스 Chrome에서 사각형에 Object > Create Gradient Mesh를 적용해 3행 3열로 설정하고 점 3개의 색을 바꾼 뒤 가운데 점을 옮겼습니다. 새 세션에서 프로젝트를 다시 열어 메시와 색상을 확인했습니다. 내보낸 SVG에는 113개의 다각형만 들어 있었고 그라데이션 메시는 없었습니다.\n\n또한 Mac의 헤드리스 Chrome에서 웹용 VectorCraft 0.25.3으로 Illustrator CC 23.1의 HutsScene.ai를 직접 열었습니다. 가운데 오두막을 그룹으로 옮겼다가 이동을 실행 취소했습니다. VectorCraft는 브러시 하나를 Brushes 패널에서 제외했다고 알렸습니다. PNG 내보내기에서는 가장 가까운 오두막 아래 그림자가 Illustrator 이미지보다 약간 더 어두웠습니다. .vectorcraft 복사본은 다시 열어 확인했습니다. .ai로 다시 저장하는 테스트는 하지 않았습니다. 이 확인은 SVG 등급에는 반영되지 않았습니다."
     },
     "rev:vectorcraft:method[2][0]": {
       "h": "014aaba12576",
@@ -149,12 +149,12 @@
       "t": "예상되는 점"
     },
     "rev:vectorcraft:compat.table.row[0].c[0]": {
-      "h": "7c28b4a7a1c2",
-      "t": "제작자에 따르면 여러 파일을 열 수 있음"
+      "h": "6ef2715db988",
+      "t": "파일 1개 열림"
     },
     "rev:vectorcraft:compat.table.row[0].c[1]": {
-      "h": "207f270b481d",
-      "t": "VectorCraft는 .ai 파일을 열지만 일부 브러시와 효과는 단순한 도형으로 바뀝니다."
+      "h": "1c32f4b42b5d",
+      "t": "오두막 하나를 그룹으로 옮길 수 있었습니다. VectorCraft는 브러시 하나를 Brushes 패널에서 제외했다고 표시했습니다."
     },
     "rev:vectorcraft:compat.table.row[1].c[0]": {
       "h": "1a04355d2847",
@@ -233,8 +233,8 @@
       "t": "VectorCraft에서 .ai 파일을 열 수 있나요?"
     },
     "rev:vectorcraft:qa[1][1]": {
-      "h": "18ff91e99fdf",
-      "t": "**제작진에 따르면 많은 .ai 파일을 엽니다.** 다만 일부 브러시와 효과는 일반 도형으로 바뀝니다."
+      "h": "92c1ab7d4164",
+      "t": "**파일 복사본으로 시도해 보세요.** .ai 도면 하나를 직접 열어 오두막을 옮기고 이동을 실행 취소했습니다. VectorCraft는 브러시 하나를 Brushes 패널에서 제외했습니다. 제작사는 일부 브러시와 효과가 일반 도형으로 바뀔 수 있다고 안내합니다."
     },
     "rev:vectorcraft:qa[1][2]": {
       "h": "8e7a3e1e28ab",
@@ -289,8 +289,8 @@
       "t": "Inkscape"
     },
     "rev:vectorcraft:note:open-ai-files": {
-      "h": "319df4038150",
-      "t": "VectorCraft는 다양한 .ai 파일을 엽니다. 일부 브러시와 효과는 단순한 도형으로 바뀝니다."
+      "h": "4f7474a08642",
+      "t": "시험해 본 .ai 도면에서 그룹을 옮길 수 있었습니다. VectorCraft는 브러시 하나를 Brushes 패널에서 제외했습니다."
     },
     "rev:vectorcraft:note:save-an-ai-file-someone-else-can-edit": {
       "h": "5d4dc2fd6f0e",

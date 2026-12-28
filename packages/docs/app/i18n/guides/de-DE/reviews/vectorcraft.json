@@ -61,8 +61,8 @@
       "t": "Nachdem Sie hier ein Logo oder Poster erstellt haben, **wie viel davon bleibt bearbeitbar**, wenn ein Kunde es in Illustrator öffnet, und ist eine Alpha-Version stabil genug für bezahlte Aufträge?"
     },
     "rev:vectorcraft:v.good[0]": {
-      "h": "09d09dacb4b1",
-      "t": "**Der native .ai-Import ist eingebaut.** VectorCraft sagt, es öffne viele Illustrator-Dateien, aber wir haben das nicht getestet."
+      "h": "f624030f515e",
+      "t": "**Wir konnten eine Illustrator-Zeichnung direkt bearbeiten.** Wir öffneten die ursprüngliche .ai-Datei, verschoben eine Hütte und machten die Bewegung rückgängig."
     },
     "rev:vectorcraft:v.good[1]": {
       "h": "324fa3493a4c",
@@ -109,8 +109,8 @@
       "t": "Illustrator ist die Referenz für das eigene Format, daher steht bei der Kompatibilität „Natives Format“. In die Gesamtnote fließt sie nicht ein."
     },
     "rev:vectorcraft:method[1][0]": {
-      "h": "aa08bc46c4a9",
-      "t": "Wir probierten Image Trace mit 16 Farben und Expand an einem 2.000 Pixel breiten Schmetterlingsbild in VectorCraft 0.25.3 für das Web aus. In einer SVG-Datei verschoben wir einen Punkt mit Direct Selection und die angrenzende Kurve bewegte sich mit. In Separations Preview konnten wir allein die Cyan-Farbe in Graustufen anzeigen. Wir haben die Zeichnung nicht gedruckt. Unsere Angaben zur .ai-Unterstützung stammen aus der Dokumentation der Entwickler, und wir haben den Quellcode des MCP-Servers gelesen, ohne ihn auszuführen. In einem separaten Test in Headless-Chromium speicherten wir einen Kreis und ein Rechteck auf verschiedenen Zeichenflächen und öffneten die Datei in einer neuen Sitzung erneut. Wir exportierten jede Zeichenfläche als PNG und als SVG. In diesem CMYK-Dokument wirkten einige Farbfelder im Wähler blau, ergaben in der gespeicherten Datei und den Exporten jedoch andere Farben. In Headless-Chrome nutzten wir Object > Create Gradient Mesh für ein Rechteck, stellten drei Zeilen und drei Spalten ein, änderten die Farben von drei Punkten und verschoben den Mittelpunkt. Wir öffneten das Projekt in einer neuen Sitzung erneut und prüften das Gitter und seine Farben. Die exportierte SVG-Datei enthielt 113 Polygone und kein Verlaufsgitter."
+      "h": "eeb11c439b9d",
+      "t": "Wir testeten Image Trace mit 16 Farben und Expand an einem 2.000 Pixel breiten Schmetterlingsbild in VectorCraft 0.25.3 für das Web. In einer SVG-Datei verschoben wir einen Punkt mit Direct Selection, und die angrenzende Kurve bewegte sich mit. In Separations Preview konnten wir nur die Cyan-Druckfarbe in Graustufen anzeigen. Wir druckten die Zeichnung nicht aus. Wir lasen den Quellcode des MCP-Servers, ohne ihn auszuführen. In einem separaten Test in Headless Chromium speicherten wir einen Kreis und ein Rechteck auf verschiedenen Zeichenflächen und öffneten die Datei in einer frischen Sitzung erneut. Wir exportierten jede Zeichenfläche als PNG und als SVG. In diesem CMYK-Dokument wirkten manche Farbfelder in der Auswahl blau, lieferten aber in der gespeicherten Datei und in den Exporten andere Farben. In Headless Chrome nutzten wir Object > Create Gradient Mesh auf einem Rechteck, stellten drei Zeilen und drei Spalten ein, änderten die Farben von drei Punkten und verschoben den Mittelpunkt. Wir öffneten das Projekt in einer frischen Sitzung erneut und prüften das Gitter und seine Farben. Die exportierte SVG enthielt 113 Polygone und kein Verlaufsgitter.\n\nAußerdem öffneten wir HutsScene.ai aus Illustrator CC 23.1 direkt in VectorCraft 0.25.3 für das Web in Headless Chrome auf einem Mac. Wir verschoben die mittlere Hütte als Gruppe und machten die Bewegung rückgängig. VectorCraft meldete, dass ein Pinsel aus dem Bedienfeld Brushes weggelassen wurde. Im PNG-Export war der Schatten unter der vordersten Hütte etwas dunkler als im Bild von Illustrator. Wir öffneten eine .vectorcraft-Kopie erneut. Wir speicherten sie nicht wieder als .ai. Diese Prüfung zählte nicht für die SVG-Note."
     },
     "rev:vectorcraft:method[2][0]": {
       "h": "014aaba12576",
@@ -149,12 +149,12 @@
       "t": "Was Sie erwarten können"
     },
     "rev:vectorcraft:compat.table.row[0].c[0]": {
-      "h": "7c28b4a7a1c2",
-      "t": "Öffnet laut Entwicklern viele Dateien"
+      "h": "6ef2715db988",
+      "t": "Eine Datei geöffnet"
     },
     "rev:vectorcraft:compat.table.row[0].c[1]": {
-      "h": "207f270b481d",
-      "t": "VectorCraft öffnet .ai-Dateien, aber manche Pinsel und Effekte werden in einfache Formen umgewandelt."
+      "h": "1c32f4b42b5d",
+      "t": "Wir konnten eine Hütte als Gruppe verschieben. VectorCraft meldete, dass ein Pinsel nicht in das Bedienfeld Brushes übernommen wurde."
     },
     "rev:vectorcraft:compat.table.row[1].c[0]": {
       "h": "1a04355d2847",
@@ -233,8 +233,8 @@
       "t": "Kann VectorCraft meine .ai-Dateien öffnen?"
     },
     "rev:vectorcraft:qa[1][1]": {
-      "h": "18ff91e99fdf",
-      "t": "**Viele .ai-Dateien öffnen sich, sagen seine Macher**, obwohl manche Pinsel und Effekte zu einfachen Formen werden."
+      "h": "92c1ab7d4164",
+      "t": "**Probiere eine Kopie deiner Datei.** Wir öffneten eine .ai-Zeichnung direkt, verschoben eine Hütte und machten die Bewegung rückgängig. VectorCraft ließ einen Pinsel aus dem Bedienfeld Brushes weg. Die Entwickler weisen darauf hin, dass manche Pinsel und Effekte zu einfachen Formen werden können."
     },
     "rev:vectorcraft:qa[1][2]": {
       "h": "8e7a3e1e28ab",
@@ -289,8 +289,8 @@
       "t": "Inkscape"
     },
     "rev:vectorcraft:note:open-ai-files": {
-      "h": "319df4038150",
-      "t": "VectorCraft öffnet viele .ai-Dateien. Manche Pinsel und Effekte werden in einfache Formen umgewandelt."
+      "h": "4f7474a08642",
+      "t": "In der von uns getesteten .ai-Zeichnung konnten wir eine Gruppe verschieben. VectorCraft ließ einen Pinsel aus dem Bedienfeld Brushes weg."
     },
     "rev:vectorcraft:note:save-an-ai-file-someone-else-can-edit": {
       "h": "5d4dc2fd6f0e",

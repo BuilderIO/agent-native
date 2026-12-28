@@ -61,8 +61,8 @@
       "t": "在这里制作好徽标或海报后，客户用 Illustrator 打开时，**有多少图稿仍可编辑**？alpha 版本够稳定，能用于付费项目吗？"
     },
     "rev:vectorcraft:v.good[0]": {
-      "h": "09d09dacb4b1",
-      "t": "**内置了原生 .ai 导入。** VectorCraft 表示能打开许多 Illustrator 文件，不过我们还没有测试这一点。"
+      "h": "f624030f515e",
+      "t": "**我们可以直接编辑 Illustrator 绘图。** 我们打开了原始 .ai 文件，移动了一座小屋并撤销了移动。"
     },
     "rev:vectorcraft:v.good[1]": {
       "h": "324fa3493a4c",
@@ -109,8 +109,8 @@
       "t": "Illustrator 是自身格式的基准，因此兼容性显示为“原生格式”。总体评分不计入这一项。"
     },
     "rev:vectorcraft:method[1][0]": {
-      "h": "aa08bc46c4a9",
-      "t": "我们在网页版 VectorCraft 0.25.3 中对一张宽 2,000 像素的蝴蝶图片测试了 16 色 Image Trace 和 Expand。在 SVG 中，我们用 Direct Selection 移动一个锚点，相邻曲线也随之移动。在 Separations Preview 中，我们可以只以灰度查看青色油墨。我们没有打印这幅图。关于 .ai 支持的信息来自开发团队文档，我们阅读了 MCP 服务器源码但未运行。在无头 Chromium 的另一项测试中，我们在不同画板上保存了一个圆形和一个矩形，并在新会话中重新打开文件，将每块画板分别导出为 PNG 和 SVG。在这个 CMYK 文档中，有些色板在拾色器中呈蓝色，但在保存的文件和导出结果中变成了其他颜色。在无头 Chrome 中，我们对一个矩形使用了 Object > Create Gradient Mesh，设置了三行三列，修改了三个点的颜色并移动了中心点。我们在新会话中重新打开项目，检查了网格及其颜色。导出的 SVG 包含 113 个多边形，没有渐变网格。"
+      "h": "eeb11c439b9d",
+      "t": "我们在网页版 VectorCraft 0.25.3 中对一张 2,000 像素宽的蝴蝶图片试用了 16 色 Image Trace 和 Expand。在一个 SVG 中，我们用 Direct Selection 移动了一个锚点，相邻曲线随之移动。在 Separations Preview 中，我们可以以灰度单独查看青色油墨。我们没有打印该绘图。我们阅读了 MCP 服务器源码但没有运行它。在无头 Chromium 的另一项测试中，我们将一个圆和一个矩形保存在不同画板上，并在新会话中重新打开文件，将每个画板分别导出为 PNG 和 SVG。在这个 CMYK 文档中，部分色板在取色器里呈蓝色，但在保存的文件和导出结果中变成了其他颜色。在无头 Chrome 中，我们对一个矩形使用了 Object > Create Gradient Mesh，设置了三行三列，更改了三个点的颜色并移动了中心点。我们在新会话中重新打开项目，检查了网格及其颜色。导出的 SVG 包含 113 个多边形，没有渐变网格。\n\n我们还在 Mac 上的无头 Chrome 中，用网页版 VectorCraft 0.25.3 直接打开了来自 Illustrator CC 23.1 的 HutsScene.ai。我们将中间的小屋作为编组移动并撤销了移动。VectorCraft 报告称 Brushes 面板中遗漏了一支画笔。在其导出的 PNG 中，最近小屋下方的阴影比 Illustrator 图像中略深。我们重新打开了一份 .vectorcraft 副本，没有将其存回 .ai。这项检查不计入 SVG 评分。"
     },
     "rev:vectorcraft:method[2][0]": {
       "h": "014aaba12576",
@@ -149,12 +149,12 @@
       "t": "需要注意的情况"
     },
     "rev:vectorcraft:compat.table.row[0].c[0]": {
-      "h": "7c28b4a7a1c2",
-      "t": "开发者称可打开许多文件"
+      "h": "6ef2715db988",
+      "t": "打开了一个文件"
     },
     "rev:vectorcraft:compat.table.row[0].c[1]": {
-      "h": "207f270b481d",
-      "t": "VectorCraft 可以打开 .ai 文件，但部分画笔和效果会变成普通形状。"
+      "h": "1c32f4b42b5d",
+      "t": "我们可以将一座小屋作为编组移动。VectorCraft 报告称 Brushes 面板中遗漏了一支画笔。"
     },
     "rev:vectorcraft:compat.table.row[1].c[0]": {
       "h": "1a04355d2847",
@@ -233,8 +233,8 @@
       "t": "VectorCraft 能打开我的 .ai 文件吗？"
     },
     "rev:vectorcraft:qa[1][1]": {
-      "h": "18ff91e99fdf",
-      "t": "**开发方表示许多 .ai 文件都能打开**，不过有些笔刷和效果会变成普通形状。"
+      "h": "92c1ab7d4164",
+      "t": "**请用文件副本尝试。** 我们直接打开了一幅 .ai 绘图，移动了一座小屋并撤销了移动。VectorCraft 遗漏了 Brushes 面板中的一支画笔。其开发者提醒，部分画笔和效果可能会变成普通形状。"
     },
     "rev:vectorcraft:qa[1][2]": {
       "h": "8e7a3e1e28ab",
@@ -289,8 +289,8 @@
       "t": "Inkscape"
     },
     "rev:vectorcraft:note:open-ai-files": {
-      "h": "319df4038150",
-      "t": "VectorCraft 可以打开许多 .ai 文件。部分画笔和效果会变成普通形状。"
+      "h": "4f7474a08642",
+      "t": "在我们尝试的 .ai 绘图中，可以移动一个编组。VectorCraft 遗漏了 Brushes 面板中的一支画笔。"
     },
     "rev:vectorcraft:note:save-an-ai-file-someone-else-can-edit": {
       "h": "5d4dc2fd6f0e",
