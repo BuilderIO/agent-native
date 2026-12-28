@@ -63,7 +63,7 @@ export const autocad: GuideData = {
       {
         id: "dwg-files",
         name: "DWG files",
-        values: ["verified", "partial", "missing", "partial"],
+        values: ["verified", "missing", "missing", "partial"],
         note: "CADCraft’s documentation says its desktop app reads DWG files but can lose objects on save. CADCraft’s web app refused the DWG we tried to attach and suggested DXF. LibreCAD has a basic DWG importer, but none of our five files opened on Linux. QCAD Community on Linux couldn’t open any DWG we tried. QCAD reserves DWG for Professional.",
         sources: [
           "https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-Core/files/GUID-5692ECA7-091D-446B-B946-BC8FF893E296.htm",
@@ -229,7 +229,7 @@ export const autocad: GuideData = {
       {
         id: "linked-drawings",
         name: "Linked drawings",
-        values: ["verified", "partial", "missing", "partial"],
+        values: ["verified", "missing", "missing", "partial"],
         note: "AutoCAD can attach, reload and unload a drawing. CADCraft documents those commands for its desktop app, which forgets which drawings you unloaded when you close the file. In CADCraft’s web app, the DXF we tried to link opened in a second tab. Neither drawing listed a reference. QCAD reserves external references for Professional. LibreCAD copies an imported drawing into the file as a block, with no link back to the original.",
         sources: [
           "https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-Core/files/GUID-70599862-DF52-4291-B64B-8A4C45599F39.htm",
@@ -345,7 +345,7 @@ export const autocad: GuideData = {
     ],
   ],
   gridIntro:
-    "**CADCraft in Agent-Native can’t open DWG or load linked drawings.** Its scores for DWG, linked tables and linked drawings include the separate desktop app.\n\nQCAD requires Professional for DWG files, copies along a path, dimension styles, sheet viewports and linked drawings. These five tools earn half credit.\n\nFor simple 2D plans, start with layers, blocks, snaps and DXF.",
+    "**CADCraft in Agent-Native can’t open DWG or load linked drawings.** CADCraft’s own desktop app supports both, but saving a DWG can drop objects.\n\nQCAD requires Professional for DWG files, copies along a path, dimension styles, sheet viewports and linked drawings. These five tools earn half credit.\n\nFor simple 2D plans, start with layers, blocks, snaps and DXF.",
   takeaway:
     "**Keep AutoCAD if clients expect editable DWGs**, you model in 3D or you manage sheets across drawings. Even a DXF that looks right can come back with changed units, extra layers or missing page tabs.\n\nTry CADCraft for personal 2D plans that don’t need to go back to AutoCAD. DXF files are the way in from a browser, and closing a tab can lose unsaved edits because there’s no autosave.\n\nTry LibreCAD for single-sheet DXF work, especially if you reuse symbols or need a scaled PDF. One empty layout replaced both named sheets in our plan.\n\nTry QCAD Community for keyboard drafting if your team accepts DXF 2000. Both sheets in our saved DXF lost their plan images.",
   method:

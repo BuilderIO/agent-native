@@ -19,7 +19,7 @@ export const effectcraft: AppGuide = {
   description:
     "EffectCraft gives you layers, keyframes and a Graph Editor for free. See how it handles titles and transparent exports.",
   edition:
-    "December 2026 · We tested project files and exports in the 0.26.0 web edition Get installs, and more exports with the 0.27.0 Mac command-line tool",
+    "December 2026 · We tested project files and exports in the version you install here (0.26.0 for the web), and more exports with the 0.27.0 Mac command-line tool",
   performance: afterEffectsPerformance.summary,
   choice: "A free, open-source alternative to Adobe After Effects",
   reason:
@@ -269,7 +269,7 @@ export const effectcraft: AppGuide = {
         },
         {
           text: [
-            "The video underneath showed through a translucent bar in our title. We exported from the command line and combined the clips in FFmpeg. We haven’t tried this in the edition you install with Get.",
+            "The video underneath showed through a translucent bar in our title. We exported from the command line and combined the clips in FFmpeg. We haven’t tried this in the version you install here.",
           ],
         },
       ],
@@ -291,10 +291,10 @@ export const effectcraft: AppGuide = {
     good: [
       "**You can shape the movement of a title.** Easy Ease and a Graph Editor let you adjust how a layer speeds up and slows down.",
       "**You can use it where After Effects isn’t an option.** It opens in a browser and runs on Linux, though one person on Linux had to wait for every drag. Another turned to it because their version of macOS is too old for the latest After Effects.",
-      "**A title can keep its transparent background.** ProRes 4444 exports from the command line can stay see-through over another clip, though we haven’t tried that in the edition Get installs.",
+      "**A title can keep its transparent background.** ProRes 4444 exports from the command line can stay see-through over another clip, though we haven’t tried that in the version you install here.",
     ],
     bad: [
-      "**MP4 export failed.** H.264 export failed every time we tried in the edition Get installs; ProRes worked, though it creates much larger files.",
+      "**MP4 export failed.** H.264 export failed every time we tried in the version you install here; ProRes worked, though it creates much larger files.",
       "**Your After Effects work doesn’t move over cleanly.** Relinking footage and saving either dropped video layers or left color bars back in After Effects in our projects, and After Effects plug-ins and .ffx presets don’t work.",
       "**Long renders need plenty of memory.** One person rendering on a graphics card saw video memory climb with every frame.",
     ],
@@ -311,7 +311,7 @@ export const effectcraft: AppGuide = {
       "EffectCraft supports JavaScript expressions such as wiggle and loopOut, though one reviewer’s first wiggle broke a layer and had to be rewritten.",
     cameras: "EffectCraft has cameras and lights for 3D layers.",
     keying: "EffectCraft includes a green-screen keyer.",
-    mp4: "H.264 MP4 export failed every time we tried in the edition Get installs.",
+    mp4: "H.264 MP4 export failed every time we tried in the version you install here.",
     mattes:
       "Use a track matte to control which parts of another layer show through.",
     nesting: "You can put one composition inside another.",
@@ -330,7 +330,7 @@ export const effectcraft: AppGuide = {
     ],
     [
       "Does EffectCraft work in a browser?",
-      "**Yes. The browser edition is the one Get installs.** H.264 MP4 export failed every time we tried there, while ProRes worked.",
+      "**Yes. The browser edition is the one you install here.** H.264 MP4 export failed every time we tried there, while ProRes worked.",
       "About the browser version",
       "https://github.com/storytold/effectcraft/blob/main/docs/web.md",
     ],

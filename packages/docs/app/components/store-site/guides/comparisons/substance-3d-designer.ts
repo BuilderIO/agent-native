@@ -143,7 +143,7 @@ export const substance3dDesigner: GuideData = {
       {
         id: "adjust-in-painter",
         name: "Adjusting a material in a painting app",
-        values: ["verified", "partial", "partial"],
+        values: ["verified", "missing", "partial"],
         note: "Designer’s sliders work in Substance 3D Painter. MaterialCraft’s work in TextureCraft’s desktop app if both apps are installed, but the browser edition of TextureCraft only shows them. After reconnecting the color control in Material Maker, the bricks changed from yellow to blue. It crashed once on Linux, then worked on a rerun. We haven’t moved an adjustable material from Material Maker to another app.",
         sources: [
           "https://experienceleague.adobe.com/en/docs/substance-3d-designer/using/substance-graphs/manage-parameters/exposing-a-parameter",

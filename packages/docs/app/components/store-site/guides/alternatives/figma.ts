@@ -144,7 +144,7 @@ export const figmaAlternatives: AlternativesGuide = {
         ],
         bad: [
           "**A client sees a simpler prototype.** FigCraft 0.21.0’s web export lets you scroll a tall screen, but leaves out overlays and scrolling within part of a screen.",
-          "**Get leaves out the AI assistant.** You need FigCraft’s desktop app for the Agent tab.",
+          "**The version you install here has no AI assistant.** You need FigCraft’s own desktop app for that.",
           "**Your Figma plugins won’t run.** FigCraft has only a small plugin system of its own, so Figma plugins can’t come with you.",
         ],
         quotes: [

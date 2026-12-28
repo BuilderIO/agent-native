@@ -66,7 +66,7 @@ export const filmcraft: AppGuide = {
     ],
   },
   headline: "What will feel familiar from Premiere Pro?",
-  body: "**Your basic cutting habits carry over.** The source clip and your edit sit side by side above the timeline, as they do in Premiere, and the keys you use to trim, such as Q and W, are the same. A clip’s effect settings open in a tab beside its source, as pictured here.\n\n**You won’t wait long to find a shot.** In the Mac app you barely wait for the picture as you jump around an HD edit. We haven’t timed the web edition Get installs.",
+  body: "**Your basic cutting habits carry over.** The source clip and your edit sit side by side above the timeline, as they do in Premiere, and the keys you use to trim, such as Q and W, are the same. A clip’s effect settings open in a tab beside its source, as pictured here.\n\n**You won’t wait long to find a shot.** In the Mac app you barely wait for the picture as you jump around an HD edit. We haven’t timed the version you install here.",
   result:
     "**A 4K export can fail without leaving a file.** FilmCraft stopped twice while we worked with 4K clips, once at the end of an export, though another export with the same settings worked.",
   snag: "**We haven’t cut a full film by hand in FilmCraft**, or tested how it recovers after a crash.",

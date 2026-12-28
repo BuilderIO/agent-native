@@ -11,7 +11,7 @@ export const abletonLive: GuideData = {
       {
         id: "microphone",
         name: "Recording a microphone",
-        values: ["verified", "partial", "missing"],
+        values: ["verified", "missing", "missing"],
         note: "openDAW can record one only on its website.",
         sources: [
           "https://www.ableton.com/en/live/compare-editions/",
@@ -22,7 +22,7 @@ export const abletonLive: GuideData = {
       {
         id: "midi-keyboard",
         name: "Recording a MIDI keyboard",
-        values: ["verified", "partial", "verified"],
+        values: ["verified", "missing", "verified"],
         note: "Press F12 to record in Helio. openDAW can record a keyboard only on its website.",
         sources: [
           "https://www.ableton.com/en/live/compare-editions/",
@@ -99,7 +99,7 @@ export const abletonLive: GuideData = {
       {
         id: "takes",
         name: "Recording several takes to choose from",
-        values: ["verified", "partial", "missing"],
+        values: ["verified", "missing", "missing"],
         note: "Ableton Live lets you build one performance from the best parts of each take. openDAW keeps every take on its own track, and records only on its website.",
         sources: [
           "https://www.ableton.com/en/live/compare-editions/",
@@ -110,7 +110,7 @@ export const abletonLive: GuideData = {
       {
         id: "controller",
         name: "Knobs and pads on a MIDI controller",
-        values: ["verified", "partial", "missing"],
+        values: ["verified", "missing", "missing"],
         note: "In Ableton Live you can link a knob or pad to almost anything on screen. openDAW can do it only on its website. Helio passes knob and pad moves on to your instrument, but we found no way to link them to its own controls.",
         sources: [
           "https://www.ableton.com/en/manual/midi-and-key-remote-control/",

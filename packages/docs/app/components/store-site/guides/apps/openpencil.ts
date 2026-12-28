@@ -161,7 +161,7 @@ export const openpencil: AppGuide = {
         text: "Figma’s MCP guide",
         href: "https://github.com/figma/mcp-server-guide",
       },
-      ". OpenPencil’s local server needs the desktop app or a development setup. It doesn’t run in the web edition Get installs. We didn’t run either server.",
+      ". OpenPencil’s local server needs the desktop app or a development setup. It doesn’t run in the version you install here. We didn’t run either server.",
     ],
     [
       "We based the feature ratings on ",

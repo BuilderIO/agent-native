@@ -53,7 +53,7 @@ export const cadcraft: AppGuide = {
   snag: "**Arrows pointing to the same note can merge.**",
   comparison: "Features",
   tradeoff:
-    "**Keep AutoCAD if you manage sheets across several drawings.** CADCraft supports scaled views on individual sheets, but lacks AutoCAD’s Sheet Set Manager and eTransmit for collecting linked files.\n\nScores for DWG, linked tables and linked drawings include CADCraft’s desktop app. The app you get here can’t attach linked drawings.",
+    "**Keep AutoCAD if you manage sheets across several drawings.** CADCraft supports scaled views on individual sheets, but lacks AutoCAD’s Sheet Set Manager and eTransmit for collecting linked files.\n\nThe version you install here can’t open DWG files or attach linked drawings. CADCraft’s own desktop app supports both, but saving a DWG can drop objects.",
   performance: autocadPerformance.summary,
   compatibility: {
     heading: "Can a colleague carry on in AutoCAD?",

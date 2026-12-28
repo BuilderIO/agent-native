@@ -141,7 +141,7 @@ export const word: GuideData = {
       {
         id: "pdf-export",
         name: "PDF export",
-        values: ["verified", "partial", "verified", "verified", "verified"],
+        values: ["verified", "missing", "verified", "verified", "verified"],
         note: "WordCraft’s Mac app exported our short document to PDF. In the web edition, PDF export did nothing for our document, though saving as .docx worked. For GenOffice Docs, we made PDFs with its command-line tool.",
         sources: [
           "https://support.microsoft.com/en-us/word/word-features-comparison-word-for-the-web-vs-desktop",
@@ -207,7 +207,7 @@ export const word: GuideData = {
       {
         id: "compare-drafts",
         name: "Compare two drafts",
-        values: ["verified", "partial", "verified", "verified", "verified"],
+        values: ["verified", "missing", "verified", "verified", "verified"],
         note: "Useful when someone edits a copy without tracking changes. WordCraft’s desktop app does this. The Agent-Native version can’t open a second file to compare.",
         sources: [
           "https://support.microsoft.com/en-gb/word/compare-document-differences-using-the-legal-blackline-option",

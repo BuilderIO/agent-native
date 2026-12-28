@@ -68,7 +68,7 @@ export const figma: GuideData = {
       {
         id: "live-editing",
         name: "Editing together live",
-        values: ["verified", "partial", "partial", "verified"],
+        values: ["verified", "missing", "missing", "verified"],
         note: "FigCraft calls its live sessions a preview. People join with a code and no account. In OpenPencil’s own version, guests can edit from a link without an account while someone with the file is online. The Agent-Native versions of FigCraft and OpenPencil don’t support live sessions. FigCraft has a Share button, but it can’t reach the server a session needs. Agent-Native Design’s release notes say edits from other people show up in an open design. We haven’t tried a live session in any of the free apps.",
         sources: [
           help + "360040531773-Share-files-and-prototypes",
@@ -104,7 +104,7 @@ export const figma: GuideData = {
       {
         id: "libraries",
         name: "Shared libraries",
-        values: ["verified", "partial", "partial", "missing"],
+        values: ["verified", "missing", "partial", "missing"],
         note: "A shared library lets every file use the same buttons and styles. FigCraft shares one through a server, without team accounts. In OpenPencil, other people can use yours only through storage you set up or its cloud service. The Agent-Native versions leave this out. FigCraft’s shows the library controls, but it can’t connect to a server. OpenPencil’s keeps libraries on your own computer. Agent-Native Design has no library to share parts between designs.",
         sources: [
           help + "360025508373-Publish-a-library",
@@ -164,7 +164,7 @@ export const figma: GuideData = {
       {
         id: "ai",
         name: "Built-in AI assistant",
-        values: ["verified", "partial", "verified", "verified"],
+        values: ["verified", "missing", "verified", "verified"],
         note: "Figma’s AI has a credit limit, and so does the AI included with Agent-Native Design. FigCraft’s desktop app has an Agent tab, but its browser version and Agent-Native version don’t. OpenPencil has an AI chat, and its cloud plans include AI credits. We haven’t tried these assistants. Agent-Native Design’s agent works in the same window.",
         sources: [
           pricing,
@@ -176,7 +176,7 @@ export const figma: GuideData = {
       {
         id: "own-ai",
         name: "Use your own AI account",
-        values: ["partial", "partial", "verified", "verified"],
+        values: ["partial", "missing", "verified", "verified"],
         note: "You can connect an outside AI agent to edit Figma designs. We couldn’t confirm that you can use your own account with Figma’s built-in AI. FigCraft’s desktop app connects to an AI account you already pay for. The web edition has no assistant behind its Agent settings, and connecting an account is untested. OpenPencil works with your own AI account too. Agent-Native Design’s release notes say you can use your own AI key, and you can also reach it from Claude, ChatGPT or Codex.",
         sources: [
           "https://developers.figma.com/docs/figma-mcp-server/write-to-canvas/",

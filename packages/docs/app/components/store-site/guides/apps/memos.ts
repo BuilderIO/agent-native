@@ -254,7 +254,7 @@ export const memos: AppGuide = {
     ],
     [
       "Do I need a server for Memos?",
-      "**Your own computer can run Memos.** Install it with Docker or start the program yourself.\n\nThe version Get installs needs no setup but keeps your notes on one Mac. Check Downloads after exporting, because the ZIP file may never arrive.",
+      "**Your own computer can run Memos.** Install it with Docker or start the program yourself.\n\nThe version you install here needs no setup but keeps your notes on one Mac. Check Downloads after exporting, because the ZIP file may never arrive.",
       "Memos in Apps & Mods",
       "https://www.agent-native.com/apps/store/memos/",
     ],

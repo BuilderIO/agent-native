@@ -39,7 +39,7 @@ export const drawdb: AppGuide = {
       "**Be careful with private designs.** Opening Share can put a copy online. Send a file directly if you need to control who sees it.",
       "**Free diagrams stay in one browser.** Clearing its data can erase your work. Keep a project file of your own and avoid editing the same diagram in two tabs.",
       "**Imports can lose tables and views.** Many DBML files didn’t open, and a PostgreSQL file’s tables came through without the view.",
-      "**Large imports can freeze the page.** The public app stopped responding after the diagram appeared, then recovered; we didn’t check for this pause in the version Get installs.",
+      "**Large imports can freeze the page.** The public app stopped responding after the diagram appeared, then recovered; we didn’t check for this pause in the version you install here.",
     ],
   },
   window: {
@@ -84,7 +84,7 @@ export const drawdb: AppGuide = {
           app: "Own-app design after a column rename",
           cells: [
             { status: "partial", text: "1 of 20 complete" },
-            "Most designs failed to open in the edition Get installs, wouldn’t reopen after saving, or lost empty-text defaults (5 didn’t open, 2 wouldn’t reopen, and 12 lost empty-text defaults).",
+            "Most designs failed to open in the version you install here, wouldn’t reopen after saving, or lost empty-text defaults (5 didn’t open, 2 wouldn’t reopen, and 12 lost empty-text defaults).",
           ],
         },
         {
@@ -111,10 +111,10 @@ export const drawdb: AppGuide = {
     "We used drawDB’s web editor without signing in. We tried a made-up database, a separate DBML file with notes and a PostgreSQL file with a view.",
   method: [
     [
-      "Of 20 designs from our apps, five failed to open in the edition Get installs, including all four designs with links.",
+      "Of 20 designs from our apps, five failed to open in the version you install here, including all four designs with links.",
     ],
     [
-      "In all six checks of public drawDB 1.9.0, the app paused for about 22 seconds after importing the large diagram and recovered without crashing. We don’t know why, and we didn’t repeat this check in the modified version Get installs.",
+      "In all six checks of public drawDB 1.9.0, the app paused for about 22 seconds after importing the large diagram and recovered without crashing. We don’t know why, and we didn’t repeat this check in the modified version you install here.",
     ],
     [
       "For dbdiagram.io’s features, we used its documentation, pricing page and user reports, and tried its automatic layout ourselves.",
@@ -213,7 +213,7 @@ export const drawdb: AppGuide = {
             {
               label: "drawDB, empty default",
               src: "/store-preview/guides/drawdb-review/empty-default-drawdb.webp",
-              alt: "Our small made-up books table in the drawDB edition Get installs, with the settings for the note column open and the Default field empty",
+              alt: "Our small made-up books table in the drawDB version you install here, with the settings for the note column open and the Default field empty",
               width: 1440,
               height: 900,
             },

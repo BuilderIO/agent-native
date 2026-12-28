@@ -29,7 +29,7 @@ export const opendaw: AppGuide = {
     ],
     bad: [
       "**Your VST plug-ins won’t load.** openDAW runs browser WebCLAP plug-ins instead, so export those parts from Live as audio or choose new sounds.",
-      "**Recording works only on the website.** The edition you install with Get can’t hear a microphone or a MIDI keyboard.",
+      "**Recording works only on the website.** The version you install here can’t hear a microphone or a MIDI keyboard.",
       "**Big songs can be slow.** Changing or exporting a very dense song on the website took long enough to interrupt your work.",
     ],
   },
@@ -82,7 +82,7 @@ export const opendaw: AppGuide = {
     },
   },
   takeaway:
-    "**Choose openDAW for beats and arrangements built around its own instruments**, especially if you’re starting out and don’t own plug-ins.\n\nMost people should use the openDAW website. The edition you install with Get needs developer tools and can’t record a microphone or MIDI keyboard.\n\n**Keep Ableton Live if you rely on VST plug-ins or assemble a vocal from several takes.**",
+    "**Choose openDAW for beats and arrangements built around its own instruments**, especially if you’re starting out and don’t own plug-ins.\n\nMost people should use the openDAW website. The version you install here needs developer tools and can’t record a microphone or MIDI keyboard.\n\n**Keep Ableton Live if you rely on VST plug-ins or assemble a vocal from several takes.**",
   method: [
     [
       "Ableton Live is the reference for its own format, so its Compatibility says Native. Overall leaves it out.",
@@ -166,7 +166,7 @@ export const opendaw: AppGuide = {
       blocks: [
         {
           text: [
-            "**Save it as a project bundle (.odb).** The notes stay editable, and you can do it on the website or in the edition you install with Get.",
+            "**Save it as a project bundle (.odb).** The notes stay editable, and you can do it on the website or in the version you install here.",
           ],
         },
         {
@@ -176,7 +176,7 @@ export const opendaw: AppGuide = {
         },
         {
           text: [
-            "The website and the edition you install with Get keep separate libraries. We haven’t tried moving a bundle between them.",
+            "The website and the version you install here keep separate libraries. We haven’t tried moving a bundle between them.",
           ],
         },
       ],
@@ -245,19 +245,19 @@ export const opendaw: AppGuide = {
     ],
     [
       "Can openDAW use my MIDI keyboard or microphone?",
-      "**Only on the openDAW website**, which can use both. The edition you install with Get blocks them.",
+      "**Only on the openDAW website**, which can use both. The version you install here blocks them.",
       "Recording in openDAW",
       "https://opendaw.studio/manuals/recording",
     ],
     [
       "Does openDAW work without the internet?",
-      "**Yes, in the edition you install with Get.** It runs on your computer, with openDAW’s instruments and your own audio files, but leaves out online samples and cloud services.\n\nOne person who tried the website without a connection got a blank page.",
+      "**Yes, in the version you install here.** It runs on your computer, with openDAW’s instruments and your own audio files, but leaves out online samples and cloud services.\n\nOne person who tried the website without a connection got a blank page.",
       "What the Agent-Native version changes",
       "https://github.com/BuilderIO/agent-native/blob/c1660ce0f86150cbca547f63f038046b572691e9/mods/opendaw/SOURCE.md#L7",
     ],
     [
       "Can two people work on one song in openDAW?",
-      "**Yes, on the openDAW website**, in what it calls a live room. The edition you install with Get doesn’t have it.",
+      "**Yes, on the openDAW website**, in what it calls a live room. The version you install here doesn’t have it.",
       "Live rooms in openDAW",
       "https://opendaw.studio/manuals/live-rooms",
     ],

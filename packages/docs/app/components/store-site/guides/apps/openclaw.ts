@@ -47,7 +47,7 @@ export const openclaw: AppGuide = {
   snag: "We couldn’t find a similar editor in OpenClaw’s documentation. If you often make the final changes by hand, Manus is the better fit.",
   comparison: "Features: can OpenClaw replace Manus?",
   tradeoff:
-    "**The edition Get installs turns schedules and chat apps off; OpenClaw’s own download includes both.** Manus documents editing slides and websites in the app, but no comparable editor appears in OpenClaw’s guide.",
+    "**The version you install here turns schedules and chat apps off; OpenClaw’s own download includes both.** Manus documents editing slides and websites in the app, but no comparable editor appears in OpenClaw’s guide.",
   compatibility: {
     heading: "Can you bring your work from Manus?",
     table: {

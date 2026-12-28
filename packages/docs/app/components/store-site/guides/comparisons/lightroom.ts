@@ -259,7 +259,7 @@ export const lightroom: GuideData = {
       {
         id: "move-a-classic-catalog",
         name: "Bring in a Lightroom Classic catalog",
-        values: ["partial", "partial", "partial", "missing"],
+        values: ["partial", "missing", "partial", "missing"],
         note: "No app here brings everything. Lightroom leaves behind smart collections, folder structure and edit history. LightCraft's desktop app turns smart collections into ordinary albums, and edited photos can look different. darktable does not read a Classic catalog file. If Lightroom saved a small settings file (XMP) beside each photo, darktable reads the tags, ratings, color labels and some edits from it. Its makers warn that the look will differ. RawTherapee works with the original photo folders. We found no Lightroom catalog importer.",
         sources: [
           "https://helpx.adobe.com/lightroom/desktop/migrate-photos/migrate-to-lightroom-cc.html",

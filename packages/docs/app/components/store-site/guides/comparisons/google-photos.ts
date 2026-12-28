@@ -15,7 +15,7 @@ export const googlePhotos: GuideData = {
       {
         id: "automatic-phone-backup",
         name: "Automatic phone backup",
-        values: ["verified", "partial", "partial"],
+        values: ["verified", "missing", "partial"],
         note: "Google Photos and the full version of Immich can back up photos automatically on iPhone and Android once you turn on backup. In Immich, you choose which albums to include. Your phone can’t connect to the copy of Immich that Get installs. Ente Photos backs up selected phone albums in the background in original quality, but Ente says background sync is not currently consistent on iOS and some Android phones, and a large first iPhone backup may need the app kept open.",
         sources: [
           "https://support.google.com/photos/answer/6193313?hl=en",
@@ -37,7 +37,7 @@ export const googlePhotos: GuideData = {
       {
         id: "search-by-what-s-in-the-photo",
         name: "Search by what’s in the photo",
-        values: ["verified", "partial", "verified"],
+        values: ["verified", "missing", "verified"],
         note: "Type “beach” or “red car” in Google Photos or in Ente Photos. The Agent-Native version of Immich has this turned off, so you need the full version. Typing works in Ente Photos Magic search in the phone and desktop apps, once you turn on its recognition features in Settings and let them finish going through your photos. It is not in the web app.",
         sources: [
           "https://support.google.com/photos/answer/15235862?hl=en",
@@ -48,7 +48,7 @@ export const googlePhotos: GuideData = {
       {
         id: "group-photos-by-face",
         name: "Group photos by face",
-        values: ["verified", "partial", "verified"],
+        values: ["verified", "missing", "verified"],
         note: "Google doesn’t offer this in every region. The Agent-Native version of Immich has this turned off, so you need the full version. Ente Photos groups similar faces in its phone and desktop apps once you turn on its recognition features and let them finish going through your photos, then lets you name each person. It is not in the web app.",
         sources: [
           "https://support.google.com/photos/answer/6128838?hl=en",
@@ -59,7 +59,7 @@ export const googlePhotos: GuideData = {
       {
         id: "albums-that-several-people-add-to",
         name: "Albums that several people add to",
-        values: ["verified", "partial", "verified"],
+        values: ["verified", "missing", "verified"],
         note: "In the full version of Immich, people you invite as editors can add photos. You can also let guests upload through a link. The copy that Get installs doesn’t accept connections from other devices. Ente Photos lets collaborators add photos to a shared album, and a public link can allow adding photos too.",
         sources: [
           "https://support.google.com/photos/answer/6131416?hl=en",
@@ -103,7 +103,7 @@ export const googlePhotos: GuideData = {
       {
         id: "map-of-where-photos-were-taken",
         name: "Map of where photos were taken",
-        values: ["verified", "partial", "verified"],
+        values: ["verified", "missing", "verified"],
         note: "Google’s map is in the phone app, not on the website. The Agent-Native version of Immich has its map turned off, so you need the full version. Ente Photos shows photos with location data on a map in its phone, desktop and web apps.",
         sources: [
           "https://support.google.com/photos/answer/6153599?hl=en&co=GENIE.Platform%3DAndroid",

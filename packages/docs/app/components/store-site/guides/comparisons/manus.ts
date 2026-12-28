@@ -56,7 +56,7 @@ export const manus: GuideData = {
       {
         id: "schedules",
         name: "Run work on a schedule",
-        values: ["verified", "partial", "verified"],
+        values: ["verified", "missing", "verified"],
         note: "The free Manus plan allows two schedules. OpenClaw from its own site can run scheduled tasks. The Agent-Native version has schedules turned off. Hermes Agent schedules work automatically, at times you set.",
         sources: [
           "https://manus.im/docs/automations",
@@ -67,7 +67,7 @@ export const manus: GuideData = {
       {
         id: "chat-apps",
         name: "Take requests from chat apps",
-        values: ["verified", "partial", "verified"],
+        values: ["verified", "missing", "verified"],
         note: "Manus takes requests from Telegram, Slack and email. OpenClaw from its own site can take requests from chat apps. The Agent-Native version of OpenClaw has chat apps turned off. Hermes Agent takes requests from Telegram, Discord, Slack, WhatsApp, Signal and email.",
         sources: [
           "https://manus.im/blog/manus-agents-telegram",

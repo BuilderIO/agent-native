@@ -25,7 +25,7 @@ export const hyperframes: AppGuide = {
   headline: "How different is HyperFrames from After Effects?",
   body: "**Expect to learn a new way of working, unless you already build web pages.** There’s a preview and a timeline, but the web page behind them is the real project.\n\nIf you don’t know HTML, an AI agent can make the changes.\n\n**HyperFrames fits videos you make again and again.** Compositing work stays in After Effects.",
   result:
-    "**Plan to export from the command line.** That gave us working MP4s.\n\nIn the editor you install with Get, export failed on a Mac because it couldn’t find or download Chrome.",
+    "**Plan to export from the command line.** That gave us working MP4s.\n\nIn the version you install here, export failed on a Mac because it couldn’t find or download Chrome.",
   snag: "**You’ll also need FFmpeg and a browser** for command-line exports. If you’ve never used a terminal, ask an AI agent to set them up.",
   comparison: "Features",
   tradeoff:
@@ -61,7 +61,7 @@ export const hyperframes: AppGuide = {
           app: "Project out as MP4 (command line)",
           cells: [
             { status: "partial", text: "Works; editor export failed" },
-            "You’ll need FFmpeg and a browser. **Export failed on a Mac** in the editor you install with Get.",
+            "You’ll need FFmpeg and a browser. **Export failed on a Mac** in the version you install here.",
           ],
         },
       ],
@@ -200,7 +200,7 @@ export const hyperframes: AppGuide = {
       "After Effects is the reference for its own format, so its Compatibility says Native. Overall leaves it out.",
     ],
     [
-      "We checked HyperFrames features against its documentation and source code. We rendered short MP4s with its command-line tool and tried MP4 export twice in the editor Get installs, version 0.10.42, on a Mac. Both tries failed because it couldn’t find Chrome or download its own copy.",
+      "We checked HyperFrames features against its documentation and source code. We rendered short MP4s with its command-line tool and tried MP4 export twice in the version you install here, version 0.10.42, on a Mac. Both tries failed because it couldn’t find Chrome or download its own copy.",
     ],
     [
       "For After Effects projects, we scanned the 762 installed files of version 0.10.42 on Ubuntu 24.04.5 (x86_64) and found no .aep importer, checked that FFmpeg has no .aep reader, and opened the Studio editor, whose Assets import accepts only video, image, audio and fonts. That covers the command-line version and the Studio editor it opens, not the separate desktop app.",
@@ -233,7 +233,7 @@ export const hyperframes: AppGuide = {
     easing:
       "Use easing presets or the speed curve in the editor, or set the timing in code.",
     cameras: "HyperFrames uses Three.js for camera moves.",
-    mp4: "HyperFrames made MP4s from the command line. In the editor you install with Get, export failed on a Mac because it couldn’t find or download Chrome.",
+    mp4: "HyperFrames made MP4s from the command line. In the version you install here, export failed on a Mac because it couldn’t find or download Chrome.",
     presets:
       "HyperFrames has ready-made titles, transitions and effects. It can’t load After Effects .ffx presets.",
     "plug-ins":

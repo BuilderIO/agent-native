@@ -91,7 +91,7 @@ export const onenote: GuideData = {
       {
         id: "record-audio",
         name: "Record sound in your notes",
-        values: ["verified", "partial", "partial"],
+        values: ["verified", "missing", "partial"],
         sources: [
           "https://td.byui.edu/TDClient/79/ITHelpCenter/KB/ArticleDet?ID=11806",
           "https://github.com/AlienTechSoftware/notecraft/blob/v0.0.34/docs/gaps.md#L798-L816",
@@ -135,7 +135,7 @@ export const onenote: GuideData = {
       {
         id: "password",
         name: "Lock notes with a password",
-        values: ["verified", "partial", "missing"],
+        values: ["verified", "missing", "missing"],
         sources: [
           "https://github.com/obsidianmd/obsidian-help/blob/e985dd640686d3bc88bb70b7ed2a788b72eb38e4/en/Import%20notes/Import%20from%20Microsoft%20OneNote.md",
           "https://github.com/AlienTechSoftware/notecraft/blob/v0.0.34/docs/feature-parity.md?plain=1#L36",
@@ -158,7 +158,7 @@ export const onenote: GuideData = {
       {
         id: "take-out",
         name: "Take a whole notebook out",
-        values: ["partial", "partial", "partial"],
+        values: ["partial", "missing", "partial"],
         sources: [
           "https://support.microsoft.com/en-us/office/export-and-import-onenote-notebooks-a4b60da5-8f33-464e-b1ba-b95ce540f309",
           "https://github.com/AlienTechSoftware/notecraft",

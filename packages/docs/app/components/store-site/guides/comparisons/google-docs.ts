@@ -143,7 +143,7 @@ export const googleDocs: GuideData = {
       {
         id: "pdf-export",
         name: "PDF export",
-        values: ["verified", "partial", "verified", "verified", "verified"],
+        values: ["verified", "missing", "verified", "verified", "verified"],
         note: "WordCraft’s Mac app exported a short document to PDF. The web edition saved the same document as .docx but did nothing when we tried to export it to PDF. GenOffice Docs PDFs came from its command-line tool.",
         sources: [
           "https://support.google.com/a/users/answer/9299931",
@@ -236,7 +236,7 @@ export const googleDocs: GuideData = {
       {
         id: "compare-drafts",
         name: "Compare two drafts",
-        values: ["verified", "partial", "verified", "verified", "verified"],
+        values: ["verified", "missing", "verified", "verified", "verified"],
         note: "Useful when someone edits a copy without suggesting changes. WordCraft’s desktop app does this. The Agent-Native version can’t open a second file to compare.",
         sources: [
           "https://support.google.com/docs/answer/18512262",

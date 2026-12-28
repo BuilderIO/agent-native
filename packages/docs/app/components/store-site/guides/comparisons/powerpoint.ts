@@ -31,7 +31,7 @@ export const powerpoint: GuideData = {
       {
         id: "pictures-and-charts",
         name: "Add pictures and charts",
-        values: ["verified", "partial", "partial", "verified"],
+        values: ["verified", "partial", "missing", "verified"],
         note: "PowerPoint for Mac lets you insert pictures and charts, and the chart updates when you edit its numbers. DeckCraft inserts pictures and charts, but editing a chart’s data is only partly done. Open Slide’s terminal version inserts pictures, and its charts are written as code. Inserting pictures is turned off in the Agent-Native version.",
         sources: [
           "#scoring",

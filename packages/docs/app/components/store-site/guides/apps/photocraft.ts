@@ -33,7 +33,7 @@ export const photocraft: AppGuide = {
     bad: [
       "**Users report crashes while editing**, including when merging layers. Some also report slow menus and adjustments.",
       "**Cutouts and big removals take handwork.** A small star disappeared cleanly, but removing a bus left a rough patch to repair with the Clone Stamp.",
-      "**Fast strokes can look jagged in the Mac app.** A small hard brush left corners in tight loops. A quick curve in the web edition looked smooth.",
+      "**Fast strokes can look jagged in the Mac app.** A small hard brush left corners in tight loops. A quick curve in the web edition looked smooth. In the version you install here, the brush size and hardness controls didn’t change the stroke.",
     ],
   },
   edition: "Reviewed December 2026 · Early alpha",
@@ -170,7 +170,7 @@ export const photocraft: AppGuide = {
         },
         {
           text: [
-            "In the web edition you get here, a fast mouse stroke looked smooth. Changing the brush settings didn’t change the line, so we couldn’t compare hard and soft brushes there.",
+            "In the version you install here, a fast mouse stroke looked smooth, but **changing the brush size or hardness didn’t change the line**.",
           ],
         },
       ],
