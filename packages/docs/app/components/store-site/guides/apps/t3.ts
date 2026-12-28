@@ -15,7 +15,7 @@ export const t3: AppGuide = {
   description:
     "T3 Code brings your coding agents into one inbox. You can follow their work from your phone, but your computer has to stay on.",
   intro:
-    "T3 Code is a free inbox for coding agents, with phone apps to check in from away. Agent-Native Desktop, which we make, is built on T3 Code. **What keeps the work going once you close your laptop?**",
+    "T3 Code is a free inbox for coding agents, with phone apps to check in from away. **What keeps the work going once you close your laptop?**",
   verdict: {
     intro:
       "Separate coding jobs in **T3 Code** can change the same files. Choose a new worktree to keep edits apart.",
