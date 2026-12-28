@@ -581,8 +581,8 @@
       "t": "dbdiagram.io 사용자 한 명은 내보내려면 로그인해야 한다고 전했습니다. drawDB에서는 계정 없이 PNG를 저장할 수 있었습니다."
     },
     "rev:drawdb:story:share.clip.alt": {
-      "h": "a531c3f8988c",
-      "t": "drawDB의 Export as 메뉴에서는 항공편 데이터베이스를 위한 DBML 옵션을 열 수 있습니다."
+      "h": "2c5073bba096",
+      "t": "루프백의 셀프 호스팅 drawDB 1.9.0에서 airlines, airports, flights 합성 항공편 다이어그램을 보여주며 File과 Export as가 DBML이 강조된 하위 메뉴를 열고, Escape와 빈 캔버스 클릭으로 메뉴가 닫혀 내보내기를 실행하지 않고 다이어그램으로 돌아갑니다"
     },
     "rev:drawdb:story:sql.clip.alt": {
       "h": "56caf2e9145a",

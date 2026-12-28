@@ -3618,3 +3618,7 @@ guides/memos/memos-capture-and-platforms.webp
 guides/graphviz-review/graphviz-exact.mp4
 guides/graphviz-review/graphviz-exact.webp
   Graphviz Online with a fictional circular routes graph; the neato engine pins HillStation with a coordinate. Captured frame by frame and sped up.
+
+guides/drawdb/drawdb-share.mp4
+guides/drawdb/drawdb-share.webp
+  Self-hosted drawDB 1.9.0 on loopback with a synthetic flights diagram; Export as DBML is highlighted and never triggered, so no file is downloaded.
