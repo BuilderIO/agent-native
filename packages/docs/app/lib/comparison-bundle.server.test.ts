@@ -43,11 +43,11 @@ it("extracts the trials and speed explanations that each comparison uses", () =>
 });
 
 it("requires a current local explanation for a grade borrowed from another comparison", async () => {
-  const slug = "miro";
+  const slug = "lucidchart";
   const locale = "de-DE";
   const source = bundles.loadGuideI18n(locale, "comparison", slug);
   assert(source);
-  const key = "cmp:miro:speed[Excalidraw]";
+  const key = "cmp:lucidchart:speed[Excalidraw]";
   const note = comparisonBundleInput(slug).speedNotes.Excalidraw;
   assert(typeof note === "string" && note.length > 0);
   const translated = "Der Test verglich Excalidraw mit tldraw.";
@@ -60,7 +60,7 @@ it("requires a current local explanation for a grade borrowed from another compa
       const page = await loader({
         params: { slug, locale },
         request: new Request(
-          "https://www.agent-native.com/de-de/apps/alternatives/miro/",
+          "https://www.agent-native.com/de-de/apps/alternatives/lucidchart/",
         ),
       });
       assert("title" in page);

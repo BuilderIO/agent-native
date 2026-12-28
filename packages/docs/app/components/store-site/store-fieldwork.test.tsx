@@ -392,7 +392,6 @@ it("grades the three web editors together on the picture board", () => {
   ).toContain("560 pictures");
 });
 
-// oracle-change: OmniGraffle now grades Excalidraw from the Mac test with both.
 it("uses the sticky-note board for Miro and the Excalidraw review", () => {
   const guide = alternatives.find((page) => page.slug === "miro");
   const review = reviews.find((item) => item.id === "excalidraw");
