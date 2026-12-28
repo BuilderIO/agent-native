@@ -117,8 +117,8 @@
       "t": "我们让 AI 模型评估了截图。第一轮结束后，我们确定了如何处理这些图片、设置和标记，然后让其他 AI 模型重新评估受影响文件在 MarkText 和 Typora 中的显示，且不提供此前的结果。对于 MarkText 保存后再用 Typora 打开的副本，我们只统计发生变化的内容。"
     },
     "rev:marktext:method[5][0]": {
-      "h": "3e729f4cca5b",
-      "t": "我们没有 Word 文档的自有测试结果。在一次单独的 MarkText 0.24.0 Linux 运行中, 我们把一行表格行上移后又拖回来, 但我们没有测试拖动列。我们检查了 Linux PDF 的文本。对于版式检查, 我们从源码构建了 MarkText 0.24.0, 因为官方 Mac 下载打开后没有窗口。我们检查了 592 页中的 12 页。这本书没有图片、表格或代码。拼写检查没有标出我们故意写错的两个词, 我们也无法找出原因, 所以在依赖它之前请在你自己的电脑上试用。"
+      "h": "0834cab61cb0",
+      "t": "在另一台 Mac 上，我们使用 MarkText 0.24.0 配合 Pandoc 3.15 导出了一个简短的 Markdown 文件，并检查了 .docx 文件内部的文档结构（标题样式、段落文本和列表编号），未检查在 Word 中的排版。在一次单独的 MarkText 0.24.0 Linux 运行中, 我们把一行表格行上移后又拖回来, 但我们没有测试拖动列。我们检查了 Linux PDF 的文本。对于版式检查, 我们从源码构建了 MarkText 0.24.0, 因为官方 Mac 下载打开后没有窗口。我们检查了 592 页中的 12 页。这本书没有图片、表格或代码。拼写检查没有标出我们故意写错的两个词, 我们也无法找出原因, 所以在依赖它之前请在你自己的电脑上试用。"
     },
     "rev:marktext:method[6][0]": {
       "h": "bd7ed6060681",
@@ -213,8 +213,8 @@
       "t": "MarkText 能保存为 PDF 或 Word 文档吗？"
     },
     "rev:marktext:story:export-in-marktext.body": {
-      "h": "4decc92f6e09",
-      "t": "**MarkText 可以将一本长书导出为 PDF，但会省略页码。** 在 Linux 上，导出的文字与原书逐字一致。在 Mac 上，我们使用的是从源码构建的副本。其 592 页 PDF 的前八页和后四页标题和段落都很干净，没有文字被截断。\n\n如果你需要页码，请选择 Typora。两个编辑器都需要一个免费的辅助工具 Pandoc 才能处理 Word 文件。我们尚未在任一编辑器中测试 Word 导出。"
+      "h": "05afeccbba93",
+      "t": "**MarkText 可以将一本长书导出为 PDF，但会省略页码。** 在 Linux 上，导出的文字与原书逐字一致。在 Mac 上，我们使用的是从源码构建的副本。其 592 页 PDF 的前八页和后四页标题和段落都很干净，没有文字被截断。\n\n如果需要页码，请选择 Typora。两款编辑器导出 Word 文件都需要名为 Pandoc 的免费辅助工具。在 MarkText 中，请在 Preferences → Images & export 下开启 Enable Pandoc conversion，然后选择 File → Convert with Pandoc → Word (.docx)。我们导出的 Word 文件保留了两级标题、正文段落和三个项目符号。我们尚未测试 Typora 的 Word 导出。"
     },
     "rev:marktext:story:export-in-marktext.credit[0]": {
       "h": "5acbbc1e691b",
