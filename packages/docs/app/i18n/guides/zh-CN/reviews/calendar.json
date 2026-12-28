@@ -499,6 +499,10 @@
     "rev:calendar:story:week-planning.b[3].img[0].alt": {
       "h": "25c1d8a13c42",
       "t": "Agent-Native Calendar 中的一个合成一周，侧边栏显示 Scheduling、Meet with 和 My calendars，事件面板中有 Find a new time，可选的 Conflict Preview mod 为重叠会议建议了 1 PM 和 2 PM"
+    },
+    "rev:calendar:story:week-planning.clip.alt": {
+      "h": "cf01c54ab7d3",
+      "t": "Agent-Native Calendar 网页版周视图里有一周合成的 Orchid 和 Seed 事件，按 D 打开 12 月 28 日的日视图、按 W 回到周视图，然后 Command-K 搜索 Orchid 30 会在周网格上显示事件搜索，最后按 Escape 恢复周视图"
     }
   }
 }

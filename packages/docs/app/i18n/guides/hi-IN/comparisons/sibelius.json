@@ -629,8 +629,8 @@
       "t": "MuseScore Studio में G में चार-स्टाफ़ String Quartet स्कोर। नीला प्लेहेड बारों पर आगे बढ़ता है, फिर शुरुआत पर लौट आता है।"
     },
     "cmp:sibelius:trial.gn[Sibelius First]": {
-      "h": "45ceb3d59c63",
-      "t": "Sibelius का ग्रेड मुफ़्त Mac edition, Sibelius First को कवर करता है। MuseScore Studio अपना ग्रेड अलग Linux परीक्षण से रखता है।"
+      "h": "c414e3efaa1b",
+      "t": "Sibelius का ग्रेड Mac के मुफ़्त संस्करण Sibelius First के लिए है। इस पेज पर MuseScore Studio का ग्रेड उसी Mac टेस्ट से है।"
     },
     "cmp:sibelius:add[0].scope": {
       "h": "2d40577dd474",
@@ -641,12 +641,12 @@
       "t": "Mac पर 1,920-bar score को edit करना"
     },
     "cmp:sibelius:add[0].summary": {
-      "h": "7db1ff5aca62",
-      "t": "MuseScore Studio ने score को 1.94 seconds में खोला, जबकि Sibelius First ने 10.01 seconds लिए। Sibelius First ने इसे 2.52 seconds में transpose किया, जबकि MuseScore Studio को 25.92 seconds लगे।"
+      "h": "32d36bef2879",
+      "t": "MuseScore Studio लंबा स्कोर खोलने और उसके सभी नोट पेस्ट करने में तेज़ था, लेकिन उसे ट्रांसपोज़ करने और staccato जोड़ने में धीमा था। Sibelius First ट्रांसपोज़ करने और staccato जोड़ने में तेज़ था, लेकिन स्कोर खोलने और पेस्ट करने में धीमा था।"
     },
     "cmp:sibelius:add[0].method": {
-      "h": "21a437174394",
-      "t": "हमने एक ही M4 Mac पर मुफ़्त Sibelius First 26.11 और MuseScore Studio 4.7.8 का परीक्षण किया, यह क्रम बदल-बदलकर कि पहले कौन चलेगा। हमने हर काम का समय आख़िरी दिखने वाले बदलाव तक मापा और तैयार score की जाँच की। हमारे चार-staff MusicXML score में 1,920 bars और 61,440 notes थे, जो ज़्यादातर scores से कहीं लंबे हैं। छोटे टुकड़ों पर अंतर आमतौर पर कम होगा। हमने Sibelius के पूर्ण संस्करण का समय नहीं मापा। व्यवहार में MuseScore ने notes को 2.2 seconds में paste कर दिया। हमने जब रोका तब भी Sibelius First 5.5 minutes के बाद काम करता रहा। हमने paste की जगह हर note में staccato जोड़ना रखा। किसी भी grade में paste शामिल नहीं है, जिससे Sibelius First को मदद मिलती है।"
+      "h": "52de488fa5e6",
+      "t": "हमने मुफ़्त Sibelius First 26.11 और MuseScore Studio 4.7.8 को एक M4 Mac पर परखा। हर काम का समय आखिरी दिखने वाले बदलाव तक मापा और नतीजा स्क्रीन पर जाँचा। चार स्टाफ़ वाले हमारे MusicXML स्कोर में 1,920 बार और 61,440 नोट थे, जो ज़्यादातर स्कोर से कहीं लंबा है। छोटी रचनाओं में अंतर आम तौर पर कम होगा। हमने Sibelius का पूरा संस्करण नहीं मापा। पेस्ट का समय मापने के लिए हमने स्कोर को ट्रांसपोज़ किया और फिर मूल 1,920 बार उसके ऊपर पेस्ट किए। हर दौर में पहले चलने वाला ऐप बारी-बारी से बदला।"
     }
   }
 }

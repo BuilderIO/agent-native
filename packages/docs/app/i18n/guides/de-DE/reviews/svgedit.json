@@ -423,6 +423,10 @@
     "rev:svgedit:story:recolor-icon.clip.alt": {
       "h": "fd575dc23714",
       "t": "Die SVG-Edit-Hausillustration, bei der die Auswahl des blauen Hauskörpers und die Wahl eines Orangetons nur die Wände umfärbt, während Dach, Fenster, Tür und Sonne unverändert bleiben, und Undo dann die blauen Wände wiederherstellt"
+    },
+    "rev:svgedit:story:limits-and-print.clip.alt": {
+      "h": "f588bd092ecd",
+      "t": "SVG-Edit 7.5.0 auf Loopback mit einem roten Logo-Rechteck auf der Zeichenfläche, bei dem sich der Export-Dialog mit PNG-Bildtyp und Quality 100 öffnet und Escape den Dialog dann zurück zur Zeichenfläche schließt"
     }
   }
 }

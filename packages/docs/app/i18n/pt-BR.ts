@@ -4548,6 +4548,8 @@ const ptBR = {
     sourcesAndGrading: "Fontes e avaliação",
     license: "Licença",
     credits: "Créditos",
+    relatedGuides: "Guias relacionados",
+    appReview: "Análise do {{app}}",
     relatedLinks: "Links relacionados",
   },
   desktopHome: {
@@ -4628,8 +4630,6 @@ const ptBR = {
       "Medimos o tempo de sincronização do Syncthing e do Nextcloud entre duas pastas locais no mesmo computador Linux. Incluímos a espera até cada aplicativo detectar as mudanças. Não medimos a velocidade da rede nem testamos o Dropbox ou o Google Drive.",
     mailAppsTimed:
       "Nossas notas de velocidade para o MailCraft e o Thunderbird comparam apenas esses dois apps, no Linux, com 100,000 mensagens inventadas. Cronometramos o app para desktop do MailCraft no Linux. O Outlook não estava nesse teste.",
-    noteAppsTimed:
-      "Nossas notas de velocidade do AppFlowy e do AFFiNE comparam apenas esses dois aplicativos, com documentos longos inventados no mesmo Mac. O Notion não participou desse teste.",
   },
   grades: {
     app: "App",
@@ -4666,6 +4666,55 @@ const ptBR = {
       "{{column}} ({{app}}): Esta nota está no limite. A pontuação varia de {{low}} a {{high}} com uma rodada omitida.",
     roundOmitted: "com uma rodada omitida",
     rangeTo: "a",
+  },
+  reviewMods: {
+    modsTitle: "Mods",
+    seeAllMods: "Ver todos os mods",
+    whatAreMods: "O que são mods?",
+    modIntroTarget:
+      "No app para desktop do Agent-Native, você pode pedir à IA alterações em {{name}}. Para usar um mod existente, abra um abaixo e obtenha-o na página dele. Ambos precisam de uma conta de IA conectada ao app.",
+    modIntroExisting:
+      "Abra um mod abaixo e obtenha-o no app para desktop do Agent-Native. Você precisará de uma conta de IA conectada ao app.",
+    modIntroPaused:
+      "Os mods funcionam no app para desktop do Agent-Native com uma conta de IA conectada.",
+    modIntroUnavailable:
+      "No app para desktop do Agent-Native, você pode pedir à IA alterações em {{name}}, com uma conta de IA conectada. Os mods abaixo ainda não estão disponíveis para instalação.",
+  },
+  guideSections: {
+    moreHighlightsOne: "Mais {{count}} destaque de relato de usuário",
+    moreHighlightsOther: "Mais {{count}} destaques de relatos de usuários",
+    whatPeopleLike: "O que as pessoas gostam",
+    whatPeopleDislike: "O que as pessoas não gostam",
+    faqs: "Perguntas frequentes",
+    sourcePrefix: "Fonte: ",
+    sourcesPrefix: "Fontes: ",
+    sourceLink: "fonte",
+    performanceTitle: "Desempenho",
+    longerBarsFaster: "Barras mais longas são mais rápidas",
+    medianLongerBarsFaster:
+      "Tempo mediano · Barras mais longas são mais rápidas",
+    showAllTimings: "Mostrar todos os tempos",
+    hideTimings: "Ocultar tempos",
+    speedByTask: "Velocidade por tarefa",
+    roundOne: "{{count}} rodada",
+    roundOther: "{{count}} rodadas",
+    activeDevelopment: "Desenvolvimento ativo",
+    howWeGradeDevelopment: "Como avaliamos o desenvolvimento",
+    devChartAllSameScale:
+      "Alterações no código público de cada projeto por mês, {{period}}, todas na mesma escala.",
+    devChartOneLine: "Alterações em seu código público por mês, {{period}}.",
+    devChartSingleMonth:
+      "Alterações em seu código público, incluindo alterações automatizadas.",
+    devChartMixed: "Alterações mensais no código público.",
+    devChartMixedSameScale:
+      "Alterações mensais no código público. Todos os gráficos de linha usam a mesma escala.",
+    devChartsFootnote:
+      "O gráfico contabiliza as alterações no branch principal de cada projeto, incluindo alterações automatizadas. Isso não afeta a avaliação.",
+    dataAndMethod: "Dados e metodologia",
+    secondSource: "segunda fonte",
+    sinceMonth: "Desde {{month}}",
+    changeInPeriodOne: "alteração em {{period}}",
+    changeInPeriodOther: "alterações em {{period}}",
   },
   gradePreview: {
     can: "O que {{app}} pode fazer",

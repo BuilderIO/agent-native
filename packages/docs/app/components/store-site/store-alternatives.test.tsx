@@ -1406,10 +1406,7 @@ it.each([
     "arc",
     "Leistung (Brave Browser): Diese Bewertung ist ein Grenzfall. Mit einer ausgelassenen Runde liegt der Wert zwischen 49.5 und 50.3.",
   ],
-  [
-    "solidworks",
-    "Wir haben die Geschwindigkeit von SolidCraft 0.71.0 auf einem Mac gemessen.",
-  ],
+  ["solidworks", "Wir haben SolidCraft 0.71.0 unter Windows gemessen."],
   [
     "lightroom",
     "Wir haben die Geschwindigkeit von Lightroom Classic gemessen, der Desktop-App aus demselben Adobe-Abo.",
@@ -1647,3 +1644,59 @@ for (const { slug, names, sources } of [
     },
   );
 }
+
+it.each(["midjourney", "conductor", "tableplus", "substance-3d-designer"])(
+  "links German %s grades to timings and translates the two-test notice",
+  async (slug) => {
+    const path = "/de-de/apps/alternatives/" + slug + "/";
+    const page = await loader({
+      params: { slug, locale: "de-de" },
+      request: new Request(siteUrl + path),
+    });
+    if (!("title" in page)) throw new Error(path);
+    const messages = await loadDocsMessages("de-DE");
+    assert(messages);
+    const renderPage = (data: typeof page) =>
+      renderToStaticMarkup(
+        <AgentNativeI18nProvider
+          catalog={docsI18nCatalog}
+          initialLocale="de-DE"
+          initialMessages={messages}
+        >
+          <MemoryRouter initialEntries={[path]}>
+            <StoreAlternatives page={data} />
+          </MemoryRouter>
+        </AgentNativeI18nProvider>,
+      );
+    const checkLinks = (html: string) => {
+      expect(html.includes('id="performance"')).toBe(true);
+      expect(html.split("<tbody")[1]?.split("</tbody>")[0]).toContain(
+        'href="#performance"',
+      );
+    };
+    const html = renderPage(page);
+    checkLinks(html);
+    expect(html.includes("Speed grades here come from two tests")).toBe(false);
+    expect(
+      html.includes(
+        page.separateTests?.linked
+          ? "war in zwei Tests dabei"
+          : "kommt in zwei Vergleichen vor",
+      ),
+    ).toBe(true);
+    if (slug === "midjourney") {
+      const fieldwork = page.fieldwork;
+      assert(fieldwork?.trial);
+      checkLinks(
+        renderPage({
+          ...page,
+          fieldwork: {
+            ...fieldwork,
+            trial: undefined,
+            additionalTrials: [fieldwork.trial],
+          },
+        }),
+      );
+    }
+  },
+);

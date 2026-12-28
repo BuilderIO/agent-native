@@ -397,20 +397,20 @@
       "t": "适合管理关联笔记，前提是您不介意它不是开源软件"
     },
     "orig:typora:perf.summary": {
-      "h": "215d3e493ee7",
-      "t": "在 Mac 上，**Zettlr 剪切近乎整本书的用时约为 Typora 的八分之一。** Zettlr 保存为 PDF 也更快，而 Typora 先完成网页（HTML）。"
+      "h": "5ab8e4f8a2d6",
+      "t": "在 Mac 上，**Zettlr 剪切几乎整本书并保存的速度远快于 MarkText 和 Typora。** MarkText 将书保存为 PDF 最快，Typora 和 Zettlr 打开书的速度远快于 MarkText。"
     },
     "orig:typora:perf.scope": {
-      "h": "741bb8d2cbe8",
-      "t": "Mac 上的 Typora 和 Zettlr，每款六轮。MarkText 没有参加这次测试。"
+      "h": "62894fef3e9e",
+      "t": "Mac 上的 MarkText、Typora 和 Zettlr · 2026年12月27日"
     },
     "orig:typora:perf.method": {
-      "h": "15c2a61813ae",
-      "t": "2026 年 12 月 26 日，我们在一台配备 Apple M4 芯片和 16 GB 内存、运行 macOS 26.6.2 的 Mac mini 上，对 Typora 1.14.18 和 Zettlr 4.11.1 进行了计时。两款应用使用同一本 Markdown 书，即 Moby-Dick 的文本加了两行，1,828,228 字节，并以最后一行 End 作为剪切任务的结尾，每款六轮，各有三轮先行。每项任务以中间时间计，每项有 0.1 秒宽限不扣分，一项任务只有在至少一款应用需要一秒或以上时才计入，任意留掉一轮也一样。剪切会选中除最后一行 End 以外的全部内容，然后剪切并保存，两款应用在剪切和保存键之间都有固定的 230 ms 暂停；这一暂停计入两款的剪切时间，去掉它 Typora 会得 34.7 分，仍然是 D 级。HTML 导出使用每款应用自己的 HTML 导出，PDF 使用 Typora 的 PDF 导出和 Zettlr 的 Simple PDF 配置。每次导出计时从最后一次点击开始，在完成的成品文件正确完整时停止。我们把每个导出文件的内容与原书进行了核对：顺序正确的每个字母，包括 Zettlr 的 HTML 写成列表编号的章节数字。在前三轮中，macOS 的通知服务在后台活跃；我们没有看到通知遮住应用，但在每项任务前后都查看了任务期间没有查看。我们还反复计时了同一组小任务，看这台 Mac 有多稳定。第一次检查时间变化了 5.1%，略超过我们的 5% 限制，第二次变化了 4.5%。一款应用的时间变化 5.1% 可能会让 Zettlr 变成 B 级。如果两款应用的时间朝相反方向变化那么多，Typora 可能会得到 C 级。"
+      "h": "7bcea81ae536",
+      "t": "我们于2026年12月27日在一台配备 Apple M4 芯片、16 GB 内存、运行 macOS 26.6.2 的 Mac mini 上进行了这项测试。版本为 MarkText 0.24.0、Typora 1.14.18 和 Zettlr 4.11.1。三款应用使用同一本 Markdown 书（《白鲸》正文另加两行，1,828,228 字节）；用于剪切的副本末尾还有一行“End”。先测 MarkText 和 Typora，剪切和导出 PDF 各四轮，打开三轮。当晚稍后 Zettlr 进行了三轮，此前 Typora 复测结果与之前时间相差不超过3%。每项任务取中间时间。剪切时选中“End”行以外的全部内容，剪切并保存。计时从 Command-X 开始，约0.3秒后按 Command-S。每个剪切时间是“保存的文件只剩那一行所用时间”与“同一时间减去该间隔”的中点，因此是近似值：Zettlr 约0.2秒，介于0.04和0.37秒之间，取任一端等级字母都不变。PDF 使用各应用自带的导出（Zettlr 用 Simple PDF），不计停留在保存窗口的时间。三个 PDF 都是 A4，但版式不同：MarkText 592页，Typora 362页，Zettlr 453页。打开时间从打开文件的命令算起，到标题和第一段稳定显示为止，显示值可能比实际快最多0.1秒。约五秒后我们检查了书的末尾已载入。每项任务有0.1秒不扣分，只有至少一款应用用时1秒或以上的任务才计入。"
     },
     "orig:typora:perf.limits": {
-      "h": "9b2514c40996",
-      "t": "只有 Typora 和 Zettlr 在 Mac 上被计时。MarkText 没有参加这次测试，所以在这里没有速度评级。这涵盖的是一台 Mac 上的一本长纯文本 Markdown 书，采用所命名的两个版本，并使用 Zettlr 的 Simple PDF 配置，而不是 LaTeX 构建版。图片很多的书或 LaTeX PDF 结果可能不同。"
+      "h": "dc72a8f1717e",
+      "t": "本测试只涉及一台 Mac 上、上述三个版本处理的一本纯文字长篇 Markdown 书。图片很多的书或 LaTeX PDF 可能得出不同结果。"
     },
     "orig:typora:perf.evidence": {
       "h": "807d499e54d6",
@@ -629,60 +629,24 @@
       "t": "Typora 发布历史"
     },
     "cmp:typora:trial.summary": {
-      "h": "215d3e493ee7",
-      "t": "在 Mac 上，**Zettlr 剪切近乎整本书的用时约为 Typora 的八分之一。** Zettlr 保存为 PDF 也更快，而 Typora 先完成网页（HTML）。"
+      "h": "5ab8e4f8a2d6",
+      "t": "在 Mac 上，**Zettlr 剪切几乎整本书并保存的速度远快于 MarkText 和 Typora。** MarkText 将书保存为 PDF 最快，Typora 和 Zettlr 打开书的速度远快于 MarkText。"
     },
     "cmp:typora:trial.method": {
-      "h": "15c2a61813ae",
-      "t": "2026 年 12 月 26 日，我们在一台配备 Apple M4 芯片和 16 GB 内存、运行 macOS 26.6.2 的 Mac mini 上，对 Typora 1.14.18 和 Zettlr 4.11.1 进行了计时。两款应用使用同一本 Markdown 书，即 Moby-Dick 的文本加了两行，1,828,228 字节，并以最后一行 End 作为剪切任务的结尾，每款六轮，各有三轮先行。每项任务以中间时间计，每项有 0.1 秒宽限不扣分，一项任务只有在至少一款应用需要一秒或以上时才计入，任意留掉一轮也一样。剪切会选中除最后一行 End 以外的全部内容，然后剪切并保存，两款应用在剪切和保存键之间都有固定的 230 ms 暂停；这一暂停计入两款的剪切时间，去掉它 Typora 会得 34.7 分，仍然是 D 级。HTML 导出使用每款应用自己的 HTML 导出，PDF 使用 Typora 的 PDF 导出和 Zettlr 的 Simple PDF 配置。每次导出计时从最后一次点击开始，在完成的成品文件正确完整时停止。我们把每个导出文件的内容与原书进行了核对：顺序正确的每个字母，包括 Zettlr 的 HTML 写成列表编号的章节数字。在前三轮中，macOS 的通知服务在后台活跃；我们没有看到通知遮住应用，但在每项任务前后都查看了任务期间没有查看。我们还反复计时了同一组小任务，看这台 Mac 有多稳定。第一次检查时间变化了 5.1%，略超过我们的 5% 限制，第二次变化了 4.5%。一款应用的时间变化 5.1% 可能会让 Zettlr 变成 B 级。如果两款应用的时间朝相反方向变化那么多，Typora 可能会得到 C 级。"
+      "h": "7bcea81ae536",
+      "t": "我们于2026年12月27日在一台配备 Apple M4 芯片、16 GB 内存、运行 macOS 26.6.2 的 Mac mini 上进行了这项测试。版本为 MarkText 0.24.0、Typora 1.14.18 和 Zettlr 4.11.1。三款应用使用同一本 Markdown 书（《白鲸》正文另加两行，1,828,228 字节）；用于剪切的副本末尾还有一行“End”。先测 MarkText 和 Typora，剪切和导出 PDF 各四轮，打开三轮。当晚稍后 Zettlr 进行了三轮，此前 Typora 复测结果与之前时间相差不超过3%。每项任务取中间时间。剪切时选中“End”行以外的全部内容，剪切并保存。计时从 Command-X 开始，约0.3秒后按 Command-S。每个剪切时间是“保存的文件只剩那一行所用时间”与“同一时间减去该间隔”的中点，因此是近似值：Zettlr 约0.2秒，介于0.04和0.37秒之间，取任一端等级字母都不变。PDF 使用各应用自带的导出（Zettlr 用 Simple PDF），不计停留在保存窗口的时间。三个 PDF 都是 A4，但版式不同：MarkText 592页，Typora 362页，Zettlr 453页。打开时间从打开文件的命令算起，到标题和第一段稳定显示为止，显示值可能比实际快最多0.1秒。约五秒后我们检查了书的末尾已载入。每项任务有0.1秒不扣分，只有至少一款应用用时1秒或以上的任务才计入。"
     },
     "cmp:typora:trial.metric": {
-      "h": "f788a0471c3a",
-      "t": "Mac 上 Typora 与 Zettlr"
-    },
-    "cmp:typora:trial.gn[Typora]": {
-      "h": "cb0d3a1038e2",
-      "t": "在 Mac 上与 Zettlr 的比较中，Typora 接近 C 级。更一致的用时可能会改变这一字母等级。"
-    },
-    "cmp:typora:trial.gn[Zettlr]": {
-      "h": "0ed45a40187c",
-      "t": "在 Mac 上与 Typora 的比较中，Zettlr 接近 B 级。更一致的用时可能会改变这一字母等级。"
+      "h": "0c974cc194cb",
+      "t": "Mac 上的 MarkText、Typora 和 Zettlr"
     },
     "cmp:typora:speed[stackedit:StackEdit]": {
       "h": "431cf2d0bd13",
       "t": "StackEdit 的速度评级是在 Mac 上与 Zettlr 比较得出的。Typora 未包含在此次测试中。"
     },
-    "cmp:typora:speed[marktext:MarkText]": {
-      "h": "1f2c2dc04e31",
-      "t": "MarkText 的速度评级是在 Linux 上与 Zettlr 比较得出的。Typora 未包含在此次测试中。"
-    },
     "alt:typora:app:zettlr.rev.clip.alt": {
       "h": "82f38e67c792",
       "t": "Zettlr 正在一套虚构的 Mountain Lakes 笔记中搜索 mountain。结果列出了各章节中的匹配项，选择一项即可在匹配处打开对应章节。"
-    },
-    "cmp:typora:add[0].metric": {
-      "h": "48b62f6a425a",
-      "t": "Typora 和 Zettlr 使用同一本 Markdown 书"
-    },
-    "cmp:typora:add[0].summary": {
-      "h": "4dafdb78355a",
-      "t": "在单独的一次三轮测试中，Zettlr 剪切并保存这本书更快。Typora 更早完成 HTML 导出。当我们在文档最末尾粘贴时，Typora 丢失了一个换行符和标记标题的“# ”。我们把两款应用中的那项任务都替换为覆盖选区粘贴。主要评级仍使用六轮测试。"
-    },
-    "cmp:typora:add[0].method": {
-      "h": "78c428afbf61",
-      "t": "我们在一台 Mac 上使用 Typora 1.14.18 和 Zettlr 4.11.1 测试了同一本 1,828,228 字节的书。Zettlr 的副本也包含一行标记行。Typora 在第一轮和第三轮先运行。我们保留了剪切结果，并用 HTML 导出替换了简短的打开任务。两款应用在点击保存前都有相同的暂停：剪切后 250 ms，粘贴后 300 ms。HTML 导出从最后一次确认开始计时，并检查文件末尾。每次测量都包含固定的一秒等待，以确保应用已经完成。我们从两款应用的计时中都减去了这一秒。文件检查大约相差 12 ms。"
-    },
-    "cmp:typora:add[0].scope": {
-      "h": "da91f3222bcc",
-      "t": "同一台 Mac 上的三轮测试 · 2026年12月27日"
-    },
-    "cmp:typora:speed[MarkText]": {
-      "h": "2bd4d96556e3",
-      "t": "我们在 Linux 上与 Zettlr 对比，计时了剪切并保存一本 1.8 MB 的书，以及导出 HTML 和 PDF。Typora 没有参加此次测试。"
-    },
-    "cmp:typora:speed[marktext:Typora]": {
-      "h": "134aa1b69d3d",
-      "t": "2026年12月26日 · 来自与 Zettlr 的另一次单独测试。MarkText 没有参加那次测试，因此不要将这两个等级直接比较。"
     }
   }
 }

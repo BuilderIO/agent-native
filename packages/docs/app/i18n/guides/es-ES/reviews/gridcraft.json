@@ -827,6 +827,14 @@
     "rev:gridcraft:story:formulas.b[6].t[0]": {
       "h": "5234c2877741",
       "t": "En ese informe, GridCraft interpretó 107,689 en alemán como un número mil veces mayor y entendió 1/4 como el 4 de enero en lugar del 1 de abril. Los nombres de las fórmulas deben estar en inglés, así que escribe SUM aunque suelas usar SUMME."
+    },
+    "rev:gridcraft:story:charts.clip.alt": {
+      "h": "d81fbd160aca",
+      "t": "Una hoja de GridCraft con una tabla ficticia Month y Sales seleccionada donde Insert y Clustered Column crea un gráfico de columnas Sales junto a los datos, y luego deshacer y volver a seleccionar la tabla restaura la selección inicial exacta"
+    },
+    "rev:gridcraft:story:compare-and-reshape.clip.alt": {
+      "h": "bf5657093060",
+      "t": "La edición web de GridCraft con una tabla ancha Region, Jan, Feb y Mar seleccionada donde Data y Unpivot Columns la reorganiza en seis filas ordenadas Region, Month y Sales en una nueva hoja Sheet1 (Unpivoted), y luego deshacer restaura la tabla ancha"
     }
   }
 }

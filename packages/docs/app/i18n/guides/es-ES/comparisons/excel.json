@@ -845,22 +845,22 @@
       "t": "22 de diciembre de 2026 · M4 Max, macOS 27.2 · Excel 16.118, GridCraft 0.20.0 y LibreOffice 26.8.3. El libro tiene 120,000 filas y unas 600,000 fórmulas. Los scripts dieron todas las órdenes en las aplicaciones para Mac. Los tiempos no incluyen lo que tarda una orden en llegar a cada aplicación. Toda aplicación que quede a menos de una décima de segundo de la más rápida obtiene la máxima puntuación. Elegimos esta regla para las diferencias pequeñas después de estas pruebas. Sin ella, Excel obtendría una D y LibreOffice Calc una C. GridCraft seguiría con una D. Comprobamos la aplicación en primer plano antes y después de cada paso, pero no durante el proceso."
     },
     "cmp:excel:trial.gn[GridCraft]": {
-      "h": "dd4bae1b4af0",
-      "t": "La comparación con Excel cubre GridCraft for Mac. Get instala la edición web que aparece en la comparación con Google Sheets."
+      "h": "196507c0dbac",
+      "t": "Esta nota corresponde a la app de GridCraft para Mac. La edición web, la que instala Get, también obtuvo una D frente a Excel para Mac."
     },
-    "cmp:excel:add[0].scope": {
+    "cmp:excel:add[1].scope": {
       "h": "da91f3222bcc",
       "t": "Tres rondas en un Mac · 27 de diciembre de 2026"
     },
-    "cmp:excel:add[0].metric": {
+    "cmp:excel:add[1].metric": {
       "h": "757953630159",
       "t": "Abrir, pegar y guardar en un Mac"
     },
-    "cmp:excel:add[0].summary": {
+    "cmp:excel:add[1].summary": {
       "h": "96dcf4a49d45",
       "t": "**GenOffice Sheets abrió el libro de Excel más rápido. GridCraft abrió el CSV, pegó 20.001 filas y guardó una copia más rápido.** Estas notas comparan solo estas dos aplicaciones para Mac. La nota de GridCraft en la tabla principal proviene de la prueba de Excel."
     },
-    "cmp:excel:add[0].method": {
+    "cmp:excel:add[1].method": {
       "h": "8a01036fb79d",
       "t": "Alternamos qué aplicación iba primero, usando copias nuevas en GenOffice Sheets 0.15.893 y GridCraft 0.20.0. Cronometramos cada apertura hasta poder leer la última fila. Para el pegado, comprobamos la última celda de los datos pegados. Usamos el diálogo Guardar como en GenOffice y el comando de guardar en GridCraft, y luego comprobamos ambas copias y tomamos muestras de sus celdas. Conservamos las tres primeras mediciones de una ronda interrumpida y repetimos solo el guardado que faltaba para esa aplicación. Usamos el tiempo intermedio para cada tarea."
     },
@@ -960,19 +960,19 @@
       "h": "a396f0d83273",
       "t": "Lee la guía de Google Sheets"
     },
-    "cmp:excel:add[1].scope": {
+    "cmp:excel:add[2].scope": {
       "h": "ac2dd7ee5b18",
       "t": "Tres rondas en un mismo ordenador Linux, 26 de diciembre de 2026"
     },
-    "cmp:excel:add[1].metric": {
+    "cmp:excel:add[2].metric": {
       "h": "1ec9fb1b5a56",
       "t": "Apertura, búsqueda y guardado en Linux"
     },
-    "cmp:excel:add[1].summary": {
+    "cmp:excel:add[2].summary": {
       "h": "ad6dfbdfac1f",
       "t": "**En Linux, Calc encontró cada coincidencia en menos de la mitad del tiempo que tardó GenOffice Sheets.** GenOffice guardó una copia un poco más rápido, y abrir el libro tardó aproximadamente lo mismo en ambos.\n\nLas notas de Linux cubren solo esas tres tareas y no son comparables con las notas de Mac. En el libro de prueba de Excel, GenOffice no pudo recalcular, ordenar ni actualizar una tabla dinámica."
     },
-    "cmp:excel:add[1].method": {
+    "cmp:excel:add[2].method": {
       "h": "0cf24f9e2ade",
       "t": "Ejecutamos ambas aplicaciones sin conexión en el mismo ordenador Ubuntu. Cronometramos la apertura del archivo en una aplicación ya abierta y el salto a la última celda con Ctrl+End, la búsqueda de las 120 coincidencias y el guardado de un nuevo archivo XLSX tras cambiar una celda. Hicimos el cambio antes de empezar a cronometrar el guardado. Con Ctrl+Down desde el principio nos detuvimos en la fila 111 en las tres comprobaciones con GenOffice, aunque el archivo contenía las 120,000 filas. Con Ctrl+End llegamos a la última fila en ambas aplicaciones. Comprobamos cada celda guardada y cada formato de número. Los tiempos son el valor central de tres ejecuciones, alternando qué aplicación iba primero."
     },
@@ -996,27 +996,27 @@
       "h": "705aa41cbe8e",
       "t": "Imagen del recálculo en LibreOffice Calc: nuestro libro de pruebas en Calc, diciembre de 2026, recortado a la ventana de Calc desde una captura de pantalla más grande."
     },
-    "cmp:excel:add[0].gn[GenOffice Sheets]": {
+    "cmp:excel:add[1].gn[GenOffice Sheets]": {
       "h": "5d359eb01d6d",
       "t": "GenOffice Sheets mantuvo un total obsoleto en el libro de Excel importado incluso después de recalcular y guardar. Cambiar B2 de 1 a 1.1 dejó H5 en 2,471.6 en lugar de 2,718.76.\n\nGenOffice también dijo que las 120,000 filas eran demasiadas para ordenar. Una fórmula sencilla en un nuevo libro de GenOffice se actualizó correctamente."
     },
-    "cmp:excel:add[1].dn[GenOffice Sheets]": {
+    "cmp:excel:add[2].dn[GenOffice Sheets]": {
       "h": "3434eb1c4f3f",
       "t": "GenOffice Sheets 0.15.893 obtuvo una B y LibreOffice Calc 24.2.7 de Ubuntu obtuvo una A. Dejamos fuera las fórmulas y las tablas dinámicas porque el 22 de diciembre GenOffice no recalculó el libro de Excel y se negó a ordenarlo o a actualizar su tabla dinámica."
     },
-    "cmp:excel:add[2].scope": {
+    "cmp:excel:add[3].scope": {
       "h": "7edd41387f2d",
       "t": "Los tiempos de inicio y apertura no cuentan para la nota porque cada aplicación se abrió con un tamaño de ventana distinto."
     },
-    "cmp:excel:add[2].metric": {
+    "cmp:excel:add[3].metric": {
       "h": "a5adaaed7521",
       "t": "Arrancar la app y abrir un libro grande"
     },
-    "cmp:excel:add[2].summary": {
+    "cmp:excel:add[3].summary": {
       "h": "c998d82bae65",
       "t": "Al iniciar desde una aplicación cerrada, Excel abrió el libro aproximadamente un segundo y medio antes que GridCraft."
     },
-    "cmp:excel:add[2].method": {
+    "cmp:excel:add[3].method": {
       "h": "251d558a2375",
       "t": "También cronometramos el arranque de cada app y la apertura del libro, pero esos tiempos no cuentan para la nota, porque cada app se abrió con su propio tamaño de ventana. Para las otras cinco tareas, todas las ventanas tenían el mismo tamaño. Hasta el 23 de diciembre, los tiempos de apertura sí contaban. Dejarlos fuera cambió la puntuación de Excel de 63.9 a 58.4, la de GridCraft de 34.3 a 29.0 y la de LibreOffice Calc de 75.7 a 77.0. Ninguna letra cambió."
     },
@@ -1027,6 +1027,26 @@
     "cmp:excel:speed[Univer Sheets]": {
       "h": "35617653983e",
       "t": "Cronometramos el pegado, el relleno y el recálculo de 25,000 filas frente a GridCraft en Chrome en Linux. No usamos archivos de Excel. El cronómetro pudo detenerse hasta 0.35 segundos tarde, lo bastante para cambiar la nota."
+    },
+    "cmp:excel:add[0].scope": {
+      "h": "24ee31c9ded5",
+      "t": "Cinco rondas para recalcular y pegar, tres para ordenar · Mac · 27 de diciembre de 2026"
+    },
+    "cmp:excel:add[0].metric": {
+      "h": "27622f49753d",
+      "t": "Recalcular, pegar y ordenar en Excel para Mac y en la edición web de GridCraft"
+    },
+    "cmp:excel:add[0].summary": {
+      "h": "b452cd9eb839",
+      "t": "**Excel solía recalcular 120.000 filas y pegar 60.000 en menos de un segundo. La edición web de GridCraft necesitó unos tres segundos para cada tarea.** GridCraft ordenó todo el libro unos tres segundos antes.\n\nEstas notas comparan solo Excel para Mac y la edición web que instala Get."
+    },
+    "cmp:excel:add[0].method": {
+      "h": "68f282f9f176",
+      "t": "27 de diciembre de 2026 · Usamos Excel para Mac 16.118 y la edición web 0.20.0 de GridCraft en Chrome 159, ejecutada de forma local, en un Mac con M4 Max. Ambas abrieron copias nuevas del mismo libro, con 120.000 filas y unas 600.000 fórmulas, y alternamos qué aplicación iba primero. Usamos el tiempo intermedio de cada tarea.\n\nPara recalcular, cambiamos un tipo de cambio y pulsamos Intro. Para pegar, copiamos 60.000 filas, elegimos una celda de otra hoja y pulsamos Intro. Con Comando-V, GridCraft pegó solo 13.053 de las filas las dos veces que lo intentamos. Para ordenar, configuramos las mismas tres columnas en ambas aplicaciones e hicimos clic en Aceptar. Cada tarea terminó con el último cambio grande en las celdas. Tras cada ronda comprobamos los totales, la última fila pegada y la primera y la última fila ordenadas.\n\nHicimos cinco rondas de recálculo y pegado porque los tiempos variaron más de un 15 %. El rango dividido entre la mediana fue del 16,1 % en el recálculo de Excel, que tardó entre 0,39 y 0,46 segundos, y del 80,1 % en el pegado. Pegar en Excel tardó 1,19 segundos en la primera ronda y 0,66 o 0,67 en las otras cuatro. Dos intentos de pegado en Excel fallaron por nuestra preparación y se repitieron. Había otras tareas en marcha en este Mac.\n\nGridCraft siguió trabajando hasta cerca de medio segundo después de que aparecieran las filas ordenadas. Contarlo dejaría a Excel justo en el límite entre B y A.\n\nLa prueba con LibreOffice Calc cubre cinco tareas y la app de GridCraft para Mac, por lo que la nota de Excel allí es distinta."
+    },
+    "cmp:excel:add[0].gn[GridCraft]": {
+      "h": "c64e71bf4dce",
+      "t": "En la edición web de GridCraft, Comando-V dejó fuera la mayor parte de una tabla de 60.000 filas y no apareció ningún error. Si copiaste las celdas dentro de GridCraft, pulsa Intro en su lugar. Así se pegaron todas las filas."
     }
   }
 }

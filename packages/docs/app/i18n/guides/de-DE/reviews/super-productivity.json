@@ -495,6 +495,10 @@
     "rev:super-productivity:story:track-time.credit[0]": {
       "h": "702cd22f85b1",
       "t": "Web-App von Super Productivity 20.4.0WB unter Linux, 27. Dezember 2026. Nativer Ausschnitt vom oberen Teil des Today-Bildschirms. Das Öffnen der Settings im Offline-Modus löste unterhalb des Ausschnitts einen NG0750-Fehler aus, sodass Focus mode und Schedule nicht angezeigt werden."
+    },
+    "rev:super-productivity:story:track-time.clip.alt": {
+      "h": "a0a5a80212bb",
+      "t": "Die Heute-Liste von Super Productivity, bei der der Start des Live-Timers auf Sketch garden layout läuft, bis Working today gegen seine 30m-Schätzung auf 1m zählt, und Pausieren und Zurücksetzen von Time Spent auf 0m dann die Ausgangsansicht wiederherstellen"
     }
   }
 }

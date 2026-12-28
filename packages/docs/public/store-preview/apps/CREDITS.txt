@@ -3482,3 +3482,79 @@ guides/squoosh/squoosh-transparent.webp
 guides/illustrator/svgedit-recolor-icon.mp4
 guides/illustrator/svgedit-recolor-icon.webp
   SVG-Edit 7.5.0 on loopback with a synthetic house icon; picking orange recolors only the selected walls. Captured frame by frame and sped up.
+
+guides/mermaid-review/mermaid-picture.mp4
+guides/mermaid-review/mermaid-picture.webp
+  Mermaid Live Editor with a fictional flight-plan flowchart; transitions disabled before capture and sped up slightly from stepped captures.
+
+guides/graphviz-review/graphviz-flowchart.mp4
+guides/graphviz-review/graphviz-flowchart.webp
+  Graphviz Online with a fictional flight-delay flowchart; typing C -> D; connects Board in the live preview. Captured frame by frame and sped up.
+
+guides/powerpoint/deckcraft-presenting.mp4
+guides/powerpoint/deckcraft-presenting.webp
+  DeckCraft web 0.21.0 built-in Northern Lights deck; the Transitions tab applies Push to slide 1. Captured frame by frame and sped up.
+
+guides/open-webui/open-webui-bring-chats.mp4
+guides/open-webui/open-webui-bring-chats.webp
+  Open WebUI v0.14.3 on loopback with three synthetic ChatGPT-format conversations; importing shows the Garden watering schedule chat before deletion restores the clean home.
+
+guides/super-productivity/super-productivity-track-time.mp4
+guides/super-productivity/super-productivity-track-time.webp
+  Super Productivity web app with fictional Today tasks; a live timer runs on Sketch garden layout to 1m and is reset. Captured frame by frame and sped up.
+
+guides/powerpoint/deckcraft-copy-and-paste.mp4
+guides/powerpoint/deckcraft-copy-and-paste.webp
+  DeckCraft web 0.21.0 built-in Northern Lights deck; Command-V pastes plain text Aurora Season Guide over the selected title. Captured frame by frame and sped up.
+
+guides/gridcraft/gridcraft-charts.mp4
+guides/gridcraft/gridcraft-charts.webp
+  GridCraft web edition on loopback with a synthetic Month and Sales table; Insert Clustered Column creates the Sales chart. Captured frame by frame and sped up.
+
+guides/stackedit/stackedit-keeping-notes-safe.mp4
+guides/stackedit/stackedit-keeping-notes-safe.webp
+  StackEdit web editor, signed out, with a fictional Autumn trip notes Markdown note; the Import and Export panel highlights Export as Markdown. Captured frame by frame and sped up.
+
+guides/appflowy/appflowy-views.mp4
+guides/appflowy/appflowy-views.webp
+  AppFlowy 0.16.0 for Mac in an offline local workspace with a fictional New Workshop tasks database; Grid switches to Board and back. Captured frame by frame and sped up.
+
+guides/brave/brave-vertical-tabs.mp4
+guides/brave/brave-vertical-tabs.webp
+  Brave 1.101.68 for Mac with three fictional local pages; Vertical Tabs toggles on and back to horizontal. Captured frame by frame and sped up.
+
+guides/gridcraft/gridcraft-compare-and-reshape.mp4
+guides/gridcraft/gridcraft-compare-and-reshape.webp
+  GridCraft web edition on loopback with a synthetic Region and monthly sales table; Unpivot Columns creates six tidy rows on a new sheet. Captured frame by frame and sped up.
+
+guides/illustrator/svgedit-limits-and-print.mp4
+guides/illustrator/svgedit-limits-and-print.webp
+  SVG-Edit 7.5.0 on loopback with a synthetic red rectangle artwork; the Export dialog defaults to PNG at Quality 100 and is never confirmed.
+
+guides/vikunja/vikunja-sharing-in-vikunja.mp4
+guides/vikunja/vikunja-sharing-in-vikunja.webp
+  Self-hosted Vikunja 2.9.1 with a fictional Autumn Launch project; the Share this project dialog shows Read only link permission and no link is created.
+
+guides/drawdb/drawdb-empty-default.mp4
+guides/drawdb/drawdb-empty-default.webp
+  drawDB editor with a synthetic PostgreSQL books table imported from SQL; the note column tooltip reads Default: Not set while status keeps Default: draft.
+
+guides/stackedit/stackedit-sync-in-stackedit.mp4
+guides/stackedit/stackedit-sync-in-stackedit.webp
+  StackEdit web editor, signed out, with a fictional Autumn trip notes Markdown note; the Synchronize panel lists account links and none is connected.
+
+guides/excalidraw/excalidraw-many-drawings.mp4
+guides/excalidraw/excalidraw-many-drawings.webp
+  Excalidraw web app with a synthetic Draft, Review and Publish diagram; the Save to dialog shows disk, link and Excalidraw+ options. Captured frame by frame and sped up.
+
+guides/open-webui/open-webui-documents.mp4
+guides/open-webui/open-webui-documents.webp
+  Open WebUI v0.14.3 on loopback with a synthetic garden-handbook.md document attached once; the rendered preview opens beside the composer.
+
+guides/code-server/code-server-open-files.mp4
+guides/code-server/code-server-open-files.webp
+  code-server 4.151.0 on loopback with a synthetic shop-app workspace of six open files; Quick Open filters to the two .test files.
+
+guides/calendar/calendar-week-planning.mp4
+guides/calendar/calendar-week-planning.webp
+  Agent-Native Calendar web edition with a synthetic Orchid and Seed events week; Day and Week shortcuts and Command-K event search are shown, nothing is sent.

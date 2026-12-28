@@ -515,27 +515,15 @@ it("keeps Outlook’s Mac mail results separate from MailCraft on Linux", () => 
   expect(thunderbird?.performance).toBeCloseTo(94.72, 2);
 });
 
-// oracle-change: The Mac test grades Typora and Zettlr on the Typora guide and leaves MarkText ungraded. The Linux MarkText and Zettlr test lives under the marktext slug.
-it("keeps MarkText out of the Typora trial and uses its Linux grade on the page", () => {
+// oracle-change: The December 27 Mac test times all three editors on the same three jobs.
+it("grades MarkText, Typora and Zettlr from one Mac test", () => {
   const data = storeFieldwork("en-US", "typora");
-  assert.isDefined(data?.grid);
-  assert.isDefined(data.trial);
-  const ratios = speedRatios(data.grid.apps, data.trial);
-  const byApp = Object.fromEntries(
-    data.grid.apps.map((app, i) => [app, ratios.at(i) ?? null]),
+  assert(data?.trial);
+  const apps = ["MarkText", "Typora", "Zettlr"];
+  expect(speedScores(apps, data.trial).map((s) => s?.score.toFixed(1))).toEqual(
+    ["29.2", "38.5", "74.8"],
   );
-  expect(byApp.Typora).toBeGreaterThan(1);
-  expect(byApp.MarkText).toBeNull();
-  expect(byApp.Zettlr).toBeGreaterThan(1);
-  // oracle-change: The December 27 follow-up has different jobs and keeps its own grades.
-  expect(data.additionalTrials).toHaveLength(1);
-  const extra = data.additionalTrials?.at(0);
-  assert(extra?.apart);
-  const [typora, zettlr] = speedRatios(["Typora", "Zettlr"], extra);
-  assert(typora && zettlr);
-  expect(100 / typora).toBeCloseTo(73.8088, 3);
-  expect(100 / zettlr).toBeCloseTo(62.5481, 3);
-  expect(speedRatios(data.grid.apps, data.trial, [extra])).toEqual(ratios);
+  expect(data.additionalTrials).toBeUndefined();
   expect(storeFieldwork("fr-FR", "typora")).toBeUndefined();
 });
 
@@ -991,22 +979,23 @@ it("uses the same two-Mac sync test for all three apps and keeps Nextcloud separ
   expect(reviewReport(review).score.performance).toBeCloseTo(76.6, 1);
 });
 
-it("grades AppFlowy and AFFiNE on three long-page jobs, and not Notion", () => {
+// oracle-change: AppFlowy was timed against Notion itself on December 27, so both take their grades from that test.
+// oracle-change: AFFiNE’s test with AppFlowy is put on the same scale through AppFlowy, and no grade carries a note.
+it("grades Notion from its own test with AppFlowy, and links AFFiNE through AppFlowy", () => {
   const guide = alternatives.find((page) => page.slug === "notion");
   assert(guide);
   const { originalScores, rows, fieldwork } = guideScores(guide);
-  expect(originalScores.performance).toBeNull();
+  expect(originalScores.performance).toBeCloseTo(21.81, 2);
   const app = (id: string) => rows.find((row) => row.id === id);
-  expect(app("appflowy")?.performance).toBeCloseTo(82.46, 1);
-  expect(app("affine")?.performance).toBeCloseTo(25.51, 1);
+  expect(app("appflowy")?.performance).toBe(100);
+  expect(app("affine")?.performance).toBeCloseTo(30.94, 2);
   expect(fieldwork?.trial?.method).toContain(
-    "AFFiNE crashed every time we quit it in this offline setup.",
+    "Notion kept 12,346 of them, cutting the paragraph at 100,000 characters",
   );
   const review = reviews.find((item) => item.id === "appflowy");
   assert(review);
-  expect(reviewReport(review).score.performanceNote).toContain(
-    "Notion wasn’t in that test.",
-  );
+  expect(reviewReport(review).score.performance).toBe(100);
+  expect(reviewReport(review).score.performanceNote).toBeUndefined();
 });
 
 // oracle-change: Midjourney and ComfyUI now have their own test, so both take their grades from it. InvokeAI keeps its December 25 grade.
@@ -1065,36 +1054,38 @@ it("grades Lightroom Classic and darktable on the Lightroom guide", () => {
   );
 });
 
-// oracle-change: SolidCraft and FreeCAD completed the December 25 test. SOLIDWORKS only runs on Windows and wasn’t in it.
-it("grades SolidCraft and FreeCAD on one model and leaves SOLIDWORKS ungraded", () => {
+// oracle-change: All three apps were timed on one Windows PC on December 27.
+it("grades SOLIDWORKS, FreeCAD and SolidCraft on one model on one PC", () => {
   const guide = alternatives.find((page) => page.slug === "solidworks");
   assert(guide);
   const { originalScores, rows, fieldwork } = guideScores(guide);
-  expect(originalScores.performance).toBeNull();
   const speed = (app: string) =>
     rows.find((row) => row.app === app)?.performance;
-  expect(speed("SolidCraft")).toBeCloseTo(97.476, 2);
-  expect(speed("FreeCAD")).toBeCloseTo(58.675, 2);
+  expect(speed("SolidCraft")).toBe(100);
+  expect(speed("FreeCAD")).toBeCloseTo(15.866, 2);
+  expect(originalScores.performance).toBeCloseTo(12.617, 2);
   assert(fieldwork?.trial);
   expect(
-    matchedTasks(["SolidCraft", "FreeCAD"], fieldwork.trial).map(
-      ({ values }) => values,
+    matchedTasks(["SOLIDWORKS", "FreeCAD", "SolidCraft"], fieldwork.trial).map(
+      ({ task, values }) => [task, ...values],
     ),
   ).toEqual([
-    [3055.86, 8458.8],
-    [5126.8, 4648.3],
-    [657, 1398.1],
+    ["Open a model with 4,000 parts", 26358, 36558, 12090],
+    ["Export the model as STEP", 46095, 8054, 1362],
+    ["Move one part by 10 mm", 5335, 11070, 630.5],
   ]);
-  // oracle-change: Timed-version notes live in detailNotes (shown inside Show all timings), not visible gradeNotes.
   for (const [id, name] of [
     ["solidcraft", "SolidCraft"],
     ["freecad", "FreeCAD"],
   ] as const) {
     const review = reviews.find((item) => item.id === id);
     assert(review);
-    expect(reviewReport(review).score.performanceNote).toBeUndefined();
+    const report = reviewReport(review);
+    expect(report.score.performance).toBe(speed(name));
+    expect(report.originalScores.performance).toBe(originalScores.performance);
+    expect(report.score.performanceNote).toBeUndefined();
     expect(fieldwork.trial.detailNotes?.[name]).toMatch(
-      /^We timed (SolidCraft 0\.71\.0|FreeCAD 26\.3\.0) on a Mac\./,
+      /^We timed (SolidCraft 0\.71\.0|FreeCAD 26\.3\.0) on Windows\./,
     );
   }
 });
@@ -1851,7 +1842,6 @@ it("links the Linux flowchart grades to their own test across guides, reviews an
 });
 
 it.each([
-  ["typora", "MarkText", 48.42, "Zettlr"],
   ["google-docs", "GenOffice Docs", 8.91, "LibreOffice Writer"],
   ["pixelmator", "PhotoCraft", 60.16, "Compositor"],
 ] as const)(
@@ -1930,13 +1920,14 @@ it("scores only Sibelius First in the separate Mac trial", () => {
   const guide = alternatives.find((g) => g.slug === "sibelius");
   assert(guide);
   const { originalScores, fieldwork } = guideScores(guide);
-  expect(originalScores.performance).toBeCloseTo(58.87, 2);
+  // oracle-change: Pasting is now timed, so the Mac test grades both apps with four jobs.
+  expect(originalScores.performance).toBeCloseTo(24.78, 2);
   expect(
     speedScores(
       ["Sibelius First", "MuseScore Studio"],
       fieldwork?.additionalTrials?.at(0),
     )[1]?.score,
-  ).toBeCloseTo(41.39, 2);
+  ).toBeCloseTo(51.61, 2);
 });
 
 it("uses the matched Mac graph for Designer and MaterialCraft and keeps Material Maker on Linux", () => {
@@ -2013,7 +2004,8 @@ it("keeps unlinked speed tests out of a speed column", () => {
     warp: ["iTerm2"],
     manus: ["Hermes Agent"],
     "ableton-live": ["Helio"],
-    sibelius: ["Sibelius"],
+    // oracle-change: The Mac test now grades both apps, so the Linux row is the unlinked one.
+    sibelius: ["LilyPond and Frescobaldi"],
     "after-effects": ["HyperFrames"],
     "final-cut-pro": ["FilmCraft", "Shotcut"],
     word: ["GenOffice Docs"],
@@ -2022,7 +2014,8 @@ it("keeps unlinked speed tests out of a speed column", () => {
     powerpoint: ["Google Slides", "Open Slide"],
     acrobat: ["ONLYOFFICE Document Editor"],
     onenote: ["AFFiNE"],
-    typora: ["MarkText", "StackEdit", "Typora", "Zettlr"],
+    // oracle-change: Only StackEdit’s grade still comes from a separate test.
+    typora: ["StackEdit"],
     amplitude: ["Umami"],
     lucidchart: ["Excalidraw", "Mermaid Live Editor", "drawDB"],
     omnigraffle: ["Graphviz Online"],

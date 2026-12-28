@@ -664,13 +664,6 @@ export const gradeReasons: Partial<
         status: "Can't test yet",
       },
     },
-    SOLIDWORKS: {
-      Performance: {
-        sentence:
-          "SOLIDWORKS only runs on Windows, so we can’t time it on the same Mac as FreeCAD and SolidCraft.",
-        status: "Can't test yet",
-      },
-    },
     SolidCraft: {
       Compatibility: {
         sentence:
@@ -1078,13 +1071,6 @@ export const gradeReasons: Partial<
         status: "Can't test yet",
       },
     },
-    SOLIDWORKS: {
-      Performance: {
-        sentence:
-          "SOLIDWORKS only runs on Windows, so we can’t time it on the same Mac as FreeCAD.",
-        status: "Can't test yet",
-      },
-    },
   },
   "reviews/ghostty": {
     Ghostty: {
@@ -1370,13 +1356,6 @@ export const gradeReasons: Partial<
     },
   },
   "reviews/solidcraft": {
-    SOLIDWORKS: {
-      Performance: {
-        sentence:
-          "SOLIDWORKS only runs on Windows, so we can’t time it on the same Mac as SolidCraft.",
-        status: "Can't test yet",
-      },
-    },
     SolidCraft: {
       Compatibility: {
         sentence:

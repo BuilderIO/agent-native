@@ -98,8 +98,16 @@ export async function loadLocalizedReview(
   const reason = applied.gr?.[review.name]?.Performance?.sentence;
   const originalOnly =
     score.performance === null && originalScores.performance !== null;
+  const original = applied.orig ?? reviewOriginal(review);
+  const guidePath = "/apps/alternatives/" + slug + "/";
+  const related = base.related.map((item) =>
+    item.path === guidePath && original.guideLink
+      ? { ...item, name: original.guideLink }
+      : item,
+  );
   return {
     ...base,
+    related,
     score,
     originalScores,
     originalSpeedHref:
@@ -126,7 +134,7 @@ export async function loadLocalizedReview(
       ...base.panelTrials,
     ]),
     review: applied.rev,
-    original: applied.orig ?? reviewOriginal(review),
+    original,
     highlights: applied.hl ?? base.highlights,
     ...(applied.rev.questions && { questions: applied.rev.questions }),
     locale,

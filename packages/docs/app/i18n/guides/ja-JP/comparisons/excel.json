@@ -845,22 +845,22 @@
       "t": "2026年12月22日 · M4 Max、macOS 27.2 · Excel 16.118、GridCraft 0.20.0、LibreOffice 26.8.3。ワークブックは120,000行で、数式は約600,000個です。スクリプトを使ってMacアプリでの操作をすべて実行しました。各アプリに操作が届くまでの時間は計測時間から除いています。最速のアプリとの差が0.1秒以内であれば、満点とします。このわずかな差を許容するルールは、今回の計測後に決めました。このルールがなければ、ExcelはD、LibreOffice CalcはCになります。GridCraftはDのままです。各操作の前後に最前面のアプリを確認し、操作の途中では確認していません。"
     },
     "cmp:excel:trial.gn[GridCraft]": {
-      "h": "dd4bae1b4af0",
-      "t": "Excel比較はMac向けGridCraftを対象としています。GetでインストールされるのはGoogle Sheets比較で扱ったウェブ版です。"
+      "h": "196507c0dbac",
+      "t": "このグレードは GridCraft の Mac アプリのものです。Get でインストールされるウェブ版も、Excel for Mac との比較では同じく D でした。"
     },
-    "cmp:excel:add[0].scope": {
+    "cmp:excel:add[1].scope": {
       "h": "da91f3222bcc",
       "t": "Mac 1 台で 3 ラウンド · 2026年12月27日"
     },
-    "cmp:excel:add[0].metric": {
+    "cmp:excel:add[1].metric": {
       "h": "757953630159",
       "t": "Mac での開く、貼り付け、保存"
     },
-    "cmp:excel:add[0].summary": {
+    "cmp:excel:add[1].summary": {
       "h": "96dcf4a49d45",
       "t": "**GenOffice Sheets の方が Excel ワークブックを開くのが速く、GridCraft の方が CSV を開き、20,001 行を貼り付けてコピーを保存するのが速かったです。** これらの評価は Mac 向けのこの 2 つのアプリのみを比較したものです。GridCraft のメイン表での評価は Excel テストの結果に基づいています。"
     },
-    "cmp:excel:add[0].method": {
+    "cmp:excel:add[1].method": {
       "h": "8a01036fb79d",
       "t": "最初に起動するアプリを交互に入れ替え、GenOffice Sheets 0.15.893 と GridCraft 0.20.0 で新しいコピーを使用しました。各起動では、最後の行が読み取れるようになるまでを計測しました。貼り付けについては、貼り付けたデータの最後のセルを確認しました。GenOffice では Save As ダイアログ、GridCraft では保存コマンドを使用し、その後両方のコピーを確認してセルをサンプリングしました。中断されたラウンドについては最初の 3 つの計測結果を保持し、そのアプリで不足している保存のみを繰り返しました。各タスクについては中央の時間を使用しました。"
     },
@@ -960,19 +960,19 @@
       "h": "a396f0d83273",
       "t": "Google Sheets のガイドを読む"
     },
-    "cmp:excel:add[1].scope": {
+    "cmp:excel:add[2].scope": {
       "h": "ac2dd7ee5b18",
       "t": "2026年12月26日、1台の Linux コンピューターで3回実施"
     },
-    "cmp:excel:add[1].metric": {
+    "cmp:excel:add[2].metric": {
       "h": "1ec9fb1b5a56",
       "t": "Linux での開く、検索、保存"
     },
-    "cmp:excel:add[1].summary": {
+    "cmp:excel:add[2].summary": {
       "h": "ad6dfbdfac1f",
       "t": "**Linuxでは、CalcがGenOffice Sheetsの半分未満の時間ですべての一致を見つけました。** GenOfficeはコピーをわずかに速く保存し、ワークブックを開く時間はどちらもほぼ同じでした。\n\nLinuxの評価はその3つの作業のみを対象とし、Macの評価とは比較できません。Excelのテスト ワークブックでは、GenOfficeは再計算、並べ替え、PivotTableの更新に失敗しました。"
     },
-    "cmp:excel:add[1].method": {
+    "cmp:excel:add[2].method": {
       "h": "0cf24f9e2ade",
       "t": "両方のアプリを、同じ Ubuntu コンピューターでオフラインで実行しました。起動中のアプリでファイルを開いて Ctrl+End で最後のセルへ移動すること、120 件すべてを見つけること、1つのセルを変更した後に新しい XLSX ファイルを保存することの時間を計測しました。編集は、保存時間の計測を始める前に行いました。先頭から Ctrl+Down を押すと、GenOffice の3回の確認すべてで 111 行目で止まりました。ファイルには 120,000 行すべてが含まれていたにもかかわらずです。Ctrl+End では、両方のアプリで最後の行に到達しました。保存したすべてのセルと数値形式を確認しました。時間は、どちらを先に実行するかを交互に変えた3回の中央値です。"
     },
@@ -996,27 +996,27 @@
       "h": "705aa41cbe8e",
       "t": "LibreOffice Calc の再計算画像: Calc 内の私たちのテスト用ワークブック（2026 年 12 月）。大きなスクリーンショットから Calc ウィンドウに切り取ったものです。"
     },
-    "cmp:excel:add[0].gn[GenOffice Sheets]": {
+    "cmp:excel:add[1].gn[GenOffice Sheets]": {
       "h": "5d359eb01d6d",
       "t": "GenOffice Sheets は、再計算と保存の後もインポートした Excel ワークブックに古い合計を残しました。B2 を 1 から 1.1 に変更しても、H5 は 2,718.76 ではなく 2,471.6 のままでした。\n\nGenOffice は、120,000 行は並べ替えには多すぎるとも述べました。新しい GenOffice ワークブックの単純な数式は正しく更新されました。"
     },
-    "cmp:excel:add[1].dn[GenOffice Sheets]": {
+    "cmp:excel:add[2].dn[GenOffice Sheets]": {
       "h": "3434eb1c4f3f",
       "t": "GenOffice Sheets 0.15.893はB、UbuntuのLibreOffice Calc 24.2.7はAでした。12月22日にGenOfficeがExcelワークブックを再計算せず、並べ替えもPivotTableの更新も拒否したため、数式とPivotTableは除外しました。"
     },
-    "cmp:excel:add[2].scope": {
+    "cmp:excel:add[3].scope": {
       "h": "7edd41387f2d",
       "t": "起動と開く時間はグレードに数えません。各アプリが異なるウィンドウサイズで開いたためです。"
     },
-    "cmp:excel:add[2].metric": {
+    "cmp:excel:add[3].metric": {
       "h": "a5adaaed7521",
       "t": "アプリを起動して大きなワークブックを開く"
     },
-    "cmp:excel:add[2].summary": {
+    "cmp:excel:add[3].summary": {
       "h": "c998d82bae65",
       "t": "アプリを終了した状態から起動した場合、Excel は GridCraft より約1.5秒早くブックを開きました。"
     },
-    "cmp:excel:add[2].method": {
+    "cmp:excel:add[3].method": {
       "h": "251d558a2375",
       "t": "各アプリの起動とワークブックを開く時間も計測しましたが、各アプリが独自のウィンドウサイズで開くため、評価には含まれません。他の5つの作業では、すべてのウィンドウを同じサイズにしました。12月23日までは、開く時間も含まれていました。これを外すと Excel のスコアは63.9から58.4に、GridCraft は34.3から29.0に、LibreOffice Calc は75.7から77.0に変わりました。文字評価は変わりませんでした。"
     },
@@ -1027,6 +1027,26 @@
     "cmp:excel:speed[Univer Sheets]": {
       "h": "35617653983e",
       "t": "Linux の Chrome で、25,000行の貼り付け、フィル、再計算を GridCraft と比較して計測しました。Excel ファイルは使いませんでした。タイマーは最大で0.35秒遅れて止まる可能性があり、その差で評価が変わるほどでした。"
+    },
+    "cmp:excel:add[0].scope": {
+      "h": "24ee31c9ded5",
+      "t": "再計算と貼り付けは 5 回、並べ替えは 3 回 · Mac · 2026年12月27日"
+    },
+    "cmp:excel:add[0].metric": {
+      "h": "27622f49753d",
+      "t": "Excel for Mac と GridCraft のウェブ版での再計算、貼り付け、並べ替え"
+    },
+    "cmp:excel:add[0].summary": {
+      "h": "b452cd9eb839",
+      "t": "**Excel は 120,000 行の再計算も 60,000 行の貼り付けも、たいてい 1 秒未満で終えました。GridCraft のウェブ版はそれぞれ約 3 秒かかりました。** ワークブック全体の並べ替えは GridCraft のほうが約 3 秒早く終わりました。\n\nこのグレードは、Excel for Mac と Get でインストールされるウェブ版だけを比べたものです。"
+    },
+    "cmp:excel:add[0].method": {
+      "h": "68f282f9f176",
+      "t": "2026年12月27日 · M4 Max 搭載の Mac 1 台で、Excel for Mac 16.118 と、Chrome 159 でローカルに動かした GridCraft のウェブ版 0.20.0 を使いました。どちらも、120,000 行と約 600,000 個の数式を含む同じワークブックの新しいコピーを開き、先に実行するアプリを交互に入れ替えました。各作業には中央値を使いました。\n\n再計算では、為替レートを 1 つ変更して Return キーを押しました。貼り付けでは、60,000 行をコピーし、別のシートのセルを選んで Return キーを押しました。Command-V では、2 回試して 2 回とも、GridCraft は 13,053 行しか貼り付けませんでした。並べ替えでは、両方のアプリで同じ 3 列を設定して OK をクリックしました。各作業は、セルの最後の大きな変化で終了としました。毎回、合計、貼り付けた最後の行、並べ替え後の最初と最後の行を確認しました。\n\n時間のばらつきが 15% を超えたため、再計算と貼り付けは 5 回行いました。範囲を中央値で割った値は、0.39～0.46 秒だった Excel の再計算で 16.1%、貼り付けで 80.1% でした。Excel の貼り付けは 1 回目が 1.19 秒、残りの 4 回が 0.66 秒または 0.67 秒でした。Excel の貼り付けのうち 2 回は、こちらの準備の問題で失敗したためやり直しました。この Mac ではほかの処理も動いていました。\n\nGridCraft は、並べ替えた行が表示された後も最大で約 0.5 秒処理を続けました。それを含めると、Excel はちょうど B と A の境目になります。\n\nLibreOffice Calc とのテストは 5 つの作業と GridCraft の Mac アプリを対象としているため、そこでの Excel のグレードは異なります。"
+    },
+    "cmp:excel:add[0].gn[GridCraft]": {
+      "h": "c64e71bf4dce",
+      "t": "GridCraft のウェブ版では、Command-V で貼り付けると 60,000 行の表の大半が抜け落ち、エラーも表示されませんでした。GridCraft 内でコピーしたセルなら、代わりに Return キーを押してください。この方法ではすべての行が貼り付けられました。"
     }
   }
 }

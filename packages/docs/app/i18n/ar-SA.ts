@@ -4457,6 +4457,8 @@ const arSA = {
     sourcesAndGrading: "المصادر والتقييم",
     license: "الترخيص",
     credits: "حقوق الإسناد",
+    relatedGuides: "أدلة ذات صلة",
+    appReview: "مراجعة {{app}}",
     relatedLinks: "روابط ذات صلة",
   },
   desktopHome: {
@@ -4536,8 +4538,6 @@ const arSA = {
       "قسنا وقت المزامنة في Syncthing وNextcloud بين مجلدين محليين على جهاز Linux واحد. تشمل الأوقات انتظار اكتشاف التغييرات. لم نقس سرعة الشبكة ولم نختبر Dropbox أو Google Drive.",
     mailAppsTimed:
       "تقارن درجات السرعة التي نمنحها لـ MailCraft و Thunderbird هذين التطبيقين فقط، على Linux، مع 100,000 رسالة مختلَقة. وقسنا توقيت تطبيق سطح المكتب في MailCraft على Linux. ولم يُدرج Outlook في ذلك الاختبار.",
-    noteAppsTimed:
-      "تقارن درجات السرعة لتطبيقَي AppFlowy وAFFiNE بين هذين التطبيقين فقط، باستخدام مستندات طويلة وهمية على جهاز Mac نفسه. لم يكن Notion ضمن هذا الاختبار.",
   },
   grades: {
     app: "التطبيق",
@@ -4572,6 +4572,54 @@ const arSA = {
       "{{column}} ({{app}}): هذه الدرجة حدّية. تتراوح النتيجة من {{low}} إلى {{high}} مع حذف جولة واحدة.",
     roundOmitted: "مع حذف جولة واحدة",
     rangeTo: "إلى",
+  },
+  reviewMods: {
+    modsTitle: "التعديلات",
+    seeAllMods: "عرض جميع التعديلات",
+    whatAreMods: "ما هي التعديلات؟",
+    modIntroTarget:
+      "في تطبيق Agent-Native لسطح المكتب، يمكنك أن تطلب من الذكاء الاصطناعي إجراء تغييرات على {{name}}. لاستخدام تعديل موجود، افتح واحدًا أدناه واحصل عليه من صفحته. يتطلب كلاهما حساب ذكاء اصطناعي متصلًا بالتطبيق.",
+    modIntroExisting:
+      "افتح أحد التعديلات أدناه واحصل عليه في تطبيق Agent-Native لسطح المكتب. ستحتاج إلى حساب ذكاء اصطناعي متصل بالتطبيق.",
+    modIntroPaused:
+      "تعمل التعديلات في تطبيق Agent-Native لسطح المكتب مع حساب ذكاء اصطناعي متصل.",
+    modIntroUnavailable:
+      "في تطبيق Agent-Native لسطح المكتب، يمكنك أن تطلب من الذكاء الاصطناعي إجراء تغييرات على {{name}}، مع حساب ذكاء اصطناعي متصل. التعديلات أدناه غير متاحة للتثبيت بعد.",
+  },
+  guideSections: {
+    moreHighlightsOne: "{{count}} مقتطف إضافي من تقارير المستخدمين",
+    moreHighlightsOther: "{{count}} مقتطفات إضافية من تقارير المستخدمين",
+    whatPeopleLike: "ما يعجب المستخدمين",
+    whatPeopleDislike: "ما لا يعجب المستخدمين",
+    faqs: "الأسئلة الشائعة",
+    sourcePrefix: "المصدر: ",
+    sourcesPrefix: "المصادر: ",
+    sourceLink: "المصدر",
+    performanceTitle: "الأداء",
+    longerBarsFaster: "الأشرطة الأطول تعني أداءً أسرع",
+    medianLongerBarsFaster: "الوسيط الزمني · الأشرطة الأطول تعني أداءً أسرع",
+    showAllTimings: "عرض جميع التوقيتات",
+    hideTimings: "إخفاء التوقيتات",
+    speedByTask: "السرعة حسب المهمة",
+    roundOne: "{{count}} جولة",
+    roundOther: "{{count}} جولات",
+    activeDevelopment: "التطوير النشط",
+    howWeGradeDevelopment: "كيف نقيّم مستوى التطوير",
+    devChartAllSameScale:
+      "التغييرات على الشيفرة البرمجية العامة لكل مشروع شهرياً، {{period}}، وجميعها بالمقياس نفسه.",
+    devChartOneLine: "التغييرات على الشيفرة البرمجية العامة شهرياً، {{period}}.",
+    devChartSingleMonth:
+      "التغييرات على الشيفرة البرمجية العامة، بما في ذلك التغييرات الآلية.",
+    devChartMixed: "التغييرات الشهرية على الشيفرة البرمجية العامة.",
+    devChartMixedSameScale:
+      "التغييرات الشهرية على الشيفرة البرمجية العامة. تستخدم جميع المخططات الخطية المقياس نفسه.",
+    devChartsFootnote:
+      "يحسب المخطط التغييرات على الفرع الرئيسي لكل مشروع، بما في ذلك التغييرات الآلية، ولا يؤثر ذلك على التقييم.",
+    dataAndMethod: "البيانات والمنهجية",
+    secondSource: "مصدر ثانٍ",
+    sinceMonth: "منذ {{month}}",
+    changeInPeriodOne: "تغيير خلال {{period}}",
+    changeInPeriodOther: "تغييرات خلال {{period}}",
   },
   gradePreview: {
     can: "ما يمكن أن يفعله {{app}}",

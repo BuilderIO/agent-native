@@ -507,6 +507,14 @@
     "rev:deckcraft:story:fonts-in-deckcraft.clip.alt": {
       "h": "16a9dbd84616",
       "t": "L’éditeur web DeckCraft affiche la diapositive de titre Northern Lights sur une ligne où agrandir le titre pousse le titre sur deux lignes dans la diapositive comme dans la miniature, puis annuler restaure le titre sur une ligne"
+    },
+    "rev:deckcraft:story:presenting-with-deckcraft.clip.alt": {
+      "h": "bffb5a880a5a",
+      "t": "L’éditeur web DeckCraft sur le deck Northern Lights où l’onglet Transitions applique une transition Push à la diapositive 1 et change Duration de 0.7s à 1s, puis annuler et ouvrir l’onglet Home restaure la vue de départ"
+    },
+    "rev:deckcraft:story:copy-and-paste-in-deckcraft.clip.alt": {
+      "h": "0424a72cc18a",
+      "t": "L’éditeur web DeckCraft avec le titre Northern Lights sélectionné sur la diapositive 1 où Command-V colle le texte brut Aurora Season Guide dans le style correspondant, puis annuler restaure Northern Lights"
     }
   }
 }

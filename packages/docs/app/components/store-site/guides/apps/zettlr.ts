@@ -28,10 +28,9 @@ export const zettlr: AppGuide = {
     ],
   },
   edition: "Tested December 2026 on Mac and Linux",
-  speed:
-    "Timed on a Mac against Typora, six rounds each. On Linux against MarkText, Zettlr got a D (34.4), because MarkText exports much faster.",
+  speed: "Timed on a Mac against MarkText and Typora.",
   performance:
-    "**On a Mac, Zettlr saved a whole book as a PDF in about 3.7 seconds, and Typora took about 6.2.** Cutting almost all of the book and saving took about 0.24 seconds in Zettlr and 1.86 in Typora. Typora was faster at saving the book as a web page (HTML), at about 1.9 seconds against 2.8. In a separate test on Linux against MarkText, Zettlr got a D (34.4), because MarkText exports much faster. That test is in our MarkText review.",
+    "**Zettlr cut most of a book and saved it far faster than MarkText or Typora on a Mac.** It saved the whole book as a PDF faster than Typora but slower than MarkText, and opened it almost as quickly as Typora.",
   choice: "A free Typora alternative for papers, theses and books",
   reason:
     "Zettlr keeps notes, sources and chapters in one place for free. **For a thesis, paper or book, that covers citations, linked notes and exporting the whole thing as one document.**",

@@ -707,6 +707,14 @@
     "rev:open-webui:story:models-and-tools.clip.alt": {
       "h": "0f83bd1a4204",
       "t": "Die Chat-Startseite von Open WebUI 0.14.3 zeigt die Modellauswahl llama3.2:3b, bei der die Eingabe von /model die Modellliste öffnet, die Auswahl von qwen2.5:7b die Auswahl im selben Chat aktualisiert und die erneute Auswahl von llama3.2:3b dann das ursprüngliche Modell wiederherstellt"
+    },
+    "rev:open-webui:story:bring-chats.clip.alt": {
+      "h": "0dca92dfbfa4",
+      "t": "Die Open-WebUI-Startseite, bei der der Pfad Settings, Data Controls, Import Chats drei synthetische ChatGPT-Gespräche importiert, Garden watering schedule öffnet und das Löschen der importierten Chats dann zur sauberen Startseite zurückkehrt"
+    },
+    "rev:open-webui:story:documents.clip.alt": {
+      "h": "1b42d9af5ef7",
+      "t": "Die Open-WebUI-Startseite, bei der das Anhängen der synthetischen Datei garden-handbook.md und das Tippen von When should I water the tomatoes? die gerenderte Dokumentvorschau neben dem Composer öffnet und das Entfernen der Datei und Leeren der Eingabe dann die saubere Startseite wiederherstellt"
     }
   }
 }

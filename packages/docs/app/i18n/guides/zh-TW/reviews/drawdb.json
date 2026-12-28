@@ -587,6 +587,10 @@
     "rev:drawdb:story:sql.clip.alt": {
       "h": "56caf2e9145a",
       "t": "drawDB 網頁編輯器匯入一個包含三張表和一個檢視的虛構 PostgreSQL 檔案，顯示 Tables (3)、Views (0) 和 Problems 0 且沒有任何警告，然後全部清除回到空白畫布"
+    },
+    "rev:drawdb:story:empty-default.clip.alt": {
+      "h": "836f5c302be4",
+      "t": "drawDB 編輯器中匯入了 PostgreSQL 的 books 表，單擊 note 欄位會顯示 Default: Not set 提示，這是空字串預設值匯入之後的結果，而 status 保留了 Default: draft"
     }
   }
 }

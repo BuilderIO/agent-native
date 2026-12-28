@@ -2,49 +2,49 @@ import type { Trial } from "../store-fieldwork";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 const summary =
-  "**On the first import of a 4,000-part model, SolidCraft was nearly three times as fast as FreeCAD.** SolidCraft also exported it faster. FreeCAD was slightly quicker when scaling the whole model, though it crashed once during that task.\n\nSOLIDWORKS isn’t timed here because it only runs on Windows, and speeds can differ on other models.";
+  "**SolidCraft was fastest at all three jobs with a 4,000-part model on Windows.** It opened the model, exported it and moved one part sooner than SOLIDWORKS and FreeCAD. SOLIDWORKS was quicker than FreeCAD at opening and at moving a part, and FreeCAD was much quicker at exporting.\n\nThis is one model of many identical parts, so speeds can differ on other models.";
 const method =
-  "We timed FreeCAD 26.3.0 and the SolidCraft 0.71.0 Mac app on the same Mac mini (M4, 10 cores, 16 GB of memory, macOS 26.6.2) with the same file. We timed scaling and exporting on December 25, 2026. On December 27 we repeated the opening test in both apps because SolidCraft had already opened the file in our first test. The new times measure the first import. Each app did every job three times and the middle time counts. The clock stops when the picture has stopped changing or the file is complete. Each app gets a tenth of a second per job without a deduction. A separate reader checked the practice pictures without seeing the times. After every export we opened the file again and checked all 4,000 parts. The model is a 32.6 MB STEP file with 4,000 identical drilled plates, made by our own script. Opening runs from the last click in the import window until the whole model has finished appearing. Doubling the size adds up the waits after each click or key: until the enlarged preview shows, and after OK. In FreeCAD it also includes the wait for the scale fields after you confirm the origin. Exporting runs from the click on Save until the file is completely written. FreeCAD finished doubling the size about half a second sooner. Export took 0.7 seconds in SolidCraft and 1.4 in FreeCAD. We haven’t timed SOLIDWORKS.";
+  "We timed SOLIDWORKS Design Professional for Makers 2027 SP0.0, FreeCAD 26.3.0 and SolidCraft 0.71.0 on the same rented Windows PC (Shadow, AMD EPYC 7543P, 8 threads, 28 GB RAM, NVIDIA RTX A4500, Windows 11 Home 10.0.26300, 2389 × 1543) with the same file on December 27, 2026. The model is a 32.6 MB STEP file with 4,000 identical drilled plates, made by our own script. Each app opened it as one set of 4,000 bodies and used its own on-screen commands. The three jobs were opening the model, exporting it unchanged as STEP, and moving one corner plate by 10 mm. Each app did every job at least three times and the middle time counts. SolidCraft ran four rounds and the others three; with four, we take the average of the two middle times. The clock starts with the click that runs the command. It stops when the screen has stopped changing and the app responds again, or when the exported file is complete. Notices that disappear by themselves don’t count. Each app gets a tenth of a second per job without a deduction. Before every opening we cleared SolidCraft’s saved copy of the import. Each move was the first change after opening the file. FreeCAD took about 11 seconds after OK to apply it, though its preview already showed the move; in one practice try after earlier changes to the same plate, the move took half a second.";
 const limits =
-  "FreeCAD crashed once in four timed attempts, in the second step of doubling the size. We don’t know what caused the crash. Our test script may have played a part. We left that attempt out and repeated the round, and only the repeat counts. In an earlier try that we didn’t time, FreeCAD also crashed when we clicked OK to scale a model. Separately, in other tries we didn’t time, macOS said “FreeCAD quit unexpectedly” after we had quit it normally. When we had exported a file first, the file was already complete. SolidCraft did some work while its export window was open. We started the clock at Save in both apps. SolidCraft kept using about 14% of one processor core while it waited in its Open window. We raised the limit for that kind of background work for both apps before any counted round. Where the enlarged model ends up differs: FreeCAD scales around the origin, SolidCraft around the middle of the model. The size is the same. We stopped or set aside twelve other attempts before scoring, none because of a fault in either app.";
+  "We also planned to time doubling the size of all parts. In our practice try, SOLIDWORKS didn’t finish within our 10-minute limit (it took about 14 minutes), and FreeCAD crashed twice, so we left that job out. SOLIDWORKS kept its default 3D Interconnect setting. It asks whether to run Import Diagnostics after opening, and its opening time ends at that question. We corrected one SOLIDWORKS opening time after a flicker in the screen corner stopped the clock late. We controlled the PC through a remote desktop, but the clock ran on the PC itself. The rented PC shut down before a fifth SolidCraft round. No fifth result could have changed a grade.";
 
 export const solidworksTrial: Trial = {
   fullGroup: true,
   summary,
   method: method + " " + limits,
   source:
-    "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/solidcraft-freecad/README.md",
-  gradeNotes: {
-    SOLIDWORKS:
-      "SOLIDWORKS only runs on Windows, so we can’t time it on the same Mac as FreeCAD and SolidCraft.",
-  },
+    "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/solidworks-windows/README.md",
   detailNotes: {
-    SolidCraft:
-      "We timed SolidCraft 0.71.0 on a Mac. Most other checks on this page come from its 0.69.1 documentation.",
+    SOLIDWORKS:
+      "We timed SOLIDWORKS Design Professional for Makers 2027 on Windows. Other checks on this page use the maker’s documentation.",
     FreeCAD:
-      "We timed FreeCAD 26.3.0 on a Mac. Most other checks on this page used 26.3.0 on Linux.",
+      "We timed FreeCAD 26.3.0 on Windows. Most other checks on this page used 26.3.0 on Linux.",
+    SolidCraft:
+      "We timed SolidCraft 0.71.0 on Windows. Most other checks on this page come from its 0.69.1 documentation.",
   },
-  timedVersions: [
-    { app: "SolidCraft", timed: "0.71.0", checked: "0.69.1", others: "docs" },
-  ],
   images: [],
+  extendedTasks: [
+    "Open a model with 4,000 parts",
+    "Export the model as STEP",
+    "Move one part by 10 mm",
+  ],
   runs: [
     {
-      app: "SolidCraft",
+      app: "SOLIDWORKS",
       tasks: [
         {
           task: "Open a model with 4,000 parts",
-          ms: [3055.86, 3222.06, 3041.26],
+          ms: [27200.0, 26075.0, 26358.0],
           rounds: [1, 2, 3],
         },
         {
-          task: "Double the size of all 4,000 parts",
-          ms: [5151.6, 5126.8, 5123.7],
+          task: "Export the model as STEP",
+          ms: [46095.0, 46183.0, 45720.0],
           rounds: [1, 2, 3],
         },
         {
-          task: "Export the enlarged model as STEP",
-          ms: [656.3, 665.7, 657],
+          task: "Move one part by 10 mm",
+          ms: [5127.0, 5335.0, 5519.0],
           rounds: [1, 2, 3],
         },
       ],
@@ -54,18 +54,38 @@ export const solidworksTrial: Trial = {
       tasks: [
         {
           task: "Open a model with 4,000 parts",
-          ms: [8458.8, 8433.89, 8472.8],
+          ms: [37662.0, 36558.0, 34328.0],
           rounds: [1, 2, 3],
         },
         {
-          task: "Double the size of all 4,000 parts",
-          ms: [4669.1, 4648.3, 4387.8],
+          task: "Export the model as STEP",
+          ms: [8234.0, 8054.0, 7815.0],
           rounds: [1, 2, 3],
         },
         {
-          task: "Export the enlarged model as STEP",
-          ms: [1438.2, 1398.1, 1395.1],
+          task: "Move one part by 10 mm",
+          ms: [11070.0, 12061.0, 10883.0],
           rounds: [1, 2, 3],
+        },
+      ],
+    },
+    {
+      app: "SolidCraft",
+      tasks: [
+        {
+          task: "Open a model with 4,000 parts",
+          ms: [11529.0, 11669.0, 12511.0, 13253.0],
+          rounds: [1, 2, 3, 4],
+        },
+        {
+          task: "Export the model as STEP",
+          ms: [1433.0, 1376.0, 1348.0, 1308.0],
+          rounds: [1, 2, 3, 4],
+        },
+        {
+          task: "Move one part by 10 mm",
+          ms: [723.0, 658.0, 542.0, 603.0],
+          rounds: [1, 2, 3, 4],
         },
       ],
     },
@@ -77,6 +97,6 @@ export const solidworksPerformance = {
   method,
   limits,
   scope:
-    "Median times for three jobs with one model of 4,000 parts, three rounds each · December 25 and 27, 2026",
+    "Median times for three jobs with one model of 4,000 parts · December 27, 2026",
   evidence: "How we timed it, and every run",
 };

@@ -1,4 +1,5 @@
 import speed from "../../../../../scripts/store-evidence/fieldwork/excel/speed.json";
+import { gridcraftWebTrial } from "../excel-performance";
 import type { GuideData } from "./types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -365,7 +366,7 @@ export const excel: GuideData = {
       "GenOffice Sheets":
         "On a Mac, we compared GenOffice Sheets with GridCraft on opening a workbook and a CSV, pasting and saving with 120,000 rows.",
       GridCraft:
-        "The Excel comparison covers GridCraft for Mac. Get installs the web edition covered in the Google Sheets comparison.",
+        "This grade is for GridCraft’s Mac app. The web edition, which Get installs, also earned a D against Excel for Mac.",
     },
     runs: speed.runs.map(({ app, tasks }) => ({
       app,
@@ -373,8 +374,8 @@ export const excel: GuideData = {
     })),
     images: [],
   },
-  // Each app opened at its own window size, so these times show without counting.
   additionalTrials: [
+    gridcraftWebTrial,
     {
       graded: true,
       apart: true,

@@ -827,6 +827,14 @@
     "rev:gridcraft:story:formulas.b[6].t[0]": {
       "h": "5234c2877741",
       "t": "उस रिपोर्ट में, GridCraft ने जर्मन में 107,689 को असल से हज़ार गुना बड़ी संख्या माना और 1/4 को 1 अप्रैल के बजाय 4 जनवरी समझा। फ़ॉर्मूला के नाम अंग्रेज़ी में होने चाहिए, इसलिए SUM टाइप करें, भले ही आप आम तौर पर SUMME लिखते हों।"
+    },
+    "rev:gridcraft:story:charts.clip.alt": {
+      "h": "d81fbd160aca",
+      "t": "काल्पनिक Month और Sales टेबल चयनित GridCraft शीट जहाँ Insert और Clustered Column डेटा के बगल में Sales कॉलम चार्ट बनाता है, फिर Undo करके टेबल को फिर चुनने से बिल्कुल शुरुआती चयन वापस आ जाता है"
+    },
+    "rev:gridcraft:story:compare-and-reshape.clip.alt": {
+      "h": "bf5657093060",
+      "t": "चुनी हुई चौड़ी Region, Jan, Feb और Mar टेबल के साथ GridCraft वेब संस्करण जहाँ Data और Unpivot Columns इसे नई Sheet1 (Unpivoted) शीट पर छह साफ़ Region, Month और Sales पंक्तियों में बदल देता है, फिर Undo करने से चौड़ी टेबल वापस आ जाती है"
     }
   }
 }

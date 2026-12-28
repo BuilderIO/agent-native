@@ -109,8 +109,8 @@
       "t": "La ventana de importación de AppFlowy con dos opciones, Text & Markdown y CSV"
     },
     "rev:appflowy:perf": {
-      "h": "464c390ee8af",
-      "t": "**AppFlowy abre una página muy larga mucho más rápido que AFFiNE**, e importarla también es más rápido. AFFiNE salta al final de una página larga más rápido. Notion no se cronometró aquí, así que esto no dice nada de cómo se compara."
+      "h": "5692c678e18f",
+      "t": "**AppFlowy importó, exportó y volvió a abrir una página muy larga mucho más rápido que Notion.** Notion corta a los 100,000 caracteres un archivo largo sin líneas en blanco, aunque dice que la importación se ha completado."
     },
     "rev:appflowy:method[0][0]": {
       "h": "850ed7693d39",
@@ -385,20 +385,20 @@
       "t": "para notas enlazadas en archivos Markdown, si el código abierto no le importa"
     },
     "orig:notion:perf.summary": {
-      "h": "51f63282ac1b",
-      "t": "**AppFlowy abrió una página de unas 90,000 palabras en aproximadamente un tercio de segundo.** AFFiNE tardó casi seis. AppFlowy tardó 1.5 segundos en importar y abrir una página así de larga, y AFFiNE, 7.4. AFFiNE fue más rápido al ir al final de la página: tardó 0.6 segundos, frente a 1.3. Elegimos páginas muy largas para que las diferencias fueran lo bastante grandes como para medirlas. Notion no formó parte de esta prueba, así que estos tiempos no muestran cómo se compara."
+      "h": "5692c678e18f",
+      "t": "**AppFlowy importó, exportó y volvió a abrir una página muy larga mucho más rápido que Notion.** Notion corta a los 100,000 caracteres un archivo largo sin líneas en blanco, aunque dice que la importación se ha completado."
     },
     "orig:notion:perf.scope": {
-      "h": "08331165f49d",
-      "t": "Tiempos medianos de tres tareas con páginas muy largas, cinco rondas cada una · 26 de diciembre de 2026"
+      "h": "407d7c4254e2",
+      "t": "Tiempos medianos de tres tareas con una página muy larga, tres rondas cada una · 27 de diciembre de 2026"
     },
     "orig:notion:perf.method": {
-      "h": "22df519074b5",
-      "t": "Medimos AppFlowy 0.15.3 y AFFiNE 0.27.4 el 26 de diciembre de 2026, en el mismo Mac mini (M4, 10 núcleos, 16 GB de memoria, macOS 26.6.2). Ambas apps usaron los mismos tres archivos Markdown de prueba, cada uno con unas 90,000 palabras y unos 475 KB. No iniciamos sesión en ninguna de las dos apps. Cada app realizó cada tarea cinco veces, se fueron alternando para empezar y contamos el tiempo intermedio. Cada ronda empezó con una copia nueva del mismo espacio de trabajo preparado. Cada app obtiene una décima de segundo por tarea sin penalización."
+      "h": "a1b41eb750a1",
+      "t": "Hicimos esta prueba el 27 de diciembre de 2026 en un Mac con chip Apple M4 y 16 GB de memoria. Usamos las apps para Mac AppFlowy 0.16.0 y Notion 7.48.0, con Notion con la sesión iniciada y conectado. Ambas recibieron el mismo archivo de 135,007 palabras. Cada app hizo tres rondas, turnándose para empezar, y cuenta el tiempo central. Una importación termina cuando la app dice que ha finalizado y muestra la página en la lista. Una exportación se mide desde el clic hasta que la ventana de guardar está lista, y luego desde Guardar hasta que el archivo está completo. Para la reapertura, cerramos la app del todo y medimos desde que se abre hasta que la página larga aparece y queda quieta. Cada app tiene una décima de segundo por acción sin penalización."
     },
     "orig:notion:perf.limits": {
-      "h": "3a0ff1750d9b",
-      "t": "Cada tarea termina cuando el resultado aparece en pantalla y la página permanece quieta durante los siguientes 0.2 segundos, que no se cuentan. Ninguna de las dos apps abre por sí sola una página importada, así que la importación consta de dos partes: desde que se confirma el archivo hasta que se puede abrir la página, y desde ese clic hasta que se muestra. No contamos el tiempo que nuestro script necesitó entre ambas. En AppFlowy, la primera parte termina cuando se cierra la ventana de importación. El mensaje “Import completed” permanece en pantalla unos dos segundos y medio más. Si también contáramos ese tiempo, las letras de ambas seguirían iguales. Para ir al final, basta con pulsar la tecla End una vez. Es la única tarea que ganó AFFiNE y la que impide que AppFlowy obtenga una A. También medimos cuánto se tarda en encontrar una palabra en una página larga. Los tiempos intermedios fueron de 0.78 segundos en AppFlowy y algo menos de un segundo en AFFiNE. Solo contamos una tarea si alguna app tarda un segundo o más, así que la dejamos fuera. Si la incluyéramos, las letras seguirían iguales. En una comprobación aparte, una página de unas 10,000 palabras se abrió en AFFiNE en unos 0.4 segundos; las notas del día a día podrían sentirse mucho más parejas. Ambas apps se ejecutaron sin Internet, detrás de un proxy local que rechazaba todas las conexiones. Para AppFlowy también usamos el bloqueo de red del propio Mac. AFFiNE se bloqueó cada vez que la cerramos en esta configuración sin conexión. Ocurrió después de medir los tiempos. Cuando volvimos a abrir una página tras uno de esos bloqueos, seguían allí el primer encabezado y la última línea. No sabemos si ocurre con una conexión normal. AppFlowy se cerró con normalidad."
+      "h": "3c5de6ffcdc2",
+      "t": "Las seis exportaciones tenían todas las palabras y la última línea. También pusimos las mismas palabras en un solo bloque sin líneas en blanco: Notion conservó 12,346, cortando el párrafo a los 100,000 caracteres, mientras decía que la importación se había completado. Con una línea en blanco cada 10 líneas conservó todo. Abrir una página ya importada tardó menos de un segundo en ambas apps, así que no cuenta. Con páginas más cortas la diferencia puede notarse mucho menos."
     },
     "orig:notion:perf.evidence": {
       "h": "807d499e54d6",
@@ -463,6 +463,10 @@
     "hl:appflowy[1].source": {
       "h": "f8d8d3ab1734",
       "t": "Linux app store, 2026"
+    },
+    "rev:appflowy:story:tables-boards-and-calendars-in-appflowy.clip.alt": {
+      "h": "3fa4f5268054",
+      "t": "AppFlowy 0.16.0 para Mac con la base de datos New Workshop tasks en la vista de tabla Grid donde cambiar a la vista Board muestra las columnas Review, Build y Host, y luego volver a Grid restaura la tabla"
     }
   }
 }

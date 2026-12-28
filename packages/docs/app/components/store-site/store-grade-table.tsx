@@ -186,6 +186,7 @@ export function GradeTable({
   products,
   panels,
   matrixLive,
+  performanceLive = false,
   notice,
   notes = [],
 }: {
@@ -194,6 +195,7 @@ export function GradeTable({
   panels?: ((product: GradedProduct) => GradePanels) | undefined;
   /** The feature table renders on this translated page, so its links are live. */
   matrixLive?: boolean;
+  performanceLive?: boolean;
   notice?: string | undefined;
   /** More to know about these grades, in the reader’s language. */
   notes?: string[];
@@ -323,6 +325,7 @@ export function GradeTable({
                 columnLabels={columnLabels}
                 unverified={t("features.unverified")}
                 matrixLive={matrixLive}
+                performanceLive={performanceLive}
                 native={native}
               />
             ))}
@@ -389,6 +392,7 @@ function Row({
   columnLabels,
   unverified,
   matrixLive,
+  performanceLive = false,
   native,
 }: {
   product: GradedProduct;
@@ -401,6 +405,7 @@ function Row({
   columnLabels: string[];
   unverified: string;
   matrixLive?: boolean;
+  performanceLive?: boolean;
   native: boolean;
 }) {
   const t = useT();
@@ -537,7 +542,8 @@ function Row({
                 (!english &&
                   !item.performanceHref &&
                   deadOnTranslatedPages.has(href) &&
-                  !(href === "matrix" && matrixLive)) ? (
+                  !(href === "matrix" && matrixLive) &&
+                  !(href === "performance" && performanceLive)) ? (
                 <span className={unlinked}>{grade}</span>
               ) : (
                 <a

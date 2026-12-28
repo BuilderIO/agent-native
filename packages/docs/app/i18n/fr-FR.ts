@@ -4602,6 +4602,8 @@ const frFR = {
     sourcesAndGrading: "Sources et notation",
     license: "Licence",
     credits: "Crédits",
+    relatedGuides: "Guides associés",
+    appReview: "Test de {{app}}",
     relatedLinks: "Liens connexes",
   },
   desktopHome: {
@@ -4684,8 +4686,6 @@ const frFR = {
       "Nous avons chronométré Syncthing et Nextcloud entre deux dossiers locaux sur un même ordinateur Linux. Les temps incluent le délai de détection des changements. Nous n’avons pas mesuré la vitesse du réseau ni testé Dropbox ou Google Drive.",
     mailAppsTimed:
       "Nos notes de vitesse pour MailCraft et Thunderbird ne comparent que ces deux applications, sur Linux, avec 100 000 messages fictifs. Nous avons chronométré l'application de bureau de MailCraft sur Linux. Outlook ne faisait pas partie de ce test.",
-    noteAppsTimed:
-      "Nos notes de vitesse pour AppFlowy et AFFiNE comparent uniquement ces deux applications, avec de longs documents inventés sur le même Mac. Notion ne faisait pas partie de ce test.",
   },
   grades: {
     app: "Application",
@@ -4723,6 +4723,58 @@ const frFR = {
       "{{column}} ({{app}}): Cette note est limite. Le score va de {{low}} à {{high}} avec une série exclue.",
     roundOmitted: "avec une série exclue",
     rangeTo: "à",
+  },
+  reviewMods: {
+    modsTitle: "Mods",
+    seeAllMods: "Voir tous les mods",
+    whatAreMods: "Que sont les mods ?",
+    modIntroTarget:
+      "Dans l’application de bureau Agent-Native, vous pouvez demander à l’IA de modifier {{name}}. Pour utiliser un mod existant, ouvrez-en un ci-dessous et récupérez-le depuis sa page. Les deux nécessitent un compte IA connecté à l’application.",
+    modIntroExisting:
+      "Ouvrez un mod ci-dessous et récupérez-le dans l’application de bureau Agent-Native. Vous aurez besoin d’un compte IA connecté à l’application.",
+    modIntroPaused:
+      "Les mods fonctionnent dans l’application de bureau Agent-Native avec un compte IA connecté.",
+    modIntroUnavailable:
+      "Dans l’application de bureau Agent-Native, vous pouvez demander à l’IA de modifier {{name}}, avec un compte IA connecté. Les mods ci-dessous ne sont pas encore disponibles à l’installation.",
+  },
+  guideSections: {
+    moreHighlightsOne: "{{count}} autre point marquant des avis utilisateurs",
+    moreHighlightsOther:
+      "{{count}} autres points marquants des avis utilisateurs",
+    whatPeopleLike: "Ce que les utilisateurs apprécient",
+    whatPeopleDislike: "Ce que les utilisateurs apprécient moins",
+    faqs: "FAQ",
+    sourcePrefix: "Source : ",
+    sourcesPrefix: "Sources : ",
+    sourceLink: "source",
+    performanceTitle: "Performances",
+    longerBarsFaster:
+      "Plus les barres sont longues, plus l'exécution est rapide",
+    medianLongerBarsFaster:
+      "Temps médian · Plus les barres sont longues, plus l'exécution est rapide",
+    showAllTimings: "Afficher tous les temps",
+    hideTimings: "Masquer les temps",
+    speedByTask: "Vitesse par tâche",
+    roundOne: "{{count}} tour",
+    roundOther: "{{count}} tours",
+    activeDevelopment: "Développement actif",
+    howWeGradeDevelopment: "Comment nous évaluons le développement",
+    devChartAllSameScale:
+      "Modifications apportées au code public de chaque projet par mois, {{period}}, toutes à la même échelle.",
+    devChartOneLine:
+      "Modifications apportées à son code public par mois, {{period}}.",
+    devChartSingleMonth:
+      "Modifications apportées à son code public, y compris les modifications automatisées.",
+    devChartMixed: "Modifications mensuelles du code public.",
+    devChartMixedSameScale:
+      "Modifications mensuelles du code public. Tous les graphiques linéaires utilisent la même échelle.",
+    devChartsFootnote:
+      "Le graphique comptabilise les modifications sur la branche principale de chaque projet, y compris les modifications automatisées. Cela n'influe pas sur la note.",
+    dataAndMethod: "Données et méthodologie",
+    secondSource: "deuxième source",
+    sinceMonth: "Depuis {{month}}",
+    changeInPeriodOne: "modification sur {{period}}",
+    changeInPeriodOther: "modifications sur {{period}}",
   },
   gradePreview: {
     can: "Ce que {{app}} sait faire",

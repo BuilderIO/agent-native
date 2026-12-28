@@ -4273,6 +4273,8 @@ const zhCN = {
     sourcesAndGrading: "来源与评分依据",
     license: "许可证",
     credits: "致谢",
+    relatedGuides: "相关指南",
+    appReview: "{{app}} 评测",
     relatedLinks: "相关链接",
   },
   desktopHome: {
@@ -4347,8 +4349,6 @@ const zhCN = {
       "我们在同一台 Linux 计算机的两个本地文件夹之间测试了 Syncthing 和 Nextcloud 的同步时间，包括等待应用发现更改的时间。我们没有测量网络速度，也没有测试 Dropbox 或 Google Drive。",
     mailAppsTimed:
       "我们对 MailCraft 和 Thunderbird 的速度评级只比较这两款应用，在 Linux 上用 100,000 封虚构邮件进行测试。我们在 Linux 上为 MailCraft 桌面应用计时。Outlook 不在这次测试中。",
-    noteAppsTimed:
-      "AppFlowy 和 AFFiNE 的速度评分只比较这两款应用，测试时在同一台 Mac 上使用虚构的长文档。Notion 没有参加这项测试。",
   },
   grades: {
     app: "应用",
@@ -4384,6 +4384,51 @@ const zhCN = {
       "{{column}}（{{app}}）：这项评分处于临界。省略一轮计时后，分数在 {{low}} 至 {{high}} 之间。",
     roundOmitted: "省略一轮计时",
     rangeTo: "至",
+  },
+  reviewMods: {
+    modsTitle: "模组",
+    seeAllMods: "查看全部模组",
+    whatAreMods: "什么是模组？",
+    modIntroTarget:
+      "在 Agent-Native 桌面应用中，你可以让 AI 来修改 {{name}}。如果想使用现有的模组，请打开下面的任意一个模组并在它的页面上获取。这两种方式都需要应用已连接 AI 账户。",
+    modIntroExisting:
+      "请打开下面的模组，在 Agent-Native 桌面应用中获取它。你需要先在应用中连接 AI 账户。",
+    modIntroPaused: "模组在 Agent-Native 桌面应用中运行，需要先连接 AI 账户。",
+    modIntroUnavailable:
+      "在 Agent-Native 桌面应用中，你可以让 AI 在连接 AI 账户的情况下修改 {{name}}。下面的模组目前还不能安装。",
+  },
+  guideSections: {
+    moreHighlightsOne: "还有 {{count}} 条用户反馈亮点",
+    moreHighlightsOther: "还有 {{count}} 条用户反馈亮点",
+    whatPeopleLike: "大家喜欢的地方",
+    whatPeopleDislike: "大家吐槽的地方",
+    faqs: "常见问题",
+    sourcePrefix: "来源： ",
+    sourcesPrefix: "来源： ",
+    sourceLink: "来源",
+    performanceTitle: "性能表现",
+    longerBarsFaster: "柱条越长代表速度越快",
+    medianLongerBarsFaster: "中位数耗时 · 柱条越长代表速度越快",
+    showAllTimings: "显示所有耗时",
+    hideTimings: "隐藏耗时",
+    speedByTask: "按任务查看速度",
+    roundOne: "{{count}} 轮",
+    roundOther: "{{count}} 轮",
+    activeDevelopment: "开发活跃度",
+    howWeGradeDevelopment: "我们如何评估开发活跃度",
+    devChartAllSameScale:
+      "各项目公开代码每月变更量（{{period}}），均采用相同刻度。",
+    devChartOneLine: "公开代码每月变更量（{{period}}）。",
+    devChartSingleMonth: "公开代码变更量，包含自动化提交。",
+    devChartMixed: "公开代码每月变更量。",
+    devChartMixedSameScale: "公开代码每月变更量。所有折线图均采用相同刻度。",
+    devChartsFootnote:
+      "图表统计了各项目主分支上的代码变更（包含自动化提交），不影响评级结果。",
+    dataAndMethod: "数据与方法",
+    secondSource: "第二来源",
+    sinceMonth: "自 {{month}} 以来",
+    changeInPeriodOne: "{{period}} 内的变更",
+    changeInPeriodOther: "{{period}} 内的变更",
   },
   gradePreview: {
     can: "{{app}} 能做什么",

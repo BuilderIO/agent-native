@@ -29,6 +29,15 @@ function find(root: ParentNode, selector: string) {
   return element;
 }
 
+it("shows the PhotoCraft paint demo in the brush strokes story", () => {
+  const review = reviews.find((item) => item.id === "photocraft");
+  assert(review);
+  const page = show(review);
+  expect(
+    page.querySelector('#brush-strokes img[src*="photocraft-paint-strokes"]'),
+  ).not.toBeNull();
+});
+
 it.each(reviews)(
   "keeps $name workflow pictures in their stories and distinct from the gallery",
   (review) => {

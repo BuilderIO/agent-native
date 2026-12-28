@@ -1818,7 +1818,7 @@ it.each([
     "excel",
     "D",
     // oracle-change: The shorter note still distinguishes the timed Mac app from the web edition Get installs.
-    "GridCraft’s speed grade comes from our test against Excel. In our separate test against Google Sheets, its web edition earned a C. The Excel comparison covers GridCraft for Mac. Get installs the web edition covered in the Google Sheets comparison.",
+    "GridCraft’s speed grade comes from our test against Excel. In our separate test against Google Sheets, its web edition earned a C. This grade is for GridCraft’s Mac app. The web edition, which Get installs, also earned a D against Excel for Mac.",
   ],
 ] as const)(
   "links the %s speed grade to its original test",
@@ -1864,38 +1864,32 @@ it.each([
   },
 );
 
-it.each([
-  // oracle-change: Midjourney was timed against ComfyUI, so it has a speed grade now.
-  [
-    "solidworks",
-    "SOLIDWORKS only runs on Windows, so we can’t time it on the same Mac as FreeCAD and SolidCraft.",
-  ],
-] as const)(
-  "says why %s has no speed grade in its Performance panel",
-  (slug, note) => {
-    const guide = alternatives.find((entry) => entry.slug === slug);
-    assert(guide);
-    const scores = guideScores(guide);
-    expect(scores.originalScores.performance).toBeNull();
-    const product = originalGrades(
-      guide.name,
-      guide.name,
-      "",
-      scores.originalScores,
-      "reports-original",
-    );
-    const trial = scores.fieldwork?.trial;
-    assert(trial);
-    const panel = gradePanels({
-      product,
-      products: [product],
-      trials: [trial],
-    }).find((item) => item.label === "Performance");
-    const text = render(<>{panel?.panel}</>).container.textContent;
-    expect(text).toContain("has no speed grade");
-    expect(text).toContain(note);
-  },
-);
+// oracle-change: The Windows test gives SOLIDWORKS a measured speed grade.
+it("shows the Windows trial in the SOLIDWORKS Performance panel", () => {
+  const slug = "solidworks";
+  const guide = alternatives.find((entry) => entry.slug === slug);
+  assert(guide);
+  const scores = guideScores(guide);
+  expect(scores.originalScores.performance).toBeCloseTo(12.6, 1);
+  const product = originalGrades(
+    guide.name,
+    guide.name,
+    "",
+    scores.originalScores,
+    "reports-original",
+  );
+  const trial = scores.fieldwork?.trial;
+  assert(trial);
+  const panel = gradePanels({
+    product,
+    products: [product],
+    trials: [trial],
+  }).find((item) => item.label === "Performance");
+  const text = render(<>{panel?.panel}</>).container.textContent;
+  expect(text).not.toContain("has no speed grade");
+  expect(text).toContain("Move one part by 10 mm");
+  expect(panel?.href).toBe("#performance");
+});
 
 it("shows localized grade labels with the original first", async () => {
   const guide = alternatives.find((entry) => entry.slug === "lightroom");
@@ -2009,6 +2003,9 @@ it("pins every generated separate-tests note across comparisons and reviews and 
     conductor:
       "Speed grades here come from two tests. T3 Code ran in both, and we used it to put Emdash on the same scale as the Conductor test. This assumes Emdash and T3 Code would differ by as much on those jobs.",
     // oracle-change: Midjourney and ComfyUI have their own test, and InvokeAI keeps the one with ComfyUI.
+    // oracle-change: Notion was timed against AppFlowy, so AFFiNE’s older test is linked through AppFlowy.
+    notion:
+      "Speed grades here come from two tests. AppFlowy ran in both, and we used it to put AFFiNE on the same scale as the Notion test. This assumes AFFiNE and AppFlowy would differ by as much on those jobs.",
     midjourney:
       "Speed grades here come from two tests. ComfyUI ran in both, and we used it to put InvokeAI on the same scale as the Midjourney test. This assumes InvokeAI and ComfyUI would differ by as much on those jobs.",
     dropbox:
@@ -2042,8 +2039,9 @@ it("pins every generated separate-tests note across comparisons and reviews and 
       "Only GridCraft and Calc have speed grades you can compare directly with Excel’s. GenOffice Sheets was compared with GridCraft on a Mac, and Univer Sheets with GridCraft on Linux.",
     // oracle-change: Google Sheets has its own test against GridCraft’s web edition, so the note names all three tests.
     // oracle-change: Sibelius First now has a separate Mac test.
+    // oracle-change: That test is complete with pasting, so it also grades MuseScore Studio.
     sibelius:
-      "Speed grades here come from two separate tests, so they can’t all be compared with each other. Sibelius First was tested on a Mac, MuseScore Studio and LilyPond and Frescobaldi on Linux. MuseScore Studio ran in both, and its grade comes from Linux.",
+      "Speed grades here come from two separate tests, so they can’t all be compared with each other. Sibelius First was tested on a Mac, MuseScore Studio and LilyPond and Frescobaldi on Linux. MuseScore Studio ran in both, and its grade comes from the Mac.",
     // oracle-change: The desktop comparison supplies OpenClaw’s grade alongside the separate Hermes terminal test.
     manus:
       "Speed grades here come from two separate tests, so they can’t all be compared with each other. OpenClaw appears in both tests; its grade comes from the one with Manus.",
@@ -2140,9 +2138,7 @@ it("pins every generated separate-tests note across comparisons and reviews and 
     // oracle-change: Super Productivity keeps its December 26 grade.
     "super-productivity":
       "Super Productivity and Todoist were timed in separate tests, so their speed grades can’t be compared directly.",
-    // oracle-change: Both editors have a grade from separate Zettlr trials.
-    marktext:
-      "MarkText and Typora were timed in separate tests, so their speed grades can’t be compared directly.",
+    // oracle-change: MarkText and Typora are now timed in one test, so its note is gone.
     // oracle-change: VS Code now has a new trial while the OSS edition retains the December 24 grade.
     "code-server":
       "VS Code (OSS) and VS Code were timed in separate tests, so their speed grades can’t be compared directly.",

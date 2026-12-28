@@ -571,6 +571,10 @@
     "rev:excalidraw:story:arrows-stay-attached.clip.alt": {
       "h": "7b1af0df49ff",
       "t": "Le canevas Excalidraw avec les encadrés Draft, Review et Publish où glisser l’encadré Review vers le bas étire les deux flèches liées pour qu’elles restent attachées, puis Undo ramène Review et les deux flèches à leur place de départ"
+    },
+    "rev:excalidraw:story:many-drawings.clip.alt": {
+      "h": "ef890eae25c7",
+      "t": "L’application web Excalidraw avec un diagramme Draft, Review et Publish où la boîte Save to s’ouvre en affichant les options Save to disk, Shareable link et Excalidraw+, puis Escape ferme la boîte et revient au diagramme"
     }
   }
 }

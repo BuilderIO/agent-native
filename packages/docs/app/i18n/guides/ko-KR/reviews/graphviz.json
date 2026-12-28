@@ -559,6 +559,10 @@
     "rev:graphviz:story:exact.clip.alt": {
       "h": "3d344c28721d",
       "t": "Graphviz Online의 만들어낸 페리 노선 목록. Engine 메뉴에서 circo를 선택하면 Harbor를 가운데에 두고 다른 정류장을 그 주위에 배치해 지도를 다시 그립니다. 지도가 이동했다가 돌아오고, dot가 첫 레이아웃을 되돌립니다."
+    },
+    "rev:graphviz:story:flowchart.clip.alt": {
+      "h": "05d89f29c88f",
+      "t": "가상의 항공편 지연 순서도를 보여주는 Graphviz Online에서 C -> D;를 입력하면 미리보기에서 Announce가 Board에 실시간으로 연결되고, 원래 텍스트로 복원하면 Board가 다시 분리됩니다"
     }
   }
 }

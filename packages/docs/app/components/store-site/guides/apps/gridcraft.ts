@@ -1,6 +1,8 @@
 import { gridcraftUnpivot, workflowImage } from "../../workflow-clips";
 import {
   clipSlide,
+  gridcraftCharts,
+  gridcraftCompareReshape,
   gridcraftFormula,
   gridcraftPivot,
   gridcraftFill,
@@ -261,6 +263,7 @@ export const gridcraft: AppGuide = {
           ],
         },
       ],
+      clip: gridcraftCompareReshape,
     },
     {
       kind: "story",
@@ -294,6 +297,7 @@ export const gridcraft: AppGuide = {
           ],
         },
       ],
+      clip: gridcraftCharts,
     },
     {
       kind: "story",

@@ -707,6 +707,14 @@
     "rev:open-webui:story:models-and-tools.clip.alt": {
       "h": "0f83bd1a4204",
       "t": "Open WebUI 0.14.3 聊天首頁顯示 llama3.2:3b 模型選擇器，輸入 /model 會開啟模型清單，選擇 qwen2.5:7b 會在同一個聊天中更新選擇器，然後再次選擇 llama3.2:3b 即恢復原始模型"
+    },
+    "rev:open-webui:story:bring-chats.clip.alt": {
+      "h": "0dca92dfbfa4",
+      "t": "Open WebUI 首頁透過 Settings、Data Controls、Import Chats 路徑匯入三段合成的 ChatGPT 對話，開啟 Garden watering schedule，然後刪除匯入的對話即回到乾淨的首頁"
+    },
+    "rev:open-webui:story:documents.clip.alt": {
+      "h": "1b42d9af5ef7",
+      "t": "Open WebUI 首頁中附加合成檔案 garden-handbook.md 並輸入 When should I water the tomatoes? 會在編輯器旁開啟已渲染的文件預覽窗格，然後移除檔案並清除輸入即回到乾淨的首頁"
     }
   }
 }

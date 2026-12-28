@@ -329,20 +329,20 @@
       "t": "適合用來整理連結筆記，如果您不在意是否為開源軟體"
     },
     "orig:typora:perf.summary": {
-      "h": "215d3e493ee7",
-      "t": "在 Mac 上，**Zettlr 剪下幾乎整本書所需的時間約為 Typora 的八分之一。** Zettlr 將書儲存為 PDF 也較快，而 Typora 完成網頁（HTML）較早。"
+      "h": "5ab8e4f8a2d6",
+      "t": "在 Mac 上，**Zettlr 剪下幾乎整本書並儲存的速度遠快於 MarkText 和 Typora。** MarkText 將書儲存為 PDF 最快，Typora 和 Zettlr 開啟書的速度遠快於 MarkText。"
     },
     "orig:typora:perf.scope": {
-      "h": "741bb8d2cbe8",
-      "t": "在 Mac 上測試 Typora 與 Zettlr，各六輪。MarkText 未參與此項測試。"
+      "h": "62894fef3e9e",
+      "t": "Mac 上的 MarkText、Typora 和 Zettlr · 2026年12月27日"
     },
     "orig:typora:perf.method": {
-      "h": "15c2a61813ae",
-      "t": "2026 年 12 月 26 日，我們在一台配備 Apple M4 晶片、16 GB 記憶體並執行 macOS 26.6.2 的 Mac mini 上，測試了 Typora 1.14.18 與 Zettlr 4.11.1 的速度。我們在兩款應用程式中使用相同的 Markdown 書籍，即《白鯨記》（Moby-Dick）全文加上兩行文字（共 1,828,228 位元組），以及用於剪下作業的最後一行 End，各進行六輪測試，每款應用程式各有三輪先執行。每項作業取中間值計分，每項作業有十分之一秒的緩衝不扣分，且只有當至少一款應用程式耗時一秒以上（即使排除任一單輪測試亦然）時，該項作業才納入計分。剪下作業會選取除最後一行 End 之外的所有內容，然後剪下並儲存，兩款應用程式在剪下與儲存按鍵之間皆固定暫停 230 毫秒；該暫停時間包含在兩者的剪下時間內，若扣除該時間，Typora 將得 34.7 分，評級仍為 D。HTML 匯出採用各應用程式內建的 HTML 匯出功能，PDF 匯出則使用 Typora 的 PDF 匯出與 Zettlr 的 Simple PDF 設定檔。每次匯出從最後一次點擊開始計時，並在成品檔案完整且正確時停止。我們比對了每個匯出檔案的內容與原書：檢查每個字母的順序，包含 Zettlr 的 HTML 寫成清單編號的章節數字。在前三輪測試中，macOS 的通知服務在背景處於啟用狀態；我們沒有看到任何通知蓋過應用程式視窗，但我們是在每項作業前後檢查，而非作業進行期間。我們也反覆為相同的小型作業計時，以觀察這台 Mac 的穩定度。第一次檢查時時間波動為 5.1%，略高於我們 5% 的上限；第二次檢查則為 4.5%。若單一應用程式的時間變動 5.1%，Zettlr 的評級可能會變為 B。若兩款應用程式的時間同時朝相反方向變動該幅度，Typora 則可能獲得 C。"
+      "h": "7bcea81ae536",
+      "t": "我們於2026年12月27日在一台配備 Apple M4 晶片、16 GB 記憶體、執行 macOS 26.6.2 的 Mac mini 上進行這項測試。版本為 MarkText 0.24.0、Typora 1.14.18 和 Zettlr 4.11.1。三款 App 使用同一本 Markdown 書（《白鯨記》內文另加兩行，1,828,228 位元組）；剪下用的副本結尾還有一行「End」。先測 MarkText 和 Typora，剪下和匯出 PDF 各四輪，開啟三輪。當晚稍後 Zettlr 進行了三輪，在此之前 Typora 複測結果與先前時間相差不超過3%。每項工作取中間時間。剪下時選取「End」行以外的全部內容，剪下並儲存。計時從 Command-X 開始，約0.3秒後按 Command-S。每個剪下時間是「儲存的檔案只剩那一行所需時間」與「同一時間扣除該間隔」的中點，因此是近似值：Zettlr 約0.2秒，介於0.04與0.37秒之間，取任一端等級字母都不變。PDF 使用各 App 自己的匯出功能（Zettlr 用 Simple PDF），停留在儲存視窗的時間不計。三個 PDF 都是 A4，但版面不同：MarkText 592頁、Typora 362頁、Zettlr 453頁。開啟時間從開啟檔案的指令算起，到標題和第一段穩定顯示為止，數值可能比實際快最多0.1秒。約五秒後我們檢查書的結尾已載入。每項工作有0.1秒不扣分，只有至少一款 App 花費1秒以上的工作才計入。"
     },
     "orig:typora:perf.limits": {
-      "h": "9b2514c40996",
-      "t": "此測試僅在 Mac 上針對 Typora 與 Zettlr 進行計時。MarkText 未參與此項測試，因此在此沒有速度評級。測試範圍涵蓋單台 Mac 上使用上述兩個指定版本處理一本長篇純文字 Markdown 書籍，且採用 Zettlr 的 Simple PDF 設定檔而非 LaTeX 編譯。圖片較多的書籍或 LaTeX PDF 可能會得出不同的結果。"
+      "h": "dc72a8f1717e",
+      "t": "本測試僅涵蓋一台 Mac 上、上述三個版本處理的一本純文字長篇 Markdown 書。圖片很多的書或 LaTeX PDF 可能有不同結果。"
     },
     "orig:typora:perf.evidence": {
       "h": "807d499e54d6",
@@ -487,6 +487,14 @@
     "rev:stackedit:story:preview-in-stackedit.clip.alt": {
       "h": "77e3134a00a4",
       "t": "StackEdit 分屏檢視左側是一篇虛構的 Seedling care Markdown 筆記，右側是其預覽，輸入一個 Mermaid 流程圖區塊後預覽會即時渲染出 Seed、Sprout、Repot 圖，然後刪除該區塊即恢復原始筆記"
+    },
+    "rev:stackedit:story:keeping-notes-safe-in-stackedit.clip.alt": {
+      "h": "aa379462c2d8",
+      "t": "StackEdit 分割編輯器裡有一篇虛構的 Autumn trip notes Markdown 筆記，開啟 Import and Export 後面板中 Export as Markdown 反白，然後關閉面板即回到分割編輯器"
+    },
+    "rev:stackedit:story:sync-in-stackedit.clip.alt": {
+      "h": "358e406c31ae",
+      "t": "登出的 StackEdit 網頁版編輯器裡有一篇虛構的 Autumn trip notes Markdown 筆記，從側邊選單開啟 Synchronize 會列出 Dropbox、GitHub、GitLab 和 Google Drive 帳戶連結且未連接任何帳戶，然後關閉即回到筆記"
     }
   }
 }

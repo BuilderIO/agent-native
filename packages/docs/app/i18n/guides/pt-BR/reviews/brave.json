@@ -583,6 +583,10 @@
     "hl:brave[3].source": {
       "h": "c129f189b2ed",
       "t": "Hacker News, 2025"
+    },
+    "rev:brave:story:can-i-put-my-tabs-down-the-side.clip.alt": {
+      "h": "abad0ef979fa",
+      "t": "O Brave 1.101.68 com abas horizontais em uma página local de notas de piquenique Harbor onde ativar Vertical Tabs mostra as abas Studio schedule e Reading list na barra lateral, e desativar restaura as abas horizontais"
     }
   }
 }

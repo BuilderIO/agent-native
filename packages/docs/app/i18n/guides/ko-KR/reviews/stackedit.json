@@ -329,20 +329,20 @@
       "t": "오픈 소스가 중요하지 않다면, 연결된 메모를 쓰기에 좋습니다"
     },
     "orig:typora:perf.summary": {
-      "h": "215d3e493ee7",
-      "t": "Mac에서는 **Zettlr이 Typora가 쓴 시간의 약 8분의 1 만에 책 거의 전체를 잘랐습니다.** Zettlr은 책을 PDF로 저장하는 데도 더 빨랐고 Typora는 웹 페이지(HTML)를 더 빨리 완료했습니다."
+      "h": "5ab8e4f8a2d6",
+      "t": "Mac에서 **Zettlr는 책 거의 전체를 잘라내고 저장하는 일을 MarkText나 Typora보다 훨씬 빨리 했습니다.** PDF 저장은 MarkText가 가장 빨랐고, 책을 여는 일은 Typora와 Zettlr가 MarkText보다 훨씬 빨랐습니다."
     },
     "orig:typora:perf.scope": {
-      "h": "741bb8d2cbe8",
-      "t": "Mac에서 Typora와 Zettlr, 각 6회 라운드. MarkText는 이 테스트에 포함되지 않았습니다."
+      "h": "62894fef3e9e",
+      "t": "Mac에서의 MarkText, Typora, Zettlr · 2026년 12월 27일"
     },
     "orig:typora:perf.method": {
-      "h": "15c2a61813ae",
-      "t": "2026년 12월 26일, macOS 26.6.2를 실행하는 Apple M4 칩 및 16 GB 메모리 탑재 Mac mini 한 대에서 Typora 1.14.18과 Zettlr 4.11.1의 속도를 측정했습니다. 두 앱 모두에서 두 줄이 추가된 1,828,228바이트 분량의 Moby-Dick 텍스트와 잘라내기 작업용 마지막 End 줄이 있는 동일한 Markdown 책을 사용했으며, 각 6회 라운드로 진행하고 각 앱이 세 번씩 먼저 실행했습니다. 각 작업에서는 중간 시간이 기준이 되며 작업당 0.1초는 차감하지 않고, 단일 라운드를 제외하더라도 적어도 한 앱이 1초 이상 걸린 작업만 계산에 포함합니다. 잘라내기는 마지막 End 줄을 제외한 모든 내용을 선택한 뒤 잘라내고 저장하며, 두 앱 모두 잘라내기 키와 저장 키 사이에 동일한 고정 230 ms 일시 정지를 둡니다. 이 일시 정지는 두 잘라내기 시간에 포함되어 있으며, 이를 제외하면 Typora는 34.7점을 받아 여전히 D 등급이 됩니다. HTML 내보내기는 각 앱의 자체 HTML 내보내기를 사용하고, PDF는 Typora의 PDF 내보내기와 Zettlr의 Simple PDF 프로필을 사용합니다. 각 내보내기 시계는 마지막 클릭에서 시작해 완성된 파일이 완전하고 정확할 때 멈춥니다. 내보낸 모든 파일의 내용을 책과 대조하여 Zettlr의 HTML이 목록 번호로 쓰는 장 숫자를 포함해 모든 글자가 순서대로 있는지 확인했습니다. 처음 세 라운드 동안에는 macOS의 알림 서비스가 백그라운드에서 활성화되어 있었으며, 앱 위에 알림이 뜨지는 않았지만 작업 중이 아니라 전후에만 확인했습니다. 또한 이 Mac이 얼마나 일정한지 확인하기 위해 동일한 작은 작업들을 반복해서 측정했습니다. 첫 번째 확인에서는 시간이 5.1% 변동해 5% 기준을 약간 넘었고, 두 번째 확인에서는 4.5% 변동했습니다. 한 앱의 시간이 5.1% 변하면 Zettlr가 B 등급이 될 수 있습니다. 두 앱의 시간이 반대 방향으로 그만큼 변하면 Typora가 C 등급을 받을 수도 있습니다."
+      "h": "7bcea81ae536",
+      "t": "이 테스트는 2026년 12월 27일 Apple M4 칩과 16GB 메모리를 갖춘 macOS 26.6.2 Mac mini 한 대에서 진행했습니다. 버전은 MarkText 0.24.0, Typora 1.14.18, Zettlr 4.11.1입니다. 세 앱 모두 같은 Markdown 책(‘모비 딕’ 본문에 두 줄을 더한 1,828,228바이트)을 사용했고, 잘라내기용 사본에는 마지막에 “End” 줄도 넣었습니다. MarkText와 Typora를 먼저 잰 뒤 잘라내기와 PDF 내보내기는 4회, 열기는 3회 진행했습니다. Zettlr는 그날 저녁 나중에 3회 진행했으며, 그 전에 Typora를 다시 재어 이전 시간과 3% 이내임을 확인했습니다. 각 작업은 가운데 시간을 씁니다. 잘라내기는 “End” 줄을 뺀 모두를 선택해 잘라내고 저장합니다. 시간은 Command-X에서 시작하며 약 0.3초 뒤 Command-S를 누릅니다. 각 잘라내기 시간은 저장 파일에 그 줄만 남을 때까지의 시간과, 같은 시간에서 그 간격을 뺀 시간의 중간값이므로 어림값입니다. Zettlr는 약 0.2초(0.04~0.37초 사이)이며, 어느 쪽 끝이어도 등급 글자는 같습니다. PDF는 각 앱의 자체 내보내기(Zettlr는 Simple PDF)를 쓰고 저장 창에서 보낸 시간은 뺍니다. 세 PDF 모두 A4이지만 배치가 달라 MarkText는 592쪽, Typora는 362쪽, Zettlr는 453쪽입니다. 열기는 파일을 여는 명령부터 제목과 첫 문단이 화면에 계속 보일 때까지이며, 실제보다 최대 0.1초 빠르게 나올 수 있습니다. 약 5초 뒤 책 끝까지 불러왔는지 확인했습니다. 각 작업은 0.1초까지 감점이 없고, 적어도 한 앱이 1초 이상 걸린 작업만 셉니다."
     },
     "orig:typora:perf.limits": {
-      "h": "9b2514c40996",
-      "t": "Mac에서 Typora와 Zettlr만 측정했습니다. MarkText는 이 테스트에 포함되지 않았으므로 여기에 속도 등급이 없습니다. 이 결과는 한 대의 Mac에서 명시된 두 버전과 LaTeX 빌드가 아닌 Zettlr의 Simple PDF 프로필로 긴 일반 텍스트 Markdown 책 한 권을 다룬 것입니다. 그림이 많은 책이나 LaTeX PDF는 다른 결과를 보일 수 있습니다."
+      "h": "dc72a8f1717e",
+      "t": "Mac 한 대에서 위 세 버전으로, 글자만 있는 긴 Markdown 책 한 권을 다룬 결과입니다. 그림이 많은 책이나 LaTeX PDF는 결과가 다를 수 있습니다."
     },
     "orig:typora:perf.evidence": {
       "h": "807d499e54d6",
@@ -487,6 +487,14 @@
     "rev:stackedit:story:preview-in-stackedit.clip.alt": {
       "h": "77e3134a00a4",
       "t": "왼쪽에 가상의 Seedling care Markdown 노트와 오른쪽에 그 미리보기가 있는 StackEdit 분할 보기에서 Mermaid 순서도 블록을 입력하면 Seed, Sprout, Repot 다이어그램이 미리보기에 실시간으로 렌더링되고, 블록을 제거하면 원래 노트로 복원됩니다"
+    },
+    "rev:stackedit:story:keeping-notes-safe-in-stackedit.clip.alt": {
+      "h": "aa379462c2d8",
+      "t": "가상의 Autumn trip notes Markdown 메모가 있는 StackEdit 분할 편집기에서 Import and Export를 열면 패널에 Export as Markdown이 강조 표시되고, 패널을 닫으면 분할 편집기로 돌아갑니다"
+    },
+    "rev:stackedit:story:sync-in-stackedit.clip.alt": {
+      "h": "358e406c31ae",
+      "t": "로그아웃한 StackEdit 웹 편집기에서 가상의 Autumn trip notes Markdown 메모를 보여주며, 사이드 메뉴에서 Synchronize를 열면 연결된 계정 없이 Dropbox, GitHub, GitLab, Google Drive 계정 링크가 나열되고, 닫으면 메모로 돌아갑니다"
     }
   }
 }

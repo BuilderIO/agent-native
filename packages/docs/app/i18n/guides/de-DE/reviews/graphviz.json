@@ -559,6 +559,10 @@
     "rev:graphviz:story:exact.clip.alt": {
       "h": "3d344c28721d",
       "t": "Eine erfundene Liste von Fährrouten in Graphviz Online. Die Auswahl von circo im Engine-Menü zeichnet die Karte mit Harbor in der Mitte und den anderen Haltestellen darum neu. Die Karte wird verschoben und zurückgesetzt, dann stellt dot das erste Layout wieder her."
+    },
+    "rev:graphviz:story:flowchart.clip.alt": {
+      "h": "05d89f29c88f",
+      "t": "Graphviz Online mit einem fiktiven Flugverspätungs-Flussdiagramm, bei dem die Eingabe von C -> D; Announce live in der Vorschau mit Board verbindet und die Wiederherstellung des ursprünglichen Textes Board dann wieder trennt"
     }
   }
 }

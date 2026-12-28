@@ -559,6 +559,10 @@
     "rev:graphviz:story:exact.clip.alt": {
       "h": "3d344c28721d",
       "t": "Graphviz Online の作り話のフェリー航路リスト。Engine メニューで circo を選ぶと、Harbor が中央に、他の停留所が周りに配置されて地図が再描画されます。地図は移動されて戻され、次に dot が最初のレイアウトを取り戻します。"
+    },
+    "rev:graphviz:story:flowchart.clip.alt": {
+      "h": "05d89f29c88f",
+      "t": "架空のフライト遅延フローチャートを表示する Graphviz Online で、C -> D; と入力するとプレビューで Announce と Board がライブ接続され、元のテキストに戻すと Board が再び切り離されます"
     }
   }
 }

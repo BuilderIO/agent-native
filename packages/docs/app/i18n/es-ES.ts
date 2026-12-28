@@ -4566,6 +4566,8 @@ const esES = {
     sourcesAndGrading: "Fuentes y evaluación",
     license: "Licencia",
     credits: "Créditos",
+    relatedGuides: "Guías relacionadas",
+    appReview: "Reseña de {{app}}",
     relatedLinks: "Enlaces relacionados",
   },
   desktopHome: {
@@ -4646,8 +4648,6 @@ const esES = {
       "Medimos cuánto tardaron Syncthing y Nextcloud en sincronizar dos carpetas locales en un mismo equipo Linux. Incluimos la espera hasta que cada aplicación detectó los cambios. No medimos la velocidad de la red ni probamos Dropbox o Google Drive.",
     mailAppsTimed:
       "Nuestras notas de velocidad para MailCraft y Thunderbird comparan solo esas dos aplicaciones, en Linux, con 100,000 mensajes inventados. Cronometramos la aplicación de escritorio de MailCraft en Linux. Outlook no estaba en esa prueba.",
-    noteAppsTimed:
-      "Nuestras notas de velocidad de AppFlowy y AFFiNE comparan solo esas dos aplicaciones, con documentos largos inventados en el mismo Mac. Notion no formó parte de esa prueba.",
   },
   grades: {
     app: "App",
@@ -4685,6 +4685,57 @@ const esES = {
       "{{column}} ({{app}}): Esta nota está en el límite. La puntuación va de {{low}} a {{high}} con una ronda omitida.",
     roundOmitted: "con una ronda omitida",
     rangeTo: "a",
+  },
+  reviewMods: {
+    modsTitle: "Mods",
+    seeAllMods: "Ver todos los mods",
+    whatAreMods: "¿Qué son los mods?",
+    modIntroTarget:
+      "En la aplicación de escritorio de Agent-Native, puedes pedir a la IA que haga cambios en {{name}}. Para usar un mod existente, abre uno de los siguientes y obténlo desde su página. Ambas opciones necesitan una cuenta de IA conectada a la aplicación.",
+    modIntroExisting:
+      "Abre un mod de los siguientes y obténlo en la aplicación de escritorio de Agent-Native. Necesitarás una cuenta de IA conectada a la aplicación.",
+    modIntroPaused:
+      "Los mods se ejecutan en la aplicación de escritorio de Agent-Native con una cuenta de IA conectada.",
+    modIntroUnavailable:
+      "En la aplicación de escritorio de Agent-Native, puedes pedir a la IA que haga cambios en {{name}} con una cuenta de IA conectada. Los mods siguientes aún no están disponibles para instalar.",
+  },
+  guideSections: {
+    moreHighlightsOne:
+      "{{count}} aspecto destacado más de los informes de usuarios",
+    moreHighlightsOther:
+      "{{count}} aspectos destacados más de los informes de usuarios",
+    whatPeopleLike: "Lo que gusta",
+    whatPeopleDislike: "Lo que no gusta",
+    faqs: "Preguntas frecuentes",
+    sourcePrefix: "Fuente: ",
+    sourcesPrefix: "Fuentes: ",
+    sourceLink: "fuente",
+    performanceTitle: "Rendimiento",
+    longerBarsFaster: "Las barras más largas indican mayor rapidez",
+    medianLongerBarsFaster:
+      "Tiempo mediano · Las barras más largas indican mayor rapidez",
+    showAllTimings: "Mostrar todos los tiempos",
+    hideTimings: "Ocultar tiempos",
+    speedByTask: "Velocidad por tarea",
+    roundOne: "{{count}} ronda",
+    roundOther: "{{count}} rondas",
+    activeDevelopment: "Desarrollo activo",
+    howWeGradeDevelopment: "Cómo evaluamos el desarrollo",
+    devChartAllSameScale:
+      "Cambios mensuales en el código público de cada proyecto, {{period}}, todos en la misma escala.",
+    devChartOneLine: "Cambios mensuales en su código público, {{period}}.",
+    devChartSingleMonth:
+      "Cambios en su código público, incluidos los cambios automatizados.",
+    devChartMixed: "Cambios mensuales en el código público.",
+    devChartMixedSameScale:
+      "Cambios mensuales en el código público. Todos los gráficos de líneas usan la misma escala.",
+    devChartsFootnote:
+      "El gráfico contabiliza los cambios en la rama principal de cada proyecto, incluidos los cambios automatizados. No influye en la evaluación.",
+    dataAndMethod: "Datos y metodología",
+    secondSource: "segunda fuente",
+    sinceMonth: "Desde {{month}}",
+    changeInPeriodOne: "cambio en {{period}}",
+    changeInPeriodOther: "cambios en {{period}}",
   },
   gradePreview: {
     can: "Qué puede hacer {{app}}",

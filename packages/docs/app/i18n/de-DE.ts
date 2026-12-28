@@ -4580,7 +4580,9 @@ const deDE = {
     sections: "Abschnitte",
     sourcesAndGrading: "Quellen und Bewertung",
     license: "Lizenz",
-    credits: "Credits",
+    credits: "Bildnachweise",
+    relatedGuides: "Verwandte Ratgeber",
+    appReview: "{{app}}-Test",
     relatedLinks: "Verwandte Links",
   },
   desktopHome: {
@@ -4661,8 +4663,6 @@ const deDE = {
       "Wir haben Syncthing und Nextcloud mit zwei lokalen Ordnern auf einem Linux-Rechner gemessen. Die Wartezeit, bis die Apps Änderungen bemerken, zählt mit. Wir haben weder die Netzwerkgeschwindigkeit gemessen noch Dropbox oder Google Drive getestet.",
     mailAppsTimed:
       "Unsere Geschwindigkeitsnoten für MailCraft und Thunderbird vergleichen nur diese beiden Apps, unter Linux, mit 100,000 erfundenen Nachrichten. Wir haben die Desktop-App von MailCraft unter Linux gestoppt. Outlook war bei diesem Test nicht dabei.",
-    noteAppsTimed:
-      "Unsere Bewertungen für die Geschwindigkeit von AppFlowy und AFFiNE vergleichen nur diese beiden Apps, mit langen erfundenen Dokumenten auf demselben Mac. Notion war nicht Teil dieses Tests.",
   },
   grades: {
     app: "App",
@@ -4700,6 +4700,54 @@ const deDE = {
       "{{column}} ({{app}}): Diese Bewertung ist ein Grenzfall. Mit einer ausgelassenen Runde liegt der Wert zwischen {{low}} und {{high}}.",
     roundOmitted: "mit einer ausgelassenen Runde",
     rangeTo: "bis",
+  },
+  reviewMods: {
+    modsTitle: "Mods",
+    seeAllMods: "Alle Mods anzeigen",
+    whatAreMods: "Was sind Mods?",
+    modIntroTarget:
+      "In der Agent-Native Desktop-App kannst du die KI um Änderungen an {{name}} bitten. Um einen vorhandenen Mod zu verwenden, öffne unten einen Mod und lade ihn über seine Seite herunter. Für beides wird ein mit der App verbundenes KI-Konto benötigt.",
+    modIntroExisting:
+      "Öffne unten einen Mod und lade ihn in der Agent-Native Desktop-App herunter. Du benötigst ein mit der App verbundenes KI-Konto.",
+    modIntroPaused:
+      "Mods laufen in der Agent-Native Desktop-App mit einem verbundenen KI-Konto.",
+    modIntroUnavailable:
+      "In der Agent-Native Desktop-App kannst du die KI um Änderungen an {{name}} bitten, mit einem verbundenen KI-Konto. Die Mods unten sind noch nicht zur Installation verfügbar.",
+  },
+  guideSections: {
+    moreHighlightsOne: "{{count}} weiteres Highlight aus Nutzerberichten",
+    moreHighlightsOther: "{{count}} weitere Highlights aus Nutzerberichten",
+    whatPeopleLike: "Was Nutzern gefällt",
+    whatPeopleDislike: "Was Nutzern missfällt",
+    faqs: "Häufige Fragen",
+    sourcePrefix: "Quelle: ",
+    sourcesPrefix: "Quellen: ",
+    sourceLink: "Quelle",
+    performanceTitle: "Leistung",
+    longerBarsFaster: "Längere Balken sind schneller",
+    medianLongerBarsFaster: "Medianzeit · Längere Balken sind schneller",
+    showAllTimings: "Alle Zeiten anzeigen",
+    hideTimings: "Zeiten ausblenden",
+    speedByTask: "Geschwindigkeit nach Aufgabe",
+    roundOne: "{{count}} Runde",
+    roundOther: "{{count}} Runden",
+    activeDevelopment: "Aktive Entwicklung",
+    howWeGradeDevelopment: "Wie wir die Entwicklung bewerten",
+    devChartAllSameScale:
+      "Änderungen am öffentlichen Code jedes Projekts pro Monat, {{period}}, alle im selben Maßstab.",
+    devChartOneLine: "Änderungen am öffentlichen Code pro Monat, {{period}}.",
+    devChartSingleMonth:
+      "Änderungen am öffentlichen Code, einschließlich automatisierter Änderungen.",
+    devChartMixed: "Monatliche Änderungen am öffentlichen Code.",
+    devChartMixedSameScale:
+      "Monatliche Änderungen am öffentlichen Code. Alle Liniendiagramme verwenden denselben Maßstab.",
+    devChartsFootnote:
+      "Das Diagramm zählt Änderungen im Main-Branch jedes Projekts, einschließlich automatisierter Änderungen. Dies hat keinen Einfluss auf die Bewertung.",
+    dataAndMethod: "Daten und Methodik",
+    secondSource: "zweite Quelle",
+    sinceMonth: "Seit {{month}}",
+    changeInPeriodOne: "Änderung in {{period}}",
+    changeInPeriodOther: "Änderungen in {{period}}",
   },
   gradePreview: {
     can: "Was {{app}} kann",

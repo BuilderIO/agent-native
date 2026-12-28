@@ -559,6 +559,10 @@
     "rev:graphviz:story:exact.clip.alt": {
       "h": "3d344c28721d",
       "t": "Uma lista inventada de rotas de balsa no Graphviz Online. Escolher circo no menu Engine redesenha o mapa com Harbor no meio e as outras paradas ao redor. O mapa é movido e recolocado, depois o dot traz de volta o primeiro layout."
+    },
+    "rev:graphviz:story:flowchart.clip.alt": {
+      "h": "05d89f29c88f",
+      "t": "O Graphviz Online com um fluxograma fictício de atraso de voo onde digitar C -> D; conecta Announce a Board ao vivo na prévia, e restaurar o texto original desconecta Board de novo"
     }
   }
 }

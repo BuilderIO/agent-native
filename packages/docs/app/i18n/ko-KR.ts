@@ -4470,6 +4470,8 @@ const koKR = {
     sourcesAndGrading: "출처 및 등급 산정",
     license: "라이선스",
     credits: "크레딧",
+    relatedGuides: "관련 가이드",
+    appReview: "{{app}} 리뷰",
     relatedLinks: "관련 링크",
   },
   desktopHome: {
@@ -4550,8 +4552,6 @@ const koKR = {
       "Linux 컴퓨터 한 대에서 로컬 폴더 두 개를 사용해 Syncthing과 Nextcloud의 동기화 시간을 측정했습니다. 변경 사항을 감지할 때까지 기다린 시간도 포함됩니다. 네트워크 속도는 측정하지 않았으며 Dropbox와 Google Drive는 테스트하지 않았습니다.",
     mailAppsTimed:
       "MailCraft와 Thunderbird에 대한 속도 등급은 Linux에서 가상의 메시지 100,000개로 두 앱만 비교한 것입니다. MailCraft의 데스크톱 앱을 Linux에서 측정했습니다. Outlook은 해당 테스트에 포함되지 않았습니다.",
-    noteAppsTimed:
-      "AppFlowy와 AFFiNE의 속도 등급은 같은 Mac에서 가상의 긴 문서로 이 두 앱만 비교한 결과입니다. Notion은 이 테스트에 포함되지 않았습니다.",
   },
   grades: {
     app: "앱",
@@ -4586,6 +4586,54 @@ const koKR = {
       "{{column}}({{app}}): 이 등급은 경계선상에 있습니다. 한 회차를 제외하면 점수는 {{low}}~{{high}}입니다.",
     roundOmitted: "한 회차를 제외함",
     rangeTo: "~",
+  },
+  reviewMods: {
+    modsTitle: "모드",
+    seeAllMods: "모든 모드 보기",
+    whatAreMods: "모드란 무엇인가요?",
+    modIntroTarget:
+      "Agent-Native 데스크톱 앱에서는 AI에게 {{name}} 변경을 요청할 수 있습니다. 기존 모드를 사용하려면 아래에서 하나를 열어 해당 페이지에서 가져오세요. 두 경우 모두 앱에 연결된 AI 계정이 필요합니다.",
+    modIntroExisting:
+      "아래에서 모드를 열어 Agent-Native 데스크톱 앱에서 가져오세요. 앱에 연결된 AI 계정이 필요합니다.",
+    modIntroPaused:
+      "모드는 앱에 연결된 AI 계정으로 Agent-Native 데스크톱 앱에서 실행됩니다.",
+    modIntroUnavailable:
+      "Agent-Native 데스크톱 앱에서는 앱에 연결된 AI 계정으로 AI에게 {{name}} 변경을 요청할 수 있습니다. 아래 모드는 아직 설치할 수 없습니다.",
+  },
+  guideSections: {
+    moreHighlightsOne: "사용자 리포트 하이라이트 {{count}}개 더 보기",
+    moreHighlightsOther: "사용자 리포트 하이라이트 {{count}}개 더 보기",
+    whatPeopleLike: "사용자들이 만족하는 점",
+    whatPeopleDislike: "사용자들이 아쉬워하는 점",
+    faqs: "자주 묻는 질문",
+    sourcePrefix: "출처: ",
+    sourcesPrefix: "출처: ",
+    sourceLink: "출처",
+    performanceTitle: "성능",
+    longerBarsFaster: "막대가 길수록 더 빠릅니다",
+    medianLongerBarsFaster: "중앙값 소요 시간 · 막대가 길수록 더 빠릅니다",
+    showAllTimings: "전체 소요 시간 보기",
+    hideTimings: "소요 시간 숨기기",
+    speedByTask: "작업별 속도",
+    roundOne: "{{count}}회",
+    roundOther: "{{count}}회",
+    activeDevelopment: "개발 활성도",
+    howWeGradeDevelopment: "개발 활동 평가 방식",
+    devChartAllSameScale:
+      "{{period}} 동안 각 프로젝트의 공개 코드에 반영된 월별 변경 사항 (모두 동일한 기준 스케일 적용).",
+    devChartOneLine: "{{period}} 동안 공개 코드에 반영된 월별 변경 사항.",
+    devChartSingleMonth:
+      "공개 코드에 반영된 변경 사항 (자동 생성된 변경 사항 포함).",
+    devChartMixed: "공개 코드에 반영된 월별 변경 사항.",
+    devChartMixedSameScale:
+      "공개 코드에 반영된 월별 변경 사항입니다. 모든 선형 차트는 동일한 스케일을 사용합니다.",
+    devChartsFootnote:
+      "이 차트는 자동 생성된 변경 사항을 포함하여 각 프로젝트의 메인 브랜치에 반영된 변경 건수를 집계합니다. 등급 평가에는 영향을 미치지 않습니다.",
+    dataAndMethod: "데이터 및 산출 방식",
+    secondSource: "두 번째 출처",
+    sinceMonth: "{{month}} 이후",
+    changeInPeriodOne: "{{period}} 동안의 변경 사항",
+    changeInPeriodOther: "{{period}} 동안의 변경 사항",
   },
   gradePreview: {
     can: "{{app}}가 할 수 있는 것",

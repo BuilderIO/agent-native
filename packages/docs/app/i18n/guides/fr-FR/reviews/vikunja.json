@@ -427,6 +427,10 @@
     "rev:vikunja:story:timeline-in-vikunja.clip.alt": {
       "h": "ace95ae12c53",
       "t": "Vikunja 2.9.1 passe d’une liste de tâches fictive sur l’exposition d’automne à la timeline Gantt après avoir décalé de deux jours plus tard les dates de Track lighting pour que sa barre se décale vers la droite, puis restaure les dates d’origine et la vue en liste"
+    },
+    "rev:vikunja:story:sharing-in-vikunja.clip.alt": {
+      "h": "c521e68475d6",
+      "t": "Vikunja 2.9.1 auto-hébergé avec la liste de projets Autumn Launch où Share this project ouvre une boîte de partage par lien réglée en lecture seule, puis Cancel ferme la boîte et revient à la liste de projets"
     }
   }
 }

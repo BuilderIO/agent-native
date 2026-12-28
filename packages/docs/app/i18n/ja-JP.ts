@@ -4507,6 +4507,8 @@ const jaJP = {
     sourcesAndGrading: "出典と評価方法",
     license: "ライセンス",
     credits: "クレジット",
+    relatedGuides: "関連ガイド",
+    appReview: "{{app}} レビュー",
     relatedLinks: "関連リンク",
   },
   desktopHome: {
@@ -4588,8 +4590,6 @@ const jaJP = {
       "1 台の Linux マシン上の 2 つのローカルフォルダーで、Syncthing と Nextcloud の同期時間を測りました。変更の検出を待つ時間も含みます。ネットワーク速度の測定や Dropbox、Google Drive のテストはしていません。",
     mailAppsTimed:
       "MailCraftとThunderbirdに対する速度評価は、Linuxで架空のメッセージ100,000件を用いて、その2つのアプリだけを比較したものです。MailCraftのデスクトップアプリはLinuxで測りました。Outlookはそのテストには含まれていません。",
-    noteAppsTimed:
-      "AppFlowyとAFFiNEの速度のグレードは、同じMacで架空の長い文書を使い、この2つのアプリだけを比べたものです。Notionはこのテストに含まれていません。",
   },
   grades: {
     app: "アプリ",
@@ -4624,6 +4624,53 @@ const jaJP = {
       "{{column}}（{{app}}）：このグレードはボーダーラインです。1ラウンドを除くとスコアは {{low}} 〜 {{high}} です。",
     roundOmitted: "1ラウンドを除く",
     rangeTo: "〜",
+  },
+  reviewMods: {
+    modsTitle: "モッド",
+    seeAllMods: "すべてのモッドを見る",
+    whatAreMods: "モッドとは何ですか？",
+    modIntroTarget:
+      "Agent-Nativeデスクトップアプリでは、AIに{{name}}への変更を依頼できます。既存のモッドを使用するには、下のいずれかを開いて、そのページから入手してください。いずれもアプリに接続されたAIアカウントが必要です。",
+    modIntroExisting:
+      "下のモッドを開いて、Agent-Nativeデスクトップアプリで入手してください。アプリに接続されたAIアカウントが必要です。",
+    modIntroPaused:
+      "モッドは、AIアカウントが接続されたAgent-Nativeデスクトップアプリで実行されます。",
+    modIntroUnavailable:
+      "Agent-Nativeデスクトップアプリでは、AIアカウントを接続した上で、AIに{{name}}への変更を依頼できます。下のモッドはまだインストールできません。",
+  },
+  guideSections: {
+    moreHighlightsOne: "他{{count}}件のユーザーレポートのハイライト",
+    moreHighlightsOther: "他{{count}}件のユーザーレポートのハイライト",
+    whatPeopleLike: "好評な点",
+    whatPeopleDislike: "不評な点",
+    faqs: "よくある質問",
+    sourcePrefix: "出典: ",
+    sourcesPrefix: "出典: ",
+    sourceLink: "出典",
+    performanceTitle: "パフォーマンス",
+    longerBarsFaster: "バーが長いほど高速",
+    medianLongerBarsFaster: "中央値 · バーが長いほど高速",
+    showAllTimings: "すべての測定時間を表示",
+    hideTimings: "測定時間を非表示",
+    speedByTask: "タスク別の速度",
+    roundOne: "{{count}}ラウンド",
+    roundOther: "{{count}}ラウンド",
+    activeDevelopment: "活発な開発状況",
+    howWeGradeDevelopment: "開発状況の評価方法",
+    devChartAllSameScale:
+      "{{period}}における各プロジェクトの公開コードの月別変更数（すべて同一縮尺）。",
+    devChartOneLine: "{{period}}における公開コードの月別変更数。",
+    devChartSingleMonth: "公開コードの変更数（自動化された変更を含む）。",
+    devChartMixed: "公開コードの月別変更数。",
+    devChartMixedSameScale:
+      "公開コードの月別変更数。すべての折れ線グラフは同一縮尺を使用しています。",
+    devChartsFootnote:
+      "このグラフは各プロジェクトのメインブランチにおける変更数（自動化された変更を含む）を集計したものです。評価グレードには影響しません。",
+    dataAndMethod: "データと手法",
+    secondSource: "2つ目の出典",
+    sinceMonth: "{{month}}以降",
+    changeInPeriodOne: "{{period}}内の変更",
+    changeInPeriodOther: "{{period}}内の変更",
   },
   gradePreview: {
     can: "{{app}}にできること",

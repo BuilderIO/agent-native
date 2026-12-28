@@ -4289,6 +4289,8 @@ const messages = {
     sourcesAndGrading: "來源與評分方式",
     license: "授權",
     credits: "致謝",
+    relatedGuides: "相關指南",
+    appReview: "{{app}} 評測",
     relatedLinks: "相關連結",
   },
   desktopHome: {
@@ -4364,8 +4366,6 @@ const messages = {
       "我們在同一台 Linux 電腦的兩個本機資料夾之間測試了 Syncthing 和 Nextcloud 的同步時間，包含等待應用程式偵測變更的時間。我們沒有測量網路速度，也沒有測試 Dropbox 或 Google Drive。",
     mailAppsTimed:
       "我們對 MailCraft 和 Thunderbird 的速度等級僅比較這兩款應用程式，在 Linux 上進行測試，並使用 100,000 封虛構郵件。我們在 Linux 上計時測量了 MailCraft 的桌面應用程式。Outlook 沒有參與該測試。",
-    noteAppsTimed:
-      "AppFlowy 和 AFFiNE 的速度評分只比較這兩款應用程式，測試時在同一台 Mac 上使用虛構的長文件。Notion 沒有參加這項測試。",
   },
   grades: {
     app: "應用程式",
@@ -4401,6 +4401,52 @@ const messages = {
       "{{column}}（{{app}}）：這項評分處於臨界。略去一輪後，分數介於 {{low}} 至 {{high}} 之間。",
     roundOmitted: "略去一輪",
     rangeTo: "至",
+  },
+  reviewMods: {
+    modsTitle: "模組",
+    seeAllMods: "查看所有模組",
+    whatAreMods: "什麼是模組？",
+    modIntroTarget:
+      "在 Agent-Native 桌面應用程式中，你可以請 AI 為 {{name}} 進行修改。若要使用現有的模組，請開啟下方任一模組並在其頁面取得。兩者都需要將 AI 帳戶連接到應用程式。",
+    modIntroExisting:
+      "開啟下方任一模組，並在 Agent-Native 桌面應用程式中取得。你需要將 AI 帳戶連接到應用程式。",
+    modIntroPaused:
+      "模組會在已連接 AI 帳戶的 Agent-Native 桌面應用程式中執行。",
+    modIntroUnavailable:
+      "在已連接 AI 帳戶的 Agent-Native 桌面應用程式中，你可以請 AI 為 {{name}} 進行修改。下方的模組尚未開放安裝。",
+  },
+  guideSections: {
+    moreHighlightsOne: "還有 {{count}} 則使用者回報精選",
+    moreHighlightsOther: "還有 {{count}} 則使用者回報精選",
+    whatPeopleLike: "使用者喜愛之處",
+    whatPeopleDislike: "使用者不滿之處",
+    faqs: "常見問題",
+    sourcePrefix: "來源： ",
+    sourcesPrefix: "資料來源： ",
+    sourceLink: "來源",
+    performanceTitle: "效能表現",
+    longerBarsFaster: "長條越長代表速度越快",
+    medianLongerBarsFaster: "中位數時間 · 長條越長代表速度越快",
+    showAllTimings: "顯示所有計時",
+    hideTimings: "隱藏計時",
+    speedByTask: "各項任務速度",
+    roundOne: "{{count}} 輪",
+    roundOther: "{{count}} 輪",
+    activeDevelopment: "開發活躍度",
+    howWeGradeDevelopment: "我們如何評估開發活躍度",
+    devChartAllSameScale:
+      "各專案每月公開程式碼變更量，{{period}}，均採用相同刻度。",
+    devChartOneLine: "每月公開程式碼變更量，{{period}}。",
+    devChartSingleMonth: "公開程式碼變更量，包含自動化變更。",
+    devChartMixed: "每月公開程式碼變更量。",
+    devChartMixedSameScale: "每月公開程式碼變更量。所有折線圖均採用相同刻度。",
+    devChartsFootnote:
+      "此圖表統計各專案主分支（main branch）上的變更，包含自動化變更。這不會影響評分。",
+    dataAndMethod: "資料與方法",
+    secondSource: "第二來源",
+    sinceMonth: "自 {{month}} 起",
+    changeInPeriodOne: "{{period}} 內的變更",
+    changeInPeriodOther: "{{period}} 內的變更",
   },
   gradePreview: {
     can: "{{app}} 能做什麼",

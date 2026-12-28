@@ -81,8 +81,8 @@
       "t": "**Il vous faudra un autre outil pour le fraisage.** SOLIDWORKS inclut des fonctions de fraisage de base avec un abonnement, tandis que SolidCraft indique que l’usinage figure sur sa feuille de route."
     },
     "rev:solidcraft:perf": {
-      "h": "ec37b01d6d83",
-      "t": "**Lors du premier import d’un modèle de 4 000 pièces, SolidCraft a été presque trois fois plus rapide que FreeCAD.** SolidCraft l’a aussi exporté plus vite. FreeCAD a été légèrement plus rapide pour mettre tout le modèle à l’échelle, même s’il a planté une fois pendant cette tâche.\n\nSOLIDWORKS n’est pas chronométré ici, car il ne fonctionne que sous Windows, et les vitesses peuvent différer sur d’autres modèles."
+      "h": "d47871d84ad6",
+      "t": "**SolidCraft a été le plus rapide pour les trois tâches avec un modèle de 4 000 pièces sous Windows.** Il a ouvert le modèle, l’a exporté et a déplacé une pièce plus vite que SOLIDWORKS et FreeCAD. SOLIDWORKS a été plus rapide que FreeCAD pour ouvrir et pour déplacer une pièce, et FreeCAD a été bien plus rapide pour exporter.\n\nIl s’agit d’un seul modèle composé de nombreuses pièces identiques : les vitesses peuvent différer avec d’autres modèles."
     },
     "rev:solidcraft:method[0][0]": {
       "h": "df3c66419458",
@@ -489,20 +489,20 @@
       "t": "Nécessite l’offre Premium."
     },
     "orig:solidworks:perf.summary": {
-      "h": "ec37b01d6d83",
-      "t": "**Lors du premier import d’un modèle de 4 000 pièces, SolidCraft a été presque trois fois plus rapide que FreeCAD.** SolidCraft l’a aussi exporté plus vite. FreeCAD a été légèrement plus rapide pour mettre tout le modèle à l’échelle, même s’il a planté une fois pendant cette tâche.\n\nSOLIDWORKS n’est pas chronométré ici, car il ne fonctionne que sous Windows, et les vitesses peuvent différer sur d’autres modèles."
+      "h": "d47871d84ad6",
+      "t": "**SolidCraft a été le plus rapide pour les trois tâches avec un modèle de 4 000 pièces sous Windows.** Il a ouvert le modèle, l’a exporté et a déplacé une pièce plus vite que SOLIDWORKS et FreeCAD. SOLIDWORKS a été plus rapide que FreeCAD pour ouvrir et pour déplacer une pièce, et FreeCAD a été bien plus rapide pour exporter.\n\nIl s’agit d’un seul modèle composé de nombreuses pièces identiques : les vitesses peuvent différer avec d’autres modèles."
     },
     "orig:solidworks:perf.scope": {
-      "h": "52018614c08e",
-      "t": "Temps médians pour trois tâches sur un modèle de 4 000 pièces, en trois séries chacune · 25 et 27 décembre 2026"
+      "h": "428ce516df11",
+      "t": "Temps médians pour trois tâches avec un modèle de 4 000 pièces · 27 décembre 2026"
     },
     "orig:solidworks:perf.method": {
-      "h": "833a7e48c8d2",
-      "t": "Nous avons chronométré FreeCAD 26.3.0 et l’application Mac SolidCraft 0.71.0 sur le même Mac mini (M4, 10 cœurs, 16 Go de mémoire, macOS 26.6.2), avec le même fichier. Nous avons chronométré la mise à l’échelle et l’exportation le 25 décembre 2026. Le 27 décembre, nous avons répété le test d’ouverture dans les deux applications, car SolidCraft avait déjà ouvert le fichier lors de notre premier test. Les nouveaux temps mesurent le premier import. Chaque application a effectué chaque tâche trois fois, et c’est le temps médian qui compte. Le chronomètre s’arrête lorsque l’image a cessé de changer ou lorsque le fichier est complet. Chaque application bénéficie d’un dixième de seconde par tâche, sans déduction. Un lecteur indépendant a vérifié les images d’entraînement sans voir les temps. Après chaque exportation, nous avons rouvert le fichier et vérifié les 4 000 pièces. Le modèle est un fichier STEP de 32,6 Mo avec 4 000 plaques perforées identiques, créé par notre propre script. L’ouverture va du dernier clic dans la fenêtre d’import jusqu’à l’affichage complet du modèle. Le doublement de la taille additionne les attentes après chaque clic ou touche : jusqu’à l’affichage de l’aperçu agrandi, et après OK. Dans FreeCAD, cela inclut également l’attente des champs d’échelle après la confirmation de l’origine. L’exportation va du clic sur Enregistrer jusqu’à l’écriture complète du fichier. FreeCAD a terminé le doublement de la taille environ une demi-seconde plus tôt. L’exportation a pris 0,7 seconde dans SolidCraft et 1,4 dans FreeCAD. Nous n’avons pas chronométré SOLIDWORKS."
+      "h": "485ffcf9bd82",
+      "t": "Nous avons chronométré SOLIDWORKS Design Professional for Makers 2027 SP0.0, FreeCAD 26.3.0 et SolidCraft 0.71.0 sur le même PC Windows loué (Shadow, AMD EPYC 7543P, 8 threads, 28 GB RAM, NVIDIA RTX A4500, Windows 11 Home 10.0.26300, 2389 × 1543), avec le même fichier, le 27 décembre 2026. Le modèle est un fichier STEP de 32,6 Mo contenant 4 000 plaques percées identiques, créé par notre propre script. Chaque application l’a ouvert comme un ensemble de 4 000 corps et a utilisé ses propres commandes à l’écran. Les trois tâches : ouvrir le modèle, l’exporter tel quel en STEP et déplacer de 10 mm une plaque d’angle. Chaque application a réalisé chaque tâche au moins trois fois et le temps médian compte. SolidCraft a fait quatre séries et les autres trois ; avec quatre, nous prenons la moyenne des deux temps centraux. Le chronomètre démarre au clic qui lance la commande. Il s’arrête quand l’écran ne change plus et que l’application répond de nouveau, ou quand le fichier exporté est complet. Les notifications qui disparaissent seules ne comptent pas. Chaque application dispose d’un dixième de seconde par tâche sans pénalité. Avant chaque ouverture, nous avons effacé la copie de l’import conservée par SolidCraft. Chaque déplacement était la première modification après l’ouverture du fichier. FreeCAD a mis environ 11 secondes après OK pour l’appliquer, même si l’aperçu montrait déjà le déplacement ; lors d’un essai d’entraînement, après d’autres modifications de la même plaque, le déplacement a pris une demi-seconde."
     },
     "orig:solidworks:perf.limits": {
-      "h": "a2ba51058514",
-      "t": "FreeCAD a planté une fois sur quatre tentatives chronométrées, lors de la deuxième étape du doublement de la taille. Nous ignorons la cause de ce plantage. Notre script de test a peut-être joué un rôle. Nous avons exclu cette tentative et répété la série, et seule la répétition compte. Lors d’un essai antérieur non chronométré, FreeCAD a également planté lorsque nous avons cliqué sur OK pour mettre un modèle à l’échelle. Par ailleurs, lors d’autres essais non chronométrés, macOS a indiqué « FreeCAD a quitté de façon inattendue » après que nous l’avions fermé normalement. Quand nous avions d’abord exporté un fichier, le fichier était déjà complet. SolidCraft a effectué une partie du travail pendant que sa fenêtre d’exportation était ouverte. Nous avons démarré le chronomètre au clic sur Enregistrer dans les deux applications. SolidCraft a continué d’utiliser environ 14 % d’un cœur de processeur pendant qu’il attendait dans sa fenêtre d’ouverture. Nous avons relevé la limite pour ce type de travail en arrière-plan pour les deux applications avant toute série comptabilisée. L’emplacement final du modèle agrandi diffère : FreeCAD effectue la mise à l’échelle autour de l’origine, SolidCraft autour du centre du modèle. La taille est la même. Nous avons arrêté ou écarté douze autres tentatives avant la notation, aucune en raison d’un défaut de l’une ou l’autre application."
+      "h": "40ebe2008234",
+      "t": "Nous voulions aussi chronométrer le doublement de la taille de toutes les pièces. Lors de l’essai d’entraînement, SOLIDWORKS n’a pas terminé dans notre limite de 10 minutes (il a mis environ 14 minutes) et FreeCAD a planté deux fois ; nous avons donc écarté cette tâche. SOLIDWORKS a gardé son réglage par défaut pour 3D Interconnect. Après l’ouverture, il demande s’il faut lancer le diagnostic d’importation, et son temps d’ouverture s’arrête à cette question. Nous avons corrigé un temps d’ouverture de SOLIDWORKS après qu’un scintillement dans un coin de l’écran a arrêté le chronomètre trop tard. Nous avons piloté le PC par bureau à distance, mais le chronomètre tournait sur le PC lui-même. Le PC loué s’est éteint avant une cinquième série pour SolidCraft. Aucun cinquième résultat n’aurait pu changer une note."
     },
     "orig:solidworks:perf.evidence": {
       "h": "807d499e54d6",
@@ -555,14 +555,6 @@
     "orig:solidworks:st:milling-simulation.img[0].alt": {
       "h": "b0f73bb1ab83",
       "t": "La simulation FreeCAD, avec l’outil soulevé au-dessus de la poche et de fines bandes dans les coins"
-    },
-    "gr:reviews/solidcraft:SOLIDWORKS:Performance.s": {
-      "h": "6dbfc791ce67",
-      "t": "SOLIDWORKS ne fonctionne que sous Windows. Nous ne pouvons donc pas le chronométrer sur le même Mac que SolidCraft."
-    },
-    "gr:reviews/solidcraft:SOLIDWORKS:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "Pas encore testable"
     },
     "gr:reviews/solidcraft:SolidCraft:Compatibility.s": {
       "h": "942597cc0972",

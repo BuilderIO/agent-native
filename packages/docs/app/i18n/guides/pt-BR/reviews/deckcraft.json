@@ -507,6 +507,14 @@
     "rev:deckcraft:story:fonts-in-deckcraft.clip.alt": {
       "h": "16a9dbd84616",
       "t": "O editor web do DeckCraft mostrando o slide de título Northern Lights em uma linha onde ampliar o título empurra o cabeçalho para duas linhas na lâmina e na miniatura, e desfazer restaura o cabeçalho em uma linha"
+    },
+    "rev:deckcraft:story:presenting-with-deckcraft.clip.alt": {
+      "h": "bffb5a880a5a",
+      "t": "O editor web do DeckCraft no deck Northern Lights onde a guia Transitions aplica uma transição Push ao slide 1 e muda Duration de 0.7s para 1s, e desfazer e abrir a guia Home restaura a visualização inicial"
+    },
+    "rev:deckcraft:story:copy-and-paste-in-deckcraft.clip.alt": {
+      "h": "0424a72cc18a",
+      "t": "O editor web do DeckCraft com o título Northern Lights selecionado no slide 1 onde Command-V cola o texto simples Aurora Season Guide em estilo correspondente, e desfazer restaura Northern Lights"
     }
   }
 }
