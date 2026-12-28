@@ -2044,7 +2044,7 @@ it("pins every generated separate-tests note across comparisons and reviews and 
     word: "The table uses the illustrated Word test. We graded GenOffice Docs separately against LibreOffice Writer on a 2,400-page document. Writer keeps its Word test grade here.",
     // oracle-change: The separate PDF jobs have their own grades outside the Acrobat table.
     acrobat:
-      "ONLYOFFICE’s speed grade comes from a separate PDF test against PdfCraft. PdfCraft keeps its grade from the Acrobat test.",
+      "ONLYOFFICE’s speed grade comes from a separate PDF test with PdfCraft, Stirling PDF and Preview. PdfCraft keeps its grade from the Acrobat test.",
     // oracle-change: Calc keeps its Mac grade in the table. Its Linux result against GenOffice is shown separately.
     // oracle-change: Univer Sheets was retimed on a Mac.
     excel:

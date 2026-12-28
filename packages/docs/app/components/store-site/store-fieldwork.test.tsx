@@ -687,17 +687,22 @@ it("grades Adobe Acrobat and PdfCraft on one 600-page PDF and uses the separate 
   const speed = (app: string) =>
     rows.find((row) => row.app === app)?.performance;
   expect(speed("PdfCraft")).toBeCloseTo(98.36, 2);
-  // oracle-change: ONLYOFFICE completed the separate test against PdfCraft.
-  expect(speed("ONLYOFFICE Document Editor")).toBeCloseTo(70.047861, 5);
+  // oracle-change: Four PDF apps were timed together on December 28, replacing the ONLYOFFICE and PdfCraft test.
+  expect(speed("ONLYOFFICE Document Editor")).toBeCloseTo(91.84, 2);
   const separate = fieldwork?.additionalTrials?.at(0);
   assert(separate?.apart);
-  const [office, pdfcraft] = speedRatios(
-    separate.runs.map(({ app }) => app),
-    separate,
+  const apps = separate.runs.map(({ app }) => app);
+  const ratios = speedRatios(apps, separate);
+  const scores = {
+    PdfCraft: 98.36,
+    "ONLYOFFICE Document Editor": 91.84,
+    "Stirling PDF": 63.18,
+    Preview: 47.88,
+  };
+  expect(apps).toEqual(Object.keys(scores));
+  Object.values(scores).forEach((score, index) =>
+    expect(100 / ratios[index]!).toBeCloseTo(score, 2),
   );
-  assert(office && pdfcraft);
-  expect(100 / office).toBeCloseTo(70.047861, 5);
-  expect(100 / pdfcraft).toBe(100);
   expect(fieldwork?.trial?.runs.map(({ tasks }) => tasks.length)).toEqual([
     3, 3,
   ]);
