@@ -5,6 +5,12 @@ export const outlook: OriginalGuide = {
   slug: "outlook",
   name: "Microsoft Outlook",
   icon: "/store-preview/brands/outlook.png",
+  window: {
+    src: "/store-preview/guides/outlook/outlook-16.118-inbox-2026-12-28.jpg",
+    width: 1120,
+    height: 560,
+    alt: "Outlook for Mac with the inbox on the left and the calendar on the right",
+  },
   slides: [
     {
       src: "/store-preview/interfaces/notesui-outlook.webp",
