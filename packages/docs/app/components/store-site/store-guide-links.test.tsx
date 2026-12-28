@@ -119,7 +119,8 @@ it.each(DOCS_LOCALES)(
       expect(intro).not.toContain("/download/#store=app/");
     }
     expect(quoteCounts).toMatchObject({
-      stackedit: 8,
+      // oracle-change: The extra Google Drive report appears outside the scored sample.
+      stackedit: 9,
       photocraft: 4,
       figcraft: 4,
     });

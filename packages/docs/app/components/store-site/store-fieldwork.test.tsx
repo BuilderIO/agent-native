@@ -475,9 +475,12 @@ it("grades three diagram editors on the same 1,600 tables", () => {
   const summary = fieldwork?.trial?.summary;
   expect(speed("drawdb")).toBeCloseTo(19.3, 1);
   expect(speed("chartdb")).toBeCloseTo(38.3, 1);
-  expect(summary).toContain("ChartDB was ready first after renaming");
+  // oracle-change: Lead with which edits were faster and keep workload counts in the method.
+  expect(summary).toContain("ChartDB responded fastest to smaller edits");
+  expect(summary).toContain("renaming a column or deleting a table");
   expect(summary).toContain("Smaller diagrams may behave differently.");
-  expect(summary).toContain("1,600");
+  // oracle-change: The test details specify the dataset instead of the opening sentence.
+  expect(fieldwork?.trial?.method).toContain("1,600 tables and 1,599 links");
 });
 
 // oracle-change: The December 28 Mac test times all three mail apps together, so the Linux run left the page.
