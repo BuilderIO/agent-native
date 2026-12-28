@@ -14,8 +14,10 @@ const CREATE_SQL = `CREATE TABLE IF NOT EXISTS an_vault_app_tokens (
   workspace_id TEXT,
   vault_app_id TEXT,
   public_key TEXT,
+  -- guard:allow-plaintext-secret-column — usable only in requests signed with the app key, which is never in the database
   access_token TEXT,
   access_token_expires_at BIGINT,
+  -- guard:allow-plaintext-secret-column — refresh is signed with the app key too, which is never in the database
   refresh_token TEXT,
   refresh_token_expires_at BIGINT,
   locked_reason TEXT,
@@ -63,6 +65,7 @@ const COLUMNS = `vault_url, workspace_id, vault_app_id, public_key, access_token
   lease_owner, lease_until`;
 
 export async function readTokensRow(appId: string): Promise<TokensRow | null> {
+  // raw-sql-ok: COLUMNS is a constant column list, never input
   const { rows } = await getDbExec().execute({
     sql: `SELECT ${COLUMNS} FROM an_vault_app_tokens WHERE app_id = ?`,
     args: [appId],
@@ -80,6 +83,7 @@ export async function claimLease(
   now: number,
   until: number,
 ): Promise<TokensRow | null> {
+  // raw-sql-ok: COLUMNS is a constant column list, never input
   const { rows } = await getDbExec().execute({
     sql: `INSERT INTO an_vault_app_tokens (app_id, lease_owner, lease_until, updated_at)
           VALUES (?, ?, ?, ?)
