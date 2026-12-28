@@ -991,6 +991,22 @@
     "alt:premiere-pro:app:filmcraft.rev.bad[3]": {
       "h": "ec8351968a80",
       "t": "**4K 작업 중 멈출 수 있습니다.** FilmCraft는 4K 클립을 다루는 동안 두 번 멈췄고, 그중 한 번은 내보내기 끝부분에서 발생했습니다."
+    },
+    "cmp:premiere-pro:add[0].scope": {
+      "h": "6579396a856b",
+      "t": "네 가지 작업의 중앙값 · 2026년 12월 28일"
+    },
+    "cmp:premiere-pro:add[0].metric": {
+      "h": "d161345c3e5e",
+      "t": "Mac에서의 DaVinci Resolve와 무료 편집기 네 가지"
+    },
+    "cmp:premiere-pro:add[0].summary": {
+      "h": "71e9f0bac6fb",
+      "t": "**영상 가져오기와 편집 구간 이동은 DaVinci Resolve가 가장 빨랐습니다.** Concat은 다른 앱보다 훨씬 먼저 프로젝트를 열었고, Resolve와 거의 같은 시간에 내보내기를 마쳤습니다. FilmCraft 웹 버전은 내보내는 데 약 3분이 걸렸습니다. Premiere Pro, Final Cut Pro, CapCut은 이 테스트에 포함되지 않았습니다."
+    },
+    "cmp:premiere-pro:add[0].method": {
+      "h": "2a4e098c5e40",
+      "t": "2026년 12월 28일 · Mac용 DaVinci Resolve 21.2.2 무료 버전, Shotcut 26.11.15, Kdenlive 26.12.0, Concat 0.2.14와 Desktop 0.2.2425의 Get 빌드에서 받은 FilmCraft 웹 버전(Chrome 159.0.8154.113)을 테스트했습니다. 모두 M2 칩, 16GB 메모리, macOS 26.6.2를 갖춘 Mac 한 대에서 실행했습니다. 가져오기는 다섯 번, 나머지 작업은 세 번 실행했으며 가운데 시간을 사용합니다. Concat의 파일 창에 문제가 생겨 다섯 앱 모두에서 가져오기 2회차를 다시 실행했습니다. 첫 시도를 사용하면 FilmCraft의 가져오기 가운데 시간은 2.27초가 아니라 2.02초입니다. 작업은 44.1kHz 오디오를 요구했지만 Resolve, Concat, FilmCraft는 48kHz로 내보냈고, 내보내기 시간은 그대로 두었습니다. Resolve의 구간 이동은 목표에서 다섯 프레임 이내였습니다. 다른 앱에서는 확인하지 않았습니다. Premiere Pro, Final Cut Pro, CapCut은 이 테스트에 포함되지 않았으며, 이 시간은 어떤 등급도 정하지 않습니다."
     }
   }
 }
