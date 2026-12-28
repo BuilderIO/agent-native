@@ -513,8 +513,8 @@
       "t": "Audition 和 SoundCraft 都内置了去齿音器。Audacity 可以通过 Tame sibilance 模组添加去齿音功能。"
     },
     "cmp:audition:row:macros.note": {
-      "h": "68132b30e1d1",
-      "t": "Audition 可以对整个文件夹中的文件批量运行一个任务。Audacity 4.0 没有宏。测试版 4.1 加入了宏，但无法导入旧宏，因此如果您依赖宏，目前请继续使用 3 版。SoundCraft 的命令行工具可以在一个会话中运行已保存的命令列表。我们还没有测试它能否批量处理文件夹中的文件。"
+      "h": "95ca5cd29e00",
+      "t": "Audition 可以对整个文件夹中的文件批量运行一个任务。Audacity 4.0 没有宏。测试版 4.1 加入了宏，但无法导入旧宏，因此如果您依赖宏，目前请继续使用 3 版。我们在商店版 SoundCraft 中没有找到宏。单独提供的命令行工具可以运行保存的命令，每次处理一个会话。"
     },
     "cmp:audition:row:omf.note": {
       "h": "2e0fc2120b49",

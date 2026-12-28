@@ -65,8 +65,8 @@
       "t": "**Rien ne coûte plus cher.** Pas de version payante, pas de publicités ni de compte, et vous choisissez l’heure du rappel pour chaque tâche ; l’offre gratuite de Todoist utilise un seul réglage de rappel pour toutes les tâches avec une heure définie, et un rappel distinct par tâche nécessite Pro."
     },
     "rev:super-productivity:v.good[3]": {
-      "h": "41337af41426",
-      "t": "**Un outil d’importation est conçu pour Todoist.** Les projets, tâches, libellés et échéances sont transférés, et la plupart des tâches récurrentes en anglais le restent. En revanche, les sections, rappels et tâches terminées ne sont pas transférés. Vérifiez donc un ou deux projets avant de résilier Todoist."
+      "h": "aef2cdd4c884",
+      "t": "**Utilisez l’application Mac officielle pour importer depuis Todoist.** L’importateur ne s’est pas ouvert dans notre version du Store. Les projets, tâches, libellés et échéances sont transférés, et la plupart des tâches récurrentes en anglais le restent. En revanche, les sections, rappels et tâches terminées ne sont pas transférés. Vérifiez donc un ou deux projets avant de résilier Todoist."
     },
     "rev:super-productivity:v.bad[0]": {
       "h": "bed6e3ebaad4",
@@ -89,16 +89,16 @@
       "t": "Trois tâches fictives dans la vue Aujourd’hui de Super Productivity. L’ouverture du panneau de détails de Draft field report définit sa priorité sur High, puis la remet sur None et ferme le panneau."
     },
     "rev:super-productivity:method[0][0]": {
-      "h": "cc08fee1bdc2",
-      "t": "Notre description de Super Productivity s’appuie sur ses guides, les notes de la version locale d’Agent-Native et les avis d’utilisateurs sur le magasin d’applications Linux, Bluesky, Lemmy et le Mac App Store. Nous n’avons pas transféré de véritable compte Todoist."
+      "h": "d1c1295e38d2",
+      "t": "Nous avons importé un projet de test depuis Todoist dans l’application Mac officielle Super Productivity 20.3.2. Dans Agent-Native Desktop 0.2.2439, nous avons essayé les deux importateurs et vérifié quels plugins étaient installés. Nous avons également utilisé les guides de l'application, les notes de version locale d'Agent-Native et les retours d'utilisateurs sur le magasin d'applications Linux, Bluesky, Lemmy et le Mac App Store."
     },
     "rev:super-productivity:compat.heading": {
       "h": "c679699442dc",
       "t": "Pouvez-vous importer vos tâches Todoist dans Super Productivity ?"
     },
     "rev:super-productivity:compat.body": {
-      "h": "d1a5d055b9bb",
-      "t": "L’importateur se connecte à votre compte avec une clé que vous copiez dans les paramètres de Todoist. **Traitez cette clé comme un mot de passe.**\n\nSuper Productivity vous montre ce qu’il a trouvé avant d’ajouter quoi que ce soit."
+      "h": "223893964ed4",
+      "t": "Dans l’application Mac officielle, l’importateur se connecte à votre compte avec une clé que vous copiez dans les paramètres de Todoist. **Traitez cette clé comme un mot de passe.**\n\nSuper Productivity vous montre ce qu’il a trouvé avant d’ajouter quoi que ce soit."
     },
     "rev:super-productivity:compat.evidence": {
       "h": "ec2e2d8646d8",
@@ -109,8 +109,8 @@
       "t": "Ce que vous transférez"
     },
     "rev:super-productivity:compat.table.takeaway": {
-      "h": "ea7077a3312d",
-      "t": "Les sections, les rappels, les fichiers joints, les tâches terminées et les libellés de sous-tâches restent en arrière lors de l’import, et les fichiers CSV Todoist ne peuvent pas être lus."
+      "h": "6af26e243880",
+      "t": "**Ces résultats concernent l’application Mac officielle.** La version installée avec Obtenir n’a pas pu ouvrir l’importateur Todoist ou Microsoft To Do."
     },
     "rev:super-productivity:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -133,16 +133,16 @@
       "t": "La plupart continuent de se répéter"
     },
     "rev:super-productivity:compat.table.row[1].c[1]": {
-      "h": "577bca90454b",
-      "t": "Cela concerne les répétitions en anglais. Nous ne l’avons pas vérifié avec un compte Todoist."
+      "h": "786089421145",
+      "t": "Notre tâche récurrente a conservé son calendrier. Le guide de l'importateur couvre les répétitions rédigées en anglais."
     },
     "rev:super-productivity:compat.table.row[2].c[0]": {
-      "h": "80259beac1fb",
-      "t": "Indiqué dans son guide d’import"
+      "h": "75854e7c18ea",
+      "t": "Importé dans l’application Mac officielle"
     },
     "rev:super-productivity:compat.table.row[2].c[1]": {
-      "h": "866dda2052a8",
-      "t": "Nous n’avons pas transféré de compte réel. La liste des éléments transférés provient du guide de Super Productivity."
+      "h": "8f4cd5173743",
+      "t": "Super Productivity a importé nos six tâches et une sous-tâche, y compris les dates d'échéance, une planification récurrente et une note."
     },
     "rev:super-productivity:story:plan-a-day.heading": {
       "h": "400d67bba585",
@@ -205,8 +205,8 @@
       "t": "Super Productivity fonctionne-t-elle sans Internet ?"
     },
     "rev:super-productivity:qa[1][1]": {
-      "h": "738ba5787531",
-      "t": "**Oui.** L’application de bureau conserve vos tâches sur votre ordinateur. Une connexion est nécessaire uniquement pour les synchroniser ou importer des tâches depuis des services comme GitHub."
+      "h": "392491fb959f",
+      "t": "**Oui.** Vous pouvez planifier votre journée et suivre votre temps hors ligne. L’application officielle a besoin d’une connexion pour se synchroniser ou récupérer les tickets GitHub."
     },
     "rev:super-productivity:qa[1][2]": {
       "h": "ec018a238ea7",
@@ -217,8 +217,8 @@
       "t": "Super Productivity fonctionne-t-elle avec Jira et GitHub ?"
     },
     "rev:super-productivity:qa[2][1]": {
-      "h": "076647e4f9be",
-      "t": "**Oui.** Elle importe les tickets de Jira, GitHub et de plusieurs outils similaires, et des utilisateurs indiquent pouvoir enregistrer le temps passé dans Jira."
+      "h": "6b84dd8a131b",
+      "t": "**Utilisez l’application officielle pour GitHub.** Notre version du Store ne dispose pas de ce plugin. Des utilisateurs indiquent pouvoir enregistrer le temps passé dans Jira sur l’application officielle. Nous n’avons pas testé Jira dans la version du Store."
     },
     "rev:super-productivity:qa[2][2]": {
       "h": "0b231b93ddc4",
@@ -277,8 +277,8 @@
       "t": "Le widget iPhone de Super Productivity est arrivé en décembre 2026."
     },
     "rev:super-productivity:note:import": {
-      "h": "e4c62805c0cc",
-      "t": "Todoist ouvre les fichiers CSV et les listes Microsoft To Do. Super Productivity importe aussi les données de Todoist."
+      "h": "50c8813264eb",
+      "t": "Todoist ouvre les fichiers CSV et les listes Microsoft To Do. L’application Mac officielle de Super Productivity a importé nos tâches Todoist. La version du Store n’a pu ouvrir aucun des deux importateurs."
     },
     "orig:todoist:plans": {
       "h": "a02571f881b4",
@@ -305,8 +305,8 @@
       "t": "Puis-je planifier une journée autour de problèmes de Jira ou GitHub ?"
     },
     "rev:super-productivity:story:integrations-and-focus.b[0].t[0]": {
-      "h": "c97f5441741d",
-      "t": "**Vous pouvez amener des problèmes dans votre liste de tâches et les travailler en sessions chronométrées.** Activez "
+      "h": "2990f8b7db0f",
+      "t": "**Pour les tickets GitHub, utilisez l’application officielle.** Notre version du Store ne dispose pas du plugin GitHub. Activez "
     },
     "rev:super-productivity:story:integrations-and-focus.b[0].t[1]": {
       "h": "047cfdebdd83",
@@ -325,8 +325,8 @@
       "t": " pour utiliser un calendrier intégré, réservé aux abonnés Pro dans Todoist."
     },
     "rev:super-productivity:story:integrations-and-focus.b[1].t[0]": {
-      "h": "d833039be85e",
-      "t": "Pour saisir les dates au clavier, Super Productivity comprend des expressions comme « every friday » ou « next tuesday 10am » uniquement si vous les faites précéder d’un @. L’application importe aussi les tickets de "
+      "h": "2d2876e0be69",
+      "t": "Pour saisir les dates au clavier, Super Productivity comprend des expressions comme « every friday » ou « next tuesday 10am » uniquement si vous les faites précéder d’un @. L’application officielle peut également importer les tickets de "
     },
     "rev:super-productivity:story:integrations-and-focus.b[1].t[1]": {
       "h": "1d85814fcc90",

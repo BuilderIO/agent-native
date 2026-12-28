@@ -1746,18 +1746,17 @@ async function germanSpeedPage(slug: string) {
   return { page, html, checkLinks, renderPage };
 }
 
+// oracle-change: Conductor and TablePlus each have one session covering all three apps.
 it.each(["conductor", "tableplus"])(
-  "links German %s grades to timings and translates the two-test notice",
+  "links all three German %s grades to the shared session",
   async (slug) => {
     const { page, html } = await germanSpeedPage(slug);
-
-    expect(
-      html.includes(
-        page.separateTests?.linked
-          ? "war in zwei Tests dabei"
-          : "kommt in zwei Vergleichen vor",
-      ),
-    ).toBe(true);
+    expect(page.separateTests).toBeFalsy();
+    const grades = html.split("<tbody")[1]?.split("</tbody>")[0];
+    assert(grades);
+    expect(grades.match(/href="#performance"/g)).toHaveLength(3);
+    expect(html).not.toContain("war in zwei Tests dabei");
+    expect(html).not.toContain("kommt in zwei Vergleichen vor");
   },
 );
 

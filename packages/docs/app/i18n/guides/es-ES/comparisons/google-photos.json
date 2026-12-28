@@ -444,6 +444,10 @@
       "h": "351cb7e54b99",
       "t": "Fotos de Immich: Library of Congress"
     },
+    "orig:google-photos:win.alt": {
+      "h": "8744d766a2f7",
+      "t": "Google Fotos muestra gatos, comida y paisajes en la cuadrícula de fotos."
+    },
     "orig:google-photos:plans": {
       "h": "611a4c5f65d0",
       "t": "Google ofrece **15 GB gratis**, compartidos con Gmail y Drive.\n\nEn EE. UU., 100 GB cuestan $1.99 al mes y 5 TB cuestan $19.99. Comprobado en diciembre de 2026."
@@ -451,10 +455,6 @@
     "orig:google-photos:guideLink": {
       "h": "28c8b507fe05",
       "t": "Compare la alternativa gratuita a Google Photos"
-    },
-    "orig:google-photos:win.alt": {
-      "h": "edff80f58fc6",
-      "t": "Pantalla de inicio de Google Photos en un móvil, con recuerdos encima de las fotos recientes"
     },
     "orig:google-photos:slides[0].alt": {
       "h": "edff80f58fc6",

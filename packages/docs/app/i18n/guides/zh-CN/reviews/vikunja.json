@@ -49,8 +49,8 @@
       "t": "**如果您需要共享项目，并且有人能运行服务器，或者愿意每月支付 €10 使用 Vikunja 托管服务与家人共享，可以选择 Vikunja。** 如果您主要用手机管理任务、依赖 “every third Friday” 这样的日期规则，或希望无需设置就能免费开始，建议继续使用 Todoist。"
     },
     "rev:vikunja:feedback": {
-      "h": "ede6e5946d1c",
-      "t": "我们在一台 Mac 的浏览器中使用 Vikunja 2.9.1，在我们自己的本地副本上使用一次性账户和虚构任务进行测试，包括与第二个本地账户共享一个项目以及创建一个共享链接。我们没有试过团队共享、付费托管服务、真实的 Todoist 账户、电子邮件提醒或手机应用。我们关于这些内容的说法来自 Vikunja 自己的页面。CSV 文件是我们按照 Todoist 版式制作的两行数据，并不是由 Todoist 保存的文件。"
+      "h": "53ebf21e99e1",
+      "t": "我们在一台 Mac 的浏览器中使用 Vikunja 2.9.1，在我们自己的本地副本上使用一次性账户和虚构任务进行测试，包括与第二个本地账户共享一个项目以及创建一个共享链接。我们测试了一个两行示例以及从 Todoist 导出的 CSV。对于直接导入、付费托管、电子邮件提醒和移动端应用，我们参考了开发者的文档。"
     },
     "rev:vikunja:desc": {
       "h": "81dd4456504f",
@@ -97,8 +97,8 @@
       "t": "可以把 Todoist 任务转移到 Vikunja 吗？"
     },
     "rev:vikunja:compat.body": {
-      "h": "f5d3e4cabe7d",
-      "t": "**导入 Todoist 风格的 CSV 时请自己设置列。** Vikunja 的默认映射可能把行变成没有日期的紧急未命名任务，我们还没有测试直接从 Todoist 导出的文件。"
+      "h": "1e76f036aa09",
+      "t": "当我们导入 Todoist CSV 时，**七个任务变成了十一行**。即使在我们匹配了各列之后，子任务也丢失了与其父任务的关联。"
     },
     "rev:vikunja:compat.evidence": {
       "h": "0f008dec05a6",
@@ -109,8 +109,8 @@
       "t": "导入内容"
     },
     "rev:vikunja:compat.table.takeaway": {
-      "h": "9743c8963593",
-      "t": "在我们的两行示例中，一个重复的截止日期无预警地消失了。我们尚未试过直接转移，或 Todoist 本身导出的 CSV。"
+      "h": "9bbd4aa84447",
+      "t": "**在依赖 CSV 导入之前，请先检查日期和优先级。** 我们的六个截止日期中只有两个得以保留，且优先级被颠倒了。"
     },
     "rev:vikunja:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -121,20 +121,20 @@
       "t": "预期情况"
     },
     "rev:vikunja:compat.table.row[0].c[0]": {
-      "h": "80259beac1fb",
-      "t": "导入指南中已列出"
+      "h": "1a367c79441e",
+      "t": "需要设置"
     },
     "rev:vikunja:compat.table.row[0].c[1]": {
-      "h": "53ba0515e2c3",
-      "t": "Vikunja 指南将 Todoist 列为可导入来源之一。此处没有连接 Todoist 账号。"
+      "h": "d9ce86f081e8",
+      "t": "在自建服务器上，Vikunja 的 Todoist 导入器默认处于关闭状态。服务器管理员需要向 Todoist 注册并将其启用。我们没有尝试这种途径。"
     },
     "rev:vikunja:compat.table.row[1].c[0]": {
-      "h": "d41c37d34175",
-      "t": "映射列后可用"
+      "h": "d41f2804a855",
+      "t": "部分日期丢失"
     },
     "rev:vikunja:compat.table.row[1].c[1]": {
-      "h": "e93008ad28cf",
-      "t": "选择标题和截止日期列并将优先级留空，就保留了两个任务名称和普通日期。@Rooms 保留在标题中，而**“every Friday”同时丢失了日期和重复设置**。"
+      "h": "53f679f840d9",
+      "t": "在另一个两行示例中，选择标题和截止日期列并将优先级留空，保留了两个任务名称和普通日期。@Rooms 保留在标题中，而**“every Friday”同时丢失了日期和重复设置**。"
     },
     "rev:vikunja:story:sharing-in-vikunja.heading": {
       "h": "8ca830222fe8",
@@ -361,8 +361,8 @@
       "t": "Todoist 免费版可保存 3 个。"
     },
     "rev:vikunja:note:import": {
-      "h": "9abf8fdccf6e",
-      "t": "Todoist 可以打开 CSV 文件和 Microsoft To Do 列表。Vikunja 提供从 Todoist、Trello、TickTick 等来源导入。在 Todoist 布局下制作的两行 CSV 中，如果使用 Vikunja 自己的列选择，会得到两个无标题且无日期的任务。我们在应用中设置标题和截止日期列并省略优先级后，两个名称和普通日期都传过来了，写为 @Rooms 的标签保留在标题中，而“every Friday”传过来时没有日期、没有重复设置，也没有任何警告。"
+      "h": "84d0b92365c9",
+      "t": "Todoist 支持 CSV 文件和 Microsoft To Do 列表。在自建服务器上，Vikunja 的 Todoist 导入器默认处于关闭状态。服务器管理员需要向 Todoist 注册并将其启用。Vikunja 导入了我们的 Todoist CSV，但丢失了四个截止日期，且优先级被颠倒了。"
     },
     "orig:todoist:plans": {
       "h": "a02571f881b4",

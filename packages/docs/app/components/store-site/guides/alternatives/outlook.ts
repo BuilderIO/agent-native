@@ -49,8 +49,12 @@ export const outlookAlternatives: AlternativesGuide = {
       questions: [
         {
           q: "What do you give up by leaving Outlook?",
-          a: "**Mostly the shortcuts that save clicks.** MailCraft has no Quick Steps, so a job you run with one click becomes several, and we found no one-click equivalent in Thunderbird either. MailCraft has no automatic Focused Inbox, and Thunderbird relies on filters you set yourself. Try those jobs by hand for a few days before you switch.",
+          a: "**Mostly the shortcuts that save clicks.** MailCraft has no Quick Steps. In Thunderbird, the Quick Steps add-on lets you combine actions such as copying and archiving a message in one click. We haven’t tried the add-on. MailCraft has no automatic Focused Inbox, and Thunderbird relies on filters you set yourself. Try those jobs by hand for a few days before you switch.",
           sources: [
+            [
+              "Quick Steps for Thunderbird",
+              "https://addons.thunderbird.net/en-US/thunderbird/addon/quick-steps/",
+            ],
             [
               "MailCraft’s list of missing features",
               "https://github.com/UCSLabs/mailcraft/blob/b7136c823e071d14ec82e07ce69a17a5c9c366a6/docs/gaps.md#L35",

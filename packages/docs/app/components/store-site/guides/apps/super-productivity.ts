@@ -33,7 +33,7 @@ export const superProductivity: AppGuide = {
       "**You can compare your estimate with the time you spent.** A timer on each task shows where the hours went, which helps if you bill by the hour.",
       "**You can see if the work will fit.** The planner adds up your estimates for each day, and a task without an estimate adds nothing to the total, so allow for those yourself.",
       "**Nothing costs extra.** No paid version, ads or account, and you choose each task’s reminder time; Todoist’s free plan uses one reminder setting for all timed tasks, and a separate one per task takes Pro.",
-      "**There’s an importer made for Todoist.** Projects, tasks, labels and due dates come across and most English repeating tasks keep repeating, while sections, reminders and finished tasks stay behind, so check a project or two before you cancel Todoist.",
+      "**Use the official Mac app to import from Todoist.** The importer didn’t open in our Store version. Projects, tasks, labels and due dates come across and most English repeating tasks keep repeating, while sections, reminders and finished tasks stay behind, so check a project or two before you cancel Todoist.",
     ],
     bad: [
       "**The Agent-Native version keeps tasks on one computer.** To see the same list on your phone, get Super Productivity from its maker and set up syncing on each device.",
@@ -54,7 +54,7 @@ export const superProductivity: AppGuide = {
     table: {
       rowLabel: "What you bring",
       takeaway:
-        "Sections, reminders, attached files, finished tasks and subtask labels stay behind on import, and Todoist CSV files can’t be read.",
+        "**These results are for the official Mac app.** The version installed with Get couldn’t open the Todoist or Microsoft To Do importer.",
       columns: ["Result", "What to expect"],
       rows: [
         {
@@ -68,7 +68,7 @@ export const superProductivity: AppGuide = {
           app: "Repeating tasks written in English",
           cells: [
             { status: "partial", text: "Most keep repeating" },
-            "This covers English repeats. We haven’t verified it with a Todoist account.",
+            "Our repeating task kept its schedule. The importer’s guide covers repeats written in English.",
           ],
         },
         {
@@ -76,16 +76,16 @@ export const superProductivity: AppGuide = {
           cells: [
             {
               status: "verified",
-              text: "Listed in its import guide",
+              text: "Imported in the official Mac app",
               source:
                 "https://super-productivity.com/docs/how-to/import-from-todoist/",
             },
-            "We haven’t moved a real account. The list of what transfers comes from Super Productivity’s guide.",
+            "Super Productivity brought over our six tasks and one subtask, including due dates, a repeating schedule and a note.",
           ],
         },
       ],
     },
-    body: "The importer connects to your account with a key you copy from Todoist’s settings. **Treat that key like a password.**\n\nSuper Productivity shows you what it found before adding anything.",
+    body: "In the official Mac app, the importer connects to your account with a key you copy from Todoist’s settings. **Treat that key like a password.**\n\nSuper Productivity shows you what it found before adding anything.",
     evidence: {
       label: "What Super Productivity imports from Todoist",
       href: "https://super-productivity.com/docs/how-to/import-from-todoist/",
@@ -191,7 +191,7 @@ export const superProductivity: AppGuide = {
       blocks: [
         {
           text: [
-            "**You can bring issues into your task list and work through them in timed sessions.** Turn on ",
+            "**For GitHub issues, use the official app.** Our Store version lacks the GitHub plugin. Turn on ",
             {
               text: "Focus mode",
               href: "https://super-productivity.com/docs/explanation/timers-and-focus-mode/",
@@ -206,7 +206,7 @@ export const superProductivity: AppGuide = {
         },
         {
           text: [
-            "For typed dates, Super Productivity understands phrases such as “every friday” or “next tuesday 10am” only when you put an @ in front. It also pulls in issues from ",
+            "For typed dates, Super Productivity understands phrases such as “every friday” or “next tuesday 10am” only when you put an @ in front. The official app can also pull in issues from ",
             {
               text: "Jira, GitHub and similar trackers",
               href: "https://super-productivity.com/docs/reference/issue-integration-comparison/",
@@ -233,13 +233,13 @@ export const superProductivity: AppGuide = {
     ],
     [
       "Does Super Productivity work without the internet?",
-      "**Yes.** The desktop app keeps your tasks on your computer, and you only need a connection to sync or pull in work from services such as GitHub.",
+      "**Yes.** You can plan your day and track time offline. The official app needs a connection to sync or fetch GitHub issues.",
       "Super Productivity on the desktop and in a browser",
       "https://super-productivity.com/docs/reference/web-app-vs-desktop/",
     ],
     [
       "Does Super Productivity work with Jira and GitHub?",
-      "**Yes.** It brings in issues from Jira, GitHub and several similar trackers, and users report logging recorded time back to Jira.",
+      "**Use the official app for GitHub.** Our Store version lacks that plugin. Users report logging time back to Jira in the official app. We didn’t test Jira in the Store version.",
       "Services Super Productivity connects to",
       "https://super-productivity.com/docs/reference/issue-integration-comparison/",
     ],
@@ -340,11 +340,11 @@ export const superProductivity: AppGuide = {
     offline: "",
     repeating: "",
     import:
-      "Todoist opens CSV files and Microsoft To Do lists. Super Productivity imports from Todoist too.",
+      "Todoist opens CSV files and Microsoft To Do lists. Super Productivity’s official Mac app imported our Todoist tasks. The Store version couldn’t open either importer.",
   },
   method: [
     [
-      "Our description of Super Productivity comes from its guides, the Agent-Native local build notes and user reports on the Linux app store, Bluesky, Lemmy and the Mac App Store. We haven’t moved a real Todoist account.",
+      "We imported a test project from Todoist into the official Super Productivity 20.3.2 Mac app. In Agent-Native Desktop 0.2.2439, we tried both importers and checked which plugins were installed. We also used the app’s guides, the Agent-Native local build notes and user reports on the Linux app store, Bluesky, Lemmy and the Mac App Store.",
     ],
   ],
 };

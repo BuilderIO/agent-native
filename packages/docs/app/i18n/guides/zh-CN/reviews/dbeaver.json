@@ -105,8 +105,8 @@
       "t": "**浏览方面 DataGrip 更快，导出方面 DBeaver 更快。** DataGrip 更早显示了大型 PostgreSQL 结果。DBeaver 更早完成了大型 CSV 导出。"
     },
     "rev:dbeaver:method[0][0]": {
-      "h": "91ca8c1be0cc",
-      "t": "我们在 Linux 上的 DBeaver Community 26.3.1 中打开了 10 个公开的 SQL 文件，并检查了编辑器标签页和文件打开日志。\n\n在 Mac 上，DBeaver 26.3.1 从我们手动编写的 DataGrip 项目文件中导入了两个连接。"
+      "h": "c8f514d440e5",
+      "t": "我们在 Linux 上的 DBeaver Community 26.3.1 中打开了 10 个公开的 SQL 文件，并检查了编辑器标签页和文件打开日志。\n\n在 Mac 上，DBeaver 26.3.1 从我们手动编写的 DataGrip 项目文件中导入了两个连接。\n\n我们在 DBeaver Community 26.3.1 中将两个已保存的脚本连接到 SQLite，然后重命名了一列。预览中只显示了 ALTER TABLE 语句。两个脚本都没有突出显示旧列名。"
     },
     "rev:dbeaver:method[1][0]": {
       "h": "569d8151eb0f",
@@ -881,8 +881,8 @@
       "t": "未列出受影响的查询"
     },
     "rev:dbeaver:compat.table.row[3].c[1]": {
-      "h": "d24c4aa963f8",
-      "t": "**请自行在保存的 SQL 中搜索旧名称。** 我们在 DBeaver Community 26.3.1 中使用 SQLite 并连接两个已保存的脚本，重命名了一列。预览只显示 ALTER TABLE 语句，两个脚本都没有标出旧名称，直到运行各个查询时才出现错误。"
+      "h": "fa2b0086d15e",
+      "t": "**在已保存的 SQL 中搜索旧列名。** DBeaver 显示了列名更改预览，却没有提示哪些查询会因此失效。直到执行查询时才出现错误。"
     },
     "hl:dbeaver[0].text": {
       "h": "9bcf86b83e30",

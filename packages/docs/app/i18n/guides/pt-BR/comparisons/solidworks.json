@@ -137,8 +137,8 @@
       "t": "**Designs no navegador baixam como arquivos .sc locais.** Reabrir nosso arquivo baixado manteve o corpo sólido intacto."
     },
     "alt:solidworks:app:solidcraft.rev.good[3]": {
-      "h": "603c4bd2ce39",
-      "t": "**Você pode conectar um assistente de IA.** O painel de chat integrado exige o aplicativo para desktop, e um usuário modelou uma peça a partir de um esboço a lápis usando o Codex via MCP."
+      "h": "1c6ae68324bc",
+      "t": "**Você pode conectar um assistente de IA no próprio aplicativo para desktop do SolidCraft.** Um usuário modelou uma peça a partir de um esboço a lápis usando o Codex via MCP."
     },
     "alt:solidworks:app:solidcraft.rev.bad[0]": {
       "h": "0274c4ef3d8b",
@@ -573,8 +573,8 @@
       "t": "O SOLIDWORKS documenta fresagem básica com uma assinatura. O SolidCraft lista a usinagem como planejada. No FreeCAD no Linux, simulamos os dois cortes e salvamos um programa. Não operamos uma fresadora."
     },
     "cmp:solidworks:row:ai-assistant.note": {
-      "h": "03867adbc19f",
-      "t": "A SOLIDWORKS documenta a criação de furos a partir de uma descrição, mas não conseguimos confirmar a criação de uma peça inteira usando um prompt. A documentação do SolidCraft explica como conectar seu próprio assistente no app para desktop, e usuários relatam que modelam com IA nele. O Robust MCP Bridge do FreeCAD precisa de um servidor separado. Não testamos a modelagem com IA em nenhum dos três."
+      "h": "21ba525472a4",
+      "t": "O assistente integrado do SolidCraft requer seu aplicativo para desktop separado. Ele estava desativado na versão que instalamos com o Get. Não testamos a criação de uma peça no próprio chat do Agent-Native. A SOLIDWORKS documenta a criação de furos a partir de uma descrição, mas não conseguimos confirmar a criação de uma peça inteira usando um prompt. O Robust MCP Bridge do FreeCAD precisa de um servidor separado."
     },
     "cmp:solidworks:fb[0].love": {
       "h": "8181b32381d2",

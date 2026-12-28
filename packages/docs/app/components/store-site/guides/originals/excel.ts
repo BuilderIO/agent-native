@@ -32,7 +32,7 @@ export const excel: OriginalGuide = {
   guideLink: "Compare Excel alternatives",
   performance: {
     summary: excelTrial.summary,
-    scope: "All three apps ran on the same Mac with an M4 Max.",
+    scope: "All four apps ran on the same Mac with an M4 Max.",
     method: excelTrial.method,
     limits:
       "This was one very large workbook on one Mac, so smaller files may show little difference.",

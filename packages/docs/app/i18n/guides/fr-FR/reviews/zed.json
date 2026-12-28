@@ -129,20 +129,20 @@
       "t": "À quoi vous attendre"
     },
     "rev:zed:compat.table.row[0].c[0]": {
-      "h": "0f156201e119",
-      "t": "Importation documentée"
+      "h": "d8fc8b43f24e",
+      "t": "Réglages de base importés"
     },
     "rev:zed:compat.table.row[0].c[1]": {
-      "h": "4f432f970eb6",
-      "t": "**Zed indique que vous pouvez importer ces réglages et utiliser les raccourcis standard de VS Code.** Zed lit aussi les configurations de débogage enregistrées dans votre projet."
+      "h": "c1f4fb57469a",
+      "t": "Zed a repris la police, sa taille, la largeur des tabulations, l’enregistrement automatique et la taille du texte du terminal. Vérifiez les variables du terminal. Zed 1.33.0 a ajouté des guillemets aux deux valeurs importées de VS Code 1.151.1."
     },
     "rev:zed:compat.table.row[1].c[0]": {
       "h": "ff341aa15bb3",
       "t": "Éléments non transférés"
     },
     "rev:zed:compat.table.row[1].c[1]": {
-      "h": "d8a6b1a75e59",
-      "t": "Zed a son propre catalogue, et les capacités d’extension documentées ne comprennent pas de panneau personnalisé, comme un explorateur de base de données."
+      "h": "bf45dd88c39d",
+      "t": "**Recréez vos raccourcis personnalisés.** Aucun de nos deux raccourcis n’a été importé, mais tous deux ont fonctionné après configuration dans Zed. Les extensions VS Code ne sont pas transférées."
     },
     "rev:zed:compat.table.row[2].c[0]": {
       "h": "8761628a966d",

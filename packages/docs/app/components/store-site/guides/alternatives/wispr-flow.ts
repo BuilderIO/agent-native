@@ -146,8 +146,8 @@ export const wisprFlowAlternatives: AlternativesGuide = {
           "**Offline held, and re-paste works.** With the network cut, the same passage came out word for word the same on Linux. Ctrl+Alt+V pasted the last dictation again, one copy per press.",
         ],
         bad: [
-          '**It got the name wrong every time.** Our synthetic voice says Priya as pree-ya, and Hex wrote variants of "Prior" in every try. Adding Priya Nair to its vocabulary list did not change the retest. Some words also got odd capitals.',
-          '**A spoken new paragraph stays words.** "New paragraph" was typed out instead of starting a new paragraph.',
+          '**It got the name wrong every time.** Our synthetic voice says Priya as pree-ya, and Hex wrote variants of "Prior" in every try. Adding Priya Nair to the vocabulary list didn’t help. Hex 3.9.1 also has an optional Sound-alike vocabulary setting that we didn’t test.',
+          "**Hex typed “new paragraph” in our test.** To turn those words into a paragraph break, enable Spoken formatting in Labs.",
           "**On our Mac, Hex automatically downloaded about 733 MB of speech model files the first time we opened it.**",
           '**There is no phone app, and Linux calls itself beta.** Hex is for Mac, Windows and Linux desktop, and its command line calls the Linux version "Linux beta".',
         ],

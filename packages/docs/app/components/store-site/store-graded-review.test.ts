@@ -57,7 +57,8 @@ it("shows every graded job on a review, or fails without text for them", () => {
   );
 });
 
-// oracle-change: TablePlus’s page now grades DBeaver from the MySQL test with TablePlus, and DataGrip’s from its own.
+// oracle-change: One December 28 session times TablePlus, DBeaver and DbGate together on PostgreSQL.
+// oracle-change: TablePlus’s page now grades DBeaver from the test with TablePlus, and DataGrip’s from its own.
 it("grades DBeaver from the test with each page’s own product", () => {
   const grade = (slug: string) => {
     const guide = alternatives.find((page) => page.slug === slug);
@@ -69,7 +70,7 @@ it("grades DBeaver from the test with each page’s own product", () => {
   const tableplus = guideData("tableplus")?.trial;
   assert(tableplus);
   expect(grade("tableplus").performance).toBe(
-    speedScores(["TablePlus", "DBeaver"], tableplus)[1]?.score,
+    speedScores(["TablePlus", "DBeaver", "DbGate"], tableplus)[1]?.score,
   );
   expect(grade("tableplus").performanceHref).toBeUndefined();
   expect(grade("tableplus").performance).not.toBe(

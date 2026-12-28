@@ -143,7 +143,7 @@ export const vsCode: GuideData = {
         id: "extensions",
         name: "Extension catalog",
         values: ["verified", "verified", "verified", "verified"],
-        note: "VS Code has by far the biggest catalog. VS Code (OSS) uses a smaller one called Open VSX, as does Cursor. Zed has a catalog of its own. Cursor asked us to sign in to search. We could install Python, Jupyter, Vim, Cline and httpYac by ID while signed out. Cursor couldn’t find Live Share or Microsoft’s C/C++ extension that way.",
+        note: "VS Code has by far the biggest catalog. VS Code (OSS) uses a smaller one called Open VSX, as does Cursor. Zed has a catalog of its own. One signed-out Cursor session asked us to sign in to search. Another returned no results for Python. We could install Python, Jupyter, Vim, Cline and httpYac by ID while signed out. Cursor couldn’t find Live Share or Microsoft’s C/C++ extension that way.",
         sources: [
           "https://code.visualstudio.com/docs/configure/extensions/extension-marketplace",
           "https://coder.com/docs/code-server/FAQ",
@@ -191,7 +191,8 @@ export const vsCode: GuideData = {
         id: "agents",
         name: "Bring your own coding agent",
         values: ["verified", "verified", "verified", "verified"],
-        note: "VS Code, Zed and Cursor support Claude Code and Codex. Open VSX lists both extensions. VS Code (OSS) installs them from Open VSX instead of Microsoft’s Marketplace.",
+        tested: [0],
+        note: "VS Code, Zed and Cursor support Claude Code and Codex. In VS Code, Codex edited files and ran commands without sign-in after we configured a local Ollama model and a custom model catalog. Open VSX lists both extensions. VS Code (OSS) installs them from Open VSX instead of Microsoft’s Marketplace.",
         sources: [
           "https://code.visualstudio.com/docs/agents/run/agent-harnesses",
           "https://open-vsx.org/extension/Anthropic/claude-code",
@@ -287,10 +288,10 @@ export const vsCode: GuideData = {
         id: "collab",
         name: "Live collaboration",
         values: ["verified", "partial", "verified", "partial"],
-        note: "Zed has live collaboration built in. In VS Code, collaborators use Microsoft’s free Live Share extension. Coder’s guide for VS Code (OSS) explains how to configure code-server for CodeTogether. Free sessions last up to an hour. Cursor can use Open Collaboration Tools, whose public server is meant for trials and open source projects.",
+        note: "Zed has live collaboration built in. In VS Code, collaborators use Microsoft’s free Live Share extension. In VS Code (OSS), Open Collaboration Tools installed and offered to start a session without an account. We didn’t try editing together. Cursor can use Open Collaboration Tools, whose public server is meant for trials and open source projects.",
         sources: [
           "https://marketplace.visualstudio.com/items?itemName=MS-vsliveshare.vsliveshare",
-          "https://coder.com/docs/code-server/collaboration",
+          "https://open-vsx.org/extension/typefox/open-collaboration-tools",
           "https://zed.dev/docs/collaboration/overview",
           "https://open-vsx.org/extension/typefox/open-collaboration-tools",
         ],

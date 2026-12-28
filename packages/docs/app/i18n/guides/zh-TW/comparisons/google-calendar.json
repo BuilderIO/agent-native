@@ -545,16 +545,16 @@
       "t": "我們在一台已載入相同 5,000 筆虛構活動的 Mac 上輪流擔任第一個測試的應用程式。我們開啟一個全新頁面，並等候整個月份顯示出來。我們加總了從 2027 年 6 月到 10 月共五次月份移動的等待時間，並另外計算五次搜尋已知活動的時間。我們排除了操作之間的間隔時間。我們測試的是 Agent-Native Calendar 的本機版本，因此這些結果無法說明其託管版本的執行速度。\n\n我們沒有測量匯入時間。Google Calendar 在兩次嘗試中都無法從一個包含 5,000 筆活動的單一檔案匯入任何活動。包含 1,000 筆活動的檔案則可以匯入。我們以 20 個檔案載入完整資料，每個檔案包含 250 筆活動。"
     },
     "cmp:google-calendar:add[0].gn[Google Calendar]": {
-      "h": "8a6920d5e61c",
-      "t": "Google Calendar 是線上執行。我們在同一台 Mac 上，將它與 Agent-Native Calendar 的本機副本進行比較。"
+      "h": "73a623512358",
+      "t": "在同一台 Mac 上，Google Calendar 在線上執行，Agent-Native Calendar 則在本機執行。我們沒有測試 Agent-Native Calendar 的代管版。"
     },
     "cmp:google-calendar:add[0].scope": {
       "h": "77bb340d2881",
       "t": "每項工作三輪 · 2026 年 12 月 27 日"
     },
     "cmp:google-calendar:add[0].gn[Agent-Native Calendar]": {
-      "h": "9dac0b175802",
-      "t": "此評分在同一台 Mac 上比較 Agent-Native Calendar 的本機副本與線上的 Google Calendar，不涵蓋代管版本。"
+      "h": "73a623512358",
+      "t": "在同一台 Mac 上，Google Calendar 在線上執行，Agent-Native Calendar 則在本機執行。我們沒有測試 Agent-Native Calendar 的代管版。"
     },
     "cmp:google-calendar:trial.gn[Google Calendar]": {
       "h": "a558a95ac44e",

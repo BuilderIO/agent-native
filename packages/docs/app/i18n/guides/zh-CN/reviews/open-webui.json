@@ -9,8 +9,8 @@
       "t": "文档查阅时间：2026 年 12 月"
     },
     "rev:open-webui:intro": {
-      "h": "b54a477bcaf2",
-      "t": "不再使用 OpenAI 托管的聊天服务后，你需要负责**运行它的电脑、选择的模型以及相关费用**。网络搜索、图像生成和移动端访问也取决于你的设置。"
+      "h": "e2c7ddf22640",
+      "t": "不再使用 OpenAI 托管的聊天服务后，你需要负责**运行它的电脑、选择的模型以及相关费用**。网络搜索和图像生成取决于你的设置。"
     },
     "rev:open-webui:choice": {
       "h": "6e2460da6b68",
@@ -81,8 +81,8 @@
       "t": "**网页搜索和图像生成功能需要额外设置。**管理员必须启用网页搜索；图像生成则需要连接外部图像服务。"
     },
     "rev:open-webui:v.bad[2]": {
-      "h": "68237d01d5ec",
-      "t": "**手机端使用取决于你的服务器。**手机上通过浏览器使用，因此离家后访问需要远程连接到主机。"
+      "h": "bba0346e758d",
+      "t": "**Store 版本仅在你的电脑上打开。**若要在手机上聊天，请运行手机能够访问的你自己的 Open WebUI 服务器。"
     },
     "rev:open-webui:method[0][0]": {
       "h": "981015cd512d",
@@ -393,8 +393,8 @@
       "t": "在 Open WebUI 中使用 ChatGPT 的哪些功能需要额外设置？"
     },
     "rev:open-webui:story:extra-setup.b[0].t[0]": {
-      "h": "1f13ce8741a4",
-      "t": "**网页搜索、图像生成和移动端访问都需要额外设置。**在 ChatGPT 中，登录后即可使用这些功能。"
+      "h": "83d64e902ec1",
+      "t": "**网页搜索和图像生成都需要额外设置。**若要在手机上访问，你需要一个独立的 Open WebUI 服务器。"
     },
     "rev:open-webui:story:extra-setup.b[1].t[0]": {
       "h": "6a67cb370030",
@@ -425,8 +425,8 @@
       "t": "语音模式"
     },
     "rev:open-webui:story:extra-setup.b[2].t[2]": {
-      "h": "b2e80c2d5595",
-      "t": "，也可以将摄像头画面作为静态图片分享给视觉模型；ChatGPT 则在 Plus 版中提供实时视频功能。在手机上，只有手机能连接到服务器时，才能通过浏览器使用 Open WebUI。有些用户会通过 Tailscale 连接，也有人觉得在 iOS 上使用不太方便。"
+      "h": "0b77c768eda3",
+      "t": "，也可以将摄像头画面作为静态图片分享给视觉模型；ChatGPT 则在 Plus 版中提供实时视频功能。有些用户会使用 Tailscale 从手机连接到他们自己的 Open WebUI 服务器。"
     },
     "rev:open-webui:story:extra-setup.credit[0]": {
       "h": "949b2bad4e06",
@@ -569,8 +569,8 @@
       "t": "在 ChatGPT 中，通话时使用实时视频需要 Plus。Open WebUI 可以将摄像头画面作为静态图片分享给视觉模型。"
     },
     "rev:open-webui:note:phone": {
-      "h": "44fcc9e9368e",
-      "t": "ChatGPT 提供 iPhone 和 Android 应用。如果手机能访问你的服务器，Open WebUI 就能在手机浏览器中打开。"
+      "h": "7dfab90dd2bd",
+      "t": "ChatGPT 提供 iPhone 和 Android 应用。Get 安装的 Open WebUI 版本仅在你的电脑上打开。手机浏览器可以连接到你运行的独立服务器。"
     },
     "rev:open-webui:note:group-chats": {
       "h": "cb2c9d147ee5",

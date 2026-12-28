@@ -648,6 +648,10 @@
       "h": "86ea9fa7d2af",
       "t": "صورة Google Docs: فقط بعض الخطط المدفوعة لديها مكالمات الفيديو."
     },
+    "orig:google-docs:win.alt": {
+      "h": "a90ef7064797",
+      "t": "مستندات Google مع برنامج مصوّر لعطلة نهاية الأسبوع وجدول للخطط"
+    },
     "orig:google-docs:plans": {
       "h": "16f582beadb4",
       "t": "**Google Docs مجاني مع حساب Google.** تحتاج بعض الميزات، ومنها Gemini، إلى خطة مدفوعة تشمل أيضًا تطبيقات Google الأخرى للعمل. تم التحقق في ديسمبر 2026."
@@ -655,10 +659,6 @@
     "orig:google-docs:guideLink": {
       "h": "5841f64642e9",
       "t": "قارن بدائل Google Docs المجانية"
-    },
-    "orig:google-docs:win.alt": {
-      "h": "3d60dfe020c5",
-      "t": "صفحة في Google Docs بجانب خيارَي الصفحات وبلا صفحات"
     },
     "orig:google-docs:slides[0].alt": {
       "h": "3d60dfe020c5",

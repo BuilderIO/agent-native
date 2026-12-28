@@ -7,10 +7,10 @@ export const googleDocs: OriginalGuide = {
   name: "Google Docs",
   icon: "/store-preview/brands/google-docs.png",
   window: {
-    src: "/store-preview/guides/google-docs/editor-google-docs.webp",
-    width: 1368,
-    height: 1000,
-    alt: "A Google Docs page beside the choice between Pages and Pageless",
+    src: "/store-preview/guides/google-docs/docs-picture-1228.png",
+    width: 3172,
+    height: 1510,
+    alt: "Google Docs with an illustrated weekend itinerary and a table of plans",
   },
   slides: [
     {

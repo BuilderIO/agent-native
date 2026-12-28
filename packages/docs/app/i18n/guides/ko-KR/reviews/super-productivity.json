@@ -65,8 +65,8 @@
       "t": "**추가 비용이 전혀 없습니다.** 유료 버전이나 광고, 계정이 필요 없고 작업마다 알림 시간을 설정할 수 있습니다. Todoist 무료 플랜은 시간이 설정된 모든 작업에 알림 설정 하나를 적용하며, 작업별로 따로 설정하려면 Pro가 필요합니다."
     },
     "rev:super-productivity:v.good[3]": {
-      "h": "41337af41426",
-      "t": "**Todoist 전용 가져오기 기능이 있습니다.** 프로젝트, 작업, 라벨, 마감일을 가져올 수 있고 대부분의 영어 반복 작업은 반복 설정이 유지됩니다. 섹션, 미리 알림, 완료한 작업은 가져오지 않으므로 Todoist를 해지하기 전에 프로젝트 한두 개를 확인해 보세요."
+      "h": "aef2cdd4c884",
+      "t": "**Todoist에서 가져오려면 공식 Mac 앱을 사용하세요.** 가져오기 기능은 스토어 버전에서 열리지 않았습니다. 프로젝트, 작업, 라벨, 마감일을 가져올 수 있고 대부분의 영어 반복 작업은 반복 설정이 유지됩니다. 섹션, 미리 알림, 완료한 작업은 가져오지 않으므로 Todoist를 해지하기 전에 프로젝트 한두 개를 확인해 보세요."
     },
     "rev:super-productivity:v.bad[0]": {
       "h": "bed6e3ebaad4",
@@ -89,16 +89,16 @@
       "t": "Super Productivity의 Today 화면에 있는 임의로 만든 작업 세 개. Draft field report의 세부 정보 패널을 열어 우선순위를 High로 설정한 다음 None으로 되돌리고 패널을 닫습니다."
     },
     "rev:super-productivity:method[0][0]": {
-      "h": "cc08fee1bdc2",
-      "t": "Super Productivity에 대한 설명은 가이드, Agent-Native 로컬 빌드 노트, Linux 앱 스토어, Bluesky, Mac App Store의 사용자 의견을 바탕으로 작성했습니다. 실제 Todoist 계정을 옮겨 보지는 않았습니다."
+      "h": "d1c1295e38d2",
+      "t": "Todoist의 테스트 프로젝트를 공식 Super Productivity 20.3.2 Mac 앱으로 가져왔습니다. Agent-Native Desktop 0.2.2439에서 두 가져오기 도구를 모두 사용해 보고 어떤 플러그인이 설치되었는지 확인했습니다. 또한 앱 가이드, Agent-Native 로컬 빌드 노트, Linux 앱 스토어, Bluesky, Lemmy, Mac App Store의 사용자 리포트를 활용했습니다."
     },
     "rev:super-productivity:compat.heading": {
       "h": "c679699442dc",
       "t": "Todoist 작업을 Super Productivity로 가져올 수 있나요?"
     },
     "rev:super-productivity:compat.body": {
-      "h": "d1a5d055b9bb",
-      "t": "가져오기 기능을 사용하려면 Todoist 설정에서 복사한 키로 계정에 연결해야 합니다. **이 키는 비밀번호처럼 취급하세요.**\n\nSuper Productivity는 항목을 추가하기 전에 가져올 내용을 보여 줍니다."
+      "h": "223893964ed4",
+      "t": "공식 Mac 앱에서 가져오기 기능을 사용하려면 Todoist 설정에서 복사한 키로 계정에 연결해야 합니다. **이 키는 비밀번호처럼 취급하세요.**\n\nSuper Productivity는 항목을 추가하기 전에 가져올 내용을 보여 줍니다."
     },
     "rev:super-productivity:compat.evidence": {
       "h": "ec2e2d8646d8",
@@ -109,8 +109,8 @@
       "t": "가져오는 항목"
     },
     "rev:super-productivity:compat.table.takeaway": {
-      "h": "ea7077a3312d",
-      "t": "섹션, 리마인더, 첨부 파일, 완료된 작업, 하위 작업 레이블은 가져오기 과정에서 남으며, Todoist CSV 파일은 읽을 수 없습니다."
+      "h": "6af26e243880",
+      "t": "**이 결과는 공식 Mac 앱 기준입니다.** 받기로 설치한 버전은 Todoist 또는 Microsoft To Do 가져오기 기능을 열 수 없었습니다."
     },
     "rev:super-productivity:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -133,16 +133,16 @@
       "t": "대부분 반복 유지"
     },
     "rev:super-productivity:compat.table.row[1].c[1]": {
-      "h": "577bca90454b",
-      "t": "영어 반복 작업에 관한 내용입니다. Todoist 계정으로는 확인하지 않았습니다."
+      "h": "786089421145",
+      "t": "저희 반복 작업은 일정을 유지했습니다. 가져오기 도구 가이드는 영어로 작성된 반복을 다룹니다."
     },
     "rev:super-productivity:compat.table.row[2].c[0]": {
-      "h": "80259beac1fb",
-      "t": "가져오기 안내서에 있음"
+      "h": "75854e7c18ea",
+      "t": "공식 Mac 앱에서 가져옴"
     },
     "rev:super-productivity:compat.table.row[2].c[1]": {
-      "h": "866dda2052a8",
-      "t": "실제 계정을 이전해 보지는 않았습니다. 이전되는 항목 목록은 Super Productivity 가이드를 바탕으로 작성했습니다."
+      "h": "8f4cd5173743",
+      "t": "Super Productivity는 마감일, 반복 일정, 메모를 포함하여 저희의 작업 6개와 하위 작업 1개를 가져왔습니다."
     },
     "rev:super-productivity:story:plan-a-day.heading": {
       "h": "400d67bba585",
@@ -205,8 +205,8 @@
       "t": "Super Productivity는 인터넷 없이 작동하나요?"
     },
     "rev:super-productivity:qa[1][1]": {
-      "h": "738ba5787531",
-      "t": "**네.** 데스크톱 앱은 작업을 컴퓨터에 저장하며, GitHub 같은 서비스의 작업을 가져오거나 동기화할 때만 인터넷 연결이 필요합니다."
+      "h": "392491fb959f",
+      "t": "**네.** 오프라인에서 하루를 계획하고 시간을 추적할 수 있습니다. 공식 앱은 GitHub 이슈를 동기화하거나 가져올 때만 인터넷 연결이 필요합니다."
     },
     "rev:super-productivity:qa[1][2]": {
       "h": "ec018a238ea7",
@@ -217,8 +217,8 @@
       "t": "Super Productivity는 Jira와 GitHub를 지원하나요?"
     },
     "rev:super-productivity:qa[2][1]": {
-      "h": "076647e4f9be",
-      "t": "**네.** Jira, GitHub 및 비슷한 여러 추적 도구에서 이슈를 가져올 수 있고, 기록한 시간을 Jira에 다시 기록할 수 있다는 사용자 의견도 있습니다."
+      "h": "6b84dd8a131b",
+      "t": "**GitHub의 경우 공식 앱을 사용하세요.** 스토어 버전에는 해당 플러그인이 없습니다. 사용자에 따르면 공식 앱에서 기록한 시간을 Jira에 다시 기록할 수 있습니다. 스토어 버전에서는 Jira를 테스트하지 않았습니다."
     },
     "rev:super-productivity:qa[2][2]": {
       "h": "0b231b93ddc4",
@@ -277,8 +277,8 @@
       "t": "Super Productivity의 iPhone 위젯은 2026년 12월에 출시되었습니다."
     },
     "rev:super-productivity:note:import": {
-      "h": "e4c62805c0cc",
-      "t": "Todoist는 CSV 파일과 Microsoft To Do 목록을 엽니다. Super Productivity도 Todoist에서 가져올 수 있습니다."
+      "h": "50c8813264eb",
+      "t": "Todoist는 CSV 파일과 Microsoft To Do 목록을 엽니다. Super Productivity의 공식 Mac 앱은 Todoist 작업을 가져왔습니다. 스토어 버전에서는 두 가져오기 도구 모두 열리지 않았습니다."
     },
     "orig:todoist:plans": {
       "h": "a02571f881b4",
@@ -305,8 +305,8 @@
       "t": "Jira나 GitHub의 이슈를 중심으로 하루 일정을 짤 수 있나요?"
     },
     "rev:super-productivity:story:integrations-and-focus.b[0].t[0]": {
-      "h": "c97f5441741d",
-      "t": "**이슈를 작업 목록으로 가져와 시간 제한 세션으로 처리할 수 있습니다.** 켜세요 "
+      "h": "2990f8b7db0f",
+      "t": "**GitHub 이슈는 공식 앱을 사용하세요.** 스토어 버전에는 GitHub 플러그인이 없습니다. 켜세요 "
     },
     "rev:super-productivity:story:integrations-and-focus.b[0].t[1]": {
       "h": "047cfdebdd83",
@@ -325,8 +325,8 @@
       "t": "에서는 Todoist가 Pro 기능으로 제공하는 기본 캘린더를 사용할 수 있습니다."
     },
     "rev:super-productivity:story:integrations-and-focus.b[1].t[0]": {
-      "h": "d833039be85e",
-      "t": "날짜를 입력할 때 Super Productivity는 “every friday”나 “next tuesday 10am” 같은 문구를 이해하지만, 앞에 @를 붙여야 합니다. 또한 "
+      "h": "2d2876e0be69",
+      "t": "날짜를 입력할 때 Super Productivity는 “every friday”나 “next tuesday 10am” 같은 문구를 이해하지만, 앞에 @를 붙여야 합니다. 공식 앱은 또한 "
     },
     "rev:super-productivity:story:integrations-and-focus.b[1].t[1]": {
       "h": "1d85814fcc90",

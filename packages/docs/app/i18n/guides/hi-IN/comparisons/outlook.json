@@ -61,12 +61,8 @@
       "t": "Outlook छोड़ने से आप क्या छोड़ते हैं?"
     },
     "alt:outlook:orig.rev.qa[0].a": {
-      "h": "36ee908fa74d",
-      "t": "**ज़्यादातर वे शॉर्टकट जो क्लिक बचाते हैं।** MailCraft में Quick Steps नहीं हैं, इसलिए एक क्लिक से किया जाने वाला काम कई हो जाता है, और हमें Thunderbird में भी कोई एक-क्लिक समकक्ष नहीं मिला। MailCraft में कोई स्वचालित Focused Inbox नहीं है, और Thunderbird आपके स्वयं के सेट किए फ़िल्टर पर निर्भर करता है। स्विच करने से पहले उन कामों को कुछ दिनों तक हाथ से आज़माएँ।"
-    },
-    "alt:outlook:orig.rev.qa[0].sources[0]": {
-      "h": "33c0973e5020",
-      "t": "MailCraft की गुम सुविधाओं की सूची"
+      "h": "48cb2f5e4c3f",
+      "t": "**ज़्यादातर वे शॉर्टकट जो क्लिक बचाते हैं।** MailCraft में Quick Steps नहीं हैं। Thunderbird में, Quick Steps ऐड-ऑन आपको एक क्लिक में संदेश कॉपी करने और आर्काइव करने जैसी कार्रवाइयों को संयोजित करने देता है। हमने ऐड-ऑन आज़माकर नहीं देखा है। MailCraft में कोई स्वचालित Focused Inbox नहीं है, और Thunderbird आपके स्वयं के सेट किए फ़िल्टर पर निर्भर करता है। स्विच करने से पहले उन कामों को कुछ दिनों तक हाथ से आज़माएँ।"
     },
     "alt:outlook:orig.rev.qa[1].q": {
       "h": "220ada3e8f8a",
@@ -607,6 +603,14 @@
     "gr:alternatives/outlook:Microsoft Outlook:Compatibility.st": {
       "h": "6cd49c0652e4",
       "t": "अभी परीक्षण नहीं हो सकता"
+    },
+    "alt:outlook:orig.rev.qa[0].sources[1]": {
+      "h": "33c0973e5020",
+      "t": "MailCraft की गुम सुविधाओं की सूची"
+    },
+    "alt:outlook:orig.rev.qa[0].sources[0]": {
+      "h": "fc263971e9d7",
+      "t": "Thunderbird के लिए Quick Steps"
     }
   }
 }

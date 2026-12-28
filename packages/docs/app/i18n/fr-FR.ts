@@ -4854,6 +4854,26 @@ const frFR = {
     otherFilesCount:
       "{{passed}} fichiers différents sur {{total}} · Ouverture uniquement",
     fileCount: "{{passed}} fichiers sur {{total}}",
+    saveProjectCount:
+      "{{passed}} projets sur {{total}}, fidélité d’enregistrement uniquement",
+    openFormatCount:
+      "{{passed}} sur {{total}} · ouverture de fichiers {{format}} uniquement",
+    otherFormatCount:
+      "{{passed}} autres fichiers {{format}} sur {{total}}, ouverture uniquement",
+    themeColorCount:
+      "{{passed}} thèmes sur {{total}}, couleurs enregistrées uniquement",
+    chatJsonCount:
+      "{{passed}} discussions sur {{total}}, import JSON uniquement",
+    blankLineCount:
+      "{{passed}} projets sur {{total}}, enregistrement exact des lignes vides uniquement",
+    skillFileCount:
+      "{{passed}} fichiers de compétences sur {{total}}, ouverture uniquement",
+    markdownTextCount:
+      "{{passed}} fichiers Markdown sur {{total}}, texte uniquement",
+    markdownIndexCount:
+      "{{passed}} fichiers Markdown sur {{total}}, indexation uniquement",
+    separateFileTest:
+      "Ce test séparé ne compte pas dans la note globale ni dans les classements.",
     quickTake: "En bref",
     bookmarkCount: "{{passed}} favoris sur {{total}}",
     notYetGraded: "Pas encore noté",

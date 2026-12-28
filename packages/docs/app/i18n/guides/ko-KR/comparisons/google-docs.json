@@ -648,6 +648,10 @@
       "h": "86ea9fa7d2af",
       "t": "Google Docs 사진: 영상 통화는 일부 유료 요금제에만 있어요."
     },
+    "orig:google-docs:win.alt": {
+      "h": "a90ef7064797",
+      "t": "주말 여행 일정 그림과 계획표가 있는 Google Docs 문서"
+    },
     "orig:google-docs:plans": {
       "h": "16f582beadb4",
       "t": "**Google Docs는 Google 계정이 있으면 무료로 사용할 수 있습니다.** Gemini를 포함한 일부 기능은 유료 요금제가 필요하며, 이 요금제로 Google의 다른 업무용 앱도 이용할 수 있습니다. 2026년 12월 확인."
@@ -655,10 +659,6 @@
     "orig:google-docs:guideLink": {
       "h": "5841f64642e9",
       "t": "무료 Google Docs 대안 비교"
-    },
-    "orig:google-docs:win.alt": {
-      "h": "3d60dfe020c5",
-      "t": "Google Docs 페이지 옆에 표시된 페이지 및 페이지 없음 선택 옵션"
     },
     "orig:google-docs:slides[0].alt": {
       "h": "3d60dfe020c5",

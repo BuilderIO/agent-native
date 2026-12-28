@@ -63,7 +63,7 @@ export const vikunja: AppGuide = {
     table: {
       rowLabel: "What you bring",
       takeaway:
-        "A repeating deadline disappeared without warning in our two-row sample. We haven’t tried a direct transfer or a CSV exported by Todoist itself.",
+        "**Check dates and priorities before relying on a CSV import.** Only two of our six due dates survived, and priorities were reversed.",
       columns: ["Result", "What to expect"],
       rows: [
         {
@@ -71,22 +71,22 @@ export const vikunja: AppGuide = {
           cells: [
             {
               status: "verified",
-              text: "Listed in its import guide",
-              source: "https://vikunja.io/help/import-and-export/",
+              text: "Setup required",
+              source: "https://vikunja.io/docs/setup-todoist-migration/",
             },
-            "Todoist is listed among Vikunja’s import options in its guide. No Todoist account was connected here.",
+            "On a self-hosted server, Vikunja’s Todoist importer is off by default. The server administrator needs to register it with Todoist and enable it. We didn’t try this route.",
           ],
         },
         {
           app: "CSV in Todoist’s layout",
           cells: [
-            { status: "partial", text: "Works after column mapping" },
-            "Choosing the title and due-date columns and leaving priority blank preserved both task names and the ordinary date. @Rooms stayed in the title, and **“every Friday” lost both the date and the repeat**.",
+            { status: "partial", text: "Some dates lost" },
+            "In a separate two-row sample, choosing the title and due-date columns and leaving priority blank preserved both task names and the ordinary date. @Rooms stayed in the title, and **“every Friday” lost both the date and the repeat**.",
           ],
         },
       ],
     },
-    body: "**Set the columns yourself when importing a Todoist-style CSV.** Vikunja’s default mapping can turn rows into untitled, urgent tasks without dates, and we haven’t tested a file exported directly from Todoist.",
+    body: "**Seven tasks became eleven rows** when we imported a Todoist CSV. Even after we matched the columns, the subtask lost its link to its parent.",
     evidence: {
       label: "Vikunja’s import and export guide",
       href: "https://vikunja.io/help/import-and-export/",
@@ -95,7 +95,7 @@ export const vikunja: AppGuide = {
   takeaway:
     "**Choose Vikunja if you share projects and someone can run a server, or you’ll pay €10 a month to share with your household on its hosting.** Stay with Todoist if you live on your phone, rely on dates like “every third Friday”, or want to start free with nothing to set up.",
   feedback:
-    "We used Vikunja 2.9.1 in a browser on a Mac, on our own local copy with throwaway accounts and made-up tasks, including sharing a project with a second local account and creating a share link. We haven’t tried team sharing, the paid hosting, a real Todoist account, email reminders or the phone apps. What we say about those comes from Vikunja’s own pages. The CSV file was two rows we made in Todoist’s layout, not a file saved by Todoist.",
+    "We used Vikunja 2.9.1 in a browser on a Mac, on our own local copy with throwaway accounts and made-up tasks, including sharing a project with a second local account and creating a share link. We tried a two-row sample and a CSV exported from Todoist. We used the maker’s documentation for direct import, paid hosting, email reminders and mobile apps.",
   original: "todoist",
   studies: {},
   stories: [
@@ -289,6 +289,6 @@ export const vikunja: AppGuide = {
     subtasks: "In Vikunja, a subtask is a separate task linked to its parent.",
     "saved-filters": "Todoist’s free plan saves three.",
     import:
-      "Todoist opens CSV files and Microsoft To Do lists. Vikunja offers imports from Todoist, Trello, TickTick and others. In a two-row CSV made in Todoist’s layout, Vikunja’s own column choices would have given two untitled tasks without dates. After we set the title and due date columns in the app and left priority out, both names and the plain date arrived, a label written as @Rooms stayed in the title, and “every Friday” arrived with no date, no repeat and no warning.",
+      "Todoist accepts CSV files and Microsoft To Do lists. On a self-hosted server, Vikunja’s Todoist importer is off by default. The server administrator needs to register it with Todoist and enable it. Vikunja imported our Todoist CSV but lost four due dates and reversed priorities.",
   },
 };

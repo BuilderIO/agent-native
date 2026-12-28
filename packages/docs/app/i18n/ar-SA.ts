@@ -4704,6 +4704,19 @@ const arSA = {
     openingCount: "{{passed}} من {{total}} ملفًا · الفتح فقط",
     otherFilesCount: "{{passed}} من {{total}} ملفًا مختلفًا · الفتح فقط",
     fileCount: "{{passed}} من {{total}} ملفًا",
+    saveProjectCount: "{{passed}} من {{total}} مشاريع، دقة الحفظ فقط",
+    openFormatCount: "{{passed}} من {{total}} · فتح ملفات {{format}} فقط",
+    otherFormatCount:
+      "{{passed}} من {{total}} ملفات {{format}} مختلفة، الفتح فقط",
+    themeColorCount: "{{passed}} من {{total}} سمات، الألوان المحفوظة فقط",
+    chatJsonCount: "{{passed}} من {{total}} محادثات، استيراد JSON فقط",
+    blankLineCount:
+      "{{passed}} من {{total}} مشاريع، حفظ الأسطر الفارغة بدقة فقط",
+    skillFileCount: "{{passed}} من {{total}} ملفات مهارات، الفتح فقط",
+    markdownTextCount: "{{passed}} من {{total}} ملفات Markdown، النص فقط",
+    markdownIndexCount: "{{passed}} من {{total}} ملفات Markdown، الفهرسة فقط",
+    separateFileTest:
+      "لا يُحتسب هذا الاختبار المنفصل ضمن التقييم العام أو الترتيب.",
     quickTake: "خلاصة سريعة",
     bookmarkCount: "{{passed}} من {{total}} إشارة مرجعية",
     notYetGraded: "لم يُقيَّم بعد",

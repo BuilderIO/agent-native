@@ -5,12 +5,12 @@
       "t": "**O Manus pode transformar um briefing em um deck de slides pronto.** Com OpenClaw ou Hermes Agent, espere terminar o layout você mesmo."
     },
     "alt:manus:quickTake": {
-      "h": "6feafcf825d1",
-      "t": "**Manus** para slides hospedados apresentáveis sem configuração. **Hermes Agent** se você mesmo rodará agendamentos e apps de chat. **OpenClaw** para tarefas recorrentes baratas na sua máquina."
+      "h": "d7f0ee47e893",
+      "t": "**Manus** para slides hospedados apresentáveis sem configuração. **Hermes Agent** se você mesmo rodará agendamentos e apps de chat. **OpenClaw** para arquivos locais e memória que você mesmo pode editar."
     },
     "alt:manus:overview": {
-      "h": "42053d4035a4",
-      "t": "O Manus é a opção hospedada: ele funciona em um navegador na nuvem, você pode acompanhar ou assumir o controle e editar os slides antes de baixá-los. O Hermes Agent e o OpenClaw rodam no computador que você escolher, então qualquer tarefa programada só acontece enquanto essa máquina estiver ligada.\n\nNo dia a dia, o que muda é quem mantém a máquina ligada, quem paga pelo modelo e quanto da configuração fica por sua conta."
+      "h": "4d0f6f8d8479",
+      "t": "O Manus é a opção hospedada: ele funciona em um navegador na nuvem, você pode acompanhar ou assumir o controle e editar os slides antes de baixá-los. O Hermes Agent e o OpenClaw rodam no computador que você escolher. Tarefas agendadas e conexões com apps de chat não estão disponíveis na versão do OpenClaw que você recebe no Agent-Native.\n\nNo dia a dia, o que muda é quem mantém a máquina ligada, quem paga pelo modelo e quanto da configuração fica por sua conta."
     },
     "alt:manus:orig.intro": {
       "h": "d7ffc49db094",
@@ -181,8 +181,8 @@
       "t": "Hermes Agent sobre automação do navegador"
     },
     "alt:manus:app:openclaw.intro": {
-      "h": "2ee3515c987b",
-      "t": "O OpenClaw é um assistente de código aberto que você executa por conta própria, **feito para pequenas tarefas recorrentes e arquivos de memória que você pode editar**."
+      "h": "f746125f81ab",
+      "t": "O OpenClaw é um assistente de código aberto que você executa por conta própria. **Você pode ler e editar seus arquivos de memória.** Seu próprio download também suporta tarefas agendadas."
     },
     "alt:manus:app:openclaw.slides[0].alt": {
       "h": "52395d45a112",
@@ -401,8 +401,8 @@
       "t": "O Manus pode pesquisar um assunto, transformar os resultados em slides ou em um site e hospedar o trabalho pronto. O OpenClaw e o Hermes Agent podem criar os arquivos, mas você termina o layout em outro editor. Os dois podem usar um modelo no seu próprio computador.\n\n**Para receber um relatório no chat todas as manhãs**, você precisa de um computador que fique ligado e do Hermes Agent dos próprios criadores ou da versão completa do OpenClaw. A versão do OpenClaw instalada pelo Agent-Native funciona quando solicitada e não inclui agendamentos nem apps de chat."
     },
     "cmp:manus:takeaway": {
-      "h": "badbe99df614",
-      "t": "**Mude primeiro para o Hermes Agent** se você quer instalá-lo por conta própria e ter agendamentos e apps de chat incluídos desde o início, um modelo no seu próprio computador ou uma forma de importar uma configuração existente do OpenClaw.\n\n**Mude para o OpenClaw** se você se sente à vontade configurando software, quer tarefas recorrentes pequenas feitas por pouco custo ou precisa que o modelo e os arquivos fiquem na sua própria máquina. A versão Agent-Native que oferecemos é mais simples, com agendamentos e apps de chat desativados.\n\n**Fique com o Manus** se você quer relatórios, slides ou sites bem-acabados sem configuração, ou um trabalho que continua depois que você fecha o laptop.\n\n**Ambas as opções executadas por você evitam o sistema de créditos do Manus**, permitindo pagar diretamente a um provedor de modelo ou executar um modelo aberto localmente sem taxa por solicitação."
+      "h": "be15f190966c",
+      "t": "**Mude primeiro para o Hermes Agent** se você quer instalá-lo por conta própria e ter agendamentos e apps de chat incluídos desde o início, um modelo no seu próprio computador ou uma forma de importar uma configuração existente do OpenClaw.\n\n**Mude para o OpenClaw** se você quer manter seu modelo e arquivos na sua própria máquina. Para tarefas recorrentes ou conexões com apps de chat, use o download próprio do OpenClaw.\n\n**Fique com o Manus** se você quer relatórios, slides ou sites bem-acabados sem configuração, ou um trabalho que continua depois que você fecha o laptop.\n\n**Ambas as opções executadas por você evitam o sistema de créditos do Manus**, permitindo pagar diretamente a um provedor de modelo ou executar um modelo aberto localmente sem taxa por solicitação."
     },
     "cmp:manus:method": {
       "h": "1740d9737edf",

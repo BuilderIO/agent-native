@@ -525,8 +525,8 @@
       "t": "لا تنتقل معه"
     },
     "alt:vs-code:compat.table.row[1].c[2]": {
-      "h": "9bef0fa1485d",
-      "t": "يستورد Zed الخط وحجم علامات التبويب وخيارات التنسيق عند الإعداد. **لن تنتقل الإضافات والاختصارات المخصّصة معه**."
+      "h": "df41307b49da",
+      "t": "استورد Zed الخط وحجمه وعرض علامة الجدولة والحفظ التلقائي وحجم خط الطرفية. **أعد ضبط اختصاراتك المخصصة.** لا تنتقل إضافات VS Code."
     },
     "alt:vs-code:compat.table.row[2].c[0]": {
       "h": "ea19ed8c6033",
@@ -761,8 +761,8 @@
       "t": "تتيح لك VS Code وVS Code (OSS) وZed اختيار ملفين لمقارنة الاختلافات بينهما. وفي Cursor، استخدم أمر Compare Active File With… المدمج."
     },
     "cmp:vs-code:row:extensions.note": {
-      "h": "1280a39c7e3e",
-      "t": "لدى VS Code أكبر كتالوج بفارق واضح. يستخدم VS Code (OSS) كتالوجًا أصغر يُسمى Open VSX، وكذلك Cursor. ولدى Zed كتالوجه الخاص. طلب منا Cursor تسجيل الدخول للبحث. تمكنا من تثبيت Python وJupyter وVim وCline وhttpYac عبر المعرّف دون تسجيل الدخول، لكن Cursor لم يعثر على Live Share أو إضافة C/C++ من Microsoft بهذه الطريقة."
+      "h": "f66b9f1988bd",
+      "t": "لدى VS Code أكبر كتالوج بفارق واضح. يستخدم VS Code (OSS) كتالوجًا أصغر يُسمى Open VSX، وكذلك Cursor. ولدى Zed كتالوجه الخاص. طلبت منا إحدى جلسات Cursor دون تسجيل الدخول تسجيل الدخول للبحث. ولم تُرجع جلسة أخرى أي نتائج لـ Python. تمكنا من تثبيت Python وJupyter وVim وCline وhttpYac عبر المعرّف دون تسجيل الدخول، لكن Cursor لم يعثر على Live Share أو إضافة C/C++ من Microsoft بهذه الطريقة."
     },
     "cmp:vs-code:row:panels.note": {
       "h": "d005645f757f",
@@ -777,8 +777,8 @@
       "t": "تتيح لك VS Code وZed تبديل النماذج. ولتقديم الاقتراحات في VS Code (OSS)، تدعم إضافة Twinny المجانية Mistral وDeepSeek وOpenRouter. يبدّل Cursor النماذج أيضًا، لكن استخدام نماذج شركات أخرى في وكيله يتطلب خطة شهرية بقيمة $30 أو أكثر في الخطط الفردية الجديدة، إضافةً إلى رسوم الاستخدام. وقد يفرض المزوّدون رسومًا على الاستخدام."
     },
     "cmp:vs-code:row:agents.note": {
-      "h": "865cd1aafce2",
-      "t": "تدعم VS Code وZed وCursor كلًا من Claude Code وCodex. يعرض Open VSX الإضافتين. ويثبّتهما VS Code (OSS) من Open VSX بدلًا من متجر Microsoft."
+      "h": "dc1e270c8089",
+      "t": "تدعم VS Code وZed وCursor كلًا من Claude Code وCodex. في VS Code، حرّر Codex الملفات وشغّل الأوامر دون تسجيل الدخول بعد تهيئة نموذج Ollama محلي ودليل نماذج مخصص. يعرض Open VSX الإضافتين. ويثبّتهما VS Code (OSS) من Open VSX بدلًا من متجر Microsoft."
     },
     "cmp:vs-code:row:parallel.note": {
       "h": "767026dcd7b4",
@@ -809,8 +809,8 @@
       "t": "يفتح Zed المشاريع الموجودة على جهاز آخر من تطبيق سطح المكتب. يعمل VS Code (OSS) على ذلك الجهاز، وتتصل به عبر المتصفح. ويتصل Cursor عبر SSH من تطبيق سطح المكتب."
     },
     "cmp:vs-code:row:collab.note": {
-      "h": "c146350c93c7",
-      "t": "يتضمن Zed التعاون المباشر. يستخدم المتعاونون في VS Code إضافة Live Share المجانية من Microsoft. يشرح دليل Coder لـ VS Code (OSS) كيفية إعداد code-server لاستخدام CodeTogether. تستمر الجلسات المجانية حتى ساعة واحدة. ويمكن لـ Cursor استخدام Open Collaboration Tools، وخادمه العام مخصص للتجارب ومشاريع المصدر المفتوح."
+      "h": "7219a9c04e03",
+      "t": "يتضمن Zed التعاون المباشر. يستخدم المتعاونون في VS Code إضافة Live Share المجانية من Microsoft. في VS Code (OSS)، تم تثبيت Open Collaboration Tools وعرضت بدء جلسة بدون حساب. لم نجرب التحرير معًا. ويمكن لـ Cursor استخدام Open Collaboration Tools، وخادمه العام مخصص للتجارب ومشاريع المصدر المفتوح."
     },
     "cmp:vs-code:row:vim.note": {
       "h": "98b937b0a6df",

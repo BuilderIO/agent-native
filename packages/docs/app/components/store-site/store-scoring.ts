@@ -852,6 +852,7 @@ export function gradeCoverage(products: ProductGrades[]) {
     files: fileNotes(products),
     details: gradeDetails(products, shown),
     reasons: gradeReasons(products),
+    notes,
     note: [...new Set(notes.filter(Boolean))].join(" ") || undefined,
     unfinished: products.some((product) => overallValue(product).soFar)
       ? soFarNote

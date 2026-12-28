@@ -477,8 +477,8 @@
       "t": "DesignCraft では章をまとめて1冊の本にし、目次を作成できます。本全体を通した1つの索引は作成できません。"
     },
     "rev:designcraft:note:personalized-copies-from-a-spreadsheet": {
-      "h": "6b86c08e6ca9",
-      "t": "宛名差し込みの文書にはInDesignを使ってください。DesignCraftのWeb版では、Data Mergeで住所録を選択できませんでした。"
+      "h": "45e21744db44",
+      "t": "宛名差し込みの文書にはInDesignを使ってください。ここにインストールするバージョンのDesignCraftでは、Data Mergeは開きましたが住所録を選択できませんでした。"
     },
     "rev:designcraft:note:indesign-plug-ins-and-scripts": {
       "h": "2b589968304b",

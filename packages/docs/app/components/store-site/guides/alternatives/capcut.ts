@@ -40,7 +40,7 @@ export const capcutAlternatives: AlternativesGuide = {
         "**Exports finish quickly.** CapCut exported a one-minute video in under five seconds on a Mac, faster than the other four editors.",
       ],
       bad: [
-        "**A single Pro effect can hold up an export.** You can try paid tools while editing, but you must remove or replace them, or upgrade, before exporting. Some automatic caption options also require Pro.",
+        "**A single Pro effect can hold up an export.** You can try paid tools while editing, but you must remove or replace them, or upgrade, before exporting. On a Mac while signed out, CapCut generated captions for free but asked for Pro to export the video with them.",
         "**The desktop gallery is smaller.** It has CapCut’s official templates, while community templates stay on the phone app.",
       ],
       quotes: [
@@ -69,7 +69,7 @@ export const capcutAlternatives: AlternativesGuide = {
       questions: [
         {
           q: "Will a free 4K export have a watermark?",
-          a: "**It may, on the web.** CapCut says a free 4K web export can carry a watermark or a lower bit rate, and its desktop instructions don’t say which plan covers 4K.",
+          a: "**It may, on the web.** CapCut says a free 4K web export can carry a watermark or a lower bit rate, and its desktop instructions don’t say which plan covers 4K. While signed out, we exported a plain clip at 1080p and 4K on Mac without a watermark or end card.",
           sources: [
             [
               "CapCut on web exports",
@@ -83,7 +83,7 @@ export const capcutAlternatives: AlternativesGuide = {
         },
         {
           q: "How do I save just my captions?",
-          a: "**On desktop, open Export and look for Captions or Caption export.** Choose SRT if it’s available.\n\nThe options depend on your version and the kind of caption track you have.",
+          a: "**On desktop, open Export and look for Captions or Caption export.** When we chose SRT in CapCut 10.0.0 on Mac while signed out, it asked us to join Pro to export.\n\nThe options depend on your version and the kind of caption track you have.",
           sources: [
             [
               "CapCut’s subtitle guide",
@@ -491,7 +491,10 @@ export const capcutAlternatives: AlternativesGuide = {
           app: "Kdenlive",
           cells: [
             { status: "missing", text: "Can’t open the project" },
-            { status: "verified", text: "SRT import documented" },
+            {
+              status: "verified",
+              text: "Imported and exported all six captions",
+            },
             "Kdenlive can’t import CapCut projects as timelines; an unfinished edit has to be rebuilt from source clips.",
           ],
         },
@@ -519,7 +522,7 @@ export const capcutAlternatives: AlternativesGuide = {
       caption:
         "We couldn’t find 10 published CapCut projects with their original media and permission to reuse them. We made 10 in CapCut 10.0.0 with our own synthetic footage, sound and music. We fixed the files and checks before opening them in Concat 0.2.14. All 10 opened and kept our edit after we deleted the middle clip, saved and reopened. Seven passed every check. Two editable titles became smaller and heavier, and a hard cut replaced the Right Flick transition. We didn’t test sending projects back to CapCut.",
     },
-    body: "**CapCut’s desktop SRT export can leave out text overlays and some imported captions.** Choose SRT at export where it’s offered for automatic captions.\n\n**CapCut’s music license restricts reuse outside CapCut and TikTok.** Standard Sounds are limited to personal, noncommercial use, and Commercial Sounds need separate permission for other platforms, including YouTube.",
+    body: "**Check that you can export an SRT before you switch.** CapCut asked for Pro on Mac. Text overlays and some imported captions can be left out. Kdenlive kept the timing and line breaks in a separate, hand-written SRT file.\n\n**CapCut’s music license restricts reuse outside CapCut and TikTok.** Standard Sounds are limited to personal, noncommercial use, and Commercial Sounds need separate permission for other platforms, including YouTube.",
     evidence: {
       label: "How to save captions from CapCut",
       href: "https://www.capcut.com/resource/how-to-edit-subtitles-in-capcut",

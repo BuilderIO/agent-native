@@ -109,7 +109,8 @@ it("links the two Mac sync tests without displaying a second grade list", () => 
   // oracle-change: Linked tests are now scaled job by job and need the same jobs and close shared times.
   expect(extra?.linkThrough).toBeUndefined();
   expect(extra?.apart).toBeFalsy();
-  expect(speed("nextcloud")).toBeCloseTo(64.22762, 3);
+  // oracle-change: Nextcloud’s grade now comes from the Dec 28 test that also has Dropbox.
+  expect(speed("nextcloud")).toBeCloseTo(57.16197, 3);
   expect(page.score.performance).toBe(speed("syncthing"));
   expect(page.trials[0]?.runs.map((run) => run.app)).toEqual([
     "Syncthing",
@@ -120,7 +121,7 @@ it("links the two Mac sync tests without displaying a second grade list", () => 
     storeFieldwork("en-US", "dropbox")?.additionalTrials?.[0]?.runs.map(
       (run) => run.app,
     ),
-  ).toEqual(["Syncthing", "Nextcloud"]);
+  ).toEqual(["Syncthing", "Dropbox", "Nextcloud"]);
 });
 
 it("grades RustyFiles, muCommander and Finder on both pages", () => {
@@ -287,8 +288,8 @@ it("uses the same hosted inbox for Gmail and Mail and keeps Thunderbird’s sepa
   expect(reviewReport(review).score.performance).toBeCloseTo(90.8428, 4);
 });
 
-// oracle-change: One Mac test grades Excel, Calc and GenOffice Sheets, so the GridCraft and GenOffice pair is gone.
-it("grades the three Mac spreadsheet apps together and the Linux pair apart", () => {
+// oracle-change: One Mac test grades four spreadsheet apps, so only the Linux pair keeps scores of its own.
+it("grades the Mac spreadsheet apps together and the Linux pair apart", () => {
   const { trial } = excel;
   const linux = excel.additionalTrials?.find((t) => t.platform === "linux");
   assert(trial && linux);
@@ -300,9 +301,10 @@ it("grades the three Mac spreadsheet apps together and the Linux pair apart", ()
   expect(trial.runs.map((run) => run.app)).toEqual([
     "Microsoft Excel",
     "LibreOffice Calc",
+    "GridCraft",
     "GenOffice Sheets",
   ]);
-  expect(score(trial)).toEqual([79.7, 16.5, 40.7]);
+  expect(score(trial)).toEqual([79.7, 16.5, 39.2, 40.7]);
   const rows = render(<ApartGrades trial={linux} />).getAllByRole("listitem");
   score(linux).forEach((value, index) =>
     expect(rows[index]?.textContent).toContain(String(value)),

@@ -138,12 +138,12 @@
       "t": "**離線也守得住，而且可重貼。** 斷網時，同一段在 Linux 上逐字相同地出來。Ctrl+Alt+V 會再次貼上最後一次口述，每按一次貼一份。"
     },
     "alt:wispr-flow:app:hex.rev.bad[0]": {
-      "h": "abf539864bd0",
-      "t": "**它每次都把名字弄錯。** 我們的合成語音把 Priya 唸成 pree-ya，Hex 每次嘗試都寫出「Prior」的各種變體。把 Priya Nair 加進它的詞彙清單沒有改變重測結果。有些字還出現奇怪的大寫。"
+      "h": "26804420d4b7",
+      "t": "**它每次都把名字弄錯。** 我們的合成語音把 Priya 唸成 pree-ya，Hex 每次嘗試都寫出「Prior」的各種變體。把 Priya Nair 加進詞彙清單也沒有幫助。Hex 3.9.1 還提供選用的 Sound-alike vocabulary 設定，但我們尚未進行測試。"
     },
     "alt:wispr-flow:app:hex.rev.bad[1]": {
-      "h": "b9ca752bfcb3",
-      "t": "**口說的新段落停留在文字。** 「New paragraph」被打出來，而不是開啟新段落。"
+      "h": "b11a0f9c4450",
+      "t": "**Hex 在我們的測試中打出了「new paragraph」。**若要將這些文字轉換為換段，請在 Labs 中啟用 Spoken formatting。"
     },
     "alt:wispr-flow:app:hex.rev.bad[2]": {
       "h": "a7c8e4f0db64",
@@ -442,12 +442,12 @@
       "t": "Wispr Flow 永遠在雲端轉寫。Hex 第一次執行時下載模型，之後在本機轉寫。Handy 完全離線運作。OpenWhispr 的本機模型讓音訊留在你的裝置上，雲端模式是可選的。在我們的 Linux 測試中，每個免費應用程式離線都帶出與連線時相同的段落。"
     },
     "cmp:wispr-flow:row:cleanup.note": {
-      "h": "41da16f04864",
-      "t": "Wispr Flow 配合你的文字周圍的應用程式和文字框整理格式。Hex 在 Linux 口述時移除了「um」和「you know」，把「one thousand two hundred forty dollars」變成 $1,240，但口說的新段落指令停留在文字；在 Mac 檔案測試中，相同填充詞留著。Handy 在我們的 Linux 測試中移除了「um」但保留「you know」；同一錄音每次嘗試標點不同，最後句號缺失。OpenWhispr 的清理預設關閉，所以我們的 Linux 測試中「um」和「you know」留著；標點有出現，但一句在錯誤位置斷開。"
+      "h": "059eb6bc1316",
+      "t": "Wispr Flow 配合你的文字周圍的應用程式和文字框整理格式。Hex 在 Linux 口述時移除了「um」和「you know」，把「one thousand two hundred forty dollars」變成 $1,240，但它打出了「new paragraph」字樣。Hex 3.9.1 在 Labs 中提供 Spoken formatting 開關，預設為關閉。在 Mac 檔案測試中，相同填充詞留著。Handy 在我們的 Linux 測試中移除了「um」但保留「you know」；同一錄音每次嘗試標點不同，最後句號缺失。OpenWhispr 的清理預設關閉，所以我們的 Linux 測試中「um」和「you know」留著；標點有出現，但一句在錯誤位置斷開。"
     },
     "cmp:wispr-flow:row:vocabulary.note": {
-      "h": "87e792b6fce4",
-      "t": "Wispr Flow 可以自動把你修正的字加進它的字典。Hex 有詞彙清單；把 Priya Nair 加進去沒有改變我們的 Linux 重測，那裡合成語音的發音仍出錯。Handy 有自訂詞彙清單；把 Priya Nair 加進去在我們的 Linux 重測中也沒有修正名字。OpenWhispr 有字典，但製作方表示預設的 Ribbon 1 模型無法用於口述，所以新增的字沒有改變我們的結果。"
+      "h": "9d9a0b2d4e2b",
+      "t": "Wispr Flow 可以自動把你修正的字加進它的字典。將 Priya Nair 加入 Hex 的詞彙清單並未修復在 Linux 上的名字問題。其選用的 Sound-alike vocabulary 設定預設為關閉，我們尚未對此進行測試。Handy 有自訂詞彙清單；把 Priya Nair 加進去在我們的 Linux 重測中也沒有修正名字。OpenWhispr 有字典，但製作方表示預設的 Ribbon 1 模型無法用於口述，所以新增的字沒有改變我們的結果。"
     },
     "cmp:wispr-flow:row:translate.note": {
       "h": "e113eafb39a5",
@@ -482,8 +482,8 @@
       "t": "**它貼在游標處並移除我們的填充詞。** 在我們的 Linux 測試中，Hex 在空白文件和未傳送草稿中送出文字，移除「um」和「you know」，離線一樣繼續運作。"
     },
     "cmp:wispr-flow:fb[1].miss": {
-      "h": "c77743198fda",
-      "t": "**在 Linux 上它每次都弄錯了名字。** 我們的合成語音把 Priya 讀作 pree-ya，將該名字加入其詞彙表也毫無改變，口頭說出的新段落仍以文字形式保留。"
+      "h": "0a08d18cf72b",
+      "t": "**Hex 在 Linux 上聽錯了 Priya**，即使詞彙表中已有該名字。我們尚未確認其選用的 sound-alike matching 是否有幫助。"
     },
     "cmp:wispr-flow:fb[1].take": {
       "h": "d5cb569f5a9d",

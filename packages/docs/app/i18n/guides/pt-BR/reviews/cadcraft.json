@@ -381,8 +381,8 @@
       "t": "GitHub, 2026, sobre reduzir o zoom"
     },
     "rev:cadcraft:note:dwg-files": {
-      "h": "89654484b4f9",
-      "t": "Nenhum dos dois arquivos DWG abriu aqui. O aplicativo para desktop oferece suporte a DWG, mas o salvamento pode remover objetos."
+      "h": "432fa337cf37",
+      "t": "O aplicativo web do CADCraft precisa de DXF. O aplicativo de desktop separado abriu os dois arquivos DWG, mas avisou que havia ignorado uma tabela de dados. Salvar em DWG também pode causar perda de objetos."
     },
     "rev:cadcraft:note:hatches": {
       "h": "65ed9998c4a9",
@@ -393,8 +393,8 @@
       "t": "Não é possível ver uma prévia da posição final de tabulações, recuos ou colunas enquanto você digita."
     },
     "rev:cadcraft:note:linked-tables": {
-      "h": "3cf88fa169f3",
-      "t": "A versão para desktop só vincula arquivos CSV. Não é possível vincular um intervalo de células do Excel nem gravar as alterações de volta no arquivo."
+      "h": "905298aeb971",
+      "t": "Conseguimos criar uma tabela na versão que você instala aqui, mas o Data Link não permitiu escolher um arquivo CSV. O aplicativo separado para desktop só vincula arquivos CSV. Não é possível vincular um intervalo de células do Excel nem gravar as alterações de volta no arquivo."
     },
     "rev:cadcraft:note:plot-styles": {
       "h": "df859cc949b7",

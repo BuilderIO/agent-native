@@ -388,7 +388,7 @@ export const codeServer: AppGuide = {
     "web-requests":
       "VS Code has the free httpYac extension. It works in VS Code (OSS) the same way, from Open VSX.",
     collab:
-      "In VS Code, collaborators use Microsoft’s free Live Share extension. VS Code (OSS) supports CodeTogether through Coder’s guide, with free sessions up to an hour.",
+      "In VS Code, collaborators use Microsoft’s free Live Share extension. In VS Code (OSS), Open Collaboration Tools installed and offered to start a session without an account. We didn’t try editing together.",
     containers:
       "VS Code can open a project in a container. Open VSX didn’t list Microsoft’s extension for this.\n\nWith VS Code (OSS), set up the container first and run code-server inside it.",
     tests:

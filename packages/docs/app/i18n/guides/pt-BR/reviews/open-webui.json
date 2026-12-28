@@ -9,8 +9,8 @@
       "t": "Documentação consultada em dezembro de 2026"
     },
     "rev:open-webui:intro": {
-      "h": "b54a477bcaf2",
-      "t": "Ao deixar o chat hospedado da OpenAI, você passa a cuidar de **qual computador o executa, qual modelo escolhe e de qualquer custo envolvido**. A busca na web, a geração de imagens e o acesso pelo celular também dependem da sua configuração."
+      "h": "e2c7ddf22640",
+      "t": "Ao deixar o chat hospedado da OpenAI, você passa a cuidar de **qual computador o executa, qual modelo escolhe e de qualquer custo envolvido**. A busca na web e a geração de imagens dependem da sua configuração."
     },
     "rev:open-webui:choice": {
       "h": "6e2460da6b68",
@@ -81,8 +81,8 @@
       "t": "**A busca na web e as imagens exigem configuração adicional.** Um administrador precisa ativar a busca na web, e a geração de imagens exige conectar um serviço externo de imagens."
     },
     "rev:open-webui:v.bad[2]": {
-      "h": "68237d01d5ec",
-      "t": "**O acesso pelo celular depende do seu servidor.** No celular, o uso é feito pelo navegador. Para acessar fora de casa, é preciso ter acesso remoto à máquina que hospeda o serviço."
+      "h": "bba0346e758d",
+      "t": "**A versão da Store abre apenas no seu computador.** Para conversar no celular, execute seu próprio servidor do Open WebUI que o celular consiga acessar."
     },
     "rev:open-webui:method[0][0]": {
       "h": "981015cd512d",
@@ -393,8 +393,8 @@
       "t": "Quais recursos do ChatGPT exigem configuração extra no Open WebUI?"
     },
     "rev:open-webui:story:extra-setup.b[0].t[0]": {
-      "h": "1f13ce8741a4",
-      "t": "**A pesquisa na web, a geração de imagens e o acesso pelo celular exigem configuração extra.** No ChatGPT, eles funcionam assim que você entra na conta."
+      "h": "83d64e902ec1",
+      "t": "**A pesquisa na web e a geração de imagens exigem configuração extra.** Para acesso pelo celular, você precisará de um servidor separado do Open WebUI."
     },
     "rev:open-webui:story:extra-setup.b[1].t[0]": {
       "h": "6a67cb370030",
@@ -425,8 +425,8 @@
       "t": "modo de voz"
     },
     "rev:open-webui:story:extra-setup.b[2].t[2]": {
-      "h": "b2e80c2d5595",
-      "t": " e permite compartilhar a câmera como imagens estáticas com um modelo de visão, enquanto o ChatGPT oferece vídeo ao vivo no Plus. No celular, o Open WebUI funciona no navegador somente quando o aparelho consegue acessar seu servidor. Alguns usuários fazem isso pelo Tailscale, enquanto outros acham complicado no iOS."
+      "h": "0b77c768eda3",
+      "t": " e permite compartilhar a câmera como imagens estáticas com um modelo de visão, enquanto o ChatGPT oferece vídeo ao vivo no Plus. Algumas pessoas usam o Tailscale para acessar o próprio servidor do Open WebUI pelo celular."
     },
     "rev:open-webui:story:extra-setup.credit[0]": {
       "h": "949b2bad4e06",
@@ -569,8 +569,8 @@
       "t": "No ChatGPT, o vídeo ao vivo durante uma conversa exige o Plus. O Open WebUI pode compartilhar a câmera como imagens estáticas com um modelo de visão."
     },
     "rev:open-webui:note:phone": {
-      "h": "44fcc9e9368e",
-      "t": "O ChatGPT tem aplicativos para iPhone e Android. O Open WebUI abre no navegador do celular, se ele conseguir acessar seu servidor."
+      "h": "7dfab90dd2bd",
+      "t": "O ChatGPT tem aplicativos para iPhone e Android. A versão do Open WebUI que o Get instala abre apenas no seu computador. O navegador do celular pode se conectar a um servidor separado que você executa."
     },
     "rev:open-webui:note:group-chats": {
       "h": "cb2c9d147ee5",

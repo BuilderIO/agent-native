@@ -385,5 +385,11 @@ export const shotcut: AppGuide = {
       "The security notice for version 26.9",
       "https://www.shotcut.org/blog/new-release-26.9.27/",
     ],
+    [
+      "Can a script or an AI assistant edit my Shotcut timeline?",
+      "**Only in the early preview of Shotcut 27.1.** Its Coproducer panel can run scripts, and you can let an AI assistant edit the open project. You can undo those edits. We reviewed 26.11.15 and haven’t tried the preview.",
+      "Shotcut’s announcement of the 27.1 preview",
+      "https://forum.shotcut.org/t/try-out-alpha-version-26-12-26-a-preview-of-27-1/52454",
+    ],
   ],
 };

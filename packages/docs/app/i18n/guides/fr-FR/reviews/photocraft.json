@@ -29,8 +29,8 @@
       "t": "**Les raccourcis du pinceau et de l’outil Déplacement sont les mêmes que dans Photoshop, et chaque calque se trouve à côté de son masque.** Vous pouvez commencer à retoucher sans réapprendre les bases."
     },
     "rev:photocraft:result": {
-      "h": "b33a2072188d",
-      "t": "Vous pouvez fermer un projet, le rouvrir et continuer à peindre sur le même masque."
+      "h": "329afeedf50e",
+      "t": "Dans la version que vous installez ici, le masque et le calque de réglage Courbes sont restés modifiables après avoir enregistré et rouvert le PSD."
     },
     "rev:photocraft:snag": {
       "h": "2ed5f5300508",

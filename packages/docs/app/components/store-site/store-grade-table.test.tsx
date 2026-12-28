@@ -15,6 +15,7 @@ import {
   pageOrders,
 } from "../../lib/store-report.server";
 import { reviewReport } from "../../lib/store-review.server";
+import { DOCS_LOCALES } from "../docs-locale";
 import { methodologyMarkdown } from "./benchmark-methodology";
 import {
   alternativesGuide,
@@ -29,6 +30,7 @@ import { EvenIcon } from "./store-even-icon";
 import { separateTests } from "./store-fieldwork";
 import { fileGrade, guideScore } from "./store-file-results";
 import { display, letterGrade } from "./store-grade";
+import { localizedFileSample } from "./store-grade-labels";
 import { gradePanels, PreviewGrades } from "./store-grade-preview";
 import type { GradeReasons } from "./store-grade-reasons";
 import { appGrades, GradeTable, originalGrades } from "./store-grade-table";
@@ -1825,9 +1827,8 @@ it.each([
     "gridcraft",
     "excel",
     "D",
-    // oracle-change: The shorter note still distinguishes the timed Mac app from the web edition Get installs.
-    // oracle-change: The newer Excel test leaves GridCraft out, so its note names the earlier test.
-    "GridCraft’s speed grade comes from our test against Excel. Its web edition also ran in our separate test against Google Sheets. This grade is for GridCraft’s Mac app, from our December 22 test with Excel and LibreOffice Calc.",
+    // oracle-change: The Excel test now times GridCraft’s web edition.
+    "GridCraft’s speed grade comes from our test against Excel. Its web edition also ran in our separate test against Google Sheets. This grade covers opening, pasting and saving in GridCraft’s web edition. It leaves out recalculating, filtering, sorting and PivotTables. Update Agent-Native Desktop to 0.2.2395 or later before pasting large tables. In older versions, Command-V can leave out most of the rows without showing an error.",
   ],
 ] as const)(
   "links the %s speed grade to its original test",
@@ -2001,9 +2002,6 @@ it("pins every generated separate-tests note across comparisons and reviews and 
     // oracle-change: All four editors now share one trial.
     // oracle-change: Helio and openDAW were retimed on a Mac on December 27.
     // oracle-change: Ableton Live’s page now grades all three apps from one session.
-    // oracle-change: Conductor and T3 Code have their own test, and Emdash keeps the one with T3 Code.
-    conductor:
-      "Speed grades here come from two tests. T3 Code ran in both, and we used it to put Emdash on the same scale as the Conductor test. This assumes Emdash and T3 Code would differ by as much on those jobs.",
     // oracle-change: Midjourney’s page now takes all three grades from one test, so it has no note.
     // oracle-change: Notion’s page now takes all three grades from one test, so it has no note.
     // oracle-change: Nextcloud is linked to the Dropbox test through Syncthing.
@@ -2038,7 +2036,7 @@ it("pins every generated separate-tests note across comparisons and reviews and 
     // oracle-change: Calc keeps its Mac grade in the table. Its Linux result against GenOffice is shown separately.
     // oracle-change: Univer Sheets was retimed on a Mac.
     excel:
-      "You can compare the speed grades of Excel, LibreOffice Calc and GenOffice Sheets with each other.",
+      "You can compare the speed grades of Excel, LibreOffice Calc, GridCraft and GenOffice Sheets with each other. They cover only opening, pasting and saving, not recalculating, filtering, sorting or PivotTables. Univer Sheets’ grade comes from a separate comparison with GridCraft, so it isn’t on the same scale.",
     // oracle-change: Google Sheets has its own test against GridCraft’s web edition, so the note names all three tests.
     // oracle-change: One Mac test on December 27 grades all three Sibelius page apps, so that page has no two-test note.
     // oracle-change: The desktop comparison supplies OpenClaw’s grade alongside the separate Hermes terminal test.
@@ -2056,7 +2054,7 @@ it("pins every generated separate-tests note across comparisons and reviews and 
       "Speed grades here come from two tests. Google Docs ran in both, and we used it to put ONLYOFFICE Document Editor and GenOffice Docs on the same scale as the Google Docs test. This assumes ONLYOFFICE Document Editor and GenOffice Docs and Google Docs would differ by as much on those jobs.",
     // oracle-change: Calc is now linked through GridCraft, and Univer keeps its own test’s grade.
     "google-sheets":
-      "Speed grades here come from separate tests. GridCraft ran the same jobs against Google Sheets, Univer Sheets and LibreOffice Calc on a Mac, and we used it to put Univer Sheets and LibreOffice Calc on Google Sheets’ scale. GridCraft’s table grade is its Mac app’s, from the Excel comparison.",
+      "Speed grades here come from separate tests. GridCraft ran the same jobs against Google Sheets, Univer Sheets and LibreOffice Calc on a Mac, and we used it to put Univer Sheets and LibreOffice Calc on Google Sheets’ scale. GridCraft’s table grade is from the Excel comparison and covers opening, pasting and saving.",
     // oracle-change: These tests can’t be linked job by job, so each app keeps its own test’s grade.
     illustrator:
       "Speed grades here come from two separate tests, so they can’t all be compared with each other. VectorCraft appears in both tests; its grade comes from the one with Adobe Illustrator.",
@@ -2071,17 +2069,14 @@ it("pins every generated separate-tests note across comparisons and reviews and 
     // oracle-change: The three-app test is separate from the main pair grades.
     pixelmator:
       "The table compares Pixelmator Pro with Compositor on one file and PhotoCraft with Compositor on another. The M5 test below uses the same file for all three and doesn’t affect Overall.",
-    // oracle-change: Chrome now has a single four-browser test. Only the native Designer test supplies grades.
-    tableplus:
-      "Speed grades here come from two separate tests, so they can’t all be compared with each other. TablePlus appears in both tests; its grade comes from the one with DBeaver.",
     // oracle-change: DbGate is now linked to the DBeaver test through DataGrip.
     datagrip:
       "Speed grades here come from two tests. DataGrip ran in both, and we used it to put DbGate on the same scale as the DataGrip test. This assumes DbGate and DataGrip would differ by as much on those jobs.",
     // oracle-change: Photoshop has no line under its table. The test details say which test each grade comes from.
   };
   // oracle-change: Emdash and Nextcloud are no longer linked, so their pages name two separate tests.
-  expectedBySlug.conductor =
-    "Speed grades here come from two separate tests, so they can’t all be compared with each other. T3 Code appears in both tests; its grade comes from the one with Conductor.";
+  // oracle-change: Conductor’s page now has one test for all three apps, so it has no two-test note.
+  delete expectedBySlug.conductor;
   expectedBySlug.dropbox =
     "Speed grades here come from two separate tests, so they can’t all be compared with each other. Syncthing appears in both tests; its grade comes from the one with Dropbox.";
   const actualBySlug: Record<string, string> = {};
@@ -2118,6 +2113,12 @@ it("pins every generated separate-tests note across comparisons and reviews and 
       noticeEl.closest("details")?.querySelector("summary")?.textContent,
     ).toContain("About these grades");
   }
+  // oracle-change: the second Dropbox page test now has Dropbox too, so the note names Google Drive.
+  assert(expectedBySlug.dropbox);
+  expectedBySlug.dropbox = expectedBySlug.dropbox.replace(
+    "the one with Dropbox.",
+    "the one with Google Drive.",
+  );
   expect(actualBySlug).toEqual(expectedBySlug);
 
   // oracle-change: LibreCAD and QCAD now share AutoCAD’s session, so their reviews carry no note.
@@ -2140,9 +2141,6 @@ it("pins every generated separate-tests note across comparisons and reviews and 
       "Super Productivity and Todoist were timed in separate tests, so their speed grades can’t be compared directly.",
     // oracle-change: MarkText and Typora are now timed in one test, so its note is gone.
     // oracle-change: VS Code and the OSS edition now share one trial.
-    // oracle-change: GridCraft keeps its grade from the earlier test while Excel has a newer one.
-    gridcraft:
-      "GridCraft and Microsoft Excel were timed in separate tests, so their speed grades can’t be compared directly.",
     hyperframes:
       "HyperFrames and Adobe After Effects were timed in separate tests, so their speed grades can’t be compared directly.",
     // oracle-change: StackEdit was timed against Zettlr separately from Typora.
@@ -2345,5 +2343,73 @@ it("names Firefox in the Chrome Quick take and counts bookmark imports", () => {
       assert.isDefined(result);
       expect(fileSample(result)).toBe("20 of 20 bookmarks");
     }
+  }
+});
+
+it.each(DOCS_LOCALES.filter((locale) => locale !== "en-US"))(
+  "keeps the localized save scope in the compatibility cell, preview and panel in %s",
+  async (locale) => {
+    const guide = alternatives.find((g) => g.slug === "vs-code");
+    assert(guide);
+    const scores = guideScores(guide);
+    const app = guide.apps.find((a) => a.name === "Zed");
+    assert(app);
+    const row = scores.rows.find((r) => r.id === app.id);
+    assert(row);
+    const product = appGrades(
+      app,
+      app.name,
+      row,
+      scores.fieldwork,
+      "reports-zed",
+    );
+    const products = [product];
+    const messages = await loadDocsMessages(locale);
+    assert(messages);
+    const expected = messages.grades.saveProjectCount
+      .replace("{{passed}}", "9")
+      .replace("{{total}}", "10");
+    const panel = gradePanels({ product, products }).find(
+      (p) => p.label === "Compatibility",
+    )?.panel;
+    const view = testingRender(
+      <AgentNativeI18nProvider
+        catalog={docsI18nCatalog}
+        initialLocale={locale}
+        initialMessages={messages}
+      >
+        <GradeTable products={products} />
+        <PreviewGrades product={product} products={products} />
+        <section>{panel}</section>
+      </AgentNativeI18nProvider>,
+    );
+    expect(
+      view.getAllByText(expected).filter((el) => el.closest(".sr-only")),
+    ).toHaveLength(2);
+    expect(view.container.querySelector("section")?.textContent).toContain(
+      expected,
+    );
+    expect(view.container.textContent).toContain(
+      messages.grades.separateFileTest,
+    );
+    expect(view.container.textContent).not.toContain("save fidelity only");
+  },
+);
+
+it("selects the translation for each specific file test", () => {
+  for (const [slug, app, key] of [
+    ["warp", "iTerm2", "themeColorCount"],
+    ["chatgpt", "Open WebUI", "chatJsonCount"],
+    ["chatgpt", "Gemini", "markdownTextCount"],
+    ["chatgpt", "Jan", "markdownIndexCount"],
+    ["manus", "OpenClaw", "skillFileCount"],
+    ["claude-code", "Codex CLI", "blankLineCount"],
+    ["lucidchart", "drawDB", "openFormatCount"],
+    ["photoshop", "GIMP", "otherFilesCount"],
+    ["figma", "Agent-Native Design", "openingCount"],
+  ] as const) {
+    const result = fileGrade(slug, app);
+    assert(result);
+    expect(localizedFileSample(result, (key) => key)).toBe("grades." + key);
   }
 });

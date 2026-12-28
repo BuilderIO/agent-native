@@ -8,10 +8,10 @@ export const omnigraffle: OriginalGuide = {
   performance: omniTrioPerformance,
   icon: "/store-preview/brands/omnigraffle.png",
   window: {
-    src: "/store-preview/guides/omnigraffle-alternatives/process-omnigraffle.webp",
-    width: 1154,
-    height: 720,
-    alt: "The maker’s own picture of OmniGraffle, with a large color-coded process diagram",
+    src: "/store-preview/guides/omnigraffle/omnigraffle-order-flow-cropped.png",
+    width: 1500,
+    height: 906,
+    alt: "OmniGraffle flowchart showing how an order moves from a stock check to shipping",
   },
   slides: [
     {

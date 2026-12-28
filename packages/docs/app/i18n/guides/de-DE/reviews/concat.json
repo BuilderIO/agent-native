@@ -61,8 +61,8 @@
       "t": "**Sie können Ihre Untertitel mitnehmen.** Korrigieren Sie Fehler in der Untertitelliste neben dem Video und exportieren Sie den korrigierten Text samt Zeitangaben als SRT-Datei, die Sie auch außerhalb von Concat verwenden können."
     },
     "rev:concat:v.good[1]": {
-      "h": "0a9ce631161e",
-      "t": "**Du kannst ein Video fertigstellen, ohne zu zahlen.** Du brauchst kein Konto. Unser Standardexport und ein sechs Sekunden langer 4K-Clip kamen beide ohne sichtbares Wasserzeichen heraus. Einige Optionen für Untertitel in CapCut können beim Export eine Pro-Abfrage auslösen."
+      "h": "fe613c4aade7",
+      "t": "**Du kannst ein Video fertigstellen, ohne zu zahlen.** Du brauchst kein Konto. Unser Standardexport und ein sechs Sekunden langer 4K-Clip kamen beide ohne sichtbares Wasserzeichen heraus. Auf einem Mac generierte CapCut im abgemeldeten Zustand Untertitel kostenlos, verlangte aber Pro, um das Video damit zu exportieren."
     },
     "rev:concat:v.good[2]": {
       "h": "4c3ef6532c0e",
@@ -285,8 +285,8 @@
       "t": "Einmal funktioniert"
     },
     "rev:concat:compat.table.row[2].c[1]": {
-      "h": "beccbbbf8fe8",
-      "t": "Gerenderte MP4s können zwischen Concat und CapCut hin- und hergeschickt werden. Der Videoexport enthält keine separate Untertiteldatei. Exportieren Sie Ihre SRT daher separat."
+      "h": "301b0180bd53",
+      "t": "Gerenderte MP4s können zwischen Concat und CapCut hin- und hergeschickt werden. Speichern Sie Untertitel als separate SRT-Datei. CapCut verlangte Pro, als wir auf dem Mac im abgemeldeten Zustand versuchten, eine zu exportieren."
     },
     "rev:concat:story:correct-captions.heading": {
       "h": "df5f3fdc3f4f",
@@ -453,36 +453,36 @@
       "t": "GitHub, Dezember 2026"
     },
     "rev:concat:note:captions": {
-      "h": "a08f05ce39db",
-      "t": "Bei den automatischen Untertiteln von Concat mussten wir zwei Wörter einer synthetischen Stimme korrigieren. CapCut weist darauf hin, dass einige Untertiteloptionen Pro erfordern. Wir haben die automatischen Untertitel von CapCut mit dem kostenlosen Tarif nicht überprüft."
+      "h": "29e1846461f4",
+      "t": "Bei den automatischen Untertiteln von Concat mussten wir zwei Wörter einer synthetischen Stimme korrigieren. Auf einem Mac generierte CapCut im abgemeldeten Zustand Untertitel kostenlos, verlangte aber Pro, um das Video damit zu exportieren."
     },
     "rev:concat:note:templates": {
       "h": "5f0847f9187b",
       "t": "CapCut liefert fertige Designs. In Concat kannst du dein eigenes Intro speichern und mit neuem Filmmaterial wiederverwenden. Wähle den Ersatz-Clip, wenn du das Projekt erstellst. Titel und Überblendung blieben bearbeitbar, und der feste Clip kam mit, selbst nachdem wir das Originalprojekt verschoben hatten."
     },
     "rev:concat:note:ramps": {
-      "h": "760ba8c557cf",
-      "t": "Die Hero-Geschwindigkeitskurve von Concat verkürzte die Erzählspur und passte die Untertitel automatisch an. Die Montage-Kurve verkürzte einen Clip und ließ vor dem nächsten Foto eine Lücke."
+      "h": "3e173203db77",
+      "t": "CapCut verlangte Pro, als wir auf dem Mac versuchten, mit der Montage-Geschwindigkeitskurve zu exportieren. Die Hero-Geschwindigkeitskurve von Concat verkürzte die Erzählspur und passte die Untertitel automatisch an. Die Montage-Kurve verkürzte einen Clip und ließ vor dem nächsten Foto eine Lücke."
     },
     "rev:concat:note:green": {
-      "h": "51737d7741bb",
-      "t": "Beide entfernen den Greenscreen. Bei Concat hinterließ der Chroma-Key Streifen in einem ungleichmäßigen blauen Himmel. Einen echten Greenscreen haben wir nicht getestet."
+      "h": "915889fbf1f9",
+      "t": "CapCut entfernte einen grünen Hintergrund in einem kostenlosen Mac-Export. Bei Concat hinterließ der Chroma-Key Streifen in einem ungleichmäßigen blauen Himmel. Einen echten Greenscreen haben wir nicht getestet."
     },
     "rev:concat:note:cutout": {
-      "h": "cb6e39226736",
-      "t": "Beide entfernen automatisch den Hintergrund. Mit Personen haben wir keine der beiden Funktionen ausprobiert."
+      "h": "8a4cab7cb0a6",
+      "t": "CapCut entfernte den Hintergrund eines Standbilds in der Vorschau, verlangte für den Export aber Pro. Die automatische Freistellung von Concat haben wir nicht mit Personen ausprobiert."
     },
     "rev:concat:note:color": {
       "h": "9a3cb7eb785c",
       "t": "Beide haben Farbräder. Bei Concat finden Sie Lift, Gamma und Gain unter Adjust. Scopes konnten wir in keiner der beiden Apps bestätigen."
     },
     "rev:concat:note:noise": {
-      "h": "15f8c5808a97",
-      "t": "Beide entfernen Rauschen. Wir haben die Funktion in Concat eingeschaltet, das Ergebnis aber nicht angehört."
+      "h": "120fd16225df",
+      "t": "CapCut verlangte für den Export mit „Reduce noise“ Pro. Wir haben die Rauschentfernung in Concat eingeschaltet, das Ergebnis aber nicht angehört."
     },
     "rev:concat:note:steady": {
-      "h": "10fcca1aaef5",
-      "t": "Beide bieten Stabilisierung. Aufnahmen aus der Hand haben wir mit keiner der beiden Funktionen getestet."
+      "h": "b6678732c533",
+      "t": "CapCut verlangte Pro, um stabilisiertes Video auf dem Mac zu exportieren. Die Stabilisierung von Concat haben wir mit Aufnahmen aus der Hand nicht getestet."
     },
     "rev:concat:note:tracking": {
       "h": "854e537594cb",
@@ -497,16 +497,16 @@
       "t": "CapCut gibt es für iPhone und Android. Concat hat eine Android-Version, aber die Entwicklung der iPhone-Versionen wurde eingestellt."
     },
     "rev:concat:note:watermark": {
-      "h": "a6aba39f6250",
-      "t": "CapCut sagt, ein kostenloser 4K-Web-Export kann ein Wasserzeichen tragen. Weder der Standard-Export von Concat noch ein sechs Sekunden langer 4K-Clip zeigte ein Wasserzeichen an Anfang, Mitte oder Ende."
+      "h": "4bb29e2ee666",
+      "t": "CapCut exportierte unseren einfachen Clip auf dem Mac in 1080p und 4K ohne Wasserzeichen oder Endkarte. CapCut sagt, kostenlose 4K-Exporte von seiner Website können ein Wasserzeichen tragen. Wir haben die Webversion nicht getestet. Weder der Standard-Export von Concat noch ein sechs Sekunden langer 4K-Clip zeigte ein Wasserzeichen an Anfang, Mitte oder Ende."
     },
     "rev:concat:note:exchange": {
       "h": "29df4b4af11e",
       "t": "Concat kann einen einfachen CapCut-Schnitt mit seinen Clips in Reihenfolge öffnen, aber wir fanden keine Möglichkeit, eine bearbeitbare Timeline an CapCut zurückzusenden."
     },
     "rev:concat:note:srt": {
-      "h": "2442a43181a3",
-      "t": "CapCut dokumentiert den SRT-Import auf dem Desktop und im Web. Concat importiert und exportiert bearbeitete SRT-Dateien. Entfernen Sie Zeilen, die über die letzte Einstellung hinausgehen, sonst läuft der Export auf schwarzem Bild weiter."
+      "h": "c6f386e75ca7",
+      "t": "CapCut importierte auf dem Mac eine SRT, verlangte für den Export jedoch Pro. Concat importiert und exportiert bearbeitete SRT-Dateien. Entfernen Sie Zeilen, die über die letzte Einstellung hinausgehen, sonst läuft der Export auf schwarzem Bild weiter."
     },
     "rev:concat:note:vertical": {
       "h": "15168b34bcd4",
@@ -517,8 +517,8 @@
       "t": "Beide unterstützen Überblendungen. Wir haben nur die Funktion von Concat ausprobiert."
     },
     "rev:concat:note:keyframes": {
-      "h": "015b8d5907ff",
-      "t": "Mit beiden können Sie Aufnahmen per Keyframes zoomen und schwenken. Wir haben nur die Funktion von Concat ausprobiert."
+      "h": "3814bee3b6ae",
+      "t": "Mit beiden können Sie Aufnahmen per Keyframes zoomen und schwenken. CapCut exportierte unseren Zoom auf dem Mac kostenlos."
     },
     "orig:capcut:plans": {
       "h": "33fe6fce48f9",

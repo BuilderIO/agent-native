@@ -723,6 +723,18 @@
     "rev:shotcut:quickTake": {
       "h": "69af6acb4271",
       "t": "Choisissez **Shotcut** pour des vidéos que vous terminez vous-même. Gardez Premiere pour passer d’un angle de caméra à l’autre dans un montage multicaméra."
+    },
+    "rev:shotcut:qa[6][0]": {
+      "h": "e64637cac87d",
+      "t": "Un script ou un assistant IA peut-il modifier ma timeline Shotcut ?"
+    },
+    "rev:shotcut:qa[6][1]": {
+      "h": "855a7fe2ea5f",
+      "t": "**Uniquement dans la préversion préliminaire de Shotcut 27.1.** Son panneau Coproducer peut exécuter des scripts, et vous pouvez autoriser un assistant IA à modifier le projet ouvert. Vous pouvez annuler ces modifications. Nous avons testé la version 26.11.15 et n'avons pas essayé la préversion."
+    },
+    "rev:shotcut:qa[6][2]": {
+      "h": "8d643d6c1704",
+      "t": "Annonce de la préversion 27.1 de Shotcut"
     }
   }
 }

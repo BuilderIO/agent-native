@@ -138,7 +138,7 @@ it.each(DOCS_LOCALES)(
     expect(
       locale === "en-US" || !sheetsHtml.includes(">Customize with mods"),
     ).toBe(true);
-    expect(row("gridcraft")).toContain(" · D · 29/100");
+    expect(row("gridcraft")).toContain(" · D · 39.2/100");
     expect(row("gridcraft")).toContain(
       'href="' + prefix + '/apps/alternatives/excel/#performance"',
     );

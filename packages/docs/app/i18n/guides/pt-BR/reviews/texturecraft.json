@@ -445,16 +445,16 @@
       "t": "**O TextureCraft criou um projeto e fez o bake dos mapas mais rápido que o Substance 3D Painter.** O Painter exportou as texturas em cerca de metade do tempo.\n\nA nota de velocidade é do aplicativo para Mac do TextureCraft, versão 0.7.4. O Get abre a versão web, 0.7.3, que ainda não tem nota de velocidade."
     },
     "orig:substance-3d-painter:perf.scope": {
-      "h": "9da785302ae0",
-      "t": "Tempos medianos de três tarefas em um Mac com chip M4 · 27 de dezembro de 2026"
+      "h": "b03eaf939d88",
+      "t": "Tempos medianos de três tarefas em um Mac com chip M4 · 28 de dezembro de 2026"
     },
     "orig:substance-3d-painter:perf.method": {
-      "h": "800792e1d407",
-      "t": "Em 27 de dezembro de 2026, rodamos os apps para Mac Substance 3D Painter 12.2.1 e TextureCraft 0.7.4 em um Mac mini com chip Apple M4, 16 GB de memória e macOS 26.6.2. Criamos uma esfera de teste com três conjuntos de texturas. O modelo de baixa resolução tem 12,288 faces e o de alta, 589,824. As tarefas foram criar um projeto em 4,096 pixels a partir do modelo de baixa resolução, fazer o bake dos mapas de normais, oclusão de ambiente e curvatura dos três conjuntos em 4,096 pixels sem suavização e exportar 18 arquivos PNG em 4,096 pixels e 8 bits. Fechamos e reabrimos cada app antes de cada tarefa. Cada cronômetro começa no comando que inicia a tarefa e para na última mudança na tela ou, na exportação, quando o último arquivo foi gravado e o app mostra que terminou, o que vier por último. Alternamos qual app começava e usamos o tempo do meio de cada tarefa. O bake teve três rodadas. As outras duas tarefas tiveram cinco, porque os tempos do Painter variaram mais de 15 %. Cada app tem um décimo de segundo por tarefa sem desconto."
+      "h": "f2f22cce58d1",
+      "t": "Em 28 de dezembro de 2026, rodamos os apps para Mac Substance 3D Painter 12.2.1 e TextureCraft 0.7.4 em um Mac mini com chip Apple M4, 16 GB de memória e macOS 26.6.2. Nossa esfera de teste tem um modelo de baixo detalhe com 12.288 faces e um de alto detalhe com 589.824. As tarefas foram criar um projeto em 4.096 pixels com três conjuntos de texturas a partir do modelo de baixo detalhe, fazer o bake dos mapas de normais, oclusão de ambiente e curvatura da esfera como um único conjunto de texturas em 4.096 pixels sem anti-aliasing e exportar 18 arquivos PNG em 4.096 pixels e 8 bits. O bake usou 64 raios de oclusão de ambiente. Fechamos e reabrimos cada app antes de cada execução, com apenas ele aberto. Cada cronômetro começa no toque que inicia a tarefa e para na última mudança na tela. O bake termina quando os três mapas estão prontos e visíveis, e a exportação quando o último arquivo é gravado ou a tela muda pela última vez, o que acontecer depois. Uma exceção: cerca de um segundo depois do fim de uma exportação, o Painter redesenha a janela uma vez, e não contamos isso. Contando, a exportação do Painter levaria 2,64 segundos em vez de 1,64. Os apps se revezaram para começar, e usamos o tempo do meio de três rodadas. Cada app tem um décimo de segundo por tarefa sem desconto."
     },
     "orig:substance-3d-painter:perf.limits": {
-      "h": "11dacb1b5d72",
-      "t": "O Painter fez o bake no processador, porque não oferece bake no chip gráfico deste Mac. O TextureCraft fez o bake no chip gráfico. O primeiro projeto do TextureCraft levou cerca de 3 segundos, enquanto preparava uma única vez seus shaders gráficos. Os tempos aqui são de projetos posteriores, e não medimos o primeiro uso do Painter. Os 18 arquivos do TextureCraft ficaram no total 26 % maiores, porque ele também preenche as partes vazias de alguns mapas. ArmorPaint e Material Maker foram medidos no Linux; Painter e TextureCraft, em um Mac."
+      "h": "c592e2651e7b",
+      "t": "O Painter fez o bake no processador, porque não oferece bake no chip gráfico deste Mac. O TextureCraft fez o bake no chip gráfico. Os 18 arquivos do TextureCraft ficaram no total 26 % maiores, porque ele também preenche as partes vazias de alguns mapas. ArmorPaint e Material Maker foram medidos no Linux; Painter e TextureCraft, em um Mac."
     },
     "orig:substance-3d-painter:perf.evidence": {
       "h": "807d499e54d6",

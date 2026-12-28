@@ -49,8 +49,8 @@
       "t": "**如果您需要共用專案，而且有人能管理伺服器，或願意每月付 €10 使用 Vikunja 代管服務與家人共用，就選 Vikunja。**如果您主要用手機管理待辦事項、需要「每月第三個星期五」這類日期，或想免費開始且不必設定任何東西，就繼續用 Todoist。"
     },
     "rev:vikunja:feedback": {
-      "h": "ede6e5946d1c",
-      "t": "我們在Mac的瀏覽器中使用Vikunja 2.9.1，在我們自己的本機副本上使用一次性帳戶和虛構任務進行測試，包括與第二個本機帳戶分享一個專案，以及建立一個分享連結。我們沒有試過團隊分享、付費託管、真實的Todoist帳戶、電子郵件提醒或手機應用程式。我們對這些的說明來自Vikunja自己的頁面。那個CSV檔案是我們依Todoist版式製作的兩列資料，不是Todoist儲存的檔案。"
+      "h": "53ebf21e99e1",
+      "t": "我們在Mac的瀏覽器中使用Vikunja 2.9.1，在我們自己的本機副本上使用一次性帳戶和虛構任務進行測試，包括與第二個本機帳戶分享一個專案，以及建立一個分享連結。我們嘗試了一個兩列的範例以及從 Todoist 匯出的 CSV。我們針對直接匯入、付費託管、電子郵件提醒和行動應用程式參考了開發者的說明文件。"
     },
     "rev:vikunja:desc": {
       "h": "81dd4456504f",
@@ -97,8 +97,8 @@
       "t": "可以將 Todoist 任務移到 Vikunja 嗎？"
     },
     "rev:vikunja:compat.body": {
-      "h": "f5d3e4cabe7d",
-      "t": "**匯入 Todoist 樣式的 CSV 時，請自行設定欄位對應。** Vikunja 的預設對應可能會把各列變成沒有日期、緊急且沒有標題的工作，而且我們還沒有測試直接從 Todoist 匯出的檔案。"
+      "h": "1e76f036aa09",
+      "t": "當我們匯入 Todoist CSV 時，**七個任務變成了十一列**。即使在我們對應欄位之後，子任務也失去了與母任務的連結。"
     },
     "rev:vikunja:compat.evidence": {
       "h": "0f008dec05a6",
@@ -109,8 +109,8 @@
       "t": "匯入內容"
     },
     "rev:vikunja:compat.table.takeaway": {
-      "h": "9743c8963593",
-      "t": "在我們兩列的範例中，一個重複的截止日期毫無警告地消失了。我們還沒有試過直接轉移，或 Todoist 自己匯出的 CSV。"
+      "h": "9bbd4aa84447",
+      "t": "**在依賴 CSV 匯入之前，請檢查日期和優先順序。** 我們的六個到期日中只有兩個保留下來，且優先順序被顛倒了。"
     },
     "rev:vikunja:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -121,20 +121,20 @@
       "t": "預期結果"
     },
     "rev:vikunja:compat.table.row[0].c[0]": {
-      "h": "80259beac1fb",
-      "t": "匯入指南中已列出"
+      "h": "1a367c79441e",
+      "t": "需要設定"
     },
     "rev:vikunja:compat.table.row[0].c[1]": {
-      "h": "53ba0515e2c3",
-      "t": "Vikunja 的指南列出 Todoist 為可匯入的來源之一。此處沒有連結 Todoist 帳戶。"
+      "h": "d9ce86f081e8",
+      "t": "在自架伺服器上，Vikunja 的 Todoist 匯入器預設為關閉。伺服器管理者需要向 Todoist 註冊並將其啟用。我們沒有嘗試此途徑。"
     },
     "rev:vikunja:compat.table.row[1].c[0]": {
-      "h": "d41c37d34175",
-      "t": "對應欄位後可匯入"
+      "h": "d41f2804a855",
+      "t": "部分日期遺失"
     },
     "rev:vikunja:compat.table.row[1].c[1]": {
-      "h": "e93008ad28cf",
-      "t": "選擇標題和截止日期欄，並讓優先順序留空，保留了兩個任務名稱和一般日期。@Rooms 留在標題中，而且**「every Friday」同時遺失了日期和重複設定**。"
+      "h": "53f679f840d9",
+      "t": "在另一個兩列的範例中，選擇標題和截止日期欄，並讓優先順序留空，保留了兩個任務名稱和一般日期。@Rooms 留在標題中，而且**「every Friday」同時遺失了日期和重複設定**。"
     },
     "rev:vikunja:story:sharing-in-vikunja.heading": {
       "h": "8ca830222fe8",
@@ -361,8 +361,8 @@
       "t": "Todoist 免費方案可儲存 3 個。"
     },
     "rev:vikunja:note:import": {
-      "h": "9abf8fdccf6e",
-      "t": "Todoist 可以開啟 CSV 檔案和 Microsoft To Do 清單。Vikunja 提供從 Todoist、Trello、TickTick 等來源匯入。在一個用 Todoist 版面製作的兩列 CSV 中，Vikunja 自己的欄位選擇會產生兩個沒有標題、也沒有日期的任務。我們在應用程式中設定了標題和截止日期欄，並把優先順序排除後，兩個名稱和一般日期都傳進來了，寫為 @Rooms 的標籤留在標題中，「every Friday」則在沒有日期、沒有重複設定、也沒有警告的情況下傳進來。"
+      "h": "84d0b92365c9",
+      "t": "Todoist 接受 CSV 檔案和 Microsoft To Do 清單。在自架伺服器上，Vikunja 的 Todoist 匯入器預設為關閉。伺服器管理者需要向 Todoist 註冊並將其啟用。Vikunja 匯入了我們的 Todoist CSV，但遺失了四個到期日且優先順序顛倒。"
     },
     "orig:todoist:plans": {
       "h": "a02571f881b4",

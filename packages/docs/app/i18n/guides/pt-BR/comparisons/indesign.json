@@ -505,8 +505,8 @@
       "t": "O DesignCraft pode juntar capítulos em um livro e fazer um sumário. Ele não pode construir um índice único para o livro. O Scribus constrói um sumário, mas sua folha de dados estável não lista índice. Não encontramos sincronização de livro em vários arquivos em sua folha de dados."
     },
     "cmp:indesign:row:personalized-copies-from-a-spreadsheet.note": {
-      "h": "e13ee0784ed4",
-      "t": "O InDesign e o DesignCraft chamam isso de Data Merge. Ele preenche nomes, endereços ou imagens em um modelo. Não conseguimos selecionar nossa lista de endereços na edição web do DesignCraft. Seu aplicativo para desktop lista importação de CSV, mas não verificamos se ele consegue concluir uma mala direta. O Scribus em si não tem mesclagem de planilhas, mas o complemento separado Scribus Generator preenche um modelo com dados de planilha, exigindo um download extra."
+      "h": "ef9ff45b8f01",
+      "t": "O InDesign e o DesignCraft chamam isso de Data Merge. Ele preenche nomes, endereços ou imagens em um modelo. No DesignCraft 0.22.0 instalado aqui, o Data Merge abriu, mas o Select Data Source não permitiu escolher nossa lista de endereços. Seu aplicativo para desktop lista importação de CSV, mas não verificamos se ele consegue concluir uma mala direta. O Scribus em si não tem mesclagem de planilhas, mas o complemento separado Scribus Generator preenche um modelo com dados de planilha, exigindo um download extra."
     },
     "cmp:indesign:row:indesign-plug-ins-and-scripts.note": {
       "h": "43f9b072d0b8",

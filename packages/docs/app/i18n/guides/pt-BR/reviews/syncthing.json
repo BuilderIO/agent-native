@@ -105,8 +105,8 @@
       "t": "Ignore Patterns da pasta Earth from Above, com /Archive e *.tmp em linhas separadas"
     },
     "rev:syncthing:perf": {
-      "h": "5ffed6bd6b3f",
-      "t": "O Syncthing foi o mais rápido com 400 arquivos pequenos. O Dropbox foi o mais rápido com um arquivo grande e com uma edição nesse arquivo. O Google Drive foi o mais lento nas três tarefas. O Syncthing passou de A (100) para B (76,6) porque o teste anterior o comparava apenas com o Nextcloud, enquanto este o compara com o Dropbox e o Google Drive."
+      "h": "eedc17126d17",
+      "t": "O Syncthing foi o mais rápido com 400 arquivos pequenos. O Dropbox foi o mais rápido com um arquivo grande e com uma edição nesse arquivo. O Google Drive foi o mais lento nas três tarefas."
     },
     "rev:syncthing:method[0][0]": {
       "h": "9f750f89f4b3",
@@ -453,28 +453,28 @@
       "t": "Dropbox, recuperação de um arquivo excluído"
     },
     "orig:dropbox:perf.summary": {
-      "h": "29ef619ed14d",
-      "t": "O Syncthing levou cerca de 12 segundos para copiar 400 arquivos pequenos para a segunda pasta, contra 44 segundos com o Nextcloud. Adicionar um arquivo de 1 GiB levou cerca de 16 segundos no Syncthing e 42 no Nextcloud.\n\nAlterar apenas 8 MiB no meio desse arquivo levou quase tanto tempo quanto enviar o arquivo inteiro. Esperamos 16 segundos no Syncthing e 41 no Nextcloud."
+      "h": "eedc17126d17",
+      "t": "O Syncthing foi o mais rápido com 400 arquivos pequenos. O Dropbox foi o mais rápido com um arquivo grande e com uma edição nesse arquivo. O Google Drive foi o mais lento nas três tarefas."
     },
     "orig:dropbox:perf.scope": {
-      "h": "b2dbdd7905a0",
-      "t": "Tempo mediano até a segunda pasta ter uma cópia completa, cinco rodadas · 26 de dezembro de 2026"
+      "h": "d63962c323e7",
+      "t": "Mediana de três rodadas por tarefa · Mac · 27 de dezembro de 2026"
     },
     "orig:dropbox:perf.method": {
-      "h": "0a12eddb47e3",
-      "t": "Cronometramos o Syncthing 2.2.0 e o Nextcloud Desktop 35.0.7 desde o momento em que colocamos os arquivos em uma pasta até o segundo desktop ter uma cópia completa. Conferimos cada arquivo duas vezes com uma soma de verificação. Os dois lados rodaram em uma máquina Linux, cada um com seis CPUs lógicas e 24 GiB de memória. Nextcloud Server 35.0.4, MariaDB 12.3.4 e Redis 8.12.2 dividiram os recursos disponíveis no lado que recebeu os arquivos."
+      "h": "436e9a7f1f6e",
+      "t": "Em 27 de dezembro de 2026, sincronizamos arquivos entre dois Mac minis M4 na mesma rede, do macOS 26.6.2 para o 27.2. Medimos cada salvamento até o segundo Mac ter uma cópia completa e idêntica. Verificamos cada arquivo pelo seu checksum SHA-256. Usamos 400 arquivos de 16 KiB em 20 pastas, um arquivo de 256 MiB e uma alteração de 8 MiB no meio desse arquivo. Alternamos a ordem e usamos o tempo do meio de três rodadas. A conexão com a internet tinha cerca de 750 Mbps de upload e 775 a 845 Mbps de download."
     },
     "orig:dropbox:perf.limits": {
-      "h": "e13a6acecb0d",
-      "t": "Alternamos qual app rodava primeiro e variamos a pausa antes de cada tarefa. O Syncthing usou uma conexão direta, com descoberta global, retransmissores, travessia de NAT, relatórios de uso e relatórios de falhas desativados. Mantivemos os intervalos de verificação como estavam. O Syncthing espera 10 segundos para agrupar alterações locais. Por padrão, o Nextcloud Desktop verifica se há alterações no servidor a cada 30 segundos. Uma alteração feita pouco antes da próxima verificação pode chegar bem mais rápido do que uma feita logo depois."
+      "h": "6f2269c53db8",
+      "t": "O Syncthing 2.2.0 conectou diretamente. Sua espera padrão de cerca de 10 segundos antes da sincronização conta. O Dropbox Basic 283.4.6250 e o Google Drive 135.0 usaram seus servidores. O Drive transmitiu os arquivos por streaming, então seu tempo inclui o download deles quando são abertos. A rota de rede afeta esses tempos."
     },
     "orig:dropbox:perf.evidence": {
       "h": "807d499e54d6",
-      "t": "Como cronometramos e todas as execuções"
+      "t": "Como medimos o tempo e cada execução"
     },
     "orig:dropbox:perf.note": {
       "h": "76a68dc7e25e",
-      "t": "Nas cinco rodadas, os 400 arquivos levaram de 12.0 a 13.9 segundos no Syncthing e de 32.4 a 55.8 no Nextcloud. O arquivo de 1 GiB levou de 15.6 a 18.4 segundos no Syncthing e de 30.1 a 54.1 no Nextcloud. Depois da edição, o Syncthing levou de 15.94 a 15.96 segundos, e o Nextcloud, de 28.6 a 52.6."
+      "t": "Ao longo de cinco rodadas, os 400 arquivos levaram de 12.0 a 13.9 segundos no Syncthing e de 32.4 a 55.8 no Nextcloud. O arquivo de 1 GiB levou de 15.6 a 18.4 segundos no Syncthing e de 30.1 a 54.1 no Nextcloud. Após a edição, o Syncthing levou de 15.94 a 15.96 segundos e o Nextcloud, de 28.6 a 52.6."
     },
     "orig:dropbox:perf.short[3520c80bba8b]": {
       "h": "715146fe9aae",

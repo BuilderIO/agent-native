@@ -496,6 +496,10 @@
       "h": "ca0584aff9a2",
       "t": "Modèle Excel : Microsoft"
     },
+    "orig:google-sheets:win.alt": {
+      "h": "a0489b51ecad",
+      "t": "Google Sheets avec les ventes hebdomadaires d’un café et un graphique en colonnes des articles vendus"
+    },
     "orig:google-sheets:plans": {
       "h": "23ff96ea8310",
       "t": "Vous **ne payez pas pour Google Sheets à la maison**."
@@ -793,8 +797,8 @@
       "t": "La note de vitesse de LibreOffice Calc vient de notre test face à Excel. Google Sheets ne faisait pas partie de ce test."
     },
     "cmp:google-sheets:speed[GridCraft]": {
-      "h": "a9aac53f0026",
-      "t": "La note de vitesse de GridCraft provient de notre test face à Excel. Son édition web a également participé à notre test distinct face à Google Sheets. Cette note concerne l’application Mac de GridCraft et vient de notre test du 22 décembre avec Excel et LibreOffice Calc."
+      "h": "2878ce38b1e8",
+      "t": "La note de vitesse de GridCraft provient de notre test face à Excel. Son édition web a également participé à notre test distinct face à Google Sheets. Cette note couvre l’ouverture, le collage et l’enregistrement dans l’édition web de GridCraft. Elle ne tient pas compte du recalcul, du filtrage, du tri et des PivotTable. Mettez à jour Agent-Native Desktop vers la version 0.2.2395 ou ultérieure avant de coller de grands tableaux. Dans les versions antérieures, Command-V peut omettre la plupart des lignes sans afficher d’erreur."
     },
     "alt:google-sheets:app:libreoffice.slides[1].alt": {
       "h": "39ac72f3ca9c",
@@ -813,8 +817,8 @@
       "t": "Cette note couvre le recalcul, le collage et le tri d'un classeur Excel de 120 000 lignes dans Chrome. Google Sheets fonctionnait en ligne et l'édition web de GridCraft fonctionnait localement sur le Mac."
     },
     "cmp:google-sheets:trial.gn[GridCraft]": {
-      "h": "66f0d56e77b8",
-      "t": "L’édition web de GridCraft a aussi participé à ce test. Le tableau indique la note de son application Mac tirée de notre test Excel."
+      "h": "53ee0af18f77",
+      "t": "L’édition web de GridCraft a aussi participé à ce test. Le tableau indique sa note tirée de notre test Excel."
     },
     "cmp:google-sheets:add[1].summary": {
       "h": "96d09bd4763d",

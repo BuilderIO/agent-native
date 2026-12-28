@@ -513,8 +513,8 @@
       "t": "Audition y SoundCraft incluyen un de-esser. Audacity lo obtiene con el mod Tame sibilance."
     },
     "cmp:audition:row:macros.note": {
-      "h": "68132b30e1d1",
-      "t": "Audition puede ejecutar una tarea en toda una carpeta de archivos. Audacity 4.0 no tiene macros. Están en una versión de prueba de 4.1, que no importará las antiguas, así que por ahora siga usando la versión 3 si depende de ellas. La herramienta de línea de comandos de SoundCraft ejecuta una lista de comandos guardada en una sesión. No la hemos probado con una carpeta de archivos."
+      "h": "95ca5cd29e00",
+      "t": "Audition puede ejecutar una tarea en toda una carpeta de archivos. Audacity 4.0 no tiene macros. Están en una versión de prueba de 4.1, que no importará las antiguas, así que por ahora siga usando la versión 3 si depende de ellas. No encontramos macros en la versión de SoundCraft de la tienda. Su herramienta de línea de comandos se descarga por separado y ejecuta comandos guardados en una sesión a la vez."
     },
     "cmp:audition:row:omf.note": {
       "h": "2e0fc2120b49",

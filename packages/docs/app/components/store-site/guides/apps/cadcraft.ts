@@ -229,13 +229,13 @@ export const cadcraft: AppGuide = {
   studies: {},
   notes: {
     "dwg-files":
-      "Neither DWG opened here. The desktop app supports DWG, but saving can drop objects.",
+      "CADCraft’s web app needs DXF. Its separate desktop app opened both DWGs but warned that it had skipped a data table. Saving as DWG can also drop objects.",
     hatches:
       "Our ANSI31 hatch left interior holes clear. CADCraft lists 23 patterns but shows no preview in the hatch dialog.",
     "formatted-notes":
       "You can’t preview final tab, indent or column placement while typing.",
     "linked-tables":
-      "Desktop links CSV files only; you can’t link an Excel cell range or write changes back.",
+      "We could create a table in the version you install here, but Data Link wouldn’t let us choose a CSV file. The separate desktop app links CSV files only. You can’t link an Excel cell range or write changes back.",
     "plot-styles":
       "Monochrome plotting turned our cyan hatch black in a one-page PDF, but CADCraft can’t import AutoCAD’s binary CTB or STB files.",
     "path-arrays":

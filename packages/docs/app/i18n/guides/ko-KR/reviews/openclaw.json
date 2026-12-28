@@ -13,8 +13,8 @@
       "t": "직접 실행하는 무료 Manus 대안"
     },
     "rev:openclaw:reason": {
-      "h": "0ae887527ab7",
-      "t": "OpenClaw 정식 버전은 일정에 따라 작업을 실행하고 결과를 채팅 앱으로 보낼 수 있습니다. Agent-Native 버전에서는 두 기능이 모두 꺼져 있습니다."
+      "h": "3ce4ba487794",
+      "t": "OpenClaw 정식 버전은 일정에 따라 작업을 실행하고 결과를 채팅 앱으로 보낼 수 있습니다. Agent-Native에서 제공하는 OpenClaw 버전에서는 예약된 작업과 채팅 앱 연결을 사용할 수 없습니다."
     },
     "rev:openclaw:headline": {
       "h": "c61323bdc6e5",

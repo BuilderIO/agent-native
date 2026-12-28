@@ -4799,6 +4799,24 @@ const ptBR = {
     otherFilesCount:
       "{{passed}} de {{total}} arquivos diferentes · Apenas abertura",
     fileCount: "{{passed}} de {{total}} arquivos",
+    saveProjectCount:
+      "{{passed}} de {{total}} projetos, apenas fidelidade ao salvar",
+    openFormatCount:
+      "{{passed}} de {{total}} · apenas abertura de arquivos {{format}}",
+    otherFormatCount:
+      "{{passed}} de {{total}} arquivos {{format}} diferentes, apenas abertura",
+    themeColorCount: "{{passed}} de {{total}} temas, apenas cores salvas",
+    chatJsonCount: "{{passed}} de {{total}} conversas, apenas importação JSON",
+    blankLineCount:
+      "{{passed}} de {{total}} projetos, apenas salvamento exato de linhas em branco",
+    skillFileCount:
+      "{{passed}} de {{total}} arquivos de habilidades, apenas abertura",
+    markdownTextCount:
+      "{{passed}} de {{total}} arquivos Markdown, apenas texto",
+    markdownIndexCount:
+      "{{passed}} de {{total}} arquivos Markdown, apenas indexação",
+    separateFileTest:
+      "Este teste separado não conta para a nota geral nem para os rankings.",
     quickTake: "Resumo rápido",
     bookmarkCount: "{{passed}} de {{total}} favoritos",
     notYetGraded: "Ainda sem nota",

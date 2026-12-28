@@ -86,6 +86,9 @@ const remoteMethod =
 const remoteLimits =
   "We added two rounds because some times varied by more than 15%. The first three alone gave Todoist a B and Vikunja a C. A background job ran during round three, but processor use stayed within the limits we set beforehand. Without that round, Todoist scores 70.16 and Vikunja 70.69. Both still get a C. We stayed signed in and kept the data each site stores in the browser. Todoist keeps part of its app there, which may have helped it start faster, so a first visit could take longer. Another Vikunja server or connection could change the results.";
 
+const todoistPairGradeNote =
+  "Vikunja imported the task list in about a third of the time Todoist needed. Starting the browser and opening a task took about three times as long.";
+
 export const todoistTrial: Trial = {
   fullGroup: true,
   platform: "mac",
@@ -94,10 +97,8 @@ export const todoistTrial: Trial = {
   summary: remoteSummary,
   method: remoteMethod + "\n\n" + remoteLimits,
   gradeNotes: {
-    Todoist:
-      "Todoist took almost three times as long as Vikunja to import 300 tasks. It needed about a third of the time to go from starting the browser to an open task.",
-    Vikunja:
-      "Vikunja imported the task list in about a third of the time Todoist needed. Starting the browser and opening a task took about three times as long.",
+    Todoist: todoistPairGradeNote,
+    Vikunja: todoistPairGradeNote,
     "Super Productivity":
       "Super Productivity has its speed grade from our December 26 test with 3,000 tasks. It wasn’t in the test with Todoist.",
   },

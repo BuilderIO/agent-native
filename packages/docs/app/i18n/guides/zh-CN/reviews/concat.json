@@ -61,8 +61,8 @@
       "t": "**字幕可以带到其他地方使用。**您可以在视频旁的字幕列表中修正错误，并将更正后的文字和时间导出为 SRT 文件，在 Concat 以外的地方重复使用。"
     },
     "rev:concat:v.good[1]": {
-      "h": "0a9ce631161e",
-      "t": "**你可以免费完成一条视频，无需付费。** 你不需要账户。我们的标准导出和一段六秒的 4K 片段都没有可见的水印。CapCut 的某些字幕选项可能在导出时触发 Pro 提示。"
+      "h": "fe613c4aade7",
+      "t": "**你可以免费完成一条视频，无需付费。** 你不需要账户。我们的标准导出和一段六秒的 4K 片段都没有可见的水印。在 Mac 上未登录状态下，CapCut 免费生成了字幕，但导出带字幕的视频需要 Pro。"
     },
     "rev:concat:v.good[2]": {
       "h": "4c3ef6532c0e",
@@ -285,8 +285,8 @@
       "t": "成功过一次"
     },
     "rev:concat:compat.table.row[2].c[1]": {
-      "h": "beccbbbf8fe8",
-      "t": "渲染后的 MP4 可以在 Concat 和 CapCut 之间来回传递。视频导出不包含单独的字幕文件，所以请另行导出你的 SRT。"
+      "h": "301b0180bd53",
+      "t": "渲染后的 MP4 可以在 Concat 和 CapCut 之间来回传递。将字幕另存为单独的 SRT 文件。当我们在未登录状态下尝试在 Mac 上导出一个 SRT 文件时，CapCut 提示需要 Pro 会员。"
     },
     "rev:concat:story:correct-captions.heading": {
       "h": "df5f3fdc3f4f",
@@ -453,36 +453,36 @@
       "t": "GitHub，2026 年 12 月"
     },
     "rev:concat:note:captions": {
-      "h": "a08f05ce39db",
-      "t": "Concat 的自动字幕在合成语音中有两个词需要更正。CapCut 表示，部分字幕选项需要 Pro；我们还没有核实 CapCut 的自动字幕是否能在免费方案中使用。"
+      "h": "29e1846461f4",
+      "t": "Concat 的自动字幕在合成语音中有两个词需要更正。在 Mac 上未登录状态下，CapCut 免费生成了字幕，但导出带字幕的视频需要 Pro。"
     },
     "rev:concat:note:templates": {
       "h": "5f0847f9187b",
       "t": "CapCut 提供现成的设计。在 Concat 中，你可以保存自己的片头，并用新素材复用它。创建项目时选择替换片段。标题和叠化仍可编辑，即使我们移动了原始项目，那段固定片段也一同带了过来。"
     },
     "rev:concat:note:ramps": {
-      "h": "760ba8c557cf",
-      "t": "Concat 的 Hero 速度曲线缩短了旁白，并自动调整了字幕。Montage 曲线缩短了一个片段，导致下一张照片前留下空隙。"
+      "h": "3e173203db77",
+      "t": "在 Mac 上尝试使用 Montage 速度曲线导出时，CapCut 提示需要 Pro。Concat 的 Hero 速度曲线缩短了旁白，并自动调整了字幕。Montage 曲线缩短了一个片段，导致下一张照片前留下空隙。"
     },
     "rev:concat:note:green": {
-      "h": "51737d7741bb",
-      "t": "两者都能移除绿幕背景。Concat 的色度键在不均匀的蓝天上留下了条纹；我们没有测试实际的绿幕。"
+      "h": "915889fbf1f9",
+      "t": "CapCut 在免费 Mac 导出中移除了绿色背景。Concat 的色度键在不均匀的蓝天上留下了条纹；我们没有测试实际的绿幕。"
     },
     "rev:concat:note:cutout": {
-      "h": "cb6e39226736",
-      "t": "两者都能自动移除背景。我们没有在人像上测试过这两款应用。"
+      "h": "8a4cab7cb0a6",
+      "t": "CapCut 在预览中移除了静态图片的背景，但要求 Pro 才能导出。我们尚未在人像上测试 Concat 的自动抠图。"
     },
     "rev:concat:note:color": {
       "h": "9a3cb7eb785c",
       "t": "两者都有色轮；在 Concat 中，“提升”、“伽马”和“增益”位于“调整”下。我们无法确认任一应用是否支持示波器。"
     },
     "rev:concat:note:noise": {
-      "h": "15f8c5808a97",
-      "t": "两者都有降噪功能。我们在 Concat 中启用了该功能，但还没有试听结果。"
+      "h": "120fd16225df",
+      "t": "CapCut 在带有 Reduce noise 导出时要求 Pro。我们在 Concat 中启用了降噪功能，但还没有试听结果。"
     },
     "rev:concat:note:steady": {
-      "h": "10fcca1aaef5",
-      "t": "两者都有防抖功能。我们没有在手持拍摄素材上测试过这两款应用。"
+      "h": "b6678732c533",
+      "t": "CapCut 在 Mac 上导出防抖视频时要求 Pro。我们没有在手持拍摄素材上测试过 Concat 的防抖功能。"
     },
     "rev:concat:note:tracking": {
       "h": "854e537594cb",
@@ -497,16 +497,16 @@
       "t": "CapCut 提供 iPhone 和 Android 版本。Concat 有 Android 版本，但已停止推出 iPhone 版本。"
     },
     "rev:concat:note:watermark": {
-      "h": "a6aba39f6250",
-      "t": "CapCut 说，免费的 4K 网页导出可能带有水印。Concat 的标准导出和一段六秒的 4K 片段在开头、中间和结尾都没有显示水印。"
+      "h": "4bb29e2ee666",
+      "t": "CapCut 在 Mac 上导出了我们的 1080p 和 4K 普通片段，没有水印或片尾卡片。CapCut 表示其网站上的免费 4K 导出可能带有水印。我们没有测试网页版。Concat 的标准导出和一段六秒的 4K 片段在开头、中间和结尾都没有显示水印。"
     },
     "rev:concat:note:exchange": {
       "h": "29df4b4af11e",
       "t": "Concat 可以按顺序打开简单的 CapCut 剪辑，但我们没找到将可编辑时间线发回 CapCut 的方法。"
     },
     "rev:concat:note:srt": {
-      "h": "2442a43181a3",
-      "t": "CapCut 的说明列出了桌面版和网页版的 SRT 导入功能。Concat 可以导入和导出经过编辑的 SRT 文件；请删除最后一个镜头之后的字幕行，否则导出视频会继续播放黑屏。"
+      "h": "c6f386e75ca7",
+      "t": "CapCut 在 Mac 上导入了 SRT，但导出时要求 Pro 会员。Concat 可以导入和导出经过编辑的 SRT 文件；请删除最后一个镜头之后的字幕行，否则导出视频会继续播放黑屏。"
     },
     "rev:concat:note:vertical": {
       "h": "15168b34bcd4",
@@ -517,8 +517,8 @@
       "t": "两者都支持淡化转场。我们只测试过 Concat 的。"
     },
     "rev:concat:note:keyframes": {
-      "h": "015b8d5907ff",
-      "t": "两者都可以通过关键帧对镜头进行缩放和平移。我们只测试过 Concat 的。"
+      "h": "3814bee3b6ae",
+      "t": "两者都可以通过关键帧对镜头进行缩放和平移。CapCut 在 Mac 上免费导出了我们的缩放效果。"
     },
     "orig:capcut:plans": {
       "h": "33fe6fce48f9",

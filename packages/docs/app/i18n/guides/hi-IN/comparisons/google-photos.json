@@ -444,6 +444,10 @@
       "h": "351cb7e54b99",
       "t": "Immich तस्वीरें: Library of Congress"
     },
+    "orig:google-photos:win.alt": {
+      "h": "8744d766a2f7",
+      "t": "Google Photos की ग्रिड में बिल्लियों, खाने और प्राकृतिक दृश्यों की तस्वीरें।"
+    },
     "orig:google-photos:plans": {
       "h": "611a4c5f65d0",
       "t": "Google आपको **15 GB मुफ़्त** देता है, जो Gmail और Drive के साथ साझा होता है।\n\nअमेरिका में 100 GB की कीमत $1.99 प्रति माह और 5 TB की कीमत $19.99 है। दिसंबर 2026 में जाँचा गया।"
@@ -451,10 +455,6 @@
     "orig:google-photos:guideLink": {
       "h": "28c8b507fe05",
       "t": "Google Photos के मुफ़्त विकल्प की तुलना करें"
-    },
-    "orig:google-photos:win.alt": {
-      "h": "edff80f58fc6",
-      "t": "फ़ोन पर Google Photos की होम स्क्रीन, जिसमें हाल की तस्वीरों के ऊपर यादें दिख रही हैं"
     },
     "orig:google-photos:slides[0].alt": {
       "h": "edff80f58fc6",

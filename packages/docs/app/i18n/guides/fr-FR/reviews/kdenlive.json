@@ -501,8 +501,8 @@
       "t": "Kdenlive dispose d’un mixeur de pistes, mais nous n’avons trouvé aucun moyen d’enregistrer les mouvements des curseurs de volume."
     },
     "rev:kdenlive:note:srt": {
-      "h": "4460aeeef341",
-      "t": "Nous avons importé et exporté des fichiers SRT dans Premiere Pro. Dans Kdenlive, nous avons vu les sous-titres intégrés au film sur la timeline."
+      "h": "99179b7ed22b",
+      "t": "Nous avons importé et exporté des fichiers SRT dans Premiere Pro. Kdenlive 26.12 a importé et exporté un fichier SRT écrit à la main. Il a conservé les six sous-titres, leur minutage, leurs accents et leurs sauts de ligne, en ajoutant une espace finale à deux lignes."
     },
     "orig:premiere-pro:plans": {
       "h": "f4c5c7565026",

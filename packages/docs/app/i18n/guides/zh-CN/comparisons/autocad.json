@@ -617,8 +617,8 @@
       "t": "除了查阅 Autodesk 文档，我们还在 Mac 版 AutoCAD 2027 中主要用脚本检查了图形数据。编辑并重新打开一个 DWG 文件后，我们比较了对象数量，没有逐一检查每个对象是否发生变化。我们用 CADCraft 网页版0.21.0 填充了 Joshua Vasquez（CC BY 4.0）的 Jubilee 后面板，在一张 A4 页上以黑色打印带青色填充图案的单色 PDF，并在重新打开 DXF 后编辑了填充图案。我们还试了把 DWG 和 DXF 作为参照附加。我们用网页版0.21.0 的来源核对 DWG、填充图案、绘图样式、3D建模、工作表布局和 DXF。我们还阅读了0.22.1桌面版文档，核对 DWG、CSV 链接和链接图纸。其余各行使用0.22.1的来源。\n\n我们在 Linux 的窗口里测试了 LibreCAD 2.2.1.6 和 QCAD Community 27.1.0.0。我们用少量代码改动适配 Linux 和 Qt，从源代码构建了免费的 QCAD 版本。\n\n做 Linux 功能检查时，我们每个 DWG 至少试了两次。LibreCAD 打不开五个 DWG 中的任何一个，包括两幅 R14 图纸。QCAD Community 打不开我们试的三个 R14 文件中的任何一个。我们在每款应用里检查了保存的 DXF，并用脚本查看工作表内容。在两款里我们也试了捕捉、图层、图块、填充图案、格式化说明、黑白 PDF 和环形复制。\n\nLibreCAD 在一幅三居室房屋平面图中列出了玻璃图层。我们给植物符号加的圆环在重新打开后三个副本里都出现了。其他功能细节来自各厂商的文档和公开源代码。\n\n每项功能权重相同，部分支持计半分。对于 LibreCAD 和 QCAD Community，如果在所测版本厂商的文档或公开源代码里找不到某项功能，我们就标为缺失。需要 QCAD Professional 的工具在 Community 版中不得分。\n\n测兼容性时，我们对 CADCraft 网页版0.21.0、QCAD Community 和 LibreCAD 用了同一组20幅图纸。这20幅是公开文件，展示机器零件、面板和建筑构件，由七家公司和开源硬件项目发布。大多数只展示一个零件，其中八幅的图形少于20个。它们展示不了应用处理一整套施工图时的表现。一幅图纸必须在所测应用里看起来正确，再回 AutoCAD 也正确才算数。我们只计那些保留了我们的编辑且没有其他变化的副本。应用添加或舍弃的未使用条目（例如空图层或多余线型）也算变化。LibreCAD 给它保存的全部18个副本都添加了未使用的线型，且打不开两幅 DWG，因此20幅没有一幅通过。其中12幅的图纸本身在两个应用里看起来正确。LibreCAD 还在那12幅中的3幅里改了单位，在18个副本中的4个里丢失了页面标签。另外两幅我们第一次看只看到一角，因此无法判断外观。QCAD Community 同样打不开两幅 DWG，20幅没有一幅通过。其中12幅图纸本身在两个应用里看起来正确。QCAD Community 给14个副本（包括那12个）添加了空页面标签，给它保存的18个副本中的17个添加了未使用的线型。CADCraft 给17个副本添加了空图层。另一幅里，钻孔说明下两条线被截短。它打不开两幅 DWG，20幅没有一幅通过。其中14幅图纸本身在两个应用里看起来正确。AutoCAD 打不开这三款应用各一份副本。AutoCAD 是自身格式的基准，因此兼容性显示为“原生格式”。总体评分不计入这一项。\n\n开发衡量的是自发布以来有公开发布的完整月份所占比例，最多统计十二个月。错误报告不计入用户反馈。最后更新于2026年12月。"
     },
     "cmp:autocad:row:dwg-files.note": {
-      "h": "507604de32a4",
-      "t": "CADCraft 的文档称其桌面应用可以读取 DWG 文件，但保存时可能会丢失对象。我们尝试在 CADCraft 网页应用中附加 DWG，应用拒绝了该文件并建议使用 DXF。LibreCAD 有基础的 DWG 导入器，但我们在 Linux 上尝试的五个文件都无法打开。Linux 上的 QCAD Community 也无法打开我们尝试的任何 DWG。QCAD 仅在 Professional 中提供 DWG 支持。"
+      "h": "89f3a5191ad4",
+      "t": "CADCraft 网页版需要 DXF 文件。单独下载的桌面版打开了两个 DWG 文件，但提示跳过了一个数据表。另存为 DWG 时也可能丢失对象。LibreCAD 有基础的 DWG 导入器，但我们在 Linux 上尝试的五个文件都无法打开。Linux 上的 QCAD Community 也无法打开我们尝试的任何 DWG。QCAD 仅在 Professional 中提供 DWG 支持。"
     },
     "cmp:autocad:row:object-snaps.note": {
       "h": "e539a40dd4b5",
@@ -685,8 +685,8 @@
       "t": "CADCraft 缺少 AutoCAD 的 Trace 工具，那个工具能在不改原图的情况下标注图纸。LibreCAD 和 QCAD Community 也缺少。在单独图层上标注仍然改了图纸。"
     },
     "cmp:autocad:row:linked-tables.note": {
-      "h": "6175eb73ad51",
-      "t": "刷新链接后，AutoCAD 图纸中的表格显示了 Excel 的新值。CADCraft 桌面应用可以链接 CSV 文件，但无法链接 Excel 区域，也无法将更改写回文件。LibreCAD 可以从文本文件导入点，QCAD Community 可以根据 CSV 绘图。我们没有找到在这两款应用中将表格与文件保持链接的方法。"
+      "h": "bb5149be3702",
+      "t": "刷新链接后，AutoCAD 图纸中的表格显示了 Excel 的新值。在此处安装的 CADCraft 0.21.0 中，我们可以绘制表格，但 Data Link 要求输入 CSV 路径而不允许我们选择文件。CADCraft 独立的桌面应用可以链接 CSV 文件。它无法链接 Excel 区域，也无法将更改写回文件。LibreCAD 可以从文本文件导入点，QCAD Community 可以根据 CSV 绘图。我们没有找到在这两款应用中将表格与文件保持链接的方法。"
     },
     "cmp:autocad:row:geometric-constraints.note": {
       "h": "0a58faed190b",

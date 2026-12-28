@@ -13,8 +13,8 @@
       "t": "Una alternativa gratuita a Manus que ejecutas tú mismo"
     },
     "rev:openclaw:reason": {
-      "h": "0ae887527ab7",
-      "t": "La descarga propia de OpenClaw puede ejecutar tareas según un horario y enviar los resultados a una app de chat. La edición de Agent-Native desactiva ambas funciones."
+      "h": "3ce4ba487794",
+      "t": "La descarga propia de OpenClaw puede ejecutar tareas según un horario y enviar los resultados a una app de chat. Las tareas programadas y las conexiones con apps de chat no están disponibles en la versión de OpenClaw que obtienes en Agent-Native."
     },
     "rev:openclaw:headline": {
       "h": "c61323bdc6e5",

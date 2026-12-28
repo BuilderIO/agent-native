@@ -525,8 +525,8 @@
       "t": "Ne sont pas transférés"
     },
     "alt:vs-code:compat.table.row[1].c[2]": {
-      "h": "9bef0fa1485d",
-      "t": "Zed importe les polices, la taille des onglets et les préférences de formatage lors de la configuration. **Les extensions et les raccourcis personnalisés ne sont pas transférés**."
+      "h": "df41307b49da",
+      "t": "Zed a repris la police, sa taille, la largeur des tabulations, l’enregistrement automatique et la taille du texte du terminal. **Recréez vos raccourcis personnalisés.** Les extensions VS Code ne sont pas transférées."
     },
     "alt:vs-code:compat.table.row[2].c[0]": {
       "h": "ea19ed8c6033",
@@ -761,8 +761,8 @@
       "t": "VS Code, VS Code (OSS) et Zed vous permettent de choisir deux fichiers pour voir leurs différences. Dans Cursor, utilisez la commande intégrée Compare Active File With…."
     },
     "cmp:vs-code:row:extensions.note": {
-      "h": "1280a39c7e3e",
-      "t": "VS Code possède de loin le plus grand catalogue. VS Code (OSS) utilise un catalogue plus petit appelé Open VSX, comme Cursor. Zed a son propre catalogue. Cursor nous a demandé de nous connecter pour effectuer une recherche. Sans connexion, nous avons pu installer Python, Jupyter, Vim, Cline et httpYac par identifiant. Cursor n’a pas trouvé Live Share ni l’extension C/C++ de Microsoft de cette manière."
+      "h": "f66b9f1988bd",
+      "t": "VS Code possède de loin le plus grand catalogue. VS Code (OSS) utilise un catalogue plus petit appelé Open VSX, comme Cursor. Zed a son propre catalogue. Une session Cursor non connectée nous a demandé de nous connecter pour effectuer une recherche. Une autre n’a renvoyé aucun résultat pour Python. Sans connexion, nous avons pu installer Python, Jupyter, Vim, Cline et httpYac par identifiant. Cursor n’a pas trouvé Live Share ni l’extension C/C++ de Microsoft de cette manière."
     },
     "cmp:vs-code:row:panels.note": {
       "h": "d005645f757f",
@@ -777,8 +777,8 @@
       "t": "VS Code et Zed vous permettent de changer de modèle. Pour les suggestions dans VS Code (OSS), l’extension gratuite Twinny prend en charge Mistral, DeepSeek et OpenRouter. Cursor permet aussi de changer de modèle, mais l’utilisation des modèles d’autres entreprises dans son agent nécessite un forfait mensuel de $30 ou plus pour les nouveaux forfaits individuels, ainsi que des frais d’utilisation. Les fournisseurs peuvent facturer l’utilisation."
     },
     "cmp:vs-code:row:agents.note": {
-      "h": "865cd1aafce2",
-      "t": "VS Code, Zed et Cursor prennent en charge Claude Code et Codex. Open VSX répertorie les deux extensions. VS Code (OSS) les installe depuis Open VSX au lieu de la Marketplace de Microsoft."
+      "h": "dc1e270c8089",
+      "t": "VS Code, Zed et Cursor prennent en charge Claude Code et Codex. Dans VS Code, Codex a modifié des fichiers et exécuté des commandes sans connexion après que nous avons configuré un modèle Ollama local et un catalogue de modèles personnalisé. Open VSX répertorie les deux extensions. VS Code (OSS) les installe depuis Open VSX au lieu de la Marketplace de Microsoft."
     },
     "cmp:vs-code:row:parallel.note": {
       "h": "767026dcd7b4",
@@ -809,8 +809,8 @@
       "t": "Zed ouvre depuis l’application de bureau les projets situés sur un autre ordinateur. VS Code (OSS) s’exécute sur cet ordinateur et vous vous y connectez avec un navigateur. Cursor se connecte par SSH depuis l’application de bureau."
     },
     "cmp:vs-code:row:collab.note": {
-      "h": "c146350c93c7",
-      "t": "Zed intègre la collaboration en direct. Dans VS Code, les collaborateurs utilisent l’extension gratuite Live Share de Microsoft. Le guide de Coder pour VS Code (OSS) explique comment configurer code-server pour CodeTogether. Les sessions gratuites durent jusqu’à une heure. Cursor peut utiliser Open Collaboration Tools, dont le serveur public est destiné aux essais et aux projets open source."
+      "h": "7219a9c04e03",
+      "t": "Zed intègre la collaboration en direct. Dans VS Code, les collaborateurs utilisent l’extension gratuite Live Share de Microsoft. Dans VS Code (OSS), Open Collaboration Tools s’est installé et a proposé de démarrer une session sans compte. Nous n’avons pas essayé de modifier ensemble. Cursor peut utiliser Open Collaboration Tools, dont le serveur public est destiné aux essais et aux projets open source."
     },
     "cmp:vs-code:row:vim.note": {
       "h": "98b937b0a6df",

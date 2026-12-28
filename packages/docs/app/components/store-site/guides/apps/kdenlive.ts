@@ -85,7 +85,7 @@ export const kdenlive: AppGuide = {
       "Premiere Pro outlined a person on one frame. We didn’t test tracking. Kdenlive’s Object Mask needs Python 3 and an object detection model.",
     mixer:
       "Kdenlive has a track mixer, but we found no way to record fader moves.",
-    srt: "We imported and exported SRT files in Premiere Pro. In Kdenlive we saw the film’s own subtitles on the timeline.",
+    srt: "We imported and exported SRT files in Premiere Pro. Kdenlive 26.12 imported and exported a hand-written SRT file. It kept all six captions, their timing, accents and line breaks, adding a trailing space to two lines.",
   },
   compatibility: {
     heading:

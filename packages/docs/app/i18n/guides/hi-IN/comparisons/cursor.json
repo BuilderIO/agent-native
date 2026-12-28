@@ -569,8 +569,8 @@
       "t": "Cursor और Zed में आप किसी फ़ाइल का नाम बताए बिना कोड के बारे में पूछ सकते हैं। एजेंट आपके लिए प्रोजेक्ट में खोजता है। VS Code (OSS) में यह खोज एजेंट एक्सटेंशन से होती है।"
     },
     "cmp:cursor:row:extensions.note": {
-      "h": "8e7673ad219a",
-      "t": "Cursor और VS Code (OSS) Open VSX इस्तेमाल करते हैं, जो बहुत बड़ा है। Zed के पास अपनी कैटलॉग है। खोज करने के लिए Cursor ने हमें साइन इन करने को कहा। साइन आउट रहते हुए हम ID से Python, Jupyter, Vim, Cline और httpYac इंस्टॉल कर पाए। इस तरीके से Cursor को Live Share या Microsoft का C/C++ एक्सटेंशन नहीं मिला।"
+      "h": "b648d2d70250",
+      "t": "Cursor और VS Code (OSS) Open VSX इस्तेमाल करते हैं, जो बहुत बड़ा है। Zed के पास अपनी कैटलॉग है। एक साइन-आउट Cursor सेशन ने हमें खोज करने के लिए साइन इन करने को कहा। दूसरे ने Python के लिए कोई परिणाम नहीं दिया। साइन आउट रहते हुए हम ID से Python, Jupyter, Vim, Cline और httpYac इंस्टॉल कर पाए। इस तरीके से Cursor को Live Share या Microsoft का C/C++ एक्सटेंशन नहीं मिला।"
     },
     "cmp:cursor:row:panels.note": {
       "h": "6086cfadf3d9",
@@ -625,8 +625,8 @@
       "t": "Cursor और Zed डेस्कटॉप ऐप से किसी अन्य मशीन पर प्रोजेक्ट खोल सकते हैं। VS Code (OSS) उस मशीन पर चलता है और आप ब्राउज़र से जुड़ते हैं।"
     },
     "cmp:cursor:row:collab.note": {
-      "h": "7c998cf2b512",
-      "t": "Zed में लाइव सहयोग अंतर्निहित है। Cursor Open Collaboration Tools देता है, जिसका सार्वजनिक सर्वर ओपन सोर्स प्रोजेक्टों और परीक्षणों के लिए है। Coder की गाइड बताती है कि code-server में CodeTogether कैसे सेट करें। मुफ़्त सत्र एक घंटे तक रहते हैं।"
+      "h": "a22de049b25a",
+      "t": "Zed में लाइव सहयोग अंतर्निहित है। Cursor Open Collaboration Tools देता है, जिसका सार्वजनिक सर्वर ओपन सोर्स प्रोजेक्टों और परीक्षणों के लिए है। VS Code (OSS) में, Open Collaboration Tools इंस्टॉल हो गया और उसने बिना अकाउंट के सेशन शुरू करने की पेशकश की। हमने साथ में संपादन करने की कोशिश नहीं की।"
     },
     "cmp:cursor:row:cloud-agents.note": {
       "h": "75744b1f3038",

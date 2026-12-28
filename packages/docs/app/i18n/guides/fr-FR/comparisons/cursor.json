@@ -569,8 +569,8 @@
       "t": "Dans Cursor et Zed, vous pouvez poser des questions sur le code sans indiquer de fichier. L’agent recherche dans le projet pour vous. Dans VS Code (OSS), cette recherche est assurée par une extension d’agent."
     },
     "cmp:cursor:row:extensions.note": {
-      "h": "8e7673ad219a",
-      "t": "Cursor et VS Code (OSS) utilisent Open VSX, qui est beaucoup plus gros. Zed a son propre catalogue. Cursor nous a demandé de nous connecter pour effectuer une recherche. Sans connexion, nous avons pu installer Python, Jupyter, Vim, Cline et httpYac par identifiant. Cursor n’a pas trouvé Live Share ni l’extension C/C++ de Microsoft de cette manière."
+      "h": "b648d2d70250",
+      "t": "Cursor et VS Code (OSS) utilisent Open VSX, qui est beaucoup plus gros. Zed a son propre catalogue. Une session Cursor non connectée nous a demandé de nous connecter pour effectuer une recherche. Une autre n’a renvoyé aucun résultat pour Python. Sans connexion, nous avons pu installer Python, Jupyter, Vim, Cline et httpYac par identifiant. Cursor n’a pas trouvé Live Share ni l’extension C/C++ de Microsoft de cette manière."
     },
     "cmp:cursor:row:panels.note": {
       "h": "6086cfadf3d9",
@@ -625,8 +625,8 @@
       "t": "Cursor et Zed peuvent ouvrir un projet sur une autre machine depuis l'application de bureau. VS Code (OSS) s'exécute sur cette machine et vous vous connectez avec un navigateur."
     },
     "cmp:cursor:row:collab.note": {
-      "h": "7c998cf2b512",
-      "t": "Zed intègre une collaboration en direct. Cursor propose des outils de collaboration ouverts, dont le serveur public est destiné aux projets et aux essais open source. Le guide du codeur explique comment configurer CodeTogether dans code-server. Les séances gratuites durent jusqu'à une heure."
+      "h": "a22de049b25a",
+      "t": "Zed intègre une collaboration en direct. Cursor propose des outils de collaboration ouverts, dont le serveur public est destiné aux projets et aux essais open source. Dans VS Code (OSS), Open Collaboration Tools s’est installé et a proposé de démarrer une session sans compte. Nous n’avons pas essayé de modifier ensemble."
     },
     "cmp:cursor:row:cloud-agents.note": {
       "h": "75744b1f3038",

@@ -648,6 +648,10 @@
       "h": "86ea9fa7d2af",
       "t": "Imagem do Google Docs: só alguns planos pagos têm as videochamadas."
     },
+    "orig:google-docs:win.alt": {
+      "h": "a90ef7064797",
+      "t": "Google Docs com um roteiro ilustrado de fim de semana e uma tabela de planos"
+    },
     "orig:google-docs:plans": {
       "h": "16f582beadb4",
       "t": "**O Google Docs é gratuito com uma Conta do Google.** Alguns recursos, incluindo o Gemini, exigem um plano pago, que também cobre os outros apps de trabalho do Google. Verificado em dezembro de 2026."
@@ -655,10 +659,6 @@
     "orig:google-docs:guideLink": {
       "h": "5841f64642e9",
       "t": "Compare alternativas gratuitas ao Google Docs"
-    },
-    "orig:google-docs:win.alt": {
-      "h": "3d60dfe020c5",
-      "t": "Uma página do Google Docs ao lado da opção entre Páginas e Sem páginas"
     },
     "orig:google-docs:slides[0].alt": {
       "h": "3d60dfe020c5",

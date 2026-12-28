@@ -49,8 +49,8 @@
       "t": "**Elija Vikunja si comparte proyectos y alguien puede administrar un servidor, o si pagará €10 al mes para compartir con su hogar usando su alojamiento.** Siga con Todoist si usa el móvil para gestionar sus tareas, depende de fechas como “cada tercer viernes” o quiere empezar gratis sin configurar nada."
     },
     "rev:vikunja:feedback": {
-      "h": "ede6e5946d1c",
-      "t": "Utilizamos Vikunja 2.9.1 en un navegador en un Mac, en nuestra propia copia local con cuentas desechables y tareas inventadas, incluido compartir un proyecto con una segunda cuenta local y crear un enlace para compartir. No hemos probado compartir en equipo, el alojamiento de pago, una cuenta real de Todoist, los recordatorios por correo electrónico ni las aplicaciones móviles. Lo que decimos sobre esas funciones procede de las propias páginas de Vikunja. El archivo CSV fueron dos filas que hicimos con el formato de Todoist, no un archivo guardado por Todoist."
+      "h": "53ebf21e99e1",
+      "t": "Utilizamos Vikunja 2.9.1 en un navegador en un Mac, en nuestra propia copia local con cuentas desechables y tareas inventadas, incluido compartir un proyecto con una segunda cuenta local y crear un enlace para compartir. Probamos una muestra de dos filas y un CSV exportado desde Todoist. Usamos la documentación del fabricante para la importación directa, el alojamiento de pago, los recordatorios por correo electrónico y las aplicaciones móviles."
     },
     "rev:vikunja:desc": {
       "h": "81dd4456504f",
@@ -97,8 +97,8 @@
       "t": "¿Puedo pasar mis tareas de Todoist a Vikunja?"
     },
     "rev:vikunja:compat.body": {
-      "h": "f5d3e4cabe7d",
-      "t": "**Configura tú mismo las columnas al importar un CSV estilo Todoist.** La asignación predeterminada de Vikunja puede convertir filas en tareas urgentes sin título y sin fechas, y no hemos probado un archivo exportado directamente desde Todoist."
+      "h": "1e76f036aa09",
+      "t": "**Siete tareas se convirtieron en once filas** cuando importamos un CSV de Todoist. Incluso después de hacer coincidir las columnas, la subtarea perdió su enlace con la tarea principal."
     },
     "rev:vikunja:compat.evidence": {
       "h": "0f008dec05a6",
@@ -109,8 +109,8 @@
       "t": "Qué importa"
     },
     "rev:vikunja:compat.table.takeaway": {
-      "h": "9743c8963593",
-      "t": "Una fecha límite recurrente desapareció sin aviso en nuestra muestra de dos filas. No hemos probado una transferencia directa ni un CSV exportado por el propio Todoist."
+      "h": "9bbd4aa84447",
+      "t": "**Comprueba las fechas y las prioridades antes de confiar en una importación CSV.** Solo sobrevivieron dos de nuestras seis fechas de vencimiento, y las prioridades se invirtieron."
     },
     "rev:vikunja:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -121,20 +121,20 @@
       "t": "Qué puede esperar"
     },
     "rev:vikunja:compat.table.row[0].c[0]": {
-      "h": "80259beac1fb",
-      "t": "Figura en su guía de importación"
+      "h": "1a367c79441e",
+      "t": "Requiere configuración"
     },
     "rev:vikunja:compat.table.row[0].c[1]": {
-      "h": "53ba0515e2c3",
-      "t": "La guía de Vikunja incluye Todoist entre las opciones de importación. En esta prueba no conectamos ninguna cuenta de Todoist."
+      "h": "d9ce86f081e8",
+      "t": "En un servidor autoalojado, el importador de Todoist de Vikunja está desactivado de forma predeterminada. El administrador del servidor debe registrarlo en Todoist y habilitarlo. No probamos esta vía."
     },
     "rev:vikunja:compat.table.row[1].c[0]": {
-      "h": "d41c37d34175",
-      "t": "Funciona tras asignar las columnas"
+      "h": "d41f2804a855",
+      "t": "Se perdieron algunas fechas"
     },
     "rev:vikunja:compat.table.row[1].c[1]": {
-      "h": "e93008ad28cf",
-      "t": "Elegir las columnas de título y fecha de vencimiento y dejar la prioridad en blanco conservó tanto los nombres de las tareas como la fecha ordinaria. @Rooms permaneció en el título, y **«every Friday» perdió tanto la fecha como la repetición**."
+      "h": "53f679f840d9",
+      "t": "En una muestra independiente de dos filas, elegir las columnas de título y fecha de vencimiento y dejar la prioridad en blanco conservó tanto los nombres de las tareas como la fecha ordinaria. @Rooms permaneció en el título, y **«every Friday» perdió tanto la fecha como la repetición**."
     },
     "rev:vikunja:story:sharing-in-vikunja.heading": {
       "h": "8ca830222fe8",
@@ -361,8 +361,8 @@
       "t": "El plan gratuito de Todoist guarda tres."
     },
     "rev:vikunja:note:import": {
-      "h": "9abf8fdccf6e",
-      "t": "Todoist abre archivos CSV y listas de Microsoft To Do. Vikunja ofrece importaciones desde Todoist, Trello, TickTick y otros. En un CSV de dos filas creado con el diseño de Todoist, las propias opciones de columnas de Vikunja habrían dado dos tareas sin título y sin fechas. Después de fijar las columnas de título y fecha de vencimiento en la aplicación y dejar fuera la prioridad, ambos nombres y la fecha sencilla llegaron, una etiqueta escrita como @Rooms permaneció en el título y «every Friday» llegó sin fecha, sin repetición y sin aviso."
+      "h": "84d0b92365c9",
+      "t": "Todoist acepta archivos CSV y listas de Microsoft To Do. En un servidor autoalojado, el importador de Todoist de Vikunja está desactivado de forma predeterminada. El administrador del servidor debe registrarlo en Todoist y habilitarlo. Vikunja importó nuestro CSV de Todoist, pero perdió cuatro fechas de vencimiento e invirtió las prioridades."
     },
     "orig:todoist:plans": {
       "h": "a02571f881b4",

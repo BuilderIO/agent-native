@@ -146,7 +146,7 @@ export const premierePro: GuideData = {
         id: "srt",
         name: "Caption files (SRT)",
         values: ["verified", "verified", "verified", "verified"],
-        tested: [0, 2],
+        tested: [0, 1, 2],
         sources: [
           "https://blog.frame.io/2023/10/16/premiere-pro-text-based-editing/",
           "https://docs.kdenlive.org/en/effects_and_filters/subtitles.html",

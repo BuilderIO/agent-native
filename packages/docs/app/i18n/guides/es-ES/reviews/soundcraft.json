@@ -357,8 +357,8 @@
       "t": "SoundCraft no puede empaquetar una sesión como archivo OMF. Envíe archivos WAV independientes que empiecen en el mismo momento."
     },
     "rev:soundcraft:note:macros": {
-      "h": "92cf7820adc9",
-      "t": "Audition puede procesar una carpeta de grabaciones de una sola vez. SoundCraft puede ejecutar comandos guardados, pero no lo hemos probado con una carpeta."
+      "h": "10044ed27aae",
+      "t": "Audition puede procesar una carpeta de grabaciones de una sola vez. No encontramos macros en la versión de SoundCraft de la tienda. Su herramienta de línea de comandos se descarga por separado y ejecuta comandos guardados en una sesión a la vez."
     },
     "rev:soundcraft:note:sibilance": {
       "h": "60333f4f0a7c",

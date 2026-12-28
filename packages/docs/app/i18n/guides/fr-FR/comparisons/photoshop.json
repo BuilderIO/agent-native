@@ -141,8 +141,8 @@
       "t": "**Mélangez deux photos sans détourer l’une d’elles.** Le mode de fusion Screen laisse apparaître le phare et la côte à travers la photo de montagne, jusqu’à ce que vous reveniez à Normal."
     },
     "alt:photoshop:app:photocraft.rev.good[2]": {
-      "h": "7158940a9d58",
-      "t": "**Vous pouvez affiner un détour ultérieurement.** Le masque est resté modifiable après l’enregistrement et la réouverture du projet."
+      "h": "a90e99b3fe5e",
+      "t": "**Vous pouvez continuer à modifier les masques et les Courbes.** Dans la version que vous installez ici, nous pouvions toujours peindre sur le masque et déplacer le point sur la courbe après avoir rouvert le PSD."
     },
     "alt:photoshop:app:photocraft.rev.bad[0]": {
       "h": "76bcf12071b2",

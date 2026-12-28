@@ -13,8 +13,8 @@
       "t": "一款可自行部署运行的免费 Manus 替代品"
     },
     "rev:openclaw:reason": {
-      "h": "0ae887527ab7",
-      "t": "OpenClaw 官方下载版可以按计划运行任务，并将结果发送到聊天应用。Agent-Native 版本会关闭这两项功能。"
+      "h": "3ce4ba487794",
+      "t": "OpenClaw 官方下载版可以按计划运行任务，并将结果发送到聊天应用。在 Agent-Native 中获取的 OpenClaw 版本不提供计划任务和聊天应用连接。"
     },
     "rev:openclaw:headline": {
       "h": "c61323bdc6e5",

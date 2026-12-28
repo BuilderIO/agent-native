@@ -65,8 +65,8 @@
       "t": "**No hay ningún coste adicional.** No hay versión de pago, anuncios ni cuenta, y puede elegir la hora del recordatorio de cada tarea; el plan gratuito de Todoist usa una misma configuración de recordatorios para todas las tareas con hora, y para establecer un recordatorio distinto en cada tarea hace falta Pro."
     },
     "rev:super-productivity:v.good[3]": {
-      "h": "41337af41426",
-      "t": "**Tiene un importador diseñado para Todoist.** Se transfieren los proyectos, las tareas, las etiquetas y las fechas de vencimiento, y la mayoría de las tareas repetitivas en inglés siguen repitiéndose. Las secciones, los recordatorios y las tareas terminadas no se transfieren, así que revise uno o dos proyectos antes de cancelar Todoist."
+      "h": "aef2cdd4c884",
+      "t": "**Use la aplicación oficial para Mac para importar desde Todoist.** El importador no se abrió en nuestra versión de la Store. Se transfieren los proyectos, las tareas, las etiquetas y las fechas de vencimiento, y la mayoría de las tareas repetitivas en inglés siguen repitiéndose. Las secciones, los recordatorios y las tareas terminadas no se transfieren, así que revise uno o dos proyectos antes de cancelar Todoist."
     },
     "rev:super-productivity:v.bad[0]": {
       "h": "bed6e3ebaad4",
@@ -89,16 +89,16 @@
       "t": "Tres tareas ficticias en la vista Hoy de Super Productivity. Al abrir el panel de detalles de Draft field report, se cambia su prioridad a High, luego se vuelve a None y se cierra el panel."
     },
     "rev:super-productivity:method[0][0]": {
-      "h": "cc08fee1bdc2",
-      "t": "Nuestra descripción de Super Productivity se basa en sus guías, las notas de la compilación local de Agent-Native y las opiniones de los usuarios en la tienda de aplicaciones de Linux, Bluesky, Lemmy y la Mac App Store. No hemos trasladado una cuenta real de Todoist."
+      "h": "d1c1295e38d2",
+      "t": "Importamos un proyecto de prueba desde Todoist a la aplicación oficial para Mac de Super Productivity 20.3.2. En Agent-Native Desktop 0.2.2439, probamos ambos importadores y comprobamos qué plugins estaban instalados. También usamos las guías de la aplicación, las notas de la compilación local de Agent-Native y las opiniones de los usuarios en la tienda de aplicaciones de Linux, Bluesky, Lemmy y la Mac App Store."
     },
     "rev:super-productivity:compat.heading": {
       "h": "c679699442dc",
       "t": "¿Puedes importar tus tareas de Todoist a Super Productivity?"
     },
     "rev:super-productivity:compat.body": {
-      "h": "d1a5d055b9bb",
-      "t": "El importador se conecta a su cuenta con una clave que puede copiar en los ajustes de Todoist. **Trate esa clave como una contraseña.**\n\nSuper Productivity le muestra lo que ha encontrado antes de añadir nada."
+      "h": "223893964ed4",
+      "t": "En la aplicación oficial para Mac, el importador se conecta a su cuenta con una clave que puede copiar en los ajustes de Todoist. **Trate esa clave como una contraseña.**\n\nSuper Productivity le muestra lo que ha encontrado antes de añadir nada."
     },
     "rev:super-productivity:compat.evidence": {
       "h": "ec2e2d8646d8",
@@ -109,8 +109,8 @@
       "t": "Qué se importa"
     },
     "rev:super-productivity:compat.table.takeaway": {
-      "h": "ea7077a3312d",
-      "t": "Las secciones, los recordatorios, los archivos adjuntos, las tareas terminadas y las etiquetas de subtareas se quedan atrás al importar, y los archivos CSV de Todoist no se pueden leer."
+      "h": "6af26e243880",
+      "t": "**Estos resultados corresponden a la aplicación oficial para Mac.** La versión instalada con Get no pudo abrir el importador de Todoist ni el de Microsoft To Do."
     },
     "rev:super-productivity:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -133,16 +133,16 @@
       "t": "La mayoría sigue repitiéndose"
     },
     "rev:super-productivity:compat.table.row[1].c[1]": {
-      "h": "577bca90454b",
-      "t": "Esto cubre las repeticiones en inglés. No lo hemos verificado con una cuenta de Todoist."
+      "h": "786089421145",
+      "t": "Nuestra tarea recurrente mantuvo su programación. La guía del importador cubre las repeticiones escritas en inglés."
     },
     "rev:super-productivity:compat.table.row[2].c[0]": {
-      "h": "80259beac1fb",
-      "t": "Figura en su guía de importación"
+      "h": "75854e7c18ea",
+      "t": "Importadas en la aplicación oficial para Mac"
     },
     "rev:super-productivity:compat.table.row[2].c[1]": {
-      "h": "866dda2052a8",
-      "t": "No hemos migrado una cuenta real. La lista de elementos que se transfieren procede de la guía de Super Productivity."
+      "h": "8f4cd5173743",
+      "t": "Super Productivity transfirió nuestras seis tareas y una subtarea, incluyendo las fechas de vencimiento, una programación recurrente y una nota."
     },
     "rev:super-productivity:story:plan-a-day.heading": {
       "h": "400d67bba585",
@@ -205,8 +205,8 @@
       "t": "¿Super Productivity funciona sin internet?"
     },
     "rev:super-productivity:qa[1][1]": {
-      "h": "738ba5787531",
-      "t": "**Sí.** La aplicación de escritorio guarda las tareas en el ordenador y solo necesita conexión para sincronizar o importar trabajo de servicios como GitHub."
+      "h": "392491fb959f",
+      "t": "**Sí.** Puedes planificar tu día y registrar el tiempo sin conexión. La aplicación oficial necesita conexión para sincronizar u obtener incidencias de GitHub."
     },
     "rev:super-productivity:qa[1][2]": {
       "h": "ec018a238ea7",
@@ -217,8 +217,8 @@
       "t": "¿Super Productivity funciona con Jira y GitHub?"
     },
     "rev:super-productivity:qa[2][1]": {
-      "h": "076647e4f9be",
-      "t": "**Sí.** Importa incidencias de Jira, GitHub y varios gestores similares, y los usuarios cuentan que pueden registrar el tiempo directamente en Jira."
+      "h": "6b84dd8a131b",
+      "t": "**Usa la aplicación oficial para GitHub.** Nuestra versión de la Store carece de ese plugin. Los usuarios informan que registran el tiempo en Jira en la aplicación oficial. No probamos Jira en la versión de la Store."
     },
     "rev:super-productivity:qa[2][2]": {
       "h": "0b231b93ddc4",
@@ -277,8 +277,8 @@
       "t": "El widget de Super Productivity para iPhone llegó en diciembre de 2026."
     },
     "rev:super-productivity:note:import": {
-      "h": "e4c62805c0cc",
-      "t": "Todoist abre archivos CSV y listas de Microsoft To Do. Super Productivity también importa desde Todoist."
+      "h": "50c8813264eb",
+      "t": "Todoist abre archivos CSV y listas de Microsoft To Do. La aplicación oficial para Mac de Super Productivity importó nuestras tareas de Todoist. La versión de la Store no pudo abrir ningún importador."
     },
     "orig:todoist:plans": {
       "h": "a02571f881b4",
@@ -305,8 +305,8 @@
       "t": "¿Puedo planificar un día en torno a incidencias de Jira o GitHub?"
     },
     "rev:super-productivity:story:integrations-and-focus.b[0].t[0]": {
-      "h": "c97f5441741d",
-      "t": "**Puedes incorporar incidencias a tu lista de tareas y trabajarlas en sesiones cronometradas.** Activar "
+      "h": "2990f8b7db0f",
+      "t": "**Para incidencias de GitHub, usa la aplicación oficial.** Nuestra versión de la Store carece del plugin de GitHub. Activar "
     },
     "rev:super-productivity:story:integrations-and-focus.b[0].t[1]": {
       "h": "047cfdebdd83",
@@ -325,8 +325,8 @@
       "t": " para tener un calendario integrado, que en Todoist solo está disponible con Pro."
     },
     "rev:super-productivity:story:integrations-and-focus.b[1].t[0]": {
-      "h": "d833039be85e",
-      "t": "Para escribir fechas, Super Productivity reconoce expresiones como “every friday” o “next tuesday 10am” solo si las precedes de una @. También importa incidencias de "
+      "h": "2d2876e0be69",
+      "t": "Para escribir fechas, Super Productivity reconoce expresiones como “every friday” o “next tuesday 10am” solo si las precedes de una @. La aplicación oficial también puede importar incidencias de "
     },
     "rev:super-productivity:story:integrations-and-focus.b[1].t[1]": {
       "h": "1d85814fcc90",

@@ -648,6 +648,10 @@
       "h": "86ea9fa7d2af",
       "t": "Google Docs तस्वीर: वीडियो कॉल केवल कुछ सशुल्क योजनाओं में उपलब्ध हैं।"
     },
+    "orig:google-docs:win.alt": {
+      "h": "a90ef7064797",
+      "t": "Google Docs में चित्रों के साथ सप्ताहांत की यात्रा का कार्यक्रम और योजनाओं की तालिका"
+    },
     "orig:google-docs:plans": {
       "h": "16f582beadb4",
       "t": "**Google Docs, Google Account के साथ मुफ़्त है।** Gemini समेत कुछ सुविधाओं के लिए सशुल्क प्लान चाहिए, जिसमें Google के अन्य कामकाजी ऐप्स भी शामिल हैं। दिसंबर 2026 में जाँचा गया।"
@@ -655,10 +659,6 @@
     "orig:google-docs:guideLink": {
       "h": "5841f64642e9",
       "t": "Google Docs के मुफ़्त विकल्पों की तुलना करें"
-    },
-    "orig:google-docs:win.alt": {
-      "h": "3d60dfe020c5",
-      "t": "Pages और Pageless के विकल्प के साथ Google Docs का एक पेज"
     },
     "orig:google-docs:slides[0].alt": {
       "h": "3d60dfe020c5",

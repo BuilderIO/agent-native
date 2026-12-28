@@ -545,16 +545,16 @@
       "t": "同じ 5,000 件の架空のイベントがすでに読み込まれた 1 台の Mac で、順番を入れ替えて計測しました。新しいページを開き、1 か月分がすべて表示されるまで待ちました。2027 年 6 月から 10 月までの 5 回の移動にかかった時間と、既知のイベントを対象とした 5 回の検索にかかった時間をそれぞれ合計しました。操作間の待ち時間は除外しています。Agent-Native Calendar のローカル版でテストしたため、この結果はホスト版の速度を示すものではありません。\n\nインポートは計測していません。Google Calendar では、5,000 件のイベントが入った 1 つのファイルからのインポートに 2 回試みて成功しませんでした。1,000 件のファイルではできました。そのため、250 件ずつ 20 ファイルに分けて全件を読み込みました。"
     },
     "cmp:google-calendar:add[0].gn[Google Calendar]": {
-      "h": "8a6920d5e61c",
-      "t": "Google Calendar はオンラインで動作しました。同じ Mac 上でローカル版の Agent-Native Calendar と比較しました。"
+      "h": "73a623512358",
+      "t": "同じ Mac で Google Calendar はオンラインで、Agent-Native Calendar はローカルで動かしました。Agent-Native Calendar のホスト版は試していません。"
     },
     "cmp:google-calendar:add[0].scope": {
       "h": "77bb340d2881",
       "t": "1つの作業につき3ラウンド · 2026年12月27日"
     },
     "cmp:google-calendar:add[0].gn[Agent-Native Calendar]": {
-      "h": "9dac0b175802",
-      "t": "この評価は、同じMac上でAgent-Native Calendarのローカル版とオンラインのGoogle Calendarを比較したものです。ホスト版は対象外です。"
+      "h": "73a623512358",
+      "t": "同じ Mac で Google Calendar はオンラインで、Agent-Native Calendar はローカルで動かしました。Agent-Native Calendar のホスト版は試していません。"
     },
     "cmp:google-calendar:trial.gn[Google Calendar]": {
       "h": "a558a95ac44e",

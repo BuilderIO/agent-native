@@ -237,8 +237,8 @@
       "t": "T3 Code zu Nutzungsdaten"
     },
     "alt:conductor:app:emdash.intro": {
-      "h": "86740c5bf7a5",
-      "t": "Emdash ist eine kostenlose Open-Source-Desktop-App, die **jeden Coding-Agent in einer eigenen Projektkopie ausführt**."
+      "h": "0d4547adcaf0",
+      "t": "Die kostenlose Open-Source-Desktop-App heißt jetzt Emdash Classic. Sie **führt jeden Coding-Agent in einer eigenen Projektkopie aus**."
     },
     "alt:conductor:app:emdash.slides[0].alt": {
       "h": "e95b1eb97f45",
@@ -657,60 +657,36 @@
       "t": "Conductor-Workflow"
     },
     "orig:conductor:perf.summary": {
-      "h": "e8df90b67aa8",
-      "t": "Conductor öffnete sich schneller neu und klonte ein Projekt schneller. T3 Code zeigte eine sehr große Datei im Terminal deutlich schneller an."
+      "h": "9c32db92a2ad",
+      "t": "**T3 Code zeigte eine sehr große Datei im Terminal mehr als zehnmal so schnell wie Conductor.** Conductor öffnete ein Projekt am schnellsten wieder. Conductor und T3 Code klonten eines in weniger als der halben Zeit von Emdash."
     },
     "orig:conductor:perf.scope": {
-      "h": "d2a466439f03",
-      "t": "Fünf Runden pro Aufgabe · Mac · 27. Dezember 2026"
+      "h": "18bbff5f9773",
+      "t": "Mittlere Zeit aus drei Runden pro Aufgabe · Mac · 28. Dezember 2026"
     },
     "orig:conductor:perf.method": {
-      "h": "8eedb6aff191",
-      "t": "Wir haben T3 Code Beta 0.1.17 und Conductor 0.107.2 auf einem M4-Mac mit 16 GB Arbeitsspeicher und macOS 27.0.1 verwendet, und beide waren abwechselnd zuerst dran. Wir haben den Bildschirm mit 60 Bildern pro Sekunde aufgezeichnet und jede Aufgabe von einem Tastendruck oder Klick bis zur letzten Änderung im App-Fenster gemessen. Für die Datei haben wir einen Befehl eingegeben, der eine 22 MB große Datei mit 1.000.000 Zeilen anzeigt, und vom Drücken der Eingabetaste bis zum Erscheinen der letzten Zeile und einer neuen Eingabeaufforderung gemessen. Für das erneute Öffnen haben wir beide Apps beendet und vom Klick auf das Dock-Symbol bis zum fertig gezeichneten leeren Chat des neuesten Projekts gemessen. Zum Klonen haben wir ein Projekt mit 21.501 Dateien von einem Git-Server auf demselben Mac kopiert und bis zum fertig gezeichneten leeren Chat des neuen Projekts gemessen. Jede Runde fügte jeder App ein weiteres Projekt hinzu. In T3 Code endeten erneutes Öffnen und Klonen, sobald der Branch-Name erschien. Das Terminal von T3 Code ist ein breiter Bereich unten, das von Conductor ein schmalerer an der Seite. Einen Projektordner hinzuzufügen und die Liste der Änderungen zu öffnen dauerte in beiden Apps weniger als eine Sekunde, deshalb zählt keines von beiden."
+      "h": "203da092744b",
+      "t": "28. Dezember 2026 · Wir haben Conductor 0.107.2, T3 Code Beta und Emdash auf einem Mac mit M4, 16 GB Arbeitsspeicher und macOS 27.0.1 verwendet. Beim Klonen waren es T3 Code 0.1.18 und Emdash 1.2.29, beim erneuten Öffnen und im Terminal T3 Code 0.1.17 und Emdash 1.2.24. Nichts wurde an ein KI-Modell gesendet. Conductor war angemeldet, in T3 Code war kein KI-Anbieter eingerichtet, und Emdash nutzte OpenCode 2.6.7.\n\nWir haben den Bildschirm mit 60 Bildern pro Sekunde aufgenommen. Jede Aufgabe endete mit der letzten großen Änderung im Fenster, gefolgt von fünf ruhigen Sekunden, die nicht zählen. Die Apps kamen abwechselnd zuerst dran, und wir nahmen die mittlere Zeit aus drei Runden.\n\nZum Klonen haben wir ein Projekt mit 21.501 Dateien kopiert und addiert, wie lange jede App auf jeden Klick und jede Eingabetaste reagierte, bis der Chat des neuen Projekts bereit zum Tippen war. Tippen und unsere eigenen Pausen zählen nicht. Conductor brauchte vier Eingaben, die anderen fünf. In der ersten Runde bewirkte unser erster Klick in Conductor nichts, deshalb haben wir diese Runde für alle drei Apps weggelassen und eine vierte durchgeführt. In Conductors vierter Runde kam durch ein spätes Neuzeichnen etwa sechs Sekunden dazu. Wir haben den Wert behalten.\n\nZum erneuten Öffnen haben wir alle Apps beendet und vom Klick im Dock gemessen, bis der Chat des geklonten Projekts bereit zum Tippen war. Emdash brauchte in der ersten Runde 8,2 Sekunden und danach etwa 3,4 Sekunden.\n\nFür das Terminal haben wir bei einem Befehl, der eine 110-MB-Datei mit 5 Millionen Zeilen anzeigt, die Eingabetaste gedrückt und gemessen, bis die letzte Zeile erschien. Jede App behielt ihre übliche Terminalgröße. Ein Durchlauf von Emdash dauerte 7,1 Sekunden, die anderen etwa 3."
     },
     "orig:conductor:perf.limits": {
       "h": "81d674f95f3a",
       "t": "Wir haben nur Arbeit auf dem Mac gemessen, keine KI-Antworten."
     },
     "orig:conductor:perf.evidence": {
-      "h": "79dae7b411bf",
-      "t": "Wie wir die beiden Apps und jeden Durchlauf gemessen haben"
+      "h": "813be9c9fcc5",
+      "t": "So haben wir die Apps gemessen, und jeder Durchlauf"
     },
     "cmp:conductor:trial.scope": {
-      "h": "d2a466439f03",
-      "t": "Fünf Runden pro Aufgabe · Mac · 27. Dezember 2026"
+      "h": "18bbff5f9773",
+      "t": "Mittlere Zeit aus drei Runden pro Aufgabe · Mac · 28. Dezember 2026"
     },
     "cmp:conductor:trial.summary": {
-      "h": "e8df90b67aa8",
-      "t": "Conductor öffnete sich schneller neu und klonte ein Projekt schneller. T3 Code zeigte eine sehr große Datei im Terminal deutlich schneller an."
+      "h": "9c32db92a2ad",
+      "t": "**T3 Code zeigte eine sehr große Datei im Terminal mehr als zehnmal so schnell wie Conductor.** Conductor öffnete ein Projekt am schnellsten wieder. Conductor und T3 Code klonten eines in weniger als der halben Zeit von Emdash."
     },
     "cmp:conductor:trial.method": {
-      "h": "8eedb6aff191",
-      "t": "Wir haben T3 Code Beta 0.1.17 und Conductor 0.107.2 auf einem M4-Mac mit 16 GB Arbeitsspeicher und macOS 27.0.1 verwendet, und beide waren abwechselnd zuerst dran. Wir haben den Bildschirm mit 60 Bildern pro Sekunde aufgezeichnet und jede Aufgabe von einem Tastendruck oder Klick bis zur letzten Änderung im App-Fenster gemessen. Für die Datei haben wir einen Befehl eingegeben, der eine 22 MB große Datei mit 1.000.000 Zeilen anzeigt, und vom Drücken der Eingabetaste bis zum Erscheinen der letzten Zeile und einer neuen Eingabeaufforderung gemessen. Für das erneute Öffnen haben wir beide Apps beendet und vom Klick auf das Dock-Symbol bis zum fertig gezeichneten leeren Chat des neuesten Projekts gemessen. Zum Klonen haben wir ein Projekt mit 21.501 Dateien von einem Git-Server auf demselben Mac kopiert und bis zum fertig gezeichneten leeren Chat des neuen Projekts gemessen. Jede Runde fügte jeder App ein weiteres Projekt hinzu. In T3 Code endeten erneutes Öffnen und Klonen, sobald der Branch-Name erschien. Das Terminal von T3 Code ist ein breiter Bereich unten, das von Conductor ein schmalerer an der Seite. Einen Projektordner hinzuzufügen und die Liste der Änderungen zu öffnen dauerte in beiden Apps weniger als eine Sekunde, deshalb zählt keines von beiden."
-    },
-    "cmp:conductor:trial.gn[Emdash]": {
-      "h": "3d7daa783cf5",
-      "t": "Wir haben T3 Code und Emdash auf einem M4 Mac mit lokalen Terminalbefehlen und einem Projektneustart verglichen. Conductor war außerhalb dieses Tests."
-    },
-    "cmp:conductor:add[0].scope": {
-      "h": "d2a466439f03",
-      "t": "Fünf Runden pro Aufgabe · Mac · 27. Dezember 2026"
-    },
-    "cmp:conductor:add[0].summary": {
-      "h": "a616ff16229d",
-      "t": "T3 Code hat vier Millionen Zeilen in 1.20 Sekunden ausgegeben, und Emdash brauchte 2.29 Sekunden. T3 Code hat das Projekt außerdem schneller wieder geöffnet."
-    },
-    "cmp:conductor:add[0].method": {
-      "h": "0ed30ee3af76",
-      "t": "Wir haben T3 Code Beta 0.1.17 und Emdash 1.2.24 mit einem lokalen Beispiel-Git-Projekt auf einem M4 Mac mit 16 GB Speicher und macOS 26.6.2 verwendet. Wir haben das Netzwerk eingeschaltet gelassen, aber keine Modellaufrufe gemacht und nichts gepusht. Wir haben 12 Zyklen zusammengezählt, vom Klick zum Öffnen eines Terminals, bis der neue Prompt den Fokus hatte, und vom Schließen, bis der ursprüngliche Prompt den Fokus zurückerhielt, einschließlich T3 Codes Bestätigung. Wir haben gemessen, wie lange das Ausgeben einer 88 MB großen Datei vom Drücken der Eingabetaste über die letzte Zeile bis zu einem neuen Prompt dauerte. Nach dem Beenden haben wir jeden Start gemessen, bis der Projektname erschien und das Terminal-Steuerelement verwendbar war. Emdash stellt das Terminal automatisch wieder her. In T3 Code klicken Sie, um es zu öffnen. Wir haben den Prompt nach der Zeitmessung überprüft. T3 Code war in ungeraden Runden zuerst an der Reihe. Wir haben die Runden vier und fünf hinzugefügt, weil ein Terminal in Runde zwei 1.05 Sekunden zum Öffnen brauchte und die Gesamtzeit dieser Runde damit auf 2.15 Sekunden stieg. Wir haben alle fünf Runden behalten, einschließlich der 91.7% Spanne für diese Aufgabe. Wir haben Emdash gegen T3 Code gemessen, nicht direkt gegen Conductor. Für die Geschwindigkeitsnote haben wir das Verhältnis von Emdash zu T3 Code genommen und auf das Ergebnis von T3 Code gegen Conductor angewendet. Das setzt voraus, dass sich die beiden bei den Conductor-Aufgaben gleich stark unterscheiden würden, was wir nicht gemessen haben."
-    },
-    "cmp:conductor:add[0].gn[T3 Code]": {
-      "h": "3d7daa783cf5",
-      "t": "Wir haben T3 Code und Emdash auf einem M4 Mac mit lokalen Terminalbefehlen und einem Projektneustart verglichen. Conductor war außerhalb dieses Tests."
-    },
-    "cmp:conductor:add[0].gn[Emdash]": {
-      "h": "3d7daa783cf5",
-      "t": "Wir haben T3 Code und Emdash auf einem M4 Mac mit lokalen Terminalbefehlen und einem Projektneustart verglichen. Conductor war außerhalb dieses Tests."
+      "h": "203da092744b",
+      "t": "28. Dezember 2026 · Wir haben Conductor 0.107.2, T3 Code Beta und Emdash auf einem Mac mit M4, 16 GB Arbeitsspeicher und macOS 27.0.1 verwendet. Beim Klonen waren es T3 Code 0.1.18 und Emdash 1.2.29, beim erneuten Öffnen und im Terminal T3 Code 0.1.17 und Emdash 1.2.24. Nichts wurde an ein KI-Modell gesendet. Conductor war angemeldet, in T3 Code war kein KI-Anbieter eingerichtet, und Emdash nutzte OpenCode 2.6.7.\n\nWir haben den Bildschirm mit 60 Bildern pro Sekunde aufgenommen. Jede Aufgabe endete mit der letzten großen Änderung im Fenster, gefolgt von fünf ruhigen Sekunden, die nicht zählen. Die Apps kamen abwechselnd zuerst dran, und wir nahmen die mittlere Zeit aus drei Runden.\n\nZum Klonen haben wir ein Projekt mit 21.501 Dateien kopiert und addiert, wie lange jede App auf jeden Klick und jede Eingabetaste reagierte, bis der Chat des neuen Projekts bereit zum Tippen war. Tippen und unsere eigenen Pausen zählen nicht. Conductor brauchte vier Eingaben, die anderen fünf. In der ersten Runde bewirkte unser erster Klick in Conductor nichts, deshalb haben wir diese Runde für alle drei Apps weggelassen und eine vierte durchgeführt. In Conductors vierter Runde kam durch ein spätes Neuzeichnen etwa sechs Sekunden dazu. Wir haben den Wert behalten.\n\nZum erneuten Öffnen haben wir alle Apps beendet und vom Klick im Dock gemessen, bis der Chat des geklonten Projekts bereit zum Tippen war. Emdash brauchte in der ersten Runde 8,2 Sekunden und danach etwa 3,4 Sekunden.\n\nFür das Terminal haben wir bei einem Befehl, der eine 110-MB-Datei mit 5 Millionen Zeilen anzeigt, die Eingabetaste gedrückt und gemessen, bis die letzte Zeile erschien. Jede App behielt ihre übliche Terminalgröße. Ein Durchlauf von Emdash dauerte 7,1 Sekunden, die anderen etwa 3."
     }
   }
 }

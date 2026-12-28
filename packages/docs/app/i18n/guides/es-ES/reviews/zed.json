@@ -129,20 +129,20 @@
       "t": "Qué puedes esperar"
     },
     "rev:zed:compat.table.row[0].c[0]": {
-      "h": "0f156201e119",
-      "t": "Importación documentada"
+      "h": "d8fc8b43f24e",
+      "t": "Ajustes básicos importados"
     },
     "rev:zed:compat.table.row[0].c[1]": {
-      "h": "4f432f970eb6",
-      "t": "**Zed indica que puede importar estos ajustes y usar los atajos estándar de VS Code.** Zed también lee las configuraciones de depuración guardadas en su proyecto."
+      "h": "c1f4fb57469a",
+      "t": "Zed importó la fuente, su tamaño, el ancho de tabulación, el guardado automático y el tamaño de letra del terminal. Revisa las variables del terminal. Zed 1.33.0 añadió comillas adicionales a los dos valores importados de VS Code 1.151.1."
     },
     "rev:zed:compat.table.row[1].c[0]": {
       "h": "ff341aa15bb3",
       "t": "No se transfiere"
     },
     "rev:zed:compat.table.row[1].c[1]": {
-      "h": "d8a6b1a75e59",
-      "t": "Zed tiene su propio catálogo, y sus funciones de extensión documentadas no incluyen paneles personalizados, como un explorador de bases de datos."
+      "h": "bf45dd88c39d",
+      "t": "**Vuelve a configurar tus atajos personalizados.** Ninguno de los dos se transfirió, pero ambos funcionaron al configurarlos en Zed. Las extensiones de VS Code no se transfieren."
     },
     "rev:zed:compat.table.row[2].c[0]": {
       "h": "8761628a966d",

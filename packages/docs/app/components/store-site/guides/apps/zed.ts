@@ -301,15 +301,15 @@ export const zed: AppGuide = {
         {
           app: "VS Code settings (fonts, tabs, autosave, terminal)",
           cells: [
-            { status: "partial", text: "Documented import" },
-            "**Zed says you can import these settings and use VS Code’s standard shortcuts.** Zed also reads debug configurations saved in your project.",
+            { status: "partial", text: "Basic settings imported" },
+            "Zed imported our font, font size, tab width, autosave and terminal font size. Check terminal variables. Zed 1.33.0 added extra quotes to both values we imported from VS Code 1.151.1.",
           ],
         },
         {
           app: "Extensions and your own shortcuts",
           cells: [
             { status: "missing", text: "Not brought over" },
-            "Zed has its own catalog, and a custom panel such as a database browser isn’t in its documented extension capabilities.",
+            "**Set custom shortcuts again.** Neither of ours transferred, but both worked when we added them in Zed. VS Code extensions don’t transfer.",
           ],
         },
         {

@@ -525,8 +525,8 @@
       "t": "引き継がれないもの"
     },
     "alt:vs-code:compat.table.row[1].c[2]": {
-      "h": "9bef0fa1485d",
-      "t": "Zed ではセットアップ時にフォント、タブ幅、書式設定を取り込めます。**拡張機能とカスタマイズしたショートカットは引き継がれません。**"
+      "h": "df41307b49da",
+      "t": "Zed にはフォントとそのサイズ、タブ幅、自動保存、ターミナルの文字サイズが引き継がれました。**独自のショートカットは設定し直してください。**VS Code の拡張機能は移行できません。"
     },
     "alt:vs-code:compat.table.row[2].c[0]": {
       "h": "ea19ed8c6033",
@@ -761,8 +761,8 @@
       "t": "VS Code、VS Code (OSS)、Zed では、2 つのファイルを選んで違いを確認できます。Cursor では組み込みの Compare Active File With… コマンドを使います。"
     },
     "cmp:vs-code:row:extensions.note": {
-      "h": "1280a39c7e3e",
-      "t": "VS Code には、ほかを大きく上回る拡張機能カタログがあります。VS Code (OSS) と Cursor は Open VSX という、より小規模なカタログを使います。Zed には独自のカタログがあります。Cursorでは検索するためにサインインを求められました。サインアウトした状態でもID指定でPython、Jupyter、Vim、Cline、httpYacをインストールできましたが、Live ShareやMicrosoftのC/C++拡張機能はその方法では見つかりませんでした。"
+      "h": "f66b9f1988bd",
+      "t": "VS Code には、ほかを大きく上回る拡張機能カタログがあります。VS Code (OSS) と Cursor は Open VSX という、より小規模なカタログを使います。Zed には独自のカタログがあります。サインアウトしたある Cursor セッションでは検索にサインインを求められました。別のセッションでは Python の結果が返されませんでした。サインアウトした状態でもID指定でPython、Jupyter、Vim、Cline、httpYacをインストールできましたが、Live ShareやMicrosoftのC/C++拡張機能はその方法では見つかりませんでした。"
     },
     "cmp:vs-code:row:panels.note": {
       "h": "d005645f757f",
@@ -777,8 +777,8 @@
       "t": "VS Code と Zed ではモデルを切り替えられます。VS Code (OSS) で候補を表示するには、無料の Twinny 拡張機能を使うと Mistral、DeepSeek、OpenRouter に対応できます。Cursor でもモデルを切り替えられますが、新しい個人向けプランでは、エージェントで他社のモデルを使うには月額 $30 以上のプランと利用料が必要です。プロバイダーによっては利用料がかかります。"
     },
     "cmp:vs-code:row:agents.note": {
-      "h": "865cd1aafce2",
-      "t": "VS Code、Zed、Cursor は Claude Code と Codex に対応しています。Open VSX にはどちらの拡張機能も掲載されています。VS Code (OSS) では Microsoft のマーケットプレイスではなく Open VSX からインストールします。"
+      "h": "dc1e270c8089",
+      "t": "VS Code、Zed、Cursor は Claude Code と Codex に対応しています。VS Code では、ローカルの Ollama モデルとカスタム モデル カタログを設定した後、Codex はサインインなしでファイルを編集し、コマンドを実行しました。Open VSX にはどちらの拡張機能も掲載されています。VS Code (OSS) では Microsoft のマーケットプレイスではなく Open VSX からインストールします。"
     },
     "cmp:vs-code:row:parallel.note": {
       "h": "767026dcd7b4",
@@ -809,8 +809,8 @@
       "t": "Zed ではデスクトップアプリから別のマシン上のプロジェクトを開けます。VS Code (OSS) はそのマシン上で実行し、ブラウザーから接続します。Cursor ではデスクトップアプリから SSH 接続します。"
     },
     "cmp:vs-code:row:collab.note": {
-      "h": "c146350c93c7",
-      "t": "Zed にはライブコラボレーション機能が組み込まれています。VS Code では、共同作業者が Microsoft の無料 Live Share 拡張機能を使います。VS Code (OSS) 用の Coder のガイドでは、CodeTogether を使うための code-server の設定方法を説明しています。無料セッションは最長 1 時間です。Cursor では Open Collaboration Tools を利用できます。公開サーバーは試用やオープンソースプロジェクト向けです。"
+      "h": "7219a9c04e03",
+      "t": "Zed にはライブコラボレーション機能が組み込まれています。VS Code では、共同作業者が Microsoft の無料 Live Share 拡張機能を使います。VS Code (OSS) では、Open Collaboration Tools がインストールされ、アカウントなしでセッションを開始するよう案内されました。共同編集は試していません。Cursor では Open Collaboration Tools を利用できます。公開サーバーは試用やオープンソースプロジェクト向けです。"
     },
     "cmp:vs-code:row:vim.note": {
       "h": "98b937b0a6df",

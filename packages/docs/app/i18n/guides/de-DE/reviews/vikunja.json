@@ -49,8 +49,8 @@
       "t": "**Wählen Sie Vikunja, wenn Sie Projekte teilen und jemand einen Server betreiben kann oder Sie für das Hosting Ihres Haushalts €10 im Monat zahlen möchten.** Bleiben Sie bei Todoist, wenn Sie hauptsächlich Ihr Handy nutzen, auf Datumsangaben wie „every third Friday“ angewiesen sind oder kostenlos ohne Einrichtung loslegen möchten."
     },
     "rev:vikunja:feedback": {
-      "h": "ede6e5946d1c",
-      "t": "Wir haben Vikunja 2.9.1 in einem Browser auf einem Mac verwendet, auf unserer eigenen lokalen Kopie mit Wegwerfkonten und erfundenen Aufgaben, einschließlich des Teilens eines Projekts mit einem zweiten lokalen Konto und des Erstellens eines Freigabelinks. Wir haben das Teilen im Team, das kostenpflichtige Hosting, ein echtes Todoist-Konto, E-Mail-Erinnerungen und die Handy-Apps noch nicht ausprobiert. Was wir darüber sagen, stammt von den eigenen Seiten von Vikunja. Bei der CSV-Datei handelte es sich um zwei von uns im Layout von Todoist erstellte Zeilen, nicht um eine von Todoist gespeicherte Datei."
+      "h": "53ebf21e99e1",
+      "t": "Wir haben Vikunja 2.9.1 in einem Browser auf einem Mac verwendet, auf unserer eigenen lokalen Kopie mit Wegwerfkonten und erfundenen Aufgaben, einschließlich des Teilens eines Projekts mit einem zweiten lokalen Konto und des Erstellens eines Freigabelinks. Wir haben ein Zwei-Zeilen-Beispiel und eine aus Todoist exportierte CSV ausprobiert. Für direkten Import, kostenpflichtiges Hosting, E-Mail-Erinnerungen und mobile Apps haben wir die Dokumentation des Herstellers verwendet."
     },
     "rev:vikunja:desc": {
       "h": "81dd4456504f",
@@ -97,8 +97,8 @@
       "t": "Kann ich meine Todoist-Aufgaben zu Vikunja übertragen?"
     },
     "rev:vikunja:compat.body": {
-      "h": "f5d3e4cabe7d",
-      "t": "**Legen Sie die Spalten beim Import einer Todoist-artigen CSV selbst fest.** Vikunjas Standardzuordnung kann Zeilen in unbetitelte, dringende Aufgaben ohne Daten verwandeln, und eine direkt aus Todoist exportierte Datei haben wir nicht getestet."
+      "h": "1e76f036aa09",
+      "t": "**Aus sieben Aufgaben wurden elf Zeilen**, als wir eine Todoist-CSV importierten. Selbst nachdem wir die Spalten zugeordnet hatten, verlor die Teilaufgabe ihre Verknüpfung zur übergeordneten Aufgabe."
     },
     "rev:vikunja:compat.evidence": {
       "h": "0f008dec05a6",
@@ -109,8 +109,8 @@
       "t": "Was Sie importieren"
     },
     "rev:vikunja:compat.table.takeaway": {
-      "h": "9743c8963593",
-      "t": "Eine wiederkehrende Frist verschwand ohne Warnung in unserem Zwei-Zeilen-Beispiel. Wir haben noch keine direkte Übertragung oder eine von Todoist selbst exportierte CSV ausprobiert."
+      "h": "9bbd4aa84447",
+      "t": "**Prüfen Sie Termine und Prioritäten, bevor Sie sich auf einen CSV-Import verlassen.** Nur zwei unserer sechs Fälligkeitstermine blieben erhalten, und die Prioritäten wurden umgekehrt."
     },
     "rev:vikunja:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -121,20 +121,20 @@
       "t": "Das können Sie erwarten"
     },
     "rev:vikunja:compat.table.row[0].c[0]": {
-      "h": "80259beac1fb",
-      "t": "Im Importleitfaden aufgeführt"
+      "h": "1a367c79441e",
+      "t": "Einrichtung erforderlich"
     },
     "rev:vikunja:compat.table.row[0].c[1]": {
-      "h": "53ba0515e2c3",
-      "t": "In der Anleitung wird Todoist als Importoption von Vikunja aufgeführt. Hier war kein Todoist-Konto verbunden."
+      "h": "d9ce86f081e8",
+      "t": "Auf einem selbst gehosteten Server ist der Todoist-Importer von Vikunja standardmäßig deaktiviert. Der Serveradministrator muss ihn bei Todoist registrieren und aktivieren. Wir haben diesen Weg nicht ausprobiert."
     },
     "rev:vikunja:compat.table.row[1].c[0]": {
-      "h": "d41c37d34175",
-      "t": "Funktioniert nach Zuordnung der Spalten"
+      "h": "d41f2804a855",
+      "t": "Einige Termine gingen verloren"
     },
     "rev:vikunja:compat.table.row[1].c[1]": {
-      "h": "e93008ad28cf",
-      "t": "Das Wählen der Titel- und Fälligkeitsdatumsspalten und das Leerenlassen der Priorität bewahrte sowohl die Aufgabennamen als auch das gewöhnliche Datum. @Rooms blieb im Titel, und **„every Friday“ verlor sowohl das Datum als auch die Wiederholung**."
+      "h": "53f679f840d9",
+      "t": "In einem separaten Zwei-Zeilen-Beispiel bewahrte das Wählen der Titel- und Fälligkeitsdatumsspalten und das Leerenlassen der Priorität sowohl die Aufgabennamen als auch das gewöhnliche Datum. @Rooms blieb im Titel, und **„every Friday“ verlor sowohl das Datum als auch die Wiederholung**."
     },
     "rev:vikunja:story:sharing-in-vikunja.heading": {
       "h": "8ca830222fe8",
@@ -361,8 +361,8 @@
       "t": "Im Gratis-Tarif von Todoist können Sie drei speichern."
     },
     "rev:vikunja:note:import": {
-      "h": "9abf8fdccf6e",
-      "t": "Todoist öffnet CSV-Dateien und Microsoft-To-Do-Listen. Vikunja bietet Importe von Todoist, Trello, TickTick und anderen. In einer CSV mit zwei Zeilen im Layout von Todoist hätten Vikunjas eigene Spaltenauswahlen zwei unbetitelte Aufgaben ohne Datum ergeben. Nachdem wir Titel- und Fälligkeitsdatumsspalten in der App gesetzt und Priorität ausgelassen hatten, kamen beide Namen und das einfache Datum an, eine als @Rooms geschriebene Beschriftung blieb im Titel, und „every Friday“ kam ohne Datum, ohne Wiederholung und ohne Warnung an."
+      "h": "84d0b92365c9",
+      "t": "Todoist akzeptiert CSV-Dateien und Microsoft-To-Do-Listen. Auf einem selbst gehosteten Server ist der Todoist-Importer von Vikunja standardmäßig deaktiviert. Der Serveradministrator muss ihn bei Todoist registrieren und aktivieren. Vikunja importierte unsere Todoist-CSV, verlor jedoch vier Fälligkeitstermine und kehrte die Prioritäten um."
     },
     "orig:todoist:plans": {
       "h": "a02571f881b4",

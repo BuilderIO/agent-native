@@ -569,8 +569,8 @@
       "t": "En Cursor y Zed puedes preguntar sobre el código sin señalar un archivo. El agente busca en el proyecto por ti. En VS Code (OSS), esa búsqueda depende de una extensión de agente."
     },
     "cmp:cursor:row:extensions.note": {
-      "h": "8e7673ad219a",
-      "t": "Cursor y VS Code (OSS) usan Open VSX, que es mucho más grande. Zed tiene un catálogo propio. Cursor nos pidió iniciar sesión para buscar. Pudimos instalar Python, Jupyter, Vim, Cline y httpYac por ID sin iniciar sesión. Cursor no encontró Live Share ni la extensión C/C++ de Microsoft de ese modo."
+      "h": "b648d2d70250",
+      "t": "Cursor y VS Code (OSS) usan Open VSX, que es mucho más grande. Zed tiene un catálogo propio. Una sesión de Cursor sin iniciar sesión nos pidió iniciar sesión para buscar. Otra no devolvió resultados para Python. Pudimos instalar Python, Jupyter, Vim, Cline y httpYac por ID sin iniciar sesión. Cursor no encontró Live Share ni la extensión C/C++ de Microsoft de ese modo."
     },
     "cmp:cursor:row:panels.note": {
       "h": "6086cfadf3d9",
@@ -625,8 +625,8 @@
       "t": "Cursor y Zed pueden abrir un proyecto en otra máquina desde la app de escritorio. VS Code (OSS) se ejecuta en esa máquina y te conectas con un navegador."
     },
     "cmp:cursor:row:collab.note": {
-      "h": "7c998cf2b512",
-      "t": "Zed incluye colaboración en vivo integrada. Cursor ofrece Open Collaboration Tools, cuyo servidor público es para proyectos de código abierto y pruebas. La guía de Coder explica cómo configurar CodeTogether en code-server. Las sesiones gratuitas duran hasta una hora."
+      "h": "a22de049b25a",
+      "t": "Zed incluye colaboración en vivo integrada. Cursor ofrece Open Collaboration Tools, cuyo servidor público es para proyectos de código abierto y pruebas. En VS Code (OSS), Open Collaboration Tools se instaló y ofreció iniciar una sesión sin una cuenta. No intentamos editar juntos."
     },
     "cmp:cursor:row:cloud-agents.note": {
       "h": "75744b1f3038",

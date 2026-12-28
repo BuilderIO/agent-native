@@ -513,8 +513,8 @@
       "t": "Audition und SoundCraft haben einen integrierten De-Esser. In Audacity erhalten Sie einen über den Mod Tame sibilance."
     },
     "cmp:audition:row:macros.note": {
-      "h": "68132b30e1d1",
-      "t": "Audition kann einen Auftrag auf einen ganzen Dateiordner anwenden. Audacity 4.0 hat keine Makros. Sie sind in einer Testversion von 4.1 enthalten, die Ihre alten Makros nicht importiert. Wenn Sie auf Makros angewiesen sind, bleiben Sie vorerst bei Version 3. SoundCrafts Kommandozeilen-Tool führt eine gespeicherte Befehlsliste auf einer Session aus. Wir haben es nicht mit einem Dateiordner getestet."
+      "h": "95ca5cd29e00",
+      "t": "Audition kann einen Auftrag auf einen ganzen Dateiordner anwenden. Audacity 4.0 hat keine Makros. Sie sind in einer Testversion von 4.1 enthalten, die Ihre alten Makros nicht importiert. Wenn Sie auf Makros angewiesen sind, bleiben Sie vorerst bei Version 3. In der Store-Version von SoundCraft fanden wir keine Makros. Das separate Kommandozeilenprogramm führt gespeicherte Befehle für jeweils eine Sitzung aus."
     },
     "cmp:audition:row:omf.note": {
       "h": "2e0fc2120b49",

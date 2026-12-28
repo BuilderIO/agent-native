@@ -401,9 +401,14 @@ it("uses the sticky-note board for Miro and the Excalidraw review", () => {
   ]);
   const row = rows.find((r) => r.app === "Excalidraw");
   expect(row?.performance).toBe(100);
-  expect(row?.performanceNote).toContain("1,600 notes");
+  // oracle-change: Keep the board size in timings and share the storage caveat.
+  expect(fieldwork?.trial?.method).toContain("1,600 sticky notes");
+  const note = fieldwork?.trial?.gradeNotes?.Miro;
+  expect(note).toContain("saved in the browser");
+  expect(note).toContain("over the internet");
+  expect(row?.performanceNote).toBe(note);
   expect(reviewReport(review).score.performance).toBe(100);
-  expect(reviewReport(review).score.performanceNote).toContain("1,600 notes");
+  expect(reviewReport(review).score.performanceNote).toBe(note);
 });
 
 // oracle-change: Only Lucidchart still borrows the seating-chart grade.
@@ -959,13 +964,15 @@ it("uses the same two-Mac sync test for all three apps and keeps Nextcloud separ
     1,
   );
   // oracle-change: Syncthing’s large-file time moved 17% between the tests, so Nextcloud keeps its own grade.
+  // oracle-change: Nextcloud’s grade now comes from the Dec 28 test that also has Dropbox.
   expect(rows.find((r) => r.app === "Nextcloud")?.performance).toBeCloseTo(
-    64.23,
+    57.16,
     2,
   );
-  expect(rows.find((r) => r.app === "Nextcloud")?.performanceNote).toContain(
-    "Linux",
-  );
+  // oracle-change: The grade no longer comes from a Linux test, so no note says it does.
+  expect(
+    rows.find((r) => r.app === "Nextcloud")?.performanceNote,
+  ).toBeUndefined();
   expect(reviewReport(review).score.performance).toBeCloseTo(76.6, 1);
 });
 
@@ -1235,23 +1242,22 @@ it("grades PowerPoint and Google Slides in separate tests", () => {
   );
 });
 
-// oracle-change: Conductor and T3 Code now take their grades from the test of the two, and Emdash keeps its terminal test.
-it("grades Conductor and T3 Code from their own test in the guide and T3 Code review", () => {
+// oracle-change: All three coding apps were timed together on December 28, so the page has one test.
+it("grades Conductor, T3 Code and Emdash from one test in the guide and T3 Code review", () => {
   const guide = alternatives.find((page) => page.slug === "conductor");
   const review = reviews.find((r) => r.name === "T3 Code");
   assert(guide && review);
   const { rows, originalScores } = guideScores(guide);
-  expect(originalScores.performance).toBeCloseTo(51.15, 2);
+  expect(originalScores.performance).toBeCloseTo(45.18, 2);
   expect(rows.find((row) => row.app === "T3 Code")?.performance).toBeCloseTo(
-    82.71,
+    82.39,
     2,
   );
-  // oracle-change: The two tests ran different jobs, so Emdash keeps its own test’s grade.
   expect(rows.find((row) => row.app === "Emdash")?.performance).toBeCloseTo(
-    70.93,
+    46.99,
     2,
   );
-  expect(reviewReport(review).score.performance).toBeCloseTo(82.71, 2);
+  expect(reviewReport(review).score.performance).toBeCloseTo(82.39, 2);
 });
 
 // oracle-change: Zed completed the December 27 jobs, including the new duplicate removal test.
@@ -1770,6 +1776,7 @@ it("keeps launch and the excluded saves separate from the three-editor study", (
 
 // oracle-change: ArmorPaint 1.1 was timed on Linux on December 26 (three rounds on a second machine of the same type, verified within 0.7% on Material Maker) and added alongside TextureCraft and Material Maker; ArmorPaint scores A (94.2), TextureCraft moves from A to C (68.2), and Material Maker scores D (19.6).
 // oracle-change: Substance 3D Painter was timed against TextureCraft on a Mac on December 27, so both take their grades from that test.
+// oracle-change: The December 28 Mac session, with a matched bake, replaces the December 27 times.
 it("grades Painter and TextureCraft from a Mac test, and ArmorPaint and Material Maker from a Linux one", () => {
   const guide = alternatives.find(
     (page) => page.slug === "substance-3d-painter",
@@ -1801,11 +1808,11 @@ it("grades Painter and TextureCraft from a Mac test, and ArmorPaint and Material
   );
   expect(
     rows.find((row) => row.app === "TextureCraft")?.performance,
-  ).toBeCloseTo(81.474, 2);
+  ).toBeCloseTo(80.2, 1);
   expect(
     rows.find((row) => row.app === "Material Maker")?.performance,
   ).toBeCloseTo(19.643, 2);
-  expect(originalScores.performance).toBeCloseTo(67.451, 2);
+  expect(originalScores.performance).toBeCloseTo(70.9, 1);
 });
 
 // oracle-change: Graphviz Online now has its own Mac session; only Mermaid borrows the Linux score.
@@ -1968,34 +1975,20 @@ it("uses the matched Mac graph for Designer, MaterialCraft and Material Maker an
   ]);
 });
 
-it("grades DbGate on the paired MySQL runs and keeps the original TablePlus and DBeaver grades", () => {
+// oracle-change: One December 28 session times TablePlus, DBeaver and DbGate together on PostgreSQL.
+it("grades TablePlus, DBeaver and DbGate from one test", () => {
   const guide = alternatives.find((page) => page.slug === "tableplus");
   assert(guide);
   const { originalScores, rows, fieldwork } = guideScores(guide);
-  const pair = fieldwork?.additionalTrials?.find((trial) =>
-    trial.runs.some(({ app }) => app === "DbGate"),
+  expect(fieldwork?.additionalTrials ?? []).toEqual([]);
+  expect(originalScores.performance).toBeCloseTo(68.5, 1);
+  expect(rows.find((r) => r.app === "DBeaver")?.performance).toBeCloseTo(
+    25.2,
+    1,
   );
-  assert(pair);
-  expect(
-    matchedTasks(["TablePlus", "DbGate"], pair).map(({ values }) => values),
-  ).toEqual([
-    [5014, 4917],
-    [3832, 4268],
-    [23210, 7738],
-  ]);
-  expect(speedScores(["TablePlus", "DbGate"], pair)[1]?.score).toBeCloseTo(
-    97.3,
-    2,
-  );
-  // oracle-change: The two tests ran different jobs, so DbGate keeps its own test’s grade.
-  expect(rows.find(({ app }) => app === "DbGate")?.performance).toBeCloseTo(
-    97.3,
-    2,
-  );
-  expect(originalScores.performance).toBeCloseTo(70.75, 2);
-  expect(rows.find(({ app }) => app === "DBeaver")?.performance).toBeCloseTo(
-    42.15,
-    2,
+  expect(rows.find((r) => r.app === "DbGate")?.performance).toBeCloseTo(
+    73.8,
+    1,
   );
 });
 
@@ -2011,8 +2004,6 @@ it("keeps unlinked speed tests out of a speed column", () => {
     // oracle-change: Inkscape, Scribus, Emdash, DbGate, Nextcloud and Univer lost links that don’t meet the job-by-job rule.
     illustrator: ["Inkscape"],
     indesign: ["Scribus"],
-    conductor: ["Emdash"],
-    tableplus: ["DbGate"],
     dropbox: ["Nextcloud"],
     // oracle-change: AutoCAD’s page now grades all four apps from one session.
     // oracle-change: Both editor pages now use the four-app test.
@@ -2024,8 +2015,8 @@ it("keeps unlinked speed tests out of a speed column", () => {
     "substance-3d-painter": ["ArmorPaint", "Material Maker"],
     // oracle-change: All four Final Cut Pro page editors are now timed in one test.
     word: ["GenOffice Docs"],
-    // oracle-change: Excel, Calc and GenOffice Sheets were timed together on the same three jobs; GridCraft keeps its earlier grade.
-    excel: ["GridCraft", "Univer Sheets"],
+    // oracle-change: GenOffice Sheets now ran in the Excel test.
+    excel: ["Univer Sheets"],
     // oracle-change: Calc and Univer are both linked through GridCraft.
     "google-sheets": ["GridCraft"],
     // oracle-change: Open Slide now ran in the PowerPoint test.

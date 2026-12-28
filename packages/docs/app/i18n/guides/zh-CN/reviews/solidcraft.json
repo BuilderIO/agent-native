@@ -65,8 +65,8 @@
       "t": "**给加工店一份工程图。**在一张图纸上放置零件的多个视图及其尺寸。"
     },
     "rev:solidcraft:v.good[2]": {
-      "h": "8e9597ebd5f9",
-      "t": "**用户表示，他们会借助 AI 制作零件。** 桌面聊天支持 Claude Code 和 Codex。"
+      "h": "1f1e187078dd",
+      "t": "**用户表示，他们会在 SolidCraft 自带的桌面应用中借助 AI 制作零件。** 其聊天功能支持 Claude Code 和 Codex。"
     },
     "rev:solidcraft:v.bad[0]": {
       "h": "ef66e06c6763",
@@ -213,8 +213,8 @@
       "t": "AI 能帮我绘制零件吗？"
     },
     "rev:solidcraft:story:build-with-ai.b[0].t[0]": {
-      "h": "88ce71a2ae47",
-      "t": "**您可以在桌面版中让 AI 助手生成初稿。**一位用户给 Codex 一张铅笔草图照片和一段文字说明，得到了一份 3D 模型。"
+      "h": "02f6a9f5125b",
+      "t": "**在我们通过 Get 安装的版本中，SolidCraft 的内置聊天功能已被禁用。**一位用户给 Codex 一张铅笔草图照片和一段文字说明，得到了一份 3D 模型。"
     },
     "rev:solidcraft:story:build-with-ai.b[1].t[0]": {
       "h": "43ed8fa54d2f",
@@ -229,8 +229,8 @@
       "t": "。你可以撤销一次请求产生的所有更改。"
     },
     "rev:solidcraft:story:build-with-ai.b[2].t[0]": {
-      "h": "2c42576571fe",
-      "t": "我们还没有亲自试过那个助手，所以没有验证它给出的尺寸是否准确。"
+      "h": "e7d68a8fb270",
+      "t": "我们尚未测试在 Agent-Native 自带的聊天中构建零件，也没有检查 AI 生成零件的尺寸。"
     },
     "rev:solidcraft:story:3d-printing.heading": {
       "h": "6127fee7e1e3",
@@ -401,8 +401,8 @@
       "t": "请对方提供 SLDPRT 零件或 SLDASM 装配体的 STEP 副本。"
     },
     "rev:solidcraft:note:ai-assistant": {
-      "h": "d4ab61caf59c",
-      "t": "用户提到在 SolidCraft 中用 AI 制作零件，但我们还没有测试它的桌面聊天功能。SOLIDWORKS 展示了它的助手如何根据提示添加孔，并让 STEP 和 IGES 零件变得可编辑，但我们无法确认它能否根据描述创建完整零件。"
+      "h": "4e71f840ec94",
+      "t": "SolidCraft 的内置聊天需要其独立的桌面应用。我们还没有尝试使用 Agent-Native 自带的聊天构建零件。SOLIDWORKS 展示了它的助手如何根据提示添加孔，并让 STEP 和 IGES 零件变得可编辑，但我们无法确认它能否根据描述创建完整零件。"
     },
     "rev:solidcraft:note:machining": {
       "h": "f7931d842743",

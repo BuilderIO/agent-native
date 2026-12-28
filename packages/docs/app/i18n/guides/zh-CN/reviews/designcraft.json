@@ -421,8 +421,8 @@
       "t": "DesignCraft 可以将章节合并成一本书，并生成一个目录，但无法为整本书建立统一索引。"
     },
     "rev:designcraft:note:personalized-copies-from-a-spreadsheet": {
-      "h": "6b86c08e6ca9",
-      "t": "制作个性化信件请使用 InDesign。在 DesignCraft 网页版中，我们无法在 Data Merge 中选择地址列表。"
+      "h": "45e21744db44",
+      "t": "制作个性化信件请使用 InDesign。在此处安装的 DesignCraft 版本中，Data Merge 可以打开，但我们无法选择地址列表。"
     },
     "rev:designcraft:note:indesign-plug-ins-and-scripts": {
       "h": "2b589968304b",

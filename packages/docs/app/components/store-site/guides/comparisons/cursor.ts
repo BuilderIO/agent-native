@@ -166,7 +166,7 @@ export const cursor: GuideData = {
         id: "extensions",
         name: "Extension catalog",
         values: ["verified", "verified", "verified"],
-        note: "Cursor and VS Code (OSS) use Open VSX, which is much bigger. Zed has a catalog of its own. Cursor asked us to sign in to search. We could install Python, Jupyter, Vim, Cline and httpYac by ID while signed out. Cursor couldn’t find Live Share or Microsoft’s C/C++ extension that way.",
+        note: "Cursor and VS Code (OSS) use Open VSX, which is much bigger. Zed has a catalog of its own. One signed-out Cursor session asked us to sign in to search. Another returned no results for Python. We could install Python, Jupyter, Vim, Cline and httpYac by ID while signed out. Cursor couldn’t find Live Share or Microsoft’s C/C++ extension that way.",
         sources: [
           "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/vs-code-cursor/README.md#merge-conflicts-and-extensions",
           "https://coder.com/docs/code-server/FAQ",
@@ -320,10 +320,10 @@ export const cursor: GuideData = {
         id: "collab",
         name: "Live collaboration",
         values: ["partial", "partial", "verified"],
-        note: "Zed has live collaboration built in. Cursor offers Open Collaboration Tools, whose public server is for open source projects and trials. Coder’s guide explains how to set up CodeTogether in code-server. Free sessions last up to an hour.",
+        note: "Zed has live collaboration built in. Cursor offers Open Collaboration Tools, whose public server is for open source projects and trials. In VS Code (OSS), Open Collaboration Tools installed and offered to start a session without an account. We didn’t try editing together.",
         sources: [
           "https://open-vsx.org/extension/typefox/open-collaboration-tools",
-          "https://coder.com/docs/code-server/collaboration",
+          "https://open-vsx.org/extension/typefox/open-collaboration-tools",
           "https://zed.dev/docs/collaboration/overview",
         ],
       },

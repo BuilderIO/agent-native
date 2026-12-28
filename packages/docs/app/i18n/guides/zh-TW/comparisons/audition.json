@@ -513,8 +513,8 @@
       "t": "Audition 和 SoundCraft 都內建去齒音功能。Audacity 可透過 Tame sibilance 模組取得這項功能。"
     },
     "cmp:audition:row:macros.note": {
-      "h": "68132b30e1d1",
-      "t": "Audition 可以對整個資料夾的檔案執行同一項工作。Audacity 4.0 沒有巨集。測試版 4.1 才有巨集，但無法匯入舊版巨集；如果您仰賴巨集，目前請繼續使用版本 3。SoundCraft 的命令列工具可以對單一工作階段執行一份已儲存的指令清單。我們尚未測試它能否處理整個資料夾的檔案。"
+      "h": "95ca5cd29e00",
+      "t": "Audition 可以對整個資料夾的檔案執行同一項工作。Audacity 4.0 沒有巨集。測試版 4.1 才有巨集，但無法匯入舊版巨集；如果您仰賴巨集，目前請繼續使用版本 3。我們在商店版 SoundCraft 中找不到巨集。另行提供的命令列工具可執行儲存的指令，每次處理一個工作階段。"
     },
     "cmp:audition:row:omf.note": {
       "h": "2e0fc2120b49",

@@ -807,3 +807,12 @@ it("keeps the review language in story, grade and popover links", () => {
     "/de-de/apps/alternatives/capcut/?view=all#performance",
   ]);
 });
+
+it("charts a test with Photoshop while the Photoshop speed section is closed", async () => {
+  const root = await servedPage("photoshop");
+  const legend = root.querySelectorAll("#performance > ul li");
+  expect([...legend].map((item) => item.textContent).slice(0, 2)).toEqual([
+    "Photoshop",
+    "Compositor",
+  ]);
+});

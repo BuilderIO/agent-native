@@ -525,8 +525,8 @@
       "t": "不会一并导入"
     },
     "alt:vs-code:compat.table.row[1].c[2]": {
-      "h": "9bef0fa1485d",
-      "t": "Zed 会在设置时导入字体、制表符大小和格式设置。**扩展和自定义快捷键不会随之导入**。"
+      "h": "df41307b49da",
+      "t": "Zed 导入了字体、字号、制表符宽度、自动保存设置和终端字号。**自定义快捷键需要重新设置。**VS Code 扩展无法迁移。"
     },
     "alt:vs-code:compat.table.row[2].c[0]": {
       "h": "ea19ed8c6033",
@@ -761,8 +761,8 @@
       "t": "VS Code、VS Code (OSS) 和 Zed 都可以让你选择两个文件来查看差异。在 Cursor 中，使用内置的 Compare Active File With… 命令。"
     },
     "cmp:vs-code:row:extensions.note": {
-      "h": "1280a39c7e3e",
-      "t": "VS Code 的扩展目录规模最大。VS Code (OSS) 使用较小的扩展目录 Open VSX，Cursor 也一样。Zed 有自己的扩展目录。Cursor 要求登录才能搜索。在未登录状态下，我们可以通过 ID 安装 Python、Jupyter、Vim、Cline 和 httpYac，但 Cursor 无法通过这种方式找到 Live Share 或 Microsoft 的 C/C++ 扩展。"
+      "h": "f66b9f1988bd",
+      "t": "VS Code 的扩展目录规模最大。VS Code (OSS) 使用较小的扩展目录 Open VSX，Cursor 也一样。Zed 有自己的扩展目录。一个未登录的 Cursor 会话要求我们登录才能搜索。另一个会话搜索 Python 返回无结果。在未登录状态下，我们可以通过 ID 安装 Python、Jupyter、Vim、Cline 和 httpYac，但 Cursor 无法通过这种方式找到 Live Share 或 Microsoft 的 C/C++ 扩展。"
     },
     "cmp:vs-code:row:panels.note": {
       "h": "d005645f757f",
@@ -777,8 +777,8 @@
       "t": "VS Code 和 Zed 都允许切换模型。在 VS Code (OSS) 中，免费扩展 Twinny 支持 Mistral、DeepSeek 和 OpenRouter，可用于获取建议。Cursor 也能切换模型，但在新的个人套餐中，要在智能体里使用其他公司的模型，需要订阅每月 $30 或更高的套餐，另加用量费用。服务商可能会按使用量收费。"
     },
     "cmp:vs-code:row:agents.note": {
-      "h": "865cd1aafce2",
-      "t": "VS Code、Zed 和 Cursor 都支持 Claude Code 和 Codex。Open VSX 上列有这两个扩展，。VS Code (OSS) 从 Open VSX 安装它们，而不是从 Microsoft 的市场安装。"
+      "h": "dc1e270c8089",
+      "t": "VS Code、Zed 和 Cursor 都支持 Claude Code 和 Codex。在 VS Code 中，我们在配置了本地 Ollama 模型和自定义模型目录后，Codex 无需登录即可编辑文件并运行命令。Open VSX 上列有这两个扩展，。VS Code (OSS) 从 Open VSX 安装它们，而不是从 Microsoft 的市场安装。"
     },
     "cmp:vs-code:row:parallel.note": {
       "h": "767026dcd7b4",
@@ -809,8 +809,8 @@
       "t": "Zed 的桌面应用可以打开另一台机器上的项目。VS Code (OSS) 在那台机器上运行，你可以通过浏览器连接。Cursor 的桌面应用可以通过 SSH 连接。"
     },
     "cmp:vs-code:row:collab.note": {
-      "h": "c146350c93c7",
-      "t": "Zed 内置实时协作功能。在 VS Code 中，协作者可以使用 Microsoft 的免费 Live Share 扩展。Coder 的 VS Code (OSS) 指南介绍了如何配置 code-server 以使用 CodeTogether。免费会话最长持续一小时。Cursor 可以使用 Open Collaboration Tools，其公开服务器面向试用和开源项目。"
+      "h": "7219a9c04e03",
+      "t": "Zed 内置实时协作功能。在 VS Code 中，协作者可以使用 Microsoft 的免费 Live Share 扩展。在 VS Code (OSS) 中，Open Collaboration Tools 已安装并提供无需账户即可启动会话的功能。我们没有尝试共同编辑。Cursor 可以使用 Open Collaboration Tools，其公开服务器面向试用和开源项目。"
     },
     "cmp:vs-code:row:vim.note": {
       "h": "98b937b0a6df",

@@ -648,6 +648,10 @@
       "h": "86ea9fa7d2af",
       "t": "Image Google Docs : seuls certains plans payants ont les appels vidéo."
     },
+    "orig:google-docs:win.alt": {
+      "h": "a90ef7064797",
+      "t": "Google Docs avec un itinéraire de week-end illustré et un tableau des activités"
+    },
     "orig:google-docs:plans": {
       "h": "16f582beadb4",
       "t": "**Google Docs est gratuit avec un compte Google.** Certaines fonctionnalités, dont Gemini, nécessitent un abonnement payant, qui donne aussi accès aux autres applications de travail de Google. Vérifié en décembre 2026."
@@ -655,10 +659,6 @@
     "orig:google-docs:guideLink": {
       "h": "5841f64642e9",
       "t": "Comparer des alternatives gratuites à Google Docs"
-    },
-    "orig:google-docs:win.alt": {
-      "h": "3d60dfe020c5",
-      "t": "Une page Google Docs avec le choix entre Pages et Sans pages"
     },
     "orig:google-docs:slides[0].alt": {
       "h": "3d60dfe020c5",

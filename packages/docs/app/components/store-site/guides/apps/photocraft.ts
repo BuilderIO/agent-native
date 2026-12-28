@@ -79,7 +79,7 @@ export const photocraft: AppGuide = {
   headline: "How much Photoshop muscle memory carries over?",
   body: "**The brush and move shortcuts are the same as Photoshop’s, and each layer sits beside its mask.** You can start editing without relearning the basics.",
   result:
-    "You can close a project, come back to it and keep painting on the same mask.",
+    "In the version you install here, the mask and the Curves adjustment layer stayed editable after we saved and reopened the PSD.",
   snag: "**Reopen the project if a disabled mask still looks active.** That cleared the problem for us on the Mac, and the export was correct.",
   proof: "painting-on-a-saved-photocraft-mask",
   comparison: "Features",

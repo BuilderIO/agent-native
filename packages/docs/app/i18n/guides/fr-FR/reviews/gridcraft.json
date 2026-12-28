@@ -12,10 +12,6 @@
       "h": "8b133ce783fa",
       "t": "Quand un collègue ouvrira votre rapport de ventes dans Excel, **les totaux et la mise en forme seront-ils toujours identiques** ?"
     },
-    "rev:gridcraft:launch": {
-      "h": "f6562fb2c2d0",
-      "t": "Excel nous a aussi permis d’ouvrir le classeur plus vite. Le démarrage ne compte pas dans la note."
-    },
     "rev:gridcraft:choice": {
       "h": "57f99f3e9a7f",
       "t": "Une alternative gratuite et open source à Microsoft Excel"
@@ -101,8 +97,8 @@
       "t": "XLOOKUP trouve le prix de $95 d’un support de moniteur dans GridCraft pour Mac."
     },
     "rev:gridcraft:perf": {
-      "h": "f64aeca9bfe2",
-      "t": "**GridCraft a été plus rapide pour les tris importants.** Excel a été plus rapide pour recalculer après un changement de taux, filtrer la liste, actualiser un PivotTable et enregistrer le classeur."
+      "h": "ee687f776802",
+      "t": "**Excel a ouvert et enregistré un grand classeur environ trois fois plus vite.** Le collage a été presque instantané dans les deux."
     },
     "rev:gridcraft:method[0][0]": {
       "h": "3731d9f9c021",
@@ -609,28 +605,24 @@
       "t": "Le modèle Project Planner de Microsoft ouvert dans Microsoft Excel"
     },
     "orig:excel:perf.summary": {
-      "h": "b450aed364da",
-      "t": "**GenOffice Sheets a ouvert un grand classeur en moins de la moitié du temps d’Excel.** LibreOffice Calc a mis plus de deux fois plus de temps qu’Excel.\n\nExcel a collé un grand tableau presque instantanément, tandis qu’il a fallu quelques secondes à Calc et GenOffice Sheets. Excel a été le plus rapide à enregistrer, suivi de près par GenOffice Sheets.\n\n**Test précédent, 22 décembre :** Calc a recalculé et filtré le classeur le plus vite. Calc et l’application Mac de GridCraft l’ont trié bien plus vite qu’Excel."
+      "h": "732831a12a39",
+      "t": "**GenOffice Sheets a ouvert un grand classeur en moins de la moitié du temps d’Excel.** LibreOffice Calc a mis plus de deux fois plus de temps qu’Excel, et GridCraft près de trois fois plus.\n\nExcel et GridCraft ont collé un grand tableau presque instantanément, tandis qu’il a fallu quelques secondes à Calc et GenOffice Sheets. Excel a été le plus rapide à enregistrer, suivi de près par GenOffice Sheets.\n\n**Test précédent, 22 décembre :** Calc a recalculé et filtré le classeur le plus vite. Calc et l’application Mac de GridCraft l’ont trié bien plus vite qu’Excel. Ces résultats ne comptent pas dans les notes."
     },
     "orig:excel:perf.scope": {
-      "h": "cd332a1c2ad4",
-      "t": "Les trois applications tournaient sur le même Mac avec une puce M4 Max."
+      "h": "b43a49c636dd",
+      "t": "Les quatre applications ont tourné sur le même Mac doté d’une puce M4 Max."
     },
     "orig:excel:perf.method": {
-      "h": "bacdba9e013b",
-      "t": "Le 28 décembre 2026, nous avons chronométré Excel 16.118, LibreOffice Calc 26.8.4.1 et GenOffice Sheets 0.15.893. Les trois tournaient sur le même MacBook Pro avec une puce M4 Max, 48 GB de mémoire et macOS 27.2. Le classeur compte 120 000 lignes et environ 600 000 formules.\n\nNous avons choisi ces trois tâches parce que les trois applications peuvent les terminer. Un test précédent portait aussi sur le recalcul, le filtrage, le tri et les tableaux croisés dynamiques, mais GenOffice Sheets n’a pas recalculé ce classeur et a refusé de le trier ou d’actualiser son tableau croisé.\n\nNous avons utilisé de vrais clics et de vraies touches. L’ouverture commence au clic sur Ouvrir et se termine au dernier grand changement dans les cellules. Nous avons copié les lignes en texte brut depuis l’extérieur des applications, et le collage commence avec Commande-V. L’enregistrement comprend l’attente de la fenêtre d’enregistrement puis celle du fichier terminé. Calc affiche aussi une fenêtre d’importation au collage et demande le format du fichier à l’enregistrement. L’attente de ces fenêtres compte, mais pas le temps que nous avons mis à y répondre.\n\nNous avons changé l’ordre des applications à chaque série et retenu le temps médian de chaque tâche. Les temps de collage ont varié de plus de 15 % dans Excel et Calc, et les temps d’enregistrement dans Excel, Calc et GenOffice Sheets.\n\nD’autres programmes utilisaient de 19 % à 38 % du processeur du Mac pendant les tâches retenues. Excel a ouvert le fichier dans une fenêtre plus grande que les autres applications. Lors d’une vérification séparée, une fenêtre plus petite ne l’a pas rendu plus rapide. Nous avons vérifié chaque nombre de formules et chaque cellule collée dans les copies enregistrées."
+      "h": "9957f578b421",
+      "t": "Le 28 décembre 2026, nous avons chronométré Excel 16.118, LibreOffice Calc 26.8.4.1, GenOffice Sheets 0.15.893 et l’édition web 0.20.0 de GridCraft dans Chrome 159. Les quatre ont tourné sur le même MacBook Pro équipé d’une puce M4 Max, de 48 Go de mémoire et de macOS 27.2. Le classeur compte 120 000 lignes et environ 600 000 formules.\n\nNous avons choisi ces trois tâches car les quatre applications peuvent les accomplir. Un test antérieur couvrait également le recalcul, le filtrage, le tri et les PivotTable, mais GenOffice Sheets n’a pas recalculé ce classeur et a refusé de le trier ou d’actualiser son PivotTable. Changer B2 de 1 à 1,1 a laissé H5 à 2 471,6 au lieu de 2 718,76, même après recalcul et enregistrement. GenOffice Sheets a indiqué que les 120 000 lignes étaient trop nombreuses pour être triées.\n\nNous avons utilisé de vrais clics et de vraies touches. L’ouverture commence par le clic sur Ouvrir et se termine au dernier grand changement dans les cellules. Nous avons copié les lignes sous forme de texte brut depuis l’extérieur des applications, et le collage commence avec Command-V. L’enregistrement couvre l’attente de la fenêtre d’enregistrement puis du fichier final. Calc affiche également une fenêtre d’importation lors du collage et demande le format de fichier lors de l’enregistrement. L’attente de ces fenêtres compte, mais le temps passé à y répondre ne compte pas.\n\nNous avons modifié l’ordre des applications à chaque série et retenu le temps médian pour chaque tâche. Les temps de collage variaient de plus de 15 % dans Excel, GridCraft et Calc, tout comme les temps d’enregistrement dans Excel, Calc et GenOffice Sheets. Nous avons collé 10 000 lignes car l’édition web 0.20.0 de GridCraft peut tronquer les collages plus volumineux effectués avec Command-V. Agent-Native Desktop 0.2.2395 et les versions ultérieures corrigent cela. Nous avons chronométré l’édition web publiée par ses créateurs. Get installe la propre compilation d’Agent-Native de cette même version. Sur un autre Mac, les deux compilations affichaient un écart inférieur à 4 % sur les trois tâches.\n\nD’autres programmes utilisaient de 19 % à 38 % du processeur du Mac pendant les tâches mesurées. Excel a ouvert le fichier dans une fenêtre plus grande que les autres applications. Lors d’une vérification distincte, une fenêtre plus petite ne l’a pas rendu plus rapide. Nous avons vérifié chaque décompte de formules et chaque cellule collée dans les copies enregistrées."
     },
     "orig:excel:perf.limits": {
       "h": "c3ed9deff432",
-      "t": "Il s’agit d’un seul très grand classeur sur un seul Mac ; avec des fichiers plus petits, la différence peut être faible."
+      "t": "Il s’agissait d’un très grand classeur sur un seul Mac, les fichiers plus petits peuvent donc présenter peu de différences."
     },
     "orig:excel:perf.evidence": {
       "h": "97e9f32ec85e",
       "t": "Détails et mesures des tests"
-    },
-    "orig:excel:perf.short[af5abd4a9845]": {
-      "h": "bcad85e7033f",
-      "t": "Démarrage et ouverture (non noté)"
     },
     "orig:excel:perf.short[d55cafa9ee32]": {
       "h": "071b97585777",
@@ -852,17 +844,17 @@
       "h": "a512f220bda9",
       "t": "Utilisez **GridCraft** pour le travail en solo. Effacez les filtres avant de supprimer des lignes, car les lignes masquées peuvent aussi disparaître."
     },
-    "orig:excel:perf.short[ed077f3d8125]": {
+    "orig:excel:perf.short[f9bacf4cae35]": {
+      "h": "1509f561f241",
+      "t": "Enregistrer"
+    },
+    "orig:excel:perf.short[4f97e32eba08]": {
       "h": "ed077f3d8125",
       "t": "Ouvrir"
     },
-    "orig:excel:perf.short[f3380f7b44bd]": {
+    "orig:excel:perf.short[aa369bfccc60]": {
       "h": "f3380f7b44bd",
       "t": "Coller"
-    },
-    "orig:excel:perf.short[1509f561f241]": {
-      "h": "1509f561f241",
-      "t": "Enregistrer"
     }
   }
 }

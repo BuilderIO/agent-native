@@ -496,6 +496,10 @@
       "h": "ca0584aff9a2",
       "t": "Modelo do Excel: Microsoft"
     },
+    "orig:google-sheets:win.alt": {
+      "h": "a0489b51ecad",
+      "t": "Planilhas Google com as vendas semanais de um café e um gráfico de colunas dos itens vendidos"
+    },
     "orig:google-sheets:plans": {
       "h": "23ff96ea8310",
       "t": "Você **não paga pelo Google Sheets em casa**."
@@ -793,8 +797,8 @@
       "t": "A nota de velocidade do LibreOffice Calc vem do nosso teste contra o Excel. O Google Sheets não participou desse teste."
     },
     "cmp:google-sheets:speed[GridCraft]": {
-      "h": "a9aac53f0026",
-      "t": "A nota de velocidade do GridCraft vem do nosso teste contra o Excel. Sua edição web também participou do nosso teste separado contra o Google Sheets. Esta nota é do app para Mac do GridCraft e vem do nosso teste de 22 de dezembro com o Excel e o LibreOffice Calc."
+      "h": "2878ce38b1e8",
+      "t": "A nota de velocidade do GridCraft vem do nosso teste contra o Excel. Sua edição web também rodou no nosso teste separado contra o Google Sheets. Esta nota cobre abertura, colagem e salvamento na edição web do GridCraft. Ela deixa de fora recálculo, filtragem, ordenação e PivotTables. Atualize o Agent-Native Desktop para a versão 0.2.2395 ou posterior antes de colar tabelas grandes no GridCraft. Em versões anteriores, Command-V pode deixar de fora a maioria das linhas sem mostrar nenhum erro."
     },
     "alt:google-sheets:app:libreoffice.slides[1].alt": {
       "h": "39ac72f3ca9c",
@@ -813,8 +817,8 @@
       "t": "Esta nota cobre recalcular, colar e ordenar uma pasta de trabalho do Excel de 120.000 linhas no Chrome. O Google Sheets rodou online e a edição web do GridCraft rodou localmente no Mac."
     },
     "cmp:google-sheets:trial.gn[GridCraft]": {
-      "h": "66f0d56e77b8",
-      "t": "A edição web do GridCraft também participou deste teste. A tabela mostra a nota do aplicativo para Mac no nosso teste do Excel."
+      "h": "53ee0af18f77",
+      "t": "A edição web do GridCraft também participou deste teste. A tabela mostra sua nota no nosso teste do Excel."
     },
     "cmp:google-sheets:add[1].summary": {
       "h": "96d09bd4763d",

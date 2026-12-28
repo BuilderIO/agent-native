@@ -444,6 +444,10 @@
       "h": "351cb7e54b99",
       "t": "Immich 照片：Library of Congress"
     },
+    "orig:google-photos:win.alt": {
+      "h": "8744d766a2f7",
+      "t": "Google 相册的照片网格中显示了猫、美食和风景。"
+    },
     "orig:google-photos:plans": {
       "h": "611a4c5f65d0",
       "t": "Google 提供**15 GB 免费空间**，与 Gmail 和 Drive 共享。\n\n在美国，100 GB 每月 $1.99，5 TB 每月 $19.99。价格信息核实于 2026 年 12 月。"
@@ -451,10 +455,6 @@
     "orig:google-photos:guideLink": {
       "h": "28c8b507fe05",
       "t": "对比免费的 Google Photos 替代方案"
-    },
-    "orig:google-photos:win.alt": {
-      "h": "edff80f58fc6",
-      "t": "手机上的 Google Photos 主屏幕，最近照片上方显示回忆"
     },
     "orig:google-photos:slides[0].alt": {
       "h": "edff80f58fc6",

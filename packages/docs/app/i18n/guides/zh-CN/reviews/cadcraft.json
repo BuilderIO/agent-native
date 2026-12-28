@@ -381,8 +381,8 @@
       "t": "GitHub，2026，关于缩小视图"
     },
     "rev:cadcraft:note:dwg-files": {
-      "h": "89654484b4f9",
-      "t": "这里无法打开这两个 DWG 文件。桌面应用支持 DWG，但保存时可能会丢失对象。"
+      "h": "432fa337cf37",
+      "t": "CADCraft 网页版需要 DXF 文件。单独下载的桌面版打开了两个 DWG 文件，但提示跳过了一个数据表。另存为 DWG 时也可能丢失对象。"
     },
     "rev:cadcraft:note:hatches": {
       "h": "65ed9998c4a9",
@@ -393,8 +393,8 @@
       "t": "输入时无法预览最终的制表位、缩进或列位置。"
     },
     "rev:cadcraft:note:linked-tables": {
-      "h": "3cf88fa169f3",
-      "t": "桌面版只能链接 CSV 文件；无法链接 Excel 单元格区域，也无法将更改写回文件。"
+      "h": "905298aeb971",
+      "t": "我们可以在此处安装的版本中创建表格，但 Data Link 不允许我们选择 CSV 文件。独立的桌面版只能链接 CSV 文件。无法链接 Excel 单元格区域，也无法将更改写回文件。"
     },
     "rev:cadcraft:note:plot-styles": {
       "h": "df859cc949b7",
