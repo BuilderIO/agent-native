@@ -4289,6 +4289,8 @@ const messages = {
     sourcesAndGrading: "來源與評分方式",
     license: "授權",
     credits: "致謝",
+    relatedGuides: "相關指南",
+    appReview: "{{app}} 評測",
     relatedLinks: "相關連結",
   },
   desktopHome: {

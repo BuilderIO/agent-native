@@ -4548,6 +4548,8 @@ const ptBR = {
     sourcesAndGrading: "Fontes e avaliação",
     license: "Licença",
     credits: "Créditos",
+    relatedGuides: "Guias relacionados",
+    appReview: "Análise do {{app}}",
     relatedLinks: "Links relacionados",
   },
   desktopHome: {

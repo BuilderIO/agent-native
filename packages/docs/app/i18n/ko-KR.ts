@@ -4470,6 +4470,8 @@ const koKR = {
     sourcesAndGrading: "출처 및 등급 산정",
     license: "라이선스",
     credits: "크레딧",
+    relatedGuides: "관련 가이드",
+    appReview: "{{app}} 리뷰",
     relatedLinks: "관련 링크",
   },
   desktopHome: {

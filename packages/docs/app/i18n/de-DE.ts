@@ -4580,7 +4580,9 @@ const deDE = {
     sections: "Abschnitte",
     sourcesAndGrading: "Quellen und Bewertung",
     license: "Lizenz",
-    credits: "Credits",
+    credits: "Bildnachweise",
+    relatedGuides: "Verwandte Ratgeber",
+    appReview: "{{app}}-Test",
     relatedLinks: "Verwandte Links",
   },
   desktopHome: {

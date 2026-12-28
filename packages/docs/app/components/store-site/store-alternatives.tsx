@@ -1977,7 +1977,11 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
       {page.choice && <ReadingNotes choice={page.choice} />}
       {related.length > 0 && (
         <RelatedGuides
-          title={english ? reviewCopy.related : t("store.explore")}
+          title={
+            page.locale === "en-US"
+              ? reviewCopy.related
+              : t("nav.relatedGuides")
+          }
           items={related.map((entry) => ({
             name: titleFor(entry),
             path: entry.path,

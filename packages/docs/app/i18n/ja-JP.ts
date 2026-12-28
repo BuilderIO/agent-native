@@ -4507,6 +4507,8 @@ const jaJP = {
     sourcesAndGrading: "出典と評価方法",
     license: "ライセンス",
     credits: "クレジット",
+    relatedGuides: "関連ガイド",
+    appReview: "{{app}} レビュー",
     relatedLinks: "関連リンク",
   },
   desktopHome: {
