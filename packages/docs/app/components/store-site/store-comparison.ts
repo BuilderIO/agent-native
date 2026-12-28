@@ -110,32 +110,32 @@ export function comparisonPage(
   const names: Partial<Record<string, string>> = store.modNames;
   const summaries: Partial<Record<string, string>> = store.modSummaries;
   const apps = guide ? listed : [];
-  const tasks = (guide ? comparisonHosts(guide.slug, apps) : []).flatMap(
-    (app) => {
-      const available = modsForApp(app.id).flatMap((mod) => {
-        if (!isReleasedMod(mod)) return [];
-        if (locale !== "en-US" && !names[mod.id]?.trim()) return [];
-        const summary =
-          locale === "en-US"
-            ? modSummary(mod.id)
-            : (guideCopy[mod.id]?.task ??
-              summaries[mod.id] ??
-              (mod.id === "simple-sidebar"
-                ? store.sidebarMod
-                : mod.id === "browser-element-picker"
-                  ? store.pickerMod
-                  : undefined));
-        return summary?.trim() ? [{ mod, summary, host: app.name }] : [];
-      });
-      // Lead with a verified example or a Store pick. Keep the rest in catalog order.
-      const lead =
-        available.find(({ mod }) => modDetail(mod)?.verifiedInApp) ??
-        available.find(({ mod }) => featuredMods.includes(mod));
-      return lead
-        ? [lead, ...available.filter((task) => task !== lead)]
-        : available;
-    },
-  );
+  const tasks = (
+    guide ? comparisonHosts(guide.slug, apps, orders) : []
+  ).flatMap((app) => {
+    const available = modsForApp(app.id).flatMap((mod) => {
+      if (!isReleasedMod(mod)) return [];
+      if (locale !== "en-US" && !names[mod.id]?.trim()) return [];
+      const summary =
+        locale === "en-US"
+          ? modSummary(mod.id)
+          : (guideCopy[mod.id]?.task ??
+            summaries[mod.id] ??
+            (mod.id === "simple-sidebar"
+              ? store.sidebarMod
+              : mod.id === "browser-element-picker"
+                ? store.pickerMod
+                : undefined));
+      return summary?.trim() ? [{ mod, summary, host: app.name }] : [];
+    });
+    // Lead with a verified example or a Store pick. Keep the rest in catalog order.
+    const lead =
+      available.find(({ mod }) => modDetail(mod)?.verifiedInApp) ??
+      available.find(({ mod }) => featuredMods.includes(mod));
+    return lead
+      ? [lead, ...available.filter((task) => task !== lead)]
+      : available;
+  });
   const items = guide
     ? apps.map((app) => ({
         name: app.name,

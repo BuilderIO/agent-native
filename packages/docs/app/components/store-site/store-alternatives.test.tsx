@@ -825,11 +825,11 @@ it.each(["capcut", "google-photos"])(
     const firstAction = html.indexOf(
       "/download/#store=app/" + (slug === "capcut" ? "filmcraft" : "immich"),
     );
-    if (slug === "capcut") {
-      const kdenlive = html.indexOf('id="option-kdenlive"');
-      expect(kdenlive).toBeGreaterThan(0);
-      expect(html.indexOf("/download/#store=app/kdenlive")).toBeGreaterThan(
-        kdenlive,
+    for (const id of slug === "capcut" ? ["kdenlive"] : ["immich"]) {
+      const heading = html.indexOf('id="option-' + id + '"');
+      expect(heading).toBeGreaterThan(0);
+      expect(html.indexOf("/download/#store=app/" + id)).toBeGreaterThan(
+        heading,
       );
     }
     expect(firstAction).toBeGreaterThan(0);
@@ -887,10 +887,10 @@ it.each(["capcut", "google-photos"])(
     // oracle-change: The pictures come before the feature table.
     expect(bare || hero < table).toBe(true);
     expect(html.slice(gallery)).not.toContain("optional Zoom clicks mod");
-    // oracle-change: A single app has Get in its own section and beside its free price. The CapCut guide also links to it from “Make your own mod”.
+    // oracle-change: The two Get links stay with each editor. The mod tab now opens on Kdenlive instead of FilmCraft.
     expect(
       html.split("/download/#store=app/" + app.toLowerCase()),
-    ).toHaveLength(slug === "capcut" ? 4 : 3);
+    ).toHaveLength(3);
   },
 );
 

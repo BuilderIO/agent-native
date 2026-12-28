@@ -220,7 +220,7 @@ function SetupSteps({
         publisher ||
         alternatives.length ||
         primary.asset.version ||
-        isAppleSiliconOnly(app?.id)
+        isAppleSiliconOnly(app.id)
           ? withInstallerVersion(t(primary.primaryLabelKey), primary)
           : t("downloadPage.getVia")}
       </Button>

@@ -1514,7 +1514,7 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
   );
   const desktop = sharedEntry(desktopSuites, guide.slug);
   const modTasks = page.tasks;
-  const modApps = comparisonHosts(guide.slug, apps).filter((app) =>
+  const modApps = comparisonHosts(guide.slug, apps, page.orders).filter((app) =>
     modTasks.some(({ mod }) => mod.app === app.id),
   );
   const tabbed = modApps.length > 1;
@@ -1861,7 +1861,9 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
           modLinks={
             new Map(
               modApps.map((app) => [
-                screens.displayName(app.name),
+                screens.displayName(
+                  ranked.find((entry) => entry.id === app.id)?.name ?? app.name,
+                ),
                 { href: "#editor-mods", onClick: () => setModHost(app.id) },
               ]),
             )
