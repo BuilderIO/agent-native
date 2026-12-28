@@ -165,8 +165,8 @@
       "t": "欧洲航天局"
     },
     "alt:final-cut-pro:app:kdenlive.rev.intro": {
-      "h": "febb12b7a08b",
-      "t": "您可以**在采访播放时切换角度**，并将整个场景变成一个片段，以便进行更长的剪辑。我们自己还没试过。"
+      "h": "5c04063a4e16",
+      "t": "**在访谈播放时点击你想要的机位。** 我们在 Mac 上所做的两次切换都保留在了导出的 MP4 中。我们还没有试过在更长的剪辑中把整段场景当作单个片段使用。"
     },
     "alt:final-cut-pro:app:kdenlive.rev.good[0]": {
       "h": "513946876440",
@@ -669,8 +669,8 @@
       "t": "Apple 的 Magnetic Timeline 默认把关联片段随镜头一起保留。**我们在三款基于轨道的编辑器中没有找到等效功能。** 四款应用都记录支持 SRT 字幕，因此即使你更换剪辑方式，也能带入字幕文件。"
     },
     "cmp:final-cut-pro:takeaway": {
-      "h": "ff9b88164025",
-      "t": "**如果你需要修订现有的素材库，请继续使用 Final Cut Pro**，或依赖连接片段随场景一起移动的方式。在我们的测试中，没有一款免费编辑器能完整打开 Final Cut Pro XML 文件。\n\n**如果你在 Windows 或 Linux 上用多台摄像机拍摄，请考虑 Kdenlive。** 它可以在播放期间在不同角度之间切换，但我们还没有试用过它。\n\n**对于带字幕的单机位剪辑，请选择 Shotcut。** 你可以导入 SRT 文件，或在应用内下载语音模型，我们还没有试用过这种方式。\n\n**如果你熟悉 Premiere Pro 的布局，请试试 FilmCraft 来做一个新的短片剪辑。** 它的制作者称其为 alpha 版本，我们还没有在 Final Cut Pro 中打开过它的文件。"
+      "h": "5d908b112853",
+      "t": "**如果你需要修订现有的素材库，请继续使用 Final Cut Pro**，或依赖连接片段随场景一起移动的方式。在我们的测试中，没有一款免费编辑器能完整打开 Final Cut Pro XML 文件。\n\n**如果你在 Windows 或 Linux 上用多台相机拍摄，可以看看 Kdenlive。** 播放期间点击某个机位即可切过去。我们在 Mac 上所做的两次切换都保留在了导出的 MP4 中。\n\n**对于带字幕的单机位剪辑，请选择 Shotcut。** 你可以导入 SRT 文件，或在应用内下载语音模型，我们还没有试用过这种方式。\n\n**如果你熟悉 Premiere Pro 的布局，请试试 FilmCraft 来做一个新的短片剪辑。** 它的制作者称其为 alpha 版本，我们还没有在 Final Cut Pro 中打开过它的文件。"
     },
     "cmp:final-cut-pro:method": {
       "h": "92b4f38d69d2",
@@ -933,8 +933,8 @@
       "t": "制作 YouTube 访谈应该用哪款剪辑软件？"
     },
     "cmp:final-cut-pro:qa[5][1]": {
-      "h": "b1035b524cb9",
-      "t": "**多机位拍摄用 Kdenlive，快速字幕用 Shotcut。** Kdenlive 可以在播放时切换角度，Shotcut 可以在应用内下载语音识别。\n\n两者我们都没有试过。"
+      "h": "daf4e0ee70a6",
+      "t": "**多机位选 Kdenlive，快速加字幕选 Shotcut。** 播放期间点击某个机位即可切过去。我们在 Mac 上所做的两次切换都保留在了导出的 MP4 中。\n\nShotcut 可以直接在应用内下载语音模型。我们没有试过这项功能。"
     },
     "cmp:final-cut-pro:qa[5][2]": {
       "h": "14e080ff588a",

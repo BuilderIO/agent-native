@@ -377,8 +377,8 @@
       "t": "¿Debería elegir Shotcut o Kdenlive?"
     },
     "rev:shotcut:qa[3][1]": {
-      "h": "87952f318931",
-      "t": "**Empiece con Shotcut si sus vídeos son cortos y sencillos.** Si graba con varias cámaras, pruebe Kdenlive, aunque no hemos probado el cambio de ángulo.\n\nKdenlive también puede intercambiar líneas de tiempo con otros editores, pero ninguno de los proyectos que probamos volvió intacto. Una persona que ha usado ambos considera Shotcut más sencillo y Kdenlive más completo, y recomienda probar los dos."
+      "h": "7c7348b06e8b",
+      "t": "**Empieza con Shotcut si tus vídeos son cortos y sencillos.** Si grabas con varias cámaras, fíjate en Kdenlive. Haz clic en un ángulo durante la reproducción para cortar a él. Ambos cortes que hicimos en un Mac se conservaron en el MP4 exportado.\n\nKdenlive también puede intercambiar líneas de tiempo con otros editores, pero ninguno de los proyectos que probamos volvió intacto. Una persona que ha usado ambos considera Shotcut más sencillo y Kdenlive más completo, y recomienda probar los dos."
     },
     "rev:shotcut:qa[3][2]": {
       "h": "cdc0bed39dda",

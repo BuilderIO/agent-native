@@ -165,8 +165,8 @@
       "t": "Kdenlive está pensado para **proyectos largos que terminarás por tu cuenta**, con secuencias anidadas y visores que reconocerán quienes editan con Premiere."
     },
     "alt:premiere-pro:app:kdenlive.rev.good[0]": {
-      "h": "b984da70232e",
-      "t": "**Las entrevistas con dos cámaras tienen su propia herramienta.** Puedes cambiar de ángulo durante la reproducción y trabajar con copias más ligeras de clips grandes. No hemos probado ninguna de las dos cosas."
+      "h": "4b7cedc2b044",
+      "t": "**Las entrevistas con dos cámaras tienen su propia herramienta.** Haz clic en un ángulo durante la reproducción para cortar a él. Ambos cortes que hicimos en un Mac se conservaron en el MP4 exportado. No hemos probado a editar con copias más ligeras de clips grandes."
     },
     "alt:premiere-pro:app:kdenlive.rev.good[1]": {
       "h": "89dd70fbf3a7",

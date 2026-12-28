@@ -117,8 +117,8 @@
       "t": "隊友能接手您的 Excalidraw 圖嗎？"
     },
     "rev:excalidraw:compat.body": {
-      "h": "5dead870ab91",
-      "t": "**如果隊友需要修改，請傳送繪圖檔案。**我們尚未確認匯出的圖片能否重新開啟並編輯。"
+      "h": "a46e236b195c",
+      "t": "**如果隊友需要在 Excalidraw 中編輯你的 PNG 或 SVG，請開啟 Embed scene。** 開啟後，我們在兩種格式中都能分別修改文字並移動矩形。關閉時，我們只能將整張圖當作一個整體移動。"
     },
     "rev:excalidraw:compat.evidence": {
       "h": "e7f9699633a3",
@@ -137,12 +137,12 @@
       "t": "預期情況"
     },
     "rev:excalidraw:compat.table.row[0].c[0]": {
-      "h": "1902f99b875f",
-      "t": "嵌入場景後可重新開啟"
+      "h": "b2c506e57c95",
+      "t": "開啟 Embed scene 後可編輯"
     },
     "rev:excalidraw:compat.table.row[0].c[1]": {
-      "h": "fe5307bff7de",
-      "t": "可匯出 PNG 和 SVG，也能選擇將繪圖資料一併放入 PNG。"
+      "h": "9a8ae37b1a76",
+      "t": "將 PNG 或 SVG 拖曳到空白的 Excalidraw 畫布上。沒有嵌入場景時，整張圖會當作單一張圖片移動。"
     },
     "rev:excalidraw:compat.table.row[1].c[0]": {
       "h": "b79c23205215",
@@ -575,6 +575,10 @@
     "rev:excalidraw:story:many-drawings.clip.alt": {
       "h": "ef890eae25c7",
       "t": "Excalidraw 網頁版應用裡有一張 Draft、Review、Publish 圖，Save to 對話框開啟顯示 Save to disk、Shareable link 和 Excalidraw+ 選項，然後按下 Escape 關閉對話框回到圖上"
+    },
+    "rev:excalidraw:method[3][0]": {
+      "h": "a5a1bd46d56b",
+      "t": "我們在自架網頁應用程式中，分別於開啟與關閉 Embed scene 的狀態下，將同一張圖匯出為 PNG 與 SVG。我們在 Linux 上為每個檔案分別啟動 Chromium，並將它拖放到空白畫布上。我們沒有使用 File > Open。相容性等級僅計入 Mermaid 測試。"
     }
   }
 }

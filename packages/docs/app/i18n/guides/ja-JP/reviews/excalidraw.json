@@ -117,8 +117,8 @@
       "t": "チームメンバーは Excalidraw の描画を引き継いで使えますか？"
     },
     "rev:excalidraw:compat.body": {
-      "h": "5dead870ab91",
-      "t": "チームメンバーが変更を加える必要がある場合は、**描画ファイルを送ってください**。書き出した画像を再び編集できるかどうかは確認していません。"
+      "h": "a46e236b195c",
+      "t": "**チームメンバーが Excalidraw で PNG や SVG を編集する必要がある場合は Embed scene をオンにしてください。** オンにすると、どちらの形式でもテキストの変更と長方形の移動を個別に行えました。オフにすると、図全体をまとめて動かすことしかできませんでした。"
     },
     "rev:excalidraw:compat.evidence": {
       "h": "e7f9699633a3",
@@ -137,12 +137,12 @@
       "t": "確認できたこと"
     },
     "rev:excalidraw:compat.table.row[0].c[0]": {
-      "h": "1902f99b875f",
-      "t": "シーンを埋め込めば再編集できます"
+      "h": "b2c506e57c95",
+      "t": "Embed scene をオンにすれば編集可能"
     },
     "rev:excalidraw:compat.table.row[0].c[1]": {
-      "h": "fe5307bff7de",
-      "t": "PNG と SVG に書き出せます。PNG には描画データを含めるオプションがあります。"
+      "h": "9a8ae37b1a76",
+      "t": "PNG または SVG を空の Excalidraw キャンバスにドラッグします。シーンが埋め込まれていない場合、図全体が 1 枚の画像として動きます。"
     },
     "rev:excalidraw:compat.table.row[1].c[0]": {
       "h": "b79c23205215",
@@ -575,6 +575,10 @@
     "rev:excalidraw:story:many-drawings.clip.alt": {
       "h": "ef890eae25c7",
       "t": "Draft、Review、Publish 図を表示する Excalidraw ウェブアプリで、Save to ダイアログが Save to disk、Shareable link、Excalidraw+ のオプションを表示して開き、Escape でダイアログが閉じて図に戻ります"
+    },
+    "rev:excalidraw:method[3][0]": {
+      "h": "a5a1bd46d56b",
+      "t": "セルフホスト版の Web アプリで、Embed scene をオンとオフにして同じ図を PNG と SVG として書き出しました。各ファイルごとに Linux 上で Chromium を個別に起動し、空のキャンバスへドロップしました。File > Open は使っていません。互換性グレードに含まれるのは Mermaid テストのみです。"
     }
   }
 }
