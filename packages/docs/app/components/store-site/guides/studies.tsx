@@ -2,6 +2,7 @@ import { useT, useOptionalLocale } from "@agent-native/core/client/i18n";
 import { Fragment } from "react";
 
 import { localizeStoreHref } from "../../docs-locale";
+import { externalLinkProps } from "../../external-links";
 import { Highlights } from "../store-highlights";
 import { ImageRow } from "../store-image-row";
 import { ClipCredit, creditText } from "../store-picture-credit";
@@ -33,7 +34,12 @@ export function InlineText({ parts }: { parts: Inline[] }) {
       {typeof part === "string" ? (
         <Highlights text={part} />
       ) : (
-        <a href={localizeStoreHref(part.href, locale)}>{part.text}</a>
+        <a
+          href={localizeStoreHref(part.href, locale)}
+          {...externalLinkProps(part.href)}
+        >
+          {part.text}
+        </a>
       )}
     </Fragment>
   ));
@@ -269,7 +275,10 @@ function EditSection({ study }: { study: EditStudy }) {
           <a download href={original.download}>
             {original.action}
           </a>
-          <a href={localizeStoreHref(study.evidence.href, locale)}>
+          <a
+            href={localizeStoreHref(study.evidence.href, locale)}
+            {...externalLinkProps(study.evidence.href)}
+          >
             {study.evidence.label}
           </a>
         </div>
@@ -282,6 +291,7 @@ function EditSection({ study }: { study: EditStudy }) {
             <a
               className="text-sm underline! underline-offset-4"
               href={localizeStoreHref(more.href, locale)}
+              {...externalLinkProps(more.href)}
             >
               {more.label}
             </a>
