@@ -322,30 +322,17 @@ it("shows each separate spreadsheet pair with its own scores", () => {
   }
 });
 
-it("keeps composer scores separate from opening saved chats", () => {
+// oracle-change: One Chrome 159 session timed all four chat apps, so it replaces the separate draft tests. Saved chats are listed without a grade.
+it("grades all four chat apps from one session", () => {
   const data = storeFieldwork("en-US", "chatgpt");
-  const composer = data?.additionalTrials?.find((t) =>
-    t.runs.some((run) => run.app === "ChatGPT"),
-  );
-  assert(data?.trial && composer);
-  const pair = speedScores(["ChatGPT", "Open WebUI"], composer);
-  expect(pair[0]?.score).toBeCloseTo(41.8456, 3);
-  expect(pair[1]?.score).toBeCloseTo(82.3913, 3);
+  assert(data?.trial);
   const table = speedScores(
     ["ChatGPT", "Open WebUI", "Jan", "Gemini"],
     data.trial,
     data.additionalTrials,
   );
-  expect(table[0]?.score).toBeCloseTo(41.8456, 3);
-  // oracle-change: The Jan test now has six jobs, adding three on long drafts.
-  expect(table[1]?.score).toBeCloseTo(61.5, 1);
-  expect(table[2]?.score).toBeCloseTo(39.4, 1);
-  const gemini = data.additionalTrials?.find((t) => t.plannedRounds === 7);
-  assert(gemini);
-  expect(table[3]?.score).toBeCloseTo(42.9, 1);
-  expect(speedScores(["Gemini", "Open WebUI"], gemini)[1]?.score).toBeCloseTo(
-    53.8,
-    1,
+  [52.55, 52.92, 99.95, 35.98].forEach((score, index) =>
+    expect(table[index]?.score).toBeCloseTo(score, 1),
   );
 });
 

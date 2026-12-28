@@ -2014,8 +2014,7 @@ it("pins every generated separate-tests note across comparisons and reviews and 
     // oracle-change: The Figma viewing result is distinct from the three editing grades.
     figma:
       "Figma’s and FigCraft’s speed grades cover viewing the same file, with Figma in its signed-out online preview, including the network wait. OpenPencil and Agent-Native Design were graded in a separate editing test.",
-    chatgpt:
-      "Speed grades here come from three separate tests, so they can’t all be compared with each other. Open WebUI appears in more than one test; its grade comes from the one with ChatGPT.",
+    // oracle-change: ChatGPT’s page now grades all four apps from one session.
     // oracle-change: The two new Mac tests keep the Linux photo and Cap editing grades separate.
     // oracle-change: Google Calendar and Thunderbird now share a direct calendar test.
     "google-calendar":
