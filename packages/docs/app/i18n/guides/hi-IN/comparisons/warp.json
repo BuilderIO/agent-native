@@ -505,8 +505,8 @@
       "t": "Ghostty को यह Suggest commands मॉड से मिलता है, केवल Mac पर। अपनी AI कुंजी और सहमति के साथ, iTerm2 का Composer सादे-अंग्रेज़ी अनुरोध जैसे “बड़ी फ़ाइलें खोजो” को सुझाए कमांड में बदल सकता है। यह डिफ़ॉल्ट रूप से बंद है।"
     },
     "cmp:warp:row:command-palette.note": {
-      "h": "88facda12368",
-      "t": "Warp और Ghostty में कमांड पैलेट है। iTerm2 का Open Quickly (Cmd+Shift+O) सत्र, टैब और होस्ट खोजता है, और / से शुरू क्वेरी विभिन्न कमांडों के शॉर्टकट देती है। यह हर कार्रवाई की खोज नहीं है।"
+      "h": "b3d7b64db065",
+      "t": "Warp और Ghostty में कमांड पैलेट है। iTerm2 के Open Quickly (Cmd+Shift+O) में हमें बिना स्लैश के split या find टाइप करने पर मेन्यू कमांड मिल गए। हम Show Composer चला पाए, लेकिन हमने हर कार्रवाई की जांच नहीं की है।"
     },
     "cmp:warp:row:finish-alerts.note": {
       "h": "71b455f3ef5d",

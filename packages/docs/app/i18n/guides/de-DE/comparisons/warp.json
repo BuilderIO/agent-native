@@ -505,8 +505,8 @@
       "t": "Ghostty bekommt dies vom Mod Befehle vorschlagen, nur auf Mac. Mit Ihrem eigenen KI-Schlüssel und Ihrer Zustimmung kann iTerm2s Composer eine einfache-Englisch-Anfrage wie „große Dateien finden“ in einen vorgeschlagenen Befehl verwandeln. Er ist standardmäßig aus."
     },
     "cmp:warp:row:command-palette.note": {
-      "h": "88facda12368",
-      "t": "Warp und Ghostty haben eine Befehlspalette. iTerm2s Schnell öffnen (Cmd+Shift+O) durchsucht Sitzungen, Tabs und Hosts, und eine Abfrage, die mit / beginnt, gibt Tastenkürzel zu verschiedenen Befehlen. Es ist keine Suche nach jeder Aktion."
+      "h": "b3d7b64db065",
+      "t": "Warp und Ghostty haben eine Befehlspalette. In iTerm2s Open Quickly (Cmd+Shift+O) fanden wir Menübefehle, indem wir split oder find ohne Schrägstrich eingaben. Wir konnten Show Composer ausführen, haben aber nicht jede Aktion geprüft."
     },
     "cmp:warp:row:finish-alerts.note": {
       "h": "71b455f3ef5d",

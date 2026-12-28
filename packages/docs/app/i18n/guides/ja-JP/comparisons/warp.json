@@ -505,8 +505,8 @@
       "t": "Ghostty ではこれは Mac 専用の Suggest commands Mod から得ています。独自の AI キーと同意があれば、iTerm2 の Composer は「find large files」のような平易な英語リクエストを提案されたコマンドに変えられます。デフォルトではオフです。"
     },
     "cmp:warp:row:command-palette.note": {
-      "h": "88facda12368",
-      "t": "Warp と Ghostty はコマンドパレットを持ちます。iTerm2 の Open Quickly (Cmd+Shift+O) はセッション、タブ、ホストを検索し、/ で始まるクエリでは各種コマンドへのショートカットが出ます。すべてのアクションの検索ではありません。"
+      "h": "b3d7b64db065",
+      "t": "WarpとGhosttyにはコマンドパレットがあります。iTerm2のOpen Quickly（Cmd+Shift+O）では、スラッシュなしでsplitやfindと入力するとメニューコマンドが見つかりました。Show Composerは実行できましたが、すべてのアクションを確認したわけではありません。"
     },
     "cmp:warp:row:finish-alerts.note": {
       "h": "71b455f3ef5d",
