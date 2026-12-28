@@ -743,6 +743,10 @@
     "rev:wordcraft:story:pictures-and-tables.credit[5]": {
       "h": "cdb4ee2aea69",
       "t": "。"
+    },
+    "rev:wordcraft:v.bad[4]": {
+      "h": "14c3e6848c73",
+      "t": "**將表格貼到其他應用程式後請進行檢查。**我們從 WordCraft 剪下的三個表格中，有一個貼上後變成了純文字。在 NoteCraft 中，表格還將周圍的行納入作為額外的列。"
     }
   }
 }

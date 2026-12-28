@@ -636,25 +636,21 @@
       "h": "92a277b31ffd",
       "t": "27 de dezembro de 2026 · Usamos os aplicativos para Mac, OneNote 16.118 e NoteCraft 0.0.42, em um Mac com chip M4 Max, 48 GB de memória e macOS 27.2. O caderno do OneNote estava no OneDrive e o do NoteCraft estava no Mac. A nota fictícia tinha o mesmo tamanho da usada em nosso teste do AFFiNE, com 176.271 palavras e 32 tabelas, mas o texto era diferente.\n\nCada tempo vai do pressionamento da tecla até a última mudança grande na página. Um cursor piscando e marcas de ortografia não contaram. O OneNote recebeu texto formatado e o NoteCraft recebeu Markdown, então ambos puderam montar as tabelas. Selecionamos a nota inteira antes de medir o recorte.\n\nUsamos o tempo do meio entre os três tempos de cada tarefa e alternamos qual aplicativo ia primeiro. Os tempos do OneNote para recortar variaram 15.5%, mas nenhuma rodada extra poderia ter mudado nenhuma das duas letras.\n\nTambém medimos a abertura da nota salva, mas deixamos isso fora da nota. O OneNote continuou redesenhando a página por mais de dois segundos depois que já podíamos lê-la. Descartamos encontrar uma palavra porque os dois aplicativos levaram menos de um segundo. Também descartamos a exportação, que o OneNote para Mac não conseguia acompanhar, e o negrito, que nosso cronômetro não detectou no NoteCraft."
     },
-    "alt:onenote:app:notecraft.rev.bad[4]": {
+    "alt:onenote:app:notecraft.rev.bad[3]": {
       "h": "3db9189aff83",
       "t": "**Mantenha os originais do OneNote.** O importador separado do NoteCraft pode converter seções, mas não encontramos nenhum jeito de enviar um caderno editável de volta."
     },
-    "alt:onenote:app:notecraft.rev.bad[3]": {
+    "alt:onenote:app:notecraft.rev.bad[2]": {
       "h": "f2b5bf714a48",
       "t": "**Os criadores do NoteCraft o chamam de versão inicial.** Duas pessoas compartilhando um caderno precisam se revezar editando, porque o NoteCraft não consegue mesclar alterações."
     },
-    "alt:onenote:app:notecraft.rev.bad[2]": {
+    "alt:onenote:app:notecraft.rev.bad[1]": {
       "h": "1ec16dfb73eb",
       "t": "**A exportação de notebook falhou no Agent-Native.** O menu File travou e não conseguimos exportar um notebook quando tentamos."
     },
-    "alt:onenote:app:notecraft.rev.bad[1]": {
+    "alt:onenote:app:notecraft.rev.bad[0]": {
       "h": "cbd274776546",
       "t": "**A escrita à mão pode cair no lugar errado.** Sublinhados e destaques podem ficar cerca de duas linhas acima de suas palavras."
-    },
-    "alt:onenote:app:notecraft.rev.bad[0]": {
-      "h": "556dd9e18bd3",
-      "t": "**Copiar ou recortar deixa as tabelas para trás.** Quando você cola uma página do NoteCraft em outro lugar, o texto chega sem as tabelas."
     }
   }
 }

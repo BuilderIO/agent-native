@@ -636,25 +636,21 @@
       "h": "92a277b31ffd",
       "t": "2026年12月27日 · 我們在搭載 M4 Max 晶片、48 GB 記憶體並執行 macOS 27.2 的 Mac 上，使用 Mac 應用程式 OneNote 16.118 和 NoteCraft 0.0.42。OneNote 的筆記本存放在 OneDrive 上，NoteCraft 的則存放在 Mac 上。這篇自製測試筆記與我們在 AFFiNE 測試中使用的筆記長度相同，包含 176,271 字和 32 個表格，但文字內容不同。\n\n每次計時從按下按鍵開始，直到頁面上最後一次大幅變化為止。閃爍的游標和拼字標記不計入。OneNote 使用格式化文字，NoteCraft 使用 Markdown，因此兩者都能建立表格。我們先選取整篇筆記，然後才計時剪下作業。\n\n每項工作我們都採用三個時間的中間值，並輪流更換哪款應用程式先進行。OneNote 剪下作業的時間差異為 15.5%，但即使多測一輪，也不會改變任何一款應用程式的評級字母。\n\n我們也計時了開啟已儲存筆記的時間，但沒有將它計入評級。在我們能夠閱讀之後，OneNote 又繼續重繪頁面超過兩秒。由於兩款應用程式尋找單字的時間都不到一秒，我們便沒有將它列入。我們也沒有列入匯出功能，因為 OneNote for Mac 無法與之匹敵；以及粗體功能，因為我們的計時器在 NoteCraft 中偵測不到它。"
     },
-    "alt:onenote:app:notecraft.rev.bad[4]": {
+    "alt:onenote:app:notecraft.rev.bad[3]": {
       "h": "3db9189aff83",
       "t": "**保留 OneNote 原檔。** NoteCraft 的獨立匯入工具可以轉換節區，但我們找不到傳回可編輯筆記本的方法。"
     },
-    "alt:onenote:app:notecraft.rev.bad[3]": {
+    "alt:onenote:app:notecraft.rev.bad[2]": {
       "h": "f2b5bf714a48",
       "t": "**NoteCraft 的開發商稱其為早期版本。** 兩人共用一個筆記本時必須輪流編輯，因為 NoteCraft 無法合併變更。"
     },
-    "alt:onenote:app:notecraft.rev.bad[2]": {
+    "alt:onenote:app:notecraft.rev.bad[1]": {
       "h": "1ec16dfb73eb",
       "t": "**在 Agent-Native 中匯出筆記本失敗。** File 選單凍結，我們試了無法匯出筆記本。"
     },
-    "alt:onenote:app:notecraft.rev.bad[1]": {
+    "alt:onenote:app:notecraft.rev.bad[0]": {
       "h": "cbd274776546",
       "t": "**手寫可能落在錯誤位置。** 底線與螢光筆標示可能高出文字約兩行。"
-    },
-    "alt:onenote:app:notecraft.rev.bad[0]": {
-      "h": "556dd9e18bd3",
-      "t": "**複製或剪下會漏掉表格。** 將 NoteCraft 頁面貼到其他地方時，只會保留文字而沒有表格。"
     }
   }
 }

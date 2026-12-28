@@ -743,6 +743,10 @@
     "rev:wordcraft:story:pictures-and-tables.credit[5]": {
       "h": "cdb4ee2aea69",
       "t": "。"
+    },
+    "rev:wordcraft:v.bad[4]": {
+      "h": "14c3e6848c73",
+      "t": "**表を別のアプリに貼り付けた後は確認してください。** WordCraft から切り取った3つの表のうち1つはプレーンテキストとして貼り付けられました。NoteCraft では、表の周囲の行も余分な行として取り込まれました。"
     }
   }
 }

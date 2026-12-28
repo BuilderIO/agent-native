@@ -627,6 +627,30 @@
     "orig:notion:ch[2].fit": {
       "h": "6caea1fe99ab",
       "t": "適合免費且開源的大綱筆記"
+    },
+    "cmp:notion:row:search.name": {
+      "h": "127df94c0a7f",
+      "t": "搜尋每個頁面"
+    },
+    "cmp:notion:row:search.note": {
+      "h": "82aa28dfafa0",
+      "t": "三款應用程式都能透過頁面標題，以及僅出現在內文中的字詞找到頁面。"
+    },
+    "cmp:notion:row:templates.name": {
+      "h": "302b15ffc03b",
+      "t": "製作自己的範本"
+    },
+    "cmp:notion:row:templates.note": {
+      "h": "50f9c180ffb7",
+      "t": "我們在 Notion 表格中製作並使用了範本，也在 AFFiNE 中為整個頁面製作了範本。AppFlowy 提供表格列的範本，但我們沒有找到一般頁面的範本。"
+    },
+    "cmp:notion:row:sync.name": {
+      "h": "b6fb109641d1",
+      "t": "保持裝置同步"
+    },
+    "cmp:notion:row:sync.note": {
+      "h": "913820cffab1",
+      "t": "這項資訊來自各開發商自己的頁面。我們沒有使用第二台裝置進行測試。AFFiNE 需要帳號才能使用這項功能，其免費方案支援三台裝置。"
     }
   }
 }

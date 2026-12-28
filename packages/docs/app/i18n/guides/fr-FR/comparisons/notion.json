@@ -627,6 +627,30 @@
     "orig:notion:ch[2].fit": {
       "h": "6caea1fe99ab",
       "t": "pour des notes structurées gratuites et open source"
+    },
+    "cmp:notion:row:search.name": {
+      "h": "127df94c0a7f",
+      "t": "Rechercher dans chaque page"
+    },
+    "cmp:notion:row:search.note": {
+      "h": "82aa28dfafa0",
+      "t": "Les trois applications ont trouvé une page par son titre et par un mot qui n’apparaissait que dans son texte."
+    },
+    "cmp:notion:row:templates.name": {
+      "h": "302b15ffc03b",
+      "t": "Créer vos propres modèles"
+    },
+    "cmp:notion:row:templates.note": {
+      "h": "50f9c180ffb7",
+      "t": "Nous avons créé et utilisé un modèle dans un tableau Notion et un autre pour une page entière dans AFFiNE. AppFlowy propose des modèles pour les lignes de tableau, mais nous n’en avons trouvé aucun pour les pages ordinaires."
+    },
+    "cmp:notion:row:sync.name": {
+      "h": "b6fb109641d1",
+      "t": "Garder vos appareils synchronisés"
+    },
+    "cmp:notion:row:sync.note": {
+      "h": "913820cffab1",
+      "t": "Ces informations proviennent des pages de chaque éditeur. Nous ne l’avons pas testé avec un deuxième appareil. AFFiNE nécessite un compte pour cela, et son offre gratuite couvre trois appareils."
     }
   }
 }

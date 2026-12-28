@@ -627,6 +627,30 @@
     "orig:notion:ch[2].fit": {
       "h": "6caea1fe99ab",
       "t": "para notas en esquema gratuitas y de código abierto"
+    },
+    "cmp:notion:row:search.name": {
+      "h": "127df94c0a7f",
+      "t": "Buscar en todas las páginas"
+    },
+    "cmp:notion:row:search.note": {
+      "h": "82aa28dfafa0",
+      "t": "Las tres encontraron una página por su título y por una palabra que solo aparecía en su texto."
+    },
+    "cmp:notion:row:templates.name": {
+      "h": "302b15ffc03b",
+      "t": "Crear tus propias plantillas"
+    },
+    "cmp:notion:row:templates.note": {
+      "h": "50f9c180ffb7",
+      "t": "Creamos y usamos una plantilla en una tabla de Notion y otra para una página completa en AFFiNE. AppFlowy tiene plantillas para filas de tablas, pero no encontramos ninguna para páginas normales."
+    },
+    "cmp:notion:row:sync.name": {
+      "h": "b6fb109641d1",
+      "t": "Mantener tus dispositivos sincronizados"
+    },
+    "cmp:notion:row:sync.note": {
+      "h": "913820cffab1",
+      "t": "Esta información procede de las propias páginas de cada creador. No lo probamos con un segundo dispositivo. AFFiNE necesita una cuenta para esto, y su plan gratuito cubre tres dispositivos."
     }
   }
 }
