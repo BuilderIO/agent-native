@@ -501,8 +501,8 @@
       "t": "Kdenlive 有音軌混音器，但我們找不到錄製推桿移動的方法。"
     },
     "rev:kdenlive:note:srt": {
-      "h": "4460aeeef341",
-      "t": "我們在 Premiere Pro 中匯入和匯出了 SRT 檔案。在 Kdenlive 中，我們看到影片本身的字幕出現在時間軸上。"
+      "h": "99179b7ed22b",
+      "t": "我們在 Premiere Pro 中匯入和匯出了 SRT 檔案。Kdenlive 26.12 匯入並匯出了一份手寫的 SRT 檔案。它保留了全部六條字幕、時間軸、重音符號和換行，並在其中兩行結尾加上了空格。"
     },
     "orig:premiere-pro:plans": {
       "h": "f4c5c7565026",

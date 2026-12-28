@@ -285,8 +285,8 @@
       "t": "Fonctionnel une fois"
     },
     "rev:concat:compat.table.row[2].c[1]": {
-      "h": "beccbbbf8fe8",
-      "t": "Les MP4 rendus peuvent aller et venir entre Concat et CapCut. L'export vidéo n'inclut pas de fichier de légendes séparé, exportez donc votre SRT séparément."
+      "h": "301b0180bd53",
+      "t": "Les MP4 rendus peuvent aller et venir entre Concat et CapCut. Enregistrez les sous-titres dans un fichier SRT séparé. CapCut a demandé de passer à Pro lorsque nous avons essayé d'en exporter un sur Mac en étant déconnecté."
     },
     "rev:concat:story:correct-captions.heading": {
       "h": "df5f3fdc3f4f",
@@ -505,8 +505,8 @@
       "t": "Concat peut ouvrir une coupe CapCut simple avec ses clips dans l'ordre, mais nous n'avons trouvé aucun moyen de renvoyer une timeline modifiable vers CapCut."
     },
     "rev:concat:note:srt": {
-      "h": "2442a43181a3",
-      "t": "CapCut documente l’importation de fichiers SRT sur ordinateur et sur le web. Concat importe et exporte les fichiers SRT modifiés ; supprimez les lignes qui dépassent le dernier plan, sinon l’export se poursuit sur fond noir."
+      "h": "c6f386e75ca7",
+      "t": "CapCut a importé un fichier SRT sur Mac mais a demandé de passer à Pro pour l’exporter. Concat importe et exporte les fichiers SRT modifiés ; supprimez les lignes qui dépassent le dernier plan, sinon l’export se poursuit sur fond noir."
     },
     "rev:concat:note:vertical": {
       "h": "15168b34bcd4",

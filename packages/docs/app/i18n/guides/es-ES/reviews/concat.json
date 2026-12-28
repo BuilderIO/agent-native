@@ -285,8 +285,8 @@
       "t": "Funcionó una vez"
     },
     "rev:concat:compat.table.row[2].c[1]": {
-      "h": "beccbbbf8fe8",
-      "t": "Los MP4 renderizados pueden ir y venir entre Concat y CapCut. La exportación de vídeo no incluye un archivo de subtítulos aparte, así que exporta tu SRT por separado."
+      "h": "301b0180bd53",
+      "t": "Los MP4 renderizados pueden ir y venir entre Concat y CapCut. Guarda los subtítulos como un archivo SRT independiente. CapCut pidió Pro cuando intentamos exportar uno en Mac sin haber iniciado sesión."
     },
     "rev:concat:story:correct-captions.heading": {
       "h": "df5f3fdc3f4f",
@@ -505,8 +505,8 @@
       "t": "Concat puede abrir un corte sencillo de CapCut con sus clips en orden, pero no encontramos ninguna forma de devolver una línea de tiempo editable a CapCut."
     },
     "rev:concat:note:srt": {
-      "h": "2442a43181a3",
-      "t": "CapCut documenta la importación de SRT en escritorio y web. Concat importa y exporta archivos SRT editados; quite las líneas posteriores al último plano o la exportación continuará sobre una pantalla negra."
+      "h": "c6f386e75ca7",
+      "t": "CapCut importó un SRT en Mac, pero pidió Pro para exportarlo. Concat importa y exporta archivos SRT editados; quite las líneas posteriores al último plano o la exportación continuará sobre una pantalla negra."
     },
     "rev:concat:note:vertical": {
       "h": "15168b34bcd4",

@@ -285,8 +285,8 @@
       "t": "成功过一次"
     },
     "rev:concat:compat.table.row[2].c[1]": {
-      "h": "beccbbbf8fe8",
-      "t": "渲染后的 MP4 可以在 Concat 和 CapCut 之间来回传递。视频导出不包含单独的字幕文件，所以请另行导出你的 SRT。"
+      "h": "301b0180bd53",
+      "t": "渲染后的 MP4 可以在 Concat 和 CapCut 之间来回传递。将字幕另存为单独的 SRT 文件。当我们在未登录状态下尝试在 Mac 上导出一个 SRT 文件时，CapCut 提示需要 Pro 会员。"
     },
     "rev:concat:story:correct-captions.heading": {
       "h": "df5f3fdc3f4f",
@@ -505,8 +505,8 @@
       "t": "Concat 可以按顺序打开简单的 CapCut 剪辑，但我们没找到将可编辑时间线发回 CapCut 的方法。"
     },
     "rev:concat:note:srt": {
-      "h": "2442a43181a3",
-      "t": "CapCut 的说明列出了桌面版和网页版的 SRT 导入功能。Concat 可以导入和导出经过编辑的 SRT 文件；请删除最后一个镜头之后的字幕行，否则导出视频会继续播放黑屏。"
+      "h": "c6f386e75ca7",
+      "t": "CapCut 在 Mac 上导入了 SRT，但导出时要求 Pro 会员。Concat 可以导入和导出经过编辑的 SRT 文件；请删除最后一个镜头之后的字幕行，否则导出视频会继续播放黑屏。"
     },
     "rev:concat:note:vertical": {
       "h": "15168b34bcd4",

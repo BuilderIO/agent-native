@@ -13,8 +13,8 @@
       "t": "可自行架設的免費 Manus 替代方案"
     },
     "rev:openclaw:reason": {
-      "h": "0ae887527ab7",
-      "t": "OpenClaw 自家的下載版本可以依排程執行工作，並將結果傳送到聊天應用程式。Agent-Native 版本會停用這兩項功能。"
+      "h": "3ce4ba487794",
+      "t": "OpenClaw 自家的下載版本可以依排程執行工作，並將結果傳送到聊天應用程式。在您透過 Agent-Native 取得的 OpenClaw 版本中，無法使用排程任務與聊天應用程式連線。"
     },
     "rev:openclaw:headline": {
       "h": "c61323bdc6e5",

@@ -501,8 +501,8 @@
       "t": "Kdenlive tiene un mezclador de pistas, pero no encontramos forma de grabar movimientos de los deslizadores."
     },
     "rev:kdenlive:note:srt": {
-      "h": "4460aeeef341",
-      "t": "Importamos y exportamos archivos SRT en Premiere Pro. En Kdenlive vimos los subtítulos propios de la película en la línea de tiempo."
+      "h": "99179b7ed22b",
+      "t": "Importamos y exportamos archivos SRT en Premiere Pro. Kdenlive 26.12 importó y exportó un archivo SRT escrito a mano. Conservó los seis subtítulos, sus tiempos, acentos y saltos de línea, añadiendo un espacio final a dos líneas."
     },
     "orig:premiere-pro:plans": {
       "h": "f4c5c7565026",

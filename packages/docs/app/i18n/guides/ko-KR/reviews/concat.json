@@ -285,8 +285,8 @@
       "t": "한 번 작동함"
     },
     "rev:concat:compat.table.row[2].c[1]": {
-      "h": "beccbbbf8fe8",
-      "t": "렌더링한 MP4는 Concat과 CapCut 사이를 오갈 수 있습니다. 동영상 내보내기에는 별도 캡션 파일이 포함되지 않으므로 SRT는 따로 내보내세요."
+      "h": "301b0180bd53",
+      "t": "렌더링한 MP4는 Concat과 CapCut 사이를 오갈 수 있습니다. 캡션은 별도의 SRT 파일로 저장하세요. 로그아웃 상태에서 Mac으로 내보내기를 시도했을 때 CapCut은 Pro 가입을 요구했습니다."
     },
     "rev:concat:story:correct-captions.heading": {
       "h": "df5f3fdc3f4f",
@@ -505,8 +505,8 @@
       "t": "Concat은 단순한 CapCut 컷을 클립 순서대로 열 수 있지만, 편집 가능한 타임라인을 CapCut으로 되돌려 보내는 방법은 찾지 못했습니다."
     },
     "rev:concat:note:srt": {
-      "h": "2442a43181a3",
-      "t": "CapCut은 데스크톱과 웹에서 SRT 가져오기를 지원한다고 안내합니다. Concat은 편집한 SRT 파일을 가져오고 내보냅니다. 마지막 장면 이후의 자막 줄을 삭제하지 않으면 영상이 검은 화면에서 계속 재생됩니다."
+      "h": "c6f386e75ca7",
+      "t": "CapCut은 Mac에서 SRT를 가져왔지만 내보내려면 Pro 가입을 요구했습니다. Concat은 편집한 SRT 파일을 가져오고 내보냅니다. 마지막 장면 이후의 자막 줄을 삭제하지 않으면 영상이 검은 화면에서 계속 재생됩니다."
     },
     "rev:concat:note:vertical": {
       "h": "15168b34bcd4",
