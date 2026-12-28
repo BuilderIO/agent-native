@@ -725,8 +725,8 @@
       "t": "Kann Open Slide eine PowerPoint-Datei für mein Team erstellen?"
     },
     "cmp:powerpoint:qa[3][1]": {
-      "h": "85f275d5f8a3",
-      "t": "**Ihr Team kann Text und Formen bearbeiten.** In PowerPoint für Mac behielt der Export mit sechs Folien alle Sprecher-Notizen, aber die Tabelle zerfiel in bearbeitbare Kästen und das Diagramm wurde ein Bild.\n\nNutzer berichten von Problemen mit Animationen und Tabellen. Wir haben Animationen nicht geprüft."
+      "h": "da5a78c9e7b1",
+      "t": "**Ihr Team kann Text und Formen bearbeiten.** In PowerPoint für Mac behielt der Export mit sechs Folien alle Sprecher-Notizen, aber die Tabelle zerfiel in bearbeitbare Kästen und das Diagramm wurde ein Bild.\n\n**Prüfen Sie Ihre Animationen vor dem Teilen.** Auf einer anderen Folie wurde ein Rechteck eingeblendet, als wir in Open Slide 2.6.0 einen Schritt weiter schalteten. Die exportierte PPTX-Datei behielt das Rechteck bei, enthielt aber kein Animations-Timing. Diese Datei haben wir in PowerPoint nicht abgespielt."
     },
     "cmp:powerpoint:qa[3][2]": {
       "h": "3cdca098e62c",
