@@ -1,3 +1,4 @@
+import { solidcraftCheckBedFit, workflowImage } from "../../workflow-clips";
 import { solidworksPerformance } from "../solidworks-performance";
 import type { AppGuide } from "../types";
 
@@ -198,6 +199,19 @@ export const solidcraft: AppGuide = {
               alt: "SolidCraft’s Save As Mesh panel shows one body selected, 3MF format and Standard quality beside the blue enclosure",
               width: 1600,
               height: 1000,
+            },
+          ],
+        },
+        {
+          text: [
+            "Before you print, the optional Check bed fit mod shows which way the part will fit on your printer bed. You can set how much space to leave around it.",
+          ],
+        },
+        {
+          images: [
+            {
+              label: "SolidCraft with the Check bed fit mod",
+              ...workflowImage(solidcraftCheckBedFit),
             },
           ],
         },

@@ -29,7 +29,14 @@ export const excalidraw: AppGuide = {
       "**Keep your Miro originals.** If you still need to change a board, keep it in Miro and start your next sketch in Excalidraw.",
     ],
   },
-  slides: [clipSlide(excalidrawMermaid), clipSlide(excalidrawStroke)],
+  slides: [
+    {
+      src: "/store-preview/guides/miro-alternatives/board-excalidraw.webp",
+      alt: "An Excalidraw flowchart showing what operations, crew and passengers do when a flight runs late",
+    },
+    clipSlide(excalidrawMermaid),
+    clipSlide(excalidrawStroke),
+  ],
   headline: "How does Excalidraw feel next to Miro?",
   body: "**Excalidraw keeps the canvas clear until you select a shape to edit.** Miro lists tables and documents among its board tools, while Excalidraw leaves you to track tasks elsewhere after the meeting.",
   result:
@@ -158,6 +165,7 @@ export const excalidraw: AppGuide = {
     {
       kind: "story",
       id: "customer-ready",
+      clip: excalidrawStroke,
       heading: "Is a sketch clear enough to send to a client?",
       blocks: [
         {
@@ -167,7 +175,7 @@ export const excalidraw: AppGuide = {
         },
         {
           text: [
-            "Here the first question for a client is who should handle an outage. For a final handoff, you can straighten the lines and choose a plain font. You can’t make one word bold inside a label, so give a deadline its own box if it needs to stand out.",
+            "Here the first question for a client is who should handle an outage. For a final handoff, you can straighten the lines and choose a plain font. You can’t make one word bold inside a label, but you can highlight a whole step. Select two boxes and change the stroke color to tint both outlines and their labels at once.",
           ],
         },
         {

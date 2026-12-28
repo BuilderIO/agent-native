@@ -1,5 +1,6 @@
 import { acrobatPerformance } from "../acrobat-performance";
 import {
+  acrobatOrganize,
   clipSlide,
   pdfcraftOcr,
   pdfcraftPageJump,
@@ -157,6 +158,10 @@ export const pdfcraft: AppGuide = {
       id: "pages",
       heading: "Can I put pages from several PDFs in the order I want?",
       body: "**The thumbnail view makes it easy to spot a page that’s out of order.** Rotating and deleting pages kept both changes in all 23 files we tested, though some pages looked different.\n\nCombining files gives each its own bookmark, with its original bookmarks underneath. **Splitting can quietly change the text underneath:** the pages look the same, but in our split book a title disappeared from searchable text and a hyphen changed.",
+      clip: {
+        ...acrobatOrganize,
+        alt: "In PdfCraft’s web edition, dragging the green page from page two to page four moves the yellow and purple pages up.",
+      },
       images: [
         {
           label: "PdfCraft",

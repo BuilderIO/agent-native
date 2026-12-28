@@ -1,4 +1,10 @@
-import { clipSlide, gridcraftPivot, gridcraftFill } from "../clips";
+import { gridcraftUnpivot, workflowImage } from "../../workflow-clips";
+import {
+  clipSlide,
+  gridcraftFormula,
+  gridcraftPivot,
+  gridcraftFill,
+} from "../clips";
 import type { AppGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -82,6 +88,22 @@ export const gridcraft: AppGuide = {
               alt: "The same XLOOKUP formula in Microsoft Excel, with the same answer",
               width: 2000,
               height: 780,
+            },
+          ],
+        },
+        {
+          text: [
+            "In the web edition, changing one item ID from EQ-101 to EQ-102 updates the price from 129 to 179. Open the price cell to see which columns XLOOKUP uses.",
+          ],
+        },
+        {
+          images: [
+            {
+              label: "GridCraft",
+              detail: "Changing the item ID in the web edition",
+              ...clipSlide(gridcraftFormula),
+              width: gridcraftFormula.width,
+              height: gridcraftFormula.height,
             },
           ],
         },
@@ -226,6 +248,16 @@ export const gridcraft: AppGuide = {
         {
           text: [
             "**Keep Excel for imports you repeat each month.** GridCraft has no Power Query. For a one-off job, optional Agent-Native mods can compare two sheets or turn monthly columns into rows for a PivotTable.",
+          ],
+        },
+        {
+          images: [
+            {
+              label: "GridCraft with the Unpivot Columns mod",
+              detail:
+                "Two rows with three months each become six rows on a new sheet.",
+              ...workflowImage(gridcraftUnpivot),
+            },
           ],
         },
       ],
