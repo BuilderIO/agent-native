@@ -330,6 +330,10 @@
         {
           "file": "005-otio-titles.patch",
           "digest": "9b468570fdc2006e6ec6cba59a1004698a9e19669e91682935a9b8d98ba0fe98"
+        },
+        {
+          "file": "006-mask-tracking.patch",
+          "digest": "bca11a6c35ec954b3cfb5490b8a2809e6fee0ad27d13f4c077e1532f41168c68"
         }
       ]
     },

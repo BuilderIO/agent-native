@@ -4002,6 +4002,7 @@ const jaJP = {
     setupApp: "{{app}} を自分好みに",
     setupIntro:
       "**新しい機能を追加**して、作業スタイルに合わせて {{app}} をカスタマイズできます。",
+    recommended: "おすすめ",
     getVia: "Agent-Native で入手",
     customizeApp:
       "希望を伝えるだけで、{{app}} をカスタマイズして**機能を追加**できます。",

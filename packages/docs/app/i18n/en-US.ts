@@ -3990,6 +3990,7 @@ const enUS = {
     openMods: "Open Mods",
     setupApp: "{{app}}, your way",
     setupIntro: "**Add features** and tailor {{app}} to how you work.",
+    recommended: "Recommended",
     getVia: "Get via Agent-Native",
     customizeApp:
       "Customize {{app}} and **add features** by describing what you want.",
