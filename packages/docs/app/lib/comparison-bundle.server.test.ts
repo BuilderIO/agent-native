@@ -208,3 +208,29 @@ it("explains the separate Univer grade and links to the original test in each la
     expect(rendered.score).not.toHaveProperty("performanceNote");
   }
 });
+
+it("keeps a feature row but hides its note when the translation is stale", async () => {
+  const source = bundles.loadGuideI18n("de-DE", "comparison", "notion");
+  assert(source);
+  const spy = vi.spyOn(bundles, "loadGuideI18n").mockReturnValueOnce({
+    ...source,
+    "cmp:notion:row:relations.note": { h: "stale", t: "Old note" },
+  });
+  try {
+    const page = await loader({
+      params: { slug: "notion", locale: "de-DE" },
+      request: new Request(
+        "https://www.agent-native.com/de-de/apps/alternatives/notion/",
+      ),
+    });
+    assert("title" in page);
+    const row = page.fieldwork?.grid?.rows.find(
+      (item) => item.id === "relations",
+    );
+    assert(row);
+    expect(row.note).toBeUndefined();
+    expect(row.sources.length).toBeGreaterThan(0);
+  } finally {
+    spy.mockRestore();
+  }
+});
