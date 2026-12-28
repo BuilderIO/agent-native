@@ -77,7 +77,7 @@ export const dbeaver: AppGuide = {
           app: "DataGrip project",
           cells: [
             { status: "partial", text: "Connection details imported" },
-            "DBeaver 26.3.1 kept the host and username for both connections in our hand-written project files. **Enter passwords and set up SSH tunnels again.**",
+            "**You’ll need to enter passwords and set up SSH tunnels again.** DBeaver kept the host and username from our sample project files.",
           ],
         },
         {
@@ -113,7 +113,7 @@ export const dbeaver: AppGuide = {
     "This review covers DBeaver Community for Mac. We used the makers’ documentation for project imports, comparison tools, SQL suggestions, toolbar settings and AI chat.",
   method: [
     [
-      "We opened 10 published SQL files in DBeaver Community 26.3.1 on Linux and checked the editor tabs and the file-open log.",
+      "We opened 10 published SQL files in DBeaver Community 26.3.1 on Linux and checked the editor tabs and the file-open log.\n\nOn a Mac, DBeaver 26.3.1 imported two connections from DataGrip project files we wrote by hand.",
     ],
     [
       "We checked how version 26.3.1 displayed 50,000 rows after we raised the limit from 200. We measured one pause with PostgreSQL and two with SQLite.\n\nThe waits were about 20 seconds with PostgreSQL and about eight with SQLite.",

@@ -105,8 +105,8 @@
       "t": "**DataGrip 瀏覽較快，DBeaver 匯出較快。** DataGrip 較早顯示出一份大型 PostgreSQL 結果。DBeaver 較早完成了大型 CSV 匯出。"
     },
     "rev:dbeaver:method[0][0]": {
-      "h": "2260fb37924a",
-      "t": "我們在 Linux 上的 DBeaver Community 26.3.1 中開啟了 10 個已公開的 SQL 檔案，並檢查了編輯器分頁與開檔日誌。"
+      "h": "91ca8c1be0cc",
+      "t": "我們在 Linux 上的 DBeaver Community 26.3.1 中開啟了 10 個已公開的 SQL 檔案，並檢查了編輯器分頁與開檔日誌。\n\n在 Mac 上，DBeaver 26.3.1 從我們手動編寫的 DataGrip 專案檔中匯入了兩個連線。"
     },
     "rev:dbeaver:method[1][0]": {
       "h": "569d8151eb0f",
@@ -157,8 +157,8 @@
       "t": "已匯入連線資訊"
     },
     "rev:dbeaver:compat.table.row[1].c[1]": {
-      "h": "fcc09cd49860",
-      "t": "我們手動編寫的專案檔有兩個連線，DBeaver 26.3.1 保留了兩者的主機和使用者名稱。**請重新輸入密碼並重新設定 SSH 通道。**"
+      "h": "75f01a1b2d03",
+      "t": "**你需要重新輸入密碼並重新設定 SSH 通道。** DBeaver 保留了範例專案檔中的主機和使用者名稱。"
     },
     "rev:dbeaver:compat.table.row[2].c[0]": {
       "h": "7623b3d1fa6b",

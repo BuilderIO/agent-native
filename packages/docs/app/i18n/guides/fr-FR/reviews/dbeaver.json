@@ -105,8 +105,8 @@
       "t": "**DataGrip a été plus rapide pour naviguer, DBeaver pour les exports.** DataGrip a affiché un gros résultat PostgreSQL plus tôt. DBeaver a terminé le gros export CSV plus tôt."
     },
     "rev:dbeaver:method[0][0]": {
-      "h": "2260fb37924a",
-      "t": "Nous avons ouvert 10 fichiers SQL publiés dans DBeaver Community 26.3.1 sous Linux et vérifié les onglets de l'éditeur ainsi que le journal d'ouverture des fichiers."
+      "h": "91ca8c1be0cc",
+      "t": "Nous avons ouvert 10 fichiers SQL publiés dans DBeaver Community 26.3.1 sous Linux et vérifié les onglets de l'éditeur ainsi que le journal d'ouverture des fichiers.\n\nSur Mac, DBeaver 26.3.1 a importé deux connexions à partir de fichiers de projet DataGrip que nous avons créés à la main."
     },
     "rev:dbeaver:method[1][0]": {
       "h": "569d8151eb0f",
@@ -157,8 +157,8 @@
       "t": "Paramètres de connexion importés"
     },
     "rev:dbeaver:compat.table.row[1].c[1]": {
-      "h": "fcc09cd49860",
-      "t": "DBeaver 26.3.1 a conservé l’hôte et le nom d’utilisateur des deux connexions dans nos fichiers de projet créés à la main. **Ressaisissez les mots de passe et reconfigurez les tunnels SSH.**"
+      "h": "75f01a1b2d03",
+      "t": "**Vous devrez ressaisir les mots de passe et reconfigurer les tunnels SSH.** DBeaver a conservé l’hôte et le nom d’utilisateur de nos fichiers de projet d’exemple."
     },
     "rev:dbeaver:compat.table.row[2].c[0]": {
       "h": "7623b3d1fa6b",
