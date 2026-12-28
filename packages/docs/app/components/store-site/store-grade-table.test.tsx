@@ -2039,8 +2039,9 @@ it("pins every generated separate-tests note across comparisons and reviews and 
       "Speed grades here come from two separate tests, so they can’t all be compared with each other. Immich appears in both tests; its grade comes from the one with Google Photos.",
     // oracle-change: Cap and Loom now have a separate recording comparison.
     loom: "Loom’s table grade covers recording against Clips. Cap recorded locally, while Loom uploaded the video. Their head-to-head results appear separately.",
+    // oracle-change: Both Umami tests now ran on Macs.
     amplitude:
-      "Speed grades here come from two separate tests, so they can’t all be compared with each other. Umami was tested on Linux, Amplitude and PostHog on a Mac. PostHog ran in both, and its grade comes from the Mac.",
+      "Speed grades here come from two separate tests, so they can’t all be compared with each other. PostHog appears in both tests; its grade comes from the one with Amplitude.",
     // oracle-change: the HyperFrames and EffectCraft rendering test now ran on a Mac too.
     "after-effects":
       "Speed grades here come from two separate tests, so they can’t all be compared with each other. EffectCraft appears in both tests; its grade comes from the one with Adobe After Effects.",
