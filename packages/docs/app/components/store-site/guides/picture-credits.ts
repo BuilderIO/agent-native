@@ -974,6 +974,7 @@ note(
   "/store-preview/guides/pdfcraft-review/pdfcraft-redaction.webp",
   "/store-preview/guides/pdfcraft-review/pdfcraft-forms.mp4",
   "/store-preview/guides/pdfcraft-review/pdfcraft-forms.webp",
+  "/store-preview/guides/dropbox/syncthing-sync-conflict.webp",
   "/store-preview/guides/designcraft/designcraft-data-merge.mp4",
   "/store-preview/guides/designcraft/designcraft-data-merge.webp",
   "/store-preview/guides/open-webui/open-webui-extra-setup.mp4",

@@ -583,6 +583,14 @@
     "rev:syncthing:story:can-i-get-back-a-file-i-deleted.clip.alt": {
       "h": "4bee27557942",
       "t": "A página principal do Syncthing listando uma pasta fictícia Studio drafts onde abrir Edit e a guia File Versioning e escolher Simple File Versioning mostra suas opções Keep Versions, e fechar restaura a página principal"
+    },
+    "rev:syncthing:story:can-two-people-edit-the-same-file.b[3].img[0].alt": {
+      "h": "115e5197ac66",
+      "t": "Syncthing Alterações recentes na pasta Workshop Notes listando tanto meeting-notes.md do Desk Mac quanto a cópia em conflito meeting-notes.sync-conflict-20261227-212341-LFOHIJ3.md do Studio Laptop"
+    },
+    "rev:syncthing:story:can-two-people-edit-the-same-file.b[3].img[0].detail": {
+      "h": "d053d72a81a0",
+      "t": "Alterações recentes"
     }
   }
 }
