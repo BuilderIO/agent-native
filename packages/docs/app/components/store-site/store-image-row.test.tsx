@@ -1,7 +1,10 @@
 // @vitest-environment jsdom
+import { AgentNativeI18nProvider } from "@agent-native/core/client/i18n";
 import { cleanup, render } from "@testing-library/react";
 import { afterEach, expect, it, vi } from "vitest";
 
+import { docsI18nCatalog, loadDocsMessages } from "../../i18n";
+import { DOCS_LOCALES } from "../docs-locale";
 import { ImageRow } from "./store-image-row";
 
 afterEach(() => {
@@ -28,3 +31,24 @@ it("stacks the pictures beside a workflow on phones and pairs them from there up
     "(min-width: 1280px) 400px, (min-width: 640px) 46vw, 92vw",
   );
 });
+
+it.each(DOCS_LOCALES)(
+  "keeps product and mod names in %s image labels",
+  async (locale) => {
+    const messages = await loadDocsMessages(locale);
+    const label = "Agent-Native Calendar with the Conflict Preview mod";
+    const view = render(
+      <AgentNativeI18nProvider
+        catalog={docsI18nCatalog}
+        initialLocale={locale}
+        initialMessages={messages}
+      >
+        <ImageRow images={[{ ...image("week"), label }]} />
+      </AgentNativeI18nProvider>,
+    );
+    const text = view.container.textContent;
+    expect(text).toContain("Agent-Native Calendar");
+    expect(text).toContain("Conflict Preview");
+    expect(text?.includes(label)).toBe(locale === "en-US");
+  },
+);
