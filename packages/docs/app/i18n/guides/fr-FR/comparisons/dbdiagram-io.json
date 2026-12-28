@@ -333,8 +333,8 @@
       "t": "Comment nous vérifions la compatibilité des fichiers"
     },
     "alt:dbdiagram-io:compat.table.takeaway": {
-      "h": "2282060a6ef7",
-      "t": "Les notes mesurent des choses différentes : drawDB sur l'aller-retour, ChartDB uniquement sur l'ouverture de fichiers. Gardez votre DBML d'origine à côté de toute copie déplacée."
+      "h": "c076c70526d7",
+      "t": "Les deux notes portent uniquement sur l’ouverture des 10 mêmes schémas publiés. Conservez le fichier DBML d’origine avec chaque copie transférée."
     },
     "alt:dbdiagram-io:compat.table.col[0]": {
       "h": "8c11916bc824",
