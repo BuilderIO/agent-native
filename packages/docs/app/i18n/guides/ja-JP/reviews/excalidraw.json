@@ -565,8 +565,8 @@
       "t": "Excalidrawで矢印で結ばれた、ラベル付きコンポーネントボックスが2つ（Share dialog と Access check）あります。両方を選択して落ち着いた青の16進数カラーを入力すると、両方の枠線とラベルが青に更新され、取り消すとチャコール色に戻ります。"
     },
     "rev:excalidraw:story:customer-ready.clip.alt": {
-      "h": "e49c9b436257",
-      "t": "Excalidrawで矢印で結ばれた、ラベル付きコンポーネントボックスが2つ（Share dialog と Access check）あります。両方を選択して落ち着いた青の16進数カラーを入力すると、両方の枠線とラベルが青に更新され、取り消すとチャコール色に戻ります。"
+      "h": "bbc0fa579460",
+      "t": "On-call engineer と Support queue のラベル付きボックス2つを描き、両方を選択して赤い Stroke スウォッチをクリックすると両方の輪郭とラベルテキストが一度に赤く染まり、黒を復元して削除すると空白キャンバスに戻る Excalidraw ウェブアプリ"
     },
     "rev:excalidraw:story:join-without-signing-up.clip.alt": {
       "h": "03813314f2d5",

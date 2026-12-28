@@ -565,8 +565,8 @@
       "t": "Duas caixas de componentes rotuladas (Share dialog e Access check) ligadas por uma seta no Excalidraw. Ao selecionar as duas e inserir uma cor azul suave em formato hex, os contornos e os rótulos de ambas ficam azuis; em seguida, desfazer restaura a cor cinza-carvão."
     },
     "rev:excalidraw:story:customer-ready.clip.alt": {
-      "h": "e49c9b436257",
-      "t": "Duas caixas de componentes rotuladas (Share dialog e Access check) ligadas por uma seta no Excalidraw. Ao selecionar as duas e inserir uma cor azul suave em formato hex, os contornos e os rótulos de ambas ficam azuis; em seguida, desfazer restaura a cor cinza-carvão."
+      "h": "bbc0fa579460",
+      "t": "O aplicativo web Excalidraw onde desenhar duas caixas rotuladas On-call engineer e Support queue, selecionar ambas e clicar na amostra vermelha de Stroke tinge os dois contornos e textos de rótulo de vermelho de uma vez, e restaurar o preto e excluir volta à tela em branco"
     },
     "rev:excalidraw:story:join-without-signing-up.clip.alt": {
       "h": "03813314f2d5",

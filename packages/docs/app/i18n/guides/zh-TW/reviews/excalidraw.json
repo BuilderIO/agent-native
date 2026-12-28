@@ -565,8 +565,8 @@
       "t": "Excalidraw 中兩個帶標籤的元件框（分享對話框和存取檢查）以箭頭連接。選取兩者並輸入柔和的藍色十六進位色碼後，兩者的外框和標籤都會變成藍色，接著復原即可恢復為深炭灰色。"
     },
     "rev:excalidraw:story:customer-ready.clip.alt": {
-      "h": "e49c9b436257",
-      "t": "Excalidraw 中兩個帶標籤的元件框（分享對話框和存取檢查）以箭頭連接。選取兩者並輸入柔和的藍色十六進位色碼後，兩者的外框和標籤都會變成藍色，接著復原即可恢復為深炭灰色。"
+      "h": "bbc0fa579460",
+      "t": "Excalidraw 網頁版應用裡畫出 On-call engineer 和 Support queue 兩個帶標籤的框，選取兩者並單擊紅色 Stroke 色票會同時把兩個輪廓和標籤文字染紅，然後恢復黑色並刪除即回到空白畫布"
     },
     "rev:excalidraw:story:join-without-signing-up.clip.alt": {
       "h": "03813314f2d5",

@@ -550,6 +550,15 @@ export const excalidrawManyDrawings: StudyClip = {
   alt: "Excalidraw web app with a Draft, Review and Publish diagram where the Save to dialog opens showing Save to disk, Shareable link and Excalidraw+ options, then Escape closes the dialog back to the diagram",
 };
 
+export const excalidrawCustomerReady: StudyClip = {
+  src: "/store-preview/guides/excalidraw/excalidraw-customer-ready.mp4?v=c9ca1f625e",
+  poster:
+    "/store-preview/guides/excalidraw/excalidraw-customer-ready.webp?v=35a6c34f78",
+  width: 1280,
+  height: 800,
+  alt: "Excalidraw web app where drawing two labeled boxes for On-call engineer and Support queue, selecting both and clicking the red Stroke swatch tints both outlines and label text red at once, then restoring black and deleting returns to the blank canvas",
+};
+
 export const pdfcraftRotate: StudyClip = {
   src: "/store-preview/guides/pdfcraft/pdfcraft-rotate-clip.mp4?v=89a5fcfb3b",
   poster:

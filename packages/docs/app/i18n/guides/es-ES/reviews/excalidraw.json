@@ -565,8 +565,8 @@
       "t": "Dos cuadros de componentes etiquetados (cuadro de diálogo para compartir y comprobación de acceso) unidos por una flecha en Excalidraw. Al seleccionar ambos e introducir un código hexadecimal de color azul apagado, tanto los contornos como las etiquetas pasan a azul y, al deshacer, vuelven al color carbón."
     },
     "rev:excalidraw:story:customer-ready.clip.alt": {
-      "h": "e49c9b436257",
-      "t": "Dos cuadros de componentes etiquetados (cuadro de diálogo para compartir y comprobación de acceso) unidos por una flecha en Excalidraw. Al seleccionar ambos e introducir un código hexadecimal de color azul apagado, tanto los contornos como las etiquetas pasan a azul y, al deshacer, vuelven al color carbón."
+      "h": "bbc0fa579460",
+      "t": "La aplicación web de Excalidraw donde dibujar dos cajas etiquetadas On-call engineer y Support queue, seleccionar ambas y hacer clic en la muestra roja de Stroke tiñe ambos contornos y textos de etiqueta de rojo a la vez, y luego restaurar el negro y borrar vuelve al lienzo en blanco"
     },
     "rev:excalidraw:story:join-without-signing-up.clip.alt": {
       "h": "03813314f2d5",

@@ -3622,3 +3622,7 @@ guides/graphviz-review/graphviz-exact.webp
 guides/drawdb/drawdb-share.mp4
 guides/drawdb/drawdb-share.webp
   Self-hosted drawDB 1.9.0 on loopback with a synthetic flights diagram; Export as DBML is highlighted and never triggered, so no file is downloaded.
+
+guides/excalidraw/excalidraw-customer-ready.mp4
+guides/excalidraw/excalidraw-customer-ready.webp
+  Excalidraw web app with two synthetic labeled boxes; the red Stroke swatch tints both outlines and labels, then black and delete restore the blank canvas.

@@ -565,8 +565,8 @@
       "t": "Zwei beschriftete Komponentenboxen (Dialog zum Teilen und Zugriffsprüfung), verbunden durch einen Pfeil in Excalidraw. Wenn beide ausgewählt werden und ein gedeckter blauer Hex-Farbwert eingegeben wird, ändern sich beide Umrisse und Beschriftungen zu Blau, und mit Rückgängig wird Anthrazit wiederhergestellt."
     },
     "rev:excalidraw:story:customer-ready.clip.alt": {
-      "h": "e49c9b436257",
-      "t": "Zwei beschriftete Komponentenboxen (Dialog zum Teilen und Zugriffsprüfung), verbunden durch einen Pfeil in Excalidraw. Wenn beide ausgewählt werden und ein gedeckter blauer Hex-Farbwert eingegeben wird, ändern sich beide Umrisse und Beschriftungen zu Blau, und mit Rückgängig wird Anthrazit wiederhergestellt."
+      "h": "bbc0fa579460",
+      "t": "Die Excalidraw-Webapp, bei der das Zeichnen zweier beschrifteter Kästen für On-call engineer und Support queue, die Auswahl beider und ein Klick auf das rote Stroke-Feld beide Umrisse und Beschriftungen auf einmal rot färbt und die Wiederherstellung von Schwarz und Löschen dann zur leeren Zeichenfläche zurückkehrt"
     },
     "rev:excalidraw:story:join-without-signing-up.clip.alt": {
       "h": "03813314f2d5",

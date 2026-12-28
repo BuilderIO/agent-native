@@ -565,8 +565,8 @@
       "t": "Deux boîtes de composants étiquetées (Share dialog et Access check) reliées par une flèche dans Excalidraw. En sélectionnant les deux et en saisissant une couleur hex bleue atténuée, leurs contours et leurs étiquettes passent tous deux au bleu, puis l'annulation rétablit le gris anthracite."
     },
     "rev:excalidraw:story:customer-ready.clip.alt": {
-      "h": "e49c9b436257",
-      "t": "Deux boîtes de composants étiquetées (Share dialog et Access check) reliées par une flèche dans Excalidraw. En sélectionnant les deux et en saisissant une couleur hex bleue atténuée, leurs contours et leurs étiquettes passent tous deux au bleu, puis l'annulation rétablit le gris anthracite."
+      "h": "bbc0fa579460",
+      "t": "L’application web Excalidraw où dessiner deux boîtes étiquetées On-call engineer et Support queue, les sélectionner toutes les deux et cliquer l’échantillon rouge Stroke teinte leurs contours et étiquettes en rouge d’un coup, puis restaurer le noir et supprimer ramène au canevas vide"
     },
     "rev:excalidraw:story:join-without-signing-up.clip.alt": {
       "h": "03813314f2d5",
