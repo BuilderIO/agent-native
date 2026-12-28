@@ -129,6 +129,7 @@ import {
 } from "../components/store-site/store-scoring";
 import { comparisonTrial } from "../components/store-site/store-trial-data";
 import { localizedFeatureRows } from "./feature-rows.server";
+import { walkGuideData } from "./guides-i18n-walk";
 import { loadGuideI18n, resolveUnit } from "./guides-i18n.server";
 import { storeMessages as messages } from "./store-messages.server";
 import { guideScores, pageOrders } from "./store-report.server";
@@ -149,7 +150,12 @@ const compatibility: Partial<Record<string, string>> = {
     templateMethod,
 };
 
-function performance(slug: string, names: readonly string[], trial?: Trial) {
+function performance(
+  slug: string,
+  names: readonly string[],
+  trial: Trial | undefined,
+  printed: Set<string>,
+) {
   const lines: string[] = [];
   const methods: string[] = [];
   const singleApp = trial?.runs.length === 1;
@@ -169,7 +175,11 @@ function performance(slug: string, names: readonly string[], trial?: Trial) {
       trial.runs.some(({ app }) => app === name),
     );
     const notes = timed.flatMap((name) => trial.gradeNotes?.[name] ?? []);
-    for (const note of new Set(notes)) lines.push(note, "");
+    for (const note of notes) {
+      if (printed.has(note)) continue;
+      printed.add(note);
+      lines.push(note, "");
+    }
     const matched = matchedTasks(timed, trial);
     for (const { task, values } of matched) {
       timed.forEach((name, i) => {
@@ -362,6 +372,7 @@ export function buildAlternativesPages(
         ...ungraded.map(({ name }) => ungradedValues(name)),
       ];
       const coverage = gradeCoverage(products);
+      const printed = new Set(coverage.notes);
       const slug = locale === "en-US" ? guide?.slug : undefined;
       const method = guideData(slug)?.method ?? products[0]?.cells[1]?.native;
       const original = originalGuide(slug);
@@ -377,6 +388,31 @@ export function buildAlternativesPages(
           : resolveUnit(bundle, "alt:" + guide.slug + ":" + key, text);
       };
       const quickTake = opening("quickTake");
+      // Short translated editions omit the English tables. Keep a shared
+      // timing qualification with its translated result, once per comparison.
+      const data = guide && bundle && guideData(guide.slug);
+      const local =
+        data &&
+        walkGuideData(
+          {
+            slug: data.slug,
+            trial: data.trial,
+            additionalTrials: data.additionalTrials,
+          },
+          (id, en) => resolveUnit(bundle, id, en) ?? "",
+        );
+      const paired = local
+        ? [local.trial, ...(local.additionalTrials ?? [])].flatMap((test) => {
+            if (!test?.summary) return [];
+            const notes = test.runs.map(({ app }) => test.gradeNotes?.[app]);
+            const shared = notes.filter(
+              (note, i) => note && notes.indexOf(note) < i,
+            );
+            return shared.length
+              ? [test.summary, "", ...new Set(shared), ""]
+              : [];
+          })
+        : [];
       const trial = slug ? comparisonTrial(slug) : undefined;
       const sample = (label: string, file: string) =>
         `[${label}](https://www.agent-native.com/store-preview/samples/${file})`;
@@ -910,16 +946,20 @@ export function buildAlternativesPages(
                   slug,
                   primaryTimingNames(fieldwork),
                   fieldwork?.trial,
+                  printed,
                 ),
                 ...(fieldwork?.additionalTrials ?? []).flatMap((t) =>
                   performance(
                     slug,
                     t.runs.map((r) => r.app),
                     t,
+                    printed,
                   ),
                 ),
               ]
-            : []),
+            : paired.length
+              ? ["## " + messages[locale].section.performance, "", ...paired]
+              : []),
           ...(slug
             ? [
                 "## Price",

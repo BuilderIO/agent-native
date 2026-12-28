@@ -23,6 +23,7 @@ import {
   buildAlternativesPages,
   guideScore,
 } from "./alternatives-pages.server";
+import { loadGuideI18n, resolveUnit } from "./guides-i18n.server";
 import { recordedFieldwork, storeFieldwork } from "./store-fieldwork.server";
 import { storeMessages } from "./store-messages.server";
 import { guideScores } from "./store-report.server";
@@ -281,6 +282,35 @@ it("keeps every guide complete, with its products, pictures and Markdown edition
     Object.keys(en.alternatives.trials).sort(),
   );
   const pages = buildAlternativesPages(undefined);
+  for (const [slug, key, name] of [
+    ["miro", "trial", "Miro"],
+    ["todoist", "trial", "Todoist"],
+    ["google-calendar", "add[0]", "Google Calendar"],
+  ] as const) {
+    const data = guideData(slug);
+    const trial = key === "trial" ? data?.trial : data?.additionalTrials?.[0];
+    const note = trial?.gradeNotes?.[name];
+    if (!note) throw new Error(slug);
+    for (const locale of DOCS_LOCALES) {
+      const text =
+        locale === "en-US"
+          ? note
+          : resolveUnit(
+              loadGuideI18n(locale, "comparison", slug),
+              `cmp:${slug}:${key}.gn[${name}]`,
+              note,
+            );
+      if (!text) throw new Error(slug + " " + locale);
+      const path = sitePathForLocale(
+        "/apps/alternatives/" + slug + "/",
+        locale,
+      );
+      expect(
+        pages.find((p) => p.path === path)?.markdown?.split(text),
+        path,
+      ).toHaveLength(2);
+    }
+  }
   for (const guide of alternatives) {
     const { rows, grid } = guideScores(guide);
     const page = alternativesGuide(guide.slug);
