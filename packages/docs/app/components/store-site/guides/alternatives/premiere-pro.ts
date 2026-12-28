@@ -244,7 +244,7 @@ export const premiereProAlternatives: AlternativesGuide = {
         good: [
           "**Drag along the timeline and the picture follows.** In the Mac app you barely wait for the next picture. We haven’t timed the web edition Get installs.",
           "**Trim from the keyboard.** Q and W do ripple trims, and a monitor shows both sides of the cut.",
-          "**Music can sit under a voice.** The mixer records fader moves during playback, so you can adjust them later. We haven’t recorded a mix.",
+          "**Record volume changes as you listen.** In FilmCraft 0.21.1 for Mac, we moved the track fader during playback in Write mode. The fader repeated those moves after we reopened the project.",
           "**You can burn captions into the picture.** FilmCraft’s MP4 and MOV exports kept both the words and the sound.",
         ],
         bad: [

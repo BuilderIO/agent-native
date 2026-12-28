@@ -55,7 +55,7 @@ export const filmcraft: AppGuide = {
     good: [
       "**Your source and your cut stay in view.** They sit side by side above the timeline, and the ripple, roll, slip and slide tools are there too.",
       "**Your captions stay editable.** You can import an SRT file, correct the words and save them as a separate file again.",
-      "**You can adjust the mix as you listen.** Ride a fader while the video plays, then fix the moves on the timeline. We haven’t recorded a mix this way ourselves.",
+      "**Record volume changes as you listen.** In FilmCraft 0.21.1 for Mac, we moved the track fader during playback in Write mode. The fader repeated those moves after we reopened the project.",
     ],
     bad: [
       "**Moving an edit from Premiere can mean rebuilding it.** FilmCraft can’t open Premiere projects, and every timeline we exported from Premiere lost the link to its clips.",
@@ -220,7 +220,7 @@ export const filmcraft: AppGuide = {
       kind: "images",
       id: "audio",
       heading: "Can I lower the music as someone starts speaking?",
-      body: "As in Premiere, **you can lower the music during playback and edit the fader moves on the timeline.** We haven’t recorded a mix ourselves.\n\n**Audio plug-ins stay behind.** FilmCraft can’t load VST3 or Audio Units, so a mix that depends on them needs rebuilding.",
+      body: "**The mixer remembers how you moved the track fader.** In FilmCraft 0.21.1 for Mac, we moved it during playback in Write mode. After we reopened the project, the fader followed those changes even though the volume line on the clip looked flat.\n\n**Audio plug-ins stay behind.** FilmCraft can’t load VST3 or Audio Units, so a mix that depends on them needs rebuilding.",
       images: [
         {
           label: "FilmCraft",
@@ -244,7 +244,7 @@ export const filmcraft: AppGuide = {
       "Both apps have multicam controls. We haven’t cut between cameras in either one.",
     nest: "Both let you use one sequence as a clip in another. We haven’t built a nested edit in either app.",
     mixer:
-      "Both can record fader moves during playback. We haven’t recorded a mix in either app.",
+      "We recorded track fader moves in FilmCraft 0.21.1 for Mac. We haven’t tried this in Premiere Pro or FilmCraft’s web edition.",
     loudness:
       "Both have loudness meters. We haven’t measured a mix in either app.",
     captions:
