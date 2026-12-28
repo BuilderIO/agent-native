@@ -627,6 +627,10 @@
     "rev:pdfcraft:story:edit-text.clip.alt": {
       "h": "98a0d95a1cd5",
       "t": "PdfCraft Web 0.23.2 auf Loopback mit einem synthetischen einzeiligen PDF mit dem Text The quick invented fox visits the harbor, bei dem Doppelklick und Ziehen über invented und Tippen von curious das Wort an Ort und Stelle ersetzt und ein Undo dann invented wiederherstellt"
+    },
+    "rev:pdfcraft:story:redaction.clip.alt": {
+      "h": "bdc1a389c1be",
+      "t": "PdfCraft Web 0.23.2 auf Loopback mit einem synthetischen Feldbericht-PDF, bei dem das Zeichnen einer Redaktionsmarkierung über den fiktiven Account-Code PINE-4082 und das Anwenden der Redaktionen ihn mit einem durchgehenden schwarzen Balken abdeckt und zweifaches Undo dann die Markierung entfernt und die Seite wiederherstellt"
     }
   }
 }

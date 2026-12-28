@@ -970,6 +970,8 @@ note(
   "/store-preview/guides/gridcraft/gridcraft-pivottables.webp",
   "/store-preview/guides/graphviz-review/graphviz-arrange.mp4",
   "/store-preview/guides/graphviz-review/graphviz-arrange.webp",
+  "/store-preview/guides/pdfcraft-review/pdfcraft-redaction.mp4",
+  "/store-preview/guides/pdfcraft-review/pdfcraft-redaction.webp",
   "/store-preview/mods/squoosh-presets.mp4",
   "/store-preview/mods/squoosh-presets-result.webp",
   "/store-preview/guides/excalidraw/excalidraw-mermaid-clip.mp4",

@@ -3670,3 +3670,7 @@ guides/gridcraft/gridcraft-pivottables.webp
 guides/graphviz-review/graphviz-arrange.mp4
 guides/graphviz-review/graphviz-arrange.webp
   Graphviz Online with a fictional three-cluster routes graph; typing TB in place of LR redraws it vertically, then undoing restores LR.
+
+guides/pdfcraft-review/pdfcraft-redaction.mp4
+guides/pdfcraft-review/pdfcraft-redaction.webp
+  PdfCraft web 0.23.2 on loopback with a synthetic field report PDF; PINE-4082 is blacked out by an applied redaction, then undone.

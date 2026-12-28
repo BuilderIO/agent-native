@@ -627,6 +627,10 @@
     "rev:pdfcraft:story:edit-text.clip.alt": {
       "h": "98a0d95a1cd5",
       "t": "PdfCraft web 0.23.2 en bucle local con un PDF sintético de una línea que dice The quick invented fox visits the harbor donde hacer doble clic y arrastrar sobre invented y escribir curious reemplaza la palabra en su lugar, y luego un deshacer restaura invented"
+    },
+    "rev:pdfcraft:story:redaction.clip.alt": {
+      "h": "bdc1a389c1be",
+      "t": "PdfCraft web 0.23.2 en bucle local con un PDF sintético de informe de campo donde dibujar una marca de redacción sobre el código de cuenta ficticio PINE-4082 y aplicar las redacciones lo cubre con una barra negra sólida, y luego deshacer dos veces quita la marca y restaura la página"
     }
   }
 }
