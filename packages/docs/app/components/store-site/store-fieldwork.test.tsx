@@ -321,24 +321,22 @@ it.each([
     expect(run.tasks.map(({ ms }) => ms.length)).toEqual([6, 6]);
 });
 
-it("scores Firefox on the second Mac and keeps the original Mac browser grades", () => {
+// oracle-change: One run on December 28 timed all four browsers and replaced both earlier Mac tests.
+it("grades all four browsers on the Google Chrome page from one Mac test", () => {
   const guide = alternatives.find((page) => page.slug === "google-chrome");
   const brave = reviews.find((item) => item.id === "brave");
   assert(guide && brave);
   const { originalScores, rows, fieldwork } = guideScores(guide);
   const speed = (id: string) => rows.find((row) => row.id === id)?.performance;
-  expect(originalScores.performance).toBeCloseTo(50.495, 3);
-  expect(speed("brave")).toBeCloseTo(49.326, 3);
+  expect(originalScores.performance).toBeCloseTo(47.277, 3);
+  expect(speed("brave")).toBeCloseTo(47.41, 2);
   expect(speed("zen")).toBe(100);
   expect(speed("firefox")).toBe(100);
   const { score } = reviewReport(brave);
   expect(score.performance).toEqual(speed("brave"));
   // oracle-change: The Linux runs are now ungraded.
-  const mac = fieldwork?.additionalTrials?.at(0);
-  const linux = fieldwork?.additionalTrials?.at(1);
-  assert(mac && linux);
-  expect(mac.graded).toBe(true);
-  expect(mac.timesOnly).toEqual(["Google Chrome", "Zen"]);
+  const linux = fieldwork?.additionalTrials?.at(0);
+  assert(linux);
   expect(linux.graded).toBeFalsy();
   expect(linux.runs.map((run) => run.app)).toEqual([
     "Firefox",
@@ -2049,7 +2047,7 @@ it("keeps unlinked speed tests out of a speed column", () => {
     amplitude: ["Umami"],
     lucidchart: ["Excalidraw", "Mermaid Live Editor", "drawDB"],
     omnigraffle: ["Graphviz Online"],
-    "google-chrome": ["Firefox"],
+    // oracle-change: All four browsers on the Google Chrome page are now timed in one test.
     // oracle-change: Nextcloud was retimed on Macs and is linked to the Dropbox test through Syncthing.
     chatgpt: ["Gemini", "Jan"],
     superhuman: ["Thunderbird"],

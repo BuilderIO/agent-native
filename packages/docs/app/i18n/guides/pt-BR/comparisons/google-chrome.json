@@ -513,20 +513,20 @@
       "t": "Google Chrome com cinco abas na parte superior, três delas em um grupo de abas azul chamado Viagem de inverno, mostrando um artigo fictício do Larkhollow Journal com a foto de um farol no litoral"
     },
     "orig:google-chrome:perf.summary": {
-      "h": "a56643c261a0",
-      "t": "**O Zen desenhou uma página de miniaturas bem mais rápido que o Chrome ou o Brave**, e também terminou o manual longo e a tabela grande primeiro. Chrome e Brave ficaram próximos nas três tarefas."
+      "h": "06997b37edc5",
+      "t": "**Firefox e Zen terminaram as três tarefas antes de Chrome e Brave** e desenharam uma página de miniaturas cerca de quatro vezes mais rápido. Chrome e Brave ficaram próximos nas três tarefas."
     },
     "orig:google-chrome:perf.scope": {
       "h": "57778abae4c2",
       "t": "Três tarefas, três rodadas cada, em um Mac mini."
     },
     "orig:google-chrome:perf.method": {
-      "h": "1bd078dc1e7d",
-      "t": "23 de dezembro de 2026 · Fizemos estes testes em um Mac mini com M4, 16 GB e macOS 26.6.2. Chrome 159.0.8154.113, Brave 1.101.68 e Zen 1.27.1b abriram nossas páginas de teste, armazenadas nesse Mac, em novos perfis sem sessão iniciada. Cada navegador usou uma aba normal. A janela do Zen era menor que as outras duas, mas a área testada tinha o mesmo tamanho e estava totalmente visível nos três navegadores. Pouco antes e depois de cada tarefa, verificamos se algo cobria a área da janela que medimos. O Zen ativa sozinho um modo de desenvolvedor para páginas armazenadas no Mac. Desativamos esse modo para nossa página de teste. É provável que um aviso do macOS estivesse na tela durante os testes. Ele ficava fora das janelas dos três navegadores. Repetimos uma rodada porque um atualizador de software estava em execução. Verificamos se havia atualizadores em execução nos três navegadores da mesma forma. No Chrome e no Brave, também conferimos se o próprio registro do atualizador havia mudado. Não fizemos essa segunda verificação no Zen. Cronometramos esses navegadores duas vezes. Usamos apenas a segunda rodada, porque na primeira o Zen abriu as páginas em janelas pequenas e uma dica cobriu parte da página."
+      "h": "8ad0495ce7a8",
+      "t": "28 de dezembro de 2026 · Executamos Chrome 159.0.8154.113, Brave 1.101.68, Firefox 162.0.2 e Zen 1.28b em um mesmo Mac mini (M4, 16 GB de memória, macOS 26.6.2). Cada um abriu nossas páginas de teste, guardadas nesse Mac, em um perfil novo sem login e com uma aba. Depois de um ensaio, cada navegador fez três rodadas, revezando quem começava, e vale o tempo do meio. O relógio para depois da tarefa, de uma conferência do resultado e de mais dois quadros desenhados. A barra lateral do Zen deixava a página mais estreita que as outras, mas a parte testada tinha o mesmo tamanho nos quatro. Os outros navegadores ficaram abertos em segundo plano. Outros programas usaram no máximo 12% do processador. Conferimos os resultados dentro da página e não capturamos imagens."
     },
     "orig:google-chrome:perf.limits": {
-      "h": "c100211f37ed",
-      "t": "Os tempos não incluem iniciar um navegador, carregar sites ou trocar de aba. Uma rodada foi interrompida depois do Chrome porque um atualizador de software estava em execução. Não contamos esse tempo e repetimos a rodada inteira."
+      "h": "b3a8f2db688e",
+      "t": "Os tempos não incluem abrir o navegador, carregar sites nem trocar de aba."
     },
     "orig:google-chrome:perf.evidence": {
       "h": "a6ed926ec758",
@@ -705,24 +705,12 @@
       "t": "Hacker News, 2026"
     },
     "cmp:google-chrome:trial.summary": {
-      "h": "a56643c261a0",
-      "t": "**O Zen desenhou uma página de miniaturas bem mais rápido que o Chrome ou o Brave**, e também terminou o manual longo e a tabela grande primeiro. Chrome e Brave ficaram próximos nas três tarefas."
+      "h": "06997b37edc5",
+      "t": "**Firefox e Zen terminaram as três tarefas antes de Chrome e Brave** e desenharam uma página de miniaturas cerca de quatro vezes mais rápido. Chrome e Brave ficaram próximos nas três tarefas."
     },
     "cmp:google-chrome:trial.method": {
-      "h": "1bd078dc1e7d",
-      "t": "December 23, 2026 · Fizemos esses testes em um Mac mini com M4, 16 GB e macOS 26.6.2. Chrome 159.0.8154.113, Brave 1.101.68 e Zen 1.27.1b abriram nossas próprias páginas de teste, armazenadas nesse Mac, em perfis novos sem sessão iniciada. Cada navegador usou uma aba normal. A janela do Zen era menor que as outras duas, mas a área testada tinha o mesmo tamanho e estava totalmente visível nos três. Pouco antes e depois de cada tarefa, verificamos se algo cobria a área da janela que medimos. O Zen ativa sozinho um modo de desenvolvedor para páginas armazenadas no Mac. Desativamos esse modo para nossa página de teste. É provável que um aviso do macOS estivesse na tela durante o teste, fora das três janelas do navegador. Repetimos uma rodada porque um atualizador de software estava em execução. Verificamos se havia atualizadores em execução nos três navegadores da mesma forma. No Chrome e no Brave, também conferimos se o próprio registro do atualizador havia mudado. Não fizemos essa segunda verificação no Zen. Cronometramos esses navegadores duas vezes. Usamos apenas a segunda execução porque, na primeira, o Zen abriu as páginas em janelas pequenas e uma dica cobriu parte da página."
-    },
-    "cmp:google-chrome:trial.gn[Firefox]": {
-      "h": "f02ebe0442a4",
-      "t": "A nota do Firefox corresponde ao segundo teste em Mac com Chrome e Zen. Chrome, Brave e Zen mantêm suas notas do primeiro teste."
-    },
-    "cmp:google-chrome:add[0].summary": {
-      "h": "d24f5d9e6cbf",
-      "t": "O Firefox e o Zen foram aproximadamente igualmente rápidos. Ambos concluíram as três tarefas mais cedo que o Chrome e desenharam uma página de miniaturas cerca de quatro vezes mais rápido."
-    },
-    "cmp:google-chrome:add[0].method": {
-      "h": "416c76bf3e2d",
-      "t": "27 de dezembro de 2026 · Executamos o Chrome 159.0.8154.113, o Firefox 162.0.2 e o Zen 1.28b em um Mac mini (M4, 10 núcleos, 16 GB de memória), em perfis novos sem login. Cada navegador foi primeiro uma vez em três rodadas. Um script abriu nossa página de teste local em cada navegador e a deixou em repouso enquanto o cronômetro rodava. Conferimos uma imagem de cada resultado. Os tempos não incluem iniciar um navegador, carregar sites ou trocar de abas."
+      "h": "8ad0495ce7a8",
+      "t": "28 de dezembro de 2026 · Executamos Chrome 159.0.8154.113, Brave 1.101.68, Firefox 162.0.2 e Zen 1.28b em um mesmo Mac mini (M4, 16 GB de memória, macOS 26.6.2). Cada um abriu nossas páginas de teste, guardadas nesse Mac, em um perfil novo sem login e com uma aba. Depois de um ensaio, cada navegador fez três rodadas, revezando quem começava, e vale o tempo do meio. O relógio para depois da tarefa, de uma conferência do resultado e de mais dois quadros desenhados. A barra lateral do Zen deixava a página mais estreita que as outras, mas a parte testada tinha o mesmo tamanho nos quatro. Os outros navegadores ficaram abertos em segundo plano. Outros programas usaram no máximo 12% do processador. Conferimos os resultados dentro da página e não capturamos imagens."
     },
     "cmp:google-chrome:qa[0][0]": {
       "h": "72c3d3e5ab5c",
@@ -872,17 +860,13 @@
       "h": "b1180a643652",
       "t": "O Zen rola um artigo sobre árvores de rua até um gráfico de temperatura e depois volta em direção ao topo."
     },
-    "cmp:google-chrome:add[1].summary": {
+    "cmp:google-chrome:add[0].summary": {
       "h": "5a8a86ccb52d",
       "t": "No Linux, o Firefox ficou bem próximo do Zen nas três tarefas. Brave e Chromium levaram mais tempo em cada uma. Chrome, Brave e Zen mantêm suas notas de Mac acima."
     },
-    "cmp:google-chrome:add[1].method": {
+    "cmp:google-chrome:add[0].method": {
       "h": "d0d8aef890d4",
       "t": "December 26, 2026 · Testamos Firefox 162.0.2, Brave 1.101.68, Zen 1.28b e Chromium 156.0.8078.159 do Debian em uma máquina Linux (Ubuntu 24.04.5, 16 CPUs virtuais, 64 GB de memória). Em cada tarefa, cada navegador foi o primeiro uma vez ao longo de quatro rodadas. Cronometramos as mesmas três tarefas em uma página local, usando perfis novos. Os navegadores desenharam em modo de software, sem placa gráfica. Isso pode afetar cada navegador de forma diferente, então os tempos do Linux não podem ser comparados aos do Mac. O Firefox desenhou as miniaturas em 663 a 814 milissegundos."
-    },
-    "cmp:google-chrome:trial.gn[Google Chrome]": {
-      "h": "55027f3a5202",
-      "t": "Foi por pouco. O Chrome obteve 50.5 no nosso primeiro teste, o suficiente para um C. Em um segundo teste em 27 de dezembro, obteve 49.8, logo abaixo da linha."
     }
   }
 }

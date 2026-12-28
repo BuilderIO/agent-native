@@ -1,6 +1,5 @@
 import {
-  browserTrial,
-  firefoxMacTrial,
+  browserMacTrial,
   firefoxLinuxTrial,
 } from "../browser-performance";
 import type { GuideData } from "./types";
@@ -11,8 +10,8 @@ export const googleChrome: GuideData = {
   links: [
     { label: "Brave's feature list", href: "https://brave.com/features/" },
   ],
-  trial: browserTrial,
-  additionalTrials: [firefoxMacTrial, firefoxLinuxTrial],
+  trial: browserMacTrial,
+  additionalTrials: [firefoxLinuxTrial],
   gridIntro:
     "Brave covers most of what Chrome does and adds the blocking Chrome leaves out. **What it can’t copy is the Google Account.**\n\nZen is a different kind of browser: strong on organizing tabs, but with no phone app. Firefox brings Mozilla’s add-ons and sync, with a different interface.",
   grid: {
