@@ -3,7 +3,7 @@ import { AgentNativeI18nProvider } from "@agent-native/core/client/i18n";
 import { fireEvent, render } from "@testing-library/react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { MemoryRouter } from "react-router";
-import { assert, expect, it } from "vitest";
+import { expect, it } from "vitest";
 
 import { docsI18nCatalog } from "../../i18n";
 import { buildAlternativesPages } from "../../lib/alternatives-pages.server";
@@ -164,8 +164,10 @@ it("draws shorter bars for faster times and names each one", () => {
       rows={[{ task: "Open the file", values: [1800, 3300] }]}
     />,
   );
-  const [fast, slow] = view.getAllByRole("button");
-  assert(fast && slow);
+  const [fast, slow] = view.getAllByRole("button") as [
+    HTMLElement,
+    HTMLElement,
+  ];
   expect(fast.getAttribute("aria-label")).toBe("Open the file, Fast: 1.80 s");
   expect(slow.getAttribute("aria-label")).toBe("Open the file, Slow: 3.30 s");
   const width = (bar: HTMLElement) =>
