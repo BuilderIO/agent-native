@@ -568,10 +568,6 @@
       "h": "ce34a9f90f87",
       "t": "Excalidrawはブラウザから混雑したボードをほぼ瞬時に開き直しました。Miroはインターネット経由で読み込み、3秒強かかりました。小さいボードでは、その差ははるかに小さく感じられるかもしれません。"
     },
-    "rev:excalidraw:story:arrows-stay-attached.clip.alt": {
-      "h": "7b1af0df49ff",
-      "t": "Draft、Review、Publish ボックスのある Excalidraw キャンバスで、Review ボックスを下にドラッグすると両方の結合矢印が伸びて接続したままとなり、Undo で Review と両矢印が元の位置に戻ります"
-    },
     "rev:excalidraw:story:many-drawings.clip.alt": {
       "h": "ef890eae25c7",
       "t": "Draft、Review、Publish 図を表示する Excalidraw ウェブアプリで、Save to ダイアログが Save to disk、Shareable link、Excalidraw+ のオプションを表示して開き、Escape でダイアログが閉じて図に戻ります"

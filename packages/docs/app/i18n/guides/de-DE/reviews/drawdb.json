@@ -581,8 +581,8 @@
       "t": "Ein Nutzer von dbdiagram.io berichtet, dass er sich zum Export anmelden musste. drawDB speicherte ein PNG ohne Konto."
     },
     "rev:drawdb:story:share.clip.alt": {
-      "h": "2c5073bba096",
-      "t": "Selbst gehostetes drawDB 1.9.0 auf Loopback mit einem synthetischen Flugdiagramm aus airlines, airports und flights, bei dem File und Export as das Untermenü mit hervorgehobenem DBML öffnen und Escape und ein Klick auf die leere Zeichenfläche die Menüs dann ohne ausgelösten Export zurück zum Diagramm schließen"
+      "h": "e2b12a2a29a7",
+      "t": "Das Export-Menü des Diagramms bietet DBML an."
     },
     "rev:drawdb:story:sql.clip.alt": {
       "h": "56caf2e9145a",

@@ -25,8 +25,8 @@
       "t": "Do que você precisa para executar o Immich?"
     },
     "rev:immich:body": {
-      "h": "514ece683d98",
-      "t": "**A linha do tempo e os álbuns parecem familiares, mas quem roda o servidor é você.** No clipe, a primeira foto do nosso álbum de teste Landscapes abre em tela cheia e avança para as duas fotos seguintes antes de fechar de volta para a grade. A versão Agent-Native mantém tudo mais simples limitando você a cópias em um computador Linux."
+      "h": "088f5ad3e5d0",
+      "t": "**A linha do tempo e os álbuns parecem familiares, mas quem roda o servidor é você.** A versão Agent-Native mantém tudo mais simples limitando você a cópias em um computador Linux."
     },
     "rev:immich:result": {
       "h": "5ac7aac23bbb",
@@ -507,14 +507,6 @@
     "rev:immich:perf": {
       "h": "96bf9481dadf",
       "t": "O Google Photos enviou as fotos cerca de um segundo e meio antes. O Immich foi muito mais rápido para baixar o álbum, terminando em menos de um quinto do tempo. Criar um álbum levou cerca de três segundos em ambos os aplicativos."
-    },
-    "rev:immich:slides[3].alt": {
-      "h": "eff54c48bc1d",
-      "t": "Álbum Landscapes do Immich com 13 fotos em uma grade. A primeira foto, casas brancas acima de uma costa verde, abre em tela cheia e depois avança para um vale ao entardecer e uma charneca enevoada antes de voltar à grade."
-    },
-    "rev:immich:slides[3].clip.alt": {
-      "h": "eff54c48bc1d",
-      "t": "Álbum Landscapes do Immich com 13 fotos em uma grade. A primeira foto, casas brancas acima de uma costa verde, abre em tela cheia e depois avança para um vale ao entardecer e uma charneca enevoada antes de voltar à grade."
     },
     "rev:immich:win.alt": {
       "h": "6824363fc8da",

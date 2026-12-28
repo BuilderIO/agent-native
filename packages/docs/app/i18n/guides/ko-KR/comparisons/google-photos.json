@@ -772,10 +772,6 @@
       "h": "0ae40a7b38e3",
       "t": "임대한 Immich 서버에는 릴레이를 거쳐 접속했습니다. Ente Photos와 비교한 Linux 테스트는 설정도 달랐고 작업도 달랐습니다."
     },
-    "alt:google-photos:app:immich.rev.clip.alt": {
-      "h": "eff54c48bc1d",
-      "t": "사진 13장이 그리드로 표시된 Immich의 Landscapes 앨범. 첫 번째 사진인 녹색 해안 위의 흰 집들을 전체 화면으로 열고, 어스름한 계곡과 안개 낀 황야로 넘어간 뒤 그리드로 돌아옵니다."
-    },
     "cmp:google-photos:trial.gn[Google Photos]": {
       "h": "0447b4507ec0",
       "t": "사진을 업로드하고 앨범을 만든 뒤 다운로드하는 과정은 모두 연결 상태와 각 서버의 응답 속도에 따라 달라집니다."

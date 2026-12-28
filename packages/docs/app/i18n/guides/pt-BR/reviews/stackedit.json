@@ -492,18 +492,6 @@
       "h": "bd0e52efa895",
       "t": "O editor dividido do StackEdit onde digitar um bloco de matemática em exibição com v = lambda f no painel Markdown renderiza a equação KaTeX na prévia ao vivo, e excluir o bloco restaura a nota inicial"
     },
-    "rev:stackedit:story:preview-in-stackedit.clip.alt": {
-      "h": "77e3134a00a4",
-      "t": "A vista dividida do StackEdit com uma nota Markdown fictícia Seedling care à esquerda e sua prévia à direita onde digitar um bloco de fluxograma Mermaid renderiza um diagrama Seed, Sprout, Repot ao vivo na prévia, e remover o bloco restaura a nota original"
-    },
-    "rev:stackedit:story:keeping-notes-safe-in-stackedit.clip.alt": {
-      "h": "aa379462c2d8",
-      "t": "O editor dividido do StackEdit com uma nota Markdown fictícia Autumn trip notes onde abrir Import and Export mostra Export as Markdown destacado no painel, e fechar o painel volta ao editor dividido"
-    },
-    "rev:stackedit:story:sync-in-stackedit.clip.alt": {
-      "h": "358e406c31ae",
-      "t": "O editor web do StackEdit desconectado com uma nota Markdown fictícia Autumn trip notes onde abrir Synchronize pelo menu lateral lista os links de conta Dropbox, GitHub, GitLab e Google Drive sem nenhuma conta conectada, e fechar volta para a nota"
-    },
     "rev:stackedit:quickTake": {
       "h": "22cd3e633b13",
       "t": "Escolha o **StackEdit** para rascunhos curtos em Markdown. Imagens guardadas ao lado do seu arquivo ficam para trás na importação."

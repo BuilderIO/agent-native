@@ -500,10 +500,6 @@
       "h": "25c1d8a13c42",
       "t": "Agent-Native Calendar 中一個合成的一週，側邊欄有 Scheduling、Meet with 和 My calendars，活動面板有 Find a new time，還有選用的 Conflict Preview mod 為一場重疊會議建議了 1 PM 和 2 PM"
     },
-    "rev:calendar:story:week-planning.clip.alt": {
-      "h": "5e64d4eab2a2",
-      "t": "在 Agent-Native Calendar 中，週檢視格線上方會開啟「Orchid 30」的搜尋。關閉搜尋後會再次顯示同一週。"
-    },
     "rev:calendar:quickTake": {
       "h": "a220dc4c2619",
       "t": "在辦公桌前規劃時請使用 **Agent-Native Calendar**。手機提醒和匯入重複活動請保留 Google Calendar。"

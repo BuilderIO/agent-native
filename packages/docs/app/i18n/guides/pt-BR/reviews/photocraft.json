@@ -748,10 +748,6 @@
       "h": "be818efaafa0",
       "t": "O editor web do PhotoCraft em uma tela branca em branco com a ferramenta Pincel selecionada onde arrastar pela tela pinta uma curva em S preta suave e atualiza o histograma, e desfazer limpa a tela de volta ao branco"
     },
-    "rev:photocraft:story:cutouts.clip.alt": {
-      "h": "14b2225b4fec",
-      "t": "O editor web do PhotoCraft em loopback com uma forma de retângulo preto sintética onde arrastar uma caixa de Object Selection e adicionar uma máscara de camada oculta tudo fora do recorte em transparência xadrez, e desfazer restaura o retângulo sobre branco"
-    },
     "rev:photocraft:story:removing-objects.clip.alt": {
       "h": "f8c755c8441d",
       "t": "Editor web PhotoCraft com uma foto sintética do céu onde o Pincel de correção pontual remove uma pequena mancha de poeira escura do céu aberto e desfazer restaura a imagem original com a mancha"

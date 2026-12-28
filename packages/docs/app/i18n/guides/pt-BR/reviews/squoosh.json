@@ -169,8 +169,8 @@
       "t": "O TinyPNG escolhe as configurações para você. O Squoosh atualiza a prévia dividida conforme você move o controle deslizante, assim você pode decidir se a redução no tamanho do arquivo compensa a perda de detalhes."
     },
     "rev:squoosh:story:quality.clip.alt": {
-      "h": "def07be9c3bf",
-      "t": "O Squoosh em loopback com a fotografia do Farol Heceta Head de Carol M. Highsmith onde descer o controle deslizante de Quality MozJPEG de 75 para 11 por etapas corta o arquivo de 374 kB para 48.8 kB com céu em blocos e bordas quebradas, arrastar a alça de comparação revela o lado comprimido, e restaurar Quality 75 volta ao início"
+      "h": "7f7d66b9c43e",
+      "t": "Reduzir a qualidade do JPEG no Squoosh diminui o arquivo e deixa o céu em blocos."
     },
     "rev:squoosh:story:transparent.heading": {
       "h": "ab6ceea70df9",
@@ -193,8 +193,8 @@
       "t": "O mod opcional Compress multiple images no Agent-Native salva vários JPEGs juntos em um único ZIP ou individualmente, sem alterar os originais. Exporte logos transparentes um por vez ou experimente o MAZANOKE para processar arquivos WebP e PNG em lotes, de graça e localmente."
     },
     "rev:squoosh:story:many-images.b[2].img[0].alt": {
-      "h": "784f2a2678d5",
-      "t": "Página inicial do Squoosh, três fotos arrastadas, a planilha em lote as comprimindo de 2.06 MB para 558 kB e mostrando os resultados, e depois fechando de volta para a página inicial."
+      "h": "1a3fdbff7293",
+      "t": "O Squoosh compactou três fotos de 2,06 MB para 558 kB."
     },
     "rev:squoosh:story:many-images.b[2].img[0].detail": {
       "h": "6529f2f49317",
@@ -597,12 +597,8 @@
       "t": "O Squoosh com um logotipo hexagonal transparente onde o original fica à esquerda e o MozJPEG achata o fundo transparente para preto à direita, então mudar para WebP sem perdas restaura o fundo transparente e reduz o tamanho do arquivo, e voltar ao MozJPEG retorna ao início"
     },
     "rev:squoosh:story:formats-and-limits.clip.alt": {
-      "h": "11aa1d6f8a9a",
-      "t": "O Squoosh em loopback com uma foto do Matterhorn em Quality 75 e 100 kB onde definir Limit size 200 kB e Fit eleva Quality para 86 a 191 kB e arrastar a alça de comparação revela o lado comprimido, e restaurar Quality 75 volta ao início"
-    },
-    "rev:squoosh:story:many-images.clip.alt": {
-      "h": "210106433da1",
-      "t": "O espaço de trabalho Batch do Squoosh em loopback com seus dois JPEGs de demonstração integrados panda-photo.jpg e artwork-scan.jpg onde a lista em lote vai de 5.71 MB para 1.25 MB, abrir Compare e voltar mantém os resultados, e clicar em Save all JPEGs os baixa antes que o espaço de trabalho se restaure"
+      "h": "ef26d0b3880a",
+      "t": "O Squoosh ajusta uma foto ao limite de 200 kB em 191 kB."
     },
     "rev:squoosh:quickTake": {
       "h": "60506a41c3f6",

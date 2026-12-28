@@ -6,8 +6,6 @@ import {
   graphvizLayout,
   graphvizCircle,
   graphvizFlowchart,
-  graphvizShare,
-  graphvizExact,
   graphvizArrange,
 } from "../clips";
 import { omniTrioPerformance } from "../omnigraffle-performance";
@@ -256,7 +254,6 @@ export const graphviz: AppGuide = {
           ],
         },
       ],
-      clip: graphvizExact,
       credit: [
         "Source: ",
         {
@@ -307,7 +304,6 @@ export const graphviz: AppGuide = {
           ],
         },
       ],
-      clip: graphvizShare,
       credit: [
         "Sources: ",
         {

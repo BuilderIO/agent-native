@@ -429,8 +429,8 @@
       "t": "L’illustration de maison SVG-Edit où sélectionner le corps bleu de la maison et choisir une nuance orange recolorie uniquement les murs en laissant le toit, les fenêtres, la porte et le soleil inchangés, puis annuler restaure les murs bleus"
     },
     "rev:svgedit:story:limits-and-print.clip.alt": {
-      "h": "f588bd092ecd",
-      "t": "SVG-Edit 7.5.0 en boucle locale avec un rectangle de logo rouge sur le canevas où la boîte Export s’ouvre en affichant le type d’image PNG et Quality 100, puis Escape ferme la boîte et revient au canevas"
+      "h": "1b4bbb871f70",
+      "t": "La boîte de dialogue d'exportation de SVG-Edit affiche PNG comme type d'image."
     },
     "rev:svgedit:quickTake": {
       "h": "b6d05f454a6b",

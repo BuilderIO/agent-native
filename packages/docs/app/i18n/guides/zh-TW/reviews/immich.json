@@ -25,8 +25,8 @@
       "t": "執行 Immich 需要什麼？"
     },
     "rev:immich:body": {
-      "h": "514ece683d98",
-      "t": "**時間軸和相簿看起來很熟悉，但伺服器要由你自己運作。** 在片段中，我們的 Landscapes 測試相簿中的第一張照片會以全螢幕開啟，並依序切換到接下來的兩張照片，然後關閉回到網格畫面。Agent-Native 版本更簡單，只限在一台 Linux 電腦上使用副本。"
+      "h": "088f5ad3e5d0",
+      "t": "**時間軸和相簿看起來很熟悉，但伺服器要由你自己運作。**Agent-Native 版本更簡單，只限在一台 Linux 電腦上使用副本。"
     },
     "rev:immich:result": {
       "h": "5ac7aac23bbb",
@@ -507,14 +507,6 @@
     "rev:immich:perf": {
       "h": "96bf9481dadf",
       "t": "Google Photos 上傳這些照片快了大約一秒半。Immich 下載相簿快得多，不到五分之一的時間就完成了。兩款應用程式建立相簿都大約需要三秒。"
-    },
-    "rev:immich:slides[3].alt": {
-      "h": "eff54c48bc1d",
-      "t": "Immich 的 Landscapes 相簿以網格顯示 13 張照片。第一張照片是綠色海岸上方的白房子，以全螢幕開啟，然後依序切換到幽暗的山谷和霧氣朦朧的荒原，最後回到網格畫面。"
-    },
-    "rev:immich:slides[3].clip.alt": {
-      "h": "eff54c48bc1d",
-      "t": "Immich 的 Landscapes 相簿以網格顯示 13 張照片。第一張照片是綠色海岸上方的白房子，以全螢幕開啟，然後依序切換到幽暗的山谷和霧氣朦朧的荒原，最後回到網格畫面。"
     },
     "rev:immich:win.alt": {
       "h": "6824363fc8da",

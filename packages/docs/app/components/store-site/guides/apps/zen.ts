@@ -1,5 +1,5 @@
 import { browserPerformance } from "../browser-performance";
-import { clipSlide, zenScroll, zenSplitView } from "../clips";
+import { clipSlide, zenScroll } from "../clips";
 import type { AppGuide } from "../types";
 import { creditParts, works } from "../works";
 
@@ -198,7 +198,6 @@ export const zen: AppGuide = {
           ],
         },
       ],
-      clip: zenSplitView,
       credit: [
         ...creditParts([works.blueMarble, works.earthrise]),
         " · Source: ",

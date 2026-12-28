@@ -632,10 +632,6 @@
       "h": "b1180a643652",
       "t": "Zen se desplaza hacia abajo en un artículo sobre árboles urbanos hasta un gráfico de temperaturas y luego vuelve hacia la parte superior."
     },
-    "rev:zen:story:can-i-see-two-pages-at-once.clip.alt": {
-      "h": "202d26596fd1",
-      "t": "Zen Browser 1.27.1b para Mac con páginas de muestra locales ficticias Studio schedule y Session notes servidas en bucle local donde hacer clic derecho en la pestaña de notas y elegir Add Split View muestra Session notes a la izquierda y Studio schedule a la derecha en la vista dividida nativa de Zen, y luego cerrar el panel de notas y reabrir la pestaña de notas restaura la página única"
-    },
     "rev:zen:quickTake": {
       "h": "c0bbb160bf00",
       "t": "Elige **Zen** para darle a cada proyecto su propio espacio. Las pestañas quedan a un lado aunque las prefieras arriba."

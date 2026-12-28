@@ -433,8 +433,8 @@
       "t": "Vikunja 2.9.1 auto-hébergé avec la liste de projets Autumn Launch où Share this project ouvre une boîte de partage par lien réglée en lecture seule, puis Cancel ferme la boîte et revient à la liste de projets"
     },
     "rev:vikunja:story:repeating-in-vikunja.clip.alt": {
-      "h": "c69cfa268cd4",
-      "t": "Vikunja 2.9.1 auto-hébergé avec une liste fictive d’entretien du studio où taper Water studio ferns every 2 weeks crée une tâche due dans 2 heures, ouvrir son détail affiche Repeat Every 2 weeks, puis la supprimer restaure la liste"
+      "h": "6a12207e4538",
+      "t": "Les détails de la tâche dans Vikunja indiquent qu’elle se répète toutes les deux semaines."
     },
     "rev:vikunja:quickTake": {
       "h": "15fc118ff564",

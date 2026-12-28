@@ -500,10 +500,6 @@
       "h": "25c1d8a13c42",
       "t": "사이드바에 Scheduling, Meet with, My calendars가 있고, 이벤트 패널에 Find a new time이 있으며, 겹치는 회의에 1 PM과 2 PM을 제안하는 선택 사항인 Conflict Preview 모드가 있는 Agent-Native Calendar의 합성 주"
     },
-    "rev:calendar:story:week-planning.clip.alt": {
-      "h": "5e64d4eab2a2",
-      "t": "Agent-Native Calendar에서 주간 격자 위에 ‘Orchid 30’ 검색 창이 열립니다. 검색을 닫으면 같은 주가 다시 표시됩니다."
-    },
     "rev:calendar:quickTake": {
       "h": "a220dc4c2619",
       "t": "책상에서 계획할 때는 **Agent-Native Calendar**를 사용하세요. 전화 알림과 반복 일정 가져오기는 Google Calendar에 남겨두세요."

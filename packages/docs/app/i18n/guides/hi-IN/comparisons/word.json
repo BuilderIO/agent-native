@@ -136,42 +136,6 @@
       "h": "7699e2e2189d",
       "t": "WordCraft 0.21.0 में Open Studio Handbook टेम्पलेट। Why share a studio? शीर्षक पर क्लिक करके Center align चुनने से शीर्षक पेज के बीच में आ जाता है। फिर Left align पर क्लिक करने से वह बाएँ मार्जिन पर लौट आता है। आख़िरी क्लिक से कर्सर वापस शीर्षक में आ जाता है।"
     },
-    "alt:word:app:wordcraft.slides[3].alt": {
-      "h": "557798b1e2b6",
-      "t": "WordCraft 0.21.0 में Harbor की चार पंक्तियों वाली एक काल्पनिक चेकलिस्ट मेमो। चेकलिस्ट की तीन पंक्तियाँ चुनकर Bullets पर क्लिक करने से वे इंडेंट वाली बुलेट सूची बन जाती हैं। Bullets पर फिर क्लिक करने से वे सादी पंक्तियों में लौट आती हैं।"
-    },
-    "alt:word:app:wordcraft.slides[3].clip.alt": {
-      "h": "557798b1e2b6",
-      "t": "WordCraft 0.21.0 में Harbor की चार पंक्तियों वाली एक काल्पनिक चेकलिस्ट मेमो। चेकलिस्ट की तीन पंक्तियाँ चुनकर Bullets पर क्लिक करने से वे इंडेंट वाली बुलेट सूची बन जाती हैं। Bullets पर फिर क्लिक करने से वे सादी पंक्तियों में लौट आती हैं।"
-    },
-    "alt:word:app:wordcraft.slides[4].alt": {
-      "h": "c8fdaeeaf7c5",
-      "t": "WordCraft में ट्रैक किए गए बदलावों और टिप्पणियों वाला फ़ोटोग्राफ़ी अनुबंध"
-    },
-    "alt:word:app:wordcraft.slides[5].alt": {
-      "h": "a7870ccd7a51",
-      "t": "WordCraft में समीकरणों वाला शोध-पत्र"
-    },
-    "alt:word:app:wordcraft.slides[6].alt": {
-      "h": "564dd1dd5b34",
-      "t": "WordCraft में नेब्युला की बड़ी तस्वीर वाला न्यूज़लेटर"
-    },
-    "alt:word:app:wordcraft.slides[7].alt": {
-      "h": "51ff8b13ab39",
-      "t": "WordCraft में एक काल्पनिक सेवा समझौते में वाक्य टाइप करना।"
-    },
-    "alt:word:app:wordcraft.slides[7].clip.alt": {
-      "h": "51ff8b13ab39",
-      "t": "WordCraft में एक काल्पनिक सेवा समझौते में वाक्य टाइप करना।"
-    },
-    "alt:word:app:wordcraft.slides[8].alt": {
-      "h": "e50ab0e0b087",
-      "t": "WordCraft में एक काल्पनिक मौसमी मॉडल दस्तावेज़ का पेपर साइज़ Letter से A4 करना और फिर वापस बदलना।"
-    },
-    "alt:word:app:wordcraft.slides[8].clip.alt": {
-      "h": "e50ab0e0b087",
-      "t": "WordCraft में एक काल्पनिक मौसमी मॉडल दस्तावेज़ का पेपर साइज़ Letter से A4 करना और फिर वापस बदलना।"
-    },
     "alt:word:app:wordcraft.rev.intro": {
       "h": "37d5cae0674c",
       "t": "WordCraft मसौदे को सुधारने के लिए परिचित लगता है, मार्जिन टिप्पणियों से लेकर References टैब तक। PDF एक्सपोर्ट डेस्कटॉप ऐप में काम किया लेकिन उस संस्करण में विफल रहा जो Get इंस्टॉल करता है।"
@@ -1159,6 +1123,34 @@
     "orig:word:ch[0].fit": {
       "h": "00d40f964434",
       "t": "ब्राउज़र में मुफ़्त लाइव एडिटिंग के लिए; यह ओपन सोर्स नहीं है"
+    },
+    "alt:word:app:wordcraft.slides[3].alt": {
+      "h": "c8fdaeeaf7c5",
+      "t": "WordCraft में ट्रैक किए गए बदलावों और टिप्पणियों वाला फ़ोटोग्राफ़ी अनुबंध"
+    },
+    "alt:word:app:wordcraft.slides[4].alt": {
+      "h": "a7870ccd7a51",
+      "t": "WordCraft में समीकरणों वाला शोध-पत्र"
+    },
+    "alt:word:app:wordcraft.slides[5].alt": {
+      "h": "564dd1dd5b34",
+      "t": "WordCraft में नेब्युला की बड़ी तस्वीर वाला न्यूज़लेटर"
+    },
+    "alt:word:app:wordcraft.slides[6].alt": {
+      "h": "51ff8b13ab39",
+      "t": "WordCraft में एक काल्पनिक सेवा समझौते में वाक्य टाइप करना।"
+    },
+    "alt:word:app:wordcraft.slides[6].clip.alt": {
+      "h": "51ff8b13ab39",
+      "t": "WordCraft में एक काल्पनिक सेवा समझौते में वाक्य टाइप करना।"
+    },
+    "alt:word:app:wordcraft.slides[7].alt": {
+      "h": "e50ab0e0b087",
+      "t": "WordCraft में एक काल्पनिक मौसमी मॉडल दस्तावेज़ का पेपर साइज़ Letter से A4 करना और फिर वापस बदलना।"
+    },
+    "alt:word:app:wordcraft.slides[7].clip.alt": {
+      "h": "e50ab0e0b087",
+      "t": "WordCraft में एक काल्पनिक मौसमी मॉडल दस्तावेज़ का पेपर साइज़ Letter से A4 करना और फिर वापस बदलना।"
     }
   }
 }

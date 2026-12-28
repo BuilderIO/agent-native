@@ -117,8 +117,8 @@
       "t": "AppFlowy a ajouté les formules dans la version 0.14.5 en septembre 2026. Ses exports Markdown comportaient presque aucun saut de ligne, et aucune de nos 12 pages ne s’affichait correctement une fois réimportée dans Notion."
     },
     "rev:appflowy:method[1][0]": {
-      "h": "b351fc394e08",
-      "t": "Pour la vérification des fonctions, nous avons utilisé AppFlowy 0.15.3 sur Mac en décembre 2026 sans compte. Nous avons importé deux pages Markdown et trois fichiers CSV créés au format de Notion. Nous avons créé un tableau kanban et un calendrier, et exporté des pages et des tableaux. Nous ne nous sommes connectés ni à Notion ni au cloud d’AppFlowy pour cette vérification. Pour les fonctions de Notion ainsi que les imports cloud et le partage dans AppFlowy, nous avons utilisé les guides, pages de tarifs et notes de version des éditeurs. Nous avons testé une formule séparément dans un espace local dans AppFlowy 0.16.0 sur Mac. Le total s’est mis à jour lors de la modification de la quantité, mais l’application s’est bloquée au redémarrage. Dans un autre espace local en 0.16.0, nous avons ajouté une Relation à Orders et activé Two-way relation. AppFlowy a ajouté une colonne dans Products renvoyant vers Orders. Nous avons vérifié les deux liens après avoir renommé le produit et redémarré l’application. Le 25 décembre 2026, AppFlowy 0.15.3 et 0.16.0 ont tous deux refusé le fichier Markdown de 1,4 Mo sur un Mac déconnecté. Les deux versions ont accepté le fichier découpé en trois."
+      "h": "cb1b755fa889",
+      "t": "Pour la vérification des fonctions, nous avons utilisé AppFlowy 0.15.3 sur Mac en décembre 2026 sans compte. Nous avons importé deux pages Markdown et trois fichiers CSV créés au format de Notion. Nous avons créé un tableau kanban et un calendrier, et exporté des pages et des tableaux. Nous ne nous sommes connectés ni à Notion ni au cloud d’AppFlowy pour cette vérification. Pour les fonctions de Notion ainsi que les imports cloud et le partage dans AppFlowy, nous avons utilisé les guides, pages de tarifs et notes de version des éditeurs. Nous avons testé une formule séparément dans un espace local dans AppFlowy 0.16.0 sur Mac. Nous avons quitté et rouvert l’application trois fois. Chaque fois, la formule multipliait toujours la quantité par le prix. Lors d’une fermeture inattendue distincte, nous avons perdu une modification. Dans un autre espace local en 0.16.0, nous avons ajouté une Relation à Orders et activé Two-way relation. AppFlowy a ajouté une colonne dans Products renvoyant vers Orders. Nous avons vérifié les deux liens après avoir renommé le produit et redémarré l’application. Le 25 décembre 2026, AppFlowy 0.15.3 et 0.16.0 ont tous deux refusé le fichier Markdown de 1,4 Mo sur un Mac déconnecté. Les deux versions ont accepté le fichier découpé en trois."
     },
     "rev:appflowy:method[2][0]": {
       "h": "7df4036ac844",
@@ -297,8 +297,8 @@
       "t": "AppFlowy propose-t-il des formules et des tableaux liés ?"
     },
     "rev:appflowy:qa[4][1]": {
-      "h": "bfa73033659c",
-      "t": "Oui. Une formule a mis à jour automatiquement le total dans notre tableau local. Dans un autre espace de travail, une commande liée au produit a aussitôt affiché son nouveau nom. Le lien fonctionnait toujours dans les deux sens après un redémarrage. Nous n’avons pas pu vérifier si la formule fonctionnait toujours à la réouverture du tableau."
+      "h": "a843bb5039a0",
+      "t": "Oui. Le total de notre commande s’est toujours mis à jour lorsque nous avons modifié la quantité après avoir rouvert AppFlowy. Dans un autre espace de travail, une commande liée au produit a aussitôt affiché son nouveau nom. Le lien fonctionnait toujours dans les deux sens après un redémarrage."
     },
     "rev:appflowy:qa[4][2]": {
       "h": "cc83c343eeb3",

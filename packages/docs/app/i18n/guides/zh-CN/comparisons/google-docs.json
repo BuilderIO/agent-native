@@ -156,26 +156,6 @@
       "h": "7699e2e2189d",
       "t": "WordCraft 0.21.0 里的 Open Studio Handbook 模板。点 Why share a studio? 标题并选 Center align，标题居中到页面上，再点 Left align 回到左边距。最后一次点击把光标放回标题里。"
     },
-    "alt:google-docs:app:wordcraft.slides[3].alt": {
-      "h": "557798b1e2b6",
-      "t": "WordCraft 0.21.0 里一份虚构的四行 Harbor 清单备忘录。选中三行清单，点 Bullets 变成带缩进的项目列表，再点一次 Bullets 恢复普通行。"
-    },
-    "alt:google-docs:app:wordcraft.slides[3].clip.alt": {
-      "h": "557798b1e2b6",
-      "t": "WordCraft 0.21.0 里一份虚构的四行 Harbor 清单备忘录。选中三行清单，点 Bullets 变成带缩进的项目列表，再点一次 Bullets 恢复普通行。"
-    },
-    "alt:google-docs:app:wordcraft.slides[4].alt": {
-      "h": "c8fdaeeaf7c5",
-      "t": "WordCraft 里一份带修订和评论的摄影合同"
-    },
-    "alt:google-docs:app:wordcraft.slides[5].alt": {
-      "h": "a7870ccd7a51",
-      "t": "WordCraft 里一篇带公式的研究论文"
-    },
-    "alt:google-docs:app:wordcraft.slides[6].alt": {
-      "h": "564dd1dd5b34",
-      "t": "WordCraft 里一份带宽幅星云照片的新闻简报"
-    },
     "alt:google-docs:app:wordcraft.rev.intro": {
       "h": "f35c32a0fd92",
       "t": "WordCraft 适合需要编号图表、脚注和参考书目的报告。Get 会安装网页版编辑器，我们可以在其中保存 Word 文件，但无法导出 PDF。"
@@ -1091,6 +1071,18 @@
     "orig:google-docs:ch[0].fit": {
       "h": "dd3f02615382",
       "t": "适合开源、端到端加密的多人协作文档，并提供免费公共服务器"
+    },
+    "alt:google-docs:app:wordcraft.slides[3].alt": {
+      "h": "c8fdaeeaf7c5",
+      "t": "WordCraft 里一份带修订和评论的摄影合同"
+    },
+    "alt:google-docs:app:wordcraft.slides[4].alt": {
+      "h": "a7870ccd7a51",
+      "t": "WordCraft 里一篇带公式的研究论文"
+    },
+    "alt:google-docs:app:wordcraft.slides[5].alt": {
+      "h": "564dd1dd5b34",
+      "t": "WordCraft 里一份带宽幅星云照片的新闻简报"
     }
   }
 }

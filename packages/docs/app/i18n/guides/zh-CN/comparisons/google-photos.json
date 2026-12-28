@@ -772,10 +772,6 @@
       "h": "0ae40a7b38e3",
       "t": "我们通过中继访问租用的 Immich 服务器。针对 Ente Photos 的 Linux 测试使用了不同的配置和不同的任务。"
     },
-    "alt:google-photos:app:immich.rev.clip.alt": {
-      "h": "eff54c48bc1d",
-      "t": "Immich 的 Landscapes 相册以网格形式显示 13 张照片。第一张照片是绿色海岸上方的白色房屋，全屏打开后，依次切换到暮色中的山谷和雾气弥漫的荒原，然后返回网格视图。"
-    },
     "cmp:google-photos:trial.gn[Google Photos]": {
       "h": "0447b4507ec0",
       "t": "上传照片、创建相册以及下载相册，都取决于你的网络连接以及每台服务器的响应速度。"

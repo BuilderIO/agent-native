@@ -500,10 +500,6 @@
       "h": "25c1d8a13c42",
       "t": "サイドバーにScheduling、Meet with、My calendarsを表示し、イベントパネルにFind a new timeを表示し、重なる会議に対して1 PMと2 PMを提案するオプションのConflict Previewモッドがある、Agent-Native Calendarの合成された週間"
     },
-    "rev:calendar:story:week-planning.clip.alt": {
-      "h": "5e64d4eab2a2",
-      "t": "Agent-Native Calendar で、週グリッドの上に「Orchid 30」の検索が開きます。検索を閉じると、同じ週が再び表示されます。"
-    },
     "rev:calendar:quickTake": {
       "h": "a220dc4c2619",
       "t": "デスクでの計画には **Agent-Native Calendar** を使ってください。携帯通知と繰り返し予定の読み込みにはGoogle Calendarを残してください。"

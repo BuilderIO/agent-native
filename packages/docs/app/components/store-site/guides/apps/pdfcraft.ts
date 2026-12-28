@@ -5,8 +5,6 @@ import {
   pdfcraftEditText,
   pdfcraftOcr,
   pdfcraftPageJump,
-  pdfcraftRotate,
-  pdfcraftRedaction,
   pdfcraftRedact,
   pdfcraftForms,
 } from "../clips";
@@ -40,7 +38,6 @@ export const pdfcraft: AppGuide = {
       alt: "NASA’s Earth at Night open in PdfCraft, with a list of tools on the left, two-page spreads in the middle and bookmarks on the right",
       credit: works.earthAtNight,
     },
-    clipSlide(pdfcraftRotate),
     clipSlide(pdfcraftPageJump),
     clipSlide(pdfcraftOcr),
     {
@@ -271,7 +268,6 @@ export const pdfcraft: AppGuide = {
         " · ",
         ...creditParts([works.earthAtNight]),
       ],
-      clip: pdfcraftRedaction,
     },
   ],
   studies: {},

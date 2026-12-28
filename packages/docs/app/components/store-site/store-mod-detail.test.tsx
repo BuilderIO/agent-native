@@ -627,6 +627,31 @@ it("says when a mod can't be installed and plays its clip only on its own page",
   }
 });
 
+it.each([
+  "pdfcraft-interleave-scans",
+  "syncthing-test-ignores",
+  "squoosh-crop-freely",
+  "pdfcraft-agent-mentions",
+])("keeps %s available with a still and no playback", (id) => {
+  const mod = findMod(id);
+  const { container } = render(
+    <SnackbarProvider>
+      <MemoryRouter>
+        <StoreModDetail mod={mod} />
+      </MemoryRouter>
+    </SnackbarProvider>,
+  );
+  expect(modVideo(mod)).toBeUndefined();
+  expect(modCardVideo(mod)).toBeUndefined();
+  expect(container.querySelector("article video")).toBeNull();
+  expect(container.querySelector("article img")).toBeTruthy();
+  expect(
+    screen
+      .getByRole("link", { name: "store.modDetail.get" })
+      .getAttribute("href"),
+  ).toBe("/download/#store=mod/" + id);
+});
+
 // oracle-change: The earlier clip did not use the released brush patch.
 it("offers Smooth brush without the old recording", () => {
   const { container } = render(

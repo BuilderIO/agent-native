@@ -1673,7 +1673,7 @@ const esES = {
       loopcraft: "Programa ritmos y arregla canciones.",
       stencilcraft: "Diseña plantillas de corte.",
       opencode: "Escribe y edita código con el modelo de IA que elijas.",
-      t3: "Gestiona agentes de programación y proyectos.",
+      t3: "Claude Code y Codex en una sola app.",
       excalidraw:
         "Dibuja diagramas en una pizarra con aspecto de trazo a mano.",
       mermaid: "Convierte texto en diagramas de flujo y secuencia.",
@@ -4069,10 +4069,10 @@ const esES = {
       "Describe el cambio a tu agente y pruébalo antes de guardarlo.",
     openMods: "Abrir Mods",
     setupApp: "{{app}} a tu manera",
-    setupIntro: "Añade funciones y adapta {{app}} a tu forma de trabajar.",
+    setupIntro: "**Añade funciones** y adapta {{app}} a tu forma de trabajar.",
     getVia: "Obtener con Agent-Native",
     customizeApp:
-      "Personaliza {{app}} y añade funciones describiendo lo que quieres.",
+      "Personaliza {{app}} y **añade funciones** describiendo lo que quieres.",
     appOnly: "Solo la app",
     appOnlyNote:
       "Descarga {{app}} sin las herramientas de personalización de Agent-Native.",

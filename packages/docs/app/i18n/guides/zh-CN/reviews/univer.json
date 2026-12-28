@@ -568,13 +568,9 @@
       "h": "6505a284c0f2",
       "t": "Univer Sheets 虚构的 Regional sales 表中，Region 筛选下拉菜单清除选择并仅勾选 West，点击 Confirm 后只剩下三笔 West 订单，然后 Select All 和 Confirm 恢复全部九笔订单"
     },
-    "rev:univer:story:in-your-own-page.clip.alt": {
-      "h": "4893f4674c97",
-      "t": "本地回环的虚构 Northwind Furniture 报价页面中运行 Univer Sheets 0.6.6，把 Oak side chair 数量从 4 改为 5 会把表格旁的实时总价更新为 $3,360、定金更新为 $1,008，然后撤销恢复 $3,140"
-    },
     "rev:univer:story:what-costs-extra.clip.alt": {
-      "h": "a808ac6ffc46",
-      "t": "本地回环中的 Univer Sheets 1.6.3 里选定了一张虚构的 Regional sales 表，右击 Quick pivot 项会打开带推断出的 Region、Month 和 Sales 字段的免费插件侧边栏，Update pivot 写出总计为 Grand Total 3,767 的汇总表，然后撤销回到原表"
+      "h": "6d2d5e6ff180",
+      "t": "Univer Sheets 中的 Quick pivot 按地区和月份对销售额进行分组。"
     },
     "rev:univer:quickTake": {
       "h": "1041f4a2ed6a",

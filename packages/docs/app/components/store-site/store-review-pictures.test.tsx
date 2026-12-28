@@ -33,6 +33,18 @@ function find(root: ParentNode, selector: string) {
   return element;
 }
 
+it("opens Immich with its photo grid and keeps the sharing demo in its story", () => {
+  const review = reviewFor("immich");
+  assert(review);
+  expect(appClip(review)).toBeUndefined();
+  const page = show(review);
+  expect(
+    page.querySelector('header img[src*="/apps/immich.webp"]'),
+  ).not.toBeNull();
+  expect(page.querySelector("header video")).toBeNull();
+  expect(page.querySelector("#share-an-album video")).not.toBeNull();
+});
+
 it("shows the PhotoCraft paint demo in the brush strokes story", () => {
   const review = reviews.find((item) => item.id === "photocraft");
   assert(review);

@@ -556,17 +556,9 @@
       "h": "193ca7001e06",
       "t": "Rotas aéreas dispostas como uma rede com o mecanismo fdp no Graphviz Online, com o texto DOT à esquerda e o gráfico à direita. Arrastar desloca toda a rede dentro do quadro, depois de volta ao ponto inicial."
     },
-    "rev:graphviz:story:exact.clip.alt": {
-      "h": "bbbcbd78c577",
-      "t": "O Graphviz Online com um grafo de rotas circular fictício em layout dot onde alternar Engine para neato e digitar HillStation [pos=\"1,5!\"] fixa HillStation no topo central enquanto os outros lugares se acomodam ao redor, e desfazer e voltar para dot restaura o layout"
-    },
     "rev:graphviz:story:flowchart.clip.alt": {
       "h": "05d89f29c88f",
       "t": "O Graphviz Online com um fluxograma fictício de atraso de voo onde digitar C -> D; conecta Announce a Board ao vivo na prévia, e restaurar o texto original desconecta Board de novo"
-    },
-    "rev:graphviz:story:share.clip.alt": {
-      "h": "87d36aa625fe",
-      "t": "O Graphviz Online com um mapa de rotas circular fictício ao lado de seu editor DOT onde arrastar o mapa e ocultar o editor dá a janela inteira ao mapa, e mostrar o editor de novo restaura a vista dividida"
     },
     "rev:graphviz:story:arrange.clip.alt": {
       "h": "c9546fc67fc1",

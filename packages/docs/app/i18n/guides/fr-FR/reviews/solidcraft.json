@@ -597,8 +597,8 @@
       "t": "Une plaque avec des trous dans SolidCraft. Check bed fit montre que la pièce tient sur le plateau de l'imprimante dans les six positions. Le jeu est réglé à 25 mm, puis la boîte de dialogue se ferme."
     },
     "rev:solidcraft:story:revise-a-part.clip.alt": {
-      "h": "f0f907738db2",
-      "t": "L’application web SolidCraft modifie l’esquisse Holes sur la Sample Plate, change le diamètre d’un trou de boulon de 10.10 mm à 16.00 mm pour que la plaque 3D se reconstruise, puis annule le changement pour revenir à la taille d’origine"
+      "h": "06c3b995cee5",
+      "t": "Un trou change de taille dans l’esquisse SolidCraft. La modification est annulée avant la fin de l’esquisse."
     },
     "rev:solidcraft:story:inspect-a-section.clip.alt": {
       "h": "c2f9cf3ad4cd",
