@@ -89,14 +89,14 @@ export const zen: AppGuide = {
           ],
         },
         {
-          app: "Chrome bookmarks and history",
+          app: "Chrome bookmarks, history and passwords",
           cells: [
             {
               status: "verified",
-              text: "Zen lists the import",
+              text: "Came across in our test",
               source: "https://zen-browser.app/release-notes/",
             },
-            "Zen says it imports bookmarks and history from Chrome. Chrome extensions don’t carry over, so look for Firefox versions.",
+            "Our test bookmarks, history and saved password came across. Chrome extensions don’t run in Zen, but one more click added Dark Reader, which we had in Chrome.",
           ],
         },
       ],
@@ -300,7 +300,7 @@ export const zen: AppGuide = {
     ],
     [
       "Coming from Chrome instead?",
-      "**Zen says it imports Chrome bookmarks and history.** If you rely on Google to sync open tabs, check how you’ll share them with your phone before switching.",
+      "**Zen brought our test bookmarks, history and password from Chrome.** If you rely on Google to sync open tabs, check how you’ll share them with your phone before switching.",
       "Best Google Chrome alternatives",
       "/apps/alternatives/google-chrome/",
     ],
@@ -312,7 +312,7 @@ export const zen: AppGuide = {
     ],
     [
       "Can I use my Chrome extensions?",
-      "**No, Zen uses Firefox add-ons.** Chrome extensions don’t carry over, including password managers.",
+      "**Not as they are, because Zen uses Firefox add-ons.** Its Chrome import can offer one again: Dark Reader installed after one click. Check that your password manager has a Firefox add-on.",
       "Zen’s FAQ",
       "https://docs.zen-browser.app/faq",
     ],

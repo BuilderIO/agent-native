@@ -437,8 +437,8 @@
       "t": "Les étapes de Google pour exporter les mots de passe"
     },
     "alt:google-chrome:compat.table.takeaway": {
-      "h": "8452f4c8a55a",
-      "t": "**Brave, Zen et Firefox importent les favoris Chrome.** Les extensions et les mots de passe ne les accompagnent pas."
+      "h": "ba98345ac5af",
+      "t": "**Brave, Zen et Firefox importent les favoris de Chrome.** Zen et Firefox ont aussi repris notre mot de passe enregistré de test."
     },
     "alt:google-chrome:compat.table.caption": {
       "h": "08c088797943",
@@ -729,8 +729,8 @@
       "t": "Puis-je tout transférer ?"
     },
     "cmp:google-chrome:qa[0][1]": {
-      "h": "5e7820b2a0e5",
-      "t": "Les éditeurs de Brave indiquent que le navigateur importe les favoris de Chrome. Les notes de version de Zen indiquent qu’il importe les favoris et l’historique de Chrome.\n\nSi vous choisissez Zen, vérifiez qu’une version Firefox de chacune de vos extensions existe avant de vous décider. **Commencez par votre gestionnaire de mots de passe et tout outil de connexion professionnel**, car ce sont ceux qui risquent de vous bloquer.\n\nVous pouvez aussi enregistrer dans un fichier les mots de passe de votre compte Google. Dans Chrome, ouvrez Google Password Manager, puis Settings, et choisissez Download file à côté de Export Passwords. Toute personne qui ouvre ce fichier peut le lire : supprimez-le dès que vous avez terminé.\n\nOn oublie souvent le téléphone. **Pour retrouver les mêmes favoris et onglets partout, utilisez le même navigateur sur les deux appareils.** Les éditeurs de Brave indiquent que le navigateur se synchronise avec les téléphones. Zen n’a pas d’application mobile, mais ses éditeurs indiquent qu’il se synchronise avec un compte Mozilla gratuit, que Firefox sur votre téléphone peut également utiliser."
+      "h": "2fd91b87cdad",
+      "t": "Les éditeurs de Brave indiquent que le navigateur importe les favoris de Chrome. Zen a repris nos favoris, l’historique et le mot de passe enregistré de test.\n\nSi vous choisissez Zen, vérifiez qu’une version Firefox de chacune de vos extensions existe avant de vous décider. **Commencez par votre gestionnaire de mots de passe et tout outil de connexion professionnel**, car ce sont ceux qui risquent de vous bloquer.\n\nVous pouvez aussi enregistrer dans un fichier les mots de passe de votre compte Google. Dans Chrome, ouvrez Google Password Manager, puis Settings, et choisissez Download file à côté de Export Passwords. Toute personne qui ouvre ce fichier peut le lire : supprimez-le dès que vous avez terminé.\n\nOn oublie souvent le téléphone. **Pour retrouver les mêmes favoris et onglets partout, utilisez le même navigateur sur les deux appareils.** Les éditeurs de Brave indiquent que le navigateur se synchronise avec les téléphones. Zen n’a pas d’application mobile, mais ses éditeurs indiquent qu’il se synchronise avec un compte Mozilla gratuit, que Firefox sur votre téléphone peut également utiliser."
     },
     "cmp:google-chrome:qa[0][2]": {
       "h": "a732a82b4c33",
