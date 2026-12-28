@@ -348,6 +348,10 @@
       "h": "a9578ed66013",
       "t": "**它仍是 alpha 軟體，且沒有雲端備份。** 所有內容只存放在一台電腦上，沒有線上副本可備援。"
     },
+    "alt:lightroom:app:lightcraft.rev.bad[4]": {
+      "h": "076375705a47",
+      "t": "**請使用一般的 Noise Reduction 滑桿。**在 Agent-Native 的 LightCraft 中，AI Denoise 對我們的 RAW 匯出結果沒有任何影響。"
+    },
     "alt:lightroom:app:lightcraft.rev.q[0].text": {
       "h": "3e3277e3245e",
       "t": "不過結果並不相同：使用同一個預設集和同一張照片，大多數情況下都看得出差異"
@@ -713,16 +717,16 @@
       "t": "若要在單一電腦整理和編輯整批拍攝，**可試試 darktable**，或用 RawTherapee 直接從資料夾沖洗照片。LightCraft 用起來最接近 Lightroom，但仍是 alpha 版。\n\n即使滑桿設定相同，產生的色彩也可能不同於 Lightroom。\n\nLightCraft 網頁版在包含 42 百萬畫素 RAW 照片的批次，以及我們匯出的每一張 45 百萬畫素以上單張 RAW 照片上，都頻繁當機。\n\n若需要手機編輯、代管相簿或一鍵選取人物，請繼續用 Lightroom。若多年來完成編輯的照片需要保持相同外觀，也請保留它。"
     },
     "cmp:lightroom:method": {
-      "h": "f21b6c03f23b",
-      "t": "您在此安裝的 LightCraft 版本無法匯入 Lightroom Classic 目錄。我們只檢查了網頁版中的部分功能，該版本在處理大型 RAW 匯出時會當機。\n\n功能清單大多來自廠商公開的資訊：LightCraft 自己的文件，以及 Adobe 為 Lightroom 提供的說明頁面、產品頁面和 Mac App Store 上架資訊。我們檢查了 RawTherapee 5.13 的原始碼與控制項，並使用 Mac 應用程式開啟、調亮並匯出 20 張 RAW 照片。其他列項目大多數我們尚未測試。我們在 Lightroom 和 LightCraft 中親自試了四列項目：調整光線與色彩；使用漸層調整一個區域；星級評分與旗標；以及並排比較兩張照片。就白平衡與匯出而言，Lightroom 的資訊來自我們自己拍攝的設定畫面，拍攝日期為 2026年12月22日。分數為應用程式涵蓋清單項目的比例，部分支援計為一半。A 為 90 以上，B 為 75 以上，C 為 50 以上，低於此者為 D。\n\n我們在 2026年12月使用了 Mac 版 Lightroom 10.1 與 LightCraft 0.23.0。在兩者中，我們都開啟相同的 Canon RAW 照片，並排比較兩張照片，設定相同的光線與色彩滑桿，並以漸層讓天空變暗。本頁的畫面是我們拍攝的。另兩張 Lightroom 畫面是 Adobe 的。我們另外使用 Mac 版 LightCraft 0.22.0 檢查評分與旗標。由於漸層涵蓋的區域略有不同，請勿用它們來判斷色彩。我們也試用了網頁版 LightCraft。我們以其兩張示範照片試用了 0.22.0 版本。在一張湖泊照片中，我們以直線漸層將天空調亮，並使用了 Sky 與 Subject 按鈕。在一張北極光照片中，我們移動了雜訊滑桿。2026年12月24日，我們也在 Chrome 中以 RAW 照片運行了九次：五次各以 20 張照片、一次以 12 張、三次各以單張照片。檔案由指令碼載入。應用程式每次都當機，發生在匯入期間，或是在我們更改曝光時。在另一次測試中，我們匯入、調亮並匯出了五張 JPEG。我們也在 Agent-Native Desktop 0.2.2068 內一次試了一張 RAW 照片：Nikon 照片試了兩次，Sony 與 Canon 照片各一次。LightCraft 四次都當機，都發生在我們移動 Exposure 滑桿時。當天稍後，我們在 Agent-Native Desktop 0.2.2099 內試用了 0.23.0 版本的網頁版，每次以九個不同相機拍攝的一張 RAW 照片進行測試。我們將曝光提高一級，並以完整尺寸匯出。24 至 42 百萬畫素的五張照片成功匯出。45 至 60 百萬畫素的四張照片在匯出期間使 LightCraft 當機。在我們的測試中，LightCraft 0.23.0 成功匯出了多批高達 30 百萬畫素的 12 張與 20 張 RAW 照片。每批含有 42 百萬畫素照片的批次在 8 次嘗試中有 6 次當機，而單張 45 百萬畫素以上的照片每次都當機。\n\n我們提到的色彩測試是由兩位攝影師 PHLEARN 與 Manuel Rossi 完成的。他們使用的是較早版本的 LightCraft，我們尚未重複這些測試。\n\n我們計算過去一年中有正式發布日期的月份。若一款應用程式的發布歷史不足六個完整月份，還必須在首次發布後至少有兩次公開更新，且兩次相隔至少兩週。\n\n我們關於 darktable 功能的說明來自其廠商手冊，查閱日期為 2026年12月24日。我們在 Linux 上開啟 5.8.0 版本，並以相同照片拍攝其畫面。我們也在該版本中測試了 20 張 RAW 照片，分別來自 Canon、Nikon、Sony 與 Fujifilm 相機，各五張。我們將曝光設定為 +0.5，匯出完整尺寸的 JPEG，並在重新啟動後確認設定仍然存在。我們親手完成了四張，其餘使用指令碼。全部 20 張都成功開啟、保留設定並匯出。我們將 JPEG 與相機儲存在檔案中的預覽圖進行比較。在 20 例中有 19 例結果較暗（其中一例暗得多），有兩例看起來較冷；部分原因在於我們選擇了 +0.5 曝光，而 darktable 的起始值為 +0.7。20 張全部都是風景照，因此我們並未檢查直式照片。我們尚未測試其其他功能。我們也檢查了其 Mac 下載版本 5.8.0，檢查日期為 2026年12月24日，未發現開發者簽章。\n\n每款應用程式的使用者回饋來源都列在其報告旁。評級為正面報告的比例，混合評價的報告計為一半，應用程式總計至少需要 3 份報告才能獲得評級。我們不計入 Lightroom 的 iPhone 與 iPad 應用程式評論、錯誤追蹤系統，以及 LightCraft 自有專案營運的社群。"
+      "h": "307e90732d15",
+      "t": "您在此安裝的 LightCraft 版本無法匯入 Lightroom Classic 目錄。在執行 Agent-Native 0.2.2439 的 Mac 上，我們檢查了 LightCraft 0.23.0 的匯入選項、日期分組、關鍵字、降噪、人臉偵測與列印預覽。AI Denoise 針對我們的 Ricoh DNG 回報沒有圖庫資料夾。我們逐位元組比較了匯出的檔案。我們沒有測試 Lightroom 儲存的姓名。\n\n功能清單大多來自廠商公開的資訊：LightCraft 自己的文件，以及 Adobe 為 Lightroom 提供的說明頁面、產品頁面和 Mac App Store 上架資訊。我們檢查了 RawTherapee 5.13 的原始碼與控制項，並使用 Mac 應用程式開啟、調亮並匯出 20 張 RAW 照片。其他列項目大多數我們尚未測試。我們在 Lightroom 和 LightCraft 中親自試了四列項目：調整光線與色彩；使用漸層調整一個區域；星級評分與旗標；以及並排比較兩張照片。就白平衡與匯出而言，Lightroom 的資訊來自我們自己拍攝的設定畫面，拍攝日期為 2026年12月22日。分數為應用程式涵蓋清單項目的比例，部分支援計為一半。A 為 90 以上，B 為 75 以上，C 為 50 以上，低於此者為 D。\n\n我們在 2026年12月使用了 Mac 版 Lightroom 10.1 與 LightCraft 0.23.0。在兩者中，我們都開啟相同的 Canon RAW 照片，並排比較兩張照片，設定相同的光線與色彩滑桿，並以漸層讓天空變暗。本頁的畫面是我們拍攝的。另兩張 Lightroom 畫面是 Adobe 的。我們另外使用 Mac 版 LightCraft 0.22.0 檢查評分與旗標。由於漸層涵蓋的區域略有不同，請勿用它們來判斷色彩。我們也試用了網頁版 LightCraft。我們以其兩張示範照片試用了 0.22.0 版本。在一張湖泊照片中，我們以直線漸層將天空調亮，並使用了 Sky 與 Subject 按鈕。在一張北極光照片中，我們移動了雜訊滑桿。2026年12月24日，我們也在 Chrome 中以 RAW 照片運行了九次：五次各以 20 張照片、一次以 12 張、三次各以單張照片。檔案由指令碼載入。應用程式每次都當機，發生在匯入期間，或是在我們更改曝光時。在另一次測試中，我們匯入、調亮並匯出了五張 JPEG。我們也在 Agent-Native Desktop 0.2.2068 內一次試了一張 RAW 照片：Nikon 照片試了兩次，Sony 與 Canon 照片各一次。LightCraft 四次都當機，都發生在我們移動 Exposure 滑桿時。當天稍後，我們在 Agent-Native Desktop 0.2.2099 內試用了 0.23.0 版本的網頁版，每次以九個不同相機拍攝的一張 RAW 照片進行測試。我們將曝光提高一級，並以完整尺寸匯出。24 至 42 百萬畫素的五張照片成功匯出。45 至 60 百萬畫素的四張照片在匯出期間使 LightCraft 當機。在我們的測試中，LightCraft 0.23.0 成功匯出了多批高達 30 百萬畫素的 12 張與 20 張 RAW 照片。每批含有 42 百萬畫素照片的批次在 8 次嘗試中有 6 次當機，而單張 45 百萬畫素以上的照片每次都當機。\n\n我們提到的色彩測試是由兩位攝影師 PHLEARN 與 Manuel Rossi 完成的。他們使用的是較早版本的 LightCraft，我們尚未重複這些測試。\n\n我們計算過去一年中有正式發布日期的月份。若一款應用程式的發布歷史不足六個完整月份，還必須在首次發布後至少有兩次公開更新，且兩次相隔至少兩週。\n\n我們關於 darktable 功能的說明來自其廠商手冊，查閱日期為 2026年12月24日。我們在 Linux 上開啟 5.8.0 版本，並以相同照片拍攝其畫面。我們也在該版本中測試了 20 張 RAW 照片，分別來自 Canon、Nikon、Sony 與 Fujifilm 相機，各五張。我們將曝光設定為 +0.5，匯出完整尺寸的 JPEG，並在重新啟動後確認設定仍然存在。我們親手完成了四張，其餘使用指令碼。全部 20 張都成功開啟、保留設定並匯出。我們將 JPEG 與相機儲存在檔案中的預覽圖進行比較。在 20 例中有 19 例結果較暗（其中一例暗得多），有兩例看起來較冷；部分原因在於我們選擇了 +0.5 曝光，而 darktable 的起始值為 +0.7。20 張全部都是風景照，因此我們並未檢查直式照片。我們尚未測試其其他功能。我們也檢查了其 Mac 下載版本 5.8.0，檢查日期為 2026年12月24日，未發現開發者簽章。\n\n每款應用程式的使用者回饋來源都列在其報告旁。評級為正面報告的比例，混合評價的報告計為一半，應用程式總計至少需要 3 份報告才能獲得評級。我們不計入 Lightroom 的 iPhone 與 iPad 應用程式評論、錯誤追蹤系統，以及 LightCraft 自有專案營運的社群。"
     },
     "cmp:lightroom:row:open-raw-photos.note": {
       "h": "96f48998207a",
       "t": "LightCraft 可處理大多數 Canon、Nikon、Sony、Fujifilm 和 Panasonic RAW 檔案，但壓縮的 Olympus 和 OM System 檔案、Nikon High Efficiency 檔案和部分未壓縮的 Nikon 檔案只能以嵌入的 JPEG 預覽開啟。在其網頁版中，最高 42 百萬畫素的單張 RAW 匯出可成功，而我們試過的 45 至 60 百萬畫素單張檔案和含 42 百萬畫素照片的批次都當機（重新開啟後編輯仍保留）。darktable 和 RawTherapee 都能開啟我們試過的全部 20 張 RAW 照片（來自 Canon、Nikon、Sony 和 Fujifilm 相機）。"
     },
     "cmp:lightroom:row:import-photos.note": {
-      "h": "901249e02965",
-      "t": "Lightroom、LightCraft 和 darktable 都能從資料夾或記憶卡匯入一場拍攝的照片。LightCraft 和 darktable 也能管理磁碟上原位置的檔案。我們尚未在 LightCraft 網頁版中檢查這項功能。RawTherapee 開啟了我們的資料夾，但不會將照片加入照片庫。"
+      "h": "82c4861016f0",
+      "t": "Lightroom 和 darktable 都能從資料夾或記憶卡匯入。在 Agent-Native 的 LightCraft 中，請選擇 Import Photos 並選取檔案。在我們測試的 Mac 環境中，Import from Folder 無法使用。我們沒有測試記憶卡。RawTherapee 開啟了我們的資料夾，但不會將照片加入照片庫。"
     },
     "cmp:lightroom:row:light-and-color.note": {
       "h": "2522a6a5b23a",
@@ -765,12 +769,12 @@
       "t": "Adobe Lightroom 和 LightCraft 都能依評分或相機等規則，自動將照片加入相簿。darktable 稱這類相簿為「集合」：它會依資料夾、評分、標籤和相機等條件篩選，相關資訊變更時也會自動更新內容，您也可以手動加上標籤。RawTherapee 可瀏覽資料夾，但沒有相簿目錄。"
     },
     "cmp:lightroom:row:find-by-date-or-keyword.note": {
-      "h": "3fb839036c2e",
-      "t": "Lightroom、LightCraft 和 darktable 都可以依日期或關鍵字篩選相片庫。Lightroom 和 darktable 也能依相機型號篩選。LightCraft 的桌面版相片庫有「Keywords」和「By Date」檢視。我們尚未在它的網頁版確認這項功能。RawTherapee 可以依日期排序資料夾，但沒有全相片庫的關鍵字搜尋。"
+      "h": "269c190ac9d2",
+      "t": "LightCraft 會依日期將照片分組。我們新增了一個關鍵字並以此篩選，從 27 張照片中找到了唯一符合的照片。Lightroom 和 darktable 也能依相機型號篩選。RawTherapee 可以依日期排序資料夾，但沒有全相片庫的關鍵字搜尋。"
     },
     "cmp:lightroom:row:clean-up-noise.note": {
-      "h": "f8319b64b1fd",
-      "t": "LightCraft 的桌面版有一鍵降噪功能，可處理大多數相機拍攝的 RAW 檔案，但不支援 Fujifilm X-Trans 檔案或 JPEG。除非您自行加入 AI 模型，否則它不會使用 AI 模型。Lightroom 和 LightCraft 也有可手動調整的降噪滑桿。darktable 會依據 300 多種相機型號的設定自動降噪，您也可以自行調整。它另有 AI 降噪功能，需先開啟並下載模型。RawTherapee 則有分別調整顆粒和色彩斑點的控制項。"
+      "h": "8b85fe446ed0",
+      "t": "請使用 LightCraft 中的 Noise Reduction 滑桿。它在我們的匯出結果中減少了顆粒感。對於 JPEG，AI Denoise 呈灰色無法點選。在 RAW 照片上，將它設為 100 得到的檔案與關閉時完全相同。Lightroom 也有手動調整的滑桿。darktable 會依據 300 多種相機型號的設定自動降噪，您也可以自行調整。它另有 AI 降噪功能，需先開啟並下載模型。RawTherapee 則有分別調整顆粒和色彩斑點的控制項。"
     },
     "cmp:lightroom:row:remove-objects.note": {
       "h": "9752c09159b2",
@@ -793,16 +797,16 @@
       "t": "Adobe Lightroom 和 LightCraft 都能將相似照片分組，並找出模糊的照片。LightCraft 無法判斷人物是否閉著眼睛。darktable 的挑片模式會以原尺寸並排顯示照片，讓您自行判斷對焦情況。它不會自動挑出模糊或閉眼的照片。RawTherapee 的 Inspector 可讓您自行判斷清晰度，但不會挑選最佳畫面。"
     },
     "cmp:lightroom:row:find-people.note": {
-      "h": "68c2963b0a32",
-      "t": "LightCraft 桌面版需要額外下載檔案，才能找出人臉並建議姓名。darktable 不會自行找出人臉。開發者附帶的指令碼可以用姓名標記人臉，但必須先安裝額外的人臉辨識軟體，並設定每個人的範例照片。RawTherapee 不會依人臉將照片分組。"
+      "h": "5c26c6b03083",
+      "t": "在 Agent-Native 的 LightCraft 中，Detect Faces 在我們的人像照片中沒有找到任何人。獨立桌面版需要額外下載檔案，才能建議姓名。darktable 不會自行找出人臉。開發者附帶的指令碼可以用姓名標記人臉，但必須先安裝額外的人臉辨識軟體，並設定每個人的範例照片。RawTherapee 不會依人臉將照片分組。"
     },
     "cmp:lightroom:row:move-a-classic-catalog.note": {
       "h": "dfd30ecfa0d8",
       "t": "這些應用程式都無法完整保留所有內容。Lightroom 的智慧型集合、資料夾結構和編輯記錄都會遺失。LightCraft 桌面版會將智慧型集合轉成一般相簿，編輯過的照片外觀也可能不同。darktable 無法讀取 Classic 目錄檔案。如果 Lightroom 在每張照片旁都儲存了小型設定檔（XMP），darktable 就能讀取其中的標籤、評分、色彩標籤和部分編輯內容。開發者提醒，照片呈現效果會有所不同。RawTherapee 會直接使用原始照片資料夾。我們沒有找到可匯入 Lightroom 目錄的功能。"
     },
     "cmp:lightroom:row:print-photos.note": {
-      "h": "30b981af327d",
-      "t": "從 Adobe 購買後隨附的 Lightroom Classic 可以直接列印。LightCraft 桌面版可排版並儲存 PDF，供您列印。darktable 可從列印檢視列印；系統有提供印表機描述檔時，也能使用這些描述檔。我們沒有在它的手冊中找到聯絡表模式。使用 RawTherapee 時，請先匯出照片，再用其他應用程式列印。"
+      "h": "a01ba611373a",
+      "t": "Lightroom Classic 可以直接列印。我們在 Mac 上開啟了 LightCraft 的列印預覽，但沒有實際列印頁面，也沒有製作聯絡表。darktable 可從列印檢視列印；系統有提供印表機描述檔時，也能使用這些描述檔。我們沒有在它的手冊中找到聯絡表模式。使用 RawTherapee 時，請先匯出照片，再用其他應用程式列印。"
     },
     "cmp:lightroom:row:enlarge-with-ai.note": {
       "h": "b9d089e3c0e0",

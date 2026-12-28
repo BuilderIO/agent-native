@@ -109,8 +109,8 @@
       "t": "O que você importa"
     },
     "rev:vikunja:compat.table.takeaway": {
-      "h": "692a71d9fe56",
-      "t": "**Verifique datas e prioridades antes de confiar em uma importação CSV.** Apenas duas de nossas seis datas de vencimento sobreviveram, e as prioridades foram invertidas. A nota considera apenas os títulos das tarefas. Os 10 modelos não tinham datas de vencimento. Em outro CSV, a tarefa marcada para “toda sexta-feira” perdeu a data e a repetição."
+      "h": "e8a15714489e",
+      "t": "**Não confie em uma importação CSV para datas de vencimento.** Nenhuma das 16 datas que digitamos no Todoist chegou certa, e as prioridades foram invertidas. Parte da perda vem da exportação do Todoist, que omite a próxima data de uma tarefa recorrente. “Toda sexta-feira” perdeu a data e a repetição. Os títulos das tarefas chegaram nos 10 modelos que abrimos, que não tinham datas."
     },
     "rev:vikunja:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -129,12 +129,12 @@
       "t": "Em um servidor auto-hospedado, o importador do Todoist do Vikunja fica desativado por padrão. O administrador do servidor precisa registrá-lo no Todoist e ativá-lo. Não tentamos esse caminho."
     },
     "rev:vikunja:compat.table.row[1].c[0]": {
-      "h": "d41f2804a855",
-      "t": "Algumas datas se perderam"
+      "h": "91dea5418caf",
+      "t": "Datas perdidas ou erradas"
     },
     "rev:vikunja:compat.table.row[1].c[1]": {
-      "h": "53f679f840d9",
-      "t": "Em uma amostra separada de duas linhas, escolher as colunas de título e data de entrega e deixar a prioridade em branco preservou os nomes das tarefas e a data comum. @Rooms permaneceu no título, e **“every Friday” perdeu tanto a data quanto a repetição**."
+      "h": "5aaec6e5e2be",
+      "t": "Em uma amostra separada de duas linhas, escolher as colunas de título e data de entrega e deixar a prioridade em branco preservou os nomes das duas tarefas. @Rooms permaneceu no título, e **“every Friday” perdeu tanto a data quanto a repetição**."
     },
     "rev:vikunja:story:sharing-in-vikunja.heading": {
       "h": "8ca830222fe8",
@@ -361,8 +361,8 @@
       "t": "O plano gratuito do Todoist salva três."
     },
     "rev:vikunja:note:import": {
-      "h": "84d0b92365c9",
-      "t": "O Todoist aceita arquivos CSV e listas do Microsoft To Do. Em um servidor auto-hospedado, o importador do Todoist do Vikunja fica desativado por padrão. O administrador do servidor precisa registrá-lo no Todoist e ativá-lo. O Vikunja importou nosso CSV do Todoist, mas perdeu quatro datas de vencimento e inverteu as prioridades."
+      "h": "1dfc96a5aa0c",
+      "t": "O Todoist aceita arquivos CSV e listas do Microsoft To Do. Em um servidor auto-hospedado, o importador do Todoist do Vikunja fica desativado por padrão. O administrador do servidor precisa registrá-lo no Todoist e ativá-lo. O Vikunja importou nosso CSV do Todoist, mas nenhuma data de vencimento chegou certa e as prioridades foram invertidas."
     },
     "orig:todoist:plans": {
       "h": "a02571f881b4",

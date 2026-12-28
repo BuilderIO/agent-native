@@ -577,8 +577,8 @@
       "t": "LightCraft prend en charge la plupart des fichiers Canon, Nikon, Sony, Fujifilm et Panasonic. Les fichiers Olympus et OM System compressés, les fichiers Nikon High Efficiency et certains fichiers Nikon non compressés ne s’ouvrent que sous forme d’aperçu JPEG intégré. Dans l’application web, les exportations RAW uniques jusqu’à 42 mégapixels fonctionnaient, tandis que les fichiers uniques de 45 à 60 mégapixels que nous avons essayés et les lots avec une photo de 42 mégapixels plantaient à répétition (les modifications survivaient à la réouverture)."
     },
     "rev:lightcraft:note:import-photos": {
-      "h": "6ea6b512e215",
-      "t": "Les deux applications peuvent importer une séance depuis un dossier ou une carte. LightCraft peut aussi cataloguer les fichiers sur place, une fonction que nous n’avons pas vérifiée dans la version disponible ici."
+      "h": "7f90a3031304",
+      "t": "Lightroom peut importer un dossier ou une carte. Dans LightCraft d’Agent-Native, choisissez Import Photos et sélectionnez les fichiers. Import from Folder n’était pas disponible dans la configuration Mac que nous avons essayée. Nous n’avons pas essayé avec une carte mémoire."
     },
     "rev:lightcraft:note:light-and-color": {
       "h": "a813f4e38453",
@@ -621,12 +621,12 @@
       "t": "Adobe Lightroom et LightCraft peuvent tous deux remplir un album automatiquement selon des critères comme la note ou l’appareil photo."
     },
     "rev:lightcraft:note:find-by-date-or-keyword": {
-      "h": "4cfee1bc1658",
-      "t": "Lightroom filtre par date, mot-clé ou modèle d’appareil photo. Sur ordinateur, LightCraft propose les vues Keywords et By Date, mais nous ne les avons pas vérifiées dans son application web."
+      "h": "d73fbd52acda",
+      "t": "LightCraft a regroupé les photos par date. Nous avons ajouté un mot-clé et filtré par celui-ci pour trouver l’unique photo correspondante sur 27. Lightroom filtre aussi par modèle d’appareil photo."
     },
     "rev:lightcraft:note:clean-up-noise": {
-      "h": "fd2f3701f826",
-      "t": "L’application de bureau LightCraft propose une correction du bruit en un clic pour les fichiers RAW de la plupart des appareils photo, sauf les fichiers Fujifilm X-Trans et les JPEG. Elle n’utilise pas de modèle d’IA, sauf si vous en ajoutez un. Lightroom et LightCraft proposent aussi des curseurs de réduction du bruit à régler vous-même."
+      "h": "15533cb37ec6",
+      "t": "Utilisez le curseur Noise Reduction dans LightCraft. Il a réduit le grain dans notre export. AI Denoise était grisé pour un JPEG. Sur une photo RAW, le régler à 100 nous a donné exactement le même fichier qu’en le laissant désactivé."
     },
     "rev:lightcraft:note:remove-objects": {
       "h": "f2ad300692c8",
@@ -649,16 +649,16 @@
       "t": "Adobe Lightroom et LightCraft peuvent tous deux regrouper les photos similaires et repérer celles qui sont floues. LightCraft ne peut pas détecter si les yeux d’une personne sont fermés."
     },
     "rev:lightcraft:note:find-people": {
-      "h": "a2a542aac1ec",
-      "t": "L’application de bureau LightCraft nécessite des téléchargements supplémentaires avant de pouvoir repérer les visages et proposer des noms."
+      "h": "5df81aaa4fb4",
+      "t": "Dans LightCraft d’Agent-Native, Detect Faces n’a trouvé personne sur nos portraits. L’application de bureau distincte nécessite des téléchargements supplémentaires pour proposer des noms."
     },
     "rev:lightcraft:note:move-a-classic-catalog": {
       "h": "affd8b942756",
       "t": "Lightroom conserve les collections dynamiques, la structure des dossiers et l’historique des retouches. L’application de bureau LightCraft transforme les collections dynamiques en albums ordinaires et peut modifier l’apparence des photos retouchées. La version disponible ici ne peut pas importer un catalogue Lightroom."
     },
     "rev:lightcraft:note:print-photos": {
-      "h": "6e04841ecbec",
-      "t": "Lightroom Classic, inclus lorsque vous achetez auprès d’Adobe, permet d’imprimer directement. L’application de bureau LightCraft met en page et enregistre un PDF à imprimer."
+      "h": "6b5202bfcf75",
+      "t": "Lightroom Classic permet d’imprimer directement. Nous avons ouvert l’aperçu avant impression de LightCraft sur Mac, mais nous n’avons pas imprimé de page ni créé de planche-contact."
     },
     "rev:lightcraft:note:enlarge-with-ai": {
       "h": "499cb6d39184",

@@ -89,12 +89,12 @@
       "t": "After Effects 是自身格式的基準，因此相容性顯示為「原生格式」。整體評分不計入這一項。"
     },
     "rev:effectcraft:method[1][0]": {
-      "h": "cb37f0c55a31",
-      "t": "我們只檢查了開啟功能，使用 Fortiche 的 py-aep collection 中 16 個小型專案，並將 40 個合成與其公開資料進行比較。"
+      "h": "8c398fb769f8",
+      "t": "檔案評級來自我們使用公開影片片段在 After Effects 中建立的 20 個專案。這些不是從其他人那裡下載的專案。"
     },
     "rev:effectcraft:method[2][0]": {
-      "h": "c0f9da4242a8",
-      "t": "另外，我們使用公開影片片段，在 After Effects 中建立了 20 個不同的專案。這些不是從其他人那裡下載的專案。"
+      "h": "ba94fb74133d",
+      "t": "另外，我們使用 Fortiche 的 py-aep collection 中 16 個小型專案，只檢查了開啟功能，並將 40 個合成與其公開資料進行比較。"
     },
     "rev:effectcraft:method[3][0]": {
       "h": "26d91618b749",

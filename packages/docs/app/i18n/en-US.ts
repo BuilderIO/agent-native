@@ -4752,6 +4752,7 @@ const enUS = {
     levelExtensions: "Extensions",
     levelSettings: "Settings",
     fileCount: "{{passed}} of {{total}} files",
+    dueDateCount: "{{passed}} of {{total}} tasks kept the right due date",
     folderCopyCount: "{{passed}} of {{total}} folder copies matched Finder",
     saveProjectCount: "{{passed}} of {{total}} projects, save fidelity only",
     openFormatCount: "{{passed}} of {{total}} · opening {{format}} files only",

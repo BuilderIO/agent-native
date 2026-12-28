@@ -385,8 +385,8 @@
       "t": "如果您想用一款免费应用管理多个帐户的邮件和日历，**可以先试试 Thunderbird**。\n\n如果您怀念经典 Outlook，**可以试试 MailCraft 桌面应用**，并在试用期间继续保留 Outlook。请保留您原有的 .pst 文件。Agent-Native 安装的版本无法导入我们的文件。\n\n如果雇主不允许使用其他邮件应用，请继续使用 Outlook。"
     },
     "cmp:outlook:method": {
-      "h": "cb2715056a7d",
-      "t": "我们将 Microsoft 的帮助页面与 MailCraft 的文档、发行说明和已知缺口列表进行了比较。针对 Outlook for Mac 16.118，我们检查了应用文件中的英文菜单命令和帐户选项。我们未连接邮箱、发送消息或预订会议室。在浏览器版 0.17.1 中，我们选择了 .pst 导入命令。MailCraft 表示浏览器无法导入该文件。我们未选择文件，也未连接帐户。在 Mac 上，我们还尝试将一个包含两封邮件的合成 .pst 文件导入通过 Agent-Native 安装的 MailCraft 0.19.0。我们未尝试由 Outlook 创建的存档。对于登录、发送邮件和安排会议，我们依赖文档和用户报告。Thunderbird 的答复来自其制作者在当前稳定版本中的代码。为配图，我们在 Linux 上使用虚构的邮件和日程事件打开了 Thunderbird 153.9，即其长期版本。我们未在其中连接帐户或测试其功能。功能对比不包括搜索邮件或附加文件。"
+      "h": "e59a80d476f9",
+      "t": "我们将 Microsoft 的帮助页面与 MailCraft 的文档、发行说明和已知缺口列表进行了比较。针对 Outlook for Mac 16.118，我们检查了应用文件中的英文菜单命令和帐户选项。我们未连接邮箱、发送消息或预订会议室。在浏览器版 0.17.1 中，我们选择了 .pst 导入命令。MailCraft 表示浏览器无法导入该文件。我们未选择文件，也未连接帐户。在 Mac 上，我们还尝试将一个包含两封邮件的合成 .pst 文件导入通过 Agent-Native 安装的 MailCraft 0.19.0。我们未尝试由 Outlook 创建的存档。对于登录、发送邮件和安排会议，我们依赖文档和用户报告。Thunderbird 的答复来自其制作者在当前稳定版本中的代码。为配图，我们在 Linux 上使用虚构的邮件和日程事件打开了 Thunderbird 153.9，即其长期版本。我们未在其中连接帐户或测试其功能。功能对比不包括搜索邮件或附加文件。另一项在 Linux 上用 10 万封虚构邮件做的测试中，MailCraft 桌面应用打开文件夹、排序和查找邮件各用时不超过半秒，Thunderbird 每项约两秒半。该测试不包括 Outlook。"
     },
     "cmp:outlook:row:all-inboxes.note": {
       "h": "4d8516cdd836",
@@ -623,6 +623,10 @@
     "alt:outlook:app:mailcraft.rev.bad[4]": {
       "h": "5c948ee38f15",
       "t": "**有些日常工具缺失。** 没有 snooze 按钮、Quick Steps 或 Focused Inbox，也不能把你的邮件存回 .pst。"
+    },
+    "cmp:outlook:link[0]": {
+      "h": "e66b7cb7c071",
+      "t": "10 万封邮件下的 MailCraft 与 Thunderbird"
     }
   }
 }

@@ -577,8 +577,8 @@
       "t": "für eine Desktop-App, die auf demselben Open Core basiert"
     },
     "orig:vs-code:perf.summary": {
-      "h": "496a02263bba",
-      "t": "**Zed war bei allen drei Aufgaben mit großen Dateien deutlich schneller.** VS Code kam auf Platz zwei, danach Cursor. VS Code (OSS) war der langsamste der vier."
+      "h": "3ced30af05fc",
+      "t": "**Zed hat alle drei Bearbeitungen großer Dateien als Erster abgeschlossen**, gefolgt von Microsofts VS Code, Cursor und VS Code (OSS). Diese Bearbeitungen funktionieren ohne Anmeldung. Die Bewertung sagt nichts darüber aus, wie schnell Tab Code vorschlägt oder ein Agent eine Aufgabe abschließt."
     },
     "orig:vs-code:perf.scope": {
       "h": "cd6454198007",
@@ -733,8 +733,8 @@
       "t": "VS Code (OSS) kann sie ausführen, bezieht sie aber aus dem offenen Katalog Open VSX statt aus Microsofts Katalog. Die meisten beliebten Erweiterungen sind dort verfügbar. Zed kann sie nicht ausführen. Cursor nutzt ebenfalls Open VSX und ersetzt einige Microsoft-Erweiterungen durch eigene."
     },
     "cmp:vs-code:row:ai.note": {
-      "h": "fca0bc088688",
-      "t": "VS Code enthält Copilot. Zed und Cursor haben eigene Agenten. Wir konnten nicht bestätigen, dass Copilot in der Version von VS Code (OSS) funktioniert, die über Get installiert wird."
+      "h": "63ad92cb9742",
+      "t": "VS Code enthält Copilot. Zed und Cursor haben eigene Agenten. VS Code (OSS) in Agent-Native enthält GitHub Copilot. Wir haben den Chat geöffnet und die GitHub-Anmeldung erreicht. Im angemeldeten Zustand haben wir es nicht getestet."
     },
     "cmp:vs-code:row:predictions.note": {
       "h": "99c9c20102a4",
@@ -773,8 +773,8 @@
       "t": "In VS Code, VS Code (OSS), Zed und Cursor können Sie die Tastenkürzel ändern. Wenn Sie code-server selbst hosten, fängt Ihr Browser möglicherweise einige Tastenkürzel ab. Wenn Sie es in Chrome als Web-App installieren, stehen sie wieder zur Verfügung."
     },
     "cmp:vs-code:row:models.note": {
-      "h": "36b976cb053f",
-      "t": "In VS Code und Zed können Sie das Modell wechseln. Für Vorschläge in VS Code (OSS) unterstützt die kostenlose Erweiterung Twinny Mistral, DeepSeek und OpenRouter. Auch in Cursor können Sie das Modell wechseln. Für Modelle anderer Unternehmen im Agent von Cursor ist bei neuen Einzeltarifen ein Abo für mindestens $30 monatlich plus nutzungsabhängige Kosten erforderlich. Anbieter können die Nutzung berechnen."
+      "h": "4f319bd2cc09",
+      "t": "In VS Code und Zed können Sie das Modell wechseln. Für Vorschläge in VS Code (OSS) unterstützt die kostenlose Erweiterung Twinny Mistral, DeepSeek und OpenRouter. Cursor 3.36.4 forderte uns auf, für mehr Modelle auf einen kostenpflichtigen Tarif umzusteigen. Für Modelle anderer Unternehmen im Agent von Cursor ist bei neuen Einzeltarifen ein Abo für mindestens $30 monatlich plus nutzungsabhängige Kosten erforderlich. Anbieter können die Nutzung berechnen."
     },
     "cmp:vs-code:row:agents.note": {
       "h": "dc1e270c8089",
@@ -929,8 +929,8 @@
       "t": "Hacker News, 2026"
     },
     "cmp:vs-code:trial.summary": {
-      "h": "496a02263bba",
-      "t": "**Zed war bei allen drei Aufgaben mit großen Dateien deutlich schneller.** VS Code kam auf Platz zwei, danach Cursor. VS Code (OSS) war der langsamste der vier."
+      "h": "3ced30af05fc",
+      "t": "**Zed hat alle drei Bearbeitungen großer Dateien als Erster abgeschlossen**, gefolgt von Microsofts VS Code, Cursor und VS Code (OSS). Diese Bearbeitungen funktionieren ohne Anmeldung. Die Bewertung sagt nichts darüber aus, wie schnell Tab Code vorschlägt oder ein Agent eine Aufgabe abschließt."
     },
     "cmp:vs-code:trial.method": {
       "h": "20fe9bcc4dd1",

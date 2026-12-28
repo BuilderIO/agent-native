@@ -4541,6 +4541,7 @@ const zhCN = {
     otherFilesCount:
       "另一组 {{total}} 个文件中有 {{passed}} 个通过 · 仅测试打开",
     fileCount: "{{total}} 个文件中有 {{passed}} 个通过",
+    dueDateCount: "{{total}} 个任务中有 {{passed}} 个保留了正确的截止日期",
     folderCopyCount: "{{total}} 个文件夹副本中有 {{passed}} 个与访达的副本一致",
     saveProjectCount: "{{passed}}/{{total}} 个项目，仅测保存保真度",
     openFormatCount: "{{passed}}/{{total}} · 仅测打开 {{format}} 文件",

@@ -37,8 +37,8 @@
       "t": "**Ajoutez des sous-titres où que vous fassiez votre montage.** CapCut propose des sous-titres automatiques sur téléphone, ordinateur et sur le Web. Sur ordinateur et sur le Web, vous pouvez aussi importer un fichier de sous-titres."
     },
     "alt:capcut:orig.rev.bad[0]": {
-      "h": "93bc9ab00622",
-      "t": "**Un seul effet Pro peut bloquer l’export.** Vous pouvez essayer les outils payants pendant le montage, mais vous devez les supprimer ou les remplacer, ou passer à une offre supérieure, avant d’exporter. Sur un Mac, en étant déconnecté, CapCut a généré des sous-titres gratuitement mais a demandé Pro pour exporter la vidéo avec eux."
+      "h": "b03813309e4e",
+      "t": "**Un seul effet Pro peut bloquer l’export.** Vous pouvez essayer les outils payants pendant le montage, mais vous devez les supprimer ou les remplacer, ou passer à une offre supérieure, avant d’exporter. Sur Mac, CapCut peut générer des sous-titres gratuitement, mais exporter une vidéo avec eux peut nécessiter Pro."
     },
     "alt:capcut:orig.rev.bad[1]": {
       "h": "bbd3152b63a8",
@@ -77,8 +77,8 @@
       "t": "Une exportation 4K gratuite aura-t-elle un filigrane ?"
     },
     "alt:capcut:orig.rev.qa[0].a": {
-      "h": "e2321569d1ed",
-      "t": "**C’est possible, sur le web.** CapCut indique qu’un export web 4K gratuit peut porter un filigrane ou un débit plus faible, et ses instructions pour le bureau n’indiquent pas quelle formule couvre la 4K. En étant déconnectés, nous avons exporté un clip simple en 1080p et en 4K sur Mac sans filigrane ni écran de fin."
+      "h": "7ac6f38a6e79",
+      "t": "**Sur le web, un export 4K gratuit peut comporter un filigrane** ou un débit plus faible. Sur Mac, notre clip simple en 4K s’est exporté gratuitement sans filigrane ni écran de fin."
     },
     "alt:capcut:orig.rev.qa[0].sources[0]": {
       "h": "bea54fec8697",
@@ -93,8 +93,8 @@
       "t": "Comment puis-je enregistrer uniquement mes sous-titres ?"
     },
     "alt:capcut:orig.rev.qa[1].a": {
-      "h": "c523597f743b",
-      "t": "**Sur ordinateur, ouvrez Export et cherchez Captions ou Caption export.** Lorsque nous avons choisi SRT dans CapCut 10.0.0 sur Mac en étant déconnecté, l’application nous a demandé de passer à Pro pour exporter.\n\nLes options dépendent de votre version et du type de piste de sous-titres."
+      "h": "4b0c46d7d089",
+      "t": "Sur ordinateur, ouvrez **Export** et choisissez **Captions** ou **Caption export**. Sélectionnez **SRT** pour enregistrer vos sous-titres dans un fichier séparé.\n\nSur Mac, CapCut peut vous demander de passer à Pro avant d’enregistrer."
     },
     "alt:capcut:orig.rev.qa[1].sources[0]": {
       "h": "a379d03d5f12",
@@ -105,8 +105,8 @@
       "t": "Combien coûte CapCut Pro ?"
     },
     "alt:capcut:orig.rev.qa[2].a": {
-      "h": "1f3ca1e146b7",
-      "t": "**Cela varie.** Lors de visites le 22 décembre 2026, CapCut affichait Pro à $17.99 ou $19.99 par mois ($149.99 ou $179.99 par an)."
+      "h": "ed94c2730801",
+      "t": "**Vérifiez le prix avant de vous abonner.** Le 22 décembre, CapCut affichait deux tarifs mensuels ($17.99 et $19.99) et deux tarifs annuels ($149.99 et $179.99)."
     },
     "alt:capcut:orig.rev.qa[2].sources[0]": {
       "h": "d42554296249",
@@ -561,8 +561,8 @@
       "t": "Pouvez-vous apporter vos projets CapCut avec vous ?"
     },
     "alt:capcut:compat.body": {
-      "h": "52c5c57641e7",
-      "t": "**Vérifiez que vous pouvez exporter un SRT avant de changer d’outil.** CapCut a exigé Pro sur Mac. Les incrustations de texte et certaines légendes importées peuvent être omises. Kdenlive a conservé le minutage et les sauts de ligne dans un fichier SRT séparé écrit à la main.\n\n**La licence musicale de CapCut restreint la réutilisation hors de CapCut et TikTok.** Les Sons standard sont limités à un usage personnel non commercial, et les Sons commerciaux nécessitent une autorisation séparée pour d’autres plateformes, y compris YouTube."
+      "h": "c06fd75ded0c",
+      "t": "**Vérifiez que vous pouvez exporter un SRT avant de changer d’outil.** Sur Mac, CapCut peut nécessiter Pro pour enregistrer le fichier. Vérifiez qu’il ne manque pas d’incrustations de texte ni de sous-titres importés avant de passer à un autre éditeur.\n\n**La licence musicale de CapCut restreint la réutilisation hors de CapCut et TikTok.** Les Standard Sounds sont limités à un usage personnel non commercial, et les Commercial Sounds nécessitent une autorisation séparée pour d’autres plateformes, y compris YouTube."
     },
     "alt:capcut:compat.evidence": {
       "h": "7f18f1a104d0",

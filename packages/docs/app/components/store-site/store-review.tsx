@@ -241,7 +241,7 @@ function ReviewContent({
   });
   const galleries = editors.filter(({ slides }) => slides.length > 0);
   const { verdict } = review;
-  const studies = reviewSections(review);
+  const studies = reviewSections(review, original);
   const own = appGrades(
     app,
     review.name,
@@ -303,7 +303,7 @@ function ReviewContent({
                 )}
                 {listed?.source && (
                   <a className={link} href={listed.source}>
-                    {copy.source}
+                    {locale === "en-US" ? copy.source : t("store.source")}
                   </a>
                 )}
               </div>

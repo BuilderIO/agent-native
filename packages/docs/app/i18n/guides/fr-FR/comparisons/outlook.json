@@ -385,8 +385,8 @@
       "t": "**Essayez d’abord Thunderbird** si vous voulez une application de messagerie et de calendrier gratuite pour plusieurs comptes.\n\n**Essayez l’application de bureau de MailCraft** si l’interface classique d’Outlook vous manque, et gardez Outlook pendant ce temps. Conservez vos fichiers .pst d’origine. La version qu’Agent-Native installe n’a pas pu importer le nôtre.\n\nRestez sur Outlook si votre employeur n’autorise pas l’utilisation d’une autre application de messagerie."
     },
     "cmp:outlook:method": {
-      "h": "cb2715056a7d",
-      "t": "Nous avons comparé les pages d’aide de Microsoft à la documentation, aux notes de version et à la liste des lacunes connues de MailCraft. Pour Outlook for Mac 16.118, nous avons vérifié les commandes de menu en anglais et les choix de compte dans les fichiers de l’application. Nous n’avons connecté aucune boîte aux lettres, envoyé aucun message ni réservé aucune salle. Dans l’édition du navigateur, 0.17.1, nous avons choisi la commande d’importation .pst. MailCraft a indiqué que le navigateur ne pouvait pas importer le fichier. Nous n’avons sélectionné aucun fichier ni connecté aucun compte. Sur un Mac, nous avons aussi essayé d’importer un .pst synthétique contenant deux messages dans MailCraft 0.19.0 installé via Agent-Native. Nous n’avons pas essayé d’archive créée par Outlook. Nous nous sommes appuyés sur la documentation et les rapports d’utilisateurs pour la connexion, l’envoi de courriels et l’organisation de réunions. Les réponses de Thunderbird proviennent du code de ses créateurs dans la version stable actuelle. Pour les images, nous avons ouvert Thunderbird 153.9, sa version à long terme, sous Linux avec des courriels et des événements inventés. Nous n’y avons connecté aucun compte ni testé ses fonctionnalités. La comparaison des fonctionnalités ne couvre pas la recherche de courriels ni la pièce jointe de fichiers."
+      "h": "e59a80d476f9",
+      "t": "Nous avons comparé les pages d’aide de Microsoft à la documentation, aux notes de version et à la liste des lacunes connues de MailCraft. Pour Outlook for Mac 16.118, nous avons vérifié les commandes de menu en anglais et les choix de compte dans les fichiers de l’application. Nous n’avons connecté aucune boîte aux lettres, envoyé aucun message ni réservé aucune salle. Dans l’édition du navigateur, 0.17.1, nous avons choisi la commande d’importation .pst. MailCraft a indiqué que le navigateur ne pouvait pas importer le fichier. Nous n’avons sélectionné aucun fichier ni connecté aucun compte. Sur un Mac, nous avons aussi essayé d’importer un .pst synthétique contenant deux messages dans MailCraft 0.19.0 installé via Agent-Native. Nous n’avons pas essayé d’archive créée par Outlook. Nous nous sommes appuyés sur la documentation et les rapports d’utilisateurs pour la connexion, l’envoi de courriels et l’organisation de réunions. Les réponses de Thunderbird proviennent du code de ses créateurs dans la version stable actuelle. Pour les images, nous avons ouvert Thunderbird 153.9, sa version à long terme, sous Linux avec des courriels et des événements inventés. Nous n’y avons connecté aucun compte ni testé ses fonctionnalités. La comparaison des fonctionnalités ne couvre pas la recherche de courriels ni la pièce jointe de fichiers. Dans un test séparé sous Linux avec 100 000 messages fictifs, l’application de bureau MailCraft a ouvert le dossier, trié et trouvé des messages en une demi-seconde au plus à chaque fois, contre environ deux secondes et demie pour Thunderbird. Outlook n’en faisait pas partie."
     },
     "cmp:outlook:row:all-inboxes.note": {
       "h": "4d8516cdd836",
@@ -623,6 +623,10 @@
     "alt:outlook:app:mailcraft.rev.bad[4]": {
       "h": "5c948ee38f15",
       "t": "**Certains outils quotidiens sont manquants.** Il n'y a pas de bouton Snooze, d'Quick Steps ou de Focused Inbox, et il ne peut pas enregistrer votre courrier au format .pst."
+    },
+    "cmp:outlook:link[0]": {
+      "h": "e66b7cb7c071",
+      "t": "MailCraft et Thunderbird avec 100 000 messages"
     }
   }
 }

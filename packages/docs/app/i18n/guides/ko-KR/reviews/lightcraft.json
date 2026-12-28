@@ -577,8 +577,8 @@
       "t": "LightCraft는 Canon, Nikon, Sony, Fujifilm, Panasonic의 대부분 파일을 지원합니다. 압축된 Olympus와 OM System 파일, Nikon High Efficiency 파일, 일부 비압축 Nikon 파일은 내장된 JPEG 미리보기로만 열립니다. 웹 앱에서는 최대 42메가픽셀의 단일 RAW 내보내기는 동작했지만, 시도한 45메가픽셀에서 60메가픽셀 단일 파일과 42메가픽셀 사진을 포함한 배치는 반복해서 충돌했습니다(편집 내용은 다시 열면 남아 있었습니다)."
     },
     "rev:lightcraft:note:import-photos": {
-      "h": "6ea6b512e215",
-      "t": "두 앱 모두 폴더나 카드에서 촬영한 사진을 가져올 수 있습니다. LightCraft는 파일을 옮기지 않고 카탈로그에 추가할 수도 있지만, 여기서 사용할 수 있는 버전에서는 확인하지 못했습니다."
+      "h": "7f90a3031304",
+      "t": "Lightroom은 폴더나 카드에서 가져올 수 있습니다. Agent-Native의 LightCraft에서는 Import Photos를 선택해 파일을 고릅니다. 테스트한 Mac 환경에서는 Import from Folder를 사용할 수 없었습니다. 메모리 카드는 시도하지 않았습니다."
     },
     "rev:lightcraft:note:light-and-color": {
       "h": "a813f4e38453",
@@ -621,12 +621,12 @@
       "t": "Adobe Lightroom과 LightCraft 모두 별점이나 카메라 같은 조건에 따라 앨범을 자동으로 채울 수 있습니다."
     },
     "rev:lightcraft:note:find-by-date-or-keyword": {
-      "h": "4cfee1bc1658",
-      "t": "Lightroom에서는 날짜, 키워드, 카메라 모델로 필터링할 수 있습니다. LightCraft 데스크톱에는 Keywords 및 By Date 보기가 있지만, 웹 앱에서는 확인하지 못했습니다."
+      "h": "d73fbd52acda",
+      "t": "LightCraft는 사진을 날짜별로 묶었습니다. 키워드를 추가하고 그 키워드로 필터링해 27장 중 일치하는 사진 1장을 찾았습니다. Lightroom에서는 카메라 모델로도 필터링할 수 있습니다."
     },
     "rev:lightcraft:note:clean-up-noise": {
-      "h": "fd2f3701f826",
-      "t": "LightCraft 데스크톱 앱에는 대부분의 카메라 RAW 파일에 한 번의 설정으로 적용하는 노이즈 제거 기능이 있지만, Fujifilm X-Trans 파일과 JPEG에는 적용되지 않습니다. 모델을 추가하지 않는 한 AI 모델을 사용하지 않습니다. Lightroom과 LightCraft에는 직접 설정하는 노이즈 슬라이더도 있습니다."
+      "h": "15533cb37ec6",
+      "t": "LightCraft에서는 Noise Reduction 슬라이더를 사용하세요. 내보낸 파일에서 입자가 줄어들었습니다. JPEG에서는 AI Denoise가 비활성화되어 있었습니다. RAW 사진에서는 100으로 설정해도 꺼 둔 것과 완전히 같은 파일이 나왔습니다."
     },
     "rev:lightcraft:note:remove-objects": {
       "h": "f2ad300692c8",
@@ -649,16 +649,16 @@
       "t": "Adobe Lightroom과 LightCraft 모두 비슷한 사진을 묶고 흐릿한 사진을 찾을 수 있습니다. LightCraft는 누군가 눈을 감았는지 알아내지 못합니다."
     },
     "rev:lightcraft:note:find-people": {
-      "h": "a2a542aac1ec",
-      "t": "LightCraft 데스크톱 앱에서 얼굴을 찾고 이름을 제안하도록 하려면 추가 파일을 다운로드해야 합니다."
+      "h": "5df81aaa4fb4",
+      "t": "Agent-Native의 LightCraft에서는 Detect Faces가 저희 인물 사진에서 아무도 찾지 못했습니다. 별도의 데스크톱 앱에서 이름을 제안하려면 추가 파일을 다운로드해야 합니다."
     },
     "rev:lightcraft:note:move-a-classic-catalog": {
       "h": "affd8b942756",
       "t": "Lightroom은 스마트 컬렉션, 폴더 구조, 편집 기록을 유지합니다. LightCraft 데스크톱 앱은 스마트 컬렉션을 일반 앨범으로 바꾸며, 편집한 사진의 모양이 달라질 수 있습니다. 여기서 사용할 수 있는 버전은 Lightroom 카탈로그를 가져올 수 없습니다."
     },
     "rev:lightcraft:note:print-photos": {
-      "h": "6e04841ecbec",
-      "t": "Adobe에서 구매할 때 포함되는 Lightroom Classic은 사진을 바로 인쇄할 수 있습니다. LightCraft 데스크톱 앱에서는 페이지를 배치하고 인쇄할 PDF를 저장할 수 있습니다."
+      "h": "6b5202bfcf75",
+      "t": "Lightroom Classic은 바로 인쇄할 수 있습니다. Mac에서 LightCraft의 인쇄 미리 보기를 열어 보았지만 페이지를 인쇄하거나 컨택트 시트를 만들지는 않았습니다."
     },
     "rev:lightcraft:note:enlarge-with-ai": {
       "h": "499cb6d39184",

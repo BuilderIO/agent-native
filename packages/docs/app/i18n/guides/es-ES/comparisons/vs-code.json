@@ -577,8 +577,8 @@
       "t": "para una aplicación de escritorio creada a partir del mismo núcleo abierto"
     },
     "orig:vs-code:perf.summary": {
-      "h": "496a02263bba",
-      "t": "**Zed fue mucho más rápido en las tres tareas con archivos grandes.** VS Code quedó segundo, luego Cursor. VS Code (OSS) fue el más lento de los cuatro."
+      "h": "3ced30af05fc",
+      "t": "**Zed terminó primero las tres ediciones con archivos grandes**, seguido de VS Code de Microsoft, Cursor y VS Code (OSS). Estas ediciones funcionan sin iniciar sesión. La nota no indica lo rápido que Tab sugiere código ni lo que tarda un agente en terminar una tarea."
     },
     "orig:vs-code:perf.scope": {
       "h": "cd6454198007",
@@ -733,8 +733,8 @@
       "t": "VS Code (OSS) las ejecuta, pero las obtiene de un catálogo abierto llamado Open VSX en lugar del de Microsoft. Allí están la mayoría de las más populares. Zed no puede ejecutarlas. Cursor también usa Open VSX y sustituye algunas extensiones de Microsoft por las suyas."
     },
     "cmp:vs-code:row:ai.note": {
-      "h": "fca0bc088688",
-      "t": "VS Code incluye Copilot. Zed y Cursor tienen sus propios agentes. No pudimos confirmar que Copilot funcione en la versión de VS Code (OSS) que instala Get."
+      "h": "63ad92cb9742",
+      "t": "VS Code incluye Copilot. Zed y Cursor tienen sus propios agentes. VS Code (OSS) en Agent-Native incluye GitHub Copilot. Abrimos el chat y llegamos al inicio de sesión de GitHub. No lo probamos con la sesión iniciada."
     },
     "cmp:vs-code:row:predictions.note": {
       "h": "99c9c20102a4",
@@ -773,8 +773,8 @@
       "t": "Puedes cambiar los atajos en VS Code, VS Code (OSS), Zed y Cursor. Si alojas code-server por tu cuenta, es posible que el navegador intercepte algunos atajos. Si lo instalas como aplicación web en Chrome, vuelven a funcionar."
     },
     "cmp:vs-code:row:models.note": {
-      "h": "36b976cb053f",
-      "t": "VS Code y Zed te permiten cambiar de modelo. Para las sugerencias en VS Code (OSS), la extensión gratuita Twinny es compatible con Mistral, DeepSeek y OpenRouter. Cursor también permite cambiar de modelo, pero para usar en su agente modelos de otras empresas necesitas un plan mensual de $30 o más en los nuevos planes individuales, además del uso. Los proveedores pueden cobrar por el uso."
+      "h": "4f319bd2cc09",
+      "t": "VS Code y Zed te permiten cambiar de modelo. Para las sugerencias en VS Code (OSS), la extensión gratuita Twinny es compatible con Mistral, DeepSeek y OpenRouter. Cursor 3.36.4 nos pidió pasar a un plan de pago para tener más modelos. Para usar en su agente modelos de otras empresas necesitas un plan mensual de $30 o más en los nuevos planes individuales, además del uso. Los proveedores pueden cobrar por el uso."
     },
     "cmp:vs-code:row:agents.note": {
       "h": "dc1e270c8089",
@@ -929,8 +929,8 @@
       "t": "Hacker News, 2026"
     },
     "cmp:vs-code:trial.summary": {
-      "h": "496a02263bba",
-      "t": "**Zed fue mucho más rápido en las tres tareas con archivos grandes.** VS Code quedó segundo, luego Cursor. VS Code (OSS) fue el más lento de los cuatro."
+      "h": "3ced30af05fc",
+      "t": "**Zed terminó primero las tres ediciones con archivos grandes**, seguido de VS Code de Microsoft, Cursor y VS Code (OSS). Estas ediciones funcionan sin iniciar sesión. La nota no indica lo rápido que Tab sugiere código ni lo que tarda un agente en terminar una tarea."
     },
     "cmp:vs-code:trial.method": {
       "h": "20fe9bcc4dd1",
