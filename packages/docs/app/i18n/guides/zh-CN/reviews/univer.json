@@ -563,6 +563,10 @@
     "rev:univer:story:formulas.clip.alt": {
       "h": "c7054c058f08",
       "t": "Univer Sheets 鸟类计数表中，在 Pine Ridge 空白的 Annual 单元格输入 =SUM(B2:E2)，按 Enter 计算出 190，点击该单元格会显示公式而 190 仍保持显示，然后删除恢复空白单元格"
+    },
+    "rev:univer:story:filters.clip.alt": {
+      "h": "6505a284c0f2",
+      "t": "Univer Sheets 虚构的 Regional sales 表中，Region 筛选下拉菜单清除选择并仅勾选 West，点击 Confirm 后只剩下三笔 West 订单，然后 Select All 和 Confirm 恢复全部九笔订单"
     }
   }
 }

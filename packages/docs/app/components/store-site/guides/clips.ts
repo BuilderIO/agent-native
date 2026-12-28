@@ -86,6 +86,14 @@ export const univerFormulas: StudyClip = {
   alt: "Univer Sheets bird-count table where typing =SUM(B2:E2) into the empty Annual cell for Pine Ridge calculates 190 on Enter, clicking the cell shows the formula while 190 stays displayed, then deleting it restores the empty cell",
 };
 
+export const univerFilterRegion: StudyClip = {
+  src: "/store-preview/guides/univer/univer-filter-region.mp4?v=7b9e99d91f",
+  poster: "/store-preview/guides/univer/univer-filter-region.webp?v=1c5c5824e6",
+  width: 1280,
+  height: 800,
+  alt: "Univer Sheets fictional Regional sales table where the Region filter dropdown clears the selection and checks West only so Confirm leaves just the three West orders, then Select All and Confirm restore all nine orders",
+};
+
 export const hyperframesFilm: StudyClip = {
   src: "/store-preview/apps/hyperframes-clip.mp4?v=82292a3368",
   poster: "/store-preview/apps/hyperframes-clip.webp?v=e45d350d90",

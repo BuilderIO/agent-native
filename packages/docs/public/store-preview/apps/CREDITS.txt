@@ -3390,3 +3390,7 @@ guides/open-webui/open-webui-switch-model.webp
 guides/univer/univer-formulas.mp4
 guides/univer/univer-formulas.webp
   Univer Sheets 1.7.0 local loopback bundle with an invented bird-count table; =SUM(B2:E2) calculates 190 for Pine Ridge.
+
+guides/univer/univer-filter-region.mp4
+guides/univer/univer-filter-region.webp
+  Univer Sheets 1.7.0 local loopback bundle with a fictional Regional sales table; filtering Region to West leaves the three West orders.

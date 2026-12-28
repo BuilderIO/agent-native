@@ -563,6 +563,10 @@
     "rev:univer:story:formulas.clip.alt": {
       "h": "c7054c058f08",
       "t": "A tabela de contagem de aves do Univer Sheets onde digitar =SUM(B2:E2) na célula Annual vazia de Pine Ridge calcula 190 ao pressionar Enter, clicar na célula mostra a fórmula enquanto 190 permanece exibido, e excluí-la restaura a célula vazia"
+    },
+    "rev:univer:story:filters.clip.alt": {
+      "h": "6505a284c0f2",
+      "t": "A tabela fictícia Regional sales do Univer Sheets onde o menu suspenso do filtro Region limpa a seleção e marca apenas West para que Confirm deixe apenas os três pedidos do West, e então Select All e Confirm restauram os nove pedidos"
     }
   }
 }
