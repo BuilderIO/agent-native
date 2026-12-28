@@ -938,6 +938,8 @@ note(
   "/store-preview/guides/squoosh/squoosh-formats-and-limits.webp",
   "/store-preview/guides/calendar/calendar-week-planning.mp4",
   "/store-preview/guides/calendar/calendar-week-planning.webp",
+  "/store-preview/guides/t3/t3-copies.mp4",
+  "/store-preview/guides/t3/t3-copies.webp",
   "/store-preview/mods/squoosh-presets.mp4",
   "/store-preview/mods/squoosh-presets-result.webp",
   "/store-preview/guides/excalidraw/excalidraw-mermaid-clip.mp4",

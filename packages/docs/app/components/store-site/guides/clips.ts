@@ -1114,6 +1114,14 @@ export const opencodeModelPicker: StudyClip = {
   alt: "OpenCode 2.6.7 Linux terminal in a fictional notes workspace where opening the model picker with its leader key lists the signed-out model catalogue with a selection, then Escape closes the picker back at the prompt",
 };
 
+export const t3Copies: StudyClip = {
+  src: "/store-preview/guides/t3/t3-copies.mp4?v=c1a7fe916f",
+  poster: "/store-preview/guides/t3/t3-copies.webp?v=31881d92b0",
+  width: 1280,
+  height: 800,
+  alt: "T3 Code 0.1.17 beta on Linux with a fictional Fieldnotes repository where opening the checkout selector under the composer highlights New worktree, then selecting Current checkout restores the starting draft with no worktree created",
+};
+
 export const thunderbirdOrders: StudyClip = {
   src: "/store-preview/guides/thunderbird/thunderbird-orders-clip.mp4?v=5bd87fda67",
   poster:
