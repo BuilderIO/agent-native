@@ -583,6 +583,10 @@
     "hl:brave[3].source": {
       "h": "c129f189b2ed",
       "t": "Hacker News, 2025"
+    },
+    "rev:brave:story:can-i-put-my-tabs-down-the-side.clip.alt": {
+      "h": "abad0ef979fa",
+      "t": "Brave 1.101.68 avec des onglets horizontaux sur une page locale de notes de pique-nique Harbor où activer Vertical Tabs affiche les onglets Studio schedule et Reading list dans la barre latérale, puis le désactiver restaure les onglets horizontaux"
     }
   }
 }

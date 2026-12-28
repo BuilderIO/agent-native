@@ -3518,3 +3518,7 @@ guides/stackedit/stackedit-keeping-notes-safe.webp
 guides/appflowy/appflowy-views.mp4
 guides/appflowy/appflowy-views.webp
   AppFlowy 0.16.0 for Mac in an offline local workspace with a fictional New Workshop tasks database; Grid switches to Board and back. Captured frame by frame and sped up.
+
+guides/brave/brave-vertical-tabs.mp4
+guides/brave/brave-vertical-tabs.webp
+  Brave 1.101.68 for Mac with three fictional local pages; Vertical Tabs toggles on and back to horizontal. Captured frame by frame and sped up.
