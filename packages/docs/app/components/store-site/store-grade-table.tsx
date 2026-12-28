@@ -555,7 +555,7 @@ function Row({
           );
           const grade = (
             <>
-              {i === 0 && value != null && (
+              {i === 0 && reason && (
                 <span className="sr-only">
                   {name} {columnLabels[i]}{" "}
                 </span>
@@ -575,6 +575,9 @@ function Row({
                   <a
                     className={cell}
                     href={localizeStoreHref(product.href, locale)}
+                    aria-label={[name, columnLabels[i], text, reason]
+                      .filter(Boolean)
+                      .join(" · ")}
                   >
                     {grade}
                   </a>

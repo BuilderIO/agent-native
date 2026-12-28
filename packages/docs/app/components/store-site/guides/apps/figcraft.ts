@@ -255,6 +255,8 @@ export const figcraft: AppGuide = {
           text: [
             "**Select a layer in FigCraft to see its size and copy its CSS.**",
           ],
+        },
+        {
           images: [
             {
               label: "Start hike",
