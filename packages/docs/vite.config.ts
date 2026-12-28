@@ -3,6 +3,7 @@ import { reactRouter } from "@react-router/dev/vite";
 import tailwindcss from "@tailwindcss/vite";
 import { defineConfig } from "vite";
 
+import { reviewCards } from "./app/components/store-site/guides/review-card-data";
 import { betaNoindexHeadersPlugin } from "./app/vite-beta-noindex-plugin";
 import { modsIndexRevisionPlugin } from "./app/vite-mods-index-plugin";
 import { sitemapPlugin } from "./app/vite-sitemap-plugin";
@@ -15,6 +16,23 @@ const agentNativePlugins = agentNative as unknown as (
 
 export default defineConfig({
   plugins: [
+    // Precompute shared cards so the browser does not import every article
+    // to build the index. Loaders and development keep the live source.
+    {
+      name: "docs-review-cards",
+      apply: "build",
+      enforce: "pre",
+      load(id) {
+        if (
+          this.environment.name !== "client" ||
+          !id.endsWith("/app/components/store-site/guides/review-card-data.ts")
+        )
+          return;
+        return (
+          "export const reviewCards = " + JSON.stringify(reviewCards) + ";"
+        );
+      },
+    },
     tailwindcss(),
     prerenderWorkers(),
     ...reactRouterPlugins(),

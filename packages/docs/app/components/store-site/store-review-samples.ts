@@ -1,5 +1,5 @@
 import { reviewOriginal } from "./guides";
-import type { AppGuide } from "./guides/types";
+import type { ReviewCard } from "./guides/review-cards";
 import {
   feedbackFor,
   feedbackSummary,
@@ -482,7 +482,7 @@ const userNotes: Partial<Record<string, string>> = {
     "One user connected a test account to the desktop app. Another couldn’t sign in because their employer blocked third-party apps.",
 };
 
-function reviewNote({ id, name }: AppGuide): ReviewSample["note"] {
+function reviewNote({ id, name }: ReviewCard): ReviewSample["note"] {
   const reports = feedback[id];
   if (reports) {
     const item = feedbackFor(undefined, name);
@@ -497,7 +497,7 @@ function reviewNote({ id, name }: AppGuide): ReviewSample["note"] {
 }
 
 /** Reuse the review already chosen by listingGuides. Resolve only this listing. */
-export function reviewSample(review: AppGuide): ReviewSample | undefined {
+export function reviewSample(review: ReviewCard): ReviewSample | undefined {
   const ids = selections[review.id];
   if (!ids) return;
   const chart = charts[review.id];

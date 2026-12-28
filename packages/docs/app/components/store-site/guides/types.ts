@@ -347,7 +347,6 @@ export type OutsideApp = {
 /** The pages one part of the guides adds to the lists in index.ts. */
 export type GuideGroup = {
   originals: OriginalGuide[];
-  reviews: AppGuide[];
   alternatives: AlternativesGuide[];
   comparisons: GuideData[];
 };

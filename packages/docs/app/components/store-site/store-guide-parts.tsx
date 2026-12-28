@@ -5,7 +5,7 @@ import { Link } from "react-router";
 
 import { sitePathForLocale } from "../docs-locale";
 import { benchmarkIndex, benchmarkMethodology } from "./benchmark-pages";
-import { reviews } from "./guides";
+import { reviewCards as reviews } from "./guides/review-cards";
 import type { Switching } from "./guides/switching";
 import type { Compatibility, Credit } from "./guides/types";
 import { BesideTable } from "./store-beside-table";

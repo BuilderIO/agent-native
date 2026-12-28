@@ -6,7 +6,7 @@ import { photosIllustration } from "./photos-illustration";
 import { spreadsheetsMail } from "./spreadsheets-mail";
 
 // Listed by hand: the sitemap plugin loads this in plain Node, where
-// import.meta.glob does not exist. Reviews are listed in this order.
+// import.meta.glob does not exist.
 export const groups = [
   photosIllustration,
   codeAiData,

@@ -1,5 +1,4 @@
-import { reviews } from "./guides";
-import type { AppGuide } from "./guides/types";
+import { reviewCards as reviews } from "./guides/review-cards";
 
 /** The reviews directory: every published review, in listing order. */
 export const reviewsDirectory = {
@@ -19,7 +18,7 @@ export function reviewsDirectoryMarkdown(siteUrl: string) {
       "## Reviews",
       "",
       ...reviews.map(
-        (review: AppGuide) =>
+        (review) =>
           "- [" +
           review.name +
           "](" +

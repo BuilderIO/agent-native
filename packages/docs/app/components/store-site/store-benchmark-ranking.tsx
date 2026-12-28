@@ -5,7 +5,8 @@ import { flushSync } from "react-dom";
 import { buttonClassName } from "../website-redesign/ds/button";
 import { CarouselIconButton } from "../website-redesign/ds/carousel-icon-button";
 import { benchmarkHref, connections } from "./benchmark-pages";
-import { outsideApp, reviewFor } from "./guides";
+import { outsideApp } from "./guides";
+import { reviewCardFor } from "./guides/review-cards";
 import { fewReports } from "./store-community-data";
 import { storeApps } from "./store-content";
 import { partialReleaseNote } from "./store-development";
@@ -183,7 +184,7 @@ export function Ranking({
     return {
       ...row,
       icon,
-      href: reviewFor(row.id)?.path ?? benchmarkHref(row, path),
+      href: reviewCardFor(row.id)?.path ?? benchmarkHref(row, path),
     };
   };
   const ranked = result.ranked.map(listed);

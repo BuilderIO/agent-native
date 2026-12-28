@@ -4,9 +4,9 @@ import {
   sitePathForLocale,
   type DocsLocale,
 } from "../docs-locale";
-import { reviewFor } from "./guides";
 import { creditText, fullCreditsMarkdown } from "./guides/markdown";
 import { pictureCredit } from "./guides/picture-credits";
+import { reviewCardFor } from "./guides/review-cards";
 import { fullModCredits } from "./guides/works";
 import { alternativesForApp } from "./store-alternatives-data";
 import { appDescriptions, appHighlights } from "./store-app-descriptions";
@@ -99,7 +99,7 @@ export function storeModPage(mod: Mod, copy = enUS.store) {
 // comparisons in the related section, without repeating the primary link.
 export function listingGuides(appId: string, locale: string) {
   const guides = alternativesForApp(appId, locale);
-  const review = locale === "en-US" ? reviewFor(appId) : undefined;
+  const review = locale === "en-US" ? reviewCardFor(appId) : undefined;
   const alternative = listingCopy(appId)?.alternative;
   const comparisonGuide = guides.find((guide) => guide.name === alternative);
   return {

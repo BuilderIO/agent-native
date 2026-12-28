@@ -17,12 +17,12 @@ import {
   inPageOrder,
   type PageOrders,
   originalGuide,
-  reviewFor,
   ungradedApps,
   withoutPictures,
 } from "./guides";
 import { guideData, sharedEntry } from "./guides/comparisons";
 import { needsCredit, pictureCredit } from "./guides/picture-credits";
+import { reviewCardFor } from "./guides/review-cards";
 import { studyPictures, withStudyPictures } from "./guides/study-pictures";
 import { switchingFor } from "./guides/switching";
 import type { AppGuide, GuideWindow } from "./guides/types";
@@ -182,7 +182,7 @@ const pageWords = (page: Page, slug: string) =>
   page.stage2?.words ??
   (page.locale === "en-US" ? alternativesGuide(slug) : undefined);
 const reviewMedia = (page: Page, id: string) =>
-  page.stage2?.media?.[id] ?? reviewFor(id);
+  page.stage2?.media?.[id] ?? reviewCardFor(id);
 const pageOriginal = (page: Page, slug: string) =>
   page.stage2?.original ?? originalGuide(slug);
 const panel =
@@ -587,7 +587,7 @@ function heroImage(
     slug === "photoshop" &&
     app.id === "compositor"
   ) {
-    const review = reviewFor(app.id);
+    const review = reviewCardFor(app.id);
     if (review)
       return review.window && { shot: review.window, alt: review.window.alt };
   }
@@ -1105,7 +1105,7 @@ function AppSections({
         const item = app && storeItem(page, app.id);
         if (app && !item)
           throw new Error("Missing comparison item for " + app.id);
-        const found = english ? reviewFor(id) : undefined;
+        const found = english ? reviewCardFor(id) : undefined;
         const review = found?.original === guide.slug ? found : undefined;
         const edition = app ?? (outside && storeEdition(outside));
         const about =

@@ -6,7 +6,7 @@ import {
   withDefaultSocialImage,
 } from "../../seo";
 import { benchmarkIndex } from "./benchmark-index";
-import { reviewFor } from "./guides";
+import { reviewCardFor } from "./guides/review-cards";
 import { alternativesPath } from "./store-alternatives-data";
 export { benchmarkIndex } from "./benchmark-index";
 
@@ -27,7 +27,7 @@ export function benchmarkHref(
   { slug, id }: { slug: string; id: string },
   guidePath: (path: string) => string = (path) => path,
 ) {
-  const review = reviewFor(id);
+  const review = reviewCardFor(id);
   return review?.original === slug
     ? review.path
     : guidePath(alternativesPath + slug + "/") + "#score-" + id;

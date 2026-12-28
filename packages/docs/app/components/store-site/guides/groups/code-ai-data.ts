@@ -14,18 +14,6 @@ import { tableplusAlternatives } from "../alternatives/tableplus";
 import { tldrawAlternatives } from "../alternatives/tldraw";
 import { vsCodeAlternatives } from "../alternatives/vs-code";
 import { warpAlternatives } from "../alternatives/warp";
-import { codeServer } from "../apps/code-server";
-import { dbeaver } from "../apps/dbeaver";
-import { drawdb } from "../apps/drawdb";
-import { excalidraw } from "../apps/excalidraw";
-import { ghostty } from "../apps/ghostty";
-import { graphviz } from "../apps/graphviz";
-import { mermaid } from "../apps/mermaid";
-import { openWebui } from "../apps/open-webui";
-import { openclaw } from "../apps/openclaw";
-import { opencode } from "../apps/opencode";
-import { t3 } from "../apps/t3";
-import { zed } from "../apps/zed";
 import { chatgpt as chatgptData } from "../comparisons/chatgpt";
 import { claudeCode as claudeCodeData } from "../comparisons/claude-code";
 import { conductor as conductorData } from "../comparisons/conductor";
@@ -78,20 +66,6 @@ export const codeAiData: GuideGroup = {
     tldraw,
     vsCode,
     warp,
-  ],
-  reviews: [
-    openclaw,
-    openWebui,
-    t3,
-    opencode,
-    codeServer,
-    zed,
-    ghostty,
-    dbeaver,
-    drawdb,
-    excalidraw,
-    graphviz,
-    mermaid,
   ],
   alternatives: [
     chatgptAlternatives,

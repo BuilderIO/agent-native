@@ -4,9 +4,8 @@ import { useSearchParams } from "react-router";
 
 import type { ReviewScores } from "../../lib/store-report.server";
 import { GridInner, PageSection } from "../website-redesign/page-grid";
-import { reviews } from "./guides";
 import { pictureCredit } from "./guides/picture-credits";
-import type { AppGuide } from "./guides/types";
+import { reviewCards as reviews, type ReviewCard } from "./guides/review-cards";
 import { fullCredits } from "./guides/works";
 import { reviewCardCredits } from "./review-card-credits";
 import { reviewCardPictures } from "./review-card-pictures";
@@ -25,7 +24,7 @@ const title =
 const intro =
   "m-0 text-pretty text-lg leading-relaxed text-[var(--b-text-secondary)]";
 
-function reviewCard(review: AppGuide) {
+function reviewCard(review: ReviewCard) {
   const listed = storeApps.find((entry) => entry.id === review.id);
   const clip = listed ? appClip(listed) : undefined;
   const chosen = clip ? undefined : reviewCardPictures[review.id];

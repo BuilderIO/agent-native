@@ -5,13 +5,6 @@ import { finderAlternatives } from "../alternatives/finder";
 import { googleChromeAlternatives } from "../alternatives/google-chrome";
 import { midjourneyAlternatives } from "../alternatives/midjourney";
 import { pixelmatorAlternatives } from "../alternatives/pixelmator";
-import { brave } from "../apps/brave";
-import { comfyui } from "../apps/comfyui";
-import { figcraft } from "../apps/figcraft";
-import { openpencil } from "../apps/openpencil";
-import { rustyfiles } from "../apps/rustyfiles";
-import { syncthing } from "../apps/syncthing";
-import { zen } from "../apps/zen";
 import { arc as arcData } from "../comparisons/arc";
 import { dropbox as dropboxData } from "../comparisons/dropbox";
 import { figma as figmaData } from "../comparisons/figma";
@@ -38,7 +31,6 @@ export const browsersFiles: GuideGroup = {
     midjourney,
     pixelmator,
   ],
-  reviews: [brave, comfyui, figcraft, openpencil, rustyfiles, syncthing, zen],
   alternatives: [
     arcAlternatives,
     dropboxAlternatives,

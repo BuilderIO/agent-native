@@ -8,24 +8,6 @@ import { premiereProAlternatives } from "../alternatives/premiere-pro";
 import { solidworksAlternatives } from "../alternatives/solidworks";
 import { substance3dDesignerAlternatives } from "../alternatives/substance-3d-designer";
 import { substance3dPainterAlternatives } from "../alternatives/substance-3d-painter";
-import { audacity } from "../apps/audacity";
-import { cadcraft } from "../apps/cadcraft";
-import { concat } from "../apps/concat";
-import { effectcraft } from "../apps/effectcraft";
-import { filmcraft } from "../apps/filmcraft";
-import { freecad } from "../apps/freecad";
-import { helio } from "../apps/helio";
-import { hyperframes } from "../apps/hyperframes";
-import { kdenlive } from "../apps/kdenlive";
-import { librecad } from "../apps/librecad";
-import { materialcraft } from "../apps/materialcraft";
-import { musescore } from "../apps/musescore";
-import { opendaw } from "../apps/opendaw";
-import { qcad } from "../apps/qcad";
-import { shotcut } from "../apps/shotcut";
-import { solidcraft } from "../apps/solidcraft";
-import { soundcraft } from "../apps/soundcraft";
-import { texturecraft } from "../apps/texturecraft";
 import { abletonLive as abletonLiveData } from "../comparisons/ableton-live";
 import { afterEffects as afterEffectsData } from "../comparisons/after-effects";
 import { audition as auditionData } from "../comparisons/audition";
@@ -60,26 +42,6 @@ export const cadAudioVideo: GuideGroup = {
     autocad,
     solidworks,
     substance3dPainter,
-  ],
-  reviews: [
-    opendaw,
-    helio,
-    audacity,
-    soundcraft,
-    materialcraft,
-    kdenlive,
-    shotcut,
-    effectcraft,
-    hyperframes,
-    musescore,
-    cadcraft,
-    solidcraft,
-    texturecraft,
-    freecad,
-    qcad,
-    librecad,
-    filmcraft,
-    concat,
   ],
   alternatives: [
     abletonLiveAlternatives,

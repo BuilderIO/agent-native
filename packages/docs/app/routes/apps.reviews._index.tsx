@@ -6,7 +6,7 @@ import {
   type MetaFunction,
 } from "react-router";
 
-import { reviews } from "../components/store-site/guides";
+import { reviewCards as reviews } from "../components/store-site/guides/review-cards";
 import { reviewsDirectory } from "../components/store-site/reviews-directory";
 import { StoreReviewsPage } from "../components/store-site/store-reviews-page";
 import { storeRequestEnabled } from "../components/store-site/store-site-flag";

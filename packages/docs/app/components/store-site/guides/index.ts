@@ -10,8 +10,8 @@ import type {
 
 const originals = groups.flatMap((group) => group.originals);
 
-/** App reviews, in listing order. */
-export const reviews = groups.flatMap((group) => group.reviews);
+export { reviews, reviewFor } from "./reviews";
+import { reviewCards, reviewCardFor } from "./review-cards";
 
 const alternatives = groups.flatMap((group) => group.alternatives);
 
@@ -27,7 +27,7 @@ export function productText(page: AlternativesGuide, id: string) {
 
 /** An app that isn't in the Store, from the guide or the review that adds it. */
 export function outsideApp(name: string) {
-  return [...alternatives, ...reviews]
+  return [...alternatives, ...reviewCards]
     .flatMap(({ outside = [] }) => outside)
     .find((app) => app.name === name);
 }
@@ -74,13 +74,9 @@ export function inPageOrder<T extends { id: string }>(
   return [...apps].sort((a, b) => place(a) - place(b));
 }
 
-export function reviewFor(id: string | undefined) {
-  return reviews.find((review) => review.id === id);
-}
-
 /** A review without a window has no picture we may show, from the Store either. */
 export function withoutPictures(id: string) {
-  const review = reviewFor(id);
+  const review = reviewCardFor(id);
   return review !== undefined && !review.window;
 }
 
@@ -89,7 +85,9 @@ export function originalGuide(slug: string | undefined) {
 }
 
 /** The original an app review leads with. */
-export function reviewOriginal(review: AppGuide): OriginalGuide {
+export function reviewOriginal(
+  review: Pick<AppGuide, "original">,
+): OriginalGuide {
   const original = originalGuide(review.original);
   if (!original) throw new Error("Unknown original: " + review.original);
   return original;

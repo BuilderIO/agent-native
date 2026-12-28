@@ -17,7 +17,8 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from "../ui/tooltip";
-import { outsideApp, reviewFor } from "./guides";
+import { outsideApp } from "./guides";
+import { reviewCardFor } from "./guides/review-cards";
 import { AdditionalFeatures } from "./store-additional-features";
 import { BesideTable } from "./store-beside-table";
 import { DataDate } from "./store-data-date";
@@ -257,7 +258,7 @@ export function FeatureReport({
                       );
                       const pair = slug === "figma" || slug === "photoshop";
                       const listed = app ?? outsideApp(name);
-                      const review = reviewFor(listed?.id);
+                      const review = reviewCardFor(listed?.id);
                       const href =
                         (review?.original === slug
                           ? sitePathForLocale(review.path, locale)

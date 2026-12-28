@@ -1,8 +1,8 @@
 import { useOptionalLocale } from "@agent-native/core/client/i18n";
 
 import { localizeStoreHref } from "../docs-locale";
-import { reviewFor } from "./guides";
 import { guideData } from "./guides/comparisons";
+import { reviewCardFor } from "./guides/review-cards";
 import { Highlights } from "./store-highlights";
 import { evidenceUrl } from "./store-photo-report-data";
 import { GuideQuestion, QuestionColumns } from "./store-question-columns";
@@ -451,7 +451,9 @@ const questions: Partial<Record<string, Question[]>> = {
 
 export function questionsFor(slug: string) {
   return (
-    guideData(slug)?.questions ?? reviewFor(slug)?.questions ?? questions[slug]
+    guideData(slug)?.questions ??
+    reviewCardFor(slug)?.questions ??
+    questions[slug]
   );
 }
 
