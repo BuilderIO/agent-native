@@ -50,7 +50,7 @@ export const t3: AppGuide = {
   originalLead: "/store-preview/guides/conductor/conductor-workspace.webp",
   hideOriginalGallery: true,
   headline: "When is T3 Code worth switching to?",
-  body: "**If you paste code from ChatGPT into an editor, T3 Code can save you that step.** Open your project, choose a coding agent and ask for a change. Review the lines it changed in the file before you keep them. For an explanation or a snippet you want to place yourself, a regular chat may be all you need.",
+  body: "**If you already edit local files in the ChatGPT app, you can keep doing that.** Try T3 Code when you want a separate copy for an experiment. We asked it to redesign a product card, then undid the redesign without losing a teammate’s earlier change to the delivery date.",
   result:
     "**Already using Claude Code on desktop, Codex or OpenCode?** Keep your current app if one agent handles the job. Try T3 Code when you want to see which agent needs an answer without checking three windows.",
   snag: "Commit and pull request buttons can be turned on in Settings if you don’t see them.",
@@ -202,7 +202,7 @@ export const t3: AppGuide = {
         },
         {
           text: [
-            "**If you stay in ChatGPT, save the change in your editor.** We asked for a greeting that used “guest” when the name was blank. ChatGPT asked us to upload the file. When we asked for code to paste instead, it gave us a working change. After a restart the file still worked, but the signed-out chat link opened an empty conversation.",
+            "**Using ChatGPT signed out in a browser? Ask for code you can paste into your editor.** We asked for a greeting that used “guest” when the name was blank. ChatGPT asked us to upload the file. When we asked for code to paste instead, it gave us a working change. After a restart the file still worked, but the signed-out chat link opened an empty conversation.",
           ],
         },
         {
@@ -418,15 +418,23 @@ export const t3: AppGuide = {
           ],
         },
         {
-          app: "Codex",
+          app: "Codex workspace in the ChatGPT app",
           cells: [
-            "Keep your current thread and review local changes in the ChatGPT app’s Codex workspace.",
+            "Review uncommitted changes in the same app as your chats.",
             "Import a recent local thread to work alongside Claude Code. Resend attachments and check the instructions.",
-            "Codex used its own skills and tools. Its project MCP server appeared only when Codex trusted the project.",
+            "Codex restyled the card. Last Turn couldn’t show the changes, and Edit message warned that it wouldn’t undo file edits.",
           ],
         },
         {
-          app: "ChatGPT in a browser",
+          app: "ChatGPT app with a local folder",
+          cells: [
+            "Link a project to a folder and edit files directly.",
+            "Choose New worktree to try a change you can undo from the chat.",
+            "ChatGPT redesigned the card and kept our delivery text. We couldn’t find a file restore control for that reply.",
+          ],
+        },
+        {
+          app: "ChatGPT signed out in a browser",
           cells: [
             "Ask for a short fix and choose where to paste it.",
             "Choose an agent to edit files directly. Paste any decisions you need from the chat.",
@@ -478,7 +486,7 @@ export const t3: AppGuide = {
         text: "CSV recovery checks",
         href: "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/coding-tools/controls/README.md",
       },
-      "\n\nWe used a free Conductor account for the speed test. On December 27, we also tried T3 Code’s history import in a fresh profile. The imported Codex chat remembered a code word from before the switch. We didn’t test Claude Code chats from Conductor or the transfer of a whole workspace.\n\nFor the undo test, we used the packaged T3 Code 0.1.16 server and its interface in Chromium with GPT-6.3 Astra Medium. We put “Free delivery by Friday” in the worktree before the first checkpoint. After the agent restyled the card, restoring files matched all five original files byte for byte, including that uncommitted change. In the ChatGPT app’s Codex workspace, the Edit message dialog described replacing the reply and removing later messages. We didn’t verify a file restore there.\n\nIn a separate task, T3 Code and the ChatGPT app’s Codex workspace both installed the same package and passed all three tests without asking us to approve a step. T3 used Full access. Codex retried a network error. Both produced identical package files and lockfiles. These checks didn’t count toward the speed grade.\n\nFor the tool check, we used T3 Code 0.1.16’s local server, Claude Code 2.1.358 and Codex CLI 0.180.0. Scripted replies asked both clients to call a real read-only MCP tool. Both returned $37.52. In separate OpenCode 1.19.6 sessions, two live models used one OpenCode registration. We didn’t switch agents within a running chat.\n\nFor the saved edits, we used T3 Code 0.1.18 in Chromium on Ubuntu and checked all 74 files across ten npm projects. We edited package.json by hand without an AI agent.\n\nFor the separate ChatGPT example, we used a signed-out browser and a sample Git project. We pasted the answer into greeting.js and checked the diff. Only that file changed. Both the named and empty greetings worked before and after restarting. We didn’t run this edit in T3 Code, Claude Code or Codex. The instructions for those tools come from the linked guides.",
+      "\n\nWe used a free Conductor account for the speed test. On December 27, we also tried T3 Code’s history import in a fresh profile. The imported Codex chat remembered a code word from before the switch. We didn’t test Claude Code chats from Conductor or the transfer of a whole workspace.\n\nFor the undo test, we used the packaged T3 Code 0.1.16 server and its interface in Chromium with GPT-6.3 Astra Medium. We put “Free delivery by Friday” in the worktree before the first checkpoint. After the agent restyled the card, restoring files matched all five original files byte for byte, including that uncommitted change. We used separate copies of that project in two modes of the ChatGPT app (26.1218.51550). In the Codex workspace with Astra Medium, Uncommitted showed the earlier edit alongside the redesign. We canceled Edit message without resending. In ChatGPT mode with 6.2 Sol Medium, we didn’t ask the model to reverse the edit. We didn’t verify file restoration in either mode.\n\nIn a separate task, T3 Code and the ChatGPT app’s Codex workspace both installed the same package and passed all three tests without asking us to approve a step. T3 used Full access. Codex used Approve for me and retried a network error. Both produced identical package files and lockfiles. In ChatGPT mode, the install failed on a network lookup and the folder stayed unchanged, even though the reply reported three passing tests. Claude Desktop’s Code tab hit the account’s weekly limit before either task started. We didn’t score or time these checks.\n\nFor the tool check, we used T3 Code 0.1.16’s local server, Claude Code 2.1.358 and Codex CLI 0.180.0. Scripted replies asked both clients to call a real read-only MCP tool. Both returned $37.52. In separate OpenCode 1.19.6 sessions, two live models used one OpenCode registration. We didn’t switch agents within a running chat.\n\nFor the saved edits, we used T3 Code 0.1.18 in Chromium on Ubuntu and checked all 74 files across ten npm projects. We edited package.json by hand without an AI agent.\n\nFor the separate ChatGPT example, we used a signed-out browser and a sample Git project. We pasted the answer into greeting.js and checked the diff. Only that file changed. Both the named and empty greetings worked before and after restarting. We didn’t run this edit in T3 Code, Claude Code or Codex. The instructions for those tools come from the linked guides.",
     ],
     [
       "We compared the apps that manage the work. We didn’t grade the code written by the agents you connect.",

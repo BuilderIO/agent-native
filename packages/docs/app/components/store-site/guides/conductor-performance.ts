@@ -1,7 +1,7 @@
 import type { Trial } from "../store-fieldwork";
 
 const conductorSummary =
-  "**T3 Code showed a very large file in its terminal far sooner than Conductor.** Conductor reopened a project soonest. Conductor and T3 Code cloned one much sooner than Emdash.";
+  "**T3 Code showed a very large file in its terminal far sooner than Conductor.** Conductor reopened the project fastest in the three-app test. Conductor and T3 Code both cloned it faster than Emdash.\n\n**OpenCode Desktop also displayed the file much faster than Conductor in a separate test.** Only this one terminal task matched, so it didn’t count toward the grades.";
 export const conductorTrial = {
   summary: conductorSummary,
   graded: true,
@@ -80,7 +80,9 @@ export const conductorTrial = {
 export const conductorPerformance = {
   summary: conductorSummary,
   scope: conductorTrial.scope,
-  method: conductorTrial.method,
+  method:
+    conductorTrial.method +
+    "\n\nSeparate test, excluded from the grades. On December 28, OpenCode Desktop 2.6.7 displayed the last line and prompt in 0.82 seconds against 20.49 seconds for Conductor 0.107.2. These are medians of three runs with the same 110 MB file. We created a blank OpenCode session before timing so we could use its terminal. We couldn’t match the other tasks.",
   limits: "We timed work on the Mac only, not AI responses.",
   evidence: "How we timed the apps and every run",
 };

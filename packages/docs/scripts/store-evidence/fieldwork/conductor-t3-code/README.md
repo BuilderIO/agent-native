@@ -25,3 +25,16 @@ Milliseconds in round order. Cloning lists rounds 2 to 4. Round 1 was Conductor 
 | Emdash    | Show a 110 MB file in the terminal | 2983.8, 2928.2, 7087.0    |
 | Emdash    | Reopen the app                     | 8189.9, 3360.7, 3468.5    |
 | Emdash    | Clone a 21,501-file project        | 4799.5, 4964.1, 4654.1    |
+
+## Separate OpenCode Desktop and Conductor check
+
+On December 28, 2026, we compared OpenCode Desktop 2.6.7 with Conductor 0.107.2 on an M4 Mac with 16 GB of memory and macOS 27.0.1. We used the same 21,501-file project and recorded at 60 frames per second. Conductor went first in rounds one and three, OpenCode in round two. No AI model ran.
+
+Only the terminal task had the same starting and finishing conditions. OpenCode needed an existing session for its terminal, so we created a blank one through the bundled local API before timing. We timed from pressing Return until the last of five million lines and the shell prompt appeared. Both were visible in all six runs.
+
+| Terminal output, 110 MB | Round 1 (ms) | Round 2 (ms) | Round 3 (ms) | Median (ms) |
+| ----------------------- | -----------: | -----------: | -----------: | ----------: |
+| OpenCode Desktop        |        823.0 |        825.9 |        816.3 |       823.0 |
+| Conductor               |     20,487.4 |     20,264.5 |     20,503.9 |    20,487.4 |
+
+Searching the OpenCode command palette for “clone” returned no results. Add project opened a folder chooser. We couldn’t match the clone task, so this check contributes no speed grade and doesn’t change the three-app results above.
