@@ -350,9 +350,10 @@ it("labels separate opening grades outside Overall", () => {
   expect(line("WordCraft")).toContain("4 of 12 files");
   expect(line("WordCraft")).not.toContain(outsideOverall);
   // oracle-change: ChartDB’s opening grade stays separate from round trips.
-  expect(line("AFFiNE")).toContain("10 of 10 files");
+  // oracle-change: Notion files now count the round trip back to Notion.
+  expect(line("AFFiNE")).toContain("0 of 22 files");
   expect(line("AFFiNE")).not.toContain(outsideOverall);
-  expect(line("AppFlowy")).toContain("10 of 10 files");
+  expect(line("AppFlowy")).toContain("0 of 12 files");
   expect(line("AppFlowy")).not.toContain(outsideOverall);
   expect(line("ChartDB")).toContain("4 of 10 published DBML designs");
   expect(line("ChartDB")).toContain(

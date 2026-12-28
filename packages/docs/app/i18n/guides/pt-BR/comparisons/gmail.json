@@ -465,8 +465,8 @@
       "t": "**Você precisa de uma conexão.** O Agent-Native Mail não tem modo offline nem aplicativo para celular próprio."
     },
     "cmp:gmail:speed[Thunderbird]": {
-      "h": "dc422b068e26",
-      "t": "O Thunderbird recebeu a nota de velocidade no nosso teste com o Outlook e o MailCraft. O Gmail não participou desse teste."
+      "h": "103af87de00a",
+      "t": "O Thunderbird recebeu a nota de velocidade no nosso teste no Mac com o Outlook e o MailCraft, com cerca de 6.000 mensagens na caixa de entrada. O Gmail não participou desse teste."
     },
     "alt:gmail:app:thunderbird.rev.clip.alt": {
       "h": "95b97ee8b730",

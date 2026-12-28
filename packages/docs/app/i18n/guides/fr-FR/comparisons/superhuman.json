@@ -541,8 +541,8 @@
       "t": "Discussion de la communauté Superhuman"
     },
     "cmp:superhuman:speed[Thunderbird]": {
-      "h": "8770ffd66b0a",
-      "t": "Thunderbird a obtenu sa note de vitesse lors de notre test avec Outlook et MailCraft. Superhuman ne faisait pas partie de ce test."
+      "h": "2a504630f22f",
+      "t": "Thunderbird a obtenu sa note de vitesse lors de notre test sur Mac avec Outlook et MailCraft, avec environ 6 000 messages dans la boîte de réception. Superhuman ne faisait pas partie de ce test."
     },
     "alt:superhuman:app:thunderbird.rev.clip.alt": {
       "h": "95b97ee8b730",
