@@ -4036,7 +4036,6 @@ const jaJP = {
       "Agent-Native のカスタマイズツールを使わずに、ブラウザーで {{app}} を使用します。",
     visitApp: "{{app}} のサイトへ",
     visitAppNote: "プロジェクトのサイトで {{app}} の詳細を確認できます。",
-    sourceNote: "GitHub で {{app}} のソースコードを確認できます。",
     appOnlyNote:
       "Agent-Native のカスタマイズツールなしで {{app}} をダウンロードします。",
     viaTitle: "Agent-Native で {{app}} を入手",

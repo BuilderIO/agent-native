@@ -3969,7 +3969,6 @@ const hiIN = {
       "Agent-Native के कस्टमाइज़ेशन टूल के बिना अपने ब्राउज़र में {{app}} इस्तेमाल करें।",
     visitApp: "{{app}} की वेबसाइट पर जाएँ",
     visitAppNote: "प्रोजेक्ट की वेबसाइट पर {{app}} के बारे में जानें।",
-    sourceNote: "GitHub पर {{app}} का सोर्स कोड देखें।",
     appOnlyNote: "Agent-Native के कस्टमाइज़ेशन टूल के बिना {{app}} डाउनलोड करें।",
     viaTitle: "Agent-Native से {{app}} पाएँ",
     viaSetup:

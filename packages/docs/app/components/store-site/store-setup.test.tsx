@@ -509,6 +509,19 @@ it("puts the terminal icon before a right-aligned Get and after a left-aligned o
   expect(order().map(([name]) => name)).toEqual([get, terminal]);
 });
 
+it("goes straight to setup when the publisher only has source code", async () => {
+  vi.stubGlobal("fetch", async () => Response.json(release));
+  renderStore("Linux", <StoreActions type="app" id="storybook" guide />);
+  fireEvent.click(screen.getByRole("link", { name: /^Get / }));
+  const setup = within(await screen.findByRole("dialog"));
+  expect(
+    setup.getByRole("link", { name: "View source" }).getAttribute("href"),
+  ).toBe("https://github.com/storybookjs/storybook");
+  expect(
+    setup.getByRole("link", { name: /Open Storybook/ }).getAttribute("href"),
+  ).toBe("agentnative-app://store/app/storybook");
+});
+
 it.each([
   [
     "squoosh",
@@ -529,10 +542,10 @@ it.each([
     "https://lap.dev/lapce/",
   ],
   [
-    "handy",
-    "View source",
-    "Browse the source code for Handy on GitHub.",
-    "https://github.com/cjpais/Handy",
+    "meetily",
+    "App only",
+    "Download Meetily Community without Agent-Native’s customization tools.",
+    "https://github.com/Zackriya-Solutions/meetily/releases/latest",
   ],
   [
     "dbeaver",

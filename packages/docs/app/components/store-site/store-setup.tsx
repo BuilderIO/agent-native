@@ -112,7 +112,9 @@ function ListingIcon({
 
 export function publisherUrl(app: App) {
   const website = app.url.startsWith("https://") ? app.url : undefined;
-  return app.publisherDownload || website || app.source;
+  return (
+    app.publisherDownload || (website !== app.source ? website : undefined)
+  );
 }
 
 function publisherCopy(app: App, t: ReturnType<typeof useT>) {
@@ -121,11 +123,6 @@ function publisherCopy(app: App, t: ReturnType<typeof useT>) {
     return {
       title: t("downloadPage.appOnly"),
       note: t("downloadPage.appOnlyNote", name),
-    };
-  if (!app.url.startsWith("https://") || app.url === app.source)
-    return {
-      title: t("store.source"),
-      note: t("downloadPage.sourceNote", name),
     };
   if (app.browserApp)
     return {
@@ -140,7 +137,7 @@ function publisherCopy(app: App, t: ReturnType<typeof useT>) {
 
 function PublisherLink({ app }: { app: App }) {
   const t = useT();
-  const href = publisherUrl(app);
+  const href = publisherUrl(app) || app.source;
   if (!href) return null;
   return (
     <div className={centered}>
@@ -150,7 +147,9 @@ function PublisherLink({ app }: { app: App }) {
           ? t("downloadPage.downloadFrom", {
               host: new URL(href).hostname.replace(/^www\./, ""),
             })
-          : publisherCopy(app, t).title}
+          : href === app.source
+            ? t("store.source")
+            : publisherCopy(app, t).title}
       </a>
     </div>
   );
@@ -609,7 +608,7 @@ export function StoreSetup(props: SetupProps) {
                     {t("downloadPage.recommended")}
                   </span>
                 </span>{" "}
-                <span className={choiceNote}>
+                <span className={choiceNote + " [&_strong]:font-semibold"}>
                   <Highlights
                     text={t("downloadPage.customizeApp", {
                       app: choiceApp.name,

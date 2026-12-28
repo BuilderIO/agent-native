@@ -3817,7 +3817,6 @@ const zhCN = {
     standardWebNote: "在浏览器中使用 {{app}}，不含 Agent-Native 的自定义工具。",
     visitApp: "访问 {{app}}",
     visitAppNote: "在项目网站上了解 {{app}}。",
-    sourceNote: "在 GitHub 上查看 {{app}} 的源代码。",
     appOnlyNote: "不使用 Agent-Native 的自定义工具，直接下载 {{app}}。",
     viaTitle: "通过 Agent-Native 获取 {{app}}",
     viaSetup:

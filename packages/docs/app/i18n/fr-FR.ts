@@ -4131,7 +4131,6 @@ const frFR = {
       "Utilisez {{app}} dans votre navigateur sans les outils de personnalisation d’Agent-Native.",
     visitApp: "Visiter le site de {{app}}",
     visitAppNote: "Découvrez {{app}} sur le site du projet.",
-    sourceNote: "Consultez le code source de {{app}} sur GitHub.",
     appOnlyNote:
       "Téléchargez {{app}} sans les outils de personnalisation d’Agent-Native.",
     viaTitle: "Obtenir {{app}} via Agent-Native",

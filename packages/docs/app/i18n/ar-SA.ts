@@ -3994,7 +3994,6 @@ const arSA = {
       "استخدم {{app}} في متصفحك بدون أدوات التخصيص من Agent-Native.",
     visitApp: "زيارة موقع {{app}}",
     visitAppNote: "تعرّف على {{app}} في موقع المشروع.",
-    sourceNote: "تصفّح الشفرة المصدرية لتطبيق {{app}} على GitHub.",
     appOnlyNote: "نزّل {{app}} دون أدوات التخصيص من Agent-Native.",
     viaTitle: "احصل على {{app}} عبر Agent-Native",
     viaSetup:

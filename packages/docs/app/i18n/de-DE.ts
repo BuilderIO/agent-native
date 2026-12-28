@@ -4111,7 +4111,6 @@ const deDE = {
       "Nutze {{app}} im Browser ohne die Anpassungswerkzeuge von Agent-Native.",
     visitApp: "{{app}} besuchen",
     visitAppNote: "Erfahre auf der Projektwebsite mehr über {{app}}.",
-    sourceNote: "Sieh dir den Quellcode von {{app}} auf GitHub an.",
     appOnlyNote:
       "Lade {{app}} ohne die Anpassungstools von Agent-Native herunter.",
     viaTitle: "{{app}} über Agent-Native laden",

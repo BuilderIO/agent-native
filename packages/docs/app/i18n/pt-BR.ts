@@ -4082,7 +4082,6 @@ const ptBR = {
       "Use {{app}} no navegador sem as ferramentas de personalização do Agent-Native.",
     visitApp: "Visitar {{app}}",
     visitAppNote: "Saiba mais sobre {{app}} no site do projeto.",
-    sourceNote: "Veja o código-fonte de {{app}} no GitHub.",
     appOnlyNote:
       "Baixe o {{app}} sem as ferramentas de personalização do Agent-Native.",
     viaTitle: "Obter {{app}} via Agent-Native",

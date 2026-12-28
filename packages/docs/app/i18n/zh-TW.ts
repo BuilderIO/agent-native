@@ -3832,7 +3832,6 @@ const messages = {
     standardWebNote: "在瀏覽器中使用 {{app}}，不含 Agent-Native 的自訂工具。",
     visitApp: "造訪 {{app}}",
     visitAppNote: "在專案網站上深入瞭解 {{app}}。",
-    sourceNote: "在 GitHub 上查看 {{app}} 的原始碼。",
     appOnlyNote: "不使用 Agent-Native 的自訂工具，直接下載 {{app}}。",
     viaTitle: "透過 Agent-Native 取得 {{app}}",
     viaSetup:
