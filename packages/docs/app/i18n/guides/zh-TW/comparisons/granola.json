@@ -2,8 +2,8 @@
   "locale": "zh-TW",
   "units": {
     "alt:granola:lead": {
-      "h": "3377cb5bbeb3",
-      "t": "換掉 Granola 之後，哪款應用程式的會議紀錄能直接傳給團隊？在模擬會議中，**Meetily 記對了所有期限**，卻弄錯了是誰把工作交給別人。"
+      "h": "bc1d328a951b",
+      "t": "會議紀錄能直接傳出去嗎？**Meetily 記對了通話裡的所有期限**，卻弄錯了是誰把工作交給別人。"
     },
     "alt:granola:quickTake": {
       "h": "0071c71fbb37",

@@ -2,8 +2,8 @@
   "locale": "zh-CN",
   "units": {
     "alt:granola:lead": {
-      "h": "3377cb5bbeb3",
-      "t": "换掉 Granola 后，哪款应用的会议纪要能直接发给团队？在模拟会议中，**Meetily 记对了所有截止日期**，却弄错了是谁把任务交给了别人。"
+      "h": "bc1d328a951b",
+      "t": "会议纪要能直接发出去吗？**Meetily 记对了通话里的所有截止日期**，却弄错了是谁把任务交给了别人。"
     },
     "alt:granola:quickTake": {
       "h": "0071c71fbb37",

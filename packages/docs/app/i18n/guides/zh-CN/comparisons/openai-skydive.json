@@ -2,8 +2,8 @@
   "locale": "zh-CN",
   "units": {
     "alt:openai-skydive:lead": {
-      "h": "05987e7ddd8d",
-      "t": "让应用代填表单时，**多点一次可能比少点一次更麻烦**。Freefall 写对了送货备注，却保存了两遍。"
+      "h": "6786f51895a0",
+      "t": "你放心让应用代填表单吗？**Freefall 写对了送货备注，却保存了两遍。**"
     },
     "alt:openai-skydive:quickTake": {
       "h": "d3bcf76cbf57",
