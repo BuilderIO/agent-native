@@ -3570,3 +3570,7 @@ guides/openclaw/openclaw-skills.webp
 guides/helio/helio-scales.mp4
 guides/helio/helio-scales.webp
   Helio 3.18 for Mac with its built-in demo tune; cycling A Dorian to A Phrygian changes the highlighted rows. Captured frame by frame and sped up.
+
+guides/opendaw/opendaw-saving.mp4
+guides/opendaw/opendaw-saving.webp
+  openDAW Studio web app with synthetic drum and bass tracks; Save Bundle File to Disk is highlighted and never clicked, so no file is written.

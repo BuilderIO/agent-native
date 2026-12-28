@@ -920,6 +920,8 @@ note(
   "/store-preview/guides/openclaw/openclaw-skills.webp",
   "/store-preview/guides/helio/helio-scales.mp4",
   "/store-preview/guides/helio/helio-scales.webp",
+  "/store-preview/guides/opendaw/opendaw-saving.mp4",
+  "/store-preview/guides/opendaw/opendaw-saving.webp",
   "/store-preview/mods/squoosh-presets.mp4",
   "/store-preview/mods/squoosh-presets-result.webp",
   "/store-preview/guides/excalidraw/excalidraw-mermaid-clip.mp4",

@@ -459,6 +459,10 @@
     "rev:opendaw:story:edit-a-melody.clip.alt": {
       "h": "a2813fb82cd3",
       "t": "openDAW Studioのノートエディターに5音のメロディが表示され、中央のE3音が他の音はそのままにC3までドラッグされ、その後E3に戻されます"
+    },
+    "rev:opendaw:story:saving.clip.alt": {
+      "h": "95be6411a97d",
+      "t": "シードされたドラムとベースのプロジェクトを表示する openDAW Studio ウェブアプリで、アプリメニューがポータブルな .odb バンドル用の Save Bundle File to Disk をハイライトし、Escape でメニューが閉じてプロジェクトに戻ります"
     }
   }
 }
