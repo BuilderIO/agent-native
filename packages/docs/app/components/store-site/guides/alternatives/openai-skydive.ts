@@ -21,7 +21,7 @@ export const openaiSkydiveAlternatives: AlternativesGuide = {
       href: "https://github.com/EschatiaLabs/localdive",
     },
   ],
-  lead: "When you let an app fill out a form, **one click too many can be worse than a missed click**. Freefall saved the right delivery note twice.",
+  lead: "Would you let an app fill in a form? **Freefall saved the right delivery note twice.**",
   quickTake:
     "On a Mac, **Freefall** came closest to **Skydive**. For offline spreadsheet edits on Linux, we wouldn’t trust any of the four alternatives yet.",
   overview:

@@ -8,7 +8,7 @@ const meetily =
 
 export const granolaAlternatives: AlternativesGuide = {
   slug: "granola",
-  lead: "The tricky part of leaving Granola is knowing which notes you can send straight to your team. **Meetily got every deadline right** on our sample call and still mixed up who handed off a task.",
+  lead: "Can you send the notes as they are? **Meetily got every deadline right** on our call but mixed up who handed off a task.",
   quickTake:
     "Try **Meetily** for action items, **Yogurt** to bring over your Granola notes, or **Anarlog** to edit the transcript yourself.",
   overview:
