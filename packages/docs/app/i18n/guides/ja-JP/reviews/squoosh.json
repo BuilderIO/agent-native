@@ -595,6 +595,10 @@
     "rev:squoosh:story:transparent.clip.alt": {
       "h": "10e8e149bb84",
       "t": "透明な六角形ロゴのある Squoosh で、左に元の画像、右に透明な背景を黒に潰す MozJPEG が表示され、ロスレス WebP に切り替えると透明な背景が復元されファイルサイズが抑えられ、MozJPEG に戻すと開始状態に戻ります"
+    },
+    "rev:squoosh:story:formats-and-limits.clip.alt": {
+      "h": "11aa1d6f8a9a",
+      "t": "ループバック上の Squoosh で Matterhorn 写真を Quality 75、100 kB で表示し、Limit size 200 kB を設定して Fit を押すと Quality が 86、191 kB に上がり、比較ハンドルをドラッグすると圧縮側が表示され、Quality 75 を復元すると開始に戻ります"
     }
   }
 }

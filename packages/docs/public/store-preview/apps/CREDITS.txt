@@ -3598,3 +3598,7 @@ guides/memos/memos-look-after-memos.webp
 guides/photocraft/photocraft-cutouts.mp4
 guides/photocraft/photocraft-cutouts.webp
   PhotoCraft web 0.21.0 on loopback with a synthetic black rectangle shape standing in for the owl; Object Selection and a layer mask cut it out. Captured frame by frame and sped up.
+
+guides/squoosh/squoosh-formats-and-limits.mp4
+guides/squoosh/squoosh-formats-and-limits.webp
+  Squoosh web app on loopback with the Matterhorn photograph by Tingwei Zhang via Unsplash; Limit size 200 kB Fit raises Quality 75 to 86. Captured frame by frame and sped up.

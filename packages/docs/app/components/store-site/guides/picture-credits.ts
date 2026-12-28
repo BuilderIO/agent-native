@@ -934,6 +934,8 @@ note(
   "/store-preview/guides/memos/memos-look-after-memos.webp",
   "/store-preview/guides/photocraft/photocraft-cutouts.mp4",
   "/store-preview/guides/photocraft/photocraft-cutouts.webp",
+  "/store-preview/guides/squoosh/squoosh-formats-and-limits.mp4",
+  "/store-preview/guides/squoosh/squoosh-formats-and-limits.webp",
   "/store-preview/mods/squoosh-presets.mp4",
   "/store-preview/mods/squoosh-presets-result.webp",
   "/store-preview/guides/excalidraw/excalidraw-mermaid-clip.mp4",
