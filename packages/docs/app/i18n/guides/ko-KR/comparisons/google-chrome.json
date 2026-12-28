@@ -273,8 +273,8 @@
       "t": "**프로젝트마다 자체 탭 집합이 있습니다.** 창 하나에 페이지 최대 네 개를 두거나 자리를 잃지 않고 링크를 엿볼 수 있습니다."
     },
     "alt:google-chrome:app:zen.bad": {
-      "h": "4a7092a58bff",
-      "t": "**Zen은 Chrome 확장 프로그램 대신 Firefox 부가 기능이 필요하고 휴대전화 앱이 없습니다.** Mac의 Zen 1.28b에서 보호된 테스트 영상이 재생됐습니다. Netflix는 써 보지 않았습니다."
+      "h": "35d9a33959ba",
+      "t": "**Zen은 Chrome 확장 프로그램 대신 Firefox 부가 기능이 필요하고 휴대전화 앱이 없습니다.**"
     },
     "alt:google-chrome:app:zen.slides[0].alt": {
       "h": "a5115b13e8f0",
@@ -305,8 +305,8 @@
       "t": "**자리를 잃지 않고 링크를 확인할 수 있습니다.** Glance는 지금 페이지 위에 엽니다. 닫거나 탭으로 유지하세요. 페이지 최대 네 개도 나란히 앉을 수 있습니다."
     },
     "alt:google-chrome:app:zen.rev.bad[0]": {
-      "h": "cc092ca14b0e",
-      "t": "**Zen에서 Netflix 자체는 써 보지 않았습니다.** Mac의 1.28b에서 보호된 테스트 영상이 재생됐습니다. Zen은 1.27.1b에서는 보호된 영상이 재생되지 않았다고 했습니다."
+      "h": "2af3a84e8fff",
+      "t": "**전환하기 전에 스트리밍 서비스를 사용해 보세요.** Mac의 Zen에서 보호된 영상이 재생되었지만, Netflix는 확인하지 않았습니다."
     },
     "alt:google-chrome:app:zen.rev.bad[1]": {
       "h": "21f735352c6d",
@@ -565,8 +565,8 @@
       "t": "대부분의 사람에게는 **Firefox**로 시작하겠습니다. 업무가 Chrome 확장에 달려 있다면 **Brave**가 전환을 더 쉽게 만듭니다. 여러 프로젝트에 걸친 수십 개의 탭을 관리하려면 **Zen**을 선택하겠습니다. 기기 전반에서 Google의 긴밀한 통합이 생산성을 유지한다면 **Chrome**을 유지하세요."
     },
     "cmp:google-chrome:method": {
-      "h": "bbb7fa4a7171",
-      "t": "마지막 업데이트: 2026년 12월. 기능 표에는 Google Chrome, Brave, Zen, Firefox가 포함되어 있습니다. 각 제작사의 웹사이트, 문서, 릴리스 노트, 공개 코드를 비롯해 독립적인 가이드를 참고했습니다. Mac에서 Zen 1.27.1b를 사용해 프로필을 직접 확인했습니다. 답을 찾지 못한 항목은 그렇게 표시했습니다.\n\n이 페이지의 사용자 리뷰를 분류하는 데 Gemini 모델을 사용했습니다. Gemini를 만든 Google은 Google Chrome도 제작합니다.\n\nGoogle Chrome은 Google LLC의 상표입니다. 이 가이드는 Google의 승인을 받지 않았으며 Google과 아무런 제휴 관계가 없습니다."
+      "h": "af3c5ae2bce1",
+      "t": "마지막 업데이트: 2026년 12월. 기능 표에는 Google Chrome, Brave, Zen, Firefox가 포함되어 있습니다. 각 제작사의 웹사이트, 문서, 릴리스 노트, 공개 코드를 비롯해 독립적인 가이드를 참고했습니다. Mac에서 Zen 1.27.1b를 사용해 프로필을 직접 확인했습니다. Mac의 Chrome, Brave 1.101.68, Zen 1.28b에서 보호된 영상을 재생해 보았습니다. Firefox에서는 시도하지 않았습니다. 답을 찾지 못한 항목은 그렇게 표시했습니다.\n\n이 페이지의 사용자 리뷰를 분류하는 데 Gemini 모델을 사용했습니다. Gemini를 만든 Google은 Google Chrome도 제작합니다.\n\nGoogle Chrome은 Google LLC의 상표입니다. 이 가이드는 Google의 승인을 받지 않았으며 Google과 아무런 제휴 관계가 없습니다."
     },
     "cmp:google-chrome:row:chrome-web-store-extensions.note": {
       "h": "6f17571866a4",
@@ -601,8 +601,8 @@
       "t": "Google Chrome: 매우 거슬리는 광고만 차단합니다. Firefox: 알려진 추적기는 자동으로 차단하지만 광고 자체를 차단하려면 부가 기능이 필요합니다. Zen은 설치 중 이용할 수 있는 경우 무료 부가 기능인 uBlock Origin을 기본 선택합니다. 원하지 않으면 선택을 해제할 수 있습니다."
     },
     "cmp:google-chrome:row:netflix-and-other-protected-video.note": {
-      "h": "e92e8e3bf971",
-      "t": "Mac의 Chrome, Brave 1.101.68, Zen 1.28b에서 보호된 테스트 영상이 재생됐습니다. Brave에서는 먼저 Widevine을 켜야 했습니다. Netflix는 써 보지 않았습니다. Google은 Firefox Browser가 Widevine을 지원한다고 안내하지만, 여기서는 영상을 재생하지 않았습니다."
+      "h": "9e8bc7ad5a24",
+      "t": "Mac의 Chrome, Brave, Zen에서 보호된 영상이 재생되었습니다. Brave에서는 먼저 Widevine을 켜야 합니다. Google은 Firefox가 호환된다고 안내합니다. Netflix는 확인하지 않았습니다."
     },
     "cmp:google-chrome:row:private-windows.note": {
       "h": "dd23d59fb0de",

@@ -29,8 +29,8 @@
       "t": "**Uma exportação em 4K pode falhar sem deixar nenhum arquivo.** O FilmCraft parou duas vezes enquanto trabalhávamos com clipes em 4K, uma vez no final de uma exportação, embora outra exportação com as mesmas configurações tenha funcionado."
     },
     "rev:filmcraft:snag": {
-      "h": "186ce3d260a6",
-      "t": "**Não editamos um filme completo manualmente no FilmCraft**, nem testamos como ele se recupera após um travamento."
+      "h": "186c6e1fd5f8",
+      "t": "**Salve uma cópia antes de uma edição longa.** A recuperação após travamentos ainda não foi verificada."
     },
     "rev:filmcraft:comparison": {
       "h": "5697d03daef4",

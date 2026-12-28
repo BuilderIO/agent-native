@@ -345,8 +345,8 @@
       "t": "可以在手機上使用嗎？"
     },
     "rev:syncthing:qa[1][1]": {
-      "h": "279cde65ed54",
-      "t": "**Syncthing 列出了適用於 Android 和 iPhone 的社群應用程式，但這裡沒有測試。** 我們沒有嘗試手機同步，所以那些應用程式的行為可能和桌面版不同。"
+      "h": "ea04bce3a1c0",
+      "t": "**在 Android 或 iPhone 上使用社群應用程式。** Syncthing 列出了適用於各款手機的選項。我們尚未測試行動裝置同步。"
     },
     "rev:syncthing:qa[1][2]": {
       "h": "73efabd370a7",

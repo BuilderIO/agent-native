@@ -29,8 +29,8 @@
       "t": "**MailCraft es gratis y puedes conservar tu dirección y tu proveedor.** MailCraft for Business ofrece implementación de pago y asistencia para organizaciones. Si ya pagas por el buzón, seguirás pagando lo mismo."
     },
     "rev:mailcraft:snag": {
-      "h": "61a03ce455af",
-      "t": "**Tu cuenta puede ser el obstáculo.** Las empresas pueden bloquear apps externas en Microsoft 365, y los creadores de MailCraft advierten que muchas cuentas nuevas de Outlook.com no pueden enviar desde ella. No hemos probado cuentas en vivo."
+      "h": "39addd43ed98",
+      "t": "**Tu cuenta puede ser el obstáculo.** Las empresas pueden bloquear apps externas en Microsoft 365, y los creadores de MailCraft advierten que muchas cuentas nuevas de Outlook.com no pueden enviar desde ella."
     },
     "rev:mailcraft:comparison": {
       "h": "5697d03daef4",
@@ -117,8 +117,8 @@
       "t": "Lo que aporta"
     },
     "rev:mailcraft:compat.table.takeaway": {
-      "h": "8ad7dbe50343",
-      "t": "**Las cuentas en vivo necesitan la app de escritorio.** Lo que funciona depende de tu proveedor, y no hemos probado ninguna de ellas."
+      "h": "1025caffb67f",
+      "t": "**Usa la app para Mac para el correo en vivo.** Comprueba que puedes enviar y recibir un mensaje antes de cambiar."
     },
     "rev:mailcraft:compat.table.col[0]": {
       "h": "6e7d50e84f47",

@@ -253,12 +253,12 @@
       "t": "Ele reproduz Netflix?"
     },
     "rev:zen:story:can-it-play-netflix.b[0].t[0]": {
-      "h": "5e444a0d535e",
-      "t": "**Um vídeo de teste protegido foi reproduzido no Zen 1.28b em um Mac.** Não testamos a Netflix."
+      "h": "14adc444c6c9",
+      "t": "**Verifique a Netflix antes de mudar.** Conseguimos reproduzir vídeo protegido no Zen, mas não testamos a Netflix."
     },
     "rev:zen:story:can-it-play-netflix.b[1].t[0]": {
-      "h": "59f11ced9bf9",
-      "t": "Dois vídeos públicos com Widevine, a proteção contra cópia que a Netflix usa, foram reproduzidos no 1.28b em um Mac. Em um deles conseguimos avançar cinco minutos, e o outro rodou em 1080p. O Zen disse que vídeo protegido não funcionava no 1.27.1b."
+      "h": "5e31e582e702",
+      "t": "Ambos os vídeos de exemplo usavam Widevine, a mesma proteção contra cópia que a Netflix usa. Um deles rodou em 1080p."
     },
     "rev:zen:story:links-in-the-right-space.heading": {
       "h": "73d308c17a03",
@@ -281,8 +281,8 @@
       "t": "Você escolhe parte de um endereço web e o espaço onde os links correspondentes devem abrir."
     },
     "rev:zen:story:links-in-the-right-space.b[3].t[0]": {
-      "h": "338d97a472c9",
-      "t": "No Zen 1.28b em um Mac, clicar em um link correspondente em uma página nos levou ao espaço escolhido. Abrir o mesmo link fora do Zen abriu uma aba nesse espaço em segundo plano. Um link externo que não correspondia abriu em uma pequena janela separada."
+      "h": "38fc6c50e765",
+      "t": "Clique em um link correspondente no Zen para trocar de espaço. Um link de outro aplicativo abre no espaço atribuído em segundo plano. Um link externo que não correspondia abriu em uma pequena janela separada."
     },
     "rev:zen:story:links-in-the-right-space.credit[0]": {
       "h": "c707ee4ecc24",
@@ -465,16 +465,16 @@
       "t": "O Zen chama isso de Glance."
     },
     "rev:zen:note:links-that-open-in-the-right-space": {
-      "h": "1e5f562df561",
-      "t": "No Zen 1.28b em um Mac, clicar em um link correspondente nos levou ao espaço escolhido."
+      "h": "7246746a3214",
+      "t": "Clique em um link que corresponda a uma regra e o Zen mudará para o espaço que você escolheu."
     },
     "rev:zen:note:change-how-a-site-looks": {
       "h": "858a8781abd2",
       "t": "O Zen também chama isso de Boosts."
     },
     "rev:zen:note:netflix-and-other-protected-video": {
-      "h": "621b4bb10576",
-      "t": "Um vídeo de teste protegido foi reproduzido no Zen 1.28b em um Mac. Não testamos a Netflix. O Zen disse que vídeo protegido não funcionava no 1.27.1b."
+      "h": "2af3a84e8fff",
+      "t": "**Teste seu serviço de streaming antes de mudar.** O Zen reproduziu vídeo protegido em um Mac, mas não testamos a Netflix."
     },
     "rev:zen:note:pinned-tabs-that-stay-put": {
       "h": "bdddf723d1f4",

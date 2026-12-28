@@ -253,12 +253,12 @@
       "t": "Kann ich damit Netflix abspielen?"
     },
     "rev:zen:story:can-it-play-netflix.b[0].t[0]": {
-      "h": "5e444a0d535e",
-      "t": "**Ein geschütztes Testvideo lief in Zen 1.28b auf einem Mac.** Netflix selbst haben wir nicht ausprobiert."
+      "h": "14adc444c6c9",
+      "t": "**Prüfen Sie Netflix vor dem Wechsel.** Wir konnten geschützte Videos in Zen abspielen, haben Netflix selbst aber nicht ausprobiert."
     },
     "rev:zen:story:can-it-play-netflix.b[1].t[0]": {
-      "h": "59f11ced9bf9",
-      "t": "Zwei öffentliche Videos mit Widevine, dem Kopierschutz, den Netflix nutzt, liefen in 1.28b auf einem Mac. In einem konnten wir fünf Minuten vorspringen, das andere lief in 1080p. Laut Zen lief geschütztes Video in 1.27.1b nicht."
+      "h": "5e31e582e702",
+      "t": "Beide Beispielvideos nutzten Widevine, denselben Kopierschutz, den auch Netflix verwendet. Eines davon lief in 1080p."
     },
     "rev:zen:story:links-in-the-right-space.heading": {
       "h": "73d308c17a03",
@@ -281,8 +281,8 @@
       "t": "Sie wählen einen Teil einer Webadresse und den Bereich, in dem passende Links geöffnet werden sollen."
     },
     "rev:zen:story:links-in-the-right-space.b[3].t[0]": {
-      "h": "338d97a472c9",
-      "t": "In Zen 1.28b auf einem Mac wechselte ein Klick auf einen passenden Link auf einer Seite in den gewählten Bereich. Das Öffnen desselben Links von außerhalb von Zen legte in diesem Bereich einen Tab im Hintergrund an. Ein externer Link, der nicht passte, öffnete sich in einem separaten kleinen Fenster."
+      "h": "38fc6c50e765",
+      "t": "Klicken Sie in Zen auf einen passenden Link, um den Bereich zu wechseln. Ein Link aus einer anderen App öffnet sich im Hintergrund im zugewiesenen Bereich. Ein externer Link, der nicht passte, öffnete sich in einem separaten kleinen Fenster."
     },
     "rev:zen:story:links-in-the-right-space.credit[0]": {
       "h": "c707ee4ecc24",
@@ -465,16 +465,16 @@
       "t": "Zen nennt diese Funktion Glance."
     },
     "rev:zen:note:links-that-open-in-the-right-space": {
-      "h": "1e5f562df561",
-      "t": "In Zen 1.28b auf einem Mac wechselte ein Klick auf einen passenden Link in den gewählten Bereich."
+      "h": "7246746a3214",
+      "t": "Klicken Sie auf einen Link, der einer Regel entspricht, und Zen wechselt in den von Ihnen gewählten Bereich."
     },
     "rev:zen:note:change-how-a-site-looks": {
       "h": "858a8781abd2",
       "t": "Zen nennt diese Funktion ebenfalls Boosts."
     },
     "rev:zen:note:netflix-and-other-protected-video": {
-      "h": "621b4bb10576",
-      "t": "Ein geschütztes Testvideo lief in Zen 1.28b auf einem Mac. Netflix selbst haben wir nicht ausprobiert. Laut Zen lief geschütztes Video in 1.27.1b nicht."
+      "h": "2af3a84e8fff",
+      "t": "**Testen Sie Ihren Streaming-Dienst vor dem Wechsel.** Zen spielte geschützte Videos auf einem Mac ab, aber Netflix haben wir nicht geprüft."
     },
     "rev:zen:note:pinned-tabs-that-stay-put": {
       "h": "bdddf723d1f4",

@@ -253,12 +253,12 @@
       "t": "Est-ce qu’il peut lire Netflix ?"
     },
     "rev:zen:story:can-it-play-netflix.b[0].t[0]": {
-      "h": "5e444a0d535e",
-      "t": "**Une vidéo de test protégée a fonctionné dans Zen 1.28b sur un Mac.** Nous n’avons pas essayé Netflix."
+      "h": "14adc444c6c9",
+      "t": "**Vérifiez Netflix avant de changer.** Nous avons pu lire des vidéos protégées dans Zen, mais nous n'avons pas essayé Netflix lui-même."
     },
     "rev:zen:story:can-it-play-netflix.b[1].t[0]": {
-      "h": "59f11ced9bf9",
-      "t": "Deux vidéos publiques utilisant Widevine, la protection anticopie de Netflix, ont fonctionné dans la 1.28b sur un Mac. Dans l’une, nous avons pu avancer de cinq minutes ; l’autre s’est lue en 1080p. Zen indiquait que la vidéo protégée ne fonctionnait pas dans la 1.27.1b."
+      "h": "5e31e582e702",
+      "t": "Les deux vidéos d'exemple utilisaient Widevine, la même protection anticopie que Netflix. L'une d'elles a été lue en 1080p."
     },
     "rev:zen:story:links-in-the-right-space.heading": {
       "h": "73d308c17a03",
@@ -281,8 +281,8 @@
       "t": "Vous choisissez une partie d’une adresse web et l’espace où les liens correspondants doivent s’ouvrir."
     },
     "rev:zen:story:links-in-the-right-space.b[3].t[0]": {
-      "h": "338d97a472c9",
-      "t": "Dans Zen 1.28b sur Mac, cliquer sur un lien correspondant dans une page nous a basculés vers l’espace choisi. Ouvrir le même lien depuis l’extérieur de Zen a placé un onglet dans cet espace en arrière-plan. Un lien externe qui ne correspondait pas s’est ouvert dans une petite fenêtre séparée."
+      "h": "38fc6c50e765",
+      "t": "Cliquez sur un lien correspondant dans Zen pour changer d'espace. Un lien provenant d'une autre application s'ouvre dans l'espace assigné en arrière-plan. Un lien externe qui ne correspondait pas s'est ouvert dans une petite fenêtre séparée."
     },
     "rev:zen:story:links-in-the-right-space.credit[0]": {
       "h": "c707ee4ecc24",
@@ -465,16 +465,16 @@
       "t": "Zen appelle cette fonctionnalité Glance."
     },
     "rev:zen:note:links-that-open-in-the-right-space": {
-      "h": "1e5f562df561",
-      "t": "Dans Zen 1.28b sur Mac, cliquer sur un lien correspondant nous a basculés vers l’espace choisi."
+      "h": "7246746a3214",
+      "t": "Cliquez sur un lien qui correspond à une règle et Zen bascule vers l'espace que vous avez choisi."
     },
     "rev:zen:note:change-how-a-site-looks": {
       "h": "858a8781abd2",
       "t": "Zen appelle aussi cela Boosts."
     },
     "rev:zen:note:netflix-and-other-protected-video": {
-      "h": "621b4bb10576",
-      "t": "Une vidéo de test protégée a fonctionné dans Zen 1.28b sur un Mac. Nous n’avons pas essayé Netflix. Zen indiquait que la vidéo protégée ne fonctionnait pas dans la 1.27.1b."
+      "h": "2af3a84e8fff",
+      "t": "**Testez votre service de streaming avant de changer.** Zen a lu des vidéos protégées sur un Mac, mais nous n'avons pas vérifié Netflix."
     },
     "rev:zen:note:pinned-tabs-that-stay-put": {
       "h": "bdddf723d1f4",

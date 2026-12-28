@@ -73,8 +73,8 @@
       "t": "**Ihre Premiere Pro-Projekte öffnen sich nicht.** Wir fanden auch keinen Weg, eine bearbeitbare Timeline aus Premiere zu importieren."
     },
     "rev:shotcut:v.bad[1]": {
-      "h": "d04e4ebbcf7e",
-      "t": "**Schließen Sie Ihr Projekt, bevor Sie beenden.** Shotcut stürzte in allen 14 Fällen ab, in denen wir mit offenem Projekt beendeten, obwohl unsere gespeicherte Arbeit intakt war, und niemals in 11 Versuchen, in denen wir es zuerst schlossen. Andere berichten von allem, von häufigen Einfrierungen bis zu überhaupt keinen Problemen."
+      "h": "f0b203a6cec6",
+      "t": "**Schließen Sie Ihr Projekt, bevor Sie beenden.** Shotcut stürzte jedes Mal ab, wenn wir mit geöffnetem Projekt beendeten. Unsere gespeicherte Arbeit blieb intakt."
     },
     "rev:shotcut:v.bad[2]": {
       "h": "2b4b56e0d496",
@@ -581,8 +581,8 @@
       "t": "Hardware-Codierung und -Decodierung sind aus, bis du sie einschaltest. Wir haben noch keinen vollständigen Film von Hand bearbeitet, und ein Rezensent berichtete von Rucklern beim Abspielen eines Clips mit Text oder einem Effekt."
     },
     "rev:shotcut:story:timeline-and-filters.b[2].t[0]": {
-      "h": "a39803040115",
-      "t": "**Das Beenden mit geöffnetem Projekt ließ Shotcut in allen 14 Fällen abstürzen.** Das vorherige Schließen des Projekts verhinderte dies in allen 11 Versuchen, und unsere gespeicherte Arbeit war intakt."
+      "h": "75e7eb32381f",
+      "t": "**Shotcut stürzte jedes Mal ab, wenn wir mit geöffnetem Projekt beendeten.** Das vorherige Schließen des Projekts verhinderte den Absturz. Unsere gespeicherte Arbeit blieb intakt."
     },
     "rev:shotcut:story:timeline-and-filters.b[3].t[0]": {
       "h": "347cb643c17c",
