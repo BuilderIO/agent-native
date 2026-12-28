@@ -58,7 +58,7 @@
     },
     "rev:ghostty:v.intro": {
       "h": "082c5656ceaf",
-      "t": "**Wenn ein Befehl in einem langen Log fehlschlägt, wie findest du ihn und gibst ihn weiter?** Warp bietet mehr Hilfe beim Schreiben von Befehlen und beim Teilen der Ergebnisse mit Teamkollegen."
+      "t": "**Wenn ein Befehl in einem langen Log fehlschlägt, wie finden Sie ihn und geben ihn weiter?** Warp bietet mehr Hilfe beim Schreiben von Befehlen und beim Teilen der Ergebnisse mit Teamkollegen."
     },
     "rev:ghostty:v.good[0]": {
       "h": "83a7d15fd1de",
@@ -310,7 +310,7 @@
     },
     "rev:ghostty:story:quick-terminal.heading": {
       "h": "0d27292333db",
-      "t": "Kann Ghostty über deinen anderen Apps eingeblendet werden?"
+      "t": "Kann Ghostty über Ihren anderen Apps eingeblendet werden?"
     },
     "rev:ghostty:story:quick-terminal.b[0].t[0]": {
       "h": "25ab9ee227d3",
@@ -350,7 +350,7 @@
     },
     "rev:ghostty:story:settings.heading": {
       "h": "fefe36712a3e",
-      "t": "Musst du eine Datei bearbeiten, um Ghosttys Einstellungen zu ändern?"
+      "t": "Müssen Sie eine Datei bearbeiten, um Ghosttys Einstellungen zu ändern?"
     },
     "rev:ghostty:story:settings.b[0].t[0]": {
       "h": "f618ef9ee5db",
@@ -426,7 +426,7 @@
     },
     "rev:ghostty:qa[2][1]": {
       "h": "17a5bf3b1098",
-      "t": "**Ja, besonders wenn du Version 1.3.0 oder 1.3.1 verwendest.** Laut den Versionshinweisen von Ghostty behebt Version 1.4 einen Fehler, durch den eine schädliche Terminalausgabe die App zum Absturz bringen und alle Fenster schließen konnte."
+      "t": "**Ja, besonders wenn Sie Version 1.3.0 oder 1.3.1 verwenden.** Laut den Versionshinweisen von Ghostty behebt Version 1.4 einen Fehler, durch den eine schädliche Terminalausgabe die App zum Absturz bringen und alle Fenster schließen konnte."
     },
     "rev:ghostty:qa[2][2]": {
       "h": "f0c017bbe9f0",
@@ -554,7 +554,7 @@
     },
     "rev:ghostty:note:command-blocks": {
       "h": "d0d8cc767242",
-      "t": "Warp fasst jeden Befehl mit seiner Ausgabe in einem Block zusammen, den du filtern oder teilen kannst. In Ghostty kannst du die Ausgabe eines einzelnen Befehls auswählen. Blöcke zum Filtern oder Teilen gibt es dort nicht."
+      "t": "Warp fasst jeden Befehl mit seiner Ausgabe in einem Block zusammen, den Sie filtern oder teilen können. In Ghostty können Sie die Ausgabe eines einzelnen Befehls auswählen. Blöcke zum Filtern oder Teilen gibt es dort nicht."
     },
     "rev:ghostty:note:search-output": {
       "h": "78ab4ae0d6b5",
@@ -574,11 +574,11 @@
     },
     "rev:ghostty:note:finish-alerts": {
       "h": "5eeb23e31e62",
-      "t": "In Ghostty aktivierst du das in der Einstellungsdatei."
+      "t": "In Ghostty aktivieren Sie das in der Einstellungsdatei."
     },
     "rev:ghostty:note:any-shell": {
       "h": "7f573da14509",
-      "t": "Warp führt bash, zsh, fish und PowerShell aus und wechselt zu einer dieser Shells, wenn du eine andere verwendest. Ghostty öffnet sich direkt in deiner Shell."
+      "t": "Warp führt bash, zsh, fish und PowerShell aus und wechselt zu einer dieser Shells, wenn Sie eine andere verwenden. Ghostty öffnet sich direkt in Ihrer Shell."
     },
     "rev:ghostty:note:share-output": {
       "h": "02c3b4d7b5c5",
@@ -586,7 +586,7 @@
     },
     "rev:ghostty:note:hotkey-window": {
       "h": "408b6d3888cc",
-      "t": "Ghostty nennt das quick terminal. Die Tastenkombination kannst du selbst festlegen. Unter Linux funktioniert es nicht mit GNOME oder X11. Bei Warp gibt es auf manchen Linux-Desktops Einschränkungen."
+      "t": "Ghostty nennt das quick terminal. Die Tastenkombination können Sie selbst festlegen. Unter Linux funktioniert es nicht mit GNOME oder X11. Bei Warp gibt es auf manchen Linux-Desktops Einschränkungen."
     },
     "rev:ghostty:note:windows": {
       "h": "7ba61c4b8c8a",
@@ -638,7 +638,7 @@
     },
     "rev:ghostty:story:one-result.b[3].t[0]": {
       "h": "293a079f3f7b",
-      "t": "Warp kann stattdessen einen einzelnen Befehl samt Ergebnis auf einer Webseite anzeigen. Das geht schneller, wenn du oft Ausgaben teilst. Jeder mit dem Link kann sie jedoch lesen. Prüfe deshalb vorher, was darin steht."
+      "t": "Warp kann stattdessen einen einzelnen Befehl samt Ergebnis auf einer Webseite anzeigen. Das geht schneller, wenn Sie oft Ausgaben teilen. Jeder mit dem Link kann sie jedoch lesen. Prüfen Sie deshalb vorher, was darin steht."
     },
     "rev:ghostty:story:one-result.b[1].img[0].alt": {
       "t": "Ghostty 1.4.0-Terminal mit drei synthetischen Befehlen an fieldnotes-Prompts, bei dem nur die drei Ausgabezeilen des zweiten Befehls nach Command-Dreifachklick hervorgehoben sind, während Befehlszeile, Prompts und benachbarte Ausgaben unmarkiert bleiben",
