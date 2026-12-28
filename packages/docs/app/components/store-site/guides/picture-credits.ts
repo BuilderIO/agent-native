@@ -946,6 +946,8 @@ note(
   "/store-preview/guides/graphviz-review/graphviz-exact.webp",
   "/store-preview/guides/drawdb/drawdb-share.mp4",
   "/store-preview/guides/drawdb/drawdb-share.webp",
+  "/store-preview/guides/excalidraw/excalidraw-customer-ready.mp4",
+  "/store-preview/guides/excalidraw/excalidraw-customer-ready.webp",
   "/store-preview/mods/squoosh-presets.mp4",
   "/store-preview/mods/squoosh-presets-result.webp",
   "/store-preview/guides/excalidraw/excalidraw-mermaid-clip.mp4",
