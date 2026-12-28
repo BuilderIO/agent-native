@@ -711,6 +711,10 @@
     "rev:open-webui:story:bring-chats.clip.alt": {
       "h": "0dca92dfbfa4",
       "t": "A tela inicial do Open WebUI onde o caminho Settings, Data Controls, Import Chats importa três conversas sintéticas do ChatGPT, abre Garden watering schedule, e excluir as conversas importadas volta à tela inicial limpa"
+    },
+    "rev:open-webui:story:documents.clip.alt": {
+      "h": "1b42d9af5ef7",
+      "t": "A tela inicial do Open WebUI onde anexar o arquivo sintético garden-handbook.md e digitar When should I water the tomatoes? abre o painel de prévia do documento renderizado ao lado do editor, e remover o arquivo e limpar a entrada restaura a tela inicial limpa"
     }
   }
 }

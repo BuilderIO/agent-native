@@ -103,6 +103,15 @@ export const openWebuiBringChats: StudyClip = {
   alt: "Open WebUI home where the Settings Data Controls Import Chats path imports three synthetic ChatGPT conversations, opening Garden watering schedule, then deleting the imported chats returns to the clean home",
 };
 
+export const openWebuiDocuments: StudyClip = {
+  src: "/store-preview/guides/open-webui/open-webui-documents.mp4?v=86c23bc8b2",
+  poster:
+    "/store-preview/guides/open-webui/open-webui-documents.webp?v=82f8e97b8a",
+  width: 1280,
+  height: 800,
+  alt: "Open WebUI home where attaching the synthetic garden-handbook.md file and typing When should I water the tomatoes? opens the rendered document preview pane beside the composer, then removing the file and clearing the input restores the clean home",
+};
+
 export const hyperframesFilm: StudyClip = {
   src: "/store-preview/apps/hyperframes-clip.mp4?v=82292a3368",
   poster: "/store-preview/apps/hyperframes-clip.webp?v=e45d350d90",

@@ -711,6 +711,10 @@
     "rev:open-webui:story:bring-chats.clip.alt": {
       "h": "0dca92dfbfa4",
       "t": "الشاشة الرئيسية في Open WebUI حيث يستورد مسار Settings ثم Data Controls ثم Import Chats ثلاث محادثات ChatGPT اصطناعية، ويفتح Garden watering schedule، ثم تعيد إزالة المحادثات المستوردة الشاشة الرئيسية النظيفة"
+    },
+    "rev:open-webui:story:documents.clip.alt": {
+      "h": "1b42d9af5ef7",
+      "t": "الشاشة الرئيسية في Open WebUI حيث يفتح إرفاق الملف الاصطناعي garden-handbook.md وكتابة When should I water the tomatoes? لوحة معاينة المستند المعروضة بجانب المؤلف، ثم تعيد إزالة الملف ومسح الإدخال الشاشة الرئيسية النظيفة"
     }
   }
 }

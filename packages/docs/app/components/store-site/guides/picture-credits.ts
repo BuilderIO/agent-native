@@ -908,6 +908,8 @@ note(
   "/store-preview/guides/stackedit/stackedit-sync-in-stackedit.webp",
   "/store-preview/guides/excalidraw/excalidraw-many-drawings.mp4",
   "/store-preview/guides/excalidraw/excalidraw-many-drawings.webp",
+  "/store-preview/guides/open-webui/open-webui-documents.mp4",
+  "/store-preview/guides/open-webui/open-webui-documents.webp",
   "/store-preview/mods/squoosh-presets.mp4",
   "/store-preview/mods/squoosh-presets-result.webp",
   "/store-preview/guides/excalidraw/excalidraw-mermaid-clip.mp4",
