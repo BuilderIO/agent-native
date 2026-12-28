@@ -235,7 +235,7 @@ export const cadcraft: AppGuide = {
     "formatted-notes":
       "You can’t preview final tab, indent or column placement while typing.",
     "linked-tables":
-      "Desktop links CSV files only; you can’t link an Excel cell range or write changes back.",
+      "We could create a table in the version you install here, but Data Link wouldn’t let us choose a CSV file. The separate desktop app links CSV files only. You can’t link an Excel cell range or write changes back.",
     "plot-styles":
       "Monochrome plotting turned our cyan hatch black in a one-page PDF, but CADCraft can’t import AutoCAD’s binary CTB or STB files.",
     "path-arrays":
