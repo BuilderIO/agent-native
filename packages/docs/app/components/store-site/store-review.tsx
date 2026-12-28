@@ -262,7 +262,7 @@ function ReviewContent({
     <FileCompatibility
       {...compatibility}
       switching={switching}
-      score={gradeFor("Compatibility")}
+      score={switchingFirst ? undefined : gradeFor("Compatibility")}
     />
   );
   return (
