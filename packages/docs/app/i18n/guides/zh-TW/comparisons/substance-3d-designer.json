@@ -329,8 +329,8 @@
       "t": "Substance 3D Designer 中的石材質，呈現為相連區塊、圓柱體上的材質和扁平圖片"
     },
     "orig:substance-3d-designer:perf.summary": {
-      "h": "0c0012a9614c",
-      "t": "**在 Mac 上，Material Maker 開啟節點圖和顯示修改結果最快。** Designer 儲存三張貼圖用時不到一秒，MaterialCraft 約兩秒，Material Maker 約十一秒。"
+      "h": "89fdb46196e6",
+      "t": "**在 Mac 上，Material Maker 開啟節點圖和顯示修改結果最快。** Designer 儲存三張貼圖用時不到一秒，MaterialCraft 約兩秒，Material Maker 約十一秒。\n\n我們計時測試的是 MaterialCraft 0.5.0 Mac 應用程式。Get 開啟的是同樣為 0.5.0 的網頁版，我們尚未在這台 Mac 上對網頁版進行計時測試。"
     },
     "orig:substance-3d-designer:perf.scope": {
       "h": "954b97b45b2a",
@@ -457,8 +457,8 @@
       "t": "GitHub, 2026"
     },
     "cmp:substance-3d-designer:trial.summary": {
-      "h": "0c0012a9614c",
-      "t": "**在 Mac 上，Material Maker 開啟節點圖和顯示修改結果最快。** Designer 儲存三張貼圖用時不到一秒，MaterialCraft 約兩秒，Material Maker 約十一秒。"
+      "h": "89fdb46196e6",
+      "t": "**在 Mac 上，Material Maker 開啟節點圖和顯示修改結果最快。** Designer 儲存三張貼圖用時不到一秒，MaterialCraft 約兩秒，Material Maker 約十一秒。\n\n我們計時測試的是 MaterialCraft 0.5.0 Mac 應用程式。Get 開啟的是同樣為 0.5.0 的網頁版，我們尚未在這台 Mac 上對網頁版進行計時測試。"
     },
     "cmp:substance-3d-designer:trial.method": {
       "h": "af0fcd11525d",

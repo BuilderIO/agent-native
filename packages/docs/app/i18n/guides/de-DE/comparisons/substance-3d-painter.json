@@ -405,8 +405,8 @@
       "t": "Eine grüne Malmaschine mit Farbtöpfen in Substance 3D Painter, links Materialien und rechts Ebenen"
     },
     "orig:substance-3d-painter:perf.summary": {
-      "h": "5e9fccb99d23",
-      "t": "**TextureCraft hat ein Projekt schneller angelegt und dessen Maps schneller gebacken als Substance 3D Painter.** Painter exportierte die Texturen in etwa der halben Zeit."
+      "h": "3f35c6417dbc",
+      "t": "**TextureCraft hat ein Projekt schneller angelegt und dessen Maps schneller gebacken als Substance 3D Painter.** Painter exportierte die Texturen in etwa der halben Zeit.\n\nWir haben die Mac-App TextureCraft 0.7.4 gemessen. Get öffnet die Web-Version 0.7.3, die wir noch nicht gemessen haben."
     },
     "orig:substance-3d-painter:perf.scope": {
       "h": "9da785302ae0",
@@ -521,8 +521,8 @@
       "t": "**Kinderkrankheiten einer frühen Version.** Ein Nutzer fand wichtige Pinselregler nur schwer, ein anderer erlebte Startabstürze unter Windows, bevor ein späteres Update eine verdächtige Speicherprüfung entfernte."
     },
     "cmp:substance-3d-painter:trial.summary": {
-      "h": "5e9fccb99d23",
-      "t": "**TextureCraft hat ein Projekt schneller angelegt und dessen Maps schneller gebacken als Substance 3D Painter.** Painter exportierte die Texturen in etwa der halben Zeit."
+      "h": "3f35c6417dbc",
+      "t": "**TextureCraft hat ein Projekt schneller angelegt und dessen Maps schneller gebacken als Substance 3D Painter.** Painter exportierte die Texturen in etwa der halben Zeit.\n\nWir haben die Mac-App TextureCraft 0.7.4 gemessen. Get öffnet die Web-Version 0.7.3, die wir noch nicht gemessen haben."
     },
     "cmp:substance-3d-painter:trial.method": {
       "h": "9305d5f3d94f",
