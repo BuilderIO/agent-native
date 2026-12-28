@@ -439,6 +439,10 @@
     "rev:openslide:story:share-the-deck.b[2].img[0].alt": {
       "h": "1b6b90bba488",
       "t": "Open Slide 匯出的簡報，在 PowerPoint 中開啟，並選取其 SCIENCE 文字方塊以進行編輯"
+    },
+    "rev:openslide:perf": {
+      "h": "e1a4f2ab86b2",
+      "t": "**最早把 465 張投影片的簡報做成 PDF 的是 PowerPoint。** PowerPoint 花了幾秒，Open Slide 約九秒，DeckCraft 網頁版將近四分鐘。DeckCraft 儲存 PowerPoint 檔案比 PowerPoint 稍早，而 PowerPoint 最先開啟簡報。"
     }
   }
 }

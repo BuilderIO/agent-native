@@ -1,9 +1,11 @@
 import { openslideNotes } from "../clips";
+import { powerpointPerformance } from "../powerpoint-performance";
 import type { AppGuide } from "../types";
 import { creditParts, libraryOfCongress } from "../works";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const openslide: AppGuide = {
+  performance: powerpointPerformance.summary,
   id: "openslide",
   name: "Open Slide",
   path: "/apps/reviews/openslide/",

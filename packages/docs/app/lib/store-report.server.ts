@@ -361,11 +361,6 @@ function sharedSpeed(slug: string, name: string, reviewId?: string) {
       source: "outlook",
       note: `Thunderbird got its speed letter in our test with MailCraft. ${slug === "gmail" ? "Gmail" : "Superhuman"} wasn’t in that test.`,
     };
-  if (slug === "powerpoint" && name === "Open Slide")
-    return {
-      source: "pitch",
-      note: "This speed letter comes from timing Open Slide against Pitch and DeckCraft, not PowerPoint.",
-    };
   if (slug === "google-sheets" && name === "GridCraft")
     return {
       source: "excel",

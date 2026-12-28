@@ -439,6 +439,10 @@
     "rev:openslide:story:share-the-deck.b[2].img[0].alt": {
       "h": "1b6b90bba488",
       "t": "مجموعة الشرائح التي صدّرها Open Slide، مفتوحة في PowerPoint مع تحديد مربع نص SCIENCE الخاص بها للتحرير"
+    },
+    "rev:openslide:perf": {
+      "h": "e1a4f2ab86b2",
+      "t": "**كان PowerPoint أول من أنشأ ملف PDF لعرض من 465 شريحة.** استغرق بضع ثوانٍ، وOpen Slide نحو تسع، وإصدار الويب من DeckCraft قرابة أربع دقائق. وحفظ DeckCraft ملف PowerPoint قبل PowerPoint بقليل، وفتح PowerPoint العرض أولًا."
     }
   }
 }
