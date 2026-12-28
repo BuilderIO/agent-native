@@ -2012,8 +2012,9 @@ it("pins every generated separate-tests note across comparisons and reviews and 
     // oracle-change: The OSS edition retains its separate December 24 test.
     "vs-code":
       "You can compare the December 27 grades for VS Code, Cursor and Zed directly. VS Code (OSS) keeps its December 24 grade, which covers different files and jobs.",
+    // oracle-change: Helio and openDAW were retimed on a Mac on December 27.
     "ableton-live":
-      "Ableton Live’s and openDAW’s speed grades compare them on a Mac with 16 audio tracks. Helio’s grade compares it with openDAW on MIDI jobs on Linux.",
+      "Ableton Live’s and openDAW’s speed grades compare them on a Mac with 16 audio tracks. Helio’s grade compares it with openDAW on MIDI jobs on a Mac.",
     // oracle-change: Conductor and T3 Code have their own test, and Emdash keeps the one with T3 Code.
     conductor:
       "Speed grades here come from two tests. T3 Code ran in both, and we used it to put Emdash on the same scale as the Conductor test. This assumes Emdash and T3 Code would differ by as much on those jobs.",

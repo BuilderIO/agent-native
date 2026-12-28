@@ -103,10 +103,11 @@ it("keeps grade caveats visible while moving version numbers inside Show all tim
   expect(visible).toContain("Opening the note editor counts");
   expect(visible).not.toContain("on Linux without a graphics card");
   expect(visible).not.toContain("3.18");
-  expect(visible).not.toContain("159.0.8154.112");
-  expect(details).toContain("on Linux without a graphics card");
+  expect(visible).not.toContain("159.0.8154.113");
+  // oracle-change: Helio and openDAW were retimed on a Mac on December 27.
+  expect(details).toContain("on a Mac, on the same MIDI file");
   expect(details).toContain("3.18");
-  expect(details).toContain("159.0.8154.112");
+  expect(details).toContain("159.0.8154.113");
 });
 
 it("keeps timed-version details in the method/how-we-tested blocks of Markdown pages", () => {
