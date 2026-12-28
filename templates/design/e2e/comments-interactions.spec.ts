@@ -315,7 +315,9 @@ for (const { width, xPct } of [
     const card = page.locator(
       "[data-review-thread-card]:has([data-review-reply-input])",
     );
+    await expect(page.locator("[data-design-comments-panel]")).toBeHidden();
     const reply = card.locator("[data-review-reply-input]");
+    await reply.click({ trial: true });
     await expect(card).toBeInViewport({ ratio: 1 });
     await expect(reply).toBeInViewport({ ratio: 1 });
     await testInfo.attach("open-thread", {
@@ -335,7 +337,7 @@ for (const { width, xPct } of [
     await page.setViewportSize({ width, height: 360 });
     const frame = card.locator("..");
     const submit = card.getByRole("button", { name: "Reply", exact: true });
-    await submit.scrollIntoViewIfNeeded();
+    await submit.click({ trial: true });
     await expect(submit).toBeInViewport({ ratio: 1 });
     expect(
       await frame.evaluate(
