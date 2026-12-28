@@ -501,8 +501,8 @@
       "t": "サイドバーにScheduling、Meet with、My calendarsを表示し、イベントパネルにFind a new timeを表示し、重なる会議に対して1 PMと2 PMを提案するオプションのConflict Previewモッドがある、Agent-Native Calendarの合成された週間"
     },
     "rev:calendar:story:week-planning.clip.alt": {
-      "h": "cf01c54ab7d3",
-      "t": "合成 Orchid と Seed イベントの週を表示する Agent-Native Calendar ウェブ週間表示で、D が12月28日の日表示を開き W が週に戻し、Command-K で Orchid 30 を検索すると週グリッド上にイベント検索が表示され、Escape で週に戻ります"
+      "h": "5e64d4eab2a2",
+      "t": "Agent-Native Calendar で、週グリッドの上に「Orchid 30」の検索が開きます。検索を閉じると、同じ週が再び表示されます。"
     }
   }
 }
