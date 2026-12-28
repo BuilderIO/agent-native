@@ -1488,7 +1488,7 @@ it.each([
   ["photoshop", ["photocraft", "compositor"]],
   ["capcut", ["filmcraft", "shotcut", "kdenlive"]],
   ["premiere-pro", ["filmcraft"]],
-  ["final-cut-pro", ["filmcraft"]],
+  // oracle-change: Final Cut Pro’s page now times FilmCraft itself, so it has no borrowed note.
 ] as const)(
   "keeps %s speed grades with their translated limits",
   async (slug, ids) => {
