@@ -5,6 +5,13 @@ import {
   guideScore,
 } from "../../lib/alternatives-pages.server";
 import { buildReviewPages } from "../../lib/store-review.server";
+import {
+  walkAlternativesGuide,
+  walkAppGuide,
+  walkGuideData,
+  walkOriginalGuide,
+} from "../../lib/guides-i18n-walk";
+import { groups } from "./guides/groups";
 import { SITE_URL } from "../../seo";
 import baseline from "./guide-wording-baseline.json";
 import { reviews } from "./guides";
@@ -12,7 +19,14 @@ import { guideData } from "./guides/comparisons";
 
 // A finding can start with "we found" or "in our tests". Look for the
 // procedure and lab details, not the author's point of view.
+// Replaying three actions or undoing the last one doesn't say what survived.
+const actionLog = [
+  /\bwe (?:opened|created|added|copied|moved|edited|selected|changed|saved|imported)\b.{0,90}, (?:then )?(?:moved|added|edited|changed|copied|renamed|selected|saved|closed|deleted)\b.{0,60}\band (?:then )?(?:undid|deleted|moved|closed|reopened|saved|exported|renamed|removed) (?:it|them|(?:the|our|that) [\w-]+)(?: again)?[.!]?$/i,
+  /\bwe (?:could )?(?:move|moved|change|changed|edit|edited)\b.{0,70}\band (?:then )?(?:undid|reversed) (?:the|that|our) (?:move|change|edit)[.!]?$/i,
+  /\bwe could move (?:a|one|the) [\w-]+ in (?:an?|one|the) [\w -]+ opened in [\w -]+[.!]?$/i,
+];
 const labDetails = [
+  ...actionLog,
   /\b(?:we (?:also |only )?(?:timed|tested(?! ourselves)|measured|ran (?:the|a|an|our|each|both|three|[0-9]+)|clicked|dragged|typed|enlarged|graded|counted)|(?:tested|timed) (?:on|with|against|here|separately)|(?:a|the) separate (?:test|check))\b/i,
   /\b(?:\d+(?:\.\d+)?\s*(?:ms|milliseconds?)|\d+\.\d+ seconds?|(?:took|in|after) \d+ seconds?)\b/i,
   /\b\d+ (?:runs?|trials?|rounds?|samples?|repetitions?)\b/i,
@@ -67,6 +81,10 @@ function findings(markdown: string) {
 it("keeps findings in the guide and lab detail in the method", () => {
   for (const text of [
     "We clicked Undo twice.",
+    "We opened one directly, moved a hut and undid the move.",
+    "We opened the original .ai file, moved one hut and undid the move.",
+    "We could move a hut in an Illustrator drawing opened in VectorCraft.",
+    "We created a folder, renamed it and deleted it.",
     "It took 1.25 seconds.",
     "On a rented M4, the file opened.",
     "The median of 5 runs was lower.",
@@ -86,12 +104,39 @@ it("keeps findings in the guide and lab detail in the method", () => {
     "## Grades\n16 of 19 files opened.",
     "- Open file · Preview · 12.4 ms",
     "We ran into trouble with tables.",
+    "We could move a group of shapes without moving the rest of the drawing.",
+    "We opened the file, moved the logo and found the text was still editable.",
+    "We opened the file and all the layers were missing.",
+    "We opened the file, moved the logo and saved it without losing the layers.",
+    "Undo restored the text but left the formatting broken.",
     "She said “We clicked twice. We timed it.”",
     "## Development\nUpdates in 7 of 12 months.",
     "## How we tested\nWe measured performance.",
     "| Photos | 16 of 19 |",
   ])
     expect(findings(text)).toEqual([]);
+});
+
+// Markdown omits parts of the page, including some openings and captions.
+// Walk the same text as the localized pages, leaving quotes and methods alone.
+it("keeps action logs out of reader-facing guide copy", () => {
+  const logs: string[] = [];
+  function check(key: string, text: string) {
+    if (!/(?:[:.]method\b|\.q\[|\.dn\[|\.alt$)/.test(key)) {
+      for (const sentence of text.replaceAll("**", "").split(/(?<=[.?!])\s+/)) {
+        if (actionLog.some((pattern) => pattern.test(sentence)))
+          logs.push(key + " " + sentence);
+      }
+    }
+    return text;
+  }
+  for (const group of groups) {
+    for (const page of group.alternatives) walkAlternativesGuide(page, check);
+    for (const page of group.comparisons) walkGuideData(page, check);
+    for (const page of group.reviews) walkAppGuide(page, check);
+    for (const page of group.originals) walkOriginalGuide(page, check);
+  }
+  expect(logs).toEqual([]);
 });
 
 it("rejects new test-log sentences in reviews and comparisons", () => {
