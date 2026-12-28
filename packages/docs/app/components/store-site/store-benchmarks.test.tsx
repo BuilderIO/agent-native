@@ -291,6 +291,15 @@ it("explains a borderline speed grade and an ungraded report count when you sele
     </Ranking>,
   );
   const page = view.container.textContent;
+  const feedback = Array.from(view.container.querySelectorAll("tbody tr"))
+    .map(
+      (row) =>
+        row.children.item(3 + benchmarkFields.indexOf("User feedback"))
+          ?.textContent,
+    )
+    .find((text) => text?.includes("Only 2 public reviews so far"));
+  expect(feedback).toContain("Too few reports");
+  expect(feedback).toContain("2 firsthand reports. A grade needs 3.");
   expect(page).toContain(
     "This grade is borderline. The score runs from 89 to 91 with one round left out.",
   );
@@ -316,7 +325,11 @@ it("opens the reason for MAZANOKE’s speed grade from its letter", () => {
   const reason =
     "MAZANOKE finished all three jobs fastest and produced the largest compressed JPEGs.";
   expect(row?.textContent).toContain(reason);
+  // oracle-change: Compact rows replace the duplicate phone details and the 80% filter is retired.
   expect(row?.querySelector("details")).toBeNull();
+  expect(
+    row?.cells.item(3 + benchmarkFields.indexOf("Performance"))?.textContent,
+  ).toContain(reason);
 });
 
 it("labels separate opening grades outside Overall", () => {
@@ -426,6 +439,30 @@ it("links each app in a single row and keeps grade explanations in the desktop c
   expect(below("Zed")?.querySelector("th a")?.getAttribute("href")).toBe(
     "/apps/reviews/zed/",
   );
+  const row = below("Excalidraw");
+  if (!row) throw new Error("Missing Excalidraw ranking");
+  expect(row.querySelectorAll("th a[href]")).toHaveLength(1);
+  expect(row.querySelector("th a")?.getAttribute("href")).toBe(
+    "/apps/reviews/excalidraw/",
+  );
+  expect(row.querySelector("th [aria-expanded]")).toBeNull();
+  expect(row.cells.item(2)?.querySelector("a, button")).toBeNull();
+  const grades = Array.from(row.cells).slice(3);
+  expect(grades).toHaveLength(benchmarkFields.length);
+  for (const cell of grades) {
+    expect(cell.classList.contains("hidden")).toBe(true);
+    expect(cell.classList.contains("lg:table-cell")).toBe(true);
+  }
+  const zed = rows.find(({ app }) => app === "Zed");
+  if (!zed || zed.performance == null)
+    throw new Error("Missing Zed performance");
+  const zedCells = below("Zed")?.cells;
+  expect(
+    zedCells?.item(3 + benchmarkFields.indexOf("Performance"))?.textContent,
+  ).toContain(letterGrade(zed.performance) + display(zed.performance));
+  expect(
+    zedCells?.item(3 + benchmarkFields.indexOf("User feedback"))?.textContent,
+  ).toContain(zed.reports + " reports");
   // A written reason shows for every other missing grade too.
   let explained = 0;
   const { ranked } = rankApps(rows, defaults);
