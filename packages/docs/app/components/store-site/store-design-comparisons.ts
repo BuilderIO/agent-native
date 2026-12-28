@@ -106,10 +106,6 @@ export const compositorSlides: [WorkspaceSlide, ...WorkspaceSlide[]] = [
     caption: "All five layers remain separate.", // i18n-ignore: Screenshot caption for the English review.
   },
   {
-    src: "/store-preview/samples/riviera-compositor-sun.webp",
-    alt: "Compositor with the sun moved to the left behind the Riviera coastline",
-  },
-  {
     src: "/store-preview/samples/lake-compositor.webp",
     alt: "The alpine lake photograph open in Compositor with the toolbar and Layers panel visible",
   },
