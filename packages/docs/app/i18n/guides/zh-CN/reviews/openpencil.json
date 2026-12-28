@@ -152,10 +152,6 @@
       "h": "c6cd6f6d03d4",
       "t": "和 Agent-Native 版本的设置。我们没有测试实时编辑或 AI 聊天。"
     },
-    "rev:openpencil:method[7][0]": {
-      "h": "e2f0698615e4",
-      "t": "开发评分是指自首次发布以来，有公开版本的完整自然月占比，最多统计最近 12 个月。OpenPencil 于 March 1, 2026 首次发布，6 月和 7 月没有发布版本。"
-    },
     "rev:openpencil:compat.heading": {
       "h": "9286d9b4a3c7",
       "t": "队友能在 Figma 中继续处理这个文件吗？"

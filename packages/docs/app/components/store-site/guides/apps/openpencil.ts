@@ -171,9 +171,6 @@ export const openpencil: AppGuide = {
       },
       " and the Agent-Native version’s settings. We didn’t test live editing or the AI chat.",
     ],
-    [
-      "Development is the share of full calendar months with a public release since the first one, counting at most the last 12. OpenPencil first came out on March 1, 2026, and had no release in June or July.",
-    ],
   ],
   original: "figma",
   stories: [

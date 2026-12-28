@@ -101,10 +101,6 @@
       "t": "Comparamos las apps que gestionan el trabajo. No evaluamos el código que escriben los agentes conectados."
     },
     "rev:t3:method[3][0]": {
-      "h": "5983a6ff6e29",
-      "t": "Para Desarrollo, revisamos las versiones fechadas entre diciembre de 2025 y noviembre de 2026. Solo contamos los meses completos posteriores al lanzamiento inicial de cada app."
-    },
-    "rev:t3:method[4][0]": {
       "h": "5b5f1a15c9da",
       "t": "Un modelo Claude redactó este análisis, un modelo GPT lo editó y los modelos Gemini y Muse ayudaron a clasificar las opiniones de los usuarios. Conductor ahora forma parte de Meta, que también desarrolla Muse, y Anthropic, Google y OpenAI tienen sus propias apps para ejecutar agentes de programación."
     },

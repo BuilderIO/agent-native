@@ -8,7 +8,6 @@ import { benchmarkHref, connections } from "./benchmark-pages";
 import { outsideApp, reviewFor } from "./guides";
 import { fewReports } from "./store-community-data";
 import { storeApps } from "./store-content";
-import { partialReleaseNote } from "./store-development";
 import { Grade, display, gradeStatusLabel } from "./store-grade";
 import { GradeLink } from "./store-grade-preview";
 import { missingReason, type GradeReasons } from "./store-grade-reasons";
@@ -62,7 +61,7 @@ const text = {
   noScore: "No score",
   compared: "Compared with ",
   months:
-    "Development is the share of recent months with a release. Each app’s page shows its months.",
+    "Development measures how much real work landed recently and how steadily. Each app’s page shows the counts.",
   overall: "{{n}} overall",
   testedMeans:
     "Apps enter the rankings once we've tested at least " +
@@ -500,13 +499,11 @@ function gradeCell(r: Listed, { field, i }: (typeof everyColumn)[number]) {
       : value === null
         ? r.reasons?.[field as keyof GradeReasons]
         : undefined;
-  const partial =
-    field === development ? partialReleaseNote(r.project?.releases) : undefined;
   const fileStatus = r.reasons?.Compatibility?.status;
   const status =
     value !== null
       ? undefined
-      : files?.note || partial
+      : files?.note
         ? text.counted
         : field === "Compatibility"
           ? !r.compares
@@ -537,7 +534,6 @@ function gradeCell(r: Listed, { field, i }: (typeof everyColumn)[number]) {
             r.performanceNote,
           ]
         : [
-            partial,
             reason?.sentence ??
               (field === "User feedback" && value === null && fewReports),
           ];

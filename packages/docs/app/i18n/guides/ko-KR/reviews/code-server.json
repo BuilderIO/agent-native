@@ -45,8 +45,8 @@
       "t": "**Agent-Native 안에서 편집기를 맞춤 설정하고 싶다면 VS Code (OSS)를 사용해 보세요.**\n\n**Pylance나 Microsoft의 C# 또는 C++ 도구에 의존한다면 VS Code를 유지하세요.** 노트북과 태블릿에서 하나의 프로젝트를 사용하려면 code-server를 직접 호스팅할 수 있습니다."
     },
     "rev:code-server:feedback": {
-      "h": "ecf2710c495b",
-      "t": "프로젝트 문서와 공개 코드, Open VSX 목록을 확인했습니다. AI 서비스에는 로그인하지 않았습니다.\n\n개발은 2025년 12월부터 2026년 11월까지 날짜가 표시된 공개 릴리스가 나온 개월 수를 기준으로 합니다."
+      "h": "0cbaa5fff18f",
+      "t": "프로젝트 문서와 공개 코드, Open VSX 목록을 확인했습니다. AI 서비스에는 로그인하지 않았습니다."
     },
     "rev:code-server:desc": {
       "h": "c11ccdb86d89",

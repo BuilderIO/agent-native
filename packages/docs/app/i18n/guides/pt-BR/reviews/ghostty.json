@@ -49,8 +49,8 @@
       "t": "**Troque para o Ghostty se você vive desativando os extras do Warp.** Ele é ideal para quem conhece o próprio shell, trabalha principalmente em um Mac e não se importa em executar um agente de programação, como o Claude Code, em uma janela simples.\n\nSe você usa Linux, pense em quantas vezes reabre uma janela cheia de painéis.\n\n**Continue com o Warp se você depende da caixa de texto dele**, compartilha resultados com colegas de equipe ou usa Windows."
     },
     "rev:ghostty:activity": {
-      "h": "30df9c2c12f0",
-      "t": "**O código do Ghostty mudou todos os meses de junho a novembro de 2026.** Mas, até novembro, houve atualizações estáveis em apenas dois meses do ano: março e outubro. Por isso, a nota de Desenvolvimento é baixa."
+      "h": "0e1fc67bf253",
+      "t": "**O código do Ghostty mudou todos os meses de junho a novembro de 2026.** Por isso, a nota de Desenvolvimento é baixa."
     },
     "rev:ghostty:desc": {
       "h": "1532235a59d7",
@@ -109,14 +109,10 @@
       "t": "Em dezembro de 2026, comparamos o Ghostty 1.4.0 em um Mac com M2 Pro ao Warp Stable. No Ghostty, usamos a busca, os painéis divididos e a paleta de comandos por conta própria.\n\nOs outros recursos do Ghostty, tudo sobre Linux e tudo sobre o Warp, exceto a velocidade, vêm da documentação de cada fabricante e de quem usa esses apps. Cronometramos os dois terminais em um Mac."
     },
     "rev:ghostty:method[1][0]": {
-      "h": "2097f8a6aa28",
-      "t": "Para Desenvolvimento, contamos os meses com lançamentos públicos datados entre dezembro de 2025 e novembro de 2026. O Warp teve lançamentos nos doze meses.\n\nAs versões de teste do Ghostty não contam."
-    },
-    "rev:ghostty:method[2][0]": {
       "h": "e28cebe6a0ef",
       "t": "A Agent-Native, que publica esta avaliação, também cria o mod Suggest commands."
     },
-    "rev:ghostty:method[3][0]": {
+    "rev:ghostty:method[2][0]": {
       "h": "1ae75edbcf4d",
       "t": "Um modelo Claude escreveu esta avaliação, um modelo GPT a editou, e modelos Gemini e Muse ajudaram a organizar as avaliações dos usuários. Seus fabricantes, Anthropic, OpenAI, Google e Meta, todos criam agentes de programação que concorrem com o do Warp."
     },

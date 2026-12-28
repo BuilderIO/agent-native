@@ -134,13 +134,6 @@ export const photocraft: AppGuide = {
       },
       ". We haven’t reproduced them ourselves.",
     ],
-    [
-      "We count months with a dated release over the past 12 full months, starting with the first full month the app was available. PhotoCraft has had only one so far, November 2026. An app with fewer than six also needs two public updates after its first release, at least two weeks apart. ",
-      {
-        text: "PhotoCraft releases",
-        href: "https://github.com/storytold/photocraft/releases",
-      },
-    ],
     ["PhotoCraft’s Compatibility grade covers 19 published templates."],
     [
       "In PhotoCraft for Mac, one click left much of the background around the owl. Drawing a box helped, but we still had to clean up the edges.",
@@ -152,8 +145,7 @@ export const photocraft: AppGuide = {
   credits: [
     { text: "The hue and brightness clips show the version available here." },
   ],
-  activity:
-    "The activity chart includes automated code changes. **It doesn’t tell you how many new features shipped.**",
+  activity: "**It doesn’t tell you how many new features shipped.**",
   original: "photoshop",
   reports: [photoshopReports],
   stories: [

@@ -109,7 +109,7 @@ export const designcraft: AppGuide = {
   original: "indesign",
   studies: {},
   activity:
-    "DesignCraft shipped an update in November, **the only full month behind its A**. It’s too early to know whether updates will keep coming every month.",
+    "It’s too early to know whether updates will keep coming every month.",
   stories: [
     {
       kind: "story",

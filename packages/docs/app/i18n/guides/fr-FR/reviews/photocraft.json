@@ -53,8 +53,8 @@
       "t": "**PhotoCraft fonctionne bien comme second éditeur PSD pour des projets personnels.** Il est en alpha précoce, et les utilisateurs signalent des plantages pendant l’édition.\n\n**Gardez Photoshop pour les plugins, des détourages propres, Generative Fill ou des objets dynamiques déformés.** Notre image de remplacement a perdu la déformation et est ressortie plate."
     },
     "rev:photocraft:activity": {
-      "h": "fe7af1f4f9a4",
-      "t": "Le graphique d’activité inclut les modifications de code automatisées. **Il ne vous indique pas combien de nouvelles fonctionnalités ont été publiées.**"
+      "h": "8e5bdf03d487",
+      "t": "**Il ne vous indique pas combien de nouvelles fonctionnalités ont été publiées.**"
     },
     "rev:photocraft:desc": {
       "h": "08f769c42f0a",
@@ -181,22 +181,14 @@
       "t": ". Nous n’avons pas reproduit ces problèmes nous-mêmes."
     },
     "rev:photocraft:method[8][0]": {
-      "h": "44d93ce0c6cd",
-      "t": "Nous comptons les mois avec une version datée publiée au cours des 12 derniers mois complets, à partir du premier mois complet de disponibilité de l’application. PhotoCraft n’en a connu qu’un seul jusqu’ici, novembre 2026. Une application qui en compte moins de six doit aussi avoir reçu deux mises à jour publiques après sa première version, espacées d’au moins deux semaines. "
-    },
-    "rev:photocraft:method[8][1]": {
-      "h": "91cba5ac5c49",
-      "t": "Versions de PhotoCraft"
-    },
-    "rev:photocraft:method[9][0]": {
       "h": "69db6b40e753",
       "t": "La note de compatibilité de PhotoCraft porte sur 19 modèles publiés."
     },
-    "rev:photocraft:method[10][0]": {
+    "rev:photocraft:method[9][0]": {
       "h": "88228928ff72",
       "t": "Dans PhotoCraft pour Mac, un clic a laissé une grande partie de l’arrière-plan autour du hibou. Tracer un cadre a aidé, mais nous avons quand même dû nettoyer les bords."
     },
-    "rev:photocraft:method[11][0]": {
+    "rev:photocraft:method[10][0]": {
       "h": "959e3228a011",
       "t": "Image Photoshop : le titre est une image dans ce fichier. Pour en changer le texte, il faut donc remplacer le lettrage."
     },

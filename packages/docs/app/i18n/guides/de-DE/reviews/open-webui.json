@@ -105,8 +105,8 @@
       "t": "Wir haben geprüft, welche Funktionen die Apps bieten. Die Qualität einer Antwort hängt vom gewählten Modell ab."
     },
     "rev:open-webui:method[3][0]": {
-      "h": "452183266835",
-      "t": "Das Aktivitätsdiagramm zählt Codeänderungen. Bei der Entwicklungsbewertung zählen Monate mit einem datierten App-Release."
+      "h": "d1a5366dce5b",
+      "t": "Das Aktivitätsdiagramm zählt Codeänderungen."
     },
     "rev:open-webui:method[4][0]": {
       "h": "03e9926f9894",

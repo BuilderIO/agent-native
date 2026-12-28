@@ -101,10 +101,6 @@
       "t": "Wir haben die Apps verglichen, die die Arbeit verwalten. Den von den verbundenen Agenten geschriebenen Code haben wir nicht bewertet."
     },
     "rev:t3:method[3][0]": {
-      "h": "5983a6ff6e29",
-      "t": "Für Entwicklung haben wir datierte Veröffentlichungen von Dezember 2025 bis November 2026 geprüft. Gezählt haben wir nur volle Monate nach der ersten Veröffentlichung jeder App."
-    },
-    "rev:t3:method[4][0]": {
       "h": "5b5f1a15c9da",
       "t": "Ein Claude-Modell hat diesen Test verfasst, ein GPT-Modell hat ihn bearbeitet, und Gemini- und Muse-Modelle haben beim Sortieren der Nutzerbewertungen geholfen. Conductor gehört inzwischen zu Meta, das auch Muse entwickelt. Anthropic, Google und OpenAI haben eigene Apps zum Ausführen von Coding-Agenten."
     },

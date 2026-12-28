@@ -101,10 +101,6 @@
       "t": "Nous avons comparé les applications qui gèrent le travail. Nous n’avons pas évalué le code écrit par les agents que vous connectez."
     },
     "rev:t3:method[3][0]": {
-      "h": "5983a6ff6e29",
-      "t": "Pour le Développement, nous avons vérifié les versions datées de décembre 2025 à novembre 2026. Nous avons compté uniquement les mois complets suivant la première version de chaque application."
-    },
-    "rev:t3:method[4][0]": {
       "h": "5b5f1a15c9da",
       "t": "Un modèle Claude a rédigé cet avis, un modèle GPT l’a révisé et des modèles Gemini et Muse ont aidé à trier les avis des utilisateurs. Conductor fait désormais partie de Meta, qui développe également Muse. Anthropic, Google et OpenAI ont aussi leurs propres applications pour exécuter des agents de programmation."
     },
