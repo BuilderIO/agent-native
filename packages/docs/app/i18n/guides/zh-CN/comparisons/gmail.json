@@ -13,8 +13,8 @@
       "t": "Thunderbird 是一款免费的桌面应用，可连接你的 Gmail 账号、离线使用，还能汇总多个账号。\n\nAgent-Native Mail 是更轻量的网页选项，目前仍处于 alpha 阶段。\n\n如果你常用 Gmail 手机应用，就没那么需要换用其他应用。"
     },
     "alt:gmail:orig.intro": {
-      "h": "93ef853db50b",
-      "t": "Gmail 是 Google 的免费邮箱，内置了垃圾邮件过滤、标签和自动分类功能。"
+      "h": "9f3153435bb3",
+      "t": "Gmail 是 Google 的免费邮箱，内置了垃圾邮件过滤、标签和自动分类功能。2027 年 1 月，网页版 Gmail 将停止支持 Gmailify，也不再通过 POP 收取其他服务商的邮件。你仍可在 Gmail 移动应用中分别查看这些账号的邮件。"
     },
     "alt:gmail:orig.slides[0].alt": {
       "h": "948dadb090a2",

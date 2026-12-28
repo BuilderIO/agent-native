@@ -13,8 +13,8 @@
       "t": "AppFlowy conserve les tableaux, tableaux kanban et calendriers sur votre ordinateur, tandis qu’AFFiNE associe chaque page à un tableau blanc. La migration d’un espace Notion existant demande de la prudence, car **aucune des deux applications n’a restauré les pages intactes**."
     },
     "alt:notion:orig.intro": {
-      "h": "1c3400f64789",
-      "t": "Notion est un espace de travail partagé où **notes, plans et bases de données sont tous créés à partir des mêmes éléments**."
+      "h": "12e56f0c8789",
+      "t": "Notion est un espace de travail partagé où **notes, plans et bases de données sont tous créés à partir des mêmes éléments**. Dans les espaces de travail gratuits de Notion, le nombre de blocs est limité, même si vous travaillez en solo. Une fois la limite atteinte, supprimer des blocs ne libère pas de place pour de nouveaux blocs."
     },
     "alt:notion:orig.slides[0].alt": {
       "h": "60bad08db572",
