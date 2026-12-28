@@ -979,22 +979,23 @@ it("uses the same two-Mac sync test for all three apps and keeps Nextcloud separ
   expect(reviewReport(review).score.performance).toBeCloseTo(76.6, 1);
 });
 
-it("grades AppFlowy and AFFiNE on three long-page jobs, and not Notion", () => {
+// oracle-change: AppFlowy was timed against Notion itself on December 27, so both take their grades from that test.
+// oracle-change: AFFiNE’s test with AppFlowy is put on the same scale through AppFlowy, and no grade carries a note.
+it("grades Notion from its own test with AppFlowy, and links AFFiNE through AppFlowy", () => {
   const guide = alternatives.find((page) => page.slug === "notion");
   assert(guide);
   const { originalScores, rows, fieldwork } = guideScores(guide);
-  expect(originalScores.performance).toBeNull();
+  expect(originalScores.performance).toBeCloseTo(21.81, 2);
   const app = (id: string) => rows.find((row) => row.id === id);
-  expect(app("appflowy")?.performance).toBeCloseTo(82.46, 1);
-  expect(app("affine")?.performance).toBeCloseTo(25.51, 1);
+  expect(app("appflowy")?.performance).toBe(100);
+  expect(app("affine")?.performance).toBeCloseTo(30.94, 2);
   expect(fieldwork?.trial?.method).toContain(
-    "AFFiNE crashed every time we quit it in this offline setup.",
+    "Notion kept 12,346 of them, cutting the paragraph at 100,000 characters",
   );
   const review = reviews.find((item) => item.id === "appflowy");
   assert(review);
-  expect(reviewReport(review).score.performanceNote).toContain(
-    "Notion wasn’t in that test.",
-  );
+  expect(reviewReport(review).score.performance).toBe(100);
+  expect(reviewReport(review).score.performanceNote).toBeUndefined();
 });
 
 // oracle-change: Midjourney and ComfyUI now have their own test, so both take their grades from it. InvokeAI keeps its December 25 grade.

@@ -4590,8 +4590,6 @@ const jaJP = {
       "1 台の Linux マシン上の 2 つのローカルフォルダーで、Syncthing と Nextcloud の同期時間を測りました。変更の検出を待つ時間も含みます。ネットワーク速度の測定や Dropbox、Google Drive のテストはしていません。",
     mailAppsTimed:
       "MailCraftとThunderbirdに対する速度評価は、Linuxで架空のメッセージ100,000件を用いて、その2つのアプリだけを比較したものです。MailCraftのデスクトップアプリはLinuxで測りました。Outlookはそのテストには含まれていません。",
-    noteAppsTimed:
-      "AppFlowyとAFFiNEの速度のグレードは、同じMacで架空の長い文書を使い、この2つのアプリだけを比べたものです。Notionはこのテストに含まれていません。",
   },
   grades: {
     app: "アプリ",

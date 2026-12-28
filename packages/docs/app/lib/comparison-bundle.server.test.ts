@@ -79,17 +79,17 @@ it("requires a current local explanation for a grade borrowed from another compa
   expect(hidden.notes).not.toContain("Excalidraw: " + translated);
 });
 
-// oracle-change: Photoshop’s apps no longer share a note, so Notion’s do the job here.
+// oracle-change: Notion’s grades carry no note now that it was timed itself, so Arc’s apps do the job here.
 it("shares one translated explanation between the apps it covers", async () => {
   const page = await loader({
-    params: { slug: "notion", locale: "de-DE" },
+    params: { slug: "arc", locale: "de-DE" },
     request: new Request(
-      "https://www.agent-native.com/de-de/apps/alternatives/notion/",
+      "https://www.agent-native.com/de-de/apps/alternatives/arc/",
     ),
   });
   assert("title" in page);
   const shared = page.scores?.filter(
-    (row) => row.id === "appflowy" || row.id === "affine",
+    (row) => row.id === "zen" || row.id === "brave",
   );
   assert(shared?.length === 2);
   const notes = shared.map((row) =>
@@ -100,8 +100,8 @@ it("shares one translated explanation between the apps it covers", async () => {
   expect(notes[1]).toBe(note);
   const lines = page.translatedSpeedNotes.filter((line) => line.includes(note));
   expect(lines).toHaveLength(1);
-  expect(lines[0]).toContain("AppFlowy");
-  expect(lines[0]).toContain("AFFiNE");
+  expect(lines[0]).toContain("Zen");
+  expect(lines[0]).toContain("Brave");
 });
 
 it("resolves feature tables and keeps speed grades on translated reviews with current notes", async () => {

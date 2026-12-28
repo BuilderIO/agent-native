@@ -2003,6 +2003,9 @@ it("pins every generated separate-tests note across comparisons and reviews and 
     conductor:
       "Speed grades here come from two tests. T3 Code ran in both, and we used it to put Emdash on the same scale as the Conductor test. This assumes Emdash and T3 Code would differ by as much on those jobs.",
     // oracle-change: Midjourney and ComfyUI have their own test, and InvokeAI keeps the one with ComfyUI.
+    // oracle-change: Notion was timed against AppFlowy, so AFFiNE’s older test is linked through AppFlowy.
+    notion:
+      "Speed grades here come from two tests. AppFlowy ran in both, and we used it to put AFFiNE on the same scale as the Notion test. This assumes AFFiNE and AppFlowy would differ by as much on those jobs.",
     midjourney:
       "Speed grades here come from two tests. ComfyUI ran in both, and we used it to put InvokeAI on the same scale as the Midjourney test. This assumes InvokeAI and ComfyUI would differ by as much on those jobs.",
     dropbox:

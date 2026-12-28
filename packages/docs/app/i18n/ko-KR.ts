@@ -4552,8 +4552,6 @@ const koKR = {
       "Linux 컴퓨터 한 대에서 로컬 폴더 두 개를 사용해 Syncthing과 Nextcloud의 동기화 시간을 측정했습니다. 변경 사항을 감지할 때까지 기다린 시간도 포함됩니다. 네트워크 속도는 측정하지 않았으며 Dropbox와 Google Drive는 테스트하지 않았습니다.",
     mailAppsTimed:
       "MailCraft와 Thunderbird에 대한 속도 등급은 Linux에서 가상의 메시지 100,000개로 두 앱만 비교한 것입니다. MailCraft의 데스크톱 앱을 Linux에서 측정했습니다. Outlook은 해당 테스트에 포함되지 않았습니다.",
-    noteAppsTimed:
-      "AppFlowy와 AFFiNE의 속도 등급은 같은 Mac에서 가상의 긴 문서로 이 두 앱만 비교한 결과입니다. Notion은 이 테스트에 포함되지 않았습니다.",
   },
   grades: {
     app: "앱",
