@@ -3779,3 +3779,6 @@ guides/onlyoffice/onlyoffice-writing-together.webp
 guides/wispr-flow/handy-dictation-clip.mp4
 guides/wispr-flow/handy-dictation-clip.webp
   Handy on Mac with a synthetic TextEdit document; sped up slightly from stepped captures.
+
+guides/notecraft/notecraft-ocr-search-results.webp
+  NoteCraft 0.0.44 on Mac with a synthetic scan image and official ocrs text-reader models; cropped to the search dropdown, Dec 2026.
