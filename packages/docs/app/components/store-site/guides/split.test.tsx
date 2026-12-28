@@ -8,6 +8,7 @@ import { createRoutesStub } from "react-router";
 import { assert, expect, it, vi } from "vitest";
 
 import { docsI18nCatalog } from "../../../i18n";
+import { SnackbarProvider } from "../../website-redesign/ds/snackbar";
 import { guideCards, guideSummary } from "./summary";
 
 type Entry = Record<string, unknown>;
@@ -24,10 +25,16 @@ const routes = {
   store: () => import("../../../routes/apps.store.$slug"),
   apps: () => import("../../../routes/apps._index"),
   mods: () => import("../../../routes/apps.mods._index"),
+  mod: () => import("../../../routes/apps.mods.$slug"),
+  home: () => import("../../../routes/_index"),
+  benchmarks: () => import("../../../routes/oss-benchmarks._index"),
+  report: () => import("../../../routes/apps.alternatives.report"),
   translatedReview: () => import("../../../routes/$locale.apps.reviews.$slug"),
   translatedAlternatives: () =>
     import("../../../routes/$locale.apps.alternatives.$slug"),
 };
+
+let Snackbar: typeof SnackbarProvider = SnackbarProvider;
 
 async function draw(
   route: Route,
@@ -41,10 +48,12 @@ async function draw(
   return (
     renderToStaticMarkup(
       <AgentNativeI18nProvider initialLocale={locale} catalog={docsI18nCatalog}>
-        <Stub
-          initialEntries={[path]}
-          hydrationData={{ loaderData: { page: loaderData } }}
-        />
+        <Snackbar>
+          <Stub
+            initialEntries={[path]}
+            hydrationData={{ loaderData: { page: loaderData } }}
+          />
+        </Snackbar>
       </AgentNativeI18nProvider>,
     ) +
     JSON.stringify(
@@ -76,8 +85,8 @@ it("draws every guide page the same from the summary and its own guides", async 
     locale?: "de-DE" | "ja-JP",
   ) => {
     const route = (await routes[kind]()) as unknown as Route;
-    const data = await route.loader({
-      params: { slug, locale: locale?.toLowerCase() },
+    const data = await route.loader?.({
+      params: { slug, app: slug, locale: locale?.toLowerCase() },
       request: new Request("http://localhost" + path),
     } as never);
     if (data instanceof Response) return;
@@ -108,6 +117,15 @@ it("draws every guide page the same from the summary and its own guides", async 
   await add("reviews", "/apps/reviews/");
   await add("apps", "/apps/");
   await add("mods", "/apps/mods/");
+  await add("home", "/");
+  await add("benchmarks", "/oss-benchmarks/");
+  await add("report", "/apps/alternatives/report/");
+  const { publicMods } = await import("../store-mods-data");
+  const { storeModPath } = await import("../store-pages");
+  for (const mod of publicMods.slice(0, 40)) {
+    const path = storeModPath(mod);
+    await add("mod", path, path.split("/").filter(Boolean).at(-1));
+  }
   for (const locale of ["de-DE", "ja-JP"] as const) {
     const at = "/" + locale.toLowerCase() + "/apps/";
     for (const group of all) {
@@ -141,6 +159,9 @@ it("draws every guide page the same from the summary and its own guides", async 
   const bare = structuredClone(summary) as unknown as Record<string, Entry[]>;
   vi.doMock("./groups", () => ({ groups: [bare] }));
   const { guidesFor } = await import("./load");
+  // The fresh module graph has its own context, so it needs its own provider.
+  Snackbar = (await import("../../website-redesign/ds/snackbar"))
+    .SnackbarProvider;
   const fresh = new Map<string, [Entry, Entry]>();
   for (const [kind, [list, key]] of Object.entries(lists))
     for (const entry of bare[list] ?? [])
