@@ -203,7 +203,7 @@ export const tldrawAlternatives: AlternativesGuide = {
           },
           {
             q: "Can I keep editing a PNG I send from Excalidraw?",
-            a: "The PNG menu offers “Include drawing data”. We didn’t check whether the exported PNG reopens for editing.",
+            a: "**Yes, if you embed the drawing when you export it.** In the self-hosted web app on Linux, we turned on Embed scene and dropped the exported PNG onto a blank Excalidraw canvas. We could edit the text and move the rectangle separately. With Embed scene off, the drawing moved as one image.",
             sources: [
               [
                 "How an Excalidraw user keeps a PNG editable",
