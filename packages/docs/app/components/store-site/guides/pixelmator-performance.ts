@@ -2,7 +2,7 @@ import type { Trial } from "../store-fieldwork";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 const summary =
-  "**Pixelmator Pro opened and resized our large PSD faster**, so you spend less time waiting to start an edit. Both apps exported the PNG in just under three seconds.\n\nThe speed grades cover Compositor 1.9.5 and Pixelmator Pro. Most Compositor features here are from 2.1.1.\n\nFor PhotoCraft, the speed grade reflects a different picture in a separate comparison.";
+  "**Pixelmator Pro opened and resized our large PSD faster**, so you spend less time waiting to start an edit. On that picture, both apps exported the PNG in just under three seconds.\n\nThe speed grades cover Compositor 1.9.5 and Pixelmator Pro. Most Compositor features here are from 2.1.1.\n\nFor PhotoCraft, the speed grade reflects a different picture in a separate comparison.";
 const method =
   "We timed opening and resizing on December 25, 2026, with each app on its own Mac mini of the same model (M4, 10 cores, 16 GB of memory, macOS 26.6.2). We timed the PNG export again on December 28, with both apps on one M5 Mac with 48 GB of memory and macOS 27.2. Our first PNG times missed work Pixelmator Pro did while its save window was open and didn’t wait for Compositor’s “Working...” sign. We used Pixelmator Pro 5.0 from the App Store and Compositor 1.9.5 in a separate test copy. We haven’t timed Compositor 2.1.1, the version used for most checks on this page. Each app did every job three times and the middle time counts. Each app gets a tenth of a second per job without a deduction, and a job only counts if at least one app needed a second or more. The picture is one we made ourselves, a PSD of 10,240 by 7,680 pixels with two layers. Opening and resizing include a click on the other layer, so we know the app responds again. Exporting runs from the first click until the PNG is completely written, the picture is still and no progress sign is showing. Entering the file’s name and folder doesn’t count unless the app is working during that time. Starting the app doesn’t count. Before the timed opening, the app had already opened this picture and a second one. We checked every result: the PNG had to match the original in every pixel, and the smaller picture had to have the right size and both layers. PhotoCraft wasn’t part of this test.";
 const limits =
@@ -77,7 +77,7 @@ export const pixelmatorPerformance = {
 };
 
 const saveNote =
-  "This letter depends on what we count. Pixelmator Pro and PhotoCraft kept working while the save window was open, and we count that work. Without it, Pixelmator Pro would get an A (100), and Compositor (74.5) and PhotoCraft (73.9) a C. We don’t know how much of that work a person would have to wait for.";
+  "Times include work the apps did while the save window was open.";
 export const layeredTrial: Trial = {
   platform: "mac",
   graded: true,
@@ -87,7 +87,7 @@ export const layeredTrial: Trial = {
   summary:
     "PhotoCraft exported the full PNG fastest. Compositor saved the layered PSD fastest. These results are separate from the main grades.",
   method:
-    "We opened the same three-layer PSD on an M5 Mac with 48 GB of memory and macOS 27.2. Opening included selecting another layer and confirming PhotoCraft’s memory prompt. We counted work during the save dialog through the last file change. All nine saved PSDs reopened with their three named layers.",
+    "We opened the same three-layer PSD on an M5 Mac with 48 GB of memory and macOS 27.2. Opening included selecting another layer and confirming PhotoCraft’s memory prompt. We counted work during the save dialog through the last file change. All nine saved PSDs reopened with their three named layers. This test’s letter depends on counting the save-window work: without it, Pixelmator Pro would get an A (100), and Compositor (74.5) and PhotoCraft (73.9) a C.",
   gradeNotes: {
     "Pixelmator Pro": saveNote,
     Compositor: saveNote,
