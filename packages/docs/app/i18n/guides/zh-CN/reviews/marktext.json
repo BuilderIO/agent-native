@@ -483,6 +483,10 @@
     "rev:marktext:story:folders-in-marktext.img[0].alt": {
       "h": "29263ef0b13e",
       "t": "MarkText 打开了文件夹搜索。它在侧边列出四个文件中包含单词 light 的匹配项，旁边是打开的页面 Beacon log"
+    },
+    "rev:marktext:story:export-in-marktext.clip.alt": {
+      "h": "ebd389eb034e",
+      "t": "Linux 上的 MarkText 0.24.0 在一篇虚构的徒步笔记上打开 File、Export 和 Export as HTML，显示带有 Page、Style、Theme 和 Table of Contents 标签页的 Export Options 对话框，然后关闭回到编辑器"
     }
   }
 }

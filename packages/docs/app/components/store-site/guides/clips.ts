@@ -774,6 +774,14 @@ export const marktextHandle: StudyClip = {
   alt: "In MarkText, the right-edge handle moves Menu cards above Poster run and back, with Bluefin Cafe and 120 prints following the row.",
 };
 
+export const marktextExport: StudyClip = {
+  src: "/store-preview/guides/marktext/marktext-export.mp4?v=f8c77754f8",
+  poster: "/store-preview/guides/marktext/marktext-export.webp?v=c5e73b9b0c",
+  width: 1280,
+  height: 800,
+  alt: "MarkText 0.24.0 on Linux opening File, Export and Export as HTML on a fictional hiking note to display the Export Options dialog with Page, Style, Theme and Table of Contents tabs, then closing back to the editor",
+};
+
 export const zettlrSearchClip: StudyClip = {
   src: "/store-preview/guides/zettlr/zettlr-search-clip.mp4?v=a7e208a069",
   poster: "/store-preview/guides/zettlr/zettlr-search-clip.webp?v=bbfc76bd88",

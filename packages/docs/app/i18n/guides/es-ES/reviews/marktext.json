@@ -483,6 +483,10 @@
     "rev:marktext:story:folders-in-marktext.img[0].alt": {
       "h": "29263ef0b13e",
       "t": "MarkText con una búsqueda de carpeta abierta. Muestra coincidencias de la palabra light en cuatro archivos, junto a la página abierta Beacon log"
+    },
+    "rev:marktext:story:export-in-marktext.clip.alt": {
+      "h": "ebd389eb034e",
+      "t": "MarkText 0.24.0 en Linux abre File, Export y Export as HTML en una nota de senderismo ficticia para mostrar el diálogo Export Options con las pestañas Page, Style, Theme y Table of Contents, y luego lo cierra y vuelve al editor"
     }
   }
 }
