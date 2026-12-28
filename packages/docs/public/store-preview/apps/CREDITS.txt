@@ -3554,3 +3554,7 @@ guides/open-webui/open-webui-documents.webp
 guides/code-server/code-server-open-files.mp4
 guides/code-server/code-server-open-files.webp
   code-server 4.151.0 on loopback with a synthetic shop-app workspace of six open files; Quick Open filters to the two .test files.
+
+guides/opencode/opencode-model-picker.mp4
+guides/opencode/opencode-model-picker.webp
+  OpenCode 2.6.7 Linux terminal edition in a fictional notes workspace; the model picker lists the signed-out catalogue and no model is chosen.
