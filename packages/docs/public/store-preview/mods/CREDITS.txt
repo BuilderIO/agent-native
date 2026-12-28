@@ -681,12 +681,10 @@ filmcraft-zoom-clicks-result.webp
 filmcraft-zoom-clicks-result-800.webp
   Recorded in FilmCraft 0.21.1 (MIT or Apache-2.0) web edition with Zoom clicks mod, using the built-in Demo Project and three invented CSV click rows; added the pointer overlay.
 
-cadcraft-group-circles.mp4
 cadcraft-group-circles-result.webp
 cadcraft-group-circles-result-800.webp
   Recorded in CADCraft 0.21.0 (MIT or Apache-2.0) web edition with Group circles mod (Total paths command also in the Tools menu), using an invented three-circle sample drawing; trimmed static pauses and added the pointer overlay.
 
-cadcraft-total-paths.mp4
 cadcraft-total-paths-result.webp
 cadcraft-total-paths-result-800.webp
   Recorded in CADCraft 0.21.0 (MIT or Apache-2.0) web edition with Total paths mod (Group circles command also in the Tools menu), using an invented three-circle sample drawing; trimmed static pauses and added the pointer overlay.
