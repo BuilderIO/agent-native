@@ -4,13 +4,16 @@ import type { AlternativesGuide } from "../types";
 export const outlookAlternatives: AlternativesGuide = {
   slug: "outlook",
   credits: [
+    {
+      text: "Outlook picture: we removed email addresses and avatars from the sample inbox.",
+    },
     { text: "MailCraft picture: the Import window rejected our test .pst." },
   ],
   lead: "**Taking an old mail archive to Thunderbird?** Importing a .pst file requires Outlook on Windows.",
   quickTake:
     "**Outlook** fits when meetings and Quick Steps run your day. **Thunderbird** is free across accounts, with mail sorted by you. **MailCraft** suits classic Outlook, once IT allows it and sending tests pass.",
   overview:
-    "Thunderbird and MailCraft both keep mail and calendar together without a monthly bill, but they start from opposite ends. Thunderbird can show mail from Gmail, Outlook.com and Microsoft 365 work accounts in one list, and it can show Google calendars too.\n\nMailCraft recreates the classic Outlook layout. Its Store version rejected our test .pst archive.",
+    "Thunderbird and MailCraft both keep mail and calendar together without a monthly bill, but they start from opposite ends. Thunderbird can show mail from Gmail, Outlook.com and Microsoft 365 work accounts in one list, and it can show Google calendars too.\n\nMailCraft recreates the classic Outlook layout. The version in Agent-Native rejected our test .pst archive.",
   original: {
     intro:
       "Outlook is Microsoft’s mail and calendar app, with contacts and tasks in the same place.",

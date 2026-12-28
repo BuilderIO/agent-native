@@ -177,8 +177,8 @@ export const capcut: GuideData = {
       {
         id: "tracking",
         name: "Following a moving object",
-        values: ["verified", "missing", "verified", "verified", "partial"],
-        note: "Concat’s Tracking changes the space between letters; we found no way to make a sticker, title or mask follow a moving subject, so use position keyframes. FilmCraft can track a mask, but we couldn’t confirm that a title can follow the same path.",
+        values: ["partial", "missing", "verified", "verified", "partial"],
+        note: "In CapCut for Mac, a sticker followed a moving object, but exporting the video required Pro. Concat’s Tracking changes the space between letters; we found no way to make a sticker, title or mask follow a moving subject, so use position keyframes. FilmCraft can track a mask, but we couldn’t confirm that a title can follow the same path.",
         sources: [
           "https://www.capcut.com/resource/pc-professional-video-editor",
           "#scoring",
@@ -186,7 +186,7 @@ export const capcut: GuideData = {
           "https://www.shotcut.org/features/",
           "https://github.com/storytold/filmcraft/blob/b2853f13f27f3bafdaf96666f9c5f121bf98f7df/crates/ui-egui/src/panels/masks.rs#L936-L970",
         ],
-        tested: [1],
+        tested: [0, 1],
       },
       {
         id: "green",
@@ -206,7 +206,8 @@ export const capcut: GuideData = {
         id: "tts",
         name: "Text to speech",
         values: ["verified", "verified", "missing", "verified", "verified"],
-        note: "Kdenlive turns speech into text, but we found no tool for the reverse in its manual or source code.",
+        tested: [0],
+        note: "CapCut for Mac exported the generated speech for free. We didn’t judge the voice quality. Kdenlive turns speech into text, but we found no tool for the reverse in its manual or source code.",
         sources: [
           "https://www.capcut.com/tools/text-to-speech",
           "https://concatapp.com/guides/text-to-speech",

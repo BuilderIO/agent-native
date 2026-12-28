@@ -8,8 +8,8 @@ export const cursor: OriginalGuide = {
   window: {
     src: "/store-preview/guides/cursor/cursor-page-picture.png",
     width: 1920,
-    height: 1044,
-    alt: "Cursor showing JavaScript for a shopping cart beside the project files",
+    height: 1045,
+    alt: "Cursor showing Git changes to cart.js and index.js and a passing test in the terminal.",
   },
   slides: [
     {

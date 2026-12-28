@@ -562,7 +562,7 @@
     },
     "alt:capcut:compat.body": {
       "h": "52c5c57641e7",
-      "t": "**Prüfe vor dem Wechsel, ob du eine SRT exportieren kannst.** CapCut verlangte auf dem Mac Pro. Textüberlagerungen und manche importierten Untertitel können ausgelassen werden. Kdenlive behielt das Timing und die Zeilenumbrüche in einer separaten, handgeschriebenen SRT-Datei bei.\n\n**Die Musiklizenz von CapCut schränkt die Wiederverwendung außerhalb von CapCut und TikTok ein.** Standard Sounds sind auf persönlichen, nichtkommerziellen Gebrauch beschränkt, und Commercial Sounds brauchen für andere Plattformen, darunter YouTube, eine gesonderte Erlaubnis."
+      "t": "**Prüfen Sie vor dem Wechsel, ob Sie eine SRT-Datei exportieren können.** Für den Export auf dem Mac verlangte CapCut ein Pro-Abo. Textüberlagerungen und manche importierten Untertitel können ausgelassen werden. Kdenlive behielt das Timing und die Zeilenumbrüche in einer separaten, handgeschriebenen SRT-Datei bei.\n\n**Die Musiklizenz von CapCut schränkt die Wiederverwendung außerhalb von CapCut und TikTok ein.** Standard Sounds sind auf persönlichen, nichtkommerziellen Gebrauch beschränkt, und Commercial Sounds brauchen für andere Plattformen, darunter YouTube, eine gesonderte Erlaubnis."
     },
     "alt:capcut:compat.evidence": {
       "h": "7f18f1a104d0",

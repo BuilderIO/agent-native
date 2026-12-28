@@ -6,10 +6,10 @@ export const outlook: OriginalGuide = {
   name: "Microsoft Outlook",
   icon: "/store-preview/brands/outlook.png",
   window: {
-    src: "/store-preview/guides/outlook/outlook-16.118-inbox-2026-12-28.jpg",
-    width: 1120,
-    height: 560,
-    alt: "Outlook for Mac with the inbox on the left and the calendar on the right",
+    src: "/store-preview/guides/outlook/northpier-inbox.png",
+    width: 1311,
+    height: 967,
+    alt: "Outlook for Mac showing the Northpier Ferry inbox with a message about spring sailings open on the right.",
   },
   slides: [
     {

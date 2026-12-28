@@ -293,8 +293,8 @@ export const concat: AppGuide = {
     steady:
       "CapCut asked for Pro to export stabilized video on Mac. We haven’t tried Concat’s stabilization on handheld footage.",
     tracking:
-      "Concat’s Tracking setting only changes letter spacing. We found no automatic motion tracking for stickers, titles or masks, so use position keyframes instead.",
-    tts: "Both have text-to-speech. We haven’t tried it in either app.",
+      "CapCut required Pro to export a video with a sticker tracking a moving object. Concat’s Tracking setting only changes letter spacing. We found no automatic motion tracking for stickers, titles or masks, so use position keyframes instead.",
+    tts: "CapCut for Mac exported generated speech for free. We didn’t judge the voice quality or try text to speech in Concat.",
     phone:
       "CapCut offers iPhone and Android versions. Concat has an Android version, but its iPhone builds have stopped.",
     watermark:
