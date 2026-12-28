@@ -137,7 +137,7 @@ export const wisprFlowAlternatives: AlternativesGuide = {
           "**Offline held, and re-paste works.** With the network cut, the same passage came out word for word the same on Linux. Ctrl+Alt+V pasted the last dictation again, one copy per press.",
         ],
         bad: [
-          '**Check names even after adding them to the vocabulary.** Hex still heard Priya as “Prior” on Linux and wrote Rodolfo as Rudolfo on Mac.',
+          "**Check names even after adding them to the vocabulary.** Hex still heard Priya as “Prior” on Linux and wrote Rodolfo as Rudolfo on Mac.",
           "**Hex typed “new paragraph” in our test.** To turn those words into a paragraph break, enable Spoken formatting in Labs.",
           "**On our Mac, Hex automatically downloaded about 733 MB of speech model files the first time we opened it.**",
           '**There is no phone app, and Linux calls itself beta.** Hex is for Mac, Windows and Linux desktop, and its command line calls the Linux version "Linux beta".',
