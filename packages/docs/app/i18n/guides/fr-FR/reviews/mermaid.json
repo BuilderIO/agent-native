@@ -579,6 +579,10 @@
     "rev:mermaid:compat.table.row[3].c[1]": {
       "h": "d68512ff1642",
       "t": "Les notes de partage de l’éditeur indiquent qu’**un lien conserve le diagramme tel qu’il était quand vous l’avez partagé**."
+    },
+    "rev:mermaid:story:flowchart.clip.alt": {
+      "h": "c4e813907c36",
+      "t": "Mermaid Live Editor avec un organigramme fictif de retards de vol en trois couloirs où taper D --> E ajoute une flèche entre couloirs de Notify gate agent à Post boarding time et réorganise la disposition, puis supprimer la ligne restaure le diagramme d’origine"
     }
   }
 }

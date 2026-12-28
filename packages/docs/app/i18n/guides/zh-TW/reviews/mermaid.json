@@ -579,6 +579,10 @@
     "rev:mermaid:compat.table.row[3].c[1]": {
       "h": "d68512ff1642",
       "t": "編輯器的分享說明表示，**連結會保存你分享時那一刻的圖表**。"
+    },
+    "rev:mermaid:story:flowchart.clip.alt": {
+      "h": "c4e813907c36",
+      "t": "Mermaid Live Editor 顯示一張虛構的三泳道班機延誤流程圖，輸入 D --> E 會新增一條從 Notify gate agent 到 Post boarding time 的跨泳道箭頭並重排版面，然後刪除該行即恢復原始圖表"
     }
   }
 }
