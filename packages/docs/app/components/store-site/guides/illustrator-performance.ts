@@ -116,6 +116,7 @@ export const illustratorPerformance = {
 };
 
 export const inkscapeTrial: Trial = {
+  linkThrough: "VectorCraft",
   platform: "mac",
   graded: true,
   summary:

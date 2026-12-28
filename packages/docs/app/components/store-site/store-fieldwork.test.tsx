@@ -936,7 +936,8 @@ it("grades iTerm2 against Warp without changing the Warp and Ghostty grades", ()
   const speed = (app: string) =>
     rows.find((row) => row.app === app)?.performance;
   expect(speed("Ghostty")).toBe(100);
-  expect(speed("iTerm2")).toBeCloseTo(16.46885, 5);
+  // oracle-change: iTerm2 is now on Ghostty’s scale, through Warp.
+  expect(speed("iTerm2")).toBeCloseTo(3.92716, 5);
   // No chart puts iTerm2 beside Ghostty.
   const extra = fieldwork?.additionalTrials?.at(0);
   expect(extra?.runs.map(({ app }) => app)).toEqual(["Warp", "iTerm2"]);
@@ -2025,12 +2026,11 @@ it("keeps unlinked speed tests out of a speed column", () => {
     photoshop: ["GIMP"],
     "google-photos": ["Ente Photos"],
     miro: ["Mermaid Live Editor"],
-    illustrator: ["Inkscape"],
+    // oracle-change: Inkscape, iTerm2 and DbGate are now linked through an app their tests share with the page’s product.
     // oracle-change: Scribus now links to the InDesign test through DesignCraft on the same kind of Mac.
     autocad: ["LibreCAD", "QCAD Community"],
     "vs-code": ["VS Code (OSS)"],
     cursor: ["VS Code (OSS)"],
-    warp: ["iTerm2"],
     manus: ["Hermes Agent"],
     "ableton-live": ["Helio"],
     // oracle-change: One Mac test now grades all three Sibelius page apps, so none is unlinked.
@@ -2062,7 +2062,6 @@ it("keeps unlinked speed tests out of a speed column", () => {
     pixelmator: ["PhotoCraft"],
     "premiere-pro": ["FilmCraft", "Kdenlive", "Shotcut"],
     capcut: ["CapCut", "Concat"],
-    datagrip: ["DbGate"],
     // oracle-change: The desktop test is now linked to the WordCraft test through Google Docs.
   };
   const found: Record<string, string[]> = {};
