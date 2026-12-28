@@ -688,16 +688,16 @@ it("grades Adobe Acrobat and PdfCraft on one 600-page PDF and uses the separate 
     rows.find((row) => row.app === app)?.performance;
   expect(speed("PdfCraft")).toBeCloseTo(98.36, 2);
   // oracle-change: Four PDF apps were timed together on December 28, replacing the ONLYOFFICE and PdfCraft test.
-  expect(speed("ONLYOFFICE Document Editor")).toBeCloseTo(91.84, 2);
+  expect(speed("ONLYOFFICE Document Editor")).toBeCloseTo(86.3, 2);
   const separate = fieldwork?.additionalTrials?.at(0);
   assert(separate?.apart);
   const apps = separate.runs.map(({ app }) => app);
   const ratios = speedRatios(apps, separate);
   const scores = {
     PdfCraft: 98.36,
-    "ONLYOFFICE Document Editor": 91.84,
-    "Stirling PDF": 63.18,
-    Preview: 47.88,
+    "ONLYOFFICE Document Editor": 86.3,
+    "Stirling PDF": 55.84,
+    Preview: 52.72,
   };
   expect(apps).toEqual(Object.keys(scores));
   Object.values(scores).forEach((score, index) =>
