@@ -181,14 +181,14 @@ test("the prompt's command keeps odd app paths literal in a shell", () => {
     "--request",
     "request.json",
   ]);
-  assert.match(out.split("\n")[0]!, /it's$/);
+  assert.match(out.split("\n")[0] ?? "", /it's$/);
 });
 
 test("the whole prompt fits Desktop's limit with the safety rules first", () => {
   const home = "/Users/averyveryverylongusername/Library/Application Support";
   const prompt = kdenliveEditPrompt(
-    `${home}/Agent Native/native-apps/kdenlive/profile/AgentNative`,
-    "/Applications/Agent Native.app/Contents/MacOS/Agent Native",
+    `${home}/Sample Desktop/native-apps/kdenlive/profile/AgentNative`,
+    "/Applications/Sample Desktop.app/Contents/MacOS/Sample Desktop",
   );
   assert.ok(prompt.length < 1600, String(prompt.length));
   assert.ok(prompt.indexOf("never edit") < 120);
