@@ -557,8 +557,8 @@
       "t": "Graphviz Online 中用 fdp 引擎布局为网络的航线，左侧是 DOT 文本，右侧是图。拖动可平移框架内的整个网络，然后移回起始位置。"
     },
     "rev:graphviz:story:exact.clip.alt": {
-      "h": "3d344c28721d",
-      "t": "Graphviz Online 中一份虚构的渡轮路线列表。在 Engine 菜单中选择 circo，会以 Harbor 为中心、其他停靠点环绕四周重绘地图。地图被移动又放回，然后 dot 恢复了最初布局。"
+      "h": "bbbcbd78c577",
+      "t": "Graphviz Online 里一张虚构的环形路线图以 dot 布局显示，把 Engine 切到 neato 并输入 HillStation [pos=\"1,5!\"] 会把 HillStation 固定在顶部中央，其他地点在其周围落定，然后撤销并切回 dot 恢复布局"
     },
     "rev:graphviz:story:flowchart.clip.alt": {
       "h": "05d89f29c88f",

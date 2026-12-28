@@ -567,6 +567,10 @@
     "rev:univer:story:filters.clip.alt": {
       "h": "6505a284c0f2",
       "t": "Univer Sheets 虛構的 Regional sales 表格中，Region 篩選下拉選單清除選取並僅勾選 West，按下 Confirm 後只剩下三筆 West 訂單，然後 Select All 和 Confirm 恢復全部九筆訂單"
+    },
+    "rev:univer:story:in-your-own-page.clip.alt": {
+      "h": "4893f4674c97",
+      "t": "本機 loopback 的虛構 Northwind Furniture 報價頁面中執行 Univer Sheets 0.6.6，把 Oak side chair 數量從 4 改為 5 會把表格旁的即時總價更新為 $3,360、定金更新為 $1,008，然後復原即恢復 $3,140"
     }
   }
 }

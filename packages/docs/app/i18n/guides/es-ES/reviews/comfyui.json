@@ -539,6 +539,10 @@
     "rev:comfyui:story:recipe-in-picture.clip.alt": {
       "h": "6e692895487e",
       "t": "El lienzo en blanco de ComfyUI donde soltar una PNG de flujo de trabajo guardada restaura cuatro nodos conectados (Load Image, Upscale Image, Sharpen Image y Preview Image) con sus ajustes y una vista previa vacía, y luego borrar el flujo de trabajo devuelve el lienzo en blanco"
+    },
+    "rev:comfyui:story:boxes.clip.alt": {
+      "h": "aa85733958a4",
+      "t": "ComfyUI 0.50.0 frontend 1.62.4 en CPU de bucle local con un flujo de trabajo de imagen de jardín sintético donde explorar la caja central Upscale Image de 512 a 1024 y arrastrarla a la derecha y de vuelta mantiene los enlaces conectados, y luego escribir 512 restaura el flujo inicial"
     }
   }
 }

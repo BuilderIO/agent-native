@@ -539,6 +539,10 @@
     "rev:comfyui:story:recipe-in-picture.clip.alt": {
       "h": "6e692895487e",
       "t": "ComfyUI 空白画布上，放下一个已保存的工作流 PNG 会恢复四个已连接的节点（Load Image、Upscale Image、Sharpen Image 和 Preview Image）及其设置，预览为空，然后清除工作流回到空白画布"
+    },
+    "rev:comfyui:story:boxes.clip.alt": {
+      "h": "aa85733958a4",
+      "t": "CPU 本地回环的 ComfyUI 0.50.0 前端 1.62.4 里有一条合成花园图像工作流，把中间的 Upscale Image 框从 512 拖到 1024 并向右拖再拖回，链接保持连接，然后输回 512 恢复初始工作流"
     }
   }
 }

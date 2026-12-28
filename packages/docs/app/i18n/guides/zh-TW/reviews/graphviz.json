@@ -557,8 +557,8 @@
       "t": "在 Graphviz Online 中使用 fdp 引擎排成網路的航空路線，左側是 DOT 文字，右側是圖形。拖曳會在框內平移整個網路，然後移回起點。"
     },
     "rev:graphviz:story:exact.clip.alt": {
-      "h": "3d344c28721d",
-      "t": "Graphviz Online 中一份虛構的渡輪路線清單。在 Engine 選單中選 circo 會重新繪製地圖，Harbor 置於中間，其他停靠站圍繞在四周。地圖會被移動再放回去，接著 dot 會帶回第一種版面。"
+      "h": "bbbcbd78c577",
+      "t": "Graphviz Online 裡一張虛構的環形路線圖以 dot 版面顯示，把 Engine 切到 neato 並輸入 HillStation [pos=\"1,5!\"] 會把 HillStation 固定在頂部中央，其他地點在其周圍落定，然後復原並切回 dot 即恢復版面"
     },
     "rev:graphviz:story:flowchart.clip.alt": {
       "h": "05d89f29c88f",

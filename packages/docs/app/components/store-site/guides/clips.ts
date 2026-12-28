@@ -94,6 +94,15 @@ export const univerFilterRegion: StudyClip = {
   alt: "Univer Sheets fictional Regional sales table where the Region filter dropdown clears the selection and checks West only so Confirm leaves just the three West orders, then Select All and Confirm restore all nine orders",
 };
 
+export const univerOwnPage: StudyClip = {
+  src: "/store-preview/guides/univer/univer-in-your-own-page.mp4?v=de1cc0ba84",
+  poster:
+    "/store-preview/guides/univer/univer-in-your-own-page.webp?v=fc677f8a64",
+  width: 1280,
+  height: 800,
+  alt: "Univer Sheets 0.6.6 on loopback in a fictional Northwind Furniture quote page where changing Oak side chair quantity from 4 to 5 updates the live total to $3,360 and deposit to $1,008 beside the sheet, then undoing restores $3,140",
+};
+
 export const openWebuiBringChats: StudyClip = {
   src: "/store-preview/guides/open-webui/open-webui-bring-chats.mp4?v=ba0eb9a919",
   poster:
@@ -225,6 +234,15 @@ export const graphvizShare: StudyClip = {
   alt: "Graphviz Online with a fictional circular routes map beside its DOT editor where panning the map and hiding the editor gives the map the whole window, then showing the editor again restores the split view",
 };
 
+export const graphvizExact: StudyClip = {
+  src: "/store-preview/guides/graphviz-review/graphviz-exact.mp4?v=ada2388b97",
+  poster:
+    "/store-preview/guides/graphviz-review/graphviz-exact.webp?v=a496524c18",
+  width: 1280,
+  height: 800,
+  alt: 'Graphviz Online with a fictional circular routes graph in dot layout where switching Engine to neato and typing HillStation [pos="1,5!"] pins HillStation at top-center while the other places settle around it, then undoing and switching back to dot restores the layout',
+};
+
 export const kdenlivePlay: StudyClip = {
   src: "/store-preview/guides/kdenlive/kdenlive-play-clip.mp4?v=98182d4c76",
   poster: "/store-preview/guides/kdenlive/kdenlive-play-clip.webp?v=03c86ae1c9",
@@ -337,6 +355,14 @@ export const comfyuiReopenWorkflow: StudyClip = {
   alt: "ComfyUI blank canvas where dropping a saved workflow PNG restores four connected nodes (Load Image, Upscale Image, Sharpen Image and Preview Image) with their settings and an empty preview, then clearing the workflow returns to the blank canvas",
 };
 
+export const comfyuiBoxes: StudyClip = {
+  src: "/store-preview/guides/comfyui/comfyui-boxes.mp4?v=3b943b1e35",
+  poster: "/store-preview/guides/comfyui/comfyui-boxes.webp?v=5464979842",
+  width: 1280,
+  height: 800,
+  alt: "ComfyUI 0.50.0 frontend 1.62.4 on CPU loopback with a synthetic garden image workflow where scrubbing the middle Upscale Image box from 512 to 1024 and dragging it right and back keeps links wired, then typing 512 back restores the starting workflow",
+};
+
 export const codeServerEdit: StudyClip = {
   src: "/store-preview/apps/code-server-clip.mp4?v=44297f24a9",
   poster: "/store-preview/apps/code-server-clip.webp?v=fdba94f67b",
@@ -446,6 +472,15 @@ export const memosLookAfter: StudyClip = {
   alt: "Memos 26.11.3 on loopback with a fictional Weekend camping pack list memo where opening the memo detail from its timestamp shows Edit, Write a comment and Share actions on this own server, then Home returns to the timeline",
 };
 
+export const memosCapturePlatforms: StudyClip = {
+  src: "/store-preview/guides/memos/memos-capture-and-platforms.mp4?v=eb8e4b57ab",
+  poster:
+    "/store-preview/guides/memos/memos-capture-and-platforms.webp?v=04df9101a4",
+  width: 1280,
+  height: 800,
+  alt: "Memos 26.11.3 on loopback with a fictional Weekend camping pack list memo where opening its detail from the timestamp and expanding Share shows Copy Link, Share as image and Manage share links with no link created, then Home returns to the timeline",
+};
+
 export const memosOrganizeByTag: StudyClip = {
   src: "/store-preview/guides/memos/memos-organize-by-tag.mp4?v=b618cec163",
   poster: "/store-preview/guides/memos/memos-organize-by-tag.webp?v=ee371c7a30",
@@ -532,6 +567,15 @@ export const excalidrawManyDrawings: StudyClip = {
   alt: "Excalidraw web app with a Draft, Review and Publish diagram where the Save to dialog opens showing Save to disk, Shareable link and Excalidraw+ options, then Escape closes the dialog back to the diagram",
 };
 
+export const excalidrawCustomerReady: StudyClip = {
+  src: "/store-preview/guides/excalidraw/excalidraw-customer-ready.mp4?v=c9ca1f625e",
+  poster:
+    "/store-preview/guides/excalidraw/excalidraw-customer-ready.webp?v=35a6c34f78",
+  width: 1280,
+  height: 800,
+  alt: "Excalidraw web app where drawing two labeled boxes for On-call engineer and Support queue, selecting both and clicking the red Stroke swatch tints both outlines and label text red at once, then restoring black and deleting returns to the blank canvas",
+};
+
 export const pdfcraftRotate: StudyClip = {
   src: "/store-preview/guides/pdfcraft/pdfcraft-rotate-clip.mp4?v=89a5fcfb3b",
   poster:
@@ -602,6 +646,23 @@ export const gridcraftCompareReshape: StudyClip = {
   alt: "GridCraft web edition with a wide Region, Jan, Feb and Mar table selected where Data and Unpivot Columns reshapes it into six tidy Region, Month and Sales rows on a new Sheet1 (Unpivoted) sheet, then undoing restores the wide table",
 };
 
+export const gridcraftFormulas: StudyClip = {
+  src: "/store-preview/guides/gridcraft/gridcraft-formulas.mp4?v=019aadc85f",
+  poster:
+    "/store-preview/guides/gridcraft/gridcraft-formulas.webp?v=6db0e5bc74",
+  width: 1280,
+  height: 800,
+  alt: "GridCraft web edition on loopback with a fictional parts list where typing =XLOOKUP(D2,A2:A6,B2:B6) under Lookup Monitor arm calculates 129 live, reselecting the result shows the formula beside 129, then undoing removes it back to the empty cell",
+};
+
+export const gridcraftMacros: StudyClip = {
+  src: "/store-preview/guides/gridcraft/gridcraft-macros.mp4?v=ffcc9003a5",
+  poster: "/store-preview/guides/gridcraft/gridcraft-macros.webp?v=eb964bce5e",
+  width: 1280,
+  height: 800,
+  alt: "GridCraft web edition on loopback with a blank sheet where recording a macro named Answer42 types 42 at B2, stopping and running it at B5 replays 42 with a Ran macro Answer42 toast, then three undos restore the blank sheet",
+};
+
 export const superProductivityPriority: StudyClip = {
   src: "/store-preview/guides/super-productivity/super-productivity-priority-clip.mp4?v=970af3d388",
   poster:
@@ -612,12 +673,12 @@ export const superProductivityPriority: StudyClip = {
 };
 
 export const superProductivityPlanDay: StudyClip = {
-  src: "/store-preview/guides/super-productivity/super-productivity-plan-a-day-clip.mp4?v=c2eb96ee3e",
+  src: "/store-preview/guides/super-productivity/super-productivity-plan-a-day.mp4?v=ca9f4db18f",
   poster:
-    "/store-preview/guides/super-productivity/super-productivity-plan-a-day-clip.webp?v=400b87787d",
+    "/store-preview/guides/super-productivity/super-productivity-plan-a-day.webp?v=99e11de807",
   width: 1280,
   height: 800,
-  alt: "Three made-up tasks in Super Productivity’s Today view with about nine hours of estimated work. Opening Order supplies and planning it for tomorrow takes it off the list, leaving two tasks and about seven hours.",
+  alt: "Super Productivity web app Today view with three fictional tasks totaling about nine hours estimated where planning Order supplies for tomorrow removes it leaving two tasks at about seven hours, then planning it for today from Inbox restores three tasks at about nine hours",
 };
 
 export const superProductivityTrackTime: StudyClip = {
@@ -627,6 +688,15 @@ export const superProductivityTrackTime: StudyClip = {
   width: 1280,
   height: 800,
   alt: "Super Productivity Today list where starting the live timer on Sketch garden layout runs until Working today ticks to 1m against its 30m estimate, then pausing and resetting Time Spent to 0m restores the starting view",
+};
+
+export const superProductivityIntegrationsFocus: StudyClip = {
+  src: "/store-preview/guides/super-productivity/super-productivity-integrations-and-focus.mp4?v=c5490d981a",
+  poster:
+    "/store-preview/guides/super-productivity/super-productivity-integrations-and-focus.webp?v=c136f5157e",
+  width: 1280,
+  height: 800,
+  alt: "Super Productivity web app 20.4.0WB with two fictional Today tasks where Settings, Plugins and Integrations lists issue provider plugins including GitHub Issues with none connected, then Today returns to the starting list",
 };
 
 export const syncthingFolder: StudyClip = {
@@ -804,6 +874,15 @@ export const audacityPlay: StudyClip = {
   width: 1280,
   height: 800,
   alt: "A spoken sentence in Audacity 4 with one word highlighted from 1.18 to 1.74 seconds. A smooth wipe replaces the selected word with a solid 1,000 Hz sine tone block, then restores the spoken waveform. Cropped.",
+};
+
+export const calendarWeekPlanning: StudyClip = {
+  src: "/store-preview/guides/calendar/calendar-week-planning.mp4?v=9a11e35975",
+  poster:
+    "/store-preview/guides/calendar/calendar-week-planning.webp?v=223b48e80b",
+  width: 1280,
+  height: 800,
+  alt: "Agent-Native Calendar web Week view with a synthetic Orchid and Seed events week where D opens Day view for December 28 and W returns to Week, then Command-K searching Orchid 30 shows the event search over the week grid before Escape restores the week",
 };
 
 export const braveScroll: StudyClip = {
@@ -1105,6 +1184,14 @@ export const opencodeModelPicker: StudyClip = {
   alt: "OpenCode 2.6.7 Linux terminal in a fictional notes workspace where opening the model picker with its leader key lists the signed-out model catalogue with a selection, then Escape closes the picker back at the prompt",
 };
 
+export const t3Copies: StudyClip = {
+  src: "/store-preview/guides/t3/t3-copies.mp4?v=c1a7fe916f",
+  poster: "/store-preview/guides/t3/t3-copies.webp?v=31881d92b0",
+  width: 1280,
+  height: 800,
+  alt: "T3 Code 0.1.17 beta on Linux with a fictional Fieldnotes repository where opening the checkout selector under the composer highlights New worktree, then selecting Current checkout restores the starting draft with no worktree created",
+};
+
 export const thunderbirdOrders: StudyClip = {
   src: "/store-preview/guides/thunderbird/thunderbird-orders-clip.mp4?v=5bd87fda67",
   poster:
@@ -1310,6 +1397,14 @@ export const drawdbTypeOrClick: StudyClip = {
   width: 1280,
   height: 800,
   alt: "drawDB editor with authors and books DBML beside a two-table diagram where typing a loans table block adds the loans card and its foreign key to books live, then undoing restores the two-table diagram",
+};
+
+export const drawdbShare: StudyClip = {
+  src: "/store-preview/guides/drawdb/drawdb-share.mp4?v=b2acba1df2",
+  poster: "/store-preview/guides/drawdb/drawdb-share.webp?v=a183d6746c",
+  width: 1280,
+  height: 800,
+  alt: "Self-hosted drawDB 1.9.0 on loopback with a synthetic flights diagram of airlines, airports and flights where File and Export as opens the submenu with DBML highlighted, then Escape and an empty-canvas click close the menus back to the diagram with no export triggered",
 };
 
 export const rustyfilesRename: StudyClip = {

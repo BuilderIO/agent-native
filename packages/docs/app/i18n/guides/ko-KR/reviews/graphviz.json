@@ -557,8 +557,8 @@
       "t": "Graphviz Online에서 fdp 엔진으로 네트워크처럼 배치한 항공 노선으로, 왼쪽에는 DOT 텍스트, 오른쪽에는 그래프가 있습니다. 드래그하면 네트워크 전체가 프레임 안에서 이동한 뒤 시작 위치로 돌아갑니다."
     },
     "rev:graphviz:story:exact.clip.alt": {
-      "h": "3d344c28721d",
-      "t": "Graphviz Online의 만들어낸 페리 노선 목록. Engine 메뉴에서 circo를 선택하면 Harbor를 가운데에 두고 다른 정류장을 그 주위에 배치해 지도를 다시 그립니다. 지도가 이동했다가 돌아오고, dot가 첫 레이아웃을 되돌립니다."
+      "h": "bbbcbd78c577",
+      "t": "dot 레이아웃의 가상의 원형 경로 그래프가 있는 Graphviz Online에서 Engine을 neato로 바꾸고 HillStation [pos=\"1,5!\"]을 입력하면 HillStation이 상단 중앙에 고정되고 다른 장소들이 그 주변에 자리 잡으며, 실행 취소하고 dot으로 돌아가면 레이아웃이 복원됩니다"
     },
     "rev:graphviz:story:flowchart.clip.alt": {
       "h": "05d89f29c88f",

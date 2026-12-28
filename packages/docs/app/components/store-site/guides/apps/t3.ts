@@ -1,3 +1,4 @@
+import { t3Copies } from "../clips";
 import { terminalPerformance } from "../conductor-performance";
 import type { AppGuide } from "../types";
 
@@ -104,6 +105,7 @@ export const t3: AppGuide = {
           ],
         },
       ],
+      clip: t3Copies,
       credit: [
         "Sources: ",
         {

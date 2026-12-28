@@ -161,8 +161,8 @@
       "t": "Todoist 用起來更省事。您可以列出到期事項，不必猜需要花多久；但要在 Todoist 為任務設定所需時間，則需要 Pro。"
     },
     "rev:super-productivity:story:plan-a-day.clip.alt": {
-      "h": "17036628513b",
-      "t": "Super Productivity「今日」畫面中的三項虛構任務，預估工作時間約九小時。將「Order supplies」開啟並排到明天後，它會從清單中移除，剩下兩項任務，預估時間約七小時。"
+      "h": "0573cddd2d89",
+      "t": "Super Productivity 網頁版的 Today 檢視裡有三個虛構任務，預估合計約九小時，把 Order supplies 安排到明天會將其移除，留下約七小時的兩個任務，然後從 Inbox 安排回今天即恢復約九小時的三個任務"
     },
     "rev:super-productivity:story:track-time.heading": {
       "h": "b0674261b1cf",
@@ -499,6 +499,10 @@
     "rev:super-productivity:story:track-time.clip.alt": {
       "h": "a0a5a80212bb",
       "t": "Super Productivity 的 Today 清單中，在 Sketch garden layout 上啟動即時計時器後，Working today 會漲到對照 30m 預估的 1m，然後暫停並把 Time Spent 重置為 0m 即恢復初始檢視"
+    },
+    "rev:super-productivity:story:integrations-and-focus.clip.alt": {
+      "h": "25ed5ba470b7",
+      "t": "Super Productivity 網頁版 20.4.0WB 裡有兩個虛構的 Today 任務，Settings、Plugins 和 Integrations 列出了包括 GitHub Issues 在內的問題提供商外掛且均未連接，然後 Today 即回到初始清單"
     }
   }
 }

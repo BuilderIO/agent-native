@@ -161,8 +161,8 @@
       "t": "O Todoist exige menos. Você pode listar o que vence sem estimar quanto tempo leva, mas para definir uma duração para as tarefas é preciso ter o Pro."
     },
     "rev:super-productivity:story:plan-a-day.clip.alt": {
-      "h": "17036628513b",
-      "t": "Três tarefas fictícias na visualização Today do Super Productivity, com cerca de nove horas de trabalho estimado. Abrir Order supplies e planejá-la para amanhã a remove da lista, que fica com duas tarefas e cerca de sete horas."
+      "h": "0573cddd2d89",
+      "t": "A visualização Hoje do aplicativo web Super Productivity com três tarefas fictícias totalizando cerca de nove horas estimadas onde planejar Order supplies para amanhã a remove deixando duas tarefas com cerca de sete horas, e planejar para hoje a partir da Caixa de entrada restaura três tarefas com cerca de nove horas"
     },
     "rev:super-productivity:story:track-time.heading": {
       "h": "b0674261b1cf",
@@ -499,6 +499,10 @@
     "rev:super-productivity:story:track-time.clip.alt": {
       "h": "a0a5a80212bb",
       "t": "A lista Hoje do Super Productivity onde iniciar o timer ao vivo em Sketch garden layout roda até Working today marcar 1m contra sua estimativa de 30m, e pausar e redefinir Time Spent para 0m restaura a visualização inicial"
+    },
+    "rev:super-productivity:story:integrations-and-focus.clip.alt": {
+      "h": "25ed5ba470b7",
+      "t": "O aplicativo web Super Productivity 20.4.0WB com duas tarefas fictícias de Hoje onde Settings, Plugins e Integrations lista os plugins de provedores de issues, incluindo GitHub Issues, sem nenhum conectado, e Hoje volta à lista inicial"
     }
   }
 }

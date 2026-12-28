@@ -1,5 +1,6 @@
 import { appleNotesPerformance } from "../apple-notes-performance";
 import {
+  memosCapturePlatforms,
   memosFindNote,
   memosLookAfter,
   memosOrganizeByTag,
@@ -139,6 +140,7 @@ export const memos: AppGuide = {
           ],
         },
       ],
+      clip: memosCapturePlatforms,
     },
     {
       kind: "story",

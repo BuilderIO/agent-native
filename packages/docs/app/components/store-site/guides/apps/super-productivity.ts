@@ -3,6 +3,7 @@ import {
   superProductivityPlanDay,
   superProductivityPriority,
   superProductivityTrackTime,
+  superProductivityIntegrationsFocus,
 } from "../clips";
 import { localTasksPerformance } from "../todoist-performance";
 import type { AppGuide } from "../types";
@@ -205,6 +206,7 @@ export const superProductivity: AppGuide = {
           ],
         },
       ],
+      clip: superProductivityIntegrationsFocus,
     },
   ],
   studies: {},

@@ -2818,8 +2818,8 @@ Clip of Super Productivity, recorded by us on Dec 25, 2026. The poster is the cl
   Recorded in Super Productivity (MIT, https://github.com/super-productivity/super-productivity) with made-up tasks. We added the pointer and sped up the clip a little.
 
 Clip of Super Productivity, recorded by us on Dec 26, 2026. The poster is the clip's first frame.
-  /store-preview/guides/super-productivity/super-productivity-plan-a-day-clip.mp4, super-productivity-plan-a-day-clip.webp
-  Recorded in Super Productivity (MIT) web edition using three invented tasks. We captured it frame by frame and sped it up.
+  /store-preview/guides/super-productivity/super-productivity-plan-a-day.mp4, super-productivity-plan-a-day.webp
+  Super Productivity web app with three fictional estimated tasks; Order supplies moves to tomorrow and back to today. Captured frame by frame and sped up.
 
 Clip of code-server, recorded by us on Dec 25, 2026. The poster is the clip's first frame.
   /store-preview/apps/code-server-clip.mp4, code-server-clip.webp, code-server-clip-640.webp, code-server-clip-960.webp
@@ -3602,3 +3602,47 @@ guides/photocraft/photocraft-cutouts.webp
 guides/squoosh/squoosh-formats-and-limits.mp4
 guides/squoosh/squoosh-formats-and-limits.webp
   Squoosh web app on loopback with the Matterhorn photograph by Tingwei Zhang via Unsplash; Limit size 200 kB Fit raises Quality 75 to 86. Captured frame by frame and sped up.
+
+guides/calendar/calendar-week-planning.mp4
+guides/calendar/calendar-week-planning.webp
+  Agent-Native Calendar web edition with a synthetic Orchid and Seed events week; Day and Week shortcuts and Command-K event search are shown, nothing is sent.
+
+guides/t3/t3-copies.mp4
+guides/t3/t3-copies.webp
+  T3 Code 0.1.17 beta web client on Linux loopback with a fictional Fieldnotes repository; New worktree is highlighted and Current checkout is reselected, no worktree created.
+
+guides/memos/memos-capture-and-platforms.mp4
+guides/memos/memos-capture-and-platforms.webp
+  Memos 26.11.3 on loopback with a fictional Weekend camping pack list memo; Share expands to Copy Link, Share as image and Manage share links and no link is created.
+
+guides/graphviz-review/graphviz-exact.mp4
+guides/graphviz-review/graphviz-exact.webp
+  Graphviz Online with a fictional circular routes graph; the neato engine pins HillStation with a coordinate. Captured frame by frame and sped up.
+
+guides/drawdb/drawdb-share.mp4
+guides/drawdb/drawdb-share.webp
+  Self-hosted drawDB 1.9.0 on loopback with a synthetic flights diagram; Export as DBML is highlighted and never triggered, so no file is downloaded.
+
+guides/excalidraw/excalidraw-customer-ready.mp4
+guides/excalidraw/excalidraw-customer-ready.webp
+  Excalidraw web app with two synthetic labeled boxes; the red Stroke swatch tints both outlines and labels, then black and delete restore the blank canvas.
+
+guides/gridcraft/gridcraft-formulas.mp4
+guides/gridcraft/gridcraft-formulas.webp
+  GridCraft web edition on loopback with a fictional parts list; =XLOOKUP(D2,A2:A6,B2:B6) returns 129 for Monitor arm. Captured frame by frame and sped up.
+
+guides/univer/univer-in-your-own-page.mp4
+guides/univer/univer-in-your-own-page.webp
+  Univer Sheets 0.6.6 on loopback in a fictional Northwind Furniture quote page; changing quantity 4 to 5 updates the $3,360 total and $1,008 deposit.
+
+guides/comfyui/comfyui-boxes.mp4
+guides/comfyui/comfyui-boxes.webp
+  ComfyUI 0.50.0 CPU loopback with a synthetic garden image; the middle Upscale Image box scrubs 512 to 1024 and back with links intact.
+
+guides/gridcraft/gridcraft-macros.mp4
+guides/gridcraft/gridcraft-macros.webp
+  GridCraft web edition on loopback with a blank sheet; its own recorder records Answer42 and replays 42 at B5. Captured frame by frame and sped up.
+
+guides/super-productivity/super-productivity-integrations-and-focus.mp4
+guides/super-productivity/super-productivity-integrations-and-focus.webp
+  Super Productivity 20.4.0WB web app with two fictional tasks; the Integrations list shows GitHub Issues among providers and none is connected.

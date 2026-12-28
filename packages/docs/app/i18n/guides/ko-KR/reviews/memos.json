@@ -551,6 +551,10 @@
     "rev:memos:story:look-after-memos.clip.alt": {
       "h": "1ed528be868a",
       "t": "루프백의 Memos 26.11.3에서 가상의 Weekend camping pack list 메모를 보여주며, 타임스탬프에서 메모 상세를 열면 이 자체 서버에서 Edit, Write a comment, Share 동작이 나타나고, Home을 누르면 타임라인으로 돌아갑니다"
+    },
+    "rev:memos:story:capture-and-platforms.clip.alt": {
+      "h": "f607c64f4158",
+      "t": "루프백의 Memos 26.11.3에서 가상의 Weekend camping pack list 메모를 보여주며, 타임스탬프에서 상세를 열고 Share를 펼치면 링크를 만들지 않고 Copy Link, Share as image, Manage share links가 나타나고, Home을 누르면 타임라인으로 돌아갑니다"
     }
   }
 }

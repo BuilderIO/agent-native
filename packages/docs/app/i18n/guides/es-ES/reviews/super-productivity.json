@@ -161,8 +161,8 @@
       "t": "Todoist requiere menos. Puede anotar lo que tiene pendiente sin calcular cuánto tardará, pero para indicar la duración de las tareas necesita Pro."
     },
     "rev:super-productivity:story:plan-a-day.clip.alt": {
-      "h": "17036628513b",
-      "t": "Tres tareas ficticias en la vista Hoy de Super Productivity, con unas nueve horas de trabajo estimado. Al abrir Order supplies y programarla para mañana, desaparece de la lista, que se queda con dos tareas y unas siete horas."
+      "h": "0573cddd2d89",
+      "t": "La vista Hoy de la aplicación web de Super Productivity con tres tareas ficticias que suman unas nueve horas estimadas donde planificar Order supplies para mañana la quita dejando dos tareas en unas siete horas, y luego planificarla para hoy desde Inbox restaura tres tareas en unas nueve horas"
     },
     "rev:super-productivity:story:track-time.heading": {
       "h": "b0674261b1cf",
@@ -499,6 +499,10 @@
     "rev:super-productivity:story:track-time.clip.alt": {
       "h": "a0a5a80212bb",
       "t": "La lista Hoy de Super Productivity donde iniciar el temporizador en vivo en Sketch garden layout se ejecuta hasta que Working today marca 1m frente a su estimación de 30m, y luego pausar y restablecer Time Spent a 0m restaura la vista inicial"
+    },
+    "rev:super-productivity:story:integrations-and-focus.clip.alt": {
+      "h": "25ed5ba470b7",
+      "t": "La aplicación web Super Productivity 20.4.0WB con dos tareas ficticias de Hoy donde Settings, Plugins e Integrations enumera los complementos de proveedores de incidencias, incluido GitHub Issues, sin ninguno conectado, y luego Hoy vuelve a la lista inicial"
     }
   }
 }

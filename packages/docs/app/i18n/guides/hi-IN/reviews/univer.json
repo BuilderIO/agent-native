@@ -567,6 +567,10 @@
     "rev:univer:story:filters.clip.alt": {
       "h": "6505a284c0f2",
       "t": "Univer Sheets की काल्पनिक Regional sales तालिका जहाँ Region फ़िल्टर ड्रॉपडाउन चयन साफ़ करता है और केवल West चेक करता है जिससे Confirm केवल तीन West ऑर्डर छोड़ता है, फिर Select All और Confirm सभी नौ ऑर्डर वापस लाते हैं"
+    },
+    "rev:univer:story:in-your-own-page.clip.alt": {
+      "h": "4893f4674c97",
+      "t": "लूपबैक पर काल्पनिक Northwind Furniture कोट पृष्ठ में Univer Sheets 0.6.6 जहाँ Oak side chair मात्रा 4 से 5 बदलने पर शीट के बगल में लाइव कुल $3,360 और जमा $1,008 अद्यतन होता है, फिर Undo करने से $3,140 वापस आ जाता है"
     }
   }
 }

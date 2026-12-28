@@ -547,6 +547,10 @@
     "rev:t3:perfText.evidence": {
       "h": "b766b5aaa688",
       "t": "كيف وقّتنا الطرفيات وكل عملية تشغيل"
+    },
+    "rev:t3:story:copies.clip.alt": {
+      "h": "d585a4b8417b",
+      "t": "T3 Code 0.1.17 التجريبي على Linux مع مستودع Fieldnotes خيالي حيث يُظهر فتح منتقي النسخة أسفل المؤلف تمييز New worktree، ثم يعيد اختيار Current checkout المسودة البدئية دون إنشاء أي نسخة عمل"
     }
   }
 }

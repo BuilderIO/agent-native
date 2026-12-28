@@ -547,6 +547,10 @@
     "rev:t3:perfText.evidence": {
       "h": "b766b5aaa688",
       "t": "ターミナルとすべての実行をどのように計測したか"
+    },
+    "rev:t3:story:copies.clip.alt": {
+      "h": "d585a4b8417b",
+      "t": "架空の Fieldnotes リポジトリを表示する Linux 版 T3 Code 0.1.17 ベータで、コンポーザー下のチェックアウトセレクターを開くと New worktree がハイライトされ、Current checkout を選ぶとワークツリーを作成せず元のドラフトに戻ります"
     }
   }
 }

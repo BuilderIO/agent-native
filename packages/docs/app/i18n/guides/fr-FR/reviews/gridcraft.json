@@ -835,6 +835,14 @@
     "rev:gridcraft:story:compare-and-reshape.clip.alt": {
       "h": "bf5657093060",
       "t": "L’édition web GridCraft avec un large tableau Region, Jan, Feb et Mar sélectionné où Data et Unpivot Columns le remodèle en six lignes rangées Region, Month et Sales sur une nouvelle feuille Sheet1 (Unpivoted), puis annuler restaure le large tableau"
+    },
+    "rev:gridcraft:story:formulas.clip.alt": {
+      "h": "bf14ce957202",
+      "t": "L’édition web GridCraft en boucle locale avec une liste de pièces fictive où taper =XLOOKUP(D2,A2:A6,B2:B6) sous Lookup Monitor arm calcule 129 en direct, resélectionner le résultat affiche la formule à côté de 129, puis annuler la supprime et revient à la cellule vide"
+    },
+    "rev:gridcraft:story:macros.clip.alt": {
+      "h": "f85974c9cc92",
+      "t": "L’édition web GridCraft en boucle locale avec une feuille vierge où enregistrer une macro nommée Answer42 tape 42 en B2, arrêter et l’exécuter en B5 rejoue 42 avec un toast Ran macro Answer42, puis trois annulations restaurent la feuille vierge"
     }
   }
 }

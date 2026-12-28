@@ -551,6 +551,10 @@
     "rev:memos:story:look-after-memos.clip.alt": {
       "h": "1ed528be868a",
       "t": "लूपबैक पर Memos 26.11.3 के साथ काल्पनिक Weekend camping pack list मेमो जहाँ उसके टाइमस्टैम्प से मेमो विवरण खोलने पर इस अपने सर्वर पर Edit, Write a comment और Share क्रियाएँ दिखती हैं, फिर Home टाइमलाइन पर वापस आता है"
+    },
+    "rev:memos:story:capture-and-platforms.clip.alt": {
+      "h": "f607c64f4158",
+      "t": "लूपबैक पर Memos 26.11.3 के साथ काल्पनिक Weekend camping pack list मेमो जहाँ उसके टाइमस्टैम्प से विवरण खोलकर Share फैलाने पर Copy Link, Share as image और Manage share links बिना कोई लिंक बनाए दिखते हैं, फिर Home टाइमलाइन पर वापस आता है"
     }
   }
 }

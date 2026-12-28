@@ -161,8 +161,8 @@
       "t": "Todoist verlangt weniger Aufwand. Sie können Fälliges auflisten, ohne zu schätzen, wie lange es dauert. Aufgaben dort mit einer Dauer zu versehen, erfordert jedoch Pro."
     },
     "rev:super-productivity:story:plan-a-day.clip.alt": {
-      "h": "17036628513b",
-      "t": "Drei beispielhafte Aufgaben in der Heute-Ansicht von Super Productivity mit geschätzt insgesamt etwa neun Stunden Arbeit. Order supplies wird geöffnet und für morgen eingeplant. Dadurch verschwindet die Aufgabe aus der Liste. Übrig bleiben zwei Aufgaben mit geschätzt insgesamt etwa sieben Stunden."
+      "h": "0573cddd2d89",
+      "t": "Die Heute-Ansicht der Super-Productivity-Webapp mit drei fiktiven Aufgaben von zusammen etwa neun Stunden Schätzung, bei der das Planen von Order supplies für morgen es entfernt und zwei Aufgaben mit etwa sieben Stunden lässt und das Planen für heute aus dem Posteingang dann drei Aufgaben mit etwa neun Stunden wiederherstellt"
     },
     "rev:super-productivity:story:track-time.heading": {
       "h": "b0674261b1cf",
@@ -499,6 +499,10 @@
     "rev:super-productivity:story:track-time.clip.alt": {
       "h": "a0a5a80212bb",
       "t": "Die Heute-Liste von Super Productivity, bei der der Start des Live-Timers auf Sketch garden layout läuft, bis Working today gegen seine 30m-Schätzung auf 1m zählt, und Pausieren und Zurücksetzen von Time Spent auf 0m dann die Ausgangsansicht wiederherstellen"
+    },
+    "rev:super-productivity:story:integrations-and-focus.clip.alt": {
+      "h": "25ed5ba470b7",
+      "t": "Die Super-Productivity-Webapp 20.4.0WB mit zwei fiktiven Heute-Aufgaben, bei der Settings, Plugins und Integrations Issue-Provider-Erweiterungen einschließlich GitHub Issues ohne verbundene auflistet und Heute dann zur Ausgangsliste zurückkehrt"
     }
   }
 }

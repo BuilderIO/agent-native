@@ -547,6 +547,10 @@
     "rev:t3:perfText.evidence": {
       "h": "b766b5aaa688",
       "t": "我们如何对终端和每次运行计时"
+    },
+    "rev:t3:story:copies.clip.alt": {
+      "h": "d585a4b8417b",
+      "t": "Linux 版 T3 Code 0.1.17 测试版里有一个虚构的 Fieldnotes 仓库，打开编辑器下方的检出选择器会高亮 New worktree，然后选择 Current checkout 恢复初始草稿且不创建任何工作树"
     }
   }
 }

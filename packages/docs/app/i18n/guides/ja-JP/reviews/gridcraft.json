@@ -835,6 +835,14 @@
     "rev:gridcraft:story:compare-and-reshape.clip.alt": {
       "h": "bf5657093060",
       "t": "選択された広い Region、Jan、Feb、Mar テーブルを表示する GridCraft ウェブ版で、Data と Unpivot Columns がそれを新しい Sheet1 (Unpivoted) シート上で6行の Region、Month、Sales に整形し、元に戻すと広いテーブルに戻ります"
+    },
+    "rev:gridcraft:story:formulas.clip.alt": {
+      "h": "bf14ce957202",
+      "t": "ループバック上の GridCraft ウェブ版で架空の部品リストを表示し、Lookup Monitor arm の下に =XLOOKUP(D2,A2:A6,B2:B6) と入力すると 129 がライブ計算され、結果を再選択すると 129 の横に式が表示され、元に戻すと空のセルに戻ります"
+    },
+    "rev:gridcraft:story:macros.clip.alt": {
+      "h": "f85974c9cc92",
+      "t": "ループバック上の GridCraft ウェブ版で空白シートを表示し、Answer42 というマクロを記録すると B2 に 42 が入力され、停止して B5 で実行すると Ran macro Answer42 トーストとともに 42 が再生され、3回の元に戻しで空白シートに戻ります"
     }
   }
 }

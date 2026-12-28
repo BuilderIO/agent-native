@@ -835,6 +835,14 @@
     "rev:gridcraft:story:compare-and-reshape.clip.alt": {
       "h": "bf5657093060",
       "t": "GridCraft 网页版中选中了一张宽表 Region、Jan、Feb 和 Mar，Data 和 Unpivot Columns 会把它在新的 Sheet1 (Unpivoted) 工作表上重塑为整齐的六行 Region、Month 和 Sales，然后撤销恢复宽表"
+    },
+    "rev:gridcraft:story:formulas.clip.alt": {
+      "h": "bf14ce957202",
+      "t": "本地回环的 GridCraft 网页版里有一份虚构零件清单，在 Lookup Monitor arm 下输入 =XLOOKUP(D2,A2:A6,B2:B6) 会实时算出 129，重新选定结果会在 129 旁显示公式，然后撤销将其移除回到空单元格"
+    },
+    "rev:gridcraft:story:macros.clip.alt": {
+      "h": "f85974c9cc92",
+      "t": "本地回环的 GridCraft 网页版中有一张空白表，录制名为 Answer42 的宏会在 B2 输入 42，停止并在 B5 运行会播放 42 并弹出 Ran macro Answer42 提示，然后三次撤销恢复空白表"
     }
   }
 }
