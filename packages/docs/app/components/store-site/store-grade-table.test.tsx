@@ -2047,8 +2047,9 @@ it("pins every generated separate-tests note across comparisons and reviews and 
     acrobat:
       "ONLYOFFICE’s speed grade comes from a separate PDF test against PdfCraft. PdfCraft keeps its grade from the Acrobat test.",
     // oracle-change: Calc keeps its Mac grade in the table. Its Linux result against GenOffice is shown separately.
+    // oracle-change: Univer Sheets was retimed on a Mac.
     excel:
-      "Only GridCraft and Calc have speed grades you can compare directly with Excel’s. GenOffice Sheets was compared with GridCraft on a Mac, and Univer Sheets with GridCraft on Linux.",
+      "Only GridCraft and Calc have speed grades you can compare directly with Excel’s. GenOffice Sheets and Univer Sheets were each compared with GridCraft on a Mac.",
     // oracle-change: Google Sheets has its own test against GridCraft’s web edition, so the note names all three tests.
     // oracle-change: One Mac test on December 27 grades all three Sibelius page apps, so that page has no two-test note.
     // oracle-change: The desktop comparison supplies OpenClaw’s grade alongside the separate Hermes terminal test.
@@ -2063,8 +2064,9 @@ it("pins every generated separate-tests note across comparisons and reviews and 
     // oracle-change: Vikunja now uses the network trial against Todoist.
     todoist:
       "Speed grades here come from two separate tests, so they can’t all be compared with each other. Vikunja appears in both tests; its grade comes from the one with Todoist.",
+    // oracle-change: Univer Sheets was retimed against GridCraft on a Mac.
     "google-sheets":
-      "The three sets of speed grades aren’t directly comparable. Google Sheets ran against GridCraft’s web edition on a Mac, and Univer Sheets ran against GridCraft on Linux. GridCraft and LibreOffice Calc keep their Mac grades from the Excel comparison.",
+      "Speed grades here come from separate tests. GridCraft ran the same jobs against Google Sheets and against Univer Sheets on a Mac, and we used it to put Univer Sheets on Google Sheets’ scale. GridCraft and LibreOffice Calc keep their Mac grades from the Excel comparison.",
     illustrator:
       "Speed grades here come from two separate tests, so they can’t all be compared with each other. Inkscape was tested on Linux, Adobe Illustrator, VectorCraft and SVG-Edit on a Mac. VectorCraft ran in both, and its grade comes from the Mac.",
     indesign:

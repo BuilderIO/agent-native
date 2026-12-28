@@ -313,9 +313,9 @@ describe("docs agent web generation", () => {
     const sheets = pages.find(
       ({ path }) => path === "/apps/alternatives/google-sheets/",
     )?.markdown;
-    // oracle-change: The revised note distinguishes the three tests and retains the Excel grades.
+    // oracle-change: Univer Sheets was retimed on a Mac and linked through GridCraft.
     expect(sheets).toContain(
-      "The three sets of speed grades aren’t directly comparable. Google Sheets ran against GridCraft’s web edition on a Mac, and Univer Sheets ran against GridCraft on Linux. GridCraft and LibreOffice Calc keep their Mac grades from the Excel comparison.",
+      "Speed grades here come from separate tests. GridCraft ran the same jobs against Google Sheets and against Univer Sheets on a Mac, and we used it to put Univer Sheets on Google Sheets’ scale. GridCraft and LibreOffice Calc keep their Mac grades from the Excel comparison.",
     );
     expect(sheets).toContain(
       "GridCraft’s speed grade comes from our test against Excel.",

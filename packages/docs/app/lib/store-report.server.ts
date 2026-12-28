@@ -299,7 +299,7 @@ function sharedSpeed(slug: string, name: string, reviewId?: string) {
   if (slug === "excel" && name === "Univer Sheets")
     return {
       source: "google-sheets",
-      note: "We timed pasting, filling and recalculating 25,000 rows against GridCraft in Chrome on Linux. We didn’t use Excel files. The timer could stop up to 0.35 seconds late, enough to change the grade.",
+      note: "Univer Sheets got its speed letter in our test with GridCraft on a Mac. Excel wasn’t in that test.",
     };
   if (
     (slug === "omnigraffle" && name === "Graphviz Online") ||

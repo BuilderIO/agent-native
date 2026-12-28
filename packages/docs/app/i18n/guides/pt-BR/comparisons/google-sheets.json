@@ -677,24 +677,16 @@
       "t": "27 de dezembro de 2026 · Usamos a mesma pasta de trabalho do Excel nos dois aplicativos, com 120,000 linhas, 12 colunas e fórmulas em cinco delas. O Google Sheets a abriu como um arquivo do Excel, sem convertê-la para seu próprio formato. Não testamos uma planilha no formato do Google. Os dois aplicativos rodaram no Chrome 159.0.8154.113 em um único Mac com um chip M4, 16 GB de memória e macOS 26.6.2. O Google Sheets funcionou online. O GridCraft web 0.20.0 rodou a partir de uma cópia naquele Mac.\n\nPara recalcular, mudamos uma taxa de câmbio. Colamos 60,000 linhas em uma nova planilha e ordenamos todas as 120,000 por três colunas. Usamos cliques e teclas no Google Sheets, mas um script passou seus comandos diretamente ao GridCraft, então os tempos do GridCraft deixam de fora os menus. Paramos na última alteração grande nas células e conferimos todos os resultados.\n\nUsamos o tempo do meio para cada tarefa. O Google Sheets foi primeiro nas rodadas 1, 3 e 4, e o GridCraft nas rodadas 2 e 5. Adicionamos duas rodadas para recalcular porque os três primeiros tempos do Google variaram de 5.6 a 12.4 segundos. Não sabemos por que um levou 12.4. Os tempos do Google incluem seus servidores e nossa conexão, que mediu cerca de 800 Mbps depois da rodada 3.\n\nO Google Sheets uma vez ordenou pelas colunas erradas porque nossa configuração tinha falhado, então deixamos esse tempo de fora e repetimos a ordenação. Planejamos cronometrar também um filtro, mas ele falhou duas vezes na prática e cronometramos a colagem no lugar dele. Com uma pasta de trabalho de 30,000 linhas, o GridCraft terminou em menos de um segundo, então escolhemos a maior."
     },
     "cmp:google-sheets:add[0].scope": {
-      "h": "309a8d33f8ff",
-      "t": "Quatro rodadas cronometradas de três tarefas em 25,000 linhas · Linux · 26 de dezembro de 2026"
+      "h": "d63962c323e7",
+      "t": "Mediana de três rodadas por tarefa · Mac · 27 de dezembro de 2026"
     },
     "cmp:google-sheets:add[0].summary": {
-      "h": "33b7c0eb1201",
-      "t": "**O GridCraft foi mais rápido no Linux para colar tabelas grandes, preencher uma coluna e recalcular.** A maior espera foi colar 25.000 linhas no Univer Sheets, cerca de dois segundos contra menos de um segundo no GridCraft."
+      "h": "ace39334a08c",
+      "t": "**No Mac, o GridCraft foi mais rápido que o Univer Sheets nas três tarefas.** O Univer Sheets levou cerca de 12 segundos para recalcular, 34 para colar 60.000 linhas e 14 para classificar. A edição web do GridCraft levou cerca de 2, 3,5 e 5."
     },
     "cmp:google-sheets:add[0].method": {
-      "h": "1b0d2d313a42",
-      "t": "Em 26 de dezembro de 2026, cronometramos o Univer Sheets 1.7.0 e o GridCraft 0.20.0 no Chrome for Testing 159.0.8154.112 no mesmo computador Linux (8 núcleos, 32 GB de memória), um app de cada vez em uma janela de navegador visível com um novo perfil vazio. Ambos os apps rodaram no Chrome com seu sandbox desativado, então um desktop Linux normal pode apresentar tempos diferentes. Cada app fez cada tarefa quatro vezes, alternando entre os apps. Colar colocou 25.000 linhas de texto em uma planilha em branco. Preencher para baixo copiou a fórmula =D2*E2*$H$1 da linha 2 para a linha 25.001 com Ctrl+D. Recalcular alterou um valor e aguardou três colunas de fórmulas encadeadas em todas as 25.000 linhas se estabilizarem. Verificamos cada resultado em relação a valores calculados separadamente, incluindo a última linha de cada tarefa. O cronômetro correu da colagem ou pressionamento de tecla até a tela mudar pela última vez. Tiramos uma captura de tela a cada 300 ms e paramos na primeira captura de uma tela que permaneceu inalterada por 3 segundos, e não contamos esses 3 segundos. Uma captura de tela levou até 51 ms, então um tempo pode ser até cerca de 351 ms maior. Cada app recebe um décimo de segundo por tarefa sem dedução, e uma tarefa só conta se pelo menos um app precisar de um segundo ou mais com qualquer rodada deixada de fora. Escolhemos Preencher para Baixo depois que execuções práticas já haviam mostrado que era lento no Univer Sheets. Ordenar levou menos de um segundo em ambos os apps nesse tamanho, e esta edição do Univer Sheets não tem Localizar e Substituir, então nenhum dos dois conta. O GridCraft não terminou de colar 120.000 linhas em nossos testes, enquanto o Univer Sheets colou todas as 120.000 linhas corretamente. O fim de uma tarefa é o que está visível na tela. Todas as quatro rodadas contaram em cada tarefa. Nenhuma dessas rodadas foi descartada."
-    },
-    "cmp:google-sheets:add[0].gn[Univer Sheets]": {
-      "h": "6eeb29678036",
-      "t": "Esta nota ficou por pouco. Nosso cronômetro pode parar até cerca de 0.35 segundo depois. Dependendo de quais tempos foram afetados, o Univer Sheets pode receber D, ou o recálculo pode ser rápido demais para contar, deixando o app sem nota de velocidade."
-    },
-    "cmp:google-sheets:add[0].gn[GridCraft]": {
-      "h": "b66b925c982c",
-      "t": "O GridCraft mantém a nota de velocidade que obteve na comparação com o Excel nesta página. Neste teste no Linux, foi mais rápido nas três tarefas. Os tempos dele para colar e preencher para baixo variaram mais de 20%."
+      "h": "5c69c09c807e",
+      "t": "Em 27 de dezembro de 2026, medimos o Univer Sheets 1.7.0, a edição gratuita, e a edição web do GridCraft 0.20.0 no Chrome 159.0.8154.113, no mesmo Mac com chip M4, 16 GB de memória e macOS 26.6.2. Os dois tinham a mesma pasta de trabalho de 120.000 linhas com fórmulas. O Univer Sheets gratuito não abre arquivos do Excel, por isso carregamos nele os mesmos valores e fórmulas antes de medir. Cada app recalculou após mudar uma taxa, colou 60.000 linhas e classificou por três colunas, três vezes, alternando quem começava. Um script deu os comandos diretamente aos dois, então os tempos não incluem os menus. Paramos na última grande mudança nas células e conferimos cada resultado. Logo após classificar, a célula de resumo da última linha no Univer Sheets ainda mostrava o valor antigo. O GridCraft fez as mesmas tarefas no nosso teste com o Google Sheets, então o usamos para colocar o Univer Sheets na escala do Google Sheets."
     },
     "cmp:google-sheets:qa[0][0]": {
       "h": "675c8ccc8491",
@@ -811,26 +803,6 @@
     "alt:google-sheets:cred[1].text": {
       "h": "ebe1e68e44c5",
       "t": "Imagem da tabela dinâmica do LibreOffice Calc: a tabela dinâmica da nossa pasta de trabalho de teste no Calc, dezembro de 2026, recortada para a janela do Calc a partir de uma captura de tela maior."
-    },
-    "cmp:google-sheets:add[1].scope": {
-      "h": "ffbc84a1a7a4",
-      "t": "Três rodadas cronometradas de cinco tarefas com 25,000 linhas · Linux · 27 de dezembro de 2026"
-    },
-    "cmp:google-sheets:add[1].summary": {
-      "h": "cbbb383652b7",
-      "t": "**O LibreOffice Calc terminou cada tarefa mais rápido que o Univer Sheets no Linux.** A diferença foi mais fácil de ver ao colar 25,000 linhas. O Calc levou bem menos de um segundo e o Univer Sheets precisou de cerca de dois. Preencher e recalcular foram quase instantâneos no Calc. Ordenar e filtrar levaram um quinto de segundo ou menos em ambos os apps."
-    },
-    "cmp:google-sheets:add[1].method": {
-      "h": "41f9178d156d",
-      "t": "Em 27 de dezembro de 2026, cronometramos o Univer Sheets 1.7.0 (a edição gratuita, servida localmente) e o LibreOffice Calc 24.2.7.2 no mesmo computador Linux (16 núcleos), um app de cada vez em uma janela visível, alternando quem ia primeiro. Colar colocou as mesmas 25,000 linhas de texto em uma planilha em branco. Preencher copiou =D2*E2*$H$1 da linha 2 à linha 25,001. Recalcular mudou H1 de 2 para 3 e esperou três colunas de fórmulas encadeadas em todas as linhas. Ordenar ordenou a tabela por quantidade, em ordem crescente. Filtrar manteve apenas as linhas West (6,445 de 25,000). Para preencher e recalcular, as últimas linhas estavam na tela quando a tarefa começou, então o fim mostra a última linha concluída. Uma gravação de tela ffmpeg a 30 quadros por segundo cobriu os dois apps. O cronômetro começou no quadro em que o ponteiro saiu de sua posição de espera no canto inferior direito, lido da própria gravação. Ele foi do colar, da tecla ou do último clique até a área das células corresponder pela primeira vez à sua imagem final e permanecer inalterada até o fim da gravação, pelo menos 2 segundos depois (as barras de ferramentas, a barra de fórmulas e a barra de status não contam). Definimos a tolerância de correspondência abaixo da mudança de um dígito digitado, depois de conferir que um único dígito é registrado nos dois apps e uma tela parada não registra nada. Os tempos são exatos a cerca de 33 ms, um quadro. A janela de importação de texto do Calc foi clicada assim que apareceu, com suas configurações de aba deixadas como estavam. Cada app ganha um décimo de segundo por tarefa sem desconto, e uma tarefa só conta se a mediana de pelo menos um dos apps foi de um segundo ou mais, então ordenar e filtrar, ambos abaixo de um segundo, não contam para a nota. Escolhemos colar, preencher e recalcular sabendo os tempos do Univer Sheets para eles no teste de 26 de dezembro acima. Uma análise anterior dessas mesmas gravações começou o cronômetro cerca de um segundo antes, em uma cintilação fraca nos primeiros quadros, o que adicionou cerca de um segundo a cada tarefa nos dois apps. Os tempos aqui foram corrigidos relendo o quadro inicial nas gravações; nada foi recronometrado. Uma tentativa ainda anterior no mesmo dia foi descartada antes dessas rodadas porque seu temporizador de captura de tela reusou quadros antigos, então seus tempos não contam em lugar nenhum. Conferimos cada resultado contra valores calculados separadamente, incluindo a última linha, e lemos as imagens finais às cegas antes de decodificá-las. Todas as três rodadas contaram em cada tarefa. Nenhuma foi descartada."
-    },
-    "cmp:google-sheets:add[1].gn[Univer Sheets]": {
-      "h": "6173d0810b84",
-      "t": "Esta nota no Linux fica ao lado da nota de 26 de dezembro contra o GridCraft. Os dois testes usaram as mesmas 25,000 linhas, e as três tarefas compartilhadas foram escolhidas sabendo os tempos do Univer Sheets naquele teste anterior."
-    },
-    "cmp:google-sheets:add[1].gn[LibreOffice Calc]": {
-      "h": "d63d3652a64d",
-      "t": "O LibreOffice Calc mantém a nota de velocidade que conquistou no teste no Mac desta página. Neste teste no Linux, ele terminou cada tarefa em primeiro."
     },
     "cmp:google-sheets:trial.gn[Google Sheets]": {
       "h": "d68b9cace21f",
