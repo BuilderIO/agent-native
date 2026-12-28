@@ -241,8 +241,8 @@
       "t": "Dans quelle mesure le passage de DataGrip à DBeaver est-il facile ?"
     },
     "alt:datagrip:app:dbeaver.rev.qa[0].a": {
-      "h": "e0d1dba09b2e",
-      "t": "**Conservez votre dossier de projet DataGrip.** DBeaver documente comment importer les connexions depuis ce dossier. Vous devrez fournir séparément les mots de passe et les clés SSH."
+      "h": "dbf965e2b136",
+      "t": "**DBeaver peut importer vos connexions.** Ressaisissez vos mots de passe et reconfigurez vos tunnels SSH. Pour les deux connexions issues de fichiers de projet DataGrip créés à la main, DBeaver 26.3.1 a conservé le pilote, l’hôte, le port, la base de données et le nom d’utilisateur."
     },
     "alt:datagrip:app:dbeaver.rev.qa[0].sources[0]": {
       "h": "3761412b9347",
@@ -417,16 +417,16 @@
       "t": "Répertorie les requêtes touchées par un changement de nom avant de renommer et écrit le script qui met en ligne deux schémas. Abonnement pour travail rémunéré."
     },
     "alt:datagrip:compat.table.row[1].c[0]": {
-      "h": "144d0bf265b7",
-      "t": "SQL ouvert, importation documentée"
+      "h": "6f0fb1508beb",
+      "t": "SQL ouvert et deux connexions importées"
     },
     "alt:datagrip:compat.table.row[1].c[1]": {
       "h": "f3e7615e2f8e",
       "t": "Structure répertoriée gratuitement"
     },
     "alt:datagrip:compat.table.row[1].c[2]": {
-      "h": "20ec07a94166",
-      "t": "Pour les connexions, importez le dossier de projet DataGrip et **fournissez séparément les mots de passe et les clés SSH**. Générer un script pour faire correspondre les schémas ou comparer des tables entières requiert Enterprise ou Ultimate."
+      "h": "4bf61722b82c",
+      "t": "**Importez le dossier du projet DataGrip**, puis ressaisissez les mots de passe et reconfigurez les tunnels SSH. Générer un script pour faire correspondre les schémas ou comparer des tables entières requiert Enterprise ou Ultimate."
     },
     "alt:datagrip:compat.table.row[2].c[0]": {
       "h": "f02a9ee342da",
@@ -921,8 +921,8 @@
       "t": "Vais-je perdre mes données si je quitte DataGrip ?"
     },
     "cmp:datagrip:qa[2][1]": {
-      "h": "78b015edabdf",
-      "t": "**Non. Vos données restent dans votre base de données, quelle que soit l’application que vous utilisez pour l’ouvrir.** DBeaver peut importer vos connexions DataGrip, mais pas les mots de passe ni les clés SSH. Gardez donc vos identifiants et noms d’utilisateur à portée de main. Vos fichiers SQL s’ouvrent aussi dans DBeaver et DbGate, et vous pouvez utiliser les applications en parallèle le temps de vous décider."
+      "h": "cb74b8011714",
+      "t": "**Vos données restent dans la base de données.** DBeaver peut importer vos connexions. Vous devrez ressaisir les mots de passe et reconfigurer les tunnels SSH. DBeaver et DbGate ouvrent vos fichiers SQL, vous pouvez donc les essayer en parallèle de DataGrip."
     },
     "cmp:datagrip:qa[2][2]": {
       "h": "e5783224508d",
