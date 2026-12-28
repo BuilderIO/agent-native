@@ -197,6 +197,20 @@ export function storeEdition(outside: OutsideApp) {
   );
 }
 
+/** Include Store editions shown under a publisher name, without adding another grade row. */
+export function comparisonHosts(slug: string, listed: App[]) {
+  const outside = alternativesGuide(slug)?.outside ?? [];
+  return [
+    ...listed,
+    ...outside.flatMap((entry) => {
+      const app = storeEdition(entry);
+      return app && !listed.some((item) => item.id === app.id)
+        ? [{ ...app, name: entry.name }]
+        : [];
+    }),
+  ];
+}
+
 function comparesStoreEdition(slug: string, id: string) {
   const outside = alternativesGuide(slug)?.outside?.find(
     (entry) => entry.id === id,

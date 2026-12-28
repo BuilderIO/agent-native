@@ -821,7 +821,17 @@ it.each(["capcut", "google-photos"])(
         </MemoryRouter>
       </AgentNativeI18nProvider>,
     );
-    const firstAction = html.indexOf("/download/#store=app/");
+    // oracle-change: Kdenlive also offers Get. Verify each action follows its own heading.
+    const firstAction = html.indexOf(
+      "/download/#store=app/" + (slug === "capcut" ? "filmcraft" : "immich"),
+    );
+    if (slug === "capcut") {
+      const kdenlive = html.indexOf('id="option-kdenlive"');
+      expect(kdenlive).toBeGreaterThan(0);
+      expect(html.indexOf("/download/#store=app/kdenlive")).toBeGreaterThan(
+        kdenlive,
+      );
+    }
     expect(firstAction).toBeGreaterThan(0);
 
     const app = slug === "capcut" ? "FilmCraft" : "Immich";
@@ -1115,6 +1125,19 @@ it("gives every English comparison a table and sourced questions that start clos
     expect(html).not.toMatch(/id="workflows"|>Workflows</);
     const markdown = pages.find((entry) => entry.path === path)?.markdown;
     expect(markdown).not.toContain("## What’s it like to use?");
+    for (const id of (
+      {
+        granola: ["meetily", "anarlog"],
+        "wispr-flow": ["handy", "hex", "openwhispr"],
+        lucidchart: ["drawio"],
+      } as Record<string, string[]>
+    )[slug] ?? []) {
+      const section = html
+        .split('id="option-' + id + '"')[1]
+        ?.split('id="option-')[0];
+      expect(section).toContain("/download/#store=app/" + id);
+      expect(section).not.toContain(">Visit ");
+    }
     if (slug === "granola") {
       for (const source of [
         "/issues/448",
@@ -1127,7 +1150,9 @@ it("gives every English comparison a table and sourced questions that start clos
       }
       assert.include(html, "/apps/store/meetily/");
       assert.include(html, "/download/#store=app/meetily");
-      assert.notInclude(html, "/apps/store/anarlog/");
+      // oracle-change: Anarlog ships through Desktop on Apple silicon.
+      assert.include(html, "/apps/store/anarlog/");
+      assert.include(html, "/download/#store=app/anarlog");
       assert.notInclude(html, "/apps/store/yogurt/");
     }
     const { placed } = studyPictures(slug, [

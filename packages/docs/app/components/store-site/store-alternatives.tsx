@@ -31,6 +31,7 @@ import {
   alternatives,
   alternativesPath,
   guideAppNames,
+  comparisonHosts,
   orderedApps,
   storeEdition,
   type Comparison,
@@ -1465,10 +1466,9 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
   );
   const firstWindow = hero.windows.at(0);
   const compareFirst =
-    (single || ranked[0]?.id !== primary?.id) &&
     primary &&
     (ranked[0]?.id !== primary.id ||
-      (firstWindow && firstWindow.name !== primary.name));
+      (single && firstWindow && firstWindow.name !== primary.name));
   const options = ranked.map((app) =>
     appGrades(
       app,
@@ -1514,7 +1514,7 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
   );
   const desktop = sharedEntry(desktopSuites, guide.slug);
   const modTasks = page.tasks;
-  const modApps = apps.filter((app) =>
+  const modApps = comparisonHosts(guide.slug, apps).filter((app) =>
     modTasks.some(({ mod }) => mod.app === app.id),
   );
   const tabbed = modApps.length > 1;

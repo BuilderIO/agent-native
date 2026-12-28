@@ -152,7 +152,9 @@ it("keeps T3 feedback alongside the linked takeaway", () => {
 
 it("uses review evidence for each short note", () => {
   const notes = samples.filter((id) => sampleOf(id).note);
-  expect(notes).toHaveLength(53);
+  // oracle-change: Kdenlive now has a Store listing with a review sample.
+  expect(notes).toContain("kdenlive");
+  expect(notes).toHaveLength(54);
   for (const id of notes) {
     const { note } = sampleOf(id);
     const review = reviewFor(id);

@@ -143,6 +143,8 @@ export const listings: Readonly<Record<string, Listing | undefined>> = {
     ],
   },
   drawio: {
+    alternative: "Lucidchart",
+    leadWithSummary: true,
     overview:
       "Draw flowcharts and network diagrams offline on an Apple silicon Mac running macOS 13 or later. Diagrams stay in files on your Mac.",
     features: [
