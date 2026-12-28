@@ -1778,11 +1778,11 @@
       "status": "source",
       "source": {
         "id": "pdfcraft-agent-mentions",
-        "version": 1,
+        "version": 2,
         "base": "1955e5635f37405e001a086eb00f06762d3296a7",
-        "manifest": "fa450f610911d6521ba933c772f477c855e3028f3e4a57d978d119f7d1500f25",
-        "patch": "a43c1da607e0bbe21cb061ddd6b3887b770aa43dacf73aeae3645815e48bc092",
-        "identity": "a43c1da607e0bbe21cb061ddd6b3887b770aa43dacf73aeae3645815e48bc092"
+        "manifest": "9032c371e2b46690ea246cb1f2c53d0ccf593c451afefcd325533c65acbfff7e",
+        "patch": "985cf0b96ec4cdcdb1acc80d0b9dffa83b3ceda96ee3c7f4b41fcff05487360a",
+        "identity": "985cf0b96ec4cdcdb1acc80d0b9dffa83b3ceda96ee3c7f4b41fcff05487360a"
       }
     },
     {
