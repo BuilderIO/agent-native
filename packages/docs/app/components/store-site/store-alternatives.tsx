@@ -1536,7 +1536,11 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
     modTasks.some(({ mod }) => mod.app === app.id),
   );
   const tabbed = modApps.length > 1;
-  const activeHost = modApps.find((app) => app.id === modHost) ?? modApps[0];
+  // The page's recommended app opens first, even when another app is listed first.
+  const activeHost =
+    modApps.find((app) => app.id === modHost) ??
+    modApps.find((app) => app.id === page.primaryId) ??
+    modApps[0];
   const neighbors = reading[guide.slug];
   const related = alternatives
     .filter(

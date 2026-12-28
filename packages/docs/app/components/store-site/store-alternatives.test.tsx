@@ -383,7 +383,8 @@ it.each([
   // oracle-change: The checked Figma guide has its own file. The test below covers its app, mods and prices.
   [
     "photoshop",
-    "photocraft",
+    // oracle-change: Compositor is now first, because PhotoCraft’s speed grade fell from C to D.
+    "compositor",
     "History wipe",
     "https://www.adobe.com/products/photoshop/plans.html",
   ],
@@ -560,7 +561,8 @@ it.each([
     const { choice } = page;
     const report = choice.voices.at(0);
     assert.isDefined(report);
-    expect(page.items[0]?.name).toBe(choice.columns[0]);
+    // oracle-change: Speed grades order the apps, so the exercise app is listed but no longer has to be first.
+    expect(page.items.map((item) => item.name)).toContain(choice.columns[0]);
     const html = renderToStaticMarkup(
       <AgentNativeI18nProvider catalog={docsI18nCatalog} initialLocale="en-US">
         <MemoryRouter>
@@ -573,9 +575,8 @@ it.each([
     const shown = decodeHtml(html);
     expect(shown).toContain(page.decision ? choice.prompt : "<blockquote");
     expect(markdown).toContain("> " + choice.prompt);
-    expect(html).toContain(
-      "/apps/mods/?app=" + page.items[0]?.path.split("/").at(-2),
-    );
+    // oracle-change: The mods open on the page’s recommended app, which may not be the fastest one listed first.
+    expect(html).toContain("/apps/mods/?app=" + page.primaryId);
     if (slug === "photoshop") {
       // oracle-change: The PSD handoff section replaces the old two-editor summary.
       for (const content of [shown, markdown]) {
@@ -1506,10 +1507,10 @@ it.each([
           decodeHtml(html).includes(note);
         // oracle-change: Paired trials explain all rows together, including rows without an individual note.
         const paired = page.fieldwork?.trial?.pairedGradeNotice;
-        // oracle-change: GIMP and PhotoCraft are now graded in the test with Photoshop itself, so no mismatch is left to explain beside them.
+        // oracle-change: All three are graded in one test with Photoshop itself, so there is nothing to explain beside their grades.
         const direct =
           page.fieldwork?.trial?.runs.some((run) => run.app === "PhotoCraft") &&
-          ["gimp", "photocraft"].includes(id);
+          ["compositor", "gimp", "photocraft"].includes(id);
         // oracle-change: A row with no note has nothing to translate.
         expect(
           row.performance === null ||
