@@ -1826,7 +1826,7 @@ it.each([
     "excel",
     "D",
     // oracle-change: The Excel test now times the web edition Get installs.
-    "GridCraft’s speed grade comes from our test against Excel. Its web edition also ran in our separate test against Google Sheets. This grade is for GridCraft’s web edition, the one Get installs. Update Agent-Native Desktop to 0.2.2395 or later before pasting large tables. In older versions, Command-V can leave out most of the rows without showing an error.",
+    "GridCraft’s speed grade comes from our test against Excel. Its web edition also ran in our separate test against Google Sheets. This grade covers opening, pasting and saving in GridCraft’s web edition, the one Get installs. It leaves out recalculating, filtering, sorting and PivotTables. Update Agent-Native Desktop to 0.2.2395 or later before pasting large tables. In older versions, Command-V can leave out most of the rows without showing an error.",
   ],
 ] as const)(
   "links the %s speed grade to its original test",
@@ -2038,7 +2038,7 @@ it("pins every generated separate-tests note across comparisons and reviews and 
     // oracle-change: Calc keeps its Mac grade in the table. Its Linux result against GenOffice is shown separately.
     // oracle-change: Univer Sheets was retimed on a Mac.
     excel:
-      "You can compare the speed grades of Excel, LibreOffice Calc, GridCraft and GenOffice Sheets with each other. Univer Sheets’ grade comes from a separate comparison with GridCraft, so it isn’t on the same scale.",
+      "You can compare the speed grades of Excel, LibreOffice Calc, GridCraft and GenOffice Sheets with each other. They cover only opening, pasting and saving, not recalculating, filtering, sorting or PivotTables. Univer Sheets’ grade comes from a separate comparison with GridCraft, so it isn’t on the same scale.",
     // oracle-change: Google Sheets has its own test against GridCraft’s web edition, so the note names all three tests.
     // oracle-change: One Mac test on December 27 grades all three Sibelius page apps, so that page has no two-test note.
     // oracle-change: The desktop comparison supplies OpenClaw’s grade alongside the separate Hermes terminal test.

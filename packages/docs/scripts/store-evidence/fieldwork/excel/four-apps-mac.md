@@ -11,8 +11,10 @@ We timed three jobs in four apps on one MacBook Pro with an M4 Max, 48 GB of mem
 
 The workbook has 120,000 rows and about 600,000 formulas. We used real clicks and keys.
 
+We chose three jobs that all four apps can finish. [Our earlier test](speed.md) also covered recalculating, filtering, sorting and refreshing a PivotTable. GenOffice Sheets didn’t recalculate this workbook and refused to sort it or refresh its PivotTable, so it couldn’t be compared on those jobs. The grades here don’t cover them.
+
 - **Open:** from the click on Open to the last large change in the cells.
-- **Paste:** from Command-V into a new sheet to the last large change in the cells. We pasted 10,000 rows and 12 columns. Calc shows an import window first. Its time covers the wait for that window and the wait after the click on OK.
+- **Paste:** from Command-V into a new sheet to the last large change in the cells. We pasted 10,000 rows and 12 columns, copied to the clipboard as tab-separated plain text from outside the apps. Calc shows an import window first. Its time covers the wait for that window and the wait after the click on OK.
 - **Save a copy:** the wait for the save window, plus the wait from the click on Save to the finished file. Calc’s time includes the wait for its file format question.
 
 The time we spent choosing a name or answering a window doesn’t count.
@@ -48,7 +50,9 @@ Excel scores 79.7, a B. GenOffice Sheets scores 40.7, GridCraft 39.2 and LibreOf
 
 ## Other work on this Mac
 
-Other programs were running. We measured how much of the whole processor they used during each job. A job counts when that is under 40% for all four apps and the apps are at most 20 points apart. If not, only the apps out of line repeat it. We settled this rule after seeing the first round’s times, but it looks only at the load and never at a time.
+Other programs were running. We measured how much of the whole processor they used during each job. A job counts when that is under 40% for all four apps and the apps are at most 20 points apart. If not, only the apps out of line repeat it. Our usual limit is 10 points, so this one is looser. Open and Paste in round 1 were 15 points apart. No mix of single rounds changes any app’s letter.
+
+We settled this rule after seeing the first round’s times, but it looks only at the load and never at a time.
 
 | Job               | Round | Excel | GridCraft | Calc | GenOffice Sheets |
 | ----------------- | ----- | ----- | --------- | ---- | ---------------- |
