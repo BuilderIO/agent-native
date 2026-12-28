@@ -325,8 +325,8 @@
       "t": "Substance 3D Designer에서 만든 돌 머티리얼을 연결된 블록으로 표시한 모습, 원기둥에 적용한 모습, 평면 이미지"
     },
     "orig:substance-3d-designer:perf.summary": {
-      "h": "a4449f3cffef",
-      "t": "**Designer가 세 가지 작업을 모두 더 빨리 마쳤습니다.** 값을 하나 바꾼 뒤 컬러 맵이 업데이트되는 데 Designer에서는 약 0.5초, MaterialCraft에서는 1.5초가 걸렸습니다."
+      "h": "407c464604ff",
+      "t": "**Designer가 세 가지 작업을 모두 MaterialCraft Mac 앱보다 더 빨리 마쳤습니다.** 값을 하나 바꾼 뒤 컬러 맵이 업데이트되는 데 Designer에서는 약 0.5초, MaterialCraft에서는 1.5초가 걸렸습니다. Material Maker의 비교에는 MaterialCraft 웹 버전을 사용했기 때문에 여기서는 속도 등급이 없습니다."
     },
     "orig:substance-3d-designer:perf.scope": {
       "h": "c6f60f9b9ed8",
@@ -337,8 +337,8 @@
       "t": "2026년 12월 27일에 메모리가 16 GB이고 macOS 26.6.2를 실행 중인 M4 Mac 한 대에서 Substance 3D Designer 16.1.2와 MaterialCraft 0.5.0을 실행했습니다. 두 앱 모두 4,096 × 4,096 픽셀에서 작동했습니다. 세 라운드에 걸쳐 어느 앱이 먼저 실행될지 번갈아 정했고 각 작업의 중간 측정 시간을 사용했습니다. 편집 시간은 숫자를 적용하는 키를 누른 시점부터 최종 컬러 맵이 업데이트될 때까지 측정했습니다. Designer에서는 Return 키, MaterialCraft에서는 숫자 자체를 입력하는 키가 해당합니다."
     },
     "orig:substance-3d-designer:perf.limits": {
-      "h": "9321c3cc2986",
-      "t": "MaterialCraft는 512픽셀 미리보기로 시작합니다. Designer와 맞추기 위해 크기를 키웠으므로 MaterialCraft는 기본 설정에서 더 빠르게 느껴질 수 있습니다. 해상도가 달랐던 이전 실행 결과는 제외했습니다. Material Maker의 등급은 MaterialCraft와의 별도 Linux 테스트에서 나온 것입니다."
+      "h": "0b6c7ea4325f",
+      "t": "MaterialCraft는 512픽셀 미리보기로 시작합니다. Designer와 맞추기 위해 크기를 키웠으므로 MaterialCraft는 기본 설정에서 더 빠르게 느껴질 수 있습니다. 해상도가 달랐던 이전 실행 결과는 제외했습니다. Material Maker는 Linux에서 MaterialCraft 웹 버전과 비교해 테스트했습니다. Designer 테스트에서는 MaterialCraft Mac 앱을 사용했기 때문에 Material Maker를 같은 척도에 둘 수 없습니다."
     },
     "orig:substance-3d-designer:perf.evidence": {
       "h": "807d499e54d6",
@@ -453,12 +453,12 @@
       "t": "GitHub, 2026"
     },
     "cmp:substance-3d-designer:trial.summary": {
-      "h": "a4449f3cffef",
-      "t": "**Designer가 세 가지 작업을 모두 더 빨리 마쳤습니다.** 값을 하나 바꾼 뒤 컬러 맵이 업데이트되는 데 Designer에서는 약 0.5초, MaterialCraft에서는 1.5초가 걸렸습니다."
+      "h": "407c464604ff",
+      "t": "**Designer가 세 가지 작업을 모두 MaterialCraft Mac 앱보다 더 빨리 마쳤습니다.** 값을 하나 바꾼 뒤 컬러 맵이 업데이트되는 데 Designer에서는 약 0.5초, MaterialCraft에서는 1.5초가 걸렸습니다. Material Maker의 비교에는 MaterialCraft 웹 버전을 사용했기 때문에 여기서는 속도 등급이 없습니다."
     },
     "cmp:substance-3d-designer:trial.method": {
-      "h": "9f29b3a37618",
-      "t": "2026년 12월 27일에 메모리가 16 GB이고 macOS 26.6.2를 실행 중인 M4 Mac 한 대에서 Substance 3D Designer 16.1.2와 MaterialCraft 0.5.0을 실행했습니다. 두 앱 모두 4,096 × 4,096 픽셀에서 작동했습니다. 세 라운드에 걸쳐 어느 앱이 먼저 실행될지 번갈아 정했고 각 작업의 중간 측정 시간을 사용했습니다. 편집 시간은 숫자를 적용하는 키를 누른 시점부터 최종 컬러 맵이 업데이트될 때까지 측정했습니다. Designer에서는 Return 키, MaterialCraft에서는 숫자 자체를 입력하는 키가 해당합니다. MaterialCraft는 512픽셀 미리보기로 시작합니다. Designer와 맞추기 위해 크기를 키웠으므로 MaterialCraft는 기본 설정에서 더 빠르게 느껴질 수 있습니다. 해상도가 달랐던 이전 실행 결과는 제외했습니다. Material Maker의 등급은 MaterialCraft와의 별도 Linux 테스트에서 나온 것입니다."
+      "h": "f15b633342b6",
+      "t": "2026년 12월 27일에 메모리가 16 GB이고 macOS 26.6.2를 실행 중인 M4 Mac 한 대에서 Substance 3D Designer 16.1.2와 MaterialCraft 0.5.0을 실행했습니다. 두 앱 모두 4,096 × 4,096 픽셀에서 작동했습니다. 세 라운드에 걸쳐 어느 앱이 먼저 실행될지 번갈아 정했고 각 작업의 중간 측정 시간을 사용했습니다. 편집 시간은 숫자를 적용하는 키를 누른 시점부터 최종 컬러 맵이 업데이트될 때까지 측정했습니다. Designer에서는 Return 키, MaterialCraft에서는 숫자 자체를 입력하는 키가 해당합니다. MaterialCraft는 512픽셀 미리보기로 시작합니다. Designer와 맞추기 위해 크기를 키웠으므로 MaterialCraft는 기본 설정에서 더 빠르게 느껴질 수 있습니다. 해상도가 달랐던 이전 실행 결과는 제외했습니다. Material Maker는 Linux에서 MaterialCraft 웹 버전과 비교해 테스트했습니다. Designer 테스트에서는 MaterialCraft Mac 앱을 사용했기 때문에 Material Maker를 같은 척도에 둘 수 없습니다."
     },
     "cmp:substance-3d-designer:qa[0][0]": {
       "h": "b15c561718ba",
@@ -581,8 +581,8 @@
       "t": "가운데에 Warp와 Blend 블록이 연결되어 있고 왼쪽에 블록 라이브러리, 오른쪽 아래 3D 미리보기에는 둥근 큐브에 적용된 목재 질감이 있는, 목재 재질을 만드는 Material Maker 1.8"
     },
     "cmp:substance-3d-designer:add[0].summary": {
-      "h": "8efadeb4a751",
-      "t": "**Material Maker는 재료를 조금씩 조정할 때 훨씬 경쾌하게 느껴집니다.** 레벨 조정은 거기서 거의 즉시 업데이트되지만, MaterialCraft는 거의 9초 동안 멈출 수 있습니다.\n\nMaterial Maker는 프로젝트를 열고 완성된 텍스처를 내보내는 것도 더 빠릅니다. Substance 3D Designer는 여기 포함되지 않으며, 다른 그래프에서는 결과가 다를 수 있습니다."
+      "h": "324b04e9e6c1",
+      "t": "**값을 하나씩 바꿀 때 Material Maker가 MaterialCraft 웹 버전보다 더 빠르게 반응합니다.** 레벨 조정은 거기서 거의 즉시 업데이트되지만, MaterialCraft는 거의 9초 동안 멈출 수 있습니다.\n\nMaterial Maker는 프로젝트를 열고 완성된 텍스처를 내보내는 것도 더 빠릅니다. Substance 3D Designer는 여기 포함되지 않으며, 다른 그래프에서는 결과가 다를 수 있습니다."
     },
     "cmp:substance-3d-designer:trial.scope": {
       "h": "c6f60f9b9ed8",

@@ -325,8 +325,8 @@
       "t": "Un material de piedra en Substance 3D Designer, mostrado como bloques conectados, sobre un cilindro y como imagen plana"
     },
     "orig:substance-3d-designer:perf.summary": {
-      "h": "a4449f3cffef",
-      "t": "**Designer terminó las tres tareas antes.** Tras cambiar un valor, el mapa de color se actualizó en aproximadamente medio segundo en Designer y en un segundo y medio en MaterialCraft."
+      "h": "407c464604ff",
+      "t": "**Designer terminó las tres tareas antes que la aplicación para Mac de MaterialCraft.** Tras cambiar un valor, el mapa de color se actualizó en aproximadamente medio segundo en Designer y en un segundo y medio en MaterialCraft. Material Maker no tiene nota de velocidad aquí porque su comparación usó la versión web de MaterialCraft."
     },
     "orig:substance-3d-designer:perf.scope": {
       "h": "c6f60f9b9ed8",
@@ -337,8 +337,8 @@
       "t": "Cronometramos Substance 3D Designer 16.1.2 y MaterialCraft 0.5.0 en un Mac M4 con 16 GB de memoria y macOS 26.6.2 el 27 de diciembre de 2026. Ambos trabajaron a 4.096 × 4.096 píxeles. Alternamos qué aplicación iba primero durante tres rondas y usamos el tiempo intermedio para cada tarea. Cronometramos la edición desde la tecla que aplicaba el número hasta que se actualizaba el mapa de color final. En Designer era Return y en MaterialCraft era el propio dígito."
     },
     "orig:substance-3d-designer:perf.limits": {
-      "h": "9321c3cc2986",
-      "t": "MaterialCraft empieza con una vista previa de 512 píxeles. La aumentamos para igualar a Designer, así que MaterialCraft puede parecer más rápido con su ajuste predeterminado. Omitimos ejecuciones anteriores con resoluciones diferentes. La nota de Material Maker procede de una prueba independiente en Linux frente a MaterialCraft."
+      "h": "0b6c7ea4325f",
+      "t": "MaterialCraft empieza con una vista previa de 512 píxeles. La aumentamos para igualar a Designer, así que MaterialCraft puede parecer más rápido con su ajuste predeterminado. Omitimos ejecuciones anteriores con resoluciones diferentes. Probamos Material Maker frente a la versión web de MaterialCraft en Linux. La prueba de Designer usó la aplicación para Mac de MaterialCraft, por lo que no podemos poner a Material Maker en la misma escala."
     },
     "orig:substance-3d-designer:perf.evidence": {
       "h": "807d499e54d6",
@@ -453,12 +453,12 @@
       "t": "GitHub, 2026"
     },
     "cmp:substance-3d-designer:trial.summary": {
-      "h": "a4449f3cffef",
-      "t": "**Designer terminó las tres tareas antes.** Tras cambiar un valor, el mapa de color se actualizó en aproximadamente medio segundo en Designer y en un segundo y medio en MaterialCraft."
+      "h": "407c464604ff",
+      "t": "**Designer terminó las tres tareas antes que la aplicación para Mac de MaterialCraft.** Tras cambiar un valor, el mapa de color se actualizó en aproximadamente medio segundo en Designer y en un segundo y medio en MaterialCraft. Material Maker no tiene nota de velocidad aquí porque su comparación usó la versión web de MaterialCraft."
     },
     "cmp:substance-3d-designer:trial.method": {
-      "h": "9f29b3a37618",
-      "t": "Cronometramos Substance 3D Designer 16.1.2 y MaterialCraft 0.5.0 en un Mac M4 con 16 GB de memoria y macOS 26.6.2 el 27 de diciembre de 2026. Ambos trabajaron a 4.096 × 4.096 píxeles. Alternamos qué aplicación iba primero durante tres rondas y usamos el tiempo intermedio para cada tarea. Cronometramos la edición desde la tecla que aplicaba el número hasta que se actualizaba el mapa de color final. En Designer era Return y en MaterialCraft era el propio dígito. MaterialCraft empieza con una vista previa de 512 píxeles. La aumentamos para igualar a Designer, así que MaterialCraft puede parecer más rápido con su ajuste predeterminado. Omitimos ejecuciones anteriores con resoluciones diferentes. La nota de Material Maker procede de una prueba independiente en Linux frente a MaterialCraft."
+      "h": "f15b633342b6",
+      "t": "Cronometramos Substance 3D Designer 16.1.2 y MaterialCraft 0.5.0 en un Mac M4 con 16 GB de memoria y macOS 26.6.2 el 27 de diciembre de 2026. Ambos trabajaron a 4.096 × 4.096 píxeles. Alternamos qué aplicación iba primero durante tres rondas y usamos el tiempo intermedio para cada tarea. Cronometramos la edición desde la tecla que aplicaba el número hasta que se actualizaba el mapa de color final. En Designer era Return y en MaterialCraft era el propio dígito. MaterialCraft empieza con una vista previa de 512 píxeles. La aumentamos para igualar a Designer, así que MaterialCraft puede parecer más rápido con su ajuste predeterminado. Omitimos ejecuciones anteriores con resoluciones diferentes. Probamos Material Maker frente a la versión web de MaterialCraft en Linux. La prueba de Designer usó la aplicación para Mac de MaterialCraft, por lo que no podemos poner a Material Maker en la misma escala."
     },
     "cmp:substance-3d-designer:qa[0][0]": {
       "h": "b15c561718ba",
@@ -581,8 +581,8 @@
       "t": "Material Maker 1.8 creando un material de madera, con bloques Warp y Blend conectados en el centro, la biblioteca de bloques a la izquierda y la veta de la madera en un cubo redondeado en la vista previa 3D de la esquina inferior derecha"
     },
     "cmp:substance-3d-designer:add[0].summary": {
-      "h": "8efadeb4a751",
-      "t": "**Material Maker se siente mucho más ágil al ajustar un material** cambio a cambio. Ajustar los niveles se actualiza casi al instante allí, mientras que MaterialCraft puede pausarse durante casi nueve segundos.\n\nMaterial Maker también abre proyectos y exporta texturas terminadas más rápido. Substance 3D Designer no está incluido aquí, y los resultados pueden diferir en otros grafos."
+      "h": "324b04e9e6c1",
+      "t": "**Material Maker responde más rápido que la versión web de MaterialCraft** al cambiar un valor a la vez. Ajustar los niveles se actualiza casi al instante allí, mientras que MaterialCraft puede pausarse durante casi nueve segundos.\n\nMaterial Maker también abre proyectos y exporta texturas terminadas más rápido. Substance 3D Designer no está incluido aquí, y los resultados pueden diferir en otros grafos."
     },
     "cmp:substance-3d-designer:trial.scope": {
       "h": "c6f60f9b9ed8",
