@@ -499,7 +499,7 @@ export const googleDocs: GuideData = {
     ],
     [
       "Can I take my documents with me?",
-      "**Yes. Google Docs can download a document as a Word file**, and all four apps open those. To move everything at once, Google Takeout can export your whole Drive. Settle open comments and suggestions first, because we haven’t tested how well they carry over.",
+      "**Yes. Google Docs can download a document as a Word file**, and all four apps open those. To move everything at once, Google Takeout can export your whole Drive. In our test, a comment and two suggestions came along and still worked in all four apps. We didn’t try replies or resolved comments, so settle those first.",
       "Export your Google data",
       "https://support.google.com/accounts/answer/3024190",
     ],
