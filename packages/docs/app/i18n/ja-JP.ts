@@ -5054,6 +5054,7 @@ const jaJP = {
     freeTier: "無料プランあり",
     freeNonCommercial: "非営利目的は無料",
     freeAppHosted: "アプリは無料、ホスティングは 10 GB まで無料",
+    freeAppAi: "アプリは無料、AI は有料の場合あり",
     freeServerExtra: "ソフトウェアは無料、サーバーは別料金",
     includedWithMac: "Macに付属",
     unavailable: "入手不可",

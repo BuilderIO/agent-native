@@ -5101,6 +5101,7 @@ const ptBR = {
     freeTier: "Plano grátis",
     freeNonCommercial: "Grátis para uso não comercial",
     freeAppHosted: "App grátis com 10 GB de hospedagem grátis",
+    freeAppAi: "App grátis, a IA pode ser paga",
     freeServerExtra: "Software grátis, servidor à parte",
     includedWithMac: "Incluído no Mac",
     unavailable: "Indisponível",

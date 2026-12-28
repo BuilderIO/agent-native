@@ -158,6 +158,7 @@ it("wraps a price between words and after hyphens, but never inside an amount", 
 });
 
 it("shows every price in the reader’s language, with its amount from left to right", async () => {
+  expect(prices["Codex CLI"]?.label).toBe("Free app, AI may cost extra");
   const arabic = await loadDocsMessages("ar-SA");
   const labels = Object.values(prices).flatMap((price) =>
     price ? [price.label] : [],
@@ -1702,10 +1703,20 @@ it("says once which files a letter comes from", () => {
       sample: { ...files, passed: { One: 9 }, note, notes: { One: "Remark." } },
     }),
   ).toMatchObject({ note, detail: "Remark." });
+  // A label must preserve the spelling of the name that starts a finding.
+  const findings = ["T3 Code", "OpenCode", "Codex CLI"].map((name) =>
+    graded(name, name + " saved the change."),
+  );
+  expect(fileNotes(findings)).toEqual([
+    "T3 Code saved the change.",
+    "OpenCode saved the change.",
+    "Codex CLI saved the change.",
+  ]);
   const pair = [graded("One", note), graded("Two", note), graded("Three")];
-  expect(fileNotes(pair)).toEqual(["One and Two: graded on ten small files."]);
+  // oracle-change: Preserve capitalization when a shared note follows a label.
+  expect(fileNotes(pair)).toEqual(["One and Two: Graded on ten small files."]);
   expect(gradeNotesMarkdown(gradeCoverage(pair))).toContain(
-    "One and Two: graded on ten small files.",
+    "One and Two: Graded on ten small files.",
   );
   // A review has one app beside the original, so it needs no name.
   expect(fileNotes([graded("One", note)])).toEqual([note]);
