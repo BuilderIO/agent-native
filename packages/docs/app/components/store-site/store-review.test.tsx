@@ -98,8 +98,16 @@ it.each(reviews)(
     const pair = reviewMedia(review).windows;
     // oracle-change: The other app's window never stands alone, because one picture has no name under it.
     // oracle-change: An app's loop starts on its own first frame, in the place of its window.
-    // oracle-change: Every review with a window plays its app's loop there.
-    const clip = appClip(review);
+    // oracle-change: A clip used in a story stays there, with a distinct opening still.
+    const candidate = appClip(review);
+    const inline = review.stories?.some(
+      (story) =>
+        story.kind === "story" &&
+        story.clip &&
+        story.clip.src === candidate?.src,
+    );
+    const clip = inline ? undefined : candidate;
+    expect(reviewMedia(review).clip?.src).toBe(clip?.src);
     const windows = pair[0]
       ? pair.flatMap((shot, i) => (!i && clip?.poster) || (shot?.src ?? []))
       : [];
