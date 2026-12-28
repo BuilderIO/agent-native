@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:excel:lead": {
-      "h": "2a0620cb7cab",
-      "t": "**Ist MAR1 ein Produktcode oder ein Datum?** Excel für Mac machte daraus den 1. März und entfernte bei 00123 die führenden Nullen."
+      "h": "251f9bb0589c",
+      "t": "**Was muss in deinen Excel-Dateien weiterhin funktionieren?** Eine neue Tabelle anzulegen ist einfacher, als eine Arbeitsmappe voller Makros und Abfragen umzuziehen."
     },
     "alt:excel:quickTake": {
-      "h": "77cde354da6b",
-      "t": "**LibreOffice Calc** deckt kostenlos die meisten Excel-Funktionen ab und führt manche Makros aus. **GridCraft** fühlt sich am meisten wie Excel an. **Microsoft Excel** bleibt für Power Query, Makros und gemeinsames Echtzeit-Bearbeiten nötig."
+      "h": "8bdb3e32c2a0",
+      "t": "Behalte **Excel** für Power Query, VBA und gleichzeitige Live-Bearbeitung. **LibreOffice Calc** führt einige Excel-Makros kostenlos aus. **GridCraft** bietet das vertrauteste Layout."
     },
     "alt:excel:overview": {
       "h": "904586be472f",
@@ -37,8 +37,8 @@
       "t": "**Es geht mit, wohin Sie gehen.** Es gibt Excel für Windows, Mac, das Web und Ihr Telefon."
     },
     "alt:excel:orig.rev.bad[0]": {
-      "h": "5625b292e327",
-      "t": "**Excel kann Ihre Codes verändern.** Excel für Mac kann Produktcodes in Datumsangaben verwandeln oder führende Nullen entfernen. In unserem Blatt wurde aus MAR1 der 1. März und aus 00123 wurde 123."
+      "h": "094cda72ba8e",
+      "t": "**Excel kann deine Codes verändern.** Excel für Mac kann Produktcodes in Daten umwandeln oder führende Nullen entfernen. Als wir die Codes eintippten, wurde MAR1 zu 1. März und 00123 zu 123."
     },
     "alt:excel:orig.rev.bad[1]": {
       "h": "64cc930cf198",
@@ -721,8 +721,8 @@
       "t": "Alle fünf haben SUMIFS, COUNTIFS und AVERAGEIFS. Wir haben sie mit zwei Bedingungen in GenOffice Sheets ausprobiert, und die Ergebnisse stimmten."
     },
     "cmp:excel:row:csv.note": {
-      "h": "c2ffa1c2507c",
-      "t": "Excel, LibreOffice Calc, GridCraft und GenOffice Sheets öffnen eine CSV-Datei in Spalten, die Sie bearbeiten können. GridCraft und GenOffice Sheets erraten Trennzeichen und Textcodierung, ohne Sie wählen zu lassen, sodass eine ungewöhnliche Datei falsch hereinkommen kann. In Univer Sheets fanden wir in der Agent-Native-Version keinen Menübefehl, um eine zu öffnen. In einer lokal aus dem Quellcode der Agent-Native-Version 1.6.3 erstellten Version blieb das Tabellenblatt unverändert, als wir unsere CSV-Datei darauf zogen und ablegten."
+      "h": "9cdf1bf5ec2d",
+      "t": "Excel, LibreOffice Calc, GridCraft und GenOffice Sheets öffnen eine CSV-Datei in bearbeitbaren Spalten. Prüfe Produktcodes nach dem Import. Das Eintippen kann zu anderen Ergebnissen führen. In Excel für Mac ergab das Eintippen von MAR1 bei uns 1. März und 00123 wurde zu 123. GridCraft und GenOffice Sheets erraten Trennzeichen und Textkodierung, ohne dich wählen zu lassen, sodass eine ungewöhnliche Datei falsch eingelesen werden kann. In Univer Sheets fanden wir in der Agent-Native-Version keinen Menübefehl zum Öffnen einer CSV-Datei. In einem lokalen Build aus dem Agent-Native-Quellcode für Univer Sheets 1.6.3 blieb das Blatt unverändert, als wir unsere CSV-Datei darauf zogen."
     },
     "cmp:excel:row:pivottables.note": {
       "h": "0d8c56dcb2d4",

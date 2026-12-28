@@ -1,16 +1,16 @@
 {
   "units": {
     "alt:typora:lead": {
-      "h": "e6500a33a4e1",
-      "t": "**Als wir in MarkText speicherten, gingen Teile einer Tabelle mit einem | in einer Zelle verloren.** Wechselten wir vorher zur Quellansicht, blieb der Text erhalten."
+      "h": "7bde19129964",
+      "t": "**Eine formatierte Seite schon beim Tippen zu sehen ist praktisch für kurze Entwürfe.** Eine Abschlussarbeit braucht jedoch auch Zitate und eine Möglichkeit, Kapitel zu organisieren."
     },
     "alt:typora:quickTake": {
-      "h": "b42bc68b67c9",
-      "t": "**Typora** wenn gekauft und geliebt. **MarkText** für dieselbe Live-Seite kostenlos, Kopien zuerst bei Extra-Pipe-Zeilen. **Zettlr** für Abschlussarbeiten, Bücher und zitierte Arbeit."
+      "h": "7e2b042af7da",
+      "t": "Behalte **Typora**, wenn dir die Live-Formatierung gefällt. **MarkText** bietet dir eine ähnliche Ansicht kostenlos, birgt aber das Risiko, Tabellentext zu verlieren. Wähle **Zettlr** für Bücher und Abschlussarbeiten."
     },
     "alt:typora:overview": {
-      "h": "bf756f41941d",
-      "t": "MarkText bietet dieselbe Ansicht als fertige Seite wie Typora. Unter Linux ging beim Ändern einer Überschrift in MarkText Text in einer unberührten Tabelle verloren.\n\nZettlr bewahrte den Text unverändert und bietet Werkzeuge für Zitate und Kapitel. Manche Tabellen sahen in Zettlr weiterhin wie Code aus."
+      "h": "b3494823b1bc",
+      "t": "MarkText behält die Ansicht der fertigen Seite von Typora bei. **Speichere eine Kopie, bevor du Tabellen bearbeitest.** Unter Linux löschte das Speichern einer Überschriftenänderung Teile einer unberührten Tabelle mit einem | in einer Zelle. Ein vorheriger Wechsel in die Quellansicht bewahrte den Text.\n\nZettlr ließ den Text unversehrt und bietet Werkzeuge für Zitate und Kapitel. Manche Tabellen sahen in Zettlr trotzdem wie Code aus."
     },
     "alt:typora:orig.intro": {
       "h": "f52418527263",

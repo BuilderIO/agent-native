@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:finder:lead": {
-      "h": "d4d67d13135e",
-      "t": "**2つのファイルは日付が同じで中身が違いました。** muCommanderはフォルダ比較でその違いを見逃しました。"
+      "h": "82fed7394a02",
+      "t": "**普段のMac操作はFinderのままにして、フォルダー間でファイルを整理するときだけ別のファイルマネージャーを開くこともできます。**"
     },
     "alt:finder:quickTake": {
-      "h": "587f2ac2eeb6",
-      "t": "**Finder**はiCloud、AirDrop、macOS 26より前のMac用。**RustyFiles**は並べて2フォルダ間で整理する場合。**muCommander**は1日中ファイル移動とサーバー接続をする場合。"
+      "h": "11a6ed646676",
+      "t": "iCloud、AirDrop、古いMacには**Finder**を使いましょう。macOS 26で2画面並べて整理するなら**RustyFiles**、頻繁なファイル移動やサーバー接続には**muCommander**を追加してみてください。"
     },
     "alt:finder:overview": {
       "h": "3de42817d03a",

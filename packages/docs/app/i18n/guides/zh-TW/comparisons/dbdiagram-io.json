@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:dbdiagram-io:lead": {
-      "h": "be88d3ca819a",
-      "t": "**在 drawDB 中重新命名一欄後，索引仍可能指向舊名稱**，儲存後也是如此。"
+      "h": "02ccbc508b92",
+      "t": "**要從草圖開始，還是從現有資料庫著手？**前者需要輕鬆修改設計，後者則需要可靠的匯入功能。"
     },
     "alt:dbdiagram-io:quickTake": {
-      "h": "f90698e643b0",
-      "t": "小團隊、VS Code 與發布用 **dbdiagram.io**。用 DBML 輸入新設計並免費匯出 SQL 用 **drawDB**。SQL 進、SQL 出的工作流程用 **ChartDB**。"
+      "h": "c8033aea2755",
+      "t": "建立全新 DBML 設計與免費匯出 SQL 可用 **drawDB**。要從 SQL 或即時資料庫開始請選 **ChartDB**，若要發布圖表或在 VS Code 中作業則用 **dbdiagram.io**。"
     },
     "alt:dbdiagram-io:overview": {
       "h": "6e973454ad56",

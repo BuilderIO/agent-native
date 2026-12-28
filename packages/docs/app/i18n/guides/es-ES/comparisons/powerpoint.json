@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:powerpoint:lead": {
-      "h": "0a4d4ce8807c",
-      "t": "**Imprimir materiales en DeckCraft da un rodeo.** Ordenarás las diapositivas en cada hoja en un visor de PDF."
+      "h": "5263adff7a00",
+      "t": "**¿Redactará tu equipo las diapositivas en conjunto o necesitas que una presentación existente se reproduzca exactamente como la ensayaste?**"
     },
     "alt:powerpoint:quickTake": {
-      "h": "09049e5cdc5a",
-      "t": "Para ediciones básicas, **PowerPoint en la web** es gratis. Mantén la aplicación de escritorio para vídeo y animaciones complejas. **DeckCraft** para editar sin conexión, **Google Slides** para trabajar en equipo."
+      "h": "f09bf817ff01",
+      "t": "Usa **PowerPoint en la web** para ediciones básicas gratuitas, **Google Slides** para colaborar y **DeckCraft** para trabajar sin conexión. Quédate con **PowerPoint** de escritorio para vídeos y animaciones complejas."
     },
     "alt:powerpoint:overview": {
       "h": "94adb8b896df",
@@ -585,8 +585,8 @@
       "t": "Algunos efectos se ven distintos en DeckCraft. Ensaya los que importan."
     },
     "cmp:powerpoint:row:print-handouts.note": {
-      "h": "272f0dca8b9e",
-      "t": "DeckCraft imprime mediante un PDF. Elige folletos y luego elige tu impresora en el visor de PDF que se abre. Open Slide no puede hacerlo por sí mismo. El mod Print handouts añade una página con espacio para notas, pero solo en la versión de Agent-Native. En PowerPoint para Mac, Archivo > Imprimir ofrece folletos con 2, 3, 4, 6 o 9 diapositivas por página. Guardamos un folleto de tres por página como un PDF, con líneas para notas junto a cada diapositiva. No imprimimos en papel ni probamos los demás diseños."
+      "h": "0d0bd9749dd3",
+      "t": "DeckCraft imprime a través de un PDF. Elige documentos, organiza las diapositivas en cada hoja y selecciona tu impresora en el visor de PDF que se abre. Open Slide no puede hacerlo por sí solo. El mod Print handouts añade una página con espacio para notas, pero solo en la versión Agent-Native. En PowerPoint para Mac, Archivo > Imprimir ofrece documentos con 2, 3, 4, 6 o 9 diapositivas por página. Guardamos un documento de tres por página como PDF, con líneas para notas junto a cada diapositiva. No imprimimos en papel ni probamos los otros diseños."
     },
     "cmp:powerpoint:row:live-editing.note": {
       "h": "2f58d9e33f9c",

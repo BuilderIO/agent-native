@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:google-sheets:lead": {
-      "h": "11d8298e5123",
-      "t": "**GridCraft aktualisierte die Summe, ließ das QUERY-Ergebnis aber still unverändert**, als wir ein heruntergeladenes Google-Blatt bearbeiteten."
+      "h": "5e32104afeed",
+      "t": "**Braucht deine Tabelle Live-Aktualisierungen von anderen Personen oder Tabellen?** Eine lokale Arbeitsmappe kann richtig aussehen und dennoch veraltete Ergebnisse anzeigen."
     },
     "alt:google-sheets:quickTake": {
-      "h": "d053e61a5320",
-      "t": "**Google Sheets** für Freigabelinks, Berechtigungen und IMPORTRANGE-Budgets. **LibreOffice Calc** für deine eigene private Excel-Datei. **GridCraft** für ein vertrautes privates Blatt, Summen geprüft."
+      "h": "43afb28d928c",
+      "t": "Behalte **Google Sheets** für geteilte Budgets und IMPORTRANGE. Nutze **LibreOffice Calc** für lokale Excel-Dateien. Prüfe in **GridCraft** die Formelergebnisse nach dem Bearbeiten."
     },
     "alt:google-sheets:overview": {
       "h": "a2ccc71a5d70",
@@ -197,8 +197,8 @@
       "t": "Werden Google-Formeln weiterhin aktualisiert?"
     },
     "alt:google-sheets:app:gridcraft.rev.qa[0].a": {
-      "h": "c7500170d9b3",
-      "t": "**Manche Formeln können alte Ergebnisse zeigen.** QUERY behielt seine alte Antwort, nachdem sich ein Wert geändert hatte, und GridCraft warnt, dass IMPORTRANGE dasselbe tun kann.\n\nEin FILTER mit zwei Bedingungen gab ohne Warnung eine falsche Gesamtsumme. SORT gab einen Fehler zurück, als von hoch nach niedrig sortiert wurde."
+      "h": "a0e28466ae1e",
+      "t": "**Einige Formeln können veraltete Ergebnisse anzeigen.** Als wir in einer heruntergeladenen Google-Tabelle einen Wert änderten, aktualisierte GridCraft die Summe, ließ das Ergebnis von QUERY jedoch ohne Warnung unverändert. GridCraft warnt davor, dass auch IMPORTRANGE ein veraltetes Ergebnis anzeigen kann.\n\nEin FILTER mit zwei Bedingungen lieferte ohne Warnung eine falsche Summe. SORT gab beim absteigenden Sortieren einen Fehler zurück."
     },
     "alt:google-sheets:app:gridcraft.rev.qa[0].sources[0]": {
       "h": "db25513e64c1",

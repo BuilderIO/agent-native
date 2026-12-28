@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:audition:lead": {
-      "h": "658d31f93d4f",
-      "t": "**ミックスを送る前にレベルを確認しましょう。** SoundCraft はモノラル録音を音量の低いステレオファイルに変えました。"
+      "h": "ca4033efb7f3",
+      "t": "**ポッドキャストであれば、音声のノイズ除去だけで十分な場合もあります。** 本格的なミックスでは、複数のトラックが重なったときの響きを制御する必要があります。"
     },
     "alt:audition:quickTake": {
-      "h": "f22cfaedca2b",
-      "t": "**Audacity** はポッドキャストやナレーションの声の整えに。**SoundCraft** はすでにきれいな録音のミックスに。**Adobe Audition** は難しい修復と OMF の受け渡しに。"
+      "h": "c2ebc06240cd",
+      "t": "ナレーションの定常ノイズ除去には**Audacity**、クリアなトラックのミックスには**SoundCraft**、難しい修復作業やOMFの受け渡しには**Adobe Audition**を使いましょう。"
     },
     "alt:audition:overview": {
       "h": "d6bd6acf4af9",

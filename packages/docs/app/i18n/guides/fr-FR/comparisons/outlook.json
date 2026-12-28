@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:outlook:lead": {
-      "h": "524a96d361ce",
-      "t": "**Vous emportez une ancienne archive de courriers vers Thunderbird ?** Importer un fichier .pst demande Outlook sous Windows."
+      "h": "ca2635120a28",
+      "t": "**Réunir plusieurs boîtes de réception est plus simple que de déplacer les habitudes de réunion et les archives accumulées dans Outlook.**"
     },
     "alt:outlook:quickTake": {
-      "h": "88b71f699f90",
-      "t": "**Outlook** convient quand réunions et Quick Steps mènent votre journée. **Thunderbird** est gratuit entre comptes, courrier trié par vous. **MailCraft** convient à l'Outlook classique, une fois l'informatique d'accord et l'envoi testé."
+      "h": "5ef15edb4483",
+      "t": "Gardez **Outlook** pour les réunions et Quick Steps. Utilisez **Thunderbird** pour plusieurs comptes. Essayez **MailCraft** pour une interface familière une fois l’accès approuvé par le service informatique et l’envoi testé."
     },
     "alt:outlook:overview": {
       "h": "14a1bc71fb17",

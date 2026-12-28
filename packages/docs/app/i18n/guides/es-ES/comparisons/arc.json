@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:arc:lead": {
-      "h": "952101b0b324",
-      "t": "**Zen dice que puede importar las pestañas fijadas de Arc.** Guarda la lista de enlaces de Arc para poder volver a abrir las pestañas no fijadas por tu cuenta."
+      "h": "53d6fce2db1e",
+      "t": "**Dejar Arc implica decidir qué partes de tu configuración quieres conservar.** Guarda tus enlaces primero, sobre todo las pestañas sin fijar."
     },
     "alt:arc:quickTake": {
-      "h": "f5545a44f328",
-      "t": "**Zen** para espacios, pestañas fijadas y vistas previas de enlaces. No pudimos verificar la importación desde Arc. **Brave** para usar extensiones de Chrome y tener una app móvil. Tendrás que volver a crear los grupos a mano. Deja **Arc** instalado hasta comprobar que puedes iniciar sesión en tus sitios."
+      "h": "b4285c1612ca",
+      "t": "Elige **Zen** para espacios, pestañas fijadas y vistas previas de enlaces. No pudimos verificar la importación. **Brave** admite extensiones de Chrome y móviles, pero tendrás que reconstruir los grupos. Quédate con **Arc** hasta haber comprobado tus inicios de sesión."
     },
     "alt:arc:overview": {
       "h": "a3e0034bd980",

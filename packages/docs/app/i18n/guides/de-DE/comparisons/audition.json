@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:audition:lead": {
-      "h": "658d31f93d4f",
-      "t": "**Prüfe die Pegel, bevor du die Mischung sendest.** SoundCraft machte aus unserer Monoaufnahme eine leisere Stereodatei."
+      "h": "ca4033efb7f3",
+      "t": "**Für einen Podcast musst du vielleicht nur eine Stimme bereinigen.** Ein kompletter Mix erfordert Kontrolle darüber, wie mehrere Spuren zusammen klingen."
     },
     "alt:audition:quickTake": {
-      "h": "f22cfaedca2b",
-      "t": "**Audacity** für Sprachbereinigung in Podcasts und Erzählungen. **SoundCraft** zum Mischen bereits sauberer Aufnahmen. **Adobe Audition** für schwierige Rettungen und OMF-Übergaben."
+      "h": "c2ebc06240cd",
+      "t": "Nutze **Audacity**, um gleichmäßiges Rauschen aus Sprachaufnahmen zu entfernen, **SoundCraft** zum Abmischen sauberer Spuren und **Adobe Audition** für schwierige Reparaturen oder OMF-Übergaben."
     },
     "alt:audition:overview": {
       "h": "d6bd6acf4af9",

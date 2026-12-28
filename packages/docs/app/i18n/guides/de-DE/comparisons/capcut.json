@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:capcut:lead": {
-      "h": "f1d76e88c3b8",
-      "t": "**Eine allmähliche Verlangsamung kann in FilmCraft verschwinden.** Prüfe den Tempowechsel im Export, bevor du einen Schnitt sendest."
+      "h": "a0171e75d66a",
+      "t": "**Eine fertige Vorlage bringt ein kurzes Video schnell online.** Bei längeren Schnitten zählt die Kontrolle über Timing und Farben mehr."
     },
     "alt:capcut:quickTake": {
-      "h": "d24bd0bcdc7e",
-      "t": "**Concat** macht Untertitel-Kurzfilme auf deinem Gerät. **Kdenlive** passt zu Interviews mit Farbgleichheit zwischen Einstellungen. Für Schnitt am Smartphone und Vorlagen bleib bei **CapCut**."
+      "h": "d928618654a4",
+      "t": "Bleibe bei **CapCut** für Smartphone-Vorlagen. Nutze **Concat** für untertitelte Shorts auf deinem Gerät und **Kdenlive**, um Farben über Interview-Aufnahmen hinweg anzugleichen."
     },
     "alt:capcut:overview": {
       "h": "ea05809a63bd",
@@ -757,8 +757,8 @@
       "t": "CapCut exportierte einen Keyframe-Zoom kostenlos. Concat kann über ein Foto schwenken. Die Transformieren-Keyframes von Kdenlive brachten eine Aufnahme von 100 % auf 160 %, und FilmCraft exportierte ebenfalls einen animierten Zoom."
     },
     "cmp:capcut:row:ramps.note": {
-      "h": "0d3dfce9696b",
-      "t": "CapCut ließ uns seine Montage-Geschwindigkeitskurve auf dem Mac anwenden, verlangte beim Export jedoch Pro. Die Hero-Geschwindigkeitskurve von Concat verkürzt die Erzählung und verschiebt Untertitel mit ihr, während die Montage-Kurve einen Clip verkürzt und vor dem nächsten eine Lücke hinterlassen kann. Wählen Sie in Kdenlive „Smooth“ im Time Remap für eine allmähliche Änderung. Linear führte bei uns zu einem plötzlichen Sprung. Als wir einen Clip in FilmCraft auf allmähliches Verlangsamen einstellten, spielte er mit normaler Geschwindigkeit ab."
+      "h": "6505d820f1b0",
+      "t": "CapCut ließ uns seine Montage-Geschwindigkeitskurve auf dem Mac anwenden, verlangte beim Export aber Pro. Die Hero-Geschwindigkeitskurve von Concat verkürzt die Sprachaufnahme und verschiebt Untertitel mit ihr, während die Montage-Kurve einen Clip verkürzt und eine Lücke vor dem nächsten hinterlassen kann. Wähle in Kdenlive unter Time Remap die Option Smooth für einen allmählichen Übergang. Linear führte bei uns zu einem plötzlichen Sprung. Als wir in FilmCraft einen Clip so einstellten, dass er allmählich langsamer wird, lief er mit normaler Geschwindigkeit ab. Prüfe die Geschwindigkeitsänderung in deinem Export, bevor du ihn teilst."
     },
     "cmp:capcut:row:color.note": {
       "h": "cb72df84bd34",

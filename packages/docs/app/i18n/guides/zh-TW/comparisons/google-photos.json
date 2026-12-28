@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:google-photos:lead": {
-      "h": "3d56a4637b58",
-      "t": "**在按人臉找照片？** Immich 在你自己的伺服器上支援，但 Agent-Native 版本裡沒有。"
+      "h": "4dfb3a777efb",
+      "t": "**誰來負責備份你的照片？**自架圖庫能給你完整掌控權，但也代表你得自行負責第二份備份。"
     },
     "alt:google-photos:quickTake": {
-      "h": "a6c16c9387d8",
-      "t": "**Google Photos** 不用自己伺服器的自動家庭備份。**Ente Photos** 加密託管備份。若要在自己的硬體上管理大型相片庫，請從 **immich.app** 執行完整伺服器。"
+      "h": "8823decadd44",
+      "t": "需要自動家庭備份可選 **Google Photos**，重視加密託管儲存可選 **Ente Photos**。想在自有硬體上使用人臉搜尋，請架設完整版 **Immich** 伺服器，Get 版本未包含此功能。"
     },
     "alt:google-photos:overview": {
       "h": "ea445216d57e",
@@ -737,8 +737,8 @@
       "t": "我們在配備 16 GB 記憶體的 M4 Mac 上使用 Chrome 159。我們將同一批 24 張新裁切的 JPEG 相片以原始畫質上傳到每個服務，從選取的相片建立相簿，並將相簿以下載為 ZIP。我們確認每個 ZIP 逐位元組包含全部 24 張原始相片。我們採用每項作業三組有效配對中的中間值。由於漏記完成數量而排除一組上傳配對，由於選取失敗而排除一組相簿配對。"
     },
     "orig:google-photos:perf.limits": {
-      "h": "469160e71ad3",
-      "t": "Immich 4.0.1 執行於透過中繼連線的租用八核心雲端伺服器上。託管環境與網路影響了測時結果。Google Photos 的 ZIP 時間差異達 81%，Immich 相簿時間差異為 15%。我們裁切了 Hannes Röst 的 Fronalpstock 相片 (CC BY-SA 3.0)。"
+      "h": "e31ed9338fc8",
+      "t": "Immich 4.0.1 執行於透過中繼節點連線的租用八核心雲端伺服器，託管環境與網路狀況都會影響耗時。另一項 Ente Photos 比較採用了不同任務，並將兩台伺服器都跑在 Mac 上的 Linux 虛擬機中。Google Photos 的 ZIP 耗時波動達 81%，Immich 相簿耗時波動為 15%。我們裁切了 Hannes Röst 的 Fronalpstock 照片 (CC BY-SA 3.0)。"
     },
     "orig:google-photos:perf.note": {
       "h": "a6b2ff65d9d4",
@@ -768,13 +768,9 @@
       "h": "bea4385ebfcf",
       "t": "我們在配備 16 GB 記憶體的 M4 Mac 上使用 Chrome 159。我們將同一批 24 張新裁切的 JPEG 相片以原始畫質上傳到每個服務，從選取的相片建立相簿，並將相簿以下載為 ZIP。我們確認每個 ZIP 逐位元組包含全部 24 張原始相片。我們採用每項作業三組有效配對中的中間值。由於漏記完成數量而排除一組上傳配對，由於選取失敗而排除一組相簿配對。Immich 4.0.1 執行於透過中繼連線的租用八核心雲端伺服器上。託管環境與網路影響了測時結果。Google Photos 的 ZIP 時間差異達 81%，Immich 相簿時間差異為 15%。我們裁切了 Hannes Röst 的 Fronalpstock 相片 (CC BY-SA 3.0)。"
     },
-    "cmp:google-photos:trial.gn[Immich]": {
-      "h": "0ae40a7b38e3",
-      "t": "我們透過中繼連線存取租用的 Immich 伺服器。與 Ente Photos 比較的 Linux 測試使用了不同的設定與不同的作業。"
-    },
     "cmp:google-photos:trial.gn[Google Photos]": {
-      "h": "0447b4507ec0",
-      "t": "上傳照片、建立相簿和下載相簿的速度，都取決於你的網路連線，以及每台伺服器的回應速度。"
+      "h": "08db82976e00",
+      "t": "你的網路連線與各伺服器的回應時間都可能影響這三項任務的表現。"
     },
     "cmp:google-photos:add[0].method": {
       "h": "20457a2e915c",

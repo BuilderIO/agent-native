@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:warp:lead": {
-      "h": "10beef14b2ee",
-      "t": "**긴 명령 중간에 오타를 발견했나요?** Warp는 실행 전에 단락처럼 편집할 수 있게 합니다."
+      "h": "642aed5f8796",
+      "t": "**팀원과 명령어 결과를 공유하시나요, 아니면 주로 혼자 셸에서 작업하시나요?**"
     },
     "alt:warp:quickTake": {
-      "h": "ae0352f0930d",
-      "t": "**Warp**는 블록, 출력 링크, 긴 명령, Windows용입니다. **Ghostty**는 계정 없는 조용한 Mac 또는 Linux 터미널용입니다. **iTerm2**는 클릭식 Mac 설정과 기록 제안용입니다."
+      "h": "8d3e1ec1ac52",
+      "t": "명령 블록, 출력 링크, Windows 지원이 필요하면 **Warp**를 선택하세요. **Ghostty**는 Mac과 Linux에서 계정 없이 바로 쓸 수 있습니다. **iTerm2**는 Mac 맞춤 설정과 기록 기반 제안을 제공합니다."
     },
     "alt:warp:overview": {
       "h": "0d3b4e7634a8",

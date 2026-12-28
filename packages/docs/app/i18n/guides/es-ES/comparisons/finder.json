@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:finder:lead": {
-      "h": "d4d67d13135e",
-      "t": "**Dos archivos tenían la misma fecha pero contenidos distintos.** muCommander no vio la diferencia al comparar las carpetas."
+      "h": "82fed7394a02",
+      "t": "**Puedes quedarte con Finder para las tareas diarias en Mac y abrir un segundo gestor de archivos cuando ordenes archivos entre carpetas.**"
     },
     "alt:finder:quickTake": {
-      "h": "587f2ac2eeb6",
-      "t": "**Finder** para iCloud, AirDrop y Mac anteriores a macOS 26. **RustyFiles** junto a él para ordenar entre dos carpetas. **muCommander** para mover archivos y conectar servidores todo el día."
+      "h": "11a6ed646676",
+      "t": "Usa **Finder** para iCloud, AirDrop y Macs más antiguos. Añade **RustyFiles** en macOS 26 para ordenar en paralelo o **muCommander** para traslados frecuentes y conexiones a servidores."
     },
     "alt:finder:overview": {
       "h": "3de42817d03a",

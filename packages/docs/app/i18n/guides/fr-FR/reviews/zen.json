@@ -9,8 +9,8 @@
       "t": "Décembre 2026 · Zen 1.27.1b pour Mac · D’après la documentation et notre test de vitesse"
     },
     "rev:zen:intro": {
-      "h": "10df0c6a7c38",
-      "t": "Zen est un navigateur gratuit basé sur Firefox qui organise les onglets en espaces par projet. **Pouvez-vous retrouver votre configuration Arc, avec vos onglets, épingles et identifiants ?**"
+      "h": "726f15cc7391",
+      "t": "Zen est un navigateur gratuit basé sur Firefox avec des espaces à la Arc pour chaque projet. **Les onglets restent dans la barre latérale, même si vous les préférez en haut.**"
     },
     "rev:zen:choice": {
       "h": "c56527dc2cab",
@@ -57,8 +57,8 @@
       "t": "Zen regroupe les onglets en espaces, comme Arc. Zen indique que son outil d’import ignore les onglets non épinglés."
     },
     "rev:zen:v.intro": {
-      "h": "bb7113b596da",
-      "t": "Selon **Zen**, l’importation ignore les onglets non épinglés d’Arc. Nous n’avons pas pu vérifier le transfert, alors sauvegardez ces liens au préalable."
+      "h": "cf4baf6b6d71",
+      "t": "**Zen** regroupe les onglets par projet, mais indique que les onglets Arc non épinglés ne seront pas transférés. Nous n’avons pas pu vérifier l’importation, alors sauvegardez d’abord ces liens."
     },
     "rev:zen:v.good[0]": {
       "h": "fc849e9abf32",

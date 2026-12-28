@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:after-effects:lead": {
-      "h": "2082479d0222",
-      "t": "**まず短い書き出しを試してください。** EffectCraft 0.26.0 は Mac 上の Chrome で 12 秒の 1080p MP4 を書き出しました。それ以前の 3 回の試行は失敗しました。"
+      "h": "d26abc3d6693",
+      "t": "**毎週のチャート動画なら同じアニメーションを再利用できます。** カスタムエフェクトのカットでは、各レイヤーをより細かく制御する必要があります。"
     },
     "alt:after-effects:quickTake": {
-      "h": "18a9ee04a175",
-      "t": "**EffectCraft** は締切なしで、コマンドラインから自分のチャンネルのタイトルを作るのに。**HyperFrames** は新しい文字でテンプレートを作り直します。**Adobe After Effects** は顧客の .aep とプラグイン用に残ります。"
+      "h": "2fa7d04d24ee",
+      "t": "再利用可能なテンプレートには**HyperFrames**、コマンドラインから書き出せるタイトルには**EffectCraft**を選びましょう。クライアントの.aepファイルやプラグインを使う場合は**After Effects**を使い続けます。"
     },
     "alt:after-effects:overview": {
       "h": "780c082899bc",
@@ -413,8 +413,8 @@
       "t": "HyperFramesのガイドでは、コードを使って文字の形に沿ってグラデーションを表示する方法が紹介されています。別の動画トラックをマスクとして使えるかは確認できませんでした。"
     },
     "cmp:after-effects:row:mp4.note": {
-      "h": "272ee4bb9cef",
-      "t": "EffectCraft 0.26.0 は Mac 上の Chrome で 12 秒の 1080p MP4 を書き出しました。それ以前の 3 回の試行は失敗しました。HyperFrames はコマンドラインから MP4 を作成しました。以前のテストでは、その Mac エディタは Chrome を見つけることもダウンロードすることもできませんでした。"
+      "h": "720ff06714d6",
+      "t": "まずは短い書き出しでテストしましょう。EffectCraft 0.26.0はMacのChrome上で12秒の1080p MP4を書き出せましたが、その前の3回は失敗しました。HyperFramesはコマンドラインからMP4を作成できました。以前のテストでは、Mac版エディターがChromeを検出またはダウンロードできませんでした。"
     },
     "cmp:after-effects:row:nesting.note": {
       "h": "202d2ab3d83f",

@@ -9,8 +9,8 @@
       "t": "Dezembro de 2026 · Zen 1.27.1b para Mac · Com base na documentação e no nosso teste de velocidade"
     },
     "rev:zen:intro": {
-      "h": "10df0c6a7c38",
-      "t": "Zen é um navegador gratuito baseado no Firefox que organiza as abas em espaços por projeto. **A sua configuração do Arc, com abas, fixadas e logins, pode ser transferida?**"
+      "h": "726f15cc7391",
+      "t": "O Zen é um navegador gratuito baseado no Firefox com espaços no estilo do Arc para cada projeto. **As abas ficam na barra lateral, mesmo que você prefira vê-las no topo.**"
     },
     "rev:zen:choice": {
       "h": "c56527dc2cab",
@@ -57,8 +57,8 @@
       "t": "O Zen agrupa abas em espaços como o Arc. O Zen diz que o importador ignora abas não fixadas."
     },
     "rev:zen:v.intro": {
-      "h": "bb7113b596da",
-      "t": "Segundo o **Zen**, o importador ignora as abas não fixadas do Arc. Não conseguimos verificar a transferência, então salve esses links antes."
+      "h": "cf4baf6b6d71",
+      "t": "O **Zen** mantém as abas de cada projeto juntas, mas avisa que abas não fixadas do Arc não serão transferidas. Não conseguimos verificar a importação, então salve esses links primeiro."
     },
     "rev:zen:v.good[0]": {
       "h": "fc849e9abf32",

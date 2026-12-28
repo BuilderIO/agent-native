@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:dbdiagram-io:lead": {
-      "h": "be88d3ca819a",
-      "t": "**在 drawDB 中重命名一列后，索引仍可能指向旧名称**，保存后也是如此。"
+      "h": "02ccbc508b92",
+      "t": "**是从草图开始，还是基于现有数据库？**前者需要灵活修改设计，后者则需要可靠的导入功能。"
     },
     "alt:dbdiagram-io:quickTake": {
-      "h": "f90698e643b0",
-      "t": "小团队、VS Code 与发布用 **dbdiagram.io**。用 DBML 编写新设计并免费导出为 SQL 用 **drawDB**。SQL 进、SQL 出的工作流用 **ChartDB**。"
+      "h": "c8033aea2755",
+      "t": "新建 DBML 设计并免费导出 SQL 用 **drawDB**。从 SQL 或实时数据库起步选 **ChartDB**，需要发布图表或在 VS Code 中使用则选 **dbdiagram.io**。"
     },
     "alt:dbdiagram-io:overview": {
       "h": "6e973454ad56",

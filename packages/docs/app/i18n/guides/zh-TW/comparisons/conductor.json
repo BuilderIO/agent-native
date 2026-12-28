@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:conductor:lead": {
-      "h": "a722059e6a80",
-      "t": "**新專案能直接執行嗎？** 對於沒有 Full access 的代理建立的副本，T3 Code 會略過設定。"
+      "h": "3be019398db3",
+      "t": "**你的代理應該在哪裡運作？**你可以在雲端執行任務，或在自己的電腦上為每個代理提供獨立的專案副本。"
     },
     "alt:conductor:quickTake": {
-      "h": "07228f2425e5",
-      "t": "**Conductor** 適合 Mac 上無需執行伺服器的雲端代理。**T3 Code** 適合 Windows、Linux、Android 或多儲存庫任務。**Emdash** 適合每個任務一份免費跨平台副本。"
+      "h": "7f59d45b808f",
+      "t": "在 Mac 上使用雲端代理可選 **Conductor**，在 Windows 或 Linux 上進行跨儲存庫開發可選 **T3 Code**，想為每個任務建立免費工作區則選 **Emdash**。"
     },
     "alt:conductor:overview": {
       "h": "d6b141391a9f",

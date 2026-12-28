@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:word:lead": {
-      "h": "d2d804171c96",
-      "t": "**文件從 LibreOffice Writer 返回時，請檢查註腳。** 在 Word 裡，我們的註腳從 8 而非 1 重新開始。"
+      "h": "7a9fdbd4203a",
+      "t": "**獨自寫作時更換編輯器的自由度更高。**但文件傳回 Word 時，分頁、註腳與追蹤修訂都可能跑版。"
     },
     "alt:word:quickTake": {
-      "h": "541bd5aec840",
-      "t": "**Microsoft Word**，當別人每天編輯、巨集在執行或精確分頁重要時。**LibreOffice Writer**，寫個人長文件。**ONLYOFFICE**，透過已連線服務共享草稿。"
+      "h": "2e4c75a51019",
+      "t": "需要精確版面與巨集請保留 **Microsoft Word**。長篇個人專案可試試 **LibreOffice Writer**，透過連線服務共編草稿則選 **ONLYOFFICE**。"
     },
     "alt:word:overview": {
       "h": "3c75a63f6897",

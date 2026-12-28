@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:tableplus:lead": {
-      "h": "bc9ca8e85fdd",
-      "t": "**TablePlus में diagram बनाना database बना सकता है।** आप वहीं tables जोड़कर उन्हें link कर सकते हैं।"
+      "h": "c470829e0bd3",
+      "t": "**मुफ्त डेटाबेस क्लाइंट रोजमर्रा की क्वेरीज के लिए काफी हो सकता है।** स्कीमा को विजुअली एडिट करने या पूरी टेबल्स की तुलना करने से यह बदल सकता है कि आपको कौन सा एडिशन चाहिए।"
     },
     "alt:tableplus:quickTake": {
-      "h": "305e018e0155",
-      "t": "**TablePlus** iPhone, live boards और diagram editing के लिए। **DBeaver** free basics कवर करता है; paid में charts और whole-table compare जुड़ता है। **DbGate** free MongoDB कवर करता है; Premium में charts और structure compare जुड़ता है।"
+      "h": "8624a89a5907",
+      "t": "iPhone, लाइव डैशबोर्ड्स और डायग्राम एडिटिंग के लिए **TablePlus** का उपयोग करें। **DBeaver** मुफ्त में SQL संभालता है और **DbGate** में MongoDB शामिल है। दोनों चार्ट्स और एडवांस्ड तुलना के लिए शुल्क लेते हैं।"
     },
     "alt:tableplus:overview": {
       "h": "931b302c6983",

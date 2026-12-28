@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:word:lead": {
-      "h": "d2d804171c96",
-      "t": "**Prüfe die Fußnoten, wenn ein Dokument aus LibreOffice Writer zurückkommt.** In Word begannen unsere bei 8 statt 1."
+      "h": "7a9fdbd4203a",
+      "t": "**Wenn du allein schreibst, hast du mehr Freiheit, den Editor zu wechseln.** Gehen Dokumente zurück an Word, können sich Seitenumbrüche, Fußnoten und nachverfolgte Änderungen verschieben."
     },
     "alt:word:quickTake": {
-      "h": "541bd5aec840",
-      "t": "**Microsoft Word** wenn andere täglich bearbeiten, Makros laufen oder genaue Seitenumbrüche zählen. **LibreOffice Writer** für lange Arbeit allein. **ONLYOFFICE** für gemeinsame Entwürfe über einen verbundenen Dienst."
+      "h": "2e4c75a51019",
+      "t": "Behalte **Microsoft Word** für exaktes Layout und Makros. Probiere **LibreOffice Writer** für lange Soloprojekte oder **ONLYOFFICE** für gemeinsame Entwürfe über einen verbundenen Dienst."
     },
     "alt:word:overview": {
       "h": "3c75a63f6897",

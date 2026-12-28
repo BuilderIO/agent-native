@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:conductor:lead": {
-      "h": "a722059e6a80",
-      "t": "**¿Estará el proyecto nuevo listo para ejecutar?** T3 Code omite la configuración en copias creadas por un agente sin Full access."
+      "h": "3be019398db3",
+      "t": "**¿Dónde deberían trabajar tus agentes?** Puedes ejecutar tareas en la nube o dar a cada agente una copia independiente de tu proyecto en tu ordenador."
     },
     "alt:conductor:quickTake": {
-      "h": "07228f2425e5",
-      "t": "**Conductor** para agentes en la nube en Mac sin un servidor propio. **T3 Code** para Windows, Linux, Android o tareas con varios repos. **Emdash** para una copia gratuita multiplataforma por tarea."
+      "h": "7f59d45b808f",
+      "t": "Elige **Conductor** para agentes en la nube en Mac, **T3 Code** para trabajo multirrepositorio en Windows o Linux y **Emdash** para un espacio de trabajo gratuito por tarea."
     },
     "alt:conductor:overview": {
       "h": "d6b141391a9f",

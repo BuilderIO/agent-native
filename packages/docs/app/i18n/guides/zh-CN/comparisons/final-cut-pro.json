@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:final-cut-pro:lead": {
-      "h": "a7629703b9c0",
-      "t": "**把字幕带到 FilmCraft？** 我们能编辑以 SRT 文件形式带来的字幕，并保存一份新副本。"
+      "h": "a008d814f124",
+      "t": "**开始新剪辑时的选择，比重新打开旧的 Final Cut 资源库多得多。**更换剪辑软件也会改变片段之间的关联方式。"
     },
     "alt:final-cut-pro:quickTake": {
-      "h": "148e3476681a",
-      "t": "**Kdenlive** 在 Windows 或 Linux 上剪多机位。**Shotcut** 适合单机位加字幕。**Final Cut Pro** 留给资料库和连接片段。"
+      "h": "583361396c2b",
+      "t": "处理现有资源库和关联片段请保留 **Final Cut Pro**。在 Windows 或 Linux 上进行多机位剪辑用 **Kdenlive**，制作带字幕的单机位素材则用 **Shotcut**。"
     },
     "alt:final-cut-pro:overview": {
       "h": "1cf378ff4f20",
@@ -705,8 +705,8 @@
       "t": "Kdenlive 的 Object Mask 在 Mac 上发生崩溃，直到我们在终端中安装了较旧的软件包。我们没有测试移动的人物。我们在 Shotcut 和 FilmCraft 中都没有找到自动主体抠像功能。"
     },
     "cmp:final-cut-pro:row:srt.note": {
-      "h": "5d698944889f",
-      "t": "FilmCraft 导入了我们的字幕，并将它们保存到新的 SRT 文件中。"
+      "h": "13297dc8f192",
+      "t": "我们将一个 SRT 文件导入 FilmCraft，编辑了字幕，并保存了新的 SRT 文件。"
     },
     "cmp:final-cut-pro:row:nest.note": {
       "h": "9b0c866203b3",

@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:datagrip:lead": {
-      "h": "ac71831a09be",
-      "t": "**筛选器可能漏掉你尚未加载的行。** 在 DataGrip 中，选择单元格上的 Filter by 来搜索整张表。"
+      "h": "ab7f0bf9a4e5",
+      "t": "**你主要是浏览和导出数据，还是会修改数据库结构？**重命名字段可能会破坏已保存的查询。"
     },
     "alt:datagrip:quickTake": {
-      "h": "c75854417927",
-      "t": "**DataGrip** 适合复杂 SQL、重命名预览、架构脚本和 Git。**DBeaver** 适合一个免费应用应对多种数据库。**DbGate** 适合免费 MongoDB 和简单 CSV 或 JSON 导出。"
+      "h": "e8b8818266ad",
+      "t": "需要预览重命名影响并生成表结构脚本就选 **DataGrip**。**DBeaver** 可免费连接多种数据库。**DbGate** 支持 MongoDB，并可导出 CSV 或 JSON。"
     },
     "alt:datagrip:overview": {
       "h": "402a820c396f",

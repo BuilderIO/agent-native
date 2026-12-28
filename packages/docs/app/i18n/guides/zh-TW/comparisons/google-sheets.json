@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:google-sheets:lead": {
-      "h": "11d8298e5123",
-      "t": "**我們編輯下載的 Google 試算表時，GridCraft 更新了總和，卻悄悄讓 QUERY 的結果保持不變。**"
+      "h": "5e32104afeed",
+      "t": "**你的工作表是否需要來自其他人或其他試算表的即時更新？**本機活頁簿看起來可能正常，但顯示的卻是舊結果。"
     },
     "alt:google-sheets:quickTake": {
-      "h": "d053e61a5320",
-      "t": "**Google Sheets**，用於共享連結、權限和 IMPORTRANGE 預算。**LibreOffice Calc**，用於你自己的私有 Excel 檔案。**GridCraft**，用於熟悉的私有試算表，合計要核查。"
+      "h": "43afb28d928c",
+      "t": "需要共享預算表與 IMPORTRANGE 請保留 **Google Sheets**。處理本機 Excel 檔案可用 **LibreOffice Calc**。在 **GridCraft** 中，編輯後請記得檢查公式結果。"
     },
     "alt:google-sheets:overview": {
       "h": "a2ccc71a5d70",
@@ -197,8 +197,8 @@
       "t": "Google 公式還會更新嗎？"
     },
     "alt:google-sheets:app:gridcraft.rev.qa[0].a": {
-      "h": "c7500170d9b3",
-      "t": "**部分公式可能會顯示舊結果。** QUERY 在數值變更後仍保留舊答案，GridCraft 亦警告 IMPORTRANGE 可能出現相同情況。\n\n具備兩個條件的 FILTER 在沒有警告的情況下給出錯誤總額。SORT 由高到低排序時返回錯誤。"
+      "h": "a0e28466ae1e",
+      "t": "**部分公式可能會顯示舊結果。**當我們在下載的 Google 試算表中修改數值時，GridCraft 更新了加總，卻在沒有任何警告的情況下讓 QUERY 結果維持原樣。GridCraft 也會提醒 IMPORTRANGE 同樣可能顯示舊結果。\n\n帶有兩個條件的 FILTER 在沒有警告的情況下算出了錯誤總計。SORT 在由高到低排序時則回傳錯誤。"
     },
     "alt:google-sheets:app:gridcraft.rev.qa[0].sources[0]": {
       "h": "db25513e64c1",

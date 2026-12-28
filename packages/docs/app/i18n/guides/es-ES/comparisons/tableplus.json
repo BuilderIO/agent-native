@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:tableplus:lead": {
-      "h": "bc9ca8e85fdd",
-      "t": "**En TablePlus, dibujar el diagrama puede construir la base de datos.** Puedes añadir tablas y vincularlas allí mismo."
+      "h": "c470829e0bd3",
+      "t": "**Un cliente de bases de datos gratuito puede bastar para las consultas diarias.** Editar un esquema visualmente o comparar tablas enteras puede cambiar la edición que necesitas."
     },
     "alt:tableplus:quickTake": {
-      "h": "305e018e0155",
-      "t": "**TablePlus** para iPhone, paneles en vivo y edición de diagramas. **DBeaver** gratis cubre lo básico; de pago añade gráficos y comparación de tablas enteras. **DbGate** gratis cubre MongoDB; Premium añade gráficos y comparación de estructuras."
+      "h": "8624a89a5907",
+      "t": "Usa **TablePlus** para iPhone, paneles en vivo y edición de diagramas. **DBeaver** gestiona SQL gratis y **DbGate** incluye MongoDB. Ambos cobran por gráficos y comparaciones avanzadas."
     },
     "alt:tableplus:overview": {
       "h": "931b302c6983",

@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:substance-3d-painter:lead": {
-      "h": "5639a026525f",
-      "t": "**페인팅을 시작하기 전에 베이크를 확인하세요.** Material Maker는 경고 없이 빈 맵을 남길 수 있습니다."
+      "h": "53962a297522",
+      "t": "**새 모델을 칠할 때는 팀원의 Substance 프로젝트를 넘겨받을 때보다 자유도가 훨씬 높습니다.**"
     },
     "alt:substance-3d-painter:quickTake": {
-      "h": "8965dcce6631",
-      "t": "SPP 프로젝트와 팀 공유에는 **Substance 3D Painter**. 새 소품에서 익숙한 **TextureCraft**. 구독 없이 직접 페인팅하려면 **ArmorPaint**."
+      "h": "95b19ae54c1e",
+      "t": "공유 SPP 프로젝트는 **Substance 3D Painter**를 계속 쓰세요. 새 소품에 익숙한 도구를 쓰고 싶다면 **TextureCraft**를, 구독 없이 직접 페인팅하려면 **ArmorPaint**를 써 보세요."
     },
     "alt:substance-3d-painter:overview": {
       "h": "c40d2ce5a2cf",

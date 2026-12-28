@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:capcut:lead": {
-      "h": "f1d76e88c3b8",
-      "t": "**Uma desaceleração gradual pode desaparecer no FilmCraft.** Confira a rampa de velocidade na exportação antes de enviar um corte."
+      "h": "a0171e75d66a",
+      "t": "**Um modelo pronto ajuda a publicar um vídeo curto rapidamente.** Em edições mais longas, o controle de ritmo e cor importa mais."
     },
     "alt:capcut:quickTake": {
-      "h": "d24bd0bcdc7e",
-      "t": "**Concat** cria vídeos curtos legendados no seu aparelho. **Kdenlive** serve para entrevistas com cor combinada entre takes. Para editar no celular e usar modelos, fique com o **CapCut**."
+      "h": "d928618654a4",
+      "t": "Continue com o **CapCut** para modelos no celular. Use o **Concat** para vídeos curtos legendados no seu dispositivo e o **Kdenlive** para igualar cores entre cenas de entrevista."
     },
     "alt:capcut:overview": {
       "h": "ea05809a63bd",
@@ -757,8 +757,8 @@
       "t": "O CapCut exportou um zoom com keyframes gratuitamente. O Concat pode fazer panorâmica em uma foto. Os keyframes de Transform do Kdenlive levaram uma tomada de 100% a 160%, e o FilmCraft também exportou um zoom animado."
     },
     "cmp:capcut:row:ramps.note": {
-      "h": "0d3dfce9696b",
-      "t": "O CapCut permitiu aplicar sua curva de velocidade Montage no Mac, mas pediu o Pro na exportação. A curva de velocidade Hero do Concat encurta a narração e move as legendas com ela, enquanto a curva Montage encurta um clipe e pode deixar um espaço antes do próximo. No Kdenlive, escolha Smooth no Time Remap para uma alteração gradual. Linear nos deu um salto repentino. Quando definimos um clipe para desacelerar gradualmente no FilmCraft, ele tocou em velocidade normal."
+      "h": "6505d820f1b0",
+      "t": "O CapCut permitiu aplicar a curva de velocidade Montage no Mac, mas pediu o plano Pro na hora de exportar. A curva de velocidade Hero do Concat encurta a narração e move as legendas junto, enquanto a curva Montage encurta um clipe e pode deixar uma lacuna antes do próximo. No Kdenlive, escolha Smooth em Time Remap para uma transição gradual. Linear produziu um salto brusco. Quando configuramos um clipe para desacelerar gradualmente no FilmCraft, ele foi reproduzido em velocidade normal. Confira a mudança de velocidade no arquivo exportado antes de compartilhar."
     },
     "cmp:capcut:row:color.note": {
       "h": "cb72df84bd34",

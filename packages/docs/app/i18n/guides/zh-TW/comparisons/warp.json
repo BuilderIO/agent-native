@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:warp:lead": {
-      "h": "10beef14b2ee",
-      "t": "**在長命令中間發現拼寫錯誤？** Warp 讓你在執行前像編輯段落一樣編輯它。"
+      "h": "642aed5f8796",
+      "t": "**你會和隊友分享指令結果，還是大多只在自己的終端機裡工作？**"
     },
     "alt:warp:quickTake": {
-      "h": "ae0352f0930d",
-      "t": "**Warp** 適合區塊、輸出連結、長命令或 Windows。**Ghostty** 適合無需帳戶的安靜 Mac 或 Linux 終端。**iTerm2** 適合可點擊的 Mac 設定和歷史建議。"
+      "h": "8d3e1ec1ac52",
+      "t": "需要指令區塊、輸出連結或 Windows 支援可選 **Warp**。**Ghostty** 在 Mac 或 Linux 上無須帳號即可使用。**iTerm2** 則提供豐富的 Mac 設定與歷史紀錄建議。"
     },
     "alt:warp:overview": {
       "h": "0d3b4e7634a8",

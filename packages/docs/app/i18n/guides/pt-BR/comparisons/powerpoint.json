@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:powerpoint:lead": {
-      "h": "0a4d4ce8807c",
-      "t": "**Imprimir apostilas no DeckCraft faz um desvio.** Você vai arrumar os slides em cada folha num visualizador de PDF."
+      "h": "5263adff7a00",
+      "t": "**Sua equipe vai escrever os slides junta ou você precisa que uma apresentação existente rode exatamente como foi ensaiada?**"
     },
     "alt:powerpoint:quickTake": {
-      "h": "09049e5cdc5a",
-      "t": "Para edições básicas, o **PowerPoint na web** é gratuito. Mantenha o app de desktop para vídeo e animação complexa. **DeckCraft** para edições offline, **Google Slides** para trabalhar em conjunto."
+      "h": "f09bf817ff01",
+      "t": "Use o **PowerPoint na web** para edições básicas gratuitas, o **Google Slides** para colaboração e o **DeckCraft** para trabalhar offline. Mantenha o **PowerPoint** para desktop para vídeos e animações complexas."
     },
     "alt:powerpoint:overview": {
       "h": "94adb8b896df",
@@ -585,8 +585,8 @@
       "t": "Alguns efeitos parecem diferentes no DeckCraft. Ensaiem os que importam."
     },
     "cmp:powerpoint:row:print-handouts.note": {
-      "h": "272f0dca8b9e",
-      "t": "O DeckCraft imprime por um PDF. Escolha materiais, depois escolha sua impressora no visualizador de PDF que abre. O Open Slide não pode fazer isso sozinho. O mod Print handouts adiciona uma página com espaço para notas, mas só na versão Agent-Native. No PowerPoint para Mac, Arquivo > Imprimir oferece materiais com 2, 3, 4, 6 ou 9 slides por página. Salvamos um material de três por página como um PDF, com linhas para notas ao lado de cada slide. Não imprimimos em papel nem experimentamos os outros layouts."
+      "h": "0d0bd9749dd3",
+      "t": "O DeckCraft imprime por meio de um PDF. Escolha folhetos, organize os slides em cada folha e selecione sua impressora no visualizador de PDF que abrir. O Open Slide não faz isso sozinho. O mod Print handouts adiciona uma página com espaço para anotações, mas apenas na versão Agent-Native. No PowerPoint para Mac, File > Print oferece folhetos com 2, 3, 4, 6 ou 9 slides por página. Salvamos um folheto de três slides por página em PDF, com linhas para anotações ao lado de cada slide. Não imprimimos em papel nem testamos os outros layouts."
     },
     "cmp:powerpoint:row:live-editing.note": {
       "h": "2f58d9e33f9c",

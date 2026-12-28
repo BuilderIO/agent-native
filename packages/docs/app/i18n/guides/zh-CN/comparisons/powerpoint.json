@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:powerpoint:lead": {
-      "h": "0a4d4ce8807c",
-      "t": "**在 DeckCraft 里打印讲义要绕点路。** 你要在 PDF 查看器里排每页的幻灯片。"
+      "h": "5263adff7a00",
+      "t": "**你们团队是要共同编写幻灯片，还是需要现有演示文稿完全按照排练时的效果播放？**"
     },
     "alt:powerpoint:quickTake": {
-      "h": "09049e5cdc5a",
-      "t": "基础编辑可用免费的 **PowerPoint on the web**。视频和复杂动画留住桌面版应用。离线编辑用 **DeckCraft**，协同编辑用 **Google Slides**。"
+      "h": "f09bf817ff01",
+      "t": "免费基础编辑用 **PowerPoint on the web**，多人协作用 **Google Slides**，离线办公用 **DeckCraft**。涉及视频和复杂动画时，请保留桌面版 **PowerPoint**。"
     },
     "alt:powerpoint:overview": {
       "h": "94adb8b896df",
@@ -585,8 +585,8 @@
       "t": "有些效果在 DeckCraft 里看起来不同。把重要的那些先排练一遍。"
     },
     "cmp:powerpoint:row:print-handouts.note": {
-      "h": "272f0dca8b9e",
-      "t": "DeckCraft 通过 PDF 打印。选讲义，再在打开的 PDF 查看器里选你的打印机。Open Slide 自己做不到。Print handouts 模组能加一张带笔记空间的页面，但只在 Agent-Native 版本里。在 PowerPoint for Mac 里，File > Print 提供每页 2、3、4、6 或 9 张幻灯片的讲义。我们把一份每页三张、每张旁有笔记线的讲义存成了 PDF。我们没有在纸上打印，也没有试其他版式。"
+      "h": "0d0bd9749dd3",
+      "t": "DeckCraft 通过 PDF 进行打印。先选择讲义模式，再在打开的 PDF 查看器中排布每页幻灯片数量并选择打印机。Open Slide 本身无法做到这一点；Print handouts mod 可以添加带备注栏的页面，但仅限 Agent-Native 版本。在 Mac 版 PowerPoint 中，File > Print 提供每页 2、3、4、6 或 9 张幻灯片的讲义选项。我们将每页三张、旁带备注横线的讲义保存为了 PDF，没有用纸张实际打印，也未测试其他版式。"
     },
     "cmp:powerpoint:row:live-editing.note": {
       "h": "2f58d9e33f9c",

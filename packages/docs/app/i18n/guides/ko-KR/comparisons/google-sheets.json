@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:google-sheets:lead": {
-      "h": "11d8298e5123",
-      "t": "**다운로드한 Google 시트를 편집했을 때 GridCraft는 합계를 업데이트했지만 QUERY 결과는 조용히 그대로 뒀습니다.**"
+      "h": "5e32104afeed",
+      "t": "**시트에 다른 사람이나 다른 시트의 실시간 업데이트가 필요한가요?** 로컬 통합 문서는 겉보기에 멀쩡해도 오래된 결과를 보여 줄 수 있습니다."
     },
     "alt:google-sheets:quickTake": {
-      "h": "d053e61a5320",
-      "t": "**Google Sheets**는 공유 링크, 권한, IMPORTRANGE 예산에. **LibreOffice Calc**는 직접 소유한 비공개 Excel 파일에. **GridCraft**는 익숙한 비공개 시트에, 합계는 확인하며."
+      "h": "43afb28d928c",
+      "t": "공유 예산표와 IMPORTRANGE에는 **Google Sheets**를 유지하세요. 로컬 Excel 파일에는 **LibreOffice Calc**를 사용하세요. **GridCraft**에서는 수정 후 수식 결과를 확인하세요."
     },
     "alt:google-sheets:overview": {
       "h": "a2ccc71a5d70",
@@ -197,8 +197,8 @@
       "t": "Google 수식은 계속 업데이트되나요?"
     },
     "alt:google-sheets:app:gridcraft.rev.qa[0].a": {
-      "h": "c7500170d9b3",
-      "t": "**일부 수식은 오래된 결과를 표시할 수 있습니다.** 값을 바꾼 뒤에도 QUERY는 이전 답을 유지했고, GridCraft는 IMPORTRANGE도 그럴 수 있다고 경고합니다.\n\n조건이 두 개인 FILTER는 경고 없이 잘못된 합계를 냈습니다. SORT는 내림차순 정렬에서 오류를 반환했습니다."
+      "h": "a0e28466ae1e",
+      "t": "**일부 수식은 이전 결과를 그대로 보여 줄 수 있습니다.** 다운로드한 Google 시트에서 값을 바꿨을 때 GridCraft는 합계는 갱신했지만 QUERY 결과는 경고 없이 그대로 두었습니다. GridCraft는 IMPORTRANGE 역시 이전 결과를 표시할 수 있다고 안내합니다.\n\n조건 두 개를 넣은 FILTER는 경고 없이 잘못된 합계를 냈습니다. SORT는 내림차순으로 정렬할 때 오류를 반환했습니다."
     },
     "alt:google-sheets:app:gridcraft.rev.qa[0].sources[0]": {
       "h": "db25513e64c1",

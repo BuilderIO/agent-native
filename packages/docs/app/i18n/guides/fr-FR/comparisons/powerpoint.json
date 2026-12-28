@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:powerpoint:lead": {
-      "h": "0a4d4ce8807c",
-      "t": "**Imprimer des documents dans DeckCraft fait un détour.** Tu arrangeras les diapositives de chaque feuille dans un lecteur PDF."
+      "h": "5263adff7a00",
+      "t": "**Votre équipe va-t-elle rédiger les diapositives ensemble, ou avez-vous besoin qu’une présentation existante se déroule exactement comme répété ?**"
     },
     "alt:powerpoint:quickTake": {
-      "h": "09049e5cdc5a",
-      "t": "Pour des modifications simples, **PowerPoint sur le web** est gratuit. Garde l’application de bureau pour la vidéo et les animations complexes. **DeckCraft** pour les modifications hors ligne, **Google Slides** pour travailler ensemble."
+      "h": "f09bf817ff01",
+      "t": "Utilisez **PowerPoint on the web** pour des retouches basiques gratuites, **Google Slides** pour la collaboration et **DeckCraft** pour le travail hors ligne. Gardez **PowerPoint** sur ordinateur pour la vidéo et les animations complexes."
     },
     "alt:powerpoint:overview": {
       "h": "94adb8b896df",
@@ -585,8 +585,8 @@
       "t": "Certains effets paraissent différents dans DeckCraft. Répétez ceux qui comptent."
     },
     "cmp:powerpoint:row:print-handouts.note": {
-      "h": "272f0dca8b9e",
-      "t": "DeckCraft imprime via un PDF. Choisissez les documents, puis choisissez votre imprimante dans le lecteur PDF qui s’ouvre. Open Slide ne peut pas le faire lui-même. Le mod Print handouts ajoute une page avec de la place pour des notes, mais uniquement dans la version Agent-Native. Dans PowerPoint pour Mac, File > Print offre des documents avec 2, 3, 4, 6 ou 9 diapositives par page. Nous avons enregistré un document de trois par page en PDF, avec des lignes pour des notes à côté de chaque diapositive. Nous n’avons pas imprimé sur papier ni essayé les autres mises en page."
+      "h": "0d0bd9749dd3",
+      "t": "DeckCraft imprime via un PDF. Choisissez les documents à distribuer, disposez ensuite les diapositives sur chaque page et sélectionnez votre imprimante dans la visionneuse PDF qui s’ouvre. Open Slide ne sait pas faire cela tout seul. Le mod Print handouts ajoute une page avec de l’espace pour les notes, mais uniquement dans la version Agent-Native. Dans PowerPoint pour Mac, Fichier > Imprimer propose des documents avec 2, 3, 4, 6 ou 9 diapositives par page. Nous avons enregistré un document de trois diapositives par page en PDF, avec des lignes pour les notes à côté de chaque diapositive. Nous n’avons pas imprimé sur papier ni testé les autres mises en page."
     },
     "cmp:powerpoint:row:live-editing.note": {
       "h": "2f58d9e33f9c",

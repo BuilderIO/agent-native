@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:loom:lead": {
-      "h": "9ab929b95ac3",
-      "t": "**Eine lange Aufnahme kann das Gedächtnis deines Browsers erschöpfen, während Clips die MP4 erstellt.** Cap exportiert kostenlos bis zu 4K."
+      "h": "ae2d05617f72",
+      "t": "**Musst du sofort nach dem Stoppen der Aufnahme einen Link verschicken?** Wenn du zuerst schneidest, gibt dir eine lokale Videodatei mehr Kontrolle."
     },
     "alt:loom:quickTake": {
-      "h": "e9beeaeab918",
-      "t": "Wähle **Loom** für Handyaufnahmen mit gehosteten Videos. Nimm lokal auf und poliere mit **Cap**. Wechsle zu **Agent-Native Clips**, um Looms kostenloses 25-Video-Limit und kostenpflichtiges Trimmen zu vermeiden."
+      "h": "70c9d6f27000",
+      "t": "Nutze **Loom**, um auf dem Smartphone aufzunehmen und einen gehosteten Link zu teilen. **Cap** bearbeitet lokal und exportiert kostenlos bis zu 4K. **Agent-Native Clips** bietet kostenloses Zuschneiden, aber lange Aufnahmen können den Arbeitsspeicher des Browsers erschöpfen."
     },
     "alt:loom:overview": {
       "h": "a8dcbf427180",
