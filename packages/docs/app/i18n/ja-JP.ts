@@ -1874,6 +1874,7 @@ const jaJP = {
     notFoundTitle: "ページが見つかりません",
     notFoundBody: "探しているページは存在しないか移動されました。",
     goHome: "ホームへ",
+    refresh: "ページを再読み込み",
     readDocs: "ドキュメントを読む",
     genericTitle: "問題が発生しました",
     genericBody: "予期しないエラーが発生しました。",

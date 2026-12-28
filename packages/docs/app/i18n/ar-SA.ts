@@ -1856,6 +1856,7 @@ const arSA = {
     notFoundTitle: "الصفحة غير موجودة",
     notFoundBody: "الصفحة التي تبحث عنها غير موجودة أو تم نقلها.",
     goHome: "اذهب للرئيسية",
+    refresh: "تحديث الصفحة",
     readDocs: "اقرأ الوثائق",
     genericTitle: "حدث خطأ",
     genericBody: "حدث خطأ غير متوقع.",

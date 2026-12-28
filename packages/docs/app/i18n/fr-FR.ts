@@ -1935,6 +1935,7 @@ const frFR = {
     notFoundTitle: "Page introuvable",
     notFoundBody: "La page recherchée n'existe pas ou a été déplacée.",
     goHome: "Accueil",
+    refresh: "Actualiser la page",
     readDocs: "Lire la documentation",
     genericTitle: "Une erreur s'est produite",
     genericBody: "Une erreur inattendue est survenue.",

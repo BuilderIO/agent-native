@@ -242,6 +242,29 @@ describe("AgentNativeRouteWarmup", () => {
     },
   );
 
+  it("tells the app about each link it warms", async () => {
+    setReadyState("complete");
+    document.body.innerHTML = '<a href="/screenshots">Screenshots</a>';
+    container = document.createElement("div");
+    document.body.appendChild(container);
+    const onWarm = vi.fn();
+    await act(async () => {
+      root = createRoot(container);
+      root.render(
+        <AgentNativeRouteWarmup
+          config={{ strategy: "intent" }}
+          onWarm={onWarm}
+        />,
+      );
+    });
+    expect(onWarm).not.toHaveBeenCalled();
+    const link = document.querySelector("a")!;
+    await act(async () => {
+      link.dispatchEvent(new Event("pointerover", { bubbles: true }));
+    });
+    expect(onWarm).toHaveBeenCalledWith(link.href, true);
+  });
+
   it("drops the hold when it unmounts", async () => {
     setReadyState("complete");
     await mount();
