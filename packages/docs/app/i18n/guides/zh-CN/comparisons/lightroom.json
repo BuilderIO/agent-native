@@ -509,8 +509,8 @@
       "t": "**三款应用没有一款能原封不动地迁入完整的 Lightroom 资料库。** RAW 文件能广泛打开，但目录、Smart Collections 和色彩渲染都会有所不同。"
     },
     "alt:lightroom:compat.table.caption": {
-      "h": "0a9360aa4fa4",
-      "t": "LightCraft 在 Mac 上应用了一个 XMP 预设。我们没有尝试导入目录，也没有尝试从 RAW 照片旁的 XMP 文件中读取编辑内容。LightCraft 只能将部分 Nikon、Olympus 和 OM System 文件打开为预览。"
+      "h": "0e8362a8c335",
+      "t": "在 Mac 上，LightCraft 应用了我们制作的两份预设，一份为 XMP，一份为 .lrtemplate。我们没有尝试导入目录，也没有读取 RAW 照片旁边的 XMP 文件中的编辑内容。LightCraft 打开部分 Nikon、Olympus 和 OM System 文件时仅显示预览。"
     },
     "alt:lightroom:compat.table.col[0]": {
       "h": "40e61e1c37af",
@@ -737,8 +737,8 @@
       "t": "Adobe Lightroom 和 LightCraft 都有裁剪工具和用于校正倾斜墙面的滑块。LightCraft 的自动校正功能在真实建筑照片上可能不准确，因此您可能需要使用滑块。darktable 可以自动识别并校正汇聚的垂直线和水平线，也可以由您手动绘制参考线并调整滑块。RawTherapee 提供裁剪控件和带参考线的透视校正功能。"
     },
     "cmp:lightroom:row:bring-lightroom-presets.note": {
-      "h": "a607b5058386",
-      "t": "在 Mac 上，LightCraft 应用了 XMP 预设中的曝光和对比度。需要单独的 Adobe 色彩配置文件的预设可能看起来不同，或者没有可见效果。darktable 不会将 Lightroom 预设文件导入为预设。它可以读取部分编辑内容，例如曝光和裁剪，这些内容来自 Lightroom 保存在照片旁的小型设置文件（XMP），不过其开发者提醒，结果不会完全一致。RawTherapee 加载自己的 PP3 配置文件；我们没有找到加载 Lightroom 预设的方法。"
+      "h": "5d03cebebf69",
+      "t": "在 Mac 上，LightCraft 应用了我们制作的两份预设（一份 XMP、一份 .lrtemplate）中的曝光和对比度设置。需要单独 Adobe 颜色配置文件的预设可能呈现不同效果或看不出变化。darktable 不会将 Lightroom 预设文件作为预设导入；它可以从 Lightroom 保存在照片旁的小型设置文件（XMP）中读取曝光和裁剪等部分编辑，但开发者提醒结果不会完全一致。RawTherapee 加载自己的 PP3 配置文件；我们未找到加载 Lightroom 预设的方法。"
     },
     "cmp:lightroom:row:export-photo.note": {
       "h": "2c5f9a989c55",

@@ -509,8 +509,8 @@
       "t": "**Ninguna de las tres traslada una biblioteca completa de Lightroom sin cambios.** Los archivos RAW se abren ampliamente, pero los catálogos, las colecciones inteligentes Smart Collections y la reproducción del color difieren."
     },
     "alt:lightroom:compat.table.caption": {
-      "h": "0a9360aa4fa4",
-      "t": "LightCraft aplicó un preset XMP en un Mac. No probamos importar un catálogo ni leer ajustes desde un archivo XMP junto a una foto RAW. LightCraft abre algunos archivos de Nikon, Olympus y OM System solo como vistas previas."
+      "h": "0e8362a8c335",
+      "t": "En un Mac, LightCraft aplicó los dos ajustes preestablecidos que creamos, uno XMP y otro .lrtemplate. No probamos importar un catálogo ni leer ediciones desde un archivo XMP junto a una foto RAW. LightCraft abre algunos archivos de Nikon, Olympus y OM System solo como vistas previas."
     },
     "alt:lightroom:compat.table.col[0]": {
       "h": "40e61e1c37af",
@@ -737,8 +737,8 @@
       "t": "Adobe Lightroom y LightCraft tienen recorte y controles deslizantes para corregir paredes inclinadas. La corrección automática de LightCraft puede fallar con edificios reales, así que quizá tengas que usar los controles deslizantes. darktable puede detectar por sí solo líneas verticales y horizontales convergentes y corregirlas, o puedes dibujar las líneas y ajustar los controles manualmente. RawTherapee tiene controles de recorte y corrección de perspectiva con líneas guía."
     },
     "cmp:lightroom:row:bring-lightroom-presets.note": {
-      "h": "a607b5058386",
-      "t": "En un Mac, LightCraft aplicó la exposición y el contraste de un preset XMP. Los presets que necesitan un perfil de color separado de Adobe pueden verse diferentes o no tener un efecto visible. darktable no importa los archivos de presets de Lightroom como presets. Puede leer algunos ajustes, como la exposición y el recorte, del pequeño archivo de ajustes (XMP) que Lightroom guarda junto a una foto, aunque sus creadores advierten que el resultado no coincidirá exactamente. RawTherapee carga sus propios perfiles PP3; no encontramos ninguna forma de cargar presets de Lightroom."
+      "h": "5d03cebebf69",
+      "t": "En un Mac, LightCraft aplicó los ajustes de exposición y contraste de los dos ajustes preestablecidos que creamos, uno XMP y otro .lrtemplate. Los ajustes que necesitan un perfil de color separado de Adobe pueden verse diferentes o no tener ningún efecto visible. darktable no importa archivos de ajustes preestablecidos de Lightroom como tales. Puede leer algunas ediciones, como exposición y recorte, del pequeño archivo de ajustes (XMP) que Lightroom guarda junto a una foto, aunque sus creadores advierten que el resultado no coincidirá exactamente. RawTherapee carga sus propios perfiles PP3; no encontramos forma de cargar ajustes preestablecidos de Lightroom."
     },
     "cmp:lightroom:row:export-photo.note": {
       "h": "2c5f9a989c55",

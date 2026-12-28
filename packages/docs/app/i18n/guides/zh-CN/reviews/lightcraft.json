@@ -121,8 +121,8 @@
       "t": "**导出成片整套照片最快的是 Lightroom Classic，darktable 紧随其后。** RawTherapee 明显更慢，LightCraft 即便有其厂商发布版没有的崩溃修复，也可能需要数分钟。\n\n对于打开新文件夹，darktable 和 RawTherapee 感觉几乎瞬间完成，darktable 提亮一批照片最快。"
     },
     "rev:lightcraft:method[0][0]": {
-      "h": "dab94760f424",
-      "t": "我们使用了网页版和 Mac 应用，版本分别为 0.22.0 和 0.23.0。功能方面的评分针对桌面应用，因为我们只在网页版检查了部分功能。桌面版的目录支持来自文档说明。在 Mac 上，LightCraft 0.23.0 将一个合成的 XMP 预设应用到了 PNG 上。曝光提高到 +0.50，对比度提高到 +25。重置后恢复了原始设置。我们没有尝试 .lrtemplate 文件。预设配置文件方面的限制适用于 0.23.0。"
+      "h": "9993270f0adf",
+      "t": "我们使用了网页版和 Mac 版应用，版本为 0.22.0 和 0.23.0。由于我们在网页端只检查了部分功能，功能评分对应桌面端应用。桌面端目录支持信息来自文档。在 Mac 上，LightCraft 0.23.0 对一张 PNG 应用了一份人工合成的 XMP 预设，曝光升至 +0.50、对比度升至 +25，Reset 恢复了原始设置。在另一项测试中，我们通过 File > Import Profiles & Presets 打开了一份手写的 .lrtemplate 文件；在 Amount 100 时，该预设将 Exposure 设为 −0.75、Contrast 设为 −20。预设配置文件的限制适用于 0.23.0。"
     },
     "rev:lightcraft:method[1][0]": {
       "h": "0e307fce8693",
@@ -193,12 +193,12 @@
       "t": "较小的 RAW 批次（最高 30 兆像素）导出正常。**包含 42 兆像素或更大照片的批次会反复崩溃，一个文件都生不出来。**"
     },
     "rev:lightcraft:compat.table.row[2].c[0]": {
-      "h": "27df9d5775f1",
-      "t": "在 Mac 上应用了 XMP 预设"
+      "h": "3e1bfa679d7c",
+      "t": "在 Mac 上应用了两种格式"
     },
     "rev:lightcraft:compat.table.row[2].c[1]": {
-      "h": "1bb58279868e",
-      "t": "Mac 应用让照片变亮，并按照预设提高了对比度。网页版的预设选择器无法打开。LightCraft 无法读取 Adobe 的独立色彩配置文件文件，因此依赖这类文件的预设可能看起来不同，或者没有可见效果。"
+      "h": "c129221cf3ad",
+      "t": "我们的 XMP 预设提高了曝光和对比度，.lrtemplate 预设则同时降低了两者。网页应用的预设选择器未能打开。LightCraft 无法读取 Adobe 的独立颜色配置文件，因此依赖此类文件的预设可能看起来不同或没有明显效果。"
     },
     "rev:lightcraft:story:compare-shots.heading": {
       "h": "70a720a71b30",
@@ -337,8 +337,8 @@
       "t": "我的 Lightroom 预设能在 LightCraft 中使用吗？"
     },
     "rev:lightcraft:qa[3][1]": {
-      "h": "1fd20665fe0b",
-      "t": "**需要单独配置文件的预设可能不会产生明显效果。**桌面应用会读取 Lightroom 预设，并用自己的 Adobe Color 版本替代。\n\n在网页版中，点击 Import Profiles & Presets 后没有打开文件选择器。"
+      "h": "65b6b8cc6b48",
+      "t": "**需要独立配置文件的预设可能没有明显效果。** Mac 应用应用了我们的 XMP 和 .lrtemplate 预设。LightCraft 会用自己的版本替代 Adobe Color。\n\n在网页应用中，Import Profiles & Presets 没有打开文件选择器。"
     },
     "rev:lightcraft:qa[3][2]": {
       "h": "381faac36c0f",
@@ -597,8 +597,8 @@
       "t": "Adobe Lightroom 和 LightCraft 都有裁剪工具和用于校正倾斜墙面的滑块。LightCraft 的自动拉直功能有时无法正确处理真实建筑，因此您可能需要使用滑块。"
     },
     "rev:lightcraft:note:bring-lightroom-presets": {
-      "h": "3ab4c94a4e9a",
-      "t": "在 Mac 上，LightCraft 应用了 XMP 预设中的曝光和对比度。需要单独的 Adobe 色彩配置文件的预设可能看起来不同，或者没有可见效果。"
+      "h": "2f2df61e4f13",
+      "t": "在 Mac 上，LightCraft 应用了我们制作的两份预设（一份 XMP、一份 .lrtemplate）中的曝光和对比度设置。需要单独 Adobe 颜色配置文件的预设可能呈现不同效果或看不出变化。"
     },
     "rev:lightcraft:note:export-photo": {
       "h": "7d77e010c5a8",
