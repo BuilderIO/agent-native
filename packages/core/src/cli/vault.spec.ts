@@ -10,7 +10,8 @@ import path from "node:path";
 
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 
-import { AN_VAULT_ENV, runVault } from "./vault.js";
+import { AN_VAULT_ENV, anVaultStaticEnvNames } from "../an-vault/env.js";
+import { runVault } from "./vault.js";
 
 const VAULT = "https://vault.example.test";
 const NOW = new Date("2027-01-04T10:00:00.000Z");
@@ -266,6 +267,19 @@ const state = () =>
     fs.readFileSync(path.join(dir, ".agent-native", "an-vault.json"), "utf8"),
   );
 const connectArgs = ["--url", VAULT, "--workspace", "acme"];
+const NAMES = anVaultStaticEnvNames("mail");
+const CONNECTION_FIELDS = [
+  "workspaceId",
+  "appId",
+  "appKey",
+  "enrollmentCode",
+] as const;
+const escapeRegExp = (text = "") => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+const keyIn = (text: string) =>
+  new RegExp(`^${NAMES.appKey}=(\\S+)$`, "m").exec(text)?.[1];
+/** Rewrites .env as a connect before the suffixed names wrote it. */
+const toUnsuffixed = () =>
+  fs.writeFileSync(path.join(dir, ".env"), env().replaceAll("__MAIL=", "="));
 
 describe("vault connect", () => {
   it("sends only the public key, opens the approval page and enrolls once approved", async () => {
@@ -289,13 +303,11 @@ describe("vault connect", () => {
 
     const written = env();
     expect(written).toMatch(/^OTHER=kept$/m);
-    expect(written).toMatch(
-      new RegExp(`^${AN_VAULT_ENV.workspaceId}=ws_1$`, "m"),
-    );
-    expect(written).toMatch(new RegExp(`^${AN_VAULT_ENV.appId}=mail$`, "m"));
+    expect(written).toMatch(new RegExp(`^${NAMES.workspaceId}=ws_1$`, "m"));
+    expect(written).toMatch(new RegExp(`^${NAMES.appId}=mail$`, "m"));
     expect(written).toContain(`${AN_VAULT_ENV.url}=${VAULT}`);
-    expect(written).toMatch(new RegExp(`^${AN_VAULT_ENV.appKey}=\\S+$`, "m"));
-    expect(written).not.toContain(AN_VAULT_ENV.enrollmentCode);
+    expect(written).toMatch(new RegExp(`^${NAMES.appKey}=\\S+$`, "m"));
+    expect(written).not.toContain(NAMES.enrollmentCode);
     expect(written).not.toContain(String(vault.publicKey));
 
     expect(vault.enrollments).toBe(1);
@@ -314,9 +326,7 @@ describe("vault connect", () => {
     vault.pollAnswers.push({ ...APPROVED, activatesAt: later(86_400_000) });
     await run("connect", ...connectArgs);
     expect(vault.enrollments).toBe(0);
-    expect(env()).toContain(
-      `${AN_VAULT_ENV.enrollmentCode}=anv_ec_placeholder`,
-    );
+    expect(env()).toContain(`${NAMES.enrollmentCode}=anv_ec_placeholder`);
     expect(out.join("\n")).toContain("agent-native vault status");
 
     now = new Date(NOW.getTime() + 86_400_000);
@@ -324,7 +334,7 @@ describe("vault connect", () => {
     await run("status");
     expect(err).toEqual([]);
     expect(vault.enrollments).toBe(1);
-    expect(env()).not.toContain(AN_VAULT_ENV.enrollmentCode);
+    expect(env()).not.toContain(NAMES.enrollmentCode);
     expect(out.join("\n")).toMatch(/App: +mail$/m);
     expect(out.join("\n")).toMatch(/Workspace: +ws_1$/m);
   });
@@ -336,7 +346,7 @@ describe("vault connect", () => {
     await Promise.all([run("status"), run("status")]);
     expect(err).toEqual([]);
     expect(vault.enrollments).toBe(1);
-    expect(env()).not.toContain(AN_VAULT_ENV.enrollmentCode);
+    expect(env()).not.toContain(NAMES.enrollmentCode);
   });
 
   it("writes nothing when the request is denied", async () => {
@@ -350,7 +360,7 @@ describe("vault connect", () => {
   it("refuses to connect twice, and re-enrolls the connected app with a new key", async () => {
     vault.pollAnswers.push(APPROVED);
     await run("connect", ...connectArgs);
-    const firstKey = /APP_KEY=(\S+)/.exec(env())?.[1];
+    const firstKey = keyIn(env());
     expect(firstKey).toMatch(/\S/);
 
     await run("connect", ...connectArgs);
@@ -367,10 +377,96 @@ describe("vault connect", () => {
       workspaceId: "ws_1",
     });
     expect(out.join("\n")).toContain("Re-enrolling mail in workspace acme");
-    const secondKey = /APP_KEY=(\S+)/.exec(env())?.[1];
+    const secondKey = keyIn(env());
     expect(secondKey).not.toBe(firstKey);
     expect(vault.enrollments).toBe(2);
     expect(state().accessToken).toBe("access-2");
+  });
+});
+
+describe("vault connect env names", () => {
+  it("suffixes the vars with AGENT_NATIVE_APP_ID outside a workspace", async () => {
+    fs.writeFileSync(
+      path.join(dir, ".env"),
+      "OTHER=kept\nAGENT_NATIVE_APP_ID=acme-mail\n",
+    );
+    vault.pollAnswers.push(APPROVED);
+    await run("connect", ...connectArgs);
+    expect(err).toEqual([]);
+    const names = anVaultStaticEnvNames("acme-mail");
+    expect(env()).toMatch(new RegExp(`^${names.appId}=mail$`, "m"));
+    expect(env()).not.toContain(NAMES.appId);
+
+    await run("status");
+    expect(err).toEqual([]);
+    expect(out.join("\n")).toMatch(/App: +mail$/m);
+  });
+
+  it("enrolls with the unsuffixed names an older connect wrote, then renames them, keeping the key", async () => {
+    vault.pollAnswers.push({ ...APPROVED, activatesAt: later(86_400_000) });
+    await run("connect", ...connectArgs);
+    const key = keyIn(env());
+    toUnsuffixed();
+    expect(env()).toMatch(
+      new RegExp(`^${AN_VAULT_ENV.appKey}=${escapeRegExp(key)}$`, "m"),
+    );
+
+    now = new Date(NOW.getTime() + 86_400_000);
+    out = [];
+    await run("status");
+    expect(err).toEqual([]);
+    expect(vault.enrollments).toBe(1);
+    expect(out.join("\n")).toMatch(/App: +mail$/m);
+    const written = env();
+    expect(keyIn(written)).toBe(key);
+    expect(written).toMatch(new RegExp(`^${NAMES.appId}=mail$`, "m"));
+    expect(written).toMatch(new RegExp(`^${NAMES.workspaceId}=ws_1$`, "m"));
+    expect(written).toMatch(/^OTHER=kept$/m);
+    expect(written).not.toContain(NAMES.enrollmentCode);
+    for (const field of CONNECTION_FIELDS) {
+      expect(written).not.toMatch(new RegExp(`^${AN_VAULT_ENV[field]}=`, "m"));
+    }
+  });
+
+  it("works from the unsuffixed names without rewriting them, and re-enrolls them under the suffixed ones", async () => {
+    vault.pollAnswers.push(APPROVED);
+    await run("connect", ...connectArgs);
+    toUnsuffixed();
+    const unsuffixed = env();
+
+    await run("set", "HELLO", "world");
+    expect(err).toEqual([]);
+    expect(env()).toBe(unsuffixed);
+
+    await run("connect", ...connectArgs);
+    expect(err.join("\n")).toContain("already connected as mail in ws_1");
+
+    process.exitCode = undefined;
+    err = [];
+    vault.pollAnswers.push(APPROVED);
+    await run("connect", "--reenroll", ...connectArgs);
+    expect(err).toEqual([]);
+    expect(vault.requests.at(-2)?.body).toMatchObject({ workspaceId: "ws_1" });
+    const written = env();
+    expect(keyIn(written)).toMatch(/\S/);
+    expect(written).toMatch(new RegExp(`^${NAMES.appId}=mail$`, "m"));
+    for (const field of CONNECTION_FIELDS) {
+      expect(written).not.toMatch(new RegExp(`^${AN_VAULT_ENV[field]}=`, "m"));
+    }
+  });
+
+  it("reads the suffixed names over unsuffixed ones left from another connect", async () => {
+    vault.pollAnswers.push(APPROVED);
+    await run("connect", ...connectArgs);
+    fs.appendFileSync(
+      path.join(dir, ".env"),
+      `${AN_VAULT_ENV.workspaceId}=ws_old\n${AN_VAULT_ENV.appId}=old\n`,
+    );
+    out = [];
+    await run("status");
+    expect(err).toEqual([]);
+    expect(out.join("\n")).toMatch(/App: +mail$/m);
+    expect(out.join("\n")).toMatch(/Workspace: +ws_1$/m);
   });
 });
 
@@ -459,6 +555,24 @@ describe("vault connect in a workspace", () => {
     });
   });
 
+  it("suffixes the vars with the app's folder name, as its runtime reads them", async () => {
+    const myAppDir = path.join(root, "apps", "my-app");
+    fs.mkdirSync(myAppDir, { recursive: true });
+    fs.writeFileSync(
+      path.join(myAppDir, "package.json"),
+      JSON.stringify({ name: "mail" }),
+    );
+    vault.pollAnswers.push(APPROVED);
+    await runIn(myAppDir, "connect", "--url", VAULT);
+    expect(err).toEqual([]);
+    const written = fs.readFileSync(path.join(myAppDir, ".env"), "utf8");
+    const names = anVaultStaticEnvNames("my-app");
+    expect(names.appId).toBe("AGENT_NATIVE_VAULT_APP_ID__MY_APP");
+    expect(written).toMatch(new RegExp(`^${names.appId}=mail$`, "m"));
+    expect(written).toMatch(new RegExp(`^${names.workspaceId}=ws_1$`, "m"));
+    expect(written).toMatch(new RegExp(`^${names.appKey}=\\S+$`, "m"));
+  });
+
   it("connects from apps/<app-id>, naming the workspace after its root folder", async () => {
     vault.pollAnswers.push(APPROVED);
     await runIn(appDir, "connect", "--url", VAULT);
@@ -468,7 +582,7 @@ describe("vault connect in a workspace", () => {
       workspace: "acme-workspace",
     });
     expect(fs.readFileSync(path.join(appDir, ".env"), "utf8")).toMatch(
-      new RegExp(`^${AN_VAULT_ENV.appId}=mail$`, "m"),
+      new RegExp(`^${NAMES.appId}=mail$`, "m"),
     );
   });
 });
@@ -563,8 +677,8 @@ describe("vault items", () => {
     await run("connect", "--reenroll", ...connectArgs);
     expect(err).toEqual([]);
     expect(vault.enrollments).toBe(2);
-    expect(env()).toMatch(new RegExp(`^${AN_VAULT_ENV.appId}=mail$`, "m"));
-    expect(env()).not.toContain(AN_VAULT_ENV.enrollmentCode);
+    expect(env()).toMatch(new RegExp(`^${NAMES.appId}=mail$`, "m"));
+    expect(env()).not.toContain(NAMES.enrollmentCode);
     expect(fs.readFileSync(path.join(dir, ".env.local"), "utf8")).toBe(
       "LOCAL_ONLY=1\n",
     );

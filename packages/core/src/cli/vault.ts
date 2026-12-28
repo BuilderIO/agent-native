@@ -14,6 +14,7 @@ import {
   readVaultResponse,
   type AppTokens,
 } from "../an-vault/client.js";
+import { AN_VAULT_ENV, anVaultStaticEnvNames } from "../an-vault/env.js";
 import { resolveWorkspaceAppPaths } from "../deploy/workspace-app-paths.js";
 import { findWorkspaceRoot } from "../mcp/workspace-resolve.js";
 import {
@@ -22,14 +23,6 @@ import {
   writeTextFileAtomically,
 } from "./atomic-json-file.js";
 import { openUrlInBrowser } from "./open-url.js";
-
-export const AN_VAULT_ENV = {
-  url: "AGENT_NATIVE_VAULT_URL",
-  workspaceId: "AGENT_NATIVE_VAULT_WORKSPACE_ID",
-  appId: "AGENT_NATIVE_VAULT_APP_ID",
-  appKey: "AGENT_NATIVE_VAULT_APP_KEY",
-  enrollmentCode: "AGENT_NATIVE_VAULT_ENROLLMENT_CODE",
-} as const;
 
 const STATE_FILE = path.join(".agent-native", "an-vault.json");
 const REFRESH_MARGIN_MS = 60_000;
@@ -116,8 +109,13 @@ Commands:
                from the app's folder (apps/<app-id> by default), not the
                workspace root. If the workspace already has the app, approving
                replaces the app's key.
-               Writes ${AN_VAULT_ENV.url}, ${AN_VAULT_ENV.workspaceId},
-               ${AN_VAULT_ENV.appId} and ${AN_VAULT_ENV.appKey} to the env file.
+               Writes ${AN_VAULT_ENV.workspaceId}__<APP>,
+               ${AN_VAULT_ENV.appId}__<APP> and ${AN_VAULT_ENV.appKey}__<APP>
+               to the env file, plus ${AN_VAULT_ENV.url} for a --url other than
+               the default. <APP> is the app's folder name in a workspace, else
+               AGENT_NATIVE_APP_ID or the package name, in capitals with "_"
+               for other characters (MY_APP for my-app). Names an older connect
+               wrote without __<APP> are still read, and renamed on the next write.
     --app <id>          App id (default: package.json name)
     --workspace <name>  Workspace name in the vault (default: workspace folder name)
     --reenroll          Give the connected app a new key instead
@@ -197,9 +195,22 @@ async function readAllStdin(): Promise<string> {
     .replace(/\r?\n$/, "");
 }
 
+const CONNECTION_FIELDS = [
+  "workspaceId",
+  "appId",
+  "appKey",
+  "enrollmentCode",
+] as const;
+type Connection = Partial<Record<(typeof CONNECTION_FIELDS)[number], string>>;
+type ConnectionNames = Record<(typeof CONNECTION_FIELDS)[number], string>;
+
 interface AppEnv {
   /** .env with .env.local over it, as the app reads them. */
   values: Partial<Record<string, string>>;
+  /** The names this app's runtime reads, suffixed with its id. */
+  names: ConnectionNames;
+  /** Read from `names`, else from the unsuffixed names an older connect wrote. */
+  connection: Connection;
   /** Where the connection is written: the file that holds it, else .env.local if there is one, else .env. */
   file: string;
 }
@@ -208,25 +219,80 @@ function envFiles(cwd: string): [string, string] {
   return [path.join(cwd, ".env"), path.join(cwd, ".env.local")];
 }
 
+/** The id the app's runtime keys its credential vars by: its folder in a workspace, else its configured app id. */
+function frameworkAppId(
+  cwd: string,
+  values: Partial<Record<string, string>>,
+): string {
+  if (findWorkspaceRoot(cwd)) return path.basename(cwd);
+  const configured = ["AGENT_NATIVE_APP_ID", "APP_ID", "AGENT_APP"]
+    .map((name) => values[name]?.trim())
+    .find(Boolean);
+  return configured ?? defaultAppId(cwd) ?? path.basename(cwd);
+}
+
+/** An older connect wrote the connection under the unsuffixed names. */
+function holdsLegacyConnection(values: Partial<Record<string, string>>) {
+  return (
+    values[AN_VAULT_ENV.appId] !== undefined ||
+    values[AN_VAULT_ENV.appKey] !== undefined
+  );
+}
+
 function readAppEnv(cwd: string): AppEnv {
   const [base, local] = envFiles(cwd);
   const baseValues = readEnv(base);
   const localValues = readEnv(local);
-  const file =
-    localValues[AN_VAULT_ENV.appId] !== undefined
-      ? local
-      : baseValues[AN_VAULT_ENV.appId] !== undefined
-        ? base
-        : fs.existsSync(local)
-          ? local
-          : base;
-  return { values: { ...baseValues, ...localValues }, file };
+  const values = { ...baseValues, ...localValues };
+  const names = anVaultStaticEnvNames(frameworkAppId(cwd, values));
+  const holds = (file: Partial<Record<string, string>>) =>
+    file[names.appId] !== undefined || file[names.appKey] !== undefined;
+  const read = holds(values) ? names : AN_VAULT_ENV;
+  const connection: Connection = {};
+  for (const field of CONNECTION_FIELDS)
+    connection[field] = values[read[field]];
+  const holdsHere = read === names ? holds : holdsLegacyConnection;
+  const file = holdsHere(localValues)
+    ? local
+    : holdsHere(baseValues)
+      ? base
+      : fs.existsSync(local)
+        ? local
+        : base;
+  return { values, names, connection, file };
 }
 
-/** Removes the key from both env files, so a spent value can't come back from the other one. */
-function removeFromEnv(cwd: string, key: string): void {
-  for (const file of envFiles(cwd)) {
-    if (readEnv(file)[key] !== undefined) writeEnv(file, { [key]: undefined });
+/**
+ * Writes the connection to its file under the suffixed names and takes it out
+ * of the other file, so a spent or replaced value can't come back from there.
+ * The unsuffixed names an older connect wrote go too, only after their values
+ * are saved under the new names.
+ */
+function writeConnection(
+  cwd: string,
+  appEnv: AppEnv,
+  connection: Connection,
+  extra: Record<string, string | undefined> = {},
+): void {
+  const others = envFiles(cwd).filter((file) => file !== appEnv.file);
+  for (const file of [appEnv.file, ...others]) {
+    const values = readEnv(file);
+    const changes: Record<string, string | undefined> = {};
+    if (holdsLegacyConnection(values)) {
+      for (const field of CONNECTION_FIELDS) {
+        changes[AN_VAULT_ENV[field]] = undefined;
+      }
+    }
+    for (const field of CONNECTION_FIELDS) {
+      const name = appEnv.names[field];
+      if (file === appEnv.file) changes[name] = connection[field];
+      else if (values[name] !== undefined) changes[name] = undefined;
+    }
+    if (file === appEnv.file) Object.assign(changes, extra);
+    const touches = Object.entries(changes).some(
+      ([name, value]) => value !== undefined || values[name] !== undefined,
+    );
+    if (touches) writeEnv(file, changes);
   }
 }
 
@@ -342,17 +408,18 @@ async function assertWorkspaceApp(root: string, cwd: string): Promise<void> {
 async function connect(r: Resolved, flags: Flags): Promise<void> {
   const workspaceRoot = findWorkspaceRoot(r.cwd);
   if (workspaceRoot) await assertWorkspaceApp(workspaceRoot, r.cwd);
-  const { values: env, file } = readAppEnv(r.cwd);
+  const appEnv = readAppEnv(r.cwd);
+  const { values: env, names, file } = appEnv;
   const reenroll = flags.switches.has("reenroll");
-  const connectedWorkspaceId = env[AN_VAULT_ENV.workspaceId];
-  const connectedAppId = env[AN_VAULT_ENV.appId];
+  const connectedWorkspaceId = appEnv.connection.workspaceId;
+  const connectedAppId = appEnv.connection.appId;
   const connected =
     connectedWorkspaceId && connectedAppId
       ? { workspaceId: connectedWorkspaceId, appId: connectedAppId }
       : undefined;
   if (reenroll && !connected) {
     throw new UsageError(
-      `--reenroll needs ${AN_VAULT_ENV.workspaceId} and ${AN_VAULT_ENV.appId} in ${path.basename(file)}; run connect without it first.`,
+      `--reenroll needs ${names.workspaceId} and ${names.appId} in ${path.basename(file)}; run connect without it first.`,
     );
   }
   if (!reenroll && connected) {
@@ -427,13 +494,17 @@ async function connect(r: Resolved, flags: Flags): Promise<void> {
   await withFileLock(
     stateFile(r.cwd),
     async () => {
-      writeEnv(file, {
-        [AN_VAULT_ENV.url]: url === AN_VAULT_DEFAULT_URL ? undefined : url,
-        [AN_VAULT_ENV.workspaceId]: result.workspaceId,
-        [AN_VAULT_ENV.appId]: result.appId,
-        [AN_VAULT_ENV.appKey]: key.privateKeyB64,
-        [AN_VAULT_ENV.enrollmentCode]: result.enrollmentCode,
-      });
+      writeConnection(
+        r.cwd,
+        appEnv,
+        {
+          workspaceId: result.workspaceId,
+          appId: result.appId,
+          appKey: key.privateKeyB64,
+          enrollmentCode: result.enrollmentCode,
+        },
+        { [AN_VAULT_ENV.url]: url === AN_VAULT_DEFAULT_URL ? undefined : url },
+      );
       writeState(r.cwd, {});
     },
     STATE_LOCK,
@@ -531,10 +602,9 @@ function session(r: Resolved): Promise<Session> {
 }
 
 async function openSession(r: Resolved): Promise<Session> {
-  const { values: env, file } = readAppEnv(r.cwd);
-  const workspaceId = env[AN_VAULT_ENV.workspaceId];
-  const appId = env[AN_VAULT_ENV.appId];
-  const privateKeyB64 = env[AN_VAULT_ENV.appKey];
+  const appEnv = readAppEnv(r.cwd);
+  const { values: env, names, connection, file } = appEnv;
+  const { workspaceId, appId, appKey: privateKeyB64 } = connection;
   if (!workspaceId || !appId || !privateKeyB64) {
     throw new Error(
       `No AN Vault app in ${path.basename(file)}. Run \`agent-native vault connect\`.`,
@@ -560,16 +630,19 @@ async function openSession(r: Resolved): Promise<Session> {
 
   let tokens: AppTokens;
   if (!current) {
-    const code = env[AN_VAULT_ENV.enrollmentCode];
+    const code = connection.enrollmentCode;
     if (!code) {
       throw new Error(
-        `No tokens for this app key and no ${AN_VAULT_ENV.enrollmentCode} to enroll with. ` +
+        `No tokens for this app key and no ${names.enrollmentCode} to enroll with. ` +
           "Run `agent-native vault connect --reenroll`.",
       );
     }
     tokens = await client.enroll(code);
     writeState(r.cwd, { workspaceId, appId, publicKey, ...pickTokens(tokens) });
-    removeFromEnv(r.cwd, AN_VAULT_ENV.enrollmentCode);
+    writeConnection(r.cwd, appEnv, {
+      ...connection,
+      enrollmentCode: undefined,
+    });
   } else if (
     new Date(current.accessTokenExpiresAt).getTime() - REFRESH_MARGIN_MS <=
     r.now().getTime()
