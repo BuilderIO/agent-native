@@ -1,4 +1,7 @@
 {
+  "dbgate": "database client | sql editor | postgres mysql sqlite | dbeaver alternative",
+  "dbgate:Confirm before writes": "delete without where | drop table | truncate | safety prompt",
+  "dbgate:Explain plan": "query plan | full table scan | index | sql performance",
   "bruno": "api client | http rest graphql | postman alternative | offline requests",
   "bruno:Check Postman import": "migration diff | compare collections | query parameters",
   "bruno:Compare environments": "variable drift | missing variables | secret flags",

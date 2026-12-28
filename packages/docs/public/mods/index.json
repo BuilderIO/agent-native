@@ -795,6 +795,13 @@
       "repo": "OpenCut-app/OpenCut"
     },
     {
+      "id": "dbgate",
+      "name": "DbGate",
+      "repo": "dbgate/dbgate",
+      "base": "a2b36ee098b586811c89d5dcbe454c44023ee389",
+      "recipe": []
+    },
+    {
       "id": "vscode",
       "name": "VS Code",
       "aliases": ["VS Code", "Visual Studio Code"],
@@ -3536,6 +3543,38 @@
       "summary": "Soften harsh S and SH sounds in a voice recording.",
       "url": "https://www.agent-native.com/apps/mods/audacity-tame-sibilance/",
       "status": "desktop"
+    },
+    {
+      "id": "dbgate-confirm-writes",
+      "app": "dbgate",
+      "title": "Confirm before writes",
+      "summary": "Ask before DROP, TRUNCATE, or an UPDATE or DELETE without WHERE runs from a query.",
+      "url": "https://github.com/BuilderIO/agent-native/tree/main/mods/dbgate/dbgate-confirm-writes",
+      "status": "source",
+      "source": {
+        "id": "dbgate-confirm-writes",
+        "version": 1,
+        "base": "a2b36ee098b586811c89d5dcbe454c44023ee389",
+        "manifest": "09b63bc5ad0c4c55c862987d9f3104f55c5c041f59a948aa41558bbb26a7e3f6",
+        "patch": "bd93e51b2445e72621e436a722f12700baaa7b697ca8884f87e78c3c0f36d7e8",
+        "identity": "bd93e51b2445e72621e436a722f12700baaa7b697ca8884f87e78c3c0f36d7e8"
+      }
+    },
+    {
+      "id": "dbgate-explain-plan",
+      "app": "dbgate",
+      "title": "Explain plan",
+      "summary": "See whether a query scans a table or uses an index before you run it.",
+      "url": "https://github.com/BuilderIO/agent-native/tree/main/mods/dbgate/dbgate-explain-plan",
+      "status": "source",
+      "source": {
+        "id": "dbgate-explain-plan",
+        "version": 1,
+        "base": "a2b36ee098b586811c89d5dcbe454c44023ee389",
+        "manifest": "0eb0490f9d95cc0abe62086cd28c112d7ff6e4228304d0f16130b33be62ad150",
+        "patch": "f841ff7b5b87c1b2e7673b59234489c9a42c2095bdd5be30e0cb0e3cca303e49",
+        "identity": "f841ff7b5b87c1b2e7673b59234489c9a42c2095bdd5be30e0cb0e3cca303e49"
+      }
     },
     {
       "id": "figcraft-pdf-page-order",
