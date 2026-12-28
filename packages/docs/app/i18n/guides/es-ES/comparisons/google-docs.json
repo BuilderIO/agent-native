@@ -569,8 +569,8 @@
       "t": "¿Puedo llevarme mis borradores?"
     },
     "alt:google-docs:compat.body": {
-      "h": "d7566a203a9d",
-      "t": "**Resuelve primero comentarios y sugerencias.** No hemos probado lo bien que se conservan en una descarga."
+      "h": "ef2c909872b2",
+      "t": "**Los comentarios y las sugerencias pueden conservarse.** En nuestra prueba, un comentario, una inserción sugerida y una eliminación sugerida siguieron funcionando en las cuatro apps. No probamos respuestas ni comentarios resueltos, así que resuélvelos primero."
     },
     "alt:google-docs:compat.evidence": {
       "h": "284631ccd89c",
@@ -997,8 +997,8 @@
       "t": "¿Puedo llevarme mis documentos?"
     },
     "cmp:google-docs:qa[1][1]": {
-      "h": "f9829b5e50d7",
-      "t": "**Sí. Google Docs puede descargar un documento como un archivo de Word**, y las cuatro apps abren esos archivos. Para moverlo todo a la vez, Google Takeout puede exportar todo tu Drive. Resuelve primero los comentarios y sugerencias abiertos, porque no hemos probado lo bien que se conservan."
+      "h": "3145233b3935",
+      "t": "**Sí. Google Docs puede descargar un documento como un archivo de Word**, y las cuatro apps abren esos archivos. Para moverlo todo a la vez, Google Takeout puede exportar todo tu Drive. En nuestra prueba, un comentario y dos sugerencias se conservaron y siguieron funcionando en las cuatro apps. No probamos respuestas ni comentarios resueltos, así que resuélvelos primero."
     },
     "cmp:google-docs:qa[1][2]": {
       "h": "834ccb921cb1",
