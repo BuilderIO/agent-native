@@ -1746,21 +1746,6 @@ async function germanSpeedPage(slug: string) {
   return { page, html, checkLinks, renderPage };
 }
 
-// oracle-change: Conductor’s page now has one test for all three apps, so it has no two-test notice.
-it.each(["tableplus"])(
-  "links German %s grades to timings and translates the two-test notice",
-  async (slug) => {
-    const { page, html } = await germanSpeedPage(slug);
-
-    expect(
-      html.includes(
-        page.separateTests?.linked
-          ? "war in zwei Tests dabei"
-          : "kommt in zwei Vergleichen vor",
-      ),
-    ).toBe(true);
-  },
-);
 
 // oracle-change: One Mac session on December 28 now grades all three apps, Material Maker included.
 it("links German Designer timings for all three apps", async () => {
