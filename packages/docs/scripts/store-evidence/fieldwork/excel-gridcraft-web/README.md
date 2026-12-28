@@ -35,6 +35,8 @@ Pasting the same 60,000 rows with Command-V filled 13,053 rows and stopped, both
 
 We then copied the same rows from a text file in TextEdit on another Mac and pressed Command-V in a new, empty GridCraft workbook. It stopped at row 13,053 again, with no error. That row was cut off partway: one amount read 875 instead of 8751.96, and the four cells after it were empty. The first 1,048,576 characters of the copied text end at that same point, so GridCraft seems to cut a paste off there.
 
+On December 28, 2026 we repeated this in GridCraft inside Agent-Native Desktop 0.2.2395, the first public version with the fix. We copied the same text from TextEdit and pressed Command-V in cell A1 of a new workbook. All 60,000 rows arrived: 720,000 filled cells, row 60,000 matched the source, H13053 read 8751.96, and column E added up to 12,023,823. We didn’t time this paste, and we haven’t checked a copy of GridCraft running in a browser with the fix.
+
 ## What to know about the times
 
 - Excel’s first paste took 1187 ms and the other four 656 to 672 ms. We kept it.
