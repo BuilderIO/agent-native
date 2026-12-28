@@ -209,8 +209,8 @@
       "t": "."
     },
     "rev:excalidraw:story:typed-flowchart.clip.alt": {
-      "h": "c17b522a4a40",
-      "t": "Mermaid로 만든 순서도에서 Request access 상자가 아래로 이동하고 No 화살표도 따라 이동합니다. Undo를 실행하면 상자가 원래 위치로 돌아갑니다."
+      "h": "4153e8faa828",
+      "t": "빈 Excalidraw 캔버스에서 Mermaid to Excalidraw를 열면 4단계 Brief, Draft, Review, Ship 순서도가 미리보기로 표시되고 편집 가능한 도형으로 캔버스에 삽입되며, 실행 취소하면 캔버스가 시작으로 비워집니다"
     },
     "rev:excalidraw:story:customer-ready.heading": {
       "h": "06ee05065cb8",

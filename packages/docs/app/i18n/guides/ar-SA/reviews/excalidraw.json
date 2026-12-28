@@ -209,8 +209,8 @@
       "t": "."
     },
     "rev:excalidraw:story:typed-flowchart.clip.alt": {
-      "h": "c17b522a4a40",
-      "t": "في مخطط انسيابي تم إنشاؤه من Mermaid، يتحرك مربع Request access إلى الأسفل ويتبعه سهم No. ويعيد التراجع Undo المربع إلى موضعه الأصلي."
+      "h": "4153e8faa828",
+      "t": "لوحة Excalidraw فارغة حيث يؤدي فتح Mermaid to Excalidraw إلى معاينة مخطط انسيابي من أربع خطوات Brief وDraft وReview وShip وإدراجه كأشكال قابلة للتحرير على اللوحة، ثم يمسح التراجع اللوحة عائدة إلى البداية"
     },
     "rev:excalidraw:story:customer-ready.heading": {
       "h": "06ee05065cb8",

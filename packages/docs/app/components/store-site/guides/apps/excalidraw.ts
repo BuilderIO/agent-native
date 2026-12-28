@@ -4,6 +4,7 @@ import {
   excalidrawJoinLive,
   excalidrawMermaid,
   excalidrawStroke,
+  excalidrawTypedFlowchart,
 } from "../clips";
 import type { AppGuide } from "../types";
 
@@ -169,7 +170,7 @@ export const excalidraw: AppGuide = {
         },
         ".",
       ],
-      clip: excalidrawMermaid,
+      clip: excalidrawTypedFlowchart,
     },
     {
       kind: "story",
