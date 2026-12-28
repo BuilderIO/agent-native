@@ -419,6 +419,10 @@
     "rev:mail:slides[1].caption": {
       "h": "342da78b4b1e",
       "t": "저희의 Docked Compose 모드와 함께 표시되었습니다."
+    },
+    "rev:mail:story:keyboard-triage.clip.alt": {
+      "h": "40b6883c2cf5",
+      "t": "가상 계정의 Agent-Native Mail 받은편지함에서 j를 누르면 키보드로 받은편지함 아래로 이동하고, h를 누르면 다음 주가 강조 표시된 Remind me 메뉴가 열리며, Escape를 누르면 메뉴가 닫혀 받은편지함으로 돌아갑니다"
     }
   }
 }
