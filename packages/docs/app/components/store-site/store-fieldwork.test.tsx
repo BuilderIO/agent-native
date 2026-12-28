@@ -1395,8 +1395,9 @@ it("grades Pixelmator Pro and Compositor on one large picture and names the vers
   expect(score.performance).toBeCloseTo(100, 2);
   expect(score.performanceHref).toBeUndefined();
   // oracle-change: Version number moves out of visible gradeNotes; method and timedVersions retain 1.9.5 / 2.1.1.
+  // oracle-change: Compositor’s grade now comes from its test with Photoshop.
   expect(score.performanceNote).toContain(
-    "These Mac results compare Compositor with PhotoCraft in a browser.",
+    "This comparison covers opening a large PSD, saving a PNG and resizing it in Compositor and Photoshop on one Mac.",
   );
   expect(score.performanceNote).not.toContain("1.9.5");
 });

@@ -457,20 +457,20 @@
       "t": "그리기와 디지털 페인팅을 하려는 경우"
     },
     "orig:photoshop:perf.summary": {
-      "h": "ac10cb3106e2",
-      "t": "Mac에서 GIMP, PhotoCraft와 비교한 테스트에서 **Photoshop이 세 가지 작업 모두 가장 빨랐습니다.** 별도의 더 큰 파일을 사용한 테스트에서는 Compositor가 PhotoCraft 걸린 시간의 약 절반 만에 PNG를 내보냈습니다."
+      "h": "5647800e6d4c",
+      "t": "더 큰 파일로 한 Compositor와의 비교에서는 Compositor가 PSD를 열고 PNG를 저장하는 일을 더 빨리 끝냈습니다."
     },
     "orig:photoshop:perf.scope": {
-      "h": "1f70bee3c045",
-      "t": "Mac 테스트 두 건과 Linux 테스트 한 건, 각 테스트마다 작업 세 가지 · 2026년 12월 26일과 27일"
+      "h": "b5b2bf470a5c",
+      "t": "Mac 테스트 3건과 Linux 테스트 1건, 각 3개 작업 · 2026년 12월 26일~28일"
     },
     "orig:photoshop:perf.method": {
       "h": "16e4afc8b87e",
       "t": "Compositor 1.9.5 (build 91)는 Mac 앱으로, PhotoCraft 0.24.6은 Google Chrome 159.0.8154.113에서 웹으로 실행했으며, 두 앱 모두 동일한 Mac mini (M4, 10코어, 16 GB 메모리, macOS 26.6.2, 1920 × 1080 디스플레이)에서 오프라인으로 실행했다. 이 페이지의 일부 기능 확인에 사용된 Compositor 2.1.1 버전은 시간을 측정하지 않았다. 압축하지 않은 합성 8192 × 6144 RGB PSD (604 MB) 파일에 불투명한 8-bit 래스터 레이어 3개를 사용했다. PhotoCraft 라운드마다 Folder 창을 동일한 시작 상태로 설정했다. 2026년 12월 26일에는 각 앱이 별도 세션에서 두 파일을 세 번씩 내보냈다. 12월 27일에는 같은 Mac에서 두 앱이 다섯 차례의 라운드 동안 번갈아 가며 먼저 파일을 여는 쪽을 맡았다. 각 작업에서는 중간값인 시간을 기준으로 했다. 열기 시간은 선택기에서 파일을 확인한 순간부터 마지막으로 보이는 변화까지 측정했으며, PhotoCraft의 메모리 안내 문구와 가운데 레이어를 클릭했을 때의 반응도 포함했다. PhotoCraft의 시간에는 선택된 레이어 주위에서 깜빡이는 윤곽선도 포함된다. 깜빡임을 제외하더라도 열기에는 약 3초가 걸리며 PhotoCraft는 여전히 C 등급을 받았다. PNG 내보내기와 레이어 PSD 저장은 명령 실행부터 파일에 마지막으로 변경된 시점까지 측정했으며, 경로 입력과 5초 안정성 검사는 제외했다. 시간을 확인하기 전에 완성된 각 이미지를 직접 검사했고 PNG와 PSD 미리보기, 세 레이어 모두의 모든 픽셀을 검증했다. 이러한 레이어는 단순한 이미지 레이어였으므로 이 테스트는 텍스트, 마스크, 효과를 편집 가능한 상태로 유지하는지에 대해서는 말해주지 않는다. Photoshop은 아래에 표시된 별도 테스트에서 GIMP 및 PhotoCraft와 함께 시간을 측정했다."
     },
     "orig:photoshop:perf.limits": {
-      "h": "3c5549e0e04b",
-      "t": "Photoshop 작업은 스크립트로 실행했으므로 시간에 메뉴와 대화 상자가 포함되지 않았습니다. Photoshop과 Compositor를 직접 비교해 시간을 측정하지는 않았습니다. 파일에는 단순 이미지 레이어만 있었습니다."
+      "h": "e77dbf8a86f5",
+      "t": "Photoshop 작업은 스크립트로 실행했으므로 시간에 메뉴와 대화 상자가 포함되지 않았습니다. 파일에는 단순 이미지 레이어만 있었습니다."
     },
     "orig:photoshop:perf.evidence": {
       "h": "807d499e54d6",
@@ -759,6 +759,26 @@
     "cmp:photoshop:add[1].gn[Photoshop]": {
       "h": "fc15f681802e",
       "t": "Photoshop 작업은 스크립트로 실행했으므로 시간에 메뉴와 대화 상자가 포함되지 않았습니다. GIMP와 PhotoCraft는 키보드와 마우스로 실행했습니다."
+    },
+    "cmp:photoshop:add[2].summary": {
+      "h": "fdf4f8dd115c",
+      "t": "**Mac에서 Compositor는 큰 PSD를 열고 원본 크기 PNG를 저장하는 일을 Photoshop보다 빨리 끝냈습니다.** 절반 크기로 줄이기는 둘 다 약 1초였습니다."
+    },
+    "cmp:photoshop:add[2].method": {
+      "h": "d9b96bcb7e1e",
+      "t": "2026년 12월 27일과 28일 · Photoshop 2027(28.1.0)과 Compositor 1.9.5(빌드 91)를 M4 칩과 macOS 26.6.2를 갖춘 Mac 한 대에서 실행했습니다. 두 앱 모두 같은 파일의 새 사본을 열었습니다. 열기에는 604 MB, 8,192 × 6,144픽셀 PSD를 썼습니다. PNG 내보내기와 절반으로 줄이기에는 708 MB, 10,240 × 7,680픽셀 PSD를 썼습니다. 작은 파일에서는 두 앱 모두 1초 안에 끝냈기 때문입니다. 열기와 줄이기는 화면 녹화에서 누른 순간부터 완성된 그림까지 쟀고, 정확도는 약 30분의 1초입니다. 내보내기는 저장 창에서 Return을 누른 때부터 파일의 마지막 쓰기까지입니다. 열기와 내보내기는 3회의 중간값을, 줄이기는 Photoshop의 시간이 15% 넘게 달라져 5회의 중간값을 썼습니다. 두 앱은 번갈아 먼저 하지 않았습니다. 줄이기 4회차를 빼면 항상 Photoshop이 먼저였습니다. 테스트 파일이 덮어써져 Photoshop의 첫 열기를 다시 했고, 녹화가 사라져 Compositor의 두 번째 열기를 다시 녹화했습니다. Compositor는 작은 “Working...” 표시를 보이며, PNG가 기록된 뒤 최대 0.1초까지 남았습니다. 이 테스트에서 Photoshop은 69점으로 C, Compositor는 100점이었습니다. 표의 Photoshop 등급은 GIMP, PhotoCraft와의 테스트에서 온 것으로, 그 테스트는 더 작은 파일을 썼고 Photoshop 작업을 스크립트로 실행했습니다."
+    },
+    "cmp:photoshop:add[2].scope": {
+      "h": "c7b8c555cfa3",
+      "t": "열기와 내보내기는 3회, 줄이기는 5회 · Mac · 2026년 12월 27일과 28일"
+    },
+    "cmp:photoshop:add[2].metric": {
+      "h": "5fa9e8706d1e",
+      "t": "Mac의 Photoshop과 Compositor"
+    },
+    "cmp:photoshop:add[2].gn[Compositor]": {
+      "h": "3125940ea1ef",
+      "t": "이 비교는 Mac 한 대에서 Compositor와 Photoshop으로 큰 PSD를 열고, PNG를 저장하고, 크기를 바꾸는 작업을 다룹니다."
     }
   }
 }

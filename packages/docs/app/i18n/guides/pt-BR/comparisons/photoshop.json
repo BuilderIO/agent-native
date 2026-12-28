@@ -457,20 +457,20 @@
       "t": "para desenhar e fazer pintura digital"
     },
     "orig:photoshop:perf.summary": {
-      "h": "ac10cb3106e2",
-      "t": "**O Photoshop foi o mais rápido nas três tarefas** em um teste no Mac contra o GIMP e o PhotoCraft. Em um teste separado com um arquivo maior, o Compositor exportou um PNG em cerca de metade do tempo que o PhotoCraft levou."
+      "h": "5647800e6d4c",
+      "t": "**O Photoshop foi o mais rápido nas três tarefas** em um teste no Mac contra o GIMP e o PhotoCraft. Contra o Compositor com arquivos maiores, o Compositor abriu um PSD e salvou um PNG antes."
     },
     "orig:photoshop:perf.scope": {
-      "h": "1f70bee3c045",
-      "t": "Dois testes no Mac e um no Linux, três tarefas cada · 26 e 27 de dezembro de 2026"
+      "h": "b5b2bf470a5c",
+      "t": "Três testes em Mac e um em Linux, com três tarefas cada · de 26 a 28 de dezembro de 2026"
     },
     "orig:photoshop:perf.method": {
       "h": "16e4afc8b87e",
       "t": "Executamos o Compositor 1.9.5 (build 91) como app para Mac e o PhotoCraft 0.24.6 para a web no Google Chrome 159.0.8154.113 no mesmo Mac mini (M4, 10 núcleos, 16 GB de memória, macOS 26.6.2, tela 1920 × 1080). Os dois apps rodaram offline. Não cronometramos o Compositor 2.1.1, a versão usada em algumas verificações de recursos desta página. Usamos um arquivo RGB PSD sintético sem compressão de 8192 × 6144 (604 MB) com três camadas raster opacas de 8-bit. Antes de cada rodada do PhotoCraft, deixamos a janela Folder no mesmo estado inicial. Em 26 de dezembro de 2026, cada app exportou os dois arquivos três vezes, em sessões separadas. Em 27 de dezembro, os apps se alternaram abrindo o arquivo primeiro ao longo de cinco rodadas no mesmo Mac. Para cada tarefa, vale o tempo do meio. A abertura foi medida da confirmação do arquivo no seletor até a última alteração visível, incluindo o aviso de memória do PhotoCraft, mais a resposta a um clique na camada do meio. O tempo do PhotoCraft inclui o contorno que pisca ao redor da camada selecionada. Mesmo sem a piscada, a abertura leva cerca de três segundos e o PhotoCraft ainda assim recebe um C. A exportação em PNG e o salvamento em PSD em camadas foram medidos do comando até a última alteração no arquivo, excluindo a digitação do caminho e a verificação de estabilidade de cinco segundos. Inspecionamos pessoalmente cada imagem finalizada antes de olhar os tempos e verificamos cada pixel do PNG, da prévia do PSD e das três camadas. Como eram camadas de imagem simples, o teste não diz nada sobre manter texto, máscaras ou efeitos editáveis. Cronometramos o Photoshop em um teste separado com o GIMP e o PhotoCraft, mostrado abaixo."
     },
     "orig:photoshop:perf.limits": {
-      "h": "3c5549e0e04b",
-      "t": "Um script executou as tarefas do Photoshop, portanto seus tempos excluem menus e caixas de diálogo. Ainda não cronometramos o Photoshop contra o Compositor. Os arquivos tinham apenas camadas de imagem simples."
+      "h": "e77dbf8a86f5",
+      "t": "Um script executou as tarefas do Photoshop, portanto seus tempos excluem menus e caixas de diálogo. Os arquivos tinham apenas camadas de imagem simples."
     },
     "orig:photoshop:perf.evidence": {
       "h": "807d499e54d6",
@@ -759,6 +759,26 @@
     "cmp:photoshop:add[1].gn[Photoshop]": {
       "h": "fc15f681802e",
       "t": "Um script executou as tarefas do Photoshop, portanto seus tempos excluem menus e caixas de diálogo. Executamos o GIMP e o PhotoCraft pelo teclado e mouse."
+    },
+    "cmp:photoshop:add[2].summary": {
+      "h": "fdf4f8dd115c",
+      "t": "**O Compositor abriu um PSD grande e salvou um PNG em tamanho real antes do Photoshop em um Mac.** Reduzir à metade levou cerca de um segundo nos dois."
+    },
+    "cmp:photoshop:add[2].method": {
+      "h": "d9b96bcb7e1e",
+      "t": "27 e 28 de dezembro de 2026 · O Photoshop 2027 (28.1.0) e o Compositor 1.9.5 (build 91) rodaram no mesmo Mac com chip M4 e macOS 26.6.2. Os dois apps abriram cópias novas dos mesmos arquivos. A abertura usou um PSD de 604 MB e 8,192 × 6,144 pixels. A exportação em PNG e a redução à metade usaram um PSD de 708 MB e 10,240 × 7,680 pixels, porque os dois apps terminavam essas tarefas no arquivo menor em menos de um segundo. Abrir e reduzir foram medidos numa gravação de tela, do toque até a imagem pronta, com precisão de cerca de um trigésimo de segundo. A exportação foi do Return na janela de salvamento até a última escrita do arquivo. Usamos o tempo do meio de três rodadas para abrir e exportar, e de cinco para reduzir, porque os tempos do Photoshop variaram mais de 15%. Os apps não se revezaram para começar: o Photoshop foi primeiro em todas as rodadas, menos na quarta de redução. Repetimos a primeira abertura do Photoshop depois que o arquivo de teste foi sobrescrito, e gravamos de novo a segunda abertura do Compositor porque a gravação se perdeu. O Compositor mostra um pequeno aviso “Working...”, que ficou até um décimo de segundo depois de o PNG ser escrito. Neste teste o Photoshop fez 69, um C, e o Compositor 100. A nota do Photoshop na tabela vem do teste com o GIMP e o PhotoCraft, que usou um arquivo menor e executou as tarefas do Photoshop por script."
+    },
+    "cmp:photoshop:add[2].scope": {
+      "h": "c7b8c555cfa3",
+      "t": "Três rodadas para abrir e exportar e cinco para reduzir · Mac · 27 e 28 de dezembro de 2026"
+    },
+    "cmp:photoshop:add[2].metric": {
+      "h": "5fa9e8706d1e",
+      "t": "Photoshop e Compositor em um Mac"
+    },
+    "cmp:photoshop:add[2].gn[Compositor]": {
+      "h": "3125940ea1ef",
+      "t": "Esta comparação abrange abrir um PSD grande, salvar um PNG e redimensioná-lo no Compositor e no Photoshop no mesmo Mac."
     }
   }
 }

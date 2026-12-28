@@ -2099,8 +2099,9 @@ it("pins every generated separate-tests note across comparisons and reviews and 
     datagrip:
       "Speed grades here come from two tests. DataGrip ran in both, and we used it to put DbGate on the same scale as the DataGrip test. This assumes DbGate and DataGrip would differ by as much on those jobs.",
     // oracle-change: Photoshop now has a speed grade from its own Mac test with GIMP and PhotoCraft.
+    // oracle-change: Compositor was timed against Photoshop on December 27 and 28.
     photoshop:
-      "Photoshop, GIMP and PhotoCraft’s speed grades compare the three on the same Mac. Compositor’s grade only compares it with PhotoCraft, so don’t set it beside theirs.",
+      "Photoshop, GIMP and PhotoCraft’s speed grades compare the three on the same Mac. Compositor’s grade compares it with Photoshop on other files, so don’t set it beside GIMP’s or PhotoCraft’s.",
   };
   // oracle-change: Emdash and Nextcloud are no longer linked, so their pages name two separate tests.
   expectedBySlug.conductor =
