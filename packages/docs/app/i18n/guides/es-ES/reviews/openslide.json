@@ -441,8 +441,8 @@
       "t": "La presentación que exportó Open Slide, abierta en PowerPoint con su cuadro de texto SCIENCE seleccionado para editar"
     },
     "rev:openslide:perf": {
-      "h": "e1a4f2ab86b2",
-      "t": "**PowerPoint fue el primero en crear un PDF de una presentación de 465 diapositivas.** Tardó unos segundos, Open Slide unos nueve y la edición web de DeckCraft casi cuatro minutos. DeckCraft guardó un archivo de PowerPoint un poco antes que PowerPoint, y PowerPoint fue el primero en abrir la presentación."
+      "h": "4b5740128a43",
+      "t": "**PowerPoint fue el primero en crear un PDF de una presentación de 465 diapositivas.** Tardó unos segundos, Open Slide unos nueve y la edición web de DeckCraft casi cuatro minutos. DeckCraft guardó un archivo de PowerPoint un poco antes que PowerPoint, y PowerPoint fue el primero en abrir la presentación. Desde entonces, la exportación a PDF de DeckCraft se ha vuelto aproximadamente el doble de rápida."
     },
     "rev:openslide:quickTake": {
       "h": "24e4e6711523",

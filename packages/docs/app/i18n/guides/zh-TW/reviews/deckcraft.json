@@ -501,8 +501,8 @@
       "t": "DeckCraft 內建的 Northern Lights 簡報在 Slide Sorter 中的畫面。Flag overflow 列出第 1 張投影片中一個過高的文字框，點擊後會開啟那張投影片並選取其中的副標題，第二行文字落在文字框下方。接著畫面回到投影片列表。"
     },
     "rev:deckcraft:perf": {
-      "h": "e1a4f2ab86b2",
-      "t": "**最早把 465 張投影片的簡報做成 PDF 的是 PowerPoint。** PowerPoint 花了幾秒，Open Slide 約九秒，DeckCraft 網頁版將近四分鐘。DeckCraft 儲存 PowerPoint 檔案比 PowerPoint 稍早，而 PowerPoint 最先開啟簡報。"
+      "h": "4b5740128a43",
+      "t": "**最早把 465 張投影片的簡報做成 PDF 的是 PowerPoint。** PowerPoint 花了幾秒，Open Slide 約九秒，DeckCraft 網頁版將近四分鐘。DeckCraft 儲存 PowerPoint 檔案比 PowerPoint 稍早，而 PowerPoint 最先開啟簡報。此後 DeckCraft 的 PDF 匯出速度已提升為大約兩倍快。"
     },
     "rev:deckcraft:story:fonts-in-deckcraft.clip.alt": {
       "h": "16a9dbd84616",

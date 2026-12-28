@@ -501,8 +501,8 @@
       "t": "La présentation intégrée Northern Lights de DeckCraft dans le trieur de diapositives. Flag overflow liste une zone de texte trop haute, sur la diapositive 1. Un clic dessus ouvre la diapositive avec ce sous-titre sélectionné, sa deuxième ligne sous la zone. Les diapositives réapparaissent ensuite."
     },
     "rev:deckcraft:perf": {
-      "h": "e1a4f2ab86b2",
-      "t": "**PowerPoint a été le premier à créer un PDF d’une présentation de 465 diapositives.** Il lui a fallu quelques secondes, environ neuf à Open Slide et près de quatre minutes à la version web de DeckCraft. DeckCraft a enregistré un fichier PowerPoint un peu plus tôt que PowerPoint, et PowerPoint a ouvert la présentation en premier."
+      "h": "4b5740128a43",
+      "t": "**PowerPoint a été le premier à créer un PDF d’une présentation de 465 diapositives.** Il lui a fallu quelques secondes, environ neuf à Open Slide et près de quatre minutes à la version web de DeckCraft. DeckCraft a enregistré un fichier PowerPoint un peu plus tôt que PowerPoint, et PowerPoint a ouvert la présentation en premier. L’export PDF de DeckCraft est depuis devenu environ deux fois plus rapide."
     },
     "rev:deckcraft:story:fonts-in-deckcraft.clip.alt": {
       "h": "16a9dbd84616",

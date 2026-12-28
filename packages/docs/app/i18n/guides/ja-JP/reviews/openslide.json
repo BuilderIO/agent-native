@@ -441,8 +441,8 @@
       "t": "Open Slide がエクスポートしたデッキを PowerPoint で開き、SCIENCE テキストボックスが編集用に選択されている"
     },
     "rev:openslide:perf": {
-      "h": "e1a4f2ab86b2",
-      "t": "**465 枚のプレゼンテーションの PDF を最も早く作ったのは PowerPoint でした。** かかった時間は PowerPoint が数秒、Open Slide が約9秒、DeckCraft の Web 版が4分近くでした。PowerPoint ファイルの保存は DeckCraft が PowerPoint より少し早く、プレゼンテーションを最初に開いたのは PowerPoint でした。"
+      "h": "4b5740128a43",
+      "t": "**465 枚のプレゼンテーションの PDF を最も早く作ったのは PowerPoint でした。** かかった時間は PowerPoint が数秒、Open Slide が約9秒、DeckCraft の Web 版が4分近くでした。PowerPoint ファイルの保存は DeckCraft が PowerPoint より少し早く、プレゼンテーションを最初に開いたのは PowerPoint でした。なお、DeckCraft の PDF 書き出しはその後、約 2 倍の速さになっています。"
     },
     "rev:openslide:quickTake": {
       "h": "24e4e6711523",
