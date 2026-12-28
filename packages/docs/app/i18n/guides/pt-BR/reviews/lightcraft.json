@@ -117,8 +117,8 @@
       "t": "A grade de fotos do LightCraft mostra bocas-de-leão, o Matterhorn e um farol no litoral. O Matterhorn é aberto em tamanho grande acima de uma faixa de miniaturas e, em seguida, a grade volta a aparecer."
     },
     "rev:lightcraft:perf": {
-      "h": "702d4b968317",
-      "t": "**O Lightroom Classic exportou 20 fotos raw em cerca de metade do tempo que o darktable levou.** O RawTherapee leva visivelmente mais tempo, e o LightCraft pode levar vários minutos mesmo com uma correção de travamento que a versão lançada pelos criadores não tem.\n\nPara abrir uma pasta nova, darktable e RawTherapee parecem quase instantâneos, e o darktable clareia um lote mais rápido."
+      "h": "d925cef13833",
+      "t": "Nos nossos testes, **o Lightroom Classic exportou fotos RAW quase duas vezes mais rápido que o darktable.** O RawTherapee leva visivelmente mais tempo, e o LightCraft pode levar vários minutos mesmo com uma correção de travamento que a versão lançada pelos criadores não tem.\n\nPara abrir uma pasta nova, darktable e RawTherapee parecem quase instantâneos, e o darktable clareia um lote mais rápido."
     },
     "rev:lightcraft:method[0][0]": {
       "h": "c013dbbc61ce",
