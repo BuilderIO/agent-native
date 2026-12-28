@@ -201,12 +201,12 @@
   },
   "FigCraft": {
     "level": "source",
-    "note": "Edit the design editor’s source to change how auto layout arranges components inside frames.",
+    "note": "In Agent-Native, you can change the editor’s source code, install community mods or describe a feature you want to add.",
     "url": "https://github.com/storytold/figcraft"
   },
   "Figma": {
     "level": "extensions",
-    "note": "Build a plugin that reads selected layers and updates their properties in bulk.",
+    "note": "You can use or build plugins within Figma’s plugin API.",
     "url": "https://developers.figma.com/docs/plugins/"
   },
   "FilmCraft": {
