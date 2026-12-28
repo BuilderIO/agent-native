@@ -100,50 +100,6 @@
       "h": "9998b5e8c7fc",
       "t": "PdfCraft에서 NASA의 Earth at Night가 열려 있는 화면으로, 왼쪽에는 도구 목록, 가운데에는 두 페이지 펼침 보기, 오른쪽에는 책갈피가 있습니다"
     },
-    "rev:pdfcraft:slides[1].alt": {
-      "h": "021490284b6d",
-      "t": "가상으로 만든 3페이지 PDF가 열린 PdfCraft의 Organize pages 보기. 두 번째 페이지 아래의 회전 버튼을 클릭하면 시계 방향으로 90도씩 네 번 돌아 원래 바로 선 상태로 돌아옵니다."
-    },
-    "rev:pdfcraft:slides[1].clip.alt": {
-      "h": "021490284b6d",
-      "t": "가상으로 만든 3페이지 PDF가 열린 PdfCraft의 Organize pages 보기. 두 번째 페이지 아래의 회전 버튼을 클릭하면 시계 방향으로 90도씩 네 번 돌아 원래 바로 선 상태로 돌아옵니다."
-    },
-    "rev:pdfcraft:slides[2].alt": {
-      "h": "6454c9a4c2ff",
-      "t": "가상으로 만든 2페이지 PDF가 열린 PdfCraft의 Organize pages 보기. 2페이지 썸네일을 클릭하면 해당 페이지가 선택되면서 Pages selected가 1에서 2로 바뀌고, 이어서 1페이지를 클릭하면 다시 그 페이지가 선택됩니다."
-    },
-    "rev:pdfcraft:slides[2].clip.alt": {
-      "h": "6454c9a4c2ff",
-      "t": "가상으로 만든 2페이지 PDF가 열린 PdfCraft의 Organize pages 보기. 2페이지 썸네일을 클릭하면 해당 페이지가 선택되면서 Pages selected가 1에서 2로 바뀌고, 이어서 1페이지를 클릭하면 다시 그 페이지가 선택됩니다."
-    },
-    "rev:pdfcraft:slides[3].alt": {
-      "h": "4636059a8485",
-      "t": "이미지로만 이루어진 가상 페이지가 열린 PdfCraft의 텍스트 교정 보기. OCR을 실행하면 Harbor ferry at nine이라는 문장을 읽고 네 단어 각각에 상자를 그립니다."
-    },
-    "rev:pdfcraft:slides[4].alt": {
-      "h": "05f1fb7959f0",
-      "t": "Mount Etna에 관한 페이지를 선택한 Mac용 PdfCraft의 페이지 축소판입니다."
-    },
-    "rev:pdfcraft:slides[4].credit.text": {
-      "h": "06552eff6885",
-      "t": "NASA"
-    },
-    "rev:pdfcraft:slides[5].alt": {
-      "h": "23884d1c08c4",
-      "t": "PdfCraft에서 PDF 페이지 일부에 삭제 표시를 하는 모습입니다."
-    },
-    "rev:pdfcraft:slides[5].clip.alt": {
-      "h": "23884d1c08c4",
-      "t": "PdfCraft에서 PDF 페이지 일부에 삭제 표시를 하는 모습입니다."
-    },
-    "rev:pdfcraft:slides[6].alt": {
-      "h": "a813b78ade76",
-      "t": "Mount Etna 사진 위의 단락을 선택한 Mac용 PdfCraft입니다."
-    },
-    "rev:pdfcraft:slides[6].credit.text": {
-      "h": "06552eff6885",
-      "t": "NASA"
-    },
     "rev:pdfcraft:perf": {
       "h": "8680d21d4302",
       "t": "**PdfCraft는 별도 추출본과 결합한 파일을 Acrobat보다 빠르게 저장했습니다.** 여러 파일을 합칠 때 그 차이를 느낄 수 있습니다."
@@ -600,18 +556,6 @@
       "h": "06552eff6885",
       "t": "NASA"
     },
-    "rev:pdfcraft:slides[3].caption": {
-      "h": "0f07397b7d54",
-      "t": "예시용으로 만든 페이지입니다."
-    },
-    "rev:pdfcraft:slides[3].clip.alt": {
-      "h": "4636059a8485",
-      "t": "이미지로만 이루어진 가상 페이지가 열린 PdfCraft의 텍스트 교정 보기. OCR을 실행하면 Harbor ferry at nine이라는 문장을 읽고 네 단어 각각에 상자를 그립니다."
-    },
-    "rev:pdfcraft:slides[3].clip.caption": {
-      "h": "0f07397b7d54",
-      "t": "예시용으로 만든 페이지입니다."
-    },
     "rev:pdfcraft:method[6][0]": {
       "h": "1d3c5e437ff2",
       "t": "저희는 Mac용 PdfCraft 0.23.2와 Mac용 Acrobat Pro 26.003.22210을 시도했습니다. Mac에서 PdfCraft 명령줄 도구를 사용해 텍스트 편집, 양식, 서명, 주석, 스캔 읽기를 파일 개수에 포함되지 않은 별도 확인으로 수행했습니다. 두 Mac 앱과 PdfCraft 명령줄 도구에서 삭제 검사를 했습니다. 다른 기능은 제작자 문서에서 가져왔습니다. PdfCraft 공개 이슈 목록의 문제는 등급에 영향을 주지 않습니다.\n\nAgent-Native Desktop 0.2.2458로 설치한 PdfCraft에서 단어를 표시하고 … 메뉴에서 Apply를 선택했습니다. Apply를 누르기 전에 저장하니 경고 없이 PDF에 단어가 남았습니다. 누른 뒤 저장한 사본에서는 검색 결과가 없었습니다."
@@ -643,6 +587,54 @@
     "rev:pdfcraft:v.bad[5]": {
       "h": "b0fa578969d2",
       "t": "**명령줄 도구는 기본적으로 원본을 덮어씁니다.** 원본 PDF를 그대로 두고 싶다면 새 파일 이름을 지정하세요."
+    },
+    "rev:pdfcraft:slides[1].alt": {
+      "h": "6454c9a4c2ff",
+      "t": "가상으로 만든 2페이지 PDF가 열린 PdfCraft의 Organize pages 보기. 2페이지 썸네일을 클릭하면 해당 페이지가 선택되면서 Pages selected가 1에서 2로 바뀌고, 이어서 1페이지를 클릭하면 다시 그 페이지가 선택됩니다."
+    },
+    "rev:pdfcraft:slides[1].clip.alt": {
+      "h": "6454c9a4c2ff",
+      "t": "가상으로 만든 2페이지 PDF가 열린 PdfCraft의 Organize pages 보기. 2페이지 썸네일을 클릭하면 해당 페이지가 선택되면서 Pages selected가 1에서 2로 바뀌고, 이어서 1페이지를 클릭하면 다시 그 페이지가 선택됩니다."
+    },
+    "rev:pdfcraft:slides[2].alt": {
+      "h": "4636059a8485",
+      "t": "이미지로만 이루어진 가상 페이지가 열린 PdfCraft의 텍스트 교정 보기. OCR을 실행하면 Harbor ferry at nine이라는 문장을 읽고 네 단어 각각에 상자를 그립니다."
+    },
+    "rev:pdfcraft:slides[2].caption": {
+      "h": "0f07397b7d54",
+      "t": "예시용으로 만든 페이지입니다."
+    },
+    "rev:pdfcraft:slides[2].clip.alt": {
+      "h": "4636059a8485",
+      "t": "이미지로만 이루어진 가상 페이지가 열린 PdfCraft의 텍스트 교정 보기. OCR을 실행하면 Harbor ferry at nine이라는 문장을 읽고 네 단어 각각에 상자를 그립니다."
+    },
+    "rev:pdfcraft:slides[2].clip.caption": {
+      "h": "0f07397b7d54",
+      "t": "예시용으로 만든 페이지입니다."
+    },
+    "rev:pdfcraft:slides[3].alt": {
+      "h": "05f1fb7959f0",
+      "t": "Mount Etna에 관한 페이지를 선택한 Mac용 PdfCraft의 페이지 축소판입니다."
+    },
+    "rev:pdfcraft:slides[3].credit.text": {
+      "h": "06552eff6885",
+      "t": "NASA"
+    },
+    "rev:pdfcraft:slides[4].alt": {
+      "h": "23884d1c08c4",
+      "t": "PdfCraft에서 PDF 페이지 일부에 삭제 표시를 하는 모습입니다."
+    },
+    "rev:pdfcraft:slides[4].clip.alt": {
+      "h": "23884d1c08c4",
+      "t": "PdfCraft에서 PDF 페이지 일부에 삭제 표시를 하는 모습입니다."
+    },
+    "rev:pdfcraft:slides[5].alt": {
+      "h": "a813b78ade76",
+      "t": "Mount Etna 사진 위의 단락을 선택한 Mac용 PdfCraft입니다."
+    },
+    "rev:pdfcraft:slides[5].credit.text": {
+      "h": "06552eff6885",
+      "t": "NASA"
     }
   }
 }
