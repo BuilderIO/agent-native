@@ -6,7 +6,7 @@ import type { ReactNode } from "react";
 import { MemoryRouter } from "react-router";
 import { afterEach, assert, expect, it } from "vitest";
 
-import { docsI18nCatalog } from "../../i18n";
+import { docsI18nCatalog, loadDocsMessages } from "../../i18n";
 import { buildAlternativesPages } from "../../lib/alternatives-pages.server";
 import { loader as loadGuide } from "../../routes/apps.alternatives.$slug";
 import { loader as loadReview } from "../../routes/apps.reviews.$slug";
@@ -14,9 +14,14 @@ import { reviews } from "./guides";
 import { StoreAlternatives } from "./store-alternatives";
 import { alternatives } from "./store-alternatives-data";
 import { AppDetail } from "./store-apps";
-import { storeApps } from "./store-content";
+import { apps, storeApps } from "./store-content";
 import { ModHost } from "./store-mods";
-import { type Mod, modsForApp, publicMods } from "./store-mods-data";
+import {
+  isReleasedMod,
+  type Mod,
+  modsForApp,
+  publicMods,
+} from "./store-mods-data";
 import { modName } from "./store-mods-text";
 import { buildStorePages } from "./store-pages";
 import { StoreReview } from "./store-review";
@@ -103,13 +108,52 @@ it.each(storeApps)("shows up to four large mods on $id's page", (app) => {
     expectSameOrder(container, list, `/apps/store/${app.id}/`, "Mods");
 });
 
+it.each(["lapce", "codeedit", "mailspring", "chrome-devtools", "storybook"])(
+  "shows German mod names on the %s Store page",
+  async (id) => {
+    const app = apps.find((entry) => entry.id === id);
+    assert(app);
+    const messages = await loadDocsMessages("de-DE");
+    assert(messages);
+    const { container } = render(
+      <AgentNativeI18nProvider
+        catalog={docsI18nCatalog}
+        initialLocale="de-DE"
+        initialMessages={messages}
+      >
+        <MemoryRouter initialEntries={["/de-de/apps/store/" + id + "/"]}>
+          <AppDetail app={app} />
+        </MemoryRouter>
+      </AgentNativeI18nProvider>,
+    );
+    const mods = modsForApp(id);
+    expect(mods.length).toBeGreaterThan(0);
+    for (const mod of mods) {
+      const label = messages.store.modNames[mod.id];
+      expect(label).not.toEqual(modName(mod.id));
+      expect(container.querySelector("#mod-" + mod.id)?.textContent).toContain(
+        label,
+      );
+    }
+  },
+);
+
 it.each(reviews)("shows up to four large mods in the $id review", (review) => {
   const report = loadReview({
     params: { slug: review.id },
     request: new Request(siteUrl + review.path),
   });
   assert("score" in report);
-  expectFourLarge(show(<StoreReview {...report} />), modsForApp(review.id));
+  const { questions, ...props } = report;
+  const container = show(
+    <StoreReview {...props} {...(questions && { questions })} />,
+  );
+  const mods = modsForApp(review.id);
+  // oracle-change: Reviews omit withdrawn mods and mods for paused apps.
+  expectFourLarge(container, mods.filter(isReleasedMod));
+  for (const mod of mods.filter((item) => !isReleasedMod(item))) {
+    expect(container.querySelector("#mod-" + mod.id)).toBeNull();
+  }
 });
 
 it.each(alternatives)(

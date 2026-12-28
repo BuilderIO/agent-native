@@ -220,7 +220,7 @@
       "h": "0cd1f8e9545e",
       "t": "**クリップ上で、声の下に流れる音楽の音量を下げられます**。話し声が止まったら、音量を戻せます。"
     },
-    "rev:audacity:story:voice-and-music.b[2].t[0]": {
+    "rev:audacity:story:voice-and-music.b[3].t[0]": {
       "h": "a0836f6477b9",
       "t": "ミキサーウィンドウはないため、音量とエフェクトは1トラックずつ設定します。インタビューなら問題ありません。20 トラックある番組では、Audition の方が管理しやすくなります。"
     },
@@ -507,6 +507,14 @@
     "rev:audacity:story:steady-noise.clip.alt": {
       "h": "bea95ea1f310",
       "t": "Mac 用 Audacity 4.0.2 で生成したポッドキャストイントロトラックに定常60Hzハムと架空ナレーションを表示し、ハムのみの導入部を選択してノイズプロファイルを取得し Noise Reduction を適用するとナレーションを保ったままハム帯が細くなり、元に戻すと太いハム波形に戻ります"
+    },
+    "rev:audacity:story:voice-and-music.b[2].img[0].alt": {
+      "h": "6cf2d5fffbce",
+      "t": "Audacity のナレーター波形の下に、声の下で下がり、その後上がる緑の Theme トラックの音量エンベロープがあり、クリップ内にトラックラベルが見えます"
+    },
+    "rev:audacity:story:voice-and-music.b[2].img[0].detail": {
+      "h": "465045299b29",
+      "t": "音量エンベロープ"
     }
   }
 }

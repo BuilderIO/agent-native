@@ -254,7 +254,10 @@ it.each([
   );
   const actions = [...container.querySelectorAll("[data-card-action]")];
   expect(actions.map((action) => action.textContent)).toEqual(
-    modsForApp(appId).map(() => "store.viewDetails"),
+    // oracle-change: Only installable mods have cards in reviews.
+    modsForApp(appId)
+      .filter(isReleasedMod)
+      .map(() => "store.viewDetails"),
   );
   expect(container.querySelectorAll("a a, a button")).toHaveLength(0);
 });
