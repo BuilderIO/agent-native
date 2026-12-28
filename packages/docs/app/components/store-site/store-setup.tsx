@@ -422,7 +422,7 @@ function SetupSteps({
         <DialogTitle
           tabIndex={-1}
           ref={focusDownloadTitle}
-          className="m-0 text-lg font-semibold tracking-tight text-[var(--b-text-primary)] outline-none"
+          className="m-0 text-lg font-semibold tracking-tight text-[var(--b-text-primary)]"
         >
           {publisher
             ? t("downloadPage.finishSetup", name)
