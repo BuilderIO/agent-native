@@ -749,8 +749,32 @@
       "t": "GitHub، 2026"
     },
     "cmp:pixelmator:speed[PhotoCraft]": {
-      "h": "d555a19bb504",
-      "t": "قسنا زمن الفتح وتصدير PNG وحفظ PSD مقابل Compositor على جهاز M4 Mac مع ملف PSD متعدد الطبقات بحجم 604 MB. ولم يتمكن PhotoCraft من فتح الملف الأكبر الذي استخدمناه لـ Pixelmator Pro، لذا لم نقارن PhotoCraft وPixelmator Pro مباشرة."
+      "h": "5b934bb12fde",
+      "t": "قمنا بتوقيت فتح الملف وتصدير PNG وحفظ PSD مقارنة بـ Compositor على جهاز M4 Mac مع ملف PSD طبقي بحجم 604 MB. ولم يتمكن PhotoCraft من فتح الملف الأكبر في اختبار Pixelmator Pro الرئيسي."
+    },
+    "cmp:pixelmator:add[0].scope": {
+      "h": "d29af73a8ecd",
+      "t": "ثلاث جولات على جهاز M5 Mac واحد · 27 ديسمبر 2026"
+    },
+    "cmp:pixelmator:add[0].summary": {
+      "h": "fc19d0952dd4",
+      "t": "صدّر PhotoCraft ملف PNG الكامل بأعلى سرعة. وحفظ Compositor ملف PSD الطبقي بأعلى سرعة. وهذه النتائج منفصلة عن الدرجات الرئيسية."
+    },
+    "cmp:pixelmator:add[0].method": {
+      "h": "57e32749c31c",
+      "t": "فتحنا ملف PSD نفسه المكون من ثلاث طبقات على جهاز M5 Mac بذاكرة 48 GB ونظام macOS 27.2. وشمل الفتح تحديد طبقة أخرى وتأكيد موجه الذاكرة في PhotoCraft. واحتسبنا العمل خلال نافذة الحفظ حتى آخر تغيير للملف. وأُعيد فتح جميع ملفات PSD التسعة المحفوظة بطبقاتها المسماة الثلاث."
+    },
+    "cmp:pixelmator:add[0].gn[Pixelmator Pro]": {
+      "h": "3fae2434e436",
+      "t": "تعتمد هذه الدرجة الحرفية على ما نحتسبه. فقد واصل Pixelmator Pro وPhotoCraft العمل أثناء فتح نافذة الحفظ، ونحن نحتسب ذلك العمل. وبدونه، سيحصل Pixelmator Pro على درجة A (100)، بينما سيحصل Compositor (74.5) وPhotoCraft (73.9) على درجة C. ولا نعرف كم من ذلك العمل سيتعين على الشخص انتظاره."
+    },
+    "cmp:pixelmator:add[0].gn[Compositor]": {
+      "h": "3fae2434e436",
+      "t": "تعتمد هذه الدرجة الحرفية على ما نحتسبه. فقد واصل Pixelmator Pro وPhotoCraft العمل أثناء فتح نافذة الحفظ، ونحن نحتسب ذلك العمل. وبدونه، سيحصل Pixelmator Pro على درجة A (100)، بينما سيحصل Compositor (74.5) وPhotoCraft (73.9) على درجة C. ولا نعرف كم من ذلك العمل سيتعين على الشخص انتظاره."
+    },
+    "cmp:pixelmator:add[0].gn[PhotoCraft]": {
+      "h": "3fae2434e436",
+      "t": "تعتمد هذه الدرجة الحرفية على ما نحتسبه. فقد واصل Pixelmator Pro وPhotoCraft العمل أثناء فتح نافذة الحفظ، ونحن نحتسب ذلك العمل. وبدونه، سيحصل Pixelmator Pro على درجة A (100)، بينما سيحصل Compositor (74.5) وPhotoCraft (73.9) على درجة C. ولا نعرف كم من ذلك العمل سيتعين على الشخص انتظاره."
     }
   }
 }
