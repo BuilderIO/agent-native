@@ -1,3 +1,462 @@
+diff --git a/Cargo.lock b/Cargo.lock
+index 14a2dd6..3bda3c7 100644
+--- a/Cargo.lock
++++ b/Cargo.lock
+@@ -20,7 +20,7 @@ dependencies = [
+  "accesskit",
+  "accesskit_consumer",
+  "atspi-common",
+- "phf",
++ "phf 0.14.0",
+  "serde",
+  "zvariant",
+ ]
+@@ -156,6 +156,21 @@ dependencies = [
+  "equator",
+ ]
+ 
++[[package]]
++name = "alloc-no-stdlib"
++version = "2.0.4"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "cc7bb162ec39d46ab1ca8c77bf72e890535becd1751bb45f64c597edb4c8c6b3"
++
++[[package]]
++name = "alloc-stdlib"
++version = "0.2.4"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "0e76a019e91224d279006ff972f1e984179a6e9feb050adba6ce8274aef23195"
++dependencies = [
++ "alloc-no-stdlib",
++]
++
+ [[package]]
+ name = "allocator-api2"
+ version = "0.2.21"
+@@ -647,6 +662,27 @@ dependencies = [
+  "piper",
+ ]
+ 
++[[package]]
++name = "brotli"
++version = "8.0.4"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "5cc91aac060a7a1e25823bdccbfb6af1875b88f17c6daac97894eed8207166b3"
++dependencies = [
++ "alloc-no-stdlib",
++ "alloc-stdlib",
++ "brotli-decompressor",
++]
++
++[[package]]
++name = "brotli-decompressor"
++version = "5.0.3"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "3a32acac15fe1967bc3986b2a6347dffc965602354ea6f450ad07e8bfd253583"
++dependencies = [
++ "alloc-no-stdlib",
++ "alloc-stdlib",
++]
++
+ [[package]]
+ name = "built"
+ version = "0.8.1"
+@@ -1919,7 +1955,9 @@ dependencies = [
+  "deckcraft-model",
+  "deckcraft-render",
+  "deckcraft-text",
++ "hayro",
+  "hayro-syntax",
++ "image",
+  "krilla",
+  "kurbo",
+  "log",
+@@ -1978,8 +2016,8 @@ dependencies = [
+  "kurbo",
+  "log",
+  "skrifa 0.47.0",
+- "vello_common",
+- "vello_cpu",
++ "vello_common 0.2.0",
++ "vello_cpu 0.2.0",
+ ]
+ 
+ [[package]]
+@@ -2490,7 +2528,7 @@ dependencies = [
+  "unicode-general-category",
+  "unicode-properties",
+  "unicode-segmentation",
+- "vello_cpu",
++ "vello_cpu 0.2.0",
+ ]
+ 
+ [[package]]
+@@ -2602,6 +2640,12 @@ version = "0.4.1"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "b97b65636e5b9ef369943878ac74335ba1c55c1cb6adbf1e2c293c624248d693"
+ 
++[[package]]
++name = "fearless_simd"
++version = "1.4.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "f01f72121f35ff82c86494a151be666e9f76c6614e4b30a98db901247630d908"
++
+ [[package]]
+ name = "filetime"
+ version = "0.2.29"
+@@ -2907,6 +2951,23 @@ dependencies = [
+  "xml-rs",
+ ]
+ 
++[[package]]
++name = "glifo"
++version = "0.1.1"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "d99fc21d493812643aae86d53b7bbd02f376434a90317e8a790bc209fdd6605e"
++dependencies = [
++ "bytemuck",
++ "foldhash 0.2.0",
++ "hashbrown 0.17.1",
++ "log",
++ "peniko",
++ "png",
++ "skrifa 0.42.1",
++ "smallvec",
++ "vello_common 0.0.9",
++]
++
+ [[package]]
+ name = "glifo"
+ version = "0.3.0"
+@@ -2921,7 +2982,7 @@ dependencies = [
+  "png",
+  "skrifa 0.44.0",
+  "smallvec",
+- "vello_common",
++ "vello_common 0.2.0",
+ ]
+ 
+ [[package]]
+@@ -3097,19 +3158,69 @@ dependencies = [
+  "foldhash 0.2.0",
+ ]
+ 
++[[package]]
++name = "hayro"
++version = "0.7.1"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "c4caa128ab87fd48ffb7490617cf93f77f606820dffbc9fd9ef6ab0ed077f56d"
++dependencies = [
++ "bytemuck",
++ "hayro-interpret",
++ "image",
++ "kurbo",
++ "pic-scale",
++ "vello_cpu 0.0.8",
++]
++
++[[package]]
++name = "hayro-ccitt"
++version = "0.3.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "9f4d0e94ddd48749f06bbe4e5389fb9799a0c45bcaf00495042076ef05e3241a"
++
+ [[package]]
+ name = "hayro-ccitt"
+ version = "0.4.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "2866f0d976e76497480b853d5e258dab6e4b89ecfe991124e08f15dfa8fd03ad"
+ 
++[[package]]
++name = "hayro-cmap"
++version = "0.1.2"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "06be914cba56425c59b792fcfbb8af6ffa1e9c75c8bdb0fbca56037459c182e3"
++dependencies = [
++ "brotli",
++ "hayro-postscript",
++]
++
++[[package]]
++name = "hayro-interpret"
++version = "0.7.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "f2613d0406898995042d0794c4245b2f2fba1246490c8ac593769bba6551129d"
++dependencies = [
++ "bitflags 2.13.2",
++ "hayro-cmap",
++ "hayro-syntax",
++ "kurbo",
++ "moxcms",
++ "phf 0.13.1",
++ "rustc-hash 2.1.3",
++ "siphasher",
++ "skrifa 0.42.1",
++ "smallvec",
++ "yoke",
++]
++
+ [[package]]
+ name = "hayro-jbig2"
+ version = "0.3.1"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "000e025850f4592ddcaee85640db70704151f2bafd43b6f431aa5b6a2c6a35a9"
+ dependencies = [
+- "hayro-ccitt",
++ "fearless_simd 1.4.0",
++ "hayro-ccitt 0.4.0",
+ ]
+ 
+ [[package]]
+@@ -3117,6 +3228,15 @@ name = "hayro-jpeg2000"
+ version = "0.3.5"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "c75ab947623ef4ccaa7acf0579edf7cbb5a73838e3839a7be73335e522f433a1"
++dependencies = [
++ "fearless_simd 0.4.1",
++]
++
++[[package]]
++name = "hayro-postscript"
++version = "0.2.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "bc2d80da85f31c3fdc0366431f44cfd645a9da1e242ed1f4a61f213d9765660f"
+ 
+ [[package]]
+ name = "hayro-syntax"
+@@ -3124,8 +3244,11 @@ version = "0.7.2"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "0edeafd70aa2db743de8ede8637d07ec87db05efe69cde371d03f1b185fcef27"
+ dependencies = [
++ "flate2",
++ "hayro-ccitt 0.3.0",
+  "hayro-jbig2",
+  "hayro-jpeg2000",
++ "memchr",
+  "rustc-hash 2.1.3",
+  "smallvec",
+  "zune-jpeg",
+@@ -4052,7 +4175,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "bb85c154ba489f01b25c0d36ae69a87e4a1c73a72631fc6c0eb6dde34a73e44b"
+ dependencies = [
+  "num-traits",
+- "pxfm",
++ "pxfm 0.1.30",
+ ]
+ 
+ [[package]]
+@@ -4863,7 +4986,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "7d8fae84b431384b68627d0f9b3b1245fcf9f46f6c0e3dc902e9dce64edd1967"
+ dependencies = [
+  "libc",
+- "windows-sys 0.45.0",
++ "windows-sys 0.61.2",
+ ]
+ 
+ [[package]]
+@@ -4949,17 +5072,37 @@ dependencies = [
+  "indexmap",
+ ]
+ 
++[[package]]
++name = "phf"
++version = "0.13.1"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "c1562dc717473dbaa4c1f85a36410e03c047b2e7df7f45ee938fbef64ae7fadf"
++dependencies = [
++ "phf_macros 0.13.1",
++ "phf_shared 0.13.1",
++]
++
+ [[package]]
+ name = "phf"
+ version = "0.14.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "010378780309880b08997fae13be7834dba947d36393bd372f2b1556deb2a2f6"
+ dependencies = [
+- "phf_macros",
+- "phf_shared",
++ "phf_macros 0.14.0",
++ "phf_shared 0.14.0",
+  "serde",
+ ]
+ 
++[[package]]
++name = "phf_generator"
++version = "0.13.1"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "135ace3a761e564ec88c03a77317a7c6b80bb7f7135ef2544dbe054243b89737"
++dependencies = [
++ "fastrand",
++ "phf_shared 0.13.1",
++]
++
+ [[package]]
+ name = "phf_generator"
+ version = "0.14.0"
+@@ -4967,7 +5110,20 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "aeb62e0959d5a1bebc965f4d15d9e2b7cea002b6b0f5ba8cde6cc26738467100"
+ dependencies = [
+  "fastrand",
+- "phf_shared",
++ "phf_shared 0.14.0",
++]
++
++[[package]]
++name = "phf_macros"
++version = "0.13.1"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "812f032b54b1e759ccd5f8b6677695d5268c588701effba24601f6932f8269ef"
++dependencies = [
++ "phf_generator 0.13.1",
++ "phf_shared 0.13.1",
++ "proc-macro2",
++ "quote",
++ "syn 2.0.119",
+ ]
+ 
+ [[package]]
+@@ -4976,13 +5132,22 @@ version = "0.14.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "5fa8d0ca26d424d27630da600c6624696e7dec8bf7b3b492b383c5dc49e5e085"
+ dependencies = [
+- "phf_generator",
+- "phf_shared",
++ "phf_generator 0.14.0",
++ "phf_shared 0.14.0",
+  "proc-macro2",
+  "quote",
+  "syn 2.0.119",
+ ]
+ 
++[[package]]
++name = "phf_shared"
++version = "0.13.1"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "e57fef6bc5981e38c2ce2d63bfa546861309f875b8a75f092d1d54ae2d64f266"
++dependencies = [
++ "siphasher",
++]
++
+ [[package]]
+ name = "phf_shared"
+ version = "0.14.0"
+@@ -4992,6 +5157,16 @@ dependencies = [
+  "siphasher",
+ ]
+ 
++[[package]]
++name = "pic-scale"
++version = "0.7.18"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "08309d4344bcf569476558c93dd1f8dce76f40e597f0d0e38b436f5c698b7d70"
++dependencies = [
++ "num-traits",
++ "pxfm 0.2.4",
++]
++
+ [[package]]
+ name = "pico-args"
+ version = "0.5.0"
+@@ -5235,6 +5410,12 @@ version = "0.1.30"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "d55d956fa96f5ec02be2e13af0e20391a5aa83d6a074e3ad368959d0fab299ea"
+ 
++[[package]]
++name = "pxfm"
++version = "0.2.4"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "26c301690eb006f320690710c034b16ae9951e083276b5c0adc6dce26be3d1ae"
++
+ [[package]]
+ name = "quick-error"
+ version = "2.0.1"
+@@ -6906,6 +7087,40 @@ dependencies = [
+  "vectorcraft-geom",
+ ]
+ 
++[[package]]
++name = "vello_common"
++version = "0.0.8"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "3361bff7f7d82c0c496b92048db83846691f0e844cc28dee92b1c824291b55ee"
++dependencies = [
++ "bytemuck",
++ "fearless_simd 0.4.1",
++ "guillotiere",
++ "hashbrown 0.17.1",
++ "log",
++ "peniko",
++ "png",
++ "smallvec",
++ "thiserror 2.0.21",
++]
++
++[[package]]
++name = "vello_common"
++version = "0.0.9"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "19d672facaa2d697285a786cd9d44d614cd2ce54cdc022504bf339f8fff3b750"
++dependencies = [
++ "bytemuck",
++ "fearless_simd 0.4.1",
++ "guillotiere",
++ "hashbrown 0.17.1",
++ "log",
++ "peniko",
++ "png",
++ "smallvec",
++ "thiserror 2.0.21",
++]
++
+ [[package]]
+ name = "vello_common"
+ version = "0.2.0"
+@@ -6913,7 +7128,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "bbb2141a2bca6e6d598e471fd4d1d7eed8e020aad6a28187edda07f091a325dd"
+ dependencies = [
+  "bytemuck",
+- "fearless_simd",
++ "fearless_simd 0.4.1",
+  "guillotiere",
+  "log",
+  "peniko",
+@@ -6922,6 +7137,19 @@ dependencies = [
+  "thiserror 2.0.21",
+ ]
+ 
++[[package]]
++name = "vello_cpu"
++version = "0.0.8"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "6d8ded630e8316bb94a55881256506d1f3b9947b5f66db8a7d32ca7ba02decd0"
++dependencies = [
++ "bytemuck",
++ "glifo 0.1.1",
++ "hashbrown 0.17.1",
++ "png",
++ "vello_common 0.0.8",
++]
++
+ [[package]]
+ name = "vello_cpu"
+ version = "0.2.0"
+@@ -6930,13 +7158,13 @@ checksum = "ace506ca414548966fcf3c283be94eb1cad8254de488791ee698bf438b0890a9"
+ dependencies = [
+  "bytemuck",
+  "crossbeam-channel",
+- "glifo",
++ "glifo 0.3.0",
+  "hashbrown 0.17.1",
+  "ordered-channel",
+  "png",
+  "rayon",
+  "thread_local",
+- "vello_common",
++ "vello_common 0.2.0",
+ ]
+ 
+ [[package]]
 diff --git a/crates/engine/src/cmd/file.rs b/crates/engine/src/cmd/file.rs
 index 6d4ab3b..7e533f4 100644
 --- a/crates/engine/src/cmd/file.rs
@@ -10,8 +469,23 @@ index 6d4ab3b..7e533f4 100644
      let landscape = match str_param(p, "orientation").unwrap_or("portrait") {
          "portrait" => false,
          "landscape" => true,
+diff --git a/crates/pdf/Cargo.toml b/crates/pdf/Cargo.toml
+index 604fd51..3acde10 100644
+--- a/crates/pdf/Cargo.toml
++++ b/crates/pdf/Cargo.toml
+@@ -22,6 +22,10 @@ log = { workspace = true }
+ [dev-dependencies]
+ hayro-syntax = { version = "=0.7.2", default-features = false, features = ["std"] }
+ 
++[target.'cfg(not(target_arch = "wasm32"))'.dev-dependencies]
++hayro = "=0.7.1"
++image = { workspace = true }
++
+ [target.'cfg(target_arch = "wasm32")'.dev-dependencies]
+ wasm-bindgen-test = "0.3"
+ 
 diff --git a/crates/pdf/src/lib.rs b/crates/pdf/src/lib.rs
-index bc82374..65ba895 100644
+index bc82374..b9a0f7d 100644
 --- a/crates/pdf/src/lib.rs
 +++ b/crates/pdf/src/lib.rs
 @@ -16,7 +16,7 @@ use std::collections::HashMap;
@@ -145,6 +619,15 @@ index bc82374..65ba895 100644
          Ok(())
      }
  
+@@ -598,7 +615,7 @@ impl Exporter<'_> {
+                 .map(|(gi, g)| {
+                     let next = run.glyphs.get(gi + 1).map_or(g.1 + run.face.advance(g.0) * run.size / run.face.upem.max(1.0), |nx| nx.1);
+                     let range = ranges.get(gi).cloned().unwrap_or(text.len()..text.len());
+-                    KrillaGlyph::new(GlyphId::new(g.0), ((next - g.1) / run.size) as f32, 0.0, ((g.2 - y0) / run.size) as f32, 0.0, range, None)
++                    KrillaGlyph::new(GlyphId::new(g.0), ((next - g.1) / run.size) as f32, 0.0, ((y0 - g.2) / run.size) as f32, 0.0, range, None)
+                 })
+                 .collect();
+             s.push_transform(&tf(view * pt.transform * Affine::translate((x0, y0))));
 @@ -624,7 +641,7 @@ impl Exporter<'_> {
          let k = b.width() / pres.slide_size.width.max(1.0);
          let view = Affine::translate((b.x0, b.y0)) * Affine::scale(k);
@@ -155,7 +638,7 @@ index bc82374..65ba895 100644
              let Some(rect) = krilla::geom::Rect::from_ltrb(r.x0 as f32, r.y0 as f32, r.x1 as f32, r.y1 as f32) else { continue };
              let goto = |slide: Option<usize>| {
 diff --git a/crates/pdf/src/tests.rs b/crates/pdf/src/tests.rs
-index 14f8388..a161fd8 100644
+index 14f8388..dddbd7b 100644
 --- a/crates/pdf/src/tests.rs
 +++ b/crates/pdf/src/tests.rs
 @@ -563,7 +563,7 @@ fn slides_share_one_backdrop_raster_and_keep_their_pixels() {
@@ -167,7 +650,7 @@ index 14f8388..a161fd8 100644
          let pdf = hayro_syntax::Pdf::new(bytes).expect("pdf");
          let mut out: Vec<(String, Vec<usize>, Vec<hayro_syntax::Filter>, Vec<u8>, Option<Vec<u8>>, (u32, u32))> = Vec::new();
          for (n, page) in pdf.pages().iter().enumerate() {
-@@ -742,3 +742,128 @@ fn huge_paper_and_long_notes_export_in_bounded_work() {
+@@ -742,3 +742,624 @@ fn huge_paper_and_long_notes_export_in_bounded_work() {
      let bytes = export(&p, &opts(PageLayout::Notes)).expect("export");
      assert!(bytes.starts_with(b"%PDF-"));
  }
@@ -296,12 +779,508 @@ index 14f8388..a161fd8 100644
 +    }
 +    assert!(saw_local, "local raster must preserve full requested 144 DPI resolution");
 +}
++
++#[cfg(not(target_arch = "wasm32"))]
++mod rendered_parity {
++    use super::*;
++    use deckcraft_model::style::{Effects, PictureFill};
++    use deckcraft_model::table::{Cell, Row, Table};
++    use deckcraft_model::text::{Bullet, ParaProps, Paragraph, Run, RunProps};
++    use deckcraft_model::{ColorRef, Fill, Rgba, Shape, ShapeId, ShapeKind, Xfrm};
++    use hayro_syntax::object::{Dict, Stream};
++
++    fn render_pdf_page(pdf_bytes: Vec<u8>, page_idx: usize, dpi: f64) -> (u32, u32, Vec<u8>) {
++        let pdf = hayro::hayro_syntax::Pdf::new(Arc::new(pdf_bytes)).expect("parse pdf");
++        let page = &pdf.pages()[page_idx];
++        let scale = (dpi / 72.0) as f32;
++        let cache = hayro::RenderCache::new();
++        let pm = hayro::render(
++            page,
++            &cache,
++            &hayro::hayro_interpret::InterpreterSettings::default(),
++            &hayro::RenderSettings { x_scale: scale, y_scale: scale, ..Default::default() },
++        );
++        let w = pm.width() as u32;
++        let h = pm.height() as u32;
++        let mut rgba = Vec::with_capacity((w * h * 4) as usize);
++        for px in pm.data() {
++            // Unpremultiply onto white for visual diff / PNG export.
++            let a = px.a as u32;
++            let inv = 255 - a;
++            rgba.push(px.r.saturating_add(inv as u8));
++            rgba.push(px.g.saturating_add(inv as u8));
++            rgba.push(px.b.saturating_add(inv as u8));
++            rgba.push(255);
++        }
++        (w, h, rgba)
++    }
++
++    fn dump_comparison(name: &str, w: u32, h: u32, ras: &[u8], vec: &[u8]) {
++        let Ok(dir) = std::env::var("PDF_DUMP_DIR") else { return };
++        let _ = std::fs::create_dir_all(&dir);
++        let mut strip = image::RgbaImage::new(w * 3, h);
++        for y in 0..h {
++            for x in 0..w {
++                let i = ((y * w + x) * 4) as usize;
++                let r = image::Rgba([ras[i], ras[i + 1], ras[i + 2], 255]);
++                let v = image::Rgba([vec[i], vec[i + 1], vec[i + 2], 255]);
++                let dr = ras[i].abs_diff(vec[i]).saturating_mul(4);
++                let dg = ras[i + 1].abs_diff(vec[i + 1]).saturating_mul(4);
++                let db = ras[i + 2].abs_diff(vec[i + 2]).saturating_mul(4);
++                let d = image::Rgba([dr, dg, db, 255]);
++                strip.put_pixel(x, y, r);
++                strip.put_pixel(w + x, y, v);
++                strip.put_pixel(2 * w + x, y, d);
++            }
++        }
++        let path = std::path::Path::new(&dir).join(format!("{name}.png"));
++        let _ = strip.save(path);
++    }
++
++    struct DiffStats {
++        mae: f64,
++        pct_over_24: f64,
++        max_diff: u8,
++        nonwhite_ras: usize,
++        nonwhite_vec: usize,
++    }
++
++    fn region_diff(w: u32, h: u32, ras: &[u8], vec: &[u8], roi: (u32, u32, u32, u32)) -> DiffStats {
++        let (x0, y0, x1, y1) = (roi.0.min(w), roi.1.min(h), roi.2.min(w), roi.3.min(h));
++        let mut sum = 0u64;
++        let mut over24 = 0usize;
++        let mut max_diff = 0u8;
++        let mut nonwhite_ras = 0usize;
++        let mut nonwhite_vec = 0usize;
++        let mut count = 0usize;
++        for y in y0..y1 {
++            for x in x0..x1 {
++                let i = ((y * w + x) * 4) as usize;
++                let dr = ras[i].abs_diff(vec[i]);
++                let dg = ras[i + 1].abs_diff(vec[i + 1]);
++                let db = ras[i + 2].abs_diff(vec[i + 2]);
++                let dm = dr.max(dg).max(db);
++                sum += dr as u64 + dg as u64 + db as u64;
++                if dm > 24 {
++                    over24 += 1;
++                }
++                if dm > max_diff {
++                    max_diff = dm;
++                }
++                if ras[i] < 245 || ras[i + 1] < 245 || ras[i + 2] < 245 {
++                    nonwhite_ras += 1;
++                }
++                if vec[i] < 245 || vec[i + 1] < 245 || vec[i + 2] < 245 {
++                    nonwhite_vec += 1;
++                }
++                count += 1;
++            }
++        }
++        let denom = (count.max(1) * 3) as f64;
++        DiffStats {
++            mae: sum as f64 / denom,
++            pct_over_24: over24 as f64 * 100.0 / count.max(1) as f64,
++            max_diff,
++            nonwhite_ras,
++            nonwhite_vec,
++        }
++    }
++
++    fn export_pair(p: &Presentation, dpi: f64, dump_name: &str) -> (u32, u32, Vec<u8>, Vec<u8>, Vec<u8>) {
++        let ras_pdf = export(p, &PdfOptions { dpi, vector: false, ..Default::default() }).expect("raster export");
++        let vec_pdf = export(p, &PdfOptions { dpi, vector: true, ..Default::default() }).expect("vector export");
++        let (rw, rh, ras) = render_pdf_page(ras_pdf, 0, dpi);
++        let (vw, vh, vec) = render_pdf_page(vec_pdf.clone(), 0, dpi);
++        assert_eq!((rw, rh), (vw, vh), "page dimensions must match");
++        dump_comparison(dump_name, rw, rh, &ras, &vec);
++        (rw, rh, ras, vec, vec_pdf)
++    }
++
++    fn make_two_tone_jpeg(w: u32, h: u32, comment: &[u8]) -> Vec<u8> {
++        let mut img = image::RgbImage::new(w, h);
++        for y in 0..h {
++            for x in 0..w {
++                // Left half bright red, right half bright blue.
++                let px = if x < w / 2 { image::Rgb([235, 20, 20]) } else { image::Rgb([20, 60, 235]) };
++                img.put_pixel(x, y, px);
++            }
++        }
++        let mut raw = Vec::new();
++        let mut enc = image::codecs::jpeg::JpegEncoder::new_with_quality(&mut raw, 95);
++        enc.encode_image(&img).expect("encode jpeg");
++        // Inject a COM segment right after SOI (FF D8) to detect raw JPEG retention.
++        let mut out = Vec::with_capacity(raw.len() + comment.len() + 4);
++        out.extend_from_slice(&raw[..2]);
++        out.extend_from_slice(&[0xFF, 0xFE]);
++        let seg_len = (comment.len() + 2) as u16;
++        out.extend_from_slice(&seg_len.to_be_bytes());
++        out.extend_from_slice(comment);
++        out.extend_from_slice(&raw[2..]);
++        out
++    }
++
++    #[test]
++    fn vector_matches_raster_on_bullets_and_auto_numbering() {
++        let mut p = deck(1);
++        let run_props = RunProps { size: Some(24.0), fill: Some(Fill::solid(ColorRef::rgb(Rgba::rgb(20, 20, 20)))), ..Default::default() };
++        let mut body = TextBody::default();
++        for (i, text) in ["First numbered step", "Second numbered step", "Third numbered step"].iter().enumerate() {
++            body.paragraphs.push(Paragraph {
++                level: 0,
++                props: ParaProps {
++                    margin_left: Some(36.0),
++                    indent: Some(-24.0),
++                    bullet: Some(Bullet::AutoNum { scheme: "arabicPeriod".into(), start_at: 1 }),
++                    bullet_color: Some(ColorRef::rgb(Rgba::rgb(200, 30, 30))),
++                    ..Default::default()
++                },
++                runs: vec![Run::with(*text, run_props.clone())],
++                ..Default::default()
++            });
++            if i == 1 {
++                body.paragraphs.push(Paragraph {
++                    level: 1,
++                    props: ParaProps {
++                        margin_left: Some(72.0),
++                        indent: Some(-20.0),
++                        bullet: Some(Bullet::Char { char: "•".into() }),
++                        bullet_color: Some(ColorRef::rgb(Rgba::rgb(20, 90, 210))),
++                        ..Default::default()
++                    },
++                    runs: vec![Run::with("Nested bullet item", run_props.clone())],
++                    ..Default::default()
++                });
++            }
++        }
++        let mut cell_body = TextBody::default();
++        cell_body.paragraphs.push(Paragraph {
++            props: ParaProps {
++                margin_left: Some(28.0),
++                indent: Some(-18.0),
++                bullet: Some(Bullet::Char { char: "▪".into() }),
++                bullet_color: Some(ColorRef::rgb(Rgba::rgb(10, 140, 40))),
++                ..Default::default()
++            },
++            runs: vec![Run::with("Table bullet cell", run_props)],
++            ..Default::default()
++        });
++        let table = Table {
++            cols: vec![340.0],
++            rows: vec![Row { height: 70.0, cells: vec![Cell { text: cell_body, ..Default::default() }] }],
++            style: String::new(),
++            ..Default::default()
++        };
++        Arc::make_mut(&mut p.slides[0]).shapes = vec![
++            Shape {
++                id: ShapeId(9801),
++                xfrm: Some(Xfrm::new(60.0, 60.0, 500.0, 260.0)),
++                text: Some(body),
++                ..Default::default()
++            },
++            Shape {
++                id: ShapeId(9802),
++                xfrm: Some(Xfrm::new(60.0, 340.0, 340.0, 70.0)),
++                kind: ShapeKind::Table(table),
++                ..Default::default()
++            },
++        ];
++
++        let dpi = 144.0; // 2 px/pt
++        let (w, h, ras, vec, _) = export_pair(&p, dpi, "01-bullets");
++        // Marker gutter for numbered list: x = 60..108 pt -> 120..216 px, y = 60..300 pt -> 120..600 px
++        let gutter = region_diff(w, h, &ras, &vec, (120, 120, 216, 600));
++        // Nested bullet gutter: x = 100..150 pt -> 200..300 px
++        let nested = region_diff(w, h, &ras, &vec, (200, 180, 300, 420));
++        // Table bullet cell gutter: x = 60..100 pt -> 120..200 px, y = 340..410 pt -> 680..820 px
++        let tbl = region_diff(w, h, &ras, &vec, (120, 680, 200, 820));
++        let full = region_diff(w, h, &ras, &vec, (0, 0, w, h));
++        eprintln!(
++            "01-bullets: full mae={:.3} over24={:.3}% | gutter ras={} vec={} mae={:.3} | nested ras={} vec={} mae={:.3} | tbl ras={} vec={} mae={:.3}",
++            full.mae, full.pct_over_24, gutter.nonwhite_ras, gutter.nonwhite_vec, gutter.mae,
++            nested.nonwhite_ras, nested.nonwhite_vec, nested.mae, tbl.nonwhite_ras, tbl.nonwhite_vec, tbl.mae
++        );
++        assert!(gutter.nonwhite_ras > 100, "raster must draw numbered markers");
++        assert!(gutter.nonwhite_vec > gutter.nonwhite_ras / 2, "vector lost numbered markers: ras={} vec={}", gutter.nonwhite_ras, gutter.nonwhite_vec);
++        assert!(tbl.nonwhite_ras > 10, "raster must draw table bullet");
++        assert!(tbl.nonwhite_vec > tbl.nonwhite_ras / 2, "vector lost table bullet: ras={} vec={}", tbl.nonwhite_ras, tbl.nonwhite_vec);
++        assert!(gutter.mae < 0.25, "numbered marker gutter mae={:.3}", gutter.mae);
++        assert!(tbl.mae < 0.25, "table bullet gutter mae={:.3}", tbl.mae);
++        assert!(full.mae < 0.25, "full slide mae={:.3}", full.mae);
++    }
++
++    #[test]
++    fn vector_matches_raster_on_combining_marks() {
++        let mut p = deck(1);
++        let arabic_props = RunProps {
++            font: Some("Noto Sans Arabic".into()),
++            font_cs: Some("Noto Sans Arabic".into()),
++            size: Some(54.0),
++            fill: Some(Fill::solid(ColorRef::rgb(Rgba::rgb(15, 15, 15)))),
++            ..Default::default()
++        };
++        let hindi_props = RunProps {
++            font: Some("Noto Sans Devanagari".into()),
++            font_cs: Some("Noto Sans Devanagari".into()),
++            size: Some(46.0),
++            fill: Some(Fill::solid(ColorRef::rgb(Rgba::rgb(15, 15, 15)))),
++            ..Default::default()
++        };
++        let hebrew_props = RunProps {
++            font: Some("Noto Sans Hebrew".into()),
++            font_cs: Some("Noto Sans Hebrew".into()),
++            size: Some(46.0),
++            fill: Some(Fill::solid(ColorRef::rgb(Rgba::rgb(15, 15, 15)))),
++            ..Default::default()
++        };
++        let thai_props = RunProps {
++            font: Some("Noto Sans Thai".into()),
++            font_cs: Some("Noto Sans Thai".into()),
++            size: Some(46.0),
++            fill: Some(Fill::solid(ColorRef::rgb(Rgba::rgb(15, 15, 15)))),
++            ..Default::default()
++        };
++        let latin_props = RunProps {
++            size: Some(40.0),
++            fill: Some(Fill::solid(ColorRef::rgb(Rgba::rgb(15, 15, 15)))),
++            ..Default::default()
++        };
++        let mut body = TextBody::default();
++        // Arabic with fatha, kasra, damma, shadda, sukun, tanwin
++        body.paragraphs.push(Paragraph {
++            props: ParaProps { rtl: Some(true), ..Default::default() },
++            runs: vec![Run::with("مَرْحَبًا بِكُمْ فِي الْعَرَبِيَّةِ", arabic_props)],
++            ..Default::default()
++        });
++        // Devanagari with vowel matras and anusvara
++        body.paragraphs.push(Paragraph {
++            runs: vec![Run::with("हिन्दी किताबें और शुद्ध वर्तनी", hindi_props)],
++            ..Default::default()
++        });
++        // Hebrew with niqqud vowel marks
++        body.paragraphs.push(Paragraph {
++            props: ParaProps { rtl: Some(true), ..Default::default() },
++            runs: vec![Run::with("שָׁלוֹם עוֹלָם בְּרָכָה", hebrew_props)],
++            ..Default::default()
++        });
++        // Thai with stacked above/below vowels and tone marks
++        body.paragraphs.push(Paragraph {
++            runs: vec![Run::with("ภาษาไทยนี้มีวรรณยุกต์ที่ซ้อนกัน", thai_props)],
++            ..Default::default()
++        });
++        // Decomposed Latin combining diacritics
++        body.paragraphs.push(Paragraph {
++            runs: vec![Run::with("Cafe\u{0301} re\u{0301}sume\u{0301} na\u{0308}ive o\u{0302}\u{0323}", latin_props)],
++            ..Default::default()
++        });
++        Arc::make_mut(&mut p.slides[0]).shapes = vec![Shape {
++            id: ShapeId(9803),
++            xfrm: Some(Xfrm::new(60.0, 40.0, 840.0, 460.0)),
++            text: Some(body),
++            ..Default::default()
++        }];
++
++        let dpi = 144.0;
++        let (w, h, ras, vec, _) = export_pair(&p, dpi, "02-combining");
++        let text_roi = region_diff(w, h, &ras, &vec, (120, 80, 1780, 980));
++        eprintln!(
++            "02-combining: roi mae={:.3} over24={:.3}% max={} ras={} vec={}",
++            text_roi.mae, text_roi.pct_over_24, text_roi.max_diff, text_roi.nonwhite_ras, text_roi.nonwhite_vec
++        );
++        assert!(text_roi.nonwhite_ras > 15000, "combining-mark text must render visibly");
++        assert!(text_roi.mae < 0.25, "combining marks misplaced: mae={:.3}, over24={:.3}%", text_roi.mae, text_roi.pct_over_24);
++        assert!(text_roi.pct_over_24 < 0.1, "too many mismatched pixels on combining marks: {:.3}%", text_roi.pct_over_24);
++    }
++
++    #[test]
++    fn vector_cropped_picture_hides_cropped_pixels_and_matches_raster() {
++        let mut p = deck(1);
++        let secret = b"SECRET_CROPPED_HALF_DO_NOT_LEAK";
++        let jpeg = make_two_tone_jpeg(240, 160, secret);
++        let media = p.add_media("secret_photo.jpg", "image/jpeg", jpeg.clone()).expect("media");
++        // Crop away the entire red left half (l=0.5), keeping only the blue right half.
++        // Test both axis-aligned AND rotated cropped picture.
++        Arc::make_mut(&mut p.slides[0]).shapes = vec![
++            Shape {
++                id: ShapeId(9804),
++                xfrm: Some(Xfrm::new(80.0, 100.0, 260.0, 220.0)),
++                kind: ShapeKind::Picture {
++                    fill: PictureFill { media, crop: [0.5, 0.0, 0.0, 0.0], ..Default::default() },
++                },
++                ..Default::default()
++            },
++            Shape {
++                id: ShapeId(9805),
++                xfrm: Some(Xfrm { x: 460.0, y: 120.0, w: 220.0, h: 180.0, rot: 25.0, flip_h: false, flip_v: false }),
++                kind: ShapeKind::Picture {
++                    fill: PictureFill { media, crop: [0.5, 0.0, 0.0, 0.0], ..Default::default() },
++                },
++                ..Default::default()
++            },
++        ];
++
++        let dpi = 144.0;
++        let (w, h, ras, vec, vec_pdf) = export_pair(&p, dpi, "03-cropped");
++        let full = region_diff(w, h, &ras, &vec, (0, 0, w, h));
++        let contains_secret = vec_pdf.windows(secret.len()).any(|win| win == secret);
++
++        // Inspect EVERY image XObject in the PDF to verify zero cropped-away red pixels survive.
++        let pdf = hayro_syntax::Pdf::new(vec_pdf).expect("pdf");
++        let res = pdf.pages()[0].raw().get::<Dict<'_>>(b"Resources").expect("resources");
++        let xobjs = res.get::<Dict<'_>>(b"XObject").expect("xobjects");
++        let mut red_pixels_in_xobjs = 0usize;
++        let mut dct_count = 0usize;
++        for key in xobjs.keys() {
++            let st = xobjs.get::<Stream<'_>>(&key).expect("stream");
++            let filters = st.filters();
++            if filters.iter().any(|f| matches!(f, hayro_syntax::Filter::DctDecode)) {
++                dct_count += 1;
++                if let Ok(img) = image::load_from_memory(&st.raw_data()) {
++                    for px in img.to_rgb8().pixels() {
++                        if px[0] > 180 && px[1] < 80 && px[2] < 80 {
++                            red_pixels_in_xobjs += 1;
++                        }
++                    }
++                }
++            } else if let Ok(dec) = st.decoded() {
++                for chunk in dec.as_chunks::<3>().0 {
++                    if chunk[0] > 180 && chunk[1] < 80 && chunk[2] < 80 {
++                        red_pixels_in_xobjs += 1;
++                    }
++                }
++            }
++        }
++        eprintln!(
++            "03-cropped: full mae={:.3} over24={:.3}% contains_secret={} dct_count={} red_pixels_in_xobjs={}",
++            full.mae, full.pct_over_24, contains_secret, dct_count, red_pixels_in_xobjs
++        );
++        assert!(!contains_secret, "raw JPEG metadata from cropped picture leaked into PDF");
++        assert_eq!(red_pixels_in_xobjs, 0, "cropped-away red pixels leaked into PDF image XObject ({red_pixels_in_xobjs} px)");
++        assert!(full.mae < 1.5, "cropped picture visual mismatch mae={:.3}", full.mae);
++    }
++
++    #[test]
++    fn vector_matches_raster_on_extruded_3d_shape_and_contour() {
++        let mut p = deck(1);
++        Arc::make_mut(&mut p.slides[0]).shapes = vec![
++            // Pure 3-D extrusion with angled camera, solid fill, no outline or shadow (exact reviewer repro).
++            Shape {
++                id: ShapeId(9806),
++                xfrm: Some(Xfrm::new(140.0, 140.0, 220.0, 160.0)),
++                fill: Some(Fill::solid(ColorRef::rgb(Rgba::rgb(40, 110, 210)))),
++                effects: Some(Effects {
++                    raw3d: Some(
++                        r#"<a:scene3d><a:camera prst="isometricOffAxis2Left"/><a:lightRig rig="threePt" dir="t"/></a:scene3d><a:sp3d extrusionH="508000"><a:extrusionClr><a:srgbClr val="D84315"/></a:extrusionClr></a:sp3d>"#
++                            .into(),
++                    ),
++                    ..Default::default()
++                }),
++                ..Default::default()
++            },
++            // Extrusion + wide contour.
++            Shape {
++                id: ShapeId(9807),
++                xfrm: Some(Xfrm::new(520.0, 150.0, 200.0, 150.0)),
++                fill: Some(Fill::solid(ColorRef::rgb(Rgba::rgb(30, 140, 90)))),
++                effects: Some(Effects {
++                    raw3d: Some(
++                        r#"<a:scene3d><a:camera prst="isometricTopUp"/><a:lightRig rig="threePt" dir="t"/></a:scene3d><a:sp3d extrusionH="381000" contourW="127000"><a:extrusionClr><a:srgbClr val="C00000"/></a:extrusionClr><a:contourClr><a:srgbClr val="FFC000"/></a:contourClr></a:sp3d>"#
++                            .into(),
++                    ),
++                    ..Default::default()
++                }),
++                ..Default::default()
++            },
++        ];
++
++        let dpi = 144.0;
++        let (w, h, ras, vec, _) = export_pair(&p, dpi, "04-extrude3d");
++        let full = region_diff(w, h, &ras, &vec, (0, 0, w, h));
++        eprintln!(
++            "04-extrude3d: full mae={:.3} over24={:.3}% max={} ras={} vec={}",
++            full.mae, full.pct_over_24, full.max_diff, full.nonwhite_ras, full.nonwhite_vec
++        );
++        assert!(full.nonwhite_ras > 20000, "3-D shapes must render visibly");
++        assert!(full.mae < 0.25, "3-D extruded sides or contour clipped: mae={:.3}, over24={:.3}%", full.mae, full.pct_over_24);
++        assert!(full.pct_over_24 < 0.1, "3-D shape mismatch: over24={:.3}%", full.pct_over_24);
++    }
++
++    #[test]
++    fn vector_matches_raster_on_damaged_jpeg_and_corrupt_placeholder() {
++        let mut p = deck(1);
++        // Valid JPEG header (SOI + APP0 + DQT + SOF0 80x60 + DHT + SOS) followed by truncated garbage scan data.
++        let mut damaged_jpeg = make_two_tone_jpeg(80, 60, b"valid");
++        // Keep valid SOI/APP0/DQT/SOF0/DHT/SOS headers (so decode_headers() succeeds),
++        // then corrupt the SOS scan header component selector so full scan decoding fails.
++        let sos = damaged_jpeg.windows(2).position(|w| w == [0xFF, 0xDA]).expect("SOS");
++        let hdr_len = u16::from_be_bytes([damaged_jpeg[sos + 2], damaged_jpeg[sos + 3]]) as usize;
++        // Point component 0 to nonexistent Huffman table 3 (0x33) inside SOS header.
++        if sos + 6 < damaged_jpeg.len() {
++            damaged_jpeg[sos + 6] = 0x33;
++        }
++        let _ = hdr_len;
++        // Ensure it has valid JPEG magic + SOF header (Krilla accepts header) yet fails full decode.
++        assert!(deckcraft_render::decode_image(&damaged_jpeg).is_none(), "fixture must fail full image decode");
++        let bad_jpg_id = p.add_media("damaged.jpg", "image/jpeg", damaged_jpeg).expect("media");
++        let bad_png_id = p.add_media("corrupt.png", "image/png", b"\x89PNG\r\n\x1a\nCORRUPT".to_vec()).expect("media");
++
++        // Place all three AWAY from the slide origin so missing-transform bugs are caught immediately.
++        Arc::make_mut(&mut p.slides[0]).shapes = vec![
++            Shape {
++                id: ShapeId(9808),
++                xfrm: Some(Xfrm::new(100.0, 140.0, 220.0, 160.0)),
++                kind: ShapeKind::Picture { fill: PictureFill { media: bad_jpg_id, ..Default::default() } },
++                ..Default::default()
++            },
++            Shape {
++                id: ShapeId(9809),
++                xfrm: Some(Xfrm::new(370.0, 180.0, 220.0, 160.0)),
++                kind: ShapeKind::Picture { fill: PictureFill { media: bad_png_id, ..Default::default() } },
++                ..Default::default()
++            },
++            Shape {
++                id: ShapeId(9810),
++                xfrm: Some(Xfrm::new(640.0, 220.0, 220.0, 160.0)),
++                kind: ShapeKind::Picture { fill: PictureFill { media: deckcraft_model::MediaId(999_999), ..Default::default() } },
++                ..Default::default()
++            },
++        ];
++
++        let dpi = 144.0;
++        let (w, h, ras, vec, vec_pdf) = export_pair(&p, dpi, "05-damaged-placeholder");
++        let jpg_roi = region_diff(w, h, &ras, &vec, (190, 270, 650, 610));
++        let png_roi = region_diff(w, h, &ras, &vec, (730, 350, 1190, 690));
++        let full = region_diff(w, h, &ras, &vec, (0, 0, w, h));
++
++        // Verify damaged JPEG was NOT embedded as a DCTDecode XObject.
++        let pdf = hayro_syntax::Pdf::new(vec_pdf).expect("pdf");
++        let res = pdf.pages()[0].raw().get::<Dict<'_>>(b"Resources").expect("resources");
++        let mut dct = 0usize;
++        if let Some(xobjs) = res.get::<Dict<'_>>(b"XObject") {
++            for key in xobjs.keys() {
++                let st = xobjs.get::<Stream<'_>>(&key).expect("stream");
++                if st.filters().iter().any(|f| matches!(f, hayro_syntax::Filter::DctDecode)) {
++                    dct += 1;
++                }
++            }
++        }
++        eprintln!(
++            "05-damaged-placeholder: full mae={:.3} | jpg_roi ras={} vec={} mae={:.3} | png_roi ras={} vec={} mae={:.3} | dct={}",
++            full.mae, jpg_roi.nonwhite_ras, jpg_roi.nonwhite_vec, jpg_roi.mae, png_roi.nonwhite_ras, png_roi.nonwhite_vec, png_roi.mae, dct
++        );
++        assert_eq!(dct, 0, "damaged JPEG must not be passed through as DCTDecode");
++        assert!(jpg_roi.nonwhite_ras > 10000, "raster must draw placeholder for damaged JPEG");
++        assert!(jpg_roi.mae < 0.25, "damaged JPEG placeholder mismatch mae={:.3}", jpg_roi.mae);
++        assert!(png_roi.nonwhite_ras > 10000, "raster must draw placeholder for corrupt PNG");
++        assert!(png_roi.mae < 0.25, "corrupt PNG placeholder misplaced/missing mae={:.3}", png_roi.mae);
++        assert!(full.mae < 0.25, "full slide placeholder mismatch mae={:.3}", full.mae);
++    }
++}
 diff --git a/crates/pdf/src/vector.rs b/crates/pdf/src/vector.rs
 new file mode 100644
-index 0000000..202d2c5
+index 0000000..887091b
 --- /dev/null
 +++ b/crates/pdf/src/vector.rs
-@@ -0,0 +1,556 @@
+@@ -0,0 +1,571 @@
 +//! Vector PDF drawing target (`PdfCanvas`) implementing `deckcraft_render::Canvas` over Krilla.
 +//!
 +//! Shapes, gradients, strokes, tables, charts, ink and text become native PDF vectors and embedded
@@ -509,7 +1488,9 @@ index 0000000..202d2c5
 +            return true;
 +        }
 +        if text.trim().is_empty() {
-+            return true;
++            // Visible runs without source text (such as bullets and auto-numbering) must fall back
++            // to vector glyph outlines rather than being skipped.
++            return !visible;
 +        }
 +        let font = match self.font(&run.face) {
 +            Ok(f) => f,
@@ -606,7 +1587,7 @@ index 0000000..202d2c5
 +            .map(|(gi, g)| {
 +                let next = run.glyphs.get(gi + 1).map_or(g.1 + run.face.advance(g.0) * run.size / run.face.upem.max(1.0), |nx| nx.1);
 +                let range = ranges.get(gi).cloned().unwrap_or(text.len()..text.len());
-+                KrillaGlyph::new(GlyphId::new(g.0), ((next - g.1) / run.size) as f32, 0.0, ((g.2 - y0) / run.size) as f32, 0.0, range, None)
++                KrillaGlyph::new(GlyphId::new(g.0), ((next - g.1) / run.size) as f32, 0.0, ((y0 - g.2) / run.size) as f32, 0.0, range, None)
 +            })
 +            .collect();
 +        self.surface.push_transform(&tf(m * Affine::translate((x0, y0)) * skew));
@@ -625,6 +1606,12 @@ index 0000000..202d2c5
 +        }
 +        let item = pres.media(media)?;
 +        let bytes = item.data.as_slice();
++        // Fully validate the image payload (not just headers) so damaged JPEGs or corrupt files
++        // fall back to the missing-image placeholder just like the raster exporter.
++        if deckcraft_render::decode_image(bytes).is_none() {
++            self.images.insert(media, None);
++            return None;
++        }
 +        let data = Data::from(Arc::clone(&item.data) as Arc<dyn AsRef<[u8]> + Send + Sync>);
 +        let img = if bytes.starts_with(&[0xFF, 0xD8, 0xFF]) {
 +            Image::from_jpeg(data, true).ok()
@@ -758,10 +1745,17 @@ index 0000000..202d2c5
 +    }
 +
 +    fn draw_picture(&mut self, pres: &Presentation, pf: &PictureFill, bounds: Rect, m: Affine, gif_time: Option<f64>) -> bool {
-+        if self.error.is_some() || gif_time.is_some() || pf.adjust != PictureAdjust::default() {
++        if self.error.is_some()
++            || gif_time.is_some()
++            || pf.adjust != PictureAdjust::default()
++            || pf.crop.iter().any(|&c| c > 1e-6)
++        {
 +            return false;
 +        }
 +        let PictureMode::Stretch { fill_rect } = &pf.mode else { return false };
++        if fill_rect.iter().any(|&v| v < -1e-6) {
++            return false;
++        }
 +        let Some(img) = self.cached_media_image(pres, pf.media) else { return false };
 +        let [l, t, r, b] = *fill_rect;
 +        let inner = Rect::new(
@@ -860,10 +1854,10 @@ index 0000000..202d2c5
 +}
 diff --git a/crates/render/src/canvas.rs b/crates/render/src/canvas.rs
 new file mode 100644
-index 0000000..2c30068
+index 0000000..9419cb6
 --- /dev/null
 +++ b/crates/render/src/canvas.rs
-@@ -0,0 +1,441 @@
+@@ -0,0 +1,439 @@
 +//! Backend-agnostic drawing target (`Canvas`) shared by the pixel renderer (`vello_cpu`) and
 +//! vector exporters such as PDF.
 +//!
@@ -1131,9 +2125,7 @@ index 0000000..2c30068
 +                PaintArg::Gradient(g) => ctx.set_paint(g),
 +            },
 +            Self::Vector { canvas, .. } => {
-+                if let Some(p) = to_canvas_paint(&arg) {
-+                    canvas.set_paint(p);
-+                }
++                canvas.set_paint(to_canvas_paint(&arg).unwrap_or(CanvasPaint::Color(Rgba::rgba(0, 0, 0, 0))));
 +            }
 +        }
 +    }
@@ -1583,7 +2575,7 @@ index ad2baa3..f2b1e52 100644
  pub(crate) use stroke::stroke;
  #[cfg(test)]
 diff --git a/crates/render/src/paint.rs b/crates/render/src/paint.rs
-index 74d1112..dc77402 100644
+index 74d1112..abf9d31 100644
 --- a/crates/render/src/paint.rs
 +++ b/crates/render/src/paint.rs
 @@ -8,11 +8,12 @@ use deckcraft_model::{PhType, Presentation};
@@ -1632,7 +2624,7 @@ index 74d1112..dc77402 100644
          }
      }
  }
-@@ -185,11 +199,33 @@ pub fn circle_gradient(focus: [f64; 4], bounds: Rect, tile: Rect) -> peniko::Gra
+@@ -185,11 +199,37 @@ pub fn circle_gradient(focus: [f64; 4], bounds: Rect, tile: Rect) -> peniko::Gra
  
  /// Draw a picture fill into `bounds` (shape-local) honouring crop and stretch/tile modes; an animated
  /// GIF shows its frame at `gif_time` seconds.
@@ -1642,14 +2634,19 @@ index 74d1112..dc77402 100644
 +        return;
 +    }
      let Some(item) = pres.media(pf.media) else {
-         missing(ctx, bounds);
+-        missing(ctx, bounds);
++        missing(ctx, bounds, m);
          return;
      };
 +    if let Some(px) = ctx.pixel_mut() {
 +        picture_pixel(px, item, pf, bounds, m, gif_time);
 +    } else {
 +        ctx.rasterize_local(m.transform_rect_bbox(bounds), |px, px_view| {
-+            picture_pixel(px, item, pf, bounds, px_view * m, gif_time);
++            let pm = px_view * m;
++            px.set_transform(pm);
++            px.push_clip_layer(&kurbo::Shape::to_path(&bounds, 0.1));
++            picture_pixel(px, item, pf, bounds, pm, gif_time);
++            px.pop_layer();
 +        });
 +    }
 +}
@@ -1657,7 +2654,7 @@ index 74d1112..dc77402 100644
 +pub(crate) fn picture_on_px(ctx: &mut RenderContext, pres: &Presentation, pf: &PictureFill, bounds: Rect, m: Affine, gif_time: Option<f64>) {
 +    let Some(item) = pres.media(pf.media) else {
 +        let mut t = Target::Pixel(ctx);
-+        missing(&mut t, bounds);
++        missing(&mut t, bounds, m);
 +        return;
 +    };
 +    picture_pixel(ctx, item, pf, bounds, m, gif_time);
@@ -1667,26 +2664,27 @@ index 74d1112..dc77402 100644
      let px_scale = crate::scale_of(m);
      let dest = match &pf.mode {
          PictureMode::Stretch { fill_rect } => {
-@@ -209,7 +245,8 @@ pub fn picture(ctx: &mut RenderContext, pres: &Presentation, pf: &PictureFill, b
+@@ -209,7 +249,8 @@ pub fn picture(ctx: &mut RenderContext, pres: &Presentation, pf: &PictureFill, b
      let want = (dest.width().abs().max(dest.height().abs()) * px_scale).max(1.0);
      let frame = gif_time.and_then(|t| images::gif_pixmap(&item.data, &pf.adjust, t));
      let Some(pm) = frame.or_else(|| images::decode_for(&item.data, want, &pf.adjust)) else {
 -        missing(ctx, bounds);
 +        let mut t = Target::Pixel(ctx);
-+        missing(&mut t, bounds);
++        missing(&mut t, bounds, m);
          return;
      };
      let (iw, ih) = (pm.width() as f64, pm.height() as f64);
-@@ -323,7 +360,7 @@ fn draw_image(ctx: &mut RenderContext, image: &vello_cpu::Image, iw: f64, ih: f6
+@@ -323,7 +364,8 @@ fn draw_image(ctx: &mut RenderContext, image: &vello_cpu::Image, iw: f64, ih: f6
      }
  }
  
 -fn missing(ctx: &mut RenderContext, b: Rect) {
-+fn missing(ctx: &mut Target, b: Rect) {
++fn missing(ctx: &mut Target, b: Rect, m: Affine) {
++    ctx.set_transform(m);
      ctx.set_paint(peniko::Color::from_rgba8(230, 230, 230, 255));
      ctx.fill_rect(&b);
      ctx.set_paint(peniko::Color::from_rgba8(160, 160, 160, 255));
-@@ -337,7 +374,7 @@ fn missing(ctx: &mut RenderContext, b: Rect) {
+@@ -337,7 +379,7 @@ fn missing(ctx: &mut RenderContext, b: Rect) {
  }
  
  /// The speaker / film glyph on audio and video objects without a poster.
@@ -1695,7 +2693,7 @@ index 74d1112..dc77402 100644
      let s = b.width().min(b.height());
      let c = b.center();
      if video {
-@@ -374,7 +411,7 @@ pub fn media_glyph(ctx: &mut RenderContext, video: bool, b: Rect) {
+@@ -374,7 +416,7 @@ pub fn media_glyph(ctx: &mut RenderContext, video: bool, b: Rect) {
  }
  
  /// A content-type icon drawn in empty picture/chart/table placeholders.
@@ -1879,7 +2877,7 @@ index 9e8df45..11d6d68 100644
      if vals.len() < 2 {
          return;
 diff --git a/crates/render/src/renderer.rs b/crates/render/src/renderer.rs
-index 6975d54..878a987 100644
+index 6975d54..6234813 100644
 --- a/crates/render/src/renderer.rs
 +++ b/crates/render/src/renderer.rs
 @@ -5,7 +5,8 @@ use super::opts::{RenderOpts, ShapeState, SlideFields};
@@ -2159,10 +3157,42 @@ index 6975d54..878a987 100644
          f: &Frame,
          rctx: &Ctx,
          fl: &Fill,
-@@ -601,10 +661,36 @@ impl Renderer {
+@@ -601,10 +661,68 @@ impl Renderer {
          }
      }
  
++    fn shape_effect_bounds(&self, d: &ShapeDraw, reach: f64) -> Rect {
++        let outline_box = d.outline.bounding_box();
++        let base = if outline_box.is_finite() && outline_box.area() > 0.0 {
++            Rect::new(0.0, 0.0, d.w, d.h).union(outline_box)
++        } else {
++            Rect::new(0.0, 0.0, d.w, d.h)
++        };
++        let raw3d = d.effects.as_ref().and_then(|e| e.raw3d.as_deref());
++        let pt = if raw3d.is_some() { self.point_scale(d) } else { 1.0 };
++        let contour_pad = raw3d
++            .and_then(extrude::contour_from_raw)
++            .map_or(0.0, |c| (c.width * pt).abs() + 1.0);
++        let pad = reach + contour_pad;
++        let mut bounds = d.m.transform_rect_bbox(base.inflate(pad, pad));
++        if let Some(raw) = raw3d
++            && let Some(ex) = extrude::from_raw(raw)
++            && let Some(cam) = camera::from_raw(raw)
++            && let Some(turn) = camera::affine(&cam, d.w, d.h)
++            && turn.determinant().abs() > 1e-9
++        {
++            let pre = d.m * turn.inverse();
++            let offset = extrude::back_offset(&cam, ex.depth * pt, d.w, d.h);
++            let delta = pre * offset.to_point() - pre * Point::ZERO;
++            if delta.is_finite() {
++                let front = d.m.transform_rect_bbox(base).inflate(2.0, 2.0);
++                let back = front + delta;
++                bounds = bounds.union(front).union(back);
++            }
++        }
++        bounds
++    }
++
 +    fn draw_shape_body_pixel(&mut self, ctx: &mut RenderContext, d: &ShapeDraw) {
 +        let soft = d.effects.as_ref().and_then(|e| e.soft_edge).filter(|r| *r > 0.0);
 +        if let Some(r) = soft {
@@ -2197,7 +3227,7 @@ index 6975d54..878a987 100644
          f: &Frame,
          rctx: &Ctx,
          s: &Shape,
-@@ -633,24 +719,46 @@ impl Renderer {
+@@ -633,24 +751,46 @@ impl Renderer {
          let empty_ph = s.ph.is_some() && s.text.as_ref().is_none_or(TextBody::is_empty) && !is_pic && !matches!(s.kind, ShapeKind::Media(_));
          let fill = if let Some(t) = st.tint { Some(Fill::solid(deckcraft_model::ColorRef::rgb(t))) } else { fill };
          let d = ShapeDraw { f, rctx, s, st, m, w, h, depth, geo, fades, fill, fill_ph, line, line_ph, effects, fx_ph, outline, is_pic, empty_ph };
@@ -2221,7 +3251,7 @@ index 6975d54..878a987 100644
 +            self.cast_effects(px, &d);
 +            self.draw_shape_body_pixel(px, &d);
 +        } else {
-+            let bounds = m.transform_rect_bbox(Rect::new(0.0, 0.0, w, h).inflate(reach, reach));
++            let bounds = self.shape_effect_bounds(&d, reach);
 +            let has_below = d.effects.as_ref().is_some_and(|e| e.outer_shadow.is_some() || e.glow.is_some() || e.reflection.is_some());
 +            if has_below {
 +                ctx.rasterize_local(bounds, |px, px_view| {
@@ -2261,7 +3291,7 @@ index 6975d54..878a987 100644
          self.draw_text_body(ctx, &d);
      }
  
-@@ -756,7 +864,7 @@ impl Renderer {
+@@ -756,7 +896,7 @@ impl Renderer {
          }
      }
  
@@ -2270,7 +3300,7 @@ index 6975d54..878a987 100644
          let m = d.m;
          let w = d.w;
          let h = d.h;
-@@ -861,7 +969,8 @@ impl Renderer {
+@@ -861,7 +1001,8 @@ impl Renderer {
              for (i, sp) in geo.paths.iter().enumerate().filter(|(i, sp)| sp.fill != FillMode::None && fade(*i).fill > 0.0) {
                  ctx.set_transform(m);
                  ctx.push_layer(Some(&sp.path), Some(peniko::BlendMode::new(mix, peniko::Compose::SrcOver)), None, None, None);
@@ -2280,7 +3310,7 @@ index 6975d54..878a987 100644
                  ctx.pop_layer();
              }
          }
-@@ -899,7 +1008,7 @@ impl Renderer {
+@@ -899,7 +1040,7 @@ impl Renderer {
          }
      }
  
@@ -2289,7 +3319,7 @@ index 6975d54..878a987 100644
          let m = d.m;
          let w = d.w;
          let h = d.h;
-@@ -941,7 +1050,7 @@ impl Renderer {
+@@ -941,7 +1082,7 @@ impl Renderer {
              let line = match see_through {
                  Some(c) => {
                      ctx.set_transform(Affine::IDENTITY);
@@ -2298,7 +3328,7 @@ index 6975d54..878a987 100644
                      std::borrow::Cow::Owned(Line {
                          fill: Some(Fill::solid(deckcraft_model::style::ColorRef::rgb(c.with_alpha(255)))),
                          ..line.clone()
-@@ -1050,7 +1159,7 @@ impl Renderer {
+@@ -1050,7 +1191,7 @@ impl Renderer {
          }
      }
  
@@ -2307,7 +3337,7 @@ index 6975d54..878a987 100644
          let m = d.m;
          let w = d.w;
          let h = d.h;
-@@ -1098,16 +1207,36 @@ impl Renderer {
+@@ -1098,16 +1239,36 @@ impl Renderer {
                      let pad = b.height() * 0.3;
                      self.track(tm, b.inflate(pad, pad));
                  }
@@ -2347,7 +3377,7 @@ index 6975d54..878a987 100644
                  }
              }
          }
-@@ -1153,7 +1282,7 @@ impl Renderer {
+@@ -1153,7 +1314,7 @@ impl Renderer {
                  // shape, recoloured to the shadow colour.
                  Some(pf) => {
                      ctx.push_clip_layer(&silhouette);
@@ -2356,7 +3386,7 @@ index 6975d54..878a987 100644
                      // Drawing the picture leaves its own pixel transform set: back to the shape's,
                      // or the recolouring below covers only part of a large picture's shadow.
                      ctx.set_transform(sm);
-@@ -1186,7 +1315,8 @@ impl Renderer {
+@@ -1186,7 +1347,8 @@ impl Renderer {
                  for sp in geo.paths.iter().filter(|sp| sp.stroke) {
                      let mut path = sp.path.clone();
                      path.apply_affine(o.rel * own);
@@ -2366,7 +3396,7 @@ index 6975d54..878a987 100644
                  }
              }
              ctx.pop_layer();
-@@ -1232,7 +1362,7 @@ impl Renderer {
+@@ -1232,7 +1394,7 @@ impl Renderer {
                  // A picture reflects its pixels (it has no fill of its own).
                  Some(pf) => {
                      ctx.push_clip_layer(&silhouette);
@@ -2375,7 +3405,7 @@ index 6975d54..878a987 100644
                      ctx.pop_layer();
                  }
                  None => {
-@@ -1244,11 +1374,13 @@ impl Renderer {
+@@ -1244,11 +1406,13 @@ impl Renderer {
                          let mut filled_any = false;
                          for sp in geo.paths.iter().filter(|sp| sp.fill != FillMode::None || fill.is_none()) {
                              ctx.set_fill_rule(if sp.even_odd { peniko::Fill::EvenOdd } else { peniko::Fill::NonZero });
@@ -2487,7 +3517,7 @@ index fc1403f..738e92b 100644
          None => ctx.set_paint(color(col, 1.0)),
      };
 diff --git a/crates/render/src/table.rs b/crates/render/src/table.rs
-index 5be9900..dd9e188 100644
+index 5be9900..2cb605a 100644
 --- a/crates/render/src/table.rs
 +++ b/crates/render/src/table.rs
 @@ -8,7 +8,8 @@ use deckcraft_model::text::{Anchor, TextBody, TextDir};
@@ -2514,8 +3544,8 @@ index 5be9900..dd9e188 100644
              crate::preview_empty_bullets(&mut l);
          }
 -        crate::draw_layout(ctx, &l, *rect, m);
-+        let chars = crate::placed::resolved_para_chars(rctx, &tmp, &body, fields);
-+        crate::text_draw::draw_layout_target(ctx, &l, *rect, m, &[], Some(&chars));
++        let chars = ctx.is_vector().then(|| crate::placed::resolved_para_chars(rctx, &tmp, &body, fields));
++        crate::text_draw::draw_layout_target(ctx, &l, *rect, m, &[], chars.as_deref());
          let _ = peniko::Fill::NonZero;
      }
      covered
@@ -2533,7 +3563,7 @@ index d94b646..b76b94d 100644
          }
      }
 diff --git a/crates/render/src/text_draw.rs b/crates/render/src/text_draw.rs
-index 9470a76..ab9b869 100644
+index 9470a76..c4aaad4 100644
 --- a/crates/render/src/text_draw.rs
 +++ b/crates/render/src/text_draw.rs
 @@ -1,3 +1,4 @@
@@ -2541,7 +3571,7 @@ index 9470a76..ab9b869 100644
  use super::geometry::{blur, color, pre_translate, scale_of};
  use super::opts::ParaState;
  use super::{
-@@ -65,8 +66,14 @@ pub(crate) fn glyph(face: &deckcraft_fonts::FontFace, gid: u32) -> Arc<BezPath>
+@@ -65,8 +66,16 @@ pub(crate) fn glyph(face: &deckcraft_fonts::FontFace, gid: u32) -> Arc<BezPath>
  
  /// Draw a text body into shape space `m` within the text rect `opts.rect`.
  pub fn draw_text(ctx: &mut RenderContext, rctx: &Ctx, s: &Shape, body: &TextBody, m: Affine, opts: &Opts) {
@@ -2552,12 +3582,14 @@ index 9470a76..ab9b869 100644
 +pub(crate) fn draw_text_target(ctx: &mut Target, rctx: &Ctx, s: &Shape, body: &TextBody, m: Affine, opts: &Opts) {
      let l = deckcraft_text::layout(rctx, s, body, opts);
 -    draw_layout(ctx, &l, opts.rect, m);
-+    let chars: Vec<Vec<char>> = body.paragraphs.iter().map(|p| p.runs.iter().flat_map(|r| r.content().chars()).collect()).collect();
-+    draw_layout_target(ctx, &l, opts.rect, m, &[], Some(&chars));
++    let chars = ctx.is_vector().then(|| {
++        body.paragraphs.iter().map(|p| p.runs.iter().flat_map(|r| r.content().chars()).collect::<Vec<char>>()).collect::<Vec<_>>()
++    });
++    draw_layout_target(ctx, &l, opts.rect, m, &[], chars.as_deref());
  }
  
  /// Add transient list markers to an editor layout, using the document's own bullet glyphs.
-@@ -111,17 +118,51 @@ pub fn draw_layout(ctx: &mut RenderContext, l: &deckcraft_text::TextLayout, tr:
+@@ -111,17 +120,51 @@ pub fn draw_layout(ctx: &mut RenderContext, l: &deckcraft_text::TextLayout, tr:
  
  /// Draw a laid-out text block with per-paragraph animation states.
  pub fn draw_layout_with(ctx: &mut RenderContext, l: &deckcraft_text::TextLayout, tr: Rect, m: Affine, paras: &[(usize, ParaState)]) {
@@ -2611,7 +3643,7 @@ index 9470a76..ab9b869 100644
      };
      for d in l.decos.iter().filter(|d| d.behind) {
          deco(ctx, d);
-@@ -130,12 +171,30 @@ pub fn draw_layout_with(ctx: &mut RenderContext, l: &deckcraft_text::TextLayout,
+@@ -130,12 +173,30 @@ pub fn draw_layout_with(ctx: &mut RenderContext, l: &deckcraft_text::TextLayout,
      for pass in [TextEffect::Shadow, TextEffect::Glow] {
          for run in &l.runs {
              let ps = para(run.para);
@@ -2644,7 +3676,7 @@ index 9470a76..ab9b869 100644
          if (run.alpha <= 0.0 || run.color.a == 0) && run.outline.is_none() {
              continue;
          }
-@@ -143,14 +202,33 @@ pub fn draw_layout_with(ctx: &mut RenderContext, l: &deckcraft_text::TextLayout,
+@@ -143,14 +204,33 @@ pub fn draw_layout_with(ctx: &mut RenderContext, l: &deckcraft_text::TextLayout,
          if !ps.visible || ps.opacity <= 0.001 {
              continue;
          }
@@ -2681,7 +3713,7 @@ index 9470a76..ab9b869 100644
                  continue;
              };
              let li = lines_of.line_at(run.para, *y);
-@@ -161,7 +239,12 @@ pub fn draw_layout_with(ctx: &mut RenderContext, l: &deckcraft_text::TextLayout,
+@@ -161,7 +241,12 @@ pub fn draw_layout_with(ctx: &mut RenderContext, l: &deckcraft_text::TextLayout,
                  grads.push((li, paint::gradient(&g.shape, stops, bounds, run.alpha * ps.opacity)));
              }
              let fill = grads.iter().find(|(i, _)| *i == li).map(|(_, g)| (g, Affine::translate((-*x, -*y))));
@@ -2695,7 +3727,7 @@ index 9470a76..ab9b869 100644
          }
      }
      for d in l.decos.iter().filter(|d| !d.behind) {
-@@ -182,6 +265,11 @@ pub(crate) fn glyph_place(run: &deckcraft_text::GlyphRun, gid: u32, x: f64, y: f
+@@ -182,6 +267,11 @@ pub(crate) fn glyph_place(run: &deckcraft_text::GlyphRun, gid: u32, x: f64, y: f
  /// Fill an underline, strikethrough or highlight with the current paint and transform: its box,
  /// its dashes, or its zigzag stroked.
  pub(crate) fn fill_deco(ctx: &mut RenderContext, d: &deckcraft_text::Deco) {
@@ -2707,7 +3739,7 @@ index 9470a76..ab9b869 100644
      if let Some((pts, w)) = d.wave() {
          let mut path = BezPath::new();
          for (i, p) in pts.iter().enumerate() {
-@@ -347,13 +435,14 @@ fn text_effect(ctx: &mut RenderContext, run: &deckcraft_text::GlyphRun, which: T
+@@ -347,13 +437,14 @@ fn text_effect(ctx: &mut RenderContext, run: &deckcraft_text::GlyphRun, which: T
  
  /// Draw glyph `gid` of `run` with its origin (on the baseline) mapped by `at`, faded by `opacity`.
  pub(crate) fn draw_glyph(ctx: &mut RenderContext, run: &deckcraft_text::GlyphRun, gid: u32, at: Affine, opacity: f64) {
@@ -2725,7 +3757,7 @@ index 9470a76..ab9b869 100644
      run: &deckcraft_text::GlyphRun,
      gid: u32,
      at: Affine,
-@@ -367,7 +456,12 @@ fn draw_glyph_with(
+@@ -367,7 +458,12 @@ fn draw_glyph_with(
      let k = run.size / run.face.upem.max(1.0);
      // Colour glyphs (emoji) paint their own colours; an outline (text outline effect) still
      // strokes the plain glyph below.
