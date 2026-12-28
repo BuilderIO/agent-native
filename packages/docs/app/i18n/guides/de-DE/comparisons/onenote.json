@@ -581,8 +581,8 @@
       "t": "Zu wenige Berichte"
     },
     "orig:onenote:perf.summary": {
-      "h": "3471cd43be64",
-      "t": "**NoteCraft hat eine sehr lange Notiz eingefügt, ausgeschnitten und den Ausschnitt deutlich schneller rückgängig gemacht als OneNote.**\n\n**NoteCraft hat die gesamte Notiz deutlich schneller geöffnet als AFFiNE.** Der Abstand dürfte bei alltäglichen Notizen kleiner sein als bei diesem Beispiel mit 176,000 Wörtern. Wählen Sie HTML, damit der Tabellentext in NoteCraft erhalten bleibt. Die gespeicherte Notiz war vollständig, aber der Klartext-Export hat alle 1,332 Wörter in ihren Tabellen verloren. Die Exportzeit hier gilt für HTML."
+      "h": "29cb35219ebb",
+      "t": "**NoteCraft hat die gesamte Notiz deutlich schneller geöffnet als AFFiNE.** Der Abstand dürfte bei alltäglichen Notizen kleiner sein als bei diesem Beispiel mit 176,000 Wörtern. Wählen Sie HTML, damit der Tabellentext in NoteCraft erhalten bleibt. Die gespeicherte Notiz war vollständig, aber der Export als Klartext hat alle 1,332 Wörter in ihren Tabellen verloren. Die Exportzeit hier gilt für HTML."
     },
     "orig:onenote:perf.scope": {
       "h": "a56babd31c6b",

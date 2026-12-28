@@ -581,8 +581,8 @@
       "t": "回報太少"
     },
     "orig:onenote:perf.summary": {
-      "h": "3471cd43be64",
-      "t": "**NoteCraft 貼上、剪下並復原剪下一篇很長的筆記，都比 OneNote 快得多。**\n\n**NoteCraft 開啟整篇筆記的速度遠快於 AFFiNE。** 對於日常筆記，差距可能比這篇 176,000 字的範例小。若要在 NoteCraft 中保留表格文字，請選擇 HTML。儲存的筆記是完整的，但純文字匯出遺失了表格中全部 1,332 字。此處的匯出時間是 HTML 的時間。"
+      "h": "29cb35219ebb",
+      "t": "**NoteCraft 開啟整篇筆記的速度遠快於 AFFiNE。** 對於日常筆記，差距可能比這篇 176,000 字的範例小。若要在 NoteCraft 中保留表格文字，請選擇 HTML。儲存的筆記是完整的，但純文字匯出遺失了表格中全部 1,332 字。此處的匯出時間是 HTML 的時間。"
     },
     "orig:onenote:perf.scope": {
       "h": "a56babd31c6b",

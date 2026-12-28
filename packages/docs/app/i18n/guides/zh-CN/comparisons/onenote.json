@@ -581,8 +581,8 @@
       "t": "报告太少"
     },
     "orig:onenote:perf.summary": {
-      "h": "3471cd43be64",
-      "t": "**NoteCraft 粘贴、剪切以及撤销剪切一篇很长的笔记，都比 OneNote 快得多。**\n\n**NoteCraft 打开整篇笔记的速度远快于 AFFiNE。** 对于日常笔记，差距可能比这篇 176,000 词的示例小。如果要在 NoteCraft 中保留表格文字，请选择 HTML。保存的笔记是完整的，但纯文本导出丢失了表格中全部 1,332 个词。此处的导出时间针对 HTML。"
+      "h": "29cb35219ebb",
+      "t": "**NoteCraft 打开整篇笔记的速度远快于 AFFiNE。** 对于日常笔记，差距可能比这篇 176,000 词的示例小。如果要在 NoteCraft 中保留表格文字，请选择 HTML。保存的笔记是完整的，但纯文本导出丢失了表格中全部 1,332 个词。此处的导出时间针对 HTML。"
     },
     "orig:onenote:perf.scope": {
       "h": "a56babd31c6b",
