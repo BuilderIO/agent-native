@@ -4617,7 +4617,7 @@ function ReviewPopoverFrame({
     <div
       ref={ref}
       data-review-popover
-      className="absolute z-[260] overflow-y-auto overflow-x-hidden rounded-popup shadow-elevation-4"
+      className="absolute z-[260] overflow-y-auto overflow-x-hidden rounded-popup bg-popover shadow-elevation-4 ring-1 ring-border"
       style={{
         left: box.left,
         top: box.top,
@@ -4670,7 +4670,7 @@ function DraftComposer({
   return (
     <ReviewPopoverFrame anchor={anchor}>
       <ReviewThreadCardFrame
-        className="w-full"
+        className="w-full border-0 shadow-none"
         title={
           reprompt
             ? t("designEditor.nodeRewrite.composerTitle")
@@ -5005,7 +5005,7 @@ function ReviewThreadPopover({
     <ReviewPopoverFrame anchor={anchor} openedFromPeek={openedFromPeek}>
       <ReviewThreadCardFrame
         ref={cardRef}
-        className="max-h-[inherit] w-full overflow-visible"
+        className="max-h-[inherit] w-full overflow-visible border-0 shadow-none"
         title={t("review.threadTitle")}
         menu={
           <ReviewThreadMenu

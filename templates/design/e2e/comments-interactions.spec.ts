@@ -330,5 +330,22 @@ for (const { width, xPct } of [
       await history.evaluate((element) => element.scrollTop),
     ).toBeGreaterThan(0);
     await expect(reply).toBeInViewport({ ratio: 1 });
+
+    await reply.fill("A longer reply draft.\n".repeat(20));
+    await page.setViewportSize({ width, height: 360 });
+    const frame = card.locator("..");
+    const submit = card.getByRole("button", { name: "Reply", exact: true });
+    await submit.scrollIntoViewIfNeeded();
+    await expect(submit).toBeInViewport({ ratio: 1 });
+    expect(
+      await frame.evaluate(
+        (element) => getComputedStyle(element).backgroundColor,
+      ),
+    ).not.toBe("rgba(0, 0, 0, 0)");
+    expect(
+      await card.evaluate(
+        (element) => getComputedStyle(element).borderBottomWidth,
+      ),
+    ).toBe("0px");
   });
 }
