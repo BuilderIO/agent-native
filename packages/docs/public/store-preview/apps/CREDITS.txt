@@ -3702,3 +3702,7 @@ guides/univer/univer-what-costs-extra.webp
 guides/pdfcraft-review/pdfcraft-forms.mp4
 guides/pdfcraft-review/pdfcraft-forms.webp
   PdfCraft web 0.23.2 with a fictional WorkshopPermit.pdf permit form; captured frame by frame and sped up.
+
+guides/concat-review/concat-join-clips.mp4
+guides/concat-review/concat-join-clips.webp
+  Concat 0.2.15 with synthetic color clips generated for this clip; captured and sped up.
