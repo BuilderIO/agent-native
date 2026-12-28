@@ -20,6 +20,8 @@ export const squoosh: AppGuide = {
   id: "squoosh",
   name: "Squoosh",
   path: "/apps/reviews/squoosh/",
+  quickTake:
+    "Use **Squoosh** for a single image worth tuning by hand. TinyPNG is easier for a whole folder.",
   title: "Squoosh review: Can it replace TinyPNG in 2027?",
   intro:
     "**How small can you shrink a photo** before fine detail breaks up, without uploading it to someone else’s server? And is tuning each image by hand worth giving up TinyPNG’s batch queue?",
@@ -27,7 +29,7 @@ export const squoosh: AppGuide = {
     "Squoosh lets you shrink a photo in your browser and see how much detail you lose before you save it. TinyPNG handles up to 20 pictures per free session.",
   verdict: {
     intro:
-      "**How small can you shrink a photo** before fine detail breaks up, without uploading it to someone else’s server? And is tuning each image by hand worth giving up TinyPNG’s batch queue?",
+      "How much detail will a smaller photo lose? **Squoosh** lets you check the edges against the original before saving.",
     good: [
       "**See what you lose before saving.** Adjust quality and watch for blocky edges. With the settings we chose, TinyPNG made the smallest JPEGs. MAZANOKE was fastest but made the largest.",
       "**Your pictures stay on your computer.** Squoosh reports file sizes to Google Analytics, while TinyPNG can keep uploaded pictures for up to 48 hours.",

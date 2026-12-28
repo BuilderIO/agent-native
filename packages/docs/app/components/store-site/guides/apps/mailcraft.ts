@@ -7,6 +7,8 @@ export const mailcraft: AppGuide = {
   id: "mailcraft",
   name: "MailCraft",
   path: "/apps/reviews/mailcraft/",
+  quickTake:
+    "Check the edition before switching. Outside the Mac, Get opens **MailCraft** in a browser without live mail.",
   title: "MailCraft review 2027: Can it replace Outlook?",
   description:
     "MailCraft is a free mail and calendar app in classic Outlook style, with fast local search. See where it matches Outlook and where it stops.",
@@ -16,7 +18,7 @@ export const mailcraft: AppGuide = {
     "MailCraft pairs classic Outlook’s three-pane layout with fast local search, inbox rules, calendar views and command-line .pst import. **Your employer may block sign-in.** Sign-in, sending and meeting invitations remain unverified on a live work account.",
   verdict: {
     intro:
-      "**MailCraft brings back the classic Outlook layout, free.** The bigger question is whether it handles your everyday inbox, meetings and work account as smoothly as Outlook does.",
+      "**MailCraft** looks like classic Outlook. Your employer’s Microsoft settings may still prevent you from sending mail.",
     good: [
       "**Familiar classic Outlook workspace.** Folders, message list and reading pane sit side by side, you can shrink the ribbon to one row, and Calendar, Contacts and Tasks live in the same window.",
       "**Fast local search.** MailCraft’s desktop app sorted and searched 100,000 made-up messages in under a second on Linux, and its command-line tool imported mail from a test Outlook .pst file (it can’t save a .pst back out).",

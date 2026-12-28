@@ -57,8 +57,8 @@
       "t": "DesignCraft 是製作電子報、雜誌和書籍的免費 InDesign 替代方案。它很適合發佈 PDF，但要分享可編輯的版面就比較麻煩。"
     },
     "rev:designcraft:v.intro": {
-      "h": "ec7c8b677616",
-      "t": "雜誌文章剛好填滿最後一欄。**整篇文章還能完整排進版面嗎**？另一位設計師用 InDesign 重新開啟版面時，會是這樣嗎？"
+      "h": "55df6c2730fd",
+      "t": "一段文字就可能讓一本書超過頁數上限。在 **DesignCraft** 中手動連結文字框能讓您更有掌控力。"
     },
     "rev:designcraft:v.good[0]": {
       "h": "7db000aded2b",
@@ -515,6 +515,10 @@
     "rev:designcraft:story:data-merge.clip.alt": {
       "h": "ba6a834fcc8f",
       "t": "DesignCraft 網頁版開啟 Window、Utilities 和 Data Merge 後顯示 No data source，點擊 Select Data Source 不會開啟檔案選擇器，而是顯示訊息 Pass csv, rows, or bytes from the control channel，然後關閉面板恢復邀請函版面"
+    },
+    "rev:designcraft:quickTake": {
+      "h": "e9f34af098d5",
+      "t": "對於以 PDF 交付的出版品，不妨試試 **DesignCraft** 的預 alpha 版。移交前請先在 InDesign 中檢查 IDML 檔案。"
     }
   }
 }

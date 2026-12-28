@@ -53,8 +53,8 @@
       "t": "Kdenlive es un editor de vídeo gratuito con ruedas de color, monitores de señal y subtítulos. Descubre qué ocurre con una línea de tiempo de Premiere al abrirla allí."
     },
     "rev:kdenlive:v.intro": {
-      "h": "f8adf20dc776",
-      "t": "Editar una entrevista larga lleva días: hay que montar, corregir el color, mezclar y añadir subtítulos. **¿Puede confiarle a Kdenlive un proyecto que no se puede permitir perder**, y qué pasa cuando otra persona necesita abrirlo?"
+      "h": "35b589eb5b74",
+      "t": "Terminar una película en **Kdenlive** es más fácil que entregar a un cliente un proyecto que pueda reabrir en Premiere."
     },
     "rev:kdenlive:v.good[0]": {
       "h": "900e4354a47f",
@@ -643,6 +643,10 @@
     "rev:kdenlive:story:can-kdenlive-do-serious-color-work.clip.alt": {
       "h": "5273dbd57281",
       "t": "En el efecto Lift/Gamma/Gain de Kdenlive, arrastrar la rueda de color Gamma desplaza el clip de vista previa sintético hacia un magenta cálido antes de volver suavemente al neutro"
+    },
+    "rev:kdenlive:quickTake": {
+      "h": "e15c5a663f67",
+      "t": "Prueba **Kdenlive** para películas que montes tú mismo. Reserva tiempo extra de configuración para los subtítulos automáticos."
     }
   }
 }

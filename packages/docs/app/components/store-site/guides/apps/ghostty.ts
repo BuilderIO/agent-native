@@ -7,6 +7,8 @@ export const ghostty: AppGuide = {
   id: "ghostty",
   name: "Ghostty",
   path: "/apps/reviews/ghostty/",
+  quickTake:
+    "Try **Ghostty** for a Mac terminal with a drop-down shortcut. On Linux you’ll need to rebuild pane layouts after reopening.",
   title: "Ghostty review 2027: Can it replace Warp?",
   description:
     "Ghostty is a free terminal with tabs, split panes and search. See how it compares with Warp for everyday commands and team workflows.",
@@ -14,7 +16,7 @@ export const ghostty: AppGuide = {
     "Ghostty is a free terminal that opens straight to your shell, with tabs, panes and search. It leaves the rest to you. **Whether that feels calm or bare depends on how much Warp does for you today.**",
   verdict: {
     intro:
-      "**When a command fails in a long log, how do you find it and pass it on?** Warp offers more help writing commands and sharing the results with teammates.",
+      "**Ghostty** highlights every visible match in a log. Working out which command to try next is up to you.",
     good: [
       "**There’s almost nothing to set up.** You don’t make an account or pay for anything, and you can start before you change a single setting. Tabs, panes and shortcuts follow your system’s habits, so there’s little to learn.",
       "**You can find an error in a long log.** On the Mac, search highlights every visible match and picks out the current one in a different color. Ghostty says the default history limit is 50 MB per terminal.",

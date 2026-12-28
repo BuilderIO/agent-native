@@ -61,8 +61,8 @@
       "t": "PhotoCraft bringt das Layout, die Tastenkürzel und den PSD-Workflow von Photoshop in einen kostenlosen Editor in der frühen Alpha-Phase. Photoshop-Plug-ins, Generatives Füllen und saubere Freistellungen mit einem Klick fehlen jedoch."
     },
     "rev:photocraft:v.intro": {
-      "h": "8b5081f0210a",
-      "t": "**Können Sie einem Kunden eine PSD-Datei zurückgeben**, in der Text, Freisteller und Effekte für eine weitere Überarbeitung bereit sind?"
+      "h": "f416effbd870",
+      "t": "Unsere Überschrift aus **PhotoCraft** blieb in Photoshop mit gleicher Schrift und Laufweite bearbeitbar. Sie rückte auch leicht nach links."
     },
     "rev:photocraft:v.good[0]": {
       "h": "a7d9f876dda5",
@@ -755,6 +755,10 @@
     "rev:photocraft:story:removing-objects.clip.alt": {
       "h": "f8c755c8441d",
       "t": "PhotoCraft Web-Editor mit einem synthetischen Himmelsfoto, bei dem der Fleckreparaturpinsel einen kleinen dunklen Staubfleck aus dem offenen Himmel entfernt und ein Rückgängigmachen das Originalbild mit dem Fleck wiederherstellt"
+    },
+    "rev:photocraft:quickTake": {
+      "h": "d70b745ea29f",
+      "t": "Probiere **PhotoCraft** für persönliche Projekte mit vertrauten Photoshop-Tastenkürzeln. Speichere oft, solange die App in Alpha ist."
     }
   }
 }

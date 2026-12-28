@@ -53,8 +53,8 @@
       "t": "MaterialCraft 通过可用滑块调整并连接的模块来制作可重复平铺的 3D 材质，并渲染出最终图像。看看它无法交给其他应用处理的内容。"
     },
     "rev:materialcraft:v.intro": {
-      "h": "403f68a71d47",
-      "t": "队友喜欢石墙的效果，但希望间距更窄。**他们能自己调整间距吗**，还是你得再发一套纹理？"
+      "h": "2656a87e95fa",
+      "t": "一个滑杆就能缩小 **MaterialCraft** 墙面上的石头。但让同事在 Designer 里仍能编辑这项更改更难。"
     },
     "rev:materialcraft:v.good[0]": {
       "h": "cdd0e17d9cd3",
@@ -427,6 +427,10 @@
     "rev:materialcraft:story:check-the-finish.clip.alt": {
       "h": "6362c5e6a3e8",
       "t": "MaterialCraft 中的 Atomic 示例节点图和 Rounded cube 的 3D 预览。将 Base Color 设为铜色并将 Metalness 调至 1 后，白色立方体会变成带有圆点浮雕的光泽金属铜，3D 视图倾斜以展现边角高光，随后设置恢复为白色表面。"
+    },
+    "rev:materialcraft:quickTake": {
+      "h": "4d02b8374ea5",
+      "t": "无需账号即可在浏览器里分享 **MaterialCraft** 项目。尽早试试细节纹理图案，因为细腻的纹理可能触发错误。"
     }
   }
 }

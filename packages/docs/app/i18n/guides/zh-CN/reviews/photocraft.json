@@ -61,8 +61,8 @@
       "t": "PhotoCraft 将 Photoshop 的布局、快捷键和 PSD 工作流带到一款免费的早期 Alpha 版编辑器中，但不支持 Photoshop 插件、生成式填充或干净利落的一键抠图。"
     },
     "rev:photocraft:v.intro": {
-      "h": "8b5081f0210a",
-      "t": "**您可以将 PSD 文件交给客户吗**，让文字、抠图和效果都准备好，方便进行下一轮修改？"
+      "h": "f416effbd870",
+      "t": "我们在 **PhotoCraft** 中编辑的标题在 Photoshop 中仍可编辑，字体和间距相同，还略微左移。"
     },
     "rev:photocraft:v.good[0]": {
       "h": "a7d9f876dda5",
@@ -755,6 +755,10 @@
     "rev:photocraft:story:removing-objects.clip.alt": {
       "h": "f8c755c8441d",
       "t": "PhotoCraft 网页编辑器中，污点修复画笔将合成天空照片开阔天空中的一小块深色尘斑去除，撤销后恢复带尘斑的原图"
+    },
+    "rev:photocraft:quickTake": {
+      "h": "d70b745ea29f",
+      "t": "用熟悉的 Photoshop 快捷键尝试 **PhotoCraft** 做个人项目。应用处于阿尔法阶段时请经常保存。"
     }
   }
 }

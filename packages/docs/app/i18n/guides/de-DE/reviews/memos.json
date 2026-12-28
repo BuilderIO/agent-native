@@ -53,8 +53,8 @@
       "t": "Memos ist ein privater Stream mit kurzen Notizen, Checklisten, Tabellen und Tags, den Sie auf einem Computer oder Server betreiben. Erfahren Sie, was ein Umzug von Apple Notes bedeutet."
     },
     "rev:memos:v.intro": {
-      "h": "329b036d5b8e",
-      "t": "Wenn Sie Ihren eigenen Notiz-Feed betreiben, sind Sie dafür verantwortlich, **dass jede Notiz verfügbar und gesichert bleibt**. Ihr Apple-Notes-Archiv wird außerdem nicht automatisch importiert, und gemeinsame Checklisten funktionieren anders."
+      "h": "474bff4e5e20",
+      "t": "**Memos** selbst zu hosten bringt deine Notizen unter deine Kontrolle und macht dich für Backups verantwortlich."
     },
     "rev:memos:v.good[0]": {
       "h": "c133f401f7c1",
@@ -555,6 +555,10 @@
     "rev:memos:story:capture-and-platforms.clip.alt": {
       "h": "f607c64f4158",
       "t": "Memos 26.11.3 auf Loopback mit einer fiktiven Weekend-Camping-Packliste-Notiz, bei dem das Öffnen ihrer Details über den Zeitstempel und das Ausklappen von Share die Optionen Copy Link, Share as image und Manage share links ohne erstellten Link zeigt und Home dann zur Zeitleiste zurückkehrt"
+    },
+    "rev:memos:quickTake": {
+      "h": "4ff22562c05d",
+      "t": "Nutze **Memos** für schnelle persönliche Notizen. Behalte gemeinsame Checklisten anderswo, wenn alle Punkte abhaken müssen."
     }
   }
 }

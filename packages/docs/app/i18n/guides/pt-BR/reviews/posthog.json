@@ -53,8 +53,8 @@
       "t": "O PostHog ajuda engenheiros a rastrear uma queda nas inscrições, do gráfico até uma visita gravada, e atribuir um erro a um colega."
     },
     "rev:posthog:v.intro": {
-      "h": "db603d75daf6",
-      "t": "O PostHog reúne análise de produto, gravações de sessões, rastreamento de erros e sinalizadores de recursos em um só lugar. **Quando o número de cadastros cai, ele permite ir do gráfico à gravação de alguém que desistiu?**"
+      "h": "801edeb8fb50",
+      "t": "Um funil mostra onde os cadastros são abandonados. O **PostHog** permite assistir a uma gravação do que aconteceu nessa etapa."
     },
     "rev:posthog:v.good[0]": {
       "h": "9fc986502a5a",
@@ -511,6 +511,10 @@
     "rev:posthog:story:funnels.clip.alt": {
       "h": "64de09c79a2a",
       "t": "O PostHog no Linux mostra um funil de cadastro fictício. De 403 visitantes da página inicial, 42 chegaram à página de cadastro e 21 se cadastraram. O gráfico mostra que 361 visitantes abandonaram na primeira etapa. Selecionar essa etapa abre uma lista de visitantes."
+    },
+    "rev:posthog:quickTake": {
+      "h": "bb34ffd974f2",
+      "t": "Estime os custos do **PostHog** Cloud pela parcela de eventos ligados a usuários conhecidos. Eventos anônimos custam menos."
     }
   }
 }

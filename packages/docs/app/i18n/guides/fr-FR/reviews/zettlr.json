@@ -57,8 +57,8 @@
       "t": "Zettlr est une application d’écriture gratuite et open source pour les articles, les thèses et les livres. Elle regroupe citations, chapitres et notes liées. Avant d’exporter vers Word ou PDF, vérifiez ce qu’elle fait aux noms des notes liées."
     },
     "rev:zettlr:v.intro": {
-      "h": "426e8e1a7827",
-      "t": "Lorsque ces chapitres deviennent un seul document fini, **tout ce que vous avez écrit passe-t-il bien ?** Zettlr conserve un long brouillon dans des fichiers de chapitres séparés, avec des notes et une bibliographie à côté de la page."
+      "h": "0389ebb30f68",
+      "t": "Le nom d’une note liée peut disparaître d’une phrase lorsque **Zettlr** supprime le lien lors de l’export."
     },
     "rev:zettlr:v.good[0]": {
       "h": "d7294135eea2",
@@ -475,6 +475,10 @@
     "orig:typora:st:zettlr-chapters-in-zettlr.credit[0]": {
       "h": "fe8e421e0918",
       "t": "Comment configurer un projet dans Zettlr"
+    },
+    "rev:zettlr:quickTake": {
+      "h": "8c5778df56bd",
+      "t": "Choisissez **Zettlr** pour de longs brouillons avec des citations. Activez la sauvegarde automatique avant de commencer à écrire."
     }
   }
 }

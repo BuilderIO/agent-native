@@ -53,8 +53,8 @@
       "t": "Excalidraw es una pizarra gratuita con aspecto de dibujo a mano que convierte un diagrama de flujo breve en cuadros que puedes mover. Miro ofrece votaciones y un temporizador para talleres en sus planes de pago."
     },
     "rev:excalidraw:v.intro": {
-      "h": "511fe3ff1409",
-      "t": "Cuando termine la sesión de pizarra de hoy, **¿cómo puede mantener el boceto editable** para que su equipo pueda retomarlo la semana que viene?"
+      "h": "cea6daf9f5a2",
+      "t": "¿Puede un compañero editar el PNG que enviaste? En **Excalidraw**, depende de si incrustaste la escena."
     },
     "rev:excalidraw:v.good[0]": {
       "h": "4b5cfbc59391",
@@ -579,6 +579,10 @@
     "rev:excalidraw:method[3][0]": {
       "h": "a5a1bd46d56b",
       "t": "Exportamos el mismo dibujo como PNG y SVG con Embed scene activado y desactivado en la aplicación web autoalojada. Iniciamos Chromium en Linux por separado para cada archivo y lo soltamos en un lienzo vacío. No usamos File > Open. Solo la prueba de Mermaid cuenta para la nota de Compatibilidad."
+    },
+    "rev:excalidraw:quickTake": {
+      "h": "882c939979ab",
+      "t": "Elige **Excalidraw** para bocetos compartidos rápidos. Los talleres gratuitos necesitan otra forma de votar y llevar el tiempo."
     }
   }
 }

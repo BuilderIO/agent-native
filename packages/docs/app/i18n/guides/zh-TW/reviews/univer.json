@@ -57,8 +57,8 @@
       "t": "Univer Sheets 可將免費試算表嵌入自己的網頁應用程式，具備公式、排序、篩選、留言和色彩規則。Excel 檔案、圖表和即時編輯是付費功能，每月 $99 起。"
     },
     "rev:univer:v.intro": {
-      "h": "fd2dbcee1031",
-      "t": "客戶可以在您的網站報價單中調整數量。讓他們**將報價單下載為 Excel 檔案**要花多少錢？"
+      "h": "cc39b110b2e8",
+      "t": "客戶可以在 **Univer Sheets** 免費修改報價單。提供 Excel 下載功能則要額外付費。"
     },
     "rev:univer:v.good[0]": {
       "h": "0b20bb5c386a",
@@ -575,6 +575,10 @@
     "rev:univer:story:what-costs-extra.clip.alt": {
       "h": "a808ac6ffc46",
       "t": "本機 loopback 中的 Univer Sheets 1.6.3 裡選取了一張虛構的 Regional sales 表，右擊 Quick pivot 項會開啟帶推斷出的 Region、Month 和 Sales 欄位免費外掛側邊欄，Update pivot 寫出總計為 Grand Total 3,767 的彙總表，然後復原即回到原表"
+    },
+    "rev:univer:quickTake": {
+      "h": "1041f4a2ed6a",
+      "t": "想在網站嵌入試算表，可以選 **Univer Sheets**。如果客戶需要圖表，記得把付費方案列入預算。"
     }
   }
 }

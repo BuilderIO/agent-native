@@ -53,8 +53,8 @@
       "t": "LibreCAD erstellt 2D-Pläne und Bauteile, die Sie als DXF austauschen und als maßstabsgetreues PDF-Blatt drucken können. Erfahren Sie, wie gut Blätter, Einheiten und Texte beim Hin- und Herwechseln erhalten bleiben."
     },
     "rev:librecad:v.intro": {
-      "h": "f4bbcf337f2c",
-      "t": "Sie verschieben eine Wand im Grundriss und schicken die Zeichnung an Ihren Kunden zurück. **Sind noch alle Pläne vorhanden**, wenn er die Datei in AutoCAD öffnet?"
+      "h": "8abd6930bf6e",
+      "t": "Ein Grundriss aus **LibreCAD** kann korrekt gedruckt werden und in AutoCAD anders aussehen. Prüfe die Beschriftungen vor dem Senden."
     },
     "rev:librecad:v.good[0]": {
       "h": "1d68cf3d45b4",
@@ -571,6 +571,10 @@
     "rev:librecad:story:zoom-to-detail.clip.alt": {
       "h": "308c89b95d4c",
       "t": "LibreCAD-Grundriss eines erfundenen Studios. Window Zoom rahmt die Kücheninsel ein und zeigt ihre 2410-Bemaßung, dann kehrt Auto Zoom zum vollständigen Plan zurück."
+    },
+    "rev:librecad:quickTake": {
+      "h": "b2b5c59e8081",
+      "t": "Nutze **LibreCAD** für ein einzelnes Blatt im Maßstab. Behalte AutoCAD, wenn der Kunde eine DWG zurückbraucht."
     }
   }
 }

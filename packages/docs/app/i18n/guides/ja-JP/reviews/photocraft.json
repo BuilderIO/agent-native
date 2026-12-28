@@ -61,8 +61,8 @@
       "t": "PhotoCraftはPhotoshop風のレイアウト、ショートカット、PSDの作業環境を無料の初期アルファ版エディターで再現しています。Photoshopのプラグインや生成塗りつぶし、ワンクリックでのきれいな切り抜きには対応していません。"
     },
     "rev:photocraft:v.intro": {
-      "h": "8b5081f0210a",
-      "t": "**クライアントにPSDを渡して、テキストや切り抜き、エフェクトを次の修正に備えた状態にできますか**？"
+      "h": "f416effbd870",
+      "t": "私たちが **PhotoCraft** で編集した見出しは、同じフォントと字間でPhotoshopでも編集可能でした。少し左にもずれました。"
     },
     "rev:photocraft:v.good[0]": {
       "h": "a7d9f876dda5",
@@ -755,6 +755,10 @@
     "rev:photocraft:story:removing-objects.clip.alt": {
       "h": "f8c755c8441d",
       "t": "PhotoCraft ウェブエディターで合成した空の写真の開けた空からスポット修復ブラシが小さな暗い塵の斑点を取り除き、元に戻すと斑点のある元の画像に戻ります"
+    },
+    "rev:photocraft:quickTake": {
+      "h": "d70b745ea29f",
+      "t": "慣れたPhotoshopのショートカットで個人プロジェクトを試すなら **PhotoCraft** を。アプリがアルファの間は頻繁に保存してください。"
     }
   }
 }

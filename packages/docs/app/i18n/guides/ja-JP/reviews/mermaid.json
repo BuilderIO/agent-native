@@ -53,8 +53,8 @@
       "t": "Mermaid Live Editor は、テキストをシーケンス図、フローチャート、データベース図に変換します。入力に合わせて図が自動で整列します。手動レイアウトが役立つ場面も紹介します。"
     },
     "rev:mermaid:v.intro": {
-      "h": "0aab623ac335",
-      "t": "フローチャートの途中にステップを追加すると、周りの矢印も動かす必要があるかもしれません。**レイアウトの調整をどこまでMermaidに任せられるでしょうか**？"
+      "h": "4e645bbd5217",
+      "t": "**Mermaid Live Editor** で図を変更するとプレビューがすぐに更新されます。チームのリンクには古い計画が表示されたままです。"
     },
     "rev:mermaid:v.good[0]": {
       "h": "a5b125dc2d1c",
@@ -591,6 +591,10 @@
     "rev:mermaid:story:picture.clip.alt": {
       "h": "de45d73d615c",
       "t": "架空の5ノードのフライトプランフローチャートを表示する Mermaid Live Editor で、Export メニューを開くと SVG の横で Download PNG がハイライトされ、Escape を押すとメニューが閉じてエディターに戻ります"
+    },
+    "rev:mermaid:quickTake": {
+      "h": "1627c9deb353",
+      "t": "テキストとして修正する図には **Mermaid Live Editor** を選んでください。変更のたびに新しいリンクを送りましょう。"
     }
   }
 }

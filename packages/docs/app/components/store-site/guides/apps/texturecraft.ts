@@ -8,6 +8,8 @@ export const texturecraft: AppGuide = {
   id: "texturecraft",
   name: "TextureCraft",
   path: "/apps/reviews/texturecraft/",
+  quickTake:
+    "Start fresh in **TextureCraft** if you want to paint on a flat texture and see each stroke on the model.",
   title:
     "TextureCraft review: A free app for painting 3D models, compared with Substance 3D Painter",
   description:
@@ -18,7 +20,7 @@ export const texturecraft: AppGuide = {
     "TextureCraft puts the tools for painting a new prop in familiar places. **Projects that need their original Painter layers stay in Painter.**",
   verdict: {
     intro:
-      "When you’re halfway through painting a model in Painter, switching to TextureCraft hinges on **keeping your layers and masks editable**.",
+      "**TextureCraft** can use textures exported from Painter. To touch up the original layers, you’ll still need Painter.",
     good: [
       "**You can check your painting as you go.** On Mac, a stroke on the flat texture shows up on the 3D model, so you can catch a misplaced mark early.",
       "**You can build a finish without a brush.** Stack fill layers, masks and edge wear to combine leather, metal and glass across one model.",

@@ -7,6 +7,8 @@ export const comfyui: AppGuide = {
   id: "comfyui",
   name: "ComfyUI",
   path: "/apps/reviews/comfyui/",
+  quickTake:
+    "Choose **ComfyUI** for repeatable work with local models. Midjourney is simpler for trying ideas from a prompt.",
   title: "ComfyUI review: Is it worth leaving Midjourney for in 2027?",
   intro:
     "Once the first product shot looks right, how much setup goes into **repeating the same edit across a catalog**? And can your hardware keep up once you supply the AI models yourself?",
@@ -351,7 +353,7 @@ export const comfyui: AppGuide = {
   ],
   verdict: {
     intro:
-      "Once the first product shot looks right, how much setup goes into **repeating the same edit across a catalog**? And can your hardware keep up once you supply the AI models yourself?",
+      "Need another shot in the same style? **ComfyUI** can save the workflow inside the original PNG.",
     good: [
       "**You can bring your own style.** One user made a comic with a model trained on their own drawings.",
       "**Use one workflow for a whole catalog.** Set the framing or resize once, export the workflow as JSON and automate the rest through ComfyUI’s API.",

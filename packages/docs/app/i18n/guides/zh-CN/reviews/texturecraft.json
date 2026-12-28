@@ -53,8 +53,8 @@
       "t": "TextureCraft 是一款免费开源的 3D 模型绘画应用，布局和 Painter 相似：左侧是材质，中间是模型，右侧是图层。它无法读取 SPP 文件，因此共享的 Painter 项目仍需在 Painter 中打开。"
     },
     "rev:texturecraft:v.intro": {
-      "h": "8b9ecab6fb71",
-      "t": "在 Painter 中途开始给模型上色后，是否改用 TextureCraft，关键在于**图层和蒙版能否继续编辑**。"
+      "h": "d76186bcd725",
+      "t": "**TextureCraft** 能用从 Painter 导出的纹理。要修改原来的图层，还得用 Painter。"
     },
     "rev:texturecraft:v.good[0]": {
       "h": "b3e6ff7d76fc",
@@ -499,6 +499,10 @@
     "rev:texturecraft:story:game-textures.clip.alt": {
       "h": "5ed29f06f67e",
       "t": "在 TextureCraft 中，Budget maps 列出了一个砖纹花瓶及其底座的纹理贴图所需的内存量。选择不带 mip levels 的压缩格式后，总量会从 29.33 MB 降至 7 MB。随后窗口关闭。"
+    },
+    "rev:texturecraft:quickTake": {
+      "h": "1e9a4751ec88",
+      "t": "如果你想在平面纹理上绘制，同时在模型上看到每一笔的效果，可以用 **TextureCraft** 新建项目。"
     }
   }
 }

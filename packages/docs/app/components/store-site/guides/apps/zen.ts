@@ -8,6 +8,8 @@ export const zen: AppGuide = {
   id: "zen",
   name: "Zen",
   path: "/apps/reviews/zen/",
+  quickTake:
+    "Choose **Zen** to give each project its own space. The tabs stay on the side even if you prefer them on top.",
   title: "Zen review 2027: Is it the new Arc?",
   description:
     "Zen groups tabs in spaces like Arc. Zen says its importer skips unpinned tabs.",
@@ -381,7 +383,7 @@ export const zen: AppGuide = {
   ],
   verdict: {
     intro:
-      "**Can Zen bring back the way you worked in Arc’s spaces?** Its release notes and code describe how to bring over folders and pinned tabs. We couldn’t try the import ourselves.\n\nSave your unpinned links separately and look for Firefox versions of your Chrome extensions.",
+      "**Zen** says its importer skips unpinned Arc tabs. We couldn’t verify the transfer, so save those links first.",
     good: [
       "**Every project can have its own space.** Zen says you can keep the tabs, pins and folders for each project together. Zen says each space can have its own container, keeping work and personal sign-ins apart.",
       "**You can peek at a link and keep your place.** Glance opens it in a panel over what you’re reading. In an ordinary tab, hold Shift and click.\n\nIn a pinned tab, links to other sites do it without the shortcut.",

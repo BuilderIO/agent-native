@@ -57,8 +57,8 @@
       "t": "Compositor convient aux personnes qui ont un Mac récent, recherchent un éditeur photo simple et partagent surtout des images terminées. Gardez Photoshop si vous échangez des fichiers PSD avec calques."
     },
     "rev:compositor:v.intro": {
-      "h": "e0c9a210c64f",
-      "t": "Une affiche prête à imprimer aujourd’hui pourrait encore nécessiter **une nouvelle série de retouches dans Photoshop** le mois prochain. Vos couleurs, votre lettrage et vos calques resteront-ils intacts après l’aller-retour ?"
+      "h": "5afb05a95703",
+      "t": "Un titre encore modifiable dans **Compositor** peut devenir des pixels quand vous envoyez l’affiche à Photoshop."
     },
     "rev:compositor:v.good[0]": {
       "h": "62e667f35c5d",
@@ -695,6 +695,10 @@
     "rev:compositor:story:daily-editing.clip.alt": {
       "h": "131851b927e3",
       "t": "Compositor 1.9.5 pour Mac avec une affiche synthétique en calques de dégradé mer et sable, disque solaire et calques de texte de titre WORKSHOP où double-cliquer le titre et taper ATELIER modifie le mot du canevas pendant que le nom du calque reste WORKSHOP, puis annuler restaure WORKSHOP"
+    },
+    "rev:compositor:quickTake": {
+      "h": "99034c589d6d",
+      "t": "Choisissez **Compositor** pour vos visuels sur Apple silicon. Gardez Photoshop pour des clients qui attendent des PSD modifiables."
     }
   }
 }

@@ -7,6 +7,8 @@ export const immich: AppGuide = {
   id: "immich",
   name: "Immich",
   path: "/apps/reviews/immich/",
+  quickTake:
+    "Host your family photos with **Immich**. Its web editor can crop, rotate and flip pictures.",
   title: "Immich review: Can it replace Google Photos in 2027?",
   intro:
     "When one computer backs up the whole family’s phones, **protecting the albums and names** matters as much as saving the photos.",
@@ -19,7 +21,7 @@ export const immich: AppGuide = {
     "The full version puts your originals on a drive you own. You can give each family member a separate library on the same server.",
   verdict: {
     intro:
-      "When one computer backs up the whole family’s phones, **protecting the albums and names** matters as much as saving the photos.",
+      "Backing up family photos alone can leave years of organizing behind. **Immich** needs its database to restore albums and names.",
     good: [
       "**You can find a photo without remembering the date.** On your own server, name a face or search for a scene.",
       "**Add storage without a subscription.** You still pay for the computer, drives and electricity.",

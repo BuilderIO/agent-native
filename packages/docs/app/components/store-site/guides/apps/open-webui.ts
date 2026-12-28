@@ -14,6 +14,8 @@ export const openWebui: AppGuide = {
   id: "open-webui",
   name: "Open WebUI",
   path: "/apps/reviews/open-webui/",
+  quickTake:
+    "Choose **Open WebUI** for local chat. The full edition offers document search that the installed edition leaves out.",
   title: "Open WebUI review 2027: Can it replace ChatGPT?",
   description:
     "Open WebUI runs local or hosted AI models in a free chat interface you control, trading ChatGPT’s built-in search, image tools and hosting for model choice and offline use.",
@@ -21,7 +23,7 @@ export const openWebui: AppGuide = {
     "Leaving OpenAI’s hosted chat puts you in charge of **the computer it runs on, the model you pick and any bill that comes with it**. Web search, image generation and mobile access also depend on how you set it up.",
   verdict: {
     intro:
-      "Leaving OpenAI’s hosted chat puts you in charge of **the computer it runs on, the model you pick and any bill that comes with it**. Web search, image generation and mobile access also depend on how you set it up.",
+      "You can switch models mid-chat in **Open WebUI**. Choosing a hosted model sends your messages to that provider.",
     good: [
       "**You can switch models mid-chat.** The /model command changes which model answers next without starting a new thread.",
       "**You can chat offline.** With a local model your chats stay on your computer; a hosted model still receives what you send it.",

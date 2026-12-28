@@ -53,8 +53,8 @@
       "t": "Shotcut convient aux personnes qui réalisent leurs propres tutoriels, vidéos face caméra et films de famille. Gardez Premiere Pro si l’on vous envoie des projets créés avec ce logiciel ou si vous utilisez plusieurs caméras."
     },
     "rev:shotcut:v.intro": {
-      "h": "7bb33b293200",
-      "t": "Dans Shotcut, vous ouvrez un clip et commencez le montage, sans étape d’importation. Il lui manque certaines fonctions de Premiere Pro. **Vous manqueraient-elles** pour un long projet ou une interview à deux caméras ?"
+      "h": "d90f2076e0d3",
+      "t": "Sur Mac, **Shotcut** a planté quand nous avons quitté avec un projet ouvert. Fermer d’abord le projet a évité le plantage."
     },
     "rev:shotcut:v.good[0]": {
       "h": "8c483f2b854d",
@@ -719,6 +719,10 @@
     "rev:shotcut:story:vertical.clip.alt": {
       "h": "b9e4517790a9",
       "t": "Shotcut dans un projet vertical 9:16 avec un clip large de ballon sur la timeline où changer Position X de Size, Position & Rotate de -545 à -260 centre le ballon dans le cadre vertical, puis restaurer -545 ramène au cadrage initial"
+    },
+    "rev:shotcut:quickTake": {
+      "h": "69af6acb4271",
+      "t": "Choisissez **Shotcut** pour des vidéos que vous terminez vous-même. Gardez Premiere pour passer d’un angle de caméra à l’autre dans un montage multicaméra."
     }
   }
 }

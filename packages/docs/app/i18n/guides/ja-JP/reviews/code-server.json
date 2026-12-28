@@ -53,8 +53,8 @@
       "t": "VS Code (OSS) は、既存のプロジェクトを Agent-Native で開けますが、拡張機能カタログには Microsoft の人気ツールがいくつかありません。"
     },
     "rev:code-server:v.intro": {
-      "h": "3480c402e61e",
-      "t": "**お使いの拡張機能や設定はVS Code (OSS)でも違和感なく動くでしょうか？**"
+      "h": "53b3c743d251",
+      "t": "ショートカットは **VS Code (OSS)** についてこられます。Microsoftの拡張機能の一部は置いていかなければならないかもしれません。"
     },
     "rev:code-server:v.good[0]": {
       "h": "da67e840fbf0",
@@ -911,6 +911,10 @@
     "rev:code-server:story:extensions.clip.alt": {
       "h": "277cf364b4cb",
       "t": "ループバック上の code-server 4.151.0 で合成 pricing.ts ワークスペースを開いた状態で表示し、Extensions サイドバーの @id:python.vscode-pylance 検索が No extensions found を表示し、検索をクリアすると Explorer と pricing.ts に戻ります"
+    },
+    "rev:code-server:quickTake": {
+      "h": "96b80f33c863",
+      "t": "さまざまな機器からアクセスするために **VS Code (OSS)** を自分でホストしてください。訪問者がホストでコマンドを実行できるため、そのアクセスを守ってください。"
     }
   }
 }

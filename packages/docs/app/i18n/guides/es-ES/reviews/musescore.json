@@ -49,8 +49,8 @@
       "t": "MuseScore Studio escribe partituras completas con partes vinculadas que puedes imprimir y exportar gratis, a tamaño de orquesta. Mira qué sobrevive a un traslado desde Sibelius y dónde se desplaza el diseño."
     },
     "rev:musescore:v.intro": {
-      "h": "7246e88e8739",
-      "t": "Con MuseScore Studio, puede escribir una melodía, escucharla y preparar una parte para cada intérprete. Antes de dejar Sibelius por esta opción, descubra **qué pasaría con sus partituras antiguas y con los cambios de página en los que confían sus intérpretes**."
+      "h": "93b9e4b35f76",
+      "t": "Exporta MusicXML antes de perder el acceso a Sibelius Artist o Ultimate. **MuseScore Studio** no puede abrir directamente archivos .sib."
     },
     "rev:musescore:v.good[0]": {
       "h": "537daeb7d7a4",
@@ -451,6 +451,10 @@
     "rev:musescore:story:notation-and-parts.clip.alt": {
       "h": "068622363608",
       "t": "MuseScore Studio muestra una partitura de cuerda ficticia de cuatro partes donde abrir File y Export muestra el diálogo de exportación con casillas para Main score y las partes, y luego Cancel vuelve a la partitura en reposo"
+    },
+    "rev:musescore:quickTake": {
+      "h": "e57d8c2e23bf",
+      "t": "Escribe partituras orquestales completas gratis en **MuseScore Studio**. Reserva tiempo para colocar tú mismo los cambios de página en los silencios."
     }
   }
 }

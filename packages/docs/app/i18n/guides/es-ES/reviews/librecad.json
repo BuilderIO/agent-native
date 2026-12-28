@@ -53,8 +53,8 @@
       "t": "LibreCAD permite dibujar planos y piezas en 2D para intercambiarlos como DXF e imprimirlos en una hoja PDF a escala. Descubre cómo conserva las hojas, las unidades y el texto al guardar y volver a abrir los archivos."
     },
     "rev:librecad:v.intro": {
-      "h": "f4bbcf337f2c",
-      "t": "Mueve una pared en un plano y devuelve el dibujo al cliente. **¿Seguirán estando todas las láminas** cuando lo abra en AutoCAD?"
+      "h": "8abd6930bf6e",
+      "t": "Un plano de **LibreCAD** puede imprimirse correctamente y verse distinto en AutoCAD. Revisa las etiquetas antes de enviarlo."
     },
     "rev:librecad:v.good[0]": {
       "h": "1d68cf3d45b4",
@@ -571,6 +571,10 @@
     "rev:librecad:story:zoom-to-detail.clip.alt": {
       "h": "308c89b95d4c",
       "t": "Plano de planta de LibreCAD de un estudio inventado. Window Zoom encuadra la isla de cocina y muestra su cota 2410, y luego Auto Zoom vuelve al plano completo."
+    },
+    "rev:librecad:quickTake": {
+      "h": "b2b5c59e8081",
+      "t": "Usa **LibreCAD** para una sola hoja dibujada a escala. Quédate con AutoCAD si el cliente necesita un DWG de vuelta."
     }
   }
 }

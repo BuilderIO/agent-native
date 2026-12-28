@@ -49,8 +49,8 @@
       "t": "Super Productivity 是免費的待辦清單，內建計時器和每日規劃工具，會加總預估時間，適合按小時規劃工作的人。它適合一個人在一台電腦上使用；如果您整天用手機新增任務或與人共用專案，Todoist 會更合適。"
     },
     "rev:super-productivity:v.intro": {
-      "h": "c805d19e7595",
-      "t": "比較預計工時和實際花費的時間，可以看出工作日的時間都用在哪裡。**更仔細檢視一天的工作，值得比簡單列出截止日期多花心力嗎？**"
+      "h": "be4f95404cb1",
+      "t": "如果把時間估時留空，一個下午的工作就可能從 **Super Productivity** 的每日合計中消失。"
     },
     "rev:super-productivity:v.good[0]": {
       "h": "8fd6c051f0d3",
@@ -511,6 +511,10 @@
     "rev:super-productivity:story:use-on-a-phone.b[3].img[0].detail": {
       "h": "35e2c7a24f86",
       "t": "手機截圖"
+    },
+    "rev:super-productivity:quickTake": {
+      "h": "c961dd2715f8",
+      "t": "需要手機同步，請從開發者處取得 **Super Productivity**。Agent-Native 版本只把任務留在一台電腦上。"
     }
   }
 }

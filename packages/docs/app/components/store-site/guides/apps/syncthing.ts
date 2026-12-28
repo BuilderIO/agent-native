@@ -8,6 +8,8 @@ export const syncthing: AppGuide = {
   name: "Syncthing",
   path: "/apps/reviews/syncthing/",
   opensWithClip: true,
+  quickTake:
+    "Enable versioning in **Syncthing** if you want a way back from an accidental deletion. Deletions sync too.",
   title: "Syncthing review 2027: Can it replace Dropbox?",
   description:
     "Syncthing keeps folders in sync between your own devices for free. Both devices need to be online together, and there’s no Dropbox-style link to send a client.",
@@ -359,7 +361,7 @@ export const syncthing: AppGuide = {
   ],
   verdict: {
     intro:
-      "**Can you leave Dropbox and still get at your files when your computers are off?** Keep Dropbox if clients need to open a link in a browser.",
+      "Shut your laptop too soon and your desktop may keep yesterday’s draft. **Syncthing** needs both computers online together.",
     good: [
       "**Your files stay local.** Each device keeps its own copy. You can edit files offline and sync later.",
       "**You supply the storage.** Syncthing is free and needs no account. Your drives set the limit, and Syncthing says the files are encrypted in transit.",

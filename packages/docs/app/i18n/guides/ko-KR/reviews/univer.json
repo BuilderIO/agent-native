@@ -57,8 +57,8 @@
       "t": "Univer Sheets는 수식, 정렬, 필터링, 댓글, 색상 규칙을 지원하는 무료 스프레드시트를 웹 앱에 넣을 수 있게 해줍니다. Excel 파일, 차트, 실시간 편집은 유료 기능이며 월 $99부터 시작합니다."
     },
     "rev:univer:v.intro": {
-      "h": "fd2dbcee1031",
-      "t": "고객이 웹사이트에서 견적 수량을 조정할 수 있습니다. 고객이 **견적을 Excel 파일로 다운로드**하도록 하려면 비용이 얼마나 들까요?"
+      "h": "cc39b110b2e8",
+      "t": "**Univer Sheets**에서 고객이 견적서를 수정하는 건 무료입니다. Excel 다운로드 기능을 제공하려면 비용이 듭니다."
     },
     "rev:univer:v.good[0]": {
       "h": "0b20bb5c386a",
@@ -575,6 +575,10 @@
     "rev:univer:story:what-costs-extra.clip.alt": {
       "h": "a808ac6ffc46",
       "t": "루프백의 Univer Sheets 1.6.3에서 가상의 Regional sales 표가 선택되어 있고 마우스 오른쪽 버튼의 Quick pivot 항목이 추론된 Region, Month, Sales 필드가 있는 무료 애드온 사이드바를 열며, Update pivot이 Grand Total 3,767 합계 시트를 쓰고, 실행 취소하면 원래 시트로 돌아갑니다"
+    },
+    "rev:univer:quickTake": {
+      "h": "1041f4a2ed6a",
+      "t": "웹사이트에 스프레드시트를 넣으려면 **Univer Sheets**를 선택하세요. 고객에게 차트가 필요하다면 유료 요금제 비용도 고려하세요."
     }
   }
 }

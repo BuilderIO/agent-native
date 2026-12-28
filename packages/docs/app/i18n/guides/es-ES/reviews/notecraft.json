@@ -57,8 +57,8 @@
       "t": "La aplicación de escritorio de NoteCraft guarda las notas en carpetas normales. Probamos a trasladar cinco blocs de notas de OneNote y comprobamos qué pasaba con las imágenes, la escritura a mano y las fechas de las páginas."
     },
     "rev:notecraft:v.intro": {
-      "h": "da72f21762ab",
-      "t": "NoteCraft te permite colocar texto, imágenes y bocetos en cualquier parte de una página del cuaderno. ¿Puedes **guardar una copia que puedas leer fuera de la app**?"
+      "h": "714162796d63",
+      "t": "Los resaltados en la línea equivocada pueden cambiar el significado de una nota. Revisa las marcas del lápiz tras importar a **NoteCraft**."
     },
     "rev:notecraft:v.good[0]": {
       "h": "113f639b5453",
@@ -387,6 +387,10 @@
     "rev:notecraft:story:searching-in-notecraft.img[1].detail": {
       "h": "3c8b445822ff",
       "t": "Coincidencia de texto impreso"
+    },
+    "rev:notecraft:quickTake": {
+      "h": "bf5e2c16bdff",
+      "t": "Elige **NoteCraft** para notas personales en carpetas de escritorio. Guarda un cuaderno compartido en otro lugar."
     }
   }
 }

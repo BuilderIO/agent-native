@@ -53,8 +53,8 @@
       "t": "직접 튜토리얼, 토킹헤드 영상, 가족 영상을 만드는 분에게 Shotcut이 잘 맞습니다. 다른 사람이 Premiere Pro 프로젝트를 보내거나 여러 대의 카메라를 사용한다면 Premiere Pro를 계속 사용하세요."
     },
     "rev:shotcut:v.intro": {
-      "h": "7bb33b293200",
-      "t": "Shotcut에서는 클립을 열고 가져오기 과정 없이 바로 편집을 시작합니다. Premiere Pro의 일부 기능은 빠져 있습니다. 긴 프로젝트나 카메라 두 대로 촬영한 인터뷰에서 **그 기능이 그리울까요**?"
+      "h": "d90f2076e0d3",
+      "t": "Mac에서 프로젝트가 열린 채 종료하면 **Shotcut**이 충돌했습니다. 프로젝트를 먼저 닫으면 충돌을 피할 수 있었습니다."
     },
     "rev:shotcut:v.good[0]": {
       "h": "8c483f2b854d",
@@ -719,6 +719,10 @@
     "rev:shotcut:story:vertical.clip.alt": {
       "h": "b9e4517790a9",
       "t": "9:16 세로 프로젝트의 Shotcut에서 타임라인에 와이드 풍선 클립이 있고, Size, Position & Rotate의 Position X를 -545에서 -260으로 바꾸면 풍선이 세로 프레임 중앙에 오며, -545로 복원하면 시작 프레이밍으로 돌아갑니다"
+    },
+    "rev:shotcut:quickTake": {
+      "h": "69af6acb4271",
+      "t": "직접 끝내는 영상에는 **Shotcut**을 선택하세요. 멀티카메라 편집에서 카메라 각도를 전환하는 작업은 Premiere에 맡기세요."
     }
   }
 }

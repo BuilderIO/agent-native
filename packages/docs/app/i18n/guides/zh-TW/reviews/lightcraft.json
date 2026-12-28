@@ -57,8 +57,8 @@
       "t": "LightCraft 的版面和 Lightroom 很熟悉。我們測試的網頁版在匯出大型 RAW 檔時會當機，因此目前暫停提供 Get。"
     },
     "rev:lightcraft:v.intro": {
-      "h": "c7115694f7b2",
-      "t": "把一組照片從 Lightroom 搬出來，不只是要能開啟 RAW 檔案。您還需要**一致的色彩和原尺寸匯出檔**交給客戶。"
+      "h": "a1eff1c18d05",
+      "t": "如果 Lightroom 預設依賴某個 Adobe 設定檔，它在 **LightCraft** 裡可能產生不同的顏色。"
     },
     "rev:lightcraft:v.good[0]": {
       "h": "ef3a42ccd28d",
@@ -867,6 +867,10 @@
     "rev:lightcraft:story:develop-and-export.b[8].img[0].detail": {
       "h": "4ce2a4a515e5",
       "t": "圖庫備份"
+    },
+    "rev:lightcraft:quickTake": {
+      "h": "e60e07263823",
+      "t": "**LightCraft** 的取得已暫停，因為大型 RAW 匯出讓 alpha 版當機了。我們的測試裡，小批量執行正常。"
     }
   }
 }

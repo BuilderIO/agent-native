@@ -53,8 +53,8 @@
       "t": "Agent-Native Mail führt mehrere Gmail-Konten in einem tastaturorientierten Posteingang mit einer einzigen Suche über alle zusammen. Sieh dir an, was die App neben Gmail leistet."
     },
     "rev:mail:v.intro": {
-      "h": "b2299bd97106",
-      "t": "Gmail verteilt mehrere Konten auf einem Computer auf separate Tabs und lässt viele Tastenkürzel standardmäßig deaktiviert. **Kann ein tastaturorientierter Posteingang mehrere Gmail-Konten gleichzeitig bewältigen, oder verlässt du dich weiterhin auf Gmail daneben?**"
+      "h": "923274ca1ed6",
+      "t": "**Agent-Native Mail** bringt deine Gmail-Konten auf deinem Computer zusammen. Für Handy-Benachrichtigungen brauchst du weiterhin Gmail."
     },
     "rev:mail:v.good[0]": {
       "h": "d01a08b8a55b",
@@ -423,6 +423,10 @@
     "rev:mail:story:keyboard-triage.clip.alt": {
       "h": "40b6883c2cf5",
       "t": "Posteingang von Agent-Native Mail mit einem fiktiven Konto, in dem die Taste j per Tastatur nach unten durch den Posteingang bewegt, die Taste h das Menü Remind me mit hervorgehobener nächster Woche öffnet und Escape das Menü zurück zum Posteingang schließt"
+    },
+    "rev:mail:quickTake": {
+      "h": "d49155e367fa",
+      "t": "Versuche **Agent-Native Mail** für Kurzbefehle über alle Postfächer hinweg. Diese Alpha-Version braucht eine Internetverbindung."
     }
   }
 }

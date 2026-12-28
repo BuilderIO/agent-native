@@ -53,8 +53,8 @@
       "t": "drawDB 是一款免费开源的数据库设计工具，可在浏览器中使用，无需注册账号。免费绘制的图表保存在单个浏览器中，与同事实时协作编辑则需要额外付费。"
     },
     "rev:drawdb:v.intro": {
-      "h": "6d39d4f55021",
-      "t": "你画好了数据库草图，同事想和你一起编辑。**共同编辑同一张图表要花多少钱？**"
+      "h": "55f0f27a0f14",
+      "t": "架构在 **drawDB** 中看起来没问题，再导出回 DBML 时却可能丢失细节。"
     },
     "rev:drawdb:v.good[0]": {
       "h": "bd75aef4afa1",
@@ -595,6 +595,10 @@
     "rev:drawdb:story:type-or-click.clip.alt": {
       "h": "8c9fdff7cb34",
       "t": "drawDB 编辑器里 authors 和 books 的 DBML 在两张表图旁，输入 loans 表块会实时添加 loans 卡片及其指向 books 的外键，然后撤销恢复两张表图"
+    },
+    "rev:drawdb:quickTake": {
+      "h": "fb92353ba208",
+      "t": "无需账号即可在 **drawDB** 中绘制草图。切换浏览器前，请先下载一份项目副本。"
     }
   }
 }

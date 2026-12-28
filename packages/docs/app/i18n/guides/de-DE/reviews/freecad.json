@@ -53,8 +53,8 @@
       "t": "FreeCAD ist eine kostenlose CAD-App mit offenem Quellcode für neue Bauteile, Baugruppen und Fräsarbeiten. Ein Bauteil aus SOLIDWORKS von einem Kunden zu öffnen, ist schwieriger. Fragen Sie deshalb zuerst nach einer STEP-Datei."
     },
     "rev:freecad:v.intro": {
-      "h": "86d5b6f1b139",
-      "t": "Ein Lieferant bittet dich, ein Befestigungsloch um ein paar Millimeter zu verschieben. Kannst du **die ursprüngliche Skizze bearbeiten**, oder musst du das Teil neu aufbauen?"
+      "h": "98ac0354ce94",
+      "t": "Bitte deinen Lieferanten um eine STEP-Kopie. **FreeCAD** konnte die originalen SOLIDWORKS-Teile, die wir probiert haben, nicht öffnen."
     },
     "rev:freecad:v.good[0]": {
       "h": "f0267045b825",
@@ -591,6 +591,10 @@
     "rev:freecad:story:moving-assembly.clip.alt": {
       "h": "e567ed1ac76f",
       "t": "Zwei Schrauben heben sich in der Explosionsansicht von FreeCAD aus einer Platte heraus."
+    },
+    "rev:freecad:quickTake": {
+      "h": "034a5eff2844",
+      "t": "Wähle **FreeCAD** für Teile, die du in mehreren Größen fertigst. Eine Tabelle kann die Dicke für jede Version einstellen."
     }
   }
 }

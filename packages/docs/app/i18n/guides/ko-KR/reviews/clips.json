@@ -53,8 +53,8 @@
       "t": "Agent-Native Clips를 사용하면 화면 녹화를 무료로 잘라낼 수 있습니다. 직접 저장소를 설정할 만한 경우와 Loom을 계속 사용하는 편이 나은 경우를 알아보세요."
     },
     "rev:clips:v.intro": {
-      "h": "de7b3595640d",
-      "t": "화면을 녹화하고, 시작 부분의 어색한 장면을 잘라낸 뒤 링크를 보내세요. 저희가 만든 Agent-Native Clips는 Loom과 달리 자르기나 비밀번호 설정에 요금을 받지 않습니다. 그러면 **직접 챙겨야 하는 일은 무엇일까요**?"
+      "h": "94ad24eead01",
+      "t": "**Agent-Native Clips**에서는 트리밍을 되돌릴 수 있습니다. 녹화하기 전에 누가 볼 수 있는지 정해두는 편이 좋습니다."
     },
     "rev:clips:v.good[0]": {
       "h": "010ff3e107ae",
@@ -415,6 +415,10 @@
     "rev:clips:story:comments.clip.alt": {
       "h": "8832efe9f6f5",
       "t": "Agent-Native Clips에서 가상 Juniper Supply 워크스루가 시작 지점에서 일시 정지된 모습입니다. 0:08 댓글 타임스탬프를 클릭하면 플레이어가 타임라인에 댓글이 강조 표시된 상태로 Delivery and settings로 바로 이동하고, 되감으면 시작 지점으로 돌아갑니다."
+    },
+    "rev:clips:quickTake": {
+      "h": "0ae7ec90c185",
+      "t": "**Agent-Native Clips**에서 녹화하기 전에 공유를 확인하세요. 새 녹화는 기본적으로 공개됩니다."
     }
   }
 }

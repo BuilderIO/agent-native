@@ -53,8 +53,8 @@
       "t": "LibreCAD 可繪製 2D 平面圖和零件圖，方便您以 DXF 格式交換，並列印成符合比例的 PDF 圖紙。看看圖紙、單位和文字在來回轉檔後是否能正確保留。"
     },
     "rev:librecad:v.intro": {
-      "h": "f4bbcf337f2c",
-      "t": "您在平面圖中移動一面牆，再把圖檔傳回客戶手上。**他們用 AutoCAD 開啟時，每張圖紙都還在嗎？**"
+      "h": "8abd6930bf6e",
+      "t": "**LibreCAD** 的平面圖可能列印正確，卻在 AutoCAD 裡看起來不同。傳送前請檢查標籤。"
     },
     "rev:librecad:v.good[0]": {
       "h": "1d68cf3d45b4",
@@ -571,6 +571,10 @@
     "rev:librecad:story:zoom-to-detail.clip.alt": {
       "h": "308c89b95d4c",
       "t": "LibreCAD 的虛構工作室平面圖。Window Zoom 框住廚房中島，顯示其 2410 標註，然後 Auto Zoom 回到完整平面圖。"
+    },
+    "rev:librecad:quickTake": {
+      "h": "b2b5c59e8081",
+      "t": "單張按比例繪製的圖紙請用 **LibreCAD**。若客戶需要 DWG 檔案，則保留 AutoCAD。"
     }
   }
 }

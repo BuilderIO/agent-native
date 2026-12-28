@@ -57,8 +57,8 @@
       "t": "OpenClaw führt einen KI-Assistenten auf einem Computer aus, den Sie verwalten. Welche Edition Sie wählen, entscheidet darüber, ob er nach einem Zeitplan arbeiten kann."
     },
     "rev:openclaw:v.intro": {
-      "h": "fa548ce36e1f",
-      "t": "Wenn morgens schon ein Bericht auf einen Assistenten warten soll, überlegen Sie, **was passiert, während Ihr Laptop im Ruhezustand ist**. Wenn Sie OpenClaw selbst betreiben, sind Sie außerdem für Modellkosten, Berechtigungen und die Version mit Zeitplänen verantwortlich."
+      "h": "d1f94eb4f88d",
+      "t": "Berichte über Nacht brauchen einen Computer, der wach bleibt. Die Agent-Native-Edition von **OpenClaw** deaktiviert Zeitplanung vollständig."
     },
     "rev:openclaw:v.good[0]": {
       "h": "0b5ad8bb01c5",
@@ -687,6 +687,10 @@
     "rev:openclaw:story:browser-and-models.b[3].img[0].detail": {
       "h": "f873c1e1b69c",
       "t": "Modelleinstellungen"
+    },
+    "rev:openclaw:quickTake": {
+      "h": "01473202b838",
+      "t": "Wähle **OpenClaw**, wenn du lesen und bearbeiten willst, was dein Assistent sich in gewöhnlichen Dateien merkt."
     }
   }
 }

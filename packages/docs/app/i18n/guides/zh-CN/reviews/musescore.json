@@ -49,8 +49,8 @@
       "t": "MuseScore Studio 可以免费编写带关联分谱的完整总谱，可按管弦乐尺寸打印和导出。看看从 Sibelius 迁移后什么能保留下来、布局会在哪里变化。"
     },
     "rev:musescore:v.intro": {
-      "h": "7246e88e8739",
-      "t": "使用 MuseScore Studio，您可以输入旋律、试听效果，并为每位演奏者打印分谱。在从 Sibelius 转用它之前，请先了解**旧乐谱和演奏者依赖的翻页位置会如何处理**。"
+      "h": "93b9e4b35f76",
+      "t": "在失去 Sibelius Artist 或 Ultimate 的访问权限之前先导出 MusicXML。**MuseScore Studio** 无法直接打开 .sib 文件。"
     },
     "rev:musescore:v.good[0]": {
       "h": "537daeb7d7a4",
@@ -451,6 +451,10 @@
     "rev:musescore:story:notation-and-parts.clip.alt": {
       "h": "068622363608",
       "t": "MuseScore Studio 显示一份虚构的四声部弦乐乐谱，打开 File 和 Export 会显示带有 Main score 和各声部复选框的导出对话框，然后 Cancel 回到静止的乐谱"
+    },
+    "rev:musescore:quickTake": {
+      "h": "e57d8c2e23bf",
+      "t": "在 **MuseScore Studio** 中免费编写完整的管弦乐乐谱。留出时间自行在休止处设置翻页位置。"
     }
   }
 }

@@ -7,6 +7,8 @@ export const opendaw: AppGuide = {
   name: "openDAW",
   path: "/apps/reviews/opendaw/",
   opensWithClip: true,
+  quickTake:
+    "Try **openDAW** for its built-in instruments. Bring parts that rely on VST plug-ins over as audio.",
   title:
     "openDAW review: Can a free browser studio replace Ableton Live in 2027?",
   description:
@@ -19,7 +21,7 @@ export const opendaw: AppGuide = {
   slides: [],
   verdict: {
     intro:
-      "Open openDAW in a browser and you can have drums, a bass line and keys going without buying a single sound. It gets a harder test **when you want to record a singer or use a synth you already own**.",
+      "Ready to sing over your beat? **openDAW** records vocals on the website, but the installed edition can’t access your microphone.",
     good: [
       "**Built-in instruments are free.** Drums, synths and effects come included with no extra installs or licenses.",
       "**You can use it on almost any computer.** The website opens in a browser, so you and a bandmate can use the same studio on different machines.",

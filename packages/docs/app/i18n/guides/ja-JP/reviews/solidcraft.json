@@ -53,8 +53,8 @@
       "t": "SolidCraftは、プリント用の部品を作るための無料のオープンソース3D設計アプリです。ネイティブのアセンブリを編集したり、加工を計画したりする必要がある場合は、SOLIDWORKSを選びましょう。"
     },
     "rev:solidcraft:v.intro": {
-      "h": "4eba2327acb1",
-      "t": "SolidCraftなら、部品をスケッチして寸法を調整し、印刷できる状態にできます。ただし、SOLIDWORKSで作成した設計では、**どこまで変更できる**のでしょうか？"
+      "h": "702d71c94622",
+      "t": "STEPファイルはSOLIDWORKSパーツの形状を**SolidCraft**へ持ち込みますが、元のスケッチは残されません。"
     },
     "rev:solidcraft:v.good[0]": {
       "h": "ad3aebbeb887",
@@ -603,6 +603,10 @@
     "rev:solidcraft:story:inspect-a-section.clip.alt": {
       "h": "c2f9cf3ad4cd",
       "t": "組み込みの Sample Plate パーツを表示する SolidCraft で、25 mm の Section Analysis を開くと中央ボスの穴と両側の穴を通るハッチング付き断面が切り取られ、すべての穴が貫通して見え、セクションを閉じると元のソリッドなプレートに戻ります"
+    },
+    "rev:solidcraft:quickTake": {
+      "h": "16341e257613",
+      "t": "スライサーへ送るパーツには**SolidCraft**を使い、直接接続にはデスクトップアプリを選んでください。"
     }
   }
 }

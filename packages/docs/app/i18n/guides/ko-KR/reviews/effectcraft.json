@@ -53,8 +53,8 @@
       "t": "EffectCraft에서는 레이어, 키프레임, 그래프 편집기를 무료로 사용할 수 있습니다. 타이틀과 투명 배경 내보내기를 어떻게 처리하는지 확인해 보세요."
     },
     "rev:effectcraft:v.intro": {
-      "h": "1b9e7a5416a8",
-      "t": "고객이 작년에 애니메이션을 넣은 제목에서 단어 하나를 바꿔 달라고 합니다. 그때 EffectCraft로 옮겼다면 **이전 프로젝트와 내일까지 마감인 영상은 어떻게 될까요**?"
+      "h": "fe1ce00a56f3",
+      "t": "**EffectCraft**에서 다시 연결한 클립이 After Effects에서 컬러바로 나타날 수 있습니다. 소스를 프로젝트 옆에 두니 도움이 됐습니다."
     },
     "rev:effectcraft:v.good[0]": {
       "h": "0abf1fad152a",
@@ -519,6 +519,10 @@
     "rev:effectcraft:story:title-over-video.clip.alt": {
       "h": "03702415ce75",
       "t": "EffectCraft에 북극 노르웨이에 관한 영상이 열려 있다. 눈 덮인 강 위로 Arctic Norway라는 글자가 한 글자씩 나타나고, 아래에는 더 작은 문장이 서서히 나타나며, 이후 재생 헤드가 처음 위치로 돌아온다."
+    },
+    "rev:effectcraft:quickTake": {
+      "h": "f2ca4499d565",
+      "t": "**EffectCraft** 웹판은 애니메이션 제목에 쓸 수 있습니다. MP4 내보내기가 실패했으니 ProRes 파일 자리를 마련하세요."
     }
   }
 }

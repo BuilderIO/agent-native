@@ -20,6 +20,8 @@ export const cadcraft: AppGuide = {
   id: "cadcraft",
   name: "CADCraft",
   path: "/apps/reviews/cadcraft/",
+  quickTake:
+    "Use **CADCraft** for plans you deliver as PDFs. The installed web edition can’t open DWG files.",
   title: "CADCraft review: A free 2D drafting app compared with AutoCAD",
   description:
     "CADCraft’s free web app suits DXF plans that won’t go back to AutoCAD. Keep AutoCAD if clients need editable drawings back, 3D models or linked sheet sets.",
@@ -29,7 +31,7 @@ export const cadcraft: AppGuide = {
     "CADCraft’s web app is an option for a 2D plan that won’t go back to AutoCAD, if you can get a DXF. **Keep AutoCAD if a client needs an editable drawing back.**",
   verdict: {
     intro:
-      "A client sends you an AutoCAD drawing for one small change. **Will they still be able to edit it** when you send it back?",
+      "Our hatch pattern printed clearly and stayed editable in **CADCraft** when we saved the drawing as DXF.",
     good: [
       "**Keep cutouts clear when you hatch a panel.** The pattern on our panel printed in black and stayed editable in the saved DXF.",
       "**Walls can line up precisely.** Snap to endpoints, midpoints and line intersections.",

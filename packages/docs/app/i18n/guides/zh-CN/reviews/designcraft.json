@@ -57,8 +57,8 @@
       "t": "DesignCraft 是一款免费的 InDesign 替代品，适用于通讯、杂志和书籍。它擅长发布 PDF，但共享可编辑版面比较困难。"
     },
     "rev:designcraft:v.intro": {
-      "h": "ec7c8b677616",
-      "t": "杂志文章刚好排满了最后一栏。另一位设计师在 InDesign 中重新打开版面时，**整篇文章还能完整排下吗**？"
+      "h": "55df6c2730fd",
+      "t": "一段文字就可能让一本书超过页数上限。在 **DesignCraft** 中手动链接文本框能让你更有掌控力。"
     },
     "rev:designcraft:v.good[0]": {
       "h": "7db000aded2b",
@@ -515,6 +515,10 @@
     "rev:designcraft:story:data-merge.clip.alt": {
       "h": "ba6a834fcc8f",
       "t": "DesignCraft 网页版打开 Window、Utilities 和 Data Merge 后显示 No data source，点击 Select Data Source 不会打开文件选择器，而是显示消息 Pass csv, rows, or bytes from the control channel，然后关闭面板恢复邀请函布局"
+    },
+    "rev:designcraft:quickTake": {
+      "h": "e9f34af098d5",
+      "t": "对于以 PDF 交付的出版物，不妨试试 **DesignCraft** 的预 alpha 版。移交前请先在 InDesign 中检查 IDML 文件。"
     }
   }
 }

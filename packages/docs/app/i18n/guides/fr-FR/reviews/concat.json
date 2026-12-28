@@ -53,8 +53,8 @@
       "t": "Concat convient aux personnes qui montent et sous-titrent leurs propres vidéos gratuitement. Gardez CapCut si vous montez sur un iPhone ou si vous partez de modèles prêts à l’emploi."
     },
     "rev:concat:v.intro": {
-      "h": "d1e2f5567afb",
-      "t": "Enregistrez une voix hors champ et Concat la transforme en sous-titres sur votre ordinateur. CapCut propose des modèles prêts à l’emploi pour les présenter. **Pourriez-vous vous en passer ?**"
+      "h": "5562f3487b3c",
+      "t": "Accélérez la narration dans **Concat** et les sous-titres suivront. Le clip suivant peut rester en place en laissant un vide."
     },
     "rev:concat:v.good[0]": {
       "h": "b45d0b8a2937",
@@ -599,6 +599,10 @@
     "rev:concat:story:join-clips.clip.alt": {
       "h": "5a33da67cb8e",
       "t": "Éditeur de bureau Concat 0.2.15 avec un projet synthétique Trail-Cut où faire glisser trois clips de couleur sur la timeline les assemble bout à bout, déplacer la tête de lecture dans le troisième clip affiche son aperçu complet, puis supprimer les clips vide à nouveau la timeline"
+    },
+    "rev:concat:quickTake": {
+      "h": "2852e7f95701",
+      "t": "Essayez la bêta de **Concat** pour les courtes vidéos que vous tournez vous-même, surtout si vous réutilisez un style de sous-titres."
     }
   }
 }

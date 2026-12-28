@@ -57,8 +57,8 @@
       "t": "Zen 像 Arc 一樣把分頁分到不同工作區。Zen 表示其匯入工具會略過未釘選的分頁。"
     },
     "rev:zen:v.intro": {
-      "h": "1f69c413e961",
-      "t": "**Zen 能否找回您在 Arc 空間中的工作方式？**其版本說明與程式碼描述了如何匯入資料夾與釘選分頁，但我們無法親自測試匯入功能。\n\n請另外儲存未釘選的連結，並尋找您 Chrome 擴充功能的 Firefox 版本。"
+      "h": "bb7113b596da",
+      "t": "**Zen** 表示，匯入時會略過 Arc 中未釘選的分頁。我們沒能驗證移轉結果，請先儲存這些連結。"
     },
     "rev:zen:v.good[0]": {
       "h": "fc849e9abf32",
@@ -635,6 +635,10 @@
     "rev:zen:story:can-i-see-two-pages-at-once.clip.alt": {
       "h": "202d26596fd1",
       "t": "Mac 版 Zen Browser 1.27.1b 裡有在本地 loopback 上提供的虛構本地 Studio schedule 和 Session notes 範例頁面，右擊 notes 標籤並選擇 Add Split View 會在原生 Zen 分割檢視中左顯 Session notes、右顯 Studio schedule，然後關閉 notes 窗格並重新開啟 notes 標籤即恢復單頁"
+    },
+    "rev:zen:quickTake": {
+      "h": "c0bbb160bf00",
+      "t": "想讓每個專案都有獨立空間，可以選 **Zen**。分頁固定在側邊，不能移到上方。"
     }
   }
 }

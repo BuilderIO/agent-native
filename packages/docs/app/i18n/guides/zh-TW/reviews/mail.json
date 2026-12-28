@@ -53,8 +53,8 @@
       "t": "Agent-Native Mail 把多個 Gmail 帳號匯入一個鍵盤優先的收件匣，一次查詢就能搜尋全部帳號。看看它與 Gmail 並排時能處理什麼。"
     },
     "rev:mail:v.intro": {
-      "h": "b2299bd97106",
-      "t": "Gmail 在電腦上把多個帳號分散在不同分頁，也預設關閉許多快捷鍵。**一個鍵盤優先的收件匣能一次處理多個 Gmail 帳號嗎，還是你最後仍要靠旁邊的 Gmail？**"
+      "h": "923274ca1ed6",
+      "t": "**Agent-Native Mail** 在你的電腦上把 Gmail 帳號放在一起。手機提醒仍然需要 Gmail。"
     },
     "rev:mail:v.good[0]": {
       "h": "d01a08b8a55b",
@@ -423,6 +423,10 @@
     "rev:mail:story:keyboard-triage.clip.alt": {
       "h": "40b6883c2cf5",
       "t": "虛構帳號的 Agent-Native Mail 收件匣中，按 j 透過鍵盤在收件匣向下移動，按 h 開啟 Remind me 選單並反白顯示下週，按 Escape 關閉選單回到收件匣"
+    },
+    "rev:mail:quickTake": {
+      "h": "d49155e367fa",
+      "t": "想在多個收件匣間使用鍵盤快捷鍵，請試試 **Agent-Native Mail**。這個 alpha 版本需要連網。"
     }
   }
 }

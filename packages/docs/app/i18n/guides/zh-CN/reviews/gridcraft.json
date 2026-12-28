@@ -65,8 +65,8 @@
       "t": "GridCraft 是一款免费的开源电子表格软件，界面布局和 XLSX 文件都与 Excel 相似。宏、Power Query 和共享工作簿是它与 Excel 的主要区别。"
     },
     "rev:gridcraft:v.intro": {
-      "h": "8b133ce783fa",
-      "t": "同事用 Excel 打开你的销售报告时，**总计和格式还会保持一致吗**？"
+      "h": "9edff0e80f10",
+      "t": "即使布局改变，你在 **GridCraft** 中的修改也可能在回到 Excel 后保留下来。"
     },
     "rev:gridcraft:v.good[0]": {
       "h": "9f4811d473e9",
@@ -847,6 +847,10 @@
     "rev:gridcraft:story:pivottables.clip.alt": {
       "h": "3b0f18d5a0b4",
       "t": "本地回环的 GridCraft 网页版中选中了一张虚构的 Region、Month 和 Sales 表，Insert PivotTable、勾选 Region、Month 和 Sales 并把 Month 移到 Column Labels 会按 Feb、Jan 和 Mar 显示各区并合计 1803，然后把 Month 移回并撤销恢复选定的表"
+    },
+    "rev:gridcraft:quickTake": {
+      "h": "a512f220bda9",
+      "t": "独自工作时用 **GridCraft**。删行前先清除筛选，因为隐藏行也可能一起消失。"
     }
   }
 }

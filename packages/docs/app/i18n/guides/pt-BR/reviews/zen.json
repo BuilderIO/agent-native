@@ -57,8 +57,8 @@
       "t": "O Zen agrupa abas em espaços como o Arc. O Zen diz que o importador ignora abas não fixadas."
     },
     "rev:zen:v.intro": {
-      "h": "1f69c413e961",
-      "t": "**O Zen consegue trazer de volta o jeito como você trabalhava nos espaços do Arc?** Suas notas de versão e seu código descrevem como importar pastas e abas fixadas. Não conseguimos testar a importação nós mesmos.\n\nSalve seus links não fixados separadamente e procure versões para Firefox das suas extensões do Chrome."
+      "h": "bb7113b596da",
+      "t": "Segundo o **Zen**, o importador ignora as abas não fixadas do Arc. Não conseguimos verificar a transferência, então salve esses links antes."
     },
     "rev:zen:v.good[0]": {
       "h": "fc849e9abf32",
@@ -635,6 +635,10 @@
     "rev:zen:story:can-i-see-two-pages-at-once.clip.alt": {
       "h": "202d26596fd1",
       "t": "O Zen Browser 1.27.1b para Mac com páginas de amostra locais fictícias Studio schedule e Session notes servidas em loopback onde clicar com o botão direito na aba de notas e escolher Add Split View mostra Session notes à esquerda e Studio schedule à direita na vista dividida nativa do Zen, e fechar o painel de notas e reabrir a aba de notas restaura a página única"
+    },
+    "rev:zen:quickTake": {
+      "h": "c0bbb160bf00",
+      "t": "Escolha o **Zen** para dar a cada projeto seu próprio espaço. As abas ficam na lateral, mesmo se você as preferir no topo."
     }
   }
 }

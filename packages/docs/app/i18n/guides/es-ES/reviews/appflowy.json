@@ -53,8 +53,8 @@
       "t": "AppFlowy es una buena opción si te gusta cómo funciona Notion, pero quieres guardar tus notas en tu propio ordenador. Quédate con Notion si otras personas dependen de tu espacio de trabajo."
     },
     "rev:appflowy:v.intro": {
-      "h": "0deda29acced",
-      "t": "¿Puede sacar un proyecto de Notion **sin cambiar las fechas límite ni perder las imágenes** de sus notas?"
+      "h": "859ba16d6ba6",
+      "t": "**AppFlowy** mantiene tu tablero de proyecto en tu computadora. Revisa las fechas importadas antes de confiarle plazos."
     },
     "rev:appflowy:v.good[0]": {
       "h": "b5c413de5de2",
@@ -463,6 +463,10 @@
     "rev:appflowy:story:tables-boards-and-calendars-in-appflowy.clip.alt": {
       "h": "3fa4f5268054",
       "t": "AppFlowy 0.16.0 para Mac con la base de datos New Workshop tasks en la vista de tabla Grid donde cambiar a la vista Board muestra las columnas Review, Build y Host, y luego volver a Grid restaura la tabla"
+    },
+    "rev:appflowy:quickTake": {
+      "h": "b9e89ee78f4a",
+      "t": "Elige **AppFlowy** para trabajar sin conexión y sin cuenta. Compartir un espacio en la nube requiere más configuración."
     }
   }
 }

@@ -57,8 +57,8 @@
       "t": "MarkText es un editor de Markdown gratuito y de código abierto que da formato al texto en el propio documento, como Typora. Va bien para notas sencillas, pero revise las tablas antes de guardar. Las comprobaciones de Mac rechazan su descarga para Mac."
     },
     "rev:marktext:v.intro": {
-      "h": "b908acb0375a",
-      "t": "**Antes de abrir tus propias notas, averigua qué puede hacer con una tabla ancha.** MarkText muestra tu Markdown como una página terminada mientras escribes."
+      "h": "d2860e05cd95",
+      "t": "**MarkText** puede perder texto al guardar una tabla con una barra vertical dentro de una celda. Haz primero una copia."
     },
     "rev:marktext:v.good[0]": {
       "h": "aa8cb93075af",
@@ -487,6 +487,10 @@
     "rev:marktext:story:export-in-marktext.clip.alt": {
       "h": "ebd389eb034e",
       "t": "MarkText 0.24.0 en Linux abre File, Export y Export as HTML en una nota de senderismo ficticia para mostrar el diálogo Export Options con las pestañas Page, Style, Theme y Table of Contents, y luego lo cierra y vuelve al editor"
+    },
+    "rev:marktext:quickTake": {
+      "h": "ddc33d94babc",
+      "t": "Elige **MarkText** para notas que muestran el formato mientras escribes. macOS puede bloquear la descarga sin firmar."
     }
   }
 }

@@ -12,6 +12,8 @@ export const vikunja: AppGuide = {
   performance: todoistPerformance.summary,
   name: "Vikunja",
   path: "/apps/reviews/vikunja/",
+  quickTake:
+    "Set dates inside the task in self-hosted **Vikunja**. Dragging a timeline bar didn’t change the dates in our test.",
   title: "Vikunja review: Is it a good Todoist alternative in 2027?",
   description:
     "Vikunja is an open-source to-do app you run on your own server or pay to have hosted, with shared projects as a list, board, table or timeline. Its phone apps aren’t finished, and repeating dates are simpler than Todoist’s.",
@@ -19,7 +21,7 @@ export const vikunja: AppGuide = {
     "Vikunja is an open-source to-do app for people who share projects and want no per-person bill. **You run it on your own server or pay to have it hosted**, and the same tasks show as a list, board, table or timeline.",
   verdict: {
     intro:
-      "**Before you move your deadlines there, decide who on your team looks after that server.** Vikunja lets a team share unlimited projects and tasks on its own server.",
+      "Self-hosted **Vikunja** imported a plain date from our Todoist-style CSV but dropped a weekly deadline without warning.",
     good: [
       "**You can share with as many people as you like.** A project can go to a person, a team or anyone with the link, free on your own server; Todoist’s free plan stops at five personal projects with five people each, plus five team projects.",
       "**You can see a project four ways.** The same tasks can be a list, a board, a table or a timeline.",

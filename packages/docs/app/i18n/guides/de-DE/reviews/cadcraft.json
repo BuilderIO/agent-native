@@ -53,8 +53,8 @@
       "t": "CADCrafts kostenlose Web-App eignet sich für DXF-Pläne, die nicht zurück in AutoCAD müssen. Behalten Sie AutoCAD, wenn Kundinnen und Kunden bearbeitbare Zeichnungen zurückbrauchen, 3D-Modelle oder verknüpfte Plansätze benötigen."
     },
     "rev:cadcraft:v.intro": {
-      "h": "0a5434ab3885",
-      "t": "Ein Kunde schickt Ihnen eine AutoCAD-Zeichnung, die Sie geringfügig ändern sollen. **Kann der Kunde sie noch bearbeiten**, wenn Sie sie zurückschicken?"
+      "h": "f31ac0b2b357",
+      "t": "Unser Schraffurmuster wurde klar gedruckt und blieb in **CADCraft** beim Speichern als DXF editierbar."
     },
     "rev:cadcraft:v.good[0]": {
       "h": "bb5f7f012c3a",
@@ -543,6 +543,10 @@
     "rev:cadcraft:story:draft-a-panel.clip.alt": {
       "h": "0d8051efb8d0",
       "t": "Die CADCraft-Webapp mit der synthetischen Jubilee-back-panel-DXF, bei der der Hatch-Dialog mit voreingestelltem ANSI31 einen Innenpunkt wählt und die Platte mit Schraffur füllt, wobei jedes Loch, jeder Schlitz und Ausschnitt frei bleibt, mit dem Rad hinein- und herauszoomt, dann die Schraffur über Properties cyan einfärbt und zweifaches Undo die schlichte Platte wiederherstellt"
+    },
+    "rev:cadcraft:quickTake": {
+      "h": "6cdc02d99d4a",
+      "t": "Nutze **CADCraft** für Pläne, die du als PDF lieferst. Die installierte Webedition kann keine DWG-Dateien öffnen."
     }
   }
 }

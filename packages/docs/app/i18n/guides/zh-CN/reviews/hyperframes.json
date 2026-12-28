@@ -53,8 +53,8 @@
       "t": "HyperFrames 能把网页变成成品视频，因此同一个动画模板可以换上新文字或数字后重新渲染。合成和 .aep 项目仍用 After Effects。"
     },
     "rev:hyperframes:v.intro": {
-      "h": "dea4e6cc3751",
-      "t": "使用 HyperFrames，只要输入新数字，下周的图表视频就能变成这周的视频。它通过网页而不是图层来制作每个视频，所以**为了实现这一点，您愿意放弃多少手动编辑的灵活性？**"
+      "h": "3448c186014c",
+      "t": "安装的 **HyperFrames** 编辑器无法在 Mac 上导出我们的视频。命令行生成了可用的 MP4。"
     },
     "rev:hyperframes:v.good[0]": {
       "h": "feac5e2f1229",
@@ -423,6 +423,10 @@
     "rev:hyperframes:story:without-code.clip.alt": {
       "h": "2917a143a5e2",
       "t": "HyperFrames Studio 中 Autumn show 标题卡的预览，点击标题会打开其 Inspector 设置，把文字编辑为 Winter show、字号从 58px 改为 76px 会实时更新预览，然后把 Autumn show 恢复为 58px 并取消选中标题"
+    },
+    "rev:hyperframes:quickTake": {
+      "h": "980453560c8c",
+      "t": "用数据生成的视频就用 **HyperFrames**。绿幕工作请留在 After Effects。"
     }
   }
 }

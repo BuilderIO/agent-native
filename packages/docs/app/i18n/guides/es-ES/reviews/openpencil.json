@@ -57,8 +57,8 @@
       "t": "OpenPencil te permite editar gratis archivos locales de Figma. Descubre cómo gestiona los cambios de diseño y qué echarás en falta de los prototipos, los plugins y las bibliotecas de equipo."
     },
     "rev:openpencil:v.intro": {
-      "h": "268ac90efe6d",
-      "t": "Solo necesita cambiar un encabezado. **¿Qué más cambia** cuando el archivo vuelve a Figma?"
+      "h": "0d9ca2879c0a",
+      "t": "Un diseño puede verse mal en **OpenPencil** y aun así volver intacto cuando tu compañero lo abra en Figma."
     },
     "rev:openpencil:v.good[0]": {
       "h": "0d04df1d7c84",
@@ -603,6 +603,10 @@
     "rev:openpencil:story:edit-a-figma-file.clip.alt": {
       "h": "38b187c8b51f",
       "t": "El lienzo a pantalla completa de la demostración de OpenPencil con el título ficticio Hello. seleccionado donde hacer doble clic edita el título a Spring launch notes are ready for everyone today, y luego deshacer restaura Hello."
+    },
+    "rev:openpencil:quickTake": {
+      "h": "efe6b29ef44d",
+      "t": "Usa **OpenPencil** para diseñar sin conexión y sin cuenta. Mantén Figma para prototipos que enlazan pantallas completas."
     }
   }
 }

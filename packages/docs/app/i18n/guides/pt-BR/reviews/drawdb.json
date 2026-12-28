@@ -53,8 +53,8 @@
       "t": "O drawDB é um criador de bancos de dados gratuito e de código aberto que você pode usar no navegador sem criar uma conta. Os diagramas gratuitos ficam em um único navegador, e a edição ao vivo com colegas custa mais."
     },
     "rev:drawdb:v.intro": {
-      "h": "6d39d4f55021",
-      "t": "Você esboçou um banco de dados e um colega quer trabalhar nele com você. **Quanto custa editar o mesmo diagrama em conjunto?**"
+      "h": "55f0f27a0f14",
+      "t": "Um esquema pode parecer bom no **drawDB** e ainda perder detalhes quando você o exporta de volta para DBML."
     },
     "rev:drawdb:v.good[0]": {
       "h": "bd75aef4afa1",
@@ -595,6 +595,10 @@
     "rev:drawdb:story:type-or-click.clip.alt": {
       "h": "8c9fdff7cb34",
       "t": "O editor drawDB com DBML de authors e books ao lado de um diagrama de duas tabelas onde digitar um bloco de tabela loans adiciona o cartão loans e sua chave estrangeira para books ao vivo, e desfazer restaura o diagrama de duas tabelas"
+    },
+    "rev:drawdb:quickTake": {
+      "h": "fb92353ba208",
+      "t": "Faça um esboço no **drawDB** sem conta. Baixe uma cópia do projeto antes de trocar de navegador."
     }
   }
 }

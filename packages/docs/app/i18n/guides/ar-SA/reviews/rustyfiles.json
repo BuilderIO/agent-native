@@ -49,8 +49,8 @@
       "t": "يعرض RustyFiles مجلدين جنبًا إلى جنب على Mac، ويتيح لك تصفّح ملف ZIP قبل فك ضغطه، لكن ملف ZIP الذي ينشئه قد لا يتضمن الملفات المرتبطة."
     },
     "rev:rustyfiles:v.intro": {
-      "h": "a4bc04be2513",
-      "t": "**هل يمكن لـ RustyFiles أن يجعل فرز جلسة تصوير كبيرة، وإلقاء نظرة داخل ملف ZIP، أسهل من التنقل بين نوافذ Finder؟**"
+      "h": "a84c427849b9",
+      "t": "قد يبدو ZIP جاهزاً للإرسال رغم اكتماله الناقص. ترك **RustyFiles** ملفاً مرتبطاً دون تحذير."
     },
     "rev:rustyfiles:v.good[0]": {
       "h": "ad280335df5d",
@@ -555,6 +555,10 @@
     "rev:rustyfiles:slides[3].clip.alt": {
       "h": "7a7fb652d280",
       "t": "يتصفح RustyFiles 1.3.3 أرشيف FieldKit.zip افتراضيًا من دون فك ضغطه. التسجيل مسرّع."
+    },
+    "rev:rustyfiles:quickTake": {
+      "h": "81bde129cdd3",
+      "t": "افرز الصور جنباً إلى جنب في **RustyFiles** على Mac. أبقِ Finder لـ AirDrop في إصدار Agent-Native."
     }
   }
 }

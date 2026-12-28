@@ -57,8 +57,8 @@
       "t": "OpenPencil에서는 로컬 Figma 파일을 무료로 편집할 수 있어요. 디자인을 수정할 때 어떻게 작동하는지, 프로토타입, 플러그인, 팀 라이브러리가 없으면 어떤 점이 아쉬운지 알아보세요."
     },
     "rev:openpencil:v.intro": {
-      "h": "268ac90efe6d",
-      "t": "제목만 바꾸면 됩니다. 파일을 Figma로 다시 가져갈 때 **다른 무엇이 바뀔까요**?"
+      "h": "0d9ca2879c0a",
+      "t": "디자인은 **OpenPencil**에서 잘못돼 보일 수 있지만 동료가 Figma에서 열면 온전하게 돌아올 수 있습니다."
     },
     "rev:openpencil:v.good[0]": {
       "h": "0d04df1d7c84",
@@ -603,6 +603,10 @@
     "rev:openpencil:story:edit-a-figma-file.clip.alt": {
       "h": "38b187c8b51f",
       "t": "가상의 Hello. 제목이 선택된 전체 화면 OpenPencil 데모 캔버스에서 두 번 클릭하면 제목이 Spring launch notes are ready for everyone today으로 편집되고, 실행 취소하면 Hello.로 복원됩니다"
+    },
+    "rev:openpencil:quickTake": {
+      "h": "efe6b29ef44d",
+      "t": "계정 없이 오프라인으로 디자인하려면 **OpenPencil**을 쓰고, 화면 전체를 연결하는 프로토타입에는 Figma를 유지하세요."
     }
   }
 }

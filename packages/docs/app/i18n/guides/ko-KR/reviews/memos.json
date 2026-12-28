@@ -53,8 +53,8 @@
       "t": "Memos는 직접 운영하는 컴퓨터나 서버에 짧은 메모, 체크리스트, 표, 태그를 저장하는 비공개 스트림입니다. Apple Notes를 옮기려면 어떤 과정이 필요한지 살펴보세요."
     },
     "rev:memos:v.intro": {
-      "h": "329b036d5b8e",
-      "t": "직접 노트 피드를 운영하면 **모든 노트를 계속 이용할 수 있게 보관하고 백업하는 일**도 직접 맡아야 합니다. Apple Notes 보관함도 자동으로 가져오지 않으며, 공유 체크리스트의 작동 방식도 다릅니다."
+      "h": "474bff4e5e20",
+      "t": "**Memos**를 직접 호스팅하면 노트를 통제할 수 있지만 백업 책임도 함께 집니다."
     },
     "rev:memos:v.good[0]": {
       "h": "c133f401f7c1",
@@ -555,6 +555,10 @@
     "rev:memos:story:capture-and-platforms.clip.alt": {
       "h": "f607c64f4158",
       "t": "루프백의 Memos 26.11.3에서 가상의 Weekend camping pack list 메모를 보여주며, 타임스탬프에서 상세를 열고 Share를 펼치면 링크를 만들지 않고 Copy Link, Share as image, Manage share links가 나타나고, Home을 누르면 타임라인으로 돌아갑니다"
+    },
+    "rev:memos:quickTake": {
+      "h": "4ff22562c05d",
+      "t": "빠른 개인 메모에는 **Memos**를 쓰세요. 모두 항목을 체크해야 한다면 공유 체크리스트는 다른 곳에 두세요."
     }
   }
 }

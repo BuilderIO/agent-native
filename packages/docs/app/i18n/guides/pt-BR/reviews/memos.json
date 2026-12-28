@@ -53,8 +53,8 @@
       "t": "O Memos é um fluxo privado de notas curtas com listas de tarefas, tabelas e tags, em um computador ou servidor que você administra. Veja o que envolve migrar do Apple Notes."
     },
     "rev:memos:v.intro": {
-      "h": "329b036d5b8e",
-      "t": "Ao manter seu próprio feed de anotações, você fica responsável por **manter todas as notas disponíveis e com backup**. Seu arquivo do Apple Notes também não será importado automaticamente, e as listas compartilhadas funcionam de outro jeito."
+      "h": "474bff4e5e20",
+      "t": "Hospedar o **Memos** por conta própria coloca suas notas sob seu controle e torna você responsável pelos backups."
     },
     "rev:memos:v.good[0]": {
       "h": "c133f401f7c1",
@@ -555,6 +555,10 @@
     "rev:memos:story:capture-and-platforms.clip.alt": {
       "h": "f607c64f4158",
       "t": "O Memos 26.11.3 em loopback com uma nota fictícia de lista de preparo para camping de fim de semana onde abrir seu detalhe a partir do carimbo de data e expandir Share mostra Copy Link, Share as image e Manage share links sem criar nenhum link, e Home volta à linha do tempo"
+    },
+    "rev:memos:quickTake": {
+      "h": "4ff22562c05d",
+      "t": "Use o **Memos** para notas pessoais rápidas. Mantenha listas compartilhadas em outro lugar se todos precisarem marcar itens."
     }
   }
 }

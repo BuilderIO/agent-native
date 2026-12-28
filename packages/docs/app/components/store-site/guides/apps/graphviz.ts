@@ -19,6 +19,8 @@ export const graphviz: AppGuide = {
   id: "graphviz",
   name: "Graphviz Online",
   path: "/apps/reviews/graphviz/",
+  quickTake:
+    "Choose **Graphviz Online** when your diagram starts as a list of connections. Keep sensitive diagrams off shared links.",
   title:
     "Graphviz Online review 2027: A free OmniGraffle alternative for network diagrams",
   description:
@@ -29,7 +31,7 @@ export const graphviz: AppGuide = {
     "Type the connections as a list and the layout is drawn for you. Moving a label or routing a line by hand is where the typed list stops helping.",
   verdict: {
     intro:
-      "A map of airline routes can turn into a tangle of lines. The challenge is **following one route across the map** when Graphviz chooses where each city goes.",
+      "The route we needed was hard to trace until **Graphviz Online** arranged the cities in a circle.",
     good: [
       "**Try several layouts without retyping a route.** A circle makes each city’s routes easier to trace, while a network groups neighboring cities.",
       "**Your list can come from somewhere else.** If the names are already in a spreadsheet, you add arrows, quotation marks and a line above and below the list. One researcher has a statistics program write the text.",

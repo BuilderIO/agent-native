@@ -53,8 +53,8 @@
       "t": "TextureCraft는 3D 모델을 그릴 수 있는 무료 오픈 소스 앱으로, Painter와 비슷한 레이아웃을 사용합니다. 왼쪽에는 재질, 가운데에는 모델, 오른쪽에는 레이어가 있습니다. SPP 파일을 읽을 수 없으므로 공유된 Painter 프로젝트는 Painter에서 계속 작업해야 합니다."
     },
     "rev:texturecraft:v.intro": {
-      "h": "8b9ecab6fb71",
-      "t": "Painter에서 모델에 텍스처를 입히는 중간에 TextureCraft로 옮길 때는 **레이어와 마스크를 계속 편집할 수 있는지**가 중요합니다."
+      "h": "d76186bcd725",
+      "t": "**TextureCraft**에서 Painter로 내보낸 텍스처를 사용할 수 있습니다. 원본 레이어를 손보려면 여전히 Painter가 필요합니다."
     },
     "rev:texturecraft:v.good[0]": {
       "h": "b3e6ff7d76fc",
@@ -499,6 +499,10 @@
     "rev:texturecraft:story:game-textures.clip.alt": {
       "h": "5ed29f06f67e",
       "t": "TextureCraft에서 Budget maps는 벽돌 꽃병과 받침대의 텍스처 맵에 필요한 메모리 양을 표시합니다. 밉 레벨 없이 압축 형식을 선택하면 총량이 29.33 MB에서 7 MB로 줄어듭니다. 그러면 창이 닫힙니다."
+    },
+    "rev:texturecraft:quickTake": {
+      "h": "1e9a4751ec88",
+      "t": "평면 텍스처에 그린 붓질을 모델에서 바로 확인하려면 **TextureCraft**에서 새로 시작하세요."
     }
   }
 }

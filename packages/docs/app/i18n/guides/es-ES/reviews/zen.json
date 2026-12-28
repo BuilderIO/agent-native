@@ -57,8 +57,8 @@
       "t": "Zen agrupa las pestañas en espacios como Arc. Zen dice que su importador omite las pestañas sin fijar."
     },
     "rev:zen:v.intro": {
-      "h": "1f69c413e961",
-      "t": "**¿Puede Zen devolver la forma en que trabajabas en los espacios de Arc?** Sus notas de lanzamiento y su código describen cómo traer carpetas y pestañas fijadas. Nosotros no pudimos probar la importación.\n\nGuarda tus enlaces sin fijar por separado y busca versiones para Firefox de tus extensiones de Chrome."
+      "h": "bb7113b596da",
+      "t": "Según **Zen**, el importador omite las pestañas sin fijar de Arc. No pudimos verificar la transferencia, así que guarda esos enlaces primero."
     },
     "rev:zen:v.good[0]": {
       "h": "fc849e9abf32",
@@ -635,6 +635,10 @@
     "rev:zen:story:can-i-see-two-pages-at-once.clip.alt": {
       "h": "202d26596fd1",
       "t": "Zen Browser 1.27.1b para Mac con páginas de muestra locales ficticias Studio schedule y Session notes servidas en bucle local donde hacer clic derecho en la pestaña de notas y elegir Add Split View muestra Session notes a la izquierda y Studio schedule a la derecha en la vista dividida nativa de Zen, y luego cerrar el panel de notas y reabrir la pestaña de notas restaura la página única"
+    },
+    "rev:zen:quickTake": {
+      "h": "c0bbb160bf00",
+      "t": "Elige **Zen** para darle a cada proyecto su propio espacio. Las pestañas quedan a un lado aunque las prefieras arriba."
     }
   }
 }

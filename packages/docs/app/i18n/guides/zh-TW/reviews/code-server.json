@@ -53,8 +53,8 @@
       "t": "VS Code (OSS) 會在 Agent-Native 中開啟您現有的專案，但它的擴充功能目錄缺少 Microsoft 幾款最受歡迎的工具。"
     },
     "rev:code-server:v.intro": {
-      "h": "3480c402e61e",
-      "t": "**您的擴充功能與設定在 VS Code (OSS) 中能無縫銜接嗎？**"
+      "h": "53b3c743d251",
+      "t": "你的快捷鍵能跟著你進入 **VS Code (OSS)**。你的一些 Microsoft 擴充功能可能只能留在原地。"
     },
     "rev:code-server:v.good[0]": {
       "h": "da67e840fbf0",
@@ -911,6 +911,10 @@
     "rev:code-server:story:extensions.clip.alt": {
       "h": "277cf364b4cb",
       "t": "本機 loopback 中的 code-server 4.151.0 開啟著一個合成的 pricing.ts 工作區，Extensions 側邊欄搜尋 @id:python.vscode-pylance 顯示 No extensions found，然後清除搜尋即恢復 Explorer 和 pricing.ts"
+    },
+    "rev:code-server:quickTake": {
+      "h": "96b80f33c863",
+      "t": "想從不同裝置存取，就自己託管 **VS Code (OSS)**。請保護好存取，因為訪客能在主機上執行命令。"
     }
   }
 }

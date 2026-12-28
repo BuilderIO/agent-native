@@ -53,8 +53,8 @@
       "t": "Agent-Native Calendar 在 Google Calendar 之上增加了多账户规划、找空位和预订链接。看看它增加了什么，以及 Google Calendar 在哪些地方更胜一筹。"
     },
     "rev:calendar:v.intro": {
-      "h": "44d0cd8a65a5",
-      "t": "Google Calendar 已为每个个人账户提供手机应用和一个免费预订页面。**Agent-Native Calendar 是否为日常周规划和预订链接增加了足够价值，值得多开一个标签页，还是说 Google Calendar 已经能覆盖你的一周？**"
+      "h": "9b97c60ed3f6",
+      "t": "跨时区安排日程？**Agent-Native Calendar** 会把两个城市的时钟并排显示，并让活动留在 Google Calendar 中。"
     },
     "rev:calendar:v.good[0]": {
       "h": "6c04f3692d0e",
@@ -503,6 +503,10 @@
     "rev:calendar:story:week-planning.clip.alt": {
       "h": "5e64d4eab2a2",
       "t": "在 Agent-Native Calendar 中，周视图网格上方会打开对“Orchid 30”的搜索。关闭搜索后会再次显示同一周。"
+    },
+    "rev:calendar:quickTake": {
+      "h": "a220dc4c2619",
+      "t": "在办公桌前规划时请使用 **Agent-Native Calendar**。手机提醒和导入重复活动请保留 Google Calendar。"
     }
   }
 }

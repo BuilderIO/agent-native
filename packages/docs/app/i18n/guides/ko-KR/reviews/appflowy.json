@@ -53,8 +53,8 @@
       "t": "Notion의 사용 방식은 마음에 들지만 메모를 내 컴퓨터에 보관하고 싶다면 AppFlowy가 잘 맞습니다. 다른 사람들이 내 워크스페이스에 의존하고 있다면 Notion을 계속 사용하세요."
     },
     "rev:appflowy:v.intro": {
-      "h": "0deda29acced",
-      "t": "마감일을 바꾸거나 노트의 이미지를 잃지 않고 Notion에서 프로젝트를 **옮길 수 있을까요**?"
+      "h": "859ba16d6ba6",
+      "t": "**AppFlowy**는 프로젝트 보드를 내 컴퓨터에 유지합니다. 마감에 맡기기 전에 가져온 날짜를 확인하세요."
     },
     "rev:appflowy:v.good[0]": {
       "h": "b5c413de5de2",
@@ -463,6 +463,10 @@
     "rev:appflowy:story:tables-boards-and-calendars-in-appflowy.clip.alt": {
       "h": "3fa4f5268054",
       "t": "Mac용 AppFlowy 0.16.0의 Grid 표 보기에서 New Workshop tasks 데이터베이스를 보여주며 Board 보기로 전환하면 Review, Build, Host 열이 나타나고, Grid로 돌아오면 표가 복원됩니다"
+    },
+    "rev:appflowy:quickTake": {
+      "h": "b9e89ee78f4a",
+      "t": "계정 없는 오프라인 작업에는 **AppFlowy**를 선택하세요. 클라우드에서 워크스페이스를 공유하려면 설정이 더 필요합니다."
     }
   }
 }

@@ -53,8 +53,8 @@
       "t": "DeckCraft は、自分で作成するプレゼン向けの無料オープンソースエディターです。タブ、サムネイル、発表者ノートの配置は PowerPoint と同じです。プレゼン内の動画や複雑なアニメーションはリハーサルが必要です。また、Web 版ではパソコンにインストールされたフォントを使えません。"
     },
     "rev:deckcraft:v.intro": {
-      "h": "b9132366bdb7",
-      "t": "DeckCraftでプレゼンしても、PowerPointの資料に設定した**フォントやアニメーションはそのまま保たれるでしょうか**？"
+      "h": "bdf94d63dfdf",
+      "t": "Web版の**DeckCraft**にアウトラインを貼り付けると、リンクや太字テキストが消えたり、選択したタイトルが置き換わったりすることがあります。"
     },
     "rev:deckcraft:v.good[0]": {
       "h": "5574ede02ceb",
@@ -515,6 +515,10 @@
     "rev:deckcraft:story:copy-and-paste-in-deckcraft.clip.alt": {
       "h": "0424a72cc18a",
       "t": "スライド1で Northern Lights タイトルが選択された DeckCraft ウェブエディターで、Command-V が一致する書式でプレーンテキスト Aurora Season Guide を貼り付け、元に戻すと Northern Lights に復元されます"
+    },
+    "rev:deckcraft:quickTake": {
+      "h": "d068a7bc4e87",
+      "t": "発表用コンピューターでリハーサルしてください。**DeckCraft**のWeb版では、インストール済みのフォントは使えません。"
     }
   }
 }

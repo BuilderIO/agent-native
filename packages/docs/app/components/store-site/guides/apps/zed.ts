@@ -8,6 +8,8 @@ export const zed: AppGuide = {
   id: "zed",
   name: "Zed",
   path: "/apps/reviews/zed/",
+  quickTake:
+    "Try **Zed** for built-in Python and TypeScript debugging. You can start editing without an account.",
   title: "Zed review 2027: Can it replace VS Code or Cursor?",
   description:
     "Zed is a free, open-source code editor that runs the AI agent you choose, or none at all. You don’t need an account to edit.\n\nZed has its own extension catalog, so check for tools you depend on before switching.",
@@ -18,7 +20,7 @@ export const zed: AppGuide = {
     "Zed puts code at the center and lets you choose an AI agent, or none, for people who edit across several files at once. You don’t need an account to edit. VS Code goes further with extensions, notebooks and harder merge conflicts.",
   verdict: {
     intro:
-      "**Can Zed replace the VS Code or Cursor setup your hands already know?**",
+      "If you browse databases inside VS Code, switching to **Zed** may mean opening another app. Its extensions can’t add panels.",
     good: [
       "**You can start debugging without an extension.** Zed lists built-in debuggers for eight languages, including Python and TypeScript.",
       "**You choose the AI, or none at all.** Zed lists Claude, Codex, Copilot and OpenCode as outside agents you can connect. One setting hides the AI tools.",

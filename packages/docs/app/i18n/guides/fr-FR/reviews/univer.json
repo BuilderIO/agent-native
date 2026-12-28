@@ -57,8 +57,8 @@
       "t": "Univer Sheets intègre gratuitement un tableur à votre application web, avec des formules, le tri, des filtres, des commentaires et des règles de couleur. Les fichiers Excel, les graphiques et la modification en direct sont des fonctionnalités payantes, à partir de $99 par mois."
     },
     "rev:univer:v.intro": {
-      "h": "fd2dbcee1031",
-      "t": "Vos clients peuvent modifier les quantités d’un devis sur votre site Web. Combien vous coûtera la possibilité de **télécharger le devis sous forme de fichier Excel** ?"
+      "h": "cc39b110b2e8",
+      "t": "Vos clients peuvent modifier un devis gratuitement dans **Univer Sheets**. Proposer le téléchargement au format Excel coûte plus cher."
     },
     "rev:univer:v.good[0]": {
       "h": "0b20bb5c386a",
@@ -575,6 +575,10 @@
     "rev:univer:story:what-costs-extra.clip.alt": {
       "h": "a808ac6ffc46",
       "t": "Univer Sheets 1.6.3 en boucle locale avec un tableau de ventes régionales fictif sélectionné où l’entrée Quick pivot au clic droit ouvre la barre latérale de l’extension gratuite avec les champs Region, Month et Sales inférés, Update pivot écrit la feuille de totaux avec Grand Total 3,767, puis Annuler revient à la feuille d’origine"
+    },
+    "rev:univer:quickTake": {
+      "h": "1041f4a2ed6a",
+      "t": "Choisissez **Univer Sheets** pour intégrer un tableur à votre site. Prévoyez un abonnement payant si vos clients ont besoin de graphiques."
     }
   }
 }

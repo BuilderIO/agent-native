@@ -49,8 +49,8 @@
       "t": "Super Productivity ist eine kostenlose To-do-Liste mit Timer und Tagesplaner, der Ihre Zeitschätzungen zusammenrechnet. Sie eignet sich für alle, die ihre Arbeit stundenweise planen. Die App passt zu einer Person an einem Computer. Todoist ist besser geeignet, wenn Sie den ganzen Tag über Aufgaben auf dem Smartphone hinzufügen oder Projekte teilen."
     },
     "rev:super-productivity:v.intro": {
-      "h": "c805d19e7595",
-      "t": "Wenn Sie geplante und tatsächliche Arbeitszeit vergleichen, sehen Sie, wofür Ihr Arbeitstag wirklich draufging. **Ist dieser genauere Blick auf Ihren Tag den zusätzlichen Aufwand gegenüber einer einfachen Fristenliste wert?**"
+      "h": "be4f95404cb1",
+      "t": "Ein Nachmittag Arbeit kann in **Super Productivity** aus deiner Tagessumme verschwinden, wenn du die Zeitschätzung leer lässt."
     },
     "rev:super-productivity:v.good[0]": {
       "h": "8fd6c051f0d3",
@@ -511,6 +511,10 @@
     "rev:super-productivity:story:use-on-a-phone.b[3].img[0].detail": {
       "h": "35e2c7a24f86",
       "t": "Handy-Screenshot"
+    },
+    "rev:super-productivity:quickTake": {
+      "h": "c961dd2715f8",
+      "t": "Für Handy-Sync hole **Super Productivity** von ihrem Hersteller. Die Agent-Native-Edition behält Aufgaben auf einem Computer."
     }
   }
 }

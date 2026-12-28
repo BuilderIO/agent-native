@@ -49,8 +49,8 @@
       "t": "MuseScore Studioは、印刷やエクスポートが無料でできるリンク付きパートを備えたフルスコアをオーケストラサイズで作成します。Sibeliusから移行したときに何が保持されるか、レイアウトがどこでずれるかを確認してください。"
     },
     "rev:musescore:v.intro": {
-      "h": "7246e88e8739",
-      "t": "MuseScore Studio では、メロディーを入力して再生を確認し、演奏者ごとのパート譜を印刷できます。Sibelius から乗り換える前に、**以前の楽譜や、演奏者が頼りにしている譜めくりがどうなるか**を確認しましょう。"
+      "h": "93b9e4b35f76",
+      "t": "Sibelius Artist または Ultimate へのアクセスを失う前に MusicXML を書き出してください。**MuseScore Studio** は .sib ファイルを直接開けません。"
     },
     "rev:musescore:v.good[0]": {
       "h": "537daeb7d7a4",
@@ -451,6 +451,10 @@
     "rev:musescore:story:notation-and-parts.clip.alt": {
       "h": "068622363608",
       "t": "架空の4声の弦楽スコアを表示する MuseScore Studio で、File と Export を開くと Main score とパートのチェックボックスを持つエクスポートダイアログが表示され、Cancel で静止したスコアに戻ります"
+    },
+    "rev:musescore:quickTake": {
+      "h": "e57d8c2e23bf",
+      "t": "**MuseScore Studio** でオーケストラ曲を無料で書きましょう。休符の位置にページめくりを自分で置く時間を取ってください。"
     }
   }
 }

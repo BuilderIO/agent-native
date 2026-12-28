@@ -57,8 +57,8 @@
       "t": "Zen gruppiert Tabs wie Arc in Bereichen. Laut Zen überspringt der Import nicht angeheftete Tabs."
     },
     "rev:zen:v.intro": {
-      "h": "1f69c413e961",
-      "t": "**Kann Zen die Art zurückbringen, wie du in Arcs Spaces gearbeitet hast?** Die Release Notes und der Code beschreiben, wie sich Ordner und angeheftete Tabs übernehmen lassen. Wir konnten den Import nicht selbst ausprobieren.\n\nSpeichere deine nicht angehefteten Links separat und suche nach Firefox-Versionen deiner Chrome-Erweiterungen."
+      "h": "bb7113b596da",
+      "t": "Laut **Zen** überspringt der Import nicht angeheftete Arc-Tabs. Wir konnten die Übertragung nicht prüfen, also sichere diese Links vorher."
     },
     "rev:zen:v.good[0]": {
       "h": "fc849e9abf32",
@@ -635,6 +635,10 @@
     "rev:zen:story:can-i-see-two-pages-at-once.clip.alt": {
       "h": "202d26596fd1",
       "t": "Zen Browser 1.27.1b für Mac mit fiktiven lokalen Studio-schedule- und Session-notes-Beispielseiten auf Loopback, bei dem ein Rechtsklick auf den Notizen-Tab und Add Split View Session notes links und Studio schedule rechts in nativer Zen-Split-Ansicht zeigt und das Schließen des Notizen-Bereichs und erneute Öffnen des Notizen-Tabs dann die einzelne Seite wiederherstellt"
+    },
+    "rev:zen:quickTake": {
+      "h": "c0bbb160bf00",
+      "t": "Mit **Zen** bekommt jedes Projekt seinen eigenen Bereich. Die Tabs bleiben an der Seite, auch wenn du sie lieber oben hättest."
     }
   }
 }

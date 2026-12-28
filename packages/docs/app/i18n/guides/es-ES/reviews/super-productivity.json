@@ -49,8 +49,8 @@
       "t": "Super Productivity es una lista de tareas gratuita con temporizador y planificador diario que suma las estimaciones de tiempo, pensada para quienes planifican el trabajo por horas. Es adecuada para una persona en un solo ordenador; Todoist encaja mejor si añade tareas desde el móvil durante todo el día o comparte proyectos."
     },
     "rev:super-productivity:v.intro": {
-      "h": "c805d19e7595",
-      "t": "Comparar el tiempo planificado con el tiempo empleado muestra en qué se le ha ido realmente la jornada. **¿Merece la pena dedicar más esfuerzo a analizar el día que a usar una lista sencilla de fechas límite?**"
+      "h": "be4f95404cb1",
+      "t": "Una tarde de trabajo puede desaparecer de tu total diario en **Super Productivity** si dejas en blanco la estimación de tiempo."
     },
     "rev:super-productivity:v.good[0]": {
       "h": "8fd6c051f0d3",
@@ -511,6 +511,10 @@
     "rev:super-productivity:story:use-on-a-phone.b[3].img[0].detail": {
       "h": "35e2c7a24f86",
       "t": "Captura de pantalla del teléfono"
+    },
+    "rev:super-productivity:quickTake": {
+      "h": "c961dd2715f8",
+      "t": "Para sincronizar con el teléfono, consigue **Super Productivity** de su creador. La edición de Agent-Native guarda las tareas en un solo ordenador."
     }
   }
 }

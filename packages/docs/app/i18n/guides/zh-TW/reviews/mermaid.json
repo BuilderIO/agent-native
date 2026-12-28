@@ -53,8 +53,8 @@
       "t": "Mermaid Live Editor 會將文字轉成序列圖、流程圖和資料庫圖，並在您輸入時自動重新排列。看看手動排版在哪些情況仍更好用。"
     },
     "rev:mermaid:v.intro": {
-      "h": "0aab623ac335",
-      "t": "在流程圖中間加入一個步驟，周圍的箭頭可能也得跟著移動。**有多少重新排列工作可以交給 Mermaid？**"
+      "h": "4e645bbd5217",
+      "t": "在 **Mermaid Live Editor** 中更改圖表，預覽會立即更新。團隊的連結仍顯示舊計畫。"
     },
     "rev:mermaid:v.good[0]": {
       "h": "a5b125dc2d1c",
@@ -591,6 +591,10 @@
     "rev:mermaid:story:picture.clip.alt": {
       "h": "de45d73d615c",
       "t": "Mermaid Live Editor 顯示一張虛構的五節點航班計畫流程圖，開啟 Export 選單後 Download PNG 在 SVG 旁反白，然後按下 Escape 關閉選單並恢復編輯器"
+    },
+    "rev:mermaid:quickTake": {
+      "h": "1627c9deb353",
+      "t": "選擇 **Mermaid Live Editor** 來處理以文字方式修訂的圖表。每次修改後傳送新連結。"
     }
   }
 }

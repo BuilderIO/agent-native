@@ -53,8 +53,8 @@
       "t": "MailCraft 是一款经典 Outlook 风格的免费邮件和日历应用，本地搜索很快。看看它哪些地方比得上 Outlook，哪些地方还不行。"
     },
     "rev:mailcraft:v.intro": {
-      "h": "bce2ce0831c8",
-      "t": "**MailCraft 免费带回了经典 Outlook 的布局。**更大的问题是，它处理你的日常收件箱、会议和工作账户时，是否像 Outlook 那样顺畅。"
+      "h": "c872fe923e61",
+      "t": "**MailCraft** 看起来像经典 Outlook。雇主的 Microsoft 设置仍可能让你无法发送邮件。"
     },
     "rev:mailcraft:v.good[0]": {
       "h": "d289b9f5b7b6",
@@ -463,6 +463,10 @@
     "rev:mailcraft:story:daily-triage.img[1].detail": {
       "h": "99cdd31b403c",
       "t": "已收起的功能区"
+    },
+    "rev:mailcraft:quickTake": {
+      "h": "ed4bd5031984",
+      "t": "切换之前先确认版本。在 Mac 之外，获取会在没有实时邮件的浏览器里打开 **MailCraft**。"
     }
   }
 }

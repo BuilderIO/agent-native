@@ -53,8 +53,8 @@
       "t": "Syncthing synchronisiert Ordner kostenlos zwischen Ihren eigenen Geräten. Beide Geräte müssen gleichzeitig online sein. Außerdem gibt es keinen Link wie bei Dropbox, den Sie an einen Kunden senden können."
     },
     "rev:syncthing:v.intro": {
-      "h": "1b65cbd99867",
-      "t": "**Kannst du Dropbox verlassen und trotzdem auf deine Dateien zugreifen, wenn deine Computer ausgeschaltet sind?** Behalte Dropbox, wenn Kunden einen Link im Browser öffnen müssen."
+      "h": "7b12492c42d3",
+      "t": "Klappe deinen Laptop zu früh zu und dein Desktop behält vielleicht den gestrigen Entwurf. **Syncthing** braucht beide Computer gleichzeitig online."
     },
     "rev:syncthing:v.good[0]": {
       "h": "c803e199c7c8",
@@ -587,6 +587,10 @@
     "rev:syncthing:story:can-two-people-edit-the-same-file.b[3].img[0].detail": {
       "h": "d053d72a81a0",
       "t": "Neueste Änderungen"
+    },
+    "rev:syncthing:quickTake": {
+      "h": "61931a1fc8cc",
+      "t": "Aktiviere Versionierung in **Syncthing**, wenn du einen Weg zurück von versehentlichem Löschen willst. Löschungen werden ebenfalls synchronisiert."
     }
   }
 }

@@ -53,8 +53,8 @@
       "t": "PostHog aide les équipes d’ingénierie à remonter d’une baisse des inscriptions, d’un graphique à une visite enregistrée, puis à attribuer une erreur à un membre de l’équipe."
     },
     "rev:posthog:v.intro": {
-      "h": "db603d75daf6",
-      "t": "PostHog regroupe au même endroit l’analyse produit, les enregistrements de sessions, le suivi des erreurs et les indicateurs de fonctionnalité. **Quand les inscriptions baissent, pouvez-vous passer du graphique à l’enregistrement d’une personne qui a quitté le parcours ?**"
+      "h": "801edeb8fb50",
+      "t": "Un funnel montre où les inscriptions abandonnent. **PostHog** vous permet de regarder un enregistrement de ce qui s’est passé à cette étape."
     },
     "rev:posthog:v.good[0]": {
       "h": "9fc986502a5a",
@@ -511,6 +511,10 @@
     "rev:posthog:story:funnels.clip.alt": {
       "h": "64de09c79a2a",
       "t": "PostHog sous Linux affiche un entonnoir d’inscription fictif. Sur 403 visiteurs de la page d’accueil, 42 ont atteint la page d’inscription et 21 se sont inscrits. Le graphique indique que 361 visiteurs ont abandonné à la première étape. Sélectionner cette étape ouvre une liste de visiteurs."
+    },
+    "rev:posthog:quickTake": {
+      "h": "bb34ffd974f2",
+      "t": "Estimez les coûts de **PostHog** Cloud selon la part des événements liés à des utilisateurs connus. Les événements anonymes coûtent moins cher."
     }
   }
 }

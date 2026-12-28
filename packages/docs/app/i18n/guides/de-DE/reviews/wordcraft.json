@@ -53,8 +53,8 @@
       "t": "WordCraft ist ein kostenloses Textverarbeitungsprogramm mit den Registerkarten, Formatvorlagen und Korrekturwerkzeugen von Word. Es eignet sich für Dokumente, die Sie selbst schreiben und bearbeiten. Word-Makros laufen darin nicht, und Sie können nicht gleichzeitig mit anderen daran arbeiten."
     },
     "rev:wordcraft:v.intro": {
-      "h": "dcb555325b3b",
-      "t": "Wenn ein Bericht Tabellen und Bilder enthält, **stimmen die Seitenzahlen noch**, wenn ein Kollege ihn in Word öffnet?"
+      "h": "5f66150bdb9c",
+      "t": "Lange Tabellen streckten unser Budgetdokument in einer mit dem Befehlszeilentool von **WordCraft** erstellten PDF um mehrere Seiten."
     },
     "rev:wordcraft:v.good[0]": {
       "h": "ce9bb7a76d4a",
@@ -767,6 +767,10 @@
     "rev:wordcraft:story:long-documents.clip.alt": {
       "h": "40d9ecb51e45",
       "t": "WordCraft Web 0.21.0 mit einem fiktiven Winter-Light-Archive-Bericht, bei dem References und Table of Contents eine Automatic-Table-1-Inhaltsliste aus den Überschriften oben im Dokument aufbaut und Undo sie dann zur Ausgangsansicht entfernt"
+    },
+    "rev:wordcraft:quickTake": {
+      "h": "016a3d1f4058",
+      "t": "Nutze **WordCraft** für Entwürfe allein. Speichere vor dem Neuladen der Web-Edition, weil es keinen Versionsverlauf zum Zurückgreifen gibt."
     }
   }
 }

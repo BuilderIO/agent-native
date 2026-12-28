@@ -57,8 +57,8 @@
       "t": "O Ghostty é um terminal gratuito com abas, painéis divididos e busca. Veja como ele se compara ao Warp para comandos do dia a dia e fluxos de trabalho em equipe."
     },
     "rev:ghostty:v.intro": {
-      "h": "082c5656ceaf",
-      "t": "**Quando um comando falha em um log longo, como você o encontra e compartilha?** O Warp oferece mais ajuda para escrever comandos e compartilhar os resultados com colegas de equipe."
+      "h": "a2da5deda771",
+      "t": "O **Ghostty** destaca cada correspondência visível num log. Decidir qual comando tentar em seguida é com você."
     },
     "rev:ghostty:v.good[0]": {
       "h": "83a7d15fd1de",
@@ -643,6 +643,10 @@
     "rev:ghostty:story:one-result.b[1].img[0].alt": {
       "t": "Terminal Ghostty 1.4.0 com três comandos sintéticos em prompts fieldnotes, onde apenas as três linhas de saída do segundo comando ficam destacadas após Command-triple-click, enquanto a linha de comando, os prompts e as saídas vizinhas permanecem sem seleção",
       "h": "8677792ab28b"
+    },
+    "rev:ghostty:quickTake": {
+      "h": "22054268c8e5",
+      "t": "Experimente o **Ghostty** como terminal para Mac com um atalho suspenso. No Linux, você precisará reconstruir os layouts de painéis ao reabrir."
     }
   }
 }

@@ -57,8 +57,8 @@
       "t": "SVG-Edit 能快速修改圖示或標誌。看看它在原創插畫、Illustrator 檔案和印刷方面有哪些不足。"
     },
     "rev:svgedit:v.intro": {
-      "h": "aca4f6e826ce",
-      "t": "修正圖稿中的一種顏色或標籤後，回到 Illustrator 或交給開發人員時，其餘部分能否**保留每條曲線、字型和陰影**？"
+      "h": "f2674ace8005",
+      "t": "在 **SVG-Edit** 裡給標誌重新上色很簡單。回到 Illustrator 時保住陰影可能更難。"
     },
     "rev:svgedit:v.good[0]": {
       "h": "bacccf70c78d",
@@ -431,6 +431,10 @@
     "rev:svgedit:story:limits-and-print.clip.alt": {
       "h": "f588bd092ecd",
       "t": "本機 loopback 中的 SVG-Edit 7.5.0 畫布上有一個紅色標誌矩形，Export 對話框開啟顯示 PNG 圖像類型和 Quality 100，然後按下 Escape 關閉對話框回到畫布"
+    },
+    "rev:svgedit:quickTake": {
+      "h": "b6d05f454a6b",
+      "t": "要在瀏覽器裡修復網頁圖形，請用 **SVG-Edit**。如果收到 Illustrator 檔案，請對方給一份 SVG 副本。"
     }
   }
 }

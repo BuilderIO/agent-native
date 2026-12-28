@@ -57,8 +57,8 @@
       "t": "O Univer Sheets incorpora uma planilha gratuita ao seu próprio app web, com fórmulas, classificação, filtros, comentários e regras de cores. Arquivos do Excel, gráficos e edição ao vivo são recursos pagos, a partir de $99 por mês."
     },
     "rev:univer:v.intro": {
-      "h": "fd2dbcee1031",
-      "t": "Seus clientes podem ajustar as quantidades em um orçamento no seu site. Quanto custa permitir que eles **baixem o orçamento como um arquivo do Excel**?"
+      "h": "cc39b110b2e8",
+      "t": "Os clientes podem ajustar um orçamento de graça no **Univer Sheets**. Oferecer o download em Excel custa mais."
     },
     "rev:univer:v.good[0]": {
       "h": "0b20bb5c386a",
@@ -575,6 +575,10 @@
     "rev:univer:story:what-costs-extra.clip.alt": {
       "h": "a808ac6ffc46",
       "t": "O Univer Sheets 1.6.3 em loopback com uma tabela fictícia de vendas regionais selecionada onde o item Quick pivot com botão direito abre a barra lateral do complemento gratuito com os campos Region, Month e Sales inferidos, Update pivot escreve a planilha de totais com Grand Total 3,767, e desfazer volta à planilha original"
+    },
+    "rev:univer:quickTake": {
+      "h": "1041f4a2ed6a",
+      "t": "Escolha o **Univer Sheets** para incorporar uma planilha ao site. Se os clientes precisarem de gráficos, reserve verba para um plano pago."
     }
   }
 }

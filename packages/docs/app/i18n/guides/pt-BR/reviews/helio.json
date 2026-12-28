@@ -49,8 +49,8 @@
       "t": "Helio é um app gratuito para compor melodias e acordes em uma única grade de notas compartilhada. Para gravar voz ou violão e fazer a mixagem, use outro app."
     },
     "rev:helio:v.intro": {
-      "h": "f527c49db754",
-      "t": "Escolha uma escala no Helio e as notas se acendem em uma grade ampla, para você criar uma melodia e ouvir para onde ela vai. Ele faz bem menos que o Ableton Live. **Isso ajudaria você a terminar a música ou deixaria você travado no meio dela?**"
+      "h": "2b4ed74a8a5a",
+      "t": "Note uma nota errada antes de ouvi-la. O **Helio** destaca sua escala escolhida atrás da melodia e do baixo."
     },
     "rev:helio:v.good[0]": {
       "h": "6f358b664f83",
@@ -451,6 +451,10 @@
     "rev:helio:story:scales.clip.alt": {
       "h": "8178f9032b6c",
       "t": "O Helio 3.18 para Mac com sua melodia de demonstração integrada mostrando seções A Dorian e A Ionian onde alternar a armadura A Dorian para A Phrygian muda as linhas destacadas sem mover as notas, e alternar de volta restaura A Dorian"
+    },
+    "rev:helio:quickTake": {
+      "h": "26feb28554ab",
+      "t": "Teste um final diferente no **Helio** no Mac e volte a uma versão salva. Grave os vocais em outro lugar."
     }
   }
 }

@@ -53,8 +53,8 @@
       "t": "Excalidraw 是免費白板工具，採用手繪風格，能把簡短的流程圖轉成可移動的方框。Miro 的付費方案則提供投票和計時器，方便舉辦工作坊。"
     },
     "rev:excalidraw:v.intro": {
-      "h": "511fe3ff1409",
-      "t": "今天的白板討論結束後，**如何讓草圖保持可編輯狀態**，讓團隊下週能接著編輯？"
+      "h": "cea6daf9f5a2",
+      "t": "隊友能編輯您寄出的 PNG 嗎？在 **Excalidraw** 中，這取決於您是否嵌入了場景。"
     },
     "rev:excalidraw:v.good[0]": {
       "h": "4b5cfbc59391",
@@ -579,6 +579,10 @@
     "rev:excalidraw:method[3][0]": {
       "h": "a5a1bd46d56b",
       "t": "我們在自架網頁應用程式中，分別於開啟與關閉 Embed scene 的狀態下，將同一張圖匯出為 PNG 與 SVG。我們在 Linux 上為每個檔案分別啟動 Chromium，並將它拖放到空白畫布上。我們沒有使用 File > Open。相容性等級僅計入 Mermaid 測試。"
+    },
+    "rev:excalidraw:quickTake": {
+      "h": "882c939979ab",
+      "t": "快速共用草圖請選擇 **Excalidraw**。免費研討會進行投票和計時需要另找辦法。"
     }
   }
 }
