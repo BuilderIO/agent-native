@@ -629,8 +629,8 @@
       "t": "대규모 사진 모음 정리용"
     },
     "orig:lightroom:perf.summary": {
-      "h": "31f6622c87a1",
-      "t": "**완성한 촬영을 내보내는 속도는 Lightroom Classic이 가장 빠르며 darktable이 바로 뒤를 따릅니다.** RawTherapee는 눈에 띄게 더 오래 걸리고, LightCraft는 제공업체 공식 릴리스에는 없는 충돌 수정 버전을 써도 몇 분이 걸릴 수 있습니다.\n\n새 폴더를 여는 속도는 darktable과 RawTherapee 모두 거의 즉각적으로 느껴지며, 일괄 밝기 조정은 darktable이 가장 빠릅니다."
+      "h": "702d4b968317",
+      "t": "**Lightroom Classic은 darktable이 걸린 시간의 약 절반 만에 RAW 사진 20장을 내보냈습니다.** RawTherapee는 눈에 띄게 더 오래 걸리고, LightCraft는 제공업체 공식 릴리스에는 없는 충돌 수정 버전을 써도 몇 분이 걸릴 수 있습니다.\n\n새 폴더를 여는 속도는 darktable과 RawTherapee 모두 거의 즉각적으로 느껴지며, 일괄 밝기 조정은 darktable이 가장 빠릅니다."
     },
     "orig:lightroom:perf.scope": {
       "h": "fc6d92ee8954",
@@ -885,8 +885,8 @@
       "t": "Cameraderie, 2026"
     },
     "cmp:lightroom:trial.summary": {
-      "h": "31f6622c87a1",
-      "t": "**완성한 촬영을 내보내는 속도는 Lightroom Classic이 가장 빠르며 darktable이 바로 뒤를 따릅니다.** RawTherapee는 눈에 띄게 더 오래 걸리고, LightCraft는 제공업체 공식 릴리스에는 없는 충돌 수정 버전을 써도 몇 분이 걸릴 수 있습니다.\n\n새 폴더를 여는 속도는 darktable과 RawTherapee 모두 거의 즉각적으로 느껴지며, 일괄 밝기 조정은 darktable이 가장 빠릅니다."
+      "h": "702d4b968317",
+      "t": "**Lightroom Classic은 darktable이 걸린 시간의 약 절반 만에 RAW 사진 20장을 내보냈습니다.** RawTherapee는 눈에 띄게 더 오래 걸리고, LightCraft는 제공업체 공식 릴리스에는 없는 충돌 수정 버전을 써도 몇 분이 걸릴 수 있습니다.\n\n새 폴더를 여는 속도는 darktable과 RawTherapee 모두 거의 즉각적으로 느껴지며, 일괄 밝기 조정은 darktable이 가장 빠릅니다."
     },
     "cmp:lightroom:trial.method": {
       "h": "b3491c8dfe26",

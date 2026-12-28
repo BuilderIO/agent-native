@@ -73,8 +73,8 @@
       "t": "**Die App kostet nichts und wird wieder aktualisiert.** Nach mehr als vier Jahren ohne Veröffentlichung erscheinen seit Mai 2026 wieder neue Versionen. Typora kostet einmalig $14.99, zuzüglich Steuern."
     },
     "rev:marktext:v.bad[0]": {
-      "h": "a7aef433d5f4",
-      "t": "**Breite Tabellenzeilen können Text beim Speichern verlieren.** Das Speichern nach einer Titeländerung schnitt Text in Zeilen ab, die breiter als ihre Überschriften waren, während das vorherige Bearbeiten in der Quellansicht (Ctrl+E) den Text bewahrte."
+      "h": "2e366df19122",
+      "t": "**Erstellen Sie eine Kopie, bevor Sie eine Tabelle mit einem | in einer Zelle bearbeiten.** Beim Speichern einer Datei gingen etwa 8.000 Wörter in 212 Zeilen verloren. Das Wechseln in die Quellansicht (Ctrl+E) vor dem Bearbeiten bewahrte den Text."
     },
     "rev:marktext:v.bad[1]": {
       "h": "01e297bcdee4",

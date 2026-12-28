@@ -41,8 +41,8 @@
       "t": "**La app de escritorio de MailCraft parece la más sólida para gestionar varias bandejas con carpetas y reglas del Outlook clásico.** Sus creadores describen una vista All Inboxes y reglas en el servidor para cuentas de Microsoft.\n\nDos límites importan para una cuenta laboral: MailCraft no puede abrir ni guardar adjuntos de mensajes cifrados, y no puede reservar una sala de reuniones."
     },
     "rev:mailcraft:takeaway": {
-      "h": "c439731aa260",
-      "t": "**Prueba MailCraft si echas de menos el diseño del Outlook clásico o quieres una app de correo de escritorio rápida en Linux.**\n\n**Quédate con Outlook si dependes de Quick Steps, la reserva de salas, los complementos de Outlook o una app para iPhone**, o si tu empresa no aprobará otra app de correo."
+      "h": "69982090e9ad",
+      "t": "**Prueba MailCraft si echas de menos el diseño del Outlook clásico.** Para una bandeja de entrada en vivo en Linux, prueba la app de escritorio propia de MailCraft. La versión de navegador que obtienes aquí abre mensajes de muestra y archivos locales. No hemos comprobado una cuenta real.\n\n**Quédate con Outlook si dependes de Quick Steps, la reserva de salas, los complementos de Outlook o una app para iPhone**, o si tu empresa no aprobará otra app de correo."
     },
     "rev:mailcraft:feedback": {
       "h": "21bdf11d7642",

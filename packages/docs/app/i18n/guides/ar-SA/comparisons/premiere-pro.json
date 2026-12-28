@@ -653,8 +653,8 @@
       "t": "لم نعثر على أداة لتعدد الكاميرات في Shotcut. وهي ضمن الخطط."
     },
     "cmp:premiere-pro:row:proxies.note": {
-      "h": "541864dd4613",
-      "t": "أعطانا Kdenlive نسخة تحرير بدقة 640 × 360 مع x264 على جهاز Mac لدينا. أبقى Automatic (VideoToolBox) النسخة بدقة 4K. ومع إيقاف Use Proxy Clips عند التصدير، احتفظ فيديو 4K بالخطوط الدقيقة التي اختفت في النسخة الوسيطة."
+      "h": "a91805d3e4e5",
+      "t": "في Kdenlive لنظام Mac، أعطانا x264 نسخة تحرير بدقة 640 × 360. أبقى Automatic (VideoToolBox) النسخة بدقة 4K. ومع إيقاف Use Proxy Clips عند التصدير، احتفظ فيديو 4K بالخطوط الدقيقة التي اختفت في النسخة الوسيطة."
     },
     "cmp:premiere-pro:row:captions.note": {
       "h": "9eedc175fe02",

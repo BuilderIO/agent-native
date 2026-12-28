@@ -26,8 +26,8 @@
       "t": "**어떤 앱에서도 받아쓰기를 합니다.** Wispr Flow는 가격 페이지에 어떤 앱에서도 받아쓰기를 할 수 있다고 나열하며 앱 이름과 주변 텍스트 상자를 고려하는 다듬기를 제공합니다."
     },
     "alt:wispr-flow:orig.rev.good[1]": {
-      "h": "2fde94e317c9",
-      "t": "**휴대폰에서도 실행됩니다.** Wispr Flow는 Mac, Windows, iPhone, Android 앱을 제공하며 여기 무료 앱 셋 중에는 없습니다."
+      "h": "93ba55839ebf",
+      "t": "**휴대폰에서도 실행됩니다.** Wispr Flow는 Mac, Windows, iPhone, Android 앱을 제공합니다. OpenWhispr도 iPhone 및 iPad 앱을 제공합니다."
     },
     "alt:wispr-flow:orig.rev.bad[0]": {
       "h": "4062c09cd1d4",
@@ -38,6 +38,10 @@
       "t": "**모델 학습은 Free와 Pro에서 기본으로 켜져 있습니다.** Wispr 도움말 센터는 Settings > Data and Privacy에서 끈 경우나 가입 시 Don't use my data for training 옵션을 선택하지 않는 한 켜져 있다고 합니다."
     },
     "alt:wispr-flow:orig.rev.bad[2]": {
+      "h": "41b2fbce16fb",
+      "t": "**여기에 인용된 오류율은 경쟁사에서 나온 것입니다.** 한 사람이 525개의 합성 프롬프트를 읽었습니다. 실제 결과는 다를 수 있습니다."
+    },
+    "alt:wispr-flow:orig.rev.bad[3]": {
       "h": "38ebd288a398",
       "t": "**무료 요금제는 소진됩니다.** Free에는 주간 받아쓰기 허용량이 포함됩니다. Pro는 월 $15이며 연간 결제 시 월 $12입니다."
     },
@@ -54,8 +58,8 @@
       "t": "분명한 회귀가 있습니다. Word Error Rate가 9.0%에서 11.2%로 올랐습니다 (낮을수록 좋습니다)"
     },
     "alt:wispr-flow:orig.rev.q[1].source": {
-      "h": "65fb754378fe",
-      "t": "Hacker News, June 2026"
+      "h": "fe5688bdd224",
+      "t": "합성 프롬프트를 읽는 한 명의 화자를 대상으로 한 경쟁사 테스트, Hacker News, 2026년 6월"
     },
     "alt:wispr-flow:orig.rev.qa[0].q": {
       "h": "335c8cae951c",
@@ -318,8 +322,8 @@
       "t": "**정리를 켜지 않으면 채움말이 남습니다.** 저희 테스트에서 \"um\"과 \"you know\"가 남았고 문장 하나가 잘못된 위치에서 나뉘었으며 $1,240 앞 공백이 빠졌습니다."
     },
     "alt:wispr-flow:app:openwhispr.rev.bad[2]": {
-      "h": "836ce706abf2",
-      "t": "**클라우드 모드에는 계정이 필요하며 휴대폰 앱이 없습니다.** 클라우드 처리는 직접 연결한 제공업체와 함께할 때만 일어나며 OpenWhispr 제작자는 개인 클라우드 API와 MCP 기능을 유료로 나열합니다. 휴대폰 앱은 없으며 OpenWhispr은 Mac, Windows, Linux용입니다."
+      "h": "1433ded88ff6",
+      "t": "**클라우드 모드에는 계정이 필요합니다.** 제공업체는 사용자가 직접 연결합니다. OpenWhispr은 개인 클라우드 API와 MCP 기능에 대해 비용을 청구합니다."
     },
     "alt:wispr-flow:app:openwhispr.rev.q[0].text": {
       "h": "9d6b7df65988",
@@ -418,12 +422,12 @@
       "t": "GitHub의 OpenWhispr"
     },
     "cmp:wispr-flow:gridIntro": {
-      "h": "c9deb42f7f20",
-      "t": "**무료 앱 셋은 모두 본인 컴퓨터에서 받아쓰기를 하고 Wispr Flow는 클라우드에서 받아쓰기를 합니다.** 포기하는 것은 휴대폰 앱이며 얻는 것은 주간 허용량 없는 오프라인 받아쓰기입니다."
+      "h": "58a60c6ba334",
+      "t": "**무료 앱 셋은 모두 본인 컴퓨터에서 받아쓰기를 하고 Wispr Flow는 클라우드에서 받아쓰기를 합니다.** iPhone에서는 주간 허용량 없는 오프라인 받아쓰기를 위해 OpenWhispr을 사용해 보세요."
     },
     "cmp:wispr-flow:takeaway": {
-      "h": "66b9e97b117c",
-      "t": "**Handy로 전환하세요** 무료로 완전히 오프라인 받아쓰기만 원한다면.\n\n**Hex로 전환하세요** 제어하는 정리 단계와 제거된 채움말을 갖춘 로컬 받아쓰기를 원한다면.\n\n**OpenWhispr로 전환하세요** 로컬 모델이나 직접 연결한 제공업체로 정리, 번역, 비서를 원한다면.\n\n**누가 Wispr Flow에 계속 머물러야 할까요?** 클라우드가 괜찮고 휴대폰 앱을 원하며 월 요금보다 어디서나 다듬어진 다듬기가 더 중요하다면 계속 머무르세요. 받아쓰기가 모델 개선에 사용되는 것을 원하지 않는다면 Settings > Data and Privacy에서 모델 학습 선택을 끄세요."
+      "h": "2e41fdf459dc",
+      "t": "**Handy로 전환하세요** 무료로 완전히 오프라인 받아쓰기만 원한다면.\n\n**Hex로 전환하세요** 제어하는 정리 단계와 제거된 채움말을 갖춘 로컬 받아쓰기를 원한다면.\n\n**OpenWhispr로 전환하세요** 로컬 모델이나 직접 연결한 제공업체로 정리, 번역, 비서를 원한다면.\n\n**누가 Wispr Flow에 계속 머물러야 할까요?** 휴대폰과 컴퓨터를 오가며 받아쓰기를 하고 매끄럽게 다듬어진 서식이 월 요금만큼의 가치가 있다면 계속 머무르세요. iPhone에서 오프라인 받아쓰기를 하려면 먼저 OpenWhispr을 사용해 보세요. 받아쓰기가 모델 개선에 사용되는 것을 원하지 않는다면 Settings > Data and Privacy에서 모델 학습 선택을 끄세요."
     },
     "cmp:wispr-flow:method": {
       "h": "fc2c755e7afb",
@@ -454,8 +458,8 @@
       "t": "Wispr Flow는 Mac과 Windows용 마지막 전사본 붙여넣기 단축키를 나열합니다. Linux 테스트에서는 Ctrl+Alt+V로 Hex에서 누를 때마다 복사본 하나씩 붙여넣었습니다. Handy와 OpenWhispr에서는 그와 동등한 단축키를 찾지 못했습니다. 어느 앱에서든 기록에서 받아쓰기 내용을 복사해 직접 붙여넣으세요."
     },
     "cmp:wispr-flow:row:phones.note": {
-      "h": "0a8a56590893",
-      "t": "Wispr Flow는 Mac, Windows, iPhone, Android에서 실행됩니다. Hex, Handy, OpenWhispr은 Mac, Windows, Linux용 바탕화면 앱입니다."
+      "h": "fb5b37c5107a",
+      "t": "Wispr Flow는 iPhone과 Android에서 실행됩니다. OpenWhispr은 iPhone 및 iPad 앱을 제공합니다. Hex와 Handy는 Mac, Windows, Linux에서 실행됩니다."
     },
     "cmp:wispr-flow:row:open-source.note": {
       "h": "221a3ca6370f",
@@ -562,12 +566,12 @@
       "t": "무료 앱들은 휴대폰에서 작동하나요?"
     },
     "cmp:wispr-flow:qa[4][1]": {
-      "h": "4950190cdbf8",
-      "t": "**아니요.** Hex, Handy, OpenWhispr은 Mac, Windows, Linux용 바탕화면 앱입니다. Wispr Flow는 iPhone과 Android에서도 실행됩니다."
+      "h": "b7bff45a9410",
+      "t": "**OpenWhispr은 iPhone과 iPad에서 무료 온디바이스 받아쓰기를 제공합니다.** Hex와 Handy는 데스크톱 앱입니다. 저희 결과는 데스크톱 버전을 다룹니다."
     },
     "cmp:wispr-flow:qa[4][2]": {
-      "h": "4f3971a8c233",
-      "t": "Wispr Flow 요금"
+      "h": "0f1e1e9e8992",
+      "t": "iPhone 및 iPad용 OpenWhispr"
     },
     "alt:wispr-flow:app:openwhispr.rev.bad[3]": {
       "h": "00f7e70704ae",

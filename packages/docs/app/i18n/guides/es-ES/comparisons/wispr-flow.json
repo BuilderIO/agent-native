@@ -26,8 +26,8 @@
       "t": "**Dicta en cualquier app.** Wispr Flow indica dictado en cualquier app en su página de precios, con un formateo que tiene en cuenta el nombre de la app y el cuadro de texto circundante."
     },
     "alt:wispr-flow:orig.rev.good[1]": {
-      "h": "2fde94e317c9",
-      "t": "**También funciona en tu teléfono.** Wispr Flow ofrece apps para Mac, Windows, iPhone y Android, algo que ninguna de las tres apps gratuitas de aquí tiene."
+      "h": "93ba55839ebf",
+      "t": "**También funciona en tu teléfono.** Wispr Flow ofrece apps para Mac, Windows, iPhone y Android. OpenWhispr también ofrece una app para iPhone y iPad."
     },
     "alt:wispr-flow:orig.rev.bad[0]": {
       "h": "4062c09cd1d4",
@@ -38,6 +38,10 @@
       "t": "**El entrenamiento de modelos está activado por defecto en Free y Pro.** El centro de ayuda de Wispr dice que la opción está activada a menos que la desactives en Settings > Data and Privacy, o elijas Don't use my data for training al registrarte."
     },
     "alt:wispr-flow:orig.rev.bad[2]": {
+      "h": "41b2fbce16fb",
+      "t": "**Las tasas de error citadas aquí proceden de un competidor.** Una persona leyó 525 indicaciones sintéticas. Tus resultados pueden variar."
+    },
+    "alt:wispr-flow:orig.rev.bad[3]": {
       "h": "38ebd288a398",
       "t": "**El plan gratuito se agota.** Free incluye una asignación semanal de dictado. Pro cuesta $15 al mes, o $12 al mes con facturación anual."
     },
@@ -54,8 +58,8 @@
       "t": "hay una regresión clara: la tasa de error de palabras subió del 9.0% al 11.2% (menor es mejor)"
     },
     "alt:wispr-flow:orig.rev.q[1].source": {
-      "h": "65fb754378fe",
-      "t": "Hacker News, junio de 2026"
+      "h": "fe5688bdd224",
+      "t": "Prueba de un competidor con un solo orador leyendo indicaciones sintéticas, Hacker News, junio de 2026"
     },
     "alt:wispr-flow:orig.rev.qa[0].q": {
       "h": "335c8cae951c",
@@ -318,8 +322,8 @@
       "t": "**Las muletillas se quedan a menos que actives la limpieza.** En nuestra prueba \"um\" y \"you know\" se quedaron, una frase se dividió en el sitio equivocado y faltaba el espacio antes de $1,240."
     },
     "alt:wispr-flow:app:openwhispr.rev.bad[2]": {
-      "h": "836ce706abf2",
-      "t": "**El modo en la nube necesita una cuenta, y no hay app para teléfono.** El procesamiento en la nube solo ocurre con un proveedor que conectas, y el fabricante de OpenWhispr indica las funciones de API en la nube personal y MCP como de pago. No hay apps para teléfono; OpenWhispr es para Mac, Windows y Linux."
+      "h": "1433ded88ff6",
+      "t": "**El modo en la nube necesita una cuenta.** Conectas un proveedor tú mismo. OpenWhispr cobra por su API en la nube personal y sus funciones de MCP."
     },
     "alt:wispr-flow:app:openwhispr.rev.q[0].text": {
       "h": "9d6b7df65988",
@@ -418,12 +422,12 @@
       "t": "OpenWhispr en GitHub"
     },
     "cmp:wispr-flow:gridIntro": {
-      "h": "c9deb42f7f20",
-      "t": "**Las tres apps gratuitas dictan en tu propio ordenador; Wispr Flow dicta en su nube.** Lo que renuncias son las apps para teléfono, y lo que ganas es dictado sin conexión sin asignación semanal."
+      "h": "58a60c6ba334",
+      "t": "**Las tres apps gratuitas dictan en tu propio ordenador; Wispr Flow dicta en su nube.** En un iPhone, prueba OpenWhispr para dictado sin conexión sin asignación semanal."
     },
     "cmp:wispr-flow:takeaway": {
-      "h": "66b9e97b117c",
-      "t": "**Cámbiate a Handy** si quieres dictado gratuito y totalmente sin conexión y nada más.\n\n**Cámbiate a Hex** si quieres dictado local con pasos de limpieza que tú controlas y muletillas eliminadas.\n\n**Cámbiate a OpenWhispr** si quieres limpieza, traducción y un asistente, con modelos locales o un proveedor que conectas.\n\n**¿Quién debería quedarse con Wispr Flow?** Quédate si la nube te vale, quieres apps para teléfono y el formateo pulido en todas partes importa más que el precio mensual. Desactiva su opción de entrenamiento de modelos en Settings > Data and Privacy si no quieres que tu dictado se use para mejorar sus modelos."
+      "h": "2e41fdf459dc",
+      "t": "**Cámbiate a Handy** si quieres dictado gratuito y totalmente sin conexión y nada más.\n\n**Cámbiate a Hex** si quieres dictado local con pasos de limpieza que tú controlas y muletillas eliminadas.\n\n**Cámbiate a OpenWhispr** si quieres limpieza, traducción y un asistente, con modelos locales o un proveedor que conectas.\n\n**¿Quién debería quedarse con Wispr Flow?** Quédate si dictas entre el teléfono y el ordenador y el formateo pulido vale el precio mensual. Para dictado sin conexión en un iPhone, prueba primero OpenWhispr. Desactiva su opción de entrenamiento de modelos en Settings > Data and Privacy si no quieres que tu dictado se use para mejorar sus modelos."
     },
     "cmp:wispr-flow:method": {
       "h": "fc2c755e7afb",
@@ -454,8 +458,8 @@
       "t": "Wispr Flow enumera un atajo Paste last transcript para Mac y Windows. En nuestra prueba en Linux, Ctrl+Alt+V pegó una copia por pulsación en Hex. No encontramos ningún atajo equivalente en Handy ni en OpenWhispr. Copia el dictado desde el historial y pégalo tú mismo en cualquiera de las dos aplicaciones."
     },
     "cmp:wispr-flow:row:phones.note": {
-      "h": "0a8a56590893",
-      "t": "Wispr Flow funciona en Mac, Windows, iPhone y Android. Hex, Handy y OpenWhispr son apps de escritorio para Mac, Windows y Linux."
+      "h": "fb5b37c5107a",
+      "t": "Wispr Flow funciona en iPhone y Android. OpenWhispr ofrece una app para iPhone y iPad. Hex y Handy funcionan en Mac, Windows y Linux."
     },
     "cmp:wispr-flow:row:open-source.note": {
       "h": "221a3ca6370f",
@@ -562,12 +566,12 @@
       "t": "¿Funcionan las apps gratuitas en teléfonos?"
     },
     "cmp:wispr-flow:qa[4][1]": {
-      "h": "4950190cdbf8",
-      "t": "**No.** Hex, Handy y OpenWhispr son apps de escritorio para Mac, Windows y Linux. Wispr Flow también funciona en iPhone y Android."
+      "h": "b7bff45a9410",
+      "t": "**OpenWhispr ofrece dictado gratuito en el dispositivo en iPhone y iPad.** Hex y Handy son apps de escritorio. Nuestros resultados cubren las versiones de escritorio."
     },
     "cmp:wispr-flow:qa[4][2]": {
-      "h": "4f3971a8c233",
-      "t": "Precios de Wispr Flow"
+      "h": "0f1e1e9e8992",
+      "t": "OpenWhispr para iPhone y iPad"
     },
     "alt:wispr-flow:app:openwhispr.rev.bad[3]": {
       "h": "00f7e70704ae",

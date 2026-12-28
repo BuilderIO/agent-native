@@ -109,70 +109,66 @@
       "t": "كان Syncthing الأسرع مع 400 ملف صغير. وكان Dropbox الأسرع مع ملف كبير واحد ومع تعديل على ذلك الملف. وكان Google Drive الأبطأ في جميع المهام الثلاث. وانتقل Syncthing من A (100) إلى B (76.6) لأن الاختبار السابق قارنه بـ Nextcloud فقط، بينما يقارنه هذا الاختبار بـ Dropbox وGoogle Drive."
     },
     "rev:syncthing:method[0][0]": {
-      "h": "c5e06adece35",
-      "t": "أزلنا تقييم التطوير لـ Dropbox لأننا لم نتمكن من التأكد مما إذا كان تطبيق مزامنة الملفات قد تغيّر في يوليو أو أغسطس أو سبتمبر."
-    },
-    "rev:syncthing:method[1][0]": {
       "h": "9f750f89f4b3",
       "t": "استخدمنا نصًا برمجيًا لإعداد نسختين محليتين من Syncthing 2.2.0 على جهاز Mac واحد. وفحصنا قواعد التجاهل في أحد المجلدات المشتركة الثلاثة.\n\nأدرج Syncthing إصدارًا واحدًا لكل من ملف Captions وملف JPEG المحذوف. لم نستعد أيًا من الملفين.\n\nيعتمد جدول الميزات على وثائق Syncthing وصفحات المساعدة والأسعار في Dropbox."
     },
-    "rev:syncthing:method[2][0]": {
+    "rev:syncthing:method[1][0]": {
       "h": "6dc611a2e4d9",
       "t": "يوضح Syncthing كيفية "
     },
-    "rev:syncthing:method[2][1]": {
+    "rev:syncthing:method[1][1]": {
       "h": "01b481217c63",
       "t": "إقران الأجهزة ومشاركة المجلدات"
     },
-    "rev:syncthing:method[2][2]": {
+    "rev:syncthing:method[1][2]": {
       "h": "2bac7607784b",
       "t": " وكيفية "
     },
-    "rev:syncthing:method[2][3]": {
+    "rev:syncthing:method[1][3]": {
       "h": "8037dcf9117f",
       "t": "تقييد الأجهزة التي يمكنها إرسال التغييرات"
     },
+    "rev:syncthing:method[1][4]": {
+      "h": "cdb4ee2aea69",
+      "t": "."
+    },
+    "rev:syncthing:method[2][0]": {
+      "h": "0f1f9452b2aa",
+      "t": "اطّلع على كيفية تعامل Syncthing مع "
+    },
+    "rev:syncthing:method[2][1]": {
+      "h": "44313c5a973b",
+      "t": "التعديلات المتعارضة"
+    },
+    "rev:syncthing:method[2][2]": {
+      "h": "6201111b83a0",
+      "t": " و"
+    },
+    "rev:syncthing:method[2][3]": {
+      "h": "eab85c969601",
+      "t": "الإصدارات الأقدم"
+    },
     "rev:syncthing:method[2][4]": {
+      "h": "b02d69de2314",
+      "t": "، وكيفية تعامل Dropbox مع "
+    },
+    "rev:syncthing:method[2][5]": {
+      "h": "3784a10c4006",
+      "t": "النسخ المتعارضة"
+    },
+    "rev:syncthing:method[2][6]": {
+      "h": "6201111b83a0",
+      "t": " و"
+    },
+    "rev:syncthing:method[2][7]": {
+      "h": "6ac2bb81735c",
+      "t": "الملفات المحذوفة"
+    },
+    "rev:syncthing:method[2][8]": {
       "h": "cdb4ee2aea69",
       "t": "."
     },
     "rev:syncthing:method[3][0]": {
-      "h": "0f1f9452b2aa",
-      "t": "اطّلع على كيفية تعامل Syncthing مع "
-    },
-    "rev:syncthing:method[3][1]": {
-      "h": "44313c5a973b",
-      "t": "التعديلات المتعارضة"
-    },
-    "rev:syncthing:method[3][2]": {
-      "h": "6201111b83a0",
-      "t": " و"
-    },
-    "rev:syncthing:method[3][3]": {
-      "h": "eab85c969601",
-      "t": "الإصدارات الأقدم"
-    },
-    "rev:syncthing:method[3][4]": {
-      "h": "b02d69de2314",
-      "t": "، وكيفية تعامل Dropbox مع "
-    },
-    "rev:syncthing:method[3][5]": {
-      "h": "3784a10c4006",
-      "t": "النسخ المتعارضة"
-    },
-    "rev:syncthing:method[3][6]": {
-      "h": "6201111b83a0",
-      "t": " و"
-    },
-    "rev:syncthing:method[3][7]": {
-      "h": "6ac2bb81735c",
-      "t": "الملفات المحذوفة"
-    },
-    "rev:syncthing:method[3][8]": {
-      "h": "cdb4ee2aea69",
-      "t": "."
-    },
-    "rev:syncthing:method[4][0]": {
       "h": "1a163a33a171",
       "t": "الصور: تعرض هذه الصور نسختين من Syncthing على جهاز Mac واحد، باسم Studio (مدرج باسم Studio Mac) وLaptop. أعددنا قواعد التجاهل لمجلد واحد على Studio Mac؛ وبقي المجلد الفرعي Archive وملف .tmp على هذه النسخة.\n\nتغطي الإدخالات الثلاثة لملف Captions.txt المزامنة الأولى وتعديلين لاحقين. لم نستعد أيًا من الملفين.\n\nأضفنا مسودة إلى المجلد المخصّص للاستقبال فقط على Laptop؛ وبعد إحدى عشرة ثانية من إضافة المسودة، لم تعد موجودة على Studio."
     },

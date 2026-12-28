@@ -9,8 +9,8 @@
       "t": "개인 사진 폴더에는 **MAZANOKE**, 이미지 한 장이 디테일을 얼마나 잃을지 보려면 **Squoosh**, WordPress 업로드를 자동으로 압축하려면 **TinyPNG**를 고르세요."
     },
     "alt:tinypng:overview": {
-      "h": "a9387df443bc",
-      "t": "WordPress에 이미지를 자동으로 업로드한다면 TinyPNG를 계속 사용하세요. 원하는 형식을 직접 고르고 싶다면 Squoosh에서 저장하기 전에 AVIF와 JPEG XL을 미리 확인할 수 있습니다."
+      "h": "f4d9d73aebb3",
+      "t": "WordPress에 이미지를 자동으로 업로드한다면 TinyPNG를 계속 사용하세요. 저희 테스트에서 가장 작은 크기의 JPEG를 만들었습니다. MAZANOKE가 가장 빨랐지만 저희가 사용한 설정에서는 파일 크기가 가장 컸습니다. 원하는 형식을 직접 고르고 싶다면 Squoosh에서 저장하기 전에 AVIF와 JPEG XL을 미리 확인할 수 있습니다."
     },
     "alt:tinypng:orig.intro": {
       "h": "634477222eb9",
@@ -205,12 +205,12 @@
       "t": "오른쪽은 의도적으로 8색으로 설정되어 있습니다."
     },
     "alt:tinypng:app:squoosh.slides[1].alt": {
-      "h": "5d4cc3d66cf1",
-      "t": "Squoosh에서 Heceta Head Lighthouse를 열어 둔 상태. MozJPEG Quality 슬라이더를 75에서 11로 낮추면 오른쪽 이미지가 블록처럼 보이고 파일 크기가 374 kB에서 48.8 kB로 줄어듦. 슬라이더를 다시 75로 올리면 이미지가 복원됨"
+      "h": "def07be9c3bf",
+      "t": "루프백의 Squoosh에서 Carol M. Highsmith의 Heceta Head Lighthouse 사진을 보여주며 MozJPEG Quality 슬라이더를 75에서 11로 단계적으로 내리면 파일이 374 kB에서 48.8 kB로 줄어들고 하늘이 블록처럼 되고 가장자리가 깨지며, 비교 핸들을 끌면 압축된 쪽이 드러나고, Quality 75를 복원하면 시작으로 돌아갑니다"
     },
     "alt:tinypng:app:squoosh.slides[1].clip.alt": {
-      "h": "5d4cc3d66cf1",
-      "t": "Squoosh에서 Heceta Head Lighthouse를 열어 둔 상태. MozJPEG Quality 슬라이더를 75에서 11로 낮추면 오른쪽 이미지가 블록처럼 보이고 파일 크기가 374 kB에서 48.8 kB로 줄어듦. 슬라이더를 다시 75로 올리면 이미지가 복원됨"
+      "h": "def07be9c3bf",
+      "t": "루프백의 Squoosh에서 Carol M. Highsmith의 Heceta Head Lighthouse 사진을 보여주며 MozJPEG Quality 슬라이더를 75에서 11로 단계적으로 내리면 파일이 374 kB에서 48.8 kB로 줄어들고 하늘이 블록처럼 되고 가장자리가 깨지며, 비교 핸들을 끌면 압축된 쪽이 드러나고, Quality 75를 복원하면 시작으로 돌아갑니다"
     },
     "alt:tinypng:app:squoosh.slides[2].alt": {
       "h": "b3ad3d67bcf1",
@@ -389,8 +389,8 @@
       "t": "무료 TinyPNG 대안 비교"
     },
     "orig:tinypng:perf.summary": {
-      "h": "d0bfb86c0695",
-      "t": "MAZANOKE가 세 가지 작업 모두 가장 빠르게 끝냈습니다. JPEG 압축에는 1.1초가 걸렸으며, Squoosh는 3.2초, TinyPNG는 25.1초였습니다. PNG에서는 TinyPNG가 Squoosh보다 빨랐습니다. 5.3초 대 6.8초였습니다. 이전 테스트는 변환만 다루었고 TinyPNG를 제외했으며, PNG 내보내기가 느리다는 이유로 MAZANOKE에 더 낮은 등급을 주었습니다."
+      "h": "3310bc431133",
+      "t": "MAZANOKE가 세 가지 작업 모두 가장 빠르게 끝냈지만 가장 큰 크기의 JPEG를 만들었습니다. TinyPNG가 가장 작은 크기를 만들었습니다. 품질 설정에 차이가 있었습니다. JPEG 압축에는 1.1초가 걸렸으며, Squoosh는 3.2초, TinyPNG는 25.1초였습니다. PNG에서는 TinyPNG가 Squoosh보다 빨랐습니다. 5.3초 대 6.8초였습니다. 이전 테스트는 변환만 다루었고 TinyPNG를 제외했으며, PNG 내보내기가 느리다는 이유로 MAZANOKE에 더 낮은 등급을 주었습니다."
     },
     "orig:tinypng:perf.scope": {
       "h": "d63962c323e7",
@@ -533,8 +533,8 @@
       "t": "Hacker News, 2025"
     },
     "cmp:tinypng:trial.summary": {
-      "h": "d0bfb86c0695",
-      "t": "MAZANOKE가 세 가지 작업 모두 가장 빠르게 끝냈습니다. JPEG 압축에는 1.1초가 걸렸으며, Squoosh는 3.2초, TinyPNG는 25.1초였습니다. PNG에서는 TinyPNG가 Squoosh보다 빨랐습니다. 5.3초 대 6.8초였습니다. 이전 테스트는 변환만 다루었고 TinyPNG를 제외했으며, PNG 내보내기가 느리다는 이유로 MAZANOKE에 더 낮은 등급을 주었습니다."
+      "h": "3310bc431133",
+      "t": "MAZANOKE가 세 가지 작업 모두 가장 빠르게 끝냈지만 가장 큰 크기의 JPEG를 만들었습니다. TinyPNG가 가장 작은 크기를 만들었습니다. 품질 설정에 차이가 있었습니다. JPEG 압축에는 1.1초가 걸렸으며, Squoosh는 3.2초, TinyPNG는 25.1초였습니다. PNG에서는 TinyPNG가 Squoosh보다 빨랐습니다. 5.3초 대 6.8초였습니다. 이전 테스트는 변환만 다루었고 TinyPNG를 제외했으며, PNG 내보내기가 느리다는 이유로 MAZANOKE에 더 낮은 등급을 주었습니다."
     },
     "cmp:tinypng:trial.method": {
       "h": "39158c90db6a",

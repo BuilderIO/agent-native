@@ -69,8 +69,8 @@
       "t": "**Gliedern Sie eine Abschlussarbeit nach Kapiteln.** WordCraft erstellt aus den Überschriften ein Inhaltsverzeichnis und unterstützt laut Anbieter Zitate mit Zotero."
     },
     "rev:wordcraft:v.bad[0]": {
-      "h": "4cd5409c6f55",
-      "t": "**Speichern Sie vor einer größeren Überarbeitung eine datierte Kopie.** WordCraft befindet sich noch in der Alpha-Phase. Nutzer haben von Abstürzen berichtet, und es gibt keinen Versionsverlauf, auf den Sie zurückgreifen können."
+      "h": "de736bcb675c",
+      "t": "**Speichern Sie eine Kopie, bevor Sie neu laden.** In WordCraft 0.21.0 im Web war AutoSave ausgeschaltet. Wir akzeptierten die Browser-Warnung und verloren unsere nicht gespeicherte Bearbeitung. Es gibt keinen Versionsverlauf, auf den Sie zurückgreifen können."
     },
     "rev:wordcraft:v.bad[1]": {
       "h": "1f840cd584dc",
@@ -337,8 +337,8 @@
       "t": "Ist WordCraft sicher für wichtige Dokumente?"
     },
     "rev:wordcraft:qa[1][1]": {
-      "h": "0293de1fdbf7",
-      "t": "**Speichere vor dem Neuladen von WordCraft im Browser.** In der Web-Edition schien AutoSave ausgeschaltet zu sein. Wir bestätigten die Neulade-Warnung des Browsers und verloren unsere ungespeicherte Bearbeitung.\n\nWordCraft gibt an, dass seine Desktop-App Wiederherstellungskopien speichert, außer bei passwortgeschützten Dateien. Absturz-Wiederherstellung oder Neuladen mit eingeschaltetem AutoSave haben wir nicht getestet."
+      "h": "b209b556622e",
+      "t": "WordCraft sagt, seine Desktop-App **speichert Wiederherstellungskopien außer für passwortgeschützte Dateien**. Unsere Überprüfung umfasste ein gewöhnliches Neuladen in der Web-App. Wir haben die Wiederherstellung nach Abstürzen nicht getestet und AutoSave nicht eingeschaltet."
     },
     "rev:wordcraft:qa[1][2]": {
       "h": "c4666edef3b8",

@@ -41,8 +41,8 @@
       "t": "**MailCraft 的桌面應用程式在用經典 Outlook 資料夾和規則處理多個收件匣方面，看起來最強。** 它的製作者說明有「All Inboxes」檢視，以及適用於 Microsoft 帳號的伺服器端規則。\n\n工作帳號有兩個限制很重要：MailCraft 無法開啟或儲存加密訊息的附件，也無法預訂會議室。"
     },
     "rev:mailcraft:takeaway": {
-      "h": "c439731aa260",
-      "t": "**如果你想念經典 Outlook 的版面，或想要一個在 Linux 上快速的桌面郵件應用程式，可以試試 MailCraft。**\n\n**如果你依賴 Quick Steps、會議室預訂、Outlook 外掛或 iPhone 應用程式，請繼續用 Outlook**，或你的雇主不核准另一個郵件應用程式時也請這樣做。"
+      "h": "69982090e9ad",
+      "t": "**如果您想念經典 Outlook 的版面配置，可以試試 MailCraft。**若要在 Linux 上使用即時收件匣，請試用 MailCraft 自家的桌面應用程式。您在此取得的瀏覽器版本可開啟範例郵件與本機檔案。我們尚未檢查即時帳戶。\n\n**如果你依賴 Quick Steps、會議室預訂、Outlook 外掛或 iPhone 應用程式，請繼續用 Outlook**，或你的雇主不核准另一個郵件應用程式時也請這樣做。"
     },
     "rev:mailcraft:feedback": {
       "h": "21bdf11d7642",

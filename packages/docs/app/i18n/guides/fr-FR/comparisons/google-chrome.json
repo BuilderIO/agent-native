@@ -185,8 +185,8 @@
       "t": "**Certains sites demandent des contrôles supplémentaires.** Une personne affirme que les sites qu'elle visitait sans problème ont commencé à lui demander de prouver qu'elle était humaine."
     },
     "alt:google-chrome:app:brave.rev.bad[2]": {
-      "h": "9cac81773b86",
-      "t": "**Les mots de passe enregistrés ne passent pas de Chrome à Brave.** Gardez Chrome disponible jusqu’à ce que vous puissiez vous connecter aux sites dont vous avez besoin depuis Brave."
+      "h": "50d08fe17563",
+      "t": "**Brave n’a pas proposé les mots de passe lors de notre importation depuis Chrome.** Vous pouvez les déplacer séparément par CSV. Supprimez le fichier juste après l’avoir importé, car toute personne qui l’ouvre peut lire les mots de passe."
     },
     "alt:google-chrome:app:brave.rev.q[0].text": {
       "h": "a3b2b252438c",

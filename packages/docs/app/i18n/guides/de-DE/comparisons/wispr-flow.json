@@ -26,8 +26,8 @@
       "t": "**Es diktiert in jeder App.** Wispr Flow führt Diktat in jeder App auf seiner Preis-Seite auf, mit Formatierung, die App-Name und umgebendes Textfeld berücksichtigt."
     },
     "alt:wispr-flow:orig.rev.good[1]": {
-      "h": "2fde94e317c9",
-      "t": "**Es läuft auch auf Ihrem Telefon.** Wispr Flow bietet Mac-, Windows-, iPhone- und Android-Apps, was keine der drei kostenlosen Apps hier hat."
+      "h": "93ba55839ebf",
+      "t": "**Es läuft auch auf Ihrem Telefon.** Wispr Flow bietet Mac-, Windows-, iPhone- und Android-Apps. OpenWhispr bietet ebenfalls eine iPhone- und iPad-App."
     },
     "alt:wispr-flow:orig.rev.bad[0]": {
       "h": "4062c09cd1d4",
@@ -38,6 +38,10 @@
       "t": "**Modelltraining ist bei Free und Pro standardmäßig eingeschaltet.** Das Hilfe-Center von Wispr sagt, die Wahl ist eingeschaltet, außer Sie schalten sie in Settings > Data and Privacy aus oder wählen Don't use my data for training bei der Anmeldung."
     },
     "alt:wispr-flow:orig.rev.bad[2]": {
+      "h": "41b2fbce16fb",
+      "t": "**Die hier zitierten Fehlerraten stammen von einem Konkurrenten.** Eine Person las 525 synthetische Prompts. Ihre Ergebnisse können abweichen."
+    },
+    "alt:wispr-flow:orig.rev.bad[3]": {
       "h": "38ebd288a398",
       "t": "**Der kostenlose Plan geht aus.** Free enthält ein wöchentliches Diktat-Kontingent. Pro kostet $15 pro Monat oder $12 pro Monat bei jährlicher Abrechnung."
     },
@@ -54,8 +58,8 @@
       "t": "es gibt eine klare Verschlechterung: Die Word Error Rate stieg von 9.0% auf 11.2% (niedriger ist besser)"
     },
     "alt:wispr-flow:orig.rev.q[1].source": {
-      "h": "65fb754378fe",
-      "t": "Hacker News, June 2026"
+      "h": "fe5688bdd224",
+      "t": "Test eines Konkurrenten mit einem Sprecher, der synthetische Prompts liest, Hacker News, Juni 2026"
     },
     "alt:wispr-flow:orig.rev.qa[0].q": {
       "h": "335c8cae951c",
@@ -318,8 +322,8 @@
       "t": "**Füllwörter bleiben, außer Sie schalten die Bereinigung ein.** In unserem Test blieben „um“ und „you know“, ein Satz teilte sich an der falschen Stelle, und das Leerzeichen vor $1,240 fehlte."
     },
     "alt:wispr-flow:app:openwhispr.rev.bad[2]": {
-      "h": "836ce706abf2",
-      "t": "**Der Cloud-Modus braucht ein Konto, und es gibt keine Telefon-App.** Cloud-Verarbeitung findet nur mit einem von Ihnen verbundenen Anbieter statt, und der Hersteller von OpenWhispr führt die persönliche Cloud-API- und MCP-Funktionen als bezahlt auf. Es gibt keine Telefon-Apps; OpenWhispr ist für Mac, Windows und Linux."
+      "h": "1433ded88ff6",
+      "t": "**Der Cloud-Modus braucht ein Konto.** Sie verbinden einen Anbieter selbst. OpenWhispr verlangt Gebühren für seine persönliche Cloud-API und MCP-Funktionen."
     },
     "alt:wispr-flow:app:openwhispr.rev.q[0].text": {
       "h": "9d6b7df65988",
@@ -418,12 +422,12 @@
       "t": "OpenWhispr auf GitHub"
     },
     "cmp:wispr-flow:gridIntro": {
-      "h": "c9deb42f7f20",
-      "t": "**Alle drei kostenlosen Apps diktieren auf Ihrem eigenen Computer; Wispr Flow diktiert in seiner Cloud.** Was Sie aufgeben, sind die Telefon-Apps, und was Sie gewinnen, ist Offline-Diktat ohne wöchentliches Kontingent."
+      "h": "58a60c6ba334",
+      "t": "**Alle drei kostenlosen Apps diktieren auf Ihrem eigenen Computer; Wispr Flow diktiert in seiner Cloud.** Probieren Sie auf einem iPhone OpenWhispr für Offline-Diktat ohne wöchentliches Kontingent aus."
     },
     "cmp:wispr-flow:takeaway": {
-      "h": "66b9e97b117c",
-      "t": "**Wechseln Sie zu Handy**, wenn Sie kostenloses, vollständig offline laufendes Diktat und sonst nichts wollen.\n\n**Wechseln Sie zu Hex**, wenn Sie lokales Diktat mit von Ihnen kontrollierten Bereinigungsschritten und entfernten Füllwörtern wollen.\n\n**Wechseln Sie zu OpenWhispr**, wenn Sie Bereinigung, Übersetzung und einen Assistenten wollen, auf lokalen Modellen oder über einen von Ihnen verbundenen Anbieter.\n\n**Wer sollte bei Wispr Flow bleiben?** Bleiben Sie, wenn die Cloud in Ordnung ist, Sie Telefon-Apps wollen und polierte Formatierung überall wichtiger ist als der Monatspreis. Schalten Sie seine Modelltrainings-Wahl in Settings > Data and Privacy aus, wenn Sie nicht wollen, dass Ihr Diktat zur Verbesserung seiner Modelle verwendet wird."
+      "h": "2e41fdf459dc",
+      "t": "**Wechseln Sie zu Handy**, wenn Sie kostenloses, vollständig offline laufendes Diktat und sonst nichts wollen.\n\n**Wechseln Sie zu Hex**, wenn Sie lokales Diktat mit von Ihnen kontrollierten Bereinigungsschritten und entfernten Füllwörtern wollen.\n\n**Wechseln Sie zu OpenWhispr**, wenn Sie Bereinigung, Übersetzung und einen Assistenten wollen, auf lokalen Modellen oder über einen von Ihnen verbundenen Anbieter.\n\n**Wer sollte bei Wispr Flow bleiben?** Bleiben Sie, wenn Sie über Ihr Telefon und Ihren Computer hinweg diktieren und eine ausgefeilte Formatierung den monatlichen Preis wert ist. Probieren Sie für Offline-Diktat auf einem iPhone zuerst OpenWhispr aus. Schalten Sie seine Modelltrainings-Option in Settings > Data and Privacy aus, wenn Sie nicht möchten, dass Ihr Diktat zur Verbesserung seiner Modelle verwendet wird."
     },
     "cmp:wispr-flow:method": {
       "h": "fc2c755e7afb",
@@ -454,8 +458,8 @@
       "t": "Wispr Flow führt eine Tastenkombination zum Einfügen des letzten Transkripts für Mac und Windows auf. In unserem Linux-Test fügte Ctrl+Alt+V in Hex bei jedem Drücken eine Kopie ein. Wir haben in Handy oder OpenWhispr keine entsprechende Tastenkombination gefunden. Kopieren Sie das Diktat aus dem Verlauf und fügen Sie es in beiden Apps selbst ein."
     },
     "cmp:wispr-flow:row:phones.note": {
-      "h": "0a8a56590893",
-      "t": "Wispr Flow läuft auf Mac, Windows, iPhone und Android. Hex, Handy und OpenWhispr sind Desktop-Apps für Mac, Windows und Linux."
+      "h": "fb5b37c5107a",
+      "t": "Wispr Flow läuft auf iPhone und Android. OpenWhispr bietet eine iPhone- und iPad-App. Hex und Handy laufen auf Mac, Windows und Linux."
     },
     "cmp:wispr-flow:row:open-source.note": {
       "h": "221a3ca6370f",
@@ -562,12 +566,12 @@
       "t": "Funktionieren die kostenlosen Apps auf Telefonen?"
     },
     "cmp:wispr-flow:qa[4][1]": {
-      "h": "4950190cdbf8",
-      "t": "**Nein.** Hex, Handy und OpenWhispr sind Desktop-Apps für Mac, Windows und Linux. Wispr Flow läuft auch auf iPhone und Android."
+      "h": "b7bff45a9410",
+      "t": "**OpenWhispr bietet kostenloses Diktat auf dem Gerät für iPhone und iPad.** Hex und Handy sind Desktop-Apps. Unsere Ergebnisse decken die Desktop-Versionen ab."
     },
     "cmp:wispr-flow:qa[4][2]": {
-      "h": "4f3971a8c233",
-      "t": "Wispr Flow Preise"
+      "h": "0f1e1e9e8992",
+      "t": "OpenWhispr für iPhone und iPad"
     },
     "alt:wispr-flow:app:openwhispr.rev.bad[3]": {
       "h": "00f7e70704ae",

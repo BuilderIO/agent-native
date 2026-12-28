@@ -45,8 +45,8 @@
       "t": "**最大的区别在于安装广告拦截器之前会发生什么。**Chrome 只会过滤最烦人的广告，而 Brave 表示，Shields 默认会拦截第三方广告和跟踪器。"
     },
     "rev:brave:takeaway": {
-      "h": "b0eff4959ca5",
-      "t": "**喜欢 Chrome 版式又想少看广告，可以试试 Brave。** 密码不会从 Chrome 迁移到 Brave，所以刚开始登录还是留着 Chrome。\n\n若雇主统一管理 Chrome，或你希望手机与电脑继续通过 Google 共享标签页，就继续用 Chrome。\n\n若你想每个项目有独立空间并能使用 Firefox 加载项，可以试试 Zen。"
+      "h": "88605428cf0b",
+      "t": "**喜欢 Chrome 版式又想少看广告，可以试试 Brave。** 在我们的测试中，Brave 的 Chrome 导入工具未提供密码导入。请保留 Chrome 以便登录，或通过 CSV 单独迁移密码。导入后请立即删除该可读文件。\n\n若雇主统一管理 Chrome，或你希望手机与电脑继续通过 Google 共享标签页，就继续用 Chrome。\n\n若你想每个项目有独立空间并能使用 Firefox 加载项，可以试试 Zen。"
     },
     "rev:brave:feedback": {
       "h": "2f465d2421f3",

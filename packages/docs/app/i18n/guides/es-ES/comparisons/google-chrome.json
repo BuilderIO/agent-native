@@ -185,8 +185,8 @@
       "t": "**Algunos sitios piden comprobaciones adicionales.** Una persona dice que sitios que antes visitaba sin problema empezaron a pedirle que demostrara que era humano."
     },
     "alt:google-chrome:app:brave.rev.bad[2]": {
-      "h": "9cac81773b86",
-      "t": "**Las contraseñas guardadas no pasan de Chrome a Brave.** Mantén Chrome disponible hasta que puedas iniciar sesión en los sitios que necesitas desde Brave."
+      "h": "50d08fe17563",
+      "t": "**Brave no ofreció las contraseñas en nuestra importación de Chrome.** Puedes moverlas por separado mediante CSV. Elimina el archivo justo después de importarlo porque cualquiera que lo abra puede leer las contraseñas."
     },
     "alt:google-chrome:app:brave.rev.q[0].text": {
       "h": "a3b2b252438c",

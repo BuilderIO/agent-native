@@ -109,70 +109,66 @@
       "t": "Syncthing fue la más rápida con 400 archivos pequeños. Dropbox fue la más rápida con un archivo grande y con una edición de ese archivo. Google Drive fue la más lenta en los tres trabajos. Syncthing bajó de A (100) a B (76.6) porque la prueba anterior solo la comparaba con Nextcloud, mientras que esta la compara con Dropbox y Google Drive."
     },
     "rev:syncthing:method[0][0]": {
-      "h": "c5e06adece35",
-      "t": "Hemos quitado la nota de Desarrollo de Dropbox porque no pudimos confirmar si su aplicación de sincronización de archivos cambió en julio, agosto o septiembre."
-    },
-    "rev:syncthing:method[1][0]": {
       "h": "9f750f89f4b3",
       "t": "Usamos un script para configurar dos copias locales de Syncthing 2.2.0 en un Mac. Comprobamos las reglas de exclusión en una de las tres carpetas compartidas.\n\nSyncthing mostró una versión de cada archivo: el de los subtítulos y el JPEG eliminado. No restauramos ninguno de los dos archivos.\n\nLa tabla de funciones se basa en la documentación de Syncthing y en las páginas de ayuda y precios de Dropbox."
     },
-    "rev:syncthing:method[2][0]": {
+    "rev:syncthing:method[1][0]": {
       "h": "6dc611a2e4d9",
       "t": "Syncthing explica cómo "
     },
-    "rev:syncthing:method[2][1]": {
+    "rev:syncthing:method[1][1]": {
       "h": "01b481217c63",
       "t": "vincular dispositivos y compartir carpetas"
     },
-    "rev:syncthing:method[2][2]": {
+    "rev:syncthing:method[1][2]": {
       "h": "2bac7607784b",
       "t": " y cómo "
     },
-    "rev:syncthing:method[2][3]": {
+    "rev:syncthing:method[1][3]": {
       "h": "8037dcf9117f",
       "t": "limitar qué dispositivos pueden enviar cambios"
     },
+    "rev:syncthing:method[1][4]": {
+      "h": "cdb4ee2aea69",
+      "t": "."
+    },
+    "rev:syncthing:method[2][0]": {
+      "h": "0f1f9452b2aa",
+      "t": "Consulta cómo gestiona Syncthing los "
+    },
+    "rev:syncthing:method[2][1]": {
+      "h": "44313c5a973b",
+      "t": "cambios en conflicto"
+    },
+    "rev:syncthing:method[2][2]": {
+      "h": "6201111b83a0",
+      "t": " y las "
+    },
+    "rev:syncthing:method[2][3]": {
+      "h": "eab85c969601",
+      "t": "versiones anteriores"
+    },
     "rev:syncthing:method[2][4]": {
+      "h": "b02d69de2314",
+      "t": ", y cómo gestiona Dropbox las "
+    },
+    "rev:syncthing:method[2][5]": {
+      "h": "3784a10c4006",
+      "t": "copias en conflicto"
+    },
+    "rev:syncthing:method[2][6]": {
+      "h": "6201111b83a0",
+      "t": " y los "
+    },
+    "rev:syncthing:method[2][7]": {
+      "h": "6ac2bb81735c",
+      "t": "archivos borrados"
+    },
+    "rev:syncthing:method[2][8]": {
       "h": "cdb4ee2aea69",
       "t": "."
     },
     "rev:syncthing:method[3][0]": {
-      "h": "0f1f9452b2aa",
-      "t": "Consulta cómo gestiona Syncthing los "
-    },
-    "rev:syncthing:method[3][1]": {
-      "h": "44313c5a973b",
-      "t": "cambios en conflicto"
-    },
-    "rev:syncthing:method[3][2]": {
-      "h": "6201111b83a0",
-      "t": " y las "
-    },
-    "rev:syncthing:method[3][3]": {
-      "h": "eab85c969601",
-      "t": "versiones anteriores"
-    },
-    "rev:syncthing:method[3][4]": {
-      "h": "b02d69de2314",
-      "t": ", y cómo gestiona Dropbox las "
-    },
-    "rev:syncthing:method[3][5]": {
-      "h": "3784a10c4006",
-      "t": "copias en conflicto"
-    },
-    "rev:syncthing:method[3][6]": {
-      "h": "6201111b83a0",
-      "t": " y los "
-    },
-    "rev:syncthing:method[3][7]": {
-      "h": "6ac2bb81735c",
-      "t": "archivos borrados"
-    },
-    "rev:syncthing:method[3][8]": {
-      "h": "cdb4ee2aea69",
-      "t": "."
-    },
-    "rev:syncthing:method[4][0]": {
       "h": "1a163a33a171",
       "t": "Imágenes: muestran dos copias de Syncthing en un Mac, llamadas Studio (que aparece como Studio Mac) y Laptop. Configuramos reglas de exclusión para una carpeta en Studio Mac; la subcarpeta Archive y un archivo .tmp permanecieron en esa copia.\n\nLas tres entradas de Captions.txt corresponden a la primera sincronización y a dos ediciones posteriores. No restauramos ninguno de los dos archivos.\n\nAñadimos un borrador a la carpeta de solo recepción en Laptop; once segundos después de añadirlo, ya no estaba en Studio."
     },

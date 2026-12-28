@@ -9,8 +9,8 @@
       "t": "私人照片資料夾選 **MAZANOKE**，想看一張圖能丟多少細節選 **Squoosh**，想自動壓縮 WordPress 上傳選 **TinyPNG**。"
     },
     "alt:tinypng:overview": {
-      "h": "a9387df443bc",
-      "t": "如果您想自動壓縮 WordPress 上傳的圖片，可以繼續使用 TinyPNG。若想自行選擇格式，Squoosh 會在儲存前預覽 AVIF 和 JPEG XL。"
+      "h": "f4d9d73aebb3",
+      "t": "如果您想自動壓縮 WordPress 上傳的圖片，可以繼續使用 TinyPNG。在我們的測試中，它產生的 JPEG 檔案最小。在我們使用的設定下，MAZANOKE 速度最快但產生的檔案最大。若想自行選擇格式，Squoosh 會在儲存前預覽 AVIF 和 JPEG XL。"
     },
     "alt:tinypng:orig.intro": {
       "h": "634477222eb9",
@@ -205,12 +205,12 @@
       "t": "右側刻意設為八種顏色。"
     },
     "alt:tinypng:app:squoosh.slides[1].alt": {
-      "h": "5d4cc3d66cf1",
-      "t": "Squoosh 中開啟 Heceta Head Lighthouse。將 MozJPEG Quality 滑桿從 75 拉到 11，右側會變得塊狀，檔案也會從 374 kB 縮小到 48.8 kB。再拉回 75，圖片就會恢復原樣。"
+      "h": "def07be9c3bf",
+      "t": "本機 loopback 中的 Squoosh 裡有 Carol M. Highsmith 的 Heceta Head Lighthouse 照片，把 MozJPEG Quality 滑桿從 75 一步步降到 11 會把檔案從 374 kB 砍到 48.8 kB，天空變塊狀、邊緣破碎，拖動對比把手顯示壓縮側，然後恢復 Quality 75 即回到起點"
     },
     "alt:tinypng:app:squoosh.slides[1].clip.alt": {
-      "h": "5d4cc3d66cf1",
-      "t": "Squoosh 中開啟 Heceta Head Lighthouse。將 MozJPEG Quality 滑桿從 75 拉到 11，右側會變得塊狀，檔案也會從 374 kB 縮小到 48.8 kB。再拉回 75，圖片就會恢復原樣。"
+      "h": "def07be9c3bf",
+      "t": "本機 loopback 中的 Squoosh 裡有 Carol M. Highsmith 的 Heceta Head Lighthouse 照片，把 MozJPEG Quality 滑桿從 75 一步步降到 11 會把檔案從 374 kB 砍到 48.8 kB，天空變塊狀、邊緣破碎，拖動對比把手顯示壓縮側，然後恢復 Quality 75 即回到起點"
     },
     "alt:tinypng:app:squoosh.slides[2].alt": {
       "h": "b3ad3d67bcf1",
@@ -389,8 +389,8 @@
       "t": "比較免費的 TinyPNG 替代方案"
     },
     "orig:tinypng:perf.summary": {
-      "h": "d0bfb86c0695",
-      "t": "MAZANOKE 完成三項工作的速度都是最快的。它的 JPEG 在 1.1 秒內完成壓縮，相較之下 Squoosh 用了 3.2 秒，TinyPNG 用了 25.1 秒。PNG 處理方面 TinyPNG 勝過 Squoosh，5.3 秒對 6.8 秒。先前的測試只涵蓋轉換，未納入 TinyPNG，而且由於 MAZANOKE 的 PNG 匯出較慢，給了它較低的評級。"
+      "h": "3310bc431133",
+      "t": "MAZANOKE 完成所有三項工作的速度最快，但產生的 JPEG 檔案最大。TinyPNG 產生的檔案最小。畫質設定各有不同。它的 JPEG 在 1.1 秒內完成壓縮，相較之下 Squoosh 用了 3.2 秒，TinyPNG 用了 25.1 秒。PNG 處理方面 TinyPNG 勝過 Squoosh，5.3 秒對 6.8 秒。先前的測試只涵蓋轉換，未納入 TinyPNG，而且由於 MAZANOKE 的 PNG 匯出較慢，給了它較低的評級。"
     },
     "orig:tinypng:perf.scope": {
       "h": "d63962c323e7",
@@ -533,8 +533,8 @@
       "t": "Hacker News，2025"
     },
     "cmp:tinypng:trial.summary": {
-      "h": "d0bfb86c0695",
-      "t": "MAZANOKE 完成三項工作的速度都是最快的。它的 JPEG 在 1.1 秒內完成壓縮，相較之下 Squoosh 用了 3.2 秒，TinyPNG 用了 25.1 秒。PNG 處理方面 TinyPNG 勝過 Squoosh，5.3 秒對 6.8 秒。先前的測試只涵蓋轉換，未納入 TinyPNG，而且由於 MAZANOKE 的 PNG 匯出較慢，給了它較低的評級。"
+      "h": "3310bc431133",
+      "t": "MAZANOKE 完成所有三項工作的速度最快，但產生的 JPEG 檔案最大。TinyPNG 產生的檔案最小。畫質設定各有不同。它的 JPEG 在 1.1 秒內完成壓縮，相較之下 Squoosh 用了 3.2 秒，TinyPNG 用了 25.1 秒。PNG 處理方面 TinyPNG 勝過 Squoosh，5.3 秒對 6.8 秒。先前的測試只涵蓋轉換，未納入 TinyPNG，而且由於 MAZANOKE 的 PNG 匯出較慢，給了它較低的評級。"
     },
     "cmp:tinypng:trial.method": {
       "h": "39158c90db6a",

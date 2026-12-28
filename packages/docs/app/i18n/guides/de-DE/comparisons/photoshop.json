@@ -365,8 +365,8 @@
       "t": "Der Camera-Raw-Filter"
     },
     "alt:photoshop:app:gimp.intro": {
-      "h": "2842aeb3b1bf",
-      "t": "GIMP ist ein kostenloser Fotoeditor für alle, die **Filter anpassen oder eine Reihe von Bildern automatisieren** möchten. Unsere Ergebnisse decken nur GIMP 3.2.2 unter Linux ab."
+      "h": "bd486e5a98f0",
+      "t": "GIMP ist ein kostenloser Fotoeditor für alle, die **Filter anpassen oder eine Reihe von Bildern automatisieren** möchten. Unsere Geschwindigkeitsergebnisse decken GIMP 3.2.8 auf dem Mac und 3.2.2 unter Linux ab."
     },
     "alt:photoshop:app:gimp.rev.intro": {
       "h": "e0ad8b205087",

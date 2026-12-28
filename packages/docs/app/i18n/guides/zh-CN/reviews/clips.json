@@ -89,26 +89,22 @@
       "t": "本评测介绍的是测试版，依据其公开文档和代码编写。Agent-Native Clips 由我们开发。"
     },
     "rev:clips:method[1][0]": {
-      "h": "d104d76a5777",
-      "t": "关于 Loom 功能和套餐的信息来自 ScreenOtter 于 December 10, 2026 发布的评测。ScreenOtter 开发了竞品录屏工具，作者曾通过试用版体验 Loom。我们没有使用 Loom 账户，也没有自行核对其价格表。"
+      "h": "53865e746e23",
+      "t": "关于 Loom 功能和套餐的信息来自 ScreenOtter 于 December 10, 2026 发布的评测。ScreenOtter 开发了竞品录屏工具，作者曾通过试用版体验 Loom。我们在试用账户上对 Loom 进行了计时。我们没有自行核对其价格表。"
     },
     "rev:clips:method[2][0]": {
       "h": "940250443e04",
       "t": "Clips 的发布说明提到，可以在 Agent-Native 移动应用中录制摄像头视频，但我们没有找到可用于录制屏幕的 Clips 手机应用。"
     },
     "rev:clips:method[3][0]": {
-      "h": "393e5634c60f",
-      "t": "我们给 Loom 的开发评分为 D。我们于 December 22, 2026 查看了其发布记录，发现从 December 2025 到 November 2026 这 12 个月中，只有 3 个月发布了网页或 Mac 更新。"
-    },
-    "rev:clips:method[4][0]": {
       "h": "371f8008b5c6",
       "t": "我们没有评估 Loom 的自定义功能。"
     },
-    "rev:clips:method[5][0]": {
+    "rev:clips:method[4][0]": {
       "h": "26e3fa5b97ac",
       "t": "我们在 Ubuntu 24.04 上的 Chrome 159 中，使用 Clips 测试版文件阅读器打开了 Microsoft VS Code 文档中发布的 10 个 MP4 文件。每个文件的画面宽度和高度、时长以及 3 个预览帧都匹配。"
     },
-    "rev:clips:method[6][0]": {
+    "rev:clips:method[5][0]": {
       "h": "be94bf11e28a",
       "t": "我们没有测试音频、上传功能或 Loom 链接。"
     },

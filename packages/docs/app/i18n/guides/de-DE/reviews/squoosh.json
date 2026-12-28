@@ -61,8 +61,8 @@
       "t": "**Wie stark können Sie ein Foto verkleinern**, bevor feine Details verloren gehen, ohne es auf den Server eines anderen hochzuladen? Und lohnt es sich, jedes Bild von Hand anzupassen, wenn Sie dafür TinyPNGs Stapelverarbeitung aufgeben?"
     },
     "rev:squoosh:v.good[0]": {
-      "h": "dbc449ba50f8",
-      "t": "**Sehen Sie vor dem Speichern, was verloren geht.** Passen Sie Qualität, Format oder Abmessungen an und achten Sie in der Vorschau auf blockige Kanten."
+      "h": "46df0738eaa8",
+      "t": "**Sehen Sie vor dem Speichern, was verloren geht.** Passen Sie die Qualität an und achten Sie auf blockige Kanten. Bei den von uns gewählten Einstellungen erzeugte TinyPNG die kleinsten JPEGs. MAZANOKE war am schnellsten, erzeugte aber die größten."
     },
     "rev:squoosh:v.good[1]": {
       "h": "d5fb294957f7",
@@ -93,8 +93,8 @@
       "t": "Ein erfundenes Bild namens harbor-photo.png ist in Squoosh geöffnet. Wenn Sie Resize aktivieren und Width von 640 auf 320 ändern, wird Height auf 240 angepasst und die Ausgabedatei von 3.83 kB auf 1.91 kB verkleinert. Wenn Sie Resize anschließend deaktivieren, wird der Ausgangszustand wiederhergestellt."
     },
     "rev:squoosh:perf": {
-      "h": "d0bfb86c0695",
-      "t": "MAZANOKE hat alle drei Aufgaben am schnellsten erledigt. Das JPEG hat es in 1,1 Sekunden komprimiert, verglichen mit 3,2 Sekunden bei Squoosh und 25,1 Sekunden bei TinyPNG. Bei der PNG war TinyPNG schneller als Squoosh, 5,3 Sekunden zu 6,8. Der frühere Test umfasste nur die Konvertierung, ließ TinyPNG aus und gab MAZANOKE wegen seines langsamen PNG-Exports eine schlechtere Note."
+      "h": "3310bc431133",
+      "t": "MAZANOKE hat alle drei Aufgaben am schnellsten erledigt, erzeugte aber die größten JPEGs. TinyPNG erzeugte die kleinsten. Die Qualitätseinstellungen unterschieden sich. Das JPEG hat es in 1,1 Sekunden komprimiert, verglichen mit 3,2 Sekunden bei Squoosh und 25,1 Sekunden bei TinyPNG. Bei der PNG war TinyPNG schneller als Squoosh, 5,3 Sekunden zu 6,8. Der frühere Test umfasste nur die Konvertierung, ließ TinyPNG aus und gab MAZANOKE wegen seines langsamen PNG-Exports eine schlechtere Note."
     },
     "rev:squoosh:method[0][0]": {
       "h": "40542c7c911c",

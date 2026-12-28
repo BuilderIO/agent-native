@@ -185,8 +185,8 @@
       "t": "**Manche Seiten verlangen zusätzliche Prüfungen.** Eine Person sagt, Seiten, die sie früher problemlos besuchte, baten sie nun, zu beweisen, dass sie ein Mensch ist."
     },
     "alt:google-chrome:app:brave.rev.bad[2]": {
-      "h": "9cac81773b86",
-      "t": "**Gespeicherte Passwörter wechseln nicht von Chrome zu Brave.** Behalte Chrome verfügbar, bis du dich bei den Websites, die du brauchst, von Brave aus anmelden kannst."
+      "h": "50d08fe17563",
+      "t": "**Brave bot bei unserem Chrome-Import keine Passwörter an.** Sie können sie separat per CSV übertragen. Löschen Sie die Datei direkt nach dem Importieren, da jeder, der sie öffnet, die Passwörter lesen kann."
     },
     "alt:google-chrome:app:brave.rev.q[0].text": {
       "h": "a3b2b252438c",

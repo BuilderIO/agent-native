@@ -629,8 +629,8 @@
       "t": "फ़ोटो के बड़े संग्रह को व्यवस्थित करने के लिए"
     },
     "orig:lightroom:perf.summary": {
-      "h": "31f6622c87a1",
-      "t": "**Lightroom Classic तैयार shoot एक्सपोर्ट करने में सबसे तेज़ है, darktable उसके ठीक पीछे है।** RawTherapee में काफ़ी ज़्यादा समय लगता है, और LightCraft में उसके निर्माताओं के अपने release में न मौजूद crash fix के साथ भी कई मिनट लग सकते हैं।\n\nनया folder खोलने के लिए darktable और RawTherapee लगभग तुरंत लगते हैं, और darktable किसी batch को सबसे तेज़ चमकाता है।"
+      "h": "702d4b968317",
+      "t": "**Lightroom Classic ने 20 रॉ तस्वीरों को darktable के लगभग आधे समय में एक्सपोर्ट किया।** RawTherapee में काफ़ी ज़्यादा समय लगता है, और LightCraft में उसके निर्माताओं के अपने release में न मौजूद crash fix के साथ भी कई मिनट लग सकते हैं।\n\nनया folder खोलने के लिए darktable और RawTherapee लगभग तुरंत लगते हैं, और darktable किसी batch को सबसे तेज़ चमकाता है।"
     },
     "orig:lightroom:perf.scope": {
       "h": "fc6d92ee8954",
@@ -885,8 +885,8 @@
       "t": "Cameraderie, 2026"
     },
     "cmp:lightroom:trial.summary": {
-      "h": "31f6622c87a1",
-      "t": "**Lightroom Classic तैयार shoot एक्सपोर्ट करने में सबसे तेज़ है, darktable उसके ठीक पीछे है।** RawTherapee में काफ़ी ज़्यादा समय लगता है, और LightCraft में उसके निर्माताओं के अपने release में न मौजूद crash fix के साथ भी कई मिनट लग सकते हैं।\n\nनया folder खोलने के लिए darktable और RawTherapee लगभग तुरंत लगते हैं, और darktable किसी batch को सबसे तेज़ चमकाता है।"
+      "h": "702d4b968317",
+      "t": "**Lightroom Classic ने 20 रॉ तस्वीरों को darktable के लगभग आधे समय में एक्सपोर्ट किया।** RawTherapee में काफ़ी ज़्यादा समय लगता है, और LightCraft में उसके निर्माताओं के अपने release में न मौजूद crash fix के साथ भी कई मिनट लग सकते हैं।\n\nनया folder खोलने के लिए darktable और RawTherapee लगभग तुरंत लगते हैं, और darktable किसी batch को सबसे तेज़ चमकाता है।"
     },
     "cmp:lightroom:trial.method": {
       "h": "b3491c8dfe26",

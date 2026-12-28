@@ -73,14 +73,18 @@
       "t": "**快速导出 PDF。**修改后，我们几秒钟就能重新校对整本书。"
     },
     "rev:designcraft:v.bad[0]": {
+      "h": "b8f621041be6",
+      "t": "**在重新加载网页应用前请保存。** 你可能会丢失未保存的编辑。"
+    },
+    "rev:designcraft:v.bad[1]": {
       "h": "cff3d08c10e3",
       "t": "**导入的文字可能会消失。**缺少字体时，标题会丢失；DesignCraft 还会在不提示的情况下跳过尾注。"
     },
-    "rev:designcraft:v.bad[1]": {
+    "rev:designcraft:v.bad[2]": {
       "h": "84dac5a861e2",
       "t": "**与 InDesign 交接不可靠。**16 份版面中只有 5 份能完整地回到 InDesign。"
     },
-    "rev:designcraft:v.bad[2]": {
+    "rev:designcraft:v.bad[3]": {
       "h": "e1a97b05c534",
       "t": "**蓝色渐变在 PDF/X-1a 中可能出现条带。** 一位用户反馈，导出为 PDF/X-1a 的蓝色渐变出现了灰色或棕色条带。"
     },

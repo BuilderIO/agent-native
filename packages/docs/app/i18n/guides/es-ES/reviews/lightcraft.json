@@ -117,8 +117,8 @@
       "t": "La cuadrícula de fotos de LightCraft muestra bocas de dragón, el Matterhorn y un faro en la costa. El Matterhorn se abre en grande sobre una tira de fotos pequeñas y luego vuelve a aparecer la cuadrícula."
     },
     "rev:lightcraft:perf": {
-      "h": "31f6622c87a1",
-      "t": "**Lightroom Classic es el más rápido para exportar una sesión terminada, con darktable justo detrás.** RawTherapee tarda notablemente más, y LightCraft puede tardar varios minutos, incluso con una corrección de un cierre que el propio lanzamiento de sus fabricantes no tiene.\n\nPara abrir una carpeta nueva, darktable y RawTherapee se sienten casi instantáneos, y darktable aclara un lote más rápido."
+      "h": "702d4b968317",
+      "t": "**Lightroom Classic exportó 20 fotos raw en aproximadamente la mitad de tiempo que darktable.** RawTherapee tarda notablemente más, y LightCraft puede tardar varios minutos incluso con una corrección de fallos que su propia versión oficial no incluye.\n\nPara abrir una carpeta nueva, darktable y RawTherapee parecen casi instantáneos, y darktable aclara un lote más rápido."
     },
     "rev:lightcraft:method[0][0]": {
       "h": "9993270f0adf",

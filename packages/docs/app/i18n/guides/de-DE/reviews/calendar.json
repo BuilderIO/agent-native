@@ -41,8 +41,8 @@
       "t": "**Der Code von Agent-Native Calendar bündelt Prüfungen auf Konflikte über mehrere Kalender, Buchungslinks mit eigenen Fragen, E-Mails mit Gasterinnerungen und Arbeitsorte in einem kostenlosen Arbeitsbereich**, obwohl wir sie nicht live getestet haben. Wir fanden keine Zahlungsoption, keine Aufgabenliste und keine Handy-App.\n\nGoogle Calendar gibt jedem persönlichen Konto eine kostenlose Buchungsseite, während Prüfungen über mehrere Kalender, Erinnerungen und Stripe-Zahlungen in berechtigten kostenpflichtigen Tarifen liegen und Arbeitsort und Fokuszeit berechtigte Google-Workspace-Tarife für Arbeit oder Schule brauchen."
     },
     "rev:calendar:takeaway": {
-      "h": "edec12c3c99e",
-      "t": "**Probiere Agent-Native Calendar aus, wenn du über mehrere Google-Kalender oder Teammitglieder hinweg planst** und Tastaturnavigation, die Suche nach freien Zeiten über mehrere Kalender und reichhaltigere Buchungslinks willst, ohne für eine höhere Google-Stufe zu zahlen.\n\n**Bleibe bei Google Calendar, wenn du Stripe-Zahlungen für Buchungen, eine Aufgabenliste, wiederkehrende .ics-Importe oder eine App für Handy und Desktop brauchst.** Die kostenlose Buchungsseite reicht bereits, wenn ein Link, der gegen einen Kalender geprüft wird, deinen Zeitplan abdeckt."
+      "h": "cf0102588677",
+      "t": "**Probiere Agent-Native Calendar aus, wenn du über mehrere Google-Kalender hinweg planst.** Es hilft dir, Lücken in einer vollen Woche zu erkennen. Teste den Buchungslink auf einem separaten Kalender, bevor du ihn an Kunden sendest.\n\n**Bleibe bei Google Calendar, wenn du Stripe-Zahlungen für Buchungen, eine Aufgabenliste, wiederkehrende .ics-Importe oder eine App für Handy und Desktop brauchst.** Die kostenlose Buchungsseite reicht bereits, wenn ein Link, der gegen einen Kalender geprüft wird, deinen Zeitplan abdeckt."
     },
     "rev:calendar:feedback": {
       "h": "ad808efb04e7",
@@ -69,8 +69,8 @@
       "t": "**Die Tastaturnavigation spiegelt Google Calendar.** Wechsle Ansichten mit D, W oder M, gehe mit J oder K weiter, zeige Kalender von Teammitgliedern mit P und durchsuche Termine ab / oder mit ⌘K."
     },
     "rev:calendar:v.bad[0]": {
-      "h": "8e7dee705173",
-      "t": "**Es ist eine kostenlose Alpha mit Lücken bei dem, was wir getestet haben.** Wir haben den Live-Abgleich mit Google und Buchungsseiten in einem echten Konto nicht geprüft."
+      "h": "b00d82490b23",
+      "t": "**Gäste können Zeiten sehen, die sie nicht buchen können.** Zwei Zeitfenster sahen in unserer lokalen Kopie frei aus, kamen aber als belegt zurück. Den Live-Abgleich mit Google und gehostete Buchungen haben wir nicht geprüft."
     },
     "rev:calendar:v.bad[1]": {
       "h": "87d82a955e17",
@@ -273,8 +273,8 @@
       "t": "Was Sie erwartet"
     },
     "rev:calendar:compat.table.row[0].c[0]": {
-      "h": "78bc40451cbe",
-      "t": "Synchronisierung mit Google"
+      "h": "1f5be3d26862",
+      "t": "Google-Synchronisierung im Code, live nicht getestet"
     },
     "rev:calendar:compat.table.row[0].c[1]": {
       "h": "6ef9ec443649",
@@ -429,8 +429,8 @@
       "t": " , die nach einer Buchung ablaufen, und "
     },
     "rev:calendar:story:bookings.b[3].t[0]": {
-      "h": "28689bb3e33a",
-      "t": "**Die lokale Buchungsseite blendete zwei Kalenderkonflikte aus.** Ein Gast buchte 10 Uhr und das Meeting erschien im Kalender. Der nächste Besucher sah dieses Zeitfenster nicht mehr. Zwei andere Zeiten wurden als verfügbar angezeigt, kamen aber als belegt zurück, als der Gast versuchte zu buchen.\n\nAgent-Native Calendar nimmt keine Zahlungen entgegen. Gehostete Buchungen, Erinnerungs-E-Mails oder den Live-Sync mit Google haben wir nicht geprüft."
+      "h": "a2f8295d446a",
+      "t": "**Zwei Zeitfenster sahen frei aus, konnten aber nicht gebucht werden.** Ein Gast buchte 10 Uhr und das Meeting erschien im Kalender. Der nächste Besucher sah dieses Zeitfenster nicht mehr. Zwei andere Zeiten wurden als verfügbar angezeigt, kamen aber als belegt zurück, als der Gast versuchte zu buchen.\n\nAgent-Native Calendar nimmt keine Zahlungen entgegen. Gehostete Buchungen, Erinnerungs-E-Mails oder den Live-Sync mit Google haben wir nicht geprüft."
     },
     "rev:calendar:story:planning-limits.heading": {
       "h": "bcaca1b6ccd8",

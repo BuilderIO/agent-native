@@ -109,70 +109,66 @@
       "t": "Syncthing war mit 400 kleinen Dateien am schnellsten. Dropbox war mit einer großen Datei und mit einer Bearbeitung dieser Datei am schnellsten. Google Drive war bei allen drei Aufgaben am langsamsten. Syncthing fiel von A (100) auf B (76,6), weil der frühere Test es nur mit Nextcloud verglichen hat, während dieser es mit Dropbox und Google Drive vergleicht."
     },
     "rev:syncthing:method[0][0]": {
-      "h": "c5e06adece35",
-      "t": "Wir haben die Entwicklungsbewertung von Dropbox entfernt, weil wir nicht bestätigen konnten, ob sich die Dateisynchronisierungs-App im Juli, August oder September geändert hat."
-    },
-    "rev:syncthing:method[1][0]": {
       "h": "9f750f89f4b3",
       "t": "Wir haben mit einem Skript zwei lokale Kopien von Syncthing 2.2.0 auf einem Mac eingerichtet. In einem der drei freigegebenen Ordner haben wir die Ignorierregeln überprüft.\n\nSyncthing führte jeweils eine Version der Bildunterschrift und der gelöschten JPEG-Datei auf. Wir haben keine der beiden Dateien wiederhergestellt.\n\nDie Funktionstabelle basiert auf der Dokumentation von Syncthing sowie den Hilfs- und Preisseiten von Dropbox."
     },
-    "rev:syncthing:method[2][0]": {
+    "rev:syncthing:method[1][0]": {
       "h": "6dc611a2e4d9",
       "t": "Syncthing erklärt, wie Sie Geräte "
     },
-    "rev:syncthing:method[2][1]": {
+    "rev:syncthing:method[1][1]": {
       "h": "01b481217c63",
       "t": "verknüpfen und Ordner teilen"
     },
-    "rev:syncthing:method[2][2]": {
+    "rev:syncthing:method[1][2]": {
       "h": "2bac7607784b",
       "t": " und wie Sie "
     },
-    "rev:syncthing:method[2][3]": {
+    "rev:syncthing:method[1][3]": {
       "h": "8037dcf9117f",
       "t": "einschränken, welche Geräte Änderungen senden dürfen"
     },
-    "rev:syncthing:method[2][4]": {
+    "rev:syncthing:method[1][4]": {
       "h": "cdb4ee2aea69",
       "t": "."
     },
-    "rev:syncthing:method[3][0]": {
+    "rev:syncthing:method[2][0]": {
       "h": "0f1f9452b2aa",
       "t": "Erfahren Sie, wie Syncthing mit "
     },
-    "rev:syncthing:method[3][1]": {
+    "rev:syncthing:method[2][1]": {
       "h": "44313c5a973b",
       "t": "konfliktbehafteten Änderungen"
     },
-    "rev:syncthing:method[3][2]": {
+    "rev:syncthing:method[2][2]": {
       "h": "6201111b83a0",
       "t": " und "
     },
-    "rev:syncthing:method[3][3]": {
+    "rev:syncthing:method[2][3]": {
       "h": "eab85c969601",
       "t": "älteren Versionen"
     },
-    "rev:syncthing:method[3][4]": {
+    "rev:syncthing:method[2][4]": {
       "h": "b02d69de2314",
       "t": " umgeht und wie Dropbox "
     },
-    "rev:syncthing:method[3][5]": {
+    "rev:syncthing:method[2][5]": {
       "h": "3784a10c4006",
       "t": "Konfliktkopien"
     },
-    "rev:syncthing:method[3][6]": {
+    "rev:syncthing:method[2][6]": {
       "h": "6201111b83a0",
       "t": " und "
     },
-    "rev:syncthing:method[3][7]": {
+    "rev:syncthing:method[2][7]": {
       "h": "6ac2bb81735c",
       "t": "gelöschte Dateien"
     },
-    "rev:syncthing:method[3][8]": {
+    "rev:syncthing:method[2][8]": {
       "h": "cdb4ee2aea69",
       "t": " handhabt."
     },
-    "rev:syncthing:method[4][0]": {
+    "rev:syncthing:method[3][0]": {
       "h": "1a163a33a171",
       "t": "Bilder: Sie zeigen zwei Kopien von Syncthing auf einem Mac, benannt als Studio (aufgeführt als Studio Mac) und Laptop. Auf Studio Mac haben wir für einen Ordner Ignorierregeln festgelegt. Der Unterordner Archive und eine .tmp-Datei blieben auf dieser Kopie.\n\nDie drei Einträge für Captions.txt zeigen die erste Synchronisierung und zwei spätere Änderungen. Wir haben keine der beiden Dateien wiederhergestellt.\n\nWir haben auf dem Laptop einen Entwurf zum Ordner mit Empfangsberechtigung hinzugefügt. Elf Sekunden nach dem Hinzufügen des Entwurfs war er auf Studio nicht mehr vorhanden."
     },

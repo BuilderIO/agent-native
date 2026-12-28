@@ -73,14 +73,18 @@
       "t": "**Exportación rápida a PDF.** Tras una corrección, pudimos volver a revisar un libro entero en unos segundos."
     },
     "rev:designcraft:v.bad[0]": {
+      "h": "b8f621041be6",
+      "t": "**Guarda antes de recargar la app web.** Puedes perder las ediciones no guardadas."
+    },
+    "rev:designcraft:v.bad[1]": {
       "h": "cff3d08c10e3",
       "t": "**El texto importado puede desaparecer.** Perdimos títulos cuando faltaban fuentes y DesignCraft omite las notas finales sin avisar."
     },
-    "rev:designcraft:v.bad[1]": {
+    "rev:designcraft:v.bad[2]": {
       "h": "84dac5a861e2",
       "t": "**Transferencias poco fiables a InDesign.** Solo 5 de 16 maquetaciones volvieron intactas a InDesign."
     },
-    "rev:designcraft:v.bad[2]": {
+    "rev:designcraft:v.bad[3]": {
       "h": "e1a97b05c534",
       "t": "**Los degradados azules pueden presentar bandas en PDF/X-1a.** Un usuario informó de bandas grises o marrones en degradados azules exportados a PDF/X-1a."
     },

@@ -653,8 +653,8 @@
       "t": "Wir haben in Shotcut kein Multicam-Werkzeug gefunden. Es ist geplant."
     },
     "cmp:premiere-pro:row:proxies.note": {
-      "h": "541864dd4613",
-      "t": "Kdenlive lieferte uns mit x264 auf unserem Mac eine Bearbeitungskopie mit 640 × 360. Automatic (VideoToolBox) beließ sie bei 4K. Mit ausgeschaltetem Use Proxy Clips beim Export behielt das 4K-Video feine Streifen, die im Proxy verschwunden waren."
+      "h": "a91805d3e4e5",
+      "t": "In Kdenlive für Mac lieferte uns x264 eine Bearbeitungskopie mit 640 × 360. Automatic (VideoToolBox) beließ sie bei 4K. Mit ausgeschaltetem Use Proxy Clips beim Export behielt das 4K-Video feine Streifen, die im Proxy verschwunden waren."
     },
     "cmp:premiere-pro:row:captions.note": {
       "h": "9eedc175fe02",

@@ -117,22 +117,18 @@
       "t": "O AppFlowy adicionou fórmulas na versão 0.14.5, em setembro de 2026. As exportações em Markdown quase não tinham linhas em branco, e nenhuma das nossas 12 páginas ficou com a aparência certa ao voltar para o Notion."
     },
     "rev:appflowy:method[1][0]": {
-      "h": "efbea5169149",
-      "t": "A nota de Desenvolvimento do Notion caiu de A para B depois que conferimos a lista completa de lançamentos e não encontramos registros para junho nem novembro."
-    },
-    "rev:appflowy:method[2][0]": {
       "h": "b351fc394e08",
       "t": "Para a verificação de recursos usamos o AppFlowy 0.15.3 em um Mac em dezembro de 2026 sem conta. Importamos duas páginas Markdown e três arquivos CSV feitos no formato do Notion. Criamos um quadro e um calendário e exportamos páginas e tabelas. Não fizemos login no Notion nem na nuvem do AppFlowy para essa verificação. Para os recursos do Notion e as importações na nuvem e o compartilhamento do AppFlowy, usamos os guias, páginas de preços e notas de lançamento dos fabricantes. Testamos uma fórmula separadamente em um espaço local no AppFlowy 0.16.0 em um Mac. O total atualizou enquanto editávamos a quantidade, mas o app travou ao reiniciar. Em outro espaço local na 0.16.0, adicionamos uma Relation a Orders e ativamos Two-way relation. O AppFlowy adicionou uma coluna em Products ligando de volta a Orders. Verificamos ambos os vínculos após renomear o produto e reiniciar o app. Em 25 de dezembro de 2026, tanto o AppFlowy 0.15.3 quanto o 0.16.0 recusaram o arquivo Markdown de 1,4 MB em um Mac sem login. Ambas as versões aceitaram o arquivo dividido em três."
     },
-    "rev:appflowy:method[3][0]": {
+    "rev:appflowy:method[2][0]": {
       "h": "7df4036ac844",
       "t": "Para a nota de Compatibilidade, selecionamos juntas dez páginas Markdown de uma exportação pública do Notion do manual de funcionários da Blendle. Usamos Text & Markdown no AppFlowy 0.15.3 em um Mac offline. Conferimos cada título e comparamos o começo e o fim de cada página com o texto original. Não importamos um ZIP nem um espaço de trabalho inteiro. Os títulos incluíam IDs de arquivos. Não avaliamos o layout, os links, as imagens nem os bancos de dados."
     },
-    "rev:appflowy:method[4][0]": {
+    "rev:appflowy:method[3][0]": {
       "h": "5319b0d46613",
       "t": "No teste separado de retorno, usamos 12 páginas que criamos no Notion e exportamos como Markdown. Definimos as 12 páginas antes de os dois avaliadores verem qualquer página do AppFlowy. Abrimos as páginas no AppFlowy 0.15.3. Onze foram usadas em um Mac sem conta e com o acesso do aplicativo à internet bloqueado. A primeira foi usada em outro Mac, que estava online; não registramos se o próprio AppFlowy ficou online ou se havia uma conta conectada. Em cada página principal, alteramos uma frase curta, exportamos a página como Markdown e a importamos de volta para o Notion. Fornecemos ao Notion o arquivo ZIP exatamente como o AppFlowy o salvou. Não tentamos descompactá-lo e importar só o arquivo Markdown. O navegador que usamos para o Notion estava configurado com um chaveiro provisório, em vez do armazenamento de senhas do próprio Mac. Uma página tem um banco de dados, que importamos como CSV e avaliamos apenas dentro do AppFlowy. Outra tem duas subpáginas, e avaliamos apenas a página principal. Importamos essas partes mais tarde do que o planejado, então não descontamos pontos do AppFlowy porque elas apareceram como páginas separadas. Nenhuma das 12 páginas tinha imagens. Uma página foi aprovada se ficou com a aparência certa no AppFlowy e depois no Notion, com nossa edição mantida. Um título duplicado ou com texto extra do nome do arquivo, por si só, não reprovava uma página. Os avaliadores eram dois modelos de IA diferentes. Eles analisaram imagens de todas as páginas, que mantemos privadas."
     },
-    "rev:appflowy:method[5][0]": {
+    "rev:appflowy:method[4][0]": {
       "h": "81c263c9cc3b",
       "t": "Imagens: sem uma conta, o AppFlowy importa arquivos de texto, Markdown e CSV."
     },

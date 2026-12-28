@@ -9,8 +9,8 @@
       "t": "Elige **MAZANOKE** para una carpeta de fotos privadas, **Squoosh** para ver cuánto detalle puede perder una imagen, o **TinyPNG** para comprimir automáticamente las subidas de WordPress."
     },
     "alt:tinypng:overview": {
-      "h": "a9387df443bc",
-      "t": "Sigue usando TinyPNG para subir imágenes automáticamente a WordPress. Si prefieres elegir los formatos, Squoosh muestra una vista previa de AVIF y JPEG XL antes de guardar."
+      "h": "f4d9d73aebb3",
+      "t": "Sigue usando TinyPNG para subir imágenes automáticamente a WordPress. Generó los JPEG más pequeños en nuestra prueba. MAZANOKE fue la más rápida, pero generó los más grandes con los ajustes que usamos. Si prefieres elegir los formatos, Squoosh muestra una vista previa de AVIF y JPEG XL antes de guardar."
     },
     "alt:tinypng:orig.intro": {
       "h": "634477222eb9",
@@ -205,12 +205,12 @@
       "t": "El lado derecho está configurado a propósito con ocho colores."
     },
     "alt:tinypng:app:squoosh.slides[1].alt": {
-      "h": "5d4cc3d66cf1",
-      "t": "El faro de Heceta Head abierto en Squoosh. Al bajar de 75 a 11 el control de calidad de MozJPEG, el lado derecho se ve pixelado y el archivo pasa de 374 kB a 48.8 kB. Al volver a subirlo a 75, se restaura la imagen."
+      "h": "def07be9c3bf",
+      "t": "Squoosh en bucle local con la fotografía del faro Heceta Head de Carol M. Highsmith donde bajar el control de Quality MozJPEG de 75 a 11 por pasos recorta el archivo de 374 kB a 48.8 kB con cielo en bloques y bordes rotos, arrastrar el control de comparación revela el lado comprimido, y luego restaurar Quality 75 vuelve al inicio"
     },
     "alt:tinypng:app:squoosh.slides[1].clip.alt": {
-      "h": "5d4cc3d66cf1",
-      "t": "El faro de Heceta Head abierto en Squoosh. Al bajar de 75 a 11 el control de calidad de MozJPEG, el lado derecho se ve pixelado y el archivo pasa de 374 kB a 48.8 kB. Al volver a subirlo a 75, se restaura la imagen."
+      "h": "def07be9c3bf",
+      "t": "Squoosh en bucle local con la fotografía del faro Heceta Head de Carol M. Highsmith donde bajar el control de Quality MozJPEG de 75 a 11 por pasos recorta el archivo de 374 kB a 48.8 kB con cielo en bloques y bordes rotos, arrastrar el control de comparación revela el lado comprimido, y luego restaurar Quality 75 vuelve al inicio"
     },
     "alt:tinypng:app:squoosh.slides[2].alt": {
       "h": "b3ad3d67bcf1",
@@ -389,8 +389,8 @@
       "t": "Compara la alternativa gratuita a TinyPNG"
     },
     "orig:tinypng:perf.summary": {
-      "h": "d0bfb86c0695",
-      "t": "MAZANOKE terminó los tres trabajos más rápido que las demás. Comprimió el JPEG en 1.1 segundos, frente a los 3.2 segundos de Squoosh y los 25.1 segundos de TinyPNG. TinyPNG superó a Squoosh con el PNG, 5.3 segundos frente a 6.8. La prueba anterior cubría solo la conversión, dejaba fuera a TinyPNG y dio a MAZANOKE una nota más baja por lo lenta que era su exportación a PNG."
+      "h": "3310bc431133",
+      "t": "MAZANOKE terminó los tres trabajos más rápido pero generó los JPEG más grandes. TinyPNG generó los más pequeños. Los ajustes de calidad fueron distintos. Comprimió el JPEG en 1.1 segundos, frente a los 3.2 segundos de Squoosh y los 25.1 segundos de TinyPNG. TinyPNG superó a Squoosh con el PNG, 5.3 segundos frente a 6.8. La prueba anterior cubría solo la conversión, dejaba fuera a TinyPNG y dio a MAZANOKE una nota más baja por lo lenta que era su exportación a PNG."
     },
     "orig:tinypng:perf.scope": {
       "h": "d63962c323e7",
@@ -533,8 +533,8 @@
       "t": "Hacker News, 2025"
     },
     "cmp:tinypng:trial.summary": {
-      "h": "d0bfb86c0695",
-      "t": "MAZANOKE terminó los tres trabajos más rápido que las demás. Comprimió el JPEG en 1.1 segundos, frente a los 3.2 segundos de Squoosh y los 25.1 segundos de TinyPNG. TinyPNG superó a Squoosh con el PNG, 5.3 segundos frente a 6.8. La prueba anterior cubría solo la conversión, dejaba fuera a TinyPNG y dio a MAZANOKE una nota más baja por lo lenta que era su exportación a PNG."
+      "h": "3310bc431133",
+      "t": "MAZANOKE terminó los tres trabajos más rápido pero generó los JPEG más grandes. TinyPNG generó los más pequeños. Los ajustes de calidad fueron distintos. Comprimió el JPEG en 1.1 segundos, frente a los 3.2 segundos de Squoosh y los 25.1 segundos de TinyPNG. TinyPNG superó a Squoosh con el PNG, 5.3 segundos frente a 6.8. La prueba anterior cubría solo la conversión, dejaba fuera a TinyPNG y dio a MAZANOKE una nota más baja por lo lenta que era su exportación a PNG."
     },
     "cmp:tinypng:trial.method": {
       "h": "39158c90db6a",

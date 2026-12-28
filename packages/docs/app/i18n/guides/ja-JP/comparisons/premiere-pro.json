@@ -653,8 +653,8 @@
       "t": "Shotcut にマルチカメラ機能は見つかりませんでした。今後の対応が予定されています。"
     },
     "cmp:premiere-pro:row:proxies.note": {
-      "h": "541864dd4613",
-      "t": "KdenliveはMac上でx264を使うと640 × 360の編集用コピーを作成しました。Automatic (VideoToolBox) では4Kのままでした。書き出し時に Use Proxy Clips をオフにすると、プロキシでは消えた細かい縞模様が4K動画で保たれました。"
+      "h": "a91805d3e4e5",
+      "t": "Mac 版 Kdenlive では、x264 を使うと 640 × 360 の編集用コピーが作成されました。Automatic (VideoToolBox) では4Kのままでした。書き出し時に Use Proxy Clips をオフにすると、プロキシでは消えた細かい縞模様が4K動画で保たれました。"
     },
     "cmp:premiere-pro:row:captions.note": {
       "h": "9eedc175fe02",

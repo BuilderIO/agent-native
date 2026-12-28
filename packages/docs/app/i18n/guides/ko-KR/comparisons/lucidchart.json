@@ -85,12 +85,16 @@
       "t": "동료에게 Visio 파일을 다시 보낼 수 있나요?"
     },
     "alt:lucidchart:orig.rev.qa[0].a": {
-      "h": "53a165fe9542",
-      "t": "Lucid의 모든 요금제에서 Visio 가져오기를 지원합니다. Visio 파일을 내보내려면 유료 요금제가 필요합니다. 그래도 2026년 12월에 새로 만든 무료 계정으로 Visio 파일을 내려받을 수 있었습니다."
+      "h": "495427f5780b",
+      "t": "가져온 Visio 파일은 무료로 볼 수 있습니다. Lucid는 편집과 Visio 내보내기를 유료 기능으로 나열합니다. 그래도 2026년 12월에 새로 만든 무료 계정으로 Visio 파일을 내려받을 수 있었습니다."
     },
     "alt:lucidchart:orig.rev.qa[0].sources[0]": {
       "h": "4f272d4cec59",
       "t": "Lucid 요금제 비교"
+    },
+    "alt:lucidchart:orig.rev.qa[0].sources[1]": {
+      "h": "c91cc6e87e4f",
+      "t": "파일 가져오기에 관한 Lucid 안내"
     },
     "alt:lucidchart:orig.rev.qa[1].q": {
       "h": "78219a19dee4",
@@ -673,8 +677,8 @@
       "t": "다이어그램이 대화에서 시작되고 완성도보다 속도가 중요하다면 Excalidraw로 전환하라.\n\n다이어그램이 문서나 코드에 속하고 자주 바뀐다면 Mermaid Live Editor로 전환하라.\n\n주로 데이터베이스를 설계한다면 drawDB로 전환하라.\n\n템플릿으로 만드는 정식 다이어그램에는 draw.io를 선택하라.\n\n**팀이 정식 다이어그램 라이브러리를 공유한다면 Lucidchart를 계속 사용하라**. 클라우드 및 비즈니스 아이콘이 필요하거나 Visio 파일을 교환하는 경우도 마찬가지이다. Visio 내보내기에는 유료 플랜이 필요하다.\n\n다시 만들 여유가 없다면 원본을 그대로 보관하라."
     },
     "cmp:lucidchart:method": {
-      "h": "8180e093af0e",
-      "t": "Lucid의 릴리스 노트는 여러 앱을 다룹니다. Lucidchart 자체가 어느 달에 변경되었는지 구분할 수 없어 Lucidchart의 개발 항목은 등급을 매기지 않았습니다.\n\ndrawDB에서는 가짜 데이터베이스를 사용했습니다. 마우스로 테이블을 하나 추가하고 crew 테이블을 입력한 뒤 flights 테이블에 연결했습니다. Lucidchart는 웹에서 시간을 측정했습니다. 기능 관련 참고 사항은 Lucid 문서와 사용자들의 보고도 함께 참고했습니다.\n\ndraw.io의 기능은 공개 코드와 문서에서 확인했습니다. 웹 편집기에서 Lucidchart VSDX 파일 10개와 더 오래된 VDX 파일 10개를 열어보려고 했습니다. 등급에는 VSDX 테스트만 반영됩니다."
+      "h": "f28797867549",
+      "t": "drawDB에서는 가짜 데이터베이스를 사용했습니다. 마우스로 테이블을 하나 추가하고 crew 테이블을 입력한 뒤 flights 테이블에 연결했습니다. Lucidchart는 웹에서 시간을 측정했습니다. 기능 관련 참고 사항은 Lucid 문서와 사용자들의 보고도 함께 참고했습니다.\n\ndraw.io의 기능은 공개 코드와 문서에서 확인했습니다. 웹 편집기에서 Lucidchart VSDX 파일 10개와 더 오래된 VDX 파일 10개를 열어보려고 했습니다. 등급에는 VSDX 테스트만 반영됩니다."
     },
     "cmp:lucidchart:row:flowcharts.note": {
       "h": "48959d3ac42b",

@@ -185,8 +185,8 @@
       "t": "**有些網站會要求額外驗證。**有一人說，他以往毫無問題造訪的網站，開始要求他證明自己是人類。"
     },
     "alt:google-chrome:app:brave.rev.bad[2]": {
-      "h": "9cac81773b86",
-      "t": "**已儲存的密碼無法從 Chrome 移到 Brave。** 請保留 Chrome，直到你能在 Brave 中登入需要的網站為止。"
+      "h": "50d08fe17563",
+      "t": "**Brave 在我們的 Chrome 匯入中未提供密碼移轉。**您可以透過 CSV 單獨移轉密碼。匯入後請立即刪除該檔案，因為任何開啟它的人都能讀取密碼。"
     },
     "alt:google-chrome:app:brave.rev.q[0].text": {
       "h": "a3b2b252438c",

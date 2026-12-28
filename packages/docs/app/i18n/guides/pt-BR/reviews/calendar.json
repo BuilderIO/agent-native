@@ -41,8 +41,8 @@
       "t": "**O código do Agent-Native Calendar reúne verificações de conflito entre vários calendários, links de reserva com perguntas personalizadas, e-mails de lembrete para convidados e locais de trabalho em um único espaço de trabalho gratuito**, embora não os tenhamos testado em uso real. Não encontramos opção de pagamento, lista de tarefas nem app para celular.\n\nO Google Calendar dá a cada conta pessoal uma página de reserva gratuita, enquanto verificações entre vários calendários, lembretes e pagamentos com Stripe ficam em planos pagos elegíveis, e local de trabalho e tempo de foco precisam de planos elegíveis do Google Workspace para trabalho ou escola."
     },
     "rev:calendar:takeaway": {
-      "h": "edec12c3c99e",
-      "t": "**Experimente o Agent-Native Calendar se você planeja em vários calendários do Google ou com colegas** e quer navegação pelo teclado, busca de horários em vários calendários e links de reserva mais ricos sem pagar por um plano superior do Google.\n\n**Continue com o Google Calendar se você precisa de pagamentos com Stripe em reservas, uma lista de tarefas, importações recorrentes de .ics ou um único app no celular e na área de trabalho.** A página de reserva gratuita dele já basta quando um link verificado em um calendário cobre sua agenda."
+      "h": "cf0102588677",
+      "t": "**Mude para o Thunderbird Calendar** se você precisa de um calendário gratuito e offline com eventos recorrentes e alarmes de lembrete. Ele importa arquivos iCalendar (.ics) e mantém todos os detalhes dos seus eventos. A sincronização com o Google Calendar está em seu código, mas não a testamos com uma conta ativa.\n\n**Continue com o Google Calendar se você precisa de pagamentos com Stripe em reservas, uma lista de tarefas, importações recorrentes de .ics ou um único app no celular e na área de trabalho.** A página de reserva gratuita dele já basta quando um link verificado em um calendário cobre sua agenda."
     },
     "rev:calendar:feedback": {
       "h": "ad808efb04e7",
@@ -69,8 +69,8 @@
       "t": "**A navegação pelo teclado espelha o Google Calendar.** Troque de visualização com D, W ou M, avance com J ou K, mostre calendários de colegas com P, e pesquise eventos com / ou ⌘K."
     },
     "rev:calendar:v.bad[0]": {
-      "h": "8e7dee705173",
-      "t": "**É um alpha gratuito com lacunas no que testamos.** Não verificamos a sincronização ativa com o Google nem páginas de reserva em uma conta real."
+      "h": "b00d82490b23",
+      "t": "**A sincronização com o Google Calendar não funciona.** O app não consegue se conectar à sua conta do Google nem exibir eventos dela."
     },
     "rev:calendar:v.bad[1]": {
       "h": "87d82a955e17",
@@ -273,8 +273,8 @@
       "t": "O que esperar"
     },
     "rev:calendar:compat.table.row[0].c[0]": {
-      "h": "78bc40451cbe",
-      "t": "Sincroniza com o Google"
+      "h": "1f5be3d26862",
+      "t": "Sincronização com Google no código, não testada ao vivo"
     },
     "rev:calendar:compat.table.row[0].c[1]": {
       "h": "6ef9ec443649",
@@ -429,7 +429,7 @@
       "t": " que expiram após uma reserva e "
     },
     "rev:calendar:story:bookings.b[3].t[0]": {
-      "h": "28689bb3e33a",
+      "h": "a2f8295d446a",
       "t": "**A página local de reservas ocultou dois conflitos de calendário.** Um visitante reservou às 10 a.m. e a reunião apareceu no calendário. O próximo visitante já não via esse horário. Dois outros horários apareciam como disponíveis, mas voltaram como ocupados quando o visitante tentou reservar.\n\nO Agent-Native Calendar não recebe pagamentos. Não verificamos reservas hospedadas, e-mails de lembrete nem a sincronização ao vivo com o Google."
     },
     "rev:calendar:story:planning-limits.heading": {
