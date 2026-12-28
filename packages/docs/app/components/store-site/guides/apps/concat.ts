@@ -283,7 +283,7 @@ export const concat: AppGuide = {
     ramps:
       "CapCut asked for Pro when we tried to export with the Montage speed curve on Mac. Concat’s Hero speed curve shortened narration and shifted captions automatically. The Montage curve shortened a clip and left a gap before the next photo.",
     green:
-      "Both have green-screen removal. Concat’s color key left streaks on an uneven blue sky; we didn’t test an actual green screen.",
+      "CapCut removed a green background in a free Mac export. Concat’s color key left streaks on an uneven blue sky; we didn’t test an actual green screen.",
     cutout:
       "CapCut removed the background from a still picture in the preview but asked for Pro to export it. We haven’t tried Concat’s automatic cutout on people.",
     color:
@@ -291,7 +291,7 @@ export const concat: AppGuide = {
     noise:
       "CapCut asked for Pro to export with Reduce noise. We turned on noise removal in Concat but haven’t listened to the result.",
     steady:
-      "Both have stabilization. We haven’t tried either on handheld footage.",
+      "CapCut asked for Pro to export stabilized video on Mac. We haven’t tried Concat’s stabilization on handheld footage.",
     tracking:
       "Concat’s Tracking setting only changes letter spacing. We found no automatic motion tracking for stickers, titles or masks, so use position keyframes instead.",
     tts: "Both have text-to-speech. We haven’t tried it in either app.",
