@@ -150,6 +150,7 @@ type Page = ReturnType<typeof comparisonPage> & {
   originalScores?: OriginalScores | undefined;
   featureNames?: string[] | undefined;
   appendixNames?: string[] | undefined;
+  taskLabels?: Record<string, string> | undefined;
   separateTests?:
     | { shared: string; other: string; extra: string; sentence: string }
     | null
@@ -1271,9 +1272,11 @@ function AppSections({
                       trials={trials}
                       reports={reports}
                       results={page.scores}
-                      taskLabels={
-                        pageOriginal(page, guide.slug)?.performance?.shortLabels
-                      }
+                      taskLabels={{
+                        ...page.taskLabels,
+                        ...pageOriginal(page, guide.slug)?.performance
+                          ?.shortLabels,
+                      }}
                     />
                   )
                 }
@@ -1441,7 +1444,17 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
   const products = [graded, ...options];
   const titleFor = useGuideTitle();
   const [modHost, setModHost] = useState("");
-  const scoreGrid = page.fieldwork?.grid ?? featureReport(guide.slug);
+  const rawScoreGrid = page.fieldwork?.grid ?? featureReport(guide.slug);
+  const scoreGrid =
+    rawScoreGrid && page.featureNames
+      ? {
+          ...rawScoreGrid,
+          rows: rawScoreGrid.rows.map((row, i) => ({
+            ...row,
+            name: page.featureNames?.[i] ?? row.name,
+          })),
+        }
+      : rawScoreGrid;
   // An app outside the feature table can still have a price, releases and options.
   const named = [
     ...(scoreGrid?.apps ?? []),

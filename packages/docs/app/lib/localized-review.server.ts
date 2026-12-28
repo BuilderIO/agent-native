@@ -12,10 +12,12 @@ import {
 } from "./comparison-bundle.server";
 import { walkGuideData } from "./guides-i18n-walk";
 import { loadGuideI18n, resolveUnit } from "./guides-i18n.server";
+import { localizeFeatureGrid } from "./feature-rows.server";
 import { localizedReviewCopy } from "./localized-review-copy.server";
 import { socialCard } from "./social-card.server";
 import { localizedSpeed } from "./store-report.server";
 import { reviewReport } from "./store-review.server";
+import { localizedTaskLabels } from "./task-labels.server";
 export async function loadLocalizedReview(
   localeSegment: string | undefined,
   reviewId: string | undefined,
@@ -31,6 +33,7 @@ export async function loadLocalizedReview(
       ...reviewReport(review),
       original: reviewOriginal(review),
       questions: undefined as ReturnType<typeof questionsFor>,
+      taskLabels: undefined as Record<string, string> | undefined,
       locale,
       card: socialCard(review.path),
     };
@@ -109,6 +112,11 @@ export async function loadLocalizedReview(
         : [],
     trials: base.trials.map(translateTrial),
     panelTrials: base.panelTrials.map(translateTrial),
+    grid: localizeFeatureGrid(locale, slug, base.grid),
+    taskLabels: localizedTaskLabels(locale, [
+      ...base.trials,
+      ...base.panelTrials,
+    ]),
     review: applied.rev,
     original: applied.orig ?? reviewOriginal(review),
     highlights: applied.hl ?? base.highlights,
