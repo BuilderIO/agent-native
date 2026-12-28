@@ -7,7 +7,7 @@ We timed three jobs in four apps on one MacBook Pro with an M4 Max, 48 GB of mem
 - Excel 16.118
 - LibreOffice Calc 26.8.4.1
 - GenOffice Sheets 0.15.893
-- GridCraft’s web edition 0.20.0, the one Get installs, in Chrome 159.0.8154.113 with a fresh profile for each run
+- GridCraft’s web edition 0.20.0, as its makers publish it, in Chrome 159.0.8154.113 with a fresh profile for each run
 
 The workbook has 120,000 rows and about 600,000 formulas. We used real clicks and keys.
 
@@ -65,6 +65,25 @@ We settled this rule after seeing the first round’s times, but it looks only a
 | Save a copy       | 1     | 34%   | 31%       | 25%  | 31%              |
 | Save a copy       | 2     | 30%   | 34%       | 31%  | 30%              |
 | Save a copy       | 3     | 37%   | 36%       | 33%  | 33%              |
+
+## The GridCraft build that Get installs
+
+Get installs Agent-Native’s own build of GridCraft’s web edition 0.20.0, not the makers’ file we timed above. It changes how GridCraft saves and pastes, so we timed both builds on the same day, with the same workbook, jobs and steps. We used another Mac with an M4 chip, 16 GB of memory and macOS 27.2, and Chrome 159.0.8154.113.
+
+Before the first round we decided that two builds match if their medians are within 10% or 100 ms of each other. All three jobs match.
+
+Milliseconds in rounds 1, 2 and 3
+
+| Job               | Makers’ build    | Median | Build that Get installs | Median | Difference |
+| ----------------- | ---------------- | ------ | ----------------------- | ------ | ---------- |
+| Open              | 6900, 6884, 6958 | 6900   | 6916, 6967, 6968        | 6967   | +1.0%      |
+| Paste 10,000 rows | 231, 240, 242    | 240    | 240, 235, 232           | 235    | -2.1%      |
+| Save a copy       | 4634, 4772, 4884 | 4772   | 4624, 4835, 4612        | 4624   | -3.1%      |
+
+The makers’ build went first in rounds 1 and 3. Other programs used 15% to 16% of the processor. All six saved copies passed the checks below.
+
+- Makers’ file: gridcraft-web-0.20.0.zip, SHA-256 0ae1cc078775c692fcdb1f034367024d56f41cd143d9e47086f1b63796f07e4e
+- The file Get installs: [gridcraft.zip from Agent-Native Desktop 0.2.2425](https://github.com/BuilderIO/agent-native-desktop-releases/releases/download/v0.2.2425/gridcraft.zip), SHA-256 29feabaf9b0d1421a78b38df4682bf12133730f2f3712d6ca6e2276dc06e5c9d
 
 ## Repeats
 
