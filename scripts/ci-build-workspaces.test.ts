@@ -189,6 +189,12 @@ test("refuses missing or malformed workspace filters", () => {
 
 test("shards cover every workspace exactly once", () => {
   const names = ["d", "a", "@agent-native/docs", "c", "b", "e"];
+  for (const total of [1, 2, 3, 4]) {
+    const built = Array.from({ length: total }, (_, i) =>
+      shardNames(names, { index: i + 1, total }),
+    ).flat();
+    assert.deepEqual(built.sort(), [...names].sort());
+  }
   const parts = [1, 2, 3].map((index) =>
     shardNames(names, { index, total: 3 }),
   );

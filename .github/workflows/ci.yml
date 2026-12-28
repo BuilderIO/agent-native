@@ -33,6 +33,7 @@ jobs:
       lint: ${{ steps.scope.outputs.lint }}
       has_reports: ${{ steps.feedback.outputs.has_reports }}
       typecheck: ${{ steps.scope.outputs.typecheck }}
+      build_shards: ${{ steps.scope.outputs.build_shards }}
       workspace_filters: ${{ steps.scope.outputs.workspace_filters }}
       test_workspace_filters: ${{ steps.scope.outputs.test_workspace_filters }}
       test_scope: &test-scope ${{ format('{0}/{1}/{2}/{3}', steps.scope.outputs.full, steps.scope.outputs.fast_tests, steps.scope.outputs.visual_test_candidate, steps.scope.outputs.test_workspace_filters) }}
@@ -296,7 +297,7 @@ jobs:
       - &shallow-checkout
         id: checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        timeout-minutes: 2
+        timeout-minutes: 1
         continue-on-error: true
         with: &shallow-checkout-inputs
           persist-credentials: false
@@ -459,7 +460,7 @@ jobs:
       - id: checkout
         if: needs.change-scope.outputs.typecheck == 'true'
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        timeout-minutes: 2
+        timeout-minutes: 1
         continue-on-error: true
         with: *shallow-checkout-inputs
       - *retry-shallow-checkout
@@ -2265,7 +2266,7 @@ jobs:
           BRAIN_POSTGRES_REQUIRED: "1"
 
   build:
-    name: Build artifacts (${{ matrix.shard }}/4)
+    name: Build artifacts (${{ matrix.shard }}/${{ strategy.job-total }})
     needs: change-scope
     if: needs.change-scope.result == 'success' && needs.change-scope.outputs.build == 'true'
     runs-on: ubuntu-latest
@@ -2273,7 +2274,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shard: [1, 2, 3, 4]
+        shard: ${{ fromJSON(needs.change-scope.outputs.build_shards) }}
     permissions:
       contents: read
       packages: read
@@ -2310,14 +2311,14 @@ jobs:
 
       - name: Build all packages
         if: needs.change-scope.outputs.full == 'true'
-        run: node --experimental-strip-types scripts/ci-build-workspaces.ts --full --shard=${{ matrix.shard }}/4
+        run: node --experimental-strip-types scripts/ci-build-workspaces.ts --full --shard=${{ matrix.shard }}/${{ strategy.job-total }}
 
       - name: Build affected workspaces
         if: needs.change-scope.outputs.build == 'true' && needs.change-scope.outputs.full != 'true'
         env:
           CI_WORKSPACE_FILTERS: ${{ needs.change-scope.outputs.workspace_filters }}
           CI_SKIP_DOCS: ${{ needs.change-scope.outputs.docs_changed != 'true' }}
-        run: node --experimental-strip-types scripts/ci-build-workspaces.ts --shard=${{ matrix.shard }}/4
+        run: node --experimental-strip-types scripts/ci-build-workspaces.ts --shard=${{ matrix.shard }}/${{ strategy.job-total }}
 
   docs-build:
     name: Build docs site

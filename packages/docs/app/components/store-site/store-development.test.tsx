@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { cleanup, render } from "@testing-library/react";
+import { cleanup, fireEvent, render } from "@testing-library/react";
 import { afterEach, expect, it } from "vitest";
 
 import scores from "../../../scripts/store-evidence/activity/scores.json";
@@ -77,9 +77,10 @@ it("says a newer app is counted from its start and draws a bar for each week", (
     "This app is newer than 26 weeks",
   );
   const view = render(<Development names={["GridCraft", "Syncthing"]} />);
+  // oracle-change: Each bar can be pointed at or focused, so the chart is a list of buttons.
   const [gridcraft, syncthing] = view
-    .getAllByRole("img")
-    .map((chart) => chart.querySelectorAll("rect").length);
+    .getAllByRole("list", { name: /Counted changes per week/ })
+    .map((chart) => chart.querySelectorAll("button").length);
   expect(gridcraft).toBe(11);
   expect(syncthing).toBe(26);
   expect(view.getByText(/on the same scale/)).toBeTruthy();
@@ -90,10 +91,39 @@ it("counts what a closed source maker announced", () => {
     "Improvements announced from December 2025 to November 2026: 5. Months with one: 2. Months with only fixes: 8.",
   );
   const view = render(<Development names={["Ableton Live"]} />);
-  expect(view.queryByRole("img")).toBeNull();
+  // oracle-change: Closed source apps show what they announced, month by month.
   expect(
-    view.getByRole("link", { name: "Ableton Live" }).getAttribute("href"),
+    view.getByRole("list", { name: /Improvements announced per month/ }),
+  ).toBeTruthy();
+  expect(
+    view
+      .getAllByRole("link", { name: "Ableton Live" })
+      .at(-1)
+      ?.getAttribute("href"),
   ).toMatch(/^https:\/\/www\.ableton\.com/);
+});
+
+it("says the date and count of a bar when you focus it", () => {
+  const view = render(<Development names={["Syncthing"]} />);
+  const first = view.getAllByRole("button", {
+    name: /^Week of/,
+  })[0] as HTMLElement;
+  fireEvent.focus(first);
+  expect(view.getByRole("tooltip").textContent).toMatch(
+    /^Week of June 29, 2026\. Counted changes: \d+$/,
+  );
+  fireEvent.blur(first);
+  expect(view.queryByRole("tooltip")).toBeNull();
+});
+
+it("leaves a gap, not a zero, for a month we couldn’t read", () => {
+  const [name] = records.find(
+    ([, { months }]) => months?.includes(null) && months.some((m) => m),
+  ) ?? [""];
+  const view = render(<Development names={[name]} />);
+  const unread = view.getAllByRole("button", { name: /not checked$/ });
+  expect(unread.length).toBeGreaterThan(0);
+  expect(unread[0]?.querySelector("span")).toBeNull();
 });
 
 it("gives an app that shut down an F", () => {

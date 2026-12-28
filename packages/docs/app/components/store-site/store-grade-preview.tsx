@@ -12,7 +12,7 @@ import {
 import { development } from "./store-development";
 import {
   chartPeak,
-  chartRange,
+  useChartCaption,
   ChangesLine,
   hasChanges,
   useActivityText,
@@ -54,7 +54,6 @@ import {
 const copy = {
   can: "What {{app}} can do",
   uncounted: "We haven’t counted {{app}}’s recent work yet.",
-  changes: "Counted changes per week, {{from}} to {{to}}.",
   half: "Partial support or a mod counts as half.",
   share:
     "A grade needs 3 firsthand reports. Fewer than 10 is a small sample. Mixed reports count half.",
@@ -382,8 +381,9 @@ function DevelopmentPanel({
   product: GradedProduct;
   products: GradedProduct[];
 }) {
-  const { t, locale, english } = usePreviewLocale();
+  const { t, english } = usePreviewLocale();
   const sentence = useActivityText();
+  const caption = useChartCaption();
   const item = development(product.name) ?? development(product.listed);
   if (!item)
     return (
@@ -406,15 +406,12 @@ function DevelopmentPanel({
       {charted && (
         <>
           <div className="mt-3">
-            <ChangesLine item={charted} peak={chartPeak(charts)} />
+            <ChangesLine
+              item={charted}
+              peak={chartPeak(charts, charted.changes.unit)}
+            />
           </div>
-          <p className={line + " mt-2"}>
-            {english
-              ? copy.changes
-                  .replace("{{from}}", chartRange(charted, locale).from)
-                  .replace("{{to}}", chartRange(charted, locale).to)
-              : t("gradePreview.weeklyChanges", chartRange(charted, locale))}
-          </p>
+          <p className={line + " mt-2"}>{caption(charted)}</p>
         </>
       )}
     </>

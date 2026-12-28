@@ -31,6 +31,8 @@ export type ActivityRecord = {
   shipsVsCode?: boolean;
   /** Closed source: December 2025 to November 2026. */
   improvements?: number;
+  /** Improvements by month from December 2025. null means we couldn’t read that month. */
+  months?: (number | null)[];
   monthsWithOne?: number;
   monthsFixOnly?: number;
   atLeast?: boolean;
@@ -62,6 +64,26 @@ export function formatDevelopmentDate(iso: string, locale: string) {
   });
 }
 
+/** What the chart draws: counted changes by week, or improvements by month. */
+function changesOf(record: ActivityRecord | undefined) {
+  if (!record || record.status === "ended") return;
+  const monthly = record.kind === "closed";
+  const values: (number | null)[] | undefined = monthly
+    ? record.months
+    : record.weeks;
+  // Nothing to draw when we couldn’t read any month.
+  if (!values?.some((value) => value !== null)) return;
+  return {
+    unit: monthly ? ("month" as const) : ("week" as const),
+    values,
+    from: record.from,
+    to: record.to,
+    url: monthly
+      ? record.source
+      : record.repo && "https://github.com/" + record.repo,
+  };
+}
+
 export function development(product: string) {
   const name = siteNames[product] ?? product;
   const record = records.get(name);
@@ -75,14 +97,7 @@ export function development(product: string) {
     status: score === null ? ("No public record" as const) : undefined,
     // An app that shut down has a grade now, so it shows that instead.
     discontinued: record?.status === "ended" ? undefined : before?.discontinued,
-    changes: record?.weeks?.length
-      ? {
-          weeks: record.weeks,
-          from: record.from,
-          to: record.to,
-          url: record.repo ? "https://github.com/" + record.repo : undefined,
-        }
-      : undefined,
+    changes: changesOf(record),
   };
 }
 export type ProductDevelopment = NonNullable<ReturnType<typeof development>>;

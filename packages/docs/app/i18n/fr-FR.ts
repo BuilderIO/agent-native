@@ -5040,6 +5040,10 @@ const frFR = {
       uncounted:
         "Nous n’avons pas encore compté le travail récent sur {{app}}.",
     },
+    monthlyChanges: "Améliorations annoncées par mois, du {{from}} au {{to}}.",
+    weekOf: "Semaine du {{date}}. Changements comptés : {{count}}",
+    inMonth: "{{date}}. Améliorations : {{count}}",
+    unread: "{{date}} : non vérifié",
     weeklyChanges: "Changements comptés par semaine, du {{from}} au {{to}}.",
     can: "Ce que {{app}} sait faire",
     half: "Une prise en charge partielle ou un mod compte pour moitié.",
