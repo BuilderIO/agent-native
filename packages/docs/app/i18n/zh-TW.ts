@@ -3800,6 +3800,7 @@ const messages = {
     openMods: "開啟模組",
     setupApp: "打造專屬的 {{app}}",
     setupIntro: "**新增功能**，讓 {{app}} 更符合你的工作習慣。",
+    recommended: "推薦",
     getVia: "透過 Agent-Native 取得",
     customizeApp: "透過描述你的需求，自訂 {{app}} 並**新增功能**。",
     appOnly: "僅應用程式",

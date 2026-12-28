@@ -3784,6 +3784,7 @@ const zhCN = {
     openMods: "打开模组",
     setupApp: "打造专属的 {{app}}",
     setupIntro: "**添加新功能**，让 {{app}} 更符合你的工作习惯。",
+    recommended: "推荐",
     getVia: "通过 Agent-Native 获取",
     customizeApp: "通过描述你的需求，自定义 {{app}} 并**添加功能**。",
     appOnly: "仅应用",

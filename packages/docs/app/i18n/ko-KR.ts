@@ -3970,6 +3970,7 @@ const koKR = {
     setupApp: "나만의 {{app}}",
     setupIntro:
       "**새 기능을 추가**하고 작업 방식에 맞게 {{app}} 앱을 꾸며 보세요.",
+    recommended: "추천",
     getVia: "Agent-Native로 받기",
     customizeApp:
       "원하는 내용을 설명해 {{app}}를 맞춤 설정하고 **기능을 추가**하세요.",

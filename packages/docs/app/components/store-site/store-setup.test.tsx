@@ -494,9 +494,11 @@ it.each([false, true])(
     expect(
       choice.getByRole("link", { name: /App only/ }).getAttribute("href"),
     ).toBe("https://dbeaver.io/download/");
-    fireEvent.click(
-      choice.getByRole("button", { name: /Get via Agent-Native/ }),
-    );
+    const primary = choice.getByRole("button", {
+      name: /Get via Agent-Native Recommended/,
+    });
+    expect(primary.contains(choice.getByText("Recommended"))).toBe(true);
+    fireEvent.click(primary);
     const setup = within(
       await screen.findByRole("dialog", {
         name: "Get DBeaver via Agent-Native",

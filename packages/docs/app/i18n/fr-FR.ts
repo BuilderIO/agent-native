@@ -4095,6 +4095,7 @@ const frFR = {
     setupApp: "{{app}} à votre façon",
     setupIntro:
       "**Ajoutez des fonctionnalités** et adaptez {{app}} à votre façon de travailler.",
+    recommended: "Recommandé",
     getVia: "Obtenir via Agent-Native",
     customizeApp:
       "Personnalisez {{app}} et **ajoutez des fonctionnalités** en décrivant ce que vous voulez.",

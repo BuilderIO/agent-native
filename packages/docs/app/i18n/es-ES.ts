@@ -4062,6 +4062,7 @@ const esES = {
     openMods: "Abrir Mods",
     setupApp: "{{app}} a tu manera",
     setupIntro: "**Añade funciones** y adapta {{app}} a tu forma de trabajar.",
+    recommended: "Recomendado",
     getVia: "Obtener con Agent-Native",
     customizeApp:
       "Personaliza {{app}} y **añade funciones** describiendo lo que quieres.",

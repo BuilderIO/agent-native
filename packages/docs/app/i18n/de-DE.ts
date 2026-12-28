@@ -4075,6 +4075,7 @@ const deDE = {
     setupApp: "{{app}} nach deinem Geschmack",
     setupIntro:
       "**Füge neue Funktionen hinzu** und passe {{app}} an deine Arbeitsweise an.",
+    recommended: "Empfohlen",
     getVia: "Über Agent-Native laden",
     customizeApp:
       "Passe {{app}} an und **füge Funktionen hinzu**, indem du beschreibst, was du willst.",
