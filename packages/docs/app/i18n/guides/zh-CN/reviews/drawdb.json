@@ -581,8 +581,8 @@
       "t": "一位 dbdiagram.io 用户反馈，导出时需要登录。drawDB 无需账号即可保存 PNG。"
     },
     "rev:drawdb:story:share.clip.alt": {
-      "h": "a531c3f8988c",
-      "t": "drawDB 中的 Export as 菜单会打开航班数据库的 DBML 选项。"
+      "h": "2c5073bba096",
+      "t": "本地回环自托管 drawDB 1.9.0 里有一张由 airlines、airports 和 flights 组成的合成航班图，File 和 Export as 打开子菜单并高亮 DBML，然后按 Escape 并单击空白画布关闭菜单回到图上且不触发任何导出"
     },
     "rev:drawdb:story:sql.clip.alt": {
       "h": "56caf2e9145a",

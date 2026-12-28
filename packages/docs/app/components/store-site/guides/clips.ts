@@ -1347,6 +1347,14 @@ export const drawdbTypeOrClick: StudyClip = {
   alt: "drawDB editor with authors and books DBML beside a two-table diagram where typing a loans table block adds the loans card and its foreign key to books live, then undoing restores the two-table diagram",
 };
 
+export const drawdbShare: StudyClip = {
+  src: "/store-preview/guides/drawdb/drawdb-share.mp4?v=b2acba1df2",
+  poster: "/store-preview/guides/drawdb/drawdb-share.webp?v=a183d6746c",
+  width: 1280,
+  height: 800,
+  alt: "Self-hosted drawDB 1.9.0 on loopback with a synthetic flights diagram of airlines, airports and flights where File and Export as opens the submenu with DBML highlighted, then Escape and an empty-canvas click close the menus back to the diagram with no export triggered",
+};
+
 export const rustyfilesRename: StudyClip = {
   src: "/store-preview/apps/rustyfiles-clip.mp4?v=8f7b7c11f8",
   poster: "/store-preview/apps/rustyfiles-clip.webp?v=eb57e08d94",

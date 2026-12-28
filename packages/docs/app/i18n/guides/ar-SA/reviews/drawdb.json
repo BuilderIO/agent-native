@@ -581,8 +581,8 @@
       "t": "ذكر أحد مستخدمي dbdiagram.io أنه احتاج إلى تسجيل الدخول للتصدير. أما drawDB فحفظ صورة PNG من دون حساب."
     },
     "rev:drawdb:story:share.clip.alt": {
-      "h": "a531c3f8988c",
-      "t": "تفتح قائمة Export as في drawDB خيار DBML لقاعدة بيانات رحلات جوية."
+      "h": "2c5073bba096",
+      "t": "drawDB 1.9.0 ذاتية الاستضافة على loopback مع مخطط رحلات اصطناعي يضم airlines و airports و flights حيث يفتح File ثم Export as القائمة الفرعية مع تمييز DBML، ثم يغلق Escape والنقر على لوحة فارغة القوائم ويعيد المخطط دون تشغيل تصدير"
     },
     "rev:drawdb:story:sql.clip.alt": {
       "h": "56caf2e9145a",
