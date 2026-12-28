@@ -13,17 +13,17 @@ export const t3: AppGuide = {
   description:
     "T3 Code brings your coding agents into one inbox. You can follow their work from your phone, but your computer has to stay on.",
   intro:
-    "T3 Code is a free inbox for coding agents, with phone apps to check in from away. **What keeps the work going once you close your laptop?**",
+    "**Use Claude Code, Codex and OpenCode in one sidebar.** You can review their changes from your computer or phone.",
   verdict: {
     intro:
       "Give Claude Code a bug to fix and Codex a feature to build. **T3 Code keeps both tasks in one sidebar.** Open either thread to review its changes.",
     good: [
       "**You can change agents in the middle of a job.** T3 Code says you can start with Claude Code and hand the conversation to Codex. Long chats get shortened and attachments stay behind, so send any files the next agent needs.",
-      "**You can answer an agent from your phone.** On iPhone or Android, you can start a task, read the changes and approve an agent’s next step.\n\nConductor needs a Mac, and its phone app is for iPhone only.",
+      "**You can answer an agent from your phone.** On iPhone or Android, you can start a task, read the changes and approve an agent’s next step.",
       "**The desktop app is free and open source.** Agent subscriptions are separate. T3 Connect lets you reach up to three computers for free.\n\nFor more, pay for T3 Chat or set up the connection yourself.",
     ],
     bad: [
-      "**Your agents stop when your computer does.** T3 Code has no hosted version, so working overnight means leaving a machine on. Conductor Cloud keeps going after you close your laptop, though it needs a paid plan.",
+      "**Your agents stop when your computer does.** T3 Code has no hosted version, so working overnight means leaving a machine on.",
       "**It’s still a beta.** One person gave up after a short trial because it was “too buggy”. Another, who moved from Conductor, still opens a separate editor “just to jump to definitions”.",
       "**Two agents can edit the same files by default.** Choose New worktree to give a job its own copy of the project. Choose Supervised if you want the agent to ask before it makes changes.",
     ],
@@ -45,7 +45,7 @@ export const t3: AppGuide = {
   headline: "When is T3 Code worth switching to?",
   body: "**If you paste code from ChatGPT into an editor, T3 Code can save you that step.** Open your project, choose a coding agent and ask for a change. Review the lines it changed in the file before you keep them. For an explanation or a snippet you want to place yourself, a regular chat may be all you need.",
   result:
-    "**Already using Claude Code or Codex?** Stay there if you like working with one agent in one project. T3 Code is useful when you want to see which of several jobs needs an answer, or review changes from both agents in one place.",
+    "**Already using Claude Code on desktop, Codex or OpenCode?** Keep your current app if one agent handles the job. Try T3 Code when you want to see which agent needs an answer without checking three windows.",
   snag: "Commit and pull request buttons can be turned on in Settings if you don’t see them.",
   comparison: "Features: can T3 Code replace Conductor?",
   tradeoff:
@@ -73,33 +73,6 @@ export const t3: AppGuide = {
       "In T3 Code, you choose a separate copy for each thread or make it the default. Conductor gives each task its own copy automatically.",
   },
   stories: [
-    {
-      kind: "story",
-      id: "switching",
-      heading: "How do I try T3 Code on a project I already have?",
-      blocks: [
-        {
-          text: [
-            "**Open the project folder in T3 Code.** Try a small request like “Show Hello, guest! when the name is empty. Leave the rest of the file alone.” Open the diff to compare the old and new lines. If it changed too much, comment on the extra lines and ask it to undo just those changes.",
-          ],
-        },
-        {
-          text: [
-            "**If you stay in ChatGPT, save the change in your editor.** We asked for a greeting that used “guest” when the name was blank. ChatGPT asked us to upload the file. When we asked for code to paste instead, it gave us a working change. After a restart the file still worked, but the signed-out chat link opened an empty conversation.",
-          ],
-        },
-        {
-          text: [
-            "**Keep a copy of any instructions you’ll need.** If a decision lives in a ChatGPT conversation, paste the relevant part into the new thread. We haven’t verified a way to import ChatGPT history.",
-          ],
-        },
-        {
-          text: [
-            "For recent local Claude Code or Codex conversations, T3 Code offers an import option. Resend any attachments. The Conductor example below shows what carried over from one Codex chat.",
-          ],
-        },
-      ],
-    },
     {
       kind: "story",
       id: "copies",
@@ -180,6 +153,79 @@ export const t3: AppGuide = {
         {
           text: "Worktrees in T3 Code",
           href: "https://github.com/pingdotgg/t3code/blob/v0.1.17/docs/user/thread-sidebar.md",
+        },
+        ".",
+      ],
+    },
+    {
+      kind: "story",
+      id: "switching",
+      heading: "How do I try T3 Code on a project I already have?",
+      blocks: [
+        {
+          text: [
+            "**Open the project folder in T3 Code.** Try a small request like “Show Hello, guest! when the name is empty. Leave the rest of the file alone.” Open the diff to compare the old and new lines. If it changed too much, comment on the extra lines and ask it to undo just those changes.",
+          ],
+        },
+        {
+          text: [
+            "**If you stay in ChatGPT, save the change in your editor.** We asked for a greeting that used “guest” when the name was blank. ChatGPT asked us to upload the file. When we asked for code to paste instead, it gave us a working change. After a restart the file still worked, but the signed-out chat link opened an empty conversation.",
+          ],
+        },
+        {
+          text: [
+            "**Keep a copy of any instructions you’ll need.** If a decision lives in a ChatGPT conversation, paste the relevant part into the new thread. We haven’t verified a way to import ChatGPT history.",
+          ],
+        },
+        {
+          text: [
+            "**For local Claude Code and Codex chats, open Settings → Projects → Import projects and their threads.** T3 Code looks for sessions active in the last 30 days. It keeps the first prompt and recent messages, up to 200 in all. Resend attachments and rerun any tool whose output you need.",
+          ],
+        },
+      ],
+      credit: [
+        {
+          text: "Which conversations T3 Code imports",
+          href: "https://github.com/pingdotgg/t3code/blob/v0.1.17/docs/user/welcome-page.md",
+        },
+      ],
+    },
+    {
+      kind: "story",
+      id: "tools",
+      heading: "Can I keep my MCP servers and skills in T3 Code?",
+      blocks: [
+        {
+          text: [
+            "**Open Settings → Tools → Found in your agents.** T3 Code lists MCP servers it finds in Claude Code and Codex. Choose Add to copy a connection without changing the original settings. You may need to sign in again or enter a key.",
+          ],
+        },
+        {
+          text: [
+            "**Choose the agent first, then type $ to see its skills or / to see its commands.** Claude Code can read skills in the project’s .claude/skills folder. If a new tool doesn’t appear, open the command palette and choose Restart agent session.",
+          ],
+        },
+      ],
+      credit: [
+        "T3 Code’s guides to ",
+        {
+          text: "MCP tools",
+          href: "https://github.com/pingdotgg/t3code/blob/v0.1.17/docs/user/tools.md",
+        },
+        ", ",
+        {
+          text: "skills and commands",
+          href: "https://github.com/pingdotgg/t3code/blob/v0.1.17/docs/user/composer.md",
+        },
+        ", ",
+        {
+          text: "OpenCode setup",
+          href: "https://github.com/pingdotgg/t3code/blob/v0.1.17/docs/user/providers-opencode.md",
+        },
+        " and ",
+        {
+          text: "Claude Code",
+          href: "https://github.com/pingdotgg/t3code/blob/v0.1.17/docs/user/providers-claude.md",
         },
         ".",
       ],
@@ -319,44 +365,58 @@ export const t3: AppGuide = {
     },
   ],
   compatibility: {
-    heading: "Can you bring your Conductor projects to T3 Code?",
+    heading: "What carries over to T3 Code?",
     table: {
-      rowLabel: "What you bring",
+      rowLabel: "Starting point",
       takeaway:
-        "**Save your changes on a branch, then open the same project in T3 Code.**",
-      columns: ["Result", "What to expect"],
+        "**Open the same Git project in T3 Code.** Your files stay on their branch. How much of the conversation follows depends on where you started.",
+      columns: ["What you keep", "What to do next"],
       rows: [
         {
-          app: "Git project on a branch",
+          app: "Claude Code on desktop",
           cells: [
-            { status: "verified", text: "Works" },
-            "Both apps work with ordinary Git repositories, so the same project opens in T3 Code.",
+            "Project files and Claude Code skills",
+            "Look for recent local sessions in the importer. Don’t count on seeing every desktop chat.",
           ],
         },
         {
-          app: "Recent Claude Code / Codex conversations",
+          app: "Codex",
           cells: [
-            { status: "partial", text: "Imports, attachments skipped" },
-            "**T3 Code says it can import them from your computer.**",
+            "Your branch and recent local chats",
+            "Import the thread and check its instructions. Attachments and tool activity stay behind.",
           ],
         },
         {
-          app: "Unfinished Conductor chats",
+          app: "OpenCode",
           cells: [
-            { status: "partial", text: "Partly" },
-            "We imported one unfinished Codex chat. After we quit Conductor, we could continue it in T3 Code. The prompt, reply, model, folder and branch carried over. The running command, interrupted status and High effort setting didn’t. T3 Code showed Conductor’s hidden instructions as our own messages and used them for the chat title.",
+            "Your project and local OpenCode installation",
+            "Sign in to OpenCode, then enable it in Settings → Providers. Bring the context you need into a new thread.",
+          ],
+        },
+        {
+          app: "ChatGPT",
+          cells: [
+            "Code you saved in your editor",
+            "Paste the relevant decisions into a new thread. We couldn’t recover our signed-out chat from its link.",
+          ],
+        },
+        {
+          app: "Conductor",
+          cells: [
+            "One Codex chat kept its prompt, reply, model, folder and branch",
+            "Quit Conductor before continuing. Our running command, interrupted status and High effort setting didn’t carry over.",
           ],
         },
       ],
     },
-    body: "**Quit Conductor before you continue an imported Codex chat.** While Conductor was open, Codex wouldn’t accept our next message. If you import a Claude Code or Codex chat from your computer, send the agent any attachments again.",
+    body: "**Check the first messages in an imported thread.** T3 Code showed Conductor’s hidden instructions as our own messages and used them for the title. We could continue that chat only after quitting Conductor.",
     evidence: {
       label: "What T3 Code can import",
       href: "https://github.com/pingdotgg/t3code/blob/v0.1.17/docs/user/welcome-page.md",
     },
   },
   takeaway:
-    "**Switch to T3 Code if you work on Windows or Linux**, carry an Android phone, or want an open-source app you can change.\n\n**Stay with Conductor if you want agents running in the cloud** without looking after a machine, or like having the last steps before a merge laid out for you.\n\nBoth are free on your own computer, so you can try T3 Code for a week before you decide.",
+    "**Choose T3 Code to manage Claude Code, Codex and OpenCode together.** It also suits you if you work on Windows or Linux, carry an Android phone, or want an open-source app you can change.\n\n**Stay with Conductor if you want agents running in the cloud** without looking after a machine, or like having the last steps before a merge laid out for you.\n\nBoth desktop apps are free. Check what your agent charges before starting a job.",
   activity:
     "**T3 Code shipped an update every full month from April through November 2026.** It first came out in March. Conductor shipped updates in all twelve months checked.",
   method: [
@@ -378,9 +438,9 @@ export const t3: AppGuide = {
   questions: [
     [
       "Can I use my Claude or ChatGPT plan with T3 Code?",
-      "**Check whether your plan includes Claude Code or Codex.** T3 Code uses the coding agent’s sign-in. If you need to install the agent, start on the welcome page.",
-      "How to install T3 Code",
-      "https://github.com/pingdotgg/t3code/blob/v0.1.17/docs/user/install.md",
+      "**Check your plan’s access to Claude Code or Codex CLI.** T3 Code uses the agent’s sign-in. The Codex CLI download is free. Sign in with an eligible ChatGPT account to use your plan’s allowance, or use an API key and pay separately for usage.",
+      "How OpenAI bills Codex CLI",
+      "https://developers.openai.com/codex/auth/",
     ],
     [
       "Is Conductor shutting down?",

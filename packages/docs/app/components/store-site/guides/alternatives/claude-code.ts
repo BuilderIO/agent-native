@@ -8,7 +8,7 @@ export const claudeCodeAlternatives: AlternativesGuide = {
   quickTake:
     "Keep **Claude Code** for CLAUDE.md, hooks and cloud schedules. **OpenCode** supports local and free public models. Choose **Codex CLI** for Codex Cloud, Ollama or LM Studio.",
   overview:
-    "**All three edit your project, run its tests and show what changed without leaving the conversation.** Claude Code can do this beside your file in VS Code, and OpenCode in its desktop app. Codex CLI works in a terminal, and its makers say you can also continue in its desktop app or on Codex Cloud.",
+    "**Want to keep Claude Code and work with Codex or OpenCode too?** T3 Code puts their conversations and changes in one sidebar. If you want a different agent, the table compares Claude Code, OpenCode and Codex CLI.",
   original: {
     intro:
       "**Claude Code is Anthropic’s coding agent for Claude models.** You can use it with a paid Claude plan starting with Pro, or pay for API usage.",
@@ -232,7 +232,7 @@ export const claudeCodeAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "**Its makers say Codex CLI runs locally on your computer.** You sign in with ChatGPT or an API key for OpenAI’s models, or point it at a model server on your own computer.",
+          "**Codex CLI is free to install.** For OpenAI models, sign in with a ChatGPT account that includes CLI access or use an API key billed separately. We also ran a local model without signing in.",
         good: [
           "**You can use a model on your own computer, with no account.** Its makers say a local option uses a model server on your own computer, such as Ollama or LM Studio. Codex then downloads the default local model if it is missing, so a downloaded copy can work offline.",
           "**You can open a session on Codex Cloud.** Its makers say a cloud option opens the session on Codex Cloud with a saved cloud environment, so that session does not need your computer to stay on.",
@@ -288,6 +288,14 @@ export const claudeCodeAlternatives: AlternativesGuide = {
           ],
         },
         {
+          app: "T3 Code with Claude Code",
+          cells: [
+            "Claude Code still reads CLAUDE.md",
+            "Choose New worktree for a separate copy",
+            "Open the same folder and select Claude Code. Type $ to see skills. In Settings → Tools, look for MCP servers under Found in your agents.",
+          ],
+        },
+        {
           app: "Codex CLI",
           cells: [
             { status: "partial", text: "Only if you add it in settings" },
@@ -297,7 +305,7 @@ export const claudeCodeAlternatives: AlternativesGuide = {
         },
       ],
       caption:
-        "All three work directly on your code, so there’s no project file to convert. Each app has its own way to set up permissions, skills and hooks.",
+        "These tools open your existing folder. T3 Code runs the agent you choose, so we didn’t score it as a fourth agent.",
     },
     body: "**In OpenCode the last matching permission rule wins.** **Overnight jobs differ:** Claude cloud tasks and Codex Cloud sessions run while your computer is off, and OpenCode needs a machine you keep on.",
     evidence: {

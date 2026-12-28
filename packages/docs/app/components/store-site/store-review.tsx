@@ -253,6 +253,20 @@ function ReviewContent({
     };
   }
   const products = [own, originalProduct];
+  const switchingFirst = review.id === "t3";
+  const compatibilitySection = compatibility.samples ? (
+    <PsdFidelity
+      solo={compatibility}
+      switching={switching}
+      score={gradeFor("Compatibility")}
+    />
+  ) : (
+    <FileCompatibility
+      {...compatibility}
+      switching={switching}
+      score={gradeFor("Compatibility")}
+    />
+  );
   return (
     <div className="builder-brand-tokens font-[family-name:var(--b-font-sans)] text-[var(--b-text-primary)]">
       <PageSection gridLines="edges" className="overflow-clip!">
@@ -292,6 +306,7 @@ function ReviewContent({
             </div>
             {hero.length > 0 && <EditorWindows windows={hero} />}
           </header>
+          {switchingFirst && compatibilitySection}
           <GradeTable
             matrixLive={Boolean(featureNames)}
             performanceLive={Boolean(timings)}
@@ -409,19 +424,7 @@ function ReviewContent({
             grid={grid}
             score={guideScore(score).values[0] ?? null}
           />
-          {compatibility.samples ? (
-            <PsdFidelity
-              solo={compatibility}
-              switching={switching}
-              score={gradeFor("Compatibility")}
-            />
-          ) : (
-            <FileCompatibility
-              {...compatibility}
-              switching={switching}
-              score={gradeFor("Compatibility")}
-            />
-          )}
+          {!switchingFirst && compatibilitySection}
           {timings && (
             <EditorPerformance
               {...timings}
