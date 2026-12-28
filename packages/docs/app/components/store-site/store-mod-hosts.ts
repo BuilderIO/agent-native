@@ -3,6 +3,7 @@ import commandMods from "./store-command-mods.json";
 import {
   apps,
   isReleased,
+  isWithheldFromDesktop,
   storeApps,
   type App,
   type AppGroupId,
@@ -57,10 +58,13 @@ export function needsTerminal(mod: { id: string; app: string }) {
   );
 }
 
-/** The terminal command for a mod that an-mod can build. */
+/**
+ * The terminal command for a mod that an-mod can build. A mod withheld from
+ * Desktop keeps its command even though it has no Desktop Get button.
+ */
 export function installCommand(mod: { id: string; app: string }) {
   return commandMods.includes(mod.id) &&
-    isReleased(mod.id) &&
+    (isReleased(mod.id) || isWithheldFromDesktop(mod.id)) &&
     isReleased(mod.app)
     ? `npx an-mod@latest ${mod.app} ${mod.id}`
     : undefined;

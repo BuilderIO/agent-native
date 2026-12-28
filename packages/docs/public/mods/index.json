@@ -46,6 +46,12 @@
       "repo": "anomalyco/hex"
     },
     {
+      "id": "handy",
+      "name": "Handy",
+      "aliases": ["dictation", "speech to text"],
+      "repo": "cjpais/Handy"
+    },
+    {
       "id": "meetily",
       "name": "Meetily Community",
       "repo": "Zackriya-Solutions/meetily"
@@ -328,6 +334,10 @@
         {
           "file": "003-export-downloads.patch",
           "digest": "fe9ce229ffbf0c2fefeefe1d80e825af56df3af35cc904b49398a87545017785"
+        },
+        {
+          "file": "004-file-window.patch",
+          "digest": "ffd849172fd977b1f52b1370ff9361d1046f37e7c1fe25696cf865904cc5623c"
         }
       ]
     },
@@ -340,6 +350,10 @@
         {
           "file": "001-web-save-and-export.patch",
           "digest": "830440e8f737d462b6e909daf3e77b7bd5a35abb958b219e92803d21d6c43957"
+        },
+        {
+          "file": "002-redaction-guard.patch",
+          "digest": "742407ea89432c2f2e125ddd87754bf56ef2d7aca9cde4f9ec4320751a9775db"
         }
       ]
     },
@@ -364,7 +378,12 @@
       "name": "DesignCraft",
       "repo": "storytold/designcraft",
       "base": "d1cedf0989c950dabd1204e6e343b40510f42feb",
-      "recipe": []
+      "recipe": [
+        {
+          "file": "001-file-window.patch",
+          "digest": "ae5dbbaa155fcc6dcdf99793357148436aac3aff5c017cf7037ac6a77836090f"
+        }
+      ]
     },
     {
       "id": "wordcraft",
@@ -387,6 +406,10 @@
         {
           "file": "004-web-paste.patch",
           "digest": "6605e78c62925874aefe692a13208e4862897a212fc8bd4d22eaca6fee472ca2"
+        },
+        {
+          "file": "005-web-table-clipboard.patch",
+          "digest": "2b78c6c1e86e0450c1f636300f79623092e0dabefcdcfe573a952d7720309b52"
         }
       ]
     },
@@ -414,6 +437,10 @@
         {
           "file": "003-vector-pdf-export.patch",
           "digest": "118de3f67151582dba4127335dedb95fe256e08545f08fdffab21af6edad0dd7"
+        },
+        {
+          "file": "004-web-paste-guidance.patch",
+          "digest": "7687132341a243a6580da1966073c8d60fab6c3b35bf761d60813a8864512cc1"
         }
       ]
     },
@@ -422,7 +449,12 @@
       "name": "CADCraft",
       "repo": "storytold/cadcraft",
       "base": "8c0f7658a3cadea9c9b303bd1cc80b5108328bc6",
-      "recipe": []
+      "recipe": [
+        {
+          "file": "001-file-window.patch",
+          "digest": "083e0077e0ae659b4bea89bbc09ae67e42dc537f22d8444eb71e60670c84c9e2"
+        }
+      ]
     },
     {
       "id": "gridcraft",
@@ -453,6 +485,10 @@
         {
           "file": "006-paste-every-row.patch",
           "digest": "188ca5c8ac5993f88e2f949c525a2db866a84c4b95653801910d62f965fd1c94"
+        },
+        {
+          "file": "007-web-paste-guidance.patch",
+          "digest": "5e0a1b371ec5b4a3e6e6053a208cb98832e3ac10bfdeb34798f633f80f859cd7"
         }
       ]
     },
@@ -486,6 +522,18 @@
         {
           "file": "001-web-build.patch",
           "digest": "ac26ca895a669712d3b27e277fc2b14ed9ad5621c5310a92122efbc64218ffac"
+        },
+        {
+          "file": "002-preserve-table-clipboard.patch",
+          "digest": "70c4695a110301a732db5a9d479b9c7aa9b296f6c66c32133aedb40656dcc3bc"
+        },
+        {
+          "file": "003-web-paste-guidance.patch",
+          "digest": "d3e599d1d921824f79de8c46c4ee920110f60cf4bd25fbe245d86cd24828f7ff"
+        },
+        {
+          "file": "004-file-window.patch",
+          "digest": "cf0fad1cc3f5bfeabbfb3d5a38b3849ed881e43f4bf31667e70a721682aed7b8"
         }
       ]
     },
@@ -1399,7 +1447,15 @@
       "title": "Explode layers",
       "summary": "Tilt a frame in 3D and pull its layers apart to see what’s underneath.",
       "url": "https://www.agent-native.com/apps/mods/figcraft-explode-layers/",
-      "status": "desktop"
+      "status": "source",
+      "source": {
+        "id": "figcraft-explode-layers",
+        "version": 2,
+        "base": "7caa0f2a188a0ce83e7d50562dfff50d81705d20",
+        "manifest": "2bd41fe9ff239ee3278e8bd70c50e1c0f2d9a68df7b2eacecee7a325e27a4e39",
+        "patch": "cc1b34878972090434a999fa88304bc94316cf8502a6aedf788ce04767f24915",
+        "identity": "cc1b34878972090434a999fa88304bc94316cf8502a6aedf788ce04767f24915"
+      }
     },
     {
       "id": "figcraft-stress-test-text",

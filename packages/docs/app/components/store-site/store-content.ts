@@ -1327,7 +1327,15 @@ export function supportsLargeCards(appId: string) {
 }
 
 // Keep the package pinned for existing installs, but stop offering it on the site and in Desktop.
-export const withdrawnMods = new Set(["figcraft-explode-layers"]);
+export const withdrawnMods = new Set<string>();
+
+// The terminal build works, but Desktop must not offer it yet because its
+// keyboard flow is unverified in Desktop. Its source stays in the catalog
+// so the terminal command keeps working, and the site shows that command
+// instead of a Desktop Get button. Remove an ID once Desktop offers it.
+export const withheldFromDesktop = new Set(["figcraft-explode-layers"]);
+export const isWithheldFromDesktop = (id: string) =>
+  withheldFromDesktop.has(id);
 
 // Only Get and mod installs pause while a fix is on its way. Cards, pages and pictures
 // stay. Remove an ID once a Desktop release installs the fixed version.
@@ -1336,7 +1344,8 @@ export const isPaused = (id: string) => paused.has(id);
 export const pauseReason = (id: string) => paused.get(id);
 export const englishTextExplainsPause = (id: string) =>
   id === "lightcraft" && isPaused(id);
-export const isListed = (id: string) => !withdrawnMods.has(id);
+export const isListed = (id: string) =>
+  !withdrawnMods.has(id) && !withheldFromDesktop.has(id);
 export const isReleased = (id: string) => isListed(id) && !paused.has(id);
 
 // Never drawn for a large or featured card. Its own page keeps its pictures.
