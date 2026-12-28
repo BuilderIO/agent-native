@@ -93,8 +93,8 @@
       "t": "預設設定畫面"
     },
     "rev:open-webui:method[0][2]": {
-      "h": "db8e6f2fde17",
-      "t": "會要求第一位使用者建立管理員帳戶。我們在一台離線 Linux 伺服器上建立了帳戶，並根據 OpenAI Cookbook 的食譜資料建立了 10 段各有兩則訊息的聊天，然後以 ChatGPT 的 conversations.json 格式儲存。Open WebUI 0.14.3 在 Linux 上成功匯入全部 10 段。我們檢查了儲存的標題、每段聊天中的兩則訊息、發話者和訊息順序。我們沒有測試直接匯入 ZIP、附件或將聊天內容移回 ChatGPT。"
+      "h": "d96279b468c7",
+      "t": "會要求第一位使用者建立管理員帳號。我們在離線 Linux 伺服器上建立了一個。我們用 OpenAI Cookbook 的食譜資料製作了 10 則各含兩則訊息的對話，並以 ChatGPT 的 conversations.json 格式儲存。Open WebUI 0.14.3 在 Linux 上匯入了全部 10 則。我們核對了儲存的標題、每則對話的兩則訊息、發言者與順序。在 Linux 上的 Chromium 進行的另一項測試中，檔案選擇器隱藏了一個包含兩則虛構對話的 ZIP 檔案。我們解壓縮出 conversations.json 並匯入，重新整理後兩則對話都能開啟。我們沒有測試附件，也沒有測試將對話移回 ChatGPT。"
     },
     "rev:open-webui:method[1][0]": {
       "h": "024f5c7f08c3",
@@ -649,8 +649,8 @@
       "t": "**十份範例聊天記錄全都保留了標題、兩則訊息和發言者身分。**訊息順序也維持不變。我們用 ChatGPT 的檔案格式建立範例，並在 Linux 上匯入。"
     },
     "rev:open-webui:story:bring-chats.b[1].t[0]": {
-      "h": "d1c2dcf4077c",
-      "t": "解壓縮 ChatGPT 的匯出檔案，在「設定 → 資料控制 → 匯入聊天記錄」下選擇 conversations.json。我們沒有測試附件，也沒有測試直接匯入 ZIP。"
+      "h": "815436e36908",
+      "t": "解壓縮 ChatGPT 匯出檔，並在 Settings → Data Controls → Import Chats 下選擇 conversations.json。在 Linux 上，檔案選擇器顯示了 JSON 檔案並隱藏了 ZIP 檔案。我們在另一次雙對話測試中的兩則對話在重新整理頁面後都能再次開啟。我們沒有測試附件。"
     },
     "rev:open-webui:story:bring-chats.b[2].img[0].alt": {
       "h": "9d065c737d4d",

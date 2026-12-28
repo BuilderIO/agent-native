@@ -93,8 +93,8 @@
       "t": "기본 설정 화면"
     },
     "rev:open-webui:method[0][2]": {
-      "h": "db8e6f2fde17",
-      "t": "첫 사용자에게 관리자 계정을 만들도록 안내합니다. 오프라인 Linux 서버에서 관리자 계정을 만들었습니다. OpenAI Cookbook의 레시피 데이터로 메시지 두 개짜리 채팅 10개를 만들고 ChatGPT의 conversations.json 형식으로 저장했습니다. Open WebUI 0.14.3에서 Linux로 10개 모두 가져왔습니다. 저장된 제목, 각 채팅의 두 메시지, 발신자와 순서를 확인했습니다. 직접 ZIP 가져오기, 첨부 파일, ChatGPT로 채팅을 다시 옮기는 기능은 테스트하지 않았습니다."
+      "h": "d96279b468c7",
+      "t": "은 첫 번째 사용자에게 관리자 계정 생성을 요청합니다. 저희는 오프라인 Linux 서버에서 계정을 만들었습니다. OpenAI Cookbook의 레시피 데이터로 메시지 2개짜리 대화 10개를 만들어 ChatGPT의 conversations.json 형식으로 저장했습니다. Open WebUI 0.14.3은 Linux에서 10개를 모두 가져왔습니다. 저장된 제목, 각 대화의 두 메시지, 화자, 순서를 확인했습니다. Linux의 Chromium에서 진행한 별도 테스트에서는 파일 선택기가 가상의 대화 2개가 담긴 ZIP을 숨겼습니다. conversations.json을 추출해 가져온 뒤 새로고침 후 두 대화를 모두 열었습니다. 첨부 파일이나 대화를 ChatGPT로 다시 옮기는 작업은 테스트하지 않았습니다."
     },
     "rev:open-webui:method[1][0]": {
       "h": "024f5c7f08c3",
@@ -649,8 +649,8 @@
       "t": "**샘플 채팅 열 개 모두 제목, 메시지 두 개, 누가 무엇을 말했는지를 유지했습니다.** 메시지는 순서 그대로였습니다. 저희는 ChatGPT 파일 형식으로 예시를 만든 뒤 Linux에서 가져왔습니다."
     },
     "rev:open-webui:story:bring-chats.b[1].t[0]": {
-      "h": "d1c2dcf4077c",
-      "t": "ChatGPT 내보내기 파일의 압축을 풀고 Settings → Data Controls → Import Chats에서 conversations.json을 선택하세요. 첨부 파일이나 ZIP을 직접 가져오는 것은 테스트하지 않았습니다."
+      "h": "815436e36908",
+      "t": "ChatGPT 내보내기 파일의 압축을 풀고 Settings → Data Controls → Import Chats에서 conversations.json을 선택하세요. Linux에서는 파일 선택기가 JSON 파일은 표시하고 ZIP 파일은 숨겼습니다. 별도로 진행한 2개 대화 테스트의 두 대화 모두 페이지를 새로고침한 뒤 다시 열렸습니다. 첨부 파일은 테스트하지 않았습니다."
     },
     "rev:open-webui:story:bring-chats.b[2].img[0].alt": {
       "h": "9d065c737d4d",

@@ -465,8 +465,8 @@
       "t": "**換用 Open WebUI，**如果你想要 ChatGPT 大多數日常工具，在你執行的伺服器上，包括語音、跨聊天記憶和排程提示，或給家庭或團隊的聊天。\n\n**換用 Jan，**如果你想下載應用程式，用自己電腦上的模型聊天，不用執行伺服器。它自己模型的聊天留在你的電腦上，但那個模型小，請核實它給的事實。\n\n**留在 ChatGPT，**如果你想要隨開隨用的模型，或依賴圖片製作、即時視訊或手機應用程式。\n\n你也可以用 ChatGPT 的內建工具，並用本地模型執行 Open WebUI 或 Jan，處理你想留在電腦上的聊天。"
     },
     "cmp:chatgpt:method": {
-      "h": "4259e516f203",
-      "t": "我們在 OpenAI、Open WebUI、Jan 和 Google 的文件中查核功能與限制。功能表涵蓋 Open WebUI 完整版和 Jan 穩定版桌面應用程式。我們也在配備 16 GB 記憶體的 Mac mini 上，以 Jan 0.8.8 及其自帶模型進行測試。\n\n使用者回饋。每款應用程式的來源都列在其報告旁。正向報告為 1 分，混合報告為 0.5 分。\n\n開發以應用程式有帶日期版本的月份計數。Google 的版本說明和 Workspace 公告顯示 Gemini 網頁版在全部 12 個月都有更新。\n\n圖片。ChatGPT 的圖片是 OpenAI 自家的，來自其 App Store 頁面。Jan 的兩張圖片是我們的。\n\nOpenAI 製作 ChatGPT 和編輯本指南的 GPT 模型。Anthropic 的 Claude 起草本指南，另兩款競品助手 Google 的 Gemini 和 Meta 的 Muse 協助整理使用者報告。"
+      "h": "d31d567ddf76",
+      "t": "我們在 OpenAI、Open WebUI、Jan 和 Google 的文件中查核功能與限制。功能表涵蓋 Open WebUI 完整版和 Jan 穩定版桌面應用程式。我們也在配備 16 GB 記憶體的 Mac mini 上，以 Jan 0.8.8 及其自帶模型進行測試。\n\n我們用 OpenAI Cookbook 的食譜資料製作了 10 則各含兩則訊息的對話，並以 ChatGPT 的 conversations.json 格式儲存。Open WebUI 0.14.3 在 Linux 上匯入了全部 10 則。我們核對了儲存的標題、每則對話的兩則訊息、發言者與順序。在另一項測試中，Linux 檔案選擇器隱藏了 ZIP 檔案。我們解壓縮出 conversations.json 並匯入。該檔案中的兩則對話在重新整理頁面後都能重新開啟。我們沒有測試附件，也沒有測試將對話移回 ChatGPT。只有十則對話的測試計入匯入評級，且不影響排名。\n\n使用者回饋。每款應用程式的來源都列在其報告旁。正向報告為 1 分，混合報告為 0.5 分。\n\n開發以應用程式有帶日期版本的月份計數。Google 的版本說明和 Workspace 公告顯示 Gemini 網頁版在全部 12 個月都有更新。\n\n圖片。ChatGPT 的圖片是 OpenAI 自家的，來自其 App Store 頁面。Jan 的兩張圖片是我們的。\n\nOpenAI 製作 ChatGPT 和編輯本指南的 GPT 模型。Anthropic 的 Claude 起草本指南，另兩款競品助手 Google 的 Gemini 和 Meta 的 Muse 協助整理使用者報告。"
     },
     "cmp:chatgpt:row:web-search.note": {
       "h": "e8807c43fc7b",
@@ -601,8 +601,8 @@
       "t": "在家裡執行 Open WebUI 需要帳戶嗎？"
     },
     "cmp:chatgpt:qa[0][1]": {
-      "h": "aa3be1509ac8",
-      "t": "我們在離線伺服器上建立本機管理員帳戶，並使用 OpenAI Cookbook 的食譜資料製作 10 段各有兩則訊息的聊天，再以 ChatGPT 的 conversations.json 格式儲存。Open WebUI 0.14.3 在 Linux 上成功匯入全部 10 段。我們檢查了儲存的標題、每段聊天中的兩則訊息、發話者身分和訊息順序。我們沒有測試直接匯入 ZIP、附件或將聊天移回 ChatGPT。這項獨立評分不影響排名。"
+      "h": "a4a91f215789",
+      "t": "在預設設定下，第一位使用者會建立本地管理員帳號。我們在一台離線伺服器上完成了這一步。"
     },
     "cmp:chatgpt:qa[0][2]": {
       "h": "9b54a5bcb8cb",
