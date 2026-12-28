@@ -146,8 +146,8 @@ describe("store Highlights and plain-text stripping", () => {
     expect(firstMedia).toBeLessThan(secondHeading);
     expect(secondHeading).toBeLessThan(secondMedia);
     expect(html).toContain("lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]");
-    // oracle-change: Each pair now uses grid order and two sticky column wrappers.
-    expect(html.match(/lg:self-stretch/g)).toHaveLength(4);
+    // oracle-change: Both sides of each story scroll with the page.
+    expect(html).not.toContain("lg:sticky");
     expect(html).not.toContain("lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]");
   });
 

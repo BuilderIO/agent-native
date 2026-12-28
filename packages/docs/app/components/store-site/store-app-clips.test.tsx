@@ -187,7 +187,16 @@ it("plays the front window’s clip and keeps the switch and other stills", () =
   expect(video()).not.toBeNull();
   expect(container.querySelector(`img[src="${still.src}"]`)).not.toBeNull();
   expect(container.querySelector("a button")).toBeNull();
-  fireEvent.click(screen.getByRole("button", { name: "Two" }));
+  // oracle-change: Exposed edges select the same window as the named buttons.
+  expect(container.querySelector("a[href]")).toBeNull();
+  const edge = container.querySelector(
+    'button[tabindex="-1"][aria-label="Two"]',
+  );
+  if (!edge) throw new Error("Missing exposed window");
+  fireEvent.click(edge);
+  expect(
+    screen.getByRole("button", { name: "Two" }).getAttribute("aria-pressed"),
+  ).toBe("true");
   // Behind the other window it is a still again.
   expect(video()).toBeNull();
   expect(container.querySelector(`img[src="${clip.poster}"]`)).not.toBeNull();

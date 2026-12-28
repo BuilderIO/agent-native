@@ -5,7 +5,6 @@ import { Fragment, useState, type ReactNode } from "react";
 import { localizeStoreHref } from "../docs-locale";
 import { clipSlide } from "./guides/clips";
 import type { AppReviewText, ReviewQuote, Verdict } from "./guides/types";
-import { EditorialColumn } from "./store-editorial-column";
 import { Highlights } from "./store-highlights";
 import { InterfaceGallery } from "./store-interface-gallery";
 import { GuideQuestion } from "./store-question-columns";
@@ -370,10 +369,7 @@ export function AppReview({
       }
     >
       {hasGallery ? (
-        <EditorialColumn
-          className="contents lg:col-start-1 lg:row-start-1 lg:block"
-          contentClass="contents lg:block"
-        >
+        <div className="contents lg:col-start-1 lg:row-start-1 lg:block">
           {gradesBlock}
           {text.intro && (
             <p className={body + " max-lg:order-2"}>
@@ -386,7 +382,7 @@ export function AppReview({
           />
           {feedbackBlock}
           {actionsBlock}
-        </EditorialColumn>
+        </div>
       ) : (
         <>
           {gradesBlock}
@@ -398,13 +394,13 @@ export function AppReview({
         </>
       )}
       {hasGallery && (
-        <EditorialColumn className="max-lg:order-3 lg:col-start-2 lg:row-start-1">
+        <div className="min-w-0 max-lg:order-3 lg:col-start-2 lg:row-start-1">
           <InterfaceGallery
             slides={gallery}
             shownAbove={shownAbove}
             largeThumbs
           />
-        </EditorialColumn>
+        </div>
       )}
 
       {text.questions.length > 0 && <Questions items={text.questions} />}

@@ -24,7 +24,6 @@ import { Development } from "./store-development-chart";
 import { EditorLabel } from "./store-editor-label";
 import { EditorPerformance } from "./store-editor-performance";
 import { EditorWindows, heroGrid, heroText } from "./store-editor-windows";
-import { EditorialColumn } from "./store-editorial-column";
 import { appIcon, EvenIcon } from "./store-even-icon";
 import { EvidenceLabels } from "./store-evidence-labels";
 import { PsdFidelity } from "./store-file-fidelity";
@@ -303,7 +302,9 @@ function ReviewContent({
                 )}
               </div>
             </div>
-            {hero.length > 0 && <EditorWindows windows={hero} />}
+            {hero.length > 0 && (
+              <EditorWindows key={review.id} windows={hero} />
+            )}
           </header>
           {switchingFirst && compatibilitySection}
           <GradeTable
@@ -370,10 +371,8 @@ function ReviewContent({
                 : "")
             }
           >
-            <EditorialColumn
-              enabled={soloGallery}
-              className={soloGallery ? "contents lg:block" : "contents"}
-              contentClass={
+            <div
+              className={
                 soloGallery
                   ? "contents lg:grid lg:content-start lg:gap-5"
                   : "contents"
@@ -393,13 +392,12 @@ function ReviewContent({
                 <ReviewParagraphs value={review.result} />
                 <ReviewParagraphs value={review.snag} />
               </div>
-            </EditorialColumn>
+            </div>
             {galleries.length > 0 && (
-              <EditorialColumn
-                enabled={soloGallery}
-                className="order-2"
-                contentClass={
-                  "grid min-w-0 gap-6 " + (soloGallery ? "" : "md:grid-cols-2")
+              <div
+                className={
+                  "order-2 grid min-w-0 gap-6 " +
+                  (soloGallery ? "" : "md:grid-cols-2")
                 }
               >
                 {galleries.map(({ name, slides }) => (
@@ -410,7 +408,7 @@ function ReviewContent({
                     <InterfaceGallery slides={slides} />
                   </div>
                 ))}
-              </EditorialColumn>
+              </div>
             )}
           </section>
           <FeatureReport
