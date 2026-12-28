@@ -531,6 +531,10 @@
     "rev:comfyui:story:recipe-in-picture.clip.alt": {
       "h": "6e692895487e",
       "t": "ComfyUI 빈 캔버스에 저장된 워크플로 PNG를 떨어뜨리면 설정과 빈 미리보기와 함께 연결된 노드 네 개(Load Image, Upscale Image, Sharpen Image, Preview Image)가 복원되고, 워크플로를 지우면 빈 캔버스로 돌아갑니다"
+    },
+    "rev:comfyui:story:boxes.clip.alt": {
+      "h": "aa85733958a4",
+      "t": "CPU 루프백의 ComfyUI 0.50.0 프런트엔드 1.62.4에서 합성 정원 이미지 워크플로를 보여주며 가운데 Upscale Image 상자를 512에서 1024로 스크럽하고 오른쪽으로 끌었다 돌아와도 링크가 연결된 상태이며, 512를 다시 입력하면 시작 워크플로로 복원됩니다"
     }
   }
 }

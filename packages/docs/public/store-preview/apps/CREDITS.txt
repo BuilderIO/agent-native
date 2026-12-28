@@ -3634,3 +3634,7 @@ guides/gridcraft/gridcraft-formulas.webp
 guides/univer/univer-in-your-own-page.mp4
 guides/univer/univer-in-your-own-page.webp
   Univer Sheets 0.6.6 on loopback in a fictional Northwind Furniture quote page; changing quantity 4 to 5 updates the $3,360 total and $1,008 deposit.
+
+guides/comfyui/comfyui-boxes.mp4
+guides/comfyui/comfyui-boxes.webp
+  ComfyUI 0.50.0 CPU loopback with a synthetic garden image; the middle Upscale Image box scrubs 512 to 1024 and back with links intact.

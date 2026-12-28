@@ -355,6 +355,14 @@ export const comfyuiReopenWorkflow: StudyClip = {
   alt: "ComfyUI blank canvas where dropping a saved workflow PNG restores four connected nodes (Load Image, Upscale Image, Sharpen Image and Preview Image) with their settings and an empty preview, then clearing the workflow returns to the blank canvas",
 };
 
+export const comfyuiBoxes: StudyClip = {
+  src: "/store-preview/guides/comfyui/comfyui-boxes.mp4?v=3b943b1e35",
+  poster: "/store-preview/guides/comfyui/comfyui-boxes.webp?v=5464979842",
+  width: 1280,
+  height: 800,
+  alt: "ComfyUI 0.50.0 frontend 1.62.4 on CPU loopback with a synthetic garden image workflow where scrubbing the middle Upscale Image box from 512 to 1024 and dragging it right and back keeps links wired, then typing 512 back restores the starting workflow",
+};
+
 export const codeServerEdit: StudyClip = {
   src: "/store-preview/apps/code-server-clip.mp4?v=44297f24a9",
   poster: "/store-preview/apps/code-server-clip.webp?v=fdba94f67b",
