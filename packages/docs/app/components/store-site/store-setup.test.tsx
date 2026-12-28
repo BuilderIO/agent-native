@@ -509,6 +509,66 @@ it("puts the terminal icon before a right-aligned Get and after a left-aligned o
   expect(order().map(([name]) => name)).toEqual([get, terminal]);
 });
 
+it("goes straight to setup when the publisher only has source code", async () => {
+  vi.stubGlobal("fetch", async () => Response.json(release));
+  renderStore("Linux", <StoreActions type="app" id="storybook" guide />);
+  fireEvent.click(screen.getByRole("link", { name: /^Get / }));
+  const setup = within(await screen.findByRole("dialog"));
+  expect(
+    setup.getByRole("link", { name: "View source" }).getAttribute("href"),
+  ).toBe("https://github.com/storybookjs/storybook");
+  expect(
+    setup.getByRole("link", { name: /Open Storybook/ }).getAttribute("href"),
+  ).toBe("agentnative-app://store/app/storybook");
+});
+
+it.each([
+  [
+    "squoosh",
+    "Open standard Squoosh",
+    "Use Squoosh in your browser without Agent-Native’s customization tools.",
+    "https://squoosh.app/",
+  ],
+  [
+    "actual-budget",
+    "App only",
+    "Download Actual Budget without Agent-Native’s customization tools.",
+    "https://github.com/actualbudget/actual/releases/latest",
+  ],
+  [
+    "lapce",
+    "App only",
+    "Download Lapce without Agent-Native’s customization tools.",
+    "https://github.com/lapce/lapce/releases/latest",
+  ],
+  [
+    "meetily",
+    "App only",
+    "Download Meetily Community without Agent-Native’s customization tools.",
+    "https://github.com/Zackriya-Solutions/meetily/releases/latest",
+  ],
+  [
+    "dbeaver",
+    "App only",
+    "Download DBeaver without Agent-Native’s customization tools.",
+    "https://dbeaver.io/download/",
+  ],
+] as const)(
+  "describes the publisher destination for %s",
+  async (id, title, note, href) => {
+    renderStore("iPhone", <StoreActions type="app" id={id} guide />);
+    fireEvent.click(screen.getByRole("link", { name: /^Get / }));
+    const menu = within(await screen.findByRole("dialog"));
+    expect(
+      menu.getByRole("button", { name: /Get via Agent-Native Recommended/ }),
+    ).toBeTruthy();
+    const link = menu.getByRole("link");
+    expect(link.getAttribute("href")).toBe(href);
+    expect(within(link).getByText(title)).toBeTruthy();
+    expect(within(link).getByText(note)).toBeTruthy();
+  },
+);
+
 it.each([false, true])(
   "offers the publisher before guide setup (price row %s)",
   async (outline) => {

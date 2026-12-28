@@ -161,6 +161,8 @@ const esES = {
       "El paso de cambio de tamaño en ComfyUI junto a la foto reducida de la mariposa",
     comfyResizeCaption:
       "ComfyUI cambia el tamaño de una foto de una mariposa y muestra el resultado. No se usa ningún modelo.",
+    codeServerPromoAlt:
+      "Se escribe «export const dayPassFee = 15;» en pricing.ts en VS Code (OSS).",
     t3PromoAlt:
       "T3 Code añade una prueba al proyecto trail-log, ejecuta las pruebas y muestra que las cuatro han pasado.",
     photocraftPromoAlt:
@@ -4091,6 +4093,9 @@ const esES = {
     customizeApp:
       "Personaliza {{app}} y **añade funciones** describiendo lo que quieres.",
     appOnly: "Solo la app",
+    standardWeb: "Abrir la versión estándar de {{app}}",
+    standardWebNote:
+      "Usa {{app}} en tu navegador sin las herramientas de personalización de Agent-Native.",
     appOnlyNote:
       "Descarga {{app}} sin las herramientas de personalización de Agent-Native.",
     viaTitle: "Obtener {{app}} con Agent-Native",

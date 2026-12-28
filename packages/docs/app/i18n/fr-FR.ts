@@ -163,6 +163,8 @@ const frFR = {
       "L’étape de redimensionnement dans ComfyUI à côté de la photo du papillon en plus petit",
     comfyResizeCaption:
       "ComfyUI redimensionne une photo de papillon et affiche le résultat. Aucun modèle n’est utilisé.",
+    codeServerPromoAlt:
+      "Saisie de « export const dayPassFee = 15; » dans pricing.ts avec VS Code (OSS).",
     t3PromoAlt:
       "T3 Code ajoute un test au projet trail-log, lance les tests et montre que les quatre ont réussi.",
     photocraftPromoAlt:
@@ -4124,6 +4126,9 @@ const frFR = {
     customizeApp:
       "Personnalisez {{app}} et **ajoutez des fonctionnalités** en décrivant ce que vous voulez.",
     appOnly: "Application uniquement",
+    standardWeb: "Ouvrir la version standard de {{app}}",
+    standardWebNote:
+      "Utilisez {{app}} dans votre navigateur sans les outils de personnalisation d’Agent-Native.",
     appOnlyNote:
       "Téléchargez {{app}} sans les outils de personnalisation d’Agent-Native.",
     viaTitle: "Obtenir {{app}} via Agent-Native",

@@ -160,6 +160,8 @@ const ptBR = {
       "A etapa de redimensionamento no ComfyUI ao lado da foto reduzida da borboleta",
     comfyResizeCaption:
       "O ComfyUI redimensiona a foto de uma borboleta e mostra o resultado. Nenhum modelo é usado.",
+    codeServerPromoAlt:
+      "Digitação de “export const dayPassFee = 15;” em pricing.ts no VS Code (OSS).",
     t3PromoAlt:
       "O T3 Code adiciona um teste ao projeto trail-log, executa os testes e mostra que os quatro passaram.",
     photocraftPromoAlt:
@@ -4075,6 +4077,9 @@ const ptBR = {
     customizeApp:
       "Personalize o {{app}} e **adicione recursos** descrevendo o que você quer.",
     appOnly: "Somente o app",
+    standardWeb: "Abrir a versão padrão de {{app}}",
+    standardWebNote:
+      "Use {{app}} no navegador sem as ferramentas de personalização do Agent-Native.",
     appOnlyNote:
       "Baixe o {{app}} sem as ferramentas de personalização do Agent-Native.",
     viaTitle: "Obter {{app}} via Agent-Native",

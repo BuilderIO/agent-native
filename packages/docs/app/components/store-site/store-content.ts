@@ -10,6 +10,8 @@ export type App = {
   source: string;
   url: string;
   publisherDownload?: string;
+  /** The URL opens the usable browser app, not an information page. */
+  browserApp?: true;
   version?: string;
   icon: string;
 };
@@ -52,6 +54,7 @@ export const apps: App[] = [
     name: "Pireel",
     category: "Video",
     source: "https://github.com/pireel/pireel",
+    publisherDownload: "https://www.pireel.com/en/download",
     url: "",
     version: "0.1.0",
     icon: "pireel.svg",
@@ -72,6 +75,7 @@ export const apps: App[] = [
     category: "Audio",
     aliases: ["dictation", "speech to text"],
     source: "https://github.com/anomalyco/hex",
+    publisherDownload: "https://github.com/anomalyco/hex/releases/latest",
     url: "",
     version: "3.9.1",
     icon: "hex.svg",
@@ -82,6 +86,7 @@ export const apps: App[] = [
     category: "Audio",
     aliases: ["dictation", "speech to text"],
     source: "https://github.com/cjpais/Handy",
+    publisherDownload: "https://github.com/cjpais/Handy/releases/latest",
     url: "",
     version: "0.10.3",
     icon: "handy.png",
@@ -101,6 +106,8 @@ export const apps: App[] = [
     name: meetilyName,
     category: "Audio",
     source: "https://github.com/Zackriya-Solutions/meetily",
+    publisherDownload:
+      "https://github.com/Zackriya-Solutions/meetily/releases/latest",
     url: "",
     version: "0.5.1",
     icon: "meetily.png",
@@ -110,6 +117,8 @@ export const apps: App[] = [
     name: "OpenWhispr",
     category: "Audio",
     source: "https://github.com/OpenWhispr/openwhispr",
+    publisherDownload:
+      "https://github.com/OpenWhispr/openwhispr/releases/latest",
     url: "",
     version: "1.12.8",
     icon: "openwhispr.svg",
@@ -186,7 +195,8 @@ export const apps: App[] = [
     name: "Lapce",
     category: "Developer tools",
     source: "https://github.com/lapce/lapce",
-    url: "https://lap.dev/",
+    publisherDownload: "https://github.com/lapce/lapce/releases/latest",
+    url: "https://lap.dev/lapce/",
     version: "0.4.6",
     icon: "lapce.svg",
   },
@@ -205,7 +215,8 @@ export const apps: App[] = [
     name: "openDAW",
     category: "Music",
     source: "https://github.com/andremichelle/openDAW",
-    url: "",
+    browserApp: true,
+    url: "https://opendaw.studio/",
     version: "0.5.2",
     icon: "opendaw.svg",
   },
@@ -262,6 +273,8 @@ export const apps: App[] = [
     name: "Plannotator",
     source: "https://github.com/backnotprop/plannotator",
     category: "Development",
+    publisherDownload:
+      "https://github.com/backnotprop/plannotator/releases/latest",
     url: "",
     icon: "plannotator.png",
   },
@@ -347,11 +360,13 @@ export const apps: App[] = [
     name: "Actual Budget", // i18n-ignore: upstream product name
     category: "Finance",
     source: "https://github.com/actualbudget/actual",
+    publisherDownload: "https://github.com/actualbudget/actual/releases/latest",
     url: "https://actualbudget.org/",
     icon: "actual-budget.png",
   },
   {
     id: "readest",
+    browserApp: true,
     name: "Readest",
     category: "Reading",
     source: "https://github.com/readest/readest",
@@ -360,6 +375,7 @@ export const apps: App[] = [
   },
   {
     id: "marimo",
+    browserApp: true,
     name: "marimo",
     category: "Data",
     source: "https://github.com/marimo-team/marimo",
@@ -368,6 +384,7 @@ export const apps: App[] = [
   },
   {
     id: "drawdb",
+    browserApp: true,
     name: "drawDB",
     category: "Development",
     source: "https://github.com/drawdb-io/drawdb",
@@ -534,6 +551,7 @@ export const apps: App[] = [
   },
   {
     id: "solidcraft",
+    browserApp: true,
     name: "SolidCraft",
     category: "3D",
     source: "https://github.com/tangency-labs/solidcraft",
@@ -596,6 +614,7 @@ export const apps: App[] = [
   },
   {
     id: "excalidraw",
+    browserApp: true,
     name: "Excalidraw",
     category: "Drawing",
     source: "https://github.com/excalidraw/excalidraw",
@@ -604,6 +623,7 @@ export const apps: App[] = [
   },
   {
     id: "mermaid",
+    browserApp: true,
     name: "Mermaid Live Editor", // i18n-ignore: upstream product name
     category: "Diagrams",
     source: "https://github.com/mermaid-js/mermaid-live-editor",
@@ -612,6 +632,7 @@ export const apps: App[] = [
   },
   {
     id: "squoosh",
+    browserApp: true,
     name: "Squoosh",
     category: "Photography",
     source: "https://github.com/GoogleChromeLabs/squoosh",
@@ -620,6 +641,7 @@ export const apps: App[] = [
   },
   {
     id: "jsoncrack",
+    browserApp: true,
     name: "JSON Crack", // i18n-ignore: upstream product name
     category: "Data",
     source: "https://github.com/AykutSarac/jsoncrack.com",
@@ -628,6 +650,7 @@ export const apps: App[] = [
   },
   {
     id: "stackedit",
+    browserApp: true,
     name: "StackEdit",
     category: "Writing",
     source: "https://github.com/benweet/stackedit",
@@ -636,6 +659,7 @@ export const apps: App[] = [
   },
   {
     id: "svgedit",
+    browserApp: true,
     name: "SVG-Edit", // i18n-ignore: upstream product name
     category: "Drawing",
     source: "https://github.com/SVG-Edit/svgedit",
@@ -644,6 +668,7 @@ export const apps: App[] = [
   },
   {
     id: "jspaint",
+    browserApp: true,
     name: "JS Paint", // i18n-ignore: upstream product name
     category: "Drawing",
     source: "https://github.com/1j01/jspaint",
@@ -652,6 +677,7 @@ export const apps: App[] = [
   },
   {
     id: "graphviz",
+    browserApp: true,
     name: "Graphviz Online", // i18n-ignore: upstream product name
     category: "Diagrams",
     source: "https://github.com/dreampuf/GraphvizOnline",
@@ -663,6 +689,7 @@ export const apps: App[] = [
     name: "Memos",
     category: "Productivity",
     source: "https://github.com/usememos/memos",
+    publisherDownload: "https://github.com/usememos/memos/releases/latest",
     url: "",
     icon: "memos.png",
   },
@@ -671,6 +698,7 @@ export const apps: App[] = [
     name: "Open WebUI", // i18n-ignore: upstream product name
     category: "Productivity",
     source: "https://github.com/open-webui/open-webui",
+    publisherDownload: "https://github.com/open-webui/desktop/releases/latest",
     url: "",
     icon: "open-webui.png",
   },
@@ -730,6 +758,7 @@ export const apps: App[] = [
     name: "VS Code (OSS)", // i18n-ignore: upstream product name
     category: "Development",
     source: "https://github.com/coder/code-server",
+    publisherDownload: "https://github.com/coder/code-server/releases/latest",
     url: "",
     icon: "code-server.svg",
     aliases: ["VS Code", "vscode", "Visual Studio Code", "Code OSS"],
@@ -757,11 +786,13 @@ export const apps: App[] = [
     name: "OpenClaw",
     category: "Development",
     source: "https://github.com/openclaw/openclaw",
+    publisherDownload: "https://github.com/openclaw/openclaw/releases/latest",
     url: "",
     icon: "openclaw.png",
   },
   {
     id: "markmap",
+    browserApp: true,
     name: "Markmap",
     category: "Diagrams",
     source: "https://github.com/markmap/markmap",
@@ -770,6 +801,7 @@ export const apps: App[] = [
   },
   {
     id: "worldmonitor",
+    browserApp: true,
     name: "World Monitor", // i18n-ignore: upstream product name
     category: "Data",
     source: "https://github.com/koala73/worldmonitor",
@@ -788,6 +820,7 @@ export const apps: App[] = [
   },
   {
     id: "sculta",
+    browserApp: true,
     name: "Sculta",
     category: "3D",
     source: "https://github.com/wrong-nebula/sculta",
@@ -805,6 +838,7 @@ export const apps: App[] = [
   },
   {
     id: "pixelorama",
+    browserApp: true,
     name: "Pixelorama",
     category: "Drawing",
     source: "https://github.com/Orama-Interactive/Pixelorama",
@@ -813,6 +847,7 @@ export const apps: App[] = [
   },
   {
     id: "opencut",
+    browserApp: true,
     name: "OpenCut Classic", // i18n-ignore: upstream product name
     category: "Video",
     source: "https://github.com/OpenCut-app/OpenCut",

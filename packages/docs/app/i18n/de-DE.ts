@@ -160,6 +160,8 @@ const deDE = {
       "Der Schritt zum Skalieren in ComfyUI neben dem verkleinerten Schmetterlingsfoto",
     comfyResizeCaption:
       "ComfyUI verkleinert ein Schmetterlingsfoto und zeigt das Ergebnis an. Dabei wird kein Modell verwendet.",
+    codeServerPromoAlt:
+      "In VS Code (OSS) wird export const dayPassFee = 15; in pricing.ts eingegeben.",
     t3PromoAlt:
       "T3 Code fügt dem Projekt trail-log einen Test hinzu, führt die Tests aus und zeigt, dass alle vier bestanden sind.",
     photocraftPromoAlt:
@@ -4104,6 +4106,9 @@ const deDE = {
     customizeApp:
       "Passe {{app}} an und **füge Funktionen hinzu**, indem du beschreibst, was du willst.",
     appOnly: "Nur App",
+    standardWeb: "Standardversion von {{app}} öffnen",
+    standardWebNote:
+      "Nutze {{app}} im Browser ohne die Anpassungswerkzeuge von Agent-Native.",
     appOnlyNote:
       "Lade {{app}} ohne die Anpassungstools von Agent-Native herunter.",
     viaTitle: "{{app}} über Agent-Native laden",

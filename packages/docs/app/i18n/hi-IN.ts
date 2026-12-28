@@ -135,6 +135,8 @@ const hiIN = {
     comfyResizeAlt: "ComfyUI में आकार बदलने के विकल्प के बगल में तितली की छोटी तस्वीर",
     comfyResizeCaption:
       "ComfyUI तितली की फ़ोटो का आकार बदलकर नतीजा दिखाता है। इसमें किसी मॉडल का इस्तेमाल नहीं होता।",
+    codeServerPromoAlt:
+      "VS Code (OSS) में pricing.ts में export const dayPassFee = 15; टाइप करना।",
     t3PromoAlt:
       "T3 Code, trail-log प्रोजेक्ट में एक टेस्ट जोड़ता है, सभी टेस्ट चलाता है और दिखाता है कि चारों पास हो गए हैं।",
     photocraftPromoAlt:
@@ -3962,6 +3964,9 @@ const hiIN = {
     customizeApp:
       "अपने अनुसार {{app}} को बदलें और जो चाहिए, वह बताकर **सुविधाएँ जोड़ें**।",
     appOnly: "केवल ऐप",
+    standardWeb: "{{app}} का मानक संस्करण खोलें",
+    standardWebNote:
+      "Agent-Native के कस्टमाइज़ेशन टूल के बिना अपने ब्राउज़र में {{app}} इस्तेमाल करें।",
     appOnlyNote: "Agent-Native के कस्टमाइज़ेशन टूल के बिना {{app}} डाउनलोड करें।",
     viaTitle: "Agent-Native से {{app}} पाएँ",
     viaSetup:

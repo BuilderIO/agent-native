@@ -85,12 +85,12 @@
       "t": "VS Code (OSS) con un cuaderno abierto en el editor"
     },
     "rev:code-server:slides[0].alt": {
-      "h": "04f40ca89d08",
-      "t": "Editando la función buildAgenda en un archivo TypeScript en VS Code (OSS)."
+      "h": "974daf38de69",
+      "t": "Se escribe «export const dayPassFee = 15;» en pricing.ts en VS Code (OSS)."
     },
     "rev:code-server:slides[0].clip.alt": {
-      "h": "04f40ca89d08",
-      "t": "Editando la función buildAgenda en un archivo TypeScript en VS Code (OSS)."
+      "h": "974daf38de69",
+      "t": "Se escribe «export const dayPassFee = 15;» en pricing.ts en VS Code (OSS)."
     },
     "rev:code-server:slides[1].alt": {
       "h": "a1393e3ab1ca",

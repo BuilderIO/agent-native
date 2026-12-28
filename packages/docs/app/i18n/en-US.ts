@@ -160,6 +160,8 @@ const enUS = {
     comfyResizeAlt: "ComfyUI’s resize step beside the smaller butterfly photo",
     comfyResizeCaption:
       "ComfyUI resizes a butterfly photo and shows the result. No model is used.",
+    codeServerPromoAlt:
+      "Typing export const dayPassFee = 15; in pricing.ts in VS Code (OSS).",
     t3PromoAlt:
       "T3 Code adds a test to the trail-log project, runs the tests and shows all four passing.",
     photocraftPromoAlt:
@@ -4016,6 +4018,9 @@ const enUS = {
     customizeApp:
       "Customize {{app}} and **add features** by describing what you want.",
     appOnly: "App only",
+    standardWeb: "Open standard {{app}}",
+    standardWebNote:
+      "Use {{app}} in your browser without Agent-Native’s customization tools.",
     appOnlyNote: "Download {{app}} without Agent-Native’s customization tools.",
     viaTitle: "Get {{app}} via Agent-Native",
     viaSetup:
