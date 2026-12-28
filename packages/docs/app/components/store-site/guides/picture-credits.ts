@@ -914,6 +914,8 @@ note(
   "/store-preview/guides/open-webui/open-webui-documents.webp",
   "/store-preview/guides/code-server/code-server-open-files.mp4",
   "/store-preview/guides/code-server/code-server-open-files.webp",
+  "/store-preview/guides/opencode/opencode-model-picker.mp4",
+  "/store-preview/guides/opencode/opencode-model-picker.webp",
   "/store-preview/mods/squoosh-presets.mp4",
   "/store-preview/mods/squoosh-presets-result.webp",
   "/store-preview/guides/excalidraw/excalidraw-mermaid-clip.mp4",

@@ -1037,6 +1037,15 @@ export const opencodeMention: StudyClip = {
   alt: "OpenCode web edition with an invented Summit Studio project open. Typing @src/ in the message box opens the file-mention picker and scrolls through TypeScript and CSS files, then closes and clears the composer.",
 };
 
+export const opencodeModelPicker: StudyClip = {
+  src: "/store-preview/guides/opencode/opencode-model-picker.mp4?v=0a93b1a5ea",
+  poster:
+    "/store-preview/guides/opencode/opencode-model-picker.webp?v=7f3c31c985",
+  width: 1280,
+  height: 800,
+  alt: "OpenCode 2.6.7 Linux terminal in a fictional notes workspace where opening the model picker with its leader key lists the signed-out model catalogue with a selection, then Escape closes the picker back at the prompt",
+};
+
 export const thunderbirdOrders: StudyClip = {
   src: "/store-preview/guides/thunderbird/thunderbird-orders-clip.mp4?v=5bd87fda67",
   poster:

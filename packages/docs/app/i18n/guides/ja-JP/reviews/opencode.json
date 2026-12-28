@@ -667,6 +667,10 @@
     "hl:opencode[3].source": {
       "h": "dd17cd69c905",
       "t": "Hacker News, 2026"
+    },
+    "rev:opencode:story:models.clip.alt": {
+      "h": "a0b8cac8d05f",
+      "t": "架空のノートワークスペースにおける OpenCode 2.6.7 Linux ターミナルで、リーダーキーでモデルピッカーを開くとサインアウト済みのモデルカタログと選択項目が一覧表示され、Escape でピッカーが閉じてプロンプトに戻ります"
     }
   }
 }

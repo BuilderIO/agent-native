@@ -1,3 +1,4 @@
+import { opencodeModelPicker } from "../clips";
 import type { AppGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -109,6 +110,7 @@ export const opencode: AppGuide = {
           ],
         },
       ],
+      clip: opencodeModelPicker,
       credit: [
         "Sources: ",
         {
