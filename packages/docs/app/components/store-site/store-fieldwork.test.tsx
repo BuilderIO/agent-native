@@ -1061,17 +1061,17 @@ it("grades SOLIDWORKS, FreeCAD and SolidCraft on one model on one PC", () => {
   const speed = (app: string) =>
     rows.find((row) => row.app === app)?.performance;
   expect(speed("SolidCraft")).toBe(100);
-  expect(speed("FreeCAD")).toBeLessThan(50);
-  expect(originalScores.performance).toBeLessThan(50);
+  expect(speed("FreeCAD")).toBeCloseTo(15.866, 2);
+  expect(originalScores.performance).toBeCloseTo(12.617, 2);
   assert(fieldwork?.trial);
   expect(
     matchedTasks(["SOLIDWORKS", "FreeCAD", "SolidCraft"], fieldwork.trial).map(
-      ({ task }) => task,
+      ({ task, values }) => [task, ...values],
     ),
   ).toEqual([
-    "Open a model with 4,000 parts",
-    "Export the model as STEP",
-    "Move one part by 10 mm",
+    ["Open a model with 4,000 parts", 26358, 36558, 12090],
+    ["Export the model as STEP", 46095, 8054, 1362],
+    ["Move one part by 10 mm", 5335, 11070, 630.5],
   ]);
   for (const [id, name] of [
     ["solidcraft", "SolidCraft"],
@@ -1079,7 +1079,10 @@ it("grades SOLIDWORKS, FreeCAD and SolidCraft on one model on one PC", () => {
   ] as const) {
     const review = reviews.find((item) => item.id === id);
     assert(review);
-    expect(reviewReport(review).score.performanceNote).toBeUndefined();
+    const report = reviewReport(review);
+    expect(report.score.performance).toBe(speed(name));
+    expect(report.originalScores.performance).toBe(originalScores.performance);
+    expect(report.score.performanceNote).toBeUndefined();
     expect(fieldwork.trial.detailNotes?.[name]).toMatch(
       /^We timed (SolidCraft 0\.71\.0|FreeCAD 26\.3\.0) on Windows\./,
     );

@@ -1864,6 +1864,33 @@ it.each([
   },
 );
 
+// oracle-change: The Windows test gives SOLIDWORKS a measured speed grade.
+it("shows the Windows trial in the SOLIDWORKS Performance panel", () => {
+  const slug = "solidworks";
+  const guide = alternatives.find((entry) => entry.slug === slug);
+  assert(guide);
+  const scores = guideScores(guide);
+  expect(scores.originalScores.performance).toBeCloseTo(12.6, 1);
+  const product = originalGrades(
+    guide.name,
+    guide.name,
+    "",
+    scores.originalScores,
+    "reports-original",
+  );
+  const trial = scores.fieldwork?.trial;
+  assert(trial);
+  const panel = gradePanels({
+    product,
+    products: [product],
+    trials: [trial],
+  }).find((item) => item.label === "Performance");
+  const text = render(<>{panel?.panel}</>).container.textContent;
+  expect(text).not.toContain("has no speed grade");
+  expect(text).toContain("Move one part by 10 mm");
+  expect(panel?.href).toBe("#performance");
+});
+
 it("shows localized grade labels with the original first", async () => {
   const guide = alternatives.find((entry) => entry.slug === "lightroom");
   assert.isDefined(guide);

@@ -1406,10 +1406,7 @@ it.each([
     "arc",
     "Leistung (Brave Browser): Diese Bewertung ist ein Grenzfall. Mit einer ausgelassenen Runde liegt der Wert zwischen 49.5 und 50.3.",
   ],
-  [
-    "solidworks",
-    "Wir haben die Geschwindigkeit von SolidCraft 0.71.0 auf einem Mac gemessen.",
-  ],
+  ["solidworks", "Wir haben SolidCraft 0.71.0 unter Windows gemessen."],
   [
     "lightroom",
     "Wir haben die Geschwindigkeit von Lightroom Classic gemessen, der Desktop-App aus demselben Adobe-Abo.",
