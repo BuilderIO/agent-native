@@ -1,0 +1,86 @@
+diff --git a/crates/ui-egui/src/dialogs/export.rs b/crates/ui-egui/src/dialogs/export.rs
+index d1a237732..5fccc0d5c 100644
+--- a/crates/ui-egui/src/dialogs/export.rs
++++ b/crates/ui-egui/src/dialogs/export.rs
+@@ -322,7 +322,8 @@ pub(super) fn export_dialog(app: &mut FigApp, ctx: &Context) {
+     let max_window_h = (ctx.content_rect().height() - 48.0).max(200.0);
+     let max_body_h = (max_window_h - 72.0).max(120.0);
+     let modal_frame = egui::Frame::window(&ctx.global_style()).fill(t.panel).inner_margin(egui::Margin::same(20));
+-    let modal_resp = egui::Modal::new(egui::Id::unique("export_dialog")).frame(modal_frame).show(ctx, |ui| {
++    let modal_area = egui::Modal::default_area(egui::Id::unique("export_dialog")).default_size(vec2(376.0, max_window_h));
++    let modal_resp = egui::Modal::new(egui::Id::unique("export_dialog")).area(modal_area).frame(modal_frame).show(ctx, |ui| {
+         ui.set_width(336.0);
+         ui.horizontal(|ui| {
+             ui.label(RichText::new(tr("Export")).font(semibold(14.0)).color(t.text));
+@@ -338,7 +339,17 @@ pub(super) fn export_dialog(app: &mut FigApp, ctx: &Context) {
+             });
+         });
+         ui.add_space(10.0);
+-        egui::ScrollArea::vertical().id_salt("export_dialog_scroll").auto_shrink([false, true]).max_height(max_body_h).show(ui, |ui| {
++        // Keep the vertical scrollbar visibly allocated whenever the list overflows (never hidden
++        // as a floating bar until the user guesses to scroll), and let the list grow up to the
++        // full available window height instead of staying stuck at egui's 400pt default Area height.
++        ui.spacing_mut().scroll.floating = false;
++        egui::ScrollArea::vertical()
++            .id_salt("export_dialog_scroll")
++            .auto_shrink([false, true])
++            .min_scrolled_height(max_body_h)
++            .max_height(max_body_h)
++            .scroll_bar_visibility(egui::scroll_area::ScrollBarVisibility::VisibleWhenNeeded)
++            .show(ui, |ui| {
+         ui.set_width(320.0);
+         let caption = |ui: &mut egui::Ui, s: &str| {
+             ui.label(RichText::new(s).font(regular(11.0)).color(t.text_secondary));
+@@ -711,4 +722,52 @@ mod tests {
+         assert!(u.app.ui.fig_export_confirm.is_some(), "cancelling Save must leave the export warning open");
+         assert!(u.app.ui.toast.is_none(), "Save first must not emit any toast of its own on Cancel: {:?}", u.app.ui.toast);
+     }
++
++    #[test]
++    fn export_dialog_uses_available_window_height_and_shows_scrollbar_when_overflowing() {
++        let mut s = Session::new();
++        let r: NodeId = serde_json::from_value(
++            s.execute("shape.rectangle", &json!({"x": 0, "y": 0, "width": 80, "height": 60})).unwrap()["id"].clone(),
++        )
++        .unwrap();
++        s.execute("select.set", &json!({"ids": [r]})).unwrap();
++
++        let mut u = Ui::new(s);
++        u.screen = vec2(1460.0, 717.0);
++        u.app.ui.export_preview = true;
++        // Run two frames so Area sizing pass settles.
++        u.frame(vec![]);
++        let out_717 = u.frame_output(vec![]);
++        let modal_id = egui::Id::unique("export_dialog");
++        let rect_717 = u.ctx.memory(|m| m.area_rect(modal_id)).expect("export modal rect at 717pt");
++        assert!(
++            rect_717.height() > 540.0,
++            "export modal at 717pt must use available height instead of capping at 400pt; got {:.1}",
++            rect_717.height()
++        );
++        assert!(rect_717.height() <= 717.0, "export modal must stay inside 717pt viewport; got {:.1}", rect_717.height());
++        let texts_717 = shown_texts(out_717.shapes);
++        assert!(texts_717.iter().any(|t| t == "PDF print options"), "PDF print options should be visible at 717pt");
++        assert!(texts_717.iter().any(|t| t == ".fig (experimental)"), ".fig (experimental) should be reached at 717pt");
++
++        // Shrink to 500pt: modal must stay within 500pt and still be taller than 400pt (using ~452pt).
++        u.screen = vec2(1460.0, 500.0);
++        u.frame(vec![]);
++        u.frame(vec![]);
++        let rect_500 = u.ctx.memory(|m| m.area_rect(modal_id)).expect("export modal rect at 500pt");
++        assert!(rect_500.height() <= 500.0, "export modal must fit inside 500pt viewport; got {:.1}", rect_500.height());
++        assert!(rect_500.height() > 410.0, "export modal at 500pt should use available height; got {:.1}", rect_500.height());
++
++        // Grow back to 900pt: modal must expand again rather than staying pinned at the smaller height.
++        u.screen = vec2(1460.0, 900.0);
++        u.frame(vec![]);
++        u.frame(vec![]);
++        let rect_900 = u.ctx.memory(|m| m.area_rect(modal_id)).expect("export modal rect at 900pt");
++        assert!(
++            rect_900.height() > rect_500.height() + 100.0,
++            "export modal must expand when window grows from 500pt ({:.1}) to 900pt ({:.1})",
++            rect_500.height(),
++            rect_900.height()
++        );
++    }
+ }
