@@ -617,8 +617,8 @@
       "t": "يصحح المحرران الأخطاء باستخدام نقاط التوقف. وفي VS Code (OSS)، تأتي مصححات أخطاء اللغات على هيئة إضافات من Open VSX."
     },
     "rev:code-server:note:ai": {
-      "h": "636e1dcdebf3",
-      "t": "يتضمن VS Code من Microsoft ميزة Copilot. لم نتمكن من التأكد مما إذا كان إصدار Agent-Native من VS Code (OSS) يتضمنها."
+      "h": "3df609c34a19",
+      "t": "يتضمن VS Code من Microsoft ميزة Copilot. يتضمن VS Code (OSS) في Agent-Native ميزة GitHub Copilot. فتحنا الدردشة ووصلنا إلى تسجيل الدخول إلى GitHub. لم نختبره بعد تسجيل الدخول."
     },
     "rev:code-server:note:predictions": {
       "h": "325340cbf945",

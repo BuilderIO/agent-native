@@ -621,8 +621,8 @@
       "t": "兩款編輯器都使用斷點進行除錯。在 VS Code (OSS) 中，語言除錯器會以擴充功能的形式來自 Open VSX。"
     },
     "rev:code-server:note:ai": {
-      "h": "636e1dcdebf3",
-      "t": "Microsoft 的 VS Code 內含 Copilot。我們無法確認 Agent-Native 版的 VS Code (OSS) 是否也內含 Copilot。"
+      "h": "3df609c34a19",
+      "t": "Microsoft 的 VS Code 內含 Copilot。Agent-Native 中的 VS Code (OSS) 包含 GitHub Copilot。我們開啟了聊天並進入 GitHub 登入畫面。我們沒有測試登入後的功能。"
     },
     "rev:code-server:note:predictions": {
       "h": "325340cbf945",

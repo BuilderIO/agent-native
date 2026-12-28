@@ -193,8 +193,8 @@
       "t": "Welche KI-Hilfe erhalten Sie in VS Code (OSS)?"
     },
     "alt:cursor:app:code-server.rev.qa[0].a": {
-      "h": "9484e49c5b62",
-      "t": "**Weniger als in Cursor, und Sie stellen sie selbst zusammen.** Wir konnten nicht bestätigen, ob die Version, die Get installiert, Copilot enthält. Prüfen Sie das vor dem Wechsel, wenn Sie darauf angewiesen sind. Die kostenlose Twinny-Erweiterung nimmt einen Mistral-, DeepSeek- oder OpenRouter-Schlüssel für Vorschläge beim Tippen, wobei diese Anbieter die Nutzung berechnen können."
+      "h": "baefd26bcdd4",
+      "t": "**GitHub Copilot ist integriert.** In der Version auf Basis von code-server 4.150.0 haben wir Copilot 0.78.0 geöffnet und die GitHub-Anmeldung erreicht. Vorschläge oder den Agentenmodus haben wir nach der Anmeldung nicht getestet. Die kostenlose Twinny-Erweiterung nimmt einen Mistral-, DeepSeek- oder OpenRouter-Schlüssel für Vorschläge beim Tippen, wobei diese Anbieter die Nutzung berechnen können."
     },
     "alt:cursor:app:code-server.rev.qa[0].sources[0]": {
       "h": "8dffc492e80f",
@@ -501,8 +501,8 @@
       "t": "Cursor"
     },
     "cmp:cursor:gridIntro": {
-      "h": "01baed81e8a9",
-      "t": "**In Cursor können Sie auf einen Teil einer Seite klicken und den Agenten bitten, ihn zu ändern.** Die Tab-Vorschläge sind ein Grund, warum manche bleiben.\n\n**In Zed können Sie einen Agenten auswählen**, aber es bietet weniger für Notebooks und Tests. Für VS Code (OSS) konnten wir nicht bestätigen, ob Copilot enthalten ist."
+      "h": "9b06a1a4f19c",
+      "t": "**In Cursor können Sie auf einen Teil einer Seite klicken und den Agenten bitten, ihn zu ändern.** Die Tab-Vorschläge sind ein Grund, warum manche bleiben.\n\n**In Zed können Sie einen Agenten auswählen**, aber es bietet weniger für Notebooks und Tests. VS Code (OSS) in Agent-Native enthält GitHub Copilot. Wir haben den Chat geöffnet und die GitHub-Anmeldung erreicht. Im angemeldeten Zustand haben wir es nicht getestet."
     },
     "cmp:cursor:takeaway": {
       "h": "4369f4935b2e",
@@ -513,8 +513,8 @@
       "t": "Für VS Code (OSS) haben wir die Agent-Native-Version verglichen, die code-server 4.150.0 ausführt. Wir haben in Cursor 3.36.4 auf einem Mac zweimal zwei Dateien mit dem integrierten Befehl verglichen. Cursors Cloud-Agenten zählen einen halben Punkt, weil sie einen teureren Plan erfordern.\n\nFunktionen stammen aus der Dokumentation, dem Quellcode und den Erweiterungsseiten der einzelnen Produkte. Alle drei werden gegen dieselben 36 Funktionen geprüft, einschließlich solcher, nach denen Menschen in ihren Kommentaren fragen. Ein Editor erhält einen vollen Punkt für jede Funktion, die er hat, selbst wenn eine kostenlose Erweiterung sie hinzufügt, und einen halben Punkt für teilweisen Support.\n\nCursors Bilder stammen von seiner Website. Das Bild der parallelen Agenten in Zed stammt von Zeds Website. Die übrigen Zed-Bilder haben wir aufgenommen. Das Bild von VS Code (OSS) stammt aus dem Eintrag der Vertical Tabs-Mod. Wir haben Open VSX-Einträge für VS Code (OSS) geprüft.\n\nEntwicklung verfolgt Monate mit einer datierten öffentlichen Veröffentlichung von Dezember 2025 bis November 2026. Wir haben Cursors Changelog und die öffentlichen Veröffentlichungen von VS Code (OSS) und Zed geprüft. Die Diagramme zeigen Änderungen am Code, die nicht bewertet werden.\n\nNutzerfeedback stammt von Menschen, die ihre eigene Nutzung in öffentlichen Beiträgen und Kommentaren beschreiben. Positive zählen voll und gemischte als Hälfte. Ein Editor braucht insgesamt mindestens 3 Berichte, um eine Bewertung zu erhalten.\n\nClaude hat diesen Leitfaden entworfen, GPT hat ihn bearbeitet, und Gemini und Muse haben geholfen, die Nutzerberichte zu sortieren. Ihre Hersteller, Anthropic, OpenAI, Google und Meta, stellen alle Coding-Agenten her, die mit Cursor konkurrieren."
     },
     "cmp:cursor:row:ai.note": {
-      "h": "45b6db9ad85b",
-      "t": "Cursor und Zed haben Agenten, die Ihr Projekt lesen und mehrere Dateien bearbeiten können. Wir konnten nicht bestätigen, dass Copilot in der VS Code (OSS)-Version funktioniert, die über „Get“ installiert wird."
+      "h": "d3428be6c193",
+      "t": "Cursor und Zed haben Agenten, die Ihr Projekt lesen und mehrere Dateien bearbeiten können. VS Code (OSS) in Agent-Native enthält GitHub Copilot. Wir haben den Chat geöffnet und die GitHub-Anmeldung erreicht. Im angemeldeten Zustand haben wir es nicht getestet."
     },
     "cmp:cursor:row:predictions.note": {
       "h": "82f56d6df168",
@@ -581,8 +581,8 @@
       "t": "Sie können die Tastaturkürzel in allen drei ändern. Wenn Sie code-server selbst hosten, fängt Ihr Browser vielleicht manche Kürzel ab. Die Installation als Web-App in Chrome gibt sie Ihnen zurück."
     },
     "cmp:cursor:row:models.note": {
-      "h": "a3a993f0d624",
-      "t": "Cursor Plus bietet eine Auswahl der eigenen Modelle von Grok Build. Bei neuen Einzeltarifen erfordern andere Anbieter im Cursor-Agenten Premium für $30 pro Monat plus Nutzung. Für Vorschläge in Cursor und VS Code (OSS) unterstützt die kostenlose Twinny-Erweiterung Mistral, DeepSeek und OpenRouter. Zed unterstützt auch mehrere Anbieter. Anbieter können die Nutzung berechnen."
+      "h": "418ecd470118",
+      "t": "Cursor 3.36.4 forderte uns auf, für mehr Modelle auf einen kostenpflichtigen Tarif umzusteigen. Bei neuen Einzeltarifen erfordern andere Anbieter im Cursor-Agenten Premium für $30 pro Monat plus Nutzung. Für Vorschläge in Cursor und VS Code (OSS) unterstützt die kostenlose Twinny-Erweiterung Mistral, DeepSeek und OpenRouter. Zed unterstützt auch mehrere Anbieter. Anbieter können die Nutzung berechnen."
     },
     "cmp:cursor:row:rules.note": {
       "h": "4bcaaa54fd4b",

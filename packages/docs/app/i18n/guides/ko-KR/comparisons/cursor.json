@@ -193,8 +193,8 @@
       "t": "VS Code (OSS)에서 어떤 AI 도움을 얻나요?"
     },
     "alt:cursor:app:code-server.rev.qa[0].a": {
-      "h": "9484e49c5b62",
-      "t": "**Cursor보다 적고 직접 조립해야 합니다.** Get이 설치하는 버전에 Copilot이 포함됐는지는 확인할 수 없었으니, 의존한다면 전환 전에 확인하세요. 무료 Twinny 확장은 입력 중 제안용으로 Mistral, DeepSeek, OpenRouter 키를 받아들이지만 그 제공자는 사용 요금을 부과할 수 있습니다."
+      "h": "baefd26bcdd4",
+      "t": "**GitHub Copilot이 기본 포함되어 있습니다.** code-server 4.150.0 기반 버전에서 Copilot 0.78.0을 열어 GitHub 로그인 화면까지 도달했습니다. 로그인 이후의 제안 기능이나 에이전트 모드는 테스트하지 않았습니다. 무료 Twinny 확장은 입력 중 제안용으로 Mistral, DeepSeek, OpenRouter 키를 받아들이지만 그 제공자는 사용 요금을 부과할 수 있습니다."
     },
     "alt:cursor:app:code-server.rev.qa[0].sources[0]": {
       "h": "8dffc492e80f",
@@ -501,8 +501,8 @@
       "t": "Cursor"
     },
     "cmp:cursor:gridIntro": {
-      "h": "01baed81e8a9",
-      "t": "**Cursor에서는 페이지의 일부를 클릭한 다음 에이전트에게 수정을 요청할 수 있습니다.** Tab 제안 기능은 일부 사용자가 Cursor를 계속 쓰는 이유입니다.\n\n**Zed에서는 에이전트를 선택할 수 있지만**, 노트북과 테스트 지원은 더 적습니다. VS Code (OSS)에 Copilot이 포함되는지는 확인하지 못했습니다."
+      "h": "9b06a1a4f19c",
+      "t": "**Cursor에서는 페이지의 일부를 클릭한 다음 에이전트에게 수정을 요청할 수 있습니다.** Tab 제안 기능은 일부 사용자가 Cursor를 계속 쓰는 이유입니다.\n\n**Zed에서는 에이전트를 선택할 수 있지만**, 노트북과 테스트 지원은 더 적습니다. Agent-Native의 VS Code (OSS)에는 GitHub Copilot이 포함되어 있습니다. 채팅을 열어 GitHub 로그인 화면까지 도달했습니다. 로그인한 상태에서는 테스트하지 않았습니다."
     },
     "cmp:cursor:takeaway": {
       "h": "4369f4935b2e",
@@ -513,8 +513,8 @@
       "t": "VS Code (OSS)의 경우 code-server 4.150.0을 실행하는 Agent-Native 버전을 비교했습니다. Mac의 Cursor 3.36.4에서 기본 제공 명령을 사용하여 두 파일을 두 번 비교했습니다. Cursor 클라우드 에이전트는 더 높은 가격 플랜이 필요하므로 절반 점수를 받습니다.\n\n기능은 각 제품 문서와 소스 코드, 확장 페이지에서 가져왔습니다. 세 제품 모두 댓글에서 사람들이 요청하는 기능을 포함해 같은 36개 기능으로 확인했습니다. 에디터는 각 기능을 보유하면 무료 확장으로 추가됐더라도 1점을 받고 부분 지원은 절반 점수를 받습니다.\n\nCursor 사진은 웹사이트에서 가져왔습니다. Zed의 병렬 에이전트 사진은 Zed 웹사이트에서 가져왔습니다. 나머지 Zed 사진은 직접 촬영했습니다. VS Code (OSS) 사진은 Vertical Tabs 모드 등록 정보에서 가져왔습니다. VS Code (OSS)는 Open VSX 등록 정보를 확인했습니다.\n\n개발 현황은 2025년 12월부터 2026년 11월까지 날짜가 기록된 공개 릴리스가 있는 달을 추적합니다. Cursor 변경 로그와 VS Code (OSS) 및 Zed 공개 릴리스를 확인했습니다. 차트는 코드 변경을 보여주며 등급에는 반영되지 않습니다.\n\n사용자 피드백은 공개 게시물과 댓글에서 직접 사용 경험을 설명한 사람들의 의견에서 왔습니다. 긍정 의견은 전점으로, 복합 의견은 절반으로 셉니다. 에디터가 등급을 받으려면 리포트가 총 최소 3건 필요합니다.\n\n이 가이드는 Claude가 초안을 작성했고 GPT가 편집했으며 Gemini와 Muse가 사용자 리포트 정리를 도왔습니다. Anthropic, OpenAI, Google, Meta라는 제작사들은 모두 Cursor와 경쟁하는 코딩 에이전트를 만듭니다."
     },
     "cmp:cursor:row:ai.note": {
-      "h": "45b6db9ad85b",
-      "t": "Cursor와 Zed에는 프로젝트를 읽고 여러 파일을 수정할 수 있는 에이전트가 있습니다. Get이 설치하는 VS Code (OSS) 버전에서 Copilot이 작동하는지는 확인하지 못했습니다."
+      "h": "d3428be6c193",
+      "t": "Cursor와 Zed에는 프로젝트를 읽고 여러 파일을 수정할 수 있는 에이전트가 있습니다. Agent-Native의 VS Code (OSS)에는 GitHub Copilot이 포함되어 있습니다. 채팅을 열어 GitHub 로그인 화면까지 도달했습니다. 로그인한 상태에서는 테스트하지 않았습니다."
     },
     "cmp:cursor:row:predictions.note": {
       "h": "82f56d6df168",
@@ -581,8 +581,8 @@
       "t": "셋 모두에서 단축키를 바꿀 수 있습니다. code-server를 직접 호스팅한다면 브라우저가 일부 단축키를 가로챌 수 있습니다. Chrome 웹 앱으로 설치하면 되돌려 줍니다."
     },
     "cmp:cursor:row:models.note": {
-      "h": "a3a993f0d624",
-      "t": "Cursor Plus는 Grok Build 자체 모델 선택을 제공합니다. 새 개인 요금제에서는 Cursor 에이전트의 다른 제공자에게 월 $30 Premium에 사용량이 더 필요합니다. Cursor와 VS Code (OSS)의 제안에는 무료 Twinny 확장이 Mistral, DeepSeek, OpenRouter를 지원합니다. Zed도 여러 제공자를 지원합니다. 제공자는 사용 요금을 부과할 수 있습니다."
+      "h": "418ecd470118",
+      "t": "Cursor 3.36.4는 더 많은 모델을 사용하려면 유료 요금제로 업그레이드하도록 안내했습니다. 새 개인 요금제에서는 Cursor 에이전트의 다른 제공자에게 월 $30 Premium에 사용량이 더 필요합니다. Cursor와 VS Code (OSS)의 제안에는 무료 Twinny 확장이 Mistral, DeepSeek, OpenRouter를 지원합니다. Zed도 여러 제공자를 지원합니다. 제공자는 사용 요금을 부과할 수 있습니다."
     },
     "cmp:cursor:row:rules.note": {
       "h": "4bcaaa54fd4b",

@@ -733,8 +733,8 @@
       "t": "VS Code (OSS) でも実行できますが、Microsoft のマーケットプレイスではなく、Open VSX というオープンなカタログから入手します。人気の拡張機能の大半がそろっています。Zed では実行できません。Cursor も Open VSX を利用し、一部の Microsoft 製拡張機能を独自のものに置き換えています。"
     },
     "cmp:vs-code:row:ai.note": {
-      "h": "fca0bc088688",
-      "t": "VS Code には Copilot が含まれています。Zed と Cursor にはそれぞれ独自のエージェントがあります。Get でインストールされる VS Code (OSS) 版で Copilot が動作するかどうかは確認できませんでした。"
+      "h": "63ad92cb9742",
+      "t": "VS Code には Copilot が含まれています。Zed と Cursor にはそれぞれ独自のエージェントがあります。Agent-Native の VS Code (OSS) には GitHub Copilot が含まれています。チャットを開き、GitHub サインイン画面まで到達しました。サインイン後のテストは行っていません。"
     },
     "cmp:vs-code:row:predictions.note": {
       "h": "99c9c20102a4",
@@ -773,8 +773,8 @@
       "t": "VS Code、VS Code (OSS)、Zed、Cursor ではショートカットを変更できます。code-server を自分でホストする場合、ブラウザーが一部のショートカットを横取りすることがあります。Chrome でウェブアプリとしてインストールすると、ショートカットを使えるようになります。"
     },
     "cmp:vs-code:row:models.note": {
-      "h": "36b976cb053f",
-      "t": "VS Code と Zed ではモデルを切り替えられます。VS Code (OSS) で候補を表示するには、無料の Twinny 拡張機能を使うと Mistral、DeepSeek、OpenRouter に対応できます。Cursor でもモデルを切り替えられますが、新しい個人向けプランでは、エージェントで他社のモデルを使うには月額 $30 以上のプランと利用料が必要です。プロバイダーによっては利用料がかかります。"
+      "h": "4f319bd2cc09",
+      "t": "VS Code と Zed ではモデルを切り替えられます。VS Code (OSS) で候補を表示するには、無料の Twinny 拡張機能を使うと Mistral、DeepSeek、OpenRouter に対応できます。Cursor 3.36.4 では、より多くのモデルを使うために有料プランへのアップグレードを求められました。新しい個人向けプランでは、エージェントで他社のモデルを使うには月額 $30 以上のプランと利用料が必要です。プロバイダーによっては利用料がかかります。"
     },
     "cmp:vs-code:row:agents.note": {
       "h": "dc1e270c8089",

@@ -621,8 +621,8 @@
       "t": "दोनों एडिटर breakpoints के साथ डीबग करते हैं। VS Code (OSS) में, भाषा डिबगर Open VSX से एक्सटेंशन के रूप में आते हैं।"
     },
     "rev:code-server:note:ai": {
-      "h": "636e1dcdebf3",
-      "t": "Microsoft के VS Code में Copilot शामिल है। हम पुष्टि नहीं कर सके कि VS Code (OSS) के Agent-Native संस्करण में यह शामिल है या नहीं।"
+      "h": "3df609c34a19",
+      "t": "Microsoft के VS Code में Copilot शामिल है। Agent-Native के VS Code (OSS) में GitHub Copilot शामिल है। हमने चैट खोला और GitHub साइन-इन तक पहुँचे। हमने साइन इन करके इसे टेस्ट नहीं किया।"
     },
     "rev:code-server:note:predictions": {
       "h": "325340cbf945",
