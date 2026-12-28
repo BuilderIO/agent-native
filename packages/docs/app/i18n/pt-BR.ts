@@ -4667,6 +4667,42 @@ const ptBR = {
     roundOmitted: "com uma rodada omitida",
     rangeTo: "a",
   },
+  guideSections: {
+    moreHighlightsOne: "Mais {{count}} destaque de relato de usuário",
+    moreHighlightsOther: "Mais {{count}} destaques de relatos de usuários",
+    whatPeopleLike: "O que as pessoas gostam",
+    whatPeopleDislike: "O que as pessoas não gostam",
+    faqs: "Perguntas frequentes",
+    sourcePrefix: "Fonte: ",
+    sourcesPrefix: "Fontes: ",
+    sourceLink: "fonte",
+    performanceTitle: "Desempenho",
+    longerBarsFaster: "Barras mais longas são mais rápidas",
+    medianLongerBarsFaster:
+      "Tempo mediano · Barras mais longas são mais rápidas",
+    showAllTimings: "Mostrar todos os tempos",
+    hideTimings: "Ocultar tempos",
+    speedByTask: "Velocidade por tarefa",
+    roundOne: "{{count}} rodada",
+    roundOther: "{{count}} rodadas",
+    activeDevelopment: "Desenvolvimento ativo",
+    howWeGradeDevelopment: "Como avaliamos o desenvolvimento",
+    devChartAllSameScale:
+      "Alterações no código público de cada projeto por mês, {{period}}, todas na mesma escala.",
+    devChartOneLine: "Alterações em seu código público por mês, {{period}}.",
+    devChartSingleMonth:
+      "Alterações em seu código público, incluindo alterações automatizadas.",
+    devChartMixed: "Alterações mensais no código público.",
+    devChartMixedSameScale:
+      "Alterações mensais no código público. Todos os gráficos de linha usam a mesma escala.",
+    devChartsFootnote:
+      "O gráfico contabiliza as alterações no branch principal de cada projeto, incluindo alterações automatizadas. Isso não afeta a avaliação.",
+    dataAndMethod: "Dados e metodologia",
+    secondSource: "segunda fonte",
+    sinceMonth: "Desde {{month}}",
+    changeInPeriodOne: "alteração em {{period}}",
+    changeInPeriodOther: "alterações em {{period}}",
+  },
   gradePreview: {
     can: "O que {{app}} pode fazer",
     releases: "{{app}} teve {{summary}}",

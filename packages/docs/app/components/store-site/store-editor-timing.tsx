@@ -1,3 +1,4 @@
+import { useOptionalLocale, useT } from "@agent-native/core/client/i18n";
 import { IconChevronDown } from "@tabler/icons-react";
 import { useId, useState, type ReactNode } from "react";
 
@@ -36,98 +37,105 @@ export function TimingChart({
   names,
   rows,
   showAll = false,
+  taskLabels,
 }: {
   names: string[];
   rows: Row[];
   showAll?: boolean;
+  taskLabels?: Record<string, string> | undefined;
 }) {
+  const t = useT();
+  const english = (useOptionalLocale()?.locale ?? "en-US") === "en-US";
   const [expanded, setExpanded] = useState(false);
   const id = useId();
   return (
     <figure className="m-0">
       <figcaption className="mb-3 text-sm text-[var(--b-text-secondary)]">
-        {article.median}
+        {english ? article.median : t("guideSections.medianLongerBarsFaster")}
       </figcaption>
       <div id={id}>
-        {rows.map(({ task, values, image, names: editors = names }, index) => (
-          <div
-            key={task}
-            hidden={!showAll && !expanded && index >= 3}
-            className="grid items-center gap-2 border-t border-[var(--b-border-subtle)] py-3 md:grid-cols-[14rem_1fr]"
-          >
-            <span
-              className={showAll ? "grid gap-1" : "flex items-center gap-3"}
+        {rows.map(({ task, values, image, names: editors = names }, index) => {
+          const displayTask = (!english && taskLabels?.[task]) || task;
+          return (
+            <div
+              key={task}
+              hidden={!showAll && !expanded && index >= 3}
+              className="grid items-center gap-2 border-t border-[var(--b-border-subtle)] py-3 md:grid-cols-[14rem_1fr]"
             >
-              {image && (
-                <a href={image} className="group relative shrink-0">
-                  <img
-                    decoding="async"
-                    loading="lazy"
-                    className="size-12 rounded-md bg-white/5 object-contain"
-                    src={image}
-                    alt={"View " + task + " file preview"}
-                  />
-                  <img
-                    decoding="async"
-                    loading="lazy"
-                    aria-hidden
-                    alt=""
-                    src={image}
-                    className="pointer-events-none absolute bottom-full start-0 z-20 mb-1 hidden w-56 max-w-none rounded-lg bg-black shadow-xl group-hover:block group-focus-visible:block"
-                  />
-                </a>
-              )}
-              {task}
-              {showAll && task === "Launch to Open dialog" && (
-                <span className="text-xs text-[var(--b-text-secondary)]">
-                  {sampleFindings.launch}
-                </span>
-              )}
-            </span>
-            {showAll && task === "Launch to Open dialog" ? (
-              <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm tabular-nums">
-                {values.map((value, i) => (
-                  <span
-                    key={editors[i]}
-                    className="inline-flex items-center gap-2"
-                  >
-                    <EditorLabel
-                      compact="inline"
-                      name={measurement(editors[i], task)}
+              <span
+                className={showAll ? "grid gap-1" : "flex items-center gap-3"}
+              >
+                {image && (
+                  <a href={image} className="group relative shrink-0">
+                    <img
+                      decoding="async"
+                      loading="lazy"
+                      className="size-12 rounded-md bg-white/5 object-contain"
+                      src={image}
+                      alt={"View " + displayTask + " file preview"}
                     />
-                    {formatDuration(value)}
+                    <img
+                      decoding="async"
+                      loading="lazy"
+                      aria-hidden
+                      alt=""
+                      src={image}
+                      className="pointer-events-none absolute bottom-full start-0 z-20 mb-1 hidden w-56 max-w-none rounded-lg bg-black shadow-xl group-hover:block group-focus-visible:block"
+                    />
+                  </a>
+                )}
+                {displayTask}
+                {showAll && task === "Launch to Open dialog" && (
+                  <span className="text-xs text-[var(--b-text-secondary)]">
+                    {sampleFindings.launch}
                   </span>
-                ))}
-              </div>
-            ) : (
-              <div className="space-y-2">
-                {values.map((value, i) => (
-                  <div
-                    key={editors[i]}
-                    className="grid grid-cols-[minmax(0,40%)_1fr_5rem] items-center gap-2 text-xs tabular-nums sm:grid-cols-[11rem_1fr_5.5rem] sm:text-sm"
-                  >
-                    <EditorLabel
-                      compact="inline"
-                      name={measurement(editors[i], task)}
-                    />
-                    <div className="h-3 rounded-sm bg-white/5">
-                      <div
-                        className={
-                          "h-full rounded-sm " +
-                          timingColor(names, measurement(editors[i], task))
-                        }
-                        style={{
-                          width: speedWidth(values, value),
-                        }}
+                )}
+              </span>
+              {showAll && task === "Launch to Open dialog" ? (
+                <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm tabular-nums">
+                  {values.map((value, i) => (
+                    <span
+                      key={editors[i]}
+                      className="inline-flex items-center gap-2"
+                    >
+                      <EditorLabel
+                        compact="inline"
+                        name={measurement(editors[i], task)}
                       />
+                      {formatDuration(value)}
+                    </span>
+                  ))}
+                </div>
+              ) : (
+                <div className="space-y-2">
+                  {values.map((value, i) => (
+                    <div
+                      key={editors[i]}
+                      className="grid grid-cols-[minmax(0,40%)_1fr_5rem] items-center gap-2 text-xs tabular-nums sm:grid-cols-[11rem_1fr_5.5rem] sm:text-sm"
+                    >
+                      <EditorLabel
+                        compact="inline"
+                        name={measurement(editors[i], task)}
+                      />
+                      <div className="h-3 rounded-sm bg-white/5">
+                        <div
+                          className={
+                            "h-full rounded-sm " +
+                            timingColor(names, measurement(editors[i], task))
+                          }
+                          style={{
+                            width: speedWidth(values, value),
+                          }}
+                        />
+                      </div>
+                      <span className="text-end">{formatDuration(value)}</span>
                     </div>
-                    <span className="text-end">{formatDuration(value)}</span>
-                  </div>
-                ))}
-              </div>
-            )}
-          </div>
-        ))}
+                  ))}
+                </div>
+              )}
+            </div>
+          );
+        })}
       </div>
       {!showAll && (
         <ExpandRows
