@@ -711,6 +711,10 @@
     "rev:open-webui:story:bring-chats.clip.alt": {
       "h": "0dca92dfbfa4",
       "t": "Open WebUI 首页通过 Settings、Data Controls、Import Chats 路径导入三段合成的 ChatGPT 对话，打开 Garden watering schedule，然后删除导入的对话回到干净的首页"
+    },
+    "rev:open-webui:story:documents.clip.alt": {
+      "h": "1b42d9af5ef7",
+      "t": "Open WebUI 首页中附加合成文件 garden-handbook.md 并输入 When should I water the tomatoes? 会在编辑器旁打开已渲染的文档预览窗格，然后移除文件并清空输入回到干净的首页"
     }
   }
 }

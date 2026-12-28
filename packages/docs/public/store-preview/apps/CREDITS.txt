@@ -3546,3 +3546,7 @@ guides/stackedit/stackedit-sync-in-stackedit.webp
 guides/excalidraw/excalidraw-many-drawings.mp4
 guides/excalidraw/excalidraw-many-drawings.webp
   Excalidraw web app with a synthetic Draft, Review and Publish diagram; the Save to dialog shows disk, link and Excalidraw+ options. Captured frame by frame and sped up.
+
+guides/open-webui/open-webui-documents.mp4
+guides/open-webui/open-webui-documents.webp
+  Open WebUI v0.14.3 on loopback with a synthetic garden-handbook.md document attached once; the rendered preview opens beside the composer.

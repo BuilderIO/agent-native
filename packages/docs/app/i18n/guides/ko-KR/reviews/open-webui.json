@@ -711,6 +711,10 @@
     "rev:open-webui:story:bring-chats.clip.alt": {
       "h": "0dca92dfbfa4",
       "t": "Settings, Data Controls, Import Chats 경로로 합성 ChatGPT 대화 세 개를 가져오고 Garden watering schedule을 열었다가 가져온 채팅을 삭제하면 깨끗한 홈으로 돌아가는 Open WebUI 홈"
+    },
+    "rev:open-webui:story:documents.clip.alt": {
+      "h": "1b42d9af5ef7",
+      "t": "합성 파일 garden-handbook.md를 첨부하고 When should I water the tomatoes?를 입력하면 작성기 옆에 렌더링된 문서 미리보기 창이 열리고, 파일을 제거하고 입력을 지우면 깨끗한 홈으로 돌아가는 Open WebUI 홈"
     }
   }
 }
