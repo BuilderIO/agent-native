@@ -99,10 +99,10 @@ export const effectcraft: AppGuide = {
       "After Effects is the reference for its own format, so its Compatibility says Native. Overall leaves it out.",
     ],
     [
-      "We graded opening only, using 16 small projects from Fortiche’s py-aep collection. We compared 40 compositions with their published data.",
+      "The file grade comes from 20 projects we built in After Effects from public video clips. They aren’t projects downloaded from other people.",
     ],
     [
-      "Separately, we built 20 different projects in After Effects from public video clips. They aren’t projects downloaded from other people.",
+      "Separately, we checked opening only with 16 small projects from Fortiche’s py-aep collection. We compared 40 compositions with their published data.",
     ],
     [
       "In EffectCraft’s web edition (0.26.0), the videos in the projects we made were missing until we chose each clip again.",

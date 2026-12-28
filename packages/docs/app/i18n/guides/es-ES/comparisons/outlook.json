@@ -385,8 +385,8 @@
       "t": "**Pruebe Thunderbird primero** si quiere una aplicación gratuita de correo y calendario para varias cuentas.\n\n**Pruebe la aplicación de escritorio de MailCraft** si echa de menos el Outlook clásico, y mantenga Outlook mientras tanto. Conserve sus archivos .pst originales. La versión que instala Agent-Native no pudo importar el nuestro.\n\nSiga usando Outlook si su empresa no aprueba otra aplicación de correo."
     },
     "cmp:outlook:method": {
-      "h": "cb2715056a7d",
-      "t": "Comparamos las páginas de ayuda de Microsoft con la documentación, las notas de la versión y la lista de carencias conocidas de MailCraft. Para Outlook for Mac 16.118, comprobamos los comandos de menú en inglés y las opciones de cuenta en los archivos de la aplicación. No conectamos ningún buzón, no enviamos mensajes ni reservamos salas. En la edición del navegador, 0.17.1, elegimos el comando de importación de .pst. MailCraft dijo que el navegador no podía importar el archivo. No seleccionamos ningún archivo ni conectamos ninguna cuenta. En un Mac también probamos a importar un .pst sintético con dos mensajes en MailCraft 0.19.0 instalado a través de Agent-Native. No probamos ningún archivo creado por Outlook. Nos basamos en la documentación y los informes de usuarios para iniciar sesión, enviar correo y organizar reuniones. Las respuestas de Thunderbird provienen del código de sus creadores en la versión estable actual. Para las imágenes, abrimos Thunderbird 153.9, su versión de soporte a largo plazo, en Linux con correos y eventos inventados. No conectamos ninguna cuenta ni probamos sus funciones allí. La comparación de funciones no cubre la búsqueda de correo ni adjuntar archivos."
+      "h": "e59a80d476f9",
+      "t": "Comparamos las páginas de ayuda de Microsoft con la documentación, las notas de la versión y la lista de carencias conocidas de MailCraft. Para Outlook for Mac 16.118, comprobamos los comandos de menú en inglés y las opciones de cuenta en los archivos de la aplicación. No conectamos ningún buzón, no enviamos mensajes ni reservamos salas. En la edición del navegador, 0.17.1, elegimos el comando de importación de .pst. MailCraft dijo que el navegador no podía importar el archivo. No seleccionamos ningún archivo ni conectamos ninguna cuenta. En un Mac también probamos a importar un .pst sintético con dos mensajes en MailCraft 0.19.0 instalado a través de Agent-Native. No probamos ningún archivo creado por Outlook. Nos basamos en la documentación y los informes de usuarios para iniciar sesión, enviar correo y organizar reuniones. Las respuestas de Thunderbird provienen del código de sus creadores en la versión estable actual. Para las imágenes, abrimos Thunderbird 153.9, su versión de soporte a largo plazo, en Linux con correos y eventos inventados. No conectamos ninguna cuenta ni probamos sus funciones allí. La comparación de funciones no cubre la búsqueda de correo ni adjuntar archivos. En una prueba aparte en Linux con 100.000 mensajes inventados, la aplicación de escritorio de MailCraft abrió la carpeta, ordenó y encontró correo en medio segundo o menos cada vez, mientras Thunderbird tardó unos dos segundos y medio en cada tarea. Outlook no formó parte de ella."
     },
     "cmp:outlook:row:all-inboxes.note": {
       "h": "4d8516cdd836",
@@ -623,6 +623,10 @@
     "alt:outlook:app:mailcraft.rev.bad[4]": {
       "h": "5c948ee38f15",
       "t": "**Faltan algunas herramientas cotidianas.** No hay botón de posponer, Quick Steps ni Focused Inbox, y no puede guardar tu correo de nuevo como un archivo .pst."
+    },
+    "cmp:outlook:link[0]": {
+      "h": "e66b7cb7c071",
+      "t": "MailCraft y Thunderbird con 100.000 mensajes"
     }
   }
 }
