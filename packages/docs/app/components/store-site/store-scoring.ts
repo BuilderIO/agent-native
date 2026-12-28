@@ -709,8 +709,9 @@ export function fileNotes(products: ProductGrades[]) {
     notes.set(note, [...(notes.get(note) ?? []), name]);
   }
   return [...notes].map(([note, names]) =>
-    apps.length > 1 || (lead && fileTally({ value: null, note }))
-      ? listed(names) + ": " + note.charAt(0).toLowerCase() + note.slice(1)
+    (apps.length > 1 || (lead && fileTally({ value: null, note }))) &&
+    !note.startsWith(listed(names) + " ")
+      ? listed(names) + ": " + note
       : note,
   );
 }

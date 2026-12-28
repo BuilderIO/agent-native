@@ -5132,6 +5132,7 @@ const esES = {
     freeTier: "Plan gratis",
     freeNonCommercial: "Gratis para uso no comercial",
     freeAppHosted: "App gratis con 10 GB alojados gratis",
+    freeAppAi: "App gratis, la IA puede costar extra",
     freeServerExtra: "Software gratis, servidor aparte",
     includedWithMac: "Incluido con Mac",
     unavailable: "No disponible",
