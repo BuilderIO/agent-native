@@ -1,4 +1,9 @@
-import { clipSlide, excalidrawMermaid, excalidrawStroke } from "../clips";
+import {
+  clipSlide,
+  excalidrawJoinLive,
+  excalidrawMermaid,
+  excalidrawStroke,
+} from "../clips";
 import type { AppGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -103,6 +108,8 @@ export const excalidraw: AppGuide = {
     ],
   ],
   original: "miro",
+  performance:
+    "Excalidraw reopened our board of 1,600 sticky notes in a quarter of a second. Miro took just over three seconds. Excalidraw kept the board in the browser, while Miro loaded it over the internet.",
   stories: [
     {
       kind: "story",
@@ -130,6 +137,7 @@ export const excalidraw: AppGuide = {
           ],
         },
       ],
+      clip: excalidrawJoinLive,
     },
     {
       kind: "story",

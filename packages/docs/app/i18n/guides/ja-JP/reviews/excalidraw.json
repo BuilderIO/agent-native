@@ -492,14 +492,6 @@
       "h": "51e3a01219f2",
       "t": "未テスト"
     },
-    "gr:reviews/excalidraw:Miro:Performance.s": {
-      "h": "6b2c0a7ce7e1",
-      "t": "Miro ではボードがオンラインに保存されるため、計測時間には Miro のサーバーとお使いのネットワーク接続の影響も含まれます。"
-    },
-    "gr:reviews/excalidraw:Miro:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "未テスト"
-    },
     "rev:excalidraw:compat.table.takeaway": {
       "h": "fb2f8212d43b",
       "t": "評価は Mermaid フローチャートを開くことだけをカバーします。Miro からフローチャートを持ってくることはできますが、ボード全体はインポートできません。"
@@ -567,6 +559,14 @@
     "rev:excalidraw:story:customer-ready.clip.alt": {
       "h": "e49c9b436257",
       "t": "Excalidrawで矢印で結ばれた、ラベル付きコンポーネントボックスが2つ（Share dialog と Access check）あります。両方を選択して落ち着いた青の16進数カラーを入力すると、両方の枠線とラベルが青に更新され、取り消すとチャコール色に戻ります。"
+    },
+    "rev:excalidraw:story:join-without-signing-up.clip.alt": {
+      "h": "03813314f2d5",
+      "t": "1つのライブルームで並んだサインアウト状態の Excalidraw ウィンドウが2つあり、ゲストが Guest idea ボックスを描くとホストのキャンバスにライブで表示され、Undo で両画面から消えます"
+    },
+    "rev:excalidraw:perf": {
+      "h": "cf36ad66f438",
+      "t": "Excalidraw は付箋 1,600 枚のボードを 4 分の 1 秒で開き直しました。Miro は 3 秒強かかりました。Excalidraw はボードをブラウザ内に保持していましたが、Miro はインターネット経由で読み込みました。"
     }
   }
 }

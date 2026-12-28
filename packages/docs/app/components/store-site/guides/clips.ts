@@ -312,6 +312,15 @@ export const excalidrawMermaid: StudyClip = {
   alt: "In a flowchart created from Mermaid, the Request access box moves down and its No arrow follows. Undo returns the box to its original position.",
 };
 
+export const excalidrawJoinLive: StudyClip = {
+  src: "/store-preview/guides/excalidraw/excalidraw-join-without-signing-up.mp4?v=1626aa5b62",
+  poster:
+    "/store-preview/guides/excalidraw/excalidraw-join-without-signing-up.webp?v=12f9a3be2a",
+  width: 1280,
+  height: 800,
+  alt: "Two signed-out Excalidraw windows side by side in one live room where a guest draws a Guest idea box that appears live on the host canvas, then Undo removes it on both screens",
+};
+
 export const pdfcraftRotate: StudyClip = {
   src: "/store-preview/guides/pdfcraft/pdfcraft-rotate-clip.mp4?v=89a5fcfb3b",
   poster:
@@ -614,6 +623,15 @@ export const mermaidTickets: StudyClip = {
   alt: "A made-up support-ticket flowchart in Mermaid Live Editor. Typing three lines adds a yellow Ship fix box and Post reply box at the bottom, then Undo removes them back to the start.",
 };
 
+export const mermaidFlowchartEdit: StudyClip = {
+  src: "/store-preview/guides/mermaid-review/mermaid-flowchart-edit.mp4?v=e1d881f641",
+  poster:
+    "/store-preview/guides/mermaid-review/mermaid-flowchart-edit.webp?v=67ad23ea95",
+  width: 1280,
+  height: 800,
+  alt: "Mermaid Live Editor with a fictional three-lane flight delay flowchart where typing D --> E adds a cross-lane arrow from Notify gate agent to Post boarding time and rearranges the layout, then deleting the line restores the original diagram",
+};
+
 export const storybookThemes: StudyClip = {
   src: "/store-preview/apps/storybook-clip.mp4?v=3539f714c1",
   poster: "/store-preview/apps/storybook-clip.webp?v=a8395b99ac",
@@ -754,6 +772,14 @@ export const marktextHandle: StudyClip = {
   width: 1280,
   height: 800,
   alt: "In MarkText, the right-edge handle moves Menu cards above Poster run and back, with Bluefin Cafe and 120 prints following the row.",
+};
+
+export const marktextExport: StudyClip = {
+  src: "/store-preview/guides/marktext/marktext-export.mp4?v=f8c77754f8",
+  poster: "/store-preview/guides/marktext/marktext-export.webp?v=c5e73b9b0c",
+  width: 1280,
+  height: 800,
+  alt: "MarkText 0.24.0 on Linux opening File, Export and Export as HTML on a fictional hiking note to display the Export Options dialog with Page, Style, Theme and Table of Contents tabs, then closing back to the editor",
 };
 
 export const zettlrSearchClip: StudyClip = {
@@ -987,6 +1013,15 @@ export const wordcraftLetter: StudyClip = {
   alt: "Bolding the date line in an invented three-line letter in WordCraft.",
 };
 
+export const wordcraftTrackedChanges: StudyClip = {
+  src: "/store-preview/guides/wordcraft/wordcraft-tracked-changes.mp4?v=73f090f87d",
+  poster:
+    "/store-preview/guides/wordcraft/wordcraft-tracked-changes.webp?v=1136308915",
+  width: 1280,
+  height: 800,
+  alt: "WordCraft web editor on the Review tab accepting tracked edits in a fictional studio rental agreement so the fee reads $850 per month while another reviewer's markup and comment remain, then undoing back to the original tracked changes",
+};
+
 export const photocraftBrushClip: StudyClip = {
   src: "/store-preview/guides/photocraft/photocraft-brush-clip.mp4?v=16db9205f4",
   poster:
@@ -1047,6 +1082,24 @@ export const cadcraftPlan: StudyClip = {
   width: 1280,
   height: 800,
   alt: "Zooming through a doorway to dimensioned glazing in an invented studio plan in CADCraft, then back.",
+};
+
+export const cadcraftCheckHole: StudyClip = {
+  src: "/store-preview/guides/cadcraft/cadcraft-check-a-hole.mp4?v=5dd472a380",
+  poster:
+    "/store-preview/guides/cadcraft/cadcraft-check-a-hole.webp?v=778e66d94e",
+  width: 1280,
+  height: 800,
+  alt: "CADCraft web app showing a two-vent plate drawing where selecting the left circle opens Properties with Radius 49.0000 and Diameter 98.0000, then pressing Escape clears the selection",
+};
+
+export const vikunjaTimelineViews: StudyClip = {
+  src: "/store-preview/guides/vikunja/vikunja-timeline-views.mp4?v=d1e7483d40",
+  poster:
+    "/store-preview/guides/vikunja/vikunja-timeline-views.webp?v=e8d87cf8c6",
+  width: 1280,
+  height: 800,
+  alt: "Vikunja 2.9.1 switching from a fictional Autumn exhibition task list to the Gantt timeline after editing Track lighting dates forward by two days so its bar shifts right, then restoring the original dates and list view",
 };
 
 export const notecraftPage: StudyClip = {

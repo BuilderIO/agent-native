@@ -492,14 +492,6 @@
       "h": "51e3a01219f2",
       "t": "Não testado"
     },
-    "gr:reviews/excalidraw:Miro:Performance.s": {
-      "h": "6b2c0a7ce7e1",
-      "t": "O Miro mantém os quadros online, então o tempo incluiria os servidores do Miro e sua conexão."
-    },
-    "gr:reviews/excalidraw:Miro:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "Não testado"
-    },
     "rev:excalidraw:compat.table.takeaway": {
       "h": "fb2f8212d43b",
       "t": "A nota cobre apenas a abertura de fluxogramas Mermaid. Você pode trazer um fluxograma do Miro, mas não pode importar um quadro inteiro."
@@ -567,6 +559,14 @@
     "rev:excalidraw:story:customer-ready.clip.alt": {
       "h": "e49c9b436257",
       "t": "Duas caixas de componentes rotuladas (Share dialog e Access check) ligadas por uma seta no Excalidraw. Ao selecionar as duas e inserir uma cor azul suave em formato hex, os contornos e os rótulos de ambas ficam azuis; em seguida, desfazer restaura a cor cinza-carvão."
+    },
+    "rev:excalidraw:story:join-without-signing-up.clip.alt": {
+      "h": "03813314f2d5",
+      "t": "Duas janelas do Excalidraw sem login lado a lado em uma sala ao vivo onde um convidado desenha uma caixa Guest idea que aparece ao vivo na tela do anfitrião, e Undo a remove nas duas telas"
+    },
+    "rev:excalidraw:perf": {
+      "h": "cf36ad66f438",
+      "t": "O Excalidraw reabriu nosso quadro com 1.600 notas adesivas em um quarto de segundo. O Miro levou pouco mais de três segundos. O Excalidraw manteve o quadro no navegador, enquanto o Miro o carregou pela internet."
     }
   }
 }

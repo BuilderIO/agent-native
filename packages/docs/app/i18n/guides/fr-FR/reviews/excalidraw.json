@@ -492,14 +492,6 @@
       "h": "51e3a01219f2",
       "t": "Non testé"
     },
-    "gr:reviews/excalidraw:Miro:Performance.s": {
-      "h": "6b2c0a7ce7e1",
-      "t": "Miro conserve ses tableaux en ligne. Le temps mesuré inclurait donc ses serveurs et votre connexion."
-    },
-    "gr:reviews/excalidraw:Miro:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "Non testé"
-    },
     "rev:excalidraw:compat.table.takeaway": {
       "h": "fb2f8212d43b",
       "t": "La note ne couvre que l’ouverture des organigrammes Mermaid. Vous pouvez importer un organigramme depuis Miro, mais vous ne pouvez pas importer un tableau entier."
@@ -567,6 +559,14 @@
     "rev:excalidraw:story:customer-ready.clip.alt": {
       "h": "e49c9b436257",
       "t": "Deux boîtes de composants étiquetées (Share dialog et Access check) reliées par une flèche dans Excalidraw. En sélectionnant les deux et en saisissant une couleur hex bleue atténuée, leurs contours et leurs étiquettes passent tous deux au bleu, puis l'annulation rétablit le gris anthracite."
+    },
+    "rev:excalidraw:story:join-without-signing-up.clip.alt": {
+      "h": "03813314f2d5",
+      "t": "Deux fenêtres Excalidraw sans compte côte à côte dans un salon en direct où un invité dessine un encadré Guest idea qui apparaît en direct sur le canevas de l’hôte, puis Undo le supprime sur les deux écrans"
+    },
+    "rev:excalidraw:perf": {
+      "h": "cf36ad66f438",
+      "t": "Excalidraw a rouvert notre tableau de 1,600 notes autocollantes en un quart de seconde. Miro a mis un peu plus de trois secondes. Excalidraw conservait le tableau dans le navigateur, tandis que Miro l'a chargé via internet."
     }
   }
 }

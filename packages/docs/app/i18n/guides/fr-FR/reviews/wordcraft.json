@@ -759,6 +759,10 @@
     "hl:wordcraft[2].source": {
       "h": "3b4cf2f27654",
       "t": "Avis de la boutique d’applications Linux, 2026"
+    },
+    "rev:wordcraft:story:reviewing.clip.alt": {
+      "h": "c59ef350ee6b",
+      "t": "L’éditeur web WordCraft, sur l’onglet Review, accepte les modifications suivies dans un contrat de location de studio fictif pour que les frais s’élèvent à $850 par mois alors que les annotations et le commentaire d’un autre réviseur restent en place, puis annule jusqu’aux modifications suivies d’origine"
     }
   }
 }

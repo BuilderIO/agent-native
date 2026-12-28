@@ -567,11 +567,6 @@ export const gradeReasons: Partial<
         sentence: "We haven’t tested this. It needs a Miro account.",
         status: "Not tested",
       },
-      Performance: {
-        sentence:
-          "Miro keeps its boards online, so a time would include Miro’s servers and your connection.",
-        status: "Not tested",
-      },
     },
   },
   "alternatives/notion": {
@@ -1082,11 +1077,6 @@ export const gradeReasons: Partial<
     Miro: {
       Compatibility: {
         sentence: "We haven’t tested this. It needs a Miro account.",
-        status: "Not tested",
-      },
-      Performance: {
-        sentence:
-          "Miro keeps its boards online, so a time would include Miro’s servers and your connection.",
         status: "Not tested",
       },
     },

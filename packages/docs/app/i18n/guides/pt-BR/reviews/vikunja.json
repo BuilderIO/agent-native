@@ -161,8 +161,8 @@
       "t": "Vikunja pode mostrar minhas tarefas em uma linha do tempo?"
     },
     "rev:vikunja:story:timeline-in-vikunja.body": {
-      "h": "e83cf22dfe71",
-      "t": "**Todo projeto inclui uma linha do tempo gratuita.** Um clique alterna entre linha do tempo, lista, quadro e tabela.\n\nNa linha do tempo, chamada de Gantt no Vikunja, cada tarefa é uma barra do seu início ao seu fim. Você pode arrastar uma barra para mudar suas datas.\n\nSe você pensa em semanas e meses, note que não há calendário dentro do Vikunja. O Todoist tem um, mas só nos planos pagos."
+      "h": "a26037d0d52c",
+      "t": "**Todo projeto inclui uma linha do tempo gratuita.** Um clique alterna entre linha do tempo, lista, quadro e tabela.\n\nNa linha do tempo, chamada de Gantt no Vikunja, cada tarefa é uma barra do seu início ao seu fim. Edite as datas de uma tarefa para mover sua barra. Arrastar a barra não mudou as datas na versão gratuita auto-hospedada que testamos.\n\nSe você pensa em semanas e meses, note que não há calendário dentro do Vikunja. O Todoist tem um, mas só nos planos pagos."
     },
     "rev:vikunja:story:timeline-in-vikunja.img[0].alt": {
       "h": "09a74b7623ae",
@@ -423,6 +423,10 @@
     "rev:vikunja:story:sharing-in-vikunja.img[0].alt": {
       "h": "c1078a187efb",
       "t": "O painel Compartilhar este projeto do Vikunja para um projeto fictício Neighborhood Tool Library, compartilhado somente leitura com o usuário sam e com um link de compartilhamento somente leitura ativo definido para a visualização em Lista, cada um com um botão excluir"
+    },
+    "rev:vikunja:story:timeline-in-vikunja.clip.alt": {
+      "h": "ace95ae12c53",
+      "t": "O Vikunja 2.9.1 muda de uma lista de tarefas fictícia da exposição de outono para a linha do tempo Gantt depois de avançar em dois dias as datas de Track lighting para que sua barra se desloque para a direita, e então restaura as datas originais e a visualização em lista"
     }
   }
 }

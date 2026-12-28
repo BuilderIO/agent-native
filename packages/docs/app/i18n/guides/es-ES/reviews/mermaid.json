@@ -579,6 +579,10 @@
     "rev:mermaid:compat.table.row[3].c[1]": {
       "h": "d68512ff1642",
       "t": "Las notas para compartir del editor dicen que **un enlace guarda el diagrama tal como estaba cuando lo compartiste**."
+    },
+    "rev:mermaid:story:flowchart.clip.alt": {
+      "h": "c4e813907c36",
+      "t": "Mermaid Live Editor con un diagrama de flujo ficticio de retrasos de vuelos en tres carriles donde escribir D --> E agrega una flecha entre carriles de Notify gate agent a Post boarding time y reorganiza el diseño, y luego borrar la línea restaura el diagrama original"
     }
   }
 }

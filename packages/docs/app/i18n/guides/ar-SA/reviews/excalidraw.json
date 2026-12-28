@@ -488,14 +488,6 @@
       "h": "51e3a01219f2",
       "t": "لم يُختبر"
     },
-    "gr:reviews/excalidraw:Miro:Performance.s": {
-      "h": "6b2c0a7ce7e1",
-      "t": "يُبقي Miro لوحاته على الإنترنت، لذا فإن قياس الوقت سيشمل خوادم Miro واتصالك بالإنترنت."
-    },
-    "gr:reviews/excalidraw:Miro:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "لم يُختبر"
-    },
     "rev:excalidraw:note:from-text": {
       "h": "c5aec573d83a",
       "t": "يحوّل كل من Miro وExcalidraw نص Mermaid إلى مخطط بأشكال يمكنك تحريكها."
@@ -567,6 +559,14 @@
     "rev:excalidraw:story:customer-ready.clip.alt": {
       "h": "e49c9b436257",
       "t": "مربعان مكوِّنان مُسمّيان (Share dialog و Access check) يربط بينهما سهم في Excalidraw. عند تحديد كليهما وإدخال لون سداسي عشري أزرق هادئ، تتحدّث حدودهما وتسمياتهما إلى الأزرق، ثم يعيد التراجع اللون الفحمي."
+    },
+    "rev:excalidraw:story:join-without-signing-up.clip.alt": {
+      "h": "03813314f2d5",
+      "t": "نافذتان لـ Excalidraw دون تسجيل دخول جنبًا إلى جنب في غرفة مباشرة واحدة، حيث يرسم ضيف صندوق Guest idea يظهر مباشرة على لوحة المضيف، ثم يزيله Undo على كلا الشاشتين"
+    },
+    "rev:excalidraw:perf": {
+      "h": "cf36ad66f438",
+      "t": "أعاد Excalidraw فتح لوحتنا التي تضم 1,600 ملاحظة لاصقة في ربع ثانية. واستغرق Miro أكثر من ثلاث ثوان بقليل. احتفظ Excalidraw باللوحة في المتصفح، بينما حمّلها Miro عبر الإنترنت."
     }
   }
 }

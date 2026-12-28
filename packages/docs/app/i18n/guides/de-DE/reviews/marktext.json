@@ -483,6 +483,10 @@
     "rev:marktext:story:folders-in-marktext.img[0].alt": {
       "h": "29263ef0b13e",
       "t": "MarkText mit geöffneter Ordnersuche. Sie listet Treffer für das Wort light in vier Dateien neben der geöffneten Seite Beacon log"
+    },
+    "rev:marktext:story:export-in-marktext.clip.alt": {
+      "h": "ebd389eb034e",
+      "t": "MarkText 0.24.0 unter Linux öffnet File, Export und Export as HTML an einer fiktiven Wandernotiz, um den Dialog Export Options mit den Registerkarten Page, Style, Theme und Table of Contents anzuzeigen, und schließt dann zurück zum Editor"
     }
   }
 }

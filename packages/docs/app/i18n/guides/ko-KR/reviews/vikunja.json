@@ -161,8 +161,8 @@
       "t": "Vikunja에서 작업을 타임라인으로 볼 수 있나요?"
     },
     "rev:vikunja:story:timeline-in-vikunja.body": {
-      "h": "e83cf22dfe71",
-      "t": "**모든 프로젝트에 무료 타임라인이 포함됩니다.** 클릭 한 번으로 타임라인, 목록, 보드, 테이블 사이를 전환합니다.\n\nVikunja에서 Gantt라고 부르는 타임라인에서는 각 작업이 시작부터 끝까지의 막대입니다. 막대를 드래그해 날짜를 바꿀 수 있습니다.\n\n주와 월 단위로 생각한다면, Vikunja 내부에는 캘린더가 없다는 점을 기억하세요. Todoist에는 있지만 유료 요금제에서만 제공됩니다."
+      "h": "a26037d0d52c",
+      "t": "**모든 프로젝트에 무료 타임라인이 포함됩니다.** 클릭 한 번으로 타임라인, 목록, 보드, 테이블 사이를 전환합니다.\n\nVikunja에서 Gantt라고 부르는 타임라인에서는 각 작업이 시작부터 끝까지의 막대입니다. 작업의 날짜를 수정하면 막대가 이동합니다. 저희가 테스트한 무료 자체 호스팅 버전에서는 막대를 드래그해도 날짜가 바뀌지 않았습니다.\n\n주와 월 단위로 생각한다면, Vikunja 내부에는 캘린더가 없다는 점을 기억하세요. Todoist에는 있지만 유료 요금제에서만 제공됩니다."
     },
     "rev:vikunja:story:timeline-in-vikunja.img[0].alt": {
       "h": "09a74b7623ae",
@@ -423,6 +423,10 @@
     "rev:vikunja:story:sharing-in-vikunja.img[0].alt": {
       "h": "c1078a187efb",
       "t": "가상의 Neighborhood Tool Library 프로젝트를 위한 Vikunja의 Share this project 패널로, 사용자 sam과 읽기 전용으로 공유되어 있고 List view로 설정된 활성 읽기 전용 공유 링크가 있으며 각각 삭제 버튼이 있는 모습"
+    },
+    "rev:vikunja:story:timeline-in-vikunja.clip.alt": {
+      "h": "ace95ae12c53",
+      "t": "Vikunja 2.9.1은 가상의 Autumn exhibition 작업 목록에서, Track lighting의 날짜를 이틀 뒤로 수정해 막대가 오른쪽으로 이동한 뒤, Gantt 타임라인으로 전환하고 원래 날짜와 목록 보기로 복원합니다"
     }
   }
 }

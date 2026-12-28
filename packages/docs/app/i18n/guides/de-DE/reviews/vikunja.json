@@ -161,8 +161,8 @@
       "t": "Kann Vikunja meine Aufgaben auf einer Zeitachse anzeigen?"
     },
     "rev:vikunja:story:timeline-in-vikunja.body": {
-      "h": "e83cf22dfe71",
-      "t": "**Jedes Projekt enthält eine kostenlose Zeitachse.** Ein Klick wechselt zwischen Zeitachse, Liste, Board und Tabelle.\n\nAuf der Zeitachse, in Vikunja Gantt genannt, ist jede Aufgabe ein Balken von ihrem Anfang bis zu ihrem Ende. Sie können einen Balken ziehen, um seine Daten zu ändern.\n\nWenn Sie in Wochen und Monaten denken, beachten Sie, dass es in Vikunja keinen Kalender gibt. Todoist hat einen, aber nur in den kostenpflichtigen Plänen."
+      "h": "a26037d0d52c",
+      "t": "**Jedes Projekt enthält eine kostenlose Zeitachse.** Ein Klick wechselt zwischen Zeitachse, Liste, Board und Tabelle.\n\nAuf der Zeitachse, in Vikunja Gantt genannt, ist jede Aufgabe ein Balken von ihrem Anfang bis zu ihrem Ende. Bearbeiten Sie die Daten einer Aufgabe, um ihren Balken zu verschieben. Das Ziehen des Balkens änderte die Daten in der kostenlosen selbst gehosteten Version, die wir getestet haben, nicht.\n\nWenn Sie in Wochen und Monaten denken, beachten Sie, dass es in Vikunja keinen Kalender gibt. Todoist hat einen, aber nur in den kostenpflichtigen Plänen."
     },
     "rev:vikunja:story:timeline-in-vikunja.img[0].alt": {
       "h": "09a74b7623ae",
@@ -423,6 +423,10 @@
     "rev:vikunja:story:sharing-in-vikunja.img[0].alt": {
       "h": "c1078a187efb",
       "t": "Der Bereich Dieses Projekt teilen in Vikunja für ein fiktives Projekt der Neighborhood Tool Library, schreibgeschützt geteilt mit dem Nutzer sam und mit einem aktiven schreibgeschützten Freigabelink in der Listenansicht, jeweils mit einer Schaltfläche zum Löschen"
+    },
+    "rev:vikunja:story:timeline-in-vikunja.clip.alt": {
+      "h": "ace95ae12c53",
+      "t": "Vikunja 2.9.1 wechselt von einer fiktiven Aufgabenliste zur Ausstellung im Herbst zur Gantt-Zeitachse, nachdem die Daten von Track lighting um zwei Tage nach hinten verschoben wurden, sodass sich sein Balken nach rechts verschiebt, und stellt dann die ursprünglichen Daten und die Listenansicht wieder her"
     }
   }
 }

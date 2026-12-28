@@ -3358,3 +3358,27 @@ guides/opendaw/opendaw-edit-a-melody.webp
 guides/solidcraft-review/solidcraft-revise-a-part.mp4
 guides/solidcraft-review/solidcraft-revise-a-part.webp
   SolidCraft web app (v0.75.0, MIT or Apache-2.0) modifying the built-in Sample Plate example; captured frame by frame.
+
+guides/cadcraft/cadcraft-check-a-hole.mp4
+guides/cadcraft/cadcraft-check-a-hole.webp
+  CADCraft web 0.22.1 with a synthetic two-vent plate DXF; sped up slightly from stepped captures.
+
+guides/vikunja/vikunja-timeline-views.mp4
+guides/vikunja/vikunja-timeline-views.webp
+  Self-hosted Vikunja 2.9.1 with fictional Autumn exhibition tasks; sped up slightly from stepped captures.
+
+guides/mermaid-review/mermaid-flowchart-edit.mp4
+guides/mermaid-review/mermaid-flowchart-edit.webp
+  Mermaid Live Editor with a fictional flight delay flowchart; transitions disabled before capture and sped up slightly from stepped captures.
+
+guides/excalidraw/excalidraw-join-without-signing-up.mp4
+guides/excalidraw/excalidraw-join-without-signing-up.webp
+  Excalidraw live collaboration between two signed-out browser sessions with invented diagram shapes; sped up slightly from stepped captures.
+
+guides/wordcraft/wordcraft-tracked-changes.mp4
+guides/wordcraft/wordcraft-tracked-changes.webp
+  WordCraft web 0.21.0 reviewing a fictional studio rental agreement; captured frame by frame and sped up.
+
+guides/marktext/marktext-export.mp4
+guides/marktext/marktext-export.webp
+  MarkText 0.24.0 on Linux with a fictional hiking note.

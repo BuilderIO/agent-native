@@ -1,8 +1,10 @@
+import { miroPerformance } from "../miro-performance";
 import type { OriginalGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const miro: OriginalGuide = {
   slug: "miro",
+  performance: miroPerformance,
   name: "Miro",
   icon: "/store-preview/brands/miro.png",
   slides: [],

@@ -579,6 +579,10 @@
     "rev:mermaid:compat.table.row[3].c[1]": {
       "h": "d68512ff1642",
       "t": "Die Freigabehinweise des Editors sagen, **ein Link hält das Diagramm so fest, wie es war, als Sie es freigaben**."
+    },
+    "rev:mermaid:story:flowchart.clip.alt": {
+      "h": "c4e813907c36",
+      "t": "Mermaid Live Editor mit einem fiktiven Flussdiagramm zu Flugverspätungen in drei Spuren, bei dem die Eingabe von D --> E einen spurübergreifenden Pfeil von Notify gate agent zu Post boarding time hinzufügt und das Layout neu anordnet, und das Löschen der Zeile dann das ursprüngliche Diagramm wiederherstellt"
     }
   }
 }

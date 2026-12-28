@@ -672,18 +672,6 @@
       "h": "51e3a01219f2",
       "t": "Non testé"
     },
-    "gr:alternatives/miro:Miro:Performance.s": {
-      "h": "6b2c0a7ce7e1",
-      "t": "Miro conserve ses tableaux en ligne. Le temps mesuré inclurait donc les serveurs de Miro et votre connexion."
-    },
-    "gr:alternatives/miro:Miro:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "Non testé"
-    },
-    "cmp:miro:speed[Excalidraw]": {
-      "h": "d6b324697c9f",
-      "t": "La note de vitesse d'Excalidraw vient de notre test de plan de places avec tldraw. Les deux éditeurs fonctionnaient hors ligne dans nos propres pages de test avec 3,240 places par diagramme. Miro ne faisait pas partie de ce test."
-    },
     "cmp:miro:qa[7][0]": {
       "h": "8fd6293c2746",
       "t": "Qui devrait changer, et qui devrait rester avec Miro ?"
@@ -699,6 +687,46 @@
     "cmp:miro:speed[Mermaid Live Editor]": {
       "h": "1e4a239a59aa",
       "t": "Les résultats Linux comparent Graphviz Online et Mermaid Live Editor. Miro ne faisait pas partie de ce test."
+    },
+    "orig:miro:perf.evidence": {
+      "h": "376ee62811ea",
+      "t": "Comment nous avons chronométré les deux applications et chaque manche"
+    },
+    "orig:miro:perf.summary": {
+      "h": "f00e3bf2159b",
+      "t": "**Excalidraw a rouvert un tableau de 1,600 notes autocollantes en un quart de seconde. Miro a mis un peu plus de trois secondes.** Dupliquer chaque note a pris environ un tiers de seconde dans Excalidraw et une seconde et demie dans Miro. Ajouter dix photos a pris moins de deux secondes dans Excalidraw et plus de quatre dans Miro. Supprimer, exporter et zoomer a pris largement moins d'une seconde dans les deux. Avec des tableaux plus petits, l'écart peut sembler bien moindre."
+    },
+    "orig:miro:perf.scope": {
+      "h": "42358f5072fb",
+      "t": "Durées médianes pour trois tâches sur un tableau de 1,600 notes autocollantes, trois manches par application · 27 décembre 2026"
+    },
+    "orig:miro:perf.method": {
+      "h": "26d264ddbc88",
+      "t": "Le 27 décembre 2026, nous avons utilisé les deux applications web dans Chrome 159.0.8154.113 sur un Mac mini (M4, 10 cœurs, 16 GB de mémoire, macOS 27.2). Les deux tableaux contenaient les mêmes 1,600 notes autocollantes, avec le même texte, les mêmes tailles et les mêmes positions. Après un entraînement, nous avons fait trois manches, en alternant l'application qui commençait, et nous avons retenu le temps médian. Le premier dixième de seconde de retard sur l'application la plus rapide ne coûte aucun point. Nous avons chronométré depuis l'appui sur la touche, le clic ou le dépôt jusqu'au dernier changement visible sur le tableau. Une tâche ne compte pour la note que si au moins une application met une seconde ou plus."
+    },
+    "orig:miro:perf.limits": {
+      "h": "24d8d9b90f59",
+      "t": "Miro conserve les tableaux sur ses serveurs, donc ses durées incluent notre connexion internet. Nous avons utilisé son offre gratuite. Excalidraw conservait le dessin dans le navigateur. Les deux avaient déjà été ouverts dans ce navigateur, donc une première visite peut prendre plus de temps. Pour le temps d'ouverture de Miro, nous avons exclu son assistant IA, qui a affiché une ancienne suggestion pendant quelques secondes supplémentaires. En le comptant, Miro prendrait près de six secondes et obtiendrait quand même un D. Les photos étaient des JPEG générés par ordinateur, d'environ 1.5 MB chacune. Nous avons chronométré jusqu'à ce que les dix photos soient sur le tableau, sans vérifier quand Miro avait terminé leur téléversement. Nous n'avons pas chronométré le dessin à main levée ni le travail collaboratif."
+    },
+    "cmp:miro:trial.scope": {
+      "h": "42358f5072fb",
+      "t": "Durées médianes pour trois tâches sur un tableau de 1,600 notes autocollantes, trois manches par application · 27 décembre 2026"
+    },
+    "cmp:miro:trial.summary": {
+      "h": "f00e3bf2159b",
+      "t": "**Excalidraw a rouvert un tableau de 1,600 notes autocollantes en un quart de seconde. Miro a mis un peu plus de trois secondes.** Dupliquer chaque note a pris environ un tiers de seconde dans Excalidraw et une seconde et demie dans Miro. Ajouter dix photos a pris moins de deux secondes dans Excalidraw et plus de quatre dans Miro. Supprimer, exporter et zoomer a pris largement moins d'une seconde dans les deux. Avec des tableaux plus petits, l'écart peut sembler bien moindre."
+    },
+    "cmp:miro:trial.method": {
+      "h": "68b836a64b83",
+      "t": "Le 27 décembre 2026, nous avons utilisé les deux applications web dans Chrome 159.0.8154.113 sur un Mac mini (M4, 10 cœurs, 16 GB de mémoire, macOS 27.2). Les deux tableaux contenaient les mêmes 1,600 notes autocollantes, avec le même texte, les mêmes tailles et les mêmes positions. Après un entraînement, nous avons fait trois manches, en alternant l'application qui commençait, et nous avons retenu le temps médian. Le premier dixième de seconde de retard sur l'application la plus rapide ne coûte aucun point. Nous avons chronométré depuis l'appui sur la touche, le clic ou le dépôt jusqu'au dernier changement visible sur le tableau. Une tâche ne compte pour la note que si au moins une application met une seconde ou plus. Miro conserve les tableaux sur ses serveurs, donc ses durées incluent notre connexion internet. Nous avons utilisé son offre gratuite. Excalidraw conservait le dessin dans le navigateur. Les deux avaient déjà été ouverts dans ce navigateur, donc une première visite peut prendre plus de temps. Pour le temps d'ouverture de Miro, nous avons exclu son assistant IA, qui a affiché une ancienne suggestion pendant quelques secondes supplémentaires. En le comptant, Miro prendrait près de six secondes et obtiendrait quand même un D. Les photos étaient des JPEG générés par ordinateur, d'environ 1.5 MB chacune. Nous avons chronométré jusqu'à ce que les dix photos soient sur le tableau, sans vérifier quand Miro avait terminé leur téléversement. Nous n'avons pas chronométré le dessin à main levée ni le travail collaboratif."
+    },
+    "cmp:miro:trial.gn[Miro]": {
+      "h": "cb7b174819e4",
+      "t": "Cette note compare l'offre gratuite de Miro à Excalidraw sur un tableau de 1,600 notes."
+    },
+    "cmp:miro:trial.gn[Excalidraw]": {
+      "h": "56925c75be4d",
+      "t": "Cette note compare Excalidraw uniquement à Miro sur un tableau de 1,600 notes."
     }
   }
 }
