@@ -124,58 +124,6 @@
       "h": "54ab4605bd67",
       "t": "PdfCraft est un éditeur PDF gratuit et open source qui **fonctionne localement sans compte**."
     },
-    "alt:acrobat:app:pdfcraft.slides[0].alt": {
-      "h": "021490284b6d",
-      "t": "Vue Organiser les pages de PdfCraft avec un faux PDF de trois pages. Un clic sur le bouton de rotation sous la page deux la fait tourner dans le sens horaire en quatre quarts de tour, jusqu’à ce qu’elle soit de nouveau à l’endroit."
-    },
-    "alt:acrobat:app:pdfcraft.slides[0].clip.alt": {
-      "h": "021490284b6d",
-      "t": "Vue Organiser les pages de PdfCraft avec un faux PDF de trois pages. Un clic sur le bouton de rotation sous la page deux la fait tourner dans le sens horaire en quatre quarts de tour, jusqu’à ce qu’elle soit de nouveau à l’endroit."
-    },
-    "alt:acrobat:app:pdfcraft.slides[1].alt": {
-      "h": "6454c9a4c2ff",
-      "t": "Vue Organiser les pages de PdfCraft avec un faux PDF de deux pages. Un clic sur la vignette de la page 2 la sélectionne et fait passer Pages sélectionnées de 1 à 2. Un clic sur la page 1 sélectionne ensuite cette page."
-    },
-    "alt:acrobat:app:pdfcraft.slides[1].clip.alt": {
-      "h": "6454c9a4c2ff",
-      "t": "Vue Organiser les pages de PdfCraft avec un faux PDF de deux pages. Un clic sur la vignette de la page 2 la sélectionne et fait passer Pages sélectionnées de 1 à 2. Un clic sur la page 1 sélectionne ensuite cette page."
-    },
-    "alt:acrobat:app:pdfcraft.slides[2].alt": {
-      "h": "1d6f959a0512",
-      "t": "Deux doubles pages de Earth at Night de la NASA dans PdfCraft, avec les outils à gauche et les signets à droite."
-    },
-    "alt:acrobat:app:pdfcraft.slides[3].alt": {
-      "h": "c395522c6e13",
-      "t": "Vignettes des pages de Earth at Night dans la vue Organiser les pages de PdfCraft."
-    },
-    "alt:acrobat:app:pdfcraft.slides[4].alt": {
-      "h": "899a5ce8a99c",
-      "t": "PdfCraft en mode édition, avec des cadres autour de chaque bloc de texte sur une page consacrée à l’Etna."
-    },
-    "alt:acrobat:app:pdfcraft.slides[5].alt": {
-      "h": "84cd8221d6f4",
-      "t": "La couverture de Earth at Night dans PdfCraft."
-    },
-    "alt:acrobat:app:pdfcraft.slides[6].alt": {
-      "h": "6223291c6f26",
-      "t": "Quatre pages fictives de FieldGuide.pdf dans la vue Organiser les pages de PdfCraft, avec la page 2 sélectionnée et les commandes de rotation et de suppression prêtes sous la vignette."
-    },
-    "alt:acrobat:app:pdfcraft.slides[6].clip.alt": {
-      "h": "6223291c6f26",
-      "t": "Quatre pages fictives de FieldGuide.pdf dans la vue Organiser les pages de PdfCraft, avec la page 2 sélectionnée et les commandes de rotation et de suppression prêtes sous la vignette."
-    },
-    "alt:acrobat:app:pdfcraft.slides[7].alt": {
-      "h": "ab08c747d41a",
-      "t": "Les outils Rédiger un PDF de PdfCraft marquent une ligne de code d’exemple sur une page fictive de RedactionExample.pdf, contenant uniquement du texte."
-    },
-    "alt:acrobat:app:pdfcraft.slides[7].caption": {
-      "h": "9ad25372b49f",
-      "t": "La vidéo montre la version web de PdfCraft. Dans PdfCraft, cliquez sur … puis sur « Apply » avant d’enregistrer. Recherchez ensuite le mot dans la copie enregistrée. Évitez cette fonction sur les pages contenant des photos. Elle peut supprimer toute l’image."
-    },
-    "alt:acrobat:app:pdfcraft.slides[7].clip.alt": {
-      "h": "ab08c747d41a",
-      "t": "Les outils Rédiger un PDF de PdfCraft marquent une ligne de code d’exemple sur une page fictive de RedactionExample.pdf, contenant uniquement du texte."
-    },
     "alt:acrobat:app:pdfcraft.rev.intro": {
       "h": "cba597f395d9",
       "t": "Si vous fusionnez surtout des rapports ou réorganisez des pages, les commandes de PdfCraft pour Mac vous seront familières. La version Agent-Native est l’édition web, qui fonctionne localement sans compte."
@@ -771,6 +719,50 @@
     "orig:acrobat:ch[2].fit": {
       "h": "d2ceabf4a34a",
       "t": "pour un ensemble gratuit d’outils PDF sur Windows ; ce n’est pas open source"
+    },
+    "alt:acrobat:app:pdfcraft.slides[0].alt": {
+      "h": "6454c9a4c2ff",
+      "t": "Vue Organiser les pages de PdfCraft avec un faux PDF de deux pages. Un clic sur la vignette de la page 2 la sélectionne et fait passer Pages sélectionnées de 1 à 2. Un clic sur la page 1 sélectionne ensuite cette page."
+    },
+    "alt:acrobat:app:pdfcraft.slides[0].clip.alt": {
+      "h": "6454c9a4c2ff",
+      "t": "Vue Organiser les pages de PdfCraft avec un faux PDF de deux pages. Un clic sur la vignette de la page 2 la sélectionne et fait passer Pages sélectionnées de 1 à 2. Un clic sur la page 1 sélectionne ensuite cette page."
+    },
+    "alt:acrobat:app:pdfcraft.slides[1].alt": {
+      "h": "1d6f959a0512",
+      "t": "Deux doubles pages de Earth at Night de la NASA dans PdfCraft, avec les outils à gauche et les signets à droite."
+    },
+    "alt:acrobat:app:pdfcraft.slides[2].alt": {
+      "h": "c395522c6e13",
+      "t": "Vignettes des pages de Earth at Night dans la vue Organiser les pages de PdfCraft."
+    },
+    "alt:acrobat:app:pdfcraft.slides[3].alt": {
+      "h": "899a5ce8a99c",
+      "t": "PdfCraft en mode édition, avec des cadres autour de chaque bloc de texte sur une page consacrée à l’Etna."
+    },
+    "alt:acrobat:app:pdfcraft.slides[4].alt": {
+      "h": "84cd8221d6f4",
+      "t": "La couverture de Earth at Night dans PdfCraft."
+    },
+    "alt:acrobat:app:pdfcraft.slides[5].alt": {
+      "h": "6223291c6f26",
+      "t": "Quatre pages fictives de FieldGuide.pdf dans la vue Organiser les pages de PdfCraft, avec la page 2 sélectionnée et les commandes de rotation et de suppression prêtes sous la vignette."
+    },
+    "alt:acrobat:app:pdfcraft.slides[5].clip.alt": {
+      "h": "6223291c6f26",
+      "t": "Quatre pages fictives de FieldGuide.pdf dans la vue Organiser les pages de PdfCraft, avec la page 2 sélectionnée et les commandes de rotation et de suppression prêtes sous la vignette."
+    },
+    "alt:acrobat:app:pdfcraft.slides[6].alt": {
+      "h": "ab08c747d41a",
+      "t": "Les outils Rédiger un PDF de PdfCraft marquent une ligne de code d’exemple sur une page fictive de RedactionExample.pdf, contenant uniquement du texte."
+    },
+    "alt:acrobat:app:pdfcraft.slides[6].caption": {
+      "h": "9ad25372b49f",
+      "t": "La vidéo montre la version web de PdfCraft. Dans PdfCraft, cliquez sur … puis sur « Apply » avant d’enregistrer. Recherchez ensuite le mot dans la copie enregistrée. Évitez cette fonction sur les pages contenant des photos. Elle peut supprimer toute l’image."
+    },
+    "alt:acrobat:app:pdfcraft.slides[6].clip.alt": {
+      "h": "ab08c747d41a",
+      "t": "Les outils Rédiger un PDF de PdfCraft marquent une ligne de code d’exemple sur une page fictive de RedactionExample.pdf, contenant uniquement du texte."
     }
   }
 }

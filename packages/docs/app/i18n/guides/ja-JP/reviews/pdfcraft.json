@@ -100,50 +100,6 @@
       "h": "9998b5e8c7fc",
       "t": "PdfCraftで開いたNASAのEarth at Night。左にツール一覧、中央に見開きページ、右にブックマークが表示されている"
     },
-    "rev:pdfcraft:slides[1].alt": {
-      "h": "021490284b6d",
-      "t": "架空の3ページPDFを開いたPdfCraftのOrganize pagesビュー。2ページ目の下にある回転ボタンをクリックすると、時計回りに90度ずつ4回回転して元の向きに戻る。"
-    },
-    "rev:pdfcraft:slides[1].clip.alt": {
-      "h": "021490284b6d",
-      "t": "架空の3ページPDFを開いたPdfCraftのOrganize pagesビュー。2ページ目の下にある回転ボタンをクリックすると、時計回りに90度ずつ4回回転して元の向きに戻る。"
-    },
-    "rev:pdfcraft:slides[2].alt": {
-      "h": "6454c9a4c2ff",
-      "t": "架空の2ページPDFを開いたPdfCraftのOrganize pagesビュー。2ページ目のサムネイルをクリックすると選択され、Pages selectedが1から2に変わり、1ページ目をクリックすると再びそのページが選択される。"
-    },
-    "rev:pdfcraft:slides[2].clip.alt": {
-      "h": "6454c9a4c2ff",
-      "t": "架空の2ページPDFを開いたPdfCraftのOrganize pagesビュー。2ページ目のサムネイルをクリックすると選択され、Pages selectedが1から2に変わり、1ページ目をクリックすると再びそのページが選択される。"
-    },
-    "rev:pdfcraft:slides[3].alt": {
-      "h": "4636059a8485",
-      "t": "画像のみの架空ページを開いたPdfCraftのテキスト修正ビュー。OCRを実行すると「Harbor ferry at nine」の行を読み取り、4つの単語それぞれを枠で囲む。"
-    },
-    "rev:pdfcraft:slides[4].alt": {
-      "h": "05f1fb7959f0",
-      "t": "Mac版PdfCraftのページサムネイル。エトナ山についてのページが選択されています。"
-    },
-    "rev:pdfcraft:slides[4].credit.text": {
-      "h": "06552eff6885",
-      "t": "NASA"
-    },
-    "rev:pdfcraft:slides[5].alt": {
-      "h": "23884d1c08c4",
-      "t": "PdfCraftでPDFページの一部を墨消ししています。"
-    },
-    "rev:pdfcraft:slides[5].clip.alt": {
-      "h": "23884d1c08c4",
-      "t": "PdfCraftでPDFページの一部を墨消ししています。"
-    },
-    "rev:pdfcraft:slides[6].alt": {
-      "h": "a813b78ade76",
-      "t": "段落が選択されたMac版PdfCraft。下にはエトナ山の写真があります。"
-    },
-    "rev:pdfcraft:slides[6].credit.text": {
-      "h": "06552eff6885",
-      "t": "NASA"
-    },
     "rev:pdfcraft:perf": {
       "h": "8680d21d4302",
       "t": "**PdfCraftは個別の抜粋や結合ファイルの保存がAcrobatより速かったです。** 複数のパケットをまとめる際に、その差を実感するでしょう。"
@@ -600,18 +556,6 @@
       "h": "06552eff6885",
       "t": "NASA"
     },
-    "rev:pdfcraft:slides[3].caption": {
-      "h": "0f07397b7d54",
-      "t": "このページは架空のものです。"
-    },
-    "rev:pdfcraft:slides[3].clip.alt": {
-      "h": "4636059a8485",
-      "t": "画像のみの架空ページを開いたPdfCraftのテキスト修正ビュー。OCRを実行すると「Harbor ferry at nine」の行を読み取り、4つの単語それぞれを枠で囲む。"
-    },
-    "rev:pdfcraft:slides[3].clip.caption": {
-      "h": "0f07397b7d54",
-      "t": "このページは架空のものです。"
-    },
     "rev:pdfcraft:method[6][0]": {
       "h": "1d3c5e437ff2",
       "t": "Mac 用 PdfCraft 0.23.2 と Mac 用 Acrobat Pro 26.003.22210 を試しました。Mac 上で PdfCraft のコマンドラインツールをテキスト編集、フォーム、署名、コメント、スキャン読み取りに使い、ファイル数には含めない個別のチェックとして行いました。墨消しは両 Mac アプリと PdfCraft のコマンドラインツールでテストしました。その他の機能は制作者のドキュメントから来ています。PdfCraft の公開イシューリストの問題は評価に影響しません。\n\nAgent-Native Desktop 0.2.2458からインストールしたPdfCraftで単語に印を付け、「…」メニューから「Apply」を選びました。「Apply」を押す前に保存すると、警告なしでPDFに単語が残りました。「Apply」を押してから保存したコピーでは検索結果はゼロでした。"
@@ -643,6 +587,54 @@
     "rev:pdfcraft:v.bad[5]": {
       "h": "b0fa578969d2",
       "t": "**コマンドラインツールは既定では元のファイルを上書きします。** 元の PDF に手を付けたくない場合は、新しいファイル名を指定してください。"
+    },
+    "rev:pdfcraft:slides[1].alt": {
+      "h": "6454c9a4c2ff",
+      "t": "架空の2ページPDFを開いたPdfCraftのOrganize pagesビュー。2ページ目のサムネイルをクリックすると選択され、Pages selectedが1から2に変わり、1ページ目をクリックすると再びそのページが選択される。"
+    },
+    "rev:pdfcraft:slides[1].clip.alt": {
+      "h": "6454c9a4c2ff",
+      "t": "架空の2ページPDFを開いたPdfCraftのOrganize pagesビュー。2ページ目のサムネイルをクリックすると選択され、Pages selectedが1から2に変わり、1ページ目をクリックすると再びそのページが選択される。"
+    },
+    "rev:pdfcraft:slides[2].alt": {
+      "h": "4636059a8485",
+      "t": "画像のみの架空ページを開いたPdfCraftのテキスト修正ビュー。OCRを実行すると「Harbor ferry at nine」の行を読み取り、4つの単語それぞれを枠で囲む。"
+    },
+    "rev:pdfcraft:slides[2].caption": {
+      "h": "0f07397b7d54",
+      "t": "このページは架空のものです。"
+    },
+    "rev:pdfcraft:slides[2].clip.alt": {
+      "h": "4636059a8485",
+      "t": "画像のみの架空ページを開いたPdfCraftのテキスト修正ビュー。OCRを実行すると「Harbor ferry at nine」の行を読み取り、4つの単語それぞれを枠で囲む。"
+    },
+    "rev:pdfcraft:slides[2].clip.caption": {
+      "h": "0f07397b7d54",
+      "t": "このページは架空のものです。"
+    },
+    "rev:pdfcraft:slides[3].alt": {
+      "h": "05f1fb7959f0",
+      "t": "Mac版PdfCraftのページサムネイル。エトナ山についてのページが選択されています。"
+    },
+    "rev:pdfcraft:slides[3].credit.text": {
+      "h": "06552eff6885",
+      "t": "NASA"
+    },
+    "rev:pdfcraft:slides[4].alt": {
+      "h": "23884d1c08c4",
+      "t": "PdfCraftでPDFページの一部を墨消ししています。"
+    },
+    "rev:pdfcraft:slides[4].clip.alt": {
+      "h": "23884d1c08c4",
+      "t": "PdfCraftでPDFページの一部を墨消ししています。"
+    },
+    "rev:pdfcraft:slides[5].alt": {
+      "h": "a813b78ade76",
+      "t": "段落が選択されたMac版PdfCraft。下にはエトナ山の写真があります。"
+    },
+    "rev:pdfcraft:slides[5].credit.text": {
+      "h": "06552eff6885",
+      "t": "NASA"
     }
   }
 }

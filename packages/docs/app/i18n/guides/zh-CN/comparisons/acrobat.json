@@ -124,58 +124,6 @@
       "h": "54ab4605bd67",
       "t": "PdfCraft 是一款免费的开源 PDF 编辑器，**可在本地运行，无需账户**。"
     },
-    "alt:acrobat:app:pdfcraft.slides[0].alt": {
-      "h": "021490284b6d",
-      "t": "PdfCraft 的“Organize pages”视图，显示一个虚构的三页 PDF。点击第 2 页下方的旋转按钮，可顺时针旋转；旋转四次，每次四分之一圈后，页面回到正向。"
-    },
-    "alt:acrobat:app:pdfcraft.slides[0].clip.alt": {
-      "h": "021490284b6d",
-      "t": "PdfCraft 的“Organize pages”视图，显示一个虚构的三页 PDF。点击第 2 页下方的旋转按钮，可顺时针旋转；旋转四次，每次四分之一圈后，页面回到正向。"
-    },
-    "alt:acrobat:app:pdfcraft.slides[1].alt": {
-      "h": "6454c9a4c2ff",
-      "t": "PdfCraft 的“Organize pages”视图，显示一个虚构的两页 PDF。点击第 2 页缩略图会选中该页，并将“Pages selected”从 1 改为 2；再点击第 1 页即可重新选中该页。"
-    },
-    "alt:acrobat:app:pdfcraft.slides[1].clip.alt": {
-      "h": "6454c9a4c2ff",
-      "t": "PdfCraft 的“Organize pages”视图，显示一个虚构的两页 PDF。点击第 2 页缩略图会选中该页，并将“Pages selected”从 1 改为 2；再点击第 1 页即可重新选中该页。"
-    },
-    "alt:acrobat:app:pdfcraft.slides[2].alt": {
-      "h": "1d6f959a0512",
-      "t": "PdfCraft 中 NASA 的《Earth at Night》两个跨页，左侧是工具，右侧是书签。"
-    },
-    "alt:acrobat:app:pdfcraft.slides[3].alt": {
-      "h": "c395522c6e13",
-      "t": "PdfCraft 的“Organize pages”视图中《Earth at Night》的页面缩略图。"
-    },
-    "alt:acrobat:app:pdfcraft.slides[4].alt": {
-      "h": "899a5ce8a99c",
-      "t": "PdfCraft 的编辑模式，埃特纳火山介绍页上每块文字周围都显示方框。"
-    },
-    "alt:acrobat:app:pdfcraft.slides[5].alt": {
-      "h": "84cd8221d6f4",
-      "t": "PdfCraft 中《Earth at Night》的封面。"
-    },
-    "alt:acrobat:app:pdfcraft.slides[6].alt": {
-      "h": "6223291c6f26",
-      "t": "PdfCraft 的“整理页面”视图中显示了虚构的 FieldGuide.pdf 的四个页面。第 2 页已选中，缩略图下方显示旋转和删除控件。"
-    },
-    "alt:acrobat:app:pdfcraft.slides[6].clip.alt": {
-      "h": "6223291c6f26",
-      "t": "PdfCraft 的“整理页面”视图中显示了虚构的 FieldGuide.pdf 的四个页面。第 2 页已选中，缩略图下方显示旋转和删除控件。"
-    },
-    "alt:acrobat:app:pdfcraft.slides[7].alt": {
-      "h": "ab08c747d41a",
-      "t": "PdfCraft 的“涂黑 PDF”工具正在虚构的纯文本 RedactionExample.pdf 页面上标记一行示例代码。"
-    },
-    "alt:acrobat:app:pdfcraft.slides[7].caption": {
-      "h": "9ad25372b49f",
-      "t": "视频展示的是 PdfCraft 网页版。在 PdfCraft 中，保存前先点击“…”再选“Apply”，然后在保存的副本中搜索这个词。不要在有照片的页面上使用此功能。它可能会删除整张照片。"
-    },
-    "alt:acrobat:app:pdfcraft.slides[7].clip.alt": {
-      "h": "ab08c747d41a",
-      "t": "PdfCraft 的“涂黑 PDF”工具正在虚构的纯文本 RedactionExample.pdf 页面上标记一行示例代码。"
-    },
     "alt:acrobat:app:pdfcraft.rev.intro": {
       "h": "cba597f395d9",
       "t": "如果您主要是合并报告或重新排列页面，PdfCraft for Mac 的控件应该会让您感到熟悉。Agent-Native 安装的是网页版，可在本地运行，无需账户。"
@@ -771,6 +719,50 @@
     "orig:acrobat:ch[2].fit": {
       "h": "d2ceabf4a34a",
       "t": "适合在 Windows 上使用的一套免费 PDF 工具，非开源"
+    },
+    "alt:acrobat:app:pdfcraft.slides[0].alt": {
+      "h": "6454c9a4c2ff",
+      "t": "PdfCraft 的“Organize pages”视图，显示一个虚构的两页 PDF。点击第 2 页缩略图会选中该页，并将“Pages selected”从 1 改为 2；再点击第 1 页即可重新选中该页。"
+    },
+    "alt:acrobat:app:pdfcraft.slides[0].clip.alt": {
+      "h": "6454c9a4c2ff",
+      "t": "PdfCraft 的“Organize pages”视图，显示一个虚构的两页 PDF。点击第 2 页缩略图会选中该页，并将“Pages selected”从 1 改为 2；再点击第 1 页即可重新选中该页。"
+    },
+    "alt:acrobat:app:pdfcraft.slides[1].alt": {
+      "h": "1d6f959a0512",
+      "t": "PdfCraft 中 NASA 的《Earth at Night》两个跨页，左侧是工具，右侧是书签。"
+    },
+    "alt:acrobat:app:pdfcraft.slides[2].alt": {
+      "h": "c395522c6e13",
+      "t": "PdfCraft 的“Organize pages”视图中《Earth at Night》的页面缩略图。"
+    },
+    "alt:acrobat:app:pdfcraft.slides[3].alt": {
+      "h": "899a5ce8a99c",
+      "t": "PdfCraft 的编辑模式，埃特纳火山介绍页上每块文字周围都显示方框。"
+    },
+    "alt:acrobat:app:pdfcraft.slides[4].alt": {
+      "h": "84cd8221d6f4",
+      "t": "PdfCraft 中《Earth at Night》的封面。"
+    },
+    "alt:acrobat:app:pdfcraft.slides[5].alt": {
+      "h": "6223291c6f26",
+      "t": "PdfCraft 的“整理页面”视图中显示了虚构的 FieldGuide.pdf 的四个页面。第 2 页已选中，缩略图下方显示旋转和删除控件。"
+    },
+    "alt:acrobat:app:pdfcraft.slides[5].clip.alt": {
+      "h": "6223291c6f26",
+      "t": "PdfCraft 的“整理页面”视图中显示了虚构的 FieldGuide.pdf 的四个页面。第 2 页已选中，缩略图下方显示旋转和删除控件。"
+    },
+    "alt:acrobat:app:pdfcraft.slides[6].alt": {
+      "h": "ab08c747d41a",
+      "t": "PdfCraft 的“涂黑 PDF”工具正在虚构的纯文本 RedactionExample.pdf 页面上标记一行示例代码。"
+    },
+    "alt:acrobat:app:pdfcraft.slides[6].caption": {
+      "h": "9ad25372b49f",
+      "t": "视频展示的是 PdfCraft 网页版。在 PdfCraft 中，保存前先点击“…”再选“Apply”，然后在保存的副本中搜索这个词。不要在有照片的页面上使用此功能。它可能会删除整张照片。"
+    },
+    "alt:acrobat:app:pdfcraft.slides[6].clip.alt": {
+      "h": "ab08c747d41a",
+      "t": "PdfCraft 的“涂黑 PDF”工具正在虚构的纯文本 RedactionExample.pdf 页面上标记一行示例代码。"
     }
   }
 }

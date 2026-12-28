@@ -124,58 +124,6 @@
       "h": "54ab4605bd67",
       "t": "PdfCraft 是免費的開源 PDF 編輯器，**可在本機執行，不需要帳戶**。"
     },
-    "alt:acrobat:app:pdfcraft.slides[0].alt": {
-      "h": "021490284b6d",
-      "t": "PdfCraft 的「整理頁面」檢視，顯示一份虛構的三頁 PDF。點擊第二頁下方的旋轉按鈕，頁面會順時針旋轉四次，每次四分之一圈，最後回到正向。"
-    },
-    "alt:acrobat:app:pdfcraft.slides[0].clip.alt": {
-      "h": "021490284b6d",
-      "t": "PdfCraft 的「整理頁面」檢視，顯示一份虛構的三頁 PDF。點擊第二頁下方的旋轉按鈕，頁面會順時針旋轉四次，每次四分之一圈，最後回到正向。"
-    },
-    "alt:acrobat:app:pdfcraft.slides[1].alt": {
-      "h": "6454c9a4c2ff",
-      "t": "PdfCraft 的「整理頁面」檢視，顯示一份虛構的兩頁 PDF。點擊第 2 頁縮圖會選取該頁，並將「已選取頁數」從 1 改為 2；再點擊第 1 頁，就會重新選取該頁。"
-    },
-    "alt:acrobat:app:pdfcraft.slides[1].clip.alt": {
-      "h": "6454c9a4c2ff",
-      "t": "PdfCraft 的「整理頁面」檢視，顯示一份虛構的兩頁 PDF。點擊第 2 頁縮圖會選取該頁，並將「已選取頁數」從 1 改為 2；再點擊第 1 頁，就會重新選取該頁。"
-    },
-    "alt:acrobat:app:pdfcraft.slides[2].alt": {
-      "h": "1d6f959a0512",
-      "t": "在 PdfCraft 中瀏覽 NASA《Earth at Night》的兩組跨頁，左側是工具，右側是書籤。"
-    },
-    "alt:acrobat:app:pdfcraft.slides[3].alt": {
-      "h": "c395522c6e13",
-      "t": "PdfCraft「整理頁面」檢視中《Earth at Night》的頁面縮圖。"
-    },
-    "alt:acrobat:app:pdfcraft.slides[4].alt": {
-      "h": "899a5ce8a99c",
-      "t": "PdfCraft 的編輯模式，在介紹埃特納火山的頁面上以方框標示每一段文字。"
-    },
-    "alt:acrobat:app:pdfcraft.slides[5].alt": {
-      "h": "84cd8221d6f4",
-      "t": "PdfCraft 中《Earth at Night》的封面。"
-    },
-    "alt:acrobat:app:pdfcraft.slides[6].alt": {
-      "h": "6223291c6f26",
-      "t": "PdfCraft「Organize pages」檢視中的四頁虛構 FieldGuide.pdf，已選取第 2 頁，縮圖下方備有旋轉和刪除控制項。"
-    },
-    "alt:acrobat:app:pdfcraft.slides[6].clip.alt": {
-      "h": "6223291c6f26",
-      "t": "PdfCraft「Organize pages」檢視中的四頁虛構 FieldGuide.pdf，已選取第 2 頁，縮圖下方備有旋轉和刪除控制項。"
-    },
-    "alt:acrobat:app:pdfcraft.slides[7].alt": {
-      "h": "ab08c747d41a",
-      "t": "PdfCraft 的「Redact a PDF」工具正在虛構的純文字 RedactionExample.pdf 頁面上標記一行範例程式碼。"
-    },
-    "alt:acrobat:app:pdfcraft.slides[7].caption": {
-      "h": "9ad25372b49f",
-      "t": "影片展示的是 PdfCraft 網頁版。在 PdfCraft 中，儲存前先按「…」再選「Apply」，然後在儲存的副本中搜尋這個詞。請勿在有相片的頁面上使用此功能。它可能會刪除整張相片。"
-    },
-    "alt:acrobat:app:pdfcraft.slides[7].clip.alt": {
-      "h": "ab08c747d41a",
-      "t": "PdfCraft 的「Redact a PDF」工具正在虛構的純文字 RedactionExample.pdf 頁面上標記一行範例程式碼。"
-    },
     "alt:acrobat:app:pdfcraft.rev.intro": {
       "h": "cba597f395d9",
       "t": "如果您主要用來合併報告或重新排列頁面，就會認得 Mac 版 PdfCraft 裡的操作按鈕。Agent-Native 版本是網頁版，可在本機執行，不需要帳戶。"
@@ -771,6 +719,50 @@
     "orig:acrobat:ch[2].fit": {
       "h": "d2ceabf4a34a",
       "t": "適合在 Windows 上使用的一套免費 PDF 工具；它並非開源"
+    },
+    "alt:acrobat:app:pdfcraft.slides[0].alt": {
+      "h": "6454c9a4c2ff",
+      "t": "PdfCraft 的「整理頁面」檢視，顯示一份虛構的兩頁 PDF。點擊第 2 頁縮圖會選取該頁，並將「已選取頁數」從 1 改為 2；再點擊第 1 頁，就會重新選取該頁。"
+    },
+    "alt:acrobat:app:pdfcraft.slides[0].clip.alt": {
+      "h": "6454c9a4c2ff",
+      "t": "PdfCraft 的「整理頁面」檢視，顯示一份虛構的兩頁 PDF。點擊第 2 頁縮圖會選取該頁，並將「已選取頁數」從 1 改為 2；再點擊第 1 頁，就會重新選取該頁。"
+    },
+    "alt:acrobat:app:pdfcraft.slides[1].alt": {
+      "h": "1d6f959a0512",
+      "t": "在 PdfCraft 中瀏覽 NASA《Earth at Night》的兩組跨頁，左側是工具，右側是書籤。"
+    },
+    "alt:acrobat:app:pdfcraft.slides[2].alt": {
+      "h": "c395522c6e13",
+      "t": "PdfCraft「整理頁面」檢視中《Earth at Night》的頁面縮圖。"
+    },
+    "alt:acrobat:app:pdfcraft.slides[3].alt": {
+      "h": "899a5ce8a99c",
+      "t": "PdfCraft 的編輯模式，在介紹埃特納火山的頁面上以方框標示每一段文字。"
+    },
+    "alt:acrobat:app:pdfcraft.slides[4].alt": {
+      "h": "84cd8221d6f4",
+      "t": "PdfCraft 中《Earth at Night》的封面。"
+    },
+    "alt:acrobat:app:pdfcraft.slides[5].alt": {
+      "h": "6223291c6f26",
+      "t": "PdfCraft「Organize pages」檢視中的四頁虛構 FieldGuide.pdf，已選取第 2 頁，縮圖下方備有旋轉和刪除控制項。"
+    },
+    "alt:acrobat:app:pdfcraft.slides[5].clip.alt": {
+      "h": "6223291c6f26",
+      "t": "PdfCraft「Organize pages」檢視中的四頁虛構 FieldGuide.pdf，已選取第 2 頁，縮圖下方備有旋轉和刪除控制項。"
+    },
+    "alt:acrobat:app:pdfcraft.slides[6].alt": {
+      "h": "ab08c747d41a",
+      "t": "PdfCraft 的「Redact a PDF」工具正在虛構的純文字 RedactionExample.pdf 頁面上標記一行範例程式碼。"
+    },
+    "alt:acrobat:app:pdfcraft.slides[6].caption": {
+      "h": "9ad25372b49f",
+      "t": "影片展示的是 PdfCraft 網頁版。在 PdfCraft 中，儲存前先按「…」再選「Apply」，然後在儲存的副本中搜尋這個詞。請勿在有相片的頁面上使用此功能。它可能會刪除整張相片。"
+    },
+    "alt:acrobat:app:pdfcraft.slides[6].clip.alt": {
+      "h": "ab08c747d41a",
+      "t": "PdfCraft 的「Redact a PDF」工具正在虛構的純文字 RedactionExample.pdf 頁面上標記一行範例程式碼。"
     }
   }
 }
