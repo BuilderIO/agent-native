@@ -312,6 +312,14 @@
         {
           "file": "003-await-save-before-replace.patch",
           "digest": "aa70c6d0b6d4d6a46146f4e4aadf0d1b6aa5a277244f3bc83689ec8c869d1507"
+        },
+        {
+          "file": "004-stabilizer.patch",
+          "digest": "a6fd5b9e0bff2125180cddea470560781531f12662ea612a2864d30f28158923"
+        },
+        {
+          "file": "005-otio-titles.patch",
+          "digest": "9b468570fdc2006e6ec6cba59a1004698a9e19669e91682935a9b8d98ba0fe98"
         }
       ]
     },
