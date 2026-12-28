@@ -871,7 +871,7 @@ const frFR = {
       "excalidraw-tidy-diagram": "Réorganiser le diagramme",
       "excalidraw-code-window": "Fenêtre de code",
       "excalidraw-slides": "Présenter les cadres",
-      "excalidraw-dark": "Mode sombre fixe",
+      "excalidraw-dark": "Mode sombre corrigé",
       "excalidraw-agent-mentions": "Mentions d'agent",
       "excalidraw-export-grid": "Exporter la grille",
       "excalidraw-highlight-words": "Mettre en surbrillance les mots",
@@ -906,7 +906,7 @@ const frFR = {
       "opencode-review": "Vérifier la progression",
       "openclaw-prompt-preflight": "Vérifier avant d'envoyer",
       "openclaw-session-brief-export": "Copier un relais de session",
-      "opendaw-select-alternates": "Sélectionner les prises alternatives",
+      "opendaw-select-alternates": "Sélectionner les notes en alternance",
       "opendaw-strip-silence": "Supprimer les silences",
       "helio-arpeggio-patterns": "Motifs d'arpèges",
       "helio-custom-scale": "Gamme personnalisée",
@@ -964,6 +964,16 @@ const frFR = {
       "super-productivity-freshstart": "Reprogrammer les tâches en retard",
       "super-productivity-focus3": "Les trois priorités du jour",
       "super-productivity-quick-capture": "Capture rapide",
+      "lapce-review-changes": "Relire les modifications",
+      "codeedit-review-changes": "Relire les modifications",
+      "mailspring-split-inbox": "Boîte de réception scindée",
+      "chrome-devtools-quick-ports": "Préréglages serveur de dev",
+      "chrome-devtools-responsive-bar": "Barre de formats d’écran",
+      "mailspring-check-recipients": "Vérifier les destinataires",
+      "mailspring-palette": "Commandes de messagerie",
+      "mailspring-smart-followups": "Relances de suivi",
+      "storybook-story-jump": "Accès rapide aux stories",
+      "storybook-viewport-bar": "Barre de formats d’écran",
     },
     modSummaries: {
       "excalidraw-run-diagram":
@@ -1387,6 +1397,10 @@ const frFR = {
         "Appuyez sur Alt + Shift + 1, 2 ou 3 pour ouvrir Photos, Albums ou Favoris.",
       "zen-smart-history":
         "Recherchez un site dans votre historique sur une plage de dates, directement depuis le clavier.",
+      "excalidraw-dark":
+        "Travaillez sur un canevas noir profond en mode sombre tout en préservant les couleurs de vos photos.",
+      "chrome-devtools-quick-ports":
+        "Renseigne en un clic l’adresse localhost pour Vite, Next.js, Astro ou Storybook, sans analyser vos ports.",
     },
     modImages: {
       figcraft: {

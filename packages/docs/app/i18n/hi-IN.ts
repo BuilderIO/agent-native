@@ -837,7 +837,7 @@ const hiIN = {
       "excalidraw-tidy-diagram": "डायग्राम व्यवस्थित करें",
       "excalidraw-code-window": "कोड विंडो",
       "excalidraw-slides": "फ़्रेम प्रस्तुत करें",
-      "excalidraw-dark": "स्थिर डार्क मोड",
+      "excalidraw-dark": "सुधारा हुआ डार्क मोड",
       "excalidraw-agent-mentions": "एजेंट मेंशन",
       "excalidraw-export-grid": "ग्रिड एक्सपोर्ट करें",
       "excalidraw-highlight-words": "शब्दों को हाइलाइट करें",
@@ -871,7 +871,7 @@ const hiIN = {
       "opencode-review": "प्रगति की समीक्षा करें",
       "openclaw-prompt-preflight": "भेजने से पहले जांचें",
       "openclaw-session-brief-export": "हैंडऑफ़ कॉपी करें",
-      "opendaw-select-alternates": "विकल्प चुनें",
+      "opendaw-select-alternates": "एकांतर स्वर चुनें",
       "opendaw-strip-silence": "साइलेंस हटाएं",
       "helio-arpeggio-patterns": "आर्पेजियो पैटर्न",
       "helio-custom-scale": "कस्टम स्केल",
@@ -929,6 +929,16 @@ const hiIN = {
       "super-productivity-freshstart": "अतिदेय कार्यों को पुनर्निर्धारित करें",
       "super-productivity-focus3": "आज के तीन मुख्य कार्य",
       "super-productivity-quick-capture": "त्वरित कैप्चर",
+      "lapce-review-changes": "बदलावों की समीक्षा करें",
+      "codeedit-review-changes": "बदलावों की समीक्षा करें",
+      "mailspring-split-inbox": "विभाजित इनबॉक्स",
+      "chrome-devtools-quick-ports": "त्वरित देव सर्वर प्रीसेट",
+      "chrome-devtools-responsive-bar": "रिस्पॉन्सिव व्यूपोर्ट बार",
+      "mailspring-check-recipients": "प्राप्तकर्ताओं की जांच करें",
+      "mailspring-palette": "मेल कमांड",
+      "mailspring-smart-followups": "फ़ॉलो-अप अनुस्मारक",
+      "storybook-story-jump": "त्वरित स्टोरी जंप",
+      "storybook-viewport-bar": "रिस्पॉन्सिव व्यूपोर्ट बार",
     },
     modSummaries: {
       "excalidraw-run-diagram": "प्ले बटन दबाएँ और तीरों के साथ आगे बढ़ती रोशनी देखें।",
@@ -1325,6 +1335,10 @@ const hiIN = {
         "Photos, Albums या Favorites खोलने के लिए Alt + Shift + 1, 2 या 3 दबाएं।",
       "zen-smart-history":
         "कीबोर्ड से एक निश्चित तिथि सीमा के भीतर किसी साइट के लिए अपनी हिस्ट्री खोजें।",
+      "excalidraw-dark":
+        "डार्क मोड में पूरी तरह काले कैनवास पर काम करें जबकि आपकी तस्वीरों के रंग वैसे ही बने रहें।",
+      "chrome-devtools-quick-ports":
+        "एक क्लिक में Vite, Next.js, Astro या Storybook का localhost पता भरें। यह आपके पोर्ट स्कैन नहीं करता।",
     },
     modImages: {
       figcraft: {

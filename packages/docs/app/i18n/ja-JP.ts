@@ -858,7 +858,7 @@ const jaJP = {
       "excalidraw-tidy-diagram": "図の整理",
       "excalidraw-code-window": "コードウィンドウ",
       "excalidraw-slides": "フレームのプレゼン",
-      "excalidraw-dark": "ダークモード固定",
+      "excalidraw-dark": "改善版ダークモード",
       "excalidraw-agent-mentions": "エージェントメンション",
       "excalidraw-export-grid": "グリッドのエクスポート",
       "excalidraw-highlight-words": "単語のハイライト",
@@ -893,7 +893,7 @@ const jaJP = {
       "opencode-review": "進捗のレビュー",
       "openclaw-prompt-preflight": "送信前チェック",
       "openclaw-session-brief-export": "引き継ぎ情報のコピー",
-      "opendaw-select-alternates": "別テイクの選択",
+      "opendaw-select-alternates": "一定間隔のノートを選択",
       "opendaw-strip-silence": "無音部分の削除",
       "helio-arpeggio-patterns": "アルペジオパターン",
       "helio-custom-scale": "カスタムスケール",
@@ -951,6 +951,16 @@ const jaJP = {
       "super-productivity-freshstart": "期限超過タスクの再スケジュール",
       "super-productivity-focus3": "今日の3大タスク",
       "super-productivity-quick-capture": "クイックキャプチャ",
+      "lapce-review-changes": "変更のレビュー",
+      "codeedit-review-changes": "変更のレビュー",
+      "mailspring-split-inbox": "受信トレイの分割",
+      "chrome-devtools-quick-ports": "開発サーバープリセット",
+      "chrome-devtools-responsive-bar": "レスポンシブビューポートバー",
+      "mailspring-check-recipients": "宛先の確認",
+      "mailspring-palette": "メールコマンド",
+      "mailspring-smart-followups": "フォローアップ通知",
+      "storybook-story-jump": "クイックストーリー移動",
+      "storybook-viewport-bar": "レスポンシブビューポートバー",
     },
     modSummaries: {
       "excalidraw-run-diagram":
@@ -1361,6 +1371,10 @@ const jaJP = {
         "Alt + Shift + 1, 2 または 3 を押して、写真、アルバム、お気に入りを開きます。",
       "zen-smart-history":
         "キーボード操作で、指定した期間内の特定サイトの履歴を検索します。",
+      "excalidraw-dark":
+        "写真の色を保ったまま、ダークモードで純黒のキャンバス上で作業できます。",
+      "chrome-devtools-quick-ports":
+        "Vite、Next.js、Astro、Storybook の localhost アドレスをワンクリックで入力します。ポートのスキャンは行いません。",
     },
     modImages: {
       figcraft: {
