@@ -499,6 +499,10 @@
     "rev:calendar:story:week-planning.b[3].img[0].alt": {
       "h": "25c1d8a13c42",
       "t": "Eine synthetische Woche in Agent-Native Calendar mit der Seitenleiste mit Scheduling, Meet with und My calendars, mit Find a new time im Terminpanel und dem optionalen Conflict Preview-Mod, das 1 PM und 2 PM für ein sich überschneidendes Meeting vorschlägt"
+    },
+    "rev:calendar:story:week-planning.clip.alt": {
+      "h": "cf01c54ab7d3",
+      "t": "Die Agent-Native-Calendar-Web-Wochenansicht mit einer synthetischen Orchid- und Seed-Termine-Woche, bei der D die Tagesansicht für den 28. Dezember öffnet und W zur Woche zurückkehrt, dann Command-K mit Suche nach Orchid 30 die Ereignissuche über dem Wochenraster zeigt und Escape die Woche vor dem Schließen wiederherstellt"
     }
   }
 }

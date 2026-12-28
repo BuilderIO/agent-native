@@ -358,6 +358,8 @@ credit(
   "/store-preview/mods/vscode-canvas.webp",
   "/store-preview/mods/excalidraw-select-branch.mp4",
   "/store-preview/mods/excalidraw-code-window.mp4",
+  "/store-preview/guides/calendar/calendar-week-planning.mp4",
+  "/store-preview/guides/calendar/calendar-week-planning.webp",
   "/store-preview/mods/squoosh-presets.mp4",
   "/store-preview/mods/excalidraw-tidy-diagram-coast.mp4",
   "/store-preview/mods/excalidraw-highlight-words.mp4",

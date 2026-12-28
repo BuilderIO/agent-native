@@ -762,6 +762,15 @@ export const audacityPlay: StudyClip = {
   alt: "A spoken sentence in Audacity 4 with one word highlighted from 1.18 to 1.74 seconds. A smooth wipe replaces the selected word with a solid 1,000 Hz sine tone block, then restores the spoken waveform. Cropped.",
 };
 
+export const calendarWeekPlanning: StudyClip = {
+  src: "/store-preview/guides/calendar/calendar-week-planning.mp4?v=9a11e35975",
+  poster:
+    "/store-preview/guides/calendar/calendar-week-planning.webp?v=223b48e80b",
+  width: 1280,
+  height: 800,
+  alt: "Agent-Native Calendar web Week view with a synthetic Orchid and Seed events week where D opens Day view for December 28 and W returns to Week, then Command-K searching Orchid 30 shows the event search over the week grid before Escape restores the week",
+};
+
 export const braveScroll: StudyClip = {
   src: "/store-preview/apps/brave-clip.mp4?v=290bcb2bd2",
   poster: "/store-preview/apps/brave-clip.webp?v=9f7cddf280",

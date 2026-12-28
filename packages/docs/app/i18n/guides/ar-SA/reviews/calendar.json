@@ -499,6 +499,10 @@
     "rev:calendar:story:week-planning.b[3].img[0].alt": {
       "h": "25c1d8a13c42",
       "t": "أسبوع اصطناعي في Agent-Native Calendar يُظهر الشريط الجانبي مع Scheduling وMeet with وMy calendars، وFind a new time في لوحة الحدث، وإضافة Conflict Preview الاختيارية تقترح 1 PM و2 PM لاجتماع متداخل"
+    },
+    "rev:calendar:story:week-planning.clip.alt": {
+      "h": "cf01c54ab7d3",
+      "t": "عرض أسبوع تقويم Agent-Native على الويب مع أسبوع أحداث Orchid و Seed اصطناعي حيث يفتح D عرض اليوم لـ 28 ديسمبر ويعيد W الأسبوع، ثم يُظهر بحث Command-K عن Orchid 30 بحث الأحداث فوق شبكة الأسبوع قبل أن يعيد Escape الأسبوع"
     }
   }
 }
