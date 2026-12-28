@@ -278,6 +278,21 @@ describe("container sessions", () => {
     await finishNewer();
   });
 
+  it("sends a commit only after the session's earlier calls finish", async () => {
+    const finishEdit = await holdCall("ordered", "t1");
+    const committed = commit("ordered");
+    await vi.advanceTimersByTimeAsync(0);
+    expect(sockets.call).not.toHaveBeenCalledWith("commit", expect.anything());
+
+    await finishEdit();
+    await expect(committed).resolves.toMatchObject({ status: "committed" });
+    expect(sockets.call.mock.calls.map(([method]) => method)).toEqual([
+      "context",
+      "read",
+      "commit",
+    ]);
+  });
+
   it("reports a commit that landed even if access changes right after", async () => {
     runs.markRunFinished.mockImplementationOnce(async () => {
       flag.on = false;

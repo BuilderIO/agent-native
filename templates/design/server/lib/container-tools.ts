@@ -74,6 +74,8 @@ interface TurnSocket {
   // Held until a call succeeds, so a failed first call does not lose them.
   instructions?: string | undefined;
   activeCalls: number;
+  // A commit waits for these, so an edit sent just before it lands in the commit.
+  pendingCalls: Set<Promise<unknown>>;
   lastUsedAt: number;
   retired?: boolean;
 }
@@ -151,6 +153,7 @@ export async function callContainerTool<T extends z.ZodType>(
   params: Record<string, unknown>,
   resultSchema: T,
   ctx: ActionRunContext | undefined,
+  options: { afterPendingCalls?: boolean } = {},
 ): Promise<{
   result: z.output<T>;
   projectInstructions?: string;
@@ -180,6 +183,7 @@ export async function callContainerTool<T extends z.ZodType>(
       socket,
       ready: loadProjectContext(socket),
       activeCalls: 0,
+      pendingCalls: new Set(),
       lastUsedAt: Date.now(),
     };
     sockets.set(key, entry);
@@ -198,9 +202,18 @@ export async function callContainerTool<T extends z.ZodType>(
     } else {
       await current.ready;
     }
-    const result = resultSchema.parse(
-      await current.socket.call(method, [params]),
-    );
+    if (options.afterPendingCalls) {
+      await Promise.allSettled([...current.pendingCalls]);
+    }
+    const call = current.socket.call(method, [params]);
+    current.pendingCalls.add(call);
+    let raw: unknown;
+    try {
+      raw = await call;
+    } finally {
+      current.pendingCalls.delete(call);
+    }
+    const result = resultSchema.parse(raw);
     const projectInstructions = current.instructions;
     current.instructions = undefined;
     return {
@@ -236,6 +249,7 @@ export async function commitContainerTurn(
     { summary },
     commitResultSchema,
     ctx,
+    { afterPendingCalls: true },
   );
   if (result.status !== "failed") {
     await markRunFinished(designId);
