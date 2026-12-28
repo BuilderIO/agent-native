@@ -69,8 +69,8 @@
       "t": "**Examinez les modifications une par une.** Chaque personne qui révise a une couleur, et les options Accept et Reject se trouvent au-dessus de la page."
     },
     "rev:onlyoffice:v.bad[0]": {
-      "h": "10a53c1241b4",
-      "t": "**La modification en direct nécessite un service partagé.** ONLYOFFICE propose son propre cloud avec 2 GB gratuits, ou vous pouvez connecter Nextcloud ou votre propre serveur. Nous n’avons pas testé la coédition."
+      "h": "871ed1eb5eee",
+      "t": "**L’édition en direct nécessite un service partagé.** ONLYOFFICE propose son propre cloud avec 2 Go gratuits, ou vous pouvez connecter Nextcloud ou votre propre serveur. Nous avons modifié ensemble un document Word dans deux sessions de navigateur sur notre propre serveur ONLYOFFICE Docs. Nous n’avons pas testé la coédition dans Desktop Editors."
     },
     "rev:onlyoffice:v.bad[1]": {
       "h": "866668be691b",
@@ -257,8 +257,8 @@
       "t": "Deux personnes peuvent-elles modifier le même brouillon en même temps ?"
     },
     "rev:onlyoffice:story:writing-together.body": {
-      "h": "e380d3ed9fe6",
-      "t": "D’après ONLYOFFICE, **vous pouvez modifier ensemble en direct ou partager les changements à chaque enregistrement.** Les deux options nécessitent un stockage partagé via son cloud, Nextcloud, Dropbox ou votre propre serveur.\n\nUn utilisateur a salué un an d’édition en équipe, tandis qu’une mise à jour de 2023 a interrompu la connexion au serveur de fichiers d’une autre équipe. Nous n’avons pas testé la coédition nous-mêmes."
+      "h": "6c062705d6f2",
+      "t": "**Oui, dans le navigateur.** Deux personnes ont ouvert le même document Word sur notre propre serveur ONLYOFFICE Docs. Chacune a vu les modifications de l’autre sans actualiser. Après que les deux ont fermé le document, nous l’avons rouvert et retrouvé les deux modifications.\n\nONLYOFFICE indique que vous pouvez aussi partager les modifications uniquement à l’enregistrement. Les deux modes nécessitent un stockage partagé via son cloud, Nextcloud, Dropbox ou votre propre serveur.\n\nUn utilisateur a salué une année d’édition en équipe, tandis qu’une mise à jour de 2023 a rompu la connexion au serveur de fichiers d’une autre équipe."
     },
     "rev:onlyoffice:story:writing-together.credit[0]": {
       "h": "889a1f10d1e2",
