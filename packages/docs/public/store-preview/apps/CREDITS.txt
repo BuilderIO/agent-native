@@ -3610,3 +3610,7 @@ guides/calendar/calendar-week-planning.webp
 guides/t3/t3-copies.mp4
 guides/t3/t3-copies.webp
   T3 Code 0.1.17 beta web client on Linux loopback with a fictional Fieldnotes repository; New worktree is highlighted and Current checkout is reselected, no worktree created.
+
+guides/memos/memos-capture-and-platforms.mp4
+guides/memos/memos-capture-and-platforms.webp
+  Memos 26.11.3 on loopback with a fictional Weekend camping pack list memo; Share expands to Copy Link, Share as image and Manage share links and no link is created.

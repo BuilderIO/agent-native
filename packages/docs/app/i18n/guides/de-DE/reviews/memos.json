@@ -551,6 +551,10 @@
     "rev:memos:story:look-after-memos.clip.alt": {
       "h": "1ed528be868a",
       "t": "Memos 26.11.3 auf Loopback mit einer fiktiven Weekend-Camping-Packliste-Notiz, bei dem das Öffnen der Notizdetails über ihren Zeitstempel die Aktionen Edit, Write a comment und Share auf diesem eigenen Server zeigt und Home dann zur Zeitleiste zurückkehrt"
+    },
+    "rev:memos:story:capture-and-platforms.clip.alt": {
+      "h": "f607c64f4158",
+      "t": "Memos 26.11.3 auf Loopback mit einer fiktiven Weekend-Camping-Packliste-Notiz, bei dem das Öffnen ihrer Details über den Zeitstempel und das Ausklappen von Share die Optionen Copy Link, Share as image und Manage share links ohne erstellten Link zeigt und Home dann zur Zeitleiste zurückkehrt"
     }
   }
 }
