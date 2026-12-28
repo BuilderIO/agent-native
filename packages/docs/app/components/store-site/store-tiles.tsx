@@ -379,7 +379,7 @@ export const rowGrid = "grid gap-x-4 gap-y-1 md:grid-cols-2 xl:grid-cols-3";
 
 export function FeaturedApps({ action }: { action?: ReactNode }) {
   const { key } = useLocation();
-  const { picks, rows } = useFeaturedShelf();
+  const { picks, rows } = useFeaturedShelf(!action);
   const t = useT();
   const id = useId();
   const cards = picks.map((app, index) => (

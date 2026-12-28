@@ -164,9 +164,11 @@ const deDE = {
       "Die Mod „Copy chapters“ in Clips zeigt fünf Kapitel mit Titel und Startzeit.",
     clipsLoopAlt:
       "Die Mod „Loop selection“ in Clips wiederholt den markierten Teil des Transkripts.",
-    cliTitle: "Apps mit Ihrem Agenten anpassen",
+    cliDesktop: "Agent-Native Desktop-App",
+    cliDownload: "Für {{platform}} herunterladen",
+    cliTitle: "Drei Wege, eine App anzupassen",
     cliBody:
-      "Installieren Sie den Skill einmal. Bitten Sie dann Ihren Agenten, die App herunterzuladen, den Mod anzuwenden und Ihre Kopie zu starten.",
+      "Wähle in der Desktop-App eine Mod und klicke auf „Laden“, führe einen Befehl im Terminal aus oder lass deinen Programmieragenten die Mod mit dem an-mod-Skill anwenden.",
     cliSetup: "Anleitung zu Skill und CLI lesen",
     cliTerminal: "Terminal",
     cliSkills: "Agenten-Skills",
@@ -4775,7 +4777,7 @@ const deDE = {
     pick: "Auswählen",
     prompt: "Beschreiben",
     use: "Nutzen",
-    appsTitle: "Kostenlose, unbegrenzt anpassbare Apps.",
+    appsTitle: "Installiere kostenlose Apps, die du beliebig anpassen kannst.",
     appsBody:
       "Skizziere einen Entwurf, bearbeite Fotos, schreibe Code oder surfe im Web.",
     benchmarksBody:

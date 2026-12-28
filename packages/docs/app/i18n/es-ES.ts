@@ -165,9 +165,11 @@ const esES = {
       "El mod «Copy chapters» de Clips muestra los títulos y las horas de inicio de cinco capítulos.",
     clipsLoopAlt:
       "El mod «Loop selection» de Clips repite la parte resaltada de la transcripción.",
-    cliTitle: "Personaliza una aplicación con tu agente",
+    cliDesktop: "Agent-Native para escritorio",
+    cliDownload: "Descargar para {{platform}}",
+    cliTitle: "Tres formas de modificar una aplicación",
     cliBody:
-      "Instala la habilidad una vez. Luego pide a tu agente que descargue la aplicación, aplique el mod y abra tu copia.",
+      "Elige un mod en la aplicación de escritorio y pulsa Obtener, ejecuta un comando en la terminal o pide a tu agente de programación que lo aplique con la habilidad an-mod.",
     cliSetup: "Ver la guía de la habilidad y la CLI",
     cliTerminal: "Terminal",
     cliSkills: "Habilidades del agente",
@@ -4764,7 +4766,8 @@ const esES = {
     pick: "Elegir",
     prompt: "Pedir",
     use: "Usar",
-    appsTitle: "Apps gratuitas que puedes personalizar sin límites.",
+    appsTitle:
+      "Instala aplicaciones gratuitas que puedes personalizar sin límites.",
     appsBody:
       "Boceta un diseño, edita fotos, escribe código o navega por la web.",
     benchmarksBody:
