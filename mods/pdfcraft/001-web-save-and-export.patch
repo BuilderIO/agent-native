@@ -1,9 +1,9 @@
 diff --git a/apps/pdfcraft-web/src/desktop_save.rs b/apps/pdfcraft-web/src/desktop_save.rs
 new file mode 100644
-index 0000000..37b3fc5
+index 0000000..29a51f2
 --- /dev/null
 +++ b/apps/pdfcraft-web/src/desktop_save.rs
-@@ -0,0 +1,196 @@
+@@ -0,0 +1,198 @@
 +//! Saves in Desktop. Desktop takes the download, shows the save window and then reports what came
 +//! of that one blob, so a save there is confirmed, unlike a download in a browser.
 +
@@ -12,25 +12,25 @@ index 0000000..37b3fc5
 +/// The saves Desktop hasn't answered yet, and the answers not taken yet.
 +#[derive(Default)]
 +struct DesktopSaves {
-+    waiting: Vec<(PickId, String, String)>,
++    waiting: Vec<(PickId, String)>,
 +    answered: Vec<(PickId, Picked)>,
 +}
 +
 +impl DesktopSaves {
 +    /// Desktop's word on the blob `url`; `false` when it is none of these saves. `name` is the file
-+    /// the user chose, when Desktop says it.
++    /// the user chose. Desktop leaves it out when it can't tell which of its windows asked.
 +    fn finish(&mut self, url: &str, state: &str, name: Option<String>) -> bool {
-+        let Some(at) = self.waiting.iter().position(|(_, waiting, _)| waiting == url) else { return false };
++        let Some(at) = self.waiting.iter().position(|(_, waiting)| waiting == url) else { return false };
 +        let picked = match state {
 +            "completed" => {
 +                let plain = |name: &String| !name.trim().is_empty() && !name.contains(['/', '\\']) && name != "." && name != "..";
-+                Picked::Paths(vec![name.filter(plain).unwrap_or_else(|| self.waiting[at].2.clone()).into()])
++                Picked::Paths(name.filter(plain).map(Into::into).into_iter().collect())
 +            }
 +            "cancelled" => Picked::Cancelled,
 +            "interrupted" => Picked::Failed("the file could not be written".into()),
 +            _ => return false,
 +        };
-+        let (id, ..) = self.waiting.remove(at);
++        let (id, _) = self.waiting.remove(at);
 +        self.answered.push((id, picked));
 +        true
 +    }
@@ -41,7 +41,7 @@ index 0000000..37b3fc5
 +    }
 +
 +    fn forget(&mut self, id: PickId) {
-+        self.waiting.retain(|(waiting, ..)| *waiting != id);
++        self.waiting.retain(|(waiting, _)| *waiting != id);
 +        self.answered.retain(|(answered, _)| *answered != id);
 +    }
 +}
@@ -117,7 +117,7 @@ index 0000000..37b3fc5
 +                let _ = web_sys::Url::revoke_object_url(&object);
 +            });
 +            let _ = window.set_timeout_with_callback_and_timeout_and_arguments_0(revoke.unchecked_ref(), REVOKE_AFTER_MS);
-+            lock(&self.saves).waiting.push((id, url, name.to_owned()));
++            lock(&self.saves).waiting.push((id, url));
 +            link.click();
 +            Ok(())
 +        }
@@ -183,7 +183,7 @@ index 0000000..37b3fc5
 +    fn only_desktops_word_on_the_same_file_answers_a_save() {
 +        let mut saves = DesktopSaves::default();
 +        for (id, url) in [(1, "blob:a"), (2, "blob:b"), (3, "blob:c"), (4, "blob:d")] {
-+            saves.waiting.push((PickId(id), url.into(), "doc.pdf".into()));
++            saves.waiting.push((PickId(id), url.into()));
 +        }
 +        assert!(!saves.finish("blob:x", "completed", None) && !saves.finish("blob:a", "started", None));
 +        assert!(saves.take(PickId(1)).is_none(), "nothing is known yet");
@@ -195,9 +195,11 @@ index 0000000..37b3fc5
 +        saves.forget(PickId(4));
 +        assert!(!saves.finish("blob:d", "completed", None));
 +
-+        saves.waiting.push((PickId(5), "blob:e".into(), "doc.pdf".into()));
-+        assert!(saves.finish("blob:e", "completed", Some("../x".into())));
-+        assert_eq!(saves.take(PickId(5)), Some(Picked::Paths(vec!["doc.pdf".into()])));
++        for name in [None, Some("../x".to_owned())] {
++            saves.waiting.push((PickId(5), "blob:e".into()));
++            assert!(saves.finish("blob:e", "completed", name));
++            assert_eq!(saves.take(PickId(5)), Some(Picked::Paths(vec![])), "saved, under a name nobody told");
++        }
 +    }
 +}
 diff --git a/apps/pdfcraft-web/src/main.rs b/apps/pdfcraft-web/src/main.rs
@@ -244,6 +246,28 @@ index 97fee96..6009a62 100644
  use pdfcraft_render::{PageRenderer, RenderRequest, RequestKind};
  
  use crate::Document;
+diff --git a/crates/engine/src/session/save.rs b/crates/engine/src/session/save.rs
+index a8770bc..97be160 100644
+--- a/crates/engine/src/session/save.rs
++++ b/crates/engine/src/session/save.rs
+@@ -247,6 +247,17 @@ impl Session {
+         }
+     }
+ 
++    /// A file was saved from an earlier state of document `id`: the document stays unsaved, also
++    /// when Undo brings back the state it was opened in.
++    pub fn mark_unsaved(&mut self, id: DocId) {
++        if let Some(d) = self.docs.iter_mut().find(|d| d.id == id) {
++            d.dirty = true;
++            if let Some(e) = d.editor.as_mut() {
++                e.unsaved_file = true;
++            }
++        }
++    }
++
+     /// The certificates trusted for signing.
+     pub fn trusted_certificates(&self) -> &[pdfcraft_sign::Certificate] {
+         &self.trust.certs
 diff --git a/crates/export/src/bundle.rs b/crates/export/src/bundle.rs
 new file mode 100644
 index 0000000..1b329e1
@@ -621,7 +645,7 @@ index d4dc91f..7b303a0 100644
              Some(crate::canvas::ViewAction::Split) => self.open_split(ctx, false),
              // Split before the selected pages: the dialog opens over the selection scope.
 diff --git a/crates/ui-egui/src/editing/save.rs b/crates/ui-egui/src/editing/save.rs
-index ccf5d40..4701c9f 100644
+index ccf5d40..9cb1567 100644
 --- a/crates/ui-egui/src/editing/save.rs
 +++ b/crates/ui-egui/src/editing/save.rs
 @@ -5,9 +5,9 @@ use std::sync::Arc;
@@ -817,8 +841,8 @@ index ccf5d40..4701c9f 100644
 -                None => false,
 -            },
 -            // A download names no file the app could write again: the document keeps its own.
-+            // The file the user chose was written; the document takes its name.
-+            Picked::Paths(paths) => paths.first().is_some_and(|path| self.browser_saved(ctx, id, browser, path)),
++            // The file was written; the document takes the name the user chose, when it is known.
++            Picked::Paths(paths) => self.browser_saved(ctx, id, browser, paths.first().map(|path| path.as_path())),
              Picked::Downloaded(file) => {
 -                let saved = self.finish_save(ctx, id, browser.bytes, None);
 -                if saved {
@@ -833,24 +857,33 @@ index ccf5d40..4701c9f 100644
              }
              Picked::Failed(e) => {
                  self.notify_fmt("Couldn't save {name}: {e}", &[("name", &name), ("e", &e)]);
-@@ -318,11 +296,42 @@ impl PdfCraftApp {
+@@ -318,11 +296,51 @@ impl PdfCraftApp {
          }
      }
  
-+    /// The browser wrote `browser`'s bytes to `path`. Whether the document is saved as it is now:
++    /// The browser wrote `browser`'s bytes, to `path` when it says so. Whether the document is saved as it is now:
 +    /// what was changed while the save window was open is not in that file.
-+    fn browser_saved(&mut self, ctx: &egui::Context, id: DocId, browser: BrowserSave, path: &Path) -> bool {
-+        let name = short_name(path);
++    fn browser_saved(&mut self, ctx: &egui::Context, id: DocId, browser: BrowserSave, path: Option<&Path>) -> bool {
++        let name = path.map(short_name);
 +        if self.session.get(id).map(|d| d.edit_generation()) == browser.generation {
-+            if !self.finish_save(ctx, id, browser.bytes, Some(path.to_string_lossy().into_owned())) {
++            if !self.finish_save(ctx, id, browser.bytes, path.map(|path| path.to_string_lossy().into_owned())) {
 +                return false;
 +            }
 +            if !(0..self.views.len()).any(|i| self.views[i].id == id && self.has_unsaved_work(i)) {
-+                self.notify_fmt("Saved {name}", &[("name", &name)]);
++                match name {
++                    Some(name) => self.notify_fmt("Saved {name}", &[("name", &name)]),
++                    None => self.notify_tr("The file was saved"),
++                }
 +                return true;
 +            }
++        } else {
++            // Undo may have brought back the state the document was opened in, which is not in the file.
++            self.session.mark_unsaved(id);
 +        }
-+        self.notify_fmt("Saved {name}, but not the changes made since. Save again to keep them.", &[("name", &name)]);
++        match name {
++            Some(name) => self.notify_fmt("Saved {name}, but not the changes made since. Save again to keep them.", &[("name", &name)]),
++            None => self.notify_tr("The file was saved, but not the changes made since. Save again to keep them."),
++        }
 +        false
 +    }
 +
@@ -876,7 +909,7 @@ index ccf5d40..4701c9f 100644
          if let Some(step) = self.save_flow.take_pick(self.host.files(), &self.watch) {
              self.run_save_step(ctx, step);
          }
-@@ -485,35 +494,22 @@ impl PdfCraftApp {
+@@ -485,35 +503,22 @@ impl PdfCraftApp {
  
      /// Write document `id` to `dest` through the host's file service and, unless the target is
      /// the document's own file kept as it is, make `dest` the document's file. Returns `true` if
@@ -920,7 +953,7 @@ index ccf5d40..4701c9f 100644
          crate::macos_association::repair(dest);
          true
 diff --git a/crates/ui-egui/src/editing/tests.rs b/crates/ui-egui/src/editing/tests.rs
-index 97446c2..1f43f2c 100644
+index 97446c2..861ff2b 100644
 --- a/crates/ui-egui/src/editing/tests.rs
 +++ b/crates/ui-egui/src/editing/tests.rs
 @@ -25,7 +25,11 @@ fn staging_dir(test: &str) -> PathBuf {
@@ -936,7 +969,7 @@ index 97446c2..1f43f2c 100644
      let jobs = Arc::new(ManualJobs::new());
      let info = AppInfo { id: "pdfcraft", name: "PdfCraft", version: env!("CARGO_PKG_VERSION") };
      let host = Host::builder(info).jobs(jobs.clone()).files(files.clone()).build();
-@@ -180,6 +184,224 @@ fn refused_greek_in_a_winansi_times_resource_stays_editable_and_can_be_retried()
+@@ -180,6 +184,258 @@ fn refused_greek_in_a_winansi_times_resource_stays_editable_and_can_be_retried()
      );
  }
  
@@ -1137,6 +1170,40 @@ index 97446c2..1f43f2c 100644
 +    files.answer(Picked::Paths(vec!["chosen.pdf".into()]));
 +    h.run_steps(3);
 +    assert!(h.state().views.is_empty());
++}
++
++/// Undo during the save brings back the state the document was opened in. The file holds the undone
++/// change, so the document is unsaved, and the close asks again.
++#[test]
++fn undo_during_a_browser_save_leaves_the_document_unsaved() {
++    let (mut h, files, id) = closing_in_the_browser(false);
++    let ctx = h.ctx.clone();
++    h.state_mut().execute(&ctx, "edit.undo");
++    assert!(!h.state().session.get(id).unwrap().dirty, "undone back to the opened file");
++    files.answer(Picked::Paths(vec!["chosen.pdf".into()]));
++    h.run_steps(3);
++    let app = h.state_mut();
++    assert!(app.views.len() == 1 && app.session.get(id).unwrap().dirty);
++    app.request_close_tab(&ctx, 0);
++    assert!(app.close_guard.is_some() && app.views.len() == 1, "closing asks");
++}
++
++/// The browser wrote the file but doesn't say under which name: the document is saved and keeps its own.
++#[test]
++fn a_browser_save_without_a_name_adopts_none() {
++    let (mut h, files, _) = shown_on(ScriptedFiles::held().in_browser());
++    let ctx = h.ctx.clone();
++    let app = h.state_mut();
++    app.open_bytes(&ctx, "doc.pdf", None, one_page_pdf()).unwrap();
++    assert!(app.apply_edit(&ctx, rotate()));
++    app.save_active(&ctx, SaveTarget::InPlace);
++    files.answer(Picked::Paths(vec![]));
++    h.run_steps(3);
++    let app = h.state_mut();
++    let doc = app.session.get(app.views[0].id).unwrap();
++    assert!(!doc.dirty && doc.path.is_none() && doc.name == "doc.pdf");
++    let said = crate::notices::texts(app, &ctx);
++    assert!(said.iter().any(|t| t == "The file was saved") && !said.iter().any(|t| t.contains("Saved doc")), "{said:?}");
 +}
 +
 +/// A save the browser never answers doesn't block later saves: not once its document is closed, and
