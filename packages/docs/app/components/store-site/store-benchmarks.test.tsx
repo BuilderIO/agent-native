@@ -445,7 +445,10 @@ it("links each app in a single row and keeps grade explanations in the desktop c
     "/apps/reviews/excalidraw/",
   );
   expect(row.querySelector("th [aria-expanded]")).toBeNull();
-  expect(row.cells.item(2)?.querySelector("a, button")).toBeNull();
+  // oracle-change: Overall links straight to the same study as the app name.
+  expect(row.cells.item(2)?.querySelector("a")?.getAttribute("href")).toBe(
+    row.querySelector("th a")?.getAttribute("href"),
+  );
   const grades = Array.from(row.cells).slice(3);
   expect(grades).toHaveLength(benchmarkFields.length);
   const performanceLink =
@@ -771,7 +774,10 @@ it("ranks every open source app once, with unfinished scores marked", () => {
     const tr = header?.closest("tr");
     if (!tr) throw new Error("Missing score row for " + app);
     const panel = tr.cells.item(2);
-    expect(panel?.querySelector("a, button")).toBeNull();
+    // oracle-change: Overall links straight to the same study as the app name.
+    expect(panel?.querySelector("a")?.getAttribute("href")).toBe(
+      tr.querySelector("th a")?.getAttribute("href"),
+    );
     // oracle-change: Our own apps waiting only for reviews say how Overall works instead.
     const expected = onlyWaitsForReviews(app, waiting)
       ? ["weighted average"]

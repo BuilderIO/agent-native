@@ -5,8 +5,8 @@
       "t": "**そのシートは他の人や別シートからのリアルタイム更新が必要ですか？** ローカルのブックは見た目が正しくても、古い計算結果を表示していることがあります。"
     },
     "alt:google-sheets:quickTake": {
-      "h": "43afb28d928c",
-      "t": "共有予算管理やIMPORTRANGEを使うなら**Google Sheets**を使い続けましょう。ローカルのExcelファイルには**LibreOffice Calc**を使います。**GridCraft**では、編集後に数式の結果を確認してください。"
+      "h": "4001dbab7e59",
+      "t": "共有予算表やIMPORTRANGEを使うなら**Google Sheets**を継続してください。\nローカルのExcelファイルには**LibreOffice Calc**を使用してください。\n**GridCraft**では、編集後に数式の計算結果を確認してください。"
     },
     "alt:google-sheets:overview": {
       "h": "a2ccc71a5d70",

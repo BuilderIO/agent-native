@@ -5,8 +5,8 @@
       "t": "**Pour un podcast, vous n’avez peut-être besoin que de nettoyer une voix.** Un mixage complet exige de contrôler la façon dont plusieurs pistes sonnent ensemble."
     },
     "alt:audition:quickTake": {
-      "h": "c2ebc06240cd",
-      "t": "Utilisez **Audacity** pour supprimer le bruit constant d’une narration, **SoundCraft** pour mixer des pistes propres et **Adobe Audition** pour les restaurations difficiles ou les transferts OMF."
+      "h": "ae735c48ef30",
+      "t": "Utilisez **Audacity** pour supprimer le bruit constant d'une narration.\nChoisissez **SoundCraft** pour mixer des pistes propres.\nGardez **Adobe Audition** pour les réparations difficiles ou les transferts OMF."
     },
     "alt:audition:overview": {
       "h": "d6bd6acf4af9",
@@ -129,12 +129,12 @@
       "t": "Kevin MacLeod"
     },
     "alt:audition:app:audacity.slides[1].alt": {
-      "h": "8c3da430ac1e",
-      "t": "Une phrase parlée dans Audacity 4 avec un mot surligné de 1.18 à 1.74 secondes. Un balayage doux remplace le mot sélectionné par un bloc de ton sinusoïdal solide de 1,000 Hz, puis restaure la forme d’onde parlée. Recadré."
+      "h": "6f14357db6b9",
+      "t": "Découpe d’un enregistrement vocal à 59 secondes dans Audacity puis annulation de la coupe."
     },
     "alt:audition:app:audacity.slides[1].clip.alt": {
-      "h": "8c3da430ac1e",
-      "t": "Une phrase parlée dans Audacity 4 avec un mot surligné de 1.18 à 1.74 secondes. Un balayage doux remplace le mot sélectionné par un bloc de ton sinusoïdal solide de 1,000 Hz, puis restaure la forme d’onde parlée. Recadré."
+      "h": "6f14357db6b9",
+      "t": "Découpe d’un enregistrement vocal à 59 secondes dans Audacity puis annulation de la coupe."
     },
     "alt:audition:app:audacity.rev.intro": {
       "h": "ddba946d58f5",

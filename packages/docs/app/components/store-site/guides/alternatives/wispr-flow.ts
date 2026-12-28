@@ -6,7 +6,7 @@ export const wisprFlowAlternatives: AlternativesGuide = {
   slug: "wispr-flow",
   lead: "Free dictation can cut every “um” and still **get your client’s name wrong**. How much editing will you have to do?",
   quickTake:
-    "Pick **Handy** for simple offline dictation, **Hex** to strip out filler words, or **OpenWhispr** to dictate on an iPhone.",
+    "Pick **Handy** for simple offline dictation.\nChoose **Hex** to strip out filler words.\nUse **OpenWhispr** to dictate on an iPhone.",
   overview:
     "Wispr Flow transcribes in the cloud and formats your words with the app around them. Its free plan has a weekly allowance, and model training is on by default there.\n\nHex, Handy and OpenWhispr are free and open source, and each transcribes on your own computer. Hex adds cleanup steps and a vocabulary list you choose. Handy keeps it plain and fully offline. OpenWhispr adds AI cleanup and an assistant, with local models or a cloud provider you connect yourself.",
   original: {

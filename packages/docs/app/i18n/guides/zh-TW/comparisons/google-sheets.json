@@ -5,8 +5,8 @@
       "t": "**你的工作表是否需要來自其他人或其他試算表的即時更新？**本機活頁簿看起來可能正常，但顯示的卻是舊結果。"
     },
     "alt:google-sheets:quickTake": {
-      "h": "43afb28d928c",
-      "t": "需要共享預算表與 IMPORTRANGE 請保留 **Google Sheets**。處理本機 Excel 檔案可用 **LibreOffice Calc**。在 **GridCraft** 中，編輯後請記得檢查公式結果。"
+      "h": "4001dbab7e59",
+      "t": "共用預算表與 IMPORTRANGE 函式請保留 **Google Sheets**。\n處理本機 Excel 檔案可用 **LibreOffice Calc**。\n使用 **GridCraft** 編輯後，請記得檢查公式計算結果。"
     },
     "alt:google-sheets:overview": {
       "h": "a2ccc71a5d70",

@@ -1075,7 +1075,7 @@ const enUS = {
       "cadcraft-group-circles":
         "Compare standalone circles by diameter and copy their center coordinates by layer.",
       "filmcraft-copy-chapters":
-        "Preview timeline markers as YouTube chapters and copy the timestamps.",
+        "Copy chapter timestamps from your markers for a YouTube video.",
       "filmcraft-zoom-clicks":
         "Turn recorded clicks into editable zoom keyframes on a video clip.",
       "zed-test-screenshot":
@@ -1134,7 +1134,7 @@ const enUS = {
       "presenton-comments": "Ask @Claude to refine a slide.",
       "presenton-flag-overflow": "Jump to slides with clipped text.",
       "pireel-import-captions":
-        "Bring an SRT file onto the timeline as editable captions.",
+        "Click Import SRT and pick your .srt file to add editable captions to the timeline.",
       "pireel-correct-all":
         "Replace repeated text within each caption without changing its timing.",
       "musescore-find-parallels":
@@ -1340,7 +1340,7 @@ const enUS = {
       "dbeaver-copy-mermaid":
         "Paste an editable database relationship diagram straight into a README.",
       "ghostty-toggle-tabs":
-        "Jump straight between logs and a shell even when six other tabs sit between them.",
+        "Press Command+B to switch between Shell and Logs. The demo uses fictional output.",
       "zed-compare-syntax":
         "See the one expression that changed inside a file full of formatting edits.",
       "zed-open-workspace":

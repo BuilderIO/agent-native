@@ -641,9 +641,9 @@ it("puts text on the left, pictures on the right, FAQs in the text column, and p
   expect(textPos).toBeLessThan(picturePos);
   expect(picturePos).toBeLessThan(faqPos);
   expect(html).toContain("lg:col-start-1 lg:row-start-1");
-  // oracle-change: Both columns now stretch to bound their sticky children.
+  // oracle-change: Editorial columns scroll together.
   expect(html).toContain(
-    "lg:self-stretch max-lg:order-3 lg:col-start-2 lg:row-start-1",
+    "min-w-0 max-lg:order-3 lg:col-start-2 lg:row-start-1",
   );
   expect(html).toMatch(
     /max-lg:order-7 lg:col-start-1[^"]*"><h4[^>]*>FAQs<\/h4>/,
@@ -654,9 +654,8 @@ it("puts text on the left, pictures on the right, FAQs in the text column, and p
   expect(html).toMatch(/id="reports-app"[^>]*max-lg:order-5/);
 });
 
-// oracle-change: The measured-fit ref is a callback ref, so a gallery that
-// mounts after the first render is still observed and can stick.
-it("sticks a gallery that mounts late", () => {
+// oracle-change: Editorial media stays in flow even when it fits the viewport.
+it("keeps a late gallery in normal flow on resize", () => {
   const view = render(
     <AppReview
       text={text([])}
@@ -675,76 +674,8 @@ it("sticks a gallery that mounts late", () => {
   );
   const figure = view.container.querySelector("figure");
   expect(figure?.querySelector("img")?.getAttribute("src")).toBe("/late.webp");
-  const sticky = figure?.parentElement;
-  expect(sticky?.className).toContain("lg:sticky");
-});
-
-// oracle-change: A smaller window recomputes the fit and returns the gallery
-// to normal scrolling instead of staying stuck.
-it("unsticks when a smaller window no longer fits the gallery", () => {
-  const view = render(
-    <AppReview
-      text={text([])}
-      slides={[{ src: "/late.webp", alt: "Late picture" }]}
-      feedbackId="reports-app"
-      actions={null}
-    />,
-  );
-  const sticky = view.container.querySelector("figure")?.parentElement;
-  expect(sticky?.className).toContain("lg:sticky");
-  if (!sticky) throw new Error("Missing sticky gallery");
-  Object.defineProperty(sticky, "scrollHeight", {
-    configurable: true,
-    value: 100000,
-  });
   fireEvent(window, new Event("resize"));
-  expect(sticky.className).not.toContain("lg:sticky");
-  delete (sticky as { scrollHeight?: number }).scrollHeight;
-});
-
-it("releases a column as media grows and sticks again after collapse", () => {
-  const callbacks = new Set<() => void>();
-  vi.stubGlobal(
-    "ResizeObserver",
-    class {
-      constructor(private update: () => void) {}
-      observe() {
-        callbacks.add(this.update);
-      }
-      disconnect() {
-        callbacks.delete(this.update);
-      }
-    },
-  );
-  onTestFinished(() => {
-    vi.unstubAllGlobals();
-  });
-  const view = render(
-    <AppReview
-      text={text([])}
-      slides={[{ src: "/late.webp", alt: "Late picture" }]}
-      feedbackId="reports-app"
-      actions={null}
-    />,
-  );
-  const media = view.container.querySelector("figure")?.parentElement;
-  assert(media);
-  for (const height of [
-    window.innerHeight - 130,
-    window.innerHeight - 129,
-    100,
-  ]) {
-    Object.defineProperty(media, "scrollHeight", {
-      configurable: true,
-      value: height,
-    });
-    act(() => {
-      callbacks.forEach((update) => update());
-    });
-    expect(media.classList.contains("lg:sticky")).toBe(
-      height <= window.innerHeight - 130,
-    );
-  }
+  expect(figure?.closest('[class*="sticky"]')).toBeNull();
 });
 
 it("emphasizes exact words and favors a second source for the other viewpoint", () => {
@@ -852,9 +783,9 @@ it("shows a different view below the opening on Loom and Lightroom", async () =>
 // oracle-change: The responsive card demo replaces the coffee gallery.
 it("shows responsive cards in the Figma comparison without the coffee mockups", async () => {
   const root = await servedPage("figma");
-  expect(root.innerHTML).toContain("figcraft-cards-clip");
+  expect(root.innerHTML).toContain("figcraft-design-lead");
   expect(root.innerHTML).not.toMatch(
-    /figcraft-(developer|prototype-play)|mountain-weather-figcraft/,
+    /figcraft-(developer|prototype-link-clip)|mountain-weather-figcraft/,
   );
 });
 

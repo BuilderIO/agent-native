@@ -187,7 +187,16 @@ it("plays the front window’s clip and keeps the switch and other stills", () =
   expect(video()).not.toBeNull();
   expect(container.querySelector(`img[src="${still.src}"]`)).not.toBeNull();
   expect(container.querySelector("a button")).toBeNull();
-  fireEvent.click(screen.getByRole("button", { name: "Two" }));
+  // oracle-change: Exposed edges select the same window as the named buttons.
+  expect(container.querySelector("a[href]")).toBeNull();
+  const edge = container.querySelector(
+    'button[tabindex="-1"][aria-label="Two"]',
+  );
+  if (!edge) throw new Error("Missing exposed window");
+  fireEvent.click(edge);
+  expect(
+    screen.getByRole("button", { name: "Two" }).getAttribute("aria-pressed"),
+  ).toBe("true");
   // Behind the other window it is a still again.
   expect(video()).toBeNull();
   expect(container.querySelector(`img[src="${clip.poster}"]`)).not.toBeNull();
@@ -475,17 +484,16 @@ it("opens FigCraft on one picture at a time, with its credits at the bottom", as
     </MemoryRouter>,
   );
   // oracle-change: FigCraft has one credited clip, with no duplicate gallery thumbnail.
-  const poster = container.querySelector(
-    'img[src*="figcraft-cards-clip.webp"]',
-  );
+  const poster = container.querySelector('img[src*="figcraft-clip.webp"]');
   expect(poster?.parentElement?.querySelector("video")).toBeTruthy();
   expect(
     container.querySelectorAll("figure button[aria-pressed]"),
   ).toHaveLength(0);
   expect(
-    container.querySelectorAll('img[src*="figcraft-cards-clip.webp"]'),
+    container.querySelectorAll('img[src*="figcraft-clip.webp"]'),
   ).toHaveLength(1);
-  expect(container.textContent).toContain("Library of Congress");
+  // oracle-change: The replacement hiking demo uses FigCraft’s sample and CC0 photos.
+  expect(container.textContent).toContain("Ridgeline");
   // oracle-change: The review link now sits beside the heading of the review sample.
   screen.getByRole("link", { name: "Read the full FigCraft review" });
 });

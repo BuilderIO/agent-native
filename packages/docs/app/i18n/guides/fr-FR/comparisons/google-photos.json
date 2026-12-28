@@ -5,8 +5,8 @@
       "t": "**Qui assurera la sauvegarde de vos photos ?** Héberger votre propre photothèque vous donne le contrôle et vous rend responsable d’une seconde copie."
     },
     "alt:google-photos:quickTake": {
-      "h": "8823decadd44",
-      "t": "Choisissez **Google Photos** pour les sauvegardes familiales automatiques ou **Ente Photos** pour un stockage hébergé chiffré. Pour la recherche de visages sur votre propre matériel, utilisez le serveur **Immich** complet. L’édition Get ne l’inclut pas."
+      "h": "ce20c747f54d",
+      "t": "Choisissez **Google Photos** pour les sauvegardes familiales automatiques.\nOptez pour **Ente Photos** pour un stockage hébergé chiffré.\nPour la recherche de visages sur votre propre matériel, utilisez le serveur complet **Immich**. L'édition Get ne l'inclut pas."
     },
     "alt:google-photos:overview": {
       "h": "ea445216d57e",

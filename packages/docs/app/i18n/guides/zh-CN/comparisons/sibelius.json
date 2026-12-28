@@ -5,8 +5,8 @@
       "t": "**LilyPond 让你把音乐当作文本编辑。** 要回听，你需要经过转换步骤并使用单独播放器。"
     },
     "alt:sibelius:quickTake": {
-      "h": "f4d316c8a95d",
-      "t": "**MuseScore Studio** 免费用于教学和超过八行谱表。**LilyPond with Frescobaldi** 比便捷播放更重视印刷页。**Sibelius** 留给期待其文件的合作方。"
+      "h": "c15beb772985",
+      "t": "**MuseScore Studio** 可免费应对教学以及超过八行谱表的乐谱。\n**LilyPond 搭配 Frescobaldi** 更侧重印刷排版而非便捷回放。\n合作方要求交付对应格式文件时仍需 **Sibelius**。"
     },
     "alt:sibelius:overview": {
       "h": "a9d667f9ec6d",

@@ -5,8 +5,8 @@
       "t": "**何年分ものOneNoteノートブックを移行する方が、新しく作り始めるより大変です。** テキストは移行できても、手書きのペン跡がずれることがあります。"
     },
     "alt:onenote:quickTake": {
-      "h": "04a3dd3f9b91",
-      "t": "共有ノートブックや手書きのペン跡には**OneNote**を使い続けましょう。**NoteCraft**には独立したMac用インポーターを使ってください。Get版ではノートブックをインポートできませんでした。新しいノートやスケッチには**AFFiNE**を試してみてください。"
+      "h": "ac8dec3ddc0e",
+      "t": "共有ノートブックやペン入力を使うなら**OneNote**を継続してください。\n**NoteCraft**には別のMac用インポーターを使用してください。Get版ではノートブックを読み込めませんでした。\n新しいメモやスケッチには**AFFiNE**を試してみてください。"
     },
     "alt:onenote:overview": {
       "h": "71766fd668ce",
@@ -129,12 +129,12 @@
       "t": "NoteCraft で、サンプルの「Harbor Notes」と「Weather Notes」のページを切り替える様子。"
     },
     "alt:onenote:app:notecraft.slides[2].alt": {
-      "h": "507bac0d8036",
-      "t": "NoteCraft の Heceta Head のノート。1行のテキストの下に灯台の写真があります。写真を右下にドラッグしてから、元の位置に戻します。"
+      "h": "7582296271e2",
+      "t": "NoteCraft で Spring Workshop ページを編集している様子。"
     },
     "alt:onenote:app:notecraft.slides[2].clip.alt": {
-      "h": "507bac0d8036",
-      "t": "NoteCraft の Heceta Head のノート。1行のテキストの下に灯台の写真があります。写真を右下にドラッグしてから、元の位置に戻します。"
+      "h": "7582296271e2",
+      "t": "NoteCraft で Spring Workshop ページを編集している様子。"
     },
     "alt:onenote:app:notecraft.slides[3].alt": {
       "h": "9659fad838c5",

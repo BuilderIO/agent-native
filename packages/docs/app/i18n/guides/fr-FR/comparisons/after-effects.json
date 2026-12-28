@@ -5,8 +5,8 @@
       "t": "**Un graphique hebdomadaire peut réutiliser la même animation.** Un plan d’effets sur mesure demande davantage de contrôle sur chaque calque."
     },
     "alt:after-effects:quickTake": {
-      "h": "2fa7d04d24ee",
-      "t": "Choisissez **HyperFrames** pour des modèles réutilisables ou **EffectCraft** pour des titres exportables en ligne de commande. Gardez **After Effects** pour les fichiers .aep clients et les plug-ins."
+      "h": "69a5cf6e3b85",
+      "t": "Optez pour **HyperFrames** pour des modèles réutilisables.\nUtilisez **EffectCraft** pour des titres exportables en ligne de commande.\nGardez **After Effects** pour les fichiers .aep clients et les plug-ins."
     },
     "alt:after-effects:overview": {
       "h": "780c082899bc",
@@ -657,12 +657,12 @@
       "t": "Nous avons construit les trois mêmes scènes muettes de 12 secondes pour chaque application : de nombreux rectangles colorés en mouvement, trois titres qui apparaissent en fondu et deux images avec un clip vidéo. Chaque application a enregistré une vidéo ProRes 422 HQ de 300 images en 1920 × 1080 à 25 images par seconde, sur le même Mac avec puce M4, 16 Go de mémoire et macOS 27.2. Nous avons utilisé l’outil en ligne de commande de HyperFrames 0.10.42 et la version web d’EffectCraft 0.26.0 dans Chrome 159.0.8154.113. Le temps d’EffectCraft commence au clic sur Render, celui de HyperFrames au lancement de la commande de rendu. Les deux s’arrêtent quand le fichier vidéo est complet. Nous avons alterné l’application lancée en premier, en commençant par EffectCraft. Ces notes ne portent que sur le rendu, pas sur l’aperçu ni le montage. La note d’EffectCraft face à After Effects vient du test séparé. Sur d’autres scènes, sous Linux avec une carte graphique NVIDIA L4, EffectCraft était plus rapide."
     },
     "alt:after-effects:app:effectcraft.slides[3].alt": {
-      "h": "95daf58e058b",
-      "t": "La vue graphique d’EffectCraft sous la timeline, avec les poignées de vélocité sur une courbe."
+      "h": "7f7cc23d213d",
+      "t": "Modification d’une courbe dans la vue graphique d’EffectCraft."
     },
     "alt:after-effects:app:effectcraft.slides[3].clip.alt": {
-      "h": "95daf58e058b",
-      "t": "La vue graphique d’EffectCraft sous la timeline, avec les poignées de vélocité sur une courbe."
+      "h": "7f7cc23d213d",
+      "t": "Modification d’une courbe dans la vue graphique d’EffectCraft."
     },
     "orig:after-effects:ch[0].fit": {
       "h": "8932a3f505ba",

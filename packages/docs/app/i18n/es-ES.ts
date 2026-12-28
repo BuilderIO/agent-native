@@ -1080,7 +1080,7 @@ const esES = {
       "cadcraft-group-circles":
         "Compara los círculos sueltos por diámetro y copia las coordenadas de sus centros por capa.",
       "filmcraft-copy-chapters":
-        "Previsualiza los marcadores de la línea de tiempo como capítulos de YouTube y copia las marcas de tiempo.",
+        "Copia las marcas de tiempo de capítulos desde tus marcadores para un vídeo de YouTube.",
       "filmcraft-zoom-clicks":
         "Convierte los clics grabados en fotogramas clave de zoom editables en un clip de vídeo.",
       "zed-test-screenshot":
@@ -1140,7 +1140,7 @@ const esES = {
       "presenton-comments": "Pide a @Claude que mejore una diapositiva.",
       "presenton-flag-overflow": "Ve a las diapositivas con texto recortado.",
       "pireel-import-captions":
-        "Importa un SRT como subtítulos editables en la línea de tiempo.",
+        "Haz clic en Import SRT y elige tu archivo .srt para añadir subtítulos editables a la línea de tiempo.",
       "pireel-correct-all":
         "Reemplaza el texto repetido dentro de cada subtítulo sin alterar los tiempos.",
       "musescore-find-parallels":
@@ -1353,7 +1353,7 @@ const esES = {
       "dbeaver-copy-mermaid":
         "Pega directamente en un README un diagrama editable de las relaciones de la base de datos.",
       "ghostty-toggle-tabs":
-        "Salta directamente entre registros y un shell aunque haya seis pestañas más entre medias.",
+        "Pulsa Command+B para alternar entre Shell y Logs. La demostración usa salida ficticia.",
       "zed-compare-syntax":
         "Encuentra la única expresión que ha cambiado en un archivo lleno de cambios de formato.",
       "zed-open-workspace":

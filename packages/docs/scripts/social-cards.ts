@@ -47,7 +47,7 @@ const shareShots: Partial<Record<string, string>> = {
   deckcraft: "apps/deckcraft-clip.webp",
   designcraft: "guides/designcraft/designcraft-text-wrap-clip.webp",
   effectcraft: "guides/after-effects/effectcraft-graph.webp",
-  figcraft: "guides/figcraft/figcraft-cards-clip.webp",
+  figcraft: "guides/figcraft/figcraft-share-still.png",
   filmcraft: "guides/filmcraft/filmcraft-desktop-clip.webp",
   gridcraft: "apps/gridcraft-clip.webp",
   jsoncrack: "apps/jsoncrack-clip.webp",

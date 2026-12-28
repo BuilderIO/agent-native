@@ -225,8 +225,8 @@
       "t": "Brave의 자체 시작 페이지에는 광고가 계속 표시될 수 있습니다."
     },
     "rev:brave:story:can-it-block-ads-without-any-setup.b[2].img[0].alt": {
-      "h": "8d8b2c6a7a82",
-      "t": "로컬 일정 페이지 위에 Shields 패널이 열려 있는 Brave, Shields가 켜져 있고 트래커 5개, 광고 등이 차단된 모습과 확장된 고급 옵션을 보여 줍니다"
+      "h": "14a8395c5b4c",
+      "t": "NASA 페이지의 Webb 우주망원경 Cosmic Cliffs 위에 열린 Brave Shields로, 추적기와 광고 등 4개 항목이 차단된 상태가 표시됩니다."
     },
     "rev:brave:story:can-it-block-ads-without-any-setup.b[2].img[0].detail": {
       "h": "106bd5433860",
@@ -281,8 +281,8 @@
       "t": "**브라우저 자체에는 광고가 계속 표시될 수 있습니다.** 한 사용자는 시작 페이지 광고 때문에 Brave를 떠났습니다."
     },
     "rev:brave:story:can-i-turn-off-the-crypto-and-the-sponsored-ads.b[3].img[0].alt": {
-      "h": "be21f54dcef8",
-      "t": "단색 배경과 검색창이 있는 Brave 시작 페이지입니다. 아래 통계에는 차단된 추적기와 광고가 0개로 표시되고, Rewards 패널에는 직접 시작하기 전까지 비활성 상태인 보상이 표시됩니다"
+      "h": "74b79a55e9a6",
+      "t": "차단된 추적기와 광고 수가 표시되는 Brave의 새 탭 페이지."
     },
     "rev:brave:story:can-i-turn-off-the-crypto-and-the-sponsored-ads.b[3].img[0].detail": {
       "h": "d0b3b9edd263",

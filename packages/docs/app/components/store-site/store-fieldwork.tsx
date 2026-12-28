@@ -17,6 +17,7 @@ import {
   taskTimes,
 } from "./store-performance-reading";
 import type { FeatureGrid } from "./store-photo-report-data";
+import { PictureCredit } from "./store-picture-credit";
 
 export type Trial = {
   /** Keep all participants together even when the page compares a subset. */
@@ -853,6 +854,27 @@ export function ApartGrades({ trial }: { trial: Trial }) {
   );
 }
 
+// App-specific pictures already appear in the app galleries.
+export function TrialPictures({ trial }: { trial: Trial }) {
+  return trial.images
+    .filter((image) => !image.app && image.caption)
+    .map((image) => (
+      <figure key={image.src} className="m-0 space-y-2">
+        <a href={image.src}>
+          <img
+            loading="lazy"
+            decoding="async"
+            className="w-full rounded-lg"
+            src={image.src}
+            alt={image.alt}
+          />
+        </a>
+        <figcaption className="text-sm text-[var(--b-text-secondary)]">
+          {image.caption} <PictureCredit src={image.src} />
+        </figcaption>
+      </figure>
+    ));
+}
 export function WorkflowTrial({
   id = "performance",
   score,
@@ -1008,6 +1030,7 @@ export function WorkflowTrial({
         <p className="text-sm text-[var(--b-text-secondary)]">{copy.extra}</p>
       )}
       {observations}
+      <TrialPictures trial={trial} />
       {singleApp && missing.length > 0 && (
         <p className="text-sm text-[var(--b-text-secondary)]">{scope}</p>
       )}

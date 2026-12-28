@@ -208,17 +208,13 @@
       "h": "b634a02b1643",
       "t": "**Selecciona una capa en FigCraft para ver su tamaño y copiar su CSS.**"
     },
-    "rev:figcraft:story:developer-handoff.b[1].t[0]": {
+    "rev:figcraft:story:developer-handoff.b[2].t[0]": {
       "h": "4a212e5d1ca3",
       "t": "El modo Dev de Figma muestra las medidas y el código junto al diseño para los compañeros con una licencia Dev o Full. FigCraft es gratis, pero su exportación a Figma omite las medidas y las notas para desarrolladores, así que tendrá que enviarlas aparte."
     },
-    "rev:figcraft:story:developer-handoff.b[2].t[0]": {
+    "rev:figcraft:story:developer-handoff.b[3].t[0]": {
       "h": "39242f35f1f9",
       "t": "**Ambas admiten MCP, que permite a un asistente de programación con IA leer un diseño.** El servidor de Figma puede conectar los diseños con componentes de su base de código mediante Code Connect."
-    },
-    "rev:figcraft:story:developer-handoff.b[3].t[0]": {
-      "h": "3293d4be8042",
-      "t": "FigCraft necesita una configuración de MCP aparte para inspeccionar capas y hacer capturas de pantalla."
     },
     "rev:figcraft:story:clickable-prototype.heading": {
       "h": "356a369d6429",
@@ -489,12 +485,56 @@
       "t": ". No los hemos probado."
     },
     "rev:figcraft:slides[0].alt": {
-      "h": "0872cc2da6cf",
-      "t": "Seis tarjetas de viaje se reorganizan en menos columnas a medida que la página se estrecha en FigCraft."
+      "h": "ec3d0e672baf",
+      "t": "Editando la pantalla de una app de senderismo en FigCraft con una foto de ruta y un botón Start hike."
     },
     "rev:figcraft:slides[0].clip.alt": {
-      "h": "0872cc2da6cf",
-      "t": "Seis tarjetas de viaje se reorganizan en menos columnas a medida que la página se estrecha en FigCraft."
+      "h": "ec3d0e672baf",
+      "t": "Editando la pantalla de una app de senderismo en FigCraft con una foto de ruta y un botón Start hike."
+    },
+    "rev:figcraft:slides[1].alt": {
+      "h": "0219ba218837",
+      "t": "Ajustando el diseño de las tarjetas de rutas de una app de senderismo en FigCraft."
+    },
+    "rev:figcraft:slides[1].clip.alt": {
+      "h": "0219ba218837",
+      "t": "Ajustando el diseño de las tarjetas de rutas de una app de senderismo en FigCraft."
+    },
+    "rev:figcraft:slides[2].alt": {
+      "h": "f79485ffdcb7",
+      "t": "Cambiando el radio de las esquinas de una tarjeta de ruta en FigCraft."
+    },
+    "rev:figcraft:slides[2].clip.alt": {
+      "h": "f79485ffdcb7",
+      "t": "Cambiando el radio de las esquinas de una tarjeta de ruta en FigCraft."
+    },
+    "rev:figcraft:story:change-every-button.clip.alt": {
+      "h": "2dd50fdbd4af",
+      "t": "Cambiar el color del botón principal actualiza sus copias vinculadas en la app de senderismo."
+    },
+    "rev:figcraft:story:clickable-prototype.clip.alt": {
+      "h": "ecefa01ef542",
+      "t": "Reproduciendo el prototipo de la app de senderismo en FigCraft."
+    },
+    "rev:figcraft:story:developer-handoff.b[4].t[0]": {
+      "h": "3293d4be8042",
+      "t": "FigCraft necesita una configuración de MCP aparte para inspeccionar capas y hacer capturas de pantalla."
+    },
+    "rev:figcraft:story:developer-handoff.b[1].img[0].alt": {
+      "h": "407f26ccb911",
+      "t": "El botón Start hike seleccionado en la app de senderismo."
+    },
+    "rev:figcraft:story:developer-handoff.b[1].img[0].detail": {
+      "h": "053f8cfe2a5f",
+      "t": "FigCraft"
+    },
+    "rev:figcraft:story:developer-handoff.b[1].img[1].alt": {
+      "h": "5a3e3437518a",
+      "t": "El botón Start hike mide 353 píxeles de ancho y 52 de alto, con esquinas de 16 píxeles."
+    },
+    "rev:figcraft:story:developer-handoff.b[1].img[1].detail": {
+      "h": "053f8cfe2a5f",
+      "t": "FigCraft"
     }
   }
 }

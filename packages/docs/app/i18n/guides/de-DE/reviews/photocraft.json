@@ -721,12 +721,12 @@
       "t": "In der Version, die Sie hier installieren, sah ein schneller Strich mit der Maus glatt aus, aber **das Ändern der Pinselgröße oder Härte änderte die Linie nicht**."
     },
     "rev:photocraft:story:brush-strokes.clip.alt": {
-      "h": "be818efaafa0",
-      "t": "Der PhotoCraft-Webeditor auf einer leeren weißen Zeichenfläche mit ausgewähltem Pinselwerkzeug, bei dem ein Ziehen über die Zeichenfläche eine glatte schwarze S-Kurve malt und das Histogramm aktualisiert, und Undo die Zeichenfläche dann wieder leert"
+      "h": "6db52bff5e06",
+      "t": "Pinselstriche über ein Küstenleuchtturm-Foto im Standard-Arbeitsbereich von PhotoCraft malen."
     },
     "rev:photocraft:story:removing-objects.clip.alt": {
-      "h": "f8c755c8441d",
-      "t": "PhotoCraft Web-Editor mit einem synthetischen Himmelsfoto, bei dem der Fleckreparaturpinsel einen kleinen dunklen Staubfleck aus dem offenen Himmel entfernt und ein Rückgängigmachen das Originalbild mit dem Fleck wiederherstellt"
+      "h": "f0d5796d1b97",
+      "t": "Einen Rettungsring mit dem Reparaturwerkzeug von PhotoCraft im Standard-Arbeitsbereich aus dem Strandsand entfernen."
     },
     "rev:photocraft:compat.warning": {
       "h": "28e51189ed61",

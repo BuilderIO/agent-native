@@ -5,8 +5,8 @@
       "t": "**Changer d’outil d’analyse peut impliquer de reconstruire vos tableaux de bord.** Repartir de zéro vous laisse plus de liberté pour choisir quoi suivre."
     },
     "alt:amplitude:quickTake": {
-      "h": "90138f5fe643",
-      "t": "Gardez **Amplitude** pour vos graphiques et cohortes existants. Choisissez **PostHog** pour les feature flags et le suivi d’erreurs, ou hébergez **Umami** vous-même pour les tunnels et replays sans facturation par événement."
+      "h": "9b6769ade5af",
+      "t": "Gardez **Amplitude** pour vos graphiques et cohortes existants.\nChoisissez **PostHog** pour les feature flags et le suivi des erreurs.\nHébergez **Umami** vous-même pour les entonnoirs et replays sans facturation par événement."
     },
     "alt:amplitude:overview": {
       "h": "b9ef890b0e20",

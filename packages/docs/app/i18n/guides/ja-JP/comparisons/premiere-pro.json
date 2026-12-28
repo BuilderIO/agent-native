@@ -5,8 +5,8 @@
       "t": "**カット編集を始める前に、クライアントがどの形式での納品を求めているか確認しましょう。** 完成動画の納品であれば、編集可能なPremiereプロジェクトより選択肢が広がります。"
     },
     "alt:premiere-pro:quickTake": {
-      "h": "d07690d70aa5",
-      "t": "プロジェクトファイルの受け渡しには**Premiere Pro**を使い続けましょう。インタビューの色調整には**Kdenlive**、動画として納品するシンプルなカット編集には**Shotcut**を選びます。"
+      "h": "7902f0eae09c",
+      "t": "プロジェクトの受け渡しがあるなら**Premiere Pro**を継続してください。\nインタビュー映像のカラーグレーディングには**Kdenlive**を選びましょう。\n動画として納品するシンプルなカット編集には**Shotcut**を試してみてください。"
     },
     "alt:premiere-pro:overview": {
       "h": "619baea61f35",
@@ -991,6 +991,30 @@
     "alt:premiere-pro:app:filmcraft.rev.bad[3]": {
       "h": "ec8351968a80",
       "t": "**4K 作業中に停止することがあります。** FilmCraft は 4K クリップで2回停止し、そのうち1回は書き出しの最後でした。"
+    },
+    "cmp:premiere-pro:add[0].scope": {
+      "h": "6579396a856b",
+      "t": "4つの作業の中央値 · 2026年12月28日"
+    },
+    "cmp:premiere-pro:add[0].metric": {
+      "h": "d161345c3e5e",
+      "t": "Mac上のDaVinci Resolveと4つの無料エディタ"
+    },
+    "cmp:premiere-pro:add[0].summary": {
+      "h": "71e9f0bac6fb",
+      "t": "**素材の読み込みと編集内の移動はDaVinci Resolveが最速でした。** Concatはほかよりずっと早くプロジェクトを開き、書き出しはResolveとほぼ同時に終わりました。FilmCraftのWeb版は書き出しに約3分かかりました。Premiere Pro、Final Cut Pro、CapCutはこのテストの対象外です。"
+    },
+    "cmp:premiere-pro:add[0].method": {
+      "h": "2a4e098c5e40",
+      "t": "2026年12月28日 · Mac版のDaVinci Resolve 21.2.2無料版、Shotcut 26.11.15、Kdenlive 26.12.0、Concat 0.2.14と、Desktop 0.2.2425のGetビルドによるFilmCraft Web版（Chrome 159.0.8154.113）をテストしました。すべてM2チップ、メモリ16GB、macOS 26.6.2のMac 1台で実行しました。読み込みは5回、ほかの作業は3回行い、中央の時間を採用します。Concatのファイルウインドウに問題が起きたため、読み込みの2回目は5つのアプリすべてでやり直しました。最初の試行を使うと、FilmCraftの読み込み時間の中央値は2.27秒ではなく2.02秒になります。作業の指定は44.1kHzの音声でしたが、Resolve、Concat、FilmCraftは48kHzで書き出しました。書き出し時間はそのまま採用しています。Resolveの移動は目標から5フレーム以内でした。ほかのアプリでは確認していません。Premiere Pro、Final Cut Pro、CapCutはこのテストの対象外で、これらの時間は評価に影響しません。"
+    },
+    "cmp:premiere-pro:add[0].img[0].alt": {
+      "h": "f7824d7ffc76",
+      "t": "北極圏ノルウェーのタイムラインと、滝の上に重ねた2行のタイトルを表示している DaVinci Resolve。"
+    },
+    "cmp:premiere-pro:add[0].img[0].cap": {
+      "h": "80a4617a2194",
+      "t": "同じ編集を施した DaVinci Resolve 21.2.2。ただしディゾルブではなくストレートカットを使い、オープニングやエンディングのタイトルはなく（滝の2行タイトルのみ）、色調はおおまかに合わせただけです。"
     }
   }
 }

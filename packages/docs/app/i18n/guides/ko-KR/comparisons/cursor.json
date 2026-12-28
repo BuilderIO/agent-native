@@ -5,8 +5,8 @@
       "t": "**에디터가 직접 계획하고 코드를 수정하길 원하시나요, 아니면 이미 마음에 드는 코딩 에이전트가 있나요?**"
     },
     "alt:cursor:quickTake": {
-      "h": "c33a92a63742",
-      "t": "Tab 자동 완성, 편집 가능한 계획, 체크포인트가 필요하면 **Cursor**를 선택하세요. Claude Code나 Codex와 함께 **Zed**를 써 보세요. 사용 중인 확장 프로그램이 Open VSX에 있다면 익숙한 레이아웃의 **VS Code (OSS)**를 고르세요."
+      "h": "1574c8eac8d6",
+      "t": "Tab 자동 완성, 편집 가능한 플랜, 체크포인트에는 **Cursor**를 선택하세요.\nClaude Code나 Codex와 함께 **Zed**를 써보세요.\n확장 프로그램이 Open VSX에 있고 익숙한 레이아웃을 원한다면 **VS Code (OSS)**를 고르세요."
     },
     "alt:cursor:overview": {
       "h": "53955bbbc502",

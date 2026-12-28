@@ -1078,7 +1078,7 @@ const ptBR = {
       "cadcraft-group-circles":
         "Compare os círculos avulsos por diâmetro e copie as coordenadas dos centros por camada.",
       "filmcraft-copy-chapters":
-        "Visualize os marcadores da linha do tempo como capítulos do YouTube e copie os tempos.",
+        "Copie os marcadores de tempo de capítulos a partir das suas marcas para um vídeo do YouTube.",
       "filmcraft-zoom-clicks":
         "Transforme cliques gravados em quadros-chave de zoom editáveis em um clipe de vídeo.",
       "zed-test-screenshot":
@@ -1138,7 +1138,7 @@ const ptBR = {
       "presenton-comments": "Peça ao @Claude para refinar um slide.",
       "presenton-flag-overflow": "Vá para os slides com texto cortado.",
       "pireel-import-captions":
-        "Importe um SRT como legendas editáveis na linha do tempo.",
+        "Clique em Import SRT e escolha seu arquivo .srt para adicionar legendas editáveis à linha do tempo.",
       "pireel-correct-all":
         "Substitua o texto repetido dentro de cada legenda sem alterar os tempos.",
       "musescore-find-parallels":
@@ -1349,7 +1349,7 @@ const ptBR = {
       "dbeaver-copy-mermaid":
         "Cole direto em um README um diagrama editável dos relacionamentos do banco de dados.",
       "ghostty-toggle-tabs":
-        "Alterne direto entre logs e um shell, mesmo com outras seis guias entre eles.",
+        "Pressione Command+B para alternar entre Shell e Logs. A demonstração usa saída fictícia.",
       "zed-compare-syntax":
         "Veja a única expressão alterada em um arquivo cheio de edições de formatação.",
       "zed-open-workspace":

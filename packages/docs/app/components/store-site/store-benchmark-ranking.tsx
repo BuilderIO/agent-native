@@ -269,7 +269,7 @@ export function Ranking({
                 <BarLink
                   key={r.id}
                   item={r}
-                  className="relative flex min-w-0 items-center gap-2 py-2 pe-16 hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-2 md:max-w-32 md:flex-1 md:flex-col md:gap-0 md:p-0 md:pt-6"
+                  className="relative no-underline! flex min-w-0 items-center gap-2 py-2 pe-16 hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-2 md:max-w-32 md:flex-1 md:flex-col md:gap-0 md:p-0 md:pt-6"
                 >
                   <span className="flex w-28 shrink-0 items-center gap-2 md:order-last md:mt-3 md:w-full md:flex-col md:gap-1">
                     <AppIcon app={r.icon} size={22} />
@@ -456,7 +456,7 @@ export function Ranking({
         </div>
       )}
       {about.length > 0 && (
-        <GuideQuestion question={text.about}>
+        <GuideQuestion compact question={text.about}>
           <div className="space-y-3 pb-6">
             {about.map((line) => (
               <p
@@ -617,10 +617,7 @@ function Row({
   hidden: boolean;
 }) {
   return (
-    <tr
-      hidden={hidden}
-      className="group relative hover:bg-black/5 dark:hover:bg-white/5"
-    >
+    <tr hidden={hidden} className="group relative">
       <td className={box + " pe-3 lg:ps-3 " + muted}>
         {overall == null ? (
           (r.rank ?? (r.testing ? null : "—"))
@@ -636,7 +633,7 @@ function Row({
       <th scope="row" className={box + " text-start font-medium"}>
         <a
           href={r.href}
-          className="flex min-w-0 items-center gap-3 after:absolute after:inset-0 focus-visible:after:outline-2 focus-visible:after:outline-offset-2"
+          className="flex min-w-0 items-center gap-3 no-underline! rounded hover:bg-black/5 dark:hover:bg-white/5 focus-visible:outline-2"
         >
           <AppIcon app={r.icon} size={28} />
           <span className="min-w-0 [overflow-wrap:anywhere]">
@@ -656,7 +653,15 @@ function Row({
         {r.score === null ? (
           <span className={fine}>{text.noScore}</span>
         ) : (
-          <Grade value={r.score} />
+          <a
+            href={r.href}
+            className="inline-flex rounded no-underline! hover:bg-black/5 dark:hover:bg-white/5 focus-visible:outline-2"
+            aria-label={
+              r.app + " " + text.overall.replace("{{n}}", display(r.score))
+            }
+          >
+            <Grade value={r.score} />
+          </a>
         )}
         {!r.complete && (
           <span className="sr-only">
@@ -688,7 +693,7 @@ function Row({
                 navigateOnTouch
                 go={text.open}
                 side="bottom"
-                className="relative z-10 inline-flex rounded"
+                className="relative z-10 inline-flex rounded hover:bg-black/5 dark:hover:bg-white/5 focus-visible:outline-2"
                 panel={<p className={"m-0 text-sm " + muted}>{explanation}</p>}
               >
                 {grade}

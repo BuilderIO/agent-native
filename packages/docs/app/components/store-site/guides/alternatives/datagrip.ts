@@ -6,7 +6,7 @@ export const datagripAlternatives: AlternativesGuide = {
   slug: "datagrip",
   lead: "**Do you mostly browse and export data, or change the structure of the database?** A column rename can break saved queries.",
   quickTake:
-    "Choose **DataGrip** to preview renames and generate schema scripts. **DBeaver** connects to many database types for free. **DbGate** handles MongoDB and exports CSV or JSON.",
+    "Choose **DataGrip** to preview renames and generate schema scripts.\n**DBeaver** connects to many database types for free.\n**DbGate** handles MongoDB and exports CSV or JSON.",
   overview:
     "DBeaver covers the widest range of databases and shows the SQL behind an edit before you save it. DbGate includes MongoDB for free and writes a join from the links between tables.",
   original: {

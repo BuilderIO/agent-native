@@ -5,8 +5,8 @@
       "t": "**¿Quieres que el editor planifique y haga los cambios, o ya tienes un agente de programación que te gusta?**"
     },
     "alt:cursor:quickTake": {
-      "h": "c33a92a63742",
-      "t": "Elige **Cursor** para autocompletado con Tab, planes editables y puntos de control. Prueba **Zed** con Claude Code o Codex. Elige **VS Code (OSS)** para un diseño familiar si tus extensiones están en Open VSX."
+      "h": "1574c8eac8d6",
+      "t": "Elige **Cursor** por autocompletado con Tab, planes editables y puntos de control.\nPrueba **Zed** con Claude Code o Codex.\nEscoge **VS Code (OSS)** para una interfaz familiar si tus extensiones están en Open VSX."
     },
     "alt:cursor:overview": {
       "h": "53955bbbc502",

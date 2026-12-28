@@ -1,7 +1,17 @@
 import assert from "node:assert/strict";
+import * as NodeFSP from "node:fs/promises";
+import * as NodeOS from "node:os";
+import * as NodePath from "node:path";
 import { test } from "node:test";
+import * as NodeURL from "node:url";
 
 import { svgeditMods } from "../desktop/localWeb/svgeditMods.ts";
+import {
+  NATIVE_BROWSER_MANIFESTS,
+  ZEN_UNAVAILABLE_EXTENSION_MOD_MESSAGE,
+  resolveBrowserToolsSourceDir,
+  syncBrowserToolsExtension,
+} from "../desktop/NativeBrowserSupport.ts";
 import { createSourceModReader } from "../desktop/SourceModPackage.ts";
 import { createStoreCatalog } from "../desktop/store/catalog.ts";
 import { createRuntimeMods } from "../desktop/store/runtimeMods.ts";
@@ -94,4 +104,183 @@ test("SVG-Edit mods mount main-menu entries with elix-menu-item instead of se-me
   );
   assert.ok(selectPaint?.script?.includes("an_tool_select_matching_paint"));
   assert.ok(selectPaint?.script?.includes("an-select-matching-paint"));
+});
+
+test("resolveBrowserToolsSourceDir finds packaged editor-mods/browser-tools and stages Brave extension", async () => {
+  const tmp = await NodeFSP.mkdtemp(
+    NodePath.join(NodeOS.tmpdir(), "an-browser-tools-packaged-"),
+  );
+  try {
+    const repoBrowserTools = NodePath.resolve(
+      NodePath.dirname(NodeURL.fileURLToPath(import.meta.url)),
+      "../../../mods/browser-tools",
+    );
+    const fakeResources = NodePath.join(tmp, "Resources");
+    const packagedDir = NodePath.join(
+      fakeResources,
+      "editor-mods",
+      "browser-tools",
+    );
+    const emptyModuleDir = NodePath.join(tmp, "app", "dist");
+    const profileDir = NodePath.join(tmp, "profile");
+    await NodeFSP.mkdir(emptyModuleDir, { recursive: true });
+    await NodeFSP.cp(repoBrowserTools, packagedDir, { recursive: true });
+
+    assert.equal(
+      resolveBrowserToolsSourceDir({
+        moduleDir: emptyModuleDir,
+        resourcesPath: fakeResources,
+      }),
+      packagedDir,
+    );
+
+    await syncBrowserToolsExtension(
+      profileDir,
+      "chromium",
+      new Set(["ask-my-tabs"]),
+      { moduleDir: emptyModuleDir, resourcesPath: fakeResources },
+    );
+    const stagedDir = NodePath.join(profileDir, "extensions", "browser-tools");
+    const manifest = JSON.parse(
+      await NodeFSP.readFile(NodePath.join(stagedDir, "manifest.json"), "utf8"),
+    );
+    assert.equal(manifest.manifest_version, 3);
+    assert.equal(manifest.name, "Agent-Native for Brave");
+    assert.ok(await NodeFSP.stat(NodePath.join(stagedDir, "ask.js")));
+    assert.ok(
+      await NodeFSP.stat(NodePath.join(stagedDir, "icons", "icon-128.png")),
+    );
+
+    const launch = NATIVE_BROWSER_MANIFESTS.brave.buildLaunch(
+      profileDir,
+      {},
+      undefined,
+      new Set(["ask-my-tabs"]),
+    );
+    assert.ok(launch.args.includes(`--load-extension=${stagedDir}`));
+  } finally {
+    await NodeFSP.rm(tmp, { recursive: true, force: true });
+  }
+});
+
+test("syncBrowserToolsExtension fails clearly when source folder or listed file is missing, while disabling still works", async () => {
+  const tmp = await NodeFSP.mkdtemp(
+    NodePath.join(NodeOS.tmpdir(), "an-browser-tools-missing-"),
+  );
+  try {
+    const repoBrowserTools = NodePath.resolve(
+      NodePath.dirname(NodeURL.fileURLToPath(import.meta.url)),
+      "../../../mods/browser-tools",
+    );
+    const emptyModuleDir = NodePath.join(tmp, "app", "dist");
+    const emptyResources = NodePath.join(tmp, "EmptyResources");
+    const profileDir = NodePath.join(tmp, "profile");
+    await NodeFSP.mkdir(emptyModuleDir, { recursive: true });
+    await NodeFSP.mkdir(emptyResources, { recursive: true });
+
+    assert.equal(
+      resolveBrowserToolsSourceDir({
+        moduleDir: emptyModuleDir,
+        resourcesPath: emptyResources,
+      }),
+      null,
+    );
+    await assert.rejects(
+      syncBrowserToolsExtension(
+        profileDir,
+        "chromium",
+        new Set(["ask-my-tabs"]),
+        { moduleDir: emptyModuleDir, resourcesPath: emptyResources },
+      ),
+      /Could not find the bundled browser extension files/,
+    );
+
+    const brokenResources = NodePath.join(tmp, "BrokenResources");
+    const brokenDir = NodePath.join(
+      brokenResources,
+      "editor-mods",
+      "browser-tools",
+    );
+    await NodeFSP.cp(repoBrowserTools, brokenDir, { recursive: true });
+    await NodeFSP.rm(NodePath.join(brokenDir, "ask.js"));
+    await assert.rejects(
+      syncBrowserToolsExtension(
+        profileDir,
+        "chromium",
+        new Set(["ask-my-tabs"]),
+        { moduleDir: emptyModuleDir, resourcesPath: brokenResources },
+      ),
+      /missing required file: ask\.js/,
+    );
+    const stagedDir = NodePath.join(profileDir, "extensions", "browser-tools");
+    await assert.rejects(NodeFSP.stat(stagedDir));
+
+    await NodeFSP.mkdir(stagedDir, { recursive: true });
+    await NodeFSP.writeFile(
+      NodePath.join(stagedDir, "manifest.json"),
+      "{}",
+      "utf8",
+    );
+    await syncBrowserToolsExtension(profileDir, "chromium", new Set(), {
+      moduleDir: emptyModuleDir,
+      resourcesPath: emptyResources,
+    });
+    await assert.rejects(NodeFSP.stat(stagedDir));
+  } finally {
+    await NodeFSP.rm(tmp, { recursive: true, force: true });
+  }
+});
+
+test("Zen refuses add-on mods, keeps preference-only mods working, and cleans up previously enabled add-on state", async () => {
+  const tmp = await NodeFSP.mkdtemp(
+    NodePath.join(NodeOS.tmpdir(), "an-zen-mods-"),
+  );
+  try {
+    const profileDir = NodePath.join(tmp, "zen", "profile");
+    const zen = NATIVE_BROWSER_MANIFESTS.zen;
+    const unavailableIds = [
+      "agent-split-view",
+      "ask-my-tabs",
+      "website-redesign",
+      "tab-cleanup",
+      "smart-history",
+      "snooze-tabs",
+      "link-scrolling",
+    ];
+    for (const modId of unavailableIds) {
+      const spec = zen.mods.find((mod) => mod.id === modId);
+      assert.equal(spec?.unavailable, ZEN_UNAVAILABLE_EXTENSION_MOD_MESSAGE);
+      await assert.rejects(
+        zen.syncProfile(profileDir, new Set([modId]), { enabledMods: [] }),
+        new RegExp(ZEN_UNAVAILABLE_EXTENSION_MOD_MESSAGE.replace(".", "\\.")),
+      );
+    }
+
+    const prefsOnly = zen.mods.find((mod) => mod.id === "compact-sidebar");
+    assert.equal(prefsOnly?.unavailable, undefined);
+    const synced = await zen.syncProfile(
+      profileDir,
+      new Set(["compact-sidebar"]),
+      { enabledMods: ["compact-sidebar"] },
+    );
+    const userJs = await NodeFSP.readFile(
+      NodePath.join(profileDir, "zen-profile", "user.js"),
+      "utf8",
+    );
+    assert.ok(userJs.includes('"zen.view.compact.enable-at-startup", true'));
+
+    const stagedDir = NodePath.join(profileDir, "extensions", "browser-tools");
+    await NodeFSP.mkdir(stagedDir, { recursive: true });
+    await NodeFSP.writeFile(
+      NodePath.join(stagedDir, "manifest.json"),
+      "{}",
+      "utf8",
+    );
+    const cleaned = await zen.cleanupProfile?.(profileDir, synced);
+    assert.deepEqual(cleaned?.errors, []);
+    assert.deepEqual(cleaned?.state.enabledMods, []);
+    await assert.rejects(NodeFSP.stat(stagedDir));
+  } finally {
+    await NodeFSP.rm(tmp, { recursive: true, force: true });
+  }
 });

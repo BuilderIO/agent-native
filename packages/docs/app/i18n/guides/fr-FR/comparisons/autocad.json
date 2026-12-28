@@ -5,8 +5,8 @@
       "t": "**Vous pouvez garder le dessin et perdre quand même des parties des feuilles à imprimer.** Que recevra votre client si vous quittez AutoCAD ?"
     },
     "alt:autocad:quickTake": {
-      "h": "bf02403a0f24",
-      "t": "Utilisez **CADCraft** pour des plans DXF livrés en PDF. Il est encore en pré-alpha. Gardez **AutoCAD** si un client a besoin de récupérer un dessin modifiable."
+      "h": "086e5938ae54",
+      "t": "Utilisez **CADCraft** pour des plans DXF à livrer en PDF. Il est encore en pré-alpha.\nGardez **AutoCAD** si un client a besoin d'un dessin modifiable en retour."
     },
     "alt:autocad:overview": {
       "h": "d018850a2c08",

@@ -5,8 +5,8 @@
       "t": "**Un gráfico semanal puede reutilizar la misma animación.** Un plano de efectos a medida exige más control sobre cada capa."
     },
     "alt:after-effects:quickTake": {
-      "h": "2fa7d04d24ee",
-      "t": "Elige **HyperFrames** para plantillas reutilizables o **EffectCraft** para títulos que puedas exportar desde la línea de comandos. Quédate con **After Effects** para archivos .aep de clientes y plug-ins."
+      "h": "69a5cf6e3b85",
+      "t": "Elige **HyperFrames** para plantillas reutilizables.\nUsa **EffectCraft** para títulos que puedas exportar desde la línea de comandos.\nQuédate con **After Effects** para archivos .aep de clientes y plugins."
     },
     "alt:after-effects:overview": {
       "h": "780c082899bc",
@@ -657,12 +657,12 @@
       "t": "Creamos las mismas tres escenas mudas de 12 segundos para cada aplicación: muchos rectángulos de colores en movimiento, tres títulos que aparecen gradualmente y dos imágenes con un clip de vídeo. Cada aplicación guardó un vídeo ProRes 422 HQ de 300 fotogramas a 1920 × 1080 y 25 fotogramas por segundo, en el mismo Mac con chip M4, 16 GB de memoria y macOS 27.2. Usamos la herramienta de línea de comandos de HyperFrames 0.10.42 y la edición web de EffectCraft 0.26.0 en Chrome 159.0.8154.113. El tiempo de EffectCraft empieza al hacer clic en Render, y el de HyperFrames, al iniciarse el comando de renderizado. Ambos terminan cuando el archivo de vídeo está completo. Alternamos qué aplicación iba primero, empezando por EffectCraft. Estas notas solo cubren el renderizado, no la vista previa ni la edición. La nota de EffectCraft frente a After Effects procede de la prueba aparte. Con otras escenas, en Linux con una tarjeta gráfica NVIDIA L4, EffectCraft fue más rápido."
     },
     "alt:after-effects:app:effectcraft.slides[3].alt": {
-      "h": "95daf58e058b",
-      "t": "Vista de gráficos de EffectCraft debajo de la línea de tiempo, con controles de velocidad sobre una curva."
+      "h": "7f7cc23d213d",
+      "t": "Editando una curva en la vista de gráfico de EffectCraft."
     },
     "alt:after-effects:app:effectcraft.slides[3].clip.alt": {
-      "h": "95daf58e058b",
-      "t": "Vista de gráficos de EffectCraft debajo de la línea de tiempo, con controles de velocidad sobre una curva."
+      "h": "7f7cc23d213d",
+      "t": "Editando una curva en la vista de gráfico de EffectCraft."
     },
     "orig:after-effects:ch[0].fit": {
       "h": "8932a3f505ba",

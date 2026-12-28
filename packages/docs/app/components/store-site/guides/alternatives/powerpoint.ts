@@ -19,7 +19,7 @@ export const powerpointAlternatives: AlternativesGuide = {
   ],
   lead: "**Will your team write the slides together, or do you need an existing presentation to play exactly as rehearsed?**",
   quickTake:
-    "Use **PowerPoint on the web** for free basic edits, **Google Slides** for collaboration and **DeckCraft** for offline work. Keep desktop **PowerPoint** for video and complex animations.",
+    "Use **PowerPoint on the web** for free basic edits.\nChoose **Google Slides** for collaboration.\nTry **DeckCraft** for offline work.\nKeep desktop **PowerPoint** for video and complex animations.",
   overview:
     "DeckCraft opens and saves PowerPoint files, with the tabs, thumbnails and speaker notes where PowerPoint users expect them. Open Slide suits a new talk, especially if you already use Claude Code or Codex. **Google Slides lets a team edit together in a browser and return a PowerPoint file.**",
   original: {

@@ -5,8 +5,8 @@
       "t": "**Ein Wechsel des Analyse-Tools kann bedeuten, dass du deine Dashboards neu aufbauen musst.** Ein Neustart gibt dir mehr Freiheit bei der Wahl, was du erfassen möchtest."
     },
     "alt:amplitude:quickTake": {
-      "h": "90138f5fe643",
-      "t": "Behalte **Amplitude** für bestehende Diagramme und Kohorten. Wähle **PostHog** für Feature-Flags und Fehlerverfolgung oder hoste **Umami** selbst für Funnels und Replays ohne Gebühren pro Ereignis."
+      "h": "9b6769ade5af",
+      "t": "Bleib bei **Amplitude** für bestehende Diagramme und Kohorten.\nWähle **PostHog** für Feature Flags und Error-Tracking.\nHoste **Umami** selbst für Funnels und Replays ohne Gebühren pro Event."
     },
     "alt:amplitude:overview": {
       "h": "b9ef890b0e20",

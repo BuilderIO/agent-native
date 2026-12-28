@@ -7,7 +7,7 @@ export const finalCutProAlternatives: AlternativesGuide = {
   slug: "final-cut-pro",
   lead: "**Starting a new cut gives you more options than reopening a Final Cut library.** Moving editors also changes how clips stay together.",
   quickTake:
-    "Keep **Final Cut Pro** for existing libraries and connected clips. Use **Kdenlive** for multicamera edits on Windows or Linux and **Shotcut** for single-camera footage with captions.",
+    "Keep **Final Cut Pro** for existing libraries and connected clips.\nUse **Kdenlive** for multicamera edits on Windows or Linux.\nTry **Shotcut** for single-camera footage with captions.",
   overview:
     "Kdenlive suits longer projects and has a multicam tool. Shotcut suits simple single-camera edits, and FilmCraft suits people who like Premiere Pro’s layout. All three use separate tracks, and **we found no match for the way Final Cut Pro keeps titles and music with a shot**.",
   original: {

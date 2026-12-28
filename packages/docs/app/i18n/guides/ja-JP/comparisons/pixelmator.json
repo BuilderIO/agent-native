@@ -5,8 +5,8 @@
       "t": "**どちらの無料エディターも写真をゆがめられます。** どちらもレイヤーを変更するためにPixelmator Proプロジェクトを開き直すことはできません。"
     },
     "alt:pixelmator:quickTake": {
-      "h": "9f707ab76670",
-      "t": "Apple silicon Macでの素早い手直しには**Compositor**を選んでください。WindowsやLinuxでも作業する場合は**PhotoCraft**を試してください。.pxdアーカイブには**Pixelmator Pro**を残します。"
+      "h": "5387cb67f1e0",
+      "t": "AppleシリコンMacでの手早いレタッチには**Compositor**を選びましょう。\nWindowsやLinuxでも作業するなら**PhotoCraft**を試してみてください。\n.pxdアーカイブを扱うなら**Pixelmator Pro**を継続してください。"
     },
     "alt:pixelmator:overview": {
       "h": "1bbcd6d89d08",

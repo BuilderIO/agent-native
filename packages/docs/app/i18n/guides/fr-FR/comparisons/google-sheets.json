@@ -5,8 +5,8 @@
       "t": "**Votre feuille a-t-elle besoin de mises à jour en direct provenant d’autres personnes ou d’autres feuilles ?** Un classeur local peut sembler correct tout en affichant d’anciens résultats."
     },
     "alt:google-sheets:quickTake": {
-      "h": "43afb28d928c",
-      "t": "Gardez **Google Sheets** pour les budgets partagés et IMPORTRANGE. Utilisez **LibreOffice Calc** pour les fichiers Excel locaux. Dans **GridCraft**, vérifiez les résultats des formules après modification."
+      "h": "4001dbab7e59",
+      "t": "Gardez **Google Sheets** pour les budgets partagés et IMPORTRANGE.\nUtilisez **LibreOffice Calc** pour les fichiers Excel locaux.\nDans **GridCraft**, vérifiez le résultat des formules après modification."
     },
     "alt:google-sheets:overview": {
       "h": "a2ccc71a5d70",

@@ -6,8 +6,8 @@
       "t": "Um app de ditado gratuito pode eliminar todos os “hã” e ainda **errar o nome do seu cliente**. Quanto você vai ter que corrigir?"
     },
     "alt:wispr-flow:quickTake": {
-      "h": "17793e11efc8",
-      "t": "Escolha o **Handy** para ditar offline, o **Hex** para ajustar o texto enquanto dita ou o **OpenWhispr** para ditar no iPhone."
+      "h": "6579fa67eb93",
+      "t": "Escolha o **Handy** para ditado offline simples.\nOpte pelo **Hex** para remover vícios de linguagem.\nUse o **OpenWhispr** para ditar no iPhone."
     },
     "alt:wispr-flow:overview": {
       "h": "0a70646269ad",

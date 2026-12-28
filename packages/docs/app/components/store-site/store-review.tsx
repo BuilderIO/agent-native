@@ -2,7 +2,6 @@ import { useOptionalLocale, useT } from "@agent-native/core/client/i18n";
 import { Link } from "react-router";
 
 import type { reviewReport } from "../../lib/store-review.server";
-import { Button } from "../website-redesign/ds/button";
 import { GridInner, PageSection } from "../website-redesign/page-grid";
 import { outsideApp, reviewOriginal, reviewSections } from "./guides";
 import { needsCredit, pictureCredit } from "./guides/picture-credits";
@@ -25,7 +24,6 @@ import { Development } from "./store-development-chart";
 import { EditorLabel } from "./store-editor-label";
 import { EditorPerformance } from "./store-editor-performance";
 import { EditorWindows, heroGrid, heroText } from "./store-editor-windows";
-import { EditorialColumn } from "./store-editorial-column";
 import { appIcon, EvenIcon } from "./store-even-icon";
 import { EvidenceLabels } from "./store-evidence-labels";
 import { PsdFidelity } from "./store-file-fidelity";
@@ -253,6 +251,20 @@ function ReviewContent({
     };
   }
   const products = [own, originalProduct];
+  const switchingFirst = review.id === "t3";
+  const compatibilitySection = compatibility.samples ? (
+    <PsdFidelity
+      solo={compatibility}
+      switching={switching}
+      score={gradeFor("Compatibility")}
+    />
+  ) : (
+    <FileCompatibility
+      {...compatibility}
+      switching={switching}
+      score={gradeFor("Compatibility")}
+    />
+  );
   return (
     <div className="builder-brand-tokens font-[family-name:var(--b-font-sans)] text-[var(--b-text-primary)]">
       <PageSection gridLines="edges" className="overflow-clip!">
@@ -279,9 +291,9 @@ function ReviewContent({
               <div className="flex flex-wrap items-center gap-5">
                 {listed && <StoreActions guide type="app" id={listed.id} />}
                 {outside && (
-                  <Button variant="cta" href={outside.href}>
+                  <a className={sourceLink} href={outside.href}>
                     {outside.action}
-                  </Button>
+                  </a>
                 )}
                 {listed?.source && (
                   <a className={sourceLink} href={listed.source}>
@@ -290,8 +302,11 @@ function ReviewContent({
                 )}
               </div>
             </div>
-            {hero.length > 0 && <EditorWindows windows={hero} />}
+            {hero.length > 0 && (
+              <EditorWindows key={review.id} windows={hero} />
+            )}
           </header>
+          {switchingFirst && compatibilitySection}
           <GradeTable
             matrixLive={Boolean(featureNames)}
             performanceLive={Boolean(timings)}
@@ -323,6 +338,17 @@ function ReviewContent({
             />
           )}
           <SectionNav
+            action={
+              listed && (
+                <StoreActions
+                  guide
+                  type="app"
+                  id={listed.id}
+                  align="end"
+                  hidePublisherLink
+                />
+              )
+            }
             sections={{
               interface: true,
               matrix: locale === "en-US" || Boolean(featureNames),
@@ -345,10 +371,8 @@ function ReviewContent({
                 : "")
             }
           >
-            <EditorialColumn
-              enabled={soloGallery}
-              className={soloGallery ? "contents lg:block" : "contents"}
-              contentClass={
+            <div
+              className={
                 soloGallery
                   ? "contents lg:grid lg:content-start lg:gap-5"
                   : "contents"
@@ -368,13 +392,12 @@ function ReviewContent({
                 <ReviewParagraphs value={review.result} />
                 <ReviewParagraphs value={review.snag} />
               </div>
-            </EditorialColumn>
+            </div>
             {galleries.length > 0 && (
-              <EditorialColumn
-                enabled={soloGallery}
-                className="order-2"
-                contentClass={
-                  "grid min-w-0 gap-6 " + (soloGallery ? "" : "md:grid-cols-2")
+              <div
+                className={
+                  "order-2 grid min-w-0 gap-6 " +
+                  (soloGallery ? "" : "md:grid-cols-2")
                 }
               >
                 {galleries.map(({ name, slides }) => (
@@ -385,43 +408,29 @@ function ReviewContent({
                     <InterfaceGallery slides={slides} />
                   </div>
                 ))}
-              </EditorialColumn>
+              </div>
             )}
           </section>
           <FeatureReport
             resolvedNames={featureNames}
             appendixNames={appendixNames}
             slug={review.original}
-            intro={
-              <div className="grid gap-3">
-                <ReviewParagraphs value={review.tradeoff} />
-                <Link
-                  data-an-prefetch="viewport"
-                  to={path(`/apps/alternatives/${review.original}/`)}
-                  className={link}
-                >
-                  {locale === "en-US"
-                    ? words.compare + original.name + words.alternatives
-                    : t("alternatives.linkTitle", { product: original.name })}
-                </Link>
-              </div>
+            intro={<ReviewParagraphs value={review.tradeoff} />}
+            compareLink={
+              <Link
+                data-an-prefetch="viewport"
+                to={path(`/apps/alternatives/${review.original}/`)}
+                className={link}
+              >
+                {locale === "en-US"
+                  ? words.compare + original.name + words.alternatives
+                  : t("alternatives.linkTitle", { product: original.name })}
+              </Link>
             }
             grid={grid}
             score={guideScore(score).values[0] ?? null}
           />
-          {compatibility.samples ? (
-            <PsdFidelity
-              solo={compatibility}
-              switching={switching}
-              score={gradeFor("Compatibility")}
-            />
-          ) : (
-            <FileCompatibility
-              {...compatibility}
-              switching={switching}
-              score={gradeFor("Compatibility")}
-            />
-          )}
+          {!switchingFirst && compatibilitySection}
           {timings && (
             <EditorPerformance
               {...timings}

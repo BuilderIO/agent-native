@@ -85,12 +85,12 @@
       "t": "VS Code (OSS) mit geöffnetem Notebook im Editor"
     },
     "rev:code-server:slides[0].alt": {
-      "h": "101195dd15c5",
-      "t": "Eine TypeScript-Datei in VS Code (OSS). Bei der Suche nach dem Wort morning wird es in Zeile 1 und 4 hervorgehoben. Unten wird ein Kommentar eingegeben und anschließend gelöscht. Danach ist die Datei wieder im Ausgangszustand."
+      "h": "04f40ca89d08",
+      "t": "Die Funktion buildAgenda in einer TypeScript-Datei in VS Code (OSS) bearbeiten."
     },
     "rev:code-server:slides[0].clip.alt": {
-      "h": "101195dd15c5",
-      "t": "Eine TypeScript-Datei in VS Code (OSS). Bei der Suche nach dem Wort morning wird es in Zeile 1 und 4 hervorgehoben. Unten wird ein Kommentar eingegeben und anschließend gelöscht. Danach ist die Datei wieder im Ausgangszustand."
+      "h": "04f40ca89d08",
+      "t": "Die Funktion buildAgenda in einer TypeScript-Datei in VS Code (OSS) bearbeiten."
     },
     "rev:code-server:slides[1].alt": {
       "h": "a1393e3ab1ca",

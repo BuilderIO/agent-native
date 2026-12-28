@@ -5,8 +5,8 @@
       "t": "**Chrome छोड़ने का एक कारण एक ऐसे एक्सटेंशन का उपयोग जारी रखना है जिसे Chrome ने हटा दिया।** आप असली uBlock Origin अभी भी कहाँ उपयोग कर सकते हैं?"
     },
     "alt:google-chrome:quickTake": {
-      "h": "cd74b4fedfab",
-      "t": "**Firefox** सबसे अच्छा हरफ़नमौला है। Chrome एक्सटेंशन रखना है? **Brave**। टैब में डूब रहे हैं? **Zen** के पास उत्कृष्ट प्रोजेक्ट वर्कस्पेस हैं।"
+      "h": "8cf82c78e1f4",
+      "t": "**Firefox** सबसे बेहतरीन ऑल-राउंडर है।\n**Brave** आपको अपने Chrome एक्सटेंशंस बनाए रखने देता है।\n**Zen** हर प्रोजेक्ट के लिए टैब्स को वर्कस्पेस में व्यवस्थित करता है।"
     },
     "alt:google-chrome:overview": {
       "h": "118cdc4a2902",
@@ -145,8 +145,8 @@
       "t": "**Brave का अपना सिंक है।** यदि आप अपने टैब फ़ोन पर चाहते हैं, तो आपको वहाँ Brave भी चाहिए होगा। एक व्यक्ति यह भी बताता है कि वे अधिक बार देखते हैं कि वे इंसान हैं या नहीं, यह जाँचने के लिए कहा जाता है।"
     },
     "alt:google-chrome:app:brave.slides[0].alt": {
-      "h": "8d8b2c6a7a82",
-      "t": "स्थानीय शेड्यूल पेज पर Shields पैनल खुले के साथ Brave, जिसमें Shields चालू, 5 ट्रैकर्स, विज्ञापन और अधिक ब्लॉक, और विस्तारित उन्नत विकल्प दिख रहे हैं"
+      "h": "14a8395c5b4c",
+      "t": "NASA के पेज पर Webb की Cosmic Cliffs के ऊपर खुला Brave Shields, जो चार ट्रैकर्स, विज्ञापन और अन्य आइटम ब्लॉक दिखाता है।"
     },
     "alt:google-chrome:app:brave.slides[1].alt": {
       "h": "8fd3b09a2b2a",
@@ -853,16 +853,16 @@
       "t": "बाएँ साइडबार में टैबों वाला Google Chrome, NASA Earth Observatory पेज दिखाते हुए"
     },
     "alt:google-chrome:app:firefox.slides[0].alt": {
-      "h": "9e0136c0c178",
-      "t": "macOS पर Firefox, NASA के Earth पेज पर खुला हुआ, जिसके ऊपर Earth टैब और science.nasa.gov पता पट्टी दिख रही है, और अंतरिक्ष से ली गई पृथ्वी की तस्वीर के पास Earth, Your home. Our mission. शब्द लिखे हैं।"
+      "h": "9453ba58f4d5",
+      "t": "क्योटो गाइड के बगल में Japan trip और Try this food समूहों में वर्टिकल टैब के साथ Firefox।"
     },
     "alt:google-chrome:app:firefox.slides[1].alt": {
-      "h": "d216d2dfcb2b",
-      "t": "macOS पर Firefox, NASA के Moon पृष्ठ पर Reader View में, Earth, Mars और Earth's Moon टैबों के साथ और उसके ऊपर science.nasa.gov एड्रेस बार, लेख Earth's Moon by Caela Barry के साथ, और बाईं ओर उसके Reader View नियंत्रण"
+      "h": "5deda5df7a49",
+      "t": "Firefox के रीडर व्यू में O. Henry की कहानी The Gift of the Magi।"
     },
     "alt:google-chrome:app:firefox.slides[2].alt": {
-      "h": "0110f1751c41",
-      "t": "macOS पर Firefox NASA के Apollo 11 पृष्ठ पर खुला है, जिसके ऊपर Apollo 11 टैब और nasa.gov एड्रेस बार है, मिशन तथ्यों के साथ और Moon पर खड़े किए गए U.S. flag की ओर देखते Buzz Aldrin की फ़ोटो के साथ"
+      "h": "f844a6c06b99",
+      "t": "ओकोनोमियाकी रेसिपी के ऊपर Firefox की फ़्लोटिंग विंडो में चलती हुई फ़िल्म Spring।"
     },
     "alt:google-chrome:app:zen.slides[1].alt": {
       "h": "075fedb677a3",

@@ -5,8 +5,8 @@
       "t": "**Manus puede convertir un encargo en un mazo de diapositivas terminado.** Con OpenClaw o Hermes Agent, espera terminar el diseño tú mismo."
     },
     "alt:manus:quickTake": {
-      "h": "d7f0ee47e893",
-      "t": "**Manus** para diapositivas alojadas y presentables sin configuración. **Hermes Agent** si tú mismo ejecutarás horarios y apps de chat. **OpenClaw** para archivos locales y memoria que puedes editar tú mismo."
+      "h": "01036c6156a8",
+      "t": "**Manus** para diapositivas alojadas y presentables sin configuración.\n**Hermes Agent** si vas a gestionar tú mismo las tareas programadas y apps de chat.\n**OpenClaw** para archivos locales y memoria que puedes editar tú mismo."
     },
     "alt:manus:overview": {
       "h": "4d0f6f8d8479",

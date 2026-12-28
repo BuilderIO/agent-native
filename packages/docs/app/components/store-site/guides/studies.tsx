@@ -3,7 +3,6 @@ import { Fragment } from "react";
 
 import { localizeStoreHref } from "../../docs-locale";
 import { externalLinkProps } from "../../external-links";
-import { EditorialColumn } from "../store-editorial-column";
 import { Highlights } from "../store-highlights";
 import { ImageRow } from "../store-image-row";
 import { ClipCredit, creditText } from "../store-picture-credit";
@@ -231,7 +230,7 @@ function StorySection({
         const pictured = pictures.length > 0 || Boolean(clip);
         return (
           <div key={i} className={pictured ? beside : column}>
-            <EditorialColumn enabled={pictured} contentClass={column}>
+            <div className={column}>
               {i === 0 && <h3 className={heading}>{study.heading}</h3>}
               {text.flatMap(paragraphs).map((parts, at) => (
                 <p
@@ -243,15 +242,15 @@ function StorySection({
                   <InlineText parts={parts} />
                 </p>
               ))}
-            </EditorialColumn>
+            </div>
             {pictured && (
-              <EditorialColumn contentClass={picture}>
+              <div className={picture}>
                 {pictures.map(({ images, wide }, at) => (
                   <ImageRow key={at} beside images={images} wide={wide} />
                 ))}
                 {last && credit}
                 {clip && <ClipFigure clip={clip} />}
-              </EditorialColumn>
+              </div>
             )}
             {last && !pictured && credit}
           </div>
@@ -266,7 +265,7 @@ function EditSection({ study }: { study: EditStudy }) {
   const { original, more } = study;
   return (
     <section id={study.id} className={beside}>
-      <EditorialColumn contentClass={column}>
+      <div className={column}>
         <h3 className={heading}>{study.heading}</h3>
         <p className={paragraph}>
           <Highlights text={study.result} />
@@ -298,8 +297,8 @@ function EditSection({ study }: { study: EditStudy }) {
             </a>
           </div>
         )}
-      </EditorialColumn>
-      <EditorialColumn contentClass={picture}>
+      </div>
+      <div className={picture}>
         <ImageRow
           beside
           wide
@@ -308,7 +307,7 @@ function EditSection({ study }: { study: EditStudy }) {
             ...study.images,
           ]}
         />
-      </EditorialColumn>
+      </div>
     </section>
   );
 }
@@ -316,7 +315,7 @@ function EditSection({ study }: { study: EditStudy }) {
 function ImageSection({ study }: { study: ImageStudy }) {
   return (
     <section id={study.id} className={beside}>
-      <EditorialColumn contentClass={column}>
+      <div className={column}>
         <h3 className={heading}>{study.heading}</h3>
         {study.prompt && (
           <blockquote className="m-0 max-w-[68ch] border-l-2 border-[var(--b-border-subtle)] pl-4 leading-relaxed">
@@ -329,8 +328,8 @@ function ImageSection({ study }: { study: ImageStudy }) {
           </p>
         ))}
         {study.models && <p className={paragraph}>{study.models}</p>}
-      </EditorialColumn>
-      <EditorialColumn contentClass={picture}>
+      </div>
+      <div className={picture}>
         {study.images.length > 0 && (
           <ImageRow beside images={study.images} pairs={study.pairs} />
         )}
@@ -340,7 +339,7 @@ function ImageSection({ study }: { study: ImageStudy }) {
           </p>
         )}
         {study.clip && <ClipFigure clip={study.clip} />}
-      </EditorialColumn>
+      </div>
     </section>
   );
 }

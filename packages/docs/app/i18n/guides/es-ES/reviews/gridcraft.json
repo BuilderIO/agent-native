@@ -793,12 +793,12 @@
       "t": "Cambio del ID del artículo en la edición web"
     },
     "rev:gridcraft:story:compare-and-reshape.b[1].img[0].alt": {
-      "h": "070af4902fea",
-      "t": "Una tabla mensual de dos filas en Sheet1 en GridCraft. Data, Unpivot Columns crea una tabla de seis filas sin pivotar en una hoja nueva y, a continuación, Undo elimina la hoja nueva y vuelve al estado inicial."
+      "h": "5b2bbd6bca4d",
+      "t": "GridCraft convierte tres columnas mensuales en nueve filas en una hoja nueva y deja el original intacto."
     },
     "rev:gridcraft:story:compare-and-reshape.b[1].img[0].detail": {
-      "h": "8a994c7817a0",
-      "t": "Dos filas con tres meses cada una se convierten en seis filas en una hoja nueva."
+      "h": "4df51d8fe31b",
+      "t": "Tres filas con tres meses cada una pasan a ser nueve filas en una hoja nueva."
     },
     "rev:gridcraft:story:formulas.b[3].img[0].alt": {
       "h": "7c8972bc667f",

@@ -5,7 +5,7 @@ export const loomAlternatives: AlternativesGuide = {
   slug: "loom",
   lead: "**Need to send a link as soon as you stop recording?** If you’ll edit first, a local video file gives you more control.",
   quickTake:
-    "Use **Loom** to record on your phone and share a hosted link. **Cap** edits locally and exports up to 4K for free. **Agent-Native Clips** offers free trimming, but long recordings can exhaust browser memory.",
+    "Use **Loom** to record on your phone and share a hosted link.\n**Cap** edits locally and exports up to 4K for free.\n**Agent-Native Clips** offers free trimming, but long recordings can exhaust browser memory.",
   overview:
     "Cap has the fuller editor. If you download the desktop app from Cap, you need a paid license to record for work. Agent-Native Clips is free for work too, though it’s in beta and you set up the storage yourself. **Neither replaces Loom on a phone.**",
   original: {

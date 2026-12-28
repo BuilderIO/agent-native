@@ -137,7 +137,7 @@ export function GradedHeading({
       <h2 id={id} className="m-0 text-2xl font-medium tracking-tight">
         {children}
       </h2>
-      <Grade value={value ?? null} field={field} />
+      <Grade value={value ?? null} field={field} large />
     </div>
   );
 }

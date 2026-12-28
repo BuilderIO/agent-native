@@ -5,8 +5,8 @@
       "t": "**LilyPond에서는 음악을 텍스트로 편집할 수 있습니다.** 들으려면 변환 과정과 별도 플레이어가 필요합니다."
     },
     "alt:sibelius:quickTake": {
-      "h": "f4d316c8a95d",
-      "t": "**MuseScore Studio**는 무료로 가르치거나 여덟 단 넘게 쓸 때. **LilyPond with Frescobaldi**는 쉬운 재생보다 인쇄 페이지를 우선합니다. **Sibelius**는 파트너가 그 파일을 기대할 때 남습니다."
+      "h": "c15beb772985",
+      "t": "**MuseScore Studio**는 교육용과 8단 초과 악보를 무료로 처리해요.\n**LilyPond와 Frescobaldi**는 간편한 재생보다 인쇄 품질에 강점이 있어요.\n협업 상대가 전용 파일을 요구할 때는 **Sibelius**가 필요해요."
     },
     "alt:sibelius:overview": {
       "h": "a9d667f9ec6d",

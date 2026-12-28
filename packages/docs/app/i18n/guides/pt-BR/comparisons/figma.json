@@ -5,8 +5,8 @@
       "t": "**Um design pode parecer errado em outro aplicativo e voltar intacto ao Figma.** O que sua equipe vai ver?"
     },
     "alt:figma:quickTake": {
-      "h": "8320ba3e1fef",
-      "t": "**OpenPencil** para uma edição rápida de texto que você vai enviar de volta ao Figma. **FigCraft** faz mais sentido para um protótipo solo. Mantenha o **Figma** para uma equipe que edita o mesmo arquivo junta."
+      "h": "aacb32aa1836",
+      "t": "**OpenPencil** para uma edição rápida de texto que você vai enviar de volta ao Figma.\n**FigCraft** faz mais sentido para um protótipo solo.\nMantenha o **Figma** para uma equipe que edita o mesmo arquivo junta."
     },
     "alt:figma:overview": {
       "h": "3b33c0812f29",
@@ -809,12 +809,28 @@
       "t": "A nota do FigCraft cobre a visualização do mesmo arquivo que no Figma, não a edição. OpenPencil e Agent-Native Design foram avaliados em edição."
     },
     "alt:figma:app:figcraft.slides[0].alt": {
-      "h": "0872cc2da6cf",
-      "t": "Seis cartões de viagem se ajustam em menos colunas conforme a página se estreita no FigCraft."
+      "h": "ec3d0e672baf",
+      "t": "Editando a tela de um aplicativo de trilhas no FigCraft com uma foto de trilha e um botão Start hike."
     },
     "alt:figma:app:figcraft.slides[0].clip.alt": {
-      "h": "0872cc2da6cf",
-      "t": "Seis cartões de viagem se ajustam em menos colunas conforme a página se estreita no FigCraft."
+      "h": "ec3d0e672baf",
+      "t": "Editando a tela de um aplicativo de trilhas no FigCraft com uma foto de trilha e um botão Start hike."
+    },
+    "alt:figma:app:figcraft.slides[1].alt": {
+      "h": "0219ba218837",
+      "t": "Ajustando o layout dos cartões de trilha de um aplicativo de trilhas no FigCraft."
+    },
+    "alt:figma:app:figcraft.slides[1].clip.alt": {
+      "h": "0219ba218837",
+      "t": "Ajustando o layout dos cartões de trilha de um aplicativo de trilhas no FigCraft."
+    },
+    "alt:figma:app:figcraft.slides[2].alt": {
+      "h": "f79485ffdcb7",
+      "t": "Alterando o raio dos cantos de um cartão de trilha no FigCraft."
+    },
+    "alt:figma:app:figcraft.slides[2].clip.alt": {
+      "h": "f79485ffdcb7",
+      "t": "Alterando o raio dos cantos de um cartão de trilha no FigCraft."
     }
   }
 }

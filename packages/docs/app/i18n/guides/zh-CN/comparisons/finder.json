@@ -5,8 +5,8 @@
       "t": "**日常 Mac 操作可以继续用 Finder，需要跨文件夹整理文件时再打开第二个文件管理器。**"
     },
     "alt:finder:quickTake": {
-      "h": "11a6ed646676",
-      "t": "使用 iCloud、AirDrop 或较旧的 Mac 时继续用 **Finder**。在 macOS 26 上需要双栏并排整理可以加装 **RustyFiles**，频繁移动文件和连接服务器则选 **muCommander**。"
+      "h": "75afb61d1baf",
+      "t": "需要 iCloud、AirDrop 或使用老款 Mac 时继续用 **Finder**。\n在 macOS 26 上搭配 **RustyFiles** 进行双栏并排整理。\n频繁移动文件和连接服务器选 **muCommander**。"
     },
     "alt:finder:overview": {
       "h": "3de42817d03a",
