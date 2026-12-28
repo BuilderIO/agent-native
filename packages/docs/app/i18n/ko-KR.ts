@@ -154,9 +154,9 @@ const koKR = {
       "Clips의 Copy chapters 모드에 표시된 챕터 5개의 제목과 시작 시간.",
     clipsLoopAlt:
       "Clips의 Loop selection 모드가 대본에서 강조 표시된 구간을 반복 재생하는 모습.",
-    cliTitle: "에이전트로 앱 맞춤 설정하기",
+    cliTitle: "앱을 수정하는 세 가지 방법",
     cliBody:
-      "스킬을 한 번 설치한 후 에이전트에게 앱을 다운로드하고 모드를 적용해 내 사본을 실행해 달라고 요청하세요.",
+      "데스크톱 앱에서 모드를 선택하고 받기를 클릭하거나, 터미널에서 명령을 실행하거나, 코딩 에이전트에게 an-mod 스킬로 모드를 적용해 달라고 요청하세요.",
     cliSetup: "스킬 및 CLI 가이드 보기",
     cliTerminal: "터미널",
     cliSkills: "에이전트 스킬",
@@ -4662,7 +4662,7 @@ const koKR = {
     pick: "고르기",
     prompt: "요청하기",
     use: "사용하기",
-    appsTitle: "마음껏 맞춤 설정할 수 있는 무료 앱.",
+    appsTitle: "자유롭게 맞춤 설정할 수 있는 무료 앱을 설치하세요.",
     appsBody:
       "디자인을 스케치하고, 사진을 편집하고, 코드를 작성하거나 웹을 탐색하세요.",
     benchmarksBody:

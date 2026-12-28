@@ -56,18 +56,25 @@ it("copies executable lines without shell prompts and separately copies the skil
     .mockResolvedValueOnce(false);
   showSection();
   expect(
-    screen.getByRole("heading", { name: "Mod an app with your agent" }),
+    screen.getByRole("heading", { name: "Three ways to mod an app" }),
   ).toBeDefined();
-  // oracle-change: the skills have their own docs page.
-  expect(screen.getByRole("link").getAttribute("href")).toBe("/docs/skills/");
+  // oracle-change: each example offers the same mod via Desktop, CLI and skill.
+  expect(screen.getAllByRole("link")[1]?.getAttribute("href")).toContain(
+    "simple-sidebar",
+  );
+  expect(screen.getAllByRole("link")[0]?.getAttribute("href")).toBe(
+    "/docs/skills/",
+  );
   expect(screen.getByRole("region").textContent).toContain(
-    "npx an-mod skills install",
+    "npx an-mod@latest t3-code simple-sidebar",
   );
   fireEvent.click(screen.getByRole("button", { name: "Copy code" }));
   await waitFor(() =>
     expect(screen.getByRole("status").textContent).toContain("Copied"),
   );
-  expect(clipboard).toHaveBeenCalledWith("npx an-mod skills install");
+  expect(clipboard).toHaveBeenCalledWith(
+    "npx an-mod@latest t3-code simple-sidebar",
+  );
   fireEvent.click(screen.getByRole("button", { name: "Copy prompt" }));
   await waitFor(() =>
     expect(screen.getByRole("status").textContent).toContain("Copy failed"),
@@ -108,7 +115,9 @@ it("rotates only while visible and stops for hover, focus and copy", async () =>
   fireEvent.click(button("Copy code"));
   await tick(2000);
   expect(activeExample()).toContain("/an-mod opencode opencode-diff-bookmarks");
-  expect(copyText).toHaveBeenLastCalledWith("npx an-mod skills install");
+  expect(copyText).toHaveBeenLastCalledWith(
+    "npx an-mod@latest opencode opencode-diff-bookmarks",
+  );
   await tick(7000);
   expect(activeExample()).toContain(
     "/an-mod excalidraw excalidraw-paste-table",
@@ -150,7 +159,9 @@ it("only suggests mods with a source patch for the requested app", async () => {
     const skill = `/an-mod ${repo === "t3" ? "t3-code" : repo} ${id}`;
     expect(activeExample()).toContain(skill);
     fireEvent.click(button("Copy code"));
-    expect(copyText).toHaveBeenLastCalledWith("npx an-mod skills install");
+    expect(copyText).toHaveBeenLastCalledWith(
+      skill.replace("/an-mod", "npx an-mod@latest"),
+    );
     expect(vi.mocked(copyText).mock.lastCall?.[0]).not.toContain("--repo");
     const listing = catalog.mods.find((entry) => entry.id === id);
     expect(listing).toMatchObject({ app: repo, source: { id } });

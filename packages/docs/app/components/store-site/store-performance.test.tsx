@@ -2,6 +2,7 @@
 
 import { AgentNativeI18nProvider } from "@agent-native/core/client/i18n";
 import { cleanup, render, screen } from "@testing-library/react";
+import { renderToStaticMarkup } from "react-dom/server";
 import { MemoryRouter } from "react-router";
 import { afterEach, assert, describe, expect, it } from "vitest";
 
@@ -11,6 +12,7 @@ import { SnackbarProvider } from "../website-redesign/ds/snackbar";
 import { AppDetail } from "./store-app-detail";
 import { StoreApps } from "./store-apps-catalog";
 import { apps } from "./store-content";
+import { StoreHome } from "./store-home";
 
 afterEach(cleanup);
 
@@ -90,4 +92,28 @@ describe("Store rendering performance", () => {
       );
     expect(figmaGuide).toBeDefined();
   });
+});
+
+it("offers two rows of community mods with direct links on the homepage", () => {
+  const container = document.createElement("div");
+  container.innerHTML = renderToStaticMarkup(
+    <MemoryRouter>
+      <AgentNativeI18nProvider catalog={docsI18nCatalog} initialLocale="en-US">
+        <StoreSeedProvider value={42}>
+          <SnackbarProvider>
+            <StoreHome />
+          </SnackbarProvider>
+        </StoreSeedProvider>
+      </AgentNativeI18nProvider>
+    </MemoryRouter>,
+  );
+  const rail = container.querySelector(
+    '[aria-labelledby="home-mods"] ul.grid-rows-2',
+  );
+  const links = Array.from(rail?.querySelectorAll("li > a") ?? [], (link) =>
+    link.getAttribute("href"),
+  );
+  expect(new Set(links).size).toBe(12);
+  for (const link of links) expect(link).toMatch(/^\/apps\/mods\/[^/]+\/$/);
+  expect(container.querySelector("#home-agent")).toBeNull();
 });

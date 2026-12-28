@@ -102,18 +102,12 @@
 .home-defer-player {
   contain-intrinsic-size: auto 1019px;
 }
-.home-defer-agent {
-  contain-intrinsic-size: auto 919px;
-}
 .home-defer-end {
   contain-intrinsic-size: auto 570px;
 }
 @media (max-width: 767px) {
   .home-defer-player {
     contain-intrinsic-size: auto 526px;
-  }
-  .home-defer-agent {
-    contain-intrinsic-size: auto 374px;
   }
   .home-defer-end {
     contain-intrinsic-size: auto 589px;

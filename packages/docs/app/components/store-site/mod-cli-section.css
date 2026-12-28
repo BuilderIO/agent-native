@@ -21,7 +21,7 @@
 
 .mod-cli-deck {
   position: relative;
-  grid-template-rows: auto auto;
+  grid-template-rows: repeat(3, auto);
   isolation: isolate;
 }
 

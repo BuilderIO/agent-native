@@ -126,8 +126,9 @@ const zhCN = {
       "Clips 的“Copy chapters”模组显示五个章节的标题和起始时间。",
     clipsLoopAlt:
       "Clips 的“Loop selection”模组循环播放转写文本中高亮显示的片段。",
-    cliTitle: "让智能体帮你改造应用",
-    cliBody: "安装一次技能，然后让编程智能体下载应用、应用模组并启动你的副本。",
+    cliTitle: "修改应用的三种方式",
+    cliBody:
+      "在桌面应用中选择模组并点击“获取”，在终端运行命令，或让编程智能体使用 an-mod 技能应用模组。",
     cliSetup: "阅读技能和 CLI 指南",
     cliTerminal: "终端",
     cliSkills: "智能体技能",
@@ -4462,7 +4463,7 @@ const zhCN = {
     pick: "选择",
     prompt: "提出需求",
     use: "使用",
-    appsTitle: "免费应用，随你无限定制。",
+    appsTitle: "安装可无限自定义的免费应用。",
     appsBody: "绘制设计草图、编辑照片、编写代码或浏览网页。",
     benchmarksBody: "不知道选哪个？在这里查看开源应用的基准测试并进行比较。",
     benchmarksLink: "查看基准测试",
