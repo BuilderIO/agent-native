@@ -191,7 +191,9 @@ it.each([
     const { trackSitePage } = await import("./site-analytics");
     trackSitePage();
     consent.grant();
-    const body = request.mock.calls[0][1].body;
+    const call = request.mock.calls.at(0);
+    expect.assert(call, "Expected a pageview request");
+    const body = call[1].body;
     const props = JSON.parse(body).properties;
     expect(props.channel).toBe(channel);
     expect(props.assistant).toBe(assistant);
