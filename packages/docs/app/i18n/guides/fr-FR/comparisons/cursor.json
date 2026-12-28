@@ -861,20 +861,20 @@
       "t": "**Zed a été beaucoup plus rapide sur les trois tâches avec de gros fichiers.** VS Code arrive deuxième, suivi de Cursor. VS Code (OSS) a été le plus lent des quatre."
     },
     "cmp:cursor:trial.method": {
-      "h": "e9e2f47406ed",
-      "t": "28 décembre 2026 · Nous avons testé Microsoft VS Code 1.151.1, Cursor (désormais Grok Build) 3.36.4, Zed 1.33.0 et VS Code (OSS), c’est-à-dire code-server 4.150.0 exécuté dans Agent-Native 0.2.2050. Les quatre tournaient sur un même Mac mini M4 avec 16 Go de mémoire et macOS 26.6.2, sans connexion à un compte, avec des fichiers texte factices de 27 et 49 Mo. Nous n’avons mesuré ni le démarrage, ni l’ouverture de fichiers, ni la frappe, ni l’IA, ni les projets comportant de nombreux fichiers. De petits fichiers peuvent donner d’autres résultats.\n\nNous avons utilisé les mêmes raccourcis clavier dans les quatre applications et enregistré juste après chaque commande. Le chronomètre tournait juste avant le raccourci jusqu’à la dernière écriture du fichier sur le disque. Chaque fichier enregistré correspondait au résultat attendu. Les applications passaient à tour de rôle en premier. VS Code, Cursor et Zed redémarraient avec un profil vierge avant chaque tâche. VS Code (OSS) gardait une seule session serveur ouverte et nous ouvrions un nouveau fichier pour chaque tâche. Il avertissait que chaque fichier était volumineux, et nous choisissions Open Anyway avant de lancer le chrono sans modifier aucun réglage. Agent-Native restait aussi ouvert, masqué, pendant que nous chronométrions les trois autres.\n\nNous avons répété le tour 2 pour les quatre applications parce que d’autres processus utilisaient 11,6 % du processeur juste avant que Zed ne supprime les lignes en double, contre 0,1 % à 0,3 % pour les autres applications. Notre seuil est un écart de 10 points entre applications sur une même tâche. Le script a répété les trois tâches, mais seule la suppression des doublons dépassait le seuil. Nous avons conservé les temps initiaux de tri et de mise en majuscules. Les temps exclus de suppression des doublons en millisecondes étaient de 2 501,75 pour VS Code, 3 127,18 pour Cursor, 3 623,45 pour VS Code (OSS) et 342,50 pour Zed. Ces temps remplacent nos tests des 24 et 27 décembre."
+      "h": "20fe9bcc4dd1",
+      "t": "28 décembre 2026 · Nous avons testé Microsoft VS Code 1.151.1, Cursor (désormais Grok Build) 3.36.4, Zed 1.33.0 et VS Code (OSS), c’est-à-dire code-server 4.150.0 exécuté dans Agent-Native 0.2.2050. Les quatre tournaient sur un même Mac mini M4 avec 16 Go de mémoire et macOS 26.6.2, sans connexion à un compte, avec des fichiers texte factices de 27 et 49 Mo. Nous n’avons mesuré ni le démarrage, ni l’ouverture de fichiers, ni la frappe, ni l’IA, ni les projets comportant de nombreux fichiers. De petits fichiers peuvent donner d’autres résultats.\n\nNous avons utilisé les mêmes raccourcis clavier dans les quatre applications et enregistré juste après chaque commande. Le chronomètre tournait juste avant le raccourci jusqu’à la dernière écriture du fichier sur le disque. Chaque fichier enregistré correspondait au résultat attendu. Les applications passaient à tour de rôle en premier. VS Code, Cursor et Zed redémarraient avec un profil vierge avant chaque tâche. VS Code (OSS) gardait une seule session serveur ouverte et nous ouvrions un nouveau fichier pour chaque tâche. Il avertissait que chaque fichier était volumineux, et nous choisissions Open Anyway avant de lancer le chrono. Agent-Native restait aussi ouvert, masqué, pendant que nous chronométrions les trois autres.\n\nNous avons répété le tour 2 pour les quatre applications parce que d’autres processus utilisaient 11,6 % du processeur juste avant que Zed ne supprime les lignes en double, contre 0,1 % à 0,3 % pour les autres applications. Notre seuil est un écart de 10 points entre applications sur une même tâche. Le script a répété les trois tâches, mais seule la suppression des doublons dépassait le seuil. Nous avons conservé les temps initiaux de tri et de mise en majuscules. Les temps exclus de suppression des doublons en millisecondes étaient de 2 501,75 pour VS Code, 3 127,18 pour Cursor, 3 623,45 pour VS Code (OSS) et 342,50 pour Zed. Ces temps remplacent nos tests des 24 et 27 décembre."
     },
     "cmp:cursor:trial.gn[Cursor]": {
-      "h": "ca5211186d50",
-      "t": "Cursor a mis 2,5 secondes pour trier 800 000 lignes et enregistrer. Zed a mis 0,2. Cursor a mis entre 9 % et 30 % de temps en plus que VS Code."
+      "h": "35013409a37a",
+      "t": "Cursor a mis entre 9 % et 30 % de temps en plus que VS Code sur ces grosses modifications."
     },
     "cmp:cursor:trial.gn[VS Code]": {
-      "h": "75403d906ea7",
-      "t": "VS Code a mis 2,3 secondes pour trier 800 000 lignes et enregistrer. Zed a mis 0,2."
+      "h": "4c0767947ab4",
+      "t": "VS Code a trié et enregistré 800 000 lignes plus vite que Cursor ou VS Code (OSS), mais Zed a terminé en premier."
     },
     "cmp:cursor:trial.gn[VS Code (OSS)]": {
-      "h": "0a7f7a0a88d3",
-      "t": "VS Code (OSS) a mis 3,1 secondes pour trier 800 000 lignes et enregistrer. VS Code a mis 2,3 et Zed 0,2."
+      "h": "122546e6cdcb",
+      "t": "VS Code (OSS) a mis environ un tiers de temps en plus que VS Code pour trier et enregistrer 800 000 lignes."
     }
   }
 }
