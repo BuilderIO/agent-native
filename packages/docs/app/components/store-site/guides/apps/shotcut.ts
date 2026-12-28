@@ -80,7 +80,7 @@ export const shotcut: AppGuide = {
       "Shotcut has a volume slider for each track, and you can set volume changes point by point. We found no way to record fader moves.",
     loudness:
       "Both have loudness meters. We haven’t measured a mix in either app.",
-    srt: "We imported and exported SRT files in Premiere Pro. Shotcut supports them too, but we haven’t tried one there.",
+    srt: "We imported and exported SRT files in both editors. Shotcut kept the text, line breaks and durations, but every caption started 10 seconds later in our export.",
   },
   compatibility: {
     heading: "Can I bring my Premiere Pro projects with me?",
@@ -148,7 +148,7 @@ export const shotcut: AppGuide = {
         text: "road map",
         href: "https://github.com/mltframework/shotcut_web/blob/d6d4f478fa59abfd8ca727f6bd737f58280228c4/roadmap.md",
       },
-      ". That includes captions, automatic ducking, the Audio Mixing Assistant, Reframe and the list of cuts, none of which we ran ourselves. We ran Motion Tracker on one clip, but didn’t attach any text to it.",
+      ". That includes automatic transcription, automatic ducking, the Audio Mixing Assistant, Reframe and the list of cuts, none of which we ran ourselves. We ran Motion Tracker on one clip, but didn’t attach any text to it. In Shotcut 26.11.15 for Mac, we imported a UTF-8 SRT file with the playhead at 10 seconds in a 30 fps project. The exported captions kept their accents, punctuation, line breaks and durations. Every start and end time shifted forward by 10 seconds. The captions were still there after we quit Shotcut and reopened the project.",
     ],
     [
       "On two Macs, Shotcut 26.11.15 crashed all 14 times we quit with a project open, and never in 11 tries when we closed the project first.",
