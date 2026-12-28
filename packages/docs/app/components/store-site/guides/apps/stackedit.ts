@@ -1,4 +1,5 @@
 import {
+  stackeditKeepingNotesSafe,
   stackeditLivePreview,
   stackeditMath,
   stackeditMermaidPreview,
@@ -246,6 +247,7 @@ export const stackedit: AppGuide = {
           ],
         },
       ],
+      clip: stackeditKeepingNotesSafe,
     },
   ],
   questions: [

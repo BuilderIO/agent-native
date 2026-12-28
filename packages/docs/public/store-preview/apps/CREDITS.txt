@@ -3510,3 +3510,7 @@ guides/powerpoint/deckcraft-copy-and-paste.webp
 guides/gridcraft/gridcraft-charts.mp4
 guides/gridcraft/gridcraft-charts.webp
   GridCraft web edition on loopback with a synthetic Month and Sales table; Insert Clustered Column creates the Sales chart. Captured frame by frame and sped up.
+
+guides/stackedit/stackedit-keeping-notes-safe.mp4
+guides/stackedit/stackedit-keeping-notes-safe.webp
+  StackEdit web editor, signed out, with a fictional Autumn trip notes Markdown note; the Import and Export panel highlights Export as Markdown. Captured frame by frame and sped up.
