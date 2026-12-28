@@ -81,8 +81,8 @@
       "t": "Verbundene Blöcke und eine glasierte grüne Kachel auf einem abgerundeten Würfel in MaterialCraft auf dem Mac"
     },
     "rev:materialcraft:perf": {
-      "h": "d5c97dfe178f",
-      "t": "**Designer hat alle drei Aufgaben schneller beendet als die Mac-App von MaterialCraft.** Nachdem wir einen Wert geändert hatten, wurde die Farbkarte in Designer in etwa einer halben Sekunde aktualisiert und in MaterialCraft in anderthalb Sekunden. Wir haben Material Maker nicht direkt gegen Designer gemessen, daher hat es hier keine Geschwindigkeitsnote."
+      "h": "0c0012a9614c",
+      "t": "**Material Maker hat auf einem Mac den Graphen am schnellsten geöffnet und eine Änderung gezeigt.** Designer hat die drei Maps in weniger als einer Sekunde gespeichert, MaterialCraft brauchte etwa zwei und Material Maker etwa elf."
     },
     "rev:materialcraft:method[0][0]": {
       "h": "1692883ed0a6",
@@ -385,20 +385,20 @@
       "t": "Ein Steinmaterial in Substance 3D Designer: als verbundene Bausteine, auf einem Zylinder und als flaches Bild"
     },
     "orig:substance-3d-designer:perf.summary": {
-      "h": "d5c97dfe178f",
-      "t": "**Designer hat alle drei Aufgaben schneller beendet als die Mac-App von MaterialCraft.** Nachdem wir einen Wert geändert hatten, wurde die Farbkarte in Designer in etwa einer halben Sekunde aktualisiert und in MaterialCraft in anderthalb Sekunden. Wir haben Material Maker nicht direkt gegen Designer gemessen, daher hat es hier keine Geschwindigkeitsnote."
+      "h": "0c0012a9614c",
+      "t": "**Material Maker hat auf einem Mac den Graphen am schnellsten geöffnet und eine Änderung gezeigt.** Designer hat die drei Maps in weniger als einer Sekunde gespeichert, MaterialCraft brauchte etwa zwei und Material Maker etwa elf."
     },
     "orig:substance-3d-designer:perf.scope": {
-      "h": "c6f60f9b9ed8",
-      "t": "Drei Runden auf einem Mac mit 4,096 × 4,096 Pixeln · 27. Dezember 2026"
+      "h": "954b97b45b2a",
+      "t": "Drei Runden auf einem Mac mit 4,096 × 4,096 Pixeln · 28. Dezember 2026"
     },
     "orig:substance-3d-designer:perf.method": {
-      "h": "d6758cf26684",
-      "t": "Wir haben Substance 3D Designer 16.1.2 und die Mac-App von MaterialCraft (0.5.0) am 27. Dezember 2026 auf einem M4 Mac mit 16 GB Arbeitsspeicher und macOS 26.6.2 ausgeführt. Beide arbeiteten mit 4,096 × 4,096 Pixeln. In drei Runden wechselten wir ab, welche App zuerst startete, und verwendeten für jede Aufgabe die mittlere Zeit. Wir haben die Bearbeitung von der Taste, die die Zahl übernahm, bis zur Aktualisierung der endgültigen Farbkarte vermessen. Das war Return in Designer und in MaterialCraft die Ziffer selbst."
+      "h": "af614e13abe9",
+      "t": "Wir haben Substance 3D Designer 16.1.2, die Mac-App von MaterialCraft (0.5.0) und Material Maker 1.8 am 28. Dezember 2026 auf einem Mac mini mit M4-Chip, 16 GB Arbeitsspeicher und macOS 26.6.2 ausgeführt. Alle drei haben denselben Graphen aufgebaut und die Farb-, Höhen- und Rauheits-Map mit 4,096 × 4,096 Pixeln als 8-Bit-PNG-Dateien exportiert. In drei Runden begann jeweils eine andere App, und für jede Aufgabe zählt die mittlere Zeit. Alle drei wurden mit demselben Bildschirmrekorder gemessen. Das Öffnen lief vom Klick auf „Open“ bis zur letzten Änderung auf dem Bildschirm. Die Bearbeitung lief vom Anwenden des neuen Werts bis zur fertigen Farbkarte: ab der Ziffer in MaterialCraft, ab der Eingabetaste in Designer und ab der ersten Bewegung beim Ziehen in Material Maker. Der Export lief vom Klick auf „Export“, bis die Dateien geschrieben waren und die App meldete, dass sie fertig ist."
     },
     "orig:substance-3d-designer:perf.limits": {
-      "h": "0b6c7ea4325f",
-      "t": "MaterialCraft startet mit einer Vorschau von 512 Pixeln. Wir haben diese erhöht, damit sie zu Designer passt, sodass MaterialCraft in seiner Standardeinstellung schneller wirken könnte. Frühere Durchgänge mit anderen Auflösungen haben wir ausgelassen. Wir haben Material Maker unter Linux gegen die Webversion von MaterialCraft getestet. Der Designer-Test nutzte die Mac-App von MaterialCraft, daher können wir Material Maker nicht auf dieselbe Skala setzen."
+      "h": "b9f97ab31fd8",
+      "t": "Vor den gemessenen Klicks hat ein Skript die Bedienelemente der beiden kostenlosen Apps ausgelesen, was sie gebremst haben kann, MaterialCraft am stärksten. MaterialCraft und Designer nutzten eine Kopie des Graphen mit drei auf 8 Bit gestellten Knoten. Material Maker nutzte einen passenden Graphen mit eigener Genauigkeit, und seine 2D-Ansicht zeichnet in der Größe ihres Bereichs. Dies ist nur ein Bitmap-Graph, andere können andere Ergebnisse liefern."
     },
     "orig:substance-3d-designer:perf.evidence": {
       "h": "807d499e54d6",

@@ -81,8 +81,8 @@
       "t": "Blocs reliés et carreau vert émaillé sur un cube arrondi dans MaterialCraft sur Mac"
     },
     "rev:materialcraft:perf": {
-      "h": "d5c97dfe178f",
-      "t": "**Designer a terminé les trois tâches plus tôt que l’application Mac de MaterialCraft.** Après le changement d’une valeur, la carte de couleurs s’est mise à jour en environ une demi-seconde dans Designer et en une seconde et demie dans MaterialCraft. Nous n’avons pas chronométré Material Maker directement face à Designer, il n’a donc pas de note de vitesse ici."
+      "h": "0c0012a9614c",
+      "t": "**Sur Mac, c’est Material Maker qui a ouvert le graphe et affiché un changement le plus vite.** Designer a enregistré les trois maps en moins d’une seconde, contre environ deux pour MaterialCraft et onze pour Material Maker."
     },
     "rev:materialcraft:method[0][0]": {
       "h": "1692883ed0a6",
@@ -385,20 +385,20 @@
       "t": "Un matériau en pierre dans Substance 3D Designer, représenté sous forme de blocs reliés, sur un cylindre et comme image à plat"
     },
     "orig:substance-3d-designer:perf.summary": {
-      "h": "d5c97dfe178f",
-      "t": "**Designer a terminé les trois tâches plus tôt que l’application Mac de MaterialCraft.** Après le changement d’une valeur, la carte de couleurs s’est mise à jour en environ une demi-seconde dans Designer et en une seconde et demie dans MaterialCraft. Nous n’avons pas chronométré Material Maker directement face à Designer, il n’a donc pas de note de vitesse ici."
+      "h": "0c0012a9614c",
+      "t": "**Sur Mac, c’est Material Maker qui a ouvert le graphe et affiché un changement le plus vite.** Designer a enregistré les trois maps en moins d’une seconde, contre environ deux pour MaterialCraft et onze pour Material Maker."
     },
     "orig:substance-3d-designer:perf.scope": {
-      "h": "c6f60f9b9ed8",
-      "t": "Trois séries sur un Mac à 4,096 × 4,096 pixels · 27 décembre 2026"
+      "h": "954b97b45b2a",
+      "t": "Trois tours sur un Mac en 4,096 × 4,096 pixels · 28 décembre 2026"
     },
     "orig:substance-3d-designer:perf.method": {
-      "h": "d6758cf26684",
-      "t": "Nous avons exécuté Substance 3D Designer 16.1.2 et l’application Mac de MaterialCraft (0.5.0) sur un Mac M4 doté de 16 Go de mémoire et de macOS 26.6.2 le 27 décembre 2026. Les deux applications travaillaient en 4,096 × 4,096 pixels. Nous avons alterné l’ordre de passage sur trois séries et retenu le temps médian pour chaque tâche. Nous avons chronométré la modification depuis la touche qui applique le nombre jusqu’à la mise à jour finale de la carte de couleurs. Il s’agissait de Return dans Designer et du chiffre lui-même dans MaterialCraft."
+      "h": "af614e13abe9",
+      "t": "Nous avons exécuté Substance 3D Designer 16.1.2, l’app Mac de MaterialCraft (0.5.0) et Material Maker 1.8 sur un Mac mini doté d’une puce M4, de 16 Go de mémoire et de macOS 26.6.2 le 28 décembre 2026. Les trois ont construit le même graphe et exporté les maps de couleur, de hauteur et de rugosité en 4,096 × 4,096 pixels au format PNG 8 bits. Sur trois tours, nous avons changé l’app qui passait en premier et retenu le temps médian de chaque tâche. Le même enregistreur d’écran a chronométré les trois. L’ouverture allait de l’appui sur Open au dernier changement à l’écran. La modification allait de l’application de la nouvelle valeur à la map de couleur terminée : le chiffre dans MaterialCraft, Entrée dans Designer et le premier mouvement du glissement dans Material Maker. L’export allait de l’appui sur Export jusqu’à ce que les fichiers soient écrits et que l’app annonce avoir terminé."
     },
     "orig:substance-3d-designer:perf.limits": {
-      "h": "0b6c7ea4325f",
-      "t": "MaterialCraft démarre avec un aperçu de 512 pixels. Nous l’avons augmenté pour correspondre à Designer, MaterialCraft peut donc paraître plus rapide avec son réglage par défaut. Nous avons exclu les séries antérieures effectuées à d’autres résolutions. Nous avons testé Material Maker face à la version web de MaterialCraft sous Linux. Le test Designer utilisait l’application Mac de MaterialCraft, nous ne pouvons donc pas placer Material Maker sur la même échelle."
+      "h": "b9f97ab31fd8",
+      "t": "Avant les appuis chronométrés, un script a lu les commandes des deux apps gratuites, ce qui a pu les ralentir, surtout MaterialCraft. MaterialCraft et Designer ont utilisé une copie du graphe avec trois nœuds réglés sur 8 bits. Material Maker a utilisé un graphe équivalent avec sa propre précision, et sa vue 2D dessine à la taille de son panneau. Il s’agit d’un seul graphe bitmap, d’autres peuvent donc donner des résultats différents."
     },
     "orig:substance-3d-designer:perf.evidence": {
       "h": "807d499e54d6",

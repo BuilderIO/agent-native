@@ -1738,15 +1738,13 @@ it.each(["conductor", "tableplus"])(
   },
 );
 
-// oracle-change: Designer has one graded trial. The web comparison supplies no Material Maker grade.
-it("links German Designer timings and calculates Material Maker’s overall without speed", async () => {
+// oracle-change: One Mac session on December 28 now grades all three apps, Material Maker included.
+it("links German Designer timings for all three apps", async () => {
   const { page, html } = await germanSpeedPage("substance-3d-designer");
   expect(page.separateTests).toBeFalsy();
-  expect(html).toContain("Material Maker nicht direkt gegen Designer gemessen");
+  expect(html).not.toContain("Material Maker nicht direkt gegen Designer");
   const maker = html.split('id="score-material-maker"')[1]?.split("</tr>")[0];
-  expect(maker).toContain("49.8");
-  expect(maker).toContain("Nicht getestet");
-  expect(maker).not.toContain('href="#performance"');
+  expect(maker).toContain('href="#performance"');
 });
 
 it("links German Midjourney grades to a chart supplied only as an additional trial", async () => {

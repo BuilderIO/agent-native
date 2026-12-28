@@ -1972,32 +1972,35 @@ it("grades Sibelius First, MuseScore Studio and LilyPond from one Mac test", () 
   expect(fieldwork?.additionalTrials?.some((t) => t.graded)).toBe(false);
 });
 
-it("uses the matched Mac graph for Designer and MaterialCraft and leaves the separate web comparison ungraded", () => {
+// oracle-change: A December 28 Mac session times all three apps on the same graph and replaces the two-app run.
+it("uses the matched Mac graph for Designer, MaterialCraft and Material Maker and leaves the separate web comparison ungraded", () => {
   const guide = alternatives.find(
     (page) => page.slug === "substance-3d-designer",
   );
   const review = reviews.find((item) => item.id === "materialcraft");
   assert(guide && review);
   const { originalScores, rows, fieldwork } = guideScores(guide);
-  expect(originalScores.performance).toBe(100);
+  expect(originalScores.performance).toBeCloseTo(90.81, 2);
   expect(rows.find((r) => r.app === "MaterialCraft")?.performance).toBeCloseTo(
-    60.28,
+    34.69,
     2,
   );
-  expect(reviewReport(review).score.performance).toBeCloseTo(60.28, 2);
-  // oracle-change: The Linux test used a different edition of MaterialCraft.
-  expect(rows.find((r) => r.app === "Material Maker")?.performance).toBeNull();
+  expect(reviewReport(review).score.performance).toBeCloseTo(34.69, 2);
+  expect(rows.find((r) => r.app === "Material Maker")?.performance).toBeCloseTo(
+    40.5,
+    2,
+  );
   expect(fieldwork?.additionalTrials?.[0]?.unranked).toBe(true);
   assert(fieldwork?.trial);
   expect(
     matchedTasks(
-      ["Substance 3D Designer", "MaterialCraft"],
+      ["Substance 3D Designer", "MaterialCraft", "Material Maker"],
       fieldwork.trial,
     ).map(({ values }) => values),
   ).toEqual([
-    [2860, 3941],
-    [483, 1505],
-    [1950, 2723],
+    [2528, 3948, 2076],
+    [392, 1451, 241],
+    [602, 2179, 10565],
   ]);
 });
 

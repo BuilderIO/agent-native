@@ -81,8 +81,8 @@
       "t": "MaterialCraft Mac 版中的連接方塊，以及圓角立方體上的綠色釉面磁磚"
     },
     "rev:materialcraft:perf": {
-      "h": "d5c97dfe178f",
-      "t": "**Designer 在三項工作上都比 MaterialCraft 的 Mac 應用程式更快完成。** 更改一個數值後，色彩圖在 Designer 中約半秒更新，在 MaterialCraft 中則花了約一秒半。我們尚未將 Material Maker 與 Designer 直接對比計時，因此它在這裡沒有速度成績。"
+      "h": "0c0012a9614c",
+      "t": "**在 Mac 上，Material Maker 開啟節點圖和顯示修改結果最快。** Designer 儲存三張貼圖用時不到一秒，MaterialCraft 約兩秒，Material Maker 約十一秒。"
     },
     "rev:materialcraft:method[0][0]": {
       "h": "1692883ed0a6",
@@ -385,20 +385,20 @@
       "t": "Substance 3D Designer 中的石材質，呈現為相連區塊、圓柱體上的材質和扁平圖片"
     },
     "orig:substance-3d-designer:perf.summary": {
-      "h": "d5c97dfe178f",
-      "t": "**Designer 在三項工作上都比 MaterialCraft 的 Mac 應用程式更快完成。** 更改一個數值後，色彩圖在 Designer 中約半秒更新，在 MaterialCraft 中則花了約一秒半。我們尚未將 Material Maker 與 Designer 直接對比計時，因此它在這裡沒有速度成績。"
+      "h": "0c0012a9614c",
+      "t": "**在 Mac 上，Material Maker 開啟節點圖和顯示修改結果最快。** Designer 儲存三張貼圖用時不到一秒，MaterialCraft 約兩秒，Material Maker 約十一秒。"
     },
     "orig:substance-3d-designer:perf.scope": {
-      "h": "c6f60f9b9ed8",
-      "t": "在同一台 Mac 上以 4,096 × 4,096 像素進行三回合測試 · 2026 年 12 月 27 日"
+      "h": "954b97b45b2a",
+      "t": "在一台 Mac 上以 4,096 × 4,096 像素進行三輪測試 · 2026年12月28日"
     },
     "orig:substance-3d-designer:perf.method": {
-      "h": "d6758cf26684",
-      "t": "我們於 2026 年 12 月 27 日，在同一台配備 16 GB 記憶體、執行 macOS 26.6.2 的 M4 Mac 上執行 Substance 3D Designer 16.1.2 與 MaterialCraft 的 Mac 應用程式 (0.5.0)。兩者都以 4,096 × 4,096 像素運作。我們共進行三回合，並輪流決定由哪個應用程式先執行，每項工作取中間值。編輯計時從套用數值的按鍵起算，直到最終色彩圖更新完成為止。在 Designer 中是 Return 完成，在 MaterialCraft 中則是輸入數字本身完成。"
+      "h": "af614e13abe9",
+      "t": "2026年12月28日，我們在一台配備 M4 晶片、16 GB 記憶體和 macOS 26.6.2 的 Mac mini 上執行 Substance 3D Designer 16.1.2、MaterialCraft 的 Mac 應用程式（0.5.0）和 Material Maker 1.8。三者建立了同一個節點圖，並將顏色、高度和粗糙度貼圖以 4,096 × 4,096 像素匯出為 8 位元 PNG 檔案。三輪測試中輪換先執行的應用程式，每項工作取中間值。三者用同一個螢幕錄製工具計時。開啟時間從按下 Open 算到螢幕上最後一次變化。編輯時間從套用新數值算到顏色貼圖完成：MaterialCraft 從輸入數字起，Designer 從按下 Return 鍵起，Material Maker 從拖曳的第一下移動起。匯出時間從按下 Export 算到檔案寫入完畢且應用程式提示完成。"
     },
     "orig:substance-3d-designer:perf.limits": {
-      "h": "0b6c7ea4325f",
-      "t": "MaterialCraft 預設以 512 像素預覽。我們將解析度提高到與 Designer 相同，因此 MaterialCraft 在預設設定下可能感覺更快。我們未納入先前使用不同解析度的測試結果。我們在 Linux 上將 Material Maker 與 MaterialCraft 網頁版進行對比測試。Designer 測試使用的是 MaterialCraft 的 Mac 應用程式，因此我們無法將 Material Maker 放在同一個尺度上。"
+      "h": "b9f97ab31fd8",
+      "t": "在計時操作之前，指令碼讀取了兩款免費應用程式的控制項，這可能拖慢了它們，尤其是 MaterialCraft。MaterialCraft 和 Designer 使用節點圖的副本，其中三個節點設為 8 位元。Material Maker 使用以其自身精度製作的對應節點圖，其 2D 檢視以面板大小繪製。這只是一個點陣圖節點圖，其他節點圖的結果可能不同。"
     },
     "orig:substance-3d-designer:perf.evidence": {
       "h": "807d499e54d6",
