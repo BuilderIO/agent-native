@@ -109,8 +109,8 @@
       "t": "O Illustrator é a referência para o próprio formato, por isso a compatibilidade aparece como “Formato nativo”. A nota geral não a considera."
     },
     "rev:vectorcraft:method[1][0]": {
-      "h": "11d27514025e",
-      "t": "Testamos o Image Trace com 16 cores e o Expand em uma imagem de borboleta com 2.000 pixels de largura no VectorCraft 0.25.3 para a web. Em um SVG, movemos um ponto com Direct Selection e a curva adjacente se moveu junto. Em Separations Preview, conseguimos ver apenas a tinta ciano em tons de cinza. Não imprimimos o desenho. Nossas informações sobre suporte a .ai vêm da documentação dos criadores, e lemos o código-fonte do servidor MCP sem executá-lo. Em um teste separado no Chromium headless, salvamos um círculo e um retângulo em pranchetas diferentes e reabrimos o arquivo em uma nova sessão. Exportamos cada prancheta como PNG e SVG. Neste documento CMYK, algumas amostras pareciam azuis no seletor, mas geraram outras cores no arquivo salvo e nas exportações. Não testamos malha de gradiente."
+      "h": "aa08bc46c4a9",
+      "t": "Testamos o Image Trace com 16 cores e o Expand em uma imagem de borboleta com 2.000 pixels de largura no VectorCraft 0.25.3 para a web. Em um SVG, movemos um ponto com Direct Selection e a curva adjacente se moveu junto. Em Separations Preview, conseguimos ver apenas a tinta ciano em tons de cinza. Não imprimimos o desenho. Nossas informações sobre suporte a .ai vêm da documentação dos criadores, e lemos o código-fonte do servidor MCP sem executá-lo. Em um teste separado no Chromium headless, salvamos um círculo e um retângulo em pranchetas diferentes e reabrimos o arquivo em uma nova sessão. Exportamos cada prancheta como PNG e SVG. Neste documento CMYK, algumas amostras pareciam azuis no seletor, mas geraram outras cores no arquivo salvo e nas exportações. No Chrome headless usamos Object > Create Gradient Mesh em um retângulo, definimos três linhas e três colunas, alteramos as cores de três pontos e movemos o ponto central. Reabrimos o projeto em uma nova sessão e conferimos a malha e suas cores. O SVG exportado continha 113 polígonos e nenhuma malha de gradiente."
     },
     "rev:vectorcraft:method[2][0]": {
       "h": "014aaba12576",
@@ -417,8 +417,8 @@
       "t": "Ambos permitem visualizar tintas individuais antes de imprimir. No Separations Preview do VectorCraft, o ciano aparece em tons de cinza; não imprimimos com ele."
     },
     "rev:vectorcraft:note:gradient-mesh": {
-      "h": "2085c4a12dd5",
-      "t": "Ambos oferecem suporte a malhas de gradiente para misturar cores suavemente em uma superfície. Não testamos pessoalmente as malhas de gradiente no VectorCraft."
+      "h": "1ef52d7782c2",
+      "t": "Ambos oferecem suporte a malhas de gradiente. Guarde o arquivo do VectorCraft se quiser manter a malha. Ele preservou as cores e as posições dos pontos quando o reabrimos. O SVG usou 113 polígonos coloridos no lugar."
     },
     "rev:vectorcraft:story:logo.b[1].img[0].detail": {
       "h": "6dfbd9bfc6aa",

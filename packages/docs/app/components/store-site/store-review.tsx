@@ -26,6 +26,7 @@ import { EditorLabel } from "./store-editor-label";
 import { EditorPerformance } from "./store-editor-performance";
 import { EditorWindows, heroGrid, heroText } from "./store-editor-windows";
 import { appIcon, EvenIcon } from "./store-even-icon";
+import { EvidenceLabels } from "./store-evidence-labels";
 import { PsdFidelity } from "./store-file-fidelity";
 import { guideScore } from "./store-file-results";
 import { gradePanels } from "./store-grade-preview";
@@ -88,7 +89,15 @@ function ReviewParagraphs({ value }: { value: string }) {
   ));
 }
 
-export function StoreReview({
+export function StoreReview(props: Parameters<typeof ReviewContent>[0]) {
+  return (
+    <EvidenceLabels.Provider value={props.evidenceLabels}>
+      <ReviewContent {...props} />
+    </EvidenceLabels.Provider>
+  );
+}
+
+function ReviewContent({
   review,
   score,
   originalScores,
@@ -110,6 +119,7 @@ export function StoreReview({
   translatedSpeedNotes?: string[];
   featureNames?: readonly string[] | undefined;
   appendixNames?: readonly string[] | undefined;
+  evidenceLabels?: Record<string, string> | undefined;
   taskLabels?: Record<string, string> | undefined;
   original?: ReturnType<typeof reviewOriginal>;
   questions?: ReturnType<

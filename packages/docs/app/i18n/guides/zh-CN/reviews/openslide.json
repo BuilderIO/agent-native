@@ -439,6 +439,10 @@
     "rev:openslide:story:share-the-deck.b[2].img[0].alt": {
       "h": "1b6b90bba488",
       "t": "Open Slide 导出的演示文稿，在 PowerPoint 中打开，SCIENCE 文本框被选中进行编辑"
+    },
+    "rev:openslide:perf": {
+      "h": "e1a4f2ab86b2",
+      "t": "**最早把 465 页演示文稿做成 PDF 的是 PowerPoint。** PowerPoint 用了几秒，Open Slide 约九秒，DeckCraft 网页版将近四分钟。DeckCraft 保存 PowerPoint 文件比 PowerPoint 稍早，而 PowerPoint 最先打开演示文稿。"
     }
   }
 }

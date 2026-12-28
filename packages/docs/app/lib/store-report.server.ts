@@ -322,11 +322,6 @@ function sharedSpeed(slug: string, name: string, reviewId?: string) {
       href: "/apps/reviews/stackedit/#performance",
       note: "StackEdit’s speed grade compares it with Zettlr on a Mac. Typora wasn’t in this test.",
     };
-  if (slug === "cursor" && name === "VS Code (OSS)")
-    return {
-      source: "vs-code",
-      note: "VS Code (OSS) has its speed grade from our December 24 test. It wasn’t in the test with Cursor.",
-    };
   if (
     slug === "premiere-pro" &&
     reviewId &&
@@ -360,11 +355,6 @@ function sharedSpeed(slug: string, name: string, reviewId?: string) {
     return {
       source: "outlook",
       note: `Thunderbird got its speed letter in our test with MailCraft. ${slug === "gmail" ? "Gmail" : "Superhuman"} wasn’t in that test.`,
-    };
-  if (slug === "powerpoint" && name === "Open Slide")
-    return {
-      source: "pitch",
-      note: "This speed letter comes from timing Open Slide against Pitch and DeckCraft, not PowerPoint.",
     };
   if (slug === "google-sheets" && name === "GridCraft")
     return {

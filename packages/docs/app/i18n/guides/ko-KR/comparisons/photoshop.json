@@ -345,8 +345,8 @@
       "t": "Compositor에서 RAW 사진을 편집할 수 있나요?"
     },
     "alt:photoshop:app:compositor.rev.qa[2].a": {
-      "h": "99bb4fd439cf",
-      "t": "Compositor 문서에는 RAW 현상 단계와 밝기, 색상, 디테일, 렌즈 보정을 위한 Camera Raw 필터가 안내되어 있습니다. 저희는 사용해 보지 않았습니다."
+      "h": "b6d67438dd2f",
+      "t": "Compositor는 RAW 현상을 문서화하고 있지만, 저희는 RAW 파일을 열어 보지 않았습니다. Mac용 Compositor 1.9.5에서 합성 이미지에 Camera Raw 필터를 사용했습니다. Exposure를 +1로 설정하자 내보낸 픽셀이 밝아졌고 −1로 설정하자 어두워졌습니다. 0과 Undo 뒤에는 픽셀이 원본과 일치했습니다."
     },
     "alt:photoshop:app:compositor.rev.qa[2].sources[0]": {
       "h": "699856419c03",

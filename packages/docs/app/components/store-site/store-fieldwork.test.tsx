@@ -655,7 +655,8 @@ it("grades Univer Sheets through GridCraft on a Mac and keeps GridCraft's Excel 
   const speed = (app: string) =>
     rows.find((row) => row.app === app)?.performance;
   // oracle-change: Linked tests are now scaled job by job and need the same jobs and close shared times.
-  expect(speed("Univer Sheets")).toBeCloseTo(19.91, 2);
+  // oracle-change: Univer Sheets was rerun within 15% of GridCraft, so it’s on Google Sheets’ scale.
+  expect(speed("Univer Sheets")).toBeCloseTo(4.747, 2);
   // oracle-change: LibreOffice Calc ran the same three jobs against GridCraft’s web edition on December 28.
   expect(speed("LibreOffice Calc")).toBeCloseTo(54.86, 2);
   // oracle-change: Google Sheets and GridCraft’s web edition completed three jobs on the same workbook.
@@ -674,12 +675,13 @@ it("grades Univer Sheets through GridCraft on a Mac and keeps GridCraft's Excel 
   assert(mac);
   expect(mac.apart).toBe(true);
   // oracle-change: Linked tests are now scaled job by job and need the same jobs and close shared times.
-  expect(mac.linkThrough).toBeUndefined();
+  // oracle-change: Univer Sheets was rerun within 15% of GridCraft, so it’s on Google Sheets’ scale.
+  expect(mac.linkThrough).toBe("GridCraft");
   expect(fieldwork?.additionalTrials?.at(1)?.linkThrough).toBe("GridCraft");
   expect(mac.runs.map(({ tasks }) => tasks.length)).toEqual([3, 3]);
   expect(
     100 / (speedRatios(["Univer Sheets", "GridCraft"], mac)[0] ?? 0),
-  ).toBeCloseTo(19.91306613428, 8);
+  ).toBeCloseTo(19.73833113299, 8);
 });
 
 // oracle-change: The December 27 Mac audio test grades Live separately from the December 26 Linux MIDI test.
@@ -1240,10 +1242,12 @@ it("grades PowerPoint and Google Slides in separate tests", () => {
   assert(guide);
   const { rows, originalScores, fieldwork } = guideScores(guide);
   const main = speedScores(
-    ["Microsoft PowerPoint", "DeckCraft"],
+    ["Microsoft PowerPoint", "DeckCraft", "Open Slide"],
     fieldwork?.trial,
   );
-  expect(main[0]?.score).toBeCloseTo(63.41, 2);
+  // oracle-change: The main test now has Open Slide and saves a .pptx instead of duplicating.
+  expect(main[0]?.score).toBeCloseTo(92.95, 2);
+  expect(main[2]?.score).toBeCloseTo(40.74, 2);
   expect(main[1]?.score).toBeCloseTo(25.36, 2);
   const macApp = speedScores(
     ["Microsoft PowerPoint", "DeckCraft"],
@@ -1286,39 +1290,38 @@ it("grades Conductor and T3 Code from their own test in the guide and T3 Code re
 });
 
 // oracle-change: Zed completed the December 27 jobs, including the new duplicate removal test.
-it("scores standalone code-server separately from the embedded editor", () => {
-  const extra = storeFieldwork("en-US", "cursor")?.additionalTrials?.find(
-    (t) => t.apart,
-  );
-  assert(extra);
-  expect(
-    speedScores(["Cursor", "code-server"], extra).map((result) =>
-      result?.score.toFixed(2),
-    ),
-  ).toEqual(["100.00", "71.26"]);
-});
-
-it("grades the same three editors on both guides and keeps the original OSS result", () => {
+// oracle-change: All four editors ran the same three jobs on December 28.
+it("grades the embedded editor in the same four-app trial on both pages", () => {
   for (const slug of ["cursor", "vs-code"]) {
     const guide = alternatives.find((g) => g.slug === slug);
     assert(guide);
     const { fieldwork, rows } = guideScores(guide);
     const trial = fieldwork?.trial;
     assert(trial);
+    expect(fieldwork.additionalTrials ?? []).toEqual([]);
     expect(
       trial.runs.map((run) => run.tasks.map((task) => task.ms.length)),
+    ).toEqual(Array.from({ length: 4 }, () => [3, 3, 3]));
+    expect(
+      trial.runs.map((run) => run.tasks.map((task) => task.ms[1])),
     ).toEqual([
-      [5, 5, 3],
-      [5, 5, 3],
-      [3, 3, 3],
+      [2348.51, 1059.75, 2507.95],
+      [2549.62, 1382.53, 3129.64],
+      [3088.81, 2041.5, 3578.34],
+      [161.41, 135.12, 350.49],
     ]);
-    const scores = speedScores(["VS Code", "Cursor", "Zed"], trial);
+    const scores = speedScores(
+      ["VS Code", "Cursor", "VS Code (OSS)", "Zed"],
+      trial,
+    );
     expect(scores.map((r) => r?.score.toFixed(2))).toEqual([
-      "15.48",
-      "15.22",
+      "16.38",
+      "13.68",
+      "10.70",
       "100.00",
     ]);
     expect(scores.map((r) => r?.range)).toEqual([
+      undefined,
       undefined,
       undefined,
       undefined,
@@ -1326,7 +1329,7 @@ it("grades the same three editors on both guides and keeps the original OSS resu
     expect(rows.find((row) => row.app === "Zed")?.performance).toBe(100);
     expect(
       rows.find((row) => row.app === "VS Code (OSS)")?.performance,
-    ).toBeCloseTo(15.73, 2);
+    ).toBeCloseTo(10.7, 2);
   }
 });
 
@@ -1972,32 +1975,35 @@ it("grades Sibelius First, MuseScore Studio and LilyPond from one Mac test", () 
   expect(fieldwork?.additionalTrials?.some((t) => t.graded)).toBe(false);
 });
 
-it("uses the matched Mac graph for Designer and MaterialCraft and leaves the separate web comparison ungraded", () => {
+// oracle-change: A December 28 Mac session times all three apps on the same graph and replaces the two-app run.
+it("uses the matched Mac graph for Designer, MaterialCraft and Material Maker and leaves the separate web comparison ungraded", () => {
   const guide = alternatives.find(
     (page) => page.slug === "substance-3d-designer",
   );
   const review = reviews.find((item) => item.id === "materialcraft");
   assert(guide && review);
   const { originalScores, rows, fieldwork } = guideScores(guide);
-  expect(originalScores.performance).toBe(100);
+  expect(originalScores.performance).toBeCloseTo(90.81, 2);
   expect(rows.find((r) => r.app === "MaterialCraft")?.performance).toBeCloseTo(
-    60.28,
+    34.69,
     2,
   );
-  expect(reviewReport(review).score.performance).toBeCloseTo(60.28, 2);
-  // oracle-change: The Linux test used a different edition of MaterialCraft.
-  expect(rows.find((r) => r.app === "Material Maker")?.performance).toBeNull();
+  expect(reviewReport(review).score.performance).toBeCloseTo(34.69, 2);
+  expect(rows.find((r) => r.app === "Material Maker")?.performance).toBeCloseTo(
+    40.5,
+    2,
+  );
   expect(fieldwork?.additionalTrials?.[0]?.unranked).toBe(true);
   assert(fieldwork?.trial);
   expect(
     matchedTasks(
-      ["Substance 3D Designer", "MaterialCraft"],
+      ["Substance 3D Designer", "MaterialCraft", "Material Maker"],
       fieldwork.trial,
     ).map(({ values }) => values),
   ).toEqual([
-    [2860, 3941],
-    [483, 1505],
-    [1950, 2723],
+    [2528, 3948, 2076],
+    [392, 1451, 241],
+    [602, 2179, 10565],
   ]);
 });
 
@@ -2048,8 +2054,7 @@ it("keeps unlinked speed tests out of a speed column", () => {
     tableplus: ["DbGate"],
     dropbox: ["Nextcloud"],
     autocad: ["LibreCAD", "QCAD Community"],
-    "vs-code": ["VS Code (OSS)"],
-    cursor: ["VS Code (OSS)"],
+    // oracle-change: Both editor pages now use the four-app test.
     manus: ["Hermes Agent"],
     "ableton-live": ["Helio"],
     // oracle-change: One Mac test now grades all three Sibelius page apps, so none is unlinked.
@@ -2059,9 +2064,10 @@ it("keeps unlinked speed tests out of a speed column", () => {
     // oracle-change: All four Final Cut Pro page editors are now timed in one test.
     word: ["GenOffice Docs"],
     excel: ["GenOffice Sheets", "Univer Sheets"],
-    // oracle-change: Calc is linked through GridCraft, and Univer is not.
-    "google-sheets": ["GridCraft", "Univer Sheets"],
-    powerpoint: ["Google Slides", "Open Slide"],
+    // oracle-change: Calc and Univer are both linked through GridCraft.
+    "google-sheets": ["GridCraft"],
+    // oracle-change: Open Slide now ran in the PowerPoint test.
+    powerpoint: ["Google Slides"],
     acrobat: ["ONLYOFFICE Document Editor"],
     onenote: ["AFFiNE"],
     // oracle-change: Only StackEdit’s grade still comes from a separate test.

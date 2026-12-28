@@ -185,8 +185,8 @@
       "t": "**Mude a cor de um botão em um só lugar.** Todas as quatro cópias ligadas receberam a nova cor."
     },
     "alt:figma:app:figcraft.rev.bad[0]": {
-      "h": "480668e975b8",
-      "t": "**Um cliente vê um protótipo mais simples.** A página da web exportada não inclui rolagem nem sobreposições."
+      "h": "c142b766058b",
+      "t": "**O cliente vê um protótipo mais simples.** A exportação web do FigCraft 0.21.0 permite rolar uma tela alta, mas deixa de fora sobreposições e rolagem dentro de parte de uma tela."
     },
     "alt:figma:app:figcraft.rev.bad[1]": {
       "h": "2cc58f3e565f",
@@ -457,8 +457,8 @@
       "t": "Jogável, mais simples"
     },
     "alt:figma:compat.table.row[0].c[2]": {
-      "h": "c00b54b3b562",
-      "t": "O arquivo .fig também **perde comentários, medições e notas de desenvolvedor**. O protótipo web ignora rolagem e sobreposições."
+      "h": "fb1d52572583",
+      "t": "O arquivo .fig também **perde comentários, medições e notas para desenvolvedores**. Na exportação web separada, a navegação e Back funcionaram, mas sobreposições e rolagem dentro de uma tela não. Uma tela alta inteira rolou na 0.21.0, mas não na 0.20.0."
     },
     "alt:figma:compat.table.row[1].c[0]": {
       "h": "433a21e503da",

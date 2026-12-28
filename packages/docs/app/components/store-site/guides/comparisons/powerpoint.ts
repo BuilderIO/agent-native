@@ -1,6 +1,7 @@
 import {
   deckcraftMacTrial,
   googleSlidesTrial,
+  powerpointThreeTrial,
   powerpointTrial,
 } from "../powerpoint-performance";
 import type { GuideData } from "./types";
@@ -8,8 +9,8 @@ import type { GuideData } from "./types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const powerpoint: GuideData = {
   slug: "powerpoint",
-  trial: powerpointTrial,
-  additionalTrials: [googleSlidesTrial, deckcraftMacTrial],
+  trial: powerpointThreeTrial,
+  additionalTrials: [googleSlidesTrial, deckcraftMacTrial, powerpointTrial],
   gridIntro:
     "DeckCraft keeps the familiar PowerPoint tools, while Google Slides lets the team work in one file.\n\n**Open Slide has no PowerPoint importer.** Start with a blank deck or slides your coding agent writes as code.",
   grid: {

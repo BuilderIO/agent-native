@@ -29,6 +29,7 @@ import {
 import { comparisonPage } from "../components/store-site/store-comparison";
 import { questionsFor } from "../components/store-site/store-comparison-questions";
 import { separateTests } from "../components/store-site/store-fieldwork";
+import { featureReport } from "../components/store-site/store-photo-report-data";
 import { storeRequestEnabled } from "../components/store-site/store-site-flag";
 import { loadDocsMessages } from "../i18n";
 import {
@@ -36,6 +37,7 @@ import {
   gradingTrialIndex,
   missingPairedNotes,
 } from "../lib/comparison-bundle.server";
+import { localizedEvidenceLabels } from "../lib/evidence-labels.server";
 import { localizedFeatureRows } from "../lib/feature-rows.server";
 import { gradeReasons } from "../lib/grade-reasons.server";
 import { walkAppGuide } from "../lib/guides-i18n-walk";
@@ -221,6 +223,16 @@ export async function loader({
     ),
     featureNames: localized.featureNames,
     appendixNames: localized.appendixNames,
+    evidenceLabels: guide
+      ? localizedEvidenceLabels(locale, [
+          ...((localizedFieldwork?.grid ?? featureReport(guide.slug))?.apps ??
+            []),
+          guide.name,
+          ...guide.apps.map((app) => app.name),
+          ...(scores ?? []).map((row) => row.app),
+          ...(stage2?.words?.outside ?? []).map((app) => app.name),
+        ])
+      : undefined,
     taskLabels: localizedTaskLabels(locale, [
       localizedFieldwork?.trial,
       ...(localizedFieldwork?.additionalTrials ?? []),

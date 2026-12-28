@@ -325,20 +325,20 @@
       "t": "Substance 3D Designer 中的石材質，呈現為相連區塊、圓柱體上的材質和扁平圖片"
     },
     "orig:substance-3d-designer:perf.summary": {
-      "h": "d5c97dfe178f",
-      "t": "**Designer 在三項工作上都比 MaterialCraft 的 Mac 應用程式更快完成。** 更改一個數值後，色彩圖在 Designer 中約半秒更新，在 MaterialCraft 中則花了約一秒半。我們尚未將 Material Maker 與 Designer 直接對比計時，因此它在這裡沒有速度成績。"
+      "h": "0c0012a9614c",
+      "t": "**在 Mac 上，Material Maker 開啟節點圖和顯示修改結果最快。** Designer 儲存三張貼圖用時不到一秒，MaterialCraft 約兩秒，Material Maker 約十一秒。"
     },
     "orig:substance-3d-designer:perf.scope": {
-      "h": "c6f60f9b9ed8",
-      "t": "在同一台 Mac 上以 4,096 × 4,096 像素進行三回合測試 · 2026 年 12 月 27 日"
+      "h": "954b97b45b2a",
+      "t": "在一台 Mac 上以 4,096 × 4,096 像素進行三輪測試 · 2026年12月28日"
     },
     "orig:substance-3d-designer:perf.method": {
-      "h": "d6758cf26684",
-      "t": "我們於 2026 年 12 月 27 日，在同一台配備 16 GB 記憶體、執行 macOS 26.6.2 的 M4 Mac 上執行 Substance 3D Designer 16.1.2 與 MaterialCraft 的 Mac 應用程式 (0.5.0)。兩者都以 4,096 × 4,096 像素運作。我們共進行三回合，並輪流決定由哪個應用程式先執行，每項工作取中間值。編輯計時從套用數值的按鍵起算，直到最終色彩圖更新完成為止。在 Designer 中是 Return 完成，在 MaterialCraft 中則是輸入數字本身完成。"
+      "h": "af614e13abe9",
+      "t": "2026年12月28日，我們在一台配備 M4 晶片、16 GB 記憶體和 macOS 26.6.2 的 Mac mini 上執行 Substance 3D Designer 16.1.2、MaterialCraft 的 Mac 應用程式（0.5.0）和 Material Maker 1.8。三者建立了同一個節點圖，並將顏色、高度和粗糙度貼圖以 4,096 × 4,096 像素匯出為 8 位元 PNG 檔案。三輪測試中輪換先執行的應用程式，每項工作取中間值。三者用同一個螢幕錄製工具計時。開啟時間從按下 Open 算到螢幕上最後一次變化。編輯時間從套用新數值算到顏色貼圖完成：MaterialCraft 從輸入數字起，Designer 從按下 Return 鍵起，Material Maker 從拖曳的第一下移動起。匯出時間從按下 Export 算到檔案寫入完畢且應用程式提示完成。"
     },
     "orig:substance-3d-designer:perf.limits": {
-      "h": "0b6c7ea4325f",
-      "t": "MaterialCraft 預設以 512 像素預覽。我們將解析度提高到與 Designer 相同，因此 MaterialCraft 在預設設定下可能感覺更快。我們未納入先前使用不同解析度的測試結果。我們在 Linux 上將 Material Maker 與 MaterialCraft 網頁版進行對比測試。Designer 測試使用的是 MaterialCraft 的 Mac 應用程式，因此我們無法將 Material Maker 放在同一個尺度上。"
+      "h": "029d12a3f483",
+      "t": "在計時操作之前，指令碼讀取了兩款免費應用程式的控制項，這可能拖慢了它們，尤其是 MaterialCraft。MaterialCraft 和 Designer 使用節點圖的副本，其中三個節點設為 8 位元。Material Maker 使用以其自身精度製作的對應節點圖，其 2D 檢視以面板大小繪製。開啟節點圖時，Material Maker 只顯示 3D 預覽。Designer 和 MaterialCraft 還會繪製完整的 4096 像素影像，因此 Material Maker 的開啟時間涵蓋的工作較少。這只是一個點陣圖節點圖，其他節點圖的結果可能不同。"
     },
     "orig:substance-3d-designer:perf.evidence": {
       "h": "807d499e54d6",
@@ -353,8 +353,8 @@
       "t": "**若其他人透過 SBSAR 檔案在 Painter 中調整你的材質**，或你依賴其資料庫，請繼續使用 Substance 3D Designer。\n\n**若你想為遊戲 (Unity、Unreal 或 Godot) 製作材質**，且沒有 Designer 專案需要一併帶入，可查看 Material Maker。它曾在重試前當機一次。\n\n**若想以類似 Designer 的版面建立材質**，且只需要完成的圖片，可試用 MaterialCraft。"
     },
     "cmp:substance-3d-designer:method": {
-      "h": "ff25a2244d9b",
-      "t": "我們從 Adobe 的文件取得 Substance 3D Designer 的功能資訊。SBS 是 Designer 自己的格式，因此其相容性顯示為 Native。整體分數不計入此項。\n\n「取得」會安裝 MaterialCraft 的網頁版。我們使用 Mac 應用程式與命令列工具來檢查圖磚、圖片匯出與 FX-Map。我們也查閱了開發者的文件與原始碼。\n\n我們在 Mac 上以 MaterialCraft 網頁版（0.5.0）與 Designer 16.1.2 試用了 12 個 Designer 專案。12 個專案全都由其他人製作並發布。其中五個是使用相同六個區塊、但數值不同的金屬材質。\n\n我們在 15 分鐘內逐一在 MaterialCraft 中開啟每個專案，更改一個數值，存為 SBS，再將副本與套用相同更改的原稿並排在 Designer 中開啟。過程中，我們為更改後的重新計算設定了 30 分鐘上限。\n\n其中兩個專案第一次嘗試時沒有結果，因此獲得第二次機會，且只計算第二次的結果。12 個專案全都在 MaterialCraft 中成功開啟；12 個存檔副本中，有 7 個能在 Designer 中開啟，套用的更改仍在，且不需要修復；這 7 個副本中有 4 個經我們兩位 AI 讀者（由兩個 AI 模型判斷存檔副本，而非人工判斷）判斷為正確。這 7 個副本中，有兩個（一個石材、一個鏽蝕材質）顯示出比原稿更細緻的細節。MaterialCraft 會將 1024 px 的圖片尺寸存入副本。原稿未設定尺寸，因此 Designer 以 256 px 繪製。讀者對最後一個副本意見不一致，該副本是一組木板。其餘五個副本是金屬材質。它們在 Designer 中開啟時，區塊之間的連接遺失了，我們的更改也沒有保留下來。在 MaterialCraft 中，它們的鏡面反射與光澤貼圖是黑色的，但在 Designer 中，原稿卻顯示有色彩。我們沒有評分其餘七個副本在 MaterialCraft 中的外觀，因為我們沒有將兩個應用程式設定為相同的圖片尺寸或相同的 3D 光源。這是我們的失誤，在看到讀者的判斷結果後，我們決定不將這項比較納入。\n\n在 Mac 上，MaterialCraft 的命令列工具以 1024 像素渲染了 180 個圖案、噪聲與材質中的 163 個。其餘 17 個失敗，包括 Dirt 4。\n\n我們在 Linux 與 Mac 上測試了 Material Maker 1.8。其 Blender 匯出的六張圖片全都成功開啟。在 Linux 上，我們檢查了已連接的區塊、資料庫、3D 預覽、SVG 圖案、匯出功能、SBSAR 發布與可調整材質；Material Maker 曾在重新連接色彩控制時於 Linux 上當機一次，但重試後恢復正常。\n\n在 Mac 上，我們尋找圖表書籤。我們也嘗試開啟一個用 MaterialCraft 自行製作的 SBS 檔案，但沒有任何檔案開啟成功。Material Maker 的程式碼只載入其自身的兩種專案檔案類型，因此其相容性分數為 0。每一列記錄了我們嘗試的內容，其餘資訊來自其文件與原始碼。\n\n我們計算兩次功能分數：第一次跳過未知項，第二次將未知項計算為缺失。若兩次的等級相同，我們採用較低的分數。若等級不同，或未知功能超過五分之一，我們不給予成績等級。\n\n我們在同一台 Mac 上以 4,096 × 4,096 像素測試 Designer 與 MaterialCraft 的計時。我們也使用 NVIDIA L4 顯示卡，在 Linux 上測試 MaterialCraft 與 Material Maker 的計時。"
+      "h": "20e4b4ca7e20",
+      "t": "我們從 Adobe 的文件取得 Substance 3D Designer 的功能資訊。SBS 是 Designer 自己的格式，因此其相容性顯示為 Native。整體分數不計入此項。\n\n「取得」會安裝 MaterialCraft 的網頁版。我們使用 Mac 應用程式與命令列工具來檢查圖磚、圖片匯出與 FX-Map。我們也查閱了開發者的文件與原始碼。\n\n我們在 Mac 上以 MaterialCraft 網頁版（0.5.0）與 Designer 16.1.2 試用了 12 個 Designer 專案。12 個專案全都由其他人製作並發布。其中五個是使用相同六個區塊、但數值不同的金屬材質。\n\n我們在 15 分鐘內逐一在 MaterialCraft 中開啟每個專案，更改一個數值，存為 SBS，再將副本與套用相同更改的原稿並排在 Designer 中開啟。過程中，我們為更改後的重新計算設定了 30 分鐘上限。\n\n其中兩個專案第一次嘗試時沒有結果，因此獲得第二次機會，且只計算第二次的結果。12 個專案全都在 MaterialCraft 中成功開啟；12 個存檔副本中，有 7 個能在 Designer 中開啟，套用的更改仍在，且不需要修復；這 7 個副本中有 4 個經我們兩位 AI 讀者（由兩個 AI 模型判斷存檔副本，而非人工判斷）判斷為正確。這 7 個副本中，有兩個（一個石材、一個鏽蝕材質）顯示出比原稿更細緻的細節。MaterialCraft 會將 1024 px 的圖片尺寸存入副本。原稿未設定尺寸，因此 Designer 以 256 px 繪製。讀者對最後一個副本意見不一致，該副本是一組木板。其餘五個副本是金屬材質。它們在 Designer 中開啟時，區塊之間的連接遺失了，我們的更改也沒有保留下來。在 MaterialCraft 中，它們的鏡面反射與光澤貼圖是黑色的，但在 Designer 中，原稿卻顯示有色彩。我們沒有評分其餘七個副本在 MaterialCraft 中的外觀，因為我們沒有將兩個應用程式設定為相同的圖片尺寸或相同的 3D 光源。這是我們的失誤，在看到讀者的判斷結果後，我們決定不將這項比較納入。\n\n在 Mac 上，MaterialCraft 的命令列工具以 1024 像素渲染了 180 個圖案、噪聲與材質中的 163 個。其餘 17 個失敗，包括 Dirt 4。\n\n我們在 Linux 與 Mac 上測試了 Material Maker 1.8。其 Blender 匯出的六張圖片全都成功開啟。在 Linux 上，我們檢查了已連接的區塊、資料庫、3D 預覽、SVG 圖案、匯出功能、SBSAR 發布與可調整材質；Material Maker 曾在重新連接色彩控制時於 Linux 上當機一次，但重試後恢復正常。\n\n在 Mac 上，我們尋找圖表書籤。我們也嘗試開啟一個用 MaterialCraft 自行製作的 SBS 檔案，但沒有任何檔案開啟成功。Material Maker 的程式碼只載入其自身的兩種專案檔案類型，因此其相容性分數為 0。每一列記錄了我們嘗試的內容，其餘資訊來自其文件與原始碼。\n\n我們計算兩次功能分數：第一次跳過未知項，第二次將未知項計算為缺失。若兩次的等級相同，我們採用較低的分數。若等級不同，或未知功能超過五分之一，我們不給予成績等級。\n\n我們在一台 Mac 上以 4,096 × 4,096 像素測量了 Designer、MaterialCraft 和 Material Maker。我們也在配備 NVIDIA L4 顯示卡的 Linux 上測量了 MaterialCraft 和 Material Maker。"
     },
     "cmp:substance-3d-designer:row:connected-blocks.note": {
       "h": "e60dfcbba702",
@@ -453,12 +453,12 @@
       "t": "GitHub, 2026"
     },
     "cmp:substance-3d-designer:trial.summary": {
-      "h": "d5c97dfe178f",
-      "t": "**Designer 在三項工作上都比 MaterialCraft 的 Mac 應用程式更快完成。** 更改一個數值後，色彩圖在 Designer 中約半秒更新，在 MaterialCraft 中則花了約一秒半。我們尚未將 Material Maker 與 Designer 直接對比計時，因此它在這裡沒有速度成績。"
+      "h": "0c0012a9614c",
+      "t": "**在 Mac 上，Material Maker 開啟節點圖和顯示修改結果最快。** Designer 儲存三張貼圖用時不到一秒，MaterialCraft 約兩秒，Material Maker 約十一秒。"
     },
     "cmp:substance-3d-designer:trial.method": {
-      "h": "e0c07a0f02ca",
-      "t": "我們於 2026 年 12 月 27 日，在同一台配備 16 GB 記憶體、執行 macOS 26.6.2 的 M4 Mac 上執行 Substance 3D Designer 16.1.2 與 MaterialCraft 的 Mac 應用程式 (0.5.0)。兩者都以 4,096 × 4,096 像素運作。我們共進行三回合，並輪流決定由哪個應用程式先執行，每項工作取中間值。編輯計時從套用數值的按鍵起算，直到最終色彩圖更新完成為止。在 Designer 中是 Return 完成，在 MaterialCraft 中則是輸入數字本身完成。MaterialCraft 預設以 512 像素預覽。我們將解析度提高到與 Designer 相同，因此 MaterialCraft 在預設設定下可能感覺更快。我們未納入先前使用不同解析度的測試結果。我們在 Linux 上將 Material Maker 與 MaterialCraft 網頁版進行對比測試。Designer 測試使用的是 MaterialCraft 的 Mac 應用程式，因此我們無法將 Material Maker 放在同一個尺度上。"
+      "h": "af0fcd11525d",
+      "t": "2026年12月28日，我們在一台配備 M4 晶片、16 GB 記憶體和 macOS 26.6.2 的 Mac mini 上執行 Substance 3D Designer 16.1.2、MaterialCraft 的 Mac 應用程式（0.5.0）和 Material Maker 1.8。三者建立了同一個節點圖，並將顏色、高度和粗糙度貼圖以 4,096 × 4,096 像素匯出為 8 位元 PNG 檔案。三輪測試中輪換先執行的應用程式，每項工作取中間值。三者用同一個螢幕錄製工具計時。開啟時間從按下 Open 算到螢幕上最後一次變化。編輯時間從套用新數值算到顏色貼圖完成：MaterialCraft 從輸入數字起，Designer 從按下 Return 鍵起，Material Maker 從拖曳的第一下移動起。匯出時間從按下 Export 算到檔案寫入完畢且應用程式提示完成。 在計時操作之前，指令碼讀取了兩款免費應用程式的控制項，這可能拖慢了它們，尤其是 MaterialCraft。MaterialCraft 和 Designer 使用節點圖的副本，其中三個節點設為 8 位元。Material Maker 使用以其自身精度製作的對應節點圖，其 2D 檢視以面板大小繪製。開啟節點圖時，Material Maker 只顯示 3D 預覽。Designer 和 MaterialCraft 還會繪製完整的 4096 像素影像，因此 Material Maker 的開啟時間涵蓋的工作較少。這只是一個點陣圖節點圖，其他節點圖的結果可能不同。"
     },
     "cmp:substance-3d-designer:qa[0][0]": {
       "h": "b15c561718ba",
@@ -585,8 +585,8 @@
       "t": "**一次更改一個數值時，Material Maker 的回應比 MaterialCraft 網頁版更快。** 在那裡調整階梯會幾乎立即更新，MaterialCraft 則可能停頓將近九秒。\n\nMaterial Maker 開啟專案和匯出完成材質的速度也更快。這裡沒有包含 Substance 3D Designer，在其他節點圖上結果可能會不同。"
     },
     "cmp:substance-3d-designer:trial.scope": {
-      "h": "c6f60f9b9ed8",
-      "t": "在同一台 Mac 上以 4,096 × 4,096 像素進行三回合測試 · 2026 年 12 月 27 日"
+      "h": "954b97b45b2a",
+      "t": "在一台 Mac 上以 4,096 × 4,096 像素進行三輪測試 · 2026年12月28日"
     },
     "cmp:substance-3d-designer:add[0].method": {
       "h": "6959fad706ae",

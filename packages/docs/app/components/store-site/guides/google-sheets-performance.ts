@@ -1,18 +1,19 @@
 import type { Trial } from "../store-fieldwork";
 
 const univerSummary =
-  "**GridCraft was faster than Univer Sheets at all three jobs on a Mac.** Univer Sheets took about 12 seconds to recalculate, 34 to paste 60,000 rows and 14 to sort. GridCraft’s web edition took about 2, 3.5 and 5.";
+  "**GridCraft was faster than Univer Sheets at all three jobs on a Mac.** Univer Sheets took about 12 seconds to recalculate, 35 to paste 60,000 rows and 14 to sort. GridCraft’s web edition took about 2, 3.5 and 5.";
 const univerMethod =
-  "On December 27, 2026, we timed Univer Sheets 1.7.0, the free edition, and GridCraft’s web edition 0.20.0 in Chrome 159.0.8154.113 on the same Mac with an M4 chip, 16 GB of memory and macOS 26.6.2. Both held the same 120,000-row workbook with formulas. The free Univer Sheets can’t open Excel files, so we loaded the same values and formulas into it before timing. Each app recalculated after one changed rate, pasted 60,000 rows and sorted by three columns, three times, alternating which went first. A script gave both apps their commands directly, so the times leave out menus. We stopped at the last large change in the cells and checked every result. Right after sorting, Univer Sheets’ summary cell for the last row still showed the old value.";
+  "On December 28, 2026, we timed Univer Sheets 1.7.0, the free edition, and GridCraft’s web edition 0.20.0 in Chrome 159.0.8154.113 on the same Mac with an M4 chip, 16 GB of memory and macOS 26.6.2. Both held the same 120,000-row workbook with formulas. The free Univer Sheets can’t open Excel files, so we loaded the same values and formulas into it before timing. Each app recalculated after one changed rate, pasted 60,000 rows and sorted by three columns, three times, alternating which went first. A script gave both apps their commands directly, so the times leave out menus. We stopped at the last large change in the cells and checked every result. Univer Sheets was still working out formulas when its paste clock stopped, so a finished paste takes at least this long. Right after sorting, its summary cell for the last row still showed the old value. GridCraft ran the same jobs in our Google Sheets test, so we used it to put Univer Sheets on Google Sheets’ scale.";
 
 export const univerGridcraftMacTrial: Trial = {
   graded: true,
   apart: true,
   fullGroup: true,
   platform: "mac",
+  linkThrough: "GridCraft",
   summary: univerSummary,
   method: univerMethod,
-  scope: "Median of three rounds per job · Mac · December 27, 2026",
+  scope: "Median of three rounds per job · Mac · December 28, 2026",
   source:
     "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/office/univer-gridcraft-mac.md",
   images: [],
@@ -22,17 +23,17 @@ export const univerGridcraftMacTrial: Trial = {
       tasks: [
         {
           task: "Recalculate after changing one rate",
-          ms: [11976, 11925, 12088],
+          ms: [11863, 11935, 12036],
           rounds: [1, 2, 3],
         },
         {
           task: "Paste 60,000 rows",
-          ms: [34130, 34265, 34406],
+          ms: [34402, 34580, 34588],
           rounds: [1, 2, 3],
         },
         {
           task: "Sort by three columns",
-          ms: [13954, 13990, 14061],
+          ms: [13890, 13935, 13979],
           rounds: [1, 2, 3],
         },
       ],
@@ -42,17 +43,17 @@ export const univerGridcraftMacTrial: Trial = {
       tasks: [
         {
           task: "Recalculate after changing one rate",
-          ms: [2210, 2208, 2211],
+          ms: [2198, 2216, 2184],
           rounds: [1, 2, 3],
         },
         {
           task: "Paste 60,000 rows",
-          ms: [3423, 3520, 3504],
+          ms: [3421, 3416, 3472],
           rounds: [1, 2, 3],
         },
         {
           task: "Sort by three columns",
-          ms: [5315, 5345, 5448],
+          ms: [5344, 5366, 5445],
           rounds: [1, 2, 3],
         },
       ],
@@ -127,7 +128,7 @@ export const googleSheetsTrial: Trial = {
     other: "Excel",
     extra: "Univer Sheets",
     sentence:
-      "Speed grades here come from separate tests. GridCraft ran the same jobs against Google Sheets, Univer Sheets and LibreOffice Calc on a Mac, and we used it to put LibreOffice Calc on Google Sheets’ scale. Univer Sheets keeps the grade from its own run with GridCraft. GridCraft’s table grade is its Mac app’s, from the Excel comparison.",
+      "Speed grades here come from separate tests. GridCraft ran the same jobs against Google Sheets, Univer Sheets and LibreOffice Calc on a Mac, and we used it to put Univer Sheets and LibreOffice Calc on Google Sheets’ scale. GridCraft’s table grade is its Mac app’s, from the Excel comparison.",
   },
   metric: "Recalculating, pasting and sorting a 120,000-row workbook",
   scope:

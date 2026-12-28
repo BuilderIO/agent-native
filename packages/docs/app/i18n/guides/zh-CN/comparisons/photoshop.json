@@ -345,8 +345,8 @@
       "t": "Compositor 能编辑 RAW 照片吗？"
     },
     "alt:photoshop:app:compositor.rev.qa[2].a": {
-      "h": "99bb4fd439cf",
-      "t": "Compositor 的文档介绍了 RAW 照片处理步骤和 Camera Raw 滤镜，可用于调整光线、颜色、细节和镜头校正。我们还没有试用过。"
+      "h": "b6d67438dd2f",
+      "t": "Compositor 在文档中说明了 RAW 显影功能，但我们尚未打开过 RAW 文件。在 Mac 版 Compositor 1.9.5 中，我们对一张合成图片使用了 Camera Raw 滤镜。将 Exposure 设为 +1 会让导出的像素变亮，设为 −1 则变暗。在 0 以及执行 Undo 后，像素与原图一致。"
     },
     "alt:photoshop:app:compositor.rev.qa[2].sources[0]": {
       "h": "699856419c03",

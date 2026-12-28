@@ -185,8 +185,8 @@
       "t": "**Modifiez la couleur d’un bouton en un seul endroit.** Les quatre copies liées ont toutes repris la nouvelle couleur."
     },
     "alt:figma:app:figcraft.rev.bad[0]": {
-      "h": "480668e975b8",
-      "t": "**Un client voit un prototype plus simple.** La page web exportée ne comprend ni le défilement ni les superpositions."
+      "h": "c142b766058b",
+      "t": "**Un client voit un prototype plus simple.** L’export web de FigCraft 0.21.0 permet de faire défiler un écran haut, mais omet les superpositions et le défilement dans une partie d’un écran."
     },
     "alt:figma:app:figcraft.rev.bad[1]": {
       "h": "2cc58f3e565f",
@@ -457,8 +457,8 @@
       "t": "Jouable, plus simple"
     },
     "alt:figma:compat.table.row[0].c[2]": {
-      "h": "c00b54b3b562",
-      "t": "Le fichier .fig **perd également les commentaires, les mesures et les notes de développement**. Le prototype web ignore le défilement et les superpositions."
+      "h": "fb1d52572583",
+      "t": "Le fichier .fig **perd aussi les commentaires, mesures et notes développeur**. Dans l’export web séparé, la navigation et Back fonctionnaient, mais ni les superpositions ni le défilement à l’intérieur d’un écran. Un écran haut entier défilait dans la 0.21.0, mais pas dans la 0.20.0."
     },
     "alt:figma:compat.table.row[1].c[0]": {
       "h": "433a21e503da",

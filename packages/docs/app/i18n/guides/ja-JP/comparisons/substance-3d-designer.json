@@ -325,20 +325,20 @@
       "t": "Substance 3D Designerで作成した石のマテリアル。つながったブロック、円柱に適用した状態、平面画像を表示"
     },
     "orig:substance-3d-designer:perf.summary": {
-      "h": "d5c97dfe178f",
-      "t": "**Designer は 3 つの作業すべてを MaterialCraft の Mac アプリより早く終えた。** 1 つの値を変更した後、カラーマップは Designer では約半秒、MaterialCraft では 1 秒半で更新された。Material Maker を Designer と直接並べて計測していないため、ここには速度の評価がない。"
+      "h": "0c0012a9614c",
+      "t": "**Mac でグラフを開くのと変更の表示が最も速かったのは Material Maker でした。** Designer は 3 枚のマップを 1 秒未満で保存し、MaterialCraft は約 2 秒、Material Maker は約 11 秒かかりました。"
     },
     "orig:substance-3d-designer:perf.scope": {
-      "h": "c6f60f9b9ed8",
-      "t": "1 台の Mac で 4,096 × 4,096 ピクセル、3 ラウンド · 2026 年 12 月 27 日"
+      "h": "954b97b45b2a",
+      "t": "1 台の Mac で 3 ラウンド、4,096 × 4,096 ピクセル · 2026年12月28日"
     },
     "orig:substance-3d-designer:perf.method": {
-      "h": "d6758cf26684",
-      "t": "2026 年 12 月 27 日に、メモリ 16 GB と macOS 26.6.2 を搭載した 1 台の M4 Mac 上で Substance 3D Designer 16.1.2 と MaterialCraft の Mac アプリ (0.5.0) を実行した。どちらも 4,096 × 4,096 ピクセルで動作した。3 ラウンドにわたって先行するアプリを交互に入れ替え、各作業では中央値の所要時間を採用した。編集の計測は、数値を適用するキーから最終カラーマップが更新されるまでとした。Designer では Return、MaterialCraft では数字そのものがそのキーに当たる。"
+      "h": "af614e13abe9",
+      "t": "2026年12月28日、M4 チップ、16 GB メモリ、macOS 26.6.2 の Mac mini 1 台で、Substance 3D Designer 16.1.2、MaterialCraft の Mac アプリ（0.5.0）、Material Maker 1.8 を実行しました。3 つとも同じグラフを組み、カラー、ハイト、ラフネスの各マップを 4,096 × 4,096 ピクセルの 8 ビット PNG で書き出しました。3 ラウンドで最初に試すアプリを入れ替え、各作業は中央の時間を採用しました。3 つとも同じ画面レコーダーで計測しました。開く時間は Open を押してから画面の最後の変化までです。編集は新しい値を適用してからカラーマップが仕上がるまでで、起点は MaterialCraft では数字の入力、Designer では Return キー、Material Maker ではドラッグの最初の動きです。書き出しは Export を押してから、ファイルが書き込まれ、アプリが完了を表示するまでです。"
     },
     "orig:substance-3d-designer:perf.limits": {
-      "h": "0b6c7ea4325f",
-      "t": "MaterialCraft は 512 ピクセルのプレビューから始まる。Designer に合わせてこれを引き上げたため、デフォルト設定では MaterialCraft の方が速く感じられる可能性がある。解像度の異なる以前の実行結果は除外した。Material Maker は Linux 上で MaterialCraft の Web 版と比較した。Designer のテストでは MaterialCraft の Mac アプリを使ったため、Material Maker を同じ尺度には載せられない。"
+      "h": "029d12a3f483",
+      "t": "計測する操作の前に、スクリプトが無料の 2 つのアプリの操作部品を読み取りました。これによりアプリ、特に MaterialCraft が遅くなった可能性があります。MaterialCraft と Designer は、3 つのノードを 8 ビットにしたグラフのコピーを使いました。Material Maker は同等のグラフを独自の精度で使い、2D ビューはパネルの大きさで描画します。グラフを開くとき、Material Maker は 3D プレビューだけを表示します。Designer と MaterialCraft は 4096 ピクセルの画像全体も描画するため、Material Maker の開く時間に含まれる作業は少なくなります。ビットマップグラフ 1 つだけの結果なので、他のグラフでは異なる可能性があります。"
     },
     "orig:substance-3d-designer:perf.evidence": {
       "h": "807d499e54d6",
@@ -353,8 +353,8 @@
       "t": "**ほかの人が SBSAR ファイル経由で Painter 内であなたのマテリアルを調整する場合や、そのライブラリに頼る場合は Substance 3D Designer を使い続けてください。**\n\n**ゲーム向けマテリアルを作る場合（Unity、Unreal、Godot）で、持ってくる Designer プロジェクトがない場合は Material Maker を検討してください。** 再試行で動作する前に 1 回クラッシュしました。\n\n**Designer のようなレイアウトでマテリアルを構築したい場合で、完成画像だけが必要な場合は MaterialCraft をお試しください。**"
     },
     "cmp:substance-3d-designer:method": {
-      "h": "ff25a2244d9b",
-      "t": "Substance 3D Designer の機能については Adobe のドキュメントを参照した。SBS は Designer 独自の形式であるため、その互換性は「Native」とされている。総合評価ではこの項目を除外する。\n\n「Get」を選択すると MaterialCraft の Web 版がインストールされる。タイル、画像エクスポート、FX-Map の確認には Mac アプリとコマンドラインツールを使用した。制作者のドキュメントとソースコードも確認した。\n\nMac 上で、MaterialCraft の Web 版（0.5.0）と Designer 16.1.2 の両方で 12 件の Designer プロジェクトを試した。12 件すべてが他人によって作成され公開されたものだ。そのうち 5 件は、共通の 6 つのブロックから異なる値を使って構築された金属素材である。\n\n各プロジェクトを 15 分以内に MaterialCraft で開き、値を 1 つ変更して SBS として保存し、そのコピーを、同じ変更を加えた元のプロジェクトの横に並べて Designer で開いた。途中からは、変更後の再計算に 30 分の制限を設けた。\n\n2 件のプロジェクトは、最初の試行が結果なしに終わったため 2 回目を試し、2 回目の結果のみを対象とした。12 件すべてが MaterialCraft で開き、保存したコピーのうち 7 件が、変更内容が反映され修復も不要な状態で Designer で開いた。その 7 件のうち 4 件は、2 台の AI リーダー（コピーについては人間ではなく 2 つの AI モデルが判定した）の両方から見て正しく見えた。7 件のうち 2 件（石材とさび）は、元の素材よりも細部が精細に表示された。MaterialCraft はコピーに画像サイズ 1024 px を保存する。元の素材には設定がなかったため、Designer では 256 px で描画される。最後の 1 件である木製板のセットについては、リーダー同士で意見が食い違った。他の 5 件のコピーは金属素材である。これらは、ブロック間の接続がない状態で Designer で開き、変更内容も反映されていなかった。MaterialCraft では、それらの specular 画像と gloss 画像が黒表示だったが、元の素材は Designer で色が表示される。残りの 7 件が MaterialCraft 内でどのように見えるかについては評価しなかった。2 つのアプリで画像サイズも 3D ライティングも同じ設定にしていなかったからだ。これは私たちの誤りであり、リーダーたちの回答を見た上で、その比較を除外することにした。\n\nMac では、MaterialCraft のコマンドラインツールが 180 件のパターン、ノイズ、マテリアルのうち 163 件を 1024 ピクセルでレンダリングした。失敗した 17 件には Dirt 4 も含まれる。\n\nMaterial Maker 1.8 は Linux と Mac の両方で確認した。Blender エクスポートから得た 6 枚の画像はすべて開いた。Linux では、接続されたブロック、ライブラリ、3D プレビュー、SVG アートワーク、エクスポート、SBSAR 公開、調整可能なマテリアルを確認した。Material Maker は、色のコントロールを再接続中に Linux 上で 1 回クラッシュしたが、再試行では正常に動作した。\n\nMac ではグラフのブックマークを探した。また、MaterialCraft で自作した SBS ファイルを 1 件開こうとしたが、何も開かなかった。Material Maker のコードは自社の 2 種類のプロジェクトファイル形式のみを読み込むため、その互換性スコアは 0 である。各行には試行内容が記され、それ以外はドキュメントとソースコードに基づく。\n\n機能スコアは 2 通りで計算する。まず不明な項目を除外し、次に不足として数える。評価文字が一致すれば低い方のスコアを採用する。評価文字が異なる場合や、機能の 5 分の 1 超が不明な場合は、評価を付けない。\n\nDesigner と MaterialCraft は 1 台の Mac で 4,096 × 4,096 ピクセルにて計測した。また、NVIDIA L4 グラフィックスカードを搭載した Linux 上で MaterialCraft と Material Maker も計測した。"
+      "h": "20e4b4ca7e20",
+      "t": "Substance 3D Designer の機能については Adobe のドキュメントを参照した。SBS は Designer 独自の形式であるため、その互換性は「Native」とされている。総合評価ではこの項目を除外する。\n\n「Get」を選択すると MaterialCraft の Web 版がインストールされる。タイル、画像エクスポート、FX-Map の確認には Mac アプリとコマンドラインツールを使用した。制作者のドキュメントとソースコードも確認した。\n\nMac 上で、MaterialCraft の Web 版（0.5.0）と Designer 16.1.2 の両方で 12 件の Designer プロジェクトを試した。12 件すべてが他人によって作成され公開されたものだ。そのうち 5 件は、共通の 6 つのブロックから異なる値を使って構築された金属素材である。\n\n各プロジェクトを 15 分以内に MaterialCraft で開き、値を 1 つ変更して SBS として保存し、そのコピーを、同じ変更を加えた元のプロジェクトの横に並べて Designer で開いた。途中からは、変更後の再計算に 30 分の制限を設けた。\n\n2 件のプロジェクトは、最初の試行が結果なしに終わったため 2 回目を試し、2 回目の結果のみを対象とした。12 件すべてが MaterialCraft で開き、保存したコピーのうち 7 件が、変更内容が反映され修復も不要な状態で Designer で開いた。その 7 件のうち 4 件は、2 台の AI リーダー（コピーについては人間ではなく 2 つの AI モデルが判定した）の両方から見て正しく見えた。7 件のうち 2 件（石材とさび）は、元の素材よりも細部が精細に表示された。MaterialCraft はコピーに画像サイズ 1024 px を保存する。元の素材には設定がなかったため、Designer では 256 px で描画される。最後の 1 件である木製板のセットについては、リーダー同士で意見が食い違った。他の 5 件のコピーは金属素材である。これらは、ブロック間の接続がない状態で Designer で開き、変更内容も反映されていなかった。MaterialCraft では、それらの specular 画像と gloss 画像が黒表示だったが、元の素材は Designer で色が表示される。残りの 7 件が MaterialCraft 内でどのように見えるかについては評価しなかった。2 つのアプリで画像サイズも 3D ライティングも同じ設定にしていなかったからだ。これは私たちの誤りであり、リーダーたちの回答を見た上で、その比較を除外することにした。\n\nMac では、MaterialCraft のコマンドラインツールが 180 件のパターン、ノイズ、マテリアルのうち 163 件を 1024 ピクセルでレンダリングした。失敗した 17 件には Dirt 4 も含まれる。\n\nMaterial Maker 1.8 は Linux と Mac の両方で確認した。Blender エクスポートから得た 6 枚の画像はすべて開いた。Linux では、接続されたブロック、ライブラリ、3D プレビュー、SVG アートワーク、エクスポート、SBSAR 公開、調整可能なマテリアルを確認した。Material Maker は、色のコントロールを再接続中に Linux 上で 1 回クラッシュしたが、再試行では正常に動作した。\n\nMac ではグラフのブックマークを探した。また、MaterialCraft で自作した SBS ファイルを 1 件開こうとしたが、何も開かなかった。Material Maker のコードは自社の 2 種類のプロジェクトファイル形式のみを読み込むため、その互換性スコアは 0 である。各行には試行内容が記され、それ以外はドキュメントとソースコードに基づく。\n\n機能スコアは 2 通りで計算する。まず不明な項目を除外し、次に不足として数える。評価文字が一致すれば低い方のスコアを採用する。評価文字が異なる場合や、機能の 5 分の 1 超が不明な場合は、評価を付けない。\n\nDesigner、MaterialCraft、Material Maker を 1 台の Mac で 4,096 × 4,096 ピクセルで計測しました。MaterialCraft と Material Maker は、NVIDIA L4 グラフィックスカードを使った Linux でも計測しました。"
     },
     "cmp:substance-3d-designer:row:connected-blocks.note": {
       "h": "e60dfcbba702",
@@ -453,12 +453,12 @@
       "t": "GitHub、2026年"
     },
     "cmp:substance-3d-designer:trial.summary": {
-      "h": "d5c97dfe178f",
-      "t": "**Designer は 3 つの作業すべてを MaterialCraft の Mac アプリより早く終えた。** 1 つの値を変更した後、カラーマップは Designer では約半秒、MaterialCraft では 1 秒半で更新された。Material Maker を Designer と直接並べて計測していないため、ここには速度の評価がない。"
+      "h": "0c0012a9614c",
+      "t": "**Mac でグラフを開くのと変更の表示が最も速かったのは Material Maker でした。** Designer は 3 枚のマップを 1 秒未満で保存し、MaterialCraft は約 2 秒、Material Maker は約 11 秒かかりました。"
     },
     "cmp:substance-3d-designer:trial.method": {
-      "h": "e0c07a0f02ca",
-      "t": "2026 年 12 月 27 日に、メモリ 16 GB と macOS 26.6.2 を搭載した 1 台の M4 Mac 上で Substance 3D Designer 16.1.2 と MaterialCraft の Mac アプリ (0.5.0) を実行した。どちらも 4,096 × 4,096 ピクセルで動作した。3 ラウンドにわたって先行するアプリを交互に入れ替え、各作業では中央値の所要時間を採用した。編集の計測は、数値を適用するキーから最終カラーマップが更新されるまでとした。Designer では Return、MaterialCraft では数字そのものがそのキーに当たる。 MaterialCraft は 512 ピクセルのプレビューから始まる。Designer に合わせてこれを引き上げたため、デフォルト設定では MaterialCraft の方が速く感じられる可能性がある。解像度の異なる以前の実行結果は除外した。Material Maker は Linux 上で MaterialCraft の Web 版と比較した。Designer のテストでは MaterialCraft の Mac アプリを使ったため、Material Maker を同じ尺度には載せられない。"
+      "h": "af0fcd11525d",
+      "t": "2026年12月28日、M4 チップ、16 GB メモリ、macOS 26.6.2 の Mac mini 1 台で、Substance 3D Designer 16.1.2、MaterialCraft の Mac アプリ（0.5.0）、Material Maker 1.8 を実行しました。3 つとも同じグラフを組み、カラー、ハイト、ラフネスの各マップを 4,096 × 4,096 ピクセルの 8 ビット PNG で書き出しました。3 ラウンドで最初に試すアプリを入れ替え、各作業は中央の時間を採用しました。3 つとも同じ画面レコーダーで計測しました。開く時間は Open を押してから画面の最後の変化までです。編集は新しい値を適用してからカラーマップが仕上がるまでで、起点は MaterialCraft では数字の入力、Designer では Return キー、Material Maker ではドラッグの最初の動きです。書き出しは Export を押してから、ファイルが書き込まれ、アプリが完了を表示するまでです。 計測する操作の前に、スクリプトが無料の 2 つのアプリの操作部品を読み取りました。これによりアプリ、特に MaterialCraft が遅くなった可能性があります。MaterialCraft と Designer は、3 つのノードを 8 ビットにしたグラフのコピーを使いました。Material Maker は同等のグラフを独自の精度で使い、2D ビューはパネルの大きさで描画します。グラフを開くとき、Material Maker は 3D プレビューだけを表示します。Designer と MaterialCraft は 4096 ピクセルの画像全体も描画するため、Material Maker の開く時間に含まれる作業は少なくなります。ビットマップグラフ 1 つだけの結果なので、他のグラフでは異なる可能性があります。"
     },
     "cmp:substance-3d-designer:qa[0][0]": {
       "h": "b15c561718ba",
@@ -585,8 +585,8 @@
       "t": "**値を 1 つずつ変更するとき、Material Maker は MaterialCraft の Web 版より速く反応します。** レベルの調整はここではほぼ即時ですが、MaterialCraft ではほぼ 9 秒間止まることがあります。\n\nMaterial Maker はプロジェクトを開くことと完成テクスチャのエクスポートも速いです。Substance 3D Designer はここには含まれておらず、結果は他のグラフで異なる場合があります。"
     },
     "cmp:substance-3d-designer:trial.scope": {
-      "h": "c6f60f9b9ed8",
-      "t": "1 台の Mac で 4,096 × 4,096 ピクセル、3 ラウンド · 2026 年 12 月 27 日"
+      "h": "954b97b45b2a",
+      "t": "1 台の Mac で 3 ラウンド、4,096 × 4,096 ピクセル · 2026年12月28日"
     },
     "cmp:substance-3d-designer:add[0].method": {
       "h": "6959fad706ae",

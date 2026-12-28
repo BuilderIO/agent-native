@@ -75,6 +75,7 @@ import {
 } from "./store-editor-timing";
 import { EditorWindows, heroGrid, heroText } from "./store-editor-windows";
 import { appIcon, brandIcon, EvenIcon } from "./store-even-icon";
+import { EvidenceLabels } from "./store-evidence-labels";
 import { ExtensionCatalog } from "./store-extension-catalog";
 import {
   type Fieldwork,
@@ -146,6 +147,7 @@ type Page = ReturnType<typeof comparisonPage> & {
   originalScores?: OriginalScores | undefined;
   featureNames?: string[] | undefined;
   appendixNames?: string[] | undefined;
+  evidenceLabels?: Record<string, string> | undefined;
   taskLabels?: Record<string, string> | undefined;
   separateTests?:
     | {
@@ -1631,7 +1633,7 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
                   performance: false,
                   prices: Boolean(scoreGrid),
                   development: false,
-                  customization: false,
+                  customization: Boolean(scoreGrid) && hasCustomization,
                   "editor-mods": false,
                   recommendation: Boolean(verdict),
                   questions: false,
@@ -1848,7 +1850,7 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
       {english && scoreGrid && released.some(development) && (
         <Development names={released} reasons={developmentReasons(products)} />
       )}
-      {english && scoreGrid && hasCustomization && (
+      {scoreGrid && hasCustomization && (
         <Customization
           names={named}
           modLinks={
@@ -2111,7 +2113,13 @@ export function StoreAlternatives({ page }: { page: Page }) {
     <div className="builder-brand-tokens font-[family-name:var(--b-font-sans)] text-[var(--b-text-primary)]">
       <PageSection gridLines="edges" className="overflow-clip!">
         <GridInner className={panel}>
-          {guide ? <Guide guide={guide} page={page} /> : <Hub page={page} />}
+          {guide ? (
+            <EvidenceLabels.Provider value={page.evidenceLabels}>
+              <Guide guide={guide} page={page} />
+            </EvidenceLabels.Provider>
+          ) : (
+            <Hub page={page} />
+          )}
         </GridInner>
       </PageSection>
       <StoreDisclaimer />

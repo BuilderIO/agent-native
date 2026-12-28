@@ -183,7 +183,11 @@ export function FeatureReport({
             <ul className="m-0 flex flex-wrap gap-x-5 gap-y-2 p-0 text-sm text-[var(--b-text-secondary)]">
               {legend
                 .filter((status) =>
-                  rows.some((row) => row.values.includes(status)),
+                  rows.some(({ values, shown }) =>
+                    values.some(
+                      (value, i) => value === status && !shown?.includes(i),
+                    ),
+                  ),
                 )
                 .map((status) => (
                   <li key={status} className="flex items-center gap-1.5">

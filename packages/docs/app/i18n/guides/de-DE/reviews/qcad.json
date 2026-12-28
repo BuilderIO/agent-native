@@ -137,8 +137,8 @@
       "t": "Mit auf eine Minute eingestellter automatischer Speicherung stellten wir nicht gespeicherte Einfügungen wieder her, nachdem wir QCAD zum Schließen gezwungen hatten, und speicherten eine neue Kopie."
     },
     "rev:qcad:method[2][0]": {
-      "h": "c43d58d5599a",
-      "t": "Alle fünf Attribute auf unserer Montageplatte blieben in der gespeicherten DXF erhalten, verloren aber ihre Verknüpfung mit dem Block."
+      "h": "e77b298bb3a1",
+      "t": "Alle fünf Attribute auf unserer Bauplatte blieben in der gespeicherten DXF-Datei erhalten, verloren jedoch ihre Verbindung zum Block. In einer separaten Zeichnung in QCAD Community Edition 27.1.0 auf einem Mac setzten wir die Maßpunkte 5 mm über den oberen Ecken zweier 100 × 60 mm großer Rechtecke. Wir streckten jeweils die rechte Kante um 20 mm und schlossen den rechten Maßpunkt nur beim zweiten Rechteck mit ein. Die Zahlen erschienen nicht auf dem Bildschirm, daher maßen wir den Abstand zwischen den Referenzpunkten in der gespeicherten DXF-Datei."
     },
     "rev:qcad:method[3][0]": {
       "h": "c3fe1a415ca2",
@@ -345,8 +345,8 @@
       "t": "Passen sich Bemaßungen an, wenn ich ein Teil strecke?"
     },
     "rev:qcad:qa[2][1]": {
-      "h": "f008e4df9001",
-      "t": "**Beide Maße aktualisierten sich, als wir das Teil mit ausgewählten Bemaßungspunkten streckten.** Wir haben nicht geprüft, ob sie der Bearbeitung von selbst folgen würden."
+      "h": "ad86c83d7dcc",
+      "t": "**Schließen Sie den Referenzpunkt der Bemaßung ein, wenn Sie das Teil strecken.** Beide Rechtecke wurden von 100 auf 120 mm breiter. In der gespeicherten DXF-Datei spannte die Bemaßung weiterhin 100 mm, wo wir ihren rechten Referenzpunkt ausgelassen hatten. Wo wir ihn einschlossen, spannte die Bemaßung 120 mm."
     },
     "rev:qcad:qa[2][2]": {
       "h": "2deb46f0973a",

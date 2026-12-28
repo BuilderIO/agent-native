@@ -1819,14 +1819,7 @@ it("gives the same reason for a missing Overall in its panel as under the table"
 });
 
 it.each([
-  [
-    "cursor",
-    "code-server",
-    "vs-code",
-    "D",
-    // oracle-change: Only VS Code (OSS) still uses the December 24 test.
-    "VS Code (OSS) has its speed grade from our December 24 test. It wasn’t in the test with Cursor.",
-  ],
+  // oracle-change: The embedded editor now has its own run on the Cursor page.
   [
     "google-sheets",
     "gridcraft",
@@ -1848,9 +1841,7 @@ it.each([
     assert(score && original && score.performance !== null);
     // oracle-change: Cursor joined the three-editor trial on December 27.
     // oracle-change: Google Sheets has its own speed test against GridCraft’s web edition.
-    expect(page.originalScores.performance?.toFixed(2)).toBe(
-      slug === "cursor" ? "15.22" : "26.11",
-    );
+    expect(page.originalScores.performance?.toFixed(2)).toBe("26.11");
     expect(score.performance).toBe(original.performance);
     expect(letterGrade(score.performance)).toBe(letter);
     expect(score.performanceRange).toEqual(original.performanceRange);
@@ -2006,12 +1997,7 @@ it("counts AutoCAD’s and CADCraft’s speed in their Overall, with no note abo
 it("pins every generated separate-tests note across comparisons and reviews and counts 3+ tests", () => {
   // oracle-change: A test with the page’s own product now grades the apps in it, and each note says so.
   const expectedBySlug: Record<string, string> = {
-    // oracle-change: Standalone code-server now has a separate result on Cursor.
-    cursor:
-      "The table compares Cursor with VS Code and Zed. The separate code-server result covers the standalone editor. VS Code (OSS) in the table runs inside Agent-Native.",
-    // oracle-change: The OSS edition retains its separate December 24 test.
-    "vs-code":
-      "You can compare the December 27 grades for VS Code, Cursor and Zed directly. VS Code (OSS) keeps its December 24 grade, which covers different files and jobs.",
+    // oracle-change: All four editors now share one trial.
     // oracle-change: Helio and openDAW were retimed on a Mac on December 27.
     "ableton-live":
       "Ableton Live’s and openDAW’s speed grades compare them on a Mac with 16 audio tracks. Helio’s grade compares it with openDAW on MIDI jobs on a Mac.",
@@ -2074,7 +2060,7 @@ it("pins every generated separate-tests note across comparisons and reviews and 
       "Speed grades here come from two tests. Google Docs ran in both, and we used it to put ONLYOFFICE Document Editor and GenOffice Docs on the same scale as the Google Docs test. This assumes ONLYOFFICE Document Editor and GenOffice Docs and Google Docs would differ by as much on those jobs.",
     // oracle-change: Calc is now linked through GridCraft, and Univer keeps its own test’s grade.
     "google-sheets":
-      "Speed grades here come from separate tests. GridCraft ran the same jobs against Google Sheets, Univer Sheets and LibreOffice Calc on a Mac, and we used it to put LibreOffice Calc on Google Sheets’ scale. Univer Sheets keeps the grade from its own run with GridCraft. GridCraft’s table grade is its Mac app’s, from the Excel comparison.",
+      "Speed grades here come from separate tests. GridCraft ran the same jobs against Google Sheets, Univer Sheets and LibreOffice Calc on a Mac, and we used it to put Univer Sheets and LibreOffice Calc on Google Sheets’ scale. GridCraft’s table grade is its Mac app’s, from the Excel comparison.",
     // oracle-change: These tests can’t be linked job by job, so each app keeps its own test’s grade.
     illustrator:
       "Speed grades here come from two separate tests, so they can’t all be compared with each other. VectorCraft appears in both tests; its grade comes from the one with Adobe Illustrator.",
@@ -2084,9 +2070,7 @@ it("pins every generated separate-tests note across comparisons and reviews and 
     autocad:
       "Speed grades here come from three separate tests, so they can’t all be compared with each other. CADCraft appears in more than one test; its grade comes from the one with AutoCAD.",
     // oracle-change: Lucidchart has no note. Graphviz Online and Mermaid Live Editor show their grades only under Performance.
-    // oracle-change: PowerPoint is now timed against DeckCraft’s web edition, apart from Google Slides.
-    powerpoint:
-      "PowerPoint and DeckCraft’s grades compare PowerPoint for Mac with DeckCraft’s web edition. Google Slides’ grade compares it with the same web edition. PowerPoint and Google Slides weren’t compared directly, so don’t set their grades side by side.",
+    // oracle-change: PowerPoint has no line under its table. The test details say which test each grade comes from.
     // oracle-change: iTerm2 is now on Ghostty’s scale through Warp.
     warp: "Speed grades here come from two tests. Warp ran in both, and we used it to put iTerm2 on the same scale as the Warp test. This assumes iTerm2 and Warp would differ by as much on those jobs.",
     // oracle-change: The three-app test is separate from the main pair grades.
@@ -2162,9 +2146,7 @@ it("pins every generated separate-tests note across comparisons and reviews and 
     "super-productivity":
       "Super Productivity and Todoist were timed in separate tests, so their speed grades can’t be compared directly.",
     // oracle-change: MarkText and Typora are now timed in one test, so its note is gone.
-    // oracle-change: VS Code now has a new trial while the OSS edition retains the December 24 grade.
-    "code-server":
-      "VS Code (OSS) and VS Code were timed in separate tests, so their speed grades can’t be compared directly.",
+    // oracle-change: VS Code and the OSS edition now share one trial.
     hyperframes:
       "HyperFrames and Adobe After Effects were timed in separate tests, so their speed grades can’t be compared directly.",
     // oracle-change: StackEdit was timed against Zettlr separately from Typora.

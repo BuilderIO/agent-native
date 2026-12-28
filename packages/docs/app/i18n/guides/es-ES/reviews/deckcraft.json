@@ -501,8 +501,8 @@
       "t": "La presentación Northern Lights integrada en DeckCraft en Slide Sorter. Flag overflow muestra un cuadro de texto demasiado alto en la diapositiva 1. Al hacer clic en él, se abre la diapositiva con ese subtítulo seleccionado y su segunda línea por debajo del cuadro. Después vuelven las diapositivas."
     },
     "rev:deckcraft:perf": {
-      "h": "490015143c5a",
-      "t": "**PowerPoint guarda una presentación de 465 diapositivas como PDF en unos segundos, mientras que la edición web de DeckCraft necesita casi cuatro minutos.** DeckCraft duplica todas las diapositivas en aproximadamente una quinta parte del tiempo que necesita PowerPoint. PowerPoint abre la presentación alrededor de un segundo antes."
+      "h": "e1a4f2ab86b2",
+      "t": "**PowerPoint fue el primero en crear un PDF de una presentación de 465 diapositivas.** Tardó unos segundos, Open Slide unos nueve y la edición web de DeckCraft casi cuatro minutos. DeckCraft guardó un archivo de PowerPoint un poco antes que PowerPoint, y PowerPoint fue el primero en abrir la presentación."
     },
     "rev:deckcraft:story:fonts-in-deckcraft.clip.alt": {
       "h": "16a9dbd84616",

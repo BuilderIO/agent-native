@@ -137,8 +137,8 @@
       "t": "Avec l'enregistrement automatique réglé sur une minute, nous avons récupéré des inserts non enregistrés après avoir forcé la fermeture de QCAD et enregistré une nouvelle copie."
     },
     "rev:qcad:method[2][0]": {
-      "h": "c43d58d5599a",
-      "t": "Les cinq attributs de notre plaque de montage sont restés dans le DXF enregistré, mais ont perdu leur lien avec le bloc."
+      "h": "e77b298bb3a1",
+      "t": "Les cinq attributs de notre plateau sont restés dans le DXF enregistré, mais ont perdu leur lien avec le bloc. Dans un autre dessin dans QCAD Community Edition 27.1.0 sur Mac, nous avons placé les points de cote 5 mm au-dessus des coins supérieurs de deux rectangles de 100 × 60 mm. Nous avons étiré chaque bord droit de 20 mm, en incluant le point de cote droit uniquement sur le second rectangle. Les chiffres n’apparaissaient pas à l’écran, nous avons donc mesuré la distance entre les points de référence dans le DXF enregistré."
     },
     "rev:qcad:method[3][0]": {
       "h": "c3fe1a415ca2",
@@ -345,8 +345,8 @@
       "t": "Les cotes suivront-elles une pièce étirée ?"
     },
     "rev:qcad:qa[2][1]": {
-      "h": "f008e4df9001",
-      "t": "**Les deux mesures se sont mises à jour lorsque nous avons étiré la pièce avec les points de cote sélectionnés.** Nous n'avons pas vérifié si elles suivraient la modification d'elles-mêmes."
+      "h": "ad86c83d7dcc",
+      "t": "**Incluez le point de référence de la cote lorsque vous étirez la pièce.** Les deux rectangles sont passés de 100 à 120 mm de large. Dans le DXF enregistré, la cote couvrait encore 100 mm là où nous avions omis son point de référence droit. Là où nous l’avons inclus, la cote couvrait 120 mm."
     },
     "rev:qcad:qa[2][2]": {
       "h": "2deb46f0973a",

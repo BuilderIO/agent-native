@@ -501,8 +501,8 @@
       "t": "Slide Sorter に表示された DeckCraft 標準搭載の Northern Lights デッキです。Flag overflow には、スライド1で高すぎるテキストボックスが1つ表示されています。それをクリックすると、そのスライドが開いて該当するサブタイトルが選択され、ボックスの下に2行目が表示されます。その後、スライド一覧に戻ります。"
     },
     "rev:deckcraft:perf": {
-      "h": "490015143c5a",
-      "t": "**PowerPoint は 465 枚のスライドを数秒で PDF に保存しますが、DeckCraft のウェブ版では 4 分近くかかります。** DeckCraft は、PowerPoint の約 5 分の 1 の時間で全スライドを複製します。プレゼンテーションを開くのは PowerPoint のほうが約 1 秒早くなります。"
+      "h": "e1a4f2ab86b2",
+      "t": "**465 枚のプレゼンテーションの PDF を最も早く作ったのは PowerPoint でした。** かかった時間は PowerPoint が数秒、Open Slide が約9秒、DeckCraft の Web 版が4分近くでした。PowerPoint ファイルの保存は DeckCraft が PowerPoint より少し早く、プレゼンテーションを最初に開いたのは PowerPoint でした。"
     },
     "rev:deckcraft:story:fonts-in-deckcraft.clip.alt": {
       "h": "16a9dbd84616",

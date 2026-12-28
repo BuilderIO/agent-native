@@ -81,8 +81,8 @@
       "t": "Mac版 MaterialCraft で、つないだブロックと丸みのある立方体に表示された緑の釉薬タイル"
     },
     "rev:materialcraft:perf": {
-      "h": "d5c97dfe178f",
-      "t": "**Designer は 3 つの作業すべてを MaterialCraft の Mac アプリより早く終えた。** 1 つの値を変更した後、カラーマップは Designer では約半秒、MaterialCraft では 1 秒半で更新された。Material Maker を Designer と直接並べて計測していないため、ここには速度の評価がない。"
+      "h": "0c0012a9614c",
+      "t": "**Mac でグラフを開くのと変更の表示が最も速かったのは Material Maker でした。** Designer は 3 枚のマップを 1 秒未満で保存し、MaterialCraft は約 2 秒、Material Maker は約 11 秒かかりました。"
     },
     "rev:materialcraft:method[0][0]": {
       "h": "1692883ed0a6",
@@ -385,20 +385,20 @@
       "t": "Substance 3D Designerで作成した石のマテリアル。つながったブロック、円柱に適用した状態、平面画像を表示"
     },
     "orig:substance-3d-designer:perf.summary": {
-      "h": "d5c97dfe178f",
-      "t": "**Designer は 3 つの作業すべてを MaterialCraft の Mac アプリより早く終えた。** 1 つの値を変更した後、カラーマップは Designer では約半秒、MaterialCraft では 1 秒半で更新された。Material Maker を Designer と直接並べて計測していないため、ここには速度の評価がない。"
+      "h": "0c0012a9614c",
+      "t": "**Mac でグラフを開くのと変更の表示が最も速かったのは Material Maker でした。** Designer は 3 枚のマップを 1 秒未満で保存し、MaterialCraft は約 2 秒、Material Maker は約 11 秒かかりました。"
     },
     "orig:substance-3d-designer:perf.scope": {
-      "h": "c6f60f9b9ed8",
-      "t": "1 台の Mac で 4,096 × 4,096 ピクセル、3 ラウンド · 2026 年 12 月 27 日"
+      "h": "954b97b45b2a",
+      "t": "1 台の Mac で 3 ラウンド、4,096 × 4,096 ピクセル · 2026年12月28日"
     },
     "orig:substance-3d-designer:perf.method": {
-      "h": "d6758cf26684",
-      "t": "2026 年 12 月 27 日に、メモリ 16 GB と macOS 26.6.2 を搭載した 1 台の M4 Mac 上で Substance 3D Designer 16.1.2 と MaterialCraft の Mac アプリ (0.5.0) を実行した。どちらも 4,096 × 4,096 ピクセルで動作した。3 ラウンドにわたって先行するアプリを交互に入れ替え、各作業では中央値の所要時間を採用した。編集の計測は、数値を適用するキーから最終カラーマップが更新されるまでとした。Designer では Return、MaterialCraft では数字そのものがそのキーに当たる。"
+      "h": "af614e13abe9",
+      "t": "2026年12月28日、M4 チップ、16 GB メモリ、macOS 26.6.2 の Mac mini 1 台で、Substance 3D Designer 16.1.2、MaterialCraft の Mac アプリ（0.5.0）、Material Maker 1.8 を実行しました。3 つとも同じグラフを組み、カラー、ハイト、ラフネスの各マップを 4,096 × 4,096 ピクセルの 8 ビット PNG で書き出しました。3 ラウンドで最初に試すアプリを入れ替え、各作業は中央の時間を採用しました。3 つとも同じ画面レコーダーで計測しました。開く時間は Open を押してから画面の最後の変化までです。編集は新しい値を適用してからカラーマップが仕上がるまでで、起点は MaterialCraft では数字の入力、Designer では Return キー、Material Maker ではドラッグの最初の動きです。書き出しは Export を押してから、ファイルが書き込まれ、アプリが完了を表示するまでです。"
     },
     "orig:substance-3d-designer:perf.limits": {
-      "h": "0b6c7ea4325f",
-      "t": "MaterialCraft は 512 ピクセルのプレビューから始まる。Designer に合わせてこれを引き上げたため、デフォルト設定では MaterialCraft の方が速く感じられる可能性がある。解像度の異なる以前の実行結果は除外した。Material Maker は Linux 上で MaterialCraft の Web 版と比較した。Designer のテストでは MaterialCraft の Mac アプリを使ったため、Material Maker を同じ尺度には載せられない。"
+      "h": "029d12a3f483",
+      "t": "計測する操作の前に、スクリプトが無料の 2 つのアプリの操作部品を読み取りました。これによりアプリ、特に MaterialCraft が遅くなった可能性があります。MaterialCraft と Designer は、3 つのノードを 8 ビットにしたグラフのコピーを使いました。Material Maker は同等のグラフを独自の精度で使い、2D ビューはパネルの大きさで描画します。グラフを開くとき、Material Maker は 3D プレビューだけを表示します。Designer と MaterialCraft は 4096 ピクセルの画像全体も描画するため、Material Maker の開く時間に含まれる作業は少なくなります。ビットマップグラフ 1 つだけの結果なので、他のグラフでは異なる可能性があります。"
     },
     "orig:substance-3d-designer:perf.evidence": {
       "h": "807d499e54d6",

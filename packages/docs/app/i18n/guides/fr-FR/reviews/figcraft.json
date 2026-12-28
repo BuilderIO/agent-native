@@ -165,8 +165,8 @@
       "t": ". Nous n’avons lancé aucun des deux serveurs. L’application en ligne de commande de FigCraft lance le serveur local avec son application de bureau ou sans fenêtre, indépendamment des installations de l’application web via Get."
     },
     "rev:figcraft:method[7][0]": {
-      "h": "f407c60eee4f",
-      "t": "Nous avons vérifié le retour à la ligne, le redimensionnement de calques, la vue développeur (y compris les espacements), une modification d’un composant principal et un prototype lié sur nos propres maquettes. Dans un test séparé dans FigCraft 0.21.0 pour Mac, nous avons saisi une nouvelle largeur dans l’inspecteur pour un cadre Figma importé. L’inspecteur affichait Fill pour les deux dimensions après l’import. Le bouton Wrap paraissait désactivé, mais les éléments passaient bien à la ligne. Avec Clip content activé, le cadre est passé de 100 à seulement 104 pixels de hauteur, trop peu pour la troisième rangée. Nos descriptions des prototypes exportés, commentaires, onglet Agent sur ordinateur, plugins et historique des versions proviennent de "
+      "h": "92328019924d",
+      "t": "Nous avons vérifié le retour à la ligne, le redimensionnement de calques, la vue développeur (y compris les espacements), une modification d’un composant principal et un prototype lié sur nos propres maquettes. Dans un test séparé dans FigCraft 0.21.0 pour Mac, nous avons saisi une nouvelle largeur dans l’inspecteur pour un cadre Figma importé. L’inspecteur affichait Fill pour les deux dimensions après l’import. Le bouton Wrap paraissait désactivé, mais les éléments passaient bien à la ligne. Avec Clip content activé, le cadre est passé de 100 à seulement 104 pixels de hauteur, trop peu pour la troisième rangée. Nous avons comparé un prototype dans l’éditeur Mac avec sa page web exportée dans les versions 0.20.0 et 0.21.0. Nous avons vérifié la navigation, Back, les superpositions, le défilement à l’intérieur d’un écran et le défilement de l’écran entier. Nos descriptions des commentaires, de l’onglet Agent sur ordinateur, des plugins et de l’historique des versions proviennent de "
     },
     "rev:figcraft:method[7][1]": {
       "h": "e9b967e26f7b",
@@ -221,8 +221,8 @@
       "t": "Plus simple que dans Figma"
     },
     "rev:figcraft:compat.table.row[2].c[1]": {
-      "h": "19e53ba9b967",
-      "t": "Les prototypes exportés ne comprennent ni le défilement ni les superpositions. Nous ne l’avons pas essayé."
+      "h": "7238784d7a9d",
+      "t": "La navigation et Back fonctionnaient dans les deux exports web. Les superpositions et le défilement à l’intérieur d’un écran ne fonctionnaient que dans l’éditeur. Un écran entier plus haut que son cadre défilait dans l’export 0.21.0, mais pas dans la 0.20.0."
     },
     "rev:figcraft:story:back-in-figma.heading": {
       "h": "3332dad4e1bb",
@@ -337,8 +337,8 @@
       "t": "**FigCraft convient pour vérifier l’ordre de vos écrans.** Reliez un bouton à l’écran qu’il doit ouvrir, puis lancez le parcours pour repérer une étape manquante avant le début du développement."
     },
     "rev:figcraft:story:clickable-prototype.b[1].t[0]": {
-      "h": "20138b5ee994",
-      "t": "C’est un choix moins adapté pour un prototype que vous envoyez à quelqu’un. Gardez Figma si un client doit pouvoir tester le défilement ou les superpositions, car FigCraft ne les inclut pas dans l’export."
+      "h": "ce4c15f2f85d",
+      "t": "C’est un choix plus faible pour un prototype que vous envoyez à quelqu’un d’autre. Restez sur Figma si un client doit ouvrir des superpositions ou faire défiler une partie d’un écran. FigCraft 0.21.0 lui permet de faire défiler un écran haut entier dans l’export web."
     },
     "rev:figcraft:story:clickable-prototype.b[2].img[0].alt": {
       "h": "95a2a1fef4e8",
@@ -421,8 +421,8 @@
       "t": "Ce que FigCraft conserve dans un fichier Figma"
     },
     "rev:figcraft:note:prototypes": {
-      "h": "0995645c0960",
-      "t": "Reliez des écrans dans FigCraft pour parcourir un prototype. La version exportée ne comprend ni le défilement ni les superpositions."
+      "h": "2ee1a73c9407",
+      "t": "Reliez des écrans dans FigCraft pour dérouler un prototype. Dans l’export web de la 0.21.0, un écran haut défilait dans son ensemble, mais les superpositions et le défilement à l’intérieur d’un écran manquaient."
     },
     "rev:figcraft:note:plugins": {
       "h": "4eb321b6a878",

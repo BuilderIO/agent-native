@@ -185,8 +185,8 @@
       "t": "**Cambia el color de un botón en un solo lugar.** Las cuatro copias vinculadas adoptaron el nuevo color."
     },
     "alt:figma:app:figcraft.rev.bad[0]": {
-      "h": "480668e975b8",
-      "t": "**El cliente ve un prototipo más sencillo.** La página web exportada no incluye el desplazamiento ni las superposiciones."
+      "h": "c142b766058b",
+      "t": "**Un cliente ve un prototipo más sencillo.** La exportación web de FigCraft 0.21.0 permite desplazar una pantalla alta, pero deja fuera las superposiciones y el desplazamiento dentro de una parte de la pantalla."
     },
     "alt:figma:app:figcraft.rev.bad[1]": {
       "h": "2cc58f3e565f",
@@ -457,8 +457,8 @@
       "t": "Reproducible, más sencillo"
     },
     "alt:figma:compat.table.row[0].c[2]": {
-      "h": "c00b54b3b562",
-      "t": "El archivo .fig también **pierde comentarios, medidas y notas para desarrolladores**. El prototipo web omite el desplazamiento y las superposiciones."
+      "h": "fb1d52572583",
+      "t": "El archivo .fig también **pierde comentarios, medidas y notas para desarrolladores**. En la exportación web separada, la navegación y Back funcionaron, pero las superposiciones y el desplazamiento dentro de una pantalla no. Una pantalla alta completa se desplazó en 0.21.0, pero no en 0.20.0."
     },
     "alt:figma:compat.table.row[1].c[0]": {
       "h": "433a21e503da",

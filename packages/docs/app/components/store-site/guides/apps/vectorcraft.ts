@@ -76,7 +76,7 @@ export const vectorcraft: AppGuide = {
     "pdf-x-files-for-printers":
       "VectorCraft supports PDF/X. Ask your printer which version to use.",
     "gradient-mesh":
-      "Both support gradient meshes for soft color blending across a surface. We haven’t tested gradient mesh in VectorCraft ourselves.",
+      "Both support gradient meshes. Keep the VectorCraft file if you want to keep the mesh. It retained the point colors and positions when we reopened it. The SVG used 113 colored polygons instead.",
     "3d-shapes":
       "VectorCraft can shade 3D shapes, but its lighting and surface textures are limited.",
     "draw-from-a-written-description":
@@ -138,7 +138,7 @@ export const vectorcraft: AppGuide = {
       "Illustrator is the reference for its own format, so its Compatibility says Native. Overall leaves it out.",
     ],
     [
-      "We tried Image Trace with 16 colors and Expand on a 2,000-pixel-wide butterfly image in VectorCraft 0.25.3 for the web. In an SVG, we moved one point with Direct Selection and the adjoining curve moved with it. In Separations Preview, we could view just the cyan ink in shades of gray. We didn’t print the drawing. Our information about .ai support comes from the makers’ documentation, and we read the MCP server source without running it. In a separate test in headless Chromium, we saved a circle and a rectangle on different artboards and reopened the file in a fresh session. We exported each artboard as a PNG and an SVG. In this CMYK document, some swatches looked blue in the picker but gave us other colors in the saved file and exports. We haven’t tested gradient mesh.",
+      "We tried Image Trace with 16 colors and Expand on a 2,000-pixel-wide butterfly image in VectorCraft 0.25.3 for the web. In an SVG, we moved one point with Direct Selection and the adjoining curve moved with it. In Separations Preview, we could view just the cyan ink in shades of gray. We didn’t print the drawing. Our information about .ai support comes from the makers’ documentation, and we read the MCP server source without running it. In a separate test in headless Chromium, we saved a circle and a rectangle on different artboards and reopened the file in a fresh session. We exported each artboard as a PNG and an SVG. In this CMYK document, some swatches looked blue in the picker but gave us other colors in the saved file and exports. In headless Chrome we used Object > Create Gradient Mesh on a rectangle, set three rows and three columns, changed the colors of three points and moved the center point. We reopened the project in a fresh session and checked the mesh and its colors. The exported SVG contained 113 polygons and no gradient mesh.",
     ],
     [
       "VectorCraft’s user feedback grade comes from 46 reports. Of those, 37 are YouTube comments, and 20 of the comments are under a single video.",

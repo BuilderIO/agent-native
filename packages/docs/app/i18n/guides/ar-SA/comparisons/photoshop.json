@@ -345,8 +345,8 @@
       "t": "هل يستطيع Compositor تحرير صور RAW؟"
     },
     "alt:photoshop:app:compositor.rev.qa[2].a": {
-      "h": "99bb4fd439cf",
-      "t": "يوثّق Compositor خطوة لمعالجة ملفات RAW وفلتر Camera Raw لضبط الإضاءة والألوان والتفاصيل وتصحيحات العدسة. لم نجرّبه."
+      "h": "b6d67438dd2f",
+      "t": "يوثّق Compositor معالجة RAW، لكننا لم نفتح ملف RAW. في Compositor 1.9.5 لنظام Mac، استخدمنا فلتر Camera Raw على صورة اصطناعية. أدّى ضبط Exposure على +1 إلى تفتيح البكسلات المُصدَّرة وأدّى −1 إلى تغميقها. وعند الصفر وبعد Undo، طابقت البكسلات الأصل."
     },
     "alt:photoshop:app:compositor.rev.qa[2].sources[0]": {
       "h": "699856419c03",

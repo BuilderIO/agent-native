@@ -345,8 +345,8 @@
       "t": "O Compositor edita fotos RAW?"
     },
     "alt:photoshop:app:compositor.rev.qa[2].a": {
-      "h": "99bb4fd439cf",
-      "t": "A documentação do Compositor descreve uma etapa de revelação RAW e um filtro Camera Raw para correções de luz, cor, detalhes e lente. Não testamos esses recursos."
+      "h": "b6d67438dd2f",
+      "t": "O Compositor documenta o tratamento de RAW, mas não abrimos nenhum arquivo RAW. No Compositor 1.9.5 para Mac, usamos o filtro Camera Raw em uma imagem sintética. Definir Exposure para +1 clareou os pixels exportados e −1 os escureceu. Em zero e após Undo, os pixels coincidiram com o original."
     },
     "alt:photoshop:app:compositor.rev.qa[2].sources[0]": {
       "h": "699856419c03",

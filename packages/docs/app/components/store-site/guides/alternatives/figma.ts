@@ -141,7 +141,7 @@ export const figmaAlternatives: AlternativesGuide = {
           "**Change a button’s color in one place.** All four linked copies picked up the new color.",
         ],
         bad: [
-          "**A client sees a simpler prototype.** The exported web page leaves out scrolling and overlays.",
+          "**A client sees a simpler prototype.** FigCraft 0.21.0’s web export lets you scroll a tall screen, but leaves out overlays and scrolling within part of a screen.",
           "**Get leaves out the AI assistant.** You need FigCraft’s desktop app for the Agent tab.",
           "**Your Figma plugins won’t run.** FigCraft has only a small plugin system of its own, so Figma plugins can’t come with you.",
         ],
@@ -350,7 +350,7 @@ export const figmaAlternatives: AlternativesGuide = {
           cells: [
             { status: "partial", text: "Export leaves out patterns" },
             { status: "partial", text: "Playable, simpler" },
-            "The .fig file also **loses comments, measurements and developer notes**. The web prototype skips scrolling and overlays.",
+            "The .fig file also **loses comments, measurements and developer notes**. In the separate web export, navigation and Back worked, but overlays and scrolling inside a screen didn’t. A whole tall screen scrolled in 0.21.0 but not in 0.20.0.",
           ],
         },
         {
