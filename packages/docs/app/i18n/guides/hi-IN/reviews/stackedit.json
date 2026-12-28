@@ -475,6 +475,10 @@
     "rev:stackedit:story:sync-in-stackedit.b[1].t[0]": {
       "h": "774eb8a9c9c5",
       "t": "कुछ उपयोगकर्ताओं ने बताया कि Google ने उनके Drive तक StackEdit की पहुँच रोक दी।"
+    },
+    "rev:stackedit:story:preview-while-you-write.clip.alt": {
+      "h": "cdc0c70fc7c2",
+      "t": "StackEdit में खुला एक काल्पनिक Trail वर्कशॉप ब्रीफ़। बाईं ओर Markdown में Checklist शीर्षक और बोल्ड में एक चेक किया हुआ कार्य टाइप करने पर दाईं ओर फ़ॉर्मेट किया हुआ शीर्षक और चेक किया हुआ बॉक्स लाइव दिखता है, फिर शुरुआती स्थिति बहाल हो जाती है।"
     }
   }
 }

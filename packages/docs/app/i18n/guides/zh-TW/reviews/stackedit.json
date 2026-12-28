@@ -475,6 +475,10 @@
     "rev:stackedit:story:sync-in-stackedit.b[1].t[0]": {
       "h": "774eb8a9c9c5",
       "t": "有些使用者回報，Google 封鎖了 StackEdit 存取他們 Drive 的權限。"
+    },
+    "rev:stackedit:story:preview-while-you-write.clip.alt": {
+      "h": "cdc0c70fc7c2",
+      "t": "在 StackEdit 中開啟的虛構 Trail 工作坊簡介。在左側以 Markdown 輸入 Checklist 標題與一項粗體已勾選任務，右側會即時呈現格式化標題與已勾選方框，隨後恢復初始狀態。"
     }
   }
 }

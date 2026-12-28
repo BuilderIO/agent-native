@@ -415,6 +415,10 @@
     "orig:illustrator:win.alt": {
       "h": "e9645ce91f5f",
       "t": "在 Adobe Illustrator 中，一张山湖海报上选中了一艘帆船，图层面板打开着"
+    },
+    "rev:svgedit:story:ungroup-and-curves.clip.alt": {
+      "h": "ebbd67f1101c",
+      "t": "在 SVG-Edit 7.5.0 中打开的虚构 Trail Camp 营火徽章。右键点击会取消形状组合，拖动外层火焰顶部的曲线节点可重塑火焰形状，拖回原位并重新组合后即可恢复初始状态。"
     }
   }
 }

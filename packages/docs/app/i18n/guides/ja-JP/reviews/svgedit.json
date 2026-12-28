@@ -415,6 +415,10 @@
     "orig:illustrator:win.alt": {
       "h": "e9645ce91f5f",
       "t": "Adobe Illustrator で開いた山の湖のポスター。帆船が選択され、レイヤーパネルが表示されています"
+    },
+    "rev:svgedit:story:ungroup-and-curves.clip.alt": {
+      "h": "ebbd67f1101c",
+      "t": "SVG-Edit 7.5.0 で開いた架空の Trail Camp キャンプファイヤーバッジ。右クリックで図形のグループを解除し、外側の炎の上部カーブノードをドラッグすると炎の形が変わり、元の位置へ戻して再グループ化すると最初の状態に戻ります。"
     }
   }
 }
