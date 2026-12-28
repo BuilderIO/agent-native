@@ -137,8 +137,8 @@
       "t": "代理在应用自有窗口中重复了其中 12 项检查，11 项通过。阀门和打印机工具头是单独的检查。在三个带圆角边缘的 STEP 零件上（包括一个电机喇叭和一个轴承衬套），两个在重打开时丢失了面颜色。在对一个含无效组件的电机装配体单独进行的脚本检查中，两次切割尝试失败，两次读回已保存的 STEP 副本都产生了负体积，尽管 FreeCAD 判定该形状有效。在一个调整过大小的电机支架上，一处圆角丢失了边缘引用；一个支架 DXF 保留了它的五个孔圆；一个 GRBL 刀路仅覆盖了凹槽和外轮廓。"
     },
     "rev:freecad:method[3][0]": {
-      "h": "8e8ac0425c34",
-      "t": "脚本检查了 IGES 曲面。OBJ、GLB、放样、扫掠、曲面厚度、渲染、AI 以及所有 SOLIDWORKS Design Standard 功能的信息均来自文档。"
+      "h": "ba8fd126d147",
+      "t": "脚本检查了 IGES 曲面。在 Mac 上的 FreeCAD 26.3.0 中，我们运行了一个调用 ImportGui.export 的宏，将一个红色方块和一个蓝色圆柱保存为同一个 GLB 文件。我们检查了文件中的两种基础颜色，并在预览（Preview）中打开了该文件。OBJ、放样、扫掠、曲面加厚、渲染、AI 以及所有 SOLIDWORKS Design Standard 功能均来自文档。"
     },
     "rev:freecad:method[4][0]": {
       "h": "0c1dab06c6d6",
@@ -437,8 +437,8 @@
       "t": "我们在 FreeCAD 中使用 Intersection，查看选中的两个零件具体在哪里重叠。我们没有检查零件移动时是否会自动检测碰撞。"
     },
     "rev:freecad:note:glb-export": {
-      "h": "93af10c4db22",
-      "t": "两份文件指南都列出了 GLB 导出功能。我们没有检查材质或纹理的转换效果。"
+      "h": "868025204139",
+      "t": "我们在 Mac 的预览（Preview）中打开 FreeCAD 导出的 GLB 文件时，红色方块和蓝色圆柱都保留了颜色。我们没有测试纹理，也没有测试从 SOLIDWORKS 导出 GLB。"
     },
     "rev:freecad:note:flat-pattern": {
       "h": "9b3ccfcd27d6",

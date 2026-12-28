@@ -121,8 +121,8 @@
       "t": "Roadmap"
     },
     "rev:shotcut:method[1][6]": {
-      "h": "111310c76948",
-      "t": ". Dazu gehören Untertitel, automatisches Absenken der Musiklautstärke, der Audio Mixing Assistant, Reframe und die Schnittliste. Nichts davon haben wir selbst ausgeführt. Motion Tracker haben wir auf einem Clip ausprobiert, aber keinen Text daran angeheftet."
+      "h": "aee8c82534ab",
+      "t": ". Dazu gehören automatische Transkription, automatisches Ducking, der Audio Mixing Assistant, Reframe und die Schnittliste, von denen wir nichts selbst ausgeführt haben. Wir haben Motion Tracker auf einem Clip ausgeführt, aber keinen Text daran angehängt. In Shotcut 26.11.15 für Mac importierten wir eine UTF-8-SRT-Datei, während der Abspielkopf in einem 30-fps-Projekt bei 10 Sekunden stand. Die exportierten Untertitel behielten Akzente, Zeichensetzung, Zeilenumbrüche und Dauern bei. Jede Start- und Endzeit verschob sich um 10 Sekunden nach vorn. Nach dem Beenden von Shotcut und erneutem Öffnen des Projekts waren die Untertitel noch da. In einem neuen Projekt mit demselben Video und derselben SRT-Datei bewegten wir den Abspielkopf vor dem Import auf null. Alle drei Untertitel behielten beim Export exakt Text, Startzeiten und Endzeiten bei."
     },
     "rev:shotcut:method[2][0]": {
       "h": "00a4cfb6d8ee",
@@ -377,8 +377,8 @@
       "t": "Sollte ich Shotcut oder Kdenlive wählen?"
     },
     "rev:shotcut:qa[3][1]": {
-      "h": "87952f318931",
-      "t": "**Beginnen Sie mit Shotcut, wenn Ihre Videos kurz und einfach sind.** Wenn Sie mit mehreren Kameras filmen, sehen Sie sich Kdenlive an. Wir haben dort allerdings nicht ausprobiert, zwischen Blickwinkeln zu wechseln.\n\nKdenlive kann auch Timelines mit anderen Editoren austauschen, aber keine unserer Timelines kam intakt zurück. Eine Person, die beide Programme verwendet hat, findet Shotcut einfacher und Kdenlive besser ausgestattet und empfiehlt, beide auszuprobieren."
+      "h": "7c7348b06e8b",
+      "t": "**Beginnen Sie mit Shotcut, wenn Ihre Videos kurz und einfach sind.** Wenn Sie mit mehreren Kameras filmen, schauen Sie sich Kdenlive an. Klicken Sie während der Wiedergabe auf eine Einstellung, um dorthin zu schneiden. Beide Schnitte, die wir auf einem Mac gesetzt haben, wurden in das exportierte MP4 übernommen.\n\nKdenlive kann auch Timelines mit anderen Editoren austauschen, aber keine unserer Timelines kam intakt zurück. Eine Person, die beide Programme verwendet hat, findet Shotcut einfacher und Kdenlive besser ausgestattet und empfiehlt, beide auszuprobieren."
     },
     "rev:shotcut:qa[3][2]": {
       "h": "cdc0bed39dda",
@@ -437,8 +437,8 @@
       "t": "Beide Programme haben Lautheitsmesser. Wir haben in keiner der beiden Apps einen Mix gemessen."
     },
     "rev:shotcut:note:srt": {
-      "h": "0f30b70d8905",
-      "t": "Wir haben SRT-Dateien in Premiere Pro importiert und exportiert. Shotcut unterstützt sie ebenfalls, aber wir haben dort keine ausprobiert."
+      "h": "eac732d7dae7",
+      "t": "Beide Programme haben SRT-Dateien importiert und exportiert. Bewegen Sie den Abspielkopf in Shotcut vor dem Import an den Anfang, um die ursprünglichen Untertitelzeiten zu behalten."
     },
     "orig:premiere-pro:plans": {
       "h": "f4c5c7565026",

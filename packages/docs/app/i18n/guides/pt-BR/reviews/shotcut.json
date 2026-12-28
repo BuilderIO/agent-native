@@ -121,8 +121,8 @@
       "t": "roteiro de desenvolvimento"
     },
     "rev:shotcut:method[1][6]": {
-      "h": "111310c76948",
-      "t": ". Isso inclui legendas, redução automática do volume da música, o Audio Mixing Assistant, o Reframe e a lista de cortes, recursos que não testamos por conta própria. Usamos o Motion Tracker em um clipe, mas não vinculamos nenhum texto a ele."
+      "h": "aee8c82534ab",
+      "t": ". Isso inclui transcrição automática, ducking automático, Audio Mixing Assistant, Reframe e a lista de cortes, nenhum dos quais executamos nós mesmos. Executamos o Motion Tracker em um clipe, mas não anexamos texto a ele. No Shotcut 26.11.15 para Mac, importamos um arquivo SRT em UTF-8 com o indicador de reprodução em 10 segundos em um projeto de 30 fps. As legendas exportadas mantiveram acentos, pontuação, quebras de linha e durações. Todos os tempos de início e fim avançaram 10 segundos. As legendas continuavam lá depois de encerrar o Shotcut e reabrir o projeto. Em um novo projeto com o mesmo vídeo e arquivo SRT, movemos o indicador de reprodução para zero antes de importar. Todas as três legendas mantiveram exatamente o texto, os tempos de início e os tempos de fim na exportação."
     },
     "rev:shotcut:method[2][0]": {
       "h": "00a4cfb6d8ee",
@@ -377,8 +377,8 @@
       "t": "Devo escolher o Shotcut ou o Kdenlive?"
     },
     "rev:shotcut:qa[3][1]": {
-      "h": "87952f318931",
-      "t": "**Comece com o Shotcut se seus vídeos forem curtos e simples.** Se você grava com várias câmeras, experimente o Kdenlive, embora não tenhamos testado a troca de ângulos nele.\n\nO Kdenlive também pode trocar linhas do tempo com outros editores, mas nenhum dos nossos arquivos voltou intacto. Uma pessoa que já usou os dois acha o Shotcut mais simples e o Kdenlive mais completo, e recomenda experimentar cada um."
+      "h": "7c7348b06e8b",
+      "t": "**Comece com o Shotcut se seus vídeos são curtos e simples.** Se você filma com várias câmeras, olhe para o Kdenlive. Clique em um ângulo durante a reprodução para cortar para ele. Os dois cortes que fizemos no Mac permaneceram no MP4 exportado.\n\nO Kdenlive também pode trocar linhas do tempo com outros editores, mas nenhum dos nossos arquivos voltou intacto. Uma pessoa que já usou os dois acha o Shotcut mais simples e o Kdenlive mais completo, e recomenda experimentar cada um."
     },
     "rev:shotcut:qa[3][2]": {
       "h": "cdc0bed39dda",
@@ -437,8 +437,8 @@
       "t": "Ambos têm medidores de volume. Não medimos uma mixagem em nenhum dos aplicativos."
     },
     "rev:shotcut:note:srt": {
-      "h": "0f30b70d8905",
-      "t": "Importamos e exportamos arquivos SRT no Premiere Pro. O Shotcut também oferece suporte a eles, mas não testamos esse recurso nele."
+      "h": "eac732d7dae7",
+      "t": "Ambos os editores importaram e exportaram arquivos SRT. Mova o indicador de reprodução do Shotcut para o início antes de importar para manter os tempos originais das legendas."
     },
     "orig:premiere-pro:plans": {
       "h": "f4c5c7565026",

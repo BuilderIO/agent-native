@@ -525,20 +525,20 @@
       "t": "適合繪圖和數位繪畫"
     },
     "orig:photoshop:perf.summary": {
-      "h": "ac10cb3106e2",
-      "t": "**Photoshop 在三項工作上都是最快的**，這是與 GIMP 和 PhotoCraft 在 Mac 上進行的測試結果。在另一項使用較大檔案的測試中，Compositor 匯出 PNG 的用時約為 PhotoCraft 的一半。"
+      "h": "6067ec3fa046",
+      "t": "**在 Mac 上，Compositor 比 Photoshop 更早開啟大型 PSD 並存好 PNG。** 在另一項使用較小檔案的 Mac 測試中，Photoshop 在它與 GIMP、PhotoCraft 之間最快。"
     },
     "orig:photoshop:perf.scope": {
-      "h": "1f70bee3c045",
-      "t": "兩項 Mac 測試和一項 Linux 測試，每項各有三項工作 · 2026 年 12 月 26 日和 27 日"
+      "h": "b5b2bf470a5c",
+      "t": "三項 Mac 測試和一項 Linux 測試，各三項工作 · 2026 年 12 月 26 日至 28 日"
     },
     "orig:photoshop:perf.method": {
       "h": "379077ebf2a4",
       "t": "2026 年 12 月 26 日，我們在同一台 Mac mini（M4、10 核心、16 GB 記憶體、macOS 26.6.2、1920 × 1080 顯示器）上，於獨立工作階段中離線執行 Mac 應用程式 Compositor 1.9.5（build 91）與 Google Chrome 159.0.8154.113 中的網頁版 PhotoCraft 0.24.6，兩者未交替執行。我們尚未測試本頁面部分功能檢查所使用的 Compositor 2.1.1 耗時。練習之後，每款應用程式針對一個合成的無壓縮 8192 × 6144 RGB PSD（604 MB，包含三個不透明的 8-bit 點陣圖層）各執行三輪計時測試，每項作業取中間的時間。每次 PhotoCraft 測試前，我們都會將 Folder 視窗重設為相同的起始狀態。開啟計時從在檔案選擇器中確認檔案開始，直到最後一次可見的畫布重繪與點擊中間圖層確認編輯器有回應，並包含 PhotoCraft 的記憶體確認提示。PhotoCraft 得分為 74.66，略低於 B 級門檻 75 分。在 Compositor 中，開啟對話框的淡痕在計時器判定圖片已就緒時仍在消退；其開啟時間最多可能因此偏短約 53 ms，若是如此，PhotoCraft 的評等就可能達到 B 級。PNG 匯出與分層 PSD 儲存從下達指令開始計時，直到檔案最後一次變更為止，不包含路徑輸入與五秒穩定性檢查。我們在檢視時間數據前親自檢查了每一張完成的圖片，並核對了 PNG、PSD 預覽與所有三個圖層中的每一個像素。由於這些是一般影像圖層，此測試無法說明文字、遮色片或效果是否能維持可編輯性。Photoshop 是在下方顯示的另一項與 GIMP 和 PhotoCraft 進行的測試中計時。"
     },
     "orig:photoshop:perf.limits": {
-      "h": "3c5549e0e04b",
-      "t": "Photoshop 的工作是由指令碼執行的，因此其時間不包含選單和對話框。我們尚未將 Photoshop 與 Compositor 進行計時比較。這些檔案只有一般影像圖層。"
+      "h": "b4b34fbb932b",
+      "t": "在與 GIMP、PhotoCraft 的測試中，Photoshop 的工作由指令碼執行，因此其時間不含選單和對話框。檔案只有簡單的影像圖層。"
     },
     "orig:photoshop:perf.evidence": {
       "h": "807d499e54d6",

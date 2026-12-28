@@ -121,8 +121,8 @@
       "t": " de Zen muestra qué pestañas omite."
     },
     "rev:zen:method[1][0]": {
-      "h": "56496bea330e",
-      "t": "Última actualización: diciembre de 2026. Esta reseña analiza Zen 1.27.1b para Mac."
+      "h": "05860a81cc37",
+      "t": "Última actualización: diciembre de 2026. Esta reseña analiza Zen 1.27.1b para Mac. En Zen 1.28b en un Mac, usamos un script para crear un espacio y una regla que coincidía con parte de una dirección web. Comprobamos dónde se abrían los enlaces, sin configurar la regla desde Ajustes. No pudimos confirmar qué ocurre al hacer clic en un enlace que no coincide dentro de una página. La imagen de Studio es un ejemplo aparte."
     },
     "rev:zen:method[2][0]": {
       "h": "51b512f47b70",
@@ -281,8 +281,8 @@
       "t": "Eliges una parte de una dirección web y el espacio donde deben abrirse los enlaces coincidentes."
     },
     "rev:zen:story:links-in-the-right-space.b[3].t[0]": {
-      "h": "7786a5e5d8e9",
-      "t": "No hemos comprobado esto en la versión que revisamos."
+      "h": "338d97a472c9",
+      "t": "En Zen 1.28b en un Mac, hacer clic en un enlace coincidente en una página nos cambió al espacio elegido. Abrir el mismo enlace desde fuera de Zen colocó una pestaña en ese espacio en segundo plano. Un enlace externo que no coincidía se abrió en una ventana pequeña aparte."
     },
     "rev:zen:story:links-in-the-right-space.credit[0]": {
       "h": "c707ee4ecc24",
@@ -465,8 +465,8 @@
       "t": "Zen llama a esto Glance."
     },
     "rev:zen:note:links-that-open-in-the-right-space": {
-      "h": "07a998cef636",
-      "t": "Zen explica que puedes enviar un sitio a un espacio concreto, de forma parecida a Air Traffic Control de Arc."
+      "h": "1e5f562df561",
+      "t": "En Zen 1.28b en un Mac, hacer clic en un enlace coincidente nos cambió al espacio elegido."
     },
     "rev:zen:note:change-how-a-site-looks": {
       "h": "858a8781abd2",

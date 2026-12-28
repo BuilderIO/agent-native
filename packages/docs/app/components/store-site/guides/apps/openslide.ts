@@ -59,7 +59,7 @@ export const openslide: AppGuide = {
           app: "Editable PowerPoint export",
           cells: [
             { status: "partial", text: "Table splits into boxes" },
-            "**Text and shapes stayed editable, but the table and chart didn’t.** Our six-slide deck opened in PowerPoint for Mac 16.118 without a repair warning, with its speaker notes. The table arrived as separate boxes and lines, the chart as a picture, and a heading font the Mac didn’t have showed as a plain one. We didn’t test animations.",
+            "**Text and shapes stayed editable, but the table and chart didn’t.** Our six-slide deck opened in PowerPoint for Mac 16.118 without a repair warning, with its speaker notes. The table arrived as separate boxes and lines, the chart as a picture, and a heading font the Mac didn’t have showed as a plain one. In a separate one-slide test, a rectangle faded in during the Open Slide presentation. The PPTX kept the rectangle but had no animation timing for it.",
           ],
         },
       ],
@@ -82,7 +82,7 @@ export const openslide: AppGuide = {
       "On December 23, 2026, we tried macros, changing a font and printing handouts in PowerPoint for Mac 16.118. On December 24, we added a picture and a chart there. Google’s comparison with PowerPoint confirms that people can edit a deck together on SharePoint or OneDrive. We didn’t try that ourselves.",
     ],
     [
-      "We found no way to import PowerPoint files into Open Slide, so we gave it zero for Compatibility and a C overall. In the other direction, we exported three text slides from the Agent-Native version of Open Slide 2.6.0 in Chrome and checked text order and line breaks in PowerPoint for Mac 16.118. We didn’t test image-only export. Separately, a six-slide deck from Open Slide core 2.6.0 and CLI 2.0.1 opened in PowerPoint for Mac 16.118 without a repair prompt. We didn’t check Windows, animations or video.",
+      "We found no way to import PowerPoint files into Open Slide, so we gave it zero for Compatibility and a C overall. In the other direction, we exported three text slides from the Agent-Native version of Open Slide 2.6.0 in Chrome and checked text order and line breaks in PowerPoint for Mac 16.118. We didn’t test image-only export. Separately, a six-slide deck from Open Slide core 2.6.0 and CLI 2.0.1 opened in PowerPoint for Mac 16.118 without a repair prompt. We didn’t check Windows or video. In a separate local build of Open Slide 2.6.0, we gave one rectangle a 600 ms fade in code and left another static. We stepped back and forward in Present mode to see the fade. Both shapes were in the exported slide’s XML, with no animation timing. We didn’t play that file in PowerPoint.",
     ],
     [
       "Homebrew lists a new version of PowerPoint for Mac in each of the 12 months we checked.",
@@ -197,7 +197,7 @@ export const openslide: AppGuide = {
   questions: [
     [
       "Can I export editable PowerPoint slides?",
-      "**Yes, for text and shapes.** In PowerPoint for Mac, the table split into editable boxes and the chart became a picture. Two users reported losing animations on export. We didn’t check animations ourselves.",
+      "**Yes, for text and shapes.** In PowerPoint for Mac, the table split into editable boxes and the chart became a picture. Don’t count on a fade carrying over. A rectangle faded in on a different slide in Open Slide, but its PPTX file contained no animation timing. We didn’t play that file in PowerPoint.",
       "Open Slide’s PowerPoint export",
       "https://github.com/open-slide/open-slide/releases/tag/%40open-slide/core%402.0.0",
     ],

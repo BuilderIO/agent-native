@@ -62,7 +62,7 @@ export const kdenlive: AppGuide = {
   headline: "How does Kdenlive feel next to Premiere Pro?",
   body: "**Like Premiere Pro, Kdenlive has separate workspaces for different jobs.** You can move from sorting footage to cutting, mixing sound and grading color within the same project.",
   result:
-    "**The tools you reach for all day are here:** ripple and slip trims, crossfades, animated movement, and sequences you can place inside other sequences.\n\nTo cut between cameras, you click a picture or press a number while the footage plays. We haven’t tried that ourselves.\n\nJumping around a long edit takes patience. There can be a noticeable pause before each new picture.",
+    "**The tools you reach for all day are here:** ripple and slip trims, crossfades, animated movement, and sequences you can place inside other sequences.\n\nTo cut between cameras, click the angle you want while the footage plays. In Kdenlive 26.12.0 for Mac, we switched from one angle to the other and back. The exported MP4 kept both cuts.\n\nJumping around a long edit takes patience. There can be a noticeable pause before each new picture.",
   snag: "**Older tutorials can send you to the wrong place**, because Kdenlive reorganized its menus in December 2025.\n\nIf you’re coming from Final Cut Pro, remember that titles and music won’t follow a shot unless you group them with it first.",
   comparison: "Features",
   tradeoff:
@@ -73,7 +73,7 @@ export const kdenlive: AppGuide = {
     exchange:
       "None of the 12 timelines we exported from Premiere survived a small edit in Kdenlive intact. Nine already looked wrong when Kdenlive opened them, and the other three came back to Premiere with smaller shots.",
     multicam:
-      "You can switch cameras while the footage plays. We haven’t tried switching angles.",
+      "In Kdenlive for Mac, clicking an angle during playback made a cut on the timeline.",
     nest: "Kdenlive lets you use one sequence as a clip inside another.",
     captions:
       "Premiere Pro transcribed speech, with some corrections needed. Kdenlive needs Python 3 and a speech model first.",
@@ -161,7 +161,7 @@ export const kdenlive: AppGuide = {
       "Most rows in the feature table come from Kdenlive’s 26.12 manual and Adobe’s or Frame.io’s pages, and each links to its source. We haven’t spent long days editing in Kdenlive. We’ve opened finished short films, moved individual cuts and seen the color wheels and scopes, the captions track and finished timelines on a Mac.",
     ],
     [
-      "We turned on Object Mask in Kdenlive 26.12.0 on a Mac. The model installer stopped at “opencv-python required”. Retrying didn’t finish setup. We haven’t tried speech captions, multicam or backups. We planned 20 different timelines using public video clips and built them with a script.",
+      "We turned on Object Mask in Kdenlive 26.12.0 on a Mac. The model installer stopped at “opencv-python required”. Retrying didn’t finish setup. We haven’t tried speech captions. For the backup check, we saved a project with one clip, added a second clip on another track and saved again. The backup matched the first save byte for byte. Opening it left the second file on disk unchanged. In a separate six-second project, we clicked between two angles during playback with the Multicam Tool. We checked the cuts in the saved timeline and compared frames from the exported 1280 × 720 MP4. We didn’t test number keys or automatic alignment. We planned 20 different timelines using public video clips and built them with a script.",
     ],
     [
       "In an order we’d set beforehand, we exported timelines from Premiere Pro and tested the first 12. They aren’t projects downloaded from other people.",
@@ -269,7 +269,7 @@ export const kdenlive: AppGuide = {
       blocks: [
         {
           text: [
-            "**Kdenlive makes a backup each time you save.** File > Open Backup File lets you reach earlier versions from the last hour, day and week.",
+            "**Choose File > Open Backup File to go back to an earlier edit.** In Kdenlive 26.12.0 for Mac, we opened the version from before we added a second clip. The newer version stayed on disk with both clips intact.",
           ],
         },
         {

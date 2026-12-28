@@ -2098,9 +2098,7 @@ it("pins every generated separate-tests note across comparisons and reviews and 
     // oracle-change: DbGate is now linked to the DBeaver test through DataGrip.
     datagrip:
       "Speed grades here come from two tests. DataGrip ran in both, and we used it to put DbGate on the same scale as the DataGrip test. This assumes DbGate and DataGrip would differ by as much on those jobs.",
-    // oracle-change: Photoshop now has a speed grade from its own Mac test with GIMP and PhotoCraft.
-    photoshop:
-      "Photoshop, GIMP and PhotoCraft’s speed grades compare the three on the same Mac. Compositor’s grade only compares it with PhotoCraft, so don’t set it beside theirs.",
+    // oracle-change: Photoshop has no line under its table. The test details say which test each grade comes from.
   };
   // oracle-change: Emdash and Nextcloud are no longer linked, so their pages name two separate tests.
   expectedBySlug.conductor =

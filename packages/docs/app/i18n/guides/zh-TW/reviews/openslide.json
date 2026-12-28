@@ -93,8 +93,8 @@
       "t": "2026 年 12 月 23 日，我們在 PowerPoint for Mac 16.118 中試用了巨集、變更字型和列印講義。12 月 24 日，我們在其中加入圖片和圖表。Google 與 PowerPoint 的比較資料確認，使用者可以在 SharePoint 或 OneDrive 上共同編輯簡報。我們沒有親自嘗試。"
     },
     "rev:openslide:method[2][0]": {
-      "h": "1bb809cb436c",
-      "t": "我們找不到將 PowerPoint 檔案匯入 Open Slide 的方法，因此相容性給了零分，整體評價為 C。反方向，我們在 Chrome 中從 Agent-Native 版的 Open Slide 2.6.0 匯出三張文字投影片，並在 PowerPoint for Mac 16.118 中檢查文字順序與換行。我們沒有測試僅含圖片的匯出。另外，一份包含六張投影片的簡報，來自 Open Slide core 2.6.0 與 CLI 2.0.1，在 PowerPoint for Mac 16.118 中開啟時沒有出現修復提示。我們沒有檢查 Windows、動畫或影片。"
+      "h": "e65cb264d554",
+      "t": "我們找不到將 PowerPoint 檔案匯入 Open Slide 的方式，因此相容性給了 0 分，總評為 C。反向測試中，我們從 Chrome 的 Agent-Native 版 Open Slide 2.6.0 匯出三頁文字投影片，並在 Mac 版 PowerPoint 16.118 中檢查文字順序與換行。我們沒有測試純圖片匯出。另外，一份來自 Open Slide core 2.6.0 與 CLI 2.0.1 的六頁簡報在 Mac 版 PowerPoint 16.118 中開啟時沒有修復提示。我們沒有檢查 Windows 或影片。在另一份本機建置的 Open Slide 2.6.0 中，我們在程式碼裡為一個矩形加入 600 ms 淡入，另一個保持靜態。我們在 Present 模式中前後切換步驟看到了淡入效果。匯出的投影片 XML 中包含兩個形狀，但沒有動畫時間資訊。我們沒有在 PowerPoint 中播放該檔案。"
     },
     "rev:openslide:method[3][0]": {
       "h": "d122444353f7",
@@ -145,8 +145,8 @@
       "t": "表格會拆成多個方塊"
     },
     "rev:openslide:compat.table.row[1].c[1]": {
-      "h": "d654d5b27967",
-      "t": "**文字和圖形仍可編輯，但表格和圖表不行。** 我們的六頁簡報在 PowerPoint for Mac 16.118 中開啟時沒有修復警告，演講者備忘稿也在。表格變成分開的方塊和線條，圖表變成圖片，Mac 上沒有的標題字型顯示為一般字型。我們沒有測試動畫。"
+      "h": "5ffdd7c92c66",
+      "t": "**文字與形狀維持可編輯，但表格與圖表沒有。** 我們的六頁簡報在 Mac 版 PowerPoint 16.118 中開啟時沒有修復警告，講者備忘稿也完整保留。表格成了分散的方框與線條，圖表成了圖片，Mac 上沒有的標題字型則以一般字型顯示。在另一項單頁測試中，Open Slide 簡報播放時一個矩形淡入出現；PPTX 保留了該矩形，但沒有任何動畫時間資訊。"
     },
     "rev:openslide:story:agent.heading": {
       "h": "30bb2b0d3bce",
@@ -225,8 +225,8 @@
       "t": "可以匯出可編輯的 PowerPoint 投影片嗎？"
     },
     "rev:openslide:qa[0][1]": {
-      "h": "9b637c5b12e4",
-      "t": "**是的，文字和形狀可以。** 在 PowerPoint for Mac 中，表格被拆成可編輯的方框，圖表則變成圖片。兩位使用者回報匯出時動畫遺失。我們自己沒有檢查動畫。"
+      "h": "0f21646a46b5",
+      "t": "**可以，文字與形狀可編輯。** 在 Mac 版 PowerPoint 中，表格會拆成可編輯方框，圖表會變成圖片。不要指望淡入效果會被帶過去。在 Open Slide 的另一頁投影片上一個矩形淡入出現，但它的 PPTX 檔案不含任何動畫時間資訊。我們沒有在 PowerPoint 中播放該檔案。"
     },
     "rev:openslide:qa[0][2]": {
       "h": "b4533821b7d8",

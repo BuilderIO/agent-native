@@ -4880,6 +4880,7 @@ const frFR = {
       "Dans l’application de bureau Agent-Native, vous pouvez demander à l’IA de modifier {{name}}, avec un compte IA connecté. Les mods ci-dessous ne sont pas encore disponibles à l’installation.",
   },
   guideSections: {
+    downloadMeasurements: "Télécharger les {{count}} mesures (CSV)",
     publisherImage: "Image fournie par l’éditeur",
     appWithMod: "{{app}} avec le mod {{mod}}",
     moreHighlightsOne: "{{count}} autre point marquant des avis utilisateurs",
@@ -4919,6 +4920,24 @@ const frFR = {
     sinceMonth: "Depuis {{month}}",
     changeInPeriodOne: "modification sur {{period}}",
     changeInPeriodOther: "modifications sur {{period}}",
+    moreTasks: "Autres tâches",
+    performanceComparison: "Comparaison des performances",
+    methodology: "Méthodologie",
+    testSetup: "Configuration du test, code et résultats",
+    testDetails: "Détails du test",
+    updatedMonth: "Dernière mise à jour : {{month}}",
+    excelSample:
+      "Noté sur 20 classeurs publiés par d’autres personnes. Deux des 20 sont des fichiers d’exemple qu’une bibliothèque logicielle conserve pour ses propres tests.",
+    univerExcel:
+      "L’édition gratuite ne peut pas ouvrir ni enregistrer de fichiers Excel. Son éditeur vend cette fonction dans la version payante, et nous n’avons trouvé aucun moyen de le faire dans les menus de l’application.",
+    univerSheets:
+      "L’édition gratuite ne peut pas ouvrir ni enregistrer de fichiers Excel, y compris ceux que vous téléchargez depuis Google Sheets. Son éditeur vend cette fonction dans la version payante, et nous n’avons trouvé aucun moyen de le faire dans les menus de l’application.",
+    sheetsSample:
+      "La note porte sur l’ouverture de classeurs Excel avec le bon contenu. Elle ne couvre pas les graphiques, les images, les couleurs ni l’enregistrement des modifications dans Google Sheets.",
+    developmentRule:
+      "Les produits commerciaux établis toujours vendus et pris en charge obtiennent un A lorsque nous vérifions une version datée et un suivi continu. Pour les autres applications, nous comptons la part de mois complets comportant au moins une version datée au cours de l’année écoulée, à partir de la sortie de l’application. Si des données manquent, nous vérifions la lettre avec et sans mises à jour pour chaque mois inconnu. Nous n’affichons le score le plus bas que si les deux lettres concordent. Sinon, nous indiquons le nombre minimal de mois avec mises à jour et laissons la note vide. Une application comptant moins de six mois complets doit aussi avoir au moins deux mises à jour publiques après sa première version, espacées d’au moins deux semaines. Chaque note compte dans la note globale. Les historiques courts sont moins certains.",
+    developmentLimits:
+      "Nous utilisons les notes de version datées de l’éditeur pour l’application, avec ou sans numéros de version, y compris l’historique du Mac App Store pour les applications Mac. Lorsque nous ne pouvons pas consulter les notes de l’éditeur, nous acceptons aussi des historiques publics comme celui de Homebrew et des articles de presse datés annonçant une sortie. Pour les applications web, nous comptons également un déploiement public réussi lorsque nous pouvons montrer qu’il a changé quelque chose de visible dans l’application. Pour les produits établis, les mises à jour de l’application mobile, du système d’exploitation ou d’un module officiel peuvent montrer un suivi continu. Pour le décompte mensuel, nous excluons les annonces non datées, les déploiements partiels, les aperçus, les builds nocturnes, les mises à jour téléphone et tablette, les bilans communautaires, les seuls changements de code et les sorties isolées d’une bibliothèque ou d’un paquet.",
   },
   gradePreview: {
     can: "Ce que {{app}} sait faire",

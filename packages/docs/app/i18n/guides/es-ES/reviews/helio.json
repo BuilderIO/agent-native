@@ -97,8 +97,8 @@
       "t": "Helio no tiene nota de Desarrollo porque no pudimos verificar las fechas de lanzamiento de las versiones de su lista de cambios."
     },
     "rev:helio:method[2][0]": {
-      "h": "99d0438fc099",
-      "t": "En una melodía de 16 notas exportada desde Helio en un Mac, todas las notas, los tiempos de inicio y las duraciones coincidían con lo que habíamos escrito. La velocidad MIDI de cada nota bajó de 96 a 95."
+      "h": "ed29ea7b8d4e",
+      "t": "En una melodía de 16 notas que exportamos desde Helio en un Mac, cada tono, tiempo de inicio y duración de nota coincidió con lo que habíamos escrito. La velocidad MIDI de cada nota bajó de 96 a 95. En Helio 3.18 para Mac exportamos cuatro notas de piano como WAV y FLAC. Ambos archivos estéreo duraron 16 segundos y se decodificaron en muestras de audio idénticas a 48 kHz. No pudimos activar Render to OGG con nuestra automatización, así que no tenemos ningún archivo OGG para comprobar. No juzgamos la calidad del sonido."
     },
     "rev:helio:method[3][0]": {
       "h": "53704dfd55fb",
@@ -225,8 +225,8 @@
       "t": "¿Puede Helio exportar una canción terminada?"
     },
     "rev:helio:qa[2][1]": {
-      "h": "355315515248",
-      "t": "**Sí, como WAV, FLAC u OGG**, y como MIDI si lo vas a terminar en otro sitio. No hemos probado nosotros mismos la exportación de audio desde Helio."
+      "h": "840e7f21f281",
+      "t": "**Sí, en WAV o FLAC.** Ambos conservaron el mismo audio en nuestra prueba en Mac. Vimos OGG en el menú, pero no pudimos verificar la exportación. Elige MIDI si quieres editar las notas en otro programa."
     },
     "rev:helio:qa[2][2]": {
       "h": "1bd41fef4564",
@@ -345,8 +345,8 @@
       "t": "Dibuja la curva a mano en Helio."
     },
     "rev:helio:note:mix-export": {
-      "h": "2dafa79324d3",
-      "t": "Helio guarda archivos WAV, FLAC y OGG."
+      "h": "ed1300732928",
+      "t": "Exportamos archivos WAV y FLAC en Helio para Mac. El menú también incluye OGG, que no pudimos verificar."
     },
     "rev:helio:note:vst": {
       "h": "8738ce78d493",

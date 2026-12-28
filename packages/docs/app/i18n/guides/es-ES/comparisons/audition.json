@@ -501,8 +501,8 @@
       "t": "SoundCraft abre archivos MP3, pero no puede guardarlos. Exporte un WAV y conviértalo a MP3 en Audacity."
     },
     "cmp:audition:row:spectral-selection.note": {
-      "h": "a4e7c9d81353",
-      "t": "Tanto Audition como Audacity te permiten seleccionar un pitido por tiempo y frecuencia, aunque no hemos probado a eliminarlo. SoundCraft selecciona un tramo de tiempo en varias pistas."
+      "h": "42180c756f60",
+      "t": "Tanto Audition como Audacity permiten seleccionar un pitido por tiempo y frecuencia. Redujimos un pitido sobre voz en Audacity. No probamos la eliminación en Audition. SoundCraft selecciona un tramo de tiempo en todas las pistas."
     },
     "cmp:audition:row:sibilance.note": {
       "h": "12feab4ab49a",

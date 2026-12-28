@@ -146,7 +146,7 @@ export const finalCutProAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "You can **switch angles as an interview plays** and turn the whole scene into one clip for the longer edit. We haven’t tried that ourselves.",
+          "**Click the angle you want as the interview plays.** Both cuts we made on a Mac carried over to the exported MP4. We haven’t tried using the whole scene as one clip in a longer edit.",
         good: [
           "**Reuse a scene without copying it.** When you change a nested sequence, every place you’ve used it updates.",
           "**Check color and brightness together.** The color wheels sit beside the scopes, so you can check levels without switching panels.",
@@ -247,7 +247,7 @@ export const finalCutProAlternatives: AlternativesGuide = {
           "Of these three, only FilmCraft lists **a way to exchange Final Cut Pro XML (FCPXML)**. The versions it lists are older than the ones Apple offers for export.",
         good: [
           "**Drag along the timeline and the picture follows.** In the Mac app you barely wait for the next picture. We haven’t timed the web edition Get installs.",
-          "**Switch angles within a scene.** FilmCraft has multicam controls, and a nested sequence lets you reuse the whole scene as one clip. We haven’t cut between cameras in it.",
+          "**Switch angles within a scene.** In FilmCraft 0.21.1 for Mac, we switched to the second camera and back during playback. Both cuts survived reopening the project and appeared in the exported MP4. A nested sequence lets you reuse the whole scene as one clip.",
           "**Record volume changes as you listen.** In FilmCraft 0.21.1 for Mac, we moved the track fader during playback in Write mode. The fader repeated those moves after we reopened the project.",
         ],
         bad: [

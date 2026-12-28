@@ -93,8 +93,8 @@
       "t": "El 23 de diciembre de 2026 probamos macros, cambiar una fuente e imprimir folletos en PowerPoint para Mac 16.118. El 24 de diciembre añadimos una imagen y un gráfico. La comparación de Google con PowerPoint confirma que se puede editar una presentación en equipo en SharePoint o OneDrive. No lo probamos por nuestra cuenta."
     },
     "rev:openslide:method[2][0]": {
-      "h": "1bb809cb436c",
-      "t": "No encontramos ninguna forma de importar archivos de PowerPoint en Open Slide, por lo que le dimos un cero en Compatibilidad y una C en general. En la dirección contraria, exportamos tres diapositivas de texto de la versión de Agent-Native de Open Slide 2.6.0 en Chrome y comprobamos el orden del texto y los saltos de línea en PowerPoint para Mac 16.118. No probamos la exportación solo de imágenes. Por separado, una presentación de seis diapositivas de Open Slide core 2.6.0 y CLI 2.0.1 se abrió en PowerPoint para Mac 16.118 sin ningún aviso de reparación. No comprobamos Windows, ni las animaciones ni el vídeo."
+      "h": "e65cb264d554",
+      "t": "No encontramos forma de importar archivos de PowerPoint en Open Slide, así que le dimos un cero en Compatibilidad y una C en general. En sentido contrario, exportamos tres diapositivas de texto desde la versión Agent-Native de Open Slide 2.6.0 en Chrome y comprobamos el orden del texto y los saltos de línea en PowerPoint para Mac 16.118. No probamos la exportación solo como imagen. Por separado, una presentación de seis diapositivas de Open Slide core 2.6.0 y CLI 2.0.1 se abrió en PowerPoint para Mac 16.118 sin aviso de reparación. No comprobamos Windows ni vídeo. En una compilación local separada de Open Slide 2.6.0, dimos a un rectángulo un fundido de 600 ms en código y dejamos otro estático. Avanzamos y retrocedimos en el modo Present para ver el fundido. Ambas formas estaban en el XML de la diapositiva exportada, sin temporización de animación. No reprodujimos ese archivo en PowerPoint."
     },
     "rev:openslide:method[3][0]": {
       "h": "d122444353f7",
@@ -145,8 +145,8 @@
       "t": "La tabla se divide en cuadros"
     },
     "rev:openslide:compat.table.row[1].c[1]": {
-      "h": "d654d5b27967",
-      "t": "**El texto y las formas siguieron editables, pero la tabla y el gráfico no.** Nuestra presentación de seis diapositivas se abrió en PowerPoint para Mac 16.118 sin aviso de reparación y con las notas del orador. La tabla llegó como cuadros y líneas sueltos, el gráfico como imagen, y la fuente de los títulos, que no estaba en el Mac, se vio como una sencilla. No probamos las animaciones."
+      "h": "5ffdd7c92c66",
+      "t": "**El texto y las formas siguieron siendo editables, pero la tabla y el gráfico no.** Nuestra presentación de seis diapositivas se abrió en PowerPoint para Mac 16.118 sin aviso de reparación y con sus notas del orador. La tabla llegó como cuadros y líneas separados, el gráfico como imagen y una fuente de título que no estaba en el Mac apareció como una fuente sencilla. En una prueba separada de una diapositiva, un rectángulo apareció con fundido durante la presentación de Open Slide. El PPTX conservó el rectángulo pero no tenía temporización de animación para él."
     },
     "rev:openslide:story:agent.heading": {
       "h": "30bb2b0d3bce",
@@ -225,8 +225,8 @@
       "t": "¿Puedo exportar diapositivas de PowerPoint editables?"
     },
     "rev:openslide:qa[0][1]": {
-      "h": "9b637c5b12e4",
-      "t": "**Sí, para el texto y las formas.** En PowerPoint para Mac, la tabla se dividió en cuadros editables y el gráfico se convirtió en una imagen. Dos usuarios informaron de que perdían las animaciones al exportar. Nosotros no comprobamos las animaciones por nuestra cuenta."
+      "h": "0f21646a46b5",
+      "t": "**Sí, para texto y formas.** En PowerPoint para Mac, la tabla se dividió en cuadros editables y el gráfico se convirtió en una imagen. No cuentes con que se conserve un fundido. Un rectángulo apareció con fundido en otra diapositiva en Open Slide, pero su archivo PPTX no contenía temporización de animación. No reprodujimos ese archivo en PowerPoint."
     },
     "rev:openslide:qa[0][2]": {
       "h": "b4533821b7d8",

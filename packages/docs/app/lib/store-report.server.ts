@@ -366,7 +366,6 @@ function sharedSpeed(slug: string, name: string, reviewId?: string) {
       source: "pitch",
       note: "This speed letter comes from timing Open Slide against Pitch and DeckCraft, not PowerPoint.",
     };
-  // GridCraft is awaiting a job: a filter was swapped out of its Sheets test.
   if (slug === "google-sheets" && name === "GridCraft")
     return {
       source: "excel",

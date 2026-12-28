@@ -165,8 +165,8 @@
       "t": "European Space Agency"
     },
     "alt:final-cut-pro:app:kdenlive.rev.intro": {
-      "h": "febb12b7a08b",
-      "t": "Puede **cambiar de ángulo mientras se reproduce una entrevista** y convertir toda la escena en un solo clip para la edición más larga. No lo hemos probado personalmente."
+      "h": "5c04063a4e16",
+      "t": "**Haz clic en el ángulo que quieras mientras se reproduce la entrevista.** Ambos cortes que hicimos en un Mac se conservaron en el MP4 exportado. No hemos probado a usar toda la escena como un solo clip en un montaje más largo."
     },
     "alt:final-cut-pro:app:kdenlive.rev.good[0]": {
       "h": "513946876440",
@@ -297,8 +297,8 @@
       "t": "**Arrastra a lo largo de la línea de tiempo y la imagen te sigue.** En la app para Mac apenas esperas a la siguiente imagen. No hemos cronometrado la edición web que instala Get.\n"
     },
     "alt:final-cut-pro:app:filmcraft.rev.good[1]": {
-      "h": "93e3a0f72e73",
-      "t": "**Cambia de ángulo dentro de una escena.** FilmCraft tiene controles multicámara, y una secuencia anidada te permite reutilizar toda la escena como un solo clip. No hemos hecho cortes entre cámaras en ella."
+      "h": "1af6c78a9e49",
+      "t": "**Cambia de ángulo dentro de una escena.** En FilmCraft 0.21.1 para Mac, cambiamos a la segunda cámara y volvimos durante la reproducción. Ambos cortes sobrevivieron al volver a abrir el proyecto y aparecieron en el MP4 exportado. Una secuencia anidada permite reutilizar toda la escena como un solo clip."
     },
     "alt:final-cut-pro:app:filmcraft.rev.bad[0]": {
       "h": "aefe0e0ac2d7",
@@ -669,8 +669,8 @@
       "t": "La Magnetic Timeline de Apple mantiene los clips conectados junto a una toma por defecto. **No encontramos ningún equivalente en los tres editores basados en pistas.** Los cuatro documentan subtítulos SRT, así que puedes traer un archivo de subtítulos aunque cambies tu forma de editar."
     },
     "cmp:final-cut-pro:takeaway": {
-      "h": "ff9b88164025",
-      "t": "**Quédate con Final Cut Pro si necesitas revisar bibliotecas existentes** o dependes de cómo los clips conectados se mueven con una escena. Ninguno de los editores gratuitos abrió intacto un archivo XML de Final Cut Pro en nuestras pruebas.\n\n**Echa un vistazo a Kdenlive si grabas con varias cámaras en Windows o Linux.** Puede cortar entre ángulos durante la reproducción, pero no lo hemos probado.\n\n**Elige Shotcut para un montaje con una sola cámara y subtítulos.** Puedes importar un archivo SRT o descargar un modelo de voz en la app, algo que no hemos probado.\n\n**Prueba FilmCraft para un montaje nuevo y corto** si conoces el diseño de Premiere Pro. Sus creadores lo llaman alpha, y no hemos abierto sus archivos en Final Cut Pro."
+      "h": "78155141e153",
+      "t": "**Quédate con Final Cut Pro si necesitas revisar bibliotecas existentes** o dependes de cómo los clips conectados se mueven con una escena. Ninguno de los editores gratuitos abrió intacto un archivo XML de Final Cut Pro en nuestras pruebas.\n\n**Fíjate en Kdenlive si grabas con varias cámaras en Windows o Linux.** Haz clic en un ángulo durante la reproducción para cortar a él. Ambos cortes que hicimos en un Mac se conservaron en el MP4 exportado.\n\n**Elige Shotcut para una edición con una sola cámara y subtítulos.** Mueve el cabezal de reproducción al principio antes de importar un archivo SRT. Así se conservaron intactos nuestros tiempos de subtítulos. Con el cabezal a 10 segundos, cada subtítulo se desplazó 10 segundos más tarde. No hemos probado la transcripción automática.\n\n**Prueba FilmCraft para un montaje nuevo y corto** si conoces el diseño de Premiere Pro. Sus creadores lo llaman alpha, y no hemos abierto sus archivos en Final Cut Pro."
     },
     "cmp:final-cut-pro:method": {
       "h": "92b4f38d69d2",
@@ -933,8 +933,8 @@
       "t": "¿Qué editor debería usar para una entrevista de YouTube?"
     },
     "cmp:final-cut-pro:qa[5][1]": {
-      "h": "b1035b524cb9",
-      "t": "**Kdenlive para varias cámaras, Shotcut para subtítulos rápidos.** Kdenlive puede cambiar de ángulo durante la reproducción, y Shotcut puede descargar reconocimiento de voz desde dentro de la aplicación.\n\nNo hemos probado ninguno de los dos."
+      "h": "daf4e0ee70a6",
+      "t": "**Kdenlive para varias cámaras, Shotcut para subtítulos rápidos.** Haz clic en un ángulo durante la reproducción para cortar a él. Ambos cortes que hicimos en un Mac se conservaron en el MP4 exportado.\n\nShotcut puede descargar un modelo de voz desde dentro de la aplicación. Eso no lo hemos probado."
     },
     "cmp:final-cut-pro:qa[5][2]": {
       "h": "14e080ff588a",

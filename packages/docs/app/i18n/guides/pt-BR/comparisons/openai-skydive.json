@@ -721,7 +721,7 @@
       "h": "d948898cec2e",
       "t": "Planilha do LibreOffice Calc com uma janela de texto aberta na configuração do modelo local do Freefall usada em nosso teste, mostrando o provedor local do Ollama e nenhum serviço hospedado"
     },
-    "cmp:openai-skydive:row:spreadsheet-edit.reasons.why[0]": {
+    "cmp:openai-skydive:row:spreadsheet-edit.why[0]": {
       "h": "0105bd477764",
       "t": "Nenhuma versão para Linux listada"
     },

@@ -165,8 +165,8 @@
       "t": "European Space Agency"
     },
     "alt:final-cut-pro:app:kdenlive.rev.intro": {
-      "h": "febb12b7a08b",
-      "t": "Sie können **während eines Interviews den Blickwinkel wechseln** und die ganze Szene für den längeren Schnitt in einen Clip umwandeln. Wir haben das selbst nicht ausprobiert."
+      "h": "5c04063a4e16",
+      "t": "**Klicken Sie während der Wiedergabe des Interviews auf die gewünschte Kameraeinstellung.** Beide Schnitte, die wir auf einem Mac gesetzt haben, wurden in das exportierte MP4 übernommen. Die gesamte Szene als einen Clip in einem längeren Schnitt zu verwenden, haben wir nicht ausprobiert."
     },
     "alt:final-cut-pro:app:kdenlive.rev.good[0]": {
       "h": "513946876440",
@@ -297,8 +297,8 @@
       "t": "**Entlang der Timeline ziehen und das Bild folgt.** In der Mac-App warten Sie kaum auf das nächste Bild. Die Web-Edition, die Get installiert, haben wir nicht gemessen."
     },
     "alt:final-cut-pro:app:filmcraft.rev.good[1]": {
-      "h": "93e3a0f72e73",
-      "t": "**Wechseln Sie innerhalb einer Szene zwischen Kameraperspektiven.** FilmCraft bietet Multikamera-Steuerungen. Mit einer verschachtelten Sequenz können Sie die ganze Szene als einen Clip wiederverwenden. Wir haben darin nicht zwischen Kameras geschnitten."
+      "h": "1af6c78a9e49",
+      "t": "**Wechseln Sie innerhalb einer Szene zwischen Kamerawinkeln.** In FilmCraft 0.21.1 für Mac wechselten wir während der Wiedergabe zur zweiten Kamera und zurück. Beide Schnitte überstanden das erneute Öffnen des Projekts und erschienen in der exportierten MP4-Datei. Mit einer verschachtelten Sequenz können Sie die gesamte Szene als einen Clip wiederverwenden."
     },
     "alt:final-cut-pro:app:filmcraft.rev.bad[0]": {
       "h": "aefe0e0ac2d7",
@@ -669,8 +669,8 @@
       "t": "Apples Magnetic Timeline hält verbundene Clips standardmäßig bei einer Einstellung. **Wir haben in den drei spurbasierten Editoren kein Äquivalent gefunden.** Alle vier dokumentieren SRT-Untertitel, sodass du eine Untertiteldatei mitbringen kannst, selbst wenn du deine Schnittweise änderst."
     },
     "cmp:final-cut-pro:takeaway": {
-      "h": "ff9b88164025",
-      "t": "**Bleibe bei Final Cut Pro, wenn du bestehende Bibliotheken überarbeiten musst** oder dich darauf verlässt, wie verbundene Clips mit einer Szene mitziehen. Keiner der kostenlosen Editoren hat in unseren Tests eine Final-Cut-Pro-XML-Datei intakt geöffnet.\n\n**Sieh dir Kdenlive an, wenn du mit mehreren Kameras unter Windows oder Linux filmst.** Es kann während der Wiedergabe zwischen Winkeln schneiden, aber wir haben es nicht ausprobiert.\n\n**Wähle Shotcut für einen Schnitt mit einer Kamera und mit Untertiteln.** Du kannst eine SRT-Datei importieren oder ein Sprachmodell in der App herunterladen, was wir nicht ausprobiert haben.\n\n**Probiere FilmCraft für einen kurzen neuen Schnitt**, wenn du das Layout von Premiere Pro kennst. Seine Macher nennen es eine Alpha-Version, und wir haben seine Dateien nicht in Final Cut Pro geöffnet."
+      "h": "78155141e153",
+      "t": "**Bleiben Sie bei Final Cut Pro, wenn Sie bestehende Bibliotheken überarbeiten müssen** oder sich darauf verlassen, wie verbundene Clips mit einer Szene mitziehen. Keiner der kostenlosen Editoren hat in unseren Tests eine Final-Cut-Pro-XML-Datei intakt geöffnet.\n\n**Schauen Sie sich Kdenlive an, wenn Sie unter Windows oder Linux mit mehreren Kameras filmen.** Klicken Sie während der Wiedergabe auf eine Einstellung, um dorthin zu schneiden. Beide Schnitte, die wir auf einem Mac gesetzt haben, wurden in das exportierte MP4 übernommen.\n\n**Wählen Sie Shotcut für einen Einzelkamera-Schnitt mit Untertiteln.** Bewegen Sie den Abspielkopf vor dem Import einer SRT-Datei an den Anfang. So blieben unsere Untertitelzeiten intakt. Stand der Abspielkopf bei 10 Sekunden, verschob sich jeder Untertitel um 10 Sekunden nach hinten. Die automatische Transkription haben wir nicht getestet.\n\n**Probieren Sie FilmCraft für einen kurzen neuen Schnitt**, wenn Sie das Layout von Premiere Pro kennen. Seine Macher nennen es eine Alpha-Version, und wir haben seine Dateien nicht in Final Cut Pro geöffnet."
     },
     "cmp:final-cut-pro:method": {
       "h": "92b4f38d69d2",
@@ -933,8 +933,8 @@
       "t": "Welches Schnittprogramm eignet sich für ein YouTube-Interview?"
     },
     "cmp:final-cut-pro:qa[5][1]": {
-      "h": "b1035b524cb9",
-      "t": "**Kdenlive für mehrere Kameras, Shotcut für schnelle Untertitel.** Kdenlive kann während der Wiedergabe zwischen Winkeln umschalten, und Shotcut kann Spracherkennung aus der App heraus herunterladen.\n\nWir haben keines von beidem versucht."
+      "h": "daf4e0ee70a6",
+      "t": "**Kdenlive für mehrere Kameras, Shotcut für schnelle Untertitel.** Klicken Sie während der Wiedergabe auf eine Einstellung, um dorthin zu schneiden. Beide Schnitte, die wir auf einem Mac gesetzt haben, wurden in das exportierte MP4 übernommen.\n\nShotcut kann direkt in der App ein Sprachmodell herunterladen. Das haben wir nicht ausprobiert."
     },
     "cmp:final-cut-pro:qa[5][2]": {
       "h": "14e080ff588a",

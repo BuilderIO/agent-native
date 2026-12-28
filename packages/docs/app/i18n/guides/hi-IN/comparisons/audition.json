@@ -501,8 +501,8 @@
       "t": "SoundCraft MP3 खोल सकता है, लेकिन उसे सहेज नहीं सकता। WAV एक्सपोर्ट करें और Audacity में उसे MP3 में बदलें।"
     },
     "cmp:audition:row:spectral-selection.note": {
-      "h": "a4e7c9d81353",
-      "t": "Audition और Audacity दोनों आपको समय और आवृत्ति द्वारा बीप चुनने देते हैं, हालाँकि हमने उसे हटाने का प्रयास नहीं किया। SoundCraft ट्रैकों में समय का एक खंड चुनता है।"
+      "h": "42180c756f60",
+      "t": "Audition और Audacity दोनों आपको समय और फ़्रीक्वेंसी के अनुसार बीप चुनने देते हैं। हमने Audacity में भाषण के ऊपर एक बीप कम की। हमने Audition में हटाने का परीक्षण नहीं किया। SoundCraft ट्रैक पर एक समय अवधि चुनता है।"
     },
     "cmp:audition:row:sibilance.note": {
       "h": "12feab4ab49a",

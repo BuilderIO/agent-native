@@ -501,8 +501,8 @@
       "t": "SoundCraft 可以打开 MP3，但无法保存为 MP3。请先导出 WAV，再用 Audacity 转成 MP3。"
     },
     "cmp:audition:row:spectral-selection.note": {
-      "h": "a4e7c9d81353",
-      "t": "Audition 和 Audacity 都让你能按时间和频率选择一声哔声，不过我们还没试过去除它。SoundCraft 按时间在各音轨之间选择一段。"
+      "h": "42180c756f60",
+      "t": "Audition 和 Audacity 都允许按时间和频率选中哔声。我们在 Audacity 中衰减了人声上方的一段哔声，没有在 Audition 中测试消除。SoundCraft 则是跨轨道选中一段时间范围。"
     },
     "cmp:audition:row:sibilance.note": {
       "h": "12feab4ab49a",

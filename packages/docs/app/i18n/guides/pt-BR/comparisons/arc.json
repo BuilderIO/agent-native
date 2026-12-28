@@ -153,8 +153,8 @@
       "t": "**Suas guias fixadas podem acompanhar você.** O Zen diz que importa espaços, guias fixadas, pastas e nomes de guias do Arc, embora essa importação não tenha sido testada."
     },
     "alt:arc:app:zen.rev.good[1]": {
-      "h": "785411d6fadc",
-      "t": "**Os links continuam indo para onde devem.** As notas de lançamento do Zen descrevem como enviar um site para um espaço escolhido, de forma parecida com o Air Traffic Control do Arc."
+      "h": "bb8abaa49c42",
+      "t": "**Os links continuam indo para o lugar certo.** No Zen 1.28b em um Mac, clicar em um link correspondente em uma página nos levou ao espaço escolhido. Abrir o mesmo link a partir de outro aplicativo o colocou lá em segundo plano."
     },
     "alt:arc:app:zen.rev.good[2]": {
       "h": "f18999c6c27e",
@@ -485,8 +485,8 @@
       "t": "**Escolha o Zen primeiro** se os espaços, as abas fixadas e as prévias de links eram o motivo de você usar o Arc.\n\n**Escolha o Brave** se você depende de uma extensão do Chrome ou quer usar o mesmo navegador no celular.\n\n**Escolha o Dia** se quiser trazer senhas e extensões do Arc e preferir continuar com a mesma empresa."
     },
     "cmp:arc:method": {
-      "h": "2f92fb2c15e8",
-      "t": "Última atualização em dezembro de 2026. A tabela de recursos cobre Arc, Zen e Brave. As respostas vêm dos sites, da documentação, das notas de lançamento e do código público dos fabricantes, e de relatos publicados sobre o Arc. Testamos o Brave 1.101.68 nós mesmos em 23 de dezembro de 2026 para abas antigas, pré-visualizações de links e abertura de links em um espaço escolhido. Testamos o Glance do Zen no Zen 1.27.1b nós mesmos em 23 de dezembro de 2026: Shift-clique abriu nosso link de teste sobre a página. As regras de roteamento de espaços do Zen vêm das notas de lançamento do 1.28b dele. Em 27 de dezembro também reproduzimos vídeos de teste públicos do Widevine em um Mac no Zen 1.28b, uma versão posterior à 1.27.1b que revisamos, e no Brave 1.101.68. Tudo sobre o encerramento do Arc vem do site do fabricante, lido no dia em que ele encerrou. Não pudemos usar o Arc nem tentar importar para o Zen, porque o Arc já tinha encerrado. Deixamos marcadores e sincronização entre computadores fora da tabela de recursos, porque não pudemos verificá-los no Arc. O que o Zen importa vem das notas de lançamento e do código-fonte dele. A lista reflete o que alguns usuários do Arc desejam, como trazer os espaços do Arc, então essas notas diferem das da nossa página do Chrome. A verificação de vídeo cobre apenas o Mac. O “não” do Brave para espaços do Arc vem do código de importação para Mac na versão 1.101.67. Também abrimos as janelas de importação do Zen 1.28b e do Brave 1.101.68. Duas linhas dão zero pontos ao Arc. Não conseguimos verificar a reprodução da Netflix, e importar espaços do Arc só se aplica aos navegadores para os quais você muda."
+      "h": "313b3f786d49",
+      "t": "Última atualização em dezembro de 2026. A tabela de recursos cobre Arc, Zen e Brave. As respostas vêm dos sites, da documentação, das notas de lançamento e do código público dos fabricantes, e de relatos publicados sobre o Arc. Testamos o Brave 1.101.68 nós mesmos em 23 de dezembro de 2026 para abas antigas, pré-visualizações de links e abertura de links em um espaço escolhido. Testamos o Glance do Zen no Zen 1.27.1b nós mesmos em 23 de dezembro de 2026: Shift-clique abriu nosso link de teste sobre a página. No Zen 1.28b em um Mac, usamos um script para criar um espaço e uma regra que correspondia a parte de um endereço web. Verificamos onde os links abriam, sem configurar a regra pelas Configurações. Não conseguimos confirmar o que acontece ao clicar em um link que não corresponde dentro de uma página. Em 27 de dezembro também reproduzimos vídeos de teste públicos do Widevine em um Mac no Zen 1.28b, uma versão posterior à 1.27.1b que revisamos, e no Brave 1.101.68. Tudo sobre o encerramento do Arc vem do site do fabricante, lido no dia em que ele encerrou. Não pudemos usar o Arc nem tentar importar para o Zen, porque o Arc já tinha encerrado. Deixamos marcadores e sincronização entre computadores fora da tabela de recursos, porque não pudemos verificá-los no Arc. O que o Zen importa vem das notas de lançamento e do código-fonte dele. A lista reflete o que alguns usuários do Arc desejam, como trazer os espaços do Arc, então essas notas diferem das da nossa página do Chrome. A verificação de vídeo cobre apenas o Mac. O “não” do Brave para espaços do Arc vem do código de importação para Mac na versão 1.101.67. Também abrimos as janelas de importação do Zen 1.28b e do Brave 1.101.68. Duas linhas dão zero pontos ao Arc. Não conseguimos verificar a reprodução da Netflix, e importar espaços do Arc só se aplica aos navegadores para os quais você muda."
     },
     "cmp:arc:row:a-space-for-each-project.note": {
       "h": "7954db48262c",
@@ -808,11 +808,11 @@
       "h": "b1180a643652",
       "t": "O Zen rola um artigo sobre árvores de rua até um gráfico de temperatura e depois volta em direção ao topo."
     },
-    "cmp:arc:row:netflix-and-other-protected-video.reasons.why[0]": {
+    "cmp:arc:row:netflix-and-other-protected-video.why[0]": {
       "h": "9c4839f2497c",
       "t": "O Arc foi encerrado"
     },
-    "cmp:arc:row:your-arc-spaces-imported.reasons.why[0]": {
+    "cmp:arc:row:your-arc-spaces-imported.why[0]": {
       "h": "9c4839f2497c",
       "t": "O Arc foi encerrado"
     }

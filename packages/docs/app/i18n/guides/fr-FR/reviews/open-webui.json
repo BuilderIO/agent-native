@@ -93,8 +93,8 @@
       "t": "demande à la première personne de créer un compte administrateur. Nous n’en avons pas créé, donc les détails sur l’importation des conversations viennent de la documentation."
     },
     "rev:open-webui:method[0][2]": {
-      "h": "db8e6f2fde17",
-      "t": " demande à la première personne de créer un compte administrateur. Nous en avons créé un sur un serveur Linux hors ligne. Nous avons créé 10 conversations de 2 messages à partir de recettes de l’OpenAI Cookbook et les avons enregistrées au format conversations.json de ChatGPT. Open WebUI 0.14.3 a importé les 10 sur Linux. Nous avons vérifié les titres enregistrés, les 2 messages de chaque conversation, qui avait dit quoi et dans quel ordre. Nous n’avons pas testé l’import direct d’un ZIP, les pièces jointes ni le transfert des conversations vers ChatGPT."
+      "h": "d96279b468c7",
+      "t": " demande à la première personne de créer un compte administrateur. Nous en avons créé un sur un serveur Linux hors ligne. Nous avons créé 10 discussions de deux messages à partir de recettes de l’OpenAI Cookbook et les avons enregistrées au format conversations.json de ChatGPT. Open WebUI 0.14.3 a importé les 10 sur Linux. Nous avons vérifié les titres enregistrés, les deux messages de chaque discussion, qui a dit quoi et l’ordre. Dans un test séparé dans Chromium sur Linux, le sélecteur de fichiers a masqué un ZIP contenant deux discussions fictives. Nous avons extrait conversations.json, l’avons importé et avons ouvert les deux discussions après rechargement. Nous n’avons pas testé les pièces jointes ni le retour des discussions vers ChatGPT."
     },
     "rev:open-webui:method[1][0]": {
       "h": "024f5c7f08c3",
@@ -649,8 +649,8 @@
       "t": "**Les dix discussions ont conservé leur titre et leurs deux messages.** Les messages sont restés dans le bon ordre et chacun était attribué au bon interlocuteur. Nous avons créé ces exemples au format de fichier de ChatGPT et les avons importés sous Linux."
     },
     "rev:open-webui:story:bring-chats.b[1].t[0]": {
-      "h": "d1c2dcf4077c",
-      "t": "Dézippez l’export ChatGPT et choisissez conversations.json dans Settings → Data Controls → Import Chats. Nous n’avons pas testé les pièces jointes ni l’importation directe du ZIP."
+      "h": "815436e36908",
+      "t": "Décompressez l’export ChatGPT et choisissez conversations.json sous Settings → Data Controls → Import Chats. Sur Linux, le sélecteur de fichiers affichait le fichier JSON et masquait le ZIP. Les deux discussions de notre test séparé de deux discussions se sont rouvertes après le rechargement de la page. Nous n’avons pas testé les pièces jointes."
     },
     "rev:open-webui:story:bring-chats.b[2].img[0].alt": {
       "h": "9d065c737d4d",

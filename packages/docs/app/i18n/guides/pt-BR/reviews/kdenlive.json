@@ -25,8 +25,8 @@
       "t": "**Assim como o Premiere Pro, o Kdenlive tem espaços de trabalho separados para diferentes tarefas.** Você pode passar de organizar os vídeos para editar, mixar o som e ajustar as cores no mesmo projeto."
     },
     "rev:kdenlive:result": {
-      "h": "27c550b760c3",
-      "t": "**As ferramentas que você usa o dia todo estão aqui:** cortes ripple e slip, crossfades, movimento animado e sequências que você pode colocar dentro de outras sequências.\n\nPara cortar entre câmeras, você clica em uma imagem ou pressiona um número enquanto a filmagem é reproduzida. Não tentamos isso nós mesmos.\n\nPular ao redor de uma edição longa exige paciência. Pode haver uma pausa perceptível antes de cada nova imagem."
+      "h": "915db2b8c65d",
+      "t": "**As ferramentas que você usa o dia todo estão aqui:** cortes ripple e slip, crossfades, movimento animado e sequências que você pode colocar dentro de outras sequências.\n\nPara cortar entre câmeras, clique no ângulo desejado enquanto o vídeo toca. No Kdenlive 26.12.0 para Mac, alternamos de um ângulo para o outro e voltamos. O MP4 exportado manteve os dois cortes.\n\nPular ao redor de uma edição longa exige paciência. Pode haver uma pausa perceptível antes de cada nova imagem."
     },
     "rev:kdenlive:snag": {
       "h": "f65dd9165d79",
@@ -117,8 +117,8 @@
       "t": "A maioria das linhas da tabela de recursos vem do manual do Kdenlive 26.12 e das páginas da Adobe ou da Frame.io, e cada uma tem um link para a fonte. Ainda não passamos dias inteiros editando no Kdenlive. Abrimos curtas finalizados, movemos cortes individuais e vimos as rodas de cor e os escopos, a faixa de legendas e linhas do tempo prontas em um Mac."
     },
     "rev:kdenlive:method[4][0]": {
-      "h": "de0babbdbeb4",
-      "t": "Ativamos o Object Mask no Kdenlive 26.12.0 em um Mac. O instalador do modelo parou em “opencv-python required”. Tentar novamente não concluiu a configuração. Ainda não testamos legendas por fala, multicâmera nem backups. Planejamos 20 linhas do tempo diferentes usando vídeos públicos e as criamos com um script."
+      "h": "bb287d508d82",
+      "t": "Ativamos o Object Mask no Kdenlive 26.12.0 em um Mac. O instalador do modelo parou em “opencv-python required”. Tentar novamente não concluiu a configuração. Não testamos legendas por voz. Para testar o backup, salvamos um projeto com um clipe, adicionamos um segundo clipe em outra faixa e salvamos novamente. O backup coincidiu byte a byte com o primeiro salvamento. Abri-lo deixou o segundo arquivo no disco inalterado. Em um projeto separado de seis segundos, clicamos entre dois ângulos durante a reprodução com a Multicam Tool. Verificamos os cortes na linha do tempo salva e comparamos quadros do MP4 1280 × 720 exportado. Não testamos teclas numéricas nem alinhamento automático. Planejamos 20 linhas do tempo diferentes com clipes públicos e as montamos com um script."
     },
     "rev:kdenlive:method[5][0]": {
       "h": "ffc882595843",
@@ -305,8 +305,8 @@
       "t": "O que posso recuperar se uma edição der errado?"
     },
     "rev:kdenlive:story:can-you-trust-kdenlive-with-an-important-project.b[0].t[0]": {
-      "h": "eef5cc9bb56e",
-      "t": "**O Kdenlive faz um backup toda vez que você salva.** File > Open Backup File permite acessar versões anteriores da última hora, dia e semana."
+      "h": "c99d6be95f71",
+      "t": "**Escolha File > Open Backup File para voltar a uma edição anterior.** No Kdenlive 26.12.0 para Mac, abrimos a versão anterior à adição de um segundo clipe. A versão mais recente permaneceu no disco com os dois clipes intactos."
     },
     "rev:kdenlive:story:can-you-trust-kdenlive-with-an-important-project.b[1].t[0]": {
       "h": "421f209ff600",
@@ -477,8 +477,8 @@
       "t": "Nenhuma das 12 linhas do tempo que exportamos do Premiere sobreviveu intacta a uma pequena edição no Kdenlive. Nove já pareciam erradas quando o Kdenlive as abriu, e as outras três voltaram ao Premiere com planos menores."
     },
     "rev:kdenlive:note:multicam": {
-      "h": "6b7469f433fa",
-      "t": "Você pode alternar entre câmeras enquanto o vídeo é reproduzido. Não testamos a troca de ângulos."
+      "h": "781389e07d65",
+      "t": "No Kdenlive para Mac, clicar em um ângulo durante a reprodução criou um corte na linha do tempo."
     },
     "rev:kdenlive:note:nest": {
       "h": "c5955c54c435",

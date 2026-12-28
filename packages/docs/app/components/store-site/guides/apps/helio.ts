@@ -97,7 +97,7 @@ export const helio: AppGuide = {
       "Helio has no Development grade, because we couldn’t verify release dates for the versions on its change list.",
     ],
     [
-      "In a 16-note melody we exported from Helio on a Mac, every pitch, start time and note length matched what we’d written. Each note’s MIDI velocity dropped from 96 to 95.",
+      "In a 16-note melody we exported from Helio on a Mac, every pitch, start time and note length matched what we’d written. Each note’s MIDI velocity dropped from 96 to 95. In Helio 3.18 for Mac, we exported four piano notes as WAV and FLAC. Both stereo files lasted 16 seconds and decoded to identical audio samples at 48 kHz. We couldn’t activate Render to OGG with our automation, so we have no OGG file to check. We didn’t judge sound quality.",
     ],
     [
       "In Helio 3.18 on a Mac, we chose an empty Ableton Live 9.1.5 Set in Open a project. Helio returned to Studio without adding the project. The same command opened our two-note MIDI file. We found no Live Set reader in Helio’s code.",
@@ -176,7 +176,8 @@ export const helio: AppGuide = {
     notes:
       "Helio highlights the notes in your scale behind the parts on the grid.",
     automation: "Draw the curve by hand in Helio.",
-    "mix-export": "Helio saves WAV, FLAC and OGG.",
+    "mix-export":
+      "We exported WAV and FLAC files in Helio for Mac. The menu also lists OGG, which we couldn’t verify.",
     vst: "Helio can host VST plug-ins on a computer. One musician reported a crash with the Vital synth.",
     linux:
       "Helio has a Linux edition. Ableton offers Live for Mac and Windows.",
@@ -201,7 +202,7 @@ export const helio: AppGuide = {
     ],
     [
       "Can Helio export a finished song?",
-      "**Yes, as WAV, FLAC or OGG**, and as MIDI if you’ll finish it elsewhere. We haven’t tested audio export from Helio ourselves.",
+      "**Yes, as WAV or FLAC.** Both kept the same audio in our Mac test. We saw OGG in the menu but couldn’t verify the export. Choose MIDI if you want to edit the notes elsewhere.",
       "Helio’s export menu, in its code",
       "https://github.com/helio-fm/helio-sequencer/blob/3.18/Source/UI/Menus/ProjectMenu.cpp#L272-L282",
     ],

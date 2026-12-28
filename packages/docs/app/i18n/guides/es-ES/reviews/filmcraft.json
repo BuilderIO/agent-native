@@ -141,8 +141,8 @@
       "t": "FilmCraft se detuvo dos veces con clips 4K, una mientras saltábamos por la línea de tiempo y otra al final de una exportación H.264 que no dejó ningún archivo. Ambas fueron en la edición web de FilmCraft 0.21.1, en un MacBook Pro M5 con 48 GB de memoria y macOS 27.2. Los ocho saltos por la línea de tiempo funcionaron en una sesión nueva, y otra exportación H.264 con los mismos ajustes tuvo éxito."
     },
     "rev:filmcraft:method[11][0]": {
-      "h": "cf5589292236",
-      "t": "También probamos Ultra Key en la vista previa y en una exportación MOV. Editamos un subtítulo en la aplicación FilmCraft 0.21.1 independiente para Mac, volvimos a abrir el proyecto, guardamos las correcciones como archivo SRT y comprobamos sus exportaciones MP4 y MOV sin sonido."
+      "h": "f122fd5210e3",
+      "t": "También comprobamos Ultra Key en la vista previa y en el MOV exportado. Editamos un subtítulo en la aplicación independiente FilmCraft 0.21.1 para Mac, volvimos a abrir el proyecto, guardamos las correcciones como archivo SRT y comprobamos sus exportaciones MP4 y MOV sin sonido. En otro proyecto de la misma aplicación para Mac, alineamos dos clips por sus In Points y pulsamos 2 y luego 1 durante la reproducción en la vista Multi-Camera. File > Open restauró ambos cortes tras reiniciar. Comprobamos fotogramas del MP4 exportado y vimos la cámara A, luego la B y después la A otra vez."
     },
     "rev:filmcraft:method[12][0]": {
       "h": "06f76d787df0",
@@ -457,8 +457,8 @@
       "t": "FilmCraft no puede abrir archivos de proyecto de Premiere. Una versión de prueba posterior ofrece importación parcial, pero no la hemos probado."
     },
     "rev:filmcraft:note:multicam": {
-      "h": "e704cadc701d",
-      "t": "Ambas aplicaciones tienen controles multicámara. No hemos montado alternando entre cámaras en ninguna de ellas."
+      "h": "a7fc8b54cf85",
+      "t": "En FilmCraft 0.21.1 para Mac cambiamos de cámara dos veces durante la reproducción. Ambos cortes aparecieron en el MP4 exportado. No hemos probado el cambio de cámara en Premiere Pro."
     },
     "rev:filmcraft:note:nest": {
       "h": "db6d4236ea97",

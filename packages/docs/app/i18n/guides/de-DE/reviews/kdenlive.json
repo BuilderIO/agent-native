@@ -25,8 +25,8 @@
       "t": "**Wie Premiere Pro hat Kdenlive separate Arbeitsbereiche für verschiedene Aufgaben.** Du kannst im selben Projekt vom Sortieren des Videomaterials zum Schneiden, Abmischen des Tons und Korrigieren der Farben wechseln."
     },
     "rev:kdenlive:result": {
-      "h": "27c550b760c3",
-      "t": "**Die Werkzeuge, zu denen Sie den ganzen Tag greifen, sind hier:** Ripple- und Slip-Trims, Überblendungen, animierte Bewegung und Sequenzen, die Sie in andere Sequenzen einsetzen können.\n\nUm zwischen Kameras zu schneiden, klicken Sie auf ein Bild oder drücken Sie eine Zahl, während das Material läuft. Wir haben das selbst nicht ausprobiert.\n\nDas Springen in einer langen Bearbeitung erfordert Geduld. Vor jedem neuen Bild kann eine spürbare Pause auftreten."
+      "h": "915db2b8c65d",
+      "t": "**Die Werkzeuge, zu denen Sie den ganzen Tag greifen, sind hier:** Ripple- und Slip-Trims, Überblendungen, animierte Bewegung und Sequenzen, die Sie in andere Sequenzen einsetzen können.\n\nUm zwischen Kameras zu schneiden, klicken Sie während der Wiedergabe auf die gewünschte Einstellung. In Kdenlive 26.12.0 für Mac wechselten wir von einer Einstellung zur anderen und wieder zurück. Das exportierte MP4 behielt beide Schnitte bei.\n\nDas Springen in einer langen Bearbeitung erfordert Geduld. Vor jedem neuen Bild kann eine spürbare Pause auftreten."
     },
     "rev:kdenlive:snag": {
       "h": "f65dd9165d79",
@@ -117,8 +117,8 @@
       "t": "Die meisten Einträge in der Funktionstabelle stammen aus dem Kdenlive-Handbuch 26.12 sowie von Seiten von Adobe oder Frame.io und verlinken jeweils auf ihre Quelle. Wir haben nicht tagelang mit Kdenlive geschnitten. Wir haben fertige Kurzfilme geöffnet, einzelne Schnitte verschoben und auf einem Mac die Farbräder und Scopes, die Untertitelspur und fertige Timelines angesehen."
     },
     "rev:kdenlive:method[4][0]": {
-      "h": "de0babbdbeb4",
-      "t": "Wir haben Object Mask in Kdenlive 26.12.0 auf einem Mac aktiviert. Das Modell-Installationsprogramm stoppte bei „opencv-python required“. Ein erneuter Versuch schloss die Einrichtung nicht ab. Sprachuntertitel, Multicam und Sicherungen haben wir nicht ausprobiert. Wir haben 20 verschiedene Timelines mit öffentlichen Videoclips geplant und per Skript erstellt."
+      "h": "bb287d508d82",
+      "t": "Wir haben Object Mask in Kdenlive 26.12.0 auf einem Mac eingeschaltet. Der Modell-Installer stoppte bei „opencv-python required“. Ein erneuter Versuch schloss die Einrichtung nicht ab. Sprach-Untertitel haben wir nicht ausprobiert. Für die Backup-Prüfung speicherten wir ein Projekt mit einem Clip, fügten einen zweiten Clip auf einer weiteren Spur hinzu und speicherten erneut. Das Backup stimmte Byte für Byte mit dem ersten Speicherstand überein. Das Öffnen ließ die zweite Datei auf der Festplatte unverändert. In einem separaten sechs Sekunden langen Projekt klickten wir während der Wiedergabe mit dem Multicam Tool zwischen zwei Einstellungen hin und her. Wir prüften die Schnitte in der gespeicherten Timeline und verglichen Einzelbilder aus dem exportierten 1280 × 720 MP4. Zifferntasten und automatische Ausrichtung haben wir nicht getestet. Wir planten 20 verschiedene Timelines mit öffentlichen Videoclips und bauten sie per Skript."
     },
     "rev:kdenlive:method[5][0]": {
       "h": "ffc882595843",
@@ -305,8 +305,8 @@
       "t": "Was kann ich retten, wenn beim Bearbeiten etwas schiefgeht?"
     },
     "rev:kdenlive:story:can-you-trust-kdenlive-with-an-important-project.b[0].t[0]": {
-      "h": "eef5cc9bb56e",
-      "t": "**Kdenlive erstellt bei jedem Speichern eine Sicherung.** Über File > Open Backup File erreichst du frühere Versionen aus der letzten Stunde, dem letzten Tag und der letzten Woche."
+      "h": "c99d6be95f71",
+      "t": "**Wählen Sie File > Open Backup File, um zu einem früheren Schnitt zurückzukehren.** In Kdenlive 26.12.0 für Mac öffneten wir die Version aus der Zeit vor dem Hinzufügen eines zweiten Clips. Die neuere Version blieb mit beiden Clips unversehrt auf der Festplatte."
     },
     "rev:kdenlive:story:can-you-trust-kdenlive-with-an-important-project.b[1].t[0]": {
       "h": "421f209ff600",
@@ -477,8 +477,8 @@
       "t": "Keine der 12 Timelines, die wir aus Premiere exportierten, überstand eine kleine Bearbeitung in Kdenlive intakt. Neun sahen schon falsch aus, als Kdenlive sie öffnete, und die anderen drei kamen mit kleineren Einstellungen zu Premiere zurück."
     },
     "rev:kdenlive:note:multicam": {
-      "h": "6b7469f433fa",
-      "t": "Sie können während der Wiedergabe zwischen Kameras wechseln. Den Wechsel zwischen Blickwinkeln haben wir nicht ausprobiert."
+      "h": "781389e07d65",
+      "t": "In Kdenlive für Mac setzte ein Klick auf eine Einstellung während der Wiedergabe einen Schnitt auf der Timeline."
     },
     "rev:kdenlive:note:nest": {
       "h": "c5955c54c435",

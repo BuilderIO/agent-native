@@ -93,8 +93,8 @@
       "t": "pantalla de configuración predeterminada de Open WebUI"
     },
     "rev:open-webui:method[0][2]": {
-      "h": "db8e6f2fde17",
-      "t": " pide a la primera persona que cree una cuenta de administrador. Creamos una en un servidor Linux sin conexión. Preparamos 10 chats de dos mensajes con datos de recetas de OpenAI Cookbook y los guardamos en el formato conversations.json de ChatGPT. Open WebUI 0.14.3 importó los 10 en Linux. Comprobamos los títulos guardados, los dos mensajes de cada chat, quién había dicho cada cosa y el orden. No probamos la importación directa de ZIP, los archivos adjuntos ni el traslado de chats de vuelta a ChatGPT."
+      "h": "d96279b468c7",
+      "t": " pide a la primera persona que cree una cuenta de administrador. Creamos una en un servidor Linux sin conexión. Creamos 10 chats de dos mensajes con datos de recetas del OpenAI Cookbook y los guardamos en el formato conversations.json de ChatGPT. Open WebUI 0.14.3 importó los 10 en Linux. Comprobamos los títulos guardados, ambos mensajes de cada chat, quién dijo qué y el orden. En una prueba separada en Chromium sobre Linux, el selector de archivos ocultó un ZIP con dos chats inventados. Extrajimos conversations.json, lo importamos y abrimos ambos chats tras recargar. No probamos archivos adjuntos ni devolver chats a ChatGPT."
     },
     "rev:open-webui:method[1][0]": {
       "h": "024f5c7f08c3",
@@ -649,8 +649,8 @@
       "t": "**Los diez chats de ejemplo conservaron sus títulos, ambos mensajes y quién decía qué.** Los mensajes se mantuvieron en orden. Creamos los ejemplos en el formato de archivo de ChatGPT y los importamos en Linux."
     },
     "rev:open-webui:story:bring-chats.b[1].t[0]": {
-      "h": "d1c2dcf4077c",
-      "t": "Descomprime la exportación de ChatGPT y elige conversations.json en Ajustes → Controles de datos → Importar chats. No probamos los archivos adjuntos ni importar el ZIP directamente."
+      "h": "815436e36908",
+      "t": "Descomprime la exportación de ChatGPT y elige conversations.json en Settings → Data Controls → Import Chats. En Linux, el selector de archivos mostró el archivo JSON y ocultó el ZIP. Ambos chats de nuestra prueba separada de dos chats volvieron a abrirse tras recargar la página. No probamos archivos adjuntos."
     },
     "rev:open-webui:story:bring-chats.b[2].img[0].alt": {
       "h": "9d065c737d4d",

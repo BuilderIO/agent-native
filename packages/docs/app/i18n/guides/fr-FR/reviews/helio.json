@@ -97,8 +97,8 @@
       "t": "Helio n’a pas de note pour le développement, car nous n’avons pas pu vérifier les dates de sortie des versions mentionnées dans son historique des modifications."
     },
     "rev:helio:method[2][0]": {
-      "h": "99d0438fc099",
-      "t": "Dans une mélodie de 16 notes exportée depuis Helio sur un Mac, chaque hauteur, heure de début et durée de note correspondait à ce que nous avions écrit. La vélocité MIDI de chaque note est passée de 96 à 95."
+      "h": "ed29ea7b8d4e",
+      "t": "Dans une mélodie de 16 notes exportée depuis Helio sur Mac, chaque hauteur, instant de début et durée de note correspondait à ce que nous avions écrit. La vélocité MIDI de chaque note est passée de 96 à 95. Dans Helio 3.18 pour Mac, nous avons exporté quatre notes de piano en WAV et FLAC. Les deux fichiers stéréo duraient 16 secondes et se sont décodés en échantillons audio identiques à 48 kHz. Nous n’avons pas pu activer Render to OGG avec notre automatisation, nous n’avons donc aucun fichier OGG à vérifier. Nous n’avons pas jugé la qualité sonore."
     },
     "rev:helio:method[3][0]": {
       "h": "53704dfd55fb",
@@ -225,8 +225,8 @@
       "t": "Helio peut-il exporter un morceau terminé ?"
     },
     "rev:helio:qa[2][1]": {
-      "h": "355315515248",
-      "t": "**Oui, en WAV, FLAC ou OGG**, et en MIDI si vous comptez le terminer ailleurs. Nous n'avons pas testé nous-mêmes l'export audio depuis Helio."
+      "h": "840e7f21f281",
+      "t": "**Oui, en WAV ou FLAC.** Les deux ont conservé le même audio lors de notre test sur Mac. Nous avons vu OGG dans le menu, mais nous n’avons pas pu vérifier l’export. Choisissez MIDI si vous voulez modifier les notes ailleurs."
     },
     "rev:helio:qa[2][2]": {
       "h": "1bd41fef4564",
@@ -345,8 +345,8 @@
       "t": "Dessinez la courbe à la main dans Helio."
     },
     "rev:helio:note:mix-export": {
-      "h": "2dafa79324d3",
-      "t": "Helio enregistre aux formats WAV, FLAC et OGG."
+      "h": "ed1300732928",
+      "t": "Nous avons exporté des fichiers WAV et FLAC dans Helio pour Mac. Le menu affiche aussi OGG, que nous n’avons pas pu vérifier."
     },
     "rev:helio:note:vst": {
       "h": "8738ce78d493",

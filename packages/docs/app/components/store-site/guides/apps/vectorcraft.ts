@@ -42,7 +42,7 @@ export const vectorcraft: AppGuide = {
       "After you build a logo or poster here, **how much of the drawing stays editable** when a client opens it in Illustrator, and is an alpha steady enough for paid work?",
     good: [
       "**Native .ai import is built in.** VectorCraft says it opens many Illustrator files, though we haven’t tested that.",
-      "**You can trace a photo into editable shapes.** Its makers also list gradient mesh and multiple artboards.",
+      "**You can trace a photo into editable shapes.** You can also keep two designs in one file and export each separately.",
       "**You can clear a busy drawing out of your way.** Switch off a layer to hide a whole scene, or a group to hide a single object.",
     ],
     bad: [
@@ -65,7 +65,7 @@ export const vectorcraft: AppGuide = {
     "combine-and-cut-shapes":
       "Use Pathfinder to join shapes or cut one out of another.",
     "several-artboards-in-one-file":
-      "You can keep several artboards in one document.",
+      "Both artboards survived reopening. Each PNG and SVG contained only the shape on its own artboard.",
     "turn-a-picture-into-vector-shapes":
       "Use Image Trace, then choose Expand to edit individual shapes.",
     "text-styles-you-can-reuse":
@@ -138,7 +138,7 @@ export const vectorcraft: AppGuide = {
       "Illustrator is the reference for its own format, so its Compatibility says Native. Overall leaves it out.",
     ],
     [
-      "We tried Image Trace with 16 colors and Expand on a 2,000-pixel-wide butterfly image in VectorCraft 0.25.3 for the web. In an SVG, we moved one point with Direct Selection and the adjoining curve moved with it. In Separations Preview, we could view just the cyan ink in shades of gray. We didn’t print the drawing. Our information about .ai support comes from the makers’ documentation, and we read the MCP server source without running it. We haven’t tested gradient mesh or several artboards in one file.",
+      "We tried Image Trace with 16 colors and Expand on a 2,000-pixel-wide butterfly image in VectorCraft 0.25.3 for the web. In an SVG, we moved one point with Direct Selection and the adjoining curve moved with it. In Separations Preview, we could view just the cyan ink in shades of gray. We didn’t print the drawing. Our information about .ai support comes from the makers’ documentation, and we read the MCP server source without running it. In a separate test in headless Chromium, we saved a circle and a rectangle on different artboards and reopened the file in a fresh session. We exported each artboard as a PNG and an SVG. In this CMYK document, some swatches looked blue in the picker but gave us other colors in the saved file and exports. We haven’t tested gradient mesh.",
     ],
     [
       "VectorCraft’s user feedback grade comes from 46 reports. Of those, 37 are YouTube comments, and 20 of the comments are under a single video.",

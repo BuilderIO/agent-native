@@ -49,7 +49,7 @@ export const audacity: AppGuide = {
   headline: "How does Audacity feel next to Adobe Audition?",
   body: "**The everyday jobs for podcasts, voice-overs and interviews carry over.** You record a voice, reduce steady noise, dip a music bed under narration directly on the clip and export an MP3.\n\nThe biggest change is that there’s no mixer window. Version 4 also has a new look, and one person couldn’t get used to its waveform colors.",
   result:
-    "**You can spot a stray tone in the spectrogram and select it**, in either app. Audacity also has a tool for deleting it, which we haven’t tried, and a noise at the same pitch as the voice can still spoil a word.",
+    "**You can spot a stray tone in the spectrogram and select it**, in either app. In Audacity we cut a high beep over speech without shortening the recording. A beep at the same pitch as the voice is harder to separate.",
   snag: "**Version 4 converts an older project into a copy that version 3 can’t open.** Finish any project you need to share with a version 3 user before moving it to version 4.",
   comparison: "Features",
   tradeoff:
@@ -118,7 +118,7 @@ export const audacity: AppGuide = {
       "AI models judged pictures of the waveform, not sound, and nobody listened to the files. One file passed with two of three votes. The faint noise Audacity added didn’t appear in copies edited the same way in SoundCraft.",
     ],
     [
-      "The noise reduction, bleep and beep pictures show Audacity 4.0.2 for Mac. The sentence we bleeped was read by a computer voice.",
+      "The noise reduction, bleep and beep pictures show Audacity 4.0.2 for Mac. The sentence we bleeped was read by a computer voice. In a separate test, we selected a 4,000 Hz tone over synthetic speech from 1.82 to 4.08 seconds. Between 2.2 and 3.8 seconds, the level from 3,900 to 4,100 Hz fell by 125 dB. The level from 150 to 2,500 Hz changed by less than 0.001 dB. Both files had 396,042 samples. We didn’t judge the sound by ear.",
     ],
   ],
   credits: [works.esc50, works.macleod],
@@ -265,7 +265,7 @@ export const audacity: AppGuide = {
               text: "Spectral Delete tool",
               href: "https://www.audacityteam.org/manual/effects/spectral-tools/spectral-delete",
             },
-            " takes the sound out. We haven’t tried that step. If a beep covers part of a word at the same pitch, you may lose some of the word too.",
+            " targets the frequencies you select. In Audacity 4.0.2 for Mac, we selected a high beep in the spectrogram and chose Edit > Delete (Leave gap). The beep dropped sharply while the lower speech frequencies barely changed. If a beep covers part of a word at the same pitch, you may lose some of the word too.",
           ],
         },
       ],
@@ -293,7 +293,7 @@ export const audacity: AppGuide = {
     "noise-reduction":
       "Both learn the noise from a quiet moment, then take it out of the rest.",
     "spectral-selection":
-      "Both apps let you select a beep by time and frequency; we haven’t tried removing it.",
+      "Both apps let you select a beep by time and frequency. We reduced it in Audacity and didn’t test removal in Audition.",
     multitrack:
       "Audacity 4 has no mixer window. Each track has its own volume and effects.",
     recording:

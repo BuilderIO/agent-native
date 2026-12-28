@@ -45,8 +45,8 @@
       "t": "**SolidCraft encaja con piezas nuevas que planes imprimir.** Los bocetos permanecen editables y exporta STL, 3MF y dibujos multivista.\n\nPara proyectos aficionados, SOLIDWORKS también ofrece una edición Makers anual de 48 $. SOLIDWORKS comercial no puede abrir archivos nativos de Makers.\n\n**Mantén SOLIDWORKS si los clientes necesitan revisar tus bocetos o ensamblajes.** Una copia en STEP deja atrás el historial de diseño.\n\nSi necesitas planificar cortes para una fresadora, SOLIDWORKS incluye mecanizado básico con una suscripción. FreeCAD es una opción gratuita para ese trabajo."
     },
     "rev:solidcraft:feedback": {
-      "h": "2d92fafb702d",
-      "t": "Comparamos SolidCraft 0.69.1 con SOLIDWORKS Design Standard. Para los atajos, los planos de dibujo, el chat de escritorio y la exportación a 3MF, nos basamos en la documentación de SolidCraft."
+      "h": "2b4360fb678d",
+      "t": "Comparamos SolidCraft 0.69.1 con SOLIDWORKS Design Standard. Para atajos, hojas de dibujo y chat de escritorio, nos basamos en la documentación de SolidCraft."
     },
     "rev:solidcraft:desc": {
       "h": "a94af6c76380",
@@ -93,8 +93,8 @@
       "t": "Sin plugins, SolidCraft 0.73.0 en Linux abrió nuestro archivo de control STEP, pero no abrió ninguna de las 10 piezas .sldprt verificadas. Solo comprobamos la apertura."
     },
     "rev:solidcraft:method[2][0]": {
-      "h": "a62f017175b1",
-      "t": "Guardamos la vista de sección en SolidCraft 0.62.0. La imagen de exportación de malla muestra las opciones de 0.69.1. Ambas imágenes son de la aplicación web. Exportamos la placa por separado con la herramienta de línea de comandos para Mac de SolidCraft 0.75.0. Ambas mallas STL eran cerradas, con menos de un 0,01 % de error en volumen. Abrimos cada archivo en PrusaSlicer 2.7.2 y lo laminamos a 0,2 mm por capa. Revisamos las trayectorias de herramienta de las 40 capas y las vistas previas de las capas 1, 20 y 40. No probamos la ventana de exportación de escritorio ni la conexión directa con un laminador."
+      "h": "e885fd9264b6",
+      "t": "Guardamos la vista en sección en SolidCraft 0.62.0. La imagen de exportación de malla muestra las opciones en 0.69.1. Ambas imágenes proceden de la aplicación web. Exportamos la placa aparte con la herramienta de línea de comandos de SolidCraft 0.75.0 para Mac. Ambas mallas STL estaban cerradas, con menos de un 0,01 % de error en volumen. Abrimos cada archivo en PrusaSlicer 2.7.2 y lo laminamos a 0,2 mm por capa. Comprobamos las trayectorias de las 40 capas y las vistas previas de las capas 1, 20 y 40. En SolidCraft 0.75.0 en Chromium sobre Linux, exportamos una placa distinta como 3MF usando Save As Mesh en calidad Standard. PrusaSlicer 2.7.2 la laminó a 0,2 mm por capa. Comprobamos las trayectorias de las 20 capas. No probamos la ventana de exportación de escritorio ni la conexión directa a un laminador."
     },
     "rev:solidcraft:method[3][0]": {
       "h": "9576d3bcdc23",
@@ -153,12 +153,12 @@
       "t": "Puedes añadir funciones a la forma importada, pero **los bocetos y las relaciones de posición originales no se conservan**. Las piezas de un ensamblaje empiezan bloqueadas entre sí, así que desbloquéalas y añade uniones donde necesites movimiento."
     },
     "rev:solidcraft:compat.table.row[2].c[0]": {
-      "h": "4f0ca20494c2",
-      "t": "STL comprobado, 3MF documentado"
+      "h": "87ef19590bf9",
+      "t": "STL y 3MF comprobados"
     },
     "rev:solidcraft:compat.table.row[2].c[1]": {
-      "h": "460e97e3e64e",
-      "t": "Ambos archivos STL conservaron las dimensiones de la placa en PrusaSlicer. Ambos orificios permanecieron abiertos en todas las capas. No imprimimos la pieza."
+      "h": "1a5b11fabdb2",
+      "t": "PrusaSlicer leyó las dimensiones correctas de ambos archivos STL y de un archivo 3MF separado. Todos los orificios permanecieron abiertos en cada capa. No imprimimos ninguna de las dos piezas."
     },
     "rev:solidcraft:compat.table.row[3].c[0]": {
       "h": "a18be42bfcd3",
@@ -253,8 +253,8 @@
       "t": ". EasyPrint sube la pieza a un laminador en línea y requiere iniciar sesión en Printables."
     },
     "rev:solidcraft:story:3d-printing.b[2].t[0]": {
-      "h": "d9c352d467d9",
-      "t": "Tanto el archivo STL estándar como el de máxima calidad de la herramienta de línea de comandos para Mac de SolidCraft midieron 60 × 40 × 8 mm en PrusaSlicer. Ambos orificios permanecieron abiertos a lo largo de las 40 capas en cada archivo. No imprimimos la pieza ni probamos 3MF."
+      "h": "b6ae0670715d",
+      "t": "Tanto el archivo STL estándar como el más fino de la herramienta de línea de comandos de SolidCraft para Mac midieron 60 × 40 × 8 mm en PrusaSlicer. Ambos orificios permanecieron abiertos en las 40 capas de cada archivo. En una exportación 3MF separada desde la aplicación web, PrusaSlicer mostró la misma placa de 50 × 30 × 4 mm que creamos. Su orificio de 8 mm permaneció abierto en las 20 capas. No imprimimos ninguna de las dos piezas."
     },
     "rev:solidcraft:story:3d-printing.b[3].img[0].alt": {
       "h": "18cc7316a736",
@@ -465,8 +465,8 @@
       "t": "Ambos permiten importar modelos de malla como punto de partida."
     },
     "rev:solidcraft:note:3mf-printing": {
-      "h": "aa7cfa978fdb",
-      "t": "Exportación documentada para impresión 3D; no la hemos probado en un laminador."
+      "h": "b78057adfb64",
+      "t": "PrusaSlicer conservó las dimensiones de la placa 3MF de la aplicación web de SolidCraft. Su orificio permaneció abierto en las 20 capas."
     },
     "orig:solidworks:plans": {
       "h": "544ff8d54128",

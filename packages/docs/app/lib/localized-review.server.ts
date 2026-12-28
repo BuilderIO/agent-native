@@ -8,6 +8,7 @@ import { questionsFor } from "../components/store-site/store-comparison-question
 import type { Trial } from "../components/store-site/store-fieldwork";
 import {
   comparisonBundleInput,
+  gradingTrialIndex,
   missingPairedNotes,
 } from "./comparison-bundle.server";
 import {
@@ -62,11 +63,18 @@ export async function loadLocalizedReview(
     const key = [base.review.id + ":" + app, app].find(
       (id) => speedNotes[id] === row.performanceNote,
     );
+    // The note belongs to whichever of the page's tests graded the app.
+    const index = gradingTrialIndex(
+      trial,
+      additionalTrials,
+      name,
+      row.performanceNote,
+    );
     const note = key
       ? local.speedNotes[key]
-      : row.performanceNote === trial?.gradeNotes?.[name]
-        ? local.trial?.gradeNotes?.[name]
-        : undefined;
+      : [local.trial, ...(local.additionalTrials ?? [])][index]?.gradeNotes?.[
+          name
+        ];
     return localizedSpeed(row, paired, note);
   }
   function translateTrial(item: Trial): Trial {

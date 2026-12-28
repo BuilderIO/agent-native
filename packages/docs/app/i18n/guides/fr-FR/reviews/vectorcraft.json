@@ -65,8 +65,8 @@
       "t": "**L’importation native de .ai est intégrée.** VectorCraft affirme ouvrir de nombreux fichiers Illustrator, même si nous ne l’avons pas testé."
     },
     "rev:vectorcraft:v.good[1]": {
-      "h": "e15b7c78f04a",
-      "t": "**Vous pouvez vectoriser une photo pour obtenir des formes modifiables.** Ses créateurs mentionnent aussi le filet de dégradé et la possibilité d’utiliser plusieurs plans de travail."
+      "h": "324fa3493a4c",
+      "t": "**Vous pouvez vectoriser une photo en formes modifiables.** Vous pouvez aussi conserver deux créations dans un même fichier et exporter chacune séparément."
     },
     "rev:vectorcraft:v.good[2]": {
       "h": "ec8a7ce83c76",
@@ -109,8 +109,8 @@
       "t": "Illustrator sert de référence pour son propre format : sa compatibilité indique donc « Format natif ». La note globale n’en tient pas compte."
     },
     "rev:vectorcraft:method[1][0]": {
-      "h": "662ae0ae1f37",
-      "t": "Nous avons essayé Image Trace avec 16 couleurs et Expand sur une image de papillon de 2,000 pixels de large dans VectorCraft 0.25.3 pour le web. Dans un SVG, nous avons déplacé un point avec Direct Selection et la courbe adjacente a bougé avec lui. Dans Separations Preview, nous pouvions voir seulement l'encre cyan en nuances de gris. Nous n'avons pas imprimé le dessin. Nos informations sur la prise en charge .ai proviennent de la documentation des éditeurs, et nous avons lu le source du serveur MCP sans l'exécuter. Nous n'avons pas testé le dégradé mesh ni plusieurs planches dans un même fichier."
+      "h": "11d27514025e",
+      "t": "Nous avons essayé Image Trace avec 16 couleurs et Expand sur une image de papillon de 2 000 pixels de large dans VectorCraft 0.25.3 pour le web. Dans un SVG, nous avons déplacé un point avec Direct Selection et la courbe adjacente a suivi. Dans Separations Preview, nous avons pu afficher uniquement l’encre cyan en nuances de gris. Nous n’avons pas imprimé le dessin. Nos informations sur la prise en charge des fichiers .ai proviennent de la documentation des créateurs, et nous avons lu le code source du serveur MCP sans l’exécuter. Dans un test séparé dans Chromium sans interface, nous avons enregistré un cercle et un rectangle sur des plans de travail différents puis rouvert le fichier dans une nouvelle session. Nous avons exporté chaque plan de travail en PNG et en SVG. Dans ce document CMYK, certains nuanciers paraissaient bleus dans le sélecteur mais donnaient d’autres couleurs dans le fichier enregistré et les exports. Nous n’avons pas testé le filet de dégradé."
     },
     "rev:vectorcraft:method[2][0]": {
       "h": "014aaba12576",
@@ -297,8 +297,8 @@
       "t": "Utilisez Pathfinder pour réunir des formes ou découper une forme dans une autre."
     },
     "rev:vectorcraft:note:several-artboards-in-one-file": {
-      "h": "b3e36dd165eb",
-      "t": "Vous pouvez conserver plusieurs plans de travail dans un même document."
+      "h": "77f1b104ad6b",
+      "t": "Les deux plans de travail ont survécu à la réouverture. Chaque PNG et SVG ne contenait que la forme de son propre plan de travail."
     },
     "rev:vectorcraft:note:turn-a-picture-into-vector-shapes": {
       "h": "d3f3b060aafc",

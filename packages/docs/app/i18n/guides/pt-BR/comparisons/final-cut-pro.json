@@ -165,8 +165,8 @@
       "t": "European Space Agency"
     },
     "alt:final-cut-pro:app:kdenlive.rev.intro": {
-      "h": "febb12b7a08b",
-      "t": "Você pode **alternar os ângulos enquanto a entrevista é reproduzida** e transformar a cena inteira em um único clipe para a edição mais longa. Não testamos isso."
+      "h": "5c04063a4e16",
+      "t": "**Clique no ângulo desejado enquanto a entrevista toca.** Os dois cortes que fizemos no Mac permaneceram no MP4 exportado. Não tentamos usar a cena inteira como um único clipe em uma edição maior."
     },
     "alt:final-cut-pro:app:kdenlive.rev.good[0]": {
       "h": "513946876440",
@@ -297,8 +297,8 @@
       "t": "**Arraste ao longo da linha do tempo e a imagem acompanha.** No app Mac você quase não espera pela próxima imagem. Não cronometramos a edição web que o Get instala."
     },
     "alt:final-cut-pro:app:filmcraft.rev.good[1]": {
-      "h": "93e3a0f72e73",
-      "t": "**Alterne os ângulos dentro de uma cena.** O FilmCraft tem controles multicâmera, e uma sequência aninhada permite reutilizar a cena inteira como um clipe. Não editamos cortes entre câmeras nele."
+      "h": "1af6c78a9e49",
+      "t": "**Alterne ângulos dentro de uma cena.** No FilmCraft 0.21.1 para Mac, mudamos para a segunda câmera e voltamos durante a reprodução. Os dois cortes sobreviveram à reabertura do projeto e apareceram no MP4 exportado. Uma sequência aninhada permite reutilizar toda a cena como um único clipe."
     },
     "alt:final-cut-pro:app:filmcraft.rev.bad[0]": {
       "h": "aefe0e0ac2d7",
@@ -669,8 +669,8 @@
       "t": "A Magnetic Timeline da Apple mantém clipes conectados com uma tomada por padrão. **Não encontramos equivalente nos três editores baseados em faixas.** Todos os quatro documentam legendas SRT, então você pode trazer um arquivo de legendas mesmo se mudar seu jeito de editar."
     },
     "cmp:final-cut-pro:takeaway": {
-      "h": "ff9b88164025",
-      "t": "**Fique no Final Cut Pro se você precisa revisar bibliotecas existentes** ou depende da forma como clipes conectados se movem com uma cena. Nenhum dos editores gratuitos abriu um arquivo XML do Final Cut Pro intacto nos nossos testes.\n\n**Olhe o Kdenlive se você filma com várias câmeras no Windows ou no Linux.** Ele pode cortar entre ângulos durante a reprodução, mas nós ainda não o testamos.\n\n**Escolha o Shotcut para uma edição com uma única câmera e legendas.** Você pode importar um arquivo SRT ou baixar um modelo de voz no app, o que nós ainda não testamos.\n\n**Experimente o FilmCraft para uma edição curta e nova** se você conhece o layout do Premiere Pro. Os desenvolvedores dele chamam de alpha, e nós ainda não abrimos os arquivos dele no Final Cut Pro."
+      "h": "78155141e153",
+      "t": "**Fique no Final Cut Pro se você precisa revisar bibliotecas existentes** ou depende da forma como clipes conectados se movem com uma cena. Nenhum dos editores gratuitos abriu um arquivo XML do Final Cut Pro intacto nos nossos testes.\n\n**Olhe para o Kdenlive se você filma com várias câmeras no Windows ou Linux.** Clique em um ângulo durante a reprodução para cortar para ele. Os dois cortes que fizemos no Mac permaneceram no MP4 exportado.\n\n**Escolha o Shotcut para uma edição de câmera única com legendas.** Mova o indicador de reprodução para o início antes de importar um arquivo SRT. Isso manteve nossos tempos de legenda intactos. Com o indicador em 10 segundos, cada legenda avançou 10 segundos. Não testamos a transcrição automática.\n\n**Experimente o FilmCraft para uma edição curta e nova** se você conhece o layout do Premiere Pro. Os desenvolvedores dele chamam de alpha, e nós ainda não abrimos os arquivos dele no Final Cut Pro."
     },
     "cmp:final-cut-pro:method": {
       "h": "92b4f38d69d2",
@@ -933,8 +933,8 @@
       "t": "Qual editor devo usar para uma entrevista no YouTube?"
     },
     "cmp:final-cut-pro:qa[5][1]": {
-      "h": "b1035b524cb9",
-      "t": "**Kdenlive para várias câmeras, Shotcut para legendas rápidas.** O Kdenlive pode trocar de ângulo durante a reprodução, e o Shotcut pode baixar reconhecimento de fala dentro do app.\n\nNão testamos nenhum dos dois."
+      "h": "daf4e0ee70a6",
+      "t": "**Kdenlive para várias câmeras, Shotcut para legendas rápidas.** Clique em um ângulo durante a reprodução para cortar para ele. Os dois cortes que fizemos no Mac permaneceram no MP4 exportado.\n\nO Shotcut pode baixar um modelo de fala de dentro do app. Não tentamos isso."
     },
     "cmp:final-cut-pro:qa[5][2]": {
       "h": "14e080ff588a",

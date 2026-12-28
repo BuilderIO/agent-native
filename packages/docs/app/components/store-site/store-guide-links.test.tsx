@@ -23,6 +23,8 @@ it.each(DOCS_LOCALES)(
     let phoneCredits = 0;
     let cadHtml = "";
     let docsHtml = "";
+    let sheetsHtml = "";
+    let designerHtml = "";
     function check(path: string, node: React.ReactNode) {
       const html = renderToStaticMarkup(
         <AgentNativeI18nProvider
@@ -33,6 +35,9 @@ it.each(DOCS_LOCALES)(
           <MemoryRouter initialEntries={[path]}>{node}</MemoryRouter>
         </AgentNativeI18nProvider>,
       );
+      if (path.endsWith("/alternatives/google-sheets/")) sheetsHtml = html;
+      if (path.endsWith("/alternatives/substance-3d-designer/"))
+        designerHtml = html;
       if (path.endsWith("/alternatives/google-docs/")) docsHtml = html;
       if (path.endsWith("/reviews/super-productivity/")) {
         phoneCredits =
@@ -79,11 +84,43 @@ it.each(DOCS_LOCALES)(
         />,
       );
     }
+    const row = (id: string) =>
+      sheetsHtml.split('<tr id="score-' + id + '"')[1]?.split("</tr>")[0];
+    expect(row("gridcraft")).toContain(" · D · 29/100");
+    expect(row("gridcraft")).toContain(
+      'href="' + prefix + '/apps/alternatives/excel/#performance"',
+    );
+    expect(row("univer")).toContain('href="#performance-2"');
+    expect(row("libreoffice")).toContain('href="#performance-3"');
+    for (const phrase of [
+      "its own tests.",
+      "with the right contents.",
+      "Established commercial products still sold",
+      "We use the maker’s dated release notes",
+      "in the app’s menus.",
+      "More tasks",
+      "Performance comparison",
+      "Methodology",
+      "Recalculate after changing one rate",
+      "Paste 60,000 rows",
+      "Sort by three columns",
+    ]) {
+      expect(sheetsHtml.includes(phrase)).toBe(locale === "en-US");
+    }
     // The desktop timings stay visible without a second, unscaled grade list.
     expect(docsHtml).toContain("google-docs-desktop/README.md");
     // oracle-change: LibreOffice Writer’s grade is now its own time on the Google Docs run.
     expect(docsHtml).toContain(">63.3<");
     expect(docsHtml).not.toContain(">99.7<");
+    const download = designerHtml.match(
+      /download="substance-3d-designer-measurements\.csv" href="data:text\/csv;charset=utf-8,([^"]+)">([^<]+)<\/a>/,
+    );
+    if (!download?.[1] || !download[2])
+      throw new Error("Missing Designer measurements download");
+    const count = decodeURIComponent(download[1]).split("\r\n").length - 1;
+    expect(download[2]).toContain(String(count));
+    expect(download[2].includes("measurements (CSV)")).toBe(locale === "en-US");
+    expect(designerHtml).not.toContain("Overall lässt es aus.");
     expect(phoneCredits).toBe(1);
     for (const id of ["cadcraft-total-paths", "cadcraft-group-circles"]) {
       expect(

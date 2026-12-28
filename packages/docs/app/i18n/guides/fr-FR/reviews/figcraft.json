@@ -165,8 +165,8 @@
       "t": ". Nous n’avons lancé aucun des deux serveurs. L’application en ligne de commande de FigCraft lance le serveur local avec son application de bureau ou sans fenêtre, indépendamment des installations de l’application web via Get."
     },
     "rev:figcraft:method[7][0]": {
-      "h": "0c60f3900f65",
-      "t": "Nous avons vérifié le retour à la ligne, le redimensionnement des calques, la vue développeur (y compris l’espacement), la modification d’un composant principal et un prototype lié dans nos propres maquettes. Nos descriptions des prototypes exportés, des commentaires, de l’onglet Agent de l’application de bureau, des plugins et de l’historique des versions sont tirées de "
+      "h": "f407c60eee4f",
+      "t": "Nous avons vérifié le retour à la ligne, le redimensionnement de calques, la vue développeur (y compris les espacements), une modification d’un composant principal et un prototype lié sur nos propres maquettes. Dans un test séparé dans FigCraft 0.21.0 pour Mac, nous avons saisi une nouvelle largeur dans l’inspecteur pour un cadre Figma importé. L’inspecteur affichait Fill pour les deux dimensions après l’import. Le bouton Wrap paraissait désactivé, mais les éléments passaient bien à la ligne. Avec Clip content activé, le cadre est passé de 100 à seulement 104 pixels de hauteur, trop peu pour la troisième rangée. Nos descriptions des prototypes exportés, commentaires, onglet Agent sur ordinateur, plugins et historique des versions proviennent de "
     },
     "rev:figcraft:method[7][1]": {
       "h": "e9b967e26f7b",
@@ -549,8 +549,8 @@
       "t": "FigCraft"
     },
     "rev:figcraft:story:trip-card-layout.b[2].t[0]": {
-      "h": "7c0966b93ac3",
-      "t": "Nous n’avons pas testé l’habillage sur une mise en page importée depuis Figma."
+      "h": "ef2db0929437",
+      "t": "Dans un cadre importé depuis Figma, huit éléments formaient deux rangées de quatre. Lorsque nous avons rétréci le cadre de 200 à 164 pixels dans FigCraft 0.21.0 pour Mac, les éléments se sont répartis en rangées de trois, trois et deux. Le cadre a tronqué la rangée inférieure. Rétablir le cadre à 200 × 100 pixels a fait réapparaître les deux rangées complètes."
     },
     "hl:figcraft[0].text": {
       "h": "1b2cfd173f24",

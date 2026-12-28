@@ -504,7 +504,8 @@ export function Development({
           {english ? text.method : t("guideSections.howWeGradeDevelopment")}
         </summary>
         <p className="mt-3 mb-0">
-          {developmentRule} {developmentLimits}
+          {english ? developmentRule : t("guideSections.developmentRule")}{" "}
+          {english ? developmentLimits : t("guideSections.developmentLimits")}
         </p>
         {charted.length > 0 && <Releases items={charted} />}
         {charts.length > 0 && (

@@ -25,8 +25,8 @@
       "t": "**Las tareas habituales para podcasts, locuciones y entrevistas siguen estando cubiertas.** Puede grabar una voz, reducir el ruido constante, bajar la música de fondo directamente en el clip mientras se narra y exportar un MP3.\n\nEl mayor cambio es que ya no hay una ventana de mezclas. La versión 4 también tiene un aspecto nuevo, y a una persona le costó acostumbrarse a los colores de las formas de onda."
     },
     "rev:audacity:result": {
-      "h": "98a7d24480ca",
-      "t": "**Puedes localizar un tono aislado en el espectrograma y seleccionarlo** en cualquiera de las dos apps. Audacity también tiene una herramienta para eliminarlo, que no hemos probado, y un ruido en la misma frecuencia que la voz puede seguir estropeando una palabra."
+      "h": "39be32df3b44",
+      "t": "**Puedes detectar un tono molesto en el espectrograma y seleccionarlo**, en cualquiera de las dos aplicaciones. En Audacity recortamos un pitido agudo sobre voz sin acortar la grabación. Un pitido con el mismo tono que la voz es más difícil de separar."
     },
     "rev:audacity:snag": {
       "h": "b436585880d7",
@@ -109,8 +109,8 @@
       "t": "Los modelos de IA evaluaron imágenes de las formas de onda, no el sonido, y nadie escuchó los archivos. Un archivo se aprobó con dos de tres votos. El leve ruido que añadió Audacity no apareció en copias editadas del mismo modo en SoundCraft."
     },
     "rev:audacity:method[5][0]": {
-      "h": "2bd18b8e6589",
-      "t": "Las imágenes de reducción de ruido, pitido y beep muestran Audacity 4.0.2 para Mac. La frase que censuramos fue leída por una voz de ordenador."
+      "h": "f01c24829335",
+      "t": "Las imágenes de reducción de ruido, censura y pitido muestran Audacity 4.0.2 para Mac. La frase que censuramos la leyó una voz artificial. En una prueba aparte, seleccionamos un tono de 4,000 Hz sobre voz sintética de 1,82 a 4,08 segundos. Entre 2,2 y 3,8 segundos, el nivel de 3,900 a 4,100 Hz cayó 125 dB. El nivel de 150 a 2,500 Hz cambió en menos de 0,001 dB. Ambos archivos tenían 396,042 muestras. No juzgamos el sonido de oído."
     },
     "rev:audacity:cred[0].text": {
       "h": "cba01306d651",
@@ -245,8 +245,8 @@
       "t": "Borrado espectral"
     },
     "rev:audacity:story:beep.b[2].t[2]": {
-      "h": "d73e29d3f32e",
-      "t": " elimina el sonido. No hemos probado ese paso. Si un pitido cubre parte de una palabra con el mismo tono, también puedes perder parte de la palabra."
+      "h": "0f4ae25b50e5",
+      "t": " actúa sobre las frecuencias que seleccionas. En Audacity 4.0.2 para Mac, seleccionamos un pitido agudo en el espectrograma y elegimos Edit > Delete (Leave gap). El pitido cayó drásticamente mientras las frecuencias más bajas de la voz apenas cambiaron. Si un pitido cubre parte de una palabra en el mismo tono, puedes perder también parte de la palabra."
     },
     "rev:audacity:story:sibilance.heading": {
       "h": "168d5913a953",
@@ -345,8 +345,8 @@
       "t": "Ambas apps aprenden el ruido de un momento de silencio y luego lo eliminan del resto."
     },
     "rev:audacity:note:spectral-selection": {
-      "h": "e077ecc753dc",
-      "t": "Ambas apps permiten seleccionar un pitido por tiempo y frecuencia; no hemos intentado eliminarlo."
+      "h": "c5ff12962863",
+      "t": "Ambas aplicaciones permiten seleccionar un pitido por tiempo y frecuencia. Lo redujimos en Audacity y no probamos su eliminación en Audition."
     },
     "rev:audacity:note:multitrack": {
       "h": "46915439c07f",

@@ -117,8 +117,8 @@
       "t": "Kann ein Teammitglied Ihre Excalidraw-Zeichnung weiterbearbeiten?"
     },
     "rev:excalidraw:compat.body": {
-      "h": "5dead870ab91",
-      "t": "**Senden Sie die Zeichnungsdatei, wenn ein Teammitglied Änderungen vornehmen muss.** Wir haben nicht geprüft, ob sich ein exportiertes Bild zum Bearbeiten wieder öffnen lässt."
+      "h": "a46e236b195c",
+      "t": "**Aktivieren Sie Embed scene, wenn ein Teammitglied Ihr PNG oder SVG in Excalidraw bearbeiten muss.** Im aktivierten Zustand konnten wir in beiden Formaten den Text ändern und das Rechteck separat verschieben. Im deaktivierten Zustand ließ sich die Zeichnung nur als Ganzes verschieben."
     },
     "rev:excalidraw:compat.evidence": {
       "h": "e7f9699633a3",
@@ -137,12 +137,12 @@
       "t": "Was Sie erwartet"
     },
     "rev:excalidraw:compat.table.row[0].c[0]": {
-      "h": "1902f99b875f",
-      "t": "Lässt sich mit eingebetteter Szene öffnen"
+      "h": "b2c506e57c95",
+      "t": "Bearbeitbar mit aktiviertem Embed scene"
     },
     "rev:excalidraw:compat.table.row[0].c[1]": {
-      "h": "fe5307bff7de",
-      "t": "Der Export bietet PNG und SVG. Bei PNG können Sie die Zeichnungsdaten einbetten."
+      "h": "9a8ae37b1a76",
+      "t": "Ziehen Sie das PNG oder SVG auf eine leere Excalidraw-Zeichenfläche. Ohne eingebettete Szene bewegt sich die Zeichnung als ein einziges Bild."
     },
     "rev:excalidraw:compat.table.row[1].c[0]": {
       "h": "b79c23205215",
@@ -575,6 +575,10 @@
     "rev:excalidraw:story:many-drawings.clip.alt": {
       "h": "ef890eae25c7",
       "t": "Die Excalidraw-Webapp mit einem Draft-, Review- und Publish-Diagramm, bei dem sich der Save-to-Dialog mit den Optionen Save to disk, Shareable link und Excalidraw+ öffnet und Escape den Dialog dann zurück zum Diagramm schließt"
+    },
+    "rev:excalidraw:method[3][0]": {
+      "h": "a5a1bd46d56b",
+      "t": "Wir haben dieselbe Zeichnung in der selbst gehosteten Web-App als PNG und SVG mit aktiviertem und deaktiviertem Embed scene exportiert. Für jede Datei starteten wir Chromium unter Linux neu und zogen sie auf eine leere Zeichenfläche. File > Open haben wir nicht verwendet. Für die Kompatibilitätsnote zählt nur der Mermaid-Test."
     }
   }
 }

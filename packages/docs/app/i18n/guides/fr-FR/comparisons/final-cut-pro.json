@@ -165,8 +165,8 @@
       "t": "European Space Agency"
     },
     "alt:final-cut-pro:app:kdenlive.rev.intro": {
-      "h": "febb12b7a08b",
-      "t": "Vous pouvez **changer d’angle pendant la lecture d’une interview** et transformer toute la scène en un seul clip pour le montage plus long. Nous ne l’avons pas essayé nous-mêmes."
+      "h": "5c04063a4e16",
+      "t": "**Cliquez sur l’angle voulu pendant la lecture de l’entretien.** Les deux coupes que nous avons faites sur Mac ont été conservées dans le MP4 exporté. Nous n’avons pas essayé d’utiliser toute la scène comme un seul clip dans un montage plus long."
     },
     "alt:final-cut-pro:app:kdenlive.rev.good[0]": {
       "h": "513946876440",
@@ -297,8 +297,8 @@
       "t": "**Faites glisser le long de la timeline et l'image suit.** Dans l'application Mac, vous attendez à peine l'image suivante. Nous n'avons pas chronométré l'édition web installée par Get."
     },
     "alt:final-cut-pro:app:filmcraft.rev.good[1]": {
-      "h": "93e3a0f72e73",
-      "t": "**Passez d’un angle à l’autre dans une scène.** FilmCraft propose des commandes multicaméra, et une séquence imbriquée vous permet de réutiliser toute la scène comme un seul clip. Nous n’y avons pas fait de montage entre plusieurs caméras."
+      "h": "1af6c78a9e49",
+      "t": "**Changez d’angle au sein d’une scène.** Dans FilmCraft 0.21.1 pour Mac, nous sommes passés à la seconde caméra puis revenus pendant la lecture. Les deux coupes ont survécu à la réouverture du projet et apparaissaient dans le MP4 exporté. Une séquence imbriquée permet de réutiliser toute la scène comme un seul plan."
     },
     "alt:final-cut-pro:app:filmcraft.rev.bad[0]": {
       "h": "aefe0e0ac2d7",
@@ -669,8 +669,8 @@
       "t": "La Magnetic Timeline d’Apple garde les clips connectés avec un plan par défaut. **Nous n’avons trouvé aucun équivalent dans les trois éditeurs fondés sur des pistes.** Les quatre documentent les sous-titres SRT, donc vous pouvez apporter un fichier de sous-titres même si vous changez votre façon de monter."
     },
     "cmp:final-cut-pro:takeaway": {
-      "h": "ff9b88164025",
-      "t": "**Restez avec Final Cut Pro si vous devez réviser des bibliothèques existantes** ou si vous comptez sur la façon dont les clips connectés suivent une scène. Aucun des éditeurs gratuits n’a ouvert intact un fichier XML de Final Cut Pro lors de nos tests.\n\n**Regardez Kdenlive si vous filmez avec plusieurs caméras sous Windows ou Linux.** Il peut couper entre les angles pendant la lecture, mais nous ne l’avons pas essayé.\n\n**Choisissez Shotcut pour un montage à une seule caméra avec des sous-titres.** Vous pouvez importer un fichier SRT ou télécharger un modèle vocal dans l’application, ce que nous n’avons pas essayé.\n\n**Essayez FilmCraft pour un court nouveau montage** si vous connaissez la disposition de Premiere Pro. Ses créateurs le qualifient de version alpha, et nous n’avons pas ouvert ses fichiers dans Final Cut Pro."
+      "h": "78155141e153",
+      "t": "**Restez avec Final Cut Pro si vous devez réviser des bibliothèques existantes** ou si vous comptez sur la façon dont les clips connectés suivent une scène. Aucun des éditeurs gratuits n’a ouvert intact un fichier XML de Final Cut Pro lors de nos tests.\n\n**Regardez du côté de Kdenlive si vous filmez à plusieurs caméras sous Windows ou Linux.** Cliquez sur un angle pendant la lecture pour y basculer. Les deux coupes que nous avons faites sur Mac ont été conservées dans le MP4 exporté.\n\n**Choisissez Shotcut pour un montage à une caméra avec sous-titres.** Placez la tête de lecture au début avant d’importer un fichier SRT. Cela a gardé intactes nos heures de sous-titres. Avec la tête de lecture à 10 secondes, chaque sous-titre s’est décalé de 10 secondes plus tard. Nous n’avons pas essayé la transcription automatique.\n\n**Essayez FilmCraft pour un court nouveau montage** si vous connaissez la disposition de Premiere Pro. Ses créateurs le qualifient de version alpha, et nous n’avons pas ouvert ses fichiers dans Final Cut Pro."
     },
     "cmp:final-cut-pro:method": {
       "h": "92b4f38d69d2",
@@ -933,8 +933,8 @@
       "t": "Quel logiciel de montage choisir pour une interview YouTube ?"
     },
     "cmp:final-cut-pro:qa[5][1]": {
-      "h": "b1035b524cb9",
-      "t": "**Kdenlive pour plusieurs caméras, Shotcut pour des sous-titres rapides.** Kdenlive peut changer d’angle pendant la lecture, et Shotcut peut télécharger la reconnaissance vocale depuis l’app.\n\nNous n’avons essayé ni l’un ni l’autre."
+      "h": "daf4e0ee70a6",
+      "t": "**Kdenlive pour plusieurs caméras, Shotcut pour des sous-titres rapides.** Cliquez sur un angle pendant la lecture pour y basculer. Les deux coupes que nous avons faites sur Mac ont été conservées dans le MP4 exporté.\n\nShotcut peut télécharger un modèle vocal directement depuis l’application. Nous n’avons pas essayé cela."
     },
     "cmp:final-cut-pro:qa[5][2]": {
       "h": "14e080ff588a",

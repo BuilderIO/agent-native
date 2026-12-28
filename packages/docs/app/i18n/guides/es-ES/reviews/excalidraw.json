@@ -117,8 +117,8 @@
       "t": "¿Puede un compañero retomar tu dibujo de Excalidraw?"
     },
     "rev:excalidraw:compat.body": {
-      "h": "5dead870ab91",
-      "t": "**Envíe el archivo del dibujo si un compañero necesita hacer cambios.** No hemos comprobado si una imagen exportada se puede volver a abrir para editarla."
+      "h": "a46e236b195c",
+      "t": "**Activa Embed scene si un compañero necesita editar tu PNG o SVG en Excalidraw.** Con la opción activada, pudimos cambiar el texto y mover el rectángulo por separado en ambos formatos. Desactivada, solo pudimos mover el dibujo entero."
     },
     "rev:excalidraw:compat.evidence": {
       "h": "e7f9699633a3",
@@ -137,12 +137,12 @@
       "t": "Qué puedes esperar"
     },
     "rev:excalidraw:compat.table.row[0].c[0]": {
-      "h": "1902f99b875f",
-      "t": "Se reabre si la escena va incrustada"
+      "h": "b2c506e57c95",
+      "t": "Editable con Embed scene activado"
     },
     "rev:excalidraw:compat.table.row[0].c[1]": {
-      "h": "fe5307bff7de",
-      "t": "La exportación ofrece PNG y SVG, con una opción para incluir los datos del dibujo en el PNG."
+      "h": "9a8ae37b1a76",
+      "t": "Arrastra el PNG o SVG a un lienzo vacío de Excalidraw. Sin la escena incrustada, el dibujo se mueve como una sola imagen."
     },
     "rev:excalidraw:compat.table.row[1].c[0]": {
       "h": "b79c23205215",
@@ -575,6 +575,10 @@
     "rev:excalidraw:story:many-drawings.clip.alt": {
       "h": "ef890eae25c7",
       "t": "La aplicación web de Excalidraw con un diagrama Draft, Review y Publish donde se abre el diálogo Save to mostrando las opciones Save to disk, Shareable link y Excalidraw+, y luego Escape cierra el diálogo de vuelta al diagrama"
+    },
+    "rev:excalidraw:method[3][0]": {
+      "h": "a5a1bd46d56b",
+      "t": "Exportamos el mismo dibujo como PNG y SVG con Embed scene activado y desactivado en la aplicación web autoalojada. Iniciamos Chromium en Linux por separado para cada archivo y lo soltamos en un lienzo vacío. No usamos File > Open. Solo la prueba de Mermaid cuenta para la nota de Compatibilidad."
     }
   }
 }

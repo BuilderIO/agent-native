@@ -4843,6 +4843,7 @@ const esES = {
       "En la aplicación de escritorio de Agent-Native, puedes pedir a la IA que haga cambios en {{name}} con una cuenta de IA conectada. Los mods siguientes aún no están disponibles para instalar.",
   },
   guideSections: {
+    downloadMeasurements: "Descargar {{count}} mediciones (CSV)",
     publisherImage: "Imagen del desarrollador",
     appWithMod: "{{app}} con el mod {{mod}}",
     moreHighlightsOne:
@@ -4881,6 +4882,24 @@ const esES = {
     sinceMonth: "Desde {{month}}",
     changeInPeriodOne: "cambio en {{period}}",
     changeInPeriodOther: "cambios en {{period}}",
+    moreTasks: "Más tareas",
+    performanceComparison: "Comparación de rendimiento",
+    methodology: "Metodología",
+    testSetup: "Configuración de la prueba, código y resultados",
+    testDetails: "Detalles de la prueba",
+    updatedMonth: "Última actualización: {{month}}",
+    excelSample:
+      "Calificado sobre 20 libros publicados por otras personas. Dos de los 20 son archivos de ejemplo que una biblioteca de software mantiene para sus propias pruebas.",
+    univerExcel:
+      "La edición gratuita no puede abrir ni guardar archivos de Excel. Su fabricante vende eso como parte de la versión de pago, y no encontramos ninguna forma de hacerlo en los menús de la aplicación.",
+    univerSheets:
+      "La edición gratuita no puede abrir ni guardar archivos de Excel, incluidos los que descargas de Google Sheets. Su fabricante vende eso como parte de la versión de pago, y no encontramos ninguna forma de hacerlo en los menús de la aplicación.",
+    sheetsSample:
+      "La calificación cubre abrir libros de Excel con el contenido correcto. No cubre gráficos, imágenes, colores ni guardar los cambios de vuelta en Google Sheets.",
+    developmentRule:
+      "Los productos comerciales consolidados que siguen vendiéndose y recibiendo soporte obtienen una A cuando verificamos un lanzamiento con fecha y soporte continuo. Para otras aplicaciones, contamos la proporción de meses completos con al menos un lanzamiento con fecha en el último año, desde que salió la aplicación. Si faltan registros, comprobamos la letra tanto con actualizaciones como sin ellas en cada mes desconocido. Solo mostramos la puntuación más baja si ambas letras coinciden. De lo contrario, mostramos el número mínimo de meses con actualizaciones y dejamos la calificación en blanco. Una aplicación con menos de seis meses completos también necesita al menos dos actualizaciones públicas tras su primer lanzamiento, separadas por dos semanas o más. Cada calificación cuenta para el resultado general. Los historiales cortos son menos concluyentes.",
+    developmentLimits:
+      "Usamos las notas de lanzamiento con fecha del fabricante de la aplicación, con o sin números de versión, incluidos los historiales de la Mac App Store para aplicaciones de Mac. Cuando no podemos leer las notas del fabricante, también aceptamos historiales públicos de versiones como el de Homebrew y noticias con fecha sobre un lanzamiento. En aplicaciones web, también contamos un despliegue público exitoso cuando podemos demostrar que cambió algo visible en la aplicación. En productos consolidados, las actualizaciones de la aplicación móvil, del sistema operativo o de un complemento oficial pueden demostrar soporte continuo. En los recuentos mensuales excluimos anuncios sin fecha, despliegues parciales, versiones preliminares, compilaciones nocturnas, actualizaciones para teléfonos y tabletas, resúmenes de la comunidad, cambios de código por sí solos y lanzamientos de una biblioteca o paquete por sí solos.",
   },
   gradePreview: {
     can: "Qué puede hacer {{app}}",

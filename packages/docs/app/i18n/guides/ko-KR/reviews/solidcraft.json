@@ -45,8 +45,8 @@
       "t": "**SolidCraft는 출력할 부품을 계획하는 신규 제작에 잘 맞습니다.** 스케치는 편집 가능하게 유지되며 STL, 3MF, 다중 뷰 도면을 내보냅니다.\n\n취미 프로젝트의 경우 SOLIDWORKS는 연간 $48짜리 Makers 에디션도 제공합니다. 상용 SOLIDWORKS는 네이티브 Makers 파일을 열 수 없습니다.\n\n**고객이 스케치나 어셈블리를 수정해야 한다면 SOLIDWORKS를 유지하세요.** STEP 사본은 설계 이력을 남기지 않습니다.\n\n밀링용 절삭을 계획해야 한다면 SOLIDWORKS는 구독에 기본 밀링 기능을 포함합니다. FreeCAD는 그 작업에 쓸 수 있는 무료 옵션입니다."
     },
     "rev:solidcraft:feedback": {
-      "h": "2d92fafb702d",
-      "t": "SolidCraft 0.69.1과 SOLIDWORKS Design Standard를 비교했습니다. 단축키, 도면 시트, 데스크톱 채팅, 3MF 내보내기는 SolidCraft 문서를 참고했습니다."
+      "h": "2b4360fb678d",
+      "t": "SolidCraft 0.69.1을 SOLIDWORKS Design Standard와 비교했습니다. 단축키, 도면 시트, 데스크톱 채팅은 SolidCraft 문서를 참고했습니다."
     },
     "rev:solidcraft:desc": {
       "h": "a94af6c76380",
@@ -93,8 +93,8 @@
       "t": "플러그인 없이 Linux의 SolidCraft 0.73.0에서 STEP 제어 파일은 열렸지만, 확인된 .sldprt 부품 10개는 하나도 열리지 않았습니다. 파일 열기만 확인했습니다."
     },
     "rev:solidcraft:method[2][0]": {
-      "h": "a62f017175b1",
-      "t": "SolidCraft 0.62.0에서 단면 뷰를 저장했습니다. 메시 내보내기 이미지는 0.69.1의 선택 항목을 보여 줍니다. 두 이미지는 모두 웹 앱에서 가져왔습니다. 플레이트는 SolidCraft 0.75.0의 Mac 명령줄 도구로 따로 내보냈습니다. 두 STL 메시 모두 닫힌 상태였고 부피 오차는 0.01% 미만이었습니다. 각 파일을 PrusaSlicer 2.7.2에서 열어 레이어당 0.2 mm로 슬라이싱했습니다. 40개 레이어 전체의 툴패스와 1, 20, 40번째 레이어의 미리보기를 확인했습니다. 데스크톱 내보내기 창이나 슬라이서 직접 연결은 테스트하지 않았습니다."
+      "h": "e885fd9264b6",
+      "t": "단면 보기는 SolidCraft 0.62.0에서 저장했습니다. 메시 내보내기 사진은 0.69.1의 선택지를 보여줍니다. 두 사진 모두 웹 앱에서 가져왔습니다. 판은 SolidCraft 0.75.0의 Mac 명령줄 도구로 따로 내보냈습니다. 두 STL 메시 모두 닫혀 있었고 부피 오차는 0.01% 미만이었습니다. 각 파일을 PrusaSlicer 2.7.2에서 열어 층당 0.2 mm로 슬라이스했습니다. 40개 층 전체의 툴패스와 1, 20, 40층의 미리보기를 확인했습니다. Linux의 Chromium에서 실행한 SolidCraft 0.75.0에서는 Save As Mesh의 Standard 품질로 다른 판을 3MF로 내보냈습니다. PrusaSlicer 2.7.2가 이를 층당 0.2 mm로 슬라이스했습니다. 20개 층 전체의 툴패스를 확인했습니다. 데스크톱 내보내기 창이나 슬라이서 직접 연결은 테스트하지 않았습니다."
     },
     "rev:solidcraft:method[3][0]": {
       "h": "9576d3bcdc23",
@@ -153,12 +153,12 @@
       "t": "가져온 형상에 기능을 추가할 수 있지만, **기존 스케치와 메이트는 가져오지 않습니다**. 어셈블리의 부품은 처음에 함께 고정되어 있으므로, 움직임이 필요하면 고정을 풀고 조인트를 추가하세요."
     },
     "rev:solidcraft:compat.table.row[2].c[0]": {
-      "h": "4f0ca20494c2",
-      "t": "STL 확인됨, 3MF 문서화됨"
+      "h": "87ef19590bf9",
+      "t": "STL 및 3MF 확인됨"
     },
     "rev:solidcraft:compat.table.row[2].c[1]": {
-      "h": "460e97e3e64e",
-      "t": "두 STL 파일 모두 PrusaSlicer에서 플레이트 치수를 유지했습니다. 두 구멍은 모든 레이어에서 열린 상태를 유지했습니다. 부품을 출력하지는 않았습니다."
+      "h": "1a5b11fabdb2",
+      "t": "PrusaSlicer가 두 STL 파일과 별도의 3MF 파일에서 정확한 치수를 읽었습니다. 모든 구멍이 모든 층에서 열린 상태를 유지했습니다. 두 부품 모두 출력하지는 않았습니다."
     },
     "rev:solidcraft:compat.table.row[3].c[0]": {
       "h": "a18be42bfcd3",
@@ -253,8 +253,8 @@
       "t": ". EasyPrint는 부품을 온라인 슬라이서에 업로드하며 Printables 로그인이 필요합니다."
     },
     "rev:solidcraft:story:3d-printing.b[2].t[0]": {
-      "h": "d9c352d467d9",
-      "t": "SolidCraft의 Mac 명령줄 도구로 만든 표준 및 최고 정밀도 STL 파일 모두 PrusaSlicer에서 60 × 40 × 8 mm로 측정되었습니다. 각 파일에서 두 구멍 모두 40개 레이어 전체에 걸쳐 열려 있었습니다. 부품을 출력하거나 3MF를 테스트하지는 않았습니다."
+      "h": "b6ae0670715d",
+      "t": "SolidCraft의 Mac 명령줄 도구로 내보낸 표준 및 최고 정밀도 STL 파일 모두 PrusaSlicer에서 60 × 40 × 8 mm로 측정되었습니다. 각 파일에서 두 구멍은 40개 층 전체에 걸쳐 열린 상태를 유지했습니다. 웹 앱에서 별도로 내보낸 3MF에서는 PrusaSlicer가 우리가 만든 그대로인 50 × 30 × 4 mm 판을 표시했습니다. 8 mm 구멍은 20개 층 전체에서 열린 상태를 유지했습니다. 두 부품 모두 출력하지는 않았습니다."
     },
     "rev:solidcraft:story:3d-printing.b[3].img[0].alt": {
       "h": "18cc7316a736",
@@ -465,8 +465,8 @@
       "t": "두 앱 모두 메시 모델을 시작점으로 가져올 수 있습니다."
     },
     "rev:solidcraft:note:3mf-printing": {
-      "h": "aa7cfa978fdb",
-      "t": "3D 프린팅용으로 문서화된 내보내기이며, 저희는 슬라이서에서 테스트하지 않았습니다."
+      "h": "b78057adfb64",
+      "t": "PrusaSlicer가 SolidCraft 웹 앱의 3MF 판 치수를 유지했습니다. 구멍은 20개 층 모두에서 열린 상태를 유지했습니다."
     },
     "orig:solidworks:plans": {
       "h": "544ff8d54128",

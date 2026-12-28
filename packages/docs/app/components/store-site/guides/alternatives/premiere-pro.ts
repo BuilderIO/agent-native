@@ -169,7 +169,7 @@ export const premiereProAlternatives: AlternativesGuide = {
         intro:
           "Kdenlive is built for **long projects you’ll finish yourself**, with nested sequences and scopes that Premiere editors will recognize.",
         good: [
-          "**Two-camera interviews have their own tool.** You can switch angles during playback, and work with lighter copies of large clips. We haven’t tried either.",
+          "**Two-camera interviews have their own tool.** Click an angle during playback to cut to it. Both cuts we made on a Mac carried over to the exported MP4. We haven’t tried editing with lighter copies of large clips.",
           "**Recurring pieces live in one place.** You can place one sequence inside another, so an intro you reuse is edited once.",
           "**Grading is well supported.** Color wheels sit beside the scopes, so you can see where bright areas risk losing detail.",
         ],

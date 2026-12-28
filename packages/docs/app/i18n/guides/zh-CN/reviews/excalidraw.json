@@ -117,8 +117,8 @@
       "t": "团队成员能接着编辑你的 Excalidraw 图吗？"
     },
     "rev:excalidraw:compat.body": {
-      "h": "5dead870ab91",
-      "t": "**如果队友需要修改，请发送绘图文件。** 我们尚未确认导出的图片能否重新打开并编辑。"
+      "h": "a46e236b195c",
+      "t": "**如果同事需要在 Excalidraw 中编辑你的 PNG 或 SVG，请开启 Embed scene。** 开启后，我们在两种格式中都能分别修改文字和移动矩形。关闭后，我们只能把整幅图作为一个整体移动。"
     },
     "rev:excalidraw:compat.evidence": {
       "h": "e7f9699633a3",
@@ -137,12 +137,12 @@
       "t": "使用预期"
     },
     "rev:excalidraw:compat.table.row[0].c[0]": {
-      "h": "1902f99b875f",
-      "t": "嵌入场景后可重新打开"
+      "h": "b2c506e57c95",
+      "t": "开启 Embed scene 后可编辑"
     },
     "rev:excalidraw:compat.table.row[0].c[1]": {
-      "h": "fe5307bff7de",
-      "t": "导出格式包括 PNG 和 SVG，导出 PNG 时还可以选择包含绘图数据。"
+      "h": "9a8ae37b1a76",
+      "t": "将 PNG 或 SVG 拖到空白的 Excalidraw 画布上。未嵌入场景时，整幅图会作为一张图片移动。"
     },
     "rev:excalidraw:compat.table.row[1].c[0]": {
       "h": "b79c23205215",
@@ -575,6 +575,10 @@
     "rev:excalidraw:story:many-drawings.clip.alt": {
       "h": "ef890eae25c7",
       "t": "Excalidraw 网页版应用里有一张 Draft、Review、Publish 图，Save to 对话框打开显示 Save to disk、Shareable link 和 Excalidraw+ 选项，然后按 Escape 关闭对话框回到图上"
+    },
+    "rev:excalidraw:method[3][0]": {
+      "h": "a5a1bd46d56b",
+      "t": "我们在自托管网页应用中分别在开启和关闭 Embed scene 的情况下将同一幅图导出为 PNG 和 SVG。我们在 Linux 上为每个文件单独启动 Chromium，并将其拖放到空白画布上。我们没有使用 File > Open。兼容性评分仅计入 Mermaid 测试。"
     }
   }
 }

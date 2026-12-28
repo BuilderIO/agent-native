@@ -168,7 +168,7 @@ export const figcraft: AppGuide = {
       ". We didn’t run either server. FigCraft’s command-line app runs the local server alongside its desktop app or without a window, separately from the web app Get installs.",
     ],
     [
-      "We checked wrapping, layer resizing, developer view (including spacing), a change to a main component and a linked prototype on our own designs. Our descriptions of exported prototypes, comments, the desktop Agent tab, plugins and version history come from ",
+      "We checked wrapping, layer resizing, developer view (including spacing), a change to a main component and a linked prototype on our own designs. In a separate test in FigCraft 0.21.0 for Mac, we typed a new width in the inspector for one imported Figma frame. The inspector showed Fill for both dimensions after import. The Wrap button looked off, but the items wrapped. With Clip content on, the frame grew from 100 to only 104 pixels tall, too little for the third row. Our descriptions of exported prototypes, comments, the desktop Agent tab, plugins and version history come from ",
       { text: "FigCraft’s documentation", href: fc + "README.md" },
       ". We haven’t tried them.",
     ],
@@ -235,7 +235,9 @@ export const figcraft: AppGuide = {
           ],
         },
         {
-          text: ["We haven’t tested wrapping on a layout imported from Figma."],
+          text: [
+            "In one frame imported from Figma, eight items formed two rows of four. When we narrowed the frame from 200 to 164 pixels in FigCraft 0.21.0 for Mac, the items wrapped into rows of three, three and two. The frame cut off the bottom row. Restoring the frame to 200 × 100 pixels brought back the two full rows.",
+          ],
         },
       ],
       clip: figcraftCards,

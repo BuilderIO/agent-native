@@ -141,8 +141,8 @@
       "t": "FilmCraft hielt zweimal mit 4K-Clips an, einmal, als wir entlang der Timeline sprangen, und einmal am Ende eines H.264-Exports, der keine Datei hinterließ. Beide waren in der Web-Edition von FilmCraft 0.21.1 auf einem M5-Pro-MacBook mit 48 GB Arbeitsspeicher und macOS 27.2. Alle acht Sprünge entlang der Timeline funktionierten in einer frischen Sitzung, und ein weiterer H.264-Export mit denselben Einstellungen gelang."
     },
     "rev:filmcraft:method[11][0]": {
-      "h": "cf5589292236",
-      "t": "Außerdem haben wir Ultra Key in der Vorschau und in einem exportierten MOV geprüft. In der eigenständigen FilmCraft-App 0.21.1 für Mac haben wir einen Untertitel bearbeitet, das Projekt erneut geöffnet, die Korrekturen als SRT-Datei gespeichert und die Exporte als MP4 und MOV ohne Ton geprüft."
+      "h": "f122fd5210e3",
+      "t": "Wir prüften außerdem Ultra Key in der Vorschau und in der exportierten MOV-Datei. Wir bearbeiteten einen Untertitel in der eigenständigen Mac-App FilmCraft 0.21.1, öffneten das Projekt erneut, speicherten die Korrekturen als SRT-Datei und prüften die stummen MP4- und MOV-Exporte. In einem separaten Projekt derselben Mac-App richteten wir zwei Clips an ihren In Points aus und drückten während der Wiedergabe in der Multi-Camera-Ansicht erst 2 und dann 1. File > Open stellte beide Schnitte nach einem Neustart wieder her. Wir prüften Einzelbilder der exportierten MP4-Datei und sahen Kamera A, dann B, dann wieder A."
     },
     "rev:filmcraft:method[12][0]": {
       "h": "06f76d787df0",
@@ -457,8 +457,8 @@
       "t": "FilmCraft kann Premiere-Projektdateien nicht öffnen. Ein späterer Test-Build bietet teilweise Importfunktionen, die wir nicht ausprobiert haben."
     },
     "rev:filmcraft:note:multicam": {
-      "h": "e704cadc701d",
-      "t": "Beide Apps bieten Multicam-Steuerung. Wir haben in keiner der beiden zwischen Kameras geschnitten."
+      "h": "a7fc8b54cf85",
+      "t": "In FilmCraft 0.21.1 für Mac haben wir während der Wiedergabe zweimal die Kamera gewechselt. Beide Schnitte erschienen in der exportierten MP4-Datei. In Premiere Pro haben wir den Kamerawechsel nicht getestet."
     },
     "rev:filmcraft:note:nest": {
       "h": "db6d4236ea97",

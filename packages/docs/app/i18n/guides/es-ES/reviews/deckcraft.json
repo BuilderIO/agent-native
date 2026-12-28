@@ -97,8 +97,8 @@
       "t": "El clasificador de DeckCraft ordenando diapositivas inventadas de ferry en un nuevo orden."
     },
     "rev:deckcraft:method[0][0]": {
-      "h": "88f44dd02390",
-      "t": "Nuestras notas sobre la ventana del presentador, la impresión de folletos, las opciones de PDF y el reemplazo de fuentes se refieren a la aplicación para Mac. Probamos cada acción de pegado una vez en DeckCraft 0.20.0 en la web, usando una página web para llenar el portapapeles en Chromium sin interfaz en un Mac. No probamos el pegado en la aplicación para Mac. Los menús solo en inglés se refieren a DeckCraft 0.20."
+      "h": "c6e1226f791d",
+      "t": "Nuestras notas sobre la ventana del presentador, la impresión de folletos, las opciones de PDF y el reemplazo de fuentes se refieren a la aplicación de Mac. Para la prueba web de DeckCraft 0.21.0, ejecutamos la aplicación web en local dentro de Chromium sin interfaz en un Mac. Ofrecimos HTML y texto sin formato con la misma redacción, primero en un cuadro de texto vacío y luego con el título seleccionado. El HTML incluía texto en negrita y cursiva, un enlace y dos viñetas. Comprobamos los resultados en pantalla, no en un archivo web guardado. En la aplicación de Mac, ofrecimos texto enriquecido además de HTML y texto sin formato, pegamos en un cuadro de texto vacío y comprobamos los archivos guardados. Tras hacer clic derecho y elegir Paste, cerramos la aplicación y volvimos a abrir la presentación. El vídeo muestra texto sin formato en el editor web. Los menús solo en inglés se refieren a DeckCraft 0.20."
     },
     "rev:deckcraft:method[1][0]": {
       "h": "8abc2355bd0b",
@@ -273,8 +273,8 @@
       "t": "¿Cuánto puedo reutilizar de una presentación existente?"
     },
     "rev:deckcraft:story:copy-and-paste-in-deckcraft.body": {
-      "h": "cf8d2ccb9235",
-      "t": "**Usa Comando-V para texto plano en el editor web.** Tanto el botón Pegar de la cinta como Pegar con el botón derecho borraron el título seleccionado sin insertar nada. Deshacer lo recuperó.\n\nComando-V conservó las palabras de una página web, pero eliminó la negrita, la cursiva, un enlace y las viñetas. Sin nada seleccionado, el texto aterrizó en un cuadro nuevo sobre el título.\n\nUna imagen PNG pegada nunca apareció, así que usa el botón Imagen para las imágenes. No puedes copiar diapositivas ni formas entre dos ventanas de DeckCraft."
+      "h": "4bd67c7ff986",
+      "t": "**Usa Command-V en DeckCraft 0.21.0 en la web.** Pegó texto sin formato, sin negrita, cursiva, enlaces ni viñetas. Sustituyó un título seleccionado y Undo lo restauró. En un cuadro de texto vacío, colocó el texto en un cuadro nuevo. Ni el botón Paste de la cinta ni Paste con clic derecho hicieron nada en nuestra prueba en el navegador.\n\n**En DeckCraft 0.21.0 para Mac, usa Command-V o Pegar con clic derecho para conservar la negrita y la cursiva.** Ambos convirtieron el enlace y las viñetas en texto normal. Tras pegar con clic derecho, la negrita y la cursiva sobrevivieron al cerrar y reabrir la presentación. El botón Paste de la pestaña Home eliminó todo el formato. Deshacer revirtió el pegado."
     },
     "rev:deckcraft:story:copy-and-paste-in-deckcraft.img[0].alt": {
       "h": "12cb577f2986",

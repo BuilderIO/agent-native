@@ -97,8 +97,8 @@
       "t": "Der DeckCraft-Sorter ordnet erfundene Fährfolien in eine neue Reihenfolge."
     },
     "rev:deckcraft:method[0][0]": {
-      "h": "88f44dd02390",
-      "t": "Unsere Hinweise zum Präsentationsfenster, zum Ausdruck von Handouts, zu PDF-Optionen und zum Ersetzen von Schriften beziehen sich auf die Mac-App. Jede Einfügeaktion haben wir einmal in DeckCraft 0.20.0 im Web ausprobiert, wobei eine Webseite die Zwischenablage in headless Chromium auf einem Mac gefüllt hat. Das Einfügen in der Mac-App haben wir nicht getestet. Die nur englischsprachigen Menüs beziehen sich auf DeckCraft 0.20."
+      "h": "c6e1226f791d",
+      "t": "Unsere Hinweise zu Referentenansicht, Handzettel-Druck, PDF-Optionen und Schriftart-Ersetzung beziehen sich auf die Mac-App. Für den Web-Test von DeckCraft 0.21.0 haben wir die Web-App lokal in Headless-Chromium auf einem Mac ausgeführt. Wir boten HTML und Klartext mit demselben Wortlaut an, zuerst in einem leeren Textfeld und dann mit ausgewähltem Titel. Das HTML enthielt fetten und kursiven Text, einen Link und zwei Aufzählungspunkte. Wir prüften die Ergebnisse auf dem Bildschirm, nicht in einer gespeicherten Web-Datei. In der Mac-App boten wir zusätzlich zu HTML und Klartext auch Rich Text an, fügten in ein leeres Textfeld ein und prüften die gespeicherten Dateien. Nach Rechtsklick und Paste schlossen wir die App und öffneten die Präsentation erneut. Das Video zeigt Klartext im Web-Editor. Die rein englischen Menüs beziehen sich auf DeckCraft 0.20."
     },
     "rev:deckcraft:method[1][0]": {
       "h": "8abc2355bd0b",
@@ -273,8 +273,8 @@
       "t": "Wie viel von einer bestehenden Präsentation kann ich wiederverwenden?"
     },
     "rev:deckcraft:story:copy-and-paste-in-deckcraft.body": {
-      "h": "cf8d2ccb9235",
-      "t": "**Verwenden Sie Befehl-V für reinen Text im Web-Editor.** Sowohl die Schaltfläche „Einfügen“ im Menüband als auch „Einfügen“ per Rechtsklick löschten den ausgewählten Titel, ohne etwas einzufügen. Mit Rückgängig kam er zurück.\n\nBefehl-V behielt die Wörter von einer Webseite, ließ aber Fettschrift, Kursivschrift, einen Link und Aufzählungszeichen weg. Ohne Auswahl landete der Text in einem neuen Textfeld über dem Titel.\n\nEin eingefügtes PNG erschien nie, verwenden Sie also die Schaltfläche „Bild“ für Bilder. Folien oder Formen können Sie nicht zwischen zwei DeckCraft-Fenstern kopieren."
+      "h": "4bd67c7ff986",
+      "t": "**Nutzen Sie Command-V in DeckCraft 0.21.0 im Web.** Es fügte Klartext ohne Fett, Kursiv, Links oder Aufzählungspunkte ein. Es ersetzte einen ausgewählten Titel, und Undo stellte ihn wieder her. In einem leeren Textfeld legte es den Text in einem neuen Feld ab. Weder die Schaltfläche Paste im Menüband noch Paste per Rechtsklick bewirkten in unserem Browser-Test etwas.\n\n**Nutzen Sie in DeckCraft 0.21.0 für Mac Command-V oder Einfügen per Rechtsklick, um Fett und Kursiv zu behalten.** Beide machten den Link und die Aufzählungspunkte zu normalem Text. Nach dem Einfügen per Rechtsklick blieben Fett und Kursiv auch nach dem Schließen und erneuten Öffnen der Präsentation erhalten. Die Schaltfläche Paste auf dem Tab Home entfernte die gesamte Formatierung. Rückgängig machte das Einfügen rückgängig."
     },
     "rev:deckcraft:story:copy-and-paste-in-deckcraft.img[0].alt": {
       "h": "12cb577f2986",

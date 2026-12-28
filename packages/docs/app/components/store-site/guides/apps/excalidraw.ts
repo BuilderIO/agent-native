@@ -67,11 +67,11 @@ export const excalidraw: AppGuide = {
           cells: [
             {
               status: "verified",
-              text: "Reopens if the scene is embedded",
+              text: "Editable with Embed scene on",
               source:
                 "https://github.com/excalidraw/excalidraw/blob/master/packages/excalidraw/data/blob.ts",
             },
-            "Export offers PNG and SVG, with an option to include drawing data in the PNG.",
+            "Drag the PNG or SVG onto a blank Excalidraw canvas. Without the embedded scene, the drawing moves as one image.",
           ],
         },
         {
@@ -90,7 +90,7 @@ export const excalidraw: AppGuide = {
         },
       ],
     },
-    body: "**Send the drawing file if a teammate needs to make changes.** We haven’t checked whether an exported picture reopens for editing.",
+    body: "**Turn on Embed scene if a teammate needs to edit your PNG or SVG in Excalidraw.** With it on, we could change the text and move the rectangle separately in both formats. With it off, we could only move the drawing as a whole.",
     evidence: {
       label: "What each Excalidraw plan can export",
       href: "https://plus.excalidraw.com/pricing",
@@ -109,6 +109,9 @@ export const excalidraw: AppGuide = {
     ],
     [
       "Miro had updates in at least 11 of the 12 months. Homebrew records version 0.11.134 on March 1, 2026. We couldn’t verify January, but either way the grade is A.",
+    ],
+    [
+      "We exported the same drawing as PNG and SVG with Embed scene on and off in the self-hosted web app. We started Chromium on Linux separately for each file and dropped it onto a blank canvas. We didn’t use File > Open. Only the Mermaid test counts toward the Compatibility grade.",
     ],
   ],
   original: "miro",

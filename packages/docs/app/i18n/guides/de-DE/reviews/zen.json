@@ -121,8 +121,8 @@
       "t": " zeigt, welche Tabs übersprungen werden."
     },
     "rev:zen:method[1][0]": {
-      "h": "56496bea330e",
-      "t": "Zuletzt aktualisiert im Dezember 2026. Dieser Test behandelt Zen 1.27.1b für Mac."
+      "h": "05860a81cc37",
+      "t": "Zuletzt aktualisiert im Dezember 2026. Dieser Test behandelt Zen 1.27.1b für Mac. In Zen 1.28b auf einem Mac haben wir per Skript einen Bereich und eine Regel erstellt, die auf einen Teil einer Webadresse passt. Wir haben geprüft, wo Links geöffnet wurden, ohne die Regel über die Einstellungen einzurichten. Was beim Klick auf einen nicht passenden Link innerhalb einer Seite passiert, konnten wir nicht bestätigen. Das Studio-Bild ist ein separates Beispiel."
     },
     "rev:zen:method[2][0]": {
       "h": "51b512f47b70",
@@ -281,8 +281,8 @@
       "t": "Sie wählen einen Teil einer Webadresse und den Bereich, in dem passende Links geöffnet werden sollen."
     },
     "rev:zen:story:links-in-the-right-space.b[3].t[0]": {
-      "h": "7786a5e5d8e9",
-      "t": "Wir haben dies in der von uns geprüften Version nicht geprüft."
+      "h": "338d97a472c9",
+      "t": "In Zen 1.28b auf einem Mac wechselte ein Klick auf einen passenden Link auf einer Seite in den gewählten Bereich. Das Öffnen desselben Links von außerhalb von Zen legte in diesem Bereich einen Tab im Hintergrund an. Ein externer Link, der nicht passte, öffnete sich in einem separaten kleinen Fenster."
     },
     "rev:zen:story:links-in-the-right-space.credit[0]": {
       "h": "c707ee4ecc24",
@@ -465,8 +465,8 @@
       "t": "Zen nennt diese Funktion Glance."
     },
     "rev:zen:note:links-that-open-in-the-right-space": {
-      "h": "07a998cef636",
-      "t": "Zen beschreibt, wie sich eine Website an einen ausgewählten Arbeitsbereich senden lässt, ähnlich wie mit Air Traffic Control in Arc."
+      "h": "1e5f562df561",
+      "t": "In Zen 1.28b auf einem Mac wechselte ein Klick auf einen passenden Link in den gewählten Bereich."
     },
     "rev:zen:note:change-how-a-site-looks": {
       "h": "858a8781abd2",

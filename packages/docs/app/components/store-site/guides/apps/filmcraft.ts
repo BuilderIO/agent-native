@@ -241,7 +241,7 @@ export const filmcraft: AppGuide = {
     prproj:
       "FilmCraft can’t open Premiere project files. A later test build has partial import, which we haven’t tried.",
     multicam:
-      "Both apps have multicam controls. We haven’t cut between cameras in either one.",
+      "In FilmCraft 0.21.1 for Mac, we switched cameras twice during playback. Both cuts appeared in the exported MP4. We haven’t tried switching cameras in Premiere Pro.",
     nest: "Both let you use one sequence as a clip in another. We haven’t built a nested edit in either app.",
     mixer:
       "We recorded track fader moves in FilmCraft 0.21.1 for Mac. We haven’t tried this in Premiere Pro or FilmCraft’s web edition.",
@@ -295,7 +295,7 @@ export const filmcraft: AppGuide = {
       "FilmCraft stopped twice with 4K clips, once as we jumped along the timeline and once at the end of an H.264 export that left no file. Both were in the web edition of FilmCraft 0.21.1, on an M5 Pro MacBook with 48 GB of memory and macOS 27.2. All eight jumps along the timeline worked in a fresh session, and another H.264 export with the same settings succeeded.",
     ],
     [
-      "We also checked Ultra Key in the preview and exported MOV. We edited a caption in the standalone FilmCraft 0.21.1 Mac app, reopened the project, saved the corrections as an SRT file and checked its silent MP4 and MOV exports.",
+      "We also checked Ultra Key in the preview and exported MOV. We edited a caption in the standalone FilmCraft 0.21.1 Mac app, reopened the project, saved the corrections as an SRT file and checked its silent MP4 and MOV exports. In a separate project in the same Mac app, we lined up two clips by their In Points and pressed 2 and then 1 during playback in Multi-Camera view. File > Open restored both cuts after a restart. We checked frames from the exported MP4 and saw camera A, then B, then A again.",
     ],
     [
       "We built the pictured projects with FilmCraft’s command-line tool and opened them in the Mac app. We used that tool to enlarge and reposition the aurora footage.",
