@@ -569,8 +569,8 @@
       "t": "在 Cursor 和 Zed 中，你可以不指定文件，直接询问代码相关问题。智能体会为你搜索整个项目。在 VS Code (OSS) 中，搜索功能来自智能体扩展。"
     },
     "cmp:cursor:row:extensions.note": {
-      "h": "8e7673ad219a",
-      "t": "Cursor 和 VS Code (OSS) 用 Open VSX，它大得多。Zed 有它自己的目录。Cursor 要求登录才能搜索。在未登录状态下，我们可以通过 ID 安装 Python、Jupyter、Vim、Cline 和 httpYac，但 Cursor 无法通过这种方式找到 Live Share 或 Microsoft 的 C/C++ 扩展。"
+      "h": "b648d2d70250",
+      "t": "Cursor 和 VS Code (OSS) 用 Open VSX，它大得多。Zed 有它自己的目录。一个未登录的 Cursor 会话要求我们登录才能搜索。另一个会话搜索 Python 返回无结果。在未登录状态下，我们可以通过 ID 安装 Python、Jupyter、Vim、Cline 和 httpYac，但 Cursor 无法通过这种方式找到 Live Share 或 Microsoft 的 C/C++ 扩展。"
     },
     "cmp:cursor:row:panels.note": {
       "h": "6086cfadf3d9",
@@ -625,8 +625,8 @@
       "t": "Cursor 和 Zed 能从桌面应用打开另一台机器上的项目。VS Code (OSS) 在那台机器上运行，你用浏览器连接。"
     },
     "cmp:cursor:row:collab.note": {
-      "h": "7c998cf2b512",
-      "t": "Zed 内置实时协作。Cursor 提供 Open Collaboration Tools，其公开服务器供开源项目和试用。Coder 的指南说明如何在 code-server 里设置 CodeTogether。免费会话最长一小时。"
+      "h": "a22de049b25a",
+      "t": "Zed 内置实时协作。Cursor 提供 Open Collaboration Tools，其公开服务器供开源项目和试用。在 VS Code (OSS) 中，Open Collaboration Tools 已安装并提供无需账户即可启动会话的功能。我们没有尝试共同编辑。"
     },
     "cmp:cursor:row:cloud-agents.note": {
       "h": "75744b1f3038",

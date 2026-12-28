@@ -581,8 +581,8 @@
       "t": "VS Code에는 무료 httpYac 확장이 있습니다. Open VSX를 통해 VS Code (OSS)에서도 같은 방식으로 작동합니다."
     },
     "rev:code-server:note:collab": {
-      "h": "009887a8bc79",
-      "t": "VS Code에서는 협업자가 Microsoft의 무료 Live Share 확장을 사용합니다. VS Code (OSS)는 Coder의 가이드를 통해 CodeTogether를 지원하며, 무료 세션은 최대 한 시간까지 가능합니다."
+      "h": "5ad04abfd99e",
+      "t": "VS Code에서는 협업자가 Microsoft의 무료 Live Share 확장을 사용합니다. VS Code (OSS)에서는 Open Collaboration Tools가 설치되었고 계정 없이 세션을 시작할 수 있도록 제공되었습니다. 함께 편집하는 작업은 시도하지 않았습니다."
     },
     "rev:code-server:note:containers": {
       "h": "5e09e33a967a",

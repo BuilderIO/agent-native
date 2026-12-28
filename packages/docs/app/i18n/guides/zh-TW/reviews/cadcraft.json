@@ -393,8 +393,8 @@
       "t": "輸入時無法預覽最終定位的定位點、縮排或欄位位置。"
     },
     "rev:cadcraft:note:linked-tables": {
-      "h": "3cf88fa169f3",
-      "t": "桌面版只能連結 CSV 檔案，無法連結 Excel 儲存格範圍，也不能將變更寫回。"
+      "h": "905298aeb971",
+      "t": "在您於此處安裝的版本中，我們可以建立表格，但 Data Link 無法讓我們選取 CSV 檔案。獨立的桌面版應用程式只能連結 CSV 檔案。無法連結 Excel 儲存格範圍，也不能將變更寫回。"
     },
     "rev:cadcraft:note:plot-styles": {
       "h": "df859cc949b7",

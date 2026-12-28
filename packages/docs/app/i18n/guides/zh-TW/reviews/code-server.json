@@ -581,8 +581,8 @@
       "t": "VS Code 有免費的 httpYac 擴充功能。它在 VS Code (OSS) 中以相同方式運作，來自 Open VSX。"
     },
     "rev:code-server:note:collab": {
-      "h": "009887a8bc79",
-      "t": "在 VS Code 中，協作者使用 Microsoft 免費的 Live Share 擴充功能。VS Code (OSS) 透過 Coder 的指南支援 CodeTogether，免費工作階段最長可達一小時。"
+      "h": "5ad04abfd99e",
+      "t": "在 VS Code 中，協作者使用 Microsoft 免費的 Live Share 擴充功能。在 VS Code (OSS) 中，Open Collaboration Tools 已安裝並提供無需帳號即可啟動工作階段。我們沒有嘗試共同編輯。"
     },
     "rev:code-server:note:containers": {
       "h": "5e09e33a967a",

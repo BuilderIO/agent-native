@@ -505,8 +505,8 @@
       "t": "DesignCraft peut joindre des chapitres en un livre et créer une table des matières. Il ne peut pas construire un seul index dans tout le livre. Scribus construit une table des matières, mais sa fiche technique stable ne liste aucun index. Nous n'avons trouvé aucune synchronisation de livre multi-fichiers dans sa fiche technique."
     },
     "cmp:indesign:row:personalized-copies-from-a-spreadsheet.note": {
-      "h": "e13ee0784ed4",
-      "t": "InDesign et DesignCraft appellent cela Data Merge. La fonction remplit des noms, adresses ou images dans un modèle. Nous n’avons pas pu sélectionner notre liste d’adresses dans l’édition web de DesignCraft. Son application de bureau mentionne l’import CSV, mais nous n’avons pas vérifié qu’elle peut mener un publipostage à son terme. Scribus lui-même n’intègre pas de fusion depuis un tableur, mais le module externe Scribus Generator remplit un modèle à partir d’une feuille de calcul et demande donc un téléchargement supplémentaire."
+      "h": "ef9ff45b8f01",
+      "t": "InDesign et DesignCraft appellent cela Data Merge. La fonction remplit des noms, adresses ou images dans un modèle. Dans DesignCraft 0.22.0 installé ici, Data Merge s’est ouvert mais Select Data Source ne nous a pas permis de choisir notre liste d’adresses. Son application de bureau mentionne l’import CSV, mais nous n’avons pas vérifié qu’elle peut mener un publipostage à son terme. Scribus lui-même n’intègre pas de fusion depuis un tableur, mais le module externe Scribus Generator remplit un modèle à partir d’une feuille de calcul et demande donc un téléchargement supplémentaire."
     },
     "cmp:indesign:row:indesign-plug-ins-and-scripts.note": {
       "h": "43f9b072d0b8",

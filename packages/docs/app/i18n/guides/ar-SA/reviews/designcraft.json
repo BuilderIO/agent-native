@@ -477,8 +477,8 @@
       "t": "يمكن لـ DesignCraft جمع الفصول في كتاب وإنشاء جدول محتويات واحد. لكنه لا يستطيع إنشاء فهرس واحد للكتاب كله."
     },
     "rev:designcraft:note:personalized-copies-from-a-spreadsheet": {
-      "h": "6b86c08e6ca9",
-      "t": "للرسائل المخصصة، استخدم InDesign. في إصدار الويب من DesignCraft، لم نتمكن من تحديد قائمة العناوين لدينا في Data Merge."
+      "h": "45e21744db44",
+      "t": "للرسائل المخصصة، استخدم InDesign. في إصدار DesignCraft الذي تثبته هنا، فُتح Data Merge ولكن لم نتمكن من اختيار قائمة عناوين."
     },
     "rev:designcraft:note:indesign-plug-ins-and-scripts": {
       "h": "2b589968304b",

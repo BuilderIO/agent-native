@@ -581,8 +581,8 @@
       "t": "VS Code には無料の httpYac 拡張機能があります。VS Code (OSS) でも Open VSX から同じように動作します。"
     },
     "rev:code-server:note:collab": {
-      "h": "009887a8bc79",
-      "t": "VS Code では共同作業者は Microsoft の無料 Live Share 拡張機能を使います。VS Code (OSS) では Coder のガイドを通じて CodeTogether がサポートされ、無料セッションは最大 1 時間です。"
+      "h": "5ad04abfd99e",
+      "t": "VS Code では共同作業者は Microsoft の無料 Live Share 拡張機能を使います。VS Code (OSS) では、Open Collaboration Tools がインストールされ、アカウントなしでセッションを開始するよう案内されました。共同編集は試していません。"
     },
     "rev:code-server:note:containers": {
       "h": "5e09e33a967a",

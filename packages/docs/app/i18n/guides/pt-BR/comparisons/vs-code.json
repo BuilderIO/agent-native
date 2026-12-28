@@ -761,8 +761,8 @@
       "t": "VS Code, VS Code (OSS) e Zed permitem escolher dois arquivos para ver as diferenças. No Cursor, use o comando integrado Compare Active File With…"
     },
     "cmp:vs-code:row:extensions.note": {
-      "h": "1280a39c7e3e",
-      "t": "O VS Code tem, de longe, o maior catálogo. VS Code (OSS) e Cursor usam um catálogo menor chamado Open VSX. O Zed tem seu próprio catálogo. O Cursor pediu que fizéssemos login para pesquisar. Sem login, conseguimos instalar Python, Jupyter, Vim, Cline e httpYac pelo ID. O Cursor não encontrou o Live Share nem a extensão C/C++ da Microsoft dessa forma."
+      "h": "f66b9f1988bd",
+      "t": "O VS Code tem, de longe, o maior catálogo. VS Code (OSS) e Cursor usam um catálogo menor chamado Open VSX. O Zed tem seu próprio catálogo. Uma sessão do Cursor sem login pediu que fizéssemos login para pesquisar. Outra não retornou resultados para Python. Sem login, conseguimos instalar Python, Jupyter, Vim, Cline e httpYac pelo ID. O Cursor não encontrou o Live Share nem a extensão C/C++ da Microsoft dessa forma."
     },
     "cmp:vs-code:row:panels.note": {
       "h": "d005645f757f",
@@ -809,8 +809,8 @@
       "t": "O Zed abre projetos em outra máquina pelo app para desktop. O VS Code (OSS) é executado nessa máquina, e você se conecta pelo navegador. O Cursor se conecta por SSH pelo app para desktop."
     },
     "cmp:vs-code:row:collab.note": {
-      "h": "c146350c93c7",
-      "t": "O Zed tem colaboração ao vivo integrada. No VS Code, os colaboradores usam a extensão gratuita Live Share da Microsoft. O guia do Coder para o VS Code (OSS) explica como configurar o code-server para usar o CodeTogether. As sessões gratuitas duram até uma hora. O Cursor pode usar o Open Collaboration Tools, cujo servidor público é voltado a testes e projetos de código aberto."
+      "h": "7219a9c04e03",
+      "t": "O Zed tem colaboração ao vivo integrada. No VS Code, os colaboradores usam a extensão gratuita Live Share da Microsoft. No VS Code (OSS), o Open Collaboration Tools foi instalado e ofereceu iniciar uma sessão sem uma conta. Não tentamos editar juntos. O Cursor pode usar o Open Collaboration Tools, cujo servidor público é voltado a testes e projetos de código aberto."
     },
     "cmp:vs-code:row:vim.note": {
       "h": "98b937b0a6df",

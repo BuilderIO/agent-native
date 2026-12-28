@@ -685,8 +685,8 @@
       "t": "CADCraft 缺 AutoCAD 的 Trace 工具，可不改原始檔標記圖。LibreCAD 和 QCAD Community 也缺一個。在獨立圖層標記仍會改變圖。"
     },
     "cmp:autocad:row:linked-tables.note": {
-      "h": "6175eb73ad51",
-      "t": "重新整理連結後，AutoCAD 圖面中的表格顯示了 Excel 的新值。CADCraft 桌面版可以連結 CSV 檔案，但無法連結 Excel 範圍，也不能將變更寫回檔案。LibreCAD 可以從文字檔匯入點，而 QCAD Community 可以根據 CSV 繪圖。我們在兩者中都找不到讓表格持續連結到檔案的方法。"
+      "h": "bb5149be3702",
+      "t": "重新整理連結後，AutoCAD 圖面中的表格顯示了 Excel 的新值。在於此處安裝的 CADCraft 0.21.0 中，我們可以繪製表格，但 Data Link 要求輸入 CSV 路徑卻不讓我們選取檔案。CADCraft 獨立的桌面版可以連結 CSV 檔案，但無法連結 Excel 範圍，也不能將變更寫回檔案。LibreCAD 可以從文字檔匯入點，而 QCAD Community 可以根據 CSV 繪圖。我們在兩者中都找不到讓表格持續連結到檔案的方法。"
     },
     "cmp:autocad:row:geometric-constraints.note": {
       "h": "0a58faed190b",

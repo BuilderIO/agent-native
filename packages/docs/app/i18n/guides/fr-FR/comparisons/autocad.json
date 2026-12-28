@@ -685,8 +685,8 @@
       "t": "CADCraft manque de l’outil Trace d’AutoCAD pour annoter un dessin sans changer l’original. LibreCAD et QCAD Community en manquent aussi. Annoter sur un calque séparé change toujours le dessin."
     },
     "cmp:autocad:row:linked-tables.note": {
-      "h": "6175eb73ad51",
-      "t": "Après actualisation du lien, le tableau de notre dessin AutoCAD affichait les nouvelles valeurs Excel. L’application de bureau CADCraft peut lier des fichiers CSV. Elle ne peut pas lier une plage Excel ni répercuter les modifications dans le fichier source. LibreCAD peut importer des points depuis un fichier texte et QCAD Community peut dessiner à partir d’un CSV. Nous n’avons trouvé aucun moyen de garder un tableau lié au fichier dans l’une ou l’autre application."
+      "h": "bb5149be3702",
+      "t": "Après actualisation du lien, le tableau de notre dessin AutoCAD affichait les nouvelles valeurs Excel. Dans CADCraft 0.21.0 installé ici, nous avons pu dessiner un tableau mais Data Link a demandé un chemin CSV sans nous laisser choisir de fichier. L’application de bureau distincte de CADCraft peut lier des fichiers CSV. Elle ne peut pas lier une plage Excel ni répercuter les modifications dans le fichier source. LibreCAD peut importer des points depuis un fichier texte et QCAD Community peut dessiner à partir d’un CSV. Nous n’avons trouvé aucun moyen de garder un tableau lié au fichier dans l’une ou l’autre application."
     },
     "cmp:autocad:row:geometric-constraints.note": {
       "h": "0a58faed190b",

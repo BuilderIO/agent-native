@@ -577,8 +577,8 @@
       "t": "يحتوي VS Code على إضافة httpYac المجانية. وتعمل بالطريقة نفسها في VS Code (OSS)، من Open VSX."
     },
     "rev:code-server:note:collab": {
-      "h": "009887a8bc79",
-      "t": "في VS Code، يستخدم المتعاونون إضافة Live Share المجانية من Microsoft. ويدعم VS Code (OSS) CodeTogether عبر دليل Coder، مع جلسات مجانية تصل مدتها إلى ساعة."
+      "h": "5ad04abfd99e",
+      "t": "في VS Code، يستخدم المتعاونون إضافة Live Share المجانية من Microsoft. في VS Code (OSS)، تم تثبيت Open Collaboration Tools وعرضت بدء جلسة بدون حساب. لم نجرب التحرير معًا."
     },
     "rev:code-server:note:containers": {
       "h": "5e09e33a967a",

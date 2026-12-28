@@ -581,8 +581,8 @@
       "t": "VS Code में मुफ़्त httpYac एक्सटेंशन है। यह VS Code (OSS) में भी उसी तरह काम करता है, Open VSX से।"
     },
     "rev:code-server:note:collab": {
-      "h": "009887a8bc79",
-      "t": "VS Code में, सहयोगी Microsoft का मुफ़्त Live Share एक्सटेंशन इस्तेमाल करते हैं। VS Code (OSS) Coder की गाइड के ज़रिए CodeTogether का समर्थन करता है, एक घंटे तक मुफ़्त सेशन के साथ।"
+      "h": "5ad04abfd99e",
+      "t": "VS Code में, सहयोगी Microsoft का मुफ़्त Live Share एक्सटेंशन इस्तेमाल करते हैं। VS Code (OSS) में, Open Collaboration Tools इंस्टॉल हो गया और उसने बिना अकाउंट के सेशन शुरू करने की पेशकश की। हमने साथ में संपादन करने की कोशिश नहीं की।"
     },
     "rev:code-server:note:containers": {
       "h": "5e09e33a967a",

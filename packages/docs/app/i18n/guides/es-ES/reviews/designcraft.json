@@ -477,8 +477,8 @@
       "t": "DesignCraft puede unir capítulos en un libro y crear un único índice. No puede crear un solo índice alfabético para todo el libro."
     },
     "rev:designcraft:note:personalized-copies-from-a-spreadsheet": {
-      "h": "6b86c08e6ca9",
-      "t": "Para cartas personalizadas, usa InDesign. En la edición web de DesignCraft, no pudimos seleccionar nuestra lista de direcciones en Data Merge."
+      "h": "45e21744db44",
+      "t": "Para cartas personalizadas, usa InDesign. En la versión de DesignCraft que instalas aquí, Data Merge se abrió pero no pudimos elegir una lista de direcciones."
     },
     "rev:designcraft:note:indesign-plug-ins-and-scripts": {
       "h": "2b589968304b",

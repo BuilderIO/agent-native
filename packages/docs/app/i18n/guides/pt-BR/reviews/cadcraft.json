@@ -393,8 +393,8 @@
       "t": "Não é possível ver uma prévia da posição final de tabulações, recuos ou colunas enquanto você digita."
     },
     "rev:cadcraft:note:linked-tables": {
-      "h": "3cf88fa169f3",
-      "t": "A versão para desktop só vincula arquivos CSV. Não é possível vincular um intervalo de células do Excel nem gravar as alterações de volta no arquivo."
+      "h": "905298aeb971",
+      "t": "Conseguimos criar uma tabela na versão que você instala aqui, mas o Data Link não permitiu escolher um arquivo CSV. O aplicativo separado para desktop só vincula arquivos CSV. Não é possível vincular um intervalo de células do Excel nem gravar as alterações de volta no arquivo."
     },
     "rev:cadcraft:note:plot-styles": {
       "h": "df859cc949b7",

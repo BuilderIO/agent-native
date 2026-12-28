@@ -569,8 +569,8 @@
       "t": "在 Cursor 和 Zed 中，你可以不指定檔案，直接詢問程式碼相關問題。代理程式會替你搜尋專案。在 VS Code (OSS) 中，這項搜尋功能由代理程式擴充功能提供。"
     },
     "cmp:cursor:row:extensions.note": {
-      "h": "8e7673ad219a",
-      "t": "Cursor 和 VS Code (OSS) 使用 Open VSX，規模大得多。Zed 有自己的目錄。Cursor 要求登入才能搜尋。在未登入狀態下，我們可以透過 ID 安裝 Python、Jupyter、Vim、Cline 和 httpYac，但 Cursor 無法透過這種方式找到 Live Share 或 Microsoft 的 C/C++ 擴充功能。"
+      "h": "b648d2d70250",
+      "t": "Cursor 和 VS Code (OSS) 使用 Open VSX，規模大得多。Zed 有自己的目錄。在一個未登入的 Cursor 工作階段中，系統要求我們登入才能搜尋。另一個工作階段則在搜尋 Python 時沒有傳回任何結果。在未登入狀態下，我們可以透過 ID 安裝 Python、Jupyter、Vim、Cline 和 httpYac，但 Cursor 無法透過這種方式找到 Live Share 或 Microsoft 的 C/C++ 擴充功能。"
     },
     "cmp:cursor:row:panels.note": {
       "h": "6086cfadf3d9",
@@ -625,8 +625,8 @@
       "t": "Cursor 和 Zed 都能從桌面應用程式開啟另一台機器上的專案。VS Code (OSS) 執行在那台機器上，你用瀏覽器連線。"
     },
     "cmp:cursor:row:collab.note": {
-      "h": "7c998cf2b512",
-      "t": "Zed 內建即時協作。Cursor 提供 Open Collaboration Tools，它們的公開伺服器適用於開源專案與試用。Coder 的指南解釋了如何在 code-server 中設定 CodeTogether。免費工作階段最長一小時。"
+      "h": "a22de049b25a",
+      "t": "Zed 內建即時協作。Cursor 提供 Open Collaboration Tools，它們的公開伺服器適用於開源專案與試用。在 VS Code (OSS) 中，Open Collaboration Tools 已安裝並提供無需帳號即可啟動工作階段。我們沒有嘗試共同編輯。"
     },
     "cmp:cursor:row:cloud-agents.note": {
       "h": "75744b1f3038",

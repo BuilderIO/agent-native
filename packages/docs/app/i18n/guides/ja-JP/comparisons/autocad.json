@@ -685,8 +685,8 @@
       "t": "CADCraft には、元の図面を変えずに図面に注記する AutoCAD の Trace ツールがありません。LibreCAD と QCAD Community にもありません。別レイヤーで注記しても図面は変わってしまいます。"
     },
     "cmp:autocad:row:linked-tables.note": {
-      "h": "6175eb73ad51",
-      "t": "リンクを更新すると、AutoCAD の図面内の表に Excel の新しい値が表示されました。CADCraftのデスクトップアプリではCSVファイルをリンクできます。Excelの範囲はリンクできず、変更を書き戻すこともできません。LibreCADではテキストファイルから点を読み込めます。QCAD CommunityではCSVから図形を描けます。どちらのアプリにも、表をファイルにリンクしたままにする方法は見つかりませんでした。"
+      "h": "bb5149be3702",
+      "t": "リンクを更新すると、AutoCAD の図面内の表に Excel の新しい値が表示されました。ここにインストールされたCADCraft 0.21.0では表を描画できましたが、Data Linkはファイルを選択させずにCSVパスを要求しました。CADCraftの独立したデスクトップアプリではCSVファイルをリンクできます。Excelの範囲はリンクできず、変更を書き戻すこともできません。LibreCADではテキストファイルから点を読み込めます。QCAD CommunityではCSVから図形を描けます。どちらのアプリにも、表をファイルにリンクしたままにする方法は見つかりませんでした。"
     },
     "cmp:autocad:row:geometric-constraints.note": {
       "h": "0a58faed190b",

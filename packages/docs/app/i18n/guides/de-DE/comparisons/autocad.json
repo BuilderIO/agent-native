@@ -685,8 +685,8 @@
       "t": "CADCraft fehlt AutoCADs Trace-Werkzeug, um eine Zeichnung zu markieren, ohne das Original zu ändern. LibreCAD und QCAD Community fehlt eines ebenfalls. Das Markieren auf einem separaten Layer ändert die Zeichnung weiterhin."
     },
     "cmp:autocad:row:linked-tables.note": {
-      "h": "6175eb73ad51",
-      "t": "Nach dem Aktualisieren der Verknüpfung zeigte die Tabelle in unserer AutoCAD-Zeichnung die neuen Excel-Werte. Die Desktop-App von CADCraft verknüpft CSV-Dateien. Sie kann weder einen Excel-Bereich verknüpfen noch Änderungen zurückschreiben. LibreCAD kann Punkte aus einer Textdatei importieren, und QCAD Community kann anhand einer CSV zeichnen. Wir fanden in keiner der beiden Apps eine Möglichkeit, eine Tabelle mit der Datei verknüpft zu halten."
+      "h": "bb5149be3702",
+      "t": "Nach dem Aktualisieren der Verknüpfung zeigte die Tabelle in unserer AutoCAD-Zeichnung die neuen Excel-Werte. In dem hier installierten CADCraft 0.21.0 konnten wir eine Tabelle zeichnen, aber Data Link fragte nach einem CSV-Pfad, ohne uns eine Datei auswählen zu lassen. Die separate Desktop-App von CADCraft verknüpft CSV-Dateien. Sie kann weder einen Excel-Bereich verknüpfen noch Änderungen zurückschreiben. LibreCAD kann Punkte aus einer Textdatei importieren, und QCAD Community kann anhand einer CSV zeichnen. Wir fanden in keiner der beiden Apps eine Möglichkeit, eine Tabelle mit der Datei verknüpft zu halten."
     },
     "cmp:autocad:row:geometric-constraints.note": {
       "h": "0a58faed190b",
