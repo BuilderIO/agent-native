@@ -22,7 +22,7 @@ export const mail: AppGuide = {
     good: [
       "**Move through mail from the keyboard.** Step through threads with j and k or arrow keys, mark done or snooze in one keypress, and reply inline beside the conversation.",
       "**Shape your own inbox splits and rules.** Keep your Gmail labels, add custom tabs with Add Split, and write plain-language rules that label, archive, star or trash incoming mail.",
-      "**Several Gmail accounts share one inbox.** It’s built to search them all at once, though we haven’t tried that with two accounts.",
+      "**One search covers your connected inboxes.** We saw results from both accounts on a local test server.",
     ],
     bad: [
       "**Gmail accounts only.** It doesn’t connect to Outlook, iCloud or Yahoo mail.",
@@ -91,7 +91,7 @@ export const mail: AppGuide = {
           app: "Several accounts in one list",
           cells: [
             { status: "verified", text: "Tested with simulated accounts" },
-            "**Read several accounts in one list.** On Linux, Agent-Native Mail combined two simulated Gmail accounts in one inbox. We tested search with one connected Gmail account, so we can’t say how it ranks matches across accounts.",
+            "**Read several accounts in one list.** On Linux, Agent-Native Mail combined two simulated Gmail accounts in one inbox. One search returned matches from both test accounts. We haven’t checked how Mail ranks results across live Gmail accounts.",
           ],
         },
       ],
@@ -105,7 +105,7 @@ export const mail: AppGuide = {
   takeaway:
     "**Try Agent-Native Mail if you juggle several Gmail accounts on a computer** and want keyboard triage and custom inbox splits without leaving your Gmail address.\n\n**Stay with Gmail if you rely on offline access in Chrome or one app across phone and desktop.** If you only want less clutter in a single inbox, switch off Gmail’s Promotions and Social tabs first.",
   feedback:
-    "Builder.io makes Agent-Native Mail and runs this site. We grade our own apps by the same rules as the others.\n\nOn Linux, Agent-Native Mail combined two simulated Gmail accounts in one inbox. We tested search with one connected Gmail account, so we can’t say how it ranks matches across accounts. The Compatibility grade covers opening saved .eml and .mbox files. We didn’t test whether Gmail rules, signatures or settings carry over. We didn’t test the pictured mods (Priority Inbox, Docked Compose, Unanswered questions and Split Reading Pane). Gmail’s feature descriptions come from Google’s help pages.",
+    "Builder.io makes Agent-Native Mail and runs this site. We grade our own apps by the same rules as the others.\n\nOn Linux, Agent-Native Mail combined two simulated Gmail accounts in one inbox. One search returned matches from both test accounts. We haven’t checked how Mail ranks results across live Gmail accounts. The Compatibility grade covers opening saved .eml and .mbox files. We didn’t test whether Gmail rules, signatures or settings carry over. We didn’t test the pictured mods (Priority Inbox, Docked Compose, Unanswered questions and Split Reading Pane). Gmail’s feature descriptions come from Google’s help pages.",
   original: "gmail",
   notes: {
     accounts:
@@ -140,7 +140,7 @@ export const mail: AppGuide = {
       kind: "images",
       id: "multi-account-search",
       heading: "Can I search several Gmail accounts at once?",
-      body: "**Mail’s documentation says one search covers every connected Gmail account.** You can narrow the results with Gmail filters like from: and is:unread.\n\nA subject search found the right conversation in the one mailbox we connected. We haven’t tested a search across two accounts.",
+      body: "**Mail’s documentation says one search covers every connected Gmail account.** You can narrow the results with Gmail filters like from: and is:unread.\n\nA subject search found the right conversation in the one mailbox we connected. We also found matches from two simulated accounts in one search on a local server.",
       images: [],
     },
     {
@@ -218,7 +218,7 @@ export const mail: AppGuide = {
       "We confirmed Gmail updates on the web in five months. Google’s announcements don’t tell us when every rollout finished.",
     ],
     [
-      "We checked the product listing, template code and screenshots. On Linux, Agent-Native Mail combined two simulated Gmail accounts in one inbox. We tested search with one connected Gmail account, so we can’t say how it ranks matches across accounts. We didn’t test the pictured mods.",
+      "We checked the product listing, template code and screenshots. On Linux, Agent-Native Mail combined two simulated Gmail accounts in one inbox. One search returned matches from both test accounts. We haven’t checked how Mail ranks results across live Gmail accounts. We didn’t test the pictured mods.",
     ],
     [
       "The Compatibility grade covers opening saved .eml and .mbox files. We didn’t test whether Gmail rules, signatures or settings carry over.",

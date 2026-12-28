@@ -98,7 +98,6 @@ export const autocadAlternatives: AlternativesGuide = {
         "CADCraft suits **standalone DXF plans**. You’ll recognize the command line below the drawing and the Properties panel on the right.",
       good: "**Show a plan at scale.** CADCraft’s guide shows how to put a scaled view of a drawing on a sheet.",
       bad: "**It’s still pre-alpha, first released in October 2026.** Its makers advise against using it for client work.",
-          "**The version you get here needs DXF for AutoCAD drawings.** It can’t open DWGs and has no autosave, so closing the tab can lose unsaved work.",
       slides: [
         {
           src: "/store-preview/guides/cadcraft/twin-vent.png",

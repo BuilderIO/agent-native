@@ -55,8 +55,7 @@ export const rustyfiles: AppGuide = {
     heading: "Using it beside Finder",
     table: {
       rowLabel: "What you bring",
-      takeaway:
-        "**Your folders carry over unchanged.**",
+      takeaway: "**Your folders carry over unchanged.**",
       columns: ["Result", "What to expect"],
       rows: [
         {

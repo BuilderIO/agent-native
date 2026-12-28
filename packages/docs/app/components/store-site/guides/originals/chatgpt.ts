@@ -47,7 +47,10 @@ export const chatgpt: OriginalGuide = {
       name: "LM Studio",
       href: "https://lmstudio.ai/",
       fit: "for running models on your own computer, free at home and work; the app isn’t open source",
-      source: ["LM Studio’s free-use notice", "https://lmstudio.ai/blog/free-for-work"],
+      source: [
+        "LM Studio’s free-use notice",
+        "https://lmstudio.ai/blog/free-for-work",
+      ],
       checked: "December 2026",
     },
     {
