@@ -277,8 +277,8 @@
       "t": "**您可以複製單一指令的結果，但 Ghostty 不會建立可傳送的連結。**啟用 shell 整合後，在 Mac 上按住 Command，或在 Linux 上按住 Ctrl，然後連按三下即可選取輸出內容。macOS 隨附的 Bash 需要手動啟用整合功能。"
     },
     "rev:ghostty:story:one-result.b[1].t[0]": {
-      "h": "4e968a77eea2",
-      "t": "要分享給同事時，請貼到電子郵件或文件中。複製的文字會保留顏色。"
+      "h": "cabd69f26382",
+      "t": "若要保留顏色，請將輸出貼到支援 RTF 格式化文字的電子郵件或文件中。"
     },
     "rev:ghostty:story:one-result.b[2].t[0]": {
       "h": "293a079f3f7b",

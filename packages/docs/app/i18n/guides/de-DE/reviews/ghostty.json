@@ -277,8 +277,8 @@
       "t": "**Sie können das Ergebnis eines Befehls kopieren, aber Ghostty erstellt keinen Link zum Teilen.** Mit Shell-Integration halten Sie auf einem Mac Command oder unter Linux Ctrl gedrückt und klicken dreimal, um die Ausgabe auszuwählen. Bei der mit macOS gelieferten Bash müssen Sie die Integration manuell aktivieren."
     },
     "rev:ghostty:story:one-result.b[1].t[0]": {
-      "h": "4e968a77eea2",
-      "t": "Für Kolleginnen und Kollegen fügen Sie den Text in eine E-Mail oder ein Dokument ein. Die Farben werden mit dem kopierten Text übernommen."
+      "h": "cabd69f26382",
+      "t": "Um die Farben zu behalten, fügen Sie die Ausgabe in eine E-Mail oder ein Dokument ein, das formatierten Text unterstützt."
     },
     "rev:ghostty:story:one-result.b[2].t[0]": {
       "h": "293a079f3f7b",

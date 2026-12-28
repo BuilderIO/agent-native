@@ -277,8 +277,8 @@
       "t": "**您可以复制某条命令的结果，但 Ghostty 不会生成可发送的链接。**启用 shell 集成后，在 Mac 上按住 Command，或在 Linux 上按住 Ctrl，然后三击即可选中输出内容。macOS 自带的 Bash 需要手动启用集成。"
     },
     "rev:ghostty:story:one-result.b[1].t[0]": {
-      "h": "4e968a77eea2",
-      "t": "要分享给同事，可以将内容粘贴到电子邮件或文档中。复制的文本会保留颜色。"
+      "h": "cabd69f26382",
+      "t": "要保留颜色，请将输出粘贴到支持富文本的电子邮件或文档中。"
     },
     "rev:ghostty:story:one-result.b[2].t[0]": {
       "h": "293a079f3f7b",
