@@ -36,7 +36,7 @@ export type StartWorkspaceAppCreationAttachment = z.infer<
 
 export default defineAction({
   description:
-    "Start creating a new workspace app under apps/<app-id> from a natural-language prompt and optional template, description, vault secret IDs, workspace resource IDs, and attachments. In local dev this returns a code-agent prompt; in production it starts a Builder Cloud Agent branch on the organization's connected Agent-Native workspace project (or provisions one for organization owners/admins when configured).",
+    "Start creating a new workspace app under apps/<app-id> from a natural-language prompt and optional template, description, vault secret IDs, workspace resource IDs, and attachments. In local dev this returns a code-agent prompt; in production it registers a child workspace app project and starts its Builder Cloud Agent branch on the organization's connected Agent-Native workspace (or falls back to a branch on standalone Builder projects).",
   schema: z.object({
     prompt: z.string().min(1).describe("The user's app creation request"),
     appId: z

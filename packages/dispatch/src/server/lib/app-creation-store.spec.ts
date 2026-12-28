@@ -26,6 +26,7 @@ import {
   listOrganizationVisibleWorkspaceApps,
   listWorkspaceApps,
   getWorkspaceInfo,
+  resolveBuilderAppOrigin,
   scaffoldWorkspaceAppFromTemplate,
   setAppCreationSettings,
   startWorkspaceAppCreation,
@@ -4404,6 +4405,7 @@ describe("listWorkspaceApps", () => {
 
 describe("startWorkspaceAppCreation", () => {
   const leakedProjectId = "940ebc5a83164aa6a37dde445e494f3a";
+  const childAppProjectId = "child-app-proj-789";
 
   function stubHostedRuntime() {
     vi.stubEnv("NODE_ENV", "production");
@@ -4411,6 +4413,102 @@ describe("startWorkspaceAppCreation", () => {
 
   function stubBuilderProjectConfigured() {
     vi.stubEnv("DISPATCH_BUILDER_PROJECT_ID", leakedProjectId);
+  }
+
+  function makeUnsignedJwt(payload: Record<string, unknown>): string {
+    const header = Buffer.from(JSON.stringify({ alg: "none" })).toString(
+      "base64url",
+    );
+    const body = Buffer.from(JSON.stringify(payload)).toString("base64url");
+    return `${header}.${body}.sig`;
+  }
+
+  function stubBuilderOAuth(
+    overrides: Partial<{
+      token: string;
+      authorization: string;
+      source: "oauth" | "legacy";
+      legacyPublicKey: string;
+    }> = {},
+  ) {
+    const token = overrides.token ?? "builder-oauth-token";
+    mocks.resolveBuilderRequestAuthorization.mockResolvedValue({
+      token,
+      authorization: overrides.authorization ?? `Bearer ${token}`,
+      source: overrides.source ?? "oauth",
+      ...(overrides.legacyPublicKey
+        ? { legacyPublicKey: overrides.legacyPublicKey }
+        : {}),
+    });
+  }
+
+  function jsonResponse(body: unknown, status = 200): Response {
+    return new Response(JSON.stringify(body), {
+      status,
+      headers: { "Content-Type": "application/json" },
+    });
+  }
+
+  function stubWorkspaceAppCreateFetch(
+    handler?: (
+      url: string,
+      init: RequestInit | undefined,
+      parsedBody: Record<string, unknown>,
+    ) => Response | Promise<Response>,
+  ) {
+    const fetchMock = vi.fn(
+      async (input: RequestInfo | URL, init?: RequestInit) => {
+        const url = String(input);
+        const parsedBody =
+          typeof init?.body === "string"
+            ? (JSON.parse(init.body) as Record<string, unknown>)
+            : {};
+        if (handler) return handler(url, init, parsedBody);
+        return jsonResponse({
+          projectId: childAppProjectId,
+          appId: parsedBody.appId ?? "onboarding",
+          branchName: `${String(parsedBody.appId ?? "onboarding")}-branch-1`,
+        });
+      },
+    );
+    globalThis.fetch = fetchMock as unknown as typeof fetch;
+    return fetchMock;
+  }
+
+  function stubStandaloneProjectFetch(
+    agentsRunResponse?: (
+      url: string,
+      init: RequestInit | undefined,
+      parsedBody: Record<string, unknown>,
+    ) => Response | Promise<Response>,
+  ) {
+    const fetchMock = vi.fn(
+      async (input: RequestInfo | URL, init?: RequestInit) => {
+        const url = String(input);
+        const parsedBody =
+          typeof init?.body === "string"
+            ? (JSON.parse(init.body) as Record<string, unknown>)
+            : {};
+        if (url.includes("/projects/workspace/apps")) {
+          return jsonResponse(
+            { type: "error", message: "Project is not a Workspace" },
+            400,
+          );
+        }
+        if (agentsRunResponse) return agentsRunResponse(url, init, parsedBody);
+        return jsonResponse(
+          {
+            projectId: String(parsedBody.projectId ?? leakedProjectId),
+            branchName: "onboarding1",
+            url: `https://builder.io/app/projects/${String(parsedBody.projectId ?? leakedProjectId)}/onboarding1`,
+            status: "processing",
+          },
+          202,
+        );
+      },
+    );
+    globalThis.fetch = fetchMock as unknown as typeof fetch;
+    return fetchMock;
   }
 
   function credentials(overrides: Record<string, unknown> = {}) {
@@ -4433,7 +4531,7 @@ describe("startWorkspaceAppCreation", () => {
 
   function create(
     appId = "onboarding",
-    ctx: { userEmail: string; orgId?: string } = {
+    ctx: { userEmail: string; orgId?: string; requestOrigin?: string } = {
       userEmail: "dev@example.test",
       orgId: "org-123",
     },
@@ -4451,6 +4549,7 @@ describe("startWorkspaceAppCreation", () => {
 
     it("links to Builder instead of creating the app", async () => {
       const settingsBefore = new Map(mocks.settings);
+      const fetchMock = stubWorkspaceAppCreateFetch();
 
       const result = await create("onboarding");
 
@@ -4460,7 +4559,7 @@ describe("startWorkspaceAppCreation", () => {
         message: expect.stringContaining("built in Builder"),
       });
       expect(mocks.settings).toEqual(settingsBefore);
-      expect(mocks.runBuilderAgent).not.toHaveBeenCalled();
+      expect(fetchMock).not.toHaveBeenCalled();
       expect(mocks.createBuilderProject).not.toHaveBeenCalled();
     });
 
@@ -4492,7 +4591,246 @@ describe("startWorkspaceAppCreation", () => {
     });
   });
 
-  it("gives local and hosted builders the same mounted route and readiness gates", async () => {
+  it("registers a child workspace app project via POST /projects/workspace/apps with a clean user prompt", async () => {
+    stubHostedRuntime();
+    stubBuilderProjectConfigured();
+    stubBuilderOAuth();
+    const fetchMock = stubWorkspaceAppCreateFetch();
+
+    const result = await create("onboarding", {
+      userEmail: "dev@example.test",
+      orgId: "org-123",
+    });
+
+    expect(result).toMatchObject({
+      mode: "builder",
+      appId: "onboarding",
+      path: "/onboarding",
+      projectId: childAppProjectId,
+      branchName: "onboarding-branch-1",
+      url: `https://builder.io/app/projects/${childAppProjectId}/onboarding-branch-1`,
+      status: "processing",
+    });
+    // Must return the registered child app project ID, not the parent workspace ID.
+    expect(result.mode === "builder" ? result.projectId : "").not.toBe(
+      leakedProjectId,
+    );
+    expect(fetchMock).toHaveBeenCalledOnce();
+    const [requestUrl, requestInit] = fetchMock.mock.calls[0];
+    expect(String(requestUrl)).toBe(
+      "https://api.builder.io/projects/workspace/apps",
+    );
+    expect(requestInit?.method).toBe("POST");
+    expect(requestInit?.headers).toMatchObject({
+      Authorization: "Bearer builder-oauth-token",
+      "Content-Type": "application/json",
+    });
+    const sentBody = JSON.parse(String(requestInit?.body));
+    expect(sentBody).toEqual({
+      workspaceProjectId: leakedProjectId,
+      appId: "onboarding",
+      name: "Onboarding",
+      description: "Track onboarding tasks.",
+      prompt: "Track onboarding tasks",
+    });
+    expect(sentBody.prompt).not.toContain(
+      "Autonomous Builder handoff contract",
+    );
+    expect(sentBody.prompt).not.toContain(
+      "Create a new agent-native app in this workspace",
+    );
+    expect(
+      mocks.settings.get("dispatch-app-creation-settings:org:org-123"),
+    ).toMatchObject({
+      pendingApps: [
+        expect.objectContaining({
+          id: "onboarding",
+          projectId: childAppProjectId,
+          branchName: "onboarding-branch-1",
+          builderUrl: `https://builder.io/app/projects/${childAppProjectId}/onboarding-branch-1`,
+        }),
+      ],
+    });
+  });
+
+  it("handles a pending child workspace app when branchName is null", async () => {
+    stubHostedRuntime();
+    stubBuilderProjectConfigured();
+    stubBuilderOAuth();
+    stubWorkspaceAppCreateFetch(() =>
+      jsonResponse({
+        projectId: childAppProjectId,
+        appId: "onboarding",
+        branchName: null,
+      }),
+    );
+
+    const result = await create("onboarding");
+
+    expect(result).toMatchObject({
+      mode: "builder",
+      projectId: childAppProjectId,
+      branchName: "",
+      url: `https://builder.io/app/projects/${childAppProjectId}`,
+      status: "processing",
+    });
+    expect(
+      mocks.settings.get("dispatch-app-creation-settings:org:org-123"),
+    ).toMatchObject({
+      pendingApps: [
+        expect.objectContaining({
+          id: "onboarding",
+          projectId: childAppProjectId,
+          branchName: null,
+          builderUrl: `https://builder.io/app/projects/${childAppProjectId}`,
+        }),
+      ],
+    });
+  });
+
+  it("maps a 409 from POST /projects/workspace/apps to app-id-taken and releases the reservation", async () => {
+    stubHostedRuntime();
+    stubBuilderProjectConfigured();
+    stubBuilderOAuth();
+    stubWorkspaceAppCreateFetch(() =>
+      jsonResponse(
+        {
+          type: "error",
+          message:
+            'An app with id "onboarding" already exists in this Workspace',
+        },
+        409,
+      ),
+    );
+
+    const result = await create("onboarding");
+
+    expect(result).toMatchObject({
+      mode: "app-id-taken",
+      appId: "onboarding",
+      conflict: "registered",
+      owner: null,
+      message: expect.stringContaining(
+        'An app with id "onboarding" already exists in this Workspace',
+      ),
+    });
+    expect(
+      mocks.settings.get("dispatch-app-creation-settings:org:org-123"),
+    ).toMatchObject({ pendingApps: [] });
+  });
+
+  it("passes apiKey query param for legacy Builder private key auth on POST /projects/workspace/apps", async () => {
+    stubHostedRuntime();
+    stubBuilderProjectConfigured();
+    stubBuilderOAuth({
+      token: "bpk-secret",
+      authorization: "Bearer bpk-secret",
+      source: "legacy",
+      legacyPublicKey: "space-pub-123",
+    });
+    const fetchMock = stubWorkspaceAppCreateFetch();
+
+    const result = await create("onboarding");
+
+    expect(result.mode).toBe("builder");
+    expect(String(fetchMock.mock.calls[0]?.[0])).toBe(
+      "https://api.builder.io/projects/workspace/apps?apiKey=space-pub-123",
+    );
+  });
+
+  it("preserves beta.builder.io and builder.io origins across env, API host, realtime URL, OAuth issuer, and beta lane", async () => {
+    expect(resolveBuilderAppOrigin()).toBe("https://builder.io");
+
+    vi.stubEnv("BUILDER_APP_HOST", "https://beta.builder.io/");
+    expect(resolveBuilderAppOrigin()).toBe("https://beta.builder.io");
+
+    vi.stubEnv("BUILDER_APP_HOST", "https://builder.io");
+    vi.stubEnv("BUILDER_API_HOST", "https://api.beta.builder.io");
+    expect(resolveBuilderAppOrigin()).toBe("https://builder.io");
+
+    vi.unstubAllEnvs();
+    vi.stubEnv("BUILDER_PUBLIC_APP_HOST", "https://beta.builder.io");
+    expect(resolveBuilderAppOrigin()).toBe("https://beta.builder.io");
+
+    vi.unstubAllEnvs();
+    vi.stubEnv("BUILDER_API_HOST", "https://api.beta.builder.io");
+    expect(resolveBuilderAppOrigin()).toBe("https://beta.builder.io");
+
+    vi.unstubAllEnvs();
+    vi.stubEnv(
+      "AGENT_NATIVE_REALTIME_GATEWAY_URL",
+      "https://api.beta.builder.io/agent-native/gateway/v1/realtime",
+    );
+    expect(resolveBuilderAppOrigin()).toBe("https://beta.builder.io");
+
+    vi.unstubAllEnvs();
+    expect(
+      resolveBuilderAppOrigin({
+        oauthToken: makeUnsignedJwt({ iss: "https://mcp.beta.builder.io" }),
+      }),
+    ).toBe("https://beta.builder.io");
+
+    expect(
+      resolveBuilderAppOrigin({
+        apiReturnedUrl: "https://beta.builder.io/app/projects/p1/b1",
+      }),
+    ).toBe("https://beta.builder.io");
+
+    const laneOrigin = await runWithRequestContext(
+      {
+        userEmail: "dev@example.test",
+        orgId: "org-123",
+        requestOrigin: "https://beta.agent-workspace.builder.io",
+      },
+      async () => resolveBuilderAppOrigin(),
+    );
+    expect(laneOrigin).toBe("https://beta.builder.io");
+  });
+
+  it("uses beta.builder.io in the Open in Builder URL for a beta workspace app", async () => {
+    stubHostedRuntime();
+    stubBuilderProjectConfigured();
+    vi.stubEnv("BUILDER_APP_HOST", "https://beta.builder.io");
+    stubBuilderOAuth();
+    stubWorkspaceAppCreateFetch();
+
+    const result = await create("onboarding");
+
+    expect(result).toMatchObject({
+      mode: "builder",
+      projectId: childAppProjectId,
+      branchName: "onboarding-branch-1",
+      url: `https://beta.builder.io/app/projects/${childAppProjectId}/onboarding-branch-1`,
+    });
+    expect(
+      mocks.settings.get("dispatch-app-creation-settings:org:org-123"),
+    ).toMatchObject({
+      pendingApps: [
+        expect.objectContaining({
+          builderUrl: `https://beta.builder.io/app/projects/${childAppProjectId}/onboarding-branch-1`,
+        }),
+      ],
+    });
+  });
+
+  it("rewrites hardcoded builder.io URLs to beta.builder.io on the standalone /agents/run fallback", async () => {
+    stubHostedRuntime();
+    stubBuilderProjectConfigured();
+    vi.stubEnv("BUILDER_APP_HOST", "https://beta.builder.io");
+    stubBuilderOAuth();
+    stubStandaloneProjectFetch();
+
+    const result = await create("onboarding");
+
+    expect(result).toMatchObject({
+      mode: "builder",
+      projectId: leakedProjectId,
+      branchName: "onboarding1",
+      url: `https://beta.builder.io/app/projects/${leakedProjectId}/onboarding1`,
+    });
+  });
+
+  it("gives local and hosted standalone builders the same mounted route and readiness gates without leaking boilerplate to displayPrompt", async () => {
     const local = await create();
     expect(local.mode).toBe("local-agent");
     if (local.mode !== "local-agent")
@@ -4521,16 +4859,22 @@ describe("startWorkspaceAppCreation", () => {
       expect(local.prompt).toContain(requirement);
     }
 
+    // oracle-change: hosted standalone fallback now calls POST /agents/run directly with displayPrompt separate from userPrompt.
     stubHostedRuntime();
     stubBuilderProjectConfigured();
-    mocks.runBuilderAgent.mockResolvedValueOnce({
-      branchName: "onboarding",
-      url: "https://builder.io/app/projects/project-1/branch/onboarding",
-      status: "processing",
-    });
+    stubBuilderOAuth();
+    const fetchMock = stubStandaloneProjectFetch();
     await expect(create()).resolves.toMatchObject({ mode: "builder" });
-    expect(mocks.runBuilderAgent).toHaveBeenCalledWith(
-      expect.objectContaining({ prompt: local.prompt }),
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+    const agentsRunBody = JSON.parse(
+      String(fetchMock.mock.calls[1]?.[1]?.body),
+    );
+    expect(agentsRunBody.userMessage.userPrompt).toBe(local.prompt);
+    expect(agentsRunBody.userMessage.displayPrompt).toBe(
+      "Track onboarding tasks",
+    );
+    expect(agentsRunBody.userMessage.displayPrompt).not.toContain(
+      "Autonomous Builder handoff contract",
     );
   });
 
@@ -4613,6 +4957,8 @@ describe("startWorkspaceAppCreation", () => {
   it("rejects a cross-member collision with an active pending app id", async () => {
     stubHostedRuntime();
     stubBuilderProjectConfigured();
+    stubBuilderOAuth();
+    const fetchMock = stubWorkspaceAppCreateFetch();
     mocks.getOrgSetting.mockResolvedValueOnce({ visibility: "private" });
     mocks.settings.set("dispatch-app-creation-settings:org:org-123", {
       pendingApps: [
@@ -4646,7 +4992,7 @@ describe("startWorkspaceAppCreation", () => {
       owner: "creator@example.test",
     });
     expect(result.message).toContain("already being created by another member");
-    expect(mocks.runBuilderAgent).not.toHaveBeenCalled();
+    expect(fetchMock).not.toHaveBeenCalled();
     expect(
       mocks.settings.get("dispatch-app-creation-settings:org:org-123"),
     ).toMatchObject({
@@ -4659,6 +5005,8 @@ describe("startWorkspaceAppCreation", () => {
   it("rejects a collision from another deployment context", async () => {
     stubHostedRuntime();
     stubBuilderProjectConfigured();
+    stubBuilderOAuth();
+    const fetchMock = stubWorkspaceAppCreateFetch();
     mocks.settings.set("dispatch-app-creation-settings:org:org-123", {
       pendingApps: [
         {
@@ -4685,12 +5033,14 @@ describe("startWorkspaceAppCreation", () => {
       mode: "app-id-taken",
       conflict: "pending",
     });
-    expect(mocks.runBuilderAgent).not.toHaveBeenCalled();
+    expect(fetchMock).not.toHaveBeenCalled();
   });
 
   it("reports the creator's own in-flight app id as app-id-taken", async () => {
     stubHostedRuntime();
     stubBuilderProjectConfigured();
+    stubBuilderOAuth();
+    const fetchMock = stubWorkspaceAppCreateFetch();
     mocks.settings.set("dispatch-app-creation-settings:org:org-123", {
       pendingApps: [
         {
@@ -4719,20 +5069,14 @@ describe("startWorkspaceAppCreation", () => {
       conflict: "pending",
       owner: "dev@example.test",
     });
-    expect(mocks.runBuilderAgent).not.toHaveBeenCalled();
+    expect(fetchMock).not.toHaveBeenCalled();
   });
 
   it("atomically reserves an app id before starting Builder", async () => {
     stubHostedRuntime();
     stubBuilderProjectConfigured();
-    mocks.resolveBuilderCredentialsDetailed.mockResolvedValue(
-      credentials({
-        privateKey: "priv",
-        publicKey: "pub",
-        userId: "builder-user-42",
-      }),
-    );
-    mocks.runBuilderAgent.mockImplementation(async () => {
+    stubBuilderOAuth();
+    stubWorkspaceAppCreateFetch(async () => {
       expect(
         mocks.settings.get("dispatch-app-creation-settings:org:org-123"),
       ).toMatchObject({
@@ -4743,11 +5087,11 @@ describe("startWorkspaceAppCreation", () => {
           }),
         ],
       });
-      return {
+      return jsonResponse({
+        projectId: childAppProjectId,
+        appId: "onboarding",
         branchName: "onboarding1",
-        url: "https://builder.io/app/projects/project-1/branch/onboarding1",
-        status: "processing",
-      };
+      });
     });
 
     const result = (await create("onboarding", {
@@ -4756,24 +5100,16 @@ describe("startWorkspaceAppCreation", () => {
     })) as any;
 
     expect(result.mode).toBe("builder");
+    expect(result.projectId).toBe(childAppProjectId);
     expect(mocks.mutateSetting).toHaveBeenCalled();
   });
 
-  it("hands ordinary app creation data-scope and sample lifecycle guidance to Builder", async () => {
+  it("hands ordinary app creation data-scope and sample lifecycle guidance to Builder in userPrompt while keeping displayPrompt clean", async () => {
     stubHostedRuntime();
     stubBuilderProjectConfigured();
-    mocks.resolveBuilderCredentialsDetailed.mockResolvedValue(
-      credentials({
-        privateKey: "priv",
-        publicKey: "pub",
-        userId: "builder-user-42",
-      }),
-    );
-    mocks.runBuilderAgent.mockResolvedValue({
-      branchName: "tracker1",
-      url: "https://builder.io/app/projects/project-1/tracker1",
-      status: "processing",
-    });
+    stubBuilderOAuth();
+    // oracle-change: standalone fallback carries full handoff contract in userPrompt and clean user text in displayPrompt.
+    const fetchMock = stubStandaloneProjectFetch();
 
     const result = await runWithRequestContext(
       { userEmail: "dev@example.test", orgId: "org-123" },
@@ -4785,8 +5121,12 @@ describe("startWorkspaceAppCreation", () => {
     );
 
     expect(result.mode).toBe("builder");
-    expect(mocks.runBuilderAgent).toHaveBeenCalledOnce();
-    const { prompt } = mocks.runBuilderAgent.mock.calls[0][0];
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+    const { userMessage } = JSON.parse(
+      String(fetchMock.mock.calls[1]?.[1]?.body),
+    );
+    const prompt: string = userMessage.userPrompt;
+    expect(userMessage.displayPrompt).toBe("Build a personal activity tracker");
     expect(prompt).toMatch(
       /authenticated caller.*access scope.*all domain reads and writes/i,
     );
@@ -4812,18 +5152,8 @@ describe("startWorkspaceAppCreation", () => {
   it("persists the curated source id with a hosted pending reservation", async () => {
     stubHostedRuntime();
     stubBuilderProjectConfigured();
-    mocks.resolveBuilderCredentialsDetailed.mockResolvedValue(
-      credentials({
-        privateKey: "priv",
-        publicKey: "pub",
-        userId: "builder-user-42",
-      }),
-    );
-    mocks.runBuilderAgent.mockResolvedValue({
-      branchName: "community-qr1",
-      url: "https://builder.io/app/projects/project-1/community-qr1",
-      status: "processing",
-    });
+    stubBuilderOAuth();
+    stubWorkspaceAppCreateFetch();
 
     await runWithRequestContext(
       { userEmail: "dev@example.test", orgId: "org-123" },
@@ -4841,6 +5171,7 @@ describe("startWorkspaceAppCreation", () => {
       pendingApps: [
         expect.objectContaining({
           id: "community-qr",
+          projectId: childAppProjectId,
           communitySourceId: "community-qr",
         }),
       ],
@@ -4857,14 +5188,10 @@ describe("startWorkspaceAppCreation", () => {
   it("releases the reservation when Builder handoff fails", async () => {
     stubHostedRuntime();
     stubBuilderProjectConfigured();
-    mocks.resolveBuilderCredentialsDetailed.mockResolvedValue(
-      credentials({
-        privateKey: "priv",
-        publicKey: "pub",
-        userId: "builder-user-42",
-      }),
-    );
-    mocks.runBuilderAgent.mockRejectedValue(new Error("Builder unavailable"));
+    stubBuilderOAuth();
+    stubWorkspaceAppCreateFetch(() => {
+      throw new Error("Builder unavailable");
+    });
 
     const result = (await create("onboarding", {
       userEmail: "dev@example.test",
@@ -4937,19 +5264,13 @@ describe("startWorkspaceAppCreation", () => {
     }
   });
 
-  it("returns builder-error with the raw failure in detail when runBuilderAgent throws", async () => {
+  it("returns builder-error with the raw failure in detail when Builder creation throws", async () => {
     stubHostedRuntime();
     stubBuilderProjectConfigured();
-    mocks.resolveBuilderCredentialsDetailed.mockResolvedValue(
-      credentials({
-        privateKey: "priv",
-        publicKey: "pub",
-        userId: "builder-user-1",
-      }),
-    );
-    mocks.runBuilderAgent.mockRejectedValue(
-      new Error("Builder keys are not configured"),
-    );
+    stubBuilderOAuth();
+    stubWorkspaceAppCreateFetch(() => {
+      throw new Error("Builder keys are not configured");
+    });
 
     const result = (await create()) as any;
 
@@ -4964,10 +5285,13 @@ describe("startWorkspaceAppCreation", () => {
   it("reports Builder's identity rejection as deterministic, not temporary", async () => {
     stubHostedRuntime();
     stubBuilderProjectConfigured();
-    mocks.runBuilderAgent.mockRejectedValueOnce(
-      Object.assign(
-        new Error("A signed-in caller can only run the agent as themselves"),
-        { builderStatus: 403 },
+    stubBuilderOAuth();
+    stubWorkspaceAppCreateFetch(() =>
+      jsonResponse(
+        {
+          error: "A signed-in caller can only run the agent as themselves",
+        },
+        403,
       ),
     );
 
@@ -4990,11 +5314,32 @@ describe("startWorkspaceAppCreation", () => {
     ).toMatchObject({ pendingApps: [] });
   });
 
+  it("treats Builder 403 insufficient_scope as reconnectable builder-not-connected", async () => {
+    stubHostedRuntime();
+    stubBuilderProjectConfigured();
+    stubBuilderOAuth();
+    stubWorkspaceAppCreateFetch(() =>
+      jsonResponse({ error: "insufficient_scope" }, 403),
+    );
+
+    const result = await create();
+
+    expect(result).toMatchObject({
+      mode: "builder-unavailable",
+      reason: "builder-not-connected",
+      connectRequired: {
+        provider: "builder",
+        providerLabel: "Builder.io",
+      },
+    });
+  });
+
   it("calls a Builder outage temporary", async () => {
     stubHostedRuntime();
     stubBuilderProjectConfigured();
-    mocks.runBuilderAgent.mockRejectedValueOnce(
-      Object.assign(new Error("Service Unavailable"), { builderStatus: 503 }),
+    stubBuilderOAuth();
+    stubWorkspaceAppCreateFetch(() =>
+      jsonResponse({ error: "Service Unavailable" }, 503),
     );
 
     await expect(create()).resolves.toMatchObject({
@@ -5008,15 +5353,17 @@ describe("startWorkspaceAppCreation", () => {
   it("calls a Builder timeout temporary without showing its text", async () => {
     stubHostedRuntime();
     stubBuilderProjectConfigured();
-    const timeout = new Error("Builder agent run timed out after 30000ms");
-    mocks.isBuilderApiTimeoutError.mockImplementation(
-      (error: unknown) => error === timeout,
-    );
-    mocks.runBuilderAgent.mockRejectedValueOnce(timeout);
+    stubBuilderOAuth();
+    const timeout = Object.assign(new Error("The operation timed out"), {
+      name: "TimeoutError",
+    });
+    stubWorkspaceAppCreateFetch(() => {
+      throw timeout;
+    });
 
     await expect(create()).resolves.toMatchObject({
       reason: "builder-error",
-      detail: timeout.message,
+      detail: expect.stringContaining("timed out after 30000ms"),
       message:
         "Builder could not start the app branch. This is usually temporary — try again.",
     });
@@ -5025,10 +5372,9 @@ describe("startWorkspaceAppCreation", () => {
   it("shows Builder's 404 reason without the project id", async () => {
     stubHostedRuntime();
     stubBuilderProjectConfigured();
-    mocks.runBuilderAgent.mockRejectedValueOnce(
-      Object.assign(new Error(`Project "${leakedProjectId}" not found`), {
-        builderStatus: 404,
-      }),
+    stubBuilderOAuth();
+    stubWorkspaceAppCreateFetch(() =>
+      jsonResponse({ error: `Project "${leakedProjectId}" not found` }, 404),
     );
 
     const result = (await create()) as { reason: string; message: string };
@@ -5040,13 +5386,12 @@ describe("startWorkspaceAppCreation", () => {
     );
   });
 
-  it("tells the user to fix a request Builder found invalid", async () => {
+  it("tells the user to fix a request Builder found invalid without falling back to /agents/run", async () => {
     stubHostedRuntime();
     stubBuilderProjectConfigured();
-    mocks.runBuilderAgent.mockRejectedValueOnce(
-      Object.assign(new Error("userMessage.userPrompt: Too big"), {
-        builderStatus: 400,
-      }),
+    stubBuilderOAuth();
+    const fetchMock = stubWorkspaceAppCreateFetch(() =>
+      jsonResponse({ error: "userMessage.userPrompt: Too big" }, 400),
     );
 
     await expect(create()).resolves.toMatchObject({
@@ -5054,24 +5399,20 @@ describe("startWorkspaceAppCreation", () => {
       message:
         "Builder could not accept this request: userMessage.userPrompt: Too big. Check the prompt and attachments, then try again.",
     });
+    // Non-workspace fallback must NOT run for ordinary 400 validation errors.
+    expect(fetchMock).toHaveBeenCalledOnce();
   });
 
   it("classifies a disconnected Builder as builder-not-connected with a connect action", async () => {
     stubHostedRuntime();
     stubBuilderProjectConfigured();
-    mocks.resolveBuilderCredentialsDetailed.mockResolvedValue(credentials());
-    mocks.runBuilderAgent.mockRejectedValue(
-      new ActionContractError("Builder.io is not connected.", {
-        errorCode: "builder_not_connected",
-        statusCode: 400,
-      }),
-    );
+    mocks.resolveBuilderRequestAuthorization.mockResolvedValue(null);
 
     const result = (await create()) as any;
 
     expect(result.mode).toBe("builder-unavailable");
     expect(result.reason).toBe("builder-not-connected");
-    expect(result.detail).toBe("Builder.io is not connected.");
+    expect(result.detail).toContain("Builder.io is not connected");
     expect(result.connectRequired).toMatchObject({
       provider: "builder",
       providerLabel: "Builder.io",
@@ -5090,29 +5431,21 @@ describe("startWorkspaceAppCreation", () => {
         statusCode: 400,
       }),
     );
+    const fetchMock = stubWorkspaceAppCreateFetch();
 
     const result = (await create()) as any;
 
     expect(result.reason).toBe("builder-not-connected");
     expect(result.connectRequired?.message).toBe(result.message);
-    expect(mocks.runBuilderAgent).not.toHaveBeenCalled();
+    expect(fetchMock).not.toHaveBeenCalled();
   });
 
   it("treats a Builder-rejected credential as reconnectable, not transient", async () => {
     stubHostedRuntime();
     stubBuilderProjectConfigured();
-    mocks.resolveBuilderCredentialsDetailed.mockResolvedValue(
-      credentials({
-        privateKey: "priv",
-        publicKey: "pub",
-        userId: "builder-user-9",
-      }),
-    );
-    mocks.runBuilderAgent.mockRejectedValue(
-      new ActionContractError("Unauthorized", {
-        errorCode: "builder_not_connected",
-        statusCode: 400,
-      }),
+    stubBuilderOAuth();
+    stubWorkspaceAppCreateFetch(() =>
+      jsonResponse({ error: "Unauthorized" }, 401),
     );
 
     const result = (await create()) as any;
@@ -5126,8 +5459,7 @@ describe("startWorkspaceAppCreation", () => {
   it("keeps an unreadable credential store separate from a missing connection", async () => {
     stubHostedRuntime();
     stubBuilderProjectConfigured();
-    mocks.resolveBuilderCredentialsDetailed.mockResolvedValue(credentials());
-    mocks.runBuilderAgent.mockRejectedValue(
+    mocks.resolveBuilderRequestAuthorization.mockRejectedValue(
       new CredentialStoreUnavailableError(new Error("connection terminated")),
     );
 
@@ -5141,18 +5473,8 @@ describe("startWorkspaceAppCreation", () => {
   it("attaches no connect prompt when Builder is connected", async () => {
     stubHostedRuntime();
     stubBuilderProjectConfigured();
-    mocks.resolveBuilderCredentialsDetailed.mockResolvedValue(
-      credentials({
-        privateKey: "priv",
-        publicKey: "pub",
-        userId: "builder-user-7",
-      }),
-    );
-    mocks.runBuilderAgent.mockResolvedValue({
-      branchName: "onboarding1",
-      url: `https://builder.io/app/projects/${leakedProjectId}/onboarding1`,
-      status: "processing",
-    });
+    stubBuilderOAuth();
+    stubWorkspaceAppCreateFetch();
 
     const result = (await create()) as any;
 
@@ -5163,24 +5485,14 @@ describe("startWorkspaceAppCreation", () => {
 
   it("provisions and remembers the workspace Builder project when none is configured", async () => {
     stubHostedRuntime();
-    mocks.resolveBuilderCredentialsDetailed.mockResolvedValue(
-      credentials({
-        privateKey: "priv",
-        publicKey: "pub",
-        userId: "builder-user-42",
-      }),
-    );
+    stubBuilderOAuth();
     mocks.createBuilderProject.mockResolvedValue({
       projectId: "project-provisioned",
       name: "Agent-Native Workspace",
       browserUrl: "https://builder.io/app/projects/project-provisioned",
       created: true,
     });
-    mocks.runBuilderAgent.mockResolvedValue({
-      branchName: "onboarding1",
-      url: "https://builder.io/app/projects/project-provisioned/onboarding1",
-      status: "processing",
-    });
+    const fetchMock = stubStandaloneProjectFetch();
 
     const result = (await create()) as any;
 
@@ -5189,9 +5501,13 @@ describe("startWorkspaceAppCreation", () => {
     expect(mocks.createBuilderProject).toHaveBeenCalledWith({
       name: "Agent-Native Workspace",
     });
-    expect(mocks.runBuilderAgent).toHaveBeenCalledWith(
-      expect.objectContaining({ projectId: "project-provisioned" }),
-    );
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+    expect(
+      JSON.parse(String(fetchMock.mock.calls[0]?.[1]?.body)),
+    ).toMatchObject({ workspaceProjectId: "project-provisioned" });
+    expect(
+      JSON.parse(String(fetchMock.mock.calls[1]?.[1]?.body)),
+    ).toMatchObject({ projectId: "project-provisioned" });
     expect(
       mocks.settings.get("dispatch-app-creation-settings:org:org-123"),
     ).toMatchObject({
@@ -5204,18 +5520,8 @@ describe("startWorkspaceAppCreation", () => {
   it("forwards Builder attachments without putting them in the prompt", async () => {
     stubHostedRuntime();
     stubBuilderProjectConfigured();
-    mocks.resolveBuilderCredentialsDetailed.mockResolvedValue(
-      credentials({
-        privateKey: "priv",
-        publicKey: "pub",
-        userId: "builder-user-42",
-      }),
-    );
-    mocks.runBuilderAgent.mockResolvedValue({
-      branchName: "onboarding1",
-      url: "https://builder.io/app/projects/project-1/onboarding1",
-      status: "processing",
-    });
+    stubBuilderOAuth();
+    const fetchMock = stubWorkspaceAppCreateFetch();
 
     await runWithRequestContext(
       { userEmail: "dev@example.test", orgId: "org-123" },
@@ -5236,23 +5542,24 @@ describe("startWorkspaceAppCreation", () => {
         }),
     );
 
-    expect(mocks.runBuilderAgent).toHaveBeenCalledWith(
+    expect(fetchMock).toHaveBeenCalledOnce();
+    const sentBody = JSON.parse(String(fetchMock.mock.calls[0]?.[1]?.body));
+    expect(sentBody.prompt).toBe("Build an app from the attached notes");
+    expect(sentBody.prompt).not.toContain("Requirements");
+    expect(sentBody.attachments).toEqual([
       expect.objectContaining({
-        prompt: expect.not.stringContaining("Requirements"),
-        attachments: [
-          expect.objectContaining({
-            name: "notes.txt",
-            text: "Requirements",
-          }),
-        ],
+        name: "notes.txt",
+        text: "Requirements",
+        size: Buffer.byteLength("Requirements", "utf8"),
       }),
-    );
+    ]);
   });
 
   it("rejects an invalid attachment before reserving the app or calling Builder", async () => {
     stubHostedRuntime();
     stubBuilderProjectConfigured();
-    mocks.runBuilderAgent.mockClear();
+    stubBuilderOAuth();
+    const fetchMock = stubWorkspaceAppCreateFetch();
 
     await expect(
       runWithRequestContext(
@@ -5273,40 +5580,41 @@ describe("startWorkspaceAppCreation", () => {
           }),
       ),
     ).rejects.toMatchObject({ errorCode: "invalid_attachment" });
-    expect(mocks.runBuilderAgent).not.toHaveBeenCalled();
+    expect(fetchMock).not.toHaveBeenCalled();
   });
 
-  function stubBuilderBranchStarted() {
-    mocks.runBuilderAgent.mockResolvedValueOnce({
-      branchName: "onboarding",
-      url: "https://builder.io/app/projects/project-1/branch/onboarding",
-      status: "processing",
-    });
-  }
-
-  it("starts the branch for an organization member without naming them to Builder", async () => {
+  it("starts a registered child workspace app for an organization member without naming them to Builder", async () => {
     stubHostedRuntime();
     stubBuilderProjectConfigured();
+    stubBuilderOAuth();
     mocks.state.orgRole = "member";
-    stubBuilderBranchStarted();
+    const fetchMock = stubWorkspaceAppCreateFetch();
 
     const result = await create("onboarding", {
       userEmail: "member@example.test",
       orgId: "org-123",
     });
 
-    expect(result).toMatchObject({ mode: "builder", appId: "onboarding" });
-    expect(mocks.runBuilderAgent).toHaveBeenCalledOnce();
-    const run = mocks.runBuilderAgent.mock.calls[0]?.[0];
-    expect(run).toMatchObject({ projectId: leakedProjectId });
-    expect(run).not.toHaveProperty("userEmail");
-    expect(run).not.toHaveProperty("userId");
+    expect(result).toMatchObject({
+      mode: "builder",
+      appId: "onboarding",
+      projectId: childAppProjectId,
+    });
+    expect(fetchMock).toHaveBeenCalledOnce();
+    const sentBody = JSON.parse(String(fetchMock.mock.calls[0]?.[1]?.body));
+    expect(sentBody).toMatchObject({
+      workspaceProjectId: leakedProjectId,
+      appId: "onboarding",
+    });
+    expect(sentBody).not.toHaveProperty("userEmail");
+    expect(sentBody).not.toHaveProperty("userId");
     expect(
       mocks.settings.get("dispatch-app-creation-settings:org:org-123"),
     ).toMatchObject({
       pendingApps: [
         expect.objectContaining({
           id: "onboarding",
+          projectId: childAppProjectId,
           createdBy: "member@example.test",
         }),
       ],
@@ -5316,18 +5624,12 @@ describe("startWorkspaceAppCreation", () => {
   it("logs why Builder could not start the branch", async () => {
     stubHostedRuntime();
     stubBuilderProjectConfigured();
-    mocks.resolveBuilderCredentialsDetailed.mockResolvedValue(
-      credentials({
-        privateKey: "priv",
-        publicKey: "pub",
-        userId: "builder-user-42",
-      }),
-    );
-    mocks.runBuilderAgent.mockRejectedValue(
-      new Error("Builder agent run failed (500)", {
+    stubBuilderOAuth();
+    stubWorkspaceAppCreateFetch(() => {
+      throw new Error("Builder workspace app creation failed (500)", {
         cause: new Error("socket hang up"),
-      }),
-    );
+      });
+    });
     const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
 
     const result = (await runWithRequestContext(
