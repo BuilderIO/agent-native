@@ -783,6 +783,10 @@
     "cmp:solidworks:row:stress-analysis.note": {
       "h": "b363c60f22f3",
       "t": "SOLIDWORKS inclut une vérification de base sur une seule pièce. La liste des commandes de SolidCraft ne comporte pas d’analyse de contraintes."
+    },
+    "cmp:solidworks:row:hole-tables.note": {
+      "h": "ed34dcc7d575",
+      "t": "FreeCAD nécessite un module complémentaire. Nous avons exécuté le localisateur de HoleTool depuis un script. Les positions et les diamètres étaient corrects, mais il a marqué des trous lisses comme taraudés, a donné une profondeur incorrecte pour un trou et a laissé le plan sans étiquettes de trous."
     }
   }
 }

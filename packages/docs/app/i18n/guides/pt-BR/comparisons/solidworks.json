@@ -783,6 +783,10 @@
     "cmp:solidworks:row:stress-analysis.note": {
       "h": "b363c60f22f3",
       "t": "O SOLIDWORKS inclui uma verificação básica de uma única peça. A lista de comandos do SolidCraft não tem análise de tensão."
+    },
+    "cmp:solidworks:row:hole-tables.note": {
+      "h": "ed34dcc7d575",
+      "t": "O FreeCAD precisa de um complemento. Executamos o localizador do HoleTool a partir de um script. As posições e os diâmetros estavam corretos, mas ele marcou furos simples como roscados, informou a profundidade incorreta para um furo e deixou o desenho sem identificadores de furo."
     }
   }
 }

@@ -105,8 +105,8 @@
       "t": "**O DesignCraft economiza mais tempo quando você está enviando provas.** Exportar um PDF do livro inteiro pareceu cerca de seis vezes mais rápido que no InDesign.\n\nO DesignCraft também abriu um livro longo visivelmente mais rápido, enquanto uma busca e substituição no livro inteiro pareceu rápida nos dois."
     },
     "rev:designcraft:method[0][0]": {
-      "h": "1d026c8652d5",
-      "t": "No Mac, abrimos o arquivo proof.indd de Kenneth Ormandy na edição web do DesignCraft 0.22.0 instalada pelo Get. O arquivo tinha uma página de texto e nenhuma imagem. O DesignCraft manteve o tamanho da página e o texto e sinalizou duas fontes ausentes que foram substituídas. Editamos o texto, salvamos uma cópia .designcraft e a reabrimos no DesignCraft. A edição continuava lá. Conferimos importação .indd e PDF/X com a ferramenta de linha de comando separada 0.23.0. Todos os quatro arquivos .indd abriram ali, mas cada um perdeu texto: sem as fontes originais, o texto não coube mais em 24 lugares em um folheto, e mesmo com as fontes e imagens originais, três quadros cortaram texto em um livreto de 28 páginas. Em um teste separado, abrimos o folheto Neddy do OpenPreserve no DesignCraft 0.23.0 para Linux. Faltavam quatro fontes. Usamos os controles do app para substituir “Neddy” por “Proof” em um título, salvamos uma cópia .designcraft e a reabrimos. A edição continuava lá. Com fontes substitutas, o app sinalizou estouro em todos os 28 blocos de texto."
+      "h": "0f6d23ddbeaf",
+      "t": "No Mac, abrimos o arquivo proof.indd de Kenneth Ormandy na edição web do DesignCraft 0.22.0 instalada pelo Get. O arquivo tinha uma página de texto e nenhuma imagem. O DesignCraft manteve o tamanho da página e o texto e sinalizou duas fontes ausentes que foram substituídas. Editamos o texto, salvamos uma cópia .designcraft e a reabrimos no DesignCraft. A edição continuava lá. Um folheto de oito páginas abriu com todas as oito páginas e suas imagens. A primeira página correspondeu ao PDF de referência. O DesignCraft substituiu seis fontes e manteve nossa edição depois que salvamos e reabrimos seu próprio arquivo. Nossa sessão automatizada não gerou um arquivo PDF nem IDML. Não verificamos essas exportações manualmente. Conferimos importação .indd e PDF/X com a ferramenta de linha de comando separada 0.23.0. Todos os quatro arquivos .indd abriram ali, mas cada um perdeu texto: sem as fontes originais, o texto não coube mais em 24 lugares em um folheto, e mesmo com as fontes e imagens originais, três quadros cortaram texto em um livreto de 28 páginas. Em um teste separado, abrimos o folheto Neddy do OpenPreserve no DesignCraft 0.23.0 para Linux. Faltavam quatro fontes. Usamos os controles do app para substituir “Neddy” por “Proof” em um título, salvamos uma cópia .designcraft e a reabrimos. A edição continuava lá. Com fontes substitutas, o app sinalizou estouro em todos os 28 blocos de texto."
     },
     "rev:designcraft:method[1][0]": {
       "h": "efc4a616a151",
@@ -285,8 +285,8 @@
       "t": "Posso abrir meus layouts antigos no DesignCraft depois de cancelar o InDesign?"
     },
     "rev:designcraft:qa[3][1]": {
-      "h": "e9b001caeb0f",
-      "t": "**Teste uma cópia antes de cancelar.** No Mac, o DesignCraft abriu um modelo .indd e manteve nossa edição de texto quando reabrimos a cópia do DesignCraft. Faltavam duas fontes. Todos os quatro arquivos .indd que testamos separadamente com a ferramenta de linha de comando perderam texto, e o DesignCraft descarta notas de fim sem aviso."
+      "h": "34d0665c483e",
+      "t": "**Teste uma cópia antes de cancelar.** O DesignCraft manteve nossas edições em um modelo de texto e em um folheto de oito páginas no Mac. Ele substituiu as fontes ausentes em ambos. Todos os quatro arquivos .indd que testamos separadamente com a ferramenta de linha de comando perderam texto, e o DesignCraft descarta notas de fim sem aviso."
     },
     "rev:designcraft:qa[3][2]": {
       "h": "6e8cc8039d9e",
@@ -505,8 +505,8 @@
       "t": "Importação de IDML"
     },
     "rev:designcraft:story:open-indd.b[4].t[0]": {
-      "h": "f897af3cddf2",
-      "t": "Peça também uma cópia IDML. No Mac, conseguimos editar o texto em um modelo .indd, mas o DesignCraft precisou substituir duas fontes. Verifique as quebras de linha antes de imprimir."
+      "h": "d1f92005b7aa",
+      "t": "Peça também uma cópia IDML. O DesignCraft substituiu fontes ausentes em ambos os arquivos .indd que abrimos no Mac. Verifique as quebras de linha antes de imprimir."
     },
     "rev:designcraft:story:print-pdf.clip.alt": {
       "h": "9306a3a3c589",

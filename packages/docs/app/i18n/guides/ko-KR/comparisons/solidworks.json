@@ -783,6 +783,10 @@
     "cmp:solidworks:row:stress-analysis.note": {
       "h": "b363c60f22f3",
       "t": "SOLIDWORKS에는 단일 부품 기본 검사가 포함되어 있습니다. SolidCraft 명령 목록에는 응력 해석이 없습니다."
+    },
+    "cmp:solidworks:row:hole-tables.note": {
+      "h": "ed34dcc7d575",
+      "t": "FreeCAD에는 애드온이 필요합니다. 스크립트에서 HoleTool의 로케이터를 실행했습니다. 위치와 직경은 맞았지만 일반 구멍을 나사산으로 표시했고, 구멍 한 개의 깊이를 잘못 표시했으며 도면에 구멍 라벨을 남기지 않았습니다."
     }
   }
 }
