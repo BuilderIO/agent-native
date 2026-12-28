@@ -47,6 +47,19 @@ index 8680629..62635e8 100644
          // eframe's web runner ignores `ViewportCommand::Title`: name the open photo in the page title
          let title = self.app.page_title(self.files.is_dirty() || self.flushing.get());
          if title != self.title
+diff --git a/crates/engine/src/cmd/dcp_profiles.rs b/crates/engine/src/cmd/dcp_profiles.rs
+index 74c77e2..1c5a112 100644
+--- a/crates/engine/src/cmd/dcp_profiles.rs
++++ b/crates/engine/src/cmd/dcp_profiles.rs
+@@ -104,7 +104,7 @@ pub fn import_files(s: &mut Session, paths: &[String]) -> Result<(Vec<Value>, Ve
+     let (mut imported, mut failed) = (Vec::new(), Vec::new());
+     for f in dcp_files(paths) {
+         let shown = f.display().to_string();
+-        let bytes = match lightcraft_raw::dcp::read_dcp(&f) {
++        let bytes = match crate::read_file::read_regular(&f, lightcraft_raw::dcp::MAX_DCP_BYTES) {
+             Ok(b) => b,
+             Err(e) => {
+                 failed.push(json!([shown, e.to_string()]));
 diff --git a/crates/engine/src/cmd/keywords.rs b/crates/engine/src/cmd/keywords.rs
 index a36dd2b..32bd7e7 100644
 --- a/crates/engine/src/cmd/keywords.rs
@@ -72,6 +85,28 @@ index a36dd2b..32bd7e7 100644
      if bytes.len() as u64 > MAX_LIST_BYTES {
          return Err(bad("keyword.import", format!("{path}: larger than {} MB, not a keyword list", MAX_LIST_BYTES >> 20)));
      }
+diff --git a/crates/engine/src/cmd/lut_profiles.rs b/crates/engine/src/cmd/lut_profiles.rs
+index 867a803..c7ebd45 100644
+--- a/crates/engine/src/cmd/lut_profiles.rs
++++ b/crates/engine/src/cmd/lut_profiles.rs
+@@ -32,7 +32,7 @@ const MAX_CUBE_BYTES: u64 = 1 << 30;
+ 
+ /// A `.cube` file's text; the opened file must be a regular file within [`MAX_CUBE_BYTES`].
+ fn read_cube(path: &Path) -> std::io::Result<String> {
+-    let b = lightcraft_catalog::safe_file::read_regular(path, MAX_CUBE_BYTES)?;
++    let b = crate::read_file::read_regular(path, MAX_CUBE_BYTES)?;
+     String::from_utf8(b).map_err(|e| std::io::Error::new(std::io::ErrorKind::InvalidData, e))
+ }
+ 
+@@ -85,7 +85,7 @@ fn cube_files(paths: &[String]) -> (Vec<(String, String, Option<String>)>, Vec<V
+                 }
+             }
+         } else if path.extension().is_some_and(|x| x.eq_ignore_ascii_case("zip")) {
+-            let b = match lightcraft_catalog::safe_file::read_regular(path, crate::preset_import::MAX_ZIP_TOTAL as u64) {
++            let b = match crate::read_file::read_regular(path, crate::preset_import::MAX_ZIP_TOTAL as u64) {
+                 Ok(b) => b,
+                 Err(e) => {
+                     failed.push(json!([stem(path), e.to_string()]));
 diff --git a/crates/engine/src/cmd/mask_effect_files.rs b/crates/engine/src/cmd/mask_effect_files.rs
 index 0b9bf8c..1ff7cbd 100644
 --- a/crates/engine/src/cmd/mask_effect_files.rs
@@ -132,7 +167,7 @@ index 4d155a0..c35d544 100644
  pub mod rename;
  pub mod segment;
 diff --git a/crates/engine/src/read_file.rs b/crates/engine/src/read_file.rs
-index 0259ead..9f500d5 100644
+index 0259ead..d463529 100644
 --- a/crates/engine/src/read_file.rs
 +++ b/crates/engine/src/read_file.rs
 @@ -48,8 +48,36 @@ pub(crate) fn open_for_read(path: impl AsRef<Path>) -> io::Result<std::fs::File>
@@ -140,12 +175,12 @@ index 0259ead..9f500d5 100644
  }
  
 +// Existing importers read synchronously. Expose only this selection for the duration of the command.
-+#[cfg(target_arch = "wasm32")]
++#[cfg(any(target_arch = "wasm32", test))]
 +thread_local! {
 +    static IMPORT: std::cell::RefCell<Option<(String, Vec<u8>)>> = const { std::cell::RefCell::new(None) };
 +}
 +
-+#[cfg(target_arch = "wasm32")]
++#[cfg(any(target_arch = "wasm32", test))]
 +pub fn with_import_file<T>(name: &str, bytes: Vec<u8>, apply: impl FnOnce() -> T) -> T {
 +    let previous = IMPORT.replace(Some((name.to_owned(), bytes)));
 +    let result = apply();
@@ -155,7 +190,7 @@ index 0259ead..9f500d5 100644
 +
  /// The whole of the regular file at `path`, at most `max` bytes.
  pub(crate) fn read_regular(path: impl AsRef<Path>, max: u64) -> io::Result<Vec<u8>> {
-+    #[cfg(target_arch = "wasm32")]
++    #[cfg(any(target_arch = "wasm32", test))]
 +    if let Some(result) = IMPORT.with_borrow(|picked| {
 +        let (name, bytes) = picked.as_ref()?;
 +        if path.as_ref() != Path::new(name) {
@@ -218,6 +253,36 @@ index 0ff0c09..8a10303 100644
          let dir = self.templates_dir()?;
          let base = p.name.clone().ok_or_else(|| format!("{}: the template has no name, nor a file name to take one from", path.display()))?;
          let mut name = base.clone();
+diff --git a/crates/engine/src/tests/dcp.rs b/crates/engine/src/tests/dcp.rs
+index 87f926f..dbba7c6 100644
+--- a/crates/engine/src/tests/dcp.rs
++++ b/crates/engine/src/tests/dcp.rs
+@@ -30,6 +30,25 @@ fn swapping_profile(name: &str) -> DcpProfile {
+     }
+ }
+ 
++#[test]
++fn browser_profile_import_reads_selected_bytes_only_during_the_command() {
++    let cube = b"LUT_3D_SIZE 2\n0 0 0\n1 0 0\n0 1 0\n1 1 0\n0 0 1\n1 0 1\n0 1 1\n1 1 1\n";
++    for (name, data, count) in [
++        ("browser.cube", cube.to_vec(), 1),
++        ("browser.dcp", write_dcp(&swapping_profile("Browser")).unwrap(), 1),
++        ("luts.zip", crate::preset_import::tests::zip(&[("one.cube", cube)], false), 1),
++        ("presets.zip", crate::preset_import::tests::zip(&[("one.xmp", b"<xmp/>")], false), 0),
++    ] {
++        let mut session = Session::new();
++        let result = crate::read_file::with_import_file(name, data, || {
++            session.execute("profile.import", &json!({"paths": [name]})).unwrap()
++        });
++        assert_eq!(result["failed"], json!([]), "{name}: {result}");
++        assert_eq!(result["imported"].as_array().unwrap().len(), count, "{name}");
++        assert!(crate::read_file::read_regular(name, 1000).is_err());
++    }
++}
++
+ fn mean_rgb(img: &lightcraft_raster::Rgb32f) -> [f32; 3] {
+     let n = img.data.len().max(1) as f32;
+     let s = img.data.iter().fold([0.0f32; 3], |a, p| [a[0] + p[0], a[1] + p[1], a[2] + p[2]]);
 diff --git a/crates/ui-egui/src/dialogs.rs b/crates/ui-egui/src/dialogs.rs
 index ca259f3..ab2fa0f 100644
 --- a/crates/ui-egui/src/dialogs.rs
@@ -401,7 +466,7 @@ index 1fe8261..d70c66c 100644
          close = true;
      }
 diff --git a/crates/ui-egui/src/pick.rs b/crates/ui-egui/src/pick.rs
-index a0b82e5..04940fd 100644
+index a0b82e5..f0abd91 100644
 --- a/crates/ui-egui/src/pick.rs
 +++ b/crates/ui-egui/src/pick.rs
 @@ -101,6 +101,31 @@ pub fn ask(
@@ -418,7 +483,7 @@ index a0b82e5..04940fd 100644
 +                return Err("Return to the original library and choose the file again.".into());
 +            }
 +            params["path"] = json!(name);
-+            params["gpx"] = Value::String(String::from_utf8(bytes).map_err(|_| "Choose a UTF-8 GPX file.")?);
++            params["gpx"] = Value::String(String::from_utf8_lossy(&bytes).into_owned());
 +            app.run("photo.tagFromTracklog", params).map(|_| ())
 +        });
 +        return Picked::Later;
