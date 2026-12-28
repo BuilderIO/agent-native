@@ -1,0 +1,18 @@
+diff --git a/crates/ui-egui/src/app/clipboard.rs b/crates/ui-egui/src/app/clipboard.rs
+index 7e1cfa2..9686784 100644
+--- a/crates/ui-egui/src/app/clipboard.rs
++++ b/crates/ui-egui/src/app/clipboard.rs
+@@ -86,6 +86,13 @@ impl SheetApp {
+     /// the text that was there when GridCraft last copied without publishing, GridCraft's own
+     /// clipboard is pasted.
+     pub fn paste_from_clipboard(&mut self) {
++        // The web host receives external data only with a browser paste event.
++        // Keep menu paste for the sheet's own copied or cut cells.
++        #[cfg(target_arch = "wasm32")]
++        if self.services.paste_text.is_none() && self.services.paste_image.is_none() && self.session.clipboard.is_none() {
++            self.toast = Some(("Paste with Cmd+V on Mac or Ctrl+V.".into(), crate::now_ms()));
++            return;
++        }
+         match self.system_clipboard_text() {
+             Some(text) if self.session.clipboard.is_none() || self.clipboard_text_at_copy.as_ref() != Some(&text) => self.paste_external(text),
+             Some(_) => self.run_or_alert("edit.paste", json!({})),

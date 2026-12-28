@@ -508,7 +508,8 @@ export default {
   bookingLinks: {
     add: "أضف",
     availability: "التوفر",
-    availabilityDescription: "عيّن ساعات توفرك للحجوزات.",
+    availabilityDescription:
+      "تتحقق الحجوزات من التقويم الأساسي لكل حساب Google مرتبط. لا تمنع التقويمات الثانوية والمشتركة حجز المواعيد.",
     availabilitySaved: "تم حفظ التوفر",
     availabilitySaveFailed: "فشل في حفظ التوفر",
     availabilityUnavailable:

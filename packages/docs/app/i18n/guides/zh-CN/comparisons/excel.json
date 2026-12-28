@@ -721,8 +721,8 @@
       "t": "五款都有 SUMIFS、COUNTIFS 和 AVERAGEIFS。我们在 GenOffice Sheets 里用两个条件试过，结果都对。"
     },
     "cmp:excel:row:csv.note": {
-      "h": "909364822aad",
-      "t": "Excel、LibreOffice Calc、GridCraft 和 GenOffice Sheets 都能把 CSV 文件打开成可编辑的列。GridCraft 和 GenOffice Sheets 猜分隔符和文本编码，不让你选，所以不寻常的文件可能导进来就是错的。在 Univer Sheets 里，我们在“商店”版菜单里没找到打开 CSV 的命令。我们用商店版 1.6.3 的源代码在本地构建了应用。把 CSV 文件拖放到工作表上后，工作表没有变化。"
+      "h": "c2ffa1c2507c",
+      "t": "Excel、LibreOffice Calc、GridCraft 和 GenOffice Sheets 都能把 CSV 文件打开成可编辑的列。GridCraft 和 GenOffice Sheets 猜分隔符和文本编码，不让你选，所以不寻常的文件可能导进来就是错的。在 Univer Sheets 里，我们在Agent-Native 版菜单里没找到打开 CSV 的命令。我们用Agent-Native 版 1.6.3 的源代码在本地构建了应用。把 CSV 文件拖放到工作表上后，工作表没有变化。"
     },
     "cmp:excel:row:pivottables.note": {
       "h": "0d8c56dcb2d4",
@@ -737,8 +737,8 @@
       "t": "Excel、GridCraft 和 GenOffice Sheets 都能给表格加合计行。LibreOffice Calc 可以标记一个，但公式要你自己写。在表格正下方输入新行，在四款免费应用里都不会让表格变大。Univer Sheets 带筛选按钮做表格，没有合计行。"
     },
     "cmp:excel:row:split-column.note": {
-      "h": "f8d299f3e202",
-      "t": "一条命令可以在除 Univer Sheets 以外的每个应用中把全名拆成两列。我们在 Store 版菜单中没有找到拆分命令。免费的 Split rows mod 把列表拆成行，不是列。在 Univer 免费网页版中，TEXTSPLIT 公式把名字拆进两个单元格，但我们还没有在 Store 版中确认这一点。"
+      "h": "01bf28715701",
+      "t": "一条命令可以在除 Univer Sheets 以外的每个应用中把全名拆成两列。我们在Agent-Native 版菜单中没有找到拆分命令。免费的 Split rows mod 把列表拆成行，不是列。在 Univer 免费网页版中，TEXTSPLIT 公式把名字拆进两个单元格，但我们还没有在Agent-Native 版中确认这一点。"
     },
     "cmp:excel:row:dropdowns.note": {
       "h": "aab0326bcf10",

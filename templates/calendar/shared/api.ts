@@ -334,6 +334,7 @@ export interface Booking {
   meetingLinkPending?: boolean;
   googleEventId?: string;
   cancelToken?: string;
+  confirmationEmailSent?: boolean;
   zoomNeedsReview?: boolean;
   zoomCancellationNeedsReview?: boolean;
   status: "confirmed" | "cancelled";

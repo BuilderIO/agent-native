@@ -73,8 +73,8 @@ async function sendBestEffort(
 ): Promise<boolean> {
   if (!(await isEmailConfigured())) return false;
   try {
-    await sendEmail(args);
-    return true;
+    const result = await sendEmail(args);
+    return result.status === "sent" && result.provider !== "dev";
   } catch (error) {
     console.warn(`[calendar booking email] failed to send ${label}:`, error);
     return false;
@@ -275,8 +275,9 @@ export async function sendBookingConfirmationEmails({
   const attendee = stripCrlf(booking.email);
   const attendeeName = stripCrlf(booking.name) || "there";
 
+  let attendeeSent = false;
   for (const [index, recipient] of bookingAttendeeEmails(booking).entries()) {
-    await sendBestEffort(
+    const sent = await sendBestEffort(
       index === 0 ? "attendee confirmation" : "additional guest confirmation",
       {
         to: recipient,
@@ -292,6 +293,7 @@ export async function sendBookingConfirmationEmails({
         templateId: CALENDAR_BOOKING_CONFIRMED_EMAIL_ID,
       },
     );
+    if (recipient === attendee) attendeeSent = sent;
   }
 
   await sendBestEffort("host notification", {
@@ -308,6 +310,7 @@ export async function sendBookingConfirmationEmails({
     replyTo: attendee,
     templateId: CALENDAR_BOOKING_RECEIVED_EMAIL_ID,
   });
+  return attendeeSent;
 }
 
 export async function sendBookingCancellationEmails({

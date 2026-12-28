@@ -518,7 +518,7 @@ export default {
     add: "Hinzufügen",
     availability: "Verfügbarkeit",
     availabilityDescription:
-      "Lege deine verfügbaren Zeiten für Buchungen fest.",
+      "Für Buchungen wird der Hauptkalender jedes verbundenen Google-Kontos geprüft. Weitere und freigegebene Kalender blockieren keine Zeiten.",
     availabilitySaved: "Verfügbarkeit gespeichert",
     availabilitySaveFailed: "Verfügbarkeit konnte nicht gespeichert werden",
     availabilityUnavailable:
