@@ -18,7 +18,6 @@ editor under the MIT License while retaining upstream `LICENSE-MIT`,
 - Base patches:
   - `001-hidden-unsaved-presentation-notice.patch`
   - `002-confirm-desktop-presentation-saves.patch`
-  - `003-vector-pdf-export.patch`
 
 ## What `001-hidden-unsaved-presentation-notice.patch` changes
 
@@ -53,11 +52,3 @@ editor under the MIT License while retaining upstream `LICENSE-MIT`,
   A save window can stay open without a time limit. Closing the presentation
   drops its pending requests. Exports, ordinary browser downloads and saves to
   a hosting page keep their existing behavior.
-
-## What `003-vector-pdf-export.patch` changes
-
-- Draws PDF slide pages natively as vector paths, gradients, strokes, tables, charts, ink, and real embedded-font text (`crates/render/src/canvas.rs`, `crates/pdf/src/vector.rs`) instead of rasterizing two 200-DPI full-slide RGBA bitmaps and DEFLATE-compressing them on every page.
-- Embeds standard unadjusted JPEG, PNG, WebP, and GIF pictures directly (`DCTDecode` passthrough for JPEGs) and deduplicates reused media (such as master logos and repeated photos) once per presentation.
-- Preserves full requested export DPI (default 200 DPI, no silent DPI reduction) by rasterizing only pixel-only elements (outer/inner shadows, glows, soft edges, reflections, 3-D shading, fill overlays, pattern fills anchored to the slide grid, rectangle/shape path gradients, color emoji, WordArt warps, tiled/adjusted pictures, and text shadows/glows) into tight local bounding boxes.
-- Skips redundant HarfRust text layout when collecting slide hyperlinks for shapes without text links (`place_links_with`), preserves `textLayer: false` (vector glyph outlines with zero `/Font` entries), preserves `vector: false` for explicit whole-slide raster export, and keeps Notes pages, Handouts (1/2/3/4/6/9), bookmarks, and unembeddable-font error reporting intact.
-- Adds unit tests in `crates/pdf/src/tests.rs` covering native vector pages, JPEG passthrough/deduplication, and full-DPI tight local effect rasters.
