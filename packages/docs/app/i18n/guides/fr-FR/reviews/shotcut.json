@@ -121,8 +121,8 @@
       "t": "feuille de route"
     },
     "rev:shotcut:method[1][6]": {
-      "h": "111310c76948",
-      "t": ". Cela comprend les sous-titres, l’atténuation automatique de la musique, l’Audio Mixing Assistant, Reframe et la liste des coupes. Nous n’avons exécuté aucun de ces outils. Nous avons lancé Motion Tracker sur un clip, sans y associer de texte."
+      "h": "33498b70e546",
+      "t": ". Cela inclut la transcription automatique, le ducking automatique, Audio Mixing Assistant, Reframe et la liste des coupes, dont nous n’avons exécuté aucun nous-mêmes. Nous avons exécuté Motion Tracker sur un plan, sans y attacher de texte. Dans Shotcut 26.11.15 pour Mac, nous avons importé un fichier SRT UTF-8 avec la tête de lecture à 10 secondes dans un projet à 30 fps. Les sous-titres exportés ont conservé leurs accents, leur ponctuation, leurs retours à la ligne et leurs durées. Chaque heure de début et de fin s’est décalée de 10 secondes vers l’avant. Les sous-titres étaient toujours là après avoir quitté Shotcut et rouvert le projet."
     },
     "rev:shotcut:method[2][0]": {
       "h": "00a4cfb6d8ee",
@@ -437,8 +437,8 @@
       "t": "Les deux applications ont des indicateurs de niveau sonore. Nous n’avons mesuré le mixage dans aucune des deux."
     },
     "rev:shotcut:note:srt": {
-      "h": "0f30b70d8905",
-      "t": "Nous avons importé et exporté des fichiers SRT dans Premiere Pro. Shotcut les prend aussi en charge, mais nous n’en avons pas essayé dans ce logiciel."
+      "h": "7e95cc059ad5",
+      "t": "Nous avons importé et exporté des fichiers SRT dans les deux éditeurs. Shotcut a conservé le texte, les retours à la ligne et les durées, mais chaque sous-titre a commencé 10 secondes plus tard dans notre export."
     },
     "orig:premiere-pro:plans": {
       "h": "f4c5c7565026",
