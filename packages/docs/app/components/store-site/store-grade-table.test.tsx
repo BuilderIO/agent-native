@@ -2064,6 +2064,9 @@ it("pins every generated separate-tests note across comparisons and reviews and 
     // oracle-change: Vikunja now uses the network trial against Todoist.
     todoist:
       "Speed grades here come from two separate tests, so they can’t all be compared with each other. Vikunja appears in both tests; its grade comes from the one with Todoist.",
+    // oracle-change: three desktop apps were timed against Google Docs on a Mac.
+    "google-docs":
+      "Speed grades here come from two separate tests, so they can’t all be compared with each other. Google Docs appears in both tests; its grade comes from the one with WordCraft.",
     // oracle-change: Univer Sheets was retimed against GridCraft on a Mac.
     "google-sheets":
       "Speed grades here come from separate tests. GridCraft ran the same jobs against Google Sheets and against Univer Sheets on a Mac, and we used it to put Univer Sheets on Google Sheets’ scale. GridCraft and LibreOffice Calc keep their Mac grades from the Excel comparison.",

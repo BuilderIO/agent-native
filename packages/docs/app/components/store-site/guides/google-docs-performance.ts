@@ -11,7 +11,7 @@ export const googleDocsTrial: Trial = {
     "Three rounds for replacing and downloading and five for undoing · Mac · December 27, 2026",
   gradeNotes: {
     "Google Docs":
-      "We timed Google Docs against WordCraft in Chrome on replacing a word 3,599 times, undoing it and downloading a Word file. Google Docs worked online and WordCraft ran on the Mac. The other grades here come from our Word tests, so they can’t be compared directly with this one.",
+      "We timed Google Docs against WordCraft in Chrome on replacing a word 3,599 times, undoing it and downloading a Word file. Google Docs worked online and WordCraft ran on the Mac.",
     WordCraft:
       "WordCraft earned an A in this test against Google Docs. The table shows its grade from our test with Microsoft Word.",
   },
@@ -58,6 +58,104 @@ export const googleDocsTrial: Trial = {
         {
           task: "Download a Word file",
           ms: [680, 694, 718],
+          rounds: [1, 2, 3],
+        },
+      ],
+    },
+  ],
+};
+
+export const googleDocsDesktopTrial: Trial = {
+  graded: true,
+  apart: true,
+  fullGroup: true,
+  platform: "mac",
+  metric: "Replacing, undoing and saving in Google Docs and three desktop apps",
+  scope: "Median of three rounds per job · Mac · December 27, 2026",
+  summary:
+    "**LibreOffice Writer replaced a word 3,599 times in under a fifth of a second.** GenOffice Docs took about 3 seconds, ONLYOFFICE 12 and Google Docs 14. Undo took 2 to 3 seconds in the three desktop apps and about 7 in Google Docs.",
+  method:
+    "On December 27, 2026, we timed Google Docs in Chrome, LibreOffice Writer 26.8.4.1, ONLYOFFICE 10.0.0 and GenOffice Docs 0.14.1121 on one Mac with an M4 chip and 16 GB of memory. All four opened the same Word file, with 3,600 short paragraphs and about 116,000 words. Google Docs worked online. We replaced “glacier” with “icefield”, undid it and saved a Word file of the replaced text. Replacing started with the click on Replace All and undo with the keyboard shortcut. Both ended at the last large change on screen, followed by ten quiet seconds that aren’t in the time. Saving started with the click and ended when the whole file was on disk. We checked the words in all 24 saved files. The apps went in that order in rounds 1 and 3, and in reverse in round 2. Each job uses the middle time.",
+  source:
+    "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/google-docs-desktop/README.md",
+  images: [],
+  runs: [
+    {
+      app: "Google Docs",
+      tasks: [
+        {
+          task: "Replace 3,599 matches",
+          ms: [14340, 14286, 14437],
+          rounds: [1, 2, 3],
+        },
+        {
+          task: "Undo 3,599 replacements",
+          ms: [6515, 6619, 6658],
+          rounds: [1, 2, 3],
+        },
+        {
+          task: "Save a Word file",
+          ms: [1644, 1737, 3721],
+          rounds: [1, 2, 3],
+        },
+      ],
+    },
+    {
+      app: "LibreOffice Writer",
+      tasks: [
+        {
+          task: "Replace 3,599 matches",
+          ms: [190, 180, 187],
+          rounds: [1, 2, 3],
+        },
+        {
+          task: "Undo 3,599 replacements",
+          ms: [1871, 1874, 1869],
+          rounds: [1, 2, 3],
+        },
+        {
+          task: "Save a Word file",
+          ms: [472, 491, 472],
+          rounds: [1, 2, 3],
+        },
+      ],
+    },
+    {
+      app: "ONLYOFFICE Document Editor",
+      tasks: [
+        {
+          task: "Replace 3,599 matches",
+          ms: [12197, 11526, 11623],
+          rounds: [1, 2, 3],
+        },
+        {
+          task: "Undo 3,599 replacements",
+          ms: [3409, 3315, 3406],
+          rounds: [1, 2, 3],
+        },
+        {
+          task: "Save a Word file",
+          ms: [941, 948, 953],
+          rounds: [1, 2, 3],
+        },
+      ],
+    },
+    {
+      app: "GenOffice Docs",
+      tasks: [
+        {
+          task: "Replace 3,599 matches",
+          ms: [2546, 2556, 2551],
+          rounds: [1, 2, 3],
+        },
+        {
+          task: "Undo 3,599 replacements",
+          ms: [2173, 2189, 2188],
+          rounds: [1, 2, 3],
+        },
+        {
+          task: "Save a Word file",
+          ms: [373, 365, 368],
           rounds: [1, 2, 3],
         },
       ],
