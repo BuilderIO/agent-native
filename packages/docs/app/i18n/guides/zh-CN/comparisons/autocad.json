@@ -685,8 +685,8 @@
       "t": "CADCraft 缺少 AutoCAD 的 Trace 工具，那个工具能在不改原图的情况下标注图纸。LibreCAD 和 QCAD Community 也缺少。在单独图层上标注仍然改了图纸。"
     },
     "cmp:autocad:row:linked-tables.note": {
-      "h": "78c1f9a19d47",
-      "t": "我们修改了关联的 Excel 数据后，AutoCAD 更新了图中的表格。CADCraft 桌面应用可以链接 CSV 文件，但无法链接 Excel 区域，也无法将更改写回文件。LibreCAD 可以从文本文件导入点，QCAD Community 可以根据 CSV 绘图。我们没有找到在这两款应用中将表格与文件保持链接的方法。"
+      "h": "6175eb73ad51",
+      "t": "刷新链接后，AutoCAD 图纸中的表格显示了 Excel 的新值。CADCraft 桌面应用可以链接 CSV 文件，但无法链接 Excel 区域，也无法将更改写回文件。LibreCAD 可以从文本文件导入点，QCAD Community 可以根据 CSV 绘图。我们没有找到在这两款应用中将表格与文件保持链接的方法。"
     },
     "cmp:autocad:row:geometric-constraints.note": {
       "h": "0a58faed190b",

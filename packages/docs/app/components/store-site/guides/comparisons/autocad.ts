@@ -278,7 +278,7 @@ export const autocad: GuideData = {
         id: "linked-tables",
         name: "Linked tables",
         values: ["verified", "partial", "missing", "missing"],
-        note: "AutoCAD updated the table in our drawing when we changed the linked Excel data. CADCraft’s desktop app links CSV files. It can’t link an Excel range or write changes back. LibreCAD can import points from a text file and QCAD Community can draw from a CSV. We found no way to keep a table linked to the file in either.",
+        note: "The table in our AutoCAD drawing showed the new Excel values after we refreshed the link. CADCraft’s desktop app links CSV files. It can’t link an Excel range or write changes back. LibreCAD can import points from a text file and QCAD Community can draw from a CSV. We found no way to keep a table linked to the file in either.",
         sources: [
           "https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-Core/files/GUID-3A038CCF-A659-4E8A-AE6E-1D88D00D3A23.htm",
           "https://github.com/storytold/cadcraft/blob/v0.22.1/docs/gaps.md",

@@ -685,8 +685,8 @@
       "t": "O CADCraft não tem a ferramenta Trace do AutoCAD para marcar um desenho sem mudar o original. LibreCAD e QCAD Community também não têm. Marcar em uma camada separada ainda muda o desenho."
     },
     "cmp:autocad:row:linked-tables.note": {
-      "h": "78c1f9a19d47",
-      "t": "O AutoCAD atualizou a tabela do desenho quando alteramos os dados vinculados do Excel. O aplicativo para desktop do CADCraft vincula arquivos CSV. Não consegue vincular um intervalo do Excel nem gravar as alterações de volta. LibreCAD pode importar pontos de um arquivo de texto, e QCAD Community pode desenhar a partir de um CSV. Não encontramos uma forma de manter uma tabela vinculada ao arquivo em nenhum dos dois."
+      "h": "6175eb73ad51",
+      "t": "Depois de atualizarmos o vínculo, a tabela do desenho no AutoCAD mostrou os novos valores do Excel. O aplicativo para desktop do CADCraft vincula arquivos CSV. Não consegue vincular um intervalo do Excel nem gravar as alterações de volta. LibreCAD pode importar pontos de um arquivo de texto, e QCAD Community pode desenhar a partir de um CSV. Não encontramos uma forma de manter uma tabela vinculada ao arquivo em nenhum dos dois."
     },
     "cmp:autocad:row:geometric-constraints.note": {
       "h": "0a58faed190b",
