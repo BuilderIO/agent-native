@@ -76,7 +76,7 @@ export function ModCliSection() {
     install: `npx an-mod@latest ${repo === "t3" ? "t3-code" : repo} ${id}`,
     skill: `/an-mod ${repo === "t3" ? "t3-code" : repo} ${id}`,
   }));
-  const active = slides[step];
+  const active = slides.at(step);
   if (!active) return null;
   const pause = () => setCopies((count) => count + 1);
   const label =
