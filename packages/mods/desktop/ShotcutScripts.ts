@@ -144,6 +144,8 @@ export class Project {
     // Media paths are relative to the project's own folder. Never the root
     // written in the file, which could point anywhere.
     probe.set("root", folder);
+    // Shotcut names its source bin as what to play; measure the timeline.
+    delete probe.attrs.producer;
     if (voice) {
       const silent = new Set(this.tracks.filter((_, i) => !voice.has(i)).map((t) => t.reference.get("producer")));
       for (const reference of this.timeline(probe).all("track"))
@@ -261,6 +263,9 @@ export class Project {
     if (this.sequence.get("out") !== undefined) this.sequence.set("out", last);
     const background = this.byId.get("background");
     for (const entry of background?.all("entry") ?? []) entry.set("out", last);
+    const black = this.byId.get("black");
+    if (black?.get("out") !== undefined) black.set("out", last);
+    if (black) setProp(black, "length", this.clock.text(total));
   }
 
   newIdentity() {}
@@ -276,7 +281,8 @@ export class Project {
         // A transition shows two sources of its own.
         const sources = source.tag === "tractor" ? source.all("track").map((t) => this.byId.get(t.get("producer"))) : [source];
         for (const producer of sources) {
-          if (!producer || seen.has(producer)) continue;
+          // A sound file on a video track has no picture to frame.
+          if (!producer || seen.has(producer) || prop(producer, "video_index") === "-1") continue;
           seen.add(producer);
           yield { entry, producer, start };
         }

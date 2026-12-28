@@ -52,10 +52,7 @@ function tools(folder: string, silence = "4\nsilence_end: 7") {
     '#!/bin/sh\nfor a in "$@"; do case "$a" in avformat:*) head -c 4096 /dev/zero > "${a#avformat:}";; esac; done\n',
   );
   const ffmpeg = join(folder, "ffmpeg");
-  writeFileSync(
-    ffmpeg,
-    `#!/bin/sh\necho "silence_start: ${silence}" >&2\n`,
-  );
+  writeFileSync(ffmpeg, `#!/bin/sh\necho "silence_start: ${silence}" >&2\n`);
   chmodSync(melt, 0o700);
   chmodSync(ffmpeg, 0o700);
   return ["--melt", melt, "--ffmpeg", ffmpeg];
@@ -157,7 +154,10 @@ test("it refuses subtitles, locked tracks and other files", async () => {
   const args = tools(work);
   writeFileSync(
     source,
-    project("", `<filter id="s">${prop("mlt_service", "subtitle_feed")}</filter>`),
+    project(
+      "",
+      `<filter id="s">${prop("mlt_service", "subtitle_feed")}</filter>`,
+    ),
   );
   assert.throws(() => script(cut, [source, ...args]));
   writeFileSync(

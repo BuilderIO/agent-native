@@ -329,7 +329,8 @@ function sourceSize(producer) {
   const den = Number(prop(producer, "meta.media.sample_aspect_den"));
   if (num && den) width *= num / den;
   const index = prop(producer, "video_index") ?? "0";
-  if (["90", "270", "-90"].includes(prop(producer, "meta.attr." + index + ".stream.rotate.markup")))
+  const turned = prop(producer, "meta.attr." + index + ".stream.rotate.markup") ?? prop(producer, "meta.media." + index + ".codec.rotate");
+  if (["90", "270", "-90"].includes(turned))
     [width, height] = [height, width];
   return [width, height];
 }

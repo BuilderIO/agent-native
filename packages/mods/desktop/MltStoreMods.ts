@@ -40,17 +40,19 @@ export interface MltEditor {
 
 // Each mod owns its folder, so removing one never affects the other.
 const managedFor = (editor: MltEditor) =>
-  [
-    [CUT_PAUSES_MOD_ID, "cut_pauses.mjs", cutPausesJs(editor.projectFile)],
+  (
     [
-      VERTICAL_COPY_MOD_ID,
-      "vertical_copy.mjs",
-      verticalCopyJs(editor.projectFile),
-    ],
-  ].map(([id, script, source]) => ({
-    id: id!,
+      [CUT_PAUSES_MOD_ID, "cut_pauses.mjs", cutPausesJs(editor.projectFile)],
+      [
+        VERTICAL_COPY_MOD_ID,
+        "vertical_copy.mjs",
+        verticalCopyJs(editor.projectFile),
+      ],
+    ] as const
+  ).map(([id, script, source]) => ({
+    id,
     files: [
-      [script!, source!],
+      [script, source],
       [editor.projectFile, editor.projectSource],
       ["mlt.mjs", MLT_JS],
     ] as const,
@@ -86,10 +88,7 @@ export async function syncMltMods(
   for (const mod of managedFor(editor)) {
     const installed = managedKeys[mod.id] !== undefined;
     if (!enabled.has(mod.id) && !installed) continue;
-    await privateDirectory(
-      NodePath.join(profile, "AgentNative"),
-      editor.name,
-    );
+    await privateDirectory(NodePath.join(profile, "AgentNative"), editor.name);
     const folder = NodePath.join(profile, "AgentNative", mod.id);
     await privateDirectory(folder, editor.name);
     const previous = managedKeys[mod.id]?.value as
@@ -170,7 +169,10 @@ type ProfileParts = Pick<
   "guardWhileRunning" | "mods" | "editableRelativeDir" | "editableFiles"
 > &
   Required<
-    Pick<NativeExternalManifest, "syncProfile" | "cleanupProfile" | "buildLaunch">
+    Pick<
+      NativeExternalManifest,
+      "syncProfile" | "cleanupProfile" | "buildLaunch"
+    >
   >;
 
 // Everything the two editors' manifests do the same way.
