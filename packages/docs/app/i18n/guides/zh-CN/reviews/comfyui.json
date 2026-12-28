@@ -97,8 +97,8 @@
       "t": "ComfyUI 的调整尺寸步骤与缩小后的蝴蝶照片并排显示"
     },
     "rev:comfyui:perf": {
-      "h": "b6f219792521",
-      "t": "**在 16 GB 的 Mac 上，两个应用中每张图片至少预留一分钟。**InvokeAI 在启动后的第一张图片上稍快，而编辑现有图片在两个应用中耗时大致相同。"
+      "h": "ed718ef2f046",
+      "t": "与 16 GB Mac 上的 ComfyUI 相比，Midjourney 完成全部三项图片任务都快得多。"
     },
     "rev:comfyui:method[0][0]": {
       "h": "d6e2ecdb1236",
@@ -109,8 +109,8 @@
       "t": "我们查看了两款应用的文档，也阅读了用户的亲身体验。Get 会安装经过修改的 ComfyUI 0.49.0 副本，我们没有测试这个副本。"
     },
     "rev:comfyui:method[2][0]": {
-      "h": "3e69455ed116",
-      "t": "我们没有购买 Midjourney 套餐，也没有测试两款应用遵循提示词或参考图片的准确程度。"
+      "h": "95f82dfacd40",
+      "t": "我们仅在速度测试中使用了 Midjourney Basic 套餐。我们没有测试两款应用遵循提示词或参考图片的准确程度。"
     },
     "rev:comfyui:cred[0].text": {
       "h": "227230db2e38",
@@ -141,8 +141,8 @@
       "t": "您可以在 ComfyUI 中编辑 Midjourney 下载的成品，但需要自己搭建步骤，并提供这些步骤所用的 AI 模型。"
     },
     "rev:comfyui:compat.table.caption": {
-      "h": "ef3fd52a1e33",
-      "t": "我们尚未在此处提供的版本中尝试这些文件选项，也没有购买 Midjourney 套餐。"
+      "h": "779ceabd7811",
+      "t": "我们没有在此处提供的版本或 Midjourney 中尝试这些文件选项。"
     },
     "rev:comfyui:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -305,20 +305,20 @@
       "t": "Chikorita"
     },
     "orig:midjourney:perf.summary": {
-      "h": "76e28c65c12a",
-      "t": "**在像我们这样的 Mac 上，使用任一应用，每张图片都至少预留一分钟。**InvokeAI 比 ComfyUI 约早 13 秒生成第一张图片，但在两款应用中编辑已有图片所需的时间差不多。\n\n我们计时的是图像生成和编辑，而不是控件的响应速度。对比不包括 Midjourney，也不包括 Get 安装的修改版 ComfyUI。"
+      "h": "ed718ef2f046",
+      "t": "与 16 GB Mac 上的 ComfyUI 相比，Midjourney 完成全部三项图片任务都快得多。"
     },
     "orig:midjourney:perf.scope": {
-      "h": "694dea681fb9",
-      "t": "三项任务各运行三轮的中位用时 · 2026 年 12 月 25 日"
+      "h": "c7bbff7041ca",
+      "t": "三项任务各运行三轮的中位用时 · 2026 年 12 月 27 日"
     },
     "orig:midjourney:perf.method": {
-      "h": "fe56da5b6f44",
-      "t": "我们于 2026 年 12 月 25 日在同一台 Mac mini（M4，10 核，16 GB 内存，macOS 26.6.2）上测试了 InvokeAI 7.0.1 和 ComfyUI。ComfyUI 使用的是其开发者于 2026 年 12 月 16 日公开发布的代码，该版本标记为 0.49.0，而不是 Get 按钮安装的修改版。两款应用使用相同的模型文件（Juggernaut XL v9）、提示词、1024 x 1024 尺寸，以及每张新图片 20 步的设置。两款应用编辑图片时都用了 12 步。我们直接向每款应用发送请求。InvokeAI 生成第一张图片用了 95 秒，之后生成另外四张约用了 6½ 分钟；ComfyUI 则用了 6¾ 分钟。两款应用编辑一张图片都约需一分钟。每款应用轮流完成每项任务三次，取中间值作为结果。每款应用每轮的耗时差异都不超过 2%。每款应用每项任务获得十分之一秒的时间评分，不扣分。"
+      "h": "6d9cf454bac7",
+      "t": "2026 年 12 月 27 日，我们测量了使用每月 Basic 套餐的 Midjourney 网站（V7、Fast 模式、正方形、Standard、关闭个性化），以及在一台 16 GB 内存的 M4 Mac 上运行 SDXL Base 1.0 的 ComfyUI 0.50.0。ComfyUI 在这台 Mac 上完成运算，Midjourney 则通过我们的网络连接在自己的服务器上运行。每项任务是一次生成四张图片的请求，各运行三次。从发出请求计时到四张成图全部显示且进度标记消失，排队等待也计算在内。ComfyUI 的图片为 1024 × 1024。编写提示词、选择 Remix、涂抹蒙版和载入步骤都在开始计时前完成。两款应用修改图片局部的方式不同。Midjourney 用 Remix Strong 按新提示词重做图片，ComfyUI 则重绘我们涂抹过的区域。Midjourney 从屏幕上首次显示已收到请求时开始计时，ComfyUI 从点击 Run 时开始。在 Midjourney 的一次修改中，最后一张图片先出现在侧边缩略图栏，之后我们才能看到四张原尺寸图片，我们采用了较早的那个时刻。"
     },
     "orig:midjourney:perf.limits": {
-      "h": "a6b22cd56b5d",
-      "t": "第一张图片的计时从发送请求开始，到成图保存到磁盘为止，其中包括加载模型的时间。打开应用不计时。“另外四张图片”指连续生成四张新图片，直到最后一个文件完成。“修改图片”指为指定图片生成一个新版本，计时到文件完成为止。两款应用修改时使用了相同的输入图片。两款应用生成的图片并不完全相同，但设置相同。我们没有评估图片的观感。InvokeAI 工作时总会显示小预览，因此我们在 ComfyUI 中也开启了同类预览。每次开始前，我们都会完整读取一次模型文件，因此任何一款应用都不会因另一款此前读过该文件而占优。每张图片都使用新的随机种子，因此两款应用都无法复用之前生成的图片。提示词相同，并且保留了每款应用默认的复用先前步骤设置。ComfyUI 的日志显示它复用了已读取的提示词。InvokeAI 的记录没有说明是否复用了提示词。测试期间，InvokeAI 窗口保持打开，ComfyUI 则在没有窗口的情况下运行。我们没有测量这会带来多大影响。其他设置都保留为各应用的默认值。InvokeAI 以单用户模式运行，无需账号。"
+      "h": "1a12ba2c6f6d",
+      "t": "这里测量的是时间，不是图片质量或操作响应。换一台电脑，ComfyUI 的时间会不同。"
     },
     "orig:midjourney:perf.evidence": {
       "h": "807d499e54d6",
@@ -339,14 +339,6 @@
     "gr:reviews/comfyui:Midjourney:Compatibility.st": {
       "h": "51e3a01219f2",
       "t": "未经测试"
-    },
-    "gr:reviews/comfyui:Midjourney:Performance.s": {
-      "h": "db9b34e49aca",
-      "t": "Midjourney 在自己的服务器上生成图片，而 ComfyUI 通常使用您的电脑，因此计时结果主要反映的是设备差异。"
-    },
-    "gr:reviews/comfyui:Midjourney:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "暂时无法测试"
     },
     "rev:comfyui:story:boxes.b[2].t[1]": {
       "h": "d54081f1225f",
