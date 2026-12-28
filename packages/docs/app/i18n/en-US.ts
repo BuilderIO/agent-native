@@ -160,6 +160,8 @@ const enUS = {
     comfyResizeAlt: "ComfyUI’s resize step beside the smaller butterfly photo",
     comfyResizeCaption:
       "ComfyUI resizes a butterfly photo and shows the result. No model is used.",
+    t3PromoAlt:
+      "T3 Code adds a test to the trail-log project, runs the tests and shows all four passing.",
     figcraftPromoAlt:
       "In FigCraft, the lighthouse photo expands across the Pacific Light layout, then its corners are rounded.",
     opencodePromoAlt:

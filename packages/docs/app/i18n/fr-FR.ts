@@ -163,6 +163,8 @@ const frFR = {
       "L’étape de redimensionnement dans ComfyUI à côté de la photo du papillon en plus petit",
     comfyResizeCaption:
       "ComfyUI redimensionne une photo de papillon et affiche le résultat. Aucun modèle n’est utilisé.",
+    t3PromoAlt:
+      "T3 Code ajoute un test au projet trail-log, lance les tests et montre que les quatre ont réussi.",
     figcraftPromoAlt:
       "Dans FigCraft, la photo du phare s’étend sur la mise en page Pacific Light, puis ses coins sont arrondis.",
     opencodePromoAlt:

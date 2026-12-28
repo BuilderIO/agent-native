@@ -150,6 +150,8 @@ const koKR = {
     comfyResizeAlt: "ComfyUI의 크기 조절 단계 옆에 표시된 나비 사진의 축소본",
     comfyResizeCaption:
       "ComfyUI가 나비 사진의 크기를 조절하고 결과를 보여 줍니다. 모델은 사용하지 않습니다.",
+    t3PromoAlt:
+      "T3 Code가 trail-log 프로젝트에 테스트를 추가하고 테스트를 실행한 뒤 네 개 모두 통과한 결과를 보여 줍니다.",
     figcraftPromoAlt:
       "FigCraft에서 등대 사진이 Pacific Light 레이아웃 전체로 확장된 뒤 모서리가 둥글어지는 모습.",
     opencodePromoAlt:

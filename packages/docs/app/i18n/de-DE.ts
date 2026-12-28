@@ -160,6 +160,8 @@ const deDE = {
       "Der Schritt zum Skalieren in ComfyUI neben dem verkleinerten Schmetterlingsfoto",
     comfyResizeCaption:
       "ComfyUI verkleinert ein Schmetterlingsfoto und zeigt das Ergebnis an. Dabei wird kein Modell verwendet.",
+    t3PromoAlt:
+      "T3 Code fügt dem Projekt trail-log einen Test hinzu, führt die Tests aus und zeigt, dass alle vier bestanden sind.",
     figcraftPromoAlt:
       "In FigCraft dehnt sich das Leuchtturmfoto über das Pacific-Light-Layout aus, anschließend werden seine Ecken abgerundet.",
     opencodePromoAlt:

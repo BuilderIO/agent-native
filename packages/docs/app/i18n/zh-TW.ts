@@ -120,6 +120,8 @@ const messages = {
     comfyResizeAlt: "ComfyUI 的尺寸調整步驟和旁邊縮小後的蝴蝶照片",
     comfyResizeCaption:
       "ComfyUI 調整一張蝴蝶照片的大小並顯示結果。這個過程沒有使用模型。",
+    t3PromoAlt:
+      "T3 Code 為 trail-log 專案新增一項測試，執行測試後顯示四項全部通過。",
     figcraftPromoAlt:
       "在 FigCraft 中，燈塔照片延展至整個 Pacific Light 版面配置，接著將其角落改為圓角。",
     opencodePromoAlt:

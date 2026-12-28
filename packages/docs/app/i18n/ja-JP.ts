@@ -152,6 +152,8 @@ const jaJP = {
       "ComfyUI のサイズ変更ステップと、その横に表示された縮小後の蝶の写真",
     comfyResizeCaption:
       "ComfyUI で蝶の写真のサイズを変更し、結果を表示しています。モデルは使用していません。",
+    t3PromoAlt:
+      "T3 Code が trail-log プロジェクトにテストを追加して実行し、4 件すべてが合格したことを示しています。",
     figcraftPromoAlt:
       "FigCraft で灯台の写真が Pacific Light レイアウト全体に広がり、続いて角が丸められる様子。",
     opencodePromoAlt:

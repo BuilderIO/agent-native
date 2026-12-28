@@ -135,6 +135,8 @@ const hiIN = {
     comfyResizeAlt: "ComfyUI में आकार बदलने के विकल्प के बगल में तितली की छोटी तस्वीर",
     comfyResizeCaption:
       "ComfyUI तितली की फ़ोटो का आकार बदलकर नतीजा दिखाता है। इसमें किसी मॉडल का इस्तेमाल नहीं होता।",
+    t3PromoAlt:
+      "T3 Code, trail-log प्रोजेक्ट में एक टेस्ट जोड़ता है, सभी टेस्ट चलाता है और दिखाता है कि चारों पास हो गए हैं।",
     figcraftPromoAlt:
       "FigCraft में लाइटहाउस फ़ोटो Pacific Light लेआउट में फैलती है और फिर उसके कोने गोल किए जाते हैं।",
     opencodePromoAlt:

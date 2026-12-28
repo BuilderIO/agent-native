@@ -122,6 +122,8 @@ const zhCN = {
     comfyResizeAlt: "ComfyUI 中的尺寸调整步骤和旁边缩小后的蝴蝶照片",
     comfyResizeCaption:
       "ComfyUI 调整一张蝴蝶照片的尺寸并显示结果。这个过程没有使用模型。",
+    t3PromoAlt:
+      "T3 Code 为 trail-log 项目添加一项测试，运行测试后显示四项全部通过。",
     figcraftPromoAlt:
       "在 FigCraft 中，灯塔照片扩展到整个 Pacific Light 布局，随后其边角被设为圆角。",
     opencodePromoAlt:

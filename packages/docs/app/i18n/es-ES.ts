@@ -161,6 +161,8 @@ const esES = {
       "El paso de cambio de tamaño en ComfyUI junto a la foto reducida de la mariposa",
     comfyResizeCaption:
       "ComfyUI cambia el tamaño de una foto de una mariposa y muestra el resultado. No se usa ningún modelo.",
+    t3PromoAlt:
+      "T3 Code añade una prueba al proyecto trail-log, ejecuta las pruebas y muestra que las cuatro han pasado.",
     figcraftPromoAlt:
       "En FigCraft, la foto del faro se expande por el diseño Pacific Light y después se redondean sus esquinas.",
     opencodePromoAlt:

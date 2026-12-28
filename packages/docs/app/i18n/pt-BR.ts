@@ -160,6 +160,8 @@ const ptBR = {
       "A etapa de redimensionamento no ComfyUI ao lado da foto reduzida da borboleta",
     comfyResizeCaption:
       "O ComfyUI redimensiona a foto de uma borboleta e mostra o resultado. Nenhum modelo é usado.",
+    t3PromoAlt:
+      "O T3 Code adiciona um teste ao projeto trail-log, executa os testes e mostra que os quatro passaram.",
     figcraftPromoAlt:
       "No FigCraft, a foto do farol se expande pelo layout Pacific Light e depois seus cantos são arredondados.",
     opencodePromoAlt:
