@@ -1303,8 +1303,8 @@ it("grades the same three editors on both guides and keeps the original OSS resu
   }
 });
 
-// oracle-change: InDesign and DesignCraft completed the December 25 Mac test; Scribus was graded against DesignCraft in a separate December 26 Linux test.
-it("grades InDesign and DesignCraft on one long book and Scribus in a separate Linux test", () => {
+// oracle-change: The December 27 Mac test of Scribus and DesignCraft replaces the Linux test for Scribus.
+it("grades InDesign and DesignCraft on one long book and Scribus in a separate Mac test", () => {
   const guide = alternatives.find((page) => page.slug === "indesign");
   assert(guide);
   const { originalScores, rows, fieldwork } = guideScores(guide);
@@ -1312,7 +1312,7 @@ it("grades InDesign and DesignCraft on one long book and Scribus in a separate L
   const speed = (app: string) =>
     rows.find((row) => row.app === app)?.performance;
   expect(speed("DesignCraft")).toBe(100);
-  expect(speed("Scribus")).toBeCloseTo(34.509, 3);
+  expect(speed("Scribus")).toBeCloseTo(35.576, 3);
   assert(fieldwork?.trial);
   expect(
     matchedTasks(["Adobe InDesign", "DesignCraft"], fieldwork.trial).map(
@@ -2003,7 +2003,7 @@ it("keeps unlinked speed tests out of a speed column", () => {
     "google-photos": ["Ente Photos"],
     miro: ["Mermaid Live Editor"],
     illustrator: ["Inkscape"],
-    indesign: ["Scribus"],
+    // oracle-change: Scribus now links to the InDesign test through DesignCraft on the same kind of Mac.
     autocad: ["LibreCAD", "QCAD Community"],
     "vs-code": ["VS Code (OSS)"],
     cursor: ["VS Code (OSS)"],
