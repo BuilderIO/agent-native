@@ -3638,3 +3638,7 @@ guides/univer/univer-in-your-own-page.webp
 guides/comfyui/comfyui-boxes.mp4
 guides/comfyui/comfyui-boxes.webp
   ComfyUI 0.50.0 CPU loopback with a synthetic garden image; the middle Upscale Image box scrubs 512 to 1024 and back with links intact.
+
+guides/gridcraft/gridcraft-macros.mp4
+guides/gridcraft/gridcraft-macros.webp
+  GridCraft web edition on loopback with a blank sheet; its own recorder records Answer42 and replays 42 at B5. Captured frame by frame and sped up.
