@@ -621,8 +621,8 @@
       "t": "我可以一起使用 Audacity 和 SoundCraft 嗎？"
     },
     "cmp:audition:qa[3][1]": {
-      "h": "8ad9924cdcc6",
-      "t": "**可以，而且很適合搭配使用。**在 Audacity 中清理每段人聲，匯出為 WAV，然後在 SoundCraft 中混音。加入音樂前請先檢查人聲音量。我們的 SoundCraft WAV 每個聲道原本就比單聲道錄音低 3 dB，而 FilmCraft 保留了這個音量。"
+      "h": "a9f4c9ff4ea2",
+      "t": "**可以，而且很適合搭配使用。**在 Audacity 中清理每段人聲，匯出為 WAV，然後在 SoundCraft 中混音。加入音樂前請先檢查人聲音量。在 SoundCraft 網頁版（0.21.0）中，Bounce Mix 預設會將單聲道錄音轉為立體聲，每側低 3 dB，而 FilmCraft 保留了這個音量。若要保留原始音量，請選取片段並按 Cmd+Shift+K，這會在不含混音的情況下匯出片段。"
     },
     "cmp:audition:qa[3][2]": {
       "h": "f6036521f1d0",
