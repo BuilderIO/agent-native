@@ -185,7 +185,7 @@ export const indesignAlternatives: AlternativesGuide = {
         intro:
           "If you’re used to InDesign, you’ll recognize the text frames and paragraph styles. In the version available here, we tried IDML but haven’t opened an .indd file.",
         good: [
-          "**You may be able to recover an old .indd layout without renewing InDesign.** DesignCraft’s separate command-line tool opened ours, but every layout lost text.",
+          "**You may be able to recover an old .indd layout without renewing InDesign.** We edited a headline in a flyer on Linux and reopened the DesignCraft copy with the change intact.",
           "**Text flows between frames.** When we added a line in one frame, the last line moved into the next.",
           "**You can make an ebook from the same layout.** Our EPUB had linked chapter headings, and DesignCraft also supports editable PowerPoint slides.",
         ],
@@ -240,7 +240,7 @@ export const indesignAlternatives: AlternativesGuide = {
           },
           {
             q: "Can I open my old InDesign files on Linux?",
-            a: "DesignCraft lists .indd import on Linux, but its makers warn the Linux build has had little testing and we haven’t tested it there.",
+            a: "**We opened one .indd flyer in DesignCraft 0.23.0 on Linux.** Four fonts were missing and text overflowed its frames. We could still change a headline and save a DesignCraft copy.",
             sources: [
               [
                 "DesignCraft’s project page",
@@ -280,7 +280,7 @@ export const indesignAlternatives: AlternativesGuide = {
         {
           app: "DesignCraft",
           cells: [
-            { status: "partial", text: "Opens via command-line tool" },
+            { status: "partial", text: "Opens on Linux" },
             {
               status: "partial",
               text: "5 passed, 11 failed. None of the five that passed had linked pictures, and four came from one project.",
@@ -289,7 +289,7 @@ export const indesignAlternatives: AlternativesGuide = {
               status: "partial",
               text: "IDML only. All nine layouts with linked pictures failed, though the pictures weren’t always the cause.",
             },
-            "All four .indd files opened but lost text. Even with fonts installed, **three frames cut off text** in a 28-page booklet.",
+            "All four .indd files opened with the command-line tool lost text. Even with fonts installed, **three frames cut off text** in a 28-page booklet.",
           ],
         },
         {

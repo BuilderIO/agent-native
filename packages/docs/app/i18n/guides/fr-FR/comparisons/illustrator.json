@@ -460,6 +460,10 @@
       "h": "d2785154a93a",
       "t": "**L’expansion du tracé rend les zones individuelles modifiables**, même si les couleurs peuvent changer et que les détails fins peuvent paraître mouchetés. VectorCraft a transformé des zones orange sur l’aile du papillon en brun. Notre photo faisait 2 000 pixels de large, au-dessus des 1 500 recommandés par l’application."
     },
+    "orig:illustrator:st:vectorcraft-trace-a-photo.img[0].detail": {
+      "h": "030fde2a7d0e",
+      "t": "Après Image Trace"
+    },
     "orig:illustrator:st:vectorcraft-trace-a-photo.img[0].alt": {
       "h": "d12dbbf84d84",
       "t": "VectorCraft 0.25.3 affichant le papillon vectorisé avec une zone brune sur l’aile supérieure"

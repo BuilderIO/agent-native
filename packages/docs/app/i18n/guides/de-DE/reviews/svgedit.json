@@ -332,6 +332,10 @@
       "h": "d2785154a93a",
       "t": "**Das Erweitern der Nachzeichnung macht einzelne Flecken bearbeitbar**, obwohl Farben kippen und feine Details fleckig wirken können. VectorCraft verwandelte orange Flecken auf dem Flügel des Schmetterlings in braun. Unser Foto war 2,000 Pixel breit, über den empfohlenen 1,500 der App."
     },
+    "orig:illustrator:st:vectorcraft-trace-a-photo.img[0].detail": {
+      "h": "030fde2a7d0e",
+      "t": "Nach „Image Trace“"
+    },
     "orig:illustrator:st:vectorcraft-trace-a-photo.img[0].alt": {
       "h": "d12dbbf84d84",
       "t": "VectorCraft 0.25.3 mit dem nachgezeichneten Schmetterling und einer braunen Fläche auf dem oberen Flügel"

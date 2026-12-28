@@ -208,6 +208,10 @@
       "h": "bda581d18317",
       "t": "**O laranja da borboleta virou marrom depois do traçado.** Detalhes finos também podem ficar manchados. Isso faz do traçado um ponto de partida melhor para uma ilustração estilizada do que para uma cópia fiel.\n\nExpand permite recolorir formas individuais, mas isso é lento em uma foto cheia de detalhes. O VectorCraft recomenda começar com uma imagem de no máximo 1.500 pixels de largura."
     },
+    "rev:vectorcraft:story:trace-a-photo.img[0].detail": {
+      "h": "030fde2a7d0e",
+      "t": "Depois de usar Image Trace"
+    },
     "rev:vectorcraft:story:trace-a-photo.img[0].alt": {
       "h": "d12dbbf84d84",
       "t": "VectorCraft 0.25.3 mostrando a borboleta vetorizada com uma mancha marrom na asa superior"
@@ -371,6 +375,10 @@
     "orig:illustrator:st:vectorcraft-trace-a-photo.body": {
       "h": "d2785154a93a",
       "t": "**Expandir o traçado torna manchas individuais editáveis**, embora as cores possam mudar e os detalhes finos possam ficar com aparência salpicada. O VectorCraft transformou manchas laranja na asa da borboleta em marrom. Nossa foto tinha 2,000 pixels de largura, acima dos 1,500 recomendados pelo app."
+    },
+    "orig:illustrator:st:vectorcraft-trace-a-photo.img[0].detail": {
+      "h": "030fde2a7d0e",
+      "t": "Depois de usar Image Trace"
     },
     "orig:illustrator:st:vectorcraft-trace-a-photo.img[0].alt": {
       "h": "d12dbbf84d84",

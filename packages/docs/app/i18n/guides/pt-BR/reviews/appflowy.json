@@ -121,8 +121,8 @@
       "t": "A nota de Desenvolvimento do Notion caiu de A para B depois que conferimos a lista completa de lançamentos e não encontramos registros para junho nem novembro."
     },
     "rev:appflowy:method[2][0]": {
-      "h": "ae1d1fc8057c",
-      "t": "Para a verificação de recursos, usamos o AppFlowy 0.15.3 em um Mac em dezembro de 2026 sem conta. Importamos duas páginas Markdown e três arquivos CSV feitos no formato do Notion. Criamos um quadro e um calendário e exportamos páginas e tabelas. Não fizemos login no Notion nem na nuvem do AppFlowy para essa verificação. Para os recursos do Notion e as importações na nuvem, compartilhamento e tabelas vinculadas do AppFlowy, usamos os guias, páginas de preços e notas de lançamento dos fabricantes. Testamos uma fórmula separadamente em um espaço de trabalho local no AppFlowy 0.16.0 em um Mac. O total atualizou enquanto editávamos a quantidade, mas o aplicativo travou ao reiniciar. Em 25 de dezembro de 2026, tanto o AppFlowy 0.15.3 quanto o 0.16.0 recusaram o arquivo Markdown de 1,4 MB em um Mac desconectado. Ambas as versões aceitaram o arquivo dividido em três."
+      "h": "b351fc394e08",
+      "t": "Para a verificação de recursos usamos o AppFlowy 0.15.3 em um Mac em dezembro de 2026 sem conta. Importamos duas páginas Markdown e três arquivos CSV feitos no formato do Notion. Criamos um quadro e um calendário e exportamos páginas e tabelas. Não fizemos login no Notion nem na nuvem do AppFlowy para essa verificação. Para os recursos do Notion e as importações na nuvem e o compartilhamento do AppFlowy, usamos os guias, páginas de preços e notas de lançamento dos fabricantes. Testamos uma fórmula separadamente em um espaço local no AppFlowy 0.16.0 em um Mac. O total atualizou enquanto editávamos a quantidade, mas o app travou ao reiniciar. Em outro espaço local na 0.16.0, adicionamos uma Relation a Orders e ativamos Two-way relation. O AppFlowy adicionou uma coluna em Products ligando de volta a Orders. Verificamos ambos os vínculos após renomear o produto e reiniciar o app. Em 25 de dezembro de 2026, tanto o AppFlowy 0.15.3 quanto o 0.16.0 recusaram o arquivo Markdown de 1,4 MB em um Mac sem login. Ambas as versões aceitaram o arquivo dividido em três."
     },
     "rev:appflowy:method[3][0]": {
       "h": "7df4036ac844",
@@ -301,8 +301,8 @@
       "t": "O AppFlowy tem fórmulas e tabelas vinculadas?"
     },
     "rev:appflowy:qa[4][1]": {
-      "h": "372e0767c884",
-      "t": "Sim. Em uma tabela local no AppFlowy 0.16.0 em um Mac, alterar a quantidade de 4 para 6 a um preço de 25 atualizou o total de 100 para 150. Não conseguimos verificar o resultado depois de reabrir. O AppFlowy também oferece tabelas vinculadas, que não testamos."
+      "h": "2bdeabfc58ed",
+      "t": "Sim. Em uma tabela local no AppFlowy 0.16.0 em um Mac, mudar a quantidade de 4 para 6 a um preço de 25 atualizou o total de 100 para 150. Não conseguimos verificar a fórmula depois de reabrir.\n\nEm um espaço local separado, vinculamos um pedido a um produto. Quando renomeamos Oak Shelf para Oak Shelf Deluxe, o pedido mostrou o novo nome na hora. As duas tabelas continuaram vinculadas uma à outra depois de reiniciarmos o AppFlowy."
     },
     "rev:appflowy:qa[4][2]": {
       "h": "cc83c343eeb3",

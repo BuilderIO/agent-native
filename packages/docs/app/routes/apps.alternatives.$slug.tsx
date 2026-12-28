@@ -156,6 +156,23 @@ export async function loader({
       };
     }
   }
+  // A stale translation falls back to the source text. Keep the marks and
+  // links available without showing English notes in translated tables.
+  if (locale !== "en-US" && localizedFieldwork?.grid) {
+    const grid = localizedFieldwork.grid;
+    const original = report?.fieldwork?.grid;
+    localizedFieldwork = {
+      ...localizedFieldwork,
+      grid: {
+        ...grid,
+        rows: grid.rows.map((row, index) =>
+          row.note === original?.rows[index]?.note
+            ? { ...row, note: undefined }
+            : row,
+        ),
+      },
+    };
+  }
   const trial = report?.fieldwork?.trial;
   const localTrial = localizedFieldwork?.trial;
   const hidePairedSpeed =

@@ -94,7 +94,7 @@ export const designcraft: AppGuide = {
     "**Choose DesignCraft if you control the layout and deliver a PDF.** It’s especially handy for a recurring newsletter where you can reuse the typography and quickly proof each issue.\n\n**Keep InDesign for shared production.** You’ll avoid repairing layouts after a handoff, and your team can review the same document through a link.",
   method: [
     [
-      "We used DesignCraft 0.22.0 for the web, the version available here. We checked .indd import and PDF/X with the separate 0.23.0 command-line tool. All four .indd files opened there, but each lost text: without the original fonts, text no longer fit in 24 places in one flyer, and even with the original fonts and pictures, three frames cut off text in a 28-page booklet.",
+      "We used DesignCraft 0.22.0 for the web, the version available here. We checked .indd import and PDF/X with the separate 0.23.0 command-line tool. All four .indd files opened there, but each lost text: without the original fonts, text no longer fit in 24 places in one flyer, and even with the original fonts and pictures, three frames cut off text in a 28-page booklet. In a separate test, we opened the Neddy flyer from OpenPreserve in DesignCraft 0.23.0 for Linux. Four fonts were missing. We used the app’s controls to replace “Neddy” with “Proof” in one headline, saved a .designcraft copy and reopened it. The edit was still there. With substitute fonts, the app flagged overflow in all 28 blocks of text.",
     ],
     [
       "InDesign is the reference for its own format, so its Compatibility says Native. Overall leaves it out.",
@@ -145,7 +145,7 @@ export const designcraft: AppGuide = {
       blocks: [
         {
           text: [
-            "DesignCraft’s separate import tool opened all four .indd files we tried. **Every file lost text.**",
+            "**On Linux, we opened an .indd flyer and changed a headline.** The edit survived when we reopened the DesignCraft copy, but four fonts were missing and text overflowed its frames. The command-line tool lost text in all four .indd files we tried separately.",
           ],
         },
         {
@@ -262,7 +262,7 @@ export const designcraft: AppGuide = {
   ],
   notes: {
     "open-indd-files":
-      "DesignCraft converts InDesign files as it opens them and silently drops endnotes. All four files we opened lost text, and three were missing fonts.",
+      "DesignCraft converts InDesign files as it opens them and silently drops endnotes. All four files we opened with the command-line tool lost text, and three were missing fonts. On Linux, we could edit a headline in an imported flyer and reopen the DesignCraft copy.",
     "paragraph-and-character-styles":
       "Change a style in DesignCraft and the text that uses it updates. Both apps list support for styling text that matches a pattern, such as every price.",
     "parent-pages":
@@ -315,7 +315,7 @@ export const designcraft: AppGuide = {
     ],
     [
       "Can I open my old layouts in DesignCraft after I cancel InDesign?",
-      "**Every .indd file we imported lost text**, and DesignCraft drops endnotes without warning. Its separate import tool reads .indd without InDesign installed, though we haven’t tried .indd import in the version available here.",
+      "**All four .indd files we opened with the command-line tool lost text**, and DesignCraft drops endnotes without warning. Its separate import tool reads .indd without InDesign installed, though we haven’t tried .indd import in the version available here.",
       "The open report about endnotes",
       "https://github.com/storytold/designcraft/issues/3941",
     ],

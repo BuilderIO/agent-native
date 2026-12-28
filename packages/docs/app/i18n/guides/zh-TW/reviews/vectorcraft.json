@@ -208,6 +208,10 @@
       "h": "bda581d18317",
       "t": "**描摹後，蝴蝶的橘色變成了棕色。**細節也可能看起來斑駁。這讓描摹更適合作為風格化插畫的起點，而非忠實複本。\n\n「展開」功能可以讓您為個別圖形換色，但在內容繁複的照片上會很慢。VectorCraft 建議從寬度不超過 1,500 像素的圖像開始。"
     },
+    "rev:vectorcraft:story:trace-a-photo.img[0].detail": {
+      "h": "030fde2a7d0e",
+      "t": "使用 Image Trace 後"
+    },
     "rev:vectorcraft:story:trace-a-photo.img[0].alt": {
       "h": "d12dbbf84d84",
       "t": "VectorCraft 0.25.3 顯示描摹後的蝴蝶，上側翅膀有一塊棕色區域"
@@ -371,6 +375,10 @@
     "orig:illustrator:st:vectorcraft-trace-a-photo.body": {
       "h": "d2785154a93a",
       "t": "**展開描摹後，每個獨立色塊都變得可編輯**，不過顏色可能偏移，細節也可能看起來斑駁。VectorCraft 把蝴蝶翅膀上的橙色色塊變成了棕色。我們的照片寬 2,000 像素，高於應用程式建議的 1,500 像素。"
+    },
+    "orig:illustrator:st:vectorcraft-trace-a-photo.img[0].detail": {
+      "h": "030fde2a7d0e",
+      "t": "使用 Image Trace 後"
     },
     "orig:illustrator:st:vectorcraft-trace-a-photo.img[0].alt": {
       "h": "d12dbbf84d84",

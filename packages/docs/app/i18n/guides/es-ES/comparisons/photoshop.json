@@ -141,14 +141,18 @@
       "t": "**Puedes refinar un recorte más tarde.** La máscara siguió siendo editable después de guardar y volver a abrir el proyecto."
     },
     "alt:photoshop:app:photocraft.rev.bad[0]": {
+      "h": "76bcf12071b2",
+      "t": "**Los PSD grandes pueden superar el límite de memoria de la aplicación web.** PhotoCraft 0.24.6 abrió nuestro archivo de 604 MB, pero rechazó uno de 708 MB porque sus píxeles necesitaban más memoria de la que permitía la aplicación."
+    },
+    "alt:photoshop:app:photocraft.rev.bad[1]": {
       "h": "564d5af29c83",
       "t": "**Los usuarios reportan fallos y menús lentos.** Una persona esperó segundos a que se abrieran los menús."
     },
-    "alt:photoshop:app:photocraft.rev.bad[1]": {
+    "alt:photoshop:app:photocraft.rev.bad[2]": {
       "h": "e6a11a6da05d",
       "t": "**Las curvas rápidas pueden verse angulosas en la app para Mac.** Un pincel duro pequeño dejó esquinas en los bucles cerrados. Un trazo rápido con ratón en la edición web se veía suave."
     },
-    "alt:photoshop:app:photocraft.rev.bad[2]": {
+    "alt:photoshop:app:photocraft.rev.bad[3]": {
       "h": "a2f1520a5e0c",
       "t": "**Cuenta con terminar los bordes finos a mano.** PhotoCraft dejó gran parte del fondo alrededor de las plumas de nuestro búho, donde Photoshop hizo un recorte limpio."
     },

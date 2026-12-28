@@ -101,8 +101,8 @@
       "t": "**DesignCraft fait gagner le plus de temps lors de l'envoi d'épreuves.** Exporter un PDF de livre complet a semblé environ six fois plus rapide que dans InDesign.\n\nDesignCraft a aussi ouvert un long livre nettement plus vite, tandis qu'un rechercher-remplacer sur tout le livre a semblé rapide dans les deux."
     },
     "rev:designcraft:method[0][0]": {
-      "h": "334dc1d7d2fa",
-      "t": "Nous avons utilisé DesignCraft 0.22.0 pour le web, la version disponible ici. Nous avons vérifié l'import .indd et le PDF/X avec l'outil en ligne de commande séparé 0.23.0. Les quatre fichiers .indd s'y sont ouverts, mais chacun a perdu du texte : sans les polices originales, le texte ne tenait plus en 24 endroits dans un prospectus, et même avec les polices et images originales, trois cadres tronquaient du texte dans un livret de 28 pages."
+      "h": "e969aec8be4e",
+      "t": "Nous avons utilisé DesignCraft 0.22.0 pour le web, la version disponible ici. Nous avons vérifié l'import .indd et le PDF/X avec l'outil en ligne de commande séparé 0.23.0. Les quatre fichiers .indd s'y sont ouverts, mais chacun a perdu du texte : sans les polices originales, le texte ne tenait plus en 24 endroits dans un prospectus, et même avec les polices et images originales, trois cadres tronquaient du texte dans un livret de 28 pages. Dans un test séparé, nous avons ouvert le prospectus Neddy d’OpenPreserve dans DesignCraft 0.23.0 pour Linux. Quatre polices manquaient. Nous avons utilisé les commandes de l’application pour remplacer « Neddy » par « Proof » dans un titre, enregistré une copie .designcraft et l’avons rouverte. La modification était toujours là. Avec des polices de substitution, l’application a signalé un débordement dans les 28 blocs de texte."
     },
     "rev:designcraft:method[1][0]": {
       "h": "efc4a616a151",
@@ -181,8 +181,8 @@
       "t": "Puis-je réutiliser une ancienne mise en page InDesign ?"
     },
     "rev:designcraft:story:open-indd.b[0].t[0]": {
-      "h": "deb83454920a",
-      "t": "L’outil d’importation distinct de DesignCraft a ouvert les quatre fichiers .indd que nous avons essayés. **Chaque fichier a perdu du texte.**"
+      "h": "00a1d88574f3",
+      "t": "**Sur Linux, nous avons ouvert un prospectus .indd et modifié un titre.** La modification a survécu à la réouverture de la copie DesignCraft, mais quatre polices manquaient et le texte débordait de ses cadres. L’outil en ligne de commande a perdu du texte dans les quatre fichiers .indd essayés séparément."
     },
     "rev:designcraft:story:open-indd.b[1].t[0]": {
       "h": "3674253b0053",
@@ -281,8 +281,8 @@
       "t": "Puis-je ouvrir mes anciennes mises en page dans DesignCraft après avoir résilié InDesign ?"
     },
     "rev:designcraft:qa[3][1]": {
-      "h": "9059bda8f7ab",
-      "t": "**Chaque fichier .indd que nous avons importé a perdu du texte**, et DesignCraft supprime les notes de fin sans avertissement. Son outil d’importation séparé lit les .indd sans InDesign installé, même si nous n’avons pas essayé l’importation .indd dans la version disponible ici."
+      "h": "1a45e7f8bbb5",
+      "t": "**Les quatre fichiers .indd ouverts avec l’outil en ligne de commande ont perdu du texte**, et DesignCraft supprime les notes de fin sans avertissement. Son outil d’import séparé lit les fichiers .indd sans InDesign installé, bien que nous n’ayons pas testé l’import .indd dans la version proposée ici."
     },
     "rev:designcraft:qa[3][2]": {
       "h": "6e8cc8039d9e",
@@ -429,8 +429,8 @@
       "t": "Non noté"
     },
     "rev:designcraft:note:open-indd-files": {
-      "h": "7525bfb6deb9",
-      "t": "DesignCraft convertit les fichiers InDesign à leur ouverture et supprime les notes de fin sans le signaler. Les quatre fichiers que nous avons ouverts avaient perdu du texte, et trois avaient des polices manquantes."
+      "h": "9aac1fc85d08",
+      "t": "DesignCraft convertit les fichiers InDesign à l’ouverture et supprime silencieusement les notes de fin. Les quatre fichiers ouverts avec l’outil en ligne de commande ont perdu du texte et trois manquaient de polices. Sur Linux, nous avons pu modifier un titre dans un prospectus importé et rouvrir la copie DesignCraft."
     },
     "rev:designcraft:note:paragraph-and-character-styles": {
       "h": "177a87bb8e9f",

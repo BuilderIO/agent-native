@@ -424,7 +424,7 @@ export const wordAlternatives: AlternativesGuide = {
         ],
         bad: [
           "**Automated PDF exports can lose the first-page layout.** Several United Nations documents lost their letterhead or custom first page.",
-          "**Tracking missed a scripted edit.** GenOffice Docs saved it as ordinary text even with tracking on, and we haven’t checked typing in the window.",
+          "**GenOffice Docs tracked our keyboard edits but missed a scripted edit.** With tracking on, the command-line tool saved its change as ordinary text.",
           "**You can’t write in it together.** One person edits at a time. It keeps a copy before each change the assistant makes, but not of your own edits.",
         ],
         quotes: [
@@ -501,7 +501,7 @@ export const wordAlternatives: AlternativesGuide = {
           cells: [
             { status: "partial", text: "11 of 12" },
             { status: "partial", text: "18 of 21" },
-            "When a script edited a document with tracking on, **it was saved as ordinary text** (we haven’t checked typing in the window). Several United Nations PDFs lost their letterhead.",
+            "**Our insertion and deletion still showed as pending changes after reopening.** A scripted edit appeared as ordinary text. Several United Nations PDFs lost their letterhead.",
           ],
         },
       ],

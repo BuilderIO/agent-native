@@ -109,9 +109,9 @@ export function FeatureReport({
     return assembled.rows.map((row, i) => ({
       ...row,
       name: resolvedNames[i] ?? row.name,
-      note: undefined,
+      note: grid && !row.tracker ? row.note : undefined,
     }));
-  }, [assembled, english, resolvedNames]);
+  }, [assembled, english, grid, resolvedNames]);
   useEffect(() => {
     function reveal() {
       const hash = location.hash;

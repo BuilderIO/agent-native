@@ -204,7 +204,7 @@ export const appflowy: AppGuide = {
     ],
     [
       "Does AppFlowy have formulas and linked tables?",
-      "Yes. In a local table in AppFlowy 0.16.0 on a Mac, changing the quantity from 4 to 6 at a price of 25 updated the total from 100 to 150. We couldn’t verify the result after reopening. AppFlowy also offers linked tables, which we haven’t tested.",
+      "Yes. In a local table in AppFlowy 0.16.0 on a Mac, changing the quantity from 4 to 6 at a price of 25 updated the total from 100 to 150. We couldn’t verify the formula after reopening.\n\nIn a separate local workspace, we linked an order to a product. When we renamed Oak Shelf to Oak Shelf Deluxe, the order showed the new name right away. Both tables still linked to each other after we restarted AppFlowy.",
       "AppFlowy 0.14.5, which added formulas",
       "https://github.com/AppFlowy-IO/AppFlowy/releases/tag/0.14.5",
     ],
@@ -258,7 +258,7 @@ export const appflowy: AppGuide = {
       "Notion’s Development grade fell from A to B after we checked its full release list and found no entries for June or November.",
     ],
     [
-      "For the feature check we used AppFlowy 0.15.3 on a Mac in December 2026 without an account. We imported two Markdown pages and three CSV files we made in Notion’s format. We made a board and a calendar and exported pages and tables. We didn’t sign in to Notion or AppFlowy’s cloud for this check. For Notion’s features and AppFlowy’s cloud imports, sharing and linked tables, we used the makers’ guides, pricing pages and release notes. We tested a formula separately in a local workspace in AppFlowy 0.16.0 on a Mac. The total updated as we edited the quantity, but the app stalled on restart. On December 25, 2026, AppFlowy 0.15.3 and 0.16.0 both refused the 1.4 MB Markdown file on a Mac, signed out. Both versions accepted the file split into three.",
+      "For the feature check we used AppFlowy 0.15.3 on a Mac in December 2026 without an account. We imported two Markdown pages and three CSV files we made in Notion’s format. We made a board and a calendar and exported pages and tables. We didn’t sign in to Notion or AppFlowy’s cloud for this check. For Notion’s features and AppFlowy’s cloud imports and sharing, we used the makers’ guides, pricing pages and release notes. We tested a formula separately in a local workspace in AppFlowy 0.16.0 on a Mac. The total updated as we edited the quantity, but the app stalled on restart. In another local workspace in 0.16.0, we added a Relation to Orders and turned on Two-way relation. AppFlowy added a column in Products linking back to Orders. We checked both links after renaming the product and restarting the app. On December 25, 2026, AppFlowy 0.15.3 and 0.16.0 both refused the 1.4 MB Markdown file on a Mac, signed out. Both versions accepted the file split into three.",
     ],
     [
       "For the Compatibility grade, we selected ten Markdown pages together from one public Notion export of the Blendle employee handbook. We used Text & Markdown in AppFlowy 0.15.3 on an offline Mac. We checked each title and compared the beginning and end of each page with the original text. We didn’t import a ZIP or a whole workspace. The titles included file IDs. We didn’t score layout, links, pictures or databases.",

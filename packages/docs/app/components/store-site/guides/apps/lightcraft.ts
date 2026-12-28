@@ -107,11 +107,11 @@ export const lightcraft: AppGuide = {
           cells: [
             {
               status: "partial",
-              text: "Applied an XMP preset on Mac",
+              text: "Applied both formats on Mac",
               source:
                 "https://github.com/storytold/lightcraft/blob/main/docs/xmp-interop.md",
             },
-            "The Mac app brightened the photo and increased contrast to match the preset. The web app’s preset picker didn’t open. LightCraft can’t read Adobe’s separate color profile files, so presets that depend on one can look different or have no visible effect.",
+            "Our XMP preset raised exposure and contrast. Our .lrtemplate preset lowered both. The web app’s preset picker didn’t open. LightCraft can’t read Adobe’s separate color profile files, so presets that depend on one can look different or have no visible effect.",
           ],
         },
       ],
@@ -128,7 +128,7 @@ export const lightcraft: AppGuide = {
     "One person found LightCraft’s layout very close to Lightroom’s. Another couldn’t get their photos to look good, and a third was let down by the masking.",
   method: [
     [
-      "We used the web and Mac apps, versions 0.22.0 and 0.23.0. The Features grade covers the desktop app because we checked only some features on the web. Desktop catalog support comes from the documentation. On a Mac, LightCraft 0.23.0 applied one synthetic XMP preset to a PNG. Exposure rose to +0.50 and contrast to +25. Reset restored the original settings. We didn’t try .lrtemplate files. The preset profile limitation applies to 0.23.0.",
+      "We used the web and Mac apps, versions 0.22.0 and 0.23.0. The Features grade covers the desktop app because we checked only some features on the web. Desktop catalog support comes from the documentation. On a Mac, LightCraft 0.23.0 applied one synthetic XMP preset to a PNG. Exposure rose to +0.50 and contrast to +25. Reset restored the original settings. In a separate test, we used File > Import Profiles & Presets to open one .lrtemplate file we wrote by hand. At Amount 100, the preset set Exposure to −0.75 and Contrast to −20. The preset profile limitation applies to 0.23.0.",
     ],
     [
       "For LightCraft 0.23.0, its makers verified files from 557 of the 1,446 camera models on Adobe’s list.",
@@ -316,7 +316,7 @@ export const lightcraft: AppGuide = {
     straighten:
       "Adobe Lightroom and LightCraft both have cropping and sliders for tilted walls. LightCraft’s automatic straightening can miss on real buildings, so you may need the sliders.",
     "bring-lightroom-presets":
-      "On a Mac, LightCraft applied the exposure and contrast from an XMP preset. Presets that need a separate Adobe color profile can look different or have no visible effect.",
+      "On a Mac, LightCraft applied the exposure and contrast settings from both presets we made, one XMP and one .lrtemplate. Presets that need a separate Adobe color profile can look different or have no visible effect.",
     "export-photo":
       "Both apps can resize JPEGs and adjust their quality. LightCraft’s web app exported single RAW photos up to 42 megapixels at full size, but crashed on the 45-to-60-megapixel single exports we tried and repeatedly on batches with a 42-megapixel photo.",
     "ratings-and-flags":
@@ -383,7 +383,7 @@ export const lightcraft: AppGuide = {
     ],
     [
       "Will my Lightroom presets work in LightCraft?",
-      "**A preset that needs a separate profile may have no visible effect.** The desktop app reads Lightroom presets and substitutes its own version of Adobe Color.\n\nIn the web app, Import Profiles & Presets didn’t open a file picker.",
+      "**A preset that needs a separate profile may have no visible effect.** The Mac app applied our XMP and .lrtemplate presets. LightCraft substitutes its own version of Adobe Color.\n\nIn the web app, Import Profiles & Presets didn’t open a file picker.",
       "The report about presets",
       "https://github.com/storytold/lightcraft/issues/1001",
     ],

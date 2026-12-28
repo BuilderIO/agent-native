@@ -22,6 +22,7 @@ it.each(DOCS_LOCALES)(
     let photoshopFilesLinked = false;
     let oldDrawingExercise: boolean | undefined;
     let phoneCredits = 0;
+    let notionHtml = "";
     let cadHtml = "";
     let docsHtml = "";
     let sheetsHtml = "";
@@ -37,6 +38,7 @@ it.each(DOCS_LOCALES)(
         </AgentNativeI18nProvider>,
       );
       if (path.endsWith("/alternatives/google-sheets/")) sheetsHtml = html;
+      if (path.endsWith("/alternatives/notion/")) notionHtml = html;
       if (path.endsWith("/alternatives/substance-3d-designer/"))
         designerHtml = html;
       if (path.endsWith("/alternatives/google-docs/")) docsHtml = html;
@@ -87,6 +89,10 @@ it.each(DOCS_LOCALES)(
     }
     const row = (id: string) =>
       sheetsHtml.split('<tr id="score-' + id + '"')[1]?.split("</tr>")[0];
+    expect(notionHtml).toContain("Two-way relation");
+    expect(notionHtml.includes("Both links survived a restart.")).toBe(
+      locale === "en-US",
+    );
     const customHeading =
       locale === "en-US" ? "Customization" : evidence[locale].Customization;
     expect(sheetsHtml).toContain('id="customization"');

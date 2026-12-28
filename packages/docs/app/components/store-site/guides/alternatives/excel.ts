@@ -302,6 +302,7 @@ export const excelAlternatives: AlternativesGuide = {
           "**It’s careful with codes in a CSV file.** 1-2 stayed as it was, and 00123 kept its zeros. Typing them is different: 1-2 becomes a date and 00123 loses its zeros.",
         ],
         bad: [
+          "**Save a copy before pasting over data.** In GenOffice Sheets 0.15.893 on a Mac, we pasted 10,000 rows and pressed Command-Z once. Rows 122 to 10,000 were empty in the copy we saved. The original file stayed intact.",
           "Most saved copies looked right back in Excel, but **fewer than half looked right in GenOffice Sheets** itself.",
           "**A designed workbook can be hard to read on screen.** In some templates, black areas hid the text in GenOffice Sheets, though the colors stayed in the saved copies.",
           "**It can’t run macros, refresh Power Query or let several people edit at once.** In December 2026 its team said live editing together wasn’t on the roadmap.",

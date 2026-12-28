@@ -666,15 +666,15 @@
     },
     "cmp:google-sheets:trial.metric": {
       "h": "ab11486f7217",
-      "t": "Recalcul, collage et tri d’un classeur de 120,000 lignes"
+      "t": "Recalcul, collage et tri d’un classeur de 120 000 lignes"
     },
     "cmp:google-sheets:trial.summary": {
       "h": "25c5404c279f",
-      "t": "**GridCraft a recalculé 120,000 lignes en environ un tiers du temps de Google Sheets.** Google Sheets était plus rapide pour réorganiser les données. Il a trié le classeur en moins de la moitié du temps et collé 60,000 lignes environ une seconde plus tôt."
+      "t": "**GridCraft a recalculé 120 000 lignes en environ un tiers du temps de Google Sheets.** Google Sheets était plus rapide pour réorganiser les données. Il a trié le classeur en moins de la moitié du temps et collé 60 000 lignes environ une seconde plus tôt."
     },
     "cmp:google-sheets:trial.method": {
       "h": "d618e60d8468",
-      "t": "27 décembre 2026 · Nous avons utilisé le même classeur Excel dans les deux applications, avec 120,000 lignes, 12 colonnes et des formules dans cinq d’entre elles. Google Sheets l’a ouvert comme un fichier Excel, sans le convertir à son propre format. Nous n’avons pas testé de feuille au format de Google. Les deux applications tournaient dans Chrome 159.0.8154.113 sur un seul Mac doté d’une puce M4, de 16 GB de mémoire et de macOS 26.6.2. Google Sheets fonctionnait en ligne. GridCraft web 0.20.0 tournait depuis une copie sur ce Mac.\n\nPour le recalcul, nous avons modifié un taux de change. Nous avons collé 60,000 lignes dans une nouvelle feuille et trié les 120,000 selon trois colonnes. Nous avons utilisé des clics et des touches dans Google Sheets, mais un script envoyait ses commandes directement à GridCraft, si bien que les temps de GridCraft ne comptent pas les menus. Nous nous sommes arrêtés au dernier changement important dans les cellules et avons vérifié chaque résultat.\n\nNous avons retenu le temps médian pour chaque tâche. Google Sheets est passé en premier dans les rondes 1, 3 et 4, et GridCraft dans les rondes 2 et 5. Nous avons ajouté deux rondes pour le recalcul parce que les trois premiers temps de Google allaient de 5.6 à 12.4 secondes. Nous ignorons pourquoi l’un a pris 12.4. Les temps de Google incluent ses serveurs et notre connexion, qui mesurait environ 800 Mbps après la ronde 3.\n\nGoogle Sheets a une fois trié selon les mauvaises colonnes parce que notre réglage avait échoué, nous avons donc écarté ce temps et recommencé le tri. Nous avions prévu de chronométrer aussi un filtre, mais il a échoué deux fois en pratique et nous avons chronométré le collage à la place. Avec un classeur de 30,000 lignes, GridCraft finissait en moins d’une seconde, nous avons donc choisi le plus grand classeur."
+      "t": "27 décembre 2026 · Nous avons utilisé le même classeur Excel dans les deux applications, avec 120 000 lignes, 12 colonnes et des formules dans cinq d’entre elles. Google Sheets l’a ouvert comme un fichier Excel, sans le convertir à son propre format. Nous n’avons pas testé de feuille au format de Google. Les deux applications tournaient dans Chrome 159.0.8154.113 sur un seul Mac doté d’une puce M4, de 16 GB de mémoire et de macOS 26.6.2. Google Sheets fonctionnait en ligne. GridCraft web 0.20.0 tournait depuis une copie sur ce Mac.\n\nPour le recalcul, nous avons modifié un taux de change. Nous avons collé 60 000 lignes dans une nouvelle feuille et trié les 120 000 selon trois colonnes. Nous avons utilisé des clics et des touches dans Google Sheets, mais un script envoyait ses commandes directement à GridCraft, si bien que les temps de GridCraft ne comptent pas les menus. Nous nous sommes arrêtés au dernier changement important dans les cellules et avons vérifié chaque résultat.\n\nNous avons retenu le temps médian pour chaque tâche. Google Sheets est passé en premier dans les rondes 1, 3 et 4, et GridCraft dans les rondes 2 et 5. Nous avons ajouté deux rondes pour le recalcul parce que les trois premiers temps de Google allaient de 5.6 à 12.4 secondes. Nous ignorons pourquoi l’un a pris 12.4. Les temps de Google incluent ses serveurs et notre connexion, qui mesurait environ 800 Mbps après la ronde 3.\n\nGoogle Sheets a une fois trié selon les mauvaises colonnes parce que notre réglage avait échoué, nous avons donc écarté ce temps et recommencé le tri. Nous avions prévu de chronométrer aussi un filtre, mais il a échoué deux fois en pratique et nous avons chronométré le collage à la place. Avec un classeur de 30,000 lignes, GridCraft finissait en moins d’une seconde, nous avons donc choisi le plus grand classeur."
     },
     "cmp:google-sheets:add[0].scope": {
       "h": "18bbff5f9773",
@@ -806,7 +806,7 @@
     },
     "cmp:google-sheets:trial.gn[Google Sheets]": {
       "h": "d68b9cace21f",
-      "t": "Cette note couvre le recalcul, le collage et le tri d'un classeur Excel de 120,000 lignes dans Chrome. Google Sheets fonctionnait en ligne et l'édition web de GridCraft fonctionnait localement sur le Mac."
+      "t": "Cette note couvre le recalcul, le collage et le tri d'un classeur Excel de 120 000 lignes dans Chrome. Google Sheets fonctionnait en ligne et l'édition web de GridCraft fonctionnait localement sur le Mac."
     },
     "cmp:google-sheets:trial.gn[GridCraft]": {
       "h": "66f0d56e77b8",
@@ -814,11 +814,11 @@
     },
     "cmp:google-sheets:add[1].summary": {
       "h": "96d09bd4763d",
-      "t": "**LibreOffice Calc a recalculé et collé bien plus vite que l’édition web de GridCraft sur un Mac.** GridCraft a trié 120,000 lignes bien plus vite."
+      "t": "**LibreOffice Calc a recalculé et collé bien plus vite que l’édition web de GridCraft sur un Mac.** GridCraft a trié 120 000 lignes bien plus vite."
     },
     "cmp:google-sheets:add[1].method": {
       "h": "163dc3d37970",
-      "t": "Le 28 décembre 2026, nous avons chronométré LibreOffice Calc 26.8.4.1 et l’édition web 0.20.0 de GridCraft dans Chrome 159.0.8154.113 sur un même Mac doté d’une puce M4, de 16 GB de mémoire et de macOS 26.6.2. Les deux contenaient le même classeur de 120,000 lignes, et chaque tâche partait d’une copie neuve. Chaque application a recalculé après un taux modifié, collé 60,000 lignes et trié sur trois colonnes, trois fois, en alternant laquelle commençait. Un script a donné leurs commandes directement aux deux applications, les temps n’incluent donc pas les menus. Nous avons arrêté au dernier grand changement dans les cellules et vérifié chaque résultat. GridCraft a effectué les mêmes tâches dans notre test avec Google Sheets, nous l’avons donc utilisé pour placer LibreOffice Calc sur l’échelle de Google Sheets."
+      "t": "Le 28 décembre 2026, nous avons chronométré LibreOffice Calc 26.8.4.1 et l’édition web 0.20.0 de GridCraft dans Chrome 159.0.8154.113 sur un même Mac doté d’une puce M4, de 16 GB de mémoire et de macOS 26.6.2. Les deux contenaient le même classeur de 120 000 lignes, et chaque tâche partait d’une copie neuve. Chaque application a recalculé après un taux modifié, collé 60 000 lignes et trié sur trois colonnes, trois fois, en alternant laquelle commençait. Un script a donné leurs commandes directement aux deux applications, les temps n’incluent donc pas les menus. Nous avons arrêté au dernier grand changement dans les cellules et vérifié chaque résultat. GridCraft a effectué les mêmes tâches dans notre test avec Google Sheets, nous l’avons donc utilisé pour placer LibreOffice Calc sur l’échelle de Google Sheets."
     },
     "cmp:google-sheets:add[1].scope": {
       "h": "18bbff5f9773",

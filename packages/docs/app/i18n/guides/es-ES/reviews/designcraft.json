@@ -101,8 +101,8 @@
       "t": "**DesignCraft ahorra más tiempo cuando envías pruebas.** Exportar un PDF de un libro entero se sintió aproximadamente seis veces más rápido que en InDesign.\n\nDesignCraft también abrió un libro largo notablemente más rápido, mientras que una búsqueda y sustitución en todo el libro se sintió rápida en ambos."
     },
     "rev:designcraft:method[0][0]": {
-      "h": "334dc1d7d2fa",
-      "t": "Usamos DesignCraft 0.22.0 para la web, la versión disponible aquí. Comprobamos la importación de .indd y PDF/X con la herramienta de línea de comandos separada 0.23.0. Los cuatro archivos .indd se abrieron allí, pero cada uno perdió texto: sin las fuentes originales, el texto ya no cabía en 24 lugares en un folleto, y ni siquiera con las fuentes e imágenes originales, tres marcos cortaban el texto en un folleto de 28 páginas."
+      "h": "e969aec8be4e",
+      "t": "Usamos DesignCraft 0.22.0 para la web, la versión disponible aquí. Comprobamos la importación de .indd y PDF/X con la herramienta de línea de comandos separada 0.23.0. Los cuatro archivos .indd se abrieron allí, pero cada uno perdió texto: sin las fuentes originales, el texto ya no cabía en 24 lugares en un folleto, y ni siquiera con las fuentes e imágenes originales, tres marcos cortaban el texto en un folleto de 28 páginas. En una prueba aparte, abrimos el folleto Neddy de OpenPreserve en DesignCraft 0.23.0 para Linux. Faltaban cuatro fuentes. Usamos los controles de la aplicación para sustituir “Neddy” por “Proof” en un titular, guardamos una copia .designcraft y la volvimos a abrir. La edición seguía ahí. Con fuentes sustitutas, la aplicación señaló desbordamiento en los 28 bloques de texto."
     },
     "rev:designcraft:method[1][0]": {
       "h": "efc4a616a151",
@@ -181,8 +181,8 @@
       "t": "¿Puedo reutilizar un diseño antiguo de InDesign?"
     },
     "rev:designcraft:story:open-indd.b[0].t[0]": {
-      "h": "deb83454920a",
-      "t": "La herramienta de importación independiente de DesignCraft abrió los cuatro archivos .indd que probamos. **Todos perdieron texto.**"
+      "h": "00a1d88574f3",
+      "t": "**En Linux abrimos un folleto .indd y cambiamos un titular.** La edición sobrevivió al volver a abrir la copia de DesignCraft, pero faltaban cuatro fuentes y el texto se desbordó de sus marcos. La herramienta de línea de comandos perdió texto en los cuatro archivos .indd que probamos por separado."
     },
     "rev:designcraft:story:open-indd.b[1].t[0]": {
       "h": "3674253b0053",
@@ -281,8 +281,8 @@
       "t": "¿Puedo abrir mis maquetaciones antiguas en DesignCraft después de cancelar InDesign?"
     },
     "rev:designcraft:qa[3][1]": {
-      "h": "9059bda8f7ab",
-      "t": "**Todos los archivos .indd que importamos perdieron texto**, y DesignCraft elimina las notas finales sin avisar. Su herramienta de importación independiente lee .indd sin InDesign instalado, aunque no hemos probado la importación de .indd en la versión disponible aquí."
+      "h": "1a45e7f8bbb5",
+      "t": "**Los cuatro archivos .indd que abrimos con la herramienta de línea de comandos perdieron texto**, y DesignCraft elimina las notas finales sin avisar. Su herramienta de importación aparte lee .indd sin tener InDesign instalado, aunque no hemos probado la importación de .indd en la versión disponible aquí."
     },
     "rev:designcraft:qa[3][2]": {
       "h": "6e8cc8039d9e",
@@ -429,8 +429,8 @@
       "t": "Sin calificar"
     },
     "rev:designcraft:note:open-indd-files": {
-      "h": "7525bfb6deb9",
-      "t": "DesignCraft convierte los archivos de InDesign al abrirlos y elimina las notas finales sin avisar. Los cuatro archivos que abrimos perdieron texto y a tres les faltaban fuentes."
+      "h": "9aac1fc85d08",
+      "t": "DesignCraft convierte los archivos de InDesign al abrirlos y elimina las notas finales en silencio. Los cuatro archivos que abrimos con la herramienta de línea de comandos perdieron texto y a tres les faltaban fuentes. En Linux pudimos editar un titular en un folleto importado y volver a abrir la copia de DesignCraft."
     },
     "rev:designcraft:note:paragraph-and-character-styles": {
       "h": "177a87bb8e9f",
