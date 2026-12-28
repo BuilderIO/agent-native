@@ -379,6 +379,14 @@
     "rev:notecraft:story:searching-in-notecraft.clip.alt": {
       "h": "9081ca8ad6c3",
       "t": "가상의 다섯 페이지 노트북이 열린 NoteCraft Desktop 0.0.42에서 Search all pages에 Aurora를 입력하면 페이지 옆에 결과 드롭다운이 열리고 다섯 개 일치 중 일치하는 closing-notes 스니펫이 강조 표시되며, 검색을 지우면 열린 페이지로 돌아갑니다"
+    },
+    "rev:notecraft:story:searching-in-notecraft.img[1].alt": {
+      "h": "03f599ab0018",
+      "t": "QUERCUS가 입력된 NoteCraft 0.0.44 검색 상자에서 Bench Notebook > General 아래에 일치하는 노트 Bench Scan 하나만 표시되고 스니펫 quercus 1 1이 보입니다"
+    },
+    "rev:notecraft:story:searching-in-notecraft.img[1].detail": {
+      "h": "3c8b445822ff",
+      "t": "인쇄 텍스트 검색 결과"
     }
   }
 }

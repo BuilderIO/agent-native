@@ -379,6 +379,14 @@
     "rev:notecraft:story:searching-in-notecraft.clip.alt": {
       "h": "9081ca8ad6c3",
       "t": "खुले काल्पनिक पाँच-पृष्ठ नोटबुक के साथ NoteCraft Desktop 0.0.42 जहाँ Search all pages में Aurora टाइप करने से पृष्ठ के बगल में परिणाम ड्रॉपडाउन खुलता है और पाँच मेलों में से मेल खाता closing-notes स्निपेट हाइलाइट होता है, फिर खोज साफ़ करने से खुला पृष्ठ वापस आता है"
+    },
+    "rev:notecraft:story:searching-in-notecraft.img[1].alt": {
+      "h": "03f599ab0018",
+      "t": "NoteCraft 0.0.44 search box में QUERCUS टाइप किया गया है, जिसमें Bench Notebook > General के तहत एकमात्र मेल खाती note Bench Scan दिखाई देती है और snippet quercus 1 1 दिखता है"
+    },
+    "rev:notecraft:story:searching-in-notecraft.img[1].detail": {
+      "h": "3c8b445822ff",
+      "t": "मुद्रित-पाठ खोज परिणाम"
     }
   }
 }

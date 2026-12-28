@@ -379,6 +379,14 @@
     "rev:notecraft:story:searching-in-notecraft.clip.alt": {
       "h": "9081ca8ad6c3",
       "t": "NoteCraft Desktop 0.0.42 مع دفتر خيالي من خمس صفحات مفتوحًا حيث يؤدي كتابة Aurora في Search all pages إلى فتح قائمة النتائج المنسدلة بجانب الصفحة مع تمييز مقتطف closing-notes المطابق بين خمس نتائج، ثم يعيد مسح البحث الصفحة المفتوحة"
+    },
+    "rev:notecraft:story:searching-in-notecraft.img[1].alt": {
+      "h": "03f599ab0018",
+      "t": "مربع بحث NoteCraft 0.0.44 مع إدخال QUERCUS، يعرض الملاحظة المطابقة الوحيدة Bench Scan تحت Bench Notebook > General مع المقتطف quercus 1 1"
+    },
+    "rev:notecraft:story:searching-in-notecraft.img[1].detail": {
+      "h": "3c8b445822ff",
+      "t": "نتيجة بحث النص المطبوع"
     }
   }
 }
