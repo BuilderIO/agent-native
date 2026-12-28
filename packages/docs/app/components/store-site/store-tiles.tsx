@@ -182,7 +182,10 @@ export function FeatureCard({
   const ratio = shape ? shape.width / shape.height : frameRatio;
   const tall = ratio < frameRatio;
   const clip = video && image && (
-    <div className="w-full rounded-[inherit]">
+    <div
+      className="mx-auto w-full self-center rounded-[inherit]"
+      style={tall ? { maxWidth: `${(ratio / frameRatio) * 100}%` } : undefined}
+    >
       <StoreVideo
         clip={video}
         poster={image}

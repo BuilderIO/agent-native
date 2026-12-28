@@ -43,6 +43,7 @@
   align-items: center;
   display: grid;
   flex: 1;
+  justify-items: end;
   min-width: 0;
 }
 
