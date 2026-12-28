@@ -185,18 +185,30 @@ function belongsToChannel(
   );
 }
 
-function hasIntelInstaller(release: GhRelease): boolean {
+// Releases go public with the Apple silicon installer first. These follow later,
+// or never if their build fails.
+const LATER_INSTALLERS = [
+  "mac-x64",
+  "windows-x64",
+  "linux-appimage-x64",
+  "linux-appimage-arm64",
+] as const satisfies DesktopAssetKind[];
+
+function hasInstaller(release: GhRelease, kind: DesktopAssetKind): boolean {
   return release.assets.some(
-    (asset) => classifyDesktopAsset(asset.name) === "mac-x64",
+    (asset) => classifyDesktopAsset(asset.name) === kind,
   );
 }
 
 async function findLatestDesktopReleases(
   channel: DesktopReleaseChannel,
-): Promise<{ latest: GhRelease; intel: GhRelease | null } | null> {
+): Promise<{
+  latest: GhRelease;
+  newestWith: Map<DesktopAssetKind, GhRelease>;
+} | null> {
   let best: GhRelease | null = null;
-  let intel: GhRelease | null = null;
-  const isNewer = (release: GhRelease, current: GhRelease | null) =>
+  const newestWith = new Map<DesktopAssetKind, GhRelease>();
+  const isNewer = (release: GhRelease, current: GhRelease | null | undefined) =>
     !current ||
     new Date(release.published_at).getTime() >
       new Date(current.published_at).getTime();
@@ -206,11 +218,16 @@ async function findLatestDesktopReleases(
     for (const release of batch) {
       if (!belongsToChannel(release, channel)) continue;
       if (isNewer(release, best)) best = release;
-      if (hasIntelInstaller(release) && isNewer(release, intel)) {
-        intel = release;
+      for (const kind of LATER_INSTALLERS) {
+        if (
+          hasInstaller(release, kind) &&
+          isNewer(release, newestWith.get(kind))
+        ) {
+          newestWith.set(kind, release);
+        }
       }
     }
-    if (best) return { latest: best, intel };
+    if (best) return { latest: best, newestWith };
     if (batch.length < PER_PAGE) break;
   }
   return null;
@@ -250,30 +267,31 @@ async function buildManifest(
     });
   }
 
-  const { latest, intel } = found;
+  const { latest, newestWith } = found;
   const describe = (asset: GhAsset) => ({
     name: asset.name,
     url: asset.browser_download_url,
     size: asset.size,
     kind: classifyDesktopAsset(asset.name),
   });
-  const olderIntel =
-    intel && !hasIntelInstaller(latest)
-      ? intel.assets
-          .map(describe)
-          .filter((asset) => asset.kind === "mac-x64")
-          .map((asset) => ({
-            ...asset,
-            version: intel.tag_name.replace(/^v/, ""),
-          }))
-      : [];
+  const olderInstallers = LATER_INSTALLERS.flatMap((kind) => {
+    const release = newestWith.get(kind);
+    if (!release || release === latest) return [];
+    return release.assets
+      .map(describe)
+      .filter((asset) => asset.kind === kind)
+      .map((asset) => ({
+        ...asset,
+        version: release.tag_name.replace(/^v/, ""),
+      }));
+  });
 
   return {
     version: latest.tag_name.replace(/^v/, ""),
     tag: latest.tag_name,
     pub_date: latest.published_at,
     notes: latest.body,
-    assets: [...latest.assets.map(describe), ...olderIntel],
+    assets: [...latest.assets.map(describe), ...olderInstallers],
   };
 }
 

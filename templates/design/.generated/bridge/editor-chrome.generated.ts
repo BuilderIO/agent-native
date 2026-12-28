@@ -10920,14 +10920,14 @@ export const editorChromeBridgeScript: string = `"use strict";
       ].filter(Boolean);
     }
     function buildGapSpacingHandles(el, rect, cs) {
+      var isFlex = cs.display === "flex" || cs.display === "inline-flex";
+      var isGrid = cs.display === "grid" || cs.display === "inline-grid";
+      if (!isFlex && !isGrid) return [];
       var children = visibleLayoutChildren(el);
       if (children.length < 2) return [];
       var handles = [];
       var line = chromeLineScale();
       var tickLength = 8 * line;
-      var isFlex = cs.display === "flex" || cs.display === "inline-flex";
-      var isGrid = cs.display === "grid" || cs.display === "inline-grid";
-      if (!isFlex && !isGrid) return handles;
       var primaryAxis = isFlex && cs.flexDirection && cs.flexDirection.indexOf("column") === 0 ? "y" : "x";
       var childRects = children.map(function(child) {
         return childLocalRect(child, rect);

@@ -47,6 +47,37 @@ function parseWithImportedStylesheet(
 }
 
 describe("primitive drop target authored layout fallback", () => {
+  it.each(["display:block", "display:flex;flex-direction:column"])(
+    "measures each sibling a fixed number of times in a long %s list",
+    (display) => {
+      const styleReads = vi.spyOn(HTMLElement.prototype, "style", "get");
+      const parseList = (count: number) => {
+        styleReads.mockClear();
+        const primitives = parsePrimitivesFromScreen({
+          id: `list-${count}`,
+          filename: "list.html",
+          content: `<!doctype html><html><body><div style="${display}">${Array.from(
+            { length: count },
+            (_, index) =>
+              `<div data-agent-native-node-id="item-${index}" style="width:20px;height:10px;margin-bottom:2px"></div>`,
+          ).join("")}</div></body></html>`,
+        });
+        return { primitives, reads: styleReads.mock.calls.length };
+      };
+      try {
+        const short = parseList(50);
+        const long = parseList(200);
+        expect(long.primitives.map(({ localTop }) => localTop)).toEqual(
+          Array.from({ length: 200 }, (_, index) => index * 12),
+        );
+        expect(short.reads).toBeGreaterThan(0);
+        expect(long.reads / short.reads).toBeLessThan(5);
+      } finally {
+        styleReads.mockRestore();
+      }
+    },
+  );
+
   it("prefers the deepest equal-sized nested container", () => {
     const screen = {
       id: "equal-nested-screen",

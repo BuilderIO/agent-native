@@ -629,7 +629,12 @@ function hasMatchingStylesheetValue(
         ) {
           return { kind: "unknown" };
         }
-        const size = parentContentSize(current, axis, new Map(), new Set());
+        const size = parentContentSize(
+          current,
+          axis,
+          createAuthoredLayoutCache(),
+          new Set(),
+        );
         if (!Number.isFinite(size)) return { kind: "unknown" };
         const matches =
           feature === "min-"
@@ -1106,10 +1111,20 @@ type InlineNumericProperty =
   | "columnGap";
 
 type AuthoredSizeAxis = "x" | "y";
-type AuthoredSizeCache = Map<
-  Element,
-  Partial<Record<AuthoredSizeAxis, number>>
->;
+interface AuthoredFlow {
+  children: Element[];
+  indexByElement: Map<Element, number>;
+  // extentBefore[axis][n] is the space the first n children take up.
+  extentBefore: Partial<Record<AuthoredSizeAxis, number[]>>;
+}
+interface AuthoredLayoutCache {
+  sizes: Map<Element, Partial<Record<AuthoredSizeAxis, number>>>;
+  flows: Map<Element, AuthoredFlow>;
+}
+
+function createAuthoredLayoutCache(): AuthoredLayoutCache {
+  return { sizes: new Map(), flows: new Map() };
+}
 
 function inlineNumber(element: Element, property: InlineNumericProperty) {
   const value = (element as HTMLElement).style[property];
@@ -1120,7 +1135,7 @@ function inlineNumber(element: Element, property: InlineNumericProperty) {
 function elementInlineSize(
   element: Element,
   axis: "x" | "y",
-  cache?: AuthoredSizeCache,
+  cache?: AuthoredLayoutCache,
   visiting?: Set<Element>,
 ) {
   return authoredElementSize(element, axis, cache, visiting);
@@ -1340,7 +1355,7 @@ function elementBoxDecorationSize(element: Element, axis: AuthoredSizeAxis) {
 function elementOuterSize(
   element: Element,
   axis: AuthoredSizeAxis,
-  cache?: AuthoredSizeCache,
+  cache?: AuthoredLayoutCache,
   visiting?: Set<Element>,
 ) {
   const size = elementInlineSize(element, axis, cache, visiting);
@@ -1350,7 +1365,12 @@ function elementOuterSize(
   const dimension = style[axis === "x" ? "width" : "height"];
   const parent = element.parentElement;
   const reference = parent
-    ? parentContentSize(parent, axis, cache ?? new Map(), visiting ?? new Set())
+    ? parentContentSize(
+        parent,
+        axis,
+        cache ?? createAuthoredLayoutCache(),
+        visiting ?? new Set(),
+      )
     : 0;
   const explicitDimension = parseAuthoredLength(dimension, reference) !== null;
   const explicitFlexBasis =
@@ -1462,7 +1482,7 @@ function flexMainAxisGap(parent: Element, axis: AuthoredSizeAxis) {
 function parentContentSize(
   parent: Element,
   axis: AuthoredSizeAxis,
-  cache: AuthoredSizeCache,
+  cache: AuthoredLayoutCache,
   visiting: Set<Element>,
 ) {
   const size = authoredElementSize(parent, axis, cache, visiting);
@@ -1485,7 +1505,7 @@ function authoredGridTrackSize(
   parent: Element,
   axis: AuthoredSizeAxis,
   reference: number,
-  cache: AuthoredSizeCache,
+  cache: AuthoredLayoutCache,
   visiting: Set<Element>,
 ) {
   const parentStyle = (parent as HTMLElement).style;
@@ -1515,7 +1535,7 @@ function flexItemBaseSize(
   element: Element,
   axis: AuthoredSizeAxis,
   reference: number,
-  cache: AuthoredSizeCache,
+  cache: AuthoredLayoutCache,
   visiting: Set<Element>,
 ) {
   const basis = flexBasis(element, reference);
@@ -1541,7 +1561,7 @@ function flexAvailableSize(
   axis: AuthoredSizeAxis,
   parent: Element,
   available: number,
-  cache: AuthoredSizeCache,
+  cache: AuthoredLayoutCache,
   visiting: Set<Element>,
 ) {
   if (flexMainAxis(parent) !== axis) return available;
@@ -1580,7 +1600,7 @@ function flexAvailableSize(
 function intrinsicContentSize(
   element: Element,
   axis: AuthoredSizeAxis,
-  cache: AuthoredSizeCache,
+  cache: AuthoredLayoutCache,
   visiting: Set<Element>,
 ) {
   const leading =
@@ -1617,10 +1637,10 @@ function intrinsicContentSize(
 function authoredElementSize(
   element: Element,
   axis: AuthoredSizeAxis,
-  cache: AuthoredSizeCache = new Map(),
+  cache: AuthoredLayoutCache = createAuthoredLayoutCache(),
   visiting: Set<Element> = new Set(),
 ): number {
-  const cached = cache.get(element)?.[axis];
+  const cached = cache.sizes.get(element)?.[axis];
   if (cached !== undefined) return cached;
   if (visiting.has(element)) return 0;
   visiting.add(element);
@@ -1707,9 +1727,9 @@ function authoredElementSize(
 
   const resolved = Math.max(0, size ?? 0);
   visiting.delete(element);
-  const current = cache.get(element) ?? {};
+  const current = cache.sizes.get(element) ?? {};
   current[axis] = resolved;
-  cache.set(element, current);
+  cache.sizes.set(element, current);
   return resolved;
 }
 
@@ -1802,9 +1822,61 @@ export function authoredTextIntrinsicSize(element: Element) {
   };
 }
 
+function authoredFlow(parent: Element, cache: AuthoredLayoutCache) {
+  let flow = cache.flows.get(parent);
+  if (!flow) {
+    const children =
+      flexMainAxis(parent) === null
+        ? Array.from(parent.children).filter((child) => !isOutOfFlow(child))
+        : flexFlowChildren(parent);
+    flow = {
+      children,
+      indexByElement: new Map(children.map((child, index) => [child, index])),
+      extentBefore: {},
+    };
+    cache.flows.set(parent, flow);
+  }
+  return flow;
+}
+
+// Extends a running total per parent, so positioning every child of a long
+// list doesn't measure all of the earlier siblings again for each one.
+function precedingFlowExtent(
+  element: Element,
+  parent: Element,
+  axis: AuthoredSizeAxis,
+  cache: AuthoredLayoutCache,
+  visiting: Set<Element>,
+) {
+  const flow = authoredFlow(parent, cache);
+  const index = flow.indexByElement.get(element);
+  if (index === undefined) return 0;
+  const gap = flexMainAxis(parent) === null ? 0 : flexMainAxisGap(parent, axis);
+  const extents = (flow.extentBefore[axis] ??= [0]);
+  let measured = Math.min(index, extents.length - 1);
+  let extent = extents[measured] ?? 0;
+  for (const sibling of flow.children.slice(measured, index)) {
+    extent +=
+      elementOuterSize(sibling, axis, cache, visiting) +
+      inlineNumber(sibling, axis === "x" ? "marginLeft" : "marginTop") +
+      inlineNumber(sibling, axis === "x" ? "marginRight" : "marginBottom") +
+      gap;
+    measured += 1;
+    // A sibling still being measured reports a provisional 0 and stays out of
+    // the size cache; totals that include it must not be kept either.
+    if (
+      extents.length === measured &&
+      cache.sizes.get(sibling)?.[axis] !== undefined
+    ) {
+      extents.push(extent);
+    }
+  }
+  return extent;
+}
+
 export function authoredElementPosition(
   element: Element,
-  cache: AuthoredSizeCache = new Map(),
+  cache: AuthoredLayoutCache = createAuthoredLayoutCache(),
   visiting: Set<Element> = new Set(),
 ): Point {
   let x = 0;
@@ -1831,12 +1903,8 @@ export function authoredElementPosition(
       y +=
         inlineNumber(parent, "paddingTop") +
         inlineNumber(parent, "borderTopWidth");
-      const siblings: Element[] = Array.from(parent.children);
-      const index = siblings.indexOf(cursor);
       const display = parentStyle.display;
       const isFlex = display === "flex" || display === "inline-flex";
-      const flowChildren = isFlex ? flexFlowChildren(parent) : [];
-      const flowIndex = flowChildren.indexOf(cursor);
       const isGrid = display === "grid" || display === "inline-grid";
       const isRow =
         isFlex && !(parentStyle.flexDirection || "row").startsWith("column");
@@ -1845,27 +1913,16 @@ export function authoredElementPosition(
         (parentStyle.flexDirection || "row").endsWith("-reverse") !==
           (isRow &&
             resolveAuthoredDirection(parent, parent.ownerDocument) === "rtl");
-      const gap = isFlex ? flexMainAxisGap(parent, isRow ? "x" : "y") : 0;
       if (isFlex) {
         if (reversesFlexFlow) {
           const axis = isRow ? "x" : "y";
-          const precedingExtent = flowChildren
-            .slice(0, flowIndex)
-            .reduce(
-              (extent, sibling) =>
-                extent +
-                elementOuterSize(sibling, axis, cache, visiting) +
-                inlineNumber(
-                  sibling,
-                  axis === "x" ? "marginLeft" : "marginTop",
-                ) +
-                inlineNumber(
-                  sibling,
-                  axis === "x" ? "marginRight" : "marginBottom",
-                ) +
-                gap,
-              0,
-            );
+          const precedingExtent = precedingFlowExtent(
+            cursor,
+            parent,
+            axis,
+            cache,
+            visiting,
+          );
           const contentEnd = parentContentSize(parent, axis, cache, visiting);
           const offset =
             contentEnd -
@@ -1883,9 +1940,7 @@ export function authoredElementPosition(
       if (isGrid) {
         const columnValue = gridStartValue(style, "column");
         const rowValue = gridStartValue(style, "row");
-        const autoChildren = siblings.filter(
-          (sibling) => !isOutOfFlow(sibling),
-        );
+        const autoChildren = authoredFlow(parent, cache).children;
         const columns = gridTracks(parentStyle.gridTemplateColumns);
         const rows = gridTracks(parentStyle.gridTemplateRows);
         const baseColumnCount = Math.max(1, columns.length);
@@ -2035,31 +2090,17 @@ export function authoredElementPosition(
             .slice(0, row - 1)
             .reduce((sum, _track, index) => sum + rowSizes[index] + gapY, 0);
         }
-      } else if (isFlex && flowIndex > 0 && !reversesFlexFlow) {
-        for (const sibling of flowChildren.slice(0, flowIndex)) {
-          if (isRow) {
-            x +=
-              elementOuterSize(sibling, "x", cache, visiting) +
-              inlineNumber(sibling, "marginLeft") +
-              inlineNumber(sibling, "marginRight") +
-              gap;
-          } else {
-            y +=
-              elementOuterSize(sibling, "y", cache, visiting) +
-              inlineNumber(sibling, "marginTop") +
-              inlineNumber(sibling, "marginBottom") +
-              gap;
-          }
-        }
-      } else if (!isFlex && index > 0) {
-        const previous = siblings.slice(0, index);
-        for (const sibling of previous) {
-          if (isOutOfFlow(sibling)) continue;
-          y +=
-            elementOuterSize(sibling, "y", cache, visiting) +
-            inlineNumber(sibling, "marginTop") +
-            inlineNumber(sibling, "marginBottom");
-        }
+      } else if (!reversesFlexFlow) {
+        const axis = isRow ? "x" : "y";
+        const offset = precedingFlowExtent(
+          cursor,
+          parent,
+          axis,
+          cache,
+          visiting,
+        );
+        if (axis === "x") x += offset;
+        else y += offset;
       }
       if (style.position === "relative" || style.position === "sticky") {
         x += inlineNumber(cursor, "left");
@@ -2118,7 +2159,7 @@ export function parsePrimitivesFromScreen(
       doc,
       destinationViewportForScreen(screen),
     );
-    const sizeCache: AuthoredSizeCache = new Map();
+    const layoutCache = createAuthoredLayoutCache();
     const projection = buildCodeLayerProjection(screen.content, { source });
     const projectionParentIdByNodeId = new Map(
       projection.nodes.map((node) => [node.id, node.parentId]),
@@ -2130,11 +2171,25 @@ export function parsePrimitivesFromScreen(
     const projectionParentIdByElement = new Map<Element, string>();
     const ambiguousIdentityElements = new Set<Element>();
     const domOrderByElement = new Map<Element, number>();
+    const elementsByAuthoredNodeId = new Map<string, Element[]>();
     Array.from(doc.querySelectorAll("*")).forEach((element, index) => {
       domOrderByElement.set(element, index);
+      const authoredNodeId = element.getAttribute("data-agent-native-node-id");
+      if (!authoredNodeId) return;
+      const sameId = elementsByAuthoredNodeId.get(authoredNodeId);
+      if (sameId) sameId.push(element);
+      else elementsByAuthoredNodeId.set(authoredNodeId, [element]);
     });
     for (const node of projection.nodes) {
-      const matches = Array.from(doc.querySelectorAll(node.path));
+      // The path ends in the node's own selector, so an id narrows the match
+      // without searching the whole document for every node.
+      const matches = node.selector.startsWith("[data-agent-native-node-id=")
+        ? (
+            elementsByAuthoredNodeId.get(
+              node.dataAttributes["data-agent-native-node-id"] ?? "",
+            ) ?? []
+          ).filter((element) => element.matches(node.path))
+        : Array.from(doc.querySelectorAll(node.path));
       if (matches.length !== 1 || !matches[0]) continue;
       const element = matches[0];
       if (projectionIdentityByElement.has(element)) {
@@ -2165,9 +2220,9 @@ export function parsePrimitivesFromScreen(
       const primitiveKind = (
         element.getAttribute("data-an-primitive") || ""
       ).toLowerCase();
-      const position = authoredElementPosition(element, sizeCache);
-      const width = elementOuterSize(element, "x", sizeCache);
-      const height = elementOuterSize(element, "y", sizeCache);
+      const position = authoredElementPosition(element, layoutCache);
+      const width = elementOuterSize(element, "x", layoutCache);
+      const height = elementOuterSize(element, "y", layoutCache);
       if (width <= 0 || height <= 0) return;
 
       const isContainer = isPrimitiveContainer({
@@ -2279,7 +2334,7 @@ export function parsePrimitivesFromScreen(
           flowChildren.reduce(
             (used, child) =>
               used +
-              elementOuterSize(child, autoLayoutAxis, sizeCache) +
+              elementOuterSize(child, autoLayoutAxis, layoutCache) +
               inlineNumber(
                 child,
                 autoLayoutAxis === "x" ? "marginLeft" : "marginTop",
@@ -2321,7 +2376,7 @@ export function parsePrimitivesFromScreen(
                     parentContentSize(
                       element,
                       autoLayoutAxis,
-                      sizeCache,
+                      layoutCache,
                       new Set(),
                     ),
                   ))) &&
@@ -2334,7 +2389,7 @@ export function parsePrimitivesFromScreen(
                 parentContentSize(
                   element,
                   autoLayoutAxis,
-                  sizeCache,
+                  layoutCache,
                   new Set(),
                 ),
               ) &&
@@ -2362,7 +2417,7 @@ export function parsePrimitivesFromScreen(
           ) &&
           !["wrap", "wrap-reverse"].includes(style.flexWrap.trim()) &&
           usedMainAxisSpace <=
-            parentContentSize(element, autoLayoutAxis, sizeCache, new Set()) +
+            parentContentSize(element, autoLayoutAxis, layoutCache, new Set()) +
               0.5;
       }
       const autoLayoutOrderKnown =

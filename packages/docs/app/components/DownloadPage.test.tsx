@@ -1090,6 +1090,48 @@ describe("DownloadPage", () => {
       ).toBe("agentnative-app://store/app/excalidraw");
     });
 
+    it("offers an older Windows installer with its version, also when offline", async () => {
+      const name = "Agent-Native-1.2.2-x64.exe";
+      const older = {
+        ...installer("x64", name),
+        url: releases + "/download/v1.2.2/" + name,
+        version: "1.2.2",
+      };
+      const mismatched = { ...older, version: "1.2.1" };
+      fetchMock.mockResolvedValueOnce(
+        Response.json({ ...bothMacManifest, assets: [mismatched, older] }),
+      );
+      render(<DownloadPage />);
+      const primary = await screen.findByRole("link", {
+        name: "Download for Windows (x64) (1.2.2)",
+      });
+      expect(primary.getAttribute("href")).toBe(older.url);
+      expect(
+        screen.getByText(/\(1\.2\.2\)/, {
+          selector: "a[href] > span:first-child",
+        }),
+      ).toBeTruthy();
+      expect(
+        screen.queryByRole("button", {
+          name: /notified.*Windows|Windows.*notified/,
+        }),
+      ).toBeNull();
+
+      cleanup();
+      fetchMock.mockResolvedValueOnce(
+        Response.json({ ...bothMacManifest, assets: [older] }),
+      );
+      render(<DownloadPage />);
+      await screen.findByRole("link", { name: /Windows.*1\.2\.2/ });
+      cleanup();
+      fetchMock.mockRejectedValueOnce(new Error("offline"));
+      render(<DownloadPage />);
+      const saved = await screen.findByRole("link", {
+        name: /Windows.*1\.2\.2/,
+      });
+      expect(saved.getAttribute("href")).toBe(older.url);
+    });
+
     it("omits Edge guidance when a Mac visitor downloads the Windows installer", async () => {
       Object.defineProperty(navigator, "userAgent", {
         configurable: true,
