@@ -114,13 +114,9 @@ it.each(reviews)("shows up to four large mods in the $id review", (review) => {
     request: new Request(siteUrl + review.path),
   });
   assert("score" in report);
-  const { original, questions, ...props } = report;
+  const { questions, ...props } = report;
   const container = show(
-    <StoreReview
-      {...props}
-      {...(original && { original })}
-      {...(questions && { questions })}
-    />,
+    <StoreReview {...props} {...(questions && { questions })} />,
   );
   const mods = modsForApp(review.id);
   // oracle-change: Reviews omit withdrawn mods and mods for paused apps.
