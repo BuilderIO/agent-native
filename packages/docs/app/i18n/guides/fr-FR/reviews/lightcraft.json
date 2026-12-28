@@ -121,8 +121,8 @@
       "t": "**Lightroom Classic est le plus rapide pour exporter une séance terminée, darktable juste derrière.** RawTherapee prend nettement plus longtemps, et LightCraft peut prendre plusieurs minutes même avec un correctif de plantage que la version propre de ses éditeurs n'a pas.\n\nPour ouvrir un nouveau dossier, darktable et RawTherapee semblent presque instantanés, et darktable éclaircit un lot le plus vite."
     },
     "rev:lightcraft:method[0][0]": {
-      "h": "dab94760f424",
-      "t": "Nous avons utilisé les applications web et Mac, versions 0.22.0 et 0.23.0. La note Fonctionnalités concerne l’application de bureau, car nous n’avons vérifié que certaines fonctionnalités dans la version web. La prise en charge du catalogue sur le bureau repose sur la documentation. Sur un Mac, LightCraft 0.23.0 a appliqué un préréglage XMP synthétique à un PNG. L’exposition est passée à +0.50 et le contraste à +25. La réinitialisation a restauré les paramètres d’origine. Nous n’avons pas essayé les fichiers .lrtemplate. La limitation liée au profil du préréglage s’applique à la version 0.23.0."
+      "h": "9993270f0adf",
+      "t": "Nous avons utilisé les applications web et Mac, versions 0.22.0 et 0.23.0. La note Fonctionnalités couvre l’application de bureau, car nous n’avons vérifié que quelques fonctions sur le web. La prise en charge des catalogues sur ordinateur provient de la documentation. Sur Mac, LightCraft 0.23.0 a appliqué un préréglage XMP synthétique à un PNG. L’exposition est passée à +0,50 et le contraste à +25. Reset a restauré les réglages d’origine. Dans un test séparé, nous avons utilisé File > Import Profiles & Presets pour ouvrir un fichier .lrtemplate écrit à la main. À Amount 100, le préréglage a réglé Exposure sur −0,75 et Contrast sur −20. La limite concernant les profils de préréglages s’applique à la 0.23.0."
     },
     "rev:lightcraft:method[1][0]": {
       "h": "0e307fce8693",
@@ -193,12 +193,12 @@
       "t": "Les petits lots RAW (jusqu’à 30 mégapixels) s’exportaient sans problème. **Les lots contenant une photo de 42 mégapixels ou plus plantaient à répétition et ne produisaient aucun fichier.**"
     },
     "rev:lightcraft:compat.table.row[2].c[0]": {
-      "h": "27df9d5775f1",
-      "t": "Préréglage XMP appliqué sur Mac"
+      "h": "3e1bfa679d7c",
+      "t": "Deux formats appliqués sur Mac"
     },
     "rev:lightcraft:compat.table.row[2].c[1]": {
-      "h": "1bb58279868e",
-      "t": "L’application Mac a éclairci la photo et augmenté le contraste pour correspondre au préréglage. Le sélecteur de préréglages de l’application web ne s’est pas ouvert. LightCraft ne peut pas lire les fichiers de profils de couleur distincts d’Adobe, si bien que les préréglages qui en dépendent peuvent sembler différents ou n’avoir aucun effet visible."
+      "h": "c129221cf3ad",
+      "t": "Notre préréglage XMP a augmenté l’exposition et le contraste. Notre préréglage .lrtemplate a abaissé les deux. Le sélecteur de préréglages de l’application web ne s’est pas ouvert. LightCraft ne peut pas lire les fichiers de profil de couleur séparés d’Adobe : les préréglages qui en dépendent peuvent donc paraître différents ou n’avoir aucun effet visible."
     },
     "rev:lightcraft:story:compare-shots.heading": {
       "h": "70a720a71b30",
@@ -337,8 +337,8 @@
       "t": "Mes préréglages Lightroom fonctionneront-ils dans LightCraft ?"
     },
     "rev:lightcraft:qa[3][1]": {
-      "h": "1fd20665fe0b",
-      "t": "**Un préréglage nécessitant un profil distinct peut n’avoir aucun effet visible.** L’application de bureau lit les préréglages Lightroom et leur substitue sa propre version d’Adobe Color.\n\nDans l’application web, Import Profiles & Presets n’a pas ouvert de sélecteur de fichiers."
+      "h": "65b6b8cc6b48",
+      "t": "**Un préréglage qui nécessite un profil séparé peut n’avoir aucun effet visible.** L’application Mac a appliqué nos préréglages XMP et .lrtemplate. LightCraft remplace Adobe Color par sa propre version.\n\nDans l’application web, Import Profiles & Presets n’a pas ouvert de sélecteur de fichiers."
     },
     "rev:lightcraft:qa[3][2]": {
       "h": "381faac36c0f",
@@ -597,8 +597,8 @@
       "t": "Adobe Lightroom et LightCraft proposent tous deux le recadrage et des curseurs pour redresser les murs inclinés. Le redressement automatique de LightCraft peut se tromper sur de vrais bâtiments ; vous devrez peut-être utiliser les curseurs."
     },
     "rev:lightcraft:note:bring-lightroom-presets": {
-      "h": "3ab4c94a4e9a",
-      "t": "Sur un Mac, LightCraft a appliqué l’exposition et le contraste d’un préréglage XMP. Les préréglages qui nécessitent un profil de couleur Adobe distinct peuvent sembler différents ou n’avoir aucun effet visible."
+      "h": "2f2df61e4f13",
+      "t": "Sur Mac, LightCraft a appliqué les réglages d’exposition et de contraste des deux préréglages que nous avons créés, un XMP et un .lrtemplate. Les préréglages qui dépendent d’un profil de couleur Adobe séparé peuvent paraître différents ou n’avoir aucun effet visible."
     },
     "rev:lightcraft:note:export-photo": {
       "h": "7d77e010c5a8",

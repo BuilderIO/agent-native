@@ -121,8 +121,8 @@
       "t": "**Lightroom Classic 匯出完成拍攝的速度最快，darktable 緊隨其後。** RawTherapee 明顯更慢，即使 LightCraft 有其製造商自身發行版缺少的當機修復，它仍可能需要數分鐘。\n\n開啟新資料夾時，darktable 和 RawTherapee 感覺幾乎立即完成，darktable 使一批照片變亮最快。"
     },
     "rev:lightcraft:method[0][0]": {
-      "h": "dab94760f424",
-      "t": "我們使用了網頁版與 Mac 版應用程式，版本為 0.22.0 與 0.23.0。功能評分涵蓋桌面版應用程式，因為我們只在網頁版檢查了部分功能。桌面版目錄支援的資訊來自文件。在 Mac 上，LightCraft 0.23.0 將一個合成的 XMP 預設集套用到 PNG 檔案，曝光提升至 +0.50，對比度提升至 +25。重設可還原原始設定。我們沒有嘗試 .lrtemplate 檔案。預設集設定檔的限制適用於 0.23.0。"
+      "h": "9993270f0adf",
+      "t": "我們使用了網頁版與 Mac 版應用程式，版本為 0.22.0 與 0.23.0。由於我們在網頁端只檢查了部分功能，功能評級對應桌面端應用程式。桌面端目錄支援資訊來自文件。在 Mac 上，LightCraft 0.23.0 對一張 PNG 套用了一份合成 XMP 預設集，曝光升至 +0.50、對比度升至 +25，Reset 還原了原始設定。在另一項測試中，我們使用 File > Import Profiles & Presets 開啟了一份手寫的 .lrtemplate 檔案；在 Amount 100 下，該預設集將 Exposure 設為 −0.75、Contrast 設為 −20。預設集描述檔限制適用於 0.23.0。"
     },
     "rev:lightcraft:method[1][0]": {
       "h": "0e307fce8693",
@@ -193,12 +193,12 @@
       "t": "較小的 RAW 批次（最高 30 百萬像素）匯出正常。**含有 42 百萬像素或更大照片的批次會反覆當機，而且不會產生任何檔案。**"
     },
     "rev:lightcraft:compat.table.row[2].c[0]": {
-      "h": "27df9d5775f1",
-      "t": "在 Mac 上套用了 XMP 預設集"
+      "h": "3e1bfa679d7c",
+      "t": "在 Mac 上套用了兩種格式"
     },
     "rev:lightcraft:compat.table.row[2].c[1]": {
-      "h": "1bb58279868e",
-      "t": "Mac 版應用程式讓照片變亮，並提高對比度以符合預設集。網頁版的預設集選擇器沒有開啟。LightCraft 無法讀取 Adobe 的獨立色彩設定檔檔案，因此依賴這類檔案的預設集，效果可能不同，或看起來沒有任何變化。"
+      "h": "c129221cf3ad",
+      "t": "我們的 XMP 預設集提高了曝光與對比度，.lrtemplate 預設集則同時降低了兩者。網頁應用程式的預設集選擇器沒有開啟。LightCraft 無法讀取 Adobe 的獨立色彩描述檔，因此仰賴這類檔案的預設集可能看起來不同或沒有可見效果。"
     },
     "rev:lightcraft:story:compare-shots.heading": {
       "h": "70a720a71b30",
@@ -337,8 +337,8 @@
       "t": "我的 Lightroom 預設集可以在 LightCraft 使用嗎？"
     },
     "rev:lightcraft:qa[3][1]": {
-      "h": "1fd20665fe0b",
-      "t": "**需要個別描述檔的預設集可能不會產生明顯效果。** 桌面應用程式會讀取 Lightroom 預設集，並以自己的 Adobe Color 版本取代。\n\n在網頁版中，Import Profiles & Presets 沒有開啟檔案選擇器。"
+      "h": "65b6b8cc6b48",
+      "t": "**需要獨立描述檔的預設集可能沒有可見效果。** Mac 應用程式套用了我們的 XMP 與 .lrtemplate 預設集。LightCraft 會以自己的版本取代 Adobe Color。\n\n在網頁應用程式中，Import Profiles & Presets 沒有開啟檔案選擇器。"
     },
     "rev:lightcraft:qa[3][2]": {
       "h": "381faac36c0f",
@@ -597,8 +597,8 @@
       "t": "Adobe Lightroom 和 LightCraft 都有裁切工具和用於校正傾斜牆面的滑桿。LightCraft 的自動校正有時無法正確處理真實建築，您可能需要使用滑桿調整。"
     },
     "rev:lightcraft:note:bring-lightroom-presets": {
-      "h": "3ab4c94a4e9a",
-      "t": "在 Mac 上，LightCraft 套用了 XMP 預設集中的曝光與對比度。需要 Adobe 獨立色彩設定檔的預設集，效果可能不同，或看起來沒有任何變化。"
+      "h": "2f2df61e4f13",
+      "t": "在 Mac 上，LightCraft 套用了我們製作的兩份預設集（一份 XMP、一份 .lrtemplate）中的曝光與對比度設定。需要獨立 Adobe 色彩描述檔的預設集可能看起來不同，或沒有可見效果。"
     },
     "rev:lightcraft:note:export-photo": {
       "h": "7d77e010c5a8",
