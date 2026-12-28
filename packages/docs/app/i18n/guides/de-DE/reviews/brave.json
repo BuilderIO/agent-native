@@ -57,8 +57,8 @@
       "t": "Brave eignet sich für Chrome-Nutzer, die einen integrierten Werbeblocker und Zugriff auf den Chrome Web Store möchten. Bleiben Sie bei Chrome, wenn Sie Google zum Synchronisieren Ihrer Geräte brauchen."
     },
     "rev:brave:v.intro": {
-      "h": "3181c3a434ba",
-      "t": "Bevor du ihn zu deinem Standardbrowser machst: **Kannst du auf deinem Smartphone dort weitermachen, wo du auf dem Computer aufgehört hast?**"
+      "h": "8c667086b7e7",
+      "t": "**Brave** übernahm alle drei Lesezeichen aus Chrome samt ihren Ordnern. Um Tabs und Passwörter mit dem Handy zu synchronisieren, ist ein weiterer Schritt nötig."
     },
     "rev:brave:v.good[0]": {
       "h": "1de928c44e5f",
@@ -595,6 +595,10 @@
     "rev:brave:story:can-i-bring-everything-from-chrome.b[3].img[0].detail": {
       "h": "64759ebf5596",
       "t": "Importoptionen"
+    },
+    "rev:brave:quickTake": {
+      "h": "cec3ca18107b",
+      "t": "**Brave** passt zu dir, wenn du Werbung direkt im Browser blockieren und den Chrome Web Store weiter nutzen möchtest. Für die Synchronisierung verbindest du deine Geräte mit einem privaten Code."
     }
   }
 }

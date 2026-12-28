@@ -57,8 +57,8 @@
       "t": "如果您是 Chrome 用户，想要内置广告拦截并继续使用 Chrome Web Store，Brave 很适合您。如果您依赖 Google 在设备间同步数据，可以继续使用 Chrome。"
     },
     "rev:brave:v.intro": {
-      "h": "3181c3a434ba",
-      "t": "在把它设为默认浏览器之前，先问自己：**你能在手机上接着看电脑上没看完的页面吗？**"
+      "h": "8c667086b7e7",
+      "t": "**Brave** 导入了我们在 Chrome 中的全部 3 个书签，连文件夹也保留了下来。要把标签页和密码同步到手机，还得多做一步。"
     },
     "rev:brave:v.good[0]": {
       "h": "1de928c44e5f",
@@ -595,6 +595,10 @@
     "rev:brave:story:can-i-bring-everything-from-chrome.b[3].img[0].detail": {
       "h": "64759ebf5596",
       "t": "导入选项"
+    },
+    "rev:brave:quickTake": {
+      "h": "cec3ca18107b",
+      "t": "如果你想用浏览器自带的广告拦截功能，又想继续使用 Chrome 应用商店，**Brave** 很合适。同步时需要用专属代码关联设备。"
     }
   }
 }

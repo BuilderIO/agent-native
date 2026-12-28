@@ -57,8 +57,8 @@
       "t": "如果您使用 Chrome，想要內建廣告封鎖功能，也想繼續使用 Chrome 線上應用程式商店，Brave 很適合您。如果您仰賴 Google 同步裝置，建議繼續使用 Chrome。"
     },
     "rev:brave:v.intro": {
-      "h": "3181c3a434ba",
-      "t": "在將它設為預設瀏覽器之前，**您能否在手機上接續電腦上的進度繼續瀏覽？**"
+      "h": "8c667086b7e7",
+      "t": "**Brave** 匯入了我們在 Chrome 中的 3 個書籤，連資料夾也都保留下來了。要把分頁和密碼同步到手機，還得多做一步。"
     },
     "rev:brave:v.good[0]": {
       "h": "1de928c44e5f",
@@ -595,6 +595,10 @@
     "rev:brave:story:can-i-bring-everything-from-chrome.b[3].img[0].detail": {
       "h": "64759ebf5596",
       "t": "匯入選項"
+    },
+    "rev:brave:quickTake": {
+      "h": "cec3ca18107b",
+      "t": "如果你想用瀏覽器內建的廣告封鎖功能，又想繼續使用 Chrome 線上應用程式商店，**Brave** 很適合。同步時需要用私人代碼連結裝置。"
     }
   }
 }
