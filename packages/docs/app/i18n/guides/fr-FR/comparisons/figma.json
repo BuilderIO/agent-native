@@ -593,8 +593,8 @@
       "t": "Dans FigCraft, vous pouvez relier des écrans et parcourir un prototype. OpenPencil ne peut pas encore relier un écran à un autre, même si un composant isolé, comme un interrupteur, peut réagir. Dans Agent-Native Design, les liens permettent de passer d’un écran à un autre dans l’aperçu interactif."
     },
     "cmp:figma:row:libraries.note": {
-      "h": "aba56e1f06b0",
-      "t": "Dans FigCraft Web 0.21.0, nous avons publié une bibliothèque, mais le serveur public exigeait une clé pour l’utiliser en équipe. Nous n’avons pas pu confirmer sa réutilisation dans un autre fichier. OpenPencil partage les bibliothèques via son cloud ou le stockage que vous configurez. Dans les versions Agent-Native, FigCraft ne peut pas joindre le serveur et OpenPencil conserve les bibliothèques en local. Agent-Native Design n’a pas de bibliothèque partagée."
+      "h": "12164b6f455f",
+      "t": "Une bibliothèque partagée laisse chaque fichier utiliser les mêmes boutons et styles. FigCraft en partage une via un serveur, sans comptes d'équipe. Dans OpenPencil, d'autres personnes ne peuvent utiliser la vôtre que via un stockage que vous configurez ou son service cloud. Les versions Agent-Native omettent cela. Celle de FigCraft montre les contrôles de bibliothèque, mais elle ne peut pas se connecter à un serveur. Celle d'OpenPencil garde les bibliothèques sur votre propre ordinateur. Agent-Native Design n'a aucune bibliothèque pour partager des éléments entre designs."
     },
     "cmp:figma:row:version-history.note": {
       "h": "2f6653740349",
