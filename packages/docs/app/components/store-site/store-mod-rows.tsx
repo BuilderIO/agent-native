@@ -7,6 +7,7 @@ import { communityModPath, type CommunityMod } from "./store-community-mods";
 import {
   apps,
   isLinuxOnly,
+  pauseReason,
   supportsLargeCards,
   withdrawnMods,
 } from "./store-content";
@@ -229,6 +230,14 @@ function ListingCard({ listing }: { listing: ModListing }) {
   );
 }
 
+function modAvailability(mod: Mod, name: string, t: Translate) {
+  if (withdrawnMods.has(mod.id))
+    return t("store.modDetail.unavailable", { name });
+  const paused = pauseReason(mod.app);
+  if (paused) return t(paused);
+  return isLinuxOnly(mod.app) ? t("store.linuxOnly") : undefined;
+}
+
 function ModTile({
   mod,
   summary,
@@ -247,11 +256,7 @@ function ModTile({
     app: mod.app,
     name,
     summary: stripHighlights(summary ?? copy.summary(mod.id)),
-    suffix: withdrawnMods.has(mod.id)
-      ? t("store.modDetail.unavailable", { name })
-      : isLinuxOnly(mod.app)
-        ? t("store.linuxOnly")
-        : undefined,
+    suffix: modAvailability(mod, name, t),
     href: modHref(path, mod),
     icon: <ModIcon mod={mod} />,
     image: still ? modImage(mod) : modCardPoster(mod),
@@ -425,9 +430,7 @@ export function ModRows({
       app: mod.app,
       name,
       summary: summaries?.[mod.id] ?? copy.summary(mod.id),
-      suffix: withdrawnMods.has(mod.id)
-        ? t("store.modDetail.unavailable", { name })
-        : undefined,
+      suffix: modAvailability(mod, name, t),
       href: modHref(path, mod),
       icon: <ModIcon mod={mod} />,
     };

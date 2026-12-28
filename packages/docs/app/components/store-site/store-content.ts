@@ -17,6 +17,10 @@ export function isLinuxOnly(appId: string | undefined) {
   return appId === "immich";
 }
 
+export function supportsInstaller(appId: string | undefined, kind: string) {
+  return !isLinuxOnly(appId) || kind === "linux-appimage-x64";
+}
+
 export const firstPartyNames = {
   mail: "Agent-Native Mail",
   calendar: "Agent-Native Calendar",
