@@ -93,8 +93,8 @@
       "t": "Conductor obtient la moitié des points pour les tâches dans le cloud, qui nécessitent au minimum un abonnement Pro."
     },
     "rev:t3:method[1][0]": {
-      "h": "2dad22cc8956",
-      "t": "Nous avons comparé T3 Code 0.1.17 (Beta) à Conductor 0.107.2 en décembre 2026. Nous avons utilisé la documentation des éditeurs et les retours d’utilisateurs en complément des vérifications ci-dessous.\n\nPour ce test, nous avons pris une capture de la zone de message de T3 Code et nous l’avons chronométrée face à Conductor. Lors d’un essai distinct, OpenCode 2.6.6 seul et via T3 Code 0.1.17 ont tous deux corrigé un export CSV sans modifier le nom de fichier existant ni une note hors gestion de versions. Un script fournissait la nouvelle tentative et le correctif. Cela n’a pas compté dans les notes.\n\nNous avons utilisé un compte Conductor gratuit pour le test de vitesse. Le 27 décembre, nous avons aussi essayé l’importation d’historique de T3 Code dans un profil neuf. La conversation Codex importée s’est souvenue d’un mot de code donné avant le changement. Nous n’avons pas testé les conversations Claude Code issues de Conductor ni le transfert d’un espace de travail complet.\n\nPour la vérification des outils, nous avons utilisé le serveur local de T3 Code 0.1.16, Claude Code 2.1.358 et Codex CLI 0.180.0. Des réponses scriptées ont demandé aux deux clients d’appeler un véritable outil MCP en lecture seule. Les deux ont renvoyé $37.52. Dans des sessions OpenCode 1.19.6 distinctes, deux modèles en direct ont utilisé un seul enregistrement OpenCode. Nous n’avons pas changé d’agent au cours d’une discussion en cours.\n\nPour les modifications enregistrées, nous avons utilisé T3 Code 0.1.18 dans Chromium sur Ubuntu et vérifié les 74 fichiers répartis sur dix projets npm. Nous avons modifié package.json à la main sans agent IA.\n\nPour l’exemple distinct avec ChatGPT, nous avons utilisé un navigateur non connecté et un projet Git d’exemple. Nous avons collé la réponse dans greeting.js et vérifié le diff. Seul ce fichier a été modifié. Les salutations avec nom et vide ont toutes deux fonctionné avant et après le redémarrage. Nous n’avons pas exécuté cette modification dans T3 Code, Claude Code ou Codex. Les instructions pour ces outils proviennent des guides mis en lien."
+      "h": "9b0e5d87b9a9",
+      "t": "Nous avons comparé T3 Code 0.1.17 (Beta) à Conductor 0.107.2 en décembre 2026. Nous avons utilisé la documentation des éditeurs et les retours d’utilisateurs en complément des vérifications ci-dessous.\n\nPour ce test, nous avons pris une capture de la zone de message de T3 Code et nous l’avons chronométrée face à Conductor. Lors d’un essai distinct, OpenCode 2.6.6 seul et via T3 Code 0.1.17 ont tous deux corrigé un export CSV sans modifier le nom de fichier existant ni une note hors gestion de versions. Un script fournissait la nouvelle tentative et le correctif. Cela n’a pas compté dans les notes.\n\nNous avons utilisé un compte Conductor gratuit pour le test de vitesse. Le 27 décembre, nous avons aussi essayé l’importation d’historique de T3 Code dans un profil neuf. La conversation Codex importée s’est souvenue d’un mot de code donné avant le changement. Nous n’avons pas testé les conversations Claude Code issues de Conductor ni le transfert d’un espace de travail complet.\n\nPour le test d’annulation, nous avons utilisé le serveur empaqueté de T3 Code 0.1.16 et son interface dans Chromium avec GPT-6.3 Astra Medium. Nous avons placé « Free delivery by Friday » dans le worktree avant le premier point de contrôle. Après la refonte de la carte par l’agent, la restauration a retrouvé les cinq fichiers d’origine octet par octet, y compris cette modification non validée. Dans l’espace de travail Codex de l’application ChatGPT, la boîte de dialogue Edit message indiquait le remplacement de la réponse et la suppression des messages suivants. Nous n’y avons pas vérifié de restauration de fichiers.\n\nDans une tâche distincte, T3 Code et l’espace de travail Codex de l’application ChatGPT ont tous deux installé le même paquet et réussi les trois tests sans nous demander d’approuver une étape. T3 utilisait Full access. Codex a réessayé après une erreur réseau. Les deux ont produit des fichiers de paquet et des lockfiles identiques. Ces vérifications n’ont pas compté dans la note de vitesse.\n\nPour la vérification des outils, nous avons utilisé le serveur local de T3 Code 0.1.16, Claude Code 2.1.358 et Codex CLI 0.180.0. Des réponses scriptées ont demandé aux deux clients d’appeler un véritable outil MCP en lecture seule. Les deux ont renvoyé $37.52. Dans des sessions OpenCode 1.19.6 distinctes, deux modèles en direct ont utilisé un seul enregistrement OpenCode. Nous n’avons pas changé d’agent au cours d’une discussion en cours.\n\nPour les modifications enregistrées, nous avons utilisé T3 Code 0.1.18 dans Chromium sur Ubuntu et vérifié les 74 fichiers répartis sur dix projets npm. Nous avons modifié package.json à la main sans agent IA.\n\nPour l’exemple distinct avec ChatGPT, nous avons utilisé un navigateur non connecté et un projet Git d’exemple. Nous avons collé la réponse dans greeting.js et vérifié le diff. Seul ce fichier a été modifié. Les salutations avec nom et vide ont toutes deux fonctionné avant et après le redémarrage. Nous n’avons pas exécuté cette modification dans T3 Code, Claude Code ou Codex. Les instructions pour ces outils proviennent des guides mis en lien."
     },
     "rev:t3:method[2][0]": {
       "h": "96369fcfc48f",
@@ -141,8 +141,8 @@
       "t": "Ouvrez le même dossier et choisissez Claude Code. Recherchez les sessions locales récentes dans l’outil d’importation."
     },
     "rev:t3:compat.table.row[1].c[0]": {
-      "h": "a26956bcabba",
-      "t": "Si vous utilisez uniquement Codex, vous pouvez continuer à travailler dans votre fil existant."
+      "h": "ac5c0628f60c",
+      "t": "Conservez votre fil actuel et examinez les modifications locales dans l’espace de travail Codex de l’application ChatGPT."
     },
     "rev:t3:compat.table.row[1].c[1]": {
       "h": "1641468af408",
@@ -161,8 +161,8 @@
       "t": "T3 Code peut-il donner à chaque tâche sa propre copie du projet ?"
     },
     "rev:t3:story:copies.b[0].t[0]": {
-      "h": "9f859d440d0a",
-      "t": "**Choisissez New worktree pour donner à une tâche sa propre copie.** Conductor le fait automatiquement."
+      "h": "d175e9674d28",
+      "t": "**Choisissez New worktree avant d’envoyer le premier message si vous voulez annuler des modifications de fichiers depuis le chat.** Conductor donne automatiquement sa propre copie à chaque tâche."
     },
     "rev:t3:story:copies.b[1].t[0]": {
       "h": "22e858933566",
@@ -173,8 +173,8 @@
       "t": "Le sélecteur de checkout de T3 Code ouvert sous la zone de message, affichant Current checkout et New worktree"
     },
     "rev:t3:story:copies.b[3].t[0]": {
-      "h": "609e667eaa69",
-      "t": "Les copies terminées restent sur votre disque, sauf si vous activez le nettoyage. T3 Code peut alors les supprimer après une fusion ou au bout du nombre de jours que vous choisissez."
+      "h": "6e8ccc1120d5",
+      "t": "**Pour annuler un changement, choisissez Edit from here sur votre message d’origine, puis Revert files too.** Cela a supprimé la refonte d’une fiche produit par l’agent et conservé la promesse de livraison que nous avions déjà modifiée dans ce worktree. Dans Current checkout, Revert files too était désactivé."
     },
     "rev:t3:story:copies.credit[0]": {
       "h": "949b2bad4e06",
@@ -711,6 +711,14 @@
     "orig:conductor:ch[3].fit": {
       "h": "b95d019c7781",
       "t": "pour gérer plusieurs agents sans quitter le terminal"
+    },
+    "rev:t3:story:copies.b[5].t[0]": {
+      "h": "609e667eaa69",
+      "t": "Les copies terminées restent sur votre disque, sauf si vous activez le nettoyage. T3 Code peut alors les supprimer après une fusion ou au bout du nombre de jours que vous choisissez."
+    },
+    "rev:t3:story:copies.b[4].t[0]": {
+      "h": "ce46050bd212",
+      "t": "**Sauvegardez tout travail effectué depuis ce message.** T3 avertit que la restauration des fichiers peut aussi annuler vos propres modifications. Choisissez Revert and keep changes pour revenir en arrière uniquement dans la conversation."
     }
   }
 }

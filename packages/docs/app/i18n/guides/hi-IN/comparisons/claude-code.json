@@ -369,8 +369,8 @@
       "t": "Claude Code अभी भी CLAUDE.md को पढ़ता है"
     },
     "alt:claude-code:compat.table.row[1].c[1]": {
-      "h": "16f98a0b02c1",
-      "t": "अलग कॉपी के लिए New worktree चुनें"
+      "h": "d53ed95b5a2b",
+      "t": "चैट से फ़ाइल बदलाव अनडू करने के लिए New worktree चुनें"
     },
     "alt:claude-code:compat.table.row[1].c[2]": {
       "h": "1d1677e183cd",

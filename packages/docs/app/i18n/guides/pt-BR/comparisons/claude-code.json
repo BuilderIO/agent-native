@@ -369,8 +369,8 @@
       "t": "O Claude Code continua lendo o arquivo CLAUDE.md"
     },
     "alt:claude-code:compat.table.row[1].c[1]": {
-      "h": "16f98a0b02c1",
-      "t": "Escolha New worktree para obter uma cópia separada"
+      "h": "d53ed95b5a2b",
+      "t": "Escolha New worktree para desfazer alterações de arquivos pelo chat"
     },
     "alt:claude-code:compat.table.row[1].c[2]": {
       "h": "1d1677e183cd",
