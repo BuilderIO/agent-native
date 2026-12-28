@@ -478,7 +478,9 @@ export function FileCompatibility({
       </GradedHeading>
       {table ? (
         <BesideTable
-          fits={table.columns.length < 4}
+          fits={
+            Boolean(body) && table.columns.length <= 2 && table.rows.length <= 3
+          }
           lead={
             table.takeaway && (
               <p className="m-0 max-w-[68ch] text-base leading-relaxed">

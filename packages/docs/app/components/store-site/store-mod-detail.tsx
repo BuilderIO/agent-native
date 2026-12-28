@@ -49,6 +49,7 @@ import {
 } from "./store-mods-data";
 import { StoreActions } from "./store-open";
 import { storeModPath } from "./store-pages";
+import { PictureLink } from "./store-picture-dialog";
 import { ClipCredit, FullCredits } from "./store-picture-credit";
 import { useMobileDevice, useStorePath } from "./store-site-flag";
 import { AppIcon, StoreScreenshot } from "./store-tiles";
@@ -238,7 +239,8 @@ function CommunityModDetailBody({ mod }: { mod: CommunityMod }) {
       {(alternate) => {
         const frame = alternate && second ? second : first;
         return (
-          <a
+          <PictureLink
+            alt={frame.alt}
             href={frame.src}
             className="relative block min-w-0 cursor-zoom-in rounded-xl"
           >
@@ -249,7 +251,7 @@ function CommunityModDetailBody({ mod }: { mod: CommunityMod }) {
               decoding="async"
               className="block h-auto w-full rounded-xl border border-solid border-[var(--b-border-subtle)]"
             />
-          </a>
+          </PictureLink>
         );
       }}
     </ModGallery>
@@ -443,9 +445,16 @@ function OfficialModDetail({
                 const frame = before
                   ? (detail.before ?? secondary ?? detail)
                   : detail;
+                const alt =
+                  frames?.[before ? 1 : 0].alt ??
+                  t(
+                    `store.modGuides.${detail.id}.${before ? "beforeAlt" : "alt"}`,
+                    { defaultValue: frame.alt },
+                  );
                 return (
                   <>
-                    <a
+                    <PictureLink
+                      alt={alt}
                       href={frame.screenshot}
                       className="relative block min-w-0 cursor-zoom-in rounded-xl"
                     >
@@ -454,17 +463,11 @@ function OfficialModDetail({
                         src={frame.screenshot}
                         width={frame.width}
                         height={frame.height}
-                        alt={
-                          frames?.[before ? 1 : 0].alt ??
-                          t(
-                            `store.modGuides.${detail.id}.${before ? "beforeAlt" : "alt"}`,
-                            { defaultValue: frame.alt },
-                          )
-                        }
+                        alt={alt}
                         className="block h-auto w-full rounded-xl border border-solid border-[var(--b-border-subtle)]"
                       />
                       <ModOutline src={frame.screenshot} />
-                    </a>
+                    </PictureLink>
                     <ModCredit src={frame.screenshot} />
                   </>
                 );
@@ -646,7 +649,11 @@ function ModOverview({
             alt={name}
           />
         ) : (
-          <a href={image} className="relative block cursor-zoom-in rounded-xl">
+          <PictureLink
+            alt={name}
+            href={image}
+            className="relative block cursor-zoom-in rounded-xl"
+          >
             <StoreScreenshot
               hero
               src={image}
@@ -656,7 +663,7 @@ function ModOverview({
               className="block h-auto w-full rounded-xl border border-solid border-[var(--b-border-subtle)]"
             />
             <ModOutline src={image} />
-          </a>
+          </PictureLink>
         )}
         {credit && <ModCredit src={credit} />}
       </div>
@@ -862,7 +869,11 @@ function ModComparison({
             const src = detail[step];
 
             return (
-              <a href={src} className="block min-w-0 cursor-zoom-in rounded-xl">
+              <PictureLink
+                alt={`${app.name} · ${description}`}
+                href={src}
+                className="block min-w-0 cursor-zoom-in rounded-xl"
+              >
                 <StoreScreenshot
                   hero
                   src={src}
@@ -877,7 +888,7 @@ function ModComparison({
                 >
                   <ModCloseUp detail={detail} src={src} before={before} />
                 </span>
-              </a>
+              </PictureLink>
             );
           }}
         </ModGallery>
