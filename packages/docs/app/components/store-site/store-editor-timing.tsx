@@ -4,7 +4,7 @@ import { useId, useState, type ReactNode } from "react";
 
 import { DataDate } from "./store-data-date";
 import { EditorLabel } from "./store-editor-label";
-import { EditorOpen } from "./store-editor-open";
+import { EditorOpen, editorOpenMethod } from "./store-editor-open";
 import { ExpandRows } from "./store-expand-rows";
 import { Grade, type ScoreRange } from "./store-grade";
 import { Highlights } from "./store-highlights";
@@ -29,8 +29,52 @@ const palette = [
 export function timingColor(names: string[], name: string) {
   return name === "Compositor" ? "bg-amber-200" : palette[names.indexOf(name)];
 }
-export function speedWidth(values: number[], value: number) {
-  return value === 0 ? "100%" : (100 * Math.min(...values)) / value + "%";
+/** A bar’s length is elapsed time, against the slowest in its row. */
+export function timeWidth(values: number[], value: number) {
+  const slowest = Math.max(...values);
+  return slowest > 0 ? (100 * value) / slowest + "%" : "0%";
+}
+/** A bar that names its task, app and exact time on hover, focus or tap. */
+export function TimeBar({
+  task,
+  app,
+  time,
+  thin = false,
+  children,
+}: {
+  task: string;
+  app: string;
+  time: string;
+  thin?: boolean;
+  /** The drawn bar. */
+  children: ReactNode;
+}) {
+  return (
+    <button
+      type="button"
+      aria-label={`${task.replace(/\n/g, " ")}, ${app}: ${time}`}
+      // Safari doesn’t focus a tapped button by itself.
+      onClick={(event) => event.currentTarget.focus()}
+      onKeyDown={(event) => {
+        if (event.key === "Escape") event.currentTarget.blur();
+      }}
+      className={
+        "group/bar relative block w-full cursor-default border-0 bg-transparent p-0 text-start focus-visible:outline-2 focus-visible:outline-offset-2 " +
+        (thin ? "py-1" : "py-1.5")
+      }
+    >
+      {children}
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute bottom-full end-0 z-30 mb-1 hidden w-max max-w-[min(16rem,75vw)] rounded-md border border-[var(--b-border-default)] bg-popover px-2.5 py-1.5 text-xs font-normal whitespace-normal text-popover-foreground shadow-md group-hover/bar:block group-focus/bar:block"
+      >
+        <span className="block whitespace-pre-line">{task}</span>
+        <span className="block font-medium tabular-nums">
+          {app} · {time}
+        </span>
+      </span>
+    </button>
+  );
 }
 type Row = { task: string; values: number[]; image?: string; names?: string[] };
 export function TimingChart({
@@ -51,7 +95,7 @@ export function TimingChart({
   return (
     <figure className="m-0">
       <figcaption className="mb-3 text-sm text-[var(--b-text-secondary)]">
-        {english ? article.median : t("guideSections.medianLongerBarsFaster")}
+        {english ? article.median : t("guideSections.medianShorterBarsFaster")}
       </figcaption>
       <div id={id}>
         {rows.map(({ task, values, image, names: editors = names }, index) => {
@@ -117,17 +161,21 @@ export function TimingChart({
                         compact="inline"
                         name={measurement(editors[i], task)}
                       />
-                      <div className="h-3 rounded-sm bg-white/5">
-                        <div
-                          className={
-                            "h-full rounded-sm " +
-                            timingColor(names, measurement(editors[i], task))
-                          }
-                          style={{
-                            width: speedWidth(values, value),
-                          }}
-                        />
-                      </div>
+                      <TimeBar
+                        task={displayTask}
+                        app={measurement(editors[i], task)}
+                        time={formatDuration(value)}
+                      >
+                        <span className="block h-3 rounded-sm bg-white/5">
+                          <span
+                            className={
+                              "block h-full rounded-sm " +
+                              timingColor(names, measurement(editors[i], task))
+                            }
+                            style={{ width: timeWidth(values, value) }}
+                          />
+                        </span>
+                      </TimeBar>
                       <span className="text-end">{formatDuration(value)}</span>
                     </div>
                   ))}
@@ -194,7 +242,7 @@ export function TimingSection({
       {children}
       <details className="group border-t border-[var(--b-border-subtle)]">
         <summary className="flex cursor-pointer list-none items-center gap-2 [&::-webkit-details-marker]:hidden py-4 text-sm">
-          {t("guideSections.methodology")}
+          {t("guideSections.howWeTimed")}
           <IconChevronDown
             size={17}
             aria-hidden
@@ -242,7 +290,10 @@ export function EditorTiming({
       method={evidenceUrl.replace("/README.md", "/editors/save/README.md")}
       more={
         <>
-          <p className="text-sm leading-relaxed text-[var(--b-text-secondary)] lg:max-w-[75%]">
+          <p className="text-sm leading-relaxed text-[var(--b-text-secondary)]">
+            {editorOpenMethod}
+          </p>
+          <p className="text-sm leading-relaxed text-[var(--b-text-secondary)]">
             {article.visibleMethod}{" "}
             <a
               className="underline underline-offset-4"
@@ -251,7 +302,7 @@ export function EditorTiming({
               {article.visibleSource}
             </a>
           </p>
-          <p className="text-sm leading-relaxed text-[var(--b-text-secondary)] lg:max-w-[75%]">
+          <p className="text-sm leading-relaxed text-[var(--b-text-secondary)]">
             {article.saveMethod}
           </p>
         </>
@@ -357,16 +408,20 @@ function SpeedRow({
             className="grid grid-cols-[8rem_1fr_5rem] items-center gap-2 text-xs tabular-nums sm:grid-cols-[8.5rem_1fr_5.5rem] sm:text-sm"
           >
             <EditorLabel compact="inline" name={name} />
-            <div className="h-3 rounded-sm bg-white/5">
-              <div
-                className={"h-full rounded-sm " + colors[name]}
-                style={{
-                  width:
-                    (100 * measurement(values[i], name)) / Math.max(...values) +
-                    "%",
-                }}
-              />
-            </div>
+            <TimeBar
+              task={label}
+              app={name}
+              time={formatMilliseconds(measurement(values[i], name))}
+            >
+              <span className="block h-3 rounded-sm bg-white/5">
+                <span
+                  className={"block h-full rounded-sm " + colors[name]}
+                  style={{
+                    width: timeWidth(values, measurement(values[i], name)),
+                  }}
+                />
+              </span>
+            </TimeBar>
             <span className="text-end">
               {formatMilliseconds(measurement(values[i], name))}
             </span>
@@ -497,7 +552,7 @@ export function DesignSamples({ app }: { app?: string }) {
 
 // Editorial content for the English comparison edition.
 const article = {
-  median: "Median time · Longer bars are faster",
+  median: "Median time · Shorter bars are faster",
   openLarge: "Open a 50 MiB text file",
   editLarge: "Insert a character in 50 MiB",
   command: "Extension command · M4 Max",

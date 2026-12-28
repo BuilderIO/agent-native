@@ -4986,10 +4986,10 @@ const frFR = {
     sourcesPrefix: "Sources : ",
     sourceLink: "source",
     performanceTitle: "Performances",
-    longerBarsFaster:
-      "Plus les barres sont longues, plus l'exécution est rapide",
-    medianLongerBarsFaster:
-      "Temps médian · Plus les barres sont longues, plus l'exécution est rapide",
+    shorterBarsFaster: "Plus la barre est courte, plus c’est rapide",
+    medianShorterBarsFaster:
+      "Temps médian · Plus la barre est courte, plus c’est rapide",
+    howWeTimed: "Comment nous avons chronométré",
     showAllTimings: "Afficher tous les temps",
     hideTimings: "Masquer les temps",
     speedByTask: "Vitesse par tâche",

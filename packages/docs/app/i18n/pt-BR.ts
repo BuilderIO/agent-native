@@ -4920,9 +4920,10 @@ const ptBR = {
     sourcesPrefix: "Fontes: ",
     sourceLink: "fonte",
     performanceTitle: "Desempenho",
-    longerBarsFaster: "Barras mais longas são mais rápidas",
-    medianLongerBarsFaster:
-      "Tempo mediano · Barras mais longas são mais rápidas",
+    shorterBarsFaster: "Barras mais curtas são mais rápidas",
+    medianShorterBarsFaster:
+      "Tempo mediano · Barras mais curtas são mais rápidas",
+    howWeTimed: "Como medimos o tempo",
     showAllTimings: "Mostrar todos os tempos",
     hideTimings: "Ocultar tempos",
     speedByTask: "Velocidade por tarefa",

@@ -1096,11 +1096,14 @@ it("keeps performance observations in the page when readers collapse longer char
     name: "Show all 5 tasks",
   });
   const bars = view
-    .getByText("Task 1")
-    .parentElement?.querySelectorAll<HTMLElement>("div[style*='%']");
-  expect(bars?.[0]?.style.width).toBe("100%");
-  expect(bars?.[1]?.style.width).toBe("50%");
-  const last = view.getByText("Task 5").parentElement;
+    .getAllByText("Task 1", { selector: "span" })[0]
+    ?.parentElement?.querySelectorAll<HTMLElement>("span[style*='%']");
+  // oracle-change: A bar is now elapsed time, so the faster app’s is shorter.
+  expect(bars?.[0]?.style.width).toBe("50%");
+  expect(bars?.[1]?.style.width).toBe("100%");
+  const last = view.getAllByText("Task 5", {
+    selector: "span",
+  })[0]?.parentElement;
   expect(last?.hidden).toBe(true);
   fireEvent.click(toggle);
   expect(last?.hidden).toBe(false);
