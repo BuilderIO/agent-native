@@ -282,8 +282,8 @@ export const pixelmator: GuideData = {
   feedback: [
     {
       name: "Pixelmator Pro",
-      love: "One person is **happy to have left Photoshop** and Illustrator for it.",
-      miss: "**Clearer labels.** One person says the right-hand menu is “just a giant column of icons”.",
+      love: "**Photo editing and illustration** in one app.",
+      miss: "**Clearer labels** for the icons in the side panel.",
       quotes: [
         {
           text: "But I do wish their UI had more labeling, especially in the right-hand menu, which is just a giant column of icons.",

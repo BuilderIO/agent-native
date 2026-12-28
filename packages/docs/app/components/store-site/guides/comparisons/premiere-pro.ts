@@ -196,8 +196,8 @@ export const premierePro: GuideData = {
   feedback: [
     {
       name: "Premiere Pro",
-      love: "Editors value **working across Adobe apps**. One says the only reason to use Premiere is working with others who use it.",
-      miss: "One editor switched because Premiere was **unstable** and reported losing work less often in Kdenlive.",
+      love: "**Working across Adobe apps**, especially on shared projects.",
+      miss: "**Better stability.** Crashes can mean losing edits.",
       quotes: [
         {
           text: "no competition if you need compatible project between different programs",
@@ -227,7 +227,7 @@ export const premierePro: GuideData = {
     },
     {
       name: "Kdenlive",
-      love: "One editor found Kdenlive **a step up from iMovie** without the steep learning curve of Resolve.",
+      love: "**Room to grow beyond iMovie** without a steep learning curve.",
       miss: "Some editors report **stuttering when they scrub through effects** or trouble finding their way around the timeline.",
       quotes: [
         {
@@ -258,8 +258,8 @@ export const premierePro: GuideData = {
     },
     {
       name: "FilmCraft",
-      love: "One editor says they’ve had **no issues** editing video with it.",
-      miss: "Another is staying with DaVinci Resolve Studio because FilmCraft **isn’t as far along** as its sister app PhotoCraft.",
+      love: "**Familiar Premiere-style controls** and straightforward editing.",
+      miss: "**A reliable way to reconnect missing footage.**",
       quotes: [
         {
           text: "I've been using filmcraft for video editing and I've had no issues",
@@ -278,7 +278,7 @@ export const premierePro: GuideData = {
     {
       name: "Shotcut",
       love: "Editors describe **cutting on older laptops**, including a 2014 MacBook Pro.",
-      miss: "Some report **freezes and crashes**. One noticed stuttering after adding text or effects.",
+      miss: "**Fewer freezes and crashes**, especially when previewing text and effects.",
       quotes: [
         {
           text: "Shotcut worked well on my 2014 Macbook Pro",

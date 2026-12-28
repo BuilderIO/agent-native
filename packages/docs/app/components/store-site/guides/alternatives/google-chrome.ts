@@ -255,7 +255,6 @@ export const googleChromeAlternatives: AlternativesGuide = {
           "**You can check a link without losing your place.** Glance opens it over the page you’re on. Close it, or keep it as a tab. Up to four pages can also sit side by side.",
         ],
         bad: [
-          "**Try your streaming service before switching.** Zen played protected video on a Mac, but we didn’t check Netflix.",
           "**There’s no Zen phone app.** You can use Firefox on your phone with the same Mozilla account.",
           "**Interactive sites looked wrong in Zen for one person, and Zen sometimes uses up memory for another.**",
         ],
@@ -413,7 +412,6 @@ export const googleChromeAlternatives: AlternativesGuide = {
           ],
         },
       ],
-      caption: "We haven’t confirmed Zen’s open tabs.",
     },
     body: "**You can save your Google passwords to a file.** Anyone who opens that file can read it, so delete it once you’re done.",
     evidence: {

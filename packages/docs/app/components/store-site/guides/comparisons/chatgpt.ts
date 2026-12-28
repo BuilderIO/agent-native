@@ -159,8 +159,8 @@ export const chatgpt: GuideData = {
   feedback: [
     {
       name: "ChatGPT",
-      love: "Having a lot in one place. One person called it “just so far ahead” as an app for its code, search, voice, images and memory. Another built a working room booking system in four hours: “it felt like a breeze”. A third uploads research papers and asks for a quiz at the end.",
-      miss: "Speed and order. One person describes a “1+ second delay from keypress to input” in the web version. Another says “The sidebar is jungle, and trying to find chats is tough”.",
+      love: "**Code, search, voice, pictures and memory in one place.** People use them for everything from building apps to studying research papers.",
+      miss: "**Faster typing and an easier way to organize chats.** The web app can lag behind the keyboard.",
       quotes: [
         {
           text: "just so far ahead",
@@ -190,8 +190,8 @@ export const chatgpt: GuideData = {
     },
     {
       name: "Open WebUI",
-      love: "One person calls it “a better ChatGPT interface than ChatGPT”. A parent who runs it at home says their teenager has “their own account they can use on our home network”.\n\nA team that uses it with its own models says it “is easy to stand up and maintain”.",
-      miss: "It is heavy for a chat window. One person gave up “after the first 12 gigabytes” of downloads.\n\nAnother saw it use “a whopping 960 MB” of memory with every model hosted elsewhere.",
+      love: "**A familiar chat interface** for running models at home.",
+      miss: "**Smaller downloads and lower memory use**, even when the models run elsewhere.",
       quotes: [
         {
           text: "a better ChatGPT interface than ChatGPT",

@@ -187,8 +187,8 @@ export const mailcraft: AppGuide = {
   reports: [
     {
       name: "MailCraft",
-      love: "**Shared calendars worked.** One person tried an Exchange Online test account and could use both their own calendar and shared calendars.",
-      miss: "**Getting an account connected.** One person’s employer blocked third-party apps in Microsoft 365. Another couldn’t set up their POP3 accounts. These GitHub reports aren’t included in the count above.",
+      love: "**Access to personal and shared calendars** with an Exchange Online test account.",
+      miss: "**Easier account setup.** Reports mention workplace restrictions on Microsoft 365 and trouble connecting POP3 accounts. These GitHub reports aren’t included in the count above.",
       quotes: [
         {
           text: "I have hooked up a test account to it and it actually seems to work, in a similar manner to Thunderbird's recent MSGraph based implementation, but with full calendar and shared calendar support in Exchange online",
@@ -221,7 +221,7 @@ export const mailcraft: AppGuide = {
       images: [
         {
           label: "MailCraft",
-          detail: "Demo inbox (0.17.1)",
+          detail: "Demo inbox",
           ...clipSlide(mailcraftInbox),
           alt: "Scrolling through MailCraft’s sample messages keeps the open email in view on the right.",
           width: mailcraftInbox.width,

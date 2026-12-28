@@ -177,7 +177,7 @@ export const finalCutPro: GuideData = {
     {
       name: "Final Cut Pro",
       love: "Editors praise **how quickly they can edit**. Longtime owners also value the updates included with a single purchase.",
-      miss: "One developer reported **a crash importing XML** when the file they generated didn’t match what Final Cut Pro expects.",
+      miss: "**More forgiving XML imports.** Reports include a crash with an unexpected file structure.",
       quotes: [
         {
           text: "FCP is faster and easier to edit. It performs better because Apple designed it to work with it’s hardware.",
@@ -201,8 +201,8 @@ export const finalCutPro: GuideData = {
     },
     {
       name: "Kdenlive",
-      love: "One editor says they’ve used Kdenlive for **a handful of documentaries each year** for seven years.",
-      miss: "Some editors report **crashes and choppy previews**. One said even simple effects made it hard to scrub through footage.",
+      love: "**An editor that can handle years of documentary work.**",
+      miss: "**Smoother previews and fewer crashes.** Scrubbing through effects can stutter.",
       quotes: [
         {
           text: "It's much more capable than basic editors like iMovie, but doesn't have the overwhelming learning curve",
@@ -226,8 +226,8 @@ export const finalCutPro: GuideData = {
     },
     {
       name: "FilmCraft",
-      love: "An editor coming from Premiere liked **the familiar controls**. Another used FilmCraft’s command line to make product videos from phone recordings.",
-      miss: "A ProVideo Coalition reviewer **couldn’t reconnect missing media**.",
+      love: "**Familiar controls for Premiere users** and the option to make videos from the command line.",
+      miss: "**A reliable way to reconnect missing footage.**",
       quotes: [
         {
           text: "I've been using filmcraft for video editing and I've had no issues",
@@ -251,8 +251,8 @@ export const finalCutPro: GuideData = {
     },
     {
       name: "Shotcut",
-      love: "Two editors praised **Shotcut on older laptops**, one on a MacBook Pro and one on a ThinkPad.",
-      miss: "A former Final Cut Pro user missed **ready-made effects**. One reviewer reported choppy playback after adding text or effects. Another reviewer reported frequent freezing and crashes.",
+      love: "**Smooth editing on older laptops.**",
+      miss: "**More ready-made effects** and fewer freezes or playback problems after adding effects and text.",
       quotes: [
         {
           text: "Shotcut worked well on my 2014 Macbook Pro",

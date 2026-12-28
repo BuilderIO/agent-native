@@ -6,8 +6,8 @@ const generativeFill =
 
 export const photoshopReports = {
   name: "Photoshop",
-  love: "Tools for professional work. Several people rate Photoshop well above GIMP. One likes **generative fill** for “routine things like adding an extra row of bricks to a wall”.",
-  miss: "A **simpler interface** and a lower price. One person describes “Menus nested in menus nested in dialogue boxes”. Another is “really tired of shelling out $90/month for Photoshop, Illustrator and Acrobat”.",
+  love: "**Professional editing tools**, including Generative Fill for routine retouching.",
+  miss: "**Simpler menus and a lower price.**",
   quotes: [
     {
       text: generativeFill,

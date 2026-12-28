@@ -126,6 +126,14 @@ it.each(["figcraft", "photocraft"])(
     ).toBeTruthy();
   },
 );
+it("summarizes FilmCraft’s editing strengths and the risk of missing media", () => {
+  const { note } = sampleOf("filmcraft");
+  expect(note?.text).toContain("Premiere");
+  expect(note?.text).toContain("reconnecting missing footage");
+  expect(note?.text).not.toMatch(/one user|another/i);
+  expect(note?.anchor).toBe("#reports-filmcraft");
+});
+
 it("keeps T3 feedback alongside the linked takeaway", () => {
   open("t3");
   expect(screen.getByRole("heading", { name: "What users say" })).toBeTruthy();

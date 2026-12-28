@@ -330,8 +330,8 @@ export const onlyoffice: AppGuide = {
   reports: [
     {
       name: "Microsoft Word",
-      love: "**Writing together.** One person says that, above all, is what can’t be replaced in Word.",
-      miss: "**Moving pictures without the guesswork.** One person has used Word nearly all their life and still can’t say what the rules are.",
+      love: "**Writing and editing together.**",
+      miss: "**Moving pictures** without disrupting the rest of the page.",
       quotes: [
         {
           text: "Word, especially co-authoring, can't be replaced.",
@@ -349,8 +349,8 @@ export const onlyoffice: AppGuide = {
     },
     {
       name: "ONLYOFFICE Document Editor",
-      love: "**People like how it handles Word files.** One person edits a résumé in both apps without seeing a difference in formatting.",
-      miss: "**Reliable change tracking matters.** One person says their team left after losing several days of work a few years ago. Another noticed a lag while typing.",
+      love: "**Keeping Word documents looking the same** when editing in both apps.",
+      miss: "**Reliable change tracking** and less lag while typing. An older report describes losing several days of work.",
       quotes: [
         {
           text: 'I edit things like "my resume" in both word and onlyoffice and see no formatting differences.',

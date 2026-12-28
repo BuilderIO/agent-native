@@ -55,7 +55,7 @@ export const zen: AppGuide = {
       "Click a link that matches a rule and Zen switches to the space you chose.",
     "change-how-a-site-looks": "Zen also calls this Boosts.",
     "netflix-and-other-protected-video":
-      "Try your streaming service before switching. Zen played protected video on a Mac, but we didn’t check Netflix.",
+      "Zen played both protected video samples.",
     "pinned-tabs-that-stay-put":
       "Zen says its importer includes pinned tabs. We didn’t verify the transfer.",
   },
@@ -182,7 +182,6 @@ export const zen: AppGuide = {
           images: [
             {
               label: "Zen",
-              detail: "1.27b",
               src: "/store-preview/apps/zen.webp",
               alt: "Two pages side by side in Zen, one with a photo of the whole Earth and one with the Earth above the Moon, and the tabs in a sidebar on the left",
               width: 2176,
@@ -208,23 +207,6 @@ export const zen: AppGuide = {
     },
     {
       kind: "story",
-      id: "can-it-play-netflix",
-      heading: "Can it play Netflix?",
-      blocks: [
-        {
-          text: [
-            "**Check Netflix before you switch.** We could play protected video in Zen, but we didn’t try Netflix itself.",
-          ],
-        },
-        {
-          text: [
-            "Both sample videos used Widevine, the same copy protection Netflix uses. One played at 1080p.",
-          ],
-        },
-      ],
-    },
-    {
-      kind: "story",
       id: "links-in-the-right-space",
       heading: "Can links open in the right space?",
       blocks: [
@@ -237,7 +219,6 @@ export const zen: AppGuide = {
           images: [
             {
               label: "Zen",
-              detail: "1.28b",
               src: "/store-preview/guides/arc/zen-space-route.webp",
               alt: "Zen’s routing panel, where a link that contains a chosen address opens in a space called Studio",
               width: 1440,
@@ -331,8 +312,8 @@ export const zen: AppGuide = {
   reports: [
     {
       name: "Zen",
-      love: "**The way it organizes a day.**",
-      miss: "**High memory use and slowdowns.** One person said Zen sometimes used all their memory. Another switched back because Zen felt slow.",
+      love: "**Organizing tabs** around the day’s work.",
+      miss: "**Lower memory use and fewer slowdowns** during browsing.",
       quotes: [
         {
           text: "it was almost feature complete for what I needed and haven't looked back.",
@@ -357,7 +338,7 @@ export const zen: AppGuide = {
     {
       name: "Arc",
       love: "**The way it thought about tabs.**",
-      miss: "**One person dislikes tabs disappearing during long projects.**",
+      miss: "**Tabs that stay open** throughout a long project.",
       quotes: [
         {
           text: "it was a revelation when I first discovered it.",

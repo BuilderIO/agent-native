@@ -209,7 +209,7 @@ export const acrobat: GuideData = {
     },
     {
       name: "PdfCraft",
-      love: "Early fans find PdfCraft **quick and good enough to replace Acrobat**. One has already cancelled.",
+      love: "Early fans like **PdfCraft’s speed** and the chance to drop an Acrobat subscription.",
       miss: "People report **printing trouble, soft-looking pages and accented letters lost in scans**. Most of these come from PdfCraft’s public issue list, where people go when something breaks.",
       quotes: [
         {

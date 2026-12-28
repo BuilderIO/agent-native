@@ -511,8 +511,8 @@ export const gridcraft: AppGuide = {
   reports: [
     {
       name: "GridCraft",
-      love: "**It handles everyday spreadsheets.** One reviewer opened a workbook with formulas but no saved results and saw GridCraft calculate them correctly.",
-      miss: "**Finding fonts and printing can be tricky.** One person saw only a few installed fonts. Another couldn’t find a way to print, though GridCraft’s documentation lists printing and PDF export.",
+      love: "**Everyday spreadsheet work**, including recalculating formulas when a workbook opens.",
+      miss: "**Easier access to installed fonts and printing.** Print controls can be hard to find even though the documentation lists printing and PDF export.",
       quotes: [
         {
           text: "I used gridcraft and it worked incredibly well for my needs.",
@@ -542,8 +542,8 @@ export const gridcraft: AppGuide = {
     },
     {
       name: "Microsoft Excel",
-      love: "**It’s easy to try out an idea.** One person uses Excel for a personal budget and to check assumptions against a table of numbers.",
-      miss: "**Codes can turn into dates.** One person describes typing 2-9 and getting a date without realizing it.",
+      love: "**Quick calculations** for trying out ideas and checking a budget.",
+      miss: "**Keeping codes as typed.** Excel can turn them into dates unexpectedly.",
       quotes: [
         {
           text: "I myself use it for low-stakes tasks such as personal budgeting and quick analysis to validate my assumptions on tabular data.",

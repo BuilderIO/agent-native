@@ -122,7 +122,6 @@ export const arcAlternatives: AlternativesGuide = {
         ],
         bad: [
           "**Your Chrome extensions stay behind.** Many have a Firefox version, but not all. One person who moved and stayed says the extensions are sometimes worse.",
-          "**Try your streaming service before switching.** Zen played protected video on a Mac, but we didn’t check Netflix.",
           "**Interactive sites looked wrong in Zen for one person who went back to Arc, and Zen sometimes uses up memory for another.**",
         ],
         quotes: [

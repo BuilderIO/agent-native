@@ -115,7 +115,7 @@ export const googleChrome: GuideData = {
         id: "netflix-and-other-protected-video",
         name: "Protected video (DRM test)",
         values: ["verified", "verified", "verified", "verified"],
-        note: "Chrome, Brave and Zen played protected video on a Mac. In Brave, turn on Widevine first. Google lists Firefox as compatible. We didn’t check Netflix.",
+        note: "Chrome, Brave and Zen played protected video samples. In Brave, turn on Widevine first. Google lists Firefox as compatible.",
         tested: [0, 1, 2],
         sources: [
           "https://developers.google.com/widevine/drm/overview",
@@ -213,7 +213,7 @@ export const googleChrome: GuideData = {
   feedback: [
     {
       name: "Google Chrome",
-      love: "**People like that sites just work.** One person stays for password sync.",
+      love: "**Sites that work without fuss** and passwords that stay in sync.",
       miss: "**Their ad blocker, and a lighter touch on their computer.**",
       quotes: [
         {

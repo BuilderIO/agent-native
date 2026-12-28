@@ -387,8 +387,8 @@ export const lightroom: GuideData = {
   feedback: [
     {
       name: "Adobe Lightroom",
-      love: "**Getting through a big shoot.** One person says the stars and reject flags make it easy to clear out blurry photos and mark the keepers.",
-      miss: "**A way to buy it once.** One person moved to Capture One after Lightroom became subscription-only.",
+      love: "**Sorting large shoots** with star ratings and reject flags.",
+      miss: "**A one-time purchase** instead of a subscription.",
       quotes: [
         {
           text: "The reject/star rating workflow makes it easy to get rid of out of focus/blurry/otherwise inadequate photos and flag keepers for developing.",
@@ -407,8 +407,8 @@ export const lightroom: GuideData = {
     },
     {
       name: "LightCraft",
-      love: "**It feels familiar right away.** One person calls it “basically a Lightroom clone”.",
-      miss: "**Better masking.** One person thought LightCraft was cool until they tried it. Another says a lot is still missing or buggy.",
+      love: "**Color controls that feel familiar** to Lightroom users.",
+      miss: "**Better masking** and fewer bugs while editing.",
       quotes: [
         {
           text: "LightCraft is basically a Lightroom clone, so everything feels familiar and standard. The problem is that a bunch of stuff is still missing and/or buggy.",

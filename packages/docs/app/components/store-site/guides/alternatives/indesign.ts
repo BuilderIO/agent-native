@@ -92,7 +92,7 @@ export const indesignAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/indesign/page-scribus.webp",
           alt: "A two-page newsletter called The Heath Post in Scribus, with photos of heather and an owl, arrows between the text frames, and lists of page objects and text styles on the right",
-          caption: "Version 1.6.3, not the newest.",
+          caption: "In Scribus, arrows show how the text flows between frames.",
           credit: works.owl,
         },
         {

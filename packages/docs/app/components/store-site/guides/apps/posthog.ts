@@ -246,8 +246,8 @@ export const posthog: AppGuide = {
   reports: [
     {
       name: "Amplitude",
-      love: "One company got **the whole team using Amplitude**, from engineers to designers. Another user liked the generous free plan.",
-      miss: "One person found the **jump in price** steep. Another found partial name searches returning no results even when matches exist.",
+      love: "**A generous free plan** and tools that suit both engineers and designers.",
+      miss: "**More predictable pricing** and search that can find a match from part of a name.",
       quotes: [
         {
           text: "Amplitude has been the only analytics product that we've gotten the whole team using (operators, engineers, designers, product).",
@@ -272,8 +272,8 @@ export const posthog: AppGuide = {
     },
     {
       name: "PostHog",
-      love: "One startup relies on **the free plan**. Another user liked PostHog’s AI despite usually disliking AI additions to other products.",
-      miss: "One person struggled to **find the tools they needed**. Another switched to PostHog Cloud after trouble running it on their own servers.",
+      love: "**The free plan** and help analyzing data with AI.",
+      miss: "**Easier navigation** and a simpler way to run PostHog on their own servers.",
       quotes: [
         {
           text: "We use it at a startup I'm involved in (~5k MAU) and we have never paid a penny which I am constantly surprised by since it's such a backbone for us.",

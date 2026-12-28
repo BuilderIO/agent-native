@@ -209,8 +209,8 @@ export const sibelius: GuideData = {
   feedback: [
     {
       name: "Sibelius",
-      love: "**Composers value how well it handles heavy rewrites.** One used it across four musicals in rehearsal, and another found it easier than Finale.",
-      miss: "**Moving a score can be difficult.** One musician reported trouble exchanging MusicXML files between Sibelius and MuseScore in both directions.",
+      love: "**Revising scores quickly** as arrangements change during rehearsals.",
+      miss: "**More reliable MusicXML exchange** with MuseScore.",
       quotes: [
         {
           text: "Sibelius was wonderful to use during those rigorous rehearsal schedules.",

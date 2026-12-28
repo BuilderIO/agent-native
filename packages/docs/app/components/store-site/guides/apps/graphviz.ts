@@ -359,7 +359,7 @@ export const graphviz: AppGuide = {
   reports: [
     {
       name: "OmniGraffle",
-      love: "**Control and polish.** One user calls it a favorite for arranging diagrams by hand. Another misses it after leaving the Mac.",
+      love: "**Fine control** when arranging diagrams by hand.",
       miss: "**Sharing with people who don’t have a Mac.**",
       quotes: [
         {
@@ -390,7 +390,7 @@ export const graphviz: AppGuide = {
     {
       name: "Graphviz Online",
       love: "**Quick answers.** Paste in a list and see the picture, without thinking about where anything goes.",
-      miss: "**Support for large diagrams.** One person reported in 2022 that a large diagram failed in the web editor.",
+      miss: "**Support for large diagrams.** An older report describes a large diagram failing in the web editor.",
       quotes: [
         {
           emphasis: "always found it great",

@@ -315,8 +315,8 @@ export const solidcraft: AppGuide = {
   reports: [
     {
       name: "SOLIDWORKS",
-      love: "One user described how a **single dimension** can drive the whole model. Another found it faster to make parts in SOLIDWORKS than in FreeCAD.",
-      miss: "One user reports **crashes, lost work** and trouble keeping file versions straight.",
+      love: "**Updating a whole model** by changing a single dimension.",
+      miss: "**Fewer crashes and better file version management** to prevent lost work.",
       quotes: [
         {
           text: "Then you just change a value (sketch dimension or global constant), hit rebuild, and everything regenerates fairly reliably.",
@@ -340,8 +340,8 @@ export const solidcraft: AppGuide = {
     },
     {
       name: "SolidCraft",
-      love: "One user got a **3D model from a pencil sketch** and a short description. Another used SolidCraft to make parts to print at home.",
-      miss: "One user preferred FreeCAD after running into **bugs and slowdowns** in SolidCraft, though it was the fastest of the three with one large file.",
+      love: "**Turning sketches into 3D models** and designing parts for printing.",
+      miss: "**Fewer bugs and slowdowns** when working on models.",
       quotes: [
         {
           text: "I gave it a photo of a pencil sketch and a paragraph; a few minutes later I had a 3D model.",
