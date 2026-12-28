@@ -446,6 +446,15 @@ export const memosLookAfter: StudyClip = {
   alt: "Memos 26.11.3 on loopback with a fictional Weekend camping pack list memo where opening the memo detail from its timestamp shows Edit, Write a comment and Share actions on this own server, then Home returns to the timeline",
 };
 
+export const memosCapturePlatforms: StudyClip = {
+  src: "/store-preview/guides/memos/memos-capture-and-platforms.mp4?v=eb8e4b57ab",
+  poster:
+    "/store-preview/guides/memos/memos-capture-and-platforms.webp?v=04df9101a4",
+  width: 1280,
+  height: 800,
+  alt: "Memos 26.11.3 on loopback with a fictional Weekend camping pack list memo where opening its detail from the timestamp and expanding Share shows Copy Link, Share as image and Manage share links with no link created, then Home returns to the timeline",
+};
+
 export const memosOrganizeByTag: StudyClip = {
   src: "/store-preview/guides/memos/memos-organize-by-tag.mp4?v=b618cec163",
   poster: "/store-preview/guides/memos/memos-organize-by-tag.webp?v=ee371c7a30",
