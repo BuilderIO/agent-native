@@ -711,6 +711,10 @@
     "orig:conductor:ch[3].fit": {
       "h": "b95d019c7781",
       "t": "不離開終端機也能管理多個代理"
+    },
+    "rev:t3:story:switching.b[0].img[0].alt": {
+      "h": "7aaad49e83c6",
+      "t": "在 trail-log 上開啟的 T3 Code 專案選擇器，新討論串中已準備好送出請求"
     }
   }
 }

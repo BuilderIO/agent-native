@@ -141,8 +141,8 @@
       "t": "OpenCode dans un terminal avec des lignes ajoutées en vert, une ligne supprimée en rouge et les tests réussis en dessous"
     },
     "alt:claude-code:app:opencode.slides[1].alt": {
-      "h": "fbe7a9680817",
-      "t": "Application de bureau OpenCode avec une demande de mode sombre terminée à gauche et le nouveau code à droite"
+      "h": "a7b2ccdbaf15",
+      "t": "OpenCode indique quatre tests réussis à gauche et affiche le passage des kilomètres aux miles à droite"
     },
     "alt:claude-code:app:opencode.rev.intro": {
       "h": "549d370f0882",

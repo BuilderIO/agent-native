@@ -711,6 +711,10 @@
     "orig:conductor:ch[3].fit": {
       "h": "b95d019c7781",
       "t": "para gerenciar vários agentes sem sair do terminal"
+    },
+    "rev:t3:story:switching.b[0].img[0].alt": {
+      "h": "7aaad49e83c6",
+      "t": "Seletor de projetos do T3 Code aberto em trail-log, com uma solicitação pronta para envio em uma nova conversa"
     }
   }
 }

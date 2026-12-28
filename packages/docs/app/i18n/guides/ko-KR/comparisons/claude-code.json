@@ -141,8 +141,8 @@
       "t": "터미널의 OpenCode 화면. 추가된 줄은 초록색, 삭제된 줄은 빨간색이며 아래에 테스트 통과 결과가 표시됩니다."
     },
     "alt:claude-code:app:opencode.slides[1].alt": {
-      "h": "fbe7a9680817",
-      "t": "왼쪽에는 완료된 다크 모드 요청이, 오른쪽에는 새 코드가 표시된 OpenCode 데스크톱 앱"
+      "h": "a7b2ccdbaf15",
+      "t": "왼쪽에 통과한 테스트 4건을 보고하고 오른쪽에 킬로미터에서 마일로 바뀐 변경 사항을 보여 주는 OpenCode"
     },
     "alt:claude-code:app:opencode.rev.intro": {
       "h": "549d370f0882",

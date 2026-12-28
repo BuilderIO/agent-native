@@ -89,8 +89,8 @@
       "t": "OpenCode im Terminal mit grünen hinzugefügten Zeilen, fünf bestandenen Tests und einer Seitenleiste, die 3 % der Unterhaltung anzeigt"
     },
     "rev:opencode:slides[0].alt": {
-      "h": "36e71bdcf016",
-      "t": "Die Desktop-App von OpenCode mit bestandenen Tests und einer Zusammenfassung links sowie zwei geänderten Dateien rechts"
+      "h": "a7b2ccdbaf15",
+      "t": "OpenCode meldet links vier bestandene Tests und zeigt rechts die Änderung von Kilometern zu Meilen"
     },
     "rev:opencode:perf": {
       "h": "fe05b9af1f0c",
