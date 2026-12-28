@@ -317,8 +317,8 @@
       "t": "造訪 Emdash"
     },
     "alt:conductor:compat.heading": {
-      "h": "0f34d5675353",
-      "t": "可以把專案帶到 T3 Code 或 Emdash 嗎？"
+      "h": "221686b9c283",
+      "t": "可以把 Conductor 專案帶到其他應用程式嗎？"
     },
     "alt:conductor:compat.body": {
       "h": "adba67bb62e4",
@@ -333,8 +333,8 @@
       "t": "先在各工作區提交或推送變更，然後**在新應用程式中開啟相同的 Git 專案**。"
     },
     "alt:conductor:compat.table.caption": {
-      "h": "b3b710b774f7",
-      "t": "這兩款工具都會直接處理您的程式碼，因此切換時不必轉換專案檔案。Conductor Cloud 的工作需先透過 “Transfer to local” 傳回 Mac。"
+      "h": "05f377073762",
+      "t": "這三款工具都直接操作你的程式碼，因此切換時不需要轉換專案檔案。Conductor Cloud 上的工作可先透過「Transfer to local」移回你的 Mac。"
     },
     "alt:conductor:compat.table.col[0]": {
       "h": "92d503dfb996",
@@ -397,24 +397,24 @@
       "t": "Conductor 中開啟的結帳設計，其中一步有留言，旁邊有可發布連結的面板"
     },
     "orig:conductor:ch[0].fit": {
+      "h": "6b5263a72792",
+      "t": "適合想在單一程式碼代理程式中切換本機與雲端託管模型的使用者"
+    },
+    "orig:conductor:ch[1].fit": {
       "h": "c57693552bcf",
       "t": "適合想找另一款可平行執行編碼代理的開源應用程式"
     },
-    "orig:conductor:ch[1].fit": {
+    "orig:conductor:ch[2].fit": {
       "h": "be7a20e10f79",
       "t": "適合想在 Mac 終端機中使用垂直分頁執行代理"
-    },
-    "orig:conductor:ch[2].fit": {
-      "h": "b95d019c7781",
-      "t": "適合想留在終端機中管理多個代理"
     },
     "cmp:conductor:gridIntro": {
       "h": "02d53a9044c9",
       "t": "**主要差異是 Conductor Cloud**。付費方案會在代管電腦上執行代理，並允許 Pro 使用者分享工作區（即時協作需要受邀才能加入 Team 方案）。\n\nT3 Code 和 Emdash 都不提供雲端電腦，因此都需要您自己的電腦保持開機。在自己的電腦上使用時，T3 Code 幾乎所有功能都免費提供，而 Emdash 則能像 Conductor 一樣自動建立獨立副本。"
     },
     "cmp:conductor:takeaway": {
-      "h": "0dfaf26715b6",
-      "t": "**如果您使用 Windows 或 Linux、帶著 Android 手機，或需要在一項任務中處理多個儲存庫，請改用 T3 Code。**\n\n**如果您希望延續在 Conductor 中的工作方式，請改用 Emdash。** 每項任務都會取得自己的專案副本，變更和提取請求集中在同一個視窗中。它在 Mac、Windows 和 Linux 上都能免費使用。\n\n**如果您希望代理在雲端執行而不必自己維護伺服器，或 Conductor 從任務到合併提取請求的流程已符合您的需求，請繼續使用 Conductor。**"
+      "h": "6b22710ecb32",
+      "t": "**如果您使用 Windows 或 Linux、帶著 Android 手機，或需要在一項任務中處理多個儲存庫，請改用 T3 Code。**\n\n**如果您希望延續在 Conductor 中的工作方式，請改用 Emdash。** 每項任務都會取得自己的專案副本，變更和提取請求集中在同一個視窗中。它在 Mac、Windows 和 Linux 上都能免費使用。\n\n如果你想在單一代理程式中切換模型，**可以試試 OpenCode**。在我們的測試中，兩個模型共用了同一個價格查詢工具。我們也另外計時比較了 OpenCode 與 T3 Code 的伺服器啟動速度。桌面版圖表呈現的是透過 Emdash 執行 OpenCode 的結果，而非單獨執行 OpenCode。\n\n**如果您希望代理在雲端執行而不必自己維護伺服器，或 Conductor 從任務到合併提取請求的流程已符合您的需求，請繼續使用 Conductor。**"
     },
     "cmp:conductor:method": {
       "h": "2698466da1ec",
@@ -653,8 +653,8 @@
       "t": "Bluesky，2026"
     },
     "cmp:conductor:link[0]": {
-      "h": "09ffc8a855e8",
-      "t": "Codex CLI 登入與計費"
+      "h": "f28df822095a",
+      "t": "OpenCode 評測"
     },
     "orig:conductor:perf.summary": {
       "h": "afa27303984d",
@@ -689,8 +689,32 @@
       "t": "2026 年 12 月 28 日 · 我們在配備 M4、16 GB 記憶體和 macOS 27.0.1 的 Mac 上使用 Conductor 0.107.2、T3 Code Beta 和 Emdash。複製使用 T3 Code 0.1.18 和 Emdash 1.2.29，重新開啟和終端機使用 T3 Code 0.1.17 和 Emdash 1.2.24。沒有向任何 AI 模型傳送內容。Conductor 已登入，T3 Code 未設定 AI 供應商，Emdash 使用 OpenCode 2.6.7。\n\n我們以每秒 60 幀錄製螢幕。每項工作以視窗最後一次大幅變化結束，之後五秒靜止時間不計入。各應用程式輪流先開始，取三輪的中間時間。\n\n複製時，我們複製了一個有 21,501 個檔案的專案，並把應用程式回應每次點按和 Return 的時間相加，直到新專案的聊天室可以輸入。打字和我們的停頓不計。Conductor 需要四次操作，其他應用程式需要五次。第一輪中，我們在 Conductor 的第一次點按沒有任何效果，因此三款應用程式都拿掉這一輪，另做第四輪。Conductor 第四輪中，一次延遲的重繪增加了約六秒。我們予以保留。\n\n重新開啟時，我們結束所有應用程式，從點按 Dock 開始計時，直到複製專案的聊天室可以輸入。Emdash 第一輪用時 8.2 秒，之後約 3.4 秒。\n\n終端機測試中，我們對顯示 110 MB、500 萬行檔案的指令按下 Return，計時到最後一行出現。各應用程式保持平常的終端機大小。Emdash 有一次用時 7.1 秒，其餘約 3 秒。"
     },
     "cmp:conductor:link[1]": {
+      "h": "d1448e8a3616",
+      "t": "OpenCode 與 T3 Code 啟動測試"
+    },
+    "alt:conductor:compat.table.row[2].c[0]": {
+      "h": "a48bf0ecad12",
+      "t": "在其分支上開啟了一個 worktree"
+    },
+    "alt:conductor:compat.table.row[2].c[1]": {
+      "h": "2a7c4b08875b",
+      "t": "需要保持伺服器持續運作"
+    },
+    "alt:conductor:compat.table.row[2].c[2]": {
+      "h": "fc48a5965428",
+      "t": "開啟專案資料夾並選擇模型，然後在 OpenCode 中新增你的 MCP 伺服器。我們並未轉移 Conductor 的對話。"
+    },
+    "cmp:conductor:link[3]": {
       "h": "5ce0faed26bc",
       "t": "Conductor 工作流程"
+    },
+    "cmp:conductor:link[2]": {
+      "h": "09ffc8a855e8",
+      "t": "Codex CLI 登入與計費"
+    },
+    "orig:conductor:ch[3].fit": {
+      "h": "b95d019c7781",
+      "t": "適合想留在終端機中管理多個代理"
     }
   }
 }

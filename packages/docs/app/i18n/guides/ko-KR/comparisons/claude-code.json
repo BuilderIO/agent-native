@@ -337,8 +337,8 @@
       "t": "**가능하면 지침을 AGENTS.md로 옮기고,** Git으로 되돌리세요."
     },
     "alt:claude-code:compat.table.caption": {
-      "h": "b033697dac8b",
-      "t": "이 도구들은 기존 폴더를 그대로 엽니다. T3 Code는 사용자가 선택한 에이전트를 실행하므로 네 번째 에이전트로 점수를 매기지 않았습니다."
+      "h": "f4b37b2328bc",
+      "t": "T3 Code에서는 패키지 설명을 직접 수정했습니다. OpenCode와 Codex CLI는 스크립트로 지정한 응답을 사용해 빈 줄을 추가했습니다. 열 개 프로젝트 모두 각 수정 사항을 유지했지만, 동일한 작업을 수행한 것은 에이전트들뿐이었습니다."
     },
     "alt:claude-code:compat.table.col[0]": {
       "h": "cd20ee42e310",
@@ -373,8 +373,8 @@
       "t": "별도의 복사본을 만들려면 New worktree를 선택하세요"
     },
     "alt:claude-code:compat.table.row[1].c[2]": {
-      "h": "4781e33de573",
-      "t": "같은 폴더를 열고 Claude Code를 선택하세요. $를 입력하면 스킬을 볼 수 있습니다. Settings → Tools의 Found in your agents 아래에서 MCP 서버를 찾으세요."
+      "h": "1d1677e183cd",
+      "t": "새 Claude Code 스레드에서는 별도 가져오기 없이 기존 Claude 스킬과 MCP 도구를 바로 사용할 수 있었습니다. Codex와도 도구를 공유하려면 Settings → Tools에서 추가하세요."
     },
     "alt:claude-code:cred[0].text": {
       "h": "033f7d52de60",

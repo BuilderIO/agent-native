@@ -93,8 +93,8 @@
       "t": "Conductor obtiene la mitad de los puntos por las tareas en la nube, que requieren como mínimo un plan Pro."
     },
     "rev:t3:method[1][0]": {
-      "h": "0e59fa4af2e9",
-      "t": "En diciembre de 2026 comparamos T3 Code 0.1.17 (Beta) con Conductor 0.107.2. Usamos la documentación de sus creadores y los informes de usuarios junto con las comprobaciones que se detallan a continuación.\n\nPara esta reseña, hicimos una captura del cuadro de mensaje de T3 Code y cronometramos la app frente a Conductor. En nuestra página sobre el método puedes consultar una prueba independiente con un script para comprobar cómo se recupera de una edición fallida. Esa prueba no se incluye aquí.\n\nUsamos una cuenta gratuita de Conductor para la prueba de velocidad. El 27 de diciembre también probamos la importación de historial de T3 Code en un perfil nuevo. El chat de Codex importado recordó una palabra clave anterior al cambio. No probamos chats de Claude Code desde Conductor ni la transferencia de un espacio de trabajo completo.\n\nPara las ediciones guardadas, usamos T3 Code 0.1.18 en Chromium sobre Ubuntu y comprobamos los 74 archivos de diez proyectos de npm. Editamos package.json a mano sin ningún agente de IA.\n\nPara el ejemplo independiente de ChatGPT, usamos un navegador sin sesión iniciada y un proyecto Git de muestra. Pegamos la respuesta en greeting.js y comprobamos el diff. Solo cambió ese archivo. Tanto el saludo con nombre como el vacío funcionaron antes y después de reiniciar. No ejecutamos esta edición en T3 Code, Claude Code ni Codex. Las instrucciones para esas herramientas proceden de las guías enlazadas."
+      "h": "2dad22cc8956",
+      "t": "En diciembre de 2026 comparamos T3 Code 0.1.17 (Beta) con Conductor 0.107.2. Usamos la documentación de sus creadores y los informes de usuarios junto con las comprobaciones que se detallan a continuación.\n\nPara este análisis hicimos una captura del cuadro de mensajes de T3 Code y lo cronometramos frente a Conductor. En una prueba independiente, tanto OpenCode 2.6.6 por sí solo como a través de T3 Code 0.1.17 corrigieron una exportación CSV sin cambiar el nombre de archivo existente ni una nota fuera del control de versiones. Un script proporcionó el reintento y la corrección. Esto no contó para las notas.\n\nUsamos una cuenta gratuita de Conductor para la prueba de velocidad. El 27 de diciembre también probamos la importación de historial de T3 Code en un perfil nuevo. El chat de Codex importado recordó una palabra clave anterior al cambio. No probamos chats de Claude Code desde Conductor ni la transferencia de un espacio de trabajo completo.\n\nPara comprobar las herramientas, usamos el servidor local de T3 Code 0.1.16, Claude Code 2.1.358 y Codex CLI 0.180.0. Unas respuestas automatizadas pidieron a ambos clientes que llamaran a una herramienta MCP real de solo lectura. Ambos devolvieron $37.52. En sesiones independientes de OpenCode 1.19.6, dos modelos en vivo usaron un mismo registro de OpenCode. No cambiamos de agente dentro de un chat en curso.\n\nPara las ediciones guardadas, usamos T3 Code 0.1.18 en Chromium sobre Ubuntu y comprobamos los 74 archivos de diez proyectos de npm. Editamos package.json a mano sin ningún agente de IA.\n\nPara el ejemplo independiente de ChatGPT, usamos un navegador sin sesión iniciada y un proyecto Git de muestra. Pegamos la respuesta en greeting.js y comprobamos el diff. Solo cambió ese archivo. Tanto el saludo con nombre como el vacío funcionaron antes y después de reiniciar. No ejecutamos esta edición en T3 Code, Claude Code ni Codex. Las instrucciones para esas herramientas proceden de las guías enlazadas."
     },
     "rev:t3:method[2][0]": {
       "h": "96369fcfc48f",
@@ -105,8 +105,8 @@
       "t": "Un modelo Claude redactó este análisis, un modelo GPT lo editó y los modelos Gemini y Muse ayudaron a clasificar las opiniones de los usuarios. Conductor ahora forma parte de Meta, que también desarrolla Muse, y Anthropic, Google y OpenAI tienen sus propias apps para ejecutar agentes de programación."
     },
     "rev:t3:compat.heading": {
-      "h": "0a3d74b99b74",
-      "t": "¿Qué se transfiere a T3 Code?"
+      "h": "f654210f1e47",
+      "t": "¿Qué cambia cuando te pasas a T3 Code?"
     },
     "rev:t3:compat.body": {
       "h": "3403d7aa3ba0",
@@ -121,40 +121,40 @@
       "t": "Punto de partida"
     },
     "rev:t3:compat.table.takeaway": {
-      "h": "6a8bbc08c995",
-      "t": "**Abre el mismo proyecto de Git en T3 Code.** Tus archivos se mantienen en su rama. La parte de la conversación que se conserva depende de dónde hayas empezado."
+      "h": "35ee6193c130",
+      "t": "**Conserva tu proyecto Git y elige el agente para cada tarea.** T3 Code ofrece una barra lateral compartida para Claude Code, Codex y OpenCode. También puedes configurar una herramienta una sola vez para más de un agente."
     },
     "rev:t3:compat.table.col[0]": {
-      "h": "cc4a102ab2d7",
-      "t": "Qué conservas"
+      "h": "f35198c240f8",
+      "t": "Por qué quedarse"
     },
     "rev:t3:compat.table.col[1]": {
-      "h": "6164ad73de30",
-      "t": "Qué hacer a continuación"
+      "h": "effe96d5c9ad",
+      "t": "Qué cambia en T3 Code"
     },
     "rev:t3:compat.table.row[0].c[0]": {
-      "h": "2023b0dee3cf",
-      "t": "Archivos del proyecto y habilidades de Claude Code"
+      "h": "5e5e5143eae3",
+      "t": "Ya puedes revisar cambios y asignar a cada sesión su propio worktree."
     },
     "rev:t3:compat.table.row[0].c[1]": {
-      "h": "c6dfe693b129",
-      "t": "Busca sesiones locales recientes en el importador. No cuentes con ver todos los chats de escritorio."
+      "h": "cfcc0a85cbed",
+      "t": "Abre la misma carpeta y elige Claude Code. Busca sesiones locales recientes en el importador."
     },
     "rev:t3:compat.table.row[1].c[0]": {
-      "h": "11ce4e14b916",
-      "t": "Tu rama y los chats locales recientes"
+      "h": "a26956bcabba",
+      "t": "Si solo usas Codex, puedes seguir trabajando en tu hilo actual."
     },
     "rev:t3:compat.table.row[1].c[1]": {
-      "h": "ec05ae4d9d6f",
-      "t": "Importa el hilo y revisa sus instrucciones. Los archivos adjuntos y la actividad de las herramientas no se transfieren."
+      "h": "1641468af408",
+      "t": "Importa un hilo local reciente para trabajar junto a Claude Code. Vuelve a enviar los archivos adjuntos y revisa las instrucciones."
     },
     "rev:t3:compat.table.row[2].c[0]": {
-      "h": "ce198d47cd1e",
-      "t": "Tu proyecto y la instalación local de OpenCode"
+      "h": "d9a46c0001d8",
+      "t": "Pide una corrección breve y elige dónde pegarla."
     },
     "rev:t3:compat.table.row[2].c[1]": {
-      "h": "9eebeba79cd6",
-      "t": "Inicia sesión en OpenCode y actívalo en Settings → Providers. Lleva el contexto que necesites a un nuevo hilo."
+      "h": "698a3b6cdfe5",
+      "t": "Elige un agente para editar archivos directamente. Pega desde el chat las decisiones que necesites."
     },
     "rev:t3:story:copies.heading": {
       "h": "a063779bf693",
@@ -417,16 +417,16 @@
       "t": "Diseño de pago abierto en Conductor, con un comentario en un paso y un panel para publicar un enlace"
     },
     "orig:conductor:ch[0].fit": {
+      "h": "6b5263a72792",
+      "t": "para alternar entre modelos locales y alojados en un solo agente de programación"
+    },
+    "orig:conductor:ch[1].fit": {
       "h": "c57693552bcf",
       "t": "para otra app de código abierto que ejecuta agentes de programación en paralelo"
     },
-    "orig:conductor:ch[1].fit": {
+    "orig:conductor:ch[2].fit": {
       "h": "be7a20e10f79",
       "t": "para ejecutar agentes en un terminal de Mac con pestañas verticales"
-    },
-    "orig:conductor:ch[2].fit": {
-      "h": "b95d019c7781",
-      "t": "para gestionar varios agentes sin salir del terminal"
     },
     "gr:reviews/t3:Conductor:Compatibility.s": {
       "h": "997f8e6be7d5",
@@ -513,8 +513,8 @@
       "t": "Bluesky, 2026"
     },
     "rev:t3:perf": {
-      "h": "afa27303984d",
-      "t": "**T3 Code mostró un archivo muy grande en su terminal mucho antes que Conductor.** Conductor reabrió un proyecto antes que nadie. Conductor y T3 Code clonaron uno mucho antes que Emdash."
+      "h": "faf213f9550e",
+      "t": "**OpenCode sirvió su primer script antes que T3 Code en una prueba independiente con servidor local.** Sus páginas de vinculación aparecieron casi igual de rápido. Ninguna de las dos pruebas midió cuándo podías empezar a programar.\n\n**T3 Code mostró un archivo muy grande en su terminal mucho antes que Conductor.** Conductor reabrió un proyecto antes que nadie. Conductor y T3 Code clonaron uno mucho antes que Emdash."
     },
     "rev:t3:perfText.summary": {
       "h": "afa27303984d",
@@ -525,8 +525,8 @@
       "t": "Tiempo intermedio de tres rondas por tarea · Mac · 28 de diciembre de 2026"
     },
     "rev:t3:perfText.method": {
-      "h": "203da092744b",
-      "t": "28 de diciembre de 2026 · Usamos Conductor 0.107.2, T3 Code Beta y Emdash en un Mac con M4, 16 GB de memoria y macOS 27.0.1. Para clonar usamos T3 Code 0.1.18 y Emdash 1.2.29. Para reabrir y para el terminal, T3 Code 0.1.17 y Emdash 1.2.24. No se envió nada a ningún modelo de IA. Conductor tenía la sesión iniciada, T3 Code no tenía ningún proveedor de IA configurado y Emdash usaba OpenCode 2.6.7.\n\nGrabamos la pantalla a 60 fotogramas por segundo. Cada tarea terminaba con el último cambio grande en la ventana, seguido de cinco segundos de calma que no cuentan. Las apps se turnaron para empezar y tomamos el tiempo intermedio de tres rondas.\n\nPara clonar, copiamos un proyecto de 21.501 archivos y sumamos lo que tardaba cada app en responder a cada clic y a cada Retorno, hasta que el chat del proyecto nuevo estaba listo para escribir. Escribir y nuestras pausas no cuentan. Conductor necesitó cuatro acciones y las otras cinco. En la primera ronda, nuestro primer clic en Conductor no hizo nada, así que descartamos esa ronda para las tres apps e hicimos una cuarta. En la cuarta ronda de Conductor, un redibujado tardío añadió unos seis segundos. Lo mantuvimos.\n\nPara reabrir, cerramos todas las apps y cronometramos desde un clic en el Dock hasta que el chat del proyecto clonado estaba listo para escribir. Emdash tardó 8,2 segundos en la primera ronda y unos 3,4 segundos después.\n\nEn el terminal, pulsamos Retorno en una orden que muestra un archivo de 110 MB con 5 millones de líneas y cronometramos hasta que apareció la última línea. Cada app conservó su tamaño de terminal habitual. Una pasada de Emdash tardó 7,1 segundos y las demás unos 3."
+      "h": "dec2f3842a0d",
+      "t": "28 de diciembre de 2026 · Usamos Conductor 0.107.2, T3 Code Beta y Emdash en un Mac con M4, 16 GB de memoria y macOS 27.0.1. Para clonar usamos T3 Code 0.1.18 y Emdash 1.2.29. Para reabrir y para el terminal, T3 Code 0.1.17 y Emdash 1.2.24. No se envió nada a ningún modelo de IA. Conductor tenía la sesión iniciada, T3 Code no tenía ningún proveedor de IA configurado y Emdash usaba OpenCode 2.6.7.\n\nGrabamos la pantalla a 60 fotogramas por segundo. Cada tarea terminaba con el último cambio grande en la ventana, seguido de cinco segundos de calma que no cuentan. Las apps se turnaron para empezar y tomamos el tiempo intermedio de tres rondas.\n\nPara clonar, copiamos un proyecto de 21.501 archivos y sumamos lo que tardaba cada app en responder a cada clic y a cada Retorno, hasta que el chat del proyecto nuevo estaba listo para escribir. Escribir y nuestras pausas no cuentan. Conductor necesitó cuatro acciones y las otras cinco. En la primera ronda, nuestro primer clic en Conductor no hizo nada, así que descartamos esa ronda para las tres apps e hicimos una cuarta. En la cuarta ronda de Conductor, un redibujado tardío añadió unos seis segundos. Lo mantuvimos.\n\nPara reabrir, cerramos todas las apps y cronometramos desde un clic en el Dock hasta que el chat del proyecto clonado estaba listo para escribir. Emdash tardó 8,2 segundos en la primera ronda y unos 3,4 segundos después.\n\nEn el terminal, pulsamos Retorno en una orden que muestra un archivo de 110 MB con 5 millones de líneas y cronometramos hasta que apareció la última línea. Cada app conservó su tamaño de terminal habitual. Una pasada de Emdash tardó 7,1 segundos y las demás unos 3.\n\nPrueba de arranque independiente, excluida de la nota. El 20 de diciembre ejecutamos OpenCode 2.6.6 y T3 Code 0.1.17 en un mismo Mac M4 Max. En seis rondas, la mediana para servir el primer script fue de 259 ms frente a 1180 ms con perfiles nuevos, y de 115 ms frente a 565 ms tras reiniciar. Con ambos servidores ya en marcha, el primer contenido visible en la página de vinculación tardó 360 ms frente a 402 ms."
     },
     "rev:t3:perfText.limits": {
       "h": "81d674f95f3a",
@@ -585,72 +585,132 @@
       "t": "**Para chats locales de Claude Code y Codex, abre Settings → Projects → Import projects and their threads.** T3 Code busca sesiones activas en los últimos 30 días. Conserva el primer mensaje y los mensajes recientes, hasta 200 en total. Vuelve a enviar los archivos adjuntos y a ejecutar cualquier herramienta cuya salida necesites."
     },
     "rev:t3:story:switching.credit[0]": {
-      "h": "cf4984a5f61b",
-      "t": "Qué conversaciones importa T3 Code"
+      "h": "5e2a83748a7c",
+      "t": "Tiempos de arranque de OpenCode y T3 Code"
     },
     "rev:t3:story:tools.heading": {
       "h": "3d5864ea9f47",
       "t": "¿Puedo conservar mis servidores MCP y habilidades en T3 Code?"
     },
     "rev:t3:story:tools.b[0].t[0]": {
-      "h": "8341de30cd5c",
-      "t": "**Abre Settings → Tools → Found in your agents.** T3 Code muestra los servidores MCP que detecta en Claude Code y Codex. Elige Add para copiar una conexión sin cambiar los ajustes originales. Es posible que tengas que volver a iniciar sesión o introducir una clave."
+      "h": "0c1b31bc7dee",
+      "t": "**Prueba primero tus skills y herramientas actuales en un hilo nuevo.** Tanto Claude Code como Codex usaron su propia configuración de usuario y de proyecto en T3 sin necesidad de importarla. Si falta una herramienta de proyecto de Codex, comprueba si confías en esa carpeta dentro de Codex. Nuestra skill de proyecto funcionó incluso cuando su servidor MCP no estaba disponible.\n\n**Para compartir una herramienta MCP entre Claude Code y Codex, añádela a T3 Code.** Configuramos una consulta de precios solo en Claude Code. Claude pudo usarla dentro de T3, pero Codex no la encontraba. Cuando la añadimos en T3, ambos agentes devolvieron el mismo precio en hilos nuevos.\n\n**Abre Settings → Tools → Found in your agents.** T3 Code muestra los servidores MCP que detecta en Claude Code y Codex. Elige Add para copiar una conexión sin cambiar los ajustes originales. Es posible que tengas que volver a iniciar sesión o introducir una clave."
     },
     "rev:t3:story:tools.b[1].t[0]": {
       "h": "0ca648c8c0b8",
       "t": "**Elige primero el agente y escribe $ para ver sus habilidades o / para ver sus comandos.** Claude Code puede leer habilidades en la carpeta .claude/skills del proyecto. Si una herramienta nueva no aparece, abre la paleta de comandos y elige Restart agent session."
     },
     "rev:t3:story:tools.credit[0]": {
-      "h": "d08daacf1e9e",
-      "t": "Guías de T3 Code sobre "
+      "h": "85e4cfc49045",
+      "t": "Funciones de escritorio de Claude Code"
     },
     "rev:t3:story:tools.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:t3:story:tools.credit[2]": {
+      "h": "09ae4b65f4f9",
+      "t": "prueba de herramientas compartidas"
+    },
+    "rev:t3:story:tools.credit[3]": {
+      "h": "8fd8f8af82c8",
+      "t": " y las guías de T3 Code sobre "
+    },
+    "rev:t3:story:tools.credit[4]": {
       "h": "1a32c98e7fd8",
       "t": "herramientas MCP"
     },
-    "rev:t3:story:tools.credit[2]": {
+    "rev:t3:story:tools.credit[5]": {
       "h": "d03502c43d74",
       "t": ", "
     },
-    "rev:t3:story:tools.credit[3]": {
+    "rev:t3:story:tools.credit[6]": {
       "h": "6016a26f8c37",
       "t": "habilidades y comandos"
     },
-    "rev:t3:story:tools.credit[4]": {
+    "rev:t3:story:tools.credit[7]": {
       "h": "d03502c43d74",
       "t": ", "
     },
-    "rev:t3:story:tools.credit[5]": {
+    "rev:t3:story:tools.credit[8]": {
       "h": "e328224c1106",
       "t": "configuración de OpenCode"
     },
-    "rev:t3:story:tools.credit[6]": {
-      "h": "6201111b83a0",
-      "t": " y "
+    "rev:t3:compat.table.row[3].c[0]": {
+      "h": "c2978ec37656",
+      "t": "Puedes cambiar de modelo y conservar tus herramientas en OpenCode."
     },
-    "rev:t3:story:tools.credit[7]": {
-      "h": "246ef8c1130d",
-      "t": "Claude Code"
+    "rev:t3:compat.table.row[3].c[1]": {
+      "h": "132ccad3243e",
+      "t": "Inicia sesión en OpenCode y actívalo en Settings → Providers para ver su trabajo junto al de otros agentes."
     },
-    "rev:t3:story:tools.credit[8]": {
+    "rev:t3:compat.table.row[4].c[0]": {
+      "h": "6d0f6f8b728f",
+      "t": "Cada tarea recibe automáticamente su propia copia del proyecto."
+    },
+    "rev:t3:compat.table.row[4].c[1]": {
+      "h": "375225e3ecd8",
+      "t": "Elige New worktree en T3. Cierra Conductor antes de continuar un chat de Codex importado."
+    },
+    "rev:t3:story:switching.credit[4]": {
+      "h": "cf4984a5f61b",
+      "t": "Qué conversaciones importa T3 Code"
+    },
+    "rev:t3:story:switching.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:t3:story:switching.credit[2]": {
+      "h": "23222a6b36a8",
+      "t": "Comprobaciones de recuperación de CSV"
+    },
+    "rev:t3:story:switching.credit[3]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:t3:story:tools.credit[11]": {
       "h": "cdb4ee2aea69",
       "t": "."
     },
-    "rev:t3:compat.table.row[3].c[0]": {
-      "h": "2aa5f8f4e69f",
-      "t": "El código guardado en tu editor"
+    "rev:t3:story:tools.credit[10]": {
+      "h": "246ef8c1130d",
+      "t": "Claude Code"
     },
-    "rev:t3:compat.table.row[3].c[1]": {
-      "h": "f04f6aca7f83",
-      "t": "Pega las decisiones relevantes en un nuevo hilo. No pudimos recuperar nuestro chat sin sesión iniciada a partir de su enlace."
+    "rev:t3:story:tools.credit[9]": {
+      "h": "6201111b83a0",
+      "t": " y "
     },
-    "rev:t3:compat.table.row[4].c[0]": {
-      "h": "8ece1751da3e",
-      "t": "Un chat de Codex conservó su petición, respuesta, modelo, carpeta y rama"
+    "rev:t3:compat.table.col[2]": {
+      "h": "cf26b983696f",
+      "t": "Qué comprobamos"
     },
-    "rev:t3:compat.table.row[4].c[1]": {
-      "h": "e14655360802",
-      "t": "Cierra Conductor antes de continuar. Nuestro comando en ejecución, el estado interrumpido y el ajuste de esfuerzo High no se transfirieron."
+    "rev:t3:compat.table.row[0].c[2]": {
+      "h": "765107eb1e66",
+      "t": "Un nuevo hilo de Claude Code usó nuestras skills y herramientas MCP existentes sin copiarlas. No migramos ningún chat de escritorio."
+    },
+    "rev:t3:compat.table.row[1].c[2]": {
+      "h": "f5268c674897",
+      "t": "Codex usó sus propias skills y herramientas. Su servidor MCP de proyecto solo apareció cuando Codex confió en el proyecto."
+    },
+    "rev:t3:compat.table.row[2].c[2]": {
+      "h": "e676e4c3f341",
+      "t": "Nuestra corrección pegada funcionó tras reiniciar. El enlace del chat sin sesión iniciada volvió a abrirse vacío."
+    },
+    "rev:t3:compat.table.row[3].c[2]": {
+      "h": "43c4f62cd021",
+      "t": "Tanto OpenCode por separado como OpenCode en T3 aplicaron la misma corrección automatizada tras fallar una edición."
+    },
+    "rev:t3:compat.table.row[4].c[2]": {
+      "h": "2c833db5d80b",
+      "t": "Un chat conservó su prompt, respuesta, modelo, carpeta y rama. El comando en ejecución, el estado interrumpido y el ajuste de esfuerzo High no se transfirieron."
+    },
+    "rev:t3:compat.table.caption": {
+      "h": "748931babe9b",
+      "t": "No hemos cronometrado la misma tarea de escritorio en Claude Code, Codex o ChatGPT frente a T3 Code. La nota de velocidad compara T3 Code con Conductor y Emdash al clonar, reabrir y mostrar un archivo grande."
+    },
+    "orig:conductor:ch[3].fit": {
+      "h": "b95d019c7781",
+      "t": "para gestionar varios agentes sin salir del terminal"
     }
   }
 }

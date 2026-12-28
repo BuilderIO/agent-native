@@ -337,8 +337,8 @@
       "t": "**可能な範囲でAGENTS.mdに指示をまとめ、** 元に戻すにはGitを使います。"
     },
     "alt:claude-code:compat.table.caption": {
-      "h": "b033697dac8b",
-      "t": "これらのツールは既存のフォルダを開きます。T3 Code は選択したエージェントを実行するため、4 つ目のエージェントとしては採点していません。"
+      "h": "f4b37b2328bc",
+      "t": "T3 Code ではパッケージの説明文を手動で編集しました。OpenCode と Codex CLI はスクリプトによる応答で空行を追加しました。10 件すべてのプロジェクトで各編集が保持されましたが、同じ作業を実行したのはエージェントのみでした。"
     },
     "alt:claude-code:compat.table.col[0]": {
       "h": "cd20ee42e310",
@@ -373,8 +373,8 @@
       "t": "別のコピーを作るには New worktree を選択します"
     },
     "alt:claude-code:compat.table.row[1].c[2]": {
-      "h": "4781e33de573",
-      "t": "同じフォルダを開いて Claude Code を選択します。スキルを表示するには $ を入力します。Settings → Tools の Found in your agents で MCP サーバーを確認してください。"
+      "h": "1d1677e183cd",
+      "t": "新しい Claude Code スレッドでは、インポートなしで既存の Claude スキルと MCP ツールを使用できました。Codex ともツールを共有するには、Settings → Tools から追加します。"
     },
     "alt:claude-code:cred[0].text": {
       "h": "033f7d52de60",
