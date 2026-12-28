@@ -121,8 +121,8 @@
       "t": "hoja de ruta"
     },
     "rev:shotcut:method[1][6]": {
-      "h": "33498b70e546",
-      "t": ". Eso incluye la transcripción automática, la atenuación automática, Audio Mixing Assistant, Reframe y la lista de cortes, ninguno de los cuales ejecutamos nosotros mismos. Ejecutamos Motion Tracker en un clip, pero no le adjuntamos ningún texto. En Shotcut 26.11.15 para Mac, importamos un archivo SRT en UTF-8 con el cabezal de reproducción en 10 segundos dentro de un proyecto a 30 fps. Los subtítulos exportados conservaron sus acentos, puntuación, saltos de línea y duraciones. Cada hora de inicio y fin se desplazó 10 segundos hacia adelante. Los subtítulos seguían ahí tras cerrar Shotcut y volver a abrir el proyecto."
+      "h": "aee8c82534ab",
+      "t": ". Eso incluye la transcripción automática, la atenuación automática, Audio Mixing Assistant, Reframe y la lista de cortes, ninguno de los cuales ejecutamos nosotros mismos. Ejecutamos Motion Tracker en un clip, pero no le adjuntamos ningún texto. En Shotcut 26.11.15 para Mac, importamos un archivo SRT en UTF-8 con el cabezal de reproducción en 10 segundos dentro de un proyecto a 30 fps. Los subtítulos exportados conservaron sus acentos, puntuación, saltos de línea y duraciones. Cada hora de inicio y fin se desplazó 10 segundos hacia adelante. Los subtítulos seguían ahí tras cerrar Shotcut y volver a abrir el proyecto. En un proyecto nuevo con el mismo vídeo y archivo SRT, movimos el cabezal de reproducción a cero antes de importar. Los tres subtítulos conservaron exactamente su texto, horas de inicio y horas de fin al exportar."
     },
     "rev:shotcut:method[2][0]": {
       "h": "00a4cfb6d8ee",
@@ -437,8 +437,8 @@
       "t": "Ambos tienen medidores de sonoridad. No hemos medido una mezcla en ninguna de las dos aplicaciones."
     },
     "rev:shotcut:note:srt": {
-      "h": "7e95cc059ad5",
-      "t": "Importamos y exportamos archivos SRT en ambos editores. Shotcut conservó el texto, los saltos de línea y las duraciones, pero cada subtítulo empezó 10 segundos más tarde en nuestra exportación."
+      "h": "eac732d7dae7",
+      "t": "Ambos editores importaron y exportaron archivos SRT. Mueve el cabezal de reproducción de Shotcut al principio antes de importar para conservar los tiempos originales de los subtítulos."
     },
     "orig:premiere-pro:plans": {
       "h": "f4c5c7565026",
