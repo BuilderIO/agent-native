@@ -309,7 +309,8 @@
   flex: none;
 }
 .home-pick.home-pick-more {
-  flex-grow: 1;
+  padding-inline: var(--spacing-1);
+  font-size: 13px;
   text-decoration: none;
 }
 .home-pick-more:hover {
@@ -321,8 +322,7 @@
   /* Include wider labels in WebKit’s tablist width beside the Browse link. */
   flex: none;
   width: max-content;
-  /* Leave room for the longer Browse link after eleven app tabs. */
-  min-width: calc(100cqw / 12 - 2px);
+  min-width: calc(50cqw / 6);
   scroll-snap-align: start;
   flex-direction: column;
   align-items: center;

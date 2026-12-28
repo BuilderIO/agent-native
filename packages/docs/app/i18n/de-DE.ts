@@ -4794,7 +4794,7 @@ const deDE = {
     modsTitle: "Installiere Mods aus der Community",
     modsBody:
       "Ein Mod ist eine Änderung, die jemand gemacht und geteilt hat. Hol dir einen mit einem Klick oder teile deinen eigenen.",
-    browseMods: "Alle Mods ansehen",
+    browseMods: "Alle Mods",
     modVideo: "Ein Community-Mod wird in {{app}} installiert",
     agentTitle: "Ein Agent für alle deine Apps",
     agentBody:
