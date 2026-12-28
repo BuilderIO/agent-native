@@ -39,7 +39,7 @@ Milliseconds, in round order
 | Find a word in the last line       | Memos       | 62.3, 59.1, 60, 62.8, 95.7                     |    62.3 |
 
 - One Memos save (round 4) first read 9,356 ms, because a time label changed long after the memo was saved. We read the same recording again with a slightly looser picture match and got 386 ms. The other four saves gave the same times with either setting.
-- We ran five rounds because search times varied by more than 15%. AFFiNE’s cutting times varied by 1.5%.
+- We ran five rounds because search times varied by more than 15%. AFFiNE’s cutting times varied by 1.5%. Those of Apple Notes and Obsidian varied by about 16% and 17%, but every one is within the tenth of a second that costs no points, so the scores don’t change.
 - AFFiNE cut 32 tables and all 176,269 words in every round. We first checked its plain-text copy, which has no tables, then changed that check to its formatted copy. We wrote the change down before rounds 2 and 3.
 - AFFiNE stayed open while Obsidian was timed in round 1. Obsidian’s times that round match its others.
 - A permission window from another app was on screen in every round. We didn’t touch it.
