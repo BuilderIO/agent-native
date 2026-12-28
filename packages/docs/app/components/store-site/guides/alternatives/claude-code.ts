@@ -289,7 +289,7 @@ export const claudeCodeAlternatives: AlternativesGuide = {
           app: "T3 Code with Claude Code",
           cells: [
             "Claude Code still reads CLAUDE.md",
-            "Choose New worktree for a separate copy",
+            "Choose New worktree to undo file changes from chat",
             "New Claude Code threads used our Claude skills and MCP tools without an import. To share a tool with Codex too, add it under Settings → Tools.",
           ],
         },
