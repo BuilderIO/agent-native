@@ -3475,7 +3475,7 @@
         "id": "dbgate-confirm-writes",
         "version": 1,
         "base": "a2b36ee098b586811c89d5dcbe454c44023ee389",
-        "manifest": "57a07850545f105bf39c3226c284b81c1c410160e97cc02a1fdce645b2f77e32",
+        "manifest": "09b63bc5ad0c4c55c862987d9f3104f55c5c041f59a948aa41558bbb26a7e3f6",
         "patch": "7a16a9b78f335bb1432a75ae12127d33ddcb6c57914105fec706ef8a1424a4b0",
         "identity": "7a16a9b78f335bb1432a75ae12127d33ddcb6c57914105fec706ef8a1424a4b0"
       }
@@ -3491,7 +3491,7 @@
         "id": "dbgate-explain-plan",
         "version": 1,
         "base": "a2b36ee098b586811c89d5dcbe454c44023ee389",
-        "manifest": "5d14a1820da157103d61af01bd3598410403ced5e25727ab2043b533410844dc",
+        "manifest": "9edab4a694d63c52594a38763cf60dee229a7f55ce389e50b6526a186312acd8",
         "patch": "1a4cb1720adce508e565e44e45ea06ac499f3ab8a1fc0792fa917378e63067d3",
         "identity": "1a4cb1720adce508e565e44e45ea06ac499f3ab8a1fc0792fa917378e63067d3"
       }
