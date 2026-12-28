@@ -3522,3 +3522,7 @@ guides/appflowy/appflowy-views.webp
 guides/brave/brave-vertical-tabs.mp4
 guides/brave/brave-vertical-tabs.webp
   Brave 1.101.68 for Mac with three fictional local pages; Vertical Tabs toggles on and back to horizontal. Captured frame by frame and sped up.
+
+guides/gridcraft/gridcraft-compare-and-reshape.mp4
+guides/gridcraft/gridcraft-compare-and-reshape.webp
+  GridCraft web edition on loopback with a synthetic Region and monthly sales table; Unpivot Columns creates six tidy rows on a new sheet. Captured frame by frame and sped up.

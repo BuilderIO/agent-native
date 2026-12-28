@@ -831,6 +831,10 @@
     "rev:gridcraft:story:charts.clip.alt": {
       "h": "d81fbd160aca",
       "t": "काल्पनिक Month और Sales टेबल चयनित GridCraft शीट जहाँ Insert और Clustered Column डेटा के बगल में Sales कॉलम चार्ट बनाता है, फिर Undo करके टेबल को फिर चुनने से बिल्कुल शुरुआती चयन वापस आ जाता है"
+    },
+    "rev:gridcraft:story:compare-and-reshape.clip.alt": {
+      "h": "bf5657093060",
+      "t": "चुनी हुई चौड़ी Region, Jan, Feb और Mar टेबल के साथ GridCraft वेब संस्करण जहाँ Data और Unpivot Columns इसे नई Sheet1 (Unpivoted) शीट पर छह साफ़ Region, Month और Sales पंक्तियों में बदल देता है, फिर Undo करने से चौड़ी टेबल वापस आ जाती है"
     }
   }
 }
