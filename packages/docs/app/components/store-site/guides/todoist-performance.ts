@@ -3,7 +3,7 @@ import type { Trial } from "../store-fieldwork";
 const summary =
   "**Super Productivity opens and reloads a large project noticeably faster than Vikunja.** Once the project is open, searching feels equally quick in both; Todoist caps projects at 300 open tasks, so it isn’t in these timings.";
 const note =
-  "Timed on a 3,000-task project (opening, reloading and searching), with Vikunja’s server running locally.";
+  "This grade covers opening, reloading and searching a project with 3,000 tasks. Vikunja’s server ran locally.";
 const scope = "Median of three rounds · December 26, 2026";
 const method =
   "We opened and reloaded a project with 3,000 made-up tasks and searched for eight of them in headless Chrome on the same Mac, with Vikunja’s server running on that Mac. We used Super Productivity 20.3.2 and Vikunja 2.9.1. We ran three rounds, switching which app went first. We timed each search from the last keystroke until the right task appeared and the page responded. We added the eight waits, allowing a tenth of a second per search before deducting points.";
@@ -95,9 +95,9 @@ export const todoistTrial: Trial = {
   method: remoteMethod + "\n\n" + remoteLimits,
   gradeNotes: {
     Todoist:
-      "Close call. Importing 300 tasks took Todoist 8.3 seconds and Vikunja about 1. Todoist was faster at opening a project and at completing 250 tasks at once.",
+      "Todoist was quicker at opening the project and marking 250 tasks complete. Importing 300 tasks took about eight times as long as in Vikunja. Todoist barely earned a C.",
     Vikunja:
-      "Close call. Vikunja imported 300 tasks in about 1 second and Todoist took 8.3. Vikunja needed 3.1 seconds to open a project and scroll to the end, and Todoist 1.4.",
+      "Vikunja came close to a B. It imported 300 tasks in about an eighth of the time Todoist needed, but took more than twice as long to open the project and scroll to the end.",
     "Super Productivity":
       "Super Productivity has its speed grade from our December 26 test with 3,000 tasks. It wasn’t in the test with Todoist.",
   },

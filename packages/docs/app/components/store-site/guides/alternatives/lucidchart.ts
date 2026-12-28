@@ -337,7 +337,7 @@ export const lucidchartAlternatives: AlternativesGuide = {
           },
           {
             q: "Can I bring a Lucidchart database diagram into drawDB?",
-            a: "Lucidchart can export SQL and drawDB can open SQL files, but no Lucidchart-made export was tested. We opened 5 of 10 published sample-database SQL files in drawDB; the rest stopped with a syntax error. Lucid says its export omits relationships, so keep a copy of the diagram to reconnect the tables.",
+            a: "**Keep your diagram to reconnect the tables.** Lucid says its SQL export leaves out relationships.\n\ndrawDB opened half the ten public SQL samples we tried. The rest hit syntax errors, and none came from Lucidchart.",
             sources: [
               [
                 "Lucidchart on database diagrams",
@@ -434,7 +434,7 @@ export const lucidchartAlternatives: AlternativesGuide = {
               text: "Mermaid text opens, Lucid route not tested",
             },
             { status: "missing", text: "Can’t write SQL" },
-            "Lucid’s MCP server can export a diagram as Mermaid code, which you could paste into Excalidraw for plain boxes and lines. We tested the opening step with 10 published .mmd flowcharts, all of which opened as editable shapes. We didn’t use the MCP route, so no Lucidchart-made file was tested.",
+            "Excalidraw turned all ten public Mermaid flowcharts into **editable shapes**. Lucid’s MCP server can convert a diagram to Mermaid text, but none of our files came through that route.",
           ],
         },
         {
@@ -456,7 +456,7 @@ export const lucidchartAlternatives: AlternativesGuide = {
               text: "SQL opens in part, Lucid route not tested",
             },
             { status: "partial", text: "Reads SQL files" },
-            "Lucidchart's **SQL export omits relationships**, so tables arrive unconnected. We opened 5 of 10 published sample-database SQL files here (opening only); the other five stopped with a syntax error, often on statements beyond CREATE TABLE. No Lucidchart-made SQL export was tested, and a PostgreSQL file's view was left out after import.",
+            "Lucid says its **SQL export omits relationships**, so you’ll need to reconnect tables. Only half the ten public SQL samples opened in drawDB. The others hit syntax errors, often beyond CREATE TABLE. One PostgreSQL view went missing. None of these files came from Lucidchart, and we checked opening only.",
           ],
         },
         {
@@ -467,12 +467,12 @@ export const lucidchartAlternatives: AlternativesGuide = {
               status: "partial",
               text: "Web editor imports SQL but can’t export it",
             },
-            "All 10 VSDX files opened, but draw.io changed straight apostrophes to prime marks in two. In a separate test, **0 of 10 older VDX files opened**. We didn’t try copying and pasting, importing JSON or moving SQL from Lucidchart into draw.io.",
+            "All 10 VSDX files opened, but draw.io changed straight apostrophes to prime marks in two. **All ten older VDX files were rejected.** We didn’t try copying and pasting, importing JSON or moving SQL from Lucidchart into draw.io.",
           ],
         },
       ],
       caption:
-        "What we say about Lucidchart’s features comes from Lucid’s documentation. The opening grades use published Mermaid files for Excalidraw and Mermaid Live Editor, and sample SQL files for drawDB. None came from Lucidchart. We graded draw.io on 10 published Lucidchart VSDX exports. The older VDX files didn’t count toward that grade. We didn’t use Lucid’s MCP conversion.",
+        "What we say about Lucidchart’s features comes from Lucid’s documentation. The opening grades use published Mermaid files for Excalidraw and Mermaid Live Editor, and sample SQL files for drawDB. None came from Lucidchart. Only the ten published Lucidchart VSDX exports count toward draw.io’s grade. The older VDX files are separate. We didn’t use Lucid’s MCP conversion.",
     },
     body: "**Expect some rework when you move.** You can try pasting a diagram into draw.io, though we haven’t tested that route.\n\nLucidchart can import draw.io files, but you need a paid plan to edit them or to bring Mermaid diagrams back. Swimlanes are missing from the 11 Mermaid types Lucidchart lists.",
     evidence: {

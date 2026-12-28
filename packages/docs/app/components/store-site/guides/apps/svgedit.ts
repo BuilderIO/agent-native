@@ -89,7 +89,7 @@ export const svgedit: AppGuide = {
     table: {
       rowLabel: "What you bring",
       takeaway:
-        "**SVG-Edit cannot open or save .ai files**, and 13 of 20 exported SVGs came back right in Illustrator.",
+        "**SVG-Edit cannot open or save .ai files.** Export an SVG first and check its colors and shading when you reopen it in Illustrator.",
       columns: ["Result", "What to expect"],
       rows: [
         {
@@ -161,16 +161,16 @@ export const svgedit: AppGuide = {
     {
       kind: "story",
       id: "ungroup-and-curves",
-      heading: "Can you ungroup an imported drawing and adjust curves?",
+      heading: "Can I edit one part of an imported drawing?",
       blocks: [
         {
           text: [
-            "**Yes, you can ungroup shapes to edit a label or curve, though complex artwork can break.** In SVG-Edit, the pen is called the Path tool, and right-clicking a group lets you ungroup elements to edit one piece.",
+            "**Right-click a group and ungroup it to edit a single label or curve.** SVG-Edit calls its pen the Path tool.",
           ],
         },
         {
           text: [
-            "13 of 20 Illustrator SVGs came back looking right after editing, though two split text into extra pieces and most problems involved colors or shading.",
+            "Complex artwork can change on the way back to Illustrator. Two drawings split text into extra pieces, and most problems involved colors or shading.",
           ],
         },
         {

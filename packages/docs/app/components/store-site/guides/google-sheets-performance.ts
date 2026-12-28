@@ -49,7 +49,7 @@ export const univerGridcraftLinuxTrial: Trial = {
 };
 
 const calcSummary =
-  "**LibreOffice Calc was faster than Univer Sheets on Linux at every job.** Pasting 25,000 rows took Calc about 0.6 seconds against 2 seconds in Univer Sheets, filling and recalculating took over a second in Univer Sheets and were near instant in Calc, and sorting and filtering finished in a fifth of a second or less in both.";
+  "**LibreOffice Calc finished every job sooner than Univer Sheets on Linux.** The difference was easiest to see when pasting 25,000 rows. Calc took well under a second and Univer Sheets needed about two. Filling and recalculating were nearly instant in Calc. Sorting and filtering took a fifth of a second or less in both apps.";
 const calcMethod =
   "On December 27, 2026, we timed Univer Sheets 1.7.0 (the free edition, served locally) and LibreOffice Calc 24.2.7.2 on the same Linux computer (16 cores), one app at a time in a visible window, alternating who went first. Pasting put the same 25,000 rows of text into a blank sheet. Filling copied =D2*E2*$H$1 from row 2 to row 25,001. Recalculating changed H1 from 2 to 3 and waited for three chained formula columns on all rows. Sorting ordered the table by quantity, ascending. Filtering kept West rows only (6,445 of 25,000). For filling and recalculating, the last rows were on screen when the job started, so the end shows the last row done. One ffmpeg screen recording at 30 frames a second covered both apps. The clock started at the frame where the pointer left its parking spot in the bottom-right corner, read from the recording itself. It ran from the paste, key or last click until the cell area first matched its final picture and stayed unchanged until the recording ended, at least 2 seconds later (toolbars, the formula bar and the status bar do not count). We set the match allowance below the change from one typed digit, after checking that a single digit registers in both apps and a still screen registers nothing. Times are exact to about 33 ms, one frame. Calc's text import window was clicked as soon as it appeared, with its tab settings left as they were. Each app gets a tenth of a second per job without a deduction, and a job counts only if at least one app's median was a second or more, so sorting and filtering, both under a second, do not count toward the grade. We picked paste, fill and recalculate knowing Univer Sheets' times for them from the December 26 test above. An earlier analysis of these same recordings started the clock about a second early, at a faint flicker in the first frames, which added about a second to every job in both apps. The times here were corrected by re-reading the start frame in the recordings; nothing was re-timed. An even earlier attempt the same day was thrown out before these rounds because its screenshot timer reused stale frames, so its times are not counted anywhere. We checked every result against values worked out separately, including the last row, and read the end pictures blind before decoding them. All three rounds counted in every job. None was thrown out.";
 
@@ -96,7 +96,7 @@ export const univerCalcLinuxTrial: Trial = {
 };
 
 const sheetsSummary =
-  "**GridCraft recalculated 120,000 rows in 2.1 seconds, and Google Sheets took 6.2.** Google Sheets was faster at the other two jobs. It pasted 60,000 rows in 2.1 seconds against 3, and sorted the workbook in 2.3 seconds against 5.5.";
+  "**GridCraft recalculated 120,000 rows in about a third of the time Google Sheets needed.** Google Sheets was quicker at rearranging data. It sorted the workbook in less than half the time and pasted 60,000 rows about a second sooner.";
 
 export const googleSheetsTrial: Trial = {
   fullGroup: true,
@@ -106,14 +106,14 @@ export const googleSheetsTrial: Trial = {
     other: "Excel",
     extra: "Univer Sheets",
     sentence:
-      "Speed grades here come from three separate tests, so they can’t all be compared with each other. We timed Google Sheets against GridCraft’s web edition on a Mac, and Univer Sheets against GridCraft on Linux. GridCraft and LibreOffice Calc keep their grades from the Excel test on a Mac.",
+      "The three sets of speed grades aren’t directly comparable. Google Sheets ran against GridCraft’s web edition on a Mac, and Univer Sheets ran against GridCraft on Linux. GridCraft and LibreOffice Calc keep their Mac grades from the Excel comparison.",
   },
   metric: "Recalculating, pasting and sorting a 120,000-row workbook",
   scope:
     "Five rounds for recalculating and three for pasting and sorting · Mac · December 27, 2026",
   gradeNotes: {
     "Google Sheets":
-      "We timed Google Sheets against GridCraft’s web edition in Chrome on recalculating, pasting and sorting a 120,000-row Excel workbook. Google Sheets worked online and GridCraft ran on the Mac.",
+      "This grade covers recalculating, pasting and sorting a 120,000-row Excel workbook in Chrome. Google Sheets ran online and GridCraft’s web edition ran locally on the Mac.",
     GridCraft:
       "GridCraft’s web edition earned a C in this test against Google Sheets. The table shows its Mac app’s grade from our Excel test.",
   },

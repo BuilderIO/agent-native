@@ -100,7 +100,7 @@ export const lightroom: GuideData = {
         id: "export-photo",
         name: "Export a finished photo",
         values: ["verified", "partial", "verified", "verified"],
-        note: "In Lightroom and LightCraft, you can save an edited photo as a JPEG and choose its size and quality. LightCraft's web app exported single RAW photos up to 42 megapixels at full size, but crashed on the 45-to-60-megapixel single exports we tried and repeatedly on batches with a 42-megapixel photo. darktable and RawTherapee also export full-size JPEGs with your chosen size and quality.",
+        note: "All four apps let you choose JPEG size and quality. LightCraft’s 0.23.0 web app exported individual RAW photos up to 42 megapixels at full size. It crashed repeatedly on batches containing a 42-megapixel photo and on every single export we tried from 45 to 60 megapixels.",
         sources: [
           "https://www.agent-native.com/store-preview/guides/lightroom/export-lightroom.webp",
           "https://github.com/storytold/lightcraft/blob/v0.22.0/docs/parity-checklist.md?plain=1#L402",
