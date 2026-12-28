@@ -964,6 +964,8 @@ note(
   "/store-preview/guides/audacity/audacity-steady-noise.webp",
   "/store-preview/guides/pdfcraft-review/pdfcraft-edit-text.mp4",
   "/store-preview/guides/pdfcraft-review/pdfcraft-edit-text.webp",
+  "/store-preview/guides/code-server/code-server-extensions.mp4",
+  "/store-preview/guides/code-server/code-server-extensions.webp",
   "/store-preview/mods/squoosh-presets.mp4",
   "/store-preview/mods/squoosh-presets-result.webp",
   "/store-preview/guides/excalidraw/excalidraw-mermaid-clip.mp4",

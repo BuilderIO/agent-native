@@ -397,6 +397,15 @@ export const codeServerOpenFiles: StudyClip = {
   alt: "code-server 4.151.0 loopback with six open shop-app tabs where Command-P Quick Open lists every open file and typing .test narrows it to cart.test.ts and tax.test.ts, then Escape and clicking cart.ts restores the starting tabs",
 };
 
+export const codeServerExtensions: StudyClip = {
+  src: "/store-preview/guides/code-server/code-server-extensions.mp4?v=32544e1dd4",
+  poster:
+    "/store-preview/guides/code-server/code-server-extensions.webp?v=e240e672a8",
+  width: 1280,
+  height: 800,
+  alt: "code-server 4.151.0 on loopback with a synthetic pricing.ts workspace open where the Extensions sidebar search for @id:python.vscode-pylance shows No extensions found, then clearing the search restores the Explorer and pricing.ts",
+};
+
 export const wordcraftLongDocuments: StudyClip = {
   src: "/store-preview/guides/wordcraft/wordcraft-long-documents.mp4?v=0ebc57c9ec",
   poster:

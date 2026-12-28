@@ -907,6 +907,10 @@
     "rev:code-server:story:open-files.clip.alt": {
       "h": "d82df10e716b",
       "t": "O code-server 4.151.0 em loopback com seis abas abertas do aplicativo de loja onde Command-P Quick Open lista cada arquivo aberto e digitar .test o reduz para cart.test.ts e tax.test.ts, e Escape e clicar em cart.ts restaura as abas iniciais"
+    },
+    "rev:code-server:story:extensions.clip.alt": {
+      "h": "277cf364b4cb",
+      "t": "O code-server 4.151.0 em loopback com um espaço de trabalho sintético pricing.ts aberto onde a pesquisa da barra lateral Extensions por @id:python.vscode-pylance mostra No extensions found, e limpar a pesquisa restaura Explorer e pricing.ts"
     }
   }
 }
