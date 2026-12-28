@@ -1957,3 +1957,17 @@ describe("s3FileUploadProvider", () => {
     ).rejects.toThrow("exceeds its 3 byte limit");
   });
 });
+
+it("H189 reads original recording after credential change but loses its private bucket after switch", async () => {
+  const values: Record<string,string> = { S3_ENDPOINT:"https://objects.example.com", S3_BUCKET:"bucket-a", S3_ACCESS_KEY_ID:"fixture-a", S3_SECRET_ACCESS_KEY:"fixture-secret" };
+  mockResolveSecret.mockImplementation(async (key:string)=>values[key]??null);
+  mockSsrfSafeFetch.mockImplementation(async ()=>new Response("clip"));
+  const url = "https://objects.example.com/bucket-a/clips/rec-1/video.mp4";
+  const read = () => fetchS3ObjectByUrl(url,{recordingId:"rec-1"});
+  expect(await (await read())?.text()).toBe("clip");
+  values.S3_ACCESS_KEY_ID = "fixture-b";
+  expect(await (await read())?.text()).toBe("clip");
+  values.S3_BUCKET = "bucket-b";
+  expect(await read()).toBeNull();
+  expect(mockSsrfSafeFetch).toHaveBeenCalledTimes(2);
+});
