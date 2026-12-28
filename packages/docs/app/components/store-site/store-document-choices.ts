@@ -72,7 +72,7 @@ export const documentChoices = {
       ],
       [
         "Removing private details",
-        "PdfCraft removes the words you mark but **can delete a photo behind them**. Its report doesn’t mention the missing photo, so compare each page with the original.",
+        "**Marking a word doesn’t remove it.** In PdfCraft, click … and then Apply before you save, and search the saved copy for the word. Don’t use it on pages with photos. It can delete the whole picture.",
         "Mark text or images for redaction, then **apply and save a separate copy**. Use sanitization to remove hidden information such as metadata.",
       ],
       [

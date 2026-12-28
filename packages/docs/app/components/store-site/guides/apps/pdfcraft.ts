@@ -65,7 +65,7 @@ export const pdfcraft: AppGuide = {
       "**The web editor saves a copy.** Look in Downloads for the edited PDF. Your original stays where you left it.",
     ],
     bad: [
-      "**Don’t rely on PdfCraft for sensitive redactions.** A blacked-out name can remain in a picture description that a screen reader reads aloud, and redacting a word can erase the photo behind it (ours did on Mac).",
+      "**Marking a word doesn’t remove it.** In PdfCraft, click … and then Apply before you save, and search the saved copy for the word. Don’t use it on pages with photos. It can delete the whole picture.",
       "**Changing one word can move a whole list.** Bullets and indents shifted on one page after a one-word edit. PdfCraft also warns that Word export loses the layout.",
       "**A large page save can fail without a word.** In PdfCraft’s web version, saving pages 100–300 of a 600-page PDF gave no file and no error.",
       "**Printing takes an extra step in Agent-Native.** Print opens a PDF in your computer’s PDF viewer. Choose Print there, or use Chrome’s print dialog if you’re working in the browser.",
@@ -120,7 +120,7 @@ export const pdfcraft: AppGuide = {
     },
   },
   takeaway:
-    "**Choose PdfCraft for reading, filling in ordinary forms and organizing pages.** You can combine files, rearrange pages and add comments.\n\nChanging a word can shift the layout, and printing goes through your computer’s PDF viewer.\n\n**Keep Acrobat for trusted timestamps.** Adobe explains how to add one.\n\n**Use another tool for sensitive redactions.** A black box on the page can hide a word that’s still in the file.",
+    "**Choose PdfCraft for reading, filling in ordinary forms and organizing pages.** You can combine files, rearrange pages and add comments.\n\nChanging a word can shift the layout, and printing goes through your computer’s PDF viewer.\n\n**Keep Acrobat for trusted timestamps.** Adobe explains how to add one.\n\n**Don’t rely on PdfCraft to remove private details.** Don’t use it on pages with photos. It can delete the whole picture.",
   method: [
     [
       "Get installs the web edition. We checked Save with PdfCraft 0.23.2 in Agent-Native Desktop 0.2.2099 and compared the interface in the Mac apps.",
@@ -141,7 +141,7 @@ export const pdfcraft: AppGuide = {
       "Each signing time came from the Mac’s clock. We didn’t check whether a recipient’s software would trust either certificate.",
     ],
     [
-      "We tried PdfCraft 0.23.2 for Mac and Acrobat Pro 26.003.22210 for Mac. We used PdfCraft’s command-line tool on a Mac for text edits, forms, signatures, comments and reading scans, as separate checks that are not part of the file count. We tested redaction in both Mac apps and with PdfCraft’s command-line tool. Other features come from the makers’ documentation. Problems on PdfCraft’s public issue list don’t affect a grade.",
+      "We tried PdfCraft 0.23.2 for Mac and Acrobat Pro 26.003.22210 for Mac. We used PdfCraft’s command-line tool on a Mac for text edits, forms, signatures, comments and reading scans, as separate checks that are not part of the file count. We tested redaction in both Mac apps and with PdfCraft’s command-line tool. Other features come from the makers’ documentation. Problems on PdfCraft’s public issue list don’t affect a grade.\n\nIn PdfCraft installed through Agent-Native Desktop 0.2.2458, we marked a word and chose Apply from the … menu. Saving before Apply left the word in the PDF without warning. After Apply, searching the saved copy found no matches.",
     ],
     [
       "For compatibility we rotated the first page and deleted the second in PdfCraft’s web edition. All 23 kept both edits. In 10 the pages looked right, six failed, and for seven our AI readers couldn’t tell whether the pages matched. Those seven don’t count as passed. 16 files had clear results. An earlier A came off because it was for PdfCraft’s command-line tool, and we now test the web edition. We compared 91 of the 886 pages against the originals. PdfCraft showed a white line up to two pixels wide at the edge of some pages, and Acrobat didn’t. We had decided before counting that this line alone doesn’t fail a page. No file passed because of that, but three ended as “couldn’t tell” instead of failing. We chose the first, third, middle and last page of each document, and three pages of the shortest one. AI readers compared the originals in PdfCraft and Acrobat, and the originals with the changed copies. Adobe created PDF, so Acrobat’s Compatibility says Native. Overall leaves it out.",
@@ -250,7 +250,7 @@ export const pdfcraft: AppGuide = {
       kind: "images",
       id: "redaction",
       heading: "Can PdfCraft black out private information?",
-      body: "**Use another tool for sensitive redactions. Blacking out one word can erase the whole photo behind the word.** Acrobat kept the photo but removed nearby words on other pages.\n\n**The word can survive outside the page.** It stayed in bookmarks, which the app warns about, and in hidden picture descriptions, even after cleanup.\n\nAcrobat’s default cleanup removed the word everywhere we checked, but most pages lost their selectable text and became pictures.",
+      body: "**Marking a word doesn’t remove it.** In PdfCraft, click … and then Apply before you save, and search the saved copy for the word. Don’t use it on pages with photos. It can delete the whole picture.\n\nSaving before Apply left the word in the PDF without warning. After Apply, searching the saved copy found no matches. The clip shows PdfCraft’s web edition.\n\nAcrobat kept the photo but removed nearby words on other pages. Acrobat’s default cleanup removed the word everywhere we checked, but most pages lost their selectable text and became pictures.\n\nPdfCraft’s command-line tool removed the word from the page but left it in bookmarks and hidden picture descriptions. Cleanup deleted the bookmarks, but the descriptions still contained the word.",
       images: [
         {
           label: "PdfCraft",
@@ -284,7 +284,7 @@ export const pdfcraft: AppGuide = {
     ],
     [
       "Is PdfCraft safe for private documents?",
-      "**Working offline doesn’t make a redaction permanent.** PdfCraft’s makers say the desktop app collects no usage data. Hidden text survived redaction, so don’t rely on it to remove private details before sharing.",
+      "**Don’t rely on PdfCraft to remove private details.** PdfCraft’s makers say the desktop app collects no usage data. PdfCraft’s command-line tool removed the word from the page but left it in bookmarks and hidden picture descriptions.",
       "PdfCraft on privacy",
       "https://github.com/storytold/pdfcraft/blob/v0.23.2/README.md",
     ],
@@ -331,7 +331,7 @@ export const pdfcraft: AppGuide = {
     "accented-text-recognition":
       "PdfCraft’s built-in reader misses accents, so check names like José. Installing Tesseract, a free text reader, adds more languages.",
     "permanent-redaction":
-      "Avoid PdfCraft for scans, photos and sensitive details. Blacking out a word deleted the whole photo behind it, and the word stayed in hidden picture descriptions. Acrobat kept the photo: with cleanup on it removed the hidden word but turned most pages into pictures without selectable text; with cleanup off, the hidden word stayed.",
+      "In PdfCraft, click … and then Apply before you save, and search the saved copy for the word. Don’t use it on pages with photos. It can delete the whole picture. PdfCraft’s command-line tool removed the word from the page but left it in bookmarks and hidden picture descriptions. Acrobat kept the photo: with cleanup on it removed the hidden word but turned most pages into pictures without selectable text; with cleanup off, the hidden word stayed.",
     "trusted-timestamps":
       "PdfCraft can’t ask a timestamp server to verify when you signed.",
     "sign-documents":

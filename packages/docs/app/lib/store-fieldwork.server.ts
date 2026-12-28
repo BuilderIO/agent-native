@@ -335,7 +335,7 @@ const reports: Partial<Record<string, Report>> = {
           name: "Permanent redaction",
           id: "permanent-redaction",
           values: ["verified", "partial"],
-          note: "Limited in PdfCraft: it removes the marked words but can delete a photo behind them. Compare each page with the original before you share a copy.",
+          note: "Marking a word doesn’t remove it. In PdfCraft, click … and then Apply before you save, and search the saved copy for the word. Don’t use it on pages with photos. It can delete the whole picture.",
           sources: [
             "https://helpx.adobe.com/acrobat/desktop/protect-documents/redact-pdfs/redacting-sanitizing.html",
             "https://github.com/storytold/pdfcraft#readme",
