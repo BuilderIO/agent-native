@@ -353,8 +353,8 @@
       "t": "Peut-on placer une image par-dessus sa vidéo dans Concat ?"
     },
     "rev:concat:story:background-removal.body": {
-      "h": "ac601e3bd43c",
-      "t": "**Oui, pour un simple encadré photo.** Notre masque circulaire est resté en place après réouverture, même si nous n'avons pas essayé de superposer une seconde vidéo comme une webcam.\n\n**Ne comptez pas sur Concat pour nettoyer un fond inégal.** L'incrustation couleur a laissé des traînées le long des bords sur un ciel inégal dans notre test, et nous n'avons pas essayé un vrai fond vert ni un détourage automatique de personne."
+      "h": "27e7ded720af",
+      "t": "**Oui, avec une photo ou une seconde vidéo.** Notre masque photo circulaire est resté en place après réouverture.\n\nÀ l’aide des outils MCP de Concat, nous avons placé une vidéo plus petite dans le coin supérieur droit d’une autre. La disposition a résisté à la réouverture et les deux vidéos ont été lues dans le MP4 exporté. Nous n’avons pas testé de webcam en direct.\n\n**Ne comptez pas sur Concat pour nettoyer un fond inégal.** L'incrustation couleur a laissé des traînées le long des bords sur un ciel inégal dans notre test, et nous n'avons pas essayé un vrai fond vert ni un détourage automatique de personne."
     },
     "rev:concat:story:background-removal.img[0].alt": {
       "h": "3c84f964edc5",

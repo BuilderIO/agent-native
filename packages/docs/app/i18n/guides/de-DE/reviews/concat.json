@@ -353,8 +353,8 @@
       "t": "Können Sie in Concat ein Bild über Ihr Video legen?"
     },
     "rev:concat:story:background-removal.body": {
-      "h": "ac601e3bd43c",
-      "t": "**Ja, für ein einfaches Foto-Inset.** Unsere kreisförmige Maske blieb nach dem erneuten Öffnen an Ort und Stelle, obwohl wir das Überlagern eines zweiten Videos, etwa einer Webcam, nicht ausprobiert haben.\n\n**Verlassen Sie sich nicht darauf, dass Concat einen unebenen Hintergrund bereinigt.** Color Keying hinterließ in unserem Test Streifen entlang der Kanten an einem unebenen Himmel, und wir haben weder einen echten Green Screen noch ein automatisches Freistellen von Personen ausprobiert."
+      "h": "27e7ded720af",
+      "t": "**Ja, mit einem Foto oder einem zweiten Video.** Unsere runde Fotomaske blieb nach dem erneuten Öffnen an ihrem Platz.\n\nMit den MCP-Tools von Concat platzierten wir ein kleineres Video in der oberen rechten Ecke eines anderen. Das Layout überstand das erneute Öffnen, und beide Videos spielten in der exportierten MP4-Datei ab. Eine Live-Webcam haben wir nicht getestet.\n\n**Verlassen Sie sich nicht darauf, dass Concat einen unebenen Hintergrund bereinigt.** Color Keying hinterließ in unserem Test Streifen entlang der Kanten an einem unebenen Himmel, und wir haben weder einen echten Green Screen noch ein automatisches Freistellen von Personen ausprobiert."
     },
     "rev:concat:story:background-removal.img[0].alt": {
       "h": "3c84f964edc5",
