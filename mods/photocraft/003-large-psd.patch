@@ -18,7 +18,7 @@ index 8171db5ed3..bbb1008585 100644
  [dev-dependencies]
  photocraft-paint = { workspace = true }
 diff --git a/apps/photocraft-web/src/web.rs b/apps/photocraft-web/src/web.rs
-index 0aa0a7cfbb..c81b20e6ff 100644
+index 0aa0a7cfbb..f08ac85a90 100644
 --- a/apps/photocraft-web/src/web.rs
 +++ b/apps/photocraft-web/src/web.rs
 @@ -49,6 +49,27 @@ struct ServedFonts {
@@ -49,24 +49,75 @@ index 0aa0a7cfbb..c81b20e6ff 100644
  pub fn start() {
      eframe::WebLogger::init(log::LevelFilter::Info).ok();
      wasm_bindgen_futures::spawn_local(async {
-@@ -134,6 +155,7 @@ pub fn start() {
+@@ -134,6 +155,9 @@ pub fn start() {
                          app,
                          inbox,
                          place_inbox,
 +                        dropped: Vec::new(),
++                        unread: Default::default(),
++                        reading: Default::default(),
                          unsaved,
                          served,
                          database,
-@@ -377,6 +399,8 @@ struct WebShell {
+@@ -377,6 +401,12 @@ struct WebShell {
      inbox: Inbox,
      /// Dropped files to place on the active document's canvas.
      place_inbox: PlaceInbox,
 +    /// Files dropped since the last frame, not read yet.
 +    dropped: Vec<egui::DroppedFileHandle>,
++    /// Dropped files to read, with the document each is placed on (`None`: it is opened).
++    unread: std::collections::VecDeque<(egui::DroppedFileHandle, String, Option<photocraft_doc::DocId>)>,
++    /// A dropped file is being read.
++    reading: Arc<AtomicBool>,
      /// Read by the `beforeunload` listener ([`guard_unload`]).
      unsaved: Arc<AtomicBool>,
      served: Served,
-@@ -500,6 +524,8 @@ impl eframe::App for WebShell {
+@@ -419,6 +449,44 @@ impl WebShell {
+         self.unsaved.store(self.app.has_unsaved_work() || self.presets.unsaved(), Ordering::Relaxed);
+     }
+ 
++    /// Reads the next dropped file, once the one before it has been opened or placed: they arrive in
++    /// the order they were dropped, and each is checked against the memory that is really left.
++    fn read_next_dropped(&mut self, ctx: &egui::Context) {
++        if self.unread.is_empty() || self.reading.load(Ordering::Relaxed) {
++            return;
++        }
++        ctx.request_repaint();
++        if !self.inbox.lock().unwrap_or_else(PoisonError::into_inner).is_empty() || !self.place_inbox.lock().unwrap_or_else(PoisonError::into_inner).is_empty()
++        {
++            return;
++        }
++        let Some((f, name, target_doc)) = self.unread.pop_front() else { return };
++        if let Some(file) = f.web_file() {
++            let size = file.size() as usize;
++            if target_doc.is_some() && !photocraft_ui_egui::file_open::place_inbox_takes(0, 0, size) {
++                let reason = "it is too large to place in a document (the limit is 256 MB). Use File › Open instead.";
++                UNREAD.with(|u| u.borrow_mut().push((name, reason.to_owned())));
++                return;
++            }
++            if !fits(&name, file) {
++                return;
++            }
++        }
++        self.reading.store(true, Ordering::Relaxed);
++        let (inbox, place_inbox, reading, ctx) = (self.inbox.clone(), self.place_inbox.clone(), self.reading.clone(), ctx.clone());
++        wasm_bindgen_futures::spawn_local(async move {
++            match f.bytes_async().await {
++                Ok(bytes) => match target_doc {
++                    Some(doc) => place_inbox.lock().unwrap_or_else(PoisonError::into_inner).push((doc, name, bytes)),
++                    None => inbox.lock().unwrap_or_else(PoisonError::into_inner).push((name, bytes)),
++                },
++                Err(e) => log::error!("couldn't read dropped file {name}: {e}"),
++            }
++            reading.store(false, Ordering::Relaxed);
++            ctx.request_repaint();
++        });
++    }
++
+     /// Fetches the served families asked for (picked in a font menu, or needed by a layout) and
+     /// installs the files that arrived.
+     fn serve_fonts(&mut self, ctx: &egui::Context) {
+@@ -500,6 +568,8 @@ impl eframe::App for WebShell {
          // The clipboard key mapping (`Event::PasteImage`), legacy pinch, pen-hold and titlebar
          // normalization live in the app hook and must run here too.
          eframe::App::raw_input_hook(&mut self.app, ctx, raw_input);
@@ -75,27 +126,57 @@ index 0aa0a7cfbb..c81b20e6ff 100644
      }
  
      fn logic(&mut self, ctx: &egui::Context, frame: &mut eframe::Frame) {
-@@ -507,7 +533,8 @@ impl eframe::App for WebShell {
+@@ -507,7 +577,7 @@ impl eframe::App for WebShell {
              self.inbox.lock().unwrap_or_else(PoisonError::into_inner).push(("Selection.png".to_owned(), bytes));
              ctx.request_repaint();
          }
 -        let dropped = ctx.input_mut(|i| std::mem::take(&mut i.raw.dropped_files));
-+        let mut dropped = std::mem::take(&mut self.dropped);
-+        dropped.retain(|f| f.web_file().is_none_or(|file| fits(&file.name(), file)));
++        let dropped = std::mem::take(&mut self.dropped);
          if !dropped.is_empty() {
              let names: Vec<String> =
                  dropped.iter().map(|f| f.path().file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_else(|| "dropped".into())).collect();
-@@ -545,6 +572,9 @@ impl eframe::App for WebShell {
-                 }
-             });
-         }
+@@ -515,35 +585,11 @@ impl eframe::App for WebShell {
+             // as layers (as on the desktop), elsewhere opened.
+             let places = self.app.dropped_on_canvas(ctx, &names);
+             let target_doc = self.app.session.active().map(|st| st.doc.id);
+-            let files: Vec<_> = dropped.into_iter().zip(names).zip(places).map(|((f, name), place)| (f, name, place, target_doc)).collect();
+-            let (inbox, place_inbox) = (self.inbox.clone(), self.place_inbox.clone());
+-            let ctx = ctx.clone();
+-            // One after another, so they open or place in the order they were dropped.
+-            wasm_bindgen_futures::spawn_local(async move {
+-                for (f, name, place, target_doc) in files {
+-                    match f.bytes_async().await {
+-                        Ok(bytes) => {
+-                            if place {
+-                                if let Some(doc) = target_doc {
+-                                    let mut queued = place_inbox.lock().unwrap_or_else(PoisonError::into_inner);
+-                                    let held = queued.iter().fold(0usize, |sum, (_, _, b)| sum.saturating_add(b.len()));
+-                                    // Reads that finish before the next frame drains the inbox are
+-                                    // bounded like the app's own drop queue.
+-                                    if photocraft_ui_egui::file_open::place_inbox_takes(queued.len(), held, bytes.len()) {
+-                                        queued.push((doc, name, bytes));
+-                                    } else {
+-                                        log::warn!("dropped file {name} wasn't placed: too many dropped files are waiting");
+-                                    }
+-                                }
+-                            } else {
+-                                inbox.lock().unwrap_or_else(PoisonError::into_inner).push((name, bytes));
+-                            }
+-                            ctx.request_repaint();
+-                        }
+-                        Err(e) => log::error!("couldn't read dropped file {name}: {e}"),
+-                    }
+-                }
+-            });
++            self.unread.extend(dropped.into_iter().zip(names).zip(places).map(|((f, name), place)| (f, name, target_doc.filter(|_| place))));
++        }
++        self.read_next_dropped(ctx);
 +        for (name, reason) in UNREAD.with(|u| std::mem::take(&mut *u.borrow_mut())) {
 +            self.app.open_failed(&name, &reason);
-+        }
+         }
          self.serve_fonts(ctx);
          self.app.finish_download(ctx, save_result);
-         self.app.logic_frame(ctx, frame);
-@@ -789,16 +819,19 @@ fn services(inbox: Inbox, place_inbox: PlaceInbox, cursor_pos: photocraft_ui_egu
+@@ -789,16 +835,19 @@ fn services(inbox: Inbox, place_inbox: PlaceInbox, cursor_pos: photocraft_ui_egu
                          Some(picked) if !picked.is_empty() => {
                              let mut files = Vec::with_capacity(picked.len());
                              for file in picked {
@@ -164,10 +245,10 @@ index 812b56d03b..67275fe4a8 100644
                              Ok(imported) => WorkResult::Decoded(Box::new(imported)),
                              Err(photocraft_io::IoError::PsdApprovalRequired { required, soft_limit, hard_limit, available_ram }) if confirm_damage => {
 diff --git a/crates/engine/tests/global_state/memory_gate.rs b/crates/engine/tests/global_state/memory_gate.rs
-index 800a37a8d6..7636a04f00 100644
+index 800a37a8d6..9465251ca3 100644
 --- a/crates/engine/tests/global_state/memory_gate.rs
 +++ b/crates/engine/tests/global_state/memory_gate.rs
-@@ -155,6 +155,33 @@ fn layered_psd_is_refused_before_decode_without_changing_the_document() {
+@@ -155,6 +155,83 @@ fn layered_psd_is_refused_before_decode_without_changing_the_document() {
      assert!(photocraft_engine::smart_cmds::source_image("layers.psd", &bytes, fmt).is_err());
  }
  
@@ -198,14 +279,64 @@ index 800a37a8d6..7636a04f00 100644
 +    assert_eq!((state(&s).2, s.documents().len()), (3, 2));
 +}
 +
++/// A smart object's filter cache can be far larger than its layer, and is decoded after the file's
++/// own estimate was accepted: it is checked again on its own.
++#[test]
++fn a_smart_filter_cache_that_does_not_fit_fails_the_open() {
++    use craft_psd::filter_effects::FilterEffects;
++    use photocraft_doc::{Document, Layer, LayerContent, LayerMask, SmartFilter, SmartObject, SmartSource};
++    use photocraft_geom::{Affine, Rect, Size};
++    use photocraft_raster::Surface;
++
++    let room = Room::new(None);
++    let mut source = Document::new("contents", Size::new(64, 64), ColorMode::Rgb, SampleType::U8);
++    let fmt = source.pixel_format();
++    let mut pixels = Surface::new(fmt);
++    pixels.fill_rect(source.bounds(), &[1.0, 0.0, 0.0, 1.0]);
++    source.layers.push(Layer::new("red", LayerContent::Raster(pixels.clone())));
++    let contents = photocraft_format::save_to_bytes(&source, &Default::default()).unwrap();
++    let mut smart = SmartObject::new(SmartSource::Embedded { file_name: "contents.pcraft".into(), bytes: contents.into() }, Affine::IDENTITY, Some(pixels));
++    smart.smart_filters.push(SmartFilter {
++        command: "filter.blur.gaussianBlur".into(),
++        params: json!({"radius": 1.0}),
++        blend: photocraft_color::BlendMode::Normal,
++        opacity: 1.0,
++        visible: true,
++    });
++    let mut mask = LayerMask::reveal_all();
++    mask.surface.fill_rect(Rect::new(0, 0, 8, 8), &[0.0]);
++    smart.filter_mask = Some(mask.clone());
++    let mut doc = Document::new("smart", Size::new(64, 64), ColorMode::Rgb, SampleType::U8);
++    doc.layers.push(Layer::new("smart", LayerContent::Smart(smart)));
++    let mut file = craft_psd::PsdFile::from_bytes(&photocraft_io::export(&doc, "psd", &Default::default()).unwrap().bytes).unwrap();
++    let block = file.global_blocks.iter_mut().find(|b| &b.key == b"FEid").unwrap();
++    let mut effects = FilterEffects::parse(&block.data).unwrap();
++    let area = Rect::new(0, 0, 2048, 2048);
++    let mut unfiltered = Surface::new(fmt);
++    unfiltered.fill_rect(area, &[0.0, 1.0, 0.0, 1.0]);
++    let id = effects.items[0].id.clone();
++    effects.items = vec![photocraft_io::smart_map::feid_item(&id, &unfiltered, Some(&mask), area, fmt).unwrap()];
++    block.data = effects.to_bytes();
++    let bytes = file.to_bytes().unwrap();
++
++    // Room for the 64x64 layer and the mask, but not for 2048x2048 unfiltered pixels.
++    room.set(Some(headroom::RESERVE + 32 * MIB));
++    let err = photocraft_io::import("smart.psd", &bytes).unwrap_err().to_string();
++    assert!(err.contains("not enough memory") && err.contains("smart filter cache"), "{err}");
++    room.set(None);
++    let opened = photocraft_io::import("smart.psd", &bytes).unwrap().document;
++    let LayerContent::Smart(smart) = &opened.layers[0].content else { panic!("a smart object") };
++    assert_eq!(smart.cache.as_ref().unwrap().sample_channel(2, 2, 1), 1.0, "mixed with the unfiltered pixels");
++}
++
  #[test]
  fn small_flat_psd_still_places_and_renders() {
      let room = Room::new(Some(SMALL));
 diff --git a/crates/io/src/lib.rs b/crates/io/src/lib.rs
-index a0d3b95b5a..0dc9d1d4f1 100644
+index a0d3b95b5a..e5d6bed4b7 100644
 --- a/crates/io/src/lib.rs
 +++ b/crates/io/src/lib.rs
-@@ -705,6 +705,23 @@ pub fn import_for_open_with(name: &str, bytes: &[u8], opts: &ImportOptions, ctl:
+@@ -705,18 +705,44 @@ pub fn import_for_open_with(name: &str, bytes: &[u8], opts: &ImportOptions, ctl:
      import_for_open_with_as(name, bytes, None, opts, ctl)
  }
  
@@ -229,7 +360,29 @@ index a0d3b95b5a..0dc9d1d4f1 100644
  fn import_for_open_with_as(
      name: &str,
      bytes: &[u8],
-@@ -771,6 +788,15 @@ fn import_psd(
+     as_ext: Option<&str>,
+     opts: &ImportOptions,
+     ctl: &photocraft_raster::Interrupt,
++) -> Result<(ImportResult, bool), IoError> {
++    with_scratch_checks(ctl, |damaged| import_stages(name, bytes, as_ext, ctl, opts, damaged))
++}
++
++/// Runs a whole import (`decode`, which sets its flag for damaged data) and refuses a document
++/// whose pixels could not be written to or read back from the scratch disk.
++fn with_scratch_checks(
++    ctl: &photocraft_raster::Interrupt,
++    decode: impl FnOnce(&mut bool) -> Result<ImportResult, IoError>,
+ ) -> Result<(ImportResult, bool), IoError> {
+     photocraft_compose::discard_unreadable_pixel_caches();
+     let scratch_generation = photocraft_raster::spill::read_error_generation();
+     ctl.check().map_err(|_| IoError::Cancelled)?;
+     let mut damaged = false;
+-    let result = import_stages(name, bytes, as_ext, ctl, opts, &mut damaged)?;
++    let result = decode(&mut damaged)?;
+     ctl.check().map_err(|_| IoError::Cancelled)?;
+     ctl.progress(1.0);
+     // The imported document's own tiles, and anything that failed or recovered meanwhile.
+@@ -771,6 +797,15 @@ fn import_psd(
                      memory::MemorySnapshot::current(),
                  )?;
  
@@ -245,7 +398,21 @@ index a0d3b95b5a..0dc9d1d4f1 100644
                  // 2. Cancellation-aware gate acquisition BEFORE any merged or layer pixel decoding/inflation.
                  let guard = psd_gate::acquire_decode_admission(ctl)?;
  
-@@ -1525,6 +1551,39 @@ mod tests {
+@@ -944,12 +979,7 @@ pub fn import_source_with_options(
+     ctl: &photocraft_raster::Interrupt,
+     opts: &ImportOptions,
+ ) -> Result<(ImportResult, bool), IoError> {
+-    ctl.check().map_err(|_| IoError::Cancelled)?;
+-    let mut damaged = false;
+-    let r = import_psd(name, ctl, &mut damaged, opts, |want, recover| PsdFile::from_source_and_merged_preflight(source, want, recover))?;
+-    ctl.check().map_err(|_| IoError::Cancelled)?;
+-    ctl.progress(1.0);
+-    Ok((r, damaged))
++    with_scratch_checks(ctl, |damaged| import_psd(name, ctl, damaged, opts, |want, recover| PsdFile::from_source_and_merged_preflight(source, want, recover)))
+ }
+ 
+ /// [`import_source_with_options`] with an explicit PSD pixel limit, for tests that exercise
+@@ -1525,6 +1555,64 @@ mod tests {
      use super::{ImportOptions, ImportPreflight, import, import_for_open, import_preflight, is_psd_input, is_svg_input};
      use craft_psd::{Compression, Version, testgen};
  
@@ -282,6 +449,31 @@ index a0d3b95b5a..0dc9d1d4f1 100644
 +        }
 +    }
 +
++    /// Cut inside the merged picture, a copied file reports damage and one decoded in place doesn't
++    /// read that far, which tells which way a file went. Two strips or more, compared pixel by pixel.
++    #[test]
++    fn a_large_shared_psd_is_decoded_in_place_strip_by_strip() {
++        const SIDE: u32 = 4200;
++        let rgba: Vec<u8> = (0..SIDE * SIDE).flat_map(|i| [(i.wrapping_mul(2_654_435_761) >> 13) as u8, (i % 251) as u8, (i / SIDE) as u8, 255]).collect();
++        let mut builder = craft_psd::PsdBuilder::new(SIDE, SIDE);
++        builder.push_layer(craft_psd::LayerSpec::new("Noise", 0, 0, SIDE, SIDE, craft_psd::PixelData::Rgba8(rgba.clone())));
++        let mut file = builder.build().unwrap();
++        for channel in &mut file.layers_mut()[0].channels {
++            let plane = channel.decode(SIDE as usize, SIDE as usize, 8, Version::Psd).unwrap();
++            *channel = craft_psd::layer::ChannelData::new(channel.id, Some(Compression::Raw), plane);
++        }
++        let mut bytes = file.to_bytes().unwrap();
++        bytes.truncate(bytes.len() - 8);
++        let bytes = std::sync::Arc::new(bytes);
++        assert!(bytes.len() >= super::SHARED_PSD_MIN_BYTES && crate::psd_import::band_height(SIDE as usize * 4) * 2 < SIDE as usize);
++        let opts = ImportOptions::default();
++        assert!(import_for_open("a.psd", &bytes, &opts).unwrap().1, "copied");
++        let (shared, damaged) = super::import_shared_for_open_with("a.psd", &bytes, &opts, &photocraft_raster::Interrupt::NONE).unwrap();
++        assert!(!damaged, "decoded in place");
++        let photocraft_doc::LayerContent::Raster(surface) = &shared.document.layers[0].content else { panic!("pixels") };
++        assert!(surface.to_interleaved(photocraft_geom::Rect::new(0, 0, SIDE as i32, SIDE as i32)) == rgba);
++    }
++
      /// The callers that fit several imports into one budget choose their option from this
      /// classification, so it has to follow the same dispatch as [`super::import`].
      #[test]
@@ -299,7 +491,7 @@ index 061760c106..2b17e83d85 100644
          format!("{:.1} GiB", bytes as f64 / (1u64 << 30) as f64)
      } else if bytes >= 1 << 20 {
 diff --git a/crates/io/src/psd_budget.rs b/crates/io/src/psd_budget.rs
-index 841450116a..c808d8a06c 100644
+index 841450116a..bc2fdc59cb 100644
 --- a/crates/io/src/psd_budget.rs
 +++ b/crates/io/src/psd_budget.rs
 @@ -5,8 +5,8 @@
@@ -351,7 +543,7 @@ index 841450116a..c808d8a06c 100644
  impl ImportBudget {
      fn retain(&mut self, bytes: u64) -> Result<(), IoError> {
          self.retained = self.retained.checked_add(bytes).ok_or_else(overflow)?;
-@@ -164,14 +195,15 @@ impl ImportBudget {
+@@ -164,28 +195,51 @@ impl ImportBudget {
  
  /// Computes the conservative preflight pixel memory and workspace estimate for `file`.
  ///
@@ -361,6 +553,8 @@ index 841450116a..c808d8a06c 100644
 +/// No decoding here: even a compact ZIP stream must be refused before inflation. Layers and masks
 +/// are decoded into their tiles a band of rows at a time, so their workspace is one band's
 +/// buffers plus the whole planes of any ZIP channels. The merged image is still decoded whole.
++/// So are smart-filter caches, which are not counted one by one: a file that has them keeps room
++/// for whole-layer buffers.
  pub fn estimate(file: &PsdFile) -> Result<PsdMemoryEstimate, IoError> {
      let mut budget = ImportBudget::default();
      let h = &file.header;
@@ -370,7 +564,12 @@ index 841450116a..c808d8a06c 100644
      let cc = match h.color_mode {
          // Unknown modes use the RGB fallback, including its alpha channel.
          craft_psd::ColorMode::Unknown(_) => 3,
-@@ -183,9 +215,24 @@ pub fn estimate(file: &PsdFile) -> Result<PsdMemoryEstimate, IoError> {
+         mode => u64::from(mode.color_channels().unwrap_or(3)),
+     };
++    let filter_caches = file.global_blocks.iter().any(|b| matches!(&b.key, b"FEid" | b"FXid"));
+     if super::psd_import::can_recover_layers(file) {
+         for rec in file.layers() {
+             if !rec.rect.is_empty() && rec.channels.iter().any(|c| c.id >= 0 || c.id == -1) {
                  let (w, hh) = rec.rect.size()?;
                  let pixels = mul(w as u64, hh as u64)?;
                  budget.surface(rec.rect, cc + 1, sample)?;
@@ -395,10 +594,14 @@ index 841450116a..c808d8a06c 100644
 +                        .and_then(|sum| sum.checked_add(band_input_bytes(channel, band_rows, w as u64 * sample, psb)))
 +                        .ok_or_else(overflow)
 +                })?;
++                if filter_caches {
++                    let whole = mul(pixels, mul(cc + 1, sample * 3 + 4)?)?;
++                    budget.scratch(whole.checked_add(inflate_scratch(plane, cc + 1)?).ok_or_else(overflow)?);
++                }
                  // RLE row indexes live beside decoded planes.
                  budget.scratch(workspace.checked_add(mul(hh as u64 + 1, (cc + 1) * 8)?).ok_or_else(overflow)?);
              }
-@@ -198,7 +245,19 @@ pub fn estimate(file: &PsdFile) -> Result<PsdMemoryEstimate, IoError> {
+@@ -198,7 +252,19 @@ pub fn estimate(file: &PsdFile) -> Result<PsdMemoryEstimate, IoError> {
                      budget.surface(rect, 1, sample)?;
                      // The layer's ZIP decoders have been dropped before record_mask runs.
                      let pixels = mul(w as u64, hh as u64)?;
@@ -420,10 +623,10 @@ index 841450116a..c808d8a06c 100644
              }
          }
 diff --git a/crates/io/src/psd_budget/tests.rs b/crates/io/src/psd_budget/tests.rs
-index 9767440ccb..41c2204fb4 100644
+index 9767440ccb..3846746bb8 100644
 --- a/crates/io/src/psd_budget/tests.rs
 +++ b/crates/io/src/psd_budget/tests.rs
-@@ -80,6 +80,123 @@ fn user_mask_bounds_count_even_when_the_layer_is_small() {
+@@ -80,6 +80,141 @@ fn user_mask_bounds_count_even_when_the_layer_is_small() {
      assert!(matches!(check(&file, before), Err(IoError::PsdImportBudget { .. })));
  }
  
@@ -458,6 +661,24 @@ index 9767440ccb..41c2204fb4 100644
 +    // A ZIP channel is inflated whole, so it still pays for its planes.
 +    let zip = one_layer(7750, 10963, Compression::Zip);
 +    assert_eq!(zip.workspace_bytes, expected_layer_workspace(7750, 10963, 4), "{zip:?}");
++}
++
++/// Smart-filter caches are decoded whole beside the layers: an 8192x8192 smart object with a filter
++/// mask needs its unfiltered planes, their interleaved copy and their tiles, 256 MiB each.
++#[test]
++fn a_file_with_smart_filter_caches_keeps_room_for_whole_layers() {
++    for key in [*b"FEid", *b"FXid"] {
++        let mut file = testgen::small(Version::Psd, Compression::Rle);
++        let record = file.layers()[0].clone();
++        file.layer_info.as_mut().unwrap().layers = vec![record];
++        file.layers_mut()[0].rect = Rect::from_xywh(0, 0, 8192, 8192);
++        let without = super::estimate(&file).unwrap();
++        file.global_blocks.push(craft_psd::TaggedBlock::new(key, Vec::new()));
++        let with = super::estimate(&file).unwrap();
++        assert!(without.workspace_bytes < 3 * (256 << 20), "{without:?}");
++        assert_eq!(with.workspace_bytes, 8192 * 8192 * 4 * 7 + inflate_scratch(8192 * 8192, 4).unwrap());
++        assert!(check(&file, 2 << 30).is_err(), "over the web app's limit, as before layers were charged by the band");
++    }
 +}
 +
 +#[test]
@@ -547,7 +768,7 @@ index 9767440ccb..41c2204fb4 100644
  #[test]
  fn merged_bitmap_and_multichannel_expansion_are_budgeted() {
      for (mode, depth) in [(ColorMode::Bitmap, 1), (ColorMode::Multichannel, 8), (ColorMode::Rgb, 32)] {
-@@ -331,7 +448,7 @@ fn preflight_rejection_and_approval_files_release_gate() {
+@@ -331,7 +466,7 @@ fn preflight_rejection_and_approval_files_release_gate() {
  
      // Set RAM such that file falls in confirmation range
      let est = estimate(&file);
@@ -557,7 +778,7 @@ index 9767440ccb..41c2204fb4 100644
          assert!(!crate::psd_gate::is_holding_admission());
          let res = crate::import_with_options("mid.psd", &bytes, &crate::ImportOptions::default());
 diff --git a/crates/io/src/psd_import.rs b/crates/io/src/psd_import.rs
-index 16b9c5aefb..6c5c464a7d 100644
+index 16b9c5aefb..7763dfa00b 100644
 --- a/crates/io/src/psd_import.rs
 +++ b/crates/io/src/psd_import.rs
 @@ -94,9 +94,14 @@ const BAND_BYTES: usize = 32 << 20;
@@ -577,6 +798,66 @@ index 16b9c5aefb..6c5c464a7d 100644
  }
  
  // `rows` is a positive multiple of TILE_SIZE. Mask decoding uses one tile row at a
+@@ -202,6 +207,23 @@ impl Ctx<'_> {
+         self.fatal_error.get_or_insert(crate::IoError::OutOfMemory(message));
+     }
+ 
++    /// Whether a smart-filter cache over `rect` with `channels` channels can be decoded now: its
++    /// planes, their interleaved copy, its tiles and, when `mixed`, the tiles they are mixed into.
++    /// One that can't fails the import, since on the web running out of memory stops the app.
++    fn filter_cache_fits(&mut self, rect: craft_psd::layer::Rect, channels: u64, mixed: bool) -> bool {
++        let Ok((w, h)) = rect.size() else { return true };
++        let copy = (w as u64).saturating_mul(h as u64).saturating_mul(channels * self.fmt.sample.bytes() as u64);
++        let format = if mixed { &self.fmt } else { &self.mask_fmt };
++        let tiles = photocraft_raster::tile_storage_bytes(Rect::new(rect.left, rect.top, rect.right, rect.bottom), format);
++        let need = copy.saturating_mul(2).saturating_add(tiles.saturating_mul(1 + u64::from(mixed)));
++        // The interleaved copy is one block; the rest is in pieces.
++        let fits = photocraft_raster::headroom::ensure(copy).and_then(|()| photocraft_raster::headroom::ensure_in_pieces(need));
++        if let Err(error) = &fits {
++            self.allocation_failed(format!("smart filter cache: {error}"));
++        }
++        fits.is_ok()
++    }
++
+     fn warn(&mut self, s: impl Into<String>) {
+         self.warnings.push(s.into());
+     }
+@@ -408,6 +430,11 @@ impl Ctx<'_> {
+         let surface = if let Some(done) = self.filter_masks.get(placed) {
+             done.clone()
+         } else {
++            if let Some(rect) = self.filter_effects.iter().find(|i| i.id == placed).and_then(|i| i.mask.as_ref()).map(|(rect, _)| *rect)
++                && !self.filter_cache_fits(rect, 1, false)
++            {
++                return None;
++            }
+             let item = self.filter_effects.iter().find(|i| i.id == placed);
+             let surface = match item.map(|item| crate::smart_map::mask_surface_from_item(item, self.mask_fmt.sample)).transpose() {
+                 Ok(surface) => surface.flatten(),
+@@ -697,7 +724,10 @@ impl Ctx<'_> {
+                         // The surface keeps whole tiles over the item's rect, not its logical pixels.
+                         let cost = item
+                             .map_or(0, |i| photocraft_raster::tile_storage_bytes(Rect::new(i.rect.left, i.rect.top, i.rect.right, i.rect.bottom), &self.fmt));
+-                        let fits = self.unfiltered_bytes.saturating_add(cost) <= MAX_UNFILTERED_BYTES;
++                        let rect = item.map(|i| i.rect);
++                        let fits = self.unfiltered_bytes.saturating_add(cost) <= MAX_UNFILTERED_BYTES
++                            && rect.is_none_or(|rect| self.filter_cache_fits(rect, self.cc as u64 + 1, true));
++                        let item = self.filter_effects.iter().find(|i| i.id == p.placed);
+                         let made = item.filter(|_| fits).and_then(|i| crate::smart_map::unfiltered_from_item(i, self.fmt));
+                         if made.is_some() {
+                             self.unfiltered_bytes += cost;
+@@ -1377,6 +1407,11 @@ fn psd_to_document_global(
+         if ctl.cancelled() {
+             return None;
+         }
++        // Parsing copies the block.
++        if let Err(error) = photocraft_raster::headroom::ensure(data.len() as u64) {
++            cx.allocation_failed(format!("smart filter cache: {error}"));
++            break;
++        }
+         match craft_psd::filter_effects::FilterEffects::parse(data) {
+             Ok(fx) => cx.filter_effects.extend(fx.items),
+             Err(e) => cx.warn(format!("smart filter masks ({}) could not be read: {e}", String::from_utf8_lossy(key))),
 diff --git a/crates/raster/src/headroom.rs b/crates/raster/src/headroom.rs
 index 9e38b58f31..5e442a26a9 100644
 --- a/crates/raster/src/headroom.rs
@@ -705,3 +986,43 @@ index cbc014657f..ea6f0a1e2d 100644
                  self.open_failed(&name, &e);
              }
          }
+diff --git a/crates/ui-egui/src/file_open/unreadable_alert_tests.rs b/crates/ui-egui/src/file_open/unreadable_alert_tests.rs
+index 41580d6888..0e282d74a6 100644
+--- a/crates/ui-egui/src/file_open/unreadable_alert_tests.rs
++++ b/crates/ui-egui/src/file_open/unreadable_alert_tests.rs
+@@ -399,6 +399,35 @@ fn recognized_psd_header_failures_keep_their_diagnostic_and_raw_error() {
+     }
+ }
+ 
++/// A large picked PSD is decoded from the bytes it was read into, not from a copy: only a copied
++/// file is read as far as the merged picture that is cut short here, and asks about the damage.
++#[test]
++fn a_large_picked_psd_is_not_copied_to_open_it() {
++    const SIDE: u32 = 4200;
++    let rgba: Vec<u8> = (0..SIDE * SIDE)
++        .flat_map(|i| {
++            [
++                (i.wrapping_mul(2_654_435_761) >> 13) as u8,
++                (i.wrapping_mul(2_246_822_519) >> 11) as u8,
++                (i.wrapping_mul(3_266_489_917) >> 9) as u8,
++                (i.wrapping_mul(668_265_263) >> 7) as u8,
++            ]
++        })
++        .collect();
++    let mut builder = craft_psd::PsdBuilder::new(SIDE, SIDE);
++    builder.push_layer(craft_psd::LayerSpec::new("Noise", 0, 0, SIDE, SIDE, craft_psd::PixelData::Rgba8(rgba)));
++    let mut bytes = builder.to_bytes().unwrap();
++    bytes.truncate(bytes.len() - 8);
++    assert!(bytes.len() > 64 << 20);
++    let mut copied = app_with(None);
++    copied.open_bytes("noise.psd", &bytes).unwrap();
++    assert!(copied.session.documents().is_empty(), "the copied route asks about the damage first");
++    let mut app = app_with(Some(Picked::Contents(vec![("noise.psd".into(), bytes)])));
++    pick(&mut app);
++    assert_eq!(app.session.documents().len(), 1);
++    assert!(no_dialogs(&app));
++}
++
+ #[cfg(not(target_arch = "wasm32"))]
+ fn template_psd_for_memory_prompt() -> Vec<u8> {
+     let mut s = photocraft_engine::Session::new();
