@@ -218,6 +218,31 @@ it("uses the same feedback counts, links and takeaways when a product has a dedi
   );
 });
 
+it("grades the installed edition even when a separate app offers more features", () => {
+  const memos = storeFieldwork("en-US", "apple-notes")?.grid;
+  const univer = storeFieldwork("en-US", "excel")?.grid;
+  assert.isDefined(memos);
+  assert.isDefined(univer);
+  const local = memos.apps.indexOf("Memos");
+  const sheets = univer.apps.indexOf("Univer Sheets");
+  expect(memos.rows.find((row) => row.id === "no-server")?.values[local]).toBe(
+    "verified",
+  );
+  for (const id of ["own-server", "same-notes-everywhere", "phone-apps"])
+    expect(memos.rows.find((row) => row.id === id)?.values[local]).toBe(
+      "missing",
+    );
+  for (const id of [
+    "charts-that-follow-your-data",
+    "print-sheet",
+    "opens-and-saves-excel-files",
+    "several-people-editing-at-once",
+  ])
+    expect(univer.rows.find((row) => row.id === id)?.values[sheets]).toBe(
+      "missing",
+    );
+});
+
 it("counts missing recording and backup features against each alternative", () => {
   // oracle-change: Five features disabled in the installed Immich now count as missing, putting Ente first.
   expect(countsFor("google-photos")).toMatchObject([
