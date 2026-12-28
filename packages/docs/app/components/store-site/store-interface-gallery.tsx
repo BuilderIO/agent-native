@@ -151,16 +151,15 @@ export function InterfaceGallery({
       {clip ? (
         <div
           style={
-            largeThumbs && !side && clip.width && clip.height
-              ? ({
-                  "--clip-aspect": `${clip.width / clip.height}`,
-                } as CSSProperties)
-              : undefined
+            {
+              width: `min(100%, ${clip.width}px)`,
+              "--clip-aspect": `${clip.width / clip.height}`,
+            } as CSSProperties
           }
           className={
-            "rounded-xl" +
+            "mx-auto rounded-xl" +
             (largeThumbs && !side
-              ? " mx-auto lg:max-w-[calc(max(340px,calc(100dvh-330px))*var(--clip-aspect))]"
+              ? " lg:max-w-[calc(max(340px,calc(100dvh-330px))*var(--clip-aspect))]"
               : "")
           }
         >
@@ -174,7 +173,11 @@ export function InterfaceGallery({
           />
         </div>
       ) : (
-        <a href={slide.src} className="block cursor-zoom-in">
+        <a
+          href={slide.src}
+          className="mx-auto block cursor-zoom-in"
+          style={{ maxWidth: width }}
+        >
           <StoreScreenshot
             src={slide.src}
             hero={hero}
@@ -191,8 +194,8 @@ export function InterfaceGallery({
                 : undefined
             }
             className={
-              "w-full rounded-xl object-contain " +
-              (width ? "h-auto" : "aspect-[8/5]") +
+              "rounded-xl object-contain " +
+              (width ? "h-auto w-full" : "mx-auto w-auto max-w-full") +
               (border ? " border border-[var(--b-border-subtle)]" : "") +
               (lightBackground(slide.src) ? " bg-white" : "") +
               (largeThumbs && !side
@@ -239,7 +242,11 @@ export function InterfaceGallery({
                 width={item.width ?? 1200}
                 height={item.height ?? 720}
                 sizes={
-                  side ? `(min-width: 1160px) ${previewWidth}px, 112px` : "80px"
+                  side
+                    ? `(min-width: 1160px) ${previewWidth}px, 112px`
+                    : largeThumbs
+                      ? "80px"
+                      : "(min-width: 640px) 96px, 72px"
                 }
                 alt=""
                 hero={false}
@@ -250,7 +257,7 @@ export function InterfaceGallery({
                     ? "aspect-[8/5] w-full border border-[var(--b-border-default)]"
                     : largeThumbs
                       ? "aspect-[5/3] w-20 shrink-0"
-                      : "aspect-[5/3] w-16")
+                      : "aspect-[5/3] w-18 sm:w-24")
                 }
               />
               {item.clip && (
