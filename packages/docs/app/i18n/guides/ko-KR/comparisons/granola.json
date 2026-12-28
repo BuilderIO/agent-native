@@ -724,6 +724,10 @@
     "orig:granola:ch[1].src": {
       "h": "8d39cfb040bd",
       "t": "Otter 요금제"
+    },
+    "alt:granola:app:meetily.slides[3].alt": {
+      "h": "28d94a542b9a",
+      "t": "가져온 회의 녹음의 받아쓰기 내용을 보여 주는 Meetily."
     }
   }
 }

@@ -733,8 +733,8 @@
       "t": "¿Por qué Penpot no está en esta comparación?"
     },
     "cmp:figma:qa[5][1]": {
-      "h": "18b7a2691249",
-      "t": "Penpot es una opción sólida de código abierto para equipos, y tiene prototipos. **No abre directamente un archivo de Figma.** Conviertes cada uno con un complemento dentro de Figma primero. Elegimos apps que aceptan un archivo de Figma tal cual."
+      "h": "ddc708f4ea0b",
+      "t": "Penpot es una opción sólida de código abierto para equipos, y tiene prototipos. **No abre directamente un archivo de Figma.** Conviertes cada uno con un complemento dentro de Figma primero. Abrimos la conversión de ejemplo de Penpot. Los componentes y las capas de texto estaban ahí, pero algunas líneas saltaban de forma extraña. No ejecutamos el exportador en Figma."
     },
     "cmp:figma:qa[5][2]": {
       "h": "a9723ba16b1a",

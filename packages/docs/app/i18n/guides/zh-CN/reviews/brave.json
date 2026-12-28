@@ -93,12 +93,12 @@
       "t": "**标签页组的用途有限。**您可以为标签页组命名，并将它们放在顶部或侧边。如果您想为每个项目单独划分空间，可以看看 Zen。"
     },
     "rev:brave:slides[0].alt": {
-      "h": "59a2339737d2",
-      "t": "在 Brave 中浏览 Lofoten，然后一键在分屏视图中并排查看两个地点。"
+      "h": "437b52a5484b",
+      "t": "Brave 中打开的 Wikivoyage 罗弗敦指南，包含群山全景与雷讷航拍照片。"
     },
     "rev:brave:slides[0].clip.alt": {
-      "h": "59a2339737d2",
-      "t": "在 Brave 中浏览 Lofoten，然后一键在分屏视图中并排查看两个地点。"
+      "h": "d10c4ad11c9b",
+      "t": "在 Brave 中浏览罗弗敦页面，随后切换到分屏视图并排查看哈尔施塔特和马泰拉。"
     },
     "rev:brave:perf": {
       "h": "80b89a621d60",
@@ -585,8 +585,8 @@
       "t": "Hacker News，2025"
     },
     "rev:brave:story:can-i-put-my-tabs-down-the-side.clip.alt": {
-      "h": "abad0ef979fa",
-      "t": "Brave 1.101.68 在本地 Harbor picnic notes 页面上以横向标签页显示，开启 Vertical Tabs 后侧边栏会显示 Studio schedule 和 Reading list 标签，再关闭即恢复横向标签页"
+      "h": "77bc36bb29a1",
+      "t": "Brave 中以垂直标签页打开的四个地点，一键即可切换。"
     },
     "rev:brave:story:can-i-bring-everything-from-chrome.b[3].img[0].alt": {
       "h": "1fe94c6ac4aa",

@@ -484,7 +484,7 @@ export const capcutAlternatives: AlternativesGuide = {
           cells: [
             { status: "partial", text: "7 of 10 passed" },
             { status: "verified", text: "Imports and retimes" },
-            "In Concat, choose File → Open project and select the project folder itself. Compare the timeline with CapCut before deleting anything. Concat kept the normal-speed clips, title words and music timing. We lost a double-speed clip, effects, transitions, music fades, title styling, stickers, rectangular masks and keyframes.",
+            "In Concat, choose File → Open project and select the project folder itself. Compare the timeline with CapCut before deleting anything. Outside the ten scored projects, one edit lost a double-speed clip, effects, transitions, music fades and title styling. In another, the sticker and rectangular mask disappeared. Size and position stayed at their final values instead of changing during playback.",
           ],
         },
         {

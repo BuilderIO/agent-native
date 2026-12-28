@@ -153,8 +153,8 @@
       "t": "左サイドバーにタブ5つがあり、架空の雑誌 Larkhollow Journal と、湖、山の頂上、海岸の灯台の写真を表示する Brave"
     },
     "alt:google-chrome:app:brave.slides[2].alt": {
-      "h": "59a2339737d2",
-      "t": "BraveでLofotenを閲覧し、ワンクリックで分割表示に2つの場所を並べて表示する様子。"
+      "h": "437b52a5484b",
+      "t": "Brave で開いた Wikivoyage のロフォーテンガイド。山並みのパノラマとレーヌの空撮写真が表示されています。"
     },
     "alt:google-chrome:app:brave.slides[3].alt": {
       "h": "46833aaba8a3",
@@ -841,8 +841,8 @@
       "t": "上にタブ5つがあり、そのうち3つが青い Winter trip タブグループにある Google Chrome で、架空の Larkhollow Journal 記事と海岸の灯台の写真を表示しています"
     },
     "alt:google-chrome:app:brave.slides[2].clip.alt": {
-      "h": "59a2339737d2",
-      "t": "BraveでLofotenを閲覧し、ワンクリックで分割表示に2つの場所を並べて表示する様子。"
+      "h": "d10c4ad11c9b",
+      "t": "Brave でロフォーテンの記事を閲覧し、ハルシュタットとマテーラを並べた分割表示へ切り替えています。"
     },
     "orig:google-chrome:win.alt": {
       "h": "e9cbf3c155aa",
@@ -865,12 +865,12 @@
       "t": "macOS 上の Firefox で NASA の Apollo 11 ページを開いている様子。上部には Apollo 11 タブと nasa.gov のアドレスバーがあり、下にはミッションの情報と、展開された U.S. flag に向き合う月の上の Buzz Aldrin の写真が表示されている"
     },
     "alt:google-chrome:app:zen.slides[1].alt": {
-      "h": "b1180a643652",
-      "t": "Zen が街路樹に関する記事を温度グラフまで下にスクロールし、その後上部に戻ります。"
+      "h": "075fedb677a3",
+      "t": "Zen Browser で National Park Service のイエローストーンガイドをスクロールしています。"
     },
     "alt:google-chrome:app:zen.slides[1].clip.alt": {
-      "h": "b1180a643652",
-      "t": "Zen が街路樹に関する記事を温度グラフまで下にスクロールし、その後上部に戻ります。"
+      "h": "075fedb677a3",
+      "t": "Zen Browser で National Park Service のイエローストーンガイドをスクロールしています。"
     },
     "cmp:google-chrome:add[0].summary": {
       "h": "5a8a86ccb52d",
