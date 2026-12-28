@@ -4746,6 +4746,8 @@ const jaJP = {
     levelFullSource: "ソースコード全体",
     levelExtensions: "拡張機能",
     levelSettings: "設定",
+    oneNoteImportUnavailable:
+      "Agent-Native の NoteCraft では OneNote ファイルを読み込めませんでした。",
     noImport: "開く操作のみ · インポートなし",
     overallBreakdown: "{{app}} の総合評価の内訳",
     scoreBreakdown: "{{app}} の現時点のスコアの内訳",

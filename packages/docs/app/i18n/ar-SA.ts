@@ -4693,6 +4693,8 @@ const arSA = {
     levelFullSource: "المصدر الكامل",
     levelExtensions: "الإضافات",
     levelSettings: "الإعدادات",
+    oneNoteImportUnavailable:
+      "تعذّر على NoteCraft في Agent-Native استيراد ملفات OneNote.",
     noImport: "فتح فقط · بلا استيراد",
     overallBreakdown: "كيف تُحتسب الدرجة الإجمالية لتطبيق {{app}}",
     scoreBreakdown: "كيف تُحتسب نتيجة {{app}} حتى الآن",

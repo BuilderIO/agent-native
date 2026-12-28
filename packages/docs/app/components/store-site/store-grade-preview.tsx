@@ -1060,6 +1060,8 @@ function CompatibilityPanel({
     );
   }
   if (compatibility?.instead) {
+    if (compatibility.insteadKey)
+      return <p className={line}>{t(compatibility.insteadKey)}</p>;
     if (!english && product.name === "Univer Sheets") {
       const sheets =
         compatibility.instead ===

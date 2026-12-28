@@ -4805,6 +4805,8 @@ const esES = {
     levelFullSource: "Código fuente completo",
     levelExtensions: "Extensiones",
     levelSettings: "Ajustes",
+    oneNoteImportUnavailable:
+      "NoteCraft en Agent-Native no pudo importar archivos de OneNote.",
     noImport: "Solo apertura · sin importación",
     overallBreakdown: "Cómo se calcula la nota general de {{app}}",
     scoreBreakdown: "Cómo se calcula por ahora la puntuación de {{app}}",

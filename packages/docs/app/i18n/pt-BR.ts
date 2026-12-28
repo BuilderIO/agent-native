@@ -4787,6 +4787,8 @@ const ptBR = {
     levelFullSource: "Código-fonte completo",
     levelExtensions: "Extensões",
     levelSettings: "Configurações",
+    oneNoteImportUnavailable:
+      "No Agent-Native, o NoteCraft não conseguiu importar arquivos do OneNote.",
     noImport: "Apenas abertura · sem importação",
     overallBreakdown: "Como a nota geral do {{app}} é composta",
     scoreBreakdown: "Como a pontuação do {{app}} é composta por enquanto",

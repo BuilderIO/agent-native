@@ -4842,6 +4842,8 @@ const frFR = {
     levelFullSource: "Code source complet",
     levelExtensions: "Extensions",
     levelSettings: "Paramètres",
+    oneNoteImportUnavailable:
+      "Dans Agent-Native, NoteCraft n’a pas pu importer de fichiers OneNote.",
     noImport: "Ouverture seule · sans importation",
     overallBreakdown: "Comment est calculée la note globale de {{app}}",
     scoreBreakdown: "Comment est calculé pour l’instant le score de {{app}}",

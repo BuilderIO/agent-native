@@ -58,6 +58,7 @@ type FileResults = Partial<
       notes?: Partial<Record<string, string>>;
       /** What to say in place of an app’s count. */
       instead?: Partial<Record<string, string>>;
+      insteadKey?: Partial<Record<string, string>>;
     }
   >
 >;
@@ -112,6 +113,7 @@ export function fileGrade(
           ? "We used published Excel workbooks for this grade. We haven’t tested Google Sheets downloads in Calc."
           : test.notes?.[app],
         instead: test.instead?.[app],
+        insteadKey: test.insteadKey?.[app],
       }
     : undefined;
 }

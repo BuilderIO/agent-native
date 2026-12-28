@@ -4520,6 +4520,8 @@ const messages = {
     levelFullSource: "完整原始碼",
     levelExtensions: "擴充功能",
     levelSettings: "設定",
+    oneNoteImportUnavailable:
+      "Agent-Native 中的 NoteCraft 無法匯入 OneNote 檔案。",
     noImport: "僅測試開啟 · 未匯入",
     overallBreakdown: "{{app}} 綜合評級的計算方式",
     scoreBreakdown: "{{app}} 目前得分的計算方式",

@@ -555,13 +555,19 @@
     "total": 10,
     "openingOnly": true,
     "passed": {
-      "NoteCraft": 10,
+      "NoteCraft": 0,
       "AFFiNE": 7
     },
-    "note": "We checked the page content in nine .one sections and one .onepkg notebook package from published test collections. We used NoteCraft 0.0.44 and AFFiNE 0.27.4 on Linux. We didn’t send copies back to OneNote.",
+    "note": "We checked nine .one sections and one .onepkg notebook package in AFFiNE 0.27.4 on Linux. We didn’t send copies back to OneNote.",
     "notes": {
       "AFFiNE": "AFFiNE rejected one section as malformed, found no documents in the notebook package, and imported a handwritten page empty. Two other files kept text while losing ink, and one showed clipped text.",
-      "NoteCraft": "The file grade comes from its command-line importer’s extracted text, not from opening files in the app."
+      "NoteCraft": "On two Macs running Agent-Native Desktop 0.2.2439, NoteCraft 0.0.42 didn’t open a file picker. The separate command-line importer extracted text from all ten files on Linux."
+    },
+    "instead": {
+      "NoteCraft": "NoteCraft in Agent-Native couldn’t import OneNote files"
+    },
+    "insteadKey": {
+      "NoteCraft": "grades.oneNoteImportUnavailable"
     }
   },
   "word": {

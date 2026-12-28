@@ -4742,6 +4742,8 @@ const enUS = {
       "This separate test doesn’t count toward Overall or the rankings.",
     quickTake: "Quick take",
     bookmarkCount: "{{passed}} of {{total}} bookmarks",
+    oneNoteImportUnavailable:
+      "NoteCraft in Agent-Native couldn’t import OneNote files.",
     noImport: "Opening only · no import",
     overallBreakdown: "How {{app}}’s overall grade adds up",
     scoreBreakdown: "How {{app}}’s score adds up for now",

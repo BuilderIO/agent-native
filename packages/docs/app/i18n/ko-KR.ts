@@ -4707,6 +4707,8 @@ const koKR = {
     levelFullSource: "전체 소스",
     levelExtensions: "확장 프로그램",
     levelSettings: "설정",
+    oneNoteImportUnavailable:
+      "Agent-Native의 NoteCraft에서 OneNote 파일을 가져올 수 없었습니다.",
     noImport: "열기만 테스트 · 가져오기는 하지 않음",
     overallBreakdown: "{{app}} 종합 등급 산출 방식",
     scoreBreakdown: "{{app}} 현재 점수 산출 방식",

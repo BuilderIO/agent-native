@@ -4667,6 +4667,8 @@ const hiIN = {
     levelFullSource: "पूरा सोर्स",
     levelExtensions: "एक्सटेंशन",
     levelSettings: "सेटिंग्स",
+    oneNoteImportUnavailable:
+      "Agent-Native में NoteCraft, OneNote फ़ाइलें इंपोर्ट नहीं कर पाया।",
     noImport: "सिर्फ़ खोला · इंपोर्ट नहीं किया",
     overallBreakdown: "{{app}} का समग्र ग्रेड कैसे बनता है",
     scoreBreakdown: "अभी तक {{app}} का स्कोर कैसे बनता है",
