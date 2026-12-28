@@ -1,5 +1,5 @@
 import { solidcraftCheckBedFit, workflowImage } from "../../workflow-clips";
-import { solidcraftRevisePart } from "../clips";
+import { solidcraftInspectSection, solidcraftRevisePart } from "../clips";
 import { solidworksPerformance } from "../solidworks-performance";
 import type { AppGuide } from "../types";
 
@@ -140,6 +140,7 @@ export const solidcraft: AppGuide = {
           ],
         },
       ],
+      clip: solidcraftInspectSection,
     },
     {
       kind: "story",

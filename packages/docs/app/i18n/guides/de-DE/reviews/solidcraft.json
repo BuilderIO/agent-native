@@ -607,6 +607,10 @@
     "rev:solidcraft:story:revise-a-part.clip.alt": {
       "h": "f0f907738db2",
       "t": "Die SolidCraft-Webapp bearbeitet die Holes-Skizze auf der Sample Plate und ändert den Durchmesser eines Befestigungslochs von 10.10 mm auf 16.00 mm, sodass sich die 3D-Platte neu aufbaut, und macht die Änderung dann auf die ursprüngliche Größe rückgängig"
+    },
+    "rev:solidcraft:story:inspect-a-section.clip.alt": {
+      "h": "c2f9cf3ad4cd",
+      "t": "SolidCraft zeigt sein eingebautes Sample-Plate-Teil, bei dem das Öffnen von Section Analysis mit 25 mm einen schraffierten Schnitt durch die zentrale Bossbohrung und beide Seitenlöcher legt, sodass jedes Loch sichtbar durchgehend offen ist, und das Schließen des Schnitts dann die massive Platte wiederherstellt"
     }
   }
 }

@@ -607,6 +607,10 @@
     "rev:solidcraft:story:revise-a-part.clip.alt": {
       "h": "f0f907738db2",
       "t": "O app web do SolidCraft edita o esboço Holes na Sample Plate, altera o diâmetro de um furo de parafuso de 10.10 mm para 16.00 mm para que a placa 3D seja reconstruída e depois desfaz a alteração de volta ao tamanho original"
+    },
+    "rev:solidcraft:story:inspect-a-section.clip.alt": {
+      "h": "c2f9cf3ad4cd",
+      "t": "O SolidCraft mostrando sua peça Sample Plate integrada onde abrir Section Analysis a 25 mm corta um corte hachurado pela passagem central do ressalto e pelos dois furos laterais para que cada furo fique visivelmente aberto de ponta a ponta, e fechar a seção restaura a placa sólida"
     }
   }
 }

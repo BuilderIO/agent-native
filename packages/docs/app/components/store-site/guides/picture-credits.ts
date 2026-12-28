@@ -860,6 +860,8 @@ note(
   "/store-preview/guides/shotcut/shotcut-vertical-reframe.webp",
   "/store-preview/guides/excalidraw/excalidraw-typed-flowchart.mp4",
   "/store-preview/guides/excalidraw/excalidraw-typed-flowchart.webp",
+  "/store-preview/guides/solidcraft-review/solidcraft-inspect-a-section.mp4",
+  "/store-preview/guides/solidcraft-review/solidcraft-inspect-a-section.webp",
   "/store-preview/mods/squoosh-presets.mp4",
   "/store-preview/mods/squoosh-presets-result.webp",
   "/store-preview/guides/excalidraw/excalidraw-mermaid-clip.mp4",

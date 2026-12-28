@@ -3450,3 +3450,7 @@ guides/shotcut/shotcut-vertical-reframe.webp
 guides/excalidraw/excalidraw-typed-flowchart.mp4
 guides/excalidraw/excalidraw-typed-flowchart.webp
   Excalidraw web app, signed out, inserting a fictional Brief to Ship flowchart from Mermaid text; captured frame by frame and sped up.
+
+guides/solidcraft-review/solidcraft-inspect-a-section.mp4
+guides/solidcraft-review/solidcraft-inspect-a-section.webp
+  SolidCraft web 0.75.0 built-in Sample Plate with Section Analysis at 25 mm; captured frame by frame and sped up.
