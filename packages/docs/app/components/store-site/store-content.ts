@@ -22,6 +22,7 @@ export function isAppleSiliconOnly(appId: string | undefined) {
 }
 
 export function supportsInstaller(appId: string | undefined, kind: string) {
+  if (appId && publisherOnlyUrl(appId)) return false;
   if (isAppleSiliconOnly(appId)) return kind === "mac-arm64";
   return !isLinuxOnly(appId) || kind === "linux-appimage-x64";
 }
@@ -1408,7 +1409,13 @@ export const isWithheldFromDesktop = (id: string) =>
 
 export const isListed = (id: string) =>
   !withdrawnMods.has(id) && !withheldFromDesktop.has(id);
-export const isReleased = isListed;
+// Desktop 0.2.2534 has no Anarlog install target. Keep its public listing.
+export function publisherOnlyUrl(id: string) {
+  return id === "anarlog"
+    ? storeApps.find((app) => app.id === id)?.publisherDownload
+    : undefined;
+}
+export const isReleased = (id: string) => isListed(id) && !publisherOnlyUrl(id);
 
 // Never drawn for a large or featured card. Its own page keeps its pictures.
 const rowOnly = new Set(["jspaint"]);

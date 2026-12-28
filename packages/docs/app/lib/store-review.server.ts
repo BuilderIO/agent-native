@@ -34,7 +34,10 @@ import {
 } from "../components/store-site/store-community-data";
 import { questionsFor } from "../components/store-site/store-comparison-questions";
 import { editorPrice } from "../components/store-site/store-comparison-sources";
-import { storeApps } from "../components/store-site/store-content";
+import {
+  storeApps,
+  publisherOnlyUrl,
+} from "../components/store-site/store-content";
 import { dataDate } from "../components/store-site/store-data-date";
 import { developmentMarkdown } from "../components/store-site/store-development";
 import { withoutQuickTasks } from "../components/store-site/store-fieldwork";
@@ -414,9 +417,11 @@ export function buildReviewPages(
           `[${label}](${new URL(href, canonical).href})`,
         ],
       ),
-      outside
-        ? `[${outside.action}](${outside.href})`
-        : `[Get ${review.name}](/apps/store/${review.id}/)`,
+      publisherOnlyUrl(review.id)
+        ? `[Download ${review.name}](${publisherOnlyUrl(review.id)})`
+        : outside
+          ? `[${outside.action}](${outside.href})`
+          : `[Get ${review.name}](/apps/store/${review.id}/)`,
       ...(trials.length || review.method?.length
         ? ["## How we tested", review.edition]
         : []),

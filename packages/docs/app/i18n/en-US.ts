@@ -4000,6 +4000,7 @@ const enUS = {
     metaTitle: "Download Agent-Native Desktop",
     metaDescription:
       "Get the desktop app to install open-source apps and customize them with mods. Check availability for Mac, Windows and Linux.",
+    downloadApp: "Download {{app}}",
     getApp: "Get {{app}}",
     alreadyInstalled: "Already have Agent-Native?",
     makeMod: "Make your own mod",

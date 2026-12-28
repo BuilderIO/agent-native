@@ -3812,6 +3812,7 @@ const messages = {
     metaTitle: "下載 Agent-Native 桌面版",
     metaDescription:
       "安裝開放原始碼應用程式，使用模組自訂功能與外觀。查看 Mac、Windows 和 Linux 桌面版的發布情況。",
+    downloadApp: "下載 {{app}}",
     getApp: "取得 {{app}}",
     alreadyInstalled: "已安裝 Agent-Native？",
     makeMod: "製作自己的模組",

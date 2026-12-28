@@ -1127,7 +1127,7 @@ it("gives every English comparison a table and sourced questions that start clos
     expect(markdown).not.toContain("## What’s it like to use?");
     for (const id of (
       {
-        granola: ["meetily", "anarlog"],
+        granola: ["meetily"],
         "wispr-flow": ["handy", "hex", "openwhispr"],
         lucidchart: ["drawio"],
       } as Record<string, string[]>
@@ -1150,9 +1150,17 @@ it("gives every English comparison a table and sourced questions that start clos
       }
       assert.include(html, "/apps/store/meetily/");
       assert.include(html, "/download/#store=app/meetily");
-      // oracle-change: Anarlog ships through Desktop on Apple silicon.
+      // oracle-change: Public Desktop 0.2.2534 lacks Anarlog. Use the publisher directly.
       assert.include(html, "/apps/store/anarlog/");
-      assert.include(html, "/download/#store=app/anarlog");
+      assert.notInclude(html, "#store=app/anarlog");
+      assert.include(
+        html,
+        "https://github.com/fastrepl/anarlog/releases/latest",
+      );
+      assert.include(
+        markdown ?? "",
+        "https://github.com/fastrepl/anarlog/releases/latest",
+      );
       assert.notInclude(html, "/apps/store/yogurt/");
     }
     const { placed } = studyPictures(slug, [

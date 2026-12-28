@@ -12,7 +12,7 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
   ],
   anarlog: [
     "Keep **your own notes beside the transcript** while Anarlog records a meeting. Check the summary against what people said before sharing it.",
-    "Get installs Anarlog on an Apple silicon Mac with macOS 26 or later. It uses Apple Speech for transcription and Apple Intelligence for summaries.",
+    "On an Apple silicon Mac with macOS 26 or later, Anarlog uses Apple Speech for transcription and Apple Intelligence for summaries.",
   ],
   meetily: [
     "**Turn a recording into searchable meeting notes** on an Apple silicon Mac.",

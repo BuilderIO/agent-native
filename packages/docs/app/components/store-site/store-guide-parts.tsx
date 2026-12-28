@@ -19,9 +19,8 @@ import type { Compatibility, Credit } from "./guides/types";
 import { BesideTable } from "./store-beside-table";
 import { directory, feedbackMeaning } from "./store-community-data";
 import { editorPrice, isFreeApp } from "./store-comparison-sources";
-import { storeApps } from "./store-content";
+import { isListed, storeApps } from "./store-content";
 import { DataDate } from "./store-data-date";
-import { storeDestination } from "./store-destination";
 import { FileTable } from "./store-file-table";
 import { Grade, GradedHeading } from "./store-grade";
 import type { GradedProduct } from "./store-grade-table";
@@ -376,7 +375,7 @@ export function Prices({
           );
           const free = isFreeApp(price.label);
           const action =
-            free && app && storeDestination({ type: "app", id: app.id }) ? (
+            free && app && isListed(app.id) ? (
               <StoreActions guide type="app" id={app.id} outline />
             ) : null;
           return (
