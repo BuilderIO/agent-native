@@ -56,7 +56,7 @@ afterEach(() => {
 });
 
 describe("homepage demo films", () => {
-  it("keeps all original tabs, prioritizes Zen and creative apps, and uses different lead apps", () => {
+  it("keeps the Zen split view demo and omits the unavailable archive mod", () => {
     const changeIds = playerAppsFor("change").map((a) => a.id);
     const modIds = playerAppsFor("mod").map((a) => a.id);
 
@@ -78,12 +78,12 @@ describe("homepage demo films", () => {
       "openpencil",
       "squoosh",
     ];
-    expect(changeIds).toHaveLength(expected.length);
-    expect(modIds).toHaveLength(expected.length);
-    for (const preserved of expected) {
-      expect(changeIds).toContain(preserved);
-      expect(modIds).toContain(preserved);
-    }
+    // oracle-change: Get does not install Archive idle tabs in Zen.
+    expect([...changeIds].sort()).toEqual([...expected].sort());
+    expect([...modIds].sort()).toEqual(
+      expected.filter((id) => id !== "zen").sort(),
+    );
+    expect(FILMS).not.toHaveProperty("mod-zen");
   });
 
   it("registers every active homepage film and ships a matching poster image", () => {
@@ -121,7 +121,7 @@ describe("homepage demo films", () => {
 
   it.each([
     ["change-zen", "Compare self-hosted plans", "Split"],
-    ["mod-zen", "Compare self-hosted plans", "Archive idle tabs"],
+    // oracle-change: The unavailable Zen archive film is excluded above.
     ["change-photocraft", "great-wave.jpg •", "Guides"],
     ["mod-photocraft", "great-wave.jpg •", "Before: original"],
     ["change-comfyui", "galaxy-bottle.json", "428910"],

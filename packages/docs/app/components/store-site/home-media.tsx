@@ -57,7 +57,6 @@ const PLAYER_APP_IDS: Record<PlayerKind, readonly string[]> = {
   ],
   mod: [
     "photocraft",
-    "zen",
     "comfyui",
     "t3",
     "excalidraw",
