@@ -31,7 +31,9 @@ Excel scores 87.99, a B, and GridCraft 35.88, a D.
 
 ## Pasting with Command-V in GridCraft
 
-Pasting the same 60,000 rows with Command-V filled 13,053 rows and stopped, both times we tried. After 60 seconds no more had arrived. GridCraft showed no error, and its status bar still said “Select destination and press Enter or choose Paste”. Return pasted every row, so the timed test uses Return in both apps. We don’t know the cause.
+Pasting the same 60,000 rows with Command-V filled 13,053 rows and stopped, both times we tried. After 60 seconds no more had arrived. GridCraft showed no error, and its status bar still said “Select destination and press Enter or choose Paste”. Return pasted every row, so the timed test uses Return in both apps.
+
+We then copied the same rows from a text file in TextEdit on another Mac and pressed Command-V in a new, empty GridCraft workbook. It stopped at row 13,053 again, with no error. That row was cut off partway: one amount read 875 instead of 8751.96, and the four cells after it were empty. The first 1,048,576 characters of the copied text end at that same point, so GridCraft seems to cut a paste off there.
 
 ## What to know about the times
 

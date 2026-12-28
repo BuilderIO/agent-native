@@ -1045,8 +1045,8 @@
       "t": "27 de diciembre de 2026 · Usamos Excel para Mac 16.118 y la edición web 0.20.0 de GridCraft en Chrome 159, ejecutada de forma local, en un Mac con M4 Max. Ambas abrieron copias nuevas del mismo libro, con 120.000 filas y unas 600.000 fórmulas, y alternamos qué aplicación iba primero. Usamos el tiempo intermedio de cada tarea.\n\nPara recalcular, cambiamos un tipo de cambio y pulsamos Intro. Para pegar, copiamos 60.000 filas, elegimos una celda de otra hoja y pulsamos Intro. Con Comando-V, GridCraft pegó solo 13.053 de las filas las dos veces que lo intentamos. Para ordenar, configuramos las mismas tres columnas en ambas aplicaciones e hicimos clic en Aceptar. Cada tarea terminó con el último cambio grande en las celdas. Tras cada ronda comprobamos los totales, la última fila pegada y la primera y la última fila ordenadas.\n\nHicimos cinco rondas de recálculo y pegado porque los tiempos variaron más de un 15 %. El rango dividido entre la mediana fue del 16,1 % en el recálculo de Excel, que tardó entre 0,39 y 0,46 segundos, y del 80,1 % en el pegado. Pegar en Excel tardó 1,19 segundos en la primera ronda y 0,66 o 0,67 en las otras cuatro. Dos intentos de pegado en Excel fallaron por nuestra preparación y se repitieron. Había otras tareas en marcha en este Mac.\n\nGridCraft siguió trabajando hasta cerca de medio segundo después de que aparecieran las filas ordenadas. Contarlo dejaría a Excel justo en el límite entre B y A.\n\nLa prueba con LibreOffice Calc cubre cinco tareas y la app de GridCraft para Mac, por lo que la nota de Excel allí es distinta."
     },
     "cmp:excel:add[0].gn[GridCraft]": {
-      "h": "072bd41c42d5",
-      "t": "Para pegar una tabla grande en la edición web de GridCraft, cópiala y pulsa Intro. Con Comando-V faltó la mayor parte de una tabla de 60.000 filas y no apareció ningún error."
+      "h": "c64e71bf4dce",
+      "t": "En la edición web de GridCraft, Comando-V dejó fuera la mayor parte de una tabla de 60.000 filas y no apareció ningún error. Si copiaste las celdas dentro de GridCraft, pulsa Intro en su lugar. Así se pegaron todas las filas."
     }
   }
 }
