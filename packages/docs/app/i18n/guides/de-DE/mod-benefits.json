@@ -3723,6 +3723,38 @@
     "mod:svgedit-merge-shades:howTo": {
       "h": "0528567dc3ca",
       "t": "Wähle Merge shades im Menü von SVG-Edit. Deaktiviere die Gruppen, die du getrennt behalten möchtest, und wähle dann Merge."
+    },
+    "mod:drawio-loose-connectors:intro": {
+      "h": "b1cfeb89c241",
+      "t": "Eine Linie kann verbunden aussehen und trotzdem kurz davor enden. **Finde Enden, die knapp neben einer Form liegen**, in einem gespeicherten Diagramm, bevor du es teilst."
+    },
+    "mod:drawio-loose-connectors:points.0": {
+      "h": "64f0608bb0d9",
+      "t": "Jeder Treffer nennt die Seite, die nahe Form und die Position des losen Endes."
+    },
+    "mod:drawio-loose-connectors:points.1": {
+      "h": "6a02cbd6f0d0",
+      "t": "Die Datei wird nur gelesen, nicht geändert. Manche freien Linien sind Dekoration, prüfe also, bevor du eine verschiebst."
+    },
+    "mod:drawio-loose-connectors:howTo": {
+      "h": "361b7402d047",
+      "t": "Aktiviere den Mod, speichere dein Diagramm, wähle dann in der Menüleiste Check loose connectors und öffne die Datei."
+    },
+    "mod:drawio-compare-revisions:intro": {
+      "h": "a99abd76a634",
+      "t": "**Sieh, welche Beschriftungen und Verbindungen sich zwischen zwei Ständen** eines Diagramms geändert haben."
+    },
+    "mod:drawio-compare-revisions:points.0": {
+      "h": "70a0c44e67a0",
+      "t": "Hinzugefügte und entfernte Seiten und Formen, umbenannte Seiten, neue Beschriftungen und neu verbundene Linien erscheinen nacheinander."
+    },
+    "mod:drawio-compare-revisions:points.1": {
+      "h": "146a91f459b8",
+      "t": "Verschiebungen und Formatierung werden nicht verglichen, und zwei getrennte Visio-Importe passen möglicherweise nicht zueinander."
+    },
+    "mod:drawio-compare-revisions:howTo": {
+      "h": "7c00340884fd",
+      "t": "Aktiviere den Mod, wähle in der Menüleiste Compare revisions und dann die ältere und die neuere Datei."
     }
   }
 }

@@ -938,6 +938,8 @@ const jaJP = {
       "zen-tab-cleanup": "非アクティブなタブをアーカイブ",
       "zen-website-redesign": "サイト閲覧スタイル",
       "brave-ask-my-tabs": "選択したタブの比較",
+      "drawio-loose-connectors": "外れたコネクタを確認",
+      "drawio-compare-revisions": "バージョンを比較",
       "rustyfiles-compare-folders": "フォルダーの比較",
       "syncthing-sync-help": "同期レポートをコピー",
       "syncthing-test-ignores": "除外設定のテスト",
@@ -1170,6 +1172,10 @@ const jaJP = {
         "段落を個別のボックスに分けずに、締め切りだけを黄色でマークできます。",
       "excalidraw-insert-equation":
         "LaTeX の分数を入力すると、ボード上で再び開いて編集できる鮮明な数式が得られます。",
+      "drawio-loose-connectors":
+        "保存した図で、図形の近くにある未接続の端をメニューバーから見つけます。",
+      "drawio-compare-revisions":
+        "保存した2つの図の間で、ラベルと接続の変更をメニューバーから確認します。",
       "rustyfiles-compare-folders":
         "メニューバーから、2 つのフォルダにある不足ファイルと変更されたファイルを確認できます。",
       "univer-agent-mentions":
@@ -1586,6 +1592,7 @@ const jaJP = {
       lapce: "Rust で書かれた高速なエディターでコードを編集できます。",
       musescore: "楽譜を書き、再生して確かめ、各パートを印刷できます。",
       opendaw: "内蔵の楽器でビートや曲を作れます。",
+      drawio: "オフラインでフローチャートやネットワーク図を作成できます。",
       rustyfiles: "Rust で書かれた高速なファイルマネージャーです。",
       storybook: "ローカルの Storybook でコンポーネントを確認、調整できます。",
       appflowy: "ノートとデータベースでプロジェクトを計画。",

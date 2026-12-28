@@ -3723,6 +3723,38 @@
     "mod:svgedit-merge-shades:howTo": {
       "h": "0528567dc3ca",
       "t": "SVG-Edit 메뉴에서 Merge shades를 선택하세요. 분리해 두고 싶은 그룹의 선택을 해제하고 Merge를 선택하세요."
+    },
+    "mod:drawio-loose-connectors:intro": {
+      "h": "b1cfeb89c241",
+      "t": "선이 이어진 것처럼 보여도 살짝 못 미칠 수 있습니다. 공유하기 전에 저장한 다이어그램에서 **도형 바로 앞에서 멈춘 끝을 찾으세요**."
+    },
+    "mod:drawio-loose-connectors:points.0": {
+      "h": "64f0608bb0d9",
+      "t": "결과마다 페이지, 가까운 도형, 떨어진 끝의 위치를 알려 줍니다."
+    },
+    "mod:drawio-loose-connectors:points.1": {
+      "h": "6a02cbd6f0d0",
+      "t": "파일은 읽기만 하고 바꾸지 않습니다. 장식용 선도 있으니 옮기기 전에 확인하세요."
+    },
+    "mod:drawio-loose-connectors:howTo": {
+      "h": "361b7402d047",
+      "t": "모드를 켜고 다이어그램을 저장한 뒤 메뉴 막대에서 Check loose connectors를 선택해 파일을 고르세요."
+    },
+    "mod:drawio-compare-revisions:intro": {
+      "h": "a99abd76a634",
+      "t": "다이어그램의 두 저장본 사이에서 **어떤 라벨과 연결이 바뀌었는지 확인하세요**."
+    },
+    "mod:drawio-compare-revisions:points.0": {
+      "h": "70a0c44e67a0",
+      "t": "추가되거나 삭제된 페이지와 도형, 이름이 바뀐 페이지, 새 라벨, 다시 연결한 선이 하나씩 표시됩니다."
+    },
+    "mod:drawio-compare-revisions:points.1": {
+      "h": "146a91f459b8",
+      "t": "이동과 스타일은 비교하지 않으며, 따로 가져온 두 Visio 파일은 서로 맞지 않을 수 있습니다."
+    },
+    "mod:drawio-compare-revisions:howTo": {
+      "h": "7c00340884fd",
+      "t": "모드를 켜고 메뉴 막대에서 Compare revisions를 선택한 뒤 이전 파일과 새 파일을 고르세요."
     }
   }
 }

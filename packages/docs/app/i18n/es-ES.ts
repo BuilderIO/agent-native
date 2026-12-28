@@ -950,6 +950,8 @@ const esES = {
       "zen-tab-cleanup": "Archivar pestañas inactivas",
       "zen-website-redesign": "Estilos de lectura del sitio",
       "brave-ask-my-tabs": "Comparar pestañas seleccionadas",
+      "drawio-loose-connectors": "Revisar conectores sueltos",
+      "drawio-compare-revisions": "Comparar versiones",
       "rustyfiles-compare-folders": "Comparar carpetas",
       "syncthing-sync-help": "Copiar un informe de sincronización",
       "syncthing-test-ignores": "Probar exclusiones",
@@ -1187,6 +1189,10 @@ const esES = {
         "Marca solo la fecha límite en amarillo sin dividir un párrafo en cuadros separados.",
       "excalidraw-insert-equation":
         "Escribe una fracción en LaTeX y obtén una ecuación nítida que puedes volver a abrir y editar en la pizarra.",
+      "drawio-loose-connectors":
+        "Encuentra desde la barra de menús extremos sueltos cerca de formas en un diagrama guardado.",
+      "drawio-compare-revisions":
+        "Revisa desde la barra de menús los cambios de etiquetas y conexiones entre dos diagramas guardados.",
       "rustyfiles-compare-folders":
         "Encuentra los archivos que faltan o han cambiado en dos carpetas desde la barra de menús.",
       "univer-agent-mentions":
@@ -1609,6 +1615,7 @@ const esES = {
       lapce: "Edita código en un editor rápido escrito en Rust.",
       musescore: "Escribe partituras, escúchalas e imprime cada parte.",
       opendaw: "Crea ritmos y canciones con instrumentos integrados.",
+      drawio: "Dibuja diagramas de flujo y de red sin conexión.",
       rustyfiles: "Un gestor de archivos rápido escrito en Rust.",
       storybook: "Previsualiza y ajusta componentes en tu Storybook local.",
       appflowy: "Planifica proyectos con notas y bases de datos.",

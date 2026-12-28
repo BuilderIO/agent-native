@@ -118,6 +118,17 @@ export const listings: Readonly<Record<string, Listing | undefined>> = {
       "Trim quiet passages with Strip silence",
     ],
   },
+  drawio: {
+    overview:
+      "Draw flowcharts and network diagrams offline on an Apple silicon Mac running macOS 13 or later. Diagrams stay in files on your Mac.",
+    features: [
+      "Shape libraries for flowcharts and networks",
+      "Connectors that follow shapes as you move them",
+      "Multiple pages in one diagram",
+      "Import from Visio (.vsdx)",
+      "Export to PNG, SVG and PDF",
+    ],
+  },
   rustyfiles: {
     alternative: "Finder",
     overview:

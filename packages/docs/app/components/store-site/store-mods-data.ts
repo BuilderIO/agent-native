@@ -1183,6 +1183,20 @@ export function modCardVideo(mod: Mod) {
 }
 
 export const mods = [
+  {
+    id: "drawio-loose-connectors",
+    app: "drawio",
+    width: 1000,
+    height: 670,
+    openApp: true,
+  },
+  {
+    id: "drawio-compare-revisions",
+    app: "drawio",
+    width: 1000,
+    height: 670,
+    openApp: true,
+  },
   { id: "simple-sidebar", app: "t3", width: 960, height: 600 },
   { id: "mail-priority-inbox", app: "mail", width: 992, height: 620 },
   { id: "figcraft-classic-tools", app: "figcraft", width: 2880, height: 1800 },
@@ -2197,6 +2211,8 @@ export const illustratedMods = [
   "designcraft-weigh-copies",
   "drawdb-copy-join",
   "drawdb-find-unindexed-keys",
+  "drawio-compare-revisions",
+  "drawio-loose-connectors",
   "effectcraft-find-busy-frames",
   "effectcraft-find-gaps",
   "figcraft-check-tap-zones",

@@ -449,7 +449,8 @@ it("gives every released mod the way into Desktop that fits it", () => {
     ),
   ).toEqual({
     mod: 166,
-    app: 27,
+    // oracle-change: draw.io adds two mods that open its Desktop app.
+    app: 29,
     search: 6,
     terminal: terminal.length,
     none: 4,

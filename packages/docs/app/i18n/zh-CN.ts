@@ -888,6 +888,8 @@ const zhCN = {
       "zen-tab-cleanup": "归档闲置标签页",
       "zen-website-redesign": "网站阅读样式",
       "brave-ask-my-tabs": "对比所选标签页",
+      "drawio-loose-connectors": "检查松脱的连接线",
+      "drawio-compare-revisions": "比较版本",
       "rustyfiles-compare-folders": "对比文件夹",
       "syncthing-sync-help": "复制同步报告",
       "syncthing-test-ignores": "测试忽略规则",
@@ -1090,6 +1092,10 @@ const zhCN = {
         "只把截止日期标成黄色，无需将段落拆成多个文本框。",
       "excalidraw-insert-equation":
         "输入 LaTeX 分数，即可得到可在白板上重新打开并编辑的清晰公式。",
+      "drawio-loose-connectors":
+        "从菜单栏查找已保存图表中靠近图形却未连接的线端。",
+      "drawio-compare-revisions":
+        "从菜单栏查看两个已保存图表之间的标签和连接变化。",
       "rustyfiles-compare-folders":
         "通过菜单栏查找两个文件夹中缺失和已更改的文件。",
       "univer-agent-mentions":
@@ -1454,6 +1460,7 @@ const zhCN = {
       lapce: "在用 Rust 编写的快速编辑器中编写代码。",
       musescore: "编写乐谱、试听效果，并打印每个分谱。",
       opendaw: "用内置乐器制作节拍和歌曲。",
+      drawio: "离线绘制流程图和网络图。",
       rustyfiles: "一款用 Rust 编写的快速文件管理器。",
       storybook: "在本地 Storybook 中预览和调整组件。",
       appflowy: "用笔记和数据库规划项目。",

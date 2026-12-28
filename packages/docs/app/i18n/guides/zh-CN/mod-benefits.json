@@ -3723,6 +3723,38 @@
     "mod:svgedit-merge-shades:howTo": {
       "h": "0528567dc3ca",
       "t": "从 SVG-Edit 菜单中选择 Merge shades。取消选择您希望保持独立的分组，然后选择 Merge。"
+    },
+    "mod:drawio-loose-connectors:intro": {
+      "h": "b1cfeb89c241",
+      "t": "线条看起来连上了，实际可能差一点。分享前，在已保存的图表中**找出停在图形旁边的线端**。"
+    },
+    "mod:drawio-loose-connectors:points.0": {
+      "h": "64f0608bb0d9",
+      "t": "每条结果会列出页面、附近的图形和松脱线端的位置。"
+    },
+    "mod:drawio-loose-connectors:points.1": {
+      "h": "6a02cbd6f0d0",
+      "t": "只读取文件，不做修改。有些自由线条是装饰，移动前请先确认。"
+    },
+    "mod:drawio-loose-connectors:howTo": {
+      "h": "361b7402d047",
+      "t": "启用该模组，保存图表，然后在菜单栏选择 Check loose connectors 并选取文件。"
+    },
+    "mod:drawio-compare-revisions:intro": {
+      "h": "a99abd76a634",
+      "t": "**查看图表两次保存之间哪些标签和连接发生了变化**。"
+    },
+    "mod:drawio-compare-revisions:points.0": {
+      "h": "70a0c44e67a0",
+      "t": "新增和删除的页面与图形、重命名的页面、新标签和重新连接的线条会逐一显示。"
+    },
+    "mod:drawio-compare-revisions:points.1": {
+      "h": "146a91f459b8",
+      "t": "不比较移动和样式；两次分别导入的 Visio 文件可能无法对应。"
+    },
+    "mod:drawio-compare-revisions:howTo": {
+      "h": "7c00340884fd",
+      "t": "启用该模组，在菜单栏选择 Compare revisions，然后依次选取较早和较新的文件。"
     }
   }
 }

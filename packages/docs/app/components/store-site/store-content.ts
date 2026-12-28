@@ -181,6 +181,17 @@ export const apps: App[] = [
     icon: "rustyfiles.svg",
   },
   {
+    id: "drawio",
+    publisherDownload:
+      "https://github.com/jgraph/drawio-desktop/releases/latest",
+    name: "draw.io Desktop", // i18n-ignore: upstream product name
+    category: "Design",
+    source: "https://github.com/jgraph/drawio-desktop",
+    url: "https://www.drawio.com/",
+    version: "32.8.8",
+    icon: "drawio.svg",
+  },
+  {
     id: "storybook",
     name: "Storybook",
     category: "Developer tools",
@@ -947,6 +958,10 @@ const shotSizes: Partial<Record<string, readonly Shot[]>> = {
     [1133, 686],
     [1450, 900],
   ],
+  drawio: [
+    [2440, 1436],
+    [2440, 1436],
+  ],
   rustyfiles: [
     [2176, 1360],
     [2176, 1360],
@@ -1184,6 +1199,7 @@ export const appGroups = [
       "openpencil",
       "opendesign",
       "excalidraw",
+      "drawio",
       "vectorcraft",
       "lightcraft",
       "designcraft",

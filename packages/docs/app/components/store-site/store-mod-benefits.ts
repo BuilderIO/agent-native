@@ -2147,6 +2147,26 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     howTo:
       "After you enable the mod, switch to the copy of Compositor you installed from the Store and choose Compare edits from the menu bar.",
   },
+  "drawio-loose-connectors": {
+    intro:
+      "A line can look joined and still stop short. **Find ends left just off a shape** in a saved diagram before you share it.",
+    points: [
+      "Each result names the page, the nearby shape and where the loose end sits.",
+      "It reads the file without changing it. Some free lines are decoration, so check before you move one.",
+    ],
+    howTo:
+      "Enable the mod, save your diagram, then choose Check loose connectors from the menu bar and pick the file.",
+  },
+  "drawio-compare-revisions": {
+    intro:
+      "**See which labels and connections changed between two saves** of a diagram.",
+    points: [
+      "Added and removed pages and shapes, renamed pages, new labels and reconnected lines appear one at a time.",
+      "Movement and styling aren’t compared, and two separate Visio imports may not match up.",
+    ],
+    howTo:
+      "Enable the mod, choose Compare revisions from the menu bar, then pick the earlier and newer files.",
+  },
   "rustyfiles-compare-folders": {
     intro:
       "**See which files are missing or changed between two folders by comparing their contents**. The comparison only reads files, so nothing is copied, moved, or deleted.",
