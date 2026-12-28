@@ -97,7 +97,7 @@ export const helio: AppGuide = {
       "Helio has no Development grade, because we couldn’t verify release dates for the versions on its change list.",
     ],
     [
-      "In a 16-note melody we exported from Helio on a Mac, every pitch, start time and note length matched what we’d written. Each note’s MIDI velocity dropped from 96 to 95. In a separate audio test, we used Helio 3.18 for Mac to render a two-bar middle C with the default SoundFont at 120 beats per minute. All three files decoded without errors and contained the note. The WAV and FLAC files had identical audio samples. We didn’t judge sound quality.",
+      "In a 16-note melody we exported from Helio on a Mac, every pitch, start time and note length matched what we’d written. Each note’s MIDI velocity dropped from 96 to 95. In a separate audio test, we used Helio 3.18 for Mac to render a two-bar middle C with the default SoundFont at 120 beats per minute. All three files lasted 4.75 seconds, decoded without errors and contained the note. The WAV and FLAC files had identical audio samples. We didn’t judge sound quality.",
     ],
     [
       "In Helio 3.18 on a Mac, we chose an empty Ableton Live 9.1.5 Set in Open a project. Helio returned to Studio without adding the project. The same command opened our two-note MIDI file. We found no Live Set reader in Helio’s code.",
@@ -201,7 +201,7 @@ export const helio: AppGuide = {
     ],
     [
       "Can Helio export a finished song?",
-      "**Yes, as WAV, FLAC or OGG**, and as MIDI if you’ll finish it elsewhere. In Helio 3.18 for Mac, we exported a single note in all three audio formats. Each file lasted 4.75 seconds.",
+      "**Yes, as WAV, FLAC or OGG**, and as MIDI if you’ll finish it elsewhere. In Helio 3.18 for Mac, we exported a single note in all three audio formats.",
       "Helio’s export menu, in its code",
       "https://github.com/helio-fm/helio-sequencer/blob/3.18/Source/UI/Menus/ProjectMenu.cpp#L272-L282",
     ],
