@@ -105,8 +105,8 @@
       "t": "Les outils en ligne de commande ont conservé le nombre de pages dans 18 documents sur 22 pour ONLYOFFICE et WordCraft, dans 15 pour LibreOffice Writer et dans 18 des 21 documents GenOffice Docs terminés. Chacun des quatre autres PDF ONLYOFFICE avait une page de différence, et dans trois d’entre eux, au moins la moitié des mots avait changé de page."
     },
     "rev:onlyoffice:method[1][0]": {
-      "h": "f8c976e3bc54",
-      "t": "Au moins 95 % des mots sont restés à environ 2 mm de leur position d’origine dans 13 fichiers WordCraft et sept fichiers ONLYOFFICE. Nous avons utilisé un Mac et WordCraft 0.21.0, distinct de l’édition web installée par Get."
+      "h": "3bf8164b8825",
+      "t": "Au moins 95 % des mots sont restés à environ 2 mm de leur position d’origine dans 13 fichiers WordCraft et sept fichiers ONLYOFFICE. Nous avons utilisé un Mac et WordCraft 0.21.0, distinct de la version que vous installez ici."
     },
     "rev:onlyoffice:method[2][0]": {
       "h": "69a87232bc7d",

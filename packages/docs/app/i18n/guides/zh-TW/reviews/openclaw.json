@@ -37,8 +37,8 @@
       "t": "功能：OpenClaw 能取代 Manus 嗎？"
     },
     "rev:openclaw:tradeoff": {
-      "h": "0af0e8dbda34",
-      "t": "**透過 Get 安裝的版本會關閉排程和聊天應用程式；OpenClaw 自行提供的下載版本則包含這兩項功能。** Manus 的文件說明了如何在應用程式中編輯投影片和網站，但 OpenClaw 的指南中沒有提到類似的編輯器。"
+      "h": "452d5b0d9957",
+      "t": "**您在此安裝的版本會關閉排程和聊天應用程式；OpenClaw 自行提供的下載版本則包含這兩項功能。** Manus 的文件說明了如何在應用程式中編輯投影片和網站，但 OpenClaw 的指南中沒有提到類似的編輯器。"
     },
     "rev:openclaw:takeaway": {
       "h": "b2c948461aa5",
@@ -93,8 +93,8 @@
       "t": "OpenClaw 畫面：左側是逾期發票的聊天內容，右側是包含圖表和客戶清單的儀表板"
     },
     "rev:openclaw:method[0][0]": {
-      "h": "468ae623f73c",
-      "t": "OpenClaw 在排程和聊天應用程式兩項功能各得一半分數，因為我們提供的版本會停用這兩項功能。"
+      "h": "4d97beb2ea2a",
+      "t": "OpenClaw 在排程或聊天應用程式方面未得分，因為您在此安裝的版本會停用這兩項功能。"
     },
     "rev:openclaw:method[1][0]": {
       "h": "dff7fb960afc",

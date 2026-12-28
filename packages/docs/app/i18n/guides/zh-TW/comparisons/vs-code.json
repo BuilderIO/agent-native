@@ -713,8 +713,8 @@
       "t": "如果 VS Code 開始讓你覺得慢或擁擠，**先看看 Zed**。使用者稱讚它的速度與 Vim 模式，而且它仍具備主要功能。如果你喜歡 VS Code 又想要一個可以自行打開修改的版本，**選擇 VS Code (OSS)**。在我們的大檔案測試中，它的耗時大約是 VS Code 的 1.3 到 2 倍。\n\n前幾週先保留 VS Code 的安裝。有些試用過 Zed 的人仍會**為了擴充功能回到 VS Code**。\n\n如果想讓 Tab 跨檔案建議下一處修改，可以試試 **Cursor**。切換前先確認常用模型的費用。\n\n如果您仰賴 Pylance 或 Microsoft 的遠端工具，建議繼續使用目前的版本。如果您仰賴 Jupyter 筆記本，請保留 VS Code。"
     },
     "cmp:vs-code:method": {
-      "h": "dd907205a342",
-      "t": "就 VS Code (OSS) 而言，我們比較的是 Agent-Native 版本，該版本執行 code-server 4.150.0。標示為 unknown 的功能仍有可能可用。\n\n功能資訊來自各專案的文件、原始碼與擴充功能頁面。四款產品都使用相同的 28 項功能進行核對，其中包括使用者在留言中要求的功能。編輯器若具備某項功能即可得 1 分，部分支援則得 0.5 分。由免費擴充功能加入的功能計全分。我們尚未以登入狀態試用 Cursor，因此其欄位資訊依賴文件、條款與擴充功能頁面。\n\nVS Code 與 Zed 的畫面由我們拍攝。VS Code (OSS) 的畫面來自 Vertical Tabs mod 的上架頁面。就 VS Code (OSS) 而言，我們檢查了其在 Open VSX 的擴充功能上架資訊。\n\n開發追蹤 2025年12月至2026年11月中有正式公開發布日期的月份。圖表顯示程式碼的變更情況，這些圖表不納入評級。\n\n使用者回饋來自在公開貼文與留言中描述自身使用經驗的人。正面回饋計全分，混合評價計一半。編輯器總計至少需要 3 份報告才能獲得評級。\n\nClaude 起草了本指南，GPT 編輯了它，Gemini 與 Muse 協助整理了使用者報告。Anthropic、OpenAI、Google 與 Meta 是其廠商，他們都開發與 GitHub Copilot 競爭的程式設計代理，GitHub Copilot 是 VS Code 中的程式設計代理之一。"
+      "h": "a5c573608c14",
+      "t": "就 VS Code (OSS) 而言，我們比較的是 Agent-Native 版本，該版本執行 code-server 4.150.0。我們在 Mac 上使用內建命令，在 Cursor 3.36.4 中對兩個檔案進行了兩次比較。\n\n功能資訊來自各專案的文件、原始碼與擴充功能頁面。四款產品都使用相同的 28 項功能進行核對，其中包括使用者在留言中要求的功能。編輯器若具備某項功能即可得 1 分，部分支援則得 0.5 分。由免費擴充功能加入的功能計全分。我們尚未以登入狀態試用 Cursor，因此其欄位資訊依賴文件、條款與擴充功能頁面。\n\nVS Code 與 Zed 的畫面由我們拍攝。VS Code (OSS) 的畫面來自 Vertical Tabs mod 的上架頁面。就 VS Code (OSS) 而言，我們檢查了其在 Open VSX 的擴充功能上架資訊。\n\n開發追蹤 2025年12月至2026年11月中有正式公開發布日期的月份。圖表顯示程式碼的變更情況，這些圖表不納入評級。\n\n使用者回饋來自在公開貼文與留言中描述自身使用經驗的人。正面回饋計全分，混合評價計一半。編輯器總計至少需要 3 份報告才能獲得評級。\n\nClaude 起草了本指南，GPT 編輯了它，Gemini 與 Muse 協助整理了使用者報告。Anthropic、OpenAI、Google 與 Meta 是其廠商，他們都開發與 GitHub Copilot 競爭的程式設計代理，GitHub Copilot 是 VS Code 中的程式設計代理之一。"
     },
     "cmp:vs-code:row:git.note": {
       "h": "51b9ee65652c",
@@ -757,8 +757,8 @@
       "t": "VS Code、VS Code (OSS) 和 Zed 都能在整個專案中重新命名符號，或將一段程式碼轉換成函式。可用選項依語言而異。在 Cursor 中，Red Hat 的免費 Java 擴充功能可為 Java 提供這些功能。"
     },
     "cmp:vs-code:row:compare.note": {
-      "h": "69881622e74c",
-      "t": "VS Code、VS Code (OSS) 和 Zed 都能讓您選取兩個檔案並檢視差異。在 Cursor 中，免費的 Partial Diff 擴充功能可提供這項功能。"
+      "h": "6770c4e57e2a",
+      "t": "VS Code、VS Code (OSS) 和 Zed 都能讓您選取兩個檔案並檢視差異。在 Cursor 中，請使用內建的 Compare Active File With… 命令。"
     },
     "cmp:vs-code:row:extensions.note": {
       "h": "decfbe0317ea",
@@ -813,8 +813,8 @@
       "t": "Zed 內建即時協作功能。在 VS Code 中，協作者可使用 Microsoft 的免費 Live Share 擴充功能。Coder 的 VS Code (OSS) 指南說明如何設定 code-server 以使用 CodeTogether。免費工作階段最長可達一小時。Cursor 可使用 Open Collaboration Tools，其公開伺服器適用於試用和開放原始碼專案。"
     },
     "cmp:vs-code:row:vim.note": {
-      "h": "0c08a4954d4d",
-      "t": "Zed 內建 Vim 模式。VS Code 有免費擴充功能。Open VSX 上有 Vim，；VS Code (OSS) 和 Cursor 也都從 Open VSX 安裝它。"
+      "h": "98b937b0a6df",
+      "t": "Zed 內建 Vim 模式。VS Code 有免費擴充功能。Open VSX 上有 Vim，VS Code (OSS) 和 Cursor 也都從 Open VSX 安裝它。"
     },
     "cmp:vs-code:row:local-models.note": {
       "h": "0eaadfc80b69",

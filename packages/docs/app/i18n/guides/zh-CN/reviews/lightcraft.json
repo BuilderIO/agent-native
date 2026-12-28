@@ -121,8 +121,8 @@
       "t": "**Lightroom Classic 导出 20 张 raw 照片所用时间约为 darktable 的一半。** RawTherapee 明显更慢，LightCraft 即使有制作方正式版没有的崩溃修复，也要花好几分钟。\n\n打开新文件夹时，darktable 和 RawTherapee 几乎是瞬间完成，darktable 提亮一批照片最快。"
     },
     "rev:lightcraft:method[0][0]": {
-      "h": "9993270f0adf",
-      "t": "我们使用了网页版和 Mac 版应用，版本为 0.22.0 和 0.23.0。由于我们在网页端只检查了部分功能，功能评分对应桌面端应用。桌面端目录支持信息来自文档。在 Mac 上，LightCraft 0.23.0 对一张 PNG 应用了一份人工合成的 XMP 预设，曝光升至 +0.50、对比度升至 +25，Reset 恢复了原始设置。在另一项测试中，我们通过 File > Import Profiles & Presets 打开了一份手写的 .lrtemplate 文件；在 Amount 100 时，该预设将 Exposure 设为 −0.75、Contrast 设为 −20。预设配置文件的限制适用于 0.23.0。"
+      "h": "c013dbbc61ce",
+      "t": "我们使用了网页版和 Mac 版应用，版本为 0.22.0 和 0.23.0。在此处安装的版本因导入 Lightroom Classic 目录未得分。桌面端目录支持信息来自文档。在 Mac 上，LightCraft 0.23.0 对一张 PNG 应用了一份人工合成的 XMP 预设，曝光升至 +0.50、对比度升至 +25，Reset 恢复了原始设置。在另一项测试中，我们通过 File > Import Profiles & Presets 打开了一份手写的 .lrtemplate 文件；在 Amount 100 时，该预设将 Exposure 设为 −0.75、Contrast 设为 −20。预设配置文件的限制适用于 0.23.0。"
     },
     "rev:lightcraft:method[1][0]": {
       "h": "0e307fce8693",

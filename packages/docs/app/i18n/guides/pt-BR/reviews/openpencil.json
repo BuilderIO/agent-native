@@ -137,8 +137,8 @@
       "t": "o guia MCP do Figma"
     },
     "rev:openpencil:method[5][4]": {
-      "h": "ba60e179e74d",
-      "t": ". O servidor local do OpenPencil precisa do app para desktop ou de uma configuração de desenvolvimento. Ele não funciona nas instalações da edição web Get. Não executamos nenhum dos dois servidores."
+      "h": "d1519553c20f",
+      "t": ". O servidor local do OpenPencil precisa do app para desktop ou de uma configuração de desenvolvimento. Ele não roda na versão que você instala aqui. Não executamos nenhum dos dois servidores."
     },
     "rev:openpencil:method[6][0]": {
       "h": "35d0bddfe9ac",

@@ -41,8 +41,8 @@
       "t": "Funktionen: Kann Open WebUI ChatGPT ersetzen?"
     },
     "rev:open-webui:tradeoff": {
-      "h": "10ede918192d",
-      "t": "ChatGPT bietet Websuche und Bildgenerierung direkt an. Bei Open WebUI müssen Sie beides selbst einrichten. **Die Funktionstabelle bezieht sich auf die vollständige Version von Open WebUI**; bei der Version, die Get installiert, fehlt die Dokumentensuche."
+      "h": "77128ea2c3db",
+      "t": "ChatGPT bietet Websuche und Bildgenerierung. Bei Open WebUI richten Sie beides selbst ein. **Die Version, die Sie hier installieren, lässt die Dokumentensuche weg.**"
     },
     "rev:open-webui:takeaway": {
       "h": "266498d576de",

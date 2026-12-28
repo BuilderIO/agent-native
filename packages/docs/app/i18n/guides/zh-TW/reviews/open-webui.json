@@ -41,8 +41,8 @@
       "t": "功能：Open WebUI 能取代 ChatGPT 嗎？"
     },
     "rev:open-webui:tradeoff": {
-      "h": "10ede918192d",
-      "t": "ChatGPT 內建網頁搜尋和圖片生成，Open WebUI 則需要您自行設定這兩項功能。**功能表列出 Open WebUI 完整版的所有功能**；透過 Get 安裝的版本不包含文件搜尋。"
+      "h": "77128ea2c3db",
+      "t": "ChatGPT 內建網頁搜尋和圖片生成。在 Open WebUI 中，您需要自行設定這兩項功能。**您在此安裝的版本不包含文件搜尋。**"
     },
     "rev:open-webui:takeaway": {
       "h": "266498d576de",

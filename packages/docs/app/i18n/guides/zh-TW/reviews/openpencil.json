@@ -137,8 +137,8 @@
       "t": "Figma 的 MCP 指南"
     },
     "rev:openpencil:method[5][4]": {
-      "h": "ba60e179e74d",
-      "t": ". OpenPencil 的本機伺服器需要桌面應用程式或開發環境。它無法在網頁版 Get 安裝項目中執行。我們沒有啟動任何一個伺服器。"
+      "h": "d1519553c20f",
+      "t": ". OpenPencil 的本機伺服器需要桌面應用程式或開發環境。它無法在您在此安裝的版本中執行。我們沒有啟動任何一個伺服器。"
     },
     "rev:openpencil:method[6][0]": {
       "h": "35d0bddfe9ac",

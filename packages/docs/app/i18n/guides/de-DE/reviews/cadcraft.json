@@ -37,8 +37,8 @@
       "t": "Funktionen"
     },
     "rev:cadcraft:tradeoff": {
-      "h": "610cc8f57ce3",
-      "t": "**Behalten Sie AutoCAD, wenn Sie Pläne über mehrere Zeichnungen hinweg verwalten.** CADCraft unterstützt maßstabsgetreue Ansichten auf einzelnen Plänen, bietet aber weder den Sheet Set Manager von AutoCAD noch eTransmit zum Sammeln verknüpfter Dateien.\n\nDie Bewertungen für DWG, verknüpfte Tabellen und verknüpfte Zeichnungen berücksichtigen CADCrafts Desktop-App. Die App hier kann keine verknüpften Zeichnungen einfügen."
+      "h": "15717c1f52c7",
+      "t": "**Behalten Sie AutoCAD, wenn Sie Pläne über mehrere Zeichnungen hinweg verwalten.** CADCraft unterstützt maßstabsgetreue Ansichten auf einzelnen Plänen, bietet aber weder den Sheet Set Manager von AutoCAD noch eTransmit zum Sammeln verknüpfter Dateien.\n\nDie Version, die Sie hier installieren, kann keine DWG-Dateien öffnen oder verknüpfte Zeichnungen anhängen. CADCrafts eigene Desktop-App unterstützt beides, aber das Speichern einer DWG kann Objekte verwerfen."
     },
     "rev:cadcraft:takeaway": {
       "h": "4ffe39f6dc97",

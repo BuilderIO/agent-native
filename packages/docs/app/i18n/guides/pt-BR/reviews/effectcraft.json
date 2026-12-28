@@ -5,8 +5,8 @@
       "t": "Avaliação do EffectCraft: uma alternativa gratuita ao After Effects em 2027"
     },
     "rev:effectcraft:edition": {
-      "h": "8ee482a9aadc",
-      "t": "Dezembro de 2026 · Testamos arquivos de projeto e exportações na edição web 0.26.0, instalada pelo Get, e fizemos mais exportações com a ferramenta de linha de comando para Mac 0.27.0"
+      "h": "d1f9475c3c70",
+      "t": "Dezembro de 2026 · Testamos arquivos de projeto e exportações na versão que você instala aqui (0.26.0 para a web), e fizemos mais exportações com a ferramenta de linha de comando para Mac 0.27.0"
     },
     "rev:effectcraft:choice": {
       "h": "ed08e203c1cf",
@@ -65,12 +65,12 @@
       "t": "**Você pode usá-lo quando o After Effects não é uma opção.** Ele abre no navegador e funciona no Linux, embora uma pessoa no Linux tenha precisado esperar a cada arraste. Outra pessoa recorreu a ele porque sua versão do macOS é antiga demais para a versão mais recente do After Effects."
     },
     "rev:effectcraft:v.good[2]": {
-      "h": "76bb61878aec",
-      "t": "**Um título pode manter seu fundo transparente.** Exportações ProRes 4444 pela linha de comando podem permanecer transparentes sobre outro clipe, embora não tenhamos testado isso na edição que o Get instala."
+      "h": "d525a7331859",
+      "t": "**Um título pode manter seu fundo transparente.** Exportações ProRes 4444 pela linha de comando podem permanecer transparentes sobre outro clipe, embora não tenhamos testado isso na versão que você instala aqui."
     },
     "rev:effectcraft:v.bad[0]": {
-      "h": "fc09fcd6b6dc",
-      "t": "**A exportação para MP4 falhou.** A exportação em H.264 falhou todas as vezes que tentamos na edição que o Get instala; ProRes funcionou, embora crie arquivos muito maiores."
+      "h": "c8a63ee32250",
+      "t": "**A exportação para MP4 falhou.** A exportação em H.264 falhou todas as vezes que tentamos na versão que você instala aqui; ProRes funcionou, embora crie arquivos muito maiores."
     },
     "rev:effectcraft:v.bad[1]": {
       "h": "a0649cde7dc2",
@@ -345,8 +345,8 @@
       "t": "O EffectCraft funciona no navegador?"
     },
     "rev:effectcraft:qa[1][1]": {
-      "h": "7123e8b8105d",
-      "t": "**Sim. A edição do navegador é a que o Get instala.** A exportação para MP4 em H.264 falhou todas as vezes que tentamos lá, enquanto ProRes funcionou."
+      "h": "0d27e0187421",
+      "t": "**Sim. A edição do navegador é a que você instala aqui.** A exportação para MP4 em H.264 falhou todas as vezes que tentamos lá, enquanto ProRes funcionou."
     },
     "rev:effectcraft:qa[1][2]": {
       "h": "0b40b9281ccb",
@@ -405,8 +405,8 @@
       "t": "O EffectCraft inclui um removedor de fundo verde."
     },
     "rev:effectcraft:note:mp4": {
-      "h": "0744239f19e8",
-      "t": "A exportação MP4 em H.264 falhou todas as vezes que tentamos na edição que o Get instala."
+      "h": "b99497eaf9b1",
+      "t": "A exportação MP4 em H.264 falhou todas as vezes que tentamos na versão que você instala aqui."
     },
     "rev:effectcraft:note:mattes": {
       "h": "6509470e55db",
@@ -513,8 +513,8 @@
       "t": "**O OpenVoice gravou uma fala em três segundos, mas sua voz oscilou em frases longas.** Nos nossos testes, frases curtas soaram naturais, enquanto frases com várias orações desenvolveram um zumbido metálico."
     },
     "rev:effectcraft:story:title-over-video.b[2].t[0]": {
-      "h": "ab5ba9efe2f5",
-      "t": "O vídeo por baixo aparecia através de uma barra translúcida no nosso título. Exportamos pela linha de comando e combinamos os clipes no FFmpeg. Não tentamos isso na edição que você instala com Get."
+      "h": "fec491ba3b2f",
+      "t": "O vídeo por baixo aparecia através de uma barra translúcida no nosso título. Exportamos pela linha de comando e combinamos os clipes no FFmpeg. Não tentamos isso na versão que você instala aqui."
     },
     "rev:effectcraft:story:title-over-video.clip.alt": {
       "h": "03702415ce75",

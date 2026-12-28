@@ -68,18 +68,6 @@
       "h": "3db52bb62ca8",
       "t": "**Organisez une thèse par chapitre.** WordCraft crée une table des matières à partir des titres et indique prendre en charge les citations Zotero."
     },
-    "rev:wordcraft:v.bad[0]": {
-      "h": "de736bcb675c",
-      "t": "**Enregistrez une copie avant de recharger.** Dans WordCraft 0.21.0 sur le web, AutoSave était désactivé. Nous avons accepté l’avertissement du navigateur et perdu notre modification non enregistrée. Il n’y a pas d’historique des versions pour revenir en arrière."
-    },
-    "rev:wordcraft:v.bad[1]": {
-      "h": "1f840cd584dc",
-      "t": "**L’outil est conçu pour une seule personne à la fois.** Gardez Word si vous devez modifier des documents à plusieurs ou exécuter des macros Word."
-    },
-    "rev:wordcraft:v.bad[2]": {
-      "h": "234b618dbc1b",
-      "t": "**Les numéros de page peuvent différer de ceux de Word.** De longs tableaux ont étiré un budget de plusieurs pages."
-    },
     "rev:wordcraft:win.alt": {
       "h": "334940d2daa0",
       "t": "Un rapport sur Yosemite dans WordCraft, avec l’onglet Design ouvert et une photo de vallée au-dessus du titre"
@@ -133,8 +121,8 @@
       "t": "**LibreOffice Writer a ouvert et enregistré les longs documents illustrés le plus rapidement, tandis que WordCraft a remplacé le texte dans tout un brouillon le plus vite.** Cette modification a pris plus de cinq minutes dans ONLYOFFICE et seulement quelques secondes dans Word et les deux autres éditeurs."
     },
     "rev:wordcraft:method[0][0]": {
-      "h": "eb76e9061213",
-      "t": "La note de WordCraft pour les Fonctionnalités est passée de B à C, car l’exportation PDF et la comparaison de deux brouillons sont désormais considérées comme partiellement disponibles. L’exportation PDF a fonctionné sur un document court dans l’application Mac, mais la version web ne nous a fourni aucun fichier. La comparaison de deux brouillons nécessite l’application de bureau WordCraft. Lors d’une vérification distincte, nous avons exécuté WordCraft web 0.21.0 en local dans Chrome sur Mac. Nous avons saisi un mot dans un nouveau document et rechargé sans enregistrer. Après avoir confirmé l’avertissement, WordCraft est revenu à l’écran d’accueil sans fichiers récents ni invite de récupération."
+      "h": "1c78a435c037",
+      "t": "La version que vous installez ici n’a obtenu aucun point pour l’exportation PDF ou la comparaison de deux brouillons. L’exportation PDF a fonctionné sur un document court dans l’application Mac, mais la version web ne nous a fourni aucun fichier. La comparaison de deux brouillons nécessite l’application de bureau WordCraft. Lors d’une vérification distincte, nous avons exécuté WordCraft web 0.21.0 en local dans Chrome sur Mac. Nous avons saisi un mot dans un nouveau document et rechargé sans enregistrer. Après avoir confirmé l’avertissement, WordCraft est revenu à l’écran d’accueil sans fichiers récents ni invite de récupération."
     },
     "rev:wordcraft:method[1][0]": {
       "h": "240adf17ba04",
@@ -771,6 +759,22 @@
     "rev:wordcraft:quickTake": {
       "h": "016a3d1f4058",
       "t": "Utilisez **WordCraft** pour des brouillons en solo. Enregistrez avant de recharger l’édition web, car il n’y a aucun historique de versions vers lequel revenir."
+    },
+    "rev:wordcraft:v.bad[3]": {
+      "h": "234b618dbc1b",
+      "t": "**Les numéros de page peuvent différer de ceux de Word.** De longs tableaux ont étiré un budget de plusieurs pages."
+    },
+    "rev:wordcraft:v.bad[2]": {
+      "h": "1f840cd584dc",
+      "t": "**L’outil est conçu pour une seule personne à la fois.** Gardez Word si vous devez modifier des documents à plusieurs ou exécuter des macros Word."
+    },
+    "rev:wordcraft:v.bad[1]": {
+      "h": "de736bcb675c",
+      "t": "**Enregistrez une copie avant de recharger.** Dans WordCraft 0.21.0 sur le web, AutoSave était désactivé. Nous avons accepté l’avertissement du navigateur et perdu notre modification non enregistrée. Il n’y a pas d’historique des versions pour revenir en arrière."
+    },
+    "rev:wordcraft:v.bad[0]": {
+      "h": "92367355e9c2",
+      "t": "**L’exportation PDF ne nous a fourni aucun fichier dans la version que vous installez ici.** Elle a fonctionné sur un document court dans l’application Mac de WordCraft. La comparaison de deux brouillons nécessite également l’application de bureau."
     }
   }
 }

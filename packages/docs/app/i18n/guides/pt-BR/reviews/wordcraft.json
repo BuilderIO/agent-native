@@ -68,18 +68,6 @@
       "h": "3db52bb62ca8",
       "t": "**Organize uma tese por capítulo.** O WordCraft cria um sumário a partir dos títulos e informa que aceita citações do Zotero."
     },
-    "rev:wordcraft:v.bad[0]": {
-      "h": "de736bcb675c",
-      "t": "**Salve uma cópia antes de recarregar.** No WordCraft 0.21.0 na web, o AutoSave estava desligado. Aceitamos o aviso do navegador e perdemos nossa edição não salva. Não há histórico de versões para recorrer."
-    },
-    "rev:wordcraft:v.bad[1]": {
-      "h": "1f840cd584dc",
-      "t": "**É para uma pessoa escrever por vez.** Continue usando o Word se precisar editar em conjunto ou executar macros do Word."
-    },
-    "rev:wordcraft:v.bad[2]": {
-      "h": "234b618dbc1b",
-      "t": "**Números de página podem diferir dos do Word.** Tabelas longas ampliaram um orçamento em várias páginas."
-    },
     "rev:wordcraft:win.alt": {
       "h": "334940d2daa0",
       "t": "Um relatório sobre Yosemite no WordCraft, com a guia Design aberta e uma foto de um vale acima do título"
@@ -133,8 +121,8 @@
       "t": "**O LibreOffice Writer abriu e salvou documentos longos com ilustrações mais rápido, enquanto o WordCraft foi o mais rápido para substituir texto em todo o rascunho.** Essa edição levou mais de cinco minutos no ONLYOFFICE e apenas alguns segundos no Word e nos outros dois editores."
     },
     "rev:wordcraft:method[0][0]": {
-      "h": "eb76e9061213",
-      "t": "A nota de Recursos do WordCraft caiu de B para C porque a exportação para PDF e a comparação entre duas versões agora contam como parcialmente disponíveis. A exportação para PDF funcionou com um documento curto no aplicativo para Mac, mas a versão web não gerou nenhum arquivo. Para comparar duas versões, é preciso usar o aplicativo do WordCraft para desktop. Em uma verificação separada, executamos o WordCraft web 0.21.0 localmente no Chrome em um Mac. Digitamos uma palavra em um novo documento e recarregamos sem salvar. Depois que confirmamos o aviso, o WordCraft voltou à tela inicial sem arquivos recentes nem aviso de recuperação."
+      "h": "1c78a435c037",
+      "t": "A versão que você instala aqui não ganhou pontos por exportação para PDF ou comparação de dois rascunhos. A exportação para PDF funcionou com um documento curto no aplicativo para Mac, mas a versão web não gerou nenhum arquivo. Para comparar duas versões, é preciso usar o aplicativo do WordCraft para desktop. Em uma verificação separada, executamos o WordCraft web 0.21.0 localmente no Chrome em um Mac. Digitamos uma palavra em um novo documento e recarregamos sem salvar. Depois que confirmamos o aviso, o WordCraft voltou à tela inicial sem arquivos recentes nem aviso de recuperação."
     },
     "rev:wordcraft:method[1][0]": {
       "h": "240adf17ba04",
@@ -771,6 +759,22 @@
     "rev:wordcraft:quickTake": {
       "h": "016a3d1f4058",
       "t": "Use o **WordCraft** para rascunhos solo. Salve antes de recarregar a edição web porque não há histórico de versões ao qual voltar."
+    },
+    "rev:wordcraft:v.bad[3]": {
+      "h": "234b618dbc1b",
+      "t": "**Números de página podem diferir dos do Word.** Tabelas longas ampliaram um orçamento em várias páginas."
+    },
+    "rev:wordcraft:v.bad[2]": {
+      "h": "1f840cd584dc",
+      "t": "**É para uma pessoa escrever por vez.** Continue usando o Word se precisar editar em conjunto ou executar macros do Word."
+    },
+    "rev:wordcraft:v.bad[1]": {
+      "h": "de736bcb675c",
+      "t": "**Salve uma cópia antes de recarregar.** No WordCraft 0.21.0 na web, o AutoSave estava desligado. Aceitamos o aviso do navegador e perdemos nossa edição não salva. Não há histórico de versões para recorrer."
+    },
+    "rev:wordcraft:v.bad[0]": {
+      "h": "92367355e9c2",
+      "t": "**A exportação para PDF não gerou nenhum arquivo na versão que você instala aqui.** Ela funcionou em um documento curto no app para Mac do WordCraft. A comparação de dois rascunhos também exige o app de desktop."
     }
   }
 }

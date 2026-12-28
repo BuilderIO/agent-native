@@ -149,8 +149,8 @@
       "t": "AutoCAD 是自身格式的基準，因此相容性顯示為「原生格式」。整體評分不計入這一項。"
     },
     "rev:qcad:method[13][0]": {
-      "h": "d39937f04d71",
-      "t": "功能評分將 QCAD Community 與 AutoCAD 的專業工具比較，並讓每個項目占相同比重。有五個項目各得半分，因為 QCAD 將這些功能列在 Professional 版中：DWG 檔案、沿路徑複製、尺寸樣式、圖紙視埠和連結圖面。"
+      "h": "5125f6350de4",
+      "t": "功能評分將 QCAD Community 與 AutoCAD 的專業工具比較，並讓每個項目占相同比重。有五項功能需要 QCAD Professional，在 Community 中不得分：DWG 檔案、沿路徑複製、尺寸樣式、圖紙視埠和連結圖面。"
     },
     "rev:qcad:compat.heading": {
       "h": "badbf9f61a15",

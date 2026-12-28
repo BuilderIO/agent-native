@@ -41,8 +41,8 @@
       "t": "**A montagem de vocais é uma limitação evidente.** O Ableton Live permite criar um vocal com os melhores trechos de várias gravações, enquanto o openDAW coloca cada gravação em uma faixa própria e deixa a montagem por sua conta."
     },
     "rev:opendaw:takeaway": {
-      "h": "8d6f05e22794",
-      "t": "**Escolha o openDAW para criar batidas e arranjos com os instrumentos dele**, especialmente se você está começando e não tem plug-ins.\n\nA maioria das pessoas deve usar o site do openDAW. A edição que você instala com Get precisa de ferramentas de desenvolvimento e não grava com microfone nem teclado MIDI.\n\n**Continue com o Ableton Live se você depende de plug-ins VST ou monta uma faixa vocal com várias tomadas.**"
+      "h": "4cb16374b801",
+      "t": "**Escolha o openDAW para criar batidas e arranjos com os instrumentos dele**, especialmente se você está começando e não tem plug-ins.\n\nA maioria das pessoas deve usar o site do openDAW. A versão que você instala aqui precisa de ferramentas de desenvolvimento e não grava com microfone nem teclado MIDI.\n\n**Continue com o Ableton Live se você depende de plug-ins VST ou monta uma faixa vocal com várias tomadas.**"
     },
     "rev:opendaw:desc": {
       "h": "6dbc07571d1e",
@@ -69,8 +69,8 @@
       "t": "**Seus plugins VST não vão carregar.** O openDAW usa plugins WebCLAP no navegador. Por isso, exporte essas partes do Live como áudio ou escolha novos sons."
     },
     "rev:opendaw:v.bad[1]": {
-      "h": "5ef4c7270874",
-      "t": "**Só é possível gravar no site.** A edição que você instala com Get não capta o som de um microfone nem de um teclado MIDI."
+      "h": "443b57ad14f6",
+      "t": "**Só é possível gravar no site.** A versão que você instala aqui não capta o som de um microfone nem de um teclado MIDI."
     },
     "rev:opendaw:v.bad[2]": {
       "h": "339d83bae346",
@@ -189,16 +189,16 @@
       "t": "Como levo uma música para outro computador?"
     },
     "rev:opendaw:story:saving.b[0].t[0]": {
-      "h": "89ffd94040e3",
-      "t": "**Salve como um pacote de projeto (.odb).** As notas continuam editáveis, e você pode fazer isso no site ou na edição que instala com Get."
+      "h": "827f5f7b6a29",
+      "t": "**Salve como um pacote de projeto (.odb).** As notas continuam editáveis, e você pode fazer isso no site ou na versão que você instala aqui."
     },
     "rev:opendaw:story:saving.b[1].t[0]": {
       "h": "23cf48daf4e8",
       "t": "Em um segundo Mac, abrimos o pacote em um perfil de navegador novo no site openDAW. **Todas as 16 faixas de áudio foram reproduzidas, e a exportação estéreo em WAV correspondeu ao arquivo do primeiro Mac byte por byte.**"
     },
     "rev:opendaw:story:saving.b[2].t[0]": {
-      "h": "3baa23d3aad9",
-      "t": "O site e a edição que você instala com o Get mantêm bibliotecas separadas. Ainda não tentamos mover um pacote entre eles."
+      "h": "94f8609bc990",
+      "t": "O site e a versão que você instala aqui mantêm bibliotecas separadas. Ainda não tentamos mover um pacote entre eles."
     },
     "rev:opendaw:story:vst-instruments.heading": {
       "h": "f4e97b8afc2d",
@@ -241,8 +241,8 @@
       "t": "O openDAW pode usar meu teclado MIDI ou microfone?"
     },
     "rev:opendaw:qa[1][1]": {
-      "h": "5962635970e4",
-      "t": "**Só no site do openDAW**, que pode usar os dois. A edição que você instala com Get bloqueia esses recursos."
+      "h": "b9cfea804f56",
+      "t": "**Só no site do openDAW**, que pode usar os dois. A versão que você instala aqui bloqueia esses recursos."
     },
     "rev:opendaw:qa[1][2]": {
       "h": "e6e02cb6eae6",
@@ -253,8 +253,8 @@
       "t": "O openDAW funciona sem internet?"
     },
     "rev:opendaw:qa[2][1]": {
-      "h": "be772256ef87",
-      "t": "**Sim, na edição que você instala com Get.** Ela roda no seu computador, com os instrumentos do openDAW e seus próprios arquivos de áudio, mas não inclui amostras online nem serviços em nuvem.\n\nUma pessoa que experimentou o site sem conexão viu uma página em branco."
+      "h": "bd0ee4b4d380",
+      "t": "**Sim, na versão que você instala aqui.** Ela roda no seu computador, com os instrumentos do openDAW e seus próprios arquivos de áudio, mas não inclui amostras online nem serviços em nuvem.\n\nUma pessoa que experimentou o site sem conexão viu uma página em branco."
     },
     "rev:opendaw:qa[2][2]": {
       "h": "8c1086039d84",
@@ -265,8 +265,8 @@
       "t": "Duas pessoas podem trabalhar na mesma música no openDAW?"
     },
     "rev:opendaw:qa[3][1]": {
-      "h": "c9465026f838",
-      "t": "**Sim, no site do openDAW**, no recurso chamado sala ao vivo. A edição que você instala com Get não oferece esse recurso."
+      "h": "c026896ed5a5",
+      "t": "**Sim, no site do openDAW**, no recurso chamado sala ao vivo. A versão que você instala aqui não oferece esse recurso."
     },
     "rev:opendaw:qa[3][2]": {
       "h": "79197496a540",

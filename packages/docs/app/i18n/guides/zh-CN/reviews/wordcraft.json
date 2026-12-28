@@ -68,18 +68,6 @@
       "h": "3db52bb62ca8",
       "t": "**按章节整理论文。** WordCraft 会根据标题生成目录，并列出对 Zotero 引文的支持。"
     },
-    "rev:wordcraft:v.bad[0]": {
-      "h": "de736bcb675c",
-      "t": "**重新加载前请先保存一份副本。** 在网页版 WordCraft 0.21.0 中，AutoSave 处于关闭状态。我们接受了浏览器警告，结果丢失了未保存的编辑。没有版本历史可供恢复。"
-    },
-    "rev:wordcraft:v.bad[1]": {
-      "h": "1f840cd584dc",
-      "t": "**它一次只适合一位作者使用。**如果你需要协同编辑或运行 Word 宏，请继续使用 Word。"
-    },
-    "rev:wordcraft:v.bad[2]": {
-      "h": "234b618dbc1b",
-      "t": "**页码可能与 Word 不同。** 长表格让一份预算多了好几页。"
-    },
     "rev:wordcraft:win.alt": {
       "h": "334940d2daa0",
       "t": "WordCraft 中一份关于 Yosemite 的报告，打开了 Design 选项卡，标题上方有一张山谷照片"
@@ -133,8 +121,8 @@
       "t": "**打开和保存带插图的长文档时，LibreOffice Writer 最快；通篇替换草稿中的文字时，WordCraft 最快。**在 ONLYOFFICE 中，这项编辑耗时超过五分钟；在 Word 和另外两个编辑器中只需几秒。"
     },
     "rev:wordcraft:method[0][0]": {
-      "h": "eb76e9061213",
-      "t": "WordCraft 的功能评级从 B 降到了 C，因为 PDF 导出和比较两份草稿现在都按部分支持计算。在 Mac 应用中，短文档可以导出 PDF，但网页版没有生成文件。比较两份草稿需要使用 WordCraft 桌面应用。 在另一项检查中，我们在 Mac 的 Chrome 上本地运行了 WordCraft web 0.21.0。我们在新文档中输入了一个词，并在未保存的情况下重新加载。确认警告后，WordCraft 返回了开始界面，没有最近文件列表，也没有恢复提示。"
+      "h": "1c78a435c037",
+      "t": "在此处安装的版本在 PDF 导出和比较两份草稿功能上未得分。在 Mac 应用中，短文档可以导出 PDF，但网页版没有生成文件。比较两份草稿需要使用 WordCraft 桌面应用。 在另一项检查中，我们在 Mac 的 Chrome 上本地运行了 WordCraft web 0.21.0。我们在新文档中输入了一个词，并在未保存的情况下重新加载。确认警告后，WordCraft 返回了开始界面，没有最近文件列表，也没有恢复提示。"
     },
     "rev:wordcraft:method[1][0]": {
       "h": "240adf17ba04",
@@ -771,6 +759,22 @@
     "rev:wordcraft:quickTake": {
       "h": "016a3d1f4058",
       "t": "单独草稿请使用 **WordCraft**。重新加载网页版前请先保存，因为没有版本历史可以退回去。"
+    },
+    "rev:wordcraft:v.bad[3]": {
+      "h": "234b618dbc1b",
+      "t": "**页码可能与 Word 不同。** 长表格让一份预算多了好几页。"
+    },
+    "rev:wordcraft:v.bad[2]": {
+      "h": "1f840cd584dc",
+      "t": "**它一次只适合一位作者使用。**如果你需要协同编辑或运行 Word 宏，请继续使用 Word。"
+    },
+    "rev:wordcraft:v.bad[1]": {
+      "h": "de736bcb675c",
+      "t": "**重新加载前请先保存一份副本。** 在网页版 WordCraft 0.21.0 中，AutoSave 处于关闭状态。我们接受了浏览器警告，结果丢失了未保存的编辑。没有版本历史可供恢复。"
+    },
+    "rev:wordcraft:v.bad[0]": {
+      "h": "92367355e9c2",
+      "t": "**在此处安装的版本中，PDF 导出没有生成文件。** 在 WordCraft 的 Mac 应用中，短文档可以成功导出。比较两份草稿同样需要桌面应用。"
     }
   }
 }

@@ -105,8 +105,8 @@
       "t": "コマンドラインツールでは、ONLYOFFICE と WordCraft は22件中18件、LibreOffice Writer は15件、GenOffice Docs は完了した21件中18件でページ数が維持されました。ONLYOFFICE の残り4件の PDF はそれぞれ1ページずつ異なり、そのうち3件では単語の半分以上が別のページに移りました。"
     },
     "rev:onlyoffice:method[1][0]": {
-      "h": "f8c976e3bc54",
-      "t": "元の位置から約2 mm 以内に単語の95%以上が残ったファイルは、WordCraft で13件、ONLYOFFICE で7件でした。Mac と WordCraft 0.21.0 を使いました。Web 版の Get installs とは別のものです。"
+      "h": "3bf8164b8825",
+      "t": "元の位置から約2 mm 以内に単語の95%以上が残ったファイルは、WordCraft で13件、ONLYOFFICE で7件でした。Mac と WordCraft 0.21.0 を使いました。ここでインストールするバージョンとは別のものです。"
     },
     "rev:onlyoffice:method[2][0]": {
       "h": "69a87232bc7d",

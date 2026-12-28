@@ -41,8 +41,8 @@
       "t": "功能：Open WebUI 能取代 ChatGPT 吗？"
     },
     "rev:open-webui:tradeoff": {
-      "h": "10ede918192d",
-      "t": "ChatGPT 开箱即用地提供网页搜索和图像生成，而 Open WebUI 需要您自行配置这两项功能。**功能表展示的是 Open WebUI 的完整版本**；通过 Get 安装的版本不包含文档搜索。"
+      "h": "77128ea2c3db",
+      "t": "ChatGPT 提供网页搜索和图像生成。在 Open WebUI 中，这两项都需要您自行设置。**在此处安装的版本不包含文档搜索。**"
     },
     "rev:open-webui:takeaway": {
       "h": "266498d576de",

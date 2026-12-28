@@ -105,8 +105,8 @@
       "t": "**Zed a été beaucoup plus rapide sur les trois tâches avec de gros fichiers.** VS Code arrive deuxième, suivi de Cursor. VS Code (OSS) a été le plus lent des quatre."
     },
     "rev:code-server:method[0][0]": {
-      "h": "cd1835e156f5",
-      "t": "Nous avons vérifié les fonctionnalités de la version que vous installez ici. Les fonctionnalités indiquées comme inconnues peuvent tout de même fonctionner. Nous avons copié settings.json et keybindings.json créés pour le test dans code-server 4.150.0 auto-hébergé sur Mac. Avant et après le redémarrage du serveur, nous avons vérifié le thème, les numéros de ligne relatifs et le retour à la ligne automatique, puis utilisé Alt+Shift+U et vérifié le texte enregistré. Nous n’avons pas essayé ce transfert dans la version installée par Get."
+      "h": "40c589c021fe",
+      "t": "Nous avons vérifié les fonctionnalités de la version que vous installez ici. Nous avons copié settings.json et keybindings.json créés pour le test dans code-server 4.150.0 auto-hébergé sur Mac. Avant et après le redémarrage du serveur, nous avons vérifié le thème, les numéros de ligne relatifs et le retour à la ligne automatique, puis utilisé Alt+Shift+U et vérifié le texte enregistré. Nous n’avons pas essayé ce transfert dans la version que vous installez ici."
     },
     "rev:code-server:method[1][0]": {
       "h": "86cd4ebc3157",

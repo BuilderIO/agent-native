@@ -101,8 +101,8 @@
       "t": "O Homebrew lista uma nova versão do Excel para Mac em cada um dos 12 meses que verificamos."
     },
     "rev:univer:method[4][0]": {
-      "h": "e76a1ad53945",
-      "t": "Consultamos a lista de recursos, os preços e a documentação do Univer, tanto da edição de código aberto quanto das ferramentas pagas. Os detalhes do Quick pivot vêm das notas do mod, o problema no celular vem de um relatório público de erro e o funcionamento do salvamento na versão Agent-Native vem da página do produto. Um script usou a versão gratuita do Univer Sheets, 1.6.3, em um navegador. Em uma lista fictícia de 24 vendas, inseriu nove fórmulas, classificou a lista e excluiu linhas filtradas. Abriu um comentário e digitou um rascunho, mas não o publicou. Também alterou um número em uma cotação de exemplo em uma página da web que criamos. Não testamos a versão paga nem planilhas grandes. Na versão Agent-Native, testamos formatos de data e moeda, uma cor de preenchimento e uma borda em 24 de dezembro. Montamos o Univer Sheets 1.6.3 com os pacotes gratuitos do fabricante e abrimos todos os menus. Nada ali abre ou salva um arquivo do Excel. Conferimos os menus duas vezes, incluindo as quatro setas que deixamos passar na primeira vez. Não testamos atalhos de teclado, painéis laterais nem arrastar um arquivo para a planilha. A versão instalada com Get tem mais quatro partes gratuitas. Não testamos arquivos do Excel nessa versão, mas pesquisamos o código publicado pelo fabricante para a mesma versão e não encontramos uma forma de abrir ou salvar arquivos do Excel."
+      "h": "d4bc4cc0e539",
+      "t": "Consultamos a lista de recursos, os preços e a documentação do Univer, tanto da edição de código aberto quanto das ferramentas pagas. Os detalhes do Quick pivot vêm das notas do mod, o problema no celular vem de um relatório público de erro e o funcionamento do salvamento na versão Agent-Native vem da página do produto. Um script usou a versão gratuita do Univer Sheets, 1.6.3, em um navegador. Em uma lista fictícia de 24 vendas, inseriu nove fórmulas, classificou a lista e excluiu linhas filtradas. Abriu um comentário e digitou um rascunho, mas não o publicou. Também alterou um número em uma cotação de exemplo em uma página da web que criamos. Não testamos a versão paga nem planilhas grandes. Na versão Agent-Native, testamos formatos de data e moeda, uma cor de preenchimento e uma borda em 24 de dezembro. Montamos o Univer Sheets 1.6.3 com os pacotes gratuitos do fabricante e abrimos todos os menus. Nada ali abre ou salva um arquivo do Excel. Conferimos os menus duas vezes, incluindo as quatro setas que deixamos passar na primeira vez. Não testamos atalhos de teclado, painéis laterais nem arrastar um arquivo para a planilha. A versão que você instala aqui tem mais quatro partes gratuitas. Não testamos arquivos do Excel nessa versão, mas pesquisamos o código publicado pelo fabricante para a mesma versão e não encontramos uma forma de abrir ou salvar arquivos do Excel."
     },
     "rev:univer:cred[0].text": {
       "h": "ca0584aff9a2",
@@ -551,10 +551,6 @@
     "rev:univer:note:named-ranges": {
       "h": "a5c61d010d00",
       "t": "Em qualquer um dos apps, você pode dar um nome a um intervalo e usar esse nome nas fórmulas."
-    },
-    "rev:univer:method[5][0]": {
-      "h": "d4654af9e80b",
-      "t": "A nota do Univer Sheets em recursos passou de D para C porque agora damos meio ponto aos recursos que o criador vende na versão comercial paga. A versão gratuita não mudou."
     },
     "rev:univer:story:what-costs-extra.b[3].img[0].alt": {
       "h": "42257525eaee",

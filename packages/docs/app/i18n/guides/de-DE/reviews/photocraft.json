@@ -81,8 +81,8 @@
       "t": "**Freisteller und größere Entfernungen erfordern Handarbeit.** Ein kleiner Stern ließ sich sauber entfernen. Beim Entfernen eines Busses blieb jedoch eine unsaubere Stelle zurück, die sich mit dem Kopierstempel ausbessern ließ."
     },
     "rev:photocraft:v.bad[2]": {
-      "h": "136b0e846214",
-      "t": "**Schnelle Striche können in der Mac-App gezackt wirken.** Ein kleiner harter Pinsel hinterließ Ecken in engen Schleifen. Eine schnelle Kurve in der Web-Edition sah glatt aus."
+      "h": "41aa3c389d84",
+      "t": "**Schnelle Striche können in der Mac-App gezackt wirken.** Ein kleiner harter Pinsel hinterließ Ecken in engen Schleifen. Eine schnelle Kurve in der Web-Edition sah glatt aus. In der Version, die Sie hier installieren, änderten die Regler für Pinselgröße und Härte den Strich nicht."
     },
     "rev:photocraft:win.alt": {
       "h": "df83bf45bd30",
@@ -741,8 +741,8 @@
       "t": "mit einem Rahmen"
     },
     "rev:photocraft:story:brush-strokes.b[1].t[0]": {
-      "h": "2f360b4f0e3c",
-      "t": "In der hier verfügbaren Web-Edition sah ein schneller Strich mit der Maus glatt aus. Das Ändern der Pinsel-Einstellungen änderte die Linie nicht, sodass wir dort harte und weiche Pinsel nicht vergleichen konnten."
+      "h": "e1672df8a3cf",
+      "t": "In der Version, die Sie hier installieren, sah ein schneller Strich mit der Maus glatt aus, aber **das Ändern der Pinselgröße oder Härte änderte die Linie nicht**."
     },
     "rev:photocraft:story:brush-strokes.clip.alt": {
       "h": "be818efaafa0",

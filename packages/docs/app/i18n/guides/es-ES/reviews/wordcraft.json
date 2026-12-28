@@ -68,18 +68,6 @@
       "h": "3db52bb62ca8",
       "t": "**Organiza una tesis por capítulos.** WordCraft crea un índice a partir de los títulos y ofrece compatibilidad con las citas de Zotero."
     },
-    "rev:wordcraft:v.bad[0]": {
-      "h": "de736bcb675c",
-      "t": "**Guarda una copia antes de recargar.** En WordCraft 0.21.0 en la web, AutoSave estaba desactivado. Aceptamos la advertencia del navegador y perdimos nuestra edición no guardada. No hay un historial de versiones al que recurrir."
-    },
-    "rev:wordcraft:v.bad[1]": {
-      "h": "1f840cd584dc",
-      "t": "**Es para que escriba una persona cada vez.** Conserva Word si necesitas editar en equipo o ejecutar macros de Word."
-    },
-    "rev:wordcraft:v.bad[2]": {
-      "h": "234b618dbc1b",
-      "t": "**Los números de página pueden diferir de los de Word.** Las tablas largas alargaron un presupuesto varias páginas."
-    },
     "rev:wordcraft:win.alt": {
       "h": "334940d2daa0",
       "t": "Un informe sobre Yosemite en WordCraft, con la pestaña Design abierta y una foto del valle encima del encabezado"
@@ -133,8 +121,8 @@
       "t": "**LibreOffice Writer abrió y guardó documentos largos con ilustraciones más rápido, mientras que WordCraft fue el más rápido al reemplazar texto en todo un borrador.** Esa edición tardó más de cinco minutos en ONLYOFFICE y solo unos segundos en Word y los otros dos editores."
     },
     "rev:wordcraft:method[0][0]": {
-      "h": "eb76e9061213",
-      "t": "La nota de Funciones de WordCraft bajó de B a C porque ahora contamos la exportación a PDF y la comparación de dos borradores como funciones parcialmente disponibles. La exportación a PDF funcionó con un documento corto en la aplicación para Mac, pero la versión web no nos dio ningún archivo. Para comparar dos borradores hace falta la aplicación de escritorio de WordCraft. En una comprobación aparte, ejecutamos WordCraft web 0.21.0 localmente en Chrome en un Mac. Escribimos una palabra en un documento nuevo y recargamos sin guardar. Tras confirmar el aviso, WordCraft volvió a la pantalla de inicio sin archivos recientes ni aviso de recuperación."
+      "h": "1c78a435c037",
+      "t": "La versión que instalas aquí no obtuvo puntos por la exportación a PDF ni por la comparación de dos borradores. La exportación a PDF funcionó con un documento corto en la aplicación para Mac, pero la versión web no nos dio ningún archivo. Para comparar dos borradores hace falta la aplicación de escritorio de WordCraft. En una comprobación aparte, ejecutamos WordCraft web 0.21.0 localmente en Chrome en un Mac. Escribimos una palabra en un documento nuevo y recargamos sin guardar. Tras confirmar el aviso, WordCraft volvió a la pantalla de inicio sin archivos recientes ni aviso de recuperación."
     },
     "rev:wordcraft:method[1][0]": {
       "h": "240adf17ba04",
@@ -771,6 +759,22 @@
     "rev:wordcraft:quickTake": {
       "h": "016a3d1f4058",
       "t": "Usa **WordCraft** para borradores en solitario. Guarda antes de recargar la edición web porque no hay historial de versiones al que recurrir."
+    },
+    "rev:wordcraft:v.bad[3]": {
+      "h": "234b618dbc1b",
+      "t": "**Los números de página pueden diferir de los de Word.** Las tablas largas alargaron un presupuesto varias páginas."
+    },
+    "rev:wordcraft:v.bad[2]": {
+      "h": "1f840cd584dc",
+      "t": "**Es para que escriba una persona cada vez.** Conserva Word si necesitas editar en equipo o ejecutar macros de Word."
+    },
+    "rev:wordcraft:v.bad[1]": {
+      "h": "de736bcb675c",
+      "t": "**Guarda una copia antes de recargar.** En WordCraft 0.21.0 en la web, AutoSave estaba desactivado. Aceptamos la advertencia del navegador y perdimos nuestra edición no guardada. No hay un historial de versiones al que recurrir."
+    },
+    "rev:wordcraft:v.bad[0]": {
+      "h": "92367355e9c2",
+      "t": "**La exportación a PDF no generó ningún archivo en la versión que instalas aquí.** Funcionó en un documento corto en la aplicación para Mac de WordCraft. Comparar dos borradores también requiere la aplicación de escritorio."
     }
   }
 }

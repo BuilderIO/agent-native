@@ -37,8 +37,8 @@
       "t": "Funktionen: Kann OpenClaw Manus ersetzen?"
     },
     "rev:openclaw:tradeoff": {
-      "h": "0af0e8dbda34",
-      "t": "**Die Edition, die Get installiert, schaltet Zeitpläne und Chat-Apps aus. Der eigene Download von OpenClaw enthält beides.** Manus beschreibt, wie Sie Folien und Websites in der App bearbeiten. In der Anleitung zu OpenClaw ist kein vergleichbarer Editor zu finden."
+      "h": "452d5b0d9957",
+      "t": "**Die Version, die Sie hier installieren, schaltet Zeitpläne und Chat-Apps aus; der eigene Download von OpenClaw enthält beides.** Manus beschreibt, wie Sie Folien und Websites in der App bearbeiten. In der Anleitung zu OpenClaw ist kein vergleichbarer Editor zu finden."
     },
     "rev:openclaw:takeaway": {
       "h": "b2c948461aa5",
@@ -93,8 +93,8 @@
       "t": "OpenClaw mit einem Chat über überfällige Rechnungen links und einem Dashboard mit Diagramm und Kundenliste rechts"
     },
     "rev:openclaw:method[0][0]": {
-      "h": "468ae623f73c",
-      "t": "OpenClaw erhält für Zeitpläne und Chat-Apps jeweils die halbe Punktzahl, da die von uns angebotene Edition beide Funktionen deaktiviert."
+      "h": "4d97beb2ea2a",
+      "t": "OpenClaw erhielt keine Punkte für Zeitpläne oder Chat-Apps, da die Version, die Sie hier installieren, beides ausschaltet."
     },
     "rev:openclaw:method[1][0]": {
       "h": "dff7fb960afc",

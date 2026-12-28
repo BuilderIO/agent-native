@@ -121,8 +121,8 @@
       "t": "**Lightroom Classic a exporté 20 photos raw en environ deux fois moins de temps que darktable.** RawTherapee prend sensiblement plus de temps, et LightCraft peut prendre plusieurs minutes, même avec un correctif de plantage que la version de ses créateurs ne comporte pas.\n\nPour ouvrir un nouveau dossier, darktable et RawTherapee semblent presque instantanés, et darktable éclaircit un lot le plus vite."
     },
     "rev:lightcraft:method[0][0]": {
-      "h": "9993270f0adf",
-      "t": "Nous avons utilisé les applications web et Mac, versions 0.22.0 et 0.23.0. La note Fonctionnalités couvre l’application de bureau, car nous n’avons vérifié que quelques fonctions sur le web. La prise en charge des catalogues sur ordinateur provient de la documentation. Sur Mac, LightCraft 0.23.0 a appliqué un préréglage XMP synthétique à un PNG. L’exposition est passée à +0,50 et le contraste à +25. Reset a restauré les réglages d’origine. Dans un test séparé, nous avons utilisé File > Import Profiles & Presets pour ouvrir un fichier .lrtemplate écrit à la main. À Amount 100, le préréglage a réglé Exposure sur −0,75 et Contrast sur −20. La limite concernant les profils de préréglages s’applique à la 0.23.0."
+      "h": "c013dbbc61ce",
+      "t": "Nous avons utilisé les applications web et Mac, versions 0.22.0 et 0.23.0. La version que vous installez ici n’a obtenu aucun point pour l’importation d’un catalogue Lightroom Classic. La prise en charge des catalogues sur ordinateur provient de la documentation. Sur Mac, LightCraft 0.23.0 a appliqué un préréglage XMP synthétique à un PNG. L’exposition est passée à +0,50 et le contraste à +25. Reset a restauré les réglages d’origine. Dans un test séparé, nous avons utilisé File > Import Profiles & Presets pour ouvrir un fichier .lrtemplate écrit à la main. À Amount 100, le préréglage a réglé Exposure sur −0,75 et Contrast sur −20. La limite concernant les profils de préréglages s’applique à la 0.23.0."
     },
     "rev:lightcraft:method[1][0]": {
       "h": "0e307fce8693",
