@@ -49,8 +49,8 @@
       "t": "Super Productivity는 시간 단위로 업무를 계획하는 사람을 위한 무료 할 일 목록 앱입니다. 타이머와 하루 계획표가 있어 예상 시간을 합산해 줍니다. 한 사람이 한 컴퓨터에서 쓰기에 적합하고, 하루 종일 휴대폰으로 작업을 추가하거나 프로젝트를 공유한다면 Todoist가 더 잘 맞습니다."
     },
     "rev:super-productivity:v.intro": {
-      "h": "be4f95404cb1",
-      "t": "시간 견적을 비워 두면 오후 작업이 **Super Productivity**의 일일 합계에서 사라질 수 있습니다."
+      "h": "49ee39d04f8c",
+      "t": "**Super Productivity**는 하루 일정을 계획하고 각 작업에 소요된 시간을 추적하는 데 도움을 줍니다. 팀원과 함께 업무를 계획하려면 Todoist가 더 좋습니다."
     },
     "rev:super-productivity:v.good[0]": {
       "h": "8fd6c051f0d3",
@@ -349,12 +349,12 @@
       "t": "모드란 무엇인가요"
     },
     "rev:super-productivity:rep:fb[0].love": {
-      "h": "7b9a268d30fb",
-      "t": "**Todoist는 반복 작업과 장기 일정을 안정적으로 처리합니다.** 한 사용자는 반복 작업 때문에 “Todoist를 계속 쓰게 된다”고 했고, 다른 사용자는 설정만 해 두면 “특히 반복 작업이나 집안일에 아주 잘 맞는다”고 했습니다."
+      "h": "210adc33f3db",
+      "t": "먼 미래 일정까지도 잘 작동하는 **반복 작업과 스케줄**."
     },
     "rev:super-productivity:rep:fb[0].miss": {
-      "h": "fc7c8961bc64",
-      "t": "**시작 날짜와 캘린더 동기화 문제.** 한 사용자는 시작 날짜가 없어 매주 몇 시간씩 해결 방법을 찾는다고 했고, 다른 사용자는 Google Calendar 동기화 후 “오래된 항목이 완료되지 않은 상태로 다시 나타났다”고 했습니다."
+      "h": "eb96ac1299d5",
+      "t": "임시방편 없이 쓰는 **시작 날짜**와 Google Calendar와의 더 안정적인 동기화."
     },
     "rev:super-productivity:rep:fb[0].q[0].text": {
       "h": "c1ec9cd117d4",
@@ -389,12 +389,12 @@
       "t": "Bluesky, April 2024"
     },
     "rev:super-productivity:rep:fb[1].love": {
-      "h": "37d67b7e6bb9",
-      "t": "**Super Productivity는 하루 계획을 세우고 시간을 기록하는 데 도움이 됩니다.** 한 사용자는 두 가지 모두 “훨씬 쉬워졌다”고 했고, 다른 사용자는 매일 두 달간 사용한 뒤 추천했습니다."
+      "h": "8bb0a8283063",
+      "t": "한곳에서 **하루를 계획하고 시간을 추적하기**."
     },
     "rev:super-productivity:rep:fb[1].miss": {
-      "h": "83377aab0699",
-      "t": "**더 안정적인 집중 모드가 필요합니다.** 2026년에 한 사용자는 집중 모드에서 앱을 최소화하면 충돌한다고 했습니다."
+      "h": "1e2894d298d9",
+      "t": "**더 안정적인 집중 모드.** 앱을 최소화할 때 충돌이 발생한 사례가 있습니다."
     },
     "rev:super-productivity:rep:fb[1].q[0].text": {
       "h": "c16c57cdf797",
@@ -429,8 +429,8 @@
       "t": "**Super Productivity가 큰 프로젝트를 열고 다시 불러오는 속도가 Vikunja보다 눈에 띄게 더 빠릅니다.** 프로젝트가 열리면 검색은 양쪽 모두 동등하게 빠르게 느껴집니다. Todoist는 프로젝트를 열린 작업 300개로 제한하므로 이 시간 측정에는 포함되지 않았습니다."
     },
     "orig:todoist:perf.summary": {
-      "h": "66cddafa543d",
-      "t": "**프로젝트 가져오기는 Vikunja가 더 빠르고, 첫 번째 작업에 들어가기는 Todoist가 더 빠릅니다.** 두 앱 모두 작업 250개를 2초 미만 만에 완료 처리했습니다."
+      "h": "435e86bb87fc",
+      "t": "**프로젝트 가져오기는 Vikunja가 더 빠르고, 첫 번째 작업으로 들어가는 것은 Todoist가 더 빠릅니다.** 많은 작업을 완료 표시하는 속도는 두 앱이 거의 같았습니다."
     },
     "orig:todoist:perf.scope": {
       "h": "bc23906f083f",
@@ -503,10 +503,6 @@
     "rev:super-productivity:story:use-on-a-phone.b[3].img[0].detail": {
       "h": "35e2c7a24f86",
       "t": "휴대폰 스크린샷"
-    },
-    "rev:super-productivity:quickTake": {
-      "h": "c961dd2715f8",
-      "t": "휴대폰 동기화를 원하면 개발자에게서 **Super Productivity**를 받으세요. Agent-Native 에디션은 작업을 한 컴퓨터에만 둡니다."
     },
     "rev:super-productivity:story:plan-a-day.b[3].img[0].alt": {
       "h": "54a1fe6d1211",

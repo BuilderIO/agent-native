@@ -53,8 +53,8 @@
       "t": "PdfCraft는 파일을 합치고, 페이지 순서를 바꾸고, 양식을 작성할 수 있는 무료 PDF 편집기입니다. 테스트에서 단어 하나를 바꾸자 레이아웃이 밀렸고, 삭제 표시를 한 숨겨진 텍스트도 남아 있었습니다."
     },
     "rev:pdfcraft:v.intro": {
-      "h": "c7fb8ae40e67",
-      "t": "**PdfCraft**에서 이름을 검게 칠한 뒤에도 화면 낭독기가 그림 설명에서 이름을 읽을 수 있습니다."
+      "h": "409247e5ea21",
+      "t": "**PdfCraft**를 사용하면 PDF를 쉽게 병합하고 페이지를 재정렬할 수 있습니다. 민감한 정보 가리기 작업에는 정리 기능이 켜진 Acrobat Pro를 사용하세요. PdfCraft의 명령줄 도구는 이미지 설명에 가려진 이름을 남길 수 있습니다."
     },
     "rev:pdfcraft:v.good[0]": {
       "h": "c331458b2852",
@@ -95,10 +95,6 @@
     "rev:pdfcraft:win.alt": {
       "h": "9d671fbf382f",
       "t": "PdfCraft에서 연 여행 가이드 페이지. 왼쪽에 도구가 있고, 가운데 축소판 중 한 페이지가 선택되어 있습니다."
-    },
-    "rev:pdfcraft:slides[0].alt": {
-      "h": "9998b5e8c7fc",
-      "t": "PdfCraft에서 NASA의 Earth at Night가 열려 있는 화면으로, 왼쪽에는 도구 목록, 가운데에는 두 페이지 펼침 보기, 오른쪽에는 책갈피가 있습니다"
     },
     "rev:pdfcraft:perf": {
       "h": "8680d21d4302",
@@ -277,8 +273,8 @@
       "t": "PdfCraft에서 비공개 정보를 검은색으로 가릴 수 있나요?"
     },
     "rev:pdfcraft:story:redaction.body": {
-      "h": "5d688138003b",
-      "t": "**단어를 표시만 하면 지워지지 않습니다.** PdfCraft에서 저장하기 전에 …을 누른 다음 Apply를 클릭하고 저장한 사본에서 해당 단어를 검색하세요. 사진이 있는 페이지에서는 사용하지 마세요. 사진 전체가 삭제될 수 있습니다.\n\nApply를 누르기 전에 저장하니 경고 없이 PDF에 단어가 남았습니다. 누른 뒤 저장한 사본에서는 검색 결과가 없었습니다. 영상은 PdfCraft 웹 버전입니다.\n\nAcrobat는 사진을 유지했지만 다른 페이지에서 가까운 단어들을 제거했습니다. Acrobat의 기본 정리 기능은 확인한 모든 곳에서 단어를 제거했지만, 대부분 페이지는 선택 가능한 텍스트를 잃고 그림이 됐습니다.\n\nPdfCraft 명령줄 도구로 페이지에서 단어를 지웠지만 책갈피와 숨겨진 이미지 설명에는 남았습니다. 정리 기능으로 책갈피는 삭제됐지만 설명에는 단어가 그대로 있었습니다."
+      "h": "42c0e4d6df2e",
+      "t": "**단어를 표시만 하면 지워지지 않습니다.** PdfCraft에서 저장하기 전에 …을 누른 다음 Apply를 클릭하고 저장한 사본에서 해당 단어를 검색하세요. 사진이 있는 페이지에서는 사용하지 마세요. 사진 전체가 삭제될 수 있습니다.\n\nApply를 누르기 전에 저장하니 경고 없이 PDF에 단어가 남았습니다. 누른 뒤 저장한 사본에서는 검색 결과가 없었습니다.\n\nAcrobat는 사진을 유지했지만 다른 페이지에서 가까운 단어들을 제거했습니다. Acrobat의 기본 정리 기능은 확인한 모든 곳에서 단어를 제거했지만, 대부분 페이지는 선택 가능한 텍스트를 잃고 그림이 됐습니다.\n\nPdfCraft 명령줄 도구로 페이지에서 단어를 지웠지만 책갈피와 숨겨진 이미지 설명에는 남았습니다. 정리 기능으로 책갈피는 삭제됐지만 설명에는 단어가 그대로 있었습니다."
     },
     "rev:pdfcraft:story:redaction.img[0].alt": {
       "h": "c3dac168bd72",
@@ -361,8 +357,8 @@
       "t": "PdfCraft 다운로드"
     },
     "rev:pdfcraft:rep:fb[0].love": {
-      "h": "0553efcf0795",
-      "t": "사용자들은 **구독을 끊을 수 있다는 점**을 좋아합니다. 이미 Acrobat 구독을 취소한 사용자도 있습니다."
+      "h": "730c99c0c4e4",
+      "t": "매달 Acrobat 비용을 내지 않아도 되는 **대안**."
     },
     "rev:pdfcraft:rep:fb[0].miss": {
       "h": "ceaf1702b3bd",
@@ -552,10 +548,6 @@
       "h": "a7d10919ffe7",
       "t": "PdfCraft는 타임스탬프 서버에 서명 시점 검증을 요청할 수 없습니다."
     },
-    "rev:pdfcraft:slides[0].credit.text": {
-      "h": "06552eff6885",
-      "t": "NASA"
-    },
     "rev:pdfcraft:method[6][0]": {
       "h": "1d3c5e437ff2",
       "t": "저희는 Mac용 PdfCraft 0.23.2와 Mac용 Acrobat Pro 26.003.22210을 시도했습니다. Mac에서 PdfCraft 명령줄 도구를 사용해 텍스트 편집, 양식, 서명, 주석, 스캔 읽기를 파일 개수에 포함되지 않은 별도 확인으로 수행했습니다. 두 Mac 앱과 PdfCraft 명령줄 도구에서 삭제 검사를 했습니다. 다른 기능은 제작자 문서에서 가져왔습니다. PdfCraft 공개 이슈 목록의 문제는 등급에 영향을 주지 않습니다.\n\nAgent-Native Desktop 0.2.2458로 설치한 PdfCraft에서 단어를 표시하고 … 메뉴에서 Apply를 선택했습니다. Apply를 누르기 전에 저장하니 경고 없이 PDF에 단어가 남았습니다. 누른 뒤 저장한 사본에서는 검색 결과가 없었습니다."
@@ -580,59 +572,55 @@
       "h": "baf2be633c1c",
       "t": "PdfCraft 웹 0.23.2의 채우기 및 서명에서 가상의 WorkshopPermit.pdf 양식에 가상 이름, 주소, 날짜와 입력한 서명을 네 개의 양식 필드에 입력하면 빈 양식이 채워지고 실행 취소하면 모든 필드가 다시 비워집니다"
     },
-    "rev:pdfcraft:quickTake": {
-      "h": "f85201d4a444",
-      "t": "페이지를 정리하고 양식을 채울 때는 **PdfCraft**를 쓰고, 민감한 정보를 가릴 때는 다른 도구를 선택하세요."
-    },
     "rev:pdfcraft:v.bad[5]": {
       "h": "b0fa578969d2",
       "t": "**명령줄 도구는 기본적으로 원본을 덮어씁니다.** 원본 PDF를 그대로 두고 싶다면 새 파일 이름을 지정하세요."
     },
-    "rev:pdfcraft:slides[1].alt": {
-      "h": "6454c9a4c2ff",
-      "t": "가상으로 만든 2페이지 PDF가 열린 PdfCraft의 Organize pages 보기. 2페이지 썸네일을 클릭하면 해당 페이지가 선택되면서 Pages selected가 1에서 2로 바뀌고, 이어서 1페이지를 클릭하면 다시 그 페이지가 선택됩니다."
+    "rev:pdfcraft:slides[0].alt": {
+      "h": "e8b1cfe82566",
+      "t": "양면 펼침면 옆에 북마크가 표시된 PdfCraft 내 NASA의 Earth at Night."
     },
-    "rev:pdfcraft:slides[1].clip.alt": {
-      "h": "6454c9a4c2ff",
-      "t": "가상으로 만든 2페이지 PDF가 열린 PdfCraft의 Organize pages 보기. 2페이지 썸네일을 클릭하면 해당 페이지가 선택되면서 Pages selected가 1에서 2로 바뀌고, 이어서 1페이지를 클릭하면 다시 그 페이지가 선택됩니다."
-    },
-    "rev:pdfcraft:slides[2].alt": {
-      "h": "4636059a8485",
-      "t": "이미지로만 이루어진 가상 페이지가 열린 PdfCraft의 텍스트 교정 보기. OCR을 실행하면 Harbor ferry at nine이라는 문장을 읽고 네 단어 각각에 상자를 그립니다."
-    },
-    "rev:pdfcraft:slides[2].caption": {
-      "h": "0f07397b7d54",
-      "t": "예시용으로 만든 페이지입니다."
-    },
-    "rev:pdfcraft:slides[2].clip.alt": {
-      "h": "4636059a8485",
-      "t": "이미지로만 이루어진 가상 페이지가 열린 PdfCraft의 텍스트 교정 보기. OCR을 실행하면 Harbor ferry at nine이라는 문장을 읽고 네 단어 각각에 상자를 그립니다."
-    },
-    "rev:pdfcraft:slides[2].clip.caption": {
-      "h": "0f07397b7d54",
-      "t": "예시용으로 만든 페이지입니다."
-    },
-    "rev:pdfcraft:slides[3].alt": {
-      "h": "05f1fb7959f0",
-      "t": "Mount Etna에 관한 페이지를 선택한 Mac용 PdfCraft의 페이지 축소판입니다."
-    },
-    "rev:pdfcraft:slides[3].credit.text": {
+    "rev:pdfcraft:slides[0].credit.text": {
       "h": "06552eff6885",
       "t": "NASA"
     },
+    "rev:pdfcraft:slides[1].alt": {
+      "h": "dd03f82d80a5",
+      "t": "PdfCraft의 페이지 정리 도구에서 Mount Etna에 관한 페이지 선택하기."
+    },
+    "rev:pdfcraft:slides[1].credit.text": {
+      "h": "06552eff6885",
+      "t": "NASA"
+    },
+    "rev:pdfcraft:slides[2].alt": {
+      "h": "6454c9a4c2ff",
+      "t": "가상으로 만든 2페이지 PDF가 열린 PdfCraft의 Organize pages 보기. 2페이지 썸네일을 클릭하면 해당 페이지가 선택되면서 Pages selected가 1에서 2로 바뀌고, 이어서 1페이지를 클릭하면 다시 그 페이지가 선택됩니다."
+    },
+    "rev:pdfcraft:slides[2].clip.alt": {
+      "h": "6454c9a4c2ff",
+      "t": "가상으로 만든 2페이지 PDF가 열린 PdfCraft의 Organize pages 보기. 2페이지 썸네일을 클릭하면 해당 페이지가 선택되면서 Pages selected가 1에서 2로 바뀌고, 이어서 1페이지를 클릭하면 다시 그 페이지가 선택됩니다."
+    },
+    "rev:pdfcraft:slides[3].alt": {
+      "h": "4636059a8485",
+      "t": "이미지로만 이루어진 가상 페이지가 열린 PdfCraft의 텍스트 교정 보기. OCR을 실행하면 Harbor ferry at nine이라는 문장을 읽고 네 단어 각각에 상자를 그립니다."
+    },
+    "rev:pdfcraft:slides[3].caption": {
+      "h": "0f07397b7d54",
+      "t": "예시용으로 만든 페이지입니다."
+    },
+    "rev:pdfcraft:slides[3].clip.alt": {
+      "h": "4636059a8485",
+      "t": "이미지로만 이루어진 가상 페이지가 열린 PdfCraft의 텍스트 교정 보기. OCR을 실행하면 Harbor ferry at nine이라는 문장을 읽고 네 단어 각각에 상자를 그립니다."
+    },
+    "rev:pdfcraft:slides[3].clip.caption": {
+      "h": "0f07397b7d54",
+      "t": "예시용으로 만든 페이지입니다."
+    },
     "rev:pdfcraft:slides[4].alt": {
-      "h": "23884d1c08c4",
-      "t": "PdfCraft에서 PDF 페이지 일부에 삭제 표시를 하는 모습입니다."
-    },
-    "rev:pdfcraft:slides[4].clip.alt": {
-      "h": "23884d1c08c4",
-      "t": "PdfCraft에서 PDF 페이지 일부에 삭제 표시를 하는 모습입니다."
-    },
-    "rev:pdfcraft:slides[5].alt": {
       "h": "a813b78ade76",
       "t": "Mount Etna 사진 위의 단락을 선택한 Mac용 PdfCraft입니다."
     },
-    "rev:pdfcraft:slides[5].credit.text": {
+    "rev:pdfcraft:slides[4].credit.text": {
       "h": "06552eff6885",
       "t": "NASA"
     }

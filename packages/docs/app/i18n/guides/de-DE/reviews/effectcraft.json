@@ -465,16 +465,16 @@
       "t": "Vergrößern einer erfundenen Titelebene Harbor Nights in EffectCraft von 72px auf 92px."
     },
     "rev:effectcraft:perf": {
-      "h": "96d503c6ebb0",
-      "t": "**Erwarten Sie in EffectCraft deutlich langsamere Renderings.** Das Rendern dauerte ungefähr zehnmal so lange wie in After Effects, während der Aufbau und das Durchsteppen von Vorschauen näher beieinander blieben.\n\nDiese Zeiten nutzten eine Animation nur mit Formen, sodass Projekte mit Video, Text oder Effekten sich anders verhalten können."
+      "h": "9f9d8c842afe",
+      "t": "**Erwarten Sie in EffectCraft deutlich langsamere Renderings.** After Effects war beim Rendern weit voraus, während das Aufbauen und Durchschalten von Vorschauen näher beieinander blieb.\n\nFür diese Zeiten wurde eine Animation nur mit Formen verwendet, daher können sich Projekte mit Video, Text oder Effekten anders verhalten."
     },
     "rev:effectcraft:story:back-to-after-effects.b[4].img[0].alt": {
       "h": "183b8faec48e",
       "t": "EffectCrafts Liste dessen, was eine After-Effects-Kopie des Projekts weglässt oder ändert"
     },
     "orig:after-effects:perf.summary": {
-      "h": "14f9768ed222",
-      "t": "**Rechne mit einer langen Wartezeit, wenn du in EffectCraft renderst.** Zwölf Sekunden 1080p-Video dauerten etwa 91 Sekunden, gegenüber weniger als neun in After Effects.\n\nVorschauen liegen näher beieinander. 300 Frames für eine flüssige Wiedergabe vorzubereiten dauerte etwa 13 Sekunden gegenüber neun, und das Anzeigen von acht Frames in voller Auflösung dauerte etwa drei Sekunden gegenüber einer.\n\nWir haben die Web-Edition von EffectCraft in Chrome mit einem Projekt aus bewegten Rechtecken gemessen, daher kann sich ein Projekt mit Video, Text oder Effekten anders verhalten."
+      "h": "9f9d8c842afe",
+      "t": "**Erwarten Sie in EffectCraft deutlich langsamere Renderings.** After Effects war beim Rendern weit voraus, während das Aufbauen und Durchschalten von Vorschauen näher beieinander blieb.\n\nFür diese Zeiten wurde eine Animation nur mit Formen verwendet, daher können sich Projekte mit Video, Text oder Effekten anders verhalten."
     },
     "orig:after-effects:perf.scope": {
       "h": "b8e3637e53ec",
@@ -519,10 +519,6 @@
     "rev:effectcraft:story:title-over-video.clip.alt": {
       "h": "03702415ce75",
       "t": "Ein Film über das arktische Norwegen ist in EffectCraft geöffnet. Die Worte „Arctic Norway“ erscheinen Buchstabe für Buchstabe über einem verschneiten Fluss, darunter blendet eine kleinere Zeile ein, und dann springt die Abspielposition zurück an den Anfang."
-    },
-    "rev:effectcraft:quickTake": {
-      "h": "a565e6e3a9de",
-      "t": "**EffectCraft** hat auf einem Mac ein kurzes MP4 exportiert, aber das erneute Verknüpfen von Filmmaterial kann zurück in After Effects zu Farbbalken führen."
     }
   }
 }

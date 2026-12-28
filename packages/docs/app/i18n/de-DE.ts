@@ -164,12 +164,15 @@ const deDE = {
       "Die Mod „Copy chapters“ in Clips zeigt fünf Kapitel mit Titel und Startzeit.",
     clipsLoopAlt:
       "Die Mod „Loop selection“ in Clips wiederholt den markierten Teil des Transkripts.",
-    cliTitle: "Apps mit Ihrem Agenten anpassen",
+    cliDesktop: "Agent-Native Desktop-App",
+    cliDownload: "Für {{platform}} herunterladen",
+    cliTitle: "Drei Wege, eine App anzupassen",
     cliBody:
-      "Installieren Sie den Skill einmal. Bitten Sie dann Ihren Agenten, die App herunterzuladen, den Mod anzuwenden und Ihre Kopie zu starten.",
+      "Wähle in der Desktop-App eine Mod und klicke auf „Laden“, führe einen Befehl im Terminal aus oder lass deinen Programmieragenten die Mod mit dem an-mod-Skill anwenden.",
     cliSetup: "Anleitung zu Skill und CLI lesen",
     cliTerminal: "Terminal",
     cliSkills: "Agenten-Skills",
+    optionalMod: "Optionaler Mod",
     macApp: "Mac-App.",
     exampleAnswer: "Beispielantwort.",
     fullComparison: "Vollständigen Vergleich lesen",
@@ -433,10 +436,7 @@ const deDE = {
         task: "Einen vorgeschlagenen Befehl ändern",
         workflow:
           "Gib an der leeren Eingabeaufforderung @claude oder @codex ein und frag nach dem Fehler. Der Agent erklärt ihn und trägt einen Befehl ein. Mit Command-R bittest du um eine Änderung. Nichts wird ausgeführt, bis du die Eingabetaste drückst.",
-        beforeAlt:
-          "Das Terminal meldet, dass Port 3000 reserviert ist. Claude hat PORT=3001 npm run dev eingetragen, darunter steht eine kurze Erklärung.",
-        alt: "Nach einer Rückfrage wurde PORT=3002 npm run dev ausgeführt und der Server ist auf Port 3002 bereit.",
-        clipNote: "Tippen und Warten sind beschleunigt.",
+        alt: "Das Terminal meldet, dass Port 3000 reserviert ist. Claude hat PORT=3001 npm run dev eingetragen, darunter steht eine kurze Erklärung.",
       },
       "ghostty-toggle-tabs": {
         task: "Zurück zum zuletzt aktiven Terminal-Tab springen",
@@ -763,7 +763,7 @@ const deDE = {
       },
       lightcraft: {
         overview:
-          "LightCraft ist eine kostenlose Open-Source-Alternative zu Lightroom, mit der du ein Shooting sortierst und Fotos bearbeitest, ohne die Originale zu verändern. Zoome in zwei Aufnahmen gleichzeitig hinein oder wechsle mit der optionalen Mod Blinkvergleich zwischen ihnen, um zu sehen, welche schärfer ist. Deine Auswahl kannst du als druckfertigen PDF-Kontaktabzug mit Dateinamen speichern.\n\nFür RAW-Dateien oder einen Katalog aus Lightroom Classic nimmst du das eigenständige LightCraft. Smart-Sammlungen werden dabei zu normalen Alben, die sich nicht mehr automatisch aktualisieren. Wir haben den Download pausiert, weil die Web-Version beim Export großer RAW-Dateien wiederholt abgestürzt ist.",
+          "LightCraft ist eine kostenlose Open-Source-Alternative zu Lightroom, mit der du ein Shooting sortierst und Fotos bearbeitest, ohne die Originale zu verändern. Zoome in zwei Aufnahmen gleichzeitig hinein oder wechsle mit der optionalen Mod Blinkvergleich zwischen ihnen, um zu sehen, welche schärfer ist. Deine Auswahl kannst du als druckfertigen PDF-Kontaktabzug mit Dateinamen speichern.\n\nNutze die Mac-App, um einen Lightroom Classic-Katalog zu importieren. Smart-Sammlungen werden zu normalen Alben.",
       },
     },
     modNames: {
@@ -844,6 +844,8 @@ const deDE = {
       "pireel-correct-all": "Suchen und ersetzen",
       "musescore-find-parallels": "Parallelen finden",
       "musescore-check-page-turns": "Seitenwechsel prüfen",
+      "kdenlive-cut-pauses": "Pausen herausschneiden",
+      "kdenlive-vertical-copy": "Hochformat-Kopie erstellen",
       "audacity-detect-plosives": "Plosive erkennen",
       "audacity-tame-sibilance": "Zischlaute bändigen",
       "figcraft-classic-tools": "Klassische UI",
@@ -1079,7 +1081,7 @@ const deDE = {
       "cadcraft-group-circles":
         "Vergleiche einzelne Kreise nach Durchmesser und kopiere ihre Mittelpunkte nach Ebene.",
       "filmcraft-copy-chapters":
-        "Sieh dir die Zeitachsenmarken als YouTube-Kapitel an und kopiere die Zeitstempel.",
+        "Kopiere Kapitel-Zeitstempel aus deinen Markern für ein YouTube-Video.",
       "filmcraft-zoom-clicks":
         "Erstelle aus aufgezeichneten Klicks bearbeitbare Zoom-Keyframes für einen Videoclip.",
       "zed-test-screenshot":
@@ -1139,13 +1141,17 @@ const deDE = {
       "presenton-comments": "Bitte @Claude, eine Folie zu verfeinern.",
       "presenton-flag-overflow": "Springe zu Folien mit abgeschnittenem Text.",
       "pireel-import-captions":
-        "SRT-Datei als bearbeitbare Untertitel in die Zeitleiste laden.",
+        "Klicke auf Import SRT und wähle deine .srt-Datei aus, um bearbeitbare Untertitel zur Zeitleiste hinzuzufügen.",
       "pireel-correct-all":
         "Mehrfach vorkommenden Text innerhalb jedes Untertitels ersetzen, ohne die Zeiten zu ändern.",
       "musescore-find-parallels":
         "Finde parallele Quinten und Oktaven, wo zwei Stimmen gleichzeitig beginnende Einzelnoten spielen.",
       "musescore-check-page-turns":
         "Finde Stellen, an denen zum Umblättern zu wenig Zeit bleibt.",
+      "kdenlive-cut-pauses":
+        "Erstelle eine straffere Kopie deiner Zeitleiste ohne stille Lücken.",
+      "kdenlive-vertical-copy":
+        "Wandle ein Breitbild-Projekt in eine 9:16-Kopie um, die du Clip für Clip weiter anpassen kannst.",
       "audacity-detect-plosives":
         "Pops und Wummern in einer Sprachaufnahme markieren, damit du jeden einzeln beheben kannst.",
       "audacity-tame-sibilance":
@@ -1164,7 +1170,7 @@ const deDE = {
       "photocraft-history-wipe":
         "Ziehe die Trennlinie, um die Arbeitsfläche mit einem angehefteten Stand im Verlauf zu vergleichen.",
       "photocraft-clean-cutout":
-        "Stelle ein Motiv mit deinem Mac frei. Füllt Fell das Bild und erkennt dein Mac kein Motiv, nutzt PhotoCraft seine normale Funktion zum Freistellen.",
+        "Nutze die Motiverkennung von Apple in Agent-Native Desktop ab macOS 14. Eigenständig nutzt PhotoCraft seine eigene Freistellfunktion.",
       "pdfcraft-compare-ocr":
         "Vergleiche den Text eines gescannten PDFs mit einer neuen Texterkennung und übernimm nur die Korrekturen, die du auswählst.",
       "hyperframes-linked-narration":
@@ -1351,7 +1357,7 @@ const deDE = {
       "dbeaver-copy-mermaid":
         "Füge ein bearbeitbares Beziehungsdiagramm der Datenbank direkt in eine README ein.",
       "ghostty-toggle-tabs":
-        "Springe direkt zwischen Logs und einer Shell hin und her, selbst wenn sechs weitere Tabs dazwischen liegen.",
+        "Drücke Command+B, um zwischen Shell und Logs zu wechseln. Die Demo verwendet fiktive Ausgaben.",
       "zed-compare-syntax":
         "Sieh dir den einen geänderten Ausdruck in einer Datei voller Formatierungsänderungen an.",
       "zed-open-workspace":
@@ -1434,10 +1440,6 @@ const deDE = {
     installCount_one: "{{formatted}} Installation",
     installCount_other: "{{formatted}} Installationen",
     terminalInstall: "Über das Terminal installieren",
-    getPaused:
-      "Der Download ist pausiert, bis wir einen Absturz bei RAW-Fotos behoben haben.",
-    getPausedSaving:
-      "Der Download ist pausiert, bis wir das Speichern in der Mac-App repariert haben.",
     excalidrawIntro:
       "Skizziere ein Flussdiagramm auf einem gemeinsamen Whiteboard. Füge Tidy diagram hinzu, um verbundene Formen auszurichten, oder füge Zellen aus einer Tabellenkalkulation als bearbeitbare Tabelle ein.",
     otherAlternatives: "Weitere Alternativen zu {{product}}",
@@ -1448,9 +1450,6 @@ const deDE = {
     photocraftIntro:
       "Bearbeite Fotos mit Ebenen und Masken. Ergänze PhotoCraft in Agent-Native um eine verschiebbare Trennlinie, um deine Änderungen mit einer früheren Version zu vergleichen.",
     modDetail: {
-      modRequest:
-        "Bitten Sie Ihren Agenten: „Füge die Mod {{mod}} zu {{app}} hinzu.“",
-      customizeQuestion: "Kann ich die App anpassen?",
       about: "Über {{app}}",
       more: "Weitere Mods für {{app}}",
       alternativeInfo:
@@ -1618,6 +1617,10 @@ const deDE = {
       presenton:
         "Entwirf Folien von Hand oder mit einem KI-Modell deiner Wahl.",
 
+      anarlog:
+        "Erstelle Besprechungsnotizen und transkribiere Sprache auf einem Mac mit Apple Silicon ab macOS 26.",
+      kdenlive:
+        "Bearbeite Videos auf einer Mehrspur-Zeitleiste auf einem Mac mit Apple Silicon.",
       audacity:
         "Bereinige und schneide Podcasts, Interviews und Sprachaufnahmen.",
       "chrome-devtools": "Untersuche lokale Webseiten in Chromium.",
@@ -1927,6 +1930,7 @@ const deDE = {
     notFoundTitle: "Seite nicht gefunden",
     notFoundBody: "Die gesuchte Seite existiert nicht oder wurde verschoben.",
     goHome: "Zur Startseite",
+    refresh: "Seite neu laden",
     readDocs: "Docs lesen",
     genericTitle: "Etwas ist schiefgelaufen",
     genericBody: "Ein unerwarteter Fehler ist aufgetreten.",
@@ -4084,6 +4088,7 @@ const deDE = {
     setupApp: "{{app}} nach deinem Geschmack",
     setupIntro:
       "**Füge neue Funktionen hinzu** und passe {{app}} an deine Arbeitsweise an.",
+    recommended: "Empfohlen",
     getVia: "Über Agent-Native laden",
     customizeApp:
       "Passe {{app}} an und **füge Funktionen hinzu**, indem du beschreibst, was du willst.",
@@ -4784,7 +4789,7 @@ const deDE = {
     pick: "Auswählen",
     prompt: "Beschreiben",
     use: "Nutzen",
-    appsTitle: "Kostenlose, unbegrenzt anpassbare Apps.",
+    appsTitle: "Installiere kostenlose Apps, die du beliebig anpassen kannst.",
     appsBody:
       "Skizziere einen Entwurf, bearbeite Fotos, schreibe Code oder surfe im Web.",
     benchmarksBody:
@@ -4800,7 +4805,7 @@ const deDE = {
     modsTitle: "Installiere Mods aus der Community",
     modsBody:
       "Ein Mod ist eine Änderung, die jemand gemacht und geteilt hat. Hol dir einen mit einem Klick oder teile deinen eigenen.",
-    browseMods: "Alle Mods ansehen",
+    browseMods: "Alle Mods",
     modVideo: "Ein Community-Mod wird in {{app}} installiert",
     agentTitle: "Ein Agent für alle deine Apps",
     agentBody:
@@ -4937,15 +4942,16 @@ const deDE = {
     seeAllMods: "Alle Mods anzeigen",
     whatAreMods: "Was sind Mods?",
     modIntroTarget:
-      "In der Agent-Native Desktop-App kannst du die KI um Änderungen an {{name}} bitten. Um einen vorhandenen Mod zu verwenden, öffne unten einen Mod und lade ihn über seine Seite herunter. Für beides wird ein mit der App verbundenes KI-Konto benötigt.",
+      "Beschreibe, was du in {{name}} **ergänzen oder ändern** möchtest. Agent-Native erstellt dafür einen Mod. Du kannst auch unten einen **Mod aus der Community installieren**.",
     modIntroExisting:
-      "Öffne unten einen Mod und lade ihn in der Agent-Native Desktop-App herunter. Du benötigst ein mit der App verbundenes KI-Konto.",
-    modIntroPaused:
-      "Mods laufen in der Agent-Native Desktop-App mit einem verbundenen KI-Konto.",
+      "Mit Community-Mods in Agent-Native kannst du **Funktionen hinzufügen**.",
+    modIntroPaused: "Mods laufen in Agent-Native.",
     modIntroUnavailable:
-      "In der Agent-Native Desktop-App kannst du die KI um Änderungen an {{name}} bitten, mit einem verbundenen KI-Konto. Die Mods unten sind noch nicht zur Installation verfügbar.",
+      "Beschreibe in Agent-Native, welche **Funktion du zu {{name}} hinzufügen** möchtest. Die folgenden Mods lassen sich noch nicht installieren.",
   },
   guideSections: {
+    chartScale:
+      "Jedes Diagramm hat seinen eigenen Maßstab. Vergleichen Sie also die Zahlen und nicht die Höhe der Balken. „Meist“ steht für den mittleren Wert der Wochen oder Monate, in denen es etwas gab.",
     downloadMeasurements: "{{count}} Messwerte herunterladen (CSV)",
     publisherImage: "Bild vom Anbieter",
     appWithMod: "{{app}} mit der Mod „{{mod}}“",
@@ -4958,8 +4964,9 @@ const deDE = {
     sourcesPrefix: "Quellen: ",
     sourceLink: "Quelle",
     performanceTitle: "Leistung",
-    longerBarsFaster: "Längere Balken sind schneller",
-    medianLongerBarsFaster: "Medianzeit · Längere Balken sind schneller",
+    shorterBarsFaster: "Kürzere Balken sind schneller",
+    medianShorterBarsFaster: "Medianzeit · Kürzere Balken sind schneller",
+    howWeTimed: "So haben wir gemessen",
     showAllTimings: "Alle Zeiten anzeigen",
     hideTimings: "Zeiten ausblenden",
     speedByTask: "Geschwindigkeit nach Aufgabe",
@@ -4967,21 +4974,7 @@ const deDE = {
     roundOther: "{{count}} Runden",
     activeDevelopment: "Aktive Entwicklung",
     howWeGradeDevelopment: "Wie wir die Entwicklung bewerten",
-    devChartAllSameScale:
-      "Änderungen am öffentlichen Code jedes Projekts pro Monat, {{period}}, alle im selben Maßstab.",
-    devChartOneLine: "Änderungen am öffentlichen Code pro Monat, {{period}}.",
-    devChartSingleMonth:
-      "Änderungen am öffentlichen Code, einschließlich automatisierter Änderungen.",
-    devChartMixed: "Monatliche Änderungen am öffentlichen Code.",
-    devChartMixedSameScale:
-      "Monatliche Änderungen am öffentlichen Code. Alle Liniendiagramme verwenden denselben Maßstab.",
-    devChartsFootnote:
-      "Das Diagramm zählt Änderungen im Main-Branch jedes Projekts, einschließlich automatisierter Änderungen. Dies hat keinen Einfluss auf die Bewertung.",
     dataAndMethod: "Daten und Methodik",
-    secondSource: "zweite Quelle",
-    sinceMonth: "Seit {{month}}",
-    changeInPeriodOne: "Änderung in {{period}}",
-    changeInPeriodOther: "Änderungen in {{period}}",
     moreTasks: "Weitere Aufgaben",
     performanceComparison: "Leistungsvergleich",
     methodology: "Methodik",
@@ -4997,30 +4990,80 @@ const deDE = {
     sheetsSample:
       "Die Bewertung bezieht sich darauf, Excel-Arbeitsmappen mit dem richtigen Inhalt zu öffnen. Sie deckt keine Diagramme, Bilder, Farben oder das Zurückspeichern von Änderungen in Google Sheets ab.",
     developmentRule:
-      "Etablierte kommerzielle Produkte, die weiterhin verkauft und unterstützt werden, erhalten ein A, wenn wir eine datierte Veröffentlichung und fortlaufende Unterstützung verifizieren. Bei anderen Apps zählen wir den Anteil der vollen Monate mit mindestens einer datierten Veröffentlichung im vergangenen Jahr, beginnend mit dem Erscheinen der App. Fehlen Aufzeichnungen, prüfen wir die Note sowohl mit als auch ohne Updates in jedem unbekannten Monat. Wir zeigen das niedrigere Ergebnis nur, wenn beide Buchstaben übereinstimmen. Andernfalls zeigen wir die Mindestzahl der Monate mit Updates und lassen die Note leer. Eine App mit weniger als sechs vollen Monaten benötigt außerdem mindestens zwei öffentliche Updates nach der ersten Veröffentlichung im Abstand von mindestens zwei Wochen. Jede Note zählt für die Gesamtbewertung. Kurze Zeiträume sind weniger aussagekräftig.",
+      "Open-Source-Apps: Wir betrachten den Code, der in den letzten 26 Wochen übernommen wurde, bei neueren Apps seit ihrem Start. 60 % der Note hängen davon ab, wie viel echte Arbeit dazukam: gemergte Pull Requests und direkte Änderungen, jede einmal gezählt. 40 % davon, in wie vielen Wochen es welche gab. Bots, generierte Dateien, Übersetzungen und winzige Änderungen zählen nicht. Apps mit geschlossenem Quellcode: Wir zählen die echten Verbesserungen, die der Hersteller von Dezember 2025 bis November 2026 angekündigt hat. 60 % der Note hängen von ihrer Anzahl ab, mit voller Punktzahl ab 12. 40 % von der Zahl der Monate mit mindestens einer, mit voller Punktzahl ab sechs. Ein Monat nur mit dokumentierten Fehlerbehebungen zählt halb.",
     developmentLimits:
-      "Wir verwenden die datierten Versionshinweise des Herstellers für die App, mit oder ohne Versionsnummern, einschließlich der Mac-App-Store-Verläufe für Mac-Apps. Wenn wir die Hinweise des Herstellers nicht einsehen können, akzeptieren wir auch öffentliche Versionsverläufe wie den von Homebrew sowie datierte Nachrichtenberichte über eine Veröffentlichung. Bei Web-Apps zählen wir auch eine erfolgreiche öffentliche Bereitstellung, wenn wir zeigen können, dass sie etwas Sichtbares in der App verändert hat. Bei etablierten Produkten können Updates der Mobil-App, des Betriebssystems oder eines offiziellen Plugins fortlaufende Unterstützung belegen. Bei den Monatszählungen schließen wir undatierte Ankündigungen, schrittweise Rollouts, Vorabversionen, Nightly-Builds, Smartphone- und Tablet-Updates, Community-Zusammenfassungen, reine Codeänderungen sowie reine Bibliotheks- oder Paketveröffentlichungen aus.",
+      "Bei Open-Source-Apps zählt eine Änderung an 100 oder mehr Codezeilen als eins, eine an 10 bis 99 Zeilen als halb. Eine Woche zählt höchstens 20. Bei Apps mit geschlossenem Quellcode kommt ein einziges Jahresupdate ohne weitere nicht über ein C hinaus. Eine eingestellte App oder eine ohne jede Veröffentlichung bekommt ein F. Eine App, die wir noch nicht fertig gezählt haben, behält ihre bisherige Note.",
   },
   gradePreview: {
+    takeaway: {
+      weekAll:
+        "In allen {{total}} Wochen kamen Änderungen dazu, meist etwa {{usual}} pro Woche.",
+      weekNew:
+        "In allen {{total}} Wochen seit dem Start kamen Änderungen dazu, meist etwa {{usual}} pro Woche.",
+      weekSome:
+        "In {{busy}} von {{total}} Wochen kamen Änderungen dazu, meist jeweils etwa {{usual}}.",
+      weekFew: "Nur in {{busy}} von {{total}} Wochen kamen Änderungen dazu.",
+      weekNone:
+        "In diesen {{total}} Wochen kamen keine gezählten Änderungen dazu.",
+      monthAll:
+        "Jeden Monat gab es Verbesserungen, meist etwa {{usual}} pro Monat.",
+      monthAllLeast:
+        "Jeden Monat gab es Verbesserungen, meist {{usual}} oder mehr pro Monat.",
+      monthEvery: "Jeden Monat gab es Verbesserungen.",
+      monthSome:
+        "In {{busy}} von {{total}} Monaten gab es Verbesserungen, meist jeweils etwa {{usual}}.",
+      monthSomeLeast:
+        "In mindestens {{busy}} von {{total}} Monaten gab es Verbesserungen, meist jeweils {{usual}} oder mehr.",
+      monthFew: "Nur in {{busy}} von {{total}} Monaten gab es Verbesserungen.",
+      monthLeast:
+        "In mindestens {{busy}} von {{total}} Monaten gab es Verbesserungen.",
+      monthGaps:
+        "Wir haben {{found}} Verbesserungen in {{busy}} von {{total}} Monaten gefunden. {{unread}} Monate konnten wir nicht auswerten, es können also mehr sein.",
+      monthFixes: "Es erschienen nur Fehlerbehebungen, keine Verbesserungen.",
+      monthNone:
+        "In diesen {{total}} Monaten wurden keine Verbesserungen angekündigt.",
+      monthUnread:
+        "In den Monaten, die wir auswerten konnten, fanden wir keine Verbesserungen.",
+    },
+    week: "Gezählte Änderungen pro Woche",
+    month: "Angekündigte Verbesserungen pro Monat",
+    weekScale: "Höchster Balken: {{count}} pro Woche",
+    monthScale: "Höchster Balken: {{count}} pro Monat",
+    changes: "Gezählte Änderungen",
+    improvements: "Verbesserungen",
+    notRead: "Diesen Monat konnten wir nicht auswerten",
+    notReadKey: "Monate, die wir nicht auswerten konnten",
+    unread: "{{date}}: Diesen Monat konnten wir nicht auswerten",
+    activity: {
+      fromChangeLog:
+        "draw.io veröffentlicht jede Version als eine einzige Codeänderung, deshalb zählen wir die Verbesserungen in seinem Änderungsprotokoll.",
+      shipsVsCode:
+        "Diese App liefert Microsofts Open-Source-Editor VS Code aus, deshalb zählen wir die Arbeit dort.",
+      fromNotes:
+        "ONLYOFFICE veröffentlicht seinen Code in Schüben, deshalb zählen wir die Verbesserungen in den Versionshinweisen.",
+      pullRequests:
+        "In denselben Wochen gemergte Pull Requests: {{merged}}. Geöffnet: {{opened}}.",
+      newApp:
+        "Diese App ist keine 26 Wochen alt, deshalb zählen wir jede volle Woche seit ihrem Start.",
+      fixMonths: "Monate nur mit Fehlerbehebungen: {{months}}.",
+      open: "Gezählte Änderungen: {{changes}}. Wochen mit mindestens einer: {{busy}} von {{weeks}}.",
+      closed:
+        "Angekündigte Verbesserungen von Dezember 2025 bis November 2026: {{count}}. Monate mit mindestens einer: {{months}}.",
+      closedAtLeast:
+        "Angekündigte Verbesserungen von Dezember 2025 bis November 2026: mindestens {{count}}. Monate mit mindestens einer: mindestens {{months}}.",
+      fixOnly:
+        "Von Dezember 2025 bis November 2026 erschienen nur Fehlerbehebungen.",
+      ended: "Die App wurde am {{date}} eingestellt.",
+      nothing: "Von Dezember 2025 bis November 2026 ist nichts erschienen.",
+      kept: "Wir haben die jüngste Arbeit noch nicht fertig gezählt, deshalb bleibt die bisherige Note.",
+      uncounted: "Wir haben die jüngste Arbeit an {{app}} noch nicht gezählt.",
+    },
+    weekOf: "Woche ab {{date}}. Gezählte Änderungen: {{count}}",
+    inMonth: "{{date}}. Verbesserungen: {{count}}",
+    similarScores:
+      "Sehr unterschiedliche Zahlen können ähnliche Punktzahlen ergeben. Ab einer bestimmten Menge bringen weitere Änderungen oder Verbesserungen nichts mehr, und auch stetige Arbeit zählt.",
+    weeklyChanges: "Gezählte Änderungen pro Woche, {{from}} bis {{to}}.",
     can: "Was {{app}} kann",
-    releases: "{{app}} hatte {{summary}}",
-    noReleases:
-      "Wir haben keine öffentliche Versionshistorie für {{app}} gefunden.",
-    tooFewMonths:
-      "Wir konnten nicht jeden Monat der Versionshistorie von {{app}} prüfen.",
-    noVersions:
-      "Wir haben keine datierten Versionshinweise für {{app}} gefunden.",
-    noMonth:
-      "{{app}} hat noch keinen vollständigen Monat mit Veröffentlichungen zur Prüfung.",
-    fewUpdates:
-      "{{app}} ist neu, und wir haben noch keine zwei Updates im Abstand von mindestens zwei Wochen bestätigt.",
-    changes:
-      "Änderungen am öffentlichen Code pro Monat, {{period}}, einschließlich automatischer Änderungen. ",
-    scale: "Alle Liniendiagramme verwenden dieselbe Skala. ",
-    line: "Das beeinflusst die Bewertung nicht.",
-    oneLine: "Die Linie beeinflusst die Bewertung nicht.",
-    month:
-      "Diese Zählung umfasst automatische Änderungen am öffentlichen Code. ",
     half: "Teilweise Unterstützung oder ein Mod zählt als halb.",
     share:
       "Für eine Bewertung sind 3 Berichte aus erster Hand nötig. Weniger als 10 sind eine kleine Stichprobe. Gemischte Berichte zählen halb.",
@@ -5059,54 +5102,10 @@ const deDE = {
     feedbackShare: "{{total}} Berichte ({{pct}}% positiv)",
     feedbackOneReport: "1 Bericht",
     feedbackNoReports: "Noch keine öffentlichen Berichte",
-    commercialActive:
-      "Etabliertes kommerzielles Produkt, das noch regelmäßig aktualisiert wird.",
     borderlineRange:
       "Diese Bewertung ist grenzwertig. Die Punktzahl reicht von {{low}} bis {{high}}, wenn eine Runde ausgelassen wird.",
     partlyTested:
       "Bisher in {{done}} von {{total}} bewerteten Bereichen getestet.",
-    commercialMacOS:
-      "Etabliertes kommerzielles Produkt, das noch immer regelmäßig aktualisiert wird. {{app}} ist Teil von macOS, das Apple am {{date}} aktualisiert hat.",
-    commercialTinyPNG:
-      "Etabliertes kommerzielles Produkt, das noch immer regelmäßig aktualisiert wird. TinyPNG hat sein WordPress-Plugin am {{date}} auf 3.9.1 aktualisiert.",
-    commercialAutoCAD:
-      "Etabliertes kommerzielles Produkt, das noch immer regelmäßig aktualisiert wird. Autodesk hat AutoCAD 2027 am {{date}} veröffentlicht und seitdem 2027.1 angekündigt.",
-    commercialSkydive:
-      "Skydive ist ein Modus von ChatGPT für Mac. Die Bewertung gilt für ChatGPT, dessen neue Desktop-App am {{chatgptDate}} erschienen ist. OpenAI hat Skydive am {{skydiveDate}} hinzugefügt.",
-    gradeNoteArc:
-      "Arc hatte von {{period}} an jeden Monat eine Veröffentlichung. Es wurde am {{date}} eingestellt.",
-    gradeNoteSvgEdit:
-      "In der Veröffentlichungsliste von SVG-Edit steht zwischen {{period}} nichts. Version 7.5.0 folgte am {{date}}.",
-    partialOneUnknown:
-      "Mindestens {{released}} der letzten {{counted}} Monate hatten eine datierte Veröffentlichung. Für 1 Monat konnten wir keine Veröffentlichungsdaten finden.",
-    partialOtherUnknown:
-      "Mindestens {{released}} der letzten {{counted}} Monate hatten eine datierte Veröffentlichung. Für die übrigen {{unknown}} Monate konnten wir keine Veröffentlichungsdaten finden.",
-    partialManyUnknown:
-      "Mindestens {{released}} der letzten {{counted}} Monate hatten eine datierte Veröffentlichung. Für {{unknown}} Monate konnten wir keine Veröffentlichungsdaten finden.",
-    releasesEveryLast:
-      "{{app}} hatte in jedem der letzten {{counted}} Monate eine öffentliche Veröffentlichung.",
-    releasesOfLast:
-      "{{app}} hatte öffentliche Veröffentlichungen in {{released}} der letzten {{counted}} Monate.",
-    releasesPhotoshopNote:
-      "Adobe bezeichnet 27.11 als seine September-Veröffentlichung, sie erschien jedoch am {{date}}.",
-    releasesOfOneFull:
-      "{{app}} hatte öffentliche Veröffentlichungen in {{released}} von 1 vollem Monat, {{period}}.",
-    releasesOfShortFull:
-      "{{app}} hatte öffentliche Veröffentlichungen in {{released}} von {{counted}} vollen Monaten, {{period}}.",
-    releasesAllFull:
-      "{{app}} hatte in allen {{counted}} seiner vollen Monate eine öffentliche Veröffentlichung, {{period}}.",
-    releasesOfItsFull:
-      "{{app}} hatte öffentliche Veröffentlichungen in {{released}} seiner {{counted}} vollen Monate, {{period}}.",
-    newSinceOnlyMonth:
-      "Erstmals veröffentlicht am {{date}}. Es hatte bisher in seinem einzigen vollen Monat ein öffentliches Update.",
-    newSinceBothMonths:
-      "Erstmals veröffentlicht am {{date}}. Es hatte bisher in beiden seiner vollen Monate öffentliche Updates.",
-    newSinceAllMonths:
-      "Erstmals veröffentlicht am {{date}}. Es hatte bisher in allen {{counted}} seiner vollen Monate öffentliche Updates.",
-    newSinceSomeMonths:
-      "Erstmals veröffentlicht am {{date}}. Es hatte bisher in {{released}} seiner {{counted}} vollen Monate öffentliche Updates.",
-    periodRange: "{{start}} bis {{end}}",
-    periodBetween: "{{start}} und {{end}}",
     theGood: "Das Gute",
     theBad: "Das Schlechte",
   },
@@ -5211,7 +5210,7 @@ const deDE = {
     handoff: "Wie die beiden Mac-Apps im Vergleich abschneiden",
     existing:
       "Alle 26 in PhotoCraft gespeicherten Dateien ließen sich in Photoshop wieder öffnen. Die einzige Änderung war eine leere Ebene. Muster sowie Farbton/Sättigung-Korrekturen konnten dennoch Farben verschieben.",
-    breakdown: "Wie genau stimmte PhotoCraft mit Photoshop überein?",
+    breakdown: "Farbunterschiede bei {{total}} PSD-Dateien",
     uncounted:
       "Diese Ergebnisse decken keine 32-bit-Bilder oder Zeichenflächen ab.",
     identical: "Identisch",

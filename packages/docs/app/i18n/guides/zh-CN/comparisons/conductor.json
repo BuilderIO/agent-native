@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:conductor:lead": {
-      "h": "a722059e6a80",
-      "t": "**新项目能直接运行吗？** 对于没有 Full access 的代理创建的副本，T3 Code 会跳过设置。"
+      "h": "3be019398db3",
+      "t": "**你的智能体应该在哪里运行？**你可以在云端执行任务，也可以在本地电脑上为每个智能体分配独立的项目副本。"
     },
     "alt:conductor:quickTake": {
-      "h": "07228f2425e5",
-      "t": "**Conductor** 适合 Mac 上无需运行服务器的云代理。**T3 Code** 适合 Windows、Linux、Android 或多仓库任务。**Emdash** 适合每个任务一份免费跨平台副本。"
+      "h": "40d619df3cb3",
+      "t": "在 Mac 上运行云端智能体选 **Conductor**。\n在 Windows 或 Linux 上进行多仓库开发用 **T3 Code**。\n想为每个任务免费建立独立工作区，试试 **Emdash**。"
     },
     "alt:conductor:overview": {
       "h": "d6b141391a9f",
@@ -125,8 +125,8 @@
       "t": "Conductor 关于隐私"
     },
     "alt:conductor:app:t3.intro": {
-      "h": "8e9214fda7b6",
-      "t": "T3 Code 是一款开源应用，可将你的编码代理放在一个窗口中，**让你继续用手机处理工作**。我们开发的 Agent-Native Desktop 即基于它构建。"
+      "h": "860d5b8bdc81",
+      "t": "T3 Code 是一款开源应用，可将你的编码代理放在一个窗口中，**让你继续用手机处理工作**。"
     },
     "alt:conductor:app:t3.slides[0].alt": {
       "h": "428370c913cd",
@@ -417,8 +417,8 @@
       "t": "如果您使用 Windows 或 Linux、携带 Android 手机，或需要在一项任务中处理多个代码仓库，**请切换到 T3 Code**。\n\n如果您希望延续在 Conductor 中的大部分工作方式，**请切换到 Emdash**。每项任务都会获得一份独立的项目副本，修改内容和拉取请求都显示在同一个窗口中。它可在 Mac、Windows 和 Linux 上免费使用。\n\n如果您希望智能体在云端运行，无需维护服务器，或者 Conductor 从任务到合并拉取请求的流程已经符合您的需求，**请继续使用 Conductor**。"
     },
     "cmp:conductor:method": {
-      "h": "f7df63bd473a",
-      "t": "Conductor 的云端作业得半分，因为该功能至少需要 Pro 套餐。\n\n功能对比所用版本。Conductor 0.107.2、T3 Code 0.1.17 (Beta) 和 Emdash v1.2.24，2026 年 12 月。功能和价格来自各产品官网页面，查阅于 2026 年 12 月 24 日。\n\n功能得分。在 13 项中，支持得 1 分，部分支持得 0.5 分，不支持得 0 分。Conductor 得 11 分，T3 Code 得 12 分，Emdash 得 9.5 分。Emdash 扣分是因为没有手机应用、没有共享聊天、每个项目只能对应一个仓库，并且需要自有远程机器才能在笔记本合盖时继续工作。\n\n兼容性。T3 Code 0.1.18 和 Emdash 1.2.26 各自在 10 个已发布 npm 项目中的 10 个中成功保存了我们的编辑。在每个应用的 Files 编辑器中，我们在每个 package.json 的 description 开头添加了单词 “Example” 和一个空格。我们逐字节对比了全部 74 个文件。只有这 10 处 description 发生了变化。这项单独测试考察的是无 AI 智能体时的编辑保存。我们没有在 Conductor 中重新打开这些项目。\n\n用户反馈。关于 Conductor 和 T3 Code 的报告大多来自 Hacker News。若去掉 Hacker News，Conductor 的 55 份报告只剩下 5 份，不足评级所需数量。对 Conductor 的表扬和批评几乎各占一半。正面报告计 1 分，混合报告计 0.5 分。T3 Code 的公开议题列表只收集问题，因此不计入。反馈评级需要 3 份一手报告。\n\n开发活跃度。最近 12 个完整月份或自首次发布以来的每个完整月份（以较短者为准）中，发布了带日期公开版本的月份数。Conductor 在 12 个月中的 12 个月都有发布。T3 Code 在 2026 年 4 月至 11 月的八个完整月份中每月都发布了版本。Emdash 在 2025 年 12 月至 2026 年 11 月的 12 个月中每月都有稳定的桌面版发布。\n\n图片。Conductor 和 T3 Code 的所有图片都来自其厂商，部分展示的是虚构项目。两张 Emdash 图片由我们在 Mac 上自行拍摄。图片中的商店是虚构的，修改由我们手动完成，未使用智能体。我们在速度测试中使用了免费的 Conductor 账户。我们还尝试将一条未完成的 Codex 聊天从 Conductor 导入到 T3 Code。功能对比中，T3 Code 的部分依据其文档和用户报告，Emdash 的部分依据其文档和代码。\n\nClaude 起草了本指南，GPT 进行了编辑，Gemini 和 Muse 模型协助整理了用户评论。Conductor 现为 Meta 的一部分，Muse 也由 Meta 制作，Anthropic、OpenAI 和 Google 则各自有运行编程智能体的应用。"
+      "h": "2698466da1ec",
+      "t": "Conductor 的云端作业得半分，因为该功能至少需要 Pro 套餐。\n\n功能对比所用版本。Conductor 0.107.2、T3 Code 0.1.17 (Beta) 和 Emdash v1.2.24，2026 年 12 月。功能和价格来自各产品官网页面，查阅于 2026 年 12 月 24 日。\n\n功能得分。在 13 项中，支持得 1 分，部分支持得 0.5 分，不支持得 0 分。Conductor 得 11 分，T3 Code 得 12 分，Emdash 得 9.5 分。Emdash 扣分是因为没有手机应用、没有共享聊天、每个项目只能对应一个仓库，并且需要自有远程机器才能在笔记本合盖时继续工作。\n\n兼容性。T3 Code 0.1.18 和 Emdash 1.2.26 各自在 10 个已发布 npm 项目中的 10 个中成功保存了我们的编辑。在每个应用的 Files 编辑器中，我们在每个 package.json 的 description 开头添加了单词 “Example” 和一个空格。我们逐字节对比了全部 74 个文件。只有这 10 处 description 发生了变化。这项单独测试考察的是无 AI 智能体时的编辑保存。我们没有在 Conductor 中重新打开这些项目。\n\n用户反馈。关于 Conductor 和 T3 Code 的报告大多来自 Hacker News。若去掉 Hacker News，Conductor 的 55 份报告只剩下 5 份，不足评级所需数量。对 Conductor 的表扬和批评几乎各占一半。正面报告计 1 分，混合报告计 0.5 分。T3 Code 的公开议题列表只收集问题，因此不计入。反馈评级需要 3 份一手报告。\n\n图片。Conductor 和 T3 Code 的所有图片都来自其厂商，部分展示的是虚构项目。两张 Emdash 图片由我们在 Mac 上自行拍摄。图片中的商店是虚构的，修改由我们手动完成，未使用智能体。我们在速度测试中使用了免费的 Conductor 账户。我们还尝试将一条未完成的 Codex 聊天从 Conductor 导入到 T3 Code。功能对比中，T3 Code 的部分依据其文档和用户报告，Emdash 的部分依据其文档和代码。\n\nClaude 起草了本指南，GPT 进行了编辑，Gemini 和 Muse 模型协助整理了用户评论。Conductor 现为 Meta 的一部分，Muse 也由 Meta 制作，Anthropic、OpenAI 和 Google 则各自有运行编程智能体的应用。"
     },
     "cmp:conductor:row:separate-copies.note": {
       "h": "121170ce0e3d",
@@ -569,8 +569,8 @@
       "t": "我可以在 T3 Code 或 Emdash 中使用自己的 Claude 或 ChatGPT 套餐吗？"
     },
     "cmp:conductor:qa[1][1]": {
-      "h": "86943f4ae668",
-      "t": "**可以。** T3 Code 会运行你已登录的 Claude Code 或 Codex；Emdash 会查找并运行你电脑上已安装的代理，也能使用你自己的套餐。"
+      "h": "bd3e2e95b22f",
+      "t": "**请确认你的套餐包含 Claude Code 或 Codex CLI。**T3 Code 和 Emdash 会使用你登录的智能体。Codex CLI 可免费安装。如果你使用 OpenAI API 密钥，用量将与 ChatGPT 分开计费。"
     },
     "cmp:conductor:qa[1][2]": {
       "h": "ace8d96403cf",
@@ -653,12 +653,12 @@
       "t": "Bluesky, 2026"
     },
     "cmp:conductor:link[0]": {
-      "h": "5ce0faed26bc",
-      "t": "Conductor 工作流"
+      "h": "09ffc8a855e8",
+      "t": "Codex CLI 登录与计费"
     },
     "orig:conductor:perf.summary": {
-      "h": "9c32db92a2ad",
-      "t": "**T3 Code 在终端中显示超大文件的速度是 Conductor 的十倍以上。** 重新打开项目最快的是 Conductor。Conductor 和 T3 Code 克隆项目所用时间不到 Emdash 的一半。"
+      "h": "afa27303984d",
+      "t": "**T3 Code 在终端中显示超大文件的速度远快于 Conductor。** Conductor 重新打开项目最快。Conductor 和 T3 Code 克隆一个项目的速度都远快于 Emdash。"
     },
     "orig:conductor:perf.scope": {
       "h": "18bbff5f9773",
@@ -681,12 +681,16 @@
       "t": "每项任务三轮测试的中间时间 · Mac · 2026年12月28日"
     },
     "cmp:conductor:trial.summary": {
-      "h": "9c32db92a2ad",
-      "t": "**T3 Code 在终端中显示超大文件的速度是 Conductor 的十倍以上。** 重新打开项目最快的是 Conductor。Conductor 和 T3 Code 克隆项目所用时间不到 Emdash 的一半。"
+      "h": "afa27303984d",
+      "t": "**T3 Code 在终端中显示超大文件的速度远快于 Conductor。** Conductor 重新打开项目最快。Conductor 和 T3 Code 克隆一个项目的速度都远快于 Emdash。"
     },
     "cmp:conductor:trial.method": {
       "h": "203da092744b",
       "t": "2026年12月28日 · 我们在配备 M4、16 GB 内存和 macOS 27.0.1 的 Mac 上使用 Conductor 0.107.2、T3 Code Beta 和 Emdash。克隆使用 T3 Code 0.1.18 和 Emdash 1.2.29，重新打开和终端使用 T3 Code 0.1.17 和 Emdash 1.2.24。没有向任何 AI 模型发送内容。Conductor 已登录，T3 Code 未设置 AI 提供商，Emdash 使用 OpenCode 2.6.7。\n\n我们以每秒 60 帧录制屏幕。每项任务以窗口最后一次大的变化结束，之后五秒静止时间不计入。各应用轮流先开始，取三轮的中间时间。\n\n克隆时，我们复制了一个有 21,501 个文件的项目，并把应用响应每次点击和 Return 的时间相加，直到新项目的聊天框可以输入。打字和我们的停顿不计。Conductor 需要四次操作，其他应用需要五次。第一轮中，我们在 Conductor 里的第一次点击没有任何效果，因此三款应用都去掉这一轮，另做第四轮。Conductor 第四轮中，一次迟到的重绘增加了约六秒。我们予以保留。\n\n重新打开时，我们退出所有应用，从点击 Dock 开始计时，直到克隆项目的聊天框可以输入。Emdash 第一轮用时 8.2 秒，之后约 3.4 秒。\n\n终端测试中，我们对显示 110 MB、500 万行文件的命令按下 Return，计时到最后一行出现。各应用保持平常的终端大小。Emdash 有一次用时 7.1 秒，其余约 3 秒。"
+    },
+    "cmp:conductor:link[1]": {
+      "h": "5ce0faed26bc",
+      "t": "Conductor 工作流"
     }
   }
 }

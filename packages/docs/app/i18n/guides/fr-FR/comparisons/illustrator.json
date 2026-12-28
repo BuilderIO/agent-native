@@ -5,8 +5,8 @@
       "t": "Vous repérez une faute dans un fichier Illustrator. **Pouvez-vous encore la corriger si les lettres sont devenues des formes ?**"
     },
     "alt:illustrator:quickTake": {
-      "h": "ce17ea166f3a",
-      "t": "Choisis **VectorCraft** pour un logo livré en PDF, **Inkscape** pour un projet SVG multipages et **SVG-Edit** pour réparer vite une icône. Garde **Illustrator** pour des passations .ai modifiables."
+      "h": "832151428cb6",
+      "t": "Choisissez **VectorCraft** pour un logo à livrer en PDF.\nUtilisez **Inkscape** pour un projet SVG multipage.\nEssayez **SVG-Edit** pour réparer rapidement une icône.\nGardez **Illustrator** pour les livrables .ai modifiables."
     },
     "alt:illustrator:overview": {
       "h": "571a445493c8",
@@ -437,8 +437,8 @@
       "t": "Comparez toutes les alternatives gratuites à Illustrator"
     },
     "orig:illustrator:perf.summary": {
-      "h": "79c1b093e979",
-      "t": "**Illustrator et VectorCraft ont ouvert une carte détaillée à peu près à la même vitesse**, avec SVG-Edit en retard d'environ une seconde. Sur un logo simple, la différence peut être moins visible.\n\n**L'enregistrement en SVG a semblé rapide dans les trois applications**, avec une légère avance pour VectorCraft."
+      "h": "c9d476e9fc41",
+      "t": "**Illustrator et VectorCraft ont ouvert une carte détaillée à peu près au même rythme**, SVG-Edit étant un peu en retrait. Sur un logo simple, vous remarquerez peut-être moins de différence.\n\n**L'enregistrement en SVG a semblé rapide dans les trois**, avec VectorCraft légèrement en tête."
     },
     "orig:illustrator:perf.scope": {
       "h": "e54cb4173b8e",
@@ -585,8 +585,8 @@
       "t": "**Il gère les dessins occasionnels** sans problème."
     },
     "cmp:illustrator:fb[2].miss": {
-      "h": "5fabaf84697a",
-      "t": "**Des commandes plus faciles à utiliser.** Une personne a également manqué des outils permettant de combiner et de découper des formes. La plupart de ces commentaires concernent des versions plus anciennes."
+      "h": "3baa73067c1a",
+      "t": "**Des commandes plus simples** pour combiner et découper des formes. La plupart des commentaires concernent d’anciennes versions."
     },
     "cmp:illustrator:fb[2].q[0].text": {
       "h": "0c17bd058aec",
@@ -621,16 +621,16 @@
       "t": "LightBurn Software Forum, 2023"
     },
     "cmp:illustrator:trial.summary": {
-      "h": "79c1b093e979",
-      "t": "**Illustrator et VectorCraft ont ouvert une carte détaillée à peu près à la même vitesse**, avec SVG-Edit en retard d'environ une seconde. Sur un logo simple, la différence peut être moins visible.\n\n**L'enregistrement en SVG a semblé rapide dans les trois applications**, avec une légère avance pour VectorCraft."
+      "h": "c9d476e9fc41",
+      "t": "**Illustrator et VectorCraft ont ouvert une carte détaillée à peu près au même rythme**, SVG-Edit étant un peu en retrait. Sur un logo simple, vous remarquerez peut-être moins de différence.\n\n**L'enregistrement en SVG a semblé rapide dans les trois**, avec VectorCraft légèrement en tête."
     },
     "cmp:illustrator:trial.method": {
       "h": "a7c0448df2e2",
       "t": "Le 24 décembre 2026, nous avons chronométré VectorCraft 0.25.3 (édition Web) et SVG-Edit 7.5.0 sur un Mac mini équipé d’une puce M4, de 10 cœurs et de 16 Go, sous macOS 26.6.2 et Chrome 159. Les deux applications s’exécutaient dans Chrome depuis un petit serveur sur le même Mac, à tour de rôle. Le 25 décembre, nous avons chronométré Adobe Illustrator 31.0.1 sur un autre Mac mini du même modèle et doté de la même version de macOS. Chaque application a effectué chaque tâche cinq fois, et nous avons retenu le temps médian. Nous avons chronométré trois tâches distinctes sur une carte de 35 MB, chacune sur une nouvelle copie : l’ouvrir, rendre une île noire et enregistrer la carte au format SVG. Nous avons toujours cliqué sur les commandes visibles et n’avons pas chronométré le lancement des applications. La carte est une image générée d’îles, de 8,100 × 5,400, avec 19,529 zones irrégulières de 112 points chacune et quatre repères carrés dans les coins. Elle est bien plus détaillée qu’un logo ou une icône classique. Le temps d’ouverture commence au premier clic dans le menu et s’arrête une fois la carte ajustée à la fenêtre, une zone sélectionnée puis la sélection annulée. Nous avons ouvert la carte test, puis une autre carte. Seule la dernière ouverture de la carte test a été comptabilisée. Pour le changement de couleur, le chronomètre démarre quand on encadre l’île avec une sélection et s’arrête après avoir modifié son fond, annulé la sélection, sélectionné une zone modifiée puis annulé la sélection. Pour l’enregistrement, le chronomètre démarre au premier clic sur le menu d’enregistrement et s’arrête à la dernière modification du fichier dans les options. Les deux secondes d’attente pour vérifier que l’enregistrement est terminé, ainsi que la réouverture du fichier pour vérifier les modifications, ne sont pas comptées. La copie enregistrée reprend les couleurs d’origine. Nous avons aussi groupé une île sur la carte. Cela a pris moins d’une seconde dans les trois applications, donc cette tâche n’est pas comptabilisée. Dans SVG-Edit, l’ouverture comprend deux clics pour ajuster le dessin à la fenêtre. VectorCraft le fait automatiquement. Nous attribuons la note maximale à toute application dont le temps est à moins d’un dixième de seconde du plus rapide, en ne comptant que l’attente supplémentaire au-delà de cet écart. Illustrator a été testé sur un autre Mac du même modèle. Les trois applications continuaient d’utiliser le processeur entre les étapes après l’affichage du résultat. Nous avons arrêté le chronomètre de chaque étape dès que son résultat apparaissait. Sur un tour complet, cette activité en arrière-plan a utilisé environ 28 à 30 secondes de temps processeur dans Illustrator, 23 à 25 dans VectorCraft et 10 à 11 dans SVG-Edit. Nous accordons une marge d’un dixième de seconde à chaque tâche. En comptant chaque clic séparément, les trois applications obtiendraient un A. VectorCraft a ouvert la carte en environ 2.1 secondes sur deux tours et 3.5 secondes sur les trois autres. Nous ne savons pas pourquoi. Nous n’avons pas pu prouver que chaque étape avait fini de s’afficher. Avec 57 millisecondes supplémentaires pour ces étapes dans seulement certaines applications, Illustrator ou SVG-Edit pourraient obtenir un A, et aucune des deux ne descendrait en dessous d’un B."
     },
     "cmp:illustrator:add[0].summary": {
-      "h": "5dfacbb503cf",
-      "t": "**Recolorer une partie d’une carte dense a semblé environ trois fois plus lent dans Inkscape que dans VectorCraft.** L’ouverture et l’enregistrement ont chacun pris moins d’une seconde de plus dans Inkscape."
+      "h": "cae140628fd8",
+      "t": "**VectorCraft a recoloré une partie d'une carte dense bien plus vite qu'Inkscape.** Il a aussi ouvert et enregistré un peu plus vite."
     },
     "cmp:illustrator:add[0].method": {
       "h": "9776e74aa2cc",

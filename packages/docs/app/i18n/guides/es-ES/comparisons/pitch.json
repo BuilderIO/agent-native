@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:pitch:lead": {
-      "h": "c1cb98da8177",
-      "t": "**El título sobrevivió al paso a Pitch.** Desapareció la foto del telescopio que llenaba la portada de la presentación de la NASA."
+      "h": "9621fe27f94d",
+      "t": "**¿Creará tu equipo las diapositivas en conjunto o vas a presentar un archivo de PowerPoint que debe verse exactamente igual que antes?**"
     },
     "alt:pitch:quickTake": {
-      "h": "781154f6de3e",
-      "t": "Elige **Pitch** para edición en vivo en equipo. Edita y envía archivos PowerPoint gratis con **DeckCraft**. Crea un deck nuevo con un agente de código en **Open Slide** y publícalo en tu propio sitio."
+      "h": "2d51b7992ef5",
+      "t": "Elige **Pitch** para edición en equipo en tiempo real.\nUsa **DeckCraft** para editar y enviar archivos de PowerPoint gratis.\nConstruye con un agente de código en **Open Slide** para publicar una nueva presentación en tu web."
     },
     "alt:pitch:overview": {
       "h": "2715cdfa8eb9",
@@ -101,8 +101,8 @@
       "t": "¿Mis presentaciones de PowerPoint se importarán limpias en Pitch?"
     },
     "alt:pitch:orig.rev.qa[2].a": {
-      "h": "8b6f5384ef20",
-      "t": "**Las imágenes pueden desaparecer incluso en una presentación panorámica.** Pitch eliminó la foto del telescopio de nuestra portada de la NASA y cambió el fondo de negro a crema. Pitch también advierte que las animaciones y los vídeos incrustados no se trasladarán."
+      "h": "fd8f63a31f4d",
+      "t": "**Las imágenes pueden desaparecer incluso en una presentación panorámica.** Pitch mantuvo el título, pero eliminó la foto del telescopio de nuestra portada de la NASA y cambió el fondo de negro a crema. Pitch también advierte de que las animaciones y los vídeos incrustados no se transfieren."
     },
     "alt:pitch:orig.rev.qa[2].sources[0]": {
       "h": "87704a6dc0f3",
@@ -533,8 +533,8 @@
       "t": "A la gente le gustan las **plantillas bonitas, el trabajo en equipo fácil y los enlaces sencillos** de Pitch."
     },
     "cmp:pitch:fb[0].miss": {
-      "h": "0d526770d345",
-      "t": "**Herramientas de formas más fáciles.** Una persona quiere unir dos formas con una flecha directamente desde el lienzo."
+      "h": "dd68a76e1219",
+      "t": "**Formas más sencillas de conectar formas** directamente sobre el lienzo."
     },
     "cmp:pitch:fb[0].q[0].text": {
       "h": "b633f6f4e638",
@@ -573,8 +573,8 @@
       "t": "Los desarrolladores elogian **la exportación a PDF de Open Slide** y la idea que hay detrás."
     },
     "cmp:pitch:fb[1].miss": {
-      "h": "f232e83422dd",
-      "t": "Dos personas informan de **animaciones perdidas camino de PowerPoint**, y otra dice que las tablas son difíciles de editar ahí. Los informes que citamos vienen de la lista pública de problemas de Open Slide, donde va la gente cuando algo se rompe."
+      "h": "e07eee765e43",
+      "t": "**Exportaciones a PowerPoint** que conservan las animaciones y dejan las tablas fáciles de editar. Los informes proceden de la lista pública de incidencias de Open Slide."
     },
     "cmp:pitch:fb[1].q[0].text": {
       "h": "00f1420728a2",
@@ -601,8 +601,8 @@
       "t": "GitHub, 2026"
     },
     "cmp:pitch:fb[2].love": {
-      "h": "78335dcdc0c0",
-      "t": "A una fan le gusta **cómo gestiona DeckCraft los archivos de PowerPoint** en un portátil modesto."
+      "h": "382c57d6616b",
+      "t": "**Trabajar con archivos de PowerPoint** en un portátil modesto."
     },
     "cmp:pitch:fb[2].miss": {
       "h": "c171427715df",
@@ -753,8 +753,8 @@
       "t": "Editar una presentación de 465 diapositivas"
     },
     "cmp:pitch:add[0].summary": {
-      "h": "02af0c6fac37",
-      "t": "**Con 465 diapositivas, DeckCraft fue más rápido que Pitch en todo excepto al abrir la presentación.** Duplicar todas las diapositivas le llevó a DeckCraft 0.4 segundos y a Pitch 2.2. Deshacerlo le llevó 0.3 segundos y 2.2 a Pitch."
+      "h": "1e4678f4572c",
+      "t": "**Con una presentación muy larga, DeckCraft fue más rápido que Pitch en todo excepto en abrirla.**"
     },
     "cmp:pitch:add[0].method": {
       "h": "b0c9eefa0ea8",

@@ -69,14 +69,15 @@ export const mailcraftTrial: Trial = {
 };
 
 const macSummary =
-  "**MailCraft’s desktop app was fastest on Mac at showing the inbox, searching and opening messages.** MailCraft and Thunderbird opened a batch of messages in under a second, while Outlook took about three seconds. Outlook showed the inbox sooner than Thunderbird but searched more slowly.";
+  "**MailCraft’s desktop app was fastest on Mac at showing the inbox, searching and opening messages.** Outlook opened a batch of messages more slowly than MailCraft and Thunderbird. It showed the inbox sooner than Thunderbird but searched more slowly.";
 export const outlookPerformance = {
   summary: macSummary,
-  scope: "Middle time of three rounds per job · Mac · December 28, 2026",
+  scope:
+    "Middle time per job over three or five rounds · Mac · December 28, 2026",
   method:
-    "On December 28, 2026, we timed Microsoft Outlook 16.118, Thunderbird 162.0 and MailCraft 0.19.0’s Mac desktop app on the same Mac mini (M2, 16 GB, macOS 26.6.2). All three used made-up mail on our own local server, with 6,001 messages in the inbox, 2,000 in Archive and 300 in Sent. We started each app after quitting all three and stopped once the inbox list stopped changing. In Archive we pasted three searches for known notes and stopped when the matching results showed. We opened seven downloaded messages and timed each click until the reading pane stopped changing. We added the waits for each job and left out pauses between actions. The app order changed each round.",
+    "On December 28, 2026, we timed Microsoft Outlook 16.118, Thunderbird 162.0 and MailCraft 0.19.0’s Mac desktop app on the same Mac mini (M2, 16 GB, macOS 26.6.2). All three used made-up mail on our own local server, with 6,001 messages in the inbox, 2,000 in Archive and 300 in Sent. We started each app after quitting all three and stopped once the inbox list stopped changing. In Archive we pasted three searches for known notes and stopped when the matching results showed. We opened seven downloaded messages and timed each click until the reading pane stopped changing. We added the waits for each job and left out pauses between actions. The app order changed each round. The start job ran five times and the other jobs three. The last two starts ran later the same day with a new local test certificate.",
   limits:
-    "Thunderbird searched with Quick Filter, Outlook with Current Folder selected and MailCraft with its search box. In Outlook we also pressed Return. Each app opened the first seven messages in its own Archive order, so they weren’t the same messages, and they had already been opened in practice. We checked all three folder counts in MailCraft and Thunderbird; in Outlook we didn’t check the Archive total. In one round Thunderbird’s start took about five seconds: its inbox rows were readable just before a late reply count finished the list. Leaving out one round at a time gave Thunderbird a C or a D. Opening an attachment took under a second in all three, so it doesn’t count. Outlook and MailCraft reached the server through a local encrypting relay; Thunderbird connected directly. A remote server could change these times. We didn’t record background activity for each round.",
+    "Thunderbird searched with Quick Filter, Outlook with Current Folder selected and MailCraft with its search box. In Outlook we also pressed Return. Each app opened the first seven messages in its own Archive order, so they weren’t the same messages, and they had already been opened in practice. We checked all three folder counts in MailCraft and Thunderbird; in Outlook we didn’t check the Archive total. In one round Thunderbird’s start took about five seconds: its inbox rows were readable just before a late reply count finished the list. Leaving out one round at a time kept Thunderbird at C. Opening an attachment took under a second in all three, so it doesn’t count. Outlook and MailCraft reached the server through a local encrypting relay; Thunderbird connected directly. A remote server could change these times. We didn’t record background activity for each round.",
   evidence: "How we timed all three apps and every round",
 };
 export const outlookTrial: Trial = {
@@ -94,8 +95,8 @@ export const outlookTrial: Trial = {
       tasks: [
         {
           task: "Start the app and show the inbox",
-          ms: [1025, 993, 997],
-          rounds: [1, 2, 3],
+          ms: [1025, 993, 997, 1011, 1024],
+          rounds: [1, 2, 3, 4, 5],
           actions: 1,
         },
         {
@@ -117,8 +118,8 @@ export const outlookTrial: Trial = {
       tasks: [
         {
           task: "Start the app and show the inbox",
-          ms: [1395, 5025, 1445],
-          rounds: [1, 2, 3],
+          ms: [1395, 5025, 1445, 1371, 1381],
+          rounds: [1, 2, 3, 4, 5],
           actions: 1,
         },
         {
@@ -140,8 +141,8 @@ export const outlookTrial: Trial = {
       tasks: [
         {
           task: "Start the app and show the inbox",
-          ms: [487, 485, 509],
-          rounds: [1, 2, 3],
+          ms: [487, 485, 509, 489, 470],
+          rounds: [1, 2, 3, 4, 5],
           actions: 1,
         },
         {

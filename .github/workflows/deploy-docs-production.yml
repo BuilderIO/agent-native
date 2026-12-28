@@ -18,6 +18,7 @@ on:
       - "packages/toolkit/**"
       - "scripts/netlify-prebuilt-target.ts"
       - "scripts/netlify-prebuilt-build.ts"
+      - "scripts/keep-previous-assets.ts"
       - "scripts/netlify-migration-url.ts"
       - "scripts/netlify-api-error.ts"
       - "scripts/netlify-api-request.ts"

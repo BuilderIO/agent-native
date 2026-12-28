@@ -5,8 +5,8 @@
       "t": "**Chrome を離れる理由の1つは、Chrome が切り捨てた拡張機能を使い続けることです。** オリジナルの uBlock Origin はどこでまだ使えますか？"
     },
     "alt:google-chrome:quickTake": {
-      "h": "cd74b4fedfab",
-      "t": "**Firefox** はバランスの取れたベストです。Chrome 拡張機能を維持？ **Brave**。タブに溺れている？ **Zen** のプロジェクトワークスペースは秀逸です。"
+      "h": "8cf82c78e1f4",
+      "t": "**Firefox**は最もバランスの取れた万能ブラウザです。\n**Brave**ならChrome拡張機能をそのまま使い続けられます。\n**Zen**はプロジェクトごとにタブをワークスペースへ整理できます。"
     },
     "alt:google-chrome:overview": {
       "h": "118cdc4a2902",
@@ -145,16 +145,16 @@
       "t": "**Brave には独自の同期があります。** タブを電話で見たい場合、そこにも Brave が必要です。人間であることの確認を多く見るようになったと報告する人もいます。"
     },
     "alt:google-chrome:app:brave.slides[0].alt": {
-      "h": "8d8b2c6a7a82",
-      "t": "Shields パネルをローカルのスケジュール ページの上に開いた Brave で、Shields が有効で、トラッカー 5 件、広告、その他がブロックされていることと、展開した詳細オプションが表示されています。"
+      "h": "14a8395c5b4c",
+      "t": "NASA のページ上の Webb 宇宙望遠鏡の Cosmic Cliffs に重ねて開いた Brave Shields。4 件のトラッカーや広告などがブロックされています。"
     },
     "alt:google-chrome:app:brave.slides[1].alt": {
       "h": "8fd3b09a2b2a",
       "t": "左サイドバーにタブ5つがあり、架空の雑誌 Larkhollow Journal と、湖、山の頂上、海岸の灯台の写真を表示する Brave"
     },
     "alt:google-chrome:app:brave.slides[2].alt": {
-      "h": "77c9ffa1c576",
-      "t": "Brave での架空の Harbor picnic ノートページ。ページが色付きカードを過ぎて下にスクロールし、止まり、また上に戻ります。"
+      "h": "437b52a5484b",
+      "t": "Brave で開いた Wikivoyage のロフォーテンガイド。山並みのパノラマとレーヌの空撮写真が表示されています。"
     },
     "alt:google-chrome:app:brave.slides[3].alt": {
       "h": "46833aaba8a3",
@@ -273,20 +273,20 @@
       "t": "**各プロジェクトに独自のタブ一式があります。** 1つのウィンドウに最大4ページを置いたり、場所を失わずにリンクをのぞいたりできます。"
     },
     "alt:google-chrome:app:zen.bad": {
-      "h": "4a7092a58bff",
-      "t": "**Zen は Chrome 拡張機能の代わりに Firefox のアドオンが必要で、スマートフォンアプリもありません。** Mac の Zen 1.28b で保護されたテスト動画が再生されました。Netflix は試していません。"
+      "h": "35d9a33959ba",
+      "t": "**Zen は Chrome 拡張機能の代わりに Firefox のアドオンが必要で、スマートフォンアプリもありません。**"
     },
     "alt:google-chrome:app:zen.slides[0].alt": {
-      "h": "a5115b13e8f0",
-      "t": "Zen で2ページが並び、1つは地球全体の写真、もう1つは月の上の地球で、左にサイドバーのタブがあります"
+      "h": "c773bac31abb",
+      "t": "Zen Split View は Zion と Yellowstone 国立公園のガイドを並べて表示します。"
     },
     "alt:google-chrome:app:zen.slides[0].credit[0]": {
-      "h": "0ab9772f2aab",
-      "t": "NASA／アポロ17号乗組員"
+      "h": "5a09f629c258",
+      "t": "ザイオン国立公園 · Wikivoyage の投稿者"
     },
     "alt:google-chrome:app:zen.slides[0].credit[1]": {
-      "h": "23a3bd8b5611",
-      "t": "NASA／ビル・アンダース"
+      "h": "7af0ef53ae3a",
+      "t": "イエローストーン国立公園 · Wikivoyage の投稿者"
     },
     "alt:google-chrome:app:zen.rev.intro": {
       "h": "6180040cb71b",
@@ -305,14 +305,10 @@
       "t": "**場所を失わずにリンクを確認できます。** Glance は今いるページの上に開きます。閉じるか、タブとして保持します。最大4ページも並べられます。"
     },
     "alt:google-chrome:app:zen.rev.bad[0]": {
-      "h": "cc092ca14b0e",
-      "t": "**Zen で Netflix そのものは試していません。** Mac の 1.28b では保護されたテスト動画が再生されました。Zen は 1.27.1b では保護された動画が再生できないとしていました。"
-    },
-    "alt:google-chrome:app:zen.rev.bad[1]": {
       "h": "21f735352c6d",
       "t": "**Zen の電話アプリはありません。** 電話では同じ Mozilla アカウントで Firefox を使えます。"
     },
-    "alt:google-chrome:app:zen.rev.bad[2]": {
+    "alt:google-chrome:app:zen.rev.bad[1]": {
       "h": "fe236be93f16",
       "t": "**ある人については Zen でインタラクティブなサイトの見え方がおかしく、別の人については Zen がメモリを消費することがありました。**"
     },
@@ -452,10 +448,6 @@
       "h": "ba98345ac5af",
       "t": "**Brave、Zen、Firefox は Chrome のブックマークを取り込めます。** Zen と Firefox は、テスト用の保存パスワードも引き継ぎました。"
     },
-    "alt:google-chrome:compat.table.caption": {
-      "h": "08c088797943",
-      "t": "Zen の開いているタブについては確認できていません。"
-    },
     "alt:google-chrome:compat.table.col[0]": {
       "h": "ef02b11f8d9e",
       "t": "Chrome からのブックマーク"
@@ -525,12 +517,12 @@
       "t": "上部に5つのタブが並ぶ Google Chrome。うち3つは青い「冬の旅行」タブグループにまとまり、海辺の灯台の写真を載せた架空の Larkhollow Journal の記事が表示されています"
     },
     "orig:google-chrome:perf.summary": {
-      "h": "06997b37edc5",
-      "t": "**Firefox と Zen は3つの処理すべてを Chrome と Brave より早く終え**、サムネイルのページを約4倍の速さで描きました。Chrome と Brave は3つの処理とも僅差でした。"
+      "h": "978d55c0630e",
+      "t": "**Firefox と Zen は Chrome や Brave の約4倍の速さでサムネイルを描画しました。** これが macOS 上の負荷の高い3つのローカルページで最も大きな差でした。Firefox と Zen は長いマニュアルを開く処理や大きな表の並べ替えもより速く行いました。Chrome と Brave は終始僅差でした。"
     },
     "orig:google-chrome:perf.scope": {
-      "h": "57778abae4c2",
-      "t": "1台の Mac mini で3種類の作業をそれぞれ3回実施しました。"
+      "h": "566b0b4dc2e0",
+      "t": "1台の Mac mini に保存された負荷の高い3つのページで、それぞれ3回ずつ実施しました。これらの評価はウェブサイトの読み込み速度を測定するものではありません。"
     },
     "orig:google-chrome:perf.method": {
       "h": "8ad0495ce7a8",
@@ -565,8 +557,8 @@
       "t": "ほとんどの人には **Firefox** から始めるのがおすすめです。仕事が Chrome 拡張機能に依存するなら、**Brave** が移行を容易にします。異なるプロジェクトにまたがる何十ものタブを管理するなら **Zen** を選びます。デバイス間で Google の緊密な連携が生産性を保つなら、**Chrome** を使い続けましょう。"
     },
     "cmp:google-chrome:method": {
-      "h": "bbb7fa4a7171",
-      "t": "最終更新日 2026年12月。この機能一覧では Google Chrome、Brave、Zen、Firefox を比較しています。各社のウェブサイト、ドキュメント、リリースノート、公開コードに加え、独立したガイドも参考にしました。Mac の Zen 1.27.1b でプロファイルを自分たちで確認しました。答えを確認できなかった項目は、その旨を記載しています。\n\nこのページのユーザーレビューの分類には Gemini モデルを使用しました。開発元の Google は Google Chrome も開発しています。\n\nGoogle Chrome は Google LLC の商標です。このガイドは Google の承認を受けておらず、Google との提携もありません。"
+      "h": "af3c5ae2bce1",
+      "t": "最終更新日 2026年12月。この機能一覧では Google Chrome、Brave、Zen、Firefox を比較しています。各社のウェブサイト、ドキュメント、リリースノート、公開コードに加え、独立したガイドも参考にしました。Mac の Zen 1.27.1b でプロファイルを自分たちで確認しました。Mac の Chrome、Brave 1.101.68、Zen 1.28b で保護された動画を再生しました。Firefox では試していません。答えを確認できなかった項目は、その旨を記載しています。\n\nこのページのユーザーレビューの分類には Gemini モデルを使用しました。開発元の Google は Google Chrome も開発しています。\n\nGoogle Chrome は Google LLC の商標です。このガイドは Google の承認を受けておらず、Google との提携もありません。"
     },
     "cmp:google-chrome:row:chrome-web-store-extensions.note": {
       "h": "6f17571866a4",
@@ -601,8 +593,8 @@
       "t": "Google Chrome：非常に目立つ広告のみです。Firefox：既知のトラッカーは自動的にブロックされますが、広告のブロックにはアドオンが必要です。Zen では利用できる場合、セットアップ中に無料アドオンの uBlock Origin があらかじめ選択されています。選択しないこともできます。"
     },
     "cmp:google-chrome:row:netflix-and-other-protected-video.note": {
-      "h": "e92e8e3bf971",
-      "t": "Mac の Chrome、Brave 1.101.68、Zen 1.28b で保護されたテスト動画が再生されました。Brave では先に Widevine をオンにする必要がありました。Netflix は試していません。Google は Firefox Browser が Widevine に対応していると掲載していますが、そこでは動画を再生していません。"
+      "h": "5aba42757cb5",
+      "t": "Chrome、Brave、Zenは保護された動画サンプルを再生できました。Braveでは先にWidevineを有効にしてください。GoogleはFirefoxも対応ブラウザーとして記載しています。"
     },
     "cmp:google-chrome:row:private-windows.note": {
       "h": "dd23d59fb0de",
@@ -629,8 +621,8 @@
       "t": "Google Chrome：Gemini。Brave：Leo。Zen は Firefox に付属するチャットボットをオフにします。Firefox：サイドバーで ChatGPT、Claude、Gemini などのプロバイダーを選び、設定でオフにできます。"
     },
     "cmp:google-chrome:fb[0].love": {
-      "h": "0cb195343ca9",
-      "t": "**人々はサイトがそのまま動くことを気に入っています。** ある人はパスワード同期のために使い続けています。"
+      "h": "4fba28da2d4f",
+      "t": "**問題なく動作するサイト**と同期が維持されるパスワード管理。"
     },
     "cmp:google-chrome:fb[0].miss": {
       "h": "af47186501af",
@@ -697,8 +689,8 @@
       "t": "**保持するタブとそうでないタブを分ける方法です。**"
     },
     "cmp:google-chrome:fb[2].miss": {
-      "h": "b842f5672d50",
-      "t": "**人々はより多くの速度とメモリの余裕を求めています。** サイトが遅かったり反応しなかったりする人もいます。Zen が RAM を多く使うと言います。"
+      "h": "e496d224637d",
+      "t": "**メモリの大量消費と動作の低下。** サイトが遅い、または反応しないと感じる人もいます。Zen が大量の RAM を消費するという意見もあります。"
     },
     "cmp:google-chrome:fb[2].q[0].text": {
       "h": "f7374a2c7852",
@@ -717,8 +709,8 @@
       "t": "Hacker News, 2026"
     },
     "cmp:google-chrome:trial.summary": {
-      "h": "06997b37edc5",
-      "t": "**Firefox と Zen は3つの処理すべてを Chrome と Brave より早く終え**、サムネイルのページを約4倍の速さで描きました。Chrome と Brave は3つの処理とも僅差でした。"
+      "h": "978d55c0630e",
+      "t": "**Firefox と Zen は Chrome や Brave の約4倍の速さでサムネイルを描画しました。** これが macOS 上の負荷の高い3つのローカルページで最も大きな差でした。Firefox と Zen は長いマニュアルを開く処理や大きな表の並べ替えもより速く行いました。Chrome と Brave は終始僅差でした。"
     },
     "cmp:google-chrome:trial.method": {
       "h": "8ad0495ce7a8",
@@ -841,8 +833,8 @@
       "t": "上にタブ5つがあり、そのうち3つが青い Winter trip タブグループにある Google Chrome で、架空の Larkhollow Journal 記事と海岸の灯台の写真を表示しています"
     },
     "alt:google-chrome:app:brave.slides[2].clip.alt": {
-      "h": "77c9ffa1c576",
-      "t": "Brave での架空の Harbor picnic ノートページ。ページが色付きカードを過ぎて下にスクロールし、止まり、また上に戻ります。"
+      "h": "d10c4ad11c9b",
+      "t": "Brave でロフォーテンの記事を閲覧し、ハルシュタットとマテーラを並べた分割表示へ切り替えています。"
     },
     "orig:google-chrome:win.alt": {
       "h": "e9cbf3c155aa",
@@ -853,28 +845,28 @@
       "t": "左サイドバーにタブが並び、NASA Earth Observatory ページを表示した Google Chrome"
     },
     "alt:google-chrome:app:firefox.slides[0].alt": {
-      "h": "9e0136c0c178",
-      "t": "macOS 上の Firefox で NASA の Earth ページが開いており、上部には Earth タブと science.nasa.gov のアドレスバーが見えます。下には宇宙から見た地球の写真があり、その横には「Earth, Your home. Our mission.」という言葉が添えられています。"
+      "h": "9453ba58f4d5",
+      "t": "京都ガイドの横に、Japan trip と Try this food にグループ化された垂直タブを表示する Firefox。"
     },
     "alt:google-chrome:app:firefox.slides[1].alt": {
-      "h": "d216d2dfcb2b",
-      "t": "macOS 上の Firefox で NASA の Moon ページを開き、Reader View を表示している様子。上部には Earth、Mars、Earth's Moon のタブと science.nasa.gov のアドレスバーがあり、左側には Caela Barry による記事 Earth's Moon とその Reader View コントロールが表示されている"
+      "h": "5deda5df7a49",
+      "t": "Firefox のリーダービューで開いた O. Henry の The Gift of the Magi。"
     },
     "alt:google-chrome:app:firefox.slides[2].alt": {
-      "h": "0110f1751c41",
-      "t": "macOS 上の Firefox で NASA の Apollo 11 ページを開いている様子。上部には Apollo 11 タブと nasa.gov のアドレスバーがあり、下にはミッションの情報と、展開された U.S. flag に向き合う月の上の Buzz Aldrin の写真が表示されている"
+      "h": "f844a6c06b99",
+      "t": "お好み焼きのレシピの上に浮かぶ Firefox のピクチャーインピクチャーウィンドウで再生中の Spring。"
     },
     "alt:google-chrome:app:zen.slides[1].alt": {
-      "h": "b1180a643652",
-      "t": "Zen が街路樹に関する記事を温度グラフまで下にスクロールし、その後上部に戻ります。"
+      "h": "0b287a7056cd",
+      "t": "Zen で Yosemite ガイドの上に Glance パネルでリンクを開き、その後閉じる様子。"
     },
     "alt:google-chrome:app:zen.slides[1].clip.alt": {
-      "h": "b1180a643652",
-      "t": "Zen が街路樹に関する記事を温度グラフまで下にスクロールし、その後上部に戻ります。"
+      "h": "0b287a7056cd",
+      "t": "Zen で Yosemite ガイドの上に Glance パネルでリンクを開き、その後閉じる様子。"
     },
     "cmp:google-chrome:add[0].summary": {
       "h": "5a8a86ccb52d",
-      "t": "Linuxでは、Firefoxが3つの作業すべてでZenに僅差で追随しました。BraveとChromiumは各作業でより時間がかかりました。Chrome、Brave、Zenは上記のMac評価を維持します。"
+      "t": "Linux では、Firefox が 3 つの作業すべてで Zen に近い結果を出しました。Brave と Chromium は各作業でより時間がかかりました。Chrome、Brave、Zen の Mac 評価は上記のとおりです。"
     },
     "cmp:google-chrome:add[0].method": {
       "h": "d0d8aef890d4",

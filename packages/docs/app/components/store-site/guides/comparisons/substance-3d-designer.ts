@@ -13,7 +13,7 @@ export const substance3dDesigner: GuideData = {
     {
       name: "Substance 3D Designer",
       love: "Artists who use Designer like **its node-based approach to building materials**.",
-      miss: "One artist says **complex materials take a lot of effort** to build.",
+      miss: "**Less effort** to build complex materials.",
       quotes: [
         {
           emphasis: "really liked the approach",
@@ -31,7 +31,7 @@ export const substance3dDesigner: GuideData = {
     },
     {
       name: "MaterialCraft",
-      miss: "**Some library noises fail at higher scales**, one user reported.",
+      miss: "**Noise patterns that work at larger scales.**",
       quotes: [
         {
           emphasis: "fail at higher scales",

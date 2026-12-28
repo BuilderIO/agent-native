@@ -121,8 +121,8 @@
       "t": "Homebrew incluye una nueva versión de Excel para Mac en cada uno de los 12 meses que comprobamos."
     },
     "rev:gridcraft:method[5][0]": {
-      "h": "d2ef1f778971",
-      "t": "Sustituimos dos de nuestros 20 libros originales después de la primera ronda. Una persona que no había visto ningún resultado eligió los nuevos, y todas las aplicaciones recibieron los mismos dos. Dos de los 20 son archivos de ejemplo que una biblioteca de software conserva para sus propias pruebas. Diez proceden de los sitios web de sus propios editores. Ocho son plantillas de una colección pública de otra persona, y solo podemos saber quién las creó por los propios archivos. Cambiamos una celda en la versión web de GridCraft, guardamos una copia y la comprobamos en Excel para Mac. El 28 de diciembre repetimos los cambios tanto en la versión web de los creadores de GridCraft como en la edición que instala Get. Las pantallas y las copias guardadas coincidieron en los 20 libros. La nota de compatibilidad de archivos cuenta las copias que conservaron el cambio y se veían bien en ambas aplicaciones. La nota de Desarrollo de GridCraft abarca solo su primer mes completo, noviembre de 2026. En una prueba aparte, otra persona ejecutó "
+      "h": "da28c176efb0",
+      "t": "Sustituimos dos de nuestros 20 libros originales después de la primera ronda. Una persona que no había visto ningún resultado eligió los nuevos, y todas las aplicaciones recibieron los mismos dos. Dos de los 20 son archivos de ejemplo que una biblioteca de software conserva para sus propias pruebas. Diez proceden de los sitios web de sus propios editores. Ocho son plantillas de una colección pública de otra persona, y solo podemos saber quién las creó por los propios archivos. Cambiamos una celda en la versión web de GridCraft, guardamos una copia y la comprobamos en Excel para Mac. El 28 de diciembre repetimos los cambios tanto en la versión web de los creadores de GridCraft como en la edición que instala Get. Las pantallas y las copias guardadas coincidieron en los 20 libros. La nota de compatibilidad de archivos cuenta las copias que conservaron el cambio y se veían bien en ambas aplicaciones. En una prueba aparte, otra persona ejecutó "
     },
     "rev:gridcraft:method[5][1]": {
       "h": "e0e77e8005c4",
@@ -493,12 +493,12 @@
       "t": "Descargar GridCraft"
     },
     "rev:gridcraft:rep:fb[0].love": {
-      "h": "cac6294e986d",
-      "t": "**Sirve para las hojas de cálculo del día a día.** Una persona que lo reseñó abrió un libro con fórmulas pero sin resultados guardados y comprobó que GridCraft las calculaba correctamente."
+      "h": "3b06c04bd7b8",
+      "t": "**Trabajo diario con hojas de cálculo**, incluido el recálculo de fórmulas al abrir un libro."
     },
     "rev:gridcraft:rep:fb[0].miss": {
-      "h": "1af6eefcbde5",
-      "t": "**Encontrar fuentes e imprimir puede ser complicado.** Una persona solo veía unas pocas fuentes instaladas. Otra no encontró cómo imprimir, aunque la documentación de GridCraft menciona la impresión y la exportación a PDF."
+      "h": "2e5fe76b8730",
+      "t": "**Acceso más sencillo a las fuentes instaladas y a la impresión.** Los controles de impresión pueden ser difíciles de encontrar aunque la documentación incluya la impresión y la exportación a PDF."
     },
     "rev:gridcraft:rep:fb[0].q[0].text": {
       "h": "9b484f1bab27",
@@ -533,12 +533,12 @@
       "t": "GitHub, 2026"
     },
     "rev:gridcraft:rep:fb[1].love": {
-      "h": "5d3049e803a5",
-      "t": "**Es fácil probar una idea.** Una persona usa Excel para llevar un presupuesto personal y contrastar sus suposiciones con una tabla de números."
+      "h": "3f7d73f73680",
+      "t": "**Cálculos rápidos** para probar ideas y revisar un presupuesto."
     },
     "rev:gridcraft:rep:fb[1].miss": {
-      "h": "b7c5196419ce",
-      "t": "**Los códigos pueden convertirse en fechas.** Una persona cuenta que escribe 2-9 y obtiene una fecha sin darse cuenta."
+      "h": "581a8eea24ea",
+      "t": "**Mantener los códigos tal como se escriben.** Excel puede convertirlos en fechas sin previo aviso."
     },
     "rev:gridcraft:rep:fb[1].q[0].text": {
       "h": "0d2c445c4069",
@@ -605,8 +605,8 @@
       "t": "La plantilla Project Planner de Microsoft abierta en Microsoft Excel"
     },
     "orig:excel:perf.summary": {
-      "h": "732831a12a39",
-      "t": "**GenOffice Sheets abrió un libro grande en menos de la mitad del tiempo que Excel.** LibreOffice Calc tardó más del doble que Excel, y GridCraft casi el triple.\n\nExcel y GridCraft pegaron una tabla grande casi al instante, mientras que Calc y GenOffice Sheets necesitaron unos segundos. Excel fue el más rápido al guardar, con GenOffice Sheets muy cerca.\n\n**Prueba anterior, 22 de diciembre:** Calc recalculó y filtró el libro más rápido. Calc y la app para Mac de GridCraft lo ordenaron mucho más rápido que Excel. Estos resultados no cuentan para las notas."
+      "h": "ee0f9cdab8eb",
+      "t": "**GenOffice Sheets abrió un libro de cálculo grande mucho antes que Excel**, con LibreOffice Calc y GridCraft muy por detrás.\n\nExcel y GridCraft pegaron una tabla grande casi al instante, mientras que Calc y GenOffice Sheets tardaron más. Excel fue el más rápido al guardar, con GenOffice Sheets muy cerca.\n\n**Prueba anterior, 22 de diciembre:** Calc recalculó y filtró el libro más rápido. Calc y la app de Mac de GridCraft lo ordenaron mucho más rápido que Excel. Estos resultados no forman parte de las notas."
     },
     "orig:excel:perf.scope": {
       "h": "b43a49c636dd",
@@ -793,12 +793,12 @@
       "t": "Cambio del ID del artículo en la edición web"
     },
     "rev:gridcraft:story:compare-and-reshape.b[1].img[0].alt": {
-      "h": "070af4902fea",
-      "t": "Una tabla mensual de dos filas en Sheet1 en GridCraft. Data, Unpivot Columns crea una tabla de seis filas sin pivotar en una hoja nueva y, a continuación, Undo elimina la hoja nueva y vuelve al estado inicial."
+      "h": "5b2bbd6bca4d",
+      "t": "GridCraft convierte tres columnas mensuales en nueve filas en una hoja nueva y deja el original intacto."
     },
     "rev:gridcraft:story:compare-and-reshape.b[1].img[0].detail": {
-      "h": "8a994c7817a0",
-      "t": "Dos filas con tres meses cada una se convierten en seis filas en una hoja nueva."
+      "h": "4df51d8fe31b",
+      "t": "Tres filas con tres meses cada una pasan a ser nueve filas en una hoja nueva."
     },
     "rev:gridcraft:story:formulas.b[3].img[0].alt": {
       "h": "7c8972bc667f",
@@ -839,10 +839,6 @@
     "rev:gridcraft:story:pivottables.clip.alt": {
       "h": "fa5797f32586",
       "t": "La tabla dinámica de GridCraft muestra las ventas por región con una columna para cada mes."
-    },
-    "rev:gridcraft:quickTake": {
-      "h": "a512f220bda9",
-      "t": "Usa **GridCraft** para el trabajo en solitario. Quita los filtros antes de borrar filas porque las filas ocultas también pueden desaparecer."
     },
     "orig:excel:perf.short[f9bacf4cae35]": {
       "h": "1509f561f241",

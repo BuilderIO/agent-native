@@ -53,8 +53,8 @@
       "t": "ONLYOFFICE를 사용하면 Word 파일을 무료로 오프라인에서 편집할 수 있습니다. Word를 사용하는 사람에게 보낼 사본을 저장했을 때 페이지 나누기, 댓글, 변경 내용 추적이 어떻게 되는지 확인했습니다."
     },
     "rev:onlyoffice:v.intro": {
-      "h": "56c5225d7ebd",
-      "t": "**ONLYOFFICE Document Editor**가 저장한 문서에서는 댓글이 위치를 잃어도 페이지 수는 그대로일 수 있습니다."
+      "h": "bc419a47d55a",
+      "t": "**ONLYOFFICE Document Editor**를 사용하면 오프라인에서 Word 파일을 무료로 작업할 수 있습니다. 함께 편집하려면 연결된 서비스나 서버가 필요합니다."
     },
     "rev:onlyoffice:v.good[0]": {
       "h": "5178c65ea000",
@@ -377,12 +377,12 @@
       "t": "ONLYOFFICE 문서 편집기의 AI"
     },
     "rev:onlyoffice:rep:fb[0].love": {
-      "h": "144ba94c1eca",
-      "t": "**함께 글쓰기.** 한 사용자는 Word에서 무엇보다 대체할 수 없는 기능이라고 말합니다."
+      "h": "8e6dc442c960",
+      "t": "**함께 작성하고 편집하기.**"
     },
     "rev:onlyoffice:rep:fb[0].miss": {
-      "h": "b15526addb35",
-      "t": "**사진을 어렵지 않게 옮기기.** 한 사용자는 거의 평생 Word를 써 왔지만 아직도 규칙을 모르겠다고 합니다."
+      "h": "423ef8091023",
+      "t": "페이지의 나머지 부분을 흐트러뜨리지 않고 **이미지 옮기기**."
     },
     "rev:onlyoffice:rep:fb[0].q[0].text": {
       "h": "009b87b93d74",
@@ -401,12 +401,12 @@
       "t": "Hacker News, 2026년"
     },
     "rev:onlyoffice:rep:fb[1].love": {
-      "h": "8042532dfa73",
-      "t": "**Word 파일을 다루는 방식이 마음에 든다는 사용자도 있습니다.** 한 사용자는 두 앱에서 이력서를 편집해도 서식 차이를 느끼지 못했습니다."
+      "h": "53f8dd7f8fe4",
+      "t": "두 앱 모두에서 편집할 때 **Word 문서의 모양을 동일하게 유지하기**."
     },
     "rev:onlyoffice:rep:fb[1].miss": {
-      "h": "46d084d6680a",
-      "t": "**변경 사항을 안정적으로 추적하는 것이 중요합니다.** 한 사용자는 몇 년 전 작업물을 며칠치나 잃은 뒤 팀이 떠났다고 합니다. 또 다른 사용자는 입력할 때 지연을 경험했습니다."
+      "h": "c7fe2ee730f2",
+      "t": "**안정적인 변경 내용 추적**과 입력 시 줄어든 지연. 이전 리포트에는 며칠 치 작업을 잃은 사례가 보고되었습니다."
     },
     "rev:onlyoffice:rep:fb[1].q[0].text": {
       "h": "6f61e63a9cee",
@@ -541,12 +541,12 @@
       "t": "무료 Microsoft Word 대안 비교"
     },
     "orig:word:win.alt": {
-      "h": "e34472ba8b5a",
-      "t": "커피에 관한 글에서 맞춤법과 문법을 검사하는 Microsoft Word for Mac"
+      "h": "8d5cb5cf909a",
+      "t": "다크 모드의 Microsoft Word에 커뮤니티 정원 메모와 봄철 작업, 팀, 마감일 표가 표시되어 있습니다."
     },
     "orig:word:slides[0].alt": {
-      "h": "e34472ba8b5a",
-      "t": "커피에 관한 글에서 맞춤법과 문법을 검사하는 Microsoft Word for Mac"
+      "h": "8d5cb5cf909a",
+      "t": "다크 모드의 Microsoft Word에 커뮤니티 정원 메모와 봄철 작업, 팀, 마감일 표가 표시되어 있습니다."
     },
     "orig:word:slides[1].alt": {
       "h": "8543bacd7bde",
@@ -711,10 +711,6 @@
     "rev:onlyoffice:story:writing-together.img[0].detail": {
       "h": "9cb6dbef67ba",
       "t": "실시간 공동 편집"
-    },
-    "rev:onlyoffice:quickTake": {
-      "h": "f4dede00ccaa",
-      "t": "혼자 오프라인으로 **ONLYOFFICE Document Editor**를 사용하세요. 함께 편집하려면 연결된 서비스나 서버가 필요합니다."
     },
     "rev:onlyoffice:v.bad[3]": {
       "h": "9656bc3fde6c",

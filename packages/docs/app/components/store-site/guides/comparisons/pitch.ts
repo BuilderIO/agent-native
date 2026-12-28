@@ -179,7 +179,7 @@ export const pitch: GuideData = {
     {
       name: "Pitch",
       love: "People like Pitch’s **good-looking templates, easy teamwork and simple links**.",
-      miss: "**Easier shape tools.** One person wants to join two shapes with an arrow straight from the canvas.",
+      miss: "**Easier ways to connect shapes** directly on the canvas.",
       quotes: [
         {
           text: "Default going into Pitch are beautiful slides, which are fun to work on because it makes it easy to make them beautiful.",
@@ -210,7 +210,7 @@ export const pitch: GuideData = {
     {
       name: "Open Slide",
       love: "Developers praise **Open Slide’s PDF export** and the idea behind it.",
-      miss: "Two people report **animations lost on the way to PowerPoint**, and another says tables are hard to edit there. The reports we quote come from Open Slide’s public issue list, where people go when something breaks.",
+      miss: "**PowerPoint exports** that preserve animations and leave tables easy to edit. The reports come from Open Slide’s public issue list.",
       quotes: [
         {
           text: "Hello, thanks for this great slide framework.",
@@ -234,7 +234,7 @@ export const pitch: GuideData = {
     },
     {
       name: "DeckCraft",
-      love: "One fan likes **how DeckCraft handles PowerPoint files** on a modest laptop.",
+      love: "**Working with PowerPoint files** on a modest laptop.",
       miss: "People report **trouble at showtime**, from choppy transitions to notes showing up in a shared screen. Most of these come from DeckCraft’s public issue list, where people go when something breaks.",
       quotes: [
         {

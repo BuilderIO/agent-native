@@ -5,8 +5,8 @@
       "t": "**Nextcloud a besoin d'un serveur pour des liens de partage façon Dropbox.** Syncthing garde des copies sur vos ordinateurs sans serveur central."
     },
     "alt:dropbox:quickTake": {
-      "h": "d0a0fef6ca17",
-      "t": "**Google Drive** pour un lien que tout le monde peut ouvrir. **Nextcloud** pour partager depuis votre propre serveur. **Syncthing** pour une synchronisation privée entre vos ordinateurs."
+      "h": "35130784148f",
+      "t": "**Google Drive** pour un lien que n'importe qui peut ouvrir.\n**Nextcloud** pour partager depuis votre propre serveur.\n**Syncthing** pour une synchronisation privée entre vos ordinateurs."
     },
     "alt:dropbox:overview": {
       "h": "b6464aff823a",
@@ -873,8 +873,8 @@
       "t": "Médiane de cinq manches par tâche · Mac · 28 décembre 2026"
     },
     "cmp:dropbox:add[0].summary": {
-      "h": "ccd877b84169",
-      "t": "**Syncthing a été le plus rapide pour transférer 400 petits fichiers entre deux Mac.** Nextcloud a mis environ deux fois plus de temps, et Dropbox plus de quatre fois plus. Un fichier de 256 Mio est arrivé en un temps comparable avec les trois. Pour une modification de 8 Mio, Dropbox et Syncthing ont mis environ deux fois moins de temps que Nextcloud."
+      "h": "934166ec890f",
+      "t": "**Syncthing a été le plus rapide pour déplacer de nombreux petits fichiers entre deux Mac**, devant Nextcloud, Dropbox étant loin derrière. Un gros fichier est arrivé dans un délai globalement similaire pour les trois. Pour une modification de fichier, Dropbox et Syncthing ont été bien plus rapides que Nextcloud."
     },
     "cmp:dropbox:add[0].method": {
       "h": "3da45e6b3c98",

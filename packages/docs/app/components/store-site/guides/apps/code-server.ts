@@ -15,8 +15,6 @@ export const codeServer: AppGuide = {
   id: "code-server",
   name: "VS Code (OSS)",
   path: "/apps/reviews/code-server/",
-  quickTake:
-    "Self-host **VS Code (OSS)** for access from different devices. Protect that access because visitors can run commands on the host.",
   title: "VS Code (OSS) review 2027: Can it replace Visual Studio Code?",
   description:
     "VS Code (OSS) opens your existing projects inside Agent-Native, but its extension catalog is missing some of Microsoft’s most popular tools.",
@@ -27,7 +25,7 @@ export const codeServer: AppGuide = {
     "VS Code (OSS) is the open-source editor behind VS Code, for people who want the same editor without Microsoft’s own build. Your projects and Git repositories carry over, but extensions come from Open VSX, which lacks some of Microsoft’s most popular tools. Run it inside Agent-Native, or host code-server yourself and use it in a browser.",
   verdict: {
     intro:
-      "Your shortcuts can follow you into **VS Code (OSS)**. Some of your Microsoft extensions may have to stay behind.",
+      "**VS Code (OSS)** opens your existing projects in Agent-Native. Check Open VSX before switching, since some Microsoft extensions are missing.",
     good: [
       "**Our custom shortcut survived a restart.** In self-hosted code-server, our copied VS Code settings also kept the light theme, relative line numbers and word wrap.",
       "**You can share one setup across devices.** If you host code-server yourself, you can reach your tools from another laptop or an iPad with a keyboard.",
@@ -359,7 +357,7 @@ export const codeServer: AppGuide = {
   takeaway:
     "**Try VS Code (OSS) if you want to customize the editor inside Agent-Native.**\n\n**Keep VS Code if you rely on Pylance or Microsoft’s C# or C++ tools.** To use one project from a laptop and a tablet, you can host code-server yourself.",
   feedback:
-    "We checked the projects’ documentation, public code and Open VSX listings. We didn’t sign in to any AI service.\n\nDevelopment tracks months with a dated public release from December 2025 through November 2026.",
+    "We checked the projects’ documentation, public code and Open VSX listings. We didn’t sign in to any AI service.",
   method: [
     [
       "We checked the features of the version you install here. We copied settings.json and keybindings.json that we made for the test into self-hosted code-server 4.150.0 on a Mac. Before and after restarting the server, we checked the theme, relative line numbers and word wrap, then used Alt+Shift+U and checked the saved text. We didn’t try this move in the version you install here.",
@@ -489,7 +487,7 @@ export const codeServer: AppGuide = {
     {
       name: "VS Code",
       love: "People like **how quickly they can add support for another language** and open a project on a server over SSH.",
-      miss: "**An editor that stays responsive.** One developer sometimes switches to Sublime Text for a few days when VS Code slows down the computer.",
+      miss: "**An editor that stays responsive** without slowing down the rest of the computer.",
       quotes: [
         {
           text: "VSCode over SSH kinda rocks honestly. I use it with my server all the time.",

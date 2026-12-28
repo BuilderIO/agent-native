@@ -6,8 +6,6 @@ export const opencode: AppGuide = {
   id: "opencode",
   name: "OpenCode",
   path: "/apps/reviews/opencode/",
-  quickTake:
-    "Use **OpenCode** to give different coding jobs to different models, including one running on your own computer.",
   title: "OpenCode review 2027: Can it replace Claude Code?",
   description:
     "OpenCode lets you switch between local and hosted AI models in the terminal or desktop app.",
@@ -15,7 +13,7 @@ export const opencode: AppGuide = {
     "OpenCode is a free coding agent that lets you bring your own AI provider, local or hosted. **What do you gain by choosing the model yourself, and what setup lands on you?**",
   verdict: {
     intro:
-      "A later rule can undo a permission you set in **OpenCode**. The last matching rule wins.",
+      "**OpenCode** lets you pick a different model for each coding job. If you want to keep your code on your computer, you’ll need to set up a local model.",
     good: [
       "**You can assign different models to different jobs.** Each helper can run its own model, whereas Claude Code centers on Claude models unless routed through a gateway.",
       "**You can start without paying.** Free models are included, and you can also connect an existing ChatGPT Plus or Pro plan.",
@@ -339,9 +337,6 @@ export const opencode: AppGuide = {
     ],
     [
       "We timed three scripted jobs in the terminal with no AI model running, including reading and editing 40 files. The speed grade leaves out the waits we added to each reply.",
-    ],
-    [
-      "Development counts the months with a dated public release over the last 12 full months (December 2025 through November 2026).",
     ],
     [
       "Scheduled jobs with your computer off count as half a point for OpenCode, because ",

@@ -57,8 +57,8 @@
       "t": "Vikunja é um app de tarefas de código aberto que você executa no seu próprio servidor ou paga para hospedar, com projetos compartilhados em formato de lista, quadro, tabela ou linha do tempo. Os apps para celular ainda não estão prontos, e as repetições de datas são mais simples que as do Todoist."
     },
     "rev:vikunja:v.intro": {
-      "h": "40dfc6f0cd58",
-      "t": "Prazos semanais podem desaparecer sem aviso quando você importa um CSV no formato do Todoist para o **Vikunja** auto-hospedado."
+      "h": "746fe1abbf02",
+      "t": "Faça a auto-hospedagem do **Vikunja** para compartilhar projetos sem pagar por pessoa. O Todoist oferece mais opções para tarefas recorrentes."
     },
     "rev:vikunja:v.good[0]": {
       "h": "99fbde328fd6",
@@ -285,12 +285,12 @@
       "t": "Demonstração do Vikunja"
     },
     "rev:vikunja:rep:fb[0].love": {
-      "h": "0ff01119bc2d",
-      "t": "**Compartilhar uma lista de compras.** Uma pessoa que usa o Vikunja em casa diz que a família não fica mais sem leite por falta de comunicação."
+      "h": "0176c4b03cf0",
+      "t": "**Compartilhar listas da casa** em um servidor doméstico."
     },
     "rev:vikunja:rep:fb[0].miss": {
-      "h": "c87bb08bfa49",
-      "t": "**Controles do teclado.** Uma pessoa que experimentou o Vikunja descobriu que os atalhos de teclado comuns não funcionam em todos os lugares."
+      "h": "9a05d8cbdf66",
+      "t": "**Atalhos de teclado consistentes** em todo o app."
     },
     "rev:vikunja:rep:fb[0].q[0].text": {
       "h": "e5e6ebb96437",
@@ -393,12 +393,12 @@
       "t": "Não testado"
     },
     "rev:vikunja:perf": {
-      "h": "66cddafa543d",
-      "t": "**O Vikunja importa um projeto mais rápido. O Todoist leva você à primeira tarefa antes.** Ambos marcaram 250 tarefas como concluídas em menos de dois segundos."
+      "h": "435e86bb87fc",
+      "t": "**O Vikunja importa um projeto mais rápido. O Todoist leva você à primeira tarefa mais cedo.** Ambos marcaram muitas tarefas como concluídas quase na mesma velocidade."
     },
     "orig:todoist:perf.summary": {
-      "h": "66cddafa543d",
-      "t": "**O Vikunja importa um projeto mais rápido. O Todoist leva você à primeira tarefa antes.** Ambos marcaram 250 tarefas como concluídas em menos de dois segundos."
+      "h": "435e86bb87fc",
+      "t": "**O Vikunja importa um projeto mais rápido. O Todoist leva você à primeira tarefa mais cedo.** Ambos marcaram muitas tarefas como concluídas quase na mesma velocidade."
     },
     "orig:todoist:perf.scope": {
       "h": "bc23906f083f",
@@ -435,10 +435,6 @@
     "rev:vikunja:story:repeating-in-vikunja.clip.alt": {
       "h": "6a12207e4538",
       "t": "Os detalhes da tarefa no Vikunja mostram que a tarefa se repete a cada duas semanas."
-    },
-    "rev:vikunja:quickTake": {
-      "h": "15fc118ff564",
-      "t": "No **Vikunja** auto-hospedado, edite as datas dentro da tarefa. Arrastar uma barra da linha do tempo pode deixar o prazo inalterado."
     }
   }
 }

@@ -6,8 +6,8 @@
       "t": "免費聽寫工具能刪掉所有的「呃」，卻可能**寫錯客戶的名字**。聽寫完還得改多少？"
     },
     "alt:wispr-flow:quickTake": {
-      "h": "17793e11efc8",
-      "t": "只想離線聽寫就用 **Handy**，想自動去除贅詞就選 **Hex**，在 iPhone 上聽寫則可用 **OpenWhispr**。"
+      "h": "6579fa67eb93",
+      "t": "簡單的離線語音輸入請選 **Handy**。\n想自動去除語助詞可選 **Hex**。\n在 iPhone 上使用語音聽寫可用 **OpenWhispr**。"
     },
     "alt:wispr-flow:overview": {
       "h": "0a70646269ad",
@@ -586,20 +586,12 @@
       "t": "從停止口述到看見文字的時間"
     },
     "cmp:wispr-flow:trial.summary": {
-      "h": "3db39b0f8b11",
-      "t": "Handy 在我們停止錄音後不到 0.4 秒就顯示最終文字。Wispr Flow 處理短句約需半秒，處理每段較長錄音則不到一秒。速度評級只計算我們放開快捷鍵後等待完成文字的時間，並涵蓋三段不同長度的錄音。在三個花園測試中，OpenWhispr 都寫成「overlooking theoking the water」，而不是「overlooking the water」。Handy、Hex 和 Wispr Flow 在各自的九次嘗試中都正確無誤。OpenWhispr 則九次中只有四次正確。"
+      "h": "a16b4c725c98",
+      "t": "停止錄音後，Handy 最快顯示最終文字，Wispr Flow 緊追在後。速度評級只涵蓋放開快捷鍵後等待完成文字的時間。在三次 garden 測試中，OpenWhispr 都把 “overlooking the water” 寫成了 “overlooking theoking the water”。Handy、Hex 和 Wispr Flow 每次都正確辨識了文字，OpenWhispr 則沒有。"
     },
     "cmp:wispr-flow:trial.method": {
       "h": "2f7d6b75c00a",
       "t": "我們在同一台 Mac 上以 48 kHz 透過虛擬麥克風播放同樣的三段合成英文錄音。Handy 0.10.3 和 Hex 3.9.1 使用 Parakeet Unified English。OpenWhispr 1.12.8 使用 Ribbon 1，並關閉清理功能。我們在放開停止鍵時開始計時，並在空白文字欄位顯示最終文字的第一個畫面框架出現時停止計時。我們也檢查了前一個畫面框架。Handy、Hex 和 OpenWhispr 各有一次最快。我們稍後在同一台 M4 Mac mini 上以相同錄音測試 Wispr Flow 1.6.1959。Mac 在整個測試過程中都保持連線。在檢查文字內容時，我們忽略標點符號、大小寫、間距，以及以數字形式寫出的數字。每段錄音各取三次時間的中間值。錄音長度分別為 2.822、64.364 和 66.365 秒。錄音時間不計入其中。"
-    },
-    "alt:wispr-flow:app:handy.rev.clip.alt": {
-      "h": "a6b921b4cb43",
-      "t": "在一個單獨的 Mac 演示中，使用 Handy 的 Parakeet Unified English 0.6B 模型，合成錄音將 Field notes sync check. 3 bench notes ready for Friday review 貼到空白 TextEdit 文件中，隨後清空恢復空白"
-    },
-    "alt:wispr-flow:app:handy.rev.clip.caption": {
-      "h": "d9620068a635",
-      "t": "在一個單獨的 Mac 演示中，Handy 使用 Parakeet Unified English 0.6B 將錄音轉寫到 TextEdit 中。"
     }
   }
 }

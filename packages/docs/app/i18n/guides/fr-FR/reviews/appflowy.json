@@ -110,7 +110,7 @@
     },
     "rev:appflowy:perf": {
       "h": "b11d6774d2e8",
-      "t": "**AppFlowy a exporté et rouvert une très longue page le plus vite, et AFFiNE l’a importée le plus vite.** Notion a mis beaucoup plus de temps à l’importer. Il coupe aussi à 100 000 caractères un long fichier sans lignes vides, tout en annonçant que l’importation est terminée."
+      "t": "**AppFlowy a exporté et rouvert une très longue page le plus vite, et AFFiNE l'a importée le plus vite.** Notion a mis beaucoup plus de temps à l'importer. Il coupe aussi, à 100 000 caractères, un long fichier sans lignes vides, bien qu'il annonce que l'importation est terminée."
     },
     "rev:appflowy:method[0][0]": {
       "h": "850ed7693d39",
@@ -305,12 +305,12 @@
       "t": "AppFlowy 0.14.5, qui a ajouté les formules"
     },
     "rev:appflowy:rep:fb[0].love": {
-      "h": "1761d8d3bf3a",
-      "t": "**Travailler ensemble.** Une personne trouve les outils de collaboration de Notion « vraiment puissants »."
+      "h": "9c1bb18293e6",
+      "t": "**Travailler ensemble** dans un espace partagé."
     },
     "rev:appflowy:rep:fb[0].miss": {
-      "h": "96f6e667b133",
-      "t": "**Une navigation moins fluide.** Une personne trouve la navigation dans Notion peu pratique lorsque les pages sont imbriquées."
+      "h": "ff17f47d5167",
+      "t": "**Une navigation plus simple** dans les pages imbriquées."
     },
     "rev:appflowy:rep:fb[0].q[0].text": {
       "h": "f958423d3eef",
@@ -382,7 +382,7 @@
     },
     "orig:notion:perf.summary": {
       "h": "b11d6774d2e8",
-      "t": "**AppFlowy a exporté et rouvert une très longue page le plus vite, et AFFiNE l’a importée le plus vite.** Notion a mis beaucoup plus de temps à l’importer. Il coupe aussi à 100 000 caractères un long fichier sans lignes vides, tout en annonçant que l’importation est terminée."
+      "t": "**AppFlowy a exporté et rouvert une très longue page le plus vite, et AFFiNE l'a importée le plus vite.** Notion a mis beaucoup plus de temps à l'importer. Il coupe aussi, à 100 000 caractères, un long fichier sans lignes vides, bien qu'il annonce que l'importation est terminée."
     },
     "orig:notion:perf.scope": {
       "h": "407d7c4254e2",
@@ -463,10 +463,6 @@
     "rev:appflowy:story:tables-boards-and-calendars-in-appflowy.clip.alt": {
       "h": "3fa4f5268054",
       "t": "AppFlowy 0.16.0 pour Mac avec la base de données New Workshop tasks en vue tableau Grid où passer à la vue Board affiche les colonnes Review, Build et Host, puis revenir à Grid restaure le tableau"
-    },
-    "rev:appflowy:quickTake": {
-      "h": "b9e89ee78f4a",
-      "t": "Choisissez **AppFlowy** pour travailler hors ligne sans compte. Partager un espace dans le nuage demande davantage de configuration."
     }
   }
 }

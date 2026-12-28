@@ -121,8 +121,8 @@
       "t": "Un soporte gris con dos orificios en FreeCAD. La vista gira de una perspectiva en ángulo a otra desde arriba y luego vuelve."
     },
     "rev:freecad:perf": {
-      "h": "6e5d10d8cab3",
-      "t": "**SolidCraft fue el más rápido al abrir un modelo grande, mover una pieza y exportar el modelo en Windows.** SOLIDWORKS abrió el modelo y movió una pieza más rápido que FreeCAD, pero FreeCAD lo exportó mucho más rápido. El modelo usaba muchas piezas idénticas, así que otros diseños pueden dar resultados distintos.\n\nEl desplazamiento de FreeCAD solo fue lento la primera vez, y en una prueba anterior en un Mac abrió el mismo archivo en unos 8 segundos."
+      "h": "d3f5585b5882",
+      "t": "**SolidCraft fue el más rápido al abrir un modelo grande, mover una pieza y exportar el modelo en Windows.** SOLIDWORKS abrió el modelo y movió una pieza más rápido que FreeCAD, pero FreeCAD lo exportó mucho más rápido. El modelo usaba muchas piezas idénticas, así que otros diseños pueden dar resultados distintos.\n\nEl movimiento en FreeCAD fue lento solo la primera vez."
     },
     "rev:freecad:method[0][0]": {
       "h": "3dc60a2d4a71",
@@ -357,8 +357,8 @@
       "t": "Un modelo de SOLIDWORKS bien construido puede adaptarse a un único cambio en un croquis."
     },
     "rev:freecad:rep:fb[0].miss": {
-      "h": "f477c5f6eac3",
-      "t": "Un usuario comenta que la aplicación **se bloquea, pierde trabajo** y que cuesta llevar un control claro de las versiones de los archivos."
+      "h": "8ffa9f7b16e1",
+      "t": "**Menos cierres inesperados y mejor gestión de versiones de archivos** para evitar la pérdida de trabajo."
     },
     "rev:freecad:rep:fb[0].q[0].text": {
       "h": "5e17725fd258",
@@ -377,12 +377,12 @@
       "t": "Family Woodworking, 13 de marzo de 2026"
     },
     "rev:freecad:rep:fb[1].love": {
-      "h": "b62fe34bac69",
-      "t": "A un usuario le resultó **más fácil de usar** FreeCAD después de la actualización 1.0. Otro consideró que editar era tan fiable como en SOLIDWORKS o Onshape."
+      "h": "6f0d15bf4a59",
+      "t": "**Edición más sencilla y fiable** después de las actualizaciones."
     },
     "rev:freecad:rep:fb[1].miss": {
-      "h": "074501205569",
-      "t": "Un usuario prefirió trabajar en SOLIDWORKS. Otro informó de **bloqueos inesperados** en FreeCAD."
+      "h": "4bc361ce406a",
+      "t": "**Edición más estable** y un flujo de trabajo más cercano a SOLIDWORKS."
     },
     "rev:freecad:rep:fb[1].q[0].text": {
       "h": "ba1512427da1",
@@ -513,8 +513,8 @@
       "t": "Requiere el plan Premium."
     },
     "orig:solidworks:perf.summary": {
-      "h": "c3f52fcdce09",
-      "t": "**SolidCraft fue el más rápido al abrir un modelo grande, mover una pieza y exportar el modelo en Windows.** SOLIDWORKS abrió el modelo y movió una pieza más rápido que FreeCAD, pero FreeCAD lo exportó mucho más rápido. El modelo usaba muchas piezas idénticas, así que otros diseños pueden dar resultados distintos."
+      "h": "d3f5585b5882",
+      "t": "**SolidCraft fue el más rápido al abrir un modelo grande, mover una pieza y exportar el modelo en Windows.** SOLIDWORKS abrió el modelo y movió una pieza más rápido que FreeCAD, pero FreeCAD lo exportó mucho más rápido. El modelo usaba muchas piezas idénticas, así que otros diseños pueden dar resultados distintos.\n\nEl movimiento en FreeCAD fue lento solo la primera vez."
     },
     "orig:solidworks:perf.scope": {
       "h": "428ce516df11",
@@ -591,10 +591,6 @@
     "rev:freecad:story:moving-assembly.clip.alt": {
       "h": "e567ed1ac76f",
       "t": "Dos tornillos salen de una placa en la vista explotada de FreeCAD."
-    },
-    "rev:freecad:quickTake": {
-      "h": "034a5eff2844",
-      "t": "Elige **FreeCAD** para piezas que fabricas en varios tamaños. Una hoja de cálculo puede fijar el grosor de cada versión."
     }
   }
 }

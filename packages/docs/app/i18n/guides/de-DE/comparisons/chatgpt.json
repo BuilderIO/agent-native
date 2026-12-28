@@ -5,8 +5,8 @@
       "t": "**Beim Wechsel von ChatGPT kannst du deinen Chatverlauf mitnehmen.** Soll das nächste Gespräch auf deinem Laptop laufen oder bei einem Anbieter?"
     },
     "alt:chatgpt:quickTake": {
-      "h": "f2f1222e2494",
-      "t": "**Open WebUI** für Ihren eigenen Server, Gedächtnis und planmäßige Prompts. **Jan** für ein lokales Modell ohne Server. **Gemini** für schnelle Textfragen ohne Anmeldung. **ChatGPT** für Bilder, Live-Video und eine Handy-App."
+      "h": "b68fd402ca7d",
+      "t": "**Open WebUI** für deinen eigenen Server, Speicher und geplante Prompts.\n**Jan** für ein lokales Modell ohne Server.\n**Gemini** für schnelle Textfragen ohne Anmeldung.\n**ChatGPT** für Bilder, Live-Video und eine Smartphone-App."
     },
     "alt:chatgpt:overview": {
       "h": "e7de0c28406c",
@@ -473,8 +473,8 @@
       "t": "**Wechseln Sie zu Open WebUI**, wenn Sie die meisten Alltagswerkzeuge von ChatGPT auf einem Server möchten, den Sie betreiben, einschließlich Stimme, Gedächtnis über Chats hinweg und Prompts nach Zeitplan, oder Chat für eine Familie oder ein Team. \n\n**Wechseln Sie zu Jan**, wenn Sie eine App herunterladen und mit einem Modell auf Ihrem eigenen Computer chatten möchten, ohne einen Server zu betreiben. Chats mit seinem eigenen Modell bleiben auf Ihrem Computer, aber dieses Modell ist klein, prüfen Sie also die Fakten, die es Ihnen gibt.\n\nMit **Gemini** kannst du im Browser ohne Anmeldung kurze Fragen stellen. Um Dateien anzuhängen oder Chats zu speichern, brauchst du ein Google-Konto.\n\n**Bleiben Sie bei ChatGPT**, wenn Sie ein einsatzbereites Modell möchten oder auf Bilderstellung, Live-Video oder eine Telefon-App angewiesen sind.\n\nSie können ChatGPT auch für eingebaute Werkzeuge verwenden und Open WebUI oder Jan mit einem lokalen Modell für Chats betreiben, die Sie auf Ihrem Computer behalten möchten."
     },
     "cmp:chatgpt:method": {
-      "h": "85e6d92ba687",
-      "t": "Wir prüften Funktionen und Grenzen in der Dokumentation von OpenAI, Open WebUI, Jan und Google. Wir haben die Version von Open WebUI bewertet, die Sie hier installieren, sowie die stabile Jan-Desktop-App. Wir probierten außerdem Jan 0.8.8 mit seinem eigenen Modell auf einem Mac mini mit 16 GB Arbeitsspeicher.\n\nWir erstellten 10 Zwei-Nachrichten-Chats aus Rezeptdaten des OpenAI Cookbook und speicherten sie im conversations.json-Format von ChatGPT. Open WebUI 0.14.3 importierte unter Linux alle 10. Wir prüften die gespeicherten Titel, beide Nachrichten in jedem Chat, wer was sagte und die Reihenfolge. In einem separaten Test blendete die Linux-Dateiauswahl die ZIP-Datei aus. Wir entpackten conversations.json und importierten sie. Beide Chats in dieser Datei ließen sich nach dem Neuladen der Seite wieder öffnen. Anhänge oder das Zurückübertragen von Chats nach ChatGPT haben wir nicht getestet. Nur der Zehn-Chat-Test zählt für die Importnote. Die Rangliste bleibt davon unberührt.\n\nNutzerfeedback. Die Quellen jeder App sind bei ihren Berichten aufgeführt. Ein positiver Bericht gibt einen Punkt und ein gemischter einen halben.\n\nEntwicklung zählt Monate mit einer datierten Veröffentlichung der App. Die Veröffentlichungsnotizen und Workspace-Ankündigungen von Google zeigen Updates der Gemini-Web-App in allen 12 Monaten.\n\nBilder. Die Bilder von ChatGPT stammen von OpenAI selbst, von seiner App Store-Seite. Beide Jan-Bilder stammen von uns.\n\nOpenAI erstellt ChatGPT und das GPT-Modell, das diesen Leitfaden redigiert hat. Claude von Anthropic hat ihn entworfen, und zwei konkurrierende Assistenten, Gemini von Google und Muse von Meta, halfen, Nutzerberichte zu sortieren."
+      "h": "10ddba30476b",
+      "t": "Wir prüften Funktionen und Grenzen in der Dokumentation von OpenAI, Open WebUI, Jan und Google. Wir haben die Version von Open WebUI bewertet, die Sie hier installieren, sowie die stabile Jan-Desktop-App. Wir probierten außerdem Jan 0.8.8 mit seinem eigenen Modell auf einem Mac mini mit 16 GB Arbeitsspeicher.\n\nWir erstellten 10 Zwei-Nachrichten-Chats aus Rezeptdaten des OpenAI Cookbook und speicherten sie im conversations.json-Format von ChatGPT. Open WebUI 0.14.3 importierte unter Linux alle 10. Wir prüften die gespeicherten Titel, beide Nachrichten in jedem Chat, wer was sagte und die Reihenfolge. In einem separaten Test blendete die Linux-Dateiauswahl die ZIP-Datei aus. Wir entpackten conversations.json und importierten sie. Beide Chats in dieser Datei ließen sich nach dem Neuladen der Seite wieder öffnen. Anhänge oder das Zurückübertragen von Chats nach ChatGPT haben wir nicht getestet. Nur der Zehn-Chat-Test zählt für die Importnote. Die Rangliste bleibt davon unberührt.\n\nNutzerfeedback. Die Quellen jeder App sind bei ihren Berichten aufgeführt. Ein positiver Bericht gibt einen Punkt und ein gemischter einen halben.\n\nBilder. Die Bilder von ChatGPT stammen von OpenAI selbst, von seiner App Store-Seite. Beide Jan-Bilder stammen von uns.\n\nOpenAI erstellt ChatGPT und das GPT-Modell, das diesen Leitfaden redigiert hat. Claude von Anthropic hat ihn entworfen, und zwei konkurrierende Assistenten, Gemini von Google und Muse von Meta, halfen, Nutzerberichte zu sortieren."
     },
     "cmp:chatgpt:row:web-search.note": {
       "h": "e8807c43fc7b",
@@ -525,12 +525,12 @@
       "t": "ChatGPT führt nur von OpenAI gehostete Modelle aus. Jan lädt beim ersten Start ein Standardmodell herunter. Dadurch kann ein Modell direkt nach der Installation auf Ihrem eigenen Computer laufen. Die Mac-App von Gemini benötigt eine Internetverbindung."
     },
     "cmp:chatgpt:fb[0].love": {
-      "h": "5a2a706489ec",
-      "t": "Vieles an einem Ort zu haben. Eine Person nannte es „einfach so weit voraus“ als App für seinen Code, seine Suche, Stimme, Bilder und sein Gedächtnis. Eine andere baute in vier Stunden ein funktionierendes Raumbuchungssystem: „es fühlte sich wie ein Kinderspiel an“. Eine dritte lädt Forschungsartikel hoch und bittet am Ende um ein Quiz."
+      "h": "46138921bdf6",
+      "t": "**Code, Suche, Sprache, Bilder und Gedächtnis an einem Ort.** Nutzer setzen sie für alles ein, vom Entwickeln von Apps bis zum Durcharbeiten wissenschaftlicher Artikel."
     },
     "cmp:chatgpt:fb[0].miss": {
-      "h": "89d4644335c6",
-      "t": "Geschwindigkeit und Ordnung. Eine Person beschreibt eine „Verzögerung von mehr als 1 Sekunde vom Tastenschlag zur Eingabe“ in der Web-Version. Eine andere sagt: „Die Seitenleiste ist ein Dschungel, und Chats zu finden ist schwer“."
+      "h": "76268f7a395d",
+      "t": "**Schnelleres Tippen und eine einfachere Organisation von Chats.** Die Web-App kann hinter der Tastatureingabe zurückbleiben."
     },
     "cmp:chatgpt:fb[0].q[0].text": {
       "h": "c848ed2d33d1",
@@ -565,12 +565,12 @@
       "t": "Hacker News, 2026"
     },
     "cmp:chatgpt:fb[1].love": {
-      "h": "a8db8a56dd8d",
-      "t": "Eine Person nennt es „eine bessere ChatGPT-Oberfläche als ChatGPT“. Ein Elternteil, das es zu Hause betreibt, sagt, der Teenager habe „ein eigenes Konto, das er in unserem Heimnetzwerk nutzen kann“.\n\nEin Team, das es mit eigenen Modellen verwendet, sagt, es „lässt sich leicht einrichten und warten“."
+      "h": "7a4134bff629",
+      "t": "**Eine vertraute Chat-Oberfläche** zum Ausführen von Modellen zu Hause."
     },
     "cmp:chatgpt:fb[1].miss": {
-      "h": "295a445d2e62",
-      "t": "Für ein Chatfenster ist es ressourcenhungrig. Eine Person gab auf „nach den ersten 12 Gigabyte“ an Downloads.\n\nEine andere stellte fest, dass es „satte 960 MB“ Arbeitsspeicher belegte, obwohl alle Modelle anderswo gehostet wurden."
+      "h": "ba62cd273eee",
+      "t": "**Kleinere Downloads und geringerer Speicherverbrauch**, selbst wenn die Modelle woanders laufen."
     },
     "cmp:chatgpt:fb[1].q[0].text": {
       "h": "cb8eb31d3662",

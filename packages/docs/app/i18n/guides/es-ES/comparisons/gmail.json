@@ -5,8 +5,8 @@
       "t": "**Thunderbird te permite leer Gmail sin conexión entre cuentas.** Funciona en Android, pero necesitarás otra app en el iPhone."
     },
     "alt:gmail:quickTake": {
-      "h": "70d2516e3116",
-      "t": "**Thunderbird** mantiene Gmail de escritorio sin conexión en varias cuentas, gratis. **Agent-Native Mail** ofrece una bandeja web más ligera sobre el mismo Gmail. **Gmail** sigue encajando si pestañas y apps bastan."
+      "h": "9902f91eba3e",
+      "t": "**Thunderbird** mantiene Gmail de escritorio sin conexión en varias cuentas, gratis.\n**Agent-Native Mail** ofrece una bandeja web más ligera sobre el mismo Gmail.\n**Gmail** sigue encajando si te bastan sus pestañas y apps móviles."
     },
     "alt:gmail:overview": {
       "h": "ae0f644a424d",
@@ -341,8 +341,8 @@
       "t": "**Etiquetas, categorías y una página web sencilla para trabajar.** Algunas personas siguen diciendo que el filtro de spam de Gmail es el mejor que han usado."
     },
     "cmp:gmail:fb[0].miss": {
-      "h": "6067498381fc",
-      "t": "**Una bandeja de entrada más tranquila.** A algunas personas el diseño de Gmail les resulta confuso o no les gustan los avisos de IA y la publicidad. Una dice que la búsqueda ha empeorado."
+      "h": "c586e5d5f408",
+      "t": "**Una bandeja de entrada más tranquila.** Los anuncios, las sugerencias de IA y el diseño pueden dificultar encontrar mensajes."
     },
     "cmp:gmail:fb[0].q[0].text": {
       "h": "4423ca48c792",
@@ -481,20 +481,20 @@
       "t": "Un borrador de Gmail sin enviar con el programa de un taller de diseño"
     },
     "orig:gmail:perf.summary": {
-      "h": "04f8ff3d62ea",
-      "t": "**Gmail mostró la bandeja de entrada unos medio segundo antes.** Ambas apps abrieron una conversación larga desde un enlace directo en unos dos segundos."
+      "h": "70ad8eec836b",
+      "t": "**Gmail mostró la bandeja de entrada antes.** Ambas apps abrieron una conversación larga desde un enlace directo casi a la misma velocidad."
     },
     "orig:gmail:perf.method": {
       "h": "c7aa8e43fcc7",
       "t": "El 27 de diciembre de 2026 usamos el mismo buzón de prueba con sesión iniciada en ambas aplicaciones alojadas, en un Mac M4 en Chrome 159. Hicimos clic en un enlace en una pestaña nueva y esperamos diez filas legibles de la bandeja de entrada, un resultado de búsqueda por asunto sin obstrucciones o el mensaje más reciente en una conversación de 44 mensajes. Cada resultado tenía que permanecer visible durante dos fotogramas. Contamos la selección de una sugerencia coincidente en Mail y la expansión del contenido recortado en Gmail cuando era necesario. Alternamos qué aplicación iba primero. Al menos una aplicación varió más de un 15% en cada tarea, así que añadimos dos rondas y usamos el valor intermedio de las cinco rondas."
     },
     "orig:gmail:perf.limits": {
-      "h": "8514fba5f848",
-      "t": "Los tiempos incluyen la red y los servidores. Es posible que el navegador reutilizara datos en caché. La búsqueda en Gmail osciló entre 2.33 y 5.97 segundos y la bandeja de entrada de Mail entre 1.46 y 2.30 segundos. En dos ocasiones, un acceso directo en Mail no mostró el mensaje en 24 segundos. En las cinco ejecuciones cronometradas usamos el enlace que Mail creó cuando abrimos la conversación. Mail obtuvo 90.84 (A). Si omitíamos una ronda cada vez, el resultado iba de 86.99 a 90.77, con una B en cuatro de los cinco casos."
+      "h": "5bdbf1cde94f",
+      "t": "Los tiempos incluyen la red y los servidores. Es posible que el navegador reutilizara datos en caché. La búsqueda en Gmail osciló entre 2.33 y 5.97 segundos y la bandeja de entrada de Mail entre 1.46 y 2.30 segundos. En dos ocasiones, un acceso directo en Mail no mostró el mensaje en 24 segundos. En las cinco ejecuciones cronometradas usamos el enlace que Mail creó cuando abrimos la conversación. Mail obtuvo 90.84 (A). Si omitíamos una ronda cada vez, el resultado iba de 86.99 a 90.77, con una B en cuatro de los cinco casos. Nuestra página de Superhuman usa una prueba independiente, así que no compares tiempos ni calificaciones entre las dos páginas. Aquí, cada búsqueda comenzó desde un enlace en una pestaña nueva, por lo que el tiempo incluye la carga de la aplicación. Allí, ambas aplicaciones ya estaban abiertas."
     },
     "cmp:gmail:trial.summary": {
-      "h": "04f8ff3d62ea",
-      "t": "**Gmail mostró la bandeja de entrada unos medio segundo antes.** Ambas apps abrieron una conversación larga desde un enlace directo en unos dos segundos."
+      "h": "70ad8eec836b",
+      "t": "**Gmail mostró la bandeja de entrada antes.** Ambas apps abrieron una conversación larga desde un enlace directo casi a la misma velocidad."
     },
     "cmp:gmail:trial.method": {
       "h": "f06ff4209288",
@@ -505,8 +505,8 @@
       "t": "Gmail abrió primero la bandeja de entrada. Sus tiempos de búsqueda variaron un 80.3%."
     },
     "cmp:gmail:trial.gn[Agent-Native Mail]": {
-      "h": "8ef1f694d3d4",
-      "t": "La bandeja de entrada de Mail se abrió mucho más rápido tras la corrección, pero la espera aún varió un 55.5%. Omitir una ronda cada vez colocó a Mail a uno u otro lado del límite entre A y B."
+      "h": "5520accd8098",
+      "t": "Esta calificación compara Mail solo con Gmail. La bandeja de entrada de Mail se abrió mucho más rápido tras la corrección, pero la espera aún varió un 55.5%. Omitir una ronda cada vez colocó a Mail a uno u otro lado del límite entre A y B."
     },
     "orig:gmail:perf.scope": {
       "h": "93b186a58030",

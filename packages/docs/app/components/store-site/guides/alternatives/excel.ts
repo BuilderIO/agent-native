@@ -16,9 +16,9 @@ export const excelAlternatives: AlternativesGuide = {
       text: "LibreOffice Calc recalculation picture: our test workbook in Calc, December 2026, cropped to the Calc window from a larger screenshot.",
     },
   ],
-  lead: "**Is MAR1 a product code or a date?** Excel for Mac turned it into March 1 and stripped the zeros from 00123.",
+  lead: "**What has to keep working in your Excel files?** Starting a spreadsheet is easier than moving a workbook full of macros and queries.",
   quickTake:
-    "**LibreOffice Calc** covers most Excel features free and runs some macros. **GridCraft** feels most like Excel. **Microsoft Excel** remains needed for Power Query, macros and live co-editing.",
+    "Keep **Excel** for Power Query, VBA and live co-editing.\n**LibreOffice Calc** runs some Excel macros for free.\n**GridCraft** has the most familiar layout.",
   overview:
     "**LibreOffice Calc covers the most Excel features on our list.** GridCraft looks and works the most like Excel. GenOffice Sheets puts an AI agent beside your spreadsheet. Univer Sheets is for developers building a spreadsheet into an app.",
   original: {
@@ -39,7 +39,7 @@ export const excelAlternatives: AlternativesGuide = {
         "**It goes where you go.** There’s an Excel for Windows, Mac, the web and your phone.",
       ],
       bad: [
-        "**Excel can change your codes.** Excel for Mac can turn product codes into dates or drop leading zeros. In our sheet, MAR1 became March 1 and 00123 became 123.",
+        "**Excel can change your codes.** Excel for Mac can turn product codes into dates or drop leading zeros. With typed entries, MAR1 became March 1 and 00123 became 123.",
         "**The desktop app costs money.** Microsoft 365 Personal is $9.99 a month. You can use Excel on the web for free.",
         "**Macros can fail silently on a Mac.** One Excel user says a workbook that ran on Windows opened on the Mac without running its macros or showing an error.",
       ],

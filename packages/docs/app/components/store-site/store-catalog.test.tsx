@@ -8,7 +8,7 @@ import {
   within,
 } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
-import { afterEach, expect, it, vi } from "vitest";
+import { afterEach, assert, expect, it, vi } from "vitest";
 
 import frFR from "../../i18n/fr-FR";
 import { clientLoader, loader, meta } from "../../routes/apps.store.$slug";
@@ -141,6 +141,29 @@ it("finds the four public Agent-Native apps in Store search", () => {
     "/apps/store/design/",
     "/apps/store/mail/",
   ]);
+});
+
+it("identifies the optional mod on each Mail picture and thumbnail", () => {
+  const result = loadApp("mail");
+  if (!("app" in result)) throw new Error("Missing Mail listing");
+  render(
+    <MemoryRouter>
+      <AppDetail app={result.app} />
+    </MemoryRouter>,
+  );
+  for (const name of ["Priority Inbox", "Unanswered questions"]) {
+    const label = "store.optionalMod · " + name;
+    const button = screen.getByRole("button", {
+      name: (value) => value.startsWith(label),
+    });
+    fireEvent.click(button);
+    const gallery = button.closest("figure");
+    assert(gallery);
+    expect(gallery.querySelector("figcaption")?.textContent).toBe(label);
+    expect(gallery.querySelector("a img")?.getAttribute("alt")).toContain(
+      label,
+    );
+  }
 });
 
 it("opens the Hex dictation listing and keeps the publisher and guide links", () => {

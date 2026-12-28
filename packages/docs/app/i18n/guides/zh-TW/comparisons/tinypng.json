@@ -5,8 +5,8 @@
       "t": "**最快的壓縮工具給出了最大的 JPEG。** MAZANOKE 先完成，但在我們的設定下 TinyPNG 最省空間。"
     },
     "alt:tinypng:quickTake": {
-      "h": "9cb19848d29d",
-      "t": "私人照片資料夾選 **MAZANOKE**，想看一張圖能丟多少細節選 **Squoosh**，想自動壓縮 WordPress 上傳選 **TinyPNG**。"
+      "h": "9b706060e0f1",
+      "t": "批次壓縮整資料夾的私人照片請選 **MAZANOKE**。\n想精準觀察單張圖片的細節損耗可用 **Squoosh**。\n自動壓縮 WordPress 上傳圖片就選 **TinyPNG**。"
     },
     "alt:tinypng:overview": {
       "h": "f4d9d73aebb3",
@@ -205,20 +205,20 @@
       "t": "右側刻意設為八種顏色。"
     },
     "alt:tinypng:app:squoosh.slides[1].alt": {
-      "h": "7f7d66b9c43e",
-      "t": "在 Squoosh 中降低 JPEG 品質會使檔案變小，且天空看起來出現色塊。"
+      "h": "34f23fcad5f0",
+      "t": "將 MozJPEG 品質從 75 降到 7，可將一張 95 kB 的 Heceta Head 裁切圖從 37.7 kB 縮減到 3.4 kB。拖曳分隔線即可看到塊狀邊緣。"
     },
     "alt:tinypng:app:squoosh.slides[1].clip.alt": {
-      "h": "7f7d66b9c43e",
-      "t": "在 Squoosh 中降低 JPEG 品質會使檔案變小，且天空看起來出現色塊。"
+      "h": "34f23fcad5f0",
+      "t": "將 MozJPEG 品質從 75 降到 7，可將一張 95 kB 的 Heceta Head 裁切圖從 37.7 kB 縮減到 3.4 kB。拖曳分隔線即可看到塊狀邊緣。"
     },
     "alt:tinypng:app:squoosh.slides[2].alt": {
-      "h": "b3ad3d67bcf1",
-      "t": "Squoosh 中開啟一張虛構的 harbor-photo.png 圖片。開啟 Resize 並將 Width 從 640 改成 320，Height 會更新為 240，輸出檔案也會從 3.83 kB 縮小到 1.91 kB；關閉 Resize 後則會還原原始設定。"
+      "h": "0bc30fa99214",
+      "t": "將燈塔照片的寬度從 640 像素調整為 320 像素，可使 JPEG 從約 21 kB 降到 8 kB。"
     },
     "alt:tinypng:app:squoosh.slides[2].clip.alt": {
-      "h": "b3ad3d67bcf1",
-      "t": "Squoosh 中開啟一張虛構的 harbor-photo.png 圖片。開啟 Resize 並將 Width 從 640 改成 320，Height 會更新為 240，輸出檔案也會從 3.83 kB 縮小到 1.91 kB；關閉 Resize 後則會還原原始設定。"
+      "h": "0bc30fa99214",
+      "t": "將燈塔照片的寬度從 640 像素調整為 320 像素，可使 JPEG 從約 21 kB 降到 8 kB。"
     },
     "alt:tinypng:app:squoosh.rev.intro": {
       "h": "ba26e050c240",
@@ -390,7 +390,7 @@
     },
     "orig:tinypng:perf.summary": {
       "h": "dc54f3a4a082",
-      "t": "**Squoosh 壓縮 JPEG 的速度遠快於 TinyPNG**，而 TinyPNG 在處理 PNG 時稍快一些。MAZANOKE 完成所有三項工作的速度最快，但產生的 JPEG 檔案最大。TinyPNG 產生的檔案最小。畫質設定各有不同。"
+      "t": "**Squoosh 壓縮 JPEG 的速度遠快於 TinyPNG**，而 TinyPNG 處理 PNG 略快。MAZANOKE 在三項工作中都最快，但產生的 JPEG 最大。TinyPNG 產生的最小。兩者的畫質設定不同。"
     },
     "orig:tinypng:perf.scope": {
       "h": "d63962c323e7",
@@ -417,8 +417,8 @@
       "t": "**使用 MAZANOKE 縮小電腦中的整個資料夾，**不受 TinyPNG 的 5 MB 限制。**使用 Squoosh 檢查單張照片的細節，**再儲存檔案。\n\n**如果您的網站會自動壓縮新上傳的圖片，或需要移除背景，請繼續使用 TinyPNG。** 這兩款免費工具都會在本機處理，不必上傳原始檔。\n\nSquoosh 的主要程式碼最後一次更新是在 2024 年 8 月；MAZANOKE 最新的穩定版則於 2026 年 9 月發布。"
     },
     "cmp:tinypng:method": {
-      "h": "bd0ce542a585",
-      "t": "我們依據開發者的文件和公開程式碼，比較了 TinyPNG 的免費網站、標準的 Squoosh 網頁應用程式和 MAZANOKE 網頁應用程式。Squoosh 的批次處理選項需要 Agent-Native 中的 Compress multiple images mod。MAZANOKE 可在你的裝置瀏覽器中、其託管頁面，或你自行運行的副本中縮小檔案。我們在 Mac 的 Chrome 中運行了自己的一份 1.1.7 版，並保持其預設設定，品質為 80%。我們嘗試了五張照片和四個小型 PNG 圖示（以最多 256 色儲存）。在預設 80% 品質下，五張照片縮小了 8% 至 62%（採用應用程式顯示的節省幅度），而我們自行比較檔案大小時，四個小型圖示則增大了 9% 至 20%。\n\n在一張 51 百萬畫素照片載入期間，腳本選擇 WebP 的速度比大多數人更快。Squoosh 在最初三次嘗試中都沒有產生檔案或警告，照片載入後則每次都能正常運作。在 MAZANOKE 中，剛加入照片後切換格式，在 8 次嘗試中有 2 次產生了名稱為 .webp 的 JPEG。\n\n關於開發，我們以應用程式有帶日期發布的月份來計算。程式碼的變更不計為發布。\n\n一個 Gemini 模型協助整理了本頁的使用者評論。其開發商 Google 也製作了 Squoosh。\n\nGoogle 是 Google LLC 的商標。本指南未獲得 Google 的認可，也與 Google 沒有任何關聯。"
+      "h": "6c60af0bcebb",
+      "t": "我們依據開發者的文件和公開程式碼，比較了 TinyPNG 的免費網站、標準的 Squoosh 網頁應用程式和 MAZANOKE 網頁應用程式。Squoosh 的批次處理選項需要 Agent-Native 中的 Compress multiple images mod。MAZANOKE 可在你的裝置瀏覽器中、其託管頁面，或你自行運行的副本中縮小檔案。我們在 Mac 的 Chrome 中運行了自己的一份 1.1.7 版，並保持其預設設定，品質為 80%。我們嘗試了五張照片和四個小型 PNG 圖示（以最多 256 色儲存）。在預設 80% 品質下，五張照片縮小了 8% 至 62%（採用應用程式顯示的節省幅度），而我們自行比較檔案大小時，四個小型圖示則增大了 9% 至 20%。\n\n在一張 51 百萬畫素照片載入期間，腳本選擇 WebP 的速度比大多數人更快。Squoosh 在最初三次嘗試中都沒有產生檔案或警告，照片載入後則每次都能正常運作。在 MAZANOKE 中，剛加入照片後切換格式，在 8 次嘗試中有 2 次產生了名稱為 .webp 的 JPEG。\n\n一個 Gemini 模型協助整理了本頁的使用者評論。其開發商 Google 也製作了 Squoosh。\n\nGoogle 是 Google LLC 的商標。本指南未獲得 Google 的認可，也與 Google 沒有任何關聯。"
     },
     "cmp:tinypng:row:shrink-jpeg-photos.note": {
       "h": "0d17de6ee48a",
@@ -481,8 +481,8 @@
       "t": "Squoosh 目前仍將 JPEG XL 標示為 beta。請保留一份 JPEG 副本，以便在較舊的瀏覽器中使用。MAZANOKE 無法儲存 JPEG XL。在 MAZANOKE 的問題清單中，新增此功能的請求仍未解決。"
     },
     "cmp:tinypng:fb[0].love": {
-      "h": "f3284de89438",
-      "t": "有位使用者喜歡**TinyPNG 壓縮 PNG 的效果**。"
+      "h": "8a0a13093e54",
+      "t": "兼顧良好畫質與**更小體積的 PNG**。"
     },
     "cmp:tinypng:fb[0].q[0].text": {
       "h": "483407f57204",
@@ -493,12 +493,12 @@
       "t": "Hacker News，2024"
     },
     "cmp:tinypng:fb[1].love": {
-      "h": "02a7dc6b6586",
-      "t": "有位使用者喜歡**比較不同格式**。另一位使用者很喜歡它的版面，能用來縮小大型圖片。"
+      "h": "c962a9c293a4",
+      "t": "在壓縮大型圖片時**並排比較不同格式**。"
     },
     "cmp:tinypng:fb[1].miss": {
-      "h": "05ad9057d936",
-      "t": "有位使用者表示，**設定選項太多可能讓人不知所措**。"
+      "h": "51f86ad66380",
+      "t": "**更精簡的控制介面。**過多的設定選項有時令人無所適從。"
     },
     "cmp:tinypng:fb[1].q[0].text": {
       "h": "47b94da9e95a",
@@ -534,7 +534,7 @@
     },
     "cmp:tinypng:trial.summary": {
       "h": "dc54f3a4a082",
-      "t": "**Squoosh 壓縮 JPEG 的速度遠快於 TinyPNG**，而 TinyPNG 在處理 PNG 時稍快一些。MAZANOKE 完成所有三項工作的速度最快，但產生的 JPEG 檔案最大。TinyPNG 產生的檔案最小。畫質設定各有不同。"
+      "t": "**Squoosh 壓縮 JPEG 的速度遠快於 TinyPNG**，而 TinyPNG 處理 PNG 略快。MAZANOKE 在三項工作中都最快，但產生的 JPEG 最大。TinyPNG 產生的最小。兩者的畫質設定不同。"
     },
     "cmp:tinypng:trial.method": {
       "h": "39158c90db6a",

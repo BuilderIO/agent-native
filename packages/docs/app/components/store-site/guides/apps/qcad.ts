@@ -8,8 +8,6 @@ export const qcad: AppGuide = {
   id: "qcad",
   name: "QCAD Community",
   path: "/apps/reviews/qcad/",
-  quickTake:
-    "Choose **QCAD Community** for a drawing you need to print on a single sheet at a precise scale.",
   title: "QCAD Community review: Can it replace AutoCAD?",
   description:
     "QCAD Community is a free 2D drafting app for DXF drawings and scaled PDFs. Keep AutoCAD if clients need DWG files or editable sheet layouts.",
@@ -279,8 +277,8 @@ export const qcad: AppGuide = {
   reports: [
     {
       name: "AutoCAD",
-      love: "One AutoCAD user especially likes **drafting from the keyboard**.",
-      miss: "Another felt overwhelmed after two days of tutorials.",
+      love: "**Drafting from the keyboard.**",
+      miss: "**An easier start** for beginners learning the tools.",
       quotes: [
         {
           emphasis: "love the keyboard/commandline integration",
@@ -298,8 +296,8 @@ export const qcad: AppGuide = {
     },
     {
       name: "QCAD Community",
-      love: "One QCAD user likes **how much you can do by typing**. Another found it straightforward. Neither named the edition.",
-      miss: "The same user who liked the price missed **3D modeling**. An architect coming from other CAD software found **the workflow unfamiliar**.",
+      love: "**Straightforward keyboard drafting.** The reports don’t specify which edition.",
+      miss: "**3D modeling** and a more familiar workflow for people switching CAD tools.",
       quotes: [
         {
           emphasis: "love about qcad is how keyboard-driven it is",

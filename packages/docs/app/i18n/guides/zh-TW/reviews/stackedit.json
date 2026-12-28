@@ -261,8 +261,8 @@
       "t": "「應用程式與模組」中的 StackEdit"
     },
     "rev:stackedit:rep:fb[0].love": {
-      "h": "1cbacec22f66",
-      "t": "**有位使用者喜歡在 StackEdit 裡一邊寫文字、一邊查看完成的頁面**。其他人則喜歡它簡單好用。有幾位使用者用它處理數學內容，或讓筆記與 Google Drive 或 GitHub 保持同步。"
+      "h": "d5967e7fc523",
+      "t": "**文字旁的即時預覽**，以及簡便的數學公式編輯與筆記同步功能。"
     },
     "rev:stackedit:rep:fb[0].miss": {
       "h": "3e99bf824131",
@@ -369,12 +369,12 @@
       "t": "StackEdit 的速度等級是將它與 Mac 上的 Zettlr 進行比較。Typora 並未參加這次測試。"
     },
     "rev:stackedit:perf": {
-      "h": "97222351252a",
-      "t": "**Zettlr 三次編輯都在每項不到半秒內完成。** 最大差別出現在替換 5,881 處單字時。StackEdit 需要近三秒來更新文字和旁邊的格式化預覽。復原該變更還要再花兩秒。"
+      "h": "3eb6b84cc3a5",
+      "t": "**Zettlr 幾乎同時完成了三項編輯。** 差距最大的是取代一個字數千次時，此時 StackEdit 更新文字及旁邊的格式化預覽，以及復原變更，都花了更長的時間。"
     },
     "rev:stackedit:perfText.summary": {
-      "h": "97222351252a",
-      "t": "**Zettlr 三次編輯都在每項不到半秒內完成。** 最大差別出現在替換 5,881 處單字時。StackEdit 需要近三秒來更新文字和旁邊的格式化預覽。復原該變更還要再花兩秒。"
+      "h": "3eb6b84cc3a5",
+      "t": "**Zettlr 幾乎同時完成了三項編輯。** 差距最大的是取代一個字數千次時，此時 StackEdit 更新文字及旁邊的格式化預覽，以及復原變更，都花了更長的時間。"
     },
     "rev:stackedit:perfText.scope": {
       "h": "431cf2d0bd13",
@@ -491,10 +491,6 @@
     "rev:stackedit:story:math-in-stackedit.clip.alt": {
       "h": "bd0e52efa895",
       "t": "StackEdit 的分屏編輯器中，在 Markdown 面板輸入帶 v = lambda f 的展示數學區塊後，即時預覽會渲染出 KaTeX 公式，然後刪除該區塊即恢復種子筆記"
-    },
-    "rev:stackedit:quickTake": {
-      "h": "22cd3e633b13",
-      "t": "短篇 Markdown 草稿請選擇 **StackEdit**。存放在檔案旁邊的圖片在匯入時不會跟過來。"
     }
   }
 }

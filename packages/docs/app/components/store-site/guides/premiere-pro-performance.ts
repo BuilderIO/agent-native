@@ -1,5 +1,4 @@
 import type { Trial } from "../store-fieldwork";
-import { filmcraftNote } from "./capcut-performance";
 
 const premiereRounds = [1, 2, 3, 4, 5];
 
@@ -35,23 +34,25 @@ const jobs = (
   { task: "Export 1 minute of 1080p video", ms: save, rounds },
 ];
 
+const premiereSummary =
+  "**FilmCraft for Mac opened the project far sooner than Premiere Pro, and exported a minute of video in under 10 seconds.** Get installs FilmCraft’s web edition. Its export took much longer on a different Mac because it couldn’t use the Mac’s video hardware.";
+
 export const premiereProTrial: Trial = {
   fullGroup: true,
   ownSession: ["Premiere Pro"],
   gradeNotes: {
     "Premiere Pro": premiereNote,
     Kdenlive: kdenliveNote,
-    FilmCraft: filmcraftNote,
   },
+  timedAs: { FilmCraft: "FilmCraft for Mac" },
   originalReviewNote:
     "Premiere Pro’s speed grade comes from a separate test with FilmCraft, Kdenlive and Shotcut.",
-  originalReviewExtra: { filmcraft: "In that test, FilmCraft got an A." },
   scope:
     "Premiere Pro ran five rounds and the other three editors ran three each. The grade uses the middle time.",
-  summary:
-    "**FilmCraft opened the project fastest, in under half a second against about six for Premiere Pro.** All four exported a minute of H.264 video in under 10 seconds. These grades come from the test that included Premiere Pro. The FilmCraft, Kdenlive and Shotcut reviews use a different test.",
+  summary: premiereSummary,
   method: [
     "We timed all four editors on the same Mac with the same clips on December 27, 2026. AI models that saw no times checked where each step ended. Premiere Pro’s fourth round stopped after its last timed step, and we kept its times.",
+    "FilmCraft’s web edition ran on another Mac. It opened the project in 1.11 seconds, brought in the footage in 1.73, made the eight jumps in 1.12 and took 121.6 seconds to export. The Premiere Pro, Kdenlive and Shotcut grades come from the test that included Premiere Pro.",
     ...variedNotes,
   ].join(" "),
   source:
@@ -90,7 +91,7 @@ export const premiereProTrial: Trial = {
       ),
     },
     {
-      app: "FilmCraft",
+      app: "FilmCraft for Mac",
       tasks: jobs(
         [1, 2, 3],
         [269.9547083377838, 278.0751665830612, 259.93495839834213],

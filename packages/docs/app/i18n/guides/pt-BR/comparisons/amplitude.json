@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:amplitude:lead": {
-      "h": "6cb1027efbe5",
-      "t": "**Cada visitante parecia usar a mesma versão do SO depois da nossa mudança para o PostHog.** O importador havia registrado a própria versão."
+      "h": "9aa6d27a206c",
+      "t": "**Trocar de ferramenta de analytics pode significar reconstruir seus painéis.** Começar do zero dá mais liberdade para escolher o que acompanhar."
     },
     "alt:amplitude:quickTake": {
-      "h": "9c7fa5417b9e",
-      "t": "**Amplitude** se os gráficos ou o plano gratuito já servem. **PostHog** se engenheiros querem flags e rastreio de erros. **Umami** para funis e replays no seu servidor, sem conta por eventos."
+      "h": "9b6769ade5af",
+      "t": "Mantenha o **Amplitude** para gráficos e coortes já existentes.\nEscolha o **PostHog** para feature flags e rastreamento de erros.\nHospede o **Umami** por conta própria para funis e replays sem cobrança por evento."
     },
     "alt:amplitude:overview": {
       "h": "b9ef890b0e20",
@@ -369,8 +369,8 @@
       "t": "Refazer"
     },
     "alt:amplitude:compat.table.row[0].c[2]": {
-      "h": "5c8c73e2712d",
-      "t": "O PostHog pode importar eventos antigos em um plano pago, embora a importação em si seja gratuita. **Também é preciso criar os grupos de usuários novamente.**"
+      "h": "d993f0820d29",
+      "t": "O PostHog pode importar eventos antigos em um plano pago, embora a importação em si seja gratuita. No nosso teste auto-hospedado, todos os dez eventos mostraram a versão do sistema operacional do importador em vez da do visitante. **As coortes também precisam ser refeitas.**"
     },
     "alt:amplitude:compat.table.row[1].c[0]": {
       "h": "1e6b7d9ee1db",
@@ -489,12 +489,12 @@
       "t": "O serviço do Amplitude é fechado, embora seu código de rastreamento seja público. A maior parte do PostHog tem licença MIT, enquanto seus recursos empresariais têm uma licença paga separada. Toda a plataforma do Umami tem licença MIT."
     },
     "cmp:amplitude:fb[0].love": {
-      "h": "d4213c7e9e79",
-      "t": "Uma equipe escolheu o Amplitude por seu **plano gratuito generoso** e ficou por sua interface simples."
+      "h": "cdad9615bac6",
+      "t": "**Um plano gratuito generoso** e uma interface simples."
     },
     "cmp:amplitude:fb[0].miss": {
-      "h": "f2fa0e2d2441",
-      "t": "Uma pessoa passou **dias tentando gerar um gráfico útil** nele."
+      "h": "55944195e64f",
+      "t": "**Uma forma mais fácil de criar gráficos** que respondem a uma pergunta específica."
     },
     "cmp:amplitude:fb[0].q[0].text": {
       "h": "c5c06e1a3612",
@@ -513,12 +513,12 @@
       "t": "Hacker News, 2021"
     },
     "cmp:amplitude:fb[1].love": {
-      "h": "2d0a5b759716",
-      "t": "Uma pessoa gosta do **plano gratuito generoso** do PostHog. Outra gosta de quão bem ele responde perguntas sobre seus dados."
+      "h": "1db74a4988cd",
+      "t": "**O plano gratuito** e a possibilidade de fazer perguntas sobre os dados."
     },
     "cmp:amplitude:fb[1].miss": {
-      "h": "e741d7189af2",
-      "t": "Uma pessoa que usa o PostHog em quase todos os seus produtos web ainda o acha **demais para um site pequeno**."
+      "h": "a34f2b0ac41a",
+      "t": "**Configuração mais simples para sites pequenos.** A quantidade de ferramentas pode parecer exagerada."
     },
     "cmp:amplitude:fb[1].q[0].text": {
       "h": "2a8dc3a46c42",
@@ -637,8 +637,8 @@
       "t": "Imagens do Umami: dados de exemplo de uma loja de móveis fictícia."
     },
     "orig:amplitude:perf.summary": {
-      "h": "9a2cd42072f0",
-      "t": "O PostHog Cloud abriu os relatórios de tendência e de retenção em cerca de 1.8 segundos cada. O Amplitude levou cerca de 3.3 segundos em cada um. O funil de três etapas levou cerca de 1.5 segundos no Amplitude e 1.8 segundos no PostHog Cloud."
+      "h": "d1c69d2ea1b9",
+      "t": "O PostHog Cloud abriu a tendência diária e o relatório de retenção mais rápido. O Amplitude abriu o funil de três etapas um pouco mais rápido."
     },
     "orig:amplitude:perf.scope": {
       "h": "d63962c323e7",
@@ -661,8 +661,8 @@
       "t": "Mediana de três rodadas por tarefa · Mac · 27 de dezembro de 2026"
     },
     "cmp:amplitude:trial.summary": {
-      "h": "9a2cd42072f0",
-      "t": "O PostHog Cloud abriu os relatórios de tendência e de retenção em cerca de 1.8 segundos cada. O Amplitude levou cerca de 3.3 segundos em cada um. O funil de três etapas levou cerca de 1.5 segundos no Amplitude e 1.8 segundos no PostHog Cloud."
+      "h": "d1c69d2ea1b9",
+      "t": "O PostHog Cloud abriu a tendência diária e o relatório de retenção mais rápido. O Amplitude abriu o funil de três etapas um pouco mais rápido."
     },
     "cmp:amplitude:trial.method": {
       "h": "378a7f8123f0",

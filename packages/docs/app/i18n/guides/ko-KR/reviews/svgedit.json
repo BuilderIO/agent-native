@@ -97,8 +97,8 @@
       "t": "SVG-Edit 7.5.0에서 만든 가상의 캠핑장 그림입니다. 큰 초록 텐트를 선택해 오른쪽 호수 쪽으로 옮겼다가 원래 자리로 되돌립니다."
     },
     "rev:svgedit:perf": {
-      "h": "79c1b093e979",
-      "t": "**Illustrator와 VectorCraft는 상세한 지도를 거의 같은 속도로 열었고**, SVG-Edit는 약 1초 늦었습니다. 단순한 로고에서는 차이를 덜 느낄 수 있습니다.\n\n**SVG로 저장은 세 앱 모두 빠르게 느껴졌으며**, VectorCraft가 약간 앞섰습니다."
+      "h": "c9d476e9fc41",
+      "t": "**Illustrator와 VectorCraft는 상세한 지도를 거의 같은 속도로 열었고**, SVG-Edit는 조금 뒤처졌습니다. 단순한 로고에서는 차이가 덜 느껴질 수 있습니다.\n\n**SVG로 저장하는 작업은 세 앱 모두 빠르게 느껴졌으며**, VectorCraft가 조금 앞섰습니다."
     },
     "rev:svgedit:method[0][0]": {
       "h": "7f3993414f0b",
@@ -305,8 +305,8 @@
       "t": "무료 Illustrator 대안 모두 비교하기"
     },
     "orig:illustrator:perf.summary": {
-      "h": "5451df834ad6",
-      "t": "자세한 지도 파일을 여는 데 Illustrator와 VectorCraft는 약 3.5초가 걸렸으며, SVG-Edit보다 대략 1초 빨랐습니다. 단순한 로고에서는 차이가 덜 느껴질 수 있습니다.\n\n**세 앱 모두 SVG 저장은 빨랐습니다.** VectorCraft가 가장 먼저 끝났고, 가장 느린 앱도 2.5초가 걸리지 않았습니다."
+      "h": "c9d476e9fc41",
+      "t": "**Illustrator와 VectorCraft는 상세한 지도를 거의 같은 속도로 열었고**, SVG-Edit는 조금 뒤처졌습니다. 단순한 로고에서는 차이가 덜 느껴질 수 있습니다.\n\n**SVG로 저장하는 작업은 세 앱 모두 빠르게 느껴졌으며**, VectorCraft가 조금 앞섰습니다."
     },
     "orig:illustrator:perf.scope": {
       "h": "e54cb4173b8e",
@@ -431,10 +431,6 @@
     "rev:svgedit:story:limits-and-print.clip.alt": {
       "h": "1b4bbb871f70",
       "t": "SVG-Edit의 내보내기 대화상자에 이미지 형식으로 PNG가 표시됩니다."
-    },
-    "rev:svgedit:quickTake": {
-      "h": "b6d05f454a6b",
-      "t": "브라우저에서 웹 그래픽을 고치려면 **SVG-Edit**를 쓰세요. Illustrator 파일을 받으면 SVG 사본을 요청하세요."
     }
   }
 }

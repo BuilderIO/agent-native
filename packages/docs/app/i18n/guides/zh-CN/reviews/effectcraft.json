@@ -465,16 +465,16 @@
       "t": "在 EffectCraft 中将虚构的 Harbor Nights 标题图层字号从 72px 放大到 92px。"
     },
     "rev:effectcraft:perf": {
-      "h": "96d503c6ebb0",
-      "t": "**请预备 EffectCraft 渲染慢得多。**渲染耗时约为 After Effects 的十倍，而构建和逐步预览则较为接近。\n\n这些计时使用的是仅含图形的动画，含视频、文字或效果的项目表现可能不同。"
+      "h": "9f9d8c842afe",
+      "t": "**预计 EffectCraft 的渲染会慢得多。** 渲染方面 After Effects 遥遥领先，而构建和逐帧浏览预览的速度较为接近。\n\n这些计时使用的是仅含图形的动画，因此包含视频、文字或特效的项目表现可能不同。"
     },
     "rev:effectcraft:story:back-to-after-effects.b[4].img[0].alt": {
       "h": "183b8faec48e",
       "t": "EffectCraft 列出的 After Effects 工程副本将省略或更改的内容列表"
     },
     "orig:after-effects:perf.summary": {
-      "h": "14f9768ed222",
-      "t": "**用 EffectCraft 渲染时请做好长时间等待的准备。** 12 秒的 1080p 视频花了大约 91 秒，而 After Effects 不到 9 秒。\n\n预览速度的差距要小一些。准备 300 帧以实现流畅播放花了大约 13 秒，对比 After Effects 的 9 秒；以全分辨率显示 8 帧花了大约 3 秒，对比 1 秒。\n\n我们在 Chrome 中测试了 EffectCraft 网页版，使用的是一个由移动矩形组成的项目，因此包含视频、文字或特效的项目表现可能会有所不同。"
+      "h": "9f9d8c842afe",
+      "t": "**预计 EffectCraft 的渲染会慢得多。** 渲染方面 After Effects 遥遥领先，而构建和逐帧浏览预览的速度较为接近。\n\n这些计时使用的是仅含图形的动画，因此包含视频、文字或特效的项目表现可能不同。"
     },
     "orig:after-effects:perf.scope": {
       "h": "b8e3637e53ec",
@@ -519,10 +519,6 @@
     "rev:effectcraft:story:title-over-video.clip.alt": {
       "h": "03702415ce75",
       "t": "在 EffectCraft 中打开的一部关于北极挪威的影片。词语“北极挪威”在雪中的河流上方逐字出现，随后下方一行较小的文字渐渐显现，接着播放头回到开头。"
-    },
-    "rev:effectcraft:quickTake": {
-      "h": "a565e6e3a9de",
-      "t": "**EffectCraft** 在 Mac 上导出了一个短 MP4，但重新链接素材可能会导致回到 After Effects 时出现彩条。"
     }
   }
 }

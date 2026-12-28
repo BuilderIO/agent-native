@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:pitch:lead": {
-      "h": "c1cb98da8177",
-      "t": "**O título sobreviveu à mudança para o Pitch.** A foto do telescópio que preenchia a capa da apresentação da NASA desapareceu."
+      "h": "9621fe27f94d",
+      "t": "**Sua equipe vai montar os slides junta ou apresentar um arquivo do PowerPoint que precisa ficar exatamente como era antes?**"
     },
     "alt:pitch:quickTake": {
-      "h": "781154f6de3e",
-      "t": "Escolha o **Pitch** para editar ao vivo com a equipe. Edite e envie arquivos PowerPoint de graça com o **DeckCraft**. Crie um deck novo com um agente de código no **Open Slide** e publique no seu site."
+      "h": "2d51b7992ef5",
+      "t": "Escolha o **Pitch** para edição em equipe em tempo real.\nUse o **DeckCraft** para editar e enviar arquivos do PowerPoint de graça.\nCrie com um agente de código no **Open Slide** para publicar uma nova apresentação no seu site."
     },
     "alt:pitch:overview": {
       "h": "2715cdfa8eb9",
@@ -101,8 +101,8 @@
       "t": "Minhas apresentações em PowerPoint vão importar limpas para o Pitch?"
     },
     "alt:pitch:orig.rev.qa[2].a": {
-      "h": "8b6f5384ef20",
-      "t": "**Imagens podem sumir mesmo em um deck widescreen.** O Pitch removeu a foto do telescópio da nossa capa da NASA e mudou o fundo de preto para creme. O Pitch também alerta que animações e vídeos incorporados não serão mantidos."
+      "h": "fd8f63a31f4d",
+      "t": "**Imagens podem sumir mesmo em uma apresentação widescreen.** O Pitch manteve o título, mas removeu a foto do telescópio da nossa capa da NASA e mudou o fundo de preto para creme. O Pitch também avisa que animações e vídeos incorporados não são importados."
     },
     "alt:pitch:orig.rev.qa[2].sources[0]": {
       "h": "87704a6dc0f3",
@@ -533,8 +533,8 @@
       "t": "As pessoas gostam dos **modelos bonitos, do trabalho em equipe fácil e dos links simples** do Pitch."
     },
     "cmp:pitch:fb[0].miss": {
-      "h": "0d526770d345",
-      "t": "**Ferramentas de forma mais fáceis.** Uma pessoa quer unir duas formas com uma seta direto da tela."
+      "h": "dd68a76e1219",
+      "t": "**Formas mais fáceis de conectar figuras** diretamente na tela."
     },
     "cmp:pitch:fb[0].q[0].text": {
       "h": "b633f6f4e638",
@@ -573,8 +573,8 @@
       "t": "Desenvolvedores elogiam a **exportação em PDF do Open Slide** e a ideia por trás dela."
     },
     "cmp:pitch:fb[1].miss": {
-      "h": "f232e83422dd",
-      "t": "Duas pessoas relatam **animações perdidas no caminho para o PowerPoint**, e outra diz que tabelas são difíceis de editar lá. Os relatos que citamos vêm da lista pública de problemas do Open Slide, onde as pessoas vão quando algo quebra."
+      "h": "e07eee765e43",
+      "t": "**Exportações para PowerPoint** que preservam animações e mantêm as tabelas fáceis de editar. Os relatos vêm da lista pública de issues do Open Slide."
     },
     "cmp:pitch:fb[1].q[0].text": {
       "h": "00f1420728a2",
@@ -601,8 +601,8 @@
       "t": "GitHub, 2026"
     },
     "cmp:pitch:fb[2].love": {
-      "h": "78335dcdc0c0",
-      "t": "Um fã gosta de **como o DeckCraft lida com arquivos do PowerPoint** em um laptop modesto."
+      "h": "382c57d6616b",
+      "t": "**Trabalhar com arquivos do PowerPoint** em um notebook modesto."
     },
     "cmp:pitch:fb[2].miss": {
       "h": "c171427715df",
@@ -753,8 +753,8 @@
       "t": "Editar uma apresentação de 465 slides"
     },
     "cmp:pitch:add[0].summary": {
-      "h": "02af0c6fac37",
-      "t": "**Com 465 slides, o DeckCraft foi mais rápido que o Pitch em tudo, exceto ao abrir a apresentação.** Duplicar todos os slides levou 0.4 segundos no DeckCraft e 2.2 no Pitch. Desfazer isso levou 0.3 segundos e 2.2."
+      "h": "1e4678f4572c",
+      "t": "**Com uma apresentação muito longa, o DeckCraft foi mais rápido que o Pitch em tudo, exceto ao abri-la.**"
     },
     "cmp:pitch:add[0].method": {
       "h": "b0c9eefa0ea8",

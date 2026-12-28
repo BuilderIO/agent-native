@@ -53,8 +53,8 @@
       "t": "WordCraft est un traitement de texte gratuit avec les onglets, les styles et les outils de révision de Word, pour les documents que vous rédigez et modifiez vous-même. Il ne peut pas exécuter les macros Word ni vous permettre de modifier un document en direct avec des collègues."
     },
     "rev:wordcraft:v.intro": {
-      "h": "42b0f63af8e7",
-      "t": "Vérifiez les sauts de page avant d’envoyer un rapport. De longs tableaux peuvent ajouter des pages aux PDF créés avec l’outil en ligne de commande de **WordCraft**."
+      "h": "4d347f9ee239",
+      "t": "**WordCraft** met gratuitement à la disposition des rédacteurs indépendants des outils Word familiers. Gardez Word pour les macros ou pour modifier un document avec des collègues en temps réel."
     },
     "rev:wordcraft:v.good[0]": {
       "h": "ce9bb7a76d4a",
@@ -369,12 +369,12 @@
       "t": "WordCraft dans Apps & Mods"
     },
     "rev:wordcraft:rep:fb[0].love": {
-      "h": "ee97806779fa",
-      "t": "**Voir en direct les modifications d’un coéditeur.** Une personne apprécie de voir chaque modification au moment où elle est effectuée."
+      "h": "e19e4ba5bbb5",
+      "t": "**Voir les modifications des coauteurs** en temps réel."
     },
     "rev:wordcraft:rep:fb[0].miss": {
-      "h": "b15526addb35",
-      "t": "**Déplacer des images sans tâtonner.** Une personne utilise Word depuis presque toujours, mais ne sait toujours pas expliquer les règles."
+      "h": "423ef8091023",
+      "t": "**Déplacer des images** sans décaler le reste de la page."
     },
     "rev:wordcraft:rep:fb[0].q[0].text": {
       "h": "66d8140cc5bf",
@@ -393,12 +393,12 @@
       "t": "Hacker News, 2026"
     },
     "rev:wordcraft:rep:fb[1].love": {
-      "h": "279892f4a551",
-      "t": "**Écrire avec d’autres personnes.** Une personne préfère les commentaires et la modification en direct de WordCraft à ceux de Word."
+      "h": "ad3f25b112b8",
+      "t": "**Les commentaires et l’édition en direct** avec d’autres rédacteurs."
     },
     "rev:wordcraft:rep:fb[1].miss": {
-      "h": "6563687a1252",
-      "t": "**Finaliser la mise en page.** Une personne transfère régulièrement ses documents vers une autre application, comme LibreOffice, pour les mettre en forme."
+      "h": "3c56bea8cafe",
+      "t": "**Plus de contrôle sur la mise en page finale** sans transférer le document dans une autre application."
     },
     "rev:wordcraft:rep:fb[1].q[0].text": {
       "h": "c5b81f817644",
@@ -417,12 +417,12 @@
       "t": "Hacker News, 2020"
     },
     "rev:wordcraft:rep:fb[2].love": {
-      "h": "e1bd407c87c7",
-      "t": "**Une personne ne signale aucun plantage.** Elle estime que WordCraft dispose déjà de 90% des fonctionnalités."
+      "h": "7b1c93993776",
+      "t": "**Un large éventail d’outils d’édition.** Les retours sur la stabilité sont mitigés."
     },
     "rev:wordcraft:rep:fb[2].miss": {
-      "h": "dd28b4c7cd6d",
-      "t": "**Moins de plantages et de problèmes de mise en forme.** L’application d’une personne a planté quand elle a transformé du texte en titre. Une autre n’a pas réussi à supprimer l’espace après les paragraphes."
+      "h": "9225b4815ad5",
+      "t": "**Une mise en forme plus fiable.** Des signalements évoquent des plantages lors du changement de titres et des difficultés à régler l’espacement des paragraphes."
     },
     "rev:wordcraft:rep:fb[2].q[0].text": {
       "h": "3c068a6a74db",
@@ -541,12 +541,12 @@
       "t": "Comparer des alternatives gratuites à Microsoft Word"
     },
     "orig:word:win.alt": {
-      "h": "e34472ba8b5a",
-      "t": "Microsoft Word pour Mac vérifie l’orthographe et la grammaire dans un article sur le café"
+      "h": "8d5cb5cf909a",
+      "t": "Microsoft Word en mode sombre affichant des notes de jardin partagé ainsi qu’un tableau des tâches de printemps, des équipes et des échéances."
     },
     "orig:word:slides[0].alt": {
-      "h": "e34472ba8b5a",
-      "t": "Microsoft Word pour Mac vérifie l’orthographe et la grammaire dans un article sur le café"
+      "h": "8d5cb5cf909a",
+      "t": "Microsoft Word en mode sombre affichant des notes de jardin partagé ainsi qu’un tableau des tâches de printemps, des équipes et des échéances."
     },
     "orig:word:slides[1].alt": {
       "h": "8543bacd7bde",
@@ -716,10 +716,6 @@
       "h": "40d9ecb51e45",
       "t": "WordCraft web 0.21.0 avec un rapport fictif Winter Light Archive où References et Table of Contents construit une table des matières Automatic Table 1 à partir des titres en haut du document, puis annuler la supprime et revient à la vue de départ"
     },
-    "rev:wordcraft:quickTake": {
-      "h": "016a3d1f4058",
-      "t": "Utilisez **WordCraft** pour des brouillons en solo. Enregistrez avant de recharger l’édition web, car il n’y a aucun historique de versions vers lequel revenir."
-    },
     "rev:wordcraft:v.bad[3]": {
       "h": "234b618dbc1b",
       "t": "**Les numéros de page peuvent différer de ceux de Word.** De longs tableaux ont étiré un budget de plusieurs pages."
@@ -747,6 +743,10 @@
     "rev:wordcraft:story:pictures-and-tables.credit[5]": {
       "h": "cdb4ee2aea69",
       "t": "."
+    },
+    "rev:wordcraft:v.bad[4]": {
+      "h": "14c3e6848c73",
+      "t": "**Vérifiez un tableau après l'avoir collé dans une autre application.** L'un des trois tableaux que nous avons coupés depuis WordCraft est arrivé sous forme de texte brut. Dans NoteCraft, les tableaux ont également inclus les lignes environnantes sous forme de lignes supplémentaires."
     }
   }
 }

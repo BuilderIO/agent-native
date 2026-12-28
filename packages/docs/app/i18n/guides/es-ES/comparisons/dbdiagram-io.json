@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:dbdiagram-io:lead": {
-      "h": "be88d3ca819a",
-      "t": "**Renombra una columna en drawDB y un índice puede seguir apuntando al nombre antiguo**, incluso después de guardar."
+      "h": "02ccbc508b92",
+      "t": "**¿Empiezas con un boceto o con una base de datos existente?** Lo primero pide cambios de diseño sencillos; lo segundo, una importación fiable."
     },
     "alt:dbdiagram-io:quickTake": {
-      "h": "f90698e643b0",
-      "t": "**dbdiagram.io** para equipos pequeños, VS Code y publicación. **drawDB** para nuevos diseños que escribes en DBML y exportas a SQL gratis. **ChartDB** para flujos SQL de entrada y salida."
+      "h": "09a2cf38f408",
+      "t": "Usa **drawDB** para nuevos diseños DBML y exportación SQL gratis.\nElige **ChartDB** para partir de SQL o una base de datos en vivo.\nEscoge **dbdiagram.io** para publicar diagramas o trabajar en VS Code."
     },
     "alt:dbdiagram-io:overview": {
       "h": "6e973454ad56",
@@ -149,12 +149,12 @@
       "t": "Una base de datos inventada de vuelos en drawDB como texto DBML junto al diagrama, con una tabla crew_members escrita abajo"
     },
     "alt:dbdiagram-io:app:drawdb.slides[4].alt": {
-      "h": "36884e8b02b3",
-      "t": "Escribir el nombre de un campo en el editor de campos del panel Structure para una tabla harbor_ferries ficticia en drawDB."
+      "h": "69a22595520e",
+      "t": "Escribir DBML en drawDB añade una tabla sailings vinculada a ferries."
     },
     "alt:dbdiagram-io:app:drawdb.slides[4].clip.alt": {
-      "h": "36884e8b02b3",
-      "t": "Escribir el nombre de un campo en el editor de campos del panel Structure para una tabla harbor_ferries ficticia en drawDB."
+      "h": "69a22595520e",
+      "t": "Escribir DBML en drawDB añade una tabla sailings vinculada a ferries."
     },
     "alt:dbdiagram-io:app:drawdb.rev.intro": {
       "h": "d5f5026e5f5c",
@@ -541,12 +541,12 @@
       "t": "Un usuario de dbdiagram.io cuenta que necesitó iniciar sesión para exportar. drawDB guardó un PNG sin cuenta. Los creadores de ChartDB dicen que puedes usar todas las funciones sin cuenta, y el editor de código abierto guarda los diagramas en tu navegador."
     },
     "cmp:dbdiagram-io:fb[0].love": {
-      "h": "fefa3b21f86b",
-      "t": "**A una persona le gustó aprender DBML con dbdiagram.io**. A otra le gustó lo fácil que era guardar DBML en control de versiones."
+      "h": "d31c88a7e854",
+      "t": "**DBML es fácil de aprender** y encaja en el control de versiones."
     },
     "cmp:dbdiagram-io:fb[0].miss": {
-      "h": "dd221caa2fda",
-      "t": "**Exportación y distribución.** Un usuario contó que necesitó iniciar sesión para exportar. Otro dijo que la distribución a veces cambiaba sin esperarlo."
+      "h": "26b792789314",
+      "t": "**Exportar sin iniciar sesión** y un diseño que se mantiene en su sitio."
     },
     "cmp:dbdiagram-io:fb[0].q[0].text": {
       "h": "b1d834c8420f",

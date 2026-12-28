@@ -53,8 +53,8 @@
       "t": "Syncthing 可免費同步你自己裝置之間的資料夾。兩台裝置必須同時上線，而且沒有 Dropbox 那種可傳給客戶的連結。"
     },
     "rev:syncthing:v.intro": {
-      "h": "7b12492c42d3",
-      "t": "太早合上筆記型電腦，桌上型電腦上可能還留著昨天的草稿。**Syncthing** 需要兩台電腦同時線上。"
+      "h": "1b8e152e0aa2",
+      "t": "**Syncthing** 能在你的各個裝置之間直接同步資料夾。裝置需要同時在線，變更才會生效同步。"
     },
     "rev:syncthing:v.good[0]": {
       "h": "c803e199c7c8",
@@ -345,8 +345,8 @@
       "t": "可以在手機上使用嗎？"
     },
     "rev:syncthing:qa[1][1]": {
-      "h": "279cde65ed54",
-      "t": "**Syncthing 列出了適用於 Android 和 iPhone 的社群應用程式，但這裡沒有測試。** 我們沒有嘗試手機同步，所以那些應用程式的行為可能和桌面版不同。"
+      "h": "ea04bce3a1c0",
+      "t": "**在 Android 或 iPhone 上使用社群應用程式。** Syncthing 列出了適用於各款手機的選項。我們尚未測試行動裝置同步。"
     },
     "rev:syncthing:qa[1][2]": {
       "h": "73efabd370a7",
@@ -389,8 +389,8 @@
       "t": "Syncthing 對備份的建議"
     },
     "rev:syncthing:rep:fb[0].love": {
-      "h": "65124ba5fdb7",
-      "t": "**一位使用者表示，多年來使用都很順利。** 另一位則覺得同步很簡單。"
+      "h": "e7524594ba0b",
+      "t": "**輕鬆同步資料夾。** 長期使用者回報多年來同步一直穩定可靠。"
     },
     "rev:syncthing:rep:fb[0].miss": {
       "h": "7e45d1e6c0f9",
@@ -587,10 +587,6 @@
     "rev:syncthing:story:can-two-people-edit-the-same-file.b[3].img[0].detail": {
       "h": "d053d72a81a0",
       "t": "最近的變更"
-    },
-    "rev:syncthing:quickTake": {
-      "h": "61931a1fc8cc",
-      "t": "如果想在誤刪後還有退路，請在 **Syncthing** 裡開啟版本管理。刪除同樣會同步。"
     }
   }
 }

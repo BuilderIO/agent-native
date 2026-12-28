@@ -53,8 +53,8 @@
       "t": "Excalidraw ist ein kostenloses Whiteboard mit handgezeichnetem Look. Es verwandelt ein kurzes Flussdiagramm in verschiebbare Kästchen. Miro bietet in kostenpflichtigen Tarifen Abstimmungen und einen Timer für Workshops."
     },
     "rev:excalidraw:v.intro": {
-      "h": "cea6daf9f5a2",
-      "t": "Kann ein Teammitglied das PNG bearbeiten, das Sie gesendet haben? In **Excalidraw** hängt das davon ab, ob Sie die Szene eingebettet haben."
+      "h": "5a5944724d27",
+      "t": "**Excalidraw** eignet sich gut für Skizzen mit Teammitgliedern. Für einen Workshop mit Abstimmungen und Timern benötigen Sie ein weiteres Tool daneben."
     },
     "rev:excalidraw:v.good[0]": {
       "h": "555a465df623",
@@ -349,8 +349,8 @@
       "t": "**Alles an einem Ort.** Teams nutzen Miro für Diagramme, Retrospektiven und den Austausch erster Ideen. Nutzer sagen, dass es allen hilft, sich einzubringen."
     },
     "rev:excalidraw:rep:fb[0].miss": {
-      "h": "5e3791cf3fdc",
-      "t": "**Auf einem großen Board ist es oft schwierig, Dinge wiederzufinden.** Eine Person störte sich an den Preisen, eine musste 15 Sekunden auf ein leeres Board warten und zwei fanden, dass Miro zu viele Funktionen hat."
+      "h": "f648a87b40c0",
+      "t": "**Inhalte auf großen Boards wiederfinden.** Auch Kosten, Ladezeiten und die Anzahl der Werkzeuge werden kritisiert."
     },
     "rev:excalidraw:rep:fb[0].q[0].text": {
       "h": "1453930b6b09",
@@ -381,8 +381,8 @@
       "t": "**Schnell und unkompliziert.** Man öffnet es, skizziert die Idee und teilt sie, ohne jemanden um eine Anmeldung bitten zu müssen."
     },
     "rev:excalidraw:rep:fb[1].miss": {
-      "h": "b56f54c7131a",
-      "t": "**Eine Person wünscht sich ein professionelleres Erscheinungsbild für Kunden.** Andere möchten ihre Zeichnungen einfacher organisieren, Fettdruck verwenden und Pfeile, die sich besser verhalten."
+      "h": "a60beda212ca",
+      "t": "**Mehr Feinschliff für Kundenprojekte** sowie einfachere Möglichkeiten, Zeichnungen zu organisieren, Text zu gestalten und Pfeile zu führen."
     },
     "rev:excalidraw:rep:fb[1].q[0].text": {
       "h": "f9f1c28a823a",
@@ -575,10 +575,6 @@
     "rev:excalidraw:method[3][0]": {
       "h": "a5a1bd46d56b",
       "t": "Wir haben dieselbe Zeichnung in der selbst gehosteten Web-App als PNG und SVG mit aktiviertem und deaktiviertem Embed scene exportiert. Für jede Datei starteten wir Chromium unter Linux neu und zogen sie auf eine leere Zeichenfläche. File > Open haben wir nicht verwendet. Für die Kompatibilitätsnote zählt nur der Mermaid-Test."
-    },
-    "rev:excalidraw:quickTake": {
-      "h": "882c939979ab",
-      "t": "Wählen Sie **Excalidraw** für schnelle gemeinsame Skizzen. Kostenlose Workshops brauchen einen anderen Weg für Abstimmungen und Zeitnahme."
     },
     "rev:excalidraw:v.good[4]": {
       "h": "1077e26aa124",

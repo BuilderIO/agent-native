@@ -1,8 +1,16 @@
 import { useOptionalLocale, useT } from "@agent-native/core/client/i18n";
 import { IconChevronDown } from "@tabler/icons-react";
-import { useEffect, useId, useRef, useState, type ReactNode } from "react";
+import {
+  useCallback,
+  useEffect,
+  useId,
+  useRef,
+  useState,
+  type ReactNode,
+} from "react";
 import { Link } from "react-router";
 
+import "./store-guide-nav.css";
 import { sitePathForLocale } from "../docs-locale";
 import { benchmarkIndex, benchmarkMethodology } from "./benchmark-pages";
 import { reviews } from "./guides";
@@ -148,22 +156,21 @@ function AppsMenu({
   const list = useRef<HTMLDivElement>(null);
   const [open, setOpen] = useState(false);
   const app = reading ? apps.findIndex(({ href }) => href === current) : -1;
+  const place = useCallback(() => {
+    const from = button.current?.getBoundingClientRect();
+    if (!from || !list.current) return;
+    list.current.style.top = from.bottom + 13 + "px";
+    list.current.style.left = Math.max(16, from.left - 20) + "px";
+  }, []);
   useEffect(() => {
     if (!open) return;
-    const place = () => {
-      const from = button.current?.getBoundingClientRect();
-      if (!from || !list.current) return;
-      list.current.style.top = from.bottom + 13 + "px";
-      list.current.style.left = Math.max(16, from.left - 20) + "px";
-    };
-    place();
     addEventListener("scroll", place, true);
     addEventListener("resize", place);
     return () => {
       removeEventListener("scroll", place, true);
       removeEventListener("resize", place);
     };
-  }, [open]);
+  }, [open, place]);
   return (
     <div className="hidden xl:block">
       <button
@@ -188,6 +195,9 @@ function AppsMenu({
         ref={list}
         id={id}
         popover="auto"
+        onBeforeToggle={({ newState }) => {
+          if (newState === "open") place();
+        }}
         onToggle={({ newState }) => setOpen(newState === "open")}
         className="inset-auto m-0 max-h-[calc(100vh-8rem)] w-72 overflow-y-auto rounded-lg border border-border bg-popover p-1.5 text-sm text-popover-foreground shadow-xl"
       >
@@ -202,7 +212,7 @@ function AppsMenu({
               >
                 {icon}
                 <span className="min-w-0 flex-1 truncate">{name}</span>
-                <Grade value={overall} />
+                <Grade value={overall} scoreFirst />
               </a>
             </li>
           ))}
@@ -215,13 +225,16 @@ function AppsMenu({
 export function SectionNav({
   sections,
   apps = [],
+  action,
 }: {
+  action?: ReactNode;
   sections: Partial<Record<SectionId, boolean>>;
   /** Lists these under "Apps", in place of the link to the apps section. */
   apps?: ListedApp[];
 }) {
   const t = useT();
   const nav = useRef<HTMLElement>(null);
+  const [docked, setDocked] = useState(false);
   const [active, setActive] = useState("");
   const [app, setApp] = useState("");
   const shown = { recommendation: true, questions: true, scoring: true };
@@ -234,6 +247,9 @@ export function SectionNav({
   const appLinks = listed.map(({ href }) => href).join();
   useEffect(() => {
     function update() {
+      setDocked(
+        Math.round(nav.current?.getBoundingClientRect().top ?? 0) === 64,
+      );
       setActive(placeReached(ids.split(",")));
       const passed = appLinks.split(",").filter((href) => {
         const target = document.getElementById(href.slice(1));
@@ -268,7 +284,8 @@ export function SectionNav({
     <nav
       ref={nav}
       aria-label={t("nav.onThisPage")}
-      className="sticky top-16 z-30 -mt-4 flex gap-3.5 overflow-x-auto border-y border-[var(--b-border-subtle)] bg-[var(--b-bg-page)] shadow-[-8px_0_var(--b-bg-page),8px_0_var(--b-bg-page)] py-3 text-sm whitespace-nowrap text-[var(--b-text-secondary)] md:-mt-8"
+      data-review={apps.length === 0 || undefined}
+      className="guide-nav sticky top-16 z-30 -mt-4 flex min-h-[58px] items-center gap-3.5 overflow-x-auto border-y border-[var(--b-border-subtle)] bg-[var(--b-bg-page)] shadow-[-8px_0_var(--b-bg-page),8px_0_var(--b-bg-page)] py-2 text-sm whitespace-nowrap text-[var(--b-text-secondary)] md:-mt-8"
     >
       <select
         className="w-full min-w-0 bg-[var(--b-bg-page)] text-base text-[var(--b-text-primary)] xl:hidden"
@@ -298,23 +315,32 @@ export function SectionNav({
           options
         )}
       </select>
-      {listed.length > 0 && (
-        <AppsMenu
-          apps={listed}
-          current={app}
-          reading={active === "interface"}
-        />
-      )}
-      {others.map(([id, label]) => (
-        <a
-          key={id}
-          className="hidden xl:block hover:text-[var(--b-text-primary)] aria-[current=location]:text-[var(--b-text-primary)] last:ms-auto last:text-[var(--b-text-link)]"
-          aria-current={active === id ? "location" : undefined}
-          href={"#" + id}
-        >
-          {label}
-        </a>
-      ))}
+      <div className="guide-rail contents">
+        <div className="guide-anchors hidden xl:flex items-center gap-3.5">
+          {listed.length > 0 && (
+            <AppsMenu
+              apps={listed}
+              current={app}
+              reading={active === "interface"}
+            />
+          )}
+          {others.map(([id, label]) => (
+            <a
+              key={id}
+              className="hidden xl:block hover:text-[var(--b-text-primary)] aria-[current=location]:text-[var(--b-text-primary)]"
+              aria-current={active === id ? "location" : undefined}
+              href={"#" + id}
+            >
+              {label}
+            </a>
+          ))}
+        </div>
+        {docked && action && (
+          <div className="guide-get ms-auto hidden shrink-0 sm:block">
+            {action}
+          </div>
+        )}
+      </div>
     </nav>
   );
 }
@@ -452,7 +478,9 @@ export function FileCompatibility({
       </GradedHeading>
       {table ? (
         <BesideTable
-          fits={table.columns.length < 4}
+          fits={
+            Boolean(body) && table.columns.length <= 2 && table.rows.length <= 3
+          }
           lead={
             table.takeaway && (
               <p className="m-0 max-w-[68ch] text-base leading-relaxed">
@@ -510,7 +538,7 @@ export function HowWeGrade({
     <section id="scoring" className={section}>
       <h2 className={heading}>{t("grades.howWeGrade")}</h2>
       <details className="group mt-3 border-b border-[var(--b-border-subtle)]">
-        <summary className="flex cursor-pointer list-none items-center justify-between gap-5 py-5 text-lg leading-snug [&::-webkit-details-marker]:hidden">
+        <summary className="flex cursor-pointer list-none items-center gap-2 py-5 text-lg leading-snug [&::-webkit-details-marker]:hidden">
           {t("nav.sourcesAndGrading")}
           <IconChevronDown
             size={18}

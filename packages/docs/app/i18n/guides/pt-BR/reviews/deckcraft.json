@@ -53,8 +53,8 @@
       "t": "O DeckCraft é um editor gratuito e de código aberto para apresentações que você mesmo prepara, com abas, miniaturas e notas do apresentador nos lugares em que ficam no PowerPoint. Vídeos e animações complexas exigem ensaio, e a versão web não consegue usar fontes instaladas no seu computador."
     },
     "rev:deckcraft:v.intro": {
-      "h": "bdf94d63dfdf",
-      "t": "Colar um roteiro no **DeckCraft** na web pode remover links e texto em negrito ou substituir um título selecionado."
+      "h": "daf140be2341",
+      "t": "O **DeckCraft** coloca os slides e as anotações do orador onde os usuários do PowerPoint esperam. Ensaie antes de apresentar, especialmente se a apresentação usar fontes personalizadas ou animações."
     },
     "rev:deckcraft:v.good[0]": {
       "h": "5574ede02ceb",
@@ -349,12 +349,12 @@
       "t": "O que o DeckCraft remove dos arquivos .ppt"
     },
     "rev:deckcraft:rep:fb[0].love": {
-      "h": "9d4c81f6f0d3",
-      "t": "Um usuário gosta do desempenho do DeckCraft em um notebook fraco. Outro aprecia poder criar scripts para ele."
+      "h": "0808b9fef99b",
+      "t": "**Rodar em um notebook modesto** e ter a opção de automatizar edições com scripts."
     },
     "rev:deckcraft:rep:fb[0].miss": {
-      "h": "8080524bff9a",
-      "t": "Um apresentador relatou que o público conseguia ver suas notas do apresentador. Este problema no GitHub não está incluído na contagem acima."
+      "h": "39e3d95a6bdc",
+      "t": "**Notas privadas do apresentador.** Um relato no GitHub descreve notas aparecendo na tela compartilhada. Isso não está incluído na contagem acima."
     },
     "rev:deckcraft:rep:fb[0].q[0].text": {
       "h": "dd504ca20d23",
@@ -501,8 +501,8 @@
       "t": "A apresentação Northern Lights integrada do DeckCraft no Slide Sorter. O Flag overflow lista uma caixa de texto alta demais, no slide 1. Ao clicar nela, o slide abre com o subtítulo selecionado, sua segunda linha abaixo da caixa. Em seguida, os slides voltam ao normal."
     },
     "rev:deckcraft:perf": {
-      "h": "4b5740128a43",
-      "t": "**O PowerPoint foi o primeiro a criar um PDF de uma apresentação de 465 slides.** Levou alguns segundos, o Open Slide cerca de nove e a edição web do DeckCraft quase quatro minutos. O DeckCraft salvou um arquivo do PowerPoint um pouco antes do PowerPoint, e o PowerPoint abriu a apresentação primeiro. Desde então, a exportação em PDF do DeckCraft ficou cerca de duas vezes mais rápida."
+      "h": "0b40a68f8af0",
+      "t": "**O PowerPoint gerou o PDF de uma apresentação muito longa no menor tempo**, à frente do Open Slide, com a edição web do DeckCraft bem atrás. O DeckCraft salvou um arquivo do PowerPoint um pouco antes do PowerPoint, e o PowerPoint abriu a apresentação primeiro. A exportação para PDF do DeckCraft ficou mais rápida desde então."
     },
     "rev:deckcraft:story:fonts-in-deckcraft.clip.alt": {
       "h": "16a9dbd84616",
@@ -515,10 +515,6 @@
     "rev:deckcraft:story:copy-and-paste-in-deckcraft.clip.alt": {
       "h": "0424a72cc18a",
       "t": "O editor web do DeckCraft com o título Northern Lights selecionado no slide 1 onde Command-V cola o texto simples Aurora Season Guide em estilo correspondente, e desfazer restaura Northern Lights"
-    },
-    "rev:deckcraft:quickTake": {
-      "h": "d068a7bc4e87",
-      "t": "Ensaie no computador da apresentação. A edição web do **DeckCraft** não consegue usar suas fontes instaladas."
     }
   }
 }

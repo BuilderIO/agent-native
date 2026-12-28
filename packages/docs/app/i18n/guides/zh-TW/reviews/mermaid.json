@@ -381,12 +381,12 @@
       "t": "Mermaid Live Editor 的程式碼"
     },
     "rev:mermaid:rep:fb[0].love": {
-      "h": "b61361f542fa",
-      "t": "**看起來完成度高的圖表。**一位使用者稱讚內建的 AWS 圖示；另一位則用 Lucidchart 製作正式簡報。"
+      "h": "3baa9295427f",
+      "t": "**可直接用於簡報的圖表**與內建的 AWS 圖示。"
     },
     "rev:mermaid:rep:fb[0].miss": {
-      "h": "0668f8d36f54",
-      "t": "**功能相同，價格更低。**一位使用者表示，免費應用程式就能完成相同工作。"
+      "h": "89e9cace7a41",
+      "t": "針對免費工具也能勝任的工作提供**更低的價格**。"
     },
     "rev:mermaid:rep:fb[0].q[0].text": {
       "h": "d6ec858557df",
@@ -591,10 +591,6 @@
     "rev:mermaid:story:picture.clip.alt": {
       "h": "de45d73d615c",
       "t": "Mermaid Live Editor 顯示一張虛構的五節點航班計畫流程圖，開啟 Export 選單後 Download PNG 在 SVG 旁反白，然後按下 Escape 關閉選單並恢復編輯器"
-    },
-    "rev:mermaid:quickTake": {
-      "h": "1627c9deb353",
-      "t": "選擇 **Mermaid Live Editor** 來處理以文字方式修訂的圖表。每次修改後傳送新連結。"
     }
   }
 }

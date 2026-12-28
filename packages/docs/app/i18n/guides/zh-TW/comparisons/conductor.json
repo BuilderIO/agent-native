@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:conductor:lead": {
-      "h": "a722059e6a80",
-      "t": "**新專案能直接執行嗎？** 對於沒有 Full access 的代理建立的副本，T3 Code 會略過設定。"
+      "h": "3be019398db3",
+      "t": "**你的代理應該在哪裡運作？**你可以在雲端執行任務，或在自己的電腦上為每個代理提供獨立的專案副本。"
     },
     "alt:conductor:quickTake": {
-      "h": "07228f2425e5",
-      "t": "**Conductor** 適合 Mac 上無需執行伺服器的雲端代理。**T3 Code** 適合 Windows、Linux、Android 或多儲存庫任務。**Emdash** 適合每個任務一份免費跨平台副本。"
+      "h": "40d619df3cb3",
+      "t": "在 Mac 上使用雲端代理就選 **Conductor**。\n在 Windows 或 Linux 上進行多儲存庫開發可用 **T3 Code**。\n想為每項任務建立免費獨立工作區可試試 **Emdash**。"
     },
     "alt:conductor:overview": {
       "h": "d6b141391a9f",
@@ -125,8 +125,8 @@
       "t": "Conductor 的隱私說明"
     },
     "alt:conductor:app:t3.intro": {
-      "h": "8e9214fda7b6",
-      "t": "T3 Code 是一款開源應用程式，能把您的程式設計代理集中在一個視窗中，並且**讓您從手機繼續工作**。我們開發的 Agent-Native Desktop 就是以它為基礎。"
+      "h": "860d5b8bdc81",
+      "t": "T3 Code 是一款開源應用程式，能把您的程式設計代理集中在一個視窗中，並且**讓您從手機繼續工作**。"
     },
     "alt:conductor:app:t3.slides[0].alt": {
       "h": "428370c913cd",
@@ -417,8 +417,8 @@
       "t": "**如果您使用 Windows 或 Linux、帶著 Android 手機，或需要在一項任務中處理多個儲存庫，請改用 T3 Code。**\n\n**如果您希望延續在 Conductor 中的工作方式，請改用 Emdash。** 每項任務都會取得自己的專案副本，變更和提取請求集中在同一個視窗中。它在 Mac、Windows 和 Linux 上都能免費使用。\n\n**如果您希望代理在雲端執行而不必自己維護伺服器，或 Conductor 從任務到合併提取請求的流程已符合您的需求，請繼續使用 Conductor。**"
     },
     "cmp:conductor:method": {
-      "h": "f7df63bd473a",
-      "t": "雲端工作使 Conductor 獲得一半分數，此功能至少需要 Pro 方案。\n\n功能比較所用的版本。Conductor 0.107.2、T3 Code 0.1.17 (Beta) 與 Emdash v1.2.24，2026年12月。功能與價格來自各產品自己的頁面，查閱日期為 2026年12月24日。\n\n功能分數。共 13 列，支援計 1 分、部分支援計 0.5 分、不支援計 0 分。Conductor 得 11 分，T3 Code 得 12 分，Emdash 得 9.5 分。Emdash 失分是因為它沒有手機應用程式，也沒有共用聊天功能，每個專案只能有一個儲存庫，而且需要你自己的遠端機器，才能在筆記型電腦關閉時繼續工作。\n\n相容性。T3 Code 0.1.18 與 Emdash 1.2.26 都在 10 個公開的 npm 專案中成功儲存了我們的編輯，共 10 個專案全部成功。在各應用程式的 Files 編輯器中，我們在每個 package.json 描述的開頭加入了「Example」一詞與一個空格。我們逐位元組比較了全部 74 個檔案。只有 10 個描述有所變更。此項獨立測試涵蓋在沒有 AI 代理的情況下儲存編輯。我們並未在 Conductor 中重新開啟這些專案。\n\n使用者回饋。大多數關於 Conductor 與 T3 Code 的報告來自 Hacker News。若不計 Hacker News，Conductor 的 55 份報告只會剩下 5 份，數量不足以評級。對 Conductor 的讚美與批評幾乎各半。正面報告計 1 分，混合評價的報告計 0.5 分。T3 Code 的公開問題清單只收集問題，因此不計入。回饋評級需要 3 份第一手報告。\n\n開發。計算過去 12 個完整月份中有正式公開發布日期的月份數；若首次發布以來的完整月份較少，則計算首次發布以來的每一個完整月份。Conductor 在 12 個月中有 12 個月都發布了版本。T3 Code 在 2026年4月至11月的八個完整月份中，每個月都發布了版本。Emdash 在 2025年12月至2026年11月的 12 個月中，每個月都有穩定的桌面版本發布。\n\n畫面。Conductor 與 T3 Code 的所有畫面都是其廠商自行提供的，其中部分畫面展示的是虛構專案。兩張 Emdash 畫面都是我們在 Mac 上自行拍攝的。畫面中的商店是虛構的，變更由我們親手完成，未使用代理。我們在速度測試中使用了免費的 Conductor 帳戶。我們也嘗試將一段未完成的 Codex 對話從 Conductor 匯入到 T3 Code。就功能比較而言，我們使用了 T3 Code 的文件與使用者報告，以及 Emdash 的文件與程式碼。\n\nClaude 起草了本指南，GPT 編輯了它，Gemini 與 Muse 模型協助整理了使用者評論。Conductor 現在是 Meta 的一部分，Meta 也開發 Muse，而 Anthropic、OpenAI 與 Google 都各自擁有用於執行程式設計代理的應用程式。"
+      "h": "2698466da1ec",
+      "t": "雲端工作使 Conductor 獲得一半分數，此功能至少需要 Pro 方案。\n\n功能比較所用的版本。Conductor 0.107.2、T3 Code 0.1.17 (Beta) 與 Emdash v1.2.24，2026年12月。功能與價格來自各產品自己的頁面，查閱日期為 2026年12月24日。\n\n功能分數。共 13 列，支援計 1 分、部分支援計 0.5 分、不支援計 0 分。Conductor 得 11 分，T3 Code 得 12 分，Emdash 得 9.5 分。Emdash 失分是因為它沒有手機應用程式，也沒有共用聊天功能，每個專案只能有一個儲存庫，而且需要你自己的遠端機器，才能在筆記型電腦關閉時繼續工作。\n\n相容性。T3 Code 0.1.18 與 Emdash 1.2.26 都在 10 個公開的 npm 專案中成功儲存了我們的編輯，共 10 個專案全部成功。在各應用程式的 Files 編輯器中，我們在每個 package.json 描述的開頭加入了「Example」一詞與一個空格。我們逐位元組比較了全部 74 個檔案。只有 10 個描述有所變更。此項獨立測試涵蓋在沒有 AI 代理的情況下儲存編輯。我們並未在 Conductor 中重新開啟這些專案。\n\n使用者回饋。大多數關於 Conductor 與 T3 Code 的報告來自 Hacker News。若不計 Hacker News，Conductor 的 55 份報告只會剩下 5 份，數量不足以評級。對 Conductor 的讚美與批評幾乎各半。正面報告計 1 分，混合評價的報告計 0.5 分。T3 Code 的公開問題清單只收集問題，因此不計入。回饋評級需要 3 份第一手報告。\n\n畫面。Conductor 與 T3 Code 的所有畫面都是其廠商自行提供的，其中部分畫面展示的是虛構專案。兩張 Emdash 畫面都是我們在 Mac 上自行拍攝的。畫面中的商店是虛構的，變更由我們親手完成，未使用代理。我們在速度測試中使用了免費的 Conductor 帳戶。我們也嘗試將一段未完成的 Codex 對話從 Conductor 匯入到 T3 Code。就功能比較而言，我們使用了 T3 Code 的文件與使用者報告，以及 Emdash 的文件與程式碼。\n\nClaude 起草了本指南，GPT 編輯了它，Gemini 與 Muse 模型協助整理了使用者評論。Conductor 現在是 Meta 的一部分，Meta 也開發 Muse，而 Anthropic、OpenAI 與 Google 都各自擁有用於執行程式設計代理的應用程式。"
     },
     "cmp:conductor:row:separate-copies.note": {
       "h": "121170ce0e3d",
@@ -569,8 +569,8 @@
       "t": "我可以在 T3 Code 或 Emdash 使用 Claude 或 ChatGPT 方案嗎？"
     },
     "cmp:conductor:qa[1][1]": {
-      "h": "86943f4ae668",
-      "t": "**可以。**T3 Code 會執行您已登入的 Claude Code 或 Codex；Emdash 會尋找您機器上已安裝的代理，也能使用您自己的方案來執行。"
+      "h": "bd3e2e95b22f",
+      "t": "**請確認你的方案包含 Claude Code 或 Codex CLI。** T3 Code 與 Emdash 會使用你登入的代理。Codex CLI 可免費安裝。如果你使用 OpenAI API 金鑰，用量會與 ChatGPT 分開計費。"
     },
     "cmp:conductor:qa[1][2]": {
       "h": "ace8d96403cf",
@@ -653,12 +653,12 @@
       "t": "Bluesky，2026"
     },
     "cmp:conductor:link[0]": {
-      "h": "5ce0faed26bc",
-      "t": "Conductor 工作流程"
+      "h": "09ffc8a855e8",
+      "t": "Codex CLI 登入與計費"
     },
     "orig:conductor:perf.summary": {
-      "h": "9c32db92a2ad",
-      "t": "**T3 Code 在終端機顯示超大檔案的速度是 Conductor 的十倍以上。** 重新開啟專案最快的是 Conductor。Conductor 和 T3 Code 複製專案所用時間不到 Emdash 的一半。"
+      "h": "afa27303984d",
+      "t": "**T3 Code 在終端機中顯示超大檔案的速度遠快於 Conductor。** Conductor 重新開啟專案最快。Conductor 和 T3 Code 複製專案的速度都遠快於 Emdash。"
     },
     "orig:conductor:perf.scope": {
       "h": "18bbff5f9773",
@@ -681,12 +681,16 @@
       "t": "每項工作進行三輪的中間時間 · Mac · 2026 年 12 月 28 日"
     },
     "cmp:conductor:trial.summary": {
-      "h": "9c32db92a2ad",
-      "t": "**T3 Code 在終端機顯示超大檔案的速度是 Conductor 的十倍以上。** 重新開啟專案最快的是 Conductor。Conductor 和 T3 Code 複製專案所用時間不到 Emdash 的一半。"
+      "h": "afa27303984d",
+      "t": "**T3 Code 在終端機中顯示超大檔案的速度遠快於 Conductor。** Conductor 重新開啟專案最快。Conductor 和 T3 Code 複製專案的速度都遠快於 Emdash。"
     },
     "cmp:conductor:trial.method": {
       "h": "203da092744b",
       "t": "2026 年 12 月 28 日 · 我們在配備 M4、16 GB 記憶體和 macOS 27.0.1 的 Mac 上使用 Conductor 0.107.2、T3 Code Beta 和 Emdash。複製使用 T3 Code 0.1.18 和 Emdash 1.2.29，重新開啟和終端機使用 T3 Code 0.1.17 和 Emdash 1.2.24。沒有向任何 AI 模型傳送內容。Conductor 已登入，T3 Code 未設定 AI 供應商，Emdash 使用 OpenCode 2.6.7。\n\n我們以每秒 60 幀錄製螢幕。每項工作以視窗最後一次大幅變化結束，之後五秒靜止時間不計入。各應用程式輪流先開始，取三輪的中間時間。\n\n複製時，我們複製了一個有 21,501 個檔案的專案，並把應用程式回應每次點按和 Return 的時間相加，直到新專案的聊天室可以輸入。打字和我們的停頓不計。Conductor 需要四次操作，其他應用程式需要五次。第一輪中，我們在 Conductor 的第一次點按沒有任何效果，因此三款應用程式都拿掉這一輪，另做第四輪。Conductor 第四輪中，一次延遲的重繪增加了約六秒。我們予以保留。\n\n重新開啟時，我們結束所有應用程式，從點按 Dock 開始計時，直到複製專案的聊天室可以輸入。Emdash 第一輪用時 8.2 秒，之後約 3.4 秒。\n\n終端機測試中，我們對顯示 110 MB、500 萬行檔案的指令按下 Return，計時到最後一行出現。各應用程式保持平常的終端機大小。Emdash 有一次用時 7.1 秒，其餘約 3 秒。"
+    },
+    "cmp:conductor:link[1]": {
+      "h": "5ce0faed26bc",
+      "t": "Conductor 工作流程"
     }
   }
 }

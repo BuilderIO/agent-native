@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:finder:lead": {
-      "h": "d4d67d13135e",
-      "t": "**两个文件日期相同，内容却不同。** muCommander 比较文件夹时漏掉了这个差异。"
+      "h": "82fed7394a02",
+      "t": "**日常 Mac 操作可以继续用 Finder，需要跨文件夹整理文件时再打开第二个文件管理器。**"
     },
     "alt:finder:quickTake": {
-      "h": "587f2ac2eeb6",
-      "t": "**Finder** 用 iCloud、AirDrop 和早于 macOS 26 的 Mac。**RustyFiles** 并排整理两个文件夹。**muCommander** 全天搬文件和连服务器。"
+      "h": "75afb61d1baf",
+      "t": "需要 iCloud、AirDrop 或使用老款 Mac 时继续用 **Finder**。\n在 macOS 26 上搭配 **RustyFiles** 进行双栏并排整理。\n频繁移动文件和连接服务器选 **muCommander**。"
     },
     "alt:finder:overview": {
       "h": "3de42817d03a",
@@ -369,8 +369,8 @@
       "t": "三款应用都能满足日常复制、移动和重命名需求。**RustyFiles 和 muCommander 可以并排显示两个文件夹，也能直接打开 ZIP 文件而不解压**；Finder 则能更好地与 iCloud、AirDrop 和 Mac 的其他功能协作。"
     },
     "cmp:finder:takeaway": {
-      "h": "a48aeda53ecd",
-      "t": "**继续使用 Finder，** 如果它能满足你的需要，你使用 iCloud，或者你的 Mac 运行的是早于 macOS 26 的任何版本。\n\n**在 Finder 之外添加 RustyFiles，** 如果你整理照片、交付项目，或者经常在两个文件夹之间工作。它的 Mac 应用仍处于 beta 阶段，其 ZIP 文件可能会丢失关联文件和可执行标记。\n\n**添加 muCommander，** 如果你整天在文件夹之间移动文件、比较文件夹或连接服务器。它不在 Apps & Mods 中。\n\n如果你想要一款历史更悠久的 Mac 应用的双窗格界面，并且不介意付费，可以看看 ForkLift。它不在 Apps & Mods 中，我们也没有给它评级。"
+      "h": "c9a7f7079c2c",
+      "t": "**继续使用 Finder**，如果它能满足你的需要，你使用 iCloud，或者你的 Mac 运行的是早于 macOS 26 的任何版本。\n\n**在 Finder 之外添加 RustyFiles**，如果你整理照片、交付项目，或者经常在两个文件夹之间工作。它的 Mac 应用仍处于 beta 阶段，其 ZIP 文件可能会丢失关联文件和可执行标记。\n\n**添加 muCommander**，如果你整天在文件夹之间移动文件、比较文件夹或连接服务器。它需要单独下载。\n\n如果你想要一款历史更悠久的 Mac 应用的双窗格界面，并且不介意付费，可以看看 ForkLift。"
     },
     "cmp:finder:method": {
       "h": "b86997167ea2",
@@ -421,8 +421,8 @@
       "t": "RustyFiles：它可以打开您在 Finder 中创建的智能文件夹。muCommander：我们在它的功能列表中没有找到智能文件夹支持。"
     },
     "cmp:finder:row:connect-to-a-server.note": {
-      "h": "641dbb1d1932",
-      "t": "在 Finder 中，“前往”菜单里的“连接服务器”可以输入服务器地址；本指南没有实际连接。RustyFiles 的“支持”结论来自其文档，我们也没有在这里测试。muCommander 的开发者表示，它可以连接 FTP、SFTP、SMB 和 NFS 服务器。"
+      "h": "9f597dc0fd29",
+      "t": "在 Finder 中，选择“前往”>“连接服务器”并输入服务器地址。RustyFiles 在其文档中列出了服务器连接功能。muCommander 列出了 FTP、SFTP、SMB 和 NFS。"
     },
     "cmp:finder:row:look-inside-a-zip-without-unpacking-it.note": {
       "h": "1485b30a1071",
@@ -613,12 +613,12 @@
       "t": "新发布"
     },
     "cmp:finder:fb[1].love": {
-      "h": "e26e9db5a299",
-      "t": "**快速生成照片缩略图。**一位 Windows 用户评测者表示，在大型照片文件夹中滚动时，缩略图几乎会立刻显示。"
+      "h": "77da2029247a",
+      "t": "在 Windows 上浏览文件夹时呈现**快速的照片缩略图**。"
     },
     "cmp:finder:fb[1].miss": {
-      "h": "0c0724995826",
-      "t": "**拖放操作稳定。**一位 Windows 11 用户表示，拖动文件或文件夹时，操作偶尔会失败。"
+      "h": "68a11a19ed3d",
+      "t": "在 Windows 11 上**可靠地拖拽**文件和文件夹。"
     },
     "alt:finder:orig.slides[0].alt": {
       "h": "d009cc90b973",

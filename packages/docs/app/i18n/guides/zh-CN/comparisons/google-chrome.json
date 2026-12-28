@@ -5,8 +5,8 @@
       "t": "**离开 Chrome 的一个原因是继续使用一款被 Chrome 放弃的扩展。** 你在哪里还能使用原版 uBlock Origin？"
     },
     "alt:google-chrome:quickTake": {
-      "h": "cd74b4fedfab",
-      "t": "**Firefox** 是最均衡的选择。想保留 Chrome 扩展？**Brave**。被标签页淹没？**Zen** 的项目工作区很出色。"
+      "h": "8cf82c78e1f4",
+      "t": "**Firefox** 是最均衡的全能选择。\n**Brave** 可以继续使用你的 Chrome 扩展。\n**Zen** 能按项目将标签页整理到不同工作区。"
     },
     "alt:google-chrome:overview": {
       "h": "118cdc4a2902",
@@ -145,16 +145,16 @@
       "t": "**Brave 有自己的同步。** 如果你想在手机上看标签页，那里也要装 Brave。一位用户还报告看到更多“你是人类吗”验证。"
     },
     "alt:google-chrome:app:brave.slides[0].alt": {
-      "h": "8d8b2c6a7a82",
-      "t": "Brave 在本地日程页面上方打开了 Shields 面板，显示 Shields 已开启，拦截了 5 个跟踪器、广告等，并展开了高级选项。"
+      "h": "14a8395c5b4c",
+      "t": "NASA 页面上韦伯望远镜 Cosmic Cliffs 图像上方打开的 Brave Shields，显示已拦截 4 个追踪器、广告及其他项目。"
     },
     "alt:google-chrome:app:brave.slides[1].alt": {
       "h": "8fd3b09a2b2a",
       "t": "Brave 左侧栏五个标签页，显示虚构杂志 Larkhollow Journal，里面有湖、山峰和海岸灯塔的照片"
     },
     "alt:google-chrome:app:brave.slides[2].alt": {
-      "h": "77c9ffa1c576",
-      "t": "Brave 中虚构的 Harbor 野餐笔记页面。页面往下滚过彩色卡片，停顿，再滚回顶部。"
+      "h": "437b52a5484b",
+      "t": "Brave 中打开的 Wikivoyage 罗弗敦指南，包含群山全景与雷讷航拍照片。"
     },
     "alt:google-chrome:app:brave.slides[3].alt": {
       "h": "46833aaba8a3",
@@ -273,20 +273,20 @@
       "t": "**每个项目有自己的一组标签页。** 一个窗口最多放四页，或瞥一眼链接而不丢位置。"
     },
     "alt:google-chrome:app:zen.bad": {
-      "h": "4a7092a58bff",
-      "t": "**Zen 需要用 Firefox 附加组件代替 Chrome 扩展程序，也没有手机应用。** 在 Mac 上的 Zen 1.28b 中，一个受保护的测试视频可以播放。我们没有试用 Netflix。"
+      "h": "35d9a33959ba",
+      "t": "**Zen 需要用 Firefox 附加组件代替 Chrome 扩展程序，也没有手机应用。**"
     },
     "alt:google-chrome:app:zen.slides[0].alt": {
-      "h": "a5115b13e8f0",
-      "t": "Zen 里两页并排，一页是整个地球的照片，一页是地月上方的地球，标签页在左侧栏"
+      "h": "c773bac31abb",
+      "t": "Zen Split View 并排显示锡安和黄石国家公园指南。"
     },
     "alt:google-chrome:app:zen.slides[0].credit[0]": {
-      "h": "0ab9772f2aab",
-      "t": "NASA/Apollo 17 crew"
+      "h": "5a09f629c258",
+      "t": "锡安国家公园 · Wikivoyage 贡献者"
     },
     "alt:google-chrome:app:zen.slides[0].credit[1]": {
-      "h": "23a3bd8b5611",
-      "t": "NASA/Bill Anders"
+      "h": "7af0ef53ae3a",
+      "t": "黄石国家公园 · Wikivoyage 贡献者"
     },
     "alt:google-chrome:app:zen.rev.intro": {
       "h": "6180040cb71b",
@@ -305,14 +305,10 @@
       "t": "**不丢位置也能看链接。** Glance 在你当前页上方打开它。关掉它，或留作标签页。最多四页也能并排坐。"
     },
     "alt:google-chrome:app:zen.rev.bad[0]": {
-      "h": "cc092ca14b0e",
-      "t": "**我们没有在 Zen 中试用 Netflix 本身。** 在 Mac 上的 1.28b 中，一个受保护的测试视频可以播放。Zen 曾表示 1.27.1b 无法播放受保护视频。"
-    },
-    "alt:google-chrome:app:zen.rev.bad[1]": {
       "h": "21f735352c6d",
       "t": "**没有 Zen 手机应用。** 你可以用同一 Mozilla 账户在手机上用 Firefox。"
     },
-    "alt:google-chrome:app:zen.rev.bad[2]": {
+    "alt:google-chrome:app:zen.rev.bad[1]": {
       "h": "fe236be93f16",
       "t": "**在 Zen 中，交互式网站对一位用户来说显示不正确，另一位用户则遇到 Zen 有时占用大量内存的问题。**"
     },
@@ -452,10 +448,6 @@
       "h": "ba98345ac5af",
       "t": "**Brave、Zen 和 Firefox 都能导入 Chrome 书签。** Zen 和 Firefox 还带来了我们保存的测试密码。"
     },
-    "alt:google-chrome:compat.table.caption": {
-      "h": "08c088797943",
-      "t": "我们尚未确认 Zen 是否会导入打开的标签页。"
-    },
     "alt:google-chrome:compat.table.col[0]": {
       "h": "ef02b11f8d9e",
       "t": "Chrome 书签"
@@ -525,12 +517,12 @@
       "t": "Google Chrome 顶部有五个标签页，其中三个归在蓝色的“Winter trip”标签组中，页面显示一篇虚构的 Larkhollow Journal 文章，配有海岸灯塔照片"
     },
     "orig:google-chrome:perf.summary": {
-      "h": "06997b37edc5",
-      "t": "**Firefox 和 Zen 完成三项任务都比 Chrome 和 Brave 快**，绘制缩略图页面的速度约为后者的四倍。Chrome 和 Brave 在三项任务上都很接近。"
+      "h": "978d55c0630e",
+      "t": "**Firefox 和 Zen 绘制缩略图的速度约为 Chrome 和 Brave 的四倍。** 这是 macOS 上三个高负载本地页面中最大的差距。Firefox 和 Zen 打开长篇手册和对大型表格排序的速度也更快。Chrome 和 Brave 在整个测试中表现接近。"
     },
     "orig:google-chrome:perf.scope": {
-      "h": "57778abae4c2",
-      "t": "三项任务，在同一台 Mac mini 上各测试三轮。"
+      "h": "566b0b4dc2e0",
+      "t": "存储在一台 Mac mini 上的三个高负载页面，各测试三轮。这些评分并不衡量网站的加载速度。"
     },
     "orig:google-chrome:perf.method": {
       "h": "8ad0495ce7a8",
@@ -565,8 +557,8 @@
       "t": "对大多数人来说，我们会从 **Firefox** 开始。如果你的工作依赖 Chrome 扩展，**Brave** 会让转换更容易。管理不同项目里几十个标签页时，我们会选 **Zen**。如果 Google 在你各设备间的紧密整合让你保持高效，就继续用 **Chrome**。"
     },
     "cmp:google-chrome:method": {
-      "h": "bbb7fa4a7171",
-      "t": "最后更新于 2026 年 12 月。功能表涵盖 Google Chrome、Brave、Zen 和 Firefox。我们参考了各产品官网、文档、发行说明和公开代码，以及独立指南。我们在 Mac 上使用 Zen 1.27.1b，亲自检查了 Zen 的配置文件。如果找不到相关答案，我们会明确说明。\n\n本页的用户评价由 Gemini 模型协助整理。其开发者 Google 也开发了 Google Chrome。\n\nGoogle Chrome 是 Google LLC 的商标。本指南与 Google 无关，也未获得 Google 背书。"
+      "h": "af3c5ae2bce1",
+      "t": "最后更新于 2026 年 12 月。功能表涵盖 Google Chrome、Brave、Zen 和 Firefox。我们参考了各产品官网、文档、发行说明和公开代码，以及独立指南。我们在 Mac 上使用 Zen 1.27.1b，亲自检查了 Zen 的配置文件。我们在 Mac 上使用 Chrome、Brave 1.101.68 和 Zen 1.28b 播放了受保护视频。我们没有在 Firefox 中进行测试。如果找不到相关答案，我们会明确说明。\n\n本页的用户评价由 Gemini 模型协助整理。其开发者 Google 也开发了 Google Chrome。\n\nGoogle Chrome 是 Google LLC 的商标。本指南与 Google 无关，也未获得 Google 背书。"
     },
     "cmp:google-chrome:row:chrome-web-store-extensions.note": {
       "h": "6f17571866a4",
@@ -601,8 +593,8 @@
       "t": "Google Chrome：只拦截干扰性很强的广告。Firefox：会自动拦截已知跟踪器，但需要安装附加组件才能拦截广告本身。Zen 在设置过程中会预选免费的 uBlock Origin 附加组件（如果可用）。您可以拒绝安装。"
     },
     "cmp:google-chrome:row:netflix-and-other-protected-video.note": {
-      "h": "e92e8e3bf971",
-      "t": "一个受保护的测试视频在 Mac 上的 Chrome、Brave 1.101.68 和 Zen 1.28b 中可以播放。Brave 需要先开启 Widevine。我们没有试用 Netflix。Google 将 Firefox Browser 列为支持 Widevine；我们没有在其中播放视频。"
+      "h": "5aba42757cb5",
+      "t": "Chrome、Brave 和 Zen 都播放了受保护的视频样本。在 Brave 中需要先开启 Widevine。Google 将 Firefox 列为兼容浏览器。"
     },
     "cmp:google-chrome:row:private-windows.note": {
       "h": "dd23d59fb0de",
@@ -629,8 +621,8 @@
       "t": "Google Chrome：Gemini。Brave：Leo。Zen 会关闭 Firefox 自带的聊天机器人。Firefox：可在侧边栏中选择 ChatGPT、Claude、Gemini 或其他服务商，也可以在设置中关闭。"
     },
     "cmp:google-chrome:fb[0].love": {
-      "h": "0cb195343ca9",
-      "t": "**人们喜欢网站就是能开。** 有人留着是为了密码同步。"
+      "h": "4fba28da2d4f",
+      "t": "**网页运行顺畅省心**，密码也能保持同步。"
     },
     "cmp:google-chrome:fb[0].miss": {
       "h": "af47186501af",
@@ -697,8 +689,8 @@
       "t": "**它把你留的标签页和不留的分开的方式。**"
     },
     "cmp:google-chrome:fb[2].miss": {
-      "h": "b842f5672d50",
-      "t": "**人们想要更多速度和剩余内存。** 有些人觉得网站慢或没反应。另一些人说 Zen 吃很多 RAM。"
+      "h": "e496d224637d",
+      "t": "**内存占用高且出现卡顿。** 有些人觉得网站慢或无响应。另一些人说 Zen 占用大量内存。"
     },
     "cmp:google-chrome:fb[2].q[0].text": {
       "h": "f7374a2c7852",
@@ -717,8 +709,8 @@
       "t": "Hacker News, 2026"
     },
     "cmp:google-chrome:trial.summary": {
-      "h": "06997b37edc5",
-      "t": "**Firefox 和 Zen 完成三项任务都比 Chrome 和 Brave 快**，绘制缩略图页面的速度约为后者的四倍。Chrome 和 Brave 在三项任务上都很接近。"
+      "h": "978d55c0630e",
+      "t": "**Firefox 和 Zen 绘制缩略图的速度约为 Chrome 和 Brave 的四倍。** 这是 macOS 上三个高负载本地页面中最大的差距。Firefox 和 Zen 打开长篇手册和对大型表格排序的速度也更快。Chrome 和 Brave 在整个测试中表现接近。"
     },
     "cmp:google-chrome:trial.method": {
       "h": "8ad0495ce7a8",
@@ -841,8 +833,8 @@
       "t": "Google Chrome，顶部五个标签页，其中三个在蓝色 Winter trip 标签组里，显示一篇虚构的 Larkhollow Journal 文章和海岸灯塔照片"
     },
     "alt:google-chrome:app:brave.slides[2].clip.alt": {
-      "h": "77c9ffa1c576",
-      "t": "Brave 中虚构的 Harbor 野餐笔记页面。页面往下滚过彩色卡片，停顿，再滚回顶部。"
+      "h": "d10c4ad11c9b",
+      "t": "在 Brave 中浏览罗弗敦页面，随后切换到分屏视图并排查看哈尔施塔特和马泰拉。"
     },
     "orig:google-chrome:win.alt": {
       "h": "e9cbf3c155aa",
@@ -853,28 +845,28 @@
       "t": "Google Chrome 左侧边栏竖排显示标签页，页面内容为 NASA Earth Observatory"
     },
     "alt:google-chrome:app:firefox.slides[0].alt": {
-      "h": "9e0136c0c178",
-      "t": "macOS 上打开的 Firefox 显示 NASA 的 Earth 页面，Earth 标签页和 science.nasa.gov 地址栏位于上方，下方是地球从太空拍摄的照片，旁边写着 Earth, Your home. Our mission。"
+      "h": "9453ba58f4d5",
+      "t": "京都指南旁的 Firefox，垂直标签页分组在 Japan trip 和 Try this food 下。"
     },
     "alt:google-chrome:app:firefox.slides[1].alt": {
-      "h": "d216d2dfcb2b",
-      "t": "macOS 上的 Firefox 以阅读器视图打开 NASA 的月球页面，上方有 Earth、Mars 和 Earth's Moon 标签页以及 science.nasa.gov 地址栏，下方是 Caela Barry 撰写的文章 Earth's Moon，左侧是阅读器视图控件"
+      "h": "5deda5df7a49",
+      "t": "在 Firefox 阅读视图中打开的 O. Henry 作品《The Gift of the Magi》。"
     },
     "alt:google-chrome:app:firefox.slides[2].alt": {
-      "h": "0110f1751c41",
-      "t": "macOS 上的 Firefox 打开了 NASA 的 Apollo 11 页面，上方有 Apollo 11 标签页和 nasa.gov 地址栏，下方是任务信息，以及一张 Buzz Aldrin 在月球上正对着已展开的美国国旗的照片"
+      "h": "f844a6c06b99",
+      "t": "在大阪烧食谱上方的 Firefox 悬浮窗口中播放的《Spring》。"
     },
     "alt:google-chrome:app:zen.slides[1].alt": {
-      "h": "b1180a643652",
-      "t": "Zen 将一篇关于行道树的文章向下滚动到温度图表，然后再向上回到顶部附近。"
+      "h": "0b287a7056cd",
+      "t": "在 Zen 的优胜美地指南上方通过 Glance 面板打开链接，然后将其关闭。"
     },
     "alt:google-chrome:app:zen.slides[1].clip.alt": {
-      "h": "b1180a643652",
-      "t": "Zen 将一篇关于行道树的文章向下滚动到温度图表，然后再向上回到顶部附近。"
+      "h": "0b287a7056cd",
+      "t": "在 Zen 的优胜美地指南上方通过 Glance 面板打开链接，然后将其关闭。"
     },
     "cmp:google-chrome:add[0].summary": {
       "h": "5a8a86ccb52d",
-      "t": "在 Linux 上，Firefox 在三项工作中都与 Zen 接近。Brave 和 Chromium 每项都更慢。Chrome、Brave 和 Zen 保留上面的 Mac 等级。"
+      "t": "在 Linux 上，Firefox 在三项任务中都与 Zen 非常接近。Brave 和 Chromium 每项都更慢。Chrome、Brave 和 Zen 的 Mac 等级保持在上文。"
     },
     "cmp:google-chrome:add[0].method": {
       "h": "d0d8aef890d4",

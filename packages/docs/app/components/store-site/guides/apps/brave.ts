@@ -1,5 +1,5 @@
 import { browserPerformance } from "../browser-performance";
-import { braveScroll, braveVerticalTabs, clipSlide } from "../clips";
+import { braveSlide, braveVerticalTabs } from "../clips";
 import type { AppGuide } from "../types";
 import { libraryOfCongress } from "../works";
 
@@ -8,8 +8,6 @@ export const brave: AppGuide = {
   id: "brave",
   name: "Brave",
   path: "/apps/reviews/brave/",
-  quickTake:
-    "Choose **Brave** for built-in ad blocking. Stick with Chrome if you rely on your Google Account to sync devices.",
   title: "Brave Browser review 2027: Is it worth switching from Chrome?",
   description:
     "Brave suits Chrome users who want built-in ad blocking and access to the Chrome Web Store. Keep Chrome if you rely on Google to sync your devices.",
@@ -21,7 +19,7 @@ export const brave: AppGuide = {
   choice: "A free Google Chrome alternative with built-in ad blocking",
   reason:
     "Brave says it blocks third-party ads from the start, and it takes Chrome extensions.",
-  slides: [clipSlide(braveScroll)],
+  slides: [braveSlide],
   hideOriginalGallery: true,
   headline: "What can I keep from Chrome?",
   body: "**Your tab groups can look much the same in Brave.** As in Chrome, you can name a group, move your tabs to a sidebar or put two pages side by side.",
@@ -45,7 +43,7 @@ export const brave: AppGuide = {
       "Brave supplies its own copy of the extension.",
     "built-in-ai-assistant": "Chrome has Gemini. Brave has Leo.",
     "netflix-and-other-protected-video":
-      "A protected test video played in Brave 1.101.68 on a Mac after we turned Widevine on. We didn’t try Netflix itself.",
+      "Our protected video sample played after we turned on Widevine.",
     "sync-between-computers":
       "Chrome uses a Google Account. Brave uses a private sync code.",
     "vertical-tabs": "Both browsers offer a sidebar for tabs.",
@@ -106,7 +104,6 @@ export const brave: AppGuide = {
           ],
         },
       ],
-      caption: "We didn’t try moving a Chrome profile.",
     },
     body: "**Keep Chrome installed until you can open your saved sites and sign in to them from Brave.**",
     evidence: {
@@ -125,7 +122,7 @@ export const brave: AppGuide = {
       "Last updated December 2026. We compared Brave 1.101.67 and Google Chrome 159.0.8154.113 for Mac using the browsers’ documentation and release notes.",
     ],
     [
-      "We tried importing bookmarks from made-up Chrome data. Our answers about syncing devices and blocking ads come from Brave. We played a protected test video in Brave 1.101.68 on a Mac, but didn’t try Netflix.",
+      "We tried importing bookmarks from a sample Chrome profile without moving the entire profile. Our answers about syncing devices and blocking ads come from Brave. We played a protected test video in Brave 1.101.68 on a Mac after turning on Widevine.",
     ],
     [
       "A Gemini model helped sort the user reviews on this page. Its maker, Google, also makes Google Chrome.",
@@ -196,8 +193,8 @@ export const brave: AppGuide = {
             {
               label: "Brave",
               detail: "Shields on",
-              src: "/store-preview/guides/google-chrome/brave-shields.webp?v=6cf9374530",
-              alt: "Brave with the Shields panel open over a local schedule page, showing Shields up, 5 trackers, ads, and more blocked, and the expanded advanced options",
+              src: "/store-preview/guides/google-chrome/brave-shields.webp?v=c12fa66997",
+              alt: "Brave Shields over Webb’s Cosmic Cliffs on a NASA page, showing four trackers, ads and other items blocked.",
               width: 1280,
               height: 800,
             },
@@ -263,7 +260,7 @@ export const brave: AppGuide = {
               label: "Brave",
               detail: "Start page",
               src: "/store-preview/guides/google-chrome/brave-newtab.webp",
-              alt: "Brave’s start page with a plain background and a search box. Stats below show 0 trackers and ads blocked, and a Rewards panel offers rewards that stay off until you start them",
+              alt: "Brave’s new tab page with its count of trackers and ads blocked.",
               width: 1440,
               height: 900,
             },
@@ -321,7 +318,7 @@ export const brave: AppGuide = {
     ],
     [
       "Which ads does Brave block?",
-      "**Brave says Shields blocks third-party ads and trackers by default.** Not every ad disappears: one user left Brave over ads on its start page.",
+      "**Brave says Shields blocks third-party ads and trackers by default.** Brave can still show ads on its own start page.",
       "How Brave Shields work",
       "https://brave.com/shields/",
     ],
@@ -332,8 +329,8 @@ export const brave: AppGuide = {
       "https://brave.com/compare/chrome-vs-brave/",
     ],
     [
-      "Does Netflix work?",
-      "**Turn on Widevine for protected video.** Our protected clip played, but we didn’t check Netflix itself.",
+      "How do I play protected video in Brave?",
+      "**Turn on Widevine.** Our protected video sample played once we enabled it.",
       "Brave on how it installs Widevine",
       "https://brave.com/blog/native-arm64-windows-support/",
     ],
@@ -341,8 +338,8 @@ export const brave: AppGuide = {
   reports: [
     {
       name: "Brave",
-      love: "**How little they have to think about it.**",
-      miss: "**Fewer ads and interruptions.** One person left over ads on the splash screen. Another moved to Firefox after it grew slow.",
+      love: "**Ad blocking without extra setup.**",
+      miss: "**Fewer ads on the start page** and better performance.",
       quotes: [
         {
           text: "i've seen zero ads since using Brave. it's baked in you don't even think about it.",
@@ -366,7 +363,7 @@ export const brave: AppGuide = {
     },
     {
       name: "Google Chrome",
-      love: "**People like that sites just work.** One person stays for password sync.",
+      love: "**Sites that work without fuss** and passwords that stay in sync.",
       miss: "**Their ad blocker, and a lighter touch on their computer.**",
       quotes: [
         {
@@ -400,7 +397,7 @@ export const brave: AppGuide = {
       "**Your phone can keep up without an account.** Install Brave there and link your devices with a private code. Brave says that syncs bookmarks, passwords and open tabs.",
     ],
     bad: [
-      "**You may still see ads on the start page.** One person says that’s why they left. Its crypto wallet and rewards program stay off unless you turn them on.",
+      "**You may still see ads on the start page.** Its crypto wallet and rewards program stay off unless you turn them on.",
       "**Some sites ask for extra checks.** One user says sites that used to open straight away now ask them to prove they’re human.",
       "**Your Google Account won’t keep the two browsers in sync.** Passwords and tabs don’t move through it.",
       "**Tab groups only go so far.** You get named tab groups, along the top or down the side. If you want a separate place for each project, look at Zen.",

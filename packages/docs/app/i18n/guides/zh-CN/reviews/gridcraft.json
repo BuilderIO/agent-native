@@ -121,8 +121,8 @@
       "t": "在我们检查的 12 个月里，Homebrew 每个月都会列出一个新版 Excel for Mac。"
     },
     "rev:gridcraft:method[5][0]": {
-      "h": "d2ef1f778971",
-      "t": "第一轮测试后，我们替换了原先 20 份工作簿中的两份。由一位没看过任何测试结果的人挑选新文件，所有应用都使用相同的两份。20 份文件中有两份是软件库用于自身测试的示例文件。10 份来自发布者自己的网站。另有 8 份来自其他人的公开合集；我们只能通过文件本身判断是谁制作的。我们在 GridCraft 网页版中更改了一个单元格，保存副本，再用 Excel for Mac 检查。12 月 28 日，我们在 GridCraft 官方网页版和通过 Get 安装的版本中重复了这些编辑。全部 20 份工作簿的屏幕显示和保存的副本均一致。文件评分统计的是保留编辑且在两个应用中显示正常的副本。GridCraft 的开发评分仅涵盖首个完整月份，即 2026 年 11 月。另一次测试中，另一位用户将 "
+      "h": "da28c176efb0",
+      "t": "第一轮测试后，我们替换了原先 20 份工作簿中的两份。由一位没看过任何测试结果的人挑选新文件，所有应用都使用相同的两份。20 份文件中有两份是软件库用于自身测试的示例文件。10 份来自发布者自己的网站。另有 8 份来自其他人的公开合集；我们只能通过文件本身判断是谁制作的。我们在 GridCraft 网页版中更改了一个单元格，保存副本，再用 Excel for Mac 检查。12 月 28 日，我们在 GridCraft 官方网页版和通过 Get 安装的版本中重复了这些编辑。全部 20 份工作簿的屏幕显示和保存的副本均一致。文件评分统计的是保留编辑且在两个应用中显示正常的副本。另一次测试中，另一位用户将 "
     },
     "rev:gridcraft:method[5][1]": {
       "h": "e0e77e8005c4",
@@ -493,12 +493,12 @@
       "t": "获取 GridCraft"
     },
     "rev:gridcraft:rep:fb[0].love": {
-      "h": "cac6294e986d",
-      "t": "**日常电子表格处理没问题。**一位评测者打开了一个含公式但未保存计算结果的工作簿，发现 GridCraft 能正确计算。"
+      "h": "3b06c04bd7b8",
+      "t": "**日常电子表格工作**，包括在打开工作簿时重新计算公式。"
     },
     "rev:gridcraft:rep:fb[0].miss": {
-      "h": "1af6eefcbde5",
-      "t": "**查找字体和打印可能不太方便。**有人只看到少数已安装的字体。另一人找不到打印方法，不过 GridCraft 的文档列出了打印和导出 PDF 的功能。"
+      "h": "2e5fe76b8730",
+      "t": "**更方便地使用已安装字体和打印功能。** 尽管文档列出了打印和 PDF 导出功能，但打印控件有时不太容易找到。"
     },
     "rev:gridcraft:rep:fb[0].q[0].text": {
       "h": "9b484f1bab27",
@@ -533,12 +533,12 @@
       "t": "GitHub，2026"
     },
     "rev:gridcraft:rep:fb[1].love": {
-      "h": "5d3049e803a5",
-      "t": "**试试一个想法很方便。**有人用 Excel 管理个人预算，还会用一组数字来核对自己的假设。"
+      "h": "3f7d73f73680",
+      "t": "**快速计算**，用于试算想法和核对预算。"
     },
     "rev:gridcraft:rep:fb[1].miss": {
-      "h": "b7c5196419ce",
-      "t": "**代码可能会变成日期。**有人提到输入 2-9 后，结果变成了日期，而自己并未察觉。"
+      "h": "581a8eea24ea",
+      "t": "**按原样保留输入的代码。** Excel 有时会意外地将它们转换成日期。"
     },
     "rev:gridcraft:rep:fb[1].q[0].text": {
       "h": "0d2c445c4069",
@@ -605,8 +605,8 @@
       "t": "在 Microsoft Excel 中打开的 Microsoft Project Planner 模板"
     },
     "orig:excel:perf.summary": {
-      "h": "732831a12a39",
-      "t": "**GenOffice Sheets 打开大型工作簿所用时间不到 Excel 的一半。** LibreOffice Calc 用时是 Excel 的两倍多，GridCraft 接近三倍。\n\nExcel 和 GridCraft 几乎瞬间粘贴了大型表格，Calc 和 GenOffice Sheets 则用了几秒。保存最快的是 Excel，GenOffice Sheets 紧随其后。\n\n**较早的测试（12月22日）：** Calc 重新计算和筛选工作簿最快。Calc 和 GridCraft 的 Mac 应用排序比 Excel 快得多。这些结果不计入评级。"
+      "h": "ee0f9cdab8eb",
+      "t": "**GenOffice Sheets 打开大型工作簿的速度远快于 Excel**，LibreOffice Calc 和 GridCraft 则远远落后。\n\nExcel 和 GridCraft 几乎同时粘贴了大型表格，而 Calc 和 GenOffice Sheets 用时更长。保存最快的是 Excel，GenOffice Sheets 紧随其后。\n\n**较早的测试（12 月 22 日）：** Calc 重新计算和筛选工作簿最快。Calc 和 GridCraft 的 Mac 应用排序速度远快于 Excel。这些结果不计入等级。"
     },
     "orig:excel:perf.scope": {
       "h": "b43a49c636dd",
@@ -793,12 +793,12 @@
       "t": "在网页版中更改商品 ID"
     },
     "rev:gridcraft:story:compare-and-reshape.b[1].img[0].alt": {
-      "h": "070af4902fea",
-      "t": "GridCraft 的 Sheet1 上有一张 2 行的月度表格。执行 Data 菜单中的 Unpivot Columns 后，会在新工作表上创建一张 6 行的反透视表格；随后 Undo 会移除新工作表，回到初始状态。"
+      "h": "5b2bbd6bca4d",
+      "t": "GridCraft 将三列月度数据在新工作表中转换为九行，并保持原表不变。"
     },
     "rev:gridcraft:story:compare-and-reshape.b[1].img[0].detail": {
-      "h": "8a994c7817a0",
-      "t": "每行包含 3 个月的 2 行数据，在新工作表上会变成 6 行。"
+      "h": "4df51d8fe31b",
+      "t": "每行包含三个月的三行数据会在新工作表中变成九行。"
     },
     "rev:gridcraft:story:formulas.b[3].img[0].alt": {
       "h": "7c8972bc667f",
@@ -839,10 +839,6 @@
     "rev:gridcraft:story:pivottables.clip.alt": {
       "h": "fa5797f32586",
       "t": "GridCraft 的数据透视表按地区显示销售额，并为每个月份单独设列。"
-    },
-    "rev:gridcraft:quickTake": {
-      "h": "a512f220bda9",
-      "t": "独自工作时用 **GridCraft**。删行前先清除筛选，因为隐藏行也可能一起消失。"
     },
     "orig:excel:perf.short[f9bacf4cae35]": {
       "h": "1509f561f241",

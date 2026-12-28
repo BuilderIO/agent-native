@@ -9,8 +9,8 @@
       "t": "Diciembre de 2026 · Zen 1.27.1b para Mac · Basado en la documentación y nuestra prueba de velocidad"
     },
     "rev:zen:intro": {
-      "h": "10df0c6a7c38",
-      "t": "Zen es un navegador gratuito basado en Firefox que organiza las pestañas en espacios por proyecto. **¿Puedes llevarte tu configuración de Arc, con pestañas, anclajes e inicios de sesión?**"
+      "h": "726f15cc7391",
+      "t": "Zen es un navegador gratuito basado en Firefox con espacios al estilo de Arc para cada proyecto. **Las pestañas permanecen en la barra lateral, aunque las prefieras arriba.**"
     },
     "rev:zen:choice": {
       "h": "c56527dc2cab",
@@ -57,8 +57,8 @@
       "t": "Zen agrupa las pestañas en espacios como Arc. Zen dice que su importador omite las pestañas sin fijar."
     },
     "rev:zen:v.intro": {
-      "h": "bb7113b596da",
-      "t": "Según **Zen**, el importador omite las pestañas sin fijar de Arc. No pudimos verificar la transferencia, así que guarda esos enlaces primero."
+      "h": "cf4baf6b6d71",
+      "t": "**Zen** mantiene juntas las pestañas de cada proyecto, pero indica que las pestañas sin fijar de Arc no se transferirán. No pudimos verificar la importación, así que guarda esos enlaces primero."
     },
     "rev:zen:v.good[0]": {
       "h": "fc849e9abf32",
@@ -93,12 +93,12 @@
       "t": "**Los fallos de memoria y en los sitios web disuaden a algunas personas.** Un usuario habla de un uso alto de memoria. Otro volvió a Arc porque los sitios interactivos se veían mal."
     },
     "rev:zen:slides[0].alt": {
-      "h": "a5115b13e8f0",
-      "t": "Dos páginas una junto a la otra en Zen, una con una foto de toda la Tierra y otra con la Tierra sobre la Luna, y las pestañas en una barra lateral a la izquierda"
+      "h": "c773bac31abb",
+      "t": "Zen Split View muestra las guías de los parques nacionales de Zion y Yellowstone una junto a la otra."
     },
     "rev:zen:perf": {
-      "h": "80b89a621d60",
-      "t": "**Zen terminó las tres tareas por delante de Chrome y Brave.** La mayor diferencia estuvo al dibujar miniaturas."
+      "h": "84afbc615f21",
+      "t": "**Zen dibujó miniaturas más rápido que Chrome y Brave.** Esa fue la mayor diferencia en tres páginas locales exigentes en macOS. Zen también abrió un manual largo y ordenó una tabla grande más rápido."
     },
     "rev:zen:method[0][0]": {
       "h": "da6c92f1be96",
@@ -197,8 +197,8 @@
       "t": "Zen indica que los contenedores siguen compartiendo el historial y las extensiones. Si el trabajo debe mantenerse completamente separado, use otro navegador."
     },
     "rev:zen:story:can-it-keep-work-and-home-apart.b[2].img[0].alt": {
-      "h": "15ca3e86dae9",
-      "t": "Pantalla Manage Spaces de Zen, con los espacios Personal y Work y distintas pestañas abiertas en cada uno"
+      "h": "805319185363",
+      "t": "Zen Spaces muestra Personal y Work uno junto al otro, cada uno con sus propias pestañas."
     },
     "rev:zen:story:can-it-keep-work-and-home-apart.b[2].img[0].detail": {
       "h": "077a293d1263",
@@ -213,52 +213,36 @@
       "t": "**La vista dividida resulta más útil para comparar dos páginas.** Coloque dos borradores uno al lado del otro y sus pestañas compartirán una fila en la barra lateral."
     },
     "rev:zen:story:can-i-see-two-pages-at-once.b[1].img[0].alt": {
-      "h": "a5115b13e8f0",
-      "t": "Dos páginas una al lado de la otra en Zen: una con una foto de la Tierra entera y otra con la Tierra vista desde la Luna, con las pestañas en una barra lateral a la izquierda"
-    },
-    "rev:zen:story:can-i-see-two-pages-at-once.b[1].img[0].detail": {
-      "h": "7f9fdf55349f",
-      "t": "1.27b"
+      "h": "c773bac31abb",
+      "t": "Zen Split View muestra las guías de los parques nacionales de Zion y Yellowstone una junto a la otra."
     },
     "rev:zen:story:can-i-see-two-pages-at-once.b[2].t[0]": {
       "h": "bb9424a16944",
       "t": "Puedes tener hasta cuatro páginas en una ventana. En un portátil, queda poco espacio para cada una."
     },
     "rev:zen:story:can-i-see-two-pages-at-once.credit[0]": {
-      "h": "0ab9772f2aab",
-      "t": "Tripulación del Apolo 17 de la NASA"
+      "h": "5a09f629c258",
+      "t": "Parque Nacional Zion · Colaboradores de Wikivoyage"
     },
     "rev:zen:story:can-i-see-two-pages-at-once.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:zen:story:can-i-see-two-pages-at-once.credit[2]": {
+      "h": "47f00cd36f1a",
+      "t": "CC BY-SA 4.0"
+    },
+    "rev:zen:story:can-i-see-two-pages-at-once.credit[3]": {
       "h": "a137f17a19a0",
       "t": " · "
     },
-    "rev:zen:story:can-i-see-two-pages-at-once.credit[2]": {
-      "h": "23a3bd8b5611",
-      "t": "NASA/Bill Anders"
-    },
-    "rev:zen:story:can-i-see-two-pages-at-once.credit[3]": {
-      "h": "8a02cbb790af",
-      "t": " · Fuente: "
-    },
     "rev:zen:story:can-i-see-two-pages-at-once.credit[4]": {
-      "h": "619c53b816ea",
-      "t": "Guía de Zen sobre la vista dividida"
+      "h": "7af0ef53ae3a",
+      "t": "Parque Nacional de Yellowstone · Colaboradores de Wikivoyage"
     },
     "rev:zen:story:can-i-see-two-pages-at-once.credit[5]": {
-      "h": "cdb4ee2aea69",
-      "t": "."
-    },
-    "rev:zen:story:can-it-play-netflix.heading": {
-      "h": "6a4166be7a9f",
-      "t": "¿Puede reproducir Netflix?"
-    },
-    "rev:zen:story:can-it-play-netflix.b[0].t[0]": {
-      "h": "5e444a0d535e",
-      "t": "**Un vídeo de prueba protegido se reprodujo en Zen 1.28b en un Mac.** No probamos Netflix."
-    },
-    "rev:zen:story:can-it-play-netflix.b[1].t[0]": {
-      "h": "59f11ced9bf9",
-      "t": "Dos vídeos públicos con Widevine, la protección anticopia que usa Netflix, se reprodujeron en la 1.28b en un Mac. En uno pudimos saltar cinco minutos y el otro se reprodujo en 1080p. Zen dijo que el vídeo protegido no funcionaba en la 1.27.1b."
+      "h": "d03502c43d74",
+      "t": ", "
     },
     "rev:zen:story:links-in-the-right-space.heading": {
       "h": "73d308c17a03",
@@ -269,20 +253,16 @@
       "t": "**Zen puede enviar enlaces coincidentes a un espacio elegido.** Por ejemplo, un enlace a la web de tu empresa podría abrirse junto a tus pestañas de trabajo, de forma muy parecida a Air Traffic Control en Arc."
     },
     "rev:zen:story:links-in-the-right-space.b[1].img[0].alt": {
-      "h": "e69f20ec70fe",
-      "t": "Panel de enrutamiento de Zen, donde un enlace que contiene una dirección elegida se abre en un espacio llamado Studio"
-    },
-    "rev:zen:story:links-in-the-right-space.b[1].img[0].detail": {
-      "h": "1a57ab5c6428",
-      "t": "1.28b"
+      "h": "c87ebf36c82c",
+      "t": "El formulario New route de Zen abre los enlaces de wikivoyage.org en un espacio llamado Outdoors."
     },
     "rev:zen:story:links-in-the-right-space.b[2].t[0]": {
       "h": "c97310078cc2",
       "t": "Eliges una parte de una dirección web y el espacio donde deben abrirse los enlaces coincidentes."
     },
     "rev:zen:story:links-in-the-right-space.b[3].t[0]": {
-      "h": "338d97a472c9",
-      "t": "En Zen 1.28b en un Mac, hacer clic en un enlace coincidente en una página nos cambió al espacio elegido. Abrir el mismo enlace desde fuera de Zen colocó una pestaña en ese espacio en segundo plano. Un enlace externo que no coincidía se abrió en una ventana pequeña aparte."
+      "h": "38fc6c50e765",
+      "t": "Haz clic en un enlace coincidente en Zen para cambiar de espacio. Un enlace de otra aplicación se abre en el espacio asignado en segundo plano. Un enlace externo que no coincidía se abrió en una ventana pequeña aparte."
     },
     "rev:zen:story:links-in-the-right-space.credit[0]": {
       "h": "c707ee4ecc24",
@@ -309,8 +289,8 @@
       "t": "En una pestaña normal, tienes que mantener pulsada la tecla Shift al hacer clic. Desde una pestaña fijada, los enlaces a otros sitios se abren así automáticamente."
     },
     "rev:zen:story:can-i-peek-at-a-link-without-leaving-the-page.b[2].img[0].alt": {
-      "h": "c731d4c9262c",
-      "t": "Panel Glance de Zen sobre un artículo de una guía de senderismo, con un mapa dibujado a mano del circuito Cedar Ridge mientras el artículo sigue visible detrás"
+      "h": "604463223288",
+      "t": "Zen Glance abre el artículo sobre Half Dome encima de la guía de Yosemite."
     },
     "rev:zen:story:can-i-peek-at-a-link-without-leaving-the-page.b[2].img[0].detail": {
       "h": "2327684d934b",
@@ -377,12 +357,12 @@
       "t": "Preguntas frecuentes de Zen"
     },
     "rev:zen:rep:fb[0].love": {
-      "h": "166f29574c6a",
-      "t": "**Cómo organiza el día.**"
+      "h": "5c9da312256d",
+      "t": "**Organizar pestañas** en torno al trabajo del día."
     },
     "rev:zen:rep:fb[0].miss": {
-      "h": "e8604d542931",
-      "t": "**Rapidez y memoria de sobra.** Una persona dice que Zen a veces consume toda la memoria. A otra le pareció demasiado lento y volvió a su antiguo navegador."
+      "h": "330ad0735ef2",
+      "t": "**Menor consumo de memoria y menos ralentizaciones** al navegar."
     },
     "rev:zen:rep:fb[0].q[0].text": {
       "h": "f215e80968e7",
@@ -413,8 +393,8 @@
       "t": "**Cómo planteaba el uso de las pestañas.**"
     },
     "rev:zen:rep:fb[1].miss": {
-      "h": "381f383c96dc",
-      "t": "**A una persona no le gusta que desaparezcan pestañas durante proyectos largos.**"
+      "h": "22694024937b",
+      "t": "**Pestañas que permanecen abiertas** durante un proyecto largo."
     },
     "rev:zen:rep:fb[1].q[0].text": {
       "h": "99b2dfb87a4a",
@@ -457,24 +437,24 @@
       "t": "Zen mantiene las carpetas en la barra lateral."
     },
     "rev:zen:note:old-tabs-cleared-away": {
-      "h": "aaac4dfabb6d",
-      "t": "Zen necesita el mod Archive idle tabs para esto."
+      "h": "7134430c1a4e",
+      "t": "Zen mantiene abiertas las pestañas antiguas hasta que las cierres."
     },
     "rev:zen:note:peek-at-a-link-without-leaving-the-page": {
       "h": "df0584cf738a",
       "t": "Zen llama a esto Glance."
     },
     "rev:zen:note:links-that-open-in-the-right-space": {
-      "h": "1e5f562df561",
-      "t": "En Zen 1.28b en un Mac, hacer clic en un enlace coincidente nos cambió al espacio elegido."
+      "h": "7246746a3214",
+      "t": "Haz clic en un enlace que coincida con una regla y Zen cambiará al espacio que elegiste."
     },
     "rev:zen:note:change-how-a-site-looks": {
       "h": "858a8781abd2",
       "t": "Zen también llama a esto Boosts."
     },
     "rev:zen:note:netflix-and-other-protected-video": {
-      "h": "621b4bb10576",
-      "t": "Un vídeo de prueba protegido se reprodujo en Zen 1.28b en un Mac. No probamos Netflix. Zen dijo que el vídeo protegido no funcionaba en la 1.27.1b."
+      "h": "c36e514ec2c5",
+      "t": "Zen reprodujo ambos vídeos protegidos de prueba."
     },
     "rev:zen:note:pinned-tabs-that-stay-put": {
       "h": "bdddf723d1f4",
@@ -505,8 +485,8 @@
       "t": "**Zen generó una página de miniaturas en menos de un tercio del tiempo que tardaron Chrome y Brave**. También terminó primero el manual largo y la tabla grande. Chrome y Brave quedaron muy igualados en las tres pruebas, pese a sus distintas notas."
     },
     "orig:arc:perf.scope": {
-      "h": "57778abae4c2",
-      "t": "Tres tareas, tres rondas cada una en un Mac mini."
+      "h": "566b0b4dc2e0",
+      "t": "Tres páginas exigentes guardadas en un Mac mini, tres rondas cada una. Estas calificaciones no miden la rapidez con la que se cargan los sitios web."
     },
     "orig:arc:perf.method": {
       "h": "1bd078dc1e7d",
@@ -617,24 +597,44 @@
       "t": "Dos páginas una junto a la otra en Zen, una con una foto de toda la Tierra y otra con la Tierra sobre la Luna, y las pestañas en una barra lateral a la izquierda"
     },
     "rev:zen:slides[0].credit[0]": {
-      "h": "0ab9772f2aab",
-      "t": "Tripulación del Apolo 17 de la NASA"
+      "h": "5a09f629c258",
+      "t": "Parque Nacional Zion · Colaboradores de Wikivoyage"
     },
     "rev:zen:slides[0].credit[1]": {
-      "h": "23a3bd8b5611",
-      "t": "Bill Anders, NASA"
+      "h": "7af0ef53ae3a",
+      "t": "Parque Nacional de Yellowstone · Colaboradores de Wikivoyage"
     },
     "rev:zen:slides[1].alt": {
-      "h": "b1180a643652",
-      "t": "Zen se desplaza hacia abajo en un artículo sobre árboles urbanos hasta un gráfico de temperaturas y luego vuelve hacia la parte superior."
+      "h": "0b287a7056cd",
+      "t": "Abriendo un enlace en un panel Glance sobre una guía de Yosemite en Zen y cerrándolo después."
     },
     "rev:zen:slides[1].clip.alt": {
-      "h": "b1180a643652",
-      "t": "Zen se desplaza hacia abajo en un artículo sobre árboles urbanos hasta un gráfico de temperaturas y luego vuelve hacia la parte superior."
+      "h": "0b287a7056cd",
+      "t": "Abriendo un enlace en un panel Glance sobre una guía de Yosemite en Zen y cerrándolo después."
     },
-    "rev:zen:quickTake": {
-      "h": "c0bbb160bf00",
-      "t": "Elige **Zen** para darle a cada proyecto su propio espacio. Las pestañas quedan a un lado aunque las prefieras arriba."
+    "rev:zen:slides[2].alt": {
+      "h": "991f1f6da16e",
+      "t": "La barra lateral de Zen agrupa Essentials, las pestañas fijadas y las carpetas Outdoors y Trail reading sobre una pestaña abierta."
+    },
+    "rev:zen:slides[2].credit.text": {
+      "h": "b7477c77788d",
+      "t": "Parque Nacional de Yosemite · Colaboradores de Wikivoyage"
+    },
+    "rev:zen:story:can-i-see-two-pages-at-once.credit[6]": {
+      "h": "47f00cd36f1a",
+      "t": "CC BY-SA 4.0"
+    },
+    "rev:zen:story:can-i-see-two-pages-at-once.credit[7]": {
+      "h": "8a02cbb790af",
+      "t": " · Fuente: "
+    },
+    "rev:zen:story:can-i-see-two-pages-at-once.credit[8]": {
+      "h": "619c53b816ea",
+      "t": "Guía de Zen sobre la vista dividida"
+    },
+    "rev:zen:story:can-i-see-two-pages-at-once.credit[9]": {
+      "h": "cdb4ee2aea69",
+      "t": "."
     }
   }
 }

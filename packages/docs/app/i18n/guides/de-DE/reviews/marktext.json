@@ -57,8 +57,8 @@
       "t": "MarkText ist ein kostenloser Open-Source-Markdown-Editor, der deinen Text wie Typora direkt beim Schreiben formatiert. Er eignet sich für einfache Notizen. Prüfe Tabellen vor dem Speichern, und beachte, dass die Sicherheitsprüfung auf dem Mac den Download ablehnt."
     },
     "rev:marktext:v.intro": {
-      "h": "d2860e05cd95",
-      "t": "**MarkText** kann Text verlieren, wenn eine Tabelle mit einem senkrechten Strich in einer Zelle gespeichert wird. Mache zuerst eine Kopie."
+      "h": "8a817e3b4270",
+      "t": "**MarkText** eignet sich für kurze Notizen, wenn du die Live-Formatierung von Typora kostenlos nutzen möchtest. Sichere Tabellen vor dem Bearbeiten, besonders wenn eine Zelle einen senkrechten Strich enthält."
     },
     "rev:marktext:v.good[0]": {
       "h": "aa8cb93075af",
@@ -85,8 +85,8 @@
       "t": "**Eingefügte Tabellenzeilen und exportierte Bilder können brechen.** In eine Tabelle eingefügter tabulatorgetrennter Text ließ Zeilen zu einer einzigen Zelle zusammenfallen, und eine exportierte Webseite verlinkte auf ein Bild auf unserem eigenen Computer."
     },
     "rev:marktext:win.alt": {
-      "h": "47c83d55badd",
-      "t": "MarkText in einem dunklen Theme mit drei in Tabs geöffneten Dateien und der Seite Passage report neben ihrem Inhaltsverzeichnis"
+      "h": "5b8c70b63fd4",
+      "t": "MarkText mit dem Nord-Theme mit drei in Tabs geöffneten Dateien und der Passage-Berichtsseite neben ihrem Inhaltsverzeichnis"
     },
     "rev:marktext:slides[0].alt": {
       "h": "3fc4f2029929",
@@ -313,12 +313,12 @@
       "t": "MarkText auf GitHub"
     },
     "rev:marktext:rep:fb[0].love": {
-      "h": "12cba7792bb2",
-      "t": "**Schreiben mit MarkText.** Eine Person nutzt es täglich für Notizen in einem mit Git synchronisierten Ordner."
+      "h": "05701a22a19c",
+      "t": "**Alltägliche Notizen schreiben** in Ordnern, die sich mit Git synchronisieren lassen."
     },
     "rev:marktext:rep:fb[0].miss": {
-      "h": "d9e1b4d33618",
-      "t": "2021 nannte eine Person MarkText „ziemlich fehlerhaft“ und sagte, die eigenen Daten seien verloren gegangen. Die ältere Beschwerde, dass niemand die App aktualisiert, trifft nicht mehr zu."
+      "h": "ca34db563d2b",
+      "t": "**Zuverlässiges Speichern.** Ein Bericht aus dem Jahr 2021 beschreibt Datenverlust. Die Entwicklung wurde inzwischen wieder aufgenommen."
     },
     "rev:marktext:rep:fb[0].q[0].text": {
       "h": "857efd17d06e",
@@ -487,10 +487,6 @@
     "rev:marktext:story:export-in-marktext.clip.alt": {
       "h": "ebd389eb034e",
       "t": "MarkText 0.24.0 unter Linux öffnet File, Export und Export as HTML an einer fiktiven Wandernotiz, um den Dialog Export Options mit den Registerkarten Page, Style, Theme und Table of Contents anzuzeigen, und schließt dann zurück zum Editor"
-    },
-    "rev:marktext:quickTake": {
-      "h": "16a5261c26f9",
-      "t": "Wähle **MarkText** für Notizen, die Formatierung beim Tippen zeigen. Unser Mac hat den unsignierten Download blockiert."
     }
   }
 }

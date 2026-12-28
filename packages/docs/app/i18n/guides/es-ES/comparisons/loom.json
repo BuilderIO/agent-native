@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:loom:lead": {
-      "h": "9ab929b95ac3",
-      "t": "**Una grabación larga puede agotar la memoria de tu navegador mientras Clips crea el MP4.** Cap exporta hasta 4K gratis."
+      "h": "ae2d05617f72",
+      "t": "**¿Necesitas enviar un enlace en cuanto termines de grabar?** Si vas a editar antes, un archivo de vídeo local te da más control."
     },
     "alt:loom:quickTake": {
-      "h": "e9beeaeab918",
-      "t": "Elige **Loom** para grabar con el teléfono y videos alojados. Graba y pule en local con **Cap**. Cambia a **Agent-Native Clips** para evitar el límite gratuito de 25 videos de Loom y el recorte de pago."
+      "h": "5baba4a1d67b",
+      "t": "Usa **Loom** para grabar desde el móvil y compartir un enlace alojado.\n**Cap** edita en local y exporta hasta 4K gratis.\n**Agent-Native Clips** permite recortar gratis, pero las grabaciones largas pueden agotar la memoria del navegador."
     },
     "alt:loom:overview": {
       "h": "a8dcbf427180",
@@ -533,8 +533,8 @@
       "t": "Visibilidad predeterminada de las grabaciones en Clips"
     },
     "orig:loom:perf.summary": {
-      "h": "d4c09a7cd638",
-      "t": "La herramienta de línea de comandos de Cap exportó un video de 20 segundos aproximadamente ocho veces más rápido que Clips. Clips creó un archivo más pequeño, 6.3 MB frente a 18.5 MB. Ambas aplicaciones tardaron poco menos de diez segundos en importar un video de dos minutos."
+      "h": "45cea2cbd532",
+      "t": "La herramienta de línea de comandos de Cap exportó un vídeo mucho antes que Clips. Clips creó un archivo más pequeño. Ambas apps importaron un vídeo casi con la misma rapidez."
     },
     "orig:loom:perf.scope": {
       "h": "81174657f166",
@@ -553,8 +553,8 @@
       "t": "Mediana de cuatro exportaciones y tres ejecuciones por cada tarea restante · Mac · 27 de diciembre de 2026"
     },
     "cmp:loom:trial.summary": {
-      "h": "d4c09a7cd638",
-      "t": "La herramienta de línea de comandos de Cap exportó un video de 20 segundos aproximadamente ocho veces más rápido que Clips. Clips creó un archivo más pequeño, 6.3 MB frente a 18.5 MB. Ambas aplicaciones tardaron poco menos de diez segundos en importar un video de dos minutos."
+      "h": "45cea2cbd532",
+      "t": "La herramienta de línea de comandos de Cap exportó un vídeo mucho antes que Clips. Clips creó un archivo más pequeño. Ambas apps importaron un vídeo casi con la misma rapidez."
     },
     "cmp:loom:trial.method": {
       "h": "5b1a2c0fe43d",
@@ -573,8 +573,8 @@
       "t": "Clips generó un archivo más pequeño. Esta comparación cubre la edición y la exportación con Clips y Cap. La tabla principal compara la grabación con Clips y Loom."
     },
     "cmp:loom:add[0].summary": {
-      "h": "330c5d117adb",
-      "t": "En Linux, Cap importó la grabación en mucho menos de la mitad del tiempo que necesitó Clips. Saltar por el video fue una decisión más ajustada. Cap terminó ocho saltos aproximadamente un segundo antes, pero los tiempos variaron un 20% en Cap y un 21% en Clips."
+      "h": "791c9a7cce9a",
+      "t": "En Linux, Cap importó la grabación mucho antes que Clips. Saltar por el vídeo fue más reñido: Cap terminó un poco antes, pero los tiempos variaron mucho en ambas apps."
     },
     "cmp:loom:add[0].method": {
       "h": "cc889737c295",
@@ -601,8 +601,8 @@
       "t": "Grabación en línea · Cinco rondas en un Mac · 27 de diciembre de 2026"
     },
     "cmp:loom:add[1].summary": {
-      "h": "8617c9bf7bcb",
-      "t": "En línea, Clips empezó a grabar un poco antes. Loom fue más rápido a la hora de compartir. La grabación estuvo lista para reproducir aproximadamente un segundo antes, y volver a abrirla llevó la mitad de tiempo."
+      "h": "a2d69ef1c3ab",
+      "t": "En línea, Clips empezó a grabar un poco antes. Loom fue más rápido a la hora de compartir: la grabación estuvo lista para reproducirse y se volvió a abrir antes."
     },
     "cmp:loom:add[1].method": {
       "h": "8c9f80e7a629",
@@ -637,8 +637,8 @@
       "t": "Clips local frente a Loom en línea · Tres rondas en un Mac · 27 de diciembre de 2026"
     },
     "cmp:loom:add[3].summary": {
-      "h": "14b175223e11",
-      "t": "Con Clips ejecutándose localmente, la grabación empezó aproximadamente un segundo y medio antes que en Loom en línea. Después de pulsar Detener, la espera para ver la grabación fue de menos de la mitad en Clips."
+      "h": "5f61168cc475",
+      "t": "Con Clips ejecutándose en local, la grabación empezó antes que en Loom en línea, y después de pulsar Detener, la grabación estuvo lista para ver mucho antes."
     },
     "cmp:loom:add[3].method": {
       "h": "a6d480f7b663",

@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:powerpoint:lead": {
-      "h": "0a4d4ce8807c",
-      "t": "**DeckCraftで配布資料を印刷するには迂回が必要です。** 各シートのスライドはPDFビューアーで並べます。"
+      "h": "5263adff7a00",
+      "t": "**チームで共同執筆しますか、それとも既存のプレゼンテーションをリハーサルどおりに再生する必要がありますか？**"
     },
     "alt:powerpoint:quickTake": {
-      "h": "09049e5cdc5a",
-      "t": "基本的な編集なら **Web 版 PowerPoint** が無料です。ビデオと複雑なアニメーションにはデスクトップアプリを残してください。オフライン編集には **DeckCraft**、共同作業には **Google Slides** が向いています。"
+      "h": "ab2c51c489b7",
+      "t": "無料の基本編集には**PowerPoint on the web**を使用してください。\n共同作業には**Google Slides**を選びましょう。\nオフライン作業には**DeckCraft**を試してみてください。\n動画や複雑なアニメーションにはデスクトップ版**PowerPoint**を継続してください。"
     },
     "alt:powerpoint:overview": {
       "h": "94adb8b896df",
@@ -129,12 +129,12 @@
       "t": "DeckCraftに付属するNorthern Lightsデッキで図形をドラッグしています。"
     },
     "alt:powerpoint:app:deckcraft.slides[6].alt": {
-      "h": "24e3987ce150",
-      "t": "DeckCraftで、サンプルのHarbor TripデッキにFadeトランジションを適用しています。"
+      "h": "3c572a7390c6",
+      "t": "DeckCraft の Northern Lights プレゼンテーションで Fade トランジションをプレビューしている様子。"
     },
     "alt:powerpoint:app:deckcraft.slides[6].clip.alt": {
-      "h": "24e3987ce150",
-      "t": "DeckCraftで、サンプルのHarbor TripデッキにFadeトランジションを適用しています。"
+      "h": "3c572a7390c6",
+      "t": "DeckCraft の Northern Lights プレゼンテーションで Fade トランジションをプレビューしている様子。"
     },
     "alt:powerpoint:app:deckcraft.rev.intro": {
       "h": "a217481367ab",
@@ -585,8 +585,8 @@
       "t": "一部の効果は DeckCraft で違って見えます。重要なものをリハーサルしてください。"
     },
     "cmp:powerpoint:row:print-handouts.note": {
-      "h": "272f0dca8b9e",
-      "t": "DeckCraft は PDF 経由で印刷します。［配布資料］を選び、次に開く PDF ビューアでプリンタを選んでください。Open Slide 自身はこれを行えません。Print handouts Mod がノート用の余白付きページを追加しますが、Agent-Native 版でのみです。Mac 版 PowerPoint では、［ファイル］>［印刷］で1ページあたり2、3、4、6、9枚のスライドの配布資料が提示されます。各スライドの横にノート用の線を入れた、1ページあたり3枚の配布資料を PDF として保存しました。紙へは印刷せず、他のレイアウトも試していません。"
+      "h": "0d0bd9749dd3",
+      "t": "DeckCraftはPDF経由で印刷します。配布資料を選び、開いたPDFビューアーで1ページあたりのスライド配置とプリンターを指定します。Open Slide単体ではこの操作ができません。Print handouts modを使えばメモ欄付きのページを追加できますが、Agent-Native版でのみ利用できます。Mac版PowerPointでは、File > Printから1ページあたり2、3、4、6、9枚の配布資料を選べます。各スライドの横にメモ用の罫線が入った1ページ3枚の配布資料をPDFとして保存しました。紙への印刷や他のレイアウトは試していません。"
     },
     "cmp:powerpoint:row:live-editing.note": {
       "h": "2f58d9e33f9c",
@@ -601,8 +601,8 @@
       "t": "DeckCraftとGoogle SlidesはPPTMファイルに対応していません。マクロのないPPTXコピーがあれば、そちらを使ってください。PowerPoint for Macでは、自分で作成したマクロが通常の警告の後に実行され、保存後も残っていました。Windowsで作成したマクロは試していません。"
     },
     "cmp:powerpoint:fb[0].love": {
-      "h": "31353397a24e",
-      "t": "人々は PowerPoint を**素早い図表**と並べるために気に入っています。アカデミアの1人は「研究プレゼンテーションの準備に最適なツール」と呼んでいます。"
+      "h": "330ca97871f9",
+      "t": "**素早い図の作成**とオブジェクトを整列させるツール。"
     },
     "cmp:powerpoint:fb[0].miss": {
       "h": "ef1d8ebda256",
@@ -625,8 +625,8 @@
       "t": "Hacker News、2026年"
     },
     "cmp:powerpoint:fb[1].love": {
-      "h": "78335dcdc0c0",
-      "t": "**DeckCraft が控えめなノートPCでも PowerPoint ファイルをどう扱うか**好むファンがいます。"
+      "h": "382c57d6616b",
+      "t": "控えめなスペックのノートPCでの**PowerPointファイル作業**。"
     },
     "cmp:powerpoint:fb[1].miss": {
       "h": "c171427715df",
@@ -661,8 +661,8 @@
       "t": "開発者は **Open Slide の PDF エクスポート**とその背後にある考えを褒めています。引用する称賛は、その公開 issue 一覧から得ています。"
     },
     "cmp:powerpoint:fb[2].miss": {
-      "h": "8c2f5d39ba59",
-      "t": "2人は **PowerPoint への途中で失われたアニメーション**を報告し、別の1人は表の編集が難しいと語っています。これらの報告は Open Slide の公開 issue 一覧から得ています。そこは壊れたときに人々が行く場所です。"
+      "h": "fb9c9dd8ad32",
+      "t": "PowerPointへエクスポートする際の**編集可能な表と崩れないアニメーション**。これらの報告はOpen Slideの公開イシュー一覧に基づいています。"
     },
     "cmp:powerpoint:fb[2].q[0].text": {
       "h": "00f1420728a2",
@@ -773,12 +773,12 @@
       "t": "作業ごとに3または5ラウンド · Mac · 2026年12月27日・28日"
     },
     "cmp:powerpoint:add[2].summary": {
-      "h": "c3c54803c115",
-      "t": "**PowerPointは長いプレゼンテーションを数秒でPDFとして保存しますが、DeckCraftのWeb版はほぼ4分かかります。** DeckCraftはすべてのスライドをPowerPointの約5分の1の時間で複製します。プレゼンテーションを開く速度はPowerPointのほうが約1秒速くなります。なお、DeckCraftのPDF書き出しはその後、約2倍の速さになっています。"
+      "h": "5b6a263504ba",
+      "t": "**長いプレゼンテーションの PDF 保存は、PowerPoint が DeckCraft のウェブ版よりはるかに早く、プレゼンテーションを開くのも少し早いです。** DeckCraft はすべてのスライドを複製するのがはるかに速いです。DeckCraft の PDF 書き出しはその後速くなりました。"
     },
     "cmp:powerpoint:trial.summary": {
-      "h": "4b5740128a43",
-      "t": "**465 枚のプレゼンテーションの PDF を最も早く作ったのは PowerPoint でした。** かかった時間は PowerPoint が数秒、Open Slide が約9秒、DeckCraft の Web 版が4分近くでした。PowerPoint ファイルの保存は DeckCraft が PowerPoint より少し早く、プレゼンテーションを最初に開いたのは PowerPoint でした。なお、DeckCraft の PDF 書き出しはその後、約 2 倍の速さになっています。"
+      "h": "0b40a68f8af0",
+      "t": "**非常に長いデッキの PDF を最も早く作ったのは PowerPoint で、Open Slide を上回りました。** DeckCraft のウェブ版ははるかに遅れました。PowerPoint ファイルの保存は DeckCraft が PowerPoint より少し早く、デッキを最初に開いたのは PowerPoint でした。DeckCraft の PDF 書き出しはその後速くなりました。"
     },
     "cmp:powerpoint:add[0].metric": {
       "h": "db9cc2ae2182",
@@ -789,16 +789,16 @@
       "t": "開く処理は 3 ラウンド、各書き出しは 5 ラウンド · Mac · 2026年12月27日・28日"
     },
     "cmp:powerpoint:add[0].summary": {
-      "h": "2ab664384aa4",
-      "t": "**Google Slidesは長いプレゼンテーションを約20秒でPDFとして保存しました。DeckCraftは2分未満でした。** PowerPointファイルでは結果が逆転しました。DeckCraftはほぼ一瞬で保存し、Google Slidesは約6秒かかりました。"
+      "h": "c5dc81822f63",
+      "t": "**長いプレゼンテーションの PDF 保存は、Google Slides が DeckCraft よりはるかに早かったです。** PowerPoint ファイルの場合は結果が逆転し、DeckCraft の保存がはるかに早かったです。"
     },
     "cmp:powerpoint:add[0].method": {
       "h": "e484ecb53467",
       "t": "Chrome 159 で同じ 465 スライドの PowerPoint プレゼンテーションの新しいコピーを開きました。Google Slides はオンラインで実行し、DeckCraft web 0.20.0 はローカルで実行しました。Google Slides の時間は 2026 年 12 月 27 日、DeckCraft の時間は 12 月 28 日に、同じモデルの Mac mini 2 台（いずれも M4 チップ、メモリ 16 GB）で計測しました。\n\n12 月 27 日には両アプリを実行しましたが、DeckCraft は開発元が公開しているバージョンでした。Get でインストールされるのは Agent-Native 独自のビルドで、PDF の作成時間が約半分になるため、代わりにそちらを計測しました。2 台の Mac を比較するため、まず 2 台目で開発元版を 1 回実行したところ、PDF の作成時間は 1 台目の 196.7 秒に対して 195.9 秒となり、他の 2 つの処理も近い結果でした。\n\nGoogle は計測前にファイルを変換し、310 件のスライド番号が失われました。DeckCraft はフォントを置き換えました。比較したページでは、2 つの DeckCraft PDF の画像は 200% ズームで同じに見えました。Get のビルドではより太いフォントが使われているため、一部のラベルが追加の行に折り返されます。最後のスライドとそのロゴが表示され、そのサムネイルが選択された時点で計測を終えました。書き出しについては、ダウンロードが完了するまでを計測し、カウントしたファイルはすべて 465 ページまたはスライドがありました。1 ラウンド目では、Google のプレースホルダー PDF を再試行しました。Google の時間が 15% を超えてばらついたため、3 ラウンド実行したうえで両方の書き出しに 2 ラウンド追加しました。Google の PowerPoint ダウンロードにはネットワークの待ち時間が含まれ、5.1 秒から 9.1 秒の範囲でした。その範囲を中央値で割った値は、そのダウンロードで 65.4%、Google の PDF で 23.3% でした。DeckCraft では PowerPoint ファイルが 12.2%、PDF が 1% 未満でした。"
     },
     "cmp:powerpoint:add[1].summary": {
-      "h": "1769609c7c2f",
-      "t": "**DeckCraft はスライド 31 枚を、PowerPoint が必要とした時間の約 3 分の 1 で複製しました。** ファイルの保存が速かったのは PowerPoint で、その時間は半分でした。どちらのアプリも開くのに約 3 秒かかりました。"
+      "h": "653b3845f2df",
+      "t": "**スライドの複製は、DeckCraft が PowerPoint よりはるかに早かったです。** ファイルの保存は PowerPoint が早かったです。どちらも開く速さはほぼ同じでした。"
     },
     "cmp:powerpoint:add[1].scope": {
       "h": "e19b1e3b3fb1",
@@ -813,8 +813,8 @@
       "t": "DeckCraft の Mac アプリで、スライド 31 枚のプレゼンテーションを開く、複製する、保存する"
     },
     "orig:powerpoint:perf.summary": {
-      "h": "4b5740128a43",
-      "t": "**465 枚のプレゼンテーションの PDF を最も早く作ったのは PowerPoint でした。** かかった時間は PowerPoint が数秒、Open Slide が約9秒、DeckCraft の Web 版が4分近くでした。PowerPoint ファイルの保存は DeckCraft が PowerPoint より少し早く、プレゼンテーションを最初に開いたのは PowerPoint でした。なお、DeckCraft の PDF 書き出しはその後、約 2 倍の速さになっています。"
+      "h": "0b40a68f8af0",
+      "t": "**非常に長いデッキの PDF を最も早く作ったのは PowerPoint で、Open Slide を上回りました。** DeckCraft のウェブ版ははるかに遅れました。PowerPoint ファイルの保存は DeckCraft が PowerPoint より少し早く、デッキを最初に開いたのは PowerPoint でした。DeckCraft の PDF 書き出しはその後速くなりました。"
     },
     "orig:powerpoint:perf.scope": {
       "h": "89bc25f3d5f9",
@@ -853,8 +853,8 @@
       "t": "各作業 3 ラウンド · Mac · 2026年12月28日"
     },
     "cmp:powerpoint:add[3].summary": {
-      "h": "c326cff2fdfa",
-      "t": "**LibreOffice Impressは、非常に長いデッキのPDFをDeckCraftの3倍以上の速さで作成しました。** Open Slideが必要としたのはImpressの約4分の1の時間だけでした。ImpressとDeckCraftはデッキをほぼ同じ速さで開き、PowerPointのコピーの保存ではDeckCraftが最速でした。このテストではPowerPointの時間は計測していないため、Impressの評価をPowerPointの評価と比較しないでください。"
+      "h": "7fe5ce14edb3",
+      "t": "**非常に長いデッキの PDF 作成は、LibreOffice Impress が DeckCraft よりはるかに早く、Open Slide はさらに早かったです。** Impress と DeckCraft はデッキを開く速さがほぼ同じで、PowerPoint のコピーの保存は DeckCraft が最も速かったです。このテストでは PowerPoint の時間を計測していないため、Impress の評価を PowerPoint の評価と比べないでください。"
     },
     "cmp:powerpoint:add[3].method": {
       "h": "bcd1f3e23bcf",

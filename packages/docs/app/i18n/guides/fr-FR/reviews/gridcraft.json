@@ -121,8 +121,8 @@
       "t": "Homebrew répertorie une nouvelle version d’Excel pour Mac pour chacun des 12 mois que nous avons vérifiés."
     },
     "rev:gridcraft:method[5][0]": {
-      "h": "d2ef1f778971",
-      "t": "Après le premier tour, nous avons remplacé deux de nos 20 classeurs d’origine. Une personne qui n’avait vu aucun résultat a choisi les nouveaux, et toutes les applications ont reçu les mêmes deux fichiers. Deux des 20 sont des fichiers d’exemple conservés par une bibliothèque logicielle pour ses propres tests. Dix proviennent des sites web de leurs éditeurs. Huit sont des modèles issus de la collection publique d’une autre personne ; nous ne pouvons savoir qui les a créés qu’en examinant les fichiers eux-mêmes. Nous avons modifié une cellule dans la version web de GridCraft, enregistré une copie et l’avons vérifiée dans Excel pour Mac. Le 28 décembre, nous avons répété les modifications dans la version web des éditeurs de GridCraft ainsi que dans l’édition installée par Get. Les écrans et les copies enregistrées correspondaient pour les 20 classeurs. La note de compatibilité des fichiers compte les copies qui ont conservé la modification et s’affichaient correctement dans les deux applications. La note de Développement de GridCraft couvre uniquement son premier mois complet, novembre 2026. Lors d’un test distinct, une autre personne a exécuté "
+      "h": "da28c176efb0",
+      "t": "Après le premier tour, nous avons remplacé deux de nos 20 classeurs d’origine. Une personne qui n’avait vu aucun résultat a choisi les nouveaux, et toutes les applications ont reçu les mêmes deux fichiers. Deux des 20 sont des fichiers d’exemple conservés par une bibliothèque logicielle pour ses propres tests. Dix proviennent des sites web de leurs éditeurs. Huit sont des modèles issus de la collection publique d’une autre personne ; nous ne pouvons savoir qui les a créés qu’en examinant les fichiers eux-mêmes. Nous avons modifié une cellule dans la version web de GridCraft, enregistré une copie et l’avons vérifiée dans Excel pour Mac. Le 28 décembre, nous avons répété les modifications dans la version web des éditeurs de GridCraft ainsi que dans l’édition installée par Get. Les écrans et les copies enregistrées correspondaient pour les 20 classeurs. La note de compatibilité des fichiers compte les copies qui ont conservé la modification et s’affichaient correctement dans les deux applications. Lors d’un test distinct, une autre personne a exécuté "
     },
     "rev:gridcraft:method[5][1]": {
       "h": "e0e77e8005c4",
@@ -493,12 +493,12 @@
       "t": "Télécharger GridCraft"
     },
     "rev:gridcraft:rep:fb[0].love": {
-      "h": "cac6294e986d",
-      "t": "**Il convient aux feuilles de calcul du quotidien.** Un testeur a ouvert un classeur contenant des formules, mais sans résultats enregistrés, et a constaté que GridCraft les calculait correctement."
+      "h": "3b06c04bd7b8",
+      "t": "**Le travail quotidien sur tableur**, y compris le recalcul des formules à l’ouverture d’un classeur."
     },
     "rev:gridcraft:rep:fb[0].miss": {
-      "h": "1af6eefcbde5",
-      "t": "**La recherche de polices et l’impression peuvent être compliquées.** Une personne n’a vu que quelques polices installées. Une autre n’a pas trouvé comment imprimer, bien que la documentation de GridCraft mentionne l’impression et l’exportation au format PDF."
+      "h": "2e5fe76b8730",
+      "t": "**Un accès plus simple aux polices installées et à l’impression.** Les commandes d’impression peuvent être difficiles à trouver même si la documentation mentionne l’impression et l’export PDF."
     },
     "rev:gridcraft:rep:fb[0].q[0].text": {
       "h": "9b484f1bab27",
@@ -533,12 +533,12 @@
       "t": "GitHub, 2026"
     },
     "rev:gridcraft:rep:fb[1].love": {
-      "h": "5d3049e803a5",
-      "t": "**C’est facile d’essayer une idée.** Une personne utilise Excel pour gérer son budget personnel et vérifier ses hypothèses à l’aide d’un tableau de chiffres."
+      "h": "3f7d73f73680",
+      "t": "**Des calculs rapides** pour tester des idées et vérifier un budget."
     },
     "rev:gridcraft:rep:fb[1].miss": {
-      "h": "b7c5196419ce",
-      "t": "**Les codes peuvent se transformer en dates.** Une personne explique qu’elle saisit 2-9 et obtient une date sans s’en rendre compte."
+      "h": "581a8eea24ea",
+      "t": "**Conserver les codes tels qu’ils sont saisis.** Excel peut les convertir en dates de façon inattendue."
     },
     "rev:gridcraft:rep:fb[1].q[0].text": {
       "h": "0d2c445c4069",
@@ -605,8 +605,8 @@
       "t": "Le modèle Project Planner de Microsoft ouvert dans Microsoft Excel"
     },
     "orig:excel:perf.summary": {
-      "h": "732831a12a39",
-      "t": "**GenOffice Sheets a ouvert un grand classeur en moins de la moitié du temps d’Excel.** LibreOffice Calc a mis plus de deux fois plus de temps qu’Excel, et GridCraft près de trois fois plus.\n\nExcel et GridCraft ont collé un grand tableau presque instantanément, tandis qu’il a fallu quelques secondes à Calc et GenOffice Sheets. Excel a été le plus rapide à enregistrer, suivi de près par GenOffice Sheets.\n\n**Test précédent, 22 décembre :** Calc a recalculé et filtré le classeur le plus vite. Calc et l’application Mac de GridCraft l’ont trié bien plus vite qu’Excel. Ces résultats ne comptent pas dans les notes."
+      "h": "ee0f9cdab8eb",
+      "t": "**GenOffice Sheets a ouvert un grand classeur bien plus vite qu'Excel**, LibreOffice Calc et GridCraft étant loin derrière.\n\nExcel et GridCraft ont collé un grand tableau presque immédiatement, tandis que Calc et GenOffice Sheets ont pris plus de temps. Excel a été le plus rapide à enregistrer, GenOffice Sheets suivant de près.\n\n**Test précédent, 22 décembre :** Calc a recalculé et filtré le classeur le plus vite. Calc et l'application Mac de GridCraft l'ont trié bien plus vite qu'Excel. Ces résultats ne font pas partie des notes."
     },
     "orig:excel:perf.scope": {
       "h": "b43a49c636dd",
@@ -793,12 +793,12 @@
       "t": "Modification de l'identifiant de l'article dans l'édition web"
     },
     "rev:gridcraft:story:compare-and-reshape.b[1].img[0].alt": {
-      "h": "070af4902fea",
-      "t": "Un tableau mensuel de deux lignes sur Sheet1 dans GridCraft. Données, Dépivoter les colonnes crée un tableau dépivoté de six lignes sur une nouvelle feuille, puis Annuler supprime la nouvelle feuille et revient au départ."
+      "h": "5b2bbd6bca4d",
+      "t": "GridCraft transforme trois colonnes mensuelles en neuf lignes sur une nouvelle feuille et laisse l’original intact."
     },
     "rev:gridcraft:story:compare-and-reshape.b[1].img[0].detail": {
-      "h": "8a994c7817a0",
-      "t": "Deux lignes avec trois mois chacune deviennent six lignes sur une nouvelle feuille."
+      "h": "4df51d8fe31b",
+      "t": "Trois lignes de trois mois chacune deviennent neuf lignes sur une nouvelle feuille."
     },
     "rev:gridcraft:story:formulas.b[3].img[0].alt": {
       "h": "7c8972bc667f",
@@ -839,10 +839,6 @@
     "rev:gridcraft:story:pivottables.clip.alt": {
       "h": "fa5797f32586",
       "t": "Le tableau croisé dynamique de GridCraft affiche les ventes par région avec une colonne pour chaque mois."
-    },
-    "rev:gridcraft:quickTake": {
-      "h": "a512f220bda9",
-      "t": "Utilisez **GridCraft** pour le travail en solo. Effacez les filtres avant de supprimer des lignes, car les lignes masquées peuvent aussi disparaître."
     },
     "orig:excel:perf.short[f9bacf4cae35]": {
       "h": "1509f561f241",

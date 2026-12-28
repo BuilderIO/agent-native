@@ -53,8 +53,8 @@
       "t": "WordCraft 是一款免费的文字处理软件，提供 Word 的选项卡、样式和审阅工具，适合您独立撰写和编辑文档。它无法运行 Word 宏，也不能与同事实时协作编辑。"
     },
     "rev:wordcraft:v.intro": {
-      "h": "42b0f63af8e7",
-      "t": "发送报告前请检查分页。长表格可能会让用 **WordCraft** 命令行工具生成的 PDF 多出页面。"
+      "h": "4d347f9ee239",
+      "t": "**WordCraft** 为独立写作者免费提供熟悉的 Word 工具。如果需要使用宏或与队友实时协同编辑文档，请继续使用 Word。"
     },
     "rev:wordcraft:v.good[0]": {
       "h": "ce9bb7a76d4a",
@@ -369,12 +369,12 @@
       "t": "“应用和模组”中的 WordCraft"
     },
     "rev:wordcraft:rep:fb[0].love": {
-      "h": "ee97806779fa",
-      "t": "**实时查看共同编辑者的修改。**有用户喜欢每次修改都会立即显示。"
+      "h": "e19e4ba5bbb5",
+      "t": "实时**查看合作者的编辑内容**。"
     },
     "rev:wordcraft:rep:fb[0].miss": {
-      "h": "b15526addb35",
-      "t": "**轻松移动图片。**有用户几乎一辈子都在用 Word，却仍说不清图片移动的规则。"
+      "h": "423ef8091023",
+      "t": "**移动图片**时不会打乱页面其余部分的排版。"
     },
     "rev:wordcraft:rep:fb[0].q[0].text": {
       "h": "66d8140cc5bf",
@@ -393,12 +393,12 @@
       "t": "Hacker News，2026"
     },
     "rev:wordcraft:rep:fb[1].love": {
-      "h": "279892f4a551",
-      "t": "**与他人一起写作。**有用户更喜欢它的批注和实时编辑功能，觉得比 Word 好用。"
+      "h": "ad3f25b112b8",
+      "t": "与其他撰稿人进行**实时评论与编辑**。"
     },
     "rev:wordcraft:rep:fb[1].miss": {
-      "h": "6563687a1252",
-      "t": "**完成版式调整。**有用户经常把文档转到 LibreOffice 等其他应用中排版。"
+      "h": "3c56bea8cafe",
+      "t": "无需将文档转移到其他应用，即可对最终排版拥有**更多控制权**。"
     },
     "rev:wordcraft:rep:fb[1].q[0].text": {
       "h": "c5b81f817644",
@@ -417,12 +417,12 @@
       "t": "Hacker News，2020"
     },
     "rev:wordcraft:rep:fb[2].love": {
-      "h": "e1bd407c87c7",
-      "t": "**有用户反映从未遇到崩溃。**他们估计 WordCraft 已经具备 90% 的功能。"
+      "h": "7b1c93993776",
+      "t": "**丰富的编辑工具。** 关于稳定性的评价褒贬不一。"
     },
     "rev:wordcraft:rep:fb[2].miss": {
-      "h": "dd28b4c7cd6d",
-      "t": "**崩溃和格式问题更少。**有用户的 WordCraft 在把部分文字改成标题时崩溃了。另有用户无法删除段落后的空格。"
+      "h": "9225b4815ad5",
+      "t": "**更可靠的格式设置。** 有报告称修改标题时会崩溃，调整段落间距也会遇到问题。"
     },
     "rev:wordcraft:rep:fb[2].q[0].text": {
       "h": "3c068a6a74db",
@@ -541,12 +541,12 @@
       "t": "对比免费的 Microsoft Word 替代品"
     },
     "orig:word:win.alt": {
-      "h": "e34472ba8b5a",
-      "t": "Microsoft Word for Mac 正在检查一篇咖啡主题文章的拼写和语法"
+      "h": "8d5cb5cf909a",
+      "t": "深色模式下的 Microsoft Word，显示社区花园笔记以及春季任务、团队和截止日期表格。"
     },
     "orig:word:slides[0].alt": {
-      "h": "e34472ba8b5a",
-      "t": "Microsoft Word for Mac 正在检查一篇咖啡主题文章的拼写和语法"
+      "h": "8d5cb5cf909a",
+      "t": "深色模式下的 Microsoft Word，显示社区花园笔记以及春季任务、团队和截止日期表格。"
     },
     "orig:word:slides[1].alt": {
       "h": "8543bacd7bde",
@@ -716,10 +716,6 @@
       "h": "40d9ecb51e45",
       "t": "WordCraft 网页版 0.21.0 中有一篇虚构的 Winter Light Archive Report，References 和 Table of Contents 会从文档顶部的标题生成 Automatic Table 1 目录，然后撤销将其移除回到初始视图"
     },
-    "rev:wordcraft:quickTake": {
-      "h": "016a3d1f4058",
-      "t": "单独草稿请使用 **WordCraft**。重新加载网页版前请先保存，因为没有版本历史可以退回去。"
-    },
     "rev:wordcraft:v.bad[3]": {
       "h": "234b618dbc1b",
       "t": "**页码可能与 Word 不同。** 长表格让一份预算多了好几页。"
@@ -747,6 +743,10 @@
     "rev:wordcraft:story:pictures-and-tables.credit[5]": {
       "h": "cdb4ee2aea69",
       "t": "。"
+    },
+    "rev:wordcraft:v.bad[4]": {
+      "h": "14c3e6848c73",
+      "t": "**将表格粘贴到其他应用后请进行检查。** 我们从 WordCraft 剪切的三个表格中，有一个变成了纯文本。在 NoteCraft 中，表格还会将周围的文本行作为额外行包含进去。"
     }
   }
 }

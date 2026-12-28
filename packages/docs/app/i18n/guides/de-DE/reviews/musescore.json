@@ -273,12 +273,12 @@
       "t": "So installieren Sie Muse Sounds"
     },
     "rev:musescore:rep:fb[0].love": {
-      "h": "f037aed5b27d",
-      "t": "**Ein Musiker fand Sibelius einfacher zu bedienen**, nachdem er jahrelang mit Finale gearbeitet hatte."
+      "h": "f34b53e4985a",
+      "t": "**Ein einfacherer Umstieg von Finale.**"
     },
     "rev:musescore:rep:fb[0].miss": {
-      "h": "e0fcea4e6131",
-      "t": "**Ein Partiturwechsel kann schwierig sein.** Ein Musiker berichtete von Problemen beim Austausch von MusicXML-Dateien zwischen Sibelius und MuseScore in beide Richtungen."
+      "h": "79010bf73f28",
+      "t": "**Zuverlässigerer MusicXML-Austausch** mit MuseScore."
     },
     "rev:musescore:rep:fb[0].q[0].text": {
       "h": "ea5fb2afb8f1",
@@ -289,12 +289,12 @@
       "t": "Hacker News, 26. Februar 2022"
     },
     "rev:musescore:rep:fb[1].love": {
-      "h": "23dfe22cfbf0",
-      "t": "**Als Ergänzung zu kostenpflichtigen Programmen kann es ausreichen.** Eine Person hat kommerzielle Programme ausprobiert und ist zu MuseScore zurückgekehrt."
+      "h": "361677855b48",
+      "t": "**Eine kostenlose Alternative** zu kommerzieller Notationssoftware."
     },
     "rev:musescore:rep:fb[1].miss": {
-      "h": "e75917739d85",
-      "t": "**Das Zählen der Schläge kann eine Skizze unterbrechen.** Ein Musiker fand es schwierig, zu experimentieren und dabei jeden Takt auf die richtige Länge zu bringen."
+      "h": "69957c000c5e",
+      "t": "**Freiheit, eine Melodie zu skizzieren**, ohne jeden Takt exakt füllen zu müssen."
     },
     "rev:musescore:rep:fb[1].q[0].text": {
       "h": "82bf0b0f0525",
@@ -381,8 +381,8 @@
       "t": "Die kostenpflichtige Ultimate-Version. Sibelius ist eine Marke von Avid. Avid hat nichts mit diesem Ratgeber zu tun."
     },
     "orig:sibelius:perf.summary": {
-      "h": "abb26c6a64aa",
-      "t": "**MuseScore Studio öffnete eine lange Partitur am schnellsten. Sibelius First wechselte ihre Tonart am schnellsten.** Auf einem Mac transponierten beide sie in unter einer Sekunde und exportierten MIDI fast sofort. LilyPond mit Frescobaldi brauchte mehrere Sekunden, um die Partitur zu öffnen und zu transponieren."
+      "h": "4c68c39033a3",
+      "t": "**MuseScore Studio hat die Partitur am schnellsten geöffnet. Sibelius First war am schnellsten beim Ändern der Tonart.** Auf einem Mac transponierten beide sie und exportierten MIDI fast sofort, während LilyPond mit Frescobaldi deutlich länger zum Öffnen und Transponieren brauchte.\n\nBei einer deutlich längeren Partitur transponierte Sibelius viel schneller, während MuseScore viel schneller öffnete und einfügte."
     },
     "orig:sibelius:perf.scope": {
       "h": "b2708a5328cf",
@@ -451,10 +451,6 @@
     "rev:musescore:story:notation-and-parts.clip.alt": {
       "h": "068622363608",
       "t": "MuseScore Studio zeigt eine fiktive vierstimmige Streichpartitur, bei der das Öffnen von File und Export den Exportdialog mit Kontrollkästchen für Main score und die Stimmen öffnet und Cancel dann zur ruhenden Partitur zurückkehrt"
-    },
-    "rev:musescore:quickTake": {
-      "h": "e57d8c2e23bf",
-      "t": "Schreibe vollständige Orchesterpartituren kostenlos in **MuseScore Studio**. Plane Zeit ein, um Seitenumbrüche an Pausen selbst zu setzen."
     }
   }
 }

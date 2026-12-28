@@ -57,8 +57,8 @@
       "t": "Compositor eignet sich für alle, die einen neueren Mac haben, ein einfaches Bildbearbeitungsprogramm suchen und ihre fertigen Bilder meist teilen. Wenn Sie PSD-Dateien mit Ebenen austauschen, bleiben Sie bei Photoshop."
     },
     "rev:compositor:v.intro": {
-      "h": "5afb05a95703",
-      "t": "Eine Überschrift, die du in **Compositor** noch bearbeiten kannst, kann zu Pixeln werden, wenn du das Plakat an Photoshop sendest."
+      "h": "b5ee04383d2a",
+      "t": "**Compositor** eignet sich gut für schnelle Fotobearbeitungen auf einem Mac mit Apple Silicon. Bleibe bei Photoshop, wenn ein Kunde den Text in deiner PSD bearbeiten muss."
     },
     "rev:compositor:v.good[0]": {
       "h": "62e667f35c5d",
@@ -88,21 +88,9 @@
       "h": "1c11885b5099",
       "t": "Ein Foto eines Bergsees in Compositor, mit sichtbarer Werkzeugleiste und Ebenenbedienfeld"
     },
-    "rev:compositor:slides[0].alt": {
-      "h": "19bc19607a9e",
-      "t": "In Compositor importiertes Riviera-Reiseposter mit fünf separaten Ebenen"
-    },
-    "rev:compositor:slides[0].caption": {
-      "h": "28c782d58d63",
-      "t": "Alle fünf Ebenen bleiben getrennt."
-    },
-    "rev:compositor:slides[1].alt": {
-      "h": "ec5903d2b3a0",
-      "t": "Compositor mit der Sonne, die hinter der Riviera-Küste nach links verschoben wurde"
-    },
     "rev:compositor:perf": {
-      "h": "35d5243d7b34",
-      "t": "Auf demselben Mac **öffnete Compositor eine große Photoshop-Datei und exportierte ein PNG in voller Größe in etwa der halben Zeit, die PhotoCraft brauchte.** Auch das Speichern einer PSD-Datei mit Ebenen gelang etwa eine Drittelsekunde schneller."
+      "h": "83e45d2b5490",
+      "t": "Auf demselben Mac **öffnete Compositor eine große Photoshop-Datei und exportierte ein PNG in voller Größe deutlich schneller als PhotoCraft.** Auch das Speichern einer PSD-Datei mit Ebenen ging etwas schneller."
     },
     "rev:compositor:method[0][0]": {
       "h": "3cbe3aa032c0",
@@ -373,12 +361,12 @@
       "t": "Systemanforderungen der App prüfen"
     },
     "rev:compositor:rep:fb[0].love": {
-      "h": "e4076cf15fc9",
-      "t": "Werkzeuge für professionelle Arbeit. Mehrere Personen bewerten Photoshop deutlich besser als GIMP. Eine Person schätzt **generatives Füllen** für „alltägliche Dinge wie eine zusätzliche Reihe Ziegel an einer Wand“."
+      "h": "9c86e2ec5b35",
+      "t": "**Professionelle Bearbeitungswerkzeuge**, einschließlich Generative Fill für routinemäßige Retuschen."
     },
     "rev:compositor:rep:fb[0].miss": {
-      "h": "7bdcaeb02fb3",
-      "t": "Eine **einfachere Benutzeroberfläche** und ein niedrigerer Preis. Eine Person beschreibt „Menüs in Menüs in Menüs in Dialogfeldern“. Eine andere ist „es wirklich leid, $90/month für Photoshop, Illustrator und Acrobat hinzublättern“."
+      "h": "cd485ae24534",
+      "t": "**Einfachere Menüs und ein niedrigerer Preis.**"
     },
     "rev:compositor:rep:fb[0].q[0].text": {
       "h": "291278d3ba50",
@@ -489,16 +477,16 @@
       "t": "**Compositor öffnete eine große PSD-Datei und speicherte ein PNG früher als Photoshop** auf einem Mac. In einem anderen Mac-Test mit einer kleineren Datei war Photoshop im Vergleich mit GIMP und PhotoCraft am schnellsten."
     },
     "orig:photoshop:perf.scope": {
-      "h": "b5b2bf470a5c",
-      "t": "Drei Mac-Tests und ein Linux-Test, mit je drei Aufgaben · 26. bis 28. Dezember 2026"
+      "h": "7d2abc706ee1",
+      "t": "Zwei Mac-Tests und ein Linux-Test mit je drei Aufgaben · 26. bis 28. Dezember 2026"
     },
     "orig:photoshop:perf.method": {
       "h": "379077ebf2a4",
       "t": "Am 26. Dezember 2026 haben wir Compositor 1.9.5 (Build 91) als Mac-App und PhotoCraft 0.24.6 für das Web in Google Chrome 159.0.8154.113 auf demselben Mac mini (M4, 10 Kerne, 16 GB Arbeitsspeicher, macOS 26.6.2, 1920 × 1080 Display) ausgeführt. Beide Apps liefen offline in getrennten Sitzungen auf demselben Mac, nicht abwechselnd. Compositor 2.1.1, die Version, die für einige Funktionsprüfungen auf dieser Seite verwendet wurde, haben wir nicht gemessen. Nach dem Üben lief jede App drei gezählte Durchgänge mit einer synthetischen unkomprimierten 8192 × 6144 RGB-PSD (604 MB) mit drei deckenden 8-Bit-Rasterebenen, und für jede Aufgabe zählt die mittlere Zeit. Wir setzten das Ordnerfenster vor jedem PhotoCraft-Durchgang in denselben Ausgangszustand zurück. Das Öffnen lief von der Bestätigung der Datei in der Auswahl bis zur letzten sichtbaren Neuzeichnung der Arbeitsfläche und einem Klick auf die mittlere Ebene, um zu bestätigen, dass der Editor reagiert, einschließlich der Speicherbestätigungsabfrage von PhotoCraft. PhotoCraft erreichte 74,66, knapp unter der B-Schwelle von 75. In Compositor verblasste noch eine schwache Spur des geöffneten Dialogs, als unser Timer das Bild als bereit zählte. Seine Öffnungszeit kann bis zu etwa 53 ms zu kurz sein, und die Note von PhotoCraft könnte dann ein B sein. PNG-Export und das Speichern der mehrschichtigen PSD liefen vom Befehl bis zur letzten Dateiänderung, ohne Pfadeingabe und die fünfsekündige Stabilitätsprüfung. Wir haben jedes fertige Bild selbst geprüft, bevor wir die Zeiten öffneten, und jeden Pixel im PNG, der PSD-Vorschau und allen drei Ebenen verifiziert. Das waren einfache Bildebenen, daher sagt der Test nichts darüber aus, ob Text, Masken oder Effekte bearbeitbar bleiben. Photoshop haben wir in einem separaten Test mit GIMP und PhotoCraft gemessen, der unten gezeigt wird."
     },
     "orig:photoshop:perf.limits": {
-      "h": "b4b34fbb932b",
-      "t": "Im Test mit GIMP und PhotoCraft führte ein Skript die Aufgaben in Photoshop aus, daher fehlen in dessen Zeiten Menüs und Dialoge. Die Dateien hatten nur einfache Bildebenen."
+      "h": "a0ce20177179",
+      "t": "Die Testdateien hatten nur einfache Bildebenen."
     },
     "orig:photoshop:perf.evidence": {
       "h": "807d499e54d6",
@@ -696,9 +684,9 @@
       "h": "131851b927e3",
       "t": "Compositor 1.9.5 für Mac mit einem synthetischen Layer-Poster aus Meer- und Sandverlauf, Sonnenscheibe und WORKSHOP-Schlagzeilen-Textlayern, bei dem ein Doppelklick auf die Schlagzeile und Tippen von ATELIER das Wort auf der Zeichenfläche ändert, während der Layer-Name WORKSHOP bleibt, und Undo dann WORKSHOP wiederherstellt"
     },
-    "rev:compositor:quickTake": {
-      "h": "99034c589d6d",
-      "t": "Wähle **Compositor** für eigene Grafiken auf Apple Silicon. Behalte Photoshop für Kunden, die editierbare PSDs erwarten."
+    "rev:compositor:slides[0].alt": {
+      "h": "f525db79a677",
+      "t": "Das Riviera-Poster öffnet sich in Compositor mit fünf separaten Ebenen."
     }
   }
 }

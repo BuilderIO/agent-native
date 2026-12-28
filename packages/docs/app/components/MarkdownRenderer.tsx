@@ -19,6 +19,7 @@ import {
   localizeSiteHref,
   type DocsLocale,
 } from "./docs-locale";
+import { externalLinkProps } from "./external-links";
 import { slugifyHeading } from "./heading-slug";
 
 interface Props {
@@ -347,7 +348,11 @@ function createRenderer(locale: DocsLocale) {
     if (!isSafeUrl(token.href, "link")) return text;
     const title = token.title ? ` title="${escapeHtml(token.title)}"` : "";
     const href = localizeSiteHref(token.href, locale);
-    return `<a href="${escapeHtml(href)}"${title}>${text}</a>`;
+    const external = externalLinkProps(href);
+    const attrs = external
+      ? ` target="${external.target}" rel="${external.rel}"`
+      : "";
+    return `<a href="${escapeHtml(href)}"${title}${attrs}>${text}</a>`;
   };
 
   renderer.image = function (token: Tokens.Image) {

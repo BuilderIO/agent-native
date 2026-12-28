@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:loom:lead": {
-      "h": "9ab929b95ac3",
-      "t": "**Un long enregistrement peut épuiser la mémoire de ton navigateur pendant que Clips fabrique le MP4.** Cap exporte jusqu’à 4K gratuitement."
+      "h": "ae2d05617f72",
+      "t": "**Besoin d’envoyer un lien dès que vous arrêtez l’enregistrement ?** Si vous montez d’abord la vidéo, un fichier vidéo local vous donne plus de contrôle."
     },
     "alt:loom:quickTake": {
-      "h": "e9beeaeab918",
-      "t": "Choisis **Loom** pour enregistrer au téléphone avec des vidéos hébergées. Enregistre et peaufine en local avec **Cap**. Passe à **Agent-Native Clips** pour éviter la limite gratuite de 25 vidéos de Loom et le découpage payant."
+      "h": "5baba4a1d67b",
+      "t": "Utilisez **Loom** pour enregistrer sur votre téléphone et partager un lien hébergé.\n**Cap** permet le montage local et l'export jusqu'en 4K gratuitement.\n**Agent-Native Clips** propose un découpage gratuit, mais les longs enregistrements peuvent saturer la mémoire du navigateur."
     },
     "alt:loom:overview": {
       "h": "a8dcbf427180",
@@ -533,8 +533,8 @@
       "t": "Visibilité par défaut des enregistrements dans Clips"
     },
     "orig:loom:perf.summary": {
-      "h": "d4c09a7cd638",
-      "t": "L'outil en ligne de commande de Cap a exporté une vidéo de 20 secondes environ huit fois plus vite que Clips. Clips a produit un fichier plus petit, 6.3 MB contre 18.5 MB. Les deux applications ont pris juste moins de dix secondes pour importer une vidéo de deux minutes."
+      "h": "45cea2cbd532",
+      "t": "L'outil en ligne de commande de Cap a exporté une vidéo bien plus vite que Clips. Clips a produit un fichier plus petit. Les deux applications ont importé une vidéo à peu près aussi vite."
     },
     "orig:loom:perf.scope": {
       "h": "81174657f166",
@@ -553,8 +553,8 @@
       "t": "Médiane de quatre exports et de trois exécutions par autre tâche · Mac · 27 décembre 2026"
     },
     "cmp:loom:trial.summary": {
-      "h": "d4c09a7cd638",
-      "t": "L'outil en ligne de commande de Cap a exporté une vidéo de 20 secondes environ huit fois plus vite que Clips. Clips a produit un fichier plus petit, 6.3 MB contre 18.5 MB. Les deux applications ont pris juste moins de dix secondes pour importer une vidéo de deux minutes."
+      "h": "45cea2cbd532",
+      "t": "L'outil en ligne de commande de Cap a exporté une vidéo bien plus vite que Clips. Clips a produit un fichier plus petit. Les deux applications ont importé une vidéo à peu près aussi vite."
     },
     "cmp:loom:trial.method": {
       "h": "5b1a2c0fe43d",
@@ -573,8 +573,8 @@
       "t": "Clips a produit un fichier plus petit. Cette comparaison couvre le montage et l’exportation avec Clips et Cap. Le tableau principal compare l’enregistrement avec Clips et Loom."
     },
     "cmp:loom:add[0].summary": {
-      "h": "330c5d117adb",
-      "t": "Sur Linux, Cap a importé l'enregistrement en bien moins de la moitié du temps de Clips. Sauter dans la vidéo était plus serré. Cap a terminé huit sauts environ une seconde plus tôt, mais les temps variaient de 20 % dans Cap et de 21 % dans Clips."
+      "h": "791c9a7cce9a",
+      "t": "Sous Linux, Cap a importé l'enregistrement bien plus vite que Clips. Passer d'un endroit à l'autre de la vidéo a été plus serré : Cap a terminé un peu plus tôt, mais les temps ont beaucoup varié dans les deux applications."
     },
     "cmp:loom:add[0].method": {
       "h": "cc889737c295",
@@ -601,8 +601,8 @@
       "t": "Enregistrement en ligne · Cinq essais sur un seul Mac · 27 décembre 2026"
     },
     "cmp:loom:add[1].summary": {
-      "h": "8617c9bf7bcb",
-      "t": "En ligne, Clips a commencé l'enregistrement un peu plus tôt. Loom était plus rapide au moment de partager. L'enregistrement était prêt à être lu environ une seconde plus tôt, et sa réouverture a pris deux fois moins de temps."
+      "h": "a2d69ef1c3ab",
+      "t": "En ligne, Clips a commencé l'enregistrement un peu plus tôt. Loom était plus rapide au moment de partager : l'enregistrement était prêt à être lu et s'est rouvert plus tôt."
     },
     "cmp:loom:add[1].method": {
       "h": "8c9f80e7a629",
@@ -637,8 +637,8 @@
       "t": "Clips en local face à Loom en ligne · Trois essais sur un seul Mac · 27 décembre 2026"
     },
     "cmp:loom:add[3].summary": {
-      "h": "14b175223e11",
-      "t": "Avec Clips en local, l'enregistrement a commencé environ une seconde et demie plus tôt qu'avec Loom en ligne. Après avoir appuyé sur Stop, l'attente pour regarder l'enregistrement était moins de la moitié dans Clips."
+      "h": "5f61168cc475",
+      "t": "Avec Clips en local, l'enregistrement a commencé plus tôt qu'avec Loom en ligne, et après avoir appuyé sur Stop, l'enregistrement était prêt à être regardé bien plus tôt."
     },
     "cmp:loom:add[3].method": {
       "h": "a6d480f7b663",

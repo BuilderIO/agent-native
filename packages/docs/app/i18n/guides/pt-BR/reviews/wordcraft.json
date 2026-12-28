@@ -53,8 +53,8 @@
       "t": "O WordCraft é um processador de texto gratuito com guias, estilos e ferramentas de revisão do Word, para documentos que você escreve e edita por conta própria. Ele não executa macros do Word nem permite editar documentos ao vivo com colegas."
     },
     "rev:wordcraft:v.intro": {
-      "h": "42b0f63af8e7",
-      "t": "Confira as quebras de página antes de enviar um relatório. Tabelas longas podem adicionar páginas aos PDFs criados com a ferramenta de linha de comando do **WordCraft**."
+      "h": "4d347f9ee239",
+      "t": "O **WordCraft** oferece ferramentas conhecidas do Word de graça para escritores individuais. Mantenha o Word para macros ou para editar um documento com colegas de equipe em tempo real."
     },
     "rev:wordcraft:v.good[0]": {
       "h": "ce9bb7a76d4a",
@@ -369,12 +369,12 @@
       "t": "WordCraft no Apps & Mods"
     },
     "rev:wordcraft:rep:fb[0].love": {
-      "h": "ee97806779fa",
-      "t": "**Ver em tempo real as alterações de quem edita com você.** Uma pessoa gosta de ver cada alteração aparecer no momento em que é feita."
+      "h": "e19e4ba5bbb5",
+      "t": "**Ver as edições dos coautores** em tempo real."
     },
     "rev:wordcraft:rep:fb[0].miss": {
-      "h": "b15526addb35",
-      "t": "**Mover imagens sem ter que adivinhar.** Uma pessoa usa o Word há quase a vida inteira e ainda não sabe explicar quais são as regras."
+      "h": "423ef8091023",
+      "t": "**Mover imagens** sem bagunçar o resto da página."
     },
     "rev:wordcraft:rep:fb[0].q[0].text": {
       "h": "66d8140cc5bf",
@@ -393,12 +393,12 @@
       "t": "Hacker News, 2026"
     },
     "rev:wordcraft:rep:fb[1].love": {
-      "h": "279892f4a551",
-      "t": "**Escrever com outras pessoas.** Uma pessoa prefere os comentários e a edição em tempo real do WordCraft aos do Word."
+      "h": "ad3f25b112b8",
+      "t": "**Comentários e edição ao vivo** com outros autores."
     },
     "rev:wordcraft:rep:fb[1].miss": {
-      "h": "6563687a1252",
-      "t": "**Concluir a formatação.** Uma pessoa costuma levar documentos para outro aplicativo, como o LibreOffice, para formatá-los."
+      "h": "3c56bea8cafe",
+      "t": "**Mais controle sobre o layout final** sem precisar levar o documento para outro app."
     },
     "rev:wordcraft:rep:fb[1].q[0].text": {
       "h": "c5b81f817644",
@@ -417,12 +417,12 @@
       "t": "Hacker News, 2020"
     },
     "rev:wordcraft:rep:fb[2].love": {
-      "h": "e1bd407c87c7",
-      "t": "**Uma pessoa relata que não teve travamentos.** Ela estima que o WordCraft já tem 90% dos recursos necessários."
+      "h": "7b1c93993776",
+      "t": "**Uma ampla variedade de ferramentas de edição.** Os relatos sobre estabilidade variam."
     },
     "rev:wordcraft:rep:fb[2].miss": {
-      "h": "dd28b4c7cd6d",
-      "t": "**Menos travamentos e problemas de formatação.** O aplicativo de uma pessoa travou quando ela transformou um trecho em título. Outra não conseguiu remover o espaço depois dos parágrafos."
+      "h": "9225b4815ad5",
+      "t": "**Formatação mais confiável.** Os relatos incluem travamentos ao mudar títulos e dificuldade para ajustar o espaçamento entre parágrafos."
     },
     "rev:wordcraft:rep:fb[2].q[0].text": {
       "h": "3c068a6a74db",
@@ -541,12 +541,12 @@
       "t": "Compare alternativas gratuitas ao Microsoft Word"
     },
     "orig:word:win.alt": {
-      "h": "e34472ba8b5a",
-      "t": "Microsoft Word para Mac verificando a ortografia e a gramática em um artigo sobre café"
+      "h": "8d5cb5cf909a",
+      "t": "Microsoft Word no modo escuro exibindo anotações de uma horta comunitária e uma tabela com tarefas da primavera, equipes e prazos."
     },
     "orig:word:slides[0].alt": {
-      "h": "e34472ba8b5a",
-      "t": "Microsoft Word para Mac verificando a ortografia e a gramática em um artigo sobre café"
+      "h": "8d5cb5cf909a",
+      "t": "Microsoft Word no modo escuro exibindo anotações de uma horta comunitária e uma tabela com tarefas da primavera, equipes e prazos."
     },
     "orig:word:slides[1].alt": {
       "h": "8543bacd7bde",
@@ -716,10 +716,6 @@
       "h": "40d9ecb51e45",
       "t": "O WordCraft web 0.21.0 com um relatório fictício Winter Light Archive onde References e Table of Contents constrói uma lista de conteúdos Automatic Table 1 a partir dos títulos no topo do documento, e desfazer a remove de volta à visualização inicial"
     },
-    "rev:wordcraft:quickTake": {
-      "h": "016a3d1f4058",
-      "t": "Use o **WordCraft** para rascunhos solo. Salve antes de recarregar a edição web porque não há histórico de versões ao qual voltar."
-    },
     "rev:wordcraft:v.bad[3]": {
       "h": "234b618dbc1b",
       "t": "**Números de página podem diferir dos do Word.** Tabelas longas ampliaram um orçamento em várias páginas."
@@ -747,6 +743,10 @@
     "rev:wordcraft:story:pictures-and-tables.credit[5]": {
       "h": "cdb4ee2aea69",
       "t": "."
+    },
+    "rev:wordcraft:v.bad[4]": {
+      "h": "14c3e6848c73",
+      "t": "**Verifique uma tabela depois de colá-la em outro aplicativo.** Uma das três tabelas que recortamos do WordCraft chegou como texto sem formatação. No NoteCraft, as tabelas também incorporaram as linhas ao redor delas como linhas extras."
     }
   }
 }

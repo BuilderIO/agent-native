@@ -261,8 +261,8 @@
       "t": "StackEdit em Apps & Mods"
     },
     "rev:stackedit:rep:fb[0].love": {
-      "h": "1cbacec22f66",
-      "t": "**Uma pessoa gosta de ver a página pronta ao lado do texto no StackEdit**. Outras gostam da simplicidade de uso. Várias pessoas usam o app para matemática ou para manter as notas sincronizadas com Google Drive ou GitHub."
+      "h": "d5967e7fc523",
+      "t": "**Pré-visualização ao vivo ao lado do texto** e edição simples para matemática e notas sincronizadas."
     },
     "rev:stackedit:rep:fb[0].miss": {
       "h": "3e99bf824131",
@@ -369,12 +369,12 @@
       "t": "A nota de velocidade do StackEdit o compara com o Zettlr em um Mac. O Typora não fazia parte deste teste."
     },
     "rev:stackedit:perf": {
-      "h": "97222351252a",
-      "t": "**O Zettlr terminou as três edições em menos de meio segundo cada.** A maior diferença veio ao substituir uma palavra em 5,881 lugares. O StackEdit precisou de quase três segundos para atualizar o texto e a prévia formatada ao lado dele. Desfazer a alteração levou mais dois segundos."
+      "h": "3eb6b84cc3a5",
+      "t": "**O Zettlr concluiu as três edições quase ao mesmo tempo.** A maior diferença apareceu ao substituir uma palavra milhares de vezes, quando o StackEdit levou bem mais tempo para atualizar o texto e a visualização formatada ao lado, e para desfazer a mudança."
     },
     "rev:stackedit:perfText.summary": {
-      "h": "97222351252a",
-      "t": "**O Zettlr terminou as três edições em menos de meio segundo cada.** A maior diferença veio ao substituir uma palavra em 5,881 lugares. O StackEdit precisou de quase três segundos para atualizar o texto e a prévia formatada ao lado dele. Desfazer a alteração levou mais dois segundos."
+      "h": "3eb6b84cc3a5",
+      "t": "**O Zettlr concluiu as três edições quase ao mesmo tempo.** A maior diferença apareceu ao substituir uma palavra milhares de vezes, quando o StackEdit levou bem mais tempo para atualizar o texto e a visualização formatada ao lado, e para desfazer a mudança."
     },
     "rev:stackedit:perfText.scope": {
       "h": "431cf2d0bd13",
@@ -491,10 +491,6 @@
     "rev:stackedit:story:math-in-stackedit.clip.alt": {
       "h": "bd0e52efa895",
       "t": "O editor dividido do StackEdit onde digitar um bloco de matemática em exibição com v = lambda f no painel Markdown renderiza a equação KaTeX na prévia ao vivo, e excluir o bloco restaura a nota inicial"
-    },
-    "rev:stackedit:quickTake": {
-      "h": "22cd3e633b13",
-      "t": "Escolha o **StackEdit** para rascunhos curtos em Markdown. Imagens guardadas ao lado do seu arquivo ficam para trás na importação."
     }
   }
 }

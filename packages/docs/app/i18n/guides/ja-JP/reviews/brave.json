@@ -77,8 +77,8 @@
       "t": "**アカウントなしでもスマートフォンと同期できます。** スマートフォンにも Brave をインストールし、専用のコードでデバイスをリンクします。Brave によると、ブックマーク、パスワード、開いているタブを同期できます。"
     },
     "rev:brave:v.bad[0]": {
-      "h": "32f3f07b899d",
-      "t": "**スタートページには広告が表示されることがあります。** それが理由で Brave をやめたという人もいます。暗号資産ウォレットと報酬プログラムは、自分で有効にしない限りオフのままです。"
+      "h": "3219ab53938d",
+      "t": "**スタートページに広告が表示される場合があります。** 暗号資産ウォレットやリワードプログラムは、自分で有効にしない限りオフのままです。"
     },
     "rev:brave:v.bad[1]": {
       "h": "42646f2b0a0e",
@@ -93,12 +93,12 @@
       "t": "**タブグループでできることには限りがあります。** 名前付きのタブグループを作り、上部またはサイドバーに表示できます。プロジェクトごとに独立した場所が欲しい場合は、Zen を検討してください。"
     },
     "rev:brave:slides[0].alt": {
-      "h": "77c9ffa1c576",
-      "t": "Brave で架空の Harbor ピクニックメモページを表示しています。色付きのカードを通り過ぎて下へスクロールし、少し止まってから上へ戻ります。"
+      "h": "437b52a5484b",
+      "t": "Brave で開いた Wikivoyage のロフォーテンガイド。山並みのパノラマとレーヌの空撮写真が表示されています。"
     },
     "rev:brave:slides[0].clip.alt": {
-      "h": "77c9ffa1c576",
-      "t": "Brave で架空の Harbor ピクニックメモページを表示しています。色付きのカードを通り過ぎて下へスクロールし、少し止まってから上へ戻ります。"
+      "h": "d10c4ad11c9b",
+      "t": "Brave でロフォーテンの記事を閲覧し、ハルシュタットとマテーラを並べた分割表示へ切り替えています。"
     },
     "rev:brave:perf": {
       "h": "80b89a621d60",
@@ -109,8 +109,8 @@
       "t": "最終更新日 2026年12月。ブラウザのドキュメントとリリースノートを使って、Mac 版 Brave 1.101.67 と Google Chrome 159.0.8154.113 を比較しました。"
     },
     "rev:brave:method[1][0]": {
-      "h": "20276a40de93",
-      "t": "ブックマークの読み込みは架空の Chrome データで試しました。端末の同期と広告ブロックについての回答は Brave の情報です。Mac の Brave 1.101.68 で保護されたテスト動画を再生しましたが、Netflix は試していません。"
+      "h": "cb38e180059d",
+      "t": "プロファイル全体を移行せずに、サンプルのChromeプロファイルからブックマークをインポートしてみました。デバイス間の同期や広告ブロックに関する回答はBraveの公式情報に基づいています。また、MacのBrave 1.101.68でWidevineを有効にした状態で、保護されたテスト動画を再生しました。"
     },
     "rev:brave:method[2][0]": {
       "h": "36e091155fba",
@@ -151,10 +151,6 @@
     "rev:brave:compat.table.takeaway": {
       "h": "710aa442d03f",
       "t": "Google Account でパスワードとタブを Brave へ引き継ぐことはできません。"
-    },
-    "rev:brave:compat.table.caption": {
-      "h": "7490d038f7ea",
-      "t": "Chrome のプロフィールを移行することは試していません。"
     },
     "rev:brave:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -225,8 +221,8 @@
       "t": "Brave のスタートページには、広告が表示される場合があります。"
     },
     "rev:brave:story:can-it-block-ads-without-any-setup.b[2].img[0].alt": {
-      "h": "8d8b2c6a7a82",
-      "t": "Brave でローカルスケジュールページの上に Shields パネルを開いており、Shields が有効で、トラッカー5件、広告などがブロックされ、詳細オプションが展開されていることが示されている"
+      "h": "14a8395c5b4c",
+      "t": "NASA のページ上の Webb 宇宙望遠鏡の Cosmic Cliffs に重ねて開いた Brave Shields。4 件のトラッカーや広告などがブロックされています。"
     },
     "rev:brave:story:can-it-block-ads-without-any-setup.b[2].img[0].detail": {
       "h": "106bd5433860",
@@ -281,8 +277,8 @@
       "t": "**ブラウザ自体には広告が表示されることがあります。**スタートページの広告が理由で Brave をやめたユーザーもいます。"
     },
     "rev:brave:story:can-i-turn-off-the-crypto-and-the-sponsored-ads.b[3].img[0].alt": {
-      "h": "be21f54dcef8",
-      "t": "無地の背景と検索ボックスを備えた Brave のスタートページ。下部の統計には、ブロックしたトラッカーと広告が 0 と表示され、Rewards パネルには、開始するまでオフのままの報酬が表示されています"
+      "h": "74b79a55e9a6",
+      "t": "ブロックしたトラッカーと広告の件数を表示する Brave の新しいタブページ。"
     },
     "rev:brave:story:can-i-turn-off-the-crypto-and-the-sponsored-ads.b[3].img[0].detail": {
       "h": "d0b3b9edd263",
@@ -341,8 +337,8 @@
       "t": "Brave はどの広告をブロックしますか？"
     },
     "rev:brave:qa[2][1]": {
-      "h": "0a1caf5a5191",
-      "t": "**Brave によると、Shields は初期設定でサードパーティの広告とトラッカーをブロックします。** すべての広告が消えるわけではありません。あるユーザーはスタートページの広告を理由に Brave の利用をやめました。"
+      "h": "456480404fcd",
+      "t": "**Braveによると、Shieldsはデフォルトでサードパーティの広告やトラッカーをブロックします。** ただし、Brave自身のスタートページには広告が表示される場合があります。"
     },
     "rev:brave:qa[2][2]": {
       "h": "a9fd1524e655",
@@ -361,24 +357,24 @@
       "t": "Brave による Chrome との比較"
     },
     "rev:brave:qa[4][0]": {
-      "h": "dd6cda23fa25",
-      "t": "Netflix は使えますか？"
+      "h": "618233a7a903",
+      "t": "Braveで保護された動画を再生するにはどうすればよいですか？"
     },
     "rev:brave:qa[4][1]": {
-      "h": "5ffe79e18ec5",
-      "t": "**保護された動画を再生するにはWidevineを有効にしてください。** 保護されたクリップは再生できましたが、Netflix自体は試していません。"
+      "h": "bc625e548246",
+      "t": "**Widevineを有効にしてください。** 有効化後、保護された動画サンプルが再生されました。"
     },
     "rev:brave:qa[4][2]": {
       "h": "49309385a3e5",
       "t": "Widevine のインストール方法についての Brave の説明"
     },
     "rev:brave:rep:fb[0].love": {
-      "h": "9e6e50514c6f",
-      "t": "**あれこれ気にしなくていいところ。**"
+      "h": "69dfeb2c7e5d",
+      "t": "**追加設定なしでの広告ブロック。**"
     },
     "rev:brave:rep:fb[0].miss": {
-      "h": "dae81dbae291",
-      "t": "**広告や割り込みが少ないです。** スプラッシュ画面の広告を理由に使わなくなった人もいます。別の人は、動作が遅くなったため Firefox に乗り換えました。"
+      "h": "7c8ec8246125",
+      "t": "**スタートページの広告削減**とパフォーマンスの向上。"
     },
     "rev:brave:rep:fb[0].q[0].text": {
       "h": "897ae0565cdf",
@@ -405,8 +401,8 @@
       "t": "Hacker News、2025年"
     },
     "rev:brave:rep:fb[1].love": {
-      "h": "0cb195343ca9",
-      "t": "**サイトが問題なく使えるところを気に入る人もいます。**パスワードの同期を理由に使い続けている人もいます。"
+      "h": "4fba28da2d4f",
+      "t": "**問題なく動作するサイト**と同期が維持されるパスワード管理。"
     },
     "rev:brave:rep:fb[1].miss": {
       "h": "af47186501af",
@@ -477,8 +473,8 @@
       "t": "Chrome には Gemini、Brave には Leo があります。"
     },
     "rev:brave:note:netflix-and-other-protected-video": {
-      "h": "ea14a55d0a8d",
-      "t": "Widevine をオンにすると、Mac の Brave 1.101.68 で保護されたテスト動画が再生されました。Netflix そのものは試していません。"
+      "h": "77c45ce60a7e",
+      "t": "Widevineを有効にした後、保護された動画サンプルが再生されました。"
     },
     "rev:brave:note:sync-between-computers": {
       "h": "65b6ed1294a4",
@@ -505,8 +501,8 @@
       "t": "上部に5つのタブを表示した Google Chrome。そのうち3つは青い「Winter trip」タブグループに入っています。海岸の灯台の写真が載った、架空の「Larkhollow Journal」の記事を表示"
     },
     "orig:google-chrome:perf.summary": {
-      "h": "cbd5d6405dc1",
-      "t": "**Zen はサムネイル1ページ分を描画する速度が Chrome や Brave の3倍以上でした**。長いマニュアルと大きな表も最初に処理を終えました。Chrome と Brave は評価が異なるものの、3つの項目ではほぼ同じ結果でした。"
+      "h": "a1947ce5c235",
+      "t": "**Firefox と Zen は 3 つの作業すべてを Chrome と Brave より早く終え、サムネイルのページの描画もはるかに早かったです。** Chrome と Brave は 3 つの作業すべてで僅差でした。"
     },
     "orig:google-chrome:perf.scope": {
       "h": "57778abae4c2",
@@ -585,8 +581,8 @@
       "t": "Hacker News, 2025"
     },
     "rev:brave:story:can-i-put-my-tabs-down-the-side.clip.alt": {
-      "h": "abad0ef979fa",
-      "t": "ローカルの Harbor picnic notes ページで横タブを表示する Brave 1.101.68 で、Vertical Tabs をオンにするとサイドバーに Studio schedule と Reading list のタブが表示され、オフに戻すと横タブに戻ります"
+      "h": "77bc36bb29a1",
+      "t": "Brave の垂直タブに4つの場所が開いており、ワンクリックで切り替えられます。"
     },
     "rev:brave:story:can-i-bring-everything-from-chrome.b[3].img[0].alt": {
       "h": "1fe94c6ac4aa",
@@ -595,10 +591,6 @@
     "rev:brave:story:can-i-bring-everything-from-chrome.b[3].img[0].detail": {
       "h": "64759ebf5596",
       "t": "インポートオプション"
-    },
-    "rev:brave:quickTake": {
-      "h": "5553f135ff1f",
-      "t": "広告ブロック機能を内蔵したブラウザなら **Brave** が便利です。Google アカウントで端末を同期したいなら Chrome を使い続けましょう。"
     }
   }
 }

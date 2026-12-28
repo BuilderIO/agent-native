@@ -5,8 +5,8 @@
       "t": "**NextcloudにはDropbox式の共有リンクにサーバーが必要です。** Syncthingは中央サーバーなしでコンピューター上にコピーを保持します。"
     },
     "alt:dropbox:quickTake": {
-      "h": "d0a0fef6ca17",
-      "t": "**Google Drive**は誰でも開けるリンク用。**Nextcloud**は自分のサーバーからの共有用。**Syncthing**は自分のパソコン同士のプライベート同期用。"
+      "h": "35130784148f",
+      "t": "誰でも開けるリンクで共有するなら**Google Drive**。\n自社サーバーから共有するなら**Nextcloud**。\n自分のパソコン間でプライベート同期するなら**Syncthing**。"
     },
     "alt:dropbox:overview": {
       "h": "b6464aff823a",
@@ -873,8 +873,8 @@
       "t": "各作業5回の中央値 · Mac · 2026年12月28日"
     },
     "cmp:dropbox:add[0].summary": {
-      "h": "ccd877b84169",
-      "t": "**2台のMac間で400個の小さなファイルを最も速く移せたのはSyncthingでした。**Nextcloudは約2倍、Dropboxは4倍以上の時間がかかりました。256 MiBのファイルは、3つともおおむね同じくらいの時間で届きました。8 MiBの変更では、DropboxとSyncthingの時間はNextcloudの約半分でした。"
+      "h": "934166ec890f",
+      "t": "**2 台の Mac の間で多数の小さなファイルを移動するのは、Syncthing が Nextcloud より速く、Dropbox は大きく遅れました。** 大きなファイルの到着時間は 3 つともおおむね同程度でした。ファイルの編集では、Dropbox と Syncthing は Nextcloud よりはるかに速かったです。"
     },
     "cmp:dropbox:add[0].method": {
       "h": "3da45e6b3c98",

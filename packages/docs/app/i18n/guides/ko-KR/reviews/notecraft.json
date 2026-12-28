@@ -57,8 +57,8 @@
       "t": "NoteCraft 데스크톱 앱은 일반 폴더에 노트를 저장합니다. OneNote 노트북 5개를 옮겨 보고 그림, 손글씨, 페이지 날짜가 어떻게 되는지 확인했습니다."
     },
     "rev:notecraft:v.intro": {
-      "h": "bbf3ac08ef80",
-      "t": "잘못된 줄의 강조 표시는 노트의 뜻을 바꿀 수 있습니다. **NoteCraft의 별도 가져오기 도구**를 사용한 뒤 펜 자국을 확인하세요."
+      "h": "416b308123db",
+      "t": "**NoteCraft**는 컴퓨터의 폴더에 자유로운 형식의 전자 필기장을 제공합니다. 다른 사람과 함께 편집하는 전자 필기장이라면 OneNote를 유지하세요."
     },
     "rev:notecraft:v.good[0]": {
       "h": "140d3c723461",
@@ -357,8 +357,8 @@
       "t": "Homebrew에서는 저희가 확인한 12개월 각각에 Mac용 OneNote의 새 버전이 나열되어 있습니다."
     },
     "rev:notecraft:perf": {
-      "h": "29a97bb1ce11",
-      "t": "**NoteCraft는 176,000단어짜리 메모를 약 5분의 1초에 붙여넣었습니다.** OneNote는 3초 조금 넘게 필요했습니다. 메모 전체를 잘라내고 자르기를 되돌리는 것도 NoteCraft에서는 5분의 1초 이하가 걸렸습니다. OneNote에서는 각각 약 1.5초가 걸렸습니다.\n\n**NoteCraft는 메모 전체를 거의 즉시 열었습니다. AFFiNE에서는 대기가 거의 18초였습니다.** 이 176,000단어 예제보다 일상적인 메모에서는 격차가 더 작을 수 있습니다. NoteCraft에서 표 텍스트를 유지하려면 HTML을 선택하세요. 저장된 메모는 완전했지만, 일반 텍스트 내보내기는 표의 단어 1,332개를 모두 잃었습니다. 여기서 내보내기 시간은 HTML에 대한 것입니다."
+      "h": "29cb35219ebb",
+      "t": "**NoteCraft는 노트 전체를 AFFiNE보다 훨씬 빨리 열었습니다.** 일상적인 노트에서는 이 176,000단어 예시보다 차이가 작을 수 있습니다. 표 안의 텍스트를 NoteCraft에 유지하려면 HTML을 선택하세요. 저장된 노트는 완전했지만, 일반 텍스트 내보내기에서는 표 안의 1,332개 단어가 모두 사라졌습니다. 여기 있는 내보내기 시간은 HTML 기준입니다."
     },
     "rev:notecraft:method[7][0]": {
       "h": "ae8e694cd403",
@@ -381,16 +381,8 @@
       "t": "가상의 다섯 페이지 노트북이 열린 NoteCraft Desktop 0.0.42에서 Search all pages에 Aurora를 입력하면 페이지 옆에 결과 드롭다운이 열리고 다섯 개 일치 중 일치하는 closing-notes 스니펫이 강조 표시되며, 검색을 지우면 열린 페이지로 돌아갑니다"
     },
     "rev:notecraft:story:searching-in-notecraft.img[1].alt": {
-      "h": "03f599ab0018",
-      "t": "QUERCUS가 입력된 NoteCraft 0.0.44 검색 상자에서 Bench Notebook > General 아래에 일치하는 노트 Bench Scan 하나만 표시되고 스니펫 quercus 1 1이 보입니다"
-    },
-    "rev:notecraft:story:searching-in-notecraft.img[1].detail": {
-      "h": "3c8b445822ff",
-      "t": "인쇄 텍스트 검색 결과"
-    },
-    "rev:notecraft:quickTake": {
-      "h": "bf5e2c16bdff",
-      "t": "개인 노트는 데스크톱 폴더에 두는 **NoteCraft**를 선택하세요. 공유 노트는 다른 곳에 보관하세요."
+      "h": "304d8eb5e07c",
+      "t": "QUERCUS가 입력된 NoteCraft 검색창으로, Bench Notebook > General 아래에 스니펫 quercus 1 1이 포함된 단일 일치 메모 Bench Scan이 표시됨"
     },
     "rev:notecraft:v.bad[4]": {
       "h": "056e50b9d2f0",

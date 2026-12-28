@@ -14,7 +14,7 @@ export const gmailAlternatives: AlternativesGuide = {
   ],
   lead: "**Thunderbird lets you read Gmail offline across accounts.** It runs on Android, but you’ll need another app on iPhone.",
   quickTake:
-    "**Thunderbird** keeps offline desktop Gmail across accounts, free. **Agent-Native Mail** gives a lighter web inbox on the same Gmail. **Gmail** still fits if its tabs and phone apps work.",
+    "**Thunderbird** keeps offline desktop Gmail across accounts, free.\n**Agent-Native Mail** gives a lighter web inbox on the same Gmail.\n**Gmail** still fits if its tabs and phone apps work.",
   overview:
     "Thunderbird is a free desktop app that connects to your Gmail account, works offline and brings several accounts together. Agent-Native Mail is the lighter web option, and it is still in alpha.\n\nIf you rely on Gmail’s phone apps, there’s less reason to leave.",
   original: {

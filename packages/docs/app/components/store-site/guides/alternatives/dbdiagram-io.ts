@@ -4,9 +4,9 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const dbdiagramIoAlternatives: AlternativesGuide = {
   slug: "dbdiagram-io",
-  lead: "**Rename a column in drawDB and an index can still point to the old name**, even after you save.",
+  lead: "**Starting with a sketch or an existing database?** One calls for easy design changes, the other for an import you can trust.",
   quickTake:
-    "**dbdiagram.io** for small teams, VS Code, and publishing. **drawDB** for new designs you type in DBML and export to SQL for free. **ChartDB** for SQL in, SQL out workflows.",
+    "Use **drawDB** for new DBML designs and free SQL export.\nPick **ChartDB** to start from SQL or a live database.\nChoose **dbdiagram.io** to publish diagrams or work in VS Code.",
   overview:
     "ChartDB can start from SQL or a live database and write SQL without an account. For teams editing the same diagram, a dbdiagram.io Personal Pro subscriber can invite up to four free editors.",
   compatibility: {

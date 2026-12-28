@@ -9,8 +9,8 @@
       "t": "Revisado en diciembre de 2026 · Alpha"
     },
     "rev:figcraft:intro": {
-      "h": "139f8388c29a",
-      "t": "Su equipo cambia el color de un botón que se usa en una docena de diseños. **¿Se actualizarán todas las copias**, incluso en otro archivo?"
+      "h": "89ba8a1a89f7",
+      "t": "FigCraft te permite diseñar pantallas y enlazarlas en un prototipo sin conexión. Necesitarás Figma para editar en equipo en tiempo real."
     },
     "rev:figcraft:choice": {
       "h": "49a6d049000b",
@@ -57,8 +57,8 @@
       "t": "FigCraft es una aplicación de diseño gratuita y de código abierto que funciona sin conexión. Incluye herramientas de dibujo, prototipos y entrega a desarrolladores, pero al importar un archivo de Figma se pueden perder notas y rellenos de patrón."
     },
     "rev:figcraft:v.intro": {
-      "h": "45df225a7a34",
-      "t": "Prueba una copia antes de llevar un proyecto de Figma sin conexión. Los archivos complejos pueden hacer fallar a **FigCraft** durante la importación."
+      "h": "4a9c71c4eada",
+      "t": "**FigCraft** funciona mejor para diseños que empiezas tú mismo. Prueba primero con una copia de un proyecto de Figma existente, ya que los archivos complejos pueden cerrarse de forma inesperada al importar."
     },
     "rev:figcraft:v.good[0]": {
       "h": "1ca5f18d4161",
@@ -84,41 +84,9 @@
       "h": "ec6d063601b2",
       "t": "**Los complementos de Figma no funcionarán.** FigCraft solo tiene un pequeño sistema propio de complementos."
     },
-    "rev:figcraft:slides[0].alt": {
-      "h": "02ce8ded400f",
-      "t": "Una página de viajes en FigCraft con una tarjeta de título y seis tarjetas de viaje. La página se estrecha, las tarjetas se reorganizan en menos columnas y, después, la página vuelve a ensancharse."
-    },
-    "rev:figcraft:slides[0].clip.alt": {
-      "h": "02ce8ded400f",
-      "t": "Una página de viajes en FigCraft con una tarjeta de título y seis tarjetas de viaje. La página se estrecha, las tarjetas se reorganizan en menos columnas y, después, la página vuelve a ensancharse."
-    },
-    "rev:figcraft:slides[1].alt": {
-      "h": "8da06631b857",
-      "t": "Un enlace de prototipo conecta dos marcos en blanco en FigCraft."
-    },
-    "rev:figcraft:slides[1].clip.alt": {
-      "h": "8da06631b857",
-      "t": "Un enlace de prototipo conecta dos marcos en blanco en FigCraft."
-    },
-    "rev:figcraft:slides[2].alt": {
-      "h": "2ee0c68984a5",
-      "t": "Pantalla de una app de café en la vista para desarrolladores de FigCraft, con el tamaño, la posición, el radio de las esquinas, el color y el CSS del botón seleccionado en el panel derecho"
-    },
-    "rev:figcraft:slides[3].alt": {
-      "h": "d2cd4e4e2472",
-      "t": "La pantalla del producto, Pot of House Filter, abierta en el reproductor de prototipos de FigCraft"
-    },
-    "rev:figcraft:slides[4].alt": {
-      "h": "7a6a036a9def",
-      "t": "Un rectángulo en FigCraft pasa de tener esquinas rectas a redondeadas y vuelve a tenerlas rectas al cambiar el radio de las esquinas."
-    },
-    "rev:figcraft:slides[4].clip.alt": {
-      "h": "7a6a036a9def",
-      "t": "Un rectángulo en FigCraft pasa de tener esquinas rectas a redondeadas y vuelve a tenerlas rectas al cambiar el radio de las esquinas."
-    },
     "rev:figcraft:perf": {
-      "h": "f087c9184a9f",
-      "t": "**FigCraft se mantuvo rápido en las tres tareas.** Duplicar unos cientos de formas le llevó a OpenPencil unos doce segundos, y Agent-Native Design (que es nuestro) fue el que más se detuvo al pegar un dibujo grande.\n\nExportar una imagen se sintió rápido en los tres, aunque Design tardó alrededor de un segundo."
+      "h": "7283a8976deb",
+      "t": "**FigCraft se mantuvo rápido en las tres tareas.** OpenPencil fue lento al duplicar muchas formas, y Agent-Native Design (que es nuestro) se quedó más tiempo congelado al pegar un dibujo grande.\n\nExportar una imagen se sintió rápido en los tres, aunque Design fue más lento."
     },
     "rev:figcraft:method[0][0]": {
       "h": "b075618d4baa",
@@ -209,8 +177,8 @@
       "t": "vista en Figma"
     },
     "rev:figcraft:story:back-in-figma.b[2].t[0]": {
-      "h": "5846901dce6d",
-      "t": "Si ya ha hecho el trabajo en FigCraft, envíe una imagen de la pantalla original junto con el archivo editable para que quien lo reciba pueda ver qué ha cambiado."
+      "h": "5c4db8651750",
+      "t": "Figma abrió un archivo .fig creado a partir del propio ejemplo de aplicación de senderismo de FigCraft. Se conservaron su página, las tres pantallas, las fotos, los componentes vinculados, el diseño automático, las variables de color y el texto seleccionable. Faltaba una anotación para desarrolladores. FigCraft avisó de que había omitido algo sin decir qué. Cuando FigCraft volvió a abrir su propia exportación, mostró 205 capas y conservó los 14 vínculos de componentes. No comprobamos las fuentes ni contamos las capas en Figma. Esta prueba no cubrió la importación de un archivo original de Figma.\n\nSi ya ha hecho el trabajo en FigCraft, envíe una imagen de la pantalla original junto con el archivo editable para que quien lo reciba pueda ver qué ha cambiado."
     },
     "rev:figcraft:story:trip-card-layout.heading": {
       "h": "fcbc9fa2770c",
@@ -220,73 +188,33 @@
       "h": "dbb8e79acb58",
       "t": "**FigCraft puede reorganizar una cuadrícula al cambiar el tamaño de la página.** Con el ajuste de texto activado, los dos primeros viajes pasan debajo del título cuando el diseño cambia de cuatro columnas a dos."
     },
-    "rev:figcraft:story:trip-card-layout.clip.alt": {
-      "h": "02ce8ded400f",
-      "t": "Una página de viajes en FigCraft con una tarjeta de título y seis tarjetas de viajes. La página se estrecha y las tarjetas se reorganizan en menos columnas; después, la página vuelve a ensancharse."
-    },
     "rev:figcraft:story:change-every-button.heading": {
       "h": "49eaa7fd47d4",
       "t": "¿Puede actualizar un botón en todos los sitios donde aparece?"
     },
     "rev:figcraft:story:change-every-button.b[0].t[0]": {
-      "h": "65c1681bbb73",
-      "t": "**Una sola edición del botón actualizó las cuatro tarjetas de producto.** No hubo que volver a colorear cada copia por separado."
+      "h": "c8e9544df599",
+      "t": "**Cambia el color del botón principal y las copias vinculadas se actualizan juntas.**"
     },
     "rev:figcraft:story:change-every-button.b[1].t[0]": {
       "h": "7d92cff03ded",
       "t": "FigCraft mantiene esas copias sincronizadas solo dentro de un archivo. Las bibliotecas de equipo de Figma te permiten publicar el cambio en otros archivos."
-    },
-    "rev:figcraft:story:change-every-button.b[2].img[0].alt": {
-      "h": "e6c6596ce800",
-      "t": "Cuatro productos en FigCraft, cada uno con un botón blanco «Add to bag», y el botón principal seleccionado debajo"
-    },
-    "rev:figcraft:story:change-every-button.b[2].img[0].detail": {
-      "h": "053f8cfe2a5f",
-      "t": "FigCraft"
-    },
-    "rev:figcraft:story:change-every-button.b[2].img[1].alt": {
-      "h": "eb8d289f553c",
-      "t": "Los mismos cuatro productos después de que el botón principal se vuelve naranja; los cuatro botones «Add to bag» también son naranjas"
-    },
-    "rev:figcraft:story:change-every-button.b[2].img[1].detail": {
-      "h": "053f8cfe2a5f",
-      "t": "FigCraft"
     },
     "rev:figcraft:story:developer-handoff.heading": {
       "h": "4b29f2a551a9",
       "t": "¿Qué puedes entregar a un desarrollador?"
     },
     "rev:figcraft:story:developer-handoff.b[0].t[0]": {
-      "h": "e353359991a2",
-      "t": "**Quien abra el archivo de FigCraft para desarrollarlo puede copiar el CSS directamente del diseño.** Para el botón de pedido de la app de café, el panel muestra el tamaño exacto, el radio de las esquinas y el color de fondo."
+      "h": "b634a02b1643",
+      "t": "**Selecciona una capa en FigCraft para ver su tamaño y copiar su CSS.**"
     },
-    "rev:figcraft:story:developer-handoff.b[1].t[0]": {
+    "rev:figcraft:story:developer-handoff.b[2].t[0]": {
       "h": "4a212e5d1ca3",
       "t": "El modo Dev de Figma muestra las medidas y el código junto al diseño para los compañeros con una licencia Dev o Full. FigCraft es gratis, pero su exportación a Figma omite las medidas y las notas para desarrolladores, así que tendrá que enviarlas aparte."
     },
-    "rev:figcraft:story:developer-handoff.b[2].t[0]": {
+    "rev:figcraft:story:developer-handoff.b[3].t[0]": {
       "h": "39242f35f1f9",
       "t": "**Ambas admiten MCP, que permite a un asistente de programación con IA leer un diseño.** El servidor de Figma puede conectar los diseños con componentes de su base de código mediante Code Connect."
-    },
-    "rev:figcraft:story:developer-handoff.b[3].t[0]": {
-      "h": "3293d4be8042",
-      "t": "FigCraft necesita una configuración de MCP aparte para inspeccionar capas y hacer capturas de pantalla."
-    },
-    "rev:figcraft:story:developer-handoff.b[4].img[0].alt": {
-      "h": "d633249deb5b",
-      "t": "Botón Add to order de la app de café seleccionado en FigCraft, con un tamaño de 220 × 48 píxeles."
-    },
-    "rev:figcraft:story:developer-handoff.b[4].img[0].detail": {
-      "h": "c82c8f460fdd",
-      "t": "Botón seleccionado"
-    },
-    "rev:figcraft:story:developer-handoff.b[4].img[1].alt": {
-      "h": "28168c36487c",
-      "t": "El CSS de FigCraft muestra el mismo tamaño de 220 × 48, un radio de las esquinas de 24 píxeles y el color de fondo #B5652B."
-    },
-    "rev:figcraft:story:developer-handoff.b[4].img[1].detail": {
-      "h": "575910622bd9",
-      "t": "CSS del botón"
     },
     "rev:figcraft:story:clickable-prototype.heading": {
       "h": "356a369d6429",
@@ -299,14 +227,6 @@
     "rev:figcraft:story:clickable-prototype.b[1].t[0]": {
       "h": "ce4c15f2f85d",
       "t": "Es una opción más floja para un prototipo que envías a otra persona. Quédate con Figma si un cliente necesita abrir superposiciones o desplazarse dentro de una parte de la pantalla. FigCraft 0.21.0 les permite desplazar una pantalla alta completa en la exportación web."
-    },
-    "rev:figcraft:story:clickable-prototype.b[2].img[0].alt": {
-      "h": "95a2a1fef4e8",
-      "t": "Tres pantallas de una app de café en FigCraft, con flechas desde el botón «Order» hasta la pantalla del artículo y desde «Add to order» hasta el carrito"
-    },
-    "rev:figcraft:story:clickable-prototype.b[2].img[0].detail": {
-      "h": "053f8cfe2a5f",
-      "t": "FigCraft"
     },
     "rev:figcraft:qa[0][0]": {
       "h": "36fc78355bbf",
@@ -481,8 +401,8 @@
       "t": "para equipos que quieren un servidor de diseño de código abierto y prototipos"
     },
     "orig:figma:perf.summary": {
-      "h": "f087c9184a9f",
-      "t": "**FigCraft se mantuvo rápido en las tres tareas.** Duplicar unos cientos de formas le llevó a OpenPencil unos doce segundos, y Agent-Native Design (que es nuestro) fue el que más se detuvo al pegar un dibujo grande.\n\nExportar una imagen se sintió rápido en los tres, aunque Design tardó alrededor de un segundo."
+      "h": "7283a8976deb",
+      "t": "**FigCraft se mantuvo rápido en las tres tareas.** OpenPencil fue lento al duplicar muchas formas, y Agent-Native Design (que es nuestro) se quedó más tiempo congelado al pegar un dibujo grande.\n\nExportar una imagen se sintió rápido en los tres, aunque Design fue más lento."
     },
     "orig:figma:perf.scope": {
       "h": "99ae484e6bae",
@@ -528,10 +448,6 @@
       "h": "8bdfbd742036",
       "t": "GitHub, 2026"
     },
-    "rev:figcraft:quickTake": {
-      "h": "35626aa53499",
-      "t": "La alfa de **FigCraft** te permite enlazar pantallas en un prototipo. Sin colaboración en vivo, acuerden quién guarda el archivo más reciente."
-    },
     "rev:figcraft:method[4][0]": {
       "h": "14aac4ad2678",
       "t": "En la aplicación web pública de FigCraft, dos navegadores pudieron editar juntos con un código sin caducidad. No pudimos confirmar la reutilización de una biblioteca publicada en otro archivo. La edición de Agent-Native bloquea ese servidor."
@@ -567,6 +483,58 @@
     "rev:figcraft:method[6][2]": {
       "h": "83cda36670ac",
       "t": ". No los hemos probado."
+    },
+    "rev:figcraft:slides[0].alt": {
+      "h": "ec3d0e672baf",
+      "t": "Editando la pantalla de una app de senderismo en FigCraft con una foto de ruta y un botón Start hike."
+    },
+    "rev:figcraft:slides[0].clip.alt": {
+      "h": "ec3d0e672baf",
+      "t": "Editando la pantalla de una app de senderismo en FigCraft con una foto de ruta y un botón Start hike."
+    },
+    "rev:figcraft:slides[1].alt": {
+      "h": "0219ba218837",
+      "t": "Ajustando el diseño de las tarjetas de rutas de una app de senderismo en FigCraft."
+    },
+    "rev:figcraft:slides[1].clip.alt": {
+      "h": "0219ba218837",
+      "t": "Ajustando el diseño de las tarjetas de rutas de una app de senderismo en FigCraft."
+    },
+    "rev:figcraft:slides[2].alt": {
+      "h": "f79485ffdcb7",
+      "t": "Cambiando el radio de las esquinas de una tarjeta de ruta en FigCraft."
+    },
+    "rev:figcraft:slides[2].clip.alt": {
+      "h": "f79485ffdcb7",
+      "t": "Cambiando el radio de las esquinas de una tarjeta de ruta en FigCraft."
+    },
+    "rev:figcraft:story:change-every-button.clip.alt": {
+      "h": "2dd50fdbd4af",
+      "t": "Cambiar el color del botón principal actualiza sus copias vinculadas en la app de senderismo."
+    },
+    "rev:figcraft:story:clickable-prototype.clip.alt": {
+      "h": "ecefa01ef542",
+      "t": "Reproduciendo el prototipo de la app de senderismo en FigCraft."
+    },
+    "rev:figcraft:story:developer-handoff.b[4].t[0]": {
+      "h": "3293d4be8042",
+      "t": "FigCraft necesita una configuración de MCP aparte para inspeccionar capas y hacer capturas de pantalla."
+    },
+    "rev:figcraft:story:developer-handoff.b[1].img[0].alt": {
+      "h": "407f26ccb911",
+      "t": "El botón Start hike seleccionado en la app de senderismo."
+    },
+    "rev:figcraft:story:developer-handoff.b[1].img[0].detail": {
+      "h": "053f8cfe2a5f",
+      "t": "FigCraft"
+    },
+    "rev:figcraft:story:developer-handoff.b[1].img[1].alt": {
+      "h": "5a3e3437518a",
+      "t": "El botón Start hike mide 353 píxeles de ancho y 52 de alto, con esquinas de 16 píxeles."
+    },
+    "rev:figcraft:story:developer-handoff.b[1].img[1].detail": {
+      "h": "053f8cfe2a5f",
+      "t": "FigCraft"
     }
   }
 }

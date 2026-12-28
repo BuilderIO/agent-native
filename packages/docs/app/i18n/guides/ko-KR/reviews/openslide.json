@@ -45,16 +45,16 @@
       "t": "**Agent-Native 버전을 선택하세요.** 샘플 덱에서 시작해 직접 수정할 수 있습니다. **터미널 버전을 선택하세요.** Claude Code나 Codex가 첫 초안을 작성하게 할 수 있습니다.\n\n대부분의 작업이 PPTX 파일에서 시작된다면 PowerPoint를 유지하세요. 클라이언트가 차트 숫자를 업데이트해야 한다면 PowerPoint에서 만드세요. 내보낸 차트는 그림이었습니다."
     },
     "rev:openslide:feedback": {
-      "h": "1f01e93ea599",
-      "t": "Open Slide의 등급은 기능, 호환성, 성능, 개발, 사용자 피드백을 다룹니다. 기능 등급은 한계가 있거나 mod가 필요한 작업에 부분 점수를 줍니다. 슬라이드 건너뛰기와 핸드아웃 인쇄용 mod는 Agent-Native 버전에서 작동합니다. Open Slide 2.6.0 소스 코드에서는 PowerPoint 가져오기를 찾지 못했습니다. Agent-Native 버전에서 PowerPoint 파일 하나를 가져오려고 시도했습니다. 또한 Agent-Native 버전의 로컬 빌드에서 자체 샘플 슬라이드에 댓글을 고정했습니다. 해당 버전에 관한 나머지 세부 사항은 소스 코드에서 가져왔습니다. 나머지 기능은 제작자의 문서와 Open Slide 코드로 확인했습니다. Claude Code는 CLI 2.0.1로 Open Slide 2.6.0이 설치한 슬라이드 작성 가이드를 따랐습니다. 내보낸 PowerPoint 파일은 슬라이드 3개 테스트와 별도로 검사했습니다. 내장 에이전트 패널은 사용하지 않았습니다. 개발 등급에서는 최근 12개 전체 달 중 날짜가 있는 릴리스가 있었던 달의 수를 셉니다. 신규 앱의 경우 출시 후 첫 전체 달부터 시작합니다. 인용문은 문제가 생겼을 때 사람들이 찾는 Open Slide 공개 이슈 목록에서 가져온 것이며 등급에 영향을 주지 않습니다."
+      "h": "aa33648413ab",
+      "t": "Open Slide의 등급은 기능, 호환성, 성능, 개발, 사용자 피드백을 다룹니다. 기능 등급은 한계가 있거나 mod가 필요한 작업에 부분 점수를 줍니다. 슬라이드 건너뛰기와 핸드아웃 인쇄용 mod는 Agent-Native 버전에서 작동합니다. Open Slide 2.6.0 소스 코드에서는 PowerPoint 가져오기를 찾지 못했습니다. Agent-Native 버전에서 PowerPoint 파일 하나를 가져오려고 시도했습니다. 또한 Agent-Native 버전의 로컬 빌드에서 자체 샘플 슬라이드에 댓글을 고정했습니다. 해당 버전에 관한 나머지 세부 사항은 소스 코드에서 가져왔습니다. 나머지 기능은 제작자의 문서와 Open Slide 코드로 확인했습니다. Claude Code는 CLI 2.0.1로 Open Slide 2.6.0이 설치한 슬라이드 작성 가이드를 따랐습니다. 내보낸 PowerPoint 파일은 슬라이드 3개 테스트와 별도로 검사했습니다. 내장 에이전트 패널은 사용하지 않았습니다. 인용문은 문제가 생겼을 때 사람들이 찾는 Open Slide 공개 이슈 목록에서 가져온 것이며 등급에 영향을 주지 않습니다."
     },
     "rev:openslide:desc": {
       "h": "6b440dc88cfa",
       "t": "Open Slide는 Agent-Native에서 직접 만들거나 터미널에서 Claude Code 및 Codex를 사용해 새 와이드스크린 프레젠테이션을 만듭니다. 기존 PowerPoint(.pptx) 파일은 가져올 수 없습니다."
     },
     "rev:openslide:v.intro": {
-      "h": "6efc2ba4fa98",
-      "t": "**Open Slide**으로 만든 덱은 발표 준비가 됐지만 PowerPoint에서 업데이트하기 어려울 수 있으며, 특히 차트가 그렇습니다."
+      "h": "c76623f801e5",
+      "t": "**Open Slide**를 사용하면 직접 또는 코딩 에이전트를 통해 새 프레젠테이션을 만들 수 있습니다. 기존 PowerPoint 프레젠테이션 파일은 열 수 없습니다."
     },
     "rev:openslide:v.good[0]": {
       "h": "776978049b7c",
@@ -293,8 +293,8 @@
       "t": "Slidev"
     },
     "rev:openslide:rep:fb[0].love": {
-      "h": "bcd3c91d6236",
-      "t": "한 사용자는 표를 수정하기 어렵다고 했지만 **내보낸 슬라이드의 모양**은 마음에 들어 해요."
+      "h": "eb170c0a9b5b",
+      "t": "**내보낸 슬라이드의 완성도.**"
     },
     "rev:openslide:rep:fb[0].miss": {
       "h": "f0aaa3e7553f",
@@ -441,12 +441,8 @@
       "t": "Open Slide가 내보낸 덱을 PowerPoint에서 열고 SCIENCE 텍스트 상자를 선택해 편집하는 모습"
     },
     "rev:openslide:perf": {
-      "h": "4b5740128a43",
-      "t": "**465장 프레젠테이션의 PDF를 가장 먼저 만든 앱은 PowerPoint였습니다.** PowerPoint는 몇 초, Open Slide는 약 9초, DeckCraft 웹 버전은 거의 4분이 걸렸습니다. PowerPoint 파일 저장은 DeckCraft가 PowerPoint보다 조금 빨랐고, 프레젠테이션은 PowerPoint가 가장 먼저 열었습니다. 이후 DeckCraft의 PDF 내보내기는 약 두 배 빨라졌습니다."
-    },
-    "rev:openslide:quickTake": {
-      "h": "24e4e6711523",
-      "t": "**Open Slide**에서 덱을 손으로 만들거나 터미널에서 코딩 에이전트에게 초안을 맡기세요."
+      "h": "0b40a68f8af0",
+      "t": "**아주 긴 덱의 PDF를 가장 빨리 만든 것은 PowerPoint였으며, Open Slide보다도 빨랐습니다.** DeckCraft 웹 버전은 크게 뒤처졌습니다. PowerPoint 파일 저장은 DeckCraft가 PowerPoint보다 약간 빨랐고, 덱을 먼저 연 것은 PowerPoint였습니다. 이후 DeckCraft의 PDF 내보내기 속도는 빨라졌습니다."
     },
     "rev:openslide:qa[6][0]": {
       "h": "10661b8e3939",

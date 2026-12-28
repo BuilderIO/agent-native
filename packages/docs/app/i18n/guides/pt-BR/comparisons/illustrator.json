@@ -5,8 +5,8 @@
       "t": "Você encontra um erro de digitação em um arquivo do Illustrator. **Ainda dá para corrigir se as letras viraram formas?**"
     },
     "alt:illustrator:quickTake": {
-      "h": "ce17ea166f3a",
-      "t": "Escolha o **VectorCraft** para um logotipo que você vai entregar em PDF, o **Inkscape** para um projeto SVG de várias páginas e o **SVG-Edit** para um reparo rápido de ícone. Mantenha o **Illustrator** para entregas .ai editáveis."
+      "h": "832151428cb6",
+      "t": "Escolha o **VectorCraft** para um logotipo que você vai entregar em PDF.\nUse o **Inkscape** para um projeto SVG de várias páginas.\nExperimente o **SVG-Edit** para um reparo rápido de ícone.\nMantenha o **Illustrator** para entregas editáveis em .ai."
     },
     "alt:illustrator:overview": {
       "h": "571a445493c8",
@@ -437,8 +437,8 @@
       "t": "Compare todas as alternativas gratuitas ao Illustrator"
     },
     "orig:illustrator:perf.summary": {
-      "h": "79c1b093e979",
-      "t": "**O Illustrator e o VectorCraft abriram um mapa detalhado em aproximadamente o mesmo ritmo**, com o SVG-Edit cerca de um segundo atrás. Em um logotipo simples, você pode notar menos diferença.\n\n**Salvar como SVG foi rápido nos três**, com uma pequena vantagem para o VectorCraft."
+      "h": "c9d476e9fc41",
+      "t": "**O Illustrator e o VectorCraft abriram um mapa detalhado em ritmo parecido**, com o SVG-Edit um pouco atrás. Em um logotipo simples, você pode notar menos diferença.\n\n**Salvar como SVG pareceu rápido nos três**, com o VectorCraft um pouco à frente."
     },
     "orig:illustrator:perf.scope": {
       "h": "e54cb4173b8e",
@@ -585,8 +585,8 @@
       "t": "**Ele lida com o desenho ocasional** sem complicação."
     },
     "cmp:illustrator:fb[2].miss": {
-      "h": "5fabaf84697a",
-      "t": "**Controles mais fáceis de usar.** Uma pessoa também sentiu falta de ferramentas para combinar e recortar formas. A maioria desses comentários é sobre versões mais antigas."
+      "h": "3baa73067c1a",
+      "t": "**Controles mais fáceis** para combinar e recortar formas. A maioria dos comentários se refere a versões antigas."
     },
     "cmp:illustrator:fb[2].q[0].text": {
       "h": "0c17bd058aec",
@@ -621,16 +621,16 @@
       "t": "LightBurn Software Forum, 2023"
     },
     "cmp:illustrator:trial.summary": {
-      "h": "79c1b093e979",
-      "t": "**O Illustrator e o VectorCraft abriram um mapa detalhado em aproximadamente o mesmo ritmo**, com o SVG-Edit cerca de um segundo atrás. Em um logotipo simples, você pode notar menos diferença.\n\n**Salvar como SVG foi rápido nos três**, com uma pequena vantagem para o VectorCraft."
+      "h": "c9d476e9fc41",
+      "t": "**O Illustrator e o VectorCraft abriram um mapa detalhado em ritmo parecido**, com o SVG-Edit um pouco atrás. Em um logotipo simples, você pode notar menos diferença.\n\n**Salvar como SVG pareceu rápido nos três**, com o VectorCraft um pouco à frente."
     },
     "cmp:illustrator:trial.method": {
       "h": "a7c0448df2e2",
       "t": "Em December 24, 2026, cronometramos o VectorCraft 0.25.3 (web edition) e o SVG-Edit 7.5.0 em um Mac mini com chip M4, 10 núcleos e 16 GB, rodando macOS 26.6.2 e Chrome 159. Os dois rodaram no Chrome a partir de um servidor pequeno no mesmo Mac, alternando a vez. Em December 25, cronometramos o Adobe Illustrator 31.0.1 em outro Mac mini do mesmo modelo e com o mesmo macOS. Cada app executou cada tarefa cinco vezes, e usamos o tempo do meio. Cronometramos três tarefas separadas em um mapa de 35 MB, cada uma em uma cópia nova: abri-lo, deixar uma ilha preta e salvar o mapa como SVG. Sempre clicamos em comandos visíveis e não cronometramos a inicialização dos apps. O mapa é uma imagem gerada de ilhas, com 8,100 × 5,400, 19,529 manchas irregulares de 112 pontos cada e quatro marcas quadradas nos cantos. Este mapa tem muito mais detalhes do que um logo ou ícone típico. O tempo de abertura vai do primeiro clique no menu até ajustar o mapa à janela, selecionar uma mancha e limpar a seleção. Abrimos o mapa de teste e depois outro mapa. Só contou a abertura final do mapa de teste. O tempo da cor vai desde arrastar uma seleção em volta da ilha até mudar seu preenchimento, cancelar a seleção, selecionar uma mancha alterada e limpar a seleção. O tempo para salvar vai do primeiro clique no menu de salvamento, passando pelas opções, até a última alteração no arquivo. Os dois segundos que esperamos para confirmar que o arquivo terminou de ser salvo e reabri-lo para conferir as edições não entram no tempo. A cópia salva mantém as cores originais. Também agrupamos uma ilha no mapa. Isso levou menos de um segundo nos três apps, então não conta. Abrir no SVG-Edit inclui dois cliques para ajustar o desenho à janela. O VectorCraft faz esse ajuste automaticamente. Damos pontuação máxima a qualquer app que fique a até um décimo de segundo do mais rápido, contando apenas a espera extra além disso. O Illustrator rodou em outro Mac do mesmo modelo. Os três apps continuaram usando o processador entre as etapas depois que o resultado apareceu. Paramos de cronometrar cada etapa quando o resultado surgiu. Ao longo de uma rodada completa, esse trabalho em segundo plano usou cerca de 28 a 30 segundos do processador no Illustrator, 23 a 25 no VectorCraft e 10 a 11 no SVG-Edit. Damos a cada tarefa uma tolerância de um décimo de segundo. Se contássemos cada clique separadamente, os três receberiam A. O VectorCraft abriu o mapa em cerca de 2.1 segundos em duas rodadas e 3.5 nas outras três. Não sabemos por quê. Não conseguimos comprovar que todas as etapas tinham terminado de mudar na tela. Com mais 57 milissegundos nessas etapas em apenas alguns dos apps, o Illustrator ou o SVG-Edit poderiam chegar a A, e nenhum dos dois cairia abaixo de B."
     },
     "cmp:illustrator:add[0].summary": {
-      "h": "5dfacbb503cf",
-      "t": "**Recolorir parte de um mapa denso pareceu cerca de três vezes mais lento no Inkscape do que no VectorCraft.** Abrir e salvar levaram, cada um, menos de um segundo a mais no Inkscape."
+      "h": "cae140628fd8",
+      "t": "**O VectorCraft recolorriu parte de um mapa denso muito mais rápido que o Inkscape.** Ele também abriu e salvou um pouco mais cedo."
     },
     "cmp:illustrator:add[0].method": {
       "h": "9776e74aa2cc",

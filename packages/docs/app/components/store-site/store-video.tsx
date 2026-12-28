@@ -10,8 +10,9 @@ import {
   type StoreClip,
 } from "../../../../mods/desktop/store/videoPlayback";
 import { pictureCredit } from "./guides/picture-credits";
-import { joinPlayback } from "./store-demo-playback";
 import { pictureCopies } from "./store-picture-copies";
+import { ClipCredit } from "./store-picture-credit";
+import { PictureLink } from "./store-picture-dialog";
 
 /** Up to a full-width picture. Smaller places name their own size. */
 export const pictureSizes = "(min-width: 1024px) 960px, 92vw";
@@ -113,8 +114,7 @@ export function StoreVideo({
         else if ("requestVideoFrameCallback" in element)
           element.requestVideoFrameCallback(() => setCovered(!element.paused));
       },
-      undefined,
-      joinPlayback,
+      true,
     );
     return () => {
       detach?.();
@@ -124,6 +124,7 @@ export function StoreVideo({
     };
   }, [src, still]);
   const srcSet = pictureCopies(poster, posterWidth);
+  // Result stills can be taller than the recording. Keep all of the result visible.
   const crop = fill ? "object-top" : "";
   // The player drops data-playing before React hears of the pause, so the
   // still depends on both and is back in the frame the video disappears.
@@ -136,7 +137,7 @@ export function StoreVideo({
       loading={hero ? "eager" : "lazy"}
       fetchPriority={hero && !still ? "high" : undefined}
       decoding={decoding}
-      className={`absolute inset-0 size-full rounded-[inherit] object-cover ${crop} ${covered ? "group-has-data-playing/clip:opacity-0" : ""}`}
+      className={`absolute inset-0 size-full rounded-[inherit] ${fill ? "object-cover object-top" : "object-contain"} ${covered ? "group-has-data-playing/clip:opacity-0" : ""}`}
     />
   );
   const Icon = paused ? IconPlayerPlayFilled : IconPlayerPauseFilled;
@@ -145,13 +146,20 @@ export function StoreVideo({
       style={fill ? undefined : { aspectRatio: width / height }}
       className={`group/clip block rounded-[inherit] ${fill ? "absolute inset-0" : "relative w-full"}`}
     >
-      {zoom ? (
-        <a
-          href={still ? undefined : poster}
+      {zoom && !still ? (
+        <PictureLink
+          alt={alt}
+          caption={
+            <>
+              {alt}
+              <ClipCredit src={src} />
+            </>
+          }
+          href={poster}
           className="absolute inset-0 cursor-zoom-in rounded-[inherit]"
         >
           {image}
-        </a>
+        </PictureLink>
       ) : (
         image
       )}

@@ -53,8 +53,8 @@
       "t": "Mit ONLYOFFICE können Sie Word-Dateien kostenlos und offline bearbeiten. Wir haben geprüft, was mit Seitenumbrüchen, Kommentaren und nachverfolgten Änderungen passiert, wenn wir eine Kopie für jemanden speichern, der Word verwendet."
     },
     "rev:onlyoffice:v.intro": {
-      "h": "56c5225d7ebd",
-      "t": "Seitenzahlen können gleich bleiben, selbst wenn Kommentare in einem von **ONLYOFFICE Document Editor** gespeicherten Dokument ihre Stelle verlieren."
+      "h": "bc419a47d55a",
+      "t": "**ONLYOFFICE Document Editor** lässt dich kostenlos offline an Word-Dateien arbeiten. Um gemeinsam daran zu arbeiten, benötigst du einen verbundenen Dienst oder Server."
     },
     "rev:onlyoffice:v.good[0]": {
       "h": "5178c65ea000",
@@ -377,12 +377,12 @@
       "t": "KI im ONLYOFFICE-Dokumenteneditor"
     },
     "rev:onlyoffice:rep:fb[0].love": {
-      "h": "144ba94c1eca",
-      "t": "**Gemeinsam schreiben.** Eine Person sagt, genau das lasse sich vor allem in Word nicht ersetzen."
+      "h": "8e6dc442c960",
+      "t": "**Gemeinsames Schreiben und Bearbeiten.**"
     },
     "rev:onlyoffice:rep:fb[0].miss": {
-      "h": "b15526addb35",
-      "t": "**Bilder verschieben, ohne rätseln zu müssen.** Eine Person nutzt Word fast schon ihr ganzes Leben und kann trotzdem nicht sagen, welche Regeln dabei gelten."
+      "h": "423ef8091023",
+      "t": "**Bilder verschieben**, ohne den Rest der Seite durcheinanderzubringen."
     },
     "rev:onlyoffice:rep:fb[0].q[0].text": {
       "h": "009b87b93d74",
@@ -401,12 +401,12 @@
       "t": "Hacker News, 2026"
     },
     "rev:onlyoffice:rep:fb[1].love": {
-      "h": "8042532dfa73",
-      "t": "**Viele schätzen den Umgang mit Word-Dateien.** Eine Person bearbeitet einen Lebenslauf in beiden Apps, ohne Unterschiede bei der Formatierung zu sehen."
+      "h": "53f8dd7f8fe4",
+      "t": "**Word-Dokumente optisch unverändert erhalten**, wenn in beiden Apps daran gearbeitet wird."
     },
     "rev:onlyoffice:rep:fb[1].miss": {
-      "h": "46d084d6680a",
-      "t": "**Zuverlässige Änderungsverfolgung ist wichtig.** Eine Person berichtet, dass ihr Team vor einigen Jahren gegangen ist, nachdem mehrere Arbeitstage verloren gegangen waren. Einer anderen fiel beim Tippen eine Verzögerung auf."
+      "h": "c7fe2ee730f2",
+      "t": "**Zuverlässige Änderungsverfolgung** und weniger Verzögerung beim Tippen. Ein älterer Bericht beschreibt den Verlust mehrerer Arbeitstage."
     },
     "rev:onlyoffice:rep:fb[1].q[0].text": {
       "h": "6f61e63a9cee",
@@ -541,12 +541,12 @@
       "t": "Kostenlose Alternativen zu Microsoft Word im Vergleich"
     },
     "orig:word:win.alt": {
-      "h": "e34472ba8b5a",
-      "t": "Microsoft Word für Mac prüft Rechtschreibung und Grammatik in einem Artikel über Kaffee"
+      "h": "8d5cb5cf909a",
+      "t": "Microsoft Word im Dunkelmodus mit Notizen eines Gemeinschaftsgartens und einer Tabelle mit Frühlingsaufgaben, Teams und Fristen."
     },
     "orig:word:slides[0].alt": {
-      "h": "e34472ba8b5a",
-      "t": "Microsoft Word für Mac prüft Rechtschreibung und Grammatik in einem Artikel über Kaffee"
+      "h": "8d5cb5cf909a",
+      "t": "Microsoft Word im Dunkelmodus mit Notizen eines Gemeinschaftsgartens und einer Tabelle mit Frühlingsaufgaben, Teams und Fristen."
     },
     "orig:word:slides[1].alt": {
       "h": "8543bacd7bde",
@@ -711,10 +711,6 @@
     "rev:onlyoffice:story:writing-together.img[0].detail": {
       "h": "9cb6dbef67ba",
       "t": "Live-Zusammenarbeit"
-    },
-    "rev:onlyoffice:quickTake": {
-      "h": "f4dede00ccaa",
-      "t": "Nutze **ONLYOFFICE Document Editor** offline allein. Gemeinsames Bearbeiten erfordert einen verbundenen Dienst oder Server."
     },
     "rev:onlyoffice:v.bad[3]": {
       "h": "9656bc3fde6c",

@@ -25,6 +25,97 @@ function note(text: PictureNote, ...files: string[]) {
 }
 
 credit(
+  ["02", "09", "05"].map((number) => ({
+    text: "Ocean surface waves " + number + " by Mostafameraji (trimmed)",
+    href:
+      "https://commons.wikimedia.org/wiki/File:Ocean_surface_waves_" +
+      number +
+      ".ogv",
+    license: {
+      name: "CC0",
+      href: "https://creativecommons.org/publicdomain/zero/1.0/",
+    },
+  })),
+  "/store-preview/guides/concat-review/concat-join-clips.mp4",
+  "/store-preview/guides/concat-review/concat-join-clips.png",
+);
+credit(
+  {
+    text: "Blue Flower by The People's Internet (resized and cropped)",
+    href: "https://commons.wikimedia.org/wiki/File:Blue_Flower_Transparent_Background.png",
+    license: {
+      name: "CC0 1.0",
+      href: "https://creativecommons.org/publicdomain/zero/1.0/",
+    },
+  },
+  "/store-preview/guides/squoosh/squoosh-transparent.mp4",
+  "/store-preview/guides/squoosh/squoosh-transparent.webp",
+);
+credit(
+  {
+    text: "Heceta Head Light by Anita Ritenour (resized and cropped)",
+    href: "https://commons.wikimedia.org/wiki/File:Heceta_Head_Light_-_middle_distance.jpg",
+    license: {
+      name: "CC BY 2.0",
+      href: "https://creativecommons.org/licenses/by/2.0/",
+    },
+  },
+  "/store-preview/guides/squoosh/squoosh-resize-clip.mp4",
+  "/store-preview/guides/squoosh/squoosh-resize-clip.webp",
+);
+credit(
+  {
+    text: "Heceta Head Lighthouse by Lisa Andres (resized and cropped)",
+    href: "https://commons.wikimedia.org/wiki/File:Heceta_Head_Lighthouse,_Oregon_(1344603739).jpg",
+    license: {
+      name: "CC BY 2.0",
+      href: "https://creativecommons.org/licenses/by/2.0/",
+    },
+  },
+  "/store-preview/guides/squoosh/squoosh-quality.mp4",
+  "/store-preview/guides/squoosh/squoosh-quality.webp",
+);
+credit(
+  [works.halfDome, works.yosemitePark],
+  "/store-preview/apps/zen-clip.mp4",
+  "/store-preview/apps/zen-clip.webp",
+);
+credit(
+  {
+    text: "Wikivoyage, Ximonic, Inkey, Lukas Beck, Marcok, Yasiruae, ויקיג'אנקי and Thomas Shahan",
+    href: "/store-preview/apps/CREDITS.txt",
+  },
+  "/store-preview/guides/brave/brave-vertical-tabs.mp4",
+  "/store-preview/guides/brave/brave-vertical-tabs.webp",
+);
+credit(works.photosynthesis, "/store-preview/apps/brave.webp");
+credit(
+  {
+    text: "Wikivoyage, Ximonic, Inkey and Lukas Beck",
+    href: "/store-preview/apps/CREDITS.txt",
+  },
+  "/store-preview/apps/brave-clip.webp",
+);
+credit(
+  {
+    text: "Wikivoyage, Ximonic, Inkey, Lukas Beck, Nick Csakany and Marcok",
+    href: "/store-preview/apps/CREDITS.txt",
+  },
+  "/store-preview/apps/brave-clip.mp4",
+);
+credit(
+  {
+    text: "Fog Mountains by Matt Bango",
+    href: "https://stocksnap.io/photo/fog-mountains-VPT6IXPXNV",
+    license: {
+      name: "CC0 1.0",
+      href: "https://creativecommons.org/publicdomain/zero/1.0/",
+    },
+  },
+  "/store-preview/apps/photocraft-clip.mp4",
+  "/store-preview/apps/photocraft-clip.webp",
+);
+credit(
   {
     text: "Cathedral photograph by Wilfredo Rodríguez",
     href: "https://commons.wikimedia.org/wiki/File:Catedral_da_S%C3%A9_em_S%C3%A3o_Paulo.jpg",
@@ -367,10 +458,6 @@ credit(
   "/store-preview/mods/photocraft-history-wipe.webp",
   "/store-preview/apps/compositor-clip.mp4",
   "/store-preview/apps/immich-3.webp",
-  "/store-preview/guides/squoosh/squoosh-quality.mp4",
-  "/store-preview/guides/squoosh/squoosh-quality.webp",
-  "/store-preview/apps/notecraft-clip.mp4",
-  "/store-preview/apps/notecraft-clip.webp",
   "/store-preview/guides/photocraft/photocraft-brightness-clip.mp4",
   "/store-preview/guides/photocraft/photocraft-brightness-clip.webp",
 );
@@ -553,7 +640,6 @@ credit(
 );
 credit(
   libraryOfCongress("/store-preview/apps/CREDITS.txt"),
-  "/store-preview/apps/figcraft-clip.mp4",
   "/store-preview/guides/figcraft/figcraft-cards-clip.mp4",
   "/store-preview/guides/figcraft/figcraft-cards-widths.webp",
 );
@@ -561,8 +647,6 @@ credit(
   libraryOfCongress("/store-preview/mods/CREDITS.txt"),
   "/store-preview/mods/figcraft-classic-tools.mp4",
   "/store-preview/mods/figcraft-classic-tools-result.webp",
-  "/store-preview/mods/figcraft-merge-shades.mp4",
-  "/store-preview/mods/figcraft-merge-shades-result.webp",
   "/store-preview/mods/figcraft-simulate-colorblindness.mp4",
   "/store-preview/mods/pdfcraft-find-blanks.mp4",
 );
@@ -577,6 +661,7 @@ credit(
 );
 credit(
   works.fjords,
+  "/store-preview/guides/premiere-pro/resolve-arctic.png",
   "/store-preview/apps/hyperframes-clip.mp4",
   "/store-preview/guides/after-effects/effectcraft-arctic-clip.mp4",
   "/store-preview/guides/kdenlive/main-kdenlive.webp",
@@ -595,6 +680,10 @@ credit(
   "/store-preview/apps/pdfcraft-clip.webp",
 );
 credit(
+  works.bugNebulaFiles,
+  "/store-preview/guides/photocraft/photocraft-color-off.webp",
+);
+credit(
   [works.bugNebula, works.omegaNebula],
   "/store-preview/mods/photocraft-keep-the-warp.mp4",
   "/store-preview/mods/photocraft-keep-the-warp.webp",
@@ -606,7 +695,7 @@ credit(
 );
 credit(
   libraryOfCongress("https://www.loc.gov/item/2011630340/"),
-  "/store-preview/guides/photocraft/photocraft-blend-clip.mp4",
+  "/store-preview/guides/photocraft/photocraft-blend-clip.webp",
 );
 credit(
   libraryOfCongress("https://www.loc.gov/item/2015630916/"),
@@ -686,10 +775,6 @@ note(
   "/store-preview/mods/openpencil-copy-all-text-result.webp",
   "/store-preview/guides/acrobat/organize-pdfcraft-clip.mp4",
   "/store-preview/guides/acrobat/organize-pdfcraft-clip.webp",
-  "/store-preview/guides/acrobat/redaction-pdfcraft-clip.mp4",
-  "/store-preview/guides/acrobat/redaction-pdfcraft-clip.webp",
-  "/store-preview/guides/pdfcraft-review/redact-pdfcraft-clip.mp4",
-  "/store-preview/guides/pdfcraft-review/redact-pdfcraft-clip.webp",
   "/store-preview/guides/word/contract-wordcraft-clip.mp4",
   "/store-preview/guides/word/contract-wordcraft-clip.webp",
   "/store-preview/guides/word/paper-wordcraft-clip.mp4",
@@ -712,8 +797,6 @@ note(
   "/store-preview/guides/after-effects/effectcraft-graph-clip.webp",
   "/store-preview/guides/effectcraft-review/effectcraft-title-clip.mp4",
   "/store-preview/guides/effectcraft-review/effectcraft-title-clip.webp",
-  "/store-preview/guides/figma/mountain-weather-figcraft-clip.mp4",
-  "/store-preview/guides/figma/mountain-weather-figcraft-clip.webp",
   "/store-preview/guides/cadcraft/plan-cadcraft-clip.mp4",
   "/store-preview/guides/cadcraft/plan-cadcraft-clip.webp",
   "/store-preview/guides/onenote/page-notecraft-clip.mp4",
@@ -782,7 +865,6 @@ note(
   "/store-preview/mods/photocraft-smooth-brush-result.webp",
   "/store-preview/mods/audacity-detect-plosives.mp4",
   "/store-preview/mods/audacity-detect-plosives-result.webp",
-  "/store-preview/mods/audacity-tame-sibilance.mp4",
   "/store-preview/mods/audacity-tame-sibilance-result.webp",
   "/store-preview/apps/effectcraft-clip.mp4",
   "/store-preview/apps/effectcraft-clip.webp",
@@ -856,12 +938,8 @@ note(
   "/store-preview/guides/stackedit/stackedit-mermaid-preview.webp",
   "/store-preview/guides/dbeaver/dbeaver-er-diagram.mp4",
   "/store-preview/guides/dbeaver/dbeaver-er-diagram.webp",
-  "/store-preview/guides/photocraft/photocraft-paint-strokes.mp4",
-  "/store-preview/guides/photocraft/photocraft-paint-strokes.webp",
   "/store-preview/guides/powerpoint/deckcraft-fonts.mp4",
   "/store-preview/guides/powerpoint/deckcraft-fonts.webp",
-  "/store-preview/guides/squoosh/squoosh-transparent.mp4",
-  "/store-preview/guides/squoosh/squoosh-transparent.webp",
   "/store-preview/guides/illustrator/svgedit-recolor-icon.mp4",
   "/store-preview/guides/illustrator/svgedit-recolor-icon.webp",
   "/store-preview/guides/mermaid-review/mermaid-picture.mp4",
@@ -878,8 +956,6 @@ note(
   "/store-preview/guides/stackedit/stackedit-keeping-notes-safe.webp",
   "/store-preview/guides/appflowy/appflowy-views.mp4",
   "/store-preview/guides/appflowy/appflowy-views.webp",
-  "/store-preview/guides/brave/brave-vertical-tabs.mp4",
-  "/store-preview/guides/brave/brave-vertical-tabs.webp",
   "/store-preview/guides/gridcraft/gridcraft-compare-and-reshape.mp4",
   "/store-preview/guides/gridcraft/gridcraft-compare-and-reshape.webp",
   "/store-preview/guides/illustrator/svgedit-limits-and-print.mp4",
@@ -950,8 +1026,6 @@ note(
   "/store-preview/guides/pdfcraft-review/pdfcraft-forms.mp4",
   "/store-preview/guides/pdfcraft-review/pdfcraft-forms.webp",
   "/store-preview/guides/notecraft/notecraft-ocr-search-results.webp",
-  "/store-preview/guides/wispr-flow/handy-dictation-clip.mp4",
-  "/store-preview/guides/wispr-flow/handy-dictation-clip.webp",
   "/store-preview/guides/onlyoffice/onlyoffice-writing-together.webp",
   "/store-preview/guides/google-chrome/brave-import-chrome.webp",
   "/store-preview/guides/vectorcraft/vectorcraft-cyan-detail.webp",
@@ -971,10 +1045,6 @@ note(
   "/store-preview/guides/designcraft/designcraft-print-pdf.webp",
   "/store-preview/guides/immich/immich-share-an-album.mp4",
   "/store-preview/guides/immich/immich-share-an-album.webp",
-  "/store-preview/guides/granola/meetily-import-audio.mp4",
-  "/store-preview/guides/granola/meetily-import-audio.webp",
-  "/store-preview/guides/photocraft/photocraft-removing-objects.mp4",
-  "/store-preview/guides/photocraft/photocraft-removing-objects.webp",
   "/store-preview/guides/mail/mail-keyboard-triage.mp4",
   "/store-preview/guides/mail/mail-keyboard-triage.webp",
   "/store-preview/guides/posthog/posthog-signup-funnel.mp4",
@@ -1073,3 +1143,85 @@ export function slideCredits({
     note: filed?.note,
   };
 }
+
+credit(
+  {
+    text: "Ridgeline · FigCraft contributors and StockSnap photographers",
+    href: "/store-preview/guides/figcraft/CREDITS.md",
+  },
+  "/store-preview/mods/figcraft-merge-shades.mp4",
+  "/store-preview/mods/figcraft-merge-shades-result.webp",
+  "/store-preview/apps/figcraft-clip.mp4",
+  "/store-preview/apps/figcraft-clip.webp",
+  "/store-preview/guides/figcraft/figcraft-design-lead.mp4",
+  "/store-preview/guides/figcraft/figcraft-design-lead.webp",
+  "/store-preview/guides/figma/figcraft-auto-layout-clip.mp4",
+  "/store-preview/guides/figma/figcraft-auto-layout-clip.webp",
+  "/store-preview/guides/figcraft/figcraft-component-colour.mp4",
+  "/store-preview/guides/figcraft/figcraft-component-colour.webp",
+  "/store-preview/guides/figcraft/figcraft-corner-radius.mp4",
+  "/store-preview/guides/figcraft/figcraft-corner-radius.webp",
+  "/store-preview/guides/figcraft/figcraft-prototype-play.mp4",
+  "/store-preview/guides/figcraft/figcraft-prototype-play.webp",
+  "/store-preview/guides/figma/mountain-weather-figcraft-clip.mp4",
+  "/store-preview/guides/figma/mountain-weather-figcraft-clip.webp",
+);
+credit(
+  {
+    text: "Life buoy beach sand · Rawpixel",
+    href: "https://www.rawpixel.com/image/6031417/photo-image-public-domain-nature-beach",
+    license: {
+      name: "CC0",
+      href: "https://creativecommons.org/publicdomain/zero/1.0/",
+    },
+  },
+  "/store-preview/guides/photocraft/photocraft-removing-objects.mp4",
+  "/store-preview/guides/photocraft/photocraft-removing-objects.webp",
+);
+credit(
+  libraryOfCongress("https://www.loc.gov/item/2011630340/"),
+  "/store-preview/guides/photocraft/photocraft-paint-strokes.mp4",
+  "/store-preview/guides/photocraft/photocraft-paint-strokes.webp",
+);
+credit(
+  {
+    text: "Cosmic Cliffs · NASA, ESA, CSA, STScI",
+    href: "https://science.nasa.gov/asset/webb/cosmic-cliffs-in-the-carina-nebula-nircam-image/",
+  },
+  "/store-preview/guides/google-chrome/brave-shields.webp",
+  "/store-preview/guides/google-chrome/brave-shields.webp?v=c12fa66997",
+);
+credit(
+  {
+    text: "Kyoto · Wikivoyage contributors",
+    href: "https://en.wikivoyage.org/wiki/Kyoto",
+    license: {
+      name: "CC BY-SA 4.0",
+      href: "https://creativecommons.org/licenses/by-sa/4.0/",
+    },
+  },
+  "/store-preview/guides/google-chrome/firefox-tab-groups.webp",
+);
+credit(
+  {
+    text: "The Gift of the Magi · O. Henry",
+    href: "https://en.wikisource.org/wiki/The_Four_Million/The_Gift_of_the_Magi",
+  },
+  "/store-preview/guides/google-chrome/firefox-reader-view.webp",
+);
+credit(
+  {
+    text: "Spring · Blender Foundation, over a Wikibooks recipe",
+    href: "https://studio.blender.org/films/spring/",
+    license: {
+      name: "CC BY 4.0",
+      href: "https://creativecommons.org/licenses/by/4.0/",
+    },
+  },
+  "/store-preview/guides/google-chrome/firefox-picture-in-picture.webp",
+);
+credit(
+  [works.halfDome, works.yosemitePark],
+  "/store-preview/guides/arc/zen-glance.webp",
+);
+credit(works.yosemitePark, "/store-preview/guides/arc/zen-spaces.webp");

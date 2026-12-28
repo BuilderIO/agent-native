@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:word:lead": {
-      "h": "d2d804171c96",
-      "t": "**文件從 LibreOffice Writer 返回時，請檢查註腳。** 在 Word 裡，我們的註腳從 8 而非 1 重新開始。"
+      "h": "7a9fdbd4203a",
+      "t": "**獨自寫作時更換編輯器的自由度更高。**但文件傳回 Word 時，分頁、註腳與追蹤修訂都可能跑版。"
     },
     "alt:word:quickTake": {
-      "h": "541bd5aec840",
-      "t": "**Microsoft Word**，當別人每天編輯、巨集在執行或精確分頁重要時。**LibreOffice Writer**，寫個人長文件。**ONLYOFFICE**，透過已連線服務共享草稿。"
+      "h": "6e03d17c6f53",
+      "t": "需要精準版面與巨集功能時請保留 **Microsoft Word**。\n個人撰寫長篇文件可試試 **LibreOffice Writer**。\n透過連線服務共同編輯草稿可用 **ONLYOFFICE**。"
     },
     "alt:word:overview": {
       "h": "3c75a63f6897",
@@ -17,8 +17,8 @@
       "t": "Microsoft Word 將**頁面配置、追蹤修訂和即時編輯整合在同一份文件中**。"
     },
     "alt:word:orig.slides[0].alt": {
-      "h": "e34472ba8b5a",
-      "t": "Microsoft Word for Mac 正在檢查一篇咖啡主題文章的拼字和文法"
+      "h": "8d5cb5cf909a",
+      "t": "深色模式下的 Microsoft Word，顯示社區花園筆記以及春季任務、團隊與截止日期表格。"
     },
     "alt:word:orig.slides[1].alt": {
       "h": "8543bacd7bde",
@@ -629,12 +629,12 @@
       "t": "比較免費的 Microsoft Word 替代軟體"
     },
     "orig:word:win.alt": {
-      "h": "e34472ba8b5a",
-      "t": "Microsoft Word for Mac 在一篇咖啡文章中檢查拼字和文法"
+      "h": "8d5cb5cf909a",
+      "t": "深色模式下的 Microsoft Word，顯示社區花園筆記以及春季任務、團隊與截止日期表格。"
     },
     "orig:word:slides[0].alt": {
-      "h": "e34472ba8b5a",
-      "t": "Microsoft Word for Mac 在一篇咖啡文章中檢查拼字和文法"
+      "h": "8d5cb5cf909a",
+      "t": "深色模式下的 Microsoft Word，顯示社區花園筆記以及春季任務、團隊與截止日期表格。"
     },
     "orig:word:slides[1].alt": {
       "h": "8543bacd7bde",
@@ -881,12 +881,12 @@
       "t": "WordCraft、LibreOffice Writer、ONLYOFFICE 和 GenOffice Docs 都有 Linux 版本。桌面版 Word 只在 Windows 和 Mac 上運行：截至 2026 年 4 月，Rhode Island College 的 Microsoft 365 桌面需求列出了支援的 Windows 和 macOS 版本，沒有 Linux 版本。網頁版 Word 是另一版本，在瀏覽器中運行，在 Linux 上透過 Wine 運行 Windows 版是另一條途徑，不是 Microsoft 的 Linux 版本。"
     },
     "cmp:word:fb[0].love": {
-      "h": "ee97806779fa",
-      "t": "**即時看到共同編輯者的變更。** 有人喜歡每項變更都能在完成時立即顯示。"
+      "h": "e19e4ba5bbb5",
+      "t": "即時**看見共同作者的編輯內容**。"
     },
     "cmp:word:fb[0].miss": {
-      "h": "b15526addb35",
-      "t": "**移動圖片時不用猜。** 有人幾乎一輩子都在用 Word，卻還是說不清楚它的規則。"
+      "h": "423ef8091023",
+      "t": "**移動圖片**時不會打亂頁面其他部分的排版。"
     },
     "cmp:word:fb[0].q[0].text": {
       "h": "66d8140cc5bf",
@@ -905,12 +905,12 @@
       "t": "Hacker News，2026"
     },
     "cmp:word:fb[1].love": {
-      "h": "eed55aa4110b",
-      "t": "有人表示 WordCraft **從來沒有讓他們遇到當機**，並估計目前已具備 90% 的功能。"
+      "h": "7b1c93993776",
+      "t": "**豐富多元的編輯工具。**不過關於穩定性的評價好壞參半。"
     },
     "cmp:word:fb[1].miss": {
-      "h": "5989982aa5b1",
-      "t": "一位 Mac 使用者表示，把一行文字改成標題時，WordCraft **當機了**。"
+      "h": "8b0cd8d97277",
+      "t": "**更可靠的格式設定。**在 Mac 上將文字設為標題時曾觸發當機。"
     },
     "cmp:word:fb[1].q[0].text": {
       "h": "3c068a6a74db",
@@ -937,12 +937,12 @@
       "t": "Hacker News，2026"
     },
     "cmp:word:fb[2].love": {
-      "h": "6a9c66b66505",
-      "t": "兩位使用者稱讚 LibreOffice Writer 適合**長篇創作**：一位用來寫小說，另一位用來完成整篇博士論文。另一位使用者則會**和 Word 使用者交換檔案**，而且很少遇到問題。"
+      "h": "05c9c7e0de5a",
+      "t": "**長篇文件**，從小說到學位論文都能勝任。部分作者也能與 Word 使用者順暢交換檔案。"
     },
     "cmp:word:fb[2].miss": {
-      "h": "cba560d69a6e",
-      "t": "有幾位使用者在**和 Word 交換檔案**時遇到問題。有人表示，Word 檔案在 LibreOffice 中看起來還是不一樣。一間小型家族企業因文件排版錯位而改回使用 Word。Mac App Store 版本售價 $8.99。LibreOffice 官網提供的下載版則是免費的。"
+      "h": "2d05552bd8a8",
+      "t": "在 Writer 與 Word 之間轉移文件時保持**一致的格式**。"
     },
     "cmp:word:fb[2].q[0].text": {
       "h": "1a4af8dce540",
@@ -981,8 +981,8 @@
       "t": "使用者喜歡它**處理 Word 檔案的方式**，也喜歡能一起寫作。"
     },
     "cmp:word:fb[3].miss": {
-      "h": "70cd1c124d40",
-      "t": "有位使用者幾年前因為**好幾天的工作成果遺失**而離開。"
+      "h": "53687e9ac815",
+      "t": "**避免心血遺失的保護機制。**一則較舊的回報描述了遺失數天編輯進度的情況。"
     },
     "cmp:word:fb[3].q[0].text": {
       "h": "6f61e63a9cee",
@@ -1009,8 +1009,8 @@
       "t": "Hacker News，2026"
     },
     "cmp:word:fb[4].miss": {
-      "h": "0525b877ef54",
-      "t": "一位讀者發現，將較舊的 .doc 檔轉成 .docx 時，**頁首和頁尾的位置會跑掉**。"
+      "h": "7c103785747e",
+      "t": "將舊版 .doc 檔轉換為 .docx 時，**頁首與頁尾能保持原位**。"
     },
     "cmp:word:fb[4].q[0].text": {
       "h": "d578361c59a0",
@@ -1109,8 +1109,8 @@
       "t": "編輯一份 2,400 頁的 Word 文件"
     },
     "cmp:word:add[0].summary": {
-      "h": "13be2ba058dc",
-      "t": "**LibreOffice Writer 花了 2.74 秒開啟文件並編輯最後一行。GenOffice Docs 花了 34.92 秒。** GenOffice 的文字較早出現，但我們需要的是最後一頁。約 33 秒花在等待全部 2,400 頁載入完成。較短的文件感受可能不同。\n\nGenOffice Docs 得到 D 級，LibreOffice Writer 得到 A 級。圖示的 Word 測試使用了不同的檔案與任務，因此不同測試之間的評級無法直接比較。"
+      "h": "957836a483bd",
+      "t": "**LibreOffice Writer 開啟長文件並讓我們編輯最後一行的速度，比 GenOffice Docs 快得多。** GenOffice 的文字出現得較早，但我們需要的是最後一頁，而它會先載入整份文件。較短的文件感受可能不同。\n\nGenOffice Docs 獲得 D 級，LibreOffice Writer 獲得 A 級。圖示的 Word 測試使用了不同的檔案與工作，因此不同測試之間的評級無法直接比較。"
     },
     "cmp:word:add[0].method": {
       "h": "2dc4e3c5370b",

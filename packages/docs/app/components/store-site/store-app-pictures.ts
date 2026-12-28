@@ -1,13 +1,15 @@
-import { clipSlide, figcraftCards, lightcraftNightfall } from "./guides/clips";
+import { clipSlide, lightcraftNightfall } from "./guides/clips";
 import type { GuideSlide, StudyClip } from "./guides/types";
 import { libraryOfCongress, works } from "./guides/works";
 import type { App } from "./store-content";
+import { workflowImage, cadcraftGroupCircles } from "./workflow-clips";
 
 // i18n-raw-literal-disable-file: English pages only. Other languages name the picture by app and number.
 
 export type AppPicture = Omit<GuideSlide, "caption" | "clip"> & {
   clip?: Omit<StudyClip, "caption">;
   note?: "macApp";
+  optionalMod?: string;
   /** Opens the gallery, ahead of the listing pictures. */
   lead?: boolean;
 };
@@ -20,7 +22,6 @@ export type AppPicture = Omit<GuideSlide, "caption" | "clip"> & {
  * credits at the bottom.
  */
 const pictures: Record<string, AppPicture[]> = {
-  figcraft: [clipSlide(figcraftCards)],
   compositor: [
     {
       src: "/store-preview/samples/riviera-compositor.webp",
@@ -100,12 +101,6 @@ const pictures: Record<string, AppPicture[]> = {
       width: 2880,
       height: 1800,
       alt: "Immich with landscape photos grouped by day, and albums, favorites and the archive in the sidebar",
-    },
-    {
-      src: "/store-preview/apps/immich-2.webp?v=4cdb1fadf4fc",
-      width: 2880,
-      height: 1800,
-      alt: "A Travel highlights album in Immich with lighthouse and desert photos grouped by day",
     },
     {
       src: "/store-preview/apps/immich-3.webp?v=ceb7399d2be9",
@@ -232,13 +227,19 @@ const pictures: Record<string, AppPicture[]> = {
     {
       lead: true,
       src: "/store-preview/apps/zen.webp",
-      width: 2176,
-      height: 1360,
-      credit: [works.blueMarble, works.earthrise],
-      alt: "Zen’s Split View with Blue Marble and Earthrise side by side and both tabs grouped in the sidebar",
+      width: 1280,
+      height: 800,
+      credit: [works.zionPark, works.yellowstonePark],
+      alt: "Zen Split View shows the Zion and Yellowstone national park guides side by side.",
     },
   ],
   brave: [
+    {
+      src: "/store-preview/apps/brave.webp?v=bf563f894285",
+      width: 1280,
+      height: 800,
+      alt: "Brave displaying Wikipedia’s article on photosynthesis.",
+    },
     {
       lead: true,
       src: "/store-preview/guides/google-chrome/brave-shields-options.webp",
@@ -249,6 +250,10 @@ const pictures: Record<string, AppPicture[]> = {
     },
   ],
   cadcraft: [
+    {
+      ...workflowImage(cadcraftGroupCircles),
+      optionalMod: "cadcraft-group-circles",
+    },
     {
       src: "/store-preview/guides/cadcraft/twin-vent.png",
       width: 1440,
@@ -369,15 +374,15 @@ const pictures: Record<string, AppPicture[]> = {
   "chrome-devtools": [
     {
       src: "/store-preview/apps/chrome-devtools.webp",
-      width: 1280,
-      height: 800,
-      alt: "Chrome DevTools Elements panel beside a dark Pulse Analytics dashboard with API latency, checkout conversion and error rate cards and an active feature flags list",
+      width: 1440,
+      height: 1080,
+      alt: "Inspecting the agent-native.com headline in Chrome DevTools, with its element and styles beside the page.",
     },
     {
       src: "/store-preview/apps/chrome-devtools-2.webp",
       width: 1440,
-      height: 900,
-      alt: "A wider Chrome DevTools view of the same Pulse Analytics dashboard, with the Elements panel and a longer Styles list for the body element including the user agent stylesheet",
+      height: 1200,
+      alt: "Chrome DevTools docked at the bottom, showing a button’s box model.",
     },
   ],
   comfyui: [
@@ -440,9 +445,9 @@ const pictures: Record<string, AppPicture[]> = {
     },
     {
       src: "/store-preview/apps/jspaint-2.webp",
-      width: 888,
-      height: 555,
-      alt: "JS Paint showing a graffiti style yellow JS logo next to a cup holding brushes and a pencil",
+      width: 1280,
+      height: 800,
+      alt: "A house and sun drawn with simple shapes in JS Paint.",
     },
   ],
   presenton: [
@@ -468,12 +473,14 @@ const pictures: Record<string, AppPicture[]> = {
   mail: [
     {
       src: "/store-preview/apps/mail.webp?v=priority",
+      optionalMod: "mail-priority-inbox",
       width: 992,
       height: 620,
       alt: "A mail list grouped by priority High, Medium and Low under All, Important, Other and Studio tabs, showing senders and subject lines",
     },
     {
       src: "/store-preview/apps/mail-2.webp?v=questions",
+      optionalMod: "mail-unanswered-questions",
       width: 1440,
       height: 900,
       alt: "An open mail thread titled Notes from the studio visit Update 2 with a reply, an Unanswered questions panel showing one question still open, and a draft reply below",

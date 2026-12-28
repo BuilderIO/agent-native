@@ -2,37 +2,43 @@
 
 The question is whether people still ship and work on the software someone is considering. It cannot predict whether a particular bug will be fixed.
 
-## Grade
+A score of 90 is an A, 75 a B, 50 a C, anything above zero a D and zero an F.
 
-We divide the months that had a public release by the full calendar months since the product first came out, counting at most the last 12. The window here is December 2025 to November 2026. One rule covers every product, the originals included. A score of 90 is an A, 75 a B and 50 a C. Until December 24, 2026, an app also needed at least six full months.
+## Open source
 
-- **First release.** The clock starts when the public could first get the product, as a numbered version or as published source. That month is partial, so it counts only if the release was on the 1st.
-- **What counts.** The maker’s dated release notes for the app, with or without a version number. For Mac apps this includes Mac App Store version histories. If the maker’s notes are inaccessible, we also accept public histories such as Homebrew’s that date stable app versions. Count version changes only. Ignore packaging edits, Intel-only fixes and betas. Check dates near month boundaries for delays between release and listing. If versions are missing, use a second source or mark the affected months unknown. We exclude blog posts, partial rollouts, mobile-only updates, community roundups, previews, code changes and releases of packages or libraries alone.
-- **Newer apps.** An app with fewer than six full months also needs proof of steady work: two or more public, installable updates after its first release, at least two weeks apart. `updates` in the release list holds two such dates. Without them, or with no full month yet, the app stays “New”.
-- **Coverage.** A complete release list with no entry in a month earns zero for that month. One unknown month rules out a grade.
-- **Missing grades.** We mark discontinued apps “No longer available” and apps without a full month or enough updates “New”. We use “No dated releases” for public projects without dated app releases and “Couldn't check” for incomplete histories. Development then has no weight in Overall, and neither does a grade from fewer than six full months. An overall letter needs at least two counted grades and all counted categories complete.
+60% of the grade is how much work landed and 40% is how steadily, over June 29 to December 27, 2026 (26 weeks). A newer app is judged from the week of its first counted change, with four weeks as the shortest window.
 
-[Release months](releases.json) lists the count and a source for each product. Regenerate it with `node scripts/import-development-grades.ts <grades.csv>` from `packages/docs`.
+- One landed change is one merged pull request, or one direct commit on the main branch. A pull request with many commits counts once. A merge that only brings together pull requests counts as those pull requests. Where a project adds a pull request's commits one by one, without a merge, each counts as a direct commit.
+- Left out: bots, version bumps, dependency updates, reverts, moved files, spacing, and lock, generated, vendored, translation, document and image files. Anything left with under 10 changed code lines doesn't count.
+- A change of 100 or more code lines is 1 point and one of 10 to 99 lines is half a point. Added and removed lines both count.
 
-### SOLIDWORKS
+With N weeks in the window and p points in a week:
 
-The five dates come from the maker's service pack bulletins, saved by December 22, 2026. We have not reopened them. Each saved entry names both the release and its date:
+1. Cap each week at 20 points: c = min(20, p).
+2. Average over every week, empty ones included: a = (sum of c) / N.
+3. How much = 60 × min(1, ln(1 + a) / ln 7).
+4. How steady = 40 × (weeks with p of 1 or more + half the weeks with p of 0.5) / N.
+5. Score = how much + how steady, to one decimal.
 
-| Release    | Date               |
-| ---------- | ------------------ |
-| 2026 SP1.1 | February 9, 2026   |
-| 2026 SP2.1 | April 27, 2026     |
-| 2026 SP3.2 | July 13, 2026      |
-| 2026 SP4.1 | September 14, 2026 |
-| 2027 SP0   | November 20, 2026  |
+Syncthing has 33.5 points over 26 weeks, with 16 full weeks, 6 half weeks and 4 empty ones: 25.5 + 29.2, a C.
 
-The other seven months stay unknown. There is no saved bulletin from December 2025, the saved ones skip from August 8 to September 14, and a reseller, GoEngineer, lists 2026 SP5.4 without a date. PLM Group, another reseller, supports version numbers only, not dates. Five of 12 months and 12 of 12 earn different letters, so there is no grade.
+Count every commit that reached the main branch in the window, not only first parents. In October 2026 Kdenlive merged `master` into `work/audiolevels` and then moved `master` onto it, so first parents alone skip seven weeks of work and give 77.1 instead of 96.7.
 
-## Charts
+Pull requests opened and merged cover the same weeks and don't set the grade. We leave them off where they cover more than the app.
 
-The small charts show changes to each project's public code. They don't affect the grade. Products without public code have no chart.
+All of an app's main repositories count together. LilyPond and Frescobaldi share one guide entry, so their weekly points are added. An app that ships another project's program nearly unchanged is graded on that project.
 
-- [Project mapping](repos.json) identifies the upstream repository and any shared scope. We count the whole default branch, including merges, bots, docs and other packages. We skip mirrors.
-- [Snapshot](snapshot.json) has the branch, its latest commit, the date its repository was created and one commit count for each complete UTC month from June through November 2026. Commit dates can differ from push dates, and history can change after collection. A chart covers all six months when the repository is older than that. For a newer repository it starts at the first counted change. Zeros after that are months without changes.
+Where the public code isn't where the work shows, we count the release notes with the closed-source rule: ONLYOFFICE publishes its code in batches, and draw.io publishes each release as one commit.
 
-To add a project, list it in `repos.json` and run `node collect.mjs 2026-12-20` here with an authenticated GitHub CLI. The argument is the first **excluded** UTC date. The same date only fetches projects that are missing. A new date fetches all of them, and writes the snapshot only after every repository has responded.
+## Closed source
+
+60 × min(1, improvements / 12) + 40 × min(1, month points / 6), over December 2025 to November 2026, from what the maker announced. A month with a real improvement is 1 point, and a month with only documented fixes is 0.5. A new version number alone, marketing, a price change or repackaging earns nothing. One yearly update with nothing else can't get above C. An F means the product has ended, or we read all 12 months and found nothing.
+
+## Missing records
+
+Records we couldn't read are not zeros. An app whose count is incomplete keeps its earlier grade.
+
+## Data
+
+- [Scores](scores.json) has each finished count: weekly counted changes and points for open source, and improvement and month totals with a source for closed source.
+- [Earlier grades](kept.json) are what an unfinished app keeps.

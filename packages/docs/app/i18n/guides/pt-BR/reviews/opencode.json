@@ -57,8 +57,8 @@
       "t": "O OpenCode permite alternar entre modelos de IA locais e hospedados no terminal ou no app para desktop."
     },
     "rev:opencode:v.intro": {
-      "h": "0b4c881ee397",
-      "t": "Uma regra posterior pode anular uma permissão definida no **OpenCode**. A última regra correspondente vence."
+      "h": "9ae449fb9f26",
+      "t": "O **OpenCode** permite escolher um modelo diferente para cada trabalho de programação. Se quiser manter seu código no seu computador, você precisará configurar um modelo local."
     },
     "rev:opencode:v.good[0]": {
       "h": "6b2956f61b22",
@@ -105,38 +105,34 @@
       "t": "Medimos três tarefas programadas no terminal sem nenhum modelo de IA em execução, incluindo a leitura e edição de 40 arquivos. A nota de velocidade não inclui as esperas que adicionamos a cada resposta."
     },
     "rev:opencode:method[2][0]": {
-      "h": "59594645f548",
-      "t": "Desenvolvimento conta os meses com uma versão pública datada nos últimos 12 meses completos (de dezembro de 2025 a novembro de 2026)."
-    },
-    "rev:opencode:method[3][0]": {
       "h": "3932a1e6f862",
       "t": "Tarefas agendadas executadas com seu computador desligado valem meio ponto para o OpenCode, porque "
     },
-    "rev:opencode:method[3][1]": {
+    "rev:opencode:method[2][1]": {
       "h": "55c11e24e911",
       "t": "o servidor que fica sempre ligado"
     },
-    "rev:opencode:method[3][2]": {
+    "rev:opencode:method[2][2]": {
       "h": "1a56d327ae0b",
       "t": " é você quem executa. O "
     },
-    "rev:opencode:method[3][3]": {
+    "rev:opencode:method[2][3]": {
       "h": "a02ba163f3a0",
       "t": "agendador"
     },
-    "rev:opencode:method[3][4]": {
+    "rev:opencode:method[2][4]": {
       "h": "30ded064bcd0",
       "t": " do OpenCode procura tarefas nessa máquina. A Anthropic hospeda as "
     },
-    "rev:opencode:method[3][5]": {
+    "rev:opencode:method[2][5]": {
       "h": "6978d4cc6d37",
       "t": "tarefas agendadas na nuvem"
     },
-    "rev:opencode:method[3][6]": {
+    "rev:opencode:method[2][6]": {
       "h": "cdb4ee2aea69",
       "t": " do Claude Code."
     },
-    "rev:opencode:method[4][0]": {
+    "rev:opencode:method[3][0]": {
       "h": "33670b187384",
       "t": "A Anthropic desenvolve o Claude Code e o modelo Claude que ajudou a redigir esta avaliação. O GPT da OpenAI fez a edição.\n\nO Gemini do Google e o Muse da Meta ajudaram a organizar os relatos dos usuários. OpenAI, Google e Meta também desenvolvem ferramentas de programação."
     },
@@ -679,10 +675,6 @@
     "rev:opencode:story:models.clip.alt": {
       "h": "a0b8cac8d05f",
       "t": "O terminal Linux do OpenCode 2.6.7 em um espaço de notas fictício onde abrir o seletor de modelo com sua tecla líder lista o catálogo de modelos desconectado com uma seleção, e Escape fecha o seletor de volta ao prompt"
-    },
-    "rev:opencode:quickTake": {
-      "h": "79085467a85d",
-      "t": "Use o **OpenCode** para dar tarefas de código diferentes a modelos diferentes, incluindo um que roda no seu próprio computador."
     }
   }
 }

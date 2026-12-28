@@ -53,8 +53,8 @@
       "t": "يحوّل HyperFrames صفحة ويب إلى فيديو جاهز، لذا يمكنك إعادة تصيير القالب المتحرك نفسه بكلمات أو أرقام جديدة. احتفظ بـ After Effects لأعمال التركيب ومشاريع .aep."
     },
     "rev:hyperframes:v.intro": {
-      "h": "424a91cb1afc",
-      "t": "قد يعني تصدير MP4 من محرر **HyperFrames** المثبّت على Mac الانتقال إلى سطر الأوامر."
+      "h": "451dfb7528f0",
+      "t": "يناسب **HyperFrames** الفيديوهات المتكررة مثل المخططات الأسبوعية. أنتج سطر الأوامر ملف MP4، لكن التصدير فشل في محرر Mac المثبّت."
     },
     "rev:hyperframes:v.good[0]": {
       "h": "feac5e2f1229",
@@ -397,12 +397,12 @@
       "t": "GitHub، 2026، على Linux"
     },
     "rev:hyperframes:perf": {
-      "h": "15ec06cd865e",
-      "t": "**على Mac، صيّر HyperFrames هذه الفيديوهات أسرع من إصدار الويب من EffectCraft بنحو ضعفين إلى خمسة أضعاف.** استغرق من 5.5 إلى 19 ثانية، واستغرق EffectCraft من 16 إلى 92 ثانية."
+      "h": "eeaa957b11b3",
+      "t": "**على Mac، صيّر HyperFrames هذه الفيديوهات أسرع بكثير من نسخة الويب من EffectCraft.**"
     },
     "rev:hyperframes:perfText.summary": {
-      "h": "15ec06cd865e",
-      "t": "**على Mac، صيّر HyperFrames هذه الفيديوهات أسرع من إصدار الويب من EffectCraft بنحو ضعفين إلى خمسة أضعاف.** استغرق من 5.5 إلى 19 ثانية، واستغرق EffectCraft من 16 إلى 92 ثانية."
+      "h": "eeaa957b11b3",
+      "t": "**على Mac، صيّر HyperFrames هذه الفيديوهات أسرع بكثير من نسخة الويب من EffectCraft.**"
     },
     "rev:hyperframes:perfText.scope": {
       "h": "d63962c323e7",
@@ -424,9 +424,9 @@
       "h": "1384cf00c551",
       "t": "يُظهر HyperFrames Studio تغير العنوان من Autumn show إلى Winter show في المعاينة والعودة مجددًا."
     },
-    "rev:hyperframes:quickTake": {
-      "h": "980453560c8c",
-      "t": "استخدم **HyperFrames** لفيديوهات تولّدها من البيانات. أبقِ After Effects لعمل الشاشة الخضراء."
+    "rev:hyperframes:intro": {
+      "h": "819ddc83171b",
+      "t": "يحوّل HyperFrames صفحة ويب إلى فيديو يمكنك تحديثه بكلمات أو أرقام جديدة. **قد تحتاج إلى سطر الأوامر لتصديره.**"
     }
   }
 }

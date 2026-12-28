@@ -8,8 +8,6 @@ export const onlyoffice: AppGuide = {
   id: "onlyoffice",
   name: "ONLYOFFICE Document Editor",
   path: "/apps/reviews/onlyoffice/",
-  quickTake:
-    "Use **ONLYOFFICE Document Editor** offline on your own. Editing together requires a connected service or server.",
   title: "ONLYOFFICE review 2027: A free offline Microsoft Word alternative",
   description:
     "ONLYOFFICE lets you edit Word files offline for free. We checked what happened to page breaks, comments and tracked changes when we saved a copy for someone using Word.",
@@ -20,7 +18,7 @@ export const onlyoffice: AppGuide = {
     "ONLYOFFICE opens and saves Word files offline. To edit the same draft together, connect it to a shared service or your own server.",
   verdict: {
     intro:
-      "Page counts can stay the same even when comments lose their place in a document saved by **ONLYOFFICE Document Editor**.",
+      "**ONLYOFFICE Document Editor** lets you work on Word files offline for free. To edit together, you’ll need a connected service or server.",
     good: [
       "**You can work offline without an account.** Save your draft as a Word file and send it back without converting it.",
       "**See a style before applying it.** The toolbar shows a sample of each style, and the left sidebar keeps headings and comments within reach.",
@@ -332,8 +330,8 @@ export const onlyoffice: AppGuide = {
   reports: [
     {
       name: "Microsoft Word",
-      love: "**Writing together.** One person says that, above all, is what can’t be replaced in Word.",
-      miss: "**Moving pictures without the guesswork.** One person has used Word nearly all their life and still can’t say what the rules are.",
+      love: "**Writing and editing together.**",
+      miss: "**Moving pictures** without disrupting the rest of the page.",
       quotes: [
         {
           text: "Word, especially co-authoring, can't be replaced.",
@@ -351,8 +349,8 @@ export const onlyoffice: AppGuide = {
     },
     {
       name: "ONLYOFFICE Document Editor",
-      love: "**People like how it handles Word files.** One person edits a résumé in both apps without seeing a difference in formatting.",
-      miss: "**Reliable change tracking matters.** One person says their team left after losing several days of work a few years ago. Another noticed a lag while typing.",
+      love: "**Keeping Word documents looking the same** when editing in both apps.",
+      miss: "**Reliable change tracking** and less lag while typing. An older report describes losing several days of work.",
       quotes: [
         {
           text: 'I edit things like "my resume" in both word and onlyoffice and see no formatting differences.',

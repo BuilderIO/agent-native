@@ -249,7 +249,7 @@ export const illustrator: GuideData = {
     {
       name: "SVG-Edit",
       love: "**It handles the occasional drawing** without fuss.",
-      miss: "**Controls that are easier to use.** One person also missed tools for combining and cutting shapes. Most of these comments are about older versions.",
+      miss: "**Easier controls** for combining and cutting shapes. Most comments concern older versions.",
       quotes: [
         {
           text: "It is an older project but it works quite well for me when I need to draw some SVG (not very often).",

@@ -53,8 +53,8 @@
       "t": "ONLYOFFICE vous permet de modifier gratuitement des fichiers Word hors ligne. Nous avons vérifié ce qu’il advenait des sauts de page, des commentaires et du suivi des modifications lorsque nous enregistrions une copie pour quelqu’un qui utilise Word."
     },
     "rev:onlyoffice:v.intro": {
-      "h": "56c5225d7ebd",
-      "t": "Le nombre de pages peut rester identique même quand les commentaires perdent leur place dans un document enregistré par **ONLYOFFICE Document Editor**."
+      "h": "bc419a47d55a",
+      "t": "**ONLYOFFICE Document Editor** vous permet de travailler gratuitement sur des fichiers Word hors ligne. Pour collaborer en direct, vous aurez besoin d’un service ou d’un serveur connecté."
     },
     "rev:onlyoffice:v.good[0]": {
       "h": "5178c65ea000",
@@ -377,12 +377,12 @@
       "t": "L’IA dans l’éditeur de documents ONLYOFFICE"
     },
     "rev:onlyoffice:rep:fb[0].love": {
-      "h": "144ba94c1eca",
-      "t": "**Travailler à plusieurs.** Une personne dit que c’est avant tout ce qui ne peut pas être remplacé dans Word."
+      "h": "8e6dc442c960",
+      "t": "**Écrire et éditer ensemble.**"
     },
     "rev:onlyoffice:rep:fb[0].miss": {
-      "h": "b15526addb35",
-      "t": "**Déplacer des images sans tâtonner.** Une personne utilise Word depuis presque toujours et ne sait toujours pas quelles sont les règles."
+      "h": "423ef8091023",
+      "t": "**Déplacer des images** sans décaler le reste de la page."
     },
     "rev:onlyoffice:rep:fb[0].q[0].text": {
       "h": "009b87b93d74",
@@ -401,12 +401,12 @@
       "t": "Hacker News, 2026"
     },
     "rev:onlyoffice:rep:fb[1].love": {
-      "h": "8042532dfa73",
-      "t": "**Les utilisateurs apprécient sa gestion des fichiers Word.** Une personne modifie un CV dans les deux applications sans constater de différence de mise en forme."
+      "h": "53f8dd7f8fe4",
+      "t": "**Conserver l’apparence des documents Word** lorsqu’on les modifie dans les deux applications."
     },
     "rev:onlyoffice:rep:fb[1].miss": {
-      "h": "46d084d6680a",
-      "t": "**Le suivi des modifications doit être fiable.** Une personne raconte que son équipe est partie après avoir perdu plusieurs jours de travail il y a quelques années. Une autre a remarqué un ralentissement pendant la saisie."
+      "h": "c7fe2ee730f2",
+      "t": "**Un suivi des modifications fiable** et moins de latence à la saisie. Un signalement plus ancien décrit la perte de plusieurs jours de travail."
     },
     "rev:onlyoffice:rep:fb[1].q[0].text": {
       "h": "6f61e63a9cee",
@@ -541,12 +541,12 @@
       "t": "Comparer les alternatives gratuites à Microsoft Word"
     },
     "orig:word:win.alt": {
-      "h": "e34472ba8b5a",
-      "t": "Microsoft Word pour Mac vérifie l’orthographe et la grammaire dans un article sur le café"
+      "h": "8d5cb5cf909a",
+      "t": "Microsoft Word en mode sombre affichant des notes de jardin partagé ainsi qu’un tableau des tâches de printemps, des équipes et des échéances."
     },
     "orig:word:slides[0].alt": {
-      "h": "e34472ba8b5a",
-      "t": "Microsoft Word pour Mac vérifie l’orthographe et la grammaire dans un article sur le café"
+      "h": "8d5cb5cf909a",
+      "t": "Microsoft Word en mode sombre affichant des notes de jardin partagé ainsi qu’un tableau des tâches de printemps, des équipes et des échéances."
     },
     "orig:word:slides[1].alt": {
       "h": "8543bacd7bde",
@@ -711,10 +711,6 @@
     "rev:onlyoffice:story:writing-together.img[0].detail": {
       "h": "9cb6dbef67ba",
       "t": "Coédition en direct"
-    },
-    "rev:onlyoffice:quickTake": {
-      "h": "f4dede00ccaa",
-      "t": "Utilisez **ONLYOFFICE Document Editor** hors ligne par vous-même. L’édition à plusieurs demande un service ou un serveur connecté."
     },
     "rev:onlyoffice:v.bad[3]": {
       "h": "9656bc3fde6c",

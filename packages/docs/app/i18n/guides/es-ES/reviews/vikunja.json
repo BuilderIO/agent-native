@@ -57,8 +57,8 @@
       "t": "Vikunja es una app de tareas de código abierto que puede usar en su propio servidor o contratar con alojamiento incluido. Permite compartir proyectos y verlos como lista, tablero, tabla o cronograma. Sus apps para móvil aún no están terminadas y las repeticiones de fechas son más sencillas que en Todoist."
     },
     "rev:vikunja:v.intro": {
-      "h": "40dfc6f0cd58",
-      "t": "Los plazos semanales pueden desaparecer sin aviso cuando importas un CSV al estilo de Todoist en **Vikunja** autohospedado."
+      "h": "746fe1abbf02",
+      "t": "Aloja **Vikunja** en tu propio servidor para compartir proyectos sin pagar por persona. Todoist te ofrece más opciones para tareas periódicas."
     },
     "rev:vikunja:v.good[0]": {
       "h": "99fbde328fd6",
@@ -285,12 +285,12 @@
       "t": "Demo de Vikunja"
     },
     "rev:vikunja:rep:fb[0].love": {
-      "h": "0ff01119bc2d",
-      "t": "**Compartir la lista de la compra.** Una persona que usa Vikunja en casa cuenta que su hogar ya no se queda sin leche por falta de comunicación."
+      "h": "0176c4b03cf0",
+      "t": "**Compartir listas domésticas** en un servidor en casa."
     },
     "rev:vikunja:rep:fb[0].miss": {
-      "h": "c87bb08bfa49",
-      "t": "**Atajos de teclado.** Una persona que probó Vikunja observó que los atajos de teclado habituales no funcionan en todas partes."
+      "h": "9a05d8cbdf66",
+      "t": "**Atajos de teclado coherentes** en toda la app."
     },
     "rev:vikunja:rep:fb[0].q[0].text": {
       "h": "e5e6ebb96437",
@@ -393,12 +393,12 @@
       "t": "No probado"
     },
     "rev:vikunja:perf": {
-      "h": "66cddafa543d",
-      "t": "**Vikunja es más rápido al importar un proyecto. Todoist te lleva antes a la primera tarea.** Ambos marcaron 250 tareas como completadas en menos de dos segundos."
+      "h": "435e86bb87fc",
+      "t": "**Vikunja importa un proyecto más rápido. Todoist te lleva antes a la primera tarea.** Ambos marcaron muchas tareas como completadas casi con la misma rapidez."
     },
     "orig:todoist:perf.summary": {
-      "h": "66cddafa543d",
-      "t": "**Vikunja es más rápido al importar un proyecto. Todoist te lleva antes a la primera tarea.** Ambos marcaron 250 tareas como completadas en menos de dos segundos."
+      "h": "435e86bb87fc",
+      "t": "**Vikunja importa un proyecto más rápido. Todoist te lleva antes a la primera tarea.** Ambos marcaron muchas tareas como completadas casi con la misma rapidez."
     },
     "orig:todoist:perf.scope": {
       "h": "bc23906f083f",
@@ -435,10 +435,6 @@
     "rev:vikunja:story:repeating-in-vikunja.clip.alt": {
       "h": "6a12207e4538",
       "t": "Los detalles de la tarea en Vikunja muestran que la tarea se repite cada dos semanas."
-    },
-    "rev:vikunja:quickTake": {
-      "h": "15fc118ff564",
-      "t": "En **Vikunja** autohospedado, edita las fechas dentro de la tarea. Arrastrar una barra de la línea de tiempo puede dejar el plazo sin cambios."
     }
   }
 }

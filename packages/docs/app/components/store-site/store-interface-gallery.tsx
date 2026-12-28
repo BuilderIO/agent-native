@@ -1,6 +1,6 @@
 import { useT } from "@agent-native/core/client/i18n";
 import { IconPlayerPlayFilled } from "@tabler/icons-react";
-import { type CSSProperties, useEffect, useState } from "react";
+import { type CSSProperties, useState } from "react";
 
 import { lightBackground, slideCredits } from "./guides/picture-credits";
 import { pictureFrame } from "./guides/picture-frames";
@@ -9,42 +9,9 @@ import type { Credit, Inline, StudyClip } from "./guides/types";
 import { Highlights } from "./store-highlights";
 import { pictureCopies } from "./store-picture-copies";
 import { CreditLine, creditText } from "./store-picture-credit";
+import { PictureLink } from "./store-picture-dialog";
 import { StoreScreenshot } from "./store-tiles";
 import { pictureSizes, StoreVideo } from "./store-video";
-
-/**
- * True only while the measured box, plus the 64px header, 54px section bar
- * and a gap below them, fits the window height. Re-measures on resize and on
- * box size changes (wrapped previews, switched slides), so a gallery that
- * grows too tall goes back to normal flow instead of sticking clipped.
- */
-export function useMeasuredFit<T extends HTMLElement>(offset = 130) {
-  const [el, setEl] = useState<T | null>(null);
-  const [fits, setFits] = useState(false);
-  useEffect(() => {
-    if (!el) {
-      setFits(false);
-      return;
-    }
-    const measure = () => el.scrollHeight + offset <= window.innerHeight;
-    const update = () => setFits(measure());
-    // A taller slide mid-scroll must not unstick and jump the picture away:
-    // size changes only latch on, window resizes recompute.
-    const latch = () => setFits((prev) => prev || measure());
-    update();
-    let observer: ResizeObserver | undefined;
-    if (typeof ResizeObserver !== "undefined") {
-      observer = new ResizeObserver(latch);
-      observer.observe(el);
-    }
-    window.addEventListener("resize", update);
-    return () => {
-      observer?.disconnect();
-      window.removeEventListener("resize", update);
-    };
-  }, [el, offset]);
-  return { ref: setEl, fits };
-}
 
 /**
  * No caption stays visible beside its picture. A license lives in `credit`.
@@ -58,7 +25,6 @@ export const visibleCaptions = new Set([
   "funnel-posthog",
   "dashboard-posthog",
   "opensky-mac-demo",
-  "handy-dictation-clip",
 ]);
 
 export function captionBasename(src: string) {
@@ -102,6 +68,7 @@ export function InterfaceGallery({
     alt: string;
     lead?: boolean;
     caption?: string | undefined;
+    modLabel?: string | undefined;
     source?: string | undefined;
     credit?: Credit | Credit[] | undefined;
     credits?: Inline[] | undefined;
@@ -139,6 +106,34 @@ export function InterfaceGallery({
   const previewWidth = Math.floor(
     ((600 - 12 * (slides.length - 1)) / slides.length) * 1.6,
   );
+  const attribution = (
+    <>
+      {(credits.length > 0 || note) && (
+        <span className={"mt-1 block " + creditText}>
+          {note && (
+            <span
+              className={
+                note === "store.modDetail.spedUp" ? "sr-only" : undefined
+              }
+            >
+              {t(note) + " "}
+            </span>
+          )}
+          <CreditLine credits={credits} />
+        </span>
+      )}
+      {slide.credits && slide.credits.length > 0 && (
+        <span className={"mt-1 block " + creditText}>
+          <InlineText parts={slide.credits} />
+        </span>
+      )}
+      {!credits.length && !slide.credits?.length && !note && slide.source && (
+        <span className={"mt-1 block " + creditText}>
+          <a href={slide.source}>{t("guideSections.publisherImage")}</a>
+        </span>
+      )}
+    </>
+  );
   const figure = (
     <figure
       className={
@@ -151,16 +146,15 @@ export function InterfaceGallery({
       {clip ? (
         <div
           style={
-            largeThumbs && !side && clip.width && clip.height
-              ? ({
-                  "--clip-aspect": `${clip.width / clip.height}`,
-                } as CSSProperties)
-              : undefined
+            {
+              width: `min(100%, ${clip.width}px)`,
+              "--clip-aspect": `${clip.width / clip.height}`,
+            } as CSSProperties
           }
           className={
-            "rounded-xl" +
+            "mx-auto rounded-xl" +
             (largeThumbs && !side
-              ? " mx-auto lg:max-w-[calc(max(340px,calc(100dvh-330px))*var(--clip-aspect))]"
+              ? " lg:max-w-[calc(max(340px,calc(100dvh-330px))*var(--clip-aspect))]"
               : "")
           }
         >
@@ -174,7 +168,30 @@ export function InterfaceGallery({
           />
         </div>
       ) : (
-        <a href={slide.src} className="block cursor-zoom-in">
+        <PictureLink
+          href={slide.src}
+          alt={slide.alt}
+          move={
+            slides.filter((item) => !item.clip).length > 1
+              ? (by) =>
+                  setSelected((i) => {
+                    let next = i;
+                    do {
+                      next = (next + by + slides.length) % slides.length;
+                    } while (slides[next]?.clip);
+                    return next;
+                  })
+              : undefined
+          }
+          caption={
+            <>
+              <Highlights text={slide.caption || slide.alt} />
+              {attribution}
+            </>
+          }
+          className="mx-auto block min-w-0 w-full cursor-zoom-in"
+          style={{ maxWidth: width }}
+        >
           <StoreScreenshot
             src={slide.src}
             hero={hero}
@@ -191,16 +208,16 @@ export function InterfaceGallery({
                 : undefined
             }
             className={
-              "w-full rounded-xl object-contain " +
-              (width ? "h-auto" : "aspect-[8/5]") +
+              "rounded-xl object-contain " +
+              (width ? "h-auto w-full" : "mx-auto w-auto max-w-full") +
               (border ? " border border-[var(--b-border-subtle)]" : "") +
               (lightBackground(slide.src) ? " bg-white" : "") +
               (largeThumbs && !side
-                ? " mx-auto lg:max-w-[calc(max(340px,calc(100dvh-330px))*var(--pic-aspect))]"
+                ? " mx-auto lg:max-w-[min(100%,calc(max(340px,calc(100dvh-330px))*var(--pic-aspect)))]"
                 : "")
             }
           />
-        </a>
+        </PictureLink>
       )}
       {slides.length > 1 && (
         <div
@@ -239,7 +256,11 @@ export function InterfaceGallery({
                 width={item.width ?? 1200}
                 height={item.height ?? 720}
                 sizes={
-                  side ? `(min-width: 1160px) ${previewWidth}px, 112px` : "80px"
+                  side
+                    ? `(min-width: 1160px) ${previewWidth}px, 112px`
+                    : largeThumbs
+                      ? "80px"
+                      : "(min-width: 640px) 96px, 72px"
                 }
                 alt=""
                 hero={false}
@@ -250,7 +271,7 @@ export function InterfaceGallery({
                     ? "aspect-[8/5] w-full border border-[var(--b-border-default)]"
                     : largeThumbs
                       ? "aspect-[5/3] w-20 shrink-0"
-                      : "aspect-[5/3] w-16")
+                      : "aspect-[5/3] w-18 sm:w-24")
                 }
               />
               {item.clip && (
@@ -263,6 +284,14 @@ export function InterfaceGallery({
             </button>
           ))}
         </div>
+      )}
+      {side && slide.modLabel && (
+        <figcaption
+          aria-live="polite"
+          className="mt-2 text-sm text-[var(--b-text-secondary)]"
+        >
+          {slide.modLabel}
+        </figcaption>
       )}
       {!side && (
         <figcaption
@@ -277,6 +306,7 @@ export function InterfaceGallery({
               {name}
             </span>
           )}
+          {slide.modLabel}
           {slide.caption &&
             (visibleCaptions.has(captionBasename(slide.src)) ? (
               <Highlights text={slide.caption} />
@@ -285,33 +315,7 @@ export function InterfaceGallery({
                 <Highlights text={slide.caption} />
               </span>
             ))}
-          {(credits.length > 0 || note) && (
-            <span className={"mt-1 block " + creditText}>
-              {note && (
-                <span
-                  className={
-                    note === "store.modDetail.spedUp" ? "sr-only" : undefined
-                  }
-                >
-                  {t(note) + " "}
-                </span>
-              )}
-              <CreditLine credits={credits} />
-            </span>
-          )}
-          {slide.credits && slide.credits.length > 0 && (
-            <span className={"mt-1 block " + creditText}>
-              <InlineText parts={slide.credits} />
-            </span>
-          )}
-          {!credits.length &&
-            !slide.credits?.length &&
-            !note &&
-            slide.source && (
-              <span className={"mt-1 block " + creditText}>
-                <a href={slide.source}>{t("guideSections.publisherImage")}</a>
-              </span>
-            )}
+          {attribution}
         </figcaption>
       )}
     </figure>

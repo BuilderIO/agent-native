@@ -8,9 +8,9 @@ export const conductorAlternatives: AlternativesGuide = {
       text: "Emdash pictures: staged example with a made-up shop.",
     },
   ],
-  lead: "**Will the new project be ready to run?** T3 Code skips setup for copies an agent creates without Full access.",
+  lead: "**Where should your agents work?** You can run tasks in the cloud or give each agent a separate copy of your project on your computer.",
   quickTake:
-    "**Conductor** for Mac cloud agents without running a server. **T3 Code** for Windows, Linux, Android, or multi-repo tasks. **Emdash** for a free cross-platform copy per task.",
+    "Choose **Conductor** for cloud agents on Mac.\nUse **T3 Code** for multi-repo work on Windows or Linux.\nTry **Emdash** for a free workspace per task.",
   overview:
     "**T3 Code lists conversations, while Conductor and Emdash list tasks as workspaces.** Conductor puts the pull request beside the chat so you can see what’s left before you merge. T3 Code brings a conversation back to the top when an agent needs an answer. Emdash gives each task its own copy of the project, with the changes and pull request in the same window.",
   original: {
@@ -110,7 +110,7 @@ export const conductorAlternatives: AlternativesGuide = {
   apps: {
     t3: {
       intro:
-        "T3 Code is an open-source app that puts your coding agents in one window and **lets you carry on from your phone**. Agent-Native Desktop, which we make, is built on it.",
+        "T3 Code is an open-source app that puts your coding agents in one window and **lets you carry on from your phone**.",
       slides: [
         {
           src: "/store-preview/guides/conductor/t3-thread.webp",

@@ -1,16 +1,16 @@
 {
   "units": {
     "alt:claude-code:lead": {
-      "h": "6a3d42aa386b",
-      "t": "**在 Claude Code 中撤销可能留下某些编辑。** 其检查点会跳过通过 shell 命令所做的更改。"
+      "h": "6030b88f453a",
+      "t": "**你是更想保留现有的 Claude Code 自动化配置，还是为每个项目选择不同的模型？**"
     },
     "alt:claude-code:quickTake": {
-      "h": "3397b98e7884",
-      "t": "**Claude Code** 适合 CLAUDE.md、hooks 和 Anthropic 云计划。**OpenCode** 适合选择提供商、本地模型和免费公开模型。**Codex CLI** 适合 OpenAI、Ollama/LM Studio 和 Codex Cloud。"
+      "h": "e91f110b5c9f",
+      "t": "需要 CLAUDE.md、hooks 和云端定时任务时保留 **Claude Code**。\n**OpenCode** 支持本地模型和免费公共模型。\n需要连接 Codex Cloud、Ollama 或 LM Studio 选 **Codex CLI**。"
     },
     "alt:claude-code:overview": {
-      "h": "ab5eac512747",
-      "t": "**这三款工具都能在对话中编辑项目、运行测试并显示更改，无需离开对话。**Claude Code 可以在 VS Code 中与你的文件并排使用，OpenCode 则可以在桌面应用中使用。Codex CLI 在终端中运行，其开发者表示，你也可以在桌面应用或 Codex Cloud 中继续使用。"
+      "h": "1f580256f6bd",
+      "t": "**想保留 Claude Code，同时使用 Codex 或 OpenCode？**T3 Code 将它们的对话和更改集中在同一个侧边栏中。如果你想换用其他智能体，下表对比了 Claude Code、OpenCode 和 Codex CLI。"
     },
     "alt:claude-code:orig.intro": {
       "h": "bd837983a393",
@@ -265,8 +265,8 @@
       "t": "修改尚未应用。"
     },
     "alt:claude-code:app:codex-cli.rev.intro": {
-      "h": "27ab4c136eed",
-      "t": "**其开发者表示，Codex CLI 在你的电脑本地运行。** 你可以用 ChatGPT 登录或使用 API 密钥来调用 OpenAI 模型，也可以连接到自己电脑上的模型服务器。"
+      "h": "0ea5c23d5555",
+      "t": "**Codex CLI 可免费安装。**要使用 OpenAI 模型，请登录包含 CLI 权限的 ChatGPT 账号，或使用单独计费的 API 密钥。我们还在未登录的情况下运行了本地模型。"
     },
     "alt:claude-code:app:codex-cli.rev.good[0]": {
       "h": "83240088b5f9",
@@ -337,8 +337,8 @@
       "t": "**尽量将说明放在 AGENTS.md 中随项目携带，** 并用 Git 进行撤销。"
     },
     "alt:claude-code:compat.table.caption": {
-      "h": "9fd529a051f7",
-      "t": "这三款应用都能直接处理你的代码，因此无需转换项目文件。每款应用都有各自设置权限、技能和钩子的方式。"
+      "h": "b033697dac8b",
+      "t": "这些工具都会直接打开你现有的文件夹。T3 Code 负责运行你选择的智能体，因此我们没有将其作为第四个智能体单独评分。"
     },
     "alt:claude-code:compat.table.col[0]": {
       "h": "cd20ee42e310",
@@ -365,16 +365,16 @@
       "t": "如果一个文件夹中同时有这两种文件，OpenCode 会使用 AGENTS.md；它的 Claude Agent 模式会跳过 Claude Code 指令。撤销时会跳过已忽略的文件和**超过 2 MB 的新文件**。"
     },
     "alt:claude-code:compat.table.row[1].c[0]": {
-      "h": "0ef7eb9d4f68",
-      "t": "仅在设置中添加后才会读取"
+      "h": "f607aebffef1",
+      "t": "Claude Code 仍会读取 CLAUDE.md"
     },
     "alt:claude-code:compat.table.row[1].c[1]": {
-      "h": "5e2c23eca99c",
-      "t": "无法撤销文件修改"
+      "h": "16f98a0b02c1",
+      "t": "选择 New worktree 创建独立副本"
     },
     "alt:claude-code:compat.table.row[1].c[2]": {
-      "h": "08f50ae407ee",
-      "t": "Codex CLI 会读取 AGENTS.md。你可以在设置中将 CLAUDE.md 添加为备用文件名；如果缺少 AGENTS.md，Codex CLI 就会读取 CLAUDE.md。连按两次 Esc 只会在聊天中退回上一步，因此要还原文件修改，需要使用 Git。"
+      "h": "4781e33de573",
+      "t": "打开同一个文件夹并选择 Claude Code。输入 $ 查看技能。在 Settings → Tools 中，于 Found in your agents 下查找 MCP 服务器。"
     },
     "alt:claude-code:cred[0].text": {
       "h": "033f7d52de60",
@@ -401,8 +401,8 @@
       "t": "终端中的 Claude Code：一个会话等待输入，一个正在运行，两个已完成"
     },
     "orig:claude-code:ch[0].fit": {
-      "h": "9d248eeb598a",
-      "t": "适合在终端中使用 Google 的模型"
+      "h": "f5dd4dad9f73",
+      "t": "适合保留 Claude Code，并将其更改与 Codex 和 OpenCode 一同审查"
     },
     "orig:claude-code:perf.summary": {
       "h": "d04d0e92fcee",
@@ -493,16 +493,16 @@
       "t": "。"
     },
     "cmp:claude-code:gridIntro": {
-      "h": "c5268cc69851",
-      "t": "**这三款应用都支持项目指令、权限、技能和辅助代理。**Claude Code 和 OpenCode 都说明了各自的撤销限制；Codex CLI 则无法撤销文件编辑。\n\nOpenCode 支持更多模型服务商。Anthropic 可以在您的电脑关机时运行 Claude Code 的定时任务，Codex CLI 则可以在 Codex Cloud 中开启会话。"
+      "h": "50c77e733d92",
+      "t": "**Claude Code、OpenCode 和 Codex CLI 均支持项目指令、权限、技能和辅助智能体。**T3 Code 让你在一个窗口中同时使用这三者，因此我们将其作为工作区单独比较。Claude Code 和 OpenCode 都说明了各自可撤销操作的限制，而 Codex CLI 不支持撤销文件编辑。\n\nOpenCode 支持更多模型提供商。Anthropic 可以在你的电脑关机时运行 Claude Code 的定时任务，而 Codex CLI 可以在 Codex Cloud 上开启会话。"
     },
     "cmp:claude-code:takeaway": {
-      "h": "e4a3c0771b52",
-      "t": "**改用 OpenCode，** 如果你想使用不同的模型提供商，或在本地运行模型，包括在公开项目中使用免费模型。\n\n**改用 Codex CLI，** 如果你想在终端中使用 OpenAI 的模型、通过 Ollama 或 LM Studio 在自己的电脑上使用模型，或使用 Codex Cloud 上的会话。OpenAI 的模型需要 ChatGPT 套餐或 API 额度；本地模型两者都不需要。**Codex CLI 没有撤销文件编辑的功能，所以 Git 是你的回退方式。**\n\n**继续使用 Claude Code，** 如果你依赖自己的 Claude 设置和 hooks，或希望在笔记本电脑合上时由 Anthropic 运行定时任务。"
+      "h": "cbed96b361b8",
+      "t": "**切换到 OpenCode**，如果你希望使用不同的模型提供商或在本地运行模型（包括在公开项目中使用免费模型）。\n\n**切换到 Codex CLI**，如果你希望在终端中使用 OpenAI 的模型、通过 Ollama 或 LM Studio 在自己电脑上运行模型，或在 Codex Cloud 上开启会话。该 CLI 免费。使用 OpenAI 模型会消耗符合条件的 ChatGPT 额度，或通过单独计费的 API 密钥结算；本地模型则两者都不需要。**Codex CLI 不支持撤销文件编辑，因此回退需要依靠 Git。**\n\n**尝试 T3 Code**，如果你想一起审查 Claude Code 和 Codex 的更改。你仍然使用各自智能体的账号。\n\n**继续使用 Claude Code**，如果你依赖现有的 Claude 设置和钩子，或者希望在合上笔记本电脑时由 Anthropic 运行定时任务。"
     },
     "cmp:claude-code:method": {
-      "h": "703336e64028",
-      "t": "我们于 2026 年 12 月检查了 Codex CLI 0.180.0、Claude Code 2.1.355 和 OpenCode 2.6.7。功能信息来自开发者文档和公开代码，费用信息来自开发者的价格表。评分不代表哪款应用写代码更好。\n\n我们在终端中计时运行了三项脚本任务，三款应用都没有运行 AI 模型。\n\n每项功能完全支持得 1 分，部分支持得 0.5 分。OpenCode 在电脑关机时运行定时任务这一项得 0.5 分，因为你必须让另一台机器保持运行。Codex CLI 在同一项得 0.5 分，因为它支持云端会话，但 CLI 没有定时任务命令。\n\n用户反馈：各应用的反馈来源列在对应报告中。正面反馈得 1 分，褒贬不一的反馈得 0.5 分。\n\n从 2025 年 12 月到 2026 年 11 月，Claude Code 和 OpenCode 每个月都有一个带日期和编号的版本。Codex CLI 在这些月份也都有稳定版，从 2025 年 12 月 4 日的 rust-v0.65.0 到 2026 年 11 月 18 日的 rust-v0.170.0。\n\nClaude Code 和 OpenCode 的截图由各自开发者提供，展示的是不同项目。部分截图使用的是较早期的模型。我们于 2026 年 12 月 24 日在同一台 Mac 上拍摄了 Codex CLI 的两张截图，使用 0.180.0 版本和 qwen3:8b 模型，未登录账号。项目中的一个文件为模型说明了每项任务的做法。之前测试时的尝试都失败了。有一次，模型修改了商店的代码，却仍然声称所有测试都通过。\n\nAnthropic 开发了 Claude Code 和起草本指南的 Claude 模型。OpenAI 的 GPT 对本指南进行了编辑。Google 的 Gemini 和 Meta 的 Muse 协助整理用户反馈。OpenAI、Google 和 Meta 也都开发编程工具。"
+      "h": "57bd1dd71d3b",
+      "t": "我们于 2026 年 12 月检查了 Codex CLI 0.180.0、Claude Code 2.1.355 和 OpenCode 2.6.7。功能信息来自开发者文档和公开代码，费用信息来自开发者的价格表。评分不代表哪款应用写代码更好。\n\n我们在终端中计时运行了三项脚本任务，三款应用都没有运行 AI 模型。\n\n每项功能完全支持得 1 分，部分支持得 0.5 分。OpenCode 在电脑关机时运行定时任务这一项得 0.5 分，因为你必须让另一台机器保持运行。Codex CLI 在同一项得 0.5 分，因为它支持云端会话，但 CLI 没有定时任务命令。\n\n用户反馈：各应用的反馈来源列在对应报告中。正面反馈得 1 分，褒贬不一的反馈得 0.5 分。\n\nClaude Code 和 OpenCode 的截图由各自开发者提供，展示的是不同项目。部分截图使用的是较早期的模型。我们于 2026 年 12 月 24 日在同一台 Mac 上拍摄了 Codex CLI 的两张截图，使用 0.180.0 版本和 qwen3:8b 模型，未登录账号。项目中的一个文件为模型说明了每项任务的做法。之前测试时的尝试都失败了。有一次，模型修改了商店的代码，却仍然声称所有测试都通过。\n\nAnthropic 开发了 Claude Code 和起草本指南的 Claude 模型。OpenAI 的 GPT 对本指南进行了编辑。Google 的 Gemini 和 Meta 的 Muse 协助整理用户反馈。OpenAI、Google 和 Meta 也都开发编程工具。"
     },
     "cmp:claude-code:row:project-instructions.note": {
       "h": "f21dd8818d8b",
@@ -725,16 +725,16 @@
       "t": "OpenCode 的权限"
     },
     "cmp:claude-code:link[0]": {
-      "h": "a28c62554f55",
-      "t": "Claude Code 设置"
+      "h": "c0aca1aa4cae",
+      "t": "T3 Code 评测"
     },
     "cmp:claude-code:link[1]": {
-      "h": "ddbfd197b92c",
-      "t": "Codex CLI"
+      "h": "09ffc8a855e8",
+      "t": "Codex CLI 登录与计费"
     },
     "cmp:claude-code:link[2]": {
-      "h": "9ac1a92890bd",
-      "t": "适用于 Windows 的 ChatGPT 桌面应用"
+      "h": "ffe0ceda3bac",
+      "t": "T3 Code 的 MCP 设置"
     },
     "gr:alternatives/claude-code:Claude Code:Compatibility.s": {
       "h": "2a89f3794867",
@@ -757,12 +757,40 @@
       "t": "打开虚构 Summit Studio 项目的 OpenCode 网页版。在消息框中输入 @src/ 会打开文件提及选择器并滚动浏览 TypeScript 和 CSS 文件，随后关闭选择器并清空输入框。"
     },
     "orig:claude-code:ch[1].fit": {
+      "h": "9d248eeb598a",
+      "t": "适合在终端中使用 Google 的模型"
+    },
+    "orig:claude-code:ch[2].fit": {
       "h": "20cd4534d173",
       "t": "适合使用自选模型并将每次修改自动提交到 Git 的免费开源终端助手"
     },
-    "orig:claude-code:ch[2].fit": {
+    "cmp:claude-code:link[5]": {
+      "h": "9ac1a92890bd",
+      "t": "适用于 Windows 的 ChatGPT 桌面应用"
+    },
+    "cmp:claude-code:link[4]": {
+      "h": "ddbfd197b92c",
+      "t": "Codex CLI"
+    },
+    "cmp:claude-code:link[3]": {
+      "h": "a28c62554f55",
+      "t": "Claude Code 设置"
+    },
+    "orig:claude-code:ch[3].fit": {
       "h": "6a1059012a0e",
       "t": "适合搭配自选模型使用的免费开源智能体"
+    },
+    "alt:claude-code:compat.table.row[2].c[0]": {
+      "h": "0ef7eb9d4f68",
+      "t": "仅在设置中添加后才会读取"
+    },
+    "alt:claude-code:compat.table.row[2].c[1]": {
+      "h": "5e2c23eca99c",
+      "t": "无法撤销文件修改"
+    },
+    "alt:claude-code:compat.table.row[2].c[2]": {
+      "h": "08f50ae407ee",
+      "t": "Codex CLI 会读取 AGENTS.md。你可以在设置中将 CLAUDE.md 添加为备用文件名；如果缺少 AGENTS.md，Codex CLI 就会读取 CLAUDE.md。连按两次 Esc 只会在聊天中退回上一步，因此要还原文件修改，需要使用 Git。"
     }
   }
 }

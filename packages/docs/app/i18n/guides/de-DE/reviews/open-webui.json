@@ -105,8 +105,8 @@
       "t": "Wir haben geprüft, welche Funktionen die Apps bieten. Die Qualität einer Antwort hängt vom gewählten Modell ab."
     },
     "rev:open-webui:method[3][0]": {
-      "h": "452183266835",
-      "t": "Das Aktivitätsdiagramm zählt Codeänderungen. Bei der Entwicklungsbewertung zählen Monate mit einem datierten App-Release."
+      "h": "d1a5366dce5b",
+      "t": "Das Aktivitätsdiagramm zählt Codeänderungen."
     },
     "rev:open-webui:method[4][0]": {
       "h": "03e9926f9894",
@@ -469,12 +469,12 @@
       "t": "Was Mods sind"
     },
     "rev:open-webui:rep:fb[0].love": {
-      "h": "e769facad95d",
-      "t": "Viele Funktionen an einem Ort. Eine Person nannte es als App für Code, Suche, Sprache, Bilder und Gedächtnis „einfach meilenweit voraus“. Eine andere bekam eine Django-Frage „perfekt“ beantwortet."
+      "h": "eb2550fdd745",
+      "t": "**Code, Suche, Sprache, Bilder und Gedächtnis** in einer einzigen App."
     },
     "rev:open-webui:rep:fb[0].miss": {
-      "h": "e2c86c7e2a69",
-      "t": "Geschwindigkeit und Übersicht. Eine Person beschreibt im Browser eine „Verzögerung von über 1 Sekunde zwischen Tastendruck und Eingabe“. Eine andere sagt: „Die Seitenleiste ist ein Dschungel, und Chats zu finden ist schwierig“."
+      "h": "297e6b2e7842",
+      "t": "**Schnelleres Tippen** und eine Seitenleiste, mit der sich Chats leichter finden lassen."
     },
     "rev:open-webui:rep:fb[0].q[0].text": {
       "h": "c848ed2d33d1",
@@ -509,12 +509,12 @@
       "t": "Hacker News, 2026"
     },
     "rev:open-webui:rep:fb[1].love": {
-      "h": "2bc9a1ad7f11",
-      "t": "Eine Person nennt es „eine bessere ChatGPT-Oberfläche als ChatGPT“, eine andere lobt die Offline-Einrichtung mit Ollama als „kaum zu übertreffen“ für Arbeiten mit hohen Datenschutzanforderungen.\n\nEin Team, das Open WebUI mit eigenen Modellen nutzt, sagt, es „lässt sich einfach einrichten und warten“."
+      "h": "82f05a123e6e",
+      "t": "**Eine vertraute Oberfläche für lokale Modelle** und unkomplizierte Wartung auf einem privaten Server."
     },
     "rev:open-webui:rep:fb[1].miss": {
-      "h": "bc5dac7a1e7d",
-      "t": "Für ein Chatfenster ist es ressourcenintensiv. Eine Person gab auf, nachdem sie viele Gigabyte an Abhängigkeiten heruntergeladen hatte. Eine andere erwähnte „riesige Docker-Images“ und Lücken in der Benutzeroberfläche.\n\nBei einer weiteren Person belegte es „satte 960 MB“ Arbeitsspeicher, obwohl alle Modelle anderswo gehostet waren."
+      "h": "bf9015b52142",
+      "t": "**Kleinere Downloads** und geringerer Speicherverbrauch."
     },
     "rev:open-webui:rep:fb[1].q[0].text": {
       "h": "331ddcf0de52",
@@ -723,10 +723,6 @@
     "rev:open-webui:story:extra-setup.clip.alt": {
       "h": "436d70387991",
       "t": "Web-Search-Seite in den Admin Settings von Open WebUI 0.14.3 in einer isolierten Instanz, auf der das Einschalten von Enable Web Search den Schalter Web Search Confirmation, das geschlossene Auswahlfeld Web Search Engine, Search Limits und Domain Filter List einblendet und das erneute Ausschalten sie wieder ausblendet, ohne API-Schlüssel einzugeben, eine Engine auszuwählen oder eine Suche auszuführen"
-    },
-    "rev:open-webui:quickTake": {
-      "h": "3e8bb06f2062",
-      "t": "Wähle **Open WebUI** für lokalen Chat. Die Vollversion bietet Dokumentensuche, die die installierte Edition auslässt."
     }
   }
 }

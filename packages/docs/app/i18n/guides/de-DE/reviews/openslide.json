@@ -45,16 +45,16 @@
       "t": "**Wähle die Agent-Native-Version**, um mit einer Beispielpräsentation zu starten und Änderungen selbst vorzunehmen. **Wähle die Terminal-Version**, um Claude Code oder Codex einen ersten Entwurf schreiben zu lassen.\n\nBehalte PowerPoint, wenn deine Arbeit meist mit einer PPTX-Datei beginnt. Muss dein Kunde die Zahlen in einem Diagramm aktualisieren, erstelle es in PowerPoint. Unser exportiertes Diagramm war ein Bild."
     },
     "rev:openslide:feedback": {
-      "h": "1f01e93ea599",
-      "t": "Die Noten von Open Slide umfassen Funktionen, Kompatibilität, Leistung, Entwicklung und Nutzerfeedback. Die Note für Funktionen gibt Teilpunkte für Aufgaben mit Einschränkungen oder die einen Mod erfordern. Die Mods zum Überspringen von Folien und zum Drucken von Handouts funktionieren in der Agent-Native-Version. Wir fanden keinen PowerPoint-Import im Quellcode von Open Slide 2.6.0. Wir haben versucht, eine PowerPoint-Datei in der Agent-Native-Version zu importieren. Außerdem haben wir einen Kommentar an unsere eigene Beispielfolie in einem lokalen Build der Agent-Native-Version angeheftet. Die übrigen Details zu dieser Version stammen aus ihrem Quellcode. Die anderen Funktionen haben wir anhand der Dokumentation der Hersteller und des Codes von Open Slide geprüft. Claude Code folgte der von Open Slide 2.6.0 mit CLI 2.0.1 installierten Anleitung zum Schreiben von Folien. Die exportierte PowerPoint-Datei haben wir getrennt vom Test mit drei Folien geprüft. Das integrierte Agentenpanel haben wir nicht verwendet. Für Entwicklung zählen wir, in wie vielen der letzten 12 vollen Monate es ein datiertes Release gab, beginnend mit dem ersten vollen Monat nach dem Start bei neueren Apps. Zitate stammen aus der öffentlichen Issue-Liste von Open Slide, wohin Menschen gehen, wenn etwas kaputtgeht, und beeinflussen keine Note."
+      "h": "aa33648413ab",
+      "t": "Die Noten von Open Slide umfassen Funktionen, Kompatibilität, Leistung, Entwicklung und Nutzerfeedback. Die Note für Funktionen gibt Teilpunkte für Aufgaben mit Einschränkungen oder die einen Mod erfordern. Die Mods zum Überspringen von Folien und zum Drucken von Handouts funktionieren in der Agent-Native-Version. Wir fanden keinen PowerPoint-Import im Quellcode von Open Slide 2.6.0. Wir haben versucht, eine PowerPoint-Datei in der Agent-Native-Version zu importieren. Außerdem haben wir einen Kommentar an unsere eigene Beispielfolie in einem lokalen Build der Agent-Native-Version angeheftet. Die übrigen Details zu dieser Version stammen aus ihrem Quellcode. Die anderen Funktionen haben wir anhand der Dokumentation der Hersteller und des Codes von Open Slide geprüft. Claude Code folgte der von Open Slide 2.6.0 mit CLI 2.0.1 installierten Anleitung zum Schreiben von Folien. Die exportierte PowerPoint-Datei haben wir getrennt vom Test mit drei Folien geprüft. Das integrierte Agentenpanel haben wir nicht verwendet. Zitate stammen aus der öffentlichen Issue-Liste von Open Slide, wohin Menschen gehen, wenn etwas kaputtgeht, und beeinflussen keine Note."
     },
     "rev:openslide:desc": {
       "h": "6b440dc88cfa",
       "t": "Open Slide erstellt neue Präsentationen im Breitbildformat, entweder manuell in Agent-Native oder über Claude Code und Codex im Terminal. Bestehende PowerPoint-Dateien (.pptx) lassen sich nicht importieren."
     },
     "rev:openslide:v.intro": {
-      "h": "6efc2ba4fa98",
-      "t": "Ein in **Open Slide** erstelltes Deck kann präsentationsbereit sein und sich in PowerPoint doch schwer aktualisieren lassen, besonders die Diagramme."
+      "h": "c76623f801e5",
+      "t": "**Open Slide** lässt dich eine neue Präsentation manuell oder mit einem Coding-Agenten erstellen. Es kann keine bestehende PowerPoint-Präsentation öffnen."
     },
     "rev:openslide:v.good[0]": {
       "h": "776978049b7c",
@@ -293,8 +293,8 @@
       "t": "Slidev"
     },
     "rev:openslide:rep:fb[0].love": {
-      "h": "bcd3c91d6236",
-      "t": "Ein Nutzer findet **das Aussehen der exportierten Folien** gut, obwohl sich Tabellen nur schwer bearbeiten lassen."
+      "h": "eb170c0a9b5b",
+      "t": "**Das Aussehen exportierter Folien.**"
     },
     "rev:openslide:rep:fb[0].miss": {
       "h": "f0aaa3e7553f",
@@ -441,12 +441,8 @@
       "t": "Das Deck, das Open Slide exportierte, geöffnet in PowerPoint mit ausgewählter SCIENCE-Textbox zum Bearbeiten"
     },
     "rev:openslide:perf": {
-      "h": "4b5740128a43",
-      "t": "**PowerPoint erstellte am frühesten ein PDF aus einer Präsentation mit 465 Folien.** Es brauchte wenige Sekunden, Open Slide etwa neun und die Webversion von DeckCraft fast vier Minuten. DeckCraft speicherte eine PowerPoint-Datei etwas früher als PowerPoint, und PowerPoint öffnete die Präsentation zuerst. Der PDF-Export von DeckCraft ist inzwischen etwa doppelt so schnell geworden."
-    },
-    "rev:openslide:quickTake": {
-      "h": "24e4e6711523",
-      "t": "Baue ein Deck von Hand in **Open Slide** oder bitte einen Codieragenten, es aus dem Terminal zu entwerfen."
+      "h": "0b40a68f8af0",
+      "t": "**PowerPoint hat ein PDF aus einer sehr langen Präsentation am schnellsten erstellt**, vor Open Slide, während die Web-Edition von DeckCraft weit zurücklag. DeckCraft speicherte eine PowerPoint-Datei etwas schneller als PowerPoint, und PowerPoint öffnete die Präsentation zuerst. Der PDF-Export von DeckCraft ist inzwischen schneller geworden."
     },
     "rev:openslide:qa[6][0]": {
       "h": "10661b8e3939",

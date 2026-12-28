@@ -1,7 +1,7 @@
 import type { Trial } from "../store-fieldwork";
 
 const summary =
-  "**MuseScore Studio opened the score fastest. Sibelius First was quickest to change its key.** On a Mac, both transposed it in under a second and exported MIDI almost instantly. LilyPond with Frescobaldi took several seconds to open and transpose the score.\n\nOn a much longer score, Sibelius transposed far faster, while MuseScore opened and pasted far faster.";
+  "**MuseScore Studio opened the score fastest. Sibelius First was quickest to change its key.** On a Mac, both transposed it and exported MIDI almost instantly, while LilyPond with Frescobaldi was much slower to open and transpose it.\n\nOn a much longer score, Sibelius transposed far faster, while MuseScore opened and pasted far faster.";
 const method =
   "We tested the free Sibelius First 26.11, MuseScore Studio 4.7.8 and Frescobaldi 4.0.8 with LilyPond 2.26.0 on one M4 Mac with 16 GB of memory and macOS 26.6.2 on December 27, 2026. All three opened the same 240-bar score with 7,680 notes, transposed all of it up a major third and exported it as MIDI. Each app ran five rounds, the order rotated each round, and the middle time counts. Each app stayed open, with no score loaded, between rounds. We timed opening and transposing from the confirming click or key to the last visible change in a screen recording, and MIDI export until the file was written. Every MIDI file had all 7,680 transposed notes at the right pitch and time. Each app gets a tenth of a second per job without a deduction, and a job only counts if at least one app needed a second or more. We didn’t time the full edition of Sibelius.";
 const limits =

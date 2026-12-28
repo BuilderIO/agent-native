@@ -56,14 +56,16 @@ afterEach(() => {
   vi.restoreAllMocks();
   localStorage.clear();
 });
+// oracle-change: A RAW export failure must not disable installation.
 it.each([
-  ["app", "lightcraft", "a crash with RAW photos"],
-  ["mod", "lightcraft-focus-peaking", "a crash with RAW photos"],
-] as const)("says why Get is paused on the %s page of %s", (type, id, fix) => {
+  ["app", "lightcraft"],
+  ["mod", "lightcraft-focus-peaking"],
+  ["mod", "lightcraft-blink-compare"],
+] as const)("keeps the %s download for %s available", (type, id) => {
   show("Macintosh; Intel Mac OS X", id, type);
-  expect(screen.getByText(`Get is paused while we fix ${fix}.`)).toBeTruthy();
-  expect(screen.queryByRole("link")).toBeNull();
-  expect(screen.queryByRole("button")).toBeNull();
+  expect(screen.getByRole("link", { name: /^Get/ }).getAttribute("href")).toBe(
+    "/download/#store=" + type + "/" + id,
+  );
 });
 // oracle-change: the Get dialog now names Agent-Native before download and opens the selected listing after installation.
 it("keeps FilmCraft selected from the installer chooser through the Desktop link", async () => {
@@ -448,9 +450,9 @@ it("gives every released mod the way into Desktop that fits it", () => {
       Object.entries(kinds).map(([kind, ids]) => [kind, ids.length]),
     ),
   ).toEqual({
-    mod: 166,
-    // oracle-change: draw.io adds two mods that open its Desktop app.
-    app: 29,
+    mod: 168,
+    // oracle-change: both Kdenlive mods open the app listing.
+    app: 23,
     search: 6,
     terminal: terminal.length,
     none: 4,
@@ -492,9 +494,11 @@ it.each([false, true])(
     expect(
       choice.getByRole("link", { name: /App only/ }).getAttribute("href"),
     ).toBe("https://dbeaver.io/download/");
-    fireEvent.click(
-      choice.getByRole("button", { name: /Get via Agent-Native/ }),
-    );
+    const primary = choice.getByRole("button", {
+      name: /Get via Agent-Native Recommended/,
+    });
+    expect(primary.contains(choice.getByText("Recommended"))).toBe(true);
+    fireEvent.click(primary);
     const setup = within(
       await screen.findByRole("dialog", {
         name: "Get DBeaver via Agent-Native",
@@ -560,5 +564,30 @@ it.each([502, 429])(
         "href",
       ),
     ).toContain("%23store%3Dapp%2Fdbeaver");
+  },
+);
+
+it.each([
+  ["app", "kdenlive"],
+  ["mod", "kdenlive-cut-pauses"],
+  ["mod", "kdenlive-vertical-copy"],
+] as const)(
+  "opens the Kdenlive listing for %s %s on Apple silicon",
+  async (type, id) => {
+    vi.stubGlobal("fetch", async () => Response.json(release));
+    show("Macintosh; Intel Mac OS X", id, type);
+    const get = screen.getByRole("link", { name: /^Get/ });
+    expect(get.getAttribute("href")).toBe(
+      "/download/#store=" + type + "/" + id,
+    );
+    fireEvent.click(get);
+    const dialog = within(screen.getByRole("dialog"));
+    const arm = await dialog.findByTitle("Download for Apple Silicon");
+    expect(arm.getAttribute("href")).toBe(release.assets.at(0)?.url);
+    expect(dialog.queryByText(/Download for Intel|npx/)).toBeNull();
+    fireEvent.click(arm);
+    expect(
+      dialog.getByRole("link", { name: /Open Kdenlive/ }).getAttribute("href"),
+    ).toBe("agentnative-app://store/app/kdenlive");
   },
 );

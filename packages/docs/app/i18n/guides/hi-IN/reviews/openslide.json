@@ -45,16 +45,16 @@
       "t": "**नमूना डेक से शुरुआत करके खुद बदलाव करने के लिए Agent-Native संस्करण चुनें।** **Claude Code या Codex से पहला ड्राफ्ट लिखवाने के लिए टर्मिनल संस्करण चुनें।**\n\nयदि आपका अधिकांश काम PPTX फ़ाइल से शुरू होता है, तो PowerPoint बनाए रखें। यदि आपके क्लाइंट को चार्ट के अंक अपडेट करने हैं, तो उसे PowerPoint में बनाएँ। हमारा एक्सपोर्ट किया गया चार्ट एक तस्वीर था।"
     },
     "rev:openslide:feedback": {
-      "h": "1f01e93ea599",
-      "t": "Open Slide के grades सुविधाओं, अनुकूलता, प्रदर्शन, विकास और उपयोगकर्ता प्रतिक्रिया को कवर करते हैं। सुविधाओं का grade उन कार्यों के लिए आंशिक क्रेडिट देता है जिनमें सीमाएँ हैं या जिन्हें mod की ज़रूरत है। slides छोड़ने और handouts छापने के mods Agent-Native version में काम करते हैं। हमें Open Slide के 2.6.0 source code में कोई PowerPoint importer नहीं मिला। हमने Agent-Native version में एक PowerPoint फ़ाइल आयात करने की कोशिश की। हमने Agent-Native version के स्थानीय build में अपने ही नमूना slide पर एक comment भी पिन किया। उस version के बारे में अन्य विवरण उसके source code से आते हैं। हमने अन्य सुविधाओं की जाँच makers के दस्तावेज़ों और Open Slide के code के विरुद्ध की। Claude Code ने Open Slide 2.6.0 द्वारा CLI 2.0.1 के साथ स्थापित slide-writing guide का पालन किया। हमने तीन-slide test से अलग, export की गई PowerPoint फ़ाइल का निरीक्षण किया। हमने अंतर्निहित agent panel का उपयोग नहीं किया। Development के लिए, हम गिनते हैं कि पिछले 12 पूर्ण महीनों में से कितनों में तारीख़-युक्त release हुई, नए apps के लिए लॉन्च के बाद पहले पूर्ण महीने से शुरू करके। उद्धरण Open Slide की सार्वजनिक issue list से आते हैं, जहाँ लोग तब जाते हैं जब कुछ टूटता है, और वे grade को प्रभावित नहीं करते।"
+      "h": "aa33648413ab",
+      "t": "Open Slide के grades सुविधाओं, अनुकूलता, प्रदर्शन, विकास और उपयोगकर्ता प्रतिक्रिया को कवर करते हैं। सुविधाओं का grade उन कार्यों के लिए आंशिक क्रेडिट देता है जिनमें सीमाएँ हैं या जिन्हें mod की ज़रूरत है। slides छोड़ने और handouts छापने के mods Agent-Native version में काम करते हैं। हमें Open Slide के 2.6.0 source code में कोई PowerPoint importer नहीं मिला। हमने Agent-Native version में एक PowerPoint फ़ाइल आयात करने की कोशिश की। हमने Agent-Native version के स्थानीय build में अपने ही नमूना slide पर एक comment भी पिन किया। उस version के बारे में अन्य विवरण उसके source code से आते हैं। हमने अन्य सुविधाओं की जाँच makers के दस्तावेज़ों और Open Slide के code के विरुद्ध की। Claude Code ने Open Slide 2.6.0 द्वारा CLI 2.0.1 के साथ स्थापित slide-writing guide का पालन किया। हमने तीन-slide test से अलग, export की गई PowerPoint फ़ाइल का निरीक्षण किया। हमने अंतर्निहित agent panel का उपयोग नहीं किया। उद्धरण Open Slide की सार्वजनिक issue list से आते हैं, जहाँ लोग तब जाते हैं जब कुछ टूटता है, और वे grade को प्रभावित नहीं करते।"
     },
     "rev:openslide:desc": {
       "h": "6b440dc88cfa",
       "t": "Open Slide नए वाइडस्क्रीन डेक बनाता है। आप उन्हें Agent-Native में खुद बना सकते हैं या टर्मिनल में Claude Code और Codex की मदद से। इसमें मौजूदा PowerPoint (.pptx) फ़ाइलें इंपोर्ट नहीं की जा सकतीं।"
     },
     "rev:openslide:v.intro": {
-      "h": "6efc2ba4fa98",
-      "t": "**Open Slide** में बनाई गई डेक प्रस्तुत करने के लिए तैयार हो सकती है फिर भी PowerPoint में अपडेट करना कठिन हो सकता है, खासकर चार्ट।"
+      "h": "c76623f801e5",
+      "t": "**Open Slide** आपको हाथ से या कोडिंग एजेंट की मदद से एक नई प्रस्तुति बनाने की सुविधा देता है। यह किसी मौजूदा PowerPoint डेक को नहीं खोल सकता।"
     },
     "rev:openslide:v.good[0]": {
       "h": "776978049b7c",
@@ -293,8 +293,8 @@
       "t": "Slidev"
     },
     "rev:openslide:rep:fb[0].love": {
-      "h": "bcd3c91d6236",
-      "t": "एक उपयोगकर्ता को **एक्सपोर्ट की गई स्लाइड का लुक पसंद है**, हालाँकि तालिकाओं को संपादित करना मुश्किल है।"
+      "h": "eb170c0a9b5b",
+      "t": "**एक्सपोर्ट की गई स्लाइड्स का लुक।**"
     },
     "rev:openslide:rep:fb[0].miss": {
       "h": "f0aaa3e7553f",
@@ -441,12 +441,8 @@
       "t": "Open Slide द्वारा निर्यात किया गया डेक, PowerPoint में खुला हुआ, जिसके SCIENCE टेक्स्ट बॉक्स को संपादन के लिए चुना गया है"
     },
     "rev:openslide:perf": {
-      "h": "4b5740128a43",
-      "t": "**465 स्लाइड वाले प्रेज़ेंटेशन की PDF सबसे पहले PowerPoint ने बनाई।** उसे कुछ सेकंड लगे, Open Slide को करीब नौ और DeckCraft के वेब संस्करण को लगभग चार मिनट। DeckCraft ने PowerPoint फ़ाइल PowerPoint से थोड़ा पहले सहेजी, और प्रेज़ेंटेशन सबसे पहले PowerPoint ने खोला। तब से DeckCraft का PDF एक्सपोर्ट लगभग दोगुना तेज़ हो गया है।"
-    },
-    "rev:openslide:quickTake": {
-      "h": "24e4e6711523",
-      "t": "**Open Slide** में डेक हाथ से बनाएँ या किसी कोडिंग एजेंट से टर्मिनल से इसका मसौदा बनवाएँ।"
+      "h": "0b40a68f8af0",
+      "t": "**बहुत लंबे डेक का PDF सबसे जल्दी PowerPoint ने बनाया, Open Slide से भी आगे, जबकि DeckCraft का वेब संस्करण काफ़ी पीछे रहा।** PowerPoint फ़ाइल को DeckCraft ने PowerPoint से थोड़ा जल्दी सहेजा, लेकिन डेक पहले PowerPoint ने खोला। तब से DeckCraft का PDF निर्यात और तेज़ हो गया है।"
     },
     "rev:openslide:qa[6][0]": {
       "h": "10661b8e3939",

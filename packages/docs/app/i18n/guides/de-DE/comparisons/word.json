@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:word:lead": {
-      "h": "d2d804171c96",
-      "t": "**Prüfe die Fußnoten, wenn ein Dokument aus LibreOffice Writer zurückkommt.** In Word begannen unsere bei 8 statt 1."
+      "h": "7a9fdbd4203a",
+      "t": "**Wenn du allein schreibst, hast du mehr Freiheit, den Editor zu wechseln.** Gehen Dokumente zurück an Word, können sich Seitenumbrüche, Fußnoten und nachverfolgte Änderungen verschieben."
     },
     "alt:word:quickTake": {
-      "h": "541bd5aec840",
-      "t": "**Microsoft Word** wenn andere täglich bearbeiten, Makros laufen oder genaue Seitenumbrüche zählen. **LibreOffice Writer** für lange Arbeit allein. **ONLYOFFICE** für gemeinsame Entwürfe über einen verbundenen Dienst."
+      "h": "6e03d17c6f53",
+      "t": "Bleib bei **Microsoft Word** für exaktes Layout und Makros.\nProbiere **LibreOffice Writer** für lange Solo-Projekte.\nNutze **ONLYOFFICE** für gemeinsame Entwürfe über einen verbundenen Dienst."
     },
     "alt:word:overview": {
       "h": "3c75a63f6897",
@@ -17,8 +17,8 @@
       "t": "Microsoft Word vereint **Seitenlayout, nachverfolgte Änderungen und gemeinsames Bearbeiten in Echtzeit in einem Dokument**."
     },
     "alt:word:orig.slides[0].alt": {
-      "h": "e34472ba8b5a",
-      "t": "Microsoft Word für Mac prüft Rechtschreibung und Grammatik in einem Artikel über Kaffee"
+      "h": "8d5cb5cf909a",
+      "t": "Microsoft Word im Dunkelmodus mit Notizen eines Gemeinschaftsgartens und einer Tabelle mit Frühlingsaufgaben, Teams und Fristen."
     },
     "alt:word:orig.slides[1].alt": {
       "h": "8543bacd7bde",
@@ -629,12 +629,12 @@
       "t": "Kostenlose Alternativen zu Microsoft Word im Vergleich"
     },
     "orig:word:win.alt": {
-      "h": "e34472ba8b5a",
-      "t": "Microsoft Word für Mac prüft Rechtschreibung und Grammatik in einem Artikel über Kaffee"
+      "h": "8d5cb5cf909a",
+      "t": "Microsoft Word im Dunkelmodus mit Notizen eines Gemeinschaftsgartens und einer Tabelle mit Frühlingsaufgaben, Teams und Fristen."
     },
     "orig:word:slides[0].alt": {
-      "h": "e34472ba8b5a",
-      "t": "Microsoft Word für Mac prüft Rechtschreibung und Grammatik in einem Artikel über Kaffee"
+      "h": "8d5cb5cf909a",
+      "t": "Microsoft Word im Dunkelmodus mit Notizen eines Gemeinschaftsgartens und einer Tabelle mit Frühlingsaufgaben, Teams und Fristen."
     },
     "orig:word:slides[1].alt": {
       "h": "8543bacd7bde",
@@ -881,12 +881,12 @@
       "t": "WordCraft, LibreOffice Writer, ONLYOFFICE und GenOffice Docs haben alle Linux-Versionen. Desktop-Word läuft nur unter Windows und Mac: Die Microsoft-365-Desktopanforderungen des Rhode Island College vom April 2026 führen unterstützte Windows- und macOS-Versionen ohne Linux-Version auf. Word im Web ist eine gesonderte Edition, die in einem Browser läuft, und die Windows-Version über Wine unter Linux auszuführen ist eine gesonderte Route, keine Linux-Version von Microsoft."
     },
     "cmp:word:fb[0].love": {
-      "h": "ee97806779fa",
-      "t": "**Änderungen von Mitbearbeitern live sehen.** Einer Person gefällt, dass jede Änderung sofort angezeigt wird."
+      "h": "e19e4ba5bbb5",
+      "t": "**Änderungen von Mitautoren sehen**, während sie entstehen."
     },
     "cmp:word:fb[0].miss": {
-      "h": "b15526addb35",
-      "t": "**Bilder verschieben, ohne rätseln zu müssen.** Eine Person nutzt Word schon fast ihr ganzes Leben und kann immer noch nicht sagen, welche Regeln dabei gelten."
+      "h": "423ef8091023",
+      "t": "**Bilder verschieben**, ohne den Rest der Seite durcheinanderzubringen."
     },
     "cmp:word:fb[0].q[0].text": {
       "h": "66d8140cc5bf",
@@ -905,12 +905,12 @@
       "t": "Hacker News, 2026"
     },
     "cmp:word:fb[1].love": {
-      "h": "eed55aa4110b",
-      "t": "Eine Person sagt, WordCraft sei bei ihr **noch nie abgestürzt** und schätzt, dass bereits 90% der Funktionen vorhanden sind."
+      "h": "7b1c93993776",
+      "t": "**Eine große Auswahl an Bearbeitungswerkzeugen.** Die Berichte zur Stabilität fallen gemischt aus."
     },
     "cmp:word:fb[1].miss": {
-      "h": "5989982aa5b1",
-      "t": "Eine Mac-Nutzerin sagt, WordCraft sei **abgestürzt**, als sie eine Textzeile in eine Überschrift umgewandelt hat."
+      "h": "8b0cd8d97277",
+      "t": "**Zuverlässigere Formatierung.** Das Umwandeln von Text in eine Überschrift hat auf dem Mac bereits einen Absturz ausgelöst."
     },
     "cmp:word:fb[1].q[0].text": {
       "h": "3c068a6a74db",
@@ -937,12 +937,12 @@
       "t": "Hacker News, 2026"
     },
     "cmp:word:fb[2].love": {
-      "h": "6a9c66b66505",
-      "t": "Zwei Personen loben LibreOffice Writer für **umfangreiche Arbeiten**: eine für einen Roman, eine für eine ganze Dissertation. Eine weitere **tauscht Dateien mit Word-Nutzern aus** und hat nur selten Probleme."
+      "h": "05c9c7e0de5a",
+      "t": "**Lange Dokumente**, von Romanen bis zu Dissertationen. Manche Autoren tauschen zudem problemlos Dateien mit Word-Nutzern aus."
     },
     "cmp:word:fb[2].miss": {
-      "h": "cba560d69a6e",
-      "t": "Mehrere Personen hatten Probleme beim **Austausch von Dateien mit Word**. Eine Person sagt, dass ihre Word-Dateien in LibreOffice immer noch anders aussehen. Ein kleiner Familienbetrieb wechselte zurück, weil seine Dokumente falsch ausgerichtet waren. Die Version im Mac App Store kostet $8.99. Der Download auf der Website von LibreOffice ist kostenlos."
+      "h": "2d05552bd8a8",
+      "t": "**Einheitliche Formatierung**, wenn Dokumente zwischen Writer und Word wechseln."
     },
     "cmp:word:fb[2].q[0].text": {
       "h": "1a4af8dce540",
@@ -981,8 +981,8 @@
       "t": "Den Leuten gefällt, **wie es mit Word-Dateien umgeht** und dass sie gemeinsam schreiben können."
     },
     "cmp:word:fb[3].miss": {
-      "h": "70cd1c124d40",
-      "t": "Eine Person wechselte vor einigen Jahren, nachdem sie **mehrere Tage Arbeit verloren hatte**."
+      "h": "53687e9ac815",
+      "t": "**Schutz vor Datenverlust.** Ein älterer Bericht beschreibt den Verlust mehrerer Arbeitstage."
     },
     "cmp:word:fb[3].q[0].text": {
       "h": "6f61e63a9cee",
@@ -1009,8 +1009,8 @@
       "t": "Hacker News, 2026"
     },
     "cmp:word:fb[4].miss": {
-      "h": "0525b877ef54",
-      "t": "Eine lesende Person bemerkte, dass sich **Kopf- und Fußzeilen verschoben**, als ältere .doc-Dateien in .docx umgewandelt wurden."
+      "h": "7c103785747e",
+      "t": "**Kopf- und Fußzeilen, die erhalten bleiben**, wenn ältere .doc-Dateien in .docx umgewandelt werden."
     },
     "cmp:word:fb[4].q[0].text": {
       "h": "d578361c59a0",
@@ -1109,8 +1109,8 @@
       "t": "Bearbeiten eines 2,400-seitigen Word-Dokuments"
     },
     "cmp:word:add[0].summary": {
-      "h": "13be2ba058dc",
-      "t": "**LibreOffice Writer brauchte 2.74 Sekunden, um das Dokument zu öffnen und die letzte Zeile zu bearbeiten. GenOffice Docs brauchte 34.92 Sekunden.** In GenOffice erschien der Text früher, aber wir brauchten die letzte Seite. Etwa 33 Sekunden entfielen auf das Warten, bis alle 2,400 Seiten geladen waren. Kürzere Dokumente können sich anders anfühlen.\n\nGenOffice Docs erhielt ein D und LibreOffice Writer ein A. Im dargestellten Word-Test haben wir unterschiedliche Dateien und Aufgaben verwendet, daher sind die Noten nicht zwischen den Tests vergleichbar."
+      "h": "957836a483bd",
+      "t": "**LibreOffice Writer hat das lange Dokument geöffnet und uns erlaubt, seine letzte Zeile deutlich früher zu bearbeiten als GenOffice Docs.** Der Text erschien in GenOffice früher, aber wir brauchten die letzte Seite, und dort wird zuerst das ganze Dokument geladen. Kürzere Dokumente können sich anders anfühlen.\n\nGenOffice Docs erhielt ein D und LibreOffice Writer ein A. Wir haben im illustrierten Word-Test unterschiedliche Dateien und Aufgaben verwendet, daher sind die Noten zwischen den Tests nicht vergleichbar."
     },
     "cmp:word:add[0].method": {
       "h": "2dc4e3c5370b",

@@ -9,8 +9,8 @@
       "t": "Revisado en diciembre de 2026 · Alfa temprana"
     },
     "rev:photocraft:intro": {
-      "h": "8b5081f0210a",
-      "t": "**¿Puede entregar un PSD a un cliente** con el texto, los recortes y los efectos listos para otra revisión?"
+      "h": "66d4558f4982",
+      "t": "PhotoCraft te permite editar archivos de Photoshop por capas de forma gratuita con herramientas y atajos conocidos. Todavía está en fase alfa, así que trabaja sobre una copia."
     },
     "rev:photocraft:choice": {
       "h": "8b24839d118a",
@@ -53,16 +53,16 @@
       "t": "**PhotoCraft funciona bien como segundo editor de PSD para proyectos personales.** Está en alfa temprana y los usuarios informan de cierres inesperados al editar.\n\n**Quédate con Photoshop para complementos, recortes limpios, Generative Fill u objetos inteligentes deformados.** Nuestra imagen de sustitución perdió la deformación y salió plana."
     },
     "rev:photocraft:activity": {
-      "h": "fe7af1f4f9a4",
-      "t": "El gráfico de actividad incluye cambios de código automatizados. **No indica cuántas funciones nuevas se han publicado.**"
+      "h": "8e5bdf03d487",
+      "t": "**No indica cuántas funciones nuevas se han publicado.**"
     },
     "rev:photocraft:desc": {
       "h": "08f769c42f0a",
       "t": "PhotoCraft lleva la distribución, los atajos y el flujo de trabajo con PSD de Photoshop a un editor gratuito en fase alfa temprana, pero no incluye plugins de Photoshop, Relleno generativo ni recortes limpios con un solo clic."
     },
     "rev:photocraft:v.intro": {
-      "h": "e0f24ef831bd",
-      "t": "Un titular puede seguir siendo editable en Photoshop y aun así desplazarse de su sitio al volver de **PhotoCraft**."
+      "h": "4190e8de6d61",
+      "t": "**PhotoCraft** es una buena opción para ediciones de fotos personales. Conserva Photoshop si dependes de sus complementos o necesitas que el PSD de un cliente se vea exactamente igual."
     },
     "rev:photocraft:v.good[0]": {
       "h": "8d4d66e248dc",
@@ -88,14 +88,6 @@
       "h": "df83bf45bd30",
       "t": "La Nebulosa del Bicho en PhotoCraft con el ajuste rojo oculto"
     },
-    "rev:photocraft:slides[0].alt": {
-      "h": "c9601c587c8c",
-      "t": "La foto del faro de Heceta Head en PhotoCraft. El deslizador de Brightness de Color & Tone se arrastra de 0% a +69% y luego de vuelta a 0%."
-    },
-    "rev:photocraft:slides[0].clip.alt": {
-      "h": "c9601c587c8c",
-      "t": "La foto del faro de Heceta Head en PhotoCraft. El deslizador de Brightness de Color & Tone se arrastra de 0% a +69% y luego de vuelta a 0%."
-    },
     "rev:photocraft:pw[0].alt": {
       "h": "cb4479621696",
       "t": "Un cartel espacial con capas abierto en PhotoCraft y el panel Capas a la vista"
@@ -113,8 +105,8 @@
       "t": "Photoshop eliminó el fondo alrededor del búho con un solo clic"
     },
     "rev:photocraft:perf": {
-      "h": "35d5243d7b34",
-      "t": "En el mismo Mac, **Compositor abrió un archivo grande de Photoshop y exportó un PNG a tamaño completo en aproximadamente la mitad del tiempo que tardó PhotoCraft.** También guardó un PSD con capas más rápido, por alrededor de un tercio de segundo."
+      "h": "83e45d2b5490",
+      "t": "En el mismo Mac, **Compositor abrió un archivo grande de Photoshop y exportó un PNG a tamaño completo mucho antes que PhotoCraft.** También guardó un PSD con capas un poco más rápido."
     },
     "rev:photocraft:method[0][0]": {
       "h": "8eb67fccb978",
@@ -137,8 +129,8 @@
       "t": "Los 26 resultados"
     },
     "rev:photocraft:method[4][0]": {
-      "h": "be1ef7a44426",
-      "t": "Get instala la versión web distribuida por Agent-Native. Abrimos las plantillas de Photoshop en la versión web, y los archivos de muestra pequeños y los pósteres en la aplicación para Mac de PhotoCraft. Revelamos una foto RAW en la versión web y diez con la herramienta de línea de comandos de la aplicación para Mac. Para comprobar el color, desactivamos una capa de Tono/saturación en una foto de Hubble con capas en las dos aplicaciones para Mac y comparamos las imágenes. La tabla de funciones enlaza nuestras pruebas y la documentación de los creadores."
+      "h": "5cf01a41ae37",
+      "t": "Get instala la versión web distribuida por Agent-Native. Abrimos las plantillas de Photoshop en la versión web, y los archivos de muestra pequeños y los pósteres en la aplicación para Mac de PhotoCraft. Revelamos una foto RAW en la versión web y diez con la herramienta de línea de comandos de la aplicación para Mac. Abrimos huesaturation_rgb.psd en PhotoCraft 0.24.6, instalado con Get en Agent-Native Desktop 0.2.2425, y lo exportamos sin cambiar la visibilidad de las capas. Comparamos la misma zona con la imagen compuesta que Photoshop guardó en el PSD. La tabla de funciones enlaza nuestras pruebas y la documentación de los creadores."
     },
     "rev:photocraft:method[5][0]": {
       "h": "985d4ff51243",
@@ -181,36 +173,24 @@
       "t": ". No hemos podido reproducirlos."
     },
     "rev:photocraft:method[8][0]": {
-      "h": "44d93ce0c6cd",
-      "t": "Contamos los meses con una versión fechada publicada durante los últimos 12 meses completos, empezando por el primer mes completo en que la aplicación estuvo disponible. PhotoCraft solo ha tenido uno hasta ahora, noviembre de 2026. Las aplicaciones con menos de seis también deben publicar dos actualizaciones públicas después de su primer lanzamiento, con al menos dos semanas de diferencia. "
-    },
-    "rev:photocraft:method[8][1]": {
-      "h": "91cba5ac5c49",
-      "t": "Lanzamientos de PhotoCraft"
-    },
-    "rev:photocraft:method[9][0]": {
       "h": "69db6b40e753",
       "t": "La nota de Compatibilidad de PhotoCraft abarca 19 plantillas publicadas."
     },
-    "rev:photocraft:method[10][0]": {
+    "rev:photocraft:method[9][0]": {
       "h": "88228928ff72",
       "t": "En PhotoCraft para Mac, un clic dejó gran parte del fondo alrededor del búho. Dibujar un rectángulo ayudó, pero aún tuvimos que limpiar los bordes."
     },
-    "rev:photocraft:method[11][0]": {
+    "rev:photocraft:method[10][0]": {
       "h": "959e3228a011",
       "t": "Imagen de Photoshop: El título es una imagen en este archivo, así que para cambiar el texto hay que sustituir las letras."
     },
-    "rev:photocraft:cred[0].text": {
-      "h": "f75cd37437c4",
-      "t": "Los clips de tono y brillo muestran la versión disponible aquí."
-    },
     "rev:photocraft:compat.heading": {
-      "h": "5142c9bd3efd",
-      "t": "¿Sus antiguos PSD se verán igual?"
+      "h": "4d391812085f",
+      "t": "¿Se verá igual mi PSD en PhotoCraft?"
     },
     "rev:photocraft:compat.body": {
-      "h": "faf8e7a3cd43",
-      "t": "**Texto, Levels y Curves se veían bien en nuestras pequeñas muestras en Mac.** Las máscaras, los patrones, Hue/Saturation y el recorte con modos de fusión mostraron diferencias.\n\nLa comparación de color excluye los archivos de 32 bits y las mesas de trabajo.\n\n**Un PSD grande puede superar el límite de memoria de la aplicación web.** PhotoCraft abrió nuestro archivo de 604 MB, pero rechazó uno de 708 MB. Estimó que solo los píxeles necesitaban 2,84 GB de memoria, por encima de su límite de 2,15 GB."
+      "h": "60f71ee7f492",
+      "t": "**Revisa las texturas, las sombras y las luces antes de editar.** Algunas se veían más planas en PhotoCraft, pero recuperaron su aspecto al volver a abrir el archivo guardado en Photoshop.\n\n**Si vas a devolver el archivo, revisa también el texto.** Un título puede seguir siendo editable y haberse desplazado."
     },
     "rev:photocraft:compat.evidence": {
       "h": "c7db2f782044",
@@ -413,12 +393,12 @@
       "t": "Ver la comparación de funciones"
     },
     "rev:photocraft:rep:fb[0].love": {
-      "h": "e4076cf15fc9",
-      "t": "Herramientas para el trabajo profesional. Varias personas valoran Photoshop muy por encima de GIMP. A una le gusta **el relleno generativo** para «cosas rutinarias como añadir otra fila de ladrillos a una pared»."
+      "h": "9c86e2ec5b35",
+      "t": "**Herramientas profesionales de edición**, incluido Generative Fill para retoques rutinarios."
     },
     "rev:photocraft:rep:fb[0].miss": {
-      "h": "7bdcaeb02fb3",
-      "t": "Una **interfaz más sencilla** y un precio más bajo. Una persona describe «Menús dentro de menús dentro de cuadros de diálogo». Otra está «muy cansada de pagar $90/month por Photoshop, Illustrator y Acrobat»."
+      "h": "cd485ae24534",
+      "t": "**Menús más sencillos y un precio más bajo.**"
     },
     "rev:photocraft:rep:fb[0].q[0].text": {
       "h": "291278d3ba50",
@@ -441,44 +421,40 @@
       "t": "¿Se verá igual un ajuste de color en Photoshop?"
     },
     "rev:photocraft:st:color-adjustments.body": {
-      "h": "0f8bc585bfda",
-      "t": "**Las capas de ajuste pueden cambiar el color al importar.** En las apps para Mac, un ajuste Hue/Saturation se veía casi idéntico, pero otro archivo mostró una diferencia de color visible."
+      "h": "0e956c044248",
+      "t": "**Mira un poco a la derecha del centro.** En este PSD con un ajuste de tono y saturación, una zona de color verde intenso en Photoshop se ve casi gris en la imagen exportada por PhotoCraft."
+    },
+    "rev:photocraft:st:color-adjustments.img[0].detail": {
+      "h": "e9118208e303",
+      "t": "(coincide con el original)"
     },
     "rev:photocraft:st:color-adjustments.img[0].alt": {
-      "h": "d849865cbf24",
-      "t": "La nebulosa del Insecto con nubes doradas en PhotoCraft, antes de desactivar la capa de tono y saturación"
+      "h": "04796c713944",
+      "t": "Franja de color verde intenso en la imagen que Photoshop guardó en el PSD"
     },
     "rev:photocraft:st:color-adjustments.img[1].alt": {
-      "h": "ecc1b77ea21a",
-      "t": "La nebulosa del Insecto en tonos turquesa en Photoshop, con una capa de tono y saturación desactivada"
-    },
-    "rev:photocraft:st:color-adjustments.img[2].alt": {
-      "h": "32e25d784682",
-      "t": "La misma nebulosa turquesa en PhotoCraft, con la misma capa desactivada"
+      "h": "d617d87fbaf0",
+      "t": "En la imagen exportada por PhotoCraft, casi toda la franja es gris excepto una estrecha banda verde a la derecha"
     },
     "rev:photocraft:st:color-adjustments.credit[0]": {
-      "h": "8addad66a108",
-      "t": "ESA/NASA y Albert Zijlstra"
+      "h": "98bff13d64bb",
+      "t": "psd-tools © 2019 Kota Yamaguchi"
     },
     "rev:photocraft:st:color-adjustments.credit[1]": {
       "h": "d03502c43d74",
       "t": ", "
     },
     "rev:photocraft:st:color-adjustments.credit[2]": {
-      "h": "c46701fbec13",
-      "t": "CC BY 4.0"
-    },
-    "rev:photocraft:st:color-adjustments.credit[3]": {
-      "h": "a137f17a19a0",
-      "t": " · "
-    },
-    "rev:photocraft:st:color-adjustments.credit[4]": {
-      "h": "cbabd1039ec1",
-      "t": "Ver las dos pruebas de color"
+      "h": "e5dcffe836b6",
+      "t": "MIT"
     },
     "rev:photocraft:st:color-adjustments.clip.alt": {
       "h": "ab75d9df8d83",
       "t": "Flores de boca de dragón y hojas en una foto dentro de un editor; al girar el tono -90, las flores naranjas y amarillas se vuelven violetas y rosas, y las hojas verdes adquieren tonos marrones; después, los colores vuelven a su estado original."
+    },
+    "rev:photocraft:st:color-adjustments.clip.caption": {
+      "h": "51e69db2c017",
+      "t": "Al cambiar el tono en PhotoCraft, las flores naranjas se vuelven moradas."
     },
     "rev:photocraft:st:template-test.heading": {
       "h": "778d5d28b0ab",
@@ -529,16 +505,16 @@
       "t": "**Compositor abrió un PSD grande y guardó un PNG antes que Photoshop** en un Mac. En otra prueba en Mac con un archivo más pequeño, Photoshop fue el más rápido entre él, GIMP y PhotoCraft."
     },
     "orig:photoshop:perf.scope": {
-      "h": "b5b2bf470a5c",
-      "t": "Tres pruebas en Mac y una en Linux, con tres tareas cada una · del 26 al 28 de diciembre de 2026"
+      "h": "7d2abc706ee1",
+      "t": "Dos pruebas en Mac y una en Linux, con tres tareas cada una · 26 a 28 de diciembre de 2026"
     },
     "orig:photoshop:perf.method": {
       "h": "379077ebf2a4",
       "t": "El 26 de diciembre de 2026 ejecutamos Compositor 1.9.5 (compilación 91) como aplicación de Mac y PhotoCraft 0.24.6 para la web en Google Chrome 159.0.8154.113 en el mismo Mac mini (M4, 10 núcleos, 16 GB de memoria, macOS 26.6.2, pantalla de 1920 × 1080). Ambas aplicaciones se ejecutaron sin conexión en sesiones separadas en el mismo Mac, sin alternar. No hemos cronometrado Compositor 2.1.1, la versión usada para algunas comprobaciones de funciones en esta página. Tras practicar, cada aplicación ejecutó tres rondas contadas sobre un PSD RGB sintético sin comprimir de 8192 × 6144 (604 MB) con tres capas rasterizadas opacas de 8 bits, y cuenta el tiempo intermedio de cada tarea. Dejamos la ventana de Carpeta en el mismo estado inicial antes de cada ronda de PhotoCraft. Abrir corrió desde confirmar el archivo en el selector hasta el último redibujado visible del lienzo y un clic en la capa central para confirmar que el editor respondía, incluido el aviso de confirmación de memoria de PhotoCraft. PhotoCraft obtuvo 74,66, justo por debajo del umbral de 75 para la B. En Compositor, un leve rastro del diálogo de apertura seguía desvaneciéndose cuando nuestro temporizador dio la imagen por lista. Su tiempo de apertura puede ser hasta unos 53 ms demasiado corto, y la calificación de PhotoCraft podría entonces ser una B. La exportación a PNG y el guardado de PSD con capas corrieron desde el comando hasta el último cambio de archivo, excluyendo la introducción de la ruta y la comprobación de estabilidad de cinco segundos. Inspeccionamos cada imagen terminada nosotros mismos antes de abrir los tiempos y verificamos cada píxel en el PNG, la vista previa del PSD y las tres capas. Eran capas de imagen simples, así que la prueba no dice nada sobre mantener editables el texto, las máscaras o los efectos. Cronometramos Photoshop en una prueba separada con GIMP y PhotoCraft, que se muestra a continuación."
     },
     "orig:photoshop:perf.limits": {
-      "h": "b4b34fbb932b",
-      "t": "En la prueba con GIMP y PhotoCraft, un script ejecutó las tareas de Photoshop, así que sus tiempos no incluyen menús ni diálogos. Los archivos solo tenían capas de imagen sencillas."
+      "h": "a0ce20177179",
+      "t": "Los archivos de prueba solo tenían capas de imagen sencillas."
     },
     "orig:photoshop:perf.evidence": {
       "h": "807d499e54d6",
@@ -745,16 +721,24 @@
       "t": "En la versión que instalas aquí, un trazo rápido con ratón se veía suave, pero **cambiar el tamaño o la dureza del pincel no cambió la línea**."
     },
     "rev:photocraft:story:brush-strokes.clip.alt": {
-      "h": "be818efaafa0",
-      "t": "El editor web de PhotoCraft en un lienzo blanco en blanco con la herramienta Pincel seleccionada donde arrastrar por el lienzo pinta una curva S negra suave y actualiza el histograma, y luego deshacer limpia el lienzo de nuevo"
+      "h": "6db52bff5e06",
+      "t": "Pintando pinceladas sobre la foto de un faro costero en el espacio de trabajo predeterminado de PhotoCraft."
     },
     "rev:photocraft:story:removing-objects.clip.alt": {
-      "h": "f8c755c8441d",
-      "t": "Editor web de PhotoCraft con una foto sintética del cielo donde el Pincel corrector de manchas elimina una pequeña mota de polvo oscura del cielo abierto y deshacer restaura la imagen original con la mota"
+      "h": "f0d5796d1b97",
+      "t": "Quitando un salvavidas de la arena de la playa con la herramienta de corrección en el espacio de trabajo predeterminado de PhotoCraft."
     },
-    "rev:photocraft:quickTake": {
-      "h": "d70b745ea29f",
-      "t": "Prueba **PhotoCraft** para proyectos personales con atajos familiares de Photoshop. Guarda con frecuencia mientras la app esté en alfa."
+    "rev:photocraft:compat.warning": {
+      "h": "28e51189ed61",
+      "t": "Es posible que la aplicación web no abra archivos PSD muy grandes."
+    },
+    "rev:photocraft:compat.sampleDetails": {
+      "h": "b8acfac569b9",
+      "t": "**Texto, Levels y Curves se veían bien en nuestras pequeñas muestras en Mac.** Las máscaras, los patrones, Hue/Saturation y el recorte con modos de fusión mostraron diferencias.\n\n**Un PSD grande puede superar el límite de memoria de la aplicación web.** PhotoCraft abrió nuestro archivo de 604 MB, pero rechazó uno de 708 MB. Estimó que solo los píxeles necesitaban 2,84 GB de memoria, por encima de su límite de 2,15 GB."
+    },
+    "rev:photocraft:slides[0].alt": {
+      "h": "b79972337e75",
+      "t": "Una foto de montaña abierta en el panel de capas de PhotoCraft."
     }
   }
 }

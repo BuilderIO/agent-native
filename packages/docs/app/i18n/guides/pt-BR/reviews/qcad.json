@@ -93,8 +93,8 @@
       "t": "Planta Garden House aberta no QCAD Community com a camada de envidraçamento selecionada na lista de camadas"
     },
     "rev:qcad:perf": {
-      "h": "6cc5cd87fc01",
-      "t": "**O LibreCAD moveu um desenho grande mais rápido, enquanto o CADCraft abriu o desenho e gerou o PDF antes.** Mover levou cerca de dez segundos no AutoCAD e cerca de sete e meio no QCAD Community. O QCAD também foi o que mais demorou para abrir e para gerar o PDF."
+      "h": "a1a14ee23898",
+      "t": "**O LibreCAD moveu um desenho grande no menor tempo, enquanto o CADCraft o abriu e gerou o PDF mais cedo.** O QCAD Community levou mais tempo para abri-lo e para gerar o PDF."
     },
     "rev:qcad:method[0][0]": {
       "h": "4ad508650dcd",
@@ -345,12 +345,12 @@
       "t": "Site do projeto QCAD"
     },
     "rev:qcad:rep:fb[0].love": {
-      "h": "3813888f4ad1",
-      "t": "Um usuário do AutoCAD gosta especialmente de **desenhar pelo teclado**."
+      "h": "8916baefecee",
+      "t": "**Desenho técnico pelo teclado.**"
     },
     "rev:qcad:rep:fb[0].miss": {
-      "h": "31cdc1e6854b",
-      "t": "Outra pessoa se sentiu sobrecarregada depois de dois dias de tutoriais."
+      "h": "8de5aafedb3f",
+      "t": "**Um começo mais fácil** para iniciantes aprendendo as ferramentas."
     },
     "rev:qcad:rep:fb[0].q[0].text": {
       "h": "1335e5a7dfb7",
@@ -369,12 +369,12 @@
       "t": "Hacker News, 2025"
     },
     "rev:qcad:rep:fb[1].love": {
-      "h": "772b1e89842b",
-      "t": "Um usuário do QCAD gosta de **quanto dá para fazer digitando**. Outra pessoa achou o programa fácil de usar. Nenhuma das duas especificou a edição."
+      "h": "8765b09ee286",
+      "t": "**Desenho técnico direto pelo teclado.** Os relatos não especificam qual edição."
     },
     "rev:qcad:rep:fb[1].miss": {
-      "h": "9bfedababb00",
-      "t": "A mesma pessoa que gostou do preço sentiu falta da **modelagem 3D**. Um arquiteto que veio de outros softwares CAD achou **o fluxo de trabalho pouco familiar**."
+      "h": "936b349184a1",
+      "t": "**Modelagem 3D** e um fluxo de trabalho mais familiar para quem troca de ferramenta CAD."
     },
     "rev:qcad:rep:fb[1].q[0].text": {
       "h": "eb76f137959c",
@@ -493,8 +493,8 @@
       "t": "Uma planta de escritório no AutoCAD para Mac, com fileiras de mesas, cadeiras verdes selecionadas e uma paleta de formas repetidas"
     },
     "orig:autocad:perf.summary": {
-      "h": "6cc5cd87fc01",
-      "t": "**O LibreCAD moveu um desenho grande mais rápido, enquanto o CADCraft abriu o desenho e gerou o PDF antes.** Mover levou cerca de dez segundos no AutoCAD e cerca de sete e meio no QCAD Community. O QCAD também foi o que mais demorou para abrir e para gerar o PDF."
+      "h": "a1a14ee23898",
+      "t": "**O LibreCAD moveu um desenho grande no menor tempo, enquanto o CADCraft o abriu e gerou o PDF mais cedo.** O QCAD Community levou mais tempo para abri-lo e para gerar o PDF."
     },
     "orig:autocad:perf.scope": {
       "h": "b7be81ae8909",
@@ -555,10 +555,6 @@
     "rev:qcad:method[15][0]": {
       "h": "87882379c172",
       "t": "As pessoas citadas sobre o QCAD não disseram qual edição usaram. Última atualização: dezembro de 2026."
-    },
-    "rev:qcad:quickTake": {
-      "h": "28bd5e6627ee",
-      "t": "Escolha o **QCAD Community** para um desenho que você precise imprimir em uma folha única em escala precisa."
     }
   }
 }

@@ -7,8 +7,6 @@ export const mailcraft: AppGuide = {
   id: "mailcraft",
   name: "MailCraft",
   path: "/apps/reviews/mailcraft/",
-  quickTake:
-    "Check the edition before switching. Outside the Mac, Get opens **MailCraft** in a browser without live mail.",
   title: "MailCraft review 2027: Can it replace Outlook?",
   description:
     "MailCraft is a free mail and calendar app in classic Outlook style, with fast local search. See where it matches Outlook and where it stops.",
@@ -51,7 +49,7 @@ export const mailcraft: AppGuide = {
   body: "**Anyone who used classic Outlook will recognize the three-pane inbox right away.** Folders sit on the left, and you can shrink the ribbon to one row or switch to Calendar, Contacts and Tasks.\n\nThe browser edition opens sample mail and local .eml or .mbox files in that same layout. On a Mac, existing browser users keep their browser mailbox intact and can upgrade to the native Mac edition when ready.",
   result:
     "**MailCraft is free, and you keep your address and provider.** MailCraft for Business adds paid deployment and support for organizations, and any mailbox charges you already pay continue.",
-  snag: "**Your account may be the sticking point.** Employers can block outside apps in Microsoft 365, and MailCraft’s makers warn that many newer Outlook.com accounts can’t send from it. We haven’t tested live accounts.",
+  snag: "**Your account may be the sticking point.** Employers can block outside apps in Microsoft 365, and MailCraft’s makers warn that many newer Outlook.com accounts can’t send from it.",
   comparison: "Features",
   tradeoff:
     "**MailCraft’s desktop app looks strongest for handling several inboxes with classic Outlook folders and rules.** Its makers describe an All Inboxes view and server-side rules for Microsoft accounts.\n\nTwo limits matter for a work account: MailCraft can’t open or save attachments from encrypted messages, and it can’t book a meeting room.",
@@ -61,7 +59,7 @@ export const mailcraft: AppGuide = {
     table: {
       rowLabel: "What you bring",
       takeaway:
-        "**Live accounts need the desktop app.** What works depends on your provider, and we haven’t tested any of them.",
+        "**Use the Mac app for live mail.** Check that you can send and receive a message before you switch.",
       columns: ["Result", "What to expect"],
       rows: [
         {
@@ -189,8 +187,8 @@ export const mailcraft: AppGuide = {
   reports: [
     {
       name: "MailCraft",
-      love: "**Shared calendars worked.** One person tried an Exchange Online test account and could use both their own calendar and shared calendars.",
-      miss: "**Getting an account connected.** One person’s employer blocked third-party apps in Microsoft 365. Another couldn’t set up their POP3 accounts. These GitHub reports aren’t included in the count above.",
+      love: "**Access to personal and shared calendars** with an Exchange Online test account.",
+      miss: "**Easier account setup.** Reports mention workplace restrictions on Microsoft 365 and trouble connecting POP3 accounts. These GitHub reports aren’t included in the count above.",
       quotes: [
         {
           text: "I have hooked up a test account to it and it actually seems to work, in a similar manner to Thunderbird's recent MSGraph based implementation, but with full calendar and shared calendar support in Exchange online",
@@ -223,7 +221,7 @@ export const mailcraft: AppGuide = {
       images: [
         {
           label: "MailCraft",
-          detail: "Demo inbox (0.17.1)",
+          detail: "Demo inbox",
           ...clipSlide(mailcraftInbox),
           alt: "Scrolling through MailCraft’s sample messages keeps the open email in view on the right.",
           width: mailcraftInbox.width,

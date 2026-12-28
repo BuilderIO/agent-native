@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:dbdiagram-io:lead": {
-      "h": "be88d3ca819a",
-      "t": "**drawDB에서 열 이름을 바꾸면 인덱스가 여전히 옛 이름을 가리킬 수 있습니다**, 저장한 뒤에도 그렇습니다."
+      "h": "02ccbc508b92",
+      "t": "**스케치부터 시작하시나요, 아니면 기존 데이터베이스에서 시작하시나요?** 전자는 손쉬운 설계 변경이, 후자는 믿을 수 있는 가져오기가 중요합니다."
     },
     "alt:dbdiagram-io:quickTake": {
-      "h": "f90698e643b0",
-      "t": "작은 팀, VS Code, 게시에는 **dbdiagram.io**. DBML로 새 디자인을 입력하고 무료로 SQL로 내보내려면 **drawDB**. SQL 입력, SQL 출력 워크플로에는 **ChartDB**."
+      "h": "09a2cf38f408",
+      "t": "새 DBML 설계와 무료 SQL 내보내기에는 **drawDB**를 사용하세요.\nSQL이나 라이브 데이터베이스에서 바로 시작하려면 **ChartDB**를 고르세요.\n다이어그램을 게시하거나 VS Code에서 작업하려면 **dbdiagram.io**를 선택하세요."
     },
     "alt:dbdiagram-io:overview": {
       "h": "6e973454ad56",
@@ -149,12 +149,12 @@
       "t": "도표 옆에 DBML 텍스트로 있는 drawDB의 가상 flights 데이터베이스, 아래에 입력한 crew_members 테이블"
     },
     "alt:dbdiagram-io:app:drawdb.slides[4].alt": {
-      "h": "36884e8b02b3",
-      "t": "drawDB의 Structure 패널 필드 편집기에서 예시용 harbor_ferries 표의 필드 이름을 입력하는 모습입니다."
+      "h": "69a22595520e",
+      "t": "drawDB에서 DBML을 입력하면 ferries와 연결된 sailings 테이블이 추가됩니다."
     },
     "alt:dbdiagram-io:app:drawdb.slides[4].clip.alt": {
-      "h": "36884e8b02b3",
-      "t": "drawDB의 Structure 패널 필드 편집기에서 예시용 harbor_ferries 표의 필드 이름을 입력하는 모습입니다."
+      "h": "69a22595520e",
+      "t": "drawDB에서 DBML을 입력하면 ferries와 연결된 sailings 테이블이 추가됩니다."
     },
     "alt:dbdiagram-io:app:drawdb.rev.intro": {
       "h": "d5f5026e5f5c",
@@ -541,12 +541,12 @@
       "t": "dbdiagram.io 사용자 한 사람은 내보내려면 로그인이 필요했다고 보고합니다. drawDB는 계정 없이 PNG를 저장했습니다. ChartDB 만든 쪽은 계정 없이 모든 기능을 쓸 수 있다고 말하고 오픈 소스 편집기는 도표를 브라우저에 보관합니다."
     },
     "cmp:dbdiagram-io:fb[0].love": {
-      "h": "fefa3b21f86b",
-      "t": "**한 사람은 dbdiagram.io로 DBML 배우는 것을 즐겼습니다.** 다른 한 사람은 DBML을 버전 관리에 두는 것이 얼마나 쉬운지 좋아했습니다."
+      "h": "d31c88a7e854",
+      "t": "**DBML은 배우기 쉽고** 버전 관리에 잘 맞습니다."
     },
     "cmp:dbdiagram-io:fb[0].miss": {
-      "h": "dd221caa2fda",
-      "t": "**내보내기와 레이아웃.** 사용자 한 사람은 내보내려면 로그인이 필요했다고 보고했습니다. 다른 한 사람은 레이아웃이 때때로 예상 못 하게 바뀌었다고 말했습니다."
+      "h": "26b792789314",
+      "t": "**로그인 없이 내보내기**와 흐트러지지 않는 레이아웃."
     },
     "cmp:dbdiagram-io:fb[0].q[0].text": {
       "h": "b1d834c8420f",

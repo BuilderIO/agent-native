@@ -49,8 +49,8 @@
       "t": "Super Productivity ist eine kostenlose To-do-Liste mit Timer und Tagesplaner, der Ihre Zeitschätzungen zusammenrechnet. Sie eignet sich für alle, die ihre Arbeit stundenweise planen. Die App passt zu einer Person an einem Computer. Todoist ist besser geeignet, wenn Sie den ganzen Tag über Aufgaben auf dem Smartphone hinzufügen oder Projekte teilen."
     },
     "rev:super-productivity:v.intro": {
-      "h": "be4f95404cb1",
-      "t": "Ein Nachmittag Arbeit kann in **Super Productivity** aus deiner Tagessumme verschwinden, wenn du die Zeitschätzung leer lässt."
+      "h": "49ee39d04f8c",
+      "t": "**Super Productivity** hilft dir, deinen Tag zu planen und nachzuverfolgen, wie lange jede Aufgabe dauert. Todoist eignet sich besser für die Planung von Aufgaben mit Teammitgliedern."
     },
     "rev:super-productivity:v.good[0]": {
       "h": "8fd6c051f0d3",
@@ -349,12 +349,12 @@
       "t": "Was Mods sind"
     },
     "rev:super-productivity:rep:fb[0].love": {
-      "h": "7b9a268d30fb",
-      "t": "**Todoist verwaltet wiederkehrende Aufgaben und langfristige Zeitpläne zuverlässig.** Eine Person sagt, wiederkehrende Aufgaben hätten sie „an Todoist gebunden“. Eine andere meint, nach der Einrichtung „funktioniert es prima, besonders bei wiederkehrenden Aufgaben und Hausarbeiten“."
+      "h": "210adc33f3db",
+      "t": "**Wiederkehrende Aufgaben und Zeitpläne**, die auch weit im Voraus gut funktionieren."
     },
     "rev:super-productivity:rep:fb[0].miss": {
-      "h": "fc7c8961bc64",
-      "t": "**Startdaten und Probleme bei der Kalendersynchronisierung.** Eine Person verbringt jede Woche Stunden damit, das Fehlen von Startdaten zu umgehen. Bei einer anderen sorgte die Google-Kalender-Synchronisierung dafür, dass „alte Einträge wieder als unerledigt auftauchten“."
+      "h": "eb96ac1299d5",
+      "t": "**Startdaten** ohne Umwege und eine zuverlässigere Synchronisierung mit Google Calendar."
     },
     "rev:super-productivity:rep:fb[0].q[0].text": {
       "h": "c1ec9cd117d4",
@@ -389,12 +389,12 @@
       "t": "Bluesky, April 2024"
     },
     "rev:super-productivity:rep:fb[1].love": {
-      "h": "37d67b7e6bb9",
-      "t": "**Super Productivity hilft bei der Tagesplanung und Zeiterfassung.** Ein Nutzer sagt, die App mache beides „so viel einfacher“. Eine andere Person empfiehlt sie nach zwei Monaten täglicher Nutzung."
+      "h": "8bb0a8283063",
+      "t": "**Den Tag planen und Zeit erfassen** am selben Ort."
     },
     "rev:super-productivity:rep:fb[1].miss": {
-      "h": "83377aab0699",
-      "t": "**Ein zuverlässigerer Fokusmodus.** 2026 berichtete eine Person, dass die App abstürzt, wenn sie im Fokusmodus minimiert wird."
+      "h": "1e2894d298d9",
+      "t": "**Zuverlässigerer Fokusmodus.** Das Minimieren der App hat bereits einen Absturz ausgelöst."
     },
     "rev:super-productivity:rep:fb[1].q[0].text": {
       "h": "c16c57cdf797",
@@ -429,8 +429,8 @@
       "t": "**Super Productivity öffnet und lädt ein großes Projekt spürbar schneller neu als Vikunja.** Sobald das Projekt geöffnet ist, fühlt sich die Suche in beiden gleich schnell an; Todoist begrenzt Projekte auf 300 offene Aufgaben, daher ist es in diesen Zeiten nicht enthalten."
     },
     "orig:todoist:perf.summary": {
-      "h": "66cddafa543d",
-      "t": "**Vikunja importiert ein Projekt schneller. Todoist bringt Sie schneller zur ersten Aufgabe.** Beide hakten 250 Aufgaben in unter zwei Sekunden ab."
+      "h": "435e86bb87fc",
+      "t": "**Vikunja importiert ein Projekt schneller. Todoist bringt Sie schneller zur ersten Aufgabe.** Beide haben viele Aufgaben etwa gleich schnell als erledigt markiert."
     },
     "orig:todoist:perf.scope": {
       "h": "bc23906f083f",
@@ -503,10 +503,6 @@
     "rev:super-productivity:story:use-on-a-phone.b[3].img[0].detail": {
       "h": "35e2c7a24f86",
       "t": "Handy-Screenshot"
-    },
-    "rev:super-productivity:quickTake": {
-      "h": "c961dd2715f8",
-      "t": "Für Handy-Sync hole **Super Productivity** von ihrem Hersteller. Die Agent-Native-Edition behält Aufgaben auf einem Computer."
     },
     "rev:super-productivity:story:plan-a-day.b[3].img[0].alt": {
       "h": "54a1fe6d1211",

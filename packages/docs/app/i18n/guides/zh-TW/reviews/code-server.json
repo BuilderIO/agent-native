@@ -45,16 +45,16 @@
       "t": "**如果你想在 Agent-Native 內自訂編輯器，可以試試 VS Code (OSS)。**\n\n**若你依賴 Pylance 或 Microsoft 的 C# 或 C++ 工具，就應該保留 VS Code。** 若想用一台筆記型電腦和平板共用同一個專案，你可以自行架設 code-server。"
     },
     "rev:code-server:feedback": {
-      "h": "ecf2710c495b",
-      "t": "我們查看了這些專案的文件、公開程式碼和 Open VSX 上的項目。我們沒有登入任何 AI 服務。\n\n開發進度以有日期的公開版本追蹤，時間從 2025 年 12 月到 2026 年 11 月。"
+      "h": "0cbaa5fff18f",
+      "t": "我們查看了這些專案的文件、公開程式碼和 Open VSX 上的項目。我們沒有登入任何 AI 服務。"
     },
     "rev:code-server:desc": {
       "h": "c11ccdb86d89",
       "t": "VS Code (OSS) 會在 Agent-Native 中開啟您現有的專案，但它的擴充功能目錄缺少 Microsoft 幾款最受歡迎的工具。"
     },
     "rev:code-server:v.intro": {
-      "h": "53b3c743d251",
-      "t": "你的快捷鍵能跟著你進入 **VS Code (OSS)**。你的一些 Microsoft 擴充功能可能只能留在原地。"
+      "h": "fef3dd38c186",
+      "t": "**VS Code (OSS)** 能在 Agent-Native 中開啟你既有的專案。切換前請先確認 Open VSX，因為缺少部分 Microsoft 擴充功能。"
     },
     "rev:code-server:v.good[0]": {
       "h": "da67e840fbf0",
@@ -85,12 +85,12 @@
       "t": "在 VS Code (OSS) 編輯器中開啟筆記本"
     },
     "rev:code-server:slides[0].alt": {
-      "h": "101195dd15c5",
-      "t": "VS Code (OSS) 中開啟了一個 TypeScript 檔案。搜尋 morning 會在第 1 行和第 4 行標出這個字。接著在底部輸入一則註解，再將它刪除，檔案便回復原狀。"
+      "h": "04f40ca89d08",
+      "t": "在 VS Code (OSS) 中編輯 TypeScript 檔案裡的 buildAgenda 函式。"
     },
     "rev:code-server:slides[0].clip.alt": {
-      "h": "101195dd15c5",
-      "t": "VS Code (OSS) 中開啟了一個 TypeScript 檔案。搜尋 morning 會在第 1 行和第 4 行標出這個字。接著在底部輸入一則註解，再將它刪除，檔案便回復原狀。"
+      "h": "04f40ca89d08",
+      "t": "在 VS Code (OSS) 中編輯 TypeScript 檔案裡的 buildAgenda 函式。"
     },
     "rev:code-server:slides[1].alt": {
       "h": "a1393e3ab1ca",
@@ -521,8 +521,8 @@
       "t": "使用者喜歡**快速新增其他語言的支援**，也能透過 SSH 開啟伺服器上的專案。"
     },
     "rev:code-server:rep:fb[1].miss": {
-      "h": "9fb4caf8a4f8",
-      "t": "**操作保持順暢的編輯器。** 有位開發者偶爾會改用 Sublime Text 幾天，因為 VS Code 會讓電腦變慢。"
+      "h": "8b23450e9af1",
+      "t": "**反應始終靈敏的編輯器**，不會拖慢電腦的其他作業。"
     },
     "rev:code-server:rep:fb[1].q[0].text": {
       "h": "f47b8eaf31c9",
@@ -911,10 +911,6 @@
     "rev:code-server:story:extensions.clip.alt": {
       "h": "d97fcd8aec76",
       "t": "在 code-server 中搜尋 Pylance 未找到任何擴充套件。"
-    },
-    "rev:code-server:quickTake": {
-      "h": "96b80f33c863",
-      "t": "想從不同裝置存取，就自己託管 **VS Code (OSS)**。請保護好存取，因為訪客能在主機上執行命令。"
     }
   }
 }

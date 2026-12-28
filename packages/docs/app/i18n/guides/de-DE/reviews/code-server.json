@@ -45,16 +45,16 @@
       "t": "**Probiere VS Code (OSS), wenn du den Editor innerhalb von Agent-Native anpassen willst.**\n\n**Behalte VS Code, wenn du dich auf Pylance oder Microsofts C#- oder C++-Werkzeuge verlässt.** Um ein Projekt von einem Laptop und einem Tablet zu nutzen, kannst du code-server selbst hosten."
     },
     "rev:code-server:feedback": {
-      "h": "ecf2710c495b",
-      "t": "Wir haben die Dokumentation der Projekte, öffentlichen Code und die Einträge bei Open VSX geprüft. Bei keinem KI-Dienst haben wir uns angemeldet.\n\nDie Entwicklung berücksichtigt Monate mit einer datierten öffentlichen Veröffentlichung von Dezember 2025 bis November 2026."
+      "h": "0cbaa5fff18f",
+      "t": "Wir haben die Dokumentation der Projekte, öffentlichen Code und die Einträge bei Open VSX geprüft. Bei keinem KI-Dienst haben wir uns angemeldet."
     },
     "rev:code-server:desc": {
       "h": "c11ccdb86d89",
       "t": "VS Code (OSS) öffnet deine bestehenden Projekte in Agent-Native. Im Erweiterungskatalog fehlen jedoch einige der beliebtesten Tools von Microsoft."
     },
     "rev:code-server:v.intro": {
-      "h": "53b3c743d251",
-      "t": "Deine Kürzel können dir in **VS Code (OSS)** folgen. Einige deiner Microsoft-Erweiterungen müssen vielleicht zurückbleiben."
+      "h": "fef3dd38c186",
+      "t": "**VS Code (OSS)** öffnet deine bestehenden Projekte in Agent-Native. Prüfe Open VSX vor dem Wechsel, da einige Microsoft-Erweiterungen fehlen."
     },
     "rev:code-server:v.good[0]": {
       "h": "da67e840fbf0",
@@ -85,12 +85,12 @@
       "t": "VS Code (OSS) mit geöffnetem Notebook im Editor"
     },
     "rev:code-server:slides[0].alt": {
-      "h": "101195dd15c5",
-      "t": "Eine TypeScript-Datei in VS Code (OSS). Bei der Suche nach dem Wort morning wird es in Zeile 1 und 4 hervorgehoben. Unten wird ein Kommentar eingegeben und anschließend gelöscht. Danach ist die Datei wieder im Ausgangszustand."
+      "h": "04f40ca89d08",
+      "t": "Die Funktion buildAgenda in einer TypeScript-Datei in VS Code (OSS) bearbeiten."
     },
     "rev:code-server:slides[0].clip.alt": {
-      "h": "101195dd15c5",
-      "t": "Eine TypeScript-Datei in VS Code (OSS). Bei der Suche nach dem Wort morning wird es in Zeile 1 und 4 hervorgehoben. Unten wird ein Kommentar eingegeben und anschließend gelöscht. Danach ist die Datei wieder im Ausgangszustand."
+      "h": "04f40ca89d08",
+      "t": "Die Funktion buildAgenda in einer TypeScript-Datei in VS Code (OSS) bearbeiten."
     },
     "rev:code-server:slides[1].alt": {
       "h": "a1393e3ab1ca",
@@ -521,8 +521,8 @@
       "t": "Nutzer mögen, **wie schnell sie Unterstützung für eine weitere Sprache hinzufügen können** und ein Projekt per SSH auf einem Server öffnen können."
     },
     "rev:code-server:rep:fb[1].miss": {
-      "h": "9fb4caf8a4f8",
-      "t": "**Ein Editor, der reaktionsschnell bleibt.** Ein Entwickler wechselt manchmal für ein paar Tage zu Sublime Text, wenn VS Code den Computer ausbremst."
+      "h": "8b23450e9af1",
+      "t": "**Ein Editor, der flüssig reagiert**, ohne den restlichen Computer auszubremsen."
     },
     "rev:code-server:rep:fb[1].q[0].text": {
       "h": "f47b8eaf31c9",
@@ -911,10 +911,6 @@
     "rev:code-server:story:extensions.clip.alt": {
       "h": "d97fcd8aec76",
       "t": "Die Suche nach Pylance in code-server liefert keine Erweiterungen."
-    },
-    "rev:code-server:quickTake": {
-      "h": "96b80f33c863",
-      "t": "Hoste **VS Code (OSS)** selbst für Zugriff von verschiedenen Geräten. Schütze diesen Zugriff, denn Besucher können Befehle auf dem Host ausführen."
     }
   }
 }

@@ -45,16 +45,16 @@
       "t": "**Agent-Native 안에서 편집기를 맞춤 설정하고 싶다면 VS Code (OSS)를 사용해 보세요.**\n\n**Pylance나 Microsoft의 C# 또는 C++ 도구에 의존한다면 VS Code를 유지하세요.** 노트북과 태블릿에서 하나의 프로젝트를 사용하려면 code-server를 직접 호스팅할 수 있습니다."
     },
     "rev:code-server:feedback": {
-      "h": "ecf2710c495b",
-      "t": "프로젝트 문서와 공개 코드, Open VSX 목록을 확인했습니다. AI 서비스에는 로그인하지 않았습니다.\n\n개발은 2025년 12월부터 2026년 11월까지 날짜가 표시된 공개 릴리스가 나온 개월 수를 기준으로 합니다."
+      "h": "0cbaa5fff18f",
+      "t": "프로젝트 문서와 공개 코드, Open VSX 목록을 확인했습니다. AI 서비스에는 로그인하지 않았습니다."
     },
     "rev:code-server:desc": {
       "h": "c11ccdb86d89",
       "t": "VS Code (OSS)는 기존 프로젝트를 Agent-Native에서 열 수 있지만, 확장 프로그램 카탈로그에 Microsoft의 인기 도구 일부가 없습니다."
     },
     "rev:code-server:v.intro": {
-      "h": "53b3c743d251",
-      "t": "단축키는 **VS Code (OSS)**를 따라올 수 있습니다. Microsoft 확장 기능 일부는 남겨두어야 할 수도 있습니다."
+      "h": "fef3dd38c186",
+      "t": "**VS Code (OSS)**는 기존 프로젝트를 Agent-Native에서 열어줍니다. 일부 Microsoft 확장 프로그램이 없을 수 있으므로 전환하기 전에 Open VSX를 확인하세요."
     },
     "rev:code-server:v.good[0]": {
       "h": "da67e840fbf0",
@@ -85,12 +85,12 @@
       "t": "편집기에서 노트북을 연 VS Code (OSS)"
     },
     "rev:code-server:slides[0].alt": {
-      "h": "101195dd15c5",
-      "t": "VS Code (OSS)에서 연 TypeScript 파일입니다. morning을 검색하면 1번째 줄과 4번째 줄에서 강조 표시됩니다. 아래쪽에 주석을 입력한 뒤 삭제하면 파일이 원래 상태로 돌아옵니다."
+      "h": "04f40ca89d08",
+      "t": "VS Code (OSS)에서 TypeScript 파일의 buildAgenda 함수를 편집하는 모습."
     },
     "rev:code-server:slides[0].clip.alt": {
-      "h": "101195dd15c5",
-      "t": "VS Code (OSS)에서 연 TypeScript 파일입니다. morning을 검색하면 1번째 줄과 4번째 줄에서 강조 표시됩니다. 아래쪽에 주석을 입력한 뒤 삭제하면 파일이 원래 상태로 돌아옵니다."
+      "h": "04f40ca89d08",
+      "t": "VS Code (OSS)에서 TypeScript 파일의 buildAgenda 함수를 편집하는 모습."
     },
     "rev:code-server:slides[1].alt": {
       "h": "a1393e3ab1ca",
@@ -521,8 +521,8 @@
       "t": "**다른 언어 지원을 빠르게 추가할 수 있다는 점**과 SSH로 서버에 있는 프로젝트를 열 수 있다는 점을 좋아합니다."
     },
     "rev:code-server:rep:fb[1].miss": {
-      "h": "9fb4caf8a4f8",
-      "t": "**항상 빠르게 반응하는 편집기.** 한 개발자는 VS Code 때문에 컴퓨터가 느려지면 며칠 동안 Sublime Text로 바꿔 쓰기도 합니다."
+      "h": "8b23450e9af1",
+      "t": "컴퓨터의 다른 작업을 느리게 만들지 않고 **반응이 빠른 편집기**."
     },
     "rev:code-server:rep:fb[1].q[0].text": {
       "h": "f47b8eaf31c9",
@@ -911,10 +911,6 @@
     "rev:code-server:story:extensions.clip.alt": {
       "h": "d97fcd8aec76",
       "t": "code-server에서 Pylance를 검색하면 확장 프로그램이 검색되지 않습니다."
-    },
-    "rev:code-server:quickTake": {
-      "h": "96b80f33c863",
-      "t": "여러 기기에서 접속하려면 **VS Code (OSS)**를 직접 호스팅하세요. 방문자가 호스트에서 명령을 실행할 수 있으므로 그 접근을 보호하세요."
     }
   }
 }

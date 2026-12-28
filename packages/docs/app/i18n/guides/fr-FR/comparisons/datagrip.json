@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:datagrip:lead": {
-      "h": "ac71831a09be",
-      "t": "**Un filtre peut manquer des lignes que vous n'avez pas encore chargées.** Dans DataGrip, choisissez Filter by sur une cellule pour chercher dans tout le tableau."
+      "h": "ab7f0bf9a4e5",
+      "t": "**Consultez-vous et exportez-vous surtout des données, ou modifiez-vous la structure de la base de données ?** Renommer une colonne peut casser des requêtes enregistrées."
     },
     "alt:datagrip:quickTake": {
-      "h": "c75854417927",
-      "t": "**DataGrip** pour le SQL complexe, les aperçus de renommage, les scripts de schéma et Git. **DBeaver** pour de nombreux types de bases dans une app gratuite. **DbGate** pour MongoDB gratuit et export CSV ou JSON simple."
+      "h": "dc6f2d4a7eec",
+      "t": "Choisissez **DataGrip** pour prévisualiser les renommages et générer des scripts de schéma.\n**DBeaver** se connecte gratuitement à de nombreux types de bases de données.\n**DbGate** gère MongoDB et exporte en CSV ou JSON."
     },
     "alt:datagrip:overview": {
       "h": "402a820c396f",
@@ -693,8 +693,8 @@
       "t": "**DbGate inclut MongoDB gratuitement.** DBeaver vous propose un plan d’exécution visuel. Gardez DataGrip pour renommer une colonne dans plusieurs requêtes enregistrées."
     },
     "cmp:datagrip:takeaway": {
-      "h": "2d4c857bc5ed",
-      "t": "Passez à DBeaver si vous utilisez de nombreux types de bases de données au travail et souhaitez une seule application gratuite. DbGate obtient un score global un peu plus élevé, mais DBeaver reprend davantage de fonctions de DataGrip.\n\nDbGate Community est également gratuit pour un usage professionnel et inclut MongoDB.\n\nGardez DataGrip si vous écrivez du SQL complexe presque toute la journée. **Ses fonctions de saisie automatique, de renommage sécurisé et de comparaison sont celles que les applications gratuites ne réunissent pas.**\n\nDataGrip indique quelles requêtes sont affectées par un renommage et génère un script pour aligner deux schémas. Un abonnement est nécessaire pour le travail rémunéré, mais les projets personnels sont gratuits."
+      "h": "377ced44b1ec",
+      "t": "Passez à DBeaver si vous utilisez de nombreux types de bases de données au travail et souhaitez une seule application gratuite.\n\nDbGate Community est également gratuit pour un usage professionnel et inclut MongoDB.\n\nGardez DataGrip si vous écrivez du SQL complexe presque toute la journée. **Ses fonctions de saisie automatique, de renommage sécurisé et de comparaison sont celles que les applications gratuites ne réunissent pas.**\n\nDataGrip indique quelles requêtes sont affectées par un renommage et génère un script pour aligner deux schémas. Un abonnement est nécessaire pour le travail rémunéré, mais les projets personnels sont gratuits."
     },
     "cmp:datagrip:method": {
       "h": "a58df6eb1851",
@@ -813,12 +813,12 @@
       "t": "DataGrip n'a pas de débogueur PostgreSQL. La version gratuite de DBeaver a besoin d’une extension, et votre serveur en a également besoin. Nous n'avons trouvé aucun débogueur PostgreSQL dans DbGate."
     },
     "cmp:datagrip:fb[0].love": {
-      "h": "3975a7898cde",
-      "t": "**Un changement bienvenu.** Une personne est passée de DBeaver à DataGrip et « ne pourrait pas être plus heureuse »."
+      "h": "50eff20cb2b1",
+      "t": "**Des suggestions SQL** utiles lors de l’écriture de requêtes."
     },
     "cmp:datagrip:fb[0].miss": {
-      "h": "d4cf3a9d87af",
-      "t": "**Un démarrage plus rapide.** Une personne déteste ouvrir DataGrip et le compare au démarrage d'une voiture à manivelle."
+      "h": "a7d67afac47c",
+      "t": "**Un démarrage plus rapide.** Attendre l’ouverture de DataGrip peut être frustrant."
     },
     "cmp:datagrip:fb[0].q[0].text": {
       "h": "737f51d6d168",
@@ -841,8 +841,8 @@
       "t": "**Les gens aiment cette application gratuite qui ouvre la base de données qui leur est fournie.** Plusieurs font l'éloge de ses diagrammes, et quelques-uns aiment la façon dont elle protège les données en direct."
     },
     "cmp:datagrip:fb[1].miss": {
-      "h": "17b344128cba",
-      "t": "**DBeaver peut sembler encombré.** Les gens se plaignent des popups et du trop grand nombre de clics. Une personne le trouve daté."
+      "h": "c20a28e37ddb",
+      "t": "**Moins d’encombrement.** Les fenêtres contextuelles et les clics superflus gênent le travail."
     },
     "cmp:datagrip:fb[1].q[0].text": {
       "h": "015f05e9dd2e",

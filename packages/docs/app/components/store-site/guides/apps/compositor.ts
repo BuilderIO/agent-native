@@ -9,8 +9,6 @@ export const compositor: AppGuide = {
   id: "compositor",
   name: "Compositor",
   path: "/apps/reviews/compositor/",
-  quickTake:
-    "Choose **Compositor** for your own graphics on Apple silicon. Keep Photoshop for clients who expect editable PSDs.",
   title: "Compositor review 2027: Can it replace Photoshop?",
   intro:
     "A poster that’s ready to print today might still need **another round of edits in Photoshop** next month. Will your colors, lettering and layers survive the round trip?",
@@ -18,7 +16,7 @@ export const compositor: AppGuide = {
     "Compositor suits people with a newer Mac who want a simple photo editor and mostly share finished images. Keep Photoshop if you trade layered PSDs.",
   verdict: {
     intro:
-      "A headline you can still edit in **Compositor** may turn into pixels when you send the poster to Photoshop.",
+      "**Compositor** is a good fit for quick photo edits on an Apple silicon Mac. Stick with Photoshop if a client needs to edit the text in your PSD.",
     good: [
       "**Reuse one project for a series of posters.** Headlines and layers stay editable when you reopen it, so you can change the date and export a fresh image.",
       "**The photo gets most of the window.** Select a headline and its size and alignment appear just above the canvas.",
@@ -44,12 +42,7 @@ export const compositor: AppGuide = {
   slides: [
     {
       src: "/store-preview/samples/riviera-compositor.webp",
-      alt: "Riviera travel poster imported with five separate layers in Compositor",
-      caption: "All five layers remain separate.",
-    },
-    {
-      src: "/store-preview/samples/riviera-compositor-sun.webp",
-      alt: "Compositor with the sun moved to the left behind the Riviera coastline",
+      alt: "The Riviera poster opens in Compositor with five separate layers.",
     },
   ],
   originalLead: "/store-preview/samples/riviera-photoshop.webp",

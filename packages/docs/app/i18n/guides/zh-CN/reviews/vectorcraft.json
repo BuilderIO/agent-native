@@ -101,8 +101,8 @@
       "t": "VectorCraft 贡献者"
     },
     "rev:vectorcraft:perf": {
-      "h": "79c1b093e979",
-      "t": "**Illustrator 和 VectorCraft 打开一张细节丰富的地图速度大致相同**，SVG-Edit 慢了大约一秒。换成简单标志，差别可能就没那么明显。\n\n**三款应用保存为 SVG 都很快**，VectorCraft 稍稍领先。"
+      "h": "c9d476e9fc41",
+      "t": "**Illustrator 和 VectorCraft 打开详细地图的速度大致相同**，SVG-Edit 稍慢一些。对于简单的徽标，差异可能较小。\n\n**三款应用保存为 SVG 的速度都很快**，VectorCraft 略微领先。"
     },
     "rev:vectorcraft:method[0][0]": {
       "h": "7f3993414f0b",
@@ -349,8 +349,8 @@
       "t": "比较所有免费的 Illustrator 替代品"
     },
     "orig:illustrator:perf.summary": {
-      "h": "5451df834ad6",
-      "t": "Illustrator 和 VectorCraft 打开我们的详细地图约需 3.5 秒，比 SVG-Edit 快约 1 秒。处理简单徽标时，差异可能不那么明显。\n\n**三款应用保存 SVG 都很快。**VectorCraft 最先完成，最慢的也不到 2.5 秒。"
+      "h": "c9d476e9fc41",
+      "t": "**Illustrator 和 VectorCraft 打开详细地图的速度大致相同**，SVG-Edit 稍慢一些。对于简单的徽标，差异可能较小。\n\n**三款应用保存为 SVG 的速度都很快**，VectorCraft 略微领先。"
     },
     "orig:illustrator:perf.scope": {
       "h": "e54cb4173b8e",
@@ -483,10 +483,6 @@
     "rev:vectorcraft:story:print-and-type.b[3].img[0].detail": {
       "h": "a40174995a7d",
       "t": "Cyan 色板细节"
-    },
-    "rev:vectorcraft:quickTake": {
-      "h": "31dd84c21b12",
-      "t": "想从头绘制 SVG 图形，可以试试 **VectorCraft**。如果客户需要编辑效果，请保留 Illustrator 文件。"
     }
   }
 }

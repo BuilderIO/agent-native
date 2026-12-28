@@ -49,16 +49,16 @@
       "t": "Le tableau des fonctionnalités s’appuie sur la documentation des deux éditeurs et sur les paramètres publics de la version Agent-Native d’OpenClaw. Les discussions sur la facture et le voyage sont des exemples d’OpenClaw. Les images de Manus proviennent de ses guides."
     },
     "rev:openclaw:activity": {
-      "h": "3f78e3363905",
-      "t": "**Le code public d’OpenClaw a changé plus de 7 000 fois par mois** de juin à novembre 2026. Le graphique inclut les modifications automatisées du projet d’origine. La note de Développement compte les mois avec une version datée."
+      "h": "557e5bd2b0d8",
+      "t": "**Le code public d’OpenClaw a changé plus de 7 000 fois par mois** de juin à novembre 2026."
     },
     "rev:openclaw:desc": {
       "h": "371fec7b3272",
       "t": "OpenClaw exécute un assistant IA sur un ordinateur que vous gérez. L’édition choisie détermine s’il peut travailler selon un horaire."
     },
     "rev:openclaw:v.intro": {
-      "h": "d1f94eb4f88d",
-      "t": "Les rapports de nuit exigent un ordinateur qui reste éveillé. L’édition Agent-Native d’**OpenClaw** désactive complètement la planification."
+      "h": "2a4396fa450c",
+      "t": "**OpenClaw** vous permet d’exécuter un assistant IA sur votre propre ordinateur et de modifier sa mémoire dans des fichiers ordinaires. Pour les tâches planifiées, procurez-vous OpenClaw auprès de son créateur."
     },
     "rev:openclaw:v.good[0]": {
       "h": "0b5ad8bb01c5",
@@ -213,8 +213,8 @@
       "t": "Automatisation OpenClaw pour les actualités hebdomadaires sur les télescopes, programmée le lundi matin vers un chat et sans activité pour le moment"
     },
     "rev:openclaw:story:schedules.b[2].t[0]": {
-      "h": "2badb642bff2",
-      "t": "Une personne utilise OpenClaw pour connaître le prix de l’argent chaque matin."
+      "h": "e38792ed824f",
+      "t": "Une personne utilise OpenClaw pour connaître le prix de l'argent chaque matin. Nous n'avons pas exécuté nous-mêmes de tâche planifiée pendant une semaine entière."
     },
     "rev:openclaw:story:schedules.b[3].t[0]": {
       "h": "bc3317f81b22",
@@ -501,12 +501,12 @@
       "t": "Que sont les mods"
     },
     "rev:openclaw:rep:fb[0].love": {
-      "h": "81b8721e058e",
-      "t": "Explorer des idées et mener des recherches approfondies. Un utilisateur le décrit comme « un agent de RECHERCHE supérieur »."
+      "h": "c864ae8ece5d",
+      "t": "**Explorer des idées et approfondir un sujet de recherche.**"
     },
     "rev:openclaw:rep:fb[0].miss": {
-      "h": "4cafc9b9ff12",
-      "t": "Des coûts en crédits imprévisibles et des conclusions inégales. Une personne dit que « cela finit par coûter cher », et une autre a trouvé ses conclusions de recherche « pour le moins étranges par moments »."
+      "h": "95998b5df32d",
+      "t": "**Des coûts en crédits plus prévisibles** et des conclusions plus fiables."
     },
     "rev:openclaw:rep:fb[0].q[0].text": {
       "h": "282e671dd024",
@@ -533,12 +533,12 @@
       "t": "Bluesky, mars 2026"
     },
     "rev:openclaw:rep:fb[1].love": {
-      "h": "4bc6bfec95b0",
-      "t": "De petites tâches quotidiennes et une mémoire qu’ils maîtrisent. Une personne s’en sert pour ses listes de tâches et réviser du vocabulaire, pour « environ 25¢ par semaine ». Une autre dit en être « plutôt contente » après un mois.\n\nUne autre personne apprécie de garder sa mémoire dans un système de contrôle de version, où elle peut la lire et la modifier."
+      "h": "944377c9c2a1",
+      "t": "**Une planification quotidienne et une mémoire personnelle** qui restent sous le contrôle de l’utilisateur."
     },
     "rev:openclaw:rep:fb[1].miss": {
-      "h": "21831bc79ab1",
-      "t": "Fiabilité, bricolage et consommation de jetons. Une personne dit « ça semble s’écrouler dès qu’on lui confie un vrai travail », et une autre qualifie d’« épuisant » l’équilibre entre le coût et l’intelligence du modèle.\n\nÀ propos d’une première journée avec un modèle coûteux, une autre personne dit : « ça m’a coûté environ $500 »."
+      "h": "5f4ed124b24a",
+      "t": "**Des résultats plus fiables** sans réglages constants ni coûts de modèle élevés."
     },
     "rev:openclaw:rep:fb[1].q[0].text": {
       "h": "4107fe4e7e36",
@@ -687,10 +687,6 @@
     "rev:openclaw:story:browser-and-models.b[3].img[0].detail": {
       "h": "f873c1e1b69c",
       "t": "Paramètres des modèles"
-    },
-    "rev:openclaw:quickTake": {
-      "h": "01473202b838",
-      "t": "Choisissez **OpenClaw** si vous voulez lire et modifier ce que votre assistant retient dans des fichiers ordinaires."
     }
   }
 }

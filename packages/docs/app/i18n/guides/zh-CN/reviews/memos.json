@@ -85,8 +85,8 @@
       "t": "**请选择您信任的服务器。** 即使标记为私密的笔记，服务器运营者也能读取；如果自己运行服务器，则需要管理更新和备份。"
     },
     "rev:memos:perf": {
-      "h": "b1ae652c95e6",
-      "t": "**Apple Notes 几乎瞬间打开了一篇很长的笔记。AFFiNE 花了约 18 秒。** Memos 打开它不到一秒，而且粘贴和保存最快。同一项粘贴和保存操作在 AFFiNE 中花了几分钟。Apple Notes 和 Memos 查找单词也更快。笔记较短时，差距可能小得多。"
+      "h": "dde0ce7e3ebd",
+      "t": "**Apple Notes 几乎瞬间打开了一篇很长的笔记，远远领先于 AFFiNE。** Memos 打开它也很快，粘贴和保存最快，而 AFFiNE 在这些操作上耗时要长得多。Apple Notes 和 Memos 查找单词也更快。较短的笔记可能感觉差距小得多。"
     },
     "rev:memos:method[0][0]": {
       "h": "005524f72f14",
@@ -321,8 +321,8 @@
       "t": "Apple Notes 中选中了 #coast 和 #packing，显示两条匹配笔记：“Friday at the shore”和“Saturday picnic”"
     },
     "orig:apple-notes:perf.summary": {
-      "h": "c3336ca8e274",
-      "t": "**Apple Notes 打开一篇约 176,000 个单词的笔记用了 0.14 秒。**Memos 用了 0.79 秒，AFFiNE 用了 18.3 秒。粘贴文本时，Memos 用时最短，在点击 Save 前用了 0.40 秒；Apple Notes 用了 1.17 秒，AFFiNE 用了 4 分钟 51 秒。在 Memos 中使用 Chrome 搜索查找一个词用了 0.13 秒，Apple Notes 用了 0.19 秒，AFFiNE 用了 1.86 秒。笔记较短时，体验上的差距可能会小得多。"
+      "h": "dde0ce7e3ebd",
+      "t": "**Apple Notes 几乎瞬间打开了一篇很长的笔记，远远领先于 AFFiNE。** Memos 打开它也很快，粘贴和保存最快，而 AFFiNE 在这些操作上耗时要长得多。Apple Notes 和 Memos 查找单词也更快。较短的笔记可能感觉差距小得多。"
     },
     "orig:apple-notes:perf.scope": {
       "h": "be5f17cabe97",
@@ -401,12 +401,12 @@
       "t": "什么是模组"
     },
     "rev:memos:rep:fb[0].love": {
-      "h": "7add24cebd5c",
-      "t": "**Apple Notes 能让 iPhone、iPad 和 Mac 保持同步，也让分享变得简单。** 一位用户说它“在各设备间运行完美”，另一位则称分享“简单得多，其他工具都比不上”。"
+      "h": "b7df40721730",
+      "t": "在 iPhone、iPad 和 Mac 之间实现**简单的共享与同步**。"
     },
     "rev:memos:rep:fb[0].miss": {
-      "h": "d6e3a1d848e1",
-      "t": "**同时编辑列表时会出问题，表格也有漏洞。** 一位用户说，两个人同时编辑共享购物清单时内容“会乱掉”；另一位用户反映，桌面端的表格行会逐渐消失。"
+      "h": "d41eeb0aaef4",
+      "t": "**可靠的共享列表和表格。** 多人同时编辑可能会打乱列表，表格行也可能消失。"
     },
     "rev:memos:rep:fb[0].q[0].text": {
       "h": "69e1fb16e09c",
@@ -441,12 +441,12 @@
       "t": "Bluesky，2024年4月"
     },
     "rev:memos:rep:fb[1].love": {
-      "h": "caa959342571",
-      "t": "**Memos 重视时间，也很适合轻量级自托管。** 一位用户说，这是他们全心投入使用的第一款把时间作为核心功能的笔记应用；另一位用户称它“很适合快速记下笔记和想法”。"
+      "h": "5c125b62326d",
+      "t": "**按时间顺序排列的笔记**，且应用足够轻量，适合在家自托管。"
     },
     "rev:memos:rep:fb[1].miss": {
-      "h": "ce942a93958b",
-      "t": "**共享清单、导出和查找旧笔记。** 一位用户说，其他人无法勾选共享清单中的项目；另一位用户费了些功夫才弄明白如何导出；还有一位用户觉得在无限滚动的信息流中很难找到旧笔记。"
+      "h": "1c181cb462a9",
+      "t": "**更好用的共享清单**、更便捷的导出方式，以及更快找到旧笔记的方法。"
     },
     "rev:memos:rep:fb[1].q[0].text": {
       "h": "2dddb04b6d00",
@@ -551,10 +551,6 @@
     "rev:memos:story:capture-and-platforms.clip.alt": {
       "h": "96e9a0f5e94d",
       "t": "Memos 支持将笔记作为图片或链接分享。"
-    },
-    "rev:memos:quickTake": {
-      "h": "4ff22562c05d",
-      "t": "用 **Memos** 写快速的个人笔记。若每个人都需要勾选条目，共享清单请放在别处。"
     },
     "rev:memos:v.bad[3]": {
       "h": "e2ba5e96b6cc",

@@ -85,8 +85,8 @@
       "t": "**Choisissez un serveur auquel vous faites confiance.** Son administrateur peut lire même les notes marquées comme privées. Si vous gérez votre propre serveur, vous devez vous occuper des mises à jour et des sauvegardes."
     },
     "rev:memos:perf": {
-      "h": "b1ae652c95e6",
-      "t": "**Apple Notes a ouvert une note très longue presque instantanément. AFFiNE a pris environ 18 secondes.** Memos l’a ouverte en moins d’une seconde et a été le plus rapide pour la coller et l’enregistrer. Le même collage et enregistrement a pris plusieurs minutes dans AFFiNE. Apple Notes et Memos ont aussi trouvé un mot plus vite. Des notes plus courtes peuvent sembler beaucoup plus proches."
+      "h": "dde0ce7e3ebd",
+      "t": "**Apple Notes a ouvert une note très longue presque instantanément, bien devant AFFiNE.** Memos a aussi été rapide à l'ouvrir et a été le plus rapide pour la coller et l'enregistrer, ce qui a pris bien plus de temps dans AFFiNE. Apple Notes et Memos ont aussi trouvé un mot plus vite. Avec des notes plus courtes, l'écart peut sembler beaucoup plus faible."
     },
     "rev:memos:method[0][0]": {
       "h": "005524f72f14",
@@ -321,8 +321,8 @@
       "t": "Apple Notes avec #coast et #packing sélectionnés et deux notes correspondantes, Vendredi au bord de l’eau et Pique-nique du samedi"
     },
     "orig:apple-notes:perf.summary": {
-      "h": "c3336ca8e274",
-      "t": "**Apple Notes a ouvert une note d’environ 176,000 mots en 0.14 seconde.** Memos a mis 0.79 seconde et AFFiNE 18.3. Memos a été le plus rapide pour coller le texte, en 0.40 seconde avant l’enregistrement, contre 1.17 seconde dans Apple Notes et 4 minutes 51 secondes dans AFFiNE. La recherche d’un mot a pris 0.13 seconde dans Memos avec la recherche de Chrome, 0.19 dans Apple Notes et 1.86 dans AFFiNE. Avec des notes plus courtes, les différences peuvent sembler bien plus faibles."
+      "h": "dde0ce7e3ebd",
+      "t": "**Apple Notes a ouvert une note très longue presque instantanément, bien devant AFFiNE.** Memos a aussi été rapide à l'ouvrir et a été le plus rapide pour la coller et l'enregistrer, ce qui a pris bien plus de temps dans AFFiNE. Apple Notes et Memos ont aussi trouvé un mot plus vite. Avec des notes plus courtes, l'écart peut sembler beaucoup plus faible."
     },
     "orig:apple-notes:perf.scope": {
       "h": "be5f17cabe97",
@@ -401,12 +401,12 @@
       "t": "À propos des mods"
     },
     "rev:memos:rep:fb[0].love": {
-      "h": "7add24cebd5c",
-      "t": "**Apple Notes synchronise facilement un iPhone, un iPad et un Mac, et simplifie le partage.** Une personne dit que l’application « fonctionnait parfaitement sur tous ses appareils », et une autre trouve le partage « très simple, contrairement aux autres outils »."
+      "h": "b7df40721730",
+      "t": "**Un partage et une synchronisation simples** entre iPhone, iPad et Mac."
     },
     "rev:memos:rep:fb[0].miss": {
-      "h": "d6e3a1d848e1",
-      "t": "**Modifications simultanées de listes et bugs des tableaux.** Une personne dit qu’une liste de courses partagée « est mise en pièces » lorsque deux personnes la modifient en même temps, et une autre signale que des lignes de tableau disparaissent sur ordinateur."
+      "h": "d41eeb0aaef4",
+      "t": "**Des listes et tableaux partagés fiables.** Les modifications simultanées peuvent perturber une liste et des lignes de tableau peuvent disparaître."
     },
     "rev:memos:rep:fb[0].q[0].text": {
       "h": "69e1fb16e09c",
@@ -441,12 +441,12 @@
       "t": "Bluesky, avril 2024"
     },
     "rev:memos:rep:fb[1].love": {
-      "h": "caa959342571",
-      "t": "**Memos met le temps au premier plan et reste facile à auto-héberger.** Un utilisateur dit que c’est la première application de notes qu’il adopte pleinement où le temps est une fonctionnalité à part entière. Une autre personne la trouve « agréable pour prendre rapidement des notes et noter ses idées »."
+      "h": "5c125b62326d",
+      "t": "**Des notes chronologiques** dans une application assez légère pour être hébergée chez soi."
     },
     "rev:memos:rep:fb[1].miss": {
-      "h": "ce942a93958b",
-      "t": "**Listes de contrôle partagées, exportation et recherche d’anciennes notes.** Une personne dit que les autres ne peuvent pas cocher les éléments d’une liste partagée, une autre a eu du mal à comprendre comment exporter ses notes, et une troisième trouve difficile de retrouver d’anciennes notes dans un fil qui défile à l’infini."
+      "h": "1c181cb462a9",
+      "t": "**De meilleures listes de contrôle partagées**, des exports plus simples et un moyen plus rapide de retrouver d’anciennes notes."
     },
     "rev:memos:rep:fb[1].q[0].text": {
       "h": "2dddb04b6d00",
@@ -551,10 +551,6 @@
     "rev:memos:story:capture-and-platforms.clip.alt": {
       "h": "96e9a0f5e94d",
       "t": "Memos permet de partager une note sous forme d'image ou de lien."
-    },
-    "rev:memos:quickTake": {
-      "h": "4ff22562c05d",
-      "t": "Utilisez **Memos** pour des notes personnelles rapides. Gardez les listes partagées ailleurs si tout le monde doit cocher des éléments."
     },
     "rev:memos:v.bad[3]": {
       "h": "e2ba5e96b6cc",

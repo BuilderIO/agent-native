@@ -2,7 +2,6 @@ import { useOptionalLocale, useT } from "@agent-native/core/client/i18n";
 import { Link } from "react-router";
 
 import type { reviewReport } from "../../lib/store-review.server";
-import { Button } from "../website-redesign/ds/button";
 import { GridInner, PageSection } from "../website-redesign/page-grid";
 import { outsideApp, reviewOriginal, reviewSections } from "./guides";
 import { needsCredit, pictureCredit } from "./guides/picture-credits";
@@ -18,7 +17,7 @@ import { GoodAndBad } from "./store-app-review";
 import { hasFeedbackQuotes, UserFeedback } from "./store-community";
 import { feedbackFor } from "./store-community-data";
 import { ComparisonQuestions } from "./store-comparison-questions";
-import { englishTextExplainsPause, storeApps } from "./store-content";
+import { storeApps } from "./store-content";
 import { Customization } from "./store-customization";
 import { development } from "./store-development";
 import { Development } from "./store-development-chart";
@@ -43,22 +42,14 @@ import {
 import { Highlights, Recommendation } from "./store-highlights";
 import { InterfaceGallery } from "./store-interface-gallery";
 import { ReviewMods } from "./store-mods";
-import { useModCopy } from "./store-mods-copy";
-import {
-  isReleasedMod,
-  modCardVideo,
-  modPoster,
-  modsForApp,
-} from "./store-mods-data";
+import { isReleasedMod, modsForApp } from "./store-mods-data";
 import { sourceLink, StoreActions } from "./store-open";
-import { modHref } from "./store-pages";
 import { StoreDisclaimer } from "./store-parts";
 import { FeatureReport } from "./store-photo-report";
 import { evidenceUrl } from "./store-photo-report-data";
 import { reviewCopy as copy } from "./store-review-data";
 import { developmentReasons, gradeColumns } from "./store-scoring";
 import { useStorePath } from "./store-site-flag";
-import { StoreVideo } from "./store-video";
 
 const text =
   "m-0 max-w-[68ch] text-base leading-relaxed text-[var(--b-text-secondary)]";
@@ -172,17 +163,7 @@ function ReviewContent({
   const pictures = reviewMedia(review);
   const { windows } = pictures;
   const path = useStorePath();
-  const modCopy = useModCopy();
   const guideMods = modsForApp(app.id).filter(isReleasedMod);
-  const featured = guideMods.find(
-    (mod) =>
-      modCardVideo(mod) &&
-      !pictures.used.has(modPoster(mod)?.split("?")[0] ?? ""),
-  );
-  const video = featured && modCardVideo(featured);
-  const poster = featured && modPoster(featured);
-  const used = new Set(pictures.used);
-  if (poster) used.add(poster.split("?")[0] ?? poster);
   const timings =
     trial && original.performance && review.performance
       ? {
@@ -240,6 +221,7 @@ function ReviewContent({
     ];
   });
   const galleries = editors.filter(({ slides }) => slides.length > 0);
+  const soloGallery = galleries.length === 1;
   const { verdict } = review;
   const studies = reviewSections(review, original);
   const own = appGrades(
@@ -269,6 +251,20 @@ function ReviewContent({
     };
   }
   const products = [own, originalProduct];
+  const switchingFirst = review.id === "t3";
+  const compatibilitySection = compatibility.samples ? (
+    <PsdFidelity
+      solo={compatibility}
+      switching={switching}
+      score={gradeFor("Compatibility")}
+    />
+  ) : (
+    <FileCompatibility
+      {...compatibility}
+      switching={switching}
+      score={gradeFor("Compatibility")}
+    />
+  );
   return (
     <div className="builder-brand-tokens font-[family-name:var(--b-font-sans)] text-[var(--b-text-primary)]">
       <PageSection gridLines="edges" className="overflow-clip!">
@@ -293,14 +289,7 @@ function ReviewContent({
               )}
 
               <div className="flex flex-wrap items-center gap-5">
-                {listed && !englishTextExplainsPause(listed.id) && (
-                  <StoreActions guide type="app" id={listed.id} />
-                )}
-                {outside && (
-                  <Button variant="cta" href={outside.href}>
-                    {outside.action}
-                  </Button>
-                )}
+                {listed && <StoreActions guide type="app" id={listed.id} />}
                 {listed?.source && (
                   <a className={sourceLink} href={listed.source}>
                     {locale === "en-US" ? copy.source : t("store.source")}
@@ -308,10 +297,12 @@ function ReviewContent({
                 )}
               </div>
             </div>
-            {hero.length > 0 && <EditorWindows windows={hero} />}
+            {hero.length > 0 && (
+              <EditorWindows key={review.id} windows={hero} />
+            )}
           </header>
+          {switchingFirst && compatibilitySection}
           <GradeTable
-            quickTake={review.quickTake}
             matrixLive={Boolean(featureNames)}
             performanceLive={Boolean(timings)}
             products={products}
@@ -342,6 +333,17 @@ function ReviewContent({
             />
           )}
           <SectionNav
+            action={
+              listed && (
+                <StoreActions
+                  guide
+                  type="app"
+                  id={listed.id}
+                  align="end"
+                  hidePublisherLink
+                />
+              )
+            }
             sections={{
               interface: true,
               matrix: locale === "en-US" || Boolean(featureNames),
@@ -355,14 +357,42 @@ function ReviewContent({
               mods: guideMods.length > 0,
             }}
           />
-          <section id="interface" className={section}>
-            <h2 className={heading}>{review.headline}</h2>
-            <ReviewParagraphs value={review.body} />
+          <section
+            id="interface"
+            className={
+              section +
+              (soloGallery
+                ? " lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-x-12"
+                : "")
+            }
+          >
+            <div
+              className={
+                soloGallery
+                  ? "contents lg:grid lg:content-start lg:gap-5"
+                  : "contents"
+              }
+            >
+              <div className="grid min-w-0 content-start gap-5">
+                <h2 className={heading}>{review.headline}</h2>
+                <ReviewParagraphs value={review.body} />
+              </div>
+              <div className="grid min-w-0 content-start gap-5 order-3 empty:hidden">
+                {review.clip && <ClipFigure clip={review.clip} />}
+                {original.interfaceLink && (
+                  <a className={link} href={original.interfaceLink.href}>
+                    {original.interfaceLink.text}
+                  </a>
+                )}
+                <ReviewParagraphs value={review.result} />
+                <ReviewParagraphs value={review.snag} />
+              </div>
+            </div>
             {galleries.length > 0 && (
               <div
                 className={
-                  "grid min-w-0 gap-6 " +
-                  (galleries.length > 1 ? "md:grid-cols-2" : "")
+                  "order-2 grid min-w-0 gap-6 " +
+                  (soloGallery ? "" : "md:grid-cols-2")
                 }
               >
                 {galleries.map(({ name, slides }) => (
@@ -375,81 +405,27 @@ function ReviewContent({
                 ))}
               </div>
             )}
-            {review.clip && <ClipFigure clip={review.clip} />}
-            {original.interfaceLink && (
-              <a className={link} href={original.interfaceLink.href}>
-                {original.interfaceLink.text}
-              </a>
-            )}
-            <ReviewParagraphs value={review.result} />
-            <ReviewParagraphs value={review.snag} />
           </section>
-          {featured && video && poster && (
-            <section
-              className={section + " md:grid-cols-[1fr_2fr] md:gap-10"}
-              data-mod-example={featured.id}
-            >
-              <div className="grid content-start gap-4">
-                <h2 className={heading}>
-                  {t("store.modDetail.customizeQuestion")}
-                </h2>
-                <p className={text}>
-                  <Highlights text={modCopy.summary(featured.id)} />
-                </p>
-                <p className="m-0 select-text leading-relaxed">
-                  {t("store.modDetail.modRequest", {
-                    mod: modCopy.name(featured.id),
-                    app: review.name,
-                  })}
-                </p>
-                <Link className={link} to={modHref(path, featured)}>
-                  {t("features.mod")} · {modCopy.name(featured.id)}
-                </Link>
-              </div>
-              <div className="min-w-0 rounded-xl">
-                <StoreVideo
-                  clip={video}
-                  poster={poster}
-                  alt={video.alone?.alt ?? modCopy.summary(featured.id)}
-                  zoom
-                />
-              </div>
-            </section>
-          )}
           <FeatureReport
             resolvedNames={featureNames}
             appendixNames={appendixNames}
             slug={review.original}
-            intro={
-              <div className="grid gap-3">
-                <ReviewParagraphs value={review.tradeoff} />
-                <Link
-                  data-an-prefetch="viewport"
-                  to={path(`/apps/alternatives/${review.original}/`)}
-                  className={link}
-                >
-                  {locale === "en-US"
-                    ? words.compare + original.name + words.alternatives
-                    : t("alternatives.linkTitle", { product: original.name })}
-                </Link>
-              </div>
+            intro={<ReviewParagraphs value={review.tradeoff} />}
+            compareLink={
+              <Link
+                data-an-prefetch="viewport"
+                to={path(`/apps/alternatives/${review.original}/`)}
+                className={link}
+              >
+                {locale === "en-US"
+                  ? words.compare + original.name + words.alternatives
+                  : t("alternatives.linkTitle", { product: original.name })}
+              </Link>
             }
             grid={grid}
             score={guideScore(score).values[0] ?? null}
           />
-          {compatibility.samples ? (
-            <PsdFidelity
-              solo={compatibility}
-              switching={switching}
-              score={gradeFor("Compatibility")}
-            />
-          ) : (
-            <FileCompatibility
-              {...compatibility}
-              switching={switching}
-              score={gradeFor("Compatibility")}
-            />
-          )}
+          {!switchingFirst && compatibilitySection}
           {timings && (
             <EditorPerformance
               {...timings}
@@ -493,7 +469,7 @@ function ReviewContent({
               )
             }
           />
-          <ReviewMods appId={app.id} name={review.name} used={used} />
+          <ReviewMods appId={app.id} name={review.name} used={pictures.used} />
           <Recommendation
             heading={
               locale === "en-US" ? words.verdict : t("section.recommendation")

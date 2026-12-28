@@ -9,7 +9,7 @@ import { Link } from "react-router";
 
 import { BeforeAfter, beforeAfterShot } from "../before-after";
 import { sitePathForLocale } from "../docs-locale";
-import { joinPlayback } from "../store-site/store-demo-playback";
+import { watchInView } from "../store-site/store-demo-playback";
 import { GridInner, PageSection } from "./page-grid";
 import { SectionCopy } from "./section-intro";
 
@@ -33,8 +33,7 @@ function Example() {
 
   useEffect(() => {
     if (!root.current) return;
-    const playback = joinPlayback(root.current, setInView);
-    return () => playback.leave();
+    return watchInView(root.current, setInView);
   }, []);
 
   async function show(version: Version) {

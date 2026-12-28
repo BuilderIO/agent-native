@@ -260,7 +260,7 @@ export const typora: GuideData = {
     {
       name: "Typora",
       love: "**Typora shows the finished page while you type**, and people love how little gets in the way. Its math, and how it handles pasted pictures, earn praise too.",
-      miss: "**Speed and flexibility.** One user found Typora “too limited and sluggish” compared with code-style Markdown editors.",
+      miss: "**More speed and flexibility** when editing.",
       quotes: [
         {
           text: "Typora is the best markdown authoring experience out there, even surpassing obsidian imho. I wish I could use it every time I interact with markdown.",
@@ -285,7 +285,7 @@ export const typora: GuideData = {
     {
       name: "Zettlr",
       love: "**Long and academic writing.** Users praise Zettlr for scientific note-taking and writing books with Pandoc.",
-      miss: "**Stability when files change outside the app.** One user says Zettlr crashes when an open Markdown file changes behind the scenes.",
+      miss: "**Stability when another program changes an open file.** External edits have triggered crashes.",
       quotes: [
         {
           text: "All in all I think it is a really good tool for scientific note taking or as a Zettelkasten, although I'm using it less these days since I quit my PhD.",
@@ -326,6 +326,12 @@ export const typora: GuideData = {
       "**MarkText comes closest to Typora’s clean, single page.** Keep a copy of any file with tables. On Linux, part of a table disappeared after a heading change and a save.\n\nFor a thesis or a book with citations, choose Zettlr.",
       "Zettlr",
       "https://www.zettlr.com/",
+    ],
+    [
+      "Will a whole novel slow down my typing?",
+      "**It didn’t in any of the three apps.** With Moby-Dick in one file, typing in the middle of the book felt quick in Typora, MarkText and Zettlr. Each letter appeared in under an eighth of a second. Searching for a word near the end took about a quarter of a second or less.",
+      "Typing and search results (M4 Mac)",
+      "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/typora-zettlr-mac/whole-novel.md",
     ],
     [
       "Can I open Typora files in another app?",

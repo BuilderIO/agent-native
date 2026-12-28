@@ -9,8 +9,8 @@
       "t": "2026 年 12 月審查 · Alpha"
     },
     "rev:figcraft:intro": {
-      "h": "139f8388c29a",
-      "t": "團隊更改了一個按鈕的顏色，而這個按鈕用在十多個設計中。**每個副本都會更新嗎**，包括其他檔案中的副本？"
+      "h": "89ba8a1a89f7",
+      "t": "FigCraft 讓你可以離線設計畫面並將它們串連成原型。若要進行即時協同編輯，你仍需要 Figma。"
     },
     "rev:figcraft:choice": {
       "h": "49a6d049000b",
@@ -57,8 +57,8 @@
       "t": "FigCraft 是免費的開源設計應用程式，可離線使用。它支援繪圖、原型設計和交接給開發人員，但匯入 Figma 檔案時，註解和圖樣填滿可能會遺失。"
     },
     "rev:figcraft:v.intro": {
-      "h": "45df225a7a34",
-      "t": "在離線處理 Figma 專案之前，請先試一份副本。複雜檔案在匯入時可能會讓 **FigCraft** 當機。"
+      "h": "4a9c71c4eada",
+      "t": "**FigCraft** 最適合用於自己從頭開始製作的設計。若是既有的 Figma 專案，請先使用複本嘗試，因為複雜的檔案在匯入時可能會導致當機。"
     },
     "rev:figcraft:v.good[0]": {
       "h": "1ca5f18d4161",
@@ -84,41 +84,9 @@
       "h": "ec6d063601b2",
       "t": "**Figma 的外掛無法執行。** FigCraft 只有一小套自己的外掛系統。"
     },
-    "rev:figcraft:slides[0].alt": {
-      "h": "02ce8ded400f",
-      "t": "FigCraft 中的旅遊頁面，包含一張標題卡片和六張行程卡片。頁面變窄時，卡片會換行並減少欄數，接著頁面再度變寬。"
-    },
-    "rev:figcraft:slides[0].clip.alt": {
-      "h": "02ce8ded400f",
-      "t": "FigCraft 中的旅遊頁面，包含一張標題卡片和六張行程卡片。頁面變窄時，卡片會換行並減少欄數，接著頁面再度變寬。"
-    },
-    "rev:figcraft:slides[1].alt": {
-      "h": "8da06631b857",
-      "t": "在 FigCraft 中，一條原型連結串接了兩個空白框架。"
-    },
-    "rev:figcraft:slides[1].clip.alt": {
-      "h": "8da06631b857",
-      "t": "在 FigCraft 中，一條原型連結串接了兩個空白框架。"
-    },
-    "rev:figcraft:slides[2].alt": {
-      "h": "2ee0c68984a5",
-      "t": "FigCraft 開發人員檢視畫面中的咖啡應用程式畫面，右側面板顯示所選按鈕的大小、位置、圓角半徑、顏色和 CSS"
-    },
-    "rev:figcraft:slides[3].alt": {
-      "h": "d2cd4e4e2472",
-      "t": "在 FigCraft 原型播放器中開啟的商品畫面「Pot of House Filter」"
-    },
-    "rev:figcraft:slides[4].alt": {
-      "h": "7a6a036a9def",
-      "t": "FigCraft 中的矩形隨著圓角半徑調整，從直角變成圓角，再變回直角。"
-    },
-    "rev:figcraft:slides[4].clip.alt": {
-      "h": "7a6a036a9def",
-      "t": "FigCraft 中的矩形隨著圓角半徑調整，從直角變成圓角，再變回直角。"
-    },
     "rev:figcraft:perf": {
-      "h": "f087c9184a9f",
-      "t": "**FigCraft 三項工作都很快。** 複製幾百個形狀，OpenPencil 花了大約十二秒；貼上大型圖稿時停頓最久的是 Agent-Native Design（我們的產品）。\n\n匯出圖片在三者中都感覺很快，不過 Design 花了大約一秒。"
+      "h": "7283a8976deb",
+      "t": "**FigCraft 在三項工作中都保持快速。** OpenPencil 複製大量形狀較慢，而貼上大型圖稿時停頓最久的是 Agent-Native Design（我們自己的產品）。\n\n匯出圖片在三者中都感覺很快，不過 Design 較慢。"
     },
     "rev:figcraft:method[0][0]": {
       "h": "b075618d4baa",
@@ -209,8 +177,8 @@
       "t": "在 Figma 中檢視"
     },
     "rev:figcraft:story:back-in-figma.b[2].t[0]": {
-      "h": "5846901dce6d",
-      "t": "如果您已在 FigCraft 中完成設計，請一併傳送原始畫面的圖片和可編輯檔案，讓收件者看得出哪些地方有變更。"
+      "h": "5c4db8651750",
+      "t": "Figma 開啟了一個由 FigCraft 內建健行應用程式範例製作的 .fig 檔案。其中的頁面、三個畫面、照片、連結元件、自動版面、色彩變數與可選取文字都完整保留，但少了一則開發者註解。FigCraft 曾警告有內容被略過，但未說明具體項目。當 FigCraft 重新開啟自己匯出的檔案時，顯示了 205 個圖層，並保留全部 14 個元件連結。我們並未在 Figma 中檢查字型或清點圖層數。此測試未涵蓋匯入 Figma 原始檔案。\n\n如果您已在 FigCraft 中完成設計，請一併傳送原始畫面的圖片和可編輯檔案，讓收件者看得出哪些地方有變更。"
     },
     "rev:figcraft:story:trip-card-layout.heading": {
       "h": "fcbc9fa2770c",
@@ -220,73 +188,33 @@
       "h": "dbb8e79acb58",
       "t": "**調整頁面大小時，FigCraft 可以重新排列網格。**開啟換行後，版面配置從四欄變成兩欄時，前兩張行程卡片會移到標題下方。"
     },
-    "rev:figcraft:story:trip-card-layout.clip.alt": {
-      "h": "02ce8ded400f",
-      "t": "FigCraft 中的旅遊頁面，包含一張標題卡片和六張行程卡片。頁面變窄時，卡片會換行並排列成較少欄數；頁面再次變寬時，卡片也會重新排列。"
-    },
     "rev:figcraft:story:change-every-button.heading": {
       "h": "49eaa7fd47d4",
       "t": "可以一次更新所有出現的按鈕嗎？"
     },
     "rev:figcraft:story:change-every-button.b[0].t[0]": {
-      "h": "65c1681bbb73",
-      "t": "**編輯一次按鈕，四張產品卡片就全部更新了。** 無需逐個為每個副本重新著色。"
+      "h": "c8e9544df599",
+      "t": "**變更主按鈕的顏色，已連結的副本會一併更新。**"
     },
     "rev:figcraft:story:change-every-button.b[1].t[0]": {
       "h": "7d92cff03ded",
       "t": "FigCraft 只會在同一個檔案內讓這些副本保持同步。Figma 的團隊程式庫可以讓你把變更發佈到其他檔案。"
-    },
-    "rev:figcraft:story:change-every-button.b[2].img[0].alt": {
-      "h": "e6c6596ce800",
-      "t": "FigCraft 中的四項產品，每項都有白色的 Add to bag 按鈕；下方選取了主要按鈕"
-    },
-    "rev:figcraft:story:change-every-button.b[2].img[0].detail": {
-      "h": "053f8cfe2a5f",
-      "t": "FigCraft"
-    },
-    "rev:figcraft:story:change-every-button.b[2].img[1].alt": {
-      "h": "eb8d289f553c",
-      "t": "主要按鈕變成橘色後的相同四項產品，四個 Add to bag 按鈕也都變成橘色"
-    },
-    "rev:figcraft:story:change-every-button.b[2].img[1].detail": {
-      "h": "053f8cfe2a5f",
-      "t": "FigCraft"
     },
     "rev:figcraft:story:developer-handoff.heading": {
       "h": "4b29f2a551a9",
       "t": "可以交付給開發人員哪些內容？"
     },
     "rev:figcraft:story:developer-handoff.b[0].t[0]": {
-      "h": "e353359991a2",
-      "t": "**開啟 FigCraft 檔案的開發人員可以直接從設計中複製 CSS。**以咖啡應用程式的訂購按鈕為例，面板會提供精確的尺寸、圓角半徑和背景顏色。"
+      "h": "b634a02b1643",
+      "t": "**在 FigCraft 中選取圖層以查看其尺寸並複製其 CSS。**"
     },
-    "rev:figcraft:story:developer-handoff.b[1].t[0]": {
+    "rev:figcraft:story:developer-handoff.b[2].t[0]": {
       "h": "4a212e5d1ca3",
       "t": "Figma 的 Dev Mode 會在設計旁顯示尺寸和程式碼，供擁有 Dev 或 Full 席位的團隊成員使用。FigCraft 免費，但匯出的 Figma 檔案不包含尺寸和開發人員備註，因此請另外傳送這些資訊。"
     },
-    "rev:figcraft:story:developer-handoff.b[2].t[0]": {
+    "rev:figcraft:story:developer-handoff.b[3].t[0]": {
       "h": "39242f35f1f9",
       "t": "**兩者都支援 MCP，讓 AI 程式碼助理讀取設計。**Figma 的伺服器可透過 Code Connect，將設計連結到程式碼庫中的元件。"
-    },
-    "rev:figcraft:story:developer-handoff.b[3].t[0]": {
-      "h": "3293d4be8042",
-      "t": "FigCraft 需要另外設定 MCP，才能檢視圖層和擷取螢幕截圖。"
-    },
-    "rev:figcraft:story:developer-handoff.b[4].img[0].alt": {
-      "h": "d633249deb5b",
-      "t": "FigCraft 中選取的咖啡應用程式 Add to order 按鈕，尺寸為 220 × 48 像素。"
-    },
-    "rev:figcraft:story:developer-handoff.b[4].img[0].detail": {
-      "h": "c82c8f460fdd",
-      "t": "選取的按鈕"
-    },
-    "rev:figcraft:story:developer-handoff.b[4].img[1].alt": {
-      "h": "28168c36487c",
-      "t": "FigCraft 的 CSS 顯示相同的 220 × 48 尺寸、24 像素圓角半徑，以及背景顏色 #B5652B。"
-    },
-    "rev:figcraft:story:developer-handoff.b[4].img[1].detail": {
-      "h": "575910622bd9",
-      "t": "按鈕的 CSS"
     },
     "rev:figcraft:story:clickable-prototype.heading": {
       "h": "356a369d6429",
@@ -299,14 +227,6 @@
     "rev:figcraft:story:clickable-prototype.b[1].t[0]": {
       "h": "ce4c15f2f85d",
       "t": "若要將原型寄給他人試用，它的表現較弱。如果客戶需要開啟覆蓋層或在畫面局部捲動，請繼續使用 Figma。FigCraft 0.21.0 在網頁匯出中可捲動整個長畫面。"
-    },
-    "rev:figcraft:story:clickable-prototype.b[2].img[0].alt": {
-      "h": "95a2a1fef4e8",
-      "t": "FigCraft 中的三個咖啡應用程式畫面，箭頭從 Order 按鈕指向品項畫面，再從 Add to order 指向購物車"
-    },
-    "rev:figcraft:story:clickable-prototype.b[2].img[0].detail": {
-      "h": "053f8cfe2a5f",
-      "t": "FigCraft"
     },
     "rev:figcraft:qa[0][0]": {
       "h": "36fc78355bbf",
@@ -481,8 +401,8 @@
       "t": "適合想使用開放原始碼設計伺服器和原型的團隊"
     },
     "orig:figma:perf.summary": {
-      "h": "f087c9184a9f",
-      "t": "**FigCraft 三項工作都很快。** 複製幾百個形狀，OpenPencil 花了大約十二秒；貼上大型圖稿時停頓最久的是 Agent-Native Design（我們的產品）。\n\n匯出圖片在三者中都感覺很快，不過 Design 花了大約一秒。"
+      "h": "7283a8976deb",
+      "t": "**FigCraft 在三項工作中都保持快速。** OpenPencil 複製大量形狀較慢，而貼上大型圖稿時停頓最久的是 Agent-Native Design（我們自己的產品）。\n\n匯出圖片在三者中都感覺很快，不過 Design 較慢。"
     },
     "orig:figma:perf.scope": {
       "h": "99ae484e6bae",
@@ -528,10 +448,6 @@
       "h": "8bdfbd742036",
       "t": "GitHub, 2026"
     },
-    "rev:figcraft:quickTake": {
-      "h": "35626aa53499",
-      "t": "**FigCraft** 的 alpha 版允許您把畫面連結成原型。由於沒有即時協作，請約定誰保存最新檔案。"
-    },
     "rev:figcraft:method[4][0]": {
       "h": "14aac4ad2678",
       "t": "在 FigCraft 的公開網頁版應用程式中，兩個瀏覽器可以使用不會過期的代碼共同編輯。我們無法確認已發佈的元件庫是否能在另一個檔案中重複使用。Agent-Native 版本會封鎖該伺服器。"
@@ -567,6 +483,58 @@
     "rev:figcraft:method[6][2]": {
       "h": "83cda36670ac",
       "t": "。我們尚未試用這些功能。"
+    },
+    "rev:figcraft:slides[0].alt": {
+      "h": "ec3d0e672baf",
+      "t": "在 FigCraft 中編輯帶有步道照片與 Start hike 按鈕的健行應用程式畫面。"
+    },
+    "rev:figcraft:slides[0].clip.alt": {
+      "h": "ec3d0e672baf",
+      "t": "在 FigCraft 中編輯帶有步道照片與 Start hike 按鈕的健行應用程式畫面。"
+    },
+    "rev:figcraft:slides[1].alt": {
+      "h": "0219ba218837",
+      "t": "在 FigCraft 中調整健行應用程式步道卡片的版面配置。"
+    },
+    "rev:figcraft:slides[1].clip.alt": {
+      "h": "0219ba218837",
+      "t": "在 FigCraft 中調整健行應用程式步道卡片的版面配置。"
+    },
+    "rev:figcraft:slides[2].alt": {
+      "h": "f79485ffdcb7",
+      "t": "在 FigCraft 中變更步道卡片的圓角半徑。"
+    },
+    "rev:figcraft:slides[2].clip.alt": {
+      "h": "f79485ffdcb7",
+      "t": "在 FigCraft 中變更步道卡片的圓角半徑。"
+    },
+    "rev:figcraft:story:change-every-button.clip.alt": {
+      "h": "2dd50fdbd4af",
+      "t": "變更主按鈕顏色時，健行應用程式中的連結副本也會同步更新。"
+    },
+    "rev:figcraft:story:clickable-prototype.clip.alt": {
+      "h": "ecefa01ef542",
+      "t": "在 FigCraft 中播放健行應用程式原型。"
+    },
+    "rev:figcraft:story:developer-handoff.b[4].t[0]": {
+      "h": "3293d4be8042",
+      "t": "FigCraft 需要另外設定 MCP，才能檢視圖層和擷取螢幕截圖。"
+    },
+    "rev:figcraft:story:developer-handoff.b[1].img[0].alt": {
+      "h": "407f26ccb911",
+      "t": "在健行應用程式中選取的 Start hike 按鈕。"
+    },
+    "rev:figcraft:story:developer-handoff.b[1].img[0].detail": {
+      "h": "053f8cfe2a5f",
+      "t": "FigCraft"
+    },
+    "rev:figcraft:story:developer-handoff.b[1].img[1].alt": {
+      "h": "5a3e3437518a",
+      "t": "Start hike 按鈕寬 353 像素、高 52 像素，圓角為 16 像素。"
+    },
+    "rev:figcraft:story:developer-handoff.b[1].img[1].detail": {
+      "h": "053f8cfe2a5f",
+      "t": "FigCraft"
     }
   }
 }

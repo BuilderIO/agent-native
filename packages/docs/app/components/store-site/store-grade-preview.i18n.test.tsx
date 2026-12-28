@@ -82,10 +82,12 @@ describe("store-grade-preview i18n", () => {
         "GenOffice Sheets",
       );
       for (const time of ["1.31 s", "3.87 s", "2.86 s", "2.78 s"]) {
-        expect(html).toContain(time);
+        // oracle-change: Times follow the reader’s number format.
+        expect(html).toContain(
+          locale === "de-DE" ? time.replace(".", ",") : time,
+        );
       }
-      expect(html).not.toContain("1.62 s");
-      expect(html).not.toContain("1.57 s");
+      expect(html).not.toMatch(/1[.,](62|57) s/);
     },
   );
 
@@ -154,80 +156,20 @@ describe("store-grade-preview i18n", () => {
     }
   });
 
-  it("localizes Development panels (openDAW, Helio, PdfCraft), chart ranges, and caveats in German and Hindi", async () => {
-    for (const [locale, november, autumn, summer] of [
-      [
-        "de-DE",
-        "November 2026",
-        "September bis November 2026",
-        "Juni bis November 2026",
-      ],
-      ["hi-IN", "नवंबर 2026", "सितंबर से नवंबर 2026", "जून से नवंबर 2026"],
-    ] as const) {
-      const ableton = await renderGuidePreviews("ableton-live", locale);
-      expect(ableton.html).not.toContain(
-        "a public release in each of the last 12 months",
-      );
-      expect(ableton.html).not.toContain(
-        "public releases in 2 of the last 12 months",
-      );
-      expect(ableton.html).not.toContain("June to November 2026");
-      expect(ableton.html).toContain("openDAW");
-      expect(ableton.html).toContain("Helio");
-      expect(ableton.html).toContain("12");
-      expect(ableton.html).toContain("2");
-
-      const acrobat = await renderGuidePreviews("acrobat", locale);
-      expect(acrobat.html).not.toContain(
-        "public releases in 1 of 1 full month, November 2026",
-      );
-      expect(acrobat.html).not.toContain("September to November 2026");
-      expect(acrobat.html).not.toContain("First released on");
-      expect(acrobat.html).toContain("PdfCraft");
-
-      expect(acrobat.html).toContain(november);
-      expect(acrobat.html).toContain(autumn);
-      expect(ableton.html).toContain(summer);
-    }
-  });
-
-  it("localizes partial, historical, commercial special-case, and Photoshop release notes across all 10 locales while preserving English", async () => {
-    const enAbleton = await renderGuidePreviews("ableton-live", "en-US");
-    expect(enAbleton.html).toContain(
-      "openDAW had a public release in each of the last 12 months",
-    );
-    expect(enAbleton.html).toContain(
-      "Helio had public releases in 2 of the last 12 months",
-    );
-    const enAcrobat = await renderGuidePreviews("acrobat", "en-US");
-    expect(enAcrobat.html).toContain(
-      "PdfCraft had public releases in 1 of 1 full month, November 2026",
-    );
-
+  // oracle-change: Development panels say what the chart shows, without its dates and totals.
+  it("says what each Development grade counted, in the reader’s language", async () => {
+    const english = await renderGuidePreviews("ableton-live", "en-US");
+    expect(english.html).toContain("Changes landed in ");
+    expect(english.html).toContain("Counted changes per week<");
     for (const locale of NON_ENGLISH_LOCALES) {
-      for (const slug of ["photoshop", "miro", "apple-notes"]) {
-        const { html } = await renderGuidePreviews(slug, locale);
-        expect(
-          html,
-          `${locale}/${slug} leaked English releaseSummary`,
-        ).not.toContain("public releases in ");
-        expect(
-          html,
-          `${locale}/${slug} leaked English every-month`,
-        ).not.toContain("a public release in each of the last ");
-        expect(
-          html,
-          `${locale}/${slug} leaked English partialNote`,
-        ).not.toContain("We couldn’t find release dates for");
-        expect(
-          html,
-          `${locale}/${slug} leaked English Photoshop note`,
-        ).not.toContain("Adobe calls 27.11 its September release");
-        expect(
-          html,
-          `${locale}/${slug} leaked English macOS note`,
-        ).not.toContain("is part of macOS, which Apple updated");
-      }
+      const { html } = await renderGuidePreviews("ableton-live", locale);
+      const english =
+        /Changes landed|Counted changes|Tallest bar|Improvements (came|announced)/;
+      expect({
+        locale,
+        named: html.includes("openDAW"),
+        english: english.test(html),
+      }).toEqual({ locale, named: true, english: false });
     }
   });
 

@@ -53,8 +53,8 @@
       "t": "DeckCraft 是免費的開源簡報編輯器，適合自己製作簡報。分頁、縮圖和講者備忘稿的位置都和 PowerPoint 一樣。簡報中的影片和複雜動畫需要事先排練，而網頁版無法使用安裝在電腦上的字型。"
     },
     "rev:deckcraft:v.intro": {
-      "h": "bdf94d63dfdf",
-      "t": "將大綱貼到網頁版 **DeckCraft** 中，可能會移除連結和粗體文字，或取代您選中的標題。"
+      "h": "daf140be2341",
+      "t": "**DeckCraft** 將投影片和演講者備忘稿放在 PowerPoint 使用者習慣的位置。簡報前請先進行彩排，尤其是當投影片使用了自訂字型或動畫時。"
     },
     "rev:deckcraft:v.good[0]": {
       "h": "5574ede02ceb",
@@ -349,12 +349,12 @@
       "t": "DeckCraft 無法保留 .ppt 檔案中的內容"
     },
     "rev:deckcraft:rep:fb[0].love": {
-      "h": "9d4c81f6f0d3",
-      "t": "一位使用者喜歡 DeckCraft 在效能較弱的筆電上也能順暢執行。另一位則很欣賞可以用程式碼操作。"
+      "h": "0808b9fef99b",
+      "t": "**在規格普通的筆電上也能順暢執行**，並支援以腳本自動化編輯。"
     },
     "rev:deckcraft:rep:fb[0].miss": {
-      "h": "8080524bff9a",
-      "t": "一位簡報者回報，觀眾能看到他的講者備註。這份 GitHub 議題不列入上方計數。"
+      "h": "39e3d95a6bdc",
+      "t": "**私密簡報者備忘稿。**有一則 GitHub 回報指出備忘稿曾出現在共用畫面上，但未計入上述統計。"
     },
     "rev:deckcraft:rep:fb[0].q[0].text": {
       "h": "dd504ca20d23",
@@ -501,8 +501,8 @@
       "t": "DeckCraft 內建的 Northern Lights 簡報在 Slide Sorter 中的畫面。Flag overflow 列出第 1 張投影片中一個過高的文字框，點擊後會開啟那張投影片並選取其中的副標題，第二行文字落在文字框下方。接著畫面回到投影片列表。"
     },
     "rev:deckcraft:perf": {
-      "h": "4b5740128a43",
-      "t": "**最早把 465 張投影片的簡報做成 PDF 的是 PowerPoint。** PowerPoint 花了幾秒，Open Slide 約九秒，DeckCraft 網頁版將近四分鐘。DeckCraft 儲存 PowerPoint 檔案比 PowerPoint 稍早，而 PowerPoint 最先開啟簡報。此後 DeckCraft 的 PDF 匯出速度已提升為大約兩倍快。"
+      "h": "0b40a68f8af0",
+      "t": "**PowerPoint 將超長簡報製成 PDF 的速度最快，領先 Open Slide，DeckCraft 網頁版則遠遠落後。** DeckCraft 儲存 PowerPoint 檔案比 PowerPoint 略快，但 PowerPoint 先開啟了簡報。DeckCraft 的 PDF 匯出此後已變得更快。"
     },
     "rev:deckcraft:story:fonts-in-deckcraft.clip.alt": {
       "h": "16a9dbd84616",
@@ -515,10 +515,6 @@
     "rev:deckcraft:story:copy-and-paste-in-deckcraft.clip.alt": {
       "h": "0424a72cc18a",
       "t": "DeckCraft 網頁版編輯器裡第 1 張投影片選取了 Northern Lights 標題，Command-V 會以相符樣式貼上純文字 Aurora Season Guide，然後復原即恢復 Northern Lights"
-    },
-    "rev:deckcraft:quickTake": {
-      "h": "d068a7bc4e87",
-      "t": "請在放映電腦上預演。**DeckCraft** 的網頁版無法使用您已安裝的字型。"
     }
   }
 }

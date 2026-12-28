@@ -5,8 +5,8 @@
       "t": "**Beim Wechsel von Todoist kann die Aufgabe mitkommen und der nächste Termin verloren gehen.** Wirst du dann noch jeden Freitag erinnert?"
     },
     "alt:todoist:quickTake": {
-      "h": "f01187816b14",
-      "t": "Wähle **Super Productivity** für Stundenabrechnung und Planung nach Schätzungen. Nutze **Vikunja** für geteilte Projekte auf deinem eigenen Server. Behalte **Todoist** für bereits geteilte Handy-Listen."
+      "h": "13eac94257da",
+      "t": "Wähle **Super Productivity**, um nach Stunden abzurechnen und anhand von Schätzungen zu planen.\nNutze **Vikunja** für gemeinsame Projekte auf deinem eigenen Server.\nBleib bei **Todoist** für bereits geteilte Listen mit Fokus aufs Smartphone."
     },
     "alt:todoist:overview": {
       "h": "37277923788b",
@@ -481,12 +481,12 @@
       "t": "Todoist hält Ihre Aufgaben in seiner eigenen Cloud."
     },
     "cmp:todoist:fb[0].love": {
-      "h": "0a80651225e1",
-      "t": "**Todoist merkt sich, was kommt.** Eine Person sagt, wiederkehrende Aufgaben und Aufgaben weit in der Zukunft hätten sie „bei Todoist festgehalten“."
+      "h": "cc0d204afafb",
+      "t": "**Wiederkehrende Aufgaben im Blick behalten** und weit in die Zukunft planen."
     },
     "cmp:todoist:fb[0].miss": {
-      "h": "66052f90986a",
-      "t": "**Startdaten.** Eine Person verbringt jede Woche ein paar Stunden damit, ohne sie auszukommen."
+      "h": "b7e920495233",
+      "t": "**Startdaten** ohne manuelle Umwege."
     },
     "cmp:todoist:fb[0].q[0].text": {
       "h": "c1ec9cd117d4",
@@ -505,12 +505,12 @@
       "t": "Hacker News, 2021"
     },
     "cmp:todoist:fb[1].love": {
-      "h": "2a152e7772e6",
-      "t": "**Super Productivity hilft bei der Tagesplanung.** Eine Person sagt, das und das Erfassen ihrer Zeit seien damit beide viel einfacher."
+      "h": "873b51a065ac",
+      "t": "**Den Tag planen** und gleichzeitig die Zeit erfassen."
     },
     "cmp:todoist:fb[1].miss": {
-      "h": "83377aab0699",
-      "t": "**Ein stabilerer Fokusmodus.** Im Jahr 2026 sagte eine Person, die App stürze ab, wenn sie sie im Fokusmodus minimiere."
+      "h": "1e2894d298d9",
+      "t": "**Zuverlässigerer Fokusmodus.** Das Minimieren der App hat bereits einen Absturz ausgelöst."
     },
     "cmp:todoist:fb[1].q[0].text": {
       "h": "c16c57cdf797",
@@ -609,12 +609,12 @@
       "t": "Alle drei ordnen Aufgaben in Projekte, Unteraufgaben und Boards ein. Todoist punktet mit **wiederkehrenden Terminen in einfacher Sprache und Smartphone-Apps**, während Super Productivity integrierte Zeiterfassung und einen Tagesplaner bietet.\n\nVikunja unterstützt gemeinsame Projekte und Self-Hosting, bietet aber weder einen integrierten Kalender noch eine iPhone-App."
     },
     "cmp:todoist:fb[2].love": {
-      "h": "5014a4a6a90d",
-      "t": "**Zu Hause für gemeinsame Listen betreiben.** Eine Person berichtet, dass sie nach dem Wechsel zum selbst gehosteten Vikunja nicht mehr zurückgeblickt hat."
+      "h": "0176c4b03cf0",
+      "t": "**Haushaltslisten teilen** über einen Server zu Hause."
     },
     "cmp:todoist:fb[2].miss": {
-      "h": "e35f9666b721",
-      "t": "**Tastatursteuerung.** Eine Person, die Vikunja lokal betreibt, hätte sich eine stärker auf die Tastatur ausgerichtete Oberfläche gewünscht."
+      "h": "43c5b02d2235",
+      "t": "**Bessere Tastatursteuerung** für alltägliche Aufgaben."
     },
     "cmp:todoist:fb[2].q[0].text": {
       "h": "c358c90413c3",
@@ -641,8 +641,8 @@
       "t": "Linux App Store, 2026"
     },
     "orig:todoist:perf.summary": {
-      "h": "66cddafa543d",
-      "t": "**Vikunja importiert ein Projekt schneller. Todoist bringt Sie schneller zur ersten Aufgabe.** Beide hakten 250 Aufgaben in unter zwei Sekunden ab."
+      "h": "435e86bb87fc",
+      "t": "**Vikunja importiert ein Projekt schneller. Todoist bringt Sie schneller zur ersten Aufgabe.** Beide haben viele Aufgaben etwa gleich schnell als erledigt markiert."
     },
     "orig:todoist:perf.scope": {
       "h": "bc23906f083f",
@@ -673,8 +673,8 @@
       "t": "Fünf Durchgänge pro Aufgabe · Mac und Web · 27. Dezember 2026"
     },
     "cmp:todoist:trial.summary": {
-      "h": "66cddafa543d",
-      "t": "**Vikunja importiert ein Projekt schneller. Todoist bringt Sie schneller zur ersten Aufgabe.** Beide hakten 250 Aufgaben in unter zwei Sekunden ab."
+      "h": "435e86bb87fc",
+      "t": "**Vikunja importiert ein Projekt schneller. Todoist bringt Sie schneller zur ersten Aufgabe.** Beide haben viele Aufgaben etwa gleich schnell als erledigt markiert."
     },
     "cmp:todoist:trial.method": {
       "h": "4d1e047722a8",

@@ -409,8 +409,8 @@
       "t": "Graphviz Online 自带的绘图引擎"
     },
     "rev:graphviz:rep:fb[0].love": {
-      "h": "298bd96656fa",
-      "t": "**掌控力和精细调整。**一位用户称它是手动排列图表的首选。另一位用户离开 Mac 后很怀念它。"
+      "h": "69870d204703",
+      "t": "手动排列图表时拥有**精细控制能力**。"
     },
     "rev:graphviz:rep:fb[0].miss": {
       "h": "e02f3df4b51b",
@@ -453,8 +453,8 @@
       "t": "**快速出图。**粘贴列表就能看到图表，无需考虑元素该放在哪里。"
     },
     "rev:graphviz:rep:fb[1].miss": {
-      "h": "8dc5fde29d3d",
-      "t": "**支持大型图表。**有人在 2022 年报告称，大型图表无法在网页编辑器中正常运行。"
+      "h": "dfb4076f40a6",
+      "t": "**对大型图表的支持。** 一份较早的报告称，大型图表在网页编辑器中会出错。"
     },
     "rev:graphviz:rep:fb[1].q[0].text": {
       "h": "c3f1a2e4d8e7",
@@ -565,8 +565,8 @@
       "t": "Graphviz Online 里一张虚构的三簇路线图以横向 LR 布局显示，双击 LR 输入 TB 会把各簇改画成竖排，然后撤销输入恢复确切的横向布局"
     },
     "orig:omnigraffle:perf.summary": {
-      "h": "418a4a11044a",
-      "t": "**在三项流程图任务中，Excalidraw 总体最快。** Graphviz Online 打开节点图最快，但修改标签或替换节点图所用时间是另外两款的四倍以上。OmniGraffle 打开最慢。"
+      "h": "3c7e65e4541c",
+      "t": "**在我们的三项流程图任务中，Excalidraw 总体最快。** Graphviz Online 最快打开图表，但在修改标签或替换图表方面比其他两款慢得多。OmniGraffle 打开图表最慢。"
     },
     "orig:omnigraffle:perf.scope": {
       "h": "cd6454198007",
@@ -585,12 +585,8 @@
       "t": "计时方法和每次测试记录"
     },
     "rev:graphviz:perf": {
-      "h": "418a4a11044a",
-      "t": "**在三项流程图任务中，Excalidraw 总体最快。** Graphviz Online 打开节点图最快，但修改标签或替换节点图所用时间是另外两款的四倍以上。OmniGraffle 打开最慢。"
-    },
-    "rev:graphviz:quickTake": {
-      "h": "44f46f902761",
-      "t": "如果你的图从连接列表开始，就选 **Graphviz Online**。敏感图不要放进共享链接。"
+      "h": "3c7e65e4541c",
+      "t": "**在我们的三项流程图任务中，Excalidraw 总体最快。** Graphviz Online 最快打开图表，但在修改标签或替换图表方面比其他两款慢得多。OmniGraffle 打开图表最慢。"
     },
     "rev:graphviz:v.bad[4]": {
       "h": "7e39f6df81ed",

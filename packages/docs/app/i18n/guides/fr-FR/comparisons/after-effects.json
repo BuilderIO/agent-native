@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:after-effects:lead": {
-      "h": "2082479d0222",
-      "t": "**Testez d’abord un export court.** EffectCraft 0.26.0 a exporté un MP4 1080p de 12 secondes dans Chrome sur un Mac. Trois essais précédents ont échoué."
+      "h": "d26abc3d6693",
+      "t": "**Un graphique hebdomadaire peut réutiliser la même animation.** Un plan d’effets sur mesure demande davantage de contrôle sur chaque calque."
     },
     "alt:after-effects:quickTake": {
-      "h": "18a9ee04a175",
-      "t": "**EffectCraft** convient aux titres de votre chaîne en ligne de commande, sans délais. **HyperFrames** refait un modèle avec de nouveaux mots. **Adobe After Effects** reste pour les .aep clients et les plug-ins."
+      "h": "69a5cf6e3b85",
+      "t": "Optez pour **HyperFrames** pour des modèles réutilisables.\nUtilisez **EffectCraft** pour des titres exportables en ligne de commande.\nGardez **After Effects** pour les fichiers .aep clients et les plug-ins."
     },
     "alt:after-effects:overview": {
       "h": "780c082899bc",
@@ -413,8 +413,8 @@
       "t": "HyperFrames montre comment révéler un dégradé dans la forme des lettres à l’aide du code. Nous n’avons pas pu confirmer qu’il est possible d’utiliser une autre piste vidéo comme masque."
     },
     "cmp:after-effects:row:mp4.note": {
-      "h": "272ee4bb9cef",
-      "t": "EffectCraft 0.26.0 a exporté un MP4 1080p de 12 secondes dans Chrome sur un Mac. Trois essais précédents ont échoué. HyperFrames a produit des MP4 en ligne de commande. Son éditeur Mac n’a pas trouvé ni pu télécharger Chrome lors de notre test précédent."
+      "h": "720ff06714d6",
+      "t": "Testez d’abord un export court. EffectCraft 0.26.0 a exporté un MP4 1080p de 12 secondes dans Chrome sur Mac. Trois tentatives précédentes ont échoué. HyperFrames a généré des MP4 en ligne de commande. Son éditeur Mac n’a pas réussi à trouver ou télécharger Chrome lors de notre test précédent."
     },
     "cmp:after-effects:row:nesting.note": {
       "h": "202d2ab3d83f",
@@ -441,12 +441,12 @@
       "t": "Aucune des deux applications gratuites ne les exécute. Rendez le plan dans After Effects et importez-le comme métrage."
     },
     "cmp:after-effects:fb[0].love": {
-      "h": "25e64c6ae674",
-      "t": "**Pour le motion design, rien ne rivalise.** Deux personnes disent qu’aucune autre application n’arrive à la cheville de celle-ci. Une autre estime que ses plug-ins, tutoriels et modèles sont trop utiles pour être ignorés."
+      "h": "577d98537410",
+      "t": "**L’animation graphique** soutenue par un vaste choix de plug-ins et de tutoriels."
     },
     "cmp:after-effects:fb[0].miss": {
-      "h": "02cc2500ada0",
-      "t": "**Plus de rapidité.** Une personne la qualifie de « super lente » et dit que les ordinateurs récents ne semblent pas beaucoup améliorer les choses."
+      "h": "eacf2b7167a1",
+      "t": "**Des performances plus rapides**, même sur du matériel récent."
     },
     "cmp:after-effects:fb[0].q[0].text": {
       "h": "bcf349713433",
@@ -473,8 +473,8 @@
       "t": "Hacker News, 2021"
     },
     "cmp:after-effects:fb[1].miss": {
-      "h": "4f23b3a6ebad",
-      "t": "**L’expression wiggle d’une personne a cassé un calque.** EffectCraft l’a signalé, et la personne l’a réécrite avec des calculs simples."
+      "h": "a26e81c28690",
+      "t": "**Une prise en charge plus fiable des expressions**, y compris les effets wiggle."
     },
     "cmp:after-effects:fb[1].q[0].text": {
       "h": "c4a16d672246",
@@ -485,8 +485,8 @@
       "t": "GitHub, 2026"
     },
     "cmp:after-effects:fb[2].love": {
-      "h": "d5cb372f0d3b",
-      "t": "**Un premier brouillon utile.** Une personne a dit que la première version lui avait fait croire que la tâche était possible, même s’il restait beaucoup à peaufiner."
+      "h": "a52075d7b4f9",
+      "t": "**Une première ébauche utile** qui donne aux monteurs une base de départ."
     },
     "cmp:after-effects:fb[2].q[0].text": {
       "h": "a9f0580528c3",
@@ -581,8 +581,8 @@
       "t": "**Les trois applications peuvent créer un titre animé.** Les différences apparaissent sur les plans avec effets : HyperFrames n’a ni outil d’incrustation sur fond vert ni outil général de suivi de mouvement.\n\nEffectCraft répertorie la plupart des mêmes outils qu’After Effects, mais ne peut pas charger les plug-ins ni les préréglages .ffx que vos anciens projets peuvent utiliser."
     },
     "cmp:after-effects:fb[1].love": {
-      "h": "1e812181e71b",
-      "t": "**Une solution pour utiliser un ancien Mac.** Le macOS d’une personne ne peut pas exécuter les versions récentes d’After Effects, et elle qualifie EffectCraft de solution qui a tout changé."
+      "h": "3b88776170e9",
+      "t": "**La prise en charge des anciens Mac** qui ne peuvent pas exécuter les versions récentes d’After Effects."
     },
     "cmp:after-effects:fb[1].q[1].text": {
       "h": "753e499bff06",
@@ -593,8 +593,8 @@
       "t": "Hashnode, 2026"
     },
     "orig:after-effects:perf.summary": {
-      "h": "96d503c6ebb0",
-      "t": "**Attendez-vous à des rendus nettement plus lents dans EffectCraft.** Le rendu a pris environ dix fois plus longtemps que dans After Effects, tandis que la construction et le parcours des aperçus restaient plus proches.\n\nCes chronométrages utilisaient une seule animation de formes, les projets avec vidéo, texte ou effets peuvent donc se comporter différemment."
+      "h": "9f9d8c842afe",
+      "t": "**Attendez-vous à des rendus bien plus lents dans EffectCraft.** After Effects était très en avance sur le rendu, tandis que la construction et le parcours des aperçus restaient plus proches.\n\nCes mesures ont utilisé une seule animation composée uniquement de formes, donc les projets avec vidéo, texte ou effets peuvent se comporter différemment."
     },
     "orig:after-effects:perf.scope": {
       "h": "b8e3637e53ec",
@@ -613,16 +613,16 @@
       "t": "Comment nous l’avons chronométré, et chaque exécution"
     },
     "cmp:after-effects:fb[2].miss": {
-      "h": "7102132bf46e",
-      "t": "**Édition de timeline plus rapide.** Une personne sous Linux l’a trouvée douloureusement lente, même si toujours utile pour de petites modifications."
+      "h": "e5f509d63bff",
+      "t": "**Un montage sur timeline plus rapide** sous Linux."
     },
     "cmp:after-effects:trial.metric": {
       "h": "e624ef9f0d57",
       "t": "After Effects et EffectCraft sur un Mac"
     },
     "cmp:after-effects:trial.summary": {
-      "h": "96d503c6ebb0",
-      "t": "**Attendez-vous à des rendus nettement plus lents dans EffectCraft.** Le rendu a pris environ dix fois plus longtemps que dans After Effects, tandis que la construction et le parcours des aperçus restaient plus proches.\n\nCes chronométrages utilisaient une seule animation de formes, les projets avec vidéo, texte ou effets peuvent donc se comporter différemment."
+      "h": "9f9d8c842afe",
+      "t": "**Attendez-vous à des rendus bien plus lents dans EffectCraft.** After Effects était très en avance sur le rendu, tandis que la construction et le parcours des aperçus restaient plus proches.\n\nCes mesures ont utilisé une seule animation composée uniquement de formes, donc les projets avec vidéo, texte ou effets peuvent se comporter différemment."
     },
     "cmp:after-effects:trial.method": {
       "h": "f88456ae385d",
@@ -649,20 +649,20 @@
       "t": "Médiane de trois séries par tâche · Mac · 27 décembre 2026"
     },
     "cmp:after-effects:add[0].summary": {
-      "h": "15ec06cd865e",
-      "t": "**Sur Mac, HyperFrames a effectué le rendu de ces vidéos environ deux à cinq fois plus vite que la version web d’EffectCraft.** Il a mis de 5,5 à 19 secondes, et EffectCraft de 16 à 92."
+      "h": "eeaa957b11b3",
+      "t": "**Sur Mac, HyperFrames a rendu ces vidéos bien plus vite que l'édition web d'EffectCraft.**"
     },
     "cmp:after-effects:add[0].method": {
       "h": "3cf9a4ada665",
       "t": "Nous avons construit les trois mêmes scènes muettes de 12 secondes pour chaque application : de nombreux rectangles colorés en mouvement, trois titres qui apparaissent en fondu et deux images avec un clip vidéo. Chaque application a enregistré une vidéo ProRes 422 HQ de 300 images en 1920 × 1080 à 25 images par seconde, sur le même Mac avec puce M4, 16 Go de mémoire et macOS 27.2. Nous avons utilisé l’outil en ligne de commande de HyperFrames 0.10.42 et la version web d’EffectCraft 0.26.0 dans Chrome 159.0.8154.113. Le temps d’EffectCraft commence au clic sur Render, celui de HyperFrames au lancement de la commande de rendu. Les deux s’arrêtent quand le fichier vidéo est complet. Nous avons alterné l’application lancée en premier, en commençant par EffectCraft. Ces notes ne portent que sur le rendu, pas sur l’aperçu ni le montage. La note d’EffectCraft face à After Effects vient du test séparé. Sur d’autres scènes, sous Linux avec une carte graphique NVIDIA L4, EffectCraft était plus rapide."
     },
     "alt:after-effects:app:effectcraft.slides[3].alt": {
-      "h": "95daf58e058b",
-      "t": "La vue graphique d’EffectCraft sous la timeline, avec les poignées de vélocité sur une courbe."
+      "h": "7f7cc23d213d",
+      "t": "Modification d’une courbe dans la vue graphique d’EffectCraft."
     },
     "alt:after-effects:app:effectcraft.slides[3].clip.alt": {
-      "h": "95daf58e058b",
-      "t": "La vue graphique d’EffectCraft sous la timeline, avec les poignées de vélocité sur une courbe."
+      "h": "7f7cc23d213d",
+      "t": "Modification d’une courbe dans la vue graphique d’EffectCraft."
     },
     "orig:after-effects:ch[0].fit": {
       "h": "8932a3f505ba",

@@ -261,8 +261,8 @@
       "t": "StackEdit dans Apps & Mods"
     },
     "rev:stackedit:rep:fb[0].love": {
-      "h": "1cbacec22f66",
-      "t": "**Une personne apprécie de voir la page terminée à côté de son texte dans StackEdit**. D’autres aiment sa simplicité d’utilisation. Plusieurs s’en servent pour les mathématiques ou pour garder leurs notes synchronisées avec Google Drive ou GitHub."
+      "h": "d5967e7fc523",
+      "t": "**Un aperçu en direct à côté du texte** et une édition simple pour les maths et les notes synchronisées."
     },
     "rev:stackedit:rep:fb[0].miss": {
       "h": "3e99bf824131",
@@ -369,12 +369,12 @@
       "t": "La note de vitesse de StackEdit le compare à Zettlr sur Mac. Typora ne faisait pas partie de ce test."
     },
     "rev:stackedit:perf": {
-      "h": "97222351252a",
-      "t": "**Zettlr a terminé les trois modifications en moins d'une demi-seconde chacune.** La plus grande différence est survenue lors du remplacement d'un mot à 5,881 endroits. StackEdit a eu besoin de près de trois secondes pour mettre à jour le texte et l'aperçu formaté à côté. Annuler le changement a pris deux secondes de plus."
+      "h": "3eb6b84cc3a5",
+      "t": "**Zettlr a terminé les trois modifications presque en même temps.** La plus grande différence est apparue lors du remplacement d'un mot des milliers de fois : StackEdit a mis beaucoup plus de temps à mettre à jour le texte et l'aperçu formaté à côté, ainsi qu'à annuler la modification."
     },
     "rev:stackedit:perfText.summary": {
-      "h": "97222351252a",
-      "t": "**Zettlr a terminé les trois modifications en moins d'une demi-seconde chacune.** La plus grande différence est survenue lors du remplacement d'un mot à 5,881 endroits. StackEdit a eu besoin de près de trois secondes pour mettre à jour le texte et l'aperçu formaté à côté. Annuler le changement a pris deux secondes de plus."
+      "h": "3eb6b84cc3a5",
+      "t": "**Zettlr a terminé les trois modifications presque en même temps.** La plus grande différence est apparue lors du remplacement d'un mot des milliers de fois : StackEdit a mis beaucoup plus de temps à mettre à jour le texte et l'aperçu formaté à côté, ainsi qu'à annuler la modification."
     },
     "rev:stackedit:perfText.scope": {
       "h": "431cf2d0bd13",
@@ -491,10 +491,6 @@
     "rev:stackedit:story:math-in-stackedit.clip.alt": {
       "h": "bd0e52efa895",
       "t": "L’éditeur partagé StackEdit où taper un bloc mathématique en affichage avec v = lambda f dans le volet Markdown rend l’équation KaTeX dans l’aperçu en direct, puis supprimer le bloc restaure la note d’origine"
-    },
-    "rev:stackedit:quickTake": {
-      "h": "22cd3e633b13",
-      "t": "Choisissez **StackEdit** pour de courts brouillons Markdown. Les images stockées à côté de votre fichier restent en arrière à l'importation."
     }
   }
 }

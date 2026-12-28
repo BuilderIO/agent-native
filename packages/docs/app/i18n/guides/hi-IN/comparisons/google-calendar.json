@@ -5,8 +5,8 @@
       "t": "**Thunderbird आपके Google इवेंट संपादित कर सकता है।** आपका सार्वजनिक बुकिंग पेज और भुगतान ऐप के बाहर रहते हैं।"
     },
     "alt:google-calendar:quickTake": {
-      "h": "821937283989",
-      "t": "पात्र प्लान पर सशुल्क बुकिंग के लिए **Google Calendar रखें**। **Thunderbird** आपको अपने डेस्कटॉप पर Google इवेंट संपादित करने देता है। **Agent-Native Calendar** मेहमानों को समय चुनने देता है।"
+      "h": "6f49c5b52c62",
+      "t": "पात्र प्लान पर पेड बुकिंग के लिए **Google Calendar** ही रखें।\n**Thunderbird** आपको डेस्कटॉप पर Google इवेंट्स एडिट करने देता है।\n**Agent-Native Calendar** सभी कैलेंडर में खाली समय दिखाता है।"
     },
     "alt:google-calendar:overview": {
       "h": "c0503cb92edf",
@@ -189,12 +189,12 @@
       "t": "**आपके परिवार को कुछ बदलने की ज़रूरत नहीं है।** शेयरिंग Google Calendar में सेट होती है, इसलिए साझा कैलेंडर साझा ही रहता है।"
     },
     "alt:google-calendar:app:calendar.rev.good[2]": {
-      "h": "dea0cbdf3472",
-      "t": "**मेहमान समय चुन सकते हैं।** वे Agent-Native Calendar में आपके उपलब्ध समय में से चुनते हैं।"
+      "h": "a36b7c9aad9e",
+      "t": "**देखें कि आप कब खाली हैं।** बुकिंग पेज ने पहले से लिया गया समय हटा दिया।"
     },
     "alt:google-calendar:app:calendar.rev.bad[0]": {
-      "h": "b00d82490b23",
-      "t": "**बार-बार होने वाले इवेंट इंपोर्ट नहीं होते हैं।** Agent-Native Calendar ने हमारी चार बार-बार होने वाली परीक्षण फ़ाइलों को अस्वीकार कर दिया और हमें इसके बजाय उन्हें Google Calendar में इंपोर्ट करने के लिए कहा।"
+      "h": "be02bda77dd6",
+      "t": "**बुकिंग लिंक शेयर करने से पहले उसकी जांच करें।** होस्टेड साइट पर एक मेहमान ने फ़ॉर्म सबमिट किया और उसे कोई पुष्टि या त्रुटि नहीं मिली। कोई इवेंट दिखाई नहीं दिया।"
     },
     "alt:google-calendar:app:calendar.rev.qa[0].q": {
       "h": "a0004c7e5575",
@@ -301,8 +301,8 @@
       "t": "Google Calendar में आप इवेंट के साथ काम भी रख सकते हैं। Thunderbird में कैलेंडर के साथ कामों की सूची है। काम उन कैलेंडरों में रखे जा सकते हैं जो उन्हें सपोर्ट करते हैं। हमें Agent-Native Calendar में कामों की सूची नहीं मिली।"
     },
     "cmp:google-calendar:row:booking.note": {
-      "h": "bf07180f4581",
-      "t": "एक मुफ़्त निजी Google खाते में एक बुकिंग पेज मिलता है, लेकिन Workspace Frontline और Essentials में कोई बुकिंग पेज शामिल नहीं है। मेहमान Agent-Native Calendar में आपके उपलब्ध समय में से चुन सकते हैं। Thunderbird के डेस्कटॉप कैलेंडर में बुकिंग पेज नहीं है। इसके निर्माताओं की अलग Appointment सेवा बुकिंग पेज बनाती है और आपसे Thunderbird खाते में साइन इन करने को कहती है।"
+      "h": "e9bcc4baddb0",
+      "t": "एक मुफ़्त निजी Google खाते में एक बुकिंग पेज मिलता है, लेकिन Workspace Frontline और Essentials में कोई बुकिंग पेज शामिल नहीं है। Agent-Native Calendar ने उपलब्ध समय दिखाया, लेकिन होस्टेड साइट पर मेहमान के सबमिशन से कोई इवेंट नहीं बना। Thunderbird के डेस्कटॉप कैलेंडर में बुकिंग पेज नहीं है। इसके निर्माताओं की अलग Appointment सेवा बुकिंग पेज बनाती है और आपसे Thunderbird खाते में साइन इन करने को कहती है।"
     },
     "cmp:google-calendar:row:conflicts.note": {
       "h": "2c3dcc5a04a4",
@@ -333,12 +333,12 @@
       "t": "Google Calendar के iPhone और Android ऐप हैं। Agent-Native Calendar का अपना फ़ोन ऐप नहीं है। Thunderbird का Android ऐप है, लेकिन इसका iPhone ऐप अभी बन रहा है। अलर्ट पाने के लिए अपने फ़ोन पर Google Calendar इस्तेमाल करते रहें।"
     },
     "cmp:google-calendar:fb[0].love": {
-      "h": "e9b8a2bab1de",
-      "t": "**कैलेंडर शेयर करना।** एक व्यक्ति का कहना है कि पहले इस्तेमाल किए गए कैलेंडर से साझा Google Calendar “कहीं बेहतर काम करता है”।"
+      "h": "8722bd0d0fbb",
+      "t": "अन्य लोगों के साथ **कैलेंडर साझा करना**।"
     },
     "cmp:google-calendar:fb[0].miss": {
-      "h": "8be37ca07b0a",
-      "t": "**Outlook के साथ तालमेल बनाए रखना।** काम पर Outlook और घर पर Google Calendar इस्तेमाल करने वाला एक व्यक्ति कहता है कि HTTP से दोनों को सिंक करना “बिल्कुल भरोसेमंद नहीं है”।"
+      "h": "1cdf1935a9ad",
+      "t": "काम और निजी कैलेंडर के बीच **Outlook के साथ अधिक भरोसेमंद सिंकिंग**।"
     },
     "cmp:google-calendar:fb[0].q[0].text": {
       "h": "70a5693832da",
@@ -385,8 +385,8 @@
       "t": "क्या Agent-Native Calendar, Calendly का मुफ़्त विकल्प है?"
     },
     "cmp:google-calendar:qa[2][1]": {
-      "h": "63bf21e893f3",
-      "t": "मेहमान आपके उपलब्ध समय में से चुन सकते हैं। एक मुफ़्त निजी Google खाते में पहले से एक बुकिंग पेज शामिल है, इसलिए वहीं से शुरू करें।"
+      "h": "a62d4ac573fc",
+      "t": "Agent-Native Calendar ने खाली समय दिखाया, लेकिन हमारे मेहमान को कोई पुष्टि नहीं मिली और कोई इवेंट दिखाई नहीं दिया। एक मुफ़्त निजी Google खाते में पहले से एक बुकिंग पेज शामिल है, इसलिए वहीं से शुरू करें।"
     },
     "cmp:google-calendar:qa[2][2]": {
       "h": "903a4e0d600e",
@@ -533,8 +533,8 @@
       "t": "महीने को खोलना, महीनों में घूमना और इवेंट ढूँढना"
     },
     "cmp:google-calendar:add[0].summary": {
-      "h": "e8cd3367d6a1",
-      "t": "**Agent-Native Calendar ने पाँच इवेंट Google Calendar को लगे समय के लगभग एक तिहाई समय में खोजे।** Agent-Native Calendar स्थानीय रूप से चला। Google Calendar के समय में इंटरनेट कनेक्शन शामिल है।"
+      "h": "24a64a575c50",
+      "t": "**Agent-Native Calendar ने इवेंट Google Calendar से कहीं जल्दी खोजे।** Agent-Native Calendar स्थानीय रूप से चला। Google Calendar के समय में इंटरनेट कनेक्शन शामिल है।"
     },
     "cmp:google-calendar:add[0].method": {
       "h": "fcf1764b3148",
@@ -565,8 +565,8 @@
       "t": "हर काम के लिए तीन राउंड · एक Mac · 27 दिसंबर, 2026"
     },
     "cmp:google-calendar:add[1].summary": {
-      "h": "6d7e8494cf11",
-      "t": "**Agent-Native Calendar ने पूरे कैलेंडर को सेकंडों में आयात कर लिया। Thunderbird को लगभग तीन मिनट लगे।** उसी Mac पर, Agent-Native Calendar महीनों के बीच भी तेज़ी से बदलता था, जबकि इवेंट ढूँढने में Thunderbird थोड़ा तेज़ था।"
+      "h": "347376540405",
+      "t": "**Agent-Native Calendar ने पूरे कैलेंडर को Thunderbird से कहीं जल्दी आयात कर लिया।** उसी Mac पर Agent-Native Calendar महीने बदलने में भी तेज़ था, जबकि इवेंट खोजने में Thunderbird थोड़ा तेज़ था।"
     },
     "cmp:google-calendar:add[1].method": {
       "h": "a48a41fa4de1",

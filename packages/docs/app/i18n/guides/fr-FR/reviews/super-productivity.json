@@ -49,8 +49,8 @@
       "t": "Super Productivity est une liste de tâches gratuite avec un minuteur et un planificateur quotidien qui additionne les durées estimées, pour les personnes qui organisent leur travail heure par heure. Elle convient à une personne sur un seul ordinateur ; Todoist est plus adapté si vous ajoutez des tâches depuis votre téléphone tout au long de la journée ou si vous partagez des projets."
     },
     "rev:super-productivity:v.intro": {
-      "h": "be4f95404cb1",
-      "t": "Un après-midi de travail peut disparaître de votre total quotidien dans **Super Productivity** si vous laissez l'estimation de durée vide."
+      "h": "49ee39d04f8c",
+      "t": "**Super Productivity** vous aide à planifier votre journée et à suivre le temps passé sur chaque tâche. Todoist convient mieux pour planifier le travail en équipe."
     },
     "rev:super-productivity:v.good[0]": {
       "h": "8fd6c051f0d3",
@@ -349,12 +349,12 @@
       "t": "Que sont les mods"
     },
     "rev:super-productivity:rep:fb[0].love": {
-      "h": "7b9a268d30fb",
-      "t": "**Todoist gère les tâches récurrentes et les plannings à long terme de manière fiable.** Une personne dit que les tâches récurrentes la « fidélisent à Todoist », et une autre affirme qu’une fois configuré, « ça marche à merveille, surtout pour les tâches et corvées récurrentes »."
+      "h": "210adc33f3db",
+      "t": "**Des tâches récurrentes et des plannings** qui fonctionnent bien même loin à l’avance."
     },
     "rev:super-productivity:rep:fb[0].miss": {
-      "h": "fc7c8961bc64",
-      "t": "**Dates de début et problèmes de synchronisation du calendrier.** Une personne passe plusieurs heures par semaine à contourner l’absence de dates de début. Une autre a constaté qu’après la synchronisation avec Google Calendar, « d’anciennes tâches réapparaissaient comme non terminées »."
+      "h": "eb96ac1299d5",
+      "t": "**Des dates de début** sans contournement et une synchronisation plus fiable avec Google Calendar."
     },
     "rev:super-productivity:rep:fb[0].q[0].text": {
       "h": "c1ec9cd117d4",
@@ -389,12 +389,12 @@
       "t": "Bluesky, avril 2024"
     },
     "rev:super-productivity:rep:fb[1].love": {
-      "h": "37d67b7e6bb9",
-      "t": "**Super Productivity aide à organiser sa journée et à suivre le temps passé.** Un utilisateur dit que l’application lui facilite grandement ces deux tâches, et une autre personne la recommande après l’avoir utilisée tous les jours pendant deux mois."
+      "h": "8bb0a8283063",
+      "t": "**Planifier sa journée et suivre son temps** au même endroit."
     },
     "rev:super-productivity:rep:fb[1].miss": {
-      "h": "83377aab0699",
-      "t": "**Un mode concentration plus stable.** En 2026, une personne a signalé que l’application plante lorsqu’elle la réduit en mode concentration."
+      "h": "1e2894d298d9",
+      "t": "**Un mode concentration plus fiable.** Réduire l’application a déjà provoqué un plantage."
     },
     "rev:super-productivity:rep:fb[1].q[0].text": {
       "h": "c16c57cdf797",
@@ -429,8 +429,8 @@
       "t": "**Super Productivity ouvre et recharge un gros projet nettement plus vite que Vikunja.** Une fois le projet ouvert, la recherche semble également rapide dans l'un comme dans l'autre ; Todoist plafonne les projets à 300 tâches ouvertes, il n'apparaît donc pas dans ces chronométrages."
     },
     "orig:todoist:perf.summary": {
-      "h": "66cddafa543d",
-      "t": "**Vikunja importe un projet plus vite. Todoist vous amène plus tôt à la première tâche.** Les deux ont marqué 250 tâches comme terminées en moins de deux secondes."
+      "h": "435e86bb87fc",
+      "t": "**Vikunja importe un projet plus vite. Todoist vous amène plus tôt à la première tâche.** Les deux ont marqué de nombreuses tâches comme terminées à peu près aussi vite."
     },
     "orig:todoist:perf.scope": {
       "h": "bc23906f083f",
@@ -503,10 +503,6 @@
     "rev:super-productivity:story:use-on-a-phone.b[3].img[0].detail": {
       "h": "35e2c7a24f86",
       "t": "Capture d’écran du téléphone"
-    },
-    "rev:super-productivity:quickTake": {
-      "h": "c961dd2715f8",
-      "t": "Pour la synchronisation téléphone, prenez **Super Productivity** auprès de son créateur. L'édition Agent-Native garde les tâches sur un seul ordinateur."
     },
     "rev:super-productivity:story:plan-a-day.b[3].img[0].alt": {
       "h": "54a1fe6d1211",

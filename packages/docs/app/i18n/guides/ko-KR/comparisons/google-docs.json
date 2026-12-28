@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:google-docs:lead": {
-      "h": "34c584c42c96",
-      "t": "**유엔 예산안을 WordCraft에서 PDF로 내보내자 단어 하나 추가하지 않았는데도 9페이지가 늘었습니다.** 긴 표가 더 많은 페이지에 걸쳐 나뉘었습니다."
+      "h": "e7dfaa17ced2",
+      "t": "**함께 문서를 작성하시나요, 아니면 인쇄용 보고서를 준비하시나요?** 공유 초안은 화면에서 멀쩡해 보여도 내보내면 페이지 수가 늘어날 수 있습니다."
     },
     "alt:google-docs:quickTake": {
-      "h": "8209f9062889",
-      "t": "**Google Docs**는 하나의 공유 링크로 매일 일할 때. **LibreOffice Writer**는 혼자 쓰는 긴 보고서와 논문에. **ONLYOFFICE**는 내 서비스를 통한 공동 편집에."
+      "h": "f0a5643cfa82",
+      "t": "공동 초안 작성에는 **Google Docs**를 사용하세요.\n자체 서비스를 통한 실시간 편집에는 **ONLYOFFICE**를 선택하세요.\n긴 보고서에는 **LibreOffice Writer**를 써보세요. 인쇄 전에 페이지 나누기를 확인하세요."
     },
     "alt:google-docs:overview": {
       "h": "4278d9174558",
@@ -813,12 +813,12 @@
       "t": "Google Docs는 문서를 만들려면 Google 계정이 필요해요. 데스크톱 앱 넷은 없이 파일을 열고 저장해요. GenOffice Docs는 어시스턴트에만 AI 계정이 필요해요."
     },
     "cmp:google-docs:fb[0].love": {
-      "h": "f34f141b6132",
-      "t": "**함께 쓰기예요.** 한 분은 Word보다 댓글과 실시간 편집을 선호해요. 다른 분은 파일을 오가지 않아 좋아해요."
+      "h": "cb606bb9eecc",
+      "t": "문서 사본을 주고받지 않고 하는 **실시간 편집과 댓글**."
     },
     "cmp:google-docs:fb[0].miss": {
-      "h": "a234b9b5c3b3",
-      "t": "**서식 유지예요.** 한 분은 그걸 “엄청난 고통”이라고 불러요."
+      "h": "1aec1861edd9",
+      "t": "문서를 주고받을 때 **그대로 유지되는 서식**."
     },
     "cmp:google-docs:fb[0].q[0].text": {
       "h": "c5b81f817644",
@@ -845,12 +845,12 @@
       "t": "Hacker News, 2024"
     },
     "cmp:google-docs:fb[1].love": {
-      "h": "eed55aa4110b",
-      "t": "한 분은 WordCraft가 **자신에게 충돌하지 않았고** 이미 기능 90%를 갖춘 것으로 추정해요."
+      "h": "7b1c93993776",
+      "t": "**폭넓은 편집 도구.** 안정성에 대한 평가는 엇갈립니다."
     },
     "cmp:google-docs:fb[1].miss": {
-      "h": "5989982aa5b1",
-      "t": "Mac 사용자 한 분은 텍스트 줄을 제목으로 바꿀 때 WordCraft가 **충돌했다**고 해요."
+      "h": "8b0cd8d97277",
+      "t": "**더 안정적인 서식 지정.** Mac에서 텍스트를 제목으로 바꿀 때 충돌이 발생한 사례가 있습니다."
     },
     "cmp:google-docs:fb[1].q[0].text": {
       "h": "3c068a6a74db",
@@ -877,12 +877,12 @@
       "t": "Hacker News, 2026"
     },
     "cmp:google-docs:fb[2].love": {
-      "h": "6a9c66b66505",
-      "t": "두 분은 **긴 작업**으로 LibreOffice Writer를 칭찬해요. 소설 하나, 논문 전체 하나예요. 다른 분은 Word 사용자와 **파일을 주고받으며** 거의 문제가 없어요."
+      "h": "05c9c7e0de5a",
+      "t": "소설부터 논문까지의 **긴 문서**. 일부 작성자는 Word 사용자와도 문제없이 파일을 주고받습니다."
     },
     "cmp:google-docs:fb[2].miss": {
-      "h": "cba560d69a6e",
-      "t": "여러 분이 Word와 **파일 교환**에 어려움을 겪었어요. 한 분은 Word 파일이 LibreOffice에서 여전히 다르게 보인다고 해요. 작은 가족 사업체는 문서가 어긋나 나와서 다시 전환했어요. Mac App Store 사본은 $8.99예요. LibreOffice 자체 사이트 다운로드는 무료예요."
+      "h": "2d05552bd8a8",
+      "t": "Writer와 Word 사이에서 문서를 옮길 때 **일관된 서식**."
     },
     "cmp:google-docs:fb[2].q[0].text": {
       "h": "1a4af8dce540",
@@ -921,8 +921,8 @@
       "t": "사람들은 **Word 파일을 처리하는 방식**과 함께 쓸 수 있는 걸 좋아해요."
     },
     "cmp:google-docs:fb[3].miss": {
-      "h": "70cd1c124d40",
-      "t": "한 분은 몇 년 전 **며칠 작업을 잃은** 뒤 떠났습니다."
+      "h": "53687e9ac815",
+      "t": "**작업 손실 방지.** 이전 리포트에는 며칠 치 편집 내용을 잃은 사례가 보고되었습니다."
     },
     "cmp:google-docs:fb[3].q[0].text": {
       "h": "6f61e63a9cee",
@@ -949,8 +949,8 @@
       "t": "Hacker News, 2026"
     },
     "cmp:google-docs:fb[4].miss": {
-      "h": "0525b877ef54",
-      "t": "한 독자는 오래된 .doc 파일을 .docx로 변환할 때 **머리글과 바닥글이 이동**하는 걸 봤어요."
+      "h": "7c103785747e",
+      "t": "구형 .doc 파일을 .docx로 변환할 때 **그대로 유지되는 머리글과 바닥글**."
     },
     "cmp:google-docs:fb[4].q[0].text": {
       "h": "d578361c59a0",
@@ -1041,8 +1041,8 @@
       "t": "116,000단어 Word 파일 편집하고 저장하기"
     },
     "cmp:google-docs:trial.summary": {
-      "h": "b4418ca68867",
-      "t": "**Mac에서 WordCraft와 LibreOffice Writer는 단어를 3,599번 바꾸고, 실행 취소하고, Word 파일을 저장하는 일을 Google Docs보다 빨리 끝냈습니다.** 바꾸기와 저장은 LibreOffice Writer가, 실행 취소는 WordCraft가 가장 빨랐습니다. 제작사가 배포하는 WordCraft 웹 버전에서는 텍스트가 나타나지 않아 붙여넣기는 제외했습니다. Get으로 설치되는 버전에서는 일반 텍스트 한 줄이 Command-V로 정상적으로 붙여넣어졌습니다."
+      "h": "208f3442d3c6",
+      "t": "**Mac에서 WordCraft와 LibreOffice Writer는 긴 문서 전체에서 단어를 바꾸고, 실행 취소하고, Word 파일을 저장하는 일을 Google Docs보다 빨리 끝냈습니다.** 바꾸기와 저장은 LibreOffice Writer가, 실행 취소는 WordCraft가 가장 빨랐습니다. 제작사가 배포하는 WordCraft 웹 버전에서는 텍스트가 나타나지 않아 붙여넣기는 제외했습니다. Get으로 설치되는 버전에서는 일반 텍스트와 서식이 있는 텍스트 모두 Command-V로 정상적으로 붙여넣어졌습니다."
     },
     "cmp:google-docs:trial.method": {
       "h": "4afb1eaa7405",
@@ -1061,8 +1061,8 @@
       "t": "작업별 3회 측정의 중앙값 · Mac · 2026년 12월 27일"
     },
     "cmp:google-docs:add[0].summary": {
-      "h": "7e37a119fb3c",
-      "t": "**LibreOffice Writer는 한 단어를 3,599번 바꾸는 데 0.2초도 걸리지 않았습니다.** GenOffice Docs는 약 3초, ONLYOFFICE는 12초, Google Docs는 14초가 걸렸습니다. 실행 취소는 데스크톱 앱 세 개에서 2~3초, Google Docs에서 약 7초였습니다."
+      "h": "c7af17027824",
+      "t": "**LibreOffice Writer는 긴 문서에서 단어를 바꾸는 작업을 GenOffice Docs, ONLYOFFICE, Google Docs보다 훨씬 빨리 끝냈습니다.** 세 데스크톱 앱은 모두 실행 취소도 Google Docs보다 빨랐습니다."
     },
     "cmp:google-docs:add[0].method": {
       "h": "70ea7bbe3e89",
@@ -1083,6 +1083,10 @@
     "alt:google-docs:app:wordcraft.slides[5].alt": {
       "h": "564dd1dd5b34",
       "t": "WordCraft에서 넓은 성운 사진이 있는 뉴스레터"
+    },
+    "orig:google-docs:perf.summary": {
+      "h": "208f3442d3c6",
+      "t": "**Mac에서 WordCraft와 LibreOffice Writer는 긴 문서 전체에서 단어를 바꾸고, 실행 취소하고, Word 파일을 저장하는 일을 Google Docs보다 빨리 끝냈습니다.** 바꾸기와 저장은 LibreOffice Writer가, 실행 취소는 WordCraft가 가장 빨랐습니다. 제작사가 배포하는 WordCraft 웹 버전에서는 텍스트가 나타나지 않아 붙여넣기는 제외했습니다. Get으로 설치되는 버전에서는 일반 텍스트와 서식이 있는 텍스트 모두 Command-V로 정상적으로 붙여넣어졌습니다."
     }
   }
 }

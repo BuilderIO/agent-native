@@ -85,12 +85,12 @@
       "t": "**Les fichiers volumineux demandent parfois de la patience avec certains encodeurs.** OxiPNG s’est bloqué sur une très grande photo lors de notre test, et un utilisateur Android a signalé une erreur de mémoire en passant à AVIF."
     },
     "rev:squoosh:slides[0].alt": {
-      "h": "b3ad3d67bcf1",
-      "t": "Une image fictive harbor-photo.png ouverte dans Squoosh. Activez Resize et changez Width de 640 à 320 : Height passe à 240 et la sortie diminue de 3.83 kB à 1.91 kB. Désactivez ensuite Resize pour retrouver les réglages de départ."
+      "h": "0bc30fa99214",
+      "t": "Redimensionner une photo de phare de 640 à 320 pixels de large fait passer le JPEG d’environ 21 kB à 8 kB."
     },
     "rev:squoosh:slides[0].clip.alt": {
-      "h": "b3ad3d67bcf1",
-      "t": "Une image fictive harbor-photo.png ouverte dans Squoosh. Activez Resize et changez Width de 640 à 320 : Height passe à 240 et la sortie diminue de 3.83 kB à 1.91 kB. Désactivez ensuite Resize pour retrouver les réglages de départ."
+      "h": "0bc30fa99214",
+      "t": "Redimensionner une photo de phare de 640 à 320 pixels de large fait passer le JPEG d’environ 21 kB à 8 kB."
     },
     "rev:squoosh:perf": {
       "h": "dc54f3a4a082",
@@ -161,16 +161,16 @@
       "t": "Jusqu’à quelle taille un JPEG peut-il descendre avant de paraître pixellisé ?"
     },
     "rev:squoosh:story:quality.b[0].t[0]": {
-      "h": "78e74bcb1411",
-      "t": "**À la qualité 11, la photo du phare est passée sous 50 kB et les bords se sont fragmentés.** Descendre le curseur JPEG de 75 à 11 a fait passer le fichier de 374 kB à 48,8 kB."
+      "h": "ec399a7a9a81",
+      "t": "**Faites glisser le séparateur sur le phare pour voir les bords en blocs.** Baisser la qualité MozJPEG de 75 à 7 a réduit ce recadrage de 37,7 kB à 3,4 kB."
     },
     "rev:squoosh:story:quality.b[1].t[0]": {
       "h": "14d5e56ef0d3",
       "t": "TinyPNG choisit les réglages à votre place. Squoosh met à jour l’aperçu partagé lorsque vous déplacez le curseur. Vous pouvez ainsi décider si la réduction de taille vaut la perte de détails."
     },
     "rev:squoosh:story:quality.clip.alt": {
-      "h": "7f7d66b9c43e",
-      "t": "Réduire la qualité JPEG dans Squoosh allège le fichier et rend le ciel pixélisé."
+      "h": "34f23fcad5f0",
+      "t": "Baisser la qualité MozJPEG de 75 à 7 réduit un recadrage de 95 kB de Heceta Head de 37,7 kB à 3,4 kB. Faire glisser le séparateur révèle des bords en blocs."
     },
     "rev:squoosh:story:transparent.heading": {
       "h": "ab6ceea70df9",
@@ -293,8 +293,8 @@
       "t": "Éditeur web de Squoosh"
     },
     "rev:squoosh:rep:fb[0].love": {
-      "h": "661e17686d51",
-      "t": "Un utilisateur préfère **la qualité d’image de TinyPNG** à celle de Photoshop, à taille de fichier égale."
+      "h": "ab76360fb3b2",
+      "t": "**La qualité d’image pour des fichiers légers.**"
     },
     "rev:squoosh:rep:fb[0].q[0].text": {
       "h": "7ab6283c6aea",
@@ -313,12 +313,12 @@
       "t": "Hacker News, 2024"
     },
     "rev:squoosh:rep:fb[1].love": {
-      "h": "25aecceea649",
-      "t": "Un utilisateur apprécie **la disposition qui permet de réduire les grandes images**."
+      "h": "ea144a4299f7",
+      "t": "**Un moyen simple de réduire de grandes images** tout en comparant les résultats."
     },
     "rev:squoosh:rep:fb[1].miss": {
-      "h": "05ad9057d936",
-      "t": "Un utilisateur trouve que **le nombre de réglages peut sembler excessif**."
+      "h": "51f86ad66380",
+      "t": "**Des commandes plus simples.** Le nombre de réglages peut dérouter."
     },
     "rev:squoosh:rep:fb[1].q[0].text": {
       "h": "dfd90e783304",
@@ -361,8 +361,8 @@
       "t": "Comparer les alternatives gratuites à TinyPNG"
     },
     "orig:tinypng:perf.summary": {
-      "h": "c6c99b37130e",
-      "t": "**Pour un grand fichier WebP, MAZANOKE a terminé en premier.** Pour le PNG, Browser PNG de Squoosh a pris environ deux secondes, contre une minute et 45 secondes dans MAZANOKE.\n\nSquoosh conserve chaque pixel, tandis que MAZANOKE réduit le nombre de couleurs et enregistre un fichier trois fois plus petit. Essayez Browser PNG si OxiPNG se bloque, comme cela nous est arrivé.\n\nC’est l’export PNG lent qui a fait baisser la note de MAZANOKE. Nous n’avons pas chronométré le service en ligne de TinyPNG."
+      "h": "dc54f3a4a082",
+      "t": "**Squoosh a compressé le JPEG bien plus vite que TinyPNG**, tandis que TinyPNG a été un peu plus rapide sur le PNG. MAZANOKE a été le plus rapide sur les trois tâches, mais a produit les JPEG les plus volumineux. TinyPNG a produit les plus petits. Les réglages de qualité étaient différents."
     },
     "orig:tinypng:perf.scope": {
       "h": "694dea681fb9",
@@ -593,16 +593,12 @@
       "t": "CC0 1.0"
     },
     "rev:squoosh:story:transparent.clip.alt": {
-      "h": "10e8e149bb84",
-      "t": "Squoosh avec un logo hexagonal transparent où l’original est à gauche et MozJPEG aplatit le fond transparent en noir à droite, puis passer à WebP sans perte restaure le fond transparent et réduit la taille du fichier, puis revenir à MozJPEG ramène au départ"
+      "h": "d2b835b69998",
+      "t": "MozJPEG rend noir le fond transparent d’une fleur (17,6 kB). WebP le garde transparent à 20,2 kB, ou à 133 kB sans perte."
     },
     "rev:squoosh:story:formats-and-limits.clip.alt": {
       "h": "ef26d0b3880a",
       "t": "Squoosh ajuste une photo sous la limite de 200 kB à 191 kB."
-    },
-    "rev:squoosh:quickTake": {
-      "h": "60506a41c3f6",
-      "t": "Utilisez **Squoosh** pour une seule image qui mérite un réglage à la main. TinyPNG est plus simple pour un dossier entier."
     }
   }
 }

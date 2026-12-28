@@ -24,11 +24,17 @@ import {
 } from "../ui/dialog";
 import { Popover, PopoverContent, PopoverTrigger } from "../ui/popover";
 import { Button, buttonClassName } from "../website-redesign/ds/button";
-import { type App, isLinuxOnly } from "./store-content";
+import {
+  type App,
+  isAppleSiliconOnly,
+  supportsInstaller,
+} from "./store-content";
 import { Highlights } from "./store-highlights";
 import { useModCopy } from "./store-mods-copy";
 import { modIcon, type Mod } from "./store-mods-data";
 import { AppIcon } from "./store-tiles";
+
+import "./store-setup.css";
 
 type SetupProps = (
   | { makeMod: true; app: App | undefined; mod?: never; search?: never }
@@ -44,7 +50,7 @@ type SetupProps = (
 };
 /** A Get that reads as a link. */
 export const getLink =
-  "inline-flex cursor-pointer items-center border-0 bg-transparent p-0 text-sm font-medium text-[var(--b-text-primary)] underline! underline-offset-4 max-sm:min-h-11";
+  "inline-flex cursor-pointer items-center border-0 bg-transparent p-0 text-sm font-medium text-[var(--b-text-primary)] no-underline! hover:text-[var(--b-text-secondary)] max-sm:min-h-11";
 const secondary =
   "text-sm text-[var(--b-text-secondary)] underline-offset-4 hover:underline";
 
@@ -157,9 +163,7 @@ function SetupSteps({
         ? "mac"
         : null;
   const choices = downloadOptions.filter(
-    (o) =>
-      o.platform === platform &&
-      (!isLinuxOnly(app?.id) || o.kind === "linux-appimage-x64"),
+    (o) => o.platform === platform && supportsInstaller(app?.id, o.kind),
   );
   const primary = macKind
     ? choices.find((o) => o.kind === macKind)
@@ -212,7 +216,11 @@ function SetupSteps({
         title={withInstallerVersion(t(primary.primaryLabelKey), primary)}
         onClick={() => started(primary)}
       >
-        {makeMod || publisher || alternatives.length || primary.asset.version
+        {makeMod ||
+        publisher ||
+        alternatives.length ||
+        primary.asset.version ||
+        isAppleSiliconOnly(app.id)
           ? withInstallerVersion(t(primary.primaryLabelKey), primary)
           : t("downloadPage.getVia")}
       </Button>
@@ -571,9 +579,14 @@ export function StoreSetup(props: SetupProps) {
                 </span>
               </span>
               <span className="flex-1">
-                <strong className="text-lg font-semibold">
-                  {t("downloadPage.getVia")}
-                </strong>
+                <span className="store-choice-heading">
+                  <strong className="text-lg font-semibold">
+                    {t("downloadPage.getVia")}
+                  </strong>{" "}
+                  <span className="store-recommended">
+                    {t("downloadPage.recommended")}
+                  </span>
+                </span>{" "}
                 <span className={choiceNote}>
                   <Highlights
                     text={t("downloadPage.customizeApp", {

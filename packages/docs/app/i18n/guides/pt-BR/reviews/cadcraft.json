@@ -101,8 +101,8 @@
       "t": "Três círculos em uma grade do CADCraft, com Tool Sets, Layers e Properties abertos. O menu File é aberto, Save As… fica destacado e o menu se fecha. O desenho continua marcado como não salvo."
     },
     "rev:cadcraft:perf": {
-      "h": "6cc5cd87fc01",
-      "t": "**O LibreCAD moveu um desenho grande mais rápido, enquanto o CADCraft abriu o desenho e gerou o PDF antes.** Mover levou cerca de dez segundos no AutoCAD e cerca de sete e meio no QCAD Community. O QCAD também foi o que mais demorou para abrir e para gerar o PDF."
+      "h": "a1a14ee23898",
+      "t": "**O LibreCAD moveu um desenho grande no menor tempo, enquanto o CADCraft o abriu e gerou o PDF mais cedo.** O QCAD Community levou mais tempo para abri-lo e para gerar o PDF."
     },
     "rev:cadcraft:method[0][0]": {
       "h": "b749e8e21b9f",
@@ -113,8 +113,8 @@
       "t": "Os outros recursos vêm da documentação e do código público do CADCraft. Para DWG, hachuras, estilos de plotagem, modelagem 3D, layouts de folhas e DXF, consultamos o código-fonte da versão para Agent-Native, 0.21.0."
     },
     "rev:cadcraft:method[2][0]": {
-      "h": "c9a3cf964cd7",
-      "t": "Também usamos a documentação e o código da versão 0.22.1, incluindo o app para desktop para DWG, vínculos com CSV e desenhos vinculados. Para o AutoCAD, usamos a documentação da Autodesk."
+      "h": "31afd1f2e33e",
+      "t": "Em um Mac com Agent-Native Desktop 0.2.2508, instalamos o CADCraft pelo Get, criamos uma tabela de duas colunas e escolhemos um CSV no seletor de arquivos do Mac. Também usamos a documentação e o código da versão 0.22.1, incluindo o app para desktop para DWG, vínculos com CSV e desenhos vinculados. Para o AutoCAD, usamos a documentação da Autodesk."
     },
     "rev:cadcraft:method[3][0]": {
       "h": "16dda4ea5753",
@@ -317,12 +317,12 @@
       "t": "O que são mods"
     },
     "rev:cadcraft:rep:fb[0].love": {
-      "h": "7deb7eecac5b",
-      "t": "Um usuário gosta de **digitar comandos** enquanto desenha."
+      "h": "409523258a74",
+      "t": "**Desenho técnico com comandos digitados.**"
     },
     "rev:cadcraft:rep:fb[0].miss": {
-      "h": "d7755201afb4",
-      "t": "Um iniciante ainda se sentiu **sobrecarregado depois de dois dias** de tutoriais."
+      "h": "5a546433c334",
+      "t": "**Um começo mais fácil** para quem está aprendendo a desenhar em CAD."
     },
     "rev:cadcraft:rep:fb[0].q[0].text": {
       "h": "1335e5a7dfb7",
@@ -341,12 +341,12 @@
       "t": "Hacker News, 2025"
     },
     "rev:cadcraft:rep:fb[1].love": {
-      "h": "21d06e843ac7",
-      "t": "Um usuário do CADCraft o escolheu para projetos pessoais. Outro descreve como desenha usando um agente de IA."
+      "h": "76b2360fc50b",
+      "t": "**Projetos pessoais de desenho técnico**, incluindo desenhos feitos com um assistente de IA."
     },
     "rev:cadcraft:rep:fb[1].miss": {
-      "h": "11db2c1f1c37",
-      "t": "Um usuário conseguiu abrir no AutoCAD um DWG salvo pelo CADCraft, mas só conseguiu alternar entre layouts uma vez. Outro relatou dificuldade para ler os rótulos ao reduzir o zoom no CADCraft."
+      "h": "72edf5ed5b6a",
+      "t": "**Rótulos mais nítidos** ao diminuir o zoom e troca confiável de layouts após abrir um DWG no AutoCAD."
     },
     "rev:cadcraft:rep:fb[1].q[0].text": {
       "h": "3a0a4972d5a8",
@@ -393,8 +393,8 @@
       "t": "Não é possível ver uma prévia da posição final de tabulações, recuos ou colunas enquanto você digita."
     },
     "rev:cadcraft:note:linked-tables": {
-      "h": "905298aeb971",
-      "t": "Conseguimos criar uma tabela na versão que você instala aqui, mas o Data Link não permitiu escolher um arquivo CSV. O aplicativo separado para desktop só vincula arquivos CSV. Não é possível vincular um intervalo de células do Excel nem gravar as alterações de volta no arquivo."
+      "h": "2fc91d6b4f6e",
+      "t": "No CADCraft, selecione a borda da tabela e escolha Insert → Data Link. Escolher um CSV preencheu nossa tabela com nomes e cidades. Não verificamos se alterações posteriores no arquivo foram refletidas. Não é possível vincular um intervalo de células do Excel nem gravar as alterações de volta."
     },
     "rev:cadcraft:note:plot-styles": {
       "h": "df859cc949b7",
@@ -473,8 +473,8 @@
       "t": "Planta de escritório no AutoCAD para Mac, com fileiras de mesas, cadeiras verdes selecionadas e uma paleta de formas repetidas"
     },
     "orig:autocad:perf.summary": {
-      "h": "6cc5cd87fc01",
-      "t": "**O LibreCAD moveu um desenho grande mais rápido, enquanto o CADCraft abriu o desenho e gerou o PDF antes.** Mover levou cerca de dez segundos no AutoCAD e cerca de sete e meio no QCAD Community. O QCAD também foi o que mais demorou para abrir e para gerar o PDF."
+      "h": "a1a14ee23898",
+      "t": "**O LibreCAD moveu um desenho grande no menor tempo, enquanto o CADCraft o abriu e gerou o PDF mais cedo.** O QCAD Community levou mais tempo para abri-lo e para gerar o PDF."
     },
     "orig:autocad:perf.scope": {
       "h": "b7be81ae8909",
@@ -543,10 +543,6 @@
     "rev:cadcraft:story:draft-a-panel.clip.alt": {
       "h": "0d8051efb8d0",
       "t": "O aplicativo web CADCraft com o DXF sintético Jubilee back panel onde a caixa de diálogo Hatch com ANSI31 pré-selecionado escolhe um ponto interno e preenche o painel com hachura deixando cada furo, rasgo e recorte livre, aproximando e afastando com a roda, e recolorear a hachura para ciano em Properties e desfazer duas vezes restaura o painel simples"
-    },
-    "rev:cadcraft:quickTake": {
-      "h": "e44968383361",
-      "t": "Use **CADCraft** para planos DXF pessoais que você vai imprimir em PDF. Ainda está em pré-alfa, e a edição web instalada não abre DWGs."
     }
   }
 }

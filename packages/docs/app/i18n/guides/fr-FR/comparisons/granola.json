@@ -6,8 +6,8 @@
       "t": "Pouvez-vous envoyer les notes telles quelles ? **Meetily a relevé toutes les bonnes échéances** de notre appel, mais s’est trompé sur la personne qui avait délégué une tâche."
     },
     "alt:granola:quickTake": {
-      "h": "0071c71fbb37",
-      "t": "Essayez **Meetily** pour les actions à mener, **Yogurt** pour importer vos notes Granola ou **Anarlog** pour corriger la transcription vous-même."
+      "h": "fbb5a67fcf49",
+      "t": "Essayez **Meetily** pour les actions à suivre.\nUtilisez **Yogurt** pour importer vos notes Granola.\nChoisissez **Anarlog** pour modifier la transcription vous-même."
     },
     "alt:granola:overview": {
       "h": "fd46bea158a6",
@@ -510,20 +510,20 @@
       "t": "L'application de bureau de Granola est pour Mac et Windows. Les versions Linux et Windows d'Anarlog sont en beta."
     },
     "cmp:granola:fb[0].miss": {
-      "h": "f4bb7bbf05dd",
-      "t": "**Corriger la transcription dans l'application.** Une personne l'a demandé pour qu'un nom mal entendu ne finisse pas dans le résumé."
+      "h": "7897b8e77317",
+      "t": "**Corriger la transcription** avant qu’un nom mal entendu n’apparaisse dans le résumé."
     },
     "cmp:granola:fb[1].love": {
-      "h": "13029ff55be5",
-      "t": "**Des notes privées qui ne partent pas vers un service cloud.** Une personne l'a choisi pour cette raison, même si elle demandait aussi un bien meilleur Mandarin."
+      "h": "2027527f6820",
+      "t": "**Des notes privées** qui restent à l’écart des services cloud."
     },
     "cmp:granola:fb[1].miss": {
-      "h": "69b6e7fe6371",
-      "t": "**Des noms sur les appels de groupe.** Avec plusieurs personnes de l'autre côté, un utilisateur a dit que la transcription perd du contexte."
+      "h": "1a4421211c12",
+      "t": "**Une identification plus claire des intervenants** lors des appels de groupe."
     },
     "cmp:granola:fb[2].love": {
-      "h": "6392a6ef109c",
-      "t": "**Vos propres notes façonnent le résumé.** Une personne a dit que cela aide face à des résumés IA qui manquent l'essentiel. Elle utilisait une version antérieure, quand il s'appelait Hyprnote."
+      "h": "ce0bc005a94e",
+      "t": "**Des notes qui guident le résumé**, un point fort déjà souligné lorsque l’application s’appelait Hyprnote."
     },
     "cmp:granola:qa[0][0]": {
       "h": "54838218be95",
@@ -701,14 +701,6 @@
       "h": "dc13d852614a",
       "t": "**Le résumé automatique n’est pas toujours apparu.** Nous avons enregistré plusieurs fois une réunion fictive de 10 minutes avec Meetily 0.5.1 sur Mac. D’après le journal, deux résumés étaient prêts environ 69 et 79 secondes après le clic sur Arrêter. À deux reprises, nous avons arrêté l’enregistrement depuis la barre des menus et aucun résumé n’est apparu en 11 minutes. Nous ignorons pourquoi. Nous avons eu trop peu d’essais comparables pour noter la vitesse."
     },
-    "alt:granola:app:meetily.slides[3].clip.alt": {
-      "h": "022c1ce00bd3",
-      "t": "Application bureau Meetily 0.5.1 important localement un enregistrement audio synthétique où la boîte de dialogue d’import affiche une transcription horodatée commençant par The Cedar Workshop budget review, puis revient à l’écran d’accueil Meetily"
-    },
-    "alt:granola:app:meetily.slides[3].alt": {
-      "h": "022c1ce00bd3",
-      "t": "Application bureau Meetily 0.5.1 important localement un enregistrement audio synthétique où la boîte de dialogue d’import affiche une transcription horodatée commençant par The Cedar Workshop budget review, puis revient à l’écran d’accueil Meetily"
-    },
     "orig:granola:ch[0].chk": {
       "h": "7c05274264fb",
       "t": "Décembre 2026"
@@ -732,6 +724,10 @@
     "orig:granola:ch[1].src": {
       "h": "8d39cfb040bd",
       "t": "Tarifs d’Otter"
+    },
+    "alt:granola:app:meetily.slides[3].alt": {
+      "h": "28d94a542b9a",
+      "t": "Meetily affichant la transcription d’un enregistrement de réunion importé."
     }
   }
 }

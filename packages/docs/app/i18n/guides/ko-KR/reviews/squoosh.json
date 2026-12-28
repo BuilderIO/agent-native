@@ -85,16 +85,16 @@
       "t": "**일부 인코더에서는 대용량 파일을 처리할 때 기다려야 합니다.** 테스트에서 매우 큰 사진을 처리하던 OxiPNG가 멈췄고, Android 사용자 한 명은 AVIF로 전환할 때 메모리 오류가 났다고 전했습니다."
     },
     "rev:squoosh:slides[0].alt": {
-      "h": "b3ad3d67bcf1",
-      "t": "Squoosh에서 가상의 harbor-photo.png 이미지를 연 화면입니다. Resize를 켜고 Width를 640에서 320으로 바꾸면 Height가 240으로 조정되고 출력 파일 크기가 3.83 kB에서 1.91 kB로 줄어듭니다. 그런 다음 Resize를 끄면 처음 상태로 돌아갑니다."
+      "h": "0bc30fa99214",
+      "t": "등대 사진의 너비를 640픽셀에서 320픽셀로 줄이면 JPEG 크기가 약 21 kB에서 8 kB로 줄어듭니다."
     },
     "rev:squoosh:slides[0].clip.alt": {
-      "h": "b3ad3d67bcf1",
-      "t": "Squoosh에서 가상의 harbor-photo.png 이미지를 연 화면입니다. Resize를 켜고 Width를 640에서 320으로 바꾸면 Height가 240으로 조정되고 출력 파일 크기가 3.83 kB에서 1.91 kB로 줄어듭니다. 그런 다음 Resize를 끄면 처음 상태로 돌아갑니다."
+      "h": "0bc30fa99214",
+      "t": "등대 사진의 너비를 640픽셀에서 320픽셀로 줄이면 JPEG 크기가 약 21 kB에서 8 kB로 줄어듭니다."
     },
     "rev:squoosh:perf": {
       "h": "dc54f3a4a082",
-      "t": "**Squoosh는 TinyPNG보다 훨씬 빠르게 JPEG를 압축했고**, PNG에서는 TinyPNG가 조금 더 빨랐습니다. MAZANOKE가 세 가지 작업 모두 가장 빠르게 끝냈지만 가장 큰 크기의 JPEG를 만들었습니다. TinyPNG가 가장 작은 크기를 만들었습니다. 품질 설정에 차이가 있었습니다."
+      "t": "**Squoosh는 JPEG 압축을 TinyPNG보다 훨씬 빨리 끝냈고**, PNG에서는 TinyPNG가 조금 더 빨랐습니다. MAZANOKE는 세 작업 모두 가장 빨랐지만 가장 큰 JPEG을 만들었습니다. TinyPNG는 가장 작은 파일을 만들었습니다. 품질 설정은 서로 달랐습니다."
     },
     "rev:squoosh:method[0][0]": {
       "h": "40542c7c911c",
@@ -161,16 +161,16 @@
       "t": "JPEG가 뭉개져 보이기 전에 얼마나 작아질 수 있나요?"
     },
     "rev:squoosh:story:quality.b[0].t[0]": {
-      "h": "78e74bcb1411",
-      "t": "**품질 11에서는 등대 사진이 50 kB 아래로 떨어졌고 가장자리가 깨졌습니다.** JPEG 슬라이더를 75에서 11로 내리자 파일이 374 kB에서 48.8 kB로 줄었습니다."
+      "h": "ec399a7a9a81",
+      "t": "**등대 위로 구분선을 드래그하면 뭉개진 경계를 볼 수 있습니다.** MozJPEG 품질을 75에서 7로 낮추자 이 크롭 이미지가 37.7 kB에서 3.4 kB로 줄었습니다."
     },
     "rev:squoosh:story:quality.b[1].t[0]": {
       "h": "14d5e56ef0d3",
       "t": "TinyPNG는 설정을 자동으로 선택합니다. Squoosh는 슬라이더를 움직일 때마다 분할 미리보기를 업데이트하므로, 세부 표현이 줄어들더라도 파일 크기를 줄일 가치가 있는지 직접 판단할 수 있습니다."
     },
     "rev:squoosh:story:quality.clip.alt": {
-      "h": "7f7d66b9c43e",
-      "t": "Squoosh에서 JPEG 품질을 낮추면 파일 크기가 줄어들고 하늘이 블록처럼 보입니다."
+      "h": "34f23fcad5f0",
+      "t": "MozJPEG 품질을 75에서 7로 낮추면 95 kB짜리 Heceta Head 크롭 이미지가 37.7 kB에서 3.4 kB로 줄어듭니다. 구분선을 드래그하면 뭉개진 경계가 드러납니다."
     },
     "rev:squoosh:story:transparent.heading": {
       "h": "ab6ceea70df9",
@@ -293,8 +293,8 @@
       "t": "Squoosh 웹 편집기"
     },
     "rev:squoosh:rep:fb[0].love": {
-      "h": "661e17686d51",
-      "t": "한 사용자는 같은 파일 크기에서 **TinyPNG의 이미지 품질**이 Photoshop보다 낫다고 합니다."
+      "h": "ab76360fb3b2",
+      "t": "**작은 파일 크기에서도 뛰어난 이미지 품질.**"
     },
     "rev:squoosh:rep:fb[0].q[0].text": {
       "h": "7ab6283c6aea",
@@ -313,12 +313,12 @@
       "t": "Hacker News, 2024"
     },
     "rev:squoosh:rep:fb[1].love": {
-      "h": "25aecceea649",
-      "t": "한 사용자는 **큰 사진을 줄이는 레이아웃**이 마음에 든다고 합니다."
+      "h": "ea144a4299f7",
+      "t": "결과를 비교하면서 **큰 이미지 용량을 쉽게 줄이는 방법**."
     },
     "rev:squoosh:rep:fb[1].miss": {
-      "h": "05ad9057d936",
-      "t": "한 사용자는 **설정이 너무 많아 부담스러울 수 있다**고 합니다."
+      "h": "51f86ad66380",
+      "t": "**더 단순한 컨트롤.** 설정 수가 너무 많아 부담스러울 수 있습니다."
     },
     "rev:squoosh:rep:fb[1].q[0].text": {
       "h": "dfd90e783304",
@@ -361,8 +361,8 @@
       "t": "무료 TinyPNG 대안 비교"
     },
     "orig:tinypng:perf.summary": {
-      "h": "c6c99b37130e",
-      "t": "**용량이 큰 WebP는 MAZANOKE가 먼저 작업을 마쳤습니다.** PNG의 경우 Squoosh의 Browser PNG는 약 2초가 걸렸고, MAZANOKE는 1분 45초가 걸렸습니다.\n\nSquoosh는 모든 픽셀을 유지하지만 MAZANOKE는 색상을 줄여 파일 크기를 3분의 1로 저장합니다. 저희가 사용했을 때처럼 OxiPNG가 멈추면 Browser PNG를 사용해 보세요.\n\n느린 PNG 내보내기 때문에 MAZANOKE의 등급이 낮아졌습니다. TinyPNG 온라인 서비스의 작업 시간은 측정하지 않았습니다."
+      "h": "dc54f3a4a082",
+      "t": "**Squoosh는 JPEG 압축을 TinyPNG보다 훨씬 빨리 끝냈고**, PNG에서는 TinyPNG가 조금 더 빨랐습니다. MAZANOKE는 세 작업 모두 가장 빨랐지만 가장 큰 JPEG을 만들었습니다. TinyPNG는 가장 작은 파일을 만들었습니다. 품질 설정은 서로 달랐습니다."
     },
     "orig:tinypng:perf.scope": {
       "h": "694dea681fb9",
@@ -593,16 +593,12 @@
       "t": "CC0 1.0"
     },
     "rev:squoosh:story:transparent.clip.alt": {
-      "h": "10e8e149bb84",
-      "t": "투명한 육각형 로고가 있는 Squoosh에서 원본은 왼쪽에 있고 MozJPEG가 오른쪽에서 투명 배경을 검정으로 압축하며, 무손실 WebP로 전환하면 투명 배경이 복원되고 파일 크기가 줄고, MozJPEG로 되돌리면 시작으로 돌아갑니다"
+      "h": "d2b835b69998",
+      "t": "MozJPEG은 꽃의 투명 배경을 검은색으로 바꿉니다(17.6 kB). WebP는 20.2 kB 또는 무손실 133 kB에서 투명하게 유지합니다."
     },
     "rev:squoosh:story:formats-and-limits.clip.alt": {
       "h": "ef26d0b3880a",
       "t": "Squoosh는 200 kB 제한에 맞춰 사진을 191 kB로 맞춥니다."
-    },
-    "rev:squoosh:quickTake": {
-      "h": "60506a41c3f6",
-      "t": "손으로 다듬을 가치가 있는 이미지 한 장에는 **Squoosh**를 쓰고, 폴더 전체에는 TinyPNG가 더 쉽습니다."
     }
   }
 }

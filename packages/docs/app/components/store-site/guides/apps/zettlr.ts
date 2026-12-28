@@ -6,8 +6,6 @@ export const zettlr: AppGuide = {
   id: "zettlr",
   name: "Zettlr",
   path: "/apps/reviews/zettlr/",
-  quickTake:
-    "Choose **Zettlr** for long drafts with citations. Turn on autosave before you start writing.",
   title:
     "Zettlr review: is it a good free Typora alternative for long writing in 2027?",
   description:
@@ -16,7 +14,7 @@ export const zettlr: AppGuide = {
     "Zettlr is a free Markdown editor for longer work, for writers whose **drafts grow into chapters with sources to cite**. Citations, linked notes and whole-document export come built in; short pieces need less machinery.",
   verdict: {
     intro:
-      "A linked note’s name can disappear from a sentence when **Zettlr** removes the link during export.",
+      "**Zettlr** keeps chapters, citations and linked notes together while you write. Check that the names of linked notes survive the export to Word or PDF.",
     good: [
       "**Citing a source takes a few letters.** Type @ and part of a name, pick the book, and Zettlr builds the reference list from a Zotero library. Typora has no Zotero link of its own.",
       "**Separate chapters become one document.** Put them in a project, choose their order and save them all as one file.",
@@ -267,8 +265,8 @@ export const zettlr: AppGuide = {
   reports: [
     {
       name: "Zettlr",
-      love: "**Writing a thesis.** One person used Zettlr for an entire master’s thesis. Another switched from Typora and liked that Zettlr is free and open source.",
-      miss: "**Keeping open files up to date.** One person reports crashes when another program changes an open file. One using the Linux Flatpak needed another tool to open folders outside Documents.",
+      love: "**Long academic projects**, especially theses, in a free, open-source editor.",
+      miss: "**Keeping files up to date** without crashing when another program edits them. Opening folders can also take extra steps on Linux.",
       quotes: [
         {
           text: "I was using Typora, but now I use Zettlr. It's free for every desktop platform and open source.",

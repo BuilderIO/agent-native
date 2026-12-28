@@ -49,8 +49,8 @@
       "t": "Audacity es ideal si graba y limpia voces y quiere dejar de pagar. Quédese con Audition si procesa archivos por carpetas o intercambia sesiones."
     },
     "rev:audacity:v.intro": {
-      "h": "e0816f413663",
-      "t": "Una pausa en una entrevista da a **Audacity** una muestra del ruido del ventilador para reducirlo en toda la grabación."
+      "h": "a70cdf3303e2",
+      "t": "**Audacity** te permite editar entrevistas y limpiar el ruido de fondo gratis. Audition ahorra tiempo si necesitas aplicar los mismos efectos a toda una carpeta."
     },
     "rev:audacity:v.good[0]": {
       "h": "90dc46e799c5",
@@ -85,8 +85,8 @@
       "t": "Un episodio narrado en Audacity 4, con una pista de color para el narrador, el tema, la música de fondo y la música de cierre"
     },
     "rev:audacity:perf": {
-      "h": "cdf73527ec31",
-      "t": "**Audition y Audacity te hacen esperar menos cuando una grabación larga está lista para exportar.** Limitar y guardar una grabación de media hora llevó solo unos segundos en cualquiera de los dos, frente a casi un minuto en SoundCraft, una pausa que notarás cada vez que repitas una exportación.\n\nAbrir una grabación larga y mezclar una docena de pistas cortas fue lo bastante rápido en los tres para que no decida la elección. Otras tareas de edición y efectos no se cronometraron."
+      "h": "69b385ed53ee",
+      "t": "**Audition y Audacity te hacen esperar mucho menos que SoundCraft cuando una grabación larga está lista para exportar**, una pausa que notarás cada vez que repitas una exportación.\n\nAbrir una grabación larga y mezclar una docena de pistas cortas fue lo bastante rápido en los tres como para no decidir la comparación. Otras tareas de edición y efectos no se midieron."
     },
     "rev:audacity:method[0][0]": {
       "h": "e5e4098b2a26",
@@ -309,12 +309,12 @@
       "t": "En qué se diferencia la versión de Audacity de Agent-Native"
     },
     "rev:audacity:rep:fb[0].love": {
-      "h": "686083ab779e",
-      "t": "**Un editor sigue recurriendo a Audition para reparar grabaciones dañadas.**"
+      "h": "c1e7bd367a54",
+      "t": "**Reparar grabaciones dañadas.**"
     },
     "rev:audacity:rep:fb[0].miss": {
-      "h": "dd9aa0857f6e",
-      "t": "**Una antigua persona que probó la versión beta cuestionó la suscripción.** En 2022 todavía usaba CS6."
+      "h": "875685d9c7a2",
+      "t": "**Un pago único** para quienes siguen usando una edición anterior."
     },
     "rev:audacity:rep:fb[0].q[0].text": {
       "h": "31f0963e126d",
@@ -325,8 +325,8 @@
       "t": "Hacker News, 18 de diciembre de 2023"
     },
     "rev:audacity:rep:fb[1].love": {
-      "h": "1d65dd1526f7",
-      "t": "**A la gente le encanta lo rápido que puede hacer un corte.** Una persona usa Audacity para hacer ediciones sencillas después de exportar desde un programa más completo. Otra lo prefiere a REAPER para clips de voz."
+      "h": "fbe751475fd4",
+      "t": "**Cortes rápidos y limpieza de audio sencilla** sin suscripción."
     },
     "rev:audacity:rep:fb[1].miss": {
       "h": "39afb5870ee7",
@@ -401,8 +401,8 @@
       "t": "Kevin MacLeod"
     },
     "orig:audition:perf.summary": {
-      "h": "66a9a48f2774",
-      "t": "**Audition y Audacity le hacen esperar menos cuando una grabación larga está lista para exportarse.** Limitar los picos de una grabación de media hora y guardarla llevó unos siete segundos en cada una y unos 49 en SoundCraft, una pausa que notará cada vez que repita una exportación.\n\nAbrir una grabación larga y mezclar una docena de pistas cortas llevó unos segundos en las tres, así que eso no será decisivo. Son las únicas tareas que cronometramos."
+      "h": "69b385ed53ee",
+      "t": "**Audition y Audacity te hacen esperar mucho menos que SoundCraft cuando una grabación larga está lista para exportar**, una pausa que notarás cada vez que repitas una exportación.\n\nAbrir una grabación larga y mezclar una docena de pistas cortas fue lo bastante rápido en los tres como para no decidir la comparación. Otras tareas de edición y efectos no se midieron."
     },
     "orig:audition:perf.scope": {
       "h": "171f83ad8584",
@@ -515,10 +515,6 @@
     "rev:audacity:story:voice-and-music.b[2].img[0].detail": {
       "h": "465045299b29",
       "t": "Envolvente de volumen"
-    },
-    "rev:audacity:quickTake": {
-      "h": "188fc95826e8",
-      "t": "Elige **Audacity** para editar entrevistas. Audition te salva si aplicas los mismos efectos a una carpeta entera."
     }
   }
 }

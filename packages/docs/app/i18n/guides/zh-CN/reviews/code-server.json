@@ -45,16 +45,16 @@
       "t": "**如果你想在 Agent-Native 里自定义编辑器，可以试试 VS Code (OSS)。**\n\n**如果你依赖 Pylance 或微软的 C#、C++ 工具，就保留 VS Code。** 想在笔记本和平板上用同一个项目，可以自己托管 code-server。"
     },
     "rev:code-server:feedback": {
-      "h": "ecf2710c495b",
-      "t": "我们查阅了这些项目的文档、公开代码和 Open VSX 列表。我们没有登录任何 AI 服务。\n\n开发情况根据 2025 年 12 月至 2026 年 11 月期间每月发布的公开版本进行跟踪。"
+      "h": "0cbaa5fff18f",
+      "t": "我们查阅了这些项目的文档、公开代码和 Open VSX 列表。我们没有登录任何 AI 服务。"
     },
     "rev:code-server:desc": {
       "h": "c11ccdb86d89",
       "t": "VS Code (OSS) 可以在 Agent-Native 中打开你现有的项目，但它的扩展目录缺少一些 Microsoft 最受欢迎的工具。"
     },
     "rev:code-server:v.intro": {
-      "h": "53b3c743d251",
-      "t": "你的快捷键能跟着你进入 **VS Code (OSS)**。你的一些 Microsoft 扩展可能只能留在原地。"
+      "h": "fef3dd38c186",
+      "t": "**VS Code (OSS)** 可以在 Agent-Native 中打开你的现有项目。切换前请先检查 Open VSX，因为缺少部分 Microsoft 扩展。"
     },
     "rev:code-server:v.good[0]": {
       "h": "da67e840fbf0",
@@ -85,12 +85,12 @@
       "t": "VS Code (OSS) 中打开着一个笔记本文件"
     },
     "rev:code-server:slides[0].alt": {
-      "h": "101195dd15c5",
-      "t": "VS Code (OSS) 中打开着一个 TypeScript 文件。搜索 morning 一词后，第 1 行和第 4 行中的匹配项会高亮显示。底部输入了一条注释，随后将其删除，文件恢复到原来的样子。"
+      "h": "04f40ca89d08",
+      "t": "在 VS Code (OSS) 中编辑 TypeScript 文件里的 buildAgenda 函数。"
     },
     "rev:code-server:slides[0].clip.alt": {
-      "h": "101195dd15c5",
-      "t": "VS Code (OSS) 中打开着一个 TypeScript 文件。搜索 morning 一词后，第 1 行和第 4 行中的匹配项会高亮显示。底部输入了一条注释，随后将其删除，文件恢复到原来的样子。"
+      "h": "04f40ca89d08",
+      "t": "在 VS Code (OSS) 中编辑 TypeScript 文件里的 buildAgenda 函数。"
     },
     "rev:code-server:slides[1].alt": {
       "h": "a1393e3ab1ca",
@@ -521,8 +521,8 @@
       "t": "大家喜欢**快速添加对另一种语言的支持**，以及通过 SSH 在服务器上打开项目。"
     },
     "rev:code-server:rep:fb[1].miss": {
-      "h": "9fb4caf8a4f8",
-      "t": "**始终响应灵敏的编辑器。** 有位开发者说，VS Code 让电脑变慢时，他有时会改用 Sublime Text 几天。"
+      "h": "8b23450e9af1",
+      "t": "**响应迅速的编辑器**，不会拖慢电脑上的其他程序。"
     },
     "rev:code-server:rep:fb[1].q[0].text": {
       "h": "f47b8eaf31c9",
@@ -911,10 +911,6 @@
     "rev:code-server:story:extensions.clip.alt": {
       "h": "d97fcd8aec76",
       "t": "在 code-server 中搜索 Pylance 未返回任何扩展。"
-    },
-    "rev:code-server:quickTake": {
-      "h": "96b80f33c863",
-      "t": "想从不同设备访问，就自己托管 **VS Code (OSS)**。请保护好访问，因为访客能在主机上运行命令。"
     }
   }
 }

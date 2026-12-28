@@ -1618,6 +1618,8 @@ export default {
       figImportSaving: "{{total}} 個中 {{saved}} 個のフレームを保存中",
       figImportFramesSkippedWarning:
         "複雑すぎてインポートできない {{count}} 個のフレームをスキップしました：{{names}}",
+      figImportLayersSkippedWarning:
+        "フレームの外にある {{count}} 個のレイヤーはインポートされませんでした：{{names}}",
       figUploadImagesSkippedWarning:
         "Skipped embedded images ({{count}}) because browser uploads have a per-image limit.",
       htmlDescription:

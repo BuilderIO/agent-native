@@ -1,6 +1,5 @@
 import { texturecraftBudgetMaps, workflowImage } from "../../workflow-clips";
 import { texturecraftPaint } from "../clips";
-import { substance3dPainterPerformance } from "../substance-3d-painter-performance";
 import type { AppGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -8,8 +7,6 @@ export const texturecraft: AppGuide = {
   id: "texturecraft",
   name: "TextureCraft",
   path: "/apps/reviews/texturecraft/",
-  quickTake:
-    "Start fresh in **TextureCraft** if you want to paint on a flat texture and see each stroke on the model.",
   title:
     "TextureCraft review: A free app for painting 3D models, compared with Substance 3D Painter",
   description:
@@ -74,7 +71,8 @@ export const texturecraft: AppGuide = {
   comparison: "Features",
   tradeoff:
     "**Keep Painter if your studio shares SPP projects or adjustable SBSAR materials from Designer.** TextureCraft uses its own project format.\n\nPainter also supports OpenColorIO color settings. TextureCraft shows the setting but leaves it disabled.",
-  performance: substance3dPainterPerformance.summary,
+  performance:
+    "This grade is for TextureCraft’s web version, which is what Get installs. It was much slower than the maker’s Mac app on the same Mac. For heavy work, use the maker’s Mac app. That’s the one we timed against Substance Painter.",
   compatibility: {
     heading: "Can I carry on with my Painter projects?",
     table: {
@@ -298,7 +296,7 @@ export const texturecraft: AppGuide = {
   reports: [
     {
       name: "TextureCraft",
-      miss: "**Startup problems and brush control.** One Windows user couldn’t launch three older versions. Another says it’s hard to change brush size with a pen without also changing hardness.",
+      miss: "**Easier brush control with a pen.** Early Windows versions also drew reports of startup failures.",
       quotes: [
         {
           emphasis: "close at startup",

@@ -53,8 +53,8 @@
       "t": "WordCraft는 Word의 탭, 스타일, 검토 도구를 갖춘 무료 워드 프로세서로, 혼자 작성하고 편집하는 문서에 적합합니다. Word 매크로를 실행하거나 동료와 실시간으로 함께 편집할 수는 없습니다."
     },
     "rev:wordcraft:v.intro": {
-      "h": "42b0f63af8e7",
-      "t": "보고서를 보내기 전에 페이지 나누기를 확인하세요. 긴 표는 **WordCraft** 명령줄 도구로 만든 PDF에 페이지를 더할 수 있습니다."
+      "h": "4d347f9ee239",
+      "t": "**WordCraft**는 개인 작성자에게 익숙한 Word 도구를 무료로 제공합니다. 매크로를 사용하거나 팀원과 실시간으로 문서를 편집하려면 Word를 계속 사용하세요."
     },
     "rev:wordcraft:v.good[0]": {
       "h": "ce9bb7a76d4a",
@@ -369,12 +369,12 @@
       "t": "앱 및 모드의 WordCraft"
     },
     "rev:wordcraft:rep:fb[0].love": {
-      "h": "ee97806779fa",
-      "t": "**공동 편집자의 변경 내용을 실시간으로 확인하기.** 한 사용자는 수정할 때마다 변경 내용이 표시되는 점을 좋아합니다."
+      "h": "e19e4ba5bbb5",
+      "t": "공동 작성자의 편집 내용을 실시간으로 **확인하기**."
     },
     "rev:wordcraft:rep:fb[0].miss": {
-      "h": "b15526addb35",
-      "t": "**헤매지 않고 그림 옮기기.** 한 사용자는 평생에 가깝게 Word를 사용했지만 규칙을 아직도 모르겠다고 합니다."
+      "h": "423ef8091023",
+      "t": "페이지의 나머지 부분을 흐트러뜨리지 않고 **이미지 옮기기**."
     },
     "rev:wordcraft:rep:fb[0].q[0].text": {
       "h": "66d8140cc5bf",
@@ -393,12 +393,12 @@
       "t": "Hacker News, 2026"
     },
     "rev:wordcraft:rep:fb[1].love": {
-      "h": "279892f4a551",
-      "t": "**다른 사람과 함께 글쓰기.** 한 사용자는 댓글과 실시간 편집 기능이 Word보다 낫다고 합니다."
+      "h": "ad3f25b112b8",
+      "t": "다른 작성자들과의 **실시간 댓글 및 편집**."
     },
     "rev:wordcraft:rep:fb[1].miss": {
-      "h": "6563687a1252",
-      "t": "**레이아웃 마무리하기.** 한 사용자는 문서 서식을 지정하려고 LibreOffice 같은 다른 앱으로 옮기는 일이 잦습니다."
+      "h": "3c56bea8cafe",
+      "t": "문서를 다른 앱으로 옮기지 않고 **최종 레이아웃을 더 세밀하게 제어하기**."
     },
     "rev:wordcraft:rep:fb[1].q[0].text": {
       "h": "c5b81f817644",
@@ -417,12 +417,12 @@
       "t": "Hacker News, 2020"
     },
     "rev:wordcraft:rep:fb[2].love": {
-      "h": "e1bd407c87c7",
-      "t": "**한 사용자는 충돌이 없었다고 전합니다.** WordCraft에 이미 필요한 기능의 90%가 있다고 평가합니다."
+      "h": "7b1c93993776",
+      "t": "**폭넓은 편집 도구.** 안정성에 대한 평가는 엇갈립니다."
     },
     "rev:wordcraft:rep:fb[2].miss": {
-      "h": "dd28b4c7cd6d",
-      "t": "**충돌과 서식 문제가 줄어들었으면 합니다.** 한 사용자는 일부 텍스트를 제목으로 바꿀 때 앱이 충돌했다고 합니다. 또 다른 사용자는 문단 뒤의 간격을 없앨 수 없었다고 합니다."
+      "h": "9225b4815ad5",
+      "t": "**더 안정적인 서식 지정.** 제목을 변경할 때 충돌이 발생하거나 문단 간격 조정에 어려움이 있다는 보고가 있습니다."
     },
     "rev:wordcraft:rep:fb[2].q[0].text": {
       "h": "3c068a6a74db",
@@ -541,12 +541,12 @@
       "t": "무료 Microsoft Word 대안 비교"
     },
     "orig:word:win.alt": {
-      "h": "e34472ba8b5a",
-      "t": "커피에 관한 글에서 맞춤법과 문법을 검사하는 Microsoft Word for Mac"
+      "h": "8d5cb5cf909a",
+      "t": "다크 모드의 Microsoft Word에 커뮤니티 정원 메모와 봄철 작업, 팀, 마감일 표가 표시되어 있습니다."
     },
     "orig:word:slides[0].alt": {
-      "h": "e34472ba8b5a",
-      "t": "커피에 관한 글에서 맞춤법과 문법을 검사하는 Microsoft Word for Mac"
+      "h": "8d5cb5cf909a",
+      "t": "다크 모드의 Microsoft Word에 커뮤니티 정원 메모와 봄철 작업, 팀, 마감일 표가 표시되어 있습니다."
     },
     "orig:word:slides[1].alt": {
       "h": "8543bacd7bde",
@@ -716,10 +716,6 @@
       "h": "40d9ecb51e45",
       "t": "가상의 Winter Light Archive Report가 있는 WordCraft 웹 0.21.0에서 References와 Table of Contents가 문서 상단 제목들로 Automatic Table 1 목차를 만들고, 실행 취소하면 사라져 시작 화면으로 돌아갑니다"
     },
-    "rev:wordcraft:quickTake": {
-      "h": "016a3d1f4058",
-      "t": "혼자 쓰는 초안에는 **WordCraft**를 사용하세요. 웹 에디션을 다시 불러오기 전에 저장하세요. 되돌아갈 버전 기록이 없기 때문입니다."
-    },
     "rev:wordcraft:v.bad[3]": {
       "h": "234b618dbc1b",
       "t": "**페이지 번호는 Word와 다를 수 있습니다.** 긴 테이블이 예산서를 몇 페이지나 늘렸습니다."
@@ -747,6 +743,10 @@
     "rev:wordcraft:story:pictures-and-tables.credit[5]": {
       "h": "cdb4ee2aea69",
       "t": "."
+    },
+    "rev:wordcraft:v.bad[4]": {
+      "h": "14c3e6848c73",
+      "t": "**표를 다른 앱에 붙여넣은 후 확인하세요.** WordCraft에서 잘라낸 세 개의 표 중 하나는 일반 텍스트로 들어갔습니다. NoteCraft에서는 표 주변의 줄도 추가 행으로 포함되었습니다."
     }
   }
 }

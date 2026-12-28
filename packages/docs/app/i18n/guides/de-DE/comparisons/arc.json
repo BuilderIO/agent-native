@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:arc:lead": {
-      "h": "952101b0b324",
-      "t": "**Laut Zen lassen sich angeheftete Arc-Tabs importieren.** Speichern Sie die Linkliste aus Arc, um die übrigen Tabs selbst wieder zu öffnen."
+      "h": "53d6fce2db1e",
+      "t": "**Arc zu verlassen bedeutet zu entscheiden, welche Teile deines Setups du behalten möchtest.** Sichere zuerst deine Links, besonders nicht angeheftete Tabs."
     },
     "alt:arc:quickTake": {
-      "h": "f5545a44f328",
-      "t": "**Zen** für Spaces, angeheftete Tabs und Linkvorschauen. Den Import aus Arc konnten wir nicht prüfen. **Brave** bietet Chrome-Erweiterungen und eine Handy-App. Tabgruppen legen Sie selbst neu an. Lassen Sie **Arc** installiert, bis Sie sich überall wieder anmelden können."
+      "h": "1cd05614805e",
+      "t": "Wähle **Zen** für Spaces, Pins und Link-Vorschauen. Den Import konnten wir nicht verifizieren.\n**Brave** unterstützt Chrome-Erweiterungen und Smartphones, aber du musst Gruppen neu anlegen.\nBleib bei **Arc**, bis du deine Anmeldungen geprüft hast."
     },
     "alt:arc:overview": {
       "h": "a3e0034bd980",
@@ -141,12 +141,12 @@
       "t": "**Zen bietet einen Arc-Importer.** Zen sagt, dass es Arcs Spaces, angeheftete Tabs, Ordner und Tabnamen importiert. Laut Zen können Sie für jeden Space eigene Anmeldungen nutzen und einen Link über der gerade gelesenen Seite öffnen."
     },
     "alt:arc:app:zen.bad": {
-      "h": "62a7bc83ef78",
-      "t": "**Ihre Chrome-Erweiterungen bleiben zurück.** Zen verwendet Firefox-Add-ons und hat keine Handy-App. Zwei öffentliche Widevine-Testvideos wurden in Zen 1.28b auf einem Mac abgespielt. Wir haben Netflix nicht ausprobiert."
+      "h": "dda4e5af842e",
+      "t": "**Ihre Chrome-Erweiterungen bleiben zurück.** Zen verwendet Firefox-Add-ons und hat keine Handy-App."
     },
     "alt:arc:app:zen.slides[0].alt": {
-      "h": "15ca3e86dae9",
-      "t": "Der Bildschirm „Manage Spaces“ von Zen mit einem Personal-Space und einem Work-Space, in denen jeweils unterschiedliche Tabs geöffnet sind"
+      "h": "805319185363",
+      "t": "Zen Spaces zeigt Personal und Work nebeneinander, jeweils mit eigenen Tabs."
     },
     "alt:arc:app:zen.rev.intro": {
       "h": "2c4b17eac71a",
@@ -157,8 +157,8 @@
       "t": "**Prüfe deine angehefteten Tabs, bevor du Arc entfernst.** Zen für Mac bot an, sie zu importieren. Wir konnten die Übertragung nicht mit echten Arc-Bereichen testen."
     },
     "alt:arc:app:zen.rev.good[1]": {
-      "h": "bb8abaa49c42",
-      "t": "**Links landen weiterhin dort, wo sie hingehören.** In Zen 1.28b auf einem Mac wechselte ein Klick auf einen passenden Link auf einer Seite in den von uns gewählten Bereich. Das Öffnen desselben Links aus einer anderen App legte ihn dort im Hintergrund ab."
+      "h": "51823858f33c",
+      "t": "**Senden Sie Links an den richtigen Bereich.** Klicken Sie in Zen auf einen passenden Link, um den Bereich zu wechseln. Ein Link aus einer anderen App öffnet sich im Hintergrund im zugewiesenen Bereich."
     },
     "alt:arc:app:zen.rev.good[2]": {
       "h": "f18999c6c27e",
@@ -173,10 +173,6 @@
       "t": "**Ihre Chrome-Erweiterungen bleiben zurück.** Für viele gibt es eine Firefox-Version, aber nicht für alle. Eine Person, die gewechselt ist und dabei geblieben ist, sagt, dass die Erweiterungen manchmal schlechter sind."
     },
     "alt:arc:app:zen.rev.bad[1]": {
-      "h": "cc092ca14b0e",
-      "t": "**Netflix selbst haben wir in Zen nicht ausprobiert.** Ein geschütztes Testvideo lief in 1.28b auf einem Mac. Laut Zen lief geschütztes Video in 1.27.1b nicht."
-    },
-    "alt:arc:app:zen.rev.bad[2]": {
       "h": "3d515abb0cb3",
       "t": "**Interaktive Websites sahen in Zen für eine Person, die zu Arc zurückkehrte, falsch aus, und Zen verbraucht manchmal für eine andere Person viel Speicher.**"
     },
@@ -217,12 +213,8 @@
       "t": "Räumt Zen alte Tabs wie Arc auf?"
     },
     "alt:arc:app:zen.rev.qa[0].a": {
-      "h": "5379bb348973",
-      "t": "**Nicht von selbst.** Angeheftete und offene Tabs bleiben getrennt, aber die offenen bleiben, bis Sie sie schließen. Unser Archive-idle-tabs-Mod durchsucht ungenutzte Tabs und legt sie ab, sobald Sie zustimmen."
-    },
-    "alt:arc:app:zen.rev.qa[0].sources[0]": {
-      "h": "8d7cdb40a9ed",
-      "t": "Archive idle tabs"
+      "h": "1ee2be3e97ae",
+      "t": "**Nicht von selbst.** Angeheftete und offene Tabs bleiben getrennt, aber die offenen bleiben, bis Sie sie schließen."
     },
     "alt:arc:app:zen.rev.qa[1].q": {
       "h": "c5ff586d1913",
@@ -269,8 +261,8 @@
       "t": "Brave mit fünf Tabs in der linken Seitenleiste. Zu sehen ist das erfundene Magazin Larkhollow Journal mit Fotos von einem See, einem Berggipfel und einem Leuchtturm an der Küste"
     },
     "alt:arc:app:brave.slides[1].alt": {
-      "h": "8d8b2c6a7a82",
-      "t": "Brave mit geöffnetem Shields-Panel über einer lokalen Zeitplanseite, mit aktiviertem Shields, 5 blockierten Trackern, Anzeigen und mehr sowie den aufgeklappten erweiterten Optionen"
+      "h": "14a8395c5b4c",
+      "t": "Brave Shields über Webbs Cosmic Cliffs auf einer NASA-Seite mit vier blockierten Trackern, Anzeigen und weiteren Elementen."
     },
     "alt:arc:app:brave.slides[2].alt": {
       "h": "46833aaba8a3",
@@ -449,12 +441,12 @@
       "t": "vom Hersteller von Arc, zum Importieren von Spaces und Passwörtern"
     },
     "orig:arc:perf.summary": {
-      "h": "80b89a621d60",
-      "t": "**Zen erledigte alle drei Aufgaben schneller als Chrome und Brave.** Der größte Abstand zeigte sich beim Zeichnen von Miniaturen."
+      "h": "84afbc615f21",
+      "t": "**Zen zeichnete Miniaturen schneller als Chrome und Brave.** Das war der größte Unterschied bei drei anspruchsvollen lokalen Seiten unter macOS. Zen öffnete außerdem ein langes Handbuch und sortierte eine große Tabelle schneller."
     },
     "orig:arc:perf.scope": {
-      "h": "57778abae4c2",
-      "t": "Drei Aufgaben, je drei Durchläufe auf einem Mac mini."
+      "h": "566b0b4dc2e0",
+      "t": "Drei anspruchsvolle Seiten, gespeichert auf einem Mac mini, jeweils drei Durchläufe. Diese Noten messen nicht, wie schnell Websites laden."
     },
     "orig:arc:perf.method": {
       "h": "1bd078dc1e7d",
@@ -489,8 +481,8 @@
       "t": "**Wählen Sie zuerst Zen**, wenn Spaces, angeheftete Tabs und Link-Vorschauen der Grund waren, warum Sie Arc verwendet haben.\n\n**Wählen Sie Brave**, wenn Sie auf eine Chrome-Erweiterung angewiesen sind oder denselben Browser auf Ihrem Smartphone verwenden möchten.\n\n**Ziehen Sie Dia in Betracht**, wenn Passwörter und Erweiterungen am wichtigsten sind. Laut The Browser Company importiert Dia beides aus Arc. Wir haben diese Übertragung weder getestet noch zeitlich gemessen."
     },
     "cmp:arc:method": {
-      "h": "6413b9449a6a",
-      "t": "Zuletzt aktualisiert im Dezember 2026. Die Funktionstabelle deckt Arc, Zen und Brave ab. Ihre Antworten stammen von den Websites, der Dokumentation, den Versionshinweisen und dem öffentlichen Code der Hersteller sowie von veröffentlichten Berichten über Arc. Wir haben Brave 1.101.68 am 23. Dezember 2026 selbst für alte Tabs, Linkvorschauen und das Öffnen von Links in einem gewählten Bereich getestet. Wir haben die Glance-Funktion von Zen in Zen 1.27.1b am 23. Dezember 2026 selbst ausprobiert: Shift-Klick öffnete unseren Testlink über der Seite. In Zen 1.28b auf einem Mac haben wir per Skript einen Bereich und eine Regel erstellt, die auf einen Teil einer Webadresse passt. Wir haben geprüft, wo Links geöffnet wurden, ohne die Regel über die Einstellungen einzurichten. Was beim Klick auf einen nicht passenden Link innerhalb einer Seite passiert, konnten wir nicht bestätigen. Am 27. Dezember haben wir außerdem auf einem Mac öffentliche Widevine-Testvideos abgespielt: in Zen 1.28b, einer neueren Version als dem von uns getesteten Build 1.27.1b, und in Brave 1.101.68. Alles zum Schließen von Arc stammt von der Website des Herstellers, gelesen am Tag der Schließung. Arc war bereits geschlossen, sodass wir das Übertragen echter Arc-Bereiche nach Zen nicht ausprobieren konnten. Die Kompatibilitätsnote misst, ob bearbeitete Lesezeichentitel und -ordner Export und Import über 20 Projektlinks hinweg überstanden haben. Lesezeichen und die Synchronisierung zwischen Computern haben wir aus der Funktionstabelle gelassen, weil wir sie in Arc nicht prüfen konnten. Was Zen importiert, stammt aus seinen Versionshinweisen und seinem Quellcode. Die Liste spiegelt wider, was sich einige Arc-Nutzer wünschen, etwa Arc-Bereiche zu übernehmen, sodass diese Bewertungen von denen auf unserer Chrome-Seite abweichen. Die Videoprüfung gilt nur für Mac. Braves Nein zu Arc-Bereichen stammt aus dem Mac-Importcode in Version 1.101.67. Außerdem haben wir die Importfenster in Zen 1.28b und Brave 1.101.68 geöffnet. Zwei Zeilen geben Arc keine Punkte. Wir konnten die Netflix-Wiedergabe nicht verifizieren, und der Import von Bereichen aus Arc gilt nur für Browser, zu denen Sie wechseln."
+      "h": "53b455e7e249",
+      "t": "Zuletzt aktualisiert im Dezember 2026. Die Funktionstabelle umfasst Arc, Zen und Brave. Die Angaben stammen von den Websites der Hersteller, aus der Dokumentation, den Versionshinweisen und öffentlichem Quellcode sowie aus veröffentlichten Berichten über Arc. Brave 1.101.68 haben wir am 23. Dezember 2026 selbst auf alte Tabs, Link-Vorschauen und das Öffnen von Links in einem gewählten Bereich getestet. Zen Glance haben wir am 23. Dezember 2026 selbst in Zen 1.27.1b ausprobiert: Mit Umschalttaste+Klick öffnete sich unser Testlink über der Seite. In Zen 1.28b auf einem Mac haben wir per Skript einen Bereich und eine Regel angelegt, die auf einen Teil einer Webadresse passt. Wir prüften, wo sich Links öffneten, ohne die Regel über die Einstellungen einzurichten. Wir konnten nicht prüfen, was passiert, wenn man auf einer Seite einen nicht passenden Link anklickt. Am 27. Dezember spielten wir außerdem öffentliche Widevine-Testvideos auf einem Mac in Zen 1.28b, einer neueren Version als der von uns getesteten 1.27.1b, sowie in Brave 1.101.68 ab. Alle Angaben zur Einstellung von Arc stammen von der Website des Herstellers, abgerufen am Tag der Schließung. Da Arc bereits geschlossen war, konnten wir keine echten Arc-Bereiche nach Zen übertragen. Die Kompatibilitätsnote misst, ob bearbeitete Lesezeichentitel und Ordner Export und Import bei 20 Projektlinks überstanden haben. Lesezeichen und die Synchronisierung zwischen Computern haben wir aus der Funktionstabelle herausgelassen, weil wir sie in Arc nicht prüfen konnten. Was Zen importiert, stammt aus den Versionshinweisen und dem Quellcode. Die Liste spiegelt wider, was sich manche Arc-Nutzer wünschen, etwa die Übernahme von Arc-Bereichen, weshalb diese Bewertungen von denen auf unserer Chrome-Seite abweichen. Der Videotest gilt nur für Mac. Das Nein bei Brave für Arc-Bereiche stammt aus dem Mac-Importcode in Version 1.101.67. Außerdem haben wir die Importfenster in Zen 1.28b und Brave 1.101.68 geöffnet. In zwei Zeilen erhält Arc keine Punkte: Wir konnten die Wiedergabe geschützter Videos in Arc nicht prüfen, und der Import von Bereichen aus Arc gilt nur für Browser, zu denen man wechselt."
     },
     "cmp:arc:row:a-space-for-each-project.note": {
       "h": "7954db48262c",
@@ -505,16 +497,16 @@
       "t": "Brave: Tabgruppen."
     },
     "cmp:arc:row:peek-at-a-link-without-leaving-the-page.note": {
-      "h": "936e242f632f",
-      "t": "Zen: Die Funktion heißt Glance. In Brave haben wir weder beim Darüberfahren noch im Rechtsklickmenü oder mit Umschalt-Klick eine Vorschau gesehen. Brave kann einen Link jedoch in der geteilten Ansicht neben der Seite öffnen. Option-Klick und mittleren Mausklick haben wir nicht getestet."
+      "h": "27b7e281df52",
+      "t": "Zen nennt seine Link-Vorschau Glance. In Brave können Sie einen Link in der geteilten Ansicht neben der aktuellen Seite öffnen."
     },
     "cmp:arc:row:chrome-extensions.note": {
       "h": "bd31459968d5",
       "t": "Zen: Verwendet Firefox-Add-ons."
     },
     "cmp:arc:row:old-tabs-cleared-away.note": {
-      "h": "744c8f5e2c02",
-      "t": "Zen: Inaktive Tabs archivieren. Wir haben in den Brave-Einstellungen nach „archive“, „close“ und „inactive“ gesucht und keine Option gefunden, die alte Tabs automatisch schließt oder archiviert. Memory Saver gibt den Speicher eines Tabs frei, lässt den Tab aber geöffnet."
+      "h": "caaabd75b708",
+      "t": "Zen lässt alte Tabs geöffnet, bis Sie sie schließen. Wir haben in den Brave-Einstellungen nach „archive“, „close“ und „inactive“ gesucht und keine Option gefunden, die alte Tabs automatisch schließt oder archiviert. Memory Saver gibt den Speicher eines Tabs frei, lässt den Tab aber geöffnet."
     },
     "cmp:arc:row:pinned-tabs-that-stay-put.note": {
       "h": "b2fd40a25209",
@@ -533,8 +525,8 @@
       "t": "Zen: Sie heißen auch Boosts. Brave: mit einer Erweiterung."
     },
     "cmp:arc:row:netflix-and-other-protected-video.note": {
-      "h": "85b5d3b5660e",
-      "t": "Ein geschütztes Testvideo lief in Zen 1.28b und in Brave 1.101.68 auf einem Mac. In Brave musste zuerst Widevine eingeschaltet werden. Netflix selbst haben wir nicht ausprobiert. Laut Zen lief geschütztes Video in 1.27.1b nicht. Arc ließ sich nicht testen: Eine Neuinstallation von Arc 1.178.2 auf einem Mac zeigte nur eine Abschiedsmeldung, ohne Möglichkeit zur Anmeldung."
+      "h": "37c00b9308b5",
+      "t": "Zen und Brave spielten geschützte Testvideos ab. In Brave muss zuerst Widevine aktiviert werden. Bei Arc ist keine Anmeldung mehr möglich."
     },
     "cmp:arc:row:your-arc-spaces-imported.note": {
       "h": "486d4bfa5dbb",
@@ -545,8 +537,8 @@
       "t": "**Die Art, wie mit Tabs umgegangen wurde.**"
     },
     "cmp:arc:fb[0].miss": {
-      "h": "381f383c96dc",
-      "t": "**Eine Person stört sich daran, dass Tabs bei längeren Projekten verschwinden.**"
+      "h": "22694024937b",
+      "t": "**Tabs, die geöffnet bleiben** während eines langen Projekts."
     },
     "cmp:arc:fb[0].q[0].text": {
       "h": "27dca654fec0",
@@ -577,8 +569,8 @@
       "t": "**Es fühlt sich wie Arc an.**"
     },
     "cmp:arc:fb[1].miss": {
-      "h": "b9e7e0fb0d2b",
-      "t": "**Geschwindigkeit und Websites, die richtig aussehen.** Zen nutzt die Firefox-Engine, mit der manche Websites weniger gut zurechtkommen."
+      "h": "8061a317aff7",
+      "t": "**Geringerer Speicherverbrauch.** Die Berichte zur Geschwindigkeit variieren selbst auf leistungsstarken Computern."
     },
     "cmp:arc:fb[1].q[0].text": {
       "h": "ee82122657af",
@@ -629,8 +621,8 @@
       "t": "Hacker News, 2025"
     },
     "cmp:arc:trial.summary": {
-      "h": "80b89a621d60",
-      "t": "**Zen erledigte alle drei Aufgaben schneller als Chrome und Brave.** Der größte Abstand zeigte sich beim Zeichnen von Miniaturen."
+      "h": "84afbc615f21",
+      "t": "**Zen zeichnete Miniaturen schneller als Chrome und Brave.** Das war der größte Unterschied bei drei anspruchsvollen lokalen Seiten unter macOS. Zen öffnete außerdem ein langes Handbuch und sortierte eine große Tabelle schneller."
     },
     "cmp:arc:trial.method": {
       "h": "1bd078dc1e7d",
@@ -805,12 +797,12 @@
       "t": "Mastodon, 2026"
     },
     "alt:arc:app:zen.slides[1].alt": {
-      "h": "b1180a643652",
-      "t": "Zen scrollt in einem Artikel über Straßenbäume nach unten zu einem Temperaturdiagramm und dann zurück nach oben."
+      "h": "0b287a7056cd",
+      "t": "Einen Link in einem Glance-Fenster über einem Yosemite-Reiseführer in Zen öffnen und wieder schließen."
     },
     "alt:arc:app:zen.slides[1].clip.alt": {
-      "h": "b1180a643652",
-      "t": "Zen scrollt in einem Artikel über Straßenbäume nach unten zu einem Temperaturdiagramm und dann zurück nach oben."
+      "h": "0b287a7056cd",
+      "t": "Einen Link in einem Glance-Fenster über einem Yosemite-Reiseführer in Zen öffnen und wieder schließen."
     },
     "cmp:arc:row:netflix-and-other-protected-video.why[0]": {
       "h": "9c4839f2497c",

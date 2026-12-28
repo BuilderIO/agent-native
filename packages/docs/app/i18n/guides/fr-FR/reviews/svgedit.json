@@ -97,8 +97,8 @@
       "t": "Un dessin fictif de camping au format SVG dans SVG-Edit 7.5.0. La grande tente verte est sélectionnée et se déplace vers la droite, en direction du lac, puis revient à sa place."
     },
     "rev:svgedit:perf": {
-      "h": "79c1b093e979",
-      "t": "**Illustrator et VectorCraft ont ouvert une carte détaillée à peu près au même rythme**, avec SVG-Edit en retard d’environ une seconde. Sur un simple logo, vous remarquerez peut-être moins de différence.\n\n**L’enregistrement en SVG semblait rapide dans les trois applications**, avec VectorCraft légèrement en tête."
+      "h": "c9d476e9fc41",
+      "t": "**Illustrator et VectorCraft ont ouvert une carte détaillée à peu près au même rythme**, SVG-Edit étant un peu en retrait. Sur un logo simple, vous remarquerez peut-être moins de différence.\n\n**L'enregistrement en SVG a semblé rapide dans les trois**, avec VectorCraft légèrement en tête."
     },
     "rev:svgedit:method[0][0]": {
       "h": "7f3993414f0b",
@@ -305,8 +305,8 @@
       "t": "Comparer toutes les alternatives gratuites à Illustrator"
     },
     "orig:illustrator:perf.summary": {
-      "h": "5451df834ad6",
-      "t": "Illustrator et VectorCraft ont ouvert notre carte détaillée en environ 3.5 secondes, soit près d’une seconde avant SVG-Edit. Sur un logo simple, la différence sera peut-être moins perceptible.\n\n**L’enregistrement d’un SVG a été rapide dans les trois applications.** VectorCraft a terminé en premier, et même l’application la plus lente a mis moins de 2.5 secondes."
+      "h": "c9d476e9fc41",
+      "t": "**Illustrator et VectorCraft ont ouvert une carte détaillée à peu près au même rythme**, SVG-Edit étant un peu en retrait. Sur un logo simple, vous remarquerez peut-être moins de différence.\n\n**L'enregistrement en SVG a semblé rapide dans les trois**, avec VectorCraft légèrement en tête."
     },
     "orig:illustrator:perf.scope": {
       "h": "e54cb4173b8e",
@@ -431,10 +431,6 @@
     "rev:svgedit:story:limits-and-print.clip.alt": {
       "h": "1b4bbb871f70",
       "t": "La boîte de dialogue d'exportation de SVG-Edit affiche PNG comme type d'image."
-    },
-    "rev:svgedit:quickTake": {
-      "h": "b6d05f454a6b",
-      "t": "Utilisez **SVG-Edit** pour corriger un graphique web dans votre navigateur. Demandez une copie SVG si vous recevez un fichier Illustrator."
     }
   }
 }

@@ -285,12 +285,12 @@
       "t": "應用程式與模組中的 PostHog"
     },
     "rev:posthog:rep:fb[0].love": {
-      "h": "dc100fcf3fb3",
-      "t": "有家公司讓**整個團隊都用上 Amplitude**，從工程師到設計師都是如此。另一位使用者則喜歡它大方的免費方案。"
+      "h": "20023a886500",
+      "t": "**慷慨的免費方案**，以及同時適合工程師與設計師的工具。"
     },
     "rev:posthog:rep:fb[0].miss": {
-      "h": "a007ae32033f",
-      "t": "有人覺得**價格漲幅**很大。另一位使用者發現，即使有符合條件的結果，輸入部分名稱搜尋仍會顯示沒有結果。"
+      "h": "d581222ffb1f",
+      "t": "**更可預期的定價**，以及輸入部分名稱就能找到結果的搜尋功能。"
     },
     "rev:posthog:rep:fb[0].q[0].text": {
       "h": "604cdff3bf02",
@@ -317,12 +317,12 @@
       "t": "Amplitude 社群，2026 年，關於尋找使用者"
     },
     "rev:posthog:rep:fb[1].love": {
-      "h": "7d66d288fc23",
-      "t": "有家新創公司仰賴**免費方案**。另一位使用者平常不喜歡其他產品加入 AI 功能，卻很喜歡 PostHog 的 AI。"
+      "h": "2cb762f7407f",
+      "t": "**免費方案**以及運用 AI 協助分析資料的功能。"
     },
     "rev:posthog:rep:fb[1].miss": {
-      "h": "bde89502ea6d",
-      "t": "有人很難**找到需要的工具**。另一位使用者在自家伺服器上執行 PostHog 遇到問題後，改用 PostHog Cloud。"
+      "h": "12a682b13908",
+      "t": "**更直覺的導覽體驗**，以及在自有伺服器上更輕鬆架設 PostHog 的方式。"
     },
     "rev:posthog:rep:fb[1].q[0].text": {
       "h": "8d3f75dd3325",
@@ -453,8 +453,8 @@
       "t": "兩者都會開啟個別使用者的資料並列出他們的事件。Amplitude 會依工作階段分組，並按時間由新到舊排列。PostHog 也能搜尋和篩選事件。"
     },
     "rev:posthog:perf": {
-      "h": "9a2cd42072f0",
-      "t": "PostHog Cloud 開啟趨勢與留存報表各約需 1.8 秒。Amplitude 各約需 3.3 秒。三步驟漏斗在 Amplitude 花了約 1.5 秒，在 PostHog Cloud 花了約 1.8 秒。"
+      "h": "d1c69d2ea1b9",
+      "t": "PostHog Cloud 開啟每日趨勢與留存報表較快。Amplitude 開啟三步驟漏斗稍快一些。"
     },
     "hl:posthog[0].text": {
       "h": "aeebf4557278",
@@ -511,10 +511,6 @@
     "rev:posthog:story:funnels.clip.alt": {
       "h": "64de09c79a2a",
       "t": "Linux 版 PostHog 顯示一個虛構的註冊漏斗。在 403 位首頁訪客中，有 42 位到達註冊頁，21 位完成註冊。圖表顯示有 361 位訪客在第一步流失。選取該步驟會開啟訪客清單。"
-    },
-    "rev:posthog:quickTake": {
-      "h": "bb34ffd974f2",
-      "t": "依與已知使用者關聯的事件占比估算 **PostHog** Cloud 費用。匿名事件更便宜。"
     }
   }
 }

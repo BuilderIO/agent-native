@@ -105,8 +105,8 @@
       "t": "TextureCraftのベイクモードでグレー表示されたカメラ。左にベイクするマップの一覧があります"
     },
     "rev:texturecraft:perf": {
-      "h": "5af73ca64382",
-      "t": "Painterがプロセッサでベイクを行うMac環境では、**TextureCraftのほうがSubstance 3D Painterより速くプロジェクトを作成し、マップをベイクしました**。テクスチャの書き出しは、Painterが約半分の時間で終えました。\n\nこの速度評価はTextureCraftのMacアプリ（バージョン0.7.4）に対するものです。GetではWeb版の0.7.3が開きますが、そちらの速度評価はまだありません。"
+      "h": "40e07e95b080",
+      "t": "この評価は、Get でインストールされる TextureCraft のウェブ版に対するものです。同じ Mac 上で比較したところ、開発元の Mac アプリよりもはるかに低速でした。負荷の高い作業には開発元の Mac アプリを使用してください。Substance Painter と速度を比較したのはその Mac アプリです。"
     },
     "rev:texturecraft:method[0][0]": {
       "h": "243ac3c9dad7",
@@ -337,8 +337,8 @@
       "t": "ファイルサイズについての報告"
     },
     "rev:texturecraft:rep:fb[0].miss": {
-      "h": "370b2c93eeca",
-      "t": "**起動時の問題とブラシの操作性。** ある Windows ユーザーは、古いバージョン3つを起動できませんでした。別のユーザーは、ペンで硬さを変えずにブラシサイズを変更するのが難しいと述べています。"
+      "h": "852abd80ffe9",
+      "t": "**ペンでのより簡単なブラシ操作。** 初期のWindows版では起動失敗の報告も寄せられました。"
     },
     "rev:texturecraft:rep:fb[0].q[0].text": {
       "h": "6344b8813616",
@@ -441,8 +441,8 @@
       "t": "Substance 3D Painter の画面。色の瓶が並ぶ緑色のペイント機械の左にマテリアル、右にレイヤーが表示されています"
     },
     "orig:substance-3d-painter:perf.summary": {
-      "h": "1ab58ca4dede",
-      "t": "**TextureCraftは、プロジェクトの作成とマップのベイクがSubstance 3D Painterより速い結果でした。** テクスチャの書き出しは、Painterが約半分の時間で終えました。\n\nこの速度評価はTextureCraftのMacアプリ（バージョン0.7.4）に対するものです。GetではWeb版の0.7.3が開きますが、そちらの速度評価はまだありません。"
+      "h": "a4c8104e21fc",
+      "t": "**Mac では、TextureCraft がプロジェクトを作成し、マップをベイクする速さが Substance 3D Painter より早かったです。** Painter はプロセッサーでベイクします。Painter はテクスチャの書き出しの方がはるかに早かったです。\n\nPainter の横にある B は TextureCraft の Mac アプリに対する評価です。Get でインストールされるのはより遅いウェブ版で、Mac アプリとの比較で D 評価でした。"
     },
     "orig:substance-3d-painter:perf.scope": {
       "h": "b03eaf939d88",
@@ -499,10 +499,6 @@
     "rev:texturecraft:story:game-textures.clip.alt": {
       "h": "5ed29f06f67e",
       "t": "TextureCraft では、Budget maps に、レンガ製の花瓶とそのスタンドのテクスチャマップに必要なメモリ量が表示されています。ミップレベルなしで圧縮形式を選択すると、合計が 29.33 MB から 7 MB に下がります。その後、ウィンドウが閉じます。"
-    },
-    "rev:texturecraft:quickTake": {
-      "h": "1e9a4751ec88",
-      "t": "平面のテクスチャに描いた線をモデル上で確かめたいなら、**TextureCraft** で新規に始めるのがおすすめです。"
     }
   }
 }

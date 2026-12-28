@@ -53,8 +53,8 @@
       "t": "O DBeaver Community é um editor SQL gratuito que reúne vários bancos de dados em uma janela. Ele desenha linhas entre as tabelas e mostra as alterações em SQL antes de executá-las. Renomear uma coluna em várias consultas exige cuidado, e os gráficos dos resultados das consultas são um recurso pago."
     },
     "rev:dbeaver:v.intro": {
-      "h": "1b4058f89bd2",
-      "t": "Sua consulta pode ter terminado mesmo que o **DBeaver** pareça congelado. Resultados grandes podem demorar para aparecer."
+      "h": "6ef7124d0d4f",
+      "t": "O **DBeaver Community** permite explorar vários bancos de dados e editar SQL em uma janela de graça. Gráficos dos resultados das suas consultas custam mais."
     },
     "rev:dbeaver:v.good[0]": {
       "h": "07918c6c7162",
@@ -257,8 +257,8 @@
       "t": "**O DataGrip recebe elogios pelas sugestões de SQL.**"
     },
     "rev:dbeaver:rep:fb[0].miss": {
-      "h": "1b79e35003dc",
-      "t": "**Um usuário compara abrir o DataGrip a dar partida em um carro antigo.**"
+      "h": "a7d67afac47c",
+      "t": "**Inicialização mais rápida.** Esperar o DataGrip abrir pode ser frustrante."
     },
     "rev:dbeaver:rep:fb[0].q[0].text": {
       "h": "0040abf4995d",
@@ -277,12 +277,12 @@
       "t": "Hacker News, 2026"
     },
     "rev:dbeaver:rep:fb[1].love": {
-      "h": "a6ad2c77df0f",
-      "t": "**Um usuário elogia o design do TablePlus e a rapidez que ele transmite.**"
+      "h": "809d420b2f33",
+      "t": "**Uma interface bem acabada** e ágil de usar."
     },
     "rev:dbeaver:rep:fb[1].miss": {
-      "h": "d37013cccf48",
-      "t": "**Um usuário acha irritante o limite de abas da versão gratuita.**"
+      "h": "ff3257630646",
+      "t": "**Mais abas abertas** na versão gratuita."
     },
     "rev:dbeaver:rep:fb[1].q[0].text": {
       "h": "65a167ec0b46",
@@ -301,8 +301,8 @@
       "t": "Hacker News, 2023"
     },
     "rev:dbeaver:rep:fb[2].love": {
-      "h": "4d1735fab123",
-      "t": "**Um usuário gosta de poder se conectar a diferentes bancos de dados no DBeaver.**"
+      "h": "5fe75af21cfe",
+      "t": "**Conectar-se a diferentes bancos de dados** em um único app."
     },
     "rev:dbeaver:rep:fb[2].miss": {
       "h": "d35b8c57071e",
@@ -927,10 +927,6 @@
     "rev:dbeaver:st:database-diagram.clip.alt": {
       "h": "cdb50637fefe",
       "t": "O DBeaver Community com um banco de dados de biblioteca de três tabelas expandido à esquerda onde criar um novo diagrama abre um diagrama ER conectando chapters, books e authors com suas colunas e linhas de chave estrangeira, e fechar a guia volta à visualização inicial"
-    },
-    "rev:dbeaver:quickTake": {
-      "h": "919dd00cea1b",
-      "t": "Explore bancos desconhecidos de graça com o **DBeaver** Community. Antes de renomear uma coluna, confira as referências no seu SQL salvo."
     }
   }
 }

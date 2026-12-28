@@ -162,7 +162,7 @@ export const powerpoint: GuideData = {
         id: "print-handouts",
         name: "Print handouts",
         values: ["verified", "partial", "mod", "verified"],
-        note: "DeckCraft prints through a PDF. Choose handouts, then pick your printer in the PDF viewer that opens. Open Slide can’t do this itself. The Print handouts mod adds a page with room for notes, but only in the Agent-Native version. In PowerPoint for Mac, File > Print offers handouts with 2, 3, 4, 6 or 9 slides per page. We saved a three-per-page handout as a PDF, with lines for notes beside each slide. We didn’t print on paper or try the other layouts.",
+        note: "DeckCraft prints through a PDF. Choose handouts, then arrange the slides on each sheet and pick your printer in the PDF viewer that opens. Open Slide can’t do this itself. The Print handouts mod adds a page with room for notes, but only in the Agent-Native version. In PowerPoint for Mac, File > Print offers handouts with 2, 3, 4, 6 or 9 slides per page. We saved a three-per-page handout as a PDF, with lines for notes beside each slide. We didn’t print on paper or try the other layouts.",
         sources: [
           "",
           "https://github.com/storytold/deckcraft/issues/607",
@@ -215,7 +215,7 @@ export const powerpoint: GuideData = {
   feedback: [
     {
       name: "Microsoft PowerPoint",
-      love: "People like PowerPoint for **quick diagrams** and for lining things up. One person in academia calls it “the best tool to prepare research presentations”.",
+      love: "**Quick diagrams** and tools for aligning objects.",
       miss: "People complain about **fiddly controls**, weak slides from Copilot and a web version that falls short.",
       quotes: [
         {
@@ -234,7 +234,7 @@ export const powerpoint: GuideData = {
     },
     {
       name: "DeckCraft",
-      love: "One fan likes **how DeckCraft handles PowerPoint files** on a modest laptop.",
+      love: "**Working with PowerPoint files** on a modest laptop.",
       miss: "People report **trouble at showtime**, from choppy transitions to notes showing up in a shared screen. Most of these come from DeckCraft’s public issue list, where people go when something breaks.",
       quotes: [
         {
@@ -260,7 +260,7 @@ export const powerpoint: GuideData = {
     {
       name: "Open Slide",
       love: "Developers praise **Open Slide’s PDF export** and the idea behind it. The praise we quote comes from its public issue list.",
-      miss: "Two people report **animations lost on the way to PowerPoint**, and another says tables are hard to edit there. These reports come from Open Slide’s public issue list, where people go when something breaks.",
+      miss: "**Editable tables and intact animations** when exporting to PowerPoint. The reports come from Open Slide’s public issue list.",
       quotes: [
         {
           text: "Hello, thanks for this great slide framework.",

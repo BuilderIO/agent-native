@@ -19,8 +19,6 @@ export const squoosh: AppGuide = {
   id: "squoosh",
   name: "Squoosh",
   path: "/apps/reviews/squoosh/",
-  quickTake:
-    "Use **Squoosh** for a single image worth tuning by hand. TinyPNG is easier for a whole folder.",
   title: "Squoosh review: Can it replace TinyPNG in 2027?",
   intro:
     "**How small can you shrink a photo** before fine detail breaks up, without uploading it to someone else’s server? And is tuning each image by hand worth giving up TinyPNG’s batch queue?",
@@ -159,7 +157,7 @@ export const squoosh: AppGuide = {
       blocks: [
         {
           text: [
-            "**At quality 11, the lighthouse photo fell below 50 kB and the edges broke up.** Moving the JPEG slider down from 75 to 11 cut the file from 374 kB to 48.8 kB.",
+            "**Drag the divider across the lighthouse to see the blocky edges.** Lowering MozJPEG quality from 75 to 7 cut this crop from 37.7 kB to 3.4 kB.",
           ],
         },
         {
@@ -360,7 +358,7 @@ export const squoosh: AppGuide = {
   reports: [
     {
       name: "TinyPNG",
-      love: "One user prefers **TinyPNG’s image quality** to Photoshop’s at the same file size.",
+      love: "**Image quality at small file sizes.**",
       quotes: [
         {
           text: "Tinypng consistently creates better looking jpg and ping files than the Photoshop’s exporting algorithm- at the same filesize.",
@@ -378,8 +376,8 @@ export const squoosh: AppGuide = {
     },
     {
       name: "Squoosh",
-      love: "One user likes **the layout for shrinking large pictures**.",
-      miss: "One user says **the number of settings can feel overwhelming**.",
+      love: "**An easy way to shrink large pictures** while comparing the results.",
+      miss: "**Simpler controls.** The number of settings can be overwhelming.",
       quotes: [
         {
           text: "squoosh is quite good if you want to squeeze out the last bit or compare different formats",

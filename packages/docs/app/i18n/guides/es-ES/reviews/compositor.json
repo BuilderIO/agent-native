@@ -57,8 +57,8 @@
       "t": "Compositor es ideal si tiene un Mac reciente, quiere un editor de fotos sencillo y suele compartir las imágenes terminadas. Siga usando Photoshop si intercambia archivos PSD con capas."
     },
     "rev:compositor:v.intro": {
-      "h": "5afb05a95703",
-      "t": "Un titular que aún puedes editar en **Compositor** puede volverse píxeles cuando envías el cartel a Photoshop."
+      "h": "b5ee04383d2a",
+      "t": "**Compositor** es una buena opción para retoques rápidos de fotos en un Mac con Apple silicon. Quédate con Photoshop si un cliente necesita editar el texto en tu PSD."
     },
     "rev:compositor:v.good[0]": {
       "h": "62e667f35c5d",
@@ -88,21 +88,9 @@
       "h": "1c11885b5099",
       "t": "La foto de un lago alpino abierta en Compositor, con la barra de herramientas y el panel Layers a la vista"
     },
-    "rev:compositor:slides[0].alt": {
-      "h": "19bc19607a9e",
-      "t": "Cartel de viaje de Riviera importado en Compositor con cinco capas separadas"
-    },
-    "rev:compositor:slides[0].caption": {
-      "h": "28c782d58d63",
-      "t": "Las cinco capas siguen separadas."
-    },
-    "rev:compositor:slides[1].alt": {
-      "h": "ec5903d2b3a0",
-      "t": "Compositor con el sol desplazado a la izquierda, detrás de la costa de Riviera"
-    },
     "rev:compositor:perf": {
-      "h": "35d5243d7b34",
-      "t": "En el mismo Mac, **Compositor abrió un archivo grande de Photoshop y exportó un PNG a tamaño completo en aproximadamente la mitad del tiempo que tardó PhotoCraft.** También guardó un PSD con capas más rápido, por alrededor de un tercio de segundo."
+      "h": "83e45d2b5490",
+      "t": "En el mismo Mac, **Compositor abrió un archivo grande de Photoshop y exportó un PNG a tamaño completo mucho antes que PhotoCraft.** También guardó un PSD con capas un poco más rápido."
     },
     "rev:compositor:method[0][0]": {
       "h": "3cbe3aa032c0",
@@ -373,12 +361,12 @@
       "t": "Consulta los requisitos de la app"
     },
     "rev:compositor:rep:fb[0].love": {
-      "h": "e4076cf15fc9",
-      "t": "Herramientas para el trabajo profesional. Varias personas valoran Photoshop muy por encima de GIMP. A una le gusta el **relleno generativo** para “cosas rutinarias, como añadir otra fila de ladrillos a una pared”."
+      "h": "9c86e2ec5b35",
+      "t": "**Herramientas profesionales de edición**, incluido Generative Fill para retoques rutinarios."
     },
     "rev:compositor:rep:fb[0].miss": {
-      "h": "7bdcaeb02fb3",
-      "t": "Una **interfaz más sencilla** y un precio más bajo. Una persona describe “Menús dentro de menús dentro de cuadros de diálogo”. Otra está “harta de pagar $90/month por Photoshop, Illustrator y Acrobat”."
+      "h": "cd485ae24534",
+      "t": "**Menús más sencillos y un precio más bajo.**"
     },
     "rev:compositor:rep:fb[0].q[0].text": {
       "h": "291278d3ba50",
@@ -489,16 +477,16 @@
       "t": "**Compositor abrió un PSD grande y guardó un PNG antes que Photoshop** en un Mac. En otra prueba en Mac con un archivo más pequeño, Photoshop fue el más rápido entre él, GIMP y PhotoCraft."
     },
     "orig:photoshop:perf.scope": {
-      "h": "b5b2bf470a5c",
-      "t": "Tres pruebas en Mac y una en Linux, con tres tareas cada una · del 26 al 28 de diciembre de 2026"
+      "h": "7d2abc706ee1",
+      "t": "Dos pruebas en Mac y una en Linux, con tres tareas cada una · 26 a 28 de diciembre de 2026"
     },
     "orig:photoshop:perf.method": {
       "h": "379077ebf2a4",
       "t": "El 26 de diciembre de 2026 ejecutamos Compositor 1.9.5 (compilación 91) como aplicación de Mac y PhotoCraft 0.24.6 para la web en Google Chrome 159.0.8154.113 en el mismo Mac mini (M4, 10 núcleos, 16 GB de memoria, macOS 26.6.2, pantalla de 1920 × 1080). Ambas aplicaciones se ejecutaron sin conexión en sesiones separadas en el mismo Mac, sin alternar. No hemos cronometrado Compositor 2.1.1, la versión usada para algunas comprobaciones de funciones en esta página. Tras practicar, cada aplicación ejecutó tres rondas contadas sobre un PSD RGB sintético sin comprimir de 8192 × 6144 (604 MB) con tres capas rasterizadas opacas de 8 bits, y cuenta el tiempo intermedio de cada tarea. Dejamos la ventana de Carpeta en el mismo estado inicial antes de cada ronda de PhotoCraft. Abrir corrió desde confirmar el archivo en el selector hasta el último redibujado visible del lienzo y un clic en la capa central para confirmar que el editor respondía, incluido el aviso de confirmación de memoria de PhotoCraft. PhotoCraft obtuvo 74,66, justo por debajo del umbral de 75 para la B. En Compositor, un leve rastro del diálogo de apertura seguía desvaneciéndose cuando nuestro temporizador dio la imagen por lista. Su tiempo de apertura puede ser hasta unos 53 ms demasiado corto, y la calificación de PhotoCraft podría entonces ser una B. La exportación a PNG y el guardado de PSD con capas corrieron desde el comando hasta el último cambio de archivo, excluyendo la introducción de la ruta y la comprobación de estabilidad de cinco segundos. Inspeccionamos cada imagen terminada nosotros mismos antes de abrir los tiempos y verificamos cada píxel en el PNG, la vista previa del PSD y las tres capas. Eran capas de imagen simples, así que la prueba no dice nada sobre mantener editables el texto, las máscaras o los efectos. Cronometramos Photoshop en una prueba separada con GIMP y PhotoCraft, que se muestra a continuación."
     },
     "orig:photoshop:perf.limits": {
-      "h": "b4b34fbb932b",
-      "t": "En la prueba con GIMP y PhotoCraft, un script ejecutó las tareas de Photoshop, así que sus tiempos no incluyen menús ni diálogos. Los archivos solo tenían capas de imagen sencillas."
+      "h": "a0ce20177179",
+      "t": "Los archivos de prueba solo tenían capas de imagen sencillas."
     },
     "orig:photoshop:perf.evidence": {
       "h": "807d499e54d6",
@@ -696,9 +684,9 @@
       "h": "131851b927e3",
       "t": "Compositor 1.9.5 para Mac con un póster sintético en capas de degradado de mar y arena, disco solar y capas de texto de titular WORKSHOP donde hacer doble clic en el titular y escribir ATELIER edita la palabra del lienzo mientras el nombre de la capa sigue siendo WORKSHOP, y luego deshacer restaura WORKSHOP"
     },
-    "rev:compositor:quickTake": {
-      "h": "99034c589d6d",
-      "t": "Elige **Compositor** para tus gráficos en Apple silicon. Quédate con Photoshop para clientes que esperan PSD editables."
+    "rev:compositor:slides[0].alt": {
+      "h": "f525db79a677",
+      "t": "El póster de Riviera se abre en Compositor con cinco capas separadas."
     }
   }
 }

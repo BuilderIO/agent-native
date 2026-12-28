@@ -29,8 +29,8 @@
       "t": "**4K 匯出可能失敗且不留下檔案。**我們使用 4K 片段時，FilmCraft 曾停止兩次，一次在匯出結尾，雖然另一次相同設定的匯出成功了。"
     },
     "rev:filmcraft:snag": {
-      "h": "186ce3d260a6",
-      "t": "**我們尚未在 FilmCraft 中手動剪完整部影片**，也沒有測試它在當機後如何復原。"
+      "h": "186c6e1fd5f8",
+      "t": "**進行長時間編輯前請先儲存副本。** 當機復原功能仍未經驗證。"
     },
     "rev:filmcraft:comparison": {
       "h": "5697d03daef4",
@@ -201,8 +201,8 @@
       "t": "不支援"
     },
     "rev:filmcraft:compat.table.row[0].c[1]": {
-      "h": "3b6eb88e3e08",
-      "t": "FilmCraft 無法開啟這些檔案。較新的測試版本有部分支援，但我們還沒試過。"
+      "h": "88451c3c6525",
+      "t": "FilmCraft 無法開啟這些檔案。"
     },
     "rev:filmcraft:compat.table.row[1].c[0]": {
       "h": "13c94cdae329",
@@ -301,8 +301,8 @@
       "t": "FilmCraft 不用外掛程式也能調整鏡頭色彩嗎？"
     },
     "rev:filmcraft:story:color.body": {
-      "h": "c243faab39fa",
-      "t": "**調整畫面時，請留意示波器。** 在 FilmCraft 網頁版編輯器中，移動色溫滑桿會改變山巒的顏色，並讓畫面旁的紅藍曲線同步位移。\n\nMac 螢幕截圖顯示兩個編輯器都有同樣的瀑布圖。FilmCraft 還為陰影、中間調與高光提供獨立色輪。我們還沒有試過這些色輪。\n\n**依賴 OpenFX 外掛的風格需要重建**，因為 FilmCraft 無法載入這類外掛。"
+      "h": "d0c2e8846a18",
+      "t": "**調整畫面時，請留意示波器。** 在 FilmCraft 網頁版編輯器中，移動色溫滑桿會改變山巒的顏色，並讓畫面旁的紅藍曲線同步位移。\n\nMac 螢幕截圖顯示兩個編輯器都有同樣的瀑布圖。FilmCraft 還為陰影、中間調與高光提供獨立色輪。\n\n**依賴 OpenFX 外掛的風格需要重建**，因為 FilmCraft 無法載入這類外掛。"
     },
     "rev:filmcraft:story:color.img[0].alt": {
       "h": "573734d267fc",
@@ -453,8 +453,8 @@
       "t": "FilmCraft 支援的時間軸格式"
     },
     "rev:filmcraft:note:prproj": {
-      "h": "2fcc231896ad",
-      "t": "FilmCraft 無法開啟 Premiere 專案檔。較新的測試版本有部分匯入功能，但我們還沒試過。"
+      "h": "437ca1cc25af",
+      "t": "FilmCraft 無法開啟 Premiere 專案檔。"
     },
     "rev:filmcraft:note:multicam": {
       "h": "a7fc8b54cf85",
@@ -481,8 +481,8 @@
       "t": "Premiere 的 Object Mask 能在單一影格中框出人物。我們沒有檢查追蹤功能。FilmCraft 沒有這項工具。它的 Ultra Key 能移除繪製圖形中的純綠背景，但柔和邊緣會變窄，並帶上一點色偏。"
     },
     "rev:filmcraft:note:steady": {
-      "h": "2002347433a4",
-      "t": "FilmCraft 的防手震只在兩個維度修正。我們尚未在手持拍攝片段上試過。"
+      "h": "a1d0780a9666",
+      "t": "Kdenlive 透過裁切和放大減少了模擬的相機晃動。FilmCraft 的 Warp Stabilizer 則在我們匯出的測試片段中保留了晃動。"
     },
     "rev:filmcraft:note:linux": {
       "h": "896ca3d2e2d1",
@@ -497,8 +497,8 @@
       "t": "Premiere 和 FilmCraft 都能匯入並儲存 SRT 字幕。FilmCraft 也能將文字嵌入有聲音的 MP4 和 MOV 匯出檔中。"
     },
     "rev:filmcraft:note:color": {
-      "h": "5b38bb0e117d",
-      "t": "兩款都有色輪和示波器。我們還沒用 FilmCraft 的色輪調整過鏡頭。"
+      "h": "6ca21e67fc3e",
+      "t": "兩款編輯器都有色輪和示波器。FilmCraft 網頁版編輯器在匯出的影片中保留了色彩調整。"
     },
     "orig:premiere-pro:plans": {
       "h": "f4c5c7565026",
@@ -627,10 +627,6 @@
     "rev:filmcraft:story:color.clip.alt": {
       "h": "fcaa9982435d",
       "t": "FilmCraft 的 Color Grading 工作區正在調整 Dawn.mp4 山景片段的 Basic Correction Temperature (-55.2)，旁邊顯示即時 RGB Parade 示波器。"
-    },
-    "rev:filmcraft:quickTake": {
-      "h": "46930753380c",
-      "t": "如果你需要可編輯字幕，就在 **FilmCraft** 裡從新剪輯開始。Get 安裝的是與 Mac 應用程式分開展示的網頁版。"
     },
     "rev:filmcraft:v.bad[3]": {
       "h": "ec8351968a80",

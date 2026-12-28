@@ -57,8 +57,8 @@
       "t": "NoteCraft 桌面版會將筆記儲存在一般資料夾中。我們嘗試搬移五本 OneNote 筆記本，並檢查圖片、手寫內容和頁面日期的狀況。"
     },
     "rev:notecraft:v.intro": {
-      "h": "bbf3ac08ef80",
-      "t": "錯誤行上的醒目標示可能會改變筆記的含義。使用 **NoteCraft 的獨立匯入工具**後，請檢查筆跡。"
+      "h": "416b308123db",
+      "t": "**NoteCraft** 讓你在電腦的資料夾中擁有自由格式的筆記本。若要與他人共同編輯筆記本，請保留 OneNote。"
     },
     "rev:notecraft:v.good[0]": {
       "h": "140d3c723461",
@@ -357,8 +357,8 @@
       "t": "Homebrew 顯示，在我們檢查的 12 個月中，每個月都有 OneNote for Mac 的新版本。"
     },
     "rev:notecraft:perf": {
-      "h": "29a97bb1ce11",
-      "t": "**NoteCraft 貼上 176,000 字的筆記只花了大約五分之一秒。** OneNote 需要略超過三秒。剪下整篇筆記並復原剪下，在 NoteCraft 中也花了五分之一秒或更短。每項在 OneNote 中都花了大約一秒半。\n\n**NoteCraft 幾乎立刻就開啟了整篇筆記。在 AFFiNE 中，等待時間接近 18 秒。** 日常筆記的差距可能小於這個 176,000 字範例。選擇 HTML 可以在 NoteCraft 中保留表格文字。存檔的筆記是完整的，但純文字匯出遺失了表格中的全部 1,332 字。這裡的匯出時間指的是 HTML。"
+      "h": "29cb35219ebb",
+      "t": "**NoteCraft 開啟整篇筆記的速度遠快於 AFFiNE。** 對於日常筆記，差距可能比這篇 176,000 字的範例小。若要在 NoteCraft 中保留表格文字，請選擇 HTML。儲存的筆記是完整的，但純文字匯出遺失了表格中全部 1,332 字。此處的匯出時間是 HTML 的時間。"
     },
     "rev:notecraft:method[7][0]": {
       "h": "ae8e694cd403",
@@ -381,16 +381,8 @@
       "t": "NoteCraft Desktop 0.0.42 裡開啟著一個虛構的五頁筆記本，在 Search all pages 輸入 Aurora 會在頁面旁開啟結果下拉框，並在五個相符中反白相符的 closing-notes 片段，然後清除搜尋即回到開啟的頁面"
     },
     "rev:notecraft:story:searching-in-notecraft.img[1].alt": {
-      "h": "03f599ab0018",
-      "t": "NoteCraft 0.0.44 搜尋框中輸入了 QUERCUS，顯示 Bench Notebook > General 下唯一匹配的筆記 Bench Scan，片段為 quercus 1 1"
-    },
-    "rev:notecraft:story:searching-in-notecraft.img[1].detail": {
-      "h": "3c8b445822ff",
-      "t": "印刷文字搜尋結果"
-    },
-    "rev:notecraft:quickTake": {
-      "h": "bf5e2c16bdff",
-      "t": "選擇 **NoteCraft** 在桌面資料夾中保存個人筆記。共享筆記本應放在別處。"
+      "h": "304d8eb5e07c",
+      "t": "在 NoteCraft 搜尋框中輸入 QUERCUS，顯示唯一符合的筆記 Bench Scan（位於 Bench Notebook > General 下），摘要內容為 quercus 1 1"
     },
     "rev:notecraft:v.bad[4]": {
       "h": "056e50b9d2f0",

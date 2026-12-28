@@ -57,8 +57,8 @@
       "t": "OpenCode에서는 터미널이나 데스크톱 앱에서 로컬 AI 모델과 호스팅 AI 모델을 전환할 수 있습니다."
     },
     "rev:opencode:v.intro": {
-      "h": "0b4c881ee397",
-      "t": "나중 규칙이 **OpenCode**에서 설정한 권한을 취소할 수 있습니다. 일치하는 규칙 중 마지막 규칙이 이깁니다."
+      "h": "9ae449fb9f26",
+      "t": "**OpenCode**에서는 코딩 작업마다 다른 모델을 선택할 수 있습니다. 코드를 컴퓨터 내에만 유지하고 싶다면 로컬 모델을 설정해야 합니다."
     },
     "rev:opencode:v.good[0]": {
       "h": "6b2956f61b22",
@@ -105,38 +105,34 @@
       "t": "터미널에서 AI 모델을 실행하지 않고 스크립트로 만든 작업 세 가지의 시간을 측정했습니다. 여기에는 파일 40개를 읽고 수정하는 작업도 포함됩니다. 속도 등급에는 각 응답에 추가한 대기 시간이 포함되지 않습니다."
     },
     "rev:opencode:method[2][0]": {
-      "h": "59594645f548",
-      "t": "개발 항목은 지난 12개월 전체(2025년 12월부터 2026년 11월까지) 동안 날짜가 표시된 공개 버전을 출시한 달의 수를 셉니다."
-    },
-    "rev:opencode:method[3][0]": {
       "h": "3932a1e6f862",
       "t": "컴퓨터가 꺼져 있을 때 실행되는 예약 작업은 OpenCode에 0.5점을 줍니다. "
     },
-    "rev:opencode:method[3][1]": {
+    "rev:opencode:method[2][1]": {
       "h": "55c11e24e911",
       "t": "항상 켜져 있는 서버"
     },
-    "rev:opencode:method[3][2]": {
+    "rev:opencode:method[2][2]": {
       "h": "1a56d327ae0b",
       "t": "를 직접 실행해야 하기 때문입니다. OpenCode의 "
     },
-    "rev:opencode:method[3][3]": {
+    "rev:opencode:method[2][3]": {
       "h": "a02ba163f3a0",
       "t": "스케줄러"
     },
-    "rev:opencode:method[3][4]": {
+    "rev:opencode:method[2][4]": {
       "h": "30ded064bcd0",
       "t": "는 해당 컴퓨터에서 작업이 있는지 확인합니다. Anthropic은 Claude Code의 "
     },
-    "rev:opencode:method[3][5]": {
+    "rev:opencode:method[2][5]": {
       "h": "6978d4cc6d37",
       "t": "클라우드 예약 작업"
     },
-    "rev:opencode:method[3][6]": {
+    "rev:opencode:method[2][6]": {
       "h": "cdb4ee2aea69",
       "t": "을 호스팅합니다."
     },
-    "rev:opencode:method[4][0]": {
+    "rev:opencode:method[3][0]": {
       "h": "33670b187384",
       "t": "Anthropic은 Claude Code와 이 리뷰 초안을 작성한 Claude 모델을 만듭니다. OpenAI의 GPT가 이 리뷰를 수정했습니다.\n\nGoogle의 Gemini와 Meta의 Muse는 사용자 의견을 정리하는 데 도움을 줬습니다. OpenAI, Google, Meta는 코딩 도구도 만듭니다."
     },
@@ -679,10 +675,6 @@
     "rev:opencode:story:models.clip.alt": {
       "h": "a0b8cac8d05f",
       "t": "가상의 메모 워크스페이스에서 리더 키로 모델 선택기를 열면 로그아웃 상태의 모델 카탈로그와 선택 항목이 나열되고, Escape를 누르면 선택기가 닫혀 프롬프트로 돌아가는 OpenCode 2.6.7 Linux 터미널"
-    },
-    "rev:opencode:quickTake": {
-      "h": "79085467a85d",
-      "t": "다양한 코딩 작업을 서로 다른 모델에 맡기려면 **OpenCode**를 사용하세요. 직접 컴퓨터에서 실행되는 모델도 포함됩니다."
     }
   }
 }

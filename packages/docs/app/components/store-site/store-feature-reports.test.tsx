@@ -445,8 +445,9 @@ it("keeps two-editor text navigation out of other editor comparisons", async () 
   const { EditorTiming } = await import("./store-editor-timing");
   const view = render(<EditorTiming />);
   for (const [task, vs, zed] of [
-    ["Find a unique match", "272.89 ms", "267.35 ms"],
-    ["Go to line 16,001", "388.65 ms", "412.68 ms"],
+    // oracle-change: Times under a second show whole milliseconds unless two would look tied.
+    ["Find a unique match", "273 ms", "267 ms"],
+    ["Go to line 16,001", "389 ms", "413 ms"],
   ] as const) {
     const chart = within(view.getByRole("group", { name: task }));
     expect(chart.getByText(vs).parentElement).toBe(
@@ -477,7 +478,8 @@ it("pairs each editor with its median save time after the warmup", async () => {
     expect(runs).toHaveLength(11);
     const median = runs.at(5);
     ok(median !== undefined);
-    const time = chart.getByText(Number(median.toFixed(2)) + " ms");
+    // oracle-change: The chart shows whole milliseconds.
+    const time = chart.getByText(Math.round(median) + " ms");
     expect(time.closest("details")).toBeNull();
     expect(time.parentElement).toBe(
       chart.getByText(editors[key]).parentElement,
@@ -519,8 +521,8 @@ it("shows the three-trial M2 edit medians separately from M4 saves", async () =>
     expect(runs).toHaveLength(3);
     const median = runs.at(1);
     ok(median !== undefined);
-    // oracle-change: Lapce’s recorded 60.355 ms rounds to 60.36 ms. Round the CSV median in hundredths.
-    const time = chart.getByText(Math.round(median * 100) / 100 + " ms");
+    // oracle-change: The chart shows whole milliseconds.
+    const time = chart.getByText(Math.round(median) + " ms");
     expect(time.parentElement).toBe(chart.getByText(name).parentElement);
     expect(time.closest("details")).toBeNull();
   }
@@ -532,11 +534,11 @@ it("shows the three-trial M2 edit medians separately from M4 saves", async () =>
   expect(view.getAllByRole("group", { name: /.+/ })).toHaveLength(6);
   expect(
     view.getByRole("group", { name: "Open a 50 MiB text file" }).textContent,
-  ).toContain("416.46 ms");
+  ).toContain("416 ms");
   expect(
     view.getByRole("group", { name: "Insert a character in 50 MiB" })
       .textContent,
-  ).toContain("8.51 ms");
+  ).toContain("9 ms");
   expect(
     view.getByText(/paired screenshots and edit timings/).getAttribute("href"),
   ).toContain("/editors/m2/README.md");
@@ -577,12 +579,20 @@ it("lists the apps in the section menu and marks the one being read", async () =
     ok(target);
     target.getBoundingClientRect = () => new DOMRect(0, tops[id], 0, 0);
   }
-  const menu = view.container.querySelector("[popover]");
+  const menu = view.container.querySelector<HTMLElement>("[popover]");
   ok(menu);
   const links = [...menu.querySelectorAll("a")];
   const current = () =>
     links.find((link) => link.hasAttribute("aria-current"))?.textContent;
   const button = view.getByRole("button", { name: /^Apps/ });
+  // The native popover can paint before the later toggle event.
+  button.getBoundingClientRect = () => new DOMRect(120, 68, 90, 32);
+  fireEvent(
+    menu,
+    Object.assign(new Event("beforetoggle"), { newState: "open" }),
+  );
+  expect(menu.style.top).toBe("113px");
+  expect(menu.style.left).toBe("100px");
   const icons = () =>
     [...button.querySelectorAll<HTMLElement>("[aria-hidden] > span")].map(
       (icon) => icon.style.opacity,
@@ -590,7 +600,7 @@ it("lists the apps in the section menu and marks the one being read", async () =
   const picker = view.getByRole("combobox") as HTMLSelectElement;
   expect(links.map((link) => link.textContent)).toEqual([
     "Excel",
-    "GridCraftA91",
+    "GridCraft91A",
   ]);
   // User feedback starts inside the original's section, which is still the apps.
   fireEvent.scroll(window);
@@ -601,7 +611,7 @@ it("lists the apps in the section menu and marks the one being read", async () =
   expect(picker.value).toBe("option-original");
   tops["option-gridcraft"] = 128;
   fireEvent.scroll(window);
-  expect(current()).toBe("GridCraftA91");
+  expect(current()).toBe("GridCraft91A");
   expect(button.textContent).toBe("Apps: GridCraft");
   expect(icons()).toEqual(["0", "1"]);
   expect(picker.value).toBe("option-gridcraft");
@@ -638,7 +648,7 @@ it("shows an unfinished score in the section menu like any other", async () => {
     />,
   );
   expect(view.container.querySelector("[popover] a")?.textContent).toBe(
-    "KdenliveB84",
+    "Kdenlive84B",
   );
 });
 
@@ -905,10 +915,11 @@ it("keeps launch uncertainty visible and excludes the four warm-ups", async () =
   const { EditorOpen } = await import("./store-editor-open");
   const view = render(<EditorOpen />);
   for (const [editor, interval] of Object.entries({
-    Lapce: "245–299 ms",
-    Zed: "247–304 ms",
-    CodeEdit: "499–570 ms",
-    "VS Code": "1132–1188 ms",
+    // oracle-change: VS Code took over a second, so every app is in seconds, rounded outward.
+    Lapce: "0.24–0.30 s",
+    Zed: "0.24–0.31 s",
+    CodeEdit: "0.49–0.57 s",
+    "VS Code": "1.13–1.19 s",
   })) {
     expect(view.getByText(editor).parentElement).toBe(
       view.getByText(interval).parentElement,
@@ -1088,11 +1099,14 @@ it("keeps performance observations in the page when readers collapse longer char
     name: "Show all 5 tasks",
   });
   const bars = view
-    .getByText("Task 1")
-    .parentElement?.querySelectorAll<HTMLElement>("div[style*='%']");
-  expect(bars?.[0]?.style.width).toBe("100%");
-  expect(bars?.[1]?.style.width).toBe("50%");
-  const last = view.getByText("Task 5").parentElement;
+    .getAllByText("Task 1", { selector: "span" })[0]
+    ?.parentElement?.querySelectorAll<HTMLElement>("span[style*='%']");
+  // oracle-change: A bar is now elapsed time, so the faster app’s is shorter.
+  expect(bars?.[0]?.style.width).toBe("50%");
+  expect(bars?.[1]?.style.width).toBe("100%");
+  const last = view.getAllByText("Task 5", {
+    selector: "span",
+  })[0]?.parentElement;
   expect(last?.hidden).toBe(true);
   fireEvent.click(toggle);
   expect(last?.hidden).toBe(false);
@@ -1132,4 +1146,20 @@ it("gives the 3-app phone feature column room so words like Suggestions stay int
   });
   expect(suggestionsButton.className).toContain("wrap-break-word");
   expect(suggestionsButton.className).not.toContain("[overflow-wrap:anywhere]");
+});
+
+it("shows the app action only while the review navigation is docked", async () => {
+  const { SectionNav } = await import("./store-guide-parts");
+  const view = render(
+    <SectionNav
+      sections={{ interface: true }}
+      action={<button>Get app</button>}
+    />,
+  );
+  const nav = view.getByRole("navigation");
+  for (const top of [380, 64, 100]) {
+    nav.getBoundingClientRect = () => new DOMRect(0, top, 900, 58);
+    fireEvent.scroll(window);
+    expect(Boolean(view.queryByText("Get app"))).toBe(top === 64);
+  }
 });

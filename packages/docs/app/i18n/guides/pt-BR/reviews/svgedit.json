@@ -97,8 +97,8 @@
       "t": "Desenho fictício de um acampamento no SVG-Edit 7.5.0. A barraca verde grande está selecionada e se move para a direita, em direção ao lago, e depois volta ao lugar."
     },
     "rev:svgedit:perf": {
-      "h": "79c1b093e979",
-      "t": "**O Illustrator e o VectorCraft abriram um mapa detalhado em ritmo semelhante**, com o SVG-Edit atrás por cerca de um segundo. Em um logo simples, você pode notar menos diferença.\n\n**Salvar como SVG pareceu rápido nos três**, com o VectorCraft um pouco à frente."
+      "h": "c9d476e9fc41",
+      "t": "**O Illustrator e o VectorCraft abriram um mapa detalhado em ritmo parecido**, com o SVG-Edit um pouco atrás. Em um logotipo simples, você pode notar menos diferença.\n\n**Salvar como SVG pareceu rápido nos três**, com o VectorCraft um pouco à frente."
     },
     "rev:svgedit:method[0][0]": {
       "h": "7f3993414f0b",
@@ -305,8 +305,8 @@
       "t": "Compare todas as alternativas gratuitas ao Illustrator"
     },
     "orig:illustrator:perf.summary": {
-      "h": "5451df834ad6",
-      "t": "O Illustrator e o VectorCraft abriram nosso mapa detalhado em cerca de 3.5 segundos, aproximadamente um segundo antes do SVG-Edit. Em um logotipo simples, talvez você perceba menos diferença.\n\n**Salvar um SVG foi rápido nos três aplicativos.** O VectorCraft terminou primeiro, e até o mais lento levou menos de 2.5 segundos."
+      "h": "c9d476e9fc41",
+      "t": "**O Illustrator e o VectorCraft abriram um mapa detalhado em ritmo parecido**, com o SVG-Edit um pouco atrás. Em um logotipo simples, você pode notar menos diferença.\n\n**Salvar como SVG pareceu rápido nos três**, com o VectorCraft um pouco à frente."
     },
     "orig:illustrator:perf.scope": {
       "h": "e54cb4173b8e",
@@ -431,10 +431,6 @@
     "rev:svgedit:story:limits-and-print.clip.alt": {
       "h": "1b4bbb871f70",
       "t": "A caixa de diálogo de exportação do SVG-Edit mostra PNG como o tipo de imagem."
-    },
-    "rev:svgedit:quickTake": {
-      "h": "b6d05f454a6b",
-      "t": "Use o **SVG-Edit** para corrigir um gráfico web no navegador. Peça uma cópia em SVG se receber um arquivo do Illustrator."
     }
   }
 }

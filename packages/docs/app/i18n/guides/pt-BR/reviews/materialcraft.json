@@ -81,8 +81,8 @@
       "t": "Blocos conectados e um azulejo verde esmaltado em um cubo arredondado no MaterialCraft para Mac"
     },
     "rev:materialcraft:perf": {
-      "h": "6e0eea62d497",
-      "t": "**No Mac, o Material Maker foi o que abriu o grafo e mostrou uma mudança mais rápido.** O Designer salvou os três mapas em menos de um segundo, enquanto o MaterialCraft levou cerca de dois e o Material Maker cerca de onze.\n\nA nota de velocidade é do app MaterialCraft 0.5.0 para Mac. O Get abre a versão web, que levou cerca de 2 a 8 vezes mais tempo nas mesmas tarefas."
+      "h": "2aaf0c35fe09",
+      "t": "Esta nota é da versão web do MaterialCraft, que é a que o Get instala. O aplicativo para Mac da desenvolvedora abriu, alterou e exportou o grafo mais rápido, mas também recebeu nota D."
     },
     "rev:materialcraft:method[0][0]": {
       "h": "1692883ed0a6",
@@ -301,8 +301,8 @@
       "t": "Explore os mods"
     },
     "rev:materialcraft:rep:fb[0].miss": {
-      "h": "f08b71928f0b",
-      "t": "Um usuário relatou que **alguns padrões de ruído falham em tamanhos maiores**."
+      "h": "0a4bb2f69677",
+      "t": "**Padrões de ruído que funcionam bem em tamanhos maiores.**"
     },
     "rev:materialcraft:rep:fb[0].q[0].text": {
       "h": "b2b0894225b4",
@@ -385,8 +385,8 @@
       "t": "Um material de pedra no Substance 3D Designer, mostrado como blocos conectados, em um cilindro e como imagem plana"
     },
     "orig:substance-3d-designer:perf.summary": {
-      "h": "6e0eea62d497",
-      "t": "**No Mac, o Material Maker foi o que abriu o grafo e mostrou uma mudança mais rápido.** O Designer salvou os três mapas em menos de um segundo, enquanto o MaterialCraft levou cerca de dois e o Material Maker cerca de onze.\n\nA nota de velocidade é do app MaterialCraft 0.5.0 para Mac. O Get abre a versão web, que levou cerca de 2 a 8 vezes mais tempo nas mesmas tarefas."
+      "h": "e475e3e16be5",
+      "t": "**No Mac, o Material Maker abriu o grafo e mostrou uma mudança no menor tempo.** O Designer salvou os três mapas no menor tempo, à frente do MaterialCraft, com o Material Maker bem atrás.\n\nA nota D ao lado do Designer é do aplicativo para Mac do MaterialCraft. O Get instala a edição web, mais lenta, que também recebeu nota D contra o Material Maker."
     },
     "orig:substance-3d-designer:perf.scope": {
       "h": "954b97b45b2a",
@@ -427,10 +427,6 @@
     "rev:materialcraft:story:check-the-finish.clip.alt": {
       "h": "6362c5e6a3e8",
       "t": "O grafo de exemplo Atomic e a prévia 3D de Rounded cube no MaterialCraft. Definir Base Color como cobre e elevar Metalness para 1 transforma o cubo branco em cobre metálico brilhante com relevo pontilhado, a visualização 3D se inclina para captar os reflexos nos cantos e, em seguida, as configurações retornam ao acabamento branco."
-    },
-    "rev:materialcraft:quickTake": {
-      "h": "4d02b8374ea5",
-      "t": "Compartilhe um projeto do **MaterialCraft** no navegador sem conta. Teste padrões detalhados cedo porque texturas finas podem causar erros."
     }
   }
 }

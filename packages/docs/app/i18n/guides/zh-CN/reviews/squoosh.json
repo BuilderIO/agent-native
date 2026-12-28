@@ -85,16 +85,16 @@
       "t": "**使用某些编码器处理大文件需要耐心。**我们的测试中，OxiPNG 处理一张超大照片时卡住了；一位 Android 用户也报告称，切换到 AVIF 时遇到了内存错误。"
     },
     "rev:squoosh:slides[0].alt": {
-      "h": "b3ad3d67bcf1",
-      "t": "在 Squoosh 中打开一张虚构的 harbor-photo.png 图片。启用 Resize 并将 Width 从 640 改为 320 后，Height 会更新为 240，输出文件也会从 3.83 kB 缩小到 1.91 kB；随后关闭 Resize，恢复原始设置。"
+      "h": "0bc30fa99214",
+      "t": "将灯塔照片的宽度从 640 像素调整为 320 像素，会使 JPEG 从约 21 kB 降到 8 kB。"
     },
     "rev:squoosh:slides[0].clip.alt": {
-      "h": "b3ad3d67bcf1",
-      "t": "在 Squoosh 中打开一张虚构的 harbor-photo.png 图片。启用 Resize 并将 Width 从 640 改为 320 后，Height 会更新为 240，输出文件也会从 3.83 kB 缩小到 1.91 kB；随后关闭 Resize，恢复原始设置。"
+      "h": "0bc30fa99214",
+      "t": "将灯塔照片的宽度从 640 像素调整为 320 像素，会使 JPEG 从约 21 kB 降到 8 kB。"
     },
     "rev:squoosh:perf": {
       "h": "dc54f3a4a082",
-      "t": "**Squoosh 压缩 JPEG 的速度远快于 TinyPNG**，而 TinyPNG 处理 PNG 稍快一些。MAZANOKE 完成全部三项任务的速度最快，但生成的 JPEG 体积最大。TinyPNG 生成的体积最小。质量设置有所不同。"
+      "t": "**Squoosh 压缩 JPEG 的速度远快于 TinyPNG**，而 TinyPNG 处理 PNG 略快。MAZANOKE 在三项任务中都最快，但生成的 JPEG 最大。TinyPNG 生成的最小。两者的画质设置不同。"
     },
     "rev:squoosh:method[0][0]": {
       "h": "40542c7c911c",
@@ -161,16 +161,16 @@
       "t": "JPEG 能压到多小，才会开始显得块状发糊？"
     },
     "rev:squoosh:story:quality.b[0].t[0]": {
-      "h": "78e74bcb1411",
-      "t": "**质量设为 11 时，灯塔照片已经低于 50 kB，边缘也碎掉了。**把 JPEG 滑杆从 75 拉到 11，文件从 374 kB 降到了 48.8 kB。"
+      "h": "ec399a7a9a81",
+      "t": "**拖动灯塔上的分隔线即可看到块状边缘。** 将 MozJPEG 质量从 75 降到 7，使这张裁剪图从 37.7 kB 降到了 3.4 kB。"
     },
     "rev:squoosh:story:quality.b[1].t[0]": {
       "h": "14d5e56ef0d3",
       "t": "TinyPNG 会自动选择设置。Squoosh 会在您移动滑块时更新分屏预览，方便您判断缩小文件是否值得牺牲细节。"
     },
     "rev:squoosh:story:quality.clip.alt": {
-      "h": "7f7d66b9c43e",
-      "t": "在 Squoosh 中降低 JPEG 质量会使文件变小，并让天空呈现色块。"
+      "h": "34f23fcad5f0",
+      "t": "将 MozJPEG 质量从 75 降到 7，可把一张 95 kB 的 Heceta Head 裁剪图从 37.7 kB 压缩到 3.4 kB。拖动分隔线可看到块状边缘。"
     },
     "rev:squoosh:story:transparent.heading": {
       "h": "ab6ceea70df9",
@@ -293,8 +293,8 @@
       "t": "Squoosh 网页编辑器"
     },
     "rev:squoosh:rep:fb[0].love": {
-      "h": "661e17686d51",
-      "t": "一位用户更喜欢 **TinyPNG 的图像质量**，认为在文件大小相同的情况下，它比 Photoshop 更好。"
+      "h": "ab76360fb3b2",
+      "t": "**在小文件体积下依然保持画质。**"
     },
     "rev:squoosh:rep:fb[0].q[0].text": {
       "h": "7ab6283c6aea",
@@ -313,12 +313,12 @@
       "t": "Hacker News，2024"
     },
     "rev:squoosh:rep:fb[1].love": {
-      "h": "25aecceea649",
-      "t": "一位用户喜欢**缩小大图片的布局设计**。"
+      "h": "ea144a4299f7",
+      "t": "在对比效果的同时，**轻松压缩大尺寸图片**。"
     },
     "rev:squoosh:rep:fb[1].miss": {
-      "h": "05ad9057d936",
-      "t": "一位用户表示，**设置选项太多，容易让人不知所措**。"
+      "h": "51f86ad66380",
+      "t": "**更简洁的控件。** 过多的设置项容易让人无从下手。"
     },
     "rev:squoosh:rep:fb[1].q[0].text": {
       "h": "dfd90e783304",
@@ -361,8 +361,8 @@
       "t": "比较免费的 TinyPNG 替代方案"
     },
     "orig:tinypng:perf.summary": {
-      "h": "c6c99b37130e",
-      "t": "**处理大型 WebP 时，MAZANOKE 最先完成。** 处理 PNG 时，Squoosh 的 Browser PNG 用时约两秒，而 MAZANOKE 用时 1 分 45 秒。\n\nSquoosh 会保留每个像素，而 MAZANOKE 会减少颜色数量，将文件压缩到原来的三分之一大小。如果 OxiPNG 卡住了（我们测试时就是如此），可以试试 Browser PNG。\n\nPNG 导出速度慢，拉低了 MAZANOKE 的评分。我们没有计时 TinyPNG 的在线服务。"
+      "h": "dc54f3a4a082",
+      "t": "**Squoosh 压缩 JPEG 的速度远快于 TinyPNG**，而 TinyPNG 处理 PNG 略快。MAZANOKE 在三项任务中都最快，但生成的 JPEG 最大。TinyPNG 生成的最小。两者的画质设置不同。"
     },
     "orig:tinypng:perf.scope": {
       "h": "694dea681fb9",
@@ -593,16 +593,12 @@
       "t": "CC0 1.0"
     },
     "rev:squoosh:story:transparent.clip.alt": {
-      "h": "10e8e149bb84",
-      "t": "Squoosh 里有一个透明六角形标志，左边是原图，右边 MozJPEG 把透明背景压成黑色，然后切换到无损 WebP 恢复透明背景并减小文件大小，再切回 MozJPEG 回到起点"
+      "h": "d2b835b69998",
+      "t": "MozJPEG 会把花朵的透明背景变成黑色（17.6 kB）。WebP 能在 20.2 kB（无损为 133 kB）下保持透明。"
     },
     "rev:squoosh:story:formats-and-limits.clip.alt": {
       "h": "ef26d0b3880a",
       "t": "Squoosh 将照片压缩至 191 kB，控制在 200 kB 限制之内。"
-    },
-    "rev:squoosh:quickTake": {
-      "h": "60506a41c3f6",
-      "t": "值得亲手调整的单张图片请用 **Squoosh**。处理整个文件夹时 TinyPNG 更容易。"
     }
   }
 }

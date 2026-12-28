@@ -1,7 +1,7 @@
 import type { Trial } from "../store-fieldwork";
 
 const summary =
-  "PostHog Cloud opened the trend and retention reports in about 1.8 seconds each. Amplitude took about 3.3 seconds for each. The three-step funnel took about 1.5 seconds in Amplitude and 1.8 seconds in PostHog Cloud.";
+  "PostHog Cloud opened the daily trend and the retention report sooner. Amplitude opened the three-step funnel a little sooner.";
 
 export const cloudPerformance = {
   summary,

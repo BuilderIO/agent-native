@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:after-effects:lead": {
-      "h": "2082479d0222",
-      "t": "**先測試一段短片匯出。** EffectCraft 0.26.0 在 Mac 的 Chrome 中匯出了一段 12 秒的 1080p MP4。先前三次嘗試都失敗了。"
+      "h": "d26abc3d6693",
+      "t": "**每週更新的圖表可以重複使用相同的動畫。**但客製化特效鏡頭則需要對每個圖層有更精細的控制。"
     },
     "alt:after-effects:quickTake": {
-      "h": "18a9ee04a175",
-      "t": "**EffectCraft** 無截止壓力，適合從命令列做自己頻道標題。**HyperFrames** 用新文字重做一個範本。**Adobe After Effects** 留給客戶 .aep 和外掛。"
+      "h": "69a5cf6e3b85",
+      "t": "需要可重複使用的範本就選 **HyperFrames**。\n想透過指令列匯出片頭字幕可用 **EffectCraft**。\n處理客戶的 .aep 檔案與外掛時請保留 **After Effects**。"
     },
     "alt:after-effects:overview": {
       "h": "780c082899bc",
@@ -413,8 +413,8 @@
       "t": "HyperFrames 示範如何用程式碼，讓漸層透過字母形狀顯現。我們無法確認它是否能用另一個影片軌道作為遮罩。"
     },
     "cmp:after-effects:row:mp4.note": {
-      "h": "272ee4bb9cef",
-      "t": "EffectCraft 0.26.0 在 Mac 的 Chrome 中匯出了一段 12 秒的 1080p MP4。先前三次嘗試都失敗了。HyperFrames 可以透過命令列製作 MP4。在我們先前的測試中，它的 Mac 編輯器找不到也無法下載 Chrome。"
+      "h": "720ff06714d6",
+      "t": "建議先測試短片匯出。EffectCraft 0.26.0 在 Mac 的 Chrome 上成功匯出了一段 12 秒的 1080p MP4，但前三次嘗試都失敗了。HyperFrames 可透過指令列產生 MP4，不過在我們先前的測試中，它的 Mac 編輯器找不到也無法下載 Chrome。"
     },
     "cmp:after-effects:row:nesting.note": {
       "h": "202d2ab3d83f",
@@ -441,12 +441,12 @@
       "t": "兩款免費應用程式都無法執行這些外掛。請在 After Effects 中輸出鏡頭，再匯入為影片素材。"
     },
     "cmp:after-effects:fb[0].love": {
-      "h": "25e64c6ae674",
-      "t": "**動態圖形方面，沒有其他應用程式比得上。** 有兩人表示，沒有其他應用程式能接近它的水準。另一人則認為，它的外掛、教學和範本實用得讓人無法忽視。"
+      "h": "577d98537410",
+      "t": "由豐富外掛與教學資源支撐的**動態圖形製作**。"
     },
     "cmp:after-effects:fb[0].miss": {
-      "h": "02cc2500ada0",
-      "t": "**速度更快。** 有人形容它「慢得不得了」，並表示新電腦似乎也沒快多少。"
+      "h": "eacf2b7167a1",
+      "t": "**更快的執行效能**，即便在較新的硬體上也很有感。"
     },
     "cmp:after-effects:fb[0].q[0].text": {
       "h": "bcf349713433",
@@ -473,8 +473,8 @@
       "t": "Hacker News，2021 年"
     },
     "cmp:after-effects:fb[1].miss": {
-      "h": "4f23b3a6ebad",
-      "t": "**一位評測者的 wiggle 運算式讓圖層出錯。** EffectCraft 指出了問題，他們改用一般數學運算式重寫。"
+      "h": "a26e81c28690",
+      "t": "**更可靠的運算式支援**，包含 wiggle 抖動效果。"
     },
     "cmp:after-effects:fb[1].q[0].text": {
       "h": "c4a16d672246",
@@ -485,8 +485,8 @@
       "t": "GitHub，2026"
     },
     "cmp:after-effects:fb[2].love": {
-      "h": "d5cb372f0d3b",
-      "t": "**實用的初稿。** 有人表示，第一個版本讓他覺得這項工作做得到，雖然之後仍需要大量打磨。"
+      "h": "a52075d7b4f9",
+      "t": "**實用的初稿**，讓剪輯師有良好的起點。"
     },
     "cmp:after-effects:fb[2].q[0].text": {
       "h": "a9f0580528c3",
@@ -581,8 +581,8 @@
       "t": "**三者都能製作動態標題。** 差異出現在特效鏡頭：HyperFrames 沒有綠幕去背工具，也沒有通用的動態追蹤器。\n\nEffectCraft 列出的工具大多和 After Effects 相同，但無法載入舊專案可能用到的外掛或 .ffx 預設。"
     },
     "cmp:after-effects:fb[1].love": {
-      "h": "1e812181e71b",
-      "t": "**讓舊款 Mac 重新派上用場。** 有位使用者的 macOS 無法執行新版 After Effects，並稱 EffectCraft 帶來了重大改變。"
+      "h": "3b88776170e9",
+      "t": "**支援無法執行新版 After Effects 的舊款 Mac。**"
     },
     "cmp:after-effects:fb[1].q[1].text": {
       "h": "753e499bff06",
@@ -593,8 +593,8 @@
       "t": "Hashnode，2026"
     },
     "orig:after-effects:perf.summary": {
-      "h": "96d503c6ebb0",
-      "t": "**請預期 EffectCraft 的渲染會慢得多。** 渲染花費的時間約為 After Effects 的十倍，至於建立預覽和逐步檢視預覽，兩者的差距就比較接近。\n\n這些計時只用了一個純形狀動畫，因此含有影片、文字或特效的專案表現可能會有所不同。"
+      "h": "9f9d8c842afe",
+      "t": "**預期 EffectCraft 的算繪會慢得多。** 算繪方面 After Effects 遙遙領先，而建立預覽和逐步瀏覽的速度則較為接近。\n\n這些計時使用的是純形狀動畫，因此包含影片、文字或特效的專案表現可能不同。"
     },
     "orig:after-effects:perf.scope": {
       "h": "b8e3637e53ec",
@@ -613,16 +613,16 @@
       "t": "我們如何計時，以及每一次執行"
     },
     "cmp:after-effects:fb[2].miss": {
-      "h": "7102132bf46e",
-      "t": "**時間軸編輯更快。** Linux 上有一人發現它痛得要命地慢，不過對小編輯還是很有用。"
+      "h": "e5f509d63bff",
+      "t": "在 Linux 上提供**更快的時間軸剪輯體驗**。"
     },
     "cmp:after-effects:trial.metric": {
       "h": "e624ef9f0d57",
       "t": "Mac 上的 After Effects 和 EffectCraft"
     },
     "cmp:after-effects:trial.summary": {
-      "h": "96d503c6ebb0",
-      "t": "**請預期 EffectCraft 的渲染會慢得多。** 渲染花費的時間約為 After Effects 的十倍，至於建立預覽和逐步檢視預覽，兩者的差距就比較接近。\n\n這些計時只用了一個純形狀動畫，因此含有影片、文字或特效的專案表現可能會有所不同。"
+      "h": "9f9d8c842afe",
+      "t": "**預期 EffectCraft 的算繪會慢得多。** 算繪方面 After Effects 遙遙領先，而建立預覽和逐步瀏覽的速度則較為接近。\n\n這些計時使用的是純形狀動畫，因此包含影片、文字或特效的專案表現可能不同。"
     },
     "cmp:after-effects:trial.method": {
       "h": "f88456ae385d",
@@ -649,20 +649,20 @@
       "t": "每項工作三輪的中位數 · Mac · 2026年12月27日"
     },
     "cmp:after-effects:add[0].summary": {
-      "h": "15ec06cd865e",
-      "t": "**在 Mac 上，HyperFrames 算繪這些影片的速度約為 EffectCraft 網頁版的兩到五倍。**HyperFrames 花了 5.5 到 19 秒，EffectCraft 花了 16 到 92 秒。"
+      "h": "eeaa957b11b3",
+      "t": "**在 Mac 上，HyperFrames 算繪這些影片的速度遠快於 EffectCraft 網頁版。**"
     },
     "cmp:after-effects:add[0].method": {
       "h": "3cf9a4ada665",
       "t": "我們為兩款應用程式建立了相同的三個 12 秒無聲場景：大量移動的彩色矩形、三個淡入的標題，以及兩張圖片加一段影片素材。每款應用程式都在同一台配備 M4 晶片、16 GB 記憶體、執行 macOS 27.2 的 Mac 上，儲存了 1920 × 1080、每秒 25 格、共 300 格的 ProRes 422 HQ 影片。我們使用 HyperFrames 命令列工具 0.10.42，以及在 Chrome 159.0.8154.113 中執行的 EffectCraft 網頁版 0.26.0。EffectCraft 從按下 Render 開始計時，HyperFrames 從算繪指令啟動開始計時，兩者都在影片檔寫完時結束。我們交替決定先執行哪款應用程式，第一輪從 EffectCraft 開始。這些評等只涵蓋算繪，不包括預覽或剪輯。EffectCraft 相對 After Effects 的評等來自另一項測試。在配備 NVIDIA L4 顯示卡的 Linux 上算繪其他場景時，EffectCraft 較快。"
     },
     "alt:after-effects:app:effectcraft.slides[3].alt": {
-      "h": "95daf58e058b",
-      "t": "EffectCraft 時間軸下方的圖表檢視，曲線上有速度控制點。"
+      "h": "7f7cc23d213d",
+      "t": "在 EffectCraft 的圖表檢視中編輯曲線。"
     },
     "alt:after-effects:app:effectcraft.slides[3].clip.alt": {
-      "h": "95daf58e058b",
-      "t": "EffectCraft 時間軸下方的圖表檢視，曲線上有速度控制點。"
+      "h": "7f7cc23d213d",
+      "t": "在 EffectCraft 的圖表檢視中編輯曲線。"
     },
     "orig:after-effects:ch[0].fit": {
       "h": "8932a3f505ba",

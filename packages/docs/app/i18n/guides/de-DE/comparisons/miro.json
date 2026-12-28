@@ -5,8 +5,8 @@
       "t": "**Unser Gast öffnete einen Excalidraw-Link erneut und sah die neueste Zeichnung.** Ein Mermaid-Live-Editor-Link gibt jedem Besucher eine Kopie."
     },
     "alt:miro:quickTake": {
-      "h": "aab7d014206e",
-      "t": "Wähle **Miro** für moderierte Workshops mit Timer, Abstimmungen und vielen Gästen. Skizziere live in kleinen Gruppen mit **Excalidraw**. Halte Diagramme als Text neben Code in **Mermaid Live Editor**."
+      "h": "8ad3aed84738",
+      "t": "Wähle **Miro** für moderierte Workshops mit Timern, Abstimmungen und vielen Gästen.\nSkizziere in kleinen Gruppen live mit **Excalidraw**.\nPflege Diagramme als Text direkt neben dem Code im **Mermaid Live Editor**."
     },
     "alt:miro:overview": {
       "h": "30c07e14be13",
@@ -517,8 +517,8 @@
       "t": "**Ein Ort für alles.** Teams nutzen Miro für Diagramme, Retrospektiven und das Teilen früher Ideen. Menschen sagen, es helfe allen, teilzunehmen."
     },
     "cmp:miro:fb[0].miss": {
-      "h": "5e3791cf3fdc",
-      "t": "**Dinge auf einem großen Board wiederzufinden kann schwer sein.** Eine Person mochte die Preise nicht, eine wartete 15 Sekunden auf ein leeres Board, und zwei fanden, Miro habe zu viele Funktionen."
+      "h": "f648a87b40c0",
+      "t": "**Inhalte auf großen Boards wiederfinden.** Auch Kosten, Ladezeiten und die Anzahl der Werkzeuge werden kritisiert."
     },
     "cmp:miro:fb[0].q[0].text": {
       "h": "1453930b6b09",
@@ -549,8 +549,8 @@
       "t": "**Geschwindigkeit und Ruhe.** Menschen öffnen es, skizzieren die Idee und teilen sie, ohne jemanden zur Anmeldung zu bitten."
     },
     "cmp:miro:fb[1].miss": {
-      "h": "b56f54c7131a",
-      "t": "**Eine Person möchte ein polierteres Aussehen für Kunden.** Andere möchten einen leichteren Weg, ihre Zeichnungen zu organisieren, fetten Text und besser benimmende Pfeile."
+      "h": "a60beda212ca",
+      "t": "**Mehr Feinschliff für Kundenprojekte** sowie einfachere Möglichkeiten, Zeichnungen zu organisieren, Text zu gestalten und Pfeile zu führen."
     },
     "cmp:miro:fb[1].q[0].text": {
       "h": "f9f1c28a823a",
@@ -701,8 +701,8 @@
       "t": "Wie wir beide Apps und jede Runde gemessen haben"
     },
     "orig:miro:perf.summary": {
-      "h": "5da9774b1098",
-      "t": "**Excalidraw öffnete ein volles Board fast sofort wieder. Miro brauchte knapp über drei Sekunden.** Excalidraw kopierte Notizen und fügte Fotos ebenfalls schneller ein. Löschen, Exportieren und Zoomen dauerten in beiden Apps deutlich unter einer Sekunde. Bei kleineren Boards ist der Unterschied möglicherweise schwerer zu bemerken."
+      "h": "dd204a9c0306",
+      "t": "**Excalidraw hat eine volle Tafel deutlich schneller wieder geöffnet als Miro.** Außerdem hat es Notizen schneller kopiert und Fotos schneller hinzugefügt. Löschen, Exportieren und Zoomen fühlten sich in beiden Apps schnell an. Bei kleineren Tafeln fällt der Unterschied vielleicht schwerer auf."
     },
     "orig:miro:perf.scope": {
       "h": "42358f5072fb",
@@ -721,8 +721,8 @@
       "t": "Medianzeiten für drei Aufgaben auf einem Board mit 1.600 Haftnotizen, drei Durchgänge pro Anwendung · 27. Dezember 2026"
     },
     "cmp:miro:trial.summary": {
-      "h": "5da9774b1098",
-      "t": "**Excalidraw öffnete ein volles Board fast sofort wieder. Miro brauchte knapp über drei Sekunden.** Excalidraw kopierte Notizen und fügte Fotos ebenfalls schneller ein. Löschen, Exportieren und Zoomen dauerten in beiden Apps deutlich unter einer Sekunde. Bei kleineren Boards ist der Unterschied möglicherweise schwerer zu bemerken."
+      "h": "dd204a9c0306",
+      "t": "**Excalidraw hat eine volle Tafel deutlich schneller wieder geöffnet als Miro.** Außerdem hat es Notizen schneller kopiert und Fotos schneller hinzugefügt. Löschen, Exportieren und Zoomen fühlten sich in beiden Apps schnell an. Bei kleineren Tafeln fällt der Unterschied vielleicht schwerer auf."
     },
     "cmp:miro:trial.method": {
       "h": "68b836a64b83",

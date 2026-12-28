@@ -409,8 +409,8 @@
       "t": "Die in Graphviz Online enthaltene Zeichen-Engine"
     },
     "rev:graphviz:rep:fb[0].love": {
-      "h": "298bd96656fa",
-      "t": "**Kontrolle und Feinschliff.** Ein Nutzer bezeichnet es als sein Lieblingswerkzeug, um Diagramme von Hand anzuordnen. Ein anderer vermisst es, seit er den Mac nicht mehr nutzt."
+      "h": "69870d204703",
+      "t": "**Feine Kontrolle** beim manuellen Anordnen von Diagrammen."
     },
     "rev:graphviz:rep:fb[0].miss": {
       "h": "e02f3df4b51b",
@@ -453,8 +453,8 @@
       "t": "**Schnelle Antworten.** Fügen Sie eine Liste ein und sehen Sie das Diagramm, ohne sich Gedanken über die Platzierung der Elemente zu machen."
     },
     "rev:graphviz:rep:fb[1].miss": {
-      "h": "8dc5fde29d3d",
-      "t": "**Unterstützung für große Diagramme.** Eine Person berichtete 2022, dass ein großes Diagramm im Webeditor nicht funktionierte."
+      "h": "dfb4076f40a6",
+      "t": "**Unterstützung für große Diagramme.** Ein älterer Bericht beschreibt, dass ein großes Diagramm im Web-Editor fehlschlug."
     },
     "rev:graphviz:rep:fb[1].q[0].text": {
       "h": "c3f1a2e4d8e7",
@@ -565,8 +565,8 @@
       "t": "Graphviz Online mit einem fiktiven Drei-Cluster-Routendiagramm in horizontalem LR-Layout, bei dem ein Doppelklick auf LR und das Tippen von TB die Cluster vertikal neu zeichnet und Undo der Eingabe dann das genaue horizontale Layout wiederherstellt"
     },
     "orig:omnigraffle:perf.summary": {
-      "h": "418a4a11044a",
-      "t": "**Excalidraw war bei unseren drei Flussdiagramm-Aufgaben insgesamt am schnellsten.** Graphviz Online öffnete den Graphen am schnellsten, brauchte aber mehr als viermal so lange wie die beiden anderen, um eine Beschriftung zu ändern oder den Graphen auszutauschen. OmniGraffle öffnete ihn am langsamsten."
+      "h": "3c7e65e4541c",
+      "t": "**Excalidraw war bei unseren drei Flussdiagramm-Aufgaben insgesamt am schnellsten.** Graphviz Online hat den Graphen am schnellsten geöffnet, war aber beim Ändern einer Beschriftung oder beim Austauschen des Graphen deutlich langsamer als die beiden anderen. OmniGraffle war beim Öffnen am langsamsten."
     },
     "orig:omnigraffle:perf.scope": {
       "h": "cd6454198007",
@@ -585,12 +585,8 @@
       "t": "So haben wir gemessen und alle Durchläufe"
     },
     "rev:graphviz:perf": {
-      "h": "418a4a11044a",
-      "t": "**Excalidraw war bei unseren drei Flussdiagramm-Aufgaben insgesamt am schnellsten.** Graphviz Online öffnete den Graphen am schnellsten, brauchte aber mehr als viermal so lange wie die beiden anderen, um eine Beschriftung zu ändern oder den Graphen auszutauschen. OmniGraffle öffnete ihn am langsamsten."
-    },
-    "rev:graphviz:quickTake": {
-      "h": "44f46f902761",
-      "t": "Wähle **Graphviz Online**, wenn dein Diagramm als Verbindungsliste beginnt. Halte sensible Diagramme von geteilten Links fern."
+      "h": "3c7e65e4541c",
+      "t": "**Excalidraw war bei unseren drei Flussdiagramm-Aufgaben insgesamt am schnellsten.** Graphviz Online hat den Graphen am schnellsten geöffnet, war aber beim Ändern einer Beschriftung oder beim Austauschen des Graphen deutlich langsamer als die beiden anderen. OmniGraffle war beim Öffnen am langsamsten."
     },
     "rev:graphviz:v.bad[4]": {
       "h": "7e39f6df81ed",

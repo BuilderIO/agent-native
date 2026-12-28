@@ -45,16 +45,16 @@
       "t": "**Elige la versión de Agent-Native** para partir de una presentación de ejemplo y hacer los cambios tú mismo. **Elige la versión de terminal** para que Claude Code o Codex redacte un primer borrador.\n\nQuédate con PowerPoint si la mayor parte de tu trabajo empieza con un archivo PPTX. Si tu cliente necesita actualizar los números de un gráfico, créalo en PowerPoint. Nuestro gráfico exportado era una imagen."
     },
     "rev:openslide:feedback": {
-      "h": "1f01e93ea599",
-      "t": "Las notas de Open Slide cubren funciones, compatibilidad, rendimiento, desarrollo y opiniones de usuarios. La nota de funciones da crédito parcial por tareas que tienen límites o necesitan un mod. Los mods para saltar diapositivas e imprimir folletos funcionan en la versión Agent-Native. No encontramos ningún importador de PowerPoint en el código fuente 2.6.0 de Open Slide. Probamos importar un archivo de PowerPoint en la versión Agent-Native. También fijamos un comentario a nuestra propia diapositiva de muestra en una compilación local de la versión Agent-Native. Los demás detalles sobre esa versión proceden de su código fuente. Comprobamos el resto de funciones con la documentación de los creadores y el código de Open Slide. Claude Code siguió la guía de escritura de diapositivas instalada por Open Slide 2.6.0 con CLI 2.0.1. Inspeccionamos el archivo de PowerPoint exportado por separado de la prueba de tres diapositivas. No utilizamos el panel de agente integrado. Para Desarrollo, contamos cuántos de los últimos 12 meses completos tuvieron una versión con fecha, empezando por el primer mes completo tras el lanzamiento en el caso de las aplicaciones más recientes. Las citas proceden de la lista pública de incidencias de Open Slide, a donde va la gente cuando algo se rompe, y no afectan a ninguna nota."
+      "h": "aa33648413ab",
+      "t": "Las notas de Open Slide cubren funciones, compatibilidad, rendimiento, desarrollo y opiniones de usuarios. La nota de funciones da crédito parcial por tareas que tienen límites o necesitan un mod. Los mods para saltar diapositivas e imprimir folletos funcionan en la versión Agent-Native. No encontramos ningún importador de PowerPoint en el código fuente 2.6.0 de Open Slide. Probamos importar un archivo de PowerPoint en la versión Agent-Native. También fijamos un comentario a nuestra propia diapositiva de muestra en una compilación local de la versión Agent-Native. Los demás detalles sobre esa versión proceden de su código fuente. Comprobamos el resto de funciones con la documentación de los creadores y el código de Open Slide. Claude Code siguió la guía de escritura de diapositivas instalada por Open Slide 2.6.0 con CLI 2.0.1. Inspeccionamos el archivo de PowerPoint exportado por separado de la prueba de tres diapositivas. No utilizamos el panel de agente integrado. Las citas proceden de la lista pública de incidencias de Open Slide, a donde va la gente cuando algo se rompe, y no afectan a ninguna nota."
     },
     "rev:openslide:desc": {
       "h": "6b440dc88cfa",
       "t": "Open Slide crea nuevas presentaciones panorámicas, ya sea a mano en Agent-Native o con Claude Code y Codex desde un terminal, sin importar archivos de PowerPoint (.pptx) existentes."
     },
     "rev:openslide:v.intro": {
-      "h": "6efc2ba4fa98",
-      "t": "Una presentación creada en **Open Slide** puede estar lista para presentar y aun así ser difícil de actualizar en PowerPoint, sobre todo los gráficos."
+      "h": "c76623f801e5",
+      "t": "**Open Slide** te permite crear una nueva presentación a mano o con un agente de código. No puede abrir una presentación de PowerPoint existente."
     },
     "rev:openslide:v.good[0]": {
       "h": "776978049b7c",
@@ -293,8 +293,8 @@
       "t": "Slidev"
     },
     "rev:openslide:rep:fb[0].love": {
-      "h": "bcd3c91d6236",
-      "t": "A un usuario le gusta **el aspecto de las diapositivas exportadas**, aunque las tablas son difíciles de editar."
+      "h": "eb170c0a9b5b",
+      "t": "**El aspecto de las diapositivas exportadas.**"
     },
     "rev:openslide:rep:fb[0].miss": {
       "h": "f0aaa3e7553f",
@@ -441,12 +441,8 @@
       "t": "La presentación que exportó Open Slide, abierta en PowerPoint con su cuadro de texto SCIENCE seleccionado para editar"
     },
     "rev:openslide:perf": {
-      "h": "4b5740128a43",
-      "t": "**PowerPoint fue el primero en crear un PDF de una presentación de 465 diapositivas.** Tardó unos segundos, Open Slide unos nueve y la edición web de DeckCraft casi cuatro minutos. DeckCraft guardó un archivo de PowerPoint un poco antes que PowerPoint, y PowerPoint fue el primero en abrir la presentación. Desde entonces, la exportación a PDF de DeckCraft se ha vuelto aproximadamente el doble de rápida."
-    },
-    "rev:openslide:quickTake": {
-      "h": "24e4e6711523",
-      "t": "Crea una presentación a mano en **Open Slide** o pide a un agente de codificación que la redacte desde la terminal."
+      "h": "0b40a68f8af0",
+      "t": "**PowerPoint creó un PDF de una presentación muy larga en el menor tiempo**, por delante de Open Slide, mientras que la edición web de DeckCraft quedó muy atrás. DeckCraft guardó un archivo de PowerPoint un poco antes que PowerPoint, y PowerPoint abrió la presentación primero. La exportación a PDF de DeckCraft se ha vuelto más rápida desde entonces."
     },
     "rev:openslide:qa[6][0]": {
       "h": "10661b8e3939",

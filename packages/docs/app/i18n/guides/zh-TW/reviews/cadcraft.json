@@ -101,8 +101,8 @@
       "t": "CADCraft 格線上有三個圓形，並開啟 Tool Sets、Layers 和 Properties。開啟 File 選單、反白 Save As…，再關閉選單。圖面仍標示為尚未儲存。"
     },
     "rev:cadcraft:perf": {
-      "h": "6cc5cd87fc01",
-      "t": "**LibreCAD 移動大型圖面最快，而 CADCraft 開啟圖面和產生 PDF 較快。** 移動圖面，AutoCAD 花了約十秒，QCAD Community 約七秒半。QCAD 開啟圖面和產生 PDF 也最慢。"
+      "h": "a1a14ee23898",
+      "t": "**LibreCAD 移動大型圖面最快，而 CADCraft 開啟圖面與產生 PDF 較快。** QCAD Community 開啟圖面和產生 PDF 花費最長。"
     },
     "rev:cadcraft:method[0][0]": {
       "h": "b749e8e21b9f",
@@ -113,8 +113,8 @@
       "t": "其他功能資訊來自 CADCraft 的文件和公開程式碼。關於 DWG、剖面線、出圖樣式、3D 建模、圖紙配置和 DXF，我們查閱了 Agent-Native 版本 0.21.0 的來源資料。"
     },
     "rev:cadcraft:method[2][0]": {
-      "h": "c9a3cf964cd7",
-      "t": "我們也參考了 0.22.1 版的文件和程式碼，包括支援 DWG、CSV 連結及連結圖面的桌面應用程式。AutoCAD 的資訊則參考 Autodesk 文件。"
+      "h": "31afd1f2e33e",
+      "t": "在安裝了 Agent-Native Desktop 0.2.2508 的 Mac 上，我們透過 Get 安裝 CADCraft、建立了兩欄表格，並在 Mac 檔案選擇器中選取了一份 CSV。我們也參考了 0.22.1 版的文件和程式碼，包括支援 DWG、CSV 連結及連結圖面的桌面應用程式。AutoCAD 的資訊則參考 Autodesk 文件。"
     },
     "rev:cadcraft:method[3][0]": {
       "h": "16dda4ea5753",
@@ -317,12 +317,12 @@
       "t": "模組是什麼"
     },
     "rev:cadcraft:rep:fb[0].love": {
-      "h": "7deb7eecac5b",
-      "t": "有位使用者喜歡在繪圖時**輸入指令**。"
+      "h": "409523258a74",
+      "t": "**透過輸入指令進行繪圖。**"
     },
     "rev:cadcraft:rep:fb[0].miss": {
-      "h": "d7755201afb4",
-      "t": "有位初學者看了兩天教學後，仍覺得**不知所措**。"
+      "h": "5a546433c334",
+      "t": "讓正在學習 CAD 繪圖的新手**更容易上手**。"
     },
     "rev:cadcraft:rep:fb[0].q[0].text": {
       "h": "1335e5a7dfb7",
@@ -341,12 +341,12 @@
       "t": "Hacker News，2025"
     },
     "rev:cadcraft:rep:fb[1].love": {
-      "h": "21d06e843ac7",
-      "t": "有位 CADCraft 使用者選它來做個人專案。另一位則描述透過 AI 代理程式繪圖。"
+      "h": "76b2360fc50b",
+      "t": "**個人繪圖專案**，包含使用 AI 助理製作的圖面。"
     },
     "rev:cadcraft:rep:fb[1].miss": {
-      "h": "11db2c1f1c37",
-      "t": "有位使用者能在 AutoCAD 開啟由 CADCraft 儲存的 DWG，但只能切換配置一次。另一位回報，在 CADCraft 縮小檢視時很難看清標籤。"
+      "h": "72edf5ed5b6a",
+      "t": "在 AutoCAD 開啟 DWG 檔後，縮小檢視時**標籤更清晰**，且配置切換也更穩定可靠。"
     },
     "rev:cadcraft:rep:fb[1].q[0].text": {
       "h": "3a0a4972d5a8",
@@ -393,8 +393,8 @@
       "t": "輸入時無法預覽最終定位的定位點、縮排或欄位位置。"
     },
     "rev:cadcraft:note:linked-tables": {
-      "h": "905298aeb971",
-      "t": "在您於此處安裝的版本中，我們可以建立表格，但 Data Link 無法讓我們選取 CSV 檔案。獨立的桌面版應用程式只能連結 CSV 檔案。無法連結 Excel 儲存格範圍，也不能將變更寫回。"
+      "h": "2fc91d6b4f6e",
+      "t": "在 CADCraft 中，選取表格邊框並選擇 Insert → Data Link。選取一份 CSV 後，我們的表格就填入了姓名與城市。我們並未檢查之後對該檔案的變更是否會同步更新。無法連結 Excel 儲存格範圍，也不能將變更寫回。"
     },
     "rev:cadcraft:note:plot-styles": {
       "h": "df859cc949b7",
@@ -473,8 +473,8 @@
       "t": "Mac 版 AutoCAD 中的辦公室平面圖，排列著多排辦公桌，選取了綠色椅子，旁邊有一組重複圖形的工具板"
     },
     "orig:autocad:perf.summary": {
-      "h": "6cc5cd87fc01",
-      "t": "**LibreCAD 移動大型圖面最快，而 CADCraft 開啟圖面和產生 PDF 較快。** 移動圖面，AutoCAD 花了約十秒，QCAD Community 約七秒半。QCAD 開啟圖面和產生 PDF 也最慢。"
+      "h": "a1a14ee23898",
+      "t": "**LibreCAD 移動大型圖面最快，而 CADCraft 開啟圖面與產生 PDF 較快。** QCAD Community 開啟圖面和產生 PDF 花費最長。"
     },
     "orig:autocad:perf.scope": {
       "h": "b7be81ae8909",
@@ -543,10 +543,6 @@
     "rev:cadcraft:story:draft-a-panel.clip.alt": {
       "h": "0d8051efb8d0",
       "t": "CADCraft 網頁版應用中有合成的 Jubilee back panel DXF，預選 ANSI31 的 Hatch 對話框選一個內部點後用剖面線填滿面板，而每個孔、槽和缺口都留空，滾輪縮放後從 Properties 把剖面線改成青色，復原兩次即恢復素面板"
-    },
-    "rev:cadcraft:quickTake": {
-      "h": "e44968383361",
-      "t": "列印為 PDF 的個人 DXF 平面圖請使用 **CADCraft**。它目前仍處於 pre-alpha 階段，且已安裝的網頁版打不開 DWG 檔案。"
     }
   }
 }

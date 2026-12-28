@@ -1635,6 +1635,8 @@ export default {
       figImportSaving: "Enregistrement de {{saved}} cadres sur {{total}}",
       figImportFramesSkippedWarning:
         "{{count}} cadres trop complexes ont été ignorés : {{names}}",
+      figImportLayersSkippedWarning:
+        "Calques hors d’un cadre non importés ({{count}}) : {{names}}",
       figUploadImagesSkippedWarning:
         "Skipped embedded images ({{count}}) because browser uploads have a per-image limit.",
       htmlDescription:

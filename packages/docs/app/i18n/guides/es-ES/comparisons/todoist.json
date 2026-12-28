@@ -5,8 +5,8 @@
       "t": "**Una tarea puede sobrevivir al cambio desde Todoist y perder su próximo plazo.** ¿Puedes confiar en que tus recordatorios de los viernes seguirán repitiéndose?"
     },
     "alt:todoist:quickTake": {
-      "h": "f01187816b14",
-      "t": "Elige **Super Productivity** para facturar por horas y planear según estimaciones. Usa **Vikunja** para proyectos compartidos en tu propio servidor. Mantén **Todoist** para listas ya compartidas desde el teléfono."
+      "h": "13eac94257da",
+      "t": "Elige **Super Productivity** para facturar por horas y planificar según estimaciones.\nUsa **Vikunja** para proyectos compartidos en tu propio servidor.\nQuédate con **Todoist** para listas ya compartidas pensadas para el móvil."
     },
     "alt:todoist:overview": {
       "h": "37277923788b",
@@ -481,12 +481,12 @@
       "t": "Todoist guarda tus tareas en su propia nube."
     },
     "cmp:todoist:fb[0].love": {
-      "h": "0a80651225e1",
-      "t": "**Todoist recuerda lo que viene.** Una persona dice que las tareas recurrentes y las tareas muy lejanas en el futuro la tienen «atrapada en Todoist»."
+      "h": "cc0d204afafb",
+      "t": "**Llevar el control de las tareas recurrentes** y los planes a largo plazo."
     },
     "cmp:todoist:fb[0].miss": {
-      "h": "66052f90986a",
-      "t": "**Fechas de inicio.** Una persona se pasa unas horas a la semana sorteando no tenerlas."
+      "h": "b7e920495233",
+      "t": "**Fechas de inicio** sin soluciones manuales."
     },
     "cmp:todoist:fb[0].q[0].text": {
       "h": "c1ec9cd117d4",
@@ -505,12 +505,12 @@
       "t": "Hacker News, 2021"
     },
     "cmp:todoist:fb[1].love": {
-      "h": "2a152e7772e6",
-      "t": "**Super Productivity ayuda a planificar el día.** Una persona dice que eso y controlar su tiempo son mucho más fáciles con ella."
+      "h": "873b51a065ac",
+      "t": "**Planificar el día** y registrar el tiempo juntos."
     },
     "cmp:todoist:fb[1].miss": {
-      "h": "83377aab0699",
-      "t": "**Un modo de concentración más estable.** En 2026, una persona dijo que la app se cierra cuando la minimiza en modo de concentración."
+      "h": "1e2894d298d9",
+      "t": "**Modo de concentración más fiable.** Minimizar la app ha provocado un cierre inesperado."
     },
     "cmp:todoist:fb[1].q[0].text": {
       "h": "c16c57cdf797",
@@ -609,12 +609,12 @@
       "t": "Las tres aplicaciones organizan las tareas en proyectos, subtareas y pizarras. Todoist destaca por **las fechas periódicas en lenguaje sencillo y las aplicaciones para móviles**, mientras que Super Productivity añade control del tiempo integrado y un planificador diario.\n\nVikunja ofrece proyectos compartidos y alojamiento propio, pero no incluye calendario integrado ni aplicación para iPhone."
     },
     "cmp:todoist:fb[2].love": {
-      "h": "5014a4a6a90d",
-      "t": "**Ejecutarlo en casa para compartir listas.** Una persona cuenta que al pasarse a Vikunja con alojamiento propio no ha mirado atrás."
+      "h": "0176c4b03cf0",
+      "t": "**Compartir listas domésticas** en un servidor en casa."
     },
     "cmp:todoist:fb[2].miss": {
-      "h": "e35f9666b721",
-      "t": "**Controles de teclado.** Una persona que ejecuta Vikunja localmente echaba en falta una interfaz más orientada al teclado."
+      "h": "43c5b02d2235",
+      "t": "**Mejores controles de teclado** para las tareas diarias."
     },
     "cmp:todoist:fb[2].q[0].text": {
       "h": "c358c90413c3",
@@ -641,8 +641,8 @@
       "t": "Tienda de aplicaciones de Linux, 2026"
     },
     "orig:todoist:perf.summary": {
-      "h": "66cddafa543d",
-      "t": "**Vikunja es más rápido al importar un proyecto. Todoist te lleva antes a la primera tarea.** Ambos marcaron 250 tareas como completadas en menos de dos segundos."
+      "h": "435e86bb87fc",
+      "t": "**Vikunja importa un proyecto más rápido. Todoist te lleva antes a la primera tarea.** Ambos marcaron muchas tareas como completadas casi con la misma rapidez."
     },
     "orig:todoist:perf.scope": {
       "h": "bc23906f083f",
@@ -673,8 +673,8 @@
       "t": "Cinco rondas por trabajo · Mac y web · 27 de diciembre de 2026"
     },
     "cmp:todoist:trial.summary": {
-      "h": "66cddafa543d",
-      "t": "**Vikunja es más rápido al importar un proyecto. Todoist te lleva antes a la primera tarea.** Ambos marcaron 250 tareas como completadas en menos de dos segundos."
+      "h": "435e86bb87fc",
+      "t": "**Vikunja importa un proyecto más rápido. Todoist te lleva antes a la primera tarea.** Ambos marcaron muchas tareas como completadas casi con la misma rapidez."
     },
     "cmp:todoist:trial.method": {
       "h": "4d1e047722a8",

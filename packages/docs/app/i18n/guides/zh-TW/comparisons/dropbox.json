@@ -5,8 +5,8 @@
       "t": "**Nextcloud 需要伺服器來提供 Dropbox 式分享連結。** Syncthing 無需中央伺服器，把副本放在你的電腦上。"
     },
     "alt:dropbox:quickTake": {
-      "h": "d0a0fef6ca17",
-      "t": "**Google Drive** 適合分享任何人都能開啟的連結。**Nextcloud** 適合從自己的伺服器分享。**Syncthing** 適合在自己電腦間私密同步。"
+      "h": "35130784148f",
+      "t": "需要任何人都能開啟的分享連結就用 **Google Drive**。\n想透過自架伺服器分享檔案就選 **Nextcloud**。\n在自己的多台電腦間私密同步請選 **Syncthing**。"
     },
     "alt:dropbox:overview": {
       "h": "b6464aff823a",
@@ -873,8 +873,8 @@
       "t": "每項任務五輪的中位數 · Mac · 2026年12月28日"
     },
     "cmp:dropbox:add[0].summary": {
-      "h": "ccd877b84169",
-      "t": "**在兩台 Mac 之間傳輸 400 個小檔案，Syncthing 最快。**Nextcloud 耗時約為兩倍，Dropbox 超過四倍。一個 256 MiB 的檔案，三者送達時間大致相近。對於 8 MiB 的修改，Dropbox 和 Syncthing 的耗時約為 Nextcloud 的一半。"
+      "h": "934166ec890f",
+      "t": "**在兩台 Mac 之間移動大量小檔案，Syncthing 最快，領先 Nextcloud，Dropbox 則遠遠落後。** 大檔案在三者中的到達時間大致相近。對於檔案編輯，Dropbox 和 Syncthing 都遠快於 Nextcloud。"
     },
     "cmp:dropbox:add[0].method": {
       "h": "3da45e6b3c98",

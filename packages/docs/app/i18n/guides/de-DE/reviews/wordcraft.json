@@ -53,8 +53,8 @@
       "t": "WordCraft ist ein kostenloses Textverarbeitungsprogramm mit den Registerkarten, Formatvorlagen und Korrekturwerkzeugen von Word. Es eignet sich für Dokumente, die Sie selbst schreiben und bearbeiten. Word-Makros laufen darin nicht, und Sie können nicht gleichzeitig mit anderen daran arbeiten."
     },
     "rev:wordcraft:v.intro": {
-      "h": "42b0f63af8e7",
-      "t": "Prüfe Seitenumbrüche, bevor du einen Bericht sendest. Lange Tabellen können die mit dem Befehlszeilentool von **WordCraft** erstellten PDFs um Seiten verlängern."
+      "h": "4d347f9ee239",
+      "t": "**WordCraft** bietet Solo-Autoren vertraute Word-Tools kostenlos. Behalte Word für Makros oder das gemeinsame Bearbeiten eines Dokuments mit Teammitgliedern in Echtzeit."
     },
     "rev:wordcraft:v.good[0]": {
       "h": "ce9bb7a76d4a",
@@ -369,12 +369,12 @@
       "t": "WordCraft unter Apps & Mods"
     },
     "rev:wordcraft:rep:fb[0].love": {
-      "h": "ee97806779fa",
-      "t": "**Änderungen von Mitbearbeitern live sehen.** Einer Person gefällt, dass jede Änderung sofort angezeigt wird."
+      "h": "e19e4ba5bbb5",
+      "t": "**Änderungen von Mitautoren sehen**, während sie entstehen."
     },
     "rev:wordcraft:rep:fb[0].miss": {
-      "h": "b15526addb35",
-      "t": "**Bilder ohne Rätselraten verschieben.** Eine Person nutzt Word seit fast ihrem ganzen Leben und kann trotzdem nicht sagen, welche Regeln gelten."
+      "h": "423ef8091023",
+      "t": "**Bilder verschieben**, ohne den Rest der Seite durcheinanderzubringen."
     },
     "rev:wordcraft:rep:fb[0].q[0].text": {
       "h": "66d8140cc5bf",
@@ -393,12 +393,12 @@
       "t": "Hacker News, 2026"
     },
     "rev:wordcraft:rep:fb[1].love": {
-      "h": "279892f4a551",
-      "t": "**Mit anderen zusammen schreiben.** Eine Person bevorzugt die Kommentare und die Live-Bearbeitung gegenüber Word."
+      "h": "ad3f25b112b8",
+      "t": "**Live-Kommentare und gemeinsames Bearbeiten** mit anderen Autoren."
     },
     "rev:wordcraft:rep:fb[1].miss": {
-      "h": "6563687a1252",
-      "t": "**Das Layout fertigstellen.** Eine Person verschiebt Dokumente regelmäßig zum Formatieren in eine andere App, zum Beispiel LibreOffice."
+      "h": "3c56bea8cafe",
+      "t": "**Mehr Kontrolle über das finale Layout**, ohne das Dokument in eine andere App zu verschieben."
     },
     "rev:wordcraft:rep:fb[1].q[0].text": {
       "h": "c5b81f817644",
@@ -417,12 +417,12 @@
       "t": "Hacker News, 2020"
     },
     "rev:wordcraft:rep:fb[2].love": {
-      "h": "e1bd407c87c7",
-      "t": "**Eine Person berichtet, dass es keine Abstürze gibt.** Sie schätzt, dass WordCraft bereits 90% der Funktionen bietet."
+      "h": "7b1c93993776",
+      "t": "**Eine große Auswahl an Bearbeitungswerkzeugen.** Die Berichte zur Stabilität fallen gemischt aus."
     },
     "rev:wordcraft:rep:fb[2].miss": {
-      "h": "dd28b4c7cd6d",
-      "t": "**Weniger Abstürze und Formatierungsprobleme.** Bei einer Person stürzte die App ab, als sie Text in eine Überschrift umwandelte. Eine andere konnte den Abstand nach Absätzen nicht entfernen."
+      "h": "9225b4815ad5",
+      "t": "**Zuverlässigere Formatierung.** Berichte nennen Abstürze beim Ändern von Überschriften und Probleme beim Anpassen von Absatzabständen."
     },
     "rev:wordcraft:rep:fb[2].q[0].text": {
       "h": "3c068a6a74db",
@@ -541,12 +541,12 @@
       "t": "Kostenlose Alternativen zu Microsoft Word vergleichen"
     },
     "orig:word:win.alt": {
-      "h": "e34472ba8b5a",
-      "t": "Microsoft Word für Mac prüft Rechtschreibung und Grammatik in einem Artikel über Kaffee"
+      "h": "8d5cb5cf909a",
+      "t": "Microsoft Word im Dunkelmodus mit Notizen eines Gemeinschaftsgartens und einer Tabelle mit Frühlingsaufgaben, Teams und Fristen."
     },
     "orig:word:slides[0].alt": {
-      "h": "e34472ba8b5a",
-      "t": "Microsoft Word für Mac prüft Rechtschreibung und Grammatik in einem Artikel über Kaffee"
+      "h": "8d5cb5cf909a",
+      "t": "Microsoft Word im Dunkelmodus mit Notizen eines Gemeinschaftsgartens und einer Tabelle mit Frühlingsaufgaben, Teams und Fristen."
     },
     "orig:word:slides[1].alt": {
       "h": "8543bacd7bde",
@@ -716,10 +716,6 @@
       "h": "40d9ecb51e45",
       "t": "WordCraft Web 0.21.0 mit einem fiktiven Winter-Light-Archive-Bericht, bei dem References und Table of Contents eine Automatic-Table-1-Inhaltsliste aus den Überschriften oben im Dokument aufbaut und Undo sie dann zur Ausgangsansicht entfernt"
     },
-    "rev:wordcraft:quickTake": {
-      "h": "016a3d1f4058",
-      "t": "Nutze **WordCraft** für Entwürfe allein. Speichere vor dem Neuladen der Web-Edition, weil es keinen Versionsverlauf zum Zurückgreifen gibt."
-    },
     "rev:wordcraft:v.bad[3]": {
       "h": "234b618dbc1b",
       "t": "**Seitenzahlen können von Word abweichen.** Lange Tabellen dehnten ein Budget um mehrere Seiten."
@@ -747,6 +743,10 @@
     "rev:wordcraft:story:pictures-and-tables.credit[5]": {
       "h": "cdb4ee2aea69",
       "t": "."
+    },
+    "rev:wordcraft:v.bad[4]": {
+      "h": "14c3e6848c73",
+      "t": "**Prüfen Sie eine Tabelle, nachdem Sie sie in eine andere App eingefügt haben.** Eine der drei Tabellen, die wir aus WordCraft ausgeschnitten haben, kam als reiner Text an. In NoteCraft übernahmen Tabellen auch die Zeilen um sie herum als zusätzliche Zeilen."
     }
   }
 }

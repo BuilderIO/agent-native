@@ -121,8 +121,8 @@
       "t": "Eine graue Halterung mit zwei Bohrungen in FreeCAD. Die Ansicht dreht sich von einer schrägen Position senkrecht nach oben und wieder zurück."
     },
     "rev:freecad:perf": {
-      "h": "6e5d10d8cab3",
-      "t": "**SolidCraft war am schnellsten beim Öffnen eines großen Modells, beim Verschieben eines Teils und beim Exportieren des Modells unter Windows.** SOLIDWORKS öffnete das Modell und verschob ein Teil schneller als FreeCAD, aber FreeCAD exportierte es viel schneller. Das Modell verwendete viele identische Teile, sodass andere Designs andere Ergebnisse liefern können.\n\nDas Verschieben in FreeCAD war nur beim ersten Mal langsam, und in einem früheren Test auf einem Mac öffnete es dieselbe Datei in etwa 8 Sekunden."
+      "h": "d3f5585b5882",
+      "t": "**SolidCraft war unter Windows am schnellsten beim Öffnen eines großen Modells, beim Verschieben eines Teils und beim Exportieren des Modells.** SOLIDWORKS öffnete das Modell und verschob ein Teil schneller als FreeCAD, aber FreeCAD exportierte es deutlich schneller. Das Modell verwendete viele identische Teile, daher können andere Konstruktionen andere Ergebnisse liefern.\n\nFreeCADs Verschieben war nur beim ersten Mal langsam."
     },
     "rev:freecad:method[0][0]": {
       "h": "3dc60a2d4a71",
@@ -357,8 +357,8 @@
       "t": "Ein sorgfältig erstelltes SOLIDWORKS-Modell kann einer einzelnen Änderung in einer Skizze folgen."
     },
     "rev:freecad:rep:fb[0].miss": {
-      "h": "f477c5f6eac3",
-      "t": "Ein Nutzer berichtet von **Abstürzen, verlorener Arbeit** und Problemen, Dateiversionen auseinanderzuhalten."
+      "h": "8ffa9f7b16e1",
+      "t": "**Weniger Abstürze und bessere Dateiversionierung**, um Datenverlust zu vermeiden."
     },
     "rev:freecad:rep:fb[0].q[0].text": {
       "h": "5e17725fd258",
@@ -377,12 +377,12 @@
       "t": "Family Woodworking, 13. März 2026"
     },
     "rev:freecad:rep:fb[1].love": {
-      "h": "b62fe34bac69",
-      "t": "Ein Nutzer fand FreeCAD nach dem Update auf 1.0 **einfacher zu bedienen**. Ein anderer fand die Bearbeitung genauso zuverlässig wie in SOLIDWORKS oder Onshape."
+      "h": "6f0d15bf4a59",
+      "t": "**Einfachere, zuverlässigere Bearbeitung** nach Updates."
     },
     "rev:freecad:rep:fb[1].miss": {
-      "h": "074501205569",
-      "t": "Ein Nutzer arbeitete lieber mit SOLIDWORKS. Ein anderer berichtete von **unerwarteten Abstürzen** in FreeCAD."
+      "h": "4bc361ce406a",
+      "t": "**Stabilere Bearbeitung** und ein Arbeitsablauf, der näher an SOLIDWORKS liegt."
     },
     "rev:freecad:rep:fb[1].q[0].text": {
       "h": "ba1512427da1",
@@ -513,8 +513,8 @@
       "t": "Erfordert den Premium-Tarif."
     },
     "orig:solidworks:perf.summary": {
-      "h": "c3f52fcdce09",
-      "t": "**SolidCraft war am schnellsten beim Öffnen eines großen Modells, beim Verschieben eines Teils und beim Exportieren des Modells unter Windows.** SOLIDWORKS öffnete das Modell und verschob ein Teil schneller als FreeCAD, aber FreeCAD exportierte es viel schneller. Das Modell verwendete viele identische Teile, sodass andere Designs andere Ergebnisse liefern können."
+      "h": "d3f5585b5882",
+      "t": "**SolidCraft war unter Windows am schnellsten beim Öffnen eines großen Modells, beim Verschieben eines Teils und beim Exportieren des Modells.** SOLIDWORKS öffnete das Modell und verschob ein Teil schneller als FreeCAD, aber FreeCAD exportierte es deutlich schneller. Das Modell verwendete viele identische Teile, daher können andere Konstruktionen andere Ergebnisse liefern.\n\nFreeCADs Verschieben war nur beim ersten Mal langsam."
     },
     "orig:solidworks:perf.scope": {
       "h": "428ce516df11",
@@ -591,10 +591,6 @@
     "rev:freecad:story:moving-assembly.clip.alt": {
       "h": "e567ed1ac76f",
       "t": "Zwei Schrauben heben sich in der Explosionsansicht von FreeCAD aus einer Platte heraus."
-    },
-    "rev:freecad:quickTake": {
-      "h": "034a5eff2844",
-      "t": "Wähle **FreeCAD** für Teile, die du in mehreren Größen fertigst. Eine Tabelle kann die Dicke für jede Version einstellen."
     }
   }
 }

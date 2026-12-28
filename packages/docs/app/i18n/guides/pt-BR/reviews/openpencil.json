@@ -57,8 +57,8 @@
       "t": "O OpenPencil permite editar arquivos locais do Figma gratuitamente. Veja como ele lida com alterações de design e em quais situações você sentirá falta de protótipos, plugins e bibliotecas da equipe."
     },
     "rev:openpencil:v.intro": {
-      "h": "0d9ca2879c0a",
-      "t": "Um design pode parecer errado no **OpenPencil** e ainda voltar intacto quando seu colega o abrir no Figma."
+      "h": "e5ed1e986ae0",
+      "t": "O **OpenPencil** permite editar arquivos do Figma offline sem uma conta. Continue com o Figma se você precisar vincular telas em um protótipo."
     },
     "rev:openpencil:v.good[0]": {
       "h": "0d04df1d7c84",
@@ -97,8 +97,8 @@
       "t": "O cartão Summit Pass no OpenPencil. O preenchimento coral do selo EARLY ACCESS é arrastado no seletor de cores até o azul royal #4AB7FF e depois desfeito de volta para coral."
     },
     "rev:openpencil:perf": {
-      "h": "f087c9184a9f",
-      "t": "**O FigCraft se manteve rápido nas três tarefas.** Duplicar algumas centenas de formas levou cerca de doze segundos no OpenPencil, e o Agent-Native Design (que é nosso) foi o que mais travou ao colar um desenho grande.\n\nExportar uma imagem pareceu rápido nos três, embora o Design tenha levado cerca de um segundo."
+      "h": "7283a8976deb",
+      "t": "**O FigCraft se manteve rápido nas três tarefas.** O OpenPencil foi lento para duplicar muitas formas, e o Agent-Native Design (que nós fazemos) ficou parado por mais tempo ao colar um desenho grande.\n\nExportar uma imagem pareceu rápido nos três, embora o Design tenha sido mais lento."
     },
     "rev:openpencil:method[0][0]": {
       "h": "b075618d4baa",
@@ -151,10 +151,6 @@
     "rev:openpencil:method[6][2]": {
       "h": "c6cd6f6d03d4",
       "t": " e nas configurações da versão do Agent-Native. Não testamos a edição ao vivo nem o chat de IA."
-    },
-    "rev:openpencil:method[7][0]": {
-      "h": "e2f0698615e4",
-      "t": "Desenvolvimento é a proporção de meses completos com uma versão pública desde a primeira, contando no máximo os últimos 12. O OpenPencil foi lançado em 1º de março de 2026 e não teve versões em junho nem julho."
     },
     "rev:openpencil:compat.heading": {
       "h": "9286d9b4a3c7",
@@ -497,8 +493,8 @@
       "t": "para equipes que querem um servidor de design de código aberto e protótipos"
     },
     "orig:figma:perf.summary": {
-      "h": "f087c9184a9f",
-      "t": "**O FigCraft se manteve rápido nas três tarefas.** Duplicar algumas centenas de formas levou cerca de doze segundos no OpenPencil, e o Agent-Native Design (que é nosso) foi o que mais travou ao colar um desenho grande.\n\nExportar uma imagem pareceu rápido nos três, embora o Design tenha levado cerca de um segundo."
+      "h": "7283a8976deb",
+      "t": "**O FigCraft se manteve rápido nas três tarefas.** O OpenPencil foi lento para duplicar muitas formas, e o Agent-Native Design (que nós fazemos) ficou parado por mais tempo ao colar um desenho grande.\n\nExportar uma imagem pareceu rápido nos três, embora o Design tenha sido mais lento."
     },
     "orig:figma:perf.scope": {
       "h": "99ae484e6bae",
@@ -603,10 +599,6 @@
     "rev:openpencil:story:edit-a-figma-file.clip.alt": {
       "h": "38b187c8b51f",
       "t": "A tela cheia da demo do OpenPencil com o título fictício Hello. selecionado onde duplo clique edita o título para Spring launch notes are ready for everyone today, e desfazer restaura Hello."
-    },
-    "rev:openpencil:quickTake": {
-      "h": "efe6b29ef44d",
-      "t": "Use o **OpenPencil** para design offline sem conta. Mantenha o Figma para protótipos que ligam telas inteiras."
     }
   }
 }

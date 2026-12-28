@@ -5,8 +5,8 @@
       "t": "**Notre invitée a rouvert un lien Excalidraw et a vu le dessin le plus récent.** Un lien Mermaid Live Editor donne une copie à chaque visiteur."
     },
     "alt:miro:quickTake": {
-      "h": "aab7d014206e",
-      "t": "Choisis **Miro** pour des ateliers animés avec minuteurs, votes et beaucoup d’invités. Croque en direct en petits groupes avec **Excalidraw**. Garde les diagrammes en texte près du code dans **Mermaid Live Editor**."
+      "h": "8ad3aed84738",
+      "t": "Choisissez **Miro** pour des ateliers animés avec minuteurs, votes et nombreux invités.\nEsquissez en direct en petit groupe avec **Excalidraw**.\nGardez vos diagrammes sous forme de texte à côté du code dans **Mermaid Live Editor**."
     },
     "alt:miro:overview": {
       "h": "30c07e14be13",
@@ -517,8 +517,8 @@
       "t": "**Un seul endroit pour tout.** Les équipes utilisent Miro pour les diagrammes, les rétrospectives et le partage d'idées précoces. Les gens disent qu'il aide tout le monde à participer."
     },
     "cmp:miro:fb[0].miss": {
-      "h": "5e3791cf3fdc",
-      "t": "**Retrouver des choses sur un grand tableau peut être difficile.** Une personne n'aimait pas les prix, une autre a attendu 15 secondes pour un tableau vide et deux ont trouvé que Miro avait trop de fonctionnalités."
+      "h": "f648a87b40c0",
+      "t": "**Retrouver des éléments sur de grands tableaux.** Le coût, les temps de chargement et le nombre d’outils suscitent aussi des critiques."
     },
     "cmp:miro:fb[0].q[0].text": {
       "h": "1453930b6b09",
@@ -549,8 +549,8 @@
       "t": "**Vitesse et calme.** Les gens l'ouvrent, croquent l'idée et la partagent sans demander à personne de s'inscrire."
     },
     "cmp:miro:fb[1].miss": {
-      "h": "b56f54c7131a",
-      "t": "**Une personne veut un aspect plus soigné pour les clients.** D'autres veulent un moyen plus facile d'organiser leurs dessins, du texte en gras et des flèches mieux élevées."
+      "h": "a60beda212ca",
+      "t": "**Un rendu plus soigné pour les clients** et des moyens plus simples d’organiser les dessins, styliser le texte et tracer les flèches."
     },
     "cmp:miro:fb[1].q[0].text": {
       "h": "f9f1c28a823a",
@@ -701,8 +701,8 @@
       "t": "Comment nous avons chronométré les deux applications et chaque manche"
     },
     "orig:miro:perf.summary": {
-      "h": "5da9774b1098",
-      "t": "**Excalidraw a rouvert un tableau bondé presque instantanément. Miro a pris un peu plus de trois secondes.** Excalidraw a aussi copié les notes et ajouté des photos plus vite. La suppression, l’exportation et le zoom ont pris bien moins d’une seconde dans les deux applications. Sur de plus petits tableaux, la différence peut être plus difficile à remarquer."
+      "h": "dd204a9c0306",
+      "t": "**Excalidraw a rouvert un tableau bondé bien plus vite que Miro.** Il a aussi copié des notes et ajouté des photos plus rapidement. Supprimer, exporter et zoomer ont semblé rapides dans les deux applications. Sur de plus petits tableaux, la différence est peut-être plus difficile à remarquer."
     },
     "orig:miro:perf.scope": {
       "h": "42358f5072fb",
@@ -721,8 +721,8 @@
       "t": "Durées médianes pour trois tâches sur un tableau de 1,600 notes autocollantes, trois manches par application · 27 décembre 2026"
     },
     "cmp:miro:trial.summary": {
-      "h": "5da9774b1098",
-      "t": "**Excalidraw a rouvert un tableau bondé presque instantanément. Miro a pris un peu plus de trois secondes.** Excalidraw a aussi copié les notes et ajouté des photos plus vite. La suppression, l’exportation et le zoom ont pris bien moins d’une seconde dans les deux applications. Sur de plus petits tableaux, la différence peut être plus difficile à remarquer."
+      "h": "dd204a9c0306",
+      "t": "**Excalidraw a rouvert un tableau bondé bien plus vite que Miro.** Il a aussi copié des notes et ajouté des photos plus rapidement. Supprimer, exporter et zoomer ont semblé rapides dans les deux applications. Sur de plus petits tableaux, la différence est peut-être plus difficile à remarquer."
     },
     "cmp:miro:trial.method": {
       "h": "68b836a64b83",

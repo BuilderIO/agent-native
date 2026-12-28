@@ -1,5 +1,23 @@
 # @agent-native/mods
 
+## 0.2.8
+
+### Patch Changes
+
+- eb37c6a: Ask people to quit and reopen My Code when their profile is already in use. Report a background launch only while its process is still running.
+- 0cd1bd7: Play every demo clip in view at once on the website instead of one per page.
+- 2cda14b: Update Compositor to 2.2.1 for Apple silicon Macs running macOS 26 or later. Keep a copy of your project before saving it in 2.2.1 because 1.9.5 cannot open the new format.
+- 4739539: Index FigCraft menu commands by source package so Actions can find installed mods by their Store titles.
+- ac1f666: Add opt-in live voice snippets for Handy's transcription hook.
+- 56cadf0: Add Kdenlive with two copy-only tools: cut silent pauses and make a vertical copy.
+- Release all public npm packages with a patch version bump.
+- e9ce520: Keep earlier versions of seven mods available so apps with them installed can update.
+- 7f06441: Run CLI conflict and recovery tests in parallel and verify editor disk requirements independently of the host Mac.
+- ed628bb: Explain the PdfCraft build requirements before preparing a mod and show how to build and open the edited app.
+- a902f6b: Refresh Clean cutout for PhotoCraft 0.24.6 and explain when Apple's subject detection is available. Improve PhotoCraft's handling of overlapping hue adjustments.
+- a62a715: Keep the guide poster visible after autoplay is blocked until the reader presses play.
+- 6dc8ca3: Let Audacity, Mixxx, Meetily and Anarlog from the Store record from the microphone.
+
 ## 0.2.7
 
 ### Patch Changes

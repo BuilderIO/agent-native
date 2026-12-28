@@ -53,8 +53,8 @@
       "t": "HyperFrames transforme une page web en vidéo terminée. Vous pouvez ainsi réutiliser le même modèle animé avec de nouveaux textes ou chiffres. Gardez After Effects pour le compositing et les projets .aep."
     },
     "rev:hyperframes:v.intro": {
-      "h": "424a91cb1afc",
-      "t": "Exporter un MP4 depuis l’éditeur installé de **HyperFrames** sur Mac peut signifier passer à la ligne de commande."
+      "h": "451dfb7528f0",
+      "t": "**HyperFrames** convient aux vidéos répétitives comme les graphiques hebdomadaires. La ligne de commande a produit un MP4, mais l’exportation a échoué dans l’éditeur Mac installé."
     },
     "rev:hyperframes:v.good[0]": {
       "h": "feac5e2f1229",
@@ -397,12 +397,12 @@
       "t": "GitHub, 2026, sous Linux"
     },
     "rev:hyperframes:perf": {
-      "h": "15ec06cd865e",
-      "t": "**Sur Mac, HyperFrames a effectué le rendu de ces vidéos environ deux à cinq fois plus vite que la version web d’EffectCraft.** Il a mis de 5,5 à 19 secondes, et EffectCraft de 16 à 92."
+      "h": "eeaa957b11b3",
+      "t": "**Sur Mac, HyperFrames a rendu ces vidéos bien plus vite que l'édition web d'EffectCraft.**"
     },
     "rev:hyperframes:perfText.summary": {
-      "h": "15ec06cd865e",
-      "t": "**Sur Mac, HyperFrames a effectué le rendu de ces vidéos environ deux à cinq fois plus vite que la version web d’EffectCraft.** Il a mis de 5,5 à 19 secondes, et EffectCraft de 16 à 92."
+      "h": "eeaa957b11b3",
+      "t": "**Sur Mac, HyperFrames a rendu ces vidéos bien plus vite que l'édition web d'EffectCraft.**"
     },
     "rev:hyperframes:perfText.scope": {
       "h": "d63962c323e7",
@@ -424,9 +424,9 @@
       "h": "1384cf00c551",
       "t": "HyperFrames Studio montre le titre passer de Autumn show à Winter show dans l’aperçu, puis revenir en arrière."
     },
-    "rev:hyperframes:quickTake": {
-      "h": "980453560c8c",
-      "t": "Utilisez **HyperFrames** pour des vidéos générées à partir de données. Gardez After Effects pour le fond vert."
+    "rev:hyperframes:intro": {
+      "h": "819ddc83171b",
+      "t": "HyperFrames transforme une page web en vidéo que vous pouvez mettre à jour avec de nouveaux mots ou chiffres. **Vous aurez peut-être besoin de la ligne de commande pour l’exporter.**"
     }
   }
 }

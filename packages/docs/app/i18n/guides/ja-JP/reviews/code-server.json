@@ -45,16 +45,16 @@
       "t": "**Agent-Native の中でエディターをカスタマイズしたい場合は、VS Code (OSS) をお試しください。**\n\n**Pylance や Microsoft の C# または C++ ツールに頼る場合は、VS Code をお使いください。** 1つのプロジェクトをノートパソコンとタブレットの両方から使うには、code-server を自分でホストできます。"
     },
     "rev:code-server:feedback": {
-      "h": "ecf2710c495b",
-      "t": "各プロジェクトのドキュメント、公開コード、Open VSX の掲載情報を確認しました。AI サービスにはサインインしていません。\n\n開発状況は、2025年12月から2026年11月まで、日付入りの公開リリースがあった月数で評価しています。"
+      "h": "0cbaa5fff18f",
+      "t": "各プロジェクトのドキュメント、公開コード、Open VSX の掲載情報を確認しました。AI サービスにはサインインしていません。"
     },
     "rev:code-server:desc": {
       "h": "c11ccdb86d89",
       "t": "VS Code (OSS) は、既存のプロジェクトを Agent-Native で開けますが、拡張機能カタログには Microsoft の人気ツールがいくつかありません。"
     },
     "rev:code-server:v.intro": {
-      "h": "53b3c743d251",
-      "t": "ショートカットは **VS Code (OSS)** についてこられます。Microsoftの拡張機能の一部は置いていかなければならないかもしれません。"
+      "h": "fef3dd38c186",
+      "t": "**VS Code (OSS)** は、既存のプロジェクトを Agent-Native で開きます。一部の Microsoft 拡張機能は利用できないため、移行する前に Open VSX を確認してください。"
     },
     "rev:code-server:v.good[0]": {
       "h": "da67e840fbf0",
@@ -85,12 +85,12 @@
       "t": "エディターでノートブックを開いた VS Code (OSS)"
     },
     "rev:code-server:slides[0].alt": {
-      "h": "101195dd15c5",
-      "t": "VS Code (OSS) で開いた TypeScript ファイル。「morning」を検索すると、1 行目と 4 行目でハイライトされます。下部にコメントを入力して削除すると、ファイルは元の状態に戻ります。"
+      "h": "04f40ca89d08",
+      "t": "VS Code (OSS) で TypeScript ファイル内の buildAgenda 関数を編集している様子。"
     },
     "rev:code-server:slides[0].clip.alt": {
-      "h": "101195dd15c5",
-      "t": "VS Code (OSS) で開いた TypeScript ファイル。「morning」を検索すると、1 行目と 4 行目でハイライトされます。下部にコメントを入力して削除すると、ファイルは元の状態に戻ります。"
+      "h": "04f40ca89d08",
+      "t": "VS Code (OSS) で TypeScript ファイル内の buildAgenda 関数を編集している様子。"
     },
     "rev:code-server:slides[1].alt": {
       "h": "a1393e3ab1ca",
@@ -521,8 +521,8 @@
       "t": "**別の言語への対応をすばやく追加できること**や、SSH 経由でサーバー上のプロジェクトを開けることが好評です。"
     },
     "rev:code-server:rep:fb[1].miss": {
-      "h": "9fb4caf8a4f8",
-      "t": "**軽快に動き続けるエディター。** VS Code でコンピューターの動作が遅くなると、数日間 Sublime Text に切り替える開発者もいます。"
+      "h": "8b23450e9af1",
+      "t": "パソコン全体の動作を重くせず、**応答性を維持するエディター**。"
     },
     "rev:code-server:rep:fb[1].q[0].text": {
       "h": "f47b8eaf31c9",
@@ -911,10 +911,6 @@
     "rev:code-server:story:extensions.clip.alt": {
       "h": "d97fcd8aec76",
       "t": "code-server で Pylance を検索しても拡張機能は見つかりません。"
-    },
-    "rev:code-server:quickTake": {
-      "h": "96b80f33c863",
-      "t": "さまざまな機器からアクセスするために **VS Code (OSS)** を自分でホストしてください。訪問者がホストでコマンドを実行できるため、そのアクセスを守ってください。"
     }
   }
 }

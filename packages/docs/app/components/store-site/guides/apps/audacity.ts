@@ -8,8 +8,6 @@ export const audacity: AppGuide = {
   id: "audacity",
   name: "Audacity",
   path: "/apps/reviews/audacity/",
-  quickTake:
-    "Choose **Audacity** for editing interviews. Audition saves work if you apply the same effects to a whole folder.",
   title: "Audacity review: Is it a good free alternative to Audition in 2027?",
   description:
     "Audacity suits people who record and clean up speech and want to stop paying. Keep Audition if you process files by the folder or trade sessions.",
@@ -35,7 +33,7 @@ export const audacity: AppGuide = {
   ],
   verdict: {
     intro:
-      "A pause in an interview gives **Audacity** a sample of fan noise to reduce throughout the recording.",
+      "**Audacity** lets you edit interviews and clean up background noise for free. Audition saves time if you need to apply the same effects to a whole folder.",
     good: [
       "**You can reduce steady noise.** Give Audacity a few seconds of fan noise or tape hiss on its own, and it cleans the rest of the recording with it.",
       "**Everyone you work with can have it.** Audacity is free on Windows, Mac and Linux, so a co-host or a whole class can use the same program without anyone paying for Audition.",
@@ -339,8 +337,8 @@ export const audacity: AppGuide = {
     {
       name: "Adobe Audition",
       quotes: [auditionQuote],
-      love: "**One editor still turns to Audition to repair damaged recordings.**",
-      miss: "**A former beta tester questioned the subscription.** They were still using CS6 in 2022.",
+      love: "**Repairing damaged recordings.**",
+      miss: "**A one-time purchase** for people still using an older edition.",
     },
     {
       name: "Audacity",
@@ -352,7 +350,7 @@ export const audacity: AppGuide = {
           href: "https://news.ycombinator.com/item?id=42260335",
         },
       ],
-      love: "**People love how quickly they can make a cut.** One person uses Audacity for simple edits after exporting from a bigger program. Another prefers it to REAPER for voice clips.",
+      love: "**Quick cuts and simple audio cleanup** without a subscription.",
       miss: "**They miss being able to count on it.** Some report lost recordings, and version 4 has put off some people who were happy with version 3. Others have long found Audacity awkward to use.",
     },
   ],

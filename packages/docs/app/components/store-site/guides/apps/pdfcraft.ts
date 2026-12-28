@@ -5,7 +5,6 @@ import {
   pdfcraftEditText,
   pdfcraftOcr,
   pdfcraftPageJump,
-  pdfcraftRedact,
   pdfcraftForms,
 } from "../clips";
 import type { AppGuide } from "../types";
@@ -16,8 +15,6 @@ export const pdfcraft: AppGuide = {
   id: "pdfcraft",
   name: "PdfCraft",
   path: "/apps/reviews/pdfcraft/",
-  quickTake:
-    "Use **PdfCraft** for sorting pages and filling forms. Choose another tool to redact sensitive information.",
   title: "PdfCraft review: Can you cancel Acrobat in 2027?",
   description:
     "PdfCraft is a free PDF editor for combining files, rearranging pages and filling forms. Changing one word shifted the layout in our test, and hidden text survived redaction.",
@@ -35,17 +32,17 @@ export const pdfcraft: AppGuide = {
   slides: [
     {
       src: "/store-preview/guides/pdfcraft-review/document-pdfcraft.webp",
-      alt: "NASA’s Earth at Night open in PdfCraft, with a list of tools on the left, two-page spreads in the middle and bookmarks on the right",
+      alt: "NASA’s Earth at Night in PdfCraft, with bookmarks beside the two-page spread.",
+      credit: works.earthAtNight,
+    },
+
+    {
+      src: "/store-preview/guides/pdfcraft-review/organize-pdfcraft.webp",
+      alt: "Selecting a page about Mount Etna in PdfCraft’s page organizer.",
       credit: works.earthAtNight,
     },
     clipSlide(pdfcraftPageJump),
     clipSlide(pdfcraftOcr),
-    {
-      src: "/store-preview/guides/pdfcraft-review/organize-pdfcraft.webp",
-      alt: "Page thumbnails in PdfCraft for Mac with a page about Mount Etna selected.",
-      credit: works.earthAtNight,
-    },
-    clipSlide(pdfcraftRedact),
     {
       src: "/store-preview/guides/pdfcraft-review/edit-pdfcraft.webp",
       alt: "PdfCraft for Mac with a paragraph selected above a photo of Mount Etna.",
@@ -54,7 +51,7 @@ export const pdfcraft: AppGuide = {
   ],
   verdict: {
     intro:
-      "A screen reader can still read a name from a picture description after you black it out in **PdfCraft**.",
+      "**PdfCraft** makes it easy to combine PDFs and rearrange pages. For sensitive redactions, use Acrobat Pro with cleanup turned on. PdfCraft’s command-line tool can leave blacked-out names in image descriptions.",
     good: [
       "**Find a page by its thumbnail.** You can spot an upside-down scan or a duplicate in a long document without opening each page.",
       "**Fill in ordinary forms.** In the web app you can enter your name and address, then type a signature and date.",
@@ -247,7 +244,7 @@ export const pdfcraft: AppGuide = {
       kind: "images",
       id: "redaction",
       heading: "Can PdfCraft black out private information?",
-      body: "**Marking a word doesn’t remove it.** In PdfCraft, click … and then Apply before you save, and search the saved copy for the word. Don’t use it on pages with photos. It can delete the whole picture.\n\nSaving before Apply left the word in the PDF without warning. After Apply, searching the saved copy found no matches. The clip shows PdfCraft’s web edition.\n\nAcrobat kept the photo but removed nearby words on other pages. Acrobat’s default cleanup removed the word everywhere we checked, but most pages lost their selectable text and became pictures.\n\nPdfCraft’s command-line tool removed the word from the page but left it in bookmarks and hidden picture descriptions. Cleanup deleted the bookmarks, but the descriptions still contained the word.",
+      body: "**Marking a word doesn’t remove it.** In PdfCraft, click … and then Apply before you save, and search the saved copy for the word. Don’t use it on pages with photos. It can delete the whole picture.\n\nSaving before Apply left the word in the PDF without warning. After Apply, searching the saved copy found no matches.\n\nAcrobat kept the photo but removed nearby words on other pages. Acrobat’s default cleanup removed the word everywhere we checked, but most pages lost their selectable text and became pictures.\n\nPdfCraft’s command-line tool removed the word from the page but left it in bookmarks and hidden picture descriptions. Cleanup deleted the bookmarks, but the descriptions still contained the word.",
       images: [
         {
           label: "PdfCraft",
@@ -336,7 +333,7 @@ export const pdfcraft: AppGuide = {
   reports: [
     {
       name: "PdfCraft",
-      love: "Fans like **getting away from the subscription**. One has already cancelled Acrobat.",
+      love: "**An alternative to paying for Acrobat** every month.",
       miss: "People miss **printing they can count on and sharp text**. These complaints come from PdfCraft’s public issue list, where people go when something breaks.",
       quotes: [
         {

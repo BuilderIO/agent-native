@@ -181,7 +181,7 @@ export const abletonLive: GuideData = {
     {
       name: "Ableton Live",
       love: "**It keeps things simple.** People praise its straightforward workflow and lack of unnecessary tinkering.",
-      miss: "**Fewer crashes.** One person who loves it says it crashes “almost every session”.",
+      miss: "**More reliable sessions.** Crashes can interrupt work.",
       quotes: [
         {
           text: "I recently bought an Akai MPK Mini IV and that's how I got into Ableton, which I really enjoy for its simplicity.",
@@ -199,7 +199,7 @@ export const abletonLive: GuideData = {
     },
     {
       name: "openDAW",
-      love: "**Its instruments.** One person was particularly impressed by them.",
+      love: "**The built-in instruments**, especially the way they model physical sounds.",
       miss: "**They miss their own plug-ins and a way to work offline.**",
       quotes: [
         {
@@ -219,7 +219,7 @@ export const abletonLive: GuideData = {
     {
       name: "Helio",
       love: "**People like its smooth, uncluttered look**, and sketching ideas away from their desk.",
-      miss: "**VST stability and clearer controls.** One user hit crashes with a VST synth, and even fans say it takes some learning.",
+      miss: "**More reliable VST plug-ins** and controls that are easier to learn.",
       quotes: [
         {
           text: "I really liked the UI of this app. It feels very smooth and looks amazing.",

@@ -1,16 +1,16 @@
 {
   "units": {
     "alt:claude-code:lead": {
-      "h": "6a3d42aa386b",
-      "t": "**Annuler dans Claude Code peut laisser certaines modifications.** Ses checkpoints ignorent les changements faits par commandes shell."
+      "h": "6030b88f453a",
+      "t": "**Préférez-vous conserver vos automatisations Claude Code ou choisir un modèle différent pour chaque projet ?**"
     },
     "alt:claude-code:quickTake": {
-      "h": "3397b98e7884",
-      "t": "**Claude Code** pour CLAUDE.md, les hooks et les plannings cloud Anthropic. **OpenCode** pour le choix du fournisseur, les modèles locaux et les modèles publics gratuits. **Codex CLI** pour OpenAI, Ollama/LM Studio et Codex Cloud."
+      "h": "e91f110b5c9f",
+      "t": "Gardez **Claude Code** pour CLAUDE.md, les hooks et les tâches planifiées dans le cloud.\n**OpenCode** prend en charge les modèles locaux et publics gratuits.\nChoisissez **Codex CLI** pour Codex Cloud, Ollama ou LM Studio."
     },
     "alt:claude-code:overview": {
-      "h": "ab5eac512747",
-      "t": "**Les trois modifient votre projet, exécutent ses tests et montrent les changements sans quitter la conversation.** Claude Code peut le faire à côté de votre fichier dans VS Code, et OpenCode dans son application de bureau. Codex CLI fonctionne dans un terminal, et ses créateurs indiquent que vous pouvez aussi poursuivre dans son application de bureau ou sur Codex Cloud."
+      "h": "1f580256f6bd",
+      "t": "**Vous voulez garder Claude Code tout en travaillant aussi avec Codex ou OpenCode ?** T3 Code réunit leurs conversations et leurs modifications dans une seule barre latérale. Si vous cherchez un autre agent, le tableau compare Claude Code, OpenCode et Codex CLI."
     },
     "alt:claude-code:orig.intro": {
       "h": "bd837983a393",
@@ -265,8 +265,8 @@
       "t": "La modification n’est pas encore appliquée."
     },
     "alt:claude-code:app:codex-cli.rev.intro": {
-      "h": "27ab4c136eed",
-      "t": "**Ses créateurs indiquent que Codex CLI s’exécute localement sur votre ordinateur.** Vous vous connectez avec ChatGPT ou une clé API pour utiliser les modèles d’OpenAI, ou vous le dirigez vers un serveur de modèles sur votre propre ordinateur."
+      "h": "0ea5c23d5555",
+      "t": "**Codex CLI s’installe gratuitement.** Pour les modèles OpenAI, connectez-vous avec un compte ChatGPT incluant l’accès CLI ou utilisez une clé API facturée séparément. Nous avons aussi exécuté un modèle local sans connexion."
     },
     "alt:claude-code:app:codex-cli.rev.good[0]": {
       "h": "83240088b5f9",
@@ -337,8 +337,8 @@
       "t": "**Conservez les instructions dans AGENTS.md quand c’est possible,** et utilisez Git pour annuler les modifications."
     },
     "alt:claude-code:compat.table.caption": {
-      "h": "9fd529a051f7",
-      "t": "Les trois outils travaillent directement sur votre code, vous n’avez donc pas de fichier de projet à convertir. Chaque application a sa propre façon de configurer les autorisations, les skills et les hooks."
+      "h": "b033697dac8b",
+      "t": "Ces outils ouvrent votre dossier existant. T3 Code exécute l’agent de votre choix, nous ne l’avons donc pas noté comme un quatrième agent."
     },
     "alt:claude-code:compat.table.col[0]": {
       "h": "cd20ee42e310",
@@ -365,16 +365,16 @@
       "t": "OpenCode utilise AGENTS.md si un dossier contient les deux fichiers, et son mode Claude Agent ignore les instructions de Claude Code. La fonction d’annulation ignore les fichiers exclus et **les nouveaux fichiers de plus de 2 MB**."
     },
     "alt:claude-code:compat.table.row[1].c[0]": {
-      "h": "0ef7eb9d4f68",
-      "t": "Uniquement si vous l’ajoutez dans les paramètres"
+      "h": "f607aebffef1",
+      "t": "Claude Code lit toujours CLAUDE.md"
     },
     "alt:claude-code:compat.table.row[1].c[1]": {
-      "h": "5e2c23eca99c",
-      "t": "Aucune commande pour annuler les modifications de fichiers"
+      "h": "16f98a0b02c1",
+      "t": "Choisissez New worktree pour une copie distincte"
     },
     "alt:claude-code:compat.table.row[1].c[2]": {
-      "h": "08f50ae407ee",
-      "t": "Codex CLI lit AGENTS.md. Vous pouvez ajouter CLAUDE.md aux noms de fichiers de remplacement dans les paramètres. Il sera alors lu si AGENTS.md est absent. Appuyer deux fois sur Échap ne fait revenir en arrière que dans la conversation. Pour revenir sur des modifications de fichiers, utilisez Git."
+      "h": "4781e33de573",
+      "t": "Ouvrez le même dossier et sélectionnez Claude Code. Tapez $ pour voir les compétences. Dans Settings → Tools, cherchez les serveurs MCP sous Found in your agents."
     },
     "alt:claude-code:cred[0].text": {
       "h": "033f7d52de60",
@@ -401,8 +401,8 @@
       "t": "Claude Code dans un terminal avec une session en attente de saisie, une en cours et deux terminées"
     },
     "orig:claude-code:ch[0].fit": {
-      "h": "9d248eeb598a",
-      "t": "pour travailler dans le terminal avec les modèles de Google"
+      "h": "f5dd4dad9f73",
+      "t": "pour garder Claude Code et examiner ses modifications aux côtés de Codex et d’OpenCode"
     },
     "orig:claude-code:perf.summary": {
       "h": "d04d0e92fcee",
@@ -493,16 +493,16 @@
       "t": "."
     },
     "cmp:claude-code:gridIntro": {
-      "h": "c5268cc69851",
-      "t": "**Les trois applications prennent en charge les instructions de projet, les autorisations, les compétences et les agents auxiliaires.** Claude Code et OpenCode décrivent les limites de leurs fonctions d’annulation, et Codex CLI ne permet pas d’annuler les modifications de fichiers.\n\nOpenCode prend en charge davantage de fournisseurs de modèles. Anthropic peut exécuter les tâches planifiées de Claude Code lorsque votre ordinateur est éteint, et Codex CLI peut ouvrir une session sur Codex Cloud."
+      "h": "50c77e733d92",
+      "t": "**Claude Code, OpenCode et Codex CLI prennent en charge les instructions de projet, les autorisations, les compétences et les agents auxiliaires.** T3 Code permet d’utiliser les trois dans une même fenêtre, nous le comparons donc séparément en tant qu’espace de travail. Claude Code et OpenCode précisent les limites de ce qu’ils peuvent annuler, et Codex CLI ne propose aucune annulation pour les modifications de fichiers.\n\nOpenCode prend en charge davantage de fournisseurs de modèles. Anthropic peut exécuter les tâches planifiées de Claude Code lorsque votre ordinateur est éteint, et Codex CLI peut ouvrir une session sur Codex Cloud."
     },
     "cmp:claude-code:takeaway": {
-      "h": "e4a3c0771b52",
-      "t": "**Passez à OpenCode** si vous voulez utiliser différents fournisseurs de modèles ou exécuter un modèle en local, y compris un modèle gratuit sur un projet public. \n\n**Passez à Codex CLI** si vous voulez les modèles d’OpenAI dans le terminal, un modèle sur votre propre ordinateur via Ollama ou LM Studio, ou une session sur Codex Cloud. Les modèles d’OpenAI nécessitent un forfait ChatGPT ou du crédit API ; un modèle local ne nécessite ni l’un ni l’autre. **Codex CLI n’a pas de fonction d’annulation pour les modifications de fichiers, donc Git est votre moyen de revenir en arrière.**\n\n**Restez avec Claude Code** si vous comptez sur vos paramètres et vos hooks Claude ou si vous voulez qu’Anthropic exécute des tâches planifiées pendant que votre portable est fermé."
+      "h": "cbed96b361b8",
+      "t": "**Passez à OpenCode** si vous voulez utiliser différents fournisseurs de modèles ou exécuter un modèle localement, y compris un modèle gratuit sur un projet public.\n\n**Passez à Codex CLI** si vous voulez les modèles d’OpenAI dans le terminal, un modèle sur votre propre ordinateur via Ollama ou LM Studio, ou une session sur Codex Cloud. Le CLI est gratuit. Les modèles OpenAI utilisent votre quota ChatGPT éligible ou une clé API facturée séparément. Un modèle local n’a besoin ni de l’un ni de l’autre. **Codex CLI n’a pas d’annulation pour les modifications de fichiers, donc Git reste votre moyen de revenir en arrière.**\n\n**Essayez T3 Code** si vous voulez passer en revue ensemble les modifications de Claude Code et de Codex. Vous continuez d’utiliser le compte propre à chaque agent.\n\n**Restez sur Claude Code** si vous dépendez de vos paramètres et hooks Claude ou si vous voulez qu’Anthropic exécute des tâches planifiées lorsque votre ordinateur portable est fermé."
     },
     "cmp:claude-code:method": {
-      "h": "703336e64028",
-      "t": "Nous avons évalué Codex CLI 0.180.0, Claude Code 2.1.355 et OpenCode 2.6.7 en décembre 2026. Pour les fonctionnalités, nous avons consulté la documentation des créateurs et le code public. Pour les coûts, nous avons consulté leurs grilles tarifaires. Les notes ne mesurent pas la qualité du code écrit par chaque application.\n\nNous avons chronométré trois tâches prédéfinies dans le terminal, sans modèle d’IA en cours d’exécution pour les trois applications.\n\nChaque fonctionnalité rapporte un point si elle est entièrement prise en charge et un demi-point si elle l’est partiellement. OpenCode obtient un demi-point pour les tâches planifiées lorsque votre ordinateur est éteint, car vous devez laisser une autre machine allumée. Codex CLI obtient un demi-point pour cette même ligne, car les sessions cloud existent, mais l’interface CLI n’a pas de commande de tâche planifiée.\n\nAvis des utilisateurs. Les sources de chaque application sont indiquées avec ses avis. Un avis positif rapporte un point et un avis mitigé, un demi-point.\n\nClaude Code et OpenCode ont chacun publié une version datée et numérotée chaque mois, de décembre 2025 à novembre 2026. Codex CLI a également publié une version stable chaque mois sur cette période, de rust-v0.65.0 le 4 décembre 2025 à rust-v0.170.0 le 18 novembre 2026.\n\nLes captures d’écran de Claude Code et d’OpenCode proviennent de leurs créateurs et montrent des projets différents. Certaines présentent des modèles antérieurs. Nous avons pris les deux captures de Codex CLI le 24 décembre 2026, avec la version 0.180.0 et le modèle qwen3:8b sur le même Mac, sans nous connecter. Un fichier du projet indiquait au modèle comment effectuer chaque tâche. Les premières tentatives de test ont échoué. Lors de l’une d’elles, le modèle a modifié le code de la boutique tout en affirmant que tous les tests avaient réussi.\n\nAnthropic crée Claude Code et le modèle Claude qui a rédigé ce guide. GPT d’OpenAI l’a modifié. Gemini de Google et Muse de Meta ont aidé à trier les avis des utilisateurs. OpenAI, Google et Meta créent aussi des outils de programmation."
+      "h": "57bd1dd71d3b",
+      "t": "Nous avons évalué Codex CLI 0.180.0, Claude Code 2.1.355 et OpenCode 2.6.7 en décembre 2026. Pour les fonctionnalités, nous avons consulté la documentation des créateurs et le code public. Pour les coûts, nous avons consulté leurs grilles tarifaires. Les notes ne mesurent pas la qualité du code écrit par chaque application.\n\nNous avons chronométré trois tâches prédéfinies dans le terminal, sans modèle d’IA en cours d’exécution pour les trois applications.\n\nChaque fonctionnalité rapporte un point si elle est entièrement prise en charge et un demi-point si elle l’est partiellement. OpenCode obtient un demi-point pour les tâches planifiées lorsque votre ordinateur est éteint, car vous devez laisser une autre machine allumée. Codex CLI obtient un demi-point pour cette même ligne, car les sessions cloud existent, mais l’interface CLI n’a pas de commande de tâche planifiée.\n\nAvis des utilisateurs. Les sources de chaque application sont indiquées avec ses avis. Un avis positif rapporte un point et un avis mitigé, un demi-point.\n\nLes captures d’écran de Claude Code et d’OpenCode proviennent de leurs créateurs et montrent des projets différents. Certaines présentent des modèles antérieurs. Nous avons pris les deux captures de Codex CLI le 24 décembre 2026, avec la version 0.180.0 et le modèle qwen3:8b sur le même Mac, sans nous connecter. Un fichier du projet indiquait au modèle comment effectuer chaque tâche. Les premières tentatives de test ont échoué. Lors de l’une d’elles, le modèle a modifié le code de la boutique tout en affirmant que tous les tests avaient réussi.\n\nAnthropic crée Claude Code et le modèle Claude qui a rédigé ce guide. GPT d’OpenAI l’a modifié. Gemini de Google et Muse de Meta ont aidé à trier les avis des utilisateurs. OpenAI, Google et Meta créent aussi des outils de programmation."
     },
     "cmp:claude-code:row:project-instructions.note": {
       "h": "f21dd8818d8b",
@@ -725,16 +725,16 @@
       "t": "Les autorisations d’OpenCode"
     },
     "cmp:claude-code:link[0]": {
-      "h": "a28c62554f55",
-      "t": "Configuration de Claude Code"
+      "h": "c0aca1aa4cae",
+      "t": "Test de T3 Code"
     },
     "cmp:claude-code:link[1]": {
-      "h": "ddbfd197b92c",
-      "t": "Codex CLI"
+      "h": "09ffc8a855e8",
+      "t": "Connexion et facturation de Codex CLI"
     },
     "cmp:claude-code:link[2]": {
-      "h": "9ac1a92890bd",
-      "t": "Application de bureau ChatGPT pour Windows"
+      "h": "ffe0ceda3bac",
+      "t": "Paramètres MCP de T3 Code"
     },
     "gr:alternatives/claude-code:Claude Code:Compatibility.s": {
       "h": "2a89f3794867",
@@ -757,12 +757,40 @@
       "t": "Édition web d’OpenCode avec un projet fictif Summit Studio ouvert. La saisie de @src/ dans la zone de message ouvre le sélecteur de mention de fichiers et fait défiler des fichiers TypeScript et CSS, puis le ferme et vide le champ de saisie."
     },
     "orig:claude-code:ch[1].fit": {
+      "h": "9d248eeb598a",
+      "t": "pour travailler dans le terminal avec les modèles de Google"
+    },
+    "orig:claude-code:ch[2].fit": {
       "h": "20cd4534d173",
       "t": "pour un assistant de terminal gratuit et open source qui valide chaque modification dans Git, avec le modèle de votre choix"
     },
-    "orig:claude-code:ch[2].fit": {
+    "cmp:claude-code:link[5]": {
+      "h": "9ac1a92890bd",
+      "t": "Application de bureau ChatGPT pour Windows"
+    },
+    "cmp:claude-code:link[4]": {
+      "h": "ddbfd197b92c",
+      "t": "Codex CLI"
+    },
+    "cmp:claude-code:link[3]": {
+      "h": "a28c62554f55",
+      "t": "Configuration de Claude Code"
+    },
+    "orig:claude-code:ch[3].fit": {
       "h": "6a1059012a0e",
       "t": "pour un agent gratuit et open source qui fonctionne avec le modèle de votre choix"
+    },
+    "alt:claude-code:compat.table.row[2].c[0]": {
+      "h": "0ef7eb9d4f68",
+      "t": "Uniquement si vous l’ajoutez dans les paramètres"
+    },
+    "alt:claude-code:compat.table.row[2].c[1]": {
+      "h": "5e2c23eca99c",
+      "t": "Aucune commande pour annuler les modifications de fichiers"
+    },
+    "alt:claude-code:compat.table.row[2].c[2]": {
+      "h": "08f50ae407ee",
+      "t": "Codex CLI lit AGENTS.md. Vous pouvez ajouter CLAUDE.md aux noms de fichiers de remplacement dans les paramètres. Il sera alors lu si AGENTS.md est absent. Appuyer deux fois sur Échap ne fait revenir en arrière que dans la conversation. Pour revenir sur des modifications de fichiers, utilisez Git."
     }
   }
 }

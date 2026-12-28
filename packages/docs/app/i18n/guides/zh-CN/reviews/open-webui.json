@@ -105,8 +105,8 @@
       "t": "我们核对了这些应用提供的功能。回答质量取决于你选择的模型。"
     },
     "rev:open-webui:method[3][0]": {
-      "h": "452183266835",
-      "t": "活动图统计代码变更次数。开发评分统计应用发布带日期版本的月份数。"
+      "h": "d1a5366dce5b",
+      "t": "活动图统计代码变更次数。"
     },
     "rev:open-webui:method[4][0]": {
       "h": "03e9926f9894",
@@ -469,12 +469,12 @@
       "t": "什么是模组"
     },
     "rev:open-webui:rep:fb[0].love": {
-      "h": "e769facad95d",
-      "t": "功能丰富，集于一处。有人称它作为应用“遥遥领先”，因为它提供代码、搜索、语音、图像和记忆功能。另一位用户表示，它对 Django 问题的回答“非常到位”。"
+      "h": "eb2550fdd745",
+      "t": "在一个应用中集齐**代码、搜索、语音、图片和记忆功能**。"
     },
     "rev:open-webui:rep:fb[0].miss": {
-      "h": "e2c86c7e2a69",
-      "t": "速度和界面布局。有人说，在浏览器中“按下按键到文字输入之间有 1 秒多延迟”。还有人说“侧边栏乱得像丛林，找聊天记录很费劲”。"
+      "h": "297e6b2e7842",
+      "t": "**更流畅的输入体验**，以及让对话更易查找的侧边栏。"
     },
     "rev:open-webui:rep:fb[0].q[0].text": {
       "h": "c848ed2d33d1",
@@ -509,12 +509,12 @@
       "t": "Hacker News，2026"
     },
     "rev:open-webui:rep:fb[1].love": {
-      "h": "2bc9a1ad7f11",
-      "t": "有人称它是“比 ChatGPT 本身更好的 ChatGPT 界面”，还有人称赞离线 Ollama 配置，认为它适合对隐私敏感的工作，“很难找到更好的选择”。\n\n一个使用自有模型的团队表示，它“很容易部署和维护”。"
+      "h": "82f05a123e6e",
+      "t": "**用于本地模型的熟悉界面**，且在私有服务器上维护简单。"
     },
     "rev:open-webui:rep:fb[1].miss": {
-      "h": "bc5dac7a1e7d",
-      "t": "作为聊天窗口来说，它有点笨重。有人下载了好几 GB 的依赖项后放弃了，另一个人则提到“庞大的 Docker 镜像”和界面上的不足。\n\n还有人发现，即使所有模型都托管在别处，它仍然占用了“惊人的 960 MB”内存。"
+      "h": "bf9015b52142",
+      "t": "**更小的下载体积**和更低的内存占用。"
     },
     "rev:open-webui:rep:fb[1].q[0].text": {
       "h": "331ddcf0de52",
@@ -723,10 +723,6 @@
     "rev:open-webui:story:extra-setup.clip.alt": {
       "h": "436d70387991",
       "t": "隔离的 Open WebUI 0.14.3 Admin Settings Web Search 页面中，开启 Enable Web Search 会显示 Web Search Confirmation 开关、关闭的 Web Search Engine 选择器、Search Limits 和 Domain Filter List，再次关闭后隐藏，且不输入 API 密钥、不选择引擎、不运行搜索"
-    },
-    "rev:open-webui:quickTake": {
-      "h": "3e8bb06f2062",
-      "t": "本地聊天请选择 **Open WebUI**。完整版本提供文档搜索，而安装版本则将其省略。"
     }
   }
 }

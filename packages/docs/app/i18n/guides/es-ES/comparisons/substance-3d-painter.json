@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:substance-3d-painter:lead": {
-      "h": "5639a026525f",
-      "t": "**Revisa el horneado antes de empezar a pintar.** Material Maker puede dejarte con un mapa en blanco sin aviso."
+      "h": "53962a297522",
+      "t": "**Pintar un modelo nuevo te da más libertad que retomar el proyecto de Substance de un compañero.**"
     },
     "alt:substance-3d-painter:quickTake": {
-      "h": "8965dcce6631",
-      "t": "**Substance 3D Painter** para proyectos SPP y trabajo en equipo. **TextureCraft** resulta familiar en props nuevos. **ArmorPaint** para pintar directo sin suscripción."
+      "h": "540b14bf80ce",
+      "t": "Quédate con **Substance 3D Painter** para proyectos SPP compartidos.\nPrueba **TextureCraft** para herramientas familiares en nuevos objetos.\nElige **ArmorPaint** para pintar directamente sin suscripción."
     },
     "alt:substance-3d-painter:overview": {
       "h": "c40d2ce5a2cf",
@@ -405,8 +405,8 @@
       "t": "Una máquina de pintura verde con botes de colores en Substance 3D Painter, con los materiales a la izquierda y las capas a la derecha"
     },
     "orig:substance-3d-painter:perf.summary": {
-      "h": "5af73ca64382",
-      "t": "**TextureCraft creó un proyecto y horneó sus mapas antes que Substance 3D Painter** en un Mac, donde Painter hornea en el procesador. Painter exportó las texturas en aproximadamente la mitad de tiempo.\n\nLa nota de velocidad corresponde a la aplicación para Mac de TextureCraft, versión 0.7.4. Get abre la versión web, 0.7.3, que todavía no tiene nota de velocidad."
+      "h": "a4c8104e21fc",
+      "t": "**TextureCraft creó un proyecto y horneó sus mapas antes que Substance 3D Painter** en un Mac, donde Painter hornea en el procesador. Painter exportó las texturas mucho antes.\n\nLa B junto a Painter corresponde a la app de Mac de TextureCraft. Get instala la edición web, más lenta, que obtuvo una D frente a la app de Mac."
     },
     "orig:substance-3d-painter:perf.scope": {
       "h": "b03eaf939d88",
@@ -517,12 +517,12 @@
       "t": "TextureCraft muestra el ajuste OpenColorIO pero no te deja usarlo. ArmorPaint puede aplicar una tabla de búsqueda .cube a la vista previa, pero no puede cargar la configuración OpenColorIO de un estudio. No se encontraron ajustes OpenColorIO en Material Maker en Mac."
     },
     "cmp:substance-3d-painter:fb[1].miss": {
-      "h": "22d8b4dc0e3a",
-      "t": "**Algunos problemas de las primeras versiones.** A un usuario le costó encontrar controles clave del pincel, y otro sufrió cierres al iniciar en Windows antes de que una actualización posterior eliminara una comprobación de memoria que se consideraba la posible causa."
+      "h": "acc904ec3e7f",
+      "t": "**Controles de pincel más evidentes.** Versiones anteriores de Windows también recibieron quejas por cierres inesperados al iniciar."
     },
     "cmp:substance-3d-painter:trial.summary": {
-      "h": "5af73ca64382",
-      "t": "**TextureCraft creó un proyecto y horneó sus mapas antes que Substance 3D Painter** en un Mac, donde Painter hornea en el procesador. Painter exportó las texturas en aproximadamente la mitad de tiempo.\n\nLa nota de velocidad corresponde a la aplicación para Mac de TextureCraft, versión 0.7.4. Get abre la versión web, 0.7.3, que todavía no tiene nota de velocidad."
+      "h": "a4c8104e21fc",
+      "t": "**TextureCraft creó un proyecto y horneó sus mapas antes que Substance 3D Painter** en un Mac, donde Painter hornea en el procesador. Painter exportó las texturas mucho antes.\n\nLa B junto a Painter corresponde a la app de Mac de TextureCraft. Get instala la edición web, más lenta, que obtuvo una D frente a la app de Mac."
     },
     "cmp:substance-3d-painter:trial.method": {
       "h": "4447209bf69a",
@@ -695,6 +695,18 @@
     "cmp:substance-3d-painter:trial.scope": {
       "h": "b03eaf939d88",
       "t": "Tiempos medianos de tres tareas en un Mac con chip M4 · 28 de diciembre de 2026"
+    },
+    "cmp:substance-3d-painter:add[1].scope": {
+      "h": "5dd67cccd9f9",
+      "t": "Tres rondas en un Mac · 28 de diciembre de 2026"
+    },
+    "cmp:substance-3d-painter:add[1].summary": {
+      "h": "30c861037af8",
+      "t": "**La app de Mac horneó los mapas mucho antes que TextureCraft en un navegador.** También importó el modelo y exportó las imágenes más rápido. Painter no participó en esta comparativa."
+    },
+    "cmp:substance-3d-painter:add[1].method": {
+      "h": "4a25b8de0039",
+      "t": "Get instala TextureCraft 0.7.3 para la web. La comparamos con la app de Mac 0.7.4 del desarrollador en tres rondas alternas en un Mac con chip M4 y 16 GB de memoria. Chrome usó el chip gráfico. El tiempo intermedio de horneado fue de unos 11 minutos en la web y 23 segundos en la app. Exportar 18 imágenes tardó unos 26 segundos y 3.5 segundos respectivamente, e importar tardó 5.3 y 0.5 segundos. La página web se congeló durante el horneado, así que usamos un cronómetro hasta que apareció Bake finished. El tiempo en Mac incluye volver al modo de pintura. Los tiempos de exportación en la web son aproximados. Usamos la finalización visible antes de un redibujado tardío. El grabador marcó una ejecución porque el botón cambió de color antes del clic."
     }
   }
 }

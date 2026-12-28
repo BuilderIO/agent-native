@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:tldraw:lead": {
-      "h": "3f956b2febf8",
-      "t": "**Tu veux qu’un seul mot ressorte dans une étiquette ?** Tu peux le mettre en gras dans tldraw, mais Excalidraw met en forme toute l’étiquette."
+      "h": "074fa9e9f970",
+      "t": "**Vos invités vont-ils esquisser avec vous une seule fois, ou le tableau va-t-il devenir une collection de pages et de notes ?**"
     },
     "alt:tldraw:quickTake": {
-      "h": "387f77d93782",
-      "t": "Choisis **tldraw** pour les pages dans un tableau et les liens en lecture seule en direct. Croque aussitôt avec des invités ou intègre-le à un produit avec **Excalidraw**. Garde les tableaux près des notes avec **AFFiNE**."
+      "h": "3cbde5de80bb",
+      "t": "Utilisez **Excalidraw** pour des croquis avec des invités ou un canevas intégré.\nChoisissez **tldraw** pour plusieurs pages et des liens en lecture seule en direct.\nEssayez **AFFiNE** pour garder vos dessins à côté de vos notes."
     },
     "alt:tldraw:overview": {
       "h": "a6300ff9a55c",
@@ -373,8 +373,8 @@
       "t": "Comparer les alternatives à tldraw"
     },
     "orig:tldraw:perf.summary": {
-      "h": "e82f50511ed2",
-      "t": "**tldraw et Excalidraw ont tous deux semblé instantanés**, terminant chaque tâche en un tiers de seconde ou moins, même si l’annulation plus rapide d’Excalidraw lui a donné une note d’avance. AFFiNE était sensiblement en retard sur le même tableau, prenant plusieurs secondes par retouche."
+      "h": "db75a80f961a",
+      "t": "**tldraw et Excalidraw ont tous deux semblé instantanés sur chaque tâche**, même si l'annulation plus rapide d'Excalidraw lui a donné une note d'avance. AFFiNE était nettement à la traîne sur le même tableau."
     },
     "orig:tldraw:perf.scope": {
       "h": "d647cce2abdc",
@@ -525,8 +525,8 @@
       "t": "**Les gens aiment la rapidité avec laquelle ils peuvent commencer à dessiner dans tldraw** et la façon dont il fonctionne avec un stylo. Deux personnes décrivent le partage d'un canevas avec des agents de codage."
     },
     "cmp:tldraw:fb[0].miss": {
-      "h": "5fb1c0581b84",
-      "t": "**Trouver et conserver un ancien travail est un point sensible.** Certaines personnes ont perdu leurs tableaux, dont une qui venait de créer un compte."
+      "h": "5416f2df53f2",
+      "t": "**Retrouver et conserver d’anciens tableaux.** Certaines personnes ont signalé avoir perdu du travail."
     },
     "cmp:tldraw:fb[0].q[0].text": {
       "h": "f0eec77a2590",
@@ -565,8 +565,8 @@
       "t": "**Les gens aiment le peu de choses à penser dans Excalidraw.** Certains aiment son style sommaire."
     },
     "cmp:tldraw:fb[1].miss": {
-      "h": "33e93e1c0687",
-      "t": "**Certains le dépassent.** D'autres ont du mal à garder une trace des dessins. Une personne a opté pour draw.io parce que le look semblait trop décontracté pour les clients."
+      "h": "5fb6967163ae",
+      "t": "**Suivre l’évolution des dessins** à mesure que les projets grandissent."
     },
     "cmp:tldraw:fb[1].q[0].text": {
       "h": "17507e468d6e",
@@ -597,8 +597,8 @@
       "t": "Médiane de trois séries · 26 décembre 2026"
     },
     "cmp:tldraw:trial.summary": {
-      "h": "e82f50511ed2",
-      "t": "**tldraw et Excalidraw ont tous deux semblé instantanés**, terminant chaque tâche en un tiers de seconde ou moins, même si l’annulation plus rapide d’Excalidraw lui a donné une note d’avance. AFFiNE était sensiblement en retard sur le même tableau, prenant plusieurs secondes par retouche."
+      "h": "db75a80f961a",
+      "t": "**tldraw et Excalidraw ont tous deux semblé instantanés sur chaque tâche**, même si l'annulation plus rapide d'Excalidraw lui a donné une note d'avance. AFFiNE était nettement à la traîne sur le même tableau."
     },
     "cmp:tldraw:trial.method": {
       "h": "3db64b5809f0",

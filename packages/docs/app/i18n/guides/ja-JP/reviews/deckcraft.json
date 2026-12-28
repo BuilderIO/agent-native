@@ -53,8 +53,8 @@
       "t": "DeckCraft は、自分で作成するプレゼン向けの無料オープンソースエディターです。タブ、サムネイル、発表者ノートの配置は PowerPoint と同じです。プレゼン内の動画や複雑なアニメーションはリハーサルが必要です。また、Web 版ではパソコンにインストールされたフォントを使えません。"
     },
     "rev:deckcraft:v.intro": {
-      "h": "bdf94d63dfdf",
-      "t": "Web版の**DeckCraft**にアウトラインを貼り付けると、リンクや太字テキストが消えたり、選択したタイトルが置き換わったりすることがあります。"
+      "h": "daf140be2341",
+      "t": "**DeckCraft** は、PowerPoint ユーザーが使い慣れた位置にスライドや発表者ノートを配置します。特にカスタムフォントやアニメーションを使用しているスライドの場合は、発表前にリハーサルを行ってください。"
     },
     "rev:deckcraft:v.good[0]": {
       "h": "5574ede02ceb",
@@ -349,12 +349,12 @@
       "t": "DeckCraft で .ppt ファイルから失われる要素"
     },
     "rev:deckcraft:rep:fb[0].love": {
-      "h": "9d4c81f6f0d3",
-      "t": "あるユーザーは、性能の低いノートパソコンでも DeckCraft が快適に動くと評価しています。別のユーザーは、スクリプトで操作できる点を気に入っています。"
+      "h": "0808b9fef99b",
+      "t": "**控えめなスペックのノートPCでの動作**と、編集をスクリプト化できる選択肢。"
     },
     "rev:deckcraft:rep:fb[0].miss": {
-      "h": "8080524bff9a",
-      "t": "ある発表者は観客に発表者メモが見えたと報告しました。この GitHub イシューは上記のカウントには含まれていません。"
+      "h": "39e3d95a6bdc",
+      "t": "**非公開の発表者ノート。** 共有画面にノートが表示されてしまったというGitHub報告がありますが、上記の件数には含まれていません。"
     },
     "rev:deckcraft:rep:fb[0].q[0].text": {
       "h": "dd504ca20d23",
@@ -501,8 +501,8 @@
       "t": "Slide Sorter に表示された DeckCraft 標準搭載の Northern Lights デッキです。Flag overflow には、スライド1で高すぎるテキストボックスが1つ表示されています。それをクリックすると、そのスライドが開いて該当するサブタイトルが選択され、ボックスの下に2行目が表示されます。その後、スライド一覧に戻ります。"
     },
     "rev:deckcraft:perf": {
-      "h": "4b5740128a43",
-      "t": "**465 枚のプレゼンテーションの PDF を最も早く作ったのは PowerPoint でした。** かかった時間は PowerPoint が数秒、Open Slide が約9秒、DeckCraft の Web 版が4分近くでした。PowerPoint ファイルの保存は DeckCraft が PowerPoint より少し早く、プレゼンテーションを最初に開いたのは PowerPoint でした。なお、DeckCraft の PDF 書き出しはその後、約 2 倍の速さになっています。"
+      "h": "0b40a68f8af0",
+      "t": "**非常に長いデッキの PDF を最も早く作ったのは PowerPoint で、Open Slide を上回りました。** DeckCraft のウェブ版ははるかに遅れました。PowerPoint ファイルの保存は DeckCraft が PowerPoint より少し早く、デッキを最初に開いたのは PowerPoint でした。DeckCraft の PDF 書き出しはその後速くなりました。"
     },
     "rev:deckcraft:story:fonts-in-deckcraft.clip.alt": {
       "h": "16a9dbd84616",
@@ -515,10 +515,6 @@
     "rev:deckcraft:story:copy-and-paste-in-deckcraft.clip.alt": {
       "h": "0424a72cc18a",
       "t": "スライド1で Northern Lights タイトルが選択された DeckCraft ウェブエディターで、Command-V が一致する書式でプレーンテキスト Aurora Season Guide を貼り付け、元に戻すと Northern Lights に復元されます"
-    },
-    "rev:deckcraft:quickTake": {
-      "h": "d068a7bc4e87",
-      "t": "発表用コンピューターでリハーサルしてください。**DeckCraft**のWeb版では、インストール済みのフォントは使えません。"
     }
   }
 }

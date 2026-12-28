@@ -159,8 +159,8 @@ export const chatgpt: GuideData = {
   feedback: [
     {
       name: "ChatGPT",
-      love: "Having a lot in one place. One person called it “just so far ahead” as an app for its code, search, voice, images and memory. Another built a working room booking system in four hours: “it felt like a breeze”. A third uploads research papers and asks for a quiz at the end.",
-      miss: "Speed and order. One person describes a “1+ second delay from keypress to input” in the web version. Another says “The sidebar is jungle, and trying to find chats is tough”.",
+      love: "**Code, search, voice, pictures and memory in one place.** People use them for everything from building apps to studying research papers.",
+      miss: "**Faster typing and an easier way to organize chats.** The web app can lag behind the keyboard.",
       quotes: [
         {
           text: "just so far ahead",
@@ -190,8 +190,8 @@ export const chatgpt: GuideData = {
     },
     {
       name: "Open WebUI",
-      love: "One person calls it “a better ChatGPT interface than ChatGPT”. A parent who runs it at home says their teenager has “their own account they can use on our home network”.\n\nA team that uses it with its own models says it “is easy to stand up and maintain”.",
-      miss: "It is heavy for a chat window. One person gave up “after the first 12 gigabytes” of downloads.\n\nAnother saw it use “a whopping 960 MB” of memory with every model hosted elsewhere.",
+      love: "**A familiar chat interface** for running models at home.",
+      miss: "**Smaller downloads and lower memory use**, even when the models run elsewhere.",
       quotes: [
         {
           text: "a better ChatGPT interface than ChatGPT",
@@ -265,5 +265,5 @@ export const chatgpt: GuideData = {
   takeaway:
     "**Switch to Open WebUI** if you want most of ChatGPT’s everyday tools on a server you run, including voice, memory across chats and prompts on a schedule, or chat for a family or team. \n\n**Switch to Jan** if you want to download an app and chat with a model on your own computer, with no server to run. Chats with its own model stay on your computer, but that model is small, so check the facts it gives you.\n\nTry **Gemini** for quick questions in your browser without signing in. You’ll need a Google Account to attach files or keep your chats.\n\n**Stay with ChatGPT** if you want a model ready to use, or you rely on image making, live video or a phone app.\n\nYou can also use ChatGPT for built-in tools and run Open WebUI or Jan with a local model for chats you want to keep on your computer.",
   method:
-    "We checked features and limits in the documentation from OpenAI, Open WebUI, Jan and Google. We graded the version of Open WebUI you install here and the stable Jan desktop app. We also tried Jan 0.8.8 with its own model on a Mac mini with 16 GB of memory.\n\nWe made 10 two-message chats from recipe data in the OpenAI Cookbook and saved them in ChatGPT’s conversations.json format. Open WebUI 0.14.3 imported all 10 on Linux. We checked the saved titles, both messages in each chat, who said what and the order. In a separate test, the Linux file picker hid the ZIP. We extracted conversations.json and imported it. Both chats in that file reopened after a page reload. We didn’t test attachments or moving chats back to ChatGPT. Only the ten-chat test counts toward the import grade. It doesn’t affect the rankings.\n\nUser feedback. Each app’s sources are listed with its reports. A positive report is worth one point and a mixed one half.\n\nDevelopment counts months with a dated release of the app. Google’s release notes and Workspace announcements show updates to the Gemini web app in all 12 months.\n\nPictures. The pictures of ChatGPT are OpenAI’s own, from its App Store page. Both pictures of Jan are ours.\n\nOpenAI makes ChatGPT and the GPT model that edited this guide. Anthropic’s Claude drafted it, and two other competing assistants, Google’s Gemini and Meta’s Muse, helped sort user reports.",
+    "We checked features and limits in the documentation from OpenAI, Open WebUI, Jan and Google. We graded the version of Open WebUI you install here and the stable Jan desktop app. We also tried Jan 0.8.8 with its own model on a Mac mini with 16 GB of memory.\n\nWe made 10 two-message chats from recipe data in the OpenAI Cookbook and saved them in ChatGPT’s conversations.json format. Open WebUI 0.14.3 imported all 10 on Linux. We checked the saved titles, both messages in each chat, who said what and the order. In a separate test, the Linux file picker hid the ZIP. We extracted conversations.json and imported it. Both chats in that file reopened after a page reload. We didn’t test attachments or moving chats back to ChatGPT. Only the ten-chat test counts toward the import grade. It doesn’t affect the rankings.\n\nUser feedback. Each app’s sources are listed with its reports. A positive report is worth one point and a mixed one half.\n\nPictures. The pictures of ChatGPT are OpenAI’s own, from its App Store page. Both pictures of Jan are ours.\n\nOpenAI makes ChatGPT and the GPT model that edited this guide. Anthropic’s Claude drafted it, and two other competing assistants, Google’s Gemini and Meta’s Muse, helped sort user reports.",
 };

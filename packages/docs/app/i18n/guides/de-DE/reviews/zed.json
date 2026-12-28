@@ -45,16 +45,16 @@
       "t": "**Probieren Sie Zed aus, wenn Sie oft mehrere Dateien gemeinsam bearbeiten** oder Claude Code oder Codex neben Ihrem Code nutzen möchten. **Bleiben Sie bei VS Code, wenn Sie Notebooks, den Merge-Editor oder eine Erweiterung brauchen, für die es keinen Ersatz gibt.** Bleiben Sie bei Cursor, wenn Ihnen dessen Tab-Vorschläge fehlen würden.\n\nÖffnen Sie eine Woche lang ein echtes Projekt in Zed und notieren Sie jedes Mal, wenn Sie zurückwechseln."
     },
     "rev:zed:feedback": {
-      "h": "05fcd98af65a",
-      "t": "Die Bewertungen vergleichen Zed mit VS Code. Wir haben beide Mac-Apps verwendet, um Dateien zu bearbeiten, ein Programm im Terminal auszuführen, Fehler zu beheben, Git-Änderungen zu prüfen und einen Merge-Konflikt zu lösen.\n\nWeitere Funktionen stammen aus der Dokumentation und öffentlichem Code. Für die Empfehlungen zum Wechsel von Cursor haben wir die Dokumentation, Bilder und Nutzerberichte zu Cursor herangezogen.\n\nBei der Entwicklung zählen Monate mit einer datierten öffentlichen Veröffentlichung von Dezember 2025 bis November 2026. Einschätzungen dazu, wie schnell sich Zed anfühlt, stammen von Nutzern."
+      "h": "3a4395ea33ed",
+      "t": "Die Bewertungen vergleichen Zed mit VS Code. Wir haben beide Mac-Apps verwendet, um Dateien zu bearbeiten, ein Programm im Terminal auszuführen, Fehler zu beheben, Git-Änderungen zu prüfen und einen Merge-Konflikt zu lösen.\n\nWeitere Funktionen stammen aus der Dokumentation und öffentlichem Code. Für die Empfehlungen zum Wechsel von Cursor haben wir die Dokumentation, Bilder und Nutzerberichte zu Cursor herangezogen.\n\nEinschätzungen dazu, wie schnell sich Zed anfühlt, stammen von Nutzern."
     },
     "rev:zed:desc": {
       "h": "5a0bf8250836",
       "t": "Zed ist ein kostenloser Open-Source-Code-Editor, der den KI-Agenten Ihrer Wahl ausführt oder ganz ohne Agenten arbeitet. Zum Bearbeiten brauchen Sie kein Konto.\n\nZed hat einen eigenen Erweiterungskatalog. Prüfen Sie daher vor dem Wechsel, ob es die Tools gibt, auf die Sie angewiesen sind."
     },
     "rev:zed:v.intro": {
-      "h": "d92156e4fc10",
-      "t": "Wenn du Datenbanken in VS Code durchsuchst, kann ein Wechsel zu **Zed** bedeuten, eine andere App zu öffnen. Seine Erweiterungen können keine Panels hinzufügen."
+      "h": "302d76f5c48f",
+      "t": "**Zed** lässt dich ohne Konto mit dem Programmieren beginnen und einen KI-Agenten hinzufügen, wenn du möchtest. Prüfe den Erweiterungskatalog auf die Tools, auf die du dich in VS Code verlässt."
     },
     "rev:zed:v.good[0]": {
       "h": "7cccb76488fd",
@@ -453,12 +453,12 @@
       "t": "Gemeinsam in Zed arbeiten"
     },
     "rev:zed:rep:fb[0].love": {
-      "h": "65229a9bcb35",
-      "t": "Viele loben, **wie schnell und leicht sich Zed anfühlt**. Ein Entwickler, der von VS Code gewechselt ist, fand es gut, dass sich die KI ausschalten lässt."
+      "h": "c0c214077ef1",
+      "t": "**Ein schneller, schlanker Editor** mit der Option, KI auszuschalten."
     },
     "rev:zed:rep:fb[0].miss": {
-      "h": "d55c3f8152dc",
-      "t": "**Erweiterungen, die sie in VS Code nutzen.** Ein Entwickler konnte ein Tool für Chipdesigner nicht mitnehmen. Ein anderer fand es anstrengend, viele geänderte Dateien in einer Ansicht zu überprüfen."
+      "h": "0f669574270d",
+      "t": "**Mehr VS Code-Erweiterungen** und eine einfachere Möglichkeit, Änderungen über viele Dateien hinweg zu prüfen."
     },
     "rev:zed:rep:fb[0].q[0].text": {
       "h": "97bf9c94b3a3",
@@ -489,8 +489,8 @@
       "t": "Viele schätzen, **wie schnell sie Unterstützung für eine weitere Sprache hinzufügen** und ein Projekt per SSH auf einem Server öffnen können."
     },
     "rev:zed:rep:fb[1].miss": {
-      "h": "9fb4caf8a4f8",
-      "t": "**Ein Editor, der reaktionsschnell bleibt.** Ein Entwickler wechselt manchmal für ein paar Tage zu Sublime Text, wenn VS Code den Computer ausbremst."
+      "h": "8b23450e9af1",
+      "t": "**Ein Editor, der flüssig reagiert**, ohne den restlichen Computer auszubremsen."
     },
     "rev:zed:rep:fb[1].q[0].text": {
       "h": "f47b8eaf31c9",
@@ -517,12 +517,12 @@
       "t": "Hacker News, April 2024"
     },
     "rev:zed:rep:fb[2].love": {
-      "h": "1a406dceaae6",
-      "t": "Viele loben **Cursors Tab-Vorschläge**. Ein Entwickler lässt den Editor und das Agents-Fenster im selben Projekt geöffnet."
+      "h": "7413c8bd5dba",
+      "t": "**Tab-Vorschläge** beim Schreiben von Code."
     },
     "rev:zed:rep:fb[2].miss": {
-      "h": "8b6bb04f8836",
-      "t": "**Das vertraute VS Code-Layout.** Ein Entwickler überlegte, Cursor wegen der Änderung den Rücken zu kehren."
+      "h": "163d7a4d21f6",
+      "t": "**Das vertraute VS Code-Layout.**"
     },
     "rev:zed:rep:fb[2].q[0].text": {
       "h": "b856ab1cf972",
@@ -887,10 +887,6 @@
     "rev:zed:story:changes.clip.alt": {
       "h": "085932ece36e",
       "t": "Der Zed-Editor mit einer fiktiven schedule.ts-Datei, bei dem das Ändern von rounds von 6 auf 8 und Speichern den Git-Rand aufleuchten lässt, git diff Uncommitted Changes nebeneinander zeigt und Undo und Speichern dann rounds 6 wiederherstellen"
-    },
-    "rev:zed:quickTake": {
-      "h": "9b9a0673bc49",
-      "t": "Probiere **Zed** für integriertes Debugging in Python und TypeScript. Du kannst ohne Konto mit dem Bearbeiten beginnen."
     }
   }
 }
