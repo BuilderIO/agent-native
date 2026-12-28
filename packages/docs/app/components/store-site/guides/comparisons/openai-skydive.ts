@@ -107,7 +107,7 @@ export const openaiSkydive: GuideData = {
     ],
   },
   gridIntro:
-    "Freefall, Opensky, DeskDive and LocalDive are covered on this page without grades. Their columns show what our Linux tests and their makers’ docs support, not a ranking. On a Mac order form, Freefall finished 8 of 9 attempts. DeskDive’s highlight is guidance, not an edit.",
+    "Freefall, Opensky, DeskDive and LocalDive are covered on this page without grades. Their columns show what our Linux tests and their makers’ docs support, not a ranking. On a Mac order form, Freefall nearly matched Skydive. DeskDive’s highlight is guidance, not an edit.",
   feedback: [
     {
       name: "Skydive",
