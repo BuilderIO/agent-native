@@ -568,10 +568,6 @@
       "h": "ce34a9f90f87",
       "t": "O Excalidraw reabriu um quadro cheio quase instantaneamente do navegador. O Miro o carregou pela internet em um pouco mais de três segundos. Quadros menores podem parecer muito mais próximos."
     },
-    "rev:excalidraw:story:arrows-stay-attached.clip.alt": {
-      "h": "7b1af0df49ff",
-      "t": "A tela do Excalidraw com caixas Draft, Review e Publish onde arrastar a caixa Review para baixo estica ambas as setas vinculadas para que permaneçam presas a ela, e Undo devolve Review e as duas setas ao lugar inicial"
-    },
     "rev:excalidraw:story:many-drawings.clip.alt": {
       "h": "ef890eae25c7",
       "t": "O aplicativo web Excalidraw com um diagrama Draft, Review e Publish onde a caixa Save to abre mostrando as opções Save to disk, Shareable link e Excalidraw+, e Escape fecha a caixa de volta para o diagrama"

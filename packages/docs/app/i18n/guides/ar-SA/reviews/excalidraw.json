@@ -568,10 +568,6 @@
       "h": "ce34a9f90f87",
       "t": "أعاد Excalidraw فتح لوحة مزدحمة على الفور تقريبًا من المتصفح. حمّلها Miro عبر الإنترنت في أكثر من ثلاث ثوانٍ بقليل. قد تبدو اللوحات الأصغر أقرب بكثير في الإحساس."
     },
-    "rev:excalidraw:story:arrows-stay-attached.clip.alt": {
-      "h": "7b1af0df49ff",
-      "t": "لوحة Excalidraw مع صناديق Draft وReview وPublish حيث يؤدي سحب صندوق Review إلى الأسفل إلى تمديد السهمين المرتبطين بحيث يبقيا متصلين به، ثم يعيد Undo صندوق Review والسهمين إلى أماكنهما الأصلية"
-    },
     "rev:excalidraw:story:many-drawings.clip.alt": {
       "h": "ef890eae25c7",
       "t": "تطبيق Excalidraw على الويب مع مخطط Draft و Review و Publish حيث يفتح حوار Save to ويُظهر خيارات Save to disk و Shareable link و Excalidraw+، ثم يغلق Escape الحوار ويعيد المخطط"

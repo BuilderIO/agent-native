@@ -500,10 +500,6 @@
       "h": "25c1d8a13c42",
       "t": "Una semana sintética en Agent-Native Calendar que muestra la barra lateral con Scheduling, Meet with y My calendars, Find a new time en el panel del evento y el mod opcional Conflict Preview sugiriendo 1 PM y 2 PM para una reunión con solapamiento"
     },
-    "rev:calendar:story:week-planning.clip.alt": {
-      "h": "5e64d4eab2a2",
-      "t": "En Agent-Native Calendar, se abre una búsqueda de «Orchid 30» sobre la cuadrícula semanal. Al cerrar la búsqueda, vuelve a mostrarse la misma semana."
-    },
     "rev:calendar:quickTake": {
       "h": "a220dc4c2619",
       "t": "Usa **Agent-Native Calendar** para planificar en tu escritorio. Mantén Google Calendar para avisos del teléfono e importar eventos repetitivos."

@@ -500,10 +500,6 @@
       "h": "25c1d8a13c42",
       "t": "Agent-Native Calendar 中的一个合成一周，侧边栏显示 Scheduling、Meet with 和 My calendars，事件面板中有 Find a new time，可选的 Conflict Preview mod 为重叠会议建议了 1 PM 和 2 PM"
     },
-    "rev:calendar:story:week-planning.clip.alt": {
-      "h": "5e64d4eab2a2",
-      "t": "在 Agent-Native Calendar 中，周视图网格上方会打开对“Orchid 30”的搜索。关闭搜索后会再次显示同一周。"
-    },
     "rev:calendar:quickTake": {
       "h": "a220dc4c2619",
       "t": "在办公桌前规划时请使用 **Agent-Native Calendar**。手机提醒和导入重复活动请保留 Google Calendar。"
