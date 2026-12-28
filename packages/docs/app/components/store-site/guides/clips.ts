@@ -1719,6 +1719,15 @@ export const cadcraftCheckHole: StudyClip = {
   alt: "CADCraft web app showing a two-vent plate drawing where selecting the left circle opens Properties with Radius 49.0000 and Diameter 98.0000, then pressing Escape clears the selection",
 };
 
+export const cadcraftDraftPanel: StudyClip = {
+  src: "/store-preview/guides/cadcraft/cadcraft-draft-a-panel.mp4?v=cc25ce579a",
+  poster:
+    "/store-preview/guides/cadcraft/cadcraft-draft-a-panel.webp?v=1c6f128112",
+  width: 1280,
+  height: 800,
+  alt: "CADCraft web app with the synthetic Jubilee back panel DXF where the Hatch dialog with ANSI31 preselected picks an interior point and fills the panel with hatch leaving every hole, slot and cutout clear, zooming in and out with the wheel, then recoloring the hatch cyan from Properties and undoing twice restores the plain panel",
+};
+
 export const vikunjaTimelineViews: StudyClip = {
   src: "/store-preview/guides/vikunja/vikunja-timeline-views.mp4?v=d1e7483d40",
   poster:

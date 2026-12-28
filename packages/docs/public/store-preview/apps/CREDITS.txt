@@ -3678,3 +3678,7 @@ guides/pdfcraft-review/pdfcraft-redaction.webp
 guides/compositor/compositor-daily-editing.mp4
 guides/compositor/compositor-daily-editing.webp
   Compositor 1.9.5 for Mac with a synthetic layered poster built in the app; WORKSHOP headline text layer is edited to ATELIER then undone. Captured frame by frame and sped up.
+
+guides/cadcraft/cadcraft-draft-a-panel.mp4
+guides/cadcraft/cadcraft-draft-a-panel.webp
+  CADCraft web 0.21.0 with the Jubilee back panel DXF by Joshua Vasquez (CC BY); ANSI31 hatch leaves every hole clear, recolored cyan then undone twice.
