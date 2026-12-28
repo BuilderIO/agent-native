@@ -308,7 +308,7 @@
   display: flex;
   flex: none;
 }
-.home-pick-more {
+.home-pick.home-pick-more {
   flex-grow: 1;
   text-decoration: none;
 }
