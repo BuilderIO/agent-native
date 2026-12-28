@@ -97,7 +97,7 @@ export const helio: AppGuide = {
       "Helio has no Development grade, because we couldn’t verify release dates for the versions on its change list.",
     ],
     [
-      "In a 16-note melody we exported from Helio on a Mac, every pitch, start time and note length matched what we’d written. Each note’s MIDI velocity dropped from 96 to 95. In Helio 3.18 for Mac, we exported four piano notes as WAV and FLAC. Both stereo files lasted 16 seconds and decoded to identical audio samples at 48 kHz. We couldn’t activate Render to OGG with our automation, so we have no OGG file to check. We didn’t judge sound quality.",
+      "In a 16-note melody we exported from Helio on a Mac, every pitch, start time and note length matched what we’d written. Each note’s MIDI velocity dropped from 96 to 95. In Helio 3.18 for Mac, we exported four piano notes as WAV and FLAC. Both stereo files lasted 16 seconds and decoded to identical audio samples at 48 kHz. In a separate test, we recreated the project and clicked Render to OGG once. No file appeared, so we couldn’t verify that export. We didn’t judge sound quality.",
     ],
     [
       "In Helio 3.18 on a Mac, we chose an empty Ableton Live 9.1.5 Set in Open a project. Helio returned to Studio without adding the project. The same command opened our two-note MIDI file. We found no Live Set reader in Helio’s code.",
