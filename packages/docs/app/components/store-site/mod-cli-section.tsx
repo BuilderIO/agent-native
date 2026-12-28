@@ -124,7 +124,7 @@ export function ModCliSection() {
               <IconDeviceDesktop size={18} aria-hidden />
               {t("store.cliDesktop")}
             </h3>
-            <div>
+            <div className="flex justify-end">
               <DesktopDownload />
             </div>
           </div>
