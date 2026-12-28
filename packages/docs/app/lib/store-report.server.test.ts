@@ -296,6 +296,13 @@ it("keeps every review complete, with its pictures and Markdown edition", () => 
     ...reviews.map(({ path }) => path),
   ]);
   expect(missingPictures(reviews)).toEqual([]);
+  for (const review of reviews) {
+    if (!review.quickTake) continue;
+    const page = pages.find(({ path }) => path === review.path);
+    expect(page?.markdown).toContain(
+      "## Quick take\n\n" + review.quickTake + "\n\n## Grades",
+    );
+  }
   const zen = pages.find(({ path }) => path === "/apps/reviews/zen/");
   assert.isDefined(zen);
   expect(zen.markdown).not.toContain("Arc · Unverified");

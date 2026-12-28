@@ -37,6 +37,14 @@ it.each(DOCS_LOCALES)(
           <MemoryRouter initialEntries={[path]}>{node}</MemoryRouter>
         </AgentNativeI18nProvider>,
       );
+      if (path.endsWith("/reviews/brave/")) {
+        expect(
+          html.split(">" + messages.grades.quickTake + "</strong>"),
+        ).toHaveLength(2);
+        expect(html.indexOf(messages.grades.quickTake)).toBeLessThan(
+          html.indexOf('id="score-'),
+        );
+      }
       if (path.endsWith("/alternatives/google-sheets/")) sheetsHtml = html;
       if (path.endsWith("/alternatives/notion/")) notionHtml = html;
       if (path.endsWith("/alternatives/substance-3d-designer/"))
