@@ -19,19 +19,21 @@ letter changes. Score: SolidCraft A (100), FreeCAD D (15.9), SOLIDWORKS D (12.6)
 
 ## How the rows were recorded
 
-The rows in runs.csv were typed from the PC's screen, because the PC shut down before its own files
-could be copied. Kit runs: rounds 2 and 3 in place, round 1 edits in fresh apps afterwards with the
-model opened by hand. The corner rule was checked against the change logs of rounds 1 to 3; one
-step was affected (SOLIDWORKS round 3 Open, 35.947 s corrected to 26.358 s). The logs for the
-round 1 edits and SolidCraft round 4 have not been rechecked.
+The rows in runs.csv were first typed from the PC's screen, because the PC shut down (a clean
+power-off at 20:25:09, cause not recorded) before its files could be copied. Rounds 2 and 3 ran in
+place; the round 1 edits ran in fresh apps afterwards, with the model opened by hand.
+
+Checked later against the PC's own files: all 34 rows match its times.csv. For all 20 counted Open
+and edit steps, the last change in the step's log, leaving out the screen corner, equals the recorded
+time. Only SOLIDWORKS round 3 Open had changes in that corner (35.947 s corrected to 26.358 s).
+
+Exports: all 10 counted exports were read back with 4,000 valid parts at 1598 x 998 x 4 mm and the
+same volume ([checks.txt](checks.txt)).
 
 ## Against the Mac test
 
 This test replaces the Mac test of SolidCraft and FreeCAD on these pages, so all three apps share
 one PC and one scale. The Mac runs stay in ../solidcraft-freecad.
-
-Exports: all three apps' round 1 exports were read back with 4,000 parts at 1598 x 998 x 4 mm. The
-exports of the other rounds have not been checked yet.
 
 ## FreeCAD's part move
 
@@ -44,4 +46,4 @@ likely cause is FreeCAD updating all imported parts on the first change; that is
 The preview in FreeCAD's Placement box already shows the plate moved before OK takes effect (checked
 in the round 2 pictures), so the time is how long FreeCAD takes to apply the move, not how long the
 plate takes to appear moved. All three apps are timed from the button that commits the move. The
-previews in SOLIDWORKS and SolidCraft were not compared, and their edit logs were not rechecked.
+previews in SOLIDWORKS and SolidCraft were not compared.

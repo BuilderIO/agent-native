@@ -1,0 +1,10 @@
+CHECK solidworks-r1-190903 RESULT solids=4000 size=1598.00x998.00x4.00 min=0.00,0.00,0.00 volume=4731611 valid=True
+CHECK freecad-r1-191703 RESULT solids=4000 size=1598.00x998.00x4.00 min=0.00,0.00,0.00 volume=4731611 valid=True
+CHECK solidcraft-r1-192433 RESULT solids=4000 size=1598.00x998.00x4.00 min=0.00,0.00,0.00 volume=4731611 valid=True
+CHECK freecad-r2-192942 RESULT solids=4000 size=1598.00x998.00x4.00 min=0.00,0.00,0.00 volume=4731611 valid=True
+CHECK solidcraft-r2-193705 RESULT solids=4000 size=1598.00x998.00x4.00 min=0.00,0.00,0.00 volume=4731611 valid=True
+CHECK solidworks-r2-194229 RESULT solids=4000 size=1598.00x998.00x4.00 min=0.00,0.00,0.00 volume=4731611 valid=True
+CHECK solidcraft-r3-194942 RESULT solids=4000 size=1598.00x998.00x4.00 min=0.00,0.00,0.00 volume=4731611 valid=True
+CHECK solidworks-r3-195456 RESULT solids=4000 size=1598.00x998.00x4.00 min=0.00,0.00,0.00 volume=4731611 valid=True
+CHECK freecad-r3-200139 RESULT solids=4000 size=1598.00x998.00x4.00 min=0.00,0.00,0.00 volume=4731611 valid=True
+CHECK solidcraft-r4-202021 RESULT solids=4000 size=1598.00x998.00x4.00 min=0.00,0.00,0.00 volume=4731611 valid=True
