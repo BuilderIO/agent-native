@@ -8,6 +8,7 @@ import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+import { StoreSeedProvider } from "../../../store-seed";
 import { AppPlayer, playerAppsFor } from "../home-media";
 import { FILMS } from "./catalog";
 import { Film, totalFrames } from "./product-videos/film";
@@ -103,6 +104,7 @@ describe("homepage demo films", () => {
 
   it("resolves shared Store icons and dedicated palettes for new apps", () => {
     for (const id of [
+      "zen",
       "photocraft",
       "comfyui",
       "zed",
@@ -179,14 +181,16 @@ describe("homepage demo films", () => {
   it("preserves tab switching, keyboard navigation, and reduced-motion pause in AppPlayer", () => {
     mockMatchMedia(true);
     const { container } = render(
-      <MemoryRouter>
-        <AppPlayer
-          kind="change"
-          label={(app) => `Change ${app.name}`}
-          intro={<h2>Ask your agent</h2>}
-          more={{ href: "/apps", label: "Browse all" }}
-        />
-      </MemoryRouter>,
+      <StoreSeedProvider value={11}>
+        <MemoryRouter>
+          <AppPlayer
+            kind="change"
+            label={(app) => `Change ${app.name}`}
+            intro={<h2>Ask your agent</h2>}
+            more={{ href: "/apps", label: "Browse all" }}
+          />
+        </MemoryRouter>
+      </StoreSeedProvider>,
     );
 
     const tabs = screen.getAllByRole("tab");
