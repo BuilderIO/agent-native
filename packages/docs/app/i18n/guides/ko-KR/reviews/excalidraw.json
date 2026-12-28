@@ -575,6 +575,10 @@
     "rev:excalidraw:story:arrows-stay-attached.clip.alt": {
       "h": "7b1af0df49ff",
       "t": "Draft, Review, Publish 상자가 있는 Excalidraw 캔버스에서 Review 상자를 아래로 끌면 결합된 화살표 둘 다 늘어나면서 연결된 상태로 유지되고, Undo를 누르면 Review와 두 화살표가 시작 위치로 돌아갑니다"
+    },
+    "rev:excalidraw:story:many-drawings.clip.alt": {
+      "h": "ef890eae25c7",
+      "t": "Draft, Review, Publish 다이어그램이 있는 Excalidraw 웹 앱에서 Save to disk, Shareable link, Excalidraw+ 옵션을 표시하는 Save to 대화상자가 열리고, Escape를 누르면 대화상자가 닫혀 다이어그램으로 돌아갑니다"
     }
   }
 }

@@ -575,6 +575,10 @@
     "rev:excalidraw:story:arrows-stay-attached.clip.alt": {
       "h": "7b1af0df49ff",
       "t": "Excalidraw 畫布上有 Draft、Review 和 Publish 三個方框，把 Review 方框往下拖會拉伸兩條綁定箭頭並讓它們保持連接，然後 Undo 把 Review 和兩條箭頭都恢復到起點"
+    },
+    "rev:excalidraw:story:many-drawings.clip.alt": {
+      "h": "ef890eae25c7",
+      "t": "Excalidraw 網頁版應用裡有一張 Draft、Review、Publish 圖，Save to 對話框開啟顯示 Save to disk、Shareable link 和 Excalidraw+ 選項，然後按下 Escape 關閉對話框回到圖上"
     }
   }
 }

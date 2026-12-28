@@ -470,6 +470,15 @@ export const excalidrawTypedFlowchart: StudyClip = {
   alt: "Blank Excalidraw canvas where opening Mermaid to Excalidraw previews a four-step Brief, Draft, Review, Ship flowchart and inserts it as editable shapes on the canvas, then undoing clears the canvas back to the start",
 };
 
+export const excalidrawManyDrawings: StudyClip = {
+  src: "/store-preview/guides/excalidraw/excalidraw-many-drawings.mp4?v=2d4e3f87cf",
+  poster:
+    "/store-preview/guides/excalidraw/excalidraw-many-drawings.webp?v=5f2b2f7d35",
+  width: 1280,
+  height: 800,
+  alt: "Excalidraw web app with a Draft, Review and Publish diagram where the Save to dialog opens showing Save to disk, Shareable link and Excalidraw+ options, then Escape closes the dialog back to the diagram",
+};
+
 export const pdfcraftRotate: StudyClip = {
   src: "/store-preview/guides/pdfcraft/pdfcraft-rotate-clip.mp4?v=89a5fcfb3b",
   poster:
