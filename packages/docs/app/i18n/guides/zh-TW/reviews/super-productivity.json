@@ -65,8 +65,8 @@
       "t": "**完全不用額外付費。**沒有付費版、廣告或帳戶，您也能為每項任務選擇提醒時間；Todoist 免費方案的所有計時任務共用一個提醒設定，每項任務分別設定提醒則需要 Pro。"
     },
     "rev:super-productivity:v.good[3]": {
-      "h": "41337af41426",
-      "t": "**它提供專為 Todoist 設計的匯入工具。** 專案、待辦事項、標籤和到期日都能匯入；大多數英文重複待辦事項也會繼續重複，但區段、提醒和已完成的待辦事項不會匯入。因此，取消 Todoist 前，請先檢查一兩個專案。"
+      "h": "aef2cdd4c884",
+      "t": "**使用官方 Mac 應用程式從 Todoist 匯入。** 匯入工具在我們的商店版本中無法開啟。專案、待辦事項、標籤和到期日都能匯入；大多數英文重複待辦事項也會繼續重複，但區段、提醒和已完成的待辦事項不會匯入。因此，取消 Todoist 前，請先檢查一兩個專案。"
     },
     "rev:super-productivity:v.bad[0]": {
       "h": "bed6e3ebaad4",
@@ -89,16 +89,16 @@
       "t": "Super Productivity「今日」畫面中的三項虛構任務。開啟「Draft field report」的詳細資料面板後，將優先順序設為 High，再改回 None，然後關閉面板。"
     },
     "rev:super-productivity:method[0][0]": {
-      "h": "47d5b1b2f20c",
-      "t": "我們在 Mac 上將 Todoist 的測試專案匯入 Super Productivity 20.3.2。我們也參考了該應用程式的指南、Agent-Native 本機建置說明，以及 Linux 應用程式商店、Bluesky、Lemmy 和 Mac App Store 上的使用者回饋。"
+      "h": "d1c1295e38d2",
+      "t": "我們將 Todoist 的測試專案匯入官方 Super Productivity 20.3.2 Mac 應用程式中。在 Agent-Native Desktop 0.2.2439 中，我們嘗試了這兩種匯入工具，並檢查安裝了哪些外掛程式。我們也參考了該應用程式的指南、Agent-Native 本機建置說明，以及 Linux 應用程式商店、Bluesky、Lemmy 和 Mac App Store 上的使用者回饋。"
     },
     "rev:super-productivity:compat.heading": {
       "h": "c679699442dc",
       "t": "可以把 Todoist 任務匯入 Super Productivity 嗎？"
     },
     "rev:super-productivity:compat.body": {
-      "h": "d1a5d055b9bb",
-      "t": "匯入工具會使用你從 Todoist 設定中複製的金鑰連結帳戶。**請像保護密碼一樣保管這組金鑰。**\n\nSuper Productivity 會先顯示找到的內容，確認後才開始匯入。"
+      "h": "223893964ed4",
+      "t": "在官方 Mac 應用程式中，匯入工具會使用你從 Todoist 設定中複製的金鑰連結帳戶。**請像保護密碼一樣保管這組金鑰。**\n\nSuper Productivity 會先顯示找到的內容，確認後才開始匯入。"
     },
     "rev:super-productivity:compat.evidence": {
       "h": "ec2e2d8646d8",
@@ -109,8 +109,8 @@
       "t": "匯入內容"
     },
     "rev:super-productivity:compat.table.takeaway": {
-      "h": "ea7077a3312d",
-      "t": "區段、提醒、附加檔案、已完成任務和子任務標籤不會隨匯入一起過來，而且無法讀取 Todoist CSV 檔案。"
+      "h": "6af26e243880",
+      "t": "**這些結果適用於官方 Mac 應用程式。** 透過「取得」安裝的版本無法開啟 Todoist 或 Microsoft To Do 匯入工具。"
     },
     "rev:super-productivity:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -137,8 +137,8 @@
       "t": "我們的重複任務保留了其排程。匯入器的指南涵蓋以英文撰寫的重複設定。"
     },
     "rev:super-productivity:compat.table.row[2].c[0]": {
-      "h": "2a160b345270",
-      "t": "已匯入任務"
+      "h": "75854e7c18ea",
+      "t": "在官方 Mac 應用程式中匯入"
     },
     "rev:super-productivity:compat.table.row[2].c[1]": {
       "h": "8f4cd5173743",
@@ -205,8 +205,8 @@
       "t": "沒有網路時，Super Productivity 也能用嗎？"
     },
     "rev:super-productivity:qa[1][1]": {
-      "h": "738ba5787531",
-      "t": "**是。** 桌面應用程式會將任務保存在你的電腦上，只有同步或匯入 GitHub 等服務的工作時才需要連線。"
+      "h": "392491fb959f",
+      "t": "**是。** 你可以離線規劃一天並追蹤時間。官方應用程式需要連線才能同步或擷取 GitHub 議題。"
     },
     "rev:super-productivity:qa[1][2]": {
       "h": "ec018a238ea7",
@@ -217,8 +217,8 @@
       "t": "Super Productivity 能搭配 Jira 和 GitHub 使用嗎？"
     },
     "rev:super-productivity:qa[2][1]": {
-      "h": "076647e4f9be",
-      "t": "**是。** 它能匯入 Jira、GitHub 和其他幾種類似追蹤工具中的議題，使用者也表示可以將記錄的工時回報到 Jira。"
+      "h": "6b84dd8a131b",
+      "t": "**針對 GitHub，請使用官方應用程式。** 我們的商店版本缺少該外掛程式。使用者回報在官方應用程式中可以將時間記錄回報到 Jira。我們並未在商店版本中測試 Jira。"
     },
     "rev:super-productivity:qa[2][2]": {
       "h": "0b231b93ddc4",
@@ -277,8 +277,8 @@
       "t": "Super Productivity 的 iPhone 小工具於 2026 年 12 月推出。"
     },
     "rev:super-productivity:note:import": {
-      "h": "e4c62805c0cc",
-      "t": "Todoist 可以開啟 CSV 檔案和 Microsoft To Do 清單。Super Productivity 也能從 Todoist 匯入。"
+      "h": "50c8813264eb",
+      "t": "Todoist 可以開啟 CSV 檔案和 Microsoft To Do 清單。Super Productivity 的官方 Mac 應用程式匯入了我們的 Todoist 任務。商店版本無法開啟這兩種匯入工具。"
     },
     "orig:todoist:plans": {
       "h": "a02571f881b4",
@@ -305,8 +305,8 @@
       "t": "我能圍繞來自 Jira 或 GitHub 的議題來規劃一天嗎？"
     },
     "rev:super-productivity:story:integrations-and-focus.b[0].t[0]": {
-      "h": "c97f5441741d",
-      "t": "**您可以把議題帶入任務清單，並在計時工作階段中逐一處理。**開啟"
+      "h": "2990f8b7db0f",
+      "t": "**針對 GitHub 議題，請使用官方應用程式。** 我們的商店版本缺少 GitHub 外掛程式。開啟"
     },
     "rev:super-productivity:story:integrations-and-focus.b[0].t[1]": {
       "h": "047cfdebdd83",
@@ -325,8 +325,8 @@
       "t": "，則可使用內建行事曆，Todoist 只有 Pro 版才提供。"
     },
     "rev:super-productivity:story:integrations-and-focus.b[1].t[0]": {
-      "h": "d833039be85e",
-      "t": "輸入日期時，Super Productivity 只有在前面加上 @，才會辨識「every friday」或「next tuesday 10am」這類詞句。它也能匯入 "
+      "h": "2d2876e0be69",
+      "t": "輸入日期時，Super Productivity 只有在前面加上 @，才會辨識「every friday」或「next tuesday 10am」這類詞句。官方應用程式也能匯入 "
     },
     "rev:super-productivity:story:integrations-and-focus.b[1].t[1]": {
       "h": "1d85814fcc90",

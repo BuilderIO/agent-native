@@ -9,8 +9,8 @@
       "t": "按小时收费或围着估时排一天选 **Super Productivity**。在自己服务器共享项目用 **Vikunja**。已共享的手机清单留给 **Todoist**。"
     },
     "alt:todoist:overview": {
-      "h": "3b89eeb4ac43",
-      "t": "Super Productivity 为每一天加了计时器和计划，而且把你的任务保存在你自己的设备上。Vikunja 支持与其他人共享项目。\n\n当我们直接从 Todoist 导入时，Super Productivity 保留了我们的截止日期。当我们使用 CSV 文件时，Vikunja 丢失了六个日期中的四个。"
+      "h": "2698b613d1bc",
+      "t": "Super Productivity 为每一天加了计时器和计划，而且把你的任务保存在你自己的设备上。Vikunja 支持与其他人共享项目。\n\nSuper Productivity 的官方 Mac 应用保留了我们的截止日期。在我们的 Store 版本中无法打开 Todoist 导入工具。当我们使用 CSV 文件时，Vikunja 丢失了六个日期中的四个。"
     },
     "alt:todoist:orig.intro": {
       "h": "4f0866e2d21c",
@@ -137,8 +137,8 @@
       "t": "**全都免费，没有账户。** 重复任务、提醒、计时器和专注会话不留给付费套餐。根本没有付费套餐。"
     },
     "alt:todoist:app:super-productivity.rev.good[2]": {
-      "h": "9c971819333d",
-      "t": "**您可以把 Todoist 项目带过来。** Super Productivity 表示，它的导入工具可以导入未完成任务、子任务、标签和截止日期，不会改动您的清单。导入需要 Todoist 设置中的密钥，而且无法读取 CSV 文件。"
+      "h": "6ed4b9467291",
+      "t": "**使用官方 Mac 应用进行 Todoist 导入。** 其指南表示，导入工具可以导入未完成任务、子任务、标签和截止日期，不会改动您的清单。导入需要 Todoist 设置中的密钥，而且无法读取 CSV 文件。"
     },
     "alt:todoist:app:super-productivity.rev.bad[0]": {
       "h": "e96bd9d19344",
@@ -173,8 +173,8 @@
       "t": "我的 Todoist 重复任务在 Super Productivity 还重复吗？"
     },
     "alt:todoist:app:super-productivity.rev.qa[0].a": {
-      "h": "0d7a7c0a786d",
-      "t": "大多会。英文写的规则，如“every 3 days”或“every Monday and Friday”，变成重复任务。每小时重复、其他语言的规则和子任务的重复只保留下个日期，旧规则存任务备注。"
+      "h": "0df3e34e2675",
+      "t": "在官方 Mac 应用中，大多会。英文写的规则，如“every 3 days”或“every Monday and Friday”，变成重复任务。每小时重复、其他语言的规则和子任务的重复只保留下个日期，旧规则存任务备注。"
     },
     "alt:todoist:app:super-productivity.rev.qa[0].sources[0]": {
       "h": "fa51c1d50053",
@@ -201,8 +201,8 @@
       "t": "从 Todoist 导入时丢什么？"
     },
     "alt:todoist:app:super-productivity.rev.qa[2].a": {
-      "h": "6c745e581ef6",
-      "t": "分区、提醒、已完成任务和附件文件带不过去，任务指派的人也带不过去。优先级只有在预览里要求才来。评论作为任务备注到。"
+      "h": "78fcd0521da3",
+      "t": "在官方 Mac 应用中，分区、提醒、已完成任务和附件文件带不过去，任务指派的人也带不过去。优先级只有在预览里要求才来。评论作为任务备注到。"
     },
     "alt:todoist:app:super-productivity.rev.qa[2].sources[0]": {
       "h": "fa51c1d50053",
@@ -333,8 +333,8 @@
       "t": "Vikunja 导入导出指南"
     },
     "alt:todoist:compat.table.takeaway": {
-      "h": "f94a9cbef88e",
-      "t": "**在迁移全部内容之前，先尝试一个小型项目。** Super Productivity 将我们的子任务保留在其父任务下。Vikunja 的 CSV 导入则断开了该关联。"
+      "h": "7fa6c9ccdf19",
+      "t": "**在迁移全部内容之前，先尝试一个小型项目。** Super Productivity 的官方 Mac 应用将我们的子任务保留在其父任务下。Vikunja 的 CSV 导入则断开了该关联。"
     },
     "alt:todoist:compat.table.col[0]": {
       "h": "7bb0ccfb7d7b",
@@ -349,16 +349,16 @@
       "t": "预期效果"
     },
     "alt:todoist:compat.table.row[0].c[0]": {
-      "h": "2a160b345270",
-      "t": "已导入任务"
+      "h": "24b10223f480",
+      "t": "在 Store 版本中不可用"
     },
     "alt:todoist:compat.table.row[0].c[1]": {
       "h": "7eb209905b18",
       "t": "读不了 CSV 文件"
     },
     "alt:todoist:compat.table.row[0].c[2]": {
-      "h": "c745017b2840",
-      "t": "我们的任务和日期已成功导入。根据导入指南，**分区、提醒和附件不会导入**。"
+      "h": "023a6cfa4f87",
+      "t": "官方 Mac 应用保留了我们的任务和日期。根据导入指南，**分区、提醒和附件不会导入**。"
     },
     "alt:todoist:compat.table.row[1].c[0]": {
       "h": "1a367c79441e",
@@ -393,8 +393,8 @@
       "t": "**换到 Super Productivity：**如果你按小时计费、老丢一天计划，或想要的不只清单。\n\n**换到 Vikunja：**如果你共享项目，想把它们放自己服务器上。\n\n**谁该留在 Todoist？** 如果你大多任务从手机加，或者家人同事已经和你共享清单，请留下。那些是最难替代的。免费套餐够用的话，离开没好处。"
     },
     "cmp:todoist:method": {
-      "h": "1a5e9b790a09",
-      "t": "在 Mac 上，我们将一个测试项目从 Todoist 导入了 Super Productivity 20.3.2，并将其 CSV 导出文件导入了自建的 Vikunja 2.9.1。我们手动映射了各列，并比对了任务、日期、优先级和子任务。我们还在 Vikunja 中测试了另一个包含重复日期的两行示例。我们没有测试 Vikunja 的直接 Todoist 导入器。对于无法测试的套餐限制和功能，我们查看了各应用的指南和价格页面。我们图片中的展览是示例方案。\n\n每份报告都是一个人描述自身使用情况。每款应用的来源都列在其报告旁边。报告呈现的是模式，而非人人共识。得分中表扬计 1 分，混合感受计 0.5 分，因此 100 分意味着人人表扬。一款应用只有在我们有 3 份关于它的报告后才能获得评级，缺陷报告列表永远不计入，因为人们是出问题时才去那里。"
+      "h": "2de30aa1d13e",
+      "t": "在 Mac 上，我们将一个测试项目从 Todoist 导入了官方 Super Productivity 20.3.2 应用，并将其 CSV 导出文件导入了自建的 Vikunja 2.9.1。我们手动映射了各列，并比对了任务、日期、优先级和子任务。我们还在 Vikunja 中测试了另一个包含重复日期的两行示例。我们没有测试 Vikunja 的直接 Todoist 导入器。对于无法测试的套餐限制和功能，我们查看了各应用的指南和价格页面。我们图片中的展览是示例方案。\n\n每份报告都是一个人描述自身使用情况。每款应用的来源都列在其报告旁边。报告呈现的是模式，而非人人共识。得分中表扬计 1 分，混合感受计 0.5 分，因此 100 分意味着人人表扬。一款应用只有在我们有 3 份关于它的报告后才能获得评级，缺陷报告列表永远不计入，因为人们是出问题时才去那里。"
     },
     "cmp:todoist:row:typed-dates.note": {
       "h": "e4788f0314b6",
@@ -449,8 +449,8 @@
       "t": "Todoist 免费套餐接最高 5 MB 的文件。"
     },
     "cmp:todoist:row:import.note": {
-      "h": "4b7ffa4377fa",
-      "t": "Todoist 支持 CSV 文件以及来自 Microsoft To Do 的列表。Super Productivity 直接导入了我们的 Todoist 任务。自建 Vikunja 需要进行设置才能直接导入。"
+      "h": "35d496b15df7",
+      "t": "Todoist 支持 CSV 文件以及来自 Microsoft To Do 的列表。Super Productivity 的官方 Mac 应用导入了我们的 Todoist 任务。Store 版本无法打开导入工具。自建 Vikunja 需要进行设置才能直接导入。"
     },
     "cmp:todoist:row:widget.note": {
       "h": "dc38671f6ac5",
@@ -557,8 +557,8 @@
       "t": "我可以把任务从 Todoist 迁出吗？"
     },
     "cmp:todoist:qa[2][1]": {
-      "h": "f9e5fbe2c2d6",
-      "t": "**请使用 Super Productivity 中的直接导入器。** 它需要 Todoist 设置中的密钥，且无法读取 CSV 文件。我们的任务、日期和子任务都成功导入了。\n\n在自建服务器上，Vikunja 的 Todoist 导入器默认处于关闭状态。服务器管理员需要向 Todoist 注册并将其启用。我们的 CSV 导入丢失了六个截止日期中的四个。"
+      "h": "2de71340c55a",
+      "t": "**从官方渠道下载 Super Productivity 以从 Todoist 导入。** 导入工具在我们的 Store 版本中无法打开。它需要 Todoist 设置中的密钥，且无法读取 CSV 文件。我们的任务、日期和子任务都成功导入了。\n\n在自建服务器上，Vikunja 的 Todoist 导入器默认处于关闭状态。服务器管理员需要向 Todoist 注册并将其启用。我们的 CSV 导入丢失了六个截止日期中的四个。"
     },
     "cmp:todoist:qa[2][2]": {
       "h": "f34268e42a88",

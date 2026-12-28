@@ -9,8 +9,8 @@
       "t": "Wähle **Super Productivity** für Stundenabrechnung und Planung nach Schätzungen. Nutze **Vikunja** für geteilte Projekte auf deinem eigenen Server. Behalte **Todoist** für bereits geteilte Handy-Listen."
     },
     "alt:todoist:overview": {
-      "h": "3b89eeb4ac43",
-      "t": "Super Productivity fügt einen Timer und einen Plan für jeden Tag hinzu und behält Ihre Aufgaben auf Ihren eigenen Geräten. Vikunja unterstützt gemeinsam genutzte Projekte mit anderen Personen.\n\nSuper Productivity behielt unsere Fälligkeitstermine beim direkten Import aus Todoist bei. Vikunja verlor vier von sechs Terminen, als wir eine CSV-Datei verwendeten."
+      "h": "2698b613d1bc",
+      "t": "Super Productivity fügt einen Timer und einen Plan für jeden Tag hinzu und behält Ihre Aufgaben auf Ihren eigenen Geräten. Vikunja unterstützt gemeinsam genutzte Projekte mit anderen Personen.\n\nDie offizielle Mac-App von Super Productivity behielt unsere Fälligkeitstermine bei. Der Todoist-Importer öffnete sich in unserer Store-Version nicht. Vikunja verlor vier von sechs Terminen, als wir eine CSV-Datei verwendeten."
     },
     "alt:todoist:orig.intro": {
       "h": "4f0866e2d21c",
@@ -137,8 +137,8 @@
       "t": "**Sie erhalten alles kostenlos und ohne Konto.** Wiederkehrende Aufgaben, Erinnerungen, der Timer und Fokus-Sitzungen werden nicht für einen kostenpflichtigen Plan zurückgehalten. Den gibt es nicht."
     },
     "alt:todoist:app:super-productivity.rev.good[2]": {
-      "h": "9c971819333d",
-      "t": "**Ihre Todoist-Projekte können Sie mitnehmen.** Laut Super Productivity importiert das Importwerkzeug offene Aufgaben, Unteraufgaben, Labels und Fälligkeitstermine, ohne Ihre Liste zu verändern. Dafür ist ein Schlüssel aus den Todoist-Einstellungen erforderlich. CSV-Dateien kann es nicht lesen."
+      "h": "6ed4b9467291",
+      "t": "**Verwenden Sie die offizielle Mac-App für Todoist-Importe.** Laut Anleitung importiert das Importwerkzeug offene Aufgaben, Unteraufgaben, Labels und Fälligkeitstermine, ohne Ihre Liste zu verändern. Dafür ist ein Schlüssel aus den Todoist-Einstellungen erforderlich. CSV-Dateien kann es nicht lesen."
     },
     "alt:todoist:app:super-productivity.rev.bad[0]": {
       "h": "e96bd9d19344",
@@ -173,8 +173,8 @@
       "t": "Werden meine wiederkehrenden Todoist-Aufgaben in Super Productivity weiterhin wiederholt werden?"
     },
     "alt:todoist:app:super-productivity.rev.qa[0].a": {
-      "h": "0d7a7c0a786d",
-      "t": "Meistens. In Englisch geschriebene Regeln wie „every 3 days“ oder „every Monday and Friday“ werden zu wiederkehrenden Aufgaben. Stündliche Wiederholungen, Regeln in anderen Sprachen und Wiederholungen bei Unteraufgaben behalten nur ihr nächstes Datum, wobei die alte Regel in den Notizen der Aufgabe gespeichert wird."
+      "h": "0df3e34e2675",
+      "t": "In der offiziellen Mac-App tun dies die meisten. In Englisch geschriebene Regeln wie „every 3 days“ oder „every Monday and Friday“ werden zu wiederkehrenden Aufgaben. Stündliche Wiederholungen, Regeln in anderen Sprachen und Wiederholungen bei Unteraufgaben behalten nur ihr nächstes Datum, wobei die alte Regel in den Notizen der Aufgabe gespeichert wird."
     },
     "alt:todoist:app:super-productivity.rev.qa[0].sources[0]": {
       "h": "fa51c1d50053",
@@ -201,8 +201,8 @@
       "t": "Was bleibt zurück, wenn ich aus Todoist importiere?"
     },
     "alt:todoist:app:super-productivity.rev.qa[2].a": {
-      "h": "6c745e581ef6",
-      "t": "Abschnitte, Erinnerungen, erledigte Aufgaben und angehängte Dateien kommen nicht mit, und auch die Personen, denen Aufgaben zugewiesen waren, nicht. Prioritäten kommen nur mit, wenn Sie sie in der Vorschau anfordern. Kommentare kommen als Notizen an der Aufgabe an."
+      "h": "78fcd0521da3",
+      "t": "In der offiziellen Mac-App kommen Abschnitte, Erinnerungen, erledigte Aufgaben und angehängte Dateien nicht mit, und auch die Personen, denen Aufgaben zugewiesen waren, nicht. Prioritäten kommen nur mit, wenn Sie sie in der Vorschau anfordern. Kommentare kommen als Notizen an der Aufgabe an."
     },
     "alt:todoist:app:super-productivity.rev.qa[2].sources[0]": {
       "h": "fa51c1d50053",
@@ -333,8 +333,8 @@
       "t": "Vikunjas Anleitung zum Importieren und Exportieren"
     },
     "alt:todoist:compat.table.takeaway": {
-      "h": "f94a9cbef88e",
-      "t": "**Probieren Sie ein kleines Projekt aus, bevor Sie alles übertragen.** Super Productivity behielt unsere Teilaufgabe unter ihrer übergeordneten Aufgabe. Vikunjas CSV-Import trennte diese Verknüpfung."
+      "h": "7fa6c9ccdf19",
+      "t": "**Probieren Sie ein kleines Projekt aus, bevor Sie alles übertragen.** Die offizielle Mac-App von Super Productivity behielt unsere Teilaufgabe unter ihrer übergeordneten Aufgabe. Vikunjas CSV-Import trennte diese Verknüpfung."
     },
     "alt:todoist:compat.table.col[0]": {
       "h": "7bb0ccfb7d7b",
@@ -349,16 +349,16 @@
       "t": "Was Sie erwartet"
     },
     "alt:todoist:compat.table.row[0].c[0]": {
-      "h": "2a160b345270",
-      "t": "Aufgaben importiert"
+      "h": "24b10223f480",
+      "t": "In der Store-Version nicht verfügbar"
     },
     "alt:todoist:compat.table.row[0].c[1]": {
       "h": "7eb209905b18",
       "t": "Kann keine CSV-Dateien lesen"
     },
     "alt:todoist:compat.table.row[0].c[2]": {
-      "h": "c745017b2840",
-      "t": "Unsere Aufgaben und Termine wurden übernommen. **Abschnitte, Erinnerungen und Anhänge bleiben zurück**, laut Importleitfaden."
+      "h": "023a6cfa4f87",
+      "t": "Die offizielle Mac-App behielt unsere Aufgaben und Termine. **Abschnitte, Erinnerungen und Anhänge bleiben zurück**, laut Importleitfaden."
     },
     "alt:todoist:compat.table.row[1].c[0]": {
       "h": "1a367c79441e",
@@ -393,8 +393,8 @@
       "t": "**Wechseln Sie zu Super Productivity**, wenn Sie nach Stunden abrechnen, Ihren Tag aus den Augen verlieren oder mehr als eine Liste wollen.\n\n**Wechseln Sie zu Vikunja**, wenn Sie Projekte teilen und sie auf Ihrem eigenen Server haben möchten.\n\n**Wer sollte bei Todoist bleiben?** Bleiben Sie, wenn Sie die meisten Aufgaben von Ihrem Handy aus hinzufügen oder wenn Familie und Kollegen bereits Listen mit Ihnen teilen. Diese Punkte lassen sich schwer ersetzen. Wenn der kostenlose Plan die Aufgabe erfüllt, gibt es nichts zu gewinnen, wenn Sie wechseln."
     },
     "cmp:todoist:method": {
-      "h": "1a5e9b790a09",
-      "t": "Auf einem Mac haben wir ein Testprojekt von Todoist in Super Productivity 20.3.2 und dessen CSV-Export in das selbst gehostete Vikunja 2.9.1 importiert. Wir haben die Spalten manuell zugeordnet und Aufgaben, Termine, Prioritäten sowie Teilaufgaben verglichen. Wir haben auch ein separates Zwei-Zeilen-Beispiel mit einem wiederkehrenden Datum in Vikunja ausprobiert. Wir haben Vikunjas direkten Todoist-Importer nicht getestet. Wir haben die Anleitungen und Preisseiten der Apps auf Tarifbeschränkungen und Funktionen geprüft, die wir nicht ausprobieren konnten. Die Ausstellung auf unseren Bildern ist ein Beispielplan.\n\nJeder Bericht ist eine Person, die ihre eigene Nutzung beschreibt. Die Quellen jeder App sind bei ihren Berichten aufgeführt. Die Berichte zeigen Muster, nicht, was alle denken. Die Punktzahl zählt Lob als eins und gemischte Gefühle als Hälfte, sodass 100 Lob von allen bedeuten würde. Eine App erhält erst eine Bewertung, wenn wir 3 Berichte über sie haben, und Listen von Fehlerberichten zählen nie, weil Menschen dorthin gehen, wenn etwas kaputtgeht."
+      "h": "2de30aa1d13e",
+      "t": "Auf einem Mac haben wir ein Testprojekt von Todoist in die offizielle Super Productivity 20.3.2-App und dessen CSV-Export in das selbst gehostete Vikunja 2.9.1 importiert. Wir haben die Spalten manuell zugeordnet und Aufgaben, Termine, Prioritäten sowie Teilaufgaben verglichen. Wir haben auch ein separates Zwei-Zeilen-Beispiel mit einem wiederkehrenden Datum in Vikunja ausprobiert. Wir haben Vikunjas direkten Todoist-Importer nicht getestet. Wir haben die Anleitungen und Preisseiten der Apps auf Tarifbeschränkungen und Funktionen geprüft, die wir nicht ausprobieren konnten. Die Ausstellung auf unseren Bildern ist ein Beispielplan.\n\nJeder Bericht ist eine Person, die ihre eigene Nutzung beschreibt. Die Quellen jeder App sind bei ihren Berichten aufgeführt. Die Berichte zeigen Muster, nicht, was alle denken. Die Punktzahl zählt Lob als eins und gemischte Gefühle als Hälfte, sodass 100 Lob von allen bedeuten würde. Eine App erhält erst eine Bewertung, wenn wir 3 Berichte über sie haben, und Listen von Fehlerberichten zählen nie, weil Menschen dorthin gehen, wenn etwas kaputtgeht."
     },
     "cmp:todoist:row:typed-dates.note": {
       "h": "e4788f0314b6",
@@ -449,8 +449,8 @@
       "t": "Der kostenlose Plan von Todoist nimmt Dateien bis zu 5 MB auf."
     },
     "cmp:todoist:row:import.note": {
-      "h": "4b7ffa4377fa",
-      "t": "Todoist akzeptiert CSV-Dateien und Listen aus Microsoft To Do. Super Productivity importierte unsere Todoist-Aufgaben direkt. Selbst gehostetes Vikunja erfordert eine Einrichtung für den direkten Import."
+      "h": "35d496b15df7",
+      "t": "Todoist akzeptiert CSV-Dateien und Listen aus Microsoft To Do. Die offizielle Mac-App von Super Productivity importierte unsere Todoist-Aufgaben. Die Store-Version konnte den Importer nicht öffnen. Selbst gehostetes Vikunja erfordert eine Einrichtung für den direkten Import."
     },
     "cmp:todoist:row:widget.note": {
       "h": "dc38671f6ac5",
@@ -557,8 +557,8 @@
       "t": "Kann ich meine Aufgaben aus Todoist übertragen?"
     },
     "cmp:todoist:qa[2][1]": {
-      "h": "f9e5fbe2c2d6",
-      "t": "**Verwenden Sie den direkten Importer in Super Productivity.** Er benötigt einen Schlüssel aus den Einstellungen von Todoist und kann keine CSV-Dateien lesen. Unsere Aufgaben, Termine und die Teilaufgabe wurden übernommen.\n\nAuf einem selbst gehosteten Server ist der Todoist-Importer von Vikunja standardmäßig deaktiviert. Der Serveradministrator muss ihn bei Todoist registrieren und aktivieren. Unser CSV-Import verlor vier von sechs Fälligkeitsterminen."
+      "h": "2de71340c55a",
+      "t": "**Laden Sie Super Productivity vom Entwickler herunter, um aus Todoist zu importieren.** Der Importer öffnete sich in unserer Store-Version nicht. Er benötigt einen Schlüssel aus den Einstellungen von Todoist und kann keine CSV-Dateien lesen. Unsere Aufgaben, Termine und die Teilaufgabe wurden übernommen.\n\nAuf einem selbst gehosteten Server ist der Todoist-Importer von Vikunja standardmäßig deaktiviert. Der Serveradministrator muss ihn bei Todoist registrieren und aktivieren. Unser CSV-Import verlor vier von sechs Fälligkeitsterminen."
     },
     "cmp:todoist:qa[2][2]": {
       "h": "f34268e42a88",
