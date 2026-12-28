@@ -835,6 +835,10 @@
     "rev:gridcraft:story:compare-and-reshape.clip.alt": {
       "h": "bf5657093060",
       "t": "GridCraft 網頁版中選取了一張寬表 Region、Jan、Feb 和 Mar，Data 和 Unpivot Columns 會把它在新的 Sheet1 (Unpivoted) 工作表上重塑為整齊的六列 Region、Month 和 Sales，然後復原即恢復寬表"
+    },
+    "rev:gridcraft:story:formulas.clip.alt": {
+      "h": "bf14ce957202",
+      "t": "本機 loopback 的 GridCraft 網頁版裡有一份虛構零件清單，在 Lookup Monitor arm 下輸入 =XLOOKUP(D2,A2:A6,B2:B6) 會即時算出 129，重新選取結果會在 129 旁顯示公式，然後復原即移除它回到空儲存格"
     }
   }
 }

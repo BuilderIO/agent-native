@@ -3626,3 +3626,7 @@ guides/drawdb/drawdb-share.webp
 guides/excalidraw/excalidraw-customer-ready.mp4
 guides/excalidraw/excalidraw-customer-ready.webp
   Excalidraw web app with two synthetic labeled boxes; the red Stroke swatch tints both outlines and labels, then black and delete restore the blank canvas.
+
+guides/gridcraft/gridcraft-formulas.mp4
+guides/gridcraft/gridcraft-formulas.webp
+  GridCraft web edition on loopback with a fictional parts list; =XLOOKUP(D2,A2:A6,B2:B6) returns 129 for Monitor arm. Captured frame by frame and sped up.
