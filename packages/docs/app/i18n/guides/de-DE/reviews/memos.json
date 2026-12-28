@@ -37,8 +37,8 @@
       "t": "Funktionen"
     },
     "rev:memos:tradeoff": {
-      "h": "02f753e703dc",
-      "t": "**Apple Notes eignet sich besser für Papier und Handschrift.** Damit können Sie eine Seite scannen und direkt in einer Notiz schreiben. In der Dokumentation von Memos haben wir keinen integrierten Scanner gefunden.\n\nMit Memos können Sie ein Foto anhängen und darauf zeichnen oder eine separate Skizze anfertigen. Wir haben die Zeichenwerkzeuge nicht ausprobiert."
+      "h": "3cc25049adaf",
+      "t": "**Apple Notes eignet sich besser für Papier und Handschrift.** Damit können Sie eine Seite scannen und direkt in einer Notiz schreiben. In der Dokumentation von Memos haben wir keinen integrierten Scanner gefunden.\n\nMemos öffnet zum Zeichnen eine eigene Zeichenfläche. Als wir ein angehängtes Bild markierten, behielt Memos das Original neben der bearbeiteten Kopie."
     },
     "rev:memos:takeaway": {
       "h": "6f88293b0e63",
@@ -97,8 +97,8 @@
       "t": "Wir bestätigten zwei Apple Notes-Aktualisierungen auf dem Mac, konnten aber nicht sagen, ob sich Notes in fünf anderen Monaten veränderte."
     },
     "rev:memos:method[2][0]": {
-      "h": "4ffd84393340",
-      "t": "Für Memos 26.11.3 haben wir die Dokumentation, den veröffentlichten Code und Nutzerberichte verwendet. Wir haben versucht, Dateien in Apple Notes zu importieren, und auf einem Mac eine Beispiel-Checkliste erstellt. Außerdem haben wir "
+      "h": "110e9520528c",
+      "t": "In Memos 26.11.3 unter Linux haben wir im Browser eine Skizze gezeichnet und ein angehängtes Bild markiert. Nach einer erneuten Anmeldung in einer frischen Browsersitzung konnten wir beides mit erhaltenen Strichen wieder zum Bearbeiten öffnen. Einen Stift oder ein Mobilgerät haben wir nicht ausprobiert. Außerdem haben wir die Dokumentation, den veröffentlichten Code und Nutzerberichte von Memos verwendet. Wir haben versucht, Dateien in Apple Notes zu importieren, und auf einem Mac eine Beispiel-Checkliste erstellt. Außerdem haben wir "
     },
     "rev:memos:method[2][1]": {
       "h": "6446d3df08f0",
@@ -269,8 +269,8 @@
       "t": "Kann Memos Papier scannen oder handschriftliche Notizen aufnehmen?"
     },
     "rev:memos:qa[4][1]": {
-      "h": "2b91951769aa",
-      "t": "**Für das Scannen und Schreiben von Hand direkt in einer Notiz solltest du Apple Notes verwenden.** In Memos kannst du ein Foto anhängen, es markieren oder eine separate Skizze zeichnen. Die Zeichenwerkzeuge haben wir allerdings nicht ausprobiert."
+      "h": "4170c2d11da7",
+      "t": "**Zum Scannen und für Handschrift direkt in einer Notiz nutzen Sie Apple Notes.** In der Web-App von Memos konnten wir nach einer erneuten Anmeldung sowohl eine Skizze als auch ein markiertes Bild wieder zum Bearbeiten öffnen."
     },
     "rev:memos:qa[4][2]": {
       "h": "cb356457f310",
@@ -289,8 +289,8 @@
       "t": "Die Person, die einen Memos-Server betreibt, kann private Notizen darauf lesen."
     },
     "rev:memos:note:handwriting": {
-      "h": "8fe8b41899ca",
-      "t": "In Memos zeichnen Sie in einer separaten Skizze oder auf einem Bild, nicht direkt in der Notiz. Wir haben es nicht ausprobiert."
+      "h": "adfa4bcb207b",
+      "t": "Memos öffnet eine eigene Zeichenfläche. Unsere Skizze und die Markierungen, die wir auf einem Bild hinzugefügt hatten, waren nach dem erneuten Anmelden noch da."
     },
     "rev:memos:note:import-folder": {
       "h": "5756fdf9e208",

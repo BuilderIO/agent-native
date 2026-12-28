@@ -37,8 +37,8 @@
       "t": "Fonctionnalités"
     },
     "rev:memos:tradeoff": {
-      "h": "02f753e703dc",
-      "t": "**Apple Notes convient mieux au papier et à l’écriture manuscrite.** Vous pouvez numériser une page et écrire directement dans une note. Nous n’avons trouvé aucun scanner intégré dans la documentation de Memos.\n\nMemos vous permet d’ajouter une photo et de dessiner dessus, ou de faire un croquis séparé. Nous n’avons pas essayé les outils de dessin."
+      "h": "3cc25049adaf",
+      "t": "**Apple Notes convient mieux au papier et à l’écriture manuscrite.** Vous pouvez numériser une page et écrire directement dans une note. Nous n’avons trouvé aucun scanner intégré dans la documentation de Memos.\n\nMemos ouvre une zone de dessin distincte. Lorsque nous avons annoté une image jointe, Memos a conservé l’original à côté de la copie annotée."
     },
     "rev:memos:takeaway": {
       "h": "6f88293b0e63",
@@ -97,8 +97,8 @@
       "t": "Nous avons confirmé deux mises à jour d’Apple Notes sur Mac, mais nous n’avons pas pu déterminer si Notes avait changé au cours de cinq autres mois."
     },
     "rev:memos:method[2][0]": {
-      "h": "4ffd84393340",
-      "t": "Pour Memos 26.11.3, nous avons consulté sa documentation, son code publié et les avis des utilisateurs. Nous avons essayé d’importer des fichiers dans Apple Notes et créé une liste de vérification sur un Mac. Nous avons également utilisé "
+      "h": "110e9520528c",
+      "t": "Dans Memos 26.11.3 sous Linux, nous avons dessiné un croquis et annoté une image jointe dans le navigateur. Après une nouvelle connexion dans une session de navigateur vierge, nous avons pu rouvrir les deux pour les modifier avec nos traits intacts. Nous n’avons essayé ni stylet ni appareil mobile. Nous avons aussi consulté la documentation, le code publié et les avis des utilisateurs de Memos. Nous avons essayé d’importer des fichiers dans Apple Notes et créé une liste de vérification sur un Mac. Nous avons également utilisé "
     },
     "rev:memos:method[2][1]": {
       "h": "6446d3df08f0",
@@ -269,8 +269,8 @@
       "t": "Memos peut-il numériser des documents ou prendre en charge l’écriture manuscrite ?"
     },
     "rev:memos:qa[4][1]": {
-      "h": "2b91951769aa",
-      "t": "**Pour numériser et écrire à la main directement dans une note, utilisez Apple Notes.** Memos permet de joindre une photo, d’y annoter ou de faire un croquis séparé, mais nous n’avons pas essayé ses outils de dessin."
+      "h": "4170c2d11da7",
+      "t": "**Pour numériser et écrire à la main directement dans une note, utilisez Apple Notes.** Dans l’application web de Memos, nous avons pu rouvrir un croquis comme une image annotée pour les modifier après une nouvelle connexion."
     },
     "rev:memos:qa[4][2]": {
       "h": "cb356457f310",
@@ -289,8 +289,8 @@
       "t": "La personne qui gère un serveur Memos peut lire les notes privées qui s’y trouvent."
     },
     "rev:memos:note:handwriting": {
-      "h": "8fe8b41899ca",
-      "t": "Dans Memos, vous dessinez dans un croquis séparé ou sur une image, pas directement dans la note. Nous ne l’avons pas essayé."
+      "h": "adfa4bcb207b",
+      "t": "Memos ouvre une zone de dessin distincte. Notre croquis et les annotations ajoutées à une image étaient toujours là après une nouvelle connexion."
     },
     "rev:memos:note:import-folder": {
       "h": "5756fdf9e208",

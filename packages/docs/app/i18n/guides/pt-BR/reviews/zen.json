@@ -121,8 +121,8 @@
       "t": " do Zen mostra quais abas são ignoradas."
     },
     "rev:zen:method[1][0]": {
-      "h": "56496bea330e",
-      "t": "Última atualização em dezembro de 2026. Esta análise aborda o Zen 1.27.1b para Mac."
+      "h": "05860a81cc37",
+      "t": "Última atualização em dezembro de 2026. Esta análise aborda o Zen 1.27.1b para Mac. No Zen 1.28b em um Mac, usamos um script para criar um espaço e uma regra que correspondia a parte de um endereço web. Verificamos onde os links abriam, sem configurar a regra pelas Configurações. Não conseguimos confirmar o que acontece ao clicar em um link que não corresponde dentro de uma página. A imagem do Studio é um exemplo separado."
     },
     "rev:zen:method[2][0]": {
       "h": "51b512f47b70",
@@ -281,8 +281,8 @@
       "t": "Você escolhe parte de um endereço web e o espaço onde os links correspondentes devem abrir."
     },
     "rev:zen:story:links-in-the-right-space.b[3].t[0]": {
-      "h": "7786a5e5d8e9",
-      "t": "Não verificamos isso na versão que analisamos."
+      "h": "338d97a472c9",
+      "t": "No Zen 1.28b em um Mac, clicar em um link correspondente em uma página nos levou ao espaço escolhido. Abrir o mesmo link fora do Zen abriu uma aba nesse espaço em segundo plano. Um link externo que não correspondia abriu em uma pequena janela separada."
     },
     "rev:zen:story:links-in-the-right-space.credit[0]": {
       "h": "c707ee4ecc24",
@@ -465,8 +465,8 @@
       "t": "O Zen chama isso de Glance."
     },
     "rev:zen:note:links-that-open-in-the-right-space": {
-      "h": "07a998cef636",
-      "t": "O Zen descreve o envio de um site para um espaço escolhido, de forma parecida com o Air Traffic Control do Arc."
+      "h": "1e5f562df561",
+      "t": "No Zen 1.28b em um Mac, clicar em um link correspondente nos levou ao espaço escolhido."
     },
     "rev:zen:note:change-how-a-site-looks": {
       "h": "858a8781abd2",
