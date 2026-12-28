@@ -4617,6 +4617,90 @@ const messages = {
     showFirstFeatures: "顯示前 {{limit}} 個功能",
     showFirstTasks: "顯示前 {{limit}} 個任務",
   },
+  psdFidelity: {
+    seeAll: "查看全部 {{summary}}",
+    resultFiles: "{{count}} 個檔案與結果",
+    viewSourceFile: "檢視原始檔案",
+    sample: "選擇範例檔案",
+    psdHeading: "PSD 相容性",
+    exampleScope:
+      "在這個獨立範例中，比較一張歐米茄星雲分層照片裡塵埃雲的色彩。",
+    omegaName: "歐米茄星雲",
+    omegaSourceLabel: "下載 Hubble 專案",
+    omegaResultText:
+      "隱藏紅色曝光度調整後，兩款編輯器中的暖色塵埃雲都變成了藍色。",
+    omegaOriginal: "原圖",
+    omegaPhotoCraftMac: "PhotoCraft Mac 版",
+    templateMethod:
+      "我們從兩個設計網站取得免費的 Photoshop 範本，並以 PhotoCraft 網頁版 0.24.6 與 Compositor 1.9.5 進行測試。我們先比較每個範本在各應用程式與 Photoshop 中的顯示效果，接著在應用程式中做一項編輯、儲存為 PSD，再於 Photoshop 中與在 Photoshop 內直接做相同編輯的結果比較。我們透過腳本確認每項編輯都有保留。兩位 AI 審查者在不曉得圖片出自哪個應用程式的情況下進行比對，意見分歧時由第三位裁定。我們原定測試 20 個範本，但只有 19 個通過檢查。其中一個下載檔案超過我們原本 100 MB 的上限；在其他範本被淘汰後，我們將上限提高至 250 MB 以納入該檔案。PhotoCraft 未通過範本的主要問題：開啟檔案時質感、光澤或陰影遺失或變平淡（3 個），但這三個檔案儲存後的副本在 Photoshop 中看起來都正常。Compositor 未通過範本的主要問題：質感、光線或陰影遺失或變平淡（7 個），以及色彩明顯不同（2 個）。",
+    gradeLabel:
+      "在 22 個符合比較條件的檔案中，PhotoCraft 通過了 17 個，Compositor 通過了 9 個。其中 5 個在存回後可編輯性降低：色彩調整被移除，或智慧型物件、形狀與填色圖層變成了一般像素。這 {{total}} 個小型範例檔案不計入評分。",
+    soloGrade:
+      "這 {{total}} 個小型範例檔案不計入評分。儘管大多數匯出結果看起來完全相同或幾乎無異，仍有一個色相/飽和度調整讓粉紅色與綠色區域變成了灰色。",
+    soloHandoff:
+      "PhotoCraft 儲存的全部 26 個 PSD 都能在 Photoshop 中重新開啟並保留圖層。由於唯一的編輯只是新增空白圖層，這些結果不涵蓋對遮色片、文字或濾鏡的修改。",
+    handoff: "兩款 Mac 應用程式比較",
+    existing:
+      "PhotoCraft 儲存的全部 26 個檔案都能在 Photoshop 中重新開啟。唯一的編輯只是新增空白圖層。圖樣與色相/飽和度調整仍可能造成色偏。",
+    breakdown: "PhotoCraft 與 Photoshop 的一致程度如何？",
+    uncounted: "這些結果不涵蓋 32-bit 影像或工作區域。",
+    identical: "完全相同",
+    accepted: "微小差異",
+    outside: "較大差異",
+    psdGrade: "PhotoCraft · 最大差異",
+    compositorPsdGrade: "Compositor · 最大差異",
+    pass: "通過",
+    fail: "未通過",
+    unscored: "未比較",
+    rejected: "已拒絕",
+    exact: "完全一致",
+    sizeDiffers: "尺寸不同",
+    bitDepth: "{{depth}}-bit",
+    gradeMethod: "我們如何檢查這些檔案",
+    compareCode: "像素比對程式碼",
+    comparison:
+      "PSD 即使看起來正常，仍可能變得較難編輯。要獲得通過，畫面必須在兩款編輯器中都顯示正確，且存回 Photoshop 時保留新增的圖層。",
+    compositor:
+      "Compositor 無法開啟這 3 個 32-bit 檔案。它對多數變更會顯示警告，略過了亮度/對比、曝光度、負片效果與臨界值圖層，且曲線沒有任何可見效果。",
+    posterScope:
+      "在其他獨立範例中，Compositor 2.1.1 改變了星雲色彩並裁切了城市名稱，而 1.9.5 在匯出時將海報標題轉成了像素。我們使用 PhotoCraft Mac 版進行城市名稱、遮色片、去背與筆刷的比較。",
+    sampleScope:
+      "這 26 個開源範例各自只獨立測試單一功能，因此無法反映大型專案的開啟表現。我們在 PhotoCraft 0.24.6 或 Compositor 2.1.1 Mac 版中所做的唯一編輯只是新增空白圖層，並未測試遮色片、文字或濾鏡的修改。",
+    exclusions:
+      "有 3 個 32-bit 檔案需要不同的色彩比對方式，另有 1 個工作區域匯出的尺寸不同，因此我們排除了這 4 個檔案。",
+    photoshopMisses:
+      "在 PhotoCraft 中，圖樣與色相/飽和度約有十分之一的像素超出容許範圍。另外 3 個未通過項目涉及遮色片、剪裁與混合模式。",
+    omegaResult:
+      "隱藏紅色曝光度調整後，Photoshop 與 PhotoCraft Mac 版匯出的歐米茄星雲在每個色版上最多相差 6 個色階。",
+    thresholdKey:
+      "「通過」或「未通過」下方的數字代表較大的色彩差異，取自應用程式內或儲存後在 Photoshop 開啟的結果。這些範例與上方的作品無關。",
+    psdMethod:
+      "我們以 0 到 255 的範圍比對每個像素的紅、綠、藍數值。下方的百分比顯示 PhotoCraft 匯出結果中，任一色版差異超過 8 個色階的像素比例。",
+    compositorCopies:
+      "在相同的 26 個檔案中，Compositor 2.1.1 開啟了 23 個，但略過了亮度/對比、曝光度、負片效果與臨界值圖層，且曲線沒有效果。我們沒有儲存原本就顯示異常的副本。",
+    psdFile: "原始 PSD",
+    threshold: "PhotoCraft · 超出容許範圍的面積",
+    whatWeChecked: "我們的檢查項目",
+    switchHeading: "從 Photoshop 轉移到 {{apps}} 時，能保留哪些內容？",
+    switchOr: "{{a}} 或 {{b}}",
+    switchBring: "轉移內容",
+    switchLead:
+      "**部分 PSD 設計在其他編輯器中會失去質感、光澤或陰影。** PhotoCraft 與 Compositor 都無法重現所有的 Photoshop 效果。",
+    switchRowTemplates: "Photoshop 範本",
+    switchLookedRight: "{{total}} 個中有 {{passed}} 個顯示正確",
+    switchRowLayer: "在範本中移動或隱藏一個圖層",
+    switchKeptEditable: "已保留，仍可編輯",
+    switchKeptLessEditable: "已保留，但可編輯性降低",
+    switchRow32Bit: "32-bit PSD",
+    switchOpenedSmall: "成功開啟我們的小型測試檔案",
+    switchDidntOpen: "無法開啟",
+    switchNoteWebSamples:
+      "**在 PhotoCraft 網頁版（0.24.6）中，22 個小型 PSD 範例有 12 個與 Photoshop 色彩完全一致。** 另有 5 個在每個色版的差異都在 8 個色階以內（共 22 個中有 17 個在此範圍內），已排除 3 個 32-bit 檔案與 1 個裁切不同的檔案；這些範例與上述範本無關。 ",
+    switchNoteResultsLink: "查看結果",
+    switchNoteBackInPs:
+      "**檔案在 PhotoCraft 中看起來不同，存回 Photoshop 後仍可能完全正常。** 全部 23 個 8-bit 範例存回 Photoshop 後都與原檔完全一致。我們在網頁版中只新增了一個空白圖層，全部 26 個檔案重新開啟時都保留了該圖層，以及相同的尺寸、色彩深度與圖層類型。 ",
+    switchNoteBackInPsLink: "存回 Photoshop 的檔案",
+  },
 };
 
 export default messages;

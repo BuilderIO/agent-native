@@ -4810,6 +4810,91 @@ const koKR = {
     showFirstFeatures: "처음 {{limit}}개 기능 표시",
     showFirstTasks: "처음 {{limit}}개 작업 표시",
   },
+  psdFidelity: {
+    seeAll: "{{summary}} 모두 보기",
+    resultFiles: "파일 및 결과 {{count}}개",
+    viewSourceFile: "원본 파일 보기",
+    sample: "샘플 파일 선택",
+    psdHeading: "PSD 호환성",
+    exampleScope:
+      "오메가 성운의 레이어 사진인 이 별도 예시에서 먼지 구름의 색상을 비교해 보세요.",
+    omegaName: "오메가 성운",
+    omegaSourceLabel: "Hubble 프로젝트 다운로드",
+    omegaResultText:
+      "적색 노출의 보정 레이어를 숨기자 두 편집기 모두에서 따뜻한 색감의 먼지 구름이 파란색으로 변했습니다.",
+    omegaOriginal: "원본",
+    omegaPhotoCraftMac: "Mac용 PhotoCraft",
+    templateMethod:
+      "두 디자인 사이트의 무료 Photoshop 템플릿을 PhotoCraft 웹 버전(0.24.6)과 Compositor 1.9.5에서 사용했습니다. 각 템플릿이 해당 앱과 Photoshop에서 어떻게 보이는지 비교한 뒤, 앱에서 한 가지 편집을 하고 PSD로 저장하여 Photoshop에서 같은 편집을 한 결과와 비교했습니다. 스크립트로 각 편집 사항이 유지되었는지 확인했습니다. 두 명의 AI 검토자가 어느 앱에서 만든 이미지인지 모르는 상태로 결과를 비교했으며, 의견이 엇갈리면 세 번째 AI 검토자가 판정했습니다. 원래 20개의 템플릿을 계획했지만 19개만 검사를 통과했습니다. 그중 한 파일은 평소 기준인 100 MB 제한보다 컸지만, 다른 파일들이 제외된 뒤 이를 포함하기 위해 제한을 250 MB로 높였습니다. PhotoCraft에서 실패한 템플릿의 주요 문제는 파일을 열었을 때 질감, 광택 또는 음영이 빠지거나 평면적으로 보이는 경우(3개)였습니다. 세 파일 모두 저장한 사본은 Photoshop에서 정상적으로 보였습니다. Compositor에서 실패한 템플릿의 주요 문제는 질감, 빛 또는 음영이 빠지거나 평면적으로 보이는 경우(7개)와 색상이 뚜렷하게 달라진 경우(2개)였습니다.",
+    gradeLabel:
+      "PhotoCraft는 비교 가능한 22개 파일 중 17개를 통과했습니다. Compositor는 9개를 통과했습니다. 그 9개 중 5개는 색상 보정이 사라지거나 스마트 오브젝트, 모양, 칠 레이어가 일반 픽셀로 바뀌어 편집하기 어려워졌습니다. 이 {{total}}개의 작은 샘플 파일은 등급에 반영되지 않습니다.",
+    soloGrade:
+      "이 {{total}}개의 작은 샘플 파일은 등급에 반영되지 않습니다. 대부분의 내보내기 결과가 동일하거나 거의 비슷했지만, 색조/채도 보정 하나에서 분홍색과 녹색 영역이 회색으로 변했습니다.",
+    soloHandoff:
+      "PhotoCraft의 PSD 26개 모두 레이어가 유지된 채 Photoshop에서 다시 열렸습니다. 빈 레이어 하나만 추가하는 편집을 했기 때문에 이 결과에는 마스크, 텍스트 또는 필터 변경 사항이 포함되지 않습니다.",
+    handoff: "두 Mac 앱 비교",
+    existing:
+      "PhotoCraft에서 저장한 26개 파일 모두 Photoshop에서 다시 열렸습니다. 빈 레이어 하나만 추가하는 편집을 했습니다. 패턴과 색조/채도 보정에서는 여전히 색상이 달라질 수 있었습니다.",
+    breakdown: "PhotoCraft는 Photoshop과 얼마나 일치했나요?",
+    uncounted:
+      "이 결과에는 32-bit 이미지나 대지(아트보드)가 포함되지 않습니다.",
+    identical: "동일",
+    accepted: "작은 차이",
+    outside: "큰 차이",
+    psdGrade: "PhotoCraft · 최대 차이",
+    compositorPsdGrade: "Compositor · 최대 차이",
+    pass: "통과",
+    fail: "실패",
+    unscored: "비교하지 않음",
+    rejected: "제외됨",
+    exact: "정확히 일치",
+    sizeDiffers: "크기 다름",
+    bitDepth: "{{depth}}-bit",
+    gradeMethod: "파일 확인 방식",
+    compareCode: "픽셀 비교 코드",
+    comparison:
+      "PSD가 정상적으로 보이더라도 편집하기 더 어려워질 수 있습니다. 통과하려면 두 편집기 모두에서 이미지가 올바르게 보여야 하고, Photoshop으로 돌아왔을 때 추가한 레이어가 그대로 유지되어야 했습니다.",
+    compositor:
+      "Compositor는 32-bit 파일 3개를 열지 못했습니다. 대부분의 변경 사항에 대해 경고를 표시했고, 명도/대비, 노출, 반전, 한계값 레이어를 건너뛰었으며, 곡선 레이어에서는 눈에 띄는 효과가 나타나지 않았습니다.",
+    posterScope:
+      "별도 예시에서 Compositor 2.1.1은 성운의 색상을 바꾸고 도시 이름을 잘라냈으며, 1.9.5는 내보내기 시 포스터 제목을 픽셀로 변환했습니다. 도시 이름, 마스크, 누끼 및 브러시 비교에는 Mac용 PhotoCraft 앱을 사용했습니다.",
+    sampleScope:
+      "26개의 오픈 소스 샘플은 각각 하나의 기능만 따로 테스트하므로, 이 결과로 대규모 프로젝트가 어떻게 열리는지는 알 수 없습니다. Mac용 PhotoCraft 0.24.6과 Compositor 2.1.1에서 수행한 편집은 빈 레이어 추가뿐이었으므로 마스크, 텍스트 또는 필터 변경 사항은 테스트하지 않았습니다.",
+    exclusions:
+      "32-bit 파일 3개는 다른 색상 비교 방식이 필요했고, 대지(아트보드) 파일 1개는 다른 크기로 내보내졌습니다. 이 4개 파일은 제외했습니다.",
+    photoshopMisses:
+      "PhotoCraft에서는 패턴과 색조/채도 항목에서 약 10픽셀 중 1픽셀이 허용 기준을 초과했습니다. 나머지 3건의 실패는 마스크, 클리핑 및 블렌딩과 관련이 있었습니다.",
+    omegaResult:
+      "적색 노출 보정을 숨긴 상태에서 Photoshop과 Mac용 PhotoCraft에서 내보낸 오메가 성운 이미지는 색상 채널당 최대 6단계 차이를 보였습니다.",
+    thresholdKey:
+      "통과 또는 실패 아래의 숫자는 앱 내부와 저장 후 Photoshop에서 다시 열었을 때 중 더 큰 색상 차이를 나타냅니다. 이 샘플들은 위의 아트워크와는 별개입니다.",
+    psdMethod:
+      "모든 픽셀의 빨강, 초록, 파랑 값을 0에서 255까지의 척도로 비교했습니다. 아래 백분율은 PhotoCraft 내보내기 결과에서 어느 채널이든 8단계 이상 차이를 보인 영역의 비율을 나타냅니다.",
+    compositorCopies:
+      "Compositor 2.1.1은 같은 26개 파일 중 23개를 열었으며, 명도/대비, 노출, 반전, 한계값 레이어를 건너뛰고 곡선 레이어에서는 효과를 표시하지 않았습니다. 이미 잘못 보이는 사본은 저장하지 않았습니다.",
+    psdFile: "원본 PSD",
+    threshold: "PhotoCraft · 허용 범위 초과 영역",
+    whatWeChecked: "확인한 항목",
+    switchHeading: "Photoshop에서 {{apps}}(으)로 무엇을 가져올 수 있나요?",
+    switchOr: "{{a}} 또는 {{b}}",
+    switchBring: "가져오는 항목",
+    switchLead:
+      "**일부 PSD 디자인은 다른 편집기에서 질감, 광택 또는 음영이 사라집니다.** PhotoCraft와 Compositor 모두 Photoshop의 모든 효과를 완벽히 일치시키지는 못합니다.",
+    switchRowTemplates: "Photoshop 템플릿",
+    switchLookedRight: "{{total}}개 중 {{passed}}개가 정상적으로 보임",
+    switchRowLayer: "템플릿에서 레이어 하나 이동 또는 숨기기",
+    switchKeptEditable: "유지됨, 계속 편집 가능",
+    switchKeptLessEditable: "유지되지만 편집 제약 있음",
+    switchRow32Bit: "32-bit PSD",
+    switchOpenedSmall: "작은 테스트 파일 열기 성공",
+    switchDidntOpen: "열리지 않음",
+    switchNoteWebSamples:
+      "**PhotoCraft 웹 버전(0.24.6)에서는 작은 PSD 샘플 22개 중 12개가 Photoshop 색상과 정확히 일치했습니다.** 32-bit 파일 3개와 자르기 영역이 다른 파일 1개를 제외하면, 5개 파일이 추가로 색상 채널당 8단계 이내에 들어왔습니다(22개 중 17개가 해당 범위 내). 이 샘플들은 템플릿과는 별개입니다. ",
+    switchNoteResultsLink: "결과",
+    switchNoteBackInPs:
+      "**PhotoCraft에서 다르게 보이는 파일도 Photoshop으로 돌아오면 정상적으로 보일 수 있습니다.** 8비트 샘플 23개 모두 Photoshop에서 다시 열었을 때 원본과 정확히 일치했습니다. 웹 버전에서는 빈 레이어 하나만 추가했습니다. 26개 파일 모두 해당 레이어와 동일한 크기, 색 심도, 레이어 유형을 유지한 채 다시 열렸습니다. ",
+    switchNoteBackInPsLink: "Photoshop에서 다시 연 파일",
+  },
 } satisfies PluralLocaleMessages;
 
 export default koKR;
