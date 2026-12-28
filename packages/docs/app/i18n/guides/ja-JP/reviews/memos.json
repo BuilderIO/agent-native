@@ -85,8 +85,8 @@
       "t": "**Apple Notes のアーカイブを取り込む方法はない。** Memos のインポートページは独自の ZIP バックアップを想定しており、私たちの Apple Notes の Markdown ファイルを拒否した。"
     },
     "rev:memos:perf": {
-      "h": "7fbe86993c7d",
-      "t": "**Apple Notes は約 176,000 語のノートを 0.14 秒で開きました。** Memos は 0.79 秒、AFFiNE は 18.3 秒でした。貼り付けは Memos が最速で、AFFiNE が数分差で最遅でした。単語 1 つを探すのは Apple Notes と Memos で速く、AFFiNE で遅かったです。より短いノートでは差ははるかに小さく感じられるでしょう。"
+      "h": "0173b7be2816",
+      "t": "**Apple Notes は約176,000語のノートを0.14秒で開きました。** Memos は0.79秒、AFFiNE は18.3秒でした。貼り付けと保存は Memos が最速で、AFFiNE が数分遅れて最遅でした。1つの単語の検索は Apple Notes と Memos では速く、AFFiNE では遅めでした。短いノートでは差はもっと小さいと感じるかもしれません。"
     },
     "rev:memos:method[0][0]": {
       "h": "005524f72f14",
