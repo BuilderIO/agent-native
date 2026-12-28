@@ -288,6 +288,10 @@
       "h": "77254703d0be",
       "t": "Guia do Vikunja"
     },
+    "alt:todoist:app:vikunja.rev.qa[0].sources[2]": {
+      "h": "2e9d9d1a0bf9",
+      "t": "Configuração do Todoist"
+    },
     "alt:todoist:app:vikunja.rev.qa[1].q": {
       "h": "1f5d05de4cc0",
       "t": "Preciso ser técnico para usar o Vikunja?"
@@ -345,8 +349,8 @@
       "t": "O que esperar"
     },
     "alt:todoist:compat.table.row[0].c[0]": {
-      "h": "2159f538bbfd",
-      "t": "Importador oferecido"
+      "h": "2a160b345270",
+      "t": "Tarefas importadas"
     },
     "alt:todoist:compat.table.row[0].c[1]": {
       "h": "7eb209905b18",
@@ -357,12 +361,12 @@
       "t": "Nossas tarefas e datas foram transferidas. **Seções, lembretes e anexos ficam de fora**, de acordo com o guia de importação."
     },
     "alt:todoist:compat.table.row[1].c[0]": {
-      "h": "2159f538bbfd",
-      "t": "Importador oferecido"
+      "h": "1a367c79441e",
+      "t": "Configuração necessária"
     },
     "alt:todoist:compat.table.row[1].c[1]": {
-      "h": "9e2777d243f4",
-      "t": "As colunas decidem o resultado"
+      "h": "d41f2804a855",
+      "t": "Algumas datas se perderam"
     },
     "alt:todoist:compat.table.row[1].c[2]": {
       "h": "800ebbe02ba6",

@@ -242,7 +242,10 @@ export const todoistAlternatives: AlternativesGuide = {
             sources: [
               ["Vikunja’s guide", "https://vikunja.io/docs/config-options/"],
               ["Vikunja’s guide", "https://vikunja.io/help/import-and-export/"],
-              ["Todoist setup", "https://vikunja.io/docs/setup-todoist-migration/"],
+              [
+                "Todoist setup",
+                "https://vikunja.io/docs/setup-todoist-migration/",
+              ],
             ],
           },
           {

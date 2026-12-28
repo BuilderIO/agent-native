@@ -129,8 +129,8 @@
       "t": "En un servidor autoalojado, el importador de Todoist de Vikunja está desactivado de forma predeterminada. El administrador del servidor debe registrarlo en Todoist y habilitarlo. No probamos esta vía."
     },
     "rev:vikunja:compat.table.row[1].c[0]": {
-      "h": "d41c37d34175",
-      "t": "Funciona tras asignar las columnas"
+      "h": "d41f2804a855",
+      "t": "Se perdieron algunas fechas"
     },
     "rev:vikunja:compat.table.row[1].c[1]": {
       "h": "53f679f840d9",

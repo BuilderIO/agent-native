@@ -288,6 +288,10 @@
       "h": "77254703d0be",
       "t": "Le guide de Vikunja"
     },
+    "alt:todoist:app:vikunja.rev.qa[0].sources[2]": {
+      "h": "2e9d9d1a0bf9",
+      "t": "Configuration de Todoist"
+    },
     "alt:todoist:app:vikunja.rev.qa[1].q": {
       "h": "1f5d05de4cc0",
       "t": "Dois-je être technique pour utiliser Vikunja ?"
@@ -345,8 +349,8 @@
       "t": "À quoi s'attendre"
     },
     "alt:todoist:compat.table.row[0].c[0]": {
-      "h": "2159f538bbfd",
-      "t": "Importateur offert"
+      "h": "2a160b345270",
+      "t": "Tâches importées"
     },
     "alt:todoist:compat.table.row[0].c[1]": {
       "h": "7eb209905b18",
@@ -357,12 +361,12 @@
       "t": "Nos tâches et nos dates ont été transférées. **Les sections, les rappels et les pièces jointes ne sont pas transférés**, selon le guide d'importation."
     },
     "alt:todoist:compat.table.row[1].c[0]": {
-      "h": "2159f538bbfd",
-      "t": "Importateur offert"
+      "h": "1a367c79441e",
+      "t": "Configuration requise"
     },
     "alt:todoist:compat.table.row[1].c[1]": {
-      "h": "9e2777d243f4",
-      "t": "Les colonnes décident du résultat"
+      "h": "d41f2804a855",
+      "t": "Certaines dates ont été perdues"
     },
     "alt:todoist:compat.table.row[1].c[2]": {
       "h": "800ebbe02ba6",

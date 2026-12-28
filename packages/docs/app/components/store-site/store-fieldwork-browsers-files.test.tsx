@@ -296,7 +296,7 @@ it("grades the Mac spreadsheet apps together and the Linux pair apart", () => {
     speedScores(
       test.runs.map((run) => run.app),
       test,
-    ).map((item) => Number(item?.score?.toFixed(1)));
+    ).map((item) => Number(item?.score.toFixed(1)));
   expect(trial.runs.map((run) => run.app)).toEqual([
     "Microsoft Excel",
     "LibreOffice Calc",

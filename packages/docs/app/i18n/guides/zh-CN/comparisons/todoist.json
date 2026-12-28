@@ -288,6 +288,10 @@
       "h": "77254703d0be",
       "t": "Vikunja 指南"
     },
+    "alt:todoist:app:vikunja.rev.qa[0].sources[2]": {
+      "h": "2e9d9d1a0bf9",
+      "t": "配置 Todoist"
+    },
     "alt:todoist:app:vikunja.rev.qa[1].q": {
       "h": "1f5d05de4cc0",
       "t": "用 Vikunja 需要懂技术吗？"
@@ -345,8 +349,8 @@
       "t": "预期效果"
     },
     "alt:todoist:compat.table.row[0].c[0]": {
-      "h": "2159f538bbfd",
-      "t": "有导入器"
+      "h": "2a160b345270",
+      "t": "已导入任务"
     },
     "alt:todoist:compat.table.row[0].c[1]": {
       "h": "7eb209905b18",
@@ -357,12 +361,12 @@
       "t": "我们的任务和日期已成功导入。根据导入指南，**分区、提醒和附件不会导入**。"
     },
     "alt:todoist:compat.table.row[1].c[0]": {
-      "h": "2159f538bbfd",
-      "t": "有导入器"
+      "h": "1a367c79441e",
+      "t": "需要设置"
     },
     "alt:todoist:compat.table.row[1].c[1]": {
-      "h": "9e2777d243f4",
-      "t": "列决定结果"
+      "h": "d41f2804a855",
+      "t": "部分日期丢失"
     },
     "alt:todoist:compat.table.row[1].c[2]": {
       "h": "800ebbe02ba6",

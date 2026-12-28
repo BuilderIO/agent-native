@@ -129,8 +129,8 @@
       "t": "자체 호스팅 서버에서는 Vikunja의 Todoist 가져오기 도구가 기본적으로 꺼져 있습니다. 서버 관리자가 Todoist에 등록하고 활성화해야 합니다. 저희는 이 경로를 시도하지 않았습니다."
     },
     "rev:vikunja:compat.table.row[1].c[0]": {
-      "h": "d41c37d34175",
-      "t": "열을 지정한 뒤 사용 가능"
+      "h": "d41f2804a855",
+      "t": "일부 날짜 누락"
     },
     "rev:vikunja:compat.table.row[1].c[1]": {
       "h": "53f679f840d9",

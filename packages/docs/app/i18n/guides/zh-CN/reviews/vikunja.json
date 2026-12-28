@@ -129,8 +129,8 @@
       "t": "在自建服务器上，Vikunja 的 Todoist 导入器默认处于关闭状态。服务器管理员需要向 Todoist 注册并将其启用。我们没有尝试这种途径。"
     },
     "rev:vikunja:compat.table.row[1].c[0]": {
-      "h": "d41c37d34175",
-      "t": "映射列后可用"
+      "h": "d41f2804a855",
+      "t": "部分日期丢失"
     },
     "rev:vikunja:compat.table.row[1].c[1]": {
       "h": "53f679f840d9",

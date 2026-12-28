@@ -129,8 +129,8 @@
       "t": "在自架伺服器上，Vikunja 的 Todoist 匯入器預設為關閉。伺服器管理者需要向 Todoist 註冊並將其啟用。我們沒有嘗試此途徑。"
     },
     "rev:vikunja:compat.table.row[1].c[0]": {
-      "h": "d41c37d34175",
-      "t": "對應欄位後可匯入"
+      "h": "d41f2804a855",
+      "t": "部分日期遺失"
     },
     "rev:vikunja:compat.table.row[1].c[1]": {
       "h": "53f679f840d9",
