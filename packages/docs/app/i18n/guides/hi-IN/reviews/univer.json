@@ -563,6 +563,10 @@
     "rev:univer:story:formulas.clip.alt": {
       "h": "c7054c058f08",
       "t": "Univer Sheets की पक्षी-गणना तालिका जहाँ Pine Ridge की खाली Annual सेल में =SUM(B2:E2) टाइप करने से Enter पर 190 की गणना होती है, सेल पर क्लिक करने से सूत्र दिखता है जबकि 190 प्रदर्शित रहता है, फिर उसे हटाने से खाली सेल वापस आ जाता है"
+    },
+    "rev:univer:story:filters.clip.alt": {
+      "h": "6505a284c0f2",
+      "t": "Univer Sheets की काल्पनिक Regional sales तालिका जहाँ Region फ़िल्टर ड्रॉपडाउन चयन साफ़ करता है और केवल West चेक करता है जिससे Confirm केवल तीन West ऑर्डर छोड़ता है, फिर Select All और Confirm सभी नौ ऑर्डर वापस लाते हैं"
     }
   }
 }
