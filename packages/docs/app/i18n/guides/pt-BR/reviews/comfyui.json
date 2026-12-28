@@ -165,8 +165,8 @@
       "t": "Fluxo restaurado"
     },
     "rev:comfyui:compat.table.row[1].c[1]": {
-      "h": "fcbffa0ea327",
-      "t": "Nosso PNG restaurou as etapas mesmo sem o modelo. Você precisará do modelo para executá-las."
+      "h": "7789fa8e5f47",
+      "t": "Você pode reabrir o fluxo de trabalho sem o modelo. Para executá-lo novamente, vai precisar do modelo e de todas as imagens de origem ou extensões que ele usar."
     },
     "rev:comfyui:compat.table.row[2].c[0]": {
       "h": "87ab7dffe537",
