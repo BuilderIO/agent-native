@@ -1,16 +1,122 @@
+diff --git a/apps/figcraft-web/src/host.rs b/apps/figcraft-web/src/host.rs
+index a36e42cd5..babcf324a 100644
+--- a/apps/figcraft-web/src/host.rs
++++ b/apps/figcraft-web/src/host.rs
+@@ -265,6 +265,12 @@ impl Bridge {
+         sent
+     }
+ 
++    /// Hand the host a backup copy without adopting its name or overwriting the open document.
++    pub fn post_copy(&self, path: &str, bytes: &[u8]) -> bool {
++        let name = file_name(path);
++        self.host.post_save(&name, bytes, None, true).is_ok()
++    }
++
+     /// Hand the host the document's own file (Save, Save As) as `file`. To a host that confirms
+     /// saves it goes with an `id` and stays unsaved until the host answers ([`Delivery::Pending`]);
+     /// otherwise as [`post_save`](Self::post_save).
 diff --git a/apps/figcraft-web/src/web.rs b/apps/figcraft-web/src/web.rs
-index 6bd00c63e..e2593c038 100644
+index 6bd00c63e..b0bbb4fcd 100644
 --- a/apps/figcraft-web/src/web.rs
 +++ b/apps/figcraft-web/src/web.rs
-@@ -68,7 +68,7 @@ fn finish_save(fig: &mut FigApp, ctx: &egui::Context) {
+@@ -47,6 +47,7 @@ extern "C" {
+ 
+ thread_local! {
+     static PENDING_SAVE: std::cell::RefCell<Option<(String, FileSnapshot)>> = const { std::cell::RefCell::new(None) };
++    static PENDING_COPY: std::cell::RefCell<Option<String>> = const { std::cell::RefCell::new(None) };
+ }
+ 
+ fn finish_save(fig: &mut FigApp, ctx: &egui::Context) {
+@@ -64,12 +65,26 @@ fn finish_save(fig: &mut FigApp, ctx: &egui::Context) {
+             _ => fig.document_not_stored(&name, "the file write could not be confirmed. Try saving again."),
+         }
+     });
++    PENDING_COPY.with_borrow_mut(|pending| {
++        if pending.is_none() { return; }
++        let result = save_result();
++        if result.is_empty() {
++            ctx.request_repaint_after(std::time::Duration::from_millis(150));
++            return;
++        }
++        let Some(name) = pending.take() else { return };
++        match result.as_str() {
++            "completed" => fig.toast(format!("Saved copy {name}")),
++            "cancelled" => fig.toast("Save cancelled"),
++            _ => fig.document_not_stored(&name, "the file write could not be confirmed. Try saving again."),
++        }
++    });
+ }
  
  // Ask and Save both own the document until the close flow settles.
  fn editing_blocked(fig: &FigApp) -> bool {
 -    fig.ui.close_tab.is_some() || fig.ui.confirm_close || fig.ui.save_on_close
+-        || PENDING_SAVE.with_borrow(Option::is_some)
 +    fig.ui.close_tab.is_some() || fig.ui.confirm_close || fig.ui.save_on_close || fig.ui.fig_export_confirm.is_some()
-         || PENDING_SAVE.with_borrow(Option::is_some)
++        || PENDING_SAVE.with_borrow(Option::is_some) || PENDING_COPY.with_borrow(Option::is_some)
          || fig.ui.view_only.is_some() || fig.ui.present.is_some()
          || fig.ui.present_active.is_some() || !fig.framework_dialogs.stack().is_empty()
+         || fig.session.ds().is_ok_and(|d| d.interaction.is_some() || d.text_edit.is_some() || d.preview.is_some())
+@@ -643,6 +658,20 @@ impl Services for WebServices {
+         self.ctx.request_repaint();
+         Delivery::Pending
+     }
++    fn deliver_copy(&mut self, name: &str, bytes: &[u8]) -> Delivery {
++        if crate::api::capture(name, bytes) {
++            return Delivery::Saved;
++        }
++        if let Some(bridge) = &self.host {
++            return if bridge.post_copy(name, bytes) { Delivery::Saved } else { Delivery::Refused };
++        }
++        if !save_document(name, bytes).unwrap_or(false) {
++            return Delivery::Refused;
++        }
++        PENDING_COPY.set(Some(name.to_owned()));
++        self.ctx.request_repaint();
++        Delivery::Pending
++    }
+     fn host_file(&self) -> Option<String> {
+         self.host.as_ref()?.host_file()
+     }
+diff --git a/crates/engine/src/cmd/file/save.rs b/crates/engine/src/cmd/file/save.rs
+index ed16c078e..ad2b0a8d7 100644
+--- a/crates/engine/src/cmd/file/save.rs
++++ b/crates/engine/src/cmd/file/save.rs
+@@ -327,6 +327,23 @@ impl PreparedNativeSave {
+         Ok(Some(prepared))
+     }
+ 
++    /// Prepare an atomic `.figcraft` backup copy of the active file tab at `path` without
++    /// modifying or rebinding the open document, refusing to overwrite the open file itself
++    /// (including through case-insensitivity or symlinks) or any other open tab.
++    pub fn prepare_copy(s: &mut Session, path: String) -> Result<Self> {
++        crate::branches::sync(s);
++        let i = crate::branches::file_tab(s);
++        let ds = s.docs.get(i).ok_or(EngineError::NoDocument)?;
++        if ds.path.as_deref().is_some_and(|p| crate::file_access::same_file(p, &path)) {
++            return Err(EngineError::Other("Choose a different file name to save a copy.".into()));
++        }
++        check_destination(s, i, &path, false)?;
++        let prepared = Self::of(s.docs.get_mut(i).ok_or(EngineError::NoDocument)?, path, false)?;
++        s.save_gates.retain(|(_, gate)| gate.strong_count() > 0);
++        s.save_gates.push((prepared.snapshot.uid, Arc::downgrade(&prepared.gate)));
++        Ok(prepared)
++    }
++
+     /// The snapshot of `ds` saved to `path` (whose checks passed), with the images it needs from
+     /// the file it replaces pinned.
+     fn of(ds: &mut DocState, path: String, overwrite: bool) -> Result<Self> {
+@@ -368,6 +385,11 @@ impl PreparedNativeSave {
+ 
+ #[cfg(not(target_arch = "wasm32"))]
+ impl CompletedNativeSave {
++    /// Destination path that was written.
++    pub fn path(&self) -> &str {
++        &self.prepared.path
++    }
++
+     /// The tab is saved as of the snapshot; edits made while the file was written stay unsaved.
+     /// Nothing changes when the tab was closed, saved, reverted or given another path since.
+     pub fn commit(self, s: &mut Session) -> Value {
 diff --git a/crates/format/src/fig.rs b/crates/format/src/fig.rs
 index b8ce5b681..d672677f7 100644
 --- a/crates/format/src/fig.rs
@@ -25,10 +131,10 @@ index b8ce5b681..d672677f7 100644
  use crate::FormatError;
  #[cfg(test)]
 diff --git a/crates/format/src/fig/export.rs b/crates/format/src/fig/export.rs
-index 5f3d19742..cd393b14f 100644
+index 5f3d19742..59aa42ab8 100644
 --- a/crates/format/src/fig/export.rs
 +++ b/crates/format/src/fig/export.rs
-@@ -205,6 +205,150 @@ struct Blob byte[] bytes
+@@ -205,6 +205,202 @@ struct Blob byte[] bytes
  message Message MessageType type=1, uint sessionID=2, NodeChange[] nodeChanges=4, Blob[] blobs=6
  ";
  
@@ -82,57 +188,109 @@ index 5f3d19742..cd393b14f 100644
 +    }
 +}
 +
-+fn collect_emitted_nodes(doc: &Document, assigned: &BTreeMap<NodeId, u32>) -> (BTreeSet<NodeId>, usize) {
++fn count_clipped_subtree(doc: &Document, root: NodeId, visited: &mut BTreeSet<NodeId>) -> usize {
++    let mut count = 1usize;
++    let mut stack: Vec<NodeId> = doc.node(root).map(|n| n.children.clone()).unwrap_or_default();
++    while let Some(cid) = stack.pop() {
++        if !visited.insert(cid) {
++            continue;
++        }
++        count += 1;
++        if let Some(cn) = doc.node(cid) {
++            let mirrored = matches!(
++                &cn.kind,
++                NodeKind::Instance { component, .. }
++                    if doc.node(*component).is_some_and(|c| matches!(c.kind, NodeKind::Component { .. }))
++            );
++            if !mirrored {
++                stack.extend(cn.children.iter().copied());
++            }
++        }
++    }
++    count
++}
++
++fn collect_override_images(doc: &Document, exp: &Exporter<'_>, inst: &Node, out: &mut BTreeSet<String>) {
++    let mut seen = BTreeSet::new();
++    let mut stack: Vec<(NodeId, usize)> = inst.children.iter().rev().map(|&c| (c, 1)).collect();
++    while let Some((cid, depth)) = stack.pop() {
++        if depth > MAX_DEPTH || !seen.insert(cid) {
++            continue;
++        }
++        let Some(cn) = doc.node(cid) else { continue };
++        if cn.source.is_none() || exp.private_layers.contains(&cid) {
++            continue;
++        }
++        figcraft_doc::node_images(cn, out);
++        for &child in cn.children.iter().rev() {
++            stack.push((child, depth + 1));
++        }
++    }
++}
++
++fn collect_emitted_nodes(doc: &Document, exp: &Exporter<'_>) -> (BTreeSet<NodeId>, BTreeSet<String>, usize) {
 +    let mut emitted = BTreeSet::new();
++    let mut exported_images = BTreeSet::new();
 +    let mut omitted_layers = 0usize;
-+    let mut stack: Vec<(NodeId, usize)> = doc.pages.iter().rev().map(|&id| (id, 0)).collect();
++    let mut stack: Vec<(NodeId, usize)> = Vec::new();
++    for info in exp.slot_frames.values() {
++        for &c in info.content.iter().rev() {
++            stack.push((c, 1));
++        }
++    }
++    for &page in doc.pages.iter().rev() {
++        stack.push((page, 0));
++    }
 +    let mut visited = BTreeSet::new();
 +    while let Some((id, depth)) = stack.pop() {
 +        if !visited.insert(id) {
 +            continue;
 +        }
 +        let Some(n) = doc.node(id) else { continue };
-+        let mirrored = matches!(
++        let has_assigned_main = matches!(
++            &n.kind,
++            NodeKind::Instance { component, .. }
++                if exp.ids.contains_key(component)
++                    && doc.node(*component).is_some_and(|c| matches!(c.kind, NodeKind::Component { .. }))
++        );
++        let mirrored_in_assign = matches!(
 +            &n.kind,
 +            NodeKind::Instance { component, .. }
 +                if doc.node(*component).is_some_and(|c| matches!(c.kind, NodeKind::Component { .. }))
 +        );
-+        if depth > MAX_DEPTH || !assigned.contains_key(&id) {
-+            omitted_layers += 1;
++        if depth > MAX_DEPTH || !exp.ids.contains_key(&id) {
++            omitted_layers += count_clipped_subtree(doc, id, &mut visited);
 +            continue;
 +        }
 +        emitted.insert(id);
-+        if !mirrored {
++        figcraft_doc::node_images(n, &mut exported_images);
++        if has_assigned_main {
++            collect_override_images(doc, exp, n, &mut exported_images);
++        } else if !mirrored_in_assign {
 +            for &c in n.children.iter().rev() {
 +                stack.push((c, depth + 1));
 +            }
 +        }
 +    }
-+    (emitted, omitted_layers)
++    collect_style_images(doc, &mut exported_images);
++    (emitted, exported_images, omitted_layers)
 +}
 +
-+fn count_omitted_images(doc: &Document, emitted: &BTreeSet<NodeId>) -> usize {
++fn count_omitted_images(doc: &Document, exported: &BTreeSet<String>) -> usize {
 +    let mut used = BTreeSet::new();
 +    for n in doc.nodes() {
 +        figcraft_doc::node_images(n, &mut used);
 +    }
 +    collect_style_images(doc, &mut used);
 +
-+    let mut exported = BTreeSet::new();
-+    for &id in emitted {
-+        if let Some(n) = doc.node(id) {
-+            figcraft_doc::node_images(n, &mut exported);
-+        }
-+    }
-+    collect_style_images(doc, &mut exported);
-+
 +    used.into_iter()
 +        .filter(|k| {
-+            doc.images.get(k).is_some_and(|img| {
-+                let len = img.byte_len();
-+                let fits = len > 0 && len <= MAX_IMAGE;
-+                !exported.contains(k) || !fits
-+            })
++            let embedded = exported.contains(k)
++                && doc.images.get(k).is_some_and(|img| {
++                    let len = img.byte_len();
++                    len > 0 && len <= MAX_IMAGE
++                });
++            !embedded
 +        })
 +        .count()
 +}
@@ -142,7 +300,7 @@ index 5f3d19742..cd393b14f 100644
 +pub fn preflight_export_loss(doc: &Document) -> FigExportLoss {
 +    let mut exp = Exporter::new(doc);
 +    exp.assign();
-+    let (emitted, omitted_layers) = collect_emitted_nodes(doc, &exp.ids);
++    let (emitted, exported_images, omitted_layers) = collect_emitted_nodes(doc, &exp);
 +
 +    let mut omitted_components = 0usize;
 +    let mut omitted_component_sets = 0usize;
@@ -171,7 +329,7 @@ index 5f3d19742..cd393b14f 100644
 +        }
 +    }
 +
-+    let omitted_images = count_omitted_images(doc, &emitted);
++    let omitted_images = count_omitted_images(doc, &exported_images);
 +
 +    FigExportLoss { omitted_components, omitted_component_sets, downgraded_instances, omitted_images, omitted_layers }
 +}
@@ -179,7 +337,23 @@ index 5f3d19742..cd393b14f 100644
  /// Write `doc` as a `.fig` file, with `thumbnail` (a PNG) when given. Returns the bytes and the
  /// warnings about what was left out or approximated.
  pub fn export(doc: &Document, thumbnail: Option<&[u8]>) -> Result<(Vec<u8>, Vec<String>), FormatError> {
-@@ -651,3 +795,79 @@ pub(super) fn face_style(family: &str, style: &str) -> String {
+@@ -471,6 +667,7 @@ struct Exporter<'d> {
+     set_ids: BTreeMap<&'d str, u32>,
+     var_ids: BTreeMap<&'d str, u32>,
+     mode_ids: BTreeMap<(&'d str, &'d str), u32>,
++    visited: BTreeSet<NodeId>,
+     warnings: Vec<String>,
+ }
+ 
+@@ -512,6 +709,7 @@ impl<'d> Exporter<'d> {
+             set_ids: BTreeMap::new(),
+             var_ids: BTreeMap::new(),
+             mode_ids: BTreeMap::new(),
++            visited: BTreeSet::new(),
+             warnings: Vec::new(),
+         }
+     }
+@@ -651,3 +849,136 @@ pub(super) fn face_style(family: &str, style: &str) -> String {
      }
      ["Extra", "Ultra", "Semi", "Demi"].iter().fold(standard, |acc, p| acc.replace(&format!("{p} "), p))
  }
@@ -249,14 +423,71 @@ index 5f3d19742..cd393b14f 100644
 +    }
 +
 +    #[test]
-+    fn preflight_and_assign_terminate_on_cyclic_graph() {
++    fn preflight_and_export_terminate_on_branching_cyclic_graph() {
 +        let mut doc = Document::new("Cyclic");
 +        let page = doc.pages[0];
 +        let a = insert_node(&mut doc, page, "A", NodeKind::Frame);
 +        let b = insert_node(&mut doc, a, "B", NodeKind::Frame);
++        // Branching cycle (A -> [B, B], B -> [A]) would recurse 2^256 times without emit visited guard.
++        doc.node_mut(a).unwrap().children.push(b);
 +        doc.node_mut(b).unwrap().children.push(a);
 +        let loss = preflight_export_loss(&doc);
 +        assert!(!loss.has_loss(), "cycle must terminate without panic or OOM: {loss:?}");
++        let (bytes, warnings) = export(&doc, None).expect("export() must terminate on branching cyclic graph");
++        assert!(!bytes.is_empty());
++        assert!(!warnings.iter().any(|w| w.contains("256")), "must not emit 256 duplicate levels: {warnings:?}");
++    }
++
++    #[test]
++    fn preflight_handles_instance_image_overrides_and_slot_content_accurately() {
++        let mut doc = Document::new("LocalAndSlots");
++        let page = doc.pages[0];
++        let png = vec![137, 80, 78, 71, 13, 10, 26, 10];
++        let override_img = "1111111111111111111111111111111111111111".to_string();
++        let slot_img = "2222222222222222222222222222222222222222".to_string();
++        doc.images.insert(override_img.clone(), ImageData::new(Arc::new(png.clone()), 1, 1));
++        doc.images.insert(slot_img.clone(), ImageData::new(Arc::new(png), 1, 1));
++
++        let mut props = BTreeMap::new();
++        props.insert("Body".into(), PropDef::Slot { preferred: Vec::new() });
++        let comp = insert_node(
++            &mut doc,
++            page,
++            "Card",
++            NodeKind::Component { description: String::new(), props, prop_order: vec!["Body".into()] },
++        );
++        let bg = insert_node(&mut doc, comp, "Bg", NodeKind::Rectangle);
++        let slot_def = insert_node(&mut doc, comp, "SlotArea", NodeKind::Frame);
++        doc.node_mut(slot_def).unwrap().prop_refs.insert("slot".into(), "Body".into());
++
++        let inst = insert_node(&mut doc, page, "CardInst", NodeKind::Instance { component: comp, props: BTreeMap::new() });
++        let bg_mirror = insert_node(&mut doc, inst, "Bg", NodeKind::Rectangle);
++        {
++            let n = doc.node_mut(bg_mirror).unwrap();
++            n.source = Some(bg);
++            n.fills.push(Paint::image(override_img, ImageScaleMode::Fill));
++            n.overrides.insert("fills".into());
++        }
++        let slot_mirror = insert_node(&mut doc, inst, "SlotArea", NodeKind::Frame);
++        { let sm = doc.node_mut(slot_mirror).unwrap(); sm.source = Some(slot_def); sm.overrides.insert("slot".into()); }
++        let slot_pic = insert_node(&mut doc, slot_mirror, "SlotPhoto", NodeKind::Rectangle);
++        doc.node_mut(slot_pic).unwrap().fills.push(Paint::image(slot_img, ImageScaleMode::Fill));
++
++        let loss = preflight_export_loss(&doc);
++        assert!(!loss.has_loss(), "instance image override and slot image must not trigger false warning: {loss:?}");
++
++        let store = doc.ensure_library_store();
++        let lib_comp = insert_node(
++            &mut doc,
++            store,
++            "LibChip",
++            NodeKind::Component { description: String::new(), props: BTreeMap::new(), prop_order: Vec::new() },
++        );
++        insert_node(&mut doc, slot_mirror, "ChipInSlot", NodeKind::Instance { component: lib_comp, props: BTreeMap::new() });
++
++        let loss2 = preflight_export_loss(&doc);
++        assert_eq!(loss2.omitted_components, 1);
++        assert_eq!(loss2.downgraded_instances, 1, "library component instance inside slot content must be reported as downgraded");
 +    }
 +}
 diff --git a/crates/format/src/fig/export/assets.rs b/crates/format/src/fig/export/assets.rs
@@ -272,6 +503,20 @@ index 5efe0b9af..5aab74452 100644
              if self.ids.len() >= MAX_NODES {
                  self.warn("the document has more layers than a .fig file is read with; the rest were left out");
                  break;
+diff --git a/crates/format/src/fig/export/layer.rs b/crates/format/src/fig/export/layer.rs
+index c289f8469..4aa120c44 100644
+--- a/crates/format/src/fig/export/layer.rs
++++ b/crates/format/src/fig/export/layer.rs
+@@ -8,6 +8,9 @@ use super::{
+ impl<'d> Exporter<'d> {
+     /// Write layer `id` (child `index` of the layer with GUID `parent_guid`) and its subtree.
+     pub(super) fn emit(&mut self, id: NodeId, parent_guid: Kv<'static>, index: usize, parent: Option<&Node>, depth: usize) {
++        if !self.visited.insert(id) {
++            return;
++        }
+         let doc = self.doc;
+         let (Some(&local), Some(n)) = (self.ids.get(&id), doc.node(id)) else { return };
+         if depth > MAX_DEPTH {
 diff --git a/crates/ui-egui/src/a11y.rs b/crates/ui-egui/src/a11y.rs
 index 89fc1b684..00e890aa6 100644
 --- a/crates/ui-egui/src/a11y.rs
@@ -300,6 +545,65 @@ index 7f8d1269b..0874c9aae 100644
              if let Some(r) = app.run("file.saveAs", json!({"path": p.to_string_lossy()})) {
                  dialogs::file_saved(app, &r);
              }
+diff --git a/crates/ui-egui/src/control_async.rs b/crates/ui-egui/src/control_async.rs
+index 8dd8dfa63..45c58fd3d 100644
+--- a/crates/ui-egui/src/control_async.rs
++++ b/crates/ui-egui/src/control_async.rs
+@@ -22,6 +22,7 @@ use crate::control::{ControlReply, ControlRequest, in_document};
+ enum DoneSave {
+     Control { id: Value, reply: Sender<ControlReply>, result: Result<CompletedNativeSave, String> },
+     Ui(Result<CompletedNativeSave, String>),
++    Copy(Result<String, String>),
+ }
+ 
+ /// Completion channel for background saves that need a fast UI-thread commit once their disk write
+@@ -82,6 +83,8 @@ fn finish(app: &mut FigApp, done: DoneSave) {
+             app.toast_saved(&r);
+         }
+         DoneSave::Ui(Err(err)) => app.show_error(err),
++        DoneSave::Copy(Ok(name)) => app.toast(crate::i18n::trf("Saved copy {name}", &[("name", &name)])),
++        DoneSave::Copy(Err(err)) => app.show_error(err),
+     }
+     while !app.async_control.has_in_flight() && !app.async_control.save_again.is_empty() {
+         let (uid, roots) = app.async_control.save_again.remove(0);
+@@ -109,6 +112,37 @@ fn write(prepared: PreparedNativeSave, roots: Option<&Arc<Roots>>) -> Result<Com
+     figcraft_engine::file_access::confined(roots, || figcraft_engine::guard::run("file.save", || prepared.write())).map_err(|e| e.to_string())
+ }
+ 
++/// Write an atomic `.figcraft` backup copy on another thread using FigCraft's native save
++/// checks (`same_file`, other open tabs, lazy image pinning, `file_access::Roots`), without
++/// committing or mutating the open document.
++pub(crate) fn spawn_ui_copy(app: &mut FigApp, path: String) {
++    let roots = figcraft_engine::file_access::current().or_else(|| app.automation_roots.clone());
++    let prepared = match figcraft_engine::file_access::confined(roots.as_ref(), || PreparedNativeSave::prepare_copy(&mut app.session, path)) {
++        Ok(p) => p,
++        Err(err) => {
++            app.show_error(err.to_string());
++            return;
++        }
++    };
++    let tx = app.async_control.tx.clone();
++    let repaint = app.ui_context.clone();
++    let spawned = std::thread::Builder::new().name("figcraft-ui-copy".into()).stack_size(figcraft_render::RENDER_STACK).spawn(move || {
++        let res = write(prepared, roots.as_ref()).map(|done| {
++            std::path::Path::new(done.path()).file_name().map(|f| f.to_string_lossy().into_owned()).unwrap_or_else(|| done.path().to_owned())
++        });
++        let _ = tx.send(DoneSave::Copy(res));
++        if let Some(ctx) = repaint {
++            ctx.request_repaint();
++        }
++    });
++    match spawned {
++        Ok(_) => {
++            app.async_control.in_flight += 1;
++        }
++        Err(err) => app.show_error(format!("couldn't start save worker: {err}")),
++    }
++}
++
+ /// Spawn a background native save for the UI Save action (`Cmd/Ctrl+S`). Returns `true` if handled
+ /// (either spawned or failed with an error toast), or `false` to fall back to synchronous save /
+ /// Save As dialog.
 diff --git a/crates/ui-egui/src/dialogs.rs b/crates/ui-egui/src/dialogs.rs
 index 9d1d8fe39..8f0c9a8cd 100644
 --- a/crates/ui-egui/src/dialogs.rs
@@ -340,12 +644,13 @@ index 9d1d8fe39..8f0c9a8cd 100644
  
  /// Preferences › AI agents…: the shared Agents page over the saved agent settings, shown with the
 diff --git a/crates/ui-egui/src/dialogs/export.rs b/crates/ui-egui/src/dialogs/export.rs
-index 63f41303a..61c739d01 100644
+index 63f41303a..eef11e7ac 100644
 --- a/crates/ui-egui/src/dialogs/export.rs
 +++ b/crates/ui-egui/src/dialogs/export.rs
-@@ -1,6 +1,11 @@
+@@ -1,6 +1,12 @@
 +use std::ffi::OsStr;
 +use std::path::PathBuf;
++use std::sync::{Arc, Weak};
 +
 +use figcraft_format::fig::{FigExportLoss, preflight_export_loss};
 +
@@ -356,72 +661,88 @@ index 63f41303a..61c739d01 100644
  };
  
  /// A `.fig` Save as result is an export; only native saves report that the document was saved
-@@ -38,9 +43,127 @@ pub(crate) fn fig_exported(app: &mut FigApp, result: &Value) {
+@@ -38,9 +44,129 @@ pub(crate) fn fig_exported(app: &mut FigApp, result: &Value) {
      });
  }
  
++/// Identity of the open document snapshot a pending `.fig` warning belongs to.
++/// Uses the immutable `Arc<Document>` pointer rather than `ds.revision` so read-only commands
++/// (such as `doc.list`) and background auto-saves do not spuriously cancel the dialog.
++#[derive(Clone, Debug)]
++pub struct DocSnapshotKey {
++    pub doc_uid: u64,
++    pub doc: Weak<figcraft_doc::Document>,
++    pub preview_id: Option<String>,
++}
++
++impl DocSnapshotKey {
++    fn capture(ds: &figcraft_engine::DocState) -> Self {
++        Self {
++            doc_uid: ds.uid,
++            doc: Arc::downgrade(&ds.doc),
++            preview_id: ds.preview.as_ref().map(|p| p.id.clone()),
++        }
++    }
++
++    fn matches(&self, app: &FigApp) -> bool {
++        app.session.ds().is_ok_and(|ds| {
++            ds.uid == self.doc_uid
++                && Arc::downgrade(&ds.doc).ptr_eq(&self.doc)
++                && ds.preview.as_ref().map(|p| p.id.as_str()) == self.preview_id.as_deref()
++        })
++    }
++}
++
 +/// Pending `.fig` export waiting for explicit user confirmation because content will be omitted.
 +#[derive(Clone, Debug)]
 +pub struct FigExportConfirm {
-+    pub doc_uid: u64,
-+    pub doc_revision: u64,
++    pub snapshot: DocSnapshotKey,
 +    pub name: String,
 +    pub path: Option<PathBuf>,
 +    pub loss: FigExportLoss,
 +    pub previous_focus: Option<Option<egui::Id>>,
 +}
 +
-+fn doc_matches_snapshot(app: &FigApp, expected_uid: u64, expected_revision: u64) -> bool {
-+    app.session.ds().is_ok_and(|ds| ds.uid == expected_uid && ds.revision == expected_revision)
-+}
-+
 +/// Request a `.fig` export. If the current exporter would omit components, variants, images, or
-+/// layers, opens a pre-write confirmation modal tied to this document and revision instead of
-+/// writing immediately.
++/// layers, opens a pre-write confirmation modal tied to this document snapshot instead of writing
++/// immediately.
 +pub(crate) fn request_fig_export(app: &mut FigApp, name: String, path: Option<PathBuf>) {
 +    let Ok(ds) = app.session.ds() else { return };
-+    let doc_uid = ds.uid;
-+    let doc_revision = ds.revision;
++    let snapshot = DocSnapshotKey::capture(ds);
 +    let loss = preflight_export_loss(&ds.doc);
 +    if loss.has_loss() {
-+        app.ui.fig_export_confirm = Some(FigExportConfirm { doc_uid, doc_revision, name, path, loss, previous_focus: None });
++        app.ui.fig_export_confirm = Some(FigExportConfirm { snapshot, name, path, loss, previous_focus: None });
 +        return;
 +    }
-+    save_fig_now(app, &name, path, Some((doc_uid, doc_revision)));
++    save_fig_now(app, &name, path, Some(snapshot));
 +}
 +
-+/// Write a `.figcraft` copy of the open document without renaming it, rebinding its path, or
-+/// marking it saved.
-+fn save_figcraft_copy(app: &mut FigApp, name: &str, expected_uid: u64, expected_revision: u64) {
-+    let Ok(ds) = app.session.ds() else {
-+        app.toast(tr("The document changed; export cancelled."));
-+        return;
-+    };
-+    if ds.uid != expected_uid || ds.revision != expected_revision {
++/// Write a `.figcraft` backup copy of the open document without renaming it, rebinding its path,
++/// overwriting an open tab, or marking it saved.
++fn save_figcraft_copy(app: &mut FigApp, name: &str, expected: DocSnapshotKey) {
++    if !expected.matches(app) {
 +        app.toast(tr("The document changed; export cancelled."));
 +        return;
 +    }
 +    let filename = format!("{name}.figcraft");
 +    if app.services.downloads() {
++        let file_idx = figcraft_engine::branches::file_tab(&app.session);
++        let Some(ds) = app.session.docs.get(file_idx) else {
++            app.toast(tr("The document changed; export cancelled."));
++            return;
++        };
 +        match figcraft_engine::cmd::file::file_bytes(ds) {
-+            Ok(bytes) => {
-+                if app.services.download(&filename, &bytes) {
-+                    app.toast(trf("Saved copy {name}", &[("name", &filename)]));
-+                } else {
-+                    app.show_error(trf("Couldn't download {name}", &[("name", &filename)]));
-+                }
-+            }
++            Ok(bytes) => match app.services.deliver_copy(&filename, &bytes) {
++                crate::Delivery::Saved => app.toast(trf("Saved copy {name}", &[("name", &filename)])),
++                crate::Delivery::Pending => app.toast(trf("Saving copy {name}…", &[("name", &filename)])),
++                crate::Delivery::Refused => app.show_error(trf("Couldn't download {name}", &[("name", &filename)])),
++            },
 +            Err(e) => app.show_error(e.to_string()),
 +        }
 +        return;
 +    }
-+    let fallback = filename.clone();
 +    app.pick_save(tr("Save .figcraft copy"), &filename, &["figcraft"], move |app, mut p| {
-+        let Ok(ds) = app.session.ds() else {
-+            app.toast(tr("The document changed; export cancelled."));
-+            return;
-+        };
-+        if ds.uid != expected_uid || ds.revision != expected_revision {
++        if !expected.matches(app) {
 +            app.toast(tr("The document changed; export cancelled."));
 +            return;
 +        }
@@ -445,32 +766,18 @@ index 63f41303a..61c739d01 100644
 +            app.toast(tr("Use the .figcraft extension."));
 +            return;
 +        }
-+        if ds.path.as_deref().is_some_and(|existing| Path::new(existing) == p.as_path()) {
-+            app.toast(tr("Choose a different file name to save a copy."));
-+            return;
-+        }
-+        let path_str = p.to_string_lossy().into_owned();
-+        let bytes = match figcraft_engine::cmd::file::file_bytes_at(ds, &path_str) {
-+            Ok(b) => b,
-+            Err(e) => {
-+                app.show_error(e.to_string());
-+                return;
-+            }
-+        };
-+        if let Err(e) = std::fs::write(&p, &bytes) {
-+            app.show_error(e.to_string());
-+            return;
-+        }
-+        let label = p.file_name().map(|f| f.to_string_lossy().into_owned()).unwrap_or(fallback);
-+        app.toast(trf("Saved copy {name}", &[("name", &label)]));
++        #[cfg(not(target_arch = "wasm32"))]
++        crate::control_async::spawn_ui_copy(app, p.to_string_lossy().into_owned());
++        #[cfg(target_arch = "wasm32")]
++        let _ = p;
 +    });
 +}
 +
  /// Save the whole file as `.fig`; the toast says how much was left out.
 -fn save_fig(app: &mut FigApp, name: &str) {
-+fn save_fig_now(app: &mut FigApp, name: &str, path: Option<PathBuf>, expected: Option<(u64, u64)>) {
-+    if let Some((uid, rev)) = expected
-+        && !doc_matches_snapshot(app, uid, rev)
++fn save_fig_now(app: &mut FigApp, name: &str, path: Option<PathBuf>, expected: Option<DocSnapshotKey>) {
++    if let Some(exp) = &expected
++        && !exp.matches(app)
 +    {
 +        app.toast(tr("The document changed; export cancelled."));
 +        return;
@@ -485,14 +792,14 @@ index 63f41303a..61c739d01 100644
      if app.services.downloads() {
          if let Some(mut r) = app.run("file.export", json!({"format": "fig"}))
              && app.download(&filename, &r)
-@@ -50,13 +173,144 @@ fn save_fig(app: &mut FigApp, name: &str) {
+@@ -50,13 +176,154 @@ fn save_fig(app: &mut FigApp, name: &str) {
          }
          return;
      }
 -    app.pick_save(tr("Export"), &filename, &["fig"], |app, p| {
 +    app.pick_save(tr("Export"), &filename, &["fig"], move |app, p| {
-+        if let Some((uid, rev)) = expected
-+            && !doc_matches_snapshot(app, uid, rev)
++        if let Some(exp) = &expected
++            && !exp.matches(app)
 +        {
 +            app.toast(tr("The document changed; export cancelled."));
 +            return;
@@ -520,19 +827,29 @@ index 63f41303a..61c739d01 100644
 +
 +fn loss_detail_summary(loss: &FigExportLoss) -> String {
 +    let mut parts: Vec<String> = Vec::new();
-+    if loss.omitted_components > 0 {
++    if loss.omitted_components == 1 {
++        parts.push(tr("1 component omitted").to_string());
++    } else if loss.omitted_components > 1 {
 +        parts.push(trn("{n} components omitted", loss.omitted_components, &[]));
 +    }
-+    if loss.omitted_component_sets > 0 {
++    if loss.omitted_component_sets == 1 {
++        parts.push(tr("1 component set omitted").to_string());
++    } else if loss.omitted_component_sets > 1 {
 +        parts.push(trn("{n} component sets omitted", loss.omitted_component_sets, &[]));
 +    }
-+    if loss.downgraded_instances > 0 {
++    if loss.downgraded_instances == 1 {
++        parts.push(tr("1 instance written as a frame").to_string());
++    } else if loss.downgraded_instances > 1 {
 +        parts.push(trn("{n} instances written as frames", loss.downgraded_instances, &[]));
 +    }
-+    if loss.omitted_images > 0 {
++    if loss.omitted_images == 1 {
++        parts.push(tr("1 image omitted").to_string());
++    } else if loss.omitted_images > 1 {
 +        parts.push(trn("{n} images omitted", loss.omitted_images, &[]));
 +    }
-+    if loss.omitted_layers > 0 {
++    if loss.omitted_layers == 1 {
++        parts.push(tr("1 layer omitted").to_string());
++    } else if loss.omitted_layers > 1 {
 +        parts.push(trn("{n} layers omitted", loss.omitted_layers, &[]));
 +    }
 +    parts.join(" · ")
@@ -540,10 +857,10 @@ index 63f41303a..61c739d01 100644
 +
 +/// Modal confirmation shown before writing a `.fig` file that would drop content.
 +pub(crate) fn fig_export_confirm_dialog(app: &mut FigApp, ctx: &Context) {
-+    let Some((doc_uid, doc_revision)) = app.ui.fig_export_confirm.as_ref().map(|c| (c.doc_uid, c.doc_revision)) else {
++    let Some(snapshot) = app.ui.fig_export_confirm.as_ref().map(|c| c.snapshot.clone()) else {
 +        return;
 +    };
-+    if !doc_matches_snapshot(app, doc_uid, doc_revision) {
++    if !snapshot.matches(app) {
 +        let prev = app.ui.fig_export_confirm.take().and_then(|c| c.previous_focus).flatten();
 +        if let Some(focus) = prev {
 +            ctx.memory_mut(|m| m.request_focus(focus));
@@ -621,8 +938,8 @@ index 63f41303a..61c739d01 100644
 +            ctx.memory_mut(|m| m.request_focus(focus));
 +        }
 +        match action {
-+            Action::SaveCopy => save_figcraft_copy(app, &done.name, done.doc_uid, done.doc_revision),
-+            Action::ExportAnyway => save_fig_now(app, &done.name, done.path, Some((done.doc_uid, done.doc_revision))),
++            Action::SaveCopy => save_figcraft_copy(app, &done.name, done.snapshot),
++            Action::ExportAnyway => save_fig_now(app, &done.name, done.path, Some(done.snapshot)),
 +            Action::Cancel => {}
 +        }
 +    }
@@ -631,7 +948,7 @@ index 63f41303a..61c739d01 100644
  /// What the Export dialog was asked to do.
  enum ExportChoice {
      /// Every layer with export settings, with those settings.
-@@ -80,7 +334,7 @@ const APP_LAYOUTS: [(&str, &str, &str); 3] = [
+@@ -80,7 +347,7 @@ const APP_LAYOUTS: [(&str, &str, &str); 3] = [
  /// the selection (or the page) as one file.
  pub(super) fn export_dialog(app: &mut FigApp, ctx: &Context) {
      let t = Tokens::get(ctx);
@@ -640,7 +957,7 @@ index 63f41303a..61c739d01 100644
      let sel = app.session.selection();
      let Ok(ds) = app.session.ds() else {
          app.ui.export_preview = false;
-@@ -104,7 +358,26 @@ pub(super) fn export_dialog(app: &mut FigApp, ctx: &Context) {
+@@ -104,7 +371,26 @@ pub(super) fn export_dialog(app: &mut FigApp, ctx: &Context) {
          preset(1.0, ExportFormat::VectorDrawable),
      ];
      let mut choice = None;
@@ -668,7 +985,7 @@ index 63f41303a..61c739d01 100644
          ui.set_width(320.0);
          let caption = |ui: &mut egui::Ui, s: &str| {
              ui.label(RichText::new(s).font(regular(11.0)).color(t.text_secondary));
-@@ -117,9 +390,12 @@ pub(super) fn export_dialog(app: &mut FigApp, ctx: &Context) {
+@@ -117,9 +403,12 @@ pub(super) fn export_dialog(app: &mut FigApp, ctx: &Context) {
          };
          let row_tip = |ui: &mut egui::Ui, label: &str, tip: Option<&str>| {
              let (r, resp) = ui.allocate_exact_size(vec2(320.0, 30.0), Sense::click());
@@ -682,7 +999,7 @@ index 63f41303a..61c739d01 100644
              ui.painter().text(r.left_center() + vec2(10.0, 0.0), Align2::LEFT_CENTER, label, regular(12.0), t.text);
              match tip {
                  Some(tip) => resp.on_hover_text(tip).clicked(),
-@@ -172,18 +448,293 @@ pub(super) fn export_dialog(app: &mut FigApp, ctx: &Context) {
+@@ -172,18 +461,374 @@ pub(super) fn export_dialog(app: &mut FigApp, ctx: &Context) {
          if row(ui, tr(".fig (experimental)")) {
              choice = Some(ExportChoice::Fig);
          }
@@ -968,6 +1285,7 @@ index 63f41303a..61c739d01 100644
 +        // Enter triggers focused default button "Save .figcraft copy".
 +        u.frame(key_events(Key::Enter));
 +        u.app.poll_dialog(&u.ctx);
++        crate::control_async::finish_saves(&mut u.app);
 +
 +        assert!(copy_path.is_file(), "backup .figcraft file written on disk");
 +        assert!(!dir.join("Kit.fig").exists(), ".fig file was not written");
@@ -976,7 +1294,87 @@ index 63f41303a..61c739d01 100644
 +        assert_eq!(ds.doc.name, before_name, "open doc name unchanged");
 +        assert!(ds.path.is_none(), "open doc path unchanged");
 +        assert!(ds.is_dirty(), "open doc remains dirty");
++
++        // Refuses overwriting the open document via symlink (same_file check in PreparedNativeSave::prepare_copy).
++        let open_path = dir.join("OpenDoc.figcraft");
++        std::fs::write(&open_path, b"original-bytes").unwrap();
++        u.app.session.docs[0].path = Some(open_path.to_string_lossy().into_owned());
++        #[cfg(unix)]
++        {
++            let link_path = dir.join("OpenDocLink.figcraft");
++            std::os::unix::fs::symlink(&open_path, &link_path).unwrap();
++            let exts2 = Arc::new(Mutex::new(Vec::new()));
++            u.app.services = Box::new(CopyPicker { path: Some(link_path), exts: exts2 });
++            request_fig_export(&mut u.app, "Kit".into(), Some(dir.join("Kit.fig")));
++            u.frame(vec![]);
++            u.frame(vec![]);
++            u.frame(key_events(Key::Enter));
++            u.app.poll_dialog(&u.ctx);
++            crate::control_async::finish_saves(&mut u.app);
++            assert_eq!(std::fs::read(&open_path).unwrap(), b"original-bytes", "symlink target open file must not be overwritten");
++            assert!(u.app.ui.last_error.is_some(), "refusing open file symlink reports an error");
++        }
 +        let _ = std::fs::remove_dir_all(&dir);
++    }
++
++    #[test]
++    fn fig_export_warning_survives_readonly_commands_and_cancels_on_real_edit() {
++        let (s, _) = make_library_loss_session();
++        let got = Downloads::default();
++        let mut u = Ui::new(s);
++        u.app.services = Box::new(Browser { got: got.clone(), deliver: true });
++        u.frame(vec![]);
++
++        request_fig_export(&mut u.app, "Kit".into(), None);
++        assert!(u.app.ui.fig_export_confirm.is_some());
++        u.frame(vec![]);
++
++        let rev_before = u.app.session.ds().unwrap().revision;
++        u.app.run("doc.list", json!({}));
++        assert!(u.app.session.ds().unwrap().revision > rev_before, "doc.list advances ds.revision");
++        u.frame(vec![]);
++        assert!(u.app.ui.fig_export_confirm.is_some(), "read-only command must not cancel the export warning");
++
++        u.app.run("shape.rectangle", json!({"x": 10, "y": 10, "width": 20, "height": 20}));
++        u.frame(vec![]);
++        assert!(u.app.ui.fig_export_confirm.is_none(), "real edit cancels the export warning");
++        assert!(got.lock().unwrap().is_empty());
++    }
++
++    #[test]
++    fn save_figcraft_copy_waits_for_pending_delivery_instead_of_claiming_saved() {
++        use std::sync::Mutex;
++        use crate::{Delivery, Services};
++
++        struct PendingCopyHost {
++            copies: Arc<Mutex<Vec<String>>>,
++        }
++        impl Services for PendingCopyHost {
++            fn downloads(&self) -> bool {
++                true
++            }
++            fn deliver_copy(&mut self, name: &str, _bytes: &[u8]) -> Delivery {
++                self.copies.lock().unwrap().push(name.to_string());
++                Delivery::Pending
++            }
++        }
++
++        let (s, _) = make_library_loss_session();
++        let copies = Arc::new(Mutex::new(Vec::new()));
++        let mut u = Ui::new(s);
++        u.app.services = Box::new(PendingCopyHost { copies: copies.clone() });
++        u.frame(vec![]);
++
++        request_fig_export(&mut u.app, "Kit".into(), None);
++        u.frame(vec![]);
++        u.frame(vec![]);
++        u.frame(key_events(Key::Enter));
++
++        assert_eq!(*copies.lock().unwrap(), vec!["Kit.figcraft".to_string()]);
++        let toast = u.app.ui.toast.as_ref().map(|t| t.0.as_str()).unwrap_or("");
++        assert!(toast.contains("Saving copy"), "pending save sheet must not claim Saved copy yet: {toast:?}");
++        assert!(!toast.contains("Saved copy"), "must not report Saved copy before confirmation: {toast:?}");
++        assert!(u.app.session.ds().unwrap().is_dirty(), "open document remains dirty");
 +    }
 +}
 diff --git a/crates/ui-egui/src/lib.rs b/crates/ui-egui/src/lib.rs
@@ -1000,6 +1398,22 @@ index a0d3b1fa5..822cf72d5 100644
              screenshot_requests: Vec::new(),
              frame_ms: 0.0,
              render_ms: 0.0,
+diff --git a/crates/ui-egui/src/services.rs b/crates/ui-egui/src/services.rs
+index 2fdf42e93..ccbb4aca7 100644
+--- a/crates/ui-egui/src/services.rs
++++ b/crates/ui-egui/src/services.rs
+@@ -38,6 +38,11 @@ pub trait Services {
+     fn deliver_document(&mut self, name: &str, bytes: &[u8], _file: FileSnapshot) -> Delivery {
+         if self.download(name, bytes) { Delivery::Saved } else { Delivery::Refused }
+     }
++    /// Hand a backup copy of the document over without rebinding or marking the open document
++    /// saved. Returns [`Delivery::Pending`] when a save sheet or host confirms the write later.
++    fn deliver_copy(&mut self, name: &str, bytes: &[u8]) -> Delivery {
++        if self.download(name, bytes) { Delivery::Saved } else { Delivery::Refused }
++    }
+     /// The document file a host page opened, where the app runs inside one (the browser's host
+     /// mode): a Save of that document keeps this name instead of the document's own.
+     fn host_file(&self) -> Option<String> {
 diff --git a/crates/ui-egui/src/shortcuts.rs b/crates/ui-egui/src/shortcuts.rs
 index e79020e8c..d42b26c82 100644
 --- a/crates/ui-egui/src/shortcuts.rs
