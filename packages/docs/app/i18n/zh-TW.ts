@@ -644,6 +644,15 @@ const messages = {
       },
     },
     listing: {
+      handy: {
+        overview:
+          "按下快速鍵開口說話，Handy 會把文字貼到你正在輸入的位置。語音模型在你的電腦上執行。\n\n點按「Get」即可在配備 Apple 晶片的 Mac 上安裝 Handy。Handy 會要求麥克風和輔助使用權限，並在第一次聽寫前下載你選擇的語音模型。\n\n語音片段和口述格式處理的是你從 Handy 歷史記錄貼上的文字副本。片段會展開儲存的詞句。格式功能把「new line」和「new paragraph」變成換行。兩者都不會改變聽寫時 Handy 輸入的內容。",
+        features: {
+          "0": "直接在正在輸入的應用程式中聽寫",
+          "1": "選擇本機語音模型",
+          "2": "從歷史記錄複製最近的轉寫",
+        },
+      },
       openwhispr: {
         overview:
           "你可以直接在撰寫文字的 App 裡聽寫，也可以將錄音轉成文字。選用本機語音辨識模型，音訊就不會離開電腦。你也可以連接雲端服務。\n\n在搭載 Apple 晶片的 Mac 上，按一下「Get」即可安裝 OpenWhispr。影片展示的是 Linux 版。\n\n我們用 Ribbon 將一段 10.7 秒的錄音轉成文字，匯出的 SRT 字幕只涵蓋前 3 秒。",
@@ -1458,6 +1467,7 @@ const messages = {
     scrollMod: "讓捲軸更容易拖曳。",
     craftTagline: "{{product}} 的開放原始碼替代方案",
     summaries: {
+      handy: "用電腦上的語音辨識向任何應用程式聽寫。",
       openwhispr: "在電腦上聽寫或將錄音轉成文字。",
       meetily: "將會議錄音轉換為文字記錄和摘要。",
       hex: "使用 Hex 將語音離線轉換為文字。",

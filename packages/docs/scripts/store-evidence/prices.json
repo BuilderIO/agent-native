@@ -774,6 +774,11 @@
     "note": "Free and open source, with the full LibreOffice suite included.",
     "url": "https://www.libreoffice.org/download/download-libreoffice/"
   },
+  "Handy": {
+    "label": "Free",
+    "note": "The MIT-licensed app is free and transcribes on your computer. Checked December 2026.",
+    "url": "https://github.com/cjpais/Handy"
+  },
   "OpenWhispr": {
     "label": "Free",
     "note": "The MIT-licensed app is free for local models. Cloud providers charge for their own minutes. Checked December 2026.",
