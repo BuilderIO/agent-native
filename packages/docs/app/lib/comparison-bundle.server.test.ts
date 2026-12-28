@@ -113,7 +113,7 @@ it("resolves feature tables and keeps speed grades on translated reviews with cu
       const result = await loadLocalizedReview(locale.toLowerCase(), review.id);
       assert(result);
       const names = "featureNames" in result ? result.featureNames : undefined;
-      expect(names?.length ?? 0, locale + "/" + review.id).toBeGreaterThan(0);
+      expect(names?.length ?? 0).toBeGreaterThan(0);
       const table = gradeCoverage([
         appValues(guideScore(result.score)),
         originalValues(result.originalScores),
