@@ -4366,8 +4366,6 @@ const messages = {
       "我們在同一台 Linux 電腦的兩個本機資料夾之間測試了 Syncthing 和 Nextcloud 的同步時間，包含等待應用程式偵測變更的時間。我們沒有測量網路速度，也沒有測試 Dropbox 或 Google Drive。",
     mailAppsTimed:
       "我們對 MailCraft 和 Thunderbird 的速度等級僅比較這兩款應用程式，在 Linux 上進行測試，並使用 100,000 封虛構郵件。我們在 Linux 上計時測量了 MailCraft 的桌面應用程式。Outlook 沒有參與該測試。",
-    noteAppsTimed:
-      "AppFlowy 和 AFFiNE 的速度評分只比較這兩款應用程式，測試時在同一台 Mac 上使用虛構的長文件。Notion 沒有參加這項測試。",
   },
   grades: {
     app: "應用程式",

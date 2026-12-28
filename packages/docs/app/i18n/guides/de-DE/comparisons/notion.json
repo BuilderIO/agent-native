@@ -357,20 +357,20 @@
       "t": "für verknüpfte Notizen in Markdown-Dateien, wenn Ihnen Open Source nicht wichtig ist"
     },
     "orig:notion:perf.summary": {
-      "h": "464c390ee8af",
-      "t": "**AppFlowy öffnet eine sehr lange Seite viel schneller als AFFiNE**, und sie zu importieren ist ebenfalls schneller. AFFiNE springt schneller ans Ende einer langen Seite. Notion wurde hier nicht zeitlich gemessen, sodass dies nichts darüber aussagt, wie es im Vergleich abschneidet."
+      "h": "5692c678e18f",
+      "t": "**AppFlowy hat eine sehr lange Seite viel schneller importiert, exportiert und wieder geöffnet als Notion.** Eine lange Datei ohne Leerzeilen schneidet Notion bei 100,000 Zeichen ab, obwohl es meldet, der Import sei abgeschlossen."
     },
     "orig:notion:perf.scope": {
-      "h": "08331165f49d",
-      "t": "Medianzeiten für drei Aufgaben mit sehr langen Seiten, jeweils fünf Durchläufe · 26. Dezember 2026"
+      "h": "407d7c4254e2",
+      "t": "Medianzeiten für drei Aufgaben mit einer sehr langen Seite, jeweils drei Durchläufe · 27. Dezember 2026"
     },
     "orig:notion:perf.method": {
-      "h": "22df519074b5",
-      "t": "Wir haben AppFlowy 0.15.3 und AFFiNE 0.27.4 am 26. Dezember 2026 auf demselben Mac mini gemessen (M4, 10 Kerne, 16 GB Arbeitsspeicher, macOS 26.6.2). Beide Apps verwendeten dieselben drei eigens erstellten Markdown-Dateien mit jeweils etwa 90,000 Wörtern und rund 475 KB. Bei keiner der Apps haben wir uns angemeldet. Jede App erledigte jede Aufgabe fünfmal, die Apps wechselten sich beim Start ab, und gewertet wurde die mittlere Zeit. Jeder Durchlauf begann mit einer frischen Kopie desselben vorbereiteten Arbeitsbereichs. Jede App erhält pro Aufgabe einen Zehntelpunkt, ohne Abzug."
+      "h": "a1b41eb750a1",
+      "t": "Wir haben diesen Test am 27. Dezember 2026 auf einem Mac mit Apple-M4-Chip und 16 GB Arbeitsspeicher durchgeführt. Verwendet wurden die Mac-Apps AppFlowy 0.16.0 und Notion 7.48.0, Notion war angemeldet und online. Beide bekamen dieselbe Datei mit 135,007 Wörtern. Jede App absolvierte drei Durchläufe, wobei sie abwechselnd begannen, und es zählt die mittlere Zeit. Ein Import endet, wenn die App ihn als abgeschlossen meldet und die Seite auflistet. Ein Export läuft vom Klick, bis das Speicherfenster bereit ist, und dann vom Sichern, bis die Datei vollständig ist. Beim erneuten Öffnen haben wir die App ganz beendet und vom Start gemessen, bis die lange Seite zu sehen war und stillstand. Jede App erhält je Aktion eine Zehntelsekunde ohne Abzug."
     },
     "orig:notion:perf.limits": {
-      "h": "3a0ff1750d9b",
-      "t": "Eine Aufgabe ist beendet, sobald das Ergebnis auf dem Bildschirm erscheint und die Seite für die nächsten 0.2 Sekunden stillsteht. Diese Zeit wird nicht mitgezählt. Keine der beiden Apps öffnet eine importierte Seite automatisch. Deshalb besteht der Import aus zwei Teilen: von der Bestätigung der Datei bis zum möglichen Öffnen der Seite und dann vom Klick bis zur angezeigten Seite. Die Zeit, die unser Skript zwischen den beiden Teilen brauchte, wird nicht gezählt. Bei AppFlowy endet der erste Teil, sobald sich das Importfenster schließt. Die Meldung „Import completed“ bleibt noch etwa zweieinhalb Sekunden auf dem Bildschirm. Würden wir diese Zeit mitzählen, blieben beide Noten gleich. Um ans Ende zu springen, reicht ein Druck auf die Taste End. Das ist die einzige Aufgabe, bei der AFFiNE schneller war. Dadurch bekommt AppFlowy keine A-Note. Wir haben auch gemessen, wie lange es dauert, ein Wort auf einer langen Seite zu finden. Die mittleren Zeiten lagen bei 0.78 Sekunden für AppFlowy und knapp unter einer Sekunde für AFFiNE. Eine Aufgabe zählt nur, wenn mindestens eine App eine Sekunde braucht. Deshalb haben wir sie weggelassen. Mit dieser Aufgabe blieben beide Noten gleich. Bei einer einzelnen Prüfung außerhalb dieses Tests öffnete AFFiNE eine Seite mit etwa 10,000 Wörtern in ungefähr 0.4 Sekunden. Alltägliche Notizen könnten sich also deutlich ähnlicher anfühlen. Beide Apps liefen ohne Internetverbindung hinter einem lokalen Proxy, der alle Verbindungen blockierte. Für AppFlowy haben wir zusätzlich die Netzwerksperre des Mac verwendet. In dieser Offline-Umgebung stürzte AFFiNE jedes Mal ab, wenn wir die App beendeten. Das geschah nach der Zeitmessung. Als wir nach einem solchen Absturz eine Seite erneut öffneten, waren die erste Überschrift und die letzte Zeile noch vorhanden. Wir wissen nicht, ob das bei einer normalen Verbindung ebenfalls passiert. AppFlowy wurde ordnungsgemäß beendet."
+      "h": "3c5de6ffcdc2",
+      "t": "Alle sechs Exporte enthielten jedes Wort und die letzte Zeile. Wir haben dieselben Wörter auch als einen Block ohne Leerzeilen eingefügt: Notion behielt 12,346 davon und schnitt den Absatz bei 100,000 Zeichen ab, während es den Import als abgeschlossen meldete. Mit einer Leerzeile nach je 10 Zeilen blieb alles erhalten. Das Öffnen einer bereits importierten Seite dauerte in beiden Apps unter einer Sekunde und zählt deshalb nicht. Bei kürzeren Seiten kann der Unterschied viel kleiner wirken."
     },
     "orig:notion:perf.evidence": {
       "h": "807d499e54d6",
@@ -513,24 +513,12 @@
       "t": "Linux-App-Store, 2026"
     },
     "cmp:notion:trial.summary": {
-      "h": "464c390ee8af",
-      "t": "**AppFlowy öffnet eine sehr lange Seite viel schneller als AFFiNE**, und sie zu importieren ist ebenfalls schneller. AFFiNE springt schneller ans Ende einer langen Seite. Notion wurde hier nicht zeitlich gemessen, sodass dies nichts darüber aussagt, wie es im Vergleich abschneidet."
+      "h": "5692c678e18f",
+      "t": "**AppFlowy hat eine sehr lange Seite viel schneller importiert, exportiert und wieder geöffnet als Notion.** Eine lange Datei ohne Leerzeilen schneidet Notion bei 100,000 Zeichen ab, obwohl es meldet, der Import sei abgeschlossen."
     },
     "cmp:notion:trial.method": {
-      "h": "61e5a3f40b4b",
-      "t": "Wir haben AppFlowy 0.15.3 und AFFiNE 0.27.4 am 26. Dezember 2026 auf demselben Mac mini (M4, 10 Kerne, 16 GB Arbeitsspeicher, macOS 26.6.2) gemessen. Beide Apps verwendeten dieselben drei eigens erstellten Markdown-Dateien mit jeweils etwa 90.000 Wörtern und rund 475 KB. Wir haben uns bei keiner der beiden Apps angemeldet. Jede App führte jede Aufgabe fünfmal aus. Die Apps wechselten sich dabei mit dem ersten Durchgang ab, und der mittlere Wert zählt. Jeder Durchgang begann mit einer frischen Kopie desselben vorbereiteten Arbeitsbereichs. Für jede Aufgabe wird einer App eine Zehntelsekunde ohne Abzug zugestanden. Eine Aufgabe endet, sobald das Ergebnis auf dem Bildschirm erscheint und die Seite für die nächsten 0,2 Sekunden stillsteht. Diese 0,2 Sekunden zählen nicht mit. Keine der beiden Apps öffnet eine importierte Seite automatisch. Der Import hat deshalb zwei Abschnitte: vom Bestätigen der Datei bis zu dem Zeitpunkt, an dem Sie die Seite öffnen können, und von diesem Klick bis zur Anzeige der Seite. Die Zeit, die unser Skript zwischen den beiden Abschnitten benötigte, zählt nicht mit. Bei AppFlowy endet der erste Abschnitt, wenn sich das Importfenster geschlossen hat. Die Meldung „Import completed“ bleibt noch etwa zweieinhalb Sekunden sichtbar. Würden wir diese Zeit mitzählen, blieben beide Noten gleich. Zum Seitenende zu springen erfordert einen Druck auf die End-Taste. Das ist die einzige Aufgabe, bei der AFFiNE gewonnen hat, und sie verhindert, dass AppFlowy eine A-Note bekommt. Außerdem haben wir gemessen, wie lange es dauert, ein Wort auf einer langen Seite zu finden. Die mittleren Zeiten betrugen 0,78 Sekunden bei AppFlowy und knapp eine Sekunde bei AFFiNE. Eine Aufgabe zählt nur, wenn mindestens eine App eine Sekunde benötigt. Deshalb haben wir sie nicht berücksichtigt. Mit ihr blieben beide Noten gleich. Eine Seite mit etwa 10.000 Wörtern wurde in einer einzelnen Prüfung außerhalb dieses Tests in AFFiNE in etwa 0,4 Sekunden geöffnet. Im Alltag könnten sich Notizen daher viel ähnlicher anfühlen. Beide Apps liefen ohne Internet hinter einem lokalen Proxy, der jede Verbindung verweigerte. Für AppFlowy haben wir zusätzlich die netzwerkseitige Sperre des Macs verwendet. AFFiNE stürzte in dieser Offline-Konfiguration jedes Mal beim Beenden ab. Das passierte nach der Messung. Als wir nach einem solchen Absturz eine Seite erneut öffneten, waren die erste Überschrift und die letzte Zeile noch vorhanden. Wir wissen nicht, ob das bei einer normalen Verbindung ebenfalls passiert. AppFlowy wurde normal beendet."
-    },
-    "cmp:notion:trial.gn[Notion]": {
-      "h": "42cd30d2b03d",
-      "t": "Wir haben nur AppFlowy und AFFiNE gemessen. Notion war bei diesem Test nicht dabei und hat deshalb keine Geschwindigkeitsbewertung."
-    },
-    "cmp:notion:trial.gn[AppFlowy]": {
-      "h": "9d895e7d6762",
-      "t": "Diese Note vergleicht nur AppFlowy und AFFiNE, auf Seiten von etwa 90,000 Wörtern. Kurze Seiten können sich viel näher anfühlen. Notion war in diesem Test nicht enthalten."
-    },
-    "cmp:notion:trial.gn[AFFiNE]": {
-      "h": "9d895e7d6762",
-      "t": "Diese Note vergleicht nur AppFlowy und AFFiNE, auf Seiten von etwa 90,000 Wörtern. Kurze Seiten können sich viel näher anfühlen. Notion war in diesem Test nicht enthalten."
+      "h": "8677d8c85b3b",
+      "t": "Wir haben diesen Test am 27. Dezember 2026 auf einem Mac mit Apple-M4-Chip und 16 GB Arbeitsspeicher durchgeführt. Verwendet wurden die Mac-Apps AppFlowy 0.16.0 und Notion 7.48.0, Notion war angemeldet und online. Beide bekamen dieselbe Datei mit 135,007 Wörtern. Jede App absolvierte drei Durchläufe, wobei sie abwechselnd begannen, und es zählt die mittlere Zeit. Ein Import endet, wenn die App ihn als abgeschlossen meldet und die Seite auflistet. Ein Export läuft vom Klick, bis das Speicherfenster bereit ist, und dann vom Sichern, bis die Datei vollständig ist. Beim erneuten Öffnen haben wir die App ganz beendet und vom Start gemessen, bis die lange Seite zu sehen war und stillstand. Jede App erhält je Aktion eine Zehntelsekunde ohne Abzug. Alle sechs Exporte enthielten jedes Wort und die letzte Zeile. Wir haben dieselben Wörter auch als einen Block ohne Leerzeilen eingefügt: Notion behielt 12,346 davon und schnitt den Absatz bei 100,000 Zeichen ab, während es den Import als abgeschlossen meldete. Mit einer Leerzeile nach je 10 Zeilen blieb alles erhalten. Das Öffnen einer bereits importierten Seite dauerte in beiden Apps unter einer Sekunde und zählt deshalb nicht. Bei kürzeren Seiten kann der Unterschied viel kleiner wirken."
     },
     "cmp:notion:qa[0][0]": {
       "h": "210a60751104",
@@ -619,6 +607,26 @@
     "alt:notion:app:appflowy.slides[6].alt": {
       "h": "6cdcc6f19fa2",
       "t": "Das Exportmenü von AppFlowy mit PDF, HTML, Markdown und In die Zwischenablage kopieren"
+    },
+    "cmp:notion:add[0].summary": {
+      "h": "464c390ee8af",
+      "t": "**AppFlowy öffnet eine sehr lange Seite viel schneller als AFFiNE**, und sie zu importieren ist ebenfalls schneller. AFFiNE springt schneller ans Ende einer langen Seite. Notion wurde hier nicht zeitlich gemessen, sodass dies nichts darüber aussagt, wie es im Vergleich abschneidet."
+    },
+    "cmp:notion:add[0].method": {
+      "h": "c46603965aad",
+      "t": "Wir haben AppFlowy 0.15.3 und AFFiNE 0.27.4 am 26. Dezember 2026 auf demselben Mac mini (M4, 10 Kerne, 16 GB Arbeitsspeicher, macOS 26.6.2) gemessen. Beide Apps verwendeten dieselben drei eigens erstellten Markdown-Dateien mit jeweils etwa 90.000 Wörtern und rund 475 KB. Wir haben uns bei keiner der beiden Apps angemeldet. Jede App führte jede Aufgabe fünfmal aus. Die Apps wechselten sich dabei mit dem ersten Durchgang ab, und der mittlere Wert zählt. Jeder Durchgang begann mit einer frischen Kopie desselben vorbereiteten Arbeitsbereichs. Für jede Aufgabe wird einer App eine Zehntelsekunde ohne Abzug zugestanden. Eine Aufgabe endet, sobald das Ergebnis auf dem Bildschirm erscheint und die Seite für die nächsten 0,2 Sekunden stillsteht. Diese 0,2 Sekunden zählen nicht mit. Keine der beiden Apps öffnet eine importierte Seite automatisch. Der Import hat deshalb zwei Abschnitte: vom Bestätigen der Datei bis zu dem Zeitpunkt, an dem Sie die Seite öffnen können, und von diesem Klick bis zur Anzeige der Seite. Die Zeit, die unser Skript zwischen den beiden Abschnitten benötigte, zählt nicht mit. Bei AppFlowy endet der erste Abschnitt, wenn sich das Importfenster geschlossen hat. Die Meldung „Import completed“ bleibt noch etwa zweieinhalb Sekunden sichtbar. Würden wir diese Zeit mitzählen, bliebe die Note von AFFiNE gleich. Zum Seitenende zu springen erfordert einen Druck auf die End-Taste. Das ist die einzige Aufgabe, bei der AFFiNE gewonnen hat. Außerdem haben wir gemessen, wie lange es dauert, ein Wort auf einer langen Seite zu finden. Die mittleren Zeiten betrugen 0,78 Sekunden bei AppFlowy und knapp eine Sekunde bei AFFiNE. Eine Aufgabe zählt nur, wenn mindestens eine App eine Sekunde benötigt. Deshalb haben wir sie nicht berücksichtigt. Mit ihr bliebe die Note von AFFiNE gleich. Eine Seite mit etwa 10.000 Wörtern wurde in einer einzelnen Prüfung außerhalb dieses Tests in AFFiNE in etwa 0,4 Sekunden geöffnet. Im Alltag könnten sich Notizen daher viel ähnlicher anfühlen. Beide Apps liefen ohne Internet hinter einem lokalen Proxy, der jede Verbindung verweigerte. Für AppFlowy haben wir zusätzlich die netzwerkseitige Sperre des Macs verwendet. AFFiNE stürzte in dieser Offline-Konfiguration jedes Mal beim Beenden ab. Das passierte nach der Messung. Als wir nach einem solchen Absturz eine Seite erneut öffneten, waren die erste Überschrift und die letzte Zeile noch vorhanden. Wir wissen nicht, ob das bei einer normalen Verbindung ebenfalls passiert. AppFlowy wurde normal beendet."
+    },
+    "cmp:notion:add[0].metric": {
+      "h": "847384a97ab7",
+      "t": "AppFlowy und AFFiNE auf dem Mac"
+    },
+    "cmp:notion:add[0].scope": {
+      "h": "c2ac86cd9f6b",
+      "t": "Jeweils fünf Durchläufe · 26. Dezember 2026"
+    },
+    "cmp:notion:trial.metric": {
+      "h": "9542fb8f00ea",
+      "t": "AppFlowy und Notion auf dem Mac"
     }
   }
 }

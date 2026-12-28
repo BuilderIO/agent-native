@@ -4663,8 +4663,6 @@ const deDE = {
       "Wir haben Syncthing und Nextcloud mit zwei lokalen Ordnern auf einem Linux-Rechner gemessen. Die Wartezeit, bis die Apps Änderungen bemerken, zählt mit. Wir haben weder die Netzwerkgeschwindigkeit gemessen noch Dropbox oder Google Drive getestet.",
     mailAppsTimed:
       "Unsere Geschwindigkeitsnoten für MailCraft und Thunderbird vergleichen nur diese beiden Apps, unter Linux, mit 100,000 erfundenen Nachrichten. Wir haben die Desktop-App von MailCraft unter Linux gestoppt. Outlook war bei diesem Test nicht dabei.",
-    noteAppsTimed:
-      "Unsere Bewertungen für die Geschwindigkeit von AppFlowy und AFFiNE vergleichen nur diese beiden Apps, mit langen erfundenen Dokumenten auf demselben Mac. Notion war nicht Teil dieses Tests.",
   },
   grades: {
     app: "App",
