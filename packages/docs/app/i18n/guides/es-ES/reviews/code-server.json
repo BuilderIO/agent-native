@@ -899,6 +899,10 @@
     "hl:code-server[5].source": {
       "h": "8bdfbd742036",
       "t": "GitHub, 2026"
+    },
+    "rev:code-server:story:feel.clip.alt": {
+      "h": "f8964a7595e2",
+      "t": "El editor de VS Code en slots.ts donde Cmd+P Quick Open filtra hasta SlotPicker.tsx, al hacer clic se cambia el editor a ese archivo y se desplaza dentro de él, y luego cerrar la pestaña vuelve a slots.ts"
     }
   }
 }

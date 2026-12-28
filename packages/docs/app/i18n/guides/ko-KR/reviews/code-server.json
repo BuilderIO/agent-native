@@ -899,6 +899,10 @@
     "hl:code-server[5].source": {
       "h": "8bdfbd742036",
       "t": "GitHub, 2026"
+    },
+    "rev:code-server:story:feel.clip.alt": {
+      "h": "f8964a7595e2",
+      "t": "slots.ts를 표시하는 VS Code 편집기에서 Cmd+P Quick Open이 SlotPicker.tsx까지 필터링하고, 클릭하면 편집기가 그 파일로 전환되어 내부로 스크롤되며, 탭을 닫으면 slots.ts로 돌아갑니다"
     }
   }
 }

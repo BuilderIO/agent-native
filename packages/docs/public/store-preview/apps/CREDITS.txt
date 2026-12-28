@@ -3402,3 +3402,7 @@ guides/hyperframes-review/hyperframes-without-code.webp
 guides/comfyui/comfyui-reopen-workflow.mp4
 guides/comfyui/comfyui-reopen-workflow.webp
   ComfyUI 1.62.4 CPU on loopback with a synthetic botanical-512.png workflow PNG; dropping it on the canvas restores the connected nodes with their settings.
+
+guides/code-server/code-server-quick-open.mp4
+guides/code-server/code-server-quick-open.webp
+  code-server 4.151.0 on loopback with a synthetic slots workspace; Cmd+P Quick Open switches from slots.ts to SlotPicker.tsx.

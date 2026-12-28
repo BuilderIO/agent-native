@@ -264,6 +264,15 @@ export const codeServerFold: StudyClip = {
   alt: "A TypeScript file open in VS Code (OSS). Moving to the plan function on line 6 and folding it collapses the function body on line 7. Unfolding restores line 7, then the cursor returns to line 1.",
 };
 
+export const codeServerQuickOpen: StudyClip = {
+  src: "/store-preview/guides/code-server/code-server-quick-open.mp4?v=f5d2f43b59",
+  poster:
+    "/store-preview/guides/code-server/code-server-quick-open.webp?v=8204cc1134",
+  width: 1280,
+  height: 800,
+  alt: "VS Code editor on slots.ts where Cmd+P Quick Open filters to SlotPicker.tsx, clicking it switches the editor to that file and scrolls inside it, then closing the tab returns to slots.ts",
+};
+
 export const wordcraftItalic: StudyClip = {
   src: "/store-preview/guides/word/wordcraft-italic-clip.mp4?v=e7ce7f8907",
   poster: "/store-preview/guides/word/wordcraft-italic-clip.webp?v=293d13e80b",
