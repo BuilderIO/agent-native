@@ -165,8 +165,8 @@
       "t": ". No pusimos en marcha ninguno de los dos servidores. La aplicación de línea de comandos de FigCraft ejecuta el servidor local junto con su aplicación de escritorio o sin ventana, por separado de las instalaciones de Get de la aplicación web."
     },
     "rev:figcraft:method[7][0]": {
-      "h": "493d0ea6b510",
-      "t": "Comprobamos el ajuste de texto, el cambio de tamaño de las capas, la vista para desarrolladores (incluido el espaciado), un cambio en un componente principal y un prototipo enlazado en nuestros propios diseños. En una prueba aparte en FigCraft 0.21.0 para Mac, escribimos un nuevo ancho en el inspector para un marco importado de Figma. Ambas dimensiones cambiaron de Fixed a Fill al importar. El botón Wrap parecía desactivado, pero los elementos se ajustaron. Con Clip content activado, el marco creció de 100 a solo 104 píxeles de alto, demasiado poco para la tercera fila. La información sobre los prototipos exportados, los comentarios, la pestaña Agent de escritorio, los plugins y el historial de versiones procede de "
+      "h": "f407c60eee4f",
+      "t": "Comprobamos el ajuste de línea, el cambio de tamaño de capas, la vista de desarrollador (incluido el espaciado), un cambio en un componente principal y un prototipo enlazado en nuestros propios diseños. En una prueba aparte en FigCraft 0.21.0 para Mac, escribimos un nuevo ancho en el inspector para un marco de Figma importado. El inspector mostró Fill en ambas dimensiones tras la importación. El botón Wrap parecía desactivado, pero los elementos se ajustaron en filas. Con Clip content activado, el marco creció de 100 a solo 104 píxeles de alto, demasiado poco para la tercera fila. Nuestras descripciones de prototipos exportados, comentarios, la pestaña Agent de escritorio, plugins e historial de versiones proceden de "
     },
     "rev:figcraft:method[7][1]": {
       "h": "e9b967e26f7b",

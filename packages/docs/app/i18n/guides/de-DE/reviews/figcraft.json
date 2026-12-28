@@ -165,8 +165,8 @@
       "t": ". Wir haben keinen der beiden Server gestartet. FigCrafts Kommandozeilen-App führt den lokalen Server zusammen mit der Desktop-App oder ohne Fenster aus. Das ist unabhängig von den Installationen über Get in der Web-App."
     },
     "rev:figcraft:method[7][0]": {
-      "h": "493d0ea6b510",
-      "t": "Wir haben Umbruch, Größenänderung von Ebenen, Entwickleransicht einschließlich Abständen, eine Änderung an einer Hauptkomponente und einen verknüpften Prototyp anhand unserer eigenen Designs geprüft. In einem separaten Test in FigCraft 0.21.0 für Mac gaben wir im Inspektor eine neue Breite für einen importierten Figma-Rahmen ein. Beim Import wechselten beide Maße von Fixed auf Fill. Die Schaltfläche Wrap wirkte deaktiviert, aber die Elemente brachen um. Bei aktiviertem Clip content wuchs der Rahmen von 100 auf nur 104 Pixel Höhe, zu wenig für die dritte Reihe. Unsere Beschreibungen zu exportierten Prototypen, Kommentaren, dem Desktop-Tab Agent, Plugins und dem Versionsverlauf stammen aus "
+      "h": "f407c60eee4f",
+      "t": "Wir haben Umbruch, Größenänderung von Ebenen, Entwickleransicht (einschließlich Abständen), eine Änderung an einer Hauptkomponente und einen verknüpften Prototyp an eigenen Entwürfen geprüft. In einem separaten Test in FigCraft 0.21.0 für Mac gaben wir im Inspektor eine neue Breite für einen importierten Figma-Rahmen ein. Der Inspektor zeigte nach dem Import Fill für beide Dimensionen an. Die Schaltfläche Wrap wirkte deaktiviert, aber die Elemente brachen um. Bei aktiviertem Clip content wuchs der Rahmen von 100 auf nur 104 Pixel Höhe, zu wenig für die dritte Zeile. Unsere Beschreibungen zu exportierten Prototypen, Kommentaren, dem Desktop-Tab Agent, Plugins und dem Versionsverlauf stammen aus "
     },
     "rev:figcraft:method[7][1]": {
       "h": "e9b967e26f7b",

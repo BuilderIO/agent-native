@@ -253,8 +253,8 @@
       "t": ". EasyPrint sube la pieza a un laminador en línea y requiere iniciar sesión en Printables."
     },
     "rev:solidcraft:story:3d-printing.b[2].t[0]": {
-      "h": "6b6f9bbd1f94",
-      "t": "Tanto el archivo STL estándar como el más fino de la herramienta de línea de comandos de SolidCraft para Mac midieron 60 × 40 × 8 mm en PrusaSlicer. Ambos orificios permanecieron abiertos en las 40 capas de cada archivo. En una exportación 3MF separada desde la aplicación web, PrusaSlicer mostró la misma placa de 50 × 30 × 4 mm que dibujamos. Su orificio de 8 mm permaneció abierto en las 20 capas. No imprimimos ninguna de las dos piezas."
+      "h": "b6ae0670715d",
+      "t": "Tanto el archivo STL estándar como el más fino de la herramienta de línea de comandos de SolidCraft para Mac midieron 60 × 40 × 8 mm en PrusaSlicer. Ambos orificios permanecieron abiertos en las 40 capas de cada archivo. En una exportación 3MF separada desde la aplicación web, PrusaSlicer mostró la misma placa de 50 × 30 × 4 mm que creamos. Su orificio de 8 mm permaneció abierto en las 20 capas. No imprimimos ninguna de las dos piezas."
     },
     "rev:solidcraft:story:3d-printing.b[3].img[0].alt": {
       "h": "18cc7316a736",

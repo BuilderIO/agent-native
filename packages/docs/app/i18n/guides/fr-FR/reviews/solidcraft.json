@@ -253,8 +253,8 @@
       "t": ". EasyPrint envoie la pièce vers un trancheur en ligne et nécessite de se connecter à Printables."
     },
     "rev:solidcraft:story:3d-printing.b[2].t[0]": {
-      "h": "6b6f9bbd1f94",
-      "t": "Les fichiers STL standard et le plus fin issus de l’outil en ligne de commande Mac de SolidCraft mesuraient tous deux 60 × 40 × 8 mm dans PrusaSlicer. Les deux trous sont restés ouverts sur les 40 couches dans chaque fichier. Pour un export 3MF distinct depuis l’application web, PrusaSlicer a affiché la même plaque de 50 × 30 × 4 mm que nous avions dessinée. Son trou de 8 mm est resté ouvert sur les 20 couches. Nous n’avons imprimé aucune des deux pièces."
+      "h": "b6ae0670715d",
+      "t": "Les fichiers STL standard et le plus fin issus de l’outil en ligne de commande Mac de SolidCraft mesuraient tous deux 60 × 40 × 8 mm dans PrusaSlicer. Les deux trous sont restés ouverts sur les 40 couches dans chaque fichier. Pour un export 3MF distinct depuis l’application web, PrusaSlicer a affiché la même plaque de 50 × 30 × 4 mm que nous avions créée. Son trou de 8 mm est resté ouvert sur les 20 couches. Nous n’avons imprimé aucune des deux pièces."
     },
     "rev:solidcraft:story:3d-printing.b[3].img[0].alt": {
       "h": "18cc7316a736",

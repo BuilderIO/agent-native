@@ -141,8 +141,8 @@
       "t": "FilmCraft 在使用 4K 片段时停止了两次，一次是我们沿时间线跳转时，另一次是在 H.264 导出结束时且未留下文件。两次都发生在 FilmCraft 0.21.1 网页版、搭载 M5 Pro 且有 48 GB 内存的 MacBook 上，系统为 macOS 27.2。在全新会话中沿时间线的八次跳转都成功了，另一份相同设置的 H.264 导出也成功了。"
     },
     "rev:filmcraft:method[11][0]": {
-      "h": "cf5589292236",
-      "t": "我们还在预览中检查了 Ultra Key，并导出了 MOV。我们在独立版 FilmCraft 0.21.1 Mac 应用中编辑了一条字幕，重新打开项目，将修改保存为 SRT 文件，并检查了无声 MP4 和 MOV 导出结果。"
+      "h": "f122fd5210e3",
+      "t": "我们还在预览和导出的 MOV 中核验了 Ultra Key。我们在独立的 Mac 版 FilmCraft 0.21.1 应用中编辑了字幕、重新打开项目、将修改保存为 SRT 文件，并检查了无声 MP4 和 MOV 导出。在同一个 Mac 应用的另一个项目中，我们按 In Points 对齐两个片段，在 Multi-Camera 视图播放时先按 2 再按 1。重启后 File > Open 恢复了这两次切镜。我们检查了导出 MP4 的帧画面，依次看到机位 A、机位 B、再回到机位 A。"
     },
     "rev:filmcraft:method[12][0]": {
       "h": "06f76d787df0",
@@ -457,8 +457,8 @@
       "t": "FilmCraft 无法打开 Premiere 项目文件。之后的测试版本支持部分导入，但我们还没有试过。"
     },
     "rev:filmcraft:note:multicam": {
-      "h": "e704cadc701d",
-      "t": "两款应用都有多机位控制功能。我们还没有在任一应用中进行多机位剪辑。"
+      "h": "a7fc8b54cf85",
+      "t": "在 Mac 版 FilmCraft 0.21.1 中，我们在播放时切换了两次机位。两次切镜都出现在导出的 MP4 中。我们尚未在 Premiere Pro 中测试机位切换。"
     },
     "rev:filmcraft:note:nest": {
       "h": "db6d4236ea97",

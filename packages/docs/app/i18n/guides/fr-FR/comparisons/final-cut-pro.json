@@ -297,8 +297,8 @@
       "t": "**Faites glisser le long de la timeline et l'image suit.** Dans l'application Mac, vous attendez à peine l'image suivante. Nous n'avons pas chronométré l'édition web installée par Get."
     },
     "alt:final-cut-pro:app:filmcraft.rev.good[1]": {
-      "h": "93e3a0f72e73",
-      "t": "**Passez d’un angle à l’autre dans une scène.** FilmCraft propose des commandes multicaméra, et une séquence imbriquée vous permet de réutiliser toute la scène comme un seul clip. Nous n’y avons pas fait de montage entre plusieurs caméras."
+      "h": "1af6c78a9e49",
+      "t": "**Changez d’angle au sein d’une scène.** Dans FilmCraft 0.21.1 pour Mac, nous sommes passés à la seconde caméra puis revenus pendant la lecture. Les deux coupes ont survécu à la réouverture du projet et apparaissaient dans le MP4 exporté. Une séquence imbriquée permet de réutiliser toute la scène comme un seul plan."
     },
     "alt:final-cut-pro:app:filmcraft.rev.bad[0]": {
       "h": "aefe0e0ac2d7",

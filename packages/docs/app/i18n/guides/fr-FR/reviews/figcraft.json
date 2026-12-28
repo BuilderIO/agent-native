@@ -165,8 +165,8 @@
       "t": ". Nous n’avons lancé aucun des deux serveurs. L’application en ligne de commande de FigCraft lance le serveur local avec son application de bureau ou sans fenêtre, indépendamment des installations de l’application web via Get."
     },
     "rev:figcraft:method[7][0]": {
-      "h": "493d0ea6b510",
-      "t": "Nous avons vérifié le retour à la ligne, le redimensionnement des calques, la vue développeur (y compris l’espacement), la modification d’un composant principal et un prototype lié dans nos propres maquettes. Dans un test séparé avec FigCraft 0.21.0 pour Mac, nous avons saisi une nouvelle largeur dans l’inspecteur pour un cadre Figma importé. Les deux dimensions sont passées de Fixed à Fill à l’import. Le bouton Wrap paraissait désactivé, mais les éléments sont bien passés à la ligne. Avec Clip content activé, la hauteur du cadre n’est passée que de 100 à 104 pixels, trop peu pour la troisième rangée. Nos descriptions des prototypes exportés, des commentaires, de l’onglet Agent de l’application de bureau, des plugins et de l’historique des versions sont tirées de "
+      "h": "f407c60eee4f",
+      "t": "Nous avons vérifié le retour à la ligne, le redimensionnement de calques, la vue développeur (y compris les espacements), une modification d’un composant principal et un prototype lié sur nos propres maquettes. Dans un test séparé dans FigCraft 0.21.0 pour Mac, nous avons saisi une nouvelle largeur dans l’inspecteur pour un cadre Figma importé. L’inspecteur affichait Fill pour les deux dimensions après l’import. Le bouton Wrap paraissait désactivé, mais les éléments passaient bien à la ligne. Avec Clip content activé, le cadre est passé de 100 à seulement 104 pixels de hauteur, trop peu pour la troisième rangée. Nos descriptions des prototypes exportés, commentaires, onglet Agent sur ordinateur, plugins et historique des versions proviennent de "
     },
     "rev:figcraft:method[7][1]": {
       "h": "e9b967e26f7b",

@@ -253,8 +253,8 @@
       "t": ". EasyPrint는 부품을 온라인 슬라이서에 업로드하며 Printables 로그인이 필요합니다."
     },
     "rev:solidcraft:story:3d-printing.b[2].t[0]": {
-      "h": "6b6f9bbd1f94",
-      "t": "SolidCraft의 Mac 명령줄 도구로 내보낸 표준 및 최고 정밀도 STL 파일 모두 PrusaSlicer에서 60 × 40 × 8 mm로 측정되었습니다. 각 파일에서 두 구멍은 40개 층 전체에 걸쳐 열린 상태를 유지했습니다. 웹 앱에서 별도로 내보낸 3MF에서는 PrusaSlicer가 우리가 그린 그대로인 50 × 30 × 4 mm 판을 표시했습니다. 8 mm 구멍은 20개 층 전체에서 열린 상태를 유지했습니다. 두 부품 모두 출력하지는 않았습니다."
+      "h": "b6ae0670715d",
+      "t": "SolidCraft의 Mac 명령줄 도구로 내보낸 표준 및 최고 정밀도 STL 파일 모두 PrusaSlicer에서 60 × 40 × 8 mm로 측정되었습니다. 각 파일에서 두 구멍은 40개 층 전체에 걸쳐 열린 상태를 유지했습니다. 웹 앱에서 별도로 내보낸 3MF에서는 PrusaSlicer가 우리가 만든 그대로인 50 × 30 × 4 mm 판을 표시했습니다. 8 mm 구멍은 20개 층 전체에서 열린 상태를 유지했습니다. 두 부품 모두 출력하지는 않았습니다."
     },
     "rev:solidcraft:story:3d-printing.b[3].img[0].alt": {
       "h": "18cc7316a736",

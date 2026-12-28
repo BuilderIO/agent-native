@@ -253,8 +253,8 @@
       "t": "。EasyPrint 會將零件上傳到線上切片軟體，並需要登入 Printables。"
     },
     "rev:solidcraft:story:3d-printing.b[2].t[0]": {
-      "h": "6b6f9bbd1f94",
-      "t": "SolidCraft 的 Mac 命令列工具匯出的標準與最精細兩份 STL 檔案在 PrusaSlicer 中測得皆為 60 × 40 × 8 mm。每份檔案中的兩個孔在全部 40 層中都保持通暢。對於網頁應用程式另外匯出的 3MF，PrusaSlicer 顯示出與我們繪製一致的 50 × 30 × 4 mm 薄板。其 8 mm 孔洞在全部 20 層中都保持通暢。我們沒有列印這兩件模型中的任何一件。"
+      "h": "b6ae0670715d",
+      "t": "SolidCraft 的 Mac 命令列工具匯出的標準與最精細兩份 STL 檔案在 PrusaSlicer 中測得皆為 60 × 40 × 8 mm。每份檔案中的兩個孔在全部 40 層中都保持通暢。對於網頁應用程式另外匯出的 3MF，PrusaSlicer 顯示出與我們製作一致的 50 × 30 × 4 mm 薄板。其 8 mm 孔洞在全部 20 層中都保持通暢。我們沒有列印這兩件模型中的任何一件。"
     },
     "rev:solidcraft:story:3d-printing.b[3].img[0].alt": {
       "h": "18cc7316a736",

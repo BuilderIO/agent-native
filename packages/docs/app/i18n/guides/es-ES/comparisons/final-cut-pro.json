@@ -297,8 +297,8 @@
       "t": "**Arrastra a lo largo de la línea de tiempo y la imagen te sigue.** En la app para Mac apenas esperas a la siguiente imagen. No hemos cronometrado la edición web que instala Get.\n"
     },
     "alt:final-cut-pro:app:filmcraft.rev.good[1]": {
-      "h": "93e3a0f72e73",
-      "t": "**Cambia de ángulo dentro de una escena.** FilmCraft tiene controles multicámara, y una secuencia anidada te permite reutilizar toda la escena como un solo clip. No hemos hecho cortes entre cámaras en ella."
+      "h": "1af6c78a9e49",
+      "t": "**Cambia de ángulo dentro de una escena.** En FilmCraft 0.21.1 para Mac, cambiamos a la segunda cámara y volvimos durante la reproducción. Ambos cortes sobrevivieron al volver a abrir el proyecto y aparecieron en el MP4 exportado. Una secuencia anidada permite reutilizar toda la escena como un solo clip."
     },
     "alt:final-cut-pro:app:filmcraft.rev.bad[0]": {
       "h": "aefe0e0ac2d7",
