@@ -1906,6 +1906,7 @@ const ptBR = {
     notFoundTitle: "Página não encontrada",
     notFoundBody: "A página que você procura não existe ou foi movida.",
     goHome: "Ir para o início",
+    refresh: "Atualizar a página",
     readDocs: "Ler a documentação",
     genericTitle: "Algo deu errado",
     genericBody: "Ocorreu um erro inesperado.",

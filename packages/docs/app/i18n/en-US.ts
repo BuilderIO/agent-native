@@ -1890,6 +1890,7 @@ const enUS = {
     notFoundBody:
       "The page you're looking for doesn't exist or has been moved.",
     goHome: "Go home",
+    refresh: "Refresh page",
     readDocs: "Read the docs",
     genericTitle: "Something went wrong",
     genericBody: "An unexpected error occurred.",

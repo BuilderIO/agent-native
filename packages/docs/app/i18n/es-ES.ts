@@ -1913,6 +1913,7 @@ const esES = {
     notFoundTitle: "Página no encontrada",
     notFoundBody: "La página que buscas no existe o se movió.",
     goHome: "Ir al inicio",
+    refresh: "Actualizar la página",
     readDocs: "Leer la documentación",
     genericTitle: "Algo salió mal",
     genericBody: "Ocurrió un error inesperado.",

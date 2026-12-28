@@ -1730,6 +1730,7 @@ const zhCN = {
     notFoundTitle: "页面未找到",
     notFoundBody: "你要查找的页面不存在或已移动。",
     goHome: "返回首页",
+    refresh: "刷新页面",
     readDocs: "阅读文档",
     genericTitle: "出现问题",
     genericBody: "发生了意外错误。",

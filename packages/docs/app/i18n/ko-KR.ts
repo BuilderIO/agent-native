@@ -1861,6 +1861,7 @@ const koKR = {
     notFoundTitle: "페이지를 찾을 수 없음",
     notFoundBody: "찾는 페이지가 없거나 이동되었습니다.",
     goHome: "홈으로",
+    refresh: "페이지 새로고침",
     readDocs: "문서 읽기",
     genericTitle: "문제가 발생했습니다",
     genericBody: "예상치 못한 오류가 발생했습니다.",

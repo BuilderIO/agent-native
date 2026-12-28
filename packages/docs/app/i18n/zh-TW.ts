@@ -1744,6 +1744,7 @@ const messages = {
     notFoundTitle: "頁面未找到",
     notFoundBody: "你要尋找的頁面不存在或已移動。",
     goHome: "返回首頁",
+    refresh: "重新整理頁面",
     readDocs: "閱讀檔案",
     genericTitle: "出現問題",
     genericBody: "發生了意外錯誤。",

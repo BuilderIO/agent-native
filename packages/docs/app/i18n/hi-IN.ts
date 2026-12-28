@@ -1828,6 +1828,7 @@ const hiIN = {
     notFoundTitle: "पेज नहीं मिला",
     notFoundBody: "जिस पेज को आप खोज रहे हैं वह मौजूद नहीं है या हटाया गया है।",
     goHome: "होम पर जाएं",
+    refresh: "पेज रीफ़्रेश करें",
     readDocs: "दस्तावेज़ पढ़ें",
     genericTitle: "कुछ गलत हुआ",
     genericBody: "एक अनपेक्षित त्रुटि हुई।",
