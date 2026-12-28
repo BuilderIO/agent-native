@@ -499,6 +499,10 @@
     "rev:super-productivity:story:track-time.clip.alt": {
       "h": "a0a5a80212bb",
       "t": "La liste Aujourd’hui de Super Productivity où démarrer le minuteur en direct sur Sketch garden layout tourne jusqu’à ce que Working today atteigne 1m contre son estimation de 30m, puis mettre en pause et réinitialiser Time Spent à 0m restaure la vue de départ"
+    },
+    "rev:super-productivity:story:integrations-and-focus.clip.alt": {
+      "h": "25ed5ba470b7",
+      "t": "L’application web Super Productivity 20.4.0WB avec deux tâches fictives Aujourd’hui où Settings, Plugins et Integrations liste les extensions de fournisseurs de tickets, dont GitHub Issues, sans aucune connectée, puis Aujourd’hui revient à la liste de départ"
     }
   }
 }

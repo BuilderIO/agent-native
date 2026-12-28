@@ -499,6 +499,10 @@
     "rev:super-productivity:story:track-time.clip.alt": {
       "h": "a0a5a80212bb",
       "t": "Super Productivity 的 Today 列表中，在 Sketch garden layout 上启动实时计时器后，Working today 会涨到对照 30m 预估的 1m，然后暂停并把 Time Spent 重置为 0m 恢复初始视图"
+    },
+    "rev:super-productivity:story:integrations-and-focus.clip.alt": {
+      "h": "25ed5ba470b7",
+      "t": "Super Productivity 网页版 20.4.0WB 里有两个虚构的 Today 任务，Settings、Plugins 和 Integrations 列出了包括 GitHub Issues 在内的问题提供商插件且均未连接，然后 Today 回到初始列表"
     }
   }
 }

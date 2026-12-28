@@ -499,6 +499,10 @@
     "rev:super-productivity:story:track-time.clip.alt": {
       "h": "a0a5a80212bb",
       "t": "A lista Hoje do Super Productivity onde iniciar o timer ao vivo em Sketch garden layout roda até Working today marcar 1m contra sua estimativa de 30m, e pausar e redefinir Time Spent para 0m restaura a visualização inicial"
+    },
+    "rev:super-productivity:story:integrations-and-focus.clip.alt": {
+      "h": "25ed5ba470b7",
+      "t": "O aplicativo web Super Productivity 20.4.0WB com duas tarefas fictícias de Hoje onde Settings, Plugins e Integrations lista os plugins de provedores de issues, incluindo GitHub Issues, sem nenhum conectado, e Hoje volta à lista inicial"
     }
   }
 }

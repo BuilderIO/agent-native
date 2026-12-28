@@ -3642,3 +3642,7 @@ guides/comfyui/comfyui-boxes.webp
 guides/gridcraft/gridcraft-macros.mp4
 guides/gridcraft/gridcraft-macros.webp
   GridCraft web edition on loopback with a blank sheet; its own recorder records Answer42 and replays 42 at B5. Captured frame by frame and sped up.
+
+guides/super-productivity/super-productivity-integrations-and-focus.mp4
+guides/super-productivity/super-productivity-integrations-and-focus.webp
+  Super Productivity 20.4.0WB web app with two fictional tasks; the Integrations list shows GitHub Issues among providers and none is connected.

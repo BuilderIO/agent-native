@@ -499,6 +499,10 @@
     "rev:super-productivity:story:track-time.clip.alt": {
       "h": "a0a5a80212bb",
       "t": "قائمة Super Productivity اليوم حيث يؤدي بدء المؤقت المباشر على Sketch garden layout إلى التشغيل حتى يصل Working today إلى 1m مقابل تقديره 30m، ثم تعيد الإيقاف المؤقت وإعادة ضبط Time Spent إلى 0m العرض البدئي"
+    },
+    "rev:super-productivity:story:integrations-and-focus.clip.alt": {
+      "h": "25ed5ba470b7",
+      "t": "تطبيق Super Productivity على الويب 20.4.0WB مع مهمتين خياليتين لليوم حيث تُدرج Settings ثم Plugins ثم Integrations إضافات موفر المشكلات بما فيها GitHub Issues دون توصيل أي منها، ثم يعيد Today قائمة البداية"
     }
   }
 }

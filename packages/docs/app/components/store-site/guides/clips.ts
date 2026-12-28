@@ -690,6 +690,15 @@ export const superProductivityTrackTime: StudyClip = {
   alt: "Super Productivity Today list where starting the live timer on Sketch garden layout runs until Working today ticks to 1m against its 30m estimate, then pausing and resetting Time Spent to 0m restores the starting view",
 };
 
+export const superProductivityIntegrationsFocus: StudyClip = {
+  src: "/store-preview/guides/super-productivity/super-productivity-integrations-and-focus.mp4?v=c5490d981a",
+  poster:
+    "/store-preview/guides/super-productivity/super-productivity-integrations-and-focus.webp?v=c136f5157e",
+  width: 1280,
+  height: 800,
+  alt: "Super Productivity web app 20.4.0WB with two fictional Today tasks where Settings, Plugins and Integrations lists issue provider plugins including GitHub Issues with none connected, then Today returns to the starting list",
+};
+
 export const syncthingFolder: StudyClip = {
   src: "/store-preview/apps/syncthing-clip.mp4?v=9f847013c3",
   poster: "/store-preview/apps/syncthing-clip.webp?v=747cf7f4b2",

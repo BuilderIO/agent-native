@@ -499,6 +499,10 @@
     "rev:super-productivity:story:track-time.clip.alt": {
       "h": "a0a5a80212bb",
       "t": "La lista Hoy de Super Productivity donde iniciar el temporizador en vivo en Sketch garden layout se ejecuta hasta que Working today marca 1m frente a su estimación de 30m, y luego pausar y restablecer Time Spent a 0m restaura la vista inicial"
+    },
+    "rev:super-productivity:story:integrations-and-focus.clip.alt": {
+      "h": "25ed5ba470b7",
+      "t": "La aplicación web Super Productivity 20.4.0WB con dos tareas ficticias de Hoy donde Settings, Plugins e Integrations enumera los complementos de proveedores de incidencias, incluido GitHub Issues, sin ninguno conectado, y luego Hoy vuelve a la lista inicial"
     }
   }
 }

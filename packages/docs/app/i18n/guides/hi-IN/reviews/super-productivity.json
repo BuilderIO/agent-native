@@ -499,6 +499,10 @@
     "rev:super-productivity:story:track-time.clip.alt": {
       "h": "a0a5a80212bb",
       "t": "Super Productivity Today सूची जहाँ Sketch garden layout पर लाइव टाइमर शुरू करने से यह तब तक चलता है जब तक Working today उसके 30m अनुमान के विरुद्ध 1m नहीं हो जाता, फिर पॉज़ करके Time Spent को 0m रीसेट करने से शुरुआती दृश्य वापस आ जाता है"
+    },
+    "rev:super-productivity:story:integrations-and-focus.clip.alt": {
+      "h": "25ed5ba470b7",
+      "t": "दो काल्पनिक Today कार्यों के साथ Super Productivity वेब ऐप 20.4.0WB जहाँ Settings, Plugins और Integrations GitHub Issues सहित कोई जुड़ा न होने पर इश्यू प्रोवाइडर प्लगइन सूचीबद्ध करता है, फिर Today शुरुआती सूची पर वापस आता है"
     }
   }
 }
