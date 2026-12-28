@@ -113,8 +113,8 @@
       "t": "Photoshop은 클릭 한 번으로 부엉이 주변 배경을 제거했습니다"
     },
     "rev:photocraft:perf": {
-      "h": "562314cf48bf",
-      "t": "**Compositor는 같은 Mac에서 PhotoCraft가 걸린 시간의 약 절반 만에 전체 크기 PNG를 내보냈습니다.** Compositor는 레이어가 있는 PSD를 열고 저장하는 데도 더 빨랐고, 작업당 반 초 미만이 차이였습니다."
+      "h": "30db4e5f5a13",
+      "t": "**Compositor는 604 MB PSD를 열고 전체 크기 PNG를 내보내는 데 걸린 시간이 PhotoCraft가 같은 Mac에서 걸린 시간의 약 절반이었다.** 레이어가 있는 PSD를 저장하는 데도 약 3분의 1초 더 빨랐다."
     },
     "rev:photocraft:method[0][0]": {
       "h": "8eb67fccb978",
