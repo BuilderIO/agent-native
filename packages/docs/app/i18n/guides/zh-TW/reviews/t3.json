@@ -514,11 +514,11 @@
     },
     "rev:t3:perf": {
       "h": "a003c5f752f5",
-      "t": "**T3 Code 在終端機中顯示超大檔案的速度遠快於 Conductor。** 在三款應用程式測試中，Conductor 重新開啟專案的速度最快。Conductor 與 T3 Code 複製專案的速度都快於 Emdash。\n\n**在另一項單獨測試中，OpenCode Desktop 顯示該檔案的速度也遠快於 Conductor。** 只有這項終端機任務能對齊條件，因此未計入評分。\n\n在一項使用指令碼回覆的單獨測試中，Claude Code 在 T3 Code 中讀取或編輯批次檔案所花的時間大約是在終端機中的一半。搜尋耗時接近，終端機略微領先。\n\n**OpenCode 的本機伺服器比 T3 Code 更早開始回應。** 在這項單獨測試中，兩者的配對頁面幾乎同樣快出現。我們沒有量測何時可以開始寫程式。"
+      "t": "**T3 Code 在終端機中顯示超大檔案的速度遠快於 Conductor。** 在三款應用程式測試中，Conductor 重新開啟專案的速度最快。Conductor 與 T3 Code 複製專案的速度都快於 Emdash。\n\n**OpenCode Desktop 顯示該檔案的速度也遠快於 Conductor。** 在那項單獨比較中，只有這項終端機任務能對齊條件，因此未計入評分。\n\n使用指令碼回覆時，Claude Code 在 T3 Code 中讀取或編輯批次檔案所花的時間大約是在終端機中的一半。搜尋耗時接近，終端機略微領先。\n\n**OpenCode 的本機伺服器比 T3 Code 更早開始回應。** 在這項單獨測試中，兩者的配對頁面幾乎同樣快出現。我們沒有量測何時可以開始寫程式。"
     },
     "rev:t3:perfText.summary": {
       "h": "61db0b495e2e",
-      "t": "**T3 Code 在終端機中顯示超大檔案的速度遠快於 Conductor。** 在三款應用程式測試中，Conductor 重新開啟專案的速度最快。Conductor 與 T3 Code 複製專案的速度都快於 Emdash。\n\n**在另一項單獨測試中，OpenCode Desktop 顯示該檔案的速度也遠快於 Conductor。** 只有這項終端機任務能對齊條件，因此未計入評分。"
+      "t": "**T3 Code 在終端機中顯示超大檔案的速度遠快於 Conductor。** 在三款應用程式測試中，Conductor 重新開啟專案的速度最快。Conductor 與 T3 Code 複製專案的速度都快於 Emdash。\n\n**OpenCode Desktop 顯示該檔案的速度也遠快於 Conductor。** 在那項單獨比較中，只有這項終端機任務能對齊條件，因此未計入評分。"
     },
     "rev:t3:perfText.scope": {
       "h": "18bbff5f9773",
@@ -538,7 +538,7 @@
     },
     "orig:conductor:perf.summary": {
       "h": "61db0b495e2e",
-      "t": "**T3 Code 在終端機中顯示超大檔案的速度遠快於 Conductor。** 在三款應用程式測試中，Conductor 重新開啟專案的速度最快。Conductor 與 T3 Code 複製專案的速度都快於 Emdash。\n\n**在另一項單獨測試中，OpenCode Desktop 顯示該檔案的速度也遠快於 Conductor。** 只有這項終端機任務能對齊條件，因此未計入評分。"
+      "t": "**T3 Code 在終端機中顯示超大檔案的速度遠快於 Conductor。** 在三款應用程式測試中，Conductor 重新開啟專案的速度最快。Conductor 與 T3 Code 複製專案的速度都快於 Emdash。\n\n**OpenCode Desktop 顯示該檔案的速度也遠快於 Conductor。** 在那項單獨比較中，只有這項終端機任務能對齊條件，因此未計入評分。"
     },
     "orig:conductor:perf.method": {
       "h": "1c919be21d57",

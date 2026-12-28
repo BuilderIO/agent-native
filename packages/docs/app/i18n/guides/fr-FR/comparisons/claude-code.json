@@ -406,7 +406,7 @@
     },
     "orig:claude-code:perf.summary": {
       "h": "c02c0a43d8b9",
-      "t": "Claude Code et Codex CLI ont semblé équivalents pour lire et modifier de nombreux fichiers, et tous deux ont été plus rapides qu'OpenCode sur ce point. Les recherches étaient proches dans les trois. Les réponses scriptées excluent le temps de réflexion d'un vrai modèle.\n\nDans un test distinct avec des réponses scriptées, Claude Code a mis environ deux fois moins de temps pour lire ou modifier des lots de fichiers dans T3 Code que dans un terminal. Les recherches étaient proches, avec un léger avantage pour le terminal."
+      "t": "Claude Code et Codex CLI ont semblé équivalents pour lire et modifier de nombreux fichiers, et tous deux ont été plus rapides qu'OpenCode sur ce point. Les recherches étaient proches dans les trois. Les réponses scriptées excluent le temps de réflexion d'un vrai modèle.\n\nAvec des réponses scriptées, Claude Code a mis environ deux fois moins de temps pour lire ou modifier des lots de fichiers dans T3 Code que dans un terminal. Les recherches étaient proches, avec un léger avantage pour le terminal."
     },
     "orig:claude-code:perf.scope": {
       "h": "5894715ae997",
@@ -622,7 +622,7 @@
     },
     "cmp:claude-code:trial.summary": {
       "h": "dd34aa124748",
-      "t": "**Claude Code et Codex CLI ont semblé équivalents pour lire et modifier de nombreux fichiers, et tous deux ont été plus rapides qu'OpenCode sur ce point.** Les recherches étaient proches dans les trois. Les réponses scriptées excluent le temps de réflexion d'un vrai modèle.\n\nDans un test distinct avec des réponses scriptées, Claude Code a mis environ deux fois moins de temps pour lire ou modifier des lots de fichiers dans T3 Code que dans un terminal. Les recherches étaient proches, avec un léger avantage pour le terminal."
+      "t": "**Claude Code et Codex CLI ont semblé équivalents pour lire et modifier de nombreux fichiers, et tous deux ont été plus rapides qu'OpenCode sur ce point.** Les recherches étaient proches dans les trois. Les réponses scriptées excluent le temps de réflexion d'un vrai modèle.\n\nAvec des réponses scriptées, Claude Code a mis environ deux fois moins de temps pour lire ou modifier des lots de fichiers dans T3 Code que dans un terminal. Les recherches étaient proches, avec un léger avantage pour le terminal."
     },
     "cmp:claude-code:trial.method": {
       "h": "d2793d2a8ac4",

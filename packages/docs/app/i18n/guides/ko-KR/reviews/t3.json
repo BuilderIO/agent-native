@@ -514,11 +514,11 @@
     },
     "rev:t3:perf": {
       "h": "a003c5f752f5",
-      "t": "**T3 Code는 터미널에 매우 큰 파일을 Conductor보다 훨씬 빠르게 표시했습니다.** 세 앱 비교에서는 Conductor가 프로젝트를 가장 빨리 다시 열었습니다. Conductor와 T3 Code 모두 Emdash보다 빠르게 클론했습니다.\n\n**별도 테스트에서는 OpenCode Desktop도 Conductor보다 훨씬 빠르게 파일을 표시했습니다.** 이 터미널 작업 하나만 조건이 일치했기 때문에 등급에는 반영되지 않았습니다.\n\n스크립트 응답을 사용한 별도 테스트에서 Claude Code는 파일 묶음을 읽거나 편집할 때 터미널보다 T3 Code에서 약 절반의 시간이 걸렸습니다. 검색은 비슷했으며 터미널이 근소하게 앞섰습니다.\n\n**OpenCode의 로컬 서버가 T3 Code보다 더 빨리 응답하기 시작했습니다.** 이 별도 테스트에서 두 앱의 페어링 페이지는 거의 같은 속도로 나타났습니다. 코딩을 시작할 수 있는 시점은 측정하지 않았습니다."
+      "t": "**T3 Code는 터미널에 매우 큰 파일을 Conductor보다 훨씬 빠르게 표시했습니다.** 세 앱 비교에서는 Conductor가 프로젝트를 가장 빨리 다시 열었습니다. Conductor와 T3 Code 모두 Emdash보다 빠르게 클론했습니다.\n\n**OpenCode Desktop도 Conductor보다 훨씬 빠르게 파일을 표시했습니다.** 그 별도 비교에서는 이 터미널 작업 하나만 조건이 일치했기 때문에 등급에는 반영되지 않았습니다.\n\n스크립트 응답으로 테스트했을 때 Claude Code는 파일 묶음을 읽거나 편집하는 데 터미널보다 T3 Code에서 약 절반의 시간이 걸렸습니다. 검색은 비슷했으며 터미널이 근소하게 앞섰습니다.\n\n**OpenCode의 로컬 서버가 T3 Code보다 더 빨리 응답하기 시작했습니다.** 이 별도 테스트에서 두 앱의 페어링 페이지는 거의 같은 속도로 나타났습니다. 코딩을 시작할 수 있는 시점은 측정하지 않았습니다."
     },
     "rev:t3:perfText.summary": {
       "h": "61db0b495e2e",
-      "t": "**T3 Code는 터미널에 매우 큰 파일을 Conductor보다 훨씬 빠르게 표시했습니다.** 세 앱 비교에서는 Conductor가 프로젝트를 가장 빨리 다시 열었습니다. Conductor와 T3 Code 모두 Emdash보다 빠르게 클론했습니다.\n\n**별도 테스트에서는 OpenCode Desktop도 Conductor보다 훨씬 빠르게 파일을 표시했습니다.** 이 터미널 작업 하나만 조건이 일치했기 때문에 등급에는 반영되지 않았습니다."
+      "t": "**T3 Code는 터미널에 매우 큰 파일을 Conductor보다 훨씬 빠르게 표시했습니다.** 세 앱 비교에서는 Conductor가 프로젝트를 가장 빨리 다시 열었습니다. Conductor와 T3 Code 모두 Emdash보다 빠르게 클론했습니다.\n\n**OpenCode Desktop도 Conductor보다 훨씬 빠르게 파일을 표시했습니다.** 그 별도 비교에서는 이 터미널 작업 하나만 조건이 일치했기 때문에 등급에는 반영되지 않았습니다."
     },
     "rev:t3:perfText.scope": {
       "h": "18bbff5f9773",
@@ -538,7 +538,7 @@
     },
     "orig:conductor:perf.summary": {
       "h": "61db0b495e2e",
-      "t": "**T3 Code는 터미널에 매우 큰 파일을 Conductor보다 훨씬 빠르게 표시했습니다.** 세 앱 비교에서는 Conductor가 프로젝트를 가장 빨리 다시 열었습니다. Conductor와 T3 Code 모두 Emdash보다 빠르게 클론했습니다.\n\n**별도 테스트에서는 OpenCode Desktop도 Conductor보다 훨씬 빠르게 파일을 표시했습니다.** 이 터미널 작업 하나만 조건이 일치했기 때문에 등급에는 반영되지 않았습니다."
+      "t": "**T3 Code는 터미널에 매우 큰 파일을 Conductor보다 훨씬 빠르게 표시했습니다.** 세 앱 비교에서는 Conductor가 프로젝트를 가장 빨리 다시 열었습니다. Conductor와 T3 Code 모두 Emdash보다 빠르게 클론했습니다.\n\n**OpenCode Desktop도 Conductor보다 훨씬 빠르게 파일을 표시했습니다.** 그 별도 비교에서는 이 터미널 작업 하나만 조건이 일치했기 때문에 등급에는 반영되지 않았습니다."
     },
     "orig:conductor:perf.method": {
       "h": "1c919be21d57",

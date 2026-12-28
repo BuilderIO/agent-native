@@ -406,7 +406,7 @@
     },
     "orig:claude-code:perf.summary": {
       "h": "c02c0a43d8b9",
-      "t": "Claude Code 和 Codex CLI 在讀取和編輯大量檔案時速度相近，兩者都比 OpenCode 快。搜尋方面三者差距很小。預寫回覆未計入真實模型的思考時間。\n\n在一項使用指令碼回覆的單獨測試中，Claude Code 在 T3 Code 中讀取或編輯批次檔案所花的時間大約是在終端機中的一半。搜尋耗時接近，終端機略微領先。"
+      "t": "Claude Code 和 Codex CLI 在讀取和編輯大量檔案時速度相近，兩者都比 OpenCode 快。搜尋方面三者差距很小。預寫回覆未計入真實模型的思考時間。\n\n使用指令碼回覆時，Claude Code 在 T3 Code 中讀取或編輯批次檔案所花的時間大約是在終端機中的一半。搜尋耗時接近，終端機略微領先。"
     },
     "orig:claude-code:perf.scope": {
       "h": "5894715ae997",
@@ -622,7 +622,7 @@
     },
     "cmp:claude-code:trial.summary": {
       "h": "dd34aa124748",
-      "t": "**Claude Code 和 Codex CLI 在讀取和編輯大量檔案時速度相近，兩者都比 OpenCode 快。** 搜尋方面三者差距很小。預寫回覆未計入真實模型的思考時間。\n\n在一項使用指令碼回覆的單獨測試中，Claude Code 在 T3 Code 中讀取或編輯批次檔案所花的時間大約是在終端機中的一半。搜尋耗時接近，終端機略微領先。"
+      "t": "**Claude Code 和 Codex CLI 在讀取和編輯大量檔案時速度相近，兩者都比 OpenCode 快。** 搜尋方面三者差距很小。預寫回覆未計入真實模型的思考時間。\n\n使用指令碼回覆時，Claude Code 在 T3 Code 中讀取或編輯批次檔案所花的時間大約是在終端機中的一半。搜尋耗時接近，終端機略微領先。"
     },
     "cmp:claude-code:trial.method": {
       "h": "d2793d2a8ac4",

@@ -406,7 +406,7 @@
     },
     "orig:claude-code:perf.summary": {
       "h": "c02c0a43d8b9",
-      "t": "O Claude Code e o Codex CLI pareceram iguais na leitura e edição de muitos arquivos, e ambos foram mais rápidos do que o OpenCode nisso. As buscas ficaram próximas nos três. Respostas roteirizadas omitem o tempo de reflexão de um modelo real.\n\nEm um teste separado com respostas simuladas, o Claude Code levou cerca da metade do tempo para ler ou editar lotes de arquivos no T3 Code em comparação com um terminal. As buscas ficaram próximas, com o terminal ligeiramente à frente."
+      "t": "O Claude Code e o Codex CLI pareceram iguais na leitura e edição de muitos arquivos, e ambos foram mais rápidos do que o OpenCode nisso. As buscas ficaram próximas nos três. Respostas roteirizadas omitem o tempo de reflexão de um modelo real.\n\nCom respostas simuladas, o Claude Code levou cerca da metade do tempo para ler ou editar lotes de arquivos no T3 Code em comparação com um terminal. As buscas ficaram próximas, com o terminal ligeiramente à frente."
     },
     "orig:claude-code:perf.scope": {
       "h": "5894715ae997",
@@ -622,7 +622,7 @@
     },
     "cmp:claude-code:trial.summary": {
       "h": "dd34aa124748",
-      "t": "**O Claude Code e o Codex CLI pareceram iguais na leitura e edição de muitos arquivos, e ambos foram mais rápidos do que o OpenCode nisso.** As buscas ficaram próximas nos três. Respostas roteirizadas omitem o tempo de reflexão de um modelo real.\n\nEm um teste separado com respostas simuladas, o Claude Code levou cerca da metade do tempo para ler ou editar lotes de arquivos no T3 Code em comparação com um terminal. As buscas ficaram próximas, com o terminal ligeiramente à frente."
+      "t": "**O Claude Code e o Codex CLI pareceram iguais na leitura e edição de muitos arquivos, e ambos foram mais rápidos do que o OpenCode nisso.** As buscas ficaram próximas nos três. Respostas roteirizadas omitem o tempo de reflexão de um modelo real.\n\nCom respostas simuladas, o Claude Code levou cerca da metade do tempo para ler ou editar lotes de arquivos no T3 Code em comparação com um terminal. As buscas ficaram próximas, com o terminal ligeiramente à frente."
     },
     "cmp:claude-code:trial.method": {
       "h": "d2793d2a8ac4",

@@ -658,7 +658,7 @@
     },
     "orig:conductor:perf.summary": {
       "h": "61db0b495e2e",
-      "t": "**T3 Code mostró un archivo muy grande en su terminal mucho antes que Conductor.** Conductor volvió a abrir el proyecto más rápido en la prueba de tres aplicaciones. Tanto Conductor como T3 Code lo clonaron más rápido que Emdash.\n\n**OpenCode Desktop también mostró el archivo mucho más rápido que Conductor en una prueba separada.** Solo coincidió esta única tarea de terminal, por lo que no contó para las notas."
+      "t": "**T3 Code mostró un archivo muy grande en su terminal mucho antes que Conductor.** Conductor volvió a abrir el proyecto más rápido en la prueba de tres aplicaciones. Tanto Conductor como T3 Code lo clonaron más rápido que Emdash.\n\n**OpenCode Desktop también mostró el archivo mucho más rápido que Conductor.** En esa comparación separada, solo coincidió esta única tarea de terminal, por lo que no contó para las notas."
     },
     "orig:conductor:perf.scope": {
       "h": "18bbff5f9773",
@@ -682,7 +682,7 @@
     },
     "cmp:conductor:trial.summary": {
       "h": "61db0b495e2e",
-      "t": "**T3 Code mostró un archivo muy grande en su terminal mucho antes que Conductor.** Conductor volvió a abrir el proyecto más rápido en la prueba de tres aplicaciones. Tanto Conductor como T3 Code lo clonaron más rápido que Emdash.\n\n**OpenCode Desktop también mostró el archivo mucho más rápido que Conductor en una prueba separada.** Solo coincidió esta única tarea de terminal, por lo que no contó para las notas."
+      "t": "**T3 Code mostró un archivo muy grande en su terminal mucho antes que Conductor.** Conductor volvió a abrir el proyecto más rápido en la prueba de tres aplicaciones. Tanto Conductor como T3 Code lo clonaron más rápido que Emdash.\n\n**OpenCode Desktop también mostró el archivo mucho más rápido que Conductor.** En esa comparación separada, solo coincidió esta única tarea de terminal, por lo que no contó para las notas."
     },
     "cmp:conductor:trial.method": {
       "h": "203da092744b",

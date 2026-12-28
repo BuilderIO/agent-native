@@ -514,11 +514,11 @@
     },
     "rev:t3:perf": {
       "h": "a003c5f752f5",
-      "t": "**T3 Code mostró un archivo muy grande en su terminal mucho antes que Conductor.** Conductor volvió a abrir el proyecto más rápido en la prueba de tres aplicaciones. Tanto Conductor como T3 Code lo clonaron más rápido que Emdash.\n\n**OpenCode Desktop también mostró el archivo mucho más rápido que Conductor en una prueba separada.** Solo coincidió esta única tarea de terminal, por lo que no contó para las notas.\n\nEn una prueba aparte con respuestas preparadas, Claude Code tardó alrededor de la mitad de tiempo en leer o editar lotes de archivos en T3 Code que en una terminal. Las búsquedas estuvieron reñidas, con la terminal ligeramente por delante.\n\n**El servidor local de OpenCode empezó a responder antes que el de T3 Code.** En esta prueba separada, sus páginas de emparejamiento aparecieron casi igual de rápido. No medimos cuándo podías empezar a programar."
+      "t": "**T3 Code mostró un archivo muy grande en su terminal mucho antes que Conductor.** Conductor volvió a abrir el proyecto más rápido en la prueba de tres aplicaciones. Tanto Conductor como T3 Code lo clonaron más rápido que Emdash.\n\n**OpenCode Desktop también mostró el archivo mucho más rápido que Conductor.** En esa comparación separada, solo coincidió esta única tarea de terminal, por lo que no contó para las notas.\n\nCon respuestas preparadas, Claude Code tardó alrededor de la mitad de tiempo en leer o editar lotes de archivos en T3 Code que en una terminal. Las búsquedas estuvieron reñidas, con la terminal ligeramente por delante.\n\n**El servidor local de OpenCode empezó a responder antes que el de T3 Code.** En esta prueba separada, sus páginas de emparejamiento aparecieron casi igual de rápido. No medimos cuándo podías empezar a programar."
     },
     "rev:t3:perfText.summary": {
       "h": "61db0b495e2e",
-      "t": "**T3 Code mostró un archivo muy grande en su terminal mucho antes que Conductor.** Conductor volvió a abrir el proyecto más rápido en la prueba de tres aplicaciones. Tanto Conductor como T3 Code lo clonaron más rápido que Emdash.\n\n**OpenCode Desktop también mostró el archivo mucho más rápido que Conductor en una prueba separada.** Solo coincidió esta única tarea de terminal, por lo que no contó para las notas."
+      "t": "**T3 Code mostró un archivo muy grande en su terminal mucho antes que Conductor.** Conductor volvió a abrir el proyecto más rápido en la prueba de tres aplicaciones. Tanto Conductor como T3 Code lo clonaron más rápido que Emdash.\n\n**OpenCode Desktop también mostró el archivo mucho más rápido que Conductor.** En esa comparación separada, solo coincidió esta única tarea de terminal, por lo que no contó para las notas."
     },
     "rev:t3:perfText.scope": {
       "h": "18bbff5f9773",
@@ -538,7 +538,7 @@
     },
     "orig:conductor:perf.summary": {
       "h": "61db0b495e2e",
-      "t": "**T3 Code mostró un archivo muy grande en su terminal mucho antes que Conductor.** Conductor volvió a abrir el proyecto más rápido en la prueba de tres aplicaciones. Tanto Conductor como T3 Code lo clonaron más rápido que Emdash.\n\n**OpenCode Desktop también mostró el archivo mucho más rápido que Conductor en una prueba separada.** Solo coincidió esta única tarea de terminal, por lo que no contó para las notas."
+      "t": "**T3 Code mostró un archivo muy grande en su terminal mucho antes que Conductor.** Conductor volvió a abrir el proyecto más rápido en la prueba de tres aplicaciones. Tanto Conductor como T3 Code lo clonaron más rápido que Emdash.\n\n**OpenCode Desktop también mostró el archivo mucho más rápido que Conductor.** En esa comparación separada, solo coincidió esta única tarea de terminal, por lo que no contó para las notas."
     },
     "orig:conductor:perf.method": {
       "h": "1c919be21d57",
