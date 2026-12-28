@@ -491,6 +491,10 @@
     "rev:stackedit:story:keeping-notes-safe-in-stackedit.clip.alt": {
       "h": "aa379462c2d8",
       "t": "StackEdit 分屏编辑器里有一篇虚构的 Autumn trip notes Markdown 笔记，打开 Import and Export 后面板中 Export as Markdown 高亮，然后关闭面板回到分屏编辑器"
+    },
+    "rev:stackedit:story:sync-in-stackedit.clip.alt": {
+      "h": "358e406c31ae",
+      "t": "已登出的 StackEdit 网页版编辑器里有一篇虚构的 Autumn trip notes Markdown 笔记，从侧边菜单打开 Synchronize 会列出 Dropbox、GitHub、GitLab 和 Google Drive 账户链接且未连接任何账户，然后关闭回到笔记"
     }
   }
 }

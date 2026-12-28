@@ -491,6 +491,10 @@
     "rev:stackedit:story:keeping-notes-safe-in-stackedit.clip.alt": {
       "h": "aa379462c2d8",
       "t": "محرر StackEdit المنقسم مع ملاحظة Markdown خيالية عن رحلة الخريف حيث يُظهر فتح Import and Export خيار Export as Markdown مميزًا في اللوحة، ثم تعيد إغلاق اللوحة المحرر المنقسم"
+    },
+    "rev:stackedit:story:sync-in-stackedit.clip.alt": {
+      "h": "358e406c31ae",
+      "t": "محرر StackEdit على الويب غير مسجل الدخول مع ملاحظة Markdown خيالية عن رحلة الخريف حيث يُظهر فتح Synchronize من القائمة الجانبية روابط حسابات Dropbox و GitHub و GitLab و Google Drive دون توصيل أي حساب، ثم تعيد الإغلاق الملاحظة"
     }
   }
 }
