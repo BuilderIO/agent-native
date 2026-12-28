@@ -212,7 +212,7 @@ export const conductorAlternatives: AlternativesGuide = {
     },
     emdash: {
       intro:
-        "Emdash is a free, open-source desktop app that **runs each coding agent in its own copy of your project**.",
+        "The free desktop app we tested is now called Emdash Classic. It **runs each coding agent in its own copy of your project**.",
       slides: [
         {
           src: "/store-preview/guides/conductor/emdash-main.webp",

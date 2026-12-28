@@ -40,11 +40,11 @@ export const wisprFlow: GuideData = {
         values: ["partial", "partial", "partial", "partial"],
         sources: [
           "https://wisprflow.ai/data-controls",
-          "https://github.com/anomalyco/hex",
+          "https://github.com/anomalyco/hex/blob/v3.9.1/src/app_settings/labs.rs#L773",
           "https://github.com/cjpais/Handy",
           "https://github.com/OpenWhispr/openwhispr",
         ],
-        note: 'Wispr Flow formats with the app and textbox around your words. Hex removed "um" and "you know" when dictating on Linux and turned "one thousand two hundred forty dollars" into $1,240, but a spoken new-paragraph instruction stayed as words; in a Mac file test the same fillers stayed. Handy removed "um" but kept "you know" in our Linux test; its punctuation varied between tries of the same recording and final full stops were missing. OpenWhispr\'s cleanup is off by default, so "um" and "you know" stayed in our Linux test; its punctuation was present but one sentence split in the wrong place.',
+        note: 'Wispr Flow formats with the app and textbox around your words. Hex removed "um" and "you know" when dictating on Linux and turned "one thousand two hundred forty dollars" into $1,240, but it typed the words “new paragraph”. Hex 3.9.1 has a Spoken formatting switch in Labs, off by default. In a Mac file test the same fillers stayed. Handy removed "um" but kept "you know" in our Linux test; its punctuation varied between tries of the same recording and final full stops were missing. OpenWhispr\'s cleanup is off by default, so "um" and "you know" stayed in our Linux test; its punctuation was present but one sentence split in the wrong place.',
         tested: [1, 2, 3],
       },
       {
@@ -53,11 +53,11 @@ export const wisprFlow: GuideData = {
         values: ["verified", "verified", "verified", "partial"],
         sources: [
           "https://wisprflow.ai/data-controls",
-          "https://github.com/anomalyco/hex",
+          "https://github.com/anomalyco/hex/blob/v3.9.1/src/app_settings/labs.rs#L836",
           "https://github.com/cjpais/Handy",
           "https://github.com/OpenWhispr/openwhispr",
         ],
-        note: "Wispr Flow can add words you correct to its dictionary automatically. Hex has a vocabulary list; adding Priya Nair did not change our Linux retest, where the synthetic voice's pronunciation still came out wrong. Handy has a custom words list; adding Priya Nair did not correct the name in our Linux retest either. OpenWhispr has a dictionary, but its makers say the default Ribbon 1 model can't use it for dictation, so added words did not change our result.",
+        note: "Wispr Flow can add words you correct to its dictionary automatically. Adding Priya Nair to Hex’s vocabulary list didn’t fix the name on Linux. Its optional Sound-alike vocabulary setting is off by default and we haven’t tested it. Handy has a custom words list; adding Priya Nair did not correct the name in our Linux retest either. OpenWhispr has a dictionary, but its makers say the default Ribbon 1 model can't use it for dictation, so added words did not change our result.",
         tested: [1, 2, 3],
       },
       {
@@ -125,7 +125,7 @@ export const wisprFlow: GuideData = {
     {
       name: "Hex",
       love: '**It pasted at the cursor and removed our filler words.** In our Linux test Hex delivered text in a blank document and an unsent draft, took out "um" and "you know", and kept working the same offline.',
-      miss: "**It got the name wrong every time on Linux.** Our synthetic voice says Priya as pree-ya, adding the name to its vocabulary changed nothing, and a spoken new paragraph stayed as words.",
+      miss: "**Hex misheard Priya on Linux**, even with the name in its vocabulary. We haven’t checked whether its optional sound-alike matching helps.",
       takeaway:
         "Choose Hex if you want local dictation with cleanup steps you control. It got the name in our Linux test wrong every time, and there is no phone app.",
       quotes: [],
