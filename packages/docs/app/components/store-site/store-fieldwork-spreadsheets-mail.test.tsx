@@ -53,7 +53,7 @@ it("uses each Excel file result on the guide and the reviews", () => {
   // oracle-change: Linked tests are now scaled job by job and need the same jobs and close shared times.
   // oracle-change: Univer Sheets was rerun within 15% of GridCraft, so it’s on Google Sheets’ scale.
   expect(scores(["univer"])[0]?.values[2]).toBeCloseTo(4.747, 2);
-  // oracle-change: GenOffice Sheets now shares one test with Excel and Calc.
+  // oracle-change: GenOffice Sheets now shares one test with Excel, Calc and GridCraft.
   expect(scores(["genoffice"])[0]?.values[2]).toBeCloseTo(40.683, 3);
   const sheets = rowsFor("google-sheets");
   const gridcraft = sheets.find((row) => row.id === "gridcraft");
@@ -150,10 +150,9 @@ async function guideHtml(slug: string) {
 }
 
 it("says beside GridCraft’s speed grade which edition we timed", async () => {
-  // oracle-change: The web edition Get installs has its own test against Google Sheets now.
-  // oracle-change: The newer Excel test leaves GridCraft out, so its note names the earlier test.
+  // oracle-change: The Excel test now times GridCraft’s web edition.
   const note =
-    "This grade is for GridCraft’s Mac app, from our December 22 test with Excel and LibreOffice Calc.";
+    "This grade covers opening, pasting and saving in GridCraft’s web edition. It leaves out recalculating, filtering, sorting and PivotTables. Update Agent-Native Desktop to 0.2.2395 or later before pasting large tables. In older versions, Command-V can leave out most of the rows without showing an error.";
   const review = reviewFor("gridcraft");
   assert.isDefined(review);
   const guide = await guideHtml("excel");
@@ -164,8 +163,9 @@ it("says beside GridCraft’s speed grade which edition we timed", async () => {
     // oracle-change: In the details right under the table, which holds only grades.
     const under = html.split("About these grades")[1]?.split("</details>")[0];
     expect(under).toContain(note);
+    const speed = html.split('id="performance"')[1]?.split("<details")[0];
+    expect(speed).toContain(note);
   }
-  // oracle-change: The Excel page's timing section now shows the newer test, which leaves GridCraft out.
   const own = guide.split('id="option-gridcraft"')[1]?.split("</section>")[0];
   expect(own).toContain(note);
   const pages = [
@@ -175,8 +175,7 @@ it("says beside GridCraft’s speed grade which edition we timed", async () => {
   for (const path of ["/apps/alternatives/excel/", review.path]) {
     const page = pages.find((item) => item.path === path)?.markdown;
     expect(page).toContain(note);
-    // oracle-change: The timing section shows the newer test, so the note appears once.
-    expect(page?.split(note)).toHaveLength(2);
+    expect(page?.split(note)).toHaveLength(3);
   }
   // oracle-change: Google Sheets now shows GridCraft’s Excel speed grade and its edition note.
   expect(await guideHtml("google-sheets")).toContain(note);

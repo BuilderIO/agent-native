@@ -305,7 +305,7 @@
     "Duplicate 315 shapes": "تكرار 315 شكلًا",
     "Export 70 shapes as a 1,600 x 1,000 PNG": "تصدير 70 شكلًا كصورة PNG بحجم 1,600 × 1,000",
     "Search Archive three times": "ابحث في Archive ثلاث مرات",
-    "Open a workbook with 120,000 rows": "فتح مصنف من 120,000 صف",
+    "Open a workbook with 120,000 rows": "فتح مصنف يحتوي على 120,000 صف",
     "Paste 10,000 rows": "لصق 10,000 صف",
     "Show a 110 MB file in the terminal": "عرض ملف بحجم 110 MB في الطرفية"
   },
@@ -1855,8 +1855,8 @@
     "Duplicate 315 shapes": "315 個の図形を複製する",
     "Export 70 shapes as a 1,600 x 1,000 PNG": "70 個の図形を 1,600 × 1,000 の PNG に書き出す",
     "Search Archive three times": "Archive を3回検索",
-    "Open a workbook with 120,000 rows": "120,000行のブックを開く",
-    "Paste 10,000 rows": "10,000行を貼り付ける",
+    "Open a workbook with 120,000 rows": "120,000 行のワークブックを開く",
+    "Paste 10,000 rows": "10,000 行を貼り付ける",
     "Show a 110 MB file in the terminal": "110 MB のファイルをターミナルに表示する"
   },
   "ko-KR": {
@@ -2785,7 +2785,7 @@
     "Duplicate 315 shapes": "复制 315 个形状",
     "Export 70 shapes as a 1,600 x 1,000 PNG": "将 70 个形状导出为 1,600 × 1,000 的 PNG",
     "Search Archive three times": "在 Archive 中搜索三次",
-    "Open a workbook with 120,000 rows": "打开含 120,000 行的工作簿",
+    "Open a workbook with 120,000 rows": "打开包含 120,000 行的工作簿",
     "Paste 10,000 rows": "粘贴 10,000 行",
     "Show a 110 MB file in the terminal": "在终端中显示 110 MB 文件"
   },
@@ -3095,7 +3095,7 @@
     "Duplicate 315 shapes": "複製 315 個形狀",
     "Export 70 shapes as a 1,600 x 1,000 PNG": "將 70 個形狀匯出為 1,600 × 1,000 的 PNG",
     "Search Archive three times": "在 Archive 中搜尋三次",
-    "Open a workbook with 120,000 rows": "開啟含 120,000 列的活頁簿",
+    "Open a workbook with 120,000 rows": "開啟內含 120,000 列的活頁簿",
     "Paste 10,000 rows": "貼上 10,000 列",
     "Show a 110 MB file in the terminal": "在終端機顯示 110 MB 檔案"
   }
