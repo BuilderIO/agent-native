@@ -116,14 +116,10 @@ const about = (text: string, { name }: { name: string }) =>
   text.replaceAll("{{app}}", name);
 function list(items: string[], locale = "en-US") {
   if (locale !== "en-US" && items.length > 1) {
-    try {
-      return new Intl.ListFormat(locale, {
-        style: "long",
-        type: "conjunction",
-      }).format(items);
-    } catch {
-      // Fall through to English list format if locale is unsupported.
-    }
+    return new Intl.ListFormat(locale, {
+      style: "long",
+      type: "conjunction",
+    }).format(items);
   }
   return [items.slice(0, -1).join(", "), items.at(-1)]
     .filter(Boolean)
@@ -154,6 +150,7 @@ export function GradeLink({
   go,
   panel,
   side = "top",
+  navigateOnTouch = false,
   className = "",
   children,
 }: {
@@ -164,6 +161,8 @@ export function GradeLink({
   panel: ReactNode;
   /** Where the panel opens when there's room. A table's goes below its row. */
   side?: "top" | "bottom";
+  /** Ranking cells share the whole row’s destination, even on touch screens. */
+  navigateOnTouch?: boolean;
   className?: string;
   children: ReactNode;
 }) {
@@ -278,7 +277,7 @@ export function GradeLink({
         }}
         onClick={(event) => {
           clearTimeout(timer.current);
-          if (touch.current && !open) {
+          if (!navigateOnTouch && touch.current && !open) {
             event.preventDefault();
             show();
           } else setOpen(false);
