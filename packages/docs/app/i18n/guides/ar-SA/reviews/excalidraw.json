@@ -567,6 +567,10 @@
     "rev:excalidraw:story:customer-ready.clip.alt": {
       "h": "e49c9b436257",
       "t": "مربعان مكوِّنان مُسمّيان (Share dialog و Access check) يربط بينهما سهم في Excalidraw. عند تحديد كليهما وإدخال لون سداسي عشري أزرق هادئ، تتحدّث حدودهما وتسمياتهما إلى الأزرق، ثم يعيد التراجع اللون الفحمي."
+    },
+    "rev:excalidraw:story:join-without-signing-up.clip.alt": {
+      "h": "03813314f2d5",
+      "t": "نافذتان لـ Excalidraw دون تسجيل دخول جنبًا إلى جنب في غرفة مباشرة واحدة، حيث يرسم ضيف صندوق Guest idea يظهر مباشرة على لوحة المضيف، ثم يزيله Undo على كلا الشاشتين"
     }
   }
 }

@@ -567,6 +567,10 @@
     "rev:excalidraw:story:customer-ready.clip.alt": {
       "h": "e49c9b436257",
       "t": "Excalidraw 中两个带标签的组件框（共享对话框和权限检查）由一个箭头连接。选中两者并输入柔和的蓝色十六进制颜色值后，两者的轮廓和标签都会变为蓝色，随后撤销操作会恢复为炭灰色。"
+    },
+    "rev:excalidraw:story:join-without-signing-up.clip.alt": {
+      "h": "03813314f2d5",
+      "t": "一个实时房间里并排的两个未登录 Excalidraw 窗口中，访客画出一个 Guest idea 框，它实时出现在主机的画布上，然后 Undo 在两个屏幕上都将其移除"
     }
   }
 }

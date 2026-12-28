@@ -567,6 +567,10 @@
     "rev:excalidraw:story:customer-ready.clip.alt": {
       "h": "e49c9b436257",
       "t": "Dos cuadros de componentes etiquetados (cuadro de diálogo para compartir y comprobación de acceso) unidos por una flecha en Excalidraw. Al seleccionar ambos e introducir un código hexadecimal de color azul apagado, tanto los contornos como las etiquetas pasan a azul y, al deshacer, vuelven al color carbón."
+    },
+    "rev:excalidraw:story:join-without-signing-up.clip.alt": {
+      "h": "03813314f2d5",
+      "t": "Dos ventanas de Excalidraw sin sesión iniciada una junto a la otra en una sala en vivo donde un invitado dibuja un cuadro Guest idea que aparece en vivo en el lienzo del anfitrión, y luego Undo lo elimina en ambas pantallas"
     }
   }
 }

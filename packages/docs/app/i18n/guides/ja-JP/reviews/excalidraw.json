@@ -567,6 +567,10 @@
     "rev:excalidraw:story:customer-ready.clip.alt": {
       "h": "e49c9b436257",
       "t": "Excalidrawで矢印で結ばれた、ラベル付きコンポーネントボックスが2つ（Share dialog と Access check）あります。両方を選択して落ち着いた青の16進数カラーを入力すると、両方の枠線とラベルが青に更新され、取り消すとチャコール色に戻ります。"
+    },
+    "rev:excalidraw:story:join-without-signing-up.clip.alt": {
+      "h": "03813314f2d5",
+      "t": "1つのライブルームで並んだサインアウト状態の Excalidraw ウィンドウが2つあり、ゲストが Guest idea ボックスを描くとホストのキャンバスにライブで表示され、Undo で両画面から消えます"
     }
   }
 }
