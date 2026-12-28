@@ -81,12 +81,12 @@
       "t": "**PyCharm から移ってきた人は、戻ってしまうことがよくあります。** ある Python 開発者は PyCharm に戻り続けました。別の開発者は、VS Code の方が大きな TypeScript プロジェクトをうまく扱えると感じました。"
     },
     "rev:zed:win.alt": {
-      "h": "62042fd90867",
-      "t": "スケジューリングプロジェクトを開いた Zed。中央に round-robin.ts のコード、右側にプロジェクトのファイルが表示されています"
+      "h": "d5f3e507663a",
+      "t": "左側に trail-log プロジェクト、index.ts にハイキング用の TypeScript コードを開いた Zed"
     },
     "rev:zed:slides[0].alt": {
-      "h": "62042fd90867",
-      "t": "スケジューリングプロジェクトを開いた Zed。中央に round-robin.ts のコード、右側にプロジェクトのファイルが表示されています"
+      "h": "d5f3e507663a",
+      "t": "左側に trail-log プロジェクト、index.ts にハイキング用の TypeScript コードを開いた Zed"
     },
     "rev:zed:perf": {
       "h": "3ced30af05fc",

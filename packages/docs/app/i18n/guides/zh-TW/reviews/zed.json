@@ -81,12 +81,12 @@
       "t": "**從 PyCharm 過來的人常常又回去。** 一位 Python 開發者一直回到 PyCharm。另一位開發者發現，VS Code 處理大型 TypeScript 專案比較好。"
     },
     "rev:zed:win.alt": {
-      "h": "62042fd90867",
-      "t": "Zed 開啟排程專案，中央顯示 round-robin.ts 程式碼，右側顯示專案檔案"
+      "h": "d5f3e507663a",
+      "t": "左側為 trail-log 專案、index.ts 中開啟健行 TypeScript 程式碼的 Zed"
     },
     "rev:zed:slides[0].alt": {
-      "h": "62042fd90867",
-      "t": "Zed 開啟排程專案，中央顯示 round-robin.ts 程式碼，右側顯示專案檔案"
+      "h": "d5f3e507663a",
+      "t": "左側為 trail-log 專案、index.ts 中開啟健行 TypeScript 程式碼的 Zed"
     },
     "rev:zed:perf": {
       "h": "3ced30af05fc",

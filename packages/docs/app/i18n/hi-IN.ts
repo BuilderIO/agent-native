@@ -4988,6 +4988,7 @@ const hiIN = {
     freeTier: "मुफ़्त प्लान",
     freeNonCommercial: "गैर-व्यावसायिक इस्तेमाल के लिए मुफ़्त",
     freeAppHosted: "मुफ़्त ऐप, 10 GB होस्टिंग मुफ़्त",
+    freeAppAi: "ऐप मुफ़्त है, AI का शुल्क लग सकता है",
     freeServerExtra: "मुफ़्त सॉफ़्टवेयर, सर्वर का खर्च अलग",
     includedWithMac: "Mac के साथ शामिल",
     unavailable: "उपलब्ध नहीं",

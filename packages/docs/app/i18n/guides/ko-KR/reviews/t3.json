@@ -93,8 +93,8 @@
       "t": "Conductor는 클라우드 작업에 절반 점수를 받았습니다. 클라우드 작업에는 최소 Pro 요금제가 필요합니다."
     },
     "rev:t3:method[1][0]": {
-      "h": "0e59fa4af2e9",
-      "t": "2026년 12월에 T3 Code 0.1.17 (Beta)과 Conductor 0.107.2를 비교했습니다. 아래 확인 항목과 함께 제작사의 문서 및 사용자 보고 내용을 참고했습니다.\n\n이번 리뷰에서는 T3 Code의 메시지 입력창 이미지를 찍고 Conductor와 비교해 속도를 측정했습니다. 편집 실패 후 복구 방식을 별도로 스크립트로 테스트한 내용은 방법 페이지에서 확인할 수 있으며, 이번 리뷰에는 포함되지 않습니다.\n\n속도 테스트에는 무료 Conductor 계정을 사용했습니다. 12월 27일에는 새 프로필에서 T3 Code의 기록 가져오기도 시험했습니다. 가져온 Codex 채팅은 전환 전의 암호 단어를 기억했습니다. Conductor의 Claude Code 채팅이나 전체 작업 공간 이전은 테스트하지 않았습니다.\n\n저장된 편집 내용 테스트에는 Ubuntu의 Chromium에서 T3 Code 0.1.18을 사용했으며, npm 프로젝트 10개에 걸친 74개 파일을 모두 확인했습니다. AI 에이전트 없이 package.json을 직접 편집했습니다.\n\n별도의 ChatGPT 예시에서는 로그아웃된 브라우저와 샘플 Git 프로젝트를 사용했습니다. 답변을 greeting.js에 붙여넣고 diff를 확인했습니다. 해당 파일만 변경되었습니다. 이름이 지정된 인사말과 비어 있는 인사말 모두 재시작 전후로 정상 작동했습니다. 이 편집은 T3 Code, Claude Code, Codex에서는 실행하지 않았습니다. 해당 도구들에 대한 안내는 링크된 가이드를 참고했습니다."
+      "h": "e98e0fec8980",
+      "t": "2026년 12월에 T3 Code 0.1.17 (Beta)과 Conductor 0.107.2를 비교했습니다. 아래 확인 항목과 함께 제작사의 문서 및 사용자 보고 내용을 참고했습니다.\n\n이번 리뷰에서는 T3 Code의 메시지 입력창을 촬영하고 Conductor와 속도를 비교 측정했습니다. 별도 테스트에서 단독 OpenCode 2.6.6과 T3 Code 0.1.17을 통한 OpenCode 2.6.6 모두 기존 파일 이름이나 버전 관리 외부의 메모를 건드리지 않고 CSV 내보내기 문제를 수정했습니다. 재시도와 수정 내용은 스크립트로 제공했으며, 이 결과는 등급에 반영되지 않았습니다."
     },
     "rev:t3:method[2][0]": {
       "h": "96369fcfc48f",
@@ -105,8 +105,8 @@
       "t": "Claude 모델이 이 리뷰를 작성했고 GPT 모델이 편집했으며 Gemini와 Muse 모델이 사용자 리뷰를 분류하는 데 도움을 주었습니다. Conductor는 현재 Meta의 일부이며, Meta는 Muse도 만듭니다. Anthropic, Google, OpenAI도 코딩 에이전트를 실행하는 자체 앱을 제공합니다."
     },
     "rev:t3:compat.heading": {
-      "h": "0a3d74b99b74",
-      "t": "T3 Code로 무엇이 이어지나요?"
+      "h": "f654210f1e47",
+      "t": "T3 Code로 전환하면 무엇이 달라지나요?"
     },
     "rev:t3:compat.body": {
       "h": "3403d7aa3ba0",
@@ -121,48 +121,48 @@
       "t": "시작 환경"
     },
     "rev:t3:compat.table.takeaway": {
-      "h": "6a8bbc08c995",
-      "t": "**T3 Code에서 같은 Git 프로젝트를 여세요.** 파일은 기존 브랜치에 그대로 유지됩니다. 대화가 얼마나 이어지는지는 어디서 시작했는지에 따라 달라집니다."
+      "h": "35ee6193c130",
+      "t": "**Git 프로젝트는 그대로 유지하면서 작업마다 원하는 에이전트를 선택하세요.** T3 Code는 Claude Code, Codex, OpenCode에 공통 사이드바를 제공합니다. 도구를 한 번만 설정해 여러 에이전트에서 함께 사용할 수도 있습니다."
     },
     "rev:t3:compat.table.col[0]": {
-      "h": "cc4a102ab2d7",
-      "t": "유지되는 항목"
+      "h": "f35198c240f8",
+      "t": "기존 앱을 유지할 이유"
     },
     "rev:t3:compat.table.col[1]": {
-      "h": "6164ad73de30",
-      "t": "다음에 할 일"
+      "h": "effe96d5c9ad",
+      "t": "T3 Code에서 달라지는 점"
     },
     "rev:t3:compat.table.row[0].c[0]": {
-      "h": "2023b0dee3cf",
-      "t": "프로젝트 파일 및 Claude Code 스킬"
+      "h": "5e5e5143eae3",
+      "t": "이미 변경 사항을 검토하고 세션마다 독립된 워크트리를 할당할 수 있습니다."
     },
     "rev:t3:compat.table.row[0].c[1]": {
-      "h": "c6dfe693b129",
-      "t": "가져오기 도구에서 최근 로컬 세션을 찾으세요. 모든 데스크톱 대화가 표시되지는 않을 수 있습니다."
+      "h": "cfcc0a85cbed",
+      "t": "같은 폴더를 열고 Claude Code를 선택하세요. 가져오기 도구에서 최근 로컬 세션을 찾을 수 있습니다."
     },
     "rev:t3:compat.table.row[1].c[0]": {
-      "h": "11ce4e14b916",
-      "t": "기존 브랜치와 최근 로컬 대화"
+      "h": "ac5c0628f60c",
+      "t": "현재 스레드를 유지하고 ChatGPT 앱의 Codex 워크스페이스에서 로컬 변경 사항을 검토하세요."
     },
     "rev:t3:compat.table.row[1].c[1]": {
-      "h": "ec05ae4d9d6f",
-      "t": "스레드를 가져온 뒤 지침을 확인하세요. 첨부 파일과 도구 실행 기록은 넘어오지 않습니다."
+      "h": "1641468af408",
+      "t": "최근 로컬 스레드를 가져와 Claude Code와 함께 작업하세요. 첨부 파일은 다시 보내고 지침을 확인해야 합니다."
     },
     "rev:t3:compat.table.row[2].c[0]": {
-      "h": "ce198d47cd1e",
-      "t": "프로젝트와 로컬 OpenCode 설치 환경"
+      "h": "d9a46c0001d8",
+      "t": "간단한 수정을 요청하고 붙여넣을 위치를 직접 선택할 수 있습니다."
     },
     "rev:t3:compat.table.row[2].c[1]": {
-      "h": "9eebeba79cd6",
-      "t": "OpenCode에 로그인한 뒤 Settings → Providers에서 활성화하세요. 필요한 컨텍스트는 새 스레드로 가져오세요."
+      "h": "698a3b6cdfe5",
+      "t": "파일을 직접 수정할 에이전트를 선택하세요. 대화에서 필요한 결정 사항만 붙여넣으면 됩니다."
     },
     "rev:t3:story:copies.heading": {
       "h": "a063779bf693",
       "t": "T3 Code에서 각 작업마다 프로젝트 복사본을 만들 수 있나요?"
     },
     "rev:t3:story:copies.b[0].t[0]": {
-      "h": "9f859d440d0a",
-      "t": "**작업마다 전용 사본을 만들려면 New worktree를 선택하세요.** Conductor는 이 과정을 자동으로 합니다."
+      "h": "d175e9674d28",
+      "t": "**채팅에서 파일 변경을 되돌리고 싶다면 첫 메시지를 보내기 전에 New worktree를 선택하세요.** Conductor는 각 작업에 자체 복사본을 자동으로 제공합니다."
     },
     "rev:t3:story:copies.b[1].t[0]": {
       "h": "22e858933566",
@@ -173,8 +173,8 @@
       "t": "T3 Code의 체크아웃 선택기가 메시지 상자 아래에 열려 있으며 Current checkout과 New worktree를 보여줍니다"
     },
     "rev:t3:story:copies.b[3].t[0]": {
-      "h": "609e667eaa69",
-      "t": "작업이 끝난 사본은 정리 기능을 켜지 않는 한 디스크에 남아 있습니다. 정리 기능을 켜면 병합 후 또는 지정한 일수가 지난 뒤 사본을 삭제하도록 T3 Code를 설정할 수 있습니다."
+      "h": "6e8ccc1120d5",
+      "t": "**변경을 되돌리려면 원래 메시지에서 Edit from here를 선택한 다음 Revert files too를 선택하세요.** 이렇게 하면 에이전트가 다시 디자인한 상품 카드 변경이 제거되었고, 해당 워크트리에서 우리가 미리 수정해 둔 배송 안내 문구는 유지되었습니다. Current checkout에서는 Revert files too가 비활성화되어 있었습니다."
     },
     "rev:t3:story:copies.credit[0]": {
       "h": "949b2bad4e06",
@@ -417,16 +417,16 @@
       "t": "Conductor에서 열린 결제 화면 디자인. 한 단계에 댓글이 달려 있고 링크 게시 패널이 표시됨"
     },
     "orig:conductor:ch[0].fit": {
+      "h": "6b5263a72792",
+      "t": "하나의 코딩 에이전트에서 로컬 모델과 호스팅 모델을 오가며 사용할 때"
+    },
+    "orig:conductor:ch[1].fit": {
       "h": "c57693552bcf",
       "t": "코딩 에이전트를 병렬로 실행하는 또 다른 오픈 소스 앱"
     },
-    "orig:conductor:ch[1].fit": {
+    "orig:conductor:ch[2].fit": {
       "h": "be7a20e10f79",
       "t": "세로 탭을 사용해 Mac 터미널에서 에이전트를 실행하는 앱"
-    },
-    "orig:conductor:ch[2].fit": {
-      "h": "b95d019c7781",
-      "t": "터미널을 벗어나지 않고 여러 에이전트를 관리하는 앱"
     },
     "gr:reviews/t3:Conductor:Compatibility.s": {
       "h": "997f8e6be7d5",
@@ -513,8 +513,8 @@
       "t": "Bluesky, 2026"
     },
     "rev:t3:perf": {
-      "h": "afa27303984d",
-      "t": "**T3 Code는 아주 큰 파일을 터미널에 표시하는 속도가 Conductor보다 훨씬 빨랐습니다.** 프로젝트를 다시 여는 속도는 Conductor가 가장 빨랐습니다. 프로젝트 클론은 Conductor와 T3 Code 모두 Emdash보다 훨씬 빨리 끝냈습니다."
+      "h": "733c404bc226",
+      "t": "**T3 Code는 아주 큰 파일을 터미널에 표시하는 속도가 Conductor보다 훨씬 빨랐습니다.** 프로젝트를 다시 여는 속도는 Conductor가 가장 빨랐습니다. 프로젝트 클론은 Conductor와 T3 Code 모두 Emdash보다 훨씬 빨리 끝냈습니다.\n\n**OpenCode의 로컬 서버가 T3 Code보다 더 빨리 응답하기 시작했습니다.** 이 별도 테스트에서 두 앱의 페어링 페이지는 거의 같은 속도로 나타났습니다. 코딩을 시작할 수 있는 시점은 측정하지 않았습니다."
     },
     "rev:t3:perfText.summary": {
       "h": "afa27303984d",
@@ -525,8 +525,8 @@
       "t": "작업당 3회 측정 중 중간 시간 · Mac · 2026년 12월 28일"
     },
     "rev:t3:perfText.method": {
-      "h": "203da092744b",
-      "t": "2026년 12월 28일 · M4, 16 GB 메모리, macOS 27.0.1의 Mac에서 Conductor 0.107.2, T3 Code Beta, Emdash를 사용했습니다. 클론에는 T3 Code 0.1.18과 Emdash 1.2.29를, 다시 열기와 터미널에는 T3 Code 0.1.17과 Emdash 1.2.24를 사용했습니다. AI 모델에는 아무것도 보내지 않았습니다. Conductor는 로그인된 상태였고, T3 Code에는 AI 제공업체가 설정되지 않았으며, Emdash는 OpenCode 2.6.7을 사용했습니다.\n\n화면을 초당 60프레임으로 녹화했습니다. 각 작업은 창의 마지막 큰 변화에서 끝났고, 이어지는 5초의 정지 시간은 포함하지 않습니다. 앱은 번갈아 먼저 실행했고 3회의 중간 시간을 사용했습니다.\n\n클론에서는 21,501개 파일의 프로젝트를 복사하고, 새 프로젝트의 채팅에 입력할 수 있을 때까지 모든 클릭과 Return에 앱이 응답한 시간을 더했습니다. 입력 시간과 저희의 대기 시간은 뺐습니다. Conductor는 입력 4번, 나머지는 5번이 필요했습니다. 1회차에는 Conductor에서의 첫 클릭이 아무 일도 하지 않아 세 앱 모두 그 회차를 빼고 4회차를 진행했습니다. Conductor의 4회차에서는 늦은 화면 갱신으로 약 6초가 늘었습니다. 그대로 두었습니다.\n\n다시 열기에서는 모든 앱을 종료하고 Dock 클릭부터 클론한 프로젝트의 채팅에 입력할 수 있을 때까지 측정했습니다. Emdash는 1회차에 8.2초, 이후에는 약 3.4초가 걸렸습니다.\n\n터미널에서는 500만 줄의 110 MB 파일을 표시하는 명령에서 Return을 누르고 마지막 줄이 나타날 때까지 측정했습니다. 각 앱은 평소 터미널 크기를 유지했습니다. Emdash의 한 번은 7.1초, 나머지는 약 3초였습니다."
+      "h": "dec2f3842a0d",
+      "t": "2026년 12월 28일 · M4, 16 GB 메모리, macOS 27.0.1의 Mac에서 Conductor 0.107.2, T3 Code Beta, Emdash를 사용했습니다. 클론에는 T3 Code 0.1.18과 Emdash 1.2.29를, 다시 열기와 터미널에는 T3 Code 0.1.17과 Emdash 1.2.24를 사용했습니다. AI 모델에는 아무것도 보내지 않았습니다. Conductor는 로그인된 상태였고, T3 Code에는 AI 제공업체가 설정되지 않았으며, Emdash는 OpenCode 2.6.7을 사용했습니다.\n\n화면을 초당 60프레임으로 녹화했습니다. 각 작업은 창의 마지막 큰 변화에서 끝났고, 이어지는 5초의 정지 시간은 포함하지 않습니다. 앱은 번갈아 먼저 실행했고 3회의 중간 시간을 사용했습니다.\n\n클론에서는 21,501개 파일의 프로젝트를 복사하고, 새 프로젝트의 채팅에 입력할 수 있을 때까지 모든 클릭과 Return에 앱이 응답한 시간을 더했습니다. 입력 시간과 저희의 대기 시간은 뺐습니다. Conductor는 입력 4번, 나머지는 5번이 필요했습니다. 1회차에는 Conductor에서의 첫 클릭이 아무 일도 하지 않아 세 앱 모두 그 회차를 빼고 4회차를 진행했습니다. Conductor의 4회차에서는 늦은 화면 갱신으로 약 6초가 늘었습니다. 그대로 두었습니다.\n\n다시 열기에서는 모든 앱을 종료하고 Dock 클릭부터 클론한 프로젝트의 채팅에 입력할 수 있을 때까지 측정했습니다. Emdash는 1회차에 8.2초, 이후에는 약 3.4초가 걸렸습니다.\n\n터미널에서는 500만 줄의 110 MB 파일을 표시하는 명령에서 Return을 누르고 마지막 줄이 나타날 때까지 측정했습니다. 각 앱은 평소 터미널 크기를 유지했습니다. Emdash의 한 번은 7.1초, 나머지는 약 3초였습니다.\n\n별도 시작 속도 테스트이며 등급에는 반영되지 않았습니다. 12월 20일에 동일한 M4 Max Mac에서 OpenCode 2.6.6과 T3 Code 0.1.17을 실행했습니다. 6회 측정의 중앙값 기준 첫 스크립트 제공 시간은 새 프로필에서 259ms 대 1,180ms였고, 재시작 후에는 115ms 대 565ms였습니다. 두 서버가 이미 실행 중인 상태에서 페어링 페이지에 첫 콘텐츠가 표시되기까지는 360ms 대 402ms가 걸렸습니다."
     },
     "rev:t3:perfText.limits": {
       "h": "81d674f95f3a",
@@ -569,20 +569,20 @@
       "t": "이미 가지고 있는 프로젝트에서 T3 Code를 어떻게 사용해보나요?"
     },
     "rev:t3:story:switching.b[0].t[0]": {
-      "h": "6f83d046664d",
-      "t": "**T3 Code에서 프로젝트 폴더를 여세요.** “이름이 비어 있을 때 Hello, guest!를 표시해줘. 파일의 나머지 부분은 그대로 둬.”와 같은 간단한 요청부터 시도해보세요. diff를 열어 이전 줄과 새로운 줄을 비교하세요. 변경된 내용이 너무 많다면 불필요한 줄에 코멘트를 남기고 해당 변경 사항만 되돌리도록 요청하세요."
+      "h": "ccfba1e1ff47",
+      "t": "**T3 Code에서 같은 Git 폴더를 열고 에이전트를 선택한 뒤 작은 작업을 보내세요.** 예를 들어 “Show Hello, guest! when the name is empty. Leave the rest of the file alone.”처럼 입력해 보세요. diff를 열어 이전 줄과 새 줄을 비교합니다. 너무 많이 바뀌었다면 불필요한 줄에 댓글을 남겨 그 변경만 되돌려 달라고 요청하세요."
     },
-    "rev:t3:story:switching.b[1].t[0]": {
+    "rev:t3:story:switching.b[2].t[0]": {
+      "h": "222f6798f834",
+      "t": "**로컬 Claude Code 및 Codex 대화는 Settings → Projects → Import projects and their threads를 여세요.** T3 Code는 최근 30일 동안 활성화된 세션을 찾습니다. 첫 번째 프롬프트와 최근 메시지를 합쳐 최대 200개까지 유지합니다. 첨부 파일은 다시 보내고, 출력이 필요한 도구는 다시 실행하세요."
+    },
+    "rev:t3:story:switching.b[3].t[0]": {
       "h": "d37a34041cb6",
       "t": "**ChatGPT를 계속 사용하는 경우 편집기에서 변경 사항을 저장하세요.** 이름이 비어 있을 때 “guest”를 사용하는 인사말을 요청했습니다. ChatGPT는 파일 업로드를 요청했습니다. 대신 붙여넣을 코드를 요청하자 정상 작동하는 변경 코드를 제공했습니다. 재시작 후에도 파일은 계속 작동했지만, 로그아웃된 상태의 채팅 링크를 열었을 때는 빈 대화가 열렸습니다."
     },
-    "rev:t3:story:switching.b[2].t[0]": {
+    "rev:t3:story:switching.b[4].t[0]": {
       "h": "73dffbd570e5",
       "t": "**필요한 지침은 사본을 보관해 두세요.** ChatGPT 대화에 결정된 내용이 있다면 관련 부분을 새 스레드에 붙여넣으세요. ChatGPT 기록을 가져오는 방법은 아직 확인되지 않았습니다."
-    },
-    "rev:t3:story:switching.b[3].t[0]": {
-      "h": "222f6798f834",
-      "t": "**로컬 Claude Code 및 Codex 대화는 Settings → Projects → Import projects and their threads를 여세요.** T3 Code는 최근 30일 동안 활성화된 세션을 찾습니다. 첫 번째 프롬프트와 최근 메시지를 합쳐 최대 200개까지 유지합니다. 첨부 파일은 다시 보내고, 출력이 필요한 도구는 다시 실행하세요."
     },
     "rev:t3:story:switching.credit[0]": {
       "h": "cf4984a5f61b",
@@ -593,64 +593,136 @@
       "t": "T3 Code에서도 기존 MCP 서버와 스킬을 유지할 수 있나요?"
     },
     "rev:t3:story:tools.b[0].t[0]": {
-      "h": "8341de30cd5c",
-      "t": "**Settings → Tools → Found in your agents를 여세요.** T3 Code가 Claude Code와 Codex에서 찾은 MCP 서버 목록을 표시합니다. Add를 선택하면 원래 설정을 변경하지 않고 연결을 복사할 수 있습니다. 다시 로그인하거나 키를 입력해야 할 수도 있습니다."
+      "h": "0c1b31bc7dee",
+      "t": "**먼저 새 스레드에서 기존 스킬과 도구를 사용해 보세요.** Claude Code와 Codex는 별도 가져오기 없이 T3에서 각자의 사용자 및 프로젝트 설정을 그대로 사용했습니다. Codex 프로젝트 도구가 보이지 않으면 Codex에서 해당 폴더를 신뢰하도록 설정되어 있는지 확인하세요. 프로젝트 스킬은 MCP 서버를 사용할 수 없는 상태에서도 정상 작동했습니다.\n\n**Claude Code와 Codex 간에 MCP 도구를 공유하려면 T3 Code에 추가하세요.** Claude Code에만 가격 조회 도구를 설정했을 때는 T3 안에서 Claude는 사용할 수 있었지만 Codex는 찾지 못했습니다. 대신 T3에 추가하자 새 스레드에서 두 에이전트 모두 같은 가격을 반환했습니다.\n\n**Settings → Tools → Found in your agents를 여세요.** T3 Code가 Claude Code와 Codex에서 찾은 MCP 서버 목록을 표시합니다. Add를 선택하면 원래 설정을 변경하지 않고 연결을 복사할 수 있습니다. 다시 로그인하거나 키를 입력해야 할 수도 있습니다."
     },
     "rev:t3:story:tools.b[1].t[0]": {
       "h": "0ca648c8c0b8",
       "t": "**먼저 에이전트를 선택한 다음 $를 입력해 스킬을 보거나 /를 입력해 명령어를 확인하세요.** Claude Code는 프로젝트의 .claude/skills 폴더에 있는 스킬을 읽을 수 있습니다. 새 도구가 나타나지 않으면 명령 팔레트를 열고 Restart agent session을 선택하세요."
     },
     "rev:t3:story:tools.credit[0]": {
-      "h": "d08daacf1e9e",
-      "t": "T3 Code 가이드: "
+      "h": "85e4cfc49045",
+      "t": "Claude Code 데스크톱 기능"
     },
     "rev:t3:story:tools.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:t3:story:tools.credit[2]": {
+      "h": "09ae4b65f4f9",
+      "t": "공유 도구 테스트"
+    },
+    "rev:t3:story:tools.credit[3]": {
+      "h": "8fd8f8af82c8",
+      "t": " 및 T3 Code의 가이드: "
+    },
+    "rev:t3:story:tools.credit[4]": {
       "h": "1a32c98e7fd8",
       "t": "MCP 도구"
     },
-    "rev:t3:story:tools.credit[2]": {
+    "rev:t3:story:tools.credit[5]": {
       "h": "d03502c43d74",
       "t": ", "
     },
-    "rev:t3:story:tools.credit[3]": {
+    "rev:t3:story:tools.credit[6]": {
       "h": "6016a26f8c37",
       "t": "스킬 및 명령어"
     },
-    "rev:t3:story:tools.credit[4]": {
+    "rev:t3:story:tools.credit[7]": {
       "h": "d03502c43d74",
       "t": ", "
     },
-    "rev:t3:story:tools.credit[5]": {
+    "rev:t3:story:tools.credit[8]": {
       "h": "e328224c1106",
       "t": "OpenCode 설정"
     },
-    "rev:t3:story:tools.credit[6]": {
-      "h": "6201111b83a0",
-      "t": " 및 "
+    "rev:t3:compat.table.row[3].c[0]": {
+      "h": "c2978ec37656",
+      "t": "OpenCode에서 도구를 유지한 채 모델을 바꿀 수 있습니다."
     },
-    "rev:t3:story:tools.credit[7]": {
-      "h": "246ef8c1130d",
-      "t": "Claude Code"
+    "rev:t3:compat.table.row[3].c[1]": {
+      "h": "132ccad3243e",
+      "t": "OpenCode에 로그인한 뒤 Settings → Providers에서 활성화하면 다른 에이전트와 나란히 작업 내용을 볼 수 있습니다."
     },
-    "rev:t3:story:tools.credit[8]": {
+    "rev:t3:compat.table.row[4].c[0]": {
+      "h": "6d0f6f8b728f",
+      "t": "각 작업에 전용 프로젝트 복사본이 자동으로 생성됩니다."
+    },
+    "rev:t3:compat.table.row[4].c[1]": {
+      "h": "375225e3ecd8",
+      "t": "T3에서 New worktree를 선택하세요. 가져온 Codex 대화를 이어가기 전에 Conductor를 종료해야 합니다."
+    },
+    "rev:t3:story:tools.credit[11]": {
       "h": "cdb4ee2aea69",
       "t": "."
     },
-    "rev:t3:compat.table.row[3].c[0]": {
-      "h": "2aa5f8f4e69f",
-      "t": "편집기에 저장한 코드"
+    "rev:t3:story:tools.credit[10]": {
+      "h": "246ef8c1130d",
+      "t": "Claude Code"
     },
-    "rev:t3:compat.table.row[3].c[1]": {
-      "h": "f04f6aca7f83",
-      "t": "관련 결정 사항을 새 스레드에 붙여 넣으세요. 로그아웃된 대화는 링크로 복구할 수 없었습니다."
+    "rev:t3:story:tools.credit[9]": {
+      "h": "6201111b83a0",
+      "t": " 및 "
     },
-    "rev:t3:compat.table.row[4].c[0]": {
-      "h": "8ece1751da3e",
-      "t": "Codex 대화 하나에서 프롬프트, 응답, 모델, 폴더, 브랜치가 유지됨"
+    "rev:t3:compat.table.col[2]": {
+      "h": "cf26b983696f",
+      "t": "확인한 내용"
     },
-    "rev:t3:compat.table.row[4].c[1]": {
-      "h": "e14655360802",
-      "t": "계속하기 전에 Conductor를 종료하세요. 실행 중이던 명령, 중단 상태, High 추론 강도 설정은 이어지지 않았습니다."
+    "rev:t3:compat.table.row[0].c[2]": {
+      "h": "765107eb1e66",
+      "t": "새 Claude Code 스레드에서는 기존 스킬과 MCP 도구를 복사하지 않고도 바로 사용했습니다. 데스크톱 대화는 옮기지 않았습니다."
+    },
+    "rev:t3:compat.table.row[1].c[2]": {
+      "h": "f5268c674897",
+      "t": "Codex는 자체 스킬과 도구를 사용했습니다. 프로젝트 MCP 서버는 Codex가 해당 프로젝트를 신뢰할 때만 표시되었습니다."
+    },
+    "rev:t3:compat.table.row[2].c[2]": {
+      "h": "e676e4c3f341",
+      "t": "붙여넣은 수정 사항은 재시작 후에도 정상 작동했습니다. 로그아웃된 대화 링크는 다시 열었을 때 비어 있었습니다."
+    },
+    "rev:t3:compat.table.row[3].c[2]": {
+      "h": "43c4f62cd021",
+      "t": "단독 OpenCode와 T3 안의 OpenCode 모두 편집 실패 후 동일한 스크립트 수정을 적용했습니다."
+    },
+    "rev:t3:compat.table.row[4].c[2]": {
+      "h": "2c833db5d80b",
+      "t": "한 대화에서는 프롬프트, 응답, 모델, 폴더, 브랜치가 유지되었습니다. 실행 중인 명령, 중단 상태, High effort 설정은 이전되지 않았습니다."
+    },
+    "rev:t3:compat.table.caption": {
+      "h": "748931babe9b",
+      "t": "Claude Code, Codex, ChatGPT에서 동일한 데스크톱 작업 시간을 T3 Code와 직접 비교 측정하지는 않았습니다. 속도 등급은 대용량 파일의 복제, 다시 열기, 표시 속도를 기준으로 T3 Code를 Conductor 및 Emdash와 비교한 결과입니다."
+    },
+    "orig:conductor:ch[3].fit": {
+      "h": "b95d019c7781",
+      "t": "터미널을 벗어나지 않고 여러 에이전트를 관리하는 앱"
+    },
+    "rev:t3:story:switching.b[1].img[0].alt": {
+      "h": "7aaad49e83c6",
+      "t": "trail-log에서 열린 T3 Code의 프로젝트 선택기와 새 스레드에서 보낼 준비가 된 요청"
+    },
+    "rev:t3:story:copies.b[5].t[0]": {
+      "h": "609e667eaa69",
+      "t": "작업이 끝난 사본은 정리 기능을 켜지 않는 한 디스크에 남아 있습니다. 정리 기능을 켜면 병합 후 또는 지정한 일수가 지난 뒤 사본을 삭제하도록 T3 Code를 설정할 수 있습니다."
+    },
+    "rev:t3:story:copies.b[4].t[0]": {
+      "h": "ce46050bd212",
+      "t": "**그 메시지 이후에 한 작업은 백업해 두세요.** T3는 파일을 복원하면 사용자의 변경 사항도 함께 되돌아갈 수 있다고 경고합니다. 대화만 되감으려면 Revert and keep changes를 선택하세요."
+    },
+    "rev:t3:method[1][1]": {
+      "h": "5e2a83748a7c",
+      "t": "OpenCode와 T3 Code 시작 시간"
+    },
+    "rev:t3:method[1][2]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:t3:method[1][3]": {
+      "h": "23222a6b36a8",
+      "t": "CSV 복구 확인"
+    },
+    "rev:t3:method[1][4]": {
+      "h": "e0fceaad606f",
+      "t": "\n\n속도 테스트에는 무료 Conductor 계정을 사용했습니다. 12월 27일에는 새 프로필에서 T3 Code의 기록 가져오기도 시험했습니다. 가져온 Codex 채팅은 전환 전의 암호 단어를 기억했습니다. Conductor의 Claude Code 채팅이나 전체 작업 공간 이전은 테스트하지 않았습니다.\n\n실행 취소 테스트에서는 패키징된 T3 Code 0.1.16 서버와 Chromium 인터페이스를 GPT-6.3 Astra Medium과 함께 사용했습니다. 첫 체크포인트 전에 워크트리에 “Free delivery by Friday”를 넣었습니다. 에이전트가 카드 스타일을 바꾼 뒤 파일을 복원하자 그 커밋되지 않은 변경을 포함해 원래 파일 다섯 개가 모두 바이트 단위로 일치했습니다. ChatGPT 앱의 Codex 워크스페이스에서는 Edit message 대화상자에 응답을 교체하고 이후 메시지를 제거한다고 설명되어 있었습니다. 그곳에서의 파일 복원은 검증하지 않았습니다.\n\n별도 작업에서 T3 Code와 ChatGPT 앱의 Codex 워크스페이스는 둘 다 같은 패키지를 설치하고 단계 승인을 묻지 않은 채 테스트 세 개를 모두 통과했습니다. T3는 Full access를 사용했고 Codex는 네트워크 오류를 재시도했습니다. 둘 다 동일한 패키지 파일과 록파일을 생성했습니다. 이 점검은 속도 등급에 반영되지 않았습니다.\n\n도구 확인에는 T3 Code 0.1.16의 로컬 서버, Claude Code 2.1.358, Codex CLI 0.180.0을 사용했습니다. 스크립트 응답으로 두 클라이언트가 실제 읽기 전용 MCP 도구를 호출하도록 했고, 둘 다 $37.52를 반환했습니다. 별도의 OpenCode 1.19.6 세션에서는 두 개의 라이브 모델이 하나의 OpenCode 등록 정보를 함께 사용했습니다. 실행 중인 대화 도중에 에이전트를 전환하지는 않았습니다.\n\n저장된 편집 내용 테스트에는 Ubuntu의 Chromium에서 T3 Code 0.1.18을 사용했으며, npm 프로젝트 10개에 걸친 74개 파일을 모두 확인했습니다. AI 에이전트 없이 package.json을 직접 편집했습니다.\n\n별도의 ChatGPT 예시에서는 로그아웃된 브라우저와 샘플 Git 프로젝트를 사용했습니다. 답변을 greeting.js에 붙여넣고 diff를 확인했습니다. 해당 파일만 변경되었습니다. 이름이 지정된 인사말과 비어 있는 인사말 모두 재시작 전후로 정상 작동했습니다. 이 편집은 T3 Code, Claude Code, Codex에서는 실행하지 않았습니다. 해당 도구들에 대한 안내는 링크된 가이드를 참고했습니다."
     }
   }
 }

@@ -1217,8 +1217,8 @@ const guideShots: Partial<Record<string, readonly Screenshot[]>> = {
   zed: [
     {
       src: "/store-preview/guides/cursor/d-zed-main.webp",
-      width: 1600,
-      height: 1000,
+      width: 1280,
+      height: 800,
     },
     {
       src: "/store-preview/guides/cursor/d-zed-git.webp",

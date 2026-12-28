@@ -5047,6 +5047,7 @@ const enUS = {
     freeTier: "Free tier",
     freeNonCommercial: "Free for non-commercial use",
     freeAppHosted: "Free app, 10 GB hosted free",
+    freeAppAi: "Free app, AI may cost extra",
     freeServerExtra: "Free software, server extra",
     includedWithMac: "Included with Mac",
     unavailable: "Unavailable",

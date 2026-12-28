@@ -233,8 +233,8 @@
       "t": "**Zed はライブコラボレーションとコーディングエージェントの選択を持つオープンソースのデスクトップエディターです。**"
     },
     "alt:cursor:app:zed.slides[0].alt": {
-      "h": "920b0c628e72",
-      "t": "プロジェクトを開いた Zed。"
+      "h": "d5f3e507663a",
+      "t": "左側に trail-log プロジェクト、index.ts にハイキング用の TypeScript コードを開いた Zed"
     },
     "alt:cursor:app:zed.slides[1].alt": {
       "h": "947f92e90511",
@@ -493,8 +493,8 @@
       "t": "Cursor のコードファイル。"
     },
     "orig:cursor:st:writing-code.img[1].alt": {
-      "h": "de2f5eb929c4",
-      "t": "Zed のコードファイル。"
+      "h": "d5f3e507663a",
+      "t": "左側に trail-log プロジェクト、index.ts にハイキング用の TypeScript コードを開いた Zed"
     },
     "orig:cursor:st:writing-code.credit[0]": {
       "h": "2c014f8f8986",

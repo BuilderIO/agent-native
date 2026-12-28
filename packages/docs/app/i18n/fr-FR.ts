@@ -5197,6 +5197,7 @@ const frFR = {
     freeTier: "Offre gratuite",
     freeNonCommercial: "Gratuit pour un usage non commercial",
     freeAppHosted: "App gratuite, 10 Go hébergés gratuitement",
+    freeAppAi: "Appli gratuite, IA parfois payante",
     freeServerExtra: "Logiciel gratuit, serveur en supplément",
     includedWithMac: "Inclus avec le Mac",
     unavailable: "Indisponible",

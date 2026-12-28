@@ -112,7 +112,9 @@ export const cursor: OriginalGuide = {
         {
           label: "Zed",
           src: "/store-preview/guides/cursor/d-zed-main.webp",
-          alt: "A code file in Zed.",
+          width: 1280,
+          height: 800,
+          alt: "Zed with the trail-log project on the left and TypeScript code for hikes in index.ts",
         },
       ],
       credit: [

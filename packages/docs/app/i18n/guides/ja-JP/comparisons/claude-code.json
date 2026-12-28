@@ -141,8 +141,8 @@
       "t": "ターミナルに表示された OpenCode。追加された行は緑、削除された行は赤で示され、下にテストの成功結果が表示されている"
     },
     "alt:claude-code:app:opencode.slides[1].alt": {
-      "h": "fbe7a9680817",
-      "t": "OpenCode のデスクトップアプリ。左側に完了したダークモードの依頼、右側に新しいコードが表示されている"
+      "h": "a7b2ccdbaf15",
+      "t": "左側に 4 件のテスト合格を報告し、右側にキロメートルからマイルへの変更を表示する OpenCode"
     },
     "alt:claude-code:app:opencode.rev.intro": {
       "h": "549d370f0882",
@@ -337,8 +337,8 @@
       "t": "**可能な範囲でAGENTS.mdに指示をまとめ、** 元に戻すにはGitを使います。"
     },
     "alt:claude-code:compat.table.caption": {
-      "h": "b033697dac8b",
-      "t": "これらのツールは既存のフォルダを開きます。T3 Code は選択したエージェントを実行するため、4 つ目のエージェントとしては採点していません。"
+      "h": "f4b37b2328bc",
+      "t": "T3 Code ではパッケージの説明文を手動で編集しました。OpenCode と Codex CLI はスクリプトによる応答で空行を追加しました。10 件すべてのプロジェクトで各編集が保持されましたが、同じ作業を実行したのはエージェントのみでした。"
     },
     "alt:claude-code:compat.table.col[0]": {
       "h": "cd20ee42e310",
@@ -369,12 +369,12 @@
       "t": "Claude Code は引き続き CLAUDE.md を読み込みます"
     },
     "alt:claude-code:compat.table.row[1].c[1]": {
-      "h": "16f98a0b02c1",
-      "t": "別のコピーを作るには New worktree を選択します"
+      "h": "d53ed95b5a2b",
+      "t": "チャットからファイル変更を元に戻すには New worktree を選択します"
     },
     "alt:claude-code:compat.table.row[1].c[2]": {
-      "h": "4781e33de573",
-      "t": "同じフォルダを開いて Claude Code を選択します。スキルを表示するには $ を入力します。Settings → Tools の Found in your agents で MCP サーバーを確認してください。"
+      "h": "1d1677e183cd",
+      "t": "新しい Claude Code スレッドでは、インポートなしで既存の Claude スキルと MCP ツールを使用できました。Codex ともツールを共有するには、Settings → Tools から追加します。"
     },
     "alt:claude-code:cred[0].text": {
       "h": "033f7d52de60",

@@ -313,7 +313,7 @@ function Mods() {
             />
           }
         />
-        <div className="px-[var(--spacing-10)] pb-[var(--spacing-10)] max-md:px-[var(--spacing-6)]">
+        <div className="home-mod-rows">
           <ModRows
             list={everydayMods.filter(isReleasedMod).slice(0, 12)}
             scroll

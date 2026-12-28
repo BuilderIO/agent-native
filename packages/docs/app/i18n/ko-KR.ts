@@ -5035,6 +5035,7 @@ const koKR = {
     freeTier: "무료 요금제",
     freeNonCommercial: "비상업적 용도는 무료",
     freeAppHosted: "무료 앱, 10 GB 호스팅 무료",
+    freeAppAi: "앱 무료, AI는 유료일 수 있음",
     freeServerExtra: "소프트웨어 무료, 서버 비용 별도",
     includedWithMac: "Mac에 포함",
     unavailable: "이용할 수 없음",

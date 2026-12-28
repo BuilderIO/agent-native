@@ -3,24 +3,32 @@
  * hashed script files that no longer exist. This copies the files that recent
  * publishes served into the directory about to be uploaded.
  *
+ * The files come from the previous publish's cache. The live site only fills
+ * gaps: asking it for thousands of files trips its rate limit, which then
+ * refuses the checks that follow the upload.
+ *
  * `published-assets.json` on the live site records when each file was last part
  * of a build. It never fails the publish: without the history, an old tab falls
  * back to the client's reload recovery.
  */
 import {
+  copyFileSync,
   mkdirSync,
   readdirSync,
+  rmSync,
   statSync,
   writeFileSync,
   existsSync,
+  readFileSync,
 } from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 
 export const HISTORY_FILE = "published-assets.json";
-const KEEP_MS = 3 * 24 * 60 * 60 * 1000;
-const MAX_KEPT_BYTES = 750 * 1024 * 1024;
-const CONCURRENCY = 16;
+const KEEP_MS = 24 * 60 * 60 * 1000;
+const MAX_KEPT_BYTES = 300 * 1024 * 1024;
+const MAX_DOWNLOADS = 1500;
+const CONCURRENCY = 8;
 
 export type AssetHistory = Record<string, number>;
 
@@ -63,14 +71,23 @@ async function readHistory(origin: string, now: number): Promise<AssetHistory> {
 export async function keepPreviousAssets(options: {
   publishDirectory: string;
   origin: string;
+  cacheDirectory?: string;
   now?: number;
   maxBytes?: number;
-}): Promise<{ kept: number; bytes: number; missing: number }> {
+  maxDownloads?: number;
+}): Promise<{
+  kept: number;
+  bytes: number;
+  missing: number;
+  downloaded: number;
+}> {
   const {
     publishDirectory,
     origin,
+    cacheDirectory,
     now = Date.now(),
     maxBytes = MAX_KEPT_BYTES,
+    maxDownloads = MAX_DOWNLOADS,
   } = options;
   const current = listAssets(publishDirectory);
   const files: AssetHistory = Object.fromEntries(
@@ -97,18 +114,31 @@ export async function keepPreviousAssets(options: {
   let kept = 0;
   let bytes = 0;
   let missing = 0;
+  let downloaded = 0;
+  let limited = false;
+
+  async function read(file: string): Promise<Buffer | undefined> {
+    const cached = cacheDirectory && path.join(cacheDirectory, file);
+    if (cached && existsSync(cached)) return readFileSync(cached);
+    if (limited || downloaded >= maxDownloads) return;
+    downloaded += 1;
+    const response = await get(`${origin}/${file}`);
+    if (response.status === 429) limited = true;
+    const type = response.headers.get("content-type") ?? "";
+    if (!response.ok || type.startsWith("text/html")) return;
+    return Buffer.from(await response.arrayBuffer());
+  }
+
   async function worker() {
     for (let next = queue.shift(); next; next = queue.shift()) {
       const [file, at] = next;
       if (bytes >= maxBytes) return;
       try {
-        const response = await get(`${origin}/${file}`);
-        const type = response.headers.get("content-type") ?? "";
-        if (!response.ok || type.startsWith("text/html")) {
+        const body = await read(file);
+        if (!body) {
           missing += 1;
           continue;
         }
-        const body = Buffer.from(await response.arrayBuffer());
         const target = path.join(publishDirectory, file);
         mkdirSync(path.dirname(target), { recursive: true });
         writeFileSync(target, body);
@@ -126,7 +156,15 @@ export async function keepPreviousAssets(options: {
     path.join(publishDirectory, HISTORY_FILE),
     JSON.stringify({ files }),
   );
-  return { kept, bytes, missing };
+  if (cacheDirectory) {
+    rmSync(cacheDirectory, { recursive: true, force: true });
+    for (const file of Object.keys(files)) {
+      const target = path.join(cacheDirectory, file);
+      mkdirSync(path.dirname(target), { recursive: true });
+      copyFileSync(path.join(publishDirectory, file), target);
+    }
+  }
+  return { kept, bytes, missing, downloaded };
 }
 
 if (
@@ -139,11 +177,12 @@ if (
       throw new Error(`${name} is required`);
     return value;
   };
-  const { kept, bytes, missing } = await keepPreviousAssets({
+  const { kept, bytes, missing, downloaded } = await keepPreviousAssets({
     publishDirectory: option("--publish"),
     origin: option("--origin").replace(/\/$/, ""),
+    cacheDirectory: option("--cache"),
   });
   console.log(
-    `Kept ${kept} files (${Math.round(bytes / 1024 / 1024)} MB) from earlier publishes; ${missing} were unavailable.`,
+    `Kept ${kept} files (${Math.round(bytes / 1024 / 1024)} MB) from earlier publishes, ${downloaded} requested from the live site; ${missing} were unavailable.`,
   );
 }
