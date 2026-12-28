@@ -20,7 +20,6 @@ import { alternatives } from "./store-alternatives-data";
 import { StoreBenchmarkMethodology } from "./store-benchmark-methodology";
 import { Ranking } from "./store-benchmark-ranking";
 import { StoreBenchmarks } from "./store-benchmarks";
-import { countedReports } from "./store-community-data";
 import { storeApps } from "./store-content";
 import { development } from "./store-development";
 import { guideScore } from "./store-file-results";
@@ -317,7 +316,7 @@ it("opens the reason for MAZANOKE’s speed grade from its letter", () => {
   const reason =
     "MAZANOKE finished all three jobs fastest and produced the largest compressed JPEGs.";
   expect(row?.textContent).toContain(reason);
-  expect(row?.nextElementSibling?.textContent).toContain(reason);
+  expect(row?.querySelector("details")).toBeNull();
 });
 
 it("labels separate opening grades outside Overall", () => {
@@ -411,35 +410,22 @@ it("ranks the apps whose scores were on hold", () => {
   );
 });
 
-it("shows speed, feedback and report counts on narrow screens, with the reason for a missing grade", () => {
+it("links each app in a single row and keeps grade explanations in the desktop columns", () => {
   const rows = benchmarkRows().map(guideScore);
-  const view = show(
-    <Ranking rows={rows} notes={[]}>
-      {null}
-    </Ranking>,
-  );
+  const view = show(<StoreBenchmarks rows={benchmarkRows()} />);
+  const table = view.getByRole("table");
+  expect(table.querySelector("details")).toBeNull();
+  expect(view.queryByText(/Our pick for editing/)).toBeNull();
   const below = (name: string) =>
-    view
+    within(table)
       .getByRole("rowheader", {
-        // oracle-change: This app can be below the ones the table shows first.
         hidden: true,
         name: (label) => label.startsWith(name + " Compared with"),
       })
-      .closest("tr")
-      ?.nextElementSibling?.querySelector("details");
-  const zed = rows.find(({ app }) => app === "Zed");
-  const line = below("Zed")?.querySelector("summary")?.textContent;
-  expect(line).toContain("Performance " + letterGrade(zed?.performance ?? 0));
-  expect(line).toContain(zed?.reports + " reports");
-  // oracle-change: With NoteCraft and MaterialCraft graded, a guide may have no such app.
-  for (const few of rows.filter(
-    ({ feedback, reports }) => feedback === null && reports > 1,
-  )) {
-    const details = below(few.app)?.textContent;
-    expect(details).toContain("Too few reports");
-    expect(details).toContain(countedReports(few.reports));
-  }
-
+      .closest("tr");
+  expect(below("Zed")?.querySelector("th a")?.getAttribute("href")).toBe(
+    "/apps/reviews/zed/",
+  );
   // A written reason shows for every other missing grade too.
   let explained = 0;
   const { ranked } = rankApps(rows, defaults);
@@ -498,8 +484,8 @@ it("shows a written Not graded file status beside the score", () => {
   expect(file("MuseScore Studio")).toBe("Not tested");
   for (const { rank, score } of ranking(view)) {
     expect(rank).toMatch(/^\d+$/);
-    // oracle-change: An unfinished score is a button that names its app first.
-    expect(score).toMatch(/(^| Score )[A-D][\d.]+$/);
+
+    expect(score).toMatch(/^[A-D][\d.]+$/);
   }
 });
 
@@ -534,7 +520,7 @@ function ranking(view: ReturnType<typeof show>) {
       // oracle-change: The table shows 20 apps first and keeps the others hidden.
       .getAllByRole("row", { hidden: true })
       .slice(1)
-      // oracle-change: Below each app, narrow screens get a second row with the grades that have no column.
+      // Ignore the section heading for apps still being tested.
       .filter((row) => row.querySelector("th a"))
       .map((row) => {
         const cells = within(row).getAllByRole("cell", { hidden: true });
@@ -547,12 +533,7 @@ function ranking(view: ReturnType<typeof show>) {
             rank.querySelector("span span")?.textContent ?? rank.textContent,
           place: rank.querySelector("span span + span")?.textContent,
           app: row.querySelector("th a img + span > span")?.textContent ?? "",
-          score:
-            // oracle-change: Below the score is how much of the app we tested. An unfinished score’s link names the app first.
-            (
-              score.querySelector("a")?.textContent ??
-              score.firstElementChild?.textContent
-            )?.replace(/^.* Score /, ""),
+          score: score.firstElementChild?.textContent,
           // oracle-change: The screen reader label starts with a separator after the score.
           tested: score.lastElementChild?.textContent.trim(),
         };
@@ -672,50 +653,24 @@ it("keeps the filters in the address, and goes back through them", () => {
     );
   fireEvent.click(address());
   expect(address().textContent).toBe("Address?ref=mail&category=creative");
-  fireEvent.click(view.getByRole("switch", { name: "At least 80% tested" }));
-  expect(address().textContent).toBe(
-    "Address?ref=mail&category=creative&tested=80",
-  );
-  fireEvent.click(address());
   fireEvent.click(address());
   expect(ranking(view)).toEqual(all);
 });
 
-it("opens a filtered address, and offers a way out when nothing matches", () => {
+it("keeps category filters and ignores the retired coverage filter", () => {
   const view = showAt("/oss-benchmarks/?category=editors&tested=80");
-  expect(
-    view
-      .getByRole("switch", { name: "At least 80% tested" })
-      .getAttribute("aria-checked"),
-  ).toBe("true");
+  expect(view.queryByRole("switch")).toBeNull();
   expect(ranking(view).map(({ app }) => app)).toEqual(
     expect.arrayContaining(["OpenCode", "Zed"]),
   );
-  for (const { tested } of ranking(view))
-    expect(parseInt(tested ?? "")).toBeGreaterThanOrEqual(80);
+  const legacy = ranking(view);
+  cleanup();
+  expect(ranking(showAt("/oss-benchmarks/?category=editors"))).toEqual(legacy);
   cleanup();
   // An original from another category doesn’t filter anything.
   const other = showAt("/oss-benchmarks/?category=office&original=photoshop");
   expect(ranking(other).map(({ app }) => app)).toContain("GridCraft");
   cleanup();
-  // oracle-change: Leave the OneNote alternatives below 80% even as new tests arrive.
-  const none = showAt(
-    "/oss-benchmarks/?category=office&original=onenote&tested=80",
-    benchmarkRows().map((row) =>
-      row.slug === "onenote"
-        ? { ...row, feedback: null, performance: null }
-        : row,
-    ),
-  );
-  expect(none.getByRole("status").textContent).toBe(
-    "No apps match these filters.",
-  );
-  expect(none.queryByRole("table")).toBeNull();
-  fireEvent.click(none.getByRole("button", { name: "Clear filters" }));
-  expect(ranking(none).length).toBeGreaterThan(12);
-  expect(none.getByRole("button", { name: /^Address/ }).textContent).toBe(
-    "Address",
-  );
 });
 
 it("says how much of each app is tested, without touching its score", () => {
@@ -774,14 +729,8 @@ it("ranks every open source app once, with unfinished scores marked", () => {
     expect(row.score).not.toContain("so far");
     const tr = header?.closest("tr");
     if (!tr) throw new Error("Missing score row for " + app);
-    const link = within(tr).getByRole("link", {
-      // oracle-change: This app can be below the ones the table shows first.
-      hidden: true,
-      name: (name) => name.startsWith(app + " Score"),
-    });
-    const panel = document.getElementById(
-      link.getAttribute("aria-controls") ?? "",
-    );
+    const panel = tr.cells.item(2);
+    expect(panel?.querySelector("a, button")).toBeNull();
     // oracle-change: Our own apps waiting only for reviews say how Overall works instead.
     const expected = onlyWaitsForReviews(app, waiting)
       ? ["weighted average"]
