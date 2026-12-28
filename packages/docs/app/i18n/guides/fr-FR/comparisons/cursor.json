@@ -193,8 +193,8 @@
       "t": "Quelle aide l'IA obtenez-vous dans VS Code (OSS) ?"
     },
     "alt:cursor:app:code-server.rev.qa[0].a": {
-      "h": "860cf7acbff5",
-      "t": "**GitHub Copilot est intégré et nécessite une connexion GitHub.** Nous avons accédé à l'écran de connexion mais n'avons pas testé les suggestions ni le mode agent après la connexion. L'extension gratuite Twinny propose également des suggestions avec une clé Mistral, DeepSeek ou OpenRouter. Ces fournisseurs peuvent facturer l'utilisation."
+      "h": "381efa891034",
+      "t": "**GitHub Copilot est intégré et nécessite une connexion GitHub.** Nous avons accédé à la connexion GitHub mais n'avons pas pu vérifier les suggestions ni le mode agent. L'extension gratuite Twinny propose également des suggestions avec une clé Mistral, DeepSeek ou OpenRouter. Ces fournisseurs peuvent facturer l'utilisation."
     },
     "alt:cursor:app:code-server.rev.qa[0].sources[0]": {
       "h": "8dffc492e80f",

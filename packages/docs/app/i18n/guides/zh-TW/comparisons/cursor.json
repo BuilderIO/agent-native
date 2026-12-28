@@ -193,8 +193,8 @@
       "t": "在 VS Code (OSS) 中，你能得到什麼 AI 協助？"
     },
     "alt:cursor:app:code-server.rev.qa[0].a": {
-      "h": "860cf7acbff5",
-      "t": "**內建 GitHub Copilot，且需要登入 GitHub。** 我們進入了登入畫面，但未在登入後測試建議或代理模式。免費的 Twinny 擴充功能也能透過 Mistral、DeepSeek 或 OpenRouter 金鑰提供建議。這些供應商可能會收取使用費用。"
+      "h": "381efa891034",
+      "t": "**內建 GitHub Copilot，且需要登入 GitHub。** 我們進入了 GitHub 登入畫面，但無法驗證程式碼建議或代理模式。免費的 Twinny 擴充功能也能透過 Mistral、DeepSeek 或 OpenRouter 金鑰提供建議。這些供應商可能會收取使用費用。"
     },
     "alt:cursor:app:code-server.rev.qa[0].sources[0]": {
       "h": "8dffc492e80f",
