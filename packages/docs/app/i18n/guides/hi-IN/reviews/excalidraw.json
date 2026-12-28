@@ -571,6 +571,10 @@
     "rev:excalidraw:story:arrows-stay-attached.clip.alt": {
       "h": "7b1af0df49ff",
       "t": "Draft, Review और Publish बॉक्स वाला Excalidraw कैनवास जहाँ Review बॉक्स को नीचे खींचने से दोनों बाउंड एरो फैलते हैं और उससे जुड़े रहते हैं, फिर Undo Review और दोनों एरो को उनकी शुरुआती जगह पर वापस लाता है"
+    },
+    "rev:excalidraw:story:many-drawings.clip.alt": {
+      "h": "ef890eae25c7",
+      "t": "Draft, Review और Publish आरेख के साथ Excalidraw वेब ऐप जहाँ Save to डायलॉग Save to disk, Shareable link और Excalidraw+ विकल्प दिखाते हुए खुलता है, फिर Escape डायलॉग बंद करके आरेख पर वापस आता है"
     }
   }
 }

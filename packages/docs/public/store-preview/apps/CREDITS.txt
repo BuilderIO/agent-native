@@ -3542,3 +3542,7 @@ guides/drawdb/drawdb-empty-default.webp
 guides/stackedit/stackedit-sync-in-stackedit.mp4
 guides/stackedit/stackedit-sync-in-stackedit.webp
   StackEdit web editor, signed out, with a fictional Autumn trip notes Markdown note; the Synchronize panel lists account links and none is connected.
+
+guides/excalidraw/excalidraw-many-drawings.mp4
+guides/excalidraw/excalidraw-many-drawings.webp
+  Excalidraw web app with a synthetic Draft, Review and Publish diagram; the Save to dialog shows disk, link and Excalidraw+ options. Captured frame by frame and sped up.
