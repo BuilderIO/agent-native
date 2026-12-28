@@ -11,7 +11,7 @@ index 1fd094b..052f8cb 100644
  
      /// Draws the app.
 diff --git a/crates/ui-egui/src/app/command_board.rs b/crates/ui-egui/src/app/command_board.rs
-index 49026db..b6f889c 100644
+index 49026db..f989913 100644
 --- a/crates/ui-egui/src/app/command_board.rs
 +++ b/crates/ui-egui/src/app/command_board.rs
 @@ -389,6 +389,7 @@ impl WordApp {
@@ -76,7 +76,7 @@ index 49026db..b6f889c 100644
 +        let mut output = FrameOutput::default();
 +        output.fired.push(Fired::new(CommandRef::new("edit.pasteText"), FireSource::Menu, FirePhase::Press, 0.0));
 +        app.run_fired(&ctx, &output);
-+        assert!(app.status_message().is_some_and(|s| s.text.contains("Cmd+V")), "the menu's paste says what to press");
++        assert!(app.status_message().is_some_and(|s| s.text.as_str().contains("Cmd+V")), "the menu's paste says what to press");
 +
 +        let mut content = craft::ui::runtime::commands::ClipContent::default();
 +        content.text = Some("pasted".into());
@@ -182,7 +182,7 @@ index f87e7fe..05f392b 100644
              assert_eq!(app.session.doc.plain_text(wordcraft_doc::StoryRef::Body), "Kilns fire clay", "{cmd:?}: the text is untouched");
          }
 diff --git a/crates/ui-egui/src/keys/tests.rs b/crates/ui-egui/src/keys/tests.rs
-index ea8fb6c..d5ed791 100644
+index ea8fb6c..6956fcb 100644
 --- a/crates/ui-egui/src/keys/tests.rs
 +++ b/crates/ui-egui/src/keys/tests.rs
 @@ -1545,3 +1545,108 @@ fn shift_enter_breaks_the_line_and_enter_starts_a_paragraph() {
@@ -291,7 +291,7 @@ index ea8fb6c..d5ed791 100644
 +    app.read_paste_event(&[egui::Event::Paste("é".repeat(INPUT_TEXT_LIMIT))]);
 +    assert!(app.status_message().is_none());
 +    app.read_paste_event(&[egui::Event::Paste("é".repeat(INPUT_TEXT_LIMIT + 1))]);
-+    assert!(app.status_message().is_some_and(|s| s.text.contains("1,048,576")));
++    assert!(app.status_message().is_some_and(|s| s.text.as_str().contains("1,048,576")));
 +    assert_eq!(app.canvas.paste_event_text.as_ref().map(|t| t.chars().count()), Some(INPUT_TEXT_LIMIT));
 +}
 diff --git a/crates/ui-egui/src/ribbon/home.rs b/crates/ui-egui/src/ribbon/home.rs
