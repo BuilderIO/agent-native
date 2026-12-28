@@ -883,6 +883,10 @@
     "hl:zed[5].source": {
       "h": "dd17cd69c905",
       "t": "Hacker News, 2026"
+    },
+    "rev:zed:story:changes.clip.alt": {
+      "h": "085932ece36e",
+      "t": "L’éditeur Zed avec un fichier schedule.ts fictif où modifier rounds de 6 à 8 et enregistrer illumine la gouttière git, ouvrir git diff affiche Uncommitted Changes côte à côte, puis annuler et enregistrer restaure rounds 6"
     }
   }
 }

@@ -3558,3 +3558,7 @@ guides/code-server/code-server-open-files.webp
 guides/opencode/opencode-model-picker.mp4
 guides/opencode/opencode-model-picker.webp
   OpenCode 2.6.7 Linux terminal edition in a fictional notes workspace; the model picker lists the signed-out catalogue and no model is chosen.
+
+guides/zed/zed-changes.mp4
+guides/zed/zed-changes.webp
+  Zed for Mac with a fictional workshop schedule.ts file; git diff shows uncommitted rounds 6 versus 8 side by side. Captured frame by frame and sped up.

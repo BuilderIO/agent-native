@@ -883,6 +883,10 @@
     "hl:zed[5].source": {
       "h": "dd17cd69c905",
       "t": "Hacker News, 2026"
+    },
+    "rev:zed:story:changes.clip.alt": {
+      "h": "085932ece36e",
+      "t": "Der Zed-Editor mit einer fiktiven schedule.ts-Datei, bei dem das Ändern von rounds von 6 auf 8 und Speichern den Git-Rand aufleuchten lässt, git diff Uncommitted Changes nebeneinander zeigt und Undo und Speichern dann rounds 6 wiederherstellen"
     }
   }
 }
