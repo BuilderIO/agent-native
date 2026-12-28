@@ -25,8 +25,8 @@
       "t": "**Die alltäglichen Aufgaben rund um Podcasts, Voice-over und Interviews bleiben gleich.** Sie nehmen eine Stimme auf, reduzieren gleichmäßige Hintergrundgeräusche, senken die Musik direkt im Clip unter der Erzählstimme ab und exportieren eine MP3.\n\nDie größte Änderung: Es gibt kein Mixer-Fenster. Version 4 hat außerdem ein neues Aussehen, und eine Person konnte sich nicht an die Farben der Wellenformen gewöhnen."
     },
     "rev:audacity:result": {
-      "h": "98a7d24480ca",
-      "t": "**Sie können einen einzelnen Ton im Spektrogramm erkennen und auswählen**, in beiden Apps. Audacity hat auch ein Werkzeug, um ihn zu löschen. Das haben wir nicht ausprobiert, und ein Geräusch auf derselben Tonhöhe wie die Stimme kann ein Wort weiterhin stören."
+      "h": "39be32df3b44",
+      "t": "**Sie können einen Störton im Spektrogramm erkennen und markieren**, in beiden Apps. In Audacity entfernten wir einen hohen Piepton über Sprache, ohne die Aufnahme zu verkürzen. Ein Piepton auf derselben Tonhöhe wie die Stimme lässt sich schwerer trennen."
     },
     "rev:audacity:snag": {
       "h": "b436585880d7",
@@ -109,8 +109,8 @@
       "t": "KI-Modelle bewerteten Bilder der Wellenformen, nicht den Ton, und niemand hörte sich die Dateien an. Eine Datei bestand mit zwei von drei Stimmen. Das leise Rauschen, das Audacity hinzufügte, trat bei Kopien, die auf dieselbe Weise in SoundCraft bearbeitet wurden, nicht auf."
     },
     "rev:audacity:method[5][0]": {
-      "h": "2bd18b8e6589",
-      "t": "Die Bilder zu Rauschunterdrückung, Piep und Signalton zeigen Audacity 4.0.2 für Mac. Der Satz, den wir piepten, wurde von einer Computerstimme gelesen."
+      "h": "f01c24829335",
+      "t": "Die Bilder zu Rauschreduzierung, Bleep und Piepton zeigen Audacity 4.0.2 für Mac. Der Satz, den wir überpiept haben, wurde von einer Computerstimme vorgelesen. In einem separaten Test markierten wir einen 4.000-Hz-Ton über synthetischer Sprache von 1,82 bis 4,08 Sekunden. Zwischen 2,2 und 3,8 Sekunden fiel der Pegel zwischen 3.900 und 4.100 Hz um 125 dB. Der Pegel zwischen 150 und 2.500 Hz änderte sich um weniger als 0,001 dB. Beide Dateien hatten 396.042 Samples. Nach Gehör haben wir den Klang nicht bewertet."
     },
     "rev:audacity:cred[0].text": {
       "h": "cba01306d651",
@@ -245,8 +245,8 @@
       "t": "Spectral Delete tool"
     },
     "rev:audacity:story:beep.b[2].t[2]": {
-      "h": "d73e29d3f32e",
-      "t": " nimmt den Ton heraus. Wir haben diesen Schritt nicht ausprobiert. Wenn ein Signalton einen Teil eines Wortes bei gleicher Tonhöhe abdeckt, kann ein Teil des Wortes ebenfalls verloren gehen."
+      "h": "0f4ae25b50e5",
+      "t": " zielt auf die von Ihnen gewählten Frequenzen. In Audacity 4.0.2 für Mac markierten wir einen hohen Piepton im Spektrogramm und wählten Edit > Delete (Leave gap). Der Piepton fiel stark ab, während sich die tieferen Sprachfrequenzen kaum änderten. Wenn ein Piepton einen Teil eines Wortes auf derselben Tonhöhe überdeckt, geht möglicherweise auch ein Teil des Wortes verloren."
     },
     "rev:audacity:story:sibilance.heading": {
       "h": "168d5913a953",
@@ -345,8 +345,8 @@
       "t": "Beide lernen das Rauschen aus einer ruhigen Stelle und entfernen es dann aus dem restlichen Audio."
     },
     "rev:audacity:note:spectral-selection": {
-      "h": "e077ecc753dc",
-      "t": "Beide Apps lassen Sie einen Signalton nach Zeit und Frequenz auswählen; wir haben das Entfernen nicht ausprobiert."
+      "h": "c5ff12962863",
+      "t": "Beide Apps lassen Sie einen Piepton nach Zeit und Frequenz markieren. Wir haben ihn in Audacity abgesenkt und das Entfernen in Audition nicht getestet."
     },
     "rev:audacity:note:multitrack": {
       "h": "46915439c07f",

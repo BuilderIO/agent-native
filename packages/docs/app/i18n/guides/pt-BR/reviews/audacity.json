@@ -25,8 +25,8 @@
       "t": "**As tarefas do dia a dia com podcasts, locuções e entrevistas continuam funcionando.** Você grava a voz, reduz ruídos constantes, abaixa a música de fundo sob a narração direto no clipe e exporta um MP3.\n\nA maior mudança é que não há uma janela de mixagem. A versão 4 também tem um visual novo, e uma pessoa não conseguiu se acostumar com as cores das formas de onda."
     },
     "rev:audacity:result": {
-      "h": "98a7d24480ca",
-      "t": "**Você pode identificar e selecionar um tom estranho no espectrograma** em qualquer um dos aplicativos. O Audacity também tem uma ferramenta para removê-lo, que não testamos, e um ruído na mesma frequência da voz ainda pode prejudicar uma palavra."
+      "h": "39be32df3b44",
+      "t": "**Você pode localizar um tom indesejado no espectrograma e selecioná-lo**, em qualquer um dos dois apps. No Audacity, cortamos um bipe agudo sobre a fala sem encurtar a gravação. Um bipe na mesma altura da voz é mais difícil de separar."
     },
     "rev:audacity:snag": {
       "h": "b436585880d7",
@@ -109,8 +109,8 @@
       "t": "Modelos de IA avaliaram imagens das formas de onda, não o som, e ninguém ouviu os arquivos. Um arquivo foi aprovado com dois de três votos. O ruído fraco adicionado pelo Audacity não apareceu nas cópias editadas da mesma maneira no SoundCraft."
     },
     "rev:audacity:method[5][0]": {
-      "h": "2bd18b8e6589",
-      "t": "As imagens de redução de ruído, bleep e beep mostram o Audacity 4.0.2 para Mac. A frase que censuramos com bleep foi lida por uma voz de computador."
+      "h": "f01c24829335",
+      "t": "As imagens de redução de ruído, censura e bipe mostram o Audacity 4.0.2 para Mac. A frase que censuramos foi lida por uma voz de computador. Em um teste separado, selecionamos um tom de 4.000 Hz sobre fala sintética de 1,82 a 4,08 segundos. Entre 2,2 e 3,8 segundos, o nível de 3.900 a 4.100 Hz caiu 125 dB. O nível de 150 a 2.500 Hz mudou menos de 0,001 dB. Os dois arquivos tinham 396.042 amostras. Não avaliamos o som de ouvido."
     },
     "rev:audacity:cred[0].text": {
       "h": "cba01306d651",
@@ -245,8 +245,8 @@
       "t": "Spectral Delete"
     },
     "rev:audacity:story:beep.b[2].t[2]": {
-      "h": "d73e29d3f32e",
-      "t": " tira o som. Não experimentamos essa etapa. Se um beep cobre parte de uma palavra na mesma altura, você pode perder parte da palavra também."
+      "h": "0f4ae25b50e5",
+      "t": " atua nas frequências que você seleciona. No Audacity 4.0.2 para Mac, selecionamos um bipe agudo no espectrograma e escolhemos Edit > Delete (Leave gap). O bipe caiu drasticamente enquanto as frequências mais graves da fala quase não mudaram. Se um bipe cobrir parte de uma palavra na mesma altura, você pode perder parte da palavra também."
     },
     "rev:audacity:story:sibilance.heading": {
       "h": "168d5913a953",
@@ -345,8 +345,8 @@
       "t": "Os dois aprendem o ruído a partir de um momento silencioso e depois o removem do restante."
     },
     "rev:audacity:note:spectral-selection": {
-      "h": "e077ecc753dc",
-      "t": "Os dois apps permitem selecionar um bipe por tempo e frequência; não tentamos removê-lo."
+      "h": "c5ff12962863",
+      "t": "Os dois apps permitem selecionar um bipe por tempo e frequência. Nós o reduzimos no Audacity e não testamos a remoção no Audition."
     },
     "rev:audacity:note:multitrack": {
       "h": "46915439c07f",

@@ -501,8 +501,8 @@
       "t": "يفتح SoundCraft ملفات MP3 لكنه لا يستطيع حفظها. صدّر ملف WAV وحوّله إلى MP3 في Audacity."
     },
     "cmp:audition:row:spectral-selection.note": {
-      "h": "a4e7c9d81353",
-      "t": "يتيح كل من Audition وAudacity تحديد صفير بالوقت والتردد، رغم أننا لم نجرب إزالته. ويحدد SoundCraft مقطعًا زمنيًا عبر المسارات."
+      "h": "42180c756f60",
+      "t": "يتيح لك كل من Audition وAudacity تحديد صفارة حسب الوقت والتردد. خفّضنا صفارة فوق الكلام في Audacity. لم نختبر الإزالة في Audition. ويحدد SoundCraft امتدادًا زمنيًا عبر المسارات."
     },
     "cmp:audition:row:sibilance.note": {
       "h": "12feab4ab49a",

@@ -501,8 +501,8 @@
       "t": "O SoundCraft abre um MP3, mas não consegue salvar nesse formato. Exporte como WAV e converta para MP3 no Audacity."
     },
     "cmp:audition:row:spectral-selection.note": {
-      "h": "a4e7c9d81353",
-      "t": "Audition e Audacity permitem selecionar um bipe por tempo e frequência, embora não tenhamos tentado removê-lo. O SoundCraft seleciona um trecho de tempo entre trilhas."
+      "h": "42180c756f60",
+      "t": "Tanto o Audition quanto o Audacity permitem selecionar um bipe por tempo e frequência. Reduzimos um bipe sobre a fala no Audacity. Não testamos a remoção no Audition. O SoundCraft seleciona um trecho de tempo entre faixas."
     },
     "cmp:audition:row:sibilance.note": {
       "h": "12feab4ab49a",

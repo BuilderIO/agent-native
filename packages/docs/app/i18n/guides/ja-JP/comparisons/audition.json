@@ -501,8 +501,8 @@
       "t": "SoundCraftではMP3を開けますが、保存はできません。WAVで書き出し、AudacityでMP3に変換してください。"
     },
     "cmp:audition:row:spectral-selection.note": {
-      "h": "a4e7c9d81353",
-      "t": "Audition と Audacity はどちらも時間と周波数でビープ音を選択できますが、当社はまだ除去を試していません。SoundCraft はトラックを横断して時間範囲を選択します。"
+      "h": "42180c756f60",
+      "t": "Audition と Audacity のどちらも時間と周波数でビープ音を選択できます。Audacity では話し声に重なったビープ音を低減しました。Audition での除去はテストしていません。SoundCraft はトラックをまたいで時間範囲を選択します。"
     },
     "cmp:audition:row:sibilance.note": {
       "h": "12feab4ab49a",
