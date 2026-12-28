@@ -164,6 +164,8 @@ const ptBR = {
       "O T3 Code adiciona um teste ao projeto trail-log, executa os testes e mostra que os quatro passaram.",
     figcraftPromoAlt:
       "No FigCraft, a foto do farol se expande pelo layout Pacific Light e depois seus cantos são arredondados.",
+    hyperframesPromoAlt:
+      "Percorrendo o projeto inicial “My first video” no HyperFrames com a linha do tempo visível.",
     opencodePromoAlt:
       "OpenCode com um pequeno projeto fictício, trail-log, aberto. Digitar @src na caixa de mensagem lista a pasta src e seus arquivos TypeScript e CSS, a lista rola e depois a caixa é limpa.",
     clipsChaptersAlt:

@@ -164,6 +164,8 @@ const enUS = {
       "T3 Code adds a test to the trail-log project, runs the tests and shows all four passing.",
     figcraftPromoAlt:
       "In FigCraft, the lighthouse photo expands across the Pacific Light layout, then its corners are rounded.",
+    hyperframesPromoAlt:
+      "Scrubbing through the “My first video” starter project in HyperFrames with the timeline visible.",
     opencodePromoAlt:
       "OpenCode with a small invented project, trail-log, open. Typing @src in the message box lists the src folder and its TypeScript and CSS files, the list scrolls, then the box is cleared.",
     clipsChaptersAlt:

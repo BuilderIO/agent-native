@@ -139,6 +139,8 @@ const hiIN = {
       "T3 Code, trail-log प्रोजेक्ट में एक टेस्ट जोड़ता है, सभी टेस्ट चलाता है और दिखाता है कि चारों पास हो गए हैं।",
     figcraftPromoAlt:
       "FigCraft में लाइटहाउस फ़ोटो Pacific Light लेआउट में फैलती है और फिर उसके कोने गोल किए जाते हैं।",
+    hyperframesPromoAlt:
+      "टाइमलाइन दिखाई देते हुए HyperFrames में “My first video” स्टार्टर प्रोजेक्ट के माध्यम से स्क्रब करना।",
     opencodePromoAlt:
       "एक छोटे काल्पनिक प्रोजेक्ट trail-log के साथ खुला OpenCode। संदेश बॉक्स में @src टाइप करने पर src फ़ोल्डर और उसकी TypeScript व CSS फ़ाइलें सूचीबद्ध होती हैं, सूची स्क्रॉल होती है और फिर बॉक्स साफ़ हो जाता है।",
     clipsChaptersAlt:

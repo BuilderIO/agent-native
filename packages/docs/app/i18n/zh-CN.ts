@@ -126,6 +126,8 @@ const zhCN = {
       "T3 Code 为 trail-log 项目添加一项测试，运行测试后显示四项全部通过。",
     figcraftPromoAlt:
       "在 FigCraft 中，灯塔照片扩展到整个 Pacific Light 布局，随后其边角被设为圆角。",
+    hyperframesPromoAlt:
+      "在时间线可见的情况下，拖动浏览 HyperFrames 中的“My first video”入门项目。",
     opencodePromoAlt:
       "打开了一个虚构小项目 trail-log 的 OpenCode。在消息框中输入 @src 会列出 src 文件夹及其 TypeScript 和 CSS 文件，列表滚动后输入框被清空。",
     clipsChaptersAlt:

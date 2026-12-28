@@ -124,6 +124,8 @@ const messages = {
       "T3 Code 為 trail-log 專案新增一項測試，執行測試後顯示四項全部通過。",
     figcraftPromoAlt:
       "在 FigCraft 中，燈塔照片延展至整個 Pacific Light 版面配置，接著將其角落改為圓角。",
+    hyperframesPromoAlt:
+      "在時間軸可見的情況下，拖曳瀏覽 HyperFrames 中的「My first video」入門專案。",
     opencodePromoAlt:
       "開啟了虛構小專案 trail-log 的 OpenCode。在訊息框中輸入 @src 會列出 src 資料夾及其 TypeScript 與 CSS 檔案，清單捲動後輸入框隨即清空。",
     clipsChaptersAlt:

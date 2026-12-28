@@ -146,6 +146,8 @@ const arSA = {
       "يضيف T3 Code اختبارًا إلى مشروع trail-log، ثم يشغّل الاختبارات ويعرض نجاح الاختبارات الأربعة.",
     figcraftPromoAlt:
       "في FigCraft، تتسع صورة المنارة عبر تخطيط Pacific Light ثم تُستدار زواياها.",
+    hyperframesPromoAlt:
+      "التنقل عبر مشروع البداية «My first video» في HyperFrames مع إظهار الخط الزمني.",
     opencodePromoAlt:
       "OpenCode مع مشروع تجريبي صغير مفتوح باسم trail-log. كتابة @src في مربع الرسائل تعرض مجلد src وملفات TypeScript وCSS الخاصة به، ثم يتم تمرير القائمة ومسح المربع.",
     clipsChaptersAlt:

@@ -210,6 +210,8 @@ function promoAlt(poster: string, t: ReturnType<typeof useT>) {
       return t("store.figcraftPromoAlt");
     case "/store-preview/apps/t3-clip.webp":
       return t("store.t3PromoAlt");
+    case "/store-preview/apps/hyperframes-clip.webp":
+      return t("store.hyperframesPromoAlt");
     case "/store-preview/apps/opencode-clip.webp":
       return t("store.opencodePromoAlt");
   }

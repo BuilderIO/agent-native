@@ -154,6 +154,8 @@ const koKR = {
       "T3 Code가 trail-log 프로젝트에 테스트를 추가하고 테스트를 실행한 뒤 네 개 모두 통과한 결과를 보여 줍니다.",
     figcraftPromoAlt:
       "FigCraft에서 등대 사진이 Pacific Light 레이아웃 전체로 확장된 뒤 모서리가 둥글어지는 모습.",
+    hyperframesPromoAlt:
+      "타임라인이 보이는 상태에서 HyperFrames의 “My first video” 시작 프로젝트를 스크럽하는 모습.",
     opencodePromoAlt:
       "가상의 소규모 프로젝트 trail-log가 열린 OpenCode. 메시지 상자에 @src를 입력하면 src 폴더와 해당 TypeScript 및 CSS 파일이 나열되고, 목록이 스크롤된 뒤 상자가 비워집니다.",
     clipsChaptersAlt:
