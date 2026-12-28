@@ -41,6 +41,7 @@ import {
   SectionNav,
 } from "./store-guide-parts";
 import { Highlights, Recommendation } from "./store-highlights";
+import { EditorialColumn } from "./store-editorial-column";
 import { InterfaceGallery } from "./store-interface-gallery";
 import { ReviewMods } from "./store-mods";
 import { isReleasedMod, modsForApp } from "./store-mods-data";
@@ -342,21 +343,40 @@ function ReviewContent({
             className={
               section +
               (soloGallery
-                ? " lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:grid-rows-[auto_1fr] lg:gap-x-12"
+                ? " lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-x-12"
                 : "")
             }
           >
-            <div className="grid min-w-0 content-start gap-5">
-              <h2 className={heading}>{review.headline}</h2>
-              <ReviewParagraphs value={review.body} />
-            </div>
+            <EditorialColumn
+              enabled={soloGallery}
+              className={soloGallery ? "contents lg:block" : "contents"}
+              contentClass={
+                soloGallery
+                  ? "contents lg:grid lg:content-start lg:gap-5"
+                  : "contents"
+              }
+            >
+              <div className="grid min-w-0 content-start gap-5">
+                <h2 className={heading}>{review.headline}</h2>
+                <ReviewParagraphs value={review.body} />
+              </div>
+              <div className="grid min-w-0 content-start gap-5 order-3 empty:hidden">
+                {review.clip && <ClipFigure clip={review.clip} />}
+                {original.interfaceLink && (
+                  <a className={link} href={original.interfaceLink.href}>
+                    {original.interfaceLink.text}
+                  </a>
+                )}
+                <ReviewParagraphs value={review.result} />
+                <ReviewParagraphs value={review.snag} />
+              </div>
+            </EditorialColumn>
             {galleries.length > 0 && (
-              <div
-                className={
-                  "grid min-w-0 gap-6 " +
-                  (soloGallery
-                    ? "lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-start"
-                    : "md:grid-cols-2")
+              <EditorialColumn
+                enabled={soloGallery}
+                className="order-2"
+                contentClass={
+                  "grid min-w-0 gap-6 " + (soloGallery ? "" : "md:grid-cols-2")
                 }
               >
                 {galleries.map(({ name, slides }) => (
@@ -367,18 +387,8 @@ function ReviewContent({
                     <InterfaceGallery slides={slides} />
                   </div>
                 ))}
-              </div>
+              </EditorialColumn>
             )}
-            <div className="grid min-w-0 content-start gap-5">
-              {review.clip && <ClipFigure clip={review.clip} />}
-              {original.interfaceLink && (
-                <a className={link} href={original.interfaceLink.href}>
-                  {original.interfaceLink.text}
-                </a>
-              )}
-              <ReviewParagraphs value={review.result} />
-              <ReviewParagraphs value={review.snag} />
-            </div>
           </section>
           <FeatureReport
             resolvedNames={featureNames}

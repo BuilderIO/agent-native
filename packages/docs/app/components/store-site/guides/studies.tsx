@@ -3,6 +3,7 @@ import { Fragment } from "react";
 
 import { localizeStoreHref } from "../../docs-locale";
 import { externalLinkProps } from "../../external-links";
+import { EditorialColumn } from "../store-editorial-column";
 import { Highlights } from "../store-highlights";
 import { ImageRow } from "../store-image-row";
 import { ClipCredit, creditText } from "../store-picture-credit";
@@ -22,7 +23,7 @@ const heading = "m-0 text-xl font-medium tracking-tight leading-snug";
 const beside =
   "grid min-w-0 scroll-mt-32 gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-start lg:gap-x-12";
 const column = "grid min-w-0 content-start gap-3.5";
-const picture = "grid min-w-0 content-start gap-4 lg:col-start-2";
+const picture = "grid min-w-0 content-start gap-4";
 const paragraph =
   "m-0 max-w-[68ch] leading-relaxed text-[var(--b-text-secondary)]";
 const studyDivider = "border-t border-[var(--b-border-subtle)] pt-8 md:pt-10";
@@ -230,7 +231,7 @@ function StorySection({
         const pictured = pictures.length > 0 || Boolean(clip);
         return (
           <div key={i} className={pictured ? beside : column}>
-            <div className={column}>
+            <EditorialColumn enabled={pictured} contentClass={column}>
               {i === 0 && <h3 className={heading}>{study.heading}</h3>}
               {text.flatMap(paragraphs).map((parts, at) => (
                 <p
@@ -242,15 +243,15 @@ function StorySection({
                   <InlineText parts={parts} />
                 </p>
               ))}
-            </div>
+            </EditorialColumn>
             {pictured && (
-              <div className={picture}>
+              <EditorialColumn contentClass={picture}>
                 {pictures.map(({ images, wide }, at) => (
                   <ImageRow key={at} beside images={images} wide={wide} />
                 ))}
                 {last && credit}
                 {clip && <ClipFigure clip={clip} />}
-              </div>
+              </EditorialColumn>
             )}
             {last && !pictured && credit}
           </div>
@@ -265,7 +266,7 @@ function EditSection({ study }: { study: EditStudy }) {
   const { original, more } = study;
   return (
     <section id={study.id} className={beside}>
-      <div className={column}>
+      <EditorialColumn contentClass={column}>
         <h3 className={heading}>{study.heading}</h3>
         <p className={paragraph}>
           <Highlights text={study.result} />
@@ -297,8 +298,8 @@ function EditSection({ study }: { study: EditStudy }) {
             </a>
           </div>
         )}
-      </div>
-      <div className={picture}>
+      </EditorialColumn>
+      <EditorialColumn contentClass={picture}>
         <ImageRow
           beside
           wide
@@ -307,7 +308,7 @@ function EditSection({ study }: { study: EditStudy }) {
             ...study.images,
           ]}
         />
-      </div>
+      </EditorialColumn>
     </section>
   );
 }
@@ -315,7 +316,7 @@ function EditSection({ study }: { study: EditStudy }) {
 function ImageSection({ study }: { study: ImageStudy }) {
   return (
     <section id={study.id} className={beside}>
-      <div className={column}>
+      <EditorialColumn contentClass={column}>
         <h3 className={heading}>{study.heading}</h3>
         {study.prompt && (
           <blockquote className="m-0 max-w-[68ch] border-l-2 border-[var(--b-border-subtle)] pl-4 leading-relaxed">
@@ -328,8 +329,8 @@ function ImageSection({ study }: { study: ImageStudy }) {
           </p>
         ))}
         {study.models && <p className={paragraph}>{study.models}</p>}
-      </div>
-      <div className={picture}>
+      </EditorialColumn>
+      <EditorialColumn contentClass={picture}>
         {study.images.length > 0 && (
           <ImageRow beside images={study.images} pairs={study.pairs} />
         )}
@@ -339,7 +340,7 @@ function ImageSection({ study }: { study: ImageStudy }) {
           </p>
         )}
         {study.clip && <ClipFigure clip={study.clip} />}
-      </div>
+      </EditorialColumn>
     </section>
   );
 }
