@@ -159,6 +159,7 @@ export const arcAlternatives: AlternativesGuide = {
           {
             q: "Does Zen clear away old tabs like Arc did?",
             a: "**Not by itself.** Pinned tabs and loose tabs are kept apart, but the loose ones stay until you close them.",
+            sources: [],
           },
           {
             q: "How well does Zen keep work and personal browsing apart?",
