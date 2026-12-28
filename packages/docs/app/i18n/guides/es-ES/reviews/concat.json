@@ -61,8 +61,8 @@
       "t": "**Puede llevarse los subtítulos.** Corrija errores en la lista de subtítulos junto al vídeo y exporte el texto y los tiempos corregidos como un archivo SRT que podrá reutilizar fuera de Concat."
     },
     "rev:concat:v.good[1]": {
-      "h": "0a9ce631161e",
-      "t": "**Puedes terminar un vídeo sin pagar.** No necesitas una cuenta. Nuestra exportación estándar y un clip 4K de seis segundos salieron ambos sin una marca de agua visible. Algunas opciones de subtítulos de CapCut pueden activar un aviso de Pro al exportar."
+      "h": "fe613c4aade7",
+      "t": "**Puedes terminar un vídeo sin pagar.** No necesitas una cuenta. Nuestra exportación estándar y un clip 4K de seis segundos salieron ambos sin una marca de agua visible. En un Mac sin haber iniciado sesión, CapCut generó subtítulos de forma gratuita, pero pidió Pro para exportar el vídeo con ellos."
     },
     "rev:concat:v.good[2]": {
       "h": "4c3ef6532c0e",
@@ -453,8 +453,8 @@
       "t": "GitHub, diciembre de 2026"
     },
     "rev:concat:note:captions": {
-      "h": "a08f05ce39db",
-      "t": "Los subtítulos automáticos de Concat necesitaron corregir dos palabras en una voz sintética. CapCut indica que algunas opciones de subtítulos requieren Pro; no hemos verificado los subtítulos automáticos de CapCut con un plan gratuito."
+      "h": "29e1846461f4",
+      "t": "Los subtítulos automáticos de Concat necesitaron corregir dos palabras en una voz sintética. En un Mac sin haber iniciado sesión, CapCut generó subtítulos de forma gratuita, pero pidió Pro para exportar el vídeo con ellos."
     },
     "rev:concat:note:templates": {
       "h": "5f0847f9187b",
@@ -497,8 +497,8 @@
       "t": "CapCut tiene versiones para iPhone y Android. Concat tiene versión para Android, pero ya no se publican versiones para iPhone."
     },
     "rev:concat:note:watermark": {
-      "h": "a6aba39f6250",
-      "t": "CapCut afirma que una exportación gratuita en 4K para la web puede llevar una marca de agua. Ni la exportación estándar de Concat ni un clip 4K de seis segundos mostraron una marca de agua al inicio, en el centro ni al final."
+      "h": "4bb29e2ee666",
+      "t": "CapCut exportó nuestro clip simple en 1080p y 4K en Mac sin marca de agua ni tarjeta final. CapCut afirma que las exportaciones gratuitas en 4K desde su sitio web pueden llevar una marca de agua. No probamos la versión web. Ni la exportación estándar de Concat ni un clip 4K de seis segundos mostraron una marca de agua al inicio, en el centro ni al final."
     },
     "rev:concat:note:exchange": {
       "h": "29df4b4af11e",
