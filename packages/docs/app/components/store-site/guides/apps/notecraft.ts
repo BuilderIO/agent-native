@@ -45,7 +45,7 @@ export const notecraft: AppGuide = {
     intro:
       "Highlights on the wrong line can change a note’s meaning. Check pen marks after importing into **NoteCraft**.",
     good: [
-      "**You can bring in OneNote notebooks.** The import tool converted every notebook we tried but flagged missing pictures or files in some, so keep the originals.",
+      "**Use NoteCraft’s separate import tool for OneNote notebooks.** It converted every notebook we tried but flagged missing pictures or files in some, so keep the originals.",
       "**You can type anywhere on the page.** Text sits in movable boxes alongside pictures, with notebooks, sections and the ribbon where OneNote users expect them.",
       "**One search covers every notebook.** The results stay beside your page while you read, so you don’t lose your place.",
       "**You can read your notes without NoteCraft.** NoteCraft’s own desktop app saves each page in a folder with its text and pictures. To use a second computer, keep the notebook in a folder you sync through Dropbox or iCloud.",
@@ -209,7 +209,7 @@ export const notecraft: AppGuide = {
   ],
   notes: {
     "open-onenote":
-      "NoteCraft’s Mac import tool converted all five notebooks but flagged missing pictures or files in two. Pen marks can sit about two lines too high.",
+      "In NoteCraft 0.0.42 installed through Agent-Native on a Mac, Import File opened no file picker. We couldn’t select a .one file to test. NoteCraft’s separate Mac import tool converted all five notebooks but flagged missing pictures or files in two. Pen marks can sit about two lines too high.",
     "take-out":
       "OneNote’s web export requires a personal OneDrive notebook. NoteCraft’s own desktop app keeps pages in folders, but Send Page failed to export a notebook in Agent-Native.",
     "ink-to-text":
@@ -233,7 +233,7 @@ export const notecraft: AppGuide = {
       "In a separate Mac check, two of the five course notebooks contained more than 1,000 pictures each. We checked pen placement on two pages in one notebook.",
     ],
     [
-      "The File menu froze in NoteCraft 0.0.34 in Agent-Native Desktop 0.2.2099, and Send Page gave an export error; it worked in web version 0.0.42.",
+      "In NoteCraft 0.0.42 installed through Agent-Native on a Mac, Import File opened no file picker. We couldn’t select a .one file to test. The File menu froze in NoteCraft 0.0.34 in Agent-Native Desktop 0.2.2099, and Send Page gave an export error; it worked in web version 0.0.42.",
     ],
     [
       "We used university guides and documentation for importing OneNote notebooks.",
