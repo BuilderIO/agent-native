@@ -349,12 +349,12 @@
       "t": "Was DeckCraft aus .ppt-Dateien nicht übernimmt"
     },
     "rev:deckcraft:rep:fb[0].love": {
-      "h": "9d4c81f6f0d3",
-      "t": "Ein Nutzer schätzt, dass DeckCraft auch auf einem schwachen Laptop läuft. Ein anderer findet gut, dass sich damit Skripte erstellen lassen."
+      "h": "0808b9fef99b",
+      "t": "**Lauffähig auf einem einfachen Laptop** und die Möglichkeit, Bearbeitungen per Skript auszuführen."
     },
     "rev:deckcraft:rep:fb[0].miss": {
-      "h": "8080524bff9a",
-      "t": "Ein Präsentator meldete, dass das Publikum seine Referentennotizen sehen konnte. Dieses GitHub-Issue ist in der obigen Zählung nicht enthalten."
+      "h": "39e3d95a6bdc",
+      "t": "**Private Moderationsnotizen.** Ein GitHub-Bericht beschreibt, dass Notizen auf dem geteilten Bildschirm erschienen. Er ist in der obigen Zählung nicht enthalten."
     },
     "rev:deckcraft:rep:fb[0].q[0].text": {
       "h": "dd504ca20d23",

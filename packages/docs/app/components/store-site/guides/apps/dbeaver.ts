@@ -366,7 +366,7 @@ export const dbeaver: AppGuide = {
     {
       name: "DataGrip",
       love: "**DataGrip gets praise for its SQL suggestions.**",
-      miss: "**One user compares starting DataGrip to cranking an old car.**",
+      miss: "**A quicker start.** Waiting for DataGrip to open can be frustrating.",
       quotes: [
         {
           emphasis: "a pleasure to use",
@@ -384,8 +384,8 @@ export const dbeaver: AppGuide = {
     },
     {
       name: "TablePlus",
-      love: "**One user praises TablePlus for its design and how fast it feels.**",
-      miss: "**One user finds the free version’s tab limit annoying.**",
+      love: "**A polished interface** that feels quick to use.",
+      miss: "**More open tabs** in the free version.",
       quotes: [
         {
           emphasis: "Well designed and fast",
@@ -403,7 +403,7 @@ export const dbeaver: AppGuide = {
     },
     {
       name: "DBeaver",
-      love: "**One user likes being able to connect to different databases in DBeaver.**",
+      love: "**Connecting to different databases** in one app.",
       miss: "**DBeaver can feel cluttered.** People complain about popups and too many clicks.",
       quotes: [
         {

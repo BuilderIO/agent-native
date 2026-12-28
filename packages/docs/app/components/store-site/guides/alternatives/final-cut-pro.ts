@@ -106,13 +106,6 @@ export const finalCutProAlternatives: AlternativesGuide = {
   },
   outside: [
     {
-      id: "kdenlive",
-      name: "Kdenlive",
-      icon: "kdenlive.png",
-      href: "https://kdenlive.org/download/",
-      action: "Visit Kdenlive",
-    },
-    {
       id: "shotcut",
       name: "Shotcut",
       icon: "shotcut.png",

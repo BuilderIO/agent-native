@@ -165,8 +165,8 @@
       "t": "ما لديك"
     },
     "rev:lightcraft:compat.table.takeaway": {
-      "h": "0d23a51b2cf0",
-      "t": "Agent-Native 0.2.2490 · **على جهاز Mac واحد بذاكرة 16 غيغابايت، صدّر LightCraft صورة Sony RAW بدقة 61 ميغابكسل بحجمها الكامل.**"
+      "h": "15dad8addf0e",
+      "t": "**صدّر LightCraft صورة Sony RAW بدقة 61 ميجابكسل بالحجم الكامل** على جهاز Mac بذاكرة 16 جيجابايت."
     },
     "rev:lightcraft:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -369,8 +369,8 @@
       "t": "تنزيل تطبيق LightCraft لسطح المكتب"
     },
     "rev:lightcraft:rep:fb[0].love": {
-      "h": "0c16ef8d9df6",
-      "t": "حصل شخص واحد على **نتائج جيدة من دون حاجة إلى تعلّم الكثير**. وأشاد شخصان بتقليل Lightroom للتشويش في الصور الملتقطة بحساسية ISO عالية."
+      "h": "15e97fa195c7",
+      "t": "**تقليل التشويش في صور ISO العالي** ومنحنى تعلم قصير."
     },
     "rev:lightcraft:rep:fb[0].miss": {
       "h": "db8a97c3252c",
@@ -401,8 +401,8 @@
       "t": "Hacker News، 2025"
     },
     "rev:lightcraft:rep:fb[1].love": {
-      "h": "e974b207ec88",
-      "t": "**عناصر تحكم مألوفة لتعديل الألوان.** وجد شخص جرّب تصحيح الألوان أن التصميم يشبه Lightroom كثيرًا."
+      "h": "6790333ed0ee",
+      "t": "**عناصر تحكم مألوفة بالألوان** للقادمين من Lightroom."
     },
     "rev:lightcraft:rep:fb[1].miss": {
       "h": "66abe1a20342",

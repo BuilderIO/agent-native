@@ -285,12 +285,12 @@
       "t": "Démo de Vikunja"
     },
     "rev:vikunja:rep:fb[0].love": {
-      "h": "0ff01119bc2d",
-      "t": "**Partager une liste de courses.** Une personne qui utilise Vikunja chez elle dit que son foyer ne manque plus de lait à cause d’un manque de communication."
+      "h": "0176c4b03cf0",
+      "t": "**Partager les listes du foyer** sur un serveur à la maison."
     },
     "rev:vikunja:rep:fb[0].miss": {
-      "h": "c87bb08bfa49",
-      "t": "**Commandes au clavier.** Une personne qui a essayé Vikunja a constaté que les raccourcis clavier courants ne fonctionnent pas partout."
+      "h": "9a05d8cbdf66",
+      "t": "**Des raccourcis clavier cohérents** dans toute l’application."
     },
     "rev:vikunja:rep:fb[0].q[0].text": {
       "h": "e5e6ebb96437",

@@ -195,8 +195,8 @@ export const googleCalendar: GuideData = {
   feedback: [
     {
       name: "Google Calendar",
-      love: "**Sharing a calendar.** One person says a shared Google Calendar “works way better” than what they used before.",
-      miss: "**Staying in step with Outlook.** One person who uses Outlook at work and Google Calendar at home says syncing the two over HTTP is “completely unreliable”.",
+      love: "**Sharing a calendar** with other people.",
+      miss: "**More reliable syncing with Outlook** across work and personal calendars.",
       quotes: [
         {
           text: "Now we use a shared Google calendar, which works way better than prior solutions.",

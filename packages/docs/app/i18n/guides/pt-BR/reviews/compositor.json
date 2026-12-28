@@ -361,12 +361,12 @@
       "t": "Confira os requisitos do aplicativo"
     },
     "rev:compositor:rep:fb[0].love": {
-      "h": "e4076cf15fc9",
-      "t": "Ferramentas para trabalho profissional. Várias pessoas avaliam o Photoshop muito melhor que o GIMP. Uma delas gosta do **preenchimento generativo** para “coisas corriqueiras, como adicionar mais uma fileira de tijolos a uma parede”."
+      "h": "9c86e2ec5b35",
+      "t": "**Ferramentas profissionais de edição**, incluindo Generative Fill para retoques rotineiros."
     },
     "rev:compositor:rep:fb[0].miss": {
-      "h": "7bdcaeb02fb3",
-      "t": "Uma **interface mais simples** e um preço menor. Uma pessoa descreve “Menus dentro de menus dentro de caixas de diálogo”. Outra está “bem cansada de pagar US$ 90/mês pelo Photoshop, Illustrator e Acrobat”."
+      "h": "cd485ae24534",
+      "t": "**Menus mais simples e preço mais baixo.**"
     },
     "rev:compositor:rep:fb[0].q[0].text": {
       "h": "291278d3ba50",

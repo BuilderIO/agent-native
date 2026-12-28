@@ -325,12 +325,12 @@
       "t": "什麼是模組"
     },
     "rev:solidcraft:rep:fb[0].love": {
-      "h": "457d6aed2b22",
-      "t": "一位使用者分享，只要設定**單一尺寸**，就能帶動整個模型。另一位使用者發現，用 SOLIDWORKS 製作零件比用 FreeCAD 快。"
+      "h": "52d5b517b395",
+      "t": "只需修改單一尺寸即可**更新整個模型**。"
     },
     "rev:solidcraft:rep:fb[0].miss": {
-      "h": "f477c5f6eac3",
-      "t": "一位使用者回報**程式當機、工作遺失**，以及難以管理檔案版本。"
+      "h": "8ffa9f7b16e1",
+      "t": "**更少的當機與更完善的檔案版本管理**，避免心血遺失。"
     },
     "rev:solidcraft:rep:fb[0].q[0].text": {
       "h": "5e17725fd258",
@@ -357,12 +357,12 @@
       "t": "Family Woodworking，2026 年 3 月 13 日"
     },
     "rev:solidcraft:rep:fb[1].love": {
-      "h": "a8b4497b54bb",
-      "t": "一位使用者用鉛筆草圖和簡短描述取得了**3D 模型**。另一位則用 SolidCraft 製作零件，在家列印。"
+      "h": "1ab97e9d4762",
+      "t": "**將草圖轉換為 3D 模型**，並設計用於列印的零件。"
     },
     "rev:solidcraft:rep:fb[1].miss": {
-      "h": "7793f32d2e9c",
-      "t": "一位使用者在 SolidCraft 遇到**錯誤和速度變慢**後，改用 FreeCAD，不過在處理單一大型檔案時，SolidCraft 是三者中最快的。"
+      "h": "9f819522ff74",
+      "t": "建模時**更少的錯誤與卡頓**。"
     },
     "rev:solidcraft:rep:fb[1].q[0].text": {
       "h": "1f0fff9737e4",

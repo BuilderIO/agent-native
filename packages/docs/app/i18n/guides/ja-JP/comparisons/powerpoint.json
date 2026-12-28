@@ -601,8 +601,8 @@
       "t": "DeckCraftとGoogle SlidesはPPTMファイルに対応していません。マクロのないPPTXコピーがあれば、そちらを使ってください。PowerPoint for Macでは、自分で作成したマクロが通常の警告の後に実行され、保存後も残っていました。Windowsで作成したマクロは試していません。"
     },
     "cmp:powerpoint:fb[0].love": {
-      "h": "31353397a24e",
-      "t": "人々は PowerPoint を**素早い図表**と並べるために気に入っています。アカデミアの1人は「研究プレゼンテーションの準備に最適なツール」と呼んでいます。"
+      "h": "330ca97871f9",
+      "t": "**素早い図の作成**とオブジェクトを整列させるツール。"
     },
     "cmp:powerpoint:fb[0].miss": {
       "h": "ef1d8ebda256",
@@ -625,8 +625,8 @@
       "t": "Hacker News、2026年"
     },
     "cmp:powerpoint:fb[1].love": {
-      "h": "78335dcdc0c0",
-      "t": "**DeckCraft が控えめなノートPCでも PowerPoint ファイルをどう扱うか**好むファンがいます。"
+      "h": "382c57d6616b",
+      "t": "控えめなスペックのノートPCでの**PowerPointファイル作業**。"
     },
     "cmp:powerpoint:fb[1].miss": {
       "h": "c171427715df",
@@ -661,8 +661,8 @@
       "t": "開発者は **Open Slide の PDF エクスポート**とその背後にある考えを褒めています。引用する称賛は、その公開 issue 一覧から得ています。"
     },
     "cmp:powerpoint:fb[2].miss": {
-      "h": "8c2f5d39ba59",
-      "t": "2人は **PowerPoint への途中で失われたアニメーション**を報告し、別の1人は表の編集が難しいと語っています。これらの報告は Open Slide の公開 issue 一覧から得ています。そこは壊れたときに人々が行く場所です。"
+      "h": "fb9c9dd8ad32",
+      "t": "PowerPointへエクスポートする際の**編集可能な表と崩れないアニメーション**。これらの報告はOpen Slideの公開イシュー一覧に基づいています。"
     },
     "cmp:powerpoint:fb[2].q[0].text": {
       "h": "00f1420728a2",

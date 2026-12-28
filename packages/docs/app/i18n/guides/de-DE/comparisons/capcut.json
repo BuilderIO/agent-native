@@ -548,10 +548,6 @@
       "h": "6ccb3a6371c3",
       "t": "Besuchen Sie Concat"
     },
-    "alt:capcut:out:kdenlive.action": {
-      "h": "6c92b940bba1",
-      "t": "Besuchen Sie Kdenlive"
-    },
     "alt:capcut:out:shotcut.action": {
       "h": "3dc0436583f9",
       "t": "Besuchen Sie Shotcut"
@@ -785,12 +781,12 @@
       "t": "Die Hersteller von zwei Videotools sagen, CapCut könne keine Zeitleiste aus einem anderen Editor öffnen oder seine eigene exportieren. Concat öffnete alle zehn Projekte und bestand bei sieben jede Prüfung. Ein separater Schnitt verlor einen Clip mit doppelter Geschwindigkeit. Shotcut exportiert eine Schnittliste. Als jeder Editor seine eigene OpenTimelineIO-Datei erneut öffnete, verkürzte Kdenlive eine Einstellung um ein Frame und FilmCraft zeigte einen Titel als offline an. Keine unserer 12 Premiere-Zeitleisten kam über Kdenlive oder FilmCraft unversehrt durch."
     },
     "cmp:capcut:fb[0].love": {
-      "h": "08c0783fff5e",
-      "t": "**Wie es aussieht und was Sie kostenlos bekommen.** Eine Person sagt, kein Videoschnittprogramm, das sie verwendet hat, hat eine bessere Benutzeroberfläche."
+      "h": "070d1ad57836",
+      "t": "**Die Oberfläche** und wie viele Bearbeitungsfunktionen kostenlos verfügbar sind."
     },
     "cmp:capcut:fb[0].miss": {
-      "h": "24b453b9877e",
-      "t": "**Die Tools der Handy-App auf einem Computer.** Eine Person sagt, der Desktop-App fehlen viele davon."
+      "h": "c91de6190b24",
+      "t": "**Mehr Werkzeuge aus der Smartphone-App** auf dem Desktop."
     },
     "cmp:capcut:fb[0].q[0].text": {
       "h": "f0a39a9f37c4",
@@ -817,12 +813,12 @@
       "t": "Hacker News, 2025"
     },
     "cmp:capcut:fb[1].love": {
-      "h": "a0453c070f3f",
-      "t": "Ein Editor lobte, **wie leicht sich Concat anfühlt** auf älterer Hardware."
+      "h": "c79a26aa8a1c",
+      "t": "**Flüssige Bearbeitung auf älterer Hardware.**"
     },
     "cmp:capcut:fb[1].miss": {
-      "h": "533921031fb8",
-      "t": "Derselbe Editor wünschte sich **mehr Animationen und Übergänge** für Social-Media-Videos."
+      "h": "b86af5bb97d5",
+      "t": "**Mehr Animationen und Übergänge** für Social-Media-Videos."
     },
     "cmp:capcut:fb[1].q[0].text": {
       "h": "eca8f1422328",
@@ -833,12 +829,12 @@
       "t": "GitHub"
     },
     "cmp:capcut:fb[2].love": {
-      "h": "a18772e726d5",
-      "t": "Menschen lieben, dass Kdenlive ihnen **Raum zum Wachsen gibt**. Eine Person hat es sieben Jahre lang für eine Handvoll Dokumentarfilme pro Jahr verwendet."
+      "h": "11bf9d03a7f6",
+      "t": "Videoschnitt-Profis schätzen **Spielraum zum Wachsen**, von ersten Projekten bis zu ganzen Dokumentationen."
     },
     "cmp:capcut:fb[2].miss": {
-      "h": "c2b6917d37e0",
-      "t": "Einige Editoren berichten von **Abstürzen und ruckliger Wiedergabe** mit Effekten. Eine Person sagte, es sei lange her seit ihrem letzten Absturz."
+      "h": "f5a27f985450",
+      "t": "Die Berichte zur Stabilität variieren. Manche Nutzer erleben **Abstürze und ruckelige Wiedergabe** bei Effekten."
     },
     "cmp:capcut:fb[2].q[0].text": {
       "h": "3743298fb2d2",
@@ -857,12 +853,12 @@
       "t": "Hacker News, 2026, unter Linux"
     },
     "cmp:capcut:fb[3].love": {
-      "h": "082c65c60cea",
-      "t": "Einige Editoren berichten, dass **Shotcut auf älteren Laptops gut läuft**. Einer verwendete ein MacBook Pro von 2014."
+      "h": "40d02cbc2ee7",
+      "t": "**Flüssige Bearbeitung auf älteren Laptops.**"
     },
     "cmp:capcut:fb[3].miss": {
-      "h": "0520ba070785",
-      "t": "Menschen wünschen sich **einen sanfteren Einstieg und weniger Abstürze**. Ein Rezensent fand Shotcut ohne Tutorial etwas kompliziert, und ein anderer berichtete von häufigem Einfrieren."
+      "h": "372870b08e84",
+      "t": "**Ein sanfterer Einstieg und weniger Hänger**, besonders für alle, die ohne Tutorial einsteigen."
     },
     "cmp:capcut:fb[3].q[0].text": {
       "h": "b8489dee69fb",
@@ -881,8 +877,8 @@
       "t": "Linux-App-Store, Mai 2026"
     },
     "cmp:capcut:fb[4].love": {
-      "h": "d9d86a00a138",
-      "t": "Ein Editor sagt, er habe **keine Probleme** bei der Videobearbeitung damit gehabt."
+      "h": "c360d3f8e7de",
+      "t": "**Vertraute Bedienung im Stil von Premiere** und unkomplizierter Schnitt."
     },
     "cmp:capcut:fb[4].q[0].text": {
       "h": "59e0fe01512f",
@@ -997,8 +993,8 @@
       "t": "**Halten Sie Untertitel bearbeitbar.** Wir haben einen importierten Untertitel korrigiert und konnten ihn auch nach erneutem Öffnen des Projekts noch bearbeiten. Sie können den Text ins Video einbrennen oder als separate Untertiteldatei speichern."
     },
     "cmp:capcut:fb[4].miss": {
-      "h": "a05ef1eaf7cc",
-      "t": "Ein Rezensent von ProVideo Coalition **konnte fehlendes Videomaterial nicht wieder verknüpfen**."
+      "h": "4e1f2f5244c3",
+      "t": "**Eine zuverlässige Möglichkeit, fehlendes Filmmaterial erneut zu verknüpfen.**"
     },
     "cmp:capcut:speed[concat:CapCut]": {
       "h": "b71f07ca903f",

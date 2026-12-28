@@ -831,6 +831,8 @@ const koKR = {
       "pireel-correct-all": "찾기 및 바꾸기",
       "musescore-find-parallels": "병행 5도/8도 찾기",
       "musescore-check-page-turns": "페이지 넘김 확인",
+      "kdenlive-cut-pauses": "무음 구간 자르기",
+      "kdenlive-vertical-copy": "세로 복사본 만들기",
       "audacity-detect-plosives": "파열음 찾기",
       "audacity-tame-sibilance": "치찰음 줄이기",
       "figcraft-classic-tools": "클래식 UI",
@@ -1129,6 +1131,10 @@ const koKR = {
         "두 성부가 동시에 시작하는 단음을 연주하는 곳에서 병행 5도와 병행 8도를 찾으세요.",
       "musescore-check-page-turns":
         "연주자가 악보를 넘길 시간이 부족한 곳을 찾으세요.",
+      "kdenlive-cut-pauses":
+        "무음 공백을 제거해 더 간결한 타임라인 복사본을 만듭니다.",
+      "kdenlive-vertical-copy":
+        "가로 프로젝트를 클립별로 계속 조정할 수 있는 9:16 복사본으로 바꿉니다.",
       "audacity-detect-plosives":
         "음성 녹음의 파열음과 퍽 소리에 라벨을 달아 하나씩 고칠 수 있습니다.",
       "audacity-tame-sibilance":
@@ -1581,6 +1587,10 @@ const koKR = {
       pireel: "클립을 다듬고 자막을 넣어 MP4로 내보내세요.",
       presenton: "직접 또는 원하는 AI 모델로 슬라이드 초안을 만드세요.",
 
+      anarlog:
+        "macOS 26 이상을 실행하는 Apple 실리콘 Mac에서 회의록을 작성하고 음성을 받아씁니다.",
+      kdenlive:
+        "Apple 실리콘 Mac에서 멀티트랙 타임라인으로 동영상을 편집합니다.",
       audacity: "팟캐스트, 인터뷰, 내레이션의 잡음을 줄이고 잘라 내세요.",
       "chrome-devtools": "Chromium에서 로컬 웹페이지를 검사하세요.",
       codeedit: "Swift로 만든 네이티브 편집기에서 프로젝트를 편집하세요.",

@@ -200,7 +200,7 @@ export const indesign: GuideData = {
     {
       name: "Adobe InDesign",
       love: "**Control over long documents and good-looking text.**",
-      miss: "**A fair price for occasional use, and fewer crashes.** One person still has their InDesign files but can no longer open them.",
+      miss: "**A better price for occasional use** and fewer crashes.",
       quotes: [
         {
           text: "All the documents I created in InDesign are as good as gone. I still have the files, but they're locked behind proprietary software that I couldn't use even if I wanted to.",

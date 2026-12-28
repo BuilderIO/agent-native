@@ -317,12 +317,12 @@
       "t": "什么是模组"
     },
     "rev:cadcraft:rep:fb[0].love": {
-      "h": "7deb7eecac5b",
-      "t": "一位用户喜欢在绘图时**输入命令**。"
+      "h": "409523258a74",
+      "t": "**通过输入命令进行绘图。**"
     },
     "rev:cadcraft:rep:fb[0].miss": {
-      "h": "d7755201afb4",
-      "t": "一位初学者看了两天教程后，仍然觉得**难以应付**。"
+      "h": "5a546433c334",
+      "t": "**更容易上手**，适合正在学习 CAD 绘图的新手。"
     },
     "rev:cadcraft:rep:fb[0].q[0].text": {
       "h": "1335e5a7dfb7",
@@ -341,12 +341,12 @@
       "t": "Hacker News，2025"
     },
     "rev:cadcraft:rep:fb[1].love": {
-      "h": "21d06e843ac7",
-      "t": "一位 CADCraft 用户选择它来做个人项目。另一位用户则说自己通过 AI 智能体绘图。"
+      "h": "76b2360fc50b",
+      "t": "**个人绘图项目**，包括借助 AI 助手绘制的图纸。"
     },
     "rev:cadcraft:rep:fb[1].miss": {
-      "h": "11db2c1f1c37",
-      "t": "一位用户能在 AutoCAD 中打开由 CADCraft 保存的 DWG，但只能切换一次布局。另一位用户反馈，在 CADCraft 中缩小视图后难以看清标签。"
+      "h": "72edf5ed5b6a",
+      "t": "缩小视图时**标注更清晰**，在 AutoCAD 中打开 DWG 文件后布局切换也更可靠。"
     },
     "rev:cadcraft:rep:fb[1].q[0].text": {
       "h": "3a0a4972d5a8",

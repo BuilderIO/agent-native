@@ -225,18 +225,18 @@ export const granola: GuideData = {
   feedback: [
     {
       name: "Meetily",
-      miss: "**Fixing the transcript inside the app.** One person asked for it so that a misheard name wouldn’t end up in the summary.",
+      miss: "**Editing the transcript** before a misheard name makes it into the summary.",
       quotes: [],
     },
     {
       name: "Yogurt",
-      love: "**Private notes that don’t go to a cloud service.** One person chose it for that reason, though they also asked for much better Mandarin.",
-      miss: "**Names on group calls.** With several people on the other side, one user said the transcript loses context.",
+      love: "**Private notes** that stay off cloud services.",
+      miss: "**Clearer speaker identification** on group calls.",
       quotes: [],
     },
     {
       name: "Anarlog",
-      love: "**Your own notes shape the summary.** One person said that helps with AI summaries that miss what matters. They used an earlier version, when it was called Hyprnote.",
+      love: "**Notes that guide the summary**, a strength highlighted when the app was called Hyprnote.",
       quotes: [],
     },
   ],

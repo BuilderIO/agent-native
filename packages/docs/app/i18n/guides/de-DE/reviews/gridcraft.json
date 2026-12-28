@@ -493,12 +493,12 @@
       "t": "GridCraft herunterladen"
     },
     "rev:gridcraft:rep:fb[0].love": {
-      "h": "cac6294e986d",
-      "t": "**Für alltägliche Tabellen reicht es aus.** Eine Person öffnete eine Arbeitsmappe mit Formeln, aber ohne gespeicherte Ergebnisse. GridCraft berechnete sie korrekt."
+      "h": "3b06c04bd7b8",
+      "t": "**Alltägliche Tabellenkalkulation**, einschließlich Neuberechnung von Formeln beim Öffnen einer Arbeitsmappe."
     },
     "rev:gridcraft:rep:fb[0].miss": {
-      "h": "1af6eefcbde5",
-      "t": "**Schriftarten zu finden und zu drucken kann schwierig sein.** Eine Person sah nur wenige installierte Schriftarten. Eine andere fand keine Möglichkeit zu drucken, obwohl die GridCraft-Dokumentation Drucken und PDF-Export aufführt."
+      "h": "2e5fe76b8730",
+      "t": "**Einfacherer Zugriff auf installierte Schriftarten und Druckfunktionen.** Druckoptionen können schwer zu finden sein, obwohl die Dokumentation Drucken und PDF-Export aufführt."
     },
     "rev:gridcraft:rep:fb[0].q[0].text": {
       "h": "9b484f1bab27",
@@ -533,12 +533,12 @@
       "t": "GitHub, 2026"
     },
     "rev:gridcraft:rep:fb[1].love": {
-      "h": "5d3049e803a5",
-      "t": "**Eine Idee lässt sich ganz einfach ausprobieren.** Eine Person nutzt Excel für ihr persönliches Budget und prüft Annahmen anhand einer Zahlentabelle."
+      "h": "3f7d73f73680",
+      "t": "**Schnelle Berechnungen**, um Ideen auszuprobieren und ein Budget zu prüfen."
     },
     "rev:gridcraft:rep:fb[1].miss": {
-      "h": "b7c5196419ce",
-      "t": "**Aus Codes können Datumsangaben werden.** Eine Person berichtet, 2-9 eingegeben und ohne es zu merken ein Datum erhalten zu haben."
+      "h": "581a8eea24ea",
+      "t": "**Codes genau wie eingegeben beibehalten.** Excel wandelt sie manchmal unerwartet in Datumsangaben um."
     },
     "rev:gridcraft:rep:fb[1].q[0].text": {
       "h": "0d2c445c4069",

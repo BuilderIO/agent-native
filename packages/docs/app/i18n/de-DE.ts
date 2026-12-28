@@ -844,6 +844,8 @@ const deDE = {
       "pireel-correct-all": "Suchen und ersetzen",
       "musescore-find-parallels": "Parallelen finden",
       "musescore-check-page-turns": "Seitenwechsel prüfen",
+      "kdenlive-cut-pauses": "Pausen herausschneiden",
+      "kdenlive-vertical-copy": "Hochformat-Kopie erstellen",
       "audacity-detect-plosives": "Plosive erkennen",
       "audacity-tame-sibilance": "Zischlaute bändigen",
       "figcraft-classic-tools": "Klassische UI",
@@ -1146,6 +1148,10 @@ const deDE = {
         "Finde parallele Quinten und Oktaven, wo zwei Stimmen gleichzeitig beginnende Einzelnoten spielen.",
       "musescore-check-page-turns":
         "Finde Stellen, an denen zum Umblättern zu wenig Zeit bleibt.",
+      "kdenlive-cut-pauses":
+        "Erstelle eine straffere Kopie deiner Zeitleiste ohne stille Lücken.",
+      "kdenlive-vertical-copy":
+        "Wandle ein Breitbild-Projekt in eine 9:16-Kopie um, die du Clip für Clip weiter anpassen kannst.",
       "audacity-detect-plosives":
         "Pops und Wummern in einer Sprachaufnahme markieren, damit du jeden einzeln beheben kannst.",
       "audacity-tame-sibilance":
@@ -1611,6 +1617,10 @@ const deDE = {
       presenton:
         "Entwirf Folien von Hand oder mit einem KI-Modell deiner Wahl.",
 
+      anarlog:
+        "Erstelle Besprechungsnotizen und transkribiere Sprache auf einem Mac mit Apple Silicon ab macOS 26.",
+      kdenlive:
+        "Bearbeite Videos auf einer Mehrspur-Zeitleiste auf einem Mac mit Apple Silicon.",
       audacity:
         "Bereinige und schneide Podcasts, Interviews und Sprachaufnahmen.",
       "chrome-devtools": "Untersuche lokale Webseiten in Chromium.",

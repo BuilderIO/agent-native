@@ -548,10 +548,6 @@
       "h": "6ccb3a6371c3",
       "t": "Visite o Concat"
     },
-    "alt:capcut:out:kdenlive.action": {
-      "h": "6c92b940bba1",
-      "t": "Visite o Kdenlive"
-    },
     "alt:capcut:out:shotcut.action": {
       "h": "3dc0436583f9",
       "t": "Visite o Shotcut"
@@ -785,12 +781,12 @@
       "t": "Os criadores de duas ferramentas de vídeo dizem que o CapCut não consegue abrir uma linha do tempo de outro editor nem exportar a própria. O Concat abriu todos os dez projetos e passou em todas as verificações em sete. Uma edição separada perdeu um clipe em velocidade dupla. O Shotcut exporta uma lista de cortes. Quando cada editor reabriu seu próprio arquivo OpenTimelineIO, o Kdenlive encurtou uma tomada em um quadro e o FilmCraft exibiu um título como offline. Nenhuma das nossas 12 linhas do tempo do Premiere passou intacta pelo Kdenlive ou pelo FilmCraft."
     },
     "cmp:capcut:fb[0].love": {
-      "h": "08c0783fff5e",
-      "t": "**Como ele é e o que você recebe de graça.** Uma pessoa diz que nenhum editor de vídeo que já usou tem uma interface melhor."
+      "h": "070d1ad57836",
+      "t": "**A interface** e a quantidade de edição disponível gratuitamente."
     },
     "cmp:capcut:fb[0].miss": {
-      "h": "24b453b9877e",
-      "t": "**As ferramentas do app para celular em um computador.** Uma pessoa diz que o app de desktop não tem um monte delas."
+      "h": "c91de6190b24",
+      "t": "**Mais ferramentas do app de celular** no desktop."
     },
     "cmp:capcut:fb[0].q[0].text": {
       "h": "f0a39a9f37c4",
@@ -817,12 +813,12 @@
       "t": "Hacker News, 2025"
     },
     "cmp:capcut:fb[1].love": {
-      "h": "a0453c070f3f",
-      "t": "Um editor elogiou **como o Concat é leve** em hardware mais antigo."
+      "h": "c79a26aa8a1c",
+      "t": "**Edição fluida em hardware mais antigo.**"
     },
     "cmp:capcut:fb[1].miss": {
-      "h": "533921031fb8",
-      "t": "O mesmo editor queria **mais animações e transições** para vídeos sociais."
+      "h": "b86af5bb97d5",
+      "t": "**Mais animações e transições** para vídeos em redes sociais."
     },
     "cmp:capcut:fb[1].q[0].text": {
       "h": "eca8f1422328",
@@ -833,12 +829,12 @@
       "t": "GitHub"
     },
     "cmp:capcut:fb[2].love": {
-      "h": "a18772e726d5",
-      "t": "As pessoas adoram que o Kdenlive lhes dá **espaço para crescer**. Uma pessoa o usa para alguns documentários por ano há sete anos."
+      "h": "11bf9d03a7f6",
+      "t": "Editores valorizam o **espaço para evoluir**, dos primeiros projetos a documentários completos."
     },
     "cmp:capcut:fb[2].miss": {
-      "h": "c2b6917d37e0",
-      "t": "Alguns editores relatam **falhas e reprodução travada** com efeitos. Uma pessoa disse que fazia séculos desde sua última falha."
+      "h": "f5a27f985450",
+      "t": "Os relatos sobre estabilidade variam. Alguns editores enfrentam **travamentos e reprodução engasgada** com efeitos."
     },
     "cmp:capcut:fb[2].q[0].text": {
       "h": "3743298fb2d2",
@@ -857,12 +853,12 @@
       "t": "Hacker News, 2026, usando Linux"
     },
     "cmp:capcut:fb[3].love": {
-      "h": "082c65c60cea",
-      "t": "Alguns editores relatam que o **Shotcut funciona bem em laptops mais antigos**. Um usou um MacBook Pro de 2014."
+      "h": "40d02cbc2ee7",
+      "t": "**Edição fluida em notebooks mais antigos.**"
     },
     "cmp:capcut:fb[3].miss": {
-      "h": "0520ba070785",
-      "t": "As pessoas querem **um começo mais leve e menos falhas**. Um avaliador achou o Shotcut meio complicado sem um tutorial, e outro relatou congelamentos frequentes."
+      "h": "372870b08e84",
+      "t": "**Um começo mais tranquilo e menos congelamentos**, especialmente para editores aprendendo sem tutorial."
     },
     "cmp:capcut:fb[3].q[0].text": {
       "h": "b8489dee69fb",
@@ -881,8 +877,8 @@
       "t": "Loja de apps do Linux, maio de 2026"
     },
     "cmp:capcut:fb[4].love": {
-      "h": "d9d86a00a138",
-      "t": "Um editor diz que não teve **nenhum problema** editando vídeo nele."
+      "h": "c360d3f8e7de",
+      "t": "**Controles familiares no estilo do Premiere** e edição descomplicada."
     },
     "cmp:capcut:fb[4].q[0].text": {
       "h": "59e0fe01512f",
@@ -997,8 +993,8 @@
       "t": "**Mantenha as legendas editáveis.** Corrigimos uma legenda importada e ainda conseguimos editá-la depois de reabrir o projeto. Você pode gravar as palavras no vídeo ou salvar um arquivo de legenda separado."
     },
     "cmp:capcut:fb[4].miss": {
-      "h": "a05ef1eaf7cc",
-      "t": "Uma pessoa que avaliou o app na ProVideo Coalition **não conseguiu reconectar as imagens que tinham desaparecido**."
+      "h": "4e1f2f5244c3",
+      "t": "**Uma forma confiável de reconectar arquivos de vídeo ausentes.**"
     },
     "cmp:capcut:speed[concat:CapCut]": {
       "h": "b71f07ca903f",

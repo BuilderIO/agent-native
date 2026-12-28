@@ -325,12 +325,12 @@
       "t": "O que são mods"
     },
     "rev:solidcraft:rep:fb[0].love": {
-      "h": "457d6aed2b22",
-      "t": "Um usuário descreveu como **uma única dimensão** pode controlar o modelo inteiro. Outro achou mais rápido criar peças no SOLIDWORKS do que no FreeCAD."
+      "h": "52d5b517b395",
+      "t": "**Atualizar um modelo inteiro** alterando uma única dimensão."
     },
     "rev:solidcraft:rep:fb[0].miss": {
-      "h": "f477c5f6eac3",
-      "t": "Um usuário relata **travamentos, trabalho perdido** e dificuldade para manter as versões dos arquivos organizadas."
+      "h": "8ffa9f7b16e1",
+      "t": "**Menos travamentos e melhor controle de versões de arquivos** para evitar perda de trabalho."
     },
     "rev:solidcraft:rep:fb[0].q[0].text": {
       "h": "5e17725fd258",
@@ -357,12 +357,12 @@
       "t": "Marcenaria em Família, 13 de março de 2026"
     },
     "rev:solidcraft:rep:fb[1].love": {
-      "h": "a8b4497b54bb",
-      "t": "Um usuário obteve um **modelo 3D a partir de um esboço a lápis** e uma descrição curta. Outro usou o SolidCraft para criar peças e imprimir em casa."
+      "h": "1ab97e9d4762",
+      "t": "**Transformar esboços em modelos 3D** e projetar peças para impressão."
     },
     "rev:solidcraft:rep:fb[1].miss": {
-      "h": "7793f32d2e9c",
-      "t": "Um usuário preferiu o FreeCAD depois de encontrar **bugs e lentidão** no SolidCraft, embora ele tenha sido o mais rápido dos três com um arquivo grande."
+      "h": "9f819522ff74",
+      "t": "**Menos bugs e lentidões** ao trabalhar em modelos."
     },
     "rev:solidcraft:rep:fb[1].q[0].text": {
       "h": "1f0fff9737e4",

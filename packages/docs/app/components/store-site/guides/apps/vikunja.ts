@@ -241,8 +241,8 @@ export const vikunja: AppGuide = {
   reports: [
     {
       name: "Vikunja",
-      love: "**Sharing a shopping list.** One person who runs Vikunja at home says their household no longer runs out of milk because of poor communication.",
-      miss: "**Keyboard controls.** One person trying Vikunja found that common keyboard shortcuts don’t work everywhere.",
+      love: "**Sharing household lists** on a server at home.",
+      miss: "**Consistent keyboard shortcuts** throughout the app.",
       quotes: [
         {
           text: "Finally I found vikunja, put it on my home cluster, and it's been a game changer. We never run out of milk due to a lack of communication",

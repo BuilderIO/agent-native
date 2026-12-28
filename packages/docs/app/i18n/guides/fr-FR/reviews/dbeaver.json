@@ -257,8 +257,8 @@
       "t": "**DataGrip est apprécié pour ses suggestions SQL.**"
     },
     "rev:dbeaver:rep:fb[0].miss": {
-      "h": "1b79e35003dc",
-      "t": "**Un utilisateur compare le démarrage de DataGrip au démarrage d’une vieille voiture.**"
+      "h": "a7d67afac47c",
+      "t": "**Un démarrage plus rapide.** Attendre l’ouverture de DataGrip peut être frustrant."
     },
     "rev:dbeaver:rep:fb[0].q[0].text": {
       "h": "0040abf4995d",
@@ -277,12 +277,12 @@
       "t": "Hacker News, 2026"
     },
     "rev:dbeaver:rep:fb[1].love": {
-      "h": "a6ad2c77df0f",
-      "t": "**Un utilisateur fait l’éloge du design de TablePlus et de sa rapidité.**"
+      "h": "809d420b2f33",
+      "t": "**Une interface soignée** qui semble rapide à utiliser."
     },
     "rev:dbeaver:rep:fb[1].miss": {
-      "h": "d37013cccf48",
-      "t": "**Un utilisateur trouve agaçante la limite d’onglets de la version gratuite.**"
+      "h": "ff3257630646",
+      "t": "**Plus d’onglets ouverts** dans la version gratuite."
     },
     "rev:dbeaver:rep:fb[1].q[0].text": {
       "h": "65a167ec0b46",
@@ -301,8 +301,8 @@
       "t": "Hacker News, 2023"
     },
     "rev:dbeaver:rep:fb[2].love": {
-      "h": "4d1735fab123",
-      "t": "**Un utilisateur apprécie de pouvoir se connecter à différentes bases de données avec DBeaver.**"
+      "h": "5fe75af21cfe",
+      "t": "**Se connecter à différentes bases de données** dans une seule application."
     },
     "rev:dbeaver:rep:fb[2].miss": {
       "h": "d35b8c57071e",

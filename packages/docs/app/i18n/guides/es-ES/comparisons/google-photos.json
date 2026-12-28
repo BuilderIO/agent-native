@@ -265,10 +265,6 @@
       "t": "Immich con fotos de paisajes agrupadas por día, y álbumes, favoritos y el archivo en la barra lateral"
     },
     "alt:google-photos:app:immich.slides[1].alt": {
-      "h": "6824363fc8da",
-      "t": "Un álbum de destacados de viajes en Immich con fotos de faros y desierto agrupadas por día"
-    },
-    "alt:google-photos:app:immich.slides[2].alt": {
       "h": "e9213fdc05d7",
       "t": "Un faro en un cabo boscoso abierto en el visor de fotos de Immich"
     },
@@ -557,8 +553,8 @@
       "t": "Con Immich, tú o alguien de confianza instala las actualizaciones y hace las copias. Ente Photos también funciona como servicio alojado con 10 GB gratis, así que puedes saltar el cuidado de un servidor. El autoalojamiento es la otra opción."
     },
     "cmp:google-photos:fb[0].love": {
-      "h": "494f60eec7eb",
-      "t": "**Encontrar fotos viejas y compartir con la familia.** El álbum de una madre añade fotos de su hija automáticamente."
+      "h": "29872d8f1d6b",
+      "t": "**Encontrar fotos antiguas** y compartir álbumes familiares que se actualizan automáticamente."
     },
     "cmp:google-photos:fb[0].miss": {
       "h": "29cfff7044f7",
@@ -589,12 +585,12 @@
       "t": "Hacker News, 2026"
     },
     "cmp:google-photos:fb[1].love": {
-      "h": "47c01d74203d",
-      "t": "**Poseer sus archivos sin perder las comodidades de Google Photos.** Un usuario dice que las apps móviles han mejorado."
+      "h": "2d6dfbc6d9c9",
+      "t": "**Mantener el control de sus archivos** sin perder la búsqueda familiar de fotos y las apps móviles."
     },
     "cmp:google-photos:fb[1].miss": {
-      "h": "f67fe739a601",
-      "t": "**Compartir con amigos le llevó saber hacer a una persona.** Varios encontraron las actualizaciones complicadas, y algunos recelaban de volver a actualizar."
+      "h": "0ff2390ac11a",
+      "t": "**Actualizaciones más sencillas** y una forma más fácil de compartir con amigos. Varias personas encontraron complicadas las actualizaciones."
     },
     "cmp:google-photos:fb[1].q[0].text": {
       "h": "ec9fb30b3f9b",

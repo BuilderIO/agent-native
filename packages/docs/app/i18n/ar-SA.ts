@@ -822,6 +822,8 @@ const arSA = {
       "pireel-correct-all": "البحث والاستبدال",
       "musescore-find-parallels": "العثور على التوازيات",
       "musescore-check-page-turns": "فحص تقليب الصفحات",
+      "kdenlive-cut-pauses": "قصّ التوقفات",
+      "kdenlive-vertical-copy": "إنشاء نسخة عمودية",
       "audacity-detect-plosives": "كشف الأصوات الانفجارية",
       "audacity-tame-sibilance": "تخفيف الصفير",
       "figcraft-classic-tools": "واجهة كلاسيكية",
@@ -1120,6 +1122,10 @@ const arSA = {
         "اعثر على الخامسات والأوكتافات المتوازية حيث يعزف صوتان نغمات مفردة تبدأ معًا.",
       "musescore-check-page-turns":
         "اعثر على مواضع قلب الصفحة التي لا تترك للعازف وقتًا كافيًا.",
+      "kdenlive-cut-pauses":
+        "أنشئ نسخة أكثر تماسكًا من الخط الزمني بعد إزالة الفراغات الصامتة.",
+      "kdenlive-vertical-copy":
+        "حوّل مشروعًا عريضًا إلى نسخة 9:16 لا يزال بإمكانك تعديلها مقطعًا بمقطع.",
       "audacity-detect-plosives":
         "ضع علامات على الفرقعات والضربات في التسجيل الصوتي لتصحيح كل واحدة على حدة.",
       "audacity-tame-sibilance":
@@ -1566,6 +1572,10 @@ const arSA = {
       pireel: "قصّ المقاطع وأضف الترجمة النصية وصدّر ملف MP4.",
       presenton: "أعدّ مسودات الشرائح يدويًا أو بنموذج ذكاء اصطناعي تختاره.",
 
+      anarlog:
+        "دوّن ملاحظات الاجتماعات وانسخ الكلام نصيًا على جهاز Mac بشريحة Apple silicon يعمل بنظام macOS 26 أو أحدث.",
+      kdenlive:
+        "عدّل الفيديو على خط زمني متعدد المسارات على جهاز Mac بشريحة Apple silicon.",
       audacity: "نظّف تسجيلات البودكاست والمقابلات والتعليق الصوتي وقصّها.",
       "chrome-devtools": "افحص صفحات الويب المحلية في Chromium.",
       codeedit: "حرر المشاريع في محرر أصلي مكتوب بلغة Swift.",

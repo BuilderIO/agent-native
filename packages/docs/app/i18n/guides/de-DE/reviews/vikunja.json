@@ -285,12 +285,12 @@
       "t": "Vikunjas Demo"
     },
     "rev:vikunja:rep:fb[0].love": {
-      "h": "0ff01119bc2d",
-      "t": "**Einkaufsliste teilen.** Eine Person, die Vikunja zu Hause betreibt, sagt, dass ihrem Haushalt wegen schlechter Kommunikation keine Milch mehr ausgeht."
+      "h": "0176c4b03cf0",
+      "t": "**Haushaltslisten teilen** über einen Server zu Hause."
     },
     "rev:vikunja:rep:fb[0].miss": {
-      "h": "c87bb08bfa49",
-      "t": "**Tastatursteuerung.** Eine Person, die Vikunja ausprobiert hat, stellte fest, dass gängige Tastenkürzel nicht überall funktionieren."
+      "h": "9a05d8cbdf66",
+      "t": "**Einheitliche Tastenkürzel** in der gesamten App."
     },
     "rev:vikunja:rep:fb[0].q[0].text": {
       "h": "e5e6ebb96437",

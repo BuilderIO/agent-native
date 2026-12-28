@@ -487,7 +487,7 @@ export const codeServer: AppGuide = {
     {
       name: "VS Code",
       love: "People like **how quickly they can add support for another language** and open a project on a server over SSH.",
-      miss: "**An editor that stays responsive.** One developer sometimes switches to Sublime Text for a few days when VS Code slows down the computer.",
+      miss: "**An editor that stays responsive** without slowing down the rest of the computer.",
       quotes: [
         {
           text: "VSCode over SSH kinda rocks honestly. I use it with my server all the time.",

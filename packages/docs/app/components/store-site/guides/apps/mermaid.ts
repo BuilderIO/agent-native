@@ -376,8 +376,8 @@ export const mermaid: AppGuide = {
   reports: [
     {
       name: "Lucidchart",
-      love: "**Finished-looking diagrams.** One user praises the built-in AWS icons. Another uses Lucidchart for formal presentations.",
-      miss: "**The same thing for less.** One user says a free app covers the same work.",
+      love: "**Presentation-ready diagrams** and built-in AWS icons.",
+      miss: "**A lower price** for work that free tools can also handle.",
       quotes: [
         {
           emphasis: "worked well for me",

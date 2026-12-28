@@ -427,8 +427,8 @@ export const zed: AppGuide = {
   reports: [
     {
       name: "Zed",
-      love: "People praise **how fast and light Zed feels**. One developer who switched from VS Code liked being able to turn off AI.",
-      miss: "**Extensions they use in VS Code.** One developer couldn’t bring over a tool for chip designers. Another found it tiring to review many changed files in one view.",
+      love: "**A fast, lightweight editor** with the option to turn off AI.",
+      miss: "**More VS Code extensions** and an easier way to review changes across many files.",
       quotes: [
         {
           text: "It just works, it doesn’t lag, and it doesn’t eat all my RAM.",
@@ -453,7 +453,7 @@ export const zed: AppGuide = {
     {
       name: "VS Code",
       love: "People like **how quickly they can add support for another language** and open a project on a server over SSH.",
-      miss: "**An editor that stays responsive.** One developer sometimes switches to Sublime Text for a few days when VS Code slows down the computer.",
+      miss: "**An editor that stays responsive** without slowing down the rest of the computer.",
       quotes: [
         {
           text: "VSCode over SSH kinda rocks honestly. I use it with my server all the time.",
@@ -477,8 +477,8 @@ export const zed: AppGuide = {
     },
     {
       name: "Cursor",
-      love: "People praise **Cursor’s Tab suggestions**. One developer keeps the editor and the agents window open on the same project.",
-      miss: "**The familiar VS Code layout.** One developer was thinking of leaving Cursor because of the change.",
+      love: "**Tab suggestions** while writing code.",
+      miss: "**The familiar VS Code layout.**",
       quotes: [
         {
           text: 'Cursor Tab is just far better than any other "next edit" prediction I\'ve used.',

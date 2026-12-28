@@ -205,8 +205,8 @@ export const figma: GuideData = {
   feedback: [
     {
       name: "Figma",
-      love: "**Working together.** One person calls Figma’s tools for that “invaluable”.",
-      miss: "**Simpler menus.** One person says simple tasks now mean going through several menus, and that it’s hard for new users to learn.",
+      love: "**Editing designs together.**",
+      miss: "**Simpler menus** that make everyday tools easier to find.",
       quotes: [
         {
           text: "…Figma's collaborative features have been invaluable and so we use it for everything.",
@@ -224,8 +224,8 @@ export const figma: GuideData = {
     },
     {
       name: "FigCraft",
-      love: "**Less need for Figma.** One user said FigCraft had taken over most of their design work after a couple of months.",
-      miss: "**Editable layers when pasting into Figma.** One user says that pasting a design from FigCraft into Figma turns text and components into flat shapes.",
+      love: "**Doing everyday design work** without switching back to Figma.",
+      miss: "**Editable layers** when pasting designs into Figma.",
       quotes: [
         {
           text: "Ive been using Figcraft for a couple months now and its largely replaced Figma.",
@@ -243,8 +243,8 @@ export const figma: GuideData = {
     },
     {
       name: "OpenPencil",
-      love: "**A stand-in for Figma.** One person uses it in place of Figma and says it works fine for their needs.",
-      miss: "**Speed.** One person found OpenPencil “very laggy” for their work.",
+      love: "**An alternative to Figma** for everyday design work.",
+      miss: "**Smoother drawing.** Sketching can lag.",
       quotes: [
         {
           text: "I've been using OpenPencil as a drop-in replacement for Figma and it works fine for my needs.",

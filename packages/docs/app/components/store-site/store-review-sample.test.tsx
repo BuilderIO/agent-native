@@ -126,6 +126,14 @@ it.each(["figcraft", "photocraft"])(
     ).toBeTruthy();
   },
 );
+it("summarizes FilmCraft’s editing strengths and the risk of missing media", () => {
+  const { note } = sampleOf("filmcraft");
+  expect(note?.text).toContain("Premiere");
+  expect(note?.text).toContain("reconnecting missing footage");
+  expect(note?.text).not.toMatch(/one user|another/i);
+  expect(note?.anchor).toBe("#reports-filmcraft");
+});
+
 it("keeps T3 feedback alongside the linked takeaway", () => {
   open("t3");
   expect(screen.getByRole("heading", { name: "What users say" })).toBeTruthy();
@@ -144,7 +152,9 @@ it("keeps T3 feedback alongside the linked takeaway", () => {
 
 it("uses review evidence for each short note", () => {
   const notes = samples.filter((id) => sampleOf(id).note);
-  expect(notes).toHaveLength(53);
+  // oracle-change: Kdenlive now has a Store listing with a review sample.
+  expect(notes).toContain("kdenlive");
+  expect(notes).toHaveLength(54);
   for (const id of notes) {
     const { note } = sampleOf(id);
     const review = reviewFor(id);

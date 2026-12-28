@@ -2,6 +2,7 @@ import { clipSlide, lightcraftNightfall } from "./guides/clips";
 import type { GuideSlide, StudyClip } from "./guides/types";
 import { libraryOfCongress, works } from "./guides/works";
 import type { App } from "./store-content";
+import { workflowImage, cadcraftGroupCircles } from "./workflow-clips";
 
 // i18n-raw-literal-disable-file: English pages only. Other languages name the picture by app and number.
 
@@ -100,12 +101,6 @@ const pictures: Record<string, AppPicture[]> = {
       width: 2880,
       height: 1800,
       alt: "Immich with landscape photos grouped by day, and albums, favorites and the archive in the sidebar",
-    },
-    {
-      src: "/store-preview/apps/immich-2.webp?v=4cdb1fadf4fc",
-      width: 2880,
-      height: 1800,
-      alt: "A Travel highlights album in Immich with lighthouse and desert photos grouped by day",
     },
     {
       src: "/store-preview/apps/immich-3.webp?v=ceb7399d2be9",
@@ -232,18 +227,18 @@ const pictures: Record<string, AppPicture[]> = {
     {
       lead: true,
       src: "/store-preview/apps/zen.webp",
-      width: 2176,
-      height: 1360,
-      credit: [works.blueMarble, works.earthrise],
-      alt: "Zen’s Split View with Blue Marble and Earthrise side by side and both tabs grouped in the sidebar",
+      width: 1280,
+      height: 800,
+      credit: [works.zionPark, works.yellowstonePark],
+      alt: "Zen Split View shows the Zion and Yellowstone national park guides side by side.",
     },
   ],
   brave: [
     {
-      src: "/store-preview/apps/brave.webp?v=e6e3a86e8993",
-      width: 1600,
-      height: 1045,
-      alt: "Reading about Hallstatt in Brave, with its best-known view on screen.",
+      src: "/store-preview/apps/brave.webp?v=bf563f894285",
+      width: 1280,
+      height: 800,
+      alt: "Brave displaying Wikipedia’s article on photosynthesis.",
     },
     {
       lead: true,
@@ -255,6 +250,10 @@ const pictures: Record<string, AppPicture[]> = {
     },
   ],
   cadcraft: [
+    {
+      ...workflowImage(cadcraftGroupCircles),
+      optionalMod: "cadcraft-group-circles",
+    },
     {
       src: "/store-preview/guides/cadcraft/twin-vent.png",
       width: 1440,
@@ -446,9 +445,9 @@ const pictures: Record<string, AppPicture[]> = {
     },
     {
       src: "/store-preview/apps/jspaint-2.webp",
-      width: 888,
-      height: 555,
-      alt: "JS Paint showing a graffiti style yellow JS logo next to a cup holding brushes and a pencil",
+      width: 1280,
+      height: 800,
+      alt: "A house and sun drawn with simple shapes in JS Paint.",
     },
   ],
   presenton: [

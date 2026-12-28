@@ -109,8 +109,8 @@
       "t": "Scribus 中的双页通讯《The Heath Post》，配有石楠花和猫头鹰的照片；文本框之间有箭头，右侧显示页面对象列表和文本样式列表"
     },
     "alt:indesign:app:scribus.slides[0].caption": {
-      "h": "aaa46e1ad236",
-      "t": "版本 1.6.3，不是最新版本。"
+      "h": "a782d7b5eabc",
+      "t": "在 Scribus 中，箭头会显示文本如何在文本框之间流动。"
     },
     "alt:indesign:app:scribus.slides[0].credit.text": {
       "h": "a27a4e22587f",
@@ -517,8 +517,8 @@
       "t": "**掌控长篇文档，并让文本呈现得体。**"
     },
     "cmp:indesign:fb[0].miss": {
-      "h": "8bae6f3e7976",
-      "t": "**偶尔使用时价格合理，崩溃也更少。** 有人还保留着 InDesign 文件，但已经无法打开。"
+      "h": "62fb5672eb66",
+      "t": "**偶尔使用时价格更划算**，且崩溃更少。"
     },
     "cmp:indesign:fb[0].q[0].text": {
       "h": "a89db33bc6bc",

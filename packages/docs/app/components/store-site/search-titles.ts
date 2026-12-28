@@ -9,6 +9,8 @@ export const searchTitles: Partial<Record<string, string>> = {
   "/apps/store/actual-budget/":
     "Actual Budget - Monthly budgeting on your own computer",
   "/apps/store/appflowy/": "AppFlowy - Notes, databases and project plans",
+  "/apps/store/anarlog/": "Anarlog - Take meeting notes",
+  "/apps/store/kdenlive/": "Kdenlive - Edit video on multiple tracks",
   "/apps/store/audacity/": "Audacity - Record and edit audio",
   "/apps/store/brave/": "Brave Browser - Block ads and trackers",
   "/apps/store/calendar/":

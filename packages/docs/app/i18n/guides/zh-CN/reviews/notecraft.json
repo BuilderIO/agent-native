@@ -381,12 +381,8 @@
       "t": "NoteCraft Desktop 0.0.42 里打开着一个虚构的五页笔记本，在 Search all pages 输入 Aurora 会在页面旁打开结果下拉框，并在五个匹配中高亮相符的 closing-notes 片段，然后清除搜索回到打开的页面"
     },
     "rev:notecraft:story:searching-in-notecraft.img[1].alt": {
-      "h": "03f599ab0018",
-      "t": "NoteCraft 0.0.44 搜索框中输入了 QUERCUS，显示 Bench Notebook > General 下唯一匹配的笔记 Bench Scan，片段为 quercus 1 1"
-    },
-    "rev:notecraft:story:searching-in-notecraft.img[1].detail": {
-      "h": "3c8b445822ff",
-      "t": "印刷文字搜索结果"
+      "h": "304d8eb5e07c",
+      "t": "NoteCraft 搜索框中输入了 QUERCUS，显示 Bench Notebook > General 下唯一匹配的笔记 Bench Scan，片段为 quercus 1 1"
     },
     "rev:notecraft:v.bad[4]": {
       "h": "056e50b9d2f0",

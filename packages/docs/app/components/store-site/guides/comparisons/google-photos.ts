@@ -195,7 +195,7 @@ export const googlePhotos: GuideData = {
   feedback: [
     {
       name: "Google Photos",
-      love: "**Finding old photos and sharing with family.** One parent’s album adds pictures of their daughter automatically.",
+      love: "**Finding old photos** and sharing family albums that update automatically.",
       miss: "**A clean way out.** Large libraries leave as piles of zip files, sometimes with photos missing.",
       quotes: [
         {
@@ -220,8 +220,8 @@ export const googlePhotos: GuideData = {
     },
     {
       name: "Immich",
-      love: "**Owning their files without losing the comforts of Google Photos.** One user says the phone apps have improved.",
-      miss: "**Sharing with friends took some know-how for one person.** Several found updates tricky, and some were wary of upgrading again.",
+      love: "**Keeping control of their files** while retaining familiar photo search and mobile apps.",
+      miss: "**Easier upgrades** and simpler sharing with friends. Several people found updates tricky.",
       quotes: [
         {
           text: "I still keep the Google Photos app around for it's editing features but other than that, the Immich app does everything I need.",

@@ -109,8 +109,8 @@
       "t": "Scribus 裡一期兩頁的通訊《The Heath Post》，有石楠花和貓頭鷹的照片，文字框架之間有箭頭，右邊列出頁面物件與文字樣式"
     },
     "alt:indesign:app:scribus.slides[0].caption": {
-      "h": "aaa46e1ad236",
-      "t": "1.6.3 版，不是最新版。"
+      "h": "a782d7b5eabc",
+      "t": "在 Scribus 中，箭頭會顯示文字如何在各個文字框之間流動。"
     },
     "alt:indesign:app:scribus.slides[0].credit.text": {
       "h": "a27a4e22587f",
@@ -517,8 +517,8 @@
       "t": "**掌控長文件與好看的文字。**"
     },
     "cmp:indesign:fb[0].miss": {
-      "h": "8bae6f3e7976",
-      "t": "**偶爾使用公平的價格，當機更少。** 一位使用者仍有他們的 InDesign 檔案，卻再也開不了。"
+      "h": "62fb5672eb66",
+      "t": "對偶爾使用的族群來說**價格更親民**，且當機次數更少。"
     },
     "cmp:indesign:fb[0].q[0].text": {
       "h": "a89db33bc6bc",

@@ -337,12 +337,12 @@
       "t": "Downloads do Zettlr"
     },
     "rev:zettlr:rep:fb[0].love": {
-      "h": "db8405d96e6c",
-      "t": "**Escrever uma dissertação.** Uma pessoa usou o Zettlr para escrever uma dissertação de mestrado inteira. Outra trocou o Typora e gostou do fato de o Zettlr ser gratuito e de código aberto."
+      "h": "5d2ae8a89a0a",
+      "t": "**Projetos acadêmicos longos**, especialmente teses, em um editor gratuito e de código aberto."
     },
     "rev:zettlr:rep:fb[0].miss": {
-      "h": "390723bef95d",
-      "t": "**Manter os arquivos abertos atualizados.** Uma pessoa relata travamentos quando outro programa altera um arquivo aberto. Outra, que usava o Flatpak do Linux, precisou de outra ferramenta para abrir pastas fora de Documents."
+      "h": "fa1df89dfa5a",
+      "t": "**Manter arquivos atualizados** sem travar quando outro programa os edita. Abrir pastas também pode exigir passos extras no Linux."
     },
     "rev:zettlr:rep:fb[0].q[0].text": {
       "h": "5bd30bc708b6",

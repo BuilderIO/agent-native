@@ -1695,6 +1695,38 @@
     "app:anicraft:features.3": {
       "h": "1e50a7ade8ae",
       "t": "Erzeuge automatisch Bewegungen zwischen Schlüsselposen"
+    },
+    "app:kdenlive:overview": {
+      "h": "2063849a1267",
+      "t": "Bearbeite Videos auf einer Mehrspur-Zeitleiste auf einem Mac mit Apple Silicon."
+    },
+    "app:kdenlive:features.0": {
+      "h": "f1a6bcfe265d",
+      "t": "Videos über mehrere Spuren schneiden"
+    },
+    "app:kdenlive:features.1": {
+      "h": "bb6d20f88c63",
+      "t": "Sprache und Musik mischen"
+    },
+    "app:kdenlive:features.2": {
+      "h": "39e62054e902",
+      "t": "Untertitel hinzufügen"
+    },
+    "app:anarlog:overview": {
+      "h": "2a38be3d3018",
+      "t": "Mache Notizen neben einem Besprechungstranskript auf einem Mac mit Apple Silicon ab macOS 26."
+    },
+    "app:anarlog:features.0": {
+      "h": "f775ebad5697",
+      "t": "Während der Aufnahme Notizen schreiben"
+    },
+    "app:anarlog:features.1": {
+      "h": "bc649e1cf2b3",
+      "t": "Transkript lesen"
+    },
+    "app:anarlog:features.2": {
+      "h": "2b49de5edeff",
+      "t": "Besprechung zusammenfassen"
     }
   }
 }

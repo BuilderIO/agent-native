@@ -601,8 +601,8 @@
       "t": "DeckCraft 和 Google Slides 不支援 PPTM 檔案。如果您有沒有巨集的 PPTX 副本，請改用該檔案。在 PowerPoint for Mac 中，我們自行撰寫的巨集經過一般警告提示後可以執行，儲存後也仍然保留。我們沒有測試在 Windows 上製作的巨集。"
     },
     "cmp:powerpoint:fb[0].love": {
-      "h": "31353397a24e",
-      "t": "人們喜歡 PowerPoint 的 **快速圖表**和對齊東西。學術界有人稱它「準備研究簡報的最佳工具」。"
+      "h": "330ca97871f9",
+      "t": "**快速繪製圖表**以及對齊物件的工具。"
     },
     "cmp:powerpoint:fb[0].miss": {
       "h": "ef1d8ebda256",
@@ -625,8 +625,8 @@
       "t": "Hacker News, 2026"
     },
     "cmp:powerpoint:fb[1].love": {
-      "h": "78335dcdc0c0",
-      "t": "一位粉絲喜歡 **DeckCraft 在 modest 筆電上如何處理 PowerPoint 檔案**。"
+      "h": "382c57d6616b",
+      "t": "在規格普通的筆電上**處理 PowerPoint 檔案**。"
     },
     "cmp:powerpoint:fb[1].miss": {
       "h": "c171427715df",
@@ -661,8 +661,8 @@
       "t": "開發者讚美 **Open Slide 的 PDF 匯出**和它背後的想法。我們引用的讚美來自它的公開問題清單。"
     },
     "cmp:powerpoint:fb[2].miss": {
-      "h": "8c2f5d39ba59",
-      "t": "兩個人回報**到 PowerPoint 路上遺失動畫**，另一個人說表格在那裡很難編輯。這些報告來自 Open Slide 的公開問題清單，人們出問題時去那裡。"
+      "h": "fb9c9dd8ad32",
+      "t": "匯出至 PowerPoint 時保留**可編輯表格與完整動畫**。相關回報來自 Open Slide 的公開問題清單。"
     },
     "cmp:powerpoint:fb[2].q[0].text": {
       "h": "00f1420728a2",

@@ -245,8 +245,8 @@ export const onenote: GuideData = {
   feedback: [
     {
       name: "Microsoft OneNote",
-      love: "**Notes that stay in step everywhere.** One person has 20 years of lists and ideas in it, “perfectly synchronized across computers and mobile”.",
-      miss: "**An easier way out.** One person felt locked in, because OneNote saves notes in its own format.",
+      love: "**Notes that stay in sync** across devices over many years.",
+      miss: "**An easier way to move notes out** of OneNote’s own format.",
       quotes: [
         {
           text: "My life is in there - 20 years worth of todos, lists, thoughts, ideas, etc.. always evolving, perfectly synchronized across computers and mobile",
@@ -264,8 +264,8 @@ export const onenote: GuideData = {
     },
     {
       name: "NoteCraft",
-      love: "One person calls NoteCraft **the OneNote alternative they’d finally found**, though they’re waiting for touch and pen support to work. Another likes what it adds over OneNote.",
-      miss: "**Bringing notebooks over in one piece.** In an earlier version, one person lost some text, links and images when they imported theirs. These quotes come from its bug list, where people go when something breaks.",
+      love: "**A familiar alternative to OneNote**, though touch support is still a concern.",
+      miss: "**More complete notebook imports.** Older reports mention missing text, links and pictures.",
       quotes: [
         {
           text: "I love the app! I've finally found an alternative to OneNote. Unfortunately, I can't really use it yet because the touch and pen support isn't working properly",

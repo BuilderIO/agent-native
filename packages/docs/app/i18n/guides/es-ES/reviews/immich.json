@@ -89,10 +89,6 @@
       "t": "Fotos de paisajes en Immich agrupadas por día, con álbumes, favoritos y el archivo en la barra lateral"
     },
     "rev:immich:slides[1].alt": {
-      "h": "6824363fc8da",
-      "t": "Un álbum de momentos destacados de viajes en Immich con fotos de un faro y el desierto agrupadas por día"
-    },
-    "rev:immich:slides[2].alt": {
       "h": "e9213fdc05d7",
       "t": "Un faro en un cabo boscoso abierto en el visor de fotos de Immich"
     },
@@ -277,12 +273,12 @@
       "t": "En qué se diferencia la versión de Agent-Native"
     },
     "rev:immich:rep:fb[0].love": {
-      "h": "494f60eec7eb",
-      "t": "**Encontrar fotos antiguas y compartirlas con la familia.** El álbum de uno de los padres añade automáticamente fotos de su hija."
+      "h": "29872d8f1d6b",
+      "t": "**Encontrar fotos antiguas** y compartir álbumes familiares que se actualizan automáticamente."
     },
     "rev:immich:rep:fb[0].miss": {
-      "h": "f0ecd7a635eb",
-      "t": "**Descargar toda una biblioteca.** Google Takeout puede dividirla en varias descargas. Una persona informó de que faltaban fotos."
+      "h": "419e0028e112",
+      "t": "**Una forma más sencilla de exportar una biblioteca completa.** Takeout puede dividir la descarga en varios archivos comprimidos y algunos informes mencionan fotos perdidas."
     },
     "rev:immich:rep:fb[0].q[0].text": {
       "h": "37177798052b",
@@ -309,12 +305,12 @@
       "t": "Hacker News, 2026"
     },
     "rev:immich:rep:fb[1].love": {
-      "h": "cc3cc485cd76",
-      "t": "**Conservar sus fotos sin renunciar a la búsqueda.** Ahora solo usa Google Photos para editar."
+      "h": "a52b672c21cf",
+      "t": "**Conservar el control de sus fotos** sin renunciar a la búsqueda."
     },
     "rev:immich:rep:fb[1].miss": {
-      "h": "d8801e7c5dda",
-      "t": "**Actualizaciones en las que se puede confiar.** Las actualizaciones de versión pueden requerir ciertos conocimientos. A una persona también le resultó complicado compartir fotos con amigos y mantener su servidor privado."
+      "h": "9364ce19105a",
+      "t": "**Actualizaciones más sencillas** y una forma más fácil de compartir con amigos manteniendo el servidor privado."
     },
     "rev:immich:rep:fb[1].q[0].text": {
       "h": "ec9fb30b3f9b",
@@ -509,8 +505,8 @@
       "t": "Google Fotos subió las fotos antes. Immich fue mucho más rápido descargando el álbum. Crear un álbum tardó aproximadamente lo mismo en cualquiera de las dos apps."
     },
     "rev:immich:win.alt": {
-      "h": "6824363fc8da",
-      "t": "Un álbum de destacados de viajes en Immich con fotos de faros y desierto agrupadas por día"
+      "h": "1a77d108cf62",
+      "t": "Fotos de paisajes en Immich agrupadas por día, con álbumes, favoritos y el archivo en la barra lateral"
     },
     "rev:immich:story:share-an-album.clip.alt": {
       "h": "0e9823dae0f9",
