@@ -14,7 +14,7 @@ export const effectcraft: AppGuide = {
   name: "EffectCraft",
   path: "/apps/reviews/effectcraft/",
   quickTake:
-    "For animated titles in the **EffectCraft** web edition, budget space for large ProRes files. MP4 export can fail.",
+    "**EffectCraft** exported a short MP4 on our Mac, but relinking footage can leave you with color bars back in After Effects.",
   title: "EffectCraft review: A free After Effects alternative in 2027",
   description:
     "EffectCraft gives you layers, keyframes and a Graph Editor for free. See how it handles titles and transparent exports.",
@@ -130,7 +130,7 @@ export const effectcraft: AppGuide = {
       "The count comes from the first run, where we chose the missing clips again. After seeing that result, we ran them again and left the missing clips alone.",
     ],
     [
-      "We checked EffectCraft’s features against its documentation and source code. We tried the H.264 exports in the web edition (0.26.0) on M4 Mac minis, once by hand on macOS 26.6.2 and twice by script on 27.0.1.",
+      "We checked EffectCraft’s features against its documentation and source code. We tried the H.264 exports in the web edition (0.26.0) on M4 Mac minis, once by hand on macOS 26.6.2 and twice by script on 27.0.1. Those three attempts failed. In a later Chrome test with idle frame caching off, the render queue produced a 12-second H.264 video at 15 Mbps. All 300 frames decoded.",
     ],
     [
       "We exported a three-second ProRes 4444 title with the 0.27.0 Mac command-line tool. We checked one frame over a video in FFmpeg. The background showed through the half-transparent bar and stayed unchanged in clear areas. Rendering a one-minute 1080p film on the CPU with that tool used about 8 GB of memory at its peak. We haven’t measured GPU rendering in the desktop app.",
@@ -294,7 +294,7 @@ export const effectcraft: AppGuide = {
       "**A title can keep its transparent background.** ProRes 4444 exports from the command line can stay see-through over another clip, though we haven’t tried that in the version you install here.",
     ],
     bad: [
-      "**MP4 export failed.** H.264 export failed every time we tried in the version you install here; ProRes worked, though it creates much larger files.",
+      "**Test a short export first.** EffectCraft 0.26.0 exported a 12-second 1080p MP4 in Chrome on a Mac. Three earlier attempts failed.",
       "**Your After Effects work doesn’t move over cleanly.** Relinking footage and saving either dropped video layers or left color bars back in After Effects in our projects, and After Effects plug-ins and .ffx presets don’t work.",
       "**Long renders need plenty of memory.** One person rendering on a graphics card saw video memory climb with every frame.",
     ],
@@ -311,7 +311,7 @@ export const effectcraft: AppGuide = {
       "EffectCraft supports JavaScript expressions such as wiggle and loopOut, though one reviewer’s first wiggle broke a layer and had to be rewritten.",
     cameras: "EffectCraft has cameras and lights for 3D layers.",
     keying: "EffectCraft includes a green-screen keyer.",
-    mp4: "H.264 MP4 export failed every time we tried in the version you install here.",
+    mp4: "EffectCraft 0.26.0 exported a 12-second 1080p MP4 in Chrome on a Mac. Three earlier attempts failed.",
     mattes:
       "Use a track matte to control which parts of another layer show through.",
     nesting: "You can put one composition inside another.",
@@ -330,7 +330,7 @@ export const effectcraft: AppGuide = {
     ],
     [
       "Does EffectCraft work in a browser?",
-      "**Yes. The browser edition is the one you install here.** H.264 MP4 export failed every time we tried there, while ProRes worked.",
+      "**Yes.** EffectCraft 0.26.0 exported a 12-second 1080p MP4 in Chrome on a Mac. Three earlier attempts failed. ProRes also worked.",
       "About the browser version",
       "https://github.com/storytold/effectcraft/blob/main/docs/web.md",
     ],
