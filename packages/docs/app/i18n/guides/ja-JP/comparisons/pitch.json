@@ -337,8 +337,8 @@
       "t": "Pitch デッキは開きますか？"
     },
     "alt:pitch:compat.body": {
-      "h": "d5d592e5bc46",
-      "t": "**書き出した PowerPoint コピーは未テストです。** 有料の Pitch プランでは DeckCraft 向けに PowerPoint ファイルを書き出せますが、その受け渡しはテストしていません。\n\n**アニメーションとアップロードしたビデオは書き出しでは保持されません。** ビデオは静止画になり、Open Slide は書き出したデッキをインポートできません。"
+      "h": "62212e2040a0",
+      "t": "**Pitch からの PowerPoint エクスポートではアニメーションが失われ、アップロードした動画は静止画になります。** エクスポートには有料プランが必要です。\n\nDeckCraft は PowerPoint ファイルを開けますが、Pitch からのものは試していません。Open Slide はエクスポートされたデッキをインポートできません。"
     },
     "alt:pitch:compat.evidence": {
       "h": "474e44d79d78",
@@ -677,8 +677,8 @@
       "t": "Pitch デッキを無料の選択肢へ移せますか？"
     },
     "cmp:pitch:qa[2][1]": {
-      "h": "9cd85bf9f8fb",
-      "t": "**PowerPointファイルに書き出してDeckCraftで使い、元の資料はPitchに残しましょう。** プランに書き出し機能が含まれているか確認してください。Open Slideはファイルを読み込めず、Pitchから書き出したファイルをDeckCraftで試してもいません。"
+      "h": "0c433218d2b9",
+      "t": "**Pitch の元ファイルを保管してください。** 有料プランでは PowerPoint ファイルをエクスポートできますが、Pitch のエクスポートを DeckCraft で開くことは試していません。Open Slide はインポートできません。"
     },
     "cmp:pitch:qa[2][2]": {
       "h": "eda24d0c7020",

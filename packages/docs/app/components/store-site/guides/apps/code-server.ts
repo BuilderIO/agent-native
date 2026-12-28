@@ -54,7 +54,7 @@ export const codeServer: AppGuide = {
       blocks: [
         {
           text: [
-            "**We found 36 of the 50 most installed VS Code extensions in Open VSX.** That’s the catalog VS Code (OSS) uses. It included GitLens, Prettier and ESLint.",
+            "**You can find GitLens, Prettier and ESLint in Open VSX**, the extension catalog for VS Code (OSS).",
           ],
         },
         {
@@ -330,7 +330,7 @@ export const codeServer: AppGuide = {
           app: "VS Code extensions",
           cells: [
             { status: "partial", text: "36 of 50 listed" },
-            "Open VSX listed 36 of the 50 most installed VS Code extensions we checked (including GitLens, Prettier and ESLint); **Pylance, Live Share, Remote SSH, Dev Containers and Microsoft C#/C++ were missing.**",
+            "Of the 50 most installed VS Code extensions, Open VSX listed 36, including GitLens, Prettier and ESLint. **Pylance, Live Share, Remote SSH, Dev Containers and Microsoft’s C# and C++ tools were missing.**",
           ],
         },
       ],
@@ -361,7 +361,7 @@ export const codeServer: AppGuide = {
     "open-source":
       "VS Code (OSS) comes from VS Code’s open-source core. The app you download from Microsoft adds proprietary parts on top of that core.",
     "vscode-extensions":
-      "VS Code (OSS) uses Open VSX. We found 36 of the 50 most installed VS Code extensions listed there.",
+      "VS Code (OSS) uses Open VSX. Its catalog listed GitLens, Prettier and ESLint but lacked Pylance and Live Share.",
     panels:
       "VS Code extensions can add panels, such as a database browser or a live preview.",
     notebooks:

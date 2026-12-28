@@ -4385,6 +4385,9 @@ const messages = {
     scoreBreakdown: "{{app}} 目前得分的計算方式",
     gradeWeight: "佔評級的 {{n}}%",
     scoreWeight: "佔得分的 {{n}}%",
+    importChecks: "{{total}} 項匯入檢查中有 {{passed}} 項通過",
+    amplitudeImport:
+      "PostHog 成功匯入全部 10 個事件和 5 位使用者，並通過 248 項屬性檢查，但 10 個事件顯示的都是匯入程式的作業系統版本，而非訪客的版本。",
     openingCount: "{{total}} 個檔案中有 {{passed}} 個通過 · 僅測試開啟",
     otherFilesCount:
       "另一組 {{total}} 個檔案中有 {{passed}} 個通過 · 僅測試開啟",

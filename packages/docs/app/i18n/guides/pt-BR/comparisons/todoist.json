@@ -317,16 +317,16 @@
       "t": "Posso trazer meus projetos e tarefas do Todoist?"
     },
     "alt:todoist:compat.body": {
-      "h": "726027aa0bb1",
-      "t": "**Nenhum dos aplicativos foi testado com uma conta real do Todoist.**\n\nNa nossa verificação em CSV com duas linhas, o Vikunja descartou a data e a repetição de uma tarefa com vencimento “every Friday” sem aviso."
+      "h": "11f642514762",
+      "t": "**Uma tarefa com vencimento “toda sexta-feira” perdeu tanto a data quanto a repetição no Vikunja.** A importação CSV de duas linhas não deu nenhum aviso. Não transferimos uma conta real do Todoist para nenhum dos apps."
     },
     "alt:todoist:compat.evidence": {
       "h": "9b0137d3a04b",
       "t": "Guia do Vikunja para importar e exportar"
     },
     "alt:todoist:compat.table.takeaway": {
-      "h": "dc0dde452321",
-      "t": "**Nenhum dos importadores foi testado com uma conta real do Todoist**, e uma importação em CSV do Vikunja pode descartar datas repetidas sem aviso."
+      "h": "0ed436f2a27f",
+      "t": "**Verifique datas recorrentes após uma importação CSV para o Vikunja.** Elas podem desaparecer sem aviso. Nenhum dos importadores foi verificado aqui com uma conta real do Todoist."
     },
     "alt:todoist:compat.table.col[0]": {
       "h": "7bb0ccfb7d7b",
@@ -389,8 +389,8 @@
       "t": "O Super Productivity entende “every friday” ou “next tuesday 10am” apenas com um @ na frente."
     },
     "cmp:todoist:row:repeating.note": {
-      "h": "1db1abfe22aa",
-      "t": "O Vikunja pode repetir a cada duas semanas ou no mesmo dia todo mês, mas não na terceira sexta-feira. Quando digitamos “every 2 weeks” no Vikunja, ele definiu a repetição e também definiu hoje como data de vencimento."
+      "h": "ed3af8946984",
+      "t": "O Vikunja pode repetir a cada duas semanas ou no mesmo dia a cada mês, mas não na terceira sexta-feira. No Vikunja, digitar “a cada 2 semanas” fez a primeira tarefa vencer hoje e a definiu para repetir."
     },
     "cmp:todoist:row:projects.note": {
       "h": "752f07359582",
@@ -545,8 +545,8 @@
       "t": "Posso tirar minhas tarefas do Todoist?"
     },
     "cmp:todoist:qa[2][1]": {
-      "h": "584ea12d486b",
-      "t": "**Sim, os dois aplicativos oferecem importadores do Todoist.** O Super Productivity precisa de uma chave das configurações do Todoist e não consegue ler arquivos CSV, mas você ainda pode salvar cada projeto como CSV para guardar."
+      "h": "6efad9baf780",
+      "t": "**Ambos os apps oferecem importadores do Todoist**, embora não tenhamos movido uma conta real. O Super Productivity precisa de uma chave das configurações do Todoist e não consegue ler arquivos CSV.\n\nUma cópia em CSV ainda é útil para seus registros. Se você importá-la para o Vikunja, verifique as tarefas recorrentes em busca de datas faltando."
     },
     "cmp:todoist:qa[2][2]": {
       "h": "f34268e42a88",
@@ -673,8 +673,8 @@
       "t": "O Super Productivity tem sua nota de velocidade de nosso teste de 26 de dezembro com 3,000 tarefas. Ele não estava no teste com o Todoist."
     },
     "cmp:todoist:trial.gn[Vikunja]": {
-      "h": "fe3542ee9e7c",
-      "t": "Decisão apertada. O Vikunja importou 300 tarefas em cerca de 1 segundo e o Todoist levou 8.3. O Vikunja precisou de 3.1 segundos para abrir um projeto e rolar até o fim, e o Todoist de 1.4."
+      "h": "58fe5d4fa391",
+      "t": "O Vikunja quase conseguiu um B. Ele importou 300 tarefas em cerca de um oitavo do tempo que o Todoist precisou, mas levou mais de duas vezes mais tempo para abrir o projeto e rolar até o fim."
     },
     "alt:todoist:app:super-productivity.slides[2].clip.alt": {
       "h": "2efc2f6f80d4",
@@ -689,8 +689,8 @@
       "t": "Importar, abrir e concluir tarefas on-line"
     },
     "cmp:todoist:trial.gn[Todoist]": {
-      "h": "139c2d1c95c9",
-      "t": "Decisão apertada. Importar 300 tarefas levou 8.3 segundos no Todoist e cerca de 1 no Vikunja. O Todoist foi mais rápido ao abrir um projeto e ao concluir 250 tarefas de uma vez."
+      "h": "d65b504660d3",
+      "t": "O Todoist foi mais rápido para abrir o projeto e marcar 250 tarefas como concluídas. Importar 300 tarefas levou cerca de oito vezes mais tempo do que no Vikunja. O Todoist por pouco conseguiu um C."
     },
     "cmp:todoist:add[0].metric": {
       "h": "e2733f35ff00",
@@ -709,12 +709,12 @@
       "t": "Abrimos e recarregamos um projeto com 3.000 tarefas fictícias e buscamos oito delas no Chrome headless no mesmo Mac, com o servidor do Vikunja rodando nesse Mac. Usamos o Super Productivity 20.3.2 e o Vikunja 2.9.1. Executamos três rodadas, alternando qual aplicativo ia primeiro. Cronometramos cada busca a partir da última tecla pressionada até a tarefa correta aparecer e a página responder. Somamos as oito esperas, permitindo um décimo de segundo por busca antes de descontar pontos. O Vikunja exibiu 50 tarefas por vez. O Super Productivity desenhou todas as 3.000 linhas. Usamos a primeira imagem que permaneceu inalterada. Contar a partir do momento em que os títulos ficaram legíveis deu ao Vikunja 59 pontos em vez de 70, ainda um C. Esses tempos excluem a inicialização dos aplicativos e não indicam quanto tempo um servidor remoto levaria para responder."
     },
     "cmp:todoist:add[0].gn[Super Productivity]": {
-      "h": "786372f98d67",
-      "t": "Cronometrado em um projeto de 3.000 tarefas (abrir, recarregar e buscar), com o servidor do Vikunja rodando localmente."
+      "h": "c598082be917",
+      "t": "Esta nota cobre abrir, recarregar e pesquisar um projeto com 3,000 tarefas. O servidor do Vikunja rodou localmente."
     },
     "cmp:todoist:add[0].gn[Vikunja]": {
-      "h": "786372f98d67",
-      "t": "Cronometrado em um projeto de 3.000 tarefas (abrir, recarregar e buscar), com o servidor do Vikunja rodando localmente."
+      "h": "c598082be917",
+      "t": "Esta nota cobre abrir, recarregar e pesquisar um projeto com 3,000 tarefas. O servidor do Vikunja rodou localmente."
     }
   }
 }

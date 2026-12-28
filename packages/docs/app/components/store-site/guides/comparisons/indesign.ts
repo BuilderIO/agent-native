@@ -13,7 +13,7 @@ export const indesign: GuideData = {
         id: "open-indd-files",
         name: "Open .indd files",
         values: ["verified", "partial", "missing"],
-        note: "DesignCraft converts .indd files on open; all four we opened lost text (three were missing fonts) and endnotes are dropped without warning. Scribus cannot open .indd files, and 19 of 20 IDML layouts arrived with mistakes or empty.",
+        note: "DesignCraft’s command-line tool opened all four .indd files, but each lost text. Three lacked the original fonts. DesignCraft also drops endnotes without warning. Scribus needs an IDML copy, and even then most layouts needed repairs or opened empty.",
         sources: [
           "https://helpx.adobe.com/indesign/desktop/get-started/system-and-product-info/supported-file-formats.html",
           "https://github.com/storytold/designcraft/issues/3941",
@@ -227,13 +227,13 @@ export const indesign: GuideData = {
   questions: [
     [
       "Can DesignCraft open my .indd files?",
-      "Yes, through its command-line tool, though text may no longer fit and endnotes disappear without a warning. Install the original fonts first so headings don’t drop.",
+      "Yes, through the command-line tool. Even with the original fonts installed, some text no longer fit its frames. Endnotes disappear without warning.",
       "The open report about endnotes",
       "https://github.com/storytold/designcraft/issues/3941",
     ],
     [
       "Can I send my work back to someone with InDesign?",
-      "Only as IDML, because DesignCraft can’t save .indd, and only 5 of 16 returned layouts came back intact in InDesign.",
+      "DesignCraft can send back an IDML file, but it can’t save .indd. Most layouts changed when reopened in InDesign, and one file made InDesign crash.",
       "Moving files between the two",
       "https://github.com/storytold/designcraft/blob/main/docs/file-format-parity.md",
     ],

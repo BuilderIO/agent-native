@@ -213,6 +213,10 @@ export const onlyoffice: AppGuide = {
       id: "long-documents",
       heading: "Can it handle a thesis or long report?",
       body: "**We could replace text across a book and update its table of contents correctly.** In a budget PDF, some text moved within pages.\n\nONLYOFFICE lists footnotes, equations, a Headings panel and plugins for Zotero and Mendeley. One person had trouble styling individual words.\n\nIf you prefer a built-in bibliography, LibreOffice Writer includes one. One person wrote a dissertation in it.",
+      clip: {
+        ...onlyofficeContents,
+        alt: "In ONLYOFFICE, clicking headings in the sidebar jumps from the contents of a tide report to a chart near the end.",
+      },
       images: [
         {
           label: "ONLYOFFICE: a paper",

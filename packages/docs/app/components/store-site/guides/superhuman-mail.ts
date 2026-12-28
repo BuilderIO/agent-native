@@ -1,7 +1,7 @@
 import type { Trial } from "../store-fieldwork";
 
 const superhumanSummary =
-  "Superhuman opened the inbox in 0.65 seconds and a message in 0.71. Agent-Native Mail took 2.53 and 1.86 seconds. Mail was much faster at search. Seven searches took 0.64 seconds in total, compared with 2.14 in Superhuman.";
+  "Superhuman was quicker for reading new mail. Both the inbox and an individual message opened in under a second. Agent-Native Mail was quicker for finding old mail, finishing seven searches in less than a third of the time.";
 
 export const superhumanPerformance = {
   summary: superhumanSummary,
@@ -26,7 +26,7 @@ export const superhumanTrial = {
     Superhuman:
       "Superhuman opened the inbox and a message faster than Agent-Native Mail.",
     "Agent-Native Mail":
-      "Mail finished seven searches in 0.64 seconds. Superhuman took 2.14. Mail’s C was close to a D, but leaving out any one round kept it at C.",
+      "Mail’s advantage was search. Its C was close to a D, but leaving out any one round kept it at C.",
   },
   images: [],
   runs: [

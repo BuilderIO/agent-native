@@ -29,8 +29,8 @@
       "t": "如果要製作簡單的牆面或彩繪表面，MaterialCraft 就能完成整個流程。您可以建立圖樣、在模型上查看、用滑桿調整，並儲存遊戲或 3D 應用程式所需的圖像。"
     },
     "rev:materialcraft:snag": {
-      "h": "fbbce48c1f08",
-      "t": "**某些材質庫方塊在較高解析度下無法運作。** 180 個材質庫項目中有 17 個在 1024 像素下無法渲染。"
+      "h": "8ea8e6d795de",
+      "t": "**有些材質庫區塊在較高解析度下會失敗。** Dirt 4 就是其中一個在 1024 像素下無法渲染的圖案。"
     },
     "rev:materialcraft:comparison": {
       "h": "5697d03daef4",
@@ -41,8 +41,8 @@
       "t": "**如果您需要在其他應用程式中調整材質，請選擇 Designer。**它的 SBSAR 檔案會保留滑桿設定。\n\nMaterialCraft 以大量現成素材涵蓋基本需求。Designer 則提供更多字型選擇。"
     },
     "rev:materialcraft:takeaway": {
-      "h": "481a4ffc9244",
-      "t": "**如果你的遊戲或場景需要完成的影像，可以選擇 MaterialCraft。** 12 個 Designer 專案中只有 4 個傳回時外觀正確，所以它不是處理現有 SBS 材質庫的安全往返編輯器。\n\n**如果客戶需要可調整的 SBSAR 檔案，請繼續使用 Designer。** 在趕工期時它也更安全，因為簡化圖案或縮小尺寸不一定能修復失敗的渲染。"
+      "h": "5010ad45f6a9",
+      "t": "**如果你的遊戲或場景需要完成圖，就選 MaterialCraft。** 把原始 SBS 專案保留在 Designer 中，因為把檔案移回去可能改變完成效果，或破壞區塊之間的連接。\n\n**如果客戶需要可調整的 SBSAR 檔案，就繼續使用 Designer。** 在緊迫時限下它也更安全，因為簡化圖案或縮小尺寸不一定能修好失敗的渲染。"
     },
     "rev:materialcraft:feedback": {
       "h": "5a622464285f",
@@ -197,8 +197,8 @@
       "t": "我需要手動畫每一塊磁磚嗎？"
     },
     "rev:materialcraft:story:ready-made-parts.body": {
-      "h": "861e940c7a4a",
-      "t": "**先做一片磁磚，讓圖案自行重複。** 在這個釉面圖案中，一個方塊會改變每片磁磚的顏色，另一個方塊則讓邊緣變柔和。\n\n你也可以從現成的材質庫圖案開始，儘管 180 個中有 17 個在 1024 像素下無法渲染。"
+      "h": "f8fa3560b3c8",
+      "t": "**建構一塊磁磚，讓圖案自行重複。** 在這個釉面圖案中，一個區塊改變每一塊磁磚的顏色，另一個區塊柔化邊緣。\n\n你也可以從材質庫圖案開始。有些圖案，包括 Dirt 4，在 1024 像素下無法渲染。"
     },
     "rev:materialcraft:story:ready-made-parts.img[0].alt": {
       "h": "f46c83da3c61",
@@ -337,8 +337,8 @@
       "t": "Designer 的滑桿可在 Substance 3D Painter 中使用。如果兩個應用程式都已安裝，MaterialCraft 的滑桿可在 TextureCraft 桌面應用程式中使用。網頁版只能顯示這些滑桿。"
     },
     "rev:materialcraft:note:ready-made-blocks": {
-      "h": "bd5d1a5ede35",
-      "t": "180 個材質庫項目中有 163 個在 1024 像素下渲染正常，17 個失敗。"
+      "h": "64cff94004ef",
+      "t": "在 1024 像素下，163 個材質庫項目渲染乾淨，17 個失敗，包括 Dirt 4。"
     },
     "rev:materialcraft:note:svg-artwork": {
       "h": "c3f4e52400d8",

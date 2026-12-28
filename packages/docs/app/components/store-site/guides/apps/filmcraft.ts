@@ -186,7 +186,7 @@ export const filmcraft: AppGuide = {
       kind: "images",
       id: "color",
       heading: "Can FilmCraft grade a shot without plug-ins?",
-      body: "As in Premiere, the scopes sit beside the shot so you can watch the highlights as you adjust the picture.\n\nThere are separate wheels for shadows, midtones and highlights, though we’ve only looked at the scopes.\n\n**A look that depends on an OpenFX plug-in needs rebuilding**, because FilmCraft can’t load one.",
+      body: "**Watch the scopes as you adjust the shot.** In FilmCraft’s web editor, moving the Temperature slider changes the color of the mountains and shifts the red and blue graphs beside the picture.\n\nThe Mac screenshots show the same waterfall in both editors. FilmCraft also has separate wheels for shadows, midtones and highlights. We haven’t tried those wheels.\n\n**A look that depends on an OpenFX plug-in needs rebuilding**, because FilmCraft can’t load one.",
       images: [
         {
           label: "FilmCraft",
@@ -200,6 +200,7 @@ export const filmcraft: AppGuide = {
         },
       ],
       credit: [...creditParts([works.fjords])],
+      clip: filmcraftColorClip,
     },
     {
       kind: "images",

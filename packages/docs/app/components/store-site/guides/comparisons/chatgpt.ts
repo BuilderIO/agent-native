@@ -13,7 +13,7 @@ export const chatgpt: GuideData = {
       platform: "mac",
       scope: "Three rounds per job · Mac · December 27, 2026",
       summary:
-        "We timed opening the message box, pasting a long report and replacing the draft on the signed-out ChatGPT website and in Open WebUI running on the same Mac. We didn’t time AI answers. Opening times varied by about a third between rounds.",
+        "The signed-out ChatGPT website was ready for typing sooner, though opening times varied by about a third. Open WebUI on the same Mac pasted a 10,000-row report more than five times as fast and replaced it more than three times as fast. These results cover drafting only. Neither app sent the report to an AI.",
       method:
         "We started a fresh Chrome 161 process on an M4 Mac running macOS 26.6.2 and waited until we could type. ChatGPT loaded over the internet. Open WebUI 0.14.3 had sign-in disabled and its local server was already running. We pasted a 10,000-row report, then selected the whole draft and replaced it with a revised report. We waited for the last line and checked the full text each time. Both editors held the 1 MB draft. We never sent it or tested message limits. We alternated which app went first and took the middle of three times.",
       gradeNotes: {
@@ -76,12 +76,12 @@ export const chatgpt: GuideData = {
       plannedRounds: 7,
       scope: "Draft editing · Seven rounds on one Mac · December 27, 2026",
       summary:
-        "Gemini opened slightly sooner and cleared the draft faster. Open WebUI replaced it in 0.46 seconds against 7.05 seconds in Gemini. We timed the editors, not AI answers.",
+        "Gemini opened slightly sooner and cleared the draft faster. Replacing the draft was a different story. Open WebUI usually finished in under half a second, while Gemini needed about seven seconds in six of the seven attempts. These are editing times, not AI response times.",
       method:
         "We used signed-out Gemini over the internet and Open WebUI 0.14.3 on the same M4 Mac with its server already running. We used Chrome 159. Signed-out Gemini cut off drafts at 32,000 characters, so we used the same 28,900-character log in both apps. We sent nothing. Pasting took less than a second in both apps by the middle time, so we replaced it with clearing the draft. Gemini’s paste times varied from 0.30 to 1.41 seconds. Because the times varied, we decided before round four to run seven rounds and kept them all. Gemini’s opening times varied by 59.7%, replacement by 105.7% and clearing by 23.6%. One replacement took 0.35 seconds and the other six took 6.9 to 7.8 seconds. Google showed three layouts. We don’t know why the times differed.",
       gradeNotes: {
         Gemini:
-          "We tested the signed-out website against Open WebUI running on the same Mac. This measures editing a draft, not how fast answers arrive.",
+          "This grade covers draft editing on Gemini’s signed-out site compared with Open WebUI running on the same Mac. It says nothing about how fast answers arrive.",
         "Open WebUI":
           "The main table uses Open WebUI’s separate test against ChatGPT.",
       },

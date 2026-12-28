@@ -85,11 +85,13 @@ export function gradeSampleLabel(
         ? item.fileResult.instead
           ? t("grades.noImport")
           : t(
-              item.fileResult.otherFiles
-                ? "grades.otherFilesCount"
-                : item.fileResult.openingOnly
-                  ? "grades.openingCount"
-                  : "grades.fileCount",
+              item.fileResult.importChecks
+                ? "grades.importChecks"
+                : item.fileResult.otherFiles
+                  ? "grades.otherFilesCount"
+                  : item.fileResult.openingOnly
+                    ? "grades.openingCount"
+                    : "grades.fileCount",
               {
                 passed: item.fileResult.passed,
                 total: item.fileResult.total,

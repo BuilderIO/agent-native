@@ -381,8 +381,8 @@
       "t": "ComfyUI 能做影片嗎？"
     },
     "alt:midjourney:app:comfyui.rev.qa[2].a": {
-      "h": "1dec97c782b6",
-      "t": "**可以，不過影片模型需要大量時間和記憶體。** 有人用照片製作動畫時差點耗盡記憶體；另一人在 MacBook Pro 上花了一個多小時才完成 9 秒的影片。"
+      "h": "78f974312144",
+      "t": "**可以，但短短一段影片就可能吃掉大量時間和記憶體。** 一位 MacBook Pro 使用者花了一個多小時，才做出九秒的影片。另一位使用者在為照片做動畫時，記憶體差點用完。"
     },
     "alt:midjourney:app:comfyui.rev.qa[2].sources[0]": {
       "h": "e866c9eddf22",

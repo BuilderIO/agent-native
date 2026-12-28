@@ -265,8 +265,8 @@
       "t": "¿Puedo calcular cuánta memoria necesitan las texturas de mi juego?"
     },
     "rev:texturecraft:story:game-textures.body": {
-      "h": "08ae41dad600",
-      "t": "**El mod gratuito Budget maps calcula la memoria que necesitan las texturas del proyecto.** Al reducir aquí a la mitad el ancho y el alto, la estimación baja de 9.33 MB a 2.33 MB.\n\nTextureCraft incluye ajustes preestablecidos de exportación para Unreal, Unity, Godot y Roblox. Adobe incluye Unreal, Unity y Roblox para Painter.\n\nAmbas aplicaciones describen plantillas personalizadas para estudios que organizan los mapas de otra manera. No hemos probado las exportaciones en un motor de juego."
+      "h": "17b11911e080",
+      "t": "**El mod gratuito Budget maps estima la memoria necesaria para las texturas de tu proyecto.** En la imagen fija, reducir a la mitad el ancho y el alto baja la estimación de 9.33 MB a 2.33 MB.\n\nHay otra forma de reducir el uso de memoria. En el caso del jarrón y el soporte del clip, elegir formatos comprimidos y desactivar los niveles mip baja la estimación de 29.33 MB a 7 MB.\n\nTextureCraft enumera ajustes preestablecidos de exportación para Unreal, Unity, Godot y Roblox. Adobe enumera Unreal, Unity y Roblox para Painter.\n\nAmbos describen plantillas personalizadas para estudios que empaquetan los mapas de otra manera. No hemos probado las exportaciones en un motor de juego."
     },
     "rev:texturecraft:story:game-textures.img[0].alt": {
       "h": "10cdc99166a1",
@@ -495,6 +495,10 @@
     "rev:texturecraft:story:painting-by-hand.clip.alt": {
       "h": "2089e8acb3db",
       "t": "TextureCraft con una esfera blanca lisa a la izquierda y su textura plana en blanco a la derecha. El puntero pinta un trazo ancho rojo oscuro sobre la esfera, que también aparece en la textura plana, y luego se deshace el trazo."
+    },
+    "rev:texturecraft:story:game-textures.clip.alt": {
+      "h": "5ed29f06f67e",
+      "t": "En TextureCraft, Budget maps enumera cuánta memoria necesitan los mapas de textura de un jarrón de ladrillo y su soporte. Elegir formatos comprimidos sin niveles mip baja el total de 29.33 MB a 7 MB. Después se cierra la ventana."
     }
   }
 }

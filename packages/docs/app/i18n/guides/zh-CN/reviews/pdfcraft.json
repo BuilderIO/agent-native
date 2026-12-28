@@ -619,6 +619,10 @@
     "rev:pdfcraft:method[8][0]": {
       "h": "7cc5f653725f",
       "t": "在扫描检查中，Mac 上的 PdfCraft 命令行工具读取了十页转换为图片的英文页面。我们按字词匹配统计，不考虑顺序。我们没有测试手写或扫描仪。"
+    },
+    "rev:pdfcraft:story:pages.clip.alt": {
+      "h": "beac13d842b9",
+      "t": "在 PdfCraft 网页版中，把绿色页面从第 2 页拖到第 4 页后，黄色和紫色页面会向上移动。"
     }
   }
 }

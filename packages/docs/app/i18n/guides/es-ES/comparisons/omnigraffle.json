@@ -709,8 +709,8 @@
       "t": "¿Hay alguna aplicación gratuita que se parezca más a OmniGraffle?"
     },
     "cmp:omnigraffle:qa[5][1]": {
-      "h": "70e848724521",
-      "t": "**draw.io se parece más en estilo y es gratis.** Tiene formas formales y funciona en cualquier ordenador. Aún no lo hemos analizado."
+      "h": "243c88ff8073",
+      "t": "**Prueba draw.io para diagramas formales.** Su editor gratuito en el navegador tiene formas y plantillas listas para usar tanto en Mac como en Windows."
     },
     "cmp:omnigraffle:qa[5][2]": {
       "h": "0468da0ddde9",
@@ -721,8 +721,8 @@
       "t": "¿Quién debería cambiarse y quién debería seguir con OmniGraffle?"
     },
     "cmp:omnigraffle:qa[6][1]": {
-      "h": "bebd548161af",
-      "t": "**Los equipos que trabajan en varias plataformas y quienes hacen bocetos rápidos suelen preferir las herramientas gratuitas; quienes necesitan precisión y trabajar a gran escala suelen preferir OmniGraffle.** Si necesitas formas formales tanto en Windows como en Mac, echa un vistazo también a draw.io, que se parece más en estilo que cualquiera de las dos herramientas de navegador de aquí."
+      "h": "e92cb514f83c",
+      "t": "**Conserva OmniGraffle para dibujos precisos a escala.** Las herramientas gratuitas facilitan esbozar con personas en ordenadores distintos. Si necesitas formas formales tanto en Windows como en Mac, mira también draw.io, que es más parecido en estilo que cualquiera de las herramientas de navegador de esta comparativa."
     },
     "cmp:omnigraffle:qa[6][2]": {
       "h": "00ce8159e51f",
@@ -745,20 +745,20 @@
       "t": "Tiempos medianos de cuatro tareas, tres rondas cada una en Graphviz Online y Mermaid Live Editor · Linux · 27 de diciembre de 2026"
     },
     "cmp:omnigraffle:trial.summary": {
-      "h": "b20b43994996",
-      "t": "Mermaid Live Editor fue más rápido al abrir, editar y reemplazar un diagrama de flujo grande. Abrir el grafo de 300 nodos tardó unos 0,68 segundos en Mermaid Live Editor y 1,93 segundos en Graphviz Online. Cambiar una etiqueta tardó unos 0,47 segundos frente a 3,21 segundos, y reemplazar todo el texto tardó unos 0,18 segundos frente a 4,47 segundos. Exportar un PNG de 1216 píxeles de ancho tardó unos 0,31 segundos en ambos."
+      "h": "8580074bf5a5",
+      "t": "**Mermaid Live Editor redibujó un diagrama de flujo grande casi al instante** tras un cambio de etiqueta o un pegado que reemplazó todo el diagrama. Graphviz Online tardó varios segundos en mostrar cualquiera de los cambios.\n\nMermaid también abrió el gráfico más rápido. Ambas guardaron un PNG en aproximadamente un tercio de segundo."
     },
     "cmp:omnigraffle:trial.method": {
       "h": "12ef4df101c5",
       "t": "El 27 de diciembre de 2026, cronometramos Graphviz Online y Mermaid Live Editor desde copias locales en el mismo equipo Linux (8 núcleos, 30 GB de memoria), sin conexión en Chromium 156, sin iniciar sesión, con un perfil nuevo y vacío para cada turno de app. Creamos un diagrama de flujo con 300 nodos y 450 conexiones y lo escribimos tanto en DOT como en Mermaid. Abrir cronometró la navegación hasta que todo el dibujo estuvo en pantalla. Cambiar una etiqueta cronometró la edición con teclado del nombre de un nodo hasta que apareció el dibujo nuevo. Reemplazar cronometró pegar un segundo grafo del mismo tamaño hasta que se dibujó. Exportar cronometró el clic de descarga hasta que el archivo PNG estuvo completo, con 1216 píxeles de ancho en ambos editores. Comprobamos los 300 nodos, las 450 conexiones y las etiquetas después de cada tarea. Cada editor recibe una décima de segundo por tarea sin penalización, y una tarea solo cuenta si al menos un editor necesitó un segundo o más. Exportar tardó menos de un segundo en ambos, así que no cuenta para la nota. Alternamos qué editor iba primero durante tres rondas. Los diseños se ven distintos en cada editor. Graphviz Online dibujó el grafo como una sola columna alta, así que la imagen completa cuesta leerla de un vistazo. Estas notas comparan solo estos dos editores en Linux. No abarcan las páginas alojadas, Excalidraw, draw.io ni tldraw, y no se combinan con esas pruebas."
     },
     "cmp:omnigraffle:trial.gn[Graphviz Online]": {
-      "h": "5017ddac59b2",
-      "t": "Esta nota procede de una prueba independiente en Linux contra el otro editor únicamente. No se combina con draw.io, Excalidraw ni tldraw."
+      "h": "c269fd84207c",
+      "t": "Esta prueba separada en Linux compara solo Graphviz Online y Mermaid Live Editor. Las notas no incluyen draw.io, Excalidraw ni tldraw."
     },
     "cmp:omnigraffle:trial.gn[Mermaid Live Editor]": {
-      "h": "5017ddac59b2",
-      "t": "Esta nota procede de una prueba independiente en Linux contra el otro editor únicamente. No se combina con draw.io, Excalidraw ni tldraw."
+      "h": "c269fd84207c",
+      "t": "Esta prueba separada en Linux compara solo Graphviz Online y Mermaid Live Editor. Las notas no incluyen draw.io, Excalidraw ni tldraw."
     },
     "cmp:omnigraffle:speed[Graphviz Online]": {
       "h": "4c8bde0c9645",
@@ -773,16 +773,16 @@
       "t": "OmniGraffle y Excalidraw en un Mac"
     },
     "cmp:omnigraffle:add[0].summary": {
-      "h": "e8fde60de8c1",
-      "t": "Excalidraw abrió el dibujo de 2,400 formas en 0.92 segundos. OmniGraffle tardó 9.80 segundos solo en mostrar su ventana. Duplicar y eliminar 10,000 formas llevó en cada caso más de 10 segundos en OmniGraffle y menos de un segundo en Excalidraw."
+      "h": "99d2803fbad7",
+      "t": "Excalidraw abrió un dibujo con 2.400 formas en menos de un segundo. OmniGraffle necesitó casi diez segundos solo para mostrar su ventana. Duplicar 10.000 formas y eliminarlas llevó más de diez segundos cada acción en OmniGraffle y menos de un segundo en Excalidraw."
     },
     "cmp:omnigraffle:add[0].method": {
       "h": "1a68b0283caa",
       "t": "27 de diciembre de 2026 · Ejecutamos OmniGraffle 7.26.1 y Excalidraw en Chrome 159 en un Mac con macOS 26.6.2. Cargamos Excalidraw antes de desconectarnos. Creamos los mismos dibujos en el formato propio de cada app. Ambas apps ya estaban en ejecución. La apertura terminó cuando apareció la ventana de OmniGraffle porque no pudimos grabar su pantalla. En Excalidraw, esperamos a que apareciera el dibujo. Eso da ventaja a OmniGraffle. Repetimos la apertura después de que una prueba anterior incluyera el inicio de OmniGraffle.\n\nSeleccionamos las 10,000 formas antes de poner en marcha el cronómetro. Medimos el tiempo desde la pulsación de la tecla hasta que hubo 20,000 formas o el lienzo quedó vacío. Comprobamos el estado de selección de OmniGraffle y el lienzo de Excalidraw. Las herramientas de medición ya estaban en ejecución, así que los cronómetros excluyen el inicio de los scripts y las esperas. Sustituimos Move por Delete antes de la primera ronda porque mover la selección con una sola pulsación de tecla agotaba el tiempo en la práctica con OmniGraffle. Descartamos la exportación a PNG porque las apps empezaban a escribir en fases distintas del diálogo de guardado. Alternamos qué app iba primero y conservamos las tres rondas. Los tiempos de Delete en Excalidraw oscilaron entre 144 y 191 ms, una dispersión del 32.4% de la mediana. La diferencia de 47 ms estaba dentro de nuestro margen permitido de 100 ms."
     },
     "cmp:omnigraffle:add[0].gn[OmniGraffle]": {
-      "h": "51921ebf8714",
-      "t": "Comparamos OmniGraffle con Excalidraw en un Mac. La apertura se detuvo cuando apareció la ventana de OmniGraffle. Graphviz Online se midió por separado en Linux."
+      "h": "0431420570cf",
+      "t": "La comparación en Mac con Excalidraw da crédito a OmniGraffle en cuanto apareció su ventana. Los resultados de Graphviz Online proceden de una comparación separada en Linux."
     }
   }
 }

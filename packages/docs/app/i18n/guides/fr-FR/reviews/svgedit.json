@@ -125,8 +125,8 @@
       "t": "Ce qu’il vous faut"
     },
     "rev:svgedit:compat.table.takeaway": {
-      "h": "bd415bf89ae9",
-      "t": "**SVG-Edit ne peut ni ouvrir ni enregistrer les fichiers .ai**, et 13 SVG exportés sur 20 sont revenus corrects dans Illustrator."
+      "h": "9d7b0c0392eb",
+      "t": "**SVG-Edit ne peut ni ouvrir ni enregistrer les fichiers .ai.** Exportez d'abord un SVG et vérifiez ses couleurs et ses dégradés lorsque vous le rouvrez dans Illustrator."
     },
     "rev:svgedit:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -329,8 +329,8 @@
       "t": "Peut-on modifier une seule couleur après avoir vectorisé une photo ?"
     },
     "orig:illustrator:st:vectorcraft-trace-a-photo.body": {
-      "h": "6ed41a43bf00",
-      "t": "**Le développement du tracé a permis de modifier chaque forme séparément.** Nous avons changé une forme sur l’aile du papillon dans VectorCraft. Le tracé à 16 couleurs est passé de l’orange au marron et a ajouté des taches aux détails fins. Notre photo faisait 2,000 pixels de large, au-dessus des 1,500 recommandés par l’application."
+      "h": "d2785154a93a",
+      "t": "**L’expansion du tracé rend les zones individuelles modifiables**, même si les couleurs peuvent changer et que les détails fins peuvent paraître mouchetés. VectorCraft a transformé des zones orange sur l’aile du papillon en brun. Notre photo faisait 2 000 pixels de large, au-dessus des 1 500 recommandés par l’application."
     },
     "orig:illustrator:st:vectorcraft-trace-a-photo.img[0].alt": {
       "h": "d12dbbf84d84",
@@ -341,16 +341,16 @@
       "t": "**Aucune installation et un enregistrement rapide.** Même sur une carte détaillée de 19,533 formes, SVG-Edit a recoloré les formes et enregistré le SVG en quelques secondes."
     },
     "rev:svgedit:story:ungroup-and-curves.heading": {
-      "h": "1273d3f2b3a4",
-      "t": "Pouvez-vous dissocier un dessin importé et ajuster les courbes ?"
+      "h": "6d98bfa956a4",
+      "t": "Puis-je modifier une partie d'un dessin importé ?"
     },
     "rev:svgedit:story:ungroup-and-curves.b[0].t[0]": {
-      "h": "7c01bfa0d55c",
-      "t": "**Oui, vous pouvez dissocier les formes pour modifier une étiquette ou une courbe, même si des illustrations complexes peuvent se casser.** Dans SVG-Edit, la plume s’appelle Path tool, et un clic droit sur un groupe vous permet de dissocier ses éléments pour en modifier un."
+      "h": "1cb399b12177",
+      "t": "**Faites un clic droit sur un groupe et dissociez-le pour modifier une seule étiquette ou courbe.** SVG-Edit appelle sa plume l'outil Chemin."
     },
     "rev:svgedit:story:ungroup-and-curves.b[1].t[0]": {
-      "h": "6a240f885a89",
-      "t": "13 SVG Illustrator sur 20 sont revenus corrects après modification, même si deux ont divisé le texte en morceaux supplémentaires et que la plupart des problèmes concernaient les couleurs ou l'ombrage."
+      "h": "95ed1964c95e",
+      "t": "Des illustrations complexes peuvent changer sur le retour vers Illustrator. Deux dessins ont divisé le texte en morceaux supplémentaires, et la plupart des problèmes concernaient les couleurs ou les dégradés."
     },
     "rev:svgedit:story:ungroup-and-curves.b[2].t[0]": {
       "h": "312a19c02019",

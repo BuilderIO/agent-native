@@ -29,8 +29,8 @@
       "t": "Pour un mur simple ou une surface peinte, MaterialCraft couvre tout le processus. Vous pouvez créer le motif, le voir sur un modèle, le régler avec des curseurs et enregistrer les images nécessaires à un jeu ou à une application 3D."
     },
     "rev:materialcraft:snag": {
-      "h": "fbbce48c1f08",
-      "t": "**Certains blocs de bibliothèque échouent à des résolutions plus élevées.** 17 éléments de bibliothèque sur 180 n'ont pas pu être rendus à 1024 pixels."
+      "h": "8ea8e6d795de",
+      "t": "**Certains blocs de bibliothèque échouent à des résolutions plus élevées.** Dirt 4 était l'un des motifs qui ne se rendait pas à 1024 pixels."
     },
     "rev:materialcraft:comparison": {
       "h": "5697d03daef4",
@@ -41,8 +41,8 @@
       "t": "**Choisissez Designer si vous devez ajuster un matériau dans une autre application.** Ses fichiers SBSAR conservent vos réglages de curseurs.\n\nMaterialCraft couvre les besoins de base avec une grande bibliothèque d’éléments prêts à l’emploi. Designer vous offre plus de liberté avec les polices."
     },
     "rev:materialcraft:takeaway": {
-      "h": "481a4ffc9244",
-      "t": "**Choisissez MaterialCraft si votre jeu ou votre scène a besoin d'images finies.** Seuls 4 projets Designer sur 12 sont revenus avec le bon aspect, donc ce n'est pas un éditeur d'aller-retour sûr pour les bibliothèques SBS existantes.\n\n**Restez avec Designer si les clients ont besoin de fichiers SBSAR ajustables.** C'est aussi plus sûr en cas de délai serré, car simplifier un motif ou réduire sa taille ne corrigera pas toujours un rendu échoué."
+      "h": "5010ad45f6a9",
+      "t": "**Choisissez MaterialCraft si votre jeu ou votre scène a besoin d'images terminées.** Gardez vos projets SBS d'origine dans Designer car les y ramener peut changer le fini ou briser les connexions entre blocs.\n\n**Restez avec Designer si les clients ont besoin de fichiers SBSAR ajustables.** C'est aussi plus sûr avec un délai serré, car simplifier un motif ou réduire sa taille ne réparera pas toujours un rendu échoué."
     },
     "rev:materialcraft:feedback": {
       "h": "5a622464285f",
@@ -197,8 +197,8 @@
       "t": "Dois-je dessiner chaque carreau à la main ?"
     },
     "rev:materialcraft:story:ready-made-parts.body": {
-      "h": "861e940c7a4a",
-      "t": "**Construisez une tuile et laissez le motif se répéter.** Dans ce motif émaillé, un bloc change la couleur de chaque tuile et un autre adoucit les bords.\n\nVous pouvez aussi partir d'un motif de bibliothèque prêt à l'emploi, même si 17 éléments sur 180 n'ont pas pu être rendus à 1024 pixels."
+      "h": "f8fa3560b3c8",
+      "t": "**Construisez une tuile et laissez le motif se répéter.** Dans ce motif verni, un bloc change la couleur de chaque tuile et un autre adoucit les bords.\n\nVous pouvez aussi commencer avec un motif de bibliothèque. Certains, dont Dirt 4, n'ont pas réussi à se rendre à 1024 pixels."
     },
     "rev:materialcraft:story:ready-made-parts.img[0].alt": {
       "h": "f46c83da3c61",
@@ -337,8 +337,8 @@
       "t": "Les curseurs de Designer fonctionnent dans Substance 3D Painter. Ceux de MaterialCraft fonctionnent dans l’application de bureau TextureCraft si les deux applications sont installées. La version web les affiche uniquement."
     },
     "rev:materialcraft:note:ready-made-blocks": {
-      "h": "bd5d1a5ede35",
-      "t": "163 éléments de bibliothèque sur 180 ont été rendus proprement à 1024 pixels, et 17 ont échoué."
+      "h": "64cff94004ef",
+      "t": "À 1024 pixels, 163 éléments de bibliothèque se sont rendus proprement et 17 ont échoué, dont Dirt 4."
     },
     "rev:materialcraft:note:svg-artwork": {
       "h": "c3f4e52400d8",

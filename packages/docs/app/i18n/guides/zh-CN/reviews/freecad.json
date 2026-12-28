@@ -89,12 +89,12 @@
       "t": "FreeCAD 中红黑相间的 3D 打印机工具头安装在导轨上，左侧列出了其零件"
     },
     "rev:freecad:slides[0].alt": {
-      "h": "360ecd2c4103",
-      "t": "FreeCAD 炸开视图，展示一个虚构渡轮模型的分离零件。"
+      "h": "e567ed1ac76f",
+      "t": "在 FreeCAD 的爆炸视图中，2 颗螺丝从一块板上抬起。"
     },
     "rev:freecad:slides[0].clip.alt": {
-      "h": "360ecd2c4103",
-      "t": "FreeCAD 炸开视图，展示一个虚构渡轮模型的分离零件。"
+      "h": "e567ed1ac76f",
+      "t": "在 FreeCAD 的爆炸视图中，2 颗螺丝从一块板上抬起。"
     },
     "rev:freecad:slides[1].alt": {
       "h": "363fb836fc74",
@@ -249,8 +249,8 @@
       "t": "我可以检查零件是否能配合在一起吗？"
     },
     "rev:freecad:story:moving-assembly.body": {
-      "h": "b00c44668681",
-      "t": "**您可以检查零件如何移动，以及它们在哪里重叠。**关节可以让销钉沿轴滑动，爆炸视图则能帮助他人组装零件。\n\n要检查间隙，请选择处于特定位置的两个零件。我们尚未验证是否能在整个运动过程中自动检测碰撞。"
+      "h": "37a2ee64c5f2",
+      "t": "**你可以检查部件如何运动以及在哪里重叠。** 关节可以让销钉沿轴线滑动，爆炸视图则能显示每个部件的位置。注意观察 2 颗螺丝如何沿各自的轴线从板上抬起。\n\n检查间隙时，请在特定位置选中 2 个部件。我们尚未验证整个运动过程中自动碰撞检测的表现。"
     },
     "rev:freecad:story:moving-assembly.img[0].alt": {
       "h": "1585f041570d",
@@ -595,6 +595,10 @@
     "gr:reviews/freecad:SOLIDWORKS:Performance.st": {
       "h": "6cd49c0652e4",
       "t": "暂时无法测试"
+    },
+    "rev:freecad:story:moving-assembly.clip.alt": {
+      "h": "e567ed1ac76f",
+      "t": "在 FreeCAD 的爆炸视图中，2 颗螺丝从一块板上抬起。"
     }
   }
 }

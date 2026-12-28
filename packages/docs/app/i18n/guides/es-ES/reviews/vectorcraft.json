@@ -125,8 +125,8 @@
       "t": "¿Se abrirán tus archivos de Illustrator en VectorCraft?"
     },
     "rev:vectorcraft:compat.body": {
-      "h": "27e0beba83f9",
-      "t": "**Las capas y los efectos en vivo pueden cambiar al guardar de nuevo como .ai**, y 8 de 20 SVG exportados fallaron al volver a Illustrator (uno no estaba claro)."
+      "h": "b5838ee592ab",
+      "t": "**Conserva el archivo .ai original si necesitas sus capas y efectos en vivo.** Guardar de nuevo en .ai puede cambiar ambos."
     },
     "rev:vectorcraft:compat.evidence": {
       "h": "5475403f046b",
@@ -137,8 +137,8 @@
       "t": "Lo que aportas"
     },
     "rev:vectorcraft:compat.table.takeaway": {
-      "h": "3c0a4ef2a5d8",
-      "t": "**Los pinceles y los efectos pueden aplanarse en formas simples**, y solo 11 de 20 SVG exportados volvieron intactos en Illustrator."
+      "h": "6b5b9e4172b5",
+      "t": "**Los pinceles y efectos pueden aplanarse en formas simples.** Incluso los SVG pueden adquirir cuadros rosas detrás del texto cuando los reabres en Illustrator."
     },
     "rev:vectorcraft:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -169,16 +169,16 @@
       "t": "11 de 20 aprobados"
     },
     "rev:vectorcraft:compat.table.row[2].c[1]": {
-      "h": "978d0d672b61",
-      "t": "**Los cuadros rosas detrás del texto** y las líneas finas sobre zonas sólidas en los mapas fueron los dos problemas más frecuentes en los ocho dibujos que fallaron."
+      "h": "abcb9876eaee",
+      "t": "Ocho dibujos fallaron y uno fue difícil de juzgar. Los problemas más comunes fueron **cuadros rosas detrás del texto** y líneas finas sobre áreas sólidas en mapas."
     },
     "rev:vectorcraft:story:logo.heading": {
       "h": "284ecc5414fa",
       "t": "¿Puedes crear un logotipo a partir de formas simples?"
     },
     "rev:vectorcraft:story:logo.b[0].t[0]": {
-      "h": "4c72944add2e",
-      "t": "**Puede crear un logotipo con formas sencillas y seguir ajustando sus elementos.** Los elementos permanecen separados hasta que usa Pathfinder para unirlos o recortar uno de otro, algo que SVG-Edit no puede hacer."
+      "h": "a6013bbf5ef6",
+      "t": "**Puedes crear un logotipo a partir de formas simples y seguir ajustando las piezas.** Con el sol en su propia capa, puedes moverlo detrás de las montañas sin tocar las crestas. Pathfinder te permite unir formas o recortar una de otra, un paso que SVG-Edit no puede hacer."
     },
     "rev:vectorcraft:story:logo.b[1].img[0].alt": {
       "h": "d964d337df39",
@@ -241,8 +241,8 @@
       "t": "¿Puedo enviar un archivo de VectorCraft a alguien que use Illustrator?"
     },
     "rev:vectorcraft:qa[2][1]": {
-      "h": "b2b3787d1aa5",
-      "t": "**El PDF funciona para ver o imprimir**, mientras que 11 de 20 SVG exportados volvieron intactos en Illustrator. VectorCraft también guarda archivos .ai, aunque las capas y los efectos pueden perderse."
+      "h": "123c1e597f7d",
+      "t": "**Envía un PDF para verlo o imprimirlo.** Para editar, vigila la falta de capas y efectos en archivos .ai y líneas o cuadros sueltos en SVG."
     },
     "rev:vectorcraft:qa[2][2]": {
       "h": "d5c8e608b514",
@@ -369,8 +369,8 @@
       "t": "¿Puedes editar un solo color después de calcar una foto?"
     },
     "orig:illustrator:st:vectorcraft-trace-a-photo.body": {
-      "h": "6ed41a43bf00",
-      "t": "**Al expandir el calco, cada zona se pudo editar por separado.** Cambiamos una zona del ala de la mariposa en VectorCraft. El calco de 16 colores pasó de naranja a marrón y perdió detalle en las zonas finas. Nuestra foto tenía 2,000 píxeles de ancho, por encima de los 1,500 recomendados por la aplicación."
+      "h": "d2785154a93a",
+      "t": "**Expandir el trazado hace que las zonas individuales sean editables**, aunque los colores pueden cambiar y los detalles finos pueden verse moteados. VectorCraft convirtió en marrones las zonas naranjas del ala de la mariposa. Nuestra foto medía 2.000 píxeles de ancho, por encima de los 1.500 recomendados por la aplicación."
     },
     "orig:illustrator:st:vectorcraft-trace-a-photo.img[0].alt": {
       "h": "d12dbbf84d84",
@@ -459,6 +459,10 @@
     "orig:illustrator:win.alt": {
       "h": "e9645ce91f5f",
       "t": "Adobe Illustrator con un velero seleccionado en un póster de un lago de montaña y el panel de capas abierto"
+    },
+    "rev:vectorcraft:story:logo.clip.alt": {
+      "h": "43334330dc47",
+      "t": "Summit.svg en VectorCraft muestra crestas montañosas superpuestas y un sol alineado con el punto medio de destino, con cada trazado vectorial conservado en el panel Layers."
     }
   }
 }

@@ -595,6 +595,14 @@
     "hl:solidcraft[2].source": {
       "h": "dd17cd69c905",
       "t": "Hacker News，2026"
+    },
+    "rev:solidcraft:story:3d-printing.b[4].t[0]": {
+      "h": "eb6da4973dfa",
+      "t": "打印前，可选的 Check bed fit 模组会显示部件应以何种朝向放在打印机热床上。你可以设置部件周围需要预留多少空间。"
+    },
+    "rev:solidcraft:story:3d-printing.b[5].img[0].alt": {
+      "h": "58dc12b9a786",
+      "t": "SolidCraft 中有一块带孔的板。Check bed fit 显示，该部件在全部 6 种位置上都放得进打印机热床。随后将间隙改为 25 mm，然后关闭对话框。"
     }
   }
 }

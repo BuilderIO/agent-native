@@ -555,6 +555,10 @@
     "rev:univer:method[5][0]": {
       "h": "d4654af9e80b",
       "t": "Univer Sheets 的功能评分从 D 提升到 C，因为现在对于开发者在付费商业版中提供的功能，我们也给半分。免费版没有变化。"
+    },
+    "rev:univer:story:what-costs-extra.b[3].img[0].alt": {
+      "h": "42257525eaee",
+      "t": "Univer Sheets 中打开了一张虚构的仓库供货表，Quick pivot 面板也处于打开状态。切换到 Quick pivot 标签页后，会显示按仓库和商品划分的箱数总计，随后又回到 Sheet1。"
     }
   }
 }

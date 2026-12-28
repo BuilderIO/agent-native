@@ -317,16 +317,16 @@
       "t": "能带走 Todoist 项目和任务吗？"
     },
     "alt:todoist:compat.body": {
-      "h": "726027aa0bb1",
-      "t": "**两款应用都没有用真实 Todoist 账户测试过。**\n\n在我们的两行 CSV 检查中，Vikunja 把“every Friday”到期任务的日期和重复设置都无声地丢掉了。"
+      "h": "11f642514762",
+      "t": "**在 Vikunja 中，截止日期为“every Friday”的任务同时丢失了日期和重复设置。** 两行 CSV 导入没有发出任何警告。我们还未把真实的 Todoist 账户转移到任何一款应用中。"
     },
     "alt:todoist:compat.evidence": {
       "h": "9b0137d3a04b",
       "t": "Vikunja 导入导出指南"
     },
     "alt:todoist:compat.table.takeaway": {
-      "h": "dc0dde452321",
-      "t": "**两个导入器都没有用真实 Todoist 账户测试过**，Vikunja 的 CSV 导入可能会在没有警告的情况下丢掉重复日期。"
+      "h": "0ed436f2a27f",
+      "t": "**导入 CSV 到 Vikunja 后请检查重复日期。** 它们可能毫无警告地消失。这里两个导入工具都没有用真实 Todoist 账户验证过。"
     },
     "alt:todoist:compat.table.col[0]": {
       "h": "7bb0ccfb7d7b",
@@ -389,8 +389,8 @@
       "t": "Super Productivity 只在前面有 @ 时才理解“every friday”或“next tuesday 10am”。"
     },
     "cmp:todoist:row:repeating.note": {
-      "h": "1db1abfe22aa",
-      "t": "Vikunja 能每两周或每月同日重复，但不能第三个周五。在 Vikunja 打“every 2 weeks”时，它设了重复，也把今天设为到期日。"
+      "h": "ed3af8946984",
+      "t": "Vikunja 可以每两周重复，或每月同一天重复，但不能在第三个星期五重复。在 Vikunja 中输入“every 2 weeks”后，第一个任务的截止日期成了今天，并设置了重复。"
     },
     "cmp:todoist:row:projects.note": {
       "h": "752f07359582",
@@ -545,8 +545,8 @@
       "t": "我可以把任务从 Todoist 迁出吗？"
     },
     "cmp:todoist:qa[2][1]": {
-      "h": "584ea12d486b",
-      "t": "**可以，两款应用都提供 Todoist 导入工具。** Super Productivity 需要 Todoist 设置中的密钥，而且无法读取 CSV 文件，不过您仍可将每个项目保存为 CSV 以备查阅。"
+      "h": "6efad9baf780",
+      "t": "**两款应用都有 Todoist 导入工具**，不过我们还没有迁移真实账户。Super Productivity 需要 Todoist 设置中的密钥，且无法读取 CSV 文件。\n\nCSV 副本仍适合留存记录。如果你把它导入 Vikunja，请检查重复任务是否缺失日期。"
     },
     "cmp:todoist:qa[2][2]": {
       "h": "f34268e42a88",
@@ -673,8 +673,8 @@
       "t": "Super Productivity 的速度评级来自我们 12 月 26 日用 3,000 条任务做的测试。它没有参加这次和 Todoist 一起测的测试。"
     },
     "cmp:todoist:trial.gn[Vikunja]": {
-      "h": "fe3542ee9e7c",
-      "t": "难分高下。Vikunja 导入 300 条任务用了大约 1 秒，Todoist 用了 8.3 秒。Vikunja 打开项目并滚动到末尾用了 3.1 秒，Todoist 用了 1.4 秒。"
+      "h": "58fe5d4fa391",
+      "t": "Vikunja 接近 B 级。它导入 300 个任务的用时约为 Todoist 的八分之一，但打开项目并滚动到末尾的用时超过 Todoist 的两倍。"
     },
     "alt:todoist:app:super-productivity.slides[2].clip.alt": {
       "h": "2efc2f6f80d4",
@@ -689,8 +689,8 @@
       "t": "在线导入、打开和完成任务"
     },
     "cmp:todoist:trial.gn[Todoist]": {
-      "h": "139c2d1c95c9",
-      "t": "难分高下。导入 300 条任务，Todoist 用了 8.3 秒，Vikunja 用了大约 1 秒。Todoist 在打开项目和一次性完成 250 条任务这两项上更快。"
+      "h": "d65b504660d3",
+      "t": "Todoist 在打开项目和将 250 个任务标记为完成方面更快。导入 300 个任务约需 Vikunja 的八倍时间。Todoist 勉强获得 C 级。"
     },
     "cmp:todoist:add[0].metric": {
       "h": "e2733f35ff00",
@@ -709,12 +709,12 @@
       "t": "我们在同一台 Mac 上的无头 Chrome 中打开并重新加载了一个包含 3,000 个虚构任务的项目，并搜索了其中的八个任务，Vikunja 的服务器也运行在该 Mac 上。我们使用了 Super Productivity 20.3.2 和 Vikunja 2.9.1。我们进行了三轮测试，轮流切换先启动的应用。每次搜索均从最后一次按键开始计时，直到正确任务出现且页面响应为止。我们将八次等待时间相加，在扣分前每次搜索允许十分之一秒的缓冲。Vikunja 每次显示 50 个任务。Super Productivity 则绘制了全部 3,000 行。我们采用首次保持不变的画面作为基准。如果从标题可读时开始计算，Vikunja 的得分会从 70 分降至 59 分，仍为 C 级。这些时间不包含启动应用的时间，也不能反映远程服务器的响应耗时。"
     },
     "cmp:todoist:add[0].gn[Super Productivity]": {
-      "h": "786372f98d67",
-      "t": "在一个 3,000 个任务的项目上计时（打开、重新加载和搜索），Vikunja 的服务器在本地运行。"
+      "h": "c598082be917",
+      "t": "此评级涵盖打开、重新加载和搜索一个有 3,000 个任务的项目。Vikunja 的服务器在本地运行。"
     },
     "cmp:todoist:add[0].gn[Vikunja]": {
-      "h": "786372f98d67",
-      "t": "在一个 3,000 个任务的项目上计时（打开、重新加载和搜索），Vikunja 的服务器在本地运行。"
+      "h": "c598082be917",
+      "t": "此评级涵盖打开、重新加载和搜索一个有 3,000 个任务的项目。Vikunja 的服务器在本地运行。"
     }
   }
 }

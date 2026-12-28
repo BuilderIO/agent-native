@@ -549,8 +549,8 @@
       "t": "Thunderbird のクリップ: 架空の Orders フォルダを収録したものです。実際のメッセージは含まれていません。"
     },
     "orig:superhuman:perf.summary": {
-      "h": "39e9c7873cbb",
-      "t": "Superhuman は受信トレイを 0.65 秒、メッセージを 0.71 秒で開きました。Agent-Native Mail はそれぞれ 2.53 秒と 1.86 秒でした。検索では Mail の方がはるかに速かったです。7 件の検索は合計 0.64 秒で済み、Superhuman の 2.14 秒と比べてずっと短い時間でした。"
+      "h": "af0cc9dc2748",
+      "t": "Superhuman は新しいメールを読むのが速かったです。受信トレイも個別のメッセージも 1 秒以内に開きました。Agent-Native Mail は古いメールを見つけるのが速く、7 件の検索を所要時間の 3 分の 1 未満で終えました。"
     },
     "orig:superhuman:perf.scope": {
       "h": "67559622f850",
@@ -573,8 +573,8 @@
       "t": "受信トレイは 5 ラウンド、その他の作業はそれぞれ 3 ラウンド · Mac · 2026年12月27日"
     },
     "cmp:superhuman:trial.summary": {
-      "h": "39e9c7873cbb",
-      "t": "Superhuman は受信トレイを 0.65 秒、メッセージを 0.71 秒で開きました。Agent-Native Mail はそれぞれ 2.53 秒と 1.86 秒でした。検索では Mail の方がはるかに速かったです。7 件の検索は合計 0.64 秒で済み、Superhuman の 2.14 秒と比べてずっと短い時間でした。"
+      "h": "af0cc9dc2748",
+      "t": "Superhuman は新しいメールを読むのが速かったです。受信トレイも個別のメッセージも 1 秒以内に開きました。Agent-Native Mail は古いメールを見つけるのが速く、7 件の検索を所要時間の 3 分の 1 未満で終えました。"
     },
     "cmp:superhuman:trial.method": {
       "h": "f295aaed30b8",
@@ -585,8 +585,8 @@
       "t": "Superhuman は Agent-Native Mail より速く受信トレイとメッセージを開きました。"
     },
     "cmp:superhuman:trial.gn[Agent-Native Mail]": {
-      "h": "7470024c0515",
-      "t": "Mail は 7 件の検索を 0.64 秒で終えました。Superhuman は 2.14 秒でした。Mail の C は D に近い点数でしたが、どの 1 ラウンドを除外しても C のままでした。"
+      "h": "267f5b8057eb",
+      "t": "Mail の優位性は検索でした。その C は D に近かったですが、1 ラウンドを除外しても C のままに保たれました。"
     }
   }
 }

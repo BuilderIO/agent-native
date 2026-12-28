@@ -287,7 +287,7 @@ export const figma: GuideData = {
     ],
     [
       "Can a client click through my prototype?",
-      "**In Figma, yes, and in FigCraft partly.** Figma gives you a link that updates. FigCraft can export one file that opens offline, but screens change instantly, and scrolling and overlays are left out. Agent-Native Design supports links between screens during a presentation, which we haven’t tested. OpenPencil can’t link screens yet.",
+      "**Figma gives clients a link that stays up to date.** FigCraft exports a file they can click through offline, but screens change instantly and the file leaves out scrolling and overlays. Agent-Native Design supports links between screens during a presentation, which we haven’t tested. OpenPencil can’t link screens yet.",
       "What FigCraft prototypes can do",
       "https://github.com/storytold/figcraft/blob/f533b99c4247a59361053dc99c989ff48f6e2281/docs/prototyping-parity.md",
     ],

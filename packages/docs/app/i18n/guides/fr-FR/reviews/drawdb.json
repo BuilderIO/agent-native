@@ -101,12 +101,12 @@
       "t": "Schéma fictif de jardin botanique dans drawDB. Développer la table gardens dans la barre latérale et cliquer sur Add column ajoute une cinquième ligne à la carte de la table et fait passer Problems de 0 à 2. Annuler, puis réduire la table, ramène le schéma à son état initial."
     },
     "rev:drawdb:slides[1].alt": {
-      "h": "58b8963e96c6",
-      "t": "Boîte de dialogue d’exportation de drawDB pour un schéma portuaire fictif."
+      "h": "a531c3f8988c",
+      "t": "Le menu Exporter sous forme de dans drawDB ouvre l'option DBML pour une base de données de vols."
     },
     "rev:drawdb:slides[1].clip.alt": {
-      "h": "58b8963e96c6",
-      "t": "Boîte de dialogue d’exportation de drawDB pour un schéma portuaire fictif."
+      "h": "a531c3f8988c",
+      "t": "Le menu Exporter sous forme de dans drawDB ouvre l'option DBML pour une base de données de vols."
     },
     "rev:drawdb:perf": {
       "h": "9ef495e661ae",
@@ -285,8 +285,8 @@
       "t": "Puis-je partager un diagramme drawDB en privé ?"
     },
     "rev:drawdb:story:share.b[0].t[0]": {
-      "h": "514cefc1b2f2",
-      "t": "**Pour un diagramme privé, l’envoi direct d’un fichier est plus sûr.** Le code de drawDB montre que l’ouverture de Share peut mettre une copie en ligne avant l’envoi du lien. dbdiagram.io indique que les nouveaux diagrammes sont privés par défaut."
+      "h": "bb7bfc8818a3",
+      "t": "**Envoyer un fichier directement est l'option la plus sûre pour un schéma privé.** Choisissez Fichier → Exporter sous forme de → DBML pour envoyer les définitions de tables. Le code de drawDB montre que l'ouverture de Share peut mettre une copie en ligne avant même que vous envoyiez le lien. dbdiagram.io indique que les nouveaux schémas sont privés dès le départ."
     },
     "rev:drawdb:story:share.credit[0]": {
       "h": "6d490c2eb895",
@@ -587,6 +587,10 @@
     "gr:reviews/drawdb:dbdiagram.io:Performance.st": {
       "h": "f83d298e6751",
       "t": "Non noté"
+    },
+    "rev:drawdb:story:share.clip.alt": {
+      "h": "a531c3f8988c",
+      "t": "Le menu Exporter sous forme de dans drawDB ouvre l'option DBML pour une base de données de vols."
     }
   }
 }

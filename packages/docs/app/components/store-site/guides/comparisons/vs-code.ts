@@ -444,7 +444,7 @@ export const vsCode: GuideData = {
       other: "Cursor",
       extra: "VS Code (OSS)",
       sentence:
-        "We graded VS Code, Cursor and Zed together on December 27. Only VS Code (OSS) keeps its grade from December 24, when we used different files and jobs.",
+        "You can compare the December 27 grades for VS Code, Cursor and Zed directly. VS Code (OSS) keeps its December 24 grade, which covers different files and jobs.",
     },
   },
   additionalTrials: [

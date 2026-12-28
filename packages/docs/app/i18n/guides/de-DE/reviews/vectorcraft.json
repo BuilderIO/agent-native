@@ -125,8 +125,8 @@
       "t": "Lassen sich Ihre Illustrator-Dateien in VectorCraft öffnen?"
     },
     "rev:vectorcraft:compat.body": {
-      "h": "27e0beba83f9",
-      "t": "**Ebenen und Live-Effekte können sich verändern, wenn sie als .ai zurückgespeichert werden**, und 8 von 20 exportierten SVGs waren in Illustrator nicht mehr in Ordnung (eines war unklar)."
+      "h": "b5838ee592ab",
+      "t": "**Behalte die ursprüngliche .ai-Datei, wenn du ihre Ebenen und Live-Effekte brauchst.** Das Zurückspeichern nach .ai kann beides verändern."
     },
     "rev:vectorcraft:compat.evidence": {
       "h": "5475403f046b",
@@ -137,8 +137,8 @@
       "t": "Ihre Datei"
     },
     "rev:vectorcraft:compat.table.takeaway": {
-      "h": "3c0a4ef2a5d8",
-      "t": "**Pinsel und Effekte können zu einfachen Formen reduziert werden**, und nur 11 von 20 exportierten SVGs kamen in Illustrator intakt zurück."
+      "h": "6b5b9e4172b5",
+      "t": "**Pinselstriche und Effekte können zu einfachen Formen abflachen.** Selbst SVGs können rosa Kästen hinter Text bekommen, wenn du sie erneut in Illustrator öffnest."
     },
     "rev:vectorcraft:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -169,16 +169,16 @@
       "t": "11 von 20 bestanden"
     },
     "rev:vectorcraft:compat.table.row[2].c[1]": {
-      "h": "978d0d672b61",
-      "t": "**Rosa Kästen hinter Text** und feine Linien über einfarbigen Flächen auf Karten waren die beiden häufigsten Probleme bei den acht Zeichnungen, die scheiterten."
+      "h": "abcb9876eaee",
+      "t": "Acht Zeichnungen schlugen fehl und eine war schwer zu beurteilen. Die häufigsten Probleme waren **rosa Kästen hinter Text** und feine Linien über einfarbigen Bereichen auf Karten."
     },
     "rev:vectorcraft:story:logo.heading": {
       "h": "284ecc5414fa",
       "t": "Können Sie ein Logo aus einfachen Formen erstellen?"
     },
     "rev:vectorcraft:story:logo.b[0].t[0]": {
-      "h": "4c72944add2e",
-      "t": "**Sie können ein Logo aus einfachen Formen erstellen und die einzelnen Teile trotzdem weiter anpassen.** Die Teile bleiben getrennt, bis Sie sie mit Pathfinder verbinden oder eines aus einem anderen ausschneiden. Das kann SVG-Edit nicht."
+      "h": "a6013bbf5ef6",
+      "t": "**Sie können ein Logo aus einfachen Formen aufbauen und die Teile trotzdem noch anpassen.** Mit der Sonne auf einer eigenen Ebene können Sie sie hinter die Berge verschieben, ohne die Bergkämme zu berühren. Mit Pathfinder können Sie Formen verbinden oder eine Form aus einer anderen herausschneiden, was SVG-Edit nicht kann."
     },
     "rev:vectorcraft:story:logo.b[1].img[0].alt": {
       "h": "d964d337df39",
@@ -241,8 +241,8 @@
       "t": "Kann ich eine VectorCraft-Datei an jemanden mit Illustrator schicken?"
     },
     "rev:vectorcraft:qa[2][1]": {
-      "h": "b2b3787d1aa5",
-      "t": "**PDF funktioniert zum Anzeigen oder Drucken**, während 11 von 20 exportierten SVGs in Illustrator intakt zurückkamen. VectorCraft speichert auch .ai-Dateien, aber Ebenen und Effekte können fehlen."
+      "h": "123c1e597f7d",
+      "t": "**Sende ein PDF zum Ansehen oder Drucken.** Achte bei Bearbeitungen bei .ai-Dateien auf fehlende Ebenen und Effekte und bei SVGs auf verirrte Linien oder Kästen."
     },
     "rev:vectorcraft:qa[2][2]": {
       "h": "d5c8e608b514",
@@ -369,8 +369,8 @@
       "t": "Kannst du nach dem Nachzeichnen eines Fotos eine einzelne Farbe bearbeiten?"
     },
     "orig:illustrator:st:vectorcraft-trace-a-photo.body": {
-      "h": "6ed41a43bf00",
-      "t": "**Durch Erweitern der Nachzeichnung ließen sich einzelne Flächen bearbeiten.** In VectorCraft haben wir eine Fläche auf dem Schmetterlingsflügel geändert. Bei der Nachzeichnung mit 16 Farben wurde Orange zu Braun, und feine Details wurden fleckig. Unser Foto war 2,000 Pixel breit und damit größer als die von der App empfohlenen 1,500 Pixel."
+      "h": "d2785154a93a",
+      "t": "**Das Erweitern der Nachzeichnung macht einzelne Flecken bearbeitbar**, obwohl Farben kippen und feine Details fleckig wirken können. VectorCraft verwandelte orange Flecken auf dem Flügel des Schmetterlings in braun. Unser Foto war 2,000 Pixel breit, über den empfohlenen 1,500 der App."
     },
     "orig:illustrator:st:vectorcraft-trace-a-photo.img[0].alt": {
       "h": "d12dbbf84d84",
@@ -459,6 +459,10 @@
     "orig:illustrator:win.alt": {
       "h": "e9645ce91f5f",
       "t": "Adobe Illustrator mit ausgewähltem Segelboot auf einem Plakat zu einem Bergsee und geöffnetem Ebenenpanel"
+    },
+    "rev:vectorcraft:story:logo.clip.alt": {
+      "h": "43334330dc47",
+      "t": "Summit.svg in VectorCraft mit geschichteten Bergkämmen und einer Sonne, die auf den Zielmittelpunkt ausgerichtet ist. Die einzelnen Vektorpfade bleiben im Ebenen-Bedienfeld erhalten."
     }
   }
 }

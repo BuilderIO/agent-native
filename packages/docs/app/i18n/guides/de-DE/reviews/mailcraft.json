@@ -437,12 +437,12 @@
       "t": "MailCraft behält das dreiteilige Layout von Outlook und bietet eine einzeilige Multifunktionsleiste, um mehr Platz für Mails zu schaffen. Du kannst Nachrichten anheften, kennzeichnen oder farblich codieren und Konten unter All Inboxes zusammenführen.\n\n**Gmail behält seine Gruppen Promotions und Social.** Für andere Konten kannst du mit einem Rechtsklick auf einen Absender eigene Sortierregeln erstellen."
     },
     "rev:mailcraft:story:daily-triage.img[0].alt": {
-      "h": "525e898521b1",
-      "t": "Der Posteingang von MailCraft mit der auf eine Zeile reduzierten Multifunktionsleiste, der ein geöffnetes synthetisches Meeting-Update mit hoher Wichtigkeit im Lesebereich zeigt"
+      "h": "7812bd866088",
+      "t": "Das Durchscrollen der Beispielnachrichten in MailCraft hält die geöffnete E-Mail auf der rechten Seite im Blick."
     },
     "rev:mailcraft:story:daily-triage.img[0].detail": {
-      "h": "99cdd31b403c",
-      "t": "Reduzierte Multifunktionsleiste"
+      "h": "92dc6202312b",
+      "t": "Demo-Postfach (0.17.1)"
     },
     "rev:mailcraft:compat.table.row[4].c[0]": {
       "h": "9712d240a3df",
@@ -455,6 +455,14 @@
     "rev:mailcraft:story:meetings.b[2].img[0].detail": {
       "h": "0b20c69fc7ee",
       "t": "Lokaler Kalender"
+    },
+    "rev:mailcraft:story:daily-triage.img[1].alt": {
+      "h": "525e898521b1",
+      "t": "Der Posteingang von MailCraft mit der auf eine Zeile reduzierten Multifunktionsleiste, der ein geöffnetes synthetisches Meeting-Update mit hoher Wichtigkeit im Lesebereich zeigt"
+    },
+    "rev:mailcraft:story:daily-triage.img[1].detail": {
+      "h": "99cdd31b403c",
+      "t": "Reduzierte Multifunktionsleiste"
     }
   }
 }

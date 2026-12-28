@@ -109,8 +109,8 @@
       "t": "Ce que vous importez"
     },
     "rev:vikunja:compat.table.takeaway": {
-      "h": "dd931853f23f",
-      "t": "Ni l’importation directe depuis Todoist ni une vraie exportation CSV de Todoist n’ont été testées ici, et notre CSV à deux lignes a supprimé une date répétitive sans avertissement."
+      "h": "9743c8963593",
+      "t": "Une échéance récurrente a disparu sans avertissement dans notre exemple à deux lignes. Nous n'avons pas essayé de transfert direct ni de CSV exporté par Todoist lui-même."
     },
     "rev:vikunja:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -133,8 +133,8 @@
       "t": "Fonctionne après l’association des colonnes"
     },
     "rev:vikunja:compat.table.row[1].c[1]": {
-      "h": "75e7e5386456",
-      "t": "Définissez vous-même les colonnes du titre et de la date d’échéance (dans notre CSV à deux lignes, laisser la priorité non mappée a emporté les deux noms et la date simple, tandis qu’une étiquette comme @Rooms restait dans le titre). **Les dates répétitives comme “every Friday” peuvent arriver sans date, sans répétition et sans avertissement**."
+      "h": "e93008ad28cf",
+      "t": "Choisir les colonnes titre et date d'échéance et laisser la priorité vide a préservé à la fois les noms de tâches et la date ordinaire. @Rooms est resté dans le titre, et **« every Friday » a perdu à la fois la date et la répétition**."
     },
     "rev:vikunja:story:sharing-in-vikunja.heading": {
       "h": "8ca830222fe8",
@@ -349,8 +349,8 @@
       "t": "La version de test Android de Vikunja comprend un widget d’écran d’accueil."
     },
     "rev:vikunja:note:repeating": {
-      "h": "0f2ec22d5f3b",
-      "t": "Les tâches mensuelles se répètent à la même date, et les règles comme le premier mardi du mois ne sont pas encore prises en charge. Quand nous avons saisi « toutes les 2 semaines », Vikunja a défini la répétition et a aussi fixé la date d’échéance à aujourd’hui."
+      "h": "37ca3920f763",
+      "t": "Taper « every 2 weeks » définit aussi la première échéance à aujourd'hui. Les tâches mensuelles se répètent à la même date, donc vous ne pouvez pas en programmer une pour le premier mardi de chaque mois."
     },
     "rev:vikunja:note:subtasks": {
       "h": "653b2c705141",
@@ -361,8 +361,8 @@
       "t": "L’offre gratuite de Todoist enregistre trois éléments."
     },
     "rev:vikunja:note:import": {
-      "h": "faaf4e566aba",
-      "t": "Todoist ouvre les fichiers CSV et les listes Microsoft To Do. Il permet aussi d’importer des données depuis Todoist, Trello, TickTick et d’autres applications. Avec un fichier CSV de deux lignes créé au format Todoist, les colonnes choisies par défaut dans Vikunja auraient créé deux tâches sans titre ni date. Après avoir défini dans l’application les colonnes du titre et de la date d’échéance, et exclu la priorité, les deux noms et la date simple ont été importés. Une étiquette écrite sous la forme @Rooms est restée dans le titre, et « tous les vendredis » a été importé sans date, sans répétition et sans avertissement."
+      "h": "9abf8fdccf6e",
+      "t": "Todoist ouvre les fichiers CSV et les listes Microsoft To Do. Vikunja propose des imports depuis Todoist, Trello, TickTick et d'autres. Dans un CSV à deux lignes créé dans la mise en forme de Todoist, les propres choix de colonnes de Vikunja auraient donné deux tâches sans titre et sans dates. Après avoir défini les colonnes titre et date d'échéance dans l'application et laissé la priorité de côté, les deux noms et la date simple sont arrivés, une étiquette écrite @Rooms est restée dans le titre, et « every Friday » est arrivé sans date, sans répétition et sans avertissement."
     },
     "orig:todoist:plans": {
       "h": "a02571f881b4",

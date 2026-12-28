@@ -513,8 +513,8 @@
       "t": "Ce qu’ajoute la version payante d’Univer"
     },
     "alt:excel:compat.table.caption": {
-      "h": "a0e13e8149a1",
-      "t": "Nous avons terminé 20 classeurs dans chaque application."
+      "h": "de9b20262eed",
+      "t": "Chaque nombre compte combien des 20 classeurs ont réussi cette vérification."
     },
     "alt:excel:compat.table.col[0]": {
       "h": "530928c6328b",
@@ -829,8 +829,8 @@
       "t": "Hacker News, 2024"
     },
     "cmp:excel:trial.scope": {
-      "h": "8b552bd78235",
-      "t": "Nous avons évalué le recalcul, le filtrage, le tri, l’actualisation d’un tableau croisé dynamique et l’enregistrement d’un grand classeur dans Excel, LibreOffice Calc et GridCraft, sur le même Mac."
+      "h": "f39647f3eff4",
+      "t": "Excel, LibreOffice Calc et GridCraft sur le même Mac · Recalcul, filtrage, tri, actualisation des tableaux croisés dynamiques et enregistrement"
     },
     "cmp:excel:trial.metric": {
       "h": "32b032c53ddb",
@@ -897,8 +897,8 @@
       "t": "**La saisie d’un code produit peut le modifier.** Les cinq applications ont supprimé les zéros initiaux de 00123.\n\nExcel pour Mac a interprété MAR1 et 1-2 comme des dates, tandis que Calc les a conservés comme du texte. GenOffice Sheets, l’éditeur web de GridCraft et Univer n’ont converti que 1-2, même si Univer l’affichait toujours sous la forme 1-2.\n\nDans l’éditeur web de GridCraft et Univer, une apostrophe au début a permis de conserver 1-2 et 00123 tels qu’ils avaient été saisis."
     },
     "cmp:excel:qa[2][2]": {
-      "h": "b5c5a862d815",
-      "t": "Comment nous avons testé les fichiers"
+      "h": "fadbb8bb46c5",
+      "t": "Vérifications et résultats des classeurs"
     },
     "cmp:excel:qa[3][0]": {
       "h": "0567b929395d",
@@ -921,8 +921,8 @@
       "t": "**Un fichier enregistré peut s’ouvrir dans Excel avec une mise en page différente.** Le tableau compte les copies qui ont conservé notre modification et semblaient correctes dans les deux applications.\n\nLes copies provenaient de la version web de GridCraft, d’un script dans Calc et de l’outil en ligne de commande de GenOffice Sheets. Nous avons utilisé la fenêtre de GenOffice Sheets pour enregistrer un autre classeur lors du test de vitesse sous Linux.\n\nUniver présente l’export Excel comme une fonctionnalité payante."
     },
     "cmp:excel:qa[4][2]": {
-      "h": "b5c5a862d815",
-      "t": "Comment nous avons testé les fichiers"
+      "h": "fadbb8bb46c5",
+      "t": "Vérifications et résultats des classeurs"
     },
     "cmp:excel:qa[5][0]": {
       "h": "79c37c19ba03",
@@ -997,16 +997,16 @@
       "t": "Image du recalcul dans LibreOffice Calc : notre classeur de test dans Calc, décembre 2026, recadré sur la fenêtre Calc à partir d'une capture d'écran plus large."
     },
     "cmp:excel:add[0].gn[GenOffice Sheets]": {
-      "h": "565411e74f82",
-      "t": "Dans un contrôle distinct sur le classeur Excel importé de 120,000 lignes, le passage de B2 de 1 à 1.1 a laissé H5 à 2,471.6 au lieu de 2,718.76, même après recalcul et enregistrement. GenOffice a également indiqué que ce fichier était trop volumineux pour être trié. Une formule simple dans un nouveau classeur GenOffice s'est mise à jour correctement."
+      "h": "5d359eb01d6d",
+      "t": "GenOffice Sheets a conservé un total obsolète dans le classeur Excel importé même après recalcul et enregistrement. Changer B2 de 1 à 1.1 a laissé H5 à 2,471.6 au lieu de 2,718.76.\n\nGenOffice a aussi dit que les 120,000 lignes étaient trop nombreuses à trier. Une formule simple dans un nouveau classeur GenOffice s'est mise à jour correctement."
     },
     "cmp:excel:add[1].dn[GenOffice Sheets]": {
       "h": "3434eb1c4f3f",
       "t": "GenOffice Sheets 0.15.893 a obtenu un B et LibreOffice Calc 24.2.7 d’Ubuntu un A. Nous avons laissé de côté les formules et les PivotTables, car le 22 décembre, GenOffice n’a pas recalculé le classeur Excel et a refusé de le trier ou d’actualiser son PivotTable."
     },
     "cmp:excel:add[2].scope": {
-      "h": "27393e853a84",
-      "t": "Nous avons chronométré le démarrage de chaque application et l’ouverture du classeur, mais ces temps ne comptent pas pour la note."
+      "h": "7edd41387f2d",
+      "t": "Les temps de démarrage et d'ouverture ne comptent pas dans la note car chaque application s'est ouverte à une taille de fenêtre différente."
     },
     "cmp:excel:add[2].metric": {
       "h": "a5adaaed7521",

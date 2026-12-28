@@ -741,8 +741,8 @@
       "t": "Sur un Mac, LightCraft a appliqué l’exposition et le contraste d’un préréglage XMP. Les préréglages qui nécessitent un profil de couleur Adobe distinct peuvent sembler différents ou n’avoir aucun effet visible. darktable n’importe pas les fichiers de préréglages Lightroom comme préréglages. Il peut lire certaines retouches, comme l’exposition et le recadrage, à partir du petit fichier de paramètres (XMP) que Lightroom enregistre à côté d’une photo, même si ses créateurs préviennent que le résultat ne correspondra pas exactement. RawTherapee charge ses propres profils PP3 ; nous n’avons trouvé aucun moyen de charger des préréglages Lightroom."
     },
     "cmp:lightroom:row:export-photo.note": {
-      "h": "bcfe4837f116",
-      "t": "Dans Lightroom et LightCraft, vous pouvez enregistrer une photo modifiée en JPEG et choisir sa taille et sa qualité. L'application web de LightCraft a exporté des photos RAW uniques jusqu'à 42 mégapixels en pleine taille, mais a planté sur les exports uniques de 45 à 60 mégapixels essayés et à plusieurs reprises sur des lots avec une photo de 42 mégapixels. darktable et RawTherapee exportent aussi des JPEG en pleine taille avec la taille et la qualité choisies."
+      "h": "2c5f9a989c55",
+      "t": "Les quatre applications vous permettent de choisir la taille et la qualité JPEG. L’application web 0.23.0 de LightCraft a exporté des photos RAW individuelles allant jusqu’à 42 mégapixels à pleine taille. Elle a planté à plusieurs reprises sur des lots contenant une photo de 42 mégapixels et sur chaque exportation individuelle que nous avons essayée entre 45 et 60 mégapixels."
     },
     "cmp:lightroom:row:ratings-and-flags.note": {
       "h": "db9e923e187e",

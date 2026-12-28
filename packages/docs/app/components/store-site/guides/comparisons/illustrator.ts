@@ -298,13 +298,13 @@ export const illustrator: GuideData = {
       "https://github.com/storytold/vectorcraft#status",
     ],
     [
-      "Does it work on an iPad?",
-      "Illustrator has an iPad app. VectorCraft doesn't. It runs on Mac, Windows, Linux and in a desktop browser.",
+      "Can I use VectorCraft on an iPad?",
+      "No. Illustrator has an iPad app. VectorCraft runs on Mac, Windows, Linux and in a desktop browser.",
       "Where VectorCraft runs",
       "https://github.com/storytold/vectorcraft#readme",
     ],
     [
-      "What about Inkscape?",
+      "Can Inkscape save an Illustrator file?",
       "It’s a good fit for editable SVGs, but we couldn’t save an Illustrator .ai file from Inkscape.",
       "Inkscape",
       "https://inkscape.org/",

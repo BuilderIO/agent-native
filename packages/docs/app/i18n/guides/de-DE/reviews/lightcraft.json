@@ -813,12 +813,8 @@
       "t": "Ein weißer Leuchtturm, ein Holzhaus und ein windgepeitschter Baum am Meer in LightCraft. Ein Farbverlauf bewegt sich über das Foto nach unten und dunkelt es vom Himmel bis zum Zaun ab, dann bewegt er sich wieder nach oben."
     },
     "rev:lightcraft:story:develop-and-export.b[2].t[0]": {
-      "h": "a61f77f18c09",
-      "t": "**In der Web-Edition können große RAW-Dateien beim Export die App zum Absturz bringen.** Alle fünf einzelnen Fotos bis zu 42 Megapixeln wurden in voller Größe exportiert. Alle vier Fotos von 45 bis 60 Megapixeln ließen die App abstürzen, aber die Bearbeitungen waren noch da, als wir sie erneut öffneten."
-    },
-    "rev:lightcraft:story:develop-and-export.b[3].t[0]": {
-      "h": "9d234e6dc7d5",
-      "t": "Stapel von Fotos bis zu 30 Megapixeln funktionierten. Mit einem Foto mit 42 Megapixeln im Stapel stürzten sechs von acht Exporten ab."
+      "h": "a0224a293e79",
+      "t": "Achten Sie im Web-Editor auf das Histogramm über den Reglern. Wenn die Belichtung steigt, wandern die Spitzen nach rechts und der helle Himmel verliert Details. Ein Doppelklick auf den Regler setzt ihn zurück."
     },
     "rev:lightcraft:story:develop-and-export.b[1].img[0].alt": {
       "h": "65235d029c93",
@@ -837,18 +833,38 @@
       "t": "Canon RAW, dieselben Regler"
     },
     "rev:lightcraft:story:develop-and-export.b[4].t[0]": {
+      "h": "a61f77f18c09",
+      "t": "**In der Web-Edition können große RAW-Dateien beim Export die App zum Absturz bringen.** Alle fünf einzelnen Fotos bis zu 42 Megapixeln wurden in voller Größe exportiert. Alle vier Fotos von 45 bis 60 Megapixeln ließen die App abstürzen, aber die Bearbeitungen waren noch da, als wir sie erneut öffneten."
+    },
+    "rev:lightcraft:story:develop-and-export.b[5].t[0]": {
+      "h": "9d234e6dc7d5",
+      "t": "Stapel von Fotos bis zu 30 Megapixeln funktionierten. Mit einem Foto mit 42 Megapixeln im Stapel stürzten sechs von acht Exporten ab."
+    },
+    "rev:lightcraft:story:develop-and-export.b[3].img[0].detail": {
+      "h": "cedbb1899378",
+      "t": "Belichtung an einer Beispiellandschaft"
+    },
+    "rev:lightcraft:story:compare-shots.clip.alt": {
+      "h": "6dece53a1348",
+      "t": "LightCraft zeigt das Matterhorn nebeneinander in Schwarzweiß und in Farbe. Blink Compare wechselt an derselben Stelle in voller Größe zwischen beiden Ansichten hin und her und kehrt dann zur Nebeneinander-Ansicht zurück."
+    },
+    "rev:lightcraft:story:develop-and-export.b[3].img[0].alt": {
+      "h": "e0cd53414bd6",
+      "t": "LightCraft mit seiner integrierten LC01347-Beispiel-Landschaft geöffnet. Das Ziehen des Belichtungsreglers von 0.00 auf +2.34 hellt das Bild auf und verschiebt das Histogramm nach rechts, dann setzt ein Doppelklick auf den Regler die Belichtung auf 0.00 zurück."
+    },
+    "rev:lightcraft:story:develop-and-export.b[6].t[0]": {
       "h": "94403a23cc6e",
       "t": "**Die Bearbeitung blieb erhalten, auch wenn das JPEG nicht erschien.** In einer separaten Prüfung mit einer einzigen Canon RAW-Datei in LightCraft web 0.23.0 blieb das Exportfenster ohne Fehlermeldung geöffnet. Als wir Chrome beendeten und wieder öffneten, stand die Belichtung immer noch auf +1."
     },
-    "rev:lightcraft:story:develop-and-export.b[5].t[0]": {
+    "rev:lightcraft:story:develop-and-export.b[7].t[0]": {
       "h": "bd09e723f729",
       "t": "Mit „Datei → Bibliothek sichern“ wurde ein ZIP mit dem Originalfoto und seiner Belichtungseinstellung gespeichert. Bewahre eine Kopie außerhalb des Browsers auf, falls du dessen Speicher leerst."
     },
-    "rev:lightcraft:story:develop-and-export.b[6].img[0].alt": {
+    "rev:lightcraft:story:develop-and-export.b[8].img[0].alt": {
       "h": "02b1c366b7a9",
       "t": "LightCraft bestätigt, dass ein Originalfoto (27,7 MB) gesichert wurde, und bittet uns, die Datei an einem sicheren Ort aufzubewahren"
     },
-    "rev:lightcraft:story:develop-and-export.b[6].img[0].detail": {
+    "rev:lightcraft:story:develop-and-export.b[8].img[0].detail": {
       "h": "4ce2a4a515e5",
       "t": "Bibliothekssicherung"
     }

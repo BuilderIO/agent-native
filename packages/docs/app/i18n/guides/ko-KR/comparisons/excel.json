@@ -513,8 +513,8 @@
       "t": "Univer 유료 버전이 더하는 것"
     },
     "alt:excel:compat.table.caption": {
-      "h": "a0e13e8149a1",
-      "t": "앱마다 워크북 20개를 마쳤어요."
+      "h": "de9b20262eed",
+      "t": "각 숫자는 20개 통합 문서 중 해당 검사를 통과한 수를 셉니다."
     },
     "alt:excel:compat.table.col[0]": {
       "h": "530928c6328b",
@@ -829,8 +829,8 @@
       "t": "Hacker News, 2024"
     },
     "cmp:excel:trial.scope": {
-      "h": "8b552bd78235",
-      "t": "같은 Mac에서 Excel, LibreOffice Calc, GridCraft를 사용해 대용량 통합 문서의 재계산, 필터, 정렬, 피벗 테이블 새로 고침, 저장 시간을 측정했습니다."
+      "h": "f39647f3eff4",
+      "t": "같은 Mac에서 Excel, LibreOffice Calc, GridCraft · 재계산, 필터링, 정렬, PivotTable 새로 고침, 저장"
     },
     "cmp:excel:trial.metric": {
       "h": "32b032c53ddb",
@@ -897,8 +897,8 @@
       "t": "**제품 코드를 입력하면 값이 달라질 수 있습니다.** 다섯 앱 모두 00123의 앞자리 0을 없앴습니다.\n\nExcel for Mac은 MAR1과 1-2를 날짜로 처리했지만 Calc는 둘 다 텍스트로 유지했습니다. GenOffice Sheets, GridCraft 웹 편집기, Univer는 1-2만 변환했습니다. Univer에서는 표시값이 여전히 1-2였습니다.\n\nGridCraft 웹 편집기와 Univer에서는 앞에 아포스트로피를 붙이면 1-2와 00123을 입력한 그대로 유지할 수 있었습니다."
     },
     "cmp:excel:qa[2][2]": {
-      "h": "b5c5a862d815",
-      "t": "파일을 테스트한 방법"
+      "h": "fadbb8bb46c5",
+      "t": "통합 문서 검사와 결과"
     },
     "cmp:excel:qa[3][0]": {
       "h": "0567b929395d",
@@ -921,8 +921,8 @@
       "t": "**저장한 파일이 Excel에서 레이아웃이 달라진 채 열릴 수 있습니다.** 표는 편집 내용을 유지하고 두 앱 모두에서 제대로 보인 사본을 셉니다.\n\n사본은 GridCraft 웹 버전, Calc의 스크립트, GenOffice Sheets의 명령줄 도구에서 가져왔습니다. Linux 속도 테스트에서는 다른 통합 문서를 저장할 때 GenOffice Sheets 창을 사용했습니다.\n\nUniver는 Excel 내보내기를 유료 기능으로 나열합니다."
     },
     "cmp:excel:qa[4][2]": {
-      "h": "b5c5a862d815",
-      "t": "파일을 테스트한 방법"
+      "h": "fadbb8bb46c5",
+      "t": "통합 문서 검사와 결과"
     },
     "cmp:excel:qa[5][0]": {
       "h": "79c37c19ba03",
@@ -997,16 +997,16 @@
       "t": "LibreOffice Calc 재계산 사진: 더 큰 스크린샷에서 Calc 창 부분만 잘라낸, Calc에 불러온 저희 테스트 워크북 화면입니다 (2026년 12월)."
     },
     "cmp:excel:add[0].gn[GenOffice Sheets]": {
-      "h": "565411e74f82",
-      "t": "가져온 120,000행 Excel 워크북에 대한 별도 확인에서 B2를 1에서 1.1로 변경해도 재계산하고 저장한 뒤에도 H5는 2,718.76이 아닌 2,471.6으로 그대로 남아 있었다. GenOffice는 이 파일이 정렬하기에 너무 크다고도 표시했다. 새로 만든 GenOffice 워크북의 간단한 수식은 정상적으로 업데이트되었다."
+      "h": "5d359eb01d6d",
+      "t": "GenOffice Sheets는 재계산하고 저장한 뒤에도 가져온 Excel 통합 문서의 오래된 합계를 유지했습니다. B2를 1에서 1.1로 바꾸어도 H5는 2,718.76이 아니라 2,471.6으로 남았습니다.\n\nGenOffice는 120,000행을 정렬하기에 너무 많다고도 했습니다. 새 GenOffice 통합 문서의 간단한 수식은 올바르게 업데이트됐습니다."
     },
     "cmp:excel:add[1].dn[GenOffice Sheets]": {
       "h": "3434eb1c4f3f",
       "t": "GenOffice Sheets 0.15.893은 B, Ubuntu의 LibreOffice Calc 24.2.7은 A를 받았습니다. 수식과 피벗 테이블은 제외했는데, 12월 22일에 GenOffice가 Excel 통합 문서를 재계산하지 않았고 정렬하거나 피벗 테이블을 새로 고치기를 거부했기 때문입니다."
     },
     "cmp:excel:add[2].scope": {
-      "h": "27393e853a84",
-      "t": "각 앱 시작과 워크북 열기를 측정했지만 이 시간은 등급에 들어가지 않아요."
+      "h": "7edd41387f2d",
+      "t": "시작과 열기 시간은 각 앱이 다른 창 크기로 열렸기 때문에 등급에 포함하지 않습니다."
     },
     "cmp:excel:add[2].metric": {
       "h": "a5adaaed7521",

@@ -735,7 +735,7 @@ export const freecadExploded: StudyClip = {
     "/store-preview/guides/freecad/freecad-exploded-clip.webp?v=4abaaf36d7",
   width: 1280,
   height: 800,
-  alt: "FreeCAD exploded view separating the parts of an invented ferry model.",
+  alt: "Two screws lift out of a plate in FreeCAD’s exploded view.",
 };
 
 export const onlyofficeContents: StudyClip = {
@@ -806,7 +806,7 @@ export const mermaidPicture: StudyClip = {
   poster: "/store-preview/apps/mermaid-picture-clip.webp?v=a5ec7eaafa",
   width: 1280,
   height: 800,
-  alt: "Mermaid picture export of an invented ferry route diagram.",
+  alt: "A Mermaid diagram linking “Pick a date” to “Book the hall” zooms in and back out.",
 };
 
 export const drawdbExport: StudyClip = {
@@ -814,7 +814,7 @@ export const drawdbExport: StudyClip = {
   poster: "/store-preview/guides/drawdb/drawdb-export-clip.webp?v=9dbe6d7644",
   width: 1280,
   height: 800,
-  alt: "drawDB export dialog for an invented harbor schema.",
+  alt: "The Export as menu in drawDB opens the DBML option for a database of flights.",
 };
 
 export const rustyfilesRename: StudyClip = {

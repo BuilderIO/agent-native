@@ -697,8 +697,8 @@
       "t": "Ainda não testável"
     },
     "orig:chatgpt:perf.summary": {
-      "h": "4829ca7179ff",
-      "t": "Em quanto tempo você pode começar a digitar ou alternar entre conversas longas? É isso que a nota de velocidade cobre. Ela não diz nada sobre quanto tempo a IA leva para responder. O servidor local do Open WebUI já estava em execução quando iniciamos o Chrome. Iniciar o servidor também elevou o tempo mediano de inicialização para 5.51 segundos."
+      "h": "e98acd868e2d",
+      "t": "Em quanto tempo você pode começar a digitar ou trocar entre conversas longas? É isso que a nota de velocidade cobre. Ela não diz nada sobre quanto tempo a IA leva para responder. O servidor local do Open WebUI já estava rodando quando abrimos o Chrome. Iniciá-lo do zero levou a espera típica para cerca de cinco segundos e meio."
     },
     "orig:chatgpt:perf.scope": {
       "h": "d63962c323e7",
@@ -717,8 +717,8 @@
       "t": "Mediana de três rodadas por tarefa · Mac · 27 de dezembro de 2026"
     },
     "cmp:chatgpt:trial.summary": {
-      "h": "4829ca7179ff",
-      "t": "Em quanto tempo você pode começar a digitar ou alternar entre conversas longas? É isso que a nota de velocidade cobre. Ela não diz nada sobre quanto tempo a IA leva para responder. O servidor local do Open WebUI já estava em execução quando iniciamos o Chrome. Iniciar o servidor também elevou o tempo mediano de inicialização para 5.51 segundos."
+      "h": "e98acd868e2d",
+      "t": "Em quanto tempo você pode começar a digitar ou trocar entre conversas longas? É isso que a nota de velocidade cobre. Ela não diz nada sobre quanto tempo a IA leva para responder. O servidor local do Open WebUI já estava rodando quando abrimos o Chrome. Iniciá-lo do zero levou a espera típica para cerca de cinco segundos e meio."
     },
     "cmp:chatgpt:trial.method": {
       "h": "ae19b67cb4e7",
@@ -741,8 +741,8 @@
       "t": "Três rodadas por tarefa · Mac · 27 de dezembro de 2026"
     },
     "cmp:chatgpt:add[0].summary": {
-      "h": "1b3248f82b13",
-      "t": "Cronometramos a abertura da caixa de mensagens, a colagem de um relatório longo e a substituição do rascunho no site do ChatGPT sem sessão iniciada e no Open WebUI em execução no mesmo Mac. Não cronometramos as respostas da IA. Os tempos de abertura variaram em cerca de um terço entre as rodadas."
+      "h": "e1e28917b46f",
+      "t": "O site do ChatGPT sem login ficou pronto para digitar mais cedo, embora os tempos de abertura tenham variado em cerca de um terço. O Open WebUI no mesmo Mac colou um relatório de 10,000 linhas mais de cinco vezes mais rápido e o substituiu mais de três vezes mais rápido. Esses resultados cobrem apenas a redação. Nenhum dos apps enviou o relatório para uma IA."
     },
     "cmp:chatgpt:add[0].method": {
       "h": "9596b372f5f9",
@@ -761,16 +761,16 @@
       "t": "Edição de rascunho · Sete rodadas em um Mac · 27 de dezembro de 2026"
     },
     "cmp:chatgpt:add[1].summary": {
-      "h": "b48a5e27194b",
-      "t": "O Gemini abriu um pouco mais cedo e limpou o rascunho mais rápido. O Open WebUI substituiu o rascunho em 0.46 segundos, contra 7.05 segundos no Gemini. Medimos os editores, não as respostas da IA."
+      "h": "88c032a21105",
+      "t": "O Gemini abriu um pouco antes e limpou o rascunho mais rápido. Substituir o rascunho foi outra história. O Open WebUI geralmente terminava em menos de meio segundo, enquanto o Gemini precisou de cerca de sete segundos em seis das sete tentativas. Esses são tempos de edição, não tempos de resposta da IA."
     },
     "cmp:chatgpt:add[1].method": {
       "h": "c048eb1b1221",
       "t": "Usamos o Gemini sem login pela internet e o Open WebUI 0.14.3 no mesmo Mac M4 com seu servidor já em execução. Usamos o Chrome 159. O Gemini sem login cortava os rascunhos em 32,000 caracteres, então usamos o mesmo registro de 28,900 caracteres nos dois apps. Não enviamos nada. Colar levou menos de um segundo nos dois apps pela mediana dos tempos, então substituímos isso por limpar o rascunho. Os tempos de colar do Gemini variaram de 0.30 a 1.41 segundos. Como os tempos variaram, decidimos antes da quarta rodada executar sete rodadas e mantivemos todas elas. Os tempos de abertura do Gemini variaram 59.7%, a substituição variou 105.7% e a limpeza variou 23.6%. Uma substituição levou 0.35 segundos e as outras seis levaram de 6.9 a 7.8 segundos. O Google mostrou três layouts. Não sabemos por que os tempos diferiram."
     },
     "cmp:chatgpt:add[1].gn[Gemini]": {
-      "h": "58675313b28d",
-      "t": "Testamos o site sem login em comparação com o Open WebUI rodando no mesmo Mac. Isso mede a edição de um rascunho, não a rapidez das respostas."
+      "h": "a9b7321cf16e",
+      "t": "Esta nota cobre a edição de rascunhos no site sem login do Gemini em comparação com o Open WebUI rodando no mesmo Mac. Ela não diz nada sobre a rapidez com que as respostas chegam."
     },
     "cmp:chatgpt:add[1].gn[Open WebUI]": {
       "h": "3f5382cf6fac",

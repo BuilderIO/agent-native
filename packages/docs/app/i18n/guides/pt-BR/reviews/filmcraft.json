@@ -301,8 +301,8 @@
       "t": "O FilmCraft consegue corrigir a cor de uma tomada sem plug-ins?"
     },
     "rev:filmcraft:story:color.body": {
-      "h": "d71dac8fdcc0",
-      "t": "Como no Premiere, os escopos ficam ao lado da tomada para você acompanhar os realces enquanto ajusta a imagem.\n\nHá rodas separadas para sombras, meios-tons e realces, embora só tenhamos olhado para os escopos.\n\n**Um visual que depende de um plug-in OpenFX precisa ser reconstruído**, porque o FilmCraft não consegue carregá-lo."
+      "h": "c243faab39fa",
+      "t": "**Acompanhe os gráficos de monitoramento enquanto ajusta a cena.** No editor web do FilmCraft, mover o controle deslizante Temperature muda a cor das montanhas e desloca os gráficos vermelho e azul ao lado da imagem.\n\nAs capturas de tela no Mac mostram a mesma cachoeira nos dois editores. O FilmCraft também tem rodas separadas para sombras, meios-tons e brilhos. Não testamos essas rodas.\n\n**Um visual que depende de um plug-in OpenFX precisa ser refeito**, porque o FilmCraft não consegue carregar um."
     },
     "rev:filmcraft:story:color.img[0].alt": {
       "h": "573734d267fc",
@@ -623,6 +623,10 @@
     "rev:filmcraft:method[19][0]": {
       "h": "64da1e50a5d2",
       "t": "O Premiere Pro é a referência para o próprio formato, por isso a compatibilidade aparece como “Formato nativo”. A nota geral não a considera."
+    },
+    "rev:filmcraft:story:color.clip.alt": {
+      "h": "fcaa9982435d",
+      "t": "Área de trabalho Color Grading do FilmCraft ajustando Basic Correction Temperature (-55.2) no clipe de paisagem montanhosa Dawn.mp4, ao lado dos medidores RGB Parade em tempo real."
     }
   }
 }

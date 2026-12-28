@@ -437,12 +437,12 @@
       "t": "MailCraft conserve la disposition en trois volets d’Outlook et propose un ruban sur une seule ligne pour laisser plus de place aux messages. Vous pouvez épingler, marquer ou coder par couleur les messages et regrouper vos comptes sous All Inboxes.\n\n**Gmail conserve ses groupes Promotions et Social.** Pour les autres comptes, cliquez avec le bouton droit sur un expéditeur pour créer vos propres règles de tri."
     },
     "rev:mailcraft:story:daily-triage.img[0].alt": {
-      "h": "525e898521b1",
-      "t": "La boîte de réception de MailCraft avec le ruban réduit à une ligne, affichant une mise à jour de réunion synthétique à haute importance ouverte dans le volet de lecture"
+      "h": "7812bd866088",
+      "t": "Faire défiler les messages d'exemple de MailCraft garde l'e-mail ouvert visible à droite."
     },
     "rev:mailcraft:story:daily-triage.img[0].detail": {
-      "h": "99cdd31b403c",
-      "t": "Ruban réduit"
+      "h": "92dc6202312b",
+      "t": "Boîte de réception de démo (0.17.1)"
     },
     "rev:mailcraft:compat.table.row[4].c[0]": {
       "h": "9712d240a3df",
@@ -455,6 +455,14 @@
     "rev:mailcraft:story:meetings.b[2].img[0].detail": {
       "h": "0b20c69fc7ee",
       "t": "Calendrier local"
+    },
+    "rev:mailcraft:story:daily-triage.img[1].alt": {
+      "h": "525e898521b1",
+      "t": "La boîte de réception de MailCraft avec le ruban réduit à une ligne, affichant une mise à jour de réunion synthétique à haute importance ouverte dans le volet de lecture"
+    },
+    "rev:mailcraft:story:daily-triage.img[1].detail": {
+      "h": "99cdd31b403c",
+      "t": "Ruban réduit"
     }
   }
 }

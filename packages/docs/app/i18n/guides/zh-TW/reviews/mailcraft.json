@@ -437,12 +437,12 @@
       "t": "MailCraft 保留了 Outlook 的三窗格版面，並提供單列功能區，讓郵件有更多顯示空間。您可以釘選、旗標標記或以顏色標示郵件，並在「全部收件匣」下整合多個帳號。\n\n**Gmail 保留了「促銷內容」和「社交網路」群組。** 對於其他帳號，請在寄件者上按右鍵，建立您自己的排序規則。"
     },
     "rev:mailcraft:story:daily-triage.img[0].alt": {
-      "h": "525e898521b1",
-      "t": "MailCraft 的收件匣功能區收合為一列，閱覽窗格中開啟著一封合成的高重要性會議更新"
+      "h": "7812bd866088",
+      "t": "在 MailCraft 中捲動範例訊息時，右邊開啟的郵件會保持在檢視範圍內。"
     },
     "rev:mailcraft:story:daily-triage.img[0].detail": {
-      "h": "99cdd31b403c",
-      "t": "收合的功能區"
+      "h": "92dc6202312b",
+      "t": "示範收件匣 (0.17.1)"
     },
     "rev:mailcraft:compat.table.row[4].c[0]": {
       "h": "9712d240a3df",
@@ -455,6 +455,14 @@
     "rev:mailcraft:story:meetings.b[2].img[0].detail": {
       "h": "0b20c69fc7ee",
       "t": "本機行事曆"
+    },
+    "rev:mailcraft:story:daily-triage.img[1].alt": {
+      "h": "525e898521b1",
+      "t": "MailCraft 的收件匣功能區收合為一列，閱覽窗格中開啟著一封合成的高重要性會議更新"
+    },
+    "rev:mailcraft:story:daily-triage.img[1].detail": {
+      "h": "99cdd31b403c",
+      "t": "收合的功能區"
     }
   }
 }

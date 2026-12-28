@@ -437,12 +437,12 @@
       "t": "O MailCraft mantém o layout de três painéis do Outlook e oferece uma faixa de opções de uma única linha para deixar mais espaço para o e-mail. Você pode fixar, sinalizar ou codificar por cores as mensagens e combinar contas em Todas as caixas de entrada.\n\n**O Gmail mantém seus grupos Promoções e Social.** Para outras contas, clique com o botão direito em um remetente para criar suas próprias regras de organização."
     },
     "rev:mailcraft:story:daily-triage.img[0].alt": {
-      "h": "525e898521b1",
-      "t": "Caixa de entrada do MailCraft com a faixa de opções recolhida em uma linha, mostrando uma atualização sintética de reunião de alta importância aberta no painel de leitura"
+      "h": "7812bd866088",
+      "t": "Rolar pelas mensagens de exemplo do MailCraft mantém o e-mail aberto visível à direita."
     },
     "rev:mailcraft:story:daily-triage.img[0].detail": {
-      "h": "99cdd31b403c",
-      "t": "Faixa de opções recolhida"
+      "h": "92dc6202312b",
+      "t": "Caixa de entrada de demonstração (0.17.1)"
     },
     "rev:mailcraft:compat.table.row[4].c[0]": {
       "h": "9712d240a3df",
@@ -455,6 +455,14 @@
     "rev:mailcraft:story:meetings.b[2].img[0].detail": {
       "h": "0b20c69fc7ee",
       "t": "Calendário local"
+    },
+    "rev:mailcraft:story:daily-triage.img[1].alt": {
+      "h": "525e898521b1",
+      "t": "Caixa de entrada do MailCraft com a faixa de opções recolhida em uma linha, mostrando uma atualização sintética de reunião de alta importância aberta no painel de leitura"
+    },
+    "rev:mailcraft:story:daily-triage.img[1].detail": {
+      "h": "99cdd31b403c",
+      "t": "Faixa de opções recolhida"
     }
   }
 }

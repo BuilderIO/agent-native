@@ -44,7 +44,7 @@ export const materialcraft: AppGuide = {
   body: "**You still connect blocks to build a material and see the result on a model.** You can turn a setting into a slider, but you can’t send those controls to Painter as an SBSAR file.",
   result:
     "For a simple wall or painted surface, MaterialCraft covers the whole job. You can build the pattern, see it on a model, adjust it with sliders and save the images a game or 3D app needs.",
-  snag: "**Some library blocks fail at higher resolutions.** 17 of 180 library items failed to render at 1024 pixels.",
+  snag: "**Some library blocks fail at higher resolutions.** Dirt 4 was one of the patterns that wouldn’t render at 1024 pixels.",
   comparison: "Features",
   tradeoff:
     "**Choose Designer if you need to adjust a material in another app.** Its SBSAR files carry your sliders with them.\n\nMaterialCraft covers the basics with a large library of ready-made parts. Designer gives you more freedom with fonts.",
@@ -87,7 +87,7 @@ export const materialcraft: AppGuide = {
       kind: "images",
       id: "ready-made-parts",
       heading: "Do I need to draw every tile by hand?",
-      body: "**Build one tile and let the pattern repeat.** In this glazed pattern, one block changes the color of every tile and another softens the edges.\n\nYou can also start from a ready-made library pattern, though 17 of 180 failed to render at 1024 pixels.",
+      body: "**Build one tile and let the pattern repeat.** In this glazed pattern, one block changes the color of every tile and another softens the edges.\n\nYou can also start with a library pattern. Some, including Dirt 4, failed to render at 1024 pixels.",
       images: [
         {
           label: "MaterialCraft, Mac editor",
@@ -156,7 +156,7 @@ export const materialcraft: AppGuide = {
     },
   ],
   takeaway:
-    "**Choose MaterialCraft if your game or scene needs finished images.** Only 4 of 12 Designer projects came back looking right, so it isn’t a safe round-trip editor for existing SBS libraries.\n\n**Stay with Designer if clients need adjustable SBSAR files.** It’s also safer on a tight deadline, since simplifying a pattern or reducing its size won’t always fix a failed render.",
+    "**Choose MaterialCraft if your game or scene needs finished images.** Keep your original SBS projects in Designer because moving them back can change the finish or break connections between blocks.\n\n**Stay with Designer if clients need adjustable SBSAR files.** It’s also safer on a tight deadline, since simplifying a pattern or reducing its size won’t always fix a failed render.",
   feedback:
     "Designer gives you more control over what happens after you share a material. Compare the 18 tools below, including which sliders still work in another app.",
   method: [
@@ -217,7 +217,7 @@ export const materialcraft: AppGuide = {
     "adjust-in-painter":
       "Designer’s sliders work in Substance 3D Painter. MaterialCraft’s sliders work in TextureCraft’s desktop app if both apps are installed. Its web edition only displays them.",
     "ready-made-blocks":
-      "163 of 180 library items rendered cleanly at 1024 pixels, and 17 failed.",
+      "At 1024 pixels, 163 library items rendered cleanly and 17 failed, including Dirt 4.",
     "svg-artwork":
       "Designer and MaterialCraft leave out an SVG’s text unless you turn it into shapes first. Designer also doesn’t support gradients, and MaterialCraft leaves out linked pictures.",
     "image-export":

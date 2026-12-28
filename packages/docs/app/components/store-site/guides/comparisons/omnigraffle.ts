@@ -349,13 +349,13 @@ export const omnigraffle: GuideData = {
     ],
     [
       "Is there a free app that works more like OmniGraffle?",
-      "**draw.io is closer in style, and it’s free.** It has formal shapes and works on any computer. We haven’t reviewed it yet.",
+      "**Try draw.io for formal diagrams.** Its free browser editor has ready-made shapes and templates on both Mac and Windows.",
       "Someone who moved to draw.io",
       "https://news.ycombinator.com/item?id=31341535",
     ],
     [
       "Who should switch, and who should stay with OmniGraffle?",
-      "**Cross-platform teams and quick sketches favor the free tools; precision and scale favor OmniGraffle.** If you need formal shapes on Windows as well as Mac, look at draw.io too, which is closer in style than either browser tool here.",
+      "**Keep OmniGraffle for precise drawings to scale.** The free tools make it easier to sketch with people on different computers. If you need formal shapes on Windows as well as Mac, look at draw.io too, which is closer in style than either browser tool here.",
       "Everything in OmniGraffle Standard and Pro",
       "https://www.omnigroup.com/omnigraffle/specs/",
     ],

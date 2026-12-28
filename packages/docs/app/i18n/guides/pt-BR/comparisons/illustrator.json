@@ -353,8 +353,8 @@
       "t": "O que o VectorCraft lê e escreve"
     },
     "alt:illustrator:compat.table.takeaway": {
-      "h": "50635148d62e",
-      "t": "**Nenhum desses três aplicativos faz ida e volta de .ai nativo com confiabilidade**, e exportações em SVG ainda podem alterar efeitos ou fontes."
+      "h": "c566aa33d08d",
+      "t": "**Mantenha o Illustrator se um cliente precisar de um arquivo .ai editável de volta.** Até uma cópia em SVG pode alterar efeitos ou fontes."
     },
     "alt:illustrator:compat.table.caption": {
       "h": "7d9230c827c4",
@@ -385,12 +385,12 @@
       "t": "Salva .ai, mas sem confiabilidade"
     },
     "alt:illustrator:compat.table.row[0].c[2]": {
-      "h": "92c043558798",
-      "t": "11 de 20 desenhos passaram"
+      "h": "3cff4691b7b9",
+      "t": "11 passaram, 8 falharam, 1 incerto"
     },
     "alt:illustrator:compat.table.row[0].c[3]": {
-      "h": "47ac37bac151",
-      "t": "Alguns **pincéis e efeitos viram formas simples**. SVGs exportados podem ganhar caixas rosas atrás do texto e linhas finas sobre áreas sólidas do mapa (8 de 20 desenhos falharam e 1 ficou em dúvida)."
+      "h": "ed9b08e09f5d",
+      "t": "Alguns **pincéis e efeitos viram formas simples**. SVGs exportados podem ganhar caixas rosas atrás do texto e linhas finas sobre áreas sólidas de um mapa."
     },
     "alt:illustrator:compat.table.row[1].c[0]": {
       "h": "3340a18108ef",
@@ -457,8 +457,8 @@
       "t": "É possível editar uma única cor depois de vetorizar uma foto?"
     },
     "orig:illustrator:st:vectorcraft-trace-a-photo.body": {
-      "h": "04e8c01eabc7",
-      "t": "**Expandir o traçado torna cada trecho editável**, embora as cores possam mudar e os detalhes finos possam ficar com aparência manchada. No nosso caso, o laranja virou marrom em uma foto de 2.000 pixels, acima dos 1.500 recomendados pelo app."
+      "h": "d2785154a93a",
+      "t": "**Expandir o traçado torna manchas individuais editáveis**, embora as cores possam mudar e os detalhes finos possam ficar com aparência salpicada. O VectorCraft transformou manchas laranja na asa da borboleta em marrom. Nossa foto tinha 2,000 pixels de largura, acima dos 1,500 recomendados pelo app."
     },
     "orig:illustrator:st:vectorcraft-trace-a-photo.img[0].alt": {
       "h": "d12dbbf84d84",
@@ -665,20 +665,20 @@
       "t": "Status atual do VectorCraft"
     },
     "cmp:illustrator:qa[3][0]": {
-      "h": "f44a9222be7f",
-      "t": "Funciona em um iPad?"
+      "h": "b5221e464761",
+      "t": "Posso usar o VectorCraft em um iPad?"
     },
     "cmp:illustrator:qa[3][1]": {
-      "h": "1740c78c5f2d",
-      "t": "O Illustrator tem um app para iPad. O VectorCraft não. Ele funciona no Mac, Windows, Linux e em um navegador de desktop."
+      "h": "8903a50f62b8",
+      "t": "Não. O Illustrator tem um app para iPad. O VectorCraft roda em Mac, Windows, Linux e em um navegador desktop."
     },
     "cmp:illustrator:qa[3][2]": {
       "h": "e224b6a29cdd",
       "t": "Onde o VectorCraft é executado"
     },
     "cmp:illustrator:qa[4][0]": {
-      "h": "e966010f9b45",
-      "t": "E o Inkscape?"
+      "h": "b446647e4297",
+      "t": "O Inkscape pode salvar um arquivo do Illustrator?"
     },
     "cmp:illustrator:qa[4][1]": {
       "h": "f6a69d6c0467",
