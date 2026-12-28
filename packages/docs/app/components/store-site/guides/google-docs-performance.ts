@@ -66,6 +66,7 @@ export const googleDocsTrial: Trial = {
 export const googleDocsDesktopTrial: Trial = {
   graded: true,
   apart: true,
+  linkThrough: "Google Docs",
   fullGroup: true,
   platform: "mac",
   metric: "Replacing, undoing and saving in Google Docs and three desktop apps",
