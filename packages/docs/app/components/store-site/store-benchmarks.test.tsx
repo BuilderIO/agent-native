@@ -449,6 +449,11 @@ it("links each app in a single row and keeps grade explanations in the desktop c
   expect(row.cells.item(2)?.querySelector("a, button")).toBeNull();
   const grades = Array.from(row.cells).slice(3);
   expect(grades).toHaveLength(benchmarkFields.length);
+  const performanceLink =
+    grades[benchmarkFields.indexOf("Performance")]?.querySelector("a");
+  expect(performanceLink?.getAttribute("href")).toBe(
+    "/apps/reviews/excalidraw/",
+  );
   for (const cell of grades) {
     expect(cell.classList.contains("hidden")).toBe(true);
     expect(cell.classList.contains("lg:table-cell")).toBe(true);
