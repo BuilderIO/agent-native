@@ -670,8 +670,6 @@ it("gives Explode layers its terminal command and no Desktop Get button", () => 
 });
 
 it.each([
-  "cadcraft-group-circles",
-  "cadcraft-total-paths",
   "pdfcraft-interleave-scans",
   "audacity-tame-sibilance",
   "squoosh-crop-freely",
@@ -714,32 +712,37 @@ it("offers Smooth brush without the old recording", () => {
   ).toBe("/download/#store=mod/photocraft-smooth-brush");
 });
 
-// oracle-change: Match names in Univer now shows a clip instead of a pair of pictures.
-it.each(["ghostty-toggle-tabs"])(
-  "shows the verified pair for %s at its natural dimensions",
-  (id) => {
-    const mod = findMod(id);
-    const detail = modDetail(mod);
-    if (!detail || !("id" in detail) || !detail.before) throw new Error(id);
-    render(
+// oracle-change: Verified replacement recordings now show the actual commands.
+it.each([
+  "ghostty-toggle-tabs",
+  "cadcraft-group-circles",
+  "cadcraft-total-paths",
+])("shows the new %s recording at its natural size with its Get link", (id) => {
+  const mod = findMod(id);
+  const clip = modVideo(mod);
+  expect(clip).toMatchObject({
+    width: 1280,
+    height: 800,
+    src: expect.stringContaining("/mods/" + id + ".mp4?v="),
+    alone: {
+      poster: expect.stringContaining("/mods/" + id + "-result.webp?v="),
+    },
+  });
+  expect(modCardVideo(mod)).toEqual(clip);
+  const { container } = render(
+    <SnackbarProvider>
       <MemoryRouter>
         <StoreModDetail mod={mod} />
-      </MemoryRouter>,
-    );
-    for (const [step, frame] of [
-      ["before", detail.before],
-      ["after", detail],
-    ] as const) {
-      const image = screen.getByAltText(frame.alt);
-      expect(
-        image.closest("figure")?.querySelector("figcaption")?.textContent,
-      ).toBe("store.modDetail." + step);
-      expect(image.getAttribute("src")).toBe(frame.screenshot);
-      expect(image.getAttribute("width")).toBe(String(frame.width));
-      expect(image.getAttribute("height")).toBe(String(frame.height));
-    }
-  },
-);
+      </MemoryRouter>
+    </SnackbarProvider>,
+  );
+  expect(container.querySelectorAll("article video")).toHaveLength(1);
+  expect(
+    screen
+      .getByRole("link", { name: "store.modDetail.get" })
+      .getAttribute("href"),
+  ).toBe("/download/#store=mod/" + id);
+});
 
 it.each([
   "Paste table",

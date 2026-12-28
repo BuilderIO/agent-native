@@ -1557,7 +1557,7 @@
       "id": "ghostty-toggle-tabs",
       "app": "ghostty",
       "title": "Toggle tabs",
-      "summary": "Jump straight between logs and a shell even when six other tabs sit between them.",
+      "summary": "Press Command+B to switch between Shell and Logs. The demo uses fictional output.",
       "url": "https://www.agent-native.com/apps/mods/ghostty-toggle-tabs/",
       "status": "desktop"
     },
@@ -3029,7 +3029,7 @@
       "id": "filmcraft-copy-chapters",
       "app": "filmcraft",
       "title": "Copy chapters",
-      "summary": "Preview timeline markers as YouTube chapters and copy the timestamps.",
+      "summary": "Copy chapter timestamps from your markers for a YouTube video.",
       "url": "https://www.agent-native.com/apps/mods/filmcraft-copy-chapters/",
       "status": "source",
       "source": {
@@ -3477,7 +3477,7 @@
       "id": "pireel-import-captions",
       "app": "pireel",
       "title": "Import captions",
-      "summary": "Bring an SRT file onto the timeline as editable captions.",
+      "summary": "Click Import SRT and pick your .srt file to add editable captions to the timeline.",
       "url": "https://www.agent-native.com/apps/mods/pireel-import-captions/",
       "status": "source",
       "source": {
