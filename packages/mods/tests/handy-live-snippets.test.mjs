@@ -8,6 +8,7 @@ import {
   stat,
   symlink,
   writeFile,
+  chmod,
   mkdir,
 } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -179,4 +180,34 @@ test("turning off removes our files after the folder was moved and linked", asyn
   await writeFile(join(moved, "kept.txt"), "mine");
   assert.equal(await disableLiveSnippets(dir), "off");
   assert.deepEqual(await readdir(moved), ["kept.txt"]);
+});
+
+test("a hook that cannot work is reported, repaired or removed", async (t) => {
+  const dir = await data(t);
+  const hook = join(dir, "hooks", "transcription");
+  const config = join(dir, "hooks", "agent-native-snippets.json");
+  assert.equal(await enableLiveSnippets(dir, snippets), "on");
+
+  await chmod(hook, 0o600);
+  assert.equal(await liveSnippetState(dir), "broken");
+  assert.equal(await enableLiveSnippets(dir, snippets), "on");
+  assert.equal(await liveSnippetState(dir), "on");
+
+  await rm(config);
+  assert.equal(await liveSnippetState(dir), "broken");
+  assert.equal(await enableLiveSnippets(dir, snippets), "on");
+  assert.equal(await liveSnippetState(dir), "on");
+
+  for (const edit of ["{", '{"snippets":5}', '{"snippets":[null]}']) {
+    await writeFile(config, edit);
+    assert.equal(await liveSnippetState(dir), "broken");
+    assert.equal(await enableLiveSnippets(dir, snippets), "edited-snippets");
+    assert.equal(await readFile(config, "utf8"), edit);
+  }
+  await writeFile(config, JSON.stringify({ snippets }));
+  assert.equal(await liveSnippetState(dir), "on");
+
+  await chmod(hook, 0o600);
+  assert.equal(await disableLiveSnippets(dir), "edited-snippets");
+  assert.equal(await liveSnippetState(dir), "off");
 });

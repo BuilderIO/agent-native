@@ -93,7 +93,8 @@ export function liveSnippetProblem(
   return null;
 }
 
-export type LiveSnippetState = "off" | "on" | "other-hook";
+/** "broken" means our hook is in place but dictation is pasted unchanged. */
+export type LiveSnippetState = "off" | "on" | "broken" | "other-hook";
 
 function digest(snippets: unknown): string {
   return createHash("sha256").update(JSON.stringify(snippets)).digest("hex");
@@ -125,7 +126,8 @@ async function configState(path: string): Promise<"none" | "ours" | "edited"> {
   }
 }
 
-async function hookState(hook: string): Promise<LiveSnippetState> {
+/** Whose hook this is, told by its bytes alone. */
+async function hookState(hook: string): Promise<"off" | "on" | "other-hook"> {
   try {
     if (!(await lstat(hook)).isFile()) return "other-hook";
     return (await readFile(hook, "utf8")) === HANDY_HOOK_SCRIPT
@@ -137,8 +139,41 @@ async function hookState(hook: string): Promise<LiveSnippetState> {
   }
 }
 
-export function liveSnippetState(dataDir: string): Promise<LiveSnippetState> {
-  return hookState(join(dataDir, "hooks", HOOK));
+export async function liveSnippetState(
+  dataDir: string,
+): Promise<LiveSnippetState> {
+  const hooks = join(dataDir, "hooks");
+  const state = await hookState(join(hooks, HOOK));
+  if (state !== "on") return state;
+  return (await canRun(join(hooks, HOOK), join(hooks, CONFIG)))
+    ? "on"
+    : "broken";
+}
+
+/** Handy must be able to execute the hook, and the hook must be able to read snippets. */
+async function canRun(hook: string, config: string): Promise<boolean> {
+  if (!((await lstat(hook)).mode & 0o100)) return false;
+  try {
+    const saved: unknown = JSON.parse(await readFile(config, "utf8"));
+    // A hand edit that still works stays on.
+    return (
+      !!saved &&
+      typeof saved === "object" &&
+      "snippets" in saved &&
+      Array.isArray(saved.snippets) &&
+      saved.snippets.every(
+        (s: unknown) =>
+          !!s &&
+          typeof s === "object" &&
+          "phrase" in s &&
+          typeof s.phrase === "string",
+      )
+    );
+  } catch (error) {
+    if (error instanceof SyntaxError) return false;
+    missing(error);
+    return false;
+  }
 }
 
 /** Turn live snippets on or update them. A hook we did not write is left alone. */
@@ -173,6 +208,8 @@ export async function enableLiveSnippets(
     await link(temp, hook).catch((error: NodeJS.ErrnoException) => {
       if (error.code !== "EEXIST") throw error;
     });
+    // An existing hook of ours may have lost its executable bit.
+    if ((await hookState(hook)) === "on") await chmod(hook, 0o700);
   } finally {
     await rm(temp, { force: true });
   }
