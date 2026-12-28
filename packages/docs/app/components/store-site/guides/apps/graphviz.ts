@@ -5,6 +5,7 @@ import {
   graphvizNetwork,
   graphvizLayout,
   graphvizCircle,
+  graphvizFlowchart,
 } from "../clips";
 import type { AppGuide } from "../types";
 
@@ -233,6 +234,7 @@ export const graphviz: AppGuide = {
           ],
         },
       ],
+      clip: graphvizFlowchart,
     },
     {
       kind: "story",
