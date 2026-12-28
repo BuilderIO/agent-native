@@ -23,16 +23,15 @@ import {
   listFileUploadProviders,
 } from "./registry.js";
 import {
-  getPrivateStorageReadinessForUser,
-  type PrivateStorageReadinessStatus,
-} from "./storage-readiness.js";
-
-import {
   cancelS3ResponseBody,
   readS3ErrorText,
   signedS3Request,
   type S3ClientConfig,
 } from "./s3-client.js";
+import {
+  getPrivateStorageReadinessForUser,
+  type PrivateStorageReadinessStatus,
+} from "./storage-readiness.js";
 
 async function verifyWorkspaceBucket(config: S3ClientConfig) {
   if (new URL(config.endpoint).protocol !== "https:") {
