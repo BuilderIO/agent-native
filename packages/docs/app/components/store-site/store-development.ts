@@ -76,6 +76,10 @@ function changesOf(record: ActivityRecord | undefined) {
   return {
     unit: monthly ? ("month" as const) : ("week" as const),
     values,
+    // With half or more of the months unread, a chart would mostly be gaps.
+    sparse:
+      monthly &&
+      values.filter((value) => value === null).length * 2 >= values.length,
     from: record.from,
     to: record.to,
     url: monthly
@@ -129,6 +133,8 @@ export const takeawayText = {
     "Improvements came in at least {{busy}} of {{total}} months, usually {{usual}} or more in each.",
   monthFew: "Improvements came in only {{busy}} of {{total}} months.",
   monthLeast: "Improvements came in at least {{busy}} of {{total}} months.",
+  monthGaps:
+    "We found {{found}} improvements in {{busy}} of {{total}} months. We couldn’t read {{unread}} of the months, so there may be more.",
   monthFixes: "Only fixes came out, no improvements.",
   monthNone: "No improvements were announced in these {{total}} months.",
   monthUnread: "We found no improvements in the months we could read.",
@@ -138,7 +144,13 @@ export const takeawayText = {
 export function takeaway({ record, changes }: ProductDevelopment):
   | {
       key: keyof typeof takeawayText;
-      values: { busy: number; total: number; usual: number };
+      values: {
+        busy: number;
+        total: number;
+        usual: number;
+        found: number;
+        unread: number;
+      };
     }
   | undefined {
   if (!record || !changes) return;
@@ -146,12 +158,14 @@ export function takeaway({ record, changes }: ProductDevelopment):
     .filter((value) => value !== null && value > 0)
     .sort((a, b) => Number(a) - Number(b));
   const total = changes.values.length;
+  const found = active.reduce<number>((sum, value) => sum + Number(value), 0);
+  const unread = changes.values.filter((value) => value === null).length;
   const busy = active.length;
   const low = active[Math.floor((busy - 1) / 2)] ?? 0;
   const middle = (low + (active[Math.floor(busy / 2)] ?? 0)) / 2;
   const say = (key: keyof typeof takeawayText, usual = Math.round(middle)) => ({
     key,
-    values: { busy, total, usual },
+    values: { busy, total, usual, found, unread },
   });
   // Too few to call any number usual.
   const few = busy < 3;
@@ -161,7 +175,9 @@ export function takeaway({ record, changes }: ProductDevelopment):
     if (busy < total) return say("weekSome");
     return say(isNew(record) ? "weekNew" : "weekAll");
   }
-  const unread = changes.values.includes(null);
+  // “1 improvements” would be wrong, so a single one gets the sentences below.
+  if (changes.sparse && found > 1) return say("monthGaps");
+  if (changes.sparse && !busy) return say("monthUnread");
   if (record.fixOnly) return say("monthFixes");
   if (!busy) return say(unread ? "monthUnread" : "monthNone");
   if (unread || record.atLeast) {
@@ -173,6 +189,37 @@ export function takeaway({ record, changes }: ProductDevelopment):
   }
   if (few) return say("monthFew");
   return say(busy === total ? "monthAll" : "monthSome");
+}
+
+/** The average count, and whether it earned every point the amount can give. */
+function amount({ record, changes, score }: ProductDevelopment) {
+  if (!record || !changes || score === null) return;
+  const read = changes.values.filter((value) => value !== null);
+  const mean = (values: number[]) =>
+    values.reduce((sum, value) => sum + value, 0) / values.length;
+  return {
+    score,
+    count: mean(read),
+    full:
+      record.kind === "open"
+        ? mean((record.weekPoints ?? [0]).map((p) => Math.min(20, p))) >= 6
+        : (record.improvements ?? 0) >= 12,
+  };
+}
+
+/** Whether two apps score alike though one has far more changes than count. */
+export function similarScores(items: readonly ProductDevelopment[]) {
+  const amounts = items.map(amount).filter((item) => item !== undefined);
+  return amounts.some(
+    (more) =>
+      more.full &&
+      amounts.some(
+        (less) =>
+          less.count > 0 &&
+          more.count >= less.count * 5 &&
+          Math.abs(more.score - less.score) <= 10,
+      ),
+  );
 }
 
 /** Each sentence behind one grade, as a key and values so each language can say it. */

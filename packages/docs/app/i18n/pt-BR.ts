@@ -4973,6 +4973,8 @@ const ptBR = {
         "Houve melhorias em pelo menos {{busy}} de {{total}} meses, geralmente {{usual}} ou mais em cada um.",
       monthFew: "Houve melhorias em apenas {{busy}} de {{total}} meses.",
       monthLeast: "Houve melhorias em pelo menos {{busy}} de {{total}} meses.",
+      monthGaps:
+        "Encontramos {{found}} melhorias em {{busy}} de {{total}} meses. Não conseguimos consultar {{unread}} meses, então pode haver mais melhorias.",
       monthFixes: "Só saíram correções, sem melhorias.",
       monthNone: "Nenhuma melhoria foi anunciada nestes {{total}} meses.",
       monthUnread:
@@ -5012,6 +5014,8 @@ const ptBR = {
     },
     weekOf: "Semana de {{date}}. Mudanças contadas: {{count}}",
     inMonth: "{{date}}. Melhorias: {{count}}",
+    similarScores:
+      "Números muito diferentes podem dar pontuações parecidas. A partir de certa quantidade, mais mudanças ou melhorias não somam nada, e o trabalho constante também conta.",
     weeklyChanges: "Mudanças contadas por semana, de {{from}} a {{to}}.",
     can: "O que {{app}} pode fazer",
     half: "Suporte parcial ou um mod conta como metade.",

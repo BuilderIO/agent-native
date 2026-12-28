@@ -11,6 +11,7 @@ import {
   developmentRule,
   developmentTitle,
   formatDevelopmentDate,
+  similarScores,
   takeaway,
   takeawayText,
   type DevelopmentReasons,
@@ -33,6 +34,8 @@ const text = {
   weekOf: "Week of {{date}}. Counted changes: {{count}}",
   inMonth: "{{date}}. Improvements: {{count}}",
   unread: "{{date}}: we couldn’t read this month",
+  similarScores:
+    "Very different counts can earn similar scores. Past a certain amount, more changes or improvements add nothing, and steady work counts too.",
   weeklyChanges: "Counted changes per week, {{from}} to {{to}}.",
   chartScale:
     "Each chart has its own scale, so compare the numbers and not the height of the bars. “Usually” means the middle count among the weeks or months that had any.",
@@ -271,7 +274,7 @@ function Letter({ item }: { item: ProductDevelopment }) {
 
 /** The totals and dates behind each chart. */
 function Counts({ items }: { items: readonly Charted[] }) {
-  const { say, locale } = useChartText();
+  const { say, locale, number } = useChartText();
   const sentence = useActivityText();
   return (
     <ul className="mt-3 mb-0 grid list-none gap-1 p-0">
@@ -292,6 +295,22 @@ function Counts({ items }: { items: readonly Charted[] }) {
               to: formatDevelopmentDate(item.changes.to, locale),
             }) + " "}
           {sentence(item)}
+          {/* No chart shows these months, so they are listed here. */}
+          {item.changes.sparse && (
+            <ul className="mt-2 mb-3 list-none p-0 ps-4">
+              {item.changes.values.map((value, i) => {
+                const { from, unit } = item.changes;
+                const date = barDate(from, unit, i, locale).long;
+                return (
+                  <li key={date}>
+                    {value === null
+                      ? say("unread", { date })
+                      : say("inMonth", { date, count: number(value) })}
+                  </li>
+                );
+              })}
+            </ul>
+          )}
         </li>
       ))}
     </ul>
@@ -313,9 +332,11 @@ export function Development({
   const english = locale === "en-US";
   const sentence = useActivityText();
   const summary = useTakeaway();
+  const { say } = useChartText();
   const items = names.map(development).filter((item) => item !== undefined);
   if (!items.length) return null;
-  const charts = items.filter(hasChanges);
+  const counted = items.filter(hasChanges);
+  const alike = similarScores(items);
   const grid =
     items.length === 1
       ? "max-w-sm"
@@ -356,7 +377,9 @@ export function Development({
                 )}
                 <Letter item={item} />
               </div>
-              {hasChanges(item) && <ChangesLine item={item} />}
+              {hasChanges(item) && !item.changes.sparse && (
+                <ChangesLine item={item} />
+              )}
               <p className="mt-3 mb-0 text-sm leading-relaxed text-pretty">
                 {hasChanges(item) ? summary(item) : sentence(item, reasons)}
               </p>
@@ -364,8 +387,22 @@ export function Development({
           );
         })}
       </ul>
+      {alike && (
+        <p
+          className={
+            "mt-8 mb-0 max-w-[68ch] text-sm leading-relaxed text-pretty " +
+            muted
+          }
+        >
+          {say("similarScores")}
+        </p>
+      )}
       <details
-        className={"group mt-8 max-w-[68ch] text-sm leading-relaxed " + muted}
+        className={
+          "group max-w-[68ch] text-sm leading-relaxed " +
+          (alike ? "mt-4 " : "mt-8 ") +
+          muted
+        }
       >
         <summary className="flex w-fit cursor-pointer list-none items-center gap-1.5 [&::-webkit-details-marker]:hidden">
           {english ? text.method : t("guideSections.howWeGradeDevelopment")}
@@ -375,14 +412,12 @@ export function Development({
             className="shrink-0 group-open:rotate-180"
           />
         </summary>
-        {charts.length > 0 && (
-          <>
-            <p className="mt-3 mb-0">
-              {english ? text.chartScale : t("guideSections.chartScale")}
-            </p>
-            <Counts items={charts} />
-          </>
+        {counted.some(({ changes }) => !changes.sparse) && (
+          <p className="mt-3 mb-0">
+            {english ? text.chartScale : t("guideSections.chartScale")}
+          </p>
         )}
+        {counted.length > 0 && <Counts items={counted} />}
         {note && (
           <p className="mt-3 mb-0">
             <Highlights text={note} />

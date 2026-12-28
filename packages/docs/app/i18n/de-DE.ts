@@ -5007,6 +5007,8 @@ const deDE = {
       monthFew: "Nur in {{busy}} von {{total}} Monaten gab es Verbesserungen.",
       monthLeast:
         "In mindestens {{busy}} von {{total}} Monaten gab es Verbesserungen.",
+      monthGaps:
+        "Wir haben {{found}} Verbesserungen in {{busy}} von {{total}} Monaten gefunden. {{unread}} Monate konnten wir nicht auswerten, es können also mehr sein.",
       monthFixes: "Es erschienen nur Fehlerbehebungen, keine Verbesserungen.",
       monthNone:
         "In diesen {{total}} Monaten wurden keine Verbesserungen angekündigt.",
@@ -5048,6 +5050,8 @@ const deDE = {
     },
     weekOf: "Woche ab {{date}}. Gezählte Änderungen: {{count}}",
     inMonth: "{{date}}. Verbesserungen: {{count}}",
+    similarScores:
+      "Sehr unterschiedliche Zahlen können ähnliche Punktzahlen ergeben. Ab einer bestimmten Menge bringen weitere Änderungen oder Verbesserungen nichts mehr, und auch stetige Arbeit zählt.",
     weeklyChanges: "Gezählte Änderungen pro Woche, {{from}} bis {{to}}.",
     can: "Was {{app}} kann",
     half: "Teilweise Unterstützung oder ein Mod zählt als halb.",

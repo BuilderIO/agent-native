@@ -4670,6 +4670,8 @@ const zhCN = {
         "{{total}} 个月中至少有 {{busy}} 个月有改进，这些月通常各有 {{usual}} 项或更多。",
       monthFew: "{{total}} 个月中只有 {{busy}} 个月有改进。",
       monthLeast: "{{total}} 个月中至少有 {{busy}} 个月有改进。",
+      monthGaps:
+        "我们在 {{total}} 个月中的 {{busy}} 个月里找到了 {{found}} 项改进。有 {{unread}} 个月我们无法查到，所以实际可能更多。",
       monthFixes: "只发布了修复，没有改进。",
       monthNone: "这 {{total}} 个月没有公布任何改进。",
       monthUnread: "在我们能查到的月份里，没有发现改进。",
@@ -4706,6 +4708,8 @@ const zhCN = {
     },
     weekOf: "{{date}}起的一周：{{count}} 项改动",
     inMonth: "{{date}}：{{count}} 项改进",
+    similarScores:
+      "数量相差很大，得分也可能相近。超过一定数量后，更多的改动或改进不再加分，持续稳定的工作也计入得分。",
     weeklyChanges: "每周计入的改动数，{{from}}至{{to}}。",
     can: "{{app}} 能做什么",
     half: "部分支持或一个模组计为一半。",

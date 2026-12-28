@@ -5042,6 +5042,8 @@ const frFR = {
         "Des améliorations sont arrivées pendant seulement {{busy}} mois sur {{total}}.",
       monthLeast:
         "Des améliorations sont arrivées pendant au moins {{busy}} mois sur {{total}}.",
+      monthGaps:
+        "Nous avons trouvé {{found}} améliorations pendant {{busy}} mois sur {{total}}. Nous n’avons pas pu consulter {{unread}} mois, il y a donc peut-être d’autres améliorations.",
       monthFixes: "Seuls des correctifs sont sortis, sans améliorations.",
       monthNone:
         "Aucune amélioration n’a été annoncée pendant ces {{total}} mois.",
@@ -5084,6 +5086,8 @@ const frFR = {
     },
     weekOf: "Semaine du {{date}}. Changements comptés : {{count}}",
     inMonth: "{{date}}. Améliorations : {{count}}",
+    similarScores:
+      "Des nombres très différents peuvent donner des scores proches. Au-delà d’une certaine quantité, d’autres changements ou améliorations n’ajoutent rien, et la régularité du travail compte aussi.",
     weeklyChanges: "Changements comptés par semaine, du {{from}} au {{to}}.",
     can: "Ce que {{app}} sait faire",
     half: "Une prise en charge partielle ou un mod compte pour moitié.",
