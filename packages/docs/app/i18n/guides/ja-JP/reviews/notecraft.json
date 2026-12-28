@@ -375,6 +375,10 @@
     "rev:notecraft:method[8][0]": {
       "h": "1fab4e12c2bd",
       "t": "2026 年 12 月、自分のノートを用いて Mac 上で NoteCraft 0.0.42 を使いました。また、学生が公開共有した 5 件の講義ノートブックでインポートツールを実行し、その 1 件を NoteCraft で開きました。2026 年 12 月 24 日、Mac 上の Agent-Native Desktop 0.2.2099 で NoteCraft 0.0.34 を試しました。終了して再オープンし、File をクリックしてノートブックのエクスポートを試みました。"
+    },
+    "rev:notecraft:story:searching-in-notecraft.clip.alt": {
+      "h": "9081ca8ad6c3",
+      "t": "架空の5ページノートブックを開いた NoteCraft Desktop 0.0.42 で、Search all pages に Aurora と入力するとページの横に結果ドロップダウンが開き、5件の一致の中から一致する closing-notes スニペットがハイライトされ、検索をクリアすると開いたページに戻ります"
     }
   }
 }

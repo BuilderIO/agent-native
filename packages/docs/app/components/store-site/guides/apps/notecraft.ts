@@ -1,4 +1,8 @@
-import { clipSlide, notecraftChecklist } from "../clips";
+import {
+  clipSlide,
+  notecraftChecklist,
+  notecraftSearchFivePages,
+} from "../clips";
 import { onenotePerformance } from "../onenote-performance";
 import type { AppGuide } from "../types";
 
@@ -158,6 +162,7 @@ export const notecraft: AppGuide = {
           alt: "NoteCraft with five search results for “mountain” beside a page",
         },
       ],
+      clip: notecraftSearchFivePages,
     },
   ],
   questions: [

@@ -1780,6 +1780,15 @@ export const notecraftPage: StudyClip = {
   alt: "Switching between invented Harbor Notes and Weather Notes pages in NoteCraft.",
 };
 
+export const notecraftSearchFivePages: StudyClip = {
+  src: "/store-preview/guides/notecraft/notecraft-search-five-pages.mp4?v=09445a75c2",
+  poster:
+    "/store-preview/guides/notecraft/notecraft-search-five-pages.webp?v=983e819f9c",
+  width: 1280,
+  height: 800,
+  alt: "NoteCraft Desktop 0.0.42 with a fictional five-page notebook open where typing Aurora into Search all pages opens the results dropdown beside the page highlighting the matching closing-notes snippet among five matches, then clearing the search returns to the open page",
+};
+
 export const soundcraftLong: StudyClip = {
   src: "/store-preview/guides/audition/soundcraft-long-recording-whole-clip.mp4?v=3cec068078",
   poster:
