@@ -670,7 +670,7 @@ it.each([
   );
 });
 
-it("keeps Get on phones and links to Remap fonts only in Mods", () => {
+it("keeps Get on phones and links to Remap fonts only in Mods", async () => {
   const ua = vi.spyOn(navigator, "userAgent", "get").mockReturnValue("iPhone");
   onTestFinished(() => ua.mockRestore());
   const app = storeApps.find((entry) => entry.id === "openpencil");
@@ -680,12 +680,17 @@ it("keeps Get on phones and links to Remap fonts only in Mods", () => {
       <AppDetail app={app} />
     </MemoryRouter>,
   );
-  // oracle-change: The phone CTA opens the email form in place.
+  // oracle-change: Get now offers the publisher and the desktop handoff on phones.
+  const get = screen.getByRole("link", { name: "downloadPage.getApp" });
+  expect(get.getAttribute("aria-haspopup")).toBe("dialog");
+  fireEvent.click(get);
   expect(
     screen
-      .getByRole("button", { name: "downloadPage.getApp" })
-      .getAttribute("aria-haspopup"),
-  ).toBe("dialog");
+      .getByRole("link", { name: /downloadPage.appOnly/ })
+      .getAttribute("href"),
+  ).toBe(app.publisherDownload);
+  fireEvent.click(screen.getByRole("button", { name: /downloadPage.getVia/ }));
+  expect(await screen.findByText("downloadPage.emailTitle")).toBeTruthy();
   expect(container.querySelector('a[href^="agentnative-app:"]')).toBeNull();
   const links = container.querySelectorAll('a[href*="openpencil-remap-fonts"]');
   expect(links).toHaveLength(1);
