@@ -426,7 +426,7 @@
     },
     "rev:vikunja:story:timeline-in-vikunja.clip.alt": {
       "h": "ace95ae12c53",
-      "t": "Vikunja 2.9.1은 가상의 Autumn exhibition 작업 목록에서, Track lighting의 날짜를 이틀 앞으로 수정해 막대가 오른쪽으로 이동한 뒤, Gantt 타임라인으로 전환하고 원래 날짜와 목록 보기로 복원합니다"
+      "t": "Vikunja 2.9.1은 가상의 Autumn exhibition 작업 목록에서, Track lighting의 날짜를 이틀 뒤로 수정해 막대가 오른쪽으로 이동한 뒤, Gantt 타임라인으로 전환하고 원래 날짜와 목록 보기로 복원합니다"
     }
   }
 }
