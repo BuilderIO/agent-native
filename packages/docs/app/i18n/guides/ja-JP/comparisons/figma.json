@@ -809,12 +809,28 @@
       "t": "FigCraftの評価は、Figmaと同じファイルの閲覧が対象で、編集は含みません。OpenPencilとAgent-Native Designは編集で評価しました。"
     },
     "alt:figma:app:figcraft.slides[0].alt": {
-      "h": "0872cc2da6cf",
-      "t": "FigCraftでページ幅が狭まるにつれて、6枚のトラベルカードがより少ない列に折り返される。"
+      "h": "ec3d0e672baf",
+      "t": "FigCraft でトレイル写真と Start hike ボタンのあるハイキングアプリの画面を編集している様子。"
     },
     "alt:figma:app:figcraft.slides[0].clip.alt": {
-      "h": "0872cc2da6cf",
-      "t": "FigCraftでページ幅が狭まるにつれて、6枚のトラベルカードがより少ない列に折り返される。"
+      "h": "ec3d0e672baf",
+      "t": "FigCraft でトレイル写真と Start hike ボタンのあるハイキングアプリの画面を編集している様子。"
+    },
+    "alt:figma:app:figcraft.slides[1].alt": {
+      "h": "0219ba218837",
+      "t": "FigCraft でハイキングアプリのトレイルカードのレイアウトを調整している様子。"
+    },
+    "alt:figma:app:figcraft.slides[1].clip.alt": {
+      "h": "0219ba218837",
+      "t": "FigCraft でハイキングアプリのトレイルカードのレイアウトを調整している様子。"
+    },
+    "alt:figma:app:figcraft.slides[2].alt": {
+      "h": "f79485ffdcb7",
+      "t": "FigCraft でトレイルカードの角丸を変更している様子。"
+    },
+    "alt:figma:app:figcraft.slides[2].clip.alt": {
+      "h": "f79485ffdcb7",
+      "t": "FigCraft でトレイルカードの角丸を変更している様子。"
     }
   }
 }

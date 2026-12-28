@@ -117,8 +117,8 @@
       "t": "内部を見せるために切り開かれ、切断面にハッチングが施されたSolidCraftの部品"
     },
     "alt:solidworks:app:solidcraft.slides[1].alt": {
-      "h": "bc379eb6efb9",
-      "t": "SolidCraftの灰色のプレート。円柱が1つ突き出し、穴が2つ開いています。ドラッグすると、視点が部品の周りを約3分の1周してから、元の位置に戻ります。"
+      "h": "3e69444c1bae",
+      "t": "SolidCraft でパーツを回転させ、元の視点に戻している様子。"
     },
     "alt:solidworks:app:solidcraft.rev.intro": {
       "h": "811b6f5de426",
@@ -765,8 +765,8 @@
       "t": "まだテストできません"
     },
     "alt:solidworks:app:solidcraft.slides[1].clip.alt": {
-      "h": "bc379eb6efb9",
-      "t": "SolidCraftの灰色のプレート。円柱が1つ突き出し、穴が2つ開いています。ドラッグすると、視点が部品の周りを約3分の1周してから、元の位置に戻ります。"
+      "h": "3e69444c1bae",
+      "t": "SolidCraft でパーツを回転させ、元の視点に戻している様子。"
     },
     "alt:solidworks:app:solidcraft.slides[0].caption": {
       "h": "05c4669b86cc",

@@ -1001,8 +1001,7 @@ const zhCN = {
       "cadcraft-total-paths":
         "按图层汇总直线、圆弧、圆和轻量多段线的长度，用于估算切割成本。块会被跳过。",
       "cadcraft-group-circles": "按直径比较独立的圆，并按图层复制圆心坐标。",
-      "filmcraft-copy-chapters":
-        "将时间线标记预览为 YouTube 章节并复制时间戳。",
+      "filmcraft-copy-chapters": "从你的标记复制适用于 YouTube 视频的章节时间戳。",
       "filmcraft-zoom-clicks":
         "将录制的点击转换为视频片段上可编辑的缩放关键帧。",
       "zed-test-screenshot":
@@ -1054,7 +1053,7 @@ const zhCN = {
       "opendesign-check-tap-targets": "在当前预览尺寸下查找过小的按钮和链接。",
       "presenton-comments": "让 @Claude 优化单页幻灯片。",
       "presenton-flag-overflow": "跳转到文字被裁切的幻灯片。",
-      "pireel-import-captions": "将 SRT 文件导入时间线，生成可编辑的字幕。",
+      "pireel-import-captions": "点击 Import SRT 并选择你的 .srt 文件，向时间线添加可编辑字幕。",
       "pireel-correct-all": "替换每条字幕中重复出现的文字，不改变时间。",
       "musescore-find-parallels":
         "在两个声部同时起音且各奏单音的位置，查找平行五度和平行八度。",
@@ -1224,8 +1223,7 @@ const zhCN = {
       "immich-rank-sharpness":
         "在决定保留哪张之前，查看几张近乎重复的照片中哪张细节最清晰。",
       "dbeaver-copy-mermaid": "将可编辑的数据库关系图直接粘贴到 README 中。",
-      "ghostty-toggle-tabs":
-        "即使中间隔着六个其他标签页，也能直接在日志和 shell 之间切换。",
+      "ghostty-toggle-tabs": "按 Command+B 在 Shell 和 Logs 之间切换。演示中使用虚构输出。",
       "zed-compare-syntax":
         "在满是格式修改的文件中，准确找出被修改的那一个表达式。",
       "zed-open-workspace":

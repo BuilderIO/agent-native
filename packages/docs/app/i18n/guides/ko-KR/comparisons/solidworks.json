@@ -117,8 +117,8 @@
       "t": "내부를 보여 주도록 절단한 SolidCraft 부품. 절단면에는 해칭이 표시되어 있습니다."
     },
     "alt:solidworks:app:solidcraft.slides[1].alt": {
-      "h": "bc379eb6efb9",
-      "t": "SolidCraft의 회색 판에 솟아 있는 원통 하나와 구멍 두 개가 있습니다. 드래그하면 부품을 중심으로 시점이 약 3분의 1바퀴 돌아간 뒤 처음 위치로 돌아옵니다."
+      "h": "3e69444c1bae",
+      "t": "SolidCraft에서 부품을 회전한 뒤 원래 시점으로 되돌리는 모습."
     },
     "alt:solidworks:app:solidcraft.rev.intro": {
       "h": "811b6f5de426",
@@ -765,8 +765,8 @@
       "t": "아직 테스트할 수 없음"
     },
     "alt:solidworks:app:solidcraft.slides[1].clip.alt": {
-      "h": "bc379eb6efb9",
-      "t": "SolidCraft의 회색 판에 솟아 있는 원통 하나와 구멍 두 개가 있습니다. 드래그하면 부품을 중심으로 시점이 약 3분의 1바퀴 돌아간 뒤 처음 위치로 돌아옵니다."
+      "h": "3e69444c1bae",
+      "t": "SolidCraft에서 부품을 회전한 뒤 원래 시점으로 되돌리는 모습."
     },
     "alt:solidworks:app:solidcraft.slides[0].caption": {
       "h": "05c4669b86cc",

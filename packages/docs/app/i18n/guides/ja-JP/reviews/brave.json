@@ -225,8 +225,8 @@
       "t": "Brave のスタートページには、広告が表示される場合があります。"
     },
     "rev:brave:story:can-it-block-ads-without-any-setup.b[2].img[0].alt": {
-      "h": "8d8b2c6a7a82",
-      "t": "Brave でローカルスケジュールページの上に Shields パネルを開いており、Shields が有効で、トラッカー5件、広告などがブロックされ、詳細オプションが展開されていることが示されている"
+      "h": "14a8395c5b4c",
+      "t": "NASA のページ上の Webb 宇宙望遠鏡の Cosmic Cliffs に重ねて開いた Brave Shields。4 件のトラッカーや広告などがブロックされています。"
     },
     "rev:brave:story:can-it-block-ads-without-any-setup.b[2].img[0].detail": {
       "h": "106bd5433860",
@@ -281,8 +281,8 @@
       "t": "**ブラウザ自体には広告が表示されることがあります。**スタートページの広告が理由で Brave をやめたユーザーもいます。"
     },
     "rev:brave:story:can-i-turn-off-the-crypto-and-the-sponsored-ads.b[3].img[0].alt": {
-      "h": "be21f54dcef8",
-      "t": "無地の背景と検索ボックスを備えた Brave のスタートページ。下部の統計には、ブロックしたトラッカーと広告が 0 と表示され、Rewards パネルには、開始するまでオフのままの報酬が表示されています"
+      "h": "74b79a55e9a6",
+      "t": "ブロックしたトラッカーと広告の件数を表示する Brave の新しいタブページ。"
     },
     "rev:brave:story:can-i-turn-off-the-crypto-and-the-sponsored-ads.b[3].img[0].detail": {
       "h": "d0b3b9edd263",

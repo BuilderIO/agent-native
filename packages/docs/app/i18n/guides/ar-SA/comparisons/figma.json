@@ -809,12 +809,28 @@
       "t": "تغطي درجة FigCraft عرض الملف نفسه المستخدَم في Figma، لا التحرير. وقُيّم OpenPencil وAgent-Native Design في التحرير."
     },
     "alt:figma:app:figcraft.slides[0].alt": {
-      "h": "0872cc2da6cf",
-      "t": "تلتف ست بطاقات سفر في أعمدة أقل مع تضييق الصفحة في FigCraft."
+      "h": "ec3d0e672baf",
+      "t": "تعديل شاشة تطبيق مشي في FigCraft تتضمن صورة مسار وزر Start hike."
     },
     "alt:figma:app:figcraft.slides[0].clip.alt": {
-      "h": "0872cc2da6cf",
-      "t": "تلتف ست بطاقات سفر في أعمدة أقل مع تضييق الصفحة في FigCraft."
+      "h": "ec3d0e672baf",
+      "t": "تعديل شاشة تطبيق مشي في FigCraft تتضمن صورة مسار وزر Start hike."
+    },
+    "alt:figma:app:figcraft.slides[1].alt": {
+      "h": "0219ba218837",
+      "t": "ضبط تخطيط بطاقات المسارات في تطبيق مشي داخل FigCraft."
+    },
+    "alt:figma:app:figcraft.slides[1].clip.alt": {
+      "h": "0219ba218837",
+      "t": "ضبط تخطيط بطاقات المسارات في تطبيق مشي داخل FigCraft."
+    },
+    "alt:figma:app:figcraft.slides[2].alt": {
+      "h": "f79485ffdcb7",
+      "t": "تغيير استدارة زوايا بطاقة مسار في FigCraft."
+    },
+    "alt:figma:app:figcraft.slides[2].clip.alt": {
+      "h": "f79485ffdcb7",
+      "t": "تغيير استدارة زوايا بطاقة مسار في FigCraft."
     }
   }
 }

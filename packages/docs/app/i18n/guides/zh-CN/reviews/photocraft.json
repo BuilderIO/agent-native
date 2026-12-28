@@ -721,12 +721,12 @@
       "t": "在此处安装的版本中，快速鼠标描线很顺滑，但**更改画笔大小或硬度不会改变线条**。"
     },
     "rev:photocraft:story:brush-strokes.clip.alt": {
-      "h": "be818efaafa0",
-      "t": "PhotoCraft 网页版编辑器在空白的白色画布上选中了画笔工具，拖过画布会画出一条平滑的黑色 S 形曲线并更新直方图，然后撤销把画布清空回空白"
+      "h": "6db52bff5e06",
+      "t": "在 PhotoCraft 默认工作区中于海岸灯塔照片上绘制笔触。"
     },
     "rev:photocraft:story:removing-objects.clip.alt": {
-      "h": "f8c755c8441d",
-      "t": "PhotoCraft 网页编辑器中，污点修复画笔将合成天空照片开阔天空中的一小块深色尘斑去除，撤销后恢复带尘斑的原图"
+      "h": "f0d5796d1b97",
+      "t": "在默认工作区中使用 PhotoCraft 修复工具从沙滩上移除救生圈。"
     },
     "rev:photocraft:compat.warning": {
       "h": "28e51189ed61",

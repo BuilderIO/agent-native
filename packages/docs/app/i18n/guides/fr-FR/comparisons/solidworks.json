@@ -117,8 +117,8 @@
       "t": "Une pièce dans SolidCraft, découpée pour montrer l’intérieur, avec des hachures sur les faces coupées"
     },
     "alt:solidworks:app:solidcraft.slides[1].alt": {
-      "h": "bc379eb6efb9",
-      "t": "Une plaque grise avec un cylindre en relief et deux trous dans SolidCraft. En faisant glisser la souris, la vue tourne d’environ un tiers de tour autour de la pièce, puis revient à son point de départ."
+      "h": "3e69444c1bae",
+      "t": "Rotation d’une pièce dans SolidCraft puis retour à la vue de départ."
     },
     "alt:solidworks:app:solidcraft.rev.intro": {
       "h": "811b6f5de426",
@@ -765,8 +765,8 @@
       "t": "Test impossible pour le moment"
     },
     "alt:solidworks:app:solidcraft.slides[1].clip.alt": {
-      "h": "bc379eb6efb9",
-      "t": "Une plaque grise avec un cylindre en relief et deux trous dans SolidCraft. En faisant glisser la souris, la vue tourne d’environ un tiers de tour autour de la pièce, puis revient à son point de départ."
+      "h": "3e69444c1bae",
+      "t": "Rotation d’une pièce dans SolidCraft puis retour à la vue de départ."
     },
     "alt:solidworks:app:solidcraft.slides[0].caption": {
       "h": "05c4669b86cc",

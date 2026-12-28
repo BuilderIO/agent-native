@@ -721,12 +721,12 @@
       "t": "여기서 설치하는 버전에서는 마우스로 빠르게 그린 획이 부드럽게 보였지만, **브러시 크기나 경도를 변경해도 선이 바뀌지 않았습니다**."
     },
     "rev:photocraft:story:brush-strokes.clip.alt": {
-      "h": "be818efaafa0",
-      "t": "붓 도구가 선택된 빈 흰색 캔버스의 PhotoCraft 웹 편집기에서 캔버스를 가로질러 끌면 부드러운 검은 S자 곡선이 그려지고 히스토그램이 업데이트되며, 실행 취소하면 캔버스가 빈 상태로 돌아갑니다"
+      "h": "6db52bff5e06",
+      "t": "PhotoCraft 기본 작업 공간에서 해안 등대 사진 위에 브러시 스트로크를 그리는 모습."
     },
     "rev:photocraft:story:removing-objects.clip.alt": {
-      "h": "f8c755c8441d",
-      "t": "PhotoCraft 웹 편집기에서 합성 하늘 사진의 열린 하늘에서 스팟 복원 브러시가 작은 어두운 먼지 얼룩을 제거하고 실행 취소하면 얼룩이 있는 원래 이미지로 돌아갑니다"
+      "h": "f0d5796d1b97",
+      "t": "PhotoCraft 기본 작업 공간에서 복구 도구로 해변 모래 위의 구명부환을 제거하는 모습."
     },
     "rev:photocraft:compat.warning": {
       "h": "28e51189ed61",

@@ -657,12 +657,12 @@
       "t": "두 앱에 소리 없는 12초 장면 세 개를 똑같이 만들었습니다. 움직이는 여러 색 사각형, 서서히 나타나는 제목 세 개, 동영상 클립 하나를 곁들인 사진 두 장입니다. M4 칩, 16GB 메모리, macOS 27.2를 갖춘 같은 Mac에서 각 앱은 1920 × 1080, 초당 25프레임, 300프레임의 ProRes 422 HQ 영상을 저장했습니다. HyperFrames 명령줄 도구 0.10.42와 Chrome 159.0.8154.113에서 실행한 EffectCraft 웹 버전 0.26.0을 사용했습니다. EffectCraft는 Render를 클릭할 때, HyperFrames는 렌더링 명령이 시작될 때부터 시간을 쟀고, 둘 다 영상 파일이 완성되면 끝납니다. 먼저 실행하는 앱은 번갈아 바꿨고, 처음은 EffectCraft였습니다. 이 등급은 렌더링만 다루며 미리보기나 편집은 포함하지 않습니다. After Effects와 비교한 EffectCraft 등급은 별도 테스트에서 나온 것입니다. NVIDIA L4 그래픽 카드를 쓰는 Linux에서 다른 장면으로는 EffectCraft가 더 빨랐습니다."
     },
     "alt:after-effects:app:effectcraft.slides[3].alt": {
-      "h": "95daf58e058b",
-      "t": "타임라인 아래에 곡선의 속도 핸들이 표시된 EffectCraft 그래프 보기"
+      "h": "7f7cc23d213d",
+      "t": "EffectCraft의 그래프 보기에서 곡선을 편집하는 모습."
     },
     "alt:after-effects:app:effectcraft.slides[3].clip.alt": {
-      "h": "95daf58e058b",
-      "t": "타임라인 아래에 곡선의 속도 핸들이 표시된 EffectCraft 그래프 보기"
+      "h": "7f7cc23d213d",
+      "t": "EffectCraft의 그래프 보기에서 곡선을 편집하는 모습."
     },
     "orig:after-effects:ch[0].fit": {
       "h": "8932a3f505ba",

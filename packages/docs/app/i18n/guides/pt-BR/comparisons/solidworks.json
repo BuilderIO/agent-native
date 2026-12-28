@@ -117,8 +117,8 @@
       "t": "Uma peça no SolidCraft cortada para mostrar o interior, com hachuras nas faces do corte"
     },
     "alt:solidworks:app:solidcraft.slides[1].alt": {
-      "h": "bc379eb6efb9",
-      "t": "Uma placa cinza com um cilindro elevado e dois furos no SolidCraft. Ao arrastar, a vista gira cerca de um terço do caminho ao redor da peça e depois volta à posição inicial."
+      "h": "3e69444c1bae",
+      "t": "Girando uma peça no SolidCraft e voltando à vista inicial."
     },
     "alt:solidworks:app:solidcraft.rev.intro": {
       "h": "811b6f5de426",
@@ -765,8 +765,8 @@
       "t": "Ainda não foi possível testar"
     },
     "alt:solidworks:app:solidcraft.slides[1].clip.alt": {
-      "h": "bc379eb6efb9",
-      "t": "Uma placa cinza com um cilindro elevado e dois furos no SolidCraft. Ao arrastar, a vista gira cerca de um terço do caminho ao redor da peça e depois volta à posição inicial."
+      "h": "3e69444c1bae",
+      "t": "Girando uma peça no SolidCraft e voltando à vista inicial."
     },
     "alt:solidworks:app:solidcraft.slides[0].caption": {
       "h": "05c4669b86cc",

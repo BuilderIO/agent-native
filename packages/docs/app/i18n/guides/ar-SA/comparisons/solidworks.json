@@ -117,8 +117,8 @@
       "t": "قطعة في SolidCraft مقطوعة لإظهار داخلها، مع تهشير أسطح القطع"
     },
     "alt:solidworks:app:solidcraft.slides[1].alt": {
-      "h": "bc379eb6efb9",
-      "t": "لوح رمادي عليه أسطوانة بارزة وثقبان في SolidCraft. يؤدي السحب إلى تدوير العرض نحو ثلث دورة حول القطعة، ثم إعادته إلى موضع البداية."
+      "h": "3e69444c1bae",
+      "t": "تدوير قطعة في SolidCraft والعودة إلى زاوية العرض الأصلية."
     },
     "alt:solidworks:app:solidcraft.rev.intro": {
       "h": "811b6f5de426",
@@ -765,8 +765,8 @@
       "t": "لا يمكن الاختبار حاليًا"
     },
     "alt:solidworks:app:solidcraft.slides[1].clip.alt": {
-      "h": "bc379eb6efb9",
-      "t": "لوح رمادي عليه أسطوانة بارزة وثقبان في SolidCraft. يؤدي السحب إلى تدوير العرض نحو ثلث دورة حول القطعة، ثم إعادته إلى موضع البداية."
+      "h": "3e69444c1bae",
+      "t": "تدوير قطعة في SolidCraft والعودة إلى زاوية العرض الأصلية."
     },
     "alt:solidworks:app:solidcraft.slides[0].caption": {
       "h": "05c4669b86cc",

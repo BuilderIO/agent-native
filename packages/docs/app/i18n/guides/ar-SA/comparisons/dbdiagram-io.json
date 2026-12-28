@@ -149,12 +149,12 @@
       "t": "قاعدة بيانات رحلات مختلقة في drawDB كنص DBML بجانب المخطط، مع جدول crew_members مكتوب في الأسفل"
     },
     "alt:dbdiagram-io:app:drawdb.slides[4].alt": {
-      "h": "36884e8b02b3",
-      "t": "كتابة اسم حقل في محرّر الحقول ضمن لوحة Structure لجدول harbor_ferries افتراضي في drawDB."
+      "h": "69a22595520e",
+      "t": "كتابة DBML في drawDB تضيف جدول sailings مرتبطًا بجدول ferries."
     },
     "alt:dbdiagram-io:app:drawdb.slides[4].clip.alt": {
-      "h": "36884e8b02b3",
-      "t": "كتابة اسم حقل في محرّر الحقول ضمن لوحة Structure لجدول harbor_ferries افتراضي في drawDB."
+      "h": "69a22595520e",
+      "t": "كتابة DBML في drawDB تضيف جدول sailings مرتبطًا بجدول ferries."
     },
     "alt:dbdiagram-io:app:drawdb.rev.intro": {
       "h": "d5f5026e5f5c",
