@@ -42,10 +42,10 @@ export const t3: AppGuide = {
   slides: [],
   originalLead: "/store-preview/guides/conductor/conductor-workspace.webp",
   hideOriginalGallery: true,
-  headline: "How does T3 Code look next to Conductor?",
-  body: "**T3 Code puts the conversation first.** You can bring up changed files, a terminal or a browser as needed. Conductor gives each task a workspace with the changes and pull request beside the chat.",
+  headline: "When is T3 Code worth switching to?",
+  body: "**If you paste code from ChatGPT into an editor, T3 Code can save you that step.** Open your project, choose a coding agent and ask for a change. Review the lines it changed in the file before you keep them. For an explanation or a snippet you want to place yourself, a regular chat may be all you need.",
   result:
-    "If you often have several agents running, T3 Code’s list saves you from checking on each one. Whatever needs you is at the top.",
+    "**Already using Claude Code or Codex?** Stay there if you like working with one agent in one project. T3 Code is useful when you want to see which of several jobs needs an answer, or review changes from both agents in one place.",
   snag: "Commit and pull request buttons can be turned on in Settings if you don’t see them.",
   comparison: "Features: can T3 Code replace Conductor?",
   tradeoff:
@@ -73,6 +73,28 @@ export const t3: AppGuide = {
       "In T3 Code, you choose a separate copy for each thread or make it the default. Conductor gives each task its own copy automatically.",
   },
   stories: [
+    {
+      kind: "story",
+      id: "switching",
+      heading: "How do I try T3 Code on a project I already have?",
+      blocks: [
+        {
+          text: [
+            "**Open the project folder in T3 Code.** Try a small request like “Show Hello, guest! when the name is empty. Leave the rest of the file alone.” Open the diff to compare the old and new lines. If it changed too much, comment on the extra lines and ask it to undo just those changes.",
+          ],
+        },
+        {
+          text: [
+            "**Opening your project doesn’t bring your chats with it.** If a decision lives in a ChatGPT conversation, paste the relevant part into the new thread. We haven’t verified a way to import ChatGPT history.",
+          ],
+        },
+        {
+          text: [
+            "For recent local Claude Code or Codex conversations, T3 Code offers an import option. Resend any attachments. The Conductor example below shows what carried over from one Codex chat.",
+          ],
+        },
+      ],
+    },
     {
       kind: "story",
       id: "copies",
@@ -132,7 +154,7 @@ export const t3: AppGuide = {
       blocks: [
         {
           text: [
-            "**Each model gets the same prompt and a separate copy of the project.** In a Git project, start a thread and Shift-click several models in the picker. Their answers arrive in separate threads for you to compare.",
+            "**In a Git project, Shift-click several models in the picker.** T3 Code selected New worktree when we picked two. Its guide says each model gets a separate copy of the project and replies in its own thread. We stopped at the picker.",
           ],
         },
         {
@@ -337,7 +359,7 @@ export const t3: AppGuide = {
       "Conductor gets half credit for cloud jobs, which require at least a Pro plan.",
     ],
     [
-      "We compared T3 Code 0.1.17 (Beta) with Conductor 0.107.2 in December 2026. What we say about both apps comes from their makers’ documentation and from people who use them.\n\nFor this review we took a picture of T3 Code’s message box and timed it against Conductor. A separate scripted test of how it recovers from a failed edit is on our method page and doesn’t count here.\n\nWe used a free Conductor account for the speed test. On December 27, we also tried T3 Code’s history import in a fresh profile. The imported Codex chat remembered a code word from before the switch. We didn’t test Claude Code chats from Conductor.",
+      "We compared T3 Code 0.1.17 (Beta) with Conductor 0.107.2 in December 2026. We used the makers’ documentation and user reports alongside the checks below.\n\nFor this review we took a picture of T3 Code’s message box and timed it against Conductor. A separate scripted test of how it recovers from a failed edit is on our method page and doesn’t count here.\n\nWe used a free Conductor account for the speed test. On December 27, we also tried T3 Code’s history import in a fresh profile. The imported Codex chat remembered a code word from before the switch. We didn’t test Claude Code chats from Conductor or the transfer of a whole workspace.",
     ],
     [
       "We compared the apps that manage the work. We didn’t grade the code written by the agents you connect.",
@@ -354,7 +376,7 @@ export const t3: AppGuide = {
   questions: [
     [
       "Can I use my Claude or ChatGPT plan with T3 Code?",
-      "**Yes.** T3 Code uses your existing Claude Code or Codex sign-in. If you need to install either tool, you can do that from the welcome page.",
+      "**Check whether your plan includes Claude Code or Codex.** T3 Code uses the coding agent’s sign-in. If you need to install the agent, start on the welcome page.",
       "How to install T3 Code",
       "https://github.com/pingdotgg/t3code/blob/v0.1.17/docs/user/install.md",
     ],
