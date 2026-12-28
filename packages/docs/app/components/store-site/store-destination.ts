@@ -33,7 +33,7 @@ export function storeDestination({ type, id }: StoreTarget) {
   const fallback = appSearch.get(app.id);
   const search = !directMod && fallback === "find";
   const route =
-    fallback && (!mod || search)
+    fallback && !directMod
       ? "?tab=apps&q=" + app.id
       : directMod
         ? "mod/" + mod.id

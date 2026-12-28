@@ -13,6 +13,7 @@ import { MemoryRouter } from "react-router";
 import { afterEach, expect, it, vi } from "vitest";
 
 import { docsI18nCatalog } from "../../i18n";
+import { storeDestination } from "./store-destination";
 import { modName } from "./store-mods-copy";
 import { isReleasedMod, mods } from "./store-mods-data";
 import { StoreActions, MakeModAction } from "./store-open";
@@ -341,6 +342,13 @@ it.each(["drawio", "handy", "hex", "meetily", "openwhispr"] as const)(
     );
   },
 );
+
+it("opens the draw.io search from its mods", () => {
+  for (const id of ["drawio-loose-connectors", "drawio-compare-revisions"])
+    expect(storeDestination({ type: "mod", id })?.desktop).toBe(
+      "agentnative-app://store/?tab=apps&q=drawio",
+    );
+});
 
 it("keeps the search destination for apps without a detail route", async () => {
   vi.stubGlobal("fetch", async () => Response.json(release));
