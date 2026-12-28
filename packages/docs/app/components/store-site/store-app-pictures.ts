@@ -8,6 +8,7 @@ import type { App } from "./store-content";
 export type AppPicture = Omit<GuideSlide, "caption" | "clip"> & {
   clip?: Omit<StudyClip, "caption">;
   note?: "macApp";
+  optionalMod?: string;
   /** Opens the gallery, ahead of the listing pictures. */
   lead?: boolean;
 };
@@ -468,12 +469,14 @@ const pictures: Record<string, AppPicture[]> = {
   mail: [
     {
       src: "/store-preview/apps/mail.webp?v=priority",
+      optionalMod: "mail-priority-inbox",
       width: 992,
       height: 620,
       alt: "A mail list grouped by priority High, Medium and Low under All, Important, Other and Studio tabs, showing senders and subject lines",
     },
     {
       src: "/store-preview/apps/mail-2.webp?v=questions",
+      optionalMod: "mail-unanswered-questions",
       width: 1440,
       height: 900,
       alt: "An open mail thread titled Notes from the studio visit Update 2 with a reply, an Unanswered questions panel showing one question still open, and a draft reply below",

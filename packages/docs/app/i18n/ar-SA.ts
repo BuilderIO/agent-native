@@ -152,6 +152,7 @@ const arSA = {
     cliSetup: "اقرأ دليل المهارة وسطر الأوامر",
     cliTerminal: "الطرفية",
     cliSkills: "مهارات الوكيل",
+    optionalMod: "تعديل اختياري",
     macApp: "تطبيق Mac.",
     exampleAnswer: "إجابة على سبيل المثال.",
     fullComparison: "اقرأ المقارنة الكاملة",

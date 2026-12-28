@@ -30,6 +30,7 @@ import {
   officialStoreInstallItem,
   StoreInstallCount,
 } from "./store-install-count";
+import { useModCopy } from "./store-mods-copy";
 import { InterfaceGallery } from "./store-interface-gallery";
 import {
   listingCopy,
@@ -78,6 +79,7 @@ export function AppDetail({ app }: { app: App }) {
   const storePath = useStorePath();
   const t = useT();
   const { locale } = useLocale();
+  const modCopy = useModCopy();
   const clip = appClip(app);
   const listed = appScreenshots(app);
   const shots =
@@ -227,16 +229,23 @@ export function AppDetail({ app }: { app: App }) {
               hero
               side={slides.length > 1}
               slides={slides.map(
-                ({ src, alt, clip, width, height }, index) => ({
-                  src,
-                  clip,
-                  width,
-                  height,
-                  alt:
+                ({ src, alt, clip, width, height, optionalMod }, index) => {
+                  const label = optionalMod
+                    ? `${t("store.optionalMod")} · ${modCopy.name(optionalMod)}`
+                    : undefined;
+                  const description =
                     (english && alt) ||
                     (screenshotAlt(src, t) ??
-                      `${app.name} ${index + 1}/${slides.length}`),
-                }),
+                      `${app.name} ${index + 1}/${slides.length}`);
+                  return {
+                    src,
+                    clip,
+                    width,
+                    height,
+                    modLabel: label,
+                    alt: label ? `${label}. ${description}` : description,
+                  };
+                },
               )}
             />
           ) : shot ? (
