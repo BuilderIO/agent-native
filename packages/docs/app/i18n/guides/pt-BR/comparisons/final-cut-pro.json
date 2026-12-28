@@ -465,8 +465,8 @@
       "t": "Posso abrir um projeto antigo do Shotcut dentro de um novo?"
     },
     "alt:final-cut-pro:app:shotcut.rev.qa[0].a": {
-      "h": "e141fb8512f6",
-      "t": "**Sim, como um clipe.** Essa é uma forma de reutilizar uma sequência de abertura. Não testamos isso.\n\nNão encontramos uma forma de transformar uma seleção em um único clipe no mesmo lugar."
+      "h": "a2daeb6a9625",
+      "t": "**Sim. Escolha File > Open MLT XML As Clip.** Adicionamos um projeto de duas cenas a uma nova linha do tempo como um único clipe. Ambas as cenas foram reproduzidas depois que reabrimos o novo projeto e apareceram no MP4 exportado.\n\nNão encontramos nenhuma maneira de transformar uma seleção em um único clipe no mesmo lugar."
     },
     "alt:final-cut-pro:app:shotcut.rev.qa[0].sources[0]": {
       "h": "d10c37850622",
@@ -705,8 +705,8 @@
       "t": "O FilmCraft importou nossas legendas e as salvou em um novo arquivo SRT."
     },
     "cmp:final-cut-pro:row:nest.note": {
-      "h": "4ba8749a01ad",
-      "t": "O Shotcut pode agrupar clipes para que se movam juntos ou colocar um projeto salvo na linha do tempo como um único clipe. Não encontramos uma forma de transformar clipes selecionados em um só no mesmo lugar."
+      "h": "9b0c866203b3",
+      "t": "No Shotcut, adicionamos um projeto salvo a outra linha do tempo como um único clipe. Ambas as cenas sobreviveram à reabertura e apareceram no MP4 exportado. Não encontramos nenhuma maneira de transformar clipes selecionados em uma sequência no mesmo lugar."
     },
     "cmp:final-cut-pro:row:auditions.note": {
       "h": "a62f412973b2",

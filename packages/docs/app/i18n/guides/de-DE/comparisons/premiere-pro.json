@@ -669,8 +669,8 @@
       "t": "Kdenlive hat einen Track-Mixer. Shotcut bietet Lautstärkeregler pro Spur und ermöglicht es, Lautstärkeänderungen punktweise festzulegen. In keiner der beiden Apps haben wir eine Möglichkeit gefunden, Faderbewegungen aufzuzeichnen."
     },
     "cmp:premiere-pro:row:nest.note": {
-      "h": "1fff25e41c46",
-      "t": "In Shotcut können Sie eine Gruppe gemeinsam verschieben oder ein gespeichertes Projekt als Clip laden. Eine Möglichkeit, ausgewählte Clips direkt in eine Sequenz umzuwandeln, haben wir nicht gefunden."
+      "h": "9b0c866203b3",
+      "t": "In Shotcut haben wir ein gespeichertes Projekt als einzelnen Clip zu einer anderen Timeline hinzugefügt. Beide Szenen überstanden das erneute Öffnen und erschienen in der exportierten MP4-Datei. Wir fanden keine Möglichkeit, ausgewählte Clips direkt an Ort und Stelle in eine Sequenz umzuwandeln."
     },
     "cmp:premiere-pro:row:srt.note": {
       "h": "853a7c70c58e",
