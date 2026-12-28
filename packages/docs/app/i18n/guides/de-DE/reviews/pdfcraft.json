@@ -285,8 +285,8 @@
       "t": "Kann ich einen Tippfehler korrigieren, ohne das Layout zu stören?"
     },
     "rev:pdfcraft:story:edit-text.body": {
-      "h": "1ced940e4bf7",
-      "t": "**Ein einziges Wort zu ersetzen verschob die Aufzählungszeichen und Einzüge auf unserer Seite**, obwohl die Schrift gleich blieb. Wenn du das Originaldokument hast, bearbeite es dort und erstelle eine frische PDF-Datei.\n\nAuf dem Mac markieren Kästen den bearbeitbaren Text. PdfCraft verwendet nur offen lizenzierte Schriften, die auf deinem Computer installiert sind, sodass die Ersatzschrift anders aussehen kann."
+      "h": "10ce6b62ba01",
+      "t": "In PdfCraft 0.23.2 in Agent-Native auf einem Mac haben wir Buchstaben mitten in ein Wort getippt und sie in der gespeicherten PDF wiedergefunden. **Ein einziges Wort mit dem Befehlszeilentool zu ersetzen verschob die Aufzählungszeichen und Einzüge auf unserer Seite**, obwohl die Schrift gleich blieb. Wenn du das Originaldokument hast, bearbeite es dort und erstelle eine frische PDF-Datei.\n\nAuf dem Mac markieren Kästen den bearbeitbaren Text. PdfCraft verwendet nur offen lizenzierte Schriften, die auf deinem Computer installiert sind, sodass die Ersatzschrift anders aussehen kann."
     },
     "rev:pdfcraft:story:edit-text.img[0].alt": {
       "h": "ca8eb72e99b9",
@@ -549,8 +549,8 @@
       "t": "Wir fanden Text in den Feldern, die wir auf drei gespeicherten Formularen geprüft haben. Wir haben nicht jedes Zeichen verifiziert. Es unterstützt einen älteren Formulartyp, den einige Behörden verwenden, nur teilweise. In Acrobat Pro blieben Text, Kontrollkästchen und Listenauswahl in einem Formular nach dem Speichern und erneuten Öffnen bearbeitbar."
     },
     "rev:pdfcraft:note:edit-text": {
-      "h": "0cd757ca5e24",
-      "t": "Das Ersetzen eines Wortes verschob Aufzählungen und Einzüge auf einer Seite, und eine signierte Datei konnte überhaupt nicht bearbeitet werden. Ihre Hersteller warnen, dass die Textbearbeitung eingeschränkt ist. In Acrobat Pro behielt eine Ein-Wort-Änderung nach dem erneuten Öffnen dieselben Zeilenumbrüche. Spalten, Tabellen und Scans wurden nicht ausprobiert."
+      "h": "5a07360e8dea",
+      "t": "In PdfCraft 0.23.2 in Agent-Native auf einem Mac haben wir Buchstaben mitten in ein Wort getippt und sie in der gespeicherten PDF wiedergefunden. Mit dem Befehlszeilentool verschob das Ersetzen eines Wortes Aufzählungen und Einzüge auf einer Seite, und eine signierte Datei konnte überhaupt nicht bearbeitet werden. Ihre Hersteller warnen, dass die Textbearbeitung eingeschränkt ist. In Acrobat Pro behielt eine Ein-Wort-Änderung nach dem erneuten Öffnen dieselben Zeilenumbrüche. Spalten, Tabellen und Scans wurden nicht ausprobiert."
     },
     "rev:pdfcraft:note:review-comments": {
       "h": "f47430769771",
