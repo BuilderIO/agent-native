@@ -237,7 +237,7 @@ export const figmaAlternatives: AlternativesGuide = {
         ],
         bad: [
           "**Clients can’t click through a flow.** OpenPencil doesn’t link screens into prototypes yet.",
-          "**Complex designs can shift on return.** Colors, text and parts of components can change even in areas you didn’t edit.",
+          "**Its preview can be misleading.** A logo disappeared in one design, yet almost every copy looked right when reopened in Figma.",
           "**Pictures and logos can go missing on import.** Imported images can show up as gray boxes, and embedded logos can disappear.",
           "**You can’t create text or color styles or use find and replace.** You can reuse existing styles and create variables for colors and sizes.",
         ],
@@ -344,13 +344,13 @@ export const figmaAlternatives: AlternativesGuide = {
     heading: "Can you send an editable file back to Figma?",
     table: {
       takeaway:
-        "**Returned Figma files can lose comments, patterns or visual fidelity**, depending on the editor.",
+        "**Use OpenPencil if a file has to go back to Figma.** Its copies matched far more often than FigCraft’s.",
       columns: ["Saved back to Figma", "Clickable prototype", "What to expect"],
       rows: [
         {
           app: "FigCraft",
           cells: [
-            { status: "partial", text: "Export leaves out patterns" },
+            { status: "partial", text: "5 of 19 matched apart from the edit" },
             { status: "partial", text: "Playable, simpler" },
             "The .fig file also **loses comments, measurements and developer notes**. In the separate web export, navigation and Back worked, but overlays and scrolling inside a screen didn’t. A whole tall screen scrolled in 0.21.0 but not in 0.20.0.",
           ],
@@ -358,7 +358,7 @@ export const figmaAlternatives: AlternativesGuide = {
         {
           app: "OpenPencil",
           cells: [
-            { status: "partial", text: "Complex designs can change" },
+            { status: "partial", text: "19 of 20 matched apart from the edit" },
             { status: "missing", text: "Screens can’t be linked yet" },
             "**Colors, text and parts of components** can change in complex designs even when Figma reopens the file.",
           ],
@@ -369,7 +369,7 @@ export const figmaAlternatives: AlternativesGuide = {
             { status: "missing", text: "No Figma file save" },
             {
               status: "missing",
-              text: "Screen links don’t play",
+              text: "Links from Figma files don’t play",
               source:
                 "https://github.com/BuilderIO/agent-native/blob/main/packages/core/src/ingestion/figma-node-to-html.ts",
             },
