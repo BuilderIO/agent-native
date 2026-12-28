@@ -127,11 +127,7 @@ import {
   originalValues,
   ungradedValues,
 } from "../components/store-site/store-scoring";
-import {
-  comparisonTrial,
-  drawings,
-  palettes,
-} from "../components/store-site/store-trial-data";
+import { comparisonTrial } from "../components/store-site/store-trial-data";
 import { localizedFeatureRows } from "./feature-rows.server";
 import { storeMessages as messages } from "./store-messages.server";
 import { guideScores, pageOrders } from "./store-report.server";
@@ -350,7 +346,6 @@ export function buildAlternativesPages(
         choice,
         decision,
         reading,
-        reverse,
       } = comparisonPage(locale, messages[locale], guide, pageOrders());
       const report =
         locale === "en-US" && guide ? guideScores(guide) : undefined;
@@ -371,7 +366,6 @@ export function buildAlternativesPages(
       const original = originalGuide(slug);
       const words = slug ? alternativesGuide(slug) : undefined;
       const trial = slug ? comparisonTrial(slug) : undefined;
-      const diagram = messages[locale].alternatives.diagram;
       const sample = (label: string, file: string) =>
         `[${label}](https://www.agent-native.com/store-preview/samples/${file})`;
       const faq = slug ? questionsFor(slug) : undefined;
@@ -821,30 +815,6 @@ export function buildAlternativesPages(
                   localizedGrid,
                   localizedRows.featureNames,
                 ),
-              ]
-            : []),
-          ...(guide?.slug === "tldraw" && !guideData(slug)
-            ? [
-                "## " + (slug ? "File compatibility" : diagram.test),
-                "",
-                diagram.steps,
-                "",
-                sample(diagram.original, drawings[0]),
-                sample(diagram.imported, drawings[1]),
-                "",
-                ...(!slug ? ["## " + diagram.colors, ""] : []),
-                diagram.fix,
-                palettes[0]
-                  .map((color, i) => color + " → " + palettes[1][i])
-                  .join(" · "),
-                "",
-                sample(drawings[2], drawings[2]),
-                sample(drawings[3], drawings[3]),
-                "",
-                ...(reverse ? [reverse, ""] : []),
-                ...(slug ? ["### Methodology", ""] : []),
-                diagram.method,
-                "",
               ]
             : []),
           ...(switching

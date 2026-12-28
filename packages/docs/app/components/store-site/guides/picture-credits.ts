@@ -974,6 +974,12 @@ note(
   "/store-preview/guides/pdfcraft-review/pdfcraft-redaction.webp",
   "/store-preview/guides/pdfcraft-review/pdfcraft-forms.mp4",
   "/store-preview/guides/pdfcraft-review/pdfcraft-forms.webp",
+  "/store-preview/guides/notecraft/notecraft-ocr-search-results.webp",
+  "/store-preview/guides/wispr-flow/handy-dictation-clip.mp4",
+  "/store-preview/guides/wispr-flow/handy-dictation-clip.webp",
+  "/store-preview/guides/onlyoffice/onlyoffice-writing-together.webp",
+  "/store-preview/guides/kdenlive/kdenlive-color-wheels.mp4",
+  "/store-preview/guides/kdenlive/kdenlive-color-wheels.webp",
   "/store-preview/guides/google-chrome/brave-import-chrome.webp",
   "/store-preview/guides/vectorcraft/vectorcraft-cyan-detail.webp",
   "/store-preview/guides/audacity/audacity-voice-music-envelope.webp",
@@ -1062,7 +1068,7 @@ export const lightBackground = (src: string) =>
 /** Whether a clip shows its credit in a window too: a license or a note asks for it. */
 credit(
   {
-    text: "Phone screenshot: Super Productivity (MIT), github.com/super-productivity/super-productivity",
+    text: "Super Productivity (MIT), github.com/super-productivity/super-productivity",
     href: "https://github.com/super-productivity/super-productivity",
   },
   "/store-preview/guides/super-productivity/super-productivity-phone.webp",

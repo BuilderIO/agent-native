@@ -217,8 +217,8 @@
       "t": "我能跨頁面搜尋，同時不遺失目前位置嗎？"
     },
     "rev:notecraft:story:searching-in-notecraft.body": {
-      "h": "ea046034c364",
-      "t": "**搜尋功能會將符合的結果保留在開啟頁面的旁邊。**您可以在結果之間切換而不必重新搜尋。每個包含我們搜尋字詞的頁面都有出現在清單中。\n\nNoteCraft 的開發者表示，透過額外設定，您還可以搜尋圖片內的拉丁字母印刷文字。我們尚未測試該功能。"
+      "h": "15994b756635",
+      "t": "**搜尋功能會將符合的結果保留在開啟頁面的旁邊。**您可以在結果之間切換而不必重新搜尋。每個包含我們搜尋字詞的頁面都有出現在清單中。\n\n在 NoteCraft 0.0.44 中設定好文字辨識器後，我們搜尋僅印在圖片中的單字 QUERCUS。點擊唯一結果後開啟了正確的筆記。NoteCraft 誤讀了該圖片的三個較早版本。"
     },
     "rev:notecraft:story:searching-in-notecraft.img[0].alt": {
       "h": "131bdfcd44c9",
@@ -297,8 +297,8 @@
       "t": "NoteCraft 的文字辨識工具需要設定，且是為列印文字設計的。我們還沒測試它辨識手寫文字的效果。"
     },
     "rev:notecraft:note:search-pictures": {
-      "h": "97f7f61be6af",
-      "t": "NoteCraft 的開發者表示，設定文字辨識工具後，它可以辨識拉丁字母的列印文字。我們還沒測試過。"
+      "h": "65593cf661d8",
+      "t": "NoteCraft 的文字辨識器需要先設定。它在一張圖片中找到了拉丁字母印刷單字，但誤讀了三個較早版本。"
     },
     "rev:notecraft:note:password": {
       "h": "f142642f7060",
@@ -379,6 +379,14 @@
     "rev:notecraft:story:searching-in-notecraft.clip.alt": {
       "h": "9081ca8ad6c3",
       "t": "NoteCraft Desktop 0.0.42 裡開啟著一個虛構的五頁筆記本，在 Search all pages 輸入 Aurora 會在頁面旁開啟結果下拉框，並在五個相符中反白相符的 closing-notes 片段，然後清除搜尋即回到開啟的頁面"
+    },
+    "rev:notecraft:story:searching-in-notecraft.img[1].alt": {
+      "h": "03f599ab0018",
+      "t": "NoteCraft 0.0.44 搜尋框中輸入了 QUERCUS，顯示 Bench Notebook > General 下唯一匹配的筆記 Bench Scan，片段為 quercus 1 1"
+    },
+    "rev:notecraft:story:searching-in-notecraft.img[1].detail": {
+      "h": "3c8b445822ff",
+      "t": "印刷文字搜尋結果"
     }
   }
 }

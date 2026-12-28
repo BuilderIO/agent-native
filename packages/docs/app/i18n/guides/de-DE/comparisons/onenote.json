@@ -413,16 +413,16 @@
       "t": "Die Desktop-App von NoteCraft nimmt Ton auf, die Agent-Native-Version kann es nicht. AFFiNE nimmt Meetings auf, nur auf einem Mac."
     },
     "cmp:onenote:row:ink-to-text.note": {
-      "h": "ef84c285f10b",
-      "t": "Die Desktop-App von OneNote kann Stiftstriche in getippten Text umwandeln. Bei NoteCraft muss zuerst der Textleser eingerichtet werden, und der ist für gedruckten Text gedacht, rechnen Sie also mit Fehlern. Wir haben es nicht ausprobiert. Die Pinsel-Symbolleiste des Whiteboards von AFFiNE ändert nur Strichstärke und Farbe, und das Umwandeln von Strichen in Klartext gibt \"Brush Stroke\" aus, ohne Handschrift zu lesen."
+      "h": "6e895d93650c",
+      "t": "Die Desktop-App von OneNote kann Stiftstriche in getippten Text umwandeln. Bei NoteCraft muss zuerst der Textleser eingerichtet werden, und der ist für gedruckten Text gedacht, rechnen Sie also mit Fehlern. An Handschrift haben wir ihn nicht ausprobiert. Die Pinsel-Symbolleiste des Whiteboards von AFFiNE ändert nur Strichstärke und Farbe, und das Umwandeln von Strichen in Klartext gibt „Brush Stroke“ aus, ohne Handschrift zu lesen."
     },
     "cmp:onenote:row:history.note": {
       "h": "f829a92ee5bb",
       "t": "Die kostenlose Cloud von AFFiNE behält sieben Tage."
     },
     "cmp:onenote:row:search-pictures.note": {
-      "h": "45eedc80dd00",
-      "t": "NoteCraft liest gedruckte Wörter in lateinischen Buchstaben, sobald Sie seinen Textleser eingerichtet haben. Wir haben dies nicht ausprobiert. Die Suche von AFFiNE umfasst die Bildunterschrift eines Bildes, nicht die Wörter im Bild."
+      "h": "5eea7867e87e",
+      "t": "Nachdem wir den Textleser von NoteCraft eingerichtet hatten, fand er QUERCUS, das nur in einem Bild gedruckt war. Drei frühere Versionen des Bildes las er falsch. Die Suche von AFFiNE umfasst die Bildunterschrift eines Bildes, nicht die Wörter im Bild."
     },
     "cmp:onenote:row:password.note": {
       "h": "84285e517700",

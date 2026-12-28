@@ -146,7 +146,7 @@ export const concat: AppGuide = {
       kind: "images",
       id: "background-removal",
       heading: "Can you place a picture over your video in Concat?",
-      body: "**Yes, for a simple photo inset.** Our circular mask stayed in place after reopening, though we haven’t tried overlaying a second video such as a webcam.\n\n**Don’t count on Concat to clean up an uneven background.** Color keying left streaks along edges on an uneven sky in our test, and we haven’t tried an actual green screen or automatic person cutout.",
+      body: "**Yes, with a photo or a second video.** Our circular photo mask stayed in place after reopening.\n\nUsing Concat’s MCP tools, we put a smaller video in the top right corner of another one. The layout survived reopening, and both videos played in the exported MP4. We haven’t tested a live webcam.\n\n**Don’t count on Concat to clean up an uneven background.** Color keying left streaks along edges on an uneven sky in our test, and we haven’t tried an actual green screen or automatic person cutout.",
       images: [
         {
           label: "Concat, circular mask",

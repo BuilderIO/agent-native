@@ -69,8 +69,8 @@
       "t": "**수정 사항을 하나씩 검토할 수 있습니다.** 검토자마다 색상이 지정되며, 페이지 위에 Accept와 Reject가 표시됩니다."
     },
     "rev:onlyoffice:v.bad[0]": {
-      "h": "10a53c1241b4",
-      "t": "**실시간 편집에는 공유 서비스가 필요합니다.** ONLYOFFICE는 2 GB를 무료로 제공하는 자체 클라우드를 제공하며, Nextcloud나 자체 서버에 연결할 수도 있습니다. 공동 편집은 직접 테스트하지 않았습니다."
+      "h": "871ed1eb5eee",
+      "t": "**실시간 공동 편집에는 공유 서비스가 필요합니다.** ONLYOFFICE는 2GB 무료 자체 클라우드를 제공하며, Nextcloud나 자체 서버를 연결할 수도 있습니다. 자체 ONLYOFFICE Docs 서버에서 두 개의 브라우저 세션으로 Word 문서 하나를 함께 편집했습니다. Desktop Editors의 공동 작성은 테스트하지 않았습니다."
     },
     "rev:onlyoffice:v.bad[1]": {
       "h": "866668be691b",
@@ -257,8 +257,8 @@
       "t": "두 사람이 같은 초안을 한꺼번에 편집할 수 있나요?"
     },
     "rev:onlyoffice:story:writing-together.body": {
-      "h": "e380d3ed9fe6",
-      "t": "ONLYOFFICE에 따르면 **실시간으로 함께 편집하거나, 저장할 때마다 변경 사항을 공유할 수 있습니다.** 두 방식 모두 ONLYOFFICE 클라우드, Nextcloud, Dropbox 또는 자체 서버를 통한 공유 스토리지가 필요합니다.\n\n한 사용자는 1년 동안 팀 편집을 칭찬했지만, 2023년 업데이트로 다른 팀의 파일 서버 연결이 끊겼습니다. 저희가 직접 공동 편집을 시도한 것은 아닙니다."
+      "h": "6c062705d6f2",
+      "t": "**네, 브라우저에서 가능합니다.** 두 편집자가 자체 ONLYOFFICE Docs 서버에서 같은 Word 문서를 열었습니다. 새로고침하지 않아도 서로의 변경 사항이 바로 보였습니다. 둘 다 문서를 닫은 뒤 다시 열었을 때 두 편집 내용이 모두 남아 있었습니다.\n\nONLYOFFICE에 따르면 저장할 때만 변경 사항을 공유하는 방식도 쓸 수 있습니다. 두 모드 모두 자체 클라우드, Nextcloud, Dropbox 또는 자체 서버를 통한 공유 저장소가 필요합니다.\n\n한 사용자는 1년간의 팀 편집 경험을 호평했지만, 2023년 업데이트로 다른 팀의 파일 서버 연결이 끊긴 사례도 있습니다."
     },
     "rev:onlyoffice:story:writing-together.credit[0]": {
       "h": "889a1f10d1e2",
@@ -703,6 +703,14 @@
     "rev:onlyoffice:story:long-documents.clip.alt": {
       "h": "c7d53ca47fa8",
       "t": "ONLYOFFICE에서 사이드바의 제목을 클릭하면 조수 보고서의 목차에서 문서 끝 부분에 있는 차트로 이동합니다."
+    },
+    "rev:onlyoffice:story:writing-together.img[0].alt": {
+      "h": "932619f773d1",
+      "t": "Linux에서 ONLYOFFICE Docs 웹 에디터가 샘플 문서를 두 세션으로 실시간 편집하는 모습을 보여주며 보라색 John Smith 커서가 Look for the blue flag. 뒤에 있고 로컬 커서가 Bags provided. 뒤에 있으며 브라우저 에디션 전용입니다"
+    },
+    "rev:onlyoffice:story:writing-together.img[0].detail": {
+      "h": "9cb6dbef67ba",
+      "t": "실시간 공동 편집"
     }
   }
 }

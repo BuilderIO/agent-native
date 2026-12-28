@@ -1025,8 +1025,8 @@
       "t": "Mac では、ワークブックと CSV を開くこと、120,000行での貼り付けと保存について、GenOffice Sheets と GridCraft を比較しました。"
     },
     "cmp:excel:speed[Univer Sheets]": {
-      "h": "35617653983e",
-      "t": "Linux の Chrome で、25,000行の貼り付け、フィル、再計算を GridCraft と比較して計測しました。Excel ファイルは使いませんでした。タイマーは最大で0.35秒遅れて止まる可能性があり、その差で評価が変わるほどでした。"
+      "h": "f9ebf9d8a380",
+      "t": "Univer Sheetsの速度評価は、MacでのGridCraftとのテストによるものです。Excelはそのテストに含まれていません。"
     },
     "cmp:excel:add[0].scope": {
       "h": "24ee31c9ded5",

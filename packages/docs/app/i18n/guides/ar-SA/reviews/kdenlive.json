@@ -639,6 +639,10 @@
     "rev:kdenlive:story:can-you-trust-kdenlive-with-an-important-project.clip.alt": {
       "h": "aa3f26cf1702",
       "t": "Kdenlive مع ثلاثة مقاطع تجريبية مصطفة على مسار الفيديو V1 حيث يؤدي حذف المقطع الأوسط إلى ترك فجوة مفتوحة على الخط الزمني، ثم يعيد Undo المقطع ويعيد إلى بداية الخط الزمني"
+    },
+    "rev:kdenlive:story:can-kdenlive-do-serious-color-work.clip.alt": {
+      "h": "5273dbd57281",
+      "t": "في تأثير Lift/Gamma/Gain في Kdenlive، يؤدي سحب عجلة ألوان Gamma إلى إزاحة مقطع المعاينة الاصطناعي نحو الأرجواني الدافئ قبل العودة بسلاسة إلى الحيادي"
     }
   }
 }

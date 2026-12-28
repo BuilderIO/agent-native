@@ -677,24 +677,16 @@
       "t": "27. Dezember 2026 · Wir haben in beiden Apps dieselbe Excel-Arbeitsmappe mit 120.000 Zeilen, 12 Spalten und Formeln in fünf davon verwendet. Google Sheets öffnete sie als Excel-Datei, ohne sie in sein eigenes Format zu konvertieren. Ein Blatt im Format von Google haben wir nicht getestet. Beide Apps liefen in Chrome 159.0.8154.113 auf einem Mac mit einem M4-Chip, 16 GB Arbeitsspeicher und macOS 26.6.2. Google Sheets arbeitete online. GridCraft web 0.20.0 lief von einer Kopie auf diesem Mac.\n\nFür die Neuberechnung haben wir einen Wechselkurs geändert. Wir haben 60.000 Zeilen in ein neues Blatt eingefügt und alle 120.000 nach drei Spalten sortiert. In Google Sheets haben wir Klicks und Tasten verwendet, aber ein Skript gab GridCraft seine Befehle direkt, daher lassen die Zeiten von GridCraft die Menüs außen vor. Wir haben bei der letzten großen Änderung in den Zellen gestoppt und jedes Ergebnis geprüft.\n\nFür jede Aufgabe haben wir die mittlere Zeit verwendet. Google Sheets ging in den Runden 1, 3 und 4 zuerst, GridCraft in den Runden 2 und 5. Wir haben zwei Runden für die Neuberechnung hinzugefügt, weil Googles erste drei Zeiten zwischen 5,6 und 12,4 Sekunden lagen. Wir wissen nicht, warum eine 12,4 brauchte. Googles Zeiten umfassen seine Server und unsere Verbindung, die nach Runde 3 etwa 800 Mbps maß.\n\nGoogle Sheets sortierte einmal nach den falschen Spalten, weil unsere Einrichtung fehlgeschlagen war, daher haben wir diese Zeit ausgelassen und die Sortierung wiederholt. Wir planten, auch einen Filter zu testen, aber er schlug in der Praxis zweimal fehl, und stattdessen haben wir das Einfügen getestet. Mit einer Arbeitsmappe mit 30.000 Zeilen war GridCraft in unter einer Sekunde fertig, also haben wir die größere gewählt."
     },
     "cmp:google-sheets:add[0].scope": {
-      "h": "309a8d33f8ff",
-      "t": "Vier gemessene Durchläufe mit drei Aufgaben auf 25,000 Zeilen · Linux · 26. Dezember 2026"
+      "h": "d63962c323e7",
+      "t": "Median von drei Durchgängen pro Aufgabe · Mac · 27. Dezember 2026"
     },
     "cmp:google-sheets:add[0].summary": {
-      "h": "33b7c0eb1201",
-      "t": "**GridCraft war unter Linux schneller beim Einfügen großer Tabellen, beim Ausfüllen einer Spalte und beim Neuberechnen.** Die längste Wartezeit war das Einfügen von 25,000 Zeilen in Univer Sheets, etwa zwei Sekunden gegenüber unter einer Sekunde in GridCraft."
+      "h": "ace39334a08c",
+      "t": "**Auf dem Mac war GridCraft bei allen drei Aufgaben schneller als Univer Sheets.** Univer Sheets brauchte etwa 12 Sekunden zum Neuberechnen, 34 zum Einfügen von 60.000 Zeilen und 14 zum Sortieren. Die Webversion von GridCraft brauchte etwa 2, 3,5 und 5."
     },
     "cmp:google-sheets:add[0].method": {
-      "h": "1b0d2d313a42",
-      "t": "Am 26. Dezember 2026 haben wir Univer Sheets 1.7.0 und GridCraft 0.20.0 in Chrome for Testing 159.0.8154.112 auf demselben Linux-Rechner (8 Kerne, 32 GB Arbeitsspeicher) gemessen, jeweils eine App nach der anderen in einem sichtbaren Browserfenster mit einem neuen leeren Profil. Beide Apps liefen in Chrome mit deaktivierter Sandbox, sodass ein normaler Linux-Desktop andere Zeiten liefern kann. Jede App führte jede Aufgabe viermal aus, abwechselnd zwischen den Apps. Beim Einfügen wurden 25.000 Textzeilen in ein leeres Blatt eingefügt. Beim Ausfüllen nach unten wurde die Formel =D2*E2*$H$1 mit Strg+D von Zeile 2 bis Zeile 25.001 kopiert. Beim Neuberechnen wurde ein Wert geändert und gewartet, bis sich drei verkettete Formelspalten über alle 25.000 Zeilen eingependelt hatten. Wir haben jedes Ergebnis gegen separat berechnete Werte geprüft, einschließlich der letzten Zeile jeder Aufgabe. Die Uhr lief vom Einfügen oder Tastendruck bis zur letzten Änderung auf dem Bildschirm. Wir machten alle 300 ms einen Screenshot und stoppten beim ersten Screenshot eines Bildschirms, der dann 3 Sekunden lang unverändert blieb, und diese 3 Sekunden haben wir nicht mitgezählt. Ein Screenshot dauerte bis zu 51 ms, sodass eine Zeit bis zu etwa 351 ms zu lang sein kann. Jede App bekommt eine Zehntelsekunde pro Aufgabe ohne Abzug, und eine Aufgabe zählt nur, wenn mindestens eine App eine Sekunde oder länger brauchte, wenn ein beliebiger Durchgang weggelassen wird. Wir wählten Ausfüllen nach unten, nachdem Probeläufe bereits gezeigt hatten, dass es in Univer Sheets langsam ist. Sortieren dauerte bei dieser Größe in beiden Apps unter einer Sekunde, und diese Edition von Univer Sheets hat kein Suchen und Ersetzen, daher zählt keines von beiden. GridCraft schloss das Einfügen von 120.000 Zeilen in unserem Test nicht ab, während Univer Sheets alle 120.000 Zeilen korrekt einfügte. Das Ende einer Aufgabe ist das, was auf dem Bildschirm sichtbar ist. Alle vier Durchgänge zählten bei jeder Aufgabe. Keiner dieser Durchgänge wurde verworfen."
-    },
-    "cmp:google-sheets:add[0].gn[Univer Sheets]": {
-      "h": "6eeb29678036",
-      "t": "Diese Note ist knapp. Unser Timer kann bis zu etwa 0.35 Sekunden zu spät stoppen. Je nachdem, welche Zeiten davon betroffen waren, könnte Univer Sheets eine D bekommen. Oder die Neuberechnung könnte zu schnell sein, um zu zählen, und dann gäbe es keine Geschwindigkeitsnote."
-    },
-    "cmp:google-sheets:add[0].gn[GridCraft]": {
-      "h": "b66b925c982c",
-      "t": "GridCraft behält auf dieser Seite die Geschwindigkeitsnote aus dem Vergleich mit Excel. In diesem Linux-Test war es bei allen drei Aufgaben schneller. Die eigenen Zeiten beim Einfügen und Ausfüllen nach unten schwankten um mehr als 20%."
+      "h": "5c69c09c807e",
+      "t": "Am 27. Dezember 2026 haben wir die kostenlose Edition Univer Sheets 1.7.0 und die Webversion GridCraft 0.20.0 in Chrome 159.0.8154.113 auf demselben Mac mit M4-Chip, 16 GB Arbeitsspeicher und macOS 26.6.2 gemessen. Beide enthielten dieselbe Arbeitsmappe mit 120.000 Zeilen und Formeln. Das kostenlose Univer Sheets kann keine Excel-Dateien öffnen, deshalb haben wir dieselben Werte und Formeln vor der Messung hineingeladen. Jede App berechnete nach einem geänderten Kurs neu, fügte 60.000 Zeilen ein und sortierte nach drei Spalten, jeweils dreimal und abwechselnd zuerst. Ein Skript gab beiden Apps die Befehle direkt, die Zeiten enthalten also keine Menüs. Wir haben bei der letzten größeren Änderung in den Zellen gestoppt und jedes Ergebnis geprüft. Direkt nach dem Sortieren zeigte die Übersichtszelle für die letzte Zeile in Univer Sheets noch den alten Wert. GridCraft erledigte dieselben Aufgaben in unserem Test mit Google Sheets, deshalb haben wir damit Univer Sheets auf die Skala von Google Sheets gebracht."
     },
     "cmp:google-sheets:qa[0][0]": {
       "h": "675c8ccc8491",
@@ -811,26 +803,6 @@
     "alt:google-sheets:cred[1].text": {
       "h": "ebe1e68e44c5",
       "t": "Bild der Pivottabelle in LibreOffice Calc: die Pivottabelle unserer Test-Arbeitsmappe in Calc, Dezember 2026, zugeschnitten auf das Calc-Fenster aus einem größeren Screenshot."
-    },
-    "cmp:google-sheets:add[1].scope": {
-      "h": "ffbc84a1a7a4",
-      "t": "Drei zeitlich gemessene Runden mit fünf Aufgaben auf 25.000 Zeilen · Linux · 27. Dezember 2026"
-    },
-    "cmp:google-sheets:add[1].summary": {
-      "h": "cbbb383652b7",
-      "t": "**LibreOffice Calc beendete jede Aufgabe früher als Univer Sheets unter Linux.** Der Unterschied war am leichtesten zu sehen beim Einfügen von 25,000 Zeilen. Calc brauchte deutlich unter einer Sekunde und Univer Sheets etwa zwei. Füllen und Neuberechnen waren in Calc nahezu sofort. Sortieren und Filtern dauerten in beiden Apps eine fünftel Sekunde oder weniger."
-    },
-    "cmp:google-sheets:add[1].method": {
-      "h": "41f9178d156d",
-      "t": "Am 27. Dezember 2026 haben wir Univer Sheets 1.7.0 (die kostenlose Edition, lokal ausgeliefert) und LibreOffice Calc 24.2.7.2 auf demselben Linux-Computer (16 Kerne) gemessen, jeweils eine App nach der anderen in einem sichtbaren Fenster, wobei wir abwechselnd die Reihenfolge geändert haben, welche App zuerst startete. Beim Einfügen kamen dieselben 25.000 Textzeilen in ein leeres Blatt. Beim Ausfüllen wurde =D2*E2*$H$1 von Zeile 2 bis Zeile 25.001 kopiert. Beim Neuberechnen haben wir H1 von 2 auf 3 geändert und auf drei verkettete Formelspalten in allen Zeilen gewartet. Beim Sortieren wurde die Tabelle nach Menge aufsteigend sortiert. Beim Filtern blieben nur Zeilen mit West (6.445 von 25.000). Für Ausfüllen und Neuberechnen waren die letzten Zeilen auf dem Bildschirm, als die Aufgabe begann, daher zeigt das Ende die fertiggestellte letzte Zeile. Eine ffmpeg-Bildschirmaufnahme mit 30 Frames pro Sekunde deckte beide Apps ab. Die Uhr startete bei dem Frame, in dem der Zeiger seine Warteposition in der unteren rechten Ecke verließ, abgelesen aus der Aufnahme selbst. Sie lief vom Einfügen, Tastenschlag oder letzten Klick, bis der Zellenbereich erstmals seinem endgültigen Bild entsprach und bis zum Ende der Aufnahme unverändert blieb, mindestens 2 Sekunden später (Symbolleisten, Formelleiste und Statusleiste zählen nicht). Wir haben die Toleranz für die Übereinstimmung unterhalb der Änderung durch eine getippte Ziffer festgelegt, nachdem wir geprüft hatten, dass eine einzelne Ziffer in beiden Apps registriert wird und ein stehendes Bild gar nichts registriert. Die Zeiten sind auf etwa 33 ms genau, ein Frame. Das Fenster für den Textimport von Calc wurde angeklickt, sobald es erschien, wobei seine Tab-Einstellungen unverändert blieben. Jede App erhält ein Zehntel Sekunde pro Aufgabe ohne Abzug, und eine Aufgabe zählt nur, wenn der Median mindestens einer App eine Sekunde oder mehr betrug, sodass Sortieren und Filtern, beide unter einer Sekunde, nicht zur Bewertung zählen. Wir haben Einfügen, Ausfüllen und Neuberechnen ausgewählt, weil wir die Zeiten von Univer Sheets dafür aus dem Test vom 26. Dezember oben kannten. Eine frühere Analyse derselben Aufnahmen startete die Uhr etwa eine Sekunde zu früh, ausgelöst durch ein schwaches Flackern in den ersten Frames, was jeder Aufgabe in beiden Apps etwa eine Sekunde hinzufügte. Die Zeiten hier wurden korrigiert, indem der Startframe in den Aufnahmen erneut abgelesen wurde; nichts wurde neu gemessen. Ein noch früherer Versuch am selben Tag wurde vor diesen Runden verworfen, weil sein Screenshot-Timer veraltete Frames wiederverwendete, daher werden seine Zeiten nirgendwo gezählt. Wir haben jedes Ergebnis mit getrennt ermittelten Werten geprüft, einschließlich der letzten Zeile, und die Endbilder blind abgelesen, bevor wir sie decodiert haben. Alle drei Runden zählten bei jeder Aufgabe. Keine wurde verworfen."
-    },
-    "cmp:google-sheets:add[1].gn[Univer Sheets]": {
-      "h": "6173d0810b84",
-      "t": "Diese Linux-Bewertung steht neben der Bewertung vom 26. Dezember gegen GridCraft. Beide Tests verwendeten dieselben 25.000 Zeilen, und die drei gemeinsamen Aufgaben wurden ausgewählt, weil wir die Zeiten von Univer Sheets dafür aus jenem früheren Test kannten."
-    },
-    "cmp:google-sheets:add[1].gn[LibreOffice Calc]": {
-      "h": "d63d3652a64d",
-      "t": "LibreOffice Calc behält die Geschwindigkeitsbewertung, die es im Mac-Test auf dieser Seite erhalten hat. In diesem Linux-Test war es bei jeder Aufgabe zuerst fertig."
     },
     "cmp:google-sheets:trial.gn[Google Sheets]": {
       "h": "d68b9cace21f",

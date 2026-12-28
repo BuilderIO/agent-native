@@ -1025,8 +1025,8 @@
       "t": "Auf einem Mac haben wir GenOffice Sheets mit GridCraft beim Öffnen einer Arbeitsmappe und einer CSV, beim Einfügen und Speichern mit 120,000 Zeilen verglichen."
     },
     "cmp:excel:speed[Univer Sheets]": {
-      "h": "35617653983e",
-      "t": "Wir haben das Einfügen, Ausfüllen und Neuberechnen von 25,000 Zeilen gegen GridCraft in Chrome unter Linux gemessen. Wir haben keine Excel-Dateien verwendet. Der Timer konnte bis zu 0.35 Sekunden zu spät stoppen, genug, um die Note zu ändern."
+      "h": "f9ebf9d8a380",
+      "t": "Univer Sheets hat seine Geschwindigkeitsnote aus unserem Test mit GridCraft auf dem Mac. Excel war in diesem Test nicht dabei."
     },
     "cmp:excel:add[0].scope": {
       "h": "24ee31c9ded5",

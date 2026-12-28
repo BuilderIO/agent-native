@@ -353,8 +353,8 @@
       "t": "¿Puedes poner una imagen sobre el vídeo en Concat?"
     },
     "rev:concat:story:background-removal.body": {
-      "h": "ac601e3bd43c",
-      "t": "**Sí, para una inserción sencilla en foto.** Nuestra máscara circular se mantuvo en su sitio tras volver a abrirla, aunque no hemos probado a superponer un segundo vídeo como una webcam.\n\n**No cuentes con que Concat limpie un fondo irregular.** La clave de color dejó estrías en los bordes sobre un cielo irregular en nuestra prueba, y no hemos probado una pantalla verde real ni un recorte automático de personas."
+      "h": "27e7ded720af",
+      "t": "**Sí, con una foto o un segundo vídeo.** Nuestra máscara circular de foto se mantuvo en su sitio tras volver a abrir el proyecto.\n\nCon las herramientas MCP de Concat, colocamos un vídeo más pequeño en la esquina superior derecha de otro. El diseño se mantuvo al volver a abrirlo y ambos vídeos se reprodujeron en el MP4 exportado. No hemos probado una cámara web en directo.\n\n**No cuentes con que Concat limpie un fondo irregular.** La clave de color dejó estrías en los bordes sobre un cielo irregular en nuestra prueba, y no hemos probado una pantalla verde real ni un recorte automático de personas."
     },
     "rev:concat:story:background-removal.img[0].alt": {
       "h": "3c84f964edc5",

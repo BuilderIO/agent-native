@@ -217,8 +217,8 @@
       "t": "場所を見失わずにページをまたいで検索できますか？"
     },
     "rev:notecraft:story:searching-in-notecraft.body": {
-      "h": "ea046034c364",
-      "t": "**検索では、開いているページの横に一致結果が表示されます。** 最初からやり直さずに結果間を移動できます。検索語を含むすべてのページが一覧に表示されました。\n\nNoteCraftの開発元によると、追加設定を行うことで画像内のラテン文字の印刷文字も検索できるとのことです。こちらは試していません。"
+      "h": "15994b756635",
+      "t": "**検索では、開いているページの横に一致結果が表示されます。** 最初からやり直さずに結果間を移動できます。検索語を含むすべてのページが一覧に表示されました。\n\nNoteCraft 0.0.44 でテキストリーダーを設定した後、画像の中にだけ印刷された単語 QUERCUS を検索しました。唯一の検索結果をクリックすると正しいノートが開きました。画像の以前の3バージョンでは NoteCraft が誤読しました。"
     },
     "rev:notecraft:story:searching-in-notecraft.img[0].alt": {
       "h": "131bdfcd44c9",
@@ -297,8 +297,8 @@
       "t": "NoteCraftのテキスト読み上げ機能は設定が必要で、印刷物向けに設計されています。手書きへの対応は試していません。"
     },
     "rev:notecraft:note:search-pictures": {
-      "h": "97f7f61be6af",
-      "t": "NoteCraftの開発元によると、テキスト読み上げ機能を設定すれば、ラテン文字で印刷された単語を見つけられます。こちらでは試していません。"
+      "h": "65593cf661d8",
+      "t": "NoteCraft のテキストリーダーは設定が必要です。1枚の画像に印刷されたラテン文字の単語は見つかりましたが、以前の3バージョンでは誤読しました。"
     },
     "rev:notecraft:note:password": {
       "h": "f142642f7060",
@@ -379,6 +379,14 @@
     "rev:notecraft:story:searching-in-notecraft.clip.alt": {
       "h": "9081ca8ad6c3",
       "t": "架空の5ページノートブックを開いた NoteCraft Desktop 0.0.42 で、Search all pages に Aurora と入力するとページの横に結果ドロップダウンが開き、5件の一致の中から一致する closing-notes スニペットがハイライトされ、検索をクリアすると開いたページに戻ります"
+    },
+    "rev:notecraft:story:searching-in-notecraft.img[1].alt": {
+      "h": "03f599ab0018",
+      "t": "QUERCUS と入力された NoteCraft 0.0.44 の検索ボックスで、Bench Notebook > General の下に一致するノート Bench Scan が 1 件だけ表示され、スニペット quercus 1 1 が示されています"
+    },
+    "rev:notecraft:story:searching-in-notecraft.img[1].detail": {
+      "h": "3c8b445822ff",
+      "t": "印刷テキスト検索ヒット"
     }
   }
 }

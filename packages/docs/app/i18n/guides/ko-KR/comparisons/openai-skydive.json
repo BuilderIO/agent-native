@@ -462,8 +462,8 @@
       "t": "Freefall 사진: Dec 2026의 가상의 데이터로 한 저희 Linux 테스트."
     },
     "alt:openai-skydive:cred[1].text": {
-      "h": "6df42f49c522",
-      "t": "Opensky 사진: Dec 2026의 가상의 데이터로 한 저희 Linux 테스트."
+      "h": "7f0e78e368ee",
+      "t": "Opensky 사진: Linux 테스트와 기본 제공 명령을 사용하는 별도 Mac 데모, 모두 가상의 데이터, 2026년 12월."
     },
     "alt:openai-skydive:cred[2].text": {
       "h": "8be14a331fb4",
@@ -724,6 +724,14 @@
     "cmp:openai-skydive:row:spreadsheet-edit.reasons.why[0]": {
       "h": "0105bd477764",
       "t": "Linux 버전 안내 없음"
+    },
+    "alt:openai-skydive:app:opensky.slides[1].alt": {
+      "h": "134819433a28",
+      "t": "가상의 Maple Bakery 양식에 대한 별도 Mac 데모에서 Opensky의 기본 제공 명령이 Done을 표시하고 배송 메모에는 Ring the bell이 적혀 있으며 페이지 이벤트에는 save #1이 기록되고 연결된 AI 모델은 없습니다"
+    },
+    "alt:openai-skydive:app:opensky.slides[1].caption": {
+      "h": "2e0d4b932bc4",
+      "t": "별도 Mac 데모에서 Opensky의 기본 제공 명령이 ‘Ring the bell’을 입력하고 Enter를 눌렀습니다. 메모는 다시 불러온 후에도 남았습니다. AI 모델은 실행되지 않았습니다."
     }
   }
 }

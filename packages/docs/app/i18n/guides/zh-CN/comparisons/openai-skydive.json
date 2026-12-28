@@ -462,8 +462,8 @@
       "t": "Freefall 图片：我们 2026 年 12 月使用虚构数据的 Linux 测试。"
     },
     "alt:openai-skydive:cred[1].text": {
-      "h": "6df42f49c522",
-      "t": "Opensky 图片：我们 2026 年 12 月使用虚构数据的 Linux 测试。"
+      "h": "7f0e78e368ee",
+      "t": "Opensky 图片：我们的 Linux 测试和一个单独的 Mac 内置命令演示，均为虚构数据，2026 年 12 月。"
     },
     "alt:openai-skydive:cred[2].text": {
       "h": "8be14a331fb4",
@@ -724,6 +724,14 @@
     "cmp:openai-skydive:row:spreadsheet-edit.reasons.why[0]": {
       "h": "0105bd477764",
       "t": "未列出 Linux 版本"
+    },
+    "alt:openai-skydive:app:opensky.slides[1].alt": {
+      "h": "134819433a28",
+      "t": "在一个单独的 Mac 演示中，虚构的 Maple Bakery 表单里 Opensky 的内置命令显示 Done，交付备注写着 Ring the bell，页面事件记录了 save #1，且未连接任何 AI 模型"
+    },
+    "alt:openai-skydive:app:opensky.slides[1].caption": {
+      "h": "2e0d4b932bc4",
+      "t": "在一个单独的 Mac 演示中，Opensky 的内置命令输入了 ‘Ring the bell’ 并按下 Enter。该备注在重新加载后保留。没有 AI 模型运行。"
     }
   }
 }

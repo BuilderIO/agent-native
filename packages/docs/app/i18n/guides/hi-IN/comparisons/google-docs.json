@@ -721,8 +721,8 @@
       "t": "**दैनिक सहयोग के लिए Google Docs के साथ रहें।** यदि आपकी टीम इसे साझा सेवा से जोड़ सकती है तो ONLYOFFICE आज़माएं।\n\n**छपे पृष्ठ पर अधिक नियंत्रण के लिए**, लंबे रिपोर्टों के लिए LibreOffice Writer या परिचित Word टूल्स के लिए WordCraft आज़माएं। GenOffice Docs AI असिस्टेंट जोड़ता है, लेकिन जांचें कि समीक्षक आपके संपादन देख सकें।"
     },
     "cmp:google-docs:method": {
-      "h": "535df65ed5b9",
-      "t": "हमने Mac पर PDF बनाने के लिए WordCraft के command-line tool का इस्तेमाल किया। संयुक्त राष्ट्र का बजट 44 से बढ़कर 53 पेज हो गया।\n\nकई संयुक्त राष्ट्र दस्तावेज़ों ने GenOffice Docs के command-line tool से बनाए PDF में अपना letterhead या विशेष पहला पेज खो दिया।\n\nLinux पर, Writer ने नाम और पते भर दिए और दो व्याकरण ग़लतियाँ चूक गया। हमने ONLYOFFICE की desktop window में save file में छिपी टिप्पणियाँ और तस्वीर caption जाँचे।\n\nONLYOFFICE के command-line tool से बने PDF ने 22 दस्तावेज़ों में से 18 में लेखकों के पेज संख्या से मेल खाया। एक प्रतिस्पर्धी tool के निर्माता ने अलग 1,000-file जाँच में server edition की तुलना की।\n\nसंगतता के लिए हमने सिर्फ़ खोलना जाँचा। हमने GOV.UK से 12 प्रकाशित DOCX file इस्तेमाल कीं और उनके layout की तुलना Word से की। Google Docs इस प्रारूप में दस्तावेज़ डाउनलोड कर सकता है, लेकिन हमने ये file Google Docs से नहीं गुज़ारीं। Mac पर, हमने WordCraft 0.21.0 के web edition, GenOffice Docs 0.15.259 और ONLYOFFICE 10.0.0 build 564 में layout जाँचे। हमने Mac के font WordCraft के toolbar से लोड किए।\n\nLibreOffice Writer 26.8.4.1 के लिए हमने Linux पर बिना window खोले बनाए PDF जाँचे। उसके स्थानापन्न font पंक्ति और पेज विराम में कुछ बदलावों की वजह बता सकते हैं।\n\nGoogle के release note हमेशा नहीं बताते कि update कब सब तक पहुँचा, इसलिए हम Google Docs के लिए release तारीखों का पूरा साल पुष्टि नहीं कर सके।\n\nपंक्ति और पेज विराम तुलना के लिए, हमने चार विकल्पों के command-line tool के साथ 22 प्रकाशित Word file आज़माईं। GenOffice Docs ने 21 पूरी कीं, और बाकियों ने सभी 22 पूरी कीं। WordCraft के लिए, हमने Mac पर version 0.21.0 के command-line tool का इस्तेमाल किया। Agent-Native WordCraft का web edition लगाता है, जिसे हमने उन 22-file जाँचों से नहीं गुज़ारा है। हमने उसके Export मेनू को अलग से जाँचा। हमने WordCraft के Mac app, version 0.21.0 में एक छोटा दस्तावेज़ PDF में भी एक्सपोर्ट किया। एडिट और save के लिए, हमने ONLYOFFICE की अपनी window, बिना window खोले LibreOffice Writer चलाने वाली script, और WordCraft और GenOffice Docs के command-line tool इस्तेमाल किए। उस command-line जाँच में, GenOffice Docs ने tracking चालू होने पर भी नए एडिट को साधारण text के रूप में save किया, और उसके command-line tool से कई संयुक्त राष्ट्र PDF ने अपना letterhead या विशेष पहला पेज खो दिया। हमने ONLYOFFICE में साथ लिखना या GenOffice Docs में AI assistant नहीं आज़माया है। Google Docs के लिए हम Google के अपने दस्तावेज़ और लोगों की रिपोर्ट पर निर्भर रहे।\n\nहम किसी संपादक के लिए रिपोर्ट तभी गिनते हैं जब वह विशेष रूप से उस संपादक की चर्चा करे या उसके लिए अनूठे feature का आकलन करे। Office सूट के बारे में सामान्य टिप्पणियाँ नहीं गिनी जातीं। हमें GenOffice Docs के बारे में 17 प्रत्यक्ष रिपोर्ट मिलीं।\n\nएक Gemini model ने इस पेज पर user समीक्षाएँ छाँटने में मदद की। उसका निर्माता, Google, Google Docs भी बनाता है।\n\nGoogle Docs, Google LLC का ट्रेडमार्क है। यह guide किसी भी तरह से Google द्वारा समर्थित या उससे जुड़ा नहीं है।"
+      "h": "7581ffc845e9",
+      "t": "हमने Mac पर PDF बनाने के लिए WordCraft के command-line tool का इस्तेमाल किया। संयुक्त राष्ट्र का बजट 44 से बढ़कर 53 पेज हो गया।\n\nकई संयुक्त राष्ट्र दस्तावेज़ों ने GenOffice Docs के command-line tool से बनाए PDF में अपना letterhead या विशेष पहला पेज खो दिया।\n\nLinux पर, Writer ने नाम और पते भर दिए और दो व्याकरण ग़लतियाँ चूक गया। हमने ONLYOFFICE की desktop window में save file में छिपी टिप्पणियाँ और तस्वीर caption जाँचे।\n\nONLYOFFICE के command-line tool से बने PDF ने 22 दस्तावेज़ों में से 18 में लेखकों के पेज संख्या से मेल खाया। एक प्रतिस्पर्धी tool के निर्माता ने अलग 1,000-file जाँच में server edition की तुलना की।\n\nसंगतता के लिए हमने सिर्फ़ खोलना जाँचा। हमने GOV.UK से 12 प्रकाशित DOCX file इस्तेमाल कीं और उनके layout की तुलना Word से की। Google Docs इस प्रारूप में दस्तावेज़ डाउनलोड कर सकता है, लेकिन हमने ये file Google Docs से नहीं गुज़ारीं। Mac पर, हमने WordCraft 0.21.0 के web edition, GenOffice Docs 0.15.259 और ONLYOFFICE 10.0.0 build 564 में layout जाँचे। हमने Mac के font WordCraft के toolbar से लोड किए।\n\nLibreOffice Writer 26.8.4.1 के लिए हमने Linux पर बिना window खोले बनाए PDF जाँचे। उसके स्थानापन्न font पंक्ति और पेज विराम में कुछ बदलावों की वजह बता सकते हैं।\n\nGoogle के release note हमेशा नहीं बताते कि update कब सब तक पहुँचा, इसलिए हम Google Docs के लिए release तारीखों का पूरा साल पुष्टि नहीं कर सके।\n\nपंक्ति और पेज विराम तुलना के लिए, हमने चार विकल्पों के command-line tool के साथ 22 प्रकाशित Word file आज़माईं। GenOffice Docs ने 21 पूरी कीं, और बाकियों ने सभी 22 पूरी कीं। WordCraft के लिए, हमने Mac पर version 0.21.0 के command-line tool का इस्तेमाल किया। Agent-Native WordCraft का web edition लगाता है, जिसे हमने उन 22-file जाँचों से नहीं गुज़ारा है। हमने उसके Export मेनू को अलग से जाँचा। हमने WordCraft के Mac app, version 0.21.0 में एक छोटा दस्तावेज़ PDF में भी एक्सपोर्ट किया। एडिट और save के लिए, हमने ONLYOFFICE की अपनी window, बिना window खोले LibreOffice Writer चलाने वाली script, और WordCraft और GenOffice Docs के command-line tool इस्तेमाल किए। उस command-line जाँच में, GenOffice Docs ने tracking चालू होने पर भी नए एडिट को साधारण text के रूप में save किया, और उसके command-line tool से कई संयुक्त राष्ट्र PDF ने अपना letterhead या विशेष पहला पेज खो दिया। हमने अपने ONLYOFFICE Docs Community 10.0.0-169 सर्वर पर एक ही कंप्यूटर के दो ब्राउज़र सेशन में लाइव एडिटिंग जाँची। हमने Desktop Editors में सह-लेखन या GenOffice Docs में AI assistant की जाँच नहीं की है। Google Docs के लिए हम Google के अपने दस्तावेज़ और लोगों की रिपोर्ट पर निर्भर रहे।\n\nहम किसी संपादक के लिए रिपोर्ट तभी गिनते हैं जब वह विशेष रूप से उस संपादक की चर्चा करे या उसके लिए अनूठे feature का आकलन करे। Office सूट के बारे में सामान्य टिप्पणियाँ नहीं गिनी जातीं। हमें GenOffice Docs के बारे में 17 प्रत्यक्ष रिपोर्ट मिलीं।\n\nएक Gemini model ने इस पेज पर user समीक्षाएँ छाँटने में मदद की। उसका निर्माता, Google, Google Docs भी बनाता है।\n\nGoogle Docs, Google LLC का ट्रेडमार्क है। यह guide किसी भी तरह से Google द्वारा समर्थित या उससे जुड़ा नहीं है।"
     },
     "cmp:google-docs:row:spelling-and-grammar.note": {
       "h": "246e7d0e6826",
@@ -1044,21 +1044,9 @@
       "h": "f83d298e6751",
       "t": "ग्रेड नहीं दिया गया"
     },
-    "cmp:google-docs:speed[LibreOffice Writer]": {
-      "h": "47d9630aac39",
-      "t": "LibreOffice Writer को Microsoft Word के साथ हमारे परीक्षण में उसका गति अक्षर मिला। Google Docs उस परीक्षण में शामिल नहीं था।"
-    },
     "cmp:google-docs:speed[WordCraft]": {
       "h": "dd6baf3570e0",
       "t": "यह गति ग्रेड Microsoft Word के साथ हमारे परीक्षण से आता है, LibreOffice Writer और ONLYOFFICE के साथ-साथ। Google Docs के विरुद्ध हमारे अलग परीक्षण में, WordCraft ने A ग्रेड हासिल किया।"
-    },
-    "cmp:google-docs:speed[ONLYOFFICE Document Editor]": {
-      "h": "44e6e0bb622e",
-      "t": "ONLYOFFICE Document Editor को Microsoft Word के साथ हमारे परीक्षण में उसका गति अक्षर मिला। Google Docs उस परीक्षण में शामिल नहीं था।"
-    },
-    "cmp:google-docs:speed[GenOffice Docs]": {
-      "h": "4ce2a595e7ee",
-      "t": "Google Docs इस परीक्षण में नहीं था। Mac पर हमने 2,400-पेज के दस्तावेज़ को खोलने, संपादित करने, सहेजने और टेक्स्ट बदलने पर GenOffice Docs की LibreOffice Writer से तुलना की।"
     },
     "cmp:google-docs:trial.scope": {
       "h": "f4cdfabb3f76",
@@ -1077,12 +1065,24 @@
       "t": "27 दिसंबर, 2026 · हमने दोनों ऐप में एक ही Word फ़ाइल का उपयोग किया, जिसमें 3,600 छोटे अनुच्छेद, लगभग 116,000 शब्द और कोई चित्र नहीं थे। Google Docs ने उसे Word फ़ाइल के रूप में ही खोला, उसे अपने फ़ॉर्मैट में बदलकर नहीं। हमने Google के फ़ॉर्मैट में मौजूद दस्तावेज़ का परीक्षण नहीं किया। दोनों ऐप एक ही Mac पर Chrome 159.0.8154.113 में चले, जिसमें M4 चिप, 16 GB मेमोरी और macOS 27.2 था। Google Docs ऑनलाइन काम कर रहा था। WordCraft web 0.21.0 उसी Mac पर रखी एक प्रति से चला।\n\nहमने “glacier” को “icefield” से बदल दिया और Replace All पर क्लिक करने से लेकर दस्तावेज़ में अंतिम बदलाव तक का समय मापा। पूर्ववत करने के लिए हमने कीबोर्ड शॉर्टकट से समय मापा। फिर हर रन के बाद निर्यात की गई फ़ाइल में शब्दों की गिनती की।\n\nडाउनलोड के काम एक जैसे नहीं थे। Google ने मूल Word फ़ाइल को बिना बदलाव लौटा दिया। WordCraft को हमने पूर्ववत किए एक संपादन के बाद नई फ़ाइल लिखनी पड़ी, और उसके समय में वही शामिल है। हमने WordCraft के सहेजने की प्रक्रिया क्लिक के बजाय कमांड से शुरू की। हमने पहले WordCraft के डाउनलोड का समय बिना समय मापे किए गए सहेजने के बाद लिया, 0.09 सेकंड या उससे कम, और उन समयों का उपयोग नहीं किया। हमने Google के अंतिम डाउनलोड के लगभग 20 मिनट बाद फिर से समय मापा।\n\nहमने हर काम के लिए बीच वाला समय लिया। दौर 1, 3 और 4 में Google Docs पहले गया, और दौर 2 और 5 में WordCraft। हमने पूर्ववत करने के लिए दो दौर और जोड़े क्योंकि Google के पहले तीन समय 20.7 से 29.9 सेकंड तक थे। सभी पाँच समय 14.4 से 29.9 सेकंड तक थे। Google के समयों में उसके सर्वर और हमारा कनेक्शन शामिल है, जिसकी माप परीक्षण से पहले लगभग 750 Mbps थी।\n\nहमने अंत तक जाने और सारा पाठ बड़ा करने को छोड़ दिया क्योंकि दोनों ऐप एक सेकंड से कम में समाप्त हो गए। हमने दोगुनी लंबी फ़ाइल आज़माई, लेकिन Google Docs ने उसे नहीं खोला।"
     },
     "cmp:google-docs:trial.gn[Google Docs]": {
-      "h": "5dcdc3083a38",
-      "t": "हमने Chrome में Google Docs की WordCraft के विरुद्ध तुलना की, किसी शब्द को 3,599 बार बदलने, उसे पूर्ववत करने और Word फ़ाइल डाउनलोड करने में। Google Docs ऑनलाइन काम कर रहा था और WordCraft Mac पर चल रहा था। यहाँ के अन्य ग्रेड हमारे Word परीक्षणों से आते हैं, इसलिए उनकी इस परीक्षण से सीधे तुलना नहीं की जा सकती।"
+      "h": "1e0b67abd4af",
+      "t": "हमने Chrome में Google Docs की WordCraft के विरुद्ध तुलना की, किसी शब्द को 3,599 बार बदलने, उसे पूर्ववत करने और Word फ़ाइल डाउनलोड करने में। Google Docs ऑनलाइन काम कर रहा था और WordCraft Mac पर चल रहा था।"
     },
     "cmp:google-docs:trial.gn[WordCraft]": {
       "h": "5bdae82e0883",
       "t": "WordCraft ने Google Docs के विरुद्ध इस परीक्षण में A ग्रेड हासिल किया। तालिका Microsoft Word के साथ हमारे परीक्षण से उसका ग्रेड दिखाती है।"
+    },
+    "cmp:google-docs:add[0].scope": {
+      "h": "d63962c323e7",
+      "t": "हर काम के तीन दौर का माध्यिका मान · Mac · 27 दिसंबर 2026"
+    },
+    "cmp:google-docs:add[0].summary": {
+      "h": "7e37a119fb3c",
+      "t": "**LibreOffice Writer ने एक शब्द 3,599 बार सेकंड के पाँचवें हिस्से से कम में बदला।** GenOffice Docs को लगभग 3 सेकंड, ONLYOFFICE को 12 और Google Docs को 14 सेकंड लगे। पूर्ववत करने में तीनों डेस्कटॉप ऐप को 2 से 3 सेकंड और Google Docs को लगभग 7 सेकंड लगे।"
+    },
+    "cmp:google-docs:add[0].method": {
+      "h": "70ea7bbe3e89",
+      "t": "27 दिसंबर 2026 को हमने M4 चिप और 16 GB मेमोरी वाले एक Mac पर Chrome में Google Docs, LibreOffice Writer 26.8.4.1, ONLYOFFICE 10.0.0 और GenOffice Docs 0.14.1121 का समय मापा। चारों ने 3,600 छोटे अनुच्छेदों और लगभग 116,000 शब्दों वाली एक ही Word फ़ाइल खोली। Google Docs ऑनलाइन चला। हमने “glacier” को “icefield” से बदला, उसे पूर्ववत किया और बदले हुए पाठ की Word फ़ाइल सहेजी। बदलना Replace All क्लिक से और पूर्ववत करना कीबोर्ड शॉर्टकट से शुरू हुआ। दोनों स्क्रीन के आख़िरी बड़े बदलाव पर ख़त्म हुए; उसके बाद के दस शांत सेकंड समय में नहीं गिने जाते। सहेजना क्लिक से शुरू हुआ और पूरी फ़ाइल डिस्क पर आने पर ख़त्म हुआ। हमने सभी 24 सहेजी फ़ाइलों के शब्द जाँचे। दौर 1 और 3 में ऐप इसी क्रम में चले, दौर 2 में उलटे क्रम में। हर काम के लिए बीच का समय लिया गया।"
     }
   }
 }

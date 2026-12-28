@@ -511,10 +511,6 @@
     "rev:super-productivity:story:use-on-a-phone.b[3].img[0].detail": {
       "h": "35e2c7a24f86",
       "t": "Captura de tela do telefone"
-    },
-    "rev:super-productivity:story:use-on-a-phone.credit[0]": {
-      "h": "8362c621f7d1",
-      "t": "Captura de tela do telefone: Super Productivity (MIT), github.com/super-productivity/super-productivity"
     }
   }
 }

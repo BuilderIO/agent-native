@@ -217,8 +217,8 @@
       "t": "자리에서 이탈하지 않고 페이지 전반을 검색할 수 있나요?"
     },
     "rev:notecraft:story:searching-in-notecraft.body": {
-      "h": "ea046034c364",
-      "t": "**검색 결과는 열려 있는 페이지 옆에 그대로 유지됩니다.** 처음부터 다시 검색하지 않고도 결과 사이를 오갈 수 있습니다. 검색어가 포함된 모든 페이지가 목록에 나타났습니다.\n\nNoteCraft 제작자에 따르면 추가 설정을 하면 이미지 안의 라틴 문자 인쇄물도 검색할 수 있다고 합니다. 이 기능은 직접 시도해 보지 않았습니다."
+      "h": "15994b756635",
+      "t": "**검색 결과는 열려 있는 페이지 옆에 그대로 유지됩니다.** 처음부터 다시 검색하지 않고도 결과 사이를 오갈 수 있습니다. 검색어가 포함된 모든 페이지가 목록에 나타났습니다.\n\nNoteCraft 0.0.44에서 텍스트 리더를 설정한 뒤 사진 속에만 인쇄된 단어인 QUERCUS를 검색했습니다. 유일한 결과를 클릭하자 올바른 노트가 열렸습니다. NoteCraft는 그 사진의 이전 버전 세 개는 잘못 읽었습니다."
     },
     "rev:notecraft:story:searching-in-notecraft.img[0].alt": {
       "h": "131bdfcd44c9",
@@ -297,8 +297,8 @@
       "t": "NoteCraft의 텍스트 리더는 설정이 필요하며 인쇄물용으로 설계됐습니다. 손글씨에서는 사용해 보지 않았습니다."
     },
     "rev:notecraft:note:search-pictures": {
-      "h": "97f7f61be6af",
-      "t": "NoteCraft 제작자는 텍스트 리더를 설정하면 라틴 문자로 인쇄된 단어를 찾을 수 있다고 합니다. 직접 사용해 보지는 않았습니다."
+      "h": "65593cf661d8",
+      "t": "NoteCraft의 텍스트 리더는 설정이 필요합니다. 사진 한 장에서 라틴 문자로 인쇄된 단어는 찾았지만, 이전 버전 세 개는 잘못 읽었습니다."
     },
     "rev:notecraft:note:password": {
       "h": "f142642f7060",
@@ -379,6 +379,14 @@
     "rev:notecraft:story:searching-in-notecraft.clip.alt": {
       "h": "9081ca8ad6c3",
       "t": "가상의 다섯 페이지 노트북이 열린 NoteCraft Desktop 0.0.42에서 Search all pages에 Aurora를 입력하면 페이지 옆에 결과 드롭다운이 열리고 다섯 개 일치 중 일치하는 closing-notes 스니펫이 강조 표시되며, 검색을 지우면 열린 페이지로 돌아갑니다"
+    },
+    "rev:notecraft:story:searching-in-notecraft.img[1].alt": {
+      "h": "03f599ab0018",
+      "t": "QUERCUS가 입력된 NoteCraft 0.0.44 검색 상자에서 Bench Notebook > General 아래에 일치하는 노트 Bench Scan 하나만 표시되고 스니펫 quercus 1 1이 보입니다"
+    },
+    "rev:notecraft:story:searching-in-notecraft.img[1].detail": {
+      "h": "3c8b445822ff",
+      "t": "인쇄 텍스트 검색 결과"
     }
   }
 }

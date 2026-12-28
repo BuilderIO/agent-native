@@ -181,12 +181,6 @@ export const superProductivity: AppGuide = {
           ],
         },
       ],
-      credit: [
-        {
-          text: "Phone screenshot: Super Productivity (MIT), github.com/super-productivity/super-productivity",
-          href: "https://github.com/super-productivity/super-productivity",
-        },
-      ],
     },
     {
       kind: "story",

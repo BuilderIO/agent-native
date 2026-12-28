@@ -171,8 +171,8 @@ it("explains the separate Univer grade and links to the original test in each la
     const segment = locale.toLowerCase();
     const page = await loadLocalizedReview(segment, "univer");
     assert(page && "translatedSpeedNotes" in page);
-    // oracle-change: Univer now has a Linux grade against GridCraft on its review.
-    expect(page.score.performance).toBeCloseTo(51.682795, 5);
+    // oracle-change: Univer was retimed against GridCraft on a Mac.
+    expect(page.score.performance).toBeCloseTo(13.458029, 5);
     expect(page.translatedSpeedNotes).toEqual([]);
     assert("performanceNote" in page.score);
     expect(page.score.performanceNote).toBeTruthy();

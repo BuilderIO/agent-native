@@ -721,8 +721,8 @@
       "t": "**日常的な共同作業には Google Docs を使い続けてください。** チームが共有サービスに接続できる場合は ONLYOFFICE を試してください。\n\n**印刷ページの制御をより高めたい場合は**、長いレポートには LibreOffice Writer を、身近な Word ツールには WordCraft を試してください。GenOffice Docs は AI アシスタントを追加しますが、レビュー担当者が編集を見られるか確認してください。"
     },
     "cmp:google-docs:method": {
-      "h": "535df65ed5b9",
-      "t": "Mac上でWordCraftのコマンドラインツールを用いてPDFを作成しました。国際連合の予算は44ページから53ページに増えました。\n\nGenOffice Docsのコマンドラインツールで作成したPDFでは、国際連合のドキュメント数件でレターヘッドや特別な1ページ目が失われました。\n\nLinuxではWriterが名前と住所を入力し、文法ミス2件を見落としました。ONLYOFFICEのデスクトップ ウィンドウで保存したファイル内の隠れたコメントと画像キャプションを確認しました。\n\nONLYOFFICEのコマンドラインツールによるPDFは、ドキュメント22件中18件で作成者とページ数が一致しました。競合ツールの開発元は、別途1,000ファイルのテストでサーバー版を比較しました。\n\n互換性については開くことのみを確認しました。GOV.UKから公開されたDOCXファイル12件を用い、そのレイアウトをWordと比較しました。Google Docsはこの形式でドキュメントをダウンロードできますが、これらのファイルはGoogle Docsを通していません。Macでは、WordCraft 0.21.0のWeb版、GenOffice Docs 0.15.259、ONLYOFFICE 10.0.0 build 564でレイアウトを確認しました。MacのフォントはWordCraftのツールバーから読み込みました。\n\nLibreOffice Writer 26.8.4.1については、ウィンドウを開かずにLinuxで作成したPDFを確認しました。その代替フォントが、行やページの改行の変化の一部を説明する可能性があります。\n\nGoogleのリリースノートはアップデートが全員に届いた時期を常に示すわけではないため、Google Docsについて1年分のリリース日の完全な確認はできませんでした。\n\n行とページの改行を比較するため、公開されたWordファイル22件を代替4製品のコマンドラインツールそれぞれで試しました。GenOffice Docsは21件を終え、その他は22件すべてを終えました。WordCraftについては、Macでバージョン0.21.0のコマンドラインツールを用いました。Agent-NativeがインストールするWordCraftのWeb版は、その22ファイル確認にはかけていません。そのExportメニューは別途テストしました。WordCraftのMacアプリ、バージョン0.21.0でも短いドキュメントをPDFに書き出しました。編集と保存については、ONLYOFFICE自身のウィンドウ、ウィンドウを開かずにLibreOffice Writerを実行するスクリプト、WordCraftとGenOffice Docsのコマンドラインツールを用いました。そのコマンドライン確認では、GenOffice Docsは変更履歴を有効にしても新しい編集を通常のテキストとして保存し、そのコマンドラインツールによる国際連合のPDF数件ではレターヘッドや特別な1ページ目が失われました。ONLYOFFICEでの共同編集やGenOffice DocsのAIアシスタントは試していません。Google DocsについてはGoogle自身のドキュメントと人々の報告に頼りました。\n\nエディターに関するレポートは、そのエディターを具体的に論じている場合、またはそのエディター固有の機能を評価している場合のみ数えます。オフィス スイート全般に関する一般的なコメントは数えません。GenOffice Docsに関する一次情報のレポートを17件見つけました。\n\nこのページのユーザーレビューを整理する際、Geminiモデルが支援しました。その開発元であるGoogleはGoogle Docsも提供しています。\n\nGoogle DocsはGoogle LLCの商標です。このガイドはGoogleからの推奨や提携を受けたものではありません。"
+      "h": "7581ffc845e9",
+      "t": "Mac上でWordCraftのコマンドラインツールを用いてPDFを作成しました。国際連合の予算は44ページから53ページに増えました。\n\nGenOffice Docsのコマンドラインツールで作成したPDFでは、国際連合のドキュメント数件でレターヘッドや特別な1ページ目が失われました。\n\nLinuxではWriterが名前と住所を入力し、文法ミス2件を見落としました。ONLYOFFICEのデスクトップ ウィンドウで保存したファイル内の隠れたコメントと画像キャプションを確認しました。\n\nONLYOFFICEのコマンドラインツールによるPDFは、ドキュメント22件中18件で作成者とページ数が一致しました。競合ツールの開発元は、別途1,000ファイルのテストでサーバー版を比較しました。\n\n互換性については開くことのみを確認しました。GOV.UKから公開されたDOCXファイル12件を用い、そのレイアウトをWordと比較しました。Google Docsはこの形式でドキュメントをダウンロードできますが、これらのファイルはGoogle Docsを通していません。Macでは、WordCraft 0.21.0のWeb版、GenOffice Docs 0.15.259、ONLYOFFICE 10.0.0 build 564でレイアウトを確認しました。MacのフォントはWordCraftのツールバーから読み込みました。\n\nLibreOffice Writer 26.8.4.1については、ウィンドウを開かずにLinuxで作成したPDFを確認しました。その代替フォントが、行やページの改行の変化の一部を説明する可能性があります。\n\nGoogleのリリースノートはアップデートが全員に届いた時期を常に示すわけではないため、Google Docsについて1年分のリリース日の完全な確認はできませんでした。\n\n行とページの改行を比較するため、公開されたWordファイル22件を代替4製品のコマンドラインツールそれぞれで試しました。GenOffice Docsは21件を終え、その他は22件すべてを終えました。WordCraftについては、Macでバージョン0.21.0のコマンドラインツールを用いました。Agent-NativeがインストールするWordCraftのWeb版は、その22ファイル確認にはかけていません。そのExportメニューは別途テストしました。WordCraftのMacアプリ、バージョン0.21.0でも短いドキュメントをPDFに書き出しました。編集と保存については、ONLYOFFICE自身のウィンドウ、ウィンドウを開かずにLibreOffice Writerを実行するスクリプト、WordCraftとGenOffice Docsのコマンドラインツールを用いました。そのコマンドライン確認では、GenOffice Docsは変更履歴を有効にしても新しい編集を通常のテキストとして保存し、そのコマンドラインツールによる国際連合のPDF数件ではレターヘッドや特別な1ページ目が失われました。自社立てのONLYOFFICE Docs Community 10.0.0-169サーバーを使い、同じコンピューター上の2つのブラウザーセッションでリアルタイム編集をテストしました。Desktop Editorsでの共同編集やGenOffice DocsのAIアシスタントはテストしていません。Google DocsについてはGoogle自身のドキュメントと人々の報告に頼りました。\n\nエディターに関するレポートは、そのエディターを具体的に論じている場合、またはそのエディター固有の機能を評価している場合のみ数えます。オフィス スイート全般に関する一般的なコメントは数えません。GenOffice Docsに関する一次情報のレポートを17件見つけました。\n\nこのページのユーザーレビューを整理する際、Geminiモデルが支援しました。その開発元であるGoogleはGoogle Docsも提供しています。\n\nGoogle DocsはGoogle LLCの商標です。このガイドはGoogleからの推奨や提携を受けたものではありません。"
     },
     "cmp:google-docs:row:spelling-and-grammar.note": {
       "h": "246e7d0e6826",
@@ -1044,21 +1044,9 @@
       "h": "f83d298e6751",
       "t": "評価対象外"
     },
-    "cmp:google-docs:speed[LibreOffice Writer]": {
-      "h": "47d9630aac39",
-      "t": "LibreOffice Writer の速度評価は Microsoft Word とのテストで得たものです。Google Docs はそのテストには含まれていません。"
-    },
     "cmp:google-docs:speed[WordCraft]": {
       "h": "dd6baf3570e0",
       "t": "この速度の評価は、LibreOffice Writer や ONLYOFFICE と並べて行った Microsoft Word とのテストによるものです。Google Docs との別テストでは、WordCraft は A を獲得しました。"
-    },
-    "cmp:google-docs:speed[ONLYOFFICE Document Editor]": {
-      "h": "44e6e0bb622e",
-      "t": "ONLYOFFICE Document Editor の速度評価は Microsoft Word とのテストで得たものです。Google Docs はそのテストには含まれていません。"
-    },
-    "cmp:google-docs:speed[GenOffice Docs]": {
-      "h": "4ce2a595e7ee",
-      "t": "Google Docs はこのテストには含まれていませんでした。Mac では、2,400ページの文書を開く、編集する、保存する、テキストを置き換える作業について、GenOffice Docs と LibreOffice Writer を比較しました。"
     },
     "cmp:google-docs:trial.scope": {
       "h": "f4cdfabb3f76",
@@ -1077,12 +1065,24 @@
       "t": "2026年12月27日 - 両アプリで同じ Word ファイルを使いました。短い段落が3,600個、約116,000語で、写真はありません。Google Docs は Google 独自の形式に変換せず、Word ファイルとして開きました。Google の形式のドキュメントはテストしていません。どちらのアプリも、M4 チップ、16 GB のメモリ、macOS 27.2 を搭載した1台の Mac 上の Google Chrome 159.0.8154.113 で実行しました。Google Docs はオンラインで動作しました。WordCraft web 0.21.0 はその Mac 上のコピーから実行しました。\n\n「glacier」を「icefield」に置き換え、［すべて置換］をクリックしてからドキュメントの最後の変更までの時間を計測しました。元に戻す操作はキーボードショートカットから計測しました。その後、各実行後に書き出したファイルの単語数を数えました。\n\nダウンロードの作業は同じではありませんでした。Google は元の Word ファイルをそのまま返しました。WordCraft は、元に戻した編集の後に新しいファイルを作成しなければならず、その時間も含まれています。WordCraft の保存はクリックではなくコマンドで開始しました。WordCraft のダウンロードはまず、計測しない保存の後に計っており、0.09秒以下でしたが、それらの時間は使っていません。Google の最後のダウンロードから約20分後に再計測しました。\n\n各作業では中央値の時間を使いました。Google Docs が先だったのはラウンド1、3、4で、WordCraft が先だったのはラウンド2と5です。Google の最初の3回の元に戻す時間が20.7秒から29.9秒の範囲だったため、元に戻す操作にはラウンドを2つ追加しました。5回すべてでは14.4秒から29.9秒の範囲でした。Google の時間にはサーバーと接続が含まれており、接続はテスト前に約750 Mbps と計測されました。\n\n末尾への移動とすべてのテキストの拡大は、どちらのアプリも1秒未満で終えたため除外しました。2倍の長さのファイルも試しましたが、Google Docs は開けませんでした。"
     },
     "cmp:google-docs:trial.gn[Google Docs]": {
-      "h": "5dcdc3083a38",
-      "t": "Chrome で、単語を3,599回置き換える作業、元に戻す操作、Word ファイルのダウンロードについて Google Docs と WordCraft を計測しました。Google Docs はオンラインで動作し、WordCraft は Mac 上で実行しました。ここでの他の評価は Word テストによるものなので、このテストとは直接比較できません。"
+      "h": "1e0b67abd4af",
+      "t": "Chrome で、単語を3,599回置き換える作業、元に戻す操作、Word ファイルのダウンロードについて Google Docs と WordCraft を計測しました。Google Docs はオンラインで動作し、WordCraft は Mac 上で実行しました。"
     },
     "cmp:google-docs:trial.gn[WordCraft]": {
       "h": "5bdae82e0883",
       "t": "WordCraft は Google Docs とのこのテストで A を獲得しました。表に示しているのは Microsoft Word とのテストでの評価です。"
+    },
+    "cmp:google-docs:add[0].scope": {
+      "h": "d63962c323e7",
+      "t": "各作業3回の中央値 · Mac · 2026年12月27日"
+    },
+    "cmp:google-docs:add[0].summary": {
+      "h": "7e37a119fb3c",
+      "t": "**LibreOffice Writerは、ある単語の3,599か所の置換を0.2秒未満で終えました。**GenOffice Docsは約3秒、ONLYOFFICEは12秒、Google Docsは14秒でした。元に戻す操作は、デスクトップの3アプリが2～3秒、Google Docsは約7秒でした。"
+    },
+    "cmp:google-docs:add[0].method": {
+      "h": "70ea7bbe3e89",
+      "t": "2026年12月27日、M4チップと16 GBメモリの1台のMacで、Chrome上のGoogle Docs、LibreOffice Writer 26.8.4.1、ONLYOFFICE 10.0.0、GenOffice Docs 0.14.1121を計測しました。4つとも、短い段落3,600個、約116,000語の同じWordファイルを開きました。Google Docsはオンラインで動作しました。「glacier」を「icefield」に置き換え、それを元に戻し、置換後の文章をWordファイルに保存しました。置換はReplace Allのクリックで、元に戻す操作はキーボードショートカットで計測を始めました。どちらも画面の最後の大きな変化で終わりとし、その後の静止した10秒は時間に含めません。保存はクリックから、ファイル全体がディスクに書き込まれるまでです。保存した24ファイルすべての単語を確認しました。1回目と3回目はこの順番、2回目は逆順で実行しました。各作業は中央の時間を使います。"
     }
   }
 }

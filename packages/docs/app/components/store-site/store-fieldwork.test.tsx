@@ -603,12 +603,14 @@ it("grades the Linux CAD apps apart and keeps the Mac grades", () => {
   const speed = (app: string) =>
     rows.find((row) => row.app === app)?.performance;
   expect(speed("CADCraft")).toBe(100);
-  expect(speed("LibreCAD")).toBeCloseTo(70.58364759938, 8);
+  // oracle-change: LibreCAD’s grade now comes from its December 27 Mac test.
+  expect(speed("LibreCAD")).toBeCloseTo(66.7336503462, 8);
   expect(speed("QCAD Community")).toBeCloseTo(17.10129660541, 8);
   expect(fieldwork?.trial?.runs.map(({ tasks }) => tasks.length)).toEqual([
     4, 4,
   ]);
-  const linux = fieldwork?.additionalTrials?.at(0);
+  // oracle-change: LibreCAD’s Mac test is listed before the Linux one.
+  const linux = fieldwork?.additionalTrials?.at(1);
   assert(linux);
   const linuxApps = ["CADCraft", "LibreCAD", "QCAD Community"];
   expect(100 / (speedRatios(linuxApps, linux)[0] ?? 0)).toBeCloseTo(
@@ -618,7 +620,13 @@ it("grades the Linux CAD apps apart and keeps the Mac grades", () => {
   const mac = fieldwork?.trial?.source;
   for (const [id, sources, apps, score] of [
     ["cadcraft", [mac], ["AutoCAD", "CADCraft"], 100],
-    ["librecad", [linux.source], linuxApps, 70.58],
+    // oracle-change: LibreCAD’s review takes its grade from the new Mac test.
+    [
+      "librecad",
+      [fieldwork?.additionalTrials?.at(0)?.source, linux.source],
+      ["CADCraft", "LibreCAD"],
+      66.73,
+    ],
     ["qcad", [linux.source], linuxApps, 17.1],
   ] as const) {
     const review = reviews.find((item) => item.id === id);
@@ -633,13 +641,14 @@ it("grades the Linux CAD apps apart and keeps the Mac grades", () => {
   }
 });
 
-it("grades Univer Sheets on Linux against GridCraft and keeps GridCraft's Excel grade", () => {
+it("grades Univer Sheets through GridCraft on a Mac and keeps GridCraft's Excel grade", () => {
   const guide = alternatives.find((page) => page.slug === "google-sheets");
   assert(guide);
   const { rows, originalScores, fieldwork } = guideScores(guide);
   const speed = (app: string) =>
     rows.find((row) => row.app === app)?.performance;
-  expect(speed("Univer Sheets")).toBeCloseTo(51.68, 2);
+  // oracle-change: Univer was retimed against GridCraft on a Mac.
+  expect(speed("Univer Sheets")).toBeCloseTo(13.46, 2);
   // oracle-change: Google Sheets and GridCraft’s web edition completed three jobs on the same workbook.
   const scores = speedScores(["Google Sheets", "GridCraft"], fieldwork?.trial);
   expect(scores[0]?.score).toBeCloseTo(71.12, 2);
@@ -651,13 +660,14 @@ it("grades Univer Sheets on Linux against GridCraft and keeps GridCraft's Excel 
     guideScores(excelGuide).rows.find((row) => row.app === "GridCraft")
       ?.performance,
   );
-  const linux = fieldwork?.additionalTrials?.at(0);
-  assert(linux);
-  expect(linux.apart).toBe(true);
-  expect(linux.runs.map(({ tasks }) => tasks.length)).toEqual([3, 3]);
+  const mac = fieldwork?.additionalTrials?.at(0);
+  assert(mac);
+  expect(mac.apart).toBe(true);
+  expect(mac.linkThrough).toBe("GridCraft");
+  expect(mac.runs.map(({ tasks }) => tasks.length)).toEqual([3, 3]);
   expect(
-    100 / (speedRatios(["Univer Sheets", "GridCraft"], linux)[0] ?? 0),
-  ).toBeCloseTo(51.682795149078416, 8);
+    100 / (speedRatios(["Univer Sheets", "GridCraft"], mac)[0] ?? 0),
+  ).toBeCloseTo(19.91306613428, 8);
 });
 
 // oracle-change: The December 27 Mac audio test grades Live separately from the December 26 Linux MIDI test.
@@ -1301,8 +1311,8 @@ it("grades the same three editors on both guides and keeps the original OSS resu
   }
 });
 
-// oracle-change: InDesign and DesignCraft completed the December 25 Mac test; Scribus was graded against DesignCraft in a separate December 26 Linux test.
-it("grades InDesign and DesignCraft on one long book and Scribus in a separate Linux test", () => {
+// oracle-change: The December 27 Mac test of Scribus and DesignCraft replaces the Linux test for Scribus.
+it("grades InDesign and DesignCraft on one long book and Scribus in a separate Mac test", () => {
   const guide = alternatives.find((page) => page.slug === "indesign");
   assert(guide);
   const { originalScores, rows, fieldwork } = guideScores(guide);
@@ -1310,7 +1320,7 @@ it("grades InDesign and DesignCraft on one long book and Scribus in a separate L
   const speed = (app: string) =>
     rows.find((row) => row.app === app)?.performance;
   expect(speed("DesignCraft")).toBe(100);
-  expect(speed("Scribus")).toBeCloseTo(34.509, 3);
+  expect(speed("Scribus")).toBeCloseTo(35.576, 3);
   assert(fieldwork?.trial);
   expect(
     matchedTasks(["Adobe InDesign", "DesignCraft"], fieldwork.trial).map(
@@ -1845,7 +1855,7 @@ it("links the Linux flowchart grades to their own test across guides, reviews an
 });
 
 it.each([
-  ["google-docs", "GenOffice Docs", 8.91, "LibreOffice Writer"],
+  // oracle-change: Google Docs and GenOffice Docs now share a test, so that row needs no link.
   ["pixelmator", "PhotoCraft", 60.16, "Compositor"],
 ] as const)(
   "links %s to the test that graded %s",
@@ -2001,7 +2011,7 @@ it("keeps unlinked speed tests out of a speed column", () => {
     "google-photos": ["Ente Photos"],
     miro: ["Mermaid Live Editor"],
     illustrator: ["Inkscape"],
-    indesign: ["Scribus"],
+    // oracle-change: Scribus now links to the InDesign test through DesignCraft on the same kind of Mac.
     autocad: ["LibreCAD", "QCAD Community"],
     "vs-code": ["VS Code (OSS)"],
     cursor: ["VS Code (OSS)"],
@@ -2015,7 +2025,8 @@ it("keeps unlinked speed tests out of a speed column", () => {
     "final-cut-pro": ["FilmCraft", "Shotcut"],
     word: ["GenOffice Docs"],
     excel: ["GenOffice Sheets", "Univer Sheets"],
-    "google-sheets": ["GridCraft", "LibreOffice Calc", "Univer Sheets"],
+    // oracle-change: Univer Sheets now sits on Google Sheets’ scale through GridCraft.
+    "google-sheets": ["GridCraft", "LibreOffice Calc"],
     powerpoint: ["Google Slides", "Open Slide"],
     acrobat: ["ONLYOFFICE Document Editor"],
     onenote: ["AFFiNE"],

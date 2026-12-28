@@ -721,8 +721,8 @@
       "t": "**일상 협업에는 Google Docs에 머무르세요.** 팀이 공유 서비스에 연결할 수 있다면 ONLYOFFICE를 시도하세요.\n\n**인쇄 페이지에 대한 통제력이 더 필요하면**, 긴 보고서에는 LibreOffice Writer를, 익숙한 Word 도구에는 WordCraft를 시도하세요. GenOffice Docs에는 AI 어시스턴트가 있지만, 검토자가 편집을 볼 수 있는지 확인하세요."
     },
     "cmp:google-docs:method": {
-      "h": "535df65ed5b9",
-      "t": "Mac에서 WordCraft의 명령줄 도구로 PDF를 만들었습니다. 유엔 예산은 44페이지에서 53페이지로 늘어났습니다.\n\nGenOffice Docs 명령줄 도구로 만든 PDF에서는 유엔 문서 여러 개가 레터헤드나 특수 첫 페이지를 잃었습니다.\n\nLinux에서는 Writer가 이름과 주소를 채웠고 문법 오류 두 개를 놓쳤습니다. ONLYOFFICE 데스크톱 창에서 저장한 파일의 숨겨진 댓글과 사진 캡션을 확인했습니다.\n\nONLYOFFICE 명령줄 도구로 만든 PDF는 문서 22개 중 18개에서 작성자의 페이지 수와 일치했습니다. 경쟁 도구의 제공업체는 별도의 1,000파일 테스트에서 서버 에디션을 비교했습니다.\n\n호환성은 여는 것만 확인했습니다. GOV.UK에서 공개된 DOCX 파일 12개를 사용해 Word의 레이아웃과 비교했습니다. Google Docs도 이 형식으로 문서를 다운로드할 수 있지만 이 파일들을 Google Docs에 통과시키지는 않았습니다. Mac에서는 WordCraft 0.21.0 웹 에디션, GenOffice Docs 0.15.259, ONLYOFFICE 10.0.0 빌드 564에서 레이아웃을 확인했습니다. WordCraft 도구 모음에서 Mac 글꼴을 불러왔습니다.\n\nLibreOffice Writer 26.8.4.1은 창을 열지 않고 Linux에서 만든 PDF를 확인했습니다. 대체 글꼴이 줄바꿈과 페이지 바꿈의 일부 변화를 설명할 수 있습니다.\n\nGoogle 릴리스 노트는 업데이트가 모두에게 도달한 시점을 항상 밝히지 않으므로, Google Docs의 1년치 릴리스 날짜를 온전히 확인하지 못했습니다.\n\n줄바꿈과 페이지 바꿈을 비교하기 위해 네 대안 각각의 명령줄 도구로 공개된 Word 파일 22개를 시도했습니다. GenOffice Docs는 21개를 마쳤고 나머지는 22개 모두를 마쳤습니다. WordCraft는 Mac에서 버전 0.21.0의 명령줄 도구를 사용했습니다. Agent-Native는 WordCraft 웹 에디션을 설치하며, 이 22파일 검사에는 통과시키지 않았습니다. 내보내기 메뉴는 별도로 테스트했습니다. WordCraft Mac 앱 버전 0.21.0에서 짧은 문서를 PDF로 내보내기도 했습니다. 편집과 저장에서는 ONLYOFFICE 자체 창, 창 없이 LibreOffice Writer를 실행하는 스크립트, WordCraft와 GenOffice Docs의 명령줄 도구를 사용했습니다. 그 명령줄 검사에서 GenOffice Docs는 변경 추적을 켜도 새 편집을 일반 텍스트로 저장했고, 명령줄 도구로 만든 유엔 PDF 여러 개는 레터헤드나 특수 첫 페이지를 잃었습니다. ONLYOFFICE의 공동 작성이나 GenOffice Docs의 AI 어시스턴트는 시도하지 않았습니다. Google Docs는 Google 자체 문서와 사용자 보고에 의존했습니다.\n\n보고서는 특정 편집기를 다루거나 그 편집기만의 기능을 평가할 때만 그 편집기에 대한 보고로 셉니다. 오피스 제품군에 대한 일반 댓글은 세지 않습니다. GenOffice Docs에 대한 직접 보고 17건을 찾았습니다.\n\n이 페이지의 사용자 리뷰를 정리하는 데 Gemini 모델이 도움을 줬습니다. 이를 만든 Google은 Google Docs도 만듭니다.\n\nGoogle Docs는 Google LLC의 상표입니다. 이 가이드는 Google의 보증이나 제휴를 받은 것이 아닙니다."
+      "h": "7581ffc845e9",
+      "t": "Mac에서 WordCraft의 명령줄 도구로 PDF를 만들었습니다. 유엔 예산은 44페이지에서 53페이지로 늘어났습니다.\n\nGenOffice Docs 명령줄 도구로 만든 PDF에서는 유엔 문서 여러 개가 레터헤드나 특수 첫 페이지를 잃었습니다.\n\nLinux에서는 Writer가 이름과 주소를 채웠고 문법 오류 두 개를 놓쳤습니다. ONLYOFFICE 데스크톱 창에서 저장한 파일의 숨겨진 댓글과 사진 캡션을 확인했습니다.\n\nONLYOFFICE 명령줄 도구로 만든 PDF는 문서 22개 중 18개에서 작성자의 페이지 수와 일치했습니다. 경쟁 도구의 제공업체는 별도의 1,000파일 테스트에서 서버 에디션을 비교했습니다.\n\n호환성은 여는 것만 확인했습니다. GOV.UK에서 공개된 DOCX 파일 12개를 사용해 Word의 레이아웃과 비교했습니다. Google Docs도 이 형식으로 문서를 다운로드할 수 있지만 이 파일들을 Google Docs에 통과시키지는 않았습니다. Mac에서는 WordCraft 0.21.0 웹 에디션, GenOffice Docs 0.15.259, ONLYOFFICE 10.0.0 빌드 564에서 레이아웃을 확인했습니다. WordCraft 도구 모음에서 Mac 글꼴을 불러왔습니다.\n\nLibreOffice Writer 26.8.4.1은 창을 열지 않고 Linux에서 만든 PDF를 확인했습니다. 대체 글꼴이 줄바꿈과 페이지 바꿈의 일부 변화를 설명할 수 있습니다.\n\nGoogle 릴리스 노트는 업데이트가 모두에게 도달한 시점을 항상 밝히지 않으므로, Google Docs의 1년치 릴리스 날짜를 온전히 확인하지 못했습니다.\n\n줄바꿈과 페이지 바꿈을 비교하기 위해 네 대안 각각의 명령줄 도구로 공개된 Word 파일 22개를 시도했습니다. GenOffice Docs는 21개를 마쳤고 나머지는 22개 모두를 마쳤습니다. WordCraft는 Mac에서 버전 0.21.0의 명령줄 도구를 사용했습니다. Agent-Native는 WordCraft 웹 에디션을 설치하며, 이 22파일 검사에는 통과시키지 않았습니다. 내보내기 메뉴는 별도로 테스트했습니다. WordCraft Mac 앱 버전 0.21.0에서 짧은 문서를 PDF로 내보내기도 했습니다. 편집과 저장에서는 ONLYOFFICE 자체 창, 창 없이 LibreOffice Writer를 실행하는 스크립트, WordCraft와 GenOffice Docs의 명령줄 도구를 사용했습니다. 그 명령줄 검사에서 GenOffice Docs는 변경 추적을 켜도 새 편집을 일반 텍스트로 저장했고, 명령줄 도구로 만든 유엔 PDF 여러 개는 레터헤드나 특수 첫 페이지를 잃었습니다. 자체 ONLYOFFICE Docs Community 10.0.0-169 서버를 사용해 같은 컴퓨터의 두 브라우저 세션에서 실시간 편집을 테스트했습니다. Desktop Editors의 공동 작성이나 GenOffice Docs의 AI 어시스턴트는 테스트하지 않았습니다. Google Docs는 Google 자체 문서와 사용자 보고에 의존했습니다.\n\n보고서는 특정 편집기를 다루거나 그 편집기만의 기능을 평가할 때만 그 편집기에 대한 보고로 셉니다. 오피스 제품군에 대한 일반 댓글은 세지 않습니다. GenOffice Docs에 대한 직접 보고 17건을 찾았습니다.\n\n이 페이지의 사용자 리뷰를 정리하는 데 Gemini 모델이 도움을 줬습니다. 이를 만든 Google은 Google Docs도 만듭니다.\n\nGoogle Docs는 Google LLC의 상표입니다. 이 가이드는 Google의 보증이나 제휴를 받은 것이 아닙니다."
     },
     "cmp:google-docs:row:spelling-and-grammar.note": {
       "h": "246e7d0e6826",
@@ -1044,21 +1044,9 @@
       "h": "f83d298e6751",
       "t": "채점하지 않음"
     },
-    "cmp:google-docs:speed[LibreOffice Writer]": {
-      "h": "47d9630aac39",
-      "t": "LibreOffice Writer는 Microsoft Word와의 테스트에서 속도 등급을 받았습니다. 그 테스트에는 Google Docs가 포함되지 않았습니다."
-    },
     "cmp:google-docs:speed[WordCraft]": {
       "h": "dd6baf3570e0",
       "t": "이 속도 등급은 LibreOffice Writer, ONLYOFFICE와 함께 Microsoft Word로 테스트한 결과입니다. Google Docs와 별도로 테스트한 결과에서는 WordCraft가 A 등급을 받았습니다."
-    },
-    "cmp:google-docs:speed[ONLYOFFICE Document Editor]": {
-      "h": "44e6e0bb622e",
-      "t": "ONLYOFFICE Document Editor는 Microsoft Word와의 테스트에서 속도 등급을 받았습니다. 그 테스트에는 Google Docs가 포함되지 않았습니다."
-    },
-    "cmp:google-docs:speed[GenOffice Docs]": {
-      "h": "4ce2a595e7ee",
-      "t": "Google Docs는 이 테스트에 포함되지 않았습니다. Mac에서 2,400페이지 문서를 열고 편집하고 저장하고 텍스트를 바꾸는 작업으로 GenOffice Docs와 LibreOffice Writer를 비교했습니다."
     },
     "cmp:google-docs:trial.scope": {
       "h": "f4cdfabb3f76",
@@ -1077,12 +1065,24 @@
       "t": "2026년 12월 27일 · 두 앱 모두에 같은 Word 파일을 사용했습니다. 짧은 문단 3,600개, 단어 약 116,000개, 사진은 없었습니다. Google Docs는 이 파일을 자체 형식으로 변환하지 않고 Word 파일로 열었습니다. Google 형식의 문서는 테스트하지 않았습니다. 두 앱 모두 M4 칩, 메모리 16 GB, macOS 27.2를 갖춘 Mac 한 대에서 Chrome 159.0.8154.113으로 실행했습니다. Google Docs는 온라인으로 작업했습니다. WordCraft web 0.21.0은 그 Mac에 있는 사본에서 실행했습니다.\n\n“glacier”를 “icefield”로 바꾸고, 모두 바꾸기(Replace All)를 클릭한 시점부터 문서의 마지막 변경이 반영될 때까지 시간을 쟀습니다. 되돌리기는 키보드 단축키를 누른 시점부터 시간을 재고, 매번 실행한 뒤에는 내보낸 파일의 단어를 세었습니다.\n\n다운로드 작업은 서로 같은 일이 아니었습니다. Google은 원본 Word 파일을 변경 없이 반환했습니다. WordCraft는 되돌린 편집 뒤에 새 파일을 써야 했고, 그 시간도 포함됩니다. WordCraft의 저장은 클릭이 아니라 명령으로 시작했습니다. WordCraft의 다운로드는 먼저 저장하지 않은 상태로 한 번 시간을 쟀는데 0.09초 이하였고, 그 시간은 쓰지 않았습니다. 그러고 나서 Google의 마지막 다운로드 약 20분 뒤에 다시 시간을 쟀습니다.\n\n각 작업의 중간 시간을 썼습니다. Google Docs가 먼저인 라운드는 1, 3, 4라운드였고, WordCraft가 먼저인 라운드는 2, 5라운드였습니다. Google의 처음 세 번의 되돌리기 시간이 20.7초에서 29.9초까지 벌어져서 되돌리기 라운드를 두 번 더했습니다. 다섯 번 모두 14.4초에서 29.9초 범위였습니다. Google의 시간에는 서버와 저희 연결 상태가 포함됩니다. 연결 속도는 테스트 전에 약 750 Mbps로 측정됐습니다.\n\n끝으로 이동하기와 전체 텍스트 확대는 두 앱 모두 1초 이내에 끝나서 제외했습니다. 두 배로 긴 파일도 시도했지만 Google Docs는 열지 못했습니다."
     },
     "cmp:google-docs:trial.gn[Google Docs]": {
-      "h": "5dcdc3083a38",
-      "t": "Chrome에서 단어를 3,599번 바꾸고, 되돌리고, Word 파일을 다운로드하는 작업을 놓고 Google Docs와 WordCraft의 시간을 쟀습니다. Google Docs는 온라인으로 작업했고 WordCraft는 Mac에서 실행됐습니다. 여기에 있는 다른 등급은 Word 테스트에서 온 것이므로 이 테스트와 직접 비교할 수는 없습니다."
+      "h": "1e0b67abd4af",
+      "t": "Chrome에서 단어를 3,599번 바꾸고, 되돌리고, Word 파일을 다운로드하는 작업을 놓고 Google Docs와 WordCraft의 시간을 쟀습니다. Google Docs는 온라인으로 작업했고 WordCraft는 Mac에서 실행됐습니다."
     },
     "cmp:google-docs:trial.gn[WordCraft]": {
       "h": "5bdae82e0883",
       "t": "WordCraft는 Google Docs와의 이 테스트에서 A 등급을 받았습니다. 표에는 Microsoft Word와의 테스트에서 받은 등급이 나와 있습니다."
+    },
+    "cmp:google-docs:add[0].scope": {
+      "h": "d63962c323e7",
+      "t": "작업별 3회 측정의 중앙값 · Mac · 2026년 12월 27일"
+    },
+    "cmp:google-docs:add[0].summary": {
+      "h": "7e37a119fb3c",
+      "t": "**LibreOffice Writer는 한 단어를 3,599번 바꾸는 데 0.2초도 걸리지 않았습니다.** GenOffice Docs는 약 3초, ONLYOFFICE는 12초, Google Docs는 14초가 걸렸습니다. 실행 취소는 데스크톱 앱 세 개에서 2~3초, Google Docs에서 약 7초였습니다."
+    },
+    "cmp:google-docs:add[0].method": {
+      "h": "70ea7bbe3e89",
+      "t": "2026년 12월 27일, M4 칩과 16GB 메모리를 갖춘 Mac 한 대에서 Chrome의 Google Docs, LibreOffice Writer 26.8.4.1, ONLYOFFICE 10.0.0, GenOffice Docs 0.14.1121의 시간을 쟀습니다. 네 앱 모두 짧은 단락 3,600개, 약 116,000단어가 든 같은 Word 파일을 열었습니다. Google Docs는 온라인으로 작동했습니다. “glacier”를 “icefield”로 바꾸고, 실행을 취소한 뒤, 바꾼 글을 Word 파일로 저장했습니다. 바꾸기는 Replace All 클릭에서, 실행 취소는 키보드 단축키에서 시작했습니다. 둘 다 화면의 마지막 큰 변화에서 끝났고, 이어지는 10초의 정지 시간은 포함하지 않았습니다. 저장은 클릭에서 시작해 파일 전체가 디스크에 기록되면 끝났습니다. 저장한 24개 파일의 단어를 모두 확인했습니다. 1회와 3회는 이 순서로, 2회는 반대 순서로 실행했습니다. 각 작업은 가운데 시간을 사용합니다."
     }
   }
 }

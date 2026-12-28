@@ -1025,8 +1025,8 @@
       "t": "Em um Mac, comparamos o GenOffice Sheets com o GridCraft ao abrir uma pasta de trabalho e um CSV, colar e salvar com 120,000 linhas."
     },
     "cmp:excel:speed[Univer Sheets]": {
-      "h": "35617653983e",
-      "t": "Cronometramos colar, preencher e recalcular 25,000 linhas contra o GridCraft no Chrome no Linux. Não usamos arquivos do Excel. O cronômetro poderia parar até 0.35 segundos atrasado, o suficiente para mudar a nota."
+      "h": "f9ebf9d8a380",
+      "t": "A nota de velocidade do Univer Sheets vem do nosso teste com o GridCraft no Mac. O Excel não participou desse teste."
     },
     "cmp:excel:add[0].scope": {
       "h": "24ee31c9ded5",

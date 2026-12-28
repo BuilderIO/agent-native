@@ -639,6 +639,10 @@
     "rev:kdenlive:story:can-you-trust-kdenlive-with-an-important-project.clip.alt": {
       "h": "aa3f26cf1702",
       "t": "O Kdenlive com três clipes de demonstração alinhados na trilha de vídeo V1 onde excluir o clipe do meio deixa uma lacuna aberta na linha do tempo, e pressionar Undo restaura o clipe e volta ao início da linha do tempo"
+    },
+    "rev:kdenlive:story:can-kdenlive-do-serious-color-work.clip.alt": {
+      "h": "5273dbd57281",
+      "t": "No efeito Lift/Gamma/Gain do Kdenlive, arrastar a roda de cor Gamma desloca o clipe de pré-visualização sintético em direção ao magenta quente antes de voltar suavemente ao neutro"
     }
   }
 }

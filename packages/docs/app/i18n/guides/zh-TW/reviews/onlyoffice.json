@@ -69,8 +69,8 @@
       "t": "**一次檢視一項修訂。**每位審閱者會有專屬顏色，頁面上方有 Accept 和 Reject。"
     },
     "rev:onlyoffice:v.bad[0]": {
-      "h": "10a53c1241b4",
-      "t": "**即時共同編輯需要共享服務。**ONLYOFFICE 提供自家的雲端服務，免費空間為 2 GB，您也可以連接 Nextcloud 或自己的伺服器。我們尚未測試共同編輯功能。"
+      "h": "871ed1eb5eee",
+      "t": "**即時協作編輯需要共享服務。** ONLYOFFICE 提供 2 GB 免費官方雲端空間，您也能連接 Nextcloud 或自架伺服器。我們在自架的 ONLYOFFICE Docs 伺服器上，於兩個瀏覽器工作階段共同編輯了一份 Word 文件。我們尚未測試 Desktop Editors 中的共同編輯功能。"
     },
     "rev:onlyoffice:v.bad[1]": {
       "h": "866668be691b",
@@ -257,8 +257,8 @@
       "t": "兩個人能同時編輯同一份草稿嗎？"
     },
     "rev:onlyoffice:story:writing-together.body": {
-      "h": "e380d3ed9fe6",
-      "t": "根據 ONLYOFFICE 的說法，**你可以即時共同編輯，或在每次儲存時分享變更。** 兩種方式都需要透過它的雲端、Nextcloud、Dropbox 或你自己的伺服器共用儲存空間。\n\n一位使用者盛讚團隊編輯用了一年，但 2023 年的一次更新破壞了另一支團隊的檔案伺服器連線。我們自己沒有試用共同編輯功能。"
+      "h": "6c062705d6f2",
+      "t": "**可以，在瀏覽器中即可。**兩位編輯者在自架的 ONLYOFFICE Docs 伺服器上開啟同一份 Word 文件。不必重新整理頁面，雙方都能看到對方的修改。兩人都關閉文件後，我們重新開啟文件，兩筆編輯都完整保留。\n\nONLYOFFICE 表示您也可以選擇只在儲存時分享變更。兩種模式都需要透過官方雲端、Nextcloud、Dropbox 或自架伺服器提供共享儲存空間。\n\n一位使用者稱讚了一年的團隊編輯體驗，但 2023 年的一次更新曾讓另一支團隊的檔案伺服器連線中斷。"
     },
     "rev:onlyoffice:story:writing-together.credit[0]": {
       "h": "889a1f10d1e2",
@@ -703,6 +703,14 @@
     "rev:onlyoffice:story:long-documents.clip.alt": {
       "h": "c7d53ca47fa8",
       "t": "在 ONLYOFFICE 中，點擊側邊欄的標題，就能從潮汐報告的目錄跳到接近文末的圖表。"
+    },
+    "rev:onlyoffice:story:writing-together.img[0].alt": {
+      "h": "932619f773d1",
+      "t": "Linux 上的 ONLYOFFICE Docs 網頁編輯器顯示一份範例文件正由兩個工作階段即時編輯，紫色 John Smith 游標位於 Look for the blue flag. 之後，本機游標位於 Bags provided. 之後，僅限瀏覽器版"
+    },
+    "rev:onlyoffice:story:writing-together.img[0].detail": {
+      "h": "9cb6dbef67ba",
+      "t": "即時共同編輯"
     }
   }
 }

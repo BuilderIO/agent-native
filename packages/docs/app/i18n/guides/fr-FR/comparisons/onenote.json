@@ -413,16 +413,16 @@
       "t": "L'application de bureau de NoteCraft enregistre le son, mais la version Agent-Native ne le peut pas. AFFiNE enregistre les réunions, sur Mac uniquement."
     },
     "cmp:onenote:row:ink-to-text.note": {
-      "h": "ef84c285f10b",
-      "t": "L’application de bureau de OneNote peut transformer des tracés au stylet en texte dactylographié. NoteCraft nécessite d’abord de configurer son lecteur de texte, et celui-ci est conçu pour du texte imprimé, attendez-vous donc à des erreurs. Nous ne l’avons pas essayé. La barre d’outils pinceau du tableau blanc d’AFFiNE ne modifie que l’épaisseur et la couleur du trait, et la conversion des tracés en texte brut produit « Brush Stroke » sans lire l’écriture manuscrite."
+      "h": "6e895d93650c",
+      "t": "L’application de bureau de OneNote peut transformer des tracés au stylet en texte dactylographié. NoteCraft nécessite d’abord de configurer son lecteur de texte, et celui-ci est conçu pour du texte imprimé, attendez-vous donc à des erreurs. Nous ne l’avons pas essayé sur l’écriture manuscrite. La barre d’outils pinceau du tableau blanc d’AFFiNE ne modifie que l’épaisseur et la couleur du trait, et la conversion des tracés en texte brut produit « Brush Stroke » sans lire l’écriture manuscrite."
     },
     "cmp:onenote:row:history.note": {
       "h": "f829a92ee5bb",
       "t": "Le cloud gratuit d'AFFiNE garde sept jours."
     },
     "cmp:onenote:row:search-pictures.note": {
-      "h": "45eedc80dd00",
-      "t": "NoteCraft lit les mots imprimés en lettres latines, une fois que vous avez configuré son lecteur de texte. Nous n'avons pas essayé cela. La recherche d'AFFiNE couvre la légende d'une image, pas les mots dans l'image."
+      "h": "5eea7867e87e",
+      "t": "Après avoir configuré le lecteur de texte de NoteCraft, il a trouvé QUERCUS imprimé uniquement dans une image. Il a mal lu trois versions précédentes de l’image. La recherche d’AFFiNE couvre la légende d’une image, pas les mots dans l’image."
     },
     "cmp:onenote:row:password.note": {
       "h": "84285e517700",

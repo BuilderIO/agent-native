@@ -217,8 +217,8 @@
       "t": "Puis-je chercher à travers les pages sans perdre ma place ?"
     },
     "rev:notecraft:story:searching-in-notecraft.body": {
-      "h": "ea046034c364",
-      "t": "**La recherche garde vos résultats à côté de la page ouverte.** Vous pouvez naviguer entre les occurrences sans recommencer. Chaque page contenant notre mot recherché est apparue dans la liste.\n\nAvec une configuration supplémentaire, les créateurs de NoteCraft indiquent que vous pouvez aussi trouver des mots imprimés en caractères latins à l'intérieur des images. Nous n'avons pas essayé."
+      "h": "15994b756635",
+      "t": "**La recherche garde vos résultats à côté de la page ouverte.** Vous pouvez naviguer entre les occurrences sans recommencer. Chaque page contenant notre mot recherché est apparue dans la liste.\n\nAprès avoir configuré le lecteur de texte dans NoteCraft 0.0.44, nous avons cherché QUERCUS, un mot imprimé uniquement dans une image. Un clic sur l’unique résultat a ouvert la bonne note. NoteCraft a mal lu trois versions précédentes de l’image."
     },
     "rev:notecraft:story:searching-in-notecraft.img[0].alt": {
       "h": "131bdfcd44c9",
@@ -297,8 +297,8 @@
       "t": "Le lecteur de texte de NoteCraft nécessite une configuration et est conçu pour l’impression. Nous ne l’avons pas essayé sur de l’écriture manuscrite."
     },
     "rev:notecraft:note:search-pictures": {
-      "h": "97f7f61be6af",
-      "t": "Les créateurs de NoteCraft indiquent qu’après la configuration de son lecteur de texte, celui-ci peut repérer les mots imprimés en caractères latins. Nous ne l’avons pas essayé."
+      "h": "65593cf661d8",
+      "t": "Le lecteur de texte de NoteCraft nécessite une configuration. Il a trouvé un mot imprimé en lettres latines dans une image, mais a mal lu trois versions précédentes."
     },
     "rev:notecraft:note:password": {
       "h": "f142642f7060",
@@ -379,6 +379,14 @@
     "rev:notecraft:story:searching-in-notecraft.clip.alt": {
       "h": "9081ca8ad6c3",
       "t": "NoteCraft Desktop 0.0.42 avec un carnet fictif de cinq pages ouvert où taper Aurora dans Search all pages ouvre la liste déroulante des résultats à côté de la page en surlignant l’extrait closing-notes correspondant parmi cinq correspondances, puis effacer la recherche revient à la page ouverte"
+    },
+    "rev:notecraft:story:searching-in-notecraft.img[1].alt": {
+      "h": "03f599ab0018",
+      "t": "Champ de recherche NoteCraft 0.0.44 avec QUERCUS saisi, affichant la seule note correspondante Bench Scan sous Bench Notebook > General avec l’extrait quercus 1 1"
+    },
+    "rev:notecraft:story:searching-in-notecraft.img[1].detail": {
+      "h": "3c8b445822ff",
+      "t": "Résultat de recherche de texte imprimé"
     }
   }
 }

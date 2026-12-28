@@ -1826,6 +1826,26 @@ export const vectorcraftPrintAndType: StudyClip = {
   alt: "VectorCraft 0.25.3 showing a multicolor CMYK poster with Separations Preview open, turning off Magenta, Yellow and Black plates to leave Cyan active alone rendering monochrome plate density on the canvas, then turning all four plates back on to restore full color",
 };
 
+export const kdenliveColorWheels: StudyClip = {
+  src: "/store-preview/guides/kdenlive/kdenlive-color-wheels.mp4?v=8bf9763b0e",
+  poster:
+    "/store-preview/guides/kdenlive/kdenlive-color-wheels.webp?v=0e36e583e1",
+  width: 1280,
+  height: 800,
+  alt: "In Kdenlive's Lift/Gamma/Gain effect, dragging the Gamma color wheel shifts the synthetic preview clip toward warm magenta before returning smoothly to neutral",
+};
+
+export const handyDictation: StudyClip = {
+  src: "/store-preview/guides/wispr-flow/handy-dictation-clip.mp4?v=36011d9c1b",
+  poster:
+    "/store-preview/guides/wispr-flow/handy-dictation-clip.webp?v=88adae6a09",
+  width: 1280,
+  height: 800,
+  alt: "In a separate Mac demo using Handy's Parakeet Unified English 0.6B model, a synthetic recording pastes Field notes sync check. 3 bench notes ready for Friday review into a blank TextEdit document before clearing back to empty",
+  caption:
+    "In a separate Mac demo, Handy used Parakeet Unified English 0.6B to transcribe a recording into TextEdit.",
+};
+
 export const cadcraftPlan: StudyClip = {
   src: "/store-preview/guides/cadcraft/plan-cadcraft-clip.mp4?v=e21b41f4ed",
   poster: "/store-preview/guides/cadcraft/plan-cadcraft-clip.webp?v=b4dd618b34",

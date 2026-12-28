@@ -1,15 +1,4 @@
 import { guideData } from "./guides/comparisons";
-export const drawings = [
-  "bug-triage.excalidraw",
-  "bug-triage.tldr",
-  "bug-triage-palette.excalidraw",
-  "bug-triage-palette.tldr",
-] as const;
-export const palettes = [
-  ["#D0EBFF", "#E5DBFF", "#C3FAE8"],
-  ["#A5D8FF", "#EEBEFA", "#B2F2BB"],
-] as const;
-
 // Original exercises for the English edition of each comparison.
 const monoClip = {
   image: "/store-preview/samples/tide-waveform.svg",

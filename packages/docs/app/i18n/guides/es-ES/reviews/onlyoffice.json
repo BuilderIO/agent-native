@@ -69,8 +69,8 @@
       "t": "**Revise los cambios uno por uno.** Cada persona que revisa tiene un color, con Aceptar y Rechazar encima de la página."
     },
     "rev:onlyoffice:v.bad[0]": {
-      "h": "10a53c1241b4",
-      "t": "**La edición en directo requiere un servicio compartido.** ONLYOFFICE ofrece su propia nube con 2 GB gratis, o puede conectarse a Nextcloud o a su propio servidor. No hemos probado la coautoría."
+      "h": "871ed1eb5eee",
+      "t": "**La edición en directo necesita un servicio compartido.** ONLYOFFICE ofrece su propia nube con 2 GB gratuitos, o puedes conectar Nextcloud o tu propio servidor. Editamos un documento de Word juntos en dos sesiones de navegador en nuestro propio servidor de ONLYOFFICE Docs. No hemos probado la coautoría en Desktop Editors."
     },
     "rev:onlyoffice:v.bad[1]": {
       "h": "866668be691b",
@@ -257,8 +257,8 @@
       "t": "¿Pueden dos personas editar el mismo borrador a la vez?"
     },
     "rev:onlyoffice:story:writing-together.body": {
-      "h": "e380d3ed9fe6",
-      "t": "Según ONLYOFFICE, **puedes editar en directo con otras personas o compartir los cambios cada vez que guardes.** Ambas opciones necesitan almacenamiento compartido a través de su nube, Nextcloud, Dropbox o tu propio servidor.\n\nUn usuario elogió un año de edición en equipo, mientras que una actualización de 2023 rompió la conexión con el servidor de archivos de otro equipo. No hemos probado la edición conjunta por nuestra cuenta."
+      "h": "6c062705d6f2",
+      "t": "**Sí, en el navegador.** Dos editores abrieron el mismo documento de Word en nuestro propio servidor de ONLYOFFICE Docs. Cada uno vio los cambios del otro sin recargar. Después de que ambos cerraran el documento, lo volvimos a abrir y encontramos las dos ediciones.\n\nONLYOFFICE indica que también puedes compartir los cambios solo al guardar. Ambos modos necesitan almacenamiento compartido mediante su nube, Nextcloud, Dropbox o tu propio servidor.\n\nUn usuario elogió un año de edición en equipo, mientras que una actualización de 2023 rompió la conexión al servidor de archivos de otro equipo."
     },
     "rev:onlyoffice:story:writing-together.credit[0]": {
       "h": "889a1f10d1e2",
@@ -703,6 +703,14 @@
     "rev:onlyoffice:story:long-documents.clip.alt": {
       "h": "c7d53ca47fa8",
       "t": "En ONLYOFFICE, al hacer clic en los títulos de la barra lateral, se pasa del contenido de un informe de mareas a un gráfico situado cerca del final."
+    },
+    "rev:onlyoffice:story:writing-together.img[0].alt": {
+      "h": "932619f773d1",
+      "t": "Editor web ONLYOFFICE Docs en Linux que muestra un documento de ejemplo editado en vivo por dos sesiones, con un cursor morado de John Smith después de Look for the blue flag. y el cursor local después de Bags provided., solo edición de navegador"
+    },
+    "rev:onlyoffice:story:writing-together.img[0].detail": {
+      "h": "9cb6dbef67ba",
+      "t": "Coedición en vivo"
     }
   }
 }

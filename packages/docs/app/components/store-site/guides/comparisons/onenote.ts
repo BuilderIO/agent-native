@@ -108,7 +108,7 @@ export const onenote: GuideData = {
           "https://github.com/AlienTechSoftware/notecraft/blob/main/docs/gaps.md",
           "https://github.com/toeverything/AFFiNE/blob/v0.27.4/blocksuite/affine/gfx/brush/src/adapter/plain-text/index.ts#L3-L10",
         ],
-        note: "OneNote’s desktop app can turn pen strokes into typed text. NoteCraft needs its text reader set up first, and that’s made for printed text, so expect mistakes. We haven’t tried it. AFFiNE’s whiteboard brush toolbar only changes stroke width and color, and converting strokes to plain text outputs “Brush Stroke” without reading handwriting.",
+        note: "OneNote’s desktop app can turn pen strokes into typed text. NoteCraft needs its text reader set up first, and that’s made for printed text, so expect mistakes. We haven’t tried it on handwriting. AFFiNE’s whiteboard brush toolbar only changes stroke width and color, and converting strokes to plain text outputs “Brush Stroke” without reading handwriting.",
       },
       {
         id: "history",
@@ -130,7 +130,7 @@ export const onenote: GuideData = {
           "https://github.com/AlienTechSoftware/notecraft/blob/main/docs/feature-parity.md",
           "https://github.com/toeverything/AFFiNE/blob/v0.27.4/packages/common/reader/src/reader.ts#L719-L725",
         ],
-        note: "NoteCraft reads printed words in Latin letters, once you’ve set up its text reader. We haven’t tried this. AFFiNE’s search covers a picture’s caption, not the words in the picture.",
+        note: "After we set up NoteCraft’s text reader, it found QUERCUS printed only in a picture. It misread three earlier versions of the picture. AFFiNE’s search covers a picture’s caption, not the words in the picture.",
       },
       {
         id: "password",

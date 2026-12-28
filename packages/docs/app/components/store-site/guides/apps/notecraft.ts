@@ -154,12 +154,20 @@ export const notecraft: AppGuide = {
       kind: "images",
       id: "searching-in-notecraft",
       heading: "Can I search across pages without losing my place?",
-      body: "**Search keeps your matches beside the open page.** You can move between results without starting over. Every page with our search word appeared in the list.\n\nWith extra setup, NoteCraft’s makers say you can also find printed words in Latin letters inside pictures. We haven’t tried that.",
+      body: "**Search keeps your matches beside the open page.** You can move between results without starting over. Every page with our search word appeared in the list.\n\nAfter we set up the text reader in NoteCraft 0.0.44, we searched for QUERCUS, a word printed only in a picture. Clicking the one result opened the right note. NoteCraft misread three earlier versions of the picture.",
       images: [
         {
           label: "NoteCraft, five matches for “mountain”",
           src: "/store-preview/guides/onenote/search-notecraft.webp",
           alt: "NoteCraft with five search results for “mountain” beside a page",
+        },
+        {
+          label: "NoteCraft 0.0.44",
+          detail: "Printed-text search hit",
+          src: "/store-preview/guides/notecraft/notecraft-ocr-search-results.webp?v=f9ac04a2cd",
+          alt: "NoteCraft 0.0.44 search box with QUERCUS typed, showing the single matching note Bench Scan under Bench Notebook > General with the snippet quercus 1 1",
+          width: 412,
+          height: 216,
         },
       ],
       clip: notecraftSearchFivePages,
@@ -205,7 +213,7 @@ export const notecraft: AppGuide = {
     "ink-to-text":
       "NoteCraft’s text reader needs setup and is designed for print. We haven’t tried it on handwriting.",
     "search-pictures":
-      "NoteCraft’s makers say it can find printed words in Latin letters after you set up its text reader. We haven’t tried it.",
+      "NoteCraft’s text reader needs setup. It found a printed word in Latin letters in one picture, but misread three earlier versions.",
     password:
       "NoteCraft skips password-protected OneNote sections during import.",
     "edit-together": "NoteCraft can’t merge two people’s edits.",

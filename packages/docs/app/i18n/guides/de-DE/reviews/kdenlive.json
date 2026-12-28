@@ -639,6 +639,10 @@
     "rev:kdenlive:story:can-you-trust-kdenlive-with-an-important-project.clip.alt": {
       "h": "aa3f26cf1702",
       "t": "Kdenlive mit drei Demo-Clips auf der Videospur V1, bei dem das Löschen des mittleren Clips eine offene Lücke auf der Timeline hinterlässt und Undo den Clip dann wiederherstellt und an den Anfang der Timeline zurückkehrt"
+    },
+    "rev:kdenlive:story:can-kdenlive-do-serious-color-work.clip.alt": {
+      "h": "5273dbd57281",
+      "t": "Im Lift/Gamma/Gain-Effekt von Kdenlive verschiebt das Ziehen des Gamma-Farbrads den synthetischen Vorschaoclip zu warmem Magenta, bevor er sanft zu neutral zurückkehrt"
     }
   }
 }
