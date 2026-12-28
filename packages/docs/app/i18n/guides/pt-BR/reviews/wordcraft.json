@@ -92,30 +92,6 @@
       "h": "7699e2e2189d",
       "t": "O modelo Open Studio Handbook no WordCraft 0.21.0. Clicar no título Why share a studio? e escolher Center align centraliza o título na página, depois clicar em Left align o devolve à margem esquerda. Um último clique coloca o cursor de volta no título."
     },
-    "rev:wordcraft:slides[3].alt": {
-      "h": "557798b1e2b6",
-      "t": "Um memorando inventado de quatro linhas da lista de verificação Harbor no WordCraft 0.21.0. Selecionar as três linhas da lista e clicar em Bullets as transforma em uma lista com marcadores e recuo, depois clicar em Bullets de novo restaura as linhas simples."
-    },
-    "rev:wordcraft:slides[4].alt": {
-      "h": "b026a4edce8d",
-      "t": "Um boletim informativo no WordCraft com uma foto panorâmica e duas colunas de texto."
-    },
-    "rev:wordcraft:slides[5].alt": {
-      "h": "bc31215f4be5",
-      "t": "Aplicando estilos de título a um relatório inventado no WordCraft."
-    },
-    "rev:wordcraft:slides[5].clip.alt": {
-      "h": "bc31215f4be5",
-      "t": "Aplicando estilos de título a um relatório inventado no WordCraft."
-    },
-    "rev:wordcraft:slides[6].alt": {
-      "h": "24acbbe3d2bc",
-      "t": "Alargando uma coluna de tabela em um itinerário inventado no WordCraft."
-    },
-    "rev:wordcraft:slides[6].clip.alt": {
-      "h": "24acbbe3d2bc",
-      "t": "Alargando uma coluna de tabela em um itinerário inventado no WordCraft."
-    },
     "rev:wordcraft:perf": {
       "h": "bdb5695d0c5e",
       "t": "**O LibreOffice Writer abriu e salvou documentos longos com ilustrações mais rápido, enquanto o WordCraft foi o mais rápido para substituir texto em todo o rascunho.** Essa edição levou mais de cinco minutos no ONLYOFFICE e apenas alguns segundos no Word e nos outros dois editores."
@@ -253,28 +229,28 @@
       "t": "Você pode mesclar células, ordenar linhas e repetir títulos. Usuários relataram **larguras de coluna se deslocando e dificuldade para mudar estilos de tabela**.\n\nUma foto larga pode ficar acima de duas colunas de texto. O WordCraft lista quebra de texto ao redor de imagens, mas só consegue exibir um gráfico do Word, não editá-lo."
     },
     "rev:wordcraft:story:pictures-and-tables.img[0].alt": {
-      "h": "2fe90dec664f",
-      "t": "Alargando a coluna de destino em um itinerário de trem no WordCraft"
+      "h": "d429b1d7cb0b",
+      "t": "Uma tabela de datas de viagem no WordCraft, com as ferramentas de tabela abertas acima."
     },
     "rev:wordcraft:story:pictures-and-tables.credit[0]": {
-      "h": "1dc1f8524447",
-      "t": "Relatos abertos sobre os problemas com tabelas incluem "
+      "h": "3d804dca5c21",
+      "t": "Arquivo de Carol M. Highsmith, Biblioteca do Congresso"
     },
     "rev:wordcraft:story:pictures-and-tables.credit[1]": {
+      "h": "4ca5371c02af",
+      "t": ". Relatos abertos sobre os problemas com tabelas incluem "
+    },
+    "rev:wordcraft:story:pictures-and-tables.credit[2]": {
       "h": "4950bfec9577",
       "t": "estilos de tabela"
     },
-    "rev:wordcraft:story:pictures-and-tables.credit[2]": {
+    "rev:wordcraft:story:pictures-and-tables.credit[3]": {
       "h": "6201111b83a0",
       "t": " e "
     },
-    "rev:wordcraft:story:pictures-and-tables.credit[3]": {
+    "rev:wordcraft:story:pictures-and-tables.credit[4]": {
       "h": "0e4b5f08a787",
       "t": "largura das colunas"
-    },
-    "rev:wordcraft:story:pictures-and-tables.credit[4]": {
-      "h": "cdb4ee2aea69",
-      "t": "."
     },
     "rev:wordcraft:story:long-documents.heading": {
       "h": "4208384d1537",
@@ -708,22 +684,6 @@
       "h": "a0e77757db06",
       "t": "O Word permite escolher um intervalo de páginas. No Agent-Native, escolha Print no WordCraft e depois imprima a partir do seu visualizador de PDF. Para páginas selecionadas, use a caixa de diálogo de impressão do Chrome. Não verificamos intervalos de páginas por meio do Agent-Native."
     },
-    "rev:wordcraft:slides[3].clip.alt": {
-      "h": "557798b1e2b6",
-      "t": "Um memorando inventado de quatro linhas da lista de verificação Harbor no WordCraft 0.21.0. Selecionar as três linhas da lista e clicar em Bullets as transforma em uma lista com marcadores e recuo, depois clicar em Bullets de novo restaura as linhas simples."
-    },
-    "rev:wordcraft:slides[4].credit.text": {
-      "h": "dc1b0c4ed9c6",
-      "t": "NASA, ESA, CSA e STScI"
-    },
-    "rev:wordcraft:slides[7].alt": {
-      "h": "199c9fffb533",
-      "t": "Colocando a linha da data em negrito em uma carta inventada de três linhas no WordCraft."
-    },
-    "rev:wordcraft:slides[7].clip.alt": {
-      "h": "199c9fffb533",
-      "t": "Colocando a linha da data em negrito em uma carta inventada de três linhas no WordCraft."
-    },
     "hl:wordcraft[0].text": {
       "h": "3c068a6a74db",
       "t": "não travou para mim e já tem 90% dos recursos"
@@ -775,6 +735,18 @@
     "rev:wordcraft:v.bad[0]": {
       "h": "92367355e9c2",
       "t": "**A exportação para PDF não gerou nenhum arquivo na versão que você instala aqui.** Ela funcionou em um documento curto no app para Mac do WordCraft. A comparação de dois rascunhos também exige o app de desktop."
+    },
+    "rev:wordcraft:slides[3].alt": {
+      "h": "b026a4edce8d",
+      "t": "Um boletim informativo no WordCraft com uma foto panorâmica e duas colunas de texto."
+    },
+    "rev:wordcraft:slides[3].credit.text": {
+      "h": "dc1b0c4ed9c6",
+      "t": "NASA, ESA, CSA e STScI"
+    },
+    "rev:wordcraft:story:pictures-and-tables.credit[5]": {
+      "h": "cdb4ee2aea69",
+      "t": "."
     }
   }
 }

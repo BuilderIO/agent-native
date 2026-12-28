@@ -632,10 +632,6 @@
       "h": "b1180a643652",
       "t": "Zen が街路樹に関する記事を温度グラフまで下にスクロールし、その後上部に戻ります。"
     },
-    "rev:zen:story:can-i-see-two-pages-at-once.clip.alt": {
-      "h": "202d26596fd1",
-      "t": "ループバックで配信される架空のローカル Studio schedule と Session notes サンプルページを表示する Mac 用 Zen Browser 1.27.1b で、notes タブを右クリックして Add Split View を選ぶとネイティブ Zen 分割表示で Session notes が左、Studio schedule が右に表示され、notes ペインを閉じて notes タブを開き直すと単一ページに戻ります"
-    },
     "rev:zen:quickTake": {
       "h": "c0bbb160bf00",
       "t": "プロジェクトごとにスペースを分けるなら **Zen** が便利です。タブはサイドに固定され、上には移せません。"

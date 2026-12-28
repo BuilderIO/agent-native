@@ -628,10 +628,6 @@
       "h": "a19bd6d1c9ee",
       "t": "Hacker News, 2022"
     },
-    "alt:sibelius:app:musescore.rev.clip.alt": {
-      "h": "f5674e63a97a",
-      "t": "MuseScore Studio で開いた、ト調の String Quartet の 4 段譜スコアです。青いプレイヘッドが小節を横切って進み、その後開始位置に戻ります。"
-    },
     "cmp:sibelius:add[0].scope": {
       "h": "2d40577dd474",
       "t": "2026年12月27日 · Mac"

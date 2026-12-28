@@ -544,17 +544,13 @@
       "h": "d4b805380569",
       "t": "Tags साइडबार के साथ Memos का पूरा टाइमलाइन फ़ीड जहाँ #garden पर क्लिक करने से फ़ीड केवल एक Balcony garden चेकलिस्ट नोट तक फ़िल्टर हो जाता है, फिर #garden पर दोबारा क्लिक करने से सभी नोट वापस आ जाते हैं"
     },
-    "rev:memos:story:find-a-note.clip.alt": {
-      "h": "c9f13d5311af",
-      "t": "Memos फ़ीड तीन काल्पनिक नोट दिखाता है जहाँ Search में notebook टाइप करने से फ़ीड notebook हाइलाइट के साथ दो मेल खाते नोट तक फ़िल्टर हो जाता है, फिर फ़िल्टर हटाने से तीनों नोट वापस आ जाते हैं"
-    },
     "rev:memos:story:look-after-memos.clip.alt": {
-      "h": "1ed528be868a",
-      "t": "लूपबैक पर Memos 26.11.3 के साथ काल्पनिक Weekend camping pack list मेमो जहाँ उसके टाइमस्टैम्प से मेमो विवरण खोलने पर इस अपने सर्वर पर Edit, Write a comment और Share क्रियाएँ दिखती हैं, फिर Home टाइमलाइन पर वापस आता है"
+      "h": "0148243b8619",
+      "t": "Memos में कोई नोट खोलने पर एडिट, कमेंट और शेयर करने के विकल्प दिखते हैं।"
     },
     "rev:memos:story:capture-and-platforms.clip.alt": {
-      "h": "f607c64f4158",
-      "t": "लूपबैक पर Memos 26.11.3 के साथ काल्पनिक Weekend camping pack list मेमो जहाँ उसके टाइमस्टैम्प से विवरण खोलकर Share फैलाने पर Copy Link, Share as image और Manage share links बिना कोई लिंक बनाए दिखते हैं, फिर Home टाइमलाइन पर वापस आता है"
+      "h": "96e9a0f5e94d",
+      "t": "Memos आपको किसी नोट को इमेज या लिंक के रूप में साझा करने की सुविधा देता है।"
     },
     "rev:memos:quickTake": {
       "h": "4ff22562c05d",

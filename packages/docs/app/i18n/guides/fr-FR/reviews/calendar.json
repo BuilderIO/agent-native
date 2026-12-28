@@ -500,10 +500,6 @@
       "h": "25c1d8a13c42",
       "t": "Une semaine synthétique dans Agent-Native Calendar affichant la barre latérale avec Scheduling, Meet with et My calendars, Find a new time dans le panneau d'événement, et le mod optionnel Conflict Preview suggérant 13 h et 14 h pour une réunion qui se chevauche"
     },
-    "rev:calendar:story:week-planning.clip.alt": {
-      "h": "5e64d4eab2a2",
-      "t": "Dans Agent-Native Calendar, une recherche pour « Orchid 30 » s’ouvre par-dessus la grille de la semaine. Fermer la recherche affiche de nouveau la même semaine."
-    },
     "rev:calendar:quickTake": {
       "h": "a220dc4c2619",
       "t": "Utilisez **Agent-Native Calendar** pour planifier à votre bureau. Gardez Google Calendar pour les alertes téléphoniques et l’import d’événements récurrents."

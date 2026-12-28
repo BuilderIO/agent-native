@@ -557,12 +557,12 @@
       "t": "Posso tirar minhas tarefas do Todoist?"
     },
     "cmp:todoist:qa[2][1]": {
-      "h": "0280323d276c",
-      "t": "**Baixe o Super Productivity de seu criador para importar do Todoist.** O importador não abriu no Agent-Native. Ele precisa de uma chave das configurações do Todoist e não consegue ler arquivos CSV. Nossas tarefas, datas e subtarefa foram transferidas.\n\nEm um servidor auto-hospedado, o importador do Todoist do Vikunja fica desativado por padrão. O administrador do servidor precisa registrá-lo no Todoist e ativá-lo. Se você usar um CSV em vez disso, confira cada data de vencimento."
+      "h": "ed637e5b1102",
+      "t": "**Use o app para Mac do criador.** O importador não abriu no Agent-Native. Pesquise por **Todoist** em Settings, escolha **Import from Todoist** e use seu token de API do Todoist para carregar uma prévia. O importador não consegue ler arquivos CSV.\n\nEm um servidor auto-hospedado, o importador do Todoist do Vikunja fica desativado por padrão. O administrador do servidor precisa registrá-lo no Todoist e ativá-lo. Se você usar um CSV em vez disso, confira cada data de vencimento."
     },
     "cmp:todoist:qa[2][2]": {
-      "h": "f34268e42a88",
-      "t": "Como trocar o Todoist pelo Super Productivity"
+      "h": "a3afd41eb11d",
+      "t": "Baixe o Super Productivity para Mac"
     },
     "cmp:todoist:qa[3][0]": {
       "h": "623cb650f32f",

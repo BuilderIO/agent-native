@@ -597,8 +597,8 @@
       "t": "Uma placa com furos no SolidCraft. O Check bed fit mostra que a peça se encaixa na mesa da impressora em todas as seis posições. A folga é alterada para 25 mm e depois a caixa de diálogo fecha."
     },
     "rev:solidcraft:story:revise-a-part.clip.alt": {
-      "h": "f0f907738db2",
-      "t": "O app web do SolidCraft edita o esboço Holes na Sample Plate, altera o diâmetro de um furo de parafuso de 10.10 mm para 16.00 mm para que a placa 3D seja reconstruída e depois desfaz a alteração de volta ao tamanho original"
+      "h": "06c3b995cee5",
+      "t": "Um furo muda de tamanho no esboço do SolidCraft. A edição é desfeita antes de o esboço ser concluído."
     },
     "rev:solidcraft:story:inspect-a-section.clip.alt": {
       "h": "c2f9cf3ad4cd",

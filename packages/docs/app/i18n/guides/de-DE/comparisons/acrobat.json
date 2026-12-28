@@ -124,58 +124,6 @@
       "h": "54ab4605bd67",
       "t": "PdfCraft ist ein kostenloser Open-Source-PDF-Editor, der **lokal und ohne Konto läuft**."
     },
-    "alt:acrobat:app:pdfcraft.slides[0].alt": {
-      "h": "021490284b6d",
-      "t": "Die Ansicht „Seiten organisieren“ von PdfCraft mit einer erfundenen dreiseitigen PDF-Datei. Wenn Sie auf die Schaltfläche zum Drehen unter Seite zwei klicken, wird sie im Uhrzeigersinn gedreht. Nach vier Vierteldrehungen ist sie wieder aufrecht."
-    },
-    "alt:acrobat:app:pdfcraft.slides[0].clip.alt": {
-      "h": "021490284b6d",
-      "t": "Die Ansicht „Seiten organisieren“ von PdfCraft mit einer erfundenen dreiseitigen PDF-Datei. Wenn Sie auf die Schaltfläche zum Drehen unter Seite zwei klicken, wird sie im Uhrzeigersinn gedreht. Nach vier Vierteldrehungen ist sie wieder aufrecht."
-    },
-    "alt:acrobat:app:pdfcraft.slides[1].alt": {
-      "h": "6454c9a4c2ff",
-      "t": "Die Ansicht „Seiten organisieren“ von PdfCraft mit einer erfundenen zweiseitigen PDF-Datei. Wenn Sie auf die Miniaturansicht von Seite 2 klicken, wird sie ausgewählt und „Ausgewählte Seiten“ ändert sich von 1 auf 2. Klicken Sie anschließend auf Seite 1, wird diese Seite wieder ausgewählt."
-    },
-    "alt:acrobat:app:pdfcraft.slides[1].clip.alt": {
-      "h": "6454c9a4c2ff",
-      "t": "Die Ansicht „Seiten organisieren“ von PdfCraft mit einer erfundenen zweiseitigen PDF-Datei. Wenn Sie auf die Miniaturansicht von Seite 2 klicken, wird sie ausgewählt und „Ausgewählte Seiten“ ändert sich von 1 auf 2. Klicken Sie anschließend auf Seite 1, wird diese Seite wieder ausgewählt."
-    },
-    "alt:acrobat:app:pdfcraft.slides[2].alt": {
-      "h": "1d6f959a0512",
-      "t": "Zwei Doppelseiten aus NASAs Earth at Night in PdfCraft, mit Werkzeugen links und Lesezeichen rechts."
-    },
-    "alt:acrobat:app:pdfcraft.slides[3].alt": {
-      "h": "c395522c6e13",
-      "t": "Seitenminiaturen von Earth at Night in der Ansicht „Seiten organisieren“ von PdfCraft."
-    },
-    "alt:acrobat:app:pdfcraft.slides[4].alt": {
-      "h": "899a5ce8a99c",
-      "t": "PdfCraft im Bearbeitungsmodus mit Kästchen um jeden Textblock auf einer Seite über den Ätna."
-    },
-    "alt:acrobat:app:pdfcraft.slides[5].alt": {
-      "h": "84cd8221d6f4",
-      "t": "Das Cover von Earth at Night in PdfCraft."
-    },
-    "alt:acrobat:app:pdfcraft.slides[6].alt": {
-      "h": "6223291c6f26",
-      "t": "Vier frei erfundene Seiten aus FieldGuide.pdf in PdfCrafts Ansicht „Organize pages“. Seite 2 ist ausgewählt, darunter stehen die Optionen zum Drehen und Löschen bereit."
-    },
-    "alt:acrobat:app:pdfcraft.slides[6].clip.alt": {
-      "h": "6223291c6f26",
-      "t": "Vier frei erfundene Seiten aus FieldGuide.pdf in PdfCrafts Ansicht „Organize pages“. Seite 2 ist ausgewählt, darunter stehen die Optionen zum Drehen und Löschen bereit."
-    },
-    "alt:acrobat:app:pdfcraft.slides[7].alt": {
-      "h": "ab08c747d41a",
-      "t": "PdfCrafts Werkzeuge „Redact a PDF“ markieren eine Beispiel-Codezeile auf einer frei erfundenen, reinen Textseite in RedactionExample.pdf."
-    },
-    "alt:acrobat:app:pdfcraft.slides[7].caption": {
-      "h": "9ad25372b49f",
-      "t": "Der Clip zeigt die Webversion von PdfCraft. Klicken Sie in PdfCraft vor dem Speichern auf … und dann auf „Apply“. Suchen Sie anschließend in der gespeicherten Kopie nach dem Wort. Verwenden Sie die Funktion nicht auf Seiten mit Fotos. Sie kann das ganze Bild löschen."
-    },
-    "alt:acrobat:app:pdfcraft.slides[7].clip.alt": {
-      "h": "ab08c747d41a",
-      "t": "PdfCrafts Werkzeuge „Redact a PDF“ markieren eine Beispiel-Codezeile auf einer frei erfundenen, reinen Textseite in RedactionExample.pdf."
-    },
     "alt:acrobat:app:pdfcraft.rev.intro": {
       "h": "cba597f395d9",
       "t": "Wenn Sie hauptsächlich Berichte zusammenfügen oder Seiten neu anordnen, werden Ihnen die Bedienelemente in PdfCraft für Mac vertraut vorkommen. Die Agent-Native-Version ist die Webversion, die lokal und ohne Konto läuft."
@@ -771,6 +719,50 @@
     "orig:acrobat:ch[2].fit": {
       "h": "d2ceabf4a34a",
       "t": "für eine kostenlose Sammlung von PDF-Tools unter Windows; es ist nicht Open Source"
+    },
+    "alt:acrobat:app:pdfcraft.slides[0].alt": {
+      "h": "6454c9a4c2ff",
+      "t": "Die Ansicht „Seiten organisieren“ von PdfCraft mit einer erfundenen zweiseitigen PDF-Datei. Wenn Sie auf die Miniaturansicht von Seite 2 klicken, wird sie ausgewählt und „Ausgewählte Seiten“ ändert sich von 1 auf 2. Klicken Sie anschließend auf Seite 1, wird diese Seite wieder ausgewählt."
+    },
+    "alt:acrobat:app:pdfcraft.slides[0].clip.alt": {
+      "h": "6454c9a4c2ff",
+      "t": "Die Ansicht „Seiten organisieren“ von PdfCraft mit einer erfundenen zweiseitigen PDF-Datei. Wenn Sie auf die Miniaturansicht von Seite 2 klicken, wird sie ausgewählt und „Ausgewählte Seiten“ ändert sich von 1 auf 2. Klicken Sie anschließend auf Seite 1, wird diese Seite wieder ausgewählt."
+    },
+    "alt:acrobat:app:pdfcraft.slides[1].alt": {
+      "h": "1d6f959a0512",
+      "t": "Zwei Doppelseiten aus NASAs Earth at Night in PdfCraft, mit Werkzeugen links und Lesezeichen rechts."
+    },
+    "alt:acrobat:app:pdfcraft.slides[2].alt": {
+      "h": "c395522c6e13",
+      "t": "Seitenminiaturen von Earth at Night in der Ansicht „Seiten organisieren“ von PdfCraft."
+    },
+    "alt:acrobat:app:pdfcraft.slides[3].alt": {
+      "h": "899a5ce8a99c",
+      "t": "PdfCraft im Bearbeitungsmodus mit Kästchen um jeden Textblock auf einer Seite über den Ätna."
+    },
+    "alt:acrobat:app:pdfcraft.slides[4].alt": {
+      "h": "84cd8221d6f4",
+      "t": "Das Cover von Earth at Night in PdfCraft."
+    },
+    "alt:acrobat:app:pdfcraft.slides[5].alt": {
+      "h": "6223291c6f26",
+      "t": "Vier frei erfundene Seiten aus FieldGuide.pdf in PdfCrafts Ansicht „Organize pages“. Seite 2 ist ausgewählt, darunter stehen die Optionen zum Drehen und Löschen bereit."
+    },
+    "alt:acrobat:app:pdfcraft.slides[5].clip.alt": {
+      "h": "6223291c6f26",
+      "t": "Vier frei erfundene Seiten aus FieldGuide.pdf in PdfCrafts Ansicht „Organize pages“. Seite 2 ist ausgewählt, darunter stehen die Optionen zum Drehen und Löschen bereit."
+    },
+    "alt:acrobat:app:pdfcraft.slides[6].alt": {
+      "h": "ab08c747d41a",
+      "t": "PdfCrafts Werkzeuge „Redact a PDF“ markieren eine Beispiel-Codezeile auf einer frei erfundenen, reinen Textseite in RedactionExample.pdf."
+    },
+    "alt:acrobat:app:pdfcraft.slides[6].caption": {
+      "h": "9ad25372b49f",
+      "t": "Der Clip zeigt die Webversion von PdfCraft. Klicken Sie in PdfCraft vor dem Speichern auf … und dann auf „Apply“. Suchen Sie anschließend in der gespeicherten Kopie nach dem Wort. Verwenden Sie die Funktion nicht auf Seiten mit Fotos. Sie kann das ganze Bild löschen."
+    },
+    "alt:acrobat:app:pdfcraft.slides[6].clip.alt": {
+      "h": "ab08c747d41a",
+      "t": "PdfCrafts Werkzeuge „Redact a PDF“ markieren eine Beispiel-Codezeile auf einer frei erfundenen, reinen Textseite in RedactionExample.pdf."
     }
   }
 }

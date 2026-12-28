@@ -25,6 +25,7 @@ import {
 import { Popover, PopoverContent, PopoverTrigger } from "../ui/popover";
 import { Button, buttonClassName } from "../website-redesign/ds/button";
 import { type App, isLinuxOnly } from "./store-content";
+import { Highlights } from "./store-highlights";
 import { useModCopy } from "./store-mods-copy";
 import { modIcon, type Mod } from "./store-mods-data";
 import { AppIcon } from "./store-tiles";
@@ -49,11 +50,11 @@ const secondary =
 
 function AgentNativeIcon() {
   return (
-    <span className="grid size-[30px] shrink-0 place-items-center rounded-[9px] border border-[var(--c-neutral-700)] bg-[var(--c-neutral-950)] ring-2 ring-[var(--b-bg-page)]">
+    <span className="grid size-[27px] shrink-0 place-items-center rounded-[8px] border border-[var(--c-neutral-700)] bg-[var(--c-neutral-950)] ring-2 ring-[var(--b-bg-page)]">
       <img
         src="/agent-native-icon-dark.svg"
-        width={19}
-        height={11}
+        width={17}
+        height={10}
         alt=""
         loading="lazy"
         decoding="async"
@@ -294,14 +295,13 @@ function SetupSteps({
                 <h3 className={heading}>{t("downloadPage.setupApp", name)}</h3>
               )}
               <DialogDescription className={mod ? "text-base" : explanation}>
-                {mod
-                  ? copy.summary(mod.id)
-                  : t(
-                      publisher
-                        ? "downloadPage.viaSetup"
-                        : "downloadPage.setupIntro",
-                      name,
-                    )}
+                {mod ? (
+                  copy.summary(mod.id)
+                ) : publisher ? (
+                  t("downloadPage.viaSetup", name)
+                ) : (
+                  <Highlights text={t("downloadPage.setupIntro", name)} />
+                )}
               </DialogDescription>
             </div>
           </div>
@@ -575,7 +575,11 @@ export function StoreSetup(props: SetupProps) {
                   {t("downloadPage.getVia")}
                 </strong>
                 <span className={choiceNote}>
-                  {t("downloadPage.customizeApp", { app: choiceApp.name })}
+                  <Highlights
+                    text={t("downloadPage.customizeApp", {
+                      app: choiceApp.name,
+                    })}
+                  />
                 </span>
               </span>
             </button>

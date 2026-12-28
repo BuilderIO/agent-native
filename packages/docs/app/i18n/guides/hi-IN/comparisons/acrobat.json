@@ -124,58 +124,6 @@
       "h": "54ab4605bd67",
       "t": "PdfCraft एक मुफ़्त, ओपन-सोर्स PDF एडिटर है, जो **बिना अकाउंट के आपके डिवाइस पर चलता है**।"
     },
-    "alt:acrobat:app:pdfcraft.slides[0].alt": {
-      "h": "021490284b6d",
-      "t": "PdfCraft के पेज व्यवस्थित करें व्यू में एक काल्पनिक तीन पेज की PDF। पेज दो के नीचे रोटेट बटन पर क्लिक करने से वह चार बार चौथाई चक्कर में घड़ी की दिशा में घूमकर फिर सीधा हो जाता है।"
-    },
-    "alt:acrobat:app:pdfcraft.slides[0].clip.alt": {
-      "h": "021490284b6d",
-      "t": "PdfCraft के पेज व्यवस्थित करें व्यू में एक काल्पनिक तीन पेज की PDF। पेज दो के नीचे रोटेट बटन पर क्लिक करने से वह चार बार चौथाई चक्कर में घड़ी की दिशा में घूमकर फिर सीधा हो जाता है।"
-    },
-    "alt:acrobat:app:pdfcraft.slides[1].alt": {
-      "h": "6454c9a4c2ff",
-      "t": "PdfCraft के पेज व्यवस्थित करें व्यू में एक काल्पनिक दो पेज की PDF। पेज 2 के थंबनेल पर क्लिक करने से वह चुना जाता है और चुने गए पेजों की संख्या 1 से 2 हो जाती है। फिर पेज 1 पर क्लिक करने से वह पेज दोबारा चुना जाता है।"
-    },
-    "alt:acrobat:app:pdfcraft.slides[1].clip.alt": {
-      "h": "6454c9a4c2ff",
-      "t": "PdfCraft के पेज व्यवस्थित करें व्यू में एक काल्पनिक दो पेज की PDF। पेज 2 के थंबनेल पर क्लिक करने से वह चुना जाता है और चुने गए पेजों की संख्या 1 से 2 हो जाती है। फिर पेज 1 पर क्लिक करने से वह पेज दोबारा चुना जाता है।"
-    },
-    "alt:acrobat:app:pdfcraft.slides[2].alt": {
-      "h": "1d6f959a0512",
-      "t": "PdfCraft में NASA की Earth at Night के दो स्प्रेड, बाईं ओर टूल और दाईं ओर बुकमार्क के साथ।"
-    },
-    "alt:acrobat:app:pdfcraft.slides[3].alt": {
-      "h": "c395522c6e13",
-      "t": "PdfCraft के पेज व्यवस्थित करें व्यू में Earth at Night के पेज थंबनेल।"
-    },
-    "alt:acrobat:app:pdfcraft.slides[4].alt": {
-      "h": "899a5ce8a99c",
-      "t": "PdfCraft एडिटिंग मोड में, Mount Etna के बारे में एक पेज पर टेक्स्ट के हर ब्लॉक के चारों ओर बॉक्स।"
-    },
-    "alt:acrobat:app:pdfcraft.slides[5].alt": {
-      "h": "84cd8221d6f4",
-      "t": "PdfCraft में Earth at Night का कवर।"
-    },
-    "alt:acrobat:app:pdfcraft.slides[6].alt": {
-      "h": "6223291c6f26",
-      "t": "PdfCraft के Organize pages व्यू में काल्पनिक FieldGuide.pdf के चार पेज हैं। पेज 2 चुना हुआ है और थंबनेल के नीचे घुमाने और मिटाने के कंट्रोल तैयार हैं।"
-    },
-    "alt:acrobat:app:pdfcraft.slides[6].clip.alt": {
-      "h": "6223291c6f26",
-      "t": "PdfCraft के Organize pages व्यू में काल्पनिक FieldGuide.pdf के चार पेज हैं। पेज 2 चुना हुआ है और थंबनेल के नीचे घुमाने और मिटाने के कंट्रोल तैयार हैं।"
-    },
-    "alt:acrobat:app:pdfcraft.slides[7].alt": {
-      "h": "ab08c747d41a",
-      "t": "PdfCraft के Redact a PDF टूल, काल्पनिक टेक्स्ट-ओनली RedactionExample.pdf पेज पर कोड की एक नमूना लाइन को चिह्नित कर रहे हैं।"
-    },
-    "alt:acrobat:app:pdfcraft.slides[7].caption": {
-      "h": "9ad25372b49f",
-      "t": "क्लिप में PdfCraft का वेब संस्करण दिखाया गया है। PdfCraft में सेव करने से पहले … पर और फिर Apply पर क्लिक करें। सेव की गई कॉपी में वह शब्द खोजें। फ़ोटो वाले पेज पर इसका इस्तेमाल न करें। इससे पूरी तस्वीर मिट सकती है।"
-    },
-    "alt:acrobat:app:pdfcraft.slides[7].clip.alt": {
-      "h": "ab08c747d41a",
-      "t": "PdfCraft के Redact a PDF टूल, काल्पनिक टेक्स्ट-ओनली RedactionExample.pdf पेज पर कोड की एक नमूना लाइन को चिह्नित कर रहे हैं।"
-    },
     "alt:acrobat:app:pdfcraft.rev.intro": {
       "h": "cba597f395d9",
       "t": "अगर आप ज़्यादातर रिपोर्टें जोड़ते हैं या पेजों का क्रम बदलते हैं, तो Mac के लिए PdfCraft के कंट्रोल आपको जाने-पहचाने लगेंगे। Agent-Native वाला वर्शन वेब एडिशन है, जो बिना अकाउंट के आपके कंप्यूटर पर चलता है।"
@@ -771,6 +719,50 @@
     "orig:acrobat:ch[2].fit": {
       "h": "d2ceabf4a34a",
       "t": "Windows पर मुफ़्त PDF टूल सेट के लिए; यह ओपन सोर्स नहीं है"
+    },
+    "alt:acrobat:app:pdfcraft.slides[0].alt": {
+      "h": "6454c9a4c2ff",
+      "t": "PdfCraft के पेज व्यवस्थित करें व्यू में एक काल्पनिक दो पेज की PDF। पेज 2 के थंबनेल पर क्लिक करने से वह चुना जाता है और चुने गए पेजों की संख्या 1 से 2 हो जाती है। फिर पेज 1 पर क्लिक करने से वह पेज दोबारा चुना जाता है।"
+    },
+    "alt:acrobat:app:pdfcraft.slides[0].clip.alt": {
+      "h": "6454c9a4c2ff",
+      "t": "PdfCraft के पेज व्यवस्थित करें व्यू में एक काल्पनिक दो पेज की PDF। पेज 2 के थंबनेल पर क्लिक करने से वह चुना जाता है और चुने गए पेजों की संख्या 1 से 2 हो जाती है। फिर पेज 1 पर क्लिक करने से वह पेज दोबारा चुना जाता है।"
+    },
+    "alt:acrobat:app:pdfcraft.slides[1].alt": {
+      "h": "1d6f959a0512",
+      "t": "PdfCraft में NASA की Earth at Night के दो स्प्रेड, बाईं ओर टूल और दाईं ओर बुकमार्क के साथ।"
+    },
+    "alt:acrobat:app:pdfcraft.slides[2].alt": {
+      "h": "c395522c6e13",
+      "t": "PdfCraft के पेज व्यवस्थित करें व्यू में Earth at Night के पेज थंबनेल।"
+    },
+    "alt:acrobat:app:pdfcraft.slides[3].alt": {
+      "h": "899a5ce8a99c",
+      "t": "PdfCraft एडिटिंग मोड में, Mount Etna के बारे में एक पेज पर टेक्स्ट के हर ब्लॉक के चारों ओर बॉक्स।"
+    },
+    "alt:acrobat:app:pdfcraft.slides[4].alt": {
+      "h": "84cd8221d6f4",
+      "t": "PdfCraft में Earth at Night का कवर।"
+    },
+    "alt:acrobat:app:pdfcraft.slides[5].alt": {
+      "h": "6223291c6f26",
+      "t": "PdfCraft के Organize pages व्यू में काल्पनिक FieldGuide.pdf के चार पेज हैं। पेज 2 चुना हुआ है और थंबनेल के नीचे घुमाने और मिटाने के कंट्रोल तैयार हैं।"
+    },
+    "alt:acrobat:app:pdfcraft.slides[5].clip.alt": {
+      "h": "6223291c6f26",
+      "t": "PdfCraft के Organize pages व्यू में काल्पनिक FieldGuide.pdf के चार पेज हैं। पेज 2 चुना हुआ है और थंबनेल के नीचे घुमाने और मिटाने के कंट्रोल तैयार हैं।"
+    },
+    "alt:acrobat:app:pdfcraft.slides[6].alt": {
+      "h": "ab08c747d41a",
+      "t": "PdfCraft के Redact a PDF टूल, काल्पनिक टेक्स्ट-ओनली RedactionExample.pdf पेज पर कोड की एक नमूना लाइन को चिह्नित कर रहे हैं।"
+    },
+    "alt:acrobat:app:pdfcraft.slides[6].caption": {
+      "h": "9ad25372b49f",
+      "t": "क्लिप में PdfCraft का वेब संस्करण दिखाया गया है। PdfCraft में सेव करने से पहले … पर और फिर Apply पर क्लिक करें। सेव की गई कॉपी में वह शब्द खोजें। फ़ोटो वाले पेज पर इसका इस्तेमाल न करें। इससे पूरी तस्वीर मिट सकती है।"
+    },
+    "alt:acrobat:app:pdfcraft.slides[6].clip.alt": {
+      "h": "ab08c747d41a",
+      "t": "PdfCraft के Redact a PDF टूल, काल्पनिक टेक्स्ट-ओनली RedactionExample.pdf पेज पर कोड की एक नमूना लाइन को चिह्नित कर रहे हैं।"
     }
   }
 }

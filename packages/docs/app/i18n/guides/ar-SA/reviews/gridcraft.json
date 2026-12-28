@@ -829,16 +829,16 @@
       "t": "إصدار GridCraft على الويب مع جدول واسع Region و Jan و Feb و Mar محددًا حيث يعيد Data ثم Unpivot Columns تشكيله في ستة صفوف Region و Month و Sales مرتبة على ورقة Sheet1 (Unpivoted) جديدة، ثم يعيد التراجع الجدول الواسع"
     },
     "rev:gridcraft:story:formulas.clip.alt": {
-      "h": "bf14ce957202",
-      "t": "إصدار GridCraft على الويب على loopback مع قائمة قطع خيالية حيث تحسب كتابة =XLOOKUP(D2,A2:A6,B2:B6) تحت Lookup Monitor arm القيمة 129 مباشرة، ويُظهر إعادة تحديد النتيجة الصيغة بجانب 129، ثم يزيل التراجع الصيغة ويعيد الخلية الفارغة"
+      "h": "aba340a42ebc",
+      "t": "يُظهر GridCraft القيمة 129 كنتيجة XLOOKUP لـ Monitor arm. ويُظهر تحديد الخلية الصيغة."
     },
     "rev:gridcraft:story:macros.clip.alt": {
-      "h": "f85974c9cc92",
-      "t": "إصدار GridCraft على الويب على loopback مع ورقة فارغة حيث يؤدي تسجيل ماكرو باسم Answer42 إلى كتابة 42 في B2، ويعيد الإيقاف والتشغيل في B5 تشغيل 42 مع تنبيه Ran macro Answer42، ثم تعيد ثلاث تراجعات الورقة الفارغة"
+      "h": "9d50263d2315",
+      "t": "يؤدي تشغيل الماكرو إلى إدخال 42 في خلية ثانية."
     },
     "rev:gridcraft:story:pivottables.clip.alt": {
-      "h": "3b0f18d5a0b4",
-      "t": "إصدار GridCraft على الويب على loopback مع جدول Region و Month و Sales خيالي محددًا حيث يُظهر Insert PivotTable وتحديد Region و Month و Sales ونقل Month إلى Column Labels المناطق حسب Feb و Jan و Mar بمجموع 1803، ثم يعيد نقل Month عودة والتراجع الجدول المحدد"
+      "h": "fa5797f32586",
+      "t": "يعرض الجدول المحوري في GridCraft المبيعات حسب المنطقة مع عمود لكل شهر."
     },
     "rev:gridcraft:quickTake": {
       "h": "a512f220bda9",

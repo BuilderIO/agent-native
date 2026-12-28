@@ -533,8 +533,8 @@
       "t": "Le canevas vierge de ComfyUI où déposer une PNG de flux de travail enregistrée restaure quatre nœuds connectés (Load Image, Upscale Image, Sharpen Image et Preview Image) avec leurs réglages et un aperçu vide, puis effacer le flux de travail ramène au canevas vierge"
     },
     "rev:comfyui:story:boxes.clip.alt": {
-      "h": "aa85733958a4",
-      "t": "ComfyUI 0.50.0 frontend 1.62.4 sur CPU en boucle locale avec un flux d’image de jardin synthétique où faire glisser la boîte centrale Upscale Image de 512 à 1024 et la déplacer à droite puis la ramener garde les liens branchés, puis retaper 512 restaure le flux de départ"
+      "h": "5f9785cc6a28",
+      "t": "Déplacer le nœud Upscale Image dans ComfyUI conserve ses connexions intactes."
     },
     "rev:comfyui:story:many-pictures.b[2].img[0].alt": {
       "h": "5931a4b655de",

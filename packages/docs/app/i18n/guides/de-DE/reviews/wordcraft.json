@@ -92,30 +92,6 @@
       "h": "7699e2e2189d",
       "t": "Die Vorlage Open Studio Handbook in WordCraft 0.21.0. Das Anklicken der Überschrift „Why share a studio?“ und die Auswahl von Center align zentriert die Überschrift auf der Seite, dann stellt ein Anklicken von Left align sie am linken Rand wieder her. Ein letzter Klick setzt den Cursor zurück in den Titel."
     },
-    "rev:wordcraft:slides[3].alt": {
-      "h": "557798b1e2b6",
-      "t": "Ein erfundener vierzeiliger Harbor-Checklisten-Vermerk in WordCraft 0.21.0. Das Auswählen der drei Checklisten-Zeilen und Anklicken von Bullets verwandelt sie in eine eingerückte Aufzählungsliste, dann stellt erneutes Anklicken von Bullets die einfachen Zeilen wieder her."
-    },
-    "rev:wordcraft:slides[4].alt": {
-      "h": "b026a4edce8d",
-      "t": "Ein Newsletter in WordCraft mit einem weiten Foto und zwei Textspalten."
-    },
-    "rev:wordcraft:slides[5].alt": {
-      "h": "bc31215f4be5",
-      "t": "Anwenden von Überschriftenformaten auf einen erfundenen Bericht in WordCraft."
-    },
-    "rev:wordcraft:slides[5].clip.alt": {
-      "h": "bc31215f4be5",
-      "t": "Anwenden von Überschriftenformaten auf einen erfundenen Bericht in WordCraft."
-    },
-    "rev:wordcraft:slides[6].alt": {
-      "h": "24acbbe3d2bc",
-      "t": "Verbreitern einer Tabellenspalte in einer erfundenen Reiseroute in WordCraft."
-    },
-    "rev:wordcraft:slides[6].clip.alt": {
-      "h": "24acbbe3d2bc",
-      "t": "Verbreitern einer Tabellenspalte in einer erfundenen Reiseroute in WordCraft."
-    },
     "rev:wordcraft:perf": {
       "h": "bdb5695d0c5e",
       "t": "**LibreOffice Writer öffnete und speicherte lange Dokumente mit Abbildungen am schnellsten. WordCraft ersetzte Text im ganzen Entwurf am schnellsten.** Diese Änderung dauerte in ONLYOFFICE mehr als fünf Minuten, in Word und den beiden anderen Editoren nur wenige Sekunden."
@@ -253,28 +229,28 @@
       "t": "Du kannst Zellen zusammenführen, Zeilen sortieren und Überschriften wiederholen. Nutzer meldeten **verschobene Spaltenbreiten und Schwierigkeiten beim Ändern von Tabellenstilen**.\n\nEin breites Foto kann über zwei Textspalten sitzen. WordCraft führt Textumbruch um Bilder auf, kann ein Word-Diagramm aber nur anzeigen, nicht bearbeiten."
     },
     "rev:wordcraft:story:pictures-and-tables.img[0].alt": {
-      "h": "2fe90dec664f",
-      "t": "Erweitern der Zielspalte in einem Zugfahrplan in WordCraft"
+      "h": "d429b1d7cb0b",
+      "t": "Eine Tabelle mit Reisedaten in WordCraft, darüber geöffnete Tabellenwerkzeuge."
     },
     "rev:wordcraft:story:pictures-and-tables.credit[0]": {
-      "h": "1dc1f8524447",
-      "t": "Zu den offenen Berichten über die Tabellenprobleme gehören "
+      "h": "3d804dca5c21",
+      "t": "Carol M. Highsmith Archive, Library of Congress"
     },
     "rev:wordcraft:story:pictures-and-tables.credit[1]": {
+      "h": "4ca5371c02af",
+      "t": ". Zu den offenen Berichten über die Tabellenprobleme gehören "
+    },
+    "rev:wordcraft:story:pictures-and-tables.credit[2]": {
       "h": "4950bfec9577",
       "t": "Tabellenformatvorlagen"
     },
-    "rev:wordcraft:story:pictures-and-tables.credit[2]": {
+    "rev:wordcraft:story:pictures-and-tables.credit[3]": {
       "h": "6201111b83a0",
       "t": " und "
     },
-    "rev:wordcraft:story:pictures-and-tables.credit[3]": {
+    "rev:wordcraft:story:pictures-and-tables.credit[4]": {
       "h": "0e4b5f08a787",
       "t": "Spaltenbreiten"
-    },
-    "rev:wordcraft:story:pictures-and-tables.credit[4]": {
-      "h": "cdb4ee2aea69",
-      "t": "."
     },
     "rev:wordcraft:story:long-documents.heading": {
       "h": "4208384d1537",
@@ -708,22 +684,6 @@
       "h": "a0e77757db06",
       "t": "Word lässt Sie einen Seitenbereich wählen. Wählen Sie in Agent-Native Print in WordCraft und drucken Sie dann aus Ihrem PDF-Viewer. Für ausgewählte Seiten verwenden Sie den Druckdialog von Chrome. Wir haben Seitenbereiche über Agent-Native nicht verifiziert."
     },
-    "rev:wordcraft:slides[3].clip.alt": {
-      "h": "557798b1e2b6",
-      "t": "Ein erfundener vierzeiliger Harbor-Checklisten-Vermerk in WordCraft 0.21.0. Das Auswählen der drei Checklisten-Zeilen und Anklicken von Bullets verwandelt sie in eine eingerückte Aufzählungsliste, dann stellt erneutes Anklicken von Bullets die einfachen Zeilen wieder her."
-    },
-    "rev:wordcraft:slides[4].credit.text": {
-      "h": "dc1b0c4ed9c6",
-      "t": "NASA, ESA, CSA und STScI"
-    },
-    "rev:wordcraft:slides[7].alt": {
-      "h": "199c9fffb533",
-      "t": "Fettschreiben der Datumszeile in einem erfundenen dreizeiligen Brief in WordCraft."
-    },
-    "rev:wordcraft:slides[7].clip.alt": {
-      "h": "199c9fffb533",
-      "t": "Fettschreiben der Datumszeile in einem erfundenen dreizeiligen Brief in WordCraft."
-    },
     "hl:wordcraft[0].text": {
       "h": "3c068a6a74db",
       "t": "ist bei mir nicht abgestürzt und hat bereits 90% der Funktionen."
@@ -775,6 +735,18 @@
     "rev:wordcraft:v.bad[0]": {
       "h": "92367355e9c2",
       "t": "**Der PDF-Export lieferte in der Version, die Sie hier installieren, keine Datei.** Bei einem kurzen Dokument in WordCrafts Mac-App funktionierte er. Auch für den Vergleich zweier Entwürfe ist die Desktop-App erforderlich."
+    },
+    "rev:wordcraft:slides[3].alt": {
+      "h": "b026a4edce8d",
+      "t": "Ein Newsletter in WordCraft mit einem weiten Foto und zwei Textspalten."
+    },
+    "rev:wordcraft:slides[3].credit.text": {
+      "h": "dc1b0c4ed9c6",
+      "t": "NASA, ESA, CSA und STScI"
+    },
+    "rev:wordcraft:story:pictures-and-tables.credit[5]": {
+      "h": "cdb4ee2aea69",
+      "t": "."
     }
   }
 }

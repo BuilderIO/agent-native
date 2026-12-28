@@ -544,17 +544,13 @@
       "h": "d4b805380569",
       "t": "Der vollständige Zeitlinien-Feed von Memos mit einer Tags-Seitenleiste, bei dem ein Klick auf #garden den Feed auf die einzelne Notiz Balcony garden checklist filtert und ein erneuter Klick auf #garden dann alle Notizen wiederherstellt"
     },
-    "rev:memos:story:find-a-note.clip.alt": {
-      "h": "c9f13d5311af",
-      "t": "Der Memos-Feed zeigt drei fiktive Notizen, bei dem die Eingabe von notebook in der Suche auf die zwei übereinstimmenden Notizen mit hervorgehobenem notebook filtert und das Entfernen des Filters dann alle drei Notizen wiederherstellt"
-    },
     "rev:memos:story:look-after-memos.clip.alt": {
-      "h": "1ed528be868a",
-      "t": "Memos 26.11.3 auf Loopback mit einer fiktiven Weekend-Camping-Packliste-Notiz, bei dem das Öffnen der Notizdetails über ihren Zeitstempel die Aktionen Edit, Write a comment und Share auf diesem eigenen Server zeigt und Home dann zur Zeitleiste zurückkehrt"
+      "h": "0148243b8619",
+      "t": "Das Öffnen einer Notiz in Memos zeigt Optionen zum Bearbeiten, Kommentieren und Teilen."
     },
     "rev:memos:story:capture-and-platforms.clip.alt": {
-      "h": "f607c64f4158",
-      "t": "Memos 26.11.3 auf Loopback mit einer fiktiven Weekend-Camping-Packliste-Notiz, bei dem das Öffnen ihrer Details über den Zeitstempel und das Ausklappen von Share die Optionen Copy Link, Share as image und Manage share links ohne erstellten Link zeigt und Home dann zur Zeitleiste zurückkehrt"
+      "h": "96e9a0f5e94d",
+      "t": "In Memos können Sie eine Notiz als Bild oder Link teilen."
     },
     "rev:memos:quickTake": {
       "h": "4ff22562c05d",

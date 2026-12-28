@@ -421,8 +421,8 @@
       "t": "측정 방식과 모든 실행 결과"
     },
     "rev:hyperframes:story:without-code.clip.alt": {
-      "h": "2917a143a5e2",
-      "t": "Autumn show 제목 카드의 HyperFrames Studio 미리보기에서 제목을 클릭하면 Inspector 설정이 열리고, 텍스트를 Winter show로, 크기를 58px에서 76px로 편집하면 미리보기가 실시간으로 업데이트되며, Autumn show를 58px로 복원하면 제목 선택이 해제됩니다"
+      "h": "1384cf00c551",
+      "t": "HyperFrames Studio에서 미리보기의 제목이 Autumn show에서 Winter show로 바뀌었다가 다시 되돌아가는 모습을 보여줍니다."
     },
     "rev:hyperframes:quickTake": {
       "h": "980453560c8c",

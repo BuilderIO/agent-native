@@ -597,8 +597,8 @@
       "t": "لوحة ذات ثقوب في SolidCraft. يوضح Check bed fit أن القطعة تناسب سرير الطابعة في جميع المواضع الستة. يتم تغيير الخلوص إلى 25 mm، ثم يغلق مربع الحوار."
     },
     "rev:solidcraft:story:revise-a-part.clip.alt": {
-      "h": "f0f907738db2",
-      "t": "تطبيق SolidCraft على الويب يحرر مخطط Holes على Sample Plate ويغير قطر ثقب برغي واحد من 10.10 mm إلى 16.00 mm حتى تُعاد بناء اللوحة ثلاثية الأبعاد، ثم يتراجع عن التغيير إلى الحجم الأصلي"
+      "h": "06c3b995cee5",
+      "t": "يتغير حجم ثقب في مخطط SolidCraft. يتم التراجع عن التعديل قبل إنهاء المخطط."
     },
     "rev:solidcraft:story:inspect-a-section.clip.alt": {
       "h": "c2f9cf3ad4cd",

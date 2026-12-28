@@ -100,50 +100,6 @@
       "h": "9998b5e8c7fc",
       "t": "NASAs Earth at Night geöffnet in PdfCraft, mit einer Werkzeugliste links, Doppelseiten in der Mitte und Lesezeichen rechts"
     },
-    "rev:pdfcraft:slides[1].alt": {
-      "h": "021490284b6d",
-      "t": "PdfCrafts Ansicht Seiten organisieren mit einem erfundenen dreiseitigen PDF. Ein Klick auf den Drehen-Button unter Seite zwei dreht sie im Uhrzeigersinn über vier Vierteldrehungen wieder aufrecht."
-    },
-    "rev:pdfcraft:slides[1].clip.alt": {
-      "h": "021490284b6d",
-      "t": "PdfCrafts Ansicht Seiten organisieren mit einem erfundenen dreiseitigen PDF. Ein Klick auf den Drehen-Button unter Seite zwei dreht sie im Uhrzeigersinn über vier Vierteldrehungen wieder aufrecht."
-    },
-    "rev:pdfcraft:slides[2].alt": {
-      "h": "6454c9a4c2ff",
-      "t": "PdfCrafts Ansicht Seiten organisieren mit einem erfundenen zweiseitigen PDF. Ein Klick auf das Vorschaubild von Seite 2 wählt sie aus und ändert Ausgewählte Seiten von 1 auf 2, dann wählt ein Klick auf Seite 1 wieder diese Seite aus."
-    },
-    "rev:pdfcraft:slides[2].clip.alt": {
-      "h": "6454c9a4c2ff",
-      "t": "PdfCrafts Ansicht Seiten organisieren mit einem erfundenen zweiseitigen PDF. Ein Klick auf das Vorschaubild von Seite 2 wählt sie aus und ändert Ausgewählte Seiten von 1 auf 2, dann wählt ein Klick auf Seite 1 wieder diese Seite aus."
-    },
-    "rev:pdfcraft:slides[3].alt": {
-      "h": "4636059a8485",
-      "t": "PdfCrafts Ansicht Textkorrektur mit einer erfundenen Seite, die nur ein Bild ist. Das Ausführen von OCR liest die Zeile Harbor ferry at nine und zeichnet einen Rahmen um jedes der vier Wörter."
-    },
-    "rev:pdfcraft:slides[4].alt": {
-      "h": "05f1fb7959f0",
-      "t": "Seitenminiaturen in PdfCraft für Mac mit einer ausgewählten Seite über den Ätna."
-    },
-    "rev:pdfcraft:slides[4].credit.text": {
-      "h": "06552eff6885",
-      "t": "NASA"
-    },
-    "rev:pdfcraft:slides[5].alt": {
-      "h": "23884d1c08c4",
-      "t": "Einen Teil einer PDF-Seite in PdfCraft schwärzen."
-    },
-    "rev:pdfcraft:slides[5].clip.alt": {
-      "h": "23884d1c08c4",
-      "t": "Einen Teil einer PDF-Seite in PdfCraft schwärzen."
-    },
-    "rev:pdfcraft:slides[6].alt": {
-      "h": "a813b78ade76",
-      "t": "PdfCraft für Mac mit markiertem Absatz über einem Foto des Ätna."
-    },
-    "rev:pdfcraft:slides[6].credit.text": {
-      "h": "06552eff6885",
-      "t": "NASA"
-    },
     "rev:pdfcraft:perf": {
       "h": "8680d21d4302",
       "t": "**PdfCraft speicherte separate Auszüge und kombinierte Dateien schneller als Acrobat.** Den Unterschied spüren Sie beim Zusammenstellen mehrerer Pakete."
@@ -600,18 +556,6 @@
       "h": "06552eff6885",
       "t": "NASA"
     },
-    "rev:pdfcraft:slides[3].caption": {
-      "h": "0f07397b7d54",
-      "t": "Die Seite ist erfunden."
-    },
-    "rev:pdfcraft:slides[3].clip.alt": {
-      "h": "4636059a8485",
-      "t": "PdfCrafts Ansicht Textkorrektur mit einer erfundenen Seite, die nur ein Bild ist. Das Ausführen von OCR liest die Zeile Harbor ferry at nine und zeichnet einen Rahmen um jedes der vier Wörter."
-    },
-    "rev:pdfcraft:slides[3].clip.caption": {
-      "h": "0f07397b7d54",
-      "t": "Die Seite ist erfunden."
-    },
     "rev:pdfcraft:method[6][0]": {
       "h": "1d3c5e437ff2",
       "t": "Wir probierten PdfCraft 0.23.2 für Mac und Acrobat Pro 26.003.22210 für Mac aus. Wir nutzten das Befehlszeilenwerkzeug von PdfCraft auf einem Mac für Textbearbeitungen, Formulare, Signaturen, Kommentare und das Lesen von Scans, als separate Prüfungen, die nicht Teil der Dateizählung sind. Wir testeten die Schwärzung in beiden Mac-Apps und mit dem Befehlszeilenwerkzeug von PdfCraft. Weitere Funktionen stammen aus der Dokumentation der Hersteller. Probleme auf der öffentlichen Issue-Liste von PdfCraft beeinflussen keine Bewertung.\n\nIn der über Agent-Native Desktop 0.2.2458 installierten Version von PdfCraft markierten wir ein Wort und wählten im Menü … den Befehl „Apply“. Beim Speichern vor dem Klick auf „Apply“ blieb das Wort ohne Warnung im PDF. Nach dem Klick ergab die Suche in der gespeicherten Kopie keine Treffer."
@@ -629,12 +573,8 @@
       "t": "In der Web-Edition von PdfCraft verschiebt das Ziehen der grünen Seite von Seite zwei zu Seite vier die gelbe und die violette Seite nach oben."
     },
     "rev:pdfcraft:story:edit-text.clip.alt": {
-      "h": "98a0d95a1cd5",
-      "t": "PdfCraft Web 0.23.2 auf Loopback mit einem synthetischen einzeiligen PDF mit dem Text The quick invented fox visits the harbor, bei dem Doppelklick und Ziehen über invented und Tippen von curious das Wort an Ort und Stelle ersetzt und ein Undo dann invented wiederherstellt"
-    },
-    "rev:pdfcraft:story:redaction.clip.alt": {
-      "h": "bdc1a389c1be",
-      "t": "PdfCraft Web 0.23.2 auf Loopback mit einem synthetischen Feldbericht-PDF, bei dem das Zeichnen einer Schwärzungsmarkierung über den fiktiven Account-Code PINE-4082 und das Anwenden der Schwärzungen ihn mit einem durchgehenden schwarzen Balken abdeckt und zweifaches Undo dann die Markierung entfernt und die Seite wiederherstellt"
+      "h": "d58d21589023",
+      "t": "In PdfCraft wird ein Wort direkt an Ort und Stelle geändert."
     },
     "forms": {
       "h": "baf2be633c1c",
@@ -647,6 +587,54 @@
     "rev:pdfcraft:v.bad[5]": {
       "h": "b0fa578969d2",
       "t": "**Das Kommandozeilenwerkzeug überschreibt standardmäßig dein Original.** Übergib einen neuen Dateinamen, wenn du die Quell-PDF unberührt lassen willst."
+    },
+    "rev:pdfcraft:slides[1].alt": {
+      "h": "6454c9a4c2ff",
+      "t": "PdfCrafts Ansicht Seiten organisieren mit einem erfundenen zweiseitigen PDF. Ein Klick auf das Vorschaubild von Seite 2 wählt sie aus und ändert Ausgewählte Seiten von 1 auf 2, dann wählt ein Klick auf Seite 1 wieder diese Seite aus."
+    },
+    "rev:pdfcraft:slides[1].clip.alt": {
+      "h": "6454c9a4c2ff",
+      "t": "PdfCrafts Ansicht Seiten organisieren mit einem erfundenen zweiseitigen PDF. Ein Klick auf das Vorschaubild von Seite 2 wählt sie aus und ändert Ausgewählte Seiten von 1 auf 2, dann wählt ein Klick auf Seite 1 wieder diese Seite aus."
+    },
+    "rev:pdfcraft:slides[2].alt": {
+      "h": "4636059a8485",
+      "t": "PdfCrafts Ansicht Textkorrektur mit einer erfundenen Seite, die nur ein Bild ist. Das Ausführen von OCR liest die Zeile Harbor ferry at nine und zeichnet einen Rahmen um jedes der vier Wörter."
+    },
+    "rev:pdfcraft:slides[2].caption": {
+      "h": "0f07397b7d54",
+      "t": "Die Seite ist erfunden."
+    },
+    "rev:pdfcraft:slides[2].clip.alt": {
+      "h": "4636059a8485",
+      "t": "PdfCrafts Ansicht Textkorrektur mit einer erfundenen Seite, die nur ein Bild ist. Das Ausführen von OCR liest die Zeile Harbor ferry at nine und zeichnet einen Rahmen um jedes der vier Wörter."
+    },
+    "rev:pdfcraft:slides[2].clip.caption": {
+      "h": "0f07397b7d54",
+      "t": "Die Seite ist erfunden."
+    },
+    "rev:pdfcraft:slides[3].alt": {
+      "h": "05f1fb7959f0",
+      "t": "Seitenminiaturen in PdfCraft für Mac mit einer ausgewählten Seite über den Ätna."
+    },
+    "rev:pdfcraft:slides[3].credit.text": {
+      "h": "06552eff6885",
+      "t": "NASA"
+    },
+    "rev:pdfcraft:slides[4].alt": {
+      "h": "23884d1c08c4",
+      "t": "Einen Teil einer PDF-Seite in PdfCraft schwärzen."
+    },
+    "rev:pdfcraft:slides[4].clip.alt": {
+      "h": "23884d1c08c4",
+      "t": "Einen Teil einer PDF-Seite in PdfCraft schwärzen."
+    },
+    "rev:pdfcraft:slides[5].alt": {
+      "h": "a813b78ade76",
+      "t": "PdfCraft für Mac mit markiertem Absatz über einem Foto des Ätna."
+    },
+    "rev:pdfcraft:slides[5].credit.text": {
+      "h": "06552eff6885",
+      "t": "NASA"
     }
   }
 }

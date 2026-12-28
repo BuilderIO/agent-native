@@ -2,7 +2,6 @@ import {
   clipSlide,
   wordcraftAlign,
   wordcraftItalic,
-  wordcraftList,
   wordcraftReport,
   wordcraftContract,
   wordcraftPaper,
@@ -113,7 +112,6 @@ export const wordAlternatives: AlternativesGuide = {
         clipSlide(wordcraftReport),
         clipSlide(wordcraftItalic),
         clipSlide(wordcraftAlign),
-        clipSlide(wordcraftList),
         {
           src: "/store-preview/guides/word/contract-wordcraft.webp",
           alt: "A photography contract with tracked changes and comments in WordCraft",

@@ -568,10 +568,6 @@
       "h": "ce34a9f90f87",
       "t": "Excalidraw öffnete ein volles Board fast sofort aus dem Browser wieder. Miro lud es über das Internet in knapp über drei Sekunden. Kleinere Boards können sich viel ähnlicher anfühlen."
     },
-    "rev:excalidraw:story:arrows-stay-attached.clip.alt": {
-      "h": "7b1af0df49ff",
-      "t": "Die Excalidraw-Zeichenfläche mit den Feldern Draft, Review und Publish, bei der das Ziehen des Review-Felds nach unten beide gebundenen Pfeile streckt, sodass sie an ihm haften bleiben, und Undo Review und beide Pfeile dann an ihre Ausgangspositionen zurückbringt"
-    },
     "rev:excalidraw:story:many-drawings.clip.alt": {
       "h": "ef890eae25c7",
       "t": "Die Excalidraw-Webapp mit einem Draft-, Review- und Publish-Diagramm, bei dem sich der Save-to-Dialog mit den Optionen Save to disk, Shareable link und Excalidraw+ öffnet und Escape den Dialog dann zurück zum Diagramm schließt"

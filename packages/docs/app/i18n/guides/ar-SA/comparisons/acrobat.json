@@ -124,54 +124,6 @@
       "h": "54ab4605bd67",
       "t": "PdfCraft محرّر PDF مجاني ومفتوح المصدر **يعمل محليًا دون الحاجة إلى حساب**."
     },
-    "alt:acrobat:app:pdfcraft.slides[0].alt": {
-      "h": "021490284b6d",
-      "t": "عرض تنظيم الصفحات في PdfCraft مع ملف PDF تجريبي من ثلاث صفحات. يؤدي النقر على زر التدوير أسفل الصفحة الثانية إلى تدويرها باتجاه عقارب الساعة أربع مرات بزاوية ربع دورة، حتى تعود إلى وضعها المستقيم."
-    },
-    "alt:acrobat:app:pdfcraft.slides[0].clip.alt": {
-      "h": "021490284b6d",
-      "t": "عرض تنظيم الصفحات في PdfCraft مع ملف PDF تجريبي من ثلاث صفحات. يؤدي النقر على زر التدوير أسفل الصفحة الثانية إلى تدويرها باتجاه عقارب الساعة أربع مرات بزاوية ربع دورة، حتى تعود إلى وضعها المستقيم."
-    },
-    "alt:acrobat:app:pdfcraft.slides[1].alt": {
-      "h": "6454c9a4c2ff",
-      "t": "عرض تنظيم الصفحات في PdfCraft مع ملف PDF تجريبي من صفحتين. يؤدي النقر على الصورة المصغّرة للصفحة 2 إلى تحديدها وتغيير عدد الصفحات المحددة من 1 إلى 2، ثم يؤدي النقر على الصفحة 1 إلى تحديدها مجددًا."
-    },
-    "alt:acrobat:app:pdfcraft.slides[1].clip.alt": {
-      "h": "6454c9a4c2ff",
-      "t": "عرض تنظيم الصفحات في PdfCraft مع ملف PDF تجريبي من صفحتين. يؤدي النقر على الصورة المصغّرة للصفحة 2 إلى تحديدها وتغيير عدد الصفحات المحددة من 1 إلى 2، ثم يؤدي النقر على الصفحة 1 إلى تحديدها مجددًا."
-    },
-    "alt:acrobat:app:pdfcraft.slides[2].alt": {
-      "h": "1d6f959a0512",
-      "t": "صفحتان متقابلتان من كتاب NASA Earth at Night في PdfCraft، مع الأدوات على اليسار والإشارات المرجعية على اليمين."
-    },
-    "alt:acrobat:app:pdfcraft.slides[3].alt": {
-      "h": "c395522c6e13",
-      "t": "صور مصغّرة لصفحات Earth at Night في عرض تنظيم الصفحات في PdfCraft."
-    },
-    "alt:acrobat:app:pdfcraft.slides[4].alt": {
-      "h": "899a5ce8a99c",
-      "t": "PdfCraft في وضع التحرير، مع مربعات حول كل كتلة نصية في صفحة عن جبل إتنا."
-    },
-    "alt:acrobat:app:pdfcraft.slides[5].alt": {
-      "h": "84cd8221d6f4",
-      "t": "غلاف كتاب Earth at Night في PdfCraft."
-    },
-    "alt:acrobat:app:pdfcraft.slides[6].alt": {
-      "h": "6223291c6f26",
-      "t": "أربع صفحات افتراضية من FieldGuide.pdf في عرض Organize pages في PdfCraft، مع تحديد الصفحة 2 وظهور أداتي التدوير والحذف أسفل الصورة المصغرة."
-    },
-    "alt:acrobat:app:pdfcraft.slides[6].clip.alt": {
-      "h": "6223291c6f26",
-      "t": "أربع صفحات افتراضية من FieldGuide.pdf في عرض Organize pages في PdfCraft، مع تحديد الصفحة 2 وظهور أداتي التدوير والحذف أسفل الصورة المصغرة."
-    },
-    "alt:acrobat:app:pdfcraft.slides[7].alt": {
-      "h": "ab08c747d41a",
-      "t": "أدوات Redact a PDF في PdfCraft تحدد سطرًا تجريبيًا من التعليمات البرمجية في صفحة افتراضية نصية فقط باسم RedactionExample.pdf."
-    },
-    "alt:acrobat:app:pdfcraft.slides[7].clip.alt": {
-      "h": "ab08c747d41a",
-      "t": "أدوات Redact a PDF في PdfCraft تحدد سطرًا تجريبيًا من التعليمات البرمجية في صفحة افتراضية نصية فقط باسم RedactionExample.pdf."
-    },
     "alt:acrobat:app:pdfcraft.rev.intro": {
       "h": "cba597f395d9",
       "t": "إذا كان استخدامك الأساسي هو دمج التقارير أو إعادة ترتيب الصفحات، فستجد عناصر التحكم في PdfCraft for Mac مألوفة. إصدار Agent-Native هو إصدار الويب، ويعمل محليًا دون حساب."
@@ -720,10 +672,6 @@
       "h": "5da7f1d1f2f7",
       "t": "النماذج والتوقيع في PdfCraft"
     },
-    "alt:acrobat:app:pdfcraft.slides[7].caption": {
-      "h": "9ad25372b49f",
-      "t": "يعرض المقطع نسخة الويب من PdfCraft. في PdfCraft، انقر على … ثم على Apply قبل الحفظ، وابحث عن الكلمة في النسخة المحفوظة. لا تستخدمه على صفحات تحتوي على صور، فقد يحذف الصورة بأكملها."
-    },
     "alt:acrobat:app:pdfcraft.rev.q[3].text": {
       "h": "b48da6e4ea44",
       "t": "لكن سيكون من الملائم أن تعمل الطباعة بالتدرج الرمادي بشكل جيد"
@@ -771,6 +719,50 @@
     "orig:acrobat:ch[2].fit": {
       "h": "d2ceabf4a34a",
       "t": "لمجموعة مجانية من أدوات PDF على Windows؛ وهو ليس مفتوح المصدر"
+    },
+    "alt:acrobat:app:pdfcraft.slides[0].alt": {
+      "h": "6454c9a4c2ff",
+      "t": "عرض تنظيم الصفحات في PdfCraft مع ملف PDF تجريبي من صفحتين. يؤدي النقر على الصورة المصغّرة للصفحة 2 إلى تحديدها وتغيير عدد الصفحات المحددة من 1 إلى 2، ثم يؤدي النقر على الصفحة 1 إلى تحديدها مجددًا."
+    },
+    "alt:acrobat:app:pdfcraft.slides[0].clip.alt": {
+      "h": "6454c9a4c2ff",
+      "t": "عرض تنظيم الصفحات في PdfCraft مع ملف PDF تجريبي من صفحتين. يؤدي النقر على الصورة المصغّرة للصفحة 2 إلى تحديدها وتغيير عدد الصفحات المحددة من 1 إلى 2، ثم يؤدي النقر على الصفحة 1 إلى تحديدها مجددًا."
+    },
+    "alt:acrobat:app:pdfcraft.slides[1].alt": {
+      "h": "1d6f959a0512",
+      "t": "صفحتان متقابلتان من كتاب NASA Earth at Night في PdfCraft، مع الأدوات على اليسار والإشارات المرجعية على اليمين."
+    },
+    "alt:acrobat:app:pdfcraft.slides[2].alt": {
+      "h": "c395522c6e13",
+      "t": "صور مصغّرة لصفحات Earth at Night في عرض تنظيم الصفحات في PdfCraft."
+    },
+    "alt:acrobat:app:pdfcraft.slides[3].alt": {
+      "h": "899a5ce8a99c",
+      "t": "PdfCraft في وضع التحرير، مع مربعات حول كل كتلة نصية في صفحة عن جبل إتنا."
+    },
+    "alt:acrobat:app:pdfcraft.slides[4].alt": {
+      "h": "84cd8221d6f4",
+      "t": "غلاف كتاب Earth at Night في PdfCraft."
+    },
+    "alt:acrobat:app:pdfcraft.slides[5].alt": {
+      "h": "6223291c6f26",
+      "t": "أربع صفحات افتراضية من FieldGuide.pdf في عرض Organize pages في PdfCraft، مع تحديد الصفحة 2 وظهور أداتي التدوير والحذف أسفل الصورة المصغرة."
+    },
+    "alt:acrobat:app:pdfcraft.slides[5].clip.alt": {
+      "h": "6223291c6f26",
+      "t": "أربع صفحات افتراضية من FieldGuide.pdf في عرض Organize pages في PdfCraft، مع تحديد الصفحة 2 وظهور أداتي التدوير والحذف أسفل الصورة المصغرة."
+    },
+    "alt:acrobat:app:pdfcraft.slides[6].alt": {
+      "h": "ab08c747d41a",
+      "t": "أدوات Redact a PDF في PdfCraft تحدد سطرًا تجريبيًا من التعليمات البرمجية في صفحة افتراضية نصية فقط باسم RedactionExample.pdf."
+    },
+    "alt:acrobat:app:pdfcraft.slides[6].clip.alt": {
+      "h": "ab08c747d41a",
+      "t": "أدوات Redact a PDF في PdfCraft تحدد سطرًا تجريبيًا من التعليمات البرمجية في صفحة افتراضية نصية فقط باسم RedactionExample.pdf."
+    },
+    "alt:acrobat:app:pdfcraft.slides[6].caption": {
+      "h": "9ad25372b49f",
+      "t": "يعرض المقطع نسخة الويب من PdfCraft. في PdfCraft، انقر على … ثم على Apply قبل الحفظ، وابحث عن الكلمة في النسخة المحفوظة. لا تستخدمه على صفحات تحتوي على صور، فقد يحذف الصورة بأكملها."
     }
   }
 }

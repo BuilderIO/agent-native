@@ -500,10 +500,6 @@
       "h": "25c1d8a13c42",
       "t": "أسبوع اصطناعي في Agent-Native Calendar يُظهر الشريط الجانبي مع Scheduling وMeet with وMy calendars، وFind a new time في لوحة الحدث، وإضافة Conflict Preview الاختيارية تقترح 1 PM و2 PM لاجتماع متداخل"
     },
-    "rev:calendar:story:week-planning.clip.alt": {
-      "h": "5e64d4eab2a2",
-      "t": "في Agent-Native Calendar، يُفتح بحث عن «Orchid 30» فوق شبكة الأسبوع. وعند إغلاق البحث يظهر الأسبوع نفسه مرة أخرى."
-    },
     "rev:calendar:quickTake": {
       "h": "a220dc4c2619",
       "t": "استخدم **Agent-Native Calendar** للتخطيط على مكتبك. أبقِ Google Calendar لتنبيهات الهاتف واستيراد الأحداث المتكررة."

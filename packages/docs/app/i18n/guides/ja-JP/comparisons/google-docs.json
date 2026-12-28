@@ -156,26 +156,6 @@
       "h": "7699e2e2189d",
       "t": "WordCraft 0.21.0 の Open Studio Handbook テンプレート。Why share a studio? の見出しをクリックして［中央揃え］を選ぶと見出しがページ中央に揃い、［左揃え］をクリックすると左余白に戻ります。最後のクリックでカーソルがタイトルに戻ります。"
     },
-    "alt:google-docs:app:wordcraft.slides[3].alt": {
-      "h": "557798b1e2b6",
-      "t": "WordCraft 0.21.0 の架空の4行 Harbor チェックリストメモ。チェックリスト3行を選択して［箇条書き］をクリックすると字下げされた箇条書きリストに変わり、再度［箇条書き］をクリックすると通常の行に戻ります。"
-    },
-    "alt:google-docs:app:wordcraft.slides[3].clip.alt": {
-      "h": "557798b1e2b6",
-      "t": "WordCraft 0.21.0 の架空の4行 Harbor チェックリストメモ。チェックリスト3行を選択して［箇条書き］をクリックすると字下げされた箇条書きリストに変わり、再度［箇条書き］をクリックすると通常の行に戻ります。"
-    },
-    "alt:google-docs:app:wordcraft.slides[4].alt": {
-      "h": "c8fdaeeaf7c5",
-      "t": "WordCraft の変更履歴とコメント付きの写真撮影契約書"
-    },
-    "alt:google-docs:app:wordcraft.slides[5].alt": {
-      "h": "a7870ccd7a51",
-      "t": "WordCraft の数式付き研究論文"
-    },
-    "alt:google-docs:app:wordcraft.slides[6].alt": {
-      "h": "564dd1dd5b34",
-      "t": "WordCraft の幅広い星雲写真を持つニュースレター"
-    },
     "alt:google-docs:app:wordcraft.rev.intro": {
       "h": "f35c32a0fd92",
       "t": "WordCraftは、図番号、脚注、参考文献が必要なレポートに向いています。Getを選ぶとWebエディターがインストールされます。Wordファイルは保存できましたが、PDFは書き出せませんでした。"
@@ -1091,6 +1071,18 @@
     "orig:google-docs:ch[0].fit": {
       "h": "dd3f02615382",
       "t": "複数人で共同編集できる、エンドツーエンド暗号化対応のオープンソースドキュメント向け（無料の公開サーバーあり）"
+    },
+    "alt:google-docs:app:wordcraft.slides[3].alt": {
+      "h": "c8fdaeeaf7c5",
+      "t": "WordCraft の変更履歴とコメント付きの写真撮影契約書"
+    },
+    "alt:google-docs:app:wordcraft.slides[4].alt": {
+      "h": "a7870ccd7a51",
+      "t": "WordCraft の数式付き研究論文"
+    },
+    "alt:google-docs:app:wordcraft.slides[5].alt": {
+      "h": "564dd1dd5b34",
+      "t": "WordCraft の幅広い星雲写真を持つニュースレター"
     }
   }
 }

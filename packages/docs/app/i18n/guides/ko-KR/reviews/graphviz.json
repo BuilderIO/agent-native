@@ -556,17 +556,9 @@
       "h": "193ca7001e06",
       "t": "Graphviz Online에서 fdp 엔진으로 네트워크처럼 배치한 항공 노선으로, 왼쪽에는 DOT 텍스트, 오른쪽에는 그래프가 있습니다. 드래그하면 네트워크 전체가 프레임 안에서 이동한 뒤 시작 위치로 돌아갑니다."
     },
-    "rev:graphviz:story:exact.clip.alt": {
-      "h": "bbbcbd78c577",
-      "t": "dot 레이아웃의 가상의 원형 경로 그래프가 있는 Graphviz Online에서 Engine을 neato로 바꾸고 HillStation [pos=\"1,5!\"]을 입력하면 HillStation이 상단 중앙에 고정되고 다른 장소들이 그 주변에 자리 잡으며, 실행 취소하고 dot으로 돌아가면 레이아웃이 복원됩니다"
-    },
     "rev:graphviz:story:flowchart.clip.alt": {
       "h": "05d89f29c88f",
       "t": "가상의 항공편 지연 순서도를 보여주는 Graphviz Online에서 C -> D;를 입력하면 미리보기에서 Announce가 Board에 실시간으로 연결되고, 원래 텍스트로 복원하면 Board가 다시 분리됩니다"
-    },
-    "rev:graphviz:story:share.clip.alt": {
-      "h": "87d36aa625fe",
-      "t": "DOT 편집기 옆에 가상의 원형 경로 지도가 있는 Graphviz Online에서 지도를 팬하고 편집기를 숨기면 지도가 전체 창을 차지하고, 편집기를 다시 표시하면 분할 보기로 복원됩니다"
     },
     "rev:graphviz:story:arrange.clip.alt": {
       "h": "c9546fc67fc1",

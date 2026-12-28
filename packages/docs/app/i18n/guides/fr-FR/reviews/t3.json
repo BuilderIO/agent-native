@@ -1,8 +1,8 @@
 {
   "units": {
     "rev:t3:title": {
-      "h": "4f80f0266eed",
-      "t": "Avis sur T3 Code 2027 : peut-il remplacer Conductor ?"
+      "h": "65477c7c16e9",
+      "t": "Test de T3 Code en 2027: Claude Code et Codex dans une seule application"
     },
     "rev:t3:edition": {
       "h": "0302aa551754",
@@ -13,8 +13,8 @@
       "t": "T3 Code est une boîte de réception gratuite pour les agents de codage, avec des applications mobiles pour suivre leur travail à distance. Agent-Native Desktop, que nous développons, repose sur T3 Code. **Qu’est-ce qui permet au travail de continuer une fois votre ordinateur fermé ?**"
     },
     "rev:t3:choice": {
-      "h": "1bacb52c602f",
-      "t": "Une alternative gratuite et open source à Conductor"
+      "h": "a9b0bfeecd1c",
+      "t": "Claude Code et Codex dans une seule application"
     },
     "rev:t3:reason": {
       "h": "2a7e1fa2f515",

@@ -568,10 +568,6 @@
       "h": "ce34a9f90f87",
       "t": "Excalidraw reabrió un tablero concurrido casi al instante desde el navegador. Miro lo cargó por internet en poco más de tres segundos. Los tableros más pequeños pueden sentirse mucho más parecidos."
     },
-    "rev:excalidraw:story:arrows-stay-attached.clip.alt": {
-      "h": "7b1af0df49ff",
-      "t": "El lienzo de Excalidraw con cuadros Draft, Review y Publish donde arrastrar el cuadro Review hacia abajo estira ambas flechas vinculadas para que sigan unidas a él, y luego Undo devuelve Review y ambas flechas a su sitio"
-    },
     "rev:excalidraw:story:many-drawings.clip.alt": {
       "h": "ef890eae25c7",
       "t": "La aplicación web de Excalidraw con un diagrama Draft, Review y Publish donde se abre el diálogo Save to mostrando las opciones Save to disk, Shareable link y Excalidraw+, y luego Escape cierra el diálogo de vuelta al diagrama"
