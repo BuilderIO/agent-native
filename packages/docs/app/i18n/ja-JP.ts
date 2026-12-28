@@ -4786,6 +4786,7 @@ const jaJP = {
     openingCount: "{{total}} ファイル中 {{passed}} 件 · 開く操作のみ",
     otherFilesCount: "別のファイル {{total}} 件中 {{passed}} 件 · 開く操作のみ",
     fileCount: "{{total}} ファイル中 {{passed}} 件",
+    dueDateCount: "{{total}} 件中 {{passed}} 件のタスクで正しい期限を維持",
     folderCopyCount:
       "フォルダのコピー {{total}} 件中 {{passed}} 件が Finder のコピーと一致",
     saveProjectCount:

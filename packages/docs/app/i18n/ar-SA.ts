@@ -4731,6 +4731,8 @@ const arSA = {
     openingCount: "{{passed}} من {{total}} ملفًا · الفتح فقط",
     otherFilesCount: "{{passed}} من {{total}} ملفًا مختلفًا · الفتح فقط",
     fileCount: "{{passed}} من {{total}} ملفًا",
+    dueDateCount:
+      "احتفظت {{passed}} من أصل {{total}} مهمة بتاريخ الاستحقاق الصحيح",
     folderCopyCount:
       "تطابقت {{passed}} من {{total}} نسخ للمجلدات مع نسخ Finder",
     saveProjectCount: "{{passed}} من {{total}} مشاريع، دقة الحفظ فقط",

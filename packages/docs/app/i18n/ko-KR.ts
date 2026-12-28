@@ -4746,6 +4746,7 @@ const koKR = {
     openingCount: "파일 {{total}}개 중 {{passed}}개 · 열기만 테스트",
     otherFilesCount: "다른 파일 {{total}}개 중 {{passed}}개 · 열기만 테스트",
     fileCount: "파일 {{total}}개 중 {{passed}}개",
+    dueDateCount: "작업 {{total}}개 중 {{passed}}개의 마감일이 정확하게 유지됨",
     folderCopyCount:
       "폴더 복사본 {{total}}개 중 {{passed}}개가 Finder의 복사본과 일치",
     saveProjectCount:

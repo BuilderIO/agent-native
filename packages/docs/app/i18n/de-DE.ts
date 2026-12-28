@@ -4860,6 +4860,8 @@ const deDE = {
     openingCount: "{{passed}} von {{total}} Dateien · Nur Öffnen",
     otherFilesCount: "{{passed}} von {{total}} anderen Dateien · Nur Öffnen",
     fileCount: "{{passed}} von {{total}} Dateien",
+    dueDateCount:
+      "{{passed}} von {{total}} Aufgaben behielten das richtige Fälligkeitsdatum",
     folderCopyCount:
       "{{passed}} von {{total}} Ordnerkopien stimmten mit denen von Finder überein",
     saveProjectCount: "{{passed}} von {{total}} Projekten, nur Speichertreue",
