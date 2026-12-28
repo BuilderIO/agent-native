@@ -759,6 +759,10 @@
     "hl:wordcraft[2].source": {
       "h": "3b4cf2f27654",
       "t": "Reseñas de la tienda de aplicaciones de Linux, 2026"
+    },
+    "rev:wordcraft:story:reviewing.clip.alt": {
+      "h": "c59ef350ee6b",
+      "t": "El editor web de WordCraft en la pestaña Review acepta ediciones con control de cambios en un contrato de alquiler de estudio ficticio para que la tarifa indique $850 por mes mientras permanecen las marcas y el comentario de otro revisor, y luego deshace hasta volver a los cambios registrados originales"
     }
   }
 }
