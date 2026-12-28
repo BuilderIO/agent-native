@@ -365,8 +365,8 @@
       "t": "drawDB 绘制数据库图表比 Lucidchart 好吗？"
     },
     "rev:drawdb:qa[5][1]": {
-      "h": "aad7ec8dae40",
-      "t": "**如果您从 SQL 或 DBML 开始，选 drawDB。**Lucidchart 还支持流程图和组织结构图。如果要把数据库图表从 Lucidchart 转过来，请保留图片作为参考。Lucid 的帮助页面表示，其 SQL 导出不会包含表之间的连接。"
+      "h": "3580208c30b0",
+      "t": "**如果您从 SQL 或 DBML 开始，选 drawDB。**Lucidchart 还支持流程图和组织结构图。如果要把数据库图表从 Lucidchart 转过来，请保留图片作为参考。Lucid 的帮助页面表示，其 SQL 导出不会包含表之间的连接。我们的免费账户也没有给出任何 drawDB 能用的 SQL 文件。"
     },
     "rev:drawdb:qa[5][2]": {
       "h": "2f97d16b1e01",

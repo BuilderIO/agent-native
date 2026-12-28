@@ -365,8 +365,8 @@
       "t": "drawDB 畫資料庫圖表比 Lucidchart 好嗎？"
     },
     "rev:drawdb:qa[5][1]": {
-      "h": "aad7ec8dae40",
-      "t": "**如果您從 SQL 或 DBML 開始，請選 drawDB。**Lucidchart 也支援流程圖和組織架構圖。如果您要把 Lucidchart 的資料庫圖表移過來，請保留圖片以供參考。Lucid 的說明頁指出，匯出的 SQL 不包含資料表之間的連線。"
+      "h": "3580208c30b0",
+      "t": "**如果您從 SQL 或 DBML 開始，請選 drawDB。**Lucidchart 也支援流程圖和組織架構圖。如果您要把 Lucidchart 的資料庫圖表移過來，請保留圖片以供參考。Lucid 的說明頁指出，匯出的 SQL 不包含資料表之間的連線。我們的免費帳戶也沒有給出任何 drawDB 能用的 SQL 檔案。"
     },
     "rev:drawdb:qa[5][2]": {
       "h": "2f97d16b1e01",

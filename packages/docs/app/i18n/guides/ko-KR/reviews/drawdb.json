@@ -365,8 +365,8 @@
       "t": "데이터베이스 다이어그램에는 drawDB가 Lucidchart보다 나은가요?"
     },
     "rev:drawdb:qa[5][1]": {
-      "h": "aad7ec8dae40",
-      "t": "**SQL이나 DBML로 시작한다면 drawDB를 선택하세요.** Lucidchart는 순서도와 조직도도 지원합니다. Lucidchart에서 데이터베이스 다이어그램을 옮긴다면 참고용으로 그림을 보관하세요. Lucid 도움말에 따르면 SQL 내보내기에는 테이블 간 연결이 포함되지 않습니다."
+      "h": "3580208c30b0",
+      "t": "**SQL이나 DBML로 시작한다면 drawDB를 선택하세요.** Lucidchart는 순서도와 조직도도 지원합니다. Lucidchart에서 데이터베이스 다이어그램을 옮긴다면 참고용으로 그림을 보관하세요. Lucid 도움말에 따르면 SQL 내보내기에는 테이블 간 연결이 포함되지 않습니다. 무료 계정에서는 drawDB가 쓸 수 있는 SQL 파일도 얻지 못했습니다."
     },
     "rev:drawdb:qa[5][2]": {
       "h": "2f97d16b1e01",

@@ -81,8 +81,8 @@
       "t": "Posso enviar um arquivo do Visio de volta para um colega?"
     },
     "alt:lucidchart:orig.rev.qa[0].a": {
-      "h": "76c2762c913f",
-      "t": "A Lucid oferece importação do Visio em todos os planos. Para exportar um arquivo do Visio, você precisa de um plano pago."
+      "h": "53a165fe9542",
+      "t": "A Lucid oferece importação do Visio em todos os planos. Para exportar um arquivo do Visio, você precisa de um plano pago. Mesmo assim, nossa nova conta gratuita conseguiu baixar arquivos do Visio em dezembro de 2026."
     },
     "alt:lucidchart:orig.rev.qa[0].sources[0]": {
       "h": "4f272d4cec59",
@@ -445,8 +445,8 @@
       "t": "Posso trazer um diagrama de banco de dados do Lucidchart para o drawDB?"
     },
     "alt:lucidchart:app:drawdb.rev.qa[2].a": {
-      "h": "31c27e6fff46",
-      "t": "**Mantenha seu diagrama para reconectar as tabelas.** O Lucid diz que sua exportação SQL omite relacionamentos.\n\no drawDB abriu metade das dez amostras SQL públicas que tentamos. As demais tiveram erros de sintaxe, e nenhuma veio do Lucidchart."
+      "h": "2c955e03cc79",
+      "t": "Não no nosso teste. Nossa conta gratuita do Lucidchart não gerou nenhum arquivo SQL que o drawDB pudesse usar, e o drawDB recusou a exportação JSON. A Lucid diz que a exportação SQL omite os relacionamentos, então guarde uma cópia do diagrama para religar as tabelas.\n\nO drawDB abriu metade das dez amostras SQL públicas que tentamos. As demais tiveram erros de sintaxe, e nenhuma veio do Lucidchart."
     },
     "alt:lucidchart:app:drawdb.rev.qa[2].sources[0]": {
       "h": "d25c56f5460d",
@@ -549,8 +549,8 @@
       "t": "Os criadores do draw.io recomendam copiar e colar o diagrama com atalhos de teclado."
     },
     "alt:lucidchart:compat.table.caption": {
-      "h": "21cea17b5c3a",
-      "t": "O que dizemos sobre os recursos do Lucidchart vem da documentação do Lucid. As notas de abertura usam arquivos Mermaid publicados para o Excalidraw e o Mermaid Live Editor, e arquivos SQL de exemplo para o drawDB. Nenhum veio do Lucidchart. Apenas as dez exportações VSDX publicadas do Lucidchart contam para a nota do draw.io. Os arquivos VDX mais antigos são separados. Não usamos a conversão por MCP do Lucid."
+      "h": "42545f057e48",
+      "t": "O que dizemos sobre os recursos do Lucidchart vem da documentação do Lucid. As notas de abertura usam arquivos Mermaid publicados para o Excalidraw e o Mermaid Live Editor, e arquivos SQL de exemplo para o drawDB. Nenhum veio do Lucidchart. Também testamos exportações dos nossos dois pequenos diagramas. Apenas as dez exportações VSDX publicadas do Lucidchart contam para a nota do draw.io. Os arquivos VDX mais antigos são separados. Não usamos a conversão por MCP do Lucid."
     },
     "alt:lucidchart:compat.table.col[0]": {
       "h": "826fe93f12fe",
@@ -565,40 +565,40 @@
       "t": "O que esperar"
     },
     "alt:lucidchart:compat.table.row[0].c[0]": {
-      "h": "34e371ba3581",
-      "t": "Abre texto Mermaid; rota do Lucid não testada"
+      "h": "54dd328a63af",
+      "t": "Arquivos do Lucidchart: só imagens"
     },
     "alt:lucidchart:compat.table.row[0].c[1]": {
       "h": "6584f6fe9571",
       "t": "Não grava SQL"
     },
     "alt:lucidchart:compat.table.row[0].c[2]": {
-      "h": "19630a29d7dc",
-      "t": "O Excalidraw transformou todos os dez fluxogramas Mermaid públicos em **formas editáveis**. O servidor MCP do Lucid pode converter um diagrama para texto Mermaid, mas nenhum dos nossos arquivos veio por esse caminho."
+      "h": "d4bc113fdf3d",
+      "t": "Testamos exportações dos nossos próprios diagramas pequenos do Lucidchart. **SVG e PNG abriram só como imagens**, sem nada editável, e o Excalidraw recusou os arquivos VSDX e JSON. Separadamente, 10 fluxogramas .mmd publicados, nenhum do Lucidchart, abriram como formas editáveis. Não testamos o caminho MCP da Lucid até o Mermaid."
     },
     "alt:lucidchart:compat.table.row[1].c[0]": {
-      "h": "34e371ba3581",
-      "t": "Abre texto Mermaid; rota do Lucid não testada"
+      "h": "599ad38183ea",
+      "t": "Nenhum arquivo do Lucidchart para abrir"
     },
     "alt:lucidchart:compat.table.row[1].c[1]": {
       "h": "bf6ce4e3bdf8",
       "t": "Desenha tabelas, não grava SQL"
     },
     "alt:lucidchart:compat.table.row[1].c[2]": {
-      "h": "8ccd42fcd48e",
-      "t": "O mesmo texto Mermaid abre aqui com Open MMD file. Os 10 fluxogramas .mmd publicados que testamos foram renderizados. Você altera o diagrama editando o texto e não pode arrastar as formas. Não usamos a rota MCP da Lucid, então nenhum arquivo criado no Lucidchart foi testado."
+      "h": "b1356deed1bc",
+      "t": "Nossa conta gratuita do Lucidchart **não oferecia exportar para Mermaid nem outro texto de diagrama**, então não havia o que abrir aqui. Separadamente, todos os 10 fluxogramas .mmd publicados que testamos foram exibidos; nenhum veio do Lucidchart. Você muda o diagrama editando o texto e não pode arrastar as formas. Não testamos o caminho MCP da Lucid."
     },
     "alt:lucidchart:compat.table.row[2].c[0]": {
-      "h": "2c9804abf58c",
-      "t": "Abre parte do SQL; rota do Lucid não testada"
+      "h": "5ae1112cc14c",
+      "t": "Sem arquivo utilizável do Lucidchart"
     },
     "alt:lucidchart:compat.table.row[2].c[1]": {
       "h": "bab5637b388c",
       "t": "Lê arquivos SQL"
     },
     "alt:lucidchart:compat.table.row[2].c[2]": {
-      "h": "9bb1fcd09fc6",
-      "t": "O Lucid diz que sua **exportação SQL omite relacionamentos**, então você precisará reconectar as tabelas. Apenas metade das dez amostras SQL públicas abriu no drawDB. As outras tiveram erros de sintaxe, muitas vezes além do CREATE TABLE. Uma visão do PostgreSQL desapareceu. Nenhum desses arquivos veio do Lucidchart, e verificamos apenas a abertura."
+      "h": "b052628e1c64",
+      "t": "Nossa conta gratuita do Lucidchart **não gerou nenhum arquivo SQL que o drawDB pudesse usar**. Desenhamos as tabelas como retângulos simples. O drawDB também recusou a exportação JSON do Lucidchart. Apenas metade das dez amostras SQL públicas abriu no drawDB. As outras tiveram erros de sintaxe, muitas vezes além do CREATE TABLE. Uma visão do PostgreSQL desapareceu. Nenhum desses arquivos veio do Lucidchart, e verificamos apenas a abertura."
     },
     "alt:lucidchart:compat.table.row[3].c[0]": {
       "h": "b92c45a7f145",
@@ -609,8 +609,8 @@
       "t": "O editor web importa SQL mas não pode exportá-lo"
     },
     "alt:lucidchart:compat.table.row[3].c[2]": {
-      "h": "69ac27b8f3ec",
-      "t": "Todos os 10 arquivos VSDX abriram, mas o draw.io mudou apóstrofos retos para marcas de prime em dois deles. **Todos os dez arquivos VDX mais antigos foram rejeitados.** Não tentamos copiar e colar, importar JSON ou mover SQL do Lucidchart para o draw.io."
+      "h": "7e8b761b5b43",
+      "t": "Todos os 10 arquivos VSDX abriram, mas o draw.io mudou apóstrofos retos para marcas de prime em dois deles. **Todos os dez arquivos VDX mais antigos foram rejeitados.** Nossos dois diagramas pequenos, exportados como VSDX, também **abriram como formas editáveis**, e os conectores continuaram ligados quando movemos uma forma. Não tentamos copiar e colar, importar JSON ou mover SQL do Lucidchart para o draw.io."
     },
     "orig:lucidchart:plans": {
       "h": "6983b5378e41",
@@ -741,8 +741,8 @@
       "t": "O SQL do Lucidchart deixa de fora os links entre tabelas. O código de exportação PostgreSQL do drawDB escreve chaves estrangeiras para links entre tabelas. O editor web padrão do draw.io importa SQL mas não tem opção para exportar um diagrama como SQL."
     },
     "cmp:lucidchart:row:visio.note": {
-      "h": "6b470ed1578d",
-      "t": "A versão gratuita do Lucidchart pode abrir um arquivo Visio. Para editá-lo ou salvar um arquivo, é preciso ter um plano pago. No draw.io, escolha VSDX. Todos os 10 arquivos VSDX abriram no nosso teste, e todos os 10 arquivos VDX mais antigos foram rejeitados."
+      "h": "58f13c23933d",
+      "t": "A versão gratuita do Lucidchart pode abrir um arquivo Visio. Para editá-lo ou salvar um arquivo, é preciso ter um plano pago. Mesmo assim, nossa nova conta gratuita conseguiu baixar arquivos do Visio em dezembro de 2026. No draw.io, escolha VSDX. Todos os 10 arquivos VSDX abriram no nosso teste, e todos os 10 arquivos VDX mais antigos foram rejeitados."
     },
     "cmp:lucidchart:row:ai.note": {
       "h": "a7e8501108ea",
@@ -913,8 +913,8 @@
       "t": "Posso abrir meus arquivos do Lucidchart em um aplicativo gratuito?"
     },
     "cmp:lucidchart:qa[2][1]": {
-      "h": "6b64e05a4eb9",
-      "t": "**O draw.io pode importar JSON do Lucidchart, mas conseguir esse arquivo pode ser difícil.** Os criadores recomendam copiar e colar o diagrama com atalhos de teclado. A Lucid afirma que um assistente de IA conectado ao Lucidchart pode transformar um diagrama em texto Mermaid, que você poderia colar no Mermaid Live Editor ou no Excalidraw. Não testamos copiar para o draw.io nem converter diagramas para Mermaid. Caso contrário, salve os diagramas prontos como PDF ou SVG e redesenhe os que você ainda altera. O Lucidchart exporta SQL sem relacionamentos e o drawDB lê SQL, mas não verificamos a transferência."
+      "h": "5ca603ebbe35",
+      "t": "**O draw.io pode importar JSON do Lucidchart, mas conseguir esse arquivo pode ser difícil.** Os criadores recomendam copiar e colar o diagrama com atalhos de teclado. A Lucid afirma que um assistente de IA conectado ao Lucidchart pode transformar um diagrama em texto Mermaid, que você poderia colar no Mermaid Live Editor ou no Excalidraw. Não testamos copiar para o draw.io nem converter diagramas para Mermaid. Nossos dois diagramas pequenos exportados como VSDX abriram no draw.io como formas editáveis. Caso contrário, salve os diagramas prontos como PDF ou SVG e redesenhe os que você ainda altera. A Lucid diz que a exportação SQL omite os relacionamentos, e nossa conta gratuita não gerou nenhum arquivo SQL que o drawDB pudesse usar."
     },
     "cmp:lucidchart:qa[2][2]": {
       "h": "22a19c726843",
