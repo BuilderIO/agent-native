@@ -415,6 +415,10 @@
     "orig:illustrator:win.alt": {
       "h": "e9645ce91f5f",
       "t": "Adobe Illustrator con un velero seleccionado en un póster de un lago de montaña y el panel de capas abierto"
+    },
+    "rev:svgedit:story:ungroup-and-curves.clip.alt": {
+      "h": "ebbd67f1101c",
+      "t": "Una insignia ficticia de fogata de Trail Camp en SVG-Edit 7.5.0. Al hacer clic derecho se desagrupan las formas, al arrastrar el nodo de curva superior de la llama exterior cambia su forma, y al devolverlo a su sitio y volver a agrupar se restaura el estado inicial."
     }
   }
 }

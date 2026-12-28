@@ -415,6 +415,10 @@
     "orig:illustrator:win.alt": {
       "h": "e9645ce91f5f",
       "t": "Adobe Illustrator avec un voilier sélectionné sur une affiche d’un lac de montagne et le panneau Calques ouvert"
+    },
+    "rev:svgedit:story:ungroup-and-curves.clip.alt": {
+      "h": "ebbd67f1101c",
+      "t": "Un badge fictif de feu de camp Trail Camp dans SVG-Edit 7.5.0. Un clic droit dissocie les formes, faire glisser le nœud de courbe supérieur de la flamme extérieure modifie la flamme, puis le ramener et regrouper rétablit l’état de départ."
     }
   }
 }
