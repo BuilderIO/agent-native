@@ -58,7 +58,7 @@ export const pdfcraft: AppGuide = {
       "If you black out a client’s name in a PDF, **can someone still find it in the file**?",
     good: [
       "**Find a page by its thumbnail.** You can spot an upside-down scan or a duplicate in a long document without opening each page.",
-      "**Fill in ordinary forms.** Three forms kept their answers in another reader after a command-line save, though we haven’t checked them in Acrobat.",
+      "**Fill in ordinary forms.** We typed a name, address, date and signature into a permit in the web app.",
       "**Work offline without an account.** The desktop app runs on Mac, Windows and Linux, and its makers say it collects no usage data.",
       "**The web editor saves a copy.** Look in Downloads for the edited PDF. Your original stays where you left it.",
     ],
@@ -123,7 +123,7 @@ export const pdfcraft: AppGuide = {
       "Get installs the web edition. We checked Save with PdfCraft 0.23.2 in Agent-Native Desktop 0.2.2099 and compared the interface in the Mac apps.",
     ],
     [
-      "Our 23 PDFs included three originals and 20 made from published presentations. Separately, we split a book into ten files and filled in three forms from the command line on Mac. We checked the answers in MuPDF, not Acrobat.",
+      "Our 23 PDFs included three originals and 20 made from published presentations. Separately, we split a book into ten files and filled in three forms from the command line on Mac. We read six fields per form in MuPDF. Our check accepted a match on the first character alone, so it couldn’t confirm every answer in full. We didn’t check the answers in Acrobat.",
     ],
     [
       "On December 23, 2026, we tried text editing, Word export and form filling in Acrobat Pro 26.003.22210, and all three worked. Our first attempt to create a digital ID stopped at the password step.",
@@ -190,7 +190,7 @@ export const pdfcraft: AppGuide = {
       kind: "images",
       id: "forms",
       heading: "Can PdfCraft fill in and sign a form?",
-      body: "**Ordinary form answers stayed visible in another reader, though we haven’t checked them in Acrobat.** PdfCraft warns that some older government forms have limited support.\n\nYou can type a signature and date, as shown here. You can’t add a trusted timestamp to prove when you signed.",
+      body: "**Reopen the saved copy and check each answer before you send it.** We checked three forms in another reader, but we didn’t verify every character. PdfCraft warns that some older government forms have limited support.\n\nYou can type a signature and date, as shown here. You can’t add a trusted timestamp to prove when you signed.",
       images: [
         {
           label: "PdfCraft",
@@ -306,7 +306,7 @@ export const pdfcraft: AppGuide = {
   ],
   notes: {
     "fill-forms":
-      "Answers stayed in PdfCraft’s saved copies of three ordinary forms. It only partly supports an older form type some governments use. In Acrobat Pro, the text, checkbox and list selection in one form stayed editable after saving and reopening.",
+      "We found text in the fields we checked on three saved forms. We didn’t verify every character. It only partly supports an older form type some governments use. In Acrobat Pro, the text, checkbox and list selection in one form stayed editable after saving and reopening.",
     "edit-text":
       "Replacing a word shifted bullets and indents on one page, and a signed file could not be edited at all. Its makers warn that text editing is limited. In Acrobat Pro, a one-word change kept the same line breaks after reopening. Columns, tables and scans were not tried.",
     "review-comments":

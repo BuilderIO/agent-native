@@ -139,7 +139,7 @@ export const acrobatAlternatives: AlternativesGuide = {
           "**Long documents are easy to navigate.** Combining two PDFs gives each its own bookmark while keeping its inner bookmarks underneath.",
           "**You can work offline.** PdfCraft runs locally without an upload or an account.",
           "**The version Get installs saves a copy in Downloads.** It kept our page deletion even in a PDF it had repaired, leaving the original alone.",
-          "**You can fill in ordinary forms.** Saved answers appeared in another PDF reader, though we didn’t check them in Acrobat.",
+          "**You can fill in ordinary forms.** We filled out a permit in the web app. Reopen your saved copy to check the answers before you send it.",
         ],
         bad: [
           "**Don’t rely on it to redact private details.** Blacking out a label can erase the entire photo behind it, and the word still survived in hidden picture descriptions even after cleanup.",
@@ -207,7 +207,7 @@ export const acrobatAlternatives: AlternativesGuide = {
           },
           {
             q: "Will a form I fill in with PdfCraft open for the other person?",
-            a: "Our saved answers showed up in MuPDF, another PDF reader, **but we didn’t check them in Acrobat**.",
+            a: "MuPDF found text in the fields we checked on three saved forms. **We didn’t verify every character or check the answers in Acrobat.**",
             sources: [
               [
                 "PdfCraft on what’s missing",
