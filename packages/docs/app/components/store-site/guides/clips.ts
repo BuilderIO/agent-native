@@ -1457,6 +1457,15 @@ export const photocraftBrushStrokes: StudyClip = {
   alt: "PhotoCraft web editor on a blank white canvas with the Brush tool selected where dragging across the canvas paints a smooth black S-curve and updates the histogram, then undoing clears the canvas back to blank",
 };
 
+export const photocraftCutouts: StudyClip = {
+  src: "/store-preview/guides/photocraft/photocraft-cutouts.mp4?v=1b46604337",
+  poster:
+    "/store-preview/guides/photocraft/photocraft-cutouts.webp?v=38675cbaa1",
+  width: 1280,
+  height: 800,
+  alt: "PhotoCraft web editor on loopback with a synthetic black rectangle shape where dragging an Object Selection box and adding a layer mask hides everything outside the cutout on checkerboard transparency, then undoing restores the rectangle on white",
+};
+
 export const deckcraftEditClip: StudyClip = {
   src: "/store-preview/guides/powerpoint/edit-deckcraft-clip.mp4?v=7e68c3f041",
   poster:
