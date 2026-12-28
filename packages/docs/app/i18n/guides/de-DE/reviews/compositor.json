@@ -57,8 +57,8 @@
       "t": "Compositor eignet sich für alle, die einen neueren Mac haben, ein einfaches Bildbearbeitungsprogramm suchen und ihre fertigen Bilder meist teilen. Wenn Sie PSD-Dateien mit Ebenen austauschen, bleiben Sie bei Photoshop."
     },
     "rev:compositor:v.intro": {
-      "h": "5afb05a95703",
-      "t": "Eine Überschrift, die du in **Compositor** noch bearbeiten kannst, kann zu Pixeln werden, wenn du das Plakat an Photoshop sendest."
+      "h": "b5ee04383d2a",
+      "t": "**Compositor** eignet sich gut für schnelle Fotobearbeitungen auf einem Mac mit Apple Silicon. Bleibe bei Photoshop, wenn ein Kunde den Text in deiner PSD bearbeiten muss."
     },
     "rev:compositor:v.good[0]": {
       "h": "62e667f35c5d",
@@ -87,18 +87,6 @@
     "rev:compositor:win.alt": {
       "h": "1c11885b5099",
       "t": "Ein Foto eines Bergsees in Compositor, mit sichtbarer Werkzeugleiste und Ebenenbedienfeld"
-    },
-    "rev:compositor:slides[0].alt": {
-      "h": "19bc19607a9e",
-      "t": "In Compositor importiertes Riviera-Reiseposter mit fünf separaten Ebenen"
-    },
-    "rev:compositor:slides[0].caption": {
-      "h": "28c782d58d63",
-      "t": "Alle fünf Ebenen bleiben getrennt."
-    },
-    "rev:compositor:slides[1].alt": {
-      "h": "ec5903d2b3a0",
-      "t": "Compositor mit der Sonne, die hinter der Riviera-Küste nach links verschoben wurde"
     },
     "rev:compositor:perf": {
       "h": "83e45d2b5490",
@@ -696,9 +684,9 @@
       "h": "131851b927e3",
       "t": "Compositor 1.9.5 für Mac mit einem synthetischen Layer-Poster aus Meer- und Sandverlauf, Sonnenscheibe und WORKSHOP-Schlagzeilen-Textlayern, bei dem ein Doppelklick auf die Schlagzeile und Tippen von ATELIER das Wort auf der Zeichenfläche ändert, während der Layer-Name WORKSHOP bleibt, und Undo dann WORKSHOP wiederherstellt"
     },
-    "rev:compositor:quickTake": {
-      "h": "99034c589d6d",
-      "t": "Wähle **Compositor** für eigene Grafiken auf Apple Silicon. Behalte Photoshop für Kunden, die editierbare PSDs erwarten."
+    "rev:compositor:slides[0].alt": {
+      "h": "f525db79a677",
+      "t": "Das Riviera-Poster öffnet sich in Compositor mit fünf separaten Ebenen."
     }
   }
 }

@@ -599,10 +599,6 @@
     "rev:squoosh:story:formats-and-limits.clip.alt": {
       "h": "ef26d0b3880a",
       "t": "Squoosh एक फ़ोटो को 200 kB की सीमा के तहत 191 kB में फ़िट करता है।"
-    },
-    "rev:squoosh:quickTake": {
-      "h": "60506a41c3f6",
-      "t": "हाथ से ठीक करने लायक एक ही तस्वीर के लिए **Squoosh** इस्तेमाल करें। पूरे फ़ोल्डर के लिए TinyPNG आसान है।"
     }
   }
 }

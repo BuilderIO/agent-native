@@ -183,6 +183,7 @@ export function AppDetail({ app }: { app: App }) {
               {canOpenInDesktop && isListed(app.id) && (
                 <div className="max-w-full sm:ms-auto">
                   <StoreActions
+                    guide
                     type="app"
                     id={app.id}
                     align="end"

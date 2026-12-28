@@ -423,10 +423,6 @@
     "rev:mail:story:keyboard-triage.clip.alt": {
       "h": "40b6883c2cf5",
       "t": "Caixa de entrada do Agent-Native Mail em uma conta fictícia onde pressionar j desce pela caixa de entrada pelo teclado, pressionar h abre o menu Remind me com a próxima semana destacada e pressionar Escape fecha o menu de volta à caixa de entrada"
-    },
-    "rev:mail:quickTake": {
-      "h": "d49155e367fa",
-      "t": "Experimente o **Agent-Native Mail** para atalhos de teclado entre caixas de entrada. Este alfa precisa de conexão com a internet."
     }
   }
 }

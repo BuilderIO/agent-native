@@ -607,6 +607,22 @@
     "orig:apple-notes:ch[2].fit": {
       "h": "c2249043c094",
       "t": "para notas rápidas gratuitas e listas compartilhadas; não é de código aberto"
+    },
+    "cmp:apple-notes:add[0].metric": {
+      "h": "f2810856f6fe",
+      "t": "Colar, abrir e recortar uma nota muito longa"
+    },
+    "cmp:apple-notes:add[0].scope": {
+      "h": "e9ccfd145654",
+      "t": "Mediana de cinco rodadas, três para recortar · Mac · 28 de dezembro de 2026"
+    },
+    "cmp:apple-notes:add[0].summary": {
+      "h": "bf4993924965",
+      "t": "**O Obsidian colou e abriu uma nota muito longa mais rápido e obteve o único A aqui.** O Apple Notes a abriu quase tão rápido, mas levou mais tempo para colá-la. O Memos foi mais lento que o Obsidian em ambos. Todos os três recortaram a nota inteira quase instantaneamente, enquanto o AFFiNE levou minutos para colá-la e ainda mais tempo para recortá-la.\n\nCada nota compara um app com o mais rápido no mesmo teste. O Apple Notes pontua mais baixo aqui do que em nosso outro teste porque o Obsidian cola mais rápido."
+    },
+    "cmp:apple-notes:add[0].method": {
+      "h": "289fab2bea9b",
+      "t": "Em 28 de dezembro de 2026, cronometramos o Apple Notes 4.13, o Obsidian 1.16.2, o AFFiNE 0.27.4 e o Memos 26.11.3 em um Mac com chip M4, 16 GB de memória e macOS 26.6.2. O Memos rodou no Chrome 159 a partir de um servidor no mesmo Mac. Cada app recebeu o mesmo guia fictício em Markdown de cerca de 176,000 palavras. Colamos em uma nota em branco, abrimos a nota salva da lista, buscamos uma palavra na última linha e recortamos a nota inteira. Alternamos qual app começava primeiro e usamos o tempo mediano de cinco rodadas, ou três para o recorte. A busca levou menos de um segundo em todos os quatro apps, portanto não conta para as notas. O primeiro décimo de segundo atrás do app mais rápido não custa pontos.\n\nUma tarefa termina quando seu resultado está na tela e permanece estável. O Apple Notes, o Obsidian e o AFFiNE salvam sozinhos. Para o Memos, somamos o tempo a partir do clique em Salvar e deixamos de fora nossa própria pausa antes dele. Para as tarefas de vários minutos do AFFiNE, verificamos capturas da janela cerca de uma vez por segundo, então esses tempos podem ter uma variação de até um segundo. Escolhemos a tarefa de recortar após as outras três, porque a busca se mostrou rápida demais para contar. O Apple Notes, o Obsidian e o Memos recortaram a nota em cerca de um décimo de segundo.\n\nO texto recortado estava completo em todos os apps. A cópia em texto sem formatação do AFFiNE omite tabelas, mas sua cópia formatada as inclui, e elas reapareceram quando colamos em uma nova página do AFFiNE. O AFFiNE estava online sem login. A busca do Obsidian foi às vezes três vezes mais rápida do que em outras ocasiões, e não sabemos o motivo. Elevamos o limite do Memos para um memo para caber o guia."
     }
   }
 }

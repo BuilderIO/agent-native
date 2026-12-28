@@ -427,10 +427,6 @@
     "rev:materialcraft:story:check-the-finish.clip.alt": {
       "h": "6362c5e6a3e8",
       "t": "MaterialCraft의 Atomic 샘플 그래프와 Rounded cube 3D 미리보기. Base Color를 구리색으로 설정하고 Metalness를 1로 높이면 흰색 정육면체가 점무늬 양각이 있는 광택 금속 구리로 바뀌고, 모서리의 하이라이트가 드러나도록 3D 보기가 기울어진 뒤 설정이 다시 흰색 마감으로 돌아갑니다."
-    },
-    "rev:materialcraft:quickTake": {
-      "h": "4d02b8374ea5",
-      "t": "계정 없이 브라우저에서 **MaterialCraft** 프로젝트를 공유하세요. 미세한 텍스처가 오류를 일으킬 수 있으니 세부 패턴은 일찍 시험하세요."
     }
   }
 }

@@ -13,8 +13,6 @@ export const effectcraft: AppGuide = {
   id: "effectcraft",
   name: "EffectCraft",
   path: "/apps/reviews/effectcraft/",
-  quickTake:
-    "**EffectCraft** exported a short MP4 on a Mac, but relinking footage can leave you with color bars back in After Effects.",
   title: "EffectCraft review: A free After Effects alternative in 2027",
   description:
     "EffectCraft gives you layers, keyframes and a Graph Editor for free. See how it handles titles and transparent exports.",

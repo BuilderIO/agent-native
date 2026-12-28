@@ -840,10 +840,6 @@
       "h": "fa5797f32586",
       "t": "GridCraft의 피벗 테이블은 월별 열과 함께 지역별 매출을 표시합니다."
     },
-    "rev:gridcraft:quickTake": {
-      "h": "a512f220bda9",
-      "t": "혼자 하는 작업에는 **GridCraft**를 사용하세요. 행을 삭제하기 전에 필터를 해제하세요. 숨긴 행도 사라질 수 있기 때문입니다."
-    },
     "orig:excel:perf.short[f9bacf4cae35]": {
       "h": "1509f561f241",
       "t": "저장"

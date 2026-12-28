@@ -433,10 +433,7 @@ const deDE = {
         task: "Einen vorgeschlagenen Befehl ändern",
         workflow:
           "Gib an der leeren Eingabeaufforderung @claude oder @codex ein und frag nach dem Fehler. Der Agent erklärt ihn und trägt einen Befehl ein. Mit Command-R bittest du um eine Änderung. Nichts wird ausgeführt, bis du die Eingabetaste drückst.",
-        beforeAlt:
-          "Das Terminal meldet, dass Port 3000 reserviert ist. Claude hat PORT=3001 npm run dev eingetragen, darunter steht eine kurze Erklärung.",
-        alt: "Nach einer Rückfrage wurde PORT=3002 npm run dev ausgeführt und der Server ist auf Port 3002 bereit.",
-        clipNote: "Tippen und Warten sind beschleunigt.",
+        alt: "Das Terminal meldet, dass Port 3000 reserviert ist. Claude hat PORT=3001 npm run dev eingetragen, darunter steht eine kurze Erklärung.",
       },
       "ghostty-toggle-tabs": {
         task: "Zurück zum zuletzt aktiven Terminal-Tab springen",
@@ -763,7 +760,7 @@ const deDE = {
       },
       lightcraft: {
         overview:
-          "LightCraft ist eine kostenlose Open-Source-Alternative zu Lightroom, mit der du ein Shooting sortierst und Fotos bearbeitest, ohne die Originale zu verändern. Zoome in zwei Aufnahmen gleichzeitig hinein oder wechsle mit der optionalen Mod Blinkvergleich zwischen ihnen, um zu sehen, welche schärfer ist. Deine Auswahl kannst du als druckfertigen PDF-Kontaktabzug mit Dateinamen speichern.\n\nFür RAW-Dateien oder einen Katalog aus Lightroom Classic nimmst du das eigenständige LightCraft. Smart-Sammlungen werden dabei zu normalen Alben, die sich nicht mehr automatisch aktualisieren. Wir haben den Download pausiert, weil die Web-Version beim Export großer RAW-Dateien wiederholt abgestürzt ist.",
+          "LightCraft ist eine kostenlose Open-Source-Alternative zu Lightroom, mit der du ein Shooting sortierst und Fotos bearbeitest, ohne die Originale zu verändern. Zoome in zwei Aufnahmen gleichzeitig hinein oder wechsle mit der optionalen Mod Blinkvergleich zwischen ihnen, um zu sehen, welche schärfer ist. Deine Auswahl kannst du als druckfertigen PDF-Kontaktabzug mit Dateinamen speichern.\n\nNutze die Mac-App, um einen Lightroom Classic-Katalog zu importieren. Smart-Sammlungen werden zu normalen Alben.",
       },
     },
     modNames: {
@@ -1434,10 +1431,6 @@ const deDE = {
     installCount_one: "{{formatted}} Installation",
     installCount_other: "{{formatted}} Installationen",
     terminalInstall: "Über das Terminal installieren",
-    getPaused:
-      "Der Download ist pausiert, bis wir einen Absturz bei RAW-Fotos behoben haben.",
-    getPausedSaving:
-      "Der Download ist pausiert, bis wir das Speichern in der Mac-App repariert haben.",
     excalidrawIntro:
       "Skizziere ein Flussdiagramm auf einem gemeinsamen Whiteboard. Füge Tidy diagram hinzu, um verbundene Formen auszurichten, oder füge Zellen aus einer Tabellenkalkulation als bearbeitbare Tabelle ein.",
     otherAlternatives: "Weitere Alternativen zu {{product}}",
@@ -1448,9 +1441,6 @@ const deDE = {
     photocraftIntro:
       "Bearbeite Fotos mit Ebenen und Masken. Ergänze PhotoCraft in Agent-Native um eine verschiebbare Trennlinie, um deine Änderungen mit einer früheren Version zu vergleichen.",
     modDetail: {
-      modRequest:
-        "Bitten Sie Ihren Agenten: „Füge die Mod {{mod}} zu {{app}} hinzu.“",
-      customizeQuestion: "Kann ich die App anpassen?",
       about: "Über {{app}}",
       more: "Weitere Mods für {{app}}",
       alternativeInfo:
@@ -4937,13 +4927,12 @@ const deDE = {
     seeAllMods: "Alle Mods anzeigen",
     whatAreMods: "Was sind Mods?",
     modIntroTarget:
-      "In der Agent-Native Desktop-App kannst du die KI um Änderungen an {{name}} bitten. Um einen vorhandenen Mod zu verwenden, öffne unten einen Mod und lade ihn über seine Seite herunter. Für beides wird ein mit der App verbundenes KI-Konto benötigt.",
+      "Beschreibe, was du in {{name}} **ergänzen oder ändern** möchtest. Agent-Native erstellt dafür einen Mod. Du kannst auch unten einen **Mod aus der Community installieren**.",
     modIntroExisting:
-      "Öffne unten einen Mod und lade ihn in der Agent-Native Desktop-App herunter. Du benötigst ein mit der App verbundenes KI-Konto.",
-    modIntroPaused:
-      "Mods laufen in der Agent-Native Desktop-App mit einem verbundenen KI-Konto.",
+      "Mit Community-Mods in Agent-Native kannst du **Funktionen hinzufügen**.",
+    modIntroPaused: "Mods laufen in Agent-Native.",
     modIntroUnavailable:
-      "In der Agent-Native Desktop-App kannst du die KI um Änderungen an {{name}} bitten, mit einem verbundenen KI-Konto. Die Mods unten sind noch nicht zur Installation verfügbar.",
+      "Beschreibe in Agent-Native, welche **Funktion du zu {{name}} hinzufügen** möchtest. Die folgenden Mods lassen sich noch nicht installieren.",
   },
   guideSections: {
     devChartsWeekly:
@@ -5168,7 +5157,7 @@ const deDE = {
     handoff: "Wie die beiden Mac-Apps im Vergleich abschneiden",
     existing:
       "Alle 26 in PhotoCraft gespeicherten Dateien ließen sich in Photoshop wieder öffnen. Die einzige Änderung war eine leere Ebene. Muster sowie Farbton/Sättigung-Korrekturen konnten dennoch Farben verschieben.",
-    breakdown: "Wie genau stimmte PhotoCraft mit Photoshop überein?",
+    breakdown: "Farbunterschiede bei {{total}} PSD-Dateien",
     uncounted:
       "Diese Ergebnisse decken keine 32-bit-Bilder oder Zeichenflächen ab.",
     identical: "Identisch",

@@ -7,8 +7,6 @@ export const materialcraft: AppGuide = {
   id: "materialcraft",
   name: "MaterialCraft",
   path: "/apps/reviews/materialcraft/",
-  quickTake:
-    "Share a **MaterialCraft** project in the browser without an account. Try detailed patterns early because fine textures can trigger errors.",
   title:
     "MaterialCraft review: A free app for making 3D materials, compared with Substance 3D Designer",
   description:

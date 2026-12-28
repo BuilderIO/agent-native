@@ -8,8 +8,6 @@ export const zen: AppGuide = {
   id: "zen",
   name: "Zen",
   path: "/apps/reviews/zen/",
-  quickTake:
-    "Choose **Zen** to give each project its own space. The tabs stay on the side even if you prefer them on top.",
   title: "Zen review 2027: Is it the new Arc?",
   description:
     "Zen groups tabs in spaces like Arc. Zen says its importer skips unpinned tabs.",
@@ -54,10 +52,10 @@ export const zen: AppGuide = {
     "old-tabs-cleared-away": "Zen needs the Archive idle tabs mod for this.",
     "peek-at-a-link-without-leaving-the-page": "Zen calls this Glance.",
     "links-that-open-in-the-right-space":
-      "In Zen 1.28b on a Mac, clicking a matching link switched us to the chosen space.",
+      "Click a link that matches a rule and Zen switches to the space you chose.",
     "change-how-a-site-looks": "Zen also calls this Boosts.",
     "netflix-and-other-protected-video":
-      "A protected test video played in Zen 1.28b on a Mac. We didn’t try Netflix itself. Zen said protected video didn’t work in 1.27.1b.",
+      "Try your streaming service before switching. Zen played protected video on a Mac, but we didn’t check Netflix.",
     "pinned-tabs-that-stay-put":
       "Zen says its importer includes pinned tabs. We didn’t verify the transfer.",
   },
@@ -215,12 +213,12 @@ export const zen: AppGuide = {
       blocks: [
         {
           text: [
-            "**A protected test video played in Zen 1.28b on a Mac.** We didn’t try Netflix itself.",
+            "**Check Netflix before you switch.** We could play protected video in Zen, but we didn’t try Netflix itself.",
           ],
         },
         {
           text: [
-            "Two public videos using Widevine, the copy protection Netflix uses, played in 1.28b on a Mac. We could skip ahead five minutes in one, and the other played at 1080p. Zen said protected video didn’t work in 1.27.1b.",
+            "Both sample videos used Widevine, the same copy protection Netflix uses. One played at 1080p.",
           ],
         },
       ],
@@ -254,7 +252,7 @@ export const zen: AppGuide = {
         },
         {
           text: [
-            "In Zen 1.28b on a Mac, clicking a matching link on a page switched us to the chosen space. Opening the same link from outside Zen put a tab in that space in the background. An outside link that didn’t match opened in a separate small window.",
+            "Click a matching link in Zen to switch spaces. A link from another app opens in the assigned space in the background. An outside link that didn’t match opened in a separate small window.",
           ],
         },
       ],
@@ -334,7 +332,7 @@ export const zen: AppGuide = {
     {
       name: "Zen",
       love: "**The way it organizes a day.**",
-      miss: "**Speed, and memory to spare.** One person says Zen sometimes eats up all their memory. Another found it too slow and went back to their old browser.",
+      miss: "**High memory use and slowdowns.** One person said Zen sometimes used all their memory. Another switched back because Zen felt slow.",
       quotes: [
         {
           text: "it was almost feature complete for what I needed and haven't looked back.",

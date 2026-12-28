@@ -463,10 +463,6 @@
     "rev:opendaw:story:saving.clip.alt": {
       "h": "95be6411a97d",
       "t": "シードされたドラムとベースのプロジェクトを表示する openDAW Studio ウェブアプリで、アプリメニューがポータブルな .odb バンドル用の Save Bundle File to Disk をハイライトし、Escape でメニューが閉じてプロジェクトに戻ります"
-    },
-    "rev:opendaw:quickTake": {
-      "h": "e001144e855f",
-      "t": "**openDAW** の内蔵楽器を試してください。VST プラグインに頼るパートはオーディオとして持ち込んでください。"
     }
   }
 }

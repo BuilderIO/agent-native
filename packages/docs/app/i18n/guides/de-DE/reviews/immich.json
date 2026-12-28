@@ -57,8 +57,8 @@
       "t": "Die Vollversion von Immich sichert Fotos vom Smartphone auf einem Server, den Sie selbst betreiben. Außerdem können Sie sie nach Gesichtern oder Beschreibungen finden."
     },
     "rev:immich:v.intro": {
-      "h": "26e66b9062f1",
-      "t": "Familienfotos allein zu sichern kann Jahre deiner Organisation zurücklassen. **Immich** braucht seine Datenbank, um Alben und Namen wiederherzustellen."
+      "h": "b4012ae2f094",
+      "t": "**Immich** lässt dich die Fotos deiner Familie auf einem Server speichern, den du kontrollierst. Für Smartphone-Backups und Gesichtssuche installiere den vollständigen Server von der Immich-Website."
     },
     "rev:immich:v.good[0]": {
       "h": "75473c53afd9",
@@ -515,10 +515,6 @@
     "rev:immich:story:share-an-album.clip.alt": {
       "h": "0e9823dae0f9",
       "t": "Self-gehostetes Immich 4.0.1 zeigt ein fiktives Coastal-Lights-Album, bei dem Öffnen von Teilen und Optionen und Scrollen durch das Formular zum Erstellen eines Links Passwort, Ablauf, Metadaten, Download- und Upload-Optionen zeigt und Abbrechen ohne Erstellen eines Links zum Album zurückkehrt"
-    },
-    "rev:immich:quickTake": {
-      "h": "003f752664a8",
-      "t": "Hoste deine Familienfotos mit **Immich**. Sein Webeditor kann Bilder zuschneiden, drehen und spiegeln."
     }
   }
 }

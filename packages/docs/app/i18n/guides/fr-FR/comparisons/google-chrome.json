@@ -153,8 +153,8 @@
       "t": "Brave avec cinq onglets dans la barre latérale gauche, montrant un magazine inventé appelé Larkhollow Journal avec des photos d'un lac, d'un sommet de montagne et d'un phare côtier."
     },
     "alt:google-chrome:app:brave.slides[2].alt": {
-      "h": "77c9ffa1c576",
-      "t": "Une page de notes de pique-nique Harbor composée dans Brave. La page défile au-delà des cartes colorées, fait une pause, puis revient vers le haut."
+      "h": "59a2339737d2",
+      "t": "Navigation sur Lofoten dans Brave, puis un clic pour voir deux lieux côte à côte en vue partagée."
     },
     "alt:google-chrome:app:brave.slides[3].alt": {
       "h": "46833aaba8a3",
@@ -273,8 +273,8 @@
       "t": "**Chaque projet possède son propre ensemble d'onglets.** Vous pouvez afficher jusqu'à quatre pages dans une seule fenêtre ou consulter un lien sans perdre votre place."
     },
     "alt:google-chrome:app:zen.bad": {
-      "h": "4a7092a58bff",
-      "t": "**Zen demande des modules Firefox à la place des extensions Chrome et n’a pas d’application mobile.** Une vidéo de test protégée a fonctionné dans Zen 1.28b sur un Mac. Nous n’avons pas essayé Netflix."
+      "h": "35d9a33959ba",
+      "t": "**Zen demande des modules Firefox à la place des extensions Chrome et n'a pas d'application mobile.**"
     },
     "alt:google-chrome:app:zen.slides[0].alt": {
       "h": "a5115b13e8f0",
@@ -305,8 +305,8 @@
       "t": "**Vous pouvez consulter un lien sans perdre votre place.** Un coup d'œil l'ouvre sur la page sur laquelle vous vous trouvez. Fermez-le ou conservez-le sous forme d'onglet. Jusqu'à quatre pages peuvent également être placées côte à côte."
     },
     "alt:google-chrome:app:zen.rev.bad[0]": {
-      "h": "cc092ca14b0e",
-      "t": "**Nous n’avons pas essayé Netflix dans Zen.** Une vidéo de test protégée a fonctionné dans la 1.28b sur un Mac. Zen indiquait que la vidéo protégée ne fonctionnait pas dans la 1.27.1b."
+      "h": "2af3a84e8fff",
+      "t": "**Testez votre service de streaming avant de changer.** Zen a lu des vidéos protégées sur un Mac, mais nous n'avons pas vérifié Netflix."
     },
     "alt:google-chrome:app:zen.rev.bad[1]": {
       "h": "21f735352c6d",
@@ -525,12 +525,12 @@
       "t": "Google Chrome avec cinq onglets en haut, dont trois dans un groupe d’onglets bleu intitulé Winter trip, affichant un article fictif de Larkhollow Journal avec une photo d’un phare sur la côte"
     },
     "orig:google-chrome:perf.summary": {
-      "h": "a1947ce5c235",
-      "t": "**Firefox et Zen ont terminé les trois tâches plus vite que Chrome et Brave**, et ont dessiné une page de miniatures bien plus vite. Chrome et Brave étaient proches sur les trois tâches."
+      "h": "978d55c0630e",
+      "t": "**Firefox et Zen ont affiché les miniatures environ quatre fois plus vite que Chrome et Brave.** C'était l'écart le plus important sur trois pages locales exigeantes sous macOS. Firefox et Zen ont également ouvert un long manuel et trié un grand tableau plus rapidement. Chrome et Brave sont restés proches tout du long."
     },
     "orig:google-chrome:perf.scope": {
-      "h": "57778abae4c2",
-      "t": "Trois tâches, trois essais chacune sur un seul Mac mini."
+      "h": "566b0b4dc2e0",
+      "t": "Trois pages exigeantes stockées sur un Mac mini, trois séries chacune. Ces notes ne mesurent pas la vitesse de chargement des sites web."
     },
     "orig:google-chrome:perf.method": {
       "h": "8ad0495ce7a8",
@@ -565,8 +565,8 @@
       "t": "Pour la plupart des gens, nous commencerions avec **Firefox**. Si votre travail dépend d'extensions Chrome, **Brave** facilite la transition. **Zen** est celui que nous choisirions pour gérer des dizaines d'onglets dans différents projets. Si l'intégration étroite de Google entre vos appareils vous rend productif, restez avec **Chrome**."
     },
     "cmp:google-chrome:method": {
-      "h": "bbb7fa4a7171",
-      "t": "Dernière mise à jour : décembre 2026. Le tableau des fonctionnalités compare Google Chrome, Brave, Zen et Firefox. Nous avons consulté les sites des éditeurs, leur documentation, leurs notes de version et leur code public, ainsi que des guides indépendants. Nous avons vérifié nous-mêmes les profils de Zen dans Zen 1.27.1b sur un Mac. Quand nous n’avons pas trouvé de réponse, nous le précisons.\n\nUn modèle Gemini nous a aidés à trier les avis des utilisateurs présentés sur cette page. Son éditeur, Google, édite aussi Google Chrome.\n\nGoogle Chrome est une marque commerciale de Google LLC. Ce guide n’est ni approuvé par Google ni affilié à Google de quelque manière que ce soit."
+      "h": "af3c5ae2bce1",
+      "t": "Dernière mise à jour : décembre 2026. Le tableau des fonctionnalités compare Google Chrome, Brave, Zen et Firefox. Nous avons consulté les sites des éditeurs, leur documentation, leurs notes de version et leur code public, ainsi que des guides indépendants. Nous avons vérifié nous-mêmes les profils de Zen dans Zen 1.27.1b sur un Mac. Nous avons lu des vidéos protégées dans Chrome, Brave 1.101.68 et Zen 1.28b sur un Mac. Nous ne l'avons pas essayé dans Firefox. Quand nous n'avons pas trouvé de réponse, nous le précisons.\n\nUn modèle Gemini nous a aidés à trier les avis des utilisateurs présentés sur cette page. Son éditeur, Google, édite aussi Google Chrome.\n\nGoogle Chrome est une marque commerciale de Google LLC. Ce guide n'est ni approuvé par Google ni affilié à Google de quelque manière que ce soit."
     },
     "cmp:google-chrome:row:chrome-web-store-extensions.note": {
       "h": "6f17571866a4",
@@ -601,8 +601,8 @@
       "t": "Google Chrome : uniquement les annonces très intrusives. Firefox : les traqueurs connus sont bloqués automatiquement, mais il faut une extension pour bloquer les annonces elles-mêmes. Zen propose uBlock Origin, une extension gratuite, pendant la configuration lorsqu’elle est disponible. Vous pouvez refuser."
     },
     "cmp:google-chrome:row:netflix-and-other-protected-video.note": {
-      "h": "e92e8e3bf971",
-      "t": "Une vidéo de test protégée a fonctionné dans Chrome, Brave 1.101.68 et Zen 1.28b sur un Mac. Dans Brave, il a d’abord fallu activer Widevine. Nous n’avons pas essayé Netflix. Google indique que Firefox Browser prend en charge Widevine ; nous n’y avons pas lu de vidéo."
+      "h": "9e8bc7ad5a24",
+      "t": "Chrome, Brave et Zen ont lu des vidéos protégées sur un Mac. Dans Brave, activez d'abord Widevine. Google indique que Firefox est compatible. Nous n'avons pas vérifié Netflix."
     },
     "cmp:google-chrome:row:private-windows.note": {
       "h": "dd23d59fb0de",
@@ -697,8 +697,8 @@
       "t": "**La façon dont il sépare les onglets que vous conservez de ceux que vous ne conservez pas.**"
     },
     "cmp:google-chrome:fb[2].miss": {
-      "h": "b842f5672d50",
-      "t": "**Les gens veulent plus de vitesse et de mémoire disponible.** Certains trouvent les sites lents ou ne répondent pas. D'autres disent que Zen utilise beaucoup de RAM."
+      "h": "e496d224637d",
+      "t": "**Utilisation élevée de la mémoire et ralentissements.** Certains trouvent les sites lents ou qui ne répondent pas. D'autres disent que Zen utilise beaucoup de RAM."
     },
     "cmp:google-chrome:fb[2].q[0].text": {
       "h": "f7374a2c7852",
@@ -717,8 +717,8 @@
       "t": "Hacker News, 2026"
     },
     "cmp:google-chrome:trial.summary": {
-      "h": "a1947ce5c235",
-      "t": "**Firefox et Zen ont terminé les trois tâches plus vite que Chrome et Brave**, et ont dessiné une page de miniatures bien plus vite. Chrome et Brave étaient proches sur les trois tâches."
+      "h": "978d55c0630e",
+      "t": "**Firefox et Zen ont affiché les miniatures environ quatre fois plus vite que Chrome et Brave.** C'était l'écart le plus important sur trois pages locales exigeantes sous macOS. Firefox et Zen ont également ouvert un long manuel et trié un grand tableau plus rapidement. Chrome et Brave sont restés proches tout du long."
     },
     "cmp:google-chrome:trial.method": {
       "h": "8ad0495ce7a8",
@@ -841,8 +841,8 @@
       "t": "Google Chrome avec cinq onglets en haut, trois d'entre eux dans un groupe d'onglets bleu Voyage d'hiver, montrant un article inventé du Larkhollow Journal avec une photo d'un phare côtier"
     },
     "alt:google-chrome:app:brave.slides[2].clip.alt": {
-      "h": "77c9ffa1c576",
-      "t": "Une page de notes de pique-nique Harbor composée dans Brave. La page défile au-delà des cartes colorées, fait une pause, puis revient vers le haut."
+      "h": "59a2339737d2",
+      "t": "Navigation sur Lofoten dans Brave, puis un clic pour voir deux lieux côte à côte en vue partagée."
     },
     "orig:google-chrome:win.alt": {
       "h": "e9cbf3c155aa",

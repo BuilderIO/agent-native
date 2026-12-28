@@ -387,10 +387,7 @@ const messages = {
         task: "修改建議的指令",
         workflow:
           "在空白命令列輸入 @claude 或 @codex，詢問錯誤原因。代理程式會解釋錯誤，並在提示字元後填入一個指令。按下 Command-R 即可要求修改。在你按下 Return 鍵之前，不會執行任何指令。",
-        beforeAlt:
-          "終端機顯示連接埠 3000 已被保留。Claude 在提示字元後填入 PORT=3001 npm run dev，下方有簡短說明。",
-        alt: "提出修改後，PORT=3002 npm run dev 已執行，伺服器已在連接埠 3002 上就緒。",
-        clipNote: "輸入和等待過程已加速。",
+        alt: "終端機顯示連接埠 3000 已被保留。Claude 在提示字元後填入 PORT=3001 npm run dev，下方有簡短說明。",
       },
       "ghostty-toggle-tabs": {
         task: "跳回上一個活動終端分頁",
@@ -708,7 +705,7 @@ const messages = {
       },
       lightcraft: {
         overview:
-          "LightCraft 是免費開源的 Lightroom 替代方案，可用來整理一次拍攝的相片並進行編輯，而不更動原始檔。你可以同時放大兩張相片，或用選用模組「閃爍對比」在兩者之間來回切換，看看哪張更清晰。選好的相片可以儲存為有檔案名稱的 PDF 縮圖目錄，隨時可以列印。\n\n處理 RAW 檔案或 Lightroom Classic 目錄時，請使用獨立版 LightCraft。智慧型收藏集會變成一般相簿，不再自動更新。由於網頁版在匯出大型 RAW 檔案時多次當機，暫時無法取得。",
+          "LightCraft 是免費開源的 Lightroom 替代方案，可用來整理一次拍攝的相片並進行編輯，而不更動原始檔。你可以同時放大兩張相片，或用選用模組「閃爍對比」在兩者之間來回切換，看看哪張更清晰。選好的相片可以儲存為有檔案名稱的 PDF 縮圖目錄，隨時可以列印。\n\n請用 Mac 版匯入 Lightroom Classic 編目。智慧型收藏集會變成一般相簿。",
       },
     },
     modNames: {
@@ -1305,8 +1302,6 @@ const messages = {
     installCount_one: "{{formatted}}次安裝",
     installCount_other: "{{formatted}}次安裝",
     terminalInstall: "從終端機安裝",
-    getPaused: "我們正在修正 RAW 相片造成的當機問題，暫時無法取得。",
-    getPausedSaving: "我們正在修正 Mac 版應用的儲存問題，暫時無法取得。",
     excalidrawIntro:
       "在共用白板上繪製流程圖。加入 Tidy diagram 來對齊相連的圖形，或將試算表中的儲存格貼上為可編輯的表格。",
     otherAlternatives: "{{product}} 的其他替代方案",
@@ -1317,8 +1312,6 @@ const messages = {
     photocraftIntro:
       "使用圖層和遮色片編輯相片。透過 Agent-Native 為 PhotoCraft 加入可拖曳的分隔線，拖曳分隔線就能比對編輯後的相片和先前的版本。",
     modDetail: {
-      modRequest: "可以對代理程式說：「幫我在 {{app}} 加入 {{mod}} 模組。」",
-      customizeQuestion: "我可以自訂這個應用程式嗎？",
       about: "關於 {{app}}",
       more: "更多 {{app}} 模組",
       alternativeInfo:
@@ -4620,13 +4613,11 @@ const messages = {
     seeAllMods: "查看所有模組",
     whatAreMods: "什麼是模組？",
     modIntroTarget:
-      "在 Agent-Native 桌面應用程式中，你可以請 AI 為 {{name}} 進行修改。若要使用現有的模組，請開啟下方任一模組並在其頁面取得。兩者都需要將 AI 帳戶連接到應用程式。",
-    modIntroExisting:
-      "開啟下方任一模組，並在 Agent-Native 桌面應用程式中取得。你需要將 AI 帳戶連接到應用程式。",
-    modIntroPaused:
-      "模組會在已連接 AI 帳戶的 Agent-Native 桌面應用程式中執行。",
+      "告訴 Agent-Native 你想在 {{name}} 中**新增或變更什麼**，它就會為你建立模組。你也可以**安裝下方的社群模組**。",
+    modIntroExisting: "在 Agent-Native 中使用社群模組**新增功能**。",
+    modIntroPaused: "模組在 Agent-Native 中執行。",
     modIntroUnavailable:
-      "在已連接 AI 帳戶的 Agent-Native 桌面應用程式中，你可以請 AI 為 {{name}} 進行修改。下方的模組尚未開放安裝。",
+      "告訴 Agent-Native 你想為 {{name}} **新增哪些功能**。下方的模組尚無法安裝。",
   },
   guideSections: {
     devChartsWeekly:
@@ -4841,7 +4832,7 @@ const messages = {
     handoff: "兩款 Mac 應用程式比較",
     existing:
       "PhotoCraft 儲存的全部 26 個檔案都能在 Photoshop 中重新開啟。唯一的編輯只是新增空白圖層。圖樣與色相/飽和度調整仍可能造成色偏。",
-    breakdown: "PhotoCraft 與 Photoshop 的一致程度如何？",
+    breakdown: "{{total}} 個 PSD 檔案的色彩差異",
     uncounted: "這些結果不涵蓋 32-bit 影像或工作區域。",
     identical: "完全相同",
     accepted: "微小差異",

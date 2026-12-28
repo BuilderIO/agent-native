@@ -18,8 +18,6 @@ export const gridcraft: AppGuide = {
   name: "GridCraft",
   path: "/apps/reviews/gridcraft/",
   opensWithClip: true,
-  quickTake:
-    "Use **GridCraft** for solo work. Clear filters before deleting rows because hidden rows can disappear too.",
   title: "GridCraft review: Can it replace Microsoft Excel in 2027?",
   description:
     "GridCraft is a free, open-source spreadsheet with Excel’s layout and XLSX files. Macros, Power Query and shared workbooks are where Excel differs.",

@@ -451,10 +451,6 @@
     "rev:musescore:story:notation-and-parts.clip.alt": {
       "h": "068622363608",
       "t": "가상의 현악 4성 악보를 표시하는 MuseScore Studio에서 File과 Export를 열면 Main score와 파트 체크박스가 있는 Export 대화상자가 표시되고, Cancel을 누르면 정지 상태의 악보로 돌아갑니다"
-    },
-    "rev:musescore:quickTake": {
-      "h": "e57d8c2e23bf",
-      "t": "**MuseScore Studio**에서 전체 관현악 악보를 무료로 쓰세요. 쉼표 위치에 페이지 넘김을 직접 배치할 시간을 두세요."
     }
   }
 }

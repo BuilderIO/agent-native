@@ -57,8 +57,8 @@
       "t": "MarkText é um editor de Markdown gratuito e de código aberto que formata seu texto no próprio lugar, como o Typora. É adequado para anotações simples, mas confira as tabelas antes de salvar. As verificações do Mac rejeitam o download para Mac."
     },
     "rev:marktext:v.intro": {
-      "h": "d2860e05cd95",
-      "t": "O **MarkText** pode perder texto ao salvar uma tabela com uma barra vertical dentro de uma célula. Faça uma cópia primeiro."
+      "h": "8a817e3b4270",
+      "t": "O **MarkText** é ideal para notas curtas se você quiser a formatação em tempo real do Typora de graça. Faça backup das tabelas antes de editar, especialmente se uma célula contiver uma barra vertical."
     },
     "rev:marktext:v.good[0]": {
       "h": "aa8cb93075af",
@@ -85,8 +85,8 @@
       "t": "**Linhas de tabela coladas e imagens exportadas podem quebrar.** Texto separado por tabulação colado em uma tabela colapsou linhas em uma única célula, e uma página web exportada apontou para uma imagem no nosso próprio computador."
     },
     "rev:marktext:win.alt": {
-      "h": "47c83d55badd",
-      "t": "MarkText em um tema escuro, com três arquivos abertos em abas e a página Passage report ao lado de seu sumário"
+      "h": "5b8c70b63fd4",
+      "t": "MarkText usando o tema Nord com três arquivos abertos em abas e a página do relatório Passage ao lado do sumário"
     },
     "rev:marktext:slides[0].alt": {
       "h": "3fc4f2029929",
@@ -487,10 +487,6 @@
     "rev:marktext:story:export-in-marktext.clip.alt": {
       "h": "ebd389eb034e",
       "t": "O MarkText 0.24.0 no Linux abre File, Export e Export as HTML em uma nota de trilha fictícia para exibir a caixa de diálogo Export Options com as guias Page, Style, Theme e Table of Contents, e depois fecha de volta ao editor"
-    },
-    "rev:marktext:quickTake": {
-      "h": "16a5261c26f9",
-      "t": "Escolha o **MarkText** para notas que mostram a formatação enquanto você digita. Nosso Mac bloqueou o download não assinado."
     }
   }
 }

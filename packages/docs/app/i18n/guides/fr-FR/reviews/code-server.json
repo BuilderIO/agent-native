@@ -53,8 +53,8 @@
       "t": "VS Code (OSS) ouvre vos projets existants dans Agent-Native, mais son catalogue d’extensions ne contient pas certains des outils les plus populaires de Microsoft."
     },
     "rev:code-server:v.intro": {
-      "h": "53b3c743d251",
-      "t": "Vos raccourcis peuvent vous suivre dans **VS Code (OSS)**. Certaines de vos extensions Microsoft devront peut-être rester derrière."
+      "h": "fef3dd38c186",
+      "t": "**VS Code (OSS)** ouvre vos projets existants dans Agent-Native. Vérifiez Open VSX avant de changer, car certaines extensions Microsoft sont absentes."
     },
     "rev:code-server:v.good[0]": {
       "h": "da67e840fbf0",
@@ -911,10 +911,6 @@
     "rev:code-server:story:extensions.clip.alt": {
       "h": "d97fcd8aec76",
       "t": "Rechercher Pylance dans code-server ne renvoie aucune extension."
-    },
-    "rev:code-server:quickTake": {
-      "h": "96b80f33c863",
-      "t": "Hébergez **VS Code (OSS)** vous-même pour y accéder depuis plusieurs appareils. Protégez cet accès car les visiteurs peuvent exécuter des commandes sur l’hôte."
     }
   }
 }

@@ -432,10 +432,7 @@ const enUS = {
         task: "Change a suggested command",
         workflow:
           "At an empty prompt, type @claude or @codex and ask about the error. The agent explains it and puts one command at the prompt. Press Command-R to ask for a change. Nothing runs until you press Return.",
-        beforeAlt:
-          "A terminal shows that port 3000 is reserved. Claude has put PORT=3001 npm run dev at the prompt, with a short explanation below.",
-        alt: "After a follow-up, PORT=3002 npm run dev has run and the server is ready on port 3002.",
-        clipNote: "Typing and waiting are sped up.",
+        alt: "A terminal shows that port 3000 is reserved. Claude has put PORT=3001 npm run dev at the prompt, with a short explanation below.",
       },
       "ghostty-toggle-tabs": {
         task: "Jump back to the last active terminal tab",
@@ -762,7 +759,7 @@ const enUS = {
       },
       lightcraft: {
         overview:
-          "LightCraft is a free, open-source Lightroom alternative for sorting a shoot and editing photos without changing the originals. Zoom in on two frames together or flip between them with the optional Blink Compare mod to see which is sharper. You can save your picks as a PDF contact sheet with filenames, ready to print.\n\nFor RAW files or a Lightroom Classic catalog, use standalone LightCraft. Smart Collections become ordinary albums that no longer update automatically. We paused Get after the web edition crashed repeatedly on large RAW exports.",
+          "LightCraft is a free, open-source Lightroom alternative for sorting a shoot and editing photos without changing the originals. Zoom in on two frames together or flip between them with the optional Blink Compare mod to see which is sharper. You can save your picks as a PDF contact sheet with filenames, ready to print.\n\nUse the Mac app to import a Lightroom Classic catalog. Smart Collections become ordinary albums.",
       },
     },
     modNames: {
@@ -1416,8 +1413,6 @@ const enUS = {
     installCount_one: "{{formatted}} install",
     installCount_other: "{{formatted}} installs",
     terminalInstall: "Install from the terminal",
-    getPaused: "Get is paused while we fix a crash with RAW photos.",
-    getPausedSaving: "Get is paused while we fix saving in the Mac app.",
     excalidrawIntro:
       "Sketch a flowchart on a shared whiteboard. Add Tidy diagram to line up connected shapes, or paste cells from a spreadsheet as an editable table.",
     otherAlternatives: "Other alternatives to {{product}}",
@@ -1428,8 +1423,6 @@ const enUS = {
     photocraftIntro:
       "Edit photos with layers and masks. Customize PhotoCraft in Agent-Native with a draggable divider that compares your edits with an earlier version.",
     modDetail: {
-      modRequest: "Ask your agent, “Add the {{mod}} mod to {{app}}.”",
-      customizeQuestion: "Can I change it?",
       // i18n-copy-ignore: Japanese, Korean and Chinese already say "About"; the other locales change here too
       about: "About {{app}}",
       more: "More mods for {{app}}",
@@ -4830,13 +4823,11 @@ const enUS = {
     seeAllMods: "See all mods",
     whatAreMods: "What are mods?",
     modIntroTarget:
-      "In the Agent-Native desktop app, you can ask AI for changes to {{name}}. To use an existing mod, open one below and get it from its page. Both need an AI account connected to the app.",
-    modIntroExisting:
-      "Open a mod below and get it in the Agent-Native desktop app. You’ll need an AI account connected to the app.",
-    modIntroPaused:
-      "Mods run in the Agent-Native desktop app with an AI account connected.",
+      "Describe what you want to **add or change** in {{name}}, and Agent-Native will build a mod for you. You can also **install a community mod** below.",
+    modIntroExisting: "**Add features** with community mods in Agent-Native.",
+    modIntroPaused: "Mods run in Agent-Native.",
     modIntroUnavailable:
-      "In the Agent-Native desktop app, you can ask AI for changes to {{name}}, with an AI account connected. The mods below aren’t available to install yet.",
+      "Describe a feature you want to **add to {{name}}** in Agent-Native. The mods below aren’t available to install yet.",
   },
   guideSections: {
     devChartsWeekly:
@@ -5056,7 +5047,7 @@ const enUS = {
     handoff: "How the two Mac apps compare",
     existing:
       "All 26 files saved in PhotoCraft reopened in Photoshop. The only edit was an empty layer. Patterns and Hue/Saturation adjustments could still shift colors.",
-    breakdown: "How closely did PhotoCraft match Photoshop?",
+    breakdown: "Color differences across {{total}} PSDs",
     uncounted: "These results don’t cover 32-bit images or artboards.",
     identical: "Identical",
     accepted: "Small differences",

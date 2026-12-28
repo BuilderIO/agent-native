@@ -7,8 +7,6 @@ export const stackedit: AppGuide = {
   id: "stackedit",
   name: "StackEdit",
   path: "/apps/reviews/stackedit/",
-  quickTake:
-    "Choose **StackEdit** for short Markdown drafts. Pictures stored beside your file stay behind when you import it.",
   title:
     "StackEdit review: is it still a good free Typora alternative in 2027?",
   description:

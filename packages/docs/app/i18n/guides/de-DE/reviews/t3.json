@@ -9,8 +9,8 @@
       "t": "Geprüft im Dezember 2026 · T3 Code 0.1.17 (Beta) · Mac, Windows und Linux"
     },
     "rev:t3:intro": {
-      "h": "cc64a89e0283",
-      "t": "T3 Code ist ein kostenloser Posteingang für Coding-Agenten. Mit den Smartphone-Apps können Sie auch unterwegs nach dem Rechten sehen. Agent-Native Desktop, unsere eigene App, basiert auf T3 Code. **Was hält die Arbeit am Laufen, wenn Sie den Laptop zuklappen?**"
+      "h": "1241838f7065",
+      "t": "T3 Code ist ein kostenloser Posteingang für Coding-Agenten. Mit den Smartphone-Apps können Sie auch unterwegs nach dem Rechten sehen. **Was hält die Arbeit am Laufen, wenn Sie den Laptop zuklappen?**"
     },
     "rev:t3:choice": {
       "h": "a9b0bfeecd1c",
@@ -21,16 +21,16 @@
       "t": "Mit T3 Code können Sie mitten in einer Aufgabe den Agenten wechseln und von Ihrem Smartphone aus weitermachen. **Die App läuft auf Mac, Windows und Linux und bietet Apps für iPhone und Android.**"
     },
     "rev:t3:headline": {
-      "h": "7b1b8e52b301",
-      "t": "Wie schneidet T3 Code im Vergleich zu Conductor ab?"
+      "h": "7c712ebf6d7f",
+      "t": "Wann lohnt sich der Wechsel zu T3 Code?"
     },
     "rev:t3:body": {
-      "h": "509b4d024dbe",
-      "t": "**Bei T3 Code steht die Unterhaltung im Mittelpunkt.** Geänderte Dateien, ein Terminal oder einen Browser können Sie bei Bedarf einblenden. In Conductor erhält jede Aufgabe einen Arbeitsbereich, in dem Änderungen und Pull Request neben dem Chat angezeigt werden."
+      "h": "54f9f5f7142a",
+      "t": "**Wenn Sie Code aus ChatGPT in einen Editor einfügen, kann T3 Code Ihnen diesen Schritt ersparen.** Öffnen Sie Ihr Projekt, wählen Sie einen Coding-Agenten und bitten Sie um eine Änderung. Überprüfen Sie die geänderten Zeilen in der Datei, bevor Sie sie übernehmen. Für eine Erklärung oder ein Snippet, das Sie selbst einfügen möchten, reicht möglicherweise ein normaler Chat aus."
     },
     "rev:t3:result": {
-      "h": "fc2186b1f6ae",
-      "t": "Wenn oft mehrere Agenten gleichzeitig laufen, erspart Ihnen die Liste von T3 Code, jeden einzelnen zu überprüfen. Was Ihre Aufmerksamkeit braucht, steht ganz oben."
+      "h": "9d17abebeab4",
+      "t": "**Nutzen Sie bereits Claude Code oder Codex?** Bleiben Sie dabei, wenn Sie gerne mit einem Agenten in einem Projekt arbeiten. T3 Code ist nützlich, wenn Sie sehen möchten, welche von mehreren Aufgaben eine Antwort benötigt, oder Änderungen beider Agenten an einem Ort überprüfen möchten."
     },
     "rev:t3:snag": {
       "h": "ee1c39665ce0",
@@ -57,8 +57,8 @@
       "t": "T3 Code bündelt Ihre Coding-Agenten in einem Posteingang. Sie können ihre Arbeit auf dem Smartphone verfolgen, aber Ihr Computer muss eingeschaltet bleiben."
     },
     "rev:t3:v.intro": {
-      "h": "aa89a22c4336",
-      "t": "Getrennte Coding-Jobs in **T3 Code** können dieselben Dateien ändern. Wähle einen neuen Worktree, um Änderungen zu trennen."
+      "h": "077ffb41e2bc",
+      "t": "Gib Claude Code einen Bug zum Beheben und Codex ein Feature zum Bauen. **T3 Code behält beide Aufgaben in einer Seitenleiste.** Öffne einen der beiden Threads, um seine Änderungen zu prüfen."
     },
     "rev:t3:v.good[0]": {
       "h": "724062b9a155",
@@ -93,8 +93,8 @@
       "t": "Für Cloud-Aufgaben erhält Conductor die halbe Punktzahl. Dafür ist mindestens ein Pro-Tarif erforderlich."
     },
     "rev:t3:method[1][0]": {
-      "h": "fbb3e46596af",
-      "t": "Wir haben T3 Code 0.1.17 (Beta) und Conductor 0.107.2 im Dezember 2026 verglichen. Unsere Angaben zu beiden Apps stammen aus der Dokumentation ihrer Entwickler und von Menschen, die sie nutzen.\n\nFür diesen Test haben wir ein Bild des Nachrichtenfelds von T3 Code aufgenommen und die App gegen Conductor gemessen. Ein separater, skriptgesteuerter Test dazu, wie die App einen fehlgeschlagenen Bearbeitungsschritt behebt, steht auf unserer Methodenseite und zählt hier nicht dazu.\n\nFür den Geschwindigkeitstest haben wir ein kostenloses Conductor-Konto verwendet. Am 27. Dezember haben wir in einem neuen Profil auch den Verlaufsimport von T3 Code ausprobiert. Der importierte Codex-Chat erinnerte sich an ein Codewort aus der Zeit vor dem Wechsel. Claude-Code-Chats aus Conductor haben wir nicht getestet."
+      "h": "46b219c4beba",
+      "t": "Wir haben T3 Code 0.1.17 (Beta) und Conductor 0.107.2 im Dezember 2026 verglichen. Neben den unten stehenden Prüfungen haben wir die Dokumentation der Entwickler sowie Nutzerberichte herangezogen.\n\nFür diesen Test haben wir ein Bild des Nachrichtenfelds von T3 Code aufgenommen und die App gegen Conductor gemessen. Ein separater, skriptgesteuerter Test dazu, wie die App einen fehlgeschlagenen Bearbeitungsschritt behebt, steht auf unserer Methodenseite und zählt hier nicht dazu.\n\nFür den Geschwindigkeitstest haben wir ein kostenloses Conductor-Konto verwendet. Am 27. Dezember haben wir in einem neuen Profil auch den Verlaufsimport von T3 Code ausprobiert. Der importierte Codex-Chat erinnerte sich an ein Codewort aus der Zeit vor dem Wechsel. Claude-Code-Chats aus Conductor oder die Übertragung eines gesamten Arbeitsbereichs haben wir nicht getestet.\n\nFür das separate ChatGPT-Beispiel haben wir einen abgemeldeten Browser und ein Beispiel-Git-Projekt verwendet. Wir haben die Antwort in greeting.js eingefügt und das Diff geprüft. Nur diese Datei wurde geändert. Sowohl die namentliche als auch die leere Begrüßung funktionierten vor und nach dem Neustart. Wir haben diese Bearbeitung nicht in T3 Code, Claude Code oder Codex ausgeführt. Die Anweisungen für diese Werkzeuge stammen aus den verlinkten Anleitungen."
     },
     "rev:t3:method[2][0]": {
       "h": "96369fcfc48f",
@@ -209,8 +209,8 @@
       "t": "Können Sie eine Anfrage an mehrere Modelle senden?"
     },
     "rev:t3:story:several-models.b[0].t[0]": {
-      "h": "8dc809536d65",
-      "t": "**Jedes Modell erhält dieselbe Eingabeaufforderung und eine separate Kopie des Projekts.** Starten Sie in einem Git-Projekt einen Thread und klicken Sie mit gehaltener Shift-Taste mehrere Modelle in der Auswahl an. Ihre Antworten treffen in getrennten Threads ein, sodass Sie sie vergleichen können."
+      "h": "ffdea0b5f07a",
+      "t": "**Klicken Sie in einem Git-Projekt mit gehaltener Shift-Taste mehrere Modelle in der Auswahl an.** T3 Code wählte Neuer Worktree aus, als wir zwei auswählten. Laut Anleitung erhält jedes Modell eine separate Kopie des Projekts und antwortet in einem eigenen Thread. Wir haben bei der Auswahl gestoppt."
     },
     "rev:t3:story:several-models.credit[0]": {
       "h": "949b2bad4e06",
@@ -357,8 +357,8 @@
       "t": "Kann ich meinen Claude- oder ChatGPT-Tarif mit T3 Code nutzen?"
     },
     "rev:t3:qa[0][1]": {
-      "h": "ef66ee25211e",
-      "t": "**Ja.** T3 Code verwendet Ihre bestehende Anmeldung bei Claude Code oder Codex. Falls Sie eines der beiden Tools installieren müssen, können Sie das über die Willkommensseite tun."
+      "h": "05d1de2c9b15",
+      "t": "**Prüfen Sie, ob Ihr Tarif Claude Code oder Codex enthält.** T3 Code verwendet die Anmeldung des Coding-Agenten. Falls Sie den Agenten installieren müssen, beginnen Sie auf der Willkommensseite."
     },
     "rev:t3:qa[0][2]": {
       "h": "67ebf41b2037",
@@ -564,9 +564,25 @@
       "h": "8ab35adb3477",
       "t": "Multi-Modell-Auswahl"
     },
-    "rev:t3:quickTake": {
-      "h": "e3eda3bd9ebb",
-      "t": "Beantworte Agenten vom Handy aus mit **T3 Code**, während dein Computer wach bleibt."
+    "rev:t3:story:switching.heading": {
+      "h": "e860ce864510",
+      "t": "Wie probiere ich T3 Code an einem Projekt aus, das ich bereits habe?"
+    },
+    "rev:t3:story:switching.b[0].t[0]": {
+      "h": "6f83d046664d",
+      "t": "**Öffnen Sie den Projektordner in T3 Code.** Versuchen Sie es mit einer kleinen Anfrage wie „Zeige Hello, guest!, wenn der Name leer ist. Ändere den Rest der Datei nicht.“ Öffnen Sie das Diff, um die alten und neuen Zeilen zu vergleichen. Falls zu viel geändert wurde, kommentieren Sie die zusätzlichen Zeilen und bitten Sie darum, nur diese Änderungen rückgängig zu machen."
+    },
+    "rev:t3:story:switching.b[1].t[0]": {
+      "h": "d37a34041cb6",
+      "t": "**Wenn Sie in ChatGPT bleiben, speichern Sie die Änderung in Ihrem Editor.** Wir baten um eine Begrüßung, die „guest“ verwendet, wenn der Name leer war. ChatGPT forderte uns auf, die Datei hochzuladen. Als wir stattdessen nach Code zum Einfügen fragten, gab es uns eine funktionierende Änderung. Nach einem Neustart funktionierte die Datei weiterhin, aber der abgemeldete Chat-Link öffnete eine leere Unterhaltung."
+    },
+    "rev:t3:story:switching.b[2].t[0]": {
+      "h": "73dffbd570e5",
+      "t": "**Behalten Sie eine Kopie aller Anweisungen, die Sie benötigen.** Wenn eine Entscheidung in einer ChatGPT-Unterhaltung festgehalten ist, fügen Sie den relevanten Teil in den neuen Thread ein. Wir konnten bisher keine Möglichkeit verifizieren, den ChatGPT-Verlauf zu importieren."
+    },
+    "rev:t3:story:switching.b[3].t[0]": {
+      "h": "5defbc10ff5a",
+      "t": "Für aktuelle lokale Unterhaltungen in Claude Code oder Codex bietet T3 Code eine Importoption. Senden Sie etwaige Anhänge erneut. Das unten stehende Conductor-Beispiel zeigt, was aus einem Codex-Chat übernommen wurde."
     }
   }
 }

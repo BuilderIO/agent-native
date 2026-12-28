@@ -1,9 +1,4 @@
-import {
-  clipSlide,
-  photocraftBrightness,
-  photocraftBrushStrokes,
-  photocraftRemovingObjects,
-} from "../clips";
+import { photocraftBrushStrokes, photocraftRemovingObjects } from "../clips";
 import { photocraftCompositorPerformance } from "../photocraft-compositor-performance";
 import { posterWindows } from "../photocraft-poster";
 import { photoshopReports } from "../review-quotes";
@@ -15,16 +10,14 @@ export const photocraft: AppGuide = {
   id: "photocraft",
   name: "PhotoCraft",
   path: "/apps/reviews/photocraft/",
-  quickTake:
-    "Try **PhotoCraft** for personal projects with familiar Photoshop shortcuts. Save often while the app is in alpha.",
   title: "PhotoCraft review 2027: Can it replace Photoshop?",
   description:
     "PhotoCraft brings Photoshop’s layout, shortcuts and PSD workflow to a free early-alpha editor, without Photoshop plug-ins, Generative Fill or clean one-click cutouts.",
   intro:
-    "**Can you hand a PSD back to a client** with the text, cutouts and effects ready for another revision?",
+    "PhotoCraft lets you edit layered Photoshop files for free with familiar tools and shortcuts. It’s still in alpha, so work on a copy.",
   verdict: {
     intro:
-      "A headline can stay editable in Photoshop yet shift out of place on its way back from **PhotoCraft**.",
+      "**PhotoCraft** is a good fit for personal photo edits. Keep Photoshop if you rely on its plug-ins or need a client’s PSD to look exactly right.",
     good: [
       "**A teammate can still edit simple text in Photoshop.** A headline can keep its font and spacing even if its position shifts.",
       "**PhotoCraft is free and open source, with no account required.** You can work offline on Mac, Windows and Linux.",
@@ -46,7 +39,14 @@ export const photocraft: AppGuide = {
     height: 1250,
     alt: "The Bug Nebula in PhotoCraft with the red adjustment hidden",
   },
-  slides: [clipSlide(photocraftBrightness)],
+  slides: [
+    {
+      src: "/store-preview/guides/photocraft/photocraft-blend-clip.webp?v=74cbb22b28",
+      width: 1280,
+      height: 800,
+      alt: "A mountain photo open in PhotoCraft’s Layers panel.",
+    },
+  ],
   pairs: {
     windows: posterWindows,
     slides: [
@@ -67,8 +67,11 @@ export const photocraft: AppGuide = {
     ],
   },
   compatibility: {
-    heading: "Will your old PSDs look the same?",
-    body: "**Text, Levels and Curves looked right in our small Mac samples.** Masks, patterns, Hue/Saturation and clipping with blend modes showed differences.\n\nThe color comparison excludes 32-bit files and artboards.\n\n**A large PSD can exceed the web app’s memory limit.** PhotoCraft opened our 604 MB file but refused a 708 MB file. It estimated that the pixels alone needed 2.84 GB of memory, above its 2.15 GB limit.",
+    heading: "Will my PSD look the same in PhotoCraft?",
+    body: "**Check textures, shadows and highlights before you make changes.** Some looked flatter in PhotoCraft, even though they looked right again when we reopened the saved file in Photoshop.\n\n**If you’re sending the file back, check the text too.** A headline can stay editable but move out of place.",
+    warning: "Very large PSDs may not open in the web app.",
+    sampleDetails:
+      "**Text, Levels and Curves looked right in our small Mac samples.** Masks, patterns, Hue/Saturation and clipping with blend modes showed differences.\n\n**A large PSD can exceed the web app’s memory limit.** PhotoCraft opened our 604 MB file but refused a 708 MB file. It estimated that the pixels alone needed 2.84 GB of memory, above its 2.15 GB limit.",
     evidence: {
       label: "See all 26 results",
       href: "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/psd-import/mac-apps/README.md",
@@ -142,9 +145,7 @@ export const photocraft: AppGuide = {
       "Photoshop picture: The title is an image in this file, so changing the wording means replacing the lettering.",
     ],
   ],
-  credits: [
-    { text: "The hue and brightness clips show the version available here." },
-  ],
+  credits: [{ text: "The hue clip shows the version available here." }],
   activity: "**It doesn’t tell you how many new features shipped.**",
   original: "photoshop",
   reports: [photoshopReports],

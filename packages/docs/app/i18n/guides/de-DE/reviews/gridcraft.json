@@ -840,10 +840,6 @@
       "h": "fa5797f32586",
       "t": "Die Pivot-Tabelle von GridCraft zeigt Umsätze nach Region mit einer Spalte für jeden Monat."
     },
-    "rev:gridcraft:quickTake": {
-      "h": "a512f220bda9",
-      "t": "Nutze **GridCraft** für alleinige Arbeit. Hebe Filter auf, bevor du Zeilen löschst, denn ausgeblendete Zeilen können ebenfalls verschwinden."
-    },
     "orig:excel:perf.short[f9bacf4cae35]": {
       "h": "1509f561f241",
       "t": "Speichern"

@@ -45,8 +45,8 @@
       "t": "**SolidCraft eignet sich für neue Teile, die Sie zu drucken planen.** Skizzen bleiben bearbeitbar und es exportiert STL, 3MF und Zeichnungen mit mehreren Ansichten.\n\nFür Hobbyprojekte bietet SOLIDWORKS auch eine Makers-Edition für $48 pro Jahr. Kommerzielles SOLIDWORKS kann native Makers-Dateien nicht öffnen.\n\n**Behalten Sie SOLIDWORKS, wenn Kunden Ihre Skizzen oder Baugruppen überarbeiten müssen.** Eine STEP-Kopie lässt die Entwurfshistorie zurück.\n\nWenn Sie Schnitte für eine Fräse planen müssen, enthält SOLIDWORKS ein einfaches Fräsen im Abonnement. FreeCAD ist eine kostenlose Option für diese Aufgabe."
     },
     "rev:solidcraft:feedback": {
-      "h": "37000571f7df",
-      "t": "Wir haben SolidCraft 0.69.1 mit SOLIDWORKS Design Standard verglichen. Auf einem Mac versuchten wir, mit Codex in Agent-Native 0.2.2439 und SolidCraft 0.62.0 ein Bauteil zu erstellen. Der Chat konnte das Design sehen, hatte aber keine Werkzeuge, um es zu ändern. Für Tastenkürzel, Zeichnungsblätter und den Desktop-Chat stützten wir uns auf die Dokumentation von SolidCraft."
+      "h": "3467afa4c78a",
+      "t": "Wir haben SolidCraft mit SOLIDWORKS Design Standard verglichen. Auf einem Mac versuchten wir, mit Codex in Agent-Native 0.2.2439 und SolidCraft 0.62.0 ein Bauteil zu erstellen. Der Chat konnte das Design sehen, hatte aber keine Werkzeuge, um es zu ändern. Für Tastenkürzel und den Desktop-Chat haben wir die Dokumentation zu Version 0.69.1 von SolidCraft verwendet."
     },
     "rev:solidcraft:desc": {
       "h": "a94af6c76380",
@@ -61,8 +61,8 @@
       "t": "**Verwenden Sie Ihren eigenen Slicer.** Exportieren Sie Ihr Bauteil als STL- oder 3MF-Datei."
     },
     "rev:solidcraft:v.good[1]": {
-      "h": "3e0279788b70",
-      "t": "**Geben Sie der Werkstatt eine Zeichnung.** Platzieren Sie mehrere Ansichten eines Bauteils samt Maßen auf einem Blatt."
+      "h": "eb8427104310",
+      "t": "**Zeigen Sie ein Teil aus mehreren Blickwinkeln.** Wir haben Vorder- und Projektionsansichten auf einem Blatt platziert. Prüfen Sie die Maßlinien vor dem Senden. Einige überlappten sich."
     },
     "rev:solidcraft:v.good[2]": {
       "h": "1f1e187078dd",
@@ -85,24 +85,24 @@
       "t": "**SolidCraft war unter Windows am schnellsten beim Öffnen eines großen Modells, beim Verschieben eines Teils und beim Exportieren des Modells.** SOLIDWORKS öffnete das Modell und verschob ein Teil schneller als FreeCAD, aber FreeCAD exportierte es deutlich schneller. Das Modell verwendete viele identische Teile, daher können andere Konstruktionen andere Ergebnisse liefern.\n\nFreeCADs Verschieben war nur beim ersten Mal langsam."
     },
     "rev:solidcraft:method[0][0]": {
+      "h": "3f871abb0a6f",
+      "t": "Auf einem Mac in SolidCraft 0.62.0, der von Agent-Native installierten Web-Edition, haben wir doppelt auf ein Skizzenmaß geklickt und es auf 80 mm geändert. Wir haben Vorder- und Projektionsansichten mit dem Zeiger platziert. Nach der Extrusion haben wir unter Parameters 80 auf 60 mm geändert, das Teil gespeichert und erneut geöffnet. Das Maß zeigte weiterhin 60 mm an. Wir haben die Befehle von SolidCraft für Baugruppengelenke, Überlappungsprüfung, Bauteilgrößen, Muster, Spiegeln, Ausformung, Sweep, Abwicklung, Flächenverdickung sowie OBJ-, 3MF- und IGES-Exporte verwendet. Wir haben die Ergebnisse in der App geöffnet."
+    },
+    "rev:solidcraft:method[1][0]": {
       "h": "df3c66419458",
       "t": "Wir haben einen .sc-Entwurf aus der Webversion auf einem Mac erneut geöffnet."
     },
-    "rev:solidcraft:method[1][0]": {
+    "rev:solidcraft:method[2][0]": {
       "h": "164f69e45d8c",
       "t": "Ohne Plugins öffnete SolidCraft 0.73.0 unter Linux unsere STEP-Kontrolldatei, aber keines der 10 geprüften .sldprt-Bauteile. Wir haben nur das Öffnen getestet."
     },
-    "rev:solidcraft:method[2][0]": {
+    "rev:solidcraft:method[3][0]": {
       "h": "e885fd9264b6",
       "t": "Wir haben die Schnittansicht in SolidCraft 0.62.0 gespeichert. Das Bild zum Mesh-Export zeigt die Optionen in 0.69.1. Beide Bilder stammen aus der Web-App. Wir exportierten die Platte separat mit dem Mac-Befehlszeilentool von SolidCraft 0.75.0. Beide STL-Meshes waren geschlossen, mit weniger als 0,01 % Volumenfehler. Wir öffneten jede Datei in PrusaSlicer 2.7.2 und slicten sie mit 0,2 mm pro Schicht. Wir prüften die Werkzeugwege für alle 40 Schichten und die Vorschauen für die Schichten 1, 20 und 40. In SolidCraft 0.75.0 in Chromium unter Linux exportierten wir eine andere Platte als 3MF über Save As Mesh in der Qualität Standard. PrusaSlicer 2.7.2 slicte sie mit 0,2 mm pro Schicht. Wir prüften die Werkzeugwege für alle 20 Schichten. Das Desktop-Exportfenster und die direkte Verbindung zu einem Slicer haben wir nicht getestet."
     },
-    "rev:solidcraft:method[3][0]": {
+    "rev:solidcraft:method[4][0]": {
       "h": "9576d3bcdc23",
       "t": "SLDPRT ist das eigene Format von SOLIDWORKS, daher steht bei der Kompatibilität „Natives Format“. In die Gesamtnote fließt sie nicht ein."
-    },
-    "rev:solidcraft:method[4][0]": {
-      "h": "43fcab7af548",
-      "t": "Die Quellen für Nutzer-Feedback zu jeder App sind bei den jeweiligen Berichten aufgeführt. SolidCrafts Bugtracker zählt nicht dazu."
     },
     "rev:solidcraft:cred[0].text": {
       "h": "a25a28ec6ca2",
@@ -173,8 +173,8 @@
       "t": "Kann ich ein Bauteil ändern, ohne es neu zu zeichnen?"
     },
     "rev:solidcraft:story:revise-a-part.b[0].t[0]": {
-      "h": "b7e291444a56",
-      "t": "**Wenn Sie das Teil in SolidCraft entworfen haben, ändern Sie ein Maß in der Skizze, und das Teil wird neu aufgebaut.** Bei einer Montageplatte könnte das bedeuten, ein Schraubenloch zu verbreitern oder weiter vom Rand weg zu verschieben."
+      "h": "761594620edb",
+      "t": "**Doppelklicken Sie auf ein Maß in der Skizze und geben Sie die neue Größe ein.** Öffnen Sie bei einem extrudierten Teil Parameters und ändern Sie das Maß dort. Unsere neue Größe blieb nach dem Speichern und erneuten Öffnen erhalten."
     },
     "rev:solidcraft:story:revise-a-part.b[1].t[0]": {
       "h": "bd5c4d03f407",
@@ -413,8 +413,8 @@
       "t": "SOLIDWORKS enthält Visualize in Professional und Premium, nicht im Standard-Tarif. SolidCraft beschreibt einen integrierten Render-Arbeitsbereich."
     },
     "rev:solidcraft:note:interference": {
-      "h": "6db2d171a595",
-      "t": "Laut der STEP-Anleitung von SolidCraft überspringen Kollisionsprüfungen offene Flächen, daher werden nur geschlossene Volumenkörper geprüft."
+      "h": "357119095f8f",
+      "t": "SolidCraft fand die Überlappung zwischen zwei Volumenkörpern. Laut der STEP-Anleitung überspringt die Prüfung offene Flächen."
     },
     "rev:solidcraft:note:glb-export": {
       "h": "435326df8a4b",
@@ -425,16 +425,16 @@
       "t": "Beide können Blech abwickeln und die abgewickelte Form als DXF speichern."
     },
     "rev:solidcraft:note:constrained-sketches": {
-      "h": "8fdd6be89737",
-      "t": "Ändern Sie eine Bemaßung, und das Teil wird neu berechnet."
+      "h": "4f8f5016f014",
+      "t": "Eine Änderung im Parameters-Dialog von SolidCraft überstand das Speichern und erneute Öffnen des Teils."
     },
     "rev:solidcraft:note:assembly-motion": {
       "h": "db2d55abfb66",
       "t": "SOLIDWORKS nennt die Verbindungen „Mates“. SolidCraft nennt sie „Joints“."
     },
     "rev:solidcraft:note:dimensioned-drawings": {
-      "h": "12cab7cdb429",
-      "t": "Beide erstellen Zeichnungsblätter mit mehreren Ansichten und Bemaßungen."
+      "h": "832039e9fc6c",
+      "t": "SolidCraft übernahm Modellmaße in die Zeichnung, aber Linien überlappten sich und automatische Vorschläge waren nicht verfügbar."
     },
     "rev:solidcraft:note:step-files": {
       "h": "c6f13110a373",
@@ -449,16 +449,16 @@
       "t": "Weisen Sie einer Oberfläche eine Dicke zu, damit sie gefertigt werden kann."
     },
     "rev:solidcraft:note:threads": {
-      "h": "db751d24933b",
-      "t": "Beide können echte Gewinde modellieren."
+      "h": "527c65046c91",
+      "t": "In SolidCraft haben wir eine M5-Gewindebohrung platziert. Die Spiralgeometrie haben wir nicht überprüft."
     },
     "rev:solidcraft:note:exploded-views": {
       "h": "5a6bf87c60b1",
       "t": "Ziehen Sie eine Baugruppe auseinander, um zu zeigen, wie sie zusammenpasst."
     },
     "rev:solidcraft:note:iges-files": {
-      "h": "8599d1d7ee0e",
-      "t": "Ein älteres Austauschformat, nach dem manche Lieferanten noch fragen."
+      "h": "3cbba8d2206c",
+      "t": "SolidCraft öffnete die exportierte IGES-Datei erneut."
     },
     "rev:solidcraft:note:mesh-import": {
       "h": "cb57e0954023",
@@ -604,9 +604,9 @@
       "h": "c2f9cf3ad4cd",
       "t": "SolidCraft zeigt sein eingebautes Sample-Plate-Teil, bei dem das Öffnen von Section Analysis mit 25 mm einen schraffierten Schnitt durch die zentrale Bossbohrung und beide Seitenlöcher legt, sodass jedes Loch sichtbar durchgehend offen ist, und das Schließen des Schnitts dann die massive Platte wiederherstellt"
     },
-    "rev:solidcraft:quickTake": {
-      "h": "16341e257613",
-      "t": "Nutze **SolidCraft** für Teile, die du an einen Slicer schickst. Wähle die Desktop-App für eine direkte Verbindung."
+    "rev:solidcraft:method[5][0]": {
+      "h": "43fcab7af548",
+      "t": "Die Quellen für Nutzer-Feedback zu jeder App sind bei den jeweiligen Berichten aufgeführt. SolidCrafts Bugtracker zählt nicht dazu."
     }
   }
 }

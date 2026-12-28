@@ -9,8 +9,8 @@
       "t": "تمت المراجعة في ديسمبر 2026 · إصدار ما قبل ألفا"
     },
     "rev:designcraft:intro": {
-      "h": "ec7c8b677616",
-      "t": "يلائم مقال في مجلة العمود الأخير تمامًا. **هل ستظل القصة كاملة ملائمة** عندما يعيد مصمم آخر فتح التخطيط في InDesign؟"
+      "h": "13ca3a14deed",
+      "t": "يتيح لك DesignCraft تنسيق النشرات الإخبارية والمجلات والكتب من دون اشتراك في Adobe. تتطلب مشاركة تخطيط قابل للتحرير عناية أكبر مقارنة بإرسال ملف PDF."
     },
     "rev:designcraft:choice": {
       "h": "478375e0146a",
@@ -57,8 +57,8 @@
       "t": "DesignCraft بديل مجاني لـ InDesign للنشرات الإخبارية والمجلات والكتب. يتألق عند نشر ملف PDF، لكن مشاركة التخطيطات القابلة للتحرير أصعب."
     },
     "rev:designcraft:v.intro": {
-      "h": "55df6c2730fd",
-      "t": "قد تدفع فقرة كتابًا إلى تجاوز حد صفحاته. يمنحك ربط إطارات النص يدويًا في **DesignCraft** تحكمًا أكبر."
+      "h": "ef7e2cc3050e",
+      "t": "استخدم **DesignCraft** إذا كنت تسلّم ملف PDF نهائيًا. إذا كان مصمم آخر سيقوم بتحرير الملف، فتحقق من التخطيط في InDesign قبل تسليمه."
     },
     "rev:designcraft:v.good[0]": {
       "h": "7db000aded2b",
@@ -515,10 +515,6 @@
     "rev:designcraft:story:data-merge.clip.alt": {
       "h": "ba6a834fcc8f",
       "t": "إصدار DesignCraft على الويب يفتح Window وUtilities وData Merge مع عرض No data source حيث لا يؤدي النقر على Select Data Source إلى فتح منتقي ملفات ويعرض الرسالة Pass csv, rows, or bytes from the control channel ثم يؤدي إغلاق اللوحة إلى استعادة تخطيط الدعوة"
-    },
-    "rev:designcraft:quickTake": {
-      "h": "e9f34af098d5",
-      "t": "جرّب النسخة قبل الألفا من **DesignCraft** للنشرات التي تسلّمها بصيغة PDF. تحقق من ملفات IDML في InDesign قبل تسليمها."
     }
   }
 }

@@ -723,10 +723,6 @@
     "rev:open-webui:story:extra-setup.clip.alt": {
       "h": "436d70387991",
       "t": "격리된 Open WebUI 0.14.3 Admin Settings Web Search 페이지에서 Enable Web Search를 켜면 Web Search Confirmation 토글, 닫힌 Web Search Engine 선택기, Search Limits, Domain Filter List가 나타나고 끄면 다시 숨겨지며 API 키 입력, 엔진 선택, 검색 실행은 없습니다"
-    },
-    "rev:open-webui:quickTake": {
-      "h": "3e8bb06f2062",
-      "t": "로컬 채팅에는 **Open WebUI**를 선택하세요. 전체판은 문서 검색을 제공하지만 설치판에는 빠져 있습니다."
     }
   }
 }

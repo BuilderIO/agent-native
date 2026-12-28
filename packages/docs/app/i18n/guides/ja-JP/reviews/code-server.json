@@ -53,8 +53,8 @@
       "t": "VS Code (OSS) は、既存のプロジェクトを Agent-Native で開けますが、拡張機能カタログには Microsoft の人気ツールがいくつかありません。"
     },
     "rev:code-server:v.intro": {
-      "h": "53b3c743d251",
-      "t": "ショートカットは **VS Code (OSS)** についてこられます。Microsoftの拡張機能の一部は置いていかなければならないかもしれません。"
+      "h": "fef3dd38c186",
+      "t": "**VS Code (OSS)** は、既存のプロジェクトを Agent-Native で開きます。一部の Microsoft 拡張機能は利用できないため、移行する前に Open VSX を確認してください。"
     },
     "rev:code-server:v.good[0]": {
       "h": "da67e840fbf0",
@@ -911,10 +911,6 @@
     "rev:code-server:story:extensions.clip.alt": {
       "h": "d97fcd8aec76",
       "t": "code-server で Pylance を検索しても拡張機能は見つかりません。"
-    },
-    "rev:code-server:quickTake": {
-      "h": "96b80f33c863",
-      "t": "さまざまな機器からアクセスするために **VS Code (OSS)** を自分でホストしてください。訪問者がホストでコマンドを実行できるため、そのアクセスを守ってください。"
     }
   }
 }

@@ -49,8 +49,8 @@
       "t": "Super Productivity는 시간 단위로 업무를 계획하는 사람을 위한 무료 할 일 목록 앱입니다. 타이머와 하루 계획표가 있어 예상 시간을 합산해 줍니다. 한 사람이 한 컴퓨터에서 쓰기에 적합하고, 하루 종일 휴대폰으로 작업을 추가하거나 프로젝트를 공유한다면 Todoist가 더 잘 맞습니다."
     },
     "rev:super-productivity:v.intro": {
-      "h": "be4f95404cb1",
-      "t": "시간 견적을 비워 두면 오후 작업이 **Super Productivity**의 일일 합계에서 사라질 수 있습니다."
+      "h": "49ee39d04f8c",
+      "t": "**Super Productivity**는 하루 일정을 계획하고 각 작업에 소요된 시간을 추적하는 데 도움을 줍니다. 팀원과 함께 업무를 계획하려면 Todoist가 더 좋습니다."
     },
     "rev:super-productivity:v.good[0]": {
       "h": "8fd6c051f0d3",
@@ -503,10 +503,6 @@
     "rev:super-productivity:story:use-on-a-phone.b[3].img[0].detail": {
       "h": "35e2c7a24f86",
       "t": "휴대폰 스크린샷"
-    },
-    "rev:super-productivity:quickTake": {
-      "h": "c961dd2715f8",
-      "t": "휴대폰 동기화를 원하면 개발자에게서 **Super Productivity**를 받으세요. Agent-Native 에디션은 작업을 한 컴퓨터에만 둡니다."
     },
     "rev:super-productivity:story:plan-a-day.b[3].img[0].alt": {
       "h": "54a1fe6d1211",

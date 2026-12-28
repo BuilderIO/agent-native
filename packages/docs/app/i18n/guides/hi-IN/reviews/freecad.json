@@ -591,10 +591,6 @@
     "rev:freecad:story:moving-assembly.clip.alt": {
       "h": "e567ed1ac76f",
       "t": "FreeCAD के exploded दृश्य में दो स्क्रू एक प्लेट से ऊपर उठते हैं।"
-    },
-    "rev:freecad:quickTake": {
-      "h": "034a5eff2844",
-      "t": "कई आकारों में बनाने वाले पुर्जों के लिए **FreeCAD** चुनें। स्प्रेडशीट हर संस्करण की मोटाई तय कर सकती है।"
     }
   }
 }

@@ -499,10 +499,6 @@
     "rev:texturecraft:story:game-textures.clip.alt": {
       "h": "5ed29f06f67e",
       "t": "In TextureCraft listet Budget maps, wie viel Speicher die Texturkarten einer Vase aus Ziegelstein und ihres Ständers benötigen. Die Wahl komprimierter Formate ohne Mip-Ebenen senkt die Gesamtmenge von 29.33 MB auf 7 MB. Dann schließt sich das Fenster."
-    },
-    "rev:texturecraft:quickTake": {
-      "h": "1e9a4751ec88",
-      "t": "Bei einem neuen Projekt in **TextureCraft** kannst du auf der flachen Textur malen und jeden Strich am Modell sehen."
     }
   }
 }

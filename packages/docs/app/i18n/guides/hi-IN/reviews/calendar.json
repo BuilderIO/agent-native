@@ -53,8 +53,8 @@
       "t": "Agent-Native Calendar Google Calendar के ऊपर मल्टी-अकाउंट प्लानिंग, स्लॉट खोज और बुकिंग लिंक्स जोड़ता है। देखें कि यह क्या जोड़ता है और Google Calendar कहाँ जीतता है।"
     },
     "rev:calendar:v.intro": {
-      "h": "9b97c60ed3f6",
-      "t": "समय क्षेत्रों के बीच शेड्यूल कर रहे हैं? **Agent-Native Calendar** दोनों शहरों की घड़ियाँ साथ दिखाता है और इवेंट Google Calendar में रखता है।"
+      "h": "c8b7ff402761",
+      "t": "**Agent-Native Calendar** आपके डेस्क पर कई Google कैलेंडरों में से समय ढूँढने में मदद करता है। अलर्ट के लिए अपने फ़ोन पर Google Calendar रखें।"
     },
     "rev:calendar:v.good[0]": {
       "h": "6c04f3692d0e",
@@ -499,10 +499,6 @@
     "rev:calendar:story:week-planning.b[3].img[0].alt": {
       "h": "25c1d8a13c42",
       "t": "Agent-Native Calendar में सिंथेटिक सप्ताह, Scheduling, Meet with और My calendars वाला साइडबार, इवेंट पैनल में Find a new time, और ओवरलैपिंग मीटिंग के लिए 1 PM और 2 PM सुझाता वैकल्पिक Conflict Preview mod दिखाते हुए"
-    },
-    "rev:calendar:quickTake": {
-      "h": "a220dc4c2619",
-      "t": "डेस्क पर योजना के लिए **Agent-Native Calendar** उपयोग करें। फ़ोन अलर्ट और दोहराए जाने वाले इवेंट आयात के लिए Google Calendar रखें।"
     }
   }
 }

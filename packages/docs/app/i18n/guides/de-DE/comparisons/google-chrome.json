@@ -153,8 +153,8 @@
       "t": "Brave mit fünf Tabs in der linken Seitenleiste und einem erfundenen Magazin namens Larkhollow Journal mit Fotos eines Sees, eines Berggipfels und eines Küstenleuchtturms"
     },
     "alt:google-chrome:app:brave.slides[2].alt": {
-      "h": "77c9ffa1c576",
-      "t": "Eine erfundene Harbor-Picknick-Notizseite in Brave. Die Seite scrollt an farbigen Karten vorbei nach unten, hält an und scrollt dann zurück nach oben."
+      "h": "59a2339737d2",
+      "t": "Lofoten in Brave durchsuchen, dann mit einem Klick zwei Orte nebeneinander in der geteilten Ansicht sehen."
     },
     "alt:google-chrome:app:brave.slides[3].alt": {
       "h": "46833aaba8a3",
@@ -273,8 +273,8 @@
       "t": "**Jedes Projekt bekommt seine eigenen Tabs.** Sie können bis zu vier Seiten in ein Fenster setzen oder einen Link ansehen, ohne Ihre Stelle zu verlieren."
     },
     "alt:google-chrome:app:zen.bad": {
-      "h": "4a7092a58bff",
-      "t": "**Zen braucht Firefox-Add-ons statt Chrome-Erweiterungen und hat keine Handy-App.** Ein geschütztes Testvideo lief in Zen 1.28b auf einem Mac. Netflix haben wir nicht ausprobiert."
+      "h": "35d9a33959ba",
+      "t": "**Zen braucht Firefox-Add-ons statt Chrome-Erweiterungen und hat keine Handy-App.**"
     },
     "alt:google-chrome:app:zen.slides[0].alt": {
       "h": "a5115b13e8f0",
@@ -305,8 +305,8 @@
       "t": "**Sie können einen Link prüfen, ohne Ihre Stelle zu verlieren.** Glance öffnet ihn über der aktuellen Seite. Schließen Sie ihn oder behalten Sie ihn als Tab. Bis zu vier Seiten können auch nebeneinander stehen."
     },
     "alt:google-chrome:app:zen.rev.bad[0]": {
-      "h": "cc092ca14b0e",
-      "t": "**Netflix selbst haben wir in Zen nicht ausprobiert.** Ein geschütztes Testvideo lief in 1.28b auf einem Mac. Laut Zen lief geschütztes Video in 1.27.1b nicht."
+      "h": "2af3a84e8fff",
+      "t": "**Testen Sie Ihren Streaming-Dienst vor dem Wechsel.** Zen spielte geschützte Videos auf einem Mac ab, aber Netflix haben wir nicht geprüft."
     },
     "alt:google-chrome:app:zen.rev.bad[1]": {
       "h": "21f735352c6d",
@@ -525,12 +525,12 @@
       "t": "Google Chrome mit fünf Tabs oben, drei davon in einer blauen Tabgruppe „Winter trip“. Zu sehen ist ein erfundener Artikel aus dem Larkhollow Journal mit dem Foto eines Leuchtturms an der Küste."
     },
     "orig:google-chrome:perf.summary": {
-      "h": "a1947ce5c235",
-      "t": "**Firefox und Zen haben alle drei Aufgaben schneller abgeschlossen als Chrome und Brave**, und eine Seite mit Vorschaubildern deutlich schneller gezeichnet. Chrome und Brave lagen bei allen drei Aufgaben eng beieinander."
+      "h": "978d55c0630e",
+      "t": "**Firefox und Zen zeichneten Miniaturen etwa viermal so schnell wie Chrome und Brave.** Das war der größte Abstand bei drei anspruchsvollen lokalen Seiten unter macOS. Firefox und Zen öffneten außerdem ein langes Handbuch und sortierten eine große Tabelle schneller. Chrome und Brave lagen durchgehend nah beieinander."
     },
     "orig:google-chrome:perf.scope": {
-      "h": "57778abae4c2",
-      "t": "Drei Aufgaben, jeweils drei Durchläufe auf einem Mac mini."
+      "h": "566b0b4dc2e0",
+      "t": "Drei anspruchsvolle Seiten, gespeichert auf einem Mac mini, jeweils drei Durchläufe. Diese Noten messen nicht, wie schnell Websites laden."
     },
     "orig:google-chrome:perf.method": {
       "h": "8ad0495ce7a8",
@@ -565,8 +565,8 @@
       "t": "Für die meisten würden wir mit **Firefox** starten. Hängt Ihre Arbeit von Chrome-Erweiterungen ab, macht **Brave** den Wechsel leichter. **Zen** würden wir für Dutzende Tabs über verschiedene Projekte wählen. Wenn Googles enge Integration über Ihre Geräte Sie produktiv hält, bleiben Sie bei **Chrome**."
     },
     "cmp:google-chrome:method": {
-      "h": "bbb7fa4a7171",
-      "t": "Zuletzt aktualisiert im Dezember 2026. Die Funktionstabelle vergleicht Google Chrome, Brave, Zen und Firefox. Wir haben die Websites der Anbieter, Dokumentationen, Versionshinweise und öffentlichen Quellcode sowie unabhängige Anleitungen herangezogen. Die Profile in Zen haben wir selbst in Zen 1.27.1b auf einem Mac geprüft. Wo wir keine Antwort finden konnten, sagen wir das.\n\nEin Gemini-Modell hat uns dabei geholfen, die Nutzerbewertungen auf dieser Seite zu sortieren. Google, der Anbieter des Modells, entwickelt auch Google Chrome.\n\nGoogle Chrome ist eine Marke von Google LLC. Dieser Ratgeber wird weder von Google unterstützt noch besteht eine Verbindung zu Google."
+      "h": "af3c5ae2bce1",
+      "t": "Zuletzt aktualisiert im Dezember 2026. Die Funktionstabelle vergleicht Google Chrome, Brave, Zen und Firefox. Wir haben die Websites der Anbieter, Dokumentationen, Versionshinweise und öffentlichen Quellcode sowie unabhängige Anleitungen herangezogen. Die Profile in Zen haben wir selbst in Zen 1.27.1b auf einem Mac geprüft. Wir haben geschützte Videos in Chrome, Brave 1.101.68 und Zen 1.28b auf einem Mac abgespielt. In Firefox haben wir es nicht ausprobiert. Wo wir keine Antwort finden konnten, sagen wir das.\n\nEin Gemini-Modell hat uns dabei geholfen, die Nutzerbewertungen auf dieser Seite zu sortieren. Google, der Anbieter des Modells, entwickelt auch Google Chrome.\n\nGoogle Chrome ist eine Marke von Google LLC. Dieser Ratgeber wird weder von Google unterstützt noch besteht eine Verbindung zu Google."
     },
     "cmp:google-chrome:row:chrome-web-store-extensions.note": {
       "h": "6f17571866a4",
@@ -601,8 +601,8 @@
       "t": "Google Chrome: Nur sehr aufdringliche Werbung. Firefox: Bekannte Tracker werden automatisch blockiert, für die Werbung selbst brauchen Sie jedoch eine Erweiterung. Zen wählt bei der Einrichtung uBlock Origin vor, eine kostenlose Erweiterung, sofern sie verfügbar ist. Sie können ablehnen."
     },
     "cmp:google-chrome:row:netflix-and-other-protected-video.note": {
-      "h": "e92e8e3bf971",
-      "t": "Ein geschütztes Testvideo lief in Chrome, Brave 1.101.68 und Zen 1.28b auf einem Mac. In Brave musste zuerst Widevine eingeschaltet werden. Netflix haben wir nicht ausprobiert. Google führt Firefox Browser als Widevine-fähig auf; darin haben wir kein Video abgespielt."
+      "h": "9e8bc7ad5a24",
+      "t": "Chrome, Brave und Zen spielten geschützte Videos auf einem Mac ab. Schalten Sie in Brave zuerst Widevine ein. Google führt Firefox als kompatibel auf. Netflix haben wir nicht geprüft."
     },
     "cmp:google-chrome:row:private-windows.note": {
       "h": "dd23d59fb0de",
@@ -697,8 +697,8 @@
       "t": "**Wie er Tabs trennt, die Sie behalten, von Tabs, die Sie nicht behalten.**"
     },
     "cmp:google-chrome:fb[2].miss": {
-      "h": "b842f5672d50",
-      "t": "**Nutzer wünschen sich mehr Tempo und freien Speicher.** Manche finden Seiten langsam oder nicht reagierend. Andere sagen, Zen nutzt viel RAM."
+      "h": "e496d224637d",
+      "t": "**Hohe Speichernutzung und Verlangsamungen.** Manche finden Seiten langsam oder nicht reagierend. Andere sagen, Zen nutzt viel RAM."
     },
     "cmp:google-chrome:fb[2].q[0].text": {
       "h": "f7374a2c7852",
@@ -717,8 +717,8 @@
       "t": "Hacker News, 2026"
     },
     "cmp:google-chrome:trial.summary": {
-      "h": "a1947ce5c235",
-      "t": "**Firefox und Zen haben alle drei Aufgaben schneller abgeschlossen als Chrome und Brave**, und eine Seite mit Vorschaubildern deutlich schneller gezeichnet. Chrome und Brave lagen bei allen drei Aufgaben eng beieinander."
+      "h": "978d55c0630e",
+      "t": "**Firefox und Zen zeichneten Miniaturen etwa viermal so schnell wie Chrome und Brave.** Das war der größte Abstand bei drei anspruchsvollen lokalen Seiten unter macOS. Firefox und Zen öffneten außerdem ein langes Handbuch und sortierten eine große Tabelle schneller. Chrome und Brave lagen durchgehend nah beieinander."
     },
     "cmp:google-chrome:trial.method": {
       "h": "8ad0495ce7a8",
@@ -841,8 +841,8 @@
       "t": "Google Chrome mit fünf Tabs oben, drei davon in einer blauen Tabgruppe „Winter trip“, mit einem erfundenen Larkhollow-Journal-Artikel und einem Foto eines Küstenleuchtturms"
     },
     "alt:google-chrome:app:brave.slides[2].clip.alt": {
-      "h": "77c9ffa1c576",
-      "t": "Eine erfundene Harbor-Picknick-Notizseite in Brave. Die Seite scrollt an farbigen Karten vorbei nach unten, hält an und scrollt dann zurück nach oben."
+      "h": "59a2339737d2",
+      "t": "Lofoten in Brave durchsuchen, dann mit einem Klick zwei Orte nebeneinander in der geteilten Ansicht sehen."
     },
     "orig:google-chrome:win.alt": {
       "h": "e9cbf3c155aa",

@@ -588,10 +588,6 @@
       "h": "3c7e65e4541c",
       "t": "**在我們的三項流程圖工作中，Excalidraw 整體最快。** Graphviz Online 最快開啟圖表，但在修改標籤或替換圖表時，比另外兩款慢得多。OmniGraffle 開啟圖表最慢。"
     },
-    "rev:graphviz:quickTake": {
-      "h": "44f46f902761",
-      "t": "如果你的圖從連線清單開始，就選 **Graphviz Online**。敏感圖不要放進共享連結。"
-    },
     "rev:graphviz:v.bad[4]": {
       "h": "7e39f6df81ed",
       "t": "**非常大的地圖可能在瀏覽器中失敗。**一個人在 2022 年回報，大型圖表在網頁編輯器中無法開啟。"

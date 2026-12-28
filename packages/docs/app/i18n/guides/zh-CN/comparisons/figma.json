@@ -132,42 +132,6 @@
       "h": "c29f586e7bb6",
       "t": "FigCraft 可让您离线设计，并且无需账号就能**将屏幕关联成可点击的原型**。"
     },
-    "alt:figma:app:figcraft.slides[0].alt": {
-      "h": "2ee0c68984a5",
-      "t": "FigCraft 开发者视图中的咖啡应用界面，右侧面板显示选中按钮的尺寸、位置、圆角半径、颜色和 CSS"
-    },
-    "alt:figma:app:figcraft.slides[1].alt": {
-      "h": "f2b03ef2bd4c",
-      "t": "FigCraft 中的扁平风格海报，名为 First light，紫色山丘后方升起一轮黄色太阳。指针将太阳向上拖到天空中，再将它拖回山丘后方。"
-    },
-    "alt:figma:app:figcraft.slides[1].clip.alt": {
-      "h": "f2b03ef2bd4c",
-      "t": "FigCraft 中的扁平风格海报，名为 First light，紫色山丘后方升起一轮黄色太阳。指针将太阳向上拖到天空中，再将它拖回山丘后方。"
-    },
-    "alt:figma:app:figcraft.slides[2].alt": {
-      "h": "7a6a036a9def",
-      "t": "FigCraft 中的矩形随圆角半径变化，在直角和圆角之间切换。"
-    },
-    "alt:figma:app:figcraft.slides[2].clip.alt": {
-      "h": "7a6a036a9def",
-      "t": "FigCraft 中的矩形随圆角半径变化，在直角和圆角之间切换。"
-    },
-    "alt:figma:app:figcraft.slides[3].alt": {
-      "h": "1f91248d3356",
-      "t": "调整 FigCraft 中一张虚构渡轮卡片样稿的自动布局间距。"
-    },
-    "alt:figma:app:figcraft.slides[4].alt": {
-      "h": "1c5d1d3f30e4",
-      "t": "FigCraft 中并排放着一张海报、一本节目册封面和一张票券，三者都展示了葛饰北斋的富士山版画。海报处于选中状态，左侧显示页面和图层，右侧显示尺寸和颜色。"
-    },
-    "alt:figma:app:figcraft.slides[5].alt": {
-      "h": "f7759dc703ff",
-      "t": "在 FigCraft 画布上拖动一张虚构的 Mountain Weather 卡片。"
-    },
-    "alt:figma:app:figcraft.slides[5].clip.alt": {
-      "h": "f7759dc703ff",
-      "t": "在 FigCraft 画布上拖动一张虚构的 Mountain Weather 卡片。"
-    },
     "alt:figma:app:figcraft.rev.intro": {
       "h": "de576b33c7a3",
       "t": "**个人项目可以保存在您的电脑上。**共享组件需要服务器，但 Get 安装的版本无法连接到该服务器。"
@@ -185,8 +149,8 @@
       "t": "**试试新布局，同时保留旧布局。**你可以在同一个文件中为早期版本命名并保留它们。"
     },
     "alt:figma:app:figcraft.rev.good[3]": {
-      "h": "327d7fa3558d",
-      "t": "**在一处更改按钮颜色。** 四个关联副本全部更新了新颜色。"
+      "h": "c8e9544df599",
+      "t": "**更改主按钮的颜色，关联的副本会同步更新。**"
     },
     "alt:figma:app:figcraft.rev.bad[0]": {
       "h": "c142b766058b",
@@ -792,10 +756,6 @@
       "h": "541823f5d23f",
       "t": "在 OpenPencil 中打开 IT-Wallet 设计稿，选中标题下方的文字，该应用会警告有 5 种字体不可用或已被替换"
     },
-    "alt:figma:app:figcraft.slides[3].clip.alt": {
-      "h": "1f91248d3356",
-      "t": "调整 FigCraft 中一张虚构渡轮卡片样稿的自动布局间距。"
-    },
     "alt:figma:app:openpencil.slides[1].clip.alt": {
       "h": "48e74ea314de",
       "t": "OpenPencil 中的 Summit Pass 卡片。珊瑚色的 EARLY ACCESS 徽标填充色在取色器中从珊瑚色拖到皇家蓝 #4AB7FF，然后又撤销回珊瑚色。"
@@ -847,6 +807,14 @@
     "cmp:figma:speed[FigCraft]": {
       "h": "1256d1b10d2d",
       "t": "FigCraft 的评分针对查看与 Figma 相同的文件，不包括编辑。OpenPencil 和 Agent-Native Design 按编辑表现评分。"
+    },
+    "alt:figma:app:figcraft.slides[0].alt": {
+      "h": "0872cc2da6cf",
+      "t": "在 FigCraft 中，随着页面变窄，六张旅行卡片换行排列为更少的列。"
+    },
+    "alt:figma:app:figcraft.slides[0].clip.alt": {
+      "h": "0872cc2da6cf",
+      "t": "在 FigCraft 中，随着页面变窄，六张旅行卡片换行排列为更少的列。"
     }
   }
 }

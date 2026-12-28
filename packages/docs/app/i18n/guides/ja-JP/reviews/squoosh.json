@@ -599,10 +599,6 @@
     "rev:squoosh:story:formats-and-limits.clip.alt": {
       "h": "ef26d0b3880a",
       "t": "Squoosh は写真を 200 kB の制限内に収め、191 kB にします。"
-    },
-    "rev:squoosh:quickTake": {
-      "h": "60506a41c3f6",
-      "t": "手作業で調整する価値のある画像なら**Squoosh**を使い、フォルダ全体ならTinyPNGの方が簡単です。"
     }
   }
 }

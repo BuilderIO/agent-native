@@ -57,8 +57,8 @@
       "t": "La versión completa de Immich guarda copias de seguridad de las fotos de tu móvil en un servidor que gestionas tú y te permite encontrarlas por cara o descripción."
     },
     "rev:immich:v.intro": {
-      "h": "26e66b9062f1",
-      "t": "Respaldar fotos familiares por sí solo puede dejar atrás años de organización. **Immich** necesita su base de datos para restaurar álbumes y nombres."
+      "h": "b4012ae2f094",
+      "t": "**Immich** te permite guardar las fotos de tu familia en un servidor que tú controlas. Para copias de seguridad del móvil y búsqueda facial, instala el servidor completo desde el sitio web de Immich."
     },
     "rev:immich:v.good[0]": {
       "h": "75473c53afd9",
@@ -515,10 +515,6 @@
     "rev:immich:story:share-an-album.clip.alt": {
       "h": "0e9823dae0f9",
       "t": "Immich 4.0.1 autohospedado que muestra un álbum ficticio Coastal Lights donde abrir Compartir y Opciones y desplazarse por el formulario de creación de enlace muestra las opciones de contraseña, caducidad, metadatos, descarga y subida, y cancelar vuelve al álbum sin crear un enlace"
-    },
-    "rev:immich:quickTake": {
-      "h": "003f752664a8",
-      "t": "Aloja tus fotos familiares con **Immich**. Su editor web puede recortar, girar y voltear imágenes."
     }
   }
 }

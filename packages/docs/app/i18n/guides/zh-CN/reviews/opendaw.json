@@ -463,10 +463,6 @@
     "rev:opendaw:story:saving.clip.alt": {
       "h": "95be6411a97d",
       "t": "openDAW Studio 网页版应用中有个预置的鼓和贝斯项目，应用菜单高亮了用于可移植 .odb 捆绑包的 Save Bundle File to Disk，然后按 Escape 关闭菜单回到项目"
-    },
-    "rev:opendaw:quickTake": {
-      "h": "e001144e855f",
-      "t": "试试 **openDAW** 的内置乐器。依赖 VST 插件的部分请以音频形式带入。"
     }
   }
 }

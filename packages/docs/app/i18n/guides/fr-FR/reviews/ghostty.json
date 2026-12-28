@@ -9,8 +9,8 @@
       "t": "Vérifié en décembre 2026 · Ghostty 1.4.0 · Mac et Linux"
     },
     "rev:ghostty:intro": {
-      "h": "ecb16f7c4561",
-      "t": "Ghostty est un terminal gratuit qui s’ouvre directement dans votre shell, avec des onglets, des volets et une fonction de recherche. Il vous laisse gérer le reste. **Selon l’aide que Warp vous apporte aujourd’hui, cela peut vous sembler apaisant ou dépouillé.**"
+      "h": "5470035104bf",
+      "t": "Ghostty est un terminal gratuit qui s’ouvre directement sur la ligne de commande. Vous pouvez diviser la fenêtre en volets et commencer à travailler sans compte."
     },
     "rev:ghostty:choice": {
       "h": "3b70a85d663a",
@@ -57,8 +57,8 @@
       "t": "Ghostty est un terminal gratuit avec des onglets, des volets partagés et une recherche. Découvrez comment il se compare à Warp pour les commandes courantes et le travail en équipe."
     },
     "rev:ghostty:v.intro": {
-      "h": "a2da5deda771",
-      "t": "**Ghostty** surligne chaque correspondance visible dans un journal. Décider quelle commande essayer ensuite vous appartient."
+      "h": "7715dc10bc58",
+      "t": "**Ghostty** convient aux personnes qui connaissent déjà leur shell. Restez sur Warp si vous comptez sur les suggestions de commandes intégrées ou si vous partagez des liens vers les sorties de commandes avec vos coéquipiers."
     },
     "rev:ghostty:v.good[0]": {
       "h": "83a7d15fd1de",
@@ -85,20 +85,8 @@
       "t": "**Vous ne pouvez pas restaurer votre disposition sous Linux.** Les réglages de Ghostty permettent de rouvrir les onglets et les volets sur Mac. Sous Linux, vous devrez les réorganiser, et il n’existe pas de version Windows."
     },
     "rev:ghostty:win.alt": {
-      "h": "55c06dc392eb",
-      "t": "Sortie d’un journal Git dans Ghostty, avec des repères verts et rouges à côté de chaque fichier modifié et l’invite de commande en bas"
-    },
-    "rev:ghostty:slides[0].alt": {
-      "h": "bfd7aa7fccf9",
-      "t": "Ghostty parcourt les résultats de recherche dans la sortie du terminal."
-    },
-    "rev:ghostty:slides[0].clip.alt": {
-      "h": "bfd7aa7fccf9",
-      "t": "Ghostty parcourt les résultats de recherche dans la sortie du terminal."
-    },
-    "rev:ghostty:slides[1].alt": {
-      "h": "b0efaa928374",
-      "t": "Palette de commandes de Ghostty ouverte au-dessus d’un journal Git, avec les actions « split typed » et « matching » affichées"
+      "h": "15a80b0093c3",
+      "t": "Ghostty affiche le journal Git à côté des fichiers modifiés et de git status."
     },
     "rev:ghostty:perf": {
       "h": "be55ce466205",
@@ -180,14 +168,6 @@
       "h": "f14471e4a19a",
       "t": "Divisez la fenêtre dans n’importe quelle direction, faites glisser un volet à l’endroit qui vous convient et créez un onglet par projet. Une personne qui utilise jusqu’à 100 volets a trouvé que quitter iTerm2 était « much easier than I expected »."
     },
-    "rev:ghostty:story:panes.b[2].img[0].alt": {
-      "h": "eda3fc157508",
-      "t": "Une fenêtre Ghostty avec un journal Git à gauche, une liste de fichiers modifiés en haut à droite et git status en dessous"
-    },
-    "rev:ghostty:story:panes.b[3].t[0]": {
-      "h": "52e89f73837a",
-      "t": "**Sur Mac, il faut activer un réglage pour les retrouver après avoir quitté l’application, et ce n’est pas possible sous Linux.** Sur Mac, réglez window-save-state sur always et Ghostty restaurera vos onglets et vos volets. Par défaut, Warp rouvre les onglets, les volets et les résultats récents."
-    },
     "rev:ghostty:story:panes.credit[0]": {
       "h": "949b2bad4e06",
       "t": "Sources : "
@@ -223,18 +203,6 @@
     "rev:ghostty:story:search.b[0].t[0]": {
       "h": "fb4eb70f2200",
       "t": "**La recherche couvre tout le volet.** Appuyez sur Command-F sur Mac ou Ctrl-Shift-F sur Linux pour retrouver une erreur dans l’historique défilant."
-    },
-    "rev:ghostty:story:search.b[1].img[0].alt": {
-      "h": "34ab7b454b17",
-      "t": "Ghostty saute entre les lignes correspondantes dans le terminal et surligne le résultat courant en orange"
-    },
-    "rev:ghostty:story:search.b[2].t[0]": {
-      "h": "24d320a9690f",
-      "t": "Sur Mac, vous pouvez appuyer sur Command-G pour passer au résultat suivant. La zone de recherche indique le résultat affiché et le nombre de résultats."
-    },
-    "rev:ghostty:story:search.b[3].t[0]": {
-      "h": "31d1120d11d9",
-      "t": "**Warp affine mieux les résultats.** Il peut rechercher dans la sortie d’une seule commande ou masquer chaque ligne sans correspondance, ce qui est pratique dans un long journal."
     },
     "rev:ghostty:story:search.credit[0]": {
       "h": "949b2bad4e06",
@@ -640,9 +608,21 @@
       "t": "Terminal Ghostty 1.4.0 avec trois commandes synthétiques aux invites fieldnotes, où seules les trois lignes de sortie de la deuxième commande sont surlignées après un triple-clic Command, tandis que la ligne de commande, les invites et les sorties voisines restent non sélectionnées",
       "h": "8677792ab28b"
     },
-    "rev:ghostty:quickTake": {
-      "h": "22054268c8e5",
-      "t": "Essayez **Ghostty** comme terminal Mac avec un raccourci déroulant. Sous Linux, il faudra reconstruire les dispositions de volets à la réouverture."
+    "rev:ghostty:slides[0].alt": {
+      "h": "2cca66c00fca",
+      "t": "Recherche de split dans la palette de commandes de Ghostty."
+    },
+    "rev:ghostty:story:panes.b[2].t[0]": {
+      "h": "52e89f73837a",
+      "t": "**Sur Mac, il faut activer un réglage pour les retrouver après avoir quitté l’application, et ce n’est pas possible sous Linux.** Sur Mac, réglez window-save-state sur always et Ghostty restaurera vos onglets et vos volets. Par défaut, Warp rouvre les onglets, les volets et les résultats récents."
+    },
+    "rev:ghostty:story:search.b[1].t[0]": {
+      "h": "24d320a9690f",
+      "t": "Sur Mac, vous pouvez appuyer sur Command-G pour passer au résultat suivant. La zone de recherche indique le résultat affiché et le nombre de résultats."
+    },
+    "rev:ghostty:story:search.b[2].t[0]": {
+      "h": "31d1120d11d9",
+      "t": "**Warp affine mieux les résultats.** Il peut rechercher dans la sortie d’une seule commande ou masquer chaque ligne sans correspondance, ce qui est pratique dans un long journal."
     }
   }
 }

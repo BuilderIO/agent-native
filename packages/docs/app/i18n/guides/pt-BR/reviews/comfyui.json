@@ -57,8 +57,8 @@
       "t": "O ComfyUI permite salvar as etapas usadas para criar uma imagem e reutilizá-las de graça. Vale a pena ter esse trabalho extra de configuração quando você pode começar com uma frase no Midjourney?"
     },
     "rev:comfyui:v.intro": {
-      "h": "e8e88d0e6b98",
-      "t": "Precisa de outra foto no mesmo estilo? **ComfyUI** pode salvar o fluxo de trabalho dentro do PNG original."
+      "h": "4df958442483",
+      "t": "O **ComfyUI** permite salvar uma sequência de edições de imagem e reutilizá-la com novas fotos. O Midjourney exige menos configuração se você só quiser testar uma ideia."
     },
     "rev:comfyui:v.good[0]": {
       "h": "4b194688b196",
@@ -529,8 +529,8 @@
       "t": "O fluxo de trabalho acima usa o preenchimento SD 1.5 no seu próprio computador. Para mais controle sobre a forma de uma substituição, um modelo de controle pode seguir um contorno ou uma pose. Ainda não tentamos essa etapa extra."
     },
     "rev:comfyui:story:recipe-in-picture.clip.alt": {
-      "h": "6e692895487e",
-      "t": "A tela em branco do ComfyUI onde soltar um PNG de fluxo de trabalho salvo restaura quatro nós conectados (Load Image, Upscale Image, Sharpen Image e Preview Image) com suas configurações e uma prévia vazia, e depois limpar o fluxo de trabalho volta à tela em branco"
+      "h": "c53bbd0591a6",
+      "t": "Quatro nós conectados aparecem no canvas do ComfyUI e, em seguida, o canvas é limpo."
     },
     "rev:comfyui:story:boxes.clip.alt": {
       "h": "5f9785cc6a28",
@@ -551,10 +551,6 @@
     "rev:comfyui:story:many-pictures.b[2].img[1].detail": {
       "h": "3fb0cf8301a2",
       "t": "ComfyUI API 600x450"
-    },
-    "rev:comfyui:quickTake": {
-      "h": "dd6cf978e088",
-      "t": "Escolha **ComfyUI** para trabalho repetível com modelos locais. O Midjourney é mais simples para testar ideias a partir de uma instrução."
     }
   }
 }

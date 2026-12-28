@@ -1,9 +1,4 @@
-import {
-  clipSlide,
-  figcraftCards,
-  figcraftRadius,
-  figcraftPrototype,
-} from "../clips";
+import { clipSlide, figcraftCards } from "../clips";
 import { figmaPerformance } from "../figma-performance";
 import type { AppGuide } from "../types";
 
@@ -16,16 +11,14 @@ export const figcraft: AppGuide = {
   opensWithClip: true,
   name: "FigCraft",
   path: "/apps/reviews/figcraft/",
-  quickTake:
-    "The **FigCraft** alpha lets you link screens into a prototype. Without live collaboration, agree who keeps the latest file.",
   title: "FigCraft review 2027: Can it replace Figma?",
   description:
     "FigCraft is a free, open-source design app that runs offline. It covers drawing, prototypes and developer handoff, but a Figma copy can lose notes and pattern fills.",
   intro:
-    "Your team changes the color of a button used across a dozen designs. **Will every copy update**, even in another file?",
+    "FigCraft lets you design screens and link them into a prototype offline. You’ll need Figma to edit together in real time.",
   verdict: {
     intro:
-      "Try a copy before taking a Figma project offline. Complex files can crash **FigCraft** during import.",
+      "**FigCraft** works best for designs you start yourself. Try a copy of an existing Figma project first, since complex files can crash on import.",
     good: [
       "**Try a flow before you build it.** Link your screens and click through them to spot a missing step.",
       "**Change a repeated part once.** Edit the main component and its linked copies follow.",
@@ -42,23 +35,7 @@ export const figcraft: AppGuide = {
   reason:
     "FigCraft’s guides cover drawing a screen, linking it to the next one and handing measurements and code to a developer. You can design offline.",
   hideOriginalGallery: true,
-  slides: [
-    clipSlide(figcraftCards),
-    clipSlide(figcraftPrototype),
-    {
-      src: "/store-preview/guides/figcraft/figcraft-developer.webp",
-      width: 2880,
-      height: 1800,
-      alt: "A coffee app screen in FigCraft’s developer view, with the selected button’s size, position, corner radius, color and CSS in the right panel",
-    },
-    {
-      src: "/store-preview/guides/figcraft/figcraft-prototype-play-close.webp",
-      alt: "The item screen, Pot of House Filter, open in FigCraft’s prototype player",
-      width: 2880,
-      height: 1692,
-    },
-    clipSlide(figcraftRadius),
-  ],
+  slides: [clipSlide(figcraftCards)],
   headline: "How does FigCraft feel next to Figma?",
   body: "**If you know Figma, you’ll feel at home drawing frames and linking screens.** Select a button and you’ll find its size, position and corner radius in the panel on the right.",
   result:
@@ -239,7 +216,6 @@ export const figcraft: AppGuide = {
           ],
         },
       ],
-      clip: figcraftCards,
     },
     {
       kind: "story",
@@ -248,32 +224,12 @@ export const figcraft: AppGuide = {
       blocks: [
         {
           text: [
-            "**A single button edit updated all four product cards.** There was no need to recolor each copy separately.",
+            "**Change the main button’s color and the linked copies update together.**",
           ],
         },
         {
           text: [
             "FigCraft keeps those copies in sync only within one file. Figma’s team libraries let you publish the change to other files.",
-          ],
-        },
-        {
-          images: [
-            {
-              label: "Before",
-              detail: "FigCraft",
-              src: "/store-preview/guides/figcraft/figcraft-component-before-close.webp",
-              alt: "Four products in FigCraft, each with a white Add to bag button, and the main button selected below them",
-              width: 1824,
-              height: 1140,
-            },
-            {
-              label: "After",
-              detail: "FigCraft",
-              src: "/store-preview/guides/figcraft/figcraft-component-after-close.webp",
-              alt: "The same four products after the main button turns orange, with all four Add to bag buttons now orange too",
-              width: 1824,
-              height: 1140,
-            },
           ],
         },
       ],
@@ -285,7 +241,7 @@ export const figcraft: AppGuide = {
       blocks: [
         {
           text: [
-            "**A developer who opens the FigCraft file can copy CSS straight from the design.** For the coffee app’s order button, the panel gives the exact size, corner radius and background color.",
+            "**Select a layer in FigCraft to see its size and copy its CSS.**",
           ],
         },
         {
@@ -303,26 +259,6 @@ export const figcraft: AppGuide = {
             "FigCraft needs a separate MCP setup to inspect layers and take screenshots.",
           ],
         },
-        {
-          images: [
-            {
-              label: "FigCraft",
-              detail: "Selected button",
-              src: "/store-preview/guides/figcraft/figcraft-order-button.webp",
-              width: 676,
-              height: 460,
-              alt: "The coffee app’s Add to order button selected in FigCraft, with a size of 220 × 48 pixels.",
-            },
-            {
-              label: "FigCraft",
-              detail: "CSS for the button",
-              src: "/store-preview/guides/figcraft/figcraft-button-css.webp",
-              width: 478,
-              height: 325,
-              alt: "FigCraft’s CSS shows the same 220 × 48 size, a 24-pixel corner radius and background color #B5652B.",
-            },
-          ],
-        },
       ],
     },
     {
@@ -338,18 +274,6 @@ export const figcraft: AppGuide = {
         {
           text: [
             "It’s a weaker choice for a prototype you send to someone else. Stay with Figma if a client needs to open overlays or scroll within part of a screen. FigCraft 0.21.0 lets them scroll a whole tall screen in the web export.",
-          ],
-        },
-        {
-          images: [
-            {
-              label: "Linking the screens",
-              detail: "FigCraft",
-              src: "/store-preview/guides/figcraft/figcraft-prototype-link-close.webp",
-              alt: "Three coffee app screens in FigCraft, with arrows from the Order button to the item screen and from Add to order to the cart",
-              width: 1800,
-              height: 1180,
-            },
           ],
         },
       ],

@@ -53,8 +53,8 @@
       "t": "WordCraft est un traitement de texte gratuit avec les onglets, les styles et les outils de révision de Word, pour les documents que vous rédigez et modifiez vous-même. Il ne peut pas exécuter les macros Word ni vous permettre de modifier un document en direct avec des collègues."
     },
     "rev:wordcraft:v.intro": {
-      "h": "42b0f63af8e7",
-      "t": "Vérifiez les sauts de page avant d’envoyer un rapport. De longs tableaux peuvent ajouter des pages aux PDF créés avec l’outil en ligne de commande de **WordCraft**."
+      "h": "4d347f9ee239",
+      "t": "**WordCraft** met gratuitement à la disposition des rédacteurs indépendants des outils Word familiers. Gardez Word pour les macros ou pour modifier un document avec des collègues en temps réel."
     },
     "rev:wordcraft:v.good[0]": {
       "h": "ce9bb7a76d4a",
@@ -716,10 +716,6 @@
       "h": "40d9ecb51e45",
       "t": "WordCraft web 0.21.0 avec un rapport fictif Winter Light Archive où References et Table of Contents construit une table des matières Automatic Table 1 à partir des titres en haut du document, puis annuler la supprime et revient à la vue de départ"
     },
-    "rev:wordcraft:quickTake": {
-      "h": "016a3d1f4058",
-      "t": "Utilisez **WordCraft** pour des brouillons en solo. Enregistrez avant de recharger l’édition web, car il n’y a aucun historique de versions vers lequel revenir."
-    },
     "rev:wordcraft:v.bad[3]": {
       "h": "234b618dbc1b",
       "t": "**Les numéros de page peuvent différer de ceux de Word.** De longs tableaux ont étiré un budget de plusieurs pages."
@@ -747,6 +743,10 @@
     "rev:wordcraft:story:pictures-and-tables.credit[5]": {
       "h": "cdb4ee2aea69",
       "t": "."
+    },
+    "rev:wordcraft:v.bad[4]": {
+      "h": "14c3e6848c73",
+      "t": "**Vérifiez un tableau après l'avoir collé dans une autre application.** L'un des trois tableaux que nous avons coupés depuis WordCraft est arrivé sous forme de texte brut. Dans NoteCraft, les tableaux ont également inclus les lignes environnantes sous forme de lignes supplémentaires."
     }
   }
 }

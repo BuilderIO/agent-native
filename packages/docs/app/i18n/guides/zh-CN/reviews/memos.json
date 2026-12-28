@@ -552,10 +552,6 @@
       "h": "96e9a0f5e94d",
       "t": "Memos 支持将笔记作为图片或链接分享。"
     },
-    "rev:memos:quickTake": {
-      "h": "4ff22562c05d",
-      "t": "用 **Memos** 写快速的个人笔记。若每个人都需要勾选条目，共享清单请放在别处。"
-    },
     "rev:memos:v.bad[3]": {
       "h": "e2ba5e96b6cc",
       "t": "**Apple Notes 归档无法导入。** Memos 的导入页面只接受其自己的 ZIP 备份，并拒绝了我们的 Apple Notes Markdown 文件。"

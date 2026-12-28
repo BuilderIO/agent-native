@@ -53,8 +53,8 @@
       "t": "WordCraft 是免費的文書處理程式，提供 Word 的索引標籤、樣式和校閱工具，適合自己撰寫和編輯文件。它無法執行 Word 巨集，也不能和同事即時共同編輯。"
     },
     "rev:wordcraft:v.intro": {
-      "h": "42b0f63af8e7",
-      "t": "傳送報告前請檢查分頁。長表格可能會讓用 **WordCraft** 命令列工具產生的 PDF 多出頁面。"
+      "h": "4d347f9ee239",
+      "t": "**WordCraft** 為獨立作者提供熟悉的免費 Word 工具。若需要巨集或與隊友即時協同編輯文件，請保留 Word。"
     },
     "rev:wordcraft:v.good[0]": {
       "h": "ce9bb7a76d4a",
@@ -716,10 +716,6 @@
       "h": "40d9ecb51e45",
       "t": "WordCraft 網頁版 0.21.0 中有一篇虛構的 Winter Light Archive Report，References 和 Table of Contents 會從文件頂端的標題產生 Automatic Table 1 目錄，然後復原即移除它回到初始檢視"
     },
-    "rev:wordcraft:quickTake": {
-      "h": "016a3d1f4058",
-      "t": "單獨草稿請使用 **WordCraft**。重新載入網頁版前請先儲存，因為沒有版本歷史可以退回去。"
-    },
     "rev:wordcraft:v.bad[3]": {
       "h": "234b618dbc1b",
       "t": "**頁碼可能與 Word 不同。** 很長的表格讓一份預算增加了好幾頁。"
@@ -747,6 +743,10 @@
     "rev:wordcraft:story:pictures-and-tables.credit[5]": {
       "h": "cdb4ee2aea69",
       "t": "。"
+    },
+    "rev:wordcraft:v.bad[4]": {
+      "h": "14c3e6848c73",
+      "t": "**將表格貼到其他應用程式後請進行檢查。**我們從 WordCraft 剪下的三個表格中，有一個貼上後變成了純文字。在 NoteCraft 中，表格還將周圍的行納入作為額外的列。"
     }
   }
 }

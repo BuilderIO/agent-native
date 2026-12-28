@@ -9,8 +9,8 @@
       "t": "2026年12月レビュー・アーリーアルファ"
     },
     "rev:photocraft:intro": {
-      "h": "8b5081f0210a",
-      "t": "**クライアントにPSDを渡して、テキストや切り抜き、エフェクトを次の修正に備えた状態にできますか**？"
+      "h": "66d4558f4982",
+      "t": "PhotoCraft を使えば、使い慣れたツールやショートカットを使って、レイヤー付きの Photoshop ファイルを無料で編集できます。まだアルファ版のため、コピーしたファイルで作業してください。"
     },
     "rev:photocraft:choice": {
       "h": "8b24839d118a",
@@ -61,8 +61,8 @@
       "t": "PhotoCraftはPhotoshop風のレイアウト、ショートカット、PSDの作業環境を無料の初期アルファ版エディターで再現しています。Photoshopのプラグインや生成塗りつぶし、ワンクリックでのきれいな切り抜きには対応していません。"
     },
     "rev:photocraft:v.intro": {
-      "h": "e0f24ef831bd",
-      "t": "見出しは **PhotoCraft** から戻る途中、Photoshopでも編集可能でありながら位置がずれることがあります。"
+      "h": "4190e8de6d61",
+      "t": "**PhotoCraft** は、個人用の写真編集に適しています。プラグインに依存している場合や、クライアントの PSD の見た目を完全に一致させる必要がある場合は、Photoshop を使い続けましょう。"
     },
     "rev:photocraft:v.good[0]": {
       "h": "8d4d66e248dc",
@@ -87,14 +87,6 @@
     "rev:photocraft:win.alt": {
       "h": "df83bf45bd30",
       "t": "赤い調整レイヤーを非表示にしたPhotoCraftのBug Nebula"
-    },
-    "rev:photocraft:slides[0].alt": {
-      "h": "c9601c587c8c",
-      "t": "PhotoCraft の Heceta Head 灯台の写真です。Color & Tone の Brightness スライダーが 0% から +69% までドラッグされ、その後 0% に戻されます。"
-    },
-    "rev:photocraft:slides[0].clip.alt": {
-      "h": "c9601c587c8c",
-      "t": "PhotoCraft の Heceta Head 灯台の写真です。Color & Tone の Brightness スライダーが 0% から +69% までドラッグされ、その後 0% に戻されます。"
     },
     "rev:photocraft:pw[0].alt": {
       "h": "cb4479621696",
@@ -197,12 +189,12 @@
       "t": "色相と明るさのクリップでは、ここで利用できるバージョンを紹介しています。"
     },
     "rev:photocraft:compat.heading": {
-      "h": "5142c9bd3efd",
-      "t": "以前のPSDも同じように表示される？"
+      "h": "4d391812085f",
+      "t": "PhotoCraft で PSD を開いても見た目は同じですか？"
     },
     "rev:photocraft:compat.body": {
-      "h": "faf8e7a3cd43",
-      "t": "**Text、Levels、Curves は、小規模な Mac サンプルでは問題ありませんでした。** マスク、パターン、Hue/Saturation、ブレンドモード付きのクリッピングには差異がありました。\n\n色の比較では、32-bit ファイルとアートボードは除外しています。\n\n**大きなPSDはWebアプリのメモリ上限を超えることがあります。** PhotoCraftは604 MBのファイルを開けましたが、708 MBのファイルは拒否しました。ピクセルだけで2.84 GBのメモリが必要と見積もられ、2.15 GBの上限を超えていました。"
+      "h": "60f71ee7f492",
+      "t": "**編集前にテクスチャ、影、ハイライトを確認してください。** PhotoCraft では一部が平坦に見えましたが、保存したファイルを Photoshop で開き直すと元の見た目に戻りました。\n\n**ファイルを送り返すときは文字も確認してください。** 見出しは編集できる状態でも位置がずれることがあります。"
     },
     "rev:photocraft:compat.evidence": {
       "h": "c7db2f782044",
@@ -744,9 +736,17 @@
       "h": "f8c755c8441d",
       "t": "PhotoCraft ウェブエディターで合成した空の写真の開けた空からスポット修復ブラシが小さな暗い塵の斑点を取り除き、元に戻すと斑点のある元の画像に戻ります"
     },
-    "rev:photocraft:quickTake": {
-      "h": "d70b745ea29f",
-      "t": "慣れたPhotoshopのショートカットで個人プロジェクトを試すなら **PhotoCraft** を。アプリがアルファの間は頻繁に保存してください。"
+    "rev:photocraft:compat.warning": {
+      "h": "28e51189ed61",
+      "t": "非常に大きな PSD はウェブ版で開けない場合があります。"
+    },
+    "rev:photocraft:compat.sampleDetails": {
+      "h": "b8acfac569b9",
+      "t": "**Text、Levels、Curves は、小規模な Mac サンプルでは問題ありませんでした。** マスク、パターン、Hue/Saturation、ブレンドモード付きのクリッピングには差異がありました。\n\n**大きなPSDはWebアプリのメモリ上限を超えることがあります。** PhotoCraftは604 MBのファイルを開けましたが、708 MBのファイルは拒否しました。ピクセルだけで2.84 GBのメモリが必要と見積もられ、2.15 GBの上限を超えていました。"
+    },
+    "rev:photocraft:slides[0].alt": {
+      "h": "b79972337e75",
+      "t": "PhotoCraftのLayersパネルで開かれた山の写真。"
     }
   }
 }

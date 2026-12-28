@@ -57,8 +57,8 @@
       "t": "Vikunja 是一款开源待办应用，可以部署在自己的服务器上，也可以付费使用托管服务。共享项目可显示为列表、看板、表格或时间线。它的手机应用尚未完成，重复日期的设置也比 Todoist 简单。"
     },
     "rev:vikunja:v.intro": {
-      "h": "40dfc6f0cd58",
-      "t": "将 Todoist 格式的 CSV 导入自托管 **Vikunja** 时，每周期限可能毫无警告地消失。"
+      "h": "746fe1abbf02",
+      "t": "自托管 **Vikunja** 可以共享项目而无需按人头付费。Todoist 为重复任务提供了更多选项。"
     },
     "rev:vikunja:v.good[0]": {
       "h": "99fbde328fd6",
@@ -435,10 +435,6 @@
     "rev:vikunja:story:repeating-in-vikunja.clip.alt": {
       "h": "6a12207e4538",
       "t": "Vikunja 中的任务详情显示该任务每两周重复一次。"
-    },
-    "rev:vikunja:quickTake": {
-      "h": "15fc118ff564",
-      "t": "在自托管 **Vikunja** 中，请在任务内部编辑日期。拖动时间线条块可能会让截止日期保持不变。"
     }
   }
 }

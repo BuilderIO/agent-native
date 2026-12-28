@@ -53,8 +53,8 @@
       "t": "ONLYOFFICE 可以讓您免費離線編輯 Word 檔案。我們檢查了將副本儲存給 Word 使用者後，分頁、註解和追蹤修訂會如何呈現。"
     },
     "rev:onlyoffice:v.intro": {
-      "h": "56c5225d7ebd",
-      "t": "即使註解在 **ONLYOFFICE Document Editor** 儲存的文件中失去位置，頁數也可能保持不變。"
+      "h": "bc419a47d55a",
+      "t": "**ONLYOFFICE Document Editor** 讓你可以免費離線處理 Word 檔案。若要進行協同編輯，你還需要連線服務或伺服器。"
     },
     "rev:onlyoffice:v.good[0]": {
       "h": "5178c65ea000",
@@ -711,10 +711,6 @@
     "rev:onlyoffice:story:writing-together.img[0].detail": {
       "h": "9cb6dbef67ba",
       "t": "即時共同編輯"
-    },
-    "rev:onlyoffice:quickTake": {
-      "h": "f4dede00ccaa",
-      "t": "獨自離線使用 **ONLYOFFICE Document Editor**。共同編輯需要已連接的服務或伺服器。"
     },
     "rev:onlyoffice:v.bad[3]": {
       "h": "9656bc3fde6c",

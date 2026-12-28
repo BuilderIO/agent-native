@@ -57,8 +57,8 @@
       "t": "OpenCode 让你可以在终端或桌面应用中在本地 AI 模型和托管 AI 模型之间切换。"
     },
     "rev:opencode:v.intro": {
-      "h": "0b4c881ee397",
-      "t": "后面的规则可能撤销你在 **OpenCode** 中设置的权限。最后匹配的规则生效。"
+      "h": "9ae449fb9f26",
+      "t": "**OpenCode** 让你能为每个编程任务选择不同的模型。如果你希望把代码保留在自己的电脑上，则需要配置本地模型。"
     },
     "rev:opencode:v.good[0]": {
       "h": "6b2956f61b22",
@@ -675,10 +675,6 @@
     "rev:opencode:story:models.clip.alt": {
       "h": "a0b8cac8d05f",
       "t": "Linux 版 OpenCode 2.6.7 终端在虚构笔记工作区中，用其 leader 键打开模型选择器会列出未登录的模型目录并有选定项，然后按 Escape 关闭选择器回到提示符"
-    },
-    "rev:opencode:quickTake": {
-      "h": "79085467a85d",
-      "t": "使用 **OpenCode** 将不同的编程任务交给不同的模型，包括在你自己电脑上运行的模型。"
     }
   }
 }

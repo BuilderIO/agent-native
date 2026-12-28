@@ -543,10 +543,6 @@
     "rev:cadcraft:story:draft-a-panel.clip.alt": {
       "h": "0d8051efb8d0",
       "t": "CADCraft 网页版应用中有合成的 Jubilee back panel DXF，预选 ANSI31 的 Hatch 对话框选一个内部点后用排线填满面板，而每个孔、槽和缺口都留空，滚轮缩放后从 Properties 把排线改成青色，撤销两次恢复素面板"
-    },
-    "rev:cadcraft:quickTake": {
-      "h": "e44968383361",
-      "t": "打印为 PDF 的个人 DXF 平面图请使用 **CADCraft**。它仍处于 pre-alpha 阶段，且已安装的网页版打不开 DWG 文件。"
     }
   }
 }

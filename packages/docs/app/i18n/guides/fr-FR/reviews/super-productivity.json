@@ -49,8 +49,8 @@
       "t": "Super Productivity est une liste de tâches gratuite avec un minuteur et un planificateur quotidien qui additionne les durées estimées, pour les personnes qui organisent leur travail heure par heure. Elle convient à une personne sur un seul ordinateur ; Todoist est plus adapté si vous ajoutez des tâches depuis votre téléphone tout au long de la journée ou si vous partagez des projets."
     },
     "rev:super-productivity:v.intro": {
-      "h": "be4f95404cb1",
-      "t": "Un après-midi de travail peut disparaître de votre total quotidien dans **Super Productivity** si vous laissez l'estimation de durée vide."
+      "h": "49ee39d04f8c",
+      "t": "**Super Productivity** vous aide à planifier votre journée et à suivre le temps passé sur chaque tâche. Todoist convient mieux pour planifier le travail en équipe."
     },
     "rev:super-productivity:v.good[0]": {
       "h": "8fd6c051f0d3",
@@ -503,10 +503,6 @@
     "rev:super-productivity:story:use-on-a-phone.b[3].img[0].detail": {
       "h": "35e2c7a24f86",
       "t": "Capture d’écran du téléphone"
-    },
-    "rev:super-productivity:quickTake": {
-      "h": "c961dd2715f8",
-      "t": "Pour la synchronisation téléphone, prenez **Super Productivity** auprès de son créateur. L'édition Agent-Native garde les tâches sur un seul ordinateur."
     },
     "rev:super-productivity:story:plan-a-day.b[3].img[0].alt": {
       "h": "54a1fe6d1211",

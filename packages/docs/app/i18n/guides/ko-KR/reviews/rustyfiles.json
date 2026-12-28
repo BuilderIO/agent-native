@@ -49,8 +49,8 @@
       "t": "RustyFiles는 Mac에서 두 폴더를 나란히 보여 주고 ZIP 파일을 풀기 전에 살펴볼 수 있게 해 줍니다. 다만 RustyFiles로 만든 ZIP에는 연결된 파일이 빠질 수 있습니다."
     },
     "rev:rustyfiles:v.intro": {
-      "h": "bc68a3e0e550",
-      "t": "**RustyFiles**에서 ZIP을 보내기 전에 안에 무엇이 있는지 확인하세요. 연결 파일은 경고 없이 사라질 수 있습니다."
+      "h": "0b56185cf8aa",
+      "t": "**RustyFiles**를 사용하면 Mac에서 두 개의 폴더를 나란히 놓고 파일을 쉽게 정리할 수 있습니다. 연결된 파일이 누락될 수 있으므로 공유하기 전에 ZIP 파일을 확인하세요."
     },
     "rev:rustyfiles:v.good[0]": {
       "h": "ad280335df5d",
@@ -555,10 +555,6 @@
     "rev:rustyfiles:slides[3].clip.alt": {
       "h": "7a7fb652d280",
       "t": "RustyFiles 1.3.3에서 압축을 풀지 않고 가상의 FieldKit.zip 아카이브를 살펴봅니다. 녹화 영상은 빠르게 재생됩니다."
-    },
-    "rev:rustyfiles:quickTake": {
-      "h": "81bde129cdd3",
-      "t": "Mac에서 **RustyFiles**로 사진을 나란히 정렬하고, Agent-Native 에디션의 AirDrop은 Finder로 유지하세요."
     }
   }
 }

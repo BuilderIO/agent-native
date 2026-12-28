@@ -53,8 +53,8 @@
       "t": "DeckCraft 是免費的開源簡報編輯器，適合自己製作簡報。分頁、縮圖和講者備忘稿的位置都和 PowerPoint 一樣。簡報中的影片和複雜動畫需要事先排練，而網頁版無法使用安裝在電腦上的字型。"
     },
     "rev:deckcraft:v.intro": {
-      "h": "bdf94d63dfdf",
-      "t": "將大綱貼到網頁版 **DeckCraft** 中，可能會移除連結和粗體文字，或取代您選中的標題。"
+      "h": "daf140be2341",
+      "t": "**DeckCraft** 將投影片和演講者備忘稿放在 PowerPoint 使用者習慣的位置。簡報前請先進行彩排，尤其是當投影片使用了自訂字型或動畫時。"
     },
     "rev:deckcraft:v.good[0]": {
       "h": "5574ede02ceb",
@@ -515,10 +515,6 @@
     "rev:deckcraft:story:copy-and-paste-in-deckcraft.clip.alt": {
       "h": "0424a72cc18a",
       "t": "DeckCraft 網頁版編輯器裡第 1 張投影片選取了 Northern Lights 標題，Command-V 會以相符樣式貼上純文字 Aurora Season Guide，然後復原即恢復 Northern Lights"
-    },
-    "rev:deckcraft:quickTake": {
-      "h": "d068a7bc4e87",
-      "t": "請在放映電腦上預演。**DeckCraft** 的網頁版無法使用您已安裝的字型。"
     }
   }
 }

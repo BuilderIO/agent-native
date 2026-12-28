@@ -57,8 +57,8 @@
       "t": "MarkText 是一款免费的开源 Markdown 编辑器，能像 Typora 一样直接排版文字。它适合记简单的笔记，但保存前请检查表格；Mac 检查会拒绝它的下载。"
     },
     "rev:marktext:v.intro": {
-      "h": "d2860e05cd95",
-      "t": "保存带有单元格内竖线的表格时，**MarkText** 可能会丢失文本。请先做一份副本。"
+      "h": "8a817e3b4270",
+      "t": "如果你想免费体验 Typora 的实时预览排版，**MarkText** 适合用来写短笔记。编辑表格前请先备份，尤其是当单元格包含竖线时。"
     },
     "rev:marktext:v.good[0]": {
       "h": "aa8cb93075af",
@@ -85,8 +85,8 @@
       "t": "**粘贴的表格行和导出的图片可能出问题。** 把制表符分隔文本粘贴进表格后，行塌缩成一个单元格，导出的网页还链接到了我们电脑上的一张图片。"
     },
     "rev:marktext:win.alt": {
-      "h": "47c83d55badd",
-      "t": "MarkText 使用深色主题，三个文件在标签页中打开，Passage report 页面旁边是它的目录"
+      "h": "5b8c70b63fd4",
+      "t": "使用 Nord 主题的 MarkText，标签页中打开了三个文件，Passage 报告页面位于其目录旁"
     },
     "rev:marktext:slides[0].alt": {
       "h": "3fc4f2029929",
@@ -487,10 +487,6 @@
     "rev:marktext:story:export-in-marktext.clip.alt": {
       "h": "ebd389eb034e",
       "t": "Linux 上的 MarkText 0.24.0 在一篇虚构的徒步笔记上打开 File、Export 和 Export as HTML，显示带有 Page、Style、Theme 和 Table of Contents 标签页的 Export Options 对话框，然后关闭回到编辑器"
-    },
-    "rev:marktext:quickTake": {
-      "h": "16a5261c26f9",
-      "t": "选择 **MarkText** 来写能实时显示格式的笔记。我们的 Mac 拦截了未签名的下载。"
     }
   }
 }

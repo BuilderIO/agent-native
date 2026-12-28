@@ -483,10 +483,6 @@
     "rev:vectorcraft:story:print-and-type.b[3].img[0].detail": {
       "h": "a40174995a7d",
       "t": "Détail de la plaque Cyan"
-    },
-    "rev:vectorcraft:quickTake": {
-      "h": "31dd84c21b12",
-      "t": "Essayez **VectorCraft** pour créer vos propres dessins SVG. Gardez le fichier Illustrator si votre client doit modifier les effets."
     }
   }
 }

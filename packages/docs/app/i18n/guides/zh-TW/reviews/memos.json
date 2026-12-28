@@ -552,10 +552,6 @@
       "h": "96e9a0f5e94d",
       "t": "Memos 可讓您以圖片或連結分享筆記。"
     },
-    "rev:memos:quickTake": {
-      "h": "4ff22562c05d",
-      "t": "用 **Memos** 寫快速的個人筆記。若每個人都需要勾選條目，共享清單請放在別處。"
-    },
     "rev:memos:v.bad[3]": {
       "h": "e2ba5e96b6cc",
       "t": "**Apple Notes 封存檔無路可入。**Memos 的匯入頁面只接受它自己的 ZIP 備份，並拒絕了我們的 Apple Notes Markdown 檔案。"

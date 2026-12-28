@@ -14,8 +14,6 @@ export const excalidraw: AppGuide = {
   id: "excalidraw",
   name: "Excalidraw",
   path: "/apps/reviews/excalidraw/",
-  quickTake:
-    "Choose **Excalidraw** for quick shared sketches. Free workshops need another way to run votes and keep time.",
   title: "Excalidraw review 2027: Can it replace Miro?",
   description:
     "Excalidraw is a free whiteboard with a hand-drawn look that turns a short flowchart into boxes you can move. Miro offers voting and a timer for workshops on paid plans.",
@@ -25,7 +23,7 @@ export const excalidraw: AppGuide = {
     "**Choose Excalidraw for a quick sketch.** Miro has more tools for running a workshop and tracking the work afterward.",
   verdict: {
     intro:
-      "Can a teammate edit the PNG you sent? In **Excalidraw**, that depends on whether you embedded the scene.",
+      "**Excalidraw** is a good fit for sketching with teammates. For a workshop with votes and timers, you’ll need another tool alongside it.",
     good: [
       "**Guests join by link and draw without an account.**",
       "**Start from an outline.** Convert a short Mermaid flowchart into shapes you can edit.",

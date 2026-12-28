@@ -451,10 +451,6 @@
     "rev:musescore:story:notation-and-parts.clip.alt": {
       "h": "068622363608",
       "t": "يُظهر MuseScore Studio مقطوعة وترية خيالية من أربع طبقات حيث يؤدي فتح File ثم Export إلى عرض مربع حوار التصدير مع مربعات اختيار Main score والطبقات، ثم يعيد Cancel المقطوعة المستقرة"
-    },
-    "rev:musescore:quickTake": {
-      "h": "e57d8c2e23bf",
-      "t": "اكتب نوتات أوركسترالية كاملة مجاناً في **MuseScore Studio**. اترك وقتاً لوضع فواصل الصفحات عند فترات الراحة بنفسك."
     }
   }
 }

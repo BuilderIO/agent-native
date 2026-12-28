@@ -9,8 +9,8 @@
       "t": "Revisado en diciembre de 2026 · Alfa temprana"
     },
     "rev:photocraft:intro": {
-      "h": "8b5081f0210a",
-      "t": "**¿Puede entregar un PSD a un cliente** con el texto, los recortes y los efectos listos para otra revisión?"
+      "h": "66d4558f4982",
+      "t": "PhotoCraft te permite editar archivos de Photoshop por capas de forma gratuita con herramientas y atajos conocidos. Todavía está en fase alfa, así que trabaja sobre una copia."
     },
     "rev:photocraft:choice": {
       "h": "8b24839d118a",
@@ -61,8 +61,8 @@
       "t": "PhotoCraft lleva la distribución, los atajos y el flujo de trabajo con PSD de Photoshop a un editor gratuito en fase alfa temprana, pero no incluye plugins de Photoshop, Relleno generativo ni recortes limpios con un solo clic."
     },
     "rev:photocraft:v.intro": {
-      "h": "e0f24ef831bd",
-      "t": "Un titular puede seguir siendo editable en Photoshop y aun así desplazarse de su sitio al volver de **PhotoCraft**."
+      "h": "4190e8de6d61",
+      "t": "**PhotoCraft** es una buena opción para ediciones de fotos personales. Conserva Photoshop si dependes de sus complementos o necesitas que el PSD de un cliente se vea exactamente igual."
     },
     "rev:photocraft:v.good[0]": {
       "h": "8d4d66e248dc",
@@ -87,14 +87,6 @@
     "rev:photocraft:win.alt": {
       "h": "df83bf45bd30",
       "t": "La Nebulosa del Bicho en PhotoCraft con el ajuste rojo oculto"
-    },
-    "rev:photocraft:slides[0].alt": {
-      "h": "c9601c587c8c",
-      "t": "La foto del faro de Heceta Head en PhotoCraft. El deslizador de Brightness de Color & Tone se arrastra de 0% a +69% y luego de vuelta a 0%."
-    },
-    "rev:photocraft:slides[0].clip.alt": {
-      "h": "c9601c587c8c",
-      "t": "La foto del faro de Heceta Head en PhotoCraft. El deslizador de Brightness de Color & Tone se arrastra de 0% a +69% y luego de vuelta a 0%."
     },
     "rev:photocraft:pw[0].alt": {
       "h": "cb4479621696",
@@ -197,12 +189,12 @@
       "t": "Los clips de tono y brillo muestran la versión disponible aquí."
     },
     "rev:photocraft:compat.heading": {
-      "h": "5142c9bd3efd",
-      "t": "¿Sus antiguos PSD se verán igual?"
+      "h": "4d391812085f",
+      "t": "¿Se verá igual mi PSD en PhotoCraft?"
     },
     "rev:photocraft:compat.body": {
-      "h": "faf8e7a3cd43",
-      "t": "**Texto, Levels y Curves se veían bien en nuestras pequeñas muestras en Mac.** Las máscaras, los patrones, Hue/Saturation y el recorte con modos de fusión mostraron diferencias.\n\nLa comparación de color excluye los archivos de 32 bits y las mesas de trabajo.\n\n**Un PSD grande puede superar el límite de memoria de la aplicación web.** PhotoCraft abrió nuestro archivo de 604 MB, pero rechazó uno de 708 MB. Estimó que solo los píxeles necesitaban 2,84 GB de memoria, por encima de su límite de 2,15 GB."
+      "h": "60f71ee7f492",
+      "t": "**Revisa las texturas, las sombras y las luces antes de editar.** Algunas se veían más planas en PhotoCraft, pero recuperaron su aspecto al volver a abrir el archivo guardado en Photoshop.\n\n**Si vas a devolver el archivo, revisa también el texto.** Un título puede seguir siendo editable y haberse desplazado."
     },
     "rev:photocraft:compat.evidence": {
       "h": "c7db2f782044",
@@ -744,9 +736,17 @@
       "h": "f8c755c8441d",
       "t": "Editor web de PhotoCraft con una foto sintética del cielo donde el Pincel corrector de manchas elimina una pequeña mota de polvo oscura del cielo abierto y deshacer restaura la imagen original con la mota"
     },
-    "rev:photocraft:quickTake": {
-      "h": "d70b745ea29f",
-      "t": "Prueba **PhotoCraft** para proyectos personales con atajos familiares de Photoshop. Guarda con frecuencia mientras la app esté en alfa."
+    "rev:photocraft:compat.warning": {
+      "h": "28e51189ed61",
+      "t": "Es posible que la aplicación web no abra archivos PSD muy grandes."
+    },
+    "rev:photocraft:compat.sampleDetails": {
+      "h": "b8acfac569b9",
+      "t": "**Texto, Levels y Curves se veían bien en nuestras pequeñas muestras en Mac.** Las máscaras, los patrones, Hue/Saturation y el recorte con modos de fusión mostraron diferencias.\n\n**Un PSD grande puede superar el límite de memoria de la aplicación web.** PhotoCraft abrió nuestro archivo de 604 MB, pero rechazó uno de 708 MB. Estimó que solo los píxeles necesitaban 2,84 GB de memoria, por encima de su límite de 2,15 GB."
+    },
+    "rev:photocraft:slides[0].alt": {
+      "h": "b79972337e75",
+      "t": "Una foto de montaña abierta en el panel de capas de PhotoCraft."
     }
   }
 }

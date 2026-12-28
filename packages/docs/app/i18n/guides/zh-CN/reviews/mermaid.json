@@ -591,10 +591,6 @@
     "rev:mermaid:story:picture.clip.alt": {
       "h": "de45d73d615c",
       "t": "Mermaid Live Editor 显示一张虚构的五节点航班计划流程图，打开 Export 菜单后 Download PNG 在 SVG 旁高亮，然后按 Escape 关闭菜单并恢复编辑器"
-    },
-    "rev:mermaid:quickTake": {
-      "h": "1627c9deb353",
-      "t": "选择 **Mermaid Live Editor** 来处理以文本方式修订的图表。每次修改后发送新链接。"
     }
   }
 }

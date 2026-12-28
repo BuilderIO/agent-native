@@ -579,10 +579,6 @@
     "rev:librecad:story:zoom-to-detail.clip.alt": {
       "h": "308c89b95d4c",
       "t": "가상의 스튜디오를 그린 LibreCAD 평면도. Window Zoom으로 주방 아일랜드를 둘러싸면 2410 치수가 표시되고, 이후 Auto Zoom으로 전체 평면도로 돌아갑니다."
-    },
-    "rev:librecad:quickTake": {
-      "h": "b2b5c59e8081",
-      "t": "축척으로 그린 한 장에는 **LibreCAD**를 쓰세요. 고객이 DWG로 돌려받아야 한다면 AutoCAD를 유지하세요."
     }
   }
 }

@@ -463,10 +463,6 @@
     "rev:opendaw:story:saving.clip.alt": {
       "h": "95be6411a97d",
       "t": "Die openDAW-Studio-Webapp mit einem vorbereiteten Drum- und Bassprojekt, bei dem das App-Menü Save Bundle File to Disk für das portable .odb-Bundle hervorhebt und Escape das Menü dann zurück zum Projekt schließt"
-    },
-    "rev:opendaw:quickTake": {
-      "h": "e001144e855f",
-      "t": "Probiere **openDAW** wegen seiner eingebauten Instrumente aus. Bringe Teile, die auf VST-Plug-ins angewiesen sind, als Audio herüber."
     }
   }
 }

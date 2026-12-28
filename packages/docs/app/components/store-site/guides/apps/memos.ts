@@ -13,8 +13,6 @@ export const memos: AppGuide = {
   name: "Memos",
   path: "/apps/reviews/memos/",
   opensWithClip: true,
-  quickTake:
-    "Use **Memos** for quick personal notes. Keep shared checklists elsewhere if everyone needs to tick off items.",
   title: "Memos review: Can a private feed replace Apple Notes in 2027?",
   description:
     "Memos is a private stream of short notes with checklists, tables and tags, on a computer or server you run. See what moving Apple Notes over involves.",

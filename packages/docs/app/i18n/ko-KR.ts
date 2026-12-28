@@ -422,10 +422,7 @@ const koKR = {
         task: "제안된 명령어 바꾸기",
         workflow:
           "빈 프롬프트에 @claude 또는 @codex를 입력하고 오류에 관해 물어보세요. 에이전트가 오류를 설명하고 프롬프트에 명령어 하나를 입력합니다. 바꾸고 싶으면 Command-R을 누르고 요청하세요. Return 키를 누르기 전에는 아무것도 실행되지 않습니다.",
-        beforeAlt:
-          "터미널에 포트 3000이 예약되어 있다는 오류가 보입니다. Claude가 프롬프트에 PORT=3001 npm run dev를 입력했고 그 아래에 짧은 설명이 있습니다.",
-        alt: "변경을 요청한 뒤 PORT=3002 npm run dev가 실행되었고 서버가 포트 3002에서 준비되었습니다.",
-        clipNote: "입력과 대기 시간은 빠르게 재생됩니다.",
+        alt: "터미널에 포트 3000이 예약되어 있다는 오류가 보입니다. Claude가 프롬프트에 PORT=3001 npm run dev를 입력했고 그 아래에 짧은 설명이 있습니다.",
       },
       "ghostty-toggle-tabs": {
         task: "마지막으로 사용한 터미널 탭으로 돌아가기",
@@ -750,7 +747,7 @@ const koKR = {
       },
       lightcraft: {
         overview:
-          "LightCraft는 원본을 바꾸지 않고 촬영한 사진을 정리하고 편집할 수 있는 무료 오픈 소스 Lightroom 대안입니다. 두 사진을 함께 확대하거나 선택 사항인 ‘깜박임 비교’ 모드로 번갈아 보면서 어느 쪽이 더 선명한지 확인하세요. 고른 사진은 파일 이름이 있는 PDF 밀착 인화지로 저장해 바로 인쇄할 수 있습니다.\n\nRAW 파일이나 Lightroom Classic 카탈로그에는 독립 실행형 LightCraft를 사용하세요. 스마트 컬렉션은 더 이상 자동으로 업데이트되지 않는 일반 앨범이 됩니다. 큰 RAW 파일을 내보낼 때 웹 버전이 반복해서 충돌하여 받기를 일시 중지했습니다.",
+          "LightCraft는 원본을 바꾸지 않고 촬영한 사진을 정리하고 편집할 수 있는 무료 오픈 소스 Lightroom 대안입니다. 두 사진을 함께 확대하거나 선택 사항인 ‘깜박임 비교’ 모드로 번갈아 보면서 어느 쪽이 더 선명한지 확인하세요. 고른 사진은 파일 이름이 있는 PDF 밀착 인화지로 저장해 바로 인쇄할 수 있습니다.\n\nLightroom Classic 카탈로그를 가져오려면 Mac 앱을 사용하세요. 스마트 컬렉션은 일반 앨범으로 바뀝니다.",
       },
     },
     modNames: {
@@ -1407,10 +1404,6 @@ const koKR = {
     installCount_one: "{{formatted}}회 설치",
     installCount_other: "{{formatted}}회 설치",
     terminalInstall: "터미널에서 설치",
-    getPaused:
-      "RAW 사진에서 발생하는 충돌을 수정하는 동안 받기를 일시 중지했습니다.",
-    getPausedSaving:
-      "Mac 앱의 저장 문제를 수정하는 동안 받기를 일시 중지했습니다.",
     excalidrawIntro:
       "공유 화이트보드에 순서도를 그려 보세요. Tidy diagram을 추가해 연결된 도형을 정렬하거나 스프레드시트의 셀을 편집 가능한 표로 붙여넣을 수 있습니다.",
     otherAlternatives: "{{product}}의 다른 대안",
@@ -1421,9 +1414,6 @@ const koKR = {
     photocraftIntro:
       "레이어와 마스크로 사진을 편집하세요. Agent-Native에서 PhotoCraft에 구분선을 추가하면 선을 드래그해 편집한 사진과 이전 버전을 비교할 수 있습니다.",
     modDetail: {
-      modRequest:
-        "에이전트에게 “{{app}}에 {{mod}} 모드를 추가해 줘”라고 요청하세요.",
-      customizeQuestion: "앱을 원하는 대로 바꿀 수 있나요?",
       about: "{{app}} 소개",
       more: "{{app}}의 다른 모드",
       alternativeInfo:
@@ -4820,13 +4810,11 @@ const koKR = {
     seeAllMods: "모든 모드 보기",
     whatAreMods: "모드란 무엇인가요?",
     modIntroTarget:
-      "Agent-Native 데스크톱 앱에서는 AI에게 {{name}} 변경을 요청할 수 있습니다. 기존 모드를 사용하려면 아래에서 하나를 열어 해당 페이지에서 가져오세요. 두 경우 모두 앱에 연결된 AI 계정이 필요합니다.",
-    modIntroExisting:
-      "아래에서 모드를 열어 Agent-Native 데스크톱 앱에서 가져오세요. 앱에 연결된 AI 계정이 필요합니다.",
-    modIntroPaused:
-      "모드는 앱에 연결된 AI 계정으로 Agent-Native 데스크톱 앱에서 실행됩니다.",
+      "{{name}}에서 **추가하거나 변경할 내용**을 설명하면 Agent-Native가 모드를 만들어 줍니다. 아래에서 **커뮤니티 모드를 설치**할 수도 있습니다.",
+    modIntroExisting: "Agent-Native에서 커뮤니티 모드로 **기능을 추가하세요**.",
+    modIntroPaused: "모드는 Agent-Native에서 실행됩니다.",
     modIntroUnavailable:
-      "Agent-Native 데스크톱 앱에서는 앱에 연결된 AI 계정으로 AI에게 {{name}} 변경을 요청할 수 있습니다. 아래 모드는 아직 설치할 수 없습니다.",
+      "{{name}}에 **추가하고 싶은 기능**을 Agent-Native에 설명하세요. 아래 모드는 아직 설치할 수 없습니다.",
   },
   guideSections: {
     devChartsWeekly:
@@ -5047,7 +5035,7 @@ const koKR = {
     handoff: "두 Mac 앱 비교",
     existing:
       "PhotoCraft에서 저장한 26개 파일 모두 Photoshop에서 다시 열렸습니다. 빈 레이어 하나만 추가하는 편집을 했습니다. 패턴과 색조/채도 보정에서는 여전히 색상이 달라질 수 있었습니다.",
-    breakdown: "PhotoCraft는 Photoshop과 얼마나 일치했나요?",
+    breakdown: "PSD 파일 {{total}}개의 색상 차이",
     uncounted:
       "이 결과에는 32-bit 이미지나 대지(아트보드)가 포함되지 않습니다.",
     identical: "동일",

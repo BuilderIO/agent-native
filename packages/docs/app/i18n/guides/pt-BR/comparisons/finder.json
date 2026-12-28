@@ -369,8 +369,8 @@
       "t": "Os três dão conta das tarefas comuns de copiar, mover e renomear. **RustyFiles e muCommander mostram duas pastas lado a lado e abrem ZIPs sem extraí-los**, enquanto o Finder continua sendo a melhor opção para integração com iCloud, AirDrop e o restante do Mac."
     },
     "cmp:finder:takeaway": {
-      "h": "a48aeda53ecd",
-      "t": "**Fique no Finder** se ele faz o que você precisa, você vive no iCloud, ou seu Mac roda qualquer versão anterior ao macOS 26.\n\n**Adicione o RustyFiles junto ao Finder** se você organiza fotos, entrega projetos ou costuma trabalhar entre duas pastas. O app dele para Mac ainda está em beta, e os ZIPs dele podem perder arquivos vinculados e marcas de executável.\n\n**Adicione o muCommander** se você move arquivos entre pastas o dia todo, compara pastas ou se conecta a servidores. Ele não está em Apps & Mods.\n\nOlhe o ForkLift se você quer dois painéis de um app para Mac mais consolidado e não se importa em pagar. Ele não está em Apps & Mods e nós ainda não demos nota a ele."
+      "h": "c9a7f7079c2c",
+      "t": "**Fique no Finder** se ele faz o que você precisa, você vive no iCloud, ou seu Mac roda qualquer versão anterior ao macOS 26.\n\n**Adicione o RustyFiles junto ao Finder** se você organiza fotos, entrega projetos ou costuma trabalhar entre duas pastas. O app dele para Mac ainda está em beta, e os ZIPs dele podem perder arquivos vinculados e marcas de executável.\n\n**Adicione o muCommander** se você move arquivos entre pastas o dia todo, compara pastas ou se conecta a servidores. É um download separado.\n\nOlhe o ForkLift se você quer dois painéis de um app para Mac mais consolidado e não se importa em pagar."
     },
     "cmp:finder:method": {
       "h": "b86997167ea2",
@@ -421,8 +421,8 @@
       "t": "RustyFiles: Ele abre Pastas inteligentes que você cria no Finder. muCommander: Não encontramos suporte a Pastas inteligentes em sua lista de recursos."
     },
     "cmp:finder:row:connect-to-a-server.note": {
-      "h": "641dbb1d1932",
-      "t": "No Finder, Conectar ao servidor no menu Ir aceita o endereço de um servidor, sem conexão feita para este guia. O sim do RustyFiles vem de sua documentação, também não testado aqui. Os criadores do muCommander dizem que ele se conecta a servidores FTP, SFTP, SMB e NFS."
+      "h": "9f597dc0fd29",
+      "t": "No Finder, escolha Ir > Conectar ao Servidor e digite o endereço do servidor. O RustyFiles lista conexões de servidor em sua documentação. O muCommander lista FTP, SFTP, SMB e NFS."
     },
     "cmp:finder:row:look-inside-a-zip-without-unpacking-it.note": {
       "h": "1485b30a1071",

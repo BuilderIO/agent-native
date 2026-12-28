@@ -451,10 +451,6 @@
     "rev:musescore:story:notation-and-parts.clip.alt": {
       "h": "068622363608",
       "t": "MuseScore Studio एक काल्पनिक चार-भाग वाली तार वाद्य रचना दिखाता है जहाँ File और Export खोलने से Main score और भागों के चेकबॉक्स के साथ Export डायलॉग दिखता है, फिर Cancel से स्थिर रचना वापस आ जाती है"
-    },
-    "rev:musescore:quickTake": {
-      "h": "e57d8c2e23bf",
-      "t": "पूरे ऑर्केस्ट्रा स्कोर **MuseScore Studio** में मुफ़्त लिखें। विश्रामों पर पृष्ठ बदल स्वयं लगाने का समय रखें।"
     }
   }
 }

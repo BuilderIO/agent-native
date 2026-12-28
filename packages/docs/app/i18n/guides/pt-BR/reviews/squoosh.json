@@ -599,10 +599,6 @@
     "rev:squoosh:story:formats-and-limits.clip.alt": {
       "h": "ef26d0b3880a",
       "t": "O Squoosh ajusta uma foto ao limite de 200 kB em 191 kB."
-    },
-    "rev:squoosh:quickTake": {
-      "h": "60506a41c3f6",
-      "t": "Use o **Squoosh** para uma única imagem que valha ajuste à mão. O TinyPNG é mais fácil para uma pasta inteira."
     }
   }
 }

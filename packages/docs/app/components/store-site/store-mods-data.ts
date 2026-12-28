@@ -219,26 +219,6 @@ const siteClips: Record<string, ModClip> = {
       alt: "In FilmCraft, Zoom clicks turns three pasted click positions into Position and Scale keyframes on a sunset clip. Then one undo takes them away again.",
     },
   },
-  "cadcraft-group-circles": {
-    src: "/store-preview/mods/cadcraft-group-circles.mp4?v=0cc1bdba14",
-    width: 1280,
-    height: 800,
-    alone: {
-      poster:
-        "/store-preview/mods/cadcraft-group-circles-result.webp?v=f289c1e9af",
-      alt: "Three circles in a CADCraft drawing. Group circles in the Tools menu counts two of one diameter and one of another, with center coordinates. Then the window closes.",
-    },
-  },
-  "cadcraft-total-paths": {
-    src: "/store-preview/mods/cadcraft-total-paths.mp4?v=c0ee0a77ce",
-    width: 1280,
-    height: 800,
-    alone: {
-      poster:
-        "/store-preview/mods/cadcraft-total-paths-result.webp?v=5c959d8aaa",
-      alt: "Three circles in a CADCraft drawing. Total paths in the Tools menu adds up their lengths to 24.515 drawing units and shows the total by layer. Then the window closes.",
-    },
-  },
   "openpencil-stress-test-text": {
     src: "/store-preview/mods/openpencil-stress-test-text.mp4?v=f79d914db8",
     width: 1280,
@@ -1133,6 +1113,8 @@ const siteClips: Record<string, ModClip> = {
 };
 
 export function modVideo(mod: Mod): ModClip | undefined {
+  // The recorded command uses a different port from the one requested.
+  if (mod.id === "ghostty-tag-agent") return undefined;
   const clips: Record<string, StoreClip> = videos;
   return siteClips[mod.id] ?? clips[mod.id];
 }
@@ -2077,6 +2059,8 @@ export function modPicture(name: string) {
 }
 
 export function modImage(mod: Mod) {
+  // The old screenshot showed invented fares on real rail sites.
+  if (mod.id === "zen-ask-my-tabs") return undefined;
   if (mod.id === "photocraft-darkroom")
     return "/store-preview/mods/photocraft-darkroom.webp?v=b9eda91446";
   if (mod.id === "photocraft-history-wipe")
@@ -2125,7 +2109,6 @@ export const illustratedMods = [
   "mailspring-smart-followups",
   "mailspring-check-recipients",
   "zen-agent-split-view",
-  "zen-ask-my-tabs",
   "zen-website-redesign",
   "zen-tab-cleanup",
   "zen-smart-history",

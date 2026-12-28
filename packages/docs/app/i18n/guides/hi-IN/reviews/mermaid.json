@@ -591,10 +591,6 @@
     "rev:mermaid:story:picture.clip.alt": {
       "h": "de45d73d615c",
       "t": "काल्पनिक पाँच-नोड उड़ान-योजना फ़्लोचार्ट के साथ Mermaid Live Editor जहाँ Export मेनू खोलने से SVG के बगल में Download PNG हाइलाइट होता है, फिर Escape दबाने से मेनू बंद हो जाता है और एडिटर वापस आ जाता है"
-    },
-    "rev:mermaid:quickTake": {
-      "h": "1627c9deb353",
-      "t": "टेक्स्ट के रूप में बदलने वाले आरेखों के लिए **Mermaid Live Editor** चुनें। हर बदलाव के बाद नया लिंक भेजें।"
     }
   }
 }

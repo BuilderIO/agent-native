@@ -125,8 +125,8 @@
       "t": "처음부터 설계해 3D 프린팅할 부품에는 SolidCraft가 적합합니다. 브라우저에서 이전 편집 내용을 다시 확인할 수 있지만, 테스트에서 Agent-Native의 채팅으로는 부품을 만들지 못했습니다."
     },
     "alt:solidworks:app:solidcraft.rev.good[0]": {
-      "h": "448b3a79dc33",
-      "t": "**스케치에서 부품 크기를 조정하세요.** SolidCraft는 치수를 변경하면 이에 따라 달라지는 기능이 어떻게 업데이트되는지 보여 줍니다."
+      "h": "cf898a0069e8",
+      "t": "**하나의 디자인에 여러 크기를 유지하세요.** 스케치 치수를 더블클릭하여 변경하세요. 돌출 후에는 Parameters를 사용하여 크기를 조정하세요."
     },
     "alt:solidworks:app:solidcraft.rev.good[1]": {
       "h": "ae291682959c",
@@ -145,8 +145,8 @@
       "t": "**SOLIDWORKS 네이티브 부품은 열리지 않습니다.** STEP 형상은 가져올 수 있지만 스케치와 메이트는 포함되지 않습니다. 가져온 어셈블리는 조인트를 추가하기 전까지 고정되어 있습니다."
     },
     "alt:solidworks:app:solidcraft.rev.bad[1]": {
-      "h": "433b384e9dcc",
-      "t": "**한 사용자는 속도 저하와 버그를 겪었습니다.** SolidCraft를 사용해 본 뒤 FreeCAD를 더 선호했다고 합니다."
+      "h": "323e5b8a08eb",
+      "t": "**보내기 전에 도면을 확인하세요.** 정면도와 투영도는 작동했지만, 치수선이 겹쳤고 자동 제안을 사용할 수 없었습니다."
     },
     "alt:solidworks:app:solidcraft.rev.bad[2]": {
       "h": "580dbe9db0c6",
@@ -497,60 +497,60 @@
       "t": "**고객에게 편집 가능한 어셈블리를 돌려줘야 한다면 SOLIDWORKS를 유지하세요.** 스케치 하나를 바꿔 기존 설계 전체에 반영할 수도 있습니다.\n\n**3D 출력할 새 부품에는 SolidCraft를 사용해 보세요.** PrusaSlicer는 STL 파일의 두 구멍과 웹 앱에서 내보낸 별도 3MF 파일의 구멍 하나를 모두 열린 상태로 유지했습니다. 두 부품 모두 출력하지는 않았습니다.\n\n**무료 데스크톱 앱 하나로 부품을 모델링하고 가공 계획까지 세우고 싶다면 FreeCAD를 사용해 보세요.** 판금 작업에는 별도의 SheetMetal 애드온과 Python 종속성이 필요합니다."
     },
     "cmp:solidworks:method": {
-      "h": "c4296dd5e750",
-      "t": "기능 21개를 비교했습니다. 각 기능은 1점, 일부만 지원하면 0.5점으로 계산했습니다. 소스 접근성은 맞춤화 항목에 포함했습니다. SOLIDWORKS Design Standard는 제작사 문서를 참고했으며 직접 실행하지 않았습니다. SOLIDWORKS에서 확인할 수 없어 스케치를 솔리드로 변환하는 기능은 기능 표에서 제외했습니다.\n\nMac에서 Agent-Native 0.2.2439와 SolidCraft 0.62.0의 Codex로 부품을 만들어 보았습니다. 채팅이 디자인을 볼 수는 있었지만 변경할 도구가 없었습니다. SolidCraft는 기능, 지원 파일 형식, 브라우저와 데스크톱 버전의 차이를 확인하기 위해 0.69.1 문서를 참고했습니다.\n\nLinux에서 다시 확인했을 때 FreeCAD 26.3.0과 SolidCraft 0.73.0 모두 확인된 SLDPRT 부품 10개를 하나도 열지 못했습니다. 두 앱 모두 STEP 확인 파일은 열었습니다. 플러그인 없이 기본 가져오기 기능으로 열기만 테스트했습니다.\n\nMac의 FreeCAD에는 로봇 손 부품 이름이 표시됐습니다. 색상이 사라진 STEP 부품 두 개는 Linux에서 편집했습니다.\n\nAI 에이전트가 Linux(Debian 13)에서 FreeCAD 26.3.0의 앱 창을 직접 사용했고, 9가지 검사를 통과했습니다. 캐리어를 만들고 크기를 조정했으며, 나사산 모델링, 핀 이동 및 분리, 겹침 확인, 도면 작성, 두께 변경, 절삭 시뮬레이션, 응력 분석을 했습니다. 메시 경고가 있어 분석 결과의 의미는 제한적입니다. SheetMetal은 추가 기능과 종속 항목을 직접 설치해야 해서 일부 점수만 받았습니다. SOLIDWORKS 부품 열기는 실패했습니다.\n\nLinux용 FreeCAD에서 스크립트로 파일을 편집하고 FCStd 사본을 저장한 뒤 FreeCAD에서 다시 열었습니다. 내보낸 STEP 파일도 다시 읽었습니다. **20개 중 17개 파일이 형상 검사에 통과했습니다.** 에이전트는 앱 창에서 일부 항목을 다시 확인하고 FreeCAD에서 FCStd 사본을 열었습니다. **12개 중 11개가 통과했습니다.** 가져온 모터에는 유효하지 않은 구성 요소가 있었고, 네이티브 FreeCAD 파일 두 개는 스크립트 편집 후 다시 빌드되지 않았습니다. 에이전트가 앱 창에서 다시 시도했을 때 모터 마운트도 실패했습니다. 다른 파일 하나는 편집 전에 마이그레이션 중 실패했습니다. 테스트 파일에는 STEP, FCStd, IGES, STL, 3MF, DXF가 포함됐습니다. IGES는 표면만 확인했습니다. STL과 3MF는 에이전트가 창에서 메시를 옮기고 스크립트로 형상을 확인했습니다. 이 검사들은 FreeCAD 기능 항목 14개를 다루었습니다. 별도로 Mac용 FreeCAD 26.3.0의 매크로로 빨간 상자와 파란 원기둥을 GLB 파일로 내보냈습니다. 미리보기(Preview)에서 둘 다 색상이 유지되었습니다. 텍스처는 테스트하지 않았습니다. OBJ 가져오기, AI, 렌더링, 로프트와 스윕, 표면 두께 적용은 문서를 참고했습니다.\n\nSOLIDWORKS은(는) 자체 형식의 기준이므로 호환성에 ‘네이티브 형식’이라고 표시합니다. 종합 등급에는 반영하지 않습니다. FreeCAD에서 저장된 사본을 다시 확인했습니다. 이 검사만으로는 SOLIDWORKS가 편집 내용을 유지할지 알 수 없습니다.\n\n집계한 Linux 앱 스토어의 FreeCAD 리뷰는 대부분 긍정적이었습니다. Hacker News 댓글은 대부분 부정적이었습니다. 마지막 업데이트: 2026년 12월."
+      "h": "1e732ff10309",
+      "t": "기능 21개를 비교했습니다. 각 기능은 1점, 일부만 지원하면 0.5점으로 계산했습니다. 소스 접근성은 맞춤화 항목에 포함했습니다. SOLIDWORKS Design Standard는 제작사 문서를 참고했으며 직접 실행하지 않았습니다. SOLIDWORKS에서 확인할 수 없어 스케치를 솔리드로 변환하는 기능은 기능 표에서 제외했습니다.\n\nMac에서 Agent-Native 0.2.2439와 SolidCraft 0.62.0의 Codex로 부품을 만들어 보았습니다. 채팅이 디자인을 볼 수는 있었지만 변경할 도구가 없었습니다. 에디션 간 차이점은 SolidCraft의 0.69.1 문서를 참고했습니다.\n\nAgent-Native가 설치한 웹 에디션인 Mac의 SolidCraft 0.62.0에서 스케치 치수를 더블클릭하여 80 mm로 변경했습니다. 포인터로 정면도와 투영도를 배치했습니다. 돌출 후 Parameters에서 80 mm를 60 mm로 변경하고 부품을 저장한 뒤 다시 열었습니다. 치수는 여전히 60 mm로 표시되었습니다. 어셈블리 조인트, 겹침 확인, 부품 크기, 패턴, 미러, 로프트, 스윕, 플랫 패턴, 표면 두께 적용 및 OBJ, 3MF, IGES 내보내기에는 SolidCraft의 명령을 사용했습니다. 결과는 앱에서 열어 보았습니다.\n\nLinux에서 다시 확인했을 때 FreeCAD 26.3.0과 SolidCraft 0.73.0 모두 확인된 SLDPRT 부품 10개를 하나도 열지 못했습니다. 두 앱 모두 STEP 확인 파일은 열었습니다. 플러그인 없이 기본 가져오기 기능으로 열기만 테스트했습니다.\n\nMac의 FreeCAD에는 로봇 손 부품 이름이 표시됐습니다. 색상이 사라진 STEP 부품 두 개는 Linux에서 편집했습니다.\n\nAI 에이전트가 Linux(Debian 13)에서 FreeCAD 26.3.0의 앱 창을 직접 사용했고, 9가지 검사를 통과했습니다. 캐리어를 만들고 크기를 조정했으며, 나사산 모델링, 핀 이동 및 분리, 겹침 확인, 도면 작성, 두께 변경, 절삭 시뮬레이션, 응력 분석을 했습니다. 메시 경고가 있어 분석 결과의 의미는 제한적입니다. SheetMetal은 추가 기능과 종속 항목을 직접 설치해야 해서 일부 점수만 받았습니다. SOLIDWORKS 부품 열기는 실패했습니다.\n\nLinux용 FreeCAD에서 스크립트로 파일을 편집하고 FCStd 사본을 저장한 뒤 FreeCAD에서 다시 열었습니다. 내보낸 STEP 파일도 다시 읽었습니다. **20개 중 17개 파일이 형상 검사에 통과했습니다.** 에이전트는 앱 창에서 일부 항목을 다시 확인하고 FreeCAD에서 FCStd 사본을 열었습니다. **12개 중 11개가 통과했습니다.** 가져온 모터에는 유효하지 않은 구성 요소가 있었고, 네이티브 FreeCAD 파일 두 개는 스크립트 편집 후 다시 빌드되지 않았습니다. 에이전트가 앱 창에서 다시 시도했을 때 모터 마운트도 실패했습니다. 다른 파일 하나는 편집 전에 마이그레이션 중 실패했습니다. 테스트 파일에는 STEP, FCStd, IGES, STL, 3MF, DXF가 포함됐습니다. IGES는 표면만 확인했습니다. STL과 3MF는 에이전트가 창에서 메시를 옮기고 스크립트로 형상을 확인했습니다. 이 검사들은 FreeCAD 기능 항목 14개를 다루었습니다. 별도로 Mac용 FreeCAD 26.3.0의 매크로로 빨간 상자와 파란 원기둥을 GLB 파일로 내보냈습니다. 미리보기(Preview)에서 둘 다 색상이 유지되었습니다. 텍스처는 테스트하지 않았습니다. FreeCAD의 경우 OBJ 가져오기, AI, 렌더링, 로프트와 스윕, 표면 두께 적용은 문서를 참고했습니다.\n\nSOLIDWORKS은(는) 자체 형식의 기준이므로 호환성에 ‘네이티브 형식’이라고 표시합니다. 종합 등급에는 반영하지 않습니다. FreeCAD에서 저장된 사본을 다시 확인했습니다. 이 검사만으로는 SOLIDWORKS가 편집 내용을 유지할지 알 수 없습니다.\n\n집계한 Linux 앱 스토어의 FreeCAD 리뷰는 대부분 긍정적이었습니다. Hacker News 댓글은 대부분 부정적이었습니다. 마지막 업데이트: 2026년 12월."
     },
     "cmp:solidworks:row:constrained-sketches.note": {
-      "h": "49fa048901fd",
-      "t": "Linux용 FreeCAD에서 스케치 너비를 바꾸자 부품이 다시 생성됐습니다."
+      "h": "daf803ccb8f3",
+      "t": "SolidCraft에서는 스케치 치수를 더블클릭하여 변경합니다. 돌출 후 Parameters에서 크기를 변경한 것은 다시 열어도 유지되었습니다. Linux용 FreeCAD에서는 스케치 너비를 바꾸자 부품이 다시 생성됐습니다."
     },
     "cmp:solidworks:row:solidworks-files.note": {
       "h": "b6b69d7fb67a",
       "t": "두 앱 모두 네이티브 부품 파일을 열지 못했습니다. SolidCraft는 SLDASM 어셈블리도 지원하지 않으며, FreeCAD에서는 시도하지 않았습니다. STEP 파일을 요청하세요."
     },
     "cmp:solidworks:row:assembly-motion.note": {
-      "h": "10800cca503f",
-      "t": "SOLIDWORKS에서는 연결 관계를 메이트라고 합니다. SolidCraft의 어셈블리 안내에는 부품의 움직임을 제어하는 데 조인트를 사용하는 방법이 설명되어 있습니다. Linux용 FreeCAD에서는 브래킷 사이로 핀을 밀어 움직였습니다."
+      "h": "6227633eb395",
+      "t": "SOLIDWORKS에서는 연결 관계를 메이트라고 합니다. 어셈블리에서 부품을 결합하는 데 SolidCraft의 명령을 사용했습니다. Linux용 FreeCAD에서는 브래킷 사이로 핀을 밀어 움직였습니다."
     },
     "cmp:solidworks:row:dimensioned-drawings.note": {
-      "h": "6df5e09e9115",
-      "t": "SolidCraft 문서에는 여러 뷰와 치수가 있는 도면 시트가 설명되어 있습니다. Linux용 FreeCAD에서는 치수가 들어간 PDF를 내보냈습니다. 저희 초안에는 홀 콜아웃과 포켓 깊이를 추가해야 했습니다."
+      "h": "99c8fd7563d0",
+      "t": "SolidCraft는 정면도와 투영도를 배치했습니다. 모델 치수는 반영되었지만 선이 겹쳤고 자동 제안을 사용할 수 없었습니다. Linux용 FreeCAD에서는 치수가 들어간 PDF를 내보냈지만, 홀 콜아웃과 포켓 깊이를 여전히 추가해야 했습니다."
     },
     "cmp:solidworks:row:step-files.note": {
-      "h": "0e240ee35227",
-      "t": "SolidCraft의 파일 안내에는 STEP 가져오기와 내보내기가 나옵니다. 원본 스케치와 메이트는 포함되지 않습니다. Linux용 FreeCAD에서는 가져온 솔리드의 모서리를 둥글게 처리할 수 있었지만 일부 색상이 바뀌었습니다."
+      "h": "bc82eba1ef50",
+      "t": "SolidCraft는 저희 STEP 파일을 열었습니다. 원본 스케치와 메이트는 포함되지 않습니다. Linux용 FreeCAD에서는 가져온 솔리드의 모서리를 둥글게 처리할 수 있었지만 일부 색상이 바뀌었습니다."
     },
     "cmp:solidworks:row:configurations.note": {
-      "h": "6e6dbd62b0f3",
-      "t": "Linux용 FreeCAD에서는 부품이 참조하는 스프레드시트 셀을 바꿔 두께를 전환했습니다. FreeCAD 문서에는 구성 테이블도 설명되어 있습니다."
+      "h": "9c3f456d0af6",
+      "t": "SolidCraft는 하나의 디자인에 여러 크기를 유지했습니다. Linux용 FreeCAD에서는 부품이 참조하는 스프레드시트 셀을 바꿔 두께를 전환했습니다."
     },
     "cmp:solidworks:row:interference.note": {
-      "h": "1cf78c4e772f",
-      "t": "SolidCraft 문서에는 솔리드 부품의 간섭 검사가 나옵니다. STEP 안내에 따르면 이 검사는 열린 표면을 건너뜁니다. Linux용 FreeCAD에서는 Intersection을 사용해 선택한 두 부품이 겹치는 위치를 표시했습니다."
+      "h": "84ecb5d60337",
+      "t": "SolidCraft는 두 솔리드 사이의 겹침을 찾아냈습니다. STEP 안내에 따르면 이 검사는 열린 표면을 건너뜁니다. Linux에서는 FreeCAD의 Intersection 도구가 겹침을 표시했습니다."
     },
     "cmp:solidworks:row:threads.note": {
-      "h": "578be9ee0162",
-      "t": "Linux용 FreeCAD에서 Threaded와 Model Thread를 선택하자 형상에 나선이 생겼습니다."
+      "h": "7b7d3722bfd3",
+      "t": "SolidCraft에서 M5 탭 구멍을 추가했습니다. Linux용 FreeCAD에서 Threaded와 Model Thread를 선택하자 형상에 나선이 생겼습니다."
     },
     "cmp:solidworks:row:flat-pattern.note": {
-      "h": "1615a5828eff",
-      "t": "FreeCAD의 판금 도구는 SheetMetal이라는 무료 추가 기능입니다. Linux에서는 별도로 설치해야 했습니다."
+      "h": "91a8b0c89031",
+      "t": "SolidCraft에서 판금 부품을 전개했습니다. Linux에서 FreeCAD는 별도의 SheetMetal 추가 기능이 필요했습니다."
     },
     "cmp:solidworks:row:exploded-views.note": {
       "h": "a956eecde638",
       "t": "Linux용 FreeCAD에서 저장한 폭발 뷰에서는 원본 부품 파일을 연 상태로 어셈블리를 다시 열고 핀을 한꺼번에 빼낼 수 있었습니다."
     },
     "cmp:solidworks:row:lofts-and-sweeps.note": {
-      "h": "78389cc8f7da",
-      "t": "윤곽 사이를 블렌드하거나 윤곽을 경로를 따라 이동하세요."
+      "h": "c9df9f8a25fc",
+      "t": "SolidCraft는 로프트로 윤곽을 결합하고 스윕으로 경로를 따라 프로파일을 이동했습니다."
     },
     "cmp:solidworks:row:thickening.note": {
-      "h": "d5a58351a2a7",
-      "t": "표면에 두께를 더해 솔리드를 만드세요."
+      "h": "1da5e3404b51",
+      "t": "SolidCraft는 두께를 더해 표면을 솔리드로 변환했습니다."
     },
     "cmp:solidworks:row:iges-files.note": {
-      "h": "420203f35559",
-      "t": "테스트한 IGES 파일 두 개는 모두 Linux용 FreeCAD에서 면으로 열렸습니다. 이 표면은 이동하고 저장할 수 있었지만 솔리드 부품으로 변환되지는 않았습니다."
+      "h": "0cc3fc249020",
+      "t": "SolidCraft는 내보낸 IGES 파일을 다시 열었습니다. Linux용 FreeCAD는 테스트한 IGES 파일 두 개를 모두 면으로 열었습니다. 저장 후에도 편집 가능한 상태를 유지했지만 솔리드가 되지는 않았습니다."
     },
     "cmp:solidworks:row:product-renders.note": {
       "h": "118c52b95757",
@@ -729,8 +729,8 @@
       "t": "무료로 판금 전개도를 만들 수 있나요?"
     },
     "cmp:solidworks:qa[3][1]": {
-      "h": "e6e108cd62e1",
-      "t": "네. Linux에서 SheetMetal을 직접 설치한 뒤 FreeCAD로 DXF를 내보냈습니다. SolidCraft 안내에도 부품을 전개하고 DXF로 내보내는 방법이 나와 있습니다. 실제 부품에서 굽힘을 확인하지는 않았습니다."
+      "h": "f24c507d5508",
+      "t": "네. Linux에서 SheetMetal을 직접 설치한 뒤 FreeCAD로 DXF를 내보냈습니다. SolidCraft에서 플랫 패턴을 만들었습니다. 가이드에는 이를 DXF로 내보내는 방법이 설명되어 있습니다. 실제 부품에서 굽힘을 확인하지는 않았습니다."
     },
     "cmp:solidworks:qa[3][2]": {
       "h": "20e1d0e65577",
@@ -777,8 +777,8 @@
       "t": "브라우저에서 SOLIDWORKS 부품을 여는 용도; 무료 요금제는 비상업적 작업 전용이며 문서는 공개됩니다"
     },
     "cmp:solidworks:row:mesh-files.note": {
-      "h": "9c46e7c3d63c",
-      "t": "SolidCraft의 GLB 내보내기는 투명한 부품과 이미지 텍스처에서 멈출 수 있습니다. Linux의 FreeCAD에서 STL 메시와 3MF 메시를 옮겨 보았습니다."
+      "h": "81256e9100b3",
+      "t": "SolidCraft는 내보낸 OBJ 및 3MF 파일을 다시 열었습니다. 해당 에디션에서는 GLB를 확인하지 않았습니다. SolidCraft는 투명 부품과 이미지 텍스처로 인해 GLB 내보내기가 중단될 수 있다고 경고합니다. Linux용 FreeCAD에서는 STL 메시와 3MF 메시를 옮겨 보았습니다."
     },
     "cmp:solidworks:row:stress-analysis.note": {
       "h": "b363c60f22f3",
@@ -787,6 +787,10 @@
     "cmp:solidworks:row:hole-tables.note": {
       "h": "ed34dcc7d575",
       "t": "FreeCAD에는 애드온이 필요합니다. 스크립트에서 HoleTool의 로케이터를 실행했습니다. 위치와 직경은 맞았지만 일반 구멍을 나사산으로 표시했고, 구멍 한 개의 깊이를 잘못 표시했으며 도면에 구멍 라벨을 남기지 않았습니다."
+    },
+    "cmp:solidworks:row:patterns-mirrors.note": {
+      "h": "08c000558fd6",
+      "t": "SolidCraft에서 직사각형 및 원형 패턴을 만들고 Mirror를 사용했습니다."
     }
   }
 }

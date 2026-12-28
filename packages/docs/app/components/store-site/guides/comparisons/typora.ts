@@ -328,6 +328,12 @@ export const typora: GuideData = {
       "https://www.zettlr.com/",
     ],
     [
+      "Will a whole novel slow down my typing?",
+      "**It didn’t in any of the three apps.** With Moby-Dick in one file, typing in the middle of the book felt quick in Typora, MarkText and Zettlr. Each letter appeared in under an eighth of a second. Searching for a word near the end took about a quarter of a second or less.",
+      "Typing and search results (M4 Mac)",
+      "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/typora-zettlr-mac/whole-novel.md",
+    ],
+    [
       "Can I open Typora files in another app?",
       "**Yes.** They’re ordinary Markdown files, so nearly any Markdown editor can open them.",
       "Typora quick start",

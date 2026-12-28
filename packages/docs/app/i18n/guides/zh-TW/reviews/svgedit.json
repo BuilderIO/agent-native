@@ -431,10 +431,6 @@
     "rev:svgedit:story:limits-and-print.clip.alt": {
       "h": "1b4bbb871f70",
       "t": "SVG-Edit 的匯出對話框顯示 PNG 為圖片類型。"
-    },
-    "rev:svgedit:quickTake": {
-      "h": "b6d05f454a6b",
-      "t": "要在瀏覽器裡修復網頁圖形，請用 **SVG-Edit**。如果收到 Illustrator 檔案，請對方給一份 SVG 副本。"
     }
   }
 }

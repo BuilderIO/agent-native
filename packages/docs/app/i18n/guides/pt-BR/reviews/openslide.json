@@ -53,8 +53,8 @@
       "t": "O Open Slide cria novas apresentações widescreen, manualmente no Agent-Native ou com Claude Code e Codex em um terminal, sem importar arquivos existentes do PowerPoint (.pptx)."
     },
     "rev:openslide:v.intro": {
-      "h": "6efc2ba4fa98",
-      "t": "Uma apresentação criada no **Open Slide** pode estar pronta para apresentar e ainda assim ser difícil de atualizar no PowerPoint, especialmente os gráficos."
+      "h": "c76623f801e5",
+      "t": "O **Open Slide** permite criar uma nova apresentação manualmente ou com um agente de código. Ele não consegue abrir uma apresentação existente do PowerPoint."
     },
     "rev:openslide:v.good[0]": {
       "h": "776978049b7c",
@@ -443,10 +443,6 @@
     "rev:openslide:perf": {
       "h": "0b40a68f8af0",
       "t": "**O PowerPoint gerou o PDF de uma apresentação muito longa no menor tempo**, à frente do Open Slide, com a edição web do DeckCraft bem atrás. O DeckCraft salvou um arquivo do PowerPoint um pouco antes do PowerPoint, e o PowerPoint abriu a apresentação primeiro. A exportação para PDF do DeckCraft ficou mais rápida desde então."
-    },
-    "rev:openslide:quickTake": {
-      "h": "24e4e6711523",
-      "t": "Crie uma apresentação à mão no **Open Slide** ou peça a um agente de código para redigi-la do terminal."
     },
     "rev:openslide:qa[6][0]": {
       "h": "10661b8e3939",

@@ -57,8 +57,8 @@
       "t": "Univer Sheets は、数式、並べ替え、フィルター、コメント、色のルールを使える無料のスプレッドシートを自分の Web アプリに組み込めます。Excel ファイル、グラフ、リアルタイム編集は有料機能で、料金は月額 $99 からです。"
     },
     "rev:univer:v.intro": {
-      "h": "cc39b110b2e8",
-      "t": "**Univer Sheets** で顧客が見積もりを変更するのは無料です。Excel 形式でのダウンロード機能は有料です。"
+      "h": "72287ed53945",
+      "t": "**Univer Sheets** を使えば、インタラクティブなスプレッドシートを Web サイトに無料で設置できます。Excel のダウンロードやグラフの利用は有料です。"
     },
     "rev:univer:v.good[0]": {
       "h": "0b20bb5c386a",
@@ -571,10 +571,6 @@
     "rev:univer:story:what-costs-extra.clip.alt": {
       "h": "6d2d5e6ff180",
       "t": "Univer Sheets の Quick pivot で売上が地域と月別にグループ化されます。"
-    },
-    "rev:univer:quickTake": {
-      "h": "1041f4a2ed6a",
-      "t": "サイトに表計算機能を組み込むなら **Univer Sheets** が便利です。顧客がグラフを使う場合は有料プランの予算も確保しましょう。"
     },
     "orig:excel:perf.short[f9bacf4cae35]": {
       "h": "1509f561f241",

@@ -431,10 +431,6 @@
     "rev:svgedit:story:limits-and-print.clip.alt": {
       "h": "1b4bbb871f70",
       "t": "Der Export-Dialog von SVG-Edit zeigt PNG als Bildtyp an."
-    },
-    "rev:svgedit:quickTake": {
-      "h": "b6d05f454a6b",
-      "t": "Nutze **SVG-Edit**, um eine Web-Grafik im Browser zu reparieren. Bitte um eine SVG-Kopie, wenn du eine Illustrator-Datei erhältst."
     }
   }
 }

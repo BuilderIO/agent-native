@@ -9,8 +9,8 @@
       "t": "2026년 12월 검토 · 프리알파"
     },
     "rev:designcraft:intro": {
-      "h": "ec7c8b677616",
-      "t": "잡지 기사가 마지막 단에 딱 맞게 들어갑니다. 다른 디자이너가 InDesign에서 레이아웃을 다시 열어도 **기사 전체가 계속 맞게 들어갈까요**?"
+      "h": "13ca3a14deed",
+      "t": "DesignCraft를 사용하면 Adobe 구독 없이도 뉴스레터, 잡지, 서적의 레이아웃을 디자인할 수 있습니다. 편집 가능한 레이아웃을 공유할 때는 PDF를 보낼 때보다 더 주의가 필요합니다."
     },
     "rev:designcraft:choice": {
       "h": "478375e0146a",
@@ -57,8 +57,8 @@
       "t": "DesignCraft는 뉴스레터, 잡지, 책을 만들 때 쓸 수 있는 무료 InDesign 대안입니다. PDF를 만들어 배포할 때는 강점을 발휘하지만, 편집 가능한 레이아웃을 공유하기는 더 어렵습니다."
     },
     "rev:designcraft:v.intro": {
-      "h": "55df6c2730fd",
-      "t": "단락 하나가 책을 페이지 제한을 넘게 만들 수 있습니다. **DesignCraft**에서 텍스트 프레임을 직접 연결하면 더 잘 통제할 수 있습니다."
+      "h": "ef7e2cc3050e",
+      "t": "완성된 PDF를 전달할 때는 **DesignCraft**를 사용하세요. 다른 디자이너가 파일을 편집해야 한다면 전달하기 전에 InDesign에서 레이아웃을 확인하세요."
     },
     "rev:designcraft:v.good[0]": {
       "h": "7db000aded2b",
@@ -515,10 +515,6 @@
     "rev:designcraft:story:data-merge.clip.alt": {
       "h": "ba6a834fcc8f",
       "t": "DesignCraft 웹 에디션에서 Window, Utilities, Data Merge를 열면 No data source가 표시되고 Select Data Source를 클릭해도 파일 선택기가 열리지 않으며 Pass csv, rows, or bytes from the control channel 메시지가 표시되고 패널을 닫으면 초대 레이아웃으로 돌아갑니다"
-    },
-    "rev:designcraft:quickTake": {
-      "h": "e9f34af098d5",
-      "t": "PDF로 전달하는 출판물에는 **DesignCraft** 프리알파를 써보세요. 넘기기 전에 InDesign에서 IDML 파일을 확인하세요."
     }
   }
 }

@@ -588,10 +588,6 @@
       "h": "3c7e65e4541c",
       "t": "**Excalidraw a été le plus rapide globalement sur nos trois tâches d'organigramme.** Graphviz Online a ouvert le graphe le plus vite, mais a été beaucoup plus lent que les deux autres pour modifier une étiquette ou remplacer le graphe. OmniGraffle a été le plus lent à l'ouvrir."
     },
-    "rev:graphviz:quickTake": {
-      "h": "44f46f902761",
-      "t": "Choisissez **Graphviz Online** quand votre schéma commence par une liste de connexions. Gardez les schémas sensibles hors des liens partagés."
-    },
     "rev:graphviz:v.bad[4]": {
       "h": "7e39f6df81ed",
       "t": "**Les très grandes cartes peuvent échouer dans le navigateur.** Une personne a signalé en 2022 qu’un grand diagramme avait échoué dans l’éditeur web."

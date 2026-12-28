@@ -636,25 +636,21 @@
       "h": "92a277b31ffd",
       "t": "2026년 12월 27일 · M4 Max 칩, 메모리 48 GB, macOS 27.2를 갖춘 Mac에서 Mac 앱인 OneNote 16.118과 NoteCraft 0.0.42를 사용했습니다. OneNote 노트북은 OneDrive에 있었고 NoteCraft 노트북은 Mac에 있었습니다. 임의로 만든 노트는 AFFiNE 테스트에 사용한 노트와 길이가 같아 176,271단어와 표 32개로 구성되어 있었지만, 본문 내용은 달랐습니다.\n\n각 시간은 키를 누른 순간부터 페이지에 마지막으로 큰 변화가 나타날 때까지 측정했습니다. 깜박이는 커서와 맞춤법 표시는 포함하지 않았습니다. OneNote에는 서식이 있는 텍스트를, NoteCraft에는 Markdown을 넣었으므로 양쪽 모두 표를 만들 수 있었습니다. 잘라내기를 측정하기 전에 전체 노트를 선택했습니다.\n\n각 작업의 시간 3개 중 중간값을 사용했고 먼저 시작하는 앱을 번갈아 적용했습니다. OneNote의 잘라내기 시간은 15.5%까지 변동했지만 추가 측정을 해도 어느 쪽의 문자 등급도 바뀌지는 않았을 것입니다.\n\n저장한 노트를 여는 시간도 측정했지만 등급에서는 제외했습니다. OneNote는 읽을 수 있게 된 뒤에도 2초 넘게 페이지를 계속 다시 그렸습니다. 두 앱 모두 1초 이내에 걸려 단어 찾기는 제외했습니다. Mac용 OneNote가 맞출 수 없는 내보내기도 제외했고, NoteCraft에서는 타이머에 잡히지 않는 굵게도 제외했습니다."
     },
-    "alt:onenote:app:notecraft.rev.bad[4]": {
+    "alt:onenote:app:notecraft.rev.bad[3]": {
       "h": "3db9189aff83",
       "t": "**OneNote 원본을 두세요.** NoteCraft의 별도 가져오기 도구로 섹션을 변환할 수는 있지만 편집 가능한 노트북을 되돌려보내는 방법은 찾지 못했습니다."
     },
-    "alt:onenote:app:notecraft.rev.bad[3]": {
+    "alt:onenote:app:notecraft.rev.bad[2]": {
       "h": "f2b5bf714a48",
       "t": "**NoteCraft 개발사는 이를 초기 버전이라고 부른다.** 공유 노트를 쓰는 두 사람은 번갈아 편집해야 하는데, NoteCraft가 변경 사항을 병합하지 못하기 때문이다."
     },
-    "alt:onenote:app:notecraft.rev.bad[2]": {
+    "alt:onenote:app:notecraft.rev.bad[1]": {
       "h": "1ec16dfb73eb",
       "t": "**노트북 내보내기는 Agent-Native에서 실패했습니다.** File 메뉴가 멈춰서 시도했을 때 노트북을 내보낼 수 없었습니다."
     },
-    "alt:onenote:app:notecraft.rev.bad[1]": {
+    "alt:onenote:app:notecraft.rev.bad[0]": {
       "h": "cbd274776546",
       "t": "**손글씨가 잘못된 위치에 표시될 수 있습니다.** 밑줄과 형광 표시가 단어보다 약 두 줄 위에 있을 수 있습니다."
-    },
-    "alt:onenote:app:notecraft.rev.bad[0]": {
-      "h": "556dd9e18bd3",
-      "t": "**복사하거나 잘라내면 표가 빠집니다.** NoteCraft 페이지를 다른 곳에 붙여넣으면 표 없이 텍스트만 들어갑니다."
     }
   }
 }

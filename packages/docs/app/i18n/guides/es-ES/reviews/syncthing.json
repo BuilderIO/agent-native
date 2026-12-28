@@ -53,8 +53,8 @@
       "t": "Syncthing mantiene sincronizadas las carpetas entre tus propios dispositivos gratis. Ambos dispositivos tienen que estar conectados a la vez y no hay un enlace como el de Dropbox que puedas enviar a un cliente."
     },
     "rev:syncthing:v.intro": {
-      "h": "7b12492c42d3",
-      "t": "Cierra el portátil demasiado pronto y tu escritorio puede quedarse con el borrador de ayer. **Syncthing** necesita ambos ordenadores en línea a la vez."
+      "h": "1b8e152e0aa2",
+      "t": "**Syncthing** mantiene carpetas sincronizadas directamente entre tus propios dispositivos. Tienen que estar en línea al mismo tiempo para que se apliquen los cambios."
     },
     "rev:syncthing:v.good[0]": {
       "h": "c803e199c7c8",
@@ -345,8 +345,8 @@
       "t": "¿Funciona en un teléfono?"
     },
     "rev:syncthing:qa[1][1]": {
-      "h": "279cde65ed54",
-      "t": "**Syncthing enumera apps comunitarias para Android e iPhone, sin probar aquí.** No se probó la sincronización en el teléfono, así que esas apps pueden comportarse de forma distinta a las de escritorio."
+      "h": "ea04bce3a1c0",
+      "t": "**Usa una app comunitaria en Android o iPhone.** Syncthing enumera las opciones para cada teléfono. No hemos comprobado la sincronización móvil."
     },
     "rev:syncthing:qa[1][2]": {
       "h": "73efabd370a7",
@@ -587,10 +587,6 @@
     "rev:syncthing:story:can-two-people-edit-the-same-file.b[3].img[0].detail": {
       "h": "d053d72a81a0",
       "t": "Cambios recientes"
-    },
-    "rev:syncthing:quickTake": {
-      "h": "61931a1fc8cc",
-      "t": "Activa el versionado en **Syncthing** si quieres una vuelta atrás ante un borrado accidental. Los borrados también se sincronizan."
     }
   }
 }

@@ -1289,7 +1289,7 @@ it("grades feedback without a feature column and keeps the sample size", () => {
   expect(product.cells[0]?.value).toBeUndefined();
 });
 
-it("shows the available report count in an app’s grade row", () => {
+it("keeps the missing grade explanation without a count in the link", () => {
   const product = appGrades(
     app,
     "PhotoCraft",
@@ -1314,12 +1314,14 @@ it("shows the available report count in an app’s grade row", () => {
     );
     return view.container;
   };
-  // oracle-change: Feedback counts now appear alongside the grade.
+  // oracle-change: Report counts stay in the details behind the grade.
   for (const n of [9, 10]) {
     const row = feedback(n);
     expect(row.textContent).toContain("User feedback isn’t graded.");
     expect(row.querySelector("button[aria-controls]")).toBeNull();
-    expect(row.textContent).toContain(n + 10 + " reports");
+    const link = row.querySelector('a[aria-controls][href="#reports"]');
+    assert(link);
+    expect(link.textContent).not.toContain(n + 10 + " reports");
   }
 });
 
@@ -1474,8 +1476,14 @@ it("gives Arc an F for Development, without an Overall grade or a rank", () => {
     "reports",
   );
   const view = render(<GradeTable products={[arc]} />);
-  // oracle-change: An app that shut down gets an F for Development. It still has no Overall or rank.
-  expect(view.container.textContent).toContain("F0");
+  // oracle-change: The date range belongs in the details, outside the grade cell.
+  const heading = view.getByRole("columnheader", { name: "Development" });
+  const column = heading.closest("th")?.cellIndex;
+  assert.isDefined(column);
+  const row = view.container.querySelector("tbody tr");
+  const cell = row?.children.item(column);
+  expect(cell?.textContent).toContain("F0");
+  expect(cell?.textContent).not.toContain("12/2025–11/2026");
   expect(gradesMarkdown(arc, [true, true, true, true, true, true])).toContain(
     "- Development · F · 0/100",
   );
@@ -2000,6 +2008,9 @@ it("counts AutoCAD’s and CADCraft’s speed in their Overall, with no note abo
 it("pins every generated separate-tests note across comparisons and reviews and counts 3+ tests", () => {
   // oracle-change: A test with the page’s own product now grades the apps in it, and each note says so.
   const expectedBySlug: Record<string, string> = {
+    // oracle-change: The additional long-note trial includes Obsidian.
+    "apple-notes":
+      "Compare Obsidian with Apple Notes, AFFiNE and Memos in the four-app table. The main table keeps the other three apps’ grades from their original comparison.",
     // oracle-change: All four editors now share one trial.
     // oracle-change: Helio and openDAW were retimed on a Mac on December 27.
     // oracle-change: Ableton Live’s page now grades all three apps from one session.
@@ -2033,7 +2044,7 @@ it("pins every generated separate-tests note across comparisons and reviews and 
     word: "The table uses the illustrated Word test. We graded GenOffice Docs separately against LibreOffice Writer on a 2,400-page document. Writer keeps its Word test grade here.",
     // oracle-change: The separate PDF jobs have their own grades outside the Acrobat table.
     acrobat:
-      "ONLYOFFICE’s speed grade comes from a separate PDF test against PdfCraft. PdfCraft keeps its grade from the Acrobat test.",
+      "Compare ONLYOFFICE’s speed with PdfCraft, Stirling PDF and Preview in the four-app table. PdfCraft keeps its grade from the Acrobat test.",
     // oracle-change: Calc keeps its Mac grade in the table. Its Linux result against GenOffice is shown separately.
     // oracle-change: Univer Sheets was retimed on a Mac.
     excel:

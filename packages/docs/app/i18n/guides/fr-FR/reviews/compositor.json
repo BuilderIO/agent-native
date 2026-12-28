@@ -57,8 +57,8 @@
       "t": "Compositor convient aux personnes qui ont un Mac récent, recherchent un éditeur photo simple et partagent surtout des images terminées. Gardez Photoshop si vous échangez des fichiers PSD avec calques."
     },
     "rev:compositor:v.intro": {
-      "h": "5afb05a95703",
-      "t": "Un titre encore modifiable dans **Compositor** peut devenir des pixels quand vous envoyez l’affiche à Photoshop."
+      "h": "b5ee04383d2a",
+      "t": "**Compositor** convient bien aux retouches photo rapides sur un Mac Apple Silicon. Restez sur Photoshop si un client doit modifier le texte dans votre PSD."
     },
     "rev:compositor:v.good[0]": {
       "h": "62e667f35c5d",
@@ -87,18 +87,6 @@
     "rev:compositor:win.alt": {
       "h": "1c11885b5099",
       "t": "Photo d’un lac alpin ouverte dans Compositor, avec la barre d’outils et le panneau Calques visibles"
-    },
-    "rev:compositor:slides[0].alt": {
-      "h": "19bc19607a9e",
-      "t": "Affiche de voyage sur la Riviera importée dans Compositor avec cinq calques distincts"
-    },
-    "rev:compositor:slides[0].caption": {
-      "h": "28c782d58d63",
-      "t": "Les cinq calques restent distincts."
-    },
-    "rev:compositor:slides[1].alt": {
-      "h": "ec5903d2b3a0",
-      "t": "Compositor avec le soleil déplacé à gauche, derrière le littoral de la Riviera"
     },
     "rev:compositor:perf": {
       "h": "83e45d2b5490",
@@ -696,9 +684,9 @@
       "h": "131851b927e3",
       "t": "Compositor 1.9.5 pour Mac avec une affiche synthétique en calques de dégradé mer et sable, disque solaire et calques de texte de titre WORKSHOP où double-cliquer le titre et taper ATELIER modifie le mot du canevas pendant que le nom du calque reste WORKSHOP, puis annuler restaure WORKSHOP"
     },
-    "rev:compositor:quickTake": {
-      "h": "99034c589d6d",
-      "t": "Choisissez **Compositor** pour vos visuels sur Apple silicon. Gardez Photoshop pour des clients qui attendent des PSD modifiables."
+    "rev:compositor:slides[0].alt": {
+      "h": "f525db79a677",
+      "t": "L'affiche Riviera s'ouvre dans Compositor avec cinq calques distincts."
     }
   }
 }

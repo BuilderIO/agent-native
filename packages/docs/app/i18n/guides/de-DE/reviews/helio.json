@@ -49,8 +49,8 @@
       "t": "Helio ist eine kostenlose App, mit der Sie Melodien und Akkorde auf einem gemeinsamen Notenraster schreiben können. Stimmen oder Gitarre aufnehmen und abmischen müssen Sie in einer anderen App."
     },
     "rev:helio:v.intro": {
-      "h": "2b4ed74a8a5a",
-      "t": "Erkenne eine falsche Note, bevor du sie hörst. **Helio** hebt deine gewählte Tonleiter hinter Melodie und Bass hervor."
+      "h": "0a58d7d991d0",
+      "t": "**Helio** platziert Melodien, Akkorde und Bass auf einem gemeinsamen Raster, sodass du Stimmen zusammen schreiben kannst. Für die Aufnahme von Gesang oder Gitarre benötigst du eine andere App."
     },
     "rev:helio:v.good[0]": {
       "h": "6f358b664f83",
@@ -451,10 +451,6 @@
     "rev:helio:story:scales.clip.alt": {
       "h": "8178f9032b6c",
       "t": "Helio 3.18 für Mac mit seiner eingebauten Demo-Melodie, die Abschnitte in A-Dorisch und A-Ionisch zeigt, bei dem das Wechseln der A-Dorisch-Tonart zu A-Phrygisch die hervorgehobenen Zeilen bei unbewegten Noten ändert und das Zurückwechseln dann A-Dorisch wiederherstellt"
-    },
-    "rev:helio:quickTake": {
-      "h": "26feb28554ab",
-      "t": "Probiere auf dem Mac in **Helio** ein anderes Ende und kehre zu einer gespeicherten Version zurück. Nimm Gesang anderswo auf."
     }
   }
 }

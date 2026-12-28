@@ -431,10 +431,6 @@
     "rev:svgedit:story:limits-and-print.clip.alt": {
       "h": "1b4bbb871f70",
       "t": "SVG-Edit의 내보내기 대화상자에 이미지 형식으로 PNG가 표시됩니다."
-    },
-    "rev:svgedit:quickTake": {
-      "h": "b6d05f454a6b",
-      "t": "브라우저에서 웹 그래픽을 고치려면 **SVG-Edit**를 쓰세요. Illustrator 파일을 받으면 SVG 사본을 요청하세요."
     }
   }
 }

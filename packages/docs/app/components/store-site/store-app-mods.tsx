@@ -8,7 +8,7 @@ import { Highlights } from "./store-highlights";
 import { listingCopy, listingText } from "./store-listing-copy";
 import { modDetail } from "./store-mod-details";
 import { hostApp, needsTerminal } from "./store-mod-hosts";
-import { listingModIntro, modIntro, modTarget } from "./store-mod-ideas";
+import { listingModIntro, modIntro } from "./store-mod-ideas";
 import { AppBadge, AppModList, leadMods, ModCards } from "./store-mod-rows";
 import { isReleasedMod, modsForApp, offersMods } from "./store-mods-data";
 import { MakeModAction } from "./store-open";
@@ -85,13 +85,7 @@ export function ReviewMods({
   const list = modsForApp(appId).filter(isReleasedMod);
   if (!list.length) return null;
   const link = "underline! underline-offset-4";
-  const intro = english
-    ? modIntro(appId, name)
-    : !offersMods(appId)
-      ? ""
-      : modTarget(appId)
-        ? t("reviewMods.modIntroTarget", { name })
-        : t("reviewMods.modIntroExisting");
+  const intro = modIntro(appId, name, t);
   return (
     <section
       id="mods"
@@ -135,7 +129,6 @@ export function StoreMods({
   current?: { app: string; id: string };
 }) {
   const t = useT();
-  const { locale } = useOptionalLocale() ?? { locale: "en-US" as const };
   const host = hostApp(appId);
   const storePath = useStorePath();
   const list = modsForApp(appId)
@@ -162,10 +155,8 @@ export function StoreMods({
       </h2>
       {!current && (
         <p className="m-0 -mt-2 max-w-[68ch] text-base leading-relaxed text-[var(--b-text-secondary)]">
-          {locale === "en-US" && host ? (
-            <Highlights
-              text={listingModIntro(appId, host.name, t("store.getPaused"))}
-            />
+          {host ? (
+            <Highlights text={listingModIntro(appId, host.name, t)} />
           ) : (
             t("store.modsIntro")
           )}

@@ -491,10 +491,6 @@
     "rev:stackedit:story:math-in-stackedit.clip.alt": {
       "h": "bd0e52efa895",
       "t": "محرر StackEdit المقسوم حيث تؤدي كتابة كتلة رياضية عرضية مع v = lambda f في جزء Markdown إلى عرض معادلة KaTeX في المعاينة الحية، ثم تؤدي إزالة الكتلة إلى استعادة الملاحظة الأساسية"
-    },
-    "rev:stackedit:quickTake": {
-      "h": "22cd3e633b13",
-      "t": "اختر **StackEdit** للمسودات القصيرة بصيغة Markdown. الصور المخزنة بجانب ملفك تبقى خلفه عند استيراده."
     }
   }
 }

@@ -53,8 +53,8 @@
       "t": "WordCraft 是一款免费的文字处理软件，提供 Word 的选项卡、样式和审阅工具，适合您独立撰写和编辑文档。它无法运行 Word 宏，也不能与同事实时协作编辑。"
     },
     "rev:wordcraft:v.intro": {
-      "h": "42b0f63af8e7",
-      "t": "发送报告前请检查分页。长表格可能会让用 **WordCraft** 命令行工具生成的 PDF 多出页面。"
+      "h": "4d347f9ee239",
+      "t": "**WordCraft** 为独立写作者免费提供熟悉的 Word 工具。如果需要使用宏或与队友实时协同编辑文档，请继续使用 Word。"
     },
     "rev:wordcraft:v.good[0]": {
       "h": "ce9bb7a76d4a",
@@ -716,10 +716,6 @@
       "h": "40d9ecb51e45",
       "t": "WordCraft 网页版 0.21.0 中有一篇虚构的 Winter Light Archive Report，References 和 Table of Contents 会从文档顶部的标题生成 Automatic Table 1 目录，然后撤销将其移除回到初始视图"
     },
-    "rev:wordcraft:quickTake": {
-      "h": "016a3d1f4058",
-      "t": "单独草稿请使用 **WordCraft**。重新加载网页版前请先保存，因为没有版本历史可以退回去。"
-    },
     "rev:wordcraft:v.bad[3]": {
       "h": "234b618dbc1b",
       "t": "**页码可能与 Word 不同。** 长表格让一份预算多了好几页。"
@@ -747,6 +743,10 @@
     "rev:wordcraft:story:pictures-and-tables.credit[5]": {
       "h": "cdb4ee2aea69",
       "t": "。"
+    },
+    "rev:wordcraft:v.bad[4]": {
+      "h": "14c3e6848c73",
+      "t": "**将表格粘贴到其他应用后请进行检查。** 我们从 WordCraft 剪切的三个表格中，有一个变成了纯文本。在 NoteCraft 中，表格还会将周围的文本行作为额外行包含进去。"
     }
   }
 }

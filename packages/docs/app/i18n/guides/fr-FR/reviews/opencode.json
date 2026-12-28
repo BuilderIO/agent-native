@@ -57,8 +57,8 @@
       "t": "OpenCode vous permet de passer des modèles IA locaux aux modèles hébergés dans le terminal ou dans l’application de bureau."
     },
     "rev:opencode:v.intro": {
-      "h": "0b4c881ee397",
-      "t": "Une règle ultérieure peut annuler une permission définie dans **OpenCode**. La dernière règle correspondante l’emporte."
+      "h": "9ae449fb9f26",
+      "t": "**OpenCode** vous permet de choisir un modèle différent pour chaque tâche de code. Si vous souhaitez conserver votre code sur votre ordinateur, vous devrez configurer un modèle local."
     },
     "rev:opencode:v.good[0]": {
       "h": "6b2956f61b22",
@@ -675,10 +675,6 @@
     "rev:opencode:story:models.clip.alt": {
       "h": "a0b8cac8d05f",
       "t": "Le terminal Linux OpenCode 2.6.7 dans un espace de notes fictif où ouvrir le sélecteur de modèle avec sa touche leader liste le catalogue de modèles déconnecté avec une sélection, puis Escape ferme le sélecteur et revient à l’invite"
-    },
-    "rev:opencode:quickTake": {
-      "h": "79085467a85d",
-      "t": "Utilisez **OpenCode** pour confier différentes tâches de code à différents modèles, y compris un modèle tournant sur votre propre ordinateur."
     }
   }
 }

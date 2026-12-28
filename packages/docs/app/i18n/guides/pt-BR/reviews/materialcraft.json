@@ -427,10 +427,6 @@
     "rev:materialcraft:story:check-the-finish.clip.alt": {
       "h": "6362c5e6a3e8",
       "t": "O grafo de exemplo Atomic e a prévia 3D de Rounded cube no MaterialCraft. Definir Base Color como cobre e elevar Metalness para 1 transforma o cubo branco em cobre metálico brilhante com relevo pontilhado, a visualização 3D se inclina para captar os reflexos nos cantos e, em seguida, as configurações retornam ao acabamento branco."
-    },
-    "rev:materialcraft:quickTake": {
-      "h": "4d02b8374ea5",
-      "t": "Compartilhe um projeto do **MaterialCraft** no navegador sem conta. Teste padrões detalhados cedo porque texturas finas podem causar erros."
     }
   }
 }

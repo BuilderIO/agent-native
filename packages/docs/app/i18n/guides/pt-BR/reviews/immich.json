@@ -57,8 +57,8 @@
       "t": "A versão completa do Immich faz backup das fotos do celular em um servidor que você administra e permite encontrá-las por rosto ou descrição."
     },
     "rev:immich:v.intro": {
-      "h": "26e66b9062f1",
-      "t": "Fazer backup só das fotos da família pode deixar anos de organização para trás. O **Immich** precisa do seu banco de dados para restaurar álbuns e nomes."
+      "h": "b4012ae2f094",
+      "t": "O **Immich** permite manter as fotos da sua família em um servidor que você controla. Para backups do celular e busca por rostos, instale o servidor completo a partir do site do Immich."
     },
     "rev:immich:v.good[0]": {
       "h": "75473c53afd9",
@@ -515,10 +515,6 @@
     "rev:immich:story:share-an-album.clip.alt": {
       "h": "0e9823dae0f9",
       "t": "Immich 4.0.1 auto-hospedado mostrando um álbum fictício Coastal Lights onde abrir Compartilhar e Opções e rolar pelo formulário de criação de link mostra as opções de senha, expiração, metadados, download e upload, e cancelar volta ao álbum sem criar um link"
-    },
-    "rev:immich:quickTake": {
-      "h": "003f752664a8",
-      "t": "Hospede suas fotos de família com o **Immich**. O editor web dele pode cortar, girar e inverter imagens."
     }
   }
 }

@@ -29,8 +29,8 @@
       "t": "**MailCraft は無料で、メールアドレスとプロバイダーはそのまま使えます。** MailCraft for Business では、組織向けに有料の導入支援とサポートを利用できます。現在支払っているメールボックスの料金は引き続きかかります。"
     },
     "rev:mailcraft:snag": {
-      "h": "61a03ce455af",
-      "t": "**アカウントがつまずきの原因になることがあります。** 雇用主がMicrosoft 365で外部アプリをブロックすることがあり、MailCraftの開発者は新しいOutlook.comアカウントの多くがそこから送信できないと警告しています。ライブアカウントはテストしていません。"
+      "h": "39addd43ed98",
+      "t": "**アカウントがつまずきの原因になることがあります。** 雇用主がMicrosoft 365で外部アプリをブロックすることがあり、MailCraftの開発者は新しいOutlook.comアカウントの多くがそこから送信できないと警告しています。"
     },
     "rev:mailcraft:comparison": {
       "h": "5697d03daef4",
@@ -117,8 +117,8 @@
       "t": "持ち込むアカウント"
     },
     "rev:mailcraft:compat.table.takeaway": {
-      "h": "8ad7dbe50343",
-      "t": "**ライブアカウントにはデスクトップアプリが必要です。** 機能するかどうかはプロバイダーによって異なり、いずれもテストしていません。"
+      "h": "1025caffb67f",
+      "t": "**実際のメール利用には Mac アプリを使用してください。** 乗り換える前にメッセージの送受信ができることを確認してください。"
     },
     "rev:mailcraft:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -463,10 +463,6 @@
     "rev:mailcraft:story:daily-triage.img[1].detail": {
       "h": "99cdd31b403c",
       "t": "折りたたまれたリボン"
-    },
-    "rev:mailcraft:quickTake": {
-      "h": "ed4bd5031984",
-      "t": "切り替える前に版を確認してください。Mac以外では、入手が **MailCraft** を実メールなしでブラウザに開きます。"
     },
     "rev:mailcraft:v.bad[4]": {
       "h": "6663c1cbe7c0",

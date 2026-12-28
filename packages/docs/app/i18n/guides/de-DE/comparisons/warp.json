@@ -132,22 +132,6 @@
       "h": "b8b74190ed00",
       "t": "Ghostty ist ein kostenloses Open-Source-Terminal, das **direkt in Ihrer Shell startet, ohne Konto und ohne KI-Elemente**."
     },
-    "alt:warp:app:ghostty.slides[0].alt": {
-      "h": "3bcf96409152",
-      "t": "Ghostty mit einem Suchfeld für reftable, einem von vier Treffern in Orange hervorgehoben und der Rest in Gelb"
-    },
-    "alt:warp:app:ghostty.slides[1].alt": {
-      "h": "9d542298efef",
-      "t": "Ghostty mit einer Liste von Projektdateien und drei bestandenen Prüfungen. Das Fenster teilt sich in zwei, git status läuft rechts, der Teiler wird breiter und kehrt zurück, und dann schließt sich das rechte Panel."
-    },
-    "alt:warp:app:ghostty.slides[2].alt": {
-      "h": "655e7d347a56",
-      "t": "Ghosttys Befehlspalette geöffnet über einem Git-Log, mit getipptem split und vier passenden Aktionen"
-    },
-    "alt:warp:app:ghostty.slides[3].alt": {
-      "h": "eda3fc157508",
-      "t": "Ein Ghostty-Fenster mit einem Git-Log links, einer Liste geänderter Dateien oben rechts und git status darunter"
-    },
     "alt:warp:app:ghostty.rev.intro": {
       "h": "5c0c3578998d",
       "t": "**Ghostty passt am besten, wenn Ihr Terminal nicht im Weg sein soll**, sofern Sie Einstellungen gern in einer Textdatei bearbeiten."
@@ -724,9 +708,13 @@
       "h": "3de26845a16d",
       "t": "Lobsters, 2026"
     },
-    "alt:warp:app:ghostty.slides[1].clip.alt": {
-      "h": "9d542298efef",
-      "t": "Ghostty mit einer Liste von Projektdateien und drei bestandenen Prüfungen. Das Fenster teilt sich in zwei, git status läuft rechts, der Teiler wird breiter und kehrt zurück, und dann schließt sich das rechte Panel."
+    "alt:warp:app:ghostty.slides[0].alt": {
+      "h": "15a80b0093c3",
+      "t": "Ghostty zeigt das Git-Log neben geänderten Dateien und git status."
+    },
+    "alt:warp:app:ghostty.slides[1].alt": {
+      "h": "2cca66c00fca",
+      "t": "Suchen nach split in der Befehlspalette von Ghostty."
     }
   }
 }

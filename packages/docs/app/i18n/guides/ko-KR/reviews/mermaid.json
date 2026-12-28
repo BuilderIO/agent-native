@@ -591,10 +591,6 @@
     "rev:mermaid:story:picture.clip.alt": {
       "h": "de45d73d615c",
       "t": "가상의 다섯 노드 항공편 계획 순서도를 보여주는 Mermaid Live Editor에서 Export 메뉴를 열면 SVG 옆의 Download PNG가 강조 표시되고, Escape를 누르면 메뉴가 닫히며 편집기가 복원됩니다"
-    },
-    "rev:mermaid:quickTake": {
-      "h": "1627c9deb353",
-      "t": "텍스트로 수정하는 다이어그램에는 **Mermaid Live Editor**를 선택하세요. 변경할 때마다 새 링크를 보내세요."
     }
   }
 }

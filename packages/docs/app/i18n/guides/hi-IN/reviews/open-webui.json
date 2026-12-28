@@ -723,10 +723,6 @@
     "rev:open-webui:story:extra-setup.clip.alt": {
       "h": "436d70387991",
       "t": "एक अलग-थलग Open WebUI 0.14.3 के Admin Settings के Web Search पृष्ठ पर Enable Web Search चालू करने से Web Search Confirmation टॉगल, बंद Web Search Engine चयनकर्ता, Search Limits और Domain Filter List दिखाई देते हैं, और इसे फिर बंद करने से वे दोबारा छिप जाते हैं, बिना कोई API कुंजी डाले, कोई इंजन चुने या कोई खोज चलाए"
-    },
-    "rev:open-webui:quickTake": {
-      "h": "3e8bb06f2062",
-      "t": "स्थानीय चैट के लिए **Open WebUI** चुनें। पूरी संस्करण दस्तावेज़ खोज देती है, जिसे इंस्टॉल संस्करण छोड़ देता है।"
     }
   }
 }

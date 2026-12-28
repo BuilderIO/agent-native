@@ -8,8 +8,6 @@ export const qcad: AppGuide = {
   id: "qcad",
   name: "QCAD Community",
   path: "/apps/reviews/qcad/",
-  quickTake:
-    "Choose **QCAD Community** for a drawing you need to print on a single sheet at a precise scale.",
   title: "QCAD Community review: Can it replace AutoCAD?",
   description:
     "QCAD Community is a free 2D drafting app for DXF drawings and scaled PDFs. Keep AutoCAD if clients need DWG files or editable sheet layouts.",

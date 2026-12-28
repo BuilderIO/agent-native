@@ -49,8 +49,8 @@
       "t": "Super Productivity قائمة مهام مجانية تضم مؤقّتًا ومخططًا يوميًا يجمع تقديرات الوقت، وهي مناسبة لمن يخططون عملهم بالساعة. تناسب شخصًا واحدًا يستخدم كمبيوترًا واحدًا، بينما يناسب Todoist أكثر من يضيف المهام من هاتفه طوال اليوم أو يشارك المشاريع."
     },
     "rev:super-productivity:v.intro": {
-      "h": "be4f95404cb1",
-      "t": "قد يختفي عمل ما بعد الظهر من إجمالي يومك في **Super Productivity** إذا تركت تقدير الوقت فارغًا."
+      "h": "49ee39d04f8c",
+      "t": "يساعدك **Super Productivity** على التخطيط ليومك وتتبع الوقت الذي تستغرقه كل مهمة. يُعد Todoist أفضل لتخطيط العمل مع أعضاء الفريق."
     },
     "rev:super-productivity:v.good[0]": {
       "h": "8fd6c051f0d3",
@@ -503,10 +503,6 @@
     "rev:super-productivity:story:use-on-a-phone.b[3].img[0].detail": {
       "h": "35e2c7a24f86",
       "t": "لقطة شاشة الهاتف"
-    },
-    "rev:super-productivity:quickTake": {
-      "h": "c961dd2715f8",
-      "t": "للمزامنة مع الهاتف، احصل على **Super Productivity** من صانعها. تحتفظ نسخة Agent-Native بالمهام على حاسوب واحد."
     },
     "rev:super-productivity:story:plan-a-day.b[3].img[0].alt": {
       "h": "54a1fe6d1211",

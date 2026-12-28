@@ -49,8 +49,8 @@
       "t": "RustyFiles affiche deux dossiers côte à côte sur Mac et permet de parcourir un ZIP avant de le décompresser, mais un ZIP qu’il crée peut omettre des fichiers liés."
     },
     "rev:rustyfiles:v.intro": {
-      "h": "bc68a3e0e550",
-      "t": "Avant d’envoyer un ZIP depuis **RustyFiles**, vérifiez ce qu’il contient. Des fichiers liés peuvent disparaître sans avertissement."
+      "h": "0b56185cf8aa",
+      "t": "**RustyFiles** facilite le tri de fichiers entre deux dossiers côte à côte sur un Mac. Vérifiez les archives ZIP avant de les partager, car les fichiers liés peuvent être omis."
     },
     "rev:rustyfiles:v.good[0]": {
       "h": "ad280335df5d",
@@ -555,10 +555,6 @@
     "rev:rustyfiles:slides[3].clip.alt": {
       "h": "7a7fb652d280",
       "t": "RustyFiles 1.3.3 parcourant le contenu d’une archive FieldKit.zip fictive sans l’extraire. L’enregistrement est accéléré."
-    },
-    "rev:rustyfiles:quickTake": {
-      "h": "81bde129cdd3",
-      "t": "Triez des photos côte à côte avec **RustyFiles** sur Mac. Gardez Finder pour AirDrop dans l’édition Agent-Native."
     }
   }
 }

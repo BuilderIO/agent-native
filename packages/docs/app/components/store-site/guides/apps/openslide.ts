@@ -10,8 +10,6 @@ export const openslide: AppGuide = {
   name: "Open Slide",
   path: "/apps/reviews/openslide/",
   opensWithClip: true,
-  quickTake:
-    "Build a deck by hand in **Open Slide** or ask a coding agent to draft it from the terminal.",
   title: "Open Slide review 2027: AI-built slide decks for developers",
   description:
     "Open Slide builds new widescreen decks either by hand in Agent-Native or via Claude Code and Codex in a terminal, without importing existing PowerPoint (.pptx) files.",
@@ -23,7 +21,7 @@ export const openslide: AppGuide = {
   slides: [],
   verdict: {
     intro:
-      "A deck made in **Open Slide** can be ready to present yet hard to update in PowerPoint, especially the charts.",
+      "**Open Slide** lets you build a new presentation by hand or with a coding agent. It can’t open an existing PowerPoint deck.",
     good: [
       "**Give your agent several revisions at once.** In the terminal version, pin a note to each part of the deck you want Claude Code or Codex to change.",
       "**You can build slides by hand in Agent-Native.** Add slides, text boxes and shapes yourself.",

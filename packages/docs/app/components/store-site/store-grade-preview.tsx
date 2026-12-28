@@ -1132,21 +1132,11 @@ export function PreviewGrades(
         }
       >
         {graded.map(
-          ({
-            label,
-            value,
-            native,
-            reason,
-            fileResult,
-            count,
-            href,
-            go,
-            panel,
-          }) => {
+          ({ label, value, native, reason, fileResult, href, go, panel }) => {
             const linked =
               href !== "#file-compatibility" || props.filesLive !== false;
             const sampleLabel = gradeSampleLabel(
-              { value, count, fileResult },
+              { value, fileResult },
               english,
               t,
             );
@@ -1176,13 +1166,7 @@ export function PreviewGrades(
                     <Grade value={value} field={label} />
                   )}
                 </span>
-                {label === "User feedback" && count != null ? (
-                  <span className={"block max-w-32 text-xs " + muted}>
-                    {feedbackSample(count, t)}
-                  </span>
-                ) : (
-                  sampleLabel && <span className="sr-only"> {sampleLabel}</span>
-                )}
+                {sampleLabel && <span className="sr-only"> {sampleLabel}</span>}
               </>
             );
             const className = "block w-fit rounded";

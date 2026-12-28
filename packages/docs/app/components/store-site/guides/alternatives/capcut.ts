@@ -252,7 +252,7 @@ export const capcutAlternatives: AlternativesGuide = {
         ],
         bad: [
           "**The interface takes some learning.** Some Linux app store reviewers found Kdenlive hard to pick up at first, though one said it became easy after a few tutorials.",
-          "**Automatic captions take extra setup.** Kdenlive needs Python and a speech model. Its Python instructions only cover Windows and Linux.",
+          "**Automatic captions take extra setup.** Install the Speech to Text plugin and a speech model. We had to add the model from a ZIP on Mac.",
         ],
         quotes: [
           {
@@ -331,7 +331,7 @@ export const capcutAlternatives: AlternativesGuide = {
         intro:
           "Shotcut covers **basic edits on older computers**. One editor reported good results on a 2014 MacBook Pro.",
         good: [
-          "**Make captions from a recording.** You download a speech model from the Speech to Text window. We haven’t tried it.",
+          "**Make captions from a recording.** You download a speech model from the Speech to Text window.",
           "**Reuse the settings you like.** You can save layouts and filter presets. The Elements panel includes animated text, transitions and graphics.",
         ],
         bad: [
@@ -456,7 +456,7 @@ export const capcutAlternatives: AlternativesGuide = {
           },
           {
             q: "Can I open a Premiere Pro project directly?",
-            a: "**No.** FilmCraft lists XML, AAF and OpenTimelineIO import instead, though we’ve only tested XML that FilmCraft itself exported (which dropped our title on reopening).",
+            a: "**No.** FilmCraft couldn’t open our Premiere projects. If you export a timeline instead, check the titles. When we reopened its own OpenTimelineIO export, the video and audio came back with the title offline.",
             sources: [
               [
                 "FilmCraft 0.21.1 project support",
@@ -476,7 +476,7 @@ export const capcutAlternatives: AlternativesGuide = {
     heading: "Can you bring your CapCut projects with you?",
     table: {
       takeaway:
-        "Only **Concat** opened our CapCut projects. Simple cuts survived, but some effects and transitions went missing.",
+        "Only **Concat** opened our CapCut projects. Simple cuts survived. In another project, a clip playing at double speed disappeared.",
       columns: ["CapCut project", "Caption file (SRT)", "What to expect"],
       rows: [
         {
@@ -484,7 +484,7 @@ export const capcutAlternatives: AlternativesGuide = {
           cells: [
             { status: "partial", text: "7 of 10 passed" },
             { status: "verified", text: "Imports and retimes" },
-            "Choose Open project and select the project folder itself. A simple cut can open with its clips in order. **Effects, filters, transitions, stickers, keyframes and masks are left out**, and we found no way to send the editable timeline back to CapCut.",
+            "Choose Open project and select the project folder itself. In a separate project, Concat kept the two normal-speed clips, title words and music timing. It dropped the clip at double speed, the filter, blur, both transitions, music fades and title styling. We found no way to send an editable timeline back to CapCut.",
           ],
         },
         {

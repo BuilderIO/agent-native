@@ -9,8 +9,8 @@
       "t": "Geprüft im Dezember 2026 · Frühe Alpha-Version"
     },
     "rev:photocraft:intro": {
-      "h": "8b5081f0210a",
-      "t": "**Können Sie einem Kunden eine PSD-Datei zurückgeben**, in der Text, Freisteller und Effekte für eine weitere Überarbeitung bereit sind?"
+      "h": "66d4558f4982",
+      "t": "Mit PhotoCraft können Sie ebenenbasierte Photoshop-Dateien kostenlos mit vertrauten Werkzeugen und Tastaturkürzeln bearbeiten. Es befindet sich noch in der Alpha-Phase, arbeiten Sie daher an einer Kopie."
     },
     "rev:photocraft:choice": {
       "h": "8b24839d118a",
@@ -61,8 +61,8 @@
       "t": "PhotoCraft bringt das Layout, die Tastenkürzel und den PSD-Workflow von Photoshop in einen kostenlosen Editor in der frühen Alpha-Phase. Photoshop-Plug-ins, Generatives Füllen und saubere Freistellungen mit einem Klick fehlen jedoch."
     },
     "rev:photocraft:v.intro": {
-      "h": "e0f24ef831bd",
-      "t": "Eine Überschrift kann in Photoshop bearbeitbar bleiben und sich auf dem Rückweg von **PhotoCraft** doch aus ihrer Position verschieben."
+      "h": "4190e8de6d61",
+      "t": "**PhotoCraft** eignet sich gut für persönliche Fotobearbeitungen. Behalten Sie Photoshop, wenn Sie auf dessen Plug-ins angewiesen sind oder die PSD-Datei eines Kunden exakt stimmen muss."
     },
     "rev:photocraft:v.good[0]": {
       "h": "8d4d66e248dc",
@@ -87,14 +87,6 @@
     "rev:photocraft:win.alt": {
       "h": "df83bf45bd30",
       "t": "Die Bug-Nebel in PhotoCraft mit ausgeblendeter roter Anpassung"
-    },
-    "rev:photocraft:slides[0].alt": {
-      "h": "c9601c587c8c",
-      "t": "Das Foto vom Heceta Head Leuchtturm in PhotoCraft. Der Helligkeits-Regler unter Farbe & Ton wird von 0% auf +69% gezogen und dann auf 0% zurückgebracht."
-    },
-    "rev:photocraft:slides[0].clip.alt": {
-      "h": "c9601c587c8c",
-      "t": "Das Foto vom Heceta Head Leuchtturm in PhotoCraft. Der Helligkeits-Regler unter Farbe & Ton wird von 0% auf +69% gezogen und dann auf 0% zurückgebracht."
     },
     "rev:photocraft:pw[0].alt": {
       "h": "cb4479621696",
@@ -197,12 +189,12 @@
       "t": "Die Farbton- und Helligkeitsclips zeigen die hier verfügbare Version."
     },
     "rev:photocraft:compat.heading": {
-      "h": "5142c9bd3efd",
-      "t": "Sehen Ihre alten PSD-Dateien genauso aus?"
+      "h": "4d391812085f",
+      "t": "Sieht meine PSD-Datei in PhotoCraft genauso aus?"
     },
     "rev:photocraft:compat.body": {
-      "h": "faf8e7a3cd43",
-      "t": "**Text, Ebenen und Kurven sahen in unseren kleinen Mac-Stichproben richtig aus.** Masken, Muster, Farbton/Sättigung und das Freistellen mit Mischmodi zeigten Unterschiede.\n\nDer Farbvergleich schließt 32-Bit-Dateien und Zeichenflächen aus.\n\n**Eine große PSD kann das Speicherlimit der Web-App überschreiten.** PhotoCraft öffnete unsere 604-MB-Datei, lehnte aber eine 708-MB-Datei ab. Es schätzte, dass allein die Pixel 2,84 GB Speicher benötigten, über seinem Limit von 2,15 GB."
+      "h": "60f71ee7f492",
+      "t": "**Prüfe vor dem Bearbeiten Texturen, Schatten und Glanzlichter.** Manche wirkten in PhotoCraft flacher, sahen aber wieder richtig aus, als wir die gespeicherte Datei in Photoshop öffneten.\n\n**Prüfe vor dem Zurücksenden auch den Text.** Eine Überschrift kann bearbeitbar bleiben und trotzdem verrutschen."
     },
     "rev:photocraft:compat.evidence": {
       "h": "c7db2f782044",
@@ -744,9 +736,17 @@
       "h": "f8c755c8441d",
       "t": "PhotoCraft Web-Editor mit einem synthetischen Himmelsfoto, bei dem der Fleckreparaturpinsel einen kleinen dunklen Staubfleck aus dem offenen Himmel entfernt und ein Rückgängigmachen das Originalbild mit dem Fleck wiederherstellt"
     },
-    "rev:photocraft:quickTake": {
-      "h": "d70b745ea29f",
-      "t": "Probiere **PhotoCraft** für persönliche Projekte mit vertrauten Photoshop-Tastenkürzeln. Speichere oft, solange die App in Alpha ist."
+    "rev:photocraft:compat.warning": {
+      "h": "28e51189ed61",
+      "t": "Sehr große PSD-Dateien lassen sich in der Web-App unter Umständen nicht öffnen."
+    },
+    "rev:photocraft:compat.sampleDetails": {
+      "h": "b8acfac569b9",
+      "t": "**Text, Ebenen und Kurven sahen in unseren kleinen Mac-Stichproben richtig aus.** Masken, Muster, Farbton/Sättigung und das Freistellen mit Mischmodi zeigten Unterschiede.\n\n**Eine große PSD kann das Speicherlimit der Web-App überschreiten.** PhotoCraft öffnete unsere 604-MB-Datei, lehnte aber eine 708-MB-Datei ab. Es schätzte, dass allein die Pixel 2,84 GB Speicher benötigten, über seinem Limit von 2,15 GB."
+    },
+    "rev:photocraft:slides[0].alt": {
+      "h": "b79972337e75",
+      "t": "Ein Bergfoto, geöffnet im Ebenen-Bedienfeld von PhotoCraft."
     }
   }
 }

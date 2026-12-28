@@ -423,10 +423,6 @@
     "rev:hyperframes:story:without-code.clip.alt": {
       "h": "1384cf00c551",
       "t": "HyperFrames Studio 顯示預覽中的標題從 Autumn show 變為 Winter show，然後再變回來。"
-    },
-    "rev:hyperframes:quickTake": {
-      "h": "980453560c8c",
-      "t": "用資料生成的影片就用 **HyperFrames**。綠幕工作請留在 After Effects。"
     }
   }
 }

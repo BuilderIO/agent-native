@@ -7,8 +7,6 @@ export const opendaw: AppGuide = {
   name: "openDAW",
   path: "/apps/reviews/opendaw/",
   opensWithClip: true,
-  quickTake:
-    "Try **openDAW** for its built-in instruments. Bring parts that rely on VST plug-ins over as audio.",
   title:
     "openDAW review: Can a free browser studio replace Ableton Live in 2027?",
   description:

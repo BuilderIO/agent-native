@@ -57,8 +57,8 @@
       "t": "NoteCraft 桌面版會將筆記儲存在一般資料夾中。我們嘗試搬移五本 OneNote 筆記本，並檢查圖片、手寫內容和頁面日期的狀況。"
     },
     "rev:notecraft:v.intro": {
-      "h": "bbf3ac08ef80",
-      "t": "錯誤行上的醒目標示可能會改變筆記的含義。使用 **NoteCraft 的獨立匯入工具**後，請檢查筆跡。"
+      "h": "416b308123db",
+      "t": "**NoteCraft** 讓你在電腦的資料夾中擁有自由格式的筆記本。若要與他人共同編輯筆記本，請保留 OneNote。"
     },
     "rev:notecraft:v.good[0]": {
       "h": "140d3c723461",
@@ -387,10 +387,6 @@
     "rev:notecraft:story:searching-in-notecraft.img[1].detail": {
       "h": "3c8b445822ff",
       "t": "印刷文字搜尋結果"
-    },
-    "rev:notecraft:quickTake": {
-      "h": "bf5e2c16bdff",
-      "t": "選擇 **NoteCraft** 在桌面資料夾中保存個人筆記。共享筆記本應放在別處。"
     },
     "rev:notecraft:v.bad[4]": {
       "h": "056e50b9d2f0",

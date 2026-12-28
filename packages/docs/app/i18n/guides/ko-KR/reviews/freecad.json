@@ -591,10 +591,6 @@
     "rev:freecad:story:moving-assembly.clip.alt": {
       "h": "e567ed1ac76f",
       "t": "FreeCAD의 분해 뷰에서 나사 두 개가 플레이트 위로 빠져나옵니다."
-    },
-    "rev:freecad:quickTake": {
-      "h": "034a5eff2844",
-      "t": "여러 사이즈로 만드는 부품에는 **FreeCAD**를 선택하세요. 스프레드시트로 각 버전의 두께를 설정할 수 있습니다."
     }
   }
 }

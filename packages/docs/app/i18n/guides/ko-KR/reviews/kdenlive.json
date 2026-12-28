@@ -77,8 +77,8 @@
       "t": "**공동 프로젝트에는 잘 맞지 않습니다.** Kdenlive는 Premiere Pro 프로젝트를 열지 못했고, 두 프로그램 사이에서 옮긴 타임라인은 하나도 온전하게 돌아오지 않았습니다. Kdenlive 타임라인도 다른 편집 프로그램에서 열면 제목과 색상이 사라질 수 있습니다."
     },
     "rev:kdenlive:v.bad[2]": {
-      "h": "7e6126a15a3c",
-      "t": "**자동 자막과 오려내기 기능은 추가 설정이 필요합니다.** 두 기능 모두 Python 3를 사용합니다. 자막에는 음성 모델을, 오려내기에는 객체 감지 모델을 다운로드해야 합니다."
+      "h": "691e43d0dfcd",
+      "t": "**자동 자막에는 플러그인과 음성 모델이 필요합니다.** Mac에서 Kdenlive가 설치한 패키지로는 Object Mask가 충돌을 일으켰습니다."
     },
     "rev:kdenlive:win.alt": {
       "h": "e4c5037343b6",
@@ -117,8 +117,8 @@
       "t": "기능 표의 대부분은 Kdenlive 26.12 사용 설명서와 Adobe 또는 Frame.io 페이지를 참고했으며, 각 항목에 출처를 연결했습니다. Kdenlive로 오랜 시간 편집해 보지는 않았습니다. Mac에서 완성된 단편 영화를 열어 보고, 개별 컷을 옮기고, 색상 휠과 스코프, 자막 트랙, 완성된 타임라인을 확인했습니다."
     },
     "rev:kdenlive:method[4][0]": {
-      "h": "b96f72669e0e",
-      "t": "Mac의 Kdenlive 26.12.0에서는 너비를 640픽셀로 설정해도 Automatic (VideoToolBox)이 프록시를 4K로 유지했습니다. x264로 전환하자 640 × 360 복사본이 만들어졌습니다. 이를 타임라인에 올리고 Use Proxy Clips를 끈 채 내보냈습니다. 4K 내보내기에서는 프록시에서 사라졌던 원본의 가는 줄무늬가 그대로 유지되었습니다.\n\nMac의 Kdenlive 26.12.0에서 Object Mask를 켰습니다. 모델 설치 프로그램이 “opencv-python required”에서 멈췄고, 다시 시도해도 설정이 완료되지 않았습니다. 음성 자막은 시도하지 않았습니다. 백업 확인에서는 클립 하나가 있는 프로젝트를 저장하고, 다른 트랙에 두 번째 클립을 추가한 뒤 다시 저장했습니다. 백업은 첫 번째 저장본과 바이트 단위로 일치했고, 이를 열어도 디스크의 두 번째 파일은 바뀌지 않았습니다. 별도의 6초짜리 프로젝트에서는 Multicam Tool로 재생 중에 두 각도 사이를 클릭해 전환했습니다. 저장된 타임라인에서 컷을 확인하고 내보낸 1280 × 720 MP4의 프레임을 비교했습니다. 숫자 키나 자동 정렬은 테스트하지 않았습니다. 공개 비디오 클립으로 서로 다른 20개 타임라인을 계획해 스크립트로 구성했습니다."
+      "h": "270f8cf7d0f7",
+      "t": "Mac의 Kdenlive 26.12.0에서는 너비를 640픽셀로 설정해도 Automatic (VideoToolBox)이 프록시를 4K로 유지했습니다. x264로 전환하자 640 × 360 복사본이 만들어졌습니다. 이를 타임라인에 올리고 Use Proxy Clips를 끈 채 내보냈습니다. 4K 내보내기에서는 프록시에서 사라졌던 원본의 가는 줄무늬가 그대로 유지되었습니다.\n\nMac의 Kdenlive 26.12.0에서 Object Mask를 켰습니다. 모델 설치 프로그램이 “opencv-python required”에서 멈췄고, 다시 시도해도 설정이 완료되지 않았습니다. 새로운 프로필에서도 모델 다운로드에 실패했습니다. 모델을 수동으로 추가한 후, Terminal에서 이전 패키지를 설치하기 전까지 마스크 생성 시 충돌이 발생했습니다.\n\n자막의 경우, 앱 내 다운로드가 실패한 후 VOSK가 포함된 Speech to Text 플러그인을 설치하고 ZIP 파일에서 소형 영어 모델을 추가했습니다. 내보낸 MP4에서는 합성 음성의 “sailings”가 “sailing”으로, “kiosk”가 “key as”로 표시되었습니다. 한 짧은 클립은 끝부분에 무음 구간을 추가하기 전까지 자막이 생성되지 않았습니다.\n\n모의 흔들림이 있는 클립에서는 안정화 후 프레임 간 움직임이 16.1픽셀에서 0.4픽셀로 줄었습니다. 핸드헬드 영상은 테스트하지 않았습니다.\n\n백업 확인에서는 클립 하나가 있는 프로젝트를 저장하고, 다른 트랙에 두 번째 클립을 추가한 뒤 다시 저장했습니다. 백업은 첫 번째 저장본과 바이트 단위로 일치했고, 이를 열어도 디스크의 두 번째 파일은 바뀌지 않았습니다. 별도의 6초짜리 프로젝트에서는 Multicam Tool로 재생 중에 두 각도 사이를 클릭해 전환했습니다. 저장된 타임라인에서 컷을 확인하고 내보낸 1280 × 720 MP4의 프레임을 비교했습니다. 숫자 키나 자동 정렬은 테스트하지 않았습니다. 공개 비디오 클립으로 서로 다른 20개 타임라인을 계획해 스크립트로 구성했습니다."
     },
     "rev:kdenlive:method[5][0]": {
       "h": "ffc882595843",
@@ -273,8 +273,8 @@
       "t": "영상을 듣고 자막을 작성"
     },
     "rev:kdenlive:story:can-kdenlive-add-captions-for-you.b[1].t[2]": {
-      "h": "91cdd6e03926",
-      "t": "할 수 있어요. 작업은 컴퓨터에서 진행되지만, 이 부분은 직접 시험해 보지 않았어요."
+      "h": "85e633f41dbf",
+      "t": "할 수 있어요. 작업은 컴퓨터에서 진행되며, 내보낸 MP4에서 자막을 확인할 수 있었어요."
     },
     "rev:kdenlive:story:can-kdenlive-add-captions-for-you.b[2].t[0]": {
       "h": "bd99d039d245",
@@ -285,8 +285,8 @@
       "t": "**모든 자막이 영상과 나란히 표시돼요.** 자막을 선택하면 타임라인 옆에 문구와 타이밍이 열려 바로 수정할 수 있어요."
     },
     "rev:kdenlive:story:can-kdenlive-add-captions-for-you.b[4].t[0]": {
-      "h": "9d15d9abf919",
-      "t": "**먼저 Python 3를 설정하고 음성 모델을 다운로드하세요.** Premiere Pro도 음성을 전사할 수 있지만 일부 단어는 수정해야 합니다."
+      "h": "5f609b3ad477",
+      "t": "**먼저 Speech to Text 플러그인과 음성 모델을 설치하세요.** 저희는 ZIP 파일에서 모델을 추가해야 했습니다. 내보내기 전에 단어를 확인하세요."
     },
     "rev:kdenlive:story:can-kdenlive-add-captions-for-you.credit[0]": {
       "h": "1e549c5316aa",
@@ -381,16 +381,16 @@
       "t": "그린 스크린 없이 Kdenlive에서 사람을 배경과 분리할 수 있나요?"
     },
     "rev:kdenlive:story:can-kdenlive-cut-out-a-person-without-a-green-screen.b[0].t[0]": {
-      "h": "4ff448e68dc6",
-      "t": "**이론적으로는 Object Mask라는 도구를 사용하면 됩니다.** Mac에서는 설정을 끝까지 마치지 못했습니다. 사람을 클릭하거나 주변에 상자를 그려 선택하도록 되어 있습니다."
+      "h": "38dafea11c4d",
+      "t": "**저희 테스트에서는 Mac의 기본 설정이 실패했습니다.** 오려내기를 시도했을 때 Object Mask가 충돌을 일으켰습니다."
     },
     "rev:kdenlive:story:can-kdenlive-cut-out-a-person-without-a-green-screen.b[1].t[0]": {
-      "h": "370694f2b441",
-      "t": "마스크를 만들기 전에 빠진 부분을 추가하거나 불필요한 부분을 제외할 수 있습니다. 그린 스크린이 있다면 이를 위한 별도 도구가 마련되어 있습니다."
+      "h": "07ff69a3985d",
+      "t": "Terminal에서 이전 패키지를 설치한 후에야 마스크를 얻을 수 있었습니다. 움직이는 인물은 테스트하지 않았습니다."
     },
     "rev:kdenlive:story:can-kdenlive-cut-out-a-person-without-a-green-screen.b[2].t[0]": {
-      "h": "7e5ae47c7882",
-      "t": "**먼저 Python 3와 객체 감지 모델을 설치하세요.** Mac에서 Object Mask 설정을 마치지 못해 완성된 오려내기 결과는 보지 못했습니다."
+      "h": "d4d9fb158f12",
+      "t": "**그린 스크린이 있다면 대신 Chroma Key를 사용하세요.** 내보낸 MP4에 대체된 배경이 나타났습니다."
     },
     "rev:kdenlive:story:can-kdenlive-cut-out-a-person-without-a-green-screen.b[3].t[0]": {
       "h": "db464b947f86",
@@ -485,16 +485,16 @@
       "t": "Kdenlive에서는 한 시퀀스를 다른 시퀀스 안에 클립처럼 넣을 수 있어요."
     },
     "rev:kdenlive:note:captions": {
-      "h": "6556eb2519cd",
-      "t": "Premiere Pro는 음성을 텍스트로 변환했지만 일부 수정이 필요했어요. Kdenlive에서는 먼저 Python 3와 음성 모델이 필요해요."
+      "h": "1bcf13f31d37",
+      "t": "Premiere Pro는 음성을 텍스트로 변환했지만 일부 수정이 필요했어요. Kdenlive는 Speech to Text 플러그인을 설치하고 ZIP에서 VOSK 모델을 추가한 후 Mac에서 자막을 내보냈어요."
     },
     "rev:kdenlive:note:steady": {
-      "h": "6b47343cc7f6",
-      "t": "Kdenlive에는 안정화 명령이 있어요. 흔들리는 영상에서 시험해 보지는 않았어요."
+      "h": "02fe1e2d2a5f",
+      "t": "Kdenlive는 크롭 및 줌인으로 모의 카메라 흔들림을 줄였어요."
     },
     "rev:kdenlive:note:cutout": {
-      "h": "eaefb456b573",
-      "t": "Premiere Pro는 한 프레임에서 사람의 윤곽을 표시했어요. 추적 기능은 시험해 보지 않았어요. Kdenlive의 Object Mask를 사용하려면 Python 3와 객체 감지 모델이 필요해요."
+      "h": "3afae1157f1e",
+      "t": "Premiere Pro는 한 프레임에서 사람의 윤곽을 표시했어요. 추적 기능은 시험해 보지 않았어요. Kdenlive의 Object Mask는 Terminal에서 이전 패키지를 설치하기 전까지 Mac에서 충돌을 일으켰어요. 움직이는 인물은 시험해 보지 않았어요."
     },
     "rev:kdenlive:note:mixer": {
       "h": "194c5cdc06db",
@@ -643,10 +643,6 @@
     "rev:kdenlive:story:can-kdenlive-do-serious-color-work.clip.alt": {
       "h": "5273dbd57281",
       "t": "Kdenlive의 Lift/Gamma/Gain 효과에서 Gamma 색상 휠을 드래그하면 합성 미리보기 클립이 따뜻한 마젠타 쪽으로 이동했다가 부드럽게 중립으로 돌아옵니다"
-    },
-    "rev:kdenlive:quickTake": {
-      "h": "e15c5a663f67",
-      "t": "직접 편집하는 영화에는 **Kdenlive**를 시험해 보세요. 자동 자막을 위해 추가 설정 시간을 두세요."
     }
   }
 }

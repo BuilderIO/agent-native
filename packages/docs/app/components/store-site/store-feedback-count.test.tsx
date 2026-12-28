@@ -123,21 +123,30 @@ it.each([
   [3, "3 reports · small sample"],
   [9, "9 reports · small sample"],
   [10, "10 reports"],
-] as const)("shows the sample beside the grade for %i reports", (n, label) => {
-  const item = reports(true, [n, 0, 0]);
-  const entry = product(item);
-  const { container } = render(
-    <>
-      <GradeTable products={[entry]} />
-      <PreviewGrades product={entry} products={[entry]} reports={item} />
-    </>,
-  );
-  expect(container.querySelector("table")?.textContent).toContain(label);
-  expect(container.textContent.split(label).length).toBeGreaterThanOrEqual(3);
-  expect(
-    container.querySelector("table")?.textContent.includes("small sample"),
-  ).toBe(n >= 3 && n < 10);
-});
+] as const)(
+  "keeps the sample out of both grade layouts for %i reports",
+  (n, label) => {
+    const item = reports(true, [n, 0, 0]);
+    const entry = product(item);
+    const { container } = render(
+      <>
+        <GradeTable products={[entry]} />
+        <PreviewGrades product={entry} products={[entry]} reports={item} />
+      </>,
+    );
+    // oracle-change: Counts belong in the feedback section and details panels.
+    const table = container.querySelector("table");
+    assert(table);
+    const preview = container.querySelector(
+      'a[aria-controls][href="#reports"]',
+    );
+    assert(preview);
+    expect(table.textContent).not.toContain(label);
+    expect(preview.textContent).not.toContain(label);
+    expect(preview.textContent).toContain("User feedback");
+    expect(entry.cells.at(3)?.count).toBe(n);
+  },
+);
 it("keeps a count back until the reports pass the last check", () => {
   expect(benchmarkFeedback(reports(false, [1, 0, 1]).sources)).toEqual({
     total: 2,

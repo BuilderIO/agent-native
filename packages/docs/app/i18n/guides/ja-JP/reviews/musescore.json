@@ -451,10 +451,6 @@
     "rev:musescore:story:notation-and-parts.clip.alt": {
       "h": "068622363608",
       "t": "架空の4声の弦楽スコアを表示する MuseScore Studio で、File と Export を開くと Main score とパートのチェックボックスを持つエクスポートダイアログが表示され、Cancel で静止したスコアに戻ります"
-    },
-    "rev:musescore:quickTake": {
-      "h": "e57d8c2e23bf",
-      "t": "**MuseScore Studio** でオーケストラ曲を無料で書きましょう。休符の位置にページめくりを自分で置く時間を取ってください。"
     }
   }
 }

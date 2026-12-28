@@ -132,22 +132,6 @@
       "h": "b8b74190ed00",
       "t": "Ghostty es un terminal gratuito y de código abierto que **se abre directamente en el shell, sin cuenta ni elementos de IA**."
     },
-    "alt:warp:app:ghostty.slides[0].alt": {
-      "h": "3bcf96409152",
-      "t": "Ghostty con un cuadro de búsqueda de reftable, una de cuatro coincidencias marcada en naranja y el resto en amarillo"
-    },
-    "alt:warp:app:ghostty.slides[1].alt": {
-      "h": "9d542298efef",
-      "t": "Ghostty con una lista de archivos del proyecto y tres comprobaciones correctas. La ventana se divide en dos, git status se ejecuta a la derecha, el divisor se ensancha y vuelve a su sitio, y luego el panel derecho se cierra."
-    },
-    "alt:warp:app:ghostty.slides[2].alt": {
-      "h": "655e7d347a56",
-      "t": "La paleta de comandos de Ghostty abierta sobre un registro Git, con split tecleado y cuatro acciones coincidentes"
-    },
-    "alt:warp:app:ghostty.slides[3].alt": {
-      "h": "eda3fc157508",
-      "t": "Una ventana de Ghostty con un registro Git a la izquierda, una lista de archivos cambiados arriba a la derecha y git status debajo"
-    },
     "alt:warp:app:ghostty.rev.intro": {
       "h": "5c0c3578998d",
       "t": "**Ghostty es la mejor opción si quieres que la terminal no te estorbe**, siempre que no te importe editar un archivo de texto para cambiar la configuración."
@@ -724,9 +708,13 @@
       "h": "3de26845a16d",
       "t": "Lobsters, 2026"
     },
-    "alt:warp:app:ghostty.slides[1].clip.alt": {
-      "h": "9d542298efef",
-      "t": "Ghostty con una lista de archivos del proyecto y tres comprobaciones correctas. La ventana se divide en dos, git status se ejecuta a la derecha, el divisor se ensancha y vuelve a su sitio, y luego el panel derecho se cierra."
+    "alt:warp:app:ghostty.slides[0].alt": {
+      "h": "15a80b0093c3",
+      "t": "Ghostty muestra el registro de Git junto a los archivos modificados y git status."
+    },
+    "alt:warp:app:ghostty.slides[1].alt": {
+      "h": "2cca66c00fca",
+      "t": "Buscando split en la paleta de comandos de Ghostty."
     }
   }
 }

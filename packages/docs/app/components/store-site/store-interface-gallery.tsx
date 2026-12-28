@@ -1,6 +1,6 @@
 import { useT } from "@agent-native/core/client/i18n";
 import { IconPlayerPlayFilled } from "@tabler/icons-react";
-import { type CSSProperties, useEffect, useState } from "react";
+import { type CSSProperties, useState } from "react";
 
 import { lightBackground, slideCredits } from "./guides/picture-credits";
 import { pictureFrame } from "./guides/picture-frames";
@@ -11,40 +11,6 @@ import { pictureCopies } from "./store-picture-copies";
 import { CreditLine, creditText } from "./store-picture-credit";
 import { StoreScreenshot } from "./store-tiles";
 import { pictureSizes, StoreVideo } from "./store-video";
-
-/**
- * True only while the measured box, plus the 64px header, 54px section bar
- * and a gap below them, fits the window height. Re-measures on resize and on
- * box size changes (wrapped previews, switched slides), so a gallery that
- * grows too tall goes back to normal flow instead of sticking clipped.
- */
-export function useMeasuredFit<T extends HTMLElement>(offset = 130) {
-  const [el, setEl] = useState<T | null>(null);
-  const [fits, setFits] = useState(false);
-  useEffect(() => {
-    if (!el) {
-      setFits(false);
-      return;
-    }
-    const measure = () => el.scrollHeight + offset <= window.innerHeight;
-    const update = () => setFits(measure());
-    // A taller slide mid-scroll must not unstick and jump the picture away:
-    // size changes only latch on, window resizes recompute.
-    const latch = () => setFits((prev) => prev || measure());
-    update();
-    let observer: ResizeObserver | undefined;
-    if (typeof ResizeObserver !== "undefined") {
-      observer = new ResizeObserver(latch);
-      observer.observe(el);
-    }
-    window.addEventListener("resize", update);
-    return () => {
-      observer?.disconnect();
-      window.removeEventListener("resize", update);
-    };
-  }, [el, offset]);
-  return { ref: setEl, fits };
-}
 
 /**
  * No caption stays visible beside its picture. A license lives in `credit`.
@@ -58,7 +24,6 @@ export const visibleCaptions = new Set([
   "funnel-posthog",
   "dashboard-posthog",
   "opensky-mac-demo",
-  "handy-dictation-clip",
 ]);
 
 export function captionBasename(src: string) {
@@ -151,16 +116,15 @@ export function InterfaceGallery({
       {clip ? (
         <div
           style={
-            largeThumbs && !side && clip.width && clip.height
-              ? ({
-                  "--clip-aspect": `${clip.width / clip.height}`,
-                } as CSSProperties)
-              : undefined
+            {
+              width: `min(100%, ${clip.width}px)`,
+              "--clip-aspect": `${clip.width / clip.height}`,
+            } as CSSProperties
           }
           className={
-            "rounded-xl" +
+            "mx-auto rounded-xl" +
             (largeThumbs && !side
-              ? " mx-auto lg:max-w-[calc(max(340px,calc(100dvh-330px))*var(--clip-aspect))]"
+              ? " lg:max-w-[calc(max(340px,calc(100dvh-330px))*var(--clip-aspect))]"
               : "")
           }
         >
@@ -174,7 +138,11 @@ export function InterfaceGallery({
           />
         </div>
       ) : (
-        <a href={slide.src} className="block cursor-zoom-in">
+        <a
+          href={slide.src}
+          className="mx-auto block cursor-zoom-in"
+          style={{ maxWidth: width }}
+        >
           <StoreScreenshot
             src={slide.src}
             hero={hero}
@@ -191,8 +159,8 @@ export function InterfaceGallery({
                 : undefined
             }
             className={
-              "w-full rounded-xl object-contain " +
-              (width ? "h-auto" : "aspect-[8/5]") +
+              "rounded-xl object-contain " +
+              (width ? "h-auto w-full" : "mx-auto w-auto max-w-full") +
               (border ? " border border-[var(--b-border-subtle)]" : "") +
               (lightBackground(slide.src) ? " bg-white" : "") +
               (largeThumbs && !side
@@ -239,7 +207,11 @@ export function InterfaceGallery({
                 width={item.width ?? 1200}
                 height={item.height ?? 720}
                 sizes={
-                  side ? `(min-width: 1160px) ${previewWidth}px, 112px` : "80px"
+                  side
+                    ? `(min-width: 1160px) ${previewWidth}px, 112px`
+                    : largeThumbs
+                      ? "80px"
+                      : "(min-width: 640px) 96px, 72px"
                 }
                 alt=""
                 hero={false}
@@ -250,7 +222,7 @@ export function InterfaceGallery({
                     ? "aspect-[8/5] w-full border border-[var(--b-border-default)]"
                     : largeThumbs
                       ? "aspect-[5/3] w-20 shrink-0"
-                      : "aspect-[5/3] w-16")
+                      : "aspect-[5/3] w-18 sm:w-24")
                 }
               />
               {item.clip && (

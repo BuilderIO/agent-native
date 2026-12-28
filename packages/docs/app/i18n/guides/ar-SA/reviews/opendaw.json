@@ -463,10 +463,6 @@
     "rev:opendaw:story:saving.clip.alt": {
       "h": "95be6411a97d",
       "t": "تطبيق openDAW Studio على الويب مع مشروع طبول وباس مُعد حيث يميز قائمة التطبيق خيار Save Bundle File to Disk لحزمة .odb المحمولة، ثم يغلق Escape القائمة ويعيد المشروع"
-    },
-    "rev:opendaw:quickTake": {
-      "h": "e001144e855f",
-      "t": "جرّب **openDAW** لآلاته المدمجة. انقل الأجزاء التي تعتمد على إضافات VST كصوت."
     }
   }
 }

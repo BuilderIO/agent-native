@@ -1365,8 +1365,8 @@
       "t": "Créez des illustrations qui restent nettes à toutes les tailles"
     },
     "app:lightcraft:overview": {
-      "h": "8d22a1a8d449",
-      "t": "LightCraft est une alternative gratuite et open source à Lightroom pour trier une séance photo et retoucher des photos sans modifier les originaux. Zoomez sur deux images à la fois ou passez de l’une à l’autre avec le mod Blink Compare, disponible en option, pour repérer la plus nette. Enregistrez vos sélections dans une planche-contact PDF avec les noms de fichiers, prête à imprimer.\n\nPour les fichiers RAW ou un catalogue Lightroom Classic, utilisez LightCraft en version autonome. Les collections dynamiques deviennent de simples albums qui ne se mettent plus à jour automatiquement. Nous avons suspendu Get, car la version web plantait à répétition lors de l’exportation de fichiers RAW volumineux."
+      "h": "96002c93b7e4",
+      "t": "LightCraft est une alternative gratuite et open source à Lightroom pour trier une séance photo et retoucher des photos sans modifier les originaux. Zoomez sur deux images à la fois ou passez de l’une à l’autre avec le mod Blink Compare, disponible en option, pour repérer la plus nette. Enregistrez vos sélections dans une planche-contact PDF avec les noms de fichiers, prête à imprimer.\n\nUtilisez l’application Mac pour importer un catalogue Lightroom Classic. Les collections dynamiques deviennent des albums ordinaires."
     },
     "app:lightcraft:features.0": {
       "h": "a59f7aee5d11",

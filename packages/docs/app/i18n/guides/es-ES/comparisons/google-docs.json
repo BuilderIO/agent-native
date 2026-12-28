@@ -1041,8 +1041,8 @@
       "t": "Editar y guardar un archivo Word de 116,000 palabras"
     },
     "cmp:google-docs:trial.summary": {
-      "h": "25488a639852",
-      "t": "**WordCraft y LibreOffice Writer reemplazaron una palabra en todo un documento largo, la deshicieron y guardaron un archivo de Word antes que Google Docs en un Mac.** LibreOffice Writer fue el más rápido al reemplazar y guardar, y WordCraft al deshacer. Omitimos el pegado porque el texto no apareció en la edición web de WordCraft que publican sus creadores. En la versión que instala Get, una línea de texto sin formato se pegó con Command-V como debía."
+      "h": "208f3442d3c6",
+      "t": "**WordCraft y LibreOffice Writer reemplazaron una palabra en todo un documento largo, lo deshicieron y guardaron un archivo Word antes que Google Docs en un Mac.** LibreOffice Writer fue el más rápido al reemplazar y guardar, y WordCraft al deshacer. Dejamos fuera el pegado porque el texto no aparecía en la edición web de WordCraft que publican sus creadores. En la versión que instala Get, tanto el texto sin formato como el texto con formato se pegaron con Command-V como debían."
     },
     "cmp:google-docs:trial.method": {
       "h": "4afb1eaa7405",
@@ -1083,6 +1083,10 @@
     "alt:google-docs:app:wordcraft.slides[5].alt": {
       "h": "564dd1dd5b34",
       "t": "Un boletín con una fotografía amplia de una nebulosa en WordCraft"
+    },
+    "orig:google-docs:perf.summary": {
+      "h": "208f3442d3c6",
+      "t": "**WordCraft y LibreOffice Writer reemplazaron una palabra en todo un documento largo, lo deshicieron y guardaron un archivo Word antes que Google Docs en un Mac.** LibreOffice Writer fue el más rápido al reemplazar y guardar, y WordCraft al deshacer. Dejamos fuera el pegado porque el texto no aparecía en la edición web de WordCraft que publican sus creadores. En la versión que instala Get, tanto el texto sin formato como el texto con formato se pegaron con Command-V como debían."
     }
   }
 }

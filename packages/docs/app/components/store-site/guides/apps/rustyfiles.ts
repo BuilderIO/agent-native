@@ -7,8 +7,6 @@ export const rustyfiles: AppGuide = {
   id: "rustyfiles",
   name: "RustyFiles",
   path: "/apps/reviews/rustyfiles/",
-  quickTake:
-    "Sort photos side by side in **RustyFiles** on Mac. Keep Finder for AirDrop in the Agent-Native edition.",
   title: "RustyFiles review 2027: Should your Mac have a second Finder?",
   description:
     "RustyFiles puts two folders side by side on a Mac and lets you browse a ZIP before unpacking it, but a ZIP it creates can leave out linked files.",
@@ -341,7 +339,7 @@ export const rustyfiles: AppGuide = {
   ],
   verdict: {
     intro:
-      "Before sending a ZIP from **RustyFiles**, check what’s inside. Linked files can disappear without warning.",
+      "**RustyFiles** makes it easy to sort files between two folders side by side on a Mac. Check ZIPs before sharing them, since linked files can be left out.",
     good: [
       "**You can see both ends of a move.** Turn on the second pane, then drag a file across or send it from the menu. If you copy the wrong thing, Undo takes it back.\n\nIn Finder you’d line up two windows.",
       "**You can look around a ZIP before you unpack it.** Double-click and browse the files inside. That’s handy when you’re trying to find which download has the photo you need.",

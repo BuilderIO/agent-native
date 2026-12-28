@@ -57,8 +57,8 @@
       "t": "L’application de bureau NoteCraft enregistre les notes dans des dossiers ordinaires. Nous avons essayé d’importer cinq blocs-notes OneNote et vérifié ce qu’il advenait des images, de l’écriture manuscrite et des dates des pages."
     },
     "rev:notecraft:v.intro": {
-      "h": "bbf3ac08ef80",
-      "t": "Des surbrillances sur la mauvaise ligne peuvent changer le sens d’une note. Vérifiez les traits du stylet après avoir utilisé **l’importateur séparé de NoteCraft**."
+      "h": "416b308123db",
+      "t": "**NoteCraft** vous offre un carnet de notes libre dans des dossiers sur votre ordinateur. Gardez OneNote pour les carnets que vous modifiez à plusieurs."
     },
     "rev:notecraft:v.good[0]": {
       "h": "140d3c723461",
@@ -387,10 +387,6 @@
     "rev:notecraft:story:searching-in-notecraft.img[1].detail": {
       "h": "3c8b445822ff",
       "t": "Résultat de recherche de texte imprimé"
-    },
-    "rev:notecraft:quickTake": {
-      "h": "bf5e2c16bdff",
-      "t": "Choisissez **NoteCraft** pour des notes personnelles dans des dossiers de bureau. Gardez un cahier partagé ailleurs."
     },
     "rev:notecraft:v.bad[4]": {
       "h": "056e50b9d2f0",

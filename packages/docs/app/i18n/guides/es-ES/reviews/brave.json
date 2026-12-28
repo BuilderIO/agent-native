@@ -93,12 +93,12 @@
       "t": "**Los grupos de pestañas tienen algunas limitaciones.** Puedes crear grupos con nombre y colocarlos arriba o en el lateral. Si quieres un espacio independiente para cada proyecto, prueba Zen."
     },
     "rev:brave:slides[0].alt": {
-      "h": "77c9ffa1c576",
-      "t": "Una página ficticia de notas para un pícnic en Harbor, en Brave. La página baja pasando por tarjetas de colores, se detiene y luego vuelve a subir hasta el principio."
+      "h": "59a2339737d2",
+      "t": "Navegando por Lofoten en Brave y luego un clic para ver dos lugares uno al lado del otro en vista dividida."
     },
     "rev:brave:slides[0].clip.alt": {
-      "h": "77c9ffa1c576",
-      "t": "Una página ficticia de notas para un pícnic en Harbor, en Brave. La página baja pasando por tarjetas de colores, se detiene y luego vuelve a subir hasta el principio."
+      "h": "59a2339737d2",
+      "t": "Navegando por Lofoten en Brave y luego un clic para ver dos lugares uno al lado del otro en vista dividida."
     },
     "rev:brave:perf": {
       "h": "80b89a621d60",
@@ -595,10 +595,6 @@
     "rev:brave:story:can-i-bring-everything-from-chrome.b[3].img[0].detail": {
       "h": "64759ebf5596",
       "t": "Opciones de importación"
-    },
-    "rev:brave:quickTake": {
-      "h": "5553f135ff1f",
-      "t": "Elige **Brave** si quieres un bloqueador de anuncios integrado. Quédate con Chrome si dependes de tu cuenta de Google para sincronizar dispositivos."
     }
   }
 }

@@ -191,6 +191,8 @@ export type Compatibility = {
   evidence: { label: string; href: string };
   /** Adds the interactive results for the PSD sample set. */
   samples?: "psd";
+  warning?: string;
+  sampleDetails?: string;
 };
 
 /** Whoever made a picture, file, song or photo. See works.ts for the licensed ones. */
@@ -217,7 +219,6 @@ export type AppGuide = {
   edition: string;
   /** Opening paragraph, when it differs from the search description. */
   intro?: string;
-  quickTake?: string;
   /** The short review near the top. Grades and report totals come from the template. */
   verdict?: Verdict;
   /** Leave out to drop the launch test from this review. */

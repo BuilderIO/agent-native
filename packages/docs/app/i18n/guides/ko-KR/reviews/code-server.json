@@ -53,8 +53,8 @@
       "t": "VS Code (OSS)는 기존 프로젝트를 Agent-Native에서 열 수 있지만, 확장 프로그램 카탈로그에 Microsoft의 인기 도구 일부가 없습니다."
     },
     "rev:code-server:v.intro": {
-      "h": "53b3c743d251",
-      "t": "단축키는 **VS Code (OSS)**를 따라올 수 있습니다. Microsoft 확장 기능 일부는 남겨두어야 할 수도 있습니다."
+      "h": "fef3dd38c186",
+      "t": "**VS Code (OSS)**는 기존 프로젝트를 Agent-Native에서 열어줍니다. 일부 Microsoft 확장 프로그램이 없을 수 있으므로 전환하기 전에 Open VSX를 확인하세요."
     },
     "rev:code-server:v.good[0]": {
       "h": "da67e840fbf0",
@@ -911,10 +911,6 @@
     "rev:code-server:story:extensions.clip.alt": {
       "h": "d97fcd8aec76",
       "t": "code-server에서 Pylance를 검색하면 확장 프로그램이 검색되지 않습니다."
-    },
-    "rev:code-server:quickTake": {
-      "h": "96b80f33c863",
-      "t": "여러 기기에서 접속하려면 **VS Code (OSS)**를 직접 호스팅하세요. 방문자가 호스트에서 명령을 실행할 수 있으므로 그 접근을 보호하세요."
     }
   }
 }

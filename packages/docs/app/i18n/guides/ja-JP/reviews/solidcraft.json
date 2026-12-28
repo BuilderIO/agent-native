@@ -45,8 +45,8 @@
       "t": "**SolidCraft は印刷を予定している新しいパーツに適しています。** スケッチは編集可能なままで、STL、3MF、マルチビュー図面をエクスポートします。\n\n趣味のプロジェクト向けに、SOLIDWORKS には年間 48 ドルの Makers エディションもあります。商用の SOLIDWORKS はネイティブな Makers ファイルを開くことはできません。\n\n**顧客がスケッチやアセンブリを修正する必要がある場合は SOLIDWORKS を残しましょう。** STEP コピーでは設計履歴は残りません。\n\nミル向けの切り出しを計画する必要がある場合、SOLIDWORKS にはサブスクリプションに基本的なミリングが含まれています。その用途には FreeCAD という無料の選択肢もあります。"
     },
     "rev:solidcraft:feedback": {
-      "h": "37000571f7df",
-      "t": "SolidCraft 0.69.1 を SOLIDWORKS Design Standard と比較しました。Mac 上で Agent-Native 0.2.2439 と SolidCraft 0.62.0 を使い、Codex による部品作成を試しました。チャットはデザインを見ることはできましたが、変更するためのツールがありませんでした。ショートカット、図面シート、デスクトップのチャットについては SolidCraft のドキュメントに基づいています。"
+      "h": "3467afa4c78a",
+      "t": "SolidCraft を SOLIDWORKS Design Standard と比較しました。Mac 上で Agent-Native 0.2.2439 と SolidCraft 0.62.0 を使い、Codex による部品作成を試しました。チャットはデザインを見ることはできましたが、変更するためのツールがありませんでした。ショートカットとデスクトップのチャットについては SolidCraft 0.69.1 のドキュメントを参照しました。"
     },
     "rev:solidcraft:desc": {
       "h": "a94af6c76380",
@@ -61,8 +61,8 @@
       "t": "**スライサーは別途ご利用ください。** 部品をSTLまたは3MFファイルとして書き出します。"
     },
     "rev:solidcraft:v.good[1]": {
-      "h": "3e0279788b70",
-      "t": "**加工業者に図面を渡せます。** 1枚のシートに部品の複数のビューと寸法を配置できます。"
+      "h": "eb8427104310",
+      "t": "**部品を複数の角度から表示できます。** 1枚のシートに正面図と投影図を配置しました。送信する前に寸法線を確認してください。一部が重なっていました。"
     },
     "rev:solidcraft:v.good[2]": {
       "h": "1f1e187078dd",
@@ -85,24 +85,24 @@
       "t": "**Windows では、SolidCraft が大きなモデルを開く、パーツを移動する、モデルを書き出すの 3 つすべてで最も速かったです。** SOLIDWORKS はモデルを開く速さとパーツの移動が FreeCAD より速かったですが、FreeCAD の書き出しははるかに速かったです。このモデルは同一のパーツを多く使っていたため、他の設計では結果が異なる可能性があります。\n\nFreeCAD の移動が遅かったのは初回のみです。"
     },
     "rev:solidcraft:method[0][0]": {
+      "h": "3f871abb0a6f",
+      "t": "Mac 上の SolidCraft 0.62.0（Agent-Native によってインストールされた Web 版）で、スケッチの寸法をダブルクリックして 80 mm に変更しました。ポインターを使って正面図と投影図を配置しました。押し出し後、Parameters で 80 mm から 60 mm に変更し、部品を保存して開き直しました。寸法は 60 mm のままでした。アセンブリのジョイント、重なりのチェック、部品サイズ、パターン、ミラー、ロフト、スイープ、展開図、サーフェスの厚み付け、および OBJ、3MF、IGES の書き出しには SolidCraft のコマンドを使用しました。結果はアプリ内で開きました。"
+    },
+    "rev:solidcraft:method[1][0]": {
       "h": "df3c66419458",
       "t": "Web版で作成した.scデザインをMacで開き直しました。"
     },
-    "rev:solidcraft:method[1][0]": {
+    "rev:solidcraft:method[2][0]": {
       "h": "164f69e45d8c",
       "t": "プラグインなしのSolidCraft 0.73.0（Linux）では、STEPの確認用ファイルは開けましたが、動作確認済みの.sldprtパーツ10点はどれも開けませんでした。開けるかどうかだけを確認しました。"
     },
-    "rev:solidcraft:method[2][0]": {
+    "rev:solidcraft:method[3][0]": {
       "h": "e885fd9264b6",
       "t": "断面図は SolidCraft 0.62.0 で保存しました。メッシュ書き出しの画像は 0.69.1 の選択肢を示しています。どちらの画像も Web アプリのものです。プレートは SolidCraft 0.75.0 の Mac コマンドラインツールで別途書き出しました。どちらの STL メッシュも閉じており、体積誤差は 0.01% 未満でした。各ファイルを PrusaSlicer 2.7.2 で開き、1 層 0.2 mm でスライスしました。40 層すべてのツールパスと、1 層目・20 層目・40 層目のプレビューを確認しました。Linux 上の Chromium で動かした SolidCraft 0.75.0 では、Save As Mesh の Standard 品質を使って別のプレートを 3MF として書き出しました。PrusaSlicer 2.7.2 で 1 層 0.2 mm にスライスし、20 層すべてのツールパスを確認しました。デスクトップの書き出しウィンドウやスライサーへの直接連携はテストしていません。"
     },
-    "rev:solidcraft:method[3][0]": {
+    "rev:solidcraft:method[4][0]": {
       "h": "9576d3bcdc23",
       "t": "SLDPRTはSOLIDWORKS独自の形式のため、互換性は「ネイティブ形式」と表示します。総合評価には含めません。"
-    },
-    "rev:solidcraft:method[4][0]": {
-      "h": "43fcab7af548",
-      "t": "各アプリのユーザーからの評価の情報源は、ユーザーからの評価セクションに記載しています。SolidCraftのバグトラッカーは含めていません。"
     },
     "rev:solidcraft:cred[0].text": {
       "h": "a25a28ec6ca2",
@@ -173,8 +173,8 @@
       "t": "描き直さずに部品を修正できますか？"
     },
     "rev:solidcraft:story:revise-a-part.b[0].t[0]": {
-      "h": "b7e291444a56",
-      "t": "**SolidCraftで設計した部品なら、スケッチの寸法を変更すると部品が再構築されます。** 取り付けプレートの場合、ボルト穴を広げたり、端から離れた位置に動かしたりできます。"
+      "h": "761594620edb",
+      "t": "**スケッチ内の寸法をダブルクリックして、新しいサイズを入力します。** 押し出し済みの部品の場合は、Parameters を開いてそこで寸法を変更します。テストでは保存して開き直した後も新しいサイズが保持されました。"
     },
     "rev:solidcraft:story:revise-a-part.b[1].t[0]": {
       "h": "bd5c4d03f407",
@@ -413,8 +413,8 @@
       "t": "SOLIDWORKSでは、VisualizeはProfessionalとPremiumに含まれますが、Standardプランには含まれません。SolidCraftには、Renderワークスペースが組み込まれていると説明されています。"
     },
     "rev:solidcraft:note:interference": {
-      "h": "6db2d171a595",
-      "t": "SolidCraftのSTEPガイドによれば、干渉チェックでは開いたサーフェスがスキップされるため、チェック対象は閉じたソリッドのみです。"
+      "h": "357119095f8f",
+      "t": "SolidCraft は 2 つのソリッド間の重なりを検出しました。STEP ガイドによると、このチェックでは開いたサーフェスがスキップされます。"
     },
     "rev:solidcraft:note:glb-export": {
       "h": "435326df8a4b",
@@ -425,16 +425,16 @@
       "t": "どちらも板金を展開し、平面形状をDXFで保存できます。"
     },
     "rev:solidcraft:note:constrained-sketches": {
-      "h": "8fdd6be89737",
-      "t": "寸法を変更すると、パーツが再構築されます。"
+      "h": "4f8f5016f014",
+      "t": "SolidCraft の Parameters ダイアログでの変更は、部品の保存と開き直し後も保持されました。"
     },
     "rev:solidcraft:note:assembly-motion": {
       "h": "db2d55abfb66",
       "t": "SOLIDWORKSでは接続を「合致」、SolidCraftでは「ジョイント」と呼びます。"
     },
     "rev:solidcraft:note:dimensioned-drawings": {
-      "h": "12cab7cdb429",
-      "t": "どちらも複数のビューと寸法を含む図面シートを作成できます。"
+      "h": "832039e9fc6c",
+      "t": "SolidCraft ではモデルの寸法が図面に取り込まれましたが、線が重なり、自動提案は利用できませんでした。"
     },
     "rev:solidcraft:note:step-files": {
       "h": "c6f13110a373",
@@ -449,16 +449,16 @@
       "t": "面に厚みを付けて、製作できる形状にします。"
     },
     "rev:solidcraft:note:threads": {
-      "h": "db751d24933b",
-      "t": "どちらも実際のねじ山をモデル化できます。"
+      "h": "527c65046c91",
+      "t": "SolidCraft では M5 のタップ穴を配置しました。らせん形状までは確認していません。"
     },
     "rev:solidcraft:note:exploded-views": {
       "h": "5a6bf87c60b1",
       "t": "アセンブリを分解して、組み立て方を示します。"
     },
     "rev:solidcraft:note:iges-files": {
-      "h": "8599d1d7ee0e",
-      "t": "今でも一部のサプライヤーが求める、古い交換用ファイル形式です。"
+      "h": "3cbba8d2206c",
+      "t": "SolidCraft は自身が書き出した IGES ファイルを再び開くことができました。"
     },
     "rev:solidcraft:note:mesh-import": {
       "h": "cb57e0954023",
@@ -604,9 +604,9 @@
       "h": "c2f9cf3ad4cd",
       "t": "組み込みの Sample Plate パーツを表示する SolidCraft で、25 mm の Section Analysis を開くと中央ボスの穴と両側の穴を通るハッチング付き断面が切り取られ、すべての穴が貫通して見え、セクションを閉じると元のソリッドなプレートに戻ります"
     },
-    "rev:solidcraft:quickTake": {
-      "h": "16341e257613",
-      "t": "スライサーへ送るパーツには**SolidCraft**を使い、直接接続にはデスクトップアプリを選んでください。"
+    "rev:solidcraft:method[5][0]": {
+      "h": "43fcab7af548",
+      "t": "各アプリのユーザーからの評価の情報源は、ユーザーからの評価セクションに記載しています。SolidCraftのバグトラッカーは含めていません。"
     }
   }
 }

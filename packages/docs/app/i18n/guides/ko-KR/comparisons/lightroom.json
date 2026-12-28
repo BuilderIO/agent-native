@@ -277,8 +277,8 @@
       "t": "여러 컴퓨터에서 사용하는 방법에 관한 darktable 설명서"
     },
     "alt:lightroom:app:lightcraft.intro": {
-      "h": "63b40f2662c6",
-      "t": "LightCraft는 Lightroom 사용자가 익숙하게 느낄 위치에 필름 스트립과 편집 슬라이더를 배치합니다. **대용량 RAW 내보내기 중 웹 앱이 충돌해 다운로드가 중단되었습니다.** 다만 편집 내용은 유지되었습니다."
+      "h": "f932b2fb0e08",
+      "t": "LightCraft는 Lightroom 사용자가 익숙하게 느낄 위치에 필름 스트립과 편집 슬라이더를 배치합니다. Lightroom 설정이 같아도 색상이 다를 수 있습니다."
     },
     "alt:lightroom:app:lightcraft.slides[0].alt": {
       "h": "939bdff5231e",
@@ -369,8 +369,8 @@
       "t": "LightCraft는 제 카메라와 호환되나요?"
     },
     "alt:lightroom:app:lightcraft.rev.qa[0].a": {
-      "h": "06090a2a9dc4",
-      "t": "**Canon, Nikon, Sony, Fujifilm과 Panasonic RAW 파일 대부분이 지원되지만, 큰 웹 내보내기는 종료됐습니다.** Mac 앱은 저희 Canon 파일을 열었지만, 웹 앱은 45메가픽셀에서 60메가픽셀 사이 내보내기와 42메가픽셀 일괄 작업 대부분에서 종료됐습니다.\n\nLightCraft는 Nikon High Efficiency 파일, 일부 Nikon 모델의 비압축 파일, 압축된 Olympus와 OM System 파일에 대해 미리보기 지원만 명시합니다."
+      "h": "cb2c11fc2832",
+      "t": "**Canon, Nikon, Sony, Fujifilm, Panasonic의 RAW 파일 대부분을 지원합니다.**\n\nLightCraft는 Nikon High Efficiency 파일, 일부 Nikon 모델의 비압축 파일, 압축된 Olympus와 OM System 파일에 대해 미리보기 지원만 명시합니다."
     },
     "alt:lightroom:app:lightcraft.rev.qa[0].sources[0]": {
       "h": "5b00265a51e3",
@@ -505,8 +505,8 @@
       "t": "Lightroom 라이브러리를 열 수 있나요?"
     },
     "alt:lightroom:compat.body": {
-      "h": "3e1a7760cb73",
-      "t": "LightCraft에서는 Lightroom 프리셋 값을 맞춰도 피부색과 하늘이 달라질 수 있으며, 큰 RAW 내보내기는 웹 앱을 종료시켰습니다."
+      "h": "a491f43c9e49",
+      "t": "Lightroom 설정이 같아도 색상이 다를 수 있습니다."
     },
     "alt:lightroom:compat.evidence": {
       "h": "0c2a1dda8e8d",
@@ -549,12 +549,12 @@
       "t": "데스크톱 앱에서 Classic 카탈로그 가져오기"
     },
     "alt:lightroom:compat.table.row[1].c[1]": {
-      "h": "ff2a53a068aa",
-      "t": "웹 앱에서 대용량 RAW 파일을 내보내면 앱이 종료됐습니다"
+      "h": "725fcc79c4f0",
+      "t": "61 MP · 원본 크기"
     },
     "alt:lightroom:compat.table.row[1].c[2]": {
-      "h": "0a45a1bdd17f",
-      "t": "스마트 컬렉션은 일반 앨범이 됩니다. 개별 RAW 내보내기는 42 MP까지 동작했지만, **45~60 MP 사진과 42 MP 사진을 포함하는 일괄 처리는** 경고 없이 웹 앱을 중단시켰습니다."
+      "h": "5f2da37c7b12",
+      "t": "스마트 컬렉션은 일반 앨범으로 바뀝니다. **메모리가 16GB인 Mac 한 대에서 LightCraft로 소니 61MP RAW 사진을 원본 크기로 내보냈습니다.**"
     },
     "alt:lightroom:compat.table.row[2].c[0]": {
       "h": "60d8b1ef6970",
@@ -633,16 +633,16 @@
       "t": "Mac, Windows, Linux 또는 Android에서 Lightroom Classic 카탈로그를 가져온다고 안내하는 무료 오픈 소스 편집기용"
     },
     "orig:lightroom:perf.summary": {
-      "h": "d63f4a62e217",
-      "t": "저희 테스트에서 **Lightroom Classic은 RAW 사진을 darktable보다 훨씬 빨리 내보냈습니다.** RawTherapee는 눈에 띄게 더 오래 걸렸고, LightCraft는 제작사 정식 버전에 없는 충돌 수정을 적용해도 훨씬 더 오래 걸렸습니다.\n\n새 폴더를 여는 속도는 darktable과 RawTherapee가 거의 즉각적으로 느껴졌고, 일괄 밝기 조정은 darktable이 가장 빨랐습니다."
+      "h": "5262814b4442",
+      "t": "테스트에서 **Lightroom Classic은 darktable보다 거의 두 배 빠르게 RAW 사진을 내보냈습니다.** RawTherapee는 더 오래 걸렸고 LightCraft가 가장 느렸습니다.\n\n새 폴더를 여는 속도는 darktable과 RawTherapee 모두 거의 즉각적으로 느껴지며, 일괄 밝기 조정은 darktable이 가장 빠릅니다."
     },
     "orig:lightroom:perf.scope": {
       "h": "fc6d92ee8954",
       "t": "RAW 사진 20장으로 작업 3가지를 수행한 시간의 중앙값 · 작업마다 5회 측정 · 2026년 12월 24~26일"
     },
     "orig:lightroom:perf.method": {
-      "h": "9e2dc9962f03",
-      "t": "2026년 12월 25일에 darktable 5.8.0과 Lightroom Classic 16.1을, 2026년 12월 24일에 RawTherapee 5.13을 같은 모델의 Mac mini 3대(M4, 10코어, 메모리 16 GB, macOS 26.6.2)에서 측정했습니다. 대용량 RAW 내보내기 충돌을 해결한 패치를 포함한 자체 Agent-Native 웹 빌드 LightCraft 0.23.0(Agent-Native Desktop 0.2.2233에 게시)을 측정했습니다. LightCraft의 자체 릴리스에는 이 수정 사항이 포함되어 있지 않으며, 이 페이지의 Get 기능은 아직 일시 중지 상태입니다. 같은 모델의 네 번째 Mac mini에서 2026년 12월 26일 Google Chrome 159.0.8154.113으로 실행했습니다. 4대의 Mac에서 표준 속도 검사를 했을 때 프로세서 속도 차이는 0.6% 이내(싱글 코어 0.05%, 멀티 코어 0.59%)였고 디스크 쓰기 차이는 8.0% 이내였습니다. 프로세서는 5%, 디스크는 25%인 허용 기준을 충족했습니다. RawTherapee는 동일한 규칙을 적용한 이전 버전의 타이머로 측정했습니다. 각 앱에 Canon, Sony, Nikon, Fujifilm 카메라에서 가져온 동일한 RAW 사진 20장을 사용했습니다. 중간값 시간을 기록했습니다. 네 앱 모두 각 작업을 5회씩 수행했습니다. JPEG는 sRGB에서 품질 90으로 저장했습니다. 사진의 변화가 멈추거나 마지막 파일이 완성되면 타이머를 멈췄습니다. 각 앱에는 감점 없이 작업당 0.1초를 허용했습니다. 별도의 평가자가 시간을 모르는 상태에서 사진을 확인했습니다."
+      "h": "510647f24cd1",
+      "t": "2026년 12월 25일에 darktable 5.8.0과 Lightroom Classic 16.1을, 2026년 12월 24일에 RawTherapee 5.13을 같은 모델의 Mac mini 3대(M4, 10코어, 메모리 16 GB, macOS 26.6.2)에서 측정했습니다. 대용량 RAW 내보내기 충돌을 해결한 패치를 포함한 자체 Agent-Native 웹 빌드 LightCraft 0.23.0(Agent-Native Desktop 0.2.2233에 게시)을 측정했습니다. LightCraft의 자체 릴리스에는 이 수정 사항이 포함되어 있지 않습니다. 같은 모델의 네 번째 Mac mini에서 2026년 12월 26일 Google Chrome 159.0.8154.113으로 실행했습니다. 4대의 Mac에서 표준 속도 검사를 했을 때 프로세서 속도 차이는 0.6% 이내(싱글 코어 0.05%, 멀티 코어 0.59%)였고 디스크 쓰기 차이는 8.0% 이내였습니다. 프로세서는 5%, 디스크는 25%인 허용 기준을 충족했습니다. RawTherapee는 동일한 규칙을 적용한 이전 버전의 타이머로 측정했습니다. 각 앱에 Canon, Sony, Nikon, Fujifilm 카메라에서 가져온 동일한 RAW 사진 20장을 사용했습니다. 중간값 시간을 기록했습니다. 네 앱 모두 각 작업을 5회씩 수행했습니다. JPEG는 sRGB에서 품질 90으로 저장했습니다. 사진의 변화가 멈추거나 마지막 파일이 완성되면 타이머를 멈췄습니다. 각 앱에는 감점 없이 작업당 0.1초를 허용했습니다. 별도의 평가자가 시간을 모르는 상태에서 사진을 확인했습니다."
     },
     "orig:lightroom:perf.limits": {
       "h": "e4f0d675fa0b",
@@ -713,16 +713,16 @@
       "t": "**휴대폰에서 편집하거나 온라인으로 앨범을 공유하거나 사람의 머리카락이나 피부를 선택하려면 Lightroom이 더 낫습니다.** Lightroom, LightCraft, darktable은 모두 사진에 별점을 매기고, 앨범을 정리하고, 사진을 비교하고, 마스크를 그리고, 촬영한 사진 전체에 편집 내용을 복사할 수 있습니다.\n\nLightCraft와 darktable은 계정 없이 Linux에서 실행됩니다. 다만 darktable은 익히는 데 시간이 더 걸립니다. RawTherapee는 사진 폴더에서 바로 작업할 수 있습니다."
     },
     "cmp:lightroom:takeaway": {
-      "h": "182ab2d3a1d2",
-      "t": "한 컴퓨터에서 촬영 전체를 정리하고 편집하려면 **darktable을 시도하고**, 폴더에서 직접 사진을 현상하려면 RawTherapee를 시도하세요. LightCraft가 Lightroom에 가장 가깝게 느껴지지만 아직 알파 단계입니다.\n\n슬라이더 설정이 같아도 Lightroom과 다른 색상이 나올 수 있습니다.\n\nLightCraft 웹 앱은 42메가픽셀 RAW 사진이 포함된 일괄 작업과 저희가 내보낸 45메가픽셀 이상의 모든 단일 RAW 사진에서 반복적으로 종료됐습니다.\n\n휴대폰 편집, 호스팅 앨범이나 원클릭 인물 선택이 필요하면 Lightroom을 유지하세요. 수년간 완성한 편집이 같은 모습으로 남아 있어야 할 때도 계속 사용하세요."
+      "h": "501711b0bc33",
+      "t": "한 컴퓨터에서 촬영 전체를 정리하고 편집하려면 **darktable을 시도하고**, 폴더에서 직접 사진을 현상하려면 RawTherapee를 시도하세요. LightCraft가 Lightroom에 가장 가깝게 느껴지지만 아직 알파 단계입니다.\n\n슬라이더 설정이 같아도 Lightroom과 다른 색상이 나올 수 있습니다.\n\n휴대폰 편집, 호스팅 앨범이나 원클릭 인물 선택이 필요하면 Lightroom을 유지하세요. 수년간 완성한 편집이 같은 모습으로 남아 있어야 할 때도 계속 사용하세요."
     },
     "cmp:lightroom:method": {
-      "h": "d7ba258a490d",
-      "t": "여기서 설치하는 LightCraft 버전은 Lightroom Classic 카탈로그를 가져올 수 없습니다. Agent-Native 0.2.2439를 설치한 Mac에서 LightCraft 0.23.0의 가져오기 옵션, 날짜별 묶기, 키워드, 노이즈 감소, 얼굴 감지, 인쇄 미리 보기를 확인했습니다. AI Denoise는 저희 Ricoh DNG에 대해 라이브러리 폴더가 없다고 표시했습니다. 내보낸 파일은 바이트 단위로 비교했습니다. Lightroom에서 저장한 이름은 테스트하지 않았습니다.\n\n기능 목록 대부분은 제작사가 공개한 자료를 근거로 합니다. LightCraft 자체 문서와 Adobe의 Lightroom 도움말 페이지, 제품 페이지, Mac App Store 등록 정보입니다. RawTherapee 5.13의 소스와 컨트롤을 확인했고, Mac 앱으로 RAW 사진 20장을 열고 밝게 만든 뒤 내보냈습니다. 나머지 항목 대부분은 테스트하지 않았습니다. Lightroom과 LightCraft에서 직접 시도한 항목은 네 가지입니다. 빛과 색 조정, 그라데이션으로 한 영역 조정, 별점과 플래그, 사진 두 장 나란히 비교입니다. 화이트 밸런스와 내보내기에 관한 Lightroom 정보는 2026년 12월 22일에 직접 찍은 설정 화면 사진을 근거로 합니다. 점수는 앱이 목록에서 차지하는 비율이며, 부분 지원은 절반으로 셉니다. A는 90 이상, B는 75 이상, C는 50 이상, 그 미만은 D입니다.\n\n2026년 12월에 Mac용 Lightroom 10.1과 LightCraft 0.23.0을 사용했습니다. 두 앱 모두에서 같은 Canon RAW 사진을 열고 두 장을 나란히 비교했으며, 같은 빛과 색 슬라이더를 설정하고 그라데이션으로 하늘을 어둡게 만들었습니다. 이 페이지의 사진은 저희가 직접 찍은 것입니다. 나머지 Lightroom 사진 두 장은 Adobe 것입니다. 별점과 플래그는 Mac용 LightCraft 0.22.0으로 별도 확인했습니다. 그라데이션 적용 범위가 조금씩 다르므로 색 판단에는 사용하지 마세요. LightCraft 웹 버전도 시도했습니다. 버전 0.22.0으로 데모 사진 두 장을 테스트했습니다. 호수 사진에서는 직선 그라데이션으로 하늘을 밝히고 Sky 및 Subject 버튼을 사용했습니다. 오로라 사진에서는 노이즈 슬라이더를 움직였습니다. 2026년 12월 24일에는 Chrome에서 RAW 사진으로 아홉 번 실행하기도 했습니다. 20장으로 다섯 번, 12장으로 한 번, 한 장으로 세 번입니다. 스크립트로 파일을 불러왔습니다. 가져오기 중이든 노출을 변경할 때쯤이든 앱은 매번 충돌했습니다. 한 차례 더 실행에서는 JPEG 다섯 개를 가져오고 밝게 만든 뒤 내보냈습니다. Agent-Native Desktop 0.2.2068 안에서는 한 번에 RAW 사진 한 장씩도 시도했습니다. Nikon 사진 한 장은 두 번, Sony 사진 한 장과 Canon 사진 한 장은 각각 한 번씩입니다. 노출 슬라이더를 움직이자마자 LightCraft가 네 번 모두 충돌했습니다. 같은 날 나중에는 Agent-Native Desktop 0.2.2099 안에서 버전 0.23.0 웹 에디션을 시도했으며, 카메라 아홉 대의 RAW 사진을 한 장씩 테스트했습니다. 노출을 한 단계 높인 뒤 전체 크기로 내보냈습니다. 24메가픽셀부터 42메가픽셀까지의 사진 다섯 장은 내보내기가 됐습니다. 45메가픽셀부터 60메가픽셀까지의 사진 네 장은 내보내기 중 LightCraft가 충돌했습니다. 저희 테스트에서 LightCraft 0.23.0은 최대 30메가픽셀 RAW 사진 12장 및 20장 일괄 내보내기에 성공했습니다. 42메가픽셀 사진이 포함된 일괄 내보내기는 8번 중 6번 충돌했고, 45메가픽셀 이상 사진 한 장은 매번 충돌했습니다.\n\n언급하는 색 테스트는 사진작가 PHLEARN과 Manuel Rossi가 수행한 것입니다. 두 사람 모두 이전 버전 LightCraft를 사용했고, 저희는 이를 반복하지 않았습니다.\n\nDarktable 기능에 관한 내용은 2026년 12월 24일에 읽은 제작사 매뉴얼을 근거로 합니다. 사진 촬영을 위해 같은 사진으로 Linux에서 버전 5.8.0을 열었습니다. 해당 버전에서 RAW 사진 20장도 테스트했으며, Canon, Nikon, Sony, Fujifilm 카메라에서 각각 다섯 장씩입니다. 노출을 +0.5로 설정하고 전체 크기 JPEG로 내보낸 뒤 재시작 후에도 설정이 유지되는지 확인했습니다. 네 장은 직접 수행했고 나머지는 스크립트를 사용했습니다. 스무 장 모두 열렸고 설정을 유지했으며 내보내기가 됐습니다. JPEG를 카메라가 파일에 저장한 미리보기와 비교했습니다. 20건 중 19건에서 더 어둡게 나왔고 그중 한 건은 훨씬 더 어둡게 나왔으며, 두 건은 더 차갑게 보였습니다. 이는 darktable 기본값이 +0.7인데 저희가 노출 +0.5를 선택한 영향도 일부 있었습니다. 스무 장 모두 풍경 사진이라 인물 사진은 확인하지 않았습니다. 다른 기능은 테스트하지 않았습니다. 2026년 12월 24일에 Mac 다운로드 버전 5.8.0도 확인했으며 개발자 서명이 없었습니다.\n\n각 앱의 사용자 피드백 출처는 리포트와 함께 나열됩니다. 등급은 긍정 리포트의 비율이며 복합 리포트는 절반으로 셉니다. 등급을 받으려면 앱에 리포트가 총 최소 3건 필요합니다. Lightroom iPhone 및 iPad 앱 리뷰, 버그 트래커, LightCraft 프로젝트 자체가 운영하는 커뮤니티는 제외합니다."
+      "h": "71e732fddf3f",
+      "t": "Agent-Native 0.2.2490 · 메모리가 16GB인 Mac 한 대에서 LightCraft로 소니 61MP RAW 사진을 원본 크기로 내보냈습니다. JPEG를 다시 열었을 때 크기는 9504 × 6336픽셀이었습니다. 여러 종류의 사진을 일괄 내보낸 ZIP에서 일곱 장 모두 원본 크기로 열렸습니다.\n\n여기서 설치하는 LightCraft 버전은 Lightroom Classic 카탈로그를 가져올 수 없습니다. Agent-Native 0.2.2439를 설치한 Mac에서 LightCraft 0.23.0의 가져오기 옵션, 날짜별 묶기, 키워드, 노이즈 감소, 얼굴 감지, 인쇄 미리 보기를 확인했습니다. AI Denoise는 저희 Ricoh DNG에 대해 라이브러리 폴더가 없다고 표시했습니다. 내보낸 파일은 바이트 단위로 비교했습니다. Lightroom에서 저장한 이름은 테스트하지 않았습니다.\n\n기능 목록 대부분은 제작사가 공개한 자료를 근거로 합니다. LightCraft 자체 문서와 Adobe의 Lightroom 도움말 페이지, 제품 페이지, Mac App Store 등록 정보입니다. RawTherapee 5.13의 소스와 컨트롤을 확인했고, Mac 앱으로 RAW 사진 20장을 열고 밝게 만든 뒤 내보냈습니다. 나머지 항목 대부분은 테스트하지 않았습니다. Lightroom과 LightCraft에서 직접 시도한 항목은 네 가지입니다. 빛과 색 조정, 그라데이션으로 한 영역 조정, 별점과 플래그, 사진 두 장 나란히 비교입니다. 화이트 밸런스와 내보내기에 관한 Lightroom 정보는 2026년 12월 22일에 직접 찍은 설정 화면 사진을 근거로 합니다. 점수는 앱이 목록에서 차지하는 비율이며, 부분 지원은 절반으로 셉니다. A는 90 이상, B는 75 이상, C는 50 이상, 그 미만은 D입니다.\n\n2026년 12월에 Mac용 Lightroom 10.1과 LightCraft 0.23.0을 사용했습니다. 두 앱 모두에서 같은 Canon RAW 사진을 열고 두 장을 나란히 비교했으며, 같은 빛과 색 슬라이더를 설정하고 그라데이션으로 하늘을 어둡게 만들었습니다. 이 페이지의 사진은 저희가 직접 찍은 것입니다. 나머지 Lightroom 사진 두 장은 Adobe 것입니다. 별점과 플래그는 Mac용 LightCraft 0.22.0으로 별도 확인했습니다. 그라데이션 적용 범위가 조금씩 다르므로 색 판단에는 사용하지 마세요. LightCraft 웹 버전도 시도했습니다. 버전 0.22.0으로 데모 사진 두 장을 테스트했습니다. 호수 사진에서는 직선 그라데이션으로 하늘을 밝히고 Sky 및 Subject 버튼을 사용했습니다. 오로라 사진에서는 노이즈 슬라이더를 움직였습니다. 2026년 12월 24일에는 Chrome에서 RAW 사진으로 아홉 번 실행하기도 했습니다. 20장으로 다섯 번, 12장으로 한 번, 한 장으로 세 번입니다. 스크립트로 파일을 불러왔습니다. 가져오기 중이든 노출을 변경할 때쯤이든 앱은 매번 충돌했습니다. 한 차례 더 실행에서는 JPEG 다섯 개를 가져오고 밝게 만든 뒤 내보냈습니다. Agent-Native Desktop 0.2.2068 안에서는 한 번에 RAW 사진 한 장씩도 시도했습니다. Nikon 사진 한 장은 두 번, Sony 사진 한 장과 Canon 사진 한 장은 각각 한 번씩입니다. 노출 슬라이더를 움직이자마자 LightCraft가 네 번 모두 충돌했습니다. 같은 날 나중에는 Agent-Native Desktop 0.2.2099 안에서 버전 0.23.0 웹 에디션을 시도했으며, 카메라 아홉 대의 RAW 사진을 한 장씩 테스트했습니다. 노출을 한 단계 높인 뒤 전체 크기로 내보냈습니다. 24메가픽셀부터 42메가픽셀까지의 사진 다섯 장은 내보내기가 됐습니다. 45메가픽셀부터 60메가픽셀까지의 사진 네 장은 내보내기 중 LightCraft가 충돌했습니다. 저희 테스트에서 LightCraft 0.23.0은 최대 30메가픽셀 RAW 사진 12장 및 20장 일괄 내보내기에 성공했습니다. 42메가픽셀 사진이 포함된 일괄 내보내기는 8번 중 6번 충돌했고, 45메가픽셀 이상 사진 한 장은 매번 충돌했습니다.\n\n언급하는 색 테스트는 사진작가 PHLEARN과 Manuel Rossi가 수행한 것입니다. 두 사람 모두 이전 버전 LightCraft를 사용했고, 저희는 이를 반복하지 않았습니다.\n\nDarktable 기능에 관한 내용은 2026년 12월 24일에 읽은 제작사 매뉴얼을 근거로 합니다. 사진 촬영을 위해 같은 사진으로 Linux에서 버전 5.8.0을 열었습니다. 해당 버전에서 RAW 사진 20장도 테스트했으며, Canon, Nikon, Sony, Fujifilm 카메라에서 각각 다섯 장씩입니다. 노출을 +0.5로 설정하고 전체 크기 JPEG로 내보낸 뒤 재시작 후에도 설정이 유지되는지 확인했습니다. 네 장은 직접 수행했고 나머지는 스크립트를 사용했습니다. 스무 장 모두 열렸고 설정을 유지했으며 내보내기가 됐습니다. JPEG를 카메라가 파일에 저장한 미리보기와 비교했습니다. 20건 중 19건에서 더 어둡게 나왔고 그중 한 건은 훨씬 더 어둡게 나왔으며, 두 건은 더 차갑게 보였습니다. 이는 darktable 기본값이 +0.7인데 저희가 노출 +0.5를 선택한 영향도 일부 있었습니다. 스무 장 모두 풍경 사진이라 인물 사진은 확인하지 않았습니다. 다른 기능은 테스트하지 않았습니다. 2026년 12월 24일에 Mac 다운로드 버전 5.8.0도 확인했으며 개발자 서명이 없었습니다.\n\n각 앱의 사용자 피드백 출처는 리포트와 함께 나열됩니다. 등급은 긍정 리포트의 비율이며 복합 리포트는 절반으로 셉니다. 등급을 받으려면 앱에 리포트가 총 최소 3건 필요합니다. Lightroom iPhone 및 iPad 앱 리뷰, 버그 트래커, LightCraft 프로젝트 자체가 운영하는 커뮤니티는 제외합니다."
     },
     "cmp:lightroom:row:open-raw-photos.note": {
-      "h": "96f48998207a",
-      "t": "LightCraft는 Canon, Nikon, Sony, Fujifilm과 Panasonic RAW 파일 대부분을 처리하지만, 압축된 Olympus와 OM System 파일, Nikon High Efficiency 파일과 일부 비압축 Nikon 파일은 삽입된 JPEG 미리보기로만 열립니다. 웹 앱에서는 최대 42메가픽셀까지의 단일 RAW 내보내기가 작동했지만, 저희가 시도한 45메가픽셀에서 60메가픽셀 사이의 단일 파일과 42메가픽셀 사진이 포함된 일괄 작업은 종료됐습니다(편집은 다시 열면 남아 있었습니다). darktable과 RawTherapee 모두 저희가 시도한 RAW 사진 20개(Canon, Nikon, Sony와 Fujifilm 카메라)를 열었습니다."
+      "h": "fb02e972f3e8",
+      "t": "LightCraft는 Canon, Nikon, Sony, Fujifilm과 Panasonic RAW 파일 대부분을 처리하지만, 압축된 Olympus와 OM System 파일, Nikon High Efficiency 파일과 일부 비압축 Nikon 파일은 삽입된 JPEG 미리보기로만 열립니다. darktable과 RawTherapee 모두 저희가 시도한 RAW 사진 20개(Canon, Nikon, Sony와 Fujifilm 카메라)를 열었습니다."
     },
     "cmp:lightroom:row:import-photos.note": {
       "h": "82c4861016f0",
@@ -749,8 +749,8 @@
       "t": "Mac에서 LightCraft는 저희가 만든 XMP와 .lrtemplate 프리셋 두 가지의 노출 및 대비 설정을 모두 적용했습니다. 별도의 Adobe 색상 프로필이 필요한 프리셋은 다르게 보이거나 눈에 띄는 효과가 없을 수 있습니다. darktable은 Lightroom 프리셋 파일을 프리셋으로 가져오지 않습니다. Lightroom이 사진 옆에 저장하는 작은 설정 파일(XMP)에서 노출이나 자르기 같은 일부 편집은 읽을 수 있지만, 제작사는 결과가 정확히 일치하지 않을 수 있다고 경고합니다. RawTherapee는 자체 PP3 프로필을 불러오며, Lightroom 프리셋을 불러올 방법은 찾지 못했습니다."
     },
     "cmp:lightroom:row:export-photo.note": {
-      "h": "2c5f9a989c55",
-      "t": "앱 4개 모두 JPEG 크기와 품질을 선택할 수 있습니다. LightCraft 0.23.0 웹 앱은 개별 RAW 사진을 최대 42메가픽셀까지 원래 크기로 내보냈습니다. 42메가픽셀 사진이 포함된 배치와 45메가픽셀에서 60메가픽셀까지 시도한 모든 단일 내보내기에서는 반복해서 충돌했습니다."
+      "h": "3d6d249ed8f7",
+      "t": "앱 4개 모두 JPEG 크기와 품질을 선택할 수 있습니다. 메모리가 16GB인 Mac 한 대에서 LightCraft로 소니 61MP RAW 사진을 원본 크기로 내보냈습니다. 여러 종류의 사진을 일괄 내보낸 ZIP에서 일곱 장 모두 원본 크기로 열렸습니다."
     },
     "cmp:lightroom:row:ratings-and-flags.note": {
       "h": "db9e923e187e",
@@ -889,12 +889,12 @@
       "t": "Cameraderie, 2026"
     },
     "cmp:lightroom:trial.summary": {
-      "h": "d63f4a62e217",
-      "t": "저희 테스트에서 **Lightroom Classic은 RAW 사진을 darktable보다 훨씬 빨리 내보냈습니다.** RawTherapee는 눈에 띄게 더 오래 걸렸고, LightCraft는 제작사 정식 버전에 없는 충돌 수정을 적용해도 훨씬 더 오래 걸렸습니다.\n\n새 폴더를 여는 속도는 darktable과 RawTherapee가 거의 즉각적으로 느껴졌고, 일괄 밝기 조정은 darktable이 가장 빨랐습니다."
+      "h": "5262814b4442",
+      "t": "테스트에서 **Lightroom Classic은 darktable보다 거의 두 배 빠르게 RAW 사진을 내보냈습니다.** RawTherapee는 더 오래 걸렸고 LightCraft가 가장 느렸습니다.\n\n새 폴더를 여는 속도는 darktable과 RawTherapee 모두 거의 즉각적으로 느껴지며, 일괄 밝기 조정은 darktable이 가장 빠릅니다."
     },
     "cmp:lightroom:trial.method": {
-      "h": "b3491c8dfe26",
-      "t": "2026년 12월 25일에 darktable 5.8.0과 Lightroom Classic 16.1을 측정했고, 2026년 12월 24일에 RawTherapee 5.13을, 같은 모델의 Mac mini 세 대(M4, 10코어, 메모리 16 GB, macOS 26.6.2)에서 측정했습니다. 대용량 RAW 내보내기 충돌에 대한 당사 패치를 포함한 자체 Agent-Native 웹 빌드 LightCraft 0.23.0(Agent-Native Desktop 0.2.2233에 게시됨)을 측정했습니다. LightCraft 자체 릴리스에는 그 수정이 포함되어 있지 않으며, 이 페이지의 Get은 여전히 일시 중단되어 있습니다. 2026년 12월 26일에 같은 모델의 네 번째 Mac mini에서 Google Chrome 159.0.8154.113으로 실행했습니다. 네 Mac 전체의 표준 속도 검사에서 프로세서 속도는 0.6% 이내(싱글 코어 0.05%, 멀티 코어 0.59%), 디스크 쓰기는 8.0% 이내로 유지되어 프로세서 5%, 디스크 25%라는 당사 기준 안에 들었습니다. RawTherapee는 같은 규칙으로 당사 타이머의 이전 빌드로 측정했습니다. 각 앱에는 Canon, Sony, Nikon, Fujifilm 카메라의 같은 RAW 사진 20장이 주어졌습니다. 중간 시간이 기준입니다. 네 앱 모두 모든 작업을 다섯 번 수행했습니다. JPEG는 sRGB 품질 90으로 저장했습니다. 그림이 더 이상 변하지 않거나 마지막 파일이 완성되면 시계가 멈춥니다. 각 앱은 작업마다 감점 없이 0.1초를 받습니다. 별도 판독자가 시간을 보지 않은 채 그림을 확인했습니다. darktable이 사진 밝히기에서 가장 빨랐고, Lightroom Classic이 내보내기에서 가장 빨랐습니다. 새 폴더를 보여주는 데는 Lightroom Classic이 가장 오래 걸렸고, 사진을 밝히는 데는 RawTherapee가, 내보내는 데는 LightCraft가 단연 가장 오래 걸렸습니다. 같은 Adobe 요금제에 포함된 데스크톱 앱인 Lightroom Classic을 측정했습니다. 새 Lightroom 앱은 로그인한 계정의 라이브러리를 열기 때문에 측정하지 않았습니다. Lightroom Classic의 속도 등급은 Lightroom의 종합 점수에 반영됩니다. 새 사진을 보여주는 작업은 썸네일 20개가 모두 끝날 때까지 실행됩니다. RawTherapee는 폴더만 엽니다. darktable과 Lightroom Classic은 사진을 라이브러리에 추가합니다. Lightroom Classic은 폴더를 스스로 열지 않으므로, 타이머가 폴더를 넘겨줄 때 시간이 시작됩니다. 그 인계는 시간에 포함됩니다. RawTherapee는 폴더를 클릭할 때 시작되고, darktable은 「라이브러리에 추가...」로 시작됩니다. 인계에는 0.05초가 걸렸습니다. 인계를 제외하면 Lightroom Classic의 점수는 32.3이며 여전히 D입니다. 밝히기는 모든 썸네일이 새 버전을 표시할 때까지 사진 20개 전체에 +1.00을 붙여넣는 것을 의미합니다. darktable은 밝아진 사진을 1.70으로 표시하는데, 이는 모든 RAW 사진에 스스로 0.70을 적용하기 때문입니다. 매 라운드 전에 RawTherapee의 저장된 썸네일을 비웠습니다. Lightroom Classic과 darktable은 매 라운드를 빈 라이브러리로 시작했습니다. LightCraft는 웹판으로 Google Chrome 159.0.8154.113에서 실행되었으며, 파일 이름순으로 정렬된 Square Grid의 빈 라이브러리에서 시작했습니다. 사진 한 장에 +1.00 노출을 적용해 20장 전체에 붙여넣었습니다. 선명도 조정 없이 품질 90의 전체 크기 sRGB JPEG로 내보냈습니다. Lightroom Classic과 darktable에서는 포인터를 버튼 위에 올려두면 도구 설명이 나타나므로 도구 설명을 껐습니다. 모든 사진 20장이 화면에 보이도록 darktable에서는 평소처럼 다섯 장이 아닌 한 줄에 여덟 장을 선택했습니다. 앱마다 JPEG 품질 척도가 다르므로 품질 90 설정이 네 앱 모두에서 정확히 같은 설정은 아닙니다. Mac 중 하나라도 5% 더 빠르거나 느렸어도 모든 등급 문자는 그대로였을 것입니다. 다른 앱이 화면을 차지하면 타이머가 멈추도록 설정했지만, 무엇인가가 잠시 창을 가렸는지는 기록하지 않았습니다. Lightroom Classic의 가져오기 설정은 실제로 확인했으며, 매 라운드마다 다시 확인하지는 않았습니다."
+      "h": "5caab2632375",
+      "t": "2026년 12월 25일에 darktable 5.8.0과 Lightroom Classic 16.1을 측정했고, 2026년 12월 24일에 RawTherapee 5.13을, 같은 모델의 Mac mini 세 대(M4, 10코어, 메모리 16 GB, macOS 26.6.2)에서 측정했습니다. 대용량 RAW 내보내기 충돌에 대한 당사 패치를 포함한 자체 Agent-Native 웹 빌드 LightCraft 0.23.0(Agent-Native Desktop 0.2.2233에 게시됨)을 측정했습니다. LightCraft 자체 릴리스에는 그 수정이 포함되어 있지 않습니다. 2026년 12월 26일에 같은 모델의 네 번째 Mac mini에서 Google Chrome 159.0.8154.113으로 실행했습니다. 네 Mac 전체의 표준 속도 검사에서 프로세서 속도는 0.6% 이내(싱글 코어 0.05%, 멀티 코어 0.59%), 디스크 쓰기는 8.0% 이내로 유지되어 프로세서 5%, 디스크 25%라는 당사 기준 안에 들었습니다. RawTherapee는 같은 규칙으로 당사 타이머의 이전 빌드로 측정했습니다. 각 앱에는 Canon, Sony, Nikon, Fujifilm 카메라의 같은 RAW 사진 20장이 주어졌습니다. 중간 시간이 기준입니다. 네 앱 모두 모든 작업을 다섯 번 수행했습니다. JPEG는 sRGB 품질 90으로 저장했습니다. 그림이 더 이상 변하지 않거나 마지막 파일이 완성되면 시계가 멈춥니다. 각 앱은 작업마다 감점 없이 0.1초를 받습니다. 별도 판독자가 시간을 보지 않은 채 그림을 확인했습니다. darktable이 사진 밝히기에서 가장 빨랐고, Lightroom Classic이 내보내기에서 가장 빨랐습니다. 새 폴더를 보여주는 데는 Lightroom Classic이 가장 오래 걸렸고, 사진을 밝히는 데는 RawTherapee가, 내보내는 데는 LightCraft가 단연 가장 오래 걸렸습니다. 같은 Adobe 요금제에 포함된 데스크톱 앱인 Lightroom Classic을 측정했습니다. 새 Lightroom 앱은 로그인한 계정의 라이브러리를 열기 때문에 측정하지 않았습니다. Lightroom Classic의 속도 등급은 Lightroom의 종합 점수에 반영됩니다. 새 사진을 보여주는 작업은 썸네일 20개가 모두 끝날 때까지 실행됩니다. RawTherapee는 폴더만 엽니다. darktable과 Lightroom Classic은 사진을 라이브러리에 추가합니다. Lightroom Classic은 폴더를 스스로 열지 않으므로, 타이머가 폴더를 넘겨줄 때 시간이 시작됩니다. 그 인계는 시간에 포함됩니다. RawTherapee는 폴더를 클릭할 때 시작되고, darktable은 「라이브러리에 추가...」로 시작됩니다. 인계에는 0.05초가 걸렸습니다. 인계를 제외하면 Lightroom Classic의 점수는 32.3이며 여전히 D입니다. 밝히기는 모든 썸네일이 새 버전을 표시할 때까지 사진 20개 전체에 +1.00을 붙여넣는 것을 의미합니다. darktable은 밝아진 사진을 1.70으로 표시하는데, 이는 모든 RAW 사진에 스스로 0.70을 적용하기 때문입니다. 매 라운드 전에 RawTherapee의 저장된 썸네일을 비웠습니다. Lightroom Classic과 darktable은 매 라운드를 빈 라이브러리로 시작했습니다. LightCraft는 웹판으로 Google Chrome 159.0.8154.113에서 실행되었으며, 파일 이름순으로 정렬된 Square Grid의 빈 라이브러리에서 시작했습니다. 사진 한 장에 +1.00 노출을 적용해 20장 전체에 붙여넣었습니다. 선명도 조정 없이 품질 90의 전체 크기 sRGB JPEG로 내보냈습니다. Lightroom Classic과 darktable에서는 포인터를 버튼 위에 올려두면 도구 설명이 나타나므로 도구 설명을 껐습니다. 모든 사진 20장이 화면에 보이도록 darktable에서는 평소처럼 다섯 장이 아닌 한 줄에 여덟 장을 선택했습니다. 앱마다 JPEG 품질 척도가 다르므로 품질 90 설정이 네 앱 모두에서 정확히 같은 설정은 아닙니다. Mac 중 하나라도 5% 더 빠르거나 느렸어도 모든 등급 문자는 그대로였을 것입니다. 다른 앱이 화면을 차지하면 타이머가 멈추도록 설정했지만, 무엇인가가 잠시 창을 가렸는지는 기록하지 않았습니다. Lightroom Classic의 가져오기 설정은 실제로 확인했으며, 매 라운드마다 다시 확인하지는 않았습니다."
     },
     "cmp:lightroom:trial.urn": {
       "h": "9d9ca3d9a36d",
@@ -905,8 +905,8 @@
       "t": "darktable은 C를, Lightroom Classic과 RawTherapee, LightCraft는 D를 받았습니다. 이 결과는 같은 Adobe 요금제에 포함된 데스크톱 앱 Lightroom Classic을 다룹니다."
     },
     "cmp:lightroom:trial.gn[LightCraft]": {
-      "h": "00ac088f0319",
-      "t": "LightCraft의 등급은 대용량 RAW 내보내기 중단 문제를 수정한 패치 빌드를 기준으로 합니다. Get은 아직 중단 상태입니다."
+      "h": "1f37ff26f5aa",
+      "t": "LightCraft의 속도 등급은 대용량 RAW 내보내기 수정이 적용된 Agent-Native 웹 버전을 기준으로 합니다."
     },
     "cmp:lightroom:qa[0][0]": {
       "h": "a6a781d50690",
@@ -949,8 +949,8 @@
       "t": "LightCraft를 고객 작업에 사용할 수 있나요?"
     },
     "cmp:lightroom:qa[3][1]": {
-      "h": "272fc8a14f9e",
-      "t": "**라이선스는 허용하지만, 제작자는 여전히 알파 소프트웨어라고 부릅니다.** 큰 RAW 내보내기는 웹 앱을 종료시켰고, 라이브러리의 클라우드 사본은 보관하지 않습니다."
+      "h": "0747921071ab",
+      "t": "**라이선스는 허용하지만, 제작자는 여전히 알파 소프트웨어라고 부릅니다.** 백업을 보관하세요. LightCraft는 클라우드에 보관함 사본을 저장하지 않습니다."
     },
     "cmp:lightroom:qa[3][2]": {
       "h": "13fc5ad5f9fd",
@@ -1009,8 +1009,8 @@
       "t": "darktable은 RAW 사진 20장을 가장 빠르게 밝게 만들었지만, 내보내는 데는 Lightroom Classic보다 약 두 배 오래 걸렸습니다."
     },
     "cmp:lightroom:trial.dn[LightCraft]": {
-      "h": "a2b8cdc6f632",
-      "t": "저희 중단 수정을 적용해도 Chrome에서 전체 크기 JPEG 20장을 내보내는 데 약 6분 반이 걸렸습니다."
+      "h": "9dc83f75eebf",
+      "t": "20 JPEG · Chrome 159 · ≈ 6 min 30 s"
     },
     "orig:lightroom:ch[1].fit": {
       "h": "e6437b3ed5f9",

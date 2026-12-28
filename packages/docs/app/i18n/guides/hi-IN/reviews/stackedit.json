@@ -491,10 +491,6 @@
     "rev:stackedit:story:math-in-stackedit.clip.alt": {
       "h": "bd0e52efa895",
       "t": "StackEdit का स्प्लिट एडिटर जहाँ Markdown पैन में v = lambda f के साथ डिस्प्ले-मैथ ब्लॉक टाइप करने से लाइव पूर्वावलोकन में KaTeX समीकरण रेंडर होता है, फिर ब्लॉक हटाने से बीज नोट वापस आ जाता है"
-    },
-    "rev:stackedit:quickTake": {
-      "h": "22cd3e633b13",
-      "t": "छोटे Markdown ड्राफ़्ट के लिए **StackEdit** चुनें। आपकी फ़ाइल के साथ रखी तस्वीरें आयात पर पीछे रह जाती हैं।"
     }
   }
 }

@@ -13,8 +13,8 @@
       "t": "تمت المراجعة في ديسمبر 2026 · معالجات Apple silicon، نظام macOS 26 أو أحدث"
     },
     "rev:compositor:v.intro": {
-      "h": "5afb05a95703",
-      "t": "قد يتحول عنوان ما زال يمكنك تحريره في **Compositor** إلى بكسلات عندما ترسل الملصق إلى Photoshop."
+      "h": "b5ee04383d2a",
+      "t": "يُعد **Compositor** خيارًا مناسبًا لتعديلات الصور السريعة على أجهزة Mac المزودة بمعالجات Apple silicon. التزم بـ Photoshop إذا كان العميل بحاجة إلى تعديل النص في ملف PSD الخاص بك."
     },
     "rev:compositor:v.good[0]": {
       "h": "62e667f35c5d",
@@ -51,18 +51,6 @@
     "rev:compositor:win.alt": {
       "h": "1c11885b5099",
       "t": "صورة بحيرة في جبال الألب مفتوحة في Compositor مع ظهور شريط الأدوات ولوحة Layers"
-    },
-    "rev:compositor:slides[0].alt": {
-      "h": "19bc19607a9e",
-      "t": "ملصق سفر عن الريفييرا مستورد في Compositor مع خمس طبقات منفصلة"
-    },
-    "rev:compositor:slides[0].caption": {
-      "h": "28c782d58d63",
-      "t": "تظل الطبقات الخمس منفصلة."
-    },
-    "rev:compositor:slides[1].alt": {
-      "h": "ec5903d2b3a0",
-      "t": "Compositor مع نقل الشمس إلى اليسار خلف ساحل الريفييرا"
     },
     "rev:compositor:headline": {
       "h": "da1344f7ba93",
@@ -696,9 +684,9 @@
       "h": "131851b927e3",
       "t": "Compositor 1.9.5 على Mac مع ملصق طبقي اصطناعي من تدرج بحر ورمل وقرص شمس وطبقات نص عنوان WORKSHOP حيث يؤدي النقر المزدوج على العنوان وكتابة ATELIER إلى تحرير كلمة اللوحة بينما يبقى اسم الطبقة WORKSHOP، ثم يعيد التراجع WORKSHOP"
     },
-    "rev:compositor:quickTake": {
-      "h": "99034c589d6d",
-      "t": "اختر **Compositor** لرسومك الخاصة على Apple silicon. أبقِ Photoshop للعملاء الذين يتوقعون ملفات PSD قابلة للتحرير."
+    "rev:compositor:slides[0].alt": {
+      "h": "f525db79a677",
+      "t": "يفتح ملصق Riviera في Compositor بخمس طبقات منفصلة."
     }
   }
 }

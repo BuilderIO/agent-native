@@ -579,10 +579,6 @@
     "rev:librecad:story:zoom-to-detail.clip.alt": {
       "h": "308c89b95d4c",
       "t": "एक बनावटी स्टूडियो का LibreCAD फ्लोर प्लान। Window Zoom रसोई द्वीप के चारों ओर बॉक्स बनाता है, उसका 2410 आयाम दिखाता है, फिर Auto Zoom पूरे प्लान पर लौटता है।"
-    },
-    "rev:librecad:quickTake": {
-      "h": "b2b5c59e8081",
-      "t": "स्केल पर बनी एक शीट के लिए **LibreCAD** का उपयोग करें। अगर क्लाइंट को DWG वापस चाहिए तो AutoCAD रखें।"
     }
   }
 }

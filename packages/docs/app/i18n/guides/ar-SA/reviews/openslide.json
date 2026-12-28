@@ -53,8 +53,8 @@
       "t": "ينشئ Open Slide عروضًا جديدة عريضة الشاشة يدويًا في Agent-Native أو باستخدام Claude Code وCodex في الطرفية، من دون استيراد ملفات PowerPoint (.pptx) موجودة."
     },
     "rev:openslide:v.intro": {
-      "h": "6efc2ba4fa98",
-      "t": "قد يكون عرض صُنع في **Open Slide** جاهزاً للعرض لكن تحديثه في PowerPoint صعب، وخاصة الرسوم البيانية."
+      "h": "c76623f801e5",
+      "t": "يتيح لك **Open Slide** إنشاء عرض تقديمي جديد يدويًا أو باستخدام وكيل برمجي. لا يمكنه فتح عرض PowerPoint تقديمي حالي."
     },
     "rev:openslide:v.good[0]": {
       "h": "776978049b7c",
@@ -443,10 +443,6 @@
     "rev:openslide:perf": {
       "h": "0b40a68f8af0",
       "t": "**أنشأ PowerPoint ملف PDF لعرض تقديمي طويل جدًا في أقصر وقت**، متقدمًا على Open Slide، بينما تأخرت نسخة الويب من DeckCraft كثيرًا. حفظ DeckCraft ملف PowerPoint أسرع قليلًا من PowerPoint، وفتح PowerPoint العرض أولًا. وقد أصبح تصدير PDF في DeckCraft أسرع منذ ذلك الحين."
-    },
-    "rev:openslide:quickTake": {
-      "h": "24e4e6711523",
-      "t": "ابنِ عرضاً يدوياً في **Open Slide** أو اطلب من وكيل ترميز صياغته من الطرفية."
     },
     "rev:openslide:qa[6][0]": {
       "h": "10661b8e3939",

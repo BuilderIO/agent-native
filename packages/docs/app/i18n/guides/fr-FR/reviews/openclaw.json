@@ -57,8 +57,8 @@
       "t": "OpenClaw exécute un assistant IA sur un ordinateur que vous gérez. L’édition choisie détermine s’il peut travailler selon un horaire."
     },
     "rev:openclaw:v.intro": {
-      "h": "d1f94eb4f88d",
-      "t": "Les rapports de nuit exigent un ordinateur qui reste éveillé. L’édition Agent-Native d’**OpenClaw** désactive complètement la planification."
+      "h": "2a4396fa450c",
+      "t": "**OpenClaw** vous permet d’exécuter un assistant IA sur votre propre ordinateur et de modifier sa mémoire dans des fichiers ordinaires. Pour les tâches planifiées, procurez-vous OpenClaw auprès de son créateur."
     },
     "rev:openclaw:v.good[0]": {
       "h": "0b5ad8bb01c5",
@@ -213,8 +213,8 @@
       "t": "Automatisation OpenClaw pour les actualités hebdomadaires sur les télescopes, programmée le lundi matin vers un chat et sans activité pour le moment"
     },
     "rev:openclaw:story:schedules.b[2].t[0]": {
-      "h": "2badb642bff2",
-      "t": "Une personne utilise OpenClaw pour connaître le prix de l’argent chaque matin."
+      "h": "e38792ed824f",
+      "t": "Une personne utilise OpenClaw pour connaître le prix de l'argent chaque matin. Nous n'avons pas exécuté nous-mêmes de tâche planifiée pendant une semaine entière."
     },
     "rev:openclaw:story:schedules.b[3].t[0]": {
       "h": "bc3317f81b22",
@@ -687,10 +687,6 @@
     "rev:openclaw:story:browser-and-models.b[3].img[0].detail": {
       "h": "f873c1e1b69c",
       "t": "Paramètres des modèles"
-    },
-    "rev:openclaw:quickTake": {
-      "h": "01473202b838",
-      "t": "Choisissez **OpenClaw** si vous voulez lire et modifier ce que votre assistant retient dans des fichiers ordinaires."
     }
   }
 }

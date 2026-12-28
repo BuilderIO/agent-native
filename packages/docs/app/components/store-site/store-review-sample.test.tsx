@@ -208,6 +208,8 @@ it.each(charts)("labels the full sample size for %s", (id) => {
 
 // These reviews describe more than one outcome or give the counts in words.
 const detailed = [
+  // oracle-change: The public release now exports all seven photos at full size.
+  { id: "lightcraft", counts: [7, 0], evidence: ["7/7", "9504 × 6336"] },
   { id: "notecraft", counts: [3, 2], evidence: ["two of five notebooks"] },
   {
     id: "materialcraft",
@@ -240,8 +242,7 @@ const simple = charts.filter(
 it.each(simple)("matches the reported fraction for %s", (id) => {
   const { bars } = chartOf(id);
   const total = bars.reduce((sum, bar) => sum + bar.value, 0);
-  // LightCraft reports crashes, the second outcome.
-  const outcome = bars.at(id === "lightcraft" ? 1 : 0);
+  const outcome = bars.at(0);
   if (!outcome) throw new Error("Missing chart outcome: " + id);
   expect(fileResults(id)).toContain(outcome.value + " of " + total);
 });

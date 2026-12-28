@@ -93,12 +93,12 @@
       "t": "**标签页组的用途有限。**您可以为标签页组命名，并将它们放在顶部或侧边。如果您想为每个项目单独划分空间，可以看看 Zen。"
     },
     "rev:brave:slides[0].alt": {
-      "h": "77c9ffa1c576",
-      "t": "Brave 中一页虚构的 Harbor 野餐笔记。页面向下滚动，掠过彩色卡片后停顿片刻，再滚回顶部。"
+      "h": "59a2339737d2",
+      "t": "在 Brave 中浏览 Lofoten，然后一键在分屏视图中并排查看两个地点。"
     },
     "rev:brave:slides[0].clip.alt": {
-      "h": "77c9ffa1c576",
-      "t": "Brave 中一页虚构的 Harbor 野餐笔记。页面向下滚动，掠过彩色卡片后停顿片刻，再滚回顶部。"
+      "h": "59a2339737d2",
+      "t": "在 Brave 中浏览 Lofoten，然后一键在分屏视图中并排查看两个地点。"
     },
     "rev:brave:perf": {
       "h": "80b89a621d60",
@@ -595,10 +595,6 @@
     "rev:brave:story:can-i-bring-everything-from-chrome.b[3].img[0].detail": {
       "h": "64759ebf5596",
       "t": "导入选项"
-    },
-    "rev:brave:quickTake": {
-      "h": "5553f135ff1f",
-      "t": "想用浏览器内置的广告拦截功能，可以选 **Brave**。如果依赖 Google 账号同步设备，就继续用 Chrome。"
     }
   }
 }

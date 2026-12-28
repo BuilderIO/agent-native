@@ -53,8 +53,8 @@
       "t": "O Agent-Native Calendar adiciona planejamento em várias contas, busca de horários disponíveis e links de reserva sobre o Google Calendar. Veja o que ele adiciona e onde o Google Calendar vence."
     },
     "rev:calendar:v.intro": {
-      "h": "9b97c60ed3f6",
-      "t": "Agendando entre fusos horários? **Agent-Native Calendar** mostra os relógios das duas cidades lado a lado e mantém eventos no Google Calendar."
+      "h": "c8b7ff402761",
+      "t": "O **Agent-Native Calendar** ajuda você a encontrar um horário entre várias agendas do Google no seu computador. Mantenha o Google Calendar no seu celular para receber alertas."
     },
     "rev:calendar:v.good[0]": {
       "h": "6c04f3692d0e",
@@ -499,10 +499,6 @@
     "rev:calendar:story:week-planning.b[3].img[0].alt": {
       "h": "25c1d8a13c42",
       "t": "Uma semana sintética no Agent-Native Calendar mostrando a barra lateral com Scheduling, Meet with e My calendars, Find a new time no painel do evento, e o mod opcional Conflict Preview sugerindo 1 PM e 2 PM para uma reunião sobreposta"
-    },
-    "rev:calendar:quickTake": {
-      "h": "a220dc4c2619",
-      "t": "Use **Agent-Native Calendar** para planejar na sua mesa. Mantenha o Google Calendar para alertas no telefone e importação de eventos recorrentes."
     }
   }
 }

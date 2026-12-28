@@ -1,6 +1,13 @@
 import { useOptionalLocale, useT } from "@agent-native/core/client/i18n";
 import { IconChevronDown } from "@tabler/icons-react";
-import { useEffect, useId, useRef, useState, type ReactNode } from "react";
+import {
+  useCallback,
+  useEffect,
+  useId,
+  useRef,
+  useState,
+  type ReactNode,
+} from "react";
 import { Link } from "react-router";
 
 import { sitePathForLocale } from "../docs-locale";
@@ -148,22 +155,21 @@ function AppsMenu({
   const list = useRef<HTMLDivElement>(null);
   const [open, setOpen] = useState(false);
   const app = reading ? apps.findIndex(({ href }) => href === current) : -1;
+  const place = useCallback(() => {
+    const from = button.current?.getBoundingClientRect();
+    if (!from || !list.current) return;
+    list.current.style.top = from.bottom + 13 + "px";
+    list.current.style.left = Math.max(16, from.left - 20) + "px";
+  }, []);
   useEffect(() => {
     if (!open) return;
-    const place = () => {
-      const from = button.current?.getBoundingClientRect();
-      if (!from || !list.current) return;
-      list.current.style.top = from.bottom + 13 + "px";
-      list.current.style.left = Math.max(16, from.left - 20) + "px";
-    };
-    place();
     addEventListener("scroll", place, true);
     addEventListener("resize", place);
     return () => {
       removeEventListener("scroll", place, true);
       removeEventListener("resize", place);
     };
-  }, [open]);
+  }, [open, place]);
   return (
     <div className="hidden xl:block">
       <button
@@ -188,6 +194,9 @@ function AppsMenu({
         ref={list}
         id={id}
         popover="auto"
+        onBeforeToggle={({ newState }) => {
+          if (newState === "open") place();
+        }}
         onToggle={({ newState }) => setOpen(newState === "open")}
         className="inset-auto m-0 max-h-[calc(100vh-8rem)] w-72 overflow-y-auto rounded-lg border border-border bg-popover p-1.5 text-sm text-popover-foreground shadow-xl"
       >

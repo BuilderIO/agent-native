@@ -85,8 +85,8 @@
       "t": "**Importe können Tabellen und Ansichten verlieren.** Viele DBML-Dateien ließen sich nicht öffnen, und die Tabellen einer PostgreSQL-Datei kamen ohne die Ansicht durch."
     },
     "rev:drawdb:v.bad[4]": {
-      "h": "7e96ace9e7a4",
-      "t": "**Große Importe können die Seite einfrieren.** Die öffentliche App reagierte nicht mehr, nachdem das Diagramm erschienen war, und erholte sich dann; wir haben diese Pause in der Version, die Sie hier installieren, nicht geprüft."
+      "h": "1fbd5830fb8e",
+      "t": "**Geben Sie großen Importen einen Moment Zeit.** Die öffentliche Web-App pausierte, nachdem das Diagramm erschienen war, und erholte sich dann."
     },
     "rev:drawdb:win.alt": {
       "h": "bbf4d8ea78ff",
@@ -595,10 +595,6 @@
     "rev:drawdb:story:type-or-click.clip.alt": {
       "h": "8c9fdff7cb34",
       "t": "Der drawDB-Editor mit authors- und books-DBML neben einem Zwei-Tabellen-Diagramm, bei dem das Tippen eines loans-Tabellenblocks die loans-Karte und ihren Fremdschlüssel zu books live hinzufügt und Undo dann das Zwei-Tabellen-Diagramm wiederherstellt"
-    },
-    "rev:drawdb:quickTake": {
-      "h": "fb92353ba208",
-      "t": "Skizzieren Sie in **drawDB** ohne Konto. Laden Sie eine Projektkopie herunter, bevor Sie den Browser wechseln."
     }
   }
 }

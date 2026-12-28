@@ -57,8 +57,8 @@
       "t": "O Compositor é ideal para quem tem um Mac mais recente, quer um editor de fotos simples e costuma compartilhar imagens prontas. Continue com o Photoshop se você troca arquivos PSD com camadas."
     },
     "rev:compositor:v.intro": {
-      "h": "5afb05a95703",
-      "t": "Um título ainda editável no **Compositor** pode virar pixels quando você envia o cartaz ao Photoshop."
+      "h": "b5ee04383d2a",
+      "t": "O **Compositor** é uma boa opção para edições rápidas de fotos em um Mac com Apple Silicon. Continue com o Photoshop se um cliente precisar editar o texto no seu PSD."
     },
     "rev:compositor:v.good[0]": {
       "h": "62e667f35c5d",
@@ -87,18 +87,6 @@
     "rev:compositor:win.alt": {
       "h": "1c11885b5099",
       "t": "Foto de um lago alpino aberta no Compositor, com a barra de ferramentas e o painel Layers visíveis"
-    },
-    "rev:compositor:slides[0].alt": {
-      "h": "19bc19607a9e",
-      "t": "Cartaz de viagem da Riviera importado para o Compositor com cinco camadas separadas"
-    },
-    "rev:compositor:slides[0].caption": {
-      "h": "28c782d58d63",
-      "t": "As cinco camadas continuam separadas."
-    },
-    "rev:compositor:slides[1].alt": {
-      "h": "ec5903d2b3a0",
-      "t": "Compositor com o sol movido para a esquerda, atrás do litoral da Riviera"
     },
     "rev:compositor:perf": {
       "h": "83e45d2b5490",
@@ -696,9 +684,9 @@
       "h": "131851b927e3",
       "t": "O Compositor 1.9.5 para Mac com um pôster sintético em camadas de gradiente de mar e areia, disco solar e camadas de texto de título WORKSHOP onde dar dois cliques no título e digitar ATELIER edita a palavra na tela enquanto o nome da camada permanece WORKSHOP, e desfazer restaura WORKSHOP"
     },
-    "rev:compositor:quickTake": {
-      "h": "99034c589d6d",
-      "t": "Escolha **Compositor** para seus gráficos em Apple silicon. Mantenha o Photoshop para clientes que esperam PSDs editáveis."
+    "rev:compositor:slides[0].alt": {
+      "h": "f525db79a677",
+      "t": "O pôster da Riviera abre no Compositor com cinco camadas separadas."
     }
   }
 }

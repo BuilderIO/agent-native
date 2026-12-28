@@ -53,8 +53,8 @@
       "t": "WordCraft ist ein kostenloses Textverarbeitungsprogramm mit den Registerkarten, Formatvorlagen und Korrekturwerkzeugen von Word. Es eignet sich für Dokumente, die Sie selbst schreiben und bearbeiten. Word-Makros laufen darin nicht, und Sie können nicht gleichzeitig mit anderen daran arbeiten."
     },
     "rev:wordcraft:v.intro": {
-      "h": "42b0f63af8e7",
-      "t": "Prüfe Seitenumbrüche, bevor du einen Bericht sendest. Lange Tabellen können die mit dem Befehlszeilentool von **WordCraft** erstellten PDFs um Seiten verlängern."
+      "h": "4d347f9ee239",
+      "t": "**WordCraft** bietet Solo-Autoren vertraute Word-Tools kostenlos. Behalte Word für Makros oder das gemeinsame Bearbeiten eines Dokuments mit Teammitgliedern in Echtzeit."
     },
     "rev:wordcraft:v.good[0]": {
       "h": "ce9bb7a76d4a",
@@ -716,10 +716,6 @@
       "h": "40d9ecb51e45",
       "t": "WordCraft Web 0.21.0 mit einem fiktiven Winter-Light-Archive-Bericht, bei dem References und Table of Contents eine Automatic-Table-1-Inhaltsliste aus den Überschriften oben im Dokument aufbaut und Undo sie dann zur Ausgangsansicht entfernt"
     },
-    "rev:wordcraft:quickTake": {
-      "h": "016a3d1f4058",
-      "t": "Nutze **WordCraft** für Entwürfe allein. Speichere vor dem Neuladen der Web-Edition, weil es keinen Versionsverlauf zum Zurückgreifen gibt."
-    },
     "rev:wordcraft:v.bad[3]": {
       "h": "234b618dbc1b",
       "t": "**Seitenzahlen können von Word abweichen.** Lange Tabellen dehnten ein Budget um mehrere Seiten."
@@ -747,6 +743,10 @@
     "rev:wordcraft:story:pictures-and-tables.credit[5]": {
       "h": "cdb4ee2aea69",
       "t": "."
+    },
+    "rev:wordcraft:v.bad[4]": {
+      "h": "14c3e6848c73",
+      "t": "**Prüfen Sie eine Tabelle, nachdem Sie sie in eine andere App eingefügt haben.** Eine der drei Tabellen, die wir aus WordCraft ausgeschnitten haben, kam als reiner Text an. In NoteCraft übernahmen Tabellen auch die Zeilen um sie herum als zusätzliche Zeilen."
     }
   }
 }

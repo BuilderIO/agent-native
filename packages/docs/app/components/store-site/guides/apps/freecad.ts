@@ -8,8 +8,6 @@ export const freecad: AppGuide = {
   id: "freecad",
   name: "FreeCAD",
   path: "/apps/reviews/freecad/",
-  quickTake:
-    "Choose **FreeCAD** for parts you make in several sizes. A spreadsheet can set the thickness for each version.",
   title: "FreeCAD review: Can it replace SOLIDWORKS?",
   description:
     "FreeCAD is a free, open-source CAD app for new parts, assemblies and milling jobs. Opening a customer’s SOLIDWORKS part is the harder side, so ask for STEP first.",

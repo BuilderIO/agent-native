@@ -483,10 +483,6 @@
     "rev:vectorcraft:story:print-and-type.b[3].img[0].detail": {
       "h": "a40174995a7d",
       "t": "Cyan 플레이트 상세"
-    },
-    "rev:vectorcraft:quickTake": {
-      "h": "31dd84c21b12",
-      "t": "SVG를 새로 그릴 때는 **VectorCraft**를 써 보세요. 고객이 효과를 수정해야 한다면 Illustrator 파일을 보관하세요."
     }
   }
 }

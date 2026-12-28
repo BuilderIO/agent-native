@@ -588,10 +588,6 @@
       "h": "3c7e65e4541c",
       "t": "**Excalidraw fue el más rápido en general en nuestras tres tareas de diagramas de flujo.** Graphviz Online abrió el gráfico en el menor tiempo, pero fue mucho más lento que las otras dos opciones para cambiar una etiqueta o reemplazar el gráfico. OmniGraffle fue el más lento en abrirlo."
     },
-    "rev:graphviz:quickTake": {
-      "h": "44f46f902761",
-      "t": "Elige **Graphviz Online** cuando tu diagrama empieza como una lista de conexiones. Mantén los diagramas sensibles fuera de los enlaces compartidos."
-    },
     "rev:graphviz:v.bad[4]": {
       "h": "7e39f6df81ed",
       "t": "**Los mapas muy grandes pueden fallar en el navegador.** Una persona informó en 2022 de que un diagrama grande falló en el editor web."

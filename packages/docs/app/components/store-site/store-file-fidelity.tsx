@@ -11,6 +11,7 @@ import type { Credit, FileCell, Inline } from "./guides/types";
 import { works } from "./guides/works";
 import { DataDate } from "./store-data-date";
 import { EditorLabel } from "./store-editor-label";
+import { EditorialColumn } from "./store-editorial-column";
 import { Highlights } from "./store-highlights";
 import { evidenceUrl } from "./store-photo-report-data";
 import { CreditLine, creditText } from "./store-picture-credit";
@@ -259,9 +260,9 @@ export const templateMethod =
 function PixelBenchmark() {
   const { psdText } = usePsdCopy();
   return (
-    <figure id="psd-benchmark" className="mx-0 my-6 max-w-3xl scroll-mt-36">
+    <figure id="psd-benchmark" className="m-0 min-w-0 scroll-mt-36">
       <figcaption className="mb-4 font-medium">
-        {psdText("breakdown") ?? article.breakdown}
+        {psdText("breakdown", { total: psdGrade.total }) ?? article.breakdown}
       </figcaption>
       <div className="grid gap-3">
         {[
@@ -282,7 +283,7 @@ function PixelBenchmark() {
           },
         ].map(({ label, count, color }) => (
           <div
-            className="grid grid-cols-[9rem_1fr_2ch] items-center gap-3 text-sm"
+            className="grid grid-cols-[minmax(0,9rem)_minmax(3rem,1fr)_2ch] items-center gap-3 text-sm"
             key={label}
           >
             <span>{label}</span>
@@ -299,9 +300,6 @@ function PixelBenchmark() {
           </div>
         ))}
       </div>
-      <p className="mt-4 mb-0 text-sm leading-relaxed text-[var(--b-text-secondary)]">
-        {psdText("uncounted") ?? article.uncounted}
-      </p>
     </figure>
   );
 }
@@ -453,7 +451,12 @@ export function PsdFidelity({
   switching,
   score,
 }: {
-  solo?: { heading: string; body: string };
+  solo?: {
+    heading: string;
+    body: string;
+    warning?: string;
+    sampleDetails?: string;
+  };
   switching?: Switching | undefined;
   score?: number | null | undefined;
 } = {}) {
@@ -500,72 +503,87 @@ export function PsdFidelity({
           />
         </div>
       )}
-      <Heading
-        className={
-          "m-0 font-medium tracking-tight " +
-          (switching ? "text-xl" : "text-2xl")
-        }
-      >
-        {solo?.heading ?? psdText("psdHeading") ?? article.psdHeading}
-      </Heading>
-      {!solo && !switching && (
-        <p className="mt-3 mb-0 leading-relaxed text-[var(--b-text-secondary)] lg:max-w-[75%]">
-          {localizedMethod}
-        </p>
-      )}
-      <p className="mt-3 mb-0 leading-relaxed text-[var(--b-text-secondary)] lg:max-w-[75%]">
-        {solo ? (
-          <Highlights text={solo.body} />
-        ) : (
-          (psdText("comparison") ?? article.comparison)
-        )}
-      </p>
-      <p className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
-        <span>
-          {solo
-            ? (psdText("soloGrade", { total: psdGrade.total }) ??
-              article.soloGrade)
-            : (psdText("gradeLabel", { total: psdGrade.total }) ??
-              article.gradeLabel)}
-        </span>
-      </p>
-      <PixelBenchmark />
-      {!solo && (
-        <p className="max-w-[72ch] leading-relaxed text-[var(--b-text-secondary)]">
-          {psdText("compositor") ?? article.compositor}
-        </p>
-      )}
-      <p className="mb-3 mt-6 max-w-[74ch] text-sm text-[var(--b-text-secondary)]">
-        {psdText("exampleScope") ?? article.exampleScope}
-      </p>
-      <FileGallery files={examples} />
-      <p
-        id="psd-handoff"
-        className="mt-5 max-w-[72ch] scroll-mt-36 leading-relaxed text-[var(--b-text-secondary)]"
-      >
-        {solo
-          ? (psdText("soloHandoff") ?? article.soloHandoff)
-          : (psdText("existing") ?? article.existing)}
-      </p>
-      <div className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm underline underline-offset-4">
-        <a
-          href={evidenceUrl.replace(
-            "/README.md",
-            "/psd-import/mac-apps/README.md",
+      <div className="grid min-w-0 gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-x-12">
+        <EditorialColumn contentClass="grid min-w-0 content-start gap-3.5">
+          <Heading
+            className={
+              "m-0 font-medium tracking-tight " +
+              (switching ? "text-xl" : "text-2xl")
+            }
+          >
+            {solo?.heading ?? psdText("psdHeading") ?? article.psdHeading}
+          </Heading>
+          {(solo?.body ?? psdText("comparison") ?? article.comparison)
+            .split("\n\n")
+            .map((paragraph) => (
+              <p
+                key={paragraph}
+                className="m-0 max-w-[68ch] leading-relaxed text-[var(--b-text-secondary)]"
+              >
+                <Highlights text={paragraph} />
+              </p>
+            ))}
+          {solo?.warning && (
+            <p className="m-0 leading-relaxed">{solo.warning}</p>
           )}
-        >
-          {psdText("handoff") ?? article.handoff}
-        </a>
+        </EditorialColumn>
+        <EditorialColumn>
+          <PixelBenchmark />
+        </EditorialColumn>
       </div>
       <FileDetails summary={summaryText}>
+        <p className="my-4 lg:max-w-[75%]">
+          {psdText("exclusions") ?? article.exclusions}
+        </p>
+        {!solo && !switching && (
+          <p className="my-4 lg:max-w-[75%]">{localizedMethod}</p>
+        )}
+        {solo?.sampleDetails?.split("\n\n").map((part) => (
+          <p key={part} className="my-4 lg:max-w-[75%]">
+            <Highlights text={part} />
+          </p>
+        ))}
+        <p className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
+          <span>
+            {solo
+              ? (psdText("soloGrade", { total: psdGrade.total }) ??
+                article.soloGrade)
+              : (psdText("gradeLabel", { total: psdGrade.total }) ??
+                article.gradeLabel)}
+          </span>
+        </p>
+        {!solo && (
+          <p className="max-w-[72ch] leading-relaxed text-[var(--b-text-secondary)]">
+            {psdText("compositor") ?? article.compositor}
+          </p>
+        )}
+        <p className="mb-3 mt-6 max-w-[74ch] text-sm text-[var(--b-text-secondary)]">
+          {psdText("exampleScope") ?? article.exampleScope}
+        </p>
+        <FileGallery files={examples} />
+        <p
+          id="psd-handoff"
+          className="mt-5 max-w-[72ch] scroll-mt-36 leading-relaxed text-[var(--b-text-secondary)]"
+        >
+          {solo
+            ? (psdText("soloHandoff") ?? article.soloHandoff)
+            : (psdText("existing") ?? article.existing)}
+        </p>
+        <div className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm underline underline-offset-4">
+          <a
+            href={evidenceUrl.replace(
+              "/README.md",
+              "/psd-import/mac-apps/README.md",
+            )}
+          >
+            {psdText("handoff") ?? article.handoff}
+          </a>
+        </div>
         <p className="my-4 lg:max-w-[75%]">
           {psdText("sampleScope") ?? article.sampleScope}
         </p>
         <p className="my-4 lg:max-w-[75%]">
           {psdText("psdMethod") ?? article.psdMethod}
-        </p>
-        <p className="my-4 lg:max-w-[75%]">
-          {psdText("exclusions") ?? article.exclusions}
         </p>
         <p className="my-4 lg:max-w-[75%]">
           {psdText("photoshopMisses") ?? article.photoshopMisses}
@@ -683,9 +701,7 @@ const article = {
   handoff: "How the two Mac apps compare",
   existing:
     "All 26 files saved in PhotoCraft reopened in Photoshop. The only edit was an empty layer. Patterns and Hue/Saturation adjustments could still shift colors.",
-  breakdown: "How closely did PhotoCraft match Photoshop?",
-  // i18n-ignore: English editorial edition only.
-  uncounted: "These results don’t cover 32-bit images or artboards.",
+  breakdown: `Color differences across ${psdGrade.total} PSDs`,
   identical: "Identical",
   accepted: "Small differences",
   outside: "Larger differences",
@@ -706,7 +722,7 @@ const article = {
   sampleScope:
     "Each of the 26 open-source samples isolates one feature, so these results don’t tell us how large projects open. Our only edit in PhotoCraft 0.24.6 or Compositor 2.1.1 for Mac was an empty layer, so we didn’t test changes to masks, text or filters.",
   exclusions:
-    "Three 32-bit files needed a different color comparison, and one artboard exported at different sizes. We excluded those four.",
+    "On Mac, we compared colors in 22 of the 26 PSDs. Three 32-bit files needed a different color comparison, and one artboard exported at different sizes.",
   photoshopMisses:
     "In PhotoCraft, about one pixel in ten exceeded the limit on patterns and Hue/Saturation. The other three misses involved masks, clipping and blending.",
   omegaResult:

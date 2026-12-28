@@ -511,10 +511,6 @@
     "rev:posthog:story:funnels.clip.alt": {
       "h": "64de09c79a2a",
       "t": "Linux 版 PostHog 显示一个虚构的注册漏斗。在 403 位首页访客中，有 42 位到达注册页，21 位完成注册。图表显示有 361 位访客在第一步流失。选中该步骤会打开访客列表。"
-    },
-    "rev:posthog:quickTake": {
-      "h": "bb34ffd974f2",
-      "t": "按与已知用户关联的事件占比估算 **PostHog** Cloud 费用。匿名事件更便宜。"
     }
   }
 }

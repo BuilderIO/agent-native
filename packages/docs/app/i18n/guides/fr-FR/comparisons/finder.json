@@ -369,8 +369,8 @@
       "t": "Les trois outils permettent de copier, déplacer et renommer des fichiers au quotidien. **RustyFiles et muCommander affichent deux dossiers côte à côte et ouvrent les archives ZIP sans les extraire**, tandis que Finder reste le mieux intégré à iCloud, AirDrop et au reste de votre Mac."
     },
     "cmp:finder:takeaway": {
-      "h": "a48aeda53ecd",
-      "t": "**Restez avec Finder** s’il fait ce dont vous avez besoin, si vous vivez dans iCloud ou si votre Mac exécute une version antérieure à macOS 26.\n\n**Ajoutez RustyFiles à côté de Finder** si vous triez des photos, livrez des projets ou travaillez souvent entre deux dossiers. Son application Mac est encore en version bêta, et ses ZIP peuvent perdre des fichiers liés et les attributs exécutables.\n\n**Ajoutez muCommander** si vous déplacez des fichiers entre dossiers toute la journée, comparez des dossiers ou vous connectez à des serveurs. Il n’est pas dans Apps & Mods.\n\nRegardez ForkLift si vous voulez deux panneaux dans une application Mac établie depuis plus longtemps et si payer ne vous dérange pas. Il n’est pas dans Apps & Mods et nous ne l’avons pas noté."
+      "h": "c9a7f7079c2c",
+      "t": "**Restez avec Finder** s'il fait ce dont vous avez besoin, si vous vivez dans iCloud ou si votre Mac exécute une version antérieure à macOS 26.\n\n**Ajoutez RustyFiles à côté de Finder** si vous triez des photos, livrez des projets ou travaillez souvent entre deux dossiers. Son application Mac est encore en version bêta, et ses ZIP peuvent perdre des fichiers liés et les attributs exécutables.\n\n**Ajoutez muCommander** si vous déplacez des fichiers entre dossiers toute la journée, comparez des dossiers ou vous connectez à des serveurs. Il s'agit d'un téléchargement séparé.\n\nRegardez ForkLift si vous voulez deux panneaux dans une application Mac établie depuis plus longtemps et si payer ne vous dérange pas."
     },
     "cmp:finder:method": {
       "h": "b86997167ea2",
@@ -421,8 +421,8 @@
       "t": "RustyFiles : Il ouvre les Dossiers intelligents que vous créez dans Finder. muCommander : Nous n'avons trouvé aucune prise en charge de Dossier intelligent dans sa liste de fonctionnalités."
     },
     "cmp:finder:row:connect-to-a-server.note": {
-      "h": "641dbb1d1932",
-      "t": "Dans Finder, Connect to Server dans le menu Go prend l'adresse d'un serveur, sans connexion faite pour ce guide. Le oui de RustyFiles vient de sa documentation, aussi non testé ici. Les créateurs de muCommander disent qu'il se connecte à des serveurs FTP, SFTP, SMB et NFS."
+      "h": "9f597dc0fd29",
+      "t": "Dans Finder, choisissez Aller > Se connecter au serveur et saisissez l'adresse du serveur. RustyFiles mentionne les connexions serveur dans sa documentation. muCommander répertorie FTP, SFTP, SMB et NFS."
     },
     "cmp:finder:row:look-inside-a-zip-without-unpacking-it.note": {
       "h": "1485b30a1071",

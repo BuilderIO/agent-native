@@ -53,8 +53,8 @@
       "t": "WordCraft는 Word의 탭, 스타일, 검토 도구를 갖춘 무료 워드 프로세서로, 혼자 작성하고 편집하는 문서에 적합합니다. Word 매크로를 실행하거나 동료와 실시간으로 함께 편집할 수는 없습니다."
     },
     "rev:wordcraft:v.intro": {
-      "h": "42b0f63af8e7",
-      "t": "보고서를 보내기 전에 페이지 나누기를 확인하세요. 긴 표는 **WordCraft** 명령줄 도구로 만든 PDF에 페이지를 더할 수 있습니다."
+      "h": "4d347f9ee239",
+      "t": "**WordCraft**는 개인 작성자에게 익숙한 Word 도구를 무료로 제공합니다. 매크로를 사용하거나 팀원과 실시간으로 문서를 편집하려면 Word를 계속 사용하세요."
     },
     "rev:wordcraft:v.good[0]": {
       "h": "ce9bb7a76d4a",
@@ -716,10 +716,6 @@
       "h": "40d9ecb51e45",
       "t": "가상의 Winter Light Archive Report가 있는 WordCraft 웹 0.21.0에서 References와 Table of Contents가 문서 상단 제목들로 Automatic Table 1 목차를 만들고, 실행 취소하면 사라져 시작 화면으로 돌아갑니다"
     },
-    "rev:wordcraft:quickTake": {
-      "h": "016a3d1f4058",
-      "t": "혼자 쓰는 초안에는 **WordCraft**를 사용하세요. 웹 에디션을 다시 불러오기 전에 저장하세요. 되돌아갈 버전 기록이 없기 때문입니다."
-    },
     "rev:wordcraft:v.bad[3]": {
       "h": "234b618dbc1b",
       "t": "**페이지 번호는 Word와 다를 수 있습니다.** 긴 테이블이 예산서를 몇 페이지나 늘렸습니다."
@@ -747,6 +743,10 @@
     "rev:wordcraft:story:pictures-and-tables.credit[5]": {
       "h": "cdb4ee2aea69",
       "t": "."
+    },
+    "rev:wordcraft:v.bad[4]": {
+      "h": "14c3e6848c73",
+      "t": "**표를 다른 앱에 붙여넣은 후 확인하세요.** WordCraft에서 잘라낸 세 개의 표 중 하나는 일반 텍스트로 들어갔습니다. NoteCraft에서는 표 주변의 줄도 추가 행으로 포함되었습니다."
     }
   }
 }

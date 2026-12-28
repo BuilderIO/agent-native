@@ -499,10 +499,6 @@
     "rev:texturecraft:story:game-textures.clip.alt": {
       "h": "5ed29f06f67e",
       "t": "TextureCraft에서 Budget maps는 벽돌 꽃병과 받침대의 텍스처 맵에 필요한 메모리 양을 표시합니다. 밉 레벨 없이 압축 형식을 선택하면 총량이 29.33 MB에서 7 MB로 줄어듭니다. 그러면 창이 닫힙니다."
-    },
-    "rev:texturecraft:quickTake": {
-      "h": "1e9a4751ec88",
-      "t": "평면 텍스처에 그린 붓질을 모델에서 바로 확인하려면 **TextureCraft**에서 새로 시작하세요."
     }
   }
 }

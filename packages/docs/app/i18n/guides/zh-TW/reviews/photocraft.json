@@ -9,8 +9,8 @@
       "t": "2026 年 12 月審閱 · 早期 alpha"
     },
     "rev:photocraft:intro": {
-      "h": "8b5081f0210a",
-      "t": "**您能將 PSD 交還給客戶**，讓文字、去背圖和效果都準備好，方便進行下一次修改嗎？"
+      "h": "66d4558f4982",
+      "t": "PhotoCraft 讓你可以透過熟悉的工具與快捷鍵免費編輯分層的 Photoshop 檔案。目前它仍處於 Alpha 階段，因此請在複本上操作。"
     },
     "rev:photocraft:choice": {
       "h": "8b24839d118a",
@@ -61,8 +61,8 @@
       "t": "PhotoCraft 將 Photoshop 的版面、快捷鍵和 PSD 工作流程帶進免費的早期 alpha 編輯器，但沒有 Photoshop 外掛程式、Generative Fill 或乾淨俐落的一鍵去背功能。"
     },
     "rev:photocraft:v.intro": {
-      "h": "e0f24ef831bd",
-      "t": "標題從 **PhotoCraft** 返回時，在 Photoshop 中仍可編輯，卻可能偏離原位。"
+      "h": "4190e8de6d61",
+      "t": "**PhotoCraft** 適合個人相片編輯。如果你依賴 Photoshop 的外掛模組，或需要確保客戶的 PSD 呈現完全精確無誤，請保留 Photoshop。"
     },
     "rev:photocraft:v.good[0]": {
       "h": "8d4d66e248dc",
@@ -87,14 +87,6 @@
     "rev:photocraft:win.alt": {
       "h": "df83bf45bd30",
       "t": "PhotoCraft 中的 Bug Nebula，紅色調整圖層已隱藏"
-    },
-    "rev:photocraft:slides[0].alt": {
-      "h": "c9601c587c8c",
-      "t": "PhotoCraft 中的 Heceta Head 燈塔照片。色彩與色調的亮度滑桿從 0% 拖曳到 +69%，然後回到 0%。"
-    },
-    "rev:photocraft:slides[0].clip.alt": {
-      "h": "c9601c587c8c",
-      "t": "PhotoCraft 中的 Heceta Head 燈塔照片。色彩與色調的亮度滑桿從 0% 拖曳到 +69%，然後回到 0%。"
     },
     "rev:photocraft:pw[0].alt": {
       "h": "cb4479621696",
@@ -197,12 +189,12 @@
       "t": "色相和亮度片段展示的是此處提供的版本。"
     },
     "rev:photocraft:compat.heading": {
-      "h": "5142c9bd3efd",
-      "t": "舊 PSD 開啟後會看起來一樣嗎？"
+      "h": "4d391812085f",
+      "t": "我的 PSD 在 PhotoCraft 裡看起來會一樣嗎？"
     },
     "rev:photocraft:compat.body": {
-      "h": "faf8e7a3cd43",
-      "t": "**Text、Levels 和 Curves 在我們的小型 Mac 樣本中看起來正確。** 遮罩、圖案、Hue/Saturation，以及與混合模式並用的剪裁效果出現了差異。\n\n色彩比對不包括 32 位元檔案和畫板。\n\n**大型 PSD 可能會超出網頁應用程式的記憶體上限。** PhotoCraft 開啟了我們的 604 MB 檔案，但拒絕了 708 MB 檔案。它估算光像素就需要 2.84 GB 記憶體，超過了 2.15 GB 的上限。"
+      "h": "60f71ee7f492",
+      "t": "**編輯前請檢查紋理、陰影和亮部。** 有些細節在 PhotoCraft 裡看起來比較平，但我們用 Photoshop 重新開啟儲存的檔案後，就恢復了原貌。\n\n**如果要把檔案傳回去，也請檢查文字。** 標題可能仍可編輯，位置卻偏移了。"
     },
     "rev:photocraft:compat.evidence": {
       "h": "c7db2f782044",
@@ -744,9 +736,17 @@
       "h": "f8c755c8441d",
       "t": "PhotoCraft 網頁編輯器中，污點修復筆將合成天空照片開闊天空中的一小塊深色塵斑去除，復原後恢復帶塵斑的原圖"
     },
-    "rev:photocraft:quickTake": {
-      "h": "d70b745ea29f",
-      "t": "用熟悉的 Photoshop 快捷鍵嘗試 **PhotoCraft** 做個人專案。應用程式處於阿爾法階段時請經常儲存。"
+    "rev:photocraft:compat.warning": {
+      "h": "28e51189ed61",
+      "t": "網頁版可能無法開啟特別大的 PSD 檔案。"
+    },
+    "rev:photocraft:compat.sampleDetails": {
+      "h": "b8acfac569b9",
+      "t": "**Text、Levels 和 Curves 在我們的小型 Mac 樣本中看起來正確。** 遮罩、圖案、Hue/Saturation，以及與混合模式並用的剪裁效果出現了差異。\n\n**大型 PSD 可能會超出網頁應用程式的記憶體上限。** PhotoCraft 開啟了我們的 604 MB 檔案，但拒絕了 708 MB 檔案。它估算光像素就需要 2.84 GB 記憶體，超過了 2.15 GB 的上限。"
+    },
+    "rev:photocraft:slides[0].alt": {
+      "h": "b79972337e75",
+      "t": "在 PhotoCraft 的圖層面板中開啟的山景相片。"
     }
   }
 }

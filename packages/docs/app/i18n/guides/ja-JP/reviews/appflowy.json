@@ -463,10 +463,6 @@
     "rev:appflowy:story:tables-boards-and-calendars-in-appflowy.clip.alt": {
       "h": "3fa4f5268054",
       "t": "Mac 用 AppFlowy 0.16.0 の Grid テーブル表示で New Workshop tasks データベースを表示し、Board 表示に切り替えると Review、Build、Host の列が表示され、Grid に戻すとテーブルに戻ります"
-    },
-    "rev:appflowy:quickTake": {
-      "h": "b9e89ee78f4a",
-      "t": "アカウントなしのオフライン作業には **AppFlowy** を選んでください。クラウドでワークスペースを共有するには、さらに設定が必要です。"
     }
   }
 }

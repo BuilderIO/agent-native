@@ -73,6 +73,7 @@ import {
   canonicalPathForPath,
   docsMarkdownPathForPath,
 } from "./components/docs-seo";
+import { DOCS_ORIGIN, externalLinkProps } from "./components/external-links";
 import { STORE_META } from "./components/store-site/store-page-meta";
 import {
   STORE_PREVIEW_INIT_SCRIPT,
@@ -94,7 +95,7 @@ import { newStoreSeed, StoreSeedProvider } from "./store-seed";
 import tokensCss from "./components/website-redesign/tokens.css?url";
 import appCss from "./global.css?url";
 
-const SITE_URL = "https://www.agent-native.com";
+const SITE_URL = DOCS_ORIGIN;
 const LOCALE_INIT_SCRIPT_SELECTOR = "script[data-agent-native-locale-init]";
 const GITHUB_STAR_REVALIDATION_DELAY_MS = 1_500;
 
@@ -331,6 +332,15 @@ function DocsChrome({ children }: { children: React.ReactNode }) {
       (link.target && link.target !== "_self") ||
       link.hasAttribute("download")
     ) {
+      return;
+    }
+
+    // Cover plain anchors from page content as well as the rich-text renderers.
+    // Leave the browser in charge of navigation, including keyboard activation.
+    const external = externalLinkProps(link.href, window.location.origin);
+    if (external) {
+      link.target = external.target;
+      link.relList.add("noopener", "noreferrer");
       return;
     }
 

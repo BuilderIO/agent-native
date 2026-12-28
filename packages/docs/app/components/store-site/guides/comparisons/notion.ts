@@ -55,6 +55,30 @@ export const notion: GuideData = {
         tested: [0, 1],
       },
       {
+        id: "search",
+        name: "Search every page",
+        values: ["verified", "verified", "verified"],
+        sources: [
+          "https://www.notion.com/help/search",
+          "https://github.com/AppFlowy-IO/AppFlowy",
+          "https://github.com/toeverything/AFFiNE",
+        ],
+        note: "All three found a page by its title and by a word that appeared only in its text.",
+        tested: [0, 1, 2],
+      },
+      {
+        id: "templates",
+        name: "Make your own templates",
+        values: ["verified", "partial", "verified"],
+        sources: [
+          "https://www.notion.com/help/database-templates",
+          "https://github.com/AppFlowy-IO/AppFlowy",
+          "https://github.com/toeverything/AFFiNE",
+        ],
+        note: "We made and used a template in a Notion table and one for a whole page in AFFiNE. AppFlowy has templates for table rows, but we found none for ordinary pages.",
+        tested: [0, 1, 2],
+      },
+      {
         id: "comments",
         name: "Comment on a page",
         values: ["verified", "verified", "verified"],
@@ -205,6 +229,17 @@ export const notion: GuideData = {
         ],
         note: "Notion works offline in its desktop and phone apps, not in a browser. On the free plan you choose each page before you leave.",
         tested: [0],
+      },
+      {
+        id: "sync",
+        name: "Keep your devices in sync",
+        values: ["verified", "verified", "verified"],
+        sources: [
+          "https://www.notion.com/help/notion-for-web",
+          "https://appflowy.com/",
+          "https://affine.pro/pricing",
+        ],
+        note: "This comes from each maker’s own pages. We didn’t test it with a second device. AFFiNE needs an account for this, and its free plan covers three devices.",
       },
       {
         id: "phone",

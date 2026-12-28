@@ -543,10 +543,6 @@
     "rev:cadcraft:story:draft-a-panel.clip.alt": {
       "h": "0d8051efb8d0",
       "t": "合成 Jubilee back panel DXF を表示する CADCraft ウェブアプリで、ANSI31 がプリセットされた Hatch ダイアログが内側の点を選択し、すべての穴、スロット、切り欠きを空けたままパネルをハッチで満たし、ホイールでズームイン、ズームアウトし、Properties からハッチをシアンに再着色して2回元に戻すと素のパネルに戻ります"
-    },
-    "rev:cadcraft:quickTake": {
-      "h": "e44968383361",
-      "t": "PDFとして印刷する個人用DXFプランには **CADCraft** を使ってください。まだプレアルファ版で、インストール済みのウェブ版ではDWGを開けません。"
     }
   }
 }

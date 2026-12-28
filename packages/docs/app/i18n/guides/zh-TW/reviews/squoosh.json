@@ -599,10 +599,6 @@
     "rev:squoosh:story:formats-and-limits.clip.alt": {
       "h": "ef26d0b3880a",
       "t": "Squoosh 將照片壓縮至 200 kB 限制以內的 191 kB。"
-    },
-    "rev:squoosh:quickTake": {
-      "h": "60506a41c3f6",
-      "t": "值得親手調整的單張圖片請用 **Squoosh**。處理整個資料夾時 TinyPNG 更容易。"
     }
   }
 }

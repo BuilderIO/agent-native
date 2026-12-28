@@ -8,8 +8,6 @@ export const texturecraft: AppGuide = {
   id: "texturecraft",
   name: "TextureCraft",
   path: "/apps/reviews/texturecraft/",
-  quickTake:
-    "Start fresh in **TextureCraft** if you want to paint on a flat texture and see each stroke on the model.",
   title:
     "TextureCraft review: A free app for painting 3D models, compared with Substance 3D Painter",
   description:

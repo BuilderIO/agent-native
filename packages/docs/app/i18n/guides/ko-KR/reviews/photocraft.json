@@ -9,8 +9,8 @@
       "t": "2026년 12월 검토 · 초기 알파"
     },
     "rev:photocraft:intro": {
-      "h": "8b5081f0210a",
-      "t": "**수정할 수 있도록 텍스트, 오려낸 이미지, 효과가 준비된 PSD를 고객에게 전달할 수 있나요?**"
+      "h": "66d4558f4982",
+      "t": "PhotoCraft를 사용하면 익숙한 도구와 단축키로 레이어가 있는 Photoshop 파일을 무료로 편집할 수 있습니다. 아직 알파 단계이므로 복사본으로 작업하세요."
     },
     "rev:photocraft:choice": {
       "h": "8b24839d118a",
@@ -61,8 +61,8 @@
       "t": "PhotoCraft는 Photoshop의 레이아웃, 단축키, PSD 작업 방식을 무료 초기 알파 편집기에 담았습니다. Photoshop 플러그인, Generative Fill, 한 번의 클릭으로 깔끔하게 누끼를 따는 기능은 없습니다."
     },
     "rev:photocraft:v.intro": {
-      "h": "e0f24ef831bd",
-      "t": "제목은 **PhotoCraft**에서 돌아오는 길에 Photoshop에서도 편집 가능하게 남으면서도 위치가 어긋날 수 있습니다."
+      "h": "4190e8de6d61",
+      "t": "**PhotoCraft**는 개인 사진 편집에 적합합니다. 플러그인에 의존하거나 클라이언트의 PSD를 완벽하게 재현해야 한다면 Photoshop을 계속 사용하세요."
     },
     "rev:photocraft:v.good[0]": {
       "h": "8d4d66e248dc",
@@ -87,14 +87,6 @@
     "rev:photocraft:win.alt": {
       "h": "df83bf45bd30",
       "t": "빨간색 조정 레이어를 숨긴 PhotoCraft의 Bug Nebula"
-    },
-    "rev:photocraft:slides[0].alt": {
-      "h": "c9601c587c8c",
-      "t": "PhotoCraft의 Heceta Head 등대 사진입니다. 색상 및 톤(Color & Tone)의 밝기(Brightness) 슬라이더가 0%에서 +69%까지 드래그된 뒤 0%로 돌아갑니다."
-    },
-    "rev:photocraft:slides[0].clip.alt": {
-      "h": "c9601c587c8c",
-      "t": "PhotoCraft의 Heceta Head 등대 사진입니다. 색상 및 톤(Color & Tone)의 밝기(Brightness) 슬라이더가 0%에서 +69%까지 드래그된 뒤 0%로 돌아갑니다."
     },
     "rev:photocraft:pw[0].alt": {
       "h": "cb4479621696",
@@ -197,12 +189,12 @@
       "t": "색조 및 밝기 클립에는 여기에서 사용할 수 있는 버전이 표시됩니다."
     },
     "rev:photocraft:compat.heading": {
-      "h": "5142c9bd3efd",
-      "t": "기존 PSD 파일도 똑같이 보일까요?"
+      "h": "4d391812085f",
+      "t": "PhotoCraft에서도 PSD가 똑같이 보이나요?"
     },
     "rev:photocraft:compat.body": {
-      "h": "faf8e7a3cd43",
-      "t": "**Text, Levels and Curves는 Mac에서 테스트한 작은 샘플에서는 제대로 보였습니다.** Masks, patterns, Hue/Saturation와 블렌드 모드를 결합한 clipping에서는 차이가 나타났습니다.\n\n색상 비교에서는 32비트 파일과 아트보드를 제외했습니다.\n\n**대용량 PSD는 웹 앱의 메모리 한도를 초과할 수 있습니다.** PhotoCraft는 604 MB 파일을 열었지만 708 MB 파일은 거부했습니다. 픽셀만으로 2.84 GB의 메모리가 필요하다고 추정해 2.15 GB 한도를 넘었습니다."
+      "h": "60f71ee7f492",
+      "t": "**편집하기 전에 질감과 그림자, 하이라이트를 확인하세요.** PhotoCraft에서 일부가 밋밋해 보였지만 저장한 파일을 Photoshop에서 다시 열자 원래대로 보였습니다.\n\n**파일을 돌려보낼 때는 텍스트도 확인하세요.** 제목을 계속 편집할 수 있어도 위치가 달라질 수 있습니다."
     },
     "rev:photocraft:compat.evidence": {
       "h": "c7db2f782044",
@@ -744,9 +736,17 @@
       "h": "f8c755c8441d",
       "t": "PhotoCraft 웹 편집기에서 합성 하늘 사진의 열린 하늘에서 스팟 복원 브러시가 작은 어두운 먼지 얼룩을 제거하고 실행 취소하면 얼룩이 있는 원래 이미지로 돌아갑니다"
     },
-    "rev:photocraft:quickTake": {
-      "h": "d70b745ea29f",
-      "t": "익숙한 Photoshop 단축키로 개인 프로젝트를 시도하려면 **PhotoCraft**를 사용하세요. 앱이 알파인 동안 자주 저장하세요."
+    "rev:photocraft:compat.warning": {
+      "h": "28e51189ed61",
+      "t": "용량이 매우 큰 PSD는 웹 앱에서 열리지 않을 수 있습니다."
+    },
+    "rev:photocraft:compat.sampleDetails": {
+      "h": "b8acfac569b9",
+      "t": "**Text, Levels and Curves는 Mac에서 테스트한 작은 샘플에서는 제대로 보였습니다.** Masks, patterns, Hue/Saturation와 블렌드 모드를 결합한 clipping에서는 차이가 나타났습니다.\n\n**대용량 PSD는 웹 앱의 메모리 한도를 초과할 수 있습니다.** PhotoCraft는 604 MB 파일을 열었지만 708 MB 파일은 거부했습니다. 픽셀만으로 2.84 GB의 메모리가 필요하다고 추정해 2.15 GB 한도를 넘었습니다."
+    },
+    "rev:photocraft:slides[0].alt": {
+      "h": "b79972337e75",
+      "t": "PhotoCraft의 Layers 패널에 열려 있는 산 사진."
     }
   }
 }

@@ -57,8 +57,8 @@
       "t": "OpenCode te permite cambiar entre modelos de IA locales y alojados en la terminal o en la app de escritorio."
     },
     "rev:opencode:v.intro": {
-      "h": "0b4c881ee397",
-      "t": "Una regla posterior puede anular un permiso que ajustes en **OpenCode**. La última regla coincidente gana."
+      "h": "9ae449fb9f26",
+      "t": "**OpenCode** te permite elegir un modelo diferente para cada tarea de programación. Si quieres mantener tu código en tu ordenador, tendrás que configurar un modelo local."
     },
     "rev:opencode:v.good[0]": {
       "h": "6b2956f61b22",
@@ -675,10 +675,6 @@
     "rev:opencode:story:models.clip.alt": {
       "h": "a0b8cac8d05f",
       "t": "La terminal Linux de OpenCode 2.6.7 en un espacio de trabajo de notas ficticio donde abrir el selector de modelo con su tecla líder enumera el catálogo de modelos sin sesión con una selección, y luego Escape cierra el selector de vuelta al indicador"
-    },
-    "rev:opencode:quickTake": {
-      "h": "79085467a85d",
-      "t": "Usa **OpenCode** para dar diferentes tareas de programación a diferentes modelos, incluido uno que funciona en tu propio ordenador."
     }
   }
 }

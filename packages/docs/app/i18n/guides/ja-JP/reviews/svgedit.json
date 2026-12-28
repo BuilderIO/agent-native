@@ -431,10 +431,6 @@
     "rev:svgedit:story:limits-and-print.clip.alt": {
       "h": "1b4bbb871f70",
       "t": "SVG-Edit のエクスポートダイアログで画像タイプとして PNG が表示されます。"
-    },
-    "rev:svgedit:quickTake": {
-      "h": "b6d05f454a6b",
-      "t": "ブラウザでWebグラフィクスを直すなら**SVG-Edit**を使い、Illustratorファイルを受け取ったらSVGコピーを頼んでください。"
     }
   }
 }

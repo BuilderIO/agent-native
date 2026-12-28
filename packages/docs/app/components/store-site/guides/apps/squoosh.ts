@@ -19,8 +19,6 @@ export const squoosh: AppGuide = {
   id: "squoosh",
   name: "Squoosh",
   path: "/apps/reviews/squoosh/",
-  quickTake:
-    "Use **Squoosh** for a single image worth tuning by hand. TinyPNG is easier for a whole folder.",
   title: "Squoosh review: Can it replace TinyPNG in 2027?",
   intro:
     "**How small can you shrink a photo** before fine detail breaks up, without uploading it to someone else’s server? And is tuning each image by hand worth giving up TinyPNG’s batch queue?",

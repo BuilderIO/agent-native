@@ -85,8 +85,8 @@
       "t": "**Importações podem perder tabelas e views.** Muitos arquivos DBML não abriram, e tabelas de um arquivo PostgreSQL vieram sem a view."
     },
     "rev:drawdb:v.bad[4]": {
-      "h": "7e96ace9e7a4",
-      "t": "**Importações grandes podem travar a página.** O app público parou de responder depois que o diagrama apareceu, depois se recuperou; não verificamos essa pausa na versão que você instala aqui."
+      "h": "1fbd5830fb8e",
+      "t": "**Dê um momento para importações grandes.** O app web público pausou depois que o diagrama apareceu e depois se recuperou."
     },
     "rev:drawdb:win.alt": {
       "h": "bbf4d8ea78ff",
@@ -595,10 +595,6 @@
     "rev:drawdb:story:type-or-click.clip.alt": {
       "h": "8c9fdff7cb34",
       "t": "O editor drawDB com DBML de authors e books ao lado de um diagrama de duas tabelas onde digitar um bloco de tabela loans adiciona o cartão loans e sua chave estrangeira para books ao vivo, e desfazer restaura o diagrama de duas tabelas"
-    },
-    "rev:drawdb:quickTake": {
-      "h": "fb92353ba208",
-      "t": "Faça um esboço no **drawDB** sem conta. Baixe uma cópia do projeto antes de trocar de navegador."
     }
   }
 }

@@ -49,8 +49,8 @@
       "t": "RustyFiles muestra dos carpetas una al lado de la otra en el Mac y te permite explorar un ZIP antes de descomprimirlo, pero un ZIP que cree puede dejar fuera archivos enlazados."
     },
     "rev:rustyfiles:v.intro": {
-      "h": "bc68a3e0e550",
-      "t": "Antes de enviar un ZIP desde **RustyFiles**, comprueba qué contiene. Los archivos vinculados pueden desaparecer sin aviso."
+      "h": "0b56185cf8aa",
+      "t": "**RustyFiles** facilita organizar archivos entre dos carpetas en paralelo en un Mac. Comprueba los archivos ZIP antes de compartirlos, ya que los archivos vinculados pueden quedar excluidos."
     },
     "rev:rustyfiles:v.good[0]": {
       "h": "ad280335df5d",
@@ -555,10 +555,6 @@
     "rev:rustyfiles:slides[3].clip.alt": {
       "h": "7a7fb652d280",
       "t": "RustyFiles 1.3.3 explorando un archivo inventado FieldKit.zip sin descomprimirlo. La grabación está acelerada."
-    },
-    "rev:rustyfiles:quickTake": {
-      "h": "81bde129cdd3",
-      "t": "Clasifica fotos lado a lado en **RustyFiles** en Mac. Mantén Finder para AirDrop en la edición de Agent-Native."
     }
   }
 }

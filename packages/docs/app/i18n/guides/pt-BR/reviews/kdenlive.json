@@ -77,8 +77,8 @@
       "t": "**Não é uma boa opção para projetos compartilhados.** O Kdenlive não abriu nossos projetos do Premiere Pro, e nenhuma das linhas do tempo que transferimos entre os dois voltou intacta. As próprias linhas do tempo do Kdenlive também podem perder títulos e ajustes de cor em outros editores."
     },
     "rev:kdenlive:v.bad[2]": {
-      "h": "7e6126a15a3c",
-      "t": "**Legendas automáticas e recortes exigem configuração extra.** Ambos usam Python 3. Baixe um modelo de fala para legendas e um modelo de detecção de objetos para recortes."
+      "h": "691e43d0dfcd",
+      "t": "**Legendas automáticas precisam de um plugin e de um modelo de fala.** O Object Mask travou com os pacotes que o Kdenlive instalou no Mac."
     },
     "rev:kdenlive:win.alt": {
       "h": "e4c5037343b6",
@@ -117,8 +117,8 @@
       "t": "A maioria das linhas da tabela de recursos vem do manual do Kdenlive 26.12 e das páginas da Adobe ou da Frame.io, e cada uma tem um link para a fonte. Ainda não passamos dias inteiros editando no Kdenlive. Abrimos curtas finalizados, movemos cortes individuais e vimos as rodas de cor e os escopos, a faixa de legendas e linhas do tempo prontas em um Mac."
     },
     "rev:kdenlive:method[4][0]": {
-      "h": "b96f72669e0e",
-      "t": "No Kdenlive 26.12.0 em um Mac, Automatic (VideoToolBox) manteve o proxy em 4K mesmo com a largura definida para 640 pixels. Trocar para x264 nos deu uma cópia de 640 × 360. Colocamos na linha do tempo e exportamos com Use Proxy Clips desativado. A exportação em 4K manteve as listras finas do original, que haviam desaparecido no proxy.\n\nAtivamos o Object Mask no Kdenlive 26.12.0 em um Mac. O instalador do modelo parou em “opencv-python required”. Tentar novamente não concluiu a configuração. Não testamos legendas por voz. Para testar o backup, salvamos um projeto com um clipe, adicionamos um segundo clipe em outra faixa e salvamos novamente. O backup coincidiu byte a byte com o primeiro salvamento. Abri-lo deixou o segundo arquivo no disco inalterado. Em um projeto separado de seis segundos, clicamos entre dois ângulos durante a reprodução com a Multicam Tool. Verificamos os cortes na linha do tempo salva e comparamos quadros do MP4 1280 × 720 exportado. Não testamos teclas numéricas nem alinhamento automático. Planejamos 20 linhas do tempo diferentes com clipes públicos e as montamos com um script."
+      "h": "270f8cf7d0f7",
+      "t": "No Kdenlive 26.12.0 em um Mac, Automatic (VideoToolBox) manteve o proxy em 4K mesmo com a largura definida para 640 pixels. Trocar para x264 nos deu uma cópia de 640 × 360. Colocamos na linha do tempo e exportamos com Use Proxy Clips desativado. A exportação em 4K manteve as listras finas do original, que haviam desaparecido no proxy.\n\nAtivamos o Object Mask no Kdenlive 26.12.0 em um Mac. O instalador do modelo parou em “opencv-python required”. Tentar novamente não concluiu a configuração. Em um perfil novo, o download do modelo também falhou. Depois que adicionamos o modelo manualmente, a criação de máscara travou até instalarmos pacotes mais antigos no Terminal.\n\nPara legendas, instalamos o plugin Speech to Text com VOSK e adicionamos um modelo pequeno em inglês a partir de um ZIP depois que o download dentro do aplicativo falhou. O MP4 exportado mostrou “sailing” em vez de “sailings” e “key as” em vez de “kiosk” na fala sintética. Um clipe curto não produziu legendas até adicionarmos silêncio no final.\n\nEm um clipe com tremido simulado, o movimento entre quadros caiu de 16.1 para 0.4 pixels após a estabilização. Não testamos com imagens gravadas à mão.\n\nPara testar o backup, salvamos um projeto com um clipe, adicionamos um segundo clipe em outra faixa e salvamos novamente. O backup coincidiu byte a byte com o primeiro salvamento. Abri-lo deixou o segundo arquivo no disco inalterado. Em um projeto separado de seis segundos, clicamos entre dois ângulos durante a reprodução com a Multicam Tool. Verificamos os cortes na linha do tempo salva e comparamos quadros do MP4 1280 × 720 exportado. Não testamos teclas numéricas nem alinhamento automático. Planejamos 20 linhas do tempo diferentes com clipes públicos e as montamos com um script."
     },
     "rev:kdenlive:method[5][0]": {
       "h": "ffc882595843",
@@ -273,8 +273,8 @@
       "t": "ouvir o vídeo e escrever as legendas"
     },
     "rev:kdenlive:story:can-kdenlive-add-captions-for-you.b[1].t[2]": {
-      "h": "91cdd6e03926",
-      "t": " no seu próprio computador, embora não tenhamos testado essa parte."
+      "h": "85e633f41dbf",
+      "t": " no seu próprio computador. Nós as vimos no MP4 exportado."
     },
     "rev:kdenlive:story:can-kdenlive-add-captions-for-you.b[2].t[0]": {
       "h": "bd99d039d245",
@@ -285,8 +285,8 @@
       "t": "**Você pode ver cada legenda alinhada ao vídeo.** Selecione uma para abrir o texto e o tempo ao lado da linha do tempo, prontos para ajustar."
     },
     "rev:kdenlive:story:can-kdenlive-add-captions-for-you.b[4].t[0]": {
-      "h": "9d15d9abf919",
-      "t": "**Configure o Python 3 e baixe um modelo de fala primeiro.** O Premiere Pro também pode transcrever a fala, embora você precise corrigir algumas palavras."
+      "h": "5f609b3ad477",
+      "t": "**Instale o plugin Speech to Text e um modelo de fala primeiro.** Tivemos que adicionar o modelo a partir de um ZIP. Confira as palavras antes de exportar."
     },
     "rev:kdenlive:story:can-kdenlive-add-captions-for-you.credit[0]": {
       "h": "1e549c5316aa",
@@ -381,16 +381,16 @@
       "t": "O Kdenlive consegue recortar uma pessoa sem tela verde?"
     },
     "rev:kdenlive:story:can-kdenlive-cut-out-a-person-without-a-green-screen.b[0].t[0]": {
-      "h": "4ff448e68dc6",
-      "t": "**Em teoria, com uma ferramenta chamada Object Mask.** Não conseguimos concluir a configuração dela em um Mac. Ela foi feita para permitir clicar em uma pessoa ou desenhar uma caixa ao redor dela."
+      "h": "38dafea11c4d",
+      "t": "**A configuração padrão do Mac falhou no nosso teste.** O Object Mask travou quando tentamos fazer um recorte."
     },
     "rev:kdenlive:story:can-kdenlive-cut-out-a-person-without-a-green-screen.b[1].t[0]": {
-      "h": "370694f2b441",
-      "t": "Você pode adicionar uma parte que faltou ou deixar uma de fora antes de criar a máscara. Se você tiver uma tela verde, há ferramentas separadas para isso."
+      "h": "07ff69a3985d",
+      "t": "Só conseguimos uma máscara depois de instalar pacotes mais antigos no Terminal. Não testamos uma pessoa em movimento."
     },
     "rev:kdenlive:story:can-kdenlive-cut-out-a-person-without-a-green-screen.b[2].t[0]": {
-      "h": "7e5ae47c7882",
-      "t": "**Instale o Python 3 e um modelo de detecção de objetos primeiro.** Não conseguimos concluir a configuração do Object Mask em um Mac, então não vimos um recorte finalizado."
+      "h": "d4d9fb158f12",
+      "t": "**Se você tiver uma tela verde, use o Chroma Key como alternativa.** O fundo substituto apareceu no nosso MP4 exportado."
     },
     "rev:kdenlive:story:can-kdenlive-cut-out-a-person-without-a-green-screen.b[3].t[0]": {
       "h": "db464b947f86",
@@ -485,16 +485,16 @@
       "t": "O Kdenlive permite usar uma sequência como clipe dentro de outra."
     },
     "rev:kdenlive:note:captions": {
-      "h": "6556eb2519cd",
-      "t": "O Premiere Pro transcreveu a fala, mas foi preciso fazer algumas correções. O Kdenlive precisa de Python 3 e de um modelo de fala primeiro."
+      "h": "1bcf13f31d37",
+      "t": "O Premiere Pro transcreveu a fala, com algumas correções necessárias. O Kdenlive exportou legendas no Mac depois que instalamos o plugin Speech to Text e adicionamos um modelo VOSK a partir de um ZIP."
     },
     "rev:kdenlive:note:steady": {
-      "h": "6b47343cc7f6",
-      "t": "O Kdenlive tem um comando Stabilize. Não testamos com imagens tremidas."
+      "h": "02fe1e2d2a5f",
+      "t": "O Kdenlive reduziu o tremido de câmera simulado aplicando corte e zoom."
     },
     "rev:kdenlive:note:cutout": {
-      "h": "eaefb456b573",
-      "t": "O Premiere Pro contornou uma pessoa em um quadro. Não testamos o rastreamento. O Object Mask do Kdenlive precisa de Python 3 e de um modelo de detecção de objetos."
+      "h": "3afae1157f1e",
+      "t": "O Premiere Pro contornou uma pessoa em um quadro. Não testamos o rastreamento. O Object Mask do Kdenlive travou no Mac até instalarmos pacotes mais antigos no Terminal. Não testamos uma pessoa em movimento."
     },
     "rev:kdenlive:note:mixer": {
       "h": "194c5cdc06db",
@@ -643,10 +643,6 @@
     "rev:kdenlive:story:can-kdenlive-do-serious-color-work.clip.alt": {
       "h": "5273dbd57281",
       "t": "No efeito Lift/Gamma/Gain do Kdenlive, arrastar a roda de cor Gamma desloca o clipe de pré-visualização sintético em direção ao magenta quente antes de voltar suavemente ao neutro"
-    },
-    "rev:kdenlive:quickTake": {
-      "h": "e15c5a663f67",
-      "t": "Experimente o **Kdenlive** para filmes que você edita sozinho. Reserve tempo extra de configuração para legendas automáticas."
     }
   }
 }

@@ -57,8 +57,8 @@
       "t": "Zettlr ist eine kostenlose Open-Source-Schreib-App für wissenschaftliche Arbeiten, Abschlussarbeiten und Bücher. Sie vereint Zitate, Kapitel und verknüpfte Notizen an einem Ort. Prüfen Sie vor dem Export nach Word oder PDF, was mit den Namen verknüpfter Notizen geschieht."
     },
     "rev:zettlr:v.intro": {
-      "h": "0389ebb30f68",
-      "t": "Der Name einer verknüpften Notiz kann aus einem Satz verschwinden, wenn **Zettlr** beim Export den Link entfernt."
+      "h": "0a0a9be7f545",
+      "t": "**Zettlr** hält Kapitel, Zitate und verknüpfte Notizen während des Schreibens zusammen. Prüfe, ob die Namen verknüpfter Notizen den Export nach Word oder PDF überstehen."
     },
     "rev:zettlr:v.good[0]": {
       "h": "d7294135eea2",
@@ -475,10 +475,6 @@
     "orig:typora:st:zettlr-chapters-in-zettlr.credit[0]": {
       "h": "fe8e421e0918",
       "t": "So richten Sie ein Projekt in Zettlr ein"
-    },
-    "rev:zettlr:quickTake": {
-      "h": "8c5778df56bd",
-      "t": "Wähle **Zettlr** für lange Entwürfe mit Zitaten. Schalte AutoSave ein, bevor du zu schreiben beginnst."
     }
   }
 }

@@ -53,8 +53,8 @@
       "t": "Syncthing synchronisiert Ordner kostenlos zwischen Ihren eigenen Geräten. Beide Geräte müssen gleichzeitig online sein. Außerdem gibt es keinen Link wie bei Dropbox, den Sie an einen Kunden senden können."
     },
     "rev:syncthing:v.intro": {
-      "h": "7b12492c42d3",
-      "t": "Klappe deinen Laptop zu früh zu und dein Desktop behält vielleicht den gestrigen Entwurf. **Syncthing** braucht beide Computer gleichzeitig online."
+      "h": "1b8e152e0aa2",
+      "t": "**Syncthing** synchronisiert Ordner direkt zwischen deinen eigenen Geräten. Sie müssen gleichzeitig online sein, damit Änderungen übertragen werden."
     },
     "rev:syncthing:v.good[0]": {
       "h": "c803e199c7c8",
@@ -345,8 +345,8 @@
       "t": "Funktioniert es auf einem Smartphone?"
     },
     "rev:syncthing:qa[1][1]": {
-      "h": "279cde65ed54",
-      "t": "**Syncthing führt Community-Apps für Android und iPhone auf, die hier nicht getestet wurden.** Die Synchronisierung über das Telefon wurde nicht ausprobiert, daher verhalten sich diese Apps möglicherweise anders als die Desktop-Versionen."
+      "h": "ea04bce3a1c0",
+      "t": "**Nutzen Sie eine Community-App auf Android oder dem iPhone.** Syncthing listet die Optionen für jedes Smartphone auf. Die mobile Synchronisierung haben wir nicht geprüft."
     },
     "rev:syncthing:qa[1][2]": {
       "h": "73efabd370a7",
@@ -587,10 +587,6 @@
     "rev:syncthing:story:can-two-people-edit-the-same-file.b[3].img[0].detail": {
       "h": "d053d72a81a0",
       "t": "Neueste Änderungen"
-    },
-    "rev:syncthing:quickTake": {
-      "h": "61931a1fc8cc",
-      "t": "Aktiviere Versionierung in **Syncthing**, wenn du einen Weg zurück von versehentlichem Löschen willst. Löschungen werden ebenfalls synchronisiert."
     }
   }
 }

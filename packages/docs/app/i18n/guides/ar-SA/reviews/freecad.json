@@ -591,10 +591,6 @@
     "rev:freecad:story:moving-assembly.clip.alt": {
       "h": "e567ed1ac76f",
       "t": "يُرفع برغيان من لوحة في العرض المفكك في FreeCAD."
-    },
-    "rev:freecad:quickTake": {
-      "h": "034a5eff2844",
-      "t": "اختر **FreeCAD** لقطع تصنعها بأحجام عدة. يمكن لجدول بيانات ضبط السماكة لكل نسخة."
     }
   }
 }

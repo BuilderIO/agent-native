@@ -451,10 +451,6 @@
     "rev:musescore:story:notation-and-parts.clip.alt": {
       "h": "068622363608",
       "t": "MuseScore Studio 显示一份虚构的四声部弦乐乐谱，打开 File 和 Export 会显示带有 Main score 和各声部复选框的导出对话框，然后 Cancel 回到静止的乐谱"
-    },
-    "rev:musescore:quickTake": {
-      "h": "e57d8c2e23bf",
-      "t": "在 **MuseScore Studio** 中免费编写完整的管弦乐乐谱。留出时间自行在休止处设置翻页位置。"
     }
   }
 }

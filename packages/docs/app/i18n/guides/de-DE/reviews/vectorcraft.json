@@ -483,10 +483,6 @@
     "rev:vectorcraft:story:print-and-type.b[3].img[0].detail": {
       "h": "a40174995a7d",
       "t": "Cyan-Plattendetail"
-    },
-    "rev:vectorcraft:quickTake": {
-      "h": "31dd84c21b12",
-      "t": "Probiere **VectorCraft** für eigene SVG-Grafiken aus. Heb die Illustrator-Datei für Kunden auf, die Effekte bearbeiten müssen."
     }
   }
 }

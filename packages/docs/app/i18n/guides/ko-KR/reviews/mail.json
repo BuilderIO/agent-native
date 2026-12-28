@@ -423,10 +423,6 @@
     "rev:mail:story:keyboard-triage.clip.alt": {
       "h": "40b6883c2cf5",
       "t": "가상 계정의 Agent-Native Mail 받은편지함에서 j를 누르면 키보드로 받은편지함 아래로 이동하고, h를 누르면 다음 주가 강조 표시된 Remind me 메뉴가 열리며, Escape를 누르면 메뉴가 닫혀 받은편지함으로 돌아갑니다"
-    },
-    "rev:mail:quickTake": {
-      "h": "d49155e367fa",
-      "t": "받은편지함을 넘나드는 키보드 단축키에는 **Agent-Native Mail**을 시험해 보세요. 이 알파 버전에는 인터넷 연결이 필요합니다."
     }
   }
 }

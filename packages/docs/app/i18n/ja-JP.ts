@@ -424,10 +424,7 @@ const jaJP = {
         task: "提案されたコマンドを変更する",
         workflow:
           "空のプロンプトに @claude または @codex と入力して、エラーについて質問します。エージェントが説明し、プロンプトにコマンドを 1 つ入力します。変更を頼むには Command＋R を押します。Return キーを押すまで何も実行されません。",
-        beforeAlt:
-          "ターミナルに、ポート 3000 が予約済みだと表示されています。Claude がプロンプトに PORT=3001 npm run dev を入力し、その下に短い説明があります。",
-        alt: "変更を頼んだあと PORT=3002 npm run dev が実行され、サーバーがポート 3002 で待機しています。",
-        clipNote: "入力と待ち時間は早送りしています。",
+        alt: "ターミナルに、ポート 3000 が予約済みだと表示されています。Claude がプロンプトに PORT=3001 npm run dev を入力し、その下に短い説明があります。",
       },
       "ghostty-toggle-tabs": {
         task: "最後に使ったターミナルタブに戻る",
@@ -753,7 +750,7 @@ const jaJP = {
       },
       lightcraft: {
         overview:
-          "LightCraft は、元の写真を変更せずに撮影分の整理と編集ができる、Lightroom に代わる無料のオープンソースアプリです。2枚を同時に拡大するか、オプションの Mod「ブリンク比較」で切り替えて、どちらがよりシャープか確かめられます。選んだ写真は、ファイル名付きの PDF コンタクトシートとして保存でき、そのまま印刷に使えます。\n\nRAW ファイルや Lightroom Classic のカタログには、単体版の LightCraft を使ってください。スマートコレクションは通常のアルバムになり、自動では更新されなくなります。大きな RAW の書き出しで Web 版が繰り返しクラッシュしたため、入手を一時停止しています。",
+          "LightCraft は、元の写真を変更せずに撮影分の整理と編集ができる、Lightroom に代わる無料のオープンソースアプリです。2枚を同時に拡大するか、オプションの Mod「ブリンク比較」で切り替えて、どちらがよりシャープか確かめられます。選んだ写真は、ファイル名付きの PDF コンタクトシートとして保存でき、そのまま印刷に使えます。\n\nLightroom Classicのカタログを読み込むにはMac版を使ってください。スマートコレクションは通常のアルバムになります。",
       },
     },
     modNames: {
@@ -1411,10 +1408,6 @@ const jaJP = {
     installCount_one: "{{formatted}}件のインストール",
     installCount_other: "{{formatted}}件のインストール",
     terminalInstall: "ターミナルからインストール",
-    getPaused:
-      "RAW 写真でクラッシュする問題を修正しているため、入手を一時停止しています。",
-    getPausedSaving:
-      "Mac版アプリの保存の問題を修正しているため、入手を一時停止しています。",
     excalidrawIntro:
       "共有ホワイトボードにフローチャートを描けます。「Tidy diagram」を追加してつながった図形を整列させたり、スプレッドシートのセルを編集可能な表として貼り付けたりできます。",
     otherAlternatives: "{{product}} に代わるその他のアプリ",
@@ -1425,9 +1418,6 @@ const jaJP = {
     photocraftIntro:
       "レイヤーとマスクを使って写真を編集できます。Agent-Native で PhotoCraft に仕切り線を追加すると、線をドラッグして編集中の写真を以前のバージョンと見比べられます。",
     modDetail: {
-      modRequest:
-        "エージェントに「{{app}} に {{mod}} モッドを追加して」と頼めます。",
-      customizeQuestion: "アプリをカスタマイズできますか？",
       about: "{{app}} について",
       more: "{{app}} のその他の Mod",
       alternativeInfo:
@@ -4861,13 +4851,12 @@ const jaJP = {
     seeAllMods: "すべてのモッドを見る",
     whatAreMods: "モッドとは何ですか？",
     modIntroTarget:
-      "Agent-Nativeデスクトップアプリでは、AIに{{name}}への変更を依頼できます。既存のモッドを使用するには、下のいずれかを開いて、そのページから入手してください。いずれもアプリに接続されたAIアカウントが必要です。",
+      "{{name}} に**追加したい機能や変更したい点**を伝えると、Agent-Native が Mod を作成します。以下から**コミュニティの Mod をインストール**することもできます。",
     modIntroExisting:
-      "下のモッドを開いて、Agent-Nativeデスクトップアプリで入手してください。アプリに接続されたAIアカウントが必要です。",
-    modIntroPaused:
-      "モッドは、AIアカウントが接続されたAgent-Nativeデスクトップアプリで実行されます。",
+      "Agent-Native でコミュニティの Mod を使って**機能を追加**できます。",
+    modIntroPaused: "Mod は Agent-Native で動作します。",
     modIntroUnavailable:
-      "Agent-Nativeデスクトップアプリでは、AIアカウントを接続した上で、AIに{{name}}への変更を依頼できます。下のモッドはまだインストールできません。",
+      "{{name}} に**追加したい機能**を Agent-Native に伝えてください。以下の Mod はまだインストールできません。",
   },
   guideSections: {
     devChartsWeekly:
@@ -5087,7 +5076,7 @@ const jaJP = {
     handoff: "2 つの Mac アプリの比較",
     existing:
       "PhotoCraft で保存した全 26 ファイルは Photoshop で再度開けました。行った編集は空のレイヤーの追加のみです。パターンや色相・彩度の調整では色がずれる場合があります。",
-    breakdown: "PhotoCraft は Photoshop をどれだけ忠実に再現したか",
+    breakdown: "PSD {{total}} 件の色の違い",
     uncounted: "これらの結果には 32-bit 画像やアートボードは含まれません。",
     identical: "完全一致",
     accepted: "わずかな差",

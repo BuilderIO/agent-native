@@ -483,10 +483,6 @@
     "rev:vectorcraft:story:print-and-type.b[3].img[0].detail": {
       "h": "a40174995a7d",
       "t": "Cyan 色板細節"
-    },
-    "rev:vectorcraft:quickTake": {
-      "h": "31dd84c21b12",
-      "t": "想從頭繪製 SVG 圖形，可以試試 **VectorCraft**。如果客戶需要編輯效果，請保留 Illustrator 檔案。"
     }
   }
 }

@@ -93,12 +93,12 @@
       "t": "**分頁群組的功能有限。** 您可以命名分頁群組，並將群組放在上方或側邊。如果您想為每個專案建立獨立空間，可以看看 Zen。"
     },
     "rev:brave:slides[0].alt": {
-      "h": "77c9ffa1c576",
-      "t": "Brave 中一個虛構的 Harbor 野餐筆記頁面。畫面向下捲過幾張彩色卡片，停一下，再捲回頂端。"
+      "h": "59a2339737d2",
+      "t": "在 Brave 中瀏覽 Lofoten，然後一鍵在分割檢視中並排查看兩個地點。"
     },
     "rev:brave:slides[0].clip.alt": {
-      "h": "77c9ffa1c576",
-      "t": "Brave 中一個虛構的 Harbor 野餐筆記頁面。畫面向下捲過幾張彩色卡片，停一下，再捲回頂端。"
+      "h": "59a2339737d2",
+      "t": "在 Brave 中瀏覽 Lofoten，然後一鍵在分割檢視中並排查看兩個地點。"
     },
     "rev:brave:perf": {
       "h": "80b89a621d60",
@@ -595,10 +595,6 @@
     "rev:brave:story:can-i-bring-everything-from-chrome.b[3].img[0].detail": {
       "h": "64759ebf5596",
       "t": "匯入選項"
-    },
-    "rev:brave:quickTake": {
-      "h": "5553f135ff1f",
-      "t": "想用瀏覽器內建的廣告封鎖功能，可以選 **Brave**。如果仰賴 Google 帳戶同步裝置，就繼續用 Chrome。"
     }
   }
 }

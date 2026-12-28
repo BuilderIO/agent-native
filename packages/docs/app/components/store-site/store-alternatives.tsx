@@ -4,7 +4,7 @@ import {
   IconArrowRight,
   IconArrowUpRight,
 } from "@tabler/icons-react";
-import { useState, type ComponentProps, type ReactNode } from "react";
+import { useState, type ComponentProps } from "react";
 import { Link } from "react-router";
 
 import { localizeStoreHref } from "../docs-locale";
@@ -56,10 +56,8 @@ import {
   listingCopies,
   appGroups,
   canPromote,
-  englishTextExplainsPause,
   groupForApp,
   isListed,
-  isPaused,
 } from "./store-content";
 import { Customization } from "./store-customization";
 import { compositorSlides } from "./store-design-comparisons";
@@ -74,6 +72,7 @@ import {
   DesignSamples,
 } from "./store-editor-timing";
 import { EditorWindows, heroGrid, heroText } from "./store-editor-windows";
+import { EditorialColumn } from "./store-editorial-column";
 import { appIcon, brandIcon, EvenIcon } from "./store-even-icon";
 import { EvidenceLabels } from "./store-evidence-labels";
 import { ExtensionCatalog } from "./store-extension-catalog";
@@ -108,7 +107,7 @@ import {
   SectionNav,
 } from "./store-guide-parts";
 import { Highlights, Recommendation } from "./store-highlights";
-import { InterfaceGallery, useMeasuredFit } from "./store-interface-gallery";
+import { InterfaceGallery } from "./store-interface-gallery";
 import {
   publisherScreens,
   interfaceReferences,
@@ -120,7 +119,7 @@ import { AppModList, ModCards } from "./store-mods";
 import { modImage } from "./store-mods-data";
 import { modName } from "./store-mods-text";
 import { MakeModAction, sourceLink, StoreActions } from "./store-open";
-import { modHref, modsHub } from "./store-pages";
+import { modsHub } from "./store-pages";
 import { StoreDisclaimer } from "./store-parts";
 import { FeatureReport } from "./store-photo-report";
 import { type FeatureGrid, featureReport } from "./store-photo-report-data";
@@ -1020,21 +1019,6 @@ function originalSection(
 const actionLinks =
   "flex min-w-0 flex-wrap items-center gap-x-5 gap-y-3 empty:hidden";
 
-/** Fallback picture column: sticks only while its measured height fits. */
-function StickyMedia({ children }: { children: ReactNode }) {
-  const { ref, fits } = useMeasuredFit<HTMLDivElement>();
-  return (
-    <div
-      ref={ref}
-      className={
-        "min-w-0 lg:self-start" + (fits ? " lg:sticky lg:top-[130px]" : "")
-      }
-    >
-      {children}
-    </div>
-  );
-}
-
 /** One section per product, the original last: people come for the alternatives. */
 function AppSections({
   files,
@@ -1060,7 +1044,7 @@ function AppSections({
   const t = useT();
   const english = page.locale === "en-US";
   const words = pageWords(page, guide.slug);
-  const { captures, displayName, highlight, reference, decision } = screens;
+  const { captures, displayName, reference, decision } = screens;
   const sections = [
     ...inPageOrder(
       guide.slug,
@@ -1120,11 +1104,11 @@ function AppSections({
         const item = app && storeItem(page, app.id);
         if (app && !item)
           throw new Error("Missing comparison item for " + app.id);
-        const found = english ? reviewFor(id) : undefined;
+        const found = reviewFor(id);
         const review = found?.original === guide.slug ? found : undefined;
         const edition = app ?? (outside && storeEdition(outside));
         const about =
-          review?.path ??
+          (review && localizeStoreHref(review.path, page.locale)) ??
           (item
             ? path(item.path)
             : edition && path("/apps/store/" + edition.id + "/"));
@@ -1178,24 +1162,29 @@ function AppSections({
           english && id === "original"
             ? pageOriginal(page, guide.slug)?.interfaceLink
             : undefined;
-        const get = edition &&
-          !(english && englishTextExplainsPause(edition.id)) && (
-            <StoreActions guide type="app" id={edition.id} link />
-          );
+        const get = edition && (
+          <StoreActions guide type="app" id={edition.id} link />
+        );
         const actions = (
           <>
             <div className={actionLinks}>
               {found && (
                 <Link
                   data-an-prefetch="viewport"
-                  to={found.path}
+                  to={localizeStoreHref(found.path, page.locale)}
                   className={buttonClassName({
-                    variant: "secondary",
+                    variant: "cta",
                     className: "max-w-full whitespace-normal! text-start",
                   })}
                 >
-                  {reviewLinkLabel(name)}
-                  <IconArrowRight size={16} aria-hidden />
+                  {english
+                    ? reviewLinkLabel(name)
+                    : t("nav.appReview", { app: name })}
+                  <IconArrowRight
+                    className="shrink-0 rtl:rotate-180"
+                    size={16}
+                    aria-hidden
+                  />
                 </Link>
               )}
               {found && get}
@@ -1203,12 +1192,6 @@ function AppSections({
                 <Link className={link} to={path(item.path)}>
                   {t("store.modDetail.about", { app: name })}
                   <IconArrowRight size={15} aria-hidden />
-                </Link>
-              )}
-              {english && highlight && app?.id === highlight.app && (
-                <Link className={link} to={modHref(path, highlight)}>
-                  {modName(highlight.id)} mod
-                  <IconArrowRight size={16} aria-hidden />
                 </Link>
               )}
               {!listed && decision && (
@@ -1320,7 +1303,10 @@ function AppSections({
                     : "mt-4"
                 }
               >
-                <div className="flex min-w-0 max-w-prose flex-col items-start gap-5">
+                <EditorialColumn
+                  enabled={slides.length > 0 || Boolean(shot)}
+                  contentClass="flex min-w-0 max-w-prose flex-col items-start gap-5"
+                >
                   {notes.map(
                     ([heading, copy]) =>
                       copy && (
@@ -1360,18 +1346,18 @@ function AppSections({
                   <div className="flex w-full flex-wrap items-center justify-between gap-x-5 gap-y-3">
                     {actions}
                   </div>
-                </div>
+                </EditorialColumn>
                 {gallery.length > 0 ? (
-                  <StickyMedia>
+                  <EditorialColumn>
                     <InterfaceGallery
                       slides={gallery}
                       shownAbove={shownAbove}
                       largeThumbs
                     />
-                  </StickyMedia>
+                  </EditorialColumn>
                 ) : (
                   illustration && (
-                    <StickyMedia>
+                    <EditorialColumn>
                       <StoreScreenshot
                         {...illustration}
                         hero={false}
@@ -1382,7 +1368,7 @@ function AppSections({
                           <PictureCredit src={illustration.src} />
                         </p>
                       )}
-                    </StickyMedia>
+                    </EditorialColumn>
                   )
                 )}
               </div>
@@ -1570,8 +1556,7 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
             </a>
           ) : (
             single &&
-            primary &&
-            !isPaused(primary.id) && (
+            primary && (
               <div className="flex flex-wrap items-center gap-5 self-start">
                 <StoreActions guide type="app" id={primary.id} />
                 {page.locale === "en-US" && primary.source && (
@@ -1937,26 +1922,26 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
                 ))}
               </div>
             )}
-            {page.locale === "en-US" && (
-              <p className="m-0 max-w-[88ch] leading-relaxed text-[var(--b-text-secondary)]">
-                <Highlights text={modIntro(app.id, app.name)} />{" "}
-                <Link
-                  className="text-[var(--b-text-primary)] underline! underline-offset-4"
-                  to={path(modGuide.about.path) + modGuide.about.hash}
-                >
-                  {modGuide.name}
-                </Link>
-                {decision && prompt && (
-                  <>
-                    {" "}
-                    {modGuide.example}{" "}
-                    <span className="select-all text-[var(--b-text-primary)]">
-                      “{prompt}”
-                    </span>
-                  </>
-                )}
-              </p>
-            )}
+            <p className="m-0 max-w-[88ch] leading-relaxed text-[var(--b-text-secondary)]">
+              <Highlights text={modIntro(app.id, app.name, t)} />{" "}
+              <Link
+                className="text-[var(--b-text-primary)] underline! underline-offset-4"
+                to={path(modGuide.about.path) + modGuide.about.hash}
+              >
+                {page.locale === "en-US"
+                  ? modGuide.name
+                  : t("reviewMods.whatAreMods")}
+              </Link>
+              {page.locale === "en-US" && decision && prompt && (
+                <>
+                  {" "}
+                  {modGuide.example}{" "}
+                  <span className="select-all text-[var(--b-text-primary)]">
+                    “{prompt}”
+                  </span>
+                </>
+              )}
+            </p>
             <AppModList
               list={tasks.map((task) => task.mod)}
               summaries={summaries}

@@ -93,12 +93,12 @@
       "t": "**Tab-Gruppen bieten nur begrenzte Möglichkeiten.** Sie können benannte Tab-Gruppen oben oder seitlich anzeigen. Wenn Sie für jedes Projekt einen eigenen Bereich möchten, sehen Sie sich Zen an."
     },
     "rev:brave:slides[0].alt": {
-      "h": "77c9ffa1c576",
-      "t": "Eine erfundene Notizseite für ein Picknick am Hafen in Brave. Die Seite scrollt an farbigen Karten vorbei nach unten, hält kurz an und scrollt dann wieder nach oben."
+      "h": "59a2339737d2",
+      "t": "Lofoten in Brave durchsuchen, dann mit einem Klick zwei Orte nebeneinander in der geteilten Ansicht sehen."
     },
     "rev:brave:slides[0].clip.alt": {
-      "h": "77c9ffa1c576",
-      "t": "Eine erfundene Notizseite für ein Picknick am Hafen in Brave. Die Seite scrollt an farbigen Karten vorbei nach unten, hält kurz an und scrollt dann wieder nach oben."
+      "h": "59a2339737d2",
+      "t": "Lofoten in Brave durchsuchen, dann mit einem Klick zwei Orte nebeneinander in der geteilten Ansicht sehen."
     },
     "rev:brave:perf": {
       "h": "80b89a621d60",
@@ -595,10 +595,6 @@
     "rev:brave:story:can-i-bring-everything-from-chrome.b[3].img[0].detail": {
       "h": "64759ebf5596",
       "t": "Importoptionen"
-    },
-    "rev:brave:quickTake": {
-      "h": "5553f135ff1f",
-      "t": "Wähle **Brave**, wenn dir ein eingebauter Werbeblocker wichtig ist. Bleib bei Chrome, wenn du deine Geräte über dein Google-Konto synchronisieren willst."
     }
   }
 }

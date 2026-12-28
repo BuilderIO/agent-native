@@ -14,8 +14,6 @@ export const wordcraft: AppGuide = {
   id: "wordcraft",
   name: "WordCraft",
   path: "/apps/reviews/wordcraft/",
-  quickTake:
-    "Use **WordCraft** for solo drafts. Save before reloading the web edition because there’s no version history to fall back on.",
   title: "WordCraft review 2027: A free Microsoft Word alternative",
   description:
     "WordCraft is a free word processor with Word’s tabs, styles and review tools, for documents you write and edit on your own. It can’t run Word macros or edit live with colleagues.",
@@ -46,7 +44,7 @@ export const wordcraft: AppGuide = {
   ],
   verdict: {
     intro:
-      "Check page breaks before sending a report. Long tables can add pages to PDFs made with **WordCraft**’s command-line tool.",
+      "**WordCraft** gives solo writers familiar Word tools for free. Keep Word for macros or editing a document with teammates in real time.",
     good: [
       "**Word’s tools are where you expect them.** Look under References for footnotes, Review for tracked changes and Insert for equations.",
       "**See who changed each passage.** Each reviewer gets a color, and you can accept or reject edits one at a time.",
@@ -57,6 +55,7 @@ export const wordcraft: AppGuide = {
       "**Save a copy before you reload.** In WordCraft 0.21.0 on the web, AutoSave was off. We accepted the browser warning and lost our unsaved edit. There’s no version history to fall back on.",
       "**It’s for one writer at a time.** Keep Word if you need to edit together or run Word macros.",
       "**Page numbers can differ from Word’s.** Long tables stretched a budget by several pages.",
+      "**Check a table after you paste it into another app.** One of the three tables we cut from WordCraft arrived as plain text. In NoteCraft, tables also took in the lines around them as extra rows.",
     ],
   },
   headline: "Does WordCraft feel like Microsoft Word?",

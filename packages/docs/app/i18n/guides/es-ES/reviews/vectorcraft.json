@@ -483,10 +483,6 @@
     "rev:vectorcraft:story:print-and-type.b[3].img[0].detail": {
       "h": "a40174995a7d",
       "t": "Detalle de la placa Cyan"
-    },
-    "rev:vectorcraft:quickTake": {
-      "h": "31dd84c21b12",
-      "t": "Prueba **VectorCraft** para crear gráficos SVG desde cero. Conserva el archivo de Illustrator si el cliente necesita editar los efectos."
     }
   }
 }

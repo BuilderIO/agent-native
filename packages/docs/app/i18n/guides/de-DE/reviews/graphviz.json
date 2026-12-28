@@ -588,10 +588,6 @@
       "h": "3c7e65e4541c",
       "t": "**Excalidraw war bei unseren drei Flussdiagramm-Aufgaben insgesamt am schnellsten.** Graphviz Online hat den Graphen am schnellsten geöffnet, war aber beim Ändern einer Beschriftung oder beim Austauschen des Graphen deutlich langsamer als die beiden anderen. OmniGraffle war beim Öffnen am langsamsten."
     },
-    "rev:graphviz:quickTake": {
-      "h": "44f46f902761",
-      "t": "Wähle **Graphviz Online**, wenn dein Diagramm als Verbindungsliste beginnt. Halte sensible Diagramme von geteilten Links fern."
-    },
     "rev:graphviz:v.bad[4]": {
       "h": "7e39f6df81ed",
       "t": "**Sehr große Karten können im Browser fehlschlagen.** Eine Person berichtete 2022, ein großes Diagramm sei im Web-Editor fehlgeschlagen."

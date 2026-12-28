@@ -1041,8 +1041,8 @@
       "t": "Editar e salvar um arquivo Word de 116,000 palavras"
     },
     "cmp:google-docs:trial.summary": {
-      "h": "25488a639852",
-      "t": "**O WordCraft e o LibreOffice Writer substituíram uma palavra em um documento longo, desfizeram a mudança e salvaram um arquivo Word antes do Google Docs em um Mac.** O LibreOffice Writer foi o mais rápido para substituir e salvar, e o WordCraft para desfazer. Deixamos a colagem de fora porque o texto não apareceu na edição web do WordCraft publicada pelos criadores. Na versão que o Get instala, uma linha de texto simples colou com Command-V normalmente."
+      "h": "208f3442d3c6",
+      "t": "**O WordCraft e o LibreOffice Writer substituíram uma palavra ao longo de um documento longo, desfizeram e salvaram um arquivo Word antes do Google Docs em um Mac.** O LibreOffice Writer foi o mais rápido ao substituir e salvar, e o WordCraft ao desfazer. Deixamos a colagem de fora porque o texto não apareceu na edição web do WordCraft publicada por seus criadores. Na versão que o Get instala, tanto texto simples quanto texto formatado colaram com Command-V como deveriam."
     },
     "cmp:google-docs:trial.method": {
       "h": "4afb1eaa7405",
@@ -1083,6 +1083,10 @@
     "alt:google-docs:app:wordcraft.slides[5].alt": {
       "h": "564dd1dd5b34",
       "t": "Um boletim informativo com uma foto larga de nebulosa no WordCraft"
+    },
+    "orig:google-docs:perf.summary": {
+      "h": "208f3442d3c6",
+      "t": "**O WordCraft e o LibreOffice Writer substituíram uma palavra ao longo de um documento longo, desfizeram e salvaram um arquivo Word antes do Google Docs em um Mac.** O LibreOffice Writer foi o mais rápido ao substituir e salvar, e o WordCraft ao desfazer. Deixamos a colagem de fora porque o texto não apareceu na edição web do WordCraft publicada por seus criadores. Na versão que o Get instala, tanto texto simples quanto texto formatado colaram com Command-V como deveriam."
     }
   }
 }

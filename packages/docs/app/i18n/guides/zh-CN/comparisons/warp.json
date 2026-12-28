@@ -132,22 +132,6 @@
       "h": "b8b74190ed00",
       "t": "Ghostty 是一款免费开源终端，**打开后直接进入 shell，没有账户要求或 AI 界面**。"
     },
-    "alt:warp:app:ghostty.slides[0].alt": {
-      "h": "3bcf96409152",
-      "t": "Ghostty 有个搜 reftable 的搜索框，四个匹配里一个橙色标出，其余黄色。"
-    },
-    "alt:warp:app:ghostty.slides[1].alt": {
-      "h": "9d542298efef",
-      "t": "Ghostty 显示项目文件列表和三项通过的检查。窗口一分为二，右侧运行 git status，分隔线变宽后恢复，随后右侧窗格关闭。"
-    },
-    "alt:warp:app:ghostty.slides[2].alt": {
-      "h": "655e7d347a56",
-      "t": "Ghostty 的命令面板在 Git log 上打开，已输入 split，有四个匹配动作。"
-    },
-    "alt:warp:app:ghostty.slides[3].alt": {
-      "h": "eda3fc157508",
-      "t": "一个 Ghostty 窗口，左边是 Git log，右上是改过的文件列表，下方是 git status。"
-    },
     "alt:warp:app:ghostty.rev.intro": {
       "h": "5c0c3578998d",
       "t": "**如果你希望终端不打扰你，Ghostty 最合适**，前提是你愿意通过编辑文本文件来调整设置。"
@@ -724,9 +708,13 @@
       "h": "3de26845a16d",
       "t": "Lobsters, 2026"
     },
-    "alt:warp:app:ghostty.slides[1].clip.alt": {
-      "h": "9d542298efef",
-      "t": "Ghostty 显示项目文件列表和三项通过的检查。窗口一分为二，右侧运行 git status，分隔线变宽后恢复，随后右侧窗格关闭。"
+    "alt:warp:app:ghostty.slides[0].alt": {
+      "h": "15a80b0093c3",
+      "t": "Ghostty 在更改的文件和 git status 旁显示 Git log。"
+    },
+    "alt:warp:app:ghostty.slides[1].alt": {
+      "h": "2cca66c00fca",
+      "t": "在 Ghostty 的命令面板中搜索 split。"
     }
   }
 }

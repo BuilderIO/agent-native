@@ -499,10 +499,6 @@
     "rev:texturecraft:story:game-textures.clip.alt": {
       "h": "5ed29f06f67e",
       "t": "En TextureCraft, Budget maps enumera cuánta memoria necesitan los mapas de textura de un jarrón de ladrillo y su soporte. Elegir formatos comprimidos sin niveles mip baja el total de 29.33 MB a 7 MB. Después se cierra la ventana."
-    },
-    "rev:texturecraft:quickTake": {
-      "h": "1e9a4751ec88",
-      "t": "Empieza de cero en **TextureCraft** si quieres pintar sobre una textura plana y ver cada pincelada en el modelo."
     }
   }
 }

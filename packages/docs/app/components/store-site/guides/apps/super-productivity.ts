@@ -12,8 +12,6 @@ export const superProductivity: AppGuide = {
   performance: localTasksPerformance.summary,
   name: "Super Productivity",
   path: "/apps/reviews/super-productivity/",
-  quickTake:
-    "For phone sync, get **Super Productivity** from its maker. The Agent-Native edition keeps tasks on one computer.",
   title: "Super Productivity review: does Todoist know how long your day is?",
   description:
     "Super Productivity is a free to-do list with a timer and a day planner that adds up your time estimates, for people who plan their work by the hour. It suits one person at one computer; Todoist fits better if you add tasks from your phone all day or share projects.",
@@ -26,7 +24,7 @@ export const superProductivity: AppGuide = {
   slides: [clipSlide(superProductivityPriority)],
   verdict: {
     intro:
-      "An afternoon’s work can disappear from your daily total in **Super Productivity** if you leave the time estimate blank.",
+      "**Super Productivity** helps you plan your day and track how long each task takes. Todoist is better for planning work with teammates.",
     good: [
       "**You can compare your estimate with the time you spent.** A timer on each task shows where the hours went, which helps if you bill by the hour.",
       "**You can see if the work will fit.** The planner adds up your estimates for each day, and a task without an estimate adds nothing to the total, so allow for those yourself.",

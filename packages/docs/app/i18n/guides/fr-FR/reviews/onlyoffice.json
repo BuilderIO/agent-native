@@ -53,8 +53,8 @@
       "t": "ONLYOFFICE vous permet de modifier gratuitement des fichiers Word hors ligne. Nous avons vérifié ce qu’il advenait des sauts de page, des commentaires et du suivi des modifications lorsque nous enregistrions une copie pour quelqu’un qui utilise Word."
     },
     "rev:onlyoffice:v.intro": {
-      "h": "56c5225d7ebd",
-      "t": "Le nombre de pages peut rester identique même quand les commentaires perdent leur place dans un document enregistré par **ONLYOFFICE Document Editor**."
+      "h": "bc419a47d55a",
+      "t": "**ONLYOFFICE Document Editor** vous permet de travailler gratuitement sur des fichiers Word hors ligne. Pour collaborer en direct, vous aurez besoin d’un service ou d’un serveur connecté."
     },
     "rev:onlyoffice:v.good[0]": {
       "h": "5178c65ea000",
@@ -711,10 +711,6 @@
     "rev:onlyoffice:story:writing-together.img[0].detail": {
       "h": "9cb6dbef67ba",
       "t": "Coédition en direct"
-    },
-    "rev:onlyoffice:quickTake": {
-      "h": "f4dede00ccaa",
-      "t": "Utilisez **ONLYOFFICE Document Editor** hors ligne par vous-même. L’édition à plusieurs demande un service ou un serveur connecté."
     },
     "rev:onlyoffice:v.bad[3]": {
       "h": "9656bc3fde6c",

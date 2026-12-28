@@ -26,6 +26,33 @@ function note(text: PictureNote, ...files: string[]) {
 
 credit(
   {
+    text: "Wikivoyage, Ximonic, Inkey and Lukas Beck",
+    href: "/store-preview/apps/CREDITS.txt",
+  },
+  "/store-preview/apps/brave.webp",
+  "/store-preview/apps/brave-clip.webp",
+);
+credit(
+  {
+    text: "Wikivoyage, Ximonic, Inkey, Lukas Beck, Nick Csakany and Marcok",
+    href: "/store-preview/apps/CREDITS.txt",
+  },
+  "/store-preview/apps/brave-clip.mp4",
+);
+credit(
+  {
+    text: "Fog Mountains by Matt Bango",
+    href: "https://stocksnap.io/photo/fog-mountains-VPT6IXPXNV",
+    license: {
+      name: "CC0 1.0",
+      href: "https://creativecommons.org/publicdomain/zero/1.0/",
+    },
+  },
+  "/store-preview/apps/photocraft-clip.mp4",
+  "/store-preview/apps/photocraft-clip.webp",
+);
+credit(
+  {
     text: "Cathedral photograph by Wilfredo Rodríguez",
     href: "https://commons.wikimedia.org/wiki/File:Catedral_da_S%C3%A9_em_S%C3%A3o_Paulo.jpg",
     license: {
@@ -606,7 +633,7 @@ credit(
 );
 credit(
   libraryOfCongress("https://www.loc.gov/item/2011630340/"),
-  "/store-preview/guides/photocraft/photocraft-blend-clip.mp4",
+  "/store-preview/guides/photocraft/photocraft-blend-clip.webp",
 );
 credit(
   libraryOfCongress("https://www.loc.gov/item/2015630916/"),
@@ -686,10 +713,6 @@ note(
   "/store-preview/mods/openpencil-copy-all-text-result.webp",
   "/store-preview/guides/acrobat/organize-pdfcraft-clip.mp4",
   "/store-preview/guides/acrobat/organize-pdfcraft-clip.webp",
-  "/store-preview/guides/acrobat/redaction-pdfcraft-clip.mp4",
-  "/store-preview/guides/acrobat/redaction-pdfcraft-clip.webp",
-  "/store-preview/guides/pdfcraft-review/redact-pdfcraft-clip.mp4",
-  "/store-preview/guides/pdfcraft-review/redact-pdfcraft-clip.webp",
   "/store-preview/guides/word/contract-wordcraft-clip.mp4",
   "/store-preview/guides/word/contract-wordcraft-clip.webp",
   "/store-preview/guides/word/paper-wordcraft-clip.mp4",
@@ -949,8 +972,6 @@ note(
   "/store-preview/guides/pdfcraft-review/pdfcraft-forms.mp4",
   "/store-preview/guides/pdfcraft-review/pdfcraft-forms.webp",
   "/store-preview/guides/notecraft/notecraft-ocr-search-results.webp",
-  "/store-preview/guides/wispr-flow/handy-dictation-clip.mp4",
-  "/store-preview/guides/wispr-flow/handy-dictation-clip.webp",
   "/store-preview/guides/onlyoffice/onlyoffice-writing-together.webp",
   "/store-preview/guides/google-chrome/brave-import-chrome.webp",
   "/store-preview/guides/vectorcraft/vectorcraft-cyan-detail.webp",

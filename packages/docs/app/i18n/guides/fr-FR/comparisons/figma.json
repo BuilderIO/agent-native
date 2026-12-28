@@ -132,42 +132,6 @@
       "h": "c29f586e7bb6",
       "t": "FigCraft vous permet de concevoir hors ligne et de **relier des écrans dans un prototype cliquable** sans compte."
     },
-    "alt:figma:app:figcraft.slides[0].alt": {
-      "h": "2ee0c68984a5",
-      "t": "Écran d’une application de café dans la vue développeur de FigCraft, avec les dimensions, la position, l’arrondi des coins, la couleur et le CSS du bouton sélectionné dans le panneau de droite"
-    },
-    "alt:figma:app:figcraft.slides[1].alt": {
-      "h": "f2b03ef2bd4c",
-      "t": "FigCraft avec une affiche plate appelée First light, un soleil jaune derrière des collines violettes. Le pointeur traîne le soleil dans le ciel puis le ramène derrière les collines."
-    },
-    "alt:figma:app:figcraft.slides[1].clip.alt": {
-      "h": "f2b03ef2bd4c",
-      "t": "FigCraft avec une affiche plate appelée First light, un soleil jaune derrière des collines violettes. Le pointeur traîne le soleil dans le ciel puis le ramène derrière les collines."
-    },
-    "alt:figma:app:figcraft.slides[2].alt": {
-      "h": "7a6a036a9def",
-      "t": "Un rectangle dans FigCraft passe de coins nets à coins arrondis et inversement quand le rayon de coin change."
-    },
-    "alt:figma:app:figcraft.slides[2].clip.alt": {
-      "h": "7a6a036a9def",
-      "t": "Un rectangle dans FigCraft passe de coins nets à coins arrondis et inversement quand le rayon de coin change."
-    },
-    "alt:figma:app:figcraft.slides[3].alt": {
-      "h": "1f91248d3356",
-      "t": "Espacement de la mise en page automatique de FigCraft ajusté sur une maquette fictive de carte de ferry."
-    },
-    "alt:figma:app:figcraft.slides[4].alt": {
-      "h": "1c5d1d3f30e4",
-      "t": "FigCraft avec une affiche, une couverture de programme et un billet côte à côte, tous illustrés de l’estampe du mont Fuji de Hokusai. L’affiche est sélectionnée, avec les pages et les calques à gauche, et ses dimensions et couleurs à droite."
-    },
-    "alt:figma:app:figcraft.slides[5].alt": {
-      "h": "f7759dc703ff",
-      "t": "Déplacement d’une carte fictive « Mountain Weather » sur la zone de travail dans FigCraft."
-    },
-    "alt:figma:app:figcraft.slides[5].clip.alt": {
-      "h": "f7759dc703ff",
-      "t": "Déplacement d’une carte fictive « Mountain Weather » sur la zone de travail dans FigCraft."
-    },
     "alt:figma:app:figcraft.rev.intro": {
       "h": "de576b33c7a3",
       "t": "**Un projet individuel peut rester sur votre ordinateur.** Pour utiliser des composants partagés, FigCraft a besoin d’un serveur auquel les versions installées depuis Get ne peuvent pas accéder."
@@ -185,8 +149,8 @@
       "t": "**Essayez une nouvelle mise en page sans perdre l’ancienne.** Vous pouvez nommer et conserver les versions précédentes dans le même fichier."
     },
     "alt:figma:app:figcraft.rev.good[3]": {
-      "h": "327d7fa3558d",
-      "t": "**Modifiez la couleur d’un bouton en un seul endroit.** Les quatre copies liées ont toutes repris la nouvelle couleur."
+      "h": "c8e9544df599",
+      "t": "**Changez la couleur du bouton principal et les copies liées se mettent à jour ensemble.**"
     },
     "alt:figma:app:figcraft.rev.bad[0]": {
       "h": "c142b766058b",
@@ -792,10 +756,6 @@
       "h": "541823f5d23f",
       "t": "Texte sélectionné sous le titre dans le design IT-Wallet dans OpenPencil, qui avertit que cinq polices sont indisponibles ou substituées"
     },
-    "alt:figma:app:figcraft.slides[3].clip.alt": {
-      "h": "1f91248d3356",
-      "t": "Espacement de la mise en page automatique de FigCraft ajusté sur une maquette fictive de carte de ferry."
-    },
     "alt:figma:app:openpencil.slides[1].clip.alt": {
       "h": "48e74ea314de",
       "t": "La carte Summit Pass dans OpenPencil. Le remplissage corail du badge EARLY ACCESS est glissé dans le sélecteur de couleur jusqu’au bleu royal #4AB7FF, puis annulé pour revenir au corail."
@@ -847,6 +807,14 @@
     "cmp:figma:speed[FigCraft]": {
       "h": "1256d1b10d2d",
       "t": "La note de FigCraft porte sur la consultation du même fichier que dans Figma, pas sur la modification. OpenPencil et Agent-Native Design ont été notés sur la modification."
+    },
+    "alt:figma:app:figcraft.slides[0].alt": {
+      "h": "0872cc2da6cf",
+      "t": "Six cartes de voyage passent sur moins de colonnes à mesure que la page rétrécit dans FigCraft."
+    },
+    "alt:figma:app:figcraft.slides[0].clip.alt": {
+      "h": "0872cc2da6cf",
+      "t": "Six cartes de voyage passent sur moins de colonnes à mesure que la page rétrécit dans FigCraft."
     }
   }
 }

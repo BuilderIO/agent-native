@@ -141,8 +141,8 @@
       "t": "**Zen 提供 Arc 导入器。**Zen 表示可以导入 Arc 的空间、固定标签页、文件夹和标签页名称。Zen 表示，你可以为每个空间设置独立的登录信息，也可以在当前阅读页面上方打开链接。"
     },
     "alt:arc:app:zen.bad": {
-      "h": "62a7bc83ef78",
-      "t": "**你的 Chrome 扩展无法保留。** Zen 使用 Firefox 附加组件，且没有手机应用。两个公开的 Widevine 测试视频在 Mac 上的 Zen 1.28b 中播放成功。我们没有测试 Netflix。"
+      "h": "dda4e5af842e",
+      "t": "**你的 Chrome 扩展无法保留。** Zen 使用 Firefox 附加组件，且没有手机应用。"
     },
     "alt:arc:app:zen.slides[0].alt": {
       "h": "15ca3e86dae9",
@@ -157,8 +157,8 @@
       "t": "**移除 Arc 前请先检查你固定的标签页。** Mac 版 Zen 提供了导入选项。我们未能使用真实的 Arc 空间测试迁移效果。"
     },
     "alt:arc:app:zen.rev.good[1]": {
-      "h": "bb8abaa49c42",
-      "t": "**链接依然会进入应去的空间。** 在 Mac 上的 Zen 1.28b 中，点击页面上符合条件的链接会切换到我们选定的空间。从其他应用打开同一个链接时，它会以背景标签页的形式放入该空间。"
+      "h": "51823858f33c",
+      "t": "**将链接发送到正确的空间。** 在 Zen 中点击匹配的链接即可切换空间。从其他应用打开的链接会在后台指定的空间中打开。"
     },
     "alt:arc:app:zen.rev.good[2]": {
       "h": "f18999c6c27e",
@@ -173,8 +173,8 @@
       "t": "**你的 Chrome 扩展无法跟着迁移。**很多扩展都有 Firefox 版本，但并非全部。有位迁移后一直使用 Zen 的用户表示，有些扩展的体验会变差。"
     },
     "alt:arc:app:zen.rev.bad[1]": {
-      "h": "cc092ca14b0e",
-      "t": "**我们没有在 Zen 中试用 Netflix 本身。** 在 Mac 上的 1.28b 中，一个受保护的测试视频可以播放。Zen 曾表示 1.27.1b 无法播放受保护视频。"
+      "h": "2af3a84e8fff",
+      "t": "**切换前请先试用你的流媒体服务。** Zen 可以在 Mac 上播放受保护视频，但我们没有测试 Netflix。"
     },
     "alt:arc:app:zen.rev.bad[2]": {
       "h": "3d515abb0cb3",
@@ -449,12 +449,12 @@
       "t": "由 Arc 的开发商提供，可用于导入空间和密码"
     },
     "orig:arc:perf.summary": {
-      "h": "80b89a621d60",
-      "t": "**Zen 在全部三项任务中都领先于 Chrome 和 Brave。** 差距最大的是绘制缩略图。"
+      "h": "84afbc615f21",
+      "t": "**Zen 绘制缩略图的速度快于 Chrome 和 Brave。** 这是 macOS 上三个高负载本地页面中最大的差距。Zen 打开长篇手册和对大型表格排序的速度也更快。"
     },
     "orig:arc:perf.scope": {
-      "h": "57778abae4c2",
-      "t": "三项任务，每项在一台 Mac mini 上测试三轮。"
+      "h": "566b0b4dc2e0",
+      "t": "存储在一台 Mac mini 上的三个高负载页面，各测试三轮。这些评分并不衡量网站的加载速度。"
     },
     "orig:arc:perf.method": {
       "h": "1bd078dc1e7d",
@@ -505,8 +505,8 @@
       "t": "Brave：标签页组。"
     },
     "cmp:arc:row:peek-at-a-link-without-leaving-the-page.note": {
-      "h": "936e242f632f",
-      "t": "Zen：这项功能叫 Glance。在 Brave 中，无论悬停、右键菜单还是按 Shift 点击，我们都没有看到预览；不过 Brave 可以在分屏视图中将链接打开在页面旁边。我们没有测试 Option 点击或鼠标中键点击。"
+      "h": "27b7e281df52",
+      "t": "Zen 将其链接预览功能称为 Glance。在 Brave 中，你可以在分屏视图中将链接打开在当前页面旁边。"
     },
     "cmp:arc:row:chrome-extensions.note": {
       "h": "bd31459968d5",
@@ -533,8 +533,8 @@
       "t": "Zen：这也叫 Boosts。Brave：需要使用扩展程序。"
     },
     "cmp:arc:row:netflix-and-other-protected-video.note": {
-      "h": "85b5d3b5660e",
-      "t": "一个受保护的测试视频在 Mac 上的 Zen 1.28b 和 Brave 1.101.68 中可以播放。Brave 需要先开启 Widevine。我们没有试用 Netflix 本身。Zen 曾表示 1.27.1b 无法播放受保护视频。Arc 无法测试：在 Mac 上全新安装 Arc 1.178.2 后只显示告别信息，没有任何登录方式。"
+      "h": "7643e4f49e05",
+      "t": "Zen 和 Brave 在 Mac 上都可以播放受保护视频。在 Brave 中，需要先开启 Widevine。我们没有测试 Netflix。Arc 已不再允许登录。"
     },
     "cmp:arc:row:your-arc-spaces-imported.note": {
       "h": "486d4bfa5dbb",
@@ -577,8 +577,8 @@
       "t": "**用起来很像 Arc。**"
     },
     "cmp:arc:fb[1].miss": {
-      "h": "b9e7e0fb0d2b",
-      "t": "**速度快，网站显示也正常。** Zen 使用 Firefox 的引擎，有些网站在这个引擎上表现不太好。"
+      "h": "ef7c5cd8b8bb",
+      "t": "**内存占用高且出现卡顿。** 一位 M1 Max 用户发现 Zen 变慢。另一个人则表示它在较旧的电脑上运行良好。"
     },
     "cmp:arc:fb[1].q[0].text": {
       "h": "ee82122657af",
@@ -629,8 +629,8 @@
       "t": "Hacker News，2025"
     },
     "cmp:arc:trial.summary": {
-      "h": "80b89a621d60",
-      "t": "**Zen 在全部三项任务中都领先于 Chrome 和 Brave。** 差距最大的是绘制缩略图。"
+      "h": "84afbc615f21",
+      "t": "**Zen 绘制缩略图的速度快于 Chrome 和 Brave。** 这是 macOS 上三个高负载本地页面中最大的差距。Zen 打开长篇手册和对大型表格排序的速度也更快。"
     },
     "cmp:arc:trial.method": {
       "h": "1bd078dc1e7d",

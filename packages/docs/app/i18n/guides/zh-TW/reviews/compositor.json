@@ -57,8 +57,8 @@
       "t": "Compositor 適合使用較新款 Mac、想要簡單照片編輯器，而且主要分享完成圖片的人。如果您需要交換分層 PSD，請繼續使用 Photoshop。"
     },
     "rev:compositor:v.intro": {
-      "h": "5afb05a95703",
-      "t": "在 **Compositor** 裡仍可編輯的標題，在把海報傳給 Photoshop 時可能變成像素。"
+      "h": "b5ee04383d2a",
+      "t": "**Compositor** 非常適合在 Apple 晶片的 Mac 上快速編輯相片。如果客戶需要編輯你 PSD 中的文字，請繼續使用 Photoshop。"
     },
     "rev:compositor:v.good[0]": {
       "h": "62e667f35c5d",
@@ -87,18 +87,6 @@
     "rev:compositor:win.alt": {
       "h": "1c11885b5099",
       "t": "Compositor 中開啟的高山湖泊照片，畫面可見工具列和「圖層」面板"
-    },
-    "rev:compositor:slides[0].alt": {
-      "h": "19bc19607a9e",
-      "t": "匯入 Compositor 的 Riviera 旅行海報，包含五個獨立圖層"
-    },
-    "rev:compositor:slides[0].caption": {
-      "h": "28c782d58d63",
-      "t": "五個圖層都維持獨立。"
-    },
-    "rev:compositor:slides[1].alt": {
-      "h": "ec5903d2b3a0",
-      "t": "Compositor 中的太陽已移到 Riviera 海岸線後方左側"
     },
     "rev:compositor:perf": {
       "h": "83e45d2b5490",
@@ -696,9 +684,9 @@
       "h": "131851b927e3",
       "t": "Mac 版 Compositor 1.9.5 裡有一張合成圖層海報，由海天與沙地漸變、太陽圓盤和 WORKSHOP 標題文字層組成，雙擊標題輸入 ATELIER 會編輯畫布上的詞而圖層名仍為 WORKSHOP，然後復原即恢復 WORKSHOP"
     },
-    "rev:compositor:quickTake": {
-      "h": "99034c589d6d",
-      "t": "在 Apple silicon 上做自己的圖形請選擇 **Compositor**。期待可編輯 PSD 的客戶請保留 Photoshop。"
+    "rev:compositor:slides[0].alt": {
+      "h": "f525db79a677",
+      "t": "Riviera 海報在 Compositor 中開啟，包含五個獨立圖層。"
     }
   }
 }

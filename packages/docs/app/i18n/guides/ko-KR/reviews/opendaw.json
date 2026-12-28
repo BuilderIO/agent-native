@@ -463,10 +463,6 @@
     "rev:opendaw:story:saving.clip.alt": {
       "h": "95be6411a97d",
       "t": "시딩된 드럼과 베이스 프로젝트가 있는 openDAW Studio 웹 앱에서 앱 메뉴가 휴대용 .odb 번들을 위한 Save Bundle File to Disk를 강조 표시하고, Escape를 누르면 메뉴가 닫혀 프로젝트로 돌아갑니다"
-    },
-    "rev:opendaw:quickTake": {
-      "h": "e001144e855f",
-      "t": "내장 악기를 위해 **openDAW**를 써 보세요. VST 플러그인에 의존하는 파트는 오디오로 가져오세요."
     }
   }
 }

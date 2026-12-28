@@ -369,8 +369,8 @@
       "t": "Alle drei eignen sich für alltägliches Kopieren, Verschieben und Umbenennen. **RustyFiles und muCommander zeigen zwei Ordner nebeneinander an und öffnen ZIP-Dateien, ohne sie zu entpacken.** Finder ist weiterhin am besten mit iCloud, AirDrop und dem Rest Ihres Mac verbunden."
     },
     "cmp:finder:takeaway": {
-      "h": "a48aeda53ecd",
-      "t": "**Bleibe bei Finder**, wenn er tut, was du brauchst, du in iCloud lebst oder dein Mac etwas Älteres als macOS 26 ausführt.\n\n**Füge RustyFiles neben Finder hinzu**, wenn du Fotos sortierst, Projekte ablieferst oder oft zwischen zwei Ordnern arbeitest. Seine Mac-App ist noch in der Beta, und seine ZIPs können verknüpfte Dateien und Ausführungs-Flags verlieren.\n\n**Füge muCommander hinzu**, wenn du den ganzen Tag Dateien zwischen Ordnern verschiebst, Ordner vergleichst oder dich mit Servern verbindest. Es ist nicht in Apps & Mods.\n\nSieh dir ForkLift an, wenn du zwei Bereiche von einer länger etablierten Mac-App willst und nichts dagegen hast zu zahlen. Es ist nicht in Apps & Mods, und wir haben es nicht bewertet."
+      "h": "c9a7f7079c2c",
+      "t": "**Bleibe bei Finder**, wenn er tut, was du brauchst, du in iCloud lebst oder dein Mac etwas Älteres als macOS 26 ausführt.\n\n**Füge RustyFiles neben Finder hinzu**, wenn du Fotos sortierst, Projekte ablieferst oder oft zwischen zwei Ordnern arbeitest. Seine Mac-App ist noch in der Beta, und seine ZIPs können verknüpfte Dateien und Ausführungs-Flags verlieren.\n\n**Füge muCommander hinzu**, wenn du den ganzen Tag Dateien zwischen Ordnern verschiebst, Ordner vergleichst oder dich mit Servern verbindest. Es ist ein separater Download.\n\nSieh dir ForkLift an, wenn du zwei Bereiche von einer länger etablierten Mac-App willst und nichts dagegen hast zu zahlen."
     },
     "cmp:finder:method": {
       "h": "b86997167ea2",
@@ -421,8 +421,8 @@
       "t": "RustyFiles: Es öffnet Intelligente Ordner, die Sie im Finder erstellen. muCommander: Wir haben in seiner Funktionsliste keine Unterstützung für Intelligente Ordner gefunden."
     },
     "cmp:finder:row:connect-to-a-server.note": {
-      "h": "641dbb1d1932",
-      "t": "Im Finder nimmt Mit Server verbinden im Gehe-zu-Menü die Adresse eines Servers, ohne dass für diesen Leitfaden eine Verbindung hergestellt wurde. RustyFiles Ja stammt aus seiner Dokumentation, hier ebenfalls ungetestet. muCommanders Hersteller sagen, es verbinde sich mit FTP-, SFTP-, SMB- und NFS-Servern."
+      "h": "9f597dc0fd29",
+      "t": "Wähle im Finder Gehe zu > Mit Server verbinden und gib die Serveradresse ein. RustyFiles führt Serververbindungen in seiner Dokumentation auf. muCommander führt FTP, SFTP, SMB und NFS auf."
     },
     "cmp:finder:row:look-inside-a-zip-without-unpacking-it.note": {
       "h": "1485b30a1071",

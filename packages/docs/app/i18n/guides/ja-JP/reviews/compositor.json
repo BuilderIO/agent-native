@@ -57,8 +57,8 @@
       "t": "新しいMacを使っていて、シンプルな写真編集アプリを探している方や、完成した画像を主に共有する方にはCompositorが向いています。レイヤー付きPSDをやり取りするなら、Photoshopを使い続けましょう。"
     },
     "rev:compositor:v.intro": {
-      "h": "5afb05a95703",
-      "t": "**Compositor** でまだ編集できる見出しも、ポスターをPhotoshopへ送るとピクセルになることがあります。"
+      "h": "b5ee04383d2a",
+      "t": "**Compositor** は、Apple silicon Mac での素早い写真編集に適しています。クライアントが PSD 内のテキストを編集する必要がある場合は、Photoshop を使い続けましょう。"
     },
     "rev:compositor:v.good[0]": {
       "h": "62e667f35c5d",
@@ -87,18 +87,6 @@
     "rev:compositor:win.alt": {
       "h": "1c11885b5099",
       "t": "ツールバーとレイヤーパネルを表示したCompositorで、アルプスの湖の写真を開いた画面"
-    },
-    "rev:compositor:slides[0].alt": {
-      "h": "19bc19607a9e",
-      "t": "5つのレイヤーに分かれたリヴィエラの旅行ポスターをCompositorに読み込んだ画面"
-    },
-    "rev:compositor:slides[0].caption": {
-      "h": "28c782d58d63",
-      "t": "5つのレイヤーはすべて分かれたままです。"
-    },
-    "rev:compositor:slides[1].alt": {
-      "h": "ec5903d2b3a0",
-      "t": "Compositorで太陽をリヴィエラの海岸線の背後、左側に移動した画面"
     },
     "rev:compositor:perf": {
       "h": "83e45d2b5490",
@@ -696,9 +684,9 @@
       "h": "131851b927e3",
       "t": "Mac 用 Compositor 1.9.5 で海と砂のグラデーション、太陽円盤、WORKSHOP 見出しテキストレイヤーからなる合成レイヤーポスターを表示し、見出しをダブルクリックして ATELIER と入力するとレイヤー名が WORKSHOP のままキャンバスの単語が編集され、元に戻すと WORKSHOP に復元されます"
     },
-    "rev:compositor:quickTake": {
-      "h": "99034c589d6d",
-      "t": "Apple siliconでの自分のグラフィックスには **Compositor** を選んでください。編集可能なPSDを期待するクライアントにはPhotoshopを残してください。"
+    "rev:compositor:slides[0].alt": {
+      "h": "f525db79a677",
+      "t": "RivieraのポスターがCompositorで5つの個別レイヤーとして開く。"
     }
   }
 }

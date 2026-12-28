@@ -53,8 +53,8 @@
       "t": "Agent-Native Calendar 在 Google Calendar 之上增加了多帳號規劃、找時段和預約連結。看看它增加了什麼，以及 Google Calendar 在哪裡勝出。"
     },
     "rev:calendar:v.intro": {
-      "h": "9b97c60ed3f6",
-      "t": "跨時區安排日程？**Agent-Native Calendar** 會把兩個城市的時鐘並排顯示，並讓活動留在 Google Calendar 中。"
+      "h": "c8b7ff402761",
+      "t": "**Agent-Native Calendar** 能協助你在辦公桌前協調多個 Google 日曆的時間。手機上則可保留 Google Calendar 來接收提醒通知。"
     },
     "rev:calendar:v.good[0]": {
       "h": "6c04f3692d0e",
@@ -499,10 +499,6 @@
     "rev:calendar:story:week-planning.b[3].img[0].alt": {
       "h": "25c1d8a13c42",
       "t": "Agent-Native Calendar 中一個合成的一週，側邊欄有 Scheduling、Meet with 和 My calendars，活動面板有 Find a new time，還有選用的 Conflict Preview mod 為一場重疊會議建議了 1 PM 和 2 PM"
-    },
-    "rev:calendar:quickTake": {
-      "h": "a220dc4c2619",
-      "t": "在辦公桌前規劃時請使用 **Agent-Native Calendar**。手機提醒和匯入重複活動請保留 Google Calendar。"
     }
   }
 }

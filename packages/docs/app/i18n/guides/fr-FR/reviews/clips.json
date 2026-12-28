@@ -53,8 +53,8 @@
       "t": "Agent-Native Clips vous permet de raccourcir gratuitement des enregistrements d’écran. Découvrez quand configurer votre propre stockage et quand garder Loom."
     },
     "rev:clips:v.intro": {
-      "h": "94ad24eead01",
-      "t": "Vous pouvez annuler une coupe dans **Agent-Native Clips**. Mieux vaut décider qui peut regarder avant d’enregistrer."
+      "h": "cffebf1bc35f",
+      "t": "**Agent-Native Clips** vous permet d’enregistrer et de couper des vidéos d’écran gratuitement. Vérifiez les options de partage avant d’envoyer un lien. Par défaut, toute personne disposant du lien peut regarder."
     },
     "rev:clips:v.good[0]": {
       "h": "010ff3e107ae",
@@ -415,10 +415,6 @@
     "rev:clips:story:comments.clip.alt": {
       "h": "8832efe9f6f5",
       "t": "Agent-Native Clips affichant une démonstration fictive de Juniper Supply en pause au début. En cliquant sur l'horodatage 0:08 du commentaire, le lecteur passe directement à Delivery and settings, le commentaire étant mis en évidence sur la timeline, puis un retour en arrière ramène au début."
-    },
-    "rev:clips:quickTake": {
-      "h": "0ae7ec90c185",
-      "t": "Vérifiez le partage avant d’enregistrer dans **Agent-Native Clips**. Les nouveaux enregistrements sont publics par défaut."
     }
   }
 }

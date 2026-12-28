@@ -174,8 +174,7 @@ it("draws an app's icon the same way everywhere on a guide", async () => {
 });
 
 it.each([
-  // oracle-change: A clip shows a short credit and no caption, and this one uses an archive photo.
-  ["photoshop", "photocraft", "https://www.loc.gov/item/2011630340/"],
+  // oracle-change: Only Lightroom still opens with the archive clip.
   ["lightroom", "lightcraft", "https://www.loc.gov/item/2015630916/"],
 ])(
   "opens the gallery in the %s guide with the clip and its credit",
@@ -206,6 +205,16 @@ it.each([
       expect(text).toContain(credit);
   },
 );
+
+// oracle-change: Hold the rapid blend-mode previews and keep the mountain still.
+it("opens the PhotoCraft comparison with a still rather than the flashing preview", async () => {
+  const root = await servedPage("photoshop");
+  const section = root.querySelector("#option-photocraft");
+  expect(
+    section?.querySelector('img[src*="photocraft-blend-clip.webp"]'),
+  ).toBeTruthy();
+  expect(section?.querySelector("figure video")).toBeNull();
+});
 
 it("takes the clip off the page while a picture is open", () => {
   const clip = {
@@ -632,8 +641,9 @@ it("puts text on the left, pictures on the right, FAQs in the text column, and p
   expect(textPos).toBeLessThan(picturePos);
   expect(picturePos).toBeLessThan(faqPos);
   expect(html).toContain("lg:col-start-1 lg:row-start-1");
+  // oracle-change: Both columns now stretch to bound their sticky children.
   expect(html).toContain(
-    "max-lg:order-3 lg:col-start-2 lg:row-start-1 lg:self-stretch",
+    "lg:self-stretch max-lg:order-3 lg:col-start-2 lg:row-start-1",
   );
   expect(html).toMatch(
     /max-lg:order-7 lg:col-start-1[^"]*"><h4[^>]*>FAQs<\/h4>/,
@@ -690,6 +700,51 @@ it("unsticks when a smaller window no longer fits the gallery", () => {
   fireEvent(window, new Event("resize"));
   expect(sticky.className).not.toContain("lg:sticky");
   delete (sticky as { scrollHeight?: number }).scrollHeight;
+});
+
+it("releases a column as media grows and sticks again after collapse", () => {
+  const callbacks = new Set<() => void>();
+  vi.stubGlobal(
+    "ResizeObserver",
+    class {
+      constructor(private update: () => void) {}
+      observe() {
+        callbacks.add(this.update);
+      }
+      disconnect() {
+        callbacks.delete(this.update);
+      }
+    },
+  );
+  onTestFinished(() => {
+    vi.unstubAllGlobals();
+  });
+  const view = render(
+    <AppReview
+      text={text([])}
+      slides={[{ src: "/late.webp", alt: "Late picture" }]}
+      feedbackId="reports-app"
+      actions={null}
+    />,
+  );
+  const media = view.container.querySelector("figure")?.parentElement;
+  assert(media);
+  for (const height of [
+    window.innerHeight - 130,
+    window.innerHeight - 129,
+    100,
+  ]) {
+    Object.defineProperty(media, "scrollHeight", {
+      configurable: true,
+      value: height,
+    });
+    act(() => {
+      callbacks.forEach((update) => update());
+    });
+    expect(media.classList.contains("lg:sticky")).toBe(
+      height <= window.innerHeight - 130,
+    );
+  }
 });
 
 it("emphasizes exact words and favors a second source for the other viewpoint", () => {
@@ -788,8 +843,16 @@ it("shows a different view below the opening on Loom and Lightroom", async () =>
   );
 });
 
+// oracle-change: The responsive card demo replaces the coffee gallery.
+it("shows responsive cards in the Figma comparison without the coffee mockups", async () => {
+  const root = await servedPage("figma");
+  expect(root.innerHTML).toContain("figcraft-cards-clip");
+  expect(root.innerHTML).not.toMatch(
+    /figcraft-(developer|prototype-play)|mountain-weather-figcraft/,
+  );
+});
+
 it.each([
-  ["figma", "figcraft", "figcraft-developer.webp"],
   ["figma", "openpencil", "openpencil.webp"],
   ["todoist", "super-productivity", "super-productivity-timer"],
 ])("keeps the selected still ahead of videos on %s", async (slug, id, src) => {

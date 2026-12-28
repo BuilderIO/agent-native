@@ -57,8 +57,8 @@
       "t": "Compositor es ideal si tiene un Mac reciente, quiere un editor de fotos sencillo y suele compartir las imágenes terminadas. Siga usando Photoshop si intercambia archivos PSD con capas."
     },
     "rev:compositor:v.intro": {
-      "h": "5afb05a95703",
-      "t": "Un titular que aún puedes editar en **Compositor** puede volverse píxeles cuando envías el cartel a Photoshop."
+      "h": "b5ee04383d2a",
+      "t": "**Compositor** es una buena opción para retoques rápidos de fotos en un Mac con Apple silicon. Quédate con Photoshop si un cliente necesita editar el texto en tu PSD."
     },
     "rev:compositor:v.good[0]": {
       "h": "62e667f35c5d",
@@ -87,18 +87,6 @@
     "rev:compositor:win.alt": {
       "h": "1c11885b5099",
       "t": "La foto de un lago alpino abierta en Compositor, con la barra de herramientas y el panel Layers a la vista"
-    },
-    "rev:compositor:slides[0].alt": {
-      "h": "19bc19607a9e",
-      "t": "Cartel de viaje de Riviera importado en Compositor con cinco capas separadas"
-    },
-    "rev:compositor:slides[0].caption": {
-      "h": "28c782d58d63",
-      "t": "Las cinco capas siguen separadas."
-    },
-    "rev:compositor:slides[1].alt": {
-      "h": "ec5903d2b3a0",
-      "t": "Compositor con el sol desplazado a la izquierda, detrás de la costa de Riviera"
     },
     "rev:compositor:perf": {
       "h": "83e45d2b5490",
@@ -696,9 +684,9 @@
       "h": "131851b927e3",
       "t": "Compositor 1.9.5 para Mac con un póster sintético en capas de degradado de mar y arena, disco solar y capas de texto de titular WORKSHOP donde hacer doble clic en el titular y escribir ATELIER edita la palabra del lienzo mientras el nombre de la capa sigue siendo WORKSHOP, y luego deshacer restaura WORKSHOP"
     },
-    "rev:compositor:quickTake": {
-      "h": "99034c589d6d",
-      "t": "Elige **Compositor** para tus gráficos en Apple silicon. Quédate con Photoshop para clientes que esperan PSD editables."
+    "rev:compositor:slides[0].alt": {
+      "h": "f525db79a677",
+      "t": "El póster de Riviera se abre en Compositor con cinco capas separadas."
     }
   }
 }

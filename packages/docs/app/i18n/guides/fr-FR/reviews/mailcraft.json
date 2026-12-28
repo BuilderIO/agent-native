@@ -29,8 +29,8 @@
       "t": "**MailCraft est gratuit, et vous gardez votre adresse et votre fournisseur.** MailCraft for Business propose un déploiement payant et une assistance pour les organisations. Les frais de messagerie que vous payez déjà continuent de s’appliquer."
     },
     "rev:mailcraft:snag": {
-      "h": "61a03ce455af",
-      "t": "**Votre compte peut être le point dur.** Les employeurs peuvent bloquer les applications externes dans Microsoft 365, et les créateurs de MailCraft avertissent que de nombreux comptes Outlook.com plus récents ne peuvent pas envoyer depuis MailCraft. Nous n'avons pas testé de comptes réels."
+      "h": "39addd43ed98",
+      "t": "**Votre compte peut être le point dur.** Les employeurs peuvent bloquer les applications externes dans Microsoft 365, et les créateurs de MailCraft avertissent que de nombreux comptes Outlook.com plus récents ne peuvent pas envoyer depuis MailCraft."
     },
     "rev:mailcraft:comparison": {
       "h": "5697d03daef4",
@@ -117,8 +117,8 @@
       "t": "Ce que vous apportez"
     },
     "rev:mailcraft:compat.table.takeaway": {
-      "h": "8ad7dbe50343",
-      "t": "**Les comptes réels nécessitent l'application de bureau.** Ce qui fonctionne dépend de votre fournisseur, et nous n'en avons testé aucun."
+      "h": "1025caffb67f",
+      "t": "**Utilisez l'application Mac pour vos e-mails réels.** Vérifiez que vous pouvez envoyer et recevoir un message avant de basculer."
     },
     "rev:mailcraft:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -463,10 +463,6 @@
     "rev:mailcraft:story:daily-triage.img[1].detail": {
       "h": "99cdd31b403c",
       "t": "Ruban réduit"
-    },
-    "rev:mailcraft:quickTake": {
-      "h": "ed4bd5031984",
-      "t": "Vérifiez l’édition avant de changer. Hors Mac, Obtenir ouvre **MailCraft** dans un navigateur sans courrier réel."
     },
     "rev:mailcraft:v.bad[4]": {
       "h": "6663c1cbe7c0",

@@ -53,8 +53,8 @@
       "t": "WordCraft es un procesador de textos gratuito con las pestañas, los estilos y las herramientas de revisión de Word, pensado para documentos que escribes y editas por tu cuenta. No puede ejecutar macros de Word ni editar documentos en directo con otras personas."
     },
     "rev:wordcraft:v.intro": {
-      "h": "42b0f63af8e7",
-      "t": "Revisa los saltos de página antes de enviar un informe. Las tablas largas pueden añadir páginas a los PDF creados con la herramienta de línea de comandos de **WordCraft**."
+      "h": "4d347f9ee239",
+      "t": "**WordCraft** ofrece gratis herramientas conocidas de Word a quienes escriben por su cuenta. Conserva Word para macros o para editar un documento con compañeros de equipo en tiempo real."
     },
     "rev:wordcraft:v.good[0]": {
       "h": "ce9bb7a76d4a",
@@ -716,10 +716,6 @@
       "h": "40d9ecb51e45",
       "t": "WordCraft web 0.21.0 con un informe ficticio Winter Light Archive donde References y Table of Contents construye una tabla de contenido Automatic Table 1 desde los encabezados al principio del documento, y luego deshacer la quita de vuelta a la vista inicial"
     },
-    "rev:wordcraft:quickTake": {
-      "h": "016a3d1f4058",
-      "t": "Usa **WordCraft** para borradores en solitario. Guarda antes de recargar la edición web porque no hay historial de versiones al que recurrir."
-    },
     "rev:wordcraft:v.bad[3]": {
       "h": "234b618dbc1b",
       "t": "**Los números de página pueden diferir de los de Word.** Las tablas largas alargaron un presupuesto varias páginas."
@@ -747,6 +743,10 @@
     "rev:wordcraft:story:pictures-and-tables.credit[5]": {
       "h": "cdb4ee2aea69",
       "t": "."
+    },
+    "rev:wordcraft:v.bad[4]": {
+      "h": "14c3e6848c73",
+      "t": "**Comprueba una tabla después de pegarla en otra aplicación.** Una de las tres tablas que cortamos de WordCraft llegó como texto sin formato. En NoteCraft, las tablas también absorbieron las líneas circundantes como filas adicionales."
     }
   }
 }
