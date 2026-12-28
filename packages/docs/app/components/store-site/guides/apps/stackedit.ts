@@ -1,7 +1,4 @@
-import {
-  stackeditLivePreview,
-  stackeditMath,
-} from "../clips";
+import { stackeditLivePreview, stackeditMath } from "../clips";
 import { stackeditPerformance } from "../stackedit-zettlr-performance";
 import type { AppGuide } from "../types";
 

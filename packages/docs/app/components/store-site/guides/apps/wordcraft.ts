@@ -197,7 +197,9 @@ export const wordcraft: AppGuide = {
         },
       ],
       credit: [
-        ...creditParts([libraryOfCongress("https://www.loc.gov/item/2011634720/")]),
+        ...creditParts([
+          libraryOfCongress("https://www.loc.gov/item/2011634720/"),
+        ]),
         ". Open reports about the table problems include ",
         {
           text: "table styles",
