@@ -312,6 +312,15 @@ export const excalidrawMermaid: StudyClip = {
   alt: "In a flowchart created from Mermaid, the Request access box moves down and its No arrow follows. Undo returns the box to its original position.",
 };
 
+export const excalidrawJoinLive: StudyClip = {
+  src: "/store-preview/guides/excalidraw/excalidraw-join-without-signing-up.mp4?v=1626aa5b62",
+  poster:
+    "/store-preview/guides/excalidraw/excalidraw-join-without-signing-up.webp?v=12f9a3be2a",
+  width: 1280,
+  height: 800,
+  alt: "Two signed-out Excalidraw windows side by side in one live room where a guest draws a Guest idea box that appears live on the host canvas, then Undo removes it on both screens",
+};
+
 export const pdfcraftRotate: StudyClip = {
   src: "/store-preview/guides/pdfcraft/pdfcraft-rotate-clip.mp4?v=89a5fcfb3b",
   poster:

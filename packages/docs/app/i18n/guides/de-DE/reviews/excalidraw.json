@@ -567,6 +567,10 @@
     "rev:excalidraw:story:customer-ready.clip.alt": {
       "h": "e49c9b436257",
       "t": "Zwei beschriftete Komponentenboxen (Dialog zum Teilen und Zugriffsprüfung), verbunden durch einen Pfeil in Excalidraw. Wenn beide ausgewählt werden und ein gedeckter blauer Hex-Farbwert eingegeben wird, ändern sich beide Umrisse und Beschriftungen zu Blau, und mit Rückgängig wird Anthrazit wiederhergestellt."
+    },
+    "rev:excalidraw:story:join-without-signing-up.clip.alt": {
+      "h": "03813314f2d5",
+      "t": "Zwei nicht angemeldete Excalidraw-Fenster nebeneinander in einem Live-Raum, in dem ein Gast ein Feld mit der Beschriftung Guest idea zeichnet, das live auf der Zeichenfläche des Hosts erscheint, und Undo es dann auf beiden Bildschirmen entfernt"
     }
   }
 }

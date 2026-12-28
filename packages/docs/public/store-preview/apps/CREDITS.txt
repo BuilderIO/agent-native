@@ -3370,3 +3370,7 @@ guides/vikunja/vikunja-timeline-views.webp
 guides/mermaid-review/mermaid-flowchart-edit.mp4
 guides/mermaid-review/mermaid-flowchart-edit.webp
   Mermaid Live Editor with a fictional flight delay flowchart; transitions disabled before capture and sped up slightly from stepped captures.
+
+guides/excalidraw/excalidraw-join-without-signing-up.mp4
+guides/excalidraw/excalidraw-join-without-signing-up.webp
+  Excalidraw live collaboration between two signed-out browser sessions with invented diagram shapes; sped up slightly from stepped captures.

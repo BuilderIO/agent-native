@@ -567,6 +567,10 @@
     "rev:excalidraw:story:customer-ready.clip.alt": {
       "h": "e49c9b436257",
       "t": "Excalidraw में तीर से जुड़े दो लेबल वाले कंपोनेंट बॉक्स (Share dialog और Access check)। दोनों को चुनकर हल्का नीला hex रंग दर्ज करने से दोनों की रूपरेखा और लेबल नीले हो जाते हैं, फिर undo करने पर चारकोल रंग वापस आ जाता है।"
+    },
+    "rev:excalidraw:story:join-without-signing-up.clip.alt": {
+      "h": "03813314f2d5",
+      "t": "एक लाइव रूम में पास-पास दो साइन-आउट Excalidraw विंडो, जहाँ एक अतिथि Guest idea बॉक्स बनाता है जो होस्ट के कैनवास पर लाइव दिखता है, फिर Undo उसे दोनों स्क्रीनों से हटा देता है"
     }
   }
 }
