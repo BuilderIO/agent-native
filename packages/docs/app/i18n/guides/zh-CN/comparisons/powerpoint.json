@@ -827,6 +827,30 @@
     "cmp:powerpoint:add[1].metric": {
       "h": "d1cbf09da438",
       "t": "在 DeckCraft 的 Mac 应用中打开、复制和保存一份 31 张幻灯片的演示文稿"
+    },
+    "orig:powerpoint:perf.summary": {
+      "h": "490015143c5a",
+      "t": "**PowerPoint 只需几秒就能把 465 张幻灯片存为 PDF，而 DeckCraft 网页版需要将近四分钟。** DeckCraft 复制全部幻灯片的用时约为 PowerPoint 的五分之一。PowerPoint 打开演示文稿大约快一秒。"
+    },
+    "orig:powerpoint:perf.scope": {
+      "h": "15bf56ebb1cc",
+      "t": "每项任务五轮 · Mac · 2026年12月27日"
+    },
+    "orig:powerpoint:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "计时方法和每次运行记录"
+    },
+    "orig:powerpoint:perf.method": {
+      "h": "a7ff47a8dd3e",
+      "t": "2026年12月27日 · 我们在本地运行，在一台搭载 M4 Max 的 Mac 上，使用 Chrome 中的 PowerPoint for Mac 16.118 和 DeckCraft 网页版 0.20.0 进行了测试。两个应用都打开了同一份有 465 张幻灯片的演示文稿的全新副本，并且我们交替决定哪个应用先运行。每项任务我们都采用中间值作为用时。\n\n打开的用时由两个计时步骤相加而成：打开文件，然后按下 End 键，直到第 465 张幻灯片绘制完成。复制操作在 PowerPoint 中以 Command-D 开始，在 DeckCraft 中以点击 Duplicate Selected Slides 开始，并以屏幕停止变化时结束。PDF 任务以完整文件保存完成时结束。每个 PDF 都有 465 页。\n\nPowerPoint 提供两种 PDF。我们统计的是其在 Mac 上生成的“最适合打印”选项。在之前五轮测试中，我们的点击错过了该选项，改由 Microsoft 的在线服务来生成文件，用时 20 到 58 秒。我们不将这些用时计入统计，而且如果计入，双方的评分也不会改变。\n\n这台 Mac 上还有其他任务在运行，因此我们只在处理器至少有一半空闲时才开始一项任务。我们进行了五轮测试，因为用时的波动超过了 15%。极差除以中位数的比值，PowerPoint 的复制操作为 43.2%，DeckCraft 为 20.6%，PowerPoint 的 PDF 为 15.5%。在两个应用中，保存和撤销都不到一秒，太快了，无法评分。"
+    },
+    "orig:powerpoint:perf.limits": {
+      "h": "09db5ae70134",
+      "t": "这是一份很长、图片很多的演示文稿。在只有 31 张幻灯片时，PowerPoint 和 DeckCraft 的 Mac 应用打开速度大致相同。我们没有比较播放幻灯片放映的表现。"
+    },
+    "cmp:powerpoint:trial.method": {
+      "h": "a7ff47a8dd3e",
+      "t": "2026年12月27日 · 我们在本地运行，在一台搭载 M4 Max 的 Mac 上，使用 Chrome 中的 PowerPoint for Mac 16.118 和 DeckCraft 网页版 0.20.0 进行了测试。两个应用都打开了同一份有 465 张幻灯片的演示文稿的全新副本，并且我们交替决定哪个应用先运行。每项任务我们都采用中间值作为用时。\n\n打开的用时由两个计时步骤相加而成：打开文件，然后按下 End 键，直到第 465 张幻灯片绘制完成。复制操作在 PowerPoint 中以 Command-D 开始，在 DeckCraft 中以点击 Duplicate Selected Slides 开始，并以屏幕停止变化时结束。PDF 任务以完整文件保存完成时结束。每个 PDF 都有 465 页。\n\nPowerPoint 提供两种 PDF。我们统计的是其在 Mac 上生成的“最适合打印”选项。在之前五轮测试中，我们的点击错过了该选项，改由 Microsoft 的在线服务来生成文件，用时 20 到 58 秒。我们不将这些用时计入统计，而且如果计入，双方的评分也不会改变。\n\n这台 Mac 上还有其他任务在运行，因此我们只在处理器至少有一半空闲时才开始一项任务。我们进行了五轮测试，因为用时的波动超过了 15%。极差除以中位数的比值，PowerPoint 的复制操作为 43.2%，DeckCraft 为 20.6%，PowerPoint 的 PDF 为 15.5%。在两个应用中，保存和撤销都不到一秒，太快了，无法评分。"
     }
   }
 }

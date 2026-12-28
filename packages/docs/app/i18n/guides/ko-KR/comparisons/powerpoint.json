@@ -827,6 +827,30 @@
     "cmp:powerpoint:add[1].metric": {
       "h": "d1cbf09da438",
       "t": "DeckCraft Mac 앱에서 슬라이드 31개짜리 프레젠테이션 열기, 복제, 저장"
+    },
+    "orig:powerpoint:perf.summary": {
+      "h": "490015143c5a",
+      "t": "**PowerPoint는 슬라이드 465개짜리 프레젠테이션을 몇 초 만에 PDF로 저장하지만, DeckCraft 웹 에디션은 거의 4분이 걸립니다.** DeckCraft는 PowerPoint가 쓰는 시간의 약 5분의 1 만에 모든 슬라이드를 복제합니다. 프레젠테이션을 여는 것은 PowerPoint가 약 1초 빠릅니다."
+    },
+    "orig:powerpoint:perf.scope": {
+      "h": "15bf56ebb1cc",
+      "t": "작업마다 5회 · Mac · 2026년 12월 27일"
+    },
+    "orig:powerpoint:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "측정 방법과 전체 실행 결과"
+    },
+    "orig:powerpoint:perf.method": {
+      "h": "a7ff47a8dd3e",
+      "t": "2026년 12월 27일 · M4 Max를 탑재한 Mac 한 대에서 PowerPoint for Mac 16.118와 Chrome에서 로컬로 실행되는 DeckCraft 웹 에디션 0.20.0을 사용했습니다. 두 앱 모두 동일한 465장 슬라이드 프레젠테이션의 새 복사본을 열었고, 어떤 앱을 먼저 실행할지 번갈아 가며 측정했습니다. 각 작업에서는 중간 시간을 사용했습니다.\n\n열기는 파일을 여는 단계와 End 키를 눌러 465번 슬라이드가 그려질 때까지의 단계를 합친 시간입니다. 복제는 PowerPoint에서는 Command-D를 누르는 것으로 시작했고 DeckCraft에서는 Duplicate Selected Slides를 클릭하는 것으로 시작했으며, 화면 변화가 멈출 때 종료되었습니다. PDF 내보내기는 전체 파일이 저장될 때 종료되었습니다. 모든 PDF는 465페이지였습니다.\n\nPowerPoint는 두 가지 종류의 PDF를 제공합니다. Mac에서 생성되는 “Best for printing” 옵션을 측정했습니다. 이전 다섯 번의 라운드에서는 클릭이 그 옵션을 놓쳐 Microsoft 온라인 서비스가 20초에서 58초 사이에 파일을 만들었습니다. 해당 시간은 포함하지 않으며, 포함하더라도 두 앱의 등급은 동일합니다.\n\n이 Mac에서는 다른 작업도 실행 중이었으므로 프로세서가 절반 이상 유휴 상태일 때만 작업을 시작했습니다. 시간 편차가 15%를 넘었기 때문에 다섯 번의 라운드를 실행했습니다. 범위를 중앙값으로 나눈 값은 PowerPoint 복제 43.2%, DeckCraft 복제 20.6%, PowerPoint PDF 15.5%였습니다. 저장과 실행 취소는 두 앱 모두 1초 미만이 걸려 등급을 매기기에는 너무 빨랐습니다."
+    },
+    "orig:powerpoint:perf.limits": {
+      "h": "09db5ae70134",
+      "t": "이 자료는 길고 그림이 많은 프레젠테이션입니다. 31장 슬라이드에서는 PowerPoint와 DeckCraft Mac 앱이 비슷한 시간에 열렸습니다. 슬라이드쇼 재생은 비교하지 않았습니다."
+    },
+    "cmp:powerpoint:trial.method": {
+      "h": "a7ff47a8dd3e",
+      "t": "2026년 12월 27일 · M4 Max를 탑재한 Mac 한 대에서 PowerPoint for Mac 16.118와 Chrome에서 로컬로 실행되는 DeckCraft 웹 에디션 0.20.0을 사용했습니다. 두 앱 모두 동일한 465장 슬라이드 프레젠테이션의 새 복사본을 열었고, 어떤 앱을 먼저 실행할지 번갈아 가며 측정했습니다. 각 작업에서는 중간 시간을 사용했습니다.\n\n열기는 파일을 여는 단계와 End 키를 눌러 465번 슬라이드가 그려질 때까지의 단계를 합친 시간입니다. 복제는 PowerPoint에서는 Command-D를 누르는 것으로 시작했고 DeckCraft에서는 Duplicate Selected Slides를 클릭하는 것으로 시작했으며, 화면 변화가 멈출 때 종료되었습니다. PDF 내보내기는 전체 파일이 저장될 때 종료되었습니다. 모든 PDF는 465페이지였습니다.\n\nPowerPoint는 두 가지 종류의 PDF를 제공합니다. Mac에서 생성되는 “Best for printing” 옵션을 측정했습니다. 이전 다섯 번의 라운드에서는 클릭이 그 옵션을 놓쳐 Microsoft 온라인 서비스가 20초에서 58초 사이에 파일을 만들었습니다. 해당 시간은 포함하지 않으며, 포함하더라도 두 앱의 등급은 동일합니다.\n\n이 Mac에서는 다른 작업도 실행 중이었으므로 프로세서가 절반 이상 유휴 상태일 때만 작업을 시작했습니다. 시간 편차가 15%를 넘었기 때문에 다섯 번의 라운드를 실행했습니다. 범위를 중앙값으로 나눈 값은 PowerPoint 복제 43.2%, DeckCraft 복제 20.6%, PowerPoint PDF 15.5%였습니다. 저장과 실행 취소는 두 앱 모두 1초 미만이 걸려 등급을 매기기에는 너무 빨랐습니다."
     }
   }
 }

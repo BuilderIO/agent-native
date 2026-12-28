@@ -827,6 +827,30 @@
     "cmp:powerpoint:add[1].metric": {
       "h": "d1cbf09da438",
       "t": "在 DeckCraft 的 Mac 應用程式中開啟、複製和儲存一份 31 張投影片的簡報"
+    },
+    "orig:powerpoint:perf.summary": {
+      "h": "490015143c5a",
+      "t": "**PowerPoint 只需幾秒就能把 465 張投影片存成 PDF，DeckCraft 網頁版則需要將近四分鐘。** DeckCraft 複製所有投影片所需的時間約為 PowerPoint 的五分之一。PowerPoint 開啟簡報大約快一秒。"
+    },
+    "orig:powerpoint:perf.scope": {
+      "h": "15bf56ebb1cc",
+      "t": "每項工作五輪 · Mac · 2026年12月27日"
+    },
+    "orig:powerpoint:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "計時方式與每次測試結果"
+    },
+    "orig:powerpoint:perf.method": {
+      "h": "a7ff47a8dd3e",
+      "t": "2026年12月27日 · 我們在一台配備 M4 Max 的 Mac 上以本機模式執行，測試 PowerPoint for Mac 16.118 與在 Chrome 中執行的 DeckCraft 網頁版 0.20.0。兩者開啟的是同一份 465 張投影片簡報的新副本，並輪流交替哪個應用程式先執行。每項工作的成績採用中間值時間。\n\n開啟時間由兩個計時步驟相加而成：先開啟檔案，再按 End 鍵直到第 465 張投影片繪製完成。複製投影片在 PowerPoint 中以 Command-D 開始，在 DeckCraft 中則點擊「Duplicate Selected Slides」，兩者皆在畫面停止變化時結束。匯出 PDF 則在完整檔案儲存完成時結束。每個 PDF 都有 465 頁。\n\nPowerPoint 提供兩種 PDF 格式。我們計時的是「Best for printing」，這是在 Mac 上產生的格式。在先前的五輪測試中，我們的點擊錯過了該選項，改由 Microsoft 的線上服務產生檔案，耗時 20 至 58 秒。我們不計入這些時間，即使計入，兩者的評級結果也會相同。\n\n這台 Mac 上同時有其他工作在執行，因此我們僅在處理器至少有一半閒置時才開始計時。我們共進行五輪測試，因為時間差異超過 15%。以範圍除以中位數來看，PowerPoint 的複製投影片為 43.2%，DeckCraft 為 20.6%，PowerPoint 的 PDF 為 15.5%。在兩個應用程式中，儲存與復原都不到一秒，快到無法評級。"
+    },
+    "orig:powerpoint:perf.limits": {
+      "h": "09db5ae70134",
+      "t": "這是一份篇幅長、圖片多的簡報。共有 31 張投影片時，PowerPoint 與 DeckCraft 的 Mac 應用程式開啟時間大致相同。我們沒有比較播放投影片的速度。"
+    },
+    "cmp:powerpoint:trial.method": {
+      "h": "a7ff47a8dd3e",
+      "t": "2026年12月27日 · 我們在一台配備 M4 Max 的 Mac 上以本機模式執行，測試 PowerPoint for Mac 16.118 與在 Chrome 中執行的 DeckCraft 網頁版 0.20.0。兩者開啟的是同一份 465 張投影片簡報的新副本，並輪流交替哪個應用程式先執行。每項工作的成績採用中間值時間。\n\n開啟時間由兩個計時步驟相加而成：先開啟檔案，再按 End 鍵直到第 465 張投影片繪製完成。複製投影片在 PowerPoint 中以 Command-D 開始，在 DeckCraft 中則點擊「Duplicate Selected Slides」，兩者皆在畫面停止變化時結束。匯出 PDF 則在完整檔案儲存完成時結束。每個 PDF 都有 465 頁。\n\nPowerPoint 提供兩種 PDF 格式。我們計時的是「Best for printing」，這是在 Mac 上產生的格式。在先前的五輪測試中，我們的點擊錯過了該選項，改由 Microsoft 的線上服務產生檔案，耗時 20 至 58 秒。我們不計入這些時間，即使計入，兩者的評級結果也會相同。\n\n這台 Mac 上同時有其他工作在執行，因此我們僅在處理器至少有一半閒置時才開始計時。我們共進行五輪測試，因為時間差異超過 15%。以範圍除以中位數來看，PowerPoint 的複製投影片為 43.2%，DeckCraft 為 20.6%，PowerPoint 的 PDF 為 15.5%。在兩個應用程式中，儲存與復原都不到一秒，快到無法評級。"
     }
   }
 }
