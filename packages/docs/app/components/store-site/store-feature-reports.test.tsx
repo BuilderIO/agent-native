@@ -813,13 +813,12 @@ it("separates PhotoCraft reopening checks from Photoshop handoff", async () => {
     expect(row.values[0]).toBe("verified");
     // oracle-change: Only Gaussian Blur was reopened in Compositor 2.2.1.
     expect(row.tested).toEqual(id === "smart-filters" ? [2, 3] : [3]);
-    if (id === "smart-filters") {
-      expect(row.values[2]).toBe("verified");
-      expect(row.note).toContain("Gaussian Blur");
-    }
     expect(row.values[3]).toBe("verified");
     expect(row.sources[0]).toMatch(source);
   }
+  const filters = rows.find((item) => item.id === "smart-filters");
+  expect(filters?.values[2]).toBe("verified");
+  expect(filters?.note).toContain("Gaussian Blur");
   // oracle-change: The city name was changed in the Mac app and edited again in Photoshop.
   const handoff = rows.find((item) => item.id === "psd-handoff");
   ok(handoff);
