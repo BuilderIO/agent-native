@@ -149,8 +149,8 @@
       "t": "10 conversations testées sur 10"
     },
     "rev:open-webui:compat.table.row[0].c[1]": {
-      "h": "a59a4b036325",
-      "t": "Décompressez votre export et choisissez conversations.json sous Settings → Data Controls → Import Chats. Notre test portait uniquement sur du texte."
+      "h": "3ae98a566192",
+      "t": "Nous avons vérifié uniquement le texte de conversations.json."
     },
     "rev:open-webui:compat.table.row[1].c[0]": {
       "h": "e34d04022186",
@@ -649,8 +649,8 @@
       "t": "**Les dix discussions ont conservé leur titre et leurs deux messages.** Les messages sont restés dans le bon ordre et chacun était attribué au bon interlocuteur. Nous avons créé ces exemples au format de fichier de ChatGPT et les avons importés sous Linux."
     },
     "rev:open-webui:story:bring-chats.b[1].t[0]": {
-      "h": "815436e36908",
-      "t": "Décompressez l’export ChatGPT et choisissez conversations.json sous Settings → Data Controls → Import Chats. Sur Linux, le sélecteur de fichiers affichait le fichier JSON et masquait le ZIP. Les deux discussions de notre test séparé de deux discussions se sont rouvertes après le rechargement de la page. Nous n’avons pas testé les pièces jointes."
+      "h": "66ad30ef6ada",
+      "t": "Décompressez l’export ChatGPT et choisissez conversations.json sous Settings → Data Controls → Import Chats. Lors d’un essai distinct, les deux conversations importées étaient toujours là après le rechargement de la page."
     },
     "rev:open-webui:story:bring-chats.b[2].img[0].alt": {
       "h": "9d065c737d4d",

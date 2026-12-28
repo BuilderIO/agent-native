@@ -149,8 +149,8 @@
       "t": "10 von 10 Beispiel-Chats"
     },
     "rev:open-webui:compat.table.row[0].c[1]": {
-      "h": "a59a4b036325",
-      "t": "Entpacken Sie Ihren Export und wählen Sie conversations.json unter Settings → Data Controls → Import Chats aus. Unser Test umfasste nur Text."
+      "h": "3ae98a566192",
+      "t": "Wir haben nur den Text in conversations.json geprüft."
     },
     "rev:open-webui:compat.table.row[1].c[0]": {
       "h": "e34d04022186",
@@ -649,8 +649,8 @@
       "t": "**In allen zehn Beispielchats blieben der Titel und beide Nachrichten erhalten.** Die Reihenfolge stimmte, und es war klar, wer was gesagt hatte. Wir haben die Beispiele im Dateiformat von ChatGPT erstellt und unter Linux importiert."
     },
     "rev:open-webui:story:bring-chats.b[1].t[0]": {
-      "h": "815436e36908",
-      "t": "Entpacken Sie den ChatGPT-Export und wählen Sie conversations.json unter Settings → Data Controls → Import Chats. Unter Linux zeigte die Dateiauswahl die JSON-Datei an und blendete die ZIP-Datei aus. Beide Chats in unserem separaten Zwei-Chat-Test ließen sich nach dem Neuladen der Seite wieder öffnen. Anhänge haben wir nicht getestet."
+      "h": "66ad30ef6ada",
+      "t": "Entpacken Sie den ChatGPT-Export und wählen Sie conversations.json unter Settings → Data Controls → Import Chats. Bei einer separaten Prüfung waren beide importierten Chats nach dem Neuladen der Seite noch da."
     },
     "rev:open-webui:story:bring-chats.b[2].img[0].alt": {
       "h": "9d065c737d4d",

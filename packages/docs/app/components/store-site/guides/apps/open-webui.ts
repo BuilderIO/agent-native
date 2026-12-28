@@ -172,7 +172,7 @@ export const openWebui: AppGuide = {
         },
         {
           text: [
-            "Unzip the ChatGPT export and choose conversations.json under Settings → Data Controls → Import Chats. On Linux, the file picker showed the JSON file and hid the ZIP. Both chats in our separate two-chat test opened again after we reloaded the page. We didn’t test attachments.",
+            "Unzip the ChatGPT export and choose conversations.json under Settings → Data Controls → Import Chats. In a separate check, both imported chats were still there after a reload.",
           ],
         },
         {
@@ -365,7 +365,7 @@ export const openWebui: AppGuide = {
           app: "Personal ChatGPT history",
           cells: [
             { status: "verified", text: "10 of 10 sample chats" },
-            "Unzip your export and choose conversations.json under Settings → Data Controls → Import Chats. Our test covered text only.",
+            "We checked only the text in conversations.json.",
           ],
         },
         {

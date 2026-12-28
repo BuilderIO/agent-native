@@ -149,8 +149,8 @@
       "t": "10 من أصل 10 دردشات تجريبية"
     },
     "rev:open-webui:compat.table.row[0].c[1]": {
-      "h": "a59a4b036325",
-      "t": "فك ضغط الملف الذي صدّرته، ثم اختر conversations.json ضمن Settings → Data Controls → Import Chats. شمل اختبارنا النصوص فقط."
+      "h": "3ae98a566192",
+      "t": "تحققنا من النص فقط في ملف conversations.json."
     },
     "rev:open-webui:compat.table.row[1].c[0]": {
       "h": "e34d04022186",
@@ -649,8 +649,8 @@
       "t": "**احتفظت كل الدردشات العشر التجريبية بعناوينها ورسالتيها وبالمتحدث في كل رسالة.** بقيت الرسائل على ترتيبها. أعددنا الأمثلة بصيغة ملف ChatGPT واستوردناها على Linux."
     },
     "rev:open-webui:story:bring-chats.b[1].t[0]": {
-      "h": "815436e36908",
-      "t": "فك ضغط تصدير ChatGPT واختر conversations.json ضمن Settings → Data Controls → Import Chats. على Linux، أظهر منتقي الملفات ملف JSON وأخفى ملف ZIP. وانفتحت المحادثتان في اختبارنا المنفصل المكون من محادثتين مرة أخرى بعد إعادة تحميل الصفحة. لم نختبر المرفقات."
+      "h": "66ad30ef6ada",
+      "t": "فك ضغط تصدير ChatGPT واختر conversations.json ضمن Settings → Data Controls → Import Chats. في اختبار منفصل، بقيت المحادثتان المستوردتان بعد إعادة تحميل الصفحة."
     },
     "rev:open-webui:story:bring-chats.b[2].img[0].alt": {
       "h": "9d065c737d4d",

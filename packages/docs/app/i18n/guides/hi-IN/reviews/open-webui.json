@@ -149,8 +149,8 @@
       "t": "10 में से 10 सैंपल चैट"
     },
     "rev:open-webui:compat.table.row[0].c[1]": {
-      "h": "a59a4b036325",
-      "t": "अपने एक्सपोर्ट को अनज़िप करें और Settings → Data Controls → Import Chats में conversations.json चुनें। हमारे परीक्षण में सिर्फ़ टेक्स्ट शामिल था।"
+      "h": "3ae98a566192",
+      "t": "हमने conversations.json में सिर्फ़ टेक्स्ट की जाँच की।"
     },
     "rev:open-webui:compat.table.row[1].c[0]": {
       "h": "e34d04022186",
@@ -649,8 +649,8 @@
       "t": "**दसों नमूना चैटों के शीर्षक, दोनों संदेश और किसने क्या कहा, सब बने रहे।** संदेश उसी क्रम में रहे। हमने उदाहरण ChatGPT के फ़ाइल प्रारूप में बनाए और Linux पर इंपोर्ट किए।"
     },
     "rev:open-webui:story:bring-chats.b[1].t[0]": {
-      "h": "815436e36908",
-      "t": "ChatGPT एक्सपोर्ट को अनज़िप करें और Settings → Data Controls → Import Chats के तहत conversations.json चुनें। Linux पर फ़ाइल पिकर ने JSON फ़ाइल दिखाई और ZIP को छिपा दिया। हमारे अलग दो-चैट परीक्षण की दोनों चैट पेज रीलोड करने के बाद फिर खुल गईं। हमने अटैचमेंट का परीक्षण नहीं किया।"
+      "h": "66ad30ef6ada",
+      "t": "ChatGPT एक्सपोर्ट को अनज़िप करें और Settings → Data Controls → Import Chats के तहत conversations.json चुनें। एक अलग जाँच में पेज दोबारा लोड करने के बाद भी दोनों इम्पोर्ट की गई चैट मौजूद थीं।"
     },
     "rev:open-webui:story:bring-chats.b[2].img[0].alt": {
       "h": "9d065c737d4d",
