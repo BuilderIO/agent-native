@@ -3434,3 +3434,7 @@ guides/memos/memos-find-a-note.webp
 guides/excalidraw/excalidraw-arrows-stay-attached.mp4
 guides/excalidraw/excalidraw-arrows-stay-attached.webp
   Excalidraw web app with invented Draft, Review and Publish boxes; dragging Review stretches both bound arrows, which stay attached.
+
+guides/stackedit/stackedit-math-in-stackedit.mp4
+guides/stackedit/stackedit-math-in-stackedit.webp
+  StackEdit web editor with a fictional Wave speed note; the live preview renders v = lambda f as it is typed.

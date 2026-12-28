@@ -215,6 +215,15 @@ export const stackeditLivePreview: StudyClip = {
   alt: "A made-up Trail workshop brief open in StackEdit. Typing a Checklist heading and a bold checked task in Markdown on the left renders the formatted heading and checked box live on the right, then restores the start.",
 };
 
+export const stackeditMath: StudyClip = {
+  src: "/store-preview/guides/stackedit/stackedit-math-in-stackedit.mp4?v=1acbf83e72",
+  poster:
+    "/store-preview/guides/stackedit/stackedit-math-in-stackedit.webp?v=93602c2c7b",
+  width: 1280,
+  height: 800,
+  alt: "StackEdit split editor where typing a display-math block with v = lambda f in the Markdown pane renders the KaTeX equation in the live preview, then deleting the block restores the seed note",
+};
+
 export const readestReader: StudyClip = {
   src: "/store-preview/apps/readest-clip.mp4?v=7e7fcf9dc9",
   poster: "/store-preview/apps/readest-clip.webp?v=bec602d617",

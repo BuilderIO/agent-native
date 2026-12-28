@@ -479,6 +479,10 @@
     "rev:stackedit:story:preview-while-you-write.clip.alt": {
       "h": "cdc0c70fc7c2",
       "t": "Un brief fictif d’atelier Trail ouvert dans StackEdit. Saisir un titre Checklist et une tâche cochée en gras en Markdown à gauche affiche le titre mis en forme et la case cochée en direct à droite, puis rétablit l’état de départ."
+    },
+    "rev:stackedit:story:math-in-stackedit.clip.alt": {
+      "h": "bd0e52efa895",
+      "t": "L’éditeur partagé StackEdit où taper un bloc mathématique en affichage avec v = lambda f dans le volet Markdown rend l’équation KaTeX dans l’aperçu en direct, puis supprimer le bloc restaure la note d’origine"
     }
   }
 }

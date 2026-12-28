@@ -479,6 +479,10 @@
     "rev:stackedit:story:preview-while-you-write.clip.alt": {
       "h": "cdc0c70fc7c2",
       "t": "StackEdit で開いた架空の Trail ワークショップ要項。左側の Markdown で Checklist の見出しと太字のチェック済みタスクを入力すると、右側に書式付きの見出しとチェック済みボックスがリアルタイムで描画され、その後最初の状態に戻ります。"
+    },
+    "rev:stackedit:story:math-in-stackedit.clip.alt": {
+      "h": "bd0e52efa895",
+      "t": "Markdown ペインに v = lambda f のディスプレイ数式ブロックを入力するとライブプレビューに KaTeX 数式がレンダリングされる StackEdit の分割エディターで、ブロックを削除するとシードノートに戻ります"
     }
   }
 }

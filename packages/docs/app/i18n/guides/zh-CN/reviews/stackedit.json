@@ -479,6 +479,10 @@
     "rev:stackedit:story:preview-while-you-write.clip.alt": {
       "h": "cdc0c70fc7c2",
       "t": "在 StackEdit 中打开的虚构 Trail 工作坊简介。在左侧用 Markdown 输入 Checklist 标题和一条加粗的已勾选任务，右侧会实时渲染出带格式的标题和已勾选复选框，随后恢复初始状态。"
+    },
+    "rev:stackedit:story:math-in-stackedit.clip.alt": {
+      "h": "bd0e52efa895",
+      "t": "StackEdit 的分屏编辑器中，在 Markdown 面板输入带 v = lambda f 的展示数学块后，实时预览会渲染出 KaTeX 公式，然后删除该块恢复种子笔记"
     }
   }
 }

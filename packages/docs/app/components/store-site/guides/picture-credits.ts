@@ -852,6 +852,8 @@ note(
   "/store-preview/guides/memos/memos-find-a-note.webp",
   "/store-preview/guides/excalidraw/excalidraw-arrows-stay-attached.mp4",
   "/store-preview/guides/excalidraw/excalidraw-arrows-stay-attached.webp",
+  "/store-preview/guides/stackedit/stackedit-math-in-stackedit.mp4",
+  "/store-preview/guides/stackedit/stackedit-math-in-stackedit.webp",
   "/store-preview/mods/squoosh-presets.mp4",
   "/store-preview/mods/squoosh-presets-result.webp",
   "/store-preview/guides/excalidraw/excalidraw-mermaid-clip.mp4",
