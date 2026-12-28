@@ -139,7 +139,9 @@ it.each(reviews)(
     );
     // oracle-change: Reviews and guides share one section order.
     // oracle-change: Only installable mods appear in guides, including links to the shelf.
-    const hasMods = offersMods(review.id);
+    // oracle-change: Browser reviews withhold unverified installs even while the Store lists them.
+    const hasMods =
+      offersMods(review.id) && !["zen", "brave"].includes(review.id);
     const order = [
       "interface",
       "matrix",
@@ -188,7 +190,7 @@ it.each(reviews)(
     expect(mods?.includes(`href="/apps/mods/?app=${review.id}"`) ?? false).toBe(
       hasMods,
     );
-    const expectedModIntro = modIntro(review.id, review.name);
+    const expectedModIntro = hasMods ? modIntro(review.id, review.name) : "";
     const modText = mods && decodeHtml(mods.replace(/<[^>]+>/g, ""));
     expect(Boolean(expectedModIntro)).toBe(hasMods);
     expect(modText?.includes(stripHighlights(expectedModIntro)) ?? false).toBe(

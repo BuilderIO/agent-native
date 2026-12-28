@@ -60,6 +60,11 @@ it.each(DOCS_LOCALES.slice(1))(
         expected.map(({ mod }) => mod.id).sort(),
       );
       expect(actual.every(({ mod }) => isReleasedMod(mod))).toBe(true);
+      expect(
+        actual.filter(
+          ({ mod }) => mod.app === "zen" || mod.id === "brave-ask-my-tabs",
+        ),
+      ).toEqual([]);
     }
   },
 );
