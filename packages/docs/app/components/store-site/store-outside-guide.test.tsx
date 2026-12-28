@@ -108,14 +108,11 @@ it.each([
     assert(section);
     const clip = alternativesGuide(slug)?.apps[id]?.review?.clip;
     // oracle-change: With video first, the original still stays in the gallery picker.
-    if (clip) {
-      expect(section).toContain(clip.poster);
-      expect(section).toContain('src="' + first.src + '"');
-      return;
-    }
-    expect(section.match(/<figure[^>]*>.*?<a href="([^"]+)"/s)?.[1]).toBe(
-      first.src,
-    );
+    const cover = clip
+      ? section.match(/<figure[^>]*>.*?<img [^>]*src="([^"]+)"/s)?.[1]
+      : section.match(/<figure[^>]*>.*?<a href="([^"]+)"/s)?.[1];
+    expect(cover).toBe(clip?.poster ?? first.src);
+    expect(section).toContain('src="' + first.src + '"');
   },
 );
 
