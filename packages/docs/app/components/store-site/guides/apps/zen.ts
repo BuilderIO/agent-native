@@ -9,31 +9,36 @@ export const zen: AppGuide = {
   name: "Zen",
   path: "/apps/reviews/zen/",
   title: "Zen review 2027: Is it the new Arc?",
-  description:
-    "Zen groups tabs in spaces like Arc. Zen says its importer skips unpinned tabs.",
+  description: "Zen groups tabs in spaces like Arc. Zen says its importer skips unpinned tabs.",
   intro:
     "Zen is a free Firefox-based browser with Arc-style spaces for each project. **Tabs stay in the sidebar, even if you prefer them across the top.**",
   performance: browserPerformance.summary,
-  edition:
-    "December 2026 · Zen 1.27.1b for Mac · Based on documentation, plus our speed test",
+  edition: "December 2026 · Zen 1.27.1b for Mac · Based on documentation, plus our speed test",
   choice: "A free Arc browser alternative with vertical tabs",
   reason:
     "Zen puts each project’s tabs in its own space and, Zen says, lets you keep work and personal sign-ins apart with separate containers.",
   window: {
     src: "/store-preview/apps/zen.webp",
-    width: 2176,
-    height: 1360,
-    alt: "Two pages side by side in Zen, one with a photo of the whole Earth and one with the Earth above the Moon, and the tabs in a sidebar on the left",
+    width: 1280,
+    height: 800,
+    alt: "Zen Split View shows the Zion and Yellowstone national park guides side by side.",
   },
   slides: [
     {
       src: "/store-preview/apps/zen.webp",
-      alt: "Two pages side by side in Zen, one with a photo of the whole Earth and one with the Earth above the Moon, and the tabs in a sidebar on the left",
-      width: 2176,
-      height: 1360,
-      credit: [works.blueMarble, works.earthrise],
+      alt: "Zen Split View shows the Zion and Yellowstone national park guides side by side.",
+      width: 1280,
+      height: 800,
+      credit: [works.zionPark, works.yellowstonePark],
     },
     clipSlide(zenScroll),
+    {
+      src: "/store-preview/guides/arc/zen-sidebar-essentials-pinned-folder.webp",
+      width: 1280,
+      height: 800,
+      alt: "Zen’s sidebar groups Essentials, pinned tabs and the Outdoors and Trail reading folders above an open tab.",
+      credit: works.yosemitePark,
+    },
   ],
   hideOriginalGallery: true,
   headline: "Can I organize tabs the way I did in Arc?",
@@ -44,18 +49,15 @@ export const zen: AppGuide = {
   notes: {
     "your-arc-spaces-imported":
       "Zen for Mac offered an Arc import. We couldn’t test it with real Arc spaces.",
-    "a-space-for-each-project":
-      "Each Zen space has its own tabs, pins and folders.",
-    "different-sign-ins-side-by-side":
-      "Choose a different container for each Zen space.",
+    "a-space-for-each-project": "Each Zen space has its own tabs, pins and folders.",
+    "different-sign-ins-side-by-side": "Choose a different container for each Zen space.",
     "folders-for-tabs": "Zen keeps folders in the sidebar.",
     "old-tabs-cleared-away": "Zen keeps old tabs open until you close them.",
     "peek-at-a-link-without-leaving-the-page": "Zen calls this Glance.",
     "links-that-open-in-the-right-space":
       "Click a link that matches a rule and Zen switches to the space you chose.",
     "change-how-a-site-looks": "Zen also calls this Boosts.",
-    "netflix-and-other-protected-video":
-      "Zen played both protected video samples.",
+    "netflix-and-other-protected-video": "Zen played both protected video samples.",
     "pinned-tabs-that-stay-put":
       "Zen says its importer includes pinned tabs. We didn’t verify the transfer.",
   },
@@ -66,8 +68,7 @@ export const zen: AppGuide = {
     heading: "Bringing your things from Arc or Chrome",
     table: {
       rowLabel: "What you bring",
-      takeaway:
-        "**Save your unpinned links separately.** Zen says its importer skips them.",
+      takeaway: "**Save your unpinned links separately.** Zen says its importer skips them.",
       columns: ["Result", "What to expect"],
       rows: [
         {
@@ -160,9 +161,9 @@ export const zen: AppGuide = {
               label: "Zen",
               detail: "Spaces",
               src: "/store-preview/guides/arc/zen-spaces.webp",
-              alt: "Zen’s Manage Spaces screen, showing a Personal space and a Work space with different tabs open in each",
-              width: 1440,
-              height: 900,
+              alt: "Zen Spaces shows Personal and Work side by side, each with its own tabs.",
+              width: 1280,
+              height: 800,
             },
           ],
         },
@@ -183,9 +184,9 @@ export const zen: AppGuide = {
             {
               label: "Zen",
               src: "/store-preview/apps/zen.webp",
-              alt: "Two pages side by side in Zen, one with a photo of the whole Earth and one with the Earth above the Moon, and the tabs in a sidebar on the left",
-              width: 2176,
-              height: 1360,
+              alt: "Zen Split View shows the Zion and Yellowstone national park guides side by side.",
+              width: 1280,
+              height: 800,
             },
           ],
         },
@@ -196,7 +197,7 @@ export const zen: AppGuide = {
         },
       ],
       credit: [
-        ...creditParts([works.blueMarble, works.earthrise]),
+        ...creditParts([works.zionPark, works.yellowstonePark]),
         " · Source: ",
         {
           text: "Zen’s guide to split view",
@@ -267,10 +268,10 @@ export const zen: AppGuide = {
             {
               label: "Zen",
               detail: "Glance",
-              src: "/store-preview/guides/arc/zen-glance.webp?v=558a96016d",
-              alt: "A Zen glance panel over a trail guide article, showing a hand-drawn Cedar Ridge loop map while the article stays visible behind it",
-              width: 1185,
-              height: 900,
+              src: "/store-preview/guides/arc/zen-glance.webp?v=c68396e749",
+              alt: "Zen Glance opens the Half Dome article over the Yosemite guide.",
+              width: 1280,
+              height: 800,
             },
           ],
         },

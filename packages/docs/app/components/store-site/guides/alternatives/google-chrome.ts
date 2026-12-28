@@ -104,20 +104,14 @@ export const googleChromeAlternatives: AlternativesGuide = {
           q: "Can you use Chrome without a Google Account?",
           a: "**Yes, but your bookmarks and passwords then stay on that one computer.** They won’t appear on your phone or your next laptop.",
           sources: [
-            [
-              "Google on signing in to Chrome",
-              "https://support.google.com/chrome/answer/165139",
-            ],
+            ["Google on signing in to Chrome", "https://support.google.com/chrome/answer/165139"],
           ],
         },
         {
           q: "Can you stop Google reading what Chrome syncs?",
           a: "**Yes, for most of it.** Add a passphrase in Chrome’s sync settings and Google stores the data without being able to read it. Payment methods and addresses from Google Wallet aren’t covered. You’ll need the passphrase on each device, and you can’t look up your passwords on Google’s website any more.",
           sources: [
-            [
-              "Google on sync passphrases",
-              "https://support.google.com/chrome/answer/165139",
-            ],
+            ["Google on sync passphrases", "https://support.google.com/chrome/answer/165139"],
           ],
         },
       ],
@@ -198,22 +192,10 @@ export const googleChromeAlternatives: AlternativesGuide = {
             q: "Does Brave block YouTube ads?",
             a: "**People report mixed results.** One person went years without an ad on YouTube. Another saw ads get through for a day or two, and a third had to wait several seconds for videos to start.",
             sources: [
-              [
-                "Brave’s list of built-in features",
-                "https://brave.com/compare/chrome-vs-brave/",
-              ],
-              [
-                "No ads in years",
-                "https://news.ycombinator.com/item?id=45283039",
-              ],
-              [
-                "A day or two of ads",
-                "https://news.ycombinator.com/item?id=49516661",
-              ],
-              [
-                "Waiting for videos",
-                "https://news.ycombinator.com/item?id=44340641",
-              ],
+              ["Brave’s list of built-in features", "https://brave.com/compare/chrome-vs-brave/"],
+              ["No ads in years", "https://news.ycombinator.com/item?id=45283039"],
+              ["A day or two of ads", "https://news.ycombinator.com/item?id=49516661"],
+              ["Waiting for videos", "https://news.ycombinator.com/item?id=44340641"],
             ],
           },
           {
@@ -222,10 +204,7 @@ export const googleChromeAlternatives: AlternativesGuide = {
             sources: [
               ["Brave Rewards", "https://brave.com/brave-rewards/"],
               ["Brave Wallet", "https://brave.com/wallet/"],
-              [
-                "A longtime user",
-                "https://news.ycombinator.com/item?id=44302663",
-              ],
+              ["A longtime user", "https://news.ycombinator.com/item?id=44302663"],
             ],
           },
         ],
@@ -239,10 +218,10 @@ export const googleChromeAlternatives: AlternativesGuide = {
       slides: [
         {
           src: "/store-preview/apps/zen.webp",
-          alt: "Two pages side by side in Zen, one with a photo of the whole Earth and one with the Earth above the Moon, and the tabs in a sidebar on the left",
-          width: 2176,
-          height: 1360,
-          credit: [works.blueMarble, works.earthrise],
+          alt: "Zen Split View shows the Zion and Yellowstone national park guides side by side.",
+          width: 1280,
+          height: 800,
+          credit: [works.zionPark, works.yellowstonePark],
         },
         clipSlide(zenScroll),
       ],
@@ -288,12 +267,7 @@ export const googleChromeAlternatives: AlternativesGuide = {
           {
             q: "Can Zen share bookmarks and passwords with your phone?",
             a: "**Yes, through Firefox.** Sign in to the same Mozilla account in Zen and in Firefox on your phone to share bookmarks, passwords and history.",
-            sources: [
-              [
-                "Mozilla on Firefox Sync",
-                "https://www.firefox.com/en-US/features/sync/",
-              ],
-            ],
+            sources: [["Mozilla on Firefox Sync", "https://www.firefox.com/en-US/features/sync/"]],
           },
           {
             q: "Where do Zen’s security updates come from?",
@@ -355,18 +329,13 @@ export const googleChromeAlternatives: AlternativesGuide = {
           {
             q: "How does Firefox sync between devices?",
             a: "**Sign in to the same Mozilla account on each device.** Firefox Sync encrypts your tabs, history and passwords by default.",
-            sources: [
-              ["Mozilla’s Firefox page", "https://www.firefox.com/en-US/"],
-            ],
+            sources: [["Mozilla’s Firefox page", "https://www.firefox.com/en-US/"]],
           },
           {
             q: "Can Firefox block ads without an add-on?",
             a: "**It blocks ad trackers automatically.** Mozilla says Firefox blocks thousands of known trackers and over 2,000 ad trackers with no setup. For the ads themselves, Mozilla points to ad-blocking extensions.",
             sources: [
-              [
-                "Firefox protection features",
-                "https://www.firefox.com/en-US/features/protection/",
-              ],
+              ["Firefox protection features", "https://www.firefox.com/en-US/features/protection/"],
             ],
           },
         ],
@@ -378,11 +347,7 @@ export const googleChromeAlternatives: AlternativesGuide = {
     table: {
       takeaway:
         "**Brave, Zen and Firefox import Chrome bookmarks.** Zen and Firefox also brought our saved test password.",
-      columns: [
-        "Bookmarks from Chrome",
-        "Tabs and passwords sync",
-        "What to expect",
-      ],
+      columns: ["Bookmarks from Chrome", "Tabs and passwords sync", "What to expect"],
       rows: [
         {
           app: "Brave",

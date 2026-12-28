@@ -27,10 +27,7 @@ function note(text: PictureNote, ...files: string[]) {
 credit(
   ["02", "09", "05"].map((number) => ({
     text: "Ocean surface waves " + number + " by Mostafameraji (trimmed)",
-    href:
-      "https://commons.wikimedia.org/wiki/File:Ocean_surface_waves_" +
-      number +
-      ".ogv",
+    href: "https://commons.wikimedia.org/wiki/File:Ocean_surface_waves_" + number + ".ogv",
     license: {
       name: "CC0",
       href: "https://creativecommons.org/publicdomain/zero/1.0/",
@@ -249,10 +246,7 @@ credit(
   "/store-preview/guides/capcut/captions-capcut-by-capcut.webp",
   "/store-preview/guides/capcut/editor-capcut-by-capcut.webp",
 );
-credit(
-  works.desertBus,
-  "/store-preview/guides/comfyui/comfyui-masked-before.webp",
-);
+credit(works.desertBus, "/store-preview/guides/comfyui/comfyui-masked-before.webp");
 credit(
   [
     works.desertBus,
@@ -688,10 +682,7 @@ credit(
   "/store-preview/apps/pdfcraft-clip.mp4",
   "/store-preview/apps/pdfcraft-clip.webp",
 );
-credit(
-  works.bugNebulaFiles,
-  "/store-preview/guides/photocraft/photocraft-color-off.webp",
-);
+credit(works.bugNebulaFiles, "/store-preview/guides/photocraft/photocraft-color-off.webp");
 credit(
   [works.bugNebula, works.omegaNebula],
   "/store-preview/mods/photocraft-keep-the-warp.mp4",
@@ -736,10 +727,7 @@ credit(
   "/store-preview/apps/immich.webp",
   "/store-preview/apps/immich-2.webp",
 );
-credit(
-  works.macleod,
-  "/store-preview/guides/audacity/main-audacity.webp?v=f310e5045c90",
-);
+credit(works.macleod, "/store-preview/guides/audacity/main-audacity.webp?v=f310e5045c90");
 credit(
   works.expandingOurView,
   "/store-preview/guides/powerpoint/edit-deckcraft.webp?v=1f86b9dfa22e",
@@ -753,10 +741,7 @@ credit(
   "/store-preview/guides/shotcut/shotcut-tracking-clip.mp4",
   "/store-preview/guides/shotcut/shotcut-tracking-clip.webp",
 );
-credit(
-  works.goodFortuneCove,
-  "/store-preview/guides/shotcut/export-shotcut.webp",
-);
+credit(works.goodFortuneCove, "/store-preview/guides/shotcut/export-shotcut.webp");
 
 for (const picture of Object.values(publisherScreens))
   if (picture && !pictures.has(picture.src))
@@ -1108,8 +1093,7 @@ const withoutVersion = (src: string) => src.replace(/\?.*$/, "");
 export const pictureCredit = (src: string) =>
   pictures.get(src) ?? pictures.get(withoutVersion(src));
 
-export const lightBackground = (src: string) =>
-  lightBackgrounds.has(withoutVersion(src));
+export const lightBackground = (src: string) => lightBackgrounds.has(withoutVersion(src));
 
 /** Whether a clip shows its credit in a window too: a license or a note asks for it. */
 credit(
@@ -1140,15 +1124,11 @@ export function slideCredits({
   const own = [credit].flat();
   // A clip's credit is filed under its MP4 without the `?v=` version.
   const filed = pictureCredit(clip ? withoutVersion(clip.src) : src);
-  const linked = [
-    ...own,
-    ...credits.filter((part) => typeof part !== "string"),
-  ].map(({ href }) => href);
+  const linked = [...own, ...credits.filter((part) => typeof part !== "string")].map(
+    ({ href }) => href,
+  );
   return {
-    credits: [
-      ...own,
-      ...(filed?.credits ?? []).filter(({ href }) => !linked.includes(href)),
-    ],
+    credits: [...own, ...(filed?.credits ?? []).filter(({ href }) => !linked.includes(href))],
     note: filed?.note,
   };
 }
@@ -1229,3 +1209,5 @@ credit(
   },
   "/store-preview/guides/google-chrome/firefox-picture-in-picture.webp",
 );
+credit([works.halfDome, works.yosemitePark], "/store-preview/guides/arc/zen-glance.webp");
+credit(works.yosemitePark, "/store-preview/guides/arc/zen-spaces.webp");

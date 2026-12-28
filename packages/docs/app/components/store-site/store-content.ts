@@ -1,7 +1,4 @@
-import {
-  featuredAppIds,
-  secondaryFeaturedAppIds,
-} from "../../../../mods/desktop/store/storeTiers";
+import { featuredAppIds, secondaryFeaturedAppIds } from "../../../../mods/desktop/store/storeTiers";
 export type App = {
   id: string;
   name: string;
@@ -128,8 +125,7 @@ export const apps: App[] = [
   },
   {
     id: "compositor",
-    publisherDownload:
-      "https://github.com/robbietilton/Compositor/releases/latest",
+    publisherDownload: "https://github.com/robbietilton/Compositor/releases/latest",
     name: "Compositor",
     category: "Design",
     source: "https://github.com/robbietilton/Compositor",
@@ -185,8 +181,7 @@ export const apps: App[] = [
   },
   {
     id: "rustyfiles",
-    publisherDownload:
-      "https://github.com/gelenmedya/rustyfiles/releases/latest",
+    publisherDownload: "https://github.com/gelenmedya/rustyfiles/releases/latest",
     name: "RustyFiles",
     category: "Productivity",
     source: "https://github.com/gelenmedya/rustyfiles",
@@ -196,8 +191,7 @@ export const apps: App[] = [
   },
   {
     id: "drawio",
-    publisherDownload:
-      "https://github.com/jgraph/drawio-desktop/releases/latest",
+    publisherDownload: "https://github.com/jgraph/drawio-desktop/releases/latest",
     name: "draw.io Desktop", // i18n-ignore: upstream product name
     category: "Design",
     source: "https://github.com/jgraph/drawio-desktop",
@@ -216,8 +210,7 @@ export const apps: App[] = [
   {
     id: "design",
     name: firstPartyNames.design,
-    source:
-      "https://github.com/BuilderIO/agent-native/tree/main/templates/design",
+    source: "https://github.com/BuilderIO/agent-native/tree/main/templates/design",
     category: "Design",
     url: "/apps/design",
     icon: "design.png",
@@ -225,8 +218,7 @@ export const apps: App[] = [
   {
     id: "clips",
     name: firstPartyNames.clips,
-    source:
-      "https://github.com/BuilderIO/agent-native/tree/main/templates/clips",
+    source: "https://github.com/BuilderIO/agent-native/tree/main/templates/clips",
     category: "Communication",
     url: "/apps/clips",
     icon: "clips.png",
@@ -360,8 +352,7 @@ export const apps: App[] = [
   },
   {
     id: "photocraft",
-    publisherDownload:
-      "https://github.com/storytold/photocraft/releases/latest",
+    publisherDownload: "https://github.com/storytold/photocraft/releases/latest",
     name: "PhotoCraft",
     category: "Photography",
     source: "https://github.com/storytold/photocraft",
@@ -371,8 +362,7 @@ export const apps: App[] = [
   },
   {
     id: "vectorcraft",
-    publisherDownload:
-      "https://github.com/storytold/vectorcraft/releases/latest",
+    publisherDownload: "https://github.com/storytold/vectorcraft/releases/latest",
     name: "VectorCraft",
     category: "Design",
     source: "https://github.com/storytold/vectorcraft",
@@ -392,8 +382,7 @@ export const apps: App[] = [
   },
   {
     id: "lightcraft",
-    publisherDownload:
-      "https://github.com/storytold/lightcraft/releases/latest",
+    publisherDownload: "https://github.com/storytold/lightcraft/releases/latest",
     name: "LightCraft",
     category: "Photography",
     source: "https://github.com/storytold/lightcraft",
@@ -413,8 +402,7 @@ export const apps: App[] = [
   },
   {
     id: "effectcraft",
-    publisherDownload:
-      "https://github.com/storytold/effectcraft/releases/latest",
+    publisherDownload: "https://github.com/storytold/effectcraft/releases/latest",
     name: "EffectCraft",
     category: "Video",
     source: "https://github.com/storytold/effectcraft",
@@ -424,8 +412,7 @@ export const apps: App[] = [
   },
   {
     id: "designcraft",
-    publisherDownload:
-      "https://github.com/storytold/designcraft/releases/latest",
+    publisherDownload: "https://github.com/storytold/designcraft/releases/latest",
     name: "DesignCraft",
     category: "Design",
     source: "https://github.com/storytold/designcraft",
@@ -445,8 +432,7 @@ export const apps: App[] = [
   },
   {
     id: "soundcraft",
-    publisherDownload:
-      "https://github.com/storytold/soundcraft/releases/latest",
+    publisherDownload: "https://github.com/storytold/soundcraft/releases/latest",
     name: "SoundCraft",
     category: "Audio",
     source: "https://github.com/storytold/soundcraft",
@@ -486,8 +472,7 @@ export const apps: App[] = [
   },
   {
     id: "texturecraft",
-    publisherDownload:
-      "https://github.com/storytold/texturecraft/releases/latest",
+    publisherDownload: "https://github.com/storytold/texturecraft/releases/latest",
     name: "TextureCraft",
     category: "3D",
     source: "https://github.com/storytold/texturecraft",
@@ -497,8 +482,7 @@ export const apps: App[] = [
   },
   {
     id: "materialcraft",
-    publisherDownload:
-      "https://github.com/storytold/materialcraft/releases/latest",
+    publisherDownload: "https://github.com/storytold/materialcraft/releases/latest",
     name: "MaterialCraft",
     category: "3D",
     source: "https://github.com/storytold/materialcraft",
@@ -517,8 +501,7 @@ export const apps: App[] = [
   },
   {
     id: "notecraft",
-    publisherDownload:
-      "https://github.com/AlienTechSoftware/notecraft/releases/latest",
+    publisherDownload: "https://github.com/AlienTechSoftware/notecraft/releases/latest",
     name: "NoteCraft",
     category: "Productivity",
     source: "https://github.com/AlienTechSoftware/notecraft",
@@ -752,8 +735,7 @@ export const apps: App[] = [
   },
   {
     id: "openpencil",
-    publisherDownload:
-      "https://github.com/open-pencil/open-pencil/releases/latest",
+    publisherDownload: "https://github.com/open-pencil/open-pencil/releases/latest",
     name: "OpenPencil",
     category: "Design",
     source: "https://github.com/open-pencil/open-pencil",
@@ -1026,7 +1008,7 @@ const shotSizes: Partial<Record<string, readonly Shot[]>> = {
   ],
   worldmonitor: [[2880, 1800]],
   zen: [
-    [2176, 1360, "e75162ffd283"],
+    [1280, 800, "0e9328477efa"],
     [1280, 859],
     [1280, 859],
   ],
@@ -1315,19 +1297,11 @@ export function appsInGroup(id: AppGroupId) {
 }
 export const storeApps = appGroups.flatMap((g) => appsInGroup(g.id));
 export function groupForApp(app: App): AppGroupId {
-  const listed = appGroups.find((group) =>
-    group.ids.some((id) => id === app.id),
-  );
+  const listed = appGroups.find((group) => group.ids.some((id) => id === app.id));
   if (listed) return listed.id;
   return app.category === "Communication" ? "communication" : "creative";
 }
-const compactOnly = new Set([
-  "musescore",
-  "syncthing",
-  "helio",
-  "clips",
-  "storybook",
-]);
+const compactOnly = new Set(["musescore", "syncthing", "helio", "clips", "storybook"]);
 export function supportsLargeCards(appId: string) {
   return !compactOnly.has(appId);
 }
@@ -1350,11 +1324,9 @@ export const withdrawnMods = new Set<string>([
 // so the terminal command keeps working, and the site shows that command
 // instead of a Desktop Get button. Remove an ID once Desktop offers it.
 export const withheldFromDesktop = new Set(["figcraft-explode-layers"]);
-export const isWithheldFromDesktop = (id: string) =>
-  withheldFromDesktop.has(id);
+export const isWithheldFromDesktop = (id: string) => withheldFromDesktop.has(id);
 
-export const isListed = (id: string) =>
-  !withdrawnMods.has(id) && !withheldFromDesktop.has(id);
+export const isListed = (id: string) => !withdrawnMods.has(id) && !withheldFromDesktop.has(id);
 export const isReleased = isListed;
 
 // Never drawn for a large or featured card. Its own page keeps its pictures.
@@ -1362,44 +1334,32 @@ const rowOnly = new Set(["jspaint"]);
 
 // A branded app can show artwork on its own page, but stays a row in discovery.
 export function canPromote(appId: string) {
-  return (
-    !Object.hasOwn(firstPartyNames, appId) &&
-    !rowOnly.has(appId) &&
-    supportsLargeCards(appId)
-  );
+  return !Object.hasOwn(firstPartyNames, appId) && !rowOnly.has(appId) && supportsLargeCards(appId);
 }
 export function eligibleApp(app: App) {
-  return (
-    isListed(app.id) && canPromote(app.id) && appScreenshots(app).length > 0
-  );
+  return isListed(app.id) && canPromote(app.id) && appScreenshots(app).length > 0;
 }
 
 // Keep compact rows and related links in editorial order, independent of
 // which eight apps lead the prerendered carousel.
-export const homeCatalog = appsById([
-  ...featuredAppIds,
-  ...secondaryFeaturedAppIds,
-]).filter(eligibleApp);
+export const homeCatalog = appsById([...featuredAppIds, ...secondaryFeaturedAppIds]).filter(
+  eligibleApp,
+);
 
 export const featuredApps = appsById([...featuredAppIds]).filter((app) =>
   homeCatalog.includes(app),
 );
 
-export const secondaryFeaturedApps = appsById([
-  ...secondaryFeaturedAppIds,
-]).filter((app) => homeCatalog.includes(app));
-
-export const homeRows = homeCatalog.filter(
-  (app) => !featuredApps.includes(app),
+export const secondaryFeaturedApps = appsById([...secondaryFeaturedAppIds]).filter((app) =>
+  homeCatalog.includes(app),
 );
+
+export const homeRows = homeCatalog.filter((app) => !featuredApps.includes(app));
 
 const craft = (app: App) => app.id.endsWith("craft");
 export function mixApps(list: App[]) {
   const others = list.filter((app) => !craft(app));
-  if (
-    !others.length ||
-    !list.some((app, i) => craft(app) && list[i + 1]?.id.endsWith("craft"))
-  )
+  if (!others.length || !list.some((app, i) => craft(app) && list[i + 1]?.id.endsWith("craft")))
     return list;
   const mixed = list.filter(craft);
   if (mixed.length <= others.length + 1) {
@@ -1414,18 +1374,14 @@ export function mixApps(list: App[]) {
     return others;
   }
   const interval = 1 + (mixed.length - 1) / others.length;
-  others.forEach((app, i) =>
-    mixed.splice(1 + Math.floor(i * interval), 0, app),
-  );
+  others.forEach((app, i) => mixed.splice(1 + Math.floor(i * interval), 0, app));
   return mixed;
 }
 export function relatedApps(app: App) {
   const group = groupForApp(app);
   const sibling = [...homeCatalog, ...storeApps].find(
     (candidate) =>
-      candidate.id !== app.id &&
-      groupForApp(candidate) === group &&
-      eligibleApp(candidate),
+      candidate.id !== app.id && groupForApp(candidate) === group && eligibleApp(candidate),
   );
   const related = sibling ? [sibling] : [];
   const seen = new Set([group]);

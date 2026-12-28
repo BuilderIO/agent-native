@@ -157,9 +157,7 @@ export const works = {
   neonDrive: {
     text: "VectorCraft contributors",
     href: "https://github.com/storytold/vectorcraft",
-    license: mit(
-      "https://github.com/storytold/vectorcraft/blob/v0.25.3/LICENSE-MIT",
-    ),
+    license: mit("https://github.com/storytold/vectorcraft/blob/v0.25.3/LICENSE-MIT"),
   },
   omegaNebula: {
     text: "European Space Agency, NASA, and J. Hester (Arizona State University)",
@@ -214,14 +212,25 @@ export const works = {
     href: "https://code.visualstudio.com/docs/sourcecontrol/staging-commits",
     license: by30Us,
   },
-  // These sources ask for their name rather than a license.
-  blueMarble: {
-    text: "NASA/Apollo 17 crew",
-    href: "https://commons.wikimedia.org/wiki/File:The_Earth_seen_from_Apollo_17.jpg",
+  zionPark: {
+    text: "Zion National Park · Wikivoyage contributors",
+    href: "https://en.wikivoyage.org/wiki/Zion_National_Park",
+    license: bySa40,
   },
-  earthrise: {
-    text: "NASA/Bill Anders",
-    href: "https://commons.wikimedia.org/wiki/File:NASA-Apollo8-Dec24-Earthrise.jpg",
+  yellowstonePark: {
+    text: "Yellowstone National Park · Wikivoyage contributors",
+    href: "https://en.wikivoyage.org/wiki/Yellowstone_National_Park",
+    license: bySa40,
+  },
+  yosemitePark: {
+    text: "Yosemite National Park · Wikivoyage contributors",
+    href: "https://en.wikivoyage.org/wiki/Yosemite_National_Park",
+    license: bySa40,
+  },
+  halfDome: {
+    text: "Half Dome · Wikipedia contributors",
+    href: "https://en.wikipedia.org/wiki/Half_Dome",
+    license: bySa40,
   },
   earthAtNight: {
     text: "NASA",

@@ -105,9 +105,9 @@ export const arcAlternatives: AlternativesGuide = {
       slides: [
         {
           src: "/store-preview/guides/arc/zen-spaces.webp",
-          alt: "Zen’s Manage Spaces screen, showing a Personal space and a Work space with different tabs open in each",
-          width: 1440,
-          height: 900,
+          alt: "Zen Spaces shows Personal and Work side by side, each with its own tabs.",
+          width: 1280,
+          height: 800,
         },
         clipSlide(zenScroll),
       ],
@@ -177,9 +177,7 @@ export const arcAlternatives: AlternativesGuide = {
           {
             q: "How does Zen fit with your phone?",
             a: "**Only through Firefox.** Zen has no phone app, but its FAQ says you can share bookmarks, passwords and history with Firefox on your phone by using the same Mozilla account in both.",
-            sources: [
-              ["Zen’s FAQ on syncing", "https://docs.zen-browser.app/faq"],
-            ],
+            sources: [["Zen’s FAQ on syncing", "https://docs.zen-browser.app/faq"]],
           },
         ],
       },
@@ -269,10 +267,7 @@ export const arcAlternatives: AlternativesGuide = {
             sources: [
               ["Brave Rewards", "https://brave.com/brave-rewards/"],
               ["Brave Wallet", "https://brave.com/wallet/"],
-              [
-                "A longtime user",
-                "https://news.ycombinator.com/item?id=44302663",
-              ],
+              ["A longtime user", "https://news.ycombinator.com/item?id=44302663"],
             ],
           },
         ],
@@ -284,11 +279,7 @@ export const arcAlternatives: AlternativesGuide = {
     table: {
       takeaway:
         "Save Arc’s list of links before switching, and **check sign-ins before removing Arc**.",
-      columns: [
-        "Spaces and pinned tabs",
-        "Passwords and saved links",
-        "What to expect",
-      ],
+      columns: ["Spaces and pinned tabs", "Passwords and saved links", "What to expect"],
       rows: [
         {
           app: "Zen",

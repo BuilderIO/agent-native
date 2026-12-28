@@ -232,10 +232,10 @@ const pictures: Record<string, AppPicture[]> = {
     {
       lead: true,
       src: "/store-preview/apps/zen.webp",
-      width: 2176,
-      height: 1360,
-      credit: [works.blueMarble, works.earthrise],
-      alt: "Zen’s Split View with Blue Marble and Earthrise side by side and both tabs grouped in the sidebar",
+      width: 1280,
+      height: 800,
+      credit: [works.zionPark, works.yellowstonePark],
+      alt: "Zen Split View shows the Zion and Yellowstone national park guides side by side.",
     },
   ],
   brave: [
