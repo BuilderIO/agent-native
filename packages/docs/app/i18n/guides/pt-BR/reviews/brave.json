@@ -57,8 +57,8 @@
       "t": "O Brave é uma boa opção para quem usa o Chrome e quer bloqueio de anúncios integrado e acesso à Chrome Web Store. Continue com o Chrome se você depende do Google para sincronizar seus dispositivos."
     },
     "rev:brave:v.intro": {
-      "h": "3181c3a434ba",
-      "t": "Antes de defini-lo como padrão, **você consegue continuar no celular de onde parou no computador?**"
+      "h": "8c667086b7e7",
+      "t": "O **Brave** importou nossos três favoritos do Chrome com as respectivas pastas. Sincronizar abas e senhas com o celular exige mais uma etapa."
     },
     "rev:brave:v.good[0]": {
       "h": "1de928c44e5f",
@@ -595,6 +595,10 @@
     "rev:brave:story:can-i-bring-everything-from-chrome.b[3].img[0].detail": {
       "h": "64759ebf5596",
       "t": "Opções de importação"
+    },
+    "rev:brave:quickTake": {
+      "h": "cec3ca18107b",
+      "t": "O **Brave** é uma boa opção para quem quer um bloqueador de anúncios integrado e acesso à Chrome Web Store. Para sincronizar os dispositivos, é preciso vinculá-los com um código privado."
     }
   }
 }
