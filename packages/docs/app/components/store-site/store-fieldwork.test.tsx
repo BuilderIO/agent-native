@@ -1939,3 +1939,30 @@ it("scores only Sibelius First in the separate Mac trial", () => {
     )[1]?.score,
   ).toBeCloseTo(41.39, 2);
 });
+
+it("uses the matched Mac graph for Designer and MaterialCraft and keeps Material Maker on Linux", () => {
+  const guide = alternatives.find(
+    (page) => page.slug === "substance-3d-designer",
+  );
+  const review = reviews.find((item) => item.id === "materialcraft");
+  assert(guide && review);
+  const { originalScores, rows, fieldwork } = guideScores(guide);
+  expect(originalScores.performance).toBe(100);
+  expect(rows.find((r) => r.app === "MaterialCraft")?.performance).toBeCloseTo(
+    60.28,
+    2,
+  );
+  expect(reviewReport(review).score.performance).toBeCloseTo(60.28, 2);
+  expect(rows.find((r) => r.app === "Material Maker")?.performance).toBe(100);
+  assert(fieldwork?.trial);
+  expect(
+    matchedTasks(
+      ["Substance 3D Designer", "MaterialCraft"],
+      fieldwork.trial,
+    ).map(({ values }) => values),
+  ).toEqual([
+    [2860, 3941],
+    [483, 1505],
+    [1950, 2723],
+  ]);
+});
