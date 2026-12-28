@@ -367,7 +367,7 @@ export const googleChromeAlternatives: AlternativesGuide = {
     heading: "Can you take your bookmarks and passwords with you?",
     table: {
       takeaway:
-        "**Brave, Zen and Firefox import Chrome bookmarks.** Extensions and passwords don’t move with them.",
+        "**Brave, Zen and Firefox import Chrome bookmarks.** Zen and Firefox also brought our saved test password.",
       columns: [
         "Bookmarks from Chrome",
         "Tabs and passwords sync",

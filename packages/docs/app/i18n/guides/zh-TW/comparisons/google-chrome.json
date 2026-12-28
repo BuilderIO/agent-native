@@ -437,8 +437,8 @@
       "t": "Google 匯出密碼的步驟"
     },
     "alt:google-chrome:compat.table.takeaway": {
-      "h": "8452f4c8a55a",
-      "t": "**Brave、Zen 和 Firefox 可匯入 Chrome 書籤。** 擴充套件和密碼不會隨之遷移。"
+      "h": "ba98345ac5af",
+      "t": "**Brave、Zen 和 Firefox 都能匯入 Chrome 書籤。** Zen 和 Firefox 也帶來了我們儲存的測試密碼。"
     },
     "alt:google-chrome:compat.table.caption": {
       "h": "08c088797943",
@@ -729,8 +729,8 @@
       "t": "可以把所有資料都帶過去嗎？"
     },
     "cmp:google-chrome:qa[0][1]": {
-      "h": "5e7820b2a0e5",
-      "t": "Brave 的開發商表示可以從 Chrome 匯入書籤。Zen 的版本資訊表示可以匯入 Chrome 書籤和瀏覽紀錄。\n\n如果您選擇 Zen，請先確認每個擴充功能是否有 Firefox 版本，再決定是否改用。**先確認密碼管理工具和工作登入工具**，因為這些工具可能會讓您無法順利轉換。\n\n您也可以將 Google 帳戶中的密碼儲存到檔案。在 Chrome 中開啟 Google Password Manager，接著選擇設定，然後在「匯出密碼」旁選擇「下載檔案」。任何人開啟該檔案都能讀取密碼，因此完成後請將檔案刪除。\n\n手機是最容易被忽略的一環。**如果您希望各裝置上的書籤和分頁都一致，兩邊請使用相同的瀏覽器。** Brave 的開發商表示可與手機同步。Zen 沒有手機版應用程式，但其開發商表示可以透過免費的 Mozilla 帳戶同步，手機版 Firefox 也能使用該帳戶。"
+      "h": "2fd91b87cdad",
+      "t": "Brave 的開發商表示可以從 Chrome 匯入書籤。測試中，Zen 帶來了書籤、瀏覽記錄和已儲存的密碼。\n\n如果您選擇 Zen，請先確認每個擴充功能是否有 Firefox 版本，再決定是否改用。**先確認密碼管理工具和工作登入工具**，因為這些工具可能會讓您無法順利轉換。\n\n您也可以將 Google 帳戶中的密碼儲存到檔案。在 Chrome 中開啟 Google Password Manager，接著選擇設定，然後在「匯出密碼」旁選擇「下載檔案」。任何人開啟該檔案都能讀取密碼，因此完成後請將檔案刪除。\n\n手機是最容易被忽略的一環。**如果您希望各裝置上的書籤和分頁都一致，兩邊請使用相同的瀏覽器。** Brave 的開發商表示可與手機同步。Zen 沒有手機版應用程式，但其開發商表示可以透過免費的 Mozilla 帳戶同步，手機版 Firefox 也能使用該帳戶。"
     },
     "cmp:google-chrome:qa[0][2]": {
       "h": "a732a82b4c33",

@@ -437,8 +437,8 @@
       "t": "Google 导出密码的步骤"
     },
     "alt:google-chrome:compat.table.takeaway": {
-      "h": "8452f4c8a55a",
-      "t": "**Brave、Zen 和 Firefox 可以导入 Chrome 书签。** 扩展和密码不会随之迁移。"
+      "h": "ba98345ac5af",
+      "t": "**Brave、Zen 和 Firefox 都能导入 Chrome 书签。** Zen 和 Firefox 还带来了我们保存的测试密码。"
     },
     "alt:google-chrome:compat.table.caption": {
       "h": "08c088797943",
@@ -729,8 +729,8 @@
       "t": "我可以把所有内容都带过去吗？"
     },
     "cmp:google-chrome:qa[0][1]": {
-      "h": "5e7820b2a0e5",
-      "t": "Brave 的开发者表示，它可以从 Chrome 导入书签。Zen 的发行说明称，它可以导入 Chrome 书签和历史记录。\n\n如果您选择 Zen，请先为每个扩展程序查找 Firefox 版本，再决定是否切换。**先检查您的密码管理器和工作登录工具**，因为这两项最可能影响您的使用。\n\n您也可以将 Google 账号中的密码保存到文件。在 Chrome 中，打开 Google Password Manager，然后选择 Settings，再点击 Export Passwords 旁边的 Download file。任何打开该文件的人都能读取其中内容，因此用完后请删除。\n\n手机是最容易被忽略的一环。**如果您想让书签和标签页在所有设备上保持一致，请在手机和电脑上使用同一款浏览器。** Brave 的开发者表示，它支持与手机同步。Zen 没有手机应用，但其开发者表示，它可以通过免费的 Mozilla 账号同步，手机上的 Firefox 也可以使用该账号。"
+      "h": "2fd91b87cdad",
+      "t": "Brave 的开发者表示，它可以从 Chrome 导入书签。测试中，Zen 带来了书签、历史记录和已保存的密码。\n\n如果您选择 Zen，请先为每个扩展程序查找 Firefox 版本，再决定是否切换。**先检查您的密码管理器和工作登录工具**，因为这两项最可能影响您的使用。\n\n您也可以将 Google 账号中的密码保存到文件。在 Chrome 中，打开 Google Password Manager，然后选择 Settings，再点击 Export Passwords 旁边的 Download file。任何打开该文件的人都能读取其中内容，因此用完后请删除。\n\n手机是最容易被忽略的一环。**如果您想让书签和标签页在所有设备上保持一致，请在手机和电脑上使用同一款浏览器。** Brave 的开发者表示，它支持与手机同步。Zen 没有手机应用，但其开发者表示，它可以通过免费的 Mozilla 账号同步，手机上的 Firefox 也可以使用该账号。"
     },
     "cmp:google-chrome:qa[0][2]": {
       "h": "a732a82b4c33",

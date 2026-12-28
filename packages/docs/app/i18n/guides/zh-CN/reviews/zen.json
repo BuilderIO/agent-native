@@ -177,12 +177,12 @@
       "t": "也请从 Arc 的已退出登录页面保存链接列表，并确认您能登录所需的网站。"
     },
     "rev:zen:compat.table.row[2].c[0]": {
-      "h": "47645f0e523f",
-      "t": "Zen 列出了此导入功能"
+      "h": "f9ceeda4756f",
+      "t": "测试中已导入"
     },
     "rev:zen:compat.table.row[2].c[1]": {
-      "h": "26b8889c4913",
-      "t": "Zen 表示可以从 Chrome 导入书签和历史记录。Chrome 扩展不会随之迁移，请查找对应的 Firefox 版本。"
+      "h": "6385f3cf9dd3",
+      "t": "我们的测试书签、历史记录和已保存的密码都导入了。Chrome 扩展无法在 Zen 中运行，但再点一次就添加了我们在 Chrome 里使用的 Dark Reader。"
     },
     "rev:zen:story:can-it-keep-work-and-home-apart.heading": {
       "h": "d64623df827e",
@@ -333,8 +333,8 @@
       "t": "您是从 Chrome 换过来的吗？"
     },
     "rev:zen:qa[1][1]": {
-      "h": "fc91c257eb4f",
-      "t": "**Zen 表示，它可以导入 Chrome 书签和历史记录。**如果您依赖 Google 同步打开的标签页，切换前请确认如何与手机共享这些标签页。"
+      "h": "655c7c3ed09b",
+      "t": "**测试中，Zen 从 Chrome 带来了书签、历史记录和密码。** 如果你依靠 Google 同步打开的标签页，换用前请先确认如何与手机共享。"
     },
     "rev:zen:qa[1][2]": {
       "h": "0d57c3ca823d",
@@ -357,8 +357,8 @@
       "t": "我可以使用 Chrome 扩展程序吗？"
     },
     "rev:zen:qa[3][1]": {
-      "h": "0f5a8b10e3c5",
-      "t": "**不能，Zen 使用 Firefox 附加组件。** Chrome 扩展无法直接沿用，包括密码管理器。"
+      "h": "885c4c8976d0",
+      "t": "**不能原样使用，因为 Zen 使用 Firefox 附加组件。** 从 Chrome 导入时，它可能会重新提供其中某个：Dark Reader 点一次即装好。请确认你的密码管理器有 Firefox 附加组件。"
     },
     "rev:zen:qa[3][2]": {
       "h": "f93ac185fd14",

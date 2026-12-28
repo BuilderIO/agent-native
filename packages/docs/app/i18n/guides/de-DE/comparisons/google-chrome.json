@@ -437,8 +437,8 @@
       "t": "Googles Schritte zum Exportieren von Passwörtern"
     },
     "alt:google-chrome:compat.table.takeaway": {
-      "h": "8452f4c8a55a",
-      "t": "**Brave, Zen und Firefox importieren Chrome-Lesezeichen.** Erweiterungen und Passwörter kommen dabei nicht mit."
+      "h": "ba98345ac5af",
+      "t": "**Brave, Zen und Firefox importieren Chrome-Lesezeichen.** Zen und Firefox übernahmen auch unser gespeichertes Testpasswort."
     },
     "alt:google-chrome:compat.table.caption": {
       "h": "08c088797943",
@@ -729,8 +729,8 @@
       "t": "Kann ich alles mitnehmen?"
     },
     "cmp:google-chrome:qa[0][1]": {
-      "h": "5e7820b2a0e5",
-      "t": "Die Anbieter von Brave geben an, dass sich Lesezeichen aus Chrome importieren lassen. Laut den Versionshinweisen von Zen lassen sich Lesezeichen und Verlauf aus Chrome importieren.\n\nWenn Sie Zen wählen, suchen Sie für jede Erweiterung nach einer Firefox-Version, bevor Sie sich entscheiden. **Beginnen Sie mit Ihrem Passwortmanager und allen Tools für die Arbeitsanmeldung**, denn diese könnten Sie sonst ausbremsen.\n\nSie können auch die in Ihrem Google-Konto gespeicherten Passwörter in einer Datei sichern. Öffnen Sie in Chrome den Google Passwortmanager, dann die Einstellungen, und wählen Sie neben „Passwörter exportieren“ die Option „Datei herunterladen“. Jeder, der die Datei öffnet, kann sie lesen. Löschen Sie sie daher, sobald Sie fertig sind.\n\nDas Smartphone wird leicht vergessen. **Wenn Ihre Lesezeichen und Tabs überall übereinstimmen sollen, verwenden Sie auf beiden Geräten denselben Browser.** Laut den Anbietern lässt sich Brave mit Smartphones synchronisieren. Zen hat keine Smartphone-App, aber laut seinen Anbietern klappt die Synchronisierung über ein kostenloses Mozilla-Konto, das auch Firefox auf Ihrem Smartphone nutzen kann."
+      "h": "2fd91b87cdad",
+      "t": "Die Anbieter von Brave geben an, dass sich Lesezeichen aus Chrome importieren lassen. Zen übernahm unsere Test-Lesezeichen, den Verlauf und das gespeicherte Passwort.\n\nWenn Sie Zen wählen, suchen Sie für jede Erweiterung nach einer Firefox-Version, bevor Sie sich entscheiden. **Beginnen Sie mit Ihrem Passwortmanager und allen Tools für die Arbeitsanmeldung**, denn diese könnten Sie sonst ausbremsen.\n\nSie können auch die in Ihrem Google-Konto gespeicherten Passwörter in einer Datei sichern. Öffnen Sie in Chrome den Google Passwortmanager, dann die Einstellungen, und wählen Sie neben „Passwörter exportieren“ die Option „Datei herunterladen“. Jeder, der die Datei öffnet, kann sie lesen. Löschen Sie sie daher, sobald Sie fertig sind.\n\nDas Smartphone wird leicht vergessen. **Wenn Ihre Lesezeichen und Tabs überall übereinstimmen sollen, verwenden Sie auf beiden Geräten denselben Browser.** Laut den Anbietern lässt sich Brave mit Smartphones synchronisieren. Zen hat keine Smartphone-App, aber laut seinen Anbietern klappt die Synchronisierung über ein kostenloses Mozilla-Konto, das auch Firefox auf Ihrem Smartphone nutzen kann."
     },
     "cmp:google-chrome:qa[0][2]": {
       "h": "a732a82b4c33",

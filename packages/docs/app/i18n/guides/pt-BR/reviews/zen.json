@@ -177,12 +177,12 @@
       "t": "Salve também a lista de links na tela do Arc sem sessão iniciada e confira se consegue entrar nos sites de que precisa."
     },
     "rev:zen:compat.table.row[2].c[0]": {
-      "h": "47645f0e523f",
-      "t": "O Zen lista a importação"
+      "h": "f9ceeda4756f",
+      "t": "Veio no nosso teste"
     },
     "rev:zen:compat.table.row[2].c[1]": {
-      "h": "26b8889c4913",
-      "t": "Segundo o Zen, ele importa favoritos e histórico do Chrome. As extensões do Chrome não são transferidas, então procure versões para Firefox."
+      "h": "6385f3cf9dd3",
+      "t": "Nossos favoritos, o histórico e a senha salva de teste vieram. As extensões do Chrome não funcionam no Zen, mas mais um clique adicionou o Dark Reader, que tínhamos no Chrome."
     },
     "rev:zen:story:can-it-keep-work-and-home-apart.heading": {
       "h": "d64623df827e",
@@ -333,8 +333,8 @@
       "t": "Vai trocar o Chrome?"
     },
     "rev:zen:qa[1][1]": {
-      "h": "fc91c257eb4f",
-      "t": "**O Zen diz que importa favoritos e histórico do Chrome.** Se você depende do Google para sincronizar abas abertas, confira como vai compartilhá-las com seu celular antes de trocar."
+      "h": "655c7c3ed09b",
+      "t": "**O Zen trouxe do Chrome nossos favoritos, histórico e senha de teste.** Se você depende do Google para sincronizar as abas abertas, veja como compartilhá-las com o celular antes de mudar."
     },
     "rev:zen:qa[1][2]": {
       "h": "0d57c3ca823d",
@@ -357,8 +357,8 @@
       "t": "Posso usar minhas extensões do Chrome?"
     },
     "rev:zen:qa[3][1]": {
-      "h": "0f5a8b10e3c5",
-      "t": "**Não, o Zen usa complementos do Firefox.** Extensões do Chrome não são transferidas, incluindo gerenciadores de senha."
+      "h": "885c4c8976d0",
+      "t": "**Não do jeito que estão, porque o Zen usa complementos do Firefox.** A importação do Chrome pode oferecer algum de novo: o Dark Reader foi instalado com um clique. Confira se o seu gerenciador de senhas tem um complemento para Firefox."
     },
     "rev:zen:qa[3][2]": {
       "h": "f93ac185fd14",
