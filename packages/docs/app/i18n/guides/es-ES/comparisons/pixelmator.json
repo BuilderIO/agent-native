@@ -252,18 +252,6 @@
       "h": "53397f438d10",
       "t": "**Los usuarios informan de cierres inesperados en PhotoCraft, que aún está en alfa temprana.** Los recortes necesitaron limpieza en el Mac y no hay ninguna herramienta de ampliación con IA."
     },
-    "alt:pixelmator:app:photocraft.slides[0].alt": {
-      "h": "c9601c587c8c",
-      "t": "La foto del faro de Heceta Head en PhotoCraft. El deslizador de Brightness de Color & Tone se arrastra de 0% a +69% y luego de vuelta a 0%."
-    },
-    "alt:pixelmator:app:photocraft.slides[0].clip.alt": {
-      "h": "c9601c587c8c",
-      "t": "La foto del faro de Heceta Head en PhotoCraft. El deslizador de Brightness de Color & Tone se arrastra de 0% a +69% y luego de vuelta a 0%."
-    },
-    "alt:pixelmator:app:photocraft.slides[1].alt": {
-      "h": "69afae2c877d",
-      "t": "El búho en PhotoCraft después de dibujar un recuadro a su alrededor, con parte del fondo aún visible detrás de la cabeza y entre las orejas"
-    },
     "alt:pixelmator:app:photocraft.rev.intro": {
       "h": "f50ad89adb4b",
       "t": "**Los paneles de PhotoCraft te resultarán familiares si usas Photoshop.** Comprobamos la edición de carteles y los recortes en la app para Mac, mientras que Get instala la edición web."
@@ -779,6 +767,10 @@
     "cmp:pixelmator:add[0].gn[PhotoCraft]": {
       "h": "272e81a301ff",
       "t": "Los tiempos incluyen el trabajo que hicieron las aplicaciones mientras la ventana de guardado estaba abierta."
+    },
+    "alt:pixelmator:app:photocraft.slides[0].alt": {
+      "h": "69afae2c877d",
+      "t": "El búho en PhotoCraft después de dibujar un recuadro a su alrededor, con parte del fondo aún visible detrás de la cabeza y entre las orejas"
     }
   }
 }

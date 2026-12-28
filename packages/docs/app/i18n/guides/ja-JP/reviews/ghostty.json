@@ -85,20 +85,8 @@
       "t": "**Linux ではレイアウトを復元できません。** Mac では Ghostty の設定でタブとペインを再度開けます。Linux では配置し直す必要があり、Windows 版もありません。"
     },
     "rev:ghostty:win.alt": {
-      "h": "55c06dc392eb",
-      "t": "Ghostty で Git のログを表示した画面。変更された各ファイルの横に緑と赤の印があり、下部にプロンプトが表示されている"
-    },
-    "rev:ghostty:slides[0].alt": {
-      "h": "bfd7aa7fccf9",
-      "t": "Ghostty はターミナルの出力の中で検索結果を順にたどります。"
-    },
-    "rev:ghostty:slides[0].clip.alt": {
-      "h": "bfd7aa7fccf9",
-      "t": "Ghostty はターミナルの出力の中で検索結果を順にたどります。"
-    },
-    "rev:ghostty:slides[1].alt": {
-      "h": "b0efaa928374",
-      "t": "Git のログに重ねて Ghostty のコマンドパレットを表示した画面。入力した内容に一致するアクションと分割アクションが一覧表示されている"
+      "h": "15a80b0093c3",
+      "t": "Ghosttyで変更されたファイルおよびgit statusの横にGitログを表示。"
     },
     "rev:ghostty:perf": {
       "h": "be55ce466205",
@@ -180,14 +168,6 @@
       "h": "f14471e4a19a",
       "t": "ウィンドウを好きな方向に分割し、ペインをドラッグして使いやすい場所に移動できます。プロジェクトごとにタブを分けられます。最大100個のペインを使う人は、iTerm2から移るのは「思っていたよりずっと簡単だった」と話しています。"
     },
-    "rev:ghostty:story:panes.b[2].img[0].alt": {
-      "h": "eda3fc157508",
-      "t": "左にGitログ、右上に変更したファイルの一覧、右下にgit statusを表示したGhosttyのウィンドウ"
-    },
-    "rev:ghostty:story:panes.b[3].t[0]": {
-      "h": "52e89f73837a",
-      "t": "**終了後に元の状態へ戻すには、Mac では設定が必要です。Linux では復元できません。** Mac では window-save-state を always に設定すると、Ghostty がタブとペインを復元します。Warp はデフォルトでタブ、ペイン、最近の出力を再表示します。"
-    },
     "rev:ghostty:story:panes.credit[0]": {
       "h": "949b2bad4e06",
       "t": "出典："
@@ -223,18 +203,6 @@
     "rev:ghostty:story:search.b[0].t[0]": {
       "h": "fb4eb70f2200",
       "t": "**検索はペイン全体を対象にします。** Mac では Command-F、Linux では Ctrl-Shift-F を押して、スクロールバックの中のエラーを探せます。"
-    },
-    "rev:ghostty:story:search.b[1].img[0].alt": {
-      "h": "34ab7b454b17",
-      "t": "Ghostty はターミナル内の一致行間を移動し、現在の一致をオレンジ色でハイライトします"
-    },
-    "rev:ghostty:story:search.b[2].t[0]": {
-      "h": "24d320a9690f",
-      "t": "Mac では Command-G を押すと次の一致箇所に移動できます。検索ボックスには現在の一致箇所と一致件数が表示されます。"
-    },
-    "rev:ghostty:story:search.b[3].t[0]": {
-      "h": "31d1120d11d9",
-      "t": "**Warp のほうが絞り込みに優れています。** ひとつのコマンドの出力内を検索したり、一致しない行をすべて非表示にしたりできるため、長いログの確認に役立ちます。"
     },
     "rev:ghostty:story:search.credit[0]": {
       "h": "949b2bad4e06",
@@ -639,6 +607,22 @@
     "rev:ghostty:story:one-result.b[1].img[0].alt": {
       "t": "fieldnotes プロンプトで合成コマンドが 3 件表示された Ghostty 1.4.0 ターミナルで、Commandトリプルクリック後は 2 番目のコマンドの出力 3 行だけがハイライトされ、コマンド行、プロンプト、隣接する出力は選択されていません",
       "h": "8677792ab28b"
+    },
+    "rev:ghostty:slides[0].alt": {
+      "h": "2cca66c00fca",
+      "t": "Ghosttyのコマンドパレットでsplitを検索。"
+    },
+    "rev:ghostty:story:panes.b[2].t[0]": {
+      "h": "52e89f73837a",
+      "t": "**終了後に元の状態へ戻すには、Mac では設定が必要です。Linux では復元できません。** Mac では window-save-state を always に設定すると、Ghostty がタブとペインを復元します。Warp はデフォルトでタブ、ペイン、最近の出力を再表示します。"
+    },
+    "rev:ghostty:story:search.b[1].t[0]": {
+      "h": "24d320a9690f",
+      "t": "Mac では Command-G を押すと次の一致箇所に移動できます。検索ボックスには現在の一致箇所と一致件数が表示されます。"
+    },
+    "rev:ghostty:story:search.b[2].t[0]": {
+      "h": "31d1120d11d9",
+      "t": "**Warp のほうが絞り込みに優れています。** ひとつのコマンドの出力内を検索したり、一致しない行をすべて非表示にしたりできるため、長いログの確認に役立ちます。"
     }
   }
 }

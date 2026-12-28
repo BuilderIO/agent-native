@@ -529,8 +529,8 @@
       "t": "上面的工作流程使用你自己電腦上的 SD 1.5 inpainting。若要更精確控制替換部分的形狀，控制模型可以遵循輪廓或姿勢。我們還沒有嘗試那個額外步驟。"
     },
     "rev:comfyui:story:recipe-in-picture.clip.alt": {
-      "h": "6e692895487e",
-      "t": "ComfyUI 空白畫布上，放下一個已儲存的工作流程 PNG 會恢復四個已連接的節點（Load Image、Upscale Image、Sharpen Image 和 Preview Image）及其設定，預覽為空，然後清除工作流程回到空白畫布"
+      "h": "c53bbd0591a6",
+      "t": "ComfyUI 畫布上出現四個已連接的節點，隨後畫布清空。"
     },
     "rev:comfyui:story:boxes.clip.alt": {
       "h": "5f9785cc6a28",

@@ -557,8 +557,8 @@
       "t": "Clipe do Thunderbird: nossa gravação de uma pasta Orders inventada - sem mensagens reais."
     },
     "orig:superhuman:perf.summary": {
-      "h": "d434eddb4993",
-      "t": "O Superhuman foi mais rápido para ler novos e-mails. Tanto a caixa de entrada quanto uma mensagem individual abriram em menos de um segundo. Com ambos os aplicativos já abertos, o Agent-Native Mail encontrou e-mails antigos mais rápido, terminando sete buscas por assunto em menos de um terço do tempo."
+      "h": "f21b9b208a40",
+      "t": "O Superhuman abriu a caixa de entrada e mensagens individuais mais rápido. Com ambos os aplicativos já abertos, o Agent-Native Mail encontrou mensagens antigas mais rápido."
     },
     "orig:superhuman:perf.scope": {
       "h": "67559622f850",
@@ -581,8 +581,8 @@
       "t": "Cinco rodadas para a caixa de entrada e três para cada outra tarefa · Mac · 27 de dezembro de 2026"
     },
     "cmp:superhuman:trial.summary": {
-      "h": "d434eddb4993",
-      "t": "O Superhuman foi mais rápido para ler novos e-mails. Tanto a caixa de entrada quanto uma mensagem individual abriram em menos de um segundo. Com ambos os aplicativos já abertos, o Agent-Native Mail encontrou e-mails antigos mais rápido, terminando sete buscas por assunto em menos de um terço do tempo."
+      "h": "f21b9b208a40",
+      "t": "O Superhuman abriu a caixa de entrada e mensagens individuais mais rápido. Com ambos os aplicativos já abertos, o Agent-Native Mail encontrou mensagens antigas mais rápido."
     },
     "cmp:superhuman:trial.method": {
       "h": "f295aaed30b8",

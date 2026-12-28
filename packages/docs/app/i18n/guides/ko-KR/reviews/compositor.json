@@ -88,18 +88,6 @@
       "h": "1c11885b5099",
       "t": "도구 막대와 레이어 패널이 보이는 Compositor에서 열린 알프스 호수 사진"
     },
-    "rev:compositor:slides[0].alt": {
-      "h": "19bc19607a9e",
-      "t": "Compositor에서 5개의 개별 레이어로 가져온 리비에라 여행 포스터"
-    },
-    "rev:compositor:slides[0].caption": {
-      "h": "28c782d58d63",
-      "t": "5개 레이어가 모두 분리된 상태로 유지됩니다."
-    },
-    "rev:compositor:slides[1].alt": {
-      "h": "ec5903d2b3a0",
-      "t": "리비에라 해안선 뒤에서 해가 왼쪽으로 이동한 Compositor 화면"
-    },
     "rev:compositor:perf": {
       "h": "83e45d2b5490",
       "t": "같은 Mac에서 **Compositor는 큰 Photoshop 파일을 열고 전체 크기 PNG를 내보내는 작업을 PhotoCraft보다 훨씬 빨리 끝냈습니다.** 레이어가 있는 PSD 저장도 조금 더 빨랐습니다."
@@ -695,6 +683,10 @@
     "rev:compositor:story:daily-editing.clip.alt": {
       "h": "131851b927e3",
       "t": "Mac용 Compositor 1.9.5에서 바다와 모래 그라데이션, 태양 원반, WORKSHOP 제목 텍스트 레이어로 만든 합성 레이어 포스터를 보여주며 제목을 더블 클릭하고 ATELIER를 입력하면 레이어 이름은 WORKSHOP으로 유지된 채 캔버스 단어가 편집되고, 실행 취소하면 WORKSHOP으로 복원됩니다"
+    },
+    "rev:compositor:slides[0].alt": {
+      "h": "f525db79a677",
+      "t": "Compositor에서 5개의 개별 레이어로 열린 Riviera 포스터."
     }
   }
 }

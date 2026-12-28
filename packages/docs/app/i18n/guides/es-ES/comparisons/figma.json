@@ -132,30 +132,6 @@
       "h": "c29f586e7bb6",
       "t": "FigCraft le permite diseñar sin conexión y **enlazar pantallas en un prototipo interactivo** sin necesidad de una cuenta."
     },
-    "alt:figma:app:figcraft.slides[0].alt": {
-      "h": "2ee0c68984a5",
-      "t": "Pantalla de una app de café en la vista de desarrollo de FigCraft, con el tamaño, la posición, el radio de las esquinas, el color y el CSS del botón seleccionado en el panel derecho"
-    },
-    "alt:figma:app:figcraft.slides[1].alt": {
-      "h": "f2b03ef2bd4c",
-      "t": "FigCraft con un cartel plano llamado First light, un sol amarillo tras colinas moradas. El puntero arrastra el sol hacia arriba en el cielo y luego de vuelta hacia abajo tras las colinas."
-    },
-    "alt:figma:app:figcraft.slides[1].clip.alt": {
-      "h": "f2b03ef2bd4c",
-      "t": "FigCraft con un cartel plano llamado First light, un sol amarillo tras colinas moradas. El puntero arrastra el sol hacia arriba en el cielo y luego de vuelta hacia abajo tras las colinas."
-    },
-    "alt:figma:app:figcraft.slides[2].alt": {
-      "h": "1c5d1d3f30e4",
-      "t": "FigCraft con un cartel, una portada de programa y una entrada, uno al lado del otro, todos con una estampa de Hokusai del monte Fuji. El cartel está seleccionado; a la izquierda aparecen las páginas y capas, y a la derecha, el tamaño y los colores."
-    },
-    "alt:figma:app:figcraft.slides[3].alt": {
-      "h": "f7759dc703ff",
-      "t": "Arrastre de una tarjeta inventada de Mountain Weather por el lienzo de FigCraft."
-    },
-    "alt:figma:app:figcraft.slides[3].clip.alt": {
-      "h": "f7759dc703ff",
-      "t": "Arrastre de una tarjeta inventada de Mountain Weather por el lienzo de FigCraft."
-    },
     "alt:figma:app:figcraft.rev.intro": {
       "h": "de576b33c7a3",
       "t": "**Un proyecto individual puede quedarse en su ordenador.** Para usar componentes compartidos, FigCraft necesita un servidor al que no pueden acceder las versiones instaladas con Get."
@@ -173,8 +149,8 @@
       "t": "**Prueba una nueva disposición sin perder la anterior.** Puedes poner nombre a las versiones anteriores y conservarlas en el mismo archivo."
     },
     "alt:figma:app:figcraft.rev.good[3]": {
-      "h": "327d7fa3558d",
-      "t": "**Cambia el color de un botón en un solo lugar.** Las cuatro copias vinculadas adoptaron el nuevo color."
+      "h": "c8e9544df599",
+      "t": "**Cambia el color del botón principal y las copias vinculadas se actualizan juntas.**"
     },
     "alt:figma:app:figcraft.rev.bad[0]": {
       "h": "c142b766058b",
@@ -831,6 +807,14 @@
     "cmp:figma:speed[FigCraft]": {
       "h": "1256d1b10d2d",
       "t": "La nota de FigCraft cubre la visualización del mismo archivo que en Figma, no la edición. OpenPencil y Agent-Native Design se calificaron en edición."
+    },
+    "alt:figma:app:figcraft.slides[0].alt": {
+      "h": "0872cc2da6cf",
+      "t": "Seis tarjetas de viaje se reorganizan en menos columnas a medida que la página se estrecha en FigCraft."
+    },
+    "alt:figma:app:figcraft.slides[0].clip.alt": {
+      "h": "0872cc2da6cf",
+      "t": "Seis tarjetas de viaje se reorganizan en menos columnas a medida que la página se estrecha en FigCraft."
     }
   }
 }

@@ -1041,8 +1041,8 @@
       "t": "116,000語の Word ファイルの編集と保存"
     },
     "cmp:google-docs:trial.summary": {
-      "h": "9cf69fc83d02",
-      "t": "**Mac では、単語の3,599回の置き換え、元に戻す操作、Word ファイルの保存を、WordCraft と LibreOffice Writer は Google Docs より速く終えました。**置き換えと保存は LibreOffice Writer、元に戻す操作は WordCraft が最速でした。開発元が公開している Web 版の WordCraft ではテキストが表示されなかったため、貼り付けは計測から除外しました。Get でインストールされるバージョンでは、プレーンテキストも書式付きテキストも Command-V で問題なく貼り付けられました。"
+      "h": "208f3442d3c6",
+      "t": "**Mac では、長いドキュメント全体での単語の置き換え、元に戻す操作、Word ファイルの保存を、WordCraft と LibreOffice Writer は Google Docs より速く終えました。**置き換えと保存は LibreOffice Writer、元に戻す操作は WordCraft が最速でした。開発元が公開している Web 版の WordCraft ではテキストが表示されなかったため、貼り付けは計測から除外しました。Get でインストールされるバージョンでは、プレーンテキストも書式付きテキストも Command-V で問題なく貼り付けられました。"
     },
     "cmp:google-docs:trial.method": {
       "h": "4afb1eaa7405",
@@ -1083,6 +1083,10 @@
     "alt:google-docs:app:wordcraft.slides[5].alt": {
       "h": "564dd1dd5b34",
       "t": "WordCraft の幅広い星雲写真を持つニュースレター"
+    },
+    "orig:google-docs:perf.summary": {
+      "h": "208f3442d3c6",
+      "t": "**Mac では、長いドキュメント全体での単語の置き換え、元に戻す操作、Word ファイルの保存を、WordCraft と LibreOffice Writer は Google Docs より速く終えました。**置き換えと保存は LibreOffice Writer、元に戻す操作は WordCraft が最速でした。開発元が公開している Web 版の WordCraft ではテキストが表示されなかったため、貼り付けは計測から除外しました。Get でインストールされるバージョンでは、プレーンテキストも書式付きテキストも Command-V で問題なく貼り付けられました。"
     }
   }
 }

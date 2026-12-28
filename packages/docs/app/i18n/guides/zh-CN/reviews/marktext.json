@@ -85,8 +85,8 @@
       "t": "**粘贴的表格行和导出的图片可能出问题。** 把制表符分隔文本粘贴进表格后，行塌缩成一个单元格，导出的网页还链接到了我们电脑上的一张图片。"
     },
     "rev:marktext:win.alt": {
-      "h": "47c83d55badd",
-      "t": "MarkText 使用深色主题，三个文件在标签页中打开，Passage report 页面旁边是它的目录"
+      "h": "5b8c70b63fd4",
+      "t": "使用 Nord 主题的 MarkText，标签页中打开了三个文件，Passage 报告页面位于其目录旁"
     },
     "rev:marktext:slides[0].alt": {
       "h": "3fc4f2029929",

@@ -52,18 +52,6 @@
       "h": "1c11885b5099",
       "t": "صورة بحيرة في جبال الألب مفتوحة في Compositor مع ظهور شريط الأدوات ولوحة Layers"
     },
-    "rev:compositor:slides[0].alt": {
-      "h": "19bc19607a9e",
-      "t": "ملصق سفر عن الريفييرا مستورد في Compositor مع خمس طبقات منفصلة"
-    },
-    "rev:compositor:slides[0].caption": {
-      "h": "28c782d58d63",
-      "t": "تظل الطبقات الخمس منفصلة."
-    },
-    "rev:compositor:slides[1].alt": {
-      "h": "ec5903d2b3a0",
-      "t": "Compositor مع نقل الشمس إلى اليسار خلف ساحل الريفييرا"
-    },
     "rev:compositor:headline": {
       "h": "da1344f7ba93",
       "t": "كيف تبدو تجربة استخدام Compositor مقارنةً بـ Photoshop؟"
@@ -695,6 +683,10 @@
     "rev:compositor:story:daily-editing.clip.alt": {
       "h": "131851b927e3",
       "t": "Compositor 1.9.5 على Mac مع ملصق طبقي اصطناعي من تدرج بحر ورمل وقرص شمس وطبقات نص عنوان WORKSHOP حيث يؤدي النقر المزدوج على العنوان وكتابة ATELIER إلى تحرير كلمة اللوحة بينما يبقى اسم الطبقة WORKSHOP، ثم يعيد التراجع WORKSHOP"
+    },
+    "rev:compositor:slides[0].alt": {
+      "h": "f525db79a677",
+      "t": "يفتح ملصق Riviera في Compositor بخمس طبقات منفصلة."
     }
   }
 }

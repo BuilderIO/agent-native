@@ -529,8 +529,8 @@
       "t": "O fluxo de trabalho acima usa o preenchimento SD 1.5 no seu próprio computador. Para mais controle sobre a forma de uma substituição, um modelo de controle pode seguir um contorno ou uma pose. Ainda não tentamos essa etapa extra."
     },
     "rev:comfyui:story:recipe-in-picture.clip.alt": {
-      "h": "6e692895487e",
-      "t": "A tela em branco do ComfyUI onde soltar um PNG de fluxo de trabalho salvo restaura quatro nós conectados (Load Image, Upscale Image, Sharpen Image e Preview Image) com suas configurações e uma prévia vazia, e depois limpar o fluxo de trabalho volta à tela em branco"
+      "h": "c53bbd0591a6",
+      "t": "Quatro nós conectados aparecem no canvas do ComfyUI e, em seguida, o canvas é limpo."
     },
     "rev:comfyui:story:boxes.clip.alt": {
       "h": "5f9785cc6a28",

@@ -557,8 +557,8 @@
       "t": "Thunderbird-Clip: unsere Aufnahme eines erfundenen Orders-Ordners - keine echten Nachrichten."
     },
     "orig:superhuman:perf.summary": {
-      "h": "d434eddb4993",
-      "t": "Superhuman war beim Lesen neuer Mails schneller. Sowohl der Posteingang als auch eine einzelne Nachricht öffneten sich in unter einer Sekunde. Wenn beide Apps bereits geöffnet waren, fand Agent-Native Mail alte Mails schneller und beendete sieben Betreffsuchen in weniger als einem Drittel der Zeit."
+      "h": "f21b9b208a40",
+      "t": "Superhuman öffnete den Posteingang und einzelne Nachrichten schneller. Wenn beide Apps bereits geöffnet waren, fand Agent-Native Mail alte Nachrichten schneller."
     },
     "orig:superhuman:perf.scope": {
       "h": "67559622f850",
@@ -581,8 +581,8 @@
       "t": "Fünf Runden für den Posteingang und drei für jede andere Aufgabe · Mac · 27. Dezember 2026"
     },
     "cmp:superhuman:trial.summary": {
-      "h": "d434eddb4993",
-      "t": "Superhuman war beim Lesen neuer Mails schneller. Sowohl der Posteingang als auch eine einzelne Nachricht öffneten sich in unter einer Sekunde. Wenn beide Apps bereits geöffnet waren, fand Agent-Native Mail alte Mails schneller und beendete sieben Betreffsuchen in weniger als einem Drittel der Zeit."
+      "h": "f21b9b208a40",
+      "t": "Superhuman öffnete den Posteingang und einzelne Nachrichten schneller. Wenn beide Apps bereits geöffnet waren, fand Agent-Native Mail alte Nachrichten schneller."
     },
     "cmp:superhuman:trial.method": {
       "h": "f295aaed30b8",

@@ -132,22 +132,6 @@
       "h": "b8b74190ed00",
       "t": "Ghostty 是免費的開放原始碼終端機，**開啟後直接進入您的 shell，沒有帳號或 AI 介面**。"
     },
-    "alt:warp:app:ghostty.slides[0].alt": {
-      "h": "3bcf96409152",
-      "t": "Ghostty 搜尋 reftable 的框，有四個符合項中一個以橘色挑出，其餘是黃色"
-    },
-    "alt:warp:app:ghostty.slides[1].alt": {
-      "h": "9d542298efef",
-      "t": "Ghostty 畫面顯示專案檔案清單及三項通過的檢查項目。視窗分成兩欄，右側執行 git status，分隔線拉寬後返回原位，接著右側窗格關閉。"
-    },
-    "alt:warp:app:ghostty.slides[2].alt": {
-      "h": "655e7d347a56",
-      "t": "Ghostty 的指令面板在 Git 日誌上方開啟，輸入了 split，並有四個對應動作"
-    },
-    "alt:warp:app:ghostty.slides[3].alt": {
-      "h": "eda3fc157508",
-      "t": "一個 Ghostty 視窗，左邊是 Git 日誌，右上角是變更檔案清單，下方是 git status"
-    },
     "alt:warp:app:ghostty.rev.intro": {
       "h": "5c0c3578998d",
       "t": "**如果你希望終端機不妨礙工作，Ghostty 最適合你**，前提是你不介意編輯文字檔來調整設定。"
@@ -724,9 +708,13 @@
       "h": "3de26845a16d",
       "t": "Lobsters，2026"
     },
-    "alt:warp:app:ghostty.slides[1].clip.alt": {
-      "h": "9d542298efef",
-      "t": "Ghostty 畫面顯示專案檔案清單及三項通過的檢查項目。視窗分成兩欄，右側執行 git status，分隔線拉寬後返回原位，接著右側窗格關閉。"
+    "alt:warp:app:ghostty.slides[0].alt": {
+      "h": "15a80b0093c3",
+      "t": "Ghostty 在已變更檔案與 git status 旁顯示 Git log。"
+    },
+    "alt:warp:app:ghostty.slides[1].alt": {
+      "h": "2cca66c00fca",
+      "t": "在 Ghostty 的指令面板中搜尋 split。"
     }
   }
 }

@@ -252,18 +252,6 @@
       "h": "53397f438d10",
       "t": "**初期アルファ段階の PhotoCraft ではクラッシュが報告されています。** Mac では切り抜きの手直しが必要で、AI 拡大ツールはありません。"
     },
-    "alt:pixelmator:app:photocraft.slides[0].alt": {
-      "h": "c9601c587c8c",
-      "t": "PhotoCraft の Heceta Head 灯台の写真です。Color & Tone の Brightness スライダーが 0% から +69% までドラッグされ、その後 0% に戻されます。"
-    },
-    "alt:pixelmator:app:photocraft.slides[0].clip.alt": {
-      "h": "c9601c587c8c",
-      "t": "PhotoCraft の Heceta Head 灯台の写真です。Color & Tone の Brightness スライダーが 0% から +69% までドラッグされ、その後 0% に戻されます。"
-    },
-    "alt:pixelmator:app:photocraft.slides[1].alt": {
-      "h": "69afae2c877d",
-      "t": "PhotoCraft でフクロウの周囲を四角く囲んだ後の画像。頭の後ろと耳の間に背景が残っています"
-    },
     "alt:pixelmator:app:photocraft.rev.intro": {
       "h": "f50ad89adb4b",
       "t": "**Photoshop を使っている人には、PhotoCraft のパネルが見慣れたものに感じられるでしょう。** ポスターの編集と切り抜きは Mac アプリで確認しました。Get からインストールされるのはウェブ版です。"
@@ -779,6 +767,10 @@
     "cmp:pixelmator:add[0].gn[PhotoCraft]": {
       "h": "272e81a301ff",
       "t": "時間には、保存ウィンドウが開いている間にアプリが行った作業も含まれます。"
+    },
+    "alt:pixelmator:app:photocraft.slides[0].alt": {
+      "h": "69afae2c877d",
+      "t": "PhotoCraft でフクロウの周囲を四角く囲んだ後の画像。頭の後ろと耳の間に背景が残っています"
     }
   }
 }

@@ -529,8 +529,8 @@
       "t": "위의 워크플로는 내 컴퓨터에서 SD 1.5 인페인팅을 사용합니다. 교체 모양을 더 세밀하게 제어하려면 컨트롤 모델이 윤곽선이나 포즈를 따를 수 있습니다. 우리는 그 추가 단계를 시도하지 않았습니다."
     },
     "rev:comfyui:story:recipe-in-picture.clip.alt": {
-      "h": "6e692895487e",
-      "t": "ComfyUI 빈 캔버스에 저장된 워크플로 PNG를 떨어뜨리면 설정과 빈 미리보기와 함께 연결된 노드 네 개(Load Image, Upscale Image, Sharpen Image, Preview Image)가 복원되고, 워크플로를 지우면 빈 캔버스로 돌아갑니다"
+      "h": "c53bbd0591a6",
+      "t": "ComfyUI 캔버스에 연결된 4개의 노드가 나타난 뒤 캔버스가 지워집니다."
     },
     "rev:comfyui:story:boxes.clip.alt": {
       "h": "5f9785cc6a28",

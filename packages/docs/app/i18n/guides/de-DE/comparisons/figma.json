@@ -132,30 +132,6 @@
       "h": "c29f586e7bb6",
       "t": "Mit FigCraft können Sie offline gestalten und **Bildschirme zu einem klickbaren Prototyp verknüpfen**, ohne ein Konto zu benötigen."
     },
-    "alt:figma:app:figcraft.slides[0].alt": {
-      "h": "2ee0c68984a5",
-      "t": "Ein Bildschirm einer Kaffee-App in FigCrafts Entwickleransicht. Rechts sind Größe, Position, Eckenradius, Farbe und CSS der ausgewählten Schaltfläche zu sehen."
-    },
-    "alt:figma:app:figcraft.slides[1].alt": {
-      "h": "f2b03ef2bd4c",
-      "t": "FigCraft mit einem flachen Poster namens First light, einer gelben Sonne hinter violetten Hügeln. Der Zeiger zieht die Sonne in den Himmel und dann zurück hinter die Hügel."
-    },
-    "alt:figma:app:figcraft.slides[1].clip.alt": {
-      "h": "f2b03ef2bd4c",
-      "t": "FigCraft mit einem flachen Poster namens First light, einer gelben Sonne hinter violetten Hügeln. Der Zeiger zieht die Sonne in den Himmel und dann zurück hinter die Hügel."
-    },
-    "alt:figma:app:figcraft.slides[2].alt": {
-      "h": "1c5d1d3f30e4",
-      "t": "FigCraft mit einem Poster, einem Programmheft und einer Eintrittskarte nebeneinander, alle mit Hokusais Druck des Fuji. Das Poster ist ausgewählt. Links sind Seiten und Ebenen zu sehen, rechts Größe und Farben."
-    },
-    "alt:figma:app:figcraft.slides[3].alt": {
-      "h": "f7759dc703ff",
-      "t": "Eine erfundene Mountain-Weather-Karte wird in FigCraft über die Arbeitsfläche gezogen."
-    },
-    "alt:figma:app:figcraft.slides[3].clip.alt": {
-      "h": "f7759dc703ff",
-      "t": "Eine erfundene Mountain-Weather-Karte wird in FigCraft über die Arbeitsfläche gezogen."
-    },
     "alt:figma:app:figcraft.rev.intro": {
       "h": "de576b33c7a3",
       "t": "**Ein Einzelprojekt kann auf Ihrem Computer bleiben.** Für gemeinsam genutzte Komponenten benötigt FigCraft einen Server, den die mit Get installierten Versionen nicht erreichen können."
@@ -173,8 +149,8 @@
       "t": "**Probieren Sie ein neues Layout aus, ohne das alte zu verlieren.** Sie können frühere Versionen in derselben Datei benennen und behalten."
     },
     "alt:figma:app:figcraft.rev.good[3]": {
-      "h": "327d7fa3558d",
-      "t": "**Ändere die Farbe eines Buttons an einer Stelle.** Alle vier verknüpften Kopien übernahmen die neue Farbe."
+      "h": "c8e9544df599",
+      "t": "**Ändern Sie die Farbe des Haupt-Buttons, und die verknüpften Kopien aktualisieren sich gemeinsam.**"
     },
     "alt:figma:app:figcraft.rev.bad[0]": {
       "h": "c142b766058b",
@@ -831,6 +807,14 @@
     "cmp:figma:speed[FigCraft]": {
       "h": "1256d1b10d2d",
       "t": "Die Note von FigCraft bezieht sich auf das Ansehen derselben Datei wie in Figma, nicht auf das Bearbeiten. OpenPencil und Agent-Native Design wurden beim Bearbeiten bewertet."
+    },
+    "alt:figma:app:figcraft.slides[0].alt": {
+      "h": "0872cc2da6cf",
+      "t": "Sechs Reisekarten brechen in weniger Spalten um, während die Seite in FigCraft schmaler wird."
+    },
+    "alt:figma:app:figcraft.slides[0].clip.alt": {
+      "h": "0872cc2da6cf",
+      "t": "Sechs Reisekarten brechen in weniger Spalten um, während die Seite in FigCraft schmaler wird."
     }
   }
 }

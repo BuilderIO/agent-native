@@ -1041,8 +1041,8 @@
       "t": "编辑并保存一个 116,000 词的 Word 文件"
     },
     "cmp:google-docs:trial.summary": {
-      "h": "9cf69fc83d02",
-      "t": "**在 Mac 上，把一个词替换 3,599 次、撤销、保存 Word 文件，WordCraft 和 LibreOffice Writer 都比 Google Docs 快。**替换和保存以 LibreOffice Writer 最快，撤销以 WordCraft 最快。我们没有计入粘贴，因为在开发者发布的 WordCraft 网页版中，粘贴后文本没有出现。在通过 Get 安装的版本中，用 Command-V 粘贴纯文本和带格式文本都能正常显示。"
+      "h": "208f3442d3c6",
+      "t": "**在 Mac 上，在长篇文档中替换一个词、撤销、保存 Word 文件，WordCraft 和 LibreOffice Writer 都比 Google Docs 快。**替换和保存以 LibreOffice Writer 最快，撤销以 WordCraft 最快。我们没有计入粘贴，因为在开发者发布的 WordCraft 网页版中，粘贴后文本没有出现。在通过 Get 安装的版本中，用 Command-V 粘贴纯文本和带格式文本都能正常显示。"
     },
     "cmp:google-docs:trial.method": {
       "h": "4afb1eaa7405",
@@ -1083,6 +1083,10 @@
     "alt:google-docs:app:wordcraft.slides[5].alt": {
       "h": "564dd1dd5b34",
       "t": "WordCraft 里一份带宽幅星云照片的新闻简报"
+    },
+    "orig:google-docs:perf.summary": {
+      "h": "208f3442d3c6",
+      "t": "**在 Mac 上，在长篇文档中替换一个词、撤销、保存 Word 文件，WordCraft 和 LibreOffice Writer 都比 Google Docs 快。**替换和保存以 LibreOffice Writer 最快，撤销以 WordCraft 最快。我们没有计入粘贴，因为在开发者发布的 WordCraft 网页版中，粘贴后文本没有出现。在通过 Get 安装的版本中，用 Command-V 粘贴纯文本和带格式文本都能正常显示。"
     }
   }
 }

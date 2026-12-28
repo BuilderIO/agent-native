@@ -252,18 +252,6 @@
       "h": "53397f438d10",
       "t": "**Usuários relatam travamentos no PhotoCraft, que ainda está em alfa inicial.** Recortes precisaram de limpeza no Mac, e não há ferramenta de ampliação com IA."
     },
-    "alt:pixelmator:app:photocraft.slides[0].alt": {
-      "h": "c9601c587c8c",
-      "t": "A foto do farol Heceta Head no PhotoCraft. O controle deslizante Brilho em Cor e Tom é arrastado de 0% para +69% e depois de volta para 0%."
-    },
-    "alt:pixelmator:app:photocraft.slides[0].clip.alt": {
-      "h": "c9601c587c8c",
-      "t": "A foto do farol Heceta Head no PhotoCraft. O controle deslizante Brilho em Cor e Tom é arrastado de 0% para +69% e depois de volta para 0%."
-    },
-    "alt:pixelmator:app:photocraft.slides[1].alt": {
-      "h": "69afae2c877d",
-      "t": "A coruja no PhotoCraft depois de desenhar uma caixa ao redor dela, com partes do fundo ainda visíveis atrás da cabeça e entre as orelhas"
-    },
     "alt:pixelmator:app:photocraft.rev.intro": {
       "h": "f50ad89adb4b",
       "t": "**Os painéis do PhotoCraft serão familiares se você usa o Photoshop.** Os pôsteres e recortes foram testados no app para Mac, enquanto Get instala a versão web."
@@ -779,6 +767,10 @@
     "cmp:pixelmator:add[0].gn[PhotoCraft]": {
       "h": "272e81a301ff",
       "t": "Os tempos incluem o trabalho que os apps fizeram enquanto a janela de salvamento estava aberta."
+    },
+    "alt:pixelmator:app:photocraft.slides[0].alt": {
+      "h": "69afae2c877d",
+      "t": "A coruja no PhotoCraft depois de desenhar uma caixa ao redor dela, com partes do fundo ainda visíveis atrás da cabeça e entre as orelhas"
     }
   }
 }

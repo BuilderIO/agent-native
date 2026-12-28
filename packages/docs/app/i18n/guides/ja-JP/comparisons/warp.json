@@ -132,22 +132,6 @@
       "h": "b8b74190ed00",
       "t": "Ghostty は無料のオープンソースのターミナルで、**アカウントも AI の表示もなく、すぐにシェルが開きます**。"
     },
-    "alt:warp:app:ghostty.slides[0].alt": {
-      "h": "3bcf96409152",
-      "t": "reftable の検索ボックスがある Ghostty。4件の一致のうち1件がオレンジで選ばれ、残りは黄色です。"
-    },
-    "alt:warp:app:ghostty.slides[1].alt": {
-      "h": "9d542298efef",
-      "t": "プロジェクトファイルの一覧と3つの合格したチェックが表示されたGhostty。ウィンドウが2つに分割され、右側でgit statusが実行され、区切りが広がって戻り、右ペインが閉じます。"
-    },
-    "alt:warp:app:ghostty.slides[2].alt": {
-      "h": "655e7d347a56",
-      "t": "Git ログの上に開いた Ghostty のコマンドパレット。split と入力され、一致するアクションが4件あります。"
-    },
-    "alt:warp:app:ghostty.slides[3].alt": {
-      "h": "eda3fc157508",
-      "t": "左に Git ログ、右上に変更されたファイルのリスト、その下に git status がある1つの Ghostty ウィンドウ。"
-    },
     "alt:warp:app:ghostty.rev.intro": {
       "h": "5c0c3578998d",
       "t": "**ターミナルを目立たせずに使いたいなら、Ghostty が最適です**。ただし、設定にはテキストファイルの編集が必要です。"
@@ -724,9 +708,13 @@
       "h": "3de26845a16d",
       "t": "Lobsters, 2026"
     },
-    "alt:warp:app:ghostty.slides[1].clip.alt": {
-      "h": "9d542298efef",
-      "t": "プロジェクトファイルの一覧と3つの合格したチェックが表示されたGhostty。ウィンドウが2つに分割され、右側でgit statusが実行され、区切りが広がって戻り、右ペインが閉じます。"
+    "alt:warp:app:ghostty.slides[0].alt": {
+      "h": "15a80b0093c3",
+      "t": "Ghosttyで変更されたファイルおよびgit statusの横にGitログを表示。"
+    },
+    "alt:warp:app:ghostty.slides[1].alt": {
+      "h": "2cca66c00fca",
+      "t": "Ghosttyのコマンドパレットでsplitを検索。"
     }
   }
 }

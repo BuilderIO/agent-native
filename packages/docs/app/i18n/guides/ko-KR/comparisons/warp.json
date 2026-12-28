@@ -132,22 +132,6 @@
       "h": "b8b74190ed00",
       "t": "Ghostty는 무료 오픈 소스 터미널로, **계정이나 AI 기능 없이 바로 셸을 엽니다**."
     },
-    "alt:warp:app:ghostty.slides[0].alt": {
-      "h": "3bcf96409152",
-      "t": "매치 네 개를 골라낸 reftable 검색 상자가 있고 하나는 주황색 나머지는 노란색인 Ghostty"
-    },
-    "alt:warp:app:ghostty.slides[1].alt": {
-      "h": "9d542298efef",
-      "t": "프로젝트 파일 목록과 세 개의 통과한 검사 항목이 표시된 Ghostty. 창이 두 개로 분할되고 오른쪽에서 git status가 실행되며 구분선이 넓어졌다가 돌아오고, 그런 다음 오른쪽 창이 닫힙니다."
-    },
-    "alt:warp:app:ghostty.slides[2].alt": {
-      "h": "655e7d347a56",
-      "t": "분할 입력과 일치하는 동작 네 개가 있는 Git 로그 위에 열린 Ghostty 명령 팔레트"
-    },
-    "alt:warp:app:ghostty.slides[3].alt": {
-      "h": "eda3fc157508",
-      "t": "왼쪽에 Git 로그가 있고 오른쪽 위에 바뀐 파일 목록이 있으며 아래에 git status가 있는 Ghostty 창 하나"
-    },
     "alt:warp:app:ghostty.rev.intro": {
       "h": "5c0c3578998d",
       "t": "**터미널이 방해되지 않기를 원한다면 Ghostty가 가장 잘 맞습니다.** 설정을 텍스트 파일에서 편집해도 괜찮다면요."
@@ -724,9 +708,13 @@
       "h": "3de26845a16d",
       "t": "Lobsters, 2026"
     },
-    "alt:warp:app:ghostty.slides[1].clip.alt": {
-      "h": "9d542298efef",
-      "t": "프로젝트 파일 목록과 세 개의 통과한 검사 항목이 표시된 Ghostty. 창이 두 개로 분할되고 오른쪽에서 git status가 실행되며 구분선이 넓어졌다가 돌아오고, 그런 다음 오른쪽 창이 닫힙니다."
+    "alt:warp:app:ghostty.slides[0].alt": {
+      "h": "15a80b0093c3",
+      "t": "Ghostty에서 변경된 파일 및 git status 옆에 Git 로그가 표시된 모습."
+    },
+    "alt:warp:app:ghostty.slides[1].alt": {
+      "h": "2cca66c00fca",
+      "t": "Ghostty의 명령 팔레트에서 split 검색하기."
     }
   }
 }

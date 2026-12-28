@@ -85,8 +85,8 @@
       "t": "**Las filas de tabla pegadas y las imágenes exportadas pueden romperse.** El texto separado por tabulaciones pegado en una tabla colapsó las filas en una sola celda, y una página web exportada enlazaba a una imagen de nuestro propio ordenador."
     },
     "rev:marktext:win.alt": {
-      "h": "47c83d55badd",
-      "t": "MarkText con un tema oscuro, tres archivos abiertos en pestañas y la página Passage report junto a su tabla de contenido"
+      "h": "5b8c70b63fd4",
+      "t": "MarkText con el tema Nord con tres archivos abiertos en pestañas y la página del informe de Passage junto a su tabla de contenidos"
     },
     "rev:marktext:slides[0].alt": {
       "h": "3fc4f2029929",

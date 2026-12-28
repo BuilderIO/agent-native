@@ -88,14 +88,6 @@
       "h": "df83bf45bd30",
       "t": "PhotoCraft 中的 Bug Nebula，紅色調整圖層已隱藏"
     },
-    "rev:photocraft:slides[0].alt": {
-      "h": "c9601c587c8c",
-      "t": "PhotoCraft 中的 Heceta Head 燈塔照片。色彩與色調的亮度滑桿從 0% 拖曳到 +69%，然後回到 0%。"
-    },
-    "rev:photocraft:slides[0].clip.alt": {
-      "h": "c9601c587c8c",
-      "t": "PhotoCraft 中的 Heceta Head 燈塔照片。色彩與色調的亮度滑桿從 0% 拖曳到 +69%，然後回到 0%。"
-    },
     "rev:photocraft:pw[0].alt": {
       "h": "cb4479621696",
       "t": "PhotoCraft 中開啟的分層太空海報，顯示圖層面板"
@@ -751,6 +743,10 @@
     "rev:photocraft:compat.sampleDetails": {
       "h": "b8acfac569b9",
       "t": "**Text、Levels 和 Curves 在我們的小型 Mac 樣本中看起來正確。** 遮罩、圖案、Hue/Saturation，以及與混合模式並用的剪裁效果出現了差異。\n\n**大型 PSD 可能會超出網頁應用程式的記憶體上限。** PhotoCraft 開啟了我們的 604 MB 檔案，但拒絕了 708 MB 檔案。它估算光像素就需要 2.84 GB 記憶體，超過了 2.15 GB 的上限。"
+    },
+    "rev:photocraft:slides[0].alt": {
+      "h": "b79972337e75",
+      "t": "在 PhotoCraft 的圖層面板中開啟的山景相片。"
     }
   }
 }

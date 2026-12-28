@@ -84,22 +84,6 @@
       "h": "ec6d063601b2",
       "t": "**Figma 的插件跑不起来。** FigCraft 只有自己的一套小型插件系统。"
     },
-    "rev:figcraft:slides[0].alt": {
-      "h": "02ce8ded400f",
-      "t": "FigCraft 中的旅行页面，包含一张标题卡片和六张行程卡片。页面变窄时，卡片会换行并排成更少的列；页面再次变宽时也是如此。"
-    },
-    "rev:figcraft:slides[0].clip.alt": {
-      "h": "02ce8ded400f",
-      "t": "FigCraft 中的旅行页面，包含一张标题卡片和六张行程卡片。页面变窄时，卡片会换行并排成更少的列；页面再次变宽时也是如此。"
-    },
-    "rev:figcraft:slides[1].alt": {
-      "h": "2ee0c68984a5",
-      "t": "FigCraft 开发者视图中的咖啡应用界面；右侧面板显示所选按钮的尺寸、位置、圆角半径、颜色和 CSS"
-    },
-    "rev:figcraft:slides[2].alt": {
-      "h": "d2cd4e4e2472",
-      "t": "在 FigCraft 原型播放器中打开的商品界面：Pot of House Filter"
-    },
     "rev:figcraft:perf": {
       "h": "7283a8976deb",
       "t": "**FigCraft 在三项任务中都保持快速。** OpenPencil 复制大量形状较慢，而粘贴大型图稿时停顿最久的是 Agent-Native Design（我们自己的产品）。\n\n导出图片在三者中都感觉很快，不过 Design 稍慢。"
@@ -204,45 +188,25 @@
       "h": "dbb8e79acb58",
       "t": "**调整页面大小时，FigCraft 可以重新排列网格。**开启换行后，布局从四列变为两列时，前两个行程卡片会移到标题下方。"
     },
-    "rev:figcraft:story:trip-card-layout.clip.alt": {
-      "h": "02ce8ded400f",
-      "t": "FigCraft 中的旅行页面，包含一张标题卡片和六张行程卡片。页面变窄时，卡片换行并排列成较少的列；页面再次变宽时，布局也随之调整。"
-    },
     "rev:figcraft:story:change-every-button.heading": {
       "h": "49eaa7fd47d4",
       "t": "能否一次更新按钮在所有位置的显示？"
     },
     "rev:figcraft:story:change-every-button.b[0].t[0]": {
-      "h": "65c1681bbb73",
-      "t": "**编辑一次按钮，四张产品卡片就全部更新了。** 无需逐个为每个副本重新着色。"
+      "h": "c8e9544df599",
+      "t": "**更改主按钮的颜色，关联的副本会同步更新。**"
     },
     "rev:figcraft:story:change-every-button.b[1].t[0]": {
       "h": "7d92cff03ded",
       "t": "FigCraft 只在一个文件内让这些副本保持同步。Figma 的团队库则可以把更改发布到其他文件中。"
-    },
-    "rev:figcraft:story:change-every-button.b[2].img[0].alt": {
-      "h": "e6c6596ce800",
-      "t": "FigCraft 中的四件商品，每件都有一个白色的 Add to bag 按钮；下方选中了主按钮"
-    },
-    "rev:figcraft:story:change-every-button.b[2].img[0].detail": {
-      "h": "053f8cfe2a5f",
-      "t": "FigCraft"
-    },
-    "rev:figcraft:story:change-every-button.b[2].img[1].alt": {
-      "h": "eb8d289f553c",
-      "t": "主按钮变成橙色后的四件商品，四个 Add to bag 按钮也都变成了橙色"
-    },
-    "rev:figcraft:story:change-every-button.b[2].img[1].detail": {
-      "h": "053f8cfe2a5f",
-      "t": "FigCraft"
     },
     "rev:figcraft:story:developer-handoff.heading": {
       "h": "4b29f2a551a9",
       "t": "可以交付给开发者什么？"
     },
     "rev:figcraft:story:developer-handoff.b[0].t[0]": {
-      "h": "e353359991a2",
-      "t": "**开发者打开 FigCraft 文件后，可以直接从设计中复制 CSS。**对于咖啡应用的下单按钮，面板会显示精确的尺寸、圆角半径和背景颜色。"
+      "h": "b634a02b1643",
+      "t": "**在 FigCraft 中选择一个图层即可查看其尺寸并复制其 CSS。**"
     },
     "rev:figcraft:story:developer-handoff.b[1].t[0]": {
       "h": "4a212e5d1ca3",
@@ -256,22 +220,6 @@
       "h": "3293d4be8042",
       "t": "FigCraft 需要单独设置 MCP，才能检查图层和截取屏幕截图。"
     },
-    "rev:figcraft:story:developer-handoff.b[4].img[0].alt": {
-      "h": "d633249deb5b",
-      "t": "FigCraft 中选中了咖啡应用的 Add to order 按钮，尺寸为 220 × 48 像素。"
-    },
-    "rev:figcraft:story:developer-handoff.b[4].img[0].detail": {
-      "h": "c82c8f460fdd",
-      "t": "已选中的按钮"
-    },
-    "rev:figcraft:story:developer-handoff.b[4].img[1].alt": {
-      "h": "28168c36487c",
-      "t": "FigCraft 的 CSS 显示相同的 220 × 48 尺寸、24 像素圆角半径和背景颜色 #B5652B。"
-    },
-    "rev:figcraft:story:developer-handoff.b[4].img[1].detail": {
-      "h": "575910622bd9",
-      "t": "按钮的 CSS"
-    },
     "rev:figcraft:story:clickable-prototype.heading": {
       "h": "356a369d6429",
       "t": "可以在开发前先制作流程原型吗？"
@@ -283,14 +231,6 @@
     "rev:figcraft:story:clickable-prototype.b[1].t[0]": {
       "h": "ce4c15f2f85d",
       "t": "如果要把原型发给别人体验，它不是最佳选择。如果客户需要打开浮层或在页面局部区域滚动，请继续使用 Figma。FigCraft 0.21.0 在网页导出中支持滚动整个长页面。"
-    },
-    "rev:figcraft:story:clickable-prototype.b[2].img[0].alt": {
-      "h": "95a2a1fef4e8",
-      "t": "FigCraft 中的三个咖啡应用界面，箭头从 Order 按钮指向商品界面，并从 Add to order 指向购物车"
-    },
-    "rev:figcraft:story:clickable-prototype.b[2].img[0].detail": {
-      "h": "053f8cfe2a5f",
-      "t": "FigCraft"
     },
     "rev:figcraft:qa[0][0]": {
       "h": "36fc78355bbf",
@@ -547,6 +487,14 @@
     "rev:figcraft:method[6][2]": {
       "h": "83cda36670ac",
       "t": "。我们没有实际试用这些功能。"
+    },
+    "rev:figcraft:slides[0].alt": {
+      "h": "0872cc2da6cf",
+      "t": "在 FigCraft 中，随着页面变窄，六张旅行卡片换行排列为更少的列。"
+    },
+    "rev:figcraft:slides[0].clip.alt": {
+      "h": "0872cc2da6cf",
+      "t": "在 FigCraft 中，随着页面变窄，六张旅行卡片换行排列为更少的列。"
     }
   }
 }

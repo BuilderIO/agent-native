@@ -557,8 +557,8 @@
       "t": "Thunderbird 片段：这是我们录制的一个虚构 Orders 文件夹，没有真实邮件。"
     },
     "orig:superhuman:perf.summary": {
-      "h": "d434eddb4993",
-      "t": "Superhuman 阅读新邮件更快。收件箱和单封邮件的打开时间都在一秒以内。在两个应用均已打开的情况下，Agent-Native Mail 查找旧邮件更快，完成七次主题搜索所用的时间不到对方的三分之一。"
+      "h": "f21b9b208a40",
+      "t": "Superhuman 打开收件箱和单封邮件更快。在两个应用均已打开的情况下，Agent-Native Mail 查找旧邮件更快。"
     },
     "orig:superhuman:perf.scope": {
       "h": "67559622f850",
@@ -581,8 +581,8 @@
       "t": "收件箱测试五轮，其他每项任务三轮 · Mac · 2026年12月27日"
     },
     "cmp:superhuman:trial.summary": {
-      "h": "d434eddb4993",
-      "t": "Superhuman 阅读新邮件更快。收件箱和单封邮件的打开时间都在一秒以内。在两个应用均已打开的情况下，Agent-Native Mail 查找旧邮件更快，完成七次主题搜索所用的时间不到对方的三分之一。"
+      "h": "f21b9b208a40",
+      "t": "Superhuman 打开收件箱和单封邮件更快。在两个应用均已打开的情况下，Agent-Native Mail 查找旧邮件更快。"
     },
     "cmp:superhuman:trial.method": {
       "h": "f295aaed30b8",

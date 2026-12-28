@@ -88,14 +88,6 @@
       "h": "df83bf45bd30",
       "t": "La nébuleuse Bug dans PhotoCraft avec le réglage rouge masqué"
     },
-    "rev:photocraft:slides[0].alt": {
-      "h": "c9601c587c8c",
-      "t": "La photo du phare de Heceta Head dans PhotoCraft. Le curseur Luminosité de Couleur et ton est glissé de 0 % à +69 %, puis ramené à 0 %."
-    },
-    "rev:photocraft:slides[0].clip.alt": {
-      "h": "c9601c587c8c",
-      "t": "La photo du phare de Heceta Head dans PhotoCraft. Le curseur Luminosité de Couleur et ton est glissé de 0 % à +69 %, puis ramené à 0 %."
-    },
     "rev:photocraft:pw[0].alt": {
       "h": "cb4479621696",
       "t": "Une affiche spatiale avec calques ouverte dans PhotoCraft, panneau Calques visible"
@@ -751,6 +743,10 @@
     "rev:photocraft:compat.sampleDetails": {
       "h": "b8acfac569b9",
       "t": "**Text, Levels et Curves semblaient corrects dans nos petits échantillons sur Mac.** Les masques, les motifs, Hue/Saturation et le clipping avec les blend modes présentaient des différences.\n\n**Un gros PSD peut dépasser la limite de mémoire de l’application web.** PhotoCraft a ouvert notre fichier de 604 Mo, mais a refusé un fichier de 708 Mo. Il a estimé que les pixels seuls nécessitaient 2,84 Go de mémoire, au-dessus de sa limite de 2,15 Go."
+    },
+    "rev:photocraft:slides[0].alt": {
+      "h": "b79972337e75",
+      "t": "Une photo de montagne ouverte dans le panneau Calques de PhotoCraft."
     }
   }
 }

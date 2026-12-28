@@ -88,14 +88,6 @@
       "h": "df83bf45bd30",
       "t": "赤い調整レイヤーを非表示にしたPhotoCraftのBug Nebula"
     },
-    "rev:photocraft:slides[0].alt": {
-      "h": "c9601c587c8c",
-      "t": "PhotoCraft の Heceta Head 灯台の写真です。Color & Tone の Brightness スライダーが 0% から +69% までドラッグされ、その後 0% に戻されます。"
-    },
-    "rev:photocraft:slides[0].clip.alt": {
-      "h": "c9601c587c8c",
-      "t": "PhotoCraft の Heceta Head 灯台の写真です。Color & Tone の Brightness スライダーが 0% から +69% までドラッグされ、その後 0% に戻されます。"
-    },
     "rev:photocraft:pw[0].alt": {
       "h": "cb4479621696",
       "t": "レイヤーパネルを表示してPhotoCraftで開いた、レイヤー構成の宇宙ポスター"
@@ -751,6 +743,10 @@
     "rev:photocraft:compat.sampleDetails": {
       "h": "b8acfac569b9",
       "t": "**Text、Levels、Curves は、小規模な Mac サンプルでは問題ありませんでした。** マスク、パターン、Hue/Saturation、ブレンドモード付きのクリッピングには差異がありました。\n\n**大きなPSDはWebアプリのメモリ上限を超えることがあります。** PhotoCraftは604 MBのファイルを開けましたが、708 MBのファイルは拒否しました。ピクセルだけで2.84 GBのメモリが必要と見積もられ、2.15 GBの上限を超えていました。"
+    },
+    "rev:photocraft:slides[0].alt": {
+      "h": "b79972337e75",
+      "t": "PhotoCraftのLayersパネルで開かれた山の写真。"
     }
   }
 }

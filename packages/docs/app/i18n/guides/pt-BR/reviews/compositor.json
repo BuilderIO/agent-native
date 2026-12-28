@@ -88,18 +88,6 @@
       "h": "1c11885b5099",
       "t": "Foto de um lago alpino aberta no Compositor, com a barra de ferramentas e o painel Layers visíveis"
     },
-    "rev:compositor:slides[0].alt": {
-      "h": "19bc19607a9e",
-      "t": "Cartaz de viagem da Riviera importado para o Compositor com cinco camadas separadas"
-    },
-    "rev:compositor:slides[0].caption": {
-      "h": "28c782d58d63",
-      "t": "As cinco camadas continuam separadas."
-    },
-    "rev:compositor:slides[1].alt": {
-      "h": "ec5903d2b3a0",
-      "t": "Compositor com o sol movido para a esquerda, atrás do litoral da Riviera"
-    },
     "rev:compositor:perf": {
       "h": "83e45d2b5490",
       "t": "No mesmo Mac, **o Compositor abriu um arquivo grande do Photoshop e exportou um PNG em tamanho real muito antes do PhotoCraft.** Ele também salvou um PSD com camadas um pouco mais rápido."
@@ -695,6 +683,10 @@
     "rev:compositor:story:daily-editing.clip.alt": {
       "h": "131851b927e3",
       "t": "O Compositor 1.9.5 para Mac com um pôster sintético em camadas de gradiente de mar e areia, disco solar e camadas de texto de título WORKSHOP onde dar dois cliques no título e digitar ATELIER edita a palavra na tela enquanto o nome da camada permanece WORKSHOP, e desfazer restaura WORKSHOP"
+    },
+    "rev:compositor:slides[0].alt": {
+      "h": "f525db79a677",
+      "t": "O pôster da Riviera abre no Compositor com cinco camadas separadas."
     }
   }
 }

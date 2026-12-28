@@ -88,14 +88,6 @@
       "h": "df83bf45bd30",
       "t": "Die Bug-Nebel in PhotoCraft mit ausgeblendeter roter Anpassung"
     },
-    "rev:photocraft:slides[0].alt": {
-      "h": "c9601c587c8c",
-      "t": "Das Foto vom Heceta Head Leuchtturm in PhotoCraft. Der Helligkeits-Regler unter Farbe & Ton wird von 0% auf +69% gezogen und dann auf 0% zurückgebracht."
-    },
-    "rev:photocraft:slides[0].clip.alt": {
-      "h": "c9601c587c8c",
-      "t": "Das Foto vom Heceta Head Leuchtturm in PhotoCraft. Der Helligkeits-Regler unter Farbe & Ton wird von 0% auf +69% gezogen und dann auf 0% zurückgebracht."
-    },
     "rev:photocraft:pw[0].alt": {
       "h": "cb4479621696",
       "t": "Ein geschichtetes Weltraumplakat in PhotoCraft mit sichtbarem Ebenenbedienfeld"
@@ -751,6 +743,10 @@
     "rev:photocraft:compat.sampleDetails": {
       "h": "b8acfac569b9",
       "t": "**Text, Ebenen und Kurven sahen in unseren kleinen Mac-Stichproben richtig aus.** Masken, Muster, Farbton/Sättigung und das Freistellen mit Mischmodi zeigten Unterschiede.\n\n**Eine große PSD kann das Speicherlimit der Web-App überschreiten.** PhotoCraft öffnete unsere 604-MB-Datei, lehnte aber eine 708-MB-Datei ab. Es schätzte, dass allein die Pixel 2,84 GB Speicher benötigten, über seinem Limit von 2,15 GB."
+    },
+    "rev:photocraft:slides[0].alt": {
+      "h": "b79972337e75",
+      "t": "Ein Bergfoto, geöffnet im Ebenen-Bedienfeld von PhotoCraft."
     }
   }
 }

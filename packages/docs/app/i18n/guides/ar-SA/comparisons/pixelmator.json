@@ -252,18 +252,6 @@
       "h": "53397f438d10",
       "t": "**يبلغ المستخدمون عن أعطال في PhotoCraft، وهو لا يزال في مرحلة alpha مبكرة.** احتاجت القصاصات إلى تنظيف على Mac، ولا توجد أداة تكبير بالذكاء الاصطناعي."
     },
-    "alt:pixelmator:app:photocraft.slides[0].alt": {
-      "h": "c9601c587c8c",
-      "t": "صورة منارة Heceta Head في PhotoCraft. يُسحب منزلق السطوع Brightness في Color & Tone من 0% إلى +69%، ثم يعود إلى 0%."
-    },
-    "alt:pixelmator:app:photocraft.slides[0].clip.alt": {
-      "h": "c9601c587c8c",
-      "t": "صورة منارة Heceta Head في PhotoCraft. يُسحب منزلق السطوع Brightness في Color & Tone من 0% إلى +69%، ثم يعود إلى 0%."
-    },
-    "alt:pixelmator:app:photocraft.slides[1].alt": {
-      "h": "69afae2c877d",
-      "t": "البومة في PhotoCraft بعد رسم مربع حولها، مع بقاء الخلفية خلف الرأس وبين خصلات الأذنين"
-    },
     "alt:pixelmator:app:photocraft.rev.intro": {
       "h": "f50ad89adb4b",
       "t": "**ستبدو لوحات PhotoCraft مألوفة إذا كنت تستخدم Photoshop.** اختبرنا تعديلات الملصقات والقصاصات في تطبيق Mac، بينما يثبّت Get إصدار الويب."
@@ -779,6 +767,10 @@
     "cmp:pixelmator:add[0].gn[PhotoCraft]": {
       "h": "272e81a301ff",
       "t": "تشمل الأوقات العمل الذي نفذته التطبيقات أثناء فتح نافذة الحفظ."
+    },
+    "alt:pixelmator:app:photocraft.slides[0].alt": {
+      "h": "69afae2c877d",
+      "t": "البومة في PhotoCraft بعد رسم مربع حولها، مع بقاء الخلفية خلف الرأس وبين خصلات الأذنين"
     }
   }
 }

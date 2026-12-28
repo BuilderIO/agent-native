@@ -132,30 +132,6 @@
       "h": "c29f586e7bb6",
       "t": "FigCraftならオフラインでデザインでき、アカウントなしで**画面をつないでクリックできるプロトタイプを作れます**。"
     },
-    "alt:figma:app:figcraft.slides[0].alt": {
-      "h": "2ee0c68984a5",
-      "t": "FigCraftの開発者ビューでコーヒーアプリの画面を表示しています。ボタンを選択すると、右側のパネルにサイズ、位置、角丸、色、CSSが表示されます。"
-    },
-    "alt:figma:app:figcraft.slides[1].alt": {
-      "h": "f2b03ef2bd4c",
-      "t": "First light という名のフラットなポスターがある FigCraft。紫の丘の後ろに黄色い太陽があります。ポインターが太陽を空へドラッグし、次に丘の後ろへ戻します。"
-    },
-    "alt:figma:app:figcraft.slides[1].clip.alt": {
-      "h": "f2b03ef2bd4c",
-      "t": "First light という名のフラットなポスターがある FigCraft。紫の丘の後ろに黄色い太陽があります。ポインターが太陽を空へドラッグし、次に丘の後ろへ戻します。"
-    },
-    "alt:figma:app:figcraft.slides[2].alt": {
-      "h": "1c5d1d3f30e4",
-      "t": "FigCraftでポスター、プログラム表紙、チケットを横に並べた画面。どれにも北斎の富士山の版画が使われています。ポスターが選択され、左側にページとレイヤー、右側にサイズと色が表示されています。"
-    },
-    "alt:figma:app:figcraft.slides[3].alt": {
-      "h": "f7759dc703ff",
-      "t": "FigCraftのキャンバス上で、架空の Mountain Weather カードを1枚ドラッグしているところ。"
-    },
-    "alt:figma:app:figcraft.slides[3].clip.alt": {
-      "h": "f7759dc703ff",
-      "t": "FigCraftのキャンバス上で、架空の Mountain Weather カードを1枚ドラッグしているところ。"
-    },
     "alt:figma:app:figcraft.rev.intro": {
       "h": "de576b33c7a3",
       "t": "**個人のプロジェクトなら、パソコン内だけで完結できます。** 共有コンポーネントを使うには、Get でインストールされるバージョンから接続できないサーバーが FigCraft に必要です。"
@@ -173,8 +149,8 @@
       "t": "**元のレイアウトを残したまま、新しいレイアウトを試せます。**同じファイル内で以前のバージョンに名前を付けて保存できます。"
     },
     "alt:figma:app:figcraft.rev.good[3]": {
-      "h": "327d7fa3558d",
-      "t": "**ボタンの色は1か所を変更するだけで済みます。** リンクされたコピー4つすべてに新しい色が反映されました。"
+      "h": "c8e9544df599",
+      "t": "**メインボタンの色を変更すると、リンクされたコピーもまとめて更新されます。**"
     },
     "alt:figma:app:figcraft.rev.bad[0]": {
       "h": "c142b766058b",
@@ -831,6 +807,14 @@
     "cmp:figma:speed[FigCraft]": {
       "h": "1256d1b10d2d",
       "t": "FigCraftの評価は、Figmaと同じファイルの閲覧が対象で、編集は含みません。OpenPencilとAgent-Native Designは編集で評価しました。"
+    },
+    "alt:figma:app:figcraft.slides[0].alt": {
+      "h": "0872cc2da6cf",
+      "t": "FigCraftでページ幅が狭まるにつれて、6枚のトラベルカードがより少ない列に折り返される。"
+    },
+    "alt:figma:app:figcraft.slides[0].clip.alt": {
+      "h": "0872cc2da6cf",
+      "t": "FigCraftでページ幅が狭まるにつれて、6枚のトラベルカードがより少ない列に折り返される。"
     }
   }
 }
