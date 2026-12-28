@@ -1076,7 +1076,7 @@ const messages = {
       "photocraft-history-wipe":
         "拖曳分隔線，比較目前的畫布與釘選在歷史記錄中的版本。",
       "photocraft-clean-cutout":
-        "用 Mac 為主體去背。如果動物毛髮占滿畫面，Mac 無法辨識主體，PhotoCraft 就會使用一般去背功能。",
+        "在 macOS 14 或以上版本的 Agent-Native Desktop 中使用 Apple 的主體偵測功能。獨立版 PhotoCraft 使用內建的去背功能。",
       "pdfcraft-compare-ocr":
         "將掃描版 PDF 的文字與新的 OCR 結果比較，只套用你選擇的修正。",
       "hyperframes-linked-narration": "試聽新錄音，一次替換字幕和對應的音訊。",

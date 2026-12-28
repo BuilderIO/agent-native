@@ -1155,7 +1155,7 @@ const enUS = {
       "photocraft-history-wipe":
         "Drag a divider to compare the canvas with a pinned history state.",
       "photocraft-clean-cutout":
-        "Cut out a subject with your Mac. If fur fills the photo and your Mac finds no subject, PhotoCraft uses its normal cutout.",
+        "Use Apple’s subject detection in Agent-Native Desktop on macOS 14 or later. Standalone PhotoCraft uses its own cutout.",
       "pdfcraft-compare-ocr":
         "Compare a scanned PDF’s text with a fresh OCR pass and apply only the corrections you choose.",
       "hyperframes-linked-narration":

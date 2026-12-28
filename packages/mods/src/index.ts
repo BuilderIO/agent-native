@@ -193,6 +193,8 @@ async function checkInstall(mods: Mod[]) {
     mods.some((m) => !bundledPatch(m.repo, m.manifest.id, hash(m.patch))),
   );
 }
+const cutoutNotice =
+  "Apple’s subject detection requires Agent-Native Desktop on macOS 14 or later. This standalone build uses PhotoCraft’s own cutout.";
 function announce(mod: Mod) {
   const { title, id, version, author, files, url } = summary(mod);
   const added = files.reduce((n, f) => n + f.added, 0),
@@ -264,6 +266,12 @@ export async function run(args: string[]): Promise<Record<string, unknown>> {
     count(1);
     check(command && command !== "launch", "Supply an app and a mod ID.");
     check(!repo || !dir, "Choose --repo <clone> or --dir <parent>, not both.");
+    if (
+      !v.json &&
+      command === "photocraft" &&
+      first === "photocraft-clean-cutout"
+    )
+      console.error(cutoutNotice);
     const cargoEnv = v.plan
       ? undefined
       : requireCargo(command, repo ? dirname(resolve(repo)) : dir);
@@ -625,6 +633,15 @@ export async function run(args: string[]): Promise<Record<string, unknown>> {
         ". Choose a matching install or pass --repo <path> with a matching GitHub origin or upstream.",
     );
     const mods = await add.load();
+    if (
+      !v.json &&
+      mods.some(
+        ({ manifest }) =>
+          manifest.app === "photocraft" &&
+          manifest.id === "photocraft-clean-cutout",
+      )
+    )
+      console.error(cutoutNotice);
     if (!v.plan) await checkInstall(mods);
     if (!v.plan && !v.json) for (const mod of mods) if (mod.url) announce(mod);
     const result = withSkill(["/an-mod-add", ...p, "--repo " + root], () =>

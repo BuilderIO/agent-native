@@ -1146,7 +1146,7 @@ const jaJP = {
       "photocraft-history-wipe":
         "仕切りをドラッグして、キャンバスと履歴に固定した状態を比較できます。",
       "photocraft-clean-cutout":
-        "Mac で被写体を切り抜きます。写真全体が動物の毛で覆われ、Mac が被写体を検出できない場合は、PhotoCraft の通常の切り抜きを使います。",
+        "macOS 14 以降の Agent-Native Desktop で Apple の被写体検出を使えます。単体版の PhotoCraft では独自の切り抜き機能を使います。",
       "pdfcraft-compare-ocr":
         "スキャンしたPDFのテキストを新しいOCR結果と比べ、選んだ修正だけを反映できます。",
       "hyperframes-linked-narration":

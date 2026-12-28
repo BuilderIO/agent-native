@@ -1165,7 +1165,7 @@ const frFR = {
       "photocraft-history-wipe":
         "Faites glisser le séparateur pour comparer la zone de travail avec une version épinglée dans l’historique.",
       "photocraft-clean-cutout":
-        "Détourez un sujet avec votre Mac. Si la fourrure remplit la photo et que votre Mac ne détecte aucun sujet, PhotoCraft utilise son détourage habituel.",
+        "Utilisez la détection de sujets d’Apple dans Agent-Native Desktop sous macOS 14 ou ultérieur. La version autonome de PhotoCraft utilise son propre détourage.",
       "pdfcraft-compare-ocr":
         "Comparez le texte d’un PDF scanné avec une nouvelle reconnaissance OCR et n’appliquez que les corrections choisies.",
       "hyperframes-linked-narration":
