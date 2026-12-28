@@ -1746,6 +1746,15 @@ export const concatJoinClips: StudyClip = {
   alt: "Concat 0.2.15 desktop editor with a synthetic Trail-Cut project where dragging three color clips onto the timeline joins them back-to-back, scrubbing into the third clip shows its full preview, then deleting the clips clears the timeline back to empty",
 };
 
+export const posthogSignupFunnel: StudyClip = {
+  src: "/store-preview/guides/posthog/posthog-signup-funnel.mp4?v=4f239bf612",
+  poster:
+    "/store-preview/guides/posthog/posthog-signup-funnel.webp?v=11702591ea",
+  width: 1280,
+  height: 800,
+  alt: "PostHog on Linux with a fictional signup funnel where of 403 homepage visitors, 42 reached the signup page and 21 signed up, and selecting the first drop-off opens a list of the 361 visitors who did not reach the signup page",
+};
+
 export const cadcraftPlan: StudyClip = {
   src: "/store-preview/guides/cadcraft/plan-cadcraft-clip.mp4?v=e21b41f4ed",
   poster: "/store-preview/guides/cadcraft/plan-cadcraft-clip.webp?v=b4dd618b34",

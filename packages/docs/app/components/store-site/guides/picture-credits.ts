@@ -974,6 +974,8 @@ note(
   "/store-preview/guides/pdfcraft-review/pdfcraft-redaction.webp",
   "/store-preview/guides/pdfcraft-review/pdfcraft-forms.mp4",
   "/store-preview/guides/pdfcraft-review/pdfcraft-forms.webp",
+  "/store-preview/guides/posthog/posthog-signup-funnel.mp4",
+  "/store-preview/guides/posthog/posthog-signup-funnel.webp",
   "/store-preview/guides/concat-review/concat-join-clips.mp4",
   "/store-preview/guides/concat-review/concat-join-clips.webp",
   "/store-preview/guides/compositor/compositor-daily-editing.mp4",

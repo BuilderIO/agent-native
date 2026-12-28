@@ -3706,3 +3706,7 @@ guides/pdfcraft-review/pdfcraft-forms.webp
 guides/concat-review/concat-join-clips.mp4
 guides/concat-review/concat-join-clips.webp
   Concat 0.2.15 with synthetic color clips generated for this clip; captured and sped up.
+
+guides/posthog/posthog-signup-funnel.mp4
+guides/posthog/posthog-signup-funnel.webp
+  Self-hosted PostHog on Linux with a fictional signup funnel of 403 homepage visitors; sped up slightly from stepped captures.
