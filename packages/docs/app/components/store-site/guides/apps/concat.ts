@@ -243,9 +243,6 @@ export const concat: AppGuide = {
       "We checked the beginning, middle and end of the default Mac export for a watermark.\n\nIn Concat 0.2.14 beta on a Mac, we used the app’s scripting interface for two checks. After moving the original project, we filled one template slot with a different clip. Changes to the new project survived a restart and left the template and original untouched. We didn’t share the template across computers.\n\nThe 4K export was a six-second silent H.264 clip without titles or effects. All 150 frames decoded at 3840 × 2160. We checked the start, middle and end for a watermark.",
     ],
     [
-      "User feedback is still ungraded. GitHub issues and discussions don’t count toward User feedback.",
-    ],
-    [
       "We wrote and imported the caption lines for In Transit. It uses trimmed and color-adjusted footage from ",
       {
         text: "Intel IoT DevKit",
