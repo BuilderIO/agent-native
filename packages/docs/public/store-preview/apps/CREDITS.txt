@@ -3526,3 +3526,7 @@ guides/brave/brave-vertical-tabs.webp
 guides/gridcraft/gridcraft-compare-and-reshape.mp4
 guides/gridcraft/gridcraft-compare-and-reshape.webp
   GridCraft web edition on loopback with a synthetic Region and monthly sales table; Unpivot Columns creates six tidy rows on a new sheet. Captured frame by frame and sped up.
+
+guides/illustrator/svgedit-limits-and-print.mp4
+guides/illustrator/svgedit-limits-and-print.webp
+  SVG-Edit 7.5.0 on loopback with a synthetic red rectangle artwork; the Export dialog defaults to PNG at Quality 100 and is never confirmed.
