@@ -396,16 +396,15 @@ jobs:
           docker logs feedback-proof-postgres
           exit 1
 
+      # Nightly CI seeds both revisions. Always install any missing browser on a cold runner.
       - name: Restore Playwright browser cache for feedback proofs
         if: needs.change-scope.outputs.has_reports == 'true'
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with: &unit-browser-cache
           path: ~/.cache/ms-playwright
-          key: playwright-unit-v3-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}
-          restore-keys: playwright-unit-v3-${{ runner.os }}-
+          key: playwright-v2-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}
 
       - name: Install Playwright Chromium for feedback proofs
-        # A filtered lane can populate the shared cache with only one browser revision.
         if: needs.change-scope.outputs.has_reports == 'true'
         run: pnpm exec playwright install --only-shell chromium
 
@@ -521,14 +520,10 @@ jobs:
 
       - name: Restore Playwright browser cache
         if: matrix.browser
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: ~/.cache/ms-playwright
-          key: playwright-unit-v3-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}
-          restore-keys: playwright-unit-v3-${{ runner.os }}-
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with: *unit-browser-cache
 
       - name: Install Playwright Chromium for browser-backed unit tests
-        # A filtered lane can populate the shared cache with only one browser revision.
         if: matrix.browser
         run: |
           pnpm exec playwright install --only-shell chromium
@@ -659,14 +654,10 @@ jobs:
 
       - name: Restore Playwright browser cache
         if: matrix.browser
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: ~/.cache/ms-playwright
-          key: playwright-unit-v3-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}
-          restore-keys: playwright-unit-v3-${{ runner.os }}-
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with: *unit-browser-cache
 
       - name: Install Playwright Chromium for browser-backed unit tests
-        # A filtered lane can populate the shared cache with only one browser revision.
         if: matrix.browser
         run: |
           pnpm exec playwright install --only-shell chromium
