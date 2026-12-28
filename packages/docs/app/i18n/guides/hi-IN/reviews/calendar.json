@@ -501,8 +501,8 @@
       "t": "Agent-Native Calendar में सिंथेटिक सप्ताह, Scheduling, Meet with और My calendars वाला साइडबार, इवेंट पैनल में Find a new time, और ओवरलैपिंग मीटिंग के लिए 1 PM और 2 PM सुझाता वैकल्पिक Conflict Preview mod दिखाते हुए"
     },
     "rev:calendar:story:week-planning.clip.alt": {
-      "h": "cf01c54ab7d3",
-      "t": "सिंथेटिक Orchid और Seed इवेंट सप्ताह के साथ Agent-Native Calendar वेब सप्ताह दृश्य जहाँ D 28 दिसंबर के लिए दिन दृश्य खोलता है और W सप्ताह पर लौटाता है, फिर Orchid 30 खोजने पर Command-K सप्ताह ग्रिड पर इवेंट खोज दिखाता है, इससे पहले कि Escape सप्ताह वापस लाए"
+      "h": "5e64d4eab2a2",
+      "t": "Agent-Native Calendar में, सप्ताह ग्रिड के ऊपर “Orchid 30” की खोज खुलती है। खोज बंद करने पर वही सप्ताह फिर से दिखता है।"
     }
   }
 }

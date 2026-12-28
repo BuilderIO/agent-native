@@ -2280,3 +2280,54 @@ it("counts the ten native CapCut projects for Concat alone", () => {
   expect(scored.counted).toContain("Compatibility");
   expect(fileGrade("capcut", "Shotcut")?.total).toBe(2);
 });
+
+it.each(["de-DE", "hi-IN"] as const)(
+  "keeps cross-guide speed links in %s in the table and popover",
+  async (locale) => {
+    const guide = alternatives.find((entry) => entry.slug === "excel");
+    assert.isDefined(guide);
+    const scores = guideScores(guide);
+    const app = guide.apps.find((entry) => entry.id === "univer");
+    assert.isDefined(app);
+    const row = scores.rows.find((entry) => entry.id === app.id);
+    assert.isDefined(row);
+    const product = appGrades(
+      app,
+      app.name,
+      row,
+      scores.fieldwork,
+      "reports-univer",
+    );
+    const products = [product];
+    const messages = await loadDocsMessages(locale);
+    const expected =
+      "/" +
+      locale.toLowerCase() +
+      "/apps/alternatives/google-sheets/#performance";
+    for (const withPanels of [false, true]) {
+      const view = testingRender(
+        <AgentNativeI18nProvider
+          catalog={docsI18nCatalog}
+          initialLocale={locale}
+          initialMessages={messages}
+        >
+          <GradeTable
+            products={products}
+            panels={
+              withPanels
+                ? (product) => gradePanels({ product, products })
+                : undefined
+            }
+          />
+        </AgentNativeI18nProvider>,
+      );
+      const links = view.container.querySelectorAll(
+        'a[href$="/google-sheets/#performance"]',
+      );
+      expect(Array.from(links, (link) => link.getAttribute("href"))).toEqual(
+        withPanels ? [expected, expected] : [expected],
+      );
+      view.unmount();
+    }
+  },
+);

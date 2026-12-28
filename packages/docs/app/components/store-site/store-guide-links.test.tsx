@@ -1,0 +1,68 @@
+import { AgentNativeI18nProvider } from "@agent-native/core/client/i18n";
+import { renderToStaticMarkup } from "react-dom/server";
+import { MemoryRouter } from "react-router";
+import { expect, it } from "vitest";
+
+import { docsI18nCatalog, loadDocsMessages } from "../../i18n";
+import { loadLocalizedReview } from "../../lib/localized-review.server";
+import { loader } from "../../routes/apps.alternatives.$slug";
+import { DOCS_LOCALES } from "../docs-locale";
+import { reviews } from "./guides";
+import { StoreAlternatives } from "./store-alternatives";
+import { alternatives } from "./store-alternatives-data";
+import { StoreReview } from "./store-review";
+
+it.each(DOCS_LOCALES)(
+  "resolves every guide fragment in %s",
+  async (locale) => {
+    const seg = locale === "en-US" ? undefined : locale.toLowerCase();
+    const messages = await loadDocsMessages(locale);
+    const missing: string[] = [];
+    let photoshopFilesLinked = false;
+    function check(path: string, node: React.ReactNode) {
+      const html = renderToStaticMarkup(
+        <AgentNativeI18nProvider
+          catalog={docsI18nCatalog}
+          initialLocale={locale}
+          initialMessages={messages}
+        >
+          <MemoryRouter initialEntries={[path]}>{node}</MemoryRouter>
+        </AgentNativeI18nProvider>,
+      );
+      const ids = new Set(
+        Array.from(html.matchAll(/ id="([^"]+)"/g), (m) => m[1]),
+      );
+      if (path.endsWith("/alternatives/photoshop/")) {
+        photoshopFilesLinked = html.includes('href="#file-compatibility"');
+      }
+      for (const [, id] of html.matchAll(/ href="#([^"]+)"/g))
+        if (!ids.has(id)) missing.push(path + "#" + id);
+    }
+    const prefix = seg ? "/" + seg : "";
+    for (const { slug } of alternatives) {
+      const path = prefix + "/apps/alternatives/" + slug + "/";
+      const page = await loader({
+        params: { slug, ...(seg ? { locale: seg } : {}) },
+        request: new Request("https://www.agent-native.com" + path),
+      });
+      if (!("title" in page)) throw new Error(path);
+      check(path, <StoreAlternatives page={page} />);
+    }
+    for (const { id } of reviews) {
+      const report = await loadLocalizedReview(seg, id);
+      if (!report?.grid) throw new Error(id);
+      const { questions, ...props } = report;
+      check(
+        prefix + "/apps/reviews/" + id + "/",
+        <StoreReview
+          {...props}
+          grid={report.grid}
+          {...(questions && { questions })}
+        />,
+      );
+    }
+    expect(photoshopFilesLinked).toBe(locale === "en-US");
+    expect([...new Set(missing)]).toEqual([]);
+  },
+  60000,
+);

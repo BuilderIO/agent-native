@@ -501,8 +501,8 @@
       "t": "Uma semana sintética no Agent-Native Calendar mostrando a barra lateral com Scheduling, Meet with e My calendars, Find a new time no painel do evento, e o mod opcional Conflict Preview sugerindo 1 PM e 2 PM para uma reunião sobreposta"
     },
     "rev:calendar:story:week-planning.clip.alt": {
-      "h": "cf01c54ab7d3",
-      "t": "A visualização semanal web do Agent-Native Calendar com uma semana sintética de eventos Orchid e Seed onde D abre a visualização diária de 28 de dezembro e W volta à semanal, depois Command-K buscando Orchid 30 mostra a busca de eventos sobre a grade semanal antes que Escape restaure a semana"
+      "h": "5e64d4eab2a2",
+      "t": "No Agent-Native Calendar, uma busca por “Orchid 30” abre sobre a grade semanal. Fechar a busca mostra a mesma semana novamente."
     }
   }
 }

@@ -245,12 +245,12 @@
       "t": "El informe de comentarios de un revisor cubriendo el texto"
     },
     "rev:wordcraft:story:word-files.heading": {
-      "h": "ec85b025df44",
-      "t": "¿Una tabla permanecerá en la misma página que en Word?"
+      "h": "f525fe36b336",
+      "t": "¿Los encabezados de tabla se mantienen juntos en un salto de página?"
     },
     "rev:wordcraft:story:word-files.b[0].t[0]": {
-      "h": "4fed5c9ee31d",
-      "t": "**Una tabla puede pasar a la página siguiente aunque el número de páginas coincida.** Si un compañero te señala una página en Word, el título de la tabla es una mejor guía."
+      "h": "d2727fd42fc3",
+      "t": "**Revisa los encabezados de tabla en los saltos de página.** En un artículo de 13 páginas, Word mantuvo juntos los encabezados de columna. WordCraft dejó «Percentage» al final de una página y «(%)» al principio de la siguiente."
     },
     "rev:wordcraft:story:word-files.b[1].t[0]": {
       "h": "af90dcdd77aa",

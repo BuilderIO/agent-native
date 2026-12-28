@@ -7,6 +7,7 @@ import {
 import { useState, type ComponentProps, type ReactNode } from "react";
 import { Link } from "react-router";
 
+import { localizeStoreHref } from "../docs-locale";
 import { buttonClassName } from "../website-redesign/ds/button";
 import { GridInner, PageSection } from "../website-redesign/page-grid";
 import { benchmarkIndex } from "./benchmark-pages";
@@ -1024,6 +1025,7 @@ function StickyMedia({ children }: { children: ReactNode }) {
 
 /** One section per product, the original last: people come for the alternatives. */
 function AppSections({
+  files,
   openings,
   guide,
   apps,
@@ -1037,6 +1039,7 @@ function AppSections({
   page: Page;
   openings: ComponentProps<typeof EditorWindows>["windows"];
   screens: ReturnType<typeof guideScreens>;
+  files: boolean;
   grades: GradedProduct[];
   grid: FeatureGrid | undefined;
 }) {
@@ -1218,7 +1221,10 @@ function AppSections({
                 </a>
               )}
               {text?.review?.link && (
-                <a href={text.review.link[1]} className={link}>
+                <a
+                  href={localizeStoreHref(text.review.link[1], page.locale)}
+                  className={link}
+                >
                   {text.review.link[0]}
                   <IconArrowUpRight size={16} aria-hidden />
                 </a>
@@ -1275,6 +1281,7 @@ function AppSections({
                 grades={
                   own && (
                     <PreviewGrades
+                      filesLive={files}
                       product={own}
                       products={grades}
                       grid={grid}
@@ -1601,6 +1608,7 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
         />
       )}
       <AppSections
+        files={files}
         openings={hero.windows}
         guide={guide}
         apps={apps}
@@ -1961,6 +1969,7 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
       )}
       {english && (
         <ComparisonQuestions
+          filesLive={files}
           slug={guide.slug}
           items={page.stage2?.questions}
           heading={page.locale === "en-US" ? undefined : t("section.questions")}

@@ -245,12 +245,12 @@
       "t": "一位審閱者關於留言涵蓋文字的報告"
     },
     "rev:wordcraft:story:word-files.heading": {
-      "h": "ec85b025df44",
-      "t": "表格會留在和 Word 相同的頁面上嗎？"
+      "h": "f525fe36b336",
+      "t": "表格標題在分頁處會保持在一起嗎？"
     },
     "rev:wordcraft:story:word-files.b[0].t[0]": {
-      "h": "4fed5c9ee31d",
-      "t": "**即使頁數相同，表格仍可能移到下一頁。** 若同事在 Word 中告訴你某個頁面，用表格標題當導引會更準確。"
+      "h": "d2727fd42fc3",
+      "t": "**檢查分頁處的表格標題。** 在一篇 13 頁的論文中，Word 讓欄標題保持在一起。WordCraft 卻把「Percentage」留在前一頁底部，把「(%)」分到下一頁頂部。"
     },
     "rev:wordcraft:story:word-files.b[1].t[0]": {
       "h": "af90dcdd77aa",

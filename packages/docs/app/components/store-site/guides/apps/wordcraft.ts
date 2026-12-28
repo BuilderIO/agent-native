@@ -173,11 +173,11 @@ export const wordcraft: AppGuide = {
     {
       kind: "story",
       id: "word-files",
-      heading: "Will a table stay on the same page as in Word?",
+      heading: "Will table headings stay together at a page break?",
       blocks: [
         {
           text: [
-            "**A table can move to the next page even when the page count matches.** If a colleague points you to a page in Word, the table title is a better guide.",
+            "**Check table headings at page breaks.** In one 13-page paper, Word kept the column headings together. WordCraft left ‘Percentage’ at the bottom of one page and ‘(%)’ at the top of the next.",
           ],
         },
         {
