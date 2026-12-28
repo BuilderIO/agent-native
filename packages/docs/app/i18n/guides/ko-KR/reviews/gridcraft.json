@@ -829,16 +829,16 @@
       "t": "선택된 넓은 Region, Jan, Feb, Mar 표가 있는 GridCraft 웹 에디션에서 Data와 Unpivot Columns가 이를 새 Sheet1 (Unpivoted) 시트의 깔끔한 Region, Month, Sales 여섯 행으로 재구성하고, 실행 취소하면 넓은 표로 복원됩니다"
     },
     "rev:gridcraft:story:formulas.clip.alt": {
-      "h": "e900f7224e25",
-      "t": "GridCraft 웹 에디션에서 가상의 부품 목록을 보여주며 Lookup Monitor arm 아래에 =XLOOKUP(D2,A2:A6,B2:B6)을 입력하면 129가 실시간으로 계산되고, 결과를 다시 선택하면 129 옆에 수식이 나타나며, 실행 취소하면 빈 셀로 돌아갑니다"
+      "h": "aba340a42ebc",
+      "t": "GridCraft에서 Monitor arm에 대한 XLOOKUP 결과로 129를 표시합니다. 셀을 선택하면 수식이 표시됩니다."
     },
     "rev:gridcraft:story:macros.clip.alt": {
-      "h": "0bfbee318a02",
-      "t": "GridCraft 웹 에디션에서 빈 시트를 보여주며 Answer42라는 매크로를 녹화하면 B2에 42가 입력되고, 중지하고 B5에서 실행하면 Ran macro Answer42 토스트와 함께 42가 재생되며, 세 번의 실행 취소로 빈 시트로 복원됩니다"
+      "h": "9d50263d2315",
+      "t": "매크로를 실행하면 두 번째 셀에 42가 입력됩니다."
     },
     "rev:gridcraft:story:pivottables.clip.alt": {
-      "h": "7783b8eb3e31",
-      "t": "GridCraft 웹 에디션에서 가상의 Region, Month, Sales 표가 선택되어 있고 Insert PivotTable, Region·Month·Sales 체크, Month를 Column Labels로 이동하면 Feb·Jan·Mar별 지역과 합계 1803이 나타나며, Month를 되돌리고 실행 취소하면 선택된 표로 복원됩니다"
+      "h": "fa5797f32586",
+      "t": "GridCraft의 피벗 테이블은 월별 열과 함께 지역별 매출을 표시합니다."
     },
     "rev:gridcraft:quickTake": {
       "h": "a512f220bda9",

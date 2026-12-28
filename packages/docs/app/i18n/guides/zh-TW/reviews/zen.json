@@ -633,8 +633,8 @@
       "t": "Zen 向下捲動一篇關於行道樹的文章，來到溫度圖表，然後再向上捲回頂端。"
     },
     "rev:zen:story:can-i-see-two-pages-at-once.clip.alt": {
-      "h": "202d26596fd1",
-      "t": "Mac 版 Zen Browser 1.27.1b 裡有在本地 loopback 上提供的虛構本地 Studio schedule 和 Session notes 範例頁面，右擊 notes 標籤並選擇 Add Split View 會在原生 Zen 分割檢視中左顯 Session notes、右顯 Studio schedule，然後關閉 notes 窗格並重新開啟 notes 標籤即恢復單頁"
+      "h": "3833a04b767f",
+      "t": "Zen 並排顯示會議筆記與時程表。"
     },
     "rev:zen:quickTake": {
       "h": "c0bbb160bf00",

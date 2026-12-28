@@ -429,8 +429,8 @@
       "t": "青い家の本体を選択してオレンジのスウォッチを選ぶと壁だけが再色付けされ、屋根、窓、ドア、太陽はそのままの SVG-Edit の家のイラストで、元に戻すと青い壁に戻ります"
     },
     "rev:svgedit:story:limits-and-print.clip.alt": {
-      "h": "f588bd092ecd",
-      "t": "キャンバスに赤いロゴ矩形を表示するループバック上の SVG-Edit 7.5.0 で、Export ダイアログが PNG 画像タイプと Quality 100 を表示して開き、Escape でダイアログが閉じてキャンバスに戻ります"
+      "h": "1b4bbb871f70",
+      "t": "SVG-Edit のエクスポートダイアログで画像タイプとして PNG が表示されます。"
     },
     "rev:svgedit:quickTake": {
       "h": "b6d05f454a6b",

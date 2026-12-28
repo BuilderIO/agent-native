@@ -633,8 +633,8 @@
       "t": "Zen은 가로수에 관한 기사를 기온 차트까지 아래로 스크롤한 뒤 다시 위쪽으로 돌아갑니다."
     },
     "rev:zen:story:can-i-see-two-pages-at-once.clip.alt": {
-      "h": "202d26596fd1",
-      "t": "루프백으로 제공되는 가상의 로컬 Studio schedule 및 Session notes 샘플 페이지가 있는 Mac용 Zen Browser 1.27.1b에서 notes 탭을 마우스 오른쪽 버튼으로 클릭해 Add Split View를 선택하면 기본 Zen 분할 보기에서 Session notes가 왼쪽, Studio schedule이 오른쪽에 나타나고, notes 창을 닫고 notes 탭을 다시 열면 단일 페이지로 복원됩니다"
+      "h": "3833a04b767f",
+      "t": "Zen은 세션 메모와 일정을 나란히 표시합니다."
     },
     "rev:zen:quickTake": {
       "h": "c0bbb160bf00",

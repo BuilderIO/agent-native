@@ -829,16 +829,16 @@
       "t": "Die GridCraft-Webedition mit ausgewählter breiter Region-, Jan-, Feb- und Mar-Tabelle, bei der Data und Unpivot Columns sie in sechs geordnete Region-, Month- und Sales-Zeilen auf einem neuen Blatt Sheet1 (Unpivoted) umformt und Undo dann die breite Tabelle wiederherstellt"
     },
     "rev:gridcraft:story:formulas.clip.alt": {
-      "h": "e900f7224e25",
-      "t": "Die GridCraft-Webedition mit einer fiktiven Teileliste, bei der die Eingabe von =XLOOKUP(D2,A2:A6,B2:B6) unter Lookup Monitor arm live 129 berechnet, die erneute Auswahl des Ergebnisses die Formel neben 129 zeigt und Undo sie dann zur leeren Zelle entfernt"
+      "h": "aba340a42ebc",
+      "t": "GridCraft zeigt 129 als XLOOKUP-Ergebnis für Monitor arm. Das Auswählen der Zelle zeigt die Formel."
     },
     "rev:gridcraft:story:macros.clip.alt": {
-      "h": "0bfbee318a02",
-      "t": "Die GridCraft-Webedition mit einem leeren Blatt, bei der die Aufnahme eines Makros namens Answer42 42 in B2 tippt, Stoppen und Ausführen in B5 42 mit einem Toast Ran macro Answer42 wiederholt und drei Undos dann das leere Blatt wiederherstellen"
+      "h": "9d50263d2315",
+      "t": "Das Ausführen des Makros trägt 42 in eine zweite Zelle ein."
     },
     "rev:gridcraft:story:pivottables.clip.alt": {
-      "h": "7783b8eb3e31",
-      "t": "Die GridCraft-Webedition mit ausgewählter fiktiver Region-, Month- und Sales-Tabelle, bei der Insert PivotTable, das Ankreuzen von Region, Month und Sales und das Verschieben von Month zu Column Labels Regionen nach Feb, Jan und Mar mit Summe 1803 zeigt und das Zurückverschieben von Month und Undo dann die ausgewählte Tabelle wiederherstellen"
+      "h": "fa5797f32586",
+      "t": "Die Pivot-Tabelle von GridCraft zeigt Umsätze nach Region mit einer Spalte für jeden Monat."
     },
     "rev:gridcraft:quickTake": {
       "h": "a512f220bda9",

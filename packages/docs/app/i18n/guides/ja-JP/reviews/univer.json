@@ -569,12 +569,12 @@
       "t": "Univer Sheets の架空の Regional sales 表で、Region フィルターのドロップダウンが選択をクリアして West のみをチェックし、Confirm を押すと West の注文3件だけが残り、その後 Select All と Confirm で9件すべてが戻ります"
     },
     "rev:univer:story:in-your-own-page.clip.alt": {
-      "h": "4893f4674c97",
-      "t": "ループバック上の架空 Northwind Furniture 見積ページにおける Univer Sheets 0.6.6 で、Oak side chair の数量を4から5に変えるとシートの横でライブ合計が $3,360、頭金が $1,008 に更新され、元に戻すと $3,140 に復元されます"
+      "h": "e0550ba2fe5d",
+      "t": "Univer Sheets で椅子の数量を変更すると、見積合計と頭金が更新されます。"
     },
     "rev:univer:story:what-costs-extra.clip.alt": {
-      "h": "a808ac6ffc46",
-      "t": "ループバック上の Univer Sheets 1.6.3 で架空の Regional sales テーブルが選択され、右クリックの Quick pivot 項目が推定された Region、Month、Sales フィールドを持つ無料アドオンサイドバーを開き、Update pivot が Grand Total 3,767 の合計シートを書き込み、Undo で元のシートに戻ります"
+      "h": "6d2d5e6ff180",
+      "t": "Univer Sheets の Quick pivot で売上が地域と月別にグループ化されます。"
     },
     "rev:univer:quickTake": {
       "h": "1041f4a2ed6a",

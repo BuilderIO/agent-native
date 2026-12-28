@@ -169,8 +169,8 @@
       "t": "TinyPNG는 설정을 자동으로 선택합니다. Squoosh는 슬라이더를 움직일 때마다 분할 미리보기를 업데이트하므로, 세부 표현이 줄어들더라도 파일 크기를 줄일 가치가 있는지 직접 판단할 수 있습니다."
     },
     "rev:squoosh:story:quality.clip.alt": {
-      "h": "def07be9c3bf",
-      "t": "루프백의 Squoosh에서 Carol M. Highsmith의 Heceta Head Lighthouse 사진을 보여주며 MozJPEG Quality 슬라이더를 75에서 11로 단계적으로 내리면 파일이 374 kB에서 48.8 kB로 줄어들고 하늘이 블록처럼 되고 가장자리가 깨지며, 비교 핸들을 끌면 압축된 쪽이 드러나고, Quality 75를 복원하면 시작으로 돌아갑니다"
+      "h": "7f7d66b9c43e",
+      "t": "Squoosh에서 JPEG 품질을 낮추면 파일 크기가 줄어들고 하늘이 블록처럼 보입니다."
     },
     "rev:squoosh:story:transparent.heading": {
       "h": "ab6ceea70df9",
@@ -597,12 +597,12 @@
       "t": "투명한 육각형 로고가 있는 Squoosh에서 원본은 왼쪽에 있고 MozJPEG가 오른쪽에서 투명 배경을 검정으로 압축하며, 무손실 WebP로 전환하면 투명 배경이 복원되고 파일 크기가 줄고, MozJPEG로 되돌리면 시작으로 돌아갑니다"
     },
     "rev:squoosh:story:formats-and-limits.clip.alt": {
-      "h": "11aa1d6f8a9a",
-      "t": "루프백의 Squoosh에서 Quality 75, 100 kB의 Matterhorn 사진을 보여주며 Limit size 200 kB를 설정하고 Fit을 누르면 Quality가 86, 191 kB로 올라가고 비교 핸들을 끌면 압축된 쪽이 드러나며, Quality 75를 복원하면 시작으로 돌아갑니다"
+      "h": "ef26d0b3880a",
+      "t": "Squoosh는 200 kB 제한에 맞춰 사진을 191 kB로 맞춥니다."
     },
     "rev:squoosh:story:many-images.clip.alt": {
-      "h": "210106433da1",
-      "t": "루프백의 Squoosh Batch 워크스페이스에서 내장 데모 JPEG 두 개 panda-photo.jpg와 artwork-scan.jpg를 보여주며 배치 목록이 5.71 MB에서 1.25 MB가 되고, Compare를 열고 돌아와도 결과가 유지되며, Save all JPEGs를 클릭하면 다운로드된 뒤 워크스페이스가 복원됩니다"
+      "h": "e3e1a6d21b21",
+      "t": "Squoosh는 두 개의 JPEG를 총 5.71 MB에서 1.25 MB로 압축합니다."
     },
     "rev:squoosh:quickTake": {
       "h": "60506a41c3f6",

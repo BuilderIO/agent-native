@@ -169,8 +169,8 @@
       "t": "يختار TinyPNG الإعدادات نيابةً عنك. يحدّث Squoosh المعاينة المقسومة أثناء تحريك شريط التمرير، لتقرر ما إذا كان تقليل حجم الملف يستحق فقدان بعض التفاصيل."
     },
     "rev:squoosh:story:quality.clip.alt": {
-      "h": "def07be9c3bf",
-      "t": "Squoosh على loopback مع صورة منارة Heceta Head للمصورة Carol M. Highsmith حيث يؤدي خفض منزلق جودة MozJPEG من 75 إلى 11 بخطوات إلى تقليص الملف من 374 kB إلى 48.8 kB مع سماء متكتلة وحواف متكسرة، ويكشف سحب مقبض المقارنة الجانب المضغوط، ثم تعيد استعادة الجودة 75 البداية"
+      "h": "7f7d66b9c43e",
+      "t": "يؤدي تقليل جودة JPEG في Squoosh إلى جعل الملف أصغر والسماء تبدو متكتلة."
     },
     "rev:squoosh:story:transparent.heading": {
       "h": "ab6ceea70df9",
@@ -597,12 +597,12 @@
       "t": "Squoosh مع شعار سداسي شفاف حيث يجلس الأصل على اليسار وMozJPEG يبسط الخلفية الشفافة إلى الأسود على اليمين، ثم يعيد التبديل إلى WebP بدون فقدان الخلفية الشفافة ويقلل حجم الملف، ثم يعيد التبديل مجددًا إلى MozJPEG البداية"
     },
     "rev:squoosh:story:formats-and-limits.clip.alt": {
-      "h": "11aa1d6f8a9a",
-      "t": "Squoosh على loopback مع صورة Matterhorn بجودة 75 و100 kB حيث يؤدي ضبط Limit size على 200 kB و Fit إلى رفع الجودة إلى 86 عند 191 kB ويكشف سحب مقبض المقارنة الجانب المضغوط، ثم تعيد استعادة الجودة 75 البداية"
+      "h": "ef26d0b3880a",
+      "t": "يلائم Squoosh صورة تحت حد 200 kB بحجم 191 kB."
     },
     "rev:squoosh:story:many-images.clip.alt": {
-      "h": "210106433da1",
-      "t": "مساحة عمل Squoosh Batch على loopback مع صورتي JPEG التجريبيتين المدمجتين panda-photo.jpg و artwork-scan.jpg حيث تتحول قائمة الدفعة من 5.71 MB إلى 1.25 MB، ويحتفظ فتح Compare والعودة بالنتائج، ثم يؤدي النقر على Save all JPEGs إلى تنزيلهما قبل استعادة مساحة العمل"
+      "h": "e3e1a6d21b21",
+      "t": "يضغط Squoosh صورتي JPEG من 5.71 MB إلى 1.25 MB إجمالاً."
     },
     "rev:squoosh:quickTake": {
       "h": "60506a41c3f6",

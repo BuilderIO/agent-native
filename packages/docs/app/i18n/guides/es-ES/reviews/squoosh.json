@@ -169,8 +169,8 @@
       "t": "TinyPNG elige los ajustes por ti. Squoosh actualiza la vista previa dividida al mover el control deslizante, para que puedas decidir si el archivo más pequeño compensa la pérdida de detalle."
     },
     "rev:squoosh:story:quality.clip.alt": {
-      "h": "def07be9c3bf",
-      "t": "Squoosh en bucle local con la fotografía del faro Heceta Head de Carol M. Highsmith donde bajar el control de Quality MozJPEG de 75 a 11 por pasos recorta el archivo de 374 kB a 48.8 kB con cielo en bloques y bordes rotos, arrastrar el control de comparación revela el lado comprimido, y luego restaurar Quality 75 vuelve al inicio"
+      "h": "7f7d66b9c43e",
+      "t": "Bajar la calidad JPEG en Squoosh reduce el tamaño del archivo y hace que el cielo se vea pixelado."
     },
     "rev:squoosh:story:transparent.heading": {
       "h": "ab6ceea70df9",
@@ -597,12 +597,12 @@
       "t": "Squoosh con un logotipo hexagonal transparente donde el original está a la izquierda y MozJPEG aplana el fondo transparente a negro a la derecha, luego cambiar a WebP sin pérdidas restaura el fondo transparente y reduce el tamaño del archivo, y volver a MozJPEG devuelve al principio"
     },
     "rev:squoosh:story:formats-and-limits.clip.alt": {
-      "h": "11aa1d6f8a9a",
-      "t": "Squoosh en bucle local con una foto del Matterhorn a Quality 75 y 100 kB donde ajustar Limit size 200 kB y Fit eleva Quality a 86 a 191 kB y arrastrar el control de comparación revela el lado comprimido, y luego restaurar Quality 75 vuelve al inicio"
+      "h": "ef26d0b3880a",
+      "t": "Squoosh ajusta una foto por debajo del límite de 200 kB a 191 kB."
     },
     "rev:squoosh:story:many-images.clip.alt": {
-      "h": "210106433da1",
-      "t": "El espacio de trabajo Batch de Squoosh en bucle local con sus dos JPEG de demostración integrados panda-photo.jpg y artwork-scan.jpg donde la lista por lotes pasa de 5.71 MB a 1.25 MB, abrir Compare y volver conserva los resultados, y luego hacer clic en Save all JPEGs los descarga antes de que el espacio de trabajo se restaure"
+      "h": "e3e1a6d21b21",
+      "t": "Squoosh comprime dos JPEG de 5.71 MB a 1.25 MB en total."
     },
     "rev:squoosh:quickTake": {
       "h": "60506a41c3f6",

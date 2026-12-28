@@ -549,12 +549,12 @@
       "t": "Le fil Memos affiche trois notes fictives où taper notebook dans la recherche filtre jusqu’aux deux notes correspondantes avec notebook surligné, puis retirer le filtre restaure les trois notes"
     },
     "rev:memos:story:look-after-memos.clip.alt": {
-      "h": "1ed528be868a",
-      "t": "Memos 26.11.3 en boucle locale avec une note fictive de liste de matériel de camping du week-end où ouvrir le détail de la note depuis son horodatage affiche les actions Edit, Write a comment et Share sur ce propre serveur, puis Home revient à la chronologie"
+      "h": "0148243b8619",
+      "t": "Ouvrir une note dans Memos affiche des options pour modifier, commenter et partager."
     },
     "rev:memos:story:capture-and-platforms.clip.alt": {
-      "h": "f607c64f4158",
-      "t": "Memos 26.11.3 en boucle locale avec une note fictive de liste de matériel de camping du week-end où ouvrir son détail depuis l’horodatage et déployer Share affiche Copy Link, Share as image et Manage share links sans créer de lien, puis Home revient à la chronologie"
+      "h": "96e9a0f5e94d",
+      "t": "Memos permet de partager une note sous forme d'image ou de lien."
     },
     "rev:memos:quickTake": {
       "h": "4ff22562c05d",

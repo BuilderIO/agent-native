@@ -829,16 +829,16 @@
       "t": "L’édition web GridCraft avec un large tableau Region, Jan, Feb et Mar sélectionné où Data et Unpivot Columns le remodèle en six lignes rangées Region, Month et Sales sur une nouvelle feuille Sheet1 (Unpivoted), puis annuler restaure le large tableau"
     },
     "rev:gridcraft:story:formulas.clip.alt": {
-      "h": "e900f7224e25",
-      "t": "L’édition web GridCraft avec une liste de pièces fictive où taper =XLOOKUP(D2,A2:A6,B2:B6) sous Lookup Monitor arm calcule 129 en direct, resélectionner le résultat affiche la formule à côté de 129, puis annuler la supprime et revient à la cellule vide"
+      "h": "aba340a42ebc",
+      "t": "GridCraft affiche 129 comme résultat XLOOKUP pour Monitor arm. Sélectionner la cellule affiche la formule."
     },
     "rev:gridcraft:story:macros.clip.alt": {
-      "h": "0bfbee318a02",
-      "t": "L’édition web GridCraft avec une feuille vierge où enregistrer une macro nommée Answer42 tape 42 en B2, arrêter et l’exécuter en B5 rejoue 42 avec un toast Ran macro Answer42, puis trois annulations restaurent la feuille vierge"
+      "h": "9d50263d2315",
+      "t": "L'exécution de la macro insère 42 dans une seconde cellule."
     },
     "rev:gridcraft:story:pivottables.clip.alt": {
-      "h": "7783b8eb3e31",
-      "t": "L’édition web GridCraft avec un tableau fictif Region, Month et Sales sélectionné où Insert PivotTable, cocher Region, Month et Sales et déplacer Month vers Column Labels affiche les régions par Feb, Jan et Mar totalisant 1803, puis ramener Month et annuler restaure le tableau sélectionné"
+      "h": "fa5797f32586",
+      "t": "Le tableau croisé dynamique de GridCraft affiche les ventes par région avec une colonne pour chaque mois."
     },
     "rev:gridcraft:quickTake": {
       "h": "a512f220bda9",
