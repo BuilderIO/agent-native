@@ -1,0 +1,347 @@
+diff --git a/crates/ui-egui/src/app.rs b/crates/ui-egui/src/app.rs
+index a31b3ce..858e366 100644
+--- a/crates/ui-egui/src/app.rs
++++ b/crates/ui-egui/src/app.rs
+@@ -2725,6 +2725,8 @@ pub struct NoteCraftApp {
+     pending_cut: Option<PendingCut>,
+     /// Token of an in-flight async browser Copy so status only reports "Copied" on success.
+     pending_copy_token: Option<u64>,
++    /// Commit the same-app paste fragment only once its clipboard write succeeds.
++    pending_fragment: Option<(u64, String, Vec<notecraft_formats::Block>)>,
+     /// Target snapshot for an in-flight async browser Paste so it never lands after moving away.
+     pending_paste: Option<PendingPaste>,
+     keyboard_paste_requested: bool,
+@@ -3076,6 +3078,7 @@ impl NoteCraftApp {
+             pending_copy_html: None,
+             pending_cut: None,
+             pending_copy_token: None,
++            pending_fragment: None,
+             pending_paste: None,
+             keyboard_paste_requested: false,
+             keyboard_paste_plain: false,
+@@ -14604,6 +14607,7 @@ impl NoteCraftApp {
+     /// Writes copied content to the clipboard, reporting whether it finished synchronously,
+     /// started asynchronously, or failed immediately.
+     fn deliver_copy(&mut self, html: Option<&str>, text: &str) -> crate::clipboard::WriteOutcome {
++        self.pending_fragment = None;
+         self.clipboard.write_copy(html, text)
+     }
+ 
+@@ -14646,6 +14650,10 @@ impl NoteCraftApp {
+         crate::tl!("Cut did not remove anything because the page or selection changed; the text may already be on the clipboard.").to_string()
+     }
+ 
++    fn asset_cut_message() -> String {
++        crate::tl!("This selection includes a picture or drawing that cannot be cut. Nothing was removed.").to_string()
++    }
++
+     fn copy_failed_message() -> String {
+         crate::tl!("Could not copy to the clipboard.").to_string()
+     }
+@@ -14849,6 +14857,12 @@ impl NoteCraftApp {
+     fn poll_clipboard_writes(&mut self, ctx: Option<&egui::Context>) {
+         self.drop_stale_pending_cut(ctx);
+         while let Some(result) = self.clipboard.take_write_result() {
++            if self.pending_fragment.as_ref().is_some_and(|(token, _, _)| *token == result.token)
++                && let Some((_, text, blocks)) = self.pending_fragment.take()
++                && result.ok
++            {
++                pageedit::remember_copied(&text, &blocks);
++            }
+             if self.pending_cut.as_ref().is_some_and(|pending| pending.token == result.token) {
+                 let pending = self.pending_cut.take();
+                 if result.ok {
+@@ -14881,15 +14895,18 @@ impl NoteCraftApp {
+     fn clipboard_with_delivery(&mut self, which: &str, deliver_now: bool) {
+         let Some(ed) = self.editor.as_ref() else { return };
+         let cut = which == "cut" && ed.writable && !ed.locked;
++        self.pending_cut = None;
+         // A selection that runs across blocks is not any one block's, so it is taken from
+         // the blocks themselves. Cut takes the words out and joins what is left.
+         if let Some(open) = ed.across.filter(|a| !a.inside_one_block()) {
+-            let picked = pageedit::span_text(&ed.blocks, open);
+-            if picked.is_empty() {
++            let Some(copied) = pageedit::copied_span(&ed.blocks, open) else {
+                 self.say(crate::tl_id!("ui.select_some_words_first"));
+                 return;
++            };
++            if cut && open.blocks().any(|i| pageedit::needs_page_assets(&ed.blocks[i])) {
++                self.complain(&Self::asset_cut_message());
++                return;
+             }
+-            let Some(copied) = pageedit::copied_span(&ed.blocks, open) else { return };
+             let text = notecraft_formats::render::blocks_to_text(&copied);
+             let html = notecraft_formats::render::blocks_to_html(&copied);
+             let snapshot = cut.then(|| PendingCut {
+@@ -14908,10 +14925,12 @@ impl NoteCraftApp {
+                 self.pending_copy_html = None;
+                 match self.deliver_copy(Some(&html), &text) {
+                     crate::clipboard::WriteOutcome::Written => {
++                        pageedit::remember_copied(&text, &copied);
+                         self.pending_cut = None;
+                         self.pending_copy_token = None;
+                     }
+                     crate::clipboard::WriteOutcome::Pending(token) => {
++                        self.pending_fragment = Some((token, text, copied));
+                         if let Some(mut pending) = snapshot {
+                             pending.token = token;
+                             self.pending_cut = Some(pending);
+@@ -14954,6 +14973,10 @@ impl NoteCraftApp {
+             return;
+         }
+         let Some(copied) = ed.blocks.get(caret.block).and_then(|block| caret.copied_blocks(block)) else { return };
++        if cut && copied.iter().any(pageedit::needs_page_assets) {
++            self.complain(&Self::asset_cut_message());
++            return;
++        }
+         let text = notecraft_formats::render::blocks_to_text(&copied);
+         let html = notecraft_formats::render::blocks_to_html(&copied);
+         let snapshot = cut.then(|| PendingCut {
+@@ -18403,7 +18426,9 @@ impl NoteCraftApp {
+             }
+         }
+         self.cursor = cursor;
+-        if let Some((html, text)) = box_copy {
++        if box_cut.as_ref().is_some_and(|cut| cut.blocks.iter().any(pageedit::needs_page_assets)) {
++            self.complain(&Self::asset_cut_message());
++        } else if let Some((html, text)) = box_copy {
+             self.pending_cut = None;
+             self.pending_copy_token = None;
+             let cut_snapshot = box_cut.and_then(|cut| {
+@@ -25780,6 +25805,76 @@ mod literal_formatting_tests {
+         assert!(ed.dirty_since.is_none());
+     }
+ 
++    #[test]
++    fn clipboard_keeps_tables_and_tasks_and_never_cuts_a_partial_copy() {
++        let blocks = notecraft_formats::markdown::parse(
++            "Start\n\n| Animal | Count |\n| --- | --- |\n| Otter | 519 |\n\n- [x] Visit creek\n- [ ] Make notes\n\nEnd",
++        );
++        assert_eq!(blocks.len(), 5);
++        let all = pageedit::Across { from: (4, 3), to: (0, 0) };
++        for refuse_html in [false, true] {
++            let html = std::sync::Arc::new(std::sync::Mutex::new(Vec::new()));
++            let (_temp, app, _path) = opened_literal_page(&blocks, notecraft_model::PageFormat::Html);
++            let mut app = app.with_clipboard(Box::new(MockClipboard {
++                refuse_html,
++                refuse_text: false,
++                html: html.clone(),
++                text: Default::default(),
++            }));
++            let ed = app.editor.as_mut().unwrap();
++            ed.across = Some(all);
++            let before = ed.blocks.clone();
++            app.clipboard_now("copy");
++            assert_eq!(app.editor.as_ref().unwrap().blocks, before);
++            app.clipboard_now("cut");
++            let ed = app.editor.as_ref().unwrap();
++            if refuse_html {
++                assert!(app.status_is_error);
++                assert_eq!(ed.blocks, before);
++                assert_eq!(ed.across, Some(all));
++                continue;
++            }
++            assert!(!ed.blocks.iter().any(|b| matches!(b, Block::Table { .. })));
++            let writes = html.lock().unwrap();
++            assert_eq!(writes.len(), 2);
++            for (rich, plain) in writes.iter() {
++                assert!(rich.contains("<table") && rich.contains("<td>519</td>"));
++                assert!(rich.contains("&#9745;") && rich.contains("&#9744;"));
++                assert_eq!(plain, "Start\nAnimal\tCount\nOtter\t519\n[x] Visit creek\n[ ] Make notes\nEnd");
++                assert_eq!(pageedit::blocks_to_paste(plain), before);
++            }
++        }
++    }
++
++    #[test]
++    fn selection_keeps_table_boundaries_and_partial_unicode_text() {
++        let mut blocks = notecraft_formats::markdown::parse("Ångström\n\n| Header | Value |\n| --- | --- |\n| Row | 42 |\n\n終わり");
++        let first = pageedit::Across { from: (0, "Å".len()), to: (1, 0) };
++        let last = pageedit::Across { from: (1, 0), to: (2, "終".len()) };
++        let a = pageedit::copied_span(&blocks, first).unwrap();
++        let b = pageedit::copied_span(&blocks, last).unwrap();
++        assert_eq!(a[1], blocks[1]);
++        assert_eq!(b[0], blocks[1]);
++        assert_eq!(pageedit::block_text(&a[0]), "ngström");
++        assert_eq!(pageedit::block_text(&b[1]), "終");
++        pageedit::delete_span(&mut blocks, last);
++        assert_eq!(blocks.len(), 2);
++        assert_eq!(pageedit::block_text(&blocks[1]), "わり");
++    }
++
++    #[test]
++    fn cut_keeps_pictures_that_have_only_a_page_relative_reference() {
++        let blocks = notecraft_formats::markdown::parse("Start\n\n![Map](assets/map.png)\n\nEnd");
++        assert!(matches!(blocks[1], Block::Image { .. }));
++        let (_temp, mut app, _path) = opened_literal_page(&blocks, notecraft_model::PageFormat::Html);
++        let ed = app.editor.as_mut().unwrap();
++        ed.across = Some(pageedit::Across { from: (0, 0), to: (2, 3) });
++        let before = ed.blocks.clone();
++        app.clipboard("cut");
++        assert!(app.status_is_error);
++        assert_eq!(app.editor.as_ref().unwrap().blocks, before);
++    }
++
+     #[test]
+     fn copying_across_blocks_keeps_literal_delimiters() {
+         let blocks = vec![
+diff --git a/crates/ui-egui/src/clipboard.rs b/crates/ui-egui/src/clipboard.rs
+index e6d44ca..19237b4 100644
+--- a/crates/ui-egui/src/clipboard.rs
++++ b/crates/ui-egui/src/clipboard.rs
+@@ -84,6 +84,12 @@ impl ClipboardWriteTracker {
+     }
+ }
+ 
++/// A plain-text fallback cannot transport the boundaries of tables, rules or task lists.
++/// This is the editor's own escaped HTML, before it reaches the clipboard.
++fn needs_html(html: Option<&str>) -> bool {
++    html.is_some_and(|h| h.contains("<table") || h.contains("<hr") || h.contains("&#9745;") || h.contains("&#9744;"))
++}
++
+ /// The clipboard as the app uses it. The app holds one of these, made at startup, so that the
+ /// system clipboard is the only place a platform's clipboard is reached.
+ pub trait Board {
+@@ -111,7 +117,7 @@ pub trait Board {
+         {
+             return WriteOutcome::Written;
+         }
+-        if self.set_text(text).is_ok() {
++        if !needs_html(html) && self.set_text(text).is_ok() {
+             WriteOutcome::Written
+         } else {
+             WriteOutcome::Failed
+diff --git a/crates/ui-egui/src/pageedit.rs b/crates/ui-egui/src/pageedit.rs
+index 3380b21..53e13b1 100644
+--- a/crates/ui-egui/src/pageedit.rs
++++ b/crates/ui-egui/src/pageedit.rs
+@@ -4314,30 +4314,37 @@ pub(crate) fn sort_lines(lines: &mut [Block], descending: bool) -> Vec<usize> {
+     moved
+ }
+ 
+-/// The words a selection across blocks covers, a paragraph to a line.
+-///
+-/// A blank line between them, which is what the page itself puts between paragraphs, so
+-/// what is copied out pastes back as the same paragraphs.
+-pub fn span_text(blocks: &[Block], across: Across) -> String {
+-    across
+-        .blocks()
+-        .filter_map(|i| {
+-            let whole = blocks.get(i).map(block_text)?;
+-            let (a, b) = across.covering(i, whole.len())?;
+-            Some(whole.get(a..b)?.to_string())
+-        })
+-        .collect::<Vec<_>>()
+-        .join("\n\n")
++/// The clipboard HTML contains page-relative references, not the assets themselves.
++/// Removing the originals would leave the destination with only a broken link.
++pub fn needs_page_assets(block: &Block) -> bool {
++    match block {
++        Block::Image { .. } | Block::Drawing { .. } => true,
++        Block::Table { head, rows, .. } => head.iter().chain(rows.iter().flatten()).flatten().any(|s| s.image.is_some()),
++        _ => contains_inline_image(block),
++    }
+ }
+ 
+ /// A multi-block clipboard fragment without reparsing literal editor text as markup.
+ /// Across positions are UTF-8 byte boundaries, while InlineEdit uses character offsets.
+ pub fn copied_span(blocks: &[Block], across: Across) -> Option<Vec<Block>> {
++    let ((first, _), (last, _)) = across.ends();
+     let mut result = Vec::new();
+     for index in across.blocks() {
+         let block = blocks.get(index)?;
++        // Tables and rules have no editable text. Take whole objects and interior
++        // blocks before clipping the two text edges of a selection.
++        if matches!(block, Block::Table { .. } | Block::Rule(_) | Block::Image { .. } | Block::Drawing { .. })
++            || (index > first && index < last)
++        {
++            result.push(block.clone());
++            continue;
++        }
+         let text = block_text(block);
+         let Some((a, b)) = across.covering(index, text.len()) else { continue };
++        if a == 0 && b == text.len() {
++            result.push(block.clone());
++            continue;
++        }
+         let picked = text.get(a..b)?;
+         let fragment = match block {
+             Block::Code { lang, .. } => Block::Code { lang: lang.clone(), text: picked.to_owned(), emoji: Vec::new() },
+@@ -4383,6 +4390,9 @@ pub fn delete_span(blocks: &mut Vec<Block>, across: Across) -> (usize, usize) {
+     kept.join(end.slice(tail_start..end.text().chars().count()));
+     if let Some(b) = blocks.get_mut(first) {
+         let text = kept.text().to_owned();
++        if matches!(b, Block::Table { .. } | Block::Rule(_) | Block::Image { .. } | Block::Drawing { .. }) {
++            *b = Block::Paragraph(Vec::new(), Vec::new());
++        }
+         kept.write(b, &text);
+     }
+     if last > first {
+diff --git a/crates/ui-egui/src/playground_clipboard.rs b/crates/ui-egui/src/playground_clipboard.rs
+index 5e4bca2..4a136aa 100644
+--- a/crates/ui-egui/src/playground_clipboard.rs
++++ b/crates/ui-egui/src/playground_clipboard.rs
+@@ -250,8 +250,8 @@ fn finish_async_write(token: u64, ok: bool) {
+ }
+ 
+ /// Writes synchronously into the active browser `copy`/`cut` event while `event.eventPhase != 0`.
+-/// Returns `None` outside an active event, `Some(true)` if at least plain text was written,
+-/// or `Some(false)` if the event refused even plain text.
++/// Returns `None` outside an active event, `Some(true)` if the required formats were written,
++/// or `Some(false)` if the event refused a required format.
+ fn write_active_copy_event(html: Option<&str>, text: &str) -> Option<bool> {
+     let data = ACTIVE_COPY_EVENT.with_borrow_mut(|slot| {
+         let event = slot.active(event_is_active)?;
+@@ -263,10 +263,22 @@ fn write_active_copy_event(html: Option<&str>, text: &str) -> Option<bool> {
+     let Ok(set_data) = get(&data, "setData").dyn_into::<js_sys::Function>() else {
+         return Some(false);
+     };
+-    if let Some(html) = html {
+-        let _ = set_data.call2(&data, &JsValue::from_str("text/html"), &JsValue::from_str(html));
++    // A read-only DataTransfer can ignore setData without throwing.
++    let Ok(get_data) = get(&data, "getData").dyn_into::<js_sys::Function>() else {
++        return Some(false);
++    };
++    let write = |kind: &str, value: &str| {
++        let kind = JsValue::from_str(kind);
++        let value = JsValue::from_str(value);
++        set_data.call2(&data, &kind, &value).is_ok() && get_data.call1(&data, &kind).is_ok_and(|stored| stored == value)
++    };
++    if let Some(rich) = html
++        && !write("text/html", rich)
++        && super::needs_html(html)
++    {
++        return Some(false);
+     }
+-    Some(set_data.call2(&data, &JsValue::from_str("text/plain"), &JsValue::from_str(text)).is_ok())
++    Some(write("text/plain", text))
+ }
+ 
+ fn start_write_text_promise(text: &str) -> Option<Promise> {
+@@ -314,6 +326,7 @@ pub fn write_copy(html: Option<&str>, text: &str) -> WriteOutcome {
+     // Advance the generation on EVERY copy/cut, including synchronous ones, so a delayed
+     // plain-text fallback from an earlier write cannot overwrite this copy.
+     let token = next_generation();
++    let require_html = super::needs_html(html);
+     if let Some(ok) = write_active_copy_event(html, text) {
+         return if ok { WriteOutcome::Written } else { WriteOutcome::Failed };
+     }
+@@ -324,7 +337,7 @@ pub fn write_copy(html: Option<&str>, text: &str) -> WriteOutcome {
+         wasm_bindgen_futures::spawn_local(async move {
+             let ok = if wasm_bindgen_futures::JsFuture::from(promise).await.is_ok() {
+                 true
+-            } else if is_latest_write(token)
++            } else if !require_html && is_latest_write(token)
+                 && let Some(plain) = start_write_text_promise(&fallback_text)
+             {
+                 wasm_bindgen_futures::JsFuture::from(plain).await.is_ok()
+@@ -337,6 +350,9 @@ pub fn write_copy(html: Option<&str>, text: &str) -> WriteOutcome {
+         });
+         return WriteOutcome::Pending(token);
+     }
++    if require_html {
++        return WriteOutcome::Failed;
++    }
+     let Some(promise) = start_write_text_promise(text) else {
+         return WriteOutcome::Failed;
+     };
