@@ -82,17 +82,16 @@ export async function loadLocalizedReview(
           ? local.trial
           : undefined;
     if (!translated) return item;
-    const { gradeNotes, detailNotes } = translated;
-    const localized = { ...item };
-    delete localized.gradeNotes;
-    delete localized.detailNotes;
-    return {
-      ...localized,
-      ...(gradeNotes && { gradeNotes }),
-      ...(detailNotes && { detailNotes }),
+    const localized = {
+      ...item,
       method: translated.method,
       summary: translated.summary,
     };
+    if (translated.gradeNotes) localized.gradeNotes = translated.gradeNotes;
+    else delete localized.gradeNotes;
+    if (translated.detailNotes) localized.detailNotes = translated.detailNotes;
+    else delete localized.detailNotes;
+    return localized;
   }
   const score = visible(base.score);
   const originalScores = visible(base.originalScores);
@@ -129,7 +128,7 @@ export async function loadLocalizedReview(
     review: applied.rev,
     original: applied.orig ?? reviewOriginal(review),
     highlights: applied.hl ?? base.highlights,
-    questions: applied.rev.questions,
+    ...(applied.rev.questions && { questions: applied.rev.questions }),
     locale,
     card: socialCard(review.path),
   };
