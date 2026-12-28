@@ -809,12 +809,12 @@
       "t": "Zen se desplaza hacia abajo en un artículo sobre árboles urbanos hasta un gráfico de temperaturas y luego vuelve hacia la parte superior."
     },
     "cmp:arc:row:netflix-and-other-protected-video.reasons.why[0]": {
-      "h": "7929e3e4a0a5",
-      "t": "Cerrado; una instalación nueva no deja entrar"
+      "h": "9c4839f2497c",
+      "t": "Arc ha cerrado"
     },
     "cmp:arc:row:your-arc-spaces-imported.reasons.why[0]": {
-      "h": "b3a763fd224a",
-      "t": "No se aplica a Arc"
+      "h": "9c4839f2497c",
+      "t": "Arc ha cerrado"
     }
   }
 }
