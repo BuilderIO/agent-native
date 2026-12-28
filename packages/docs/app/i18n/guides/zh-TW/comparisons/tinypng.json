@@ -201,12 +201,12 @@
       "t": "右側刻意設為八種顏色。"
     },
     "alt:tinypng:app:squoosh.slides[1].alt": {
-      "h": "5d4cc3d66cf1",
-      "t": "Squoosh 中開啟 Heceta Head Lighthouse。將 MozJPEG Quality 滑桿從 75 拉到 11，右側會變得塊狀，檔案也會從 374 kB 縮小到 48.8 kB。再拉回 75，圖片就會恢復原樣。"
+      "h": "def07be9c3bf",
+      "t": "本機 loopback 中的 Squoosh 裡有 Carol M. Highsmith 的 Heceta Head Lighthouse 照片，把 MozJPEG Quality 滑桿從 75 一步步降到 11 會把檔案從 374 kB 砍到 48.8 kB，天空變塊狀、邊緣破碎，拖動對比把手顯示壓縮側，然後恢復 Quality 75 即回到起點"
     },
     "alt:tinypng:app:squoosh.slides[1].clip.alt": {
-      "h": "5d4cc3d66cf1",
-      "t": "Squoosh 中開啟 Heceta Head Lighthouse。將 MozJPEG Quality 滑桿從 75 拉到 11，右側會變得塊狀，檔案也會從 374 kB 縮小到 48.8 kB。再拉回 75，圖片就會恢復原樣。"
+      "h": "def07be9c3bf",
+      "t": "本機 loopback 中的 Squoosh 裡有 Carol M. Highsmith 的 Heceta Head Lighthouse 照片，把 MozJPEG Quality 滑桿從 75 一步步降到 11 會把檔案從 374 kB 砍到 48.8 kB，天空變塊狀、邊緣破碎，拖動對比把手顯示壓縮側，然後恢復 Quality 75 即回到起點"
     },
     "alt:tinypng:app:squoosh.slides[2].alt": {
       "h": "b3ad3d67bcf1",

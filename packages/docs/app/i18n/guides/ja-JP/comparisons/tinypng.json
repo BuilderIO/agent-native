@@ -201,12 +201,12 @@
       "t": "右側は意図的に8色に設定されています。"
     },
     "alt:tinypng:app:squoosh.slides[1].alt": {
-      "h": "5d4cc3d66cf1",
-      "t": "Squoosh で開いた Heceta Head Lighthouse。MozJPEG の「Quality」スライダーを 75 から 11 に下げると、右側の画像がブロック状になり、ファイルサイズは 374 kB から 48.8 kB に減ります。スライダーを 75 に戻すと写真も元に戻ります。"
+      "h": "def07be9c3bf",
+      "t": "ループバック上の Squoosh で Carol M. Highsmith の Heceta Head Lighthouse 写真を表示し、MozJPEG Quality スライダーを75から11へ段階的に下げるとファイルが374 kBから48.8 kBになり空がブロック状で縁が崩れ、比較ハンドルをドラッグすると圧縮側が表示され、Quality 75 を復元すると開始に戻ります"
     },
     "alt:tinypng:app:squoosh.slides[1].clip.alt": {
-      "h": "5d4cc3d66cf1",
-      "t": "Squoosh で開いた Heceta Head Lighthouse。MozJPEG の「Quality」スライダーを 75 から 11 に下げると、右側の画像がブロック状になり、ファイルサイズは 374 kB から 48.8 kB に減ります。スライダーを 75 に戻すと写真も元に戻ります。"
+      "h": "def07be9c3bf",
+      "t": "ループバック上の Squoosh で Carol M. Highsmith の Heceta Head Lighthouse 写真を表示し、MozJPEG Quality スライダーを75から11へ段階的に下げるとファイルが374 kBから48.8 kBになり空がブロック状で縁が崩れ、比較ハンドルをドラッグすると圧縮側が表示され、Quality 75 を復元すると開始に戻ります"
     },
     "alt:tinypng:app:squoosh.slides[2].alt": {
       "h": "b3ad3d67bcf1",

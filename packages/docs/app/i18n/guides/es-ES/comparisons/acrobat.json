@@ -253,8 +253,8 @@
       "t": "¿Puede PdfCraft leer un escaneo que no esté en inglés?"
     },
     "alt:acrobat:app:pdfcraft.rev.qa[1].a": {
-      "h": "199711b6947e",
-      "t": "MuPDF encontró texto en los campos que comprobamos en tres formularios guardados. **No verificamos cada carácter ni comprobamos las respuestas en Acrobat.**"
+      "h": "634e78d622af",
+      "t": "**Las letras acentuadas pueden salir como signos de interrogación.** Una persona reportó signos de interrogación en lugar de letras acentuadas. En el escritorio, instalar Tesseract añade más idiomas."
     },
     "alt:acrobat:app:pdfcraft.rev.qa[1].sources[0]": {
       "h": "b68e1a0aa4e3",
@@ -269,8 +269,8 @@
       "t": "¿Podrá abrir otra persona un formulario que rellene con PdfCraft?"
     },
     "alt:acrobat:app:pdfcraft.rev.qa[2].a": {
-      "h": "f4f07fdab872",
-      "t": "Nuestras respuestas guardadas aparecieron en MuPDF, otro lector de PDF, **pero no las comprobamos en Acrobat**."
+      "h": "199711b6947e",
+      "t": "MuPDF encontró texto en los campos que comprobamos en tres formularios guardados. **No verificamos cada carácter ni comprobamos las respuestas en Acrobat.**"
     },
     "alt:acrobat:app:pdfcraft.rev.qa[2].sources[0]": {
       "h": "57003d5f0fb4",
@@ -677,8 +677,8 @@
       "t": "¿Puede PdfCraft editar el texto de un PDF?"
     },
     "cmp:acrobat:qa[1][1]": {
-      "h": "661df775f883",
-      "t": "**Sí, para formularios ordinarios.** Vuelve a abrir tu copia y comprueba cada respuesta antes de enviarla. PdfCraft tiene compatibilidad limitada con algunos formularios gubernamentales más antiguos.\n\nPdfCraft también puede añadir una firma o firmar con un certificado. Otros lectores no confiarán en un certificado que crees tú mismo."
+      "h": "ef42745f3170",
+      "t": "**Sí, pero úselo para pequeños retoques.** Para una reescritura completa, vuelva al documento original con el que se creó el PDF."
     },
     "cmp:acrobat:qa[1][2]": {
       "h": "dfb1c87e479e",
@@ -725,8 +725,8 @@
       "t": "¿Puede PdfCraft rellenar y firmar formularios?"
     },
     "cmp:acrobat:qa[5][1]": {
-      "h": "ec3e3e0f3229",
-      "t": "**Sí, para formularios normales.** Nuestras respuestas se conservaron en otro lector, pero no las comprobamos en Acrobat y PdfCraft tiene compatibilidad limitada con algunos formularios gubernamentales antiguos.\n\nPdfCraft también puede añadir una firma o firmar con un certificado. Otros lectores no confiarán en un certificado que crees tú."
+      "h": "661df775f883",
+      "t": "**Sí, para formularios normales.** Vuelve a abrir la copia y comprueba cada respuesta antes de enviarla. PdfCraft ofrece compatibilidad limitada con algunos formularios oficiales antiguos.\n\nTambién puedes añadir una firma o firmar con un certificado en PdfCraft. Otros lectores no confiarán en un certificado que crees tú mismo."
     },
     "cmp:acrobat:qa[5][2]": {
       "h": "5da7f1d1f2f7",

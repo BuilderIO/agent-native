@@ -201,12 +201,12 @@
       "t": "Le côté droit est réglé sur huit couleurs exprès."
     },
     "alt:tinypng:app:squoosh.slides[1].alt": {
-      "h": "5d4cc3d66cf1",
-      "t": "Le phare de Heceta Head est ouvert dans Squoosh. En faisant glisser le curseur MozJPEG Quality de 75 à 11, le côté droit devient pixelisé et le fichier passe de 374 kB à 48.8 kB. En remontant le curseur à 75, l’image retrouve son aspect initial."
+      "h": "def07be9c3bf",
+      "t": "Squoosh en boucle locale avec la photographie du phare Heceta Head de Carol M. Highsmith où descendre par paliers le curseur Quality MozJPEG de 75 à 11 réduit le fichier de 374 kB à 48.8 kB avec un ciel en blocs et des bords cassés, glisser la poignée de comparaison révèle le côté compressé, puis restaurer Quality 75 revient au départ"
     },
     "alt:tinypng:app:squoosh.slides[1].clip.alt": {
-      "h": "5d4cc3d66cf1",
-      "t": "Le phare de Heceta Head est ouvert dans Squoosh. En faisant glisser le curseur MozJPEG Quality de 75 à 11, le côté droit devient pixelisé et le fichier passe de 374 kB à 48.8 kB. En remontant le curseur à 75, l’image retrouve son aspect initial."
+      "h": "def07be9c3bf",
+      "t": "Squoosh en boucle locale avec la photographie du phare Heceta Head de Carol M. Highsmith où descendre par paliers le curseur Quality MozJPEG de 75 à 11 réduit le fichier de 374 kB à 48.8 kB avec un ciel en blocs et des bords cassés, glisser la poignée de comparaison révèle le côté compressé, puis restaurer Quality 75 revient au départ"
     },
     "alt:tinypng:app:squoosh.slides[2].alt": {
       "h": "b3ad3d67bcf1",

@@ -253,8 +253,8 @@
       "t": "Kann PdfCraft einen Scan lesen, der nicht auf Englisch ist?"
     },
     "alt:acrobat:app:pdfcraft.rev.qa[1].a": {
-      "h": "199711b6947e",
-      "t": "MuPDF fand Text in den Feldern, die wir auf drei gespeicherten Formularen geprüft haben. **Wir haben nicht jedes Zeichen verifiziert und die Antworten nicht in Acrobat geprüft.**"
+      "h": "634e78d622af",
+      "t": "**Akzentuierte Buchstaben können als Fragezeichen herauskommen.** Eine Person meldete Fragezeichen anstelle akzentuierter Buchstaben. Auf dem Desktop fügt die Installation von Tesseract weitere Sprachen hinzu."
     },
     "alt:acrobat:app:pdfcraft.rev.qa[1].sources[0]": {
       "h": "b68e1a0aa4e3",
@@ -269,8 +269,8 @@
       "t": "Lässt sich ein Formular, das ich mit PdfCraft ausfülle, von der anderen Person öffnen?"
     },
     "alt:acrobat:app:pdfcraft.rev.qa[2].a": {
-      "h": "f4f07fdab872",
-      "t": "Unsere gespeicherten Antworten erschienen in MuPDF, einem anderen PDF-Reader, **aber wir prüften sie nicht in Acrobat**."
+      "h": "199711b6947e",
+      "t": "MuPDF fand Text in den Feldern, die wir auf drei gespeicherten Formularen geprüft haben. **Wir haben nicht jedes Zeichen verifiziert und die Antworten nicht in Acrobat geprüft.**"
     },
     "alt:acrobat:app:pdfcraft.rev.qa[2].sources[0]": {
       "h": "57003d5f0fb4",
@@ -677,8 +677,8 @@
       "t": "Kann PdfCraft den Text in einem PDF bearbeiten?"
     },
     "cmp:acrobat:qa[1][1]": {
-      "h": "661df775f883",
-      "t": "Acrobat Pro, ONLYOFFICE und PdfCraft können alle gewöhnliche PDF-Formulare mit getipptem Text, Kontrollkästchen und Listenauswahlen ausfüllen.\n\n**Wir haben drei gewöhnliche Formulare mit dem Befehlszeilentool von PdfCraft ausgefüllt.** Wir haben sechs Felder pro Formular in MuPDF geprüft. Die Prüfung akzeptierte eine Übereinstimmung allein beim ersten Zeichen. Wir haben die Antworten nicht in Acrobat geprüft. PdfCraft warnt, dass manche älteren Behördenformulare nur begrenzt unterstützt werden."
+      "h": "ef42745f3170",
+      "t": "**Ja, aber nutzen Sie es für kleine Korrekturen.** Für eine vollständige Überarbeitung sollten Sie zum Dokument zurückkehren, aus dem das PDF erstellt wurde."
     },
     "cmp:acrobat:qa[1][2]": {
       "h": "dfb1c87e479e",
@@ -725,8 +725,8 @@
       "t": "Kann PdfCraft Formulare ausfüllen und unterschreiben?"
     },
     "cmp:acrobat:qa[5][1]": {
-      "h": "ec3e3e0f3229",
-      "t": "**Ja, für gewöhnliche Formulare.** Unsere Antworten blieben in einem anderen Reader erhalten. In Acrobat haben wir sie nicht geprüft, und PdfCraft unterstützt einige ältere Behördenformulare nur eingeschränkt.\n\nPdfCraft kann auch eine Signatur hinzufügen oder mit einem Zertifikat unterschreiben. Andere Reader vertrauen einem selbst erstellten Zertifikat nicht."
+      "h": "661df775f883",
+      "t": "**Ja, für gewöhnliche Formulare.** Öffnen Sie Ihre Kopie erneut und prüfen Sie vor dem Versand jede Antwort. PdfCraft unterstützt einige ältere Behördenformulare nur eingeschränkt.\n\nMit PdfCraft können Sie auch eine Unterschrift hinzufügen oder mit einem Zertifikat signieren. Andere PDF-Reader vertrauen einem selbst erstellten Zertifikat nicht."
     },
     "cmp:acrobat:qa[5][2]": {
       "h": "5da7f1d1f2f7",

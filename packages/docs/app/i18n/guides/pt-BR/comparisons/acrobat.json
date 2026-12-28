@@ -253,8 +253,8 @@
       "t": "O PdfCraft consegue ler uma digitalização que não esteja em inglês?"
     },
     "alt:acrobat:app:pdfcraft.rev.qa[1].a": {
-      "h": "199711b6947e",
-      "t": "O MuPDF encontrou texto nos campos que verificamos em três formulários salvos. **Não verificamos cada caractere nem conferimos as respostas no Acrobat.**"
+      "h": "634e78d622af",
+      "t": "**Letras acentuadas podem sair como pontos de interrogação.** Uma pessoa relatou pontos de interrogação no lugar de letras acentuadas. No desktop, instalar o Tesseract adiciona mais idiomas."
     },
     "alt:acrobat:app:pdfcraft.rev.qa[1].sources[0]": {
       "h": "b68e1a0aa4e3",
@@ -269,8 +269,8 @@
       "t": "Um formulário preenchido com PdfCraft vai abrir para outra pessoa?"
     },
     "alt:acrobat:app:pdfcraft.rev.qa[2].a": {
-      "h": "f4f07fdab872",
-      "t": "Nossas respostas salvas apareceram no MuPDF, outro leitor de PDF, **mas não as verificamos no Acrobat**."
+      "h": "199711b6947e",
+      "t": "O MuPDF encontrou texto nos campos que verificamos em três formulários salvos. **Não verificamos cada caractere nem conferimos as respostas no Acrobat.**"
     },
     "alt:acrobat:app:pdfcraft.rev.qa[2].sources[0]": {
       "h": "57003d5f0fb4",
@@ -677,8 +677,8 @@
       "t": "O PdfCraft consegue editar o texto de um PDF?"
     },
     "cmp:acrobat:qa[1][1]": {
-      "h": "661df775f883",
-      "t": "**Sim, para formulários comuns.** Preenchemos três formulários com a ferramenta de linha de comando do PdfCraft e encontramos texto nos seis campos que verificamos no MuPDF. Não verificamos cada caractere. O PdfCraft oferece apenas suporte parcial a um tipo de formulário mais antigo usado por alguns governos."
+      "h": "ef42745f3170",
+      "t": "**Sim, mas use-o para pequenos ajustes.** Para reescrever de verdade, volte ao documento original usado para criar o PDF."
     },
     "cmp:acrobat:qa[1][2]": {
       "h": "dfb1c87e479e",
@@ -725,8 +725,8 @@
       "t": "O PdfCraft consegue preencher e assinar formulários?"
     },
     "cmp:acrobat:qa[5][1]": {
-      "h": "ec3e3e0f3229",
-      "t": "**Sim, para formulários comuns.** Nossas respostas continuaram visíveis em outro leitor, mas não verificamos no Acrobat, e o PdfCraft tem suporte limitado a alguns formulários governamentais mais antigos.\n\nO PdfCraft também pode adicionar uma assinatura ou assinar com um certificado. Outros leitores não confiarão em um certificado criado por você."
+      "h": "661df775f883",
+      "t": "**Sim, para formulários comuns.** Reabra a cópia e confira cada resposta antes de enviá-la. O PdfCraft tem suporte limitado para alguns formulários governamentais antigos.\n\nVocê também pode adicionar uma assinatura ou assinar com um certificado no PdfCraft. Outros leitores não confiarão em um certificado que você mesmo criar."
     },
     "cmp:acrobat:qa[5][2]": {
       "h": "5da7f1d1f2f7",

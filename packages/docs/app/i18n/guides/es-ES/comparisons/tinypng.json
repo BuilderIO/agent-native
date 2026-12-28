@@ -201,12 +201,12 @@
       "t": "El lado derecho está configurado a propósito con ocho colores."
     },
     "alt:tinypng:app:squoosh.slides[1].alt": {
-      "h": "5d4cc3d66cf1",
-      "t": "El faro de Heceta Head abierto en Squoosh. Al bajar de 75 a 11 el control de calidad de MozJPEG, el lado derecho se ve pixelado y el archivo pasa de 374 kB a 48.8 kB. Al volver a subirlo a 75, se restaura la imagen."
+      "h": "def07be9c3bf",
+      "t": "Squoosh en bucle local con la fotografía del faro Heceta Head de Carol M. Highsmith donde bajar el control de Quality MozJPEG de 75 a 11 por pasos recorta el archivo de 374 kB a 48.8 kB con cielo en bloques y bordes rotos, arrastrar el control de comparación revela el lado comprimido, y luego restaurar Quality 75 vuelve al inicio"
     },
     "alt:tinypng:app:squoosh.slides[1].clip.alt": {
-      "h": "5d4cc3d66cf1",
-      "t": "El faro de Heceta Head abierto en Squoosh. Al bajar de 75 a 11 el control de calidad de MozJPEG, el lado derecho se ve pixelado y el archivo pasa de 374 kB a 48.8 kB. Al volver a subirlo a 75, se restaura la imagen."
+      "h": "def07be9c3bf",
+      "t": "Squoosh en bucle local con la fotografía del faro Heceta Head de Carol M. Highsmith donde bajar el control de Quality MozJPEG de 75 a 11 por pasos recorta el archivo de 374 kB a 48.8 kB con cielo en bloques y bordes rotos, arrastrar el control de comparación revela el lado comprimido, y luego restaurar Quality 75 vuelve al inicio"
     },
     "alt:tinypng:app:squoosh.slides[2].alt": {
       "h": "b3ad3d67bcf1",

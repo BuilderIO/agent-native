@@ -253,8 +253,8 @@
       "t": "PdfCraft peut-il lire un scan dans une autre langue que l’anglais ?"
     },
     "alt:acrobat:app:pdfcraft.rev.qa[1].a": {
-      "h": "199711b6947e",
-      "t": "MuPDF a trouvé du texte dans les champs que nous avons vérifiés sur trois formulaires enregistrés. **Nous n’avons pas vérifié chaque caractère ni contrôlé les réponses dans Acrobat.**"
+      "h": "634e78d622af",
+      "t": "**Les lettres accentuées peuvent ressortir en points d'interrogation.** Une personne a signalé des points d'interrogation à la place de lettres accentuées. Sur le bureau, installer Tesseract ajoute davantage de langues."
     },
     "alt:acrobat:app:pdfcraft.rev.qa[1].sources[0]": {
       "h": "b68e1a0aa4e3",
@@ -269,8 +269,8 @@
       "t": "Est-ce qu’un formulaire rempli avec PdfCraft s’ouvrira chez son destinataire ?"
     },
     "alt:acrobat:app:pdfcraft.rev.qa[2].a": {
-      "h": "f4f07fdab872",
-      "t": "Nos réponses enregistrées sont apparues dans MuPDF, un autre lecteur PDF, **mais nous ne les avons pas vérifiées dans Acrobat**."
+      "h": "199711b6947e",
+      "t": "MuPDF a trouvé du texte dans les champs que nous avons vérifiés sur trois formulaires enregistrés. **Nous n’avons pas vérifié chaque caractère ni contrôlé les réponses dans Acrobat.**"
     },
     "alt:acrobat:app:pdfcraft.rev.qa[2].sources[0]": {
       "h": "57003d5f0fb4",
@@ -677,8 +677,8 @@
       "t": "PdfCraft permet-il de modifier le texte d’un PDF ?"
     },
     "cmp:acrobat:qa[1][1]": {
-      "h": "661df775f883",
-      "t": "**Oui, pour les formulaires ordinaires.** Rouvrez votre copie et vérifiez chaque réponse avant de l’envoyer. PdfCraft offre une prise en charge limitée pour certains formulaires gouvernementaux plus anciens.\n\nPdfCraft peut également ajouter une signature ou signer avec un certificat. D’autres lecteurs ne feront pas confiance à un certificat que vous créez vous-même."
+      "h": "ef42745f3170",
+      "t": "**Oui, mais réservez-le aux petites retouches.** Pour une vraie réécriture, repartez du document d’origine à partir duquel le PDF a été créé."
     },
     "cmp:acrobat:qa[1][2]": {
       "h": "dfb1c87e479e",
@@ -725,8 +725,8 @@
       "t": "PdfCraft permet-il de remplir et de signer des formulaires ?"
     },
     "cmp:acrobat:qa[5][1]": {
-      "h": "ec3e3e0f3229",
-      "t": "**Oui, pour les formulaires courants.** Nos réponses ont été conservées dans un autre lecteur, mais nous ne les avons pas vérifiées dans Acrobat, et PdfCraft prend en charge de façon limitée certains anciens formulaires administratifs.\n\nPdfCraft peut aussi ajouter une signature ou signer avec un certificat. Les autres lecteurs ne feront pas confiance à un certificat que vous créez vous-même."
+      "h": "661df775f883",
+      "t": "**Oui, pour les formulaires courants.** Rouvrez votre copie et vérifiez chaque réponse avant de l’envoyer. PdfCraft ne prend que partiellement en charge certains anciens formulaires administratifs.\n\nVous pouvez aussi ajouter une signature ou signer avec un certificat dans PdfCraft. Les autres lecteurs ne feront pas confiance à un certificat que vous créez vous-même."
     },
     "cmp:acrobat:qa[5][2]": {
       "h": "5da7f1d1f2f7",
