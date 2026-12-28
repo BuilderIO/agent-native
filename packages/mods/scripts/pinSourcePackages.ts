@@ -26,7 +26,9 @@ const shipped = check
 for (const file of shipped)
   if (
     /\/(?:previous|reviewed)\/[^/]+\.patch$/.test(file) &&
-    !NodeFS.existsSync(NodePath.join(root, file))
+    !NodeFS.existsSync(NodePath.join(root, file)) &&
+    // Deleting the whole folder retires the mod.
+    NodeFS.existsSync(NodePath.join(root, NodePath.dirname(file), ".."))
   )
     throw new Error(`Restore mods/${file}. People still have it installed.`);
 function requireShippedPatch(folder: string) {
