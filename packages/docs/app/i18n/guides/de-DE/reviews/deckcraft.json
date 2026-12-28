@@ -503,6 +503,10 @@
     "rev:deckcraft:perf": {
       "h": "490015143c5a",
       "t": "**PowerPoint speichert eine Präsentation mit 465 Folien in wenigen Sekunden als PDF, während die Web-Edition von DeckCraft fast vier Minuten braucht.** DeckCraft dupliziert alle Folien in etwa einem Fünftel der Zeit, die PowerPoint benötigt. PowerPoint öffnet die Präsentation etwa eine Sekunde früher."
+    },
+    "rev:deckcraft:story:fonts-in-deckcraft.clip.alt": {
+      "h": "16a9dbd84616",
+      "t": "Der DeckCraft-Webeditor zeigt die Titelfolie Northern Lights auf einer Zeile, bei dem ein Vergrößern des Titels die Überschrift in Folie und Vorschaubild auf zwei Zeilen schiebt und Undo dann die einzeilige Überschrift wiederherstellt"
     }
   }
 }

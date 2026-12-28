@@ -624,6 +624,14 @@ export const squooshResize: StudyClip = {
   alt: "A made-up harbor-photo.png image open in Squoosh. Turning Resize on and changing Width from 640 to 320 updates Height to 240 and drops the output from 3.83 kB to 1.91 kB, then turning Resize off restores the start.",
 };
 
+export const squooshTransparent: StudyClip = {
+  src: "/store-preview/guides/squoosh/squoosh-transparent.mp4?v=cc9598f94f",
+  poster: "/store-preview/guides/squoosh/squoosh-transparent.webp?v=219e9a2470",
+  width: 1280,
+  height: 800,
+  alt: "Squoosh with a transparent hexagon logo where the original sits on the left and MozJPEG flattening the transparent background to black on the right, then switching to lossless WebP restores the transparent background and cuts the file size, then switching back to MozJPEG returns to the start",
+};
+
 export const ghosttySplit: StudyClip = {
   src: "/store-preview/apps/ghostty-clip.mp4?v=1ce8b9fc19",
   poster: "/store-preview/apps/ghostty-clip.webp?v=de564eb0fb",
@@ -854,6 +862,14 @@ export const dbeaverFerries: StudyClip = {
   alt: "A made-up ferry table in DBeaver. A query keeps only the rows with 3 or more in the bikes_left column. A second query brings every ferry back.",
 };
 
+export const dbeaverErDiagram: StudyClip = {
+  src: "/store-preview/guides/dbeaver/dbeaver-er-diagram.mp4?v=19033227ee",
+  poster: "/store-preview/guides/dbeaver/dbeaver-er-diagram.webp?v=b56378d1ea",
+  width: 1280,
+  height: 800,
+  alt: "DBeaver Community with a three-table library database expanded on the left where creating a new diagram opens an ER diagram connecting chapters, books and authors with their columns and foreign-key lines, then closing the tab returns to the starting view",
+};
+
 export const svgeditCampground: StudyClip = {
   src: "/store-preview/guides/illustrator/campground-selection-svgedit-clip.mp4?v=5a2956816e",
   poster:
@@ -870,6 +886,15 @@ export const svgeditUngroupCurves: StudyClip = {
   width: 1280,
   height: 800,
   alt: "A made-up Trail Camp campfire badge in SVG-Edit 7.5.0. Right-clicking ungroups the shapes, dragging the outer flame’s top curve node reshapes the flame, and dragging it back and regrouping restores the start.",
+};
+
+export const svgeditRecolorIcon: StudyClip = {
+  src: "/store-preview/guides/illustrator/svgedit-recolor-icon.mp4?v=2237b2bdec",
+  poster:
+    "/store-preview/guides/illustrator/svgedit-recolor-icon.webp?v=4a64b48bbd",
+  width: 1280,
+  height: 800,
+  alt: "SVG-Edit house illustration where selecting the blue house body and picking an orange swatch recolors only the walls while leaving the roof, windows, door and sun unchanged, then undoing restores the blue walls",
 };
 
 export const opencodeMention: StudyClip = {
@@ -972,6 +997,15 @@ export const kdenliveCaptions: StudyClip = {
   width: 1280,
   height: 800,
   alt: "Kdenlive timeline with timed captions on an invented ferry clip.",
+};
+
+export const kdenliveTimelineEdit: StudyClip = {
+  src: "/store-preview/guides/kdenlive/kdenlive-timeline-edit.mp4?v=b56d4e1f49",
+  poster:
+    "/store-preview/guides/kdenlive/kdenlive-timeline-edit.webp?v=bc963c35d2",
+  width: 1280,
+  height: 800,
+  alt: "Kdenlive with three demo clips lined up on video track V1 where deleting the middle clip leaves an open gap on the timeline, then pressing Undo restores the clip and returns to the start of the timeline",
 };
 
 export const freecadExploded: StudyClip = {
@@ -1198,6 +1232,15 @@ export const photocraftBrushClip: StudyClip = {
   alt: "Filling a leaf shape on an invented ink study in PhotoCraft.",
 };
 
+export const photocraftBrushStrokes: StudyClip = {
+  src: "/store-preview/guides/photocraft/photocraft-paint-strokes.mp4?v=be6362b734",
+  poster:
+    "/store-preview/guides/photocraft/photocraft-paint-strokes.webp?v=13155d56d1",
+  width: 1280,
+  height: 800,
+  alt: "PhotoCraft web editor on a blank white canvas with the Brush tool selected where dragging across the canvas paints a smooth black S-curve and updates the histogram, then undoing clears the canvas back to blank",
+};
+
 export const deckcraftEditClip: StudyClip = {
   src: "/store-preview/guides/powerpoint/edit-deckcraft-clip.mp4?v=7e68c3f041",
   poster:
@@ -1214,6 +1257,14 @@ export const deckcraftTransitions: StudyClip = {
   width: 1280,
   height: 800,
   alt: "Applying the Fade transition in an invented Harbor Trip deck in DeckCraft.",
+};
+
+export const deckcraftFonts: StudyClip = {
+  src: "/store-preview/guides/powerpoint/deckcraft-fonts.mp4?v=47a9e01114",
+  poster: "/store-preview/guides/powerpoint/deckcraft-fonts.webp?v=8435485d7b",
+  width: 1280,
+  height: 800,
+  alt: "DeckCraft web editor showing the Northern Lights title slide on one line where enlarging the title pushes the heading onto two lines in both the slide and thumbnail, then undoing restores the single-line heading",
 };
 
 export const effectcraftGraph: StudyClip = {

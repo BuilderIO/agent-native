@@ -419,6 +419,10 @@
     "rev:svgedit:story:ungroup-and-curves.clip.alt": {
       "h": "ebbd67f1101c",
       "t": "Ein fiktives Trail-Camp-Lagerfeuerabzeichen in SVG-Edit 7.5.0. Ein Rechtsklick hebt die Gruppierung der Formen auf, das Ziehen des oberen Kurvenknotens der äußeren Flamme verformt die Flamme, und das Zurückziehen samt erneutem Gruppieren stellt den Ausgangszustand wieder her."
+    },
+    "rev:svgedit:story:recolor-icon.clip.alt": {
+      "h": "fd575dc23714",
+      "t": "Die SVG-Edit-Hausillustration, bei der die Auswahl des blauen Hauskörpers und die Wahl eines Orangetons nur die Wände umfärbt, während Dach, Fenster, Tür und Sonne unverändert bleiben, und Undo dann die blauen Wände wiederherstellt"
     }
   }
 }

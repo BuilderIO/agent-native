@@ -923,6 +923,10 @@
     "hl:dbeaver[4].source": {
       "h": "e8a31ec03d5c",
       "t": "Hacker News, 2021"
+    },
+    "rev:dbeaver:st:database-diagram.clip.alt": {
+      "h": "cdb50637fefe",
+      "t": "बाएँ ओर विस्तारित तीन-तालिका लाइब्रेरी डेटाबेस के साथ DBeaver Community जहाँ नया आरेख बनाने से ER आरेख खुलता है जो chapters, books और authors को उनके कॉलम और फ़ॉरेन-की लाइनों से जोड़ता है, फिर टैब बंद करने से शुरुआती दृश्य वापस आता है"
     }
   }
 }

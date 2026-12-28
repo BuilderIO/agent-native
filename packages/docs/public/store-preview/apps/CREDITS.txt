@@ -3458,3 +3458,27 @@ guides/solidcraft-review/solidcraft-inspect-a-section.webp
 guides/stackedit/stackedit-mermaid-preview.mp4
 guides/stackedit/stackedit-mermaid-preview.webp
   StackEdit web editor, signed out, with a fictional Seedling care note; the Mermaid block renders live in the preview. Captured frame by frame and sped up.
+
+guides/dbeaver/dbeaver-er-diagram.mp4
+guides/dbeaver/dbeaver-er-diagram.webp
+  DBeaver Community 26.3.1 on Linux with a fictional three-table library SQLite database; the ER diagram links chapters, books and authors.
+
+guides/kdenlive/kdenlive-timeline-edit.mp4
+guides/kdenlive/kdenlive-timeline-edit.webp
+  Kdenlive 26.12.0 on Linux with three fictional color demo clips on V1; deleting the middle clip leaves a gap and Undo restores it.
+
+guides/photocraft/photocraft-paint-strokes.mp4
+guides/photocraft/photocraft-paint-strokes.webp
+  PhotoCraft web editor on loopback with a blank white document; one smooth black brush stroke is drawn and undone. Captured frame by frame and sped up.
+
+guides/powerpoint/deckcraft-fonts.mp4
+guides/powerpoint/deckcraft-fonts.webp
+  DeckCraft web 0.21.0 built-in Northern Lights deck; enlarging the title wraps it onto two lines and Undo restores one line. Captured frame by frame and sped up.
+
+guides/squoosh/squoosh-transparent.mp4
+guides/squoosh/squoosh-transparent.webp
+  Squoosh web app with a synthetic transparent hexagon logo; MozJPEG flattens the transparency to black while lossless WebP keeps it. Captured frame by frame and sped up.
+
+guides/illustrator/svgedit-recolor-icon.mp4
+guides/illustrator/svgedit-recolor-icon.webp
+  SVG-Edit 7.5.0 on loopback with a synthetic house icon; picking orange recolors only the selected walls. Captured frame by frame and sped up.

@@ -923,6 +923,10 @@
     "hl:dbeaver[4].source": {
       "h": "e8a31ec03d5c",
       "t": "Hacker News, 2021"
+    },
+    "rev:dbeaver:st:database-diagram.clip.alt": {
+      "h": "cdb50637fefe",
+      "t": "DBeaver Community mit einer links ausgeklappten Drei-Tabellen-Bibliotheksdatenbank, bei dem das Erstellen eines neuen Diagramms ein ER-Diagramm öffnet, das chapters, books und authors mit ihren Spalten und Fremdschlüssellinien verbindet, und das Schließen des Tabs dann zur Ausgangsansicht zurückkehrt"
     }
   }
 }

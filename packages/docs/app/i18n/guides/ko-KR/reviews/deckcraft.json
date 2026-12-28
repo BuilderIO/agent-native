@@ -503,6 +503,10 @@
     "rev:deckcraft:perf": {
       "h": "490015143c5a",
       "t": "**PowerPoint는 슬라이드 465개짜리 프레젠테이션을 몇 초 만에 PDF로 저장하지만, DeckCraft 웹 에디션은 거의 4분이 걸립니다.** DeckCraft는 PowerPoint가 쓰는 시간의 약 5분의 1 만에 모든 슬라이드를 복제합니다. 프레젠테이션을 여는 것은 PowerPoint가 약 1초 빠릅니다."
+    },
+    "rev:deckcraft:story:fonts-in-deckcraft.clip.alt": {
+      "h": "16a9dbd84616",
+      "t": "Northern Lights 제목 슬라이드가 한 줄에 표시되는 DeckCraft 웹 편집기에서 제목을 키우면 슬라이드와 축소판 모두에서 제목이 두 줄로 밀려나고, 실행 취소하면 한 줄 제목으로 복원됩니다"
     }
   }
 }

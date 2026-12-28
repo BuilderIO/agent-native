@@ -743,6 +743,10 @@
     "rev:photocraft:story:brush-strokes.b[1].t[0]": {
       "h": "2f360b4f0e3c",
       "t": "Dans l’édition web que vous obtenez ici, un trait rapide à la souris paraissait lisse. Modifier les réglages du pinceau ne modifiait pas le trait, nous n’avons donc pas pu comparer les pinceaux durs et doux à cet endroit."
+    },
+    "rev:photocraft:story:brush-strokes.clip.alt": {
+      "h": "be818efaafa0",
+      "t": "L’éditeur web PhotoCraft sur un canevas blanc vierge avec l’outil Pinceau sélectionné où glisser sur le canevas peint une courbe en S noire lisse et met à jour l’histogramme, puis annuler vide le canevas jusqu’au blanc"
     }
   }
 }

@@ -419,6 +419,10 @@
     "rev:svgedit:story:ungroup-and-curves.clip.alt": {
       "h": "ebbd67f1101c",
       "t": "Una insignia ficticia de fogata de Trail Camp en SVG-Edit 7.5.0. Al hacer clic derecho se desagrupan las formas, al arrastrar el nodo de curva superior de la llama exterior cambia su forma, y al devolverlo a su sitio y volver a agrupar se restaura el estado inicial."
+    },
+    "rev:svgedit:story:recolor-icon.clip.alt": {
+      "h": "fd575dc23714",
+      "t": "La ilustración de casa en SVG-Edit donde seleccionar el cuerpo azul de la casa y elegir un tono naranja recolorea solo las paredes dejando el tejado, las ventanas, la puerta y el sol sin cambios, y luego deshacer restaura las paredes azules"
     }
   }
 }

@@ -743,6 +743,10 @@
     "rev:photocraft:story:brush-strokes.b[1].t[0]": {
       "h": "2f360b4f0e3c",
       "t": "你在这里得到的网页版里，快速鼠标描线很顺滑。改画笔设置并不会改变线条，所以我们在那里没法对比硬边和柔边画笔。"
+    },
+    "rev:photocraft:story:brush-strokes.clip.alt": {
+      "h": "be818efaafa0",
+      "t": "PhotoCraft 网页版编辑器在空白的白色画布上选中了画笔工具，拖过画布会画出一条平滑的黑色 S 形曲线并更新直方图，然后撤销把画布清空回空白"
     }
   }
 }

@@ -3,7 +3,12 @@ import {
   squooshLimit,
   workflowImage,
 } from "../../workflow-clips";
-import { clipSlide, squooshQuality, squooshResize } from "../clips";
+import {
+  clipSlide,
+  squooshQuality,
+  squooshResize,
+  squooshTransparent,
+} from "../clips";
 import { compressionPerformance } from "../tinypng-compression";
 import type { AppGuide } from "../types";
 import { creditParts, works, libraryOfCongress } from "../works";
@@ -219,6 +224,7 @@ export const squoosh: AppGuide = {
           ],
         },
       ],
+      clip: squooshTransparent,
       credit: [
         "Native pictures: stock Squoosh on Linux, December 27, 2026, with our made-up transparent logo. We decoded the exported OxiPNG and WebP files and found the same transparency at every pixel as the original. Bottom picture shown with our ",
         {

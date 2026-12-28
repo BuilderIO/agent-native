@@ -503,6 +503,10 @@
     "rev:deckcraft:perf": {
       "h": "490015143c5a",
       "t": "**PowerPoint は 465 枚のスライドを数秒で PDF に保存しますが、DeckCraft のウェブ版では 4 分近くかかります。** DeckCraft は、PowerPoint の約 5 分の 1 の時間で全スライドを複製します。プレゼンテーションを開くのは PowerPoint のほうが約 1 秒早くなります。"
+    },
+    "rev:deckcraft:story:fonts-in-deckcraft.clip.alt": {
+      "h": "16a9dbd84616",
+      "t": "Northern Lights のタイトルスライドが1行で表示される DeckCraft ウェブエディターで、タイトルを拡大すると見出しがスライドとサムネイルの両方で2行になり、元に戻すと1行の見出しに戻ります"
     }
   }
 }

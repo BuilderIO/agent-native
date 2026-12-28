@@ -591,6 +591,10 @@
     "rev:squoosh:story:formats-and-limits.credit[2]": {
       "h": "5ff11ab00565",
       "t": "CC0 1.0"
+    },
+    "rev:squoosh:story:transparent.clip.alt": {
+      "h": "10e8e149bb84",
+      "t": "透明な六角形ロゴのある Squoosh で、左に元の画像、右に透明な背景を黒に潰す MozJPEG が表示され、ロスレス WebP に切り替えると透明な背景が復元されファイルサイズが抑えられ、MozJPEG に戻すと開始状態に戻ります"
     }
   }
 }

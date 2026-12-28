@@ -2009,6 +2009,9 @@ it("pins every generated separate-tests note across comparisons and reviews and 
       "You can compare the December 27 grades for VS Code, Cursor and Zed directly. VS Code (OSS) keeps its December 24 grade, which covers different files and jobs.",
     "ableton-live":
       "Ableton Live’s and openDAW’s speed grades compare them on a Mac with 16 audio tracks. Helio’s grade compares it with openDAW on MIDI jobs on Linux.",
+    // oracle-change: Conductor and T3 Code have their own test, and Emdash keeps the one with T3 Code.
+    conductor:
+      "Speed grades here come from two separate tests, so they can’t all be compared with each other. T3 Code appears in both tests; its grade comes from the one with Conductor.",
     dropbox:
       "Speed grades here come from two separate tests, so they can’t all be compared with each other. Nextcloud was tested on Linux, Syncthing, Dropbox and Google Drive on a Mac. Syncthing ran in both, and its grade comes from the Mac.",
 

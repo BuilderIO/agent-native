@@ -1251,19 +1251,23 @@ it("grades PowerPoint and Google Slides in separate tests", () => {
   );
 });
 
-it("grades local terminal jobs in the guide and T3 Code review", () => {
+// oracle-change: Conductor and T3 Code now take their grades from the test of the two, and Emdash keeps its terminal test.
+it("grades Conductor and T3 Code from their own test in the guide and T3 Code review", () => {
   const guide = alternatives.find((page) => page.slug === "conductor");
   const review = reviews.find((r) => r.name === "T3 Code");
   assert(guide && review);
   const { rows, originalScores } = guideScores(guide);
-  expect(originalScores.performance).toBeNull();
-  expect(rows.find((row) => row.app === "T3 Code")?.performance).toBe(100);
+  expect(originalScores.performance).toBeCloseTo(51.15, 2);
+  expect(rows.find((row) => row.app === "T3 Code")?.performance).toBeCloseTo(
+    82.71,
+    2,
+  );
   // oracle-change: Allow 100 ms for each repeated action in the measured total.
   expect(rows.find((row) => row.app === "Emdash")?.performance).toBeCloseTo(
     70.93,
     2,
   );
-  expect(reviewReport(review).score.performance).toBe(100);
+  expect(reviewReport(review).score.performance).toBeCloseTo(82.71, 2);
 });
 
 // oracle-change: Zed completed the December 27 jobs, including the new duplicate removal test.

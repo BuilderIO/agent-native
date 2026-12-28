@@ -1,4 +1,9 @@
-import { clipSlide, kdenliveCaptions, kdenlivePlay } from "../clips";
+import {
+  clipSlide,
+  kdenliveCaptions,
+  kdenlivePlay,
+  kdenliveTimelineEdit,
+} from "../clips";
 import type { AppGuide } from "../types";
 import { creditParts, works } from "../works";
 
@@ -277,6 +282,7 @@ export const kdenlive: AppGuide = {
           ],
         },
       ],
+      clip: kdenliveTimelineEdit,
     },
     {
       kind: "story",

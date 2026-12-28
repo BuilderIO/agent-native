@@ -68,14 +68,74 @@ export const terminalTrial = {
     Emdash:
       "We compared T3 Code and Emdash on one M4 Mac using local terminal commands and a project restart. Conductor was outside this test.",
   },
+  graded: true,
   apart: false,
 } satisfies Trial;
 
-export const terminalPerformance = {
-  summary,
-  scope: terminalTrial.scope,
-  method: terminalTrial.method,
-  limits:
-    "We tested local terminal work against Emdash. Conductor wasn’t in the test and we didn’t time AI responses.",
-  evidence: "How we timed the terminals and every run",
+const conductorSummary =
+  "Conductor reopened and cloned a project sooner. T3 Code showed a very large file in its terminal much sooner.";
+export const conductorTrial = {
+  summary: conductorSummary,
+  fullGroup: true,
+  platform: "mac",
+  scope: "Five rounds per job · Mac · December 27, 2026",
+  method:
+    "We used T3 Code Beta 0.1.17 and Conductor 0.107.2 on one M4 Mac with 16 GB of memory and macOS 27.0.1, and took turns going first. We recorded the screen at 60 frames a second and timed each job from one key press or click to the last change in the app window. For the file, we typed a command that shows a 22 MB, 1,000,000-line file and timed from pressing Return until the last line and a new prompt appeared. For reopening, we quit both apps and timed from clicking the Dock icon until the newest project’s empty chat was drawn. For cloning, we copied a 21,501-file project from a Git server on the same Mac and timed until the new project’s empty chat was drawn. Each round added one more project to each app. In T3 Code, reopening and cloning ended when the branch name appeared. T3 Code’s terminal is a wide panel at the bottom and Conductor’s is a narrower one at the side. Adding a project folder and opening the list of changes took less than a second in both apps, so neither counts.",
+  source:
+    "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/conductor-t3-code/README.md",
+  images: [],
+  runs: [
+    {
+      app: "Conductor",
+      tasks: [
+        {
+          task: "Show a 22 MB file in the terminal",
+          ms: [4146, 4132, 4115, 4148, 4205],
+          rounds: [1, 2, 3, 4, 5],
+        },
+        {
+          task: "Reopen the app",
+          ms: [912, 919, 916, 949, 918],
+          rounds: [1, 2, 3, 4, 5],
+        },
+        {
+          task: "Clone a 21,501-file project",
+          ms: [1490, 1427, 1416, 1397, 1405],
+          rounds: [1, 2, 3, 4, 5],
+        },
+      ],
+    },
+    {
+      app: "T3 Code",
+      tasks: [
+        {
+          task: "Show a 22 MB file in the terminal",
+          ms: [461, 467, 455, 434, 445],
+          rounds: [1, 2, 3, 4, 5],
+        },
+        {
+          task: "Reopen the app",
+          ms: [1331, 1815, 1654, 1828, 1585],
+          rounds: [1, 2, 3, 4, 5],
+        },
+        {
+          task: "Clone a 21,501-file project",
+          ms: [1814, 1649, 1805, 1619, 1649],
+          rounds: [1, 2, 3, 4, 5],
+        },
+      ],
+    },
+  ],
+  gradeNotes: {
+    Emdash:
+      "We compared T3 Code and Emdash on one M4 Mac using local terminal commands and a project restart. Conductor was outside this test.",
+  },
+} satisfies Trial;
+
+export const conductorPerformance = {
+  summary: conductorSummary,
+  scope: conductorTrial.scope,
+  method: conductorTrial.method,
+  limits: "We timed work on the Mac only, not AI responses.",
+  evidence: "How we timed the two apps and every run",
 };

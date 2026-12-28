@@ -923,6 +923,10 @@
     "hl:dbeaver[4].source": {
       "h": "e8a31ec03d5c",
       "t": "Hacker News, 2021"
+    },
+    "rev:dbeaver:st:database-diagram.clip.alt": {
+      "h": "cdb50637fefe",
+      "t": "왼쪽에 펼쳐진 세 테이블 라이브러리 데이터베이스가 있는 DBeaver Community에서 새 다이어그램을 만들면 chapters, books, authors를 열과 외래 키 선으로 연결하는 ER 다이어그램이 열리고, 탭을 닫으면 시작 화면으로 돌아갑니다"
     }
   }
 }

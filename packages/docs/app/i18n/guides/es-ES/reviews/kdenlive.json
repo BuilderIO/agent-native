@@ -635,6 +635,10 @@
     "rev:kdenlive:method[20][0]": {
       "h": "385c0fcd048d",
       "t": "Los informes de fallos proceden de publicaciones y reseñas públicas. No los hemos reproducido."
+    },
+    "rev:kdenlive:story:can-you-trust-kdenlive-with-an-important-project.clip.alt": {
+      "h": "aa3f26cf1702",
+      "t": "Kdenlive con tres clips de demostración alineados en la pista de vídeo V1 donde borrar el clip central deja un hueco abierto en la línea de tiempo, y luego pulsar Undo restaura el clip y vuelve al principio de la línea de tiempo"
     }
   }
 }

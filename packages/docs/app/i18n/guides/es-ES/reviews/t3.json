@@ -93,8 +93,8 @@
       "t": "Conductor obtiene la mitad de los puntos por las tareas en la nube, que requieren como mínimo un plan Pro."
     },
     "rev:t3:method[1][0]": {
-      "h": "edddb471fac2",
-      "t": "En diciembre de 2026 comparamos T3 Code 0.1.17 (Beta) con Conductor 0.107.2. Lo que contamos sobre ambas aplicaciones se basa en la documentación de sus creadores y en las opiniones de quienes las usan.\n\nPara esta reseña, solo abrimos T3 Code para mostrar su cuadro de mensaje. En nuestra página sobre el método puedes consultar una prueba independiente con un script para comprobar cómo se recupera de una edición fallida. Esa prueba no se incluye aquí.\n\nNo usamos una cuenta de Conductor."
+      "h": "a390f38003ce",
+      "t": "En diciembre de 2026 comparamos T3 Code 0.1.17 (Beta) con Conductor 0.107.2. Lo que contamos sobre ambas aplicaciones se basa en la documentación de sus creadores y en las opiniones de quienes las usan.\n\nPara esta reseña, hicimos una captura del cuadro de mensaje de T3 Code y cronometramos la app frente a Conductor. En nuestra página sobre el método puedes consultar una prueba independiente con un script para comprobar cómo se recupera de una edición fallida. Esa prueba no se incluye aquí.\n\nUsamos una cuenta gratuita de Conductor solo para la prueba de velocidad."
     },
     "rev:t3:method[2][0]": {
       "h": "96369fcfc48f",
@@ -440,14 +440,6 @@
       "h": "51e3a01219f2",
       "t": "No probado"
     },
-    "gr:reviews/t3:Conductor:Performance.s": {
-      "h": "f87c0c9377d3",
-      "t": "No pudimos medir el tiempo de Conductor 0.107.2 porque la primera pantalla solo nos permitía continuar registrándonos, así que no pudimos abrir un proyecto sin una cuenta."
-    },
-    "gr:reviews/t3:Conductor:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "No probado"
-    },
     "rev:t3:note:several-agents": {
       "h": "cd5186cb4278",
       "t": "Conductor incluye los agentes. T3 Code puede instalar Claude Code y Codex por usted. OpenCode debe añadirlo usted mismo."
@@ -525,28 +517,44 @@
       "t": "Bluesky, 2026"
     },
     "rev:t3:perf": {
-      "h": "a616ff16229d",
-      "t": "T3 Code imprimió cuatro millones de líneas en 1.20 segundos y Emdash tardó 2.29 segundos. T3 Code también reabrió el proyecto antes."
+      "h": "e8df90b67aa8",
+      "t": "Conductor volvió a abrirse y clonó un proyecto antes. T3 Code mostró mucho antes un archivo muy grande en su terminal."
     },
     "rev:t3:perfText.summary": {
-      "h": "a616ff16229d",
-      "t": "T3 Code imprimió cuatro millones de líneas en 1.20 segundos y Emdash tardó 2.29 segundos. T3 Code también reabrió el proyecto antes."
+      "h": "e8df90b67aa8",
+      "t": "Conductor volvió a abrirse y clonó un proyecto antes. T3 Code mostró mucho antes un archivo muy grande en su terminal."
     },
     "rev:t3:perfText.scope": {
       "h": "d2a466439f03",
       "t": "Cinco rondas por tarea · Mac · 27 de diciembre de 2026"
     },
     "rev:t3:perfText.method": {
-      "h": "f71dbc963d25",
-      "t": "Usamos T3 Code Beta 0.1.17 y Emdash 1.2.24 con un proyecto Git local de muestra en un Mac M4 con 16 GB de memoria y macOS 26.6.2. Dejamos la red activada, pero no hicimos llamadas a modelos ni pushes. Sumamos 12 ciclos desde el clic para abrir un terminal hasta que el nuevo indicador de comandos tenía el foco y desde el cierre hasta que el indicador de comandos original recuperaba el foco, incluida la confirmación de T3 Code. Cronometramos la impresión de un archivo de 88 MB desde que se pulsaba Enter hasta la última línea y un indicador de comandos nuevo. Después de cerrar la aplicación, cronometramos cada inicio hasta que aparecía el nombre del proyecto y el control del terminal se podía usar. Emdash restaura el terminal automáticamente. En T3 Code haces clic para abrirlo. Comprobamos el indicador de comandos después de cronometrar. T3 Code fue primero en las rondas impares. Añadimos la cuarta y la quinta ronda porque un terminal tardó 1.05 segundos en abrirse en la segunda ronda, lo que llevó el total de esa ronda a 2.15 segundos. Conservamos las cinco rondas, incluida la variación del 91.7% en esa tarea."
+      "h": "8eedb6aff191",
+      "t": "Usamos T3 Code Beta 0.1.17 y Conductor 0.107.2 en un Mac con M4, 16 GB de memoria y macOS 27.0.1, y se turnaron para empezar. Grabamos la pantalla a 60 fotogramas por segundo y cronometramos cada tarea desde una pulsación o un clic hasta el último cambio en la ventana de la app. Para el archivo, escribimos un comando que muestra un archivo de 22 MB y 1.000.000 de líneas, y cronometramos desde que pulsamos Retorno hasta que aparecieron la última línea y un nuevo indicador. Para reabrir, cerramos las dos apps y cronometramos desde el clic en el icono del Dock hasta que se dibujó el chat vacío del proyecto más reciente. Para clonar, copiamos un proyecto de 21.501 archivos desde un servidor Git en el mismo Mac y cronometramos hasta que se dibujó el chat vacío del proyecto nuevo. Cada ronda añadió un proyecto más a cada app. En T3 Code, reabrir y clonar terminaron cuando apareció el nombre de la rama. El terminal de T3 Code es un panel ancho en la parte inferior y el de Conductor es más estrecho, en un lateral. Añadir una carpeta de proyecto y abrir la lista de cambios llevó menos de un segundo en las dos apps, así que ninguna de las dos cuenta."
     },
     "rev:t3:perfText.limits": {
-      "h": "25154db89870",
-      "t": "Probamos el trabajo local en el terminal frente a Emdash. Conductor no estaba en la prueba y no cronometramos las respuestas de la IA."
+      "h": "81d674f95f3a",
+      "t": "Solo cronometramos trabajo en el Mac, no respuestas de la IA."
     },
     "rev:t3:perfText.evidence": {
-      "h": "b766b5aaa688",
-      "t": "Cómo cronometramos los terminales y cada ejecución"
+      "h": "79dae7b411bf",
+      "t": "Cómo cronometramos las dos apps y cada ejecución"
+    },
+    "orig:conductor:perf.summary": {
+      "h": "e8df90b67aa8",
+      "t": "Conductor volvió a abrirse y clonó un proyecto antes. T3 Code mostró mucho antes un archivo muy grande en su terminal."
+    },
+    "orig:conductor:perf.method": {
+      "h": "8eedb6aff191",
+      "t": "Usamos T3 Code Beta 0.1.17 y Conductor 0.107.2 en un Mac con M4, 16 GB de memoria y macOS 27.0.1, y se turnaron para empezar. Grabamos la pantalla a 60 fotogramas por segundo y cronometramos cada tarea desde una pulsación o un clic hasta el último cambio en la ventana de la app. Para el archivo, escribimos un comando que muestra un archivo de 22 MB y 1.000.000 de líneas, y cronometramos desde que pulsamos Retorno hasta que aparecieron la última línea y un nuevo indicador. Para reabrir, cerramos las dos apps y cronometramos desde el clic en el icono del Dock hasta que se dibujó el chat vacío del proyecto más reciente. Para clonar, copiamos un proyecto de 21.501 archivos desde un servidor Git en el mismo Mac y cronometramos hasta que se dibujó el chat vacío del proyecto nuevo. Cada ronda añadió un proyecto más a cada app. En T3 Code, reabrir y clonar terminaron cuando apareció el nombre de la rama. El terminal de T3 Code es un panel ancho en la parte inferior y el de Conductor es más estrecho, en un lateral. Añadir una carpeta de proyecto y abrir la lista de cambios llevó menos de un segundo en las dos apps, así que ninguna de las dos cuenta."
+    },
+    "orig:conductor:perf.limits": {
+      "h": "81d674f95f3a",
+      "t": "Solo cronometramos trabajo en el Mac, no respuestas de la IA."
+    },
+    "orig:conductor:perf.evidence": {
+      "h": "79dae7b411bf",
+      "t": "Cómo cronometramos las dos apps y cada ejecución"
     }
   }
 }

@@ -419,6 +419,10 @@
     "rev:svgedit:story:ungroup-and-curves.clip.alt": {
       "h": "ebbd67f1101c",
       "t": "Um distintivo fictício de fogueira do Trail Camp no SVG-Edit 7.5.0. Clicar com o botão direito desagrupa as formas, arrastar o nó de curva superior da chama externa remodela a chama e arrastá-lo de volta e reagrupar restaura o estado inicial."
+    },
+    "rev:svgedit:story:recolor-icon.clip.alt": {
+      "h": "fd575dc23714",
+      "t": "A ilustração de casa no SVG-Edit onde selecionar o corpo azul da casa e escolher um tom laranja recolore apenas as paredes deixando o telhado, as janelas, a porta e o sol inalterados, e desfazer restaura as paredes azuis"
     }
   }
 }

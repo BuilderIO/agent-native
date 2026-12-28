@@ -1,11 +1,11 @@
-import { terminalPerformance } from "../conductor-performance";
+import { conductorPerformance } from "../conductor-performance";
 import type { AppGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const t3: AppGuide = {
   id: "t3",
-  performance: terminalPerformance.summary,
-  performanceText: terminalPerformance,
+  performance: conductorPerformance.summary,
+  performanceText: conductorPerformance,
   name: "T3 Code",
   path: "/apps/reviews/t3/",
   title: "T3 Code review 2027: Can it replace Conductor?",
@@ -323,7 +323,7 @@ export const t3: AppGuide = {
       "Conductor gets half credit for cloud jobs, which require at least a Pro plan.",
     ],
     [
-      "We compared T3 Code 0.1.17 (Beta) with Conductor 0.107.2 in December 2026. What we say about both apps comes from their makers’ documentation and from people who use them.\n\nFor this review we opened T3 Code only for the picture of its message box. A separate scripted test of how it recovers from a failed edit is on our method page and doesn’t count here.\n\nWe didn’t use a Conductor account.",
+      "We compared T3 Code 0.1.17 (Beta) with Conductor 0.107.2 in December 2026. What we say about both apps comes from their makers’ documentation and from people who use them.\n\nFor this review we took a picture of T3 Code’s message box and timed it against Conductor. A separate scripted test of how it recovers from a failed edit is on our method page and doesn’t count here.\n\nWe used a free Conductor account only for the speed test.",
     ],
     [
       "We compared the apps that manage the work. We didn’t grade the code written by the agents you connect.",
