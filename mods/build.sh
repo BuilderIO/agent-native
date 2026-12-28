@@ -275,6 +275,11 @@ else
     printf '%s\n' 0.19.0 > "$dist/VERSION"
   elif [[ "$app" == notecraft ]]; then
     grep -Fq 'id="notecraft_canvas"' "$dist/index.html"
+    # The same Trunk recipe serves Desktop's local editions. Keep OCR offline.
+    for file in text-detection.onnx text-recognition.onnx LICENSE-CC-BY-SA-4.0.txt; do
+      test -s "$dist/models/ocr/$file"
+      cmp "assets/models/ocr/$file" "$dist/models/ocr/$file"
+    done
     for asset in "$dist"/*.js "$dist"/*.wasm; do
       test -s "$asset"
       grep -Fq "${asset##*/}" "$dist/index.html"

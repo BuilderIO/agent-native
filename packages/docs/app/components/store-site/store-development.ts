@@ -85,18 +85,23 @@ export function releaseScore(record: Releases) {
     : (100 * record.released) / record.counted;
 }
 
-const monthLabel = (month: string, style: "long" | "short" = "long") =>
-  formatDevelopmentMonth(month, "en-US", style);
+// Every chart repeats the same months from the release snapshot.
+const monthLabels = new Map<string, string>();
 
 export function formatDevelopmentMonth(
   month: string,
   locale: string,
   style: "long" | "short" = "long",
 ) {
-  return new Date(month + "-01T00:00:00Z").toLocaleDateString(locale, {
+  const key = `${locale}:${style}:${month}`;
+  const cached = monthLabels.get(key);
+  if (cached !== undefined) return cached;
+  const label = new Date(month + "-01T00:00:00Z").toLocaleDateString(locale, {
     month: style,
     timeZone: "UTC",
   });
+  monthLabels.set(key, label);
+  return label;
 }
 
 export function formatDevelopmentDate(
@@ -156,7 +161,9 @@ function activity(name: string) {
   if (start < 0) return;
   return {
     start,
-    labels: months.slice(start).map((month) => monthLabel(month, "short")),
+    labels: months
+      .slice(start)
+      .map((month) => formatDevelopmentMonth(month, "en-US", "short")),
     period: periodFrom(months[start] ?? ""),
     commits: stats.commits.slice(start),
     archived: stats.archived,
