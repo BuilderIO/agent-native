@@ -4,10 +4,11 @@ import { cleanup, fireEvent, render } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 import { afterEach, assert, expect, it } from "vitest";
 
-import { docsI18nCatalog, type DocsLocale } from "../../i18n";
+import { docsI18nCatalog } from "../../i18n";
 import { localizedReviewCopy } from "../../lib/localized-review-copy.server";
 import { loadLocalizedReview } from "../../lib/localized-review.server";
 import { reviewReport } from "../../lib/store-review.server";
+import type { DocsLocale } from "../docs-locale";
 import { reviewFor, reviewOriginal, reviews, reviewSections } from "./guides";
 import { reviewMedia } from "./guides/study-pictures";
 import type { AppGuide } from "./guides/types";
@@ -183,13 +184,7 @@ const assetPath = (src: string | null | undefined) =>
 it("does not repeat PostHog #funnels clip in the German header and keeps localized inline story", async () => {
   const loaded = await loadLocalizedReview("de-de", "posthog");
   assert(loaded);
-  const { container } = render(
-    <AgentNativeI18nProvider catalog={docsI18nCatalog} initialLocale="de-DE">
-      <MemoryRouter>
-        <StoreReview {...loaded} />
-      </MemoryRouter>
-    </AgentNativeI18nProvider>,
-  );
+  const container = show(loaded.review, "de-DE");
   const header = find(container, "header");
   const funnels = find(container, "#funnels");
   const pictures = reviewMedia(loaded.review);
@@ -208,13 +203,7 @@ it("does not repeat PostHog #funnels clip in the German header and keeps localiz
 it("does not repeat Mail #keyboard-triage clip in the header and keeps localized inline story", async () => {
   const loaded = await loadLocalizedReview("de-de", "mail");
   assert(loaded);
-  const { container } = render(
-    <AgentNativeI18nProvider catalog={docsI18nCatalog} initialLocale="de-DE">
-      <MemoryRouter>
-        <StoreReview {...loaded} />
-      </MemoryRouter>
-    </AgentNativeI18nProvider>,
-  );
+  const container = show(loaded.review, "de-DE");
   const header = find(container, "header");
   const triage = find(container, "#keyboard-triage");
   const pictures = reviewMedia(loaded.review);
@@ -230,54 +219,48 @@ it("does not repeat Mail #keyboard-triage clip in the header and keeps localized
   expect(triageImg.getAttribute("alt")).not.toBe(appClip(loaded.review)?.alt);
 });
 
-it("uses localized Hindi alt for Concat header clip, keeps single placement, and deduplicates if moved inline", async () => {
+it("shows the Hindi Concat clip once in its story and localizes a gallery-only opening", async () => {
   const loaded = await loadLocalizedReview("hi-in", "concat");
   assert(loaded);
-  const slideClip = loaded.review.slides[5]?.clip;
+  const story = loaded.review.stories?.find((s) => s.id === "join-clips");
+  assert(story?.kind === "story");
+  const slideClip = story.clip;
   assert(slideClip);
   const englishClip = appClip(loaded.review);
   assert(englishClip);
   expect(slideClip.alt).not.toBe(englishClip.alt);
 
-  const pictures = reviewMedia(loaded.review);
+  const galleryOnly: AppGuide = {
+    ...loaded.review,
+    stories: loaded.review.stories?.filter((s) => s !== story),
+    slides: [
+      ...loaded.review.slides,
+      {
+        src: slideClip.poster,
+        alt: slideClip.alt,
+        clip: slideClip,
+        width: slideClip.width,
+        height: slideClip.height,
+      },
+    ],
+  };
+  const pictures = reviewMedia(galleryOnly);
   expect(pictures.clip?.alt).toBe(slideClip.alt);
   expect(pictures.app.map((s) => assetPath(s.src))).not.toContain(
     assetPath(slideClip.poster),
   );
 
-  const { container } = render(
-    <AgentNativeI18nProvider catalog={docsI18nCatalog} initialLocale="hi-IN">
-      <MemoryRouter>
-        <StoreReview {...loaded} />
-      </MemoryRouter>
-    </AgentNativeI18nProvider>,
-  );
-  const header = find(container, "header");
-  expect(find(header, '[aria-hidden="false"] img').getAttribute("alt")).toBe(
+  const container = show(loaded.review, "hi-IN");
+  expect(find(container, "#join-clips img").getAttribute("alt")).toBe(
     slideClip.alt,
   );
   expect(
-    [...find(container, "#interface").querySelectorAll("img")].map((img) =>
-      assetPath(img.getAttribute("src")),
+    [...container.querySelectorAll("img")].filter(
+      (img) =>
+        assetPath(img.getAttribute("src")) === assetPath(slideClip.poster),
     ),
-  ).not.toContain(assetPath(slideClip.poster));
-
-  // Regression for when Concat moves its slide clip inline into a story.
-  const movedReview: AppGuide = {
-    ...loaded.review,
-    slides: loaded.review.slides.filter((_, i) => i !== 5),
-    stories: [
-      ...(loaded.review.stories ?? []),
-      {
-        kind: "story",
-        id: "join-clips",
-        heading: "Join clips",
-        blocks: [{ text: ["Join clips on the timeline."] }],
-        clip: slideClip,
-      },
-    ],
-  };
-  const movedPictures = reviewMedia(movedReview);
+  ).toHaveLength(1);
+  const movedPictures = reviewMedia(loaded.review);
   expect(movedPictures.clip).toBeUndefined();
   expect(movedPictures.windows[0]).toBeDefined();
   expect(assetPath(movedPictures.windows[0]?.src)).not.toBe(
@@ -322,24 +305,23 @@ it("matches full asset paths (never basename alone) and localizes every matching
           inlinePaths.add(assetPath(study.clip.src));
         }
       }
-      if (pictures.clip) {
-        expect(inlinePaths.has(assetPath(pictures.clip.poster))).toBe(false);
-        expect(inlinePaths.has(assetPath(pictures.clip.src))).toBe(false);
+      const clip = pictures.clip;
+      if (clip) {
+        expect(inlinePaths.has(assetPath(clip.poster))).toBe(false);
+        expect(inlinePaths.has(assetPath(clip.src))).toBe(false);
         const matchingSlide = localized.slides.find(
           (s) =>
-            assetPath(s.src) === assetPath(pictures.clip!.poster) ||
-            assetPath(s.clip?.poster) === assetPath(pictures.clip!.poster) ||
-            assetPath(s.clip?.src) === assetPath(pictures.clip!.src),
+            assetPath(s.src) === assetPath(clip.poster) ||
+            assetPath(s.clip?.poster) === assetPath(clip.poster) ||
+            assetPath(s.clip?.src) === assetPath(clip.src),
         );
         if (matchingSlide) {
-          expect(pictures.clip.alt).toBe(
-            matchingSlide.clip?.alt ?? matchingSlide.alt,
-          );
+          expect(clip.alt).toBe(matchingSlide.clip?.alt ?? matchingSlide.alt);
         } else if (
           localized.window &&
-          assetPath(localized.window.src) === assetPath(pictures.clip.poster)
+          assetPath(localized.window.src) === assetPath(clip.poster)
         ) {
-          expect(pictures.clip.alt).toBe(localized.window.alt);
+          expect(clip.alt).toBe(localized.window.alt);
         }
       }
       if (pictures.windows[0]) {
