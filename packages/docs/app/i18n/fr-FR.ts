@@ -701,6 +701,15 @@ const frFR = {
       },
     },
     listing: {
+      handy: {
+        overview:
+          "Appuyez sur un raccourci, parlez, et Handy colle vos mots là où vous écrivez. Le modèle vocal s’exécute sur votre ordinateur.\n\nGet installe Handy sur les Mac avec puce Apple. Handy demande l’accès au micro et à l’accessibilité, puis télécharge le modèle vocal choisi avant votre première dictée.\n\nLes extraits vocaux et la mise en forme dictée travaillent sur une copie du texte que vous collez depuis l’historique de Handy. Les extraits remplacent une expression enregistrée. La mise en forme transforme « new line » et « new paragraph » en sauts. Aucun des deux ne modifie ce que Handy écrit pendant la dictée.\n\nLes images montrent l’application Linux.",
+        features: {
+          "0": "Dicter dans l’application où vous écrivez",
+          "1": "Choisir un modèle vocal local",
+          "2": "Copier une transcription récente depuis l’historique",
+        },
+      },
       openwhispr: {
         overview:
           "Dictez directement dans l’application où vous écrivez ou convertissez un enregistrement en texte. Choisissez un modèle de reconnaissance vocale local pour garder l’audio sur votre ordinateur, ou connectez un service cloud.\n\nLe bouton « Get » installe OpenWhispr sur les Mac avec puce Apple. La vidéo montre l’application Linux.\n\nLors de notre transcription avec Ribbon, le sous-titre exporté au format SRT ne couvrait que les trois premières secondes d’un enregistrement de 10,7 secondes.",
@@ -1600,6 +1609,8 @@ const frFR = {
     scrollMod: "Saisissez plus facilement les barres de défilement.",
     craftTagline: "Alternative open source à {{product}}",
     summaries: {
+      handy:
+        "Dictez dans n’importe quelle application avec une reconnaissance vocale sur votre ordinateur.",
       openwhispr: "Dictez du texte ou transcrivez un enregistrement en local.",
       meetily:
         "Transformez l'enregistrement d'une réunion en transcription et résumé.",

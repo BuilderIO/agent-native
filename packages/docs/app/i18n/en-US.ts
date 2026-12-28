@@ -706,6 +706,15 @@ const enUS = {
           "2": "Add names to your vocabulary",
         },
       },
+      handy: {
+        overview:
+          "Press a shortcut, speak, and Handy pastes your words where you’re typing. The speech model runs on your computer.\n\nGet installs Handy on Macs with Apple silicon. Handy asks for microphone and accessibility access, and downloads the speech model you choose before your first dictation.\n\nVoice snippets and Spoken formatting work on a copy of text you paste from Handy’s History. Snippets expand a saved phrase. Formatting turns “new line” and “new paragraph” into breaks. Neither one changes what Handy types while you dictate.\n\nThe pictures show the Linux app.",
+        features: {
+          "0": "Dictate into the app you’re typing in",
+          "1": "Choose a local speech model",
+          "2": "Copy a recent transcript from History",
+        },
+      },
       openwhispr: {
         overview:
           "Dictate into the app you’re writing in or turn a recording into text. Choose a local speech model to keep the audio on your computer, or connect a cloud provider.\n\nGet installs OpenWhispr on Macs with Apple silicon. The video shows the Linux app.\n\nWhen we transcribed a 10.7-second recording with Ribbon, the exported SRT caption covered only the first three seconds.",
@@ -1572,6 +1581,7 @@ const enUS = {
     summaries: {
       hex: "Turn speech into text offline with Hex.",
       meetily: "Turn a meeting recording into a transcript and summary.",
+      handy: "Dictate into any app with speech recognition on your computer.",
       openwhispr: "Dictate text or transcribe a recording locally.",
       opendesign: "Pin feedback to individual parts of a prototype.",
       pireel: "Trim clips, add captions and export an MP4.",

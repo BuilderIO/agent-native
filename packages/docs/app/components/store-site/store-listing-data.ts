@@ -7,6 +7,11 @@ export const listings: Readonly<Record<string, Listing | undefined>> = {
     overview: enUS.store.listing.hex.overview,
     features: Object.values(enUS.store.listing.hex.features),
   },
+  handy: {
+    alternative: "Wispr Flow",
+    overview: enUS.store.listing.handy.overview,
+    features: Object.values(enUS.store.listing.handy.features),
+  },
   meetily: {
     alternative: "Granola",
     overview: enUS.store.listing.meetily.overview,
