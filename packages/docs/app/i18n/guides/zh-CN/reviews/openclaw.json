@@ -679,6 +679,14 @@
     "rev:openclaw:story:skills.clip.alt": {
       "h": "42cbd0053570",
       "t": "虚构演示工作区的 Linux 终端中，cat 显示 demo-notes SKILL.md 文件，openclaw skills info demo-notes 在本地识别该技能且不执行任何内容，然后 clear 回到干净的提示符"
+    },
+    "rev:openclaw:story:browser-and-models.b[3].img[0].alt": {
+      "h": "e04bb99c27b0",
+      "t": "隔离本地配置文件中的 OpenClaw Settings Models 页面，显示包括 OpenAI、Anthropic、Google 和 Copilot 在内的 15 个未连接的托管提供商，位于用于 Ollama 和 llmman 的本地 Pull a Model 部分之上，未连接任何帐户也未发送任何提示"
+    },
+    "rev:openclaw:story:browser-and-models.b[3].img[0].detail": {
+      "h": "f873c1e1b69c",
+      "t": "模型设置"
     }
   }
 }

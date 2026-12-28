@@ -198,6 +198,18 @@ export const openclaw: AppGuide = {
             "The Agent-Native edition keeps its gateway on loopback with token auth, stores state in its own folder instead of touching an existing OpenClaw setup, and disables schedules, chat channels, hooks, Tailscale and auto-updates.",
           ],
         },
+        {
+          images: [
+            {
+              label: "OpenClaw",
+              detail: "Models settings",
+              src: "/store-preview/guides/openclaw/openclaw-model-picker.webp?v=52ca00cf29",
+              alt: "OpenClaw Settings Models page in an isolated local profile showing 15 unconnected hosted providers including OpenAI, Anthropic, Google and Copilot above the local Pull a Model section for Ollama and llmman, with no account connected and no prompt sent",
+              width: 1532,
+              height: 2318,
+            },
+          ],
+        },
       ],
       credit: [
         "Sources: ",

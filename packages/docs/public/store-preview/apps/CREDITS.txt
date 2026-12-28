@@ -3750,3 +3750,6 @@ guides/comfyui/comfyui-batch-resize-before.webp
 
 guides/comfyui/comfyui-batch-resize-after.webp
   ComfyUI local API with four synthetic product photos; sped up slightly from stepped captures.
+
+guides/openclaw/openclaw-model-picker.webp
+  OpenClaw 2026.12.22 in an isolated local profile with fictional settings.
