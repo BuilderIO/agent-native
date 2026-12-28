@@ -38,7 +38,7 @@ function project(extra = "") {
   return `<?xml version="1.0"?><mlt><profile width="1280" height="720" frame_rate_num="25" frame_rate_den="1"/>${clip("c0")}${clip("c1")}${track("audio", "c0", '<property name="kdenlive:audio_track">1</property>')}${track("video", "c1")}<tractor id="seq" in="0" out="499"><property name="kdenlive:uuid">{1}</property><property name="kdenlive:sequenceproperties.groups">${groups}</property>${extra}<track producer="audio"/><track producer="video"/></tractor></mlt>`;
 }
 
-async function install(order: string[]) {
+async function install(order: readonly string[]) {
   const profile = mkdtempSync(join(tmpdir(), "kdenlive-"));
   const enabled = new Set<string>();
   let state = { enabledMods: [] as string[] };
@@ -77,12 +77,12 @@ test("both install orders work and removing one keeps the other", async () => {
   for (const order of [
     [CUT, TALL],
     [TALL, CUT],
-  ]) {
+  ] as const) {
     const { profile, enabled, state } = await install(order);
     const cut = join(profile, "AgentNative", CUT, "cut_pauses.mjs");
     const tall = join(profile, "AgentNative", TALL, "vertical_copy.mjs");
     assert.ok(existsSync(cut) && existsSync(tall));
-    enabled.delete(order[0]!);
+    assert.ok(enabled.delete(order[0]));
     await syncKdenliveMods(profile, enabled, state);
     assert.equal(existsSync(cut), order[0] !== CUT);
     assert.equal(existsSync(tall), order[0] !== TALL);
