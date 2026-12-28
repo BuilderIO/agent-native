@@ -1011,8 +1011,6 @@ note(
   "/store-preview/guides/compositor/compositor-daily-editing.webp",
   "/store-preview/guides/cadcraft/cadcraft-draft-a-panel.mp4",
   "/store-preview/guides/cadcraft/cadcraft-draft-a-panel.webp",
-  "/store-preview/guides/open-webui/open-webui-another-try.mp4",
-  "/store-preview/guides/open-webui/open-webui-another-try.webp",
   "/store-preview/guides/squoosh/squoosh-many-images.mp4",
   "/store-preview/guides/squoosh/squoosh-many-images.webp",
   "/store-preview/guides/notecraft/notecraft-search-five-pages.mp4",
