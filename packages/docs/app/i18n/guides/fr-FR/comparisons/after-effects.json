@@ -641,8 +641,8 @@
       "t": "Le graphique Speed ouvert sous la timeline."
     },
     "cmp:after-effects:trial.gn[HyperFrames]": {
-      "h": "68a6b232ced3",
-      "t": "Nous avons chronométré le rendu face à EffectCraft sous Linux. After Effects ne faisait pas partie de ce test."
+      "h": "f4b391954dc4",
+      "t": "La note d'HyperFrames couvre le rendu face à EffectCraft sous Linux. After Effects ne faisait pas partie de ce test."
     },
     "cmp:after-effects:add[0].scope": {
       "h": "8fec63f40577",
@@ -657,8 +657,8 @@
       "t": "Nous avons créé les mêmes trois scènes muettes de dix secondes dans chaque application. Nous avons chronométré chaque rendu depuis le démarrage du processus jusqu'à la dernière écriture dans le fichier H.264. Nous avons alterné l'application qui démarrait en premier, en commençant par EffectCraft. Les 18 vidéos contenaient 250 images à 1920 × 1080 et 25 images par seconde. EffectCraft a choisi le processeur pour le texte et la carte graphique pour les deux autres tâches. Ces notes portent uniquement sur le rendu. La note d'EffectCraft face à After Effects provient du test Mac distinct."
     },
     "cmp:after-effects:add[0].gn[HyperFrames]": {
-      "h": "e4088674f7ad",
-      "t": "Nous avons chronométré uniquement le rendu, face à EffectCraft sous Linux avec une NVIDIA L4. Les applications utilisaient des réglages de qualité différents."
+      "h": "5e0e1931c529",
+      "t": "HyperFrames et EffectCraft ont utilisé des réglages de qualité différents et produit des fichiers de tailles très différentes. Cette comparaison couvre uniquement le rendu, sous Linux avec un NVIDIA L4."
     },
     "cmp:after-effects:add[0].gn[EffectCraft]": {
       "h": "8f130b80446b",

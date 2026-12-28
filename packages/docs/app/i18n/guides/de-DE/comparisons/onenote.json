@@ -593,8 +593,8 @@
       "t": "Zu wenige Berichte"
     },
     "orig:onenote:perf.summary": {
-      "h": "1036277edd65",
-      "t": "**OneNote brauchte 3.2 Sekunden, um eine Notiz mit 176,000 Wörtern einzufügen, und NoteCraft 0.2.** Das Ausschneiden der gesamten Notiz dauerte 1.6 Sekunden bzw. 0.1. Das Rückgängig machen dauerte 1.5 Sekunden bzw. 0.2.\n\n**NoteCraft öffnete die Notiz in etwa einer Viertelsekunde. AFFiNE brauchte 17.5 Sekunden.** Eine erfundene Notiz mit etwa 176,000 Wörtern; kürzere Notizen können sich deutlich ähnlicher anfühlen. NoteCraft speicherte die gesamte Notiz, aber seine Klartext-Kopie ließ alle 1,332 Wörter in den Tabellen aus, also haben wir stattdessen den HTML-Export gemessen."
+      "h": "c7ef5f612738",
+      "t": "**OneNote brauchte 3,2 Sekunden, um eine Notiz mit 176.000 Wörtern einzufügen, und NoteCraft brauchte 0,2.** Das Ausschneiden der gesamten Notiz dauerte 1,6 Sekunden und 0,1. Das Rückgängigmachen dauerte 1,5 Sekunden und 0,2.\n\n**NoteCraft öffnete die Notiz in etwa einer Viertelsekunde. AFFiNE brauchte 17,5 Sekunden.** Der Abstand kann bei alltäglichen Notizen geringer sein als bei diesem Beispiel mit 176.000 Wörtern. Wählen Sie HTML, um Tabellentext in NoteCraft zu behalten. Die gespeicherte Notiz war vollständig, aber der Export als reiner Text verlor alle 1.332 Wörter in ihren Tabellen. Die Exportzeit hier gilt für HTML."
     },
     "orig:onenote:perf.scope": {
       "h": "a56babd31c6b",
@@ -613,24 +613,24 @@
       "t": "Wie wir es gestoppt haben, und jeder Lauf"
     },
     "cmp:onenote:trial.summary": {
-      "h": "a165076dc42c",
-      "t": "**NoteCraft öffnete die Notiz in etwa einer Viertel Sekunde. AFFiNE brauchte 17.5 Sekunden.** Eine erfundene Notiz mit etwa 176,000 Wörtern; kürzere Notizen können sich viel näher anfühlen. NoteCraft speicherte die gesamte Notiz, aber seine Klartext-Kopie ließ alle 1,332 Wörter in den Tabellen aus, sodass wir stattdessen den HTML-Export zeitlich maßen."
+      "h": "873de9e73f07",
+      "t": "**NoteCraft öffnete die Notiz in etwa einer Viertelsekunde. AFFiNE brauchte 17,5 Sekunden.** Der Abstand kann bei alltäglichen Notizen geringer sein als bei diesem Beispiel mit 176.000 Wörtern. Wählen Sie HTML, um Tabellentext in NoteCraft zu behalten. Die gespeicherte Notiz war vollständig, aber der Export als reiner Text verlor alle 1.332 Wörter in ihren Tabellen. Die Exportzeit hier gilt für HTML."
     },
     "cmp:onenote:trial.method": {
       "h": "605207a394b9",
       "t": "Wir haben die eigenständigen Mac-Apps NoteCraft 0.0.42 und AFFiNE 0.27.4 am 26. Dezember 2026 gestoppt. Wir haben denselben Mac mini (M4, 16 GB, macOS 26.6.2) offline verwendet. Wir haben die Notiz vor dem Stoppen importiert. Wir wechselten ab, welche App zuerst lief, und nahmen für jede Aufgabe die mittlere Zeit von drei Runden. Wir haben eine Runde wiederholt, weil sich die Hintergrundaktivität zu stark unterschied.\n\nWir klickten die gespeicherte Notiz an und warteten auf den ersten Textbildschirm. Dann gaben wir „marigold“ in das Suchfeld der Notiz ein und warteten, bis der einzige Treffer im letzten Satz erschien. Wir zählten das erste korrekte Bild, das 0.2 Sekunden still blieb, ohne diese Wartezeit. Unser Timer kann ein leichtes Ausblenden übersehen. Weitere 57 Millisekunden dafür zu erlauben änderte keine der beiden Noten. Für den HTML-Export schlossen wir die Zeit ein, die Datei vorzubereiten und auf die Festplatte zu schreiben. Wir schlossen die Zeit aus, die wir mit Ordnerauswahl und Bestätigung verbrachten.\n\nAFFiNE 0.27.4 stürzte ab, als wir es nach dem Stoppen beendeten. Wir haben die letzte HTML-Datei nach dem Absturz erneut geprüft. Alle 176,271 Wörter und alle 32 Tabellen waren da."
     },
     "cmp:onenote:trial.gn[NoteCraft]": {
-      "h": "5246dbbda056",
-      "t": "Eine erfundene Notiz mit etwa 176,000 Wörtern; kürzere Notizen können sich viel näher anfühlen. NoteCraft speicherte die gesamte Notiz, aber seine Klartext-Kopie ließ alle 1,332 Wörter in den Tabellen aus, sodass wir stattdessen den HTML-Export zeitlich maßen."
+      "h": "62718627e635",
+      "t": "Der Abstand kann bei alltäglichen Notizen geringer sein als bei diesem Beispiel mit 176.000 Wörtern. Wählen Sie HTML, um Tabellentext in NoteCraft zu behalten. Die gespeicherte Notiz war vollständig, aber der Export als reiner Text verlor alle 1.332 Wörter in ihren Tabellen. Die Exportzeit hier gilt für HTML."
     },
     "cmp:onenote:trial.gn[AFFiNE]": {
-      "h": "5246dbbda056",
-      "t": "Eine erfundene Notiz mit etwa 176,000 Wörtern; kürzere Notizen können sich viel näher anfühlen. NoteCraft speicherte die gesamte Notiz, aber seine Klartext-Kopie ließ alle 1,332 Wörter in den Tabellen aus, sodass wir stattdessen den HTML-Export zeitlich maßen."
+      "h": "62718627e635",
+      "t": "Der Abstand kann bei alltäglichen Notizen geringer sein als bei diesem Beispiel mit 176.000 Wörtern. Wählen Sie HTML, um Tabellentext in NoteCraft zu behalten. Die gespeicherte Notiz war vollständig, aber der Export als reiner Text verlor alle 1.332 Wörter in ihren Tabellen. Die Exportzeit hier gilt für HTML."
     },
     "cmp:onenote:trial.gn[Microsoft OneNote]": {
-      "h": "ace89e95dc6d",
-      "t": "Wir haben OneNote an einer einzigen sehr langen Notiz mit etwa 176,000 Wörtern gegen NoteCraft gemessen. Kürzere Notizen können sich deutlich ähnlicher anfühlen. Wir haben Synchronisierung, Handschrift und Suche nicht gemessen."
+      "h": "706779bc5519",
+      "t": "OneNote und NoteCraft können sich bei kurzen Notizen näher anfühlen. Dieser Vergleich deckt eine Notiz mit 176.000 Wörtern ab und lässt Synchronisierung, Handschrift und Suche aus."
     },
     "cmp:onenote:add[0].scope": {
       "h": "2ab3cae00d2f",

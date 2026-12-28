@@ -40,6 +40,7 @@ import {
   type OriginalScores,
   type ProductGrades,
   type RankingRows,
+  onlyWaitsForReviews,
 } from "./store-scoring";
 
 const columnKeys = [...gradeColumns, "Price", "Customization"];
@@ -256,6 +257,13 @@ export function GradeTable({
         return sample ? [name + " · " + sample] : [];
       }),
     ),
+    ...(english
+      ? []
+      : products.flatMap(({ name, pending }) =>
+          shown[0] && onlyWaitsForReviews(name, pending?.waiting)
+            ? [t("grades.weightedOther", { app: name })]
+            : [],
+        )),
     ...ranges,
     ...notes,
   ];

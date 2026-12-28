@@ -797,8 +797,8 @@
       "t": "LibreOffice Calc の速度評価は Excel とのテストで得たものです。Google Sheets はそのテストには含まれていません。"
     },
     "cmp:google-sheets:speed[GridCraft]": {
-      "h": "2a1d831e6282",
-      "t": "GridCraft の速度評価は Excel とのテストに基づいています。Google Sheets との別テストでは、そのウェブ版が C を獲得しました。GridCraft for Mac の時間を計測しました。Get からインストールされるのはウェブ版で、Google Sheets とは別に計測しました。"
+      "h": "5b5c7c32958d",
+      "t": "GridCraftの速度グレードはExcelとのテストによるものです。Google Sheetsとの別テストでは、そのウェブ版はCでした。Excel比較はMac向けGridCraftを対象としています。GetでインストールされるのはGoogle Sheets比較で扱ったウェブ版です。"
     },
     "alt:google-sheets:app:libreoffice.slides[1].alt": {
       "h": "39ac72f3ca9c",

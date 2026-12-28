@@ -89,12 +89,12 @@
       "t": "MuseScore Studio 在 Linux 上以 0.33 秒轉調了 240 小節。在另外一項 Mac 測試中，轉調 1,920 小節用了 25.92 秒。表格中 MuseScore Studio 使用的是 Linux 結果。"
     },
     "rev:musescore:method[0][0]": {
-      "h": "cc9d49790e90",
-      "t": "我們在 Linux 上，使用 MuseScore Studio 4.7.8 開啟 12 份從 Sibelius 7.5.1 匯出為 MusicXML 的中世紀樂譜。我們再將匯入的樂譜讀取為 MusicXML，並比對分譜、小節、音高、記譜節奏和歌詞。我們不計入不影響記譜節奏的四捨五入差異。"
+      "h": "5c3c0ca46012",
+      "t": "這 63 首特別困難的樂譜，採用中世紀量測記譜法，記錄 13 世紀與 14 世紀的複音音樂。它們是從 Sibelius 7.5.1 以 MusicXML 格式匯出。我們在 Linux 上以 MuseScore Studio 4.7.8 開啟這些樂譜，並逐一聲部、逐小節比較匯出的 MusicXML 與原始樂譜。"
     },
     "rev:musescore:method[1][0]": {
-      "h": "bfbc7a9d9ba1",
-      "t": "12 份樂譜中有 8 份完全相符。有一份少了兩段歌詞。MuseScore 的轉換工具無法處理另外三份。選擇忽略樂譜警告後，這三份都有部分音符時值改變，其中一份還少了 24 段歌詞。"
+      "h": "c7b80f153090",
+      "t": "在 45 首無須忽略警告即可開啟的樂譜中，41 首相符，另有 4 首只遺失了歌詞。需要忽略警告的 18 首樂譜，全部遺失了連音組括號，音符時值也有所改變。將兩組合計，有 15 首樂譜因同一音符上的兩段歌詞共用相同詩節編號而遺失歌詞。"
     },
     "rev:musescore:method[2][0]": {
       "h": "cbebe3967d5b",
@@ -153,12 +153,12 @@
       "t": "請先從 Sibelius Artist 或 Ultimate 匯出 MusicXML。免費版 Sibelius First 無法匯出。"
     },
     "rev:musescore:compat.table.row[1].c[0]": {
-      "h": "5868a93f841a",
-      "t": "12 份樂譜中有 8 份相符"
+      "h": "70466fbc61e2",
+      "t": "63 首樂譜中有 41 首相符"
     },
     "rev:musescore:compat.table.row[1].c[1]": {
-      "h": "50b31b9f9d14",
-      "t": "有些匯入的樂譜可能會遺失歌詞，或**需要忽略樂譜警告**，而這可能改變音符長度（在我們的 12 份 Sibelius 樂譜中，一份遺失了兩行歌詞，三份需要忽略警告，其中一份的音符長度改變，歌詞也被刪掉了 24 行）。"
+      "h": "92e972983a63",
+      "t": "**請對照原始樂譜檢查歌詞與節奏。** MuseScore 有時會遺漏音符上的第二段歌詞。所有 18 首需要關閉警告的樂譜，音符時值都有所改變。"
     },
     "rev:musescore:compat.table.row[2].c[0]": {
       "h": "5367d621b6d4",
@@ -381,8 +381,8 @@
       "t": "付費的 Ultimate 版本。Sibelius 是 Avid 的商標，Avid 與本指南沒有關聯。"
     },
     "orig:sibelius:perf.summary": {
-      "h": "d5e2dc977e14",
-      "t": "MuseScore Studio 在 Linux 上以 0.33 秒轉調了 240 小節，相比之下 Frescobaldi 用了 13.47 秒。我們另外在 Mac 上以一份長得多的樂譜測試了 Sibelius First。"
+      "h": "dc48d34def3f",
+      "t": "在 Linux 上，MuseScore Studio 移調 240 小節花了 0.33 秒，而 Frescobaldi 花了 13.47 秒。Mac 上與 Sibelius First 的比較使用的是長得多的樂譜，所以兩者的時間無法直接比較。"
     },
     "orig:sibelius:perf.scope": {
       "h": "03bc245795bc",

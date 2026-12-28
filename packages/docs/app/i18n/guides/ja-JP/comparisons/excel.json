@@ -845,8 +845,8 @@
       "t": "2026年12月22日 · M4 Max、macOS 27.2 · Excel 16.118、GridCraft 0.20.0、LibreOffice 26.8.3。ワークブックは120,000行で、数式は約600,000個です。スクリプトを使ってMacアプリでの操作をすべて実行しました。各アプリに操作が届くまでの時間は計測時間から除いています。最速のアプリとの差が0.1秒以内であれば、満点とします。このわずかな差を許容するルールは、今回の計測後に決めました。このルールがなければ、ExcelはD、LibreOffice CalcはCになります。GridCraftはDのままです。各操作の前後に最前面のアプリを確認し、操作の途中では確認していません。"
     },
     "cmp:excel:trial.gn[GridCraft]": {
-      "h": "c9865b807970",
-      "t": "GridCraft for Mac の時間を計測しました。Get からインストールされるのはウェブ版で、Google Sheets とは別に計測しました。"
+      "h": "dd4bae1b4af0",
+      "t": "Excel比較はMac向けGridCraftを対象としています。GetでインストールされるのはGoogle Sheets比較で扱ったウェブ版です。"
     },
     "cmp:excel:add[0].scope": {
       "h": "da91f3222bcc",

@@ -797,8 +797,8 @@
       "t": "La note de vitesse de LibreOffice Calc vient de notre test face à Excel. Google Sheets ne faisait pas partie de ce test."
     },
     "cmp:google-sheets:speed[GridCraft]": {
-      "h": "2a1d831e6282",
-      "t": "La note de vitesse de GridCraft vient de notre test face à Excel. Dans notre test séparé face à Google Sheets, son édition web a obtenu un C. Nous avons chronométré GridCraft pour Mac. Get installe l’édition web, que nous avons chronométrée séparément face à Google Sheets."
+      "h": "5b5c7c32958d",
+      "t": "La note de vitesse de GridCraft vient de notre test face à Excel. Dans notre test séparé face à Google Sheets, son édition web a obtenu un C. La comparaison Excel couvre GridCraft pour Mac. Get installe l'édition web couverte dans la comparaison Google Sheets."
     },
     "alt:google-sheets:app:libreoffice.slides[1].alt": {
       "h": "39ac72f3ca9c",

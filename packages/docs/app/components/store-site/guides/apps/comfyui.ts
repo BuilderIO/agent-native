@@ -224,7 +224,7 @@ export const comfyui: AppGuide = {
       blocks: [
         {
           text: [
-            "**Yes, by pairing a mask or reference image with the right model.** A mask tells ComfyUI where a coat is while another step gives it a new color, and control models can follow an outline, pose or 3D mask.",
+            "**Paint a mask over the part you want to replace.** In the photo below, we masked the rusted bus. ComfyUI repainted it rust red and left the sky, mountain and desert unchanged.",
           ],
         },
         {
@@ -260,7 +260,7 @@ export const comfyui: AppGuide = {
         },
         {
           text: [
-            "Users also load style files called LoRAs to keep a consistent look across a comic, or restore old film photos before finishing them in Photoshop or Lightroom. We tested inpainting locally by painting over a bus in a desert photo and running SD 1.5 inpainting in ComfyUI, which repainted the masked bus as an intact rust-red bus while the sky, mountain and desert stayed unchanged. We have not tested reference control ourselves.",
+            "The workflow above uses SD 1.5 inpainting on your own computer. For more control over the shape of a replacement, a control model can follow an outline or pose. We haven’t tried that extra step.",
           ],
         },
       ],

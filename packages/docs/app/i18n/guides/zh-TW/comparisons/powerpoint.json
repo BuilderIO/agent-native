@@ -797,12 +797,12 @@
       "t": "我們在一台 Mac 上，針對 DeckCraft 計時開啟和匯出這份 465 張投影片的簡報。Google Slides 在線上執行，DeckCraft 則在本機執行。PowerPoint 不在此次測試範圍內。"
     },
     "cmp:powerpoint:trial.gn[Microsoft PowerPoint]": {
-      "h": "4718d879e4be",
-      "t": "我們測量了 Mac 版 PowerPoint 與 DeckCraft for Mac 在開啟、複製和儲存一份 31 張投影片簡報時的時間。"
+      "h": "5b52271252b5",
+      "t": "Mac 上的比較涵蓋在 PowerPoint 和 DeckCraft 中開啟、複製和儲存一份 31 張投影片的簡報。"
     },
     "cmp:powerpoint:trial.gn[DeckCraft]": {
-      "h": "ec81eab1dd48",
-      "t": "我們測量了 DeckCraft 的 Mac 應用程式與 Mac 版 PowerPoint 的時間。Agent-Native 安裝的是網頁版。"
+      "h": "5be663a79a4d",
+      "t": "DeckCraft 的等級適用於與 PowerPoint for Mac 並列測試的 Mac 應用程式。「Get」安裝的是網頁版。"
     },
     "cmp:powerpoint:add[0].metric": {
       "h": "db9cc2ae2182",

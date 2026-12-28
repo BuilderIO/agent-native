@@ -641,8 +641,8 @@
       "t": "时间线下方打开着 Speed 图表。"
     },
     "cmp:after-effects:trial.gn[HyperFrames]": {
-      "h": "68a6b232ced3",
-      "t": "我们在 Linux 上对渲染与 EffectCraft 进行了计时对比。After Effects 不在这次测试范围内。"
+      "h": "f4b391954dc4",
+      "t": "HyperFrames 的评级涵盖在 Linux 上与 EffectCraft 的渲染比较。After Effects 未包含在该测试中。"
     },
     "cmp:after-effects:add[0].scope": {
       "h": "8fec63f40577",
@@ -657,8 +657,8 @@
       "t": "我们在每个应用中构建了相同的三个十秒无声场景。我们从启动进程计时，直到最后一次写入 H.264 文件为止。我们交替决定哪个应用先运行，从 EffectCraft 开始。全部 18 段视频都包含 250 帧，分辨率为 1920 × 1080，每秒 25 帧。EffectCraft 为文字选择处理器，为其他两项任务选择显卡。这些评分只涵盖渲染。EffectCraft 与 After Effects 对比的评分来自另一次 Mac 测试。"
     },
     "cmp:after-effects:add[0].gn[HyperFrames]": {
-      "h": "e4088674f7ad",
-      "t": "我们只对渲染计时，在 Linux 上与 EffectCraft（NVIDIA L4）对比。这些应用使用的质量设置不同。"
+      "h": "5e0e1931c529",
+      "t": "HyperFrames 和 EffectCraft 使用了不同的画质设置，生成的文件大小差异很大。此比较仅涵盖渲染，在 Linux 上使用 NVIDIA L4 进行。"
     },
     "cmp:after-effects:add[0].gn[EffectCraft]": {
       "h": "8f130b80446b",

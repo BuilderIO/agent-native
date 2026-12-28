@@ -641,20 +641,20 @@
       "t": "Mac での Typora と Zettlr"
     },
     "cmp:typora:trial.gn[Typora]": {
-      "h": "1af320193972",
-      "t": "僅差です。より安定した実行ではTyporaはCになる可能性があります。MacでZettlrと6ラウンドずつ計測しました。"
+      "h": "cb0d3a1038e2",
+      "t": "TyporaはMacでZettlrに対してCに近い結果でした。より安定した時間が出れば文字が変わる可能性があります。"
     },
     "cmp:typora:trial.gn[Zettlr]": {
-      "h": "a6d9ae4a36b7",
-      "t": "僅差です。より安定した実行ではZettlrはBになる可能性があります。MacでTyporaと6ラウンドずつ計測しました。"
+      "h": "0ed45a40187c",
+      "t": "ZettlrはMacでTyporaに対してBに近い結果でした。より安定した時間が出れば文字が変わる可能性があります。"
     },
     "cmp:typora:speed[stackedit:StackEdit]": {
-      "h": "1919390e6960",
-      "t": "Mac 上で StackEdit と Zettlr の速度を計測しました。Typora はこのテストに含まれていません。"
+      "h": "431cf2d0bd13",
+      "t": "StackEditの速度グレードはMacでZettlrと比較したものです。このテストにTyporaは含まれていませんでした。"
     },
     "cmp:typora:speed[marktext:MarkText]": {
-      "h": "e614adea2cf2",
-      "t": "LinuxでMarkTextとZettlrを比較し、それぞれ3ラウンド計測しました。Typoraはこのテストには含まれていませんでした。"
+      "h": "1f2c2dc04e31",
+      "t": "MarkTextの速度グレードはLinuxでZettlrと比較したものです。このテストにTyporaは含まれていませんでした。"
     },
     "alt:typora:app:zettlr.rev.clip.alt": {
       "h": "82f38e67c792",

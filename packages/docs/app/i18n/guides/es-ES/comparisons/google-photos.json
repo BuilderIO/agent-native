@@ -773,8 +773,8 @@
       "t": "El álbum Landscapes de Immich con 13 fotos en una cuadrícula. La primera foto, casas blancas sobre una costa verde, se abre a pantalla completa, luego pasa a un valle crepuscular y a un páramo brumoso antes de volver a la cuadrícula."
     },
     "cmp:google-photos:trial.gn[Google Photos]": {
-      "h": "eafbe08dfd18",
-      "t": "Cronometramos tres tareas en línea con las mismas fotos. Los tiempos incluyen las esperas del servidor y de la red."
+      "h": "0447b4507ec0",
+      "t": "Subir fotos, crear un álbum y descargarlo todo dependen de tu conexión y de la rapidez con la que responda cada servidor."
     },
     "cmp:google-photos:add[0].method": {
       "h": "58ebc615e2e3",

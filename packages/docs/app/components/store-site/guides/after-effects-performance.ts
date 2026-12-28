@@ -21,7 +21,7 @@ export const afterEffectsTrial: Trial = {
     "Adobe After Effects": gradeNote,
     EffectCraft: gradeNote,
     HyperFrames:
-      "We timed rendering against EffectCraft on Linux. After Effects was not part of that test.",
+      "HyperFrames’ grade covers rendering against EffectCraft on Linux. After Effects was not part of that test.",
   },
   images: [],
   runs: [
