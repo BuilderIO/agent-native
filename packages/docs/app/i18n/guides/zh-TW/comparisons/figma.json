@@ -5,8 +5,8 @@
       "t": "**設計稿在其他應用程式裡看起來可能跑版，回到 Figma 卻依然完好。** 團隊成員看到的會是什麼樣子？"
     },
     "alt:figma:quickTake": {
-      "h": "8320ba3e1fef",
-      "t": "**OpenPencil** 適合快速改文字後再送回 Figma。**FigCraft** 更適合一個人做原型。同一個檔案要一起編輯的團隊，留住 **Figma**。"
+      "h": "aacb32aa1836",
+      "t": "快速修改文字並傳回 Figma 可用 **OpenPencil**。\n個人製作原型時 **FigCraft** 更合適。\n團隊需要共同編輯同一份檔案時，請保留 **Figma**。"
     },
     "alt:figma:overview": {
       "h": "3b33c0812f29",
@@ -809,12 +809,28 @@
       "t": "FigCraft 的評分針對檢視與 Figma 相同的檔案，不含編輯。OpenPencil 與 Agent-Native Design 依編輯表現評分。"
     },
     "alt:figma:app:figcraft.slides[0].alt": {
-      "h": "0872cc2da6cf",
-      "t": "在 FigCraft 中，隨著頁面變窄，六張旅遊卡片換行排列成較少的欄數。"
+      "h": "ec3d0e672baf",
+      "t": "在 FigCraft 中編輯帶有步道照片與 Start hike 按鈕的健行應用程式畫面。"
     },
     "alt:figma:app:figcraft.slides[0].clip.alt": {
-      "h": "0872cc2da6cf",
-      "t": "在 FigCraft 中，隨著頁面變窄，六張旅遊卡片換行排列成較少的欄數。"
+      "h": "ec3d0e672baf",
+      "t": "在 FigCraft 中編輯帶有步道照片與 Start hike 按鈕的健行應用程式畫面。"
+    },
+    "alt:figma:app:figcraft.slides[1].alt": {
+      "h": "0219ba218837",
+      "t": "在 FigCraft 中調整健行應用程式步道卡片的版面配置。"
+    },
+    "alt:figma:app:figcraft.slides[1].clip.alt": {
+      "h": "0219ba218837",
+      "t": "在 FigCraft 中調整健行應用程式步道卡片的版面配置。"
+    },
+    "alt:figma:app:figcraft.slides[2].alt": {
+      "h": "f79485ffdcb7",
+      "t": "在 FigCraft 中變更步道卡片的圓角半徑。"
+    },
+    "alt:figma:app:figcraft.slides[2].clip.alt": {
+      "h": "f79485ffdcb7",
+      "t": "在 FigCraft 中變更步道卡片的圓角半徑。"
     }
   }
 }

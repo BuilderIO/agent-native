@@ -5,8 +5,8 @@
       "t": "**是从草图开始，还是基于现有数据库？**前者需要灵活修改设计，后者则需要可靠的导入功能。"
     },
     "alt:dbdiagram-io:quickTake": {
-      "h": "c8033aea2755",
-      "t": "新建 DBML 设计并免费导出 SQL 用 **drawDB**。从 SQL 或实时数据库起步选 **ChartDB**，需要发布图表或在 VS Code 中使用则选 **dbdiagram.io**。"
+      "h": "09a2cf38f408",
+      "t": "新建 DBML 设计并免费导出 SQL 用 **drawDB**。\n从现有 SQL 或在线数据库生成图表选 **ChartDB**。\n需要发布图表或在 VS Code 中使用选 **dbdiagram.io**。"
     },
     "alt:dbdiagram-io:overview": {
       "h": "6e973454ad56",
@@ -149,12 +149,12 @@
       "t": "drawDB 中一个虚构的航班数据库，DBML 文本在关系图旁，底部输入了 crew_members 表"
     },
     "alt:dbdiagram-io:app:drawdb.slides[4].alt": {
-      "h": "36884e8b02b3",
-      "t": "在 drawDB 中，为虚构的 harbor_ferries 表在 Structure 面板的字段编辑器中输入字段名。"
+      "h": "69a22595520e",
+      "t": "在 drawDB 中输入 DBML，添加与 ferries 关联的 sailings 表。"
     },
     "alt:dbdiagram-io:app:drawdb.slides[4].clip.alt": {
-      "h": "36884e8b02b3",
-      "t": "在 drawDB 中，为虚构的 harbor_ferries 表在 Structure 面板的字段编辑器中输入字段名。"
+      "h": "69a22595520e",
+      "t": "在 drawDB 中输入 DBML，添加与 ferries 关联的 sailings 表。"
     },
     "alt:dbdiagram-io:app:drawdb.rev.intro": {
       "h": "d5f5026e5f5c",

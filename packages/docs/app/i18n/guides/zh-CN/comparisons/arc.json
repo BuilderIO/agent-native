@@ -5,8 +5,8 @@
       "t": "**离开 Arc 意味着要决定保留哪些现有配置。**请先保存好链接，尤其是未固定的标签页。"
     },
     "alt:arc:quickTake": {
-      "h": "b4285c1612ca",
-      "t": "想要空间、固定标签页和链接预览就选 **Zen**，但我们未能验证导入功能。**Brave** 支持 Chrome 扩展和手机端，但需要重建标签组。在确认所有账号登录无误之前，请先保留 **Arc**。"
+      "h": "1cd05614805e",
+      "t": "需要空间、固定标签和链接预览选 **Zen**，我们未能验证其导入功能。\n**Brave** 支持 Chrome 扩展和手机端，但需要重新整理标签组。\n确认各网站登录状态之前先保留 **Arc**。"
     },
     "alt:arc:overview": {
       "h": "a3e0034bd980",
@@ -265,8 +265,8 @@
       "t": "Brave 左侧边栏显示五个标签页，页面是虚构的 Larkhollow Journal 杂志，配有湖泊、山峰和海岸灯塔的照片"
     },
     "alt:arc:app:brave.slides[1].alt": {
-      "h": "8d8b2c6a7a82",
-      "t": "Brave 在本地日程页面上方打开了 Shields 面板，显示 Shields 已开启，拦截了 5 个跟踪器、广告等，并展开了高级选项。"
+      "h": "14a8395c5b4c",
+      "t": "NASA 页面上韦伯望远镜 Cosmic Cliffs 图像上方打开的 Brave Shields，显示已拦截 4 个追踪器、广告及其他项目。"
     },
     "alt:arc:app:brave.slides[2].alt": {
       "h": "46833aaba8a3",

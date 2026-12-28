@@ -5,8 +5,8 @@
       "t": "**你的表格需要他人或其他工作表的实时更新吗？**本地工作簿看起来可能没问题，但显示的却是旧数据。"
     },
     "alt:google-sheets:quickTake": {
-      "h": "43afb28d928c",
-      "t": "共享预算表和 IMPORTRANGE 继续用 **Google Sheets**。处理本地 Excel 文件用 **LibreOffice Calc**。在 **GridCraft** 中编辑后，请检查公式计算结果。"
+      "h": "4001dbab7e59",
+      "t": "共享预算表和 IMPORTRANGE 函数继续用 **Google Sheets**。\n处理本地 Excel 文件用 **LibreOffice Calc**。\n在 **GridCraft** 中编辑后，请检查公式计算结果。"
     },
     "alt:google-sheets:overview": {
       "h": "a2ccc71a5d70",

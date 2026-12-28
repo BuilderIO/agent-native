@@ -5,8 +5,8 @@
       "t": "**Começar uma nova edição dá mais opções do que reabrir uma biblioteca do Final Cut.** Trocar de editor também muda como os clipes permanecem vinculados."
     },
     "alt:final-cut-pro:quickTake": {
-      "h": "583361396c2b",
-      "t": "Mantenha o **Final Cut Pro** para bibliotecas existentes e clipes conectados. Use o **Kdenlive** para edições multicâmera no Windows ou Linux e o **Shotcut** para gravações de câmera única com legendas."
+      "h": "9cfdc7a4f514",
+      "t": "Mantenha o **Final Cut Pro** para bibliotecas já existentes e clipes conectados.\nUse o **Kdenlive** para edições multicâmera no Windows ou Linux.\nExperimente o **Shotcut** para gravações de câmera única com legendas."
     },
     "alt:final-cut-pro:overview": {
       "h": "1cf378ff4f20",
@@ -987,6 +987,30 @@
     "alt:final-cut-pro:app:shotcut.rev.bad[3]": {
       "h": "034ced982e8f",
       "t": "**Feche seu projeto antes de sair.** O Shotcut fechou inesperadamente todas as vezes em que não fizemos isso."
+    },
+    "cmp:final-cut-pro:add[1].scope": {
+      "h": "6579396a856b",
+      "t": "Tempos medianos de quatro tarefas · 28 de dezembro de 2026"
+    },
+    "cmp:final-cut-pro:add[1].metric": {
+      "h": "d161345c3e5e",
+      "t": "DaVinci Resolve e quatro editores gratuitos em um Mac"
+    },
+    "cmp:final-cut-pro:add[1].summary": {
+      "h": "71e9f0bac6fb",
+      "t": "**O DaVinci Resolve foi o mais rápido para importar o material e saltar pela edição.** O Concat abriu o projeto bem antes dos outros, e ele e o Resolve terminaram de exportar quase juntos. A edição web do FilmCraft levou cerca de três minutos para exportar. Premiere Pro, Final Cut Pro e CapCut não estavam neste teste."
+    },
+    "cmp:final-cut-pro:add[1].method": {
+      "h": "2a4e098c5e40",
+      "t": "28 de dezembro de 2026 · Testamos a edição gratuita do DaVinci Resolve 21.2.2, o Shotcut 26.11.15, o Kdenlive 26.12.0 e o Concat 0.2.14 para Mac, além da edição web do FilmCraft da versão Get do Desktop 0.2.2425 no Chrome 159.0.8154.113. Todos rodaram em um Mac com chip M2, 16 GB de memória e macOS 26.6.2. A importação foi repetida cinco vezes e as outras tarefas, três. Vale o tempo do meio. Refizemos a segunda rodada de importação nos cinco apps após um problema com a janela de arquivos do Concat. Com a primeira tentativa, o tempo de importação do meio do FilmCraft seria de 2,02 segundos em vez de 2,27. A tarefa pedia áudio a 44,1 kHz. Resolve, Concat e FilmCraft exportaram a 48 kHz, e mantivemos os tempos de exportação deles. Os saltos no Resolve ficaram a até cinco quadros do alvo. Não verificamos isso nos outros apps. Premiere Pro, Final Cut Pro e CapCut não estavam neste teste, e estes tempos não definem nenhuma nota."
+    },
+    "cmp:final-cut-pro:add[1].img[0].alt": {
+      "h": "f7824d7ffc76",
+      "t": "DaVinci Resolve mostrando a linha do tempo da Noruega Ártica e um título de duas linhas sobre a cachoeira."
+    },
+    "cmp:final-cut-pro:add[1].img[0].cap": {
+      "h": "80a4617a2194",
+      "t": "DaVinci Resolve 21.2.2 com a mesma edição, exceto por cortes secos em vez de fusões, sem títulos de abertura ou encerramento (apenas o título de duas linhas sobre a cachoeira) e com a cor ajustada apenas aproximadamente."
     }
   }
 }

@@ -793,12 +793,12 @@
       "t": "在网页版中更改商品 ID"
     },
     "rev:gridcraft:story:compare-and-reshape.b[1].img[0].alt": {
-      "h": "070af4902fea",
-      "t": "GridCraft 的 Sheet1 上有一张 2 行的月度表格。执行 Data 菜单中的 Unpivot Columns 后，会在新工作表上创建一张 6 行的反透视表格；随后 Undo 会移除新工作表，回到初始状态。"
+      "h": "5b2bbd6bca4d",
+      "t": "GridCraft 将三列月度数据在新工作表中转换为九行，并保持原表不变。"
     },
     "rev:gridcraft:story:compare-and-reshape.b[1].img[0].detail": {
-      "h": "8a994c7817a0",
-      "t": "每行包含 3 个月的 2 行数据，在新工作表上会变成 6 行。"
+      "h": "4df51d8fe31b",
+      "t": "每行包含三个月的三行数据会在新工作表中变成九行。"
     },
     "rev:gridcraft:story:formulas.b[3].img[0].alt": {
       "h": "7c8972bc667f",

@@ -5,8 +5,8 @@
       "t": "**¿Quién mantendrá una copia de seguridad de tus fotos?** Gestionar tu propia biblioteca te da control y te hace responsable de una segunda copia."
     },
     "alt:google-photos:quickTake": {
-      "h": "8823decadd44",
-      "t": "Elige **Google Photos** para copias de seguridad familiares automáticas o **Ente Photos** para almacenamiento alojado y cifrado. Para buscar caras en tu propio hardware, usa el servidor completo de **Immich**. La edición Get lo omite."
+      "h": "ce20c747f54d",
+      "t": "Elige **Google Photos** para copias de seguridad familiares automáticas.\nEscoge **Ente Photos** para almacenamiento alojado y cifrado.\nPara búsqueda facial en tu propio equipo, usa el servidor completo de **Immich**. La edición Get lo omite."
     },
     "alt:google-photos:overview": {
       "h": "ea445216d57e",

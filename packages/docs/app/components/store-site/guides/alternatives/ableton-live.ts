@@ -11,7 +11,7 @@ export const abletonLiveAlternatives: AlternativesGuide = {
   ],
   lead: "**Starting a track from loops is easier than moving a Live set with its instruments and plug-ins intact.**",
   quickTake:
-    "Keep **Ableton Live** for VST plug-ins. Try **Helio** for melodies or **openDAW** for built-in instruments. To record vocals in openDAW, use its website. The Get edition lacks microphone recording.",
+    "Keep **Ableton Live** for VST plug-ins.\nTry **Helio** for writing melodies.\nChoose **openDAW** for its built-in instruments. To record vocals, use the website. The Get edition lacks microphone recording.",
   overview:
     "openDAW is the closer match, with a timeline, a mixer, a loop launcher and its own instruments, but **it can’t load your VST plug-ins**. Helio is for melodies and chords, and can’t record a voice or guitar. To move a song to either one, export its parts from Live as audio or MIDI.",
   original: {

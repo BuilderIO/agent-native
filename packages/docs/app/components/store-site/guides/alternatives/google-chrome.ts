@@ -13,7 +13,7 @@ export const googleChromeAlternatives: AlternativesGuide = {
   ],
   lead: "**One reason to leave Chrome is to keep using an extension Chrome dropped.** Where can you still use the original uBlock Origin?",
   quickTake:
-    "**Firefox** is the best all-rounder. Keeping your Chrome extensions? **Brave**. Drowning in tabs? **Zen** has excellent project workspaces.",
+    "**Firefox** is the best all-rounder.\n**Brave** lets you keep your Chrome extensions.\n**Zen** organizes tabs into workspaces for each project.",
   overview:
     "Firefox translates pages on your device and imports your Chrome bookmarks. Brave says it uses the same extension store as Chrome and blocks third-party ads from the start. **Zen gives each project its own space, but needs Firefox add-ons.**",
   original: {
@@ -131,8 +131,8 @@ export const googleChromeAlternatives: AlternativesGuide = {
       bad: "**Brave has its own sync.** If you want your tabs on your phone, you’ll need Brave there too. One person also reports seeing more checks that they’re human.",
       slides: [
         {
-          src: "/store-preview/guides/google-chrome/brave-shields.webp?v=6cf9374530",
-          alt: "Brave with the Shields panel open over a local schedule page, showing Shields up, 5 trackers, ads, and more blocked, and the expanded advanced options",
+          src: "/store-preview/guides/google-chrome/brave-shields.webp?v=c12fa66997",
+          alt: "Brave Shields over Webb’s Cosmic Cliffs on a NASA page, showing four trackers, ads and other items blocked.",
           width: 1280,
           height: 800,
         },
@@ -313,22 +313,22 @@ export const googleChromeAlternatives: AlternativesGuide = {
         "**Firefox is a free open-source browser not built on Chrome’s engine.** It uses its own add-ons, not the Chrome Web Store.",
       slides: [
         {
-          src: "/store-preview/guides/google-chrome/firefox-earth.webp",
-          alt: "Firefox on macOS open on NASA's Earth page, with the Earth tab and science.nasa.gov address bar visible above a photo of Earth from space beside the words Earth, Your home. Our mission.",
-          width: 2312,
-          height: 1636,
+          src: "/store-preview/guides/google-chrome/firefox-tab-groups.webp",
+          alt: "Firefox with vertical tabs grouped under Japan trip and Try this food beside a guide to Kyoto.",
+          width: 1280,
+          height: 800,
         },
         {
-          src: "/store-preview/guides/google-chrome/firefox-moon-readerview.webp",
-          alt: "Firefox on macOS in Reader View on NASA's Moon page, with Earth, Mars and Earth's Moon tabs and the science.nasa.gov address bar above the article Earth's Moon by Caela Barry and its Reader View controls on the left",
-          width: 2312,
-          height: 1636,
+          src: "/store-preview/guides/google-chrome/firefox-reader-view.webp",
+          alt: "The Gift of the Magi by O. Henry in Firefox Reader View.",
+          width: 1280,
+          height: 800,
         },
         {
-          src: "/store-preview/guides/google-chrome/firefox-apollo11.webp",
-          alt: "Firefox on macOS open on NASA's Apollo 11 page, with the Apollo 11 tab and nasa.gov address bar above the mission facts and a photo of Buzz Aldrin on the Moon facing the deployed U.S. flag",
-          width: 2312,
-          height: 1636,
+          src: "/store-preview/guides/google-chrome/firefox-picture-in-picture.webp",
+          alt: "Spring playing in a floating Firefox window over a recipe for okonomiyaki.",
+          width: 1280,
+          height: 800,
         },
       ],
       review: {

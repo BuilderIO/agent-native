@@ -13,7 +13,7 @@ export const arcAlternatives: AlternativesGuide = {
   ],
   lead: "**Leaving Arc means deciding which parts of your setup to keep.** Save your links first, especially unpinned tabs.",
   quickTake:
-    "Choose **Zen** for spaces, pins and link previews. We couldn’t verify the import. **Brave** supports Chrome extensions and phones, but you’ll rebuild groups. Keep **Arc** until you’ve checked sign-ins.",
+    "Choose **Zen** for spaces, pins and link previews. We couldn’t verify the import.\n**Brave** supports Chrome extensions and phones, but you’ll rebuild groups.\nKeep **Arc** until you’ve checked sign-ins.",
   overview:
     "Zen says it can import your spaces, folders and pinned tabs. Brave lets you use Chrome extensions, but **spaces come back as tab groups you rebuild yourself**. **Arc’s own list of links is the fallback for both**, covering the tabs neither importer takes.",
   original: {
@@ -198,8 +198,8 @@ export const arcAlternatives: AlternativesGuide = {
           height: 900,
         },
         {
-          src: "/store-preview/guides/google-chrome/brave-shields.webp?v=6cf9374530",
-          alt: "Brave with the Shields panel open over a local schedule page, showing Shields up, 5 trackers, ads, and more blocked, and the expanded advanced options",
+          src: "/store-preview/guides/google-chrome/brave-shields.webp?v=c12fa66997",
+          alt: "Brave Shields over Webb’s Cosmic Cliffs on a NASA page, showing four trackers, ads and other items blocked.",
           width: 1280,
           height: 800,
         },

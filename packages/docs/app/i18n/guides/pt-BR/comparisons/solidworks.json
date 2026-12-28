@@ -5,8 +5,8 @@
       "t": "**Um fornecedor pode abrir sua peça e ainda assim não ter como editar o esboço que a moldou.** O que precisa sobreviver à transferência?"
     },
     "alt:solidworks:quickTake": {
-      "h": "5d4014f856e7",
-      "t": "**SOLIDWORKS** se fornecedores editam esboços e acoplamentos. **SolidCraft** para peças no navegador que você imprime. **FreeCAD** quando desenhos e planejamento CNC vêm junto."
+      "h": "9d56177a659d",
+      "t": "**SOLIDWORKS** se fornecedores editam esboços e posicionamentos.\n**SolidCraft** para peças no navegador que você mesmo imprime.\n**FreeCAD** quando desenhos técnicos e planejamento CNC entram em cena."
     },
     "alt:solidworks:overview": {
       "h": "05d770bbc905",
@@ -117,8 +117,8 @@
       "t": "Uma peça no SolidCraft cortada para mostrar o interior, com hachuras nas faces do corte"
     },
     "alt:solidworks:app:solidcraft.slides[1].alt": {
-      "h": "bc379eb6efb9",
-      "t": "Uma placa cinza com um cilindro elevado e dois furos no SolidCraft. Ao arrastar, a vista gira cerca de um terço do caminho ao redor da peça e depois volta à posição inicial."
+      "h": "3e69444c1bae",
+      "t": "Girando uma peça no SolidCraft e voltando à vista inicial."
     },
     "alt:solidworks:app:solidcraft.rev.intro": {
       "h": "811b6f5de426",
@@ -765,8 +765,8 @@
       "t": "Ainda não foi possível testar"
     },
     "alt:solidworks:app:solidcraft.slides[1].clip.alt": {
-      "h": "bc379eb6efb9",
-      "t": "Uma placa cinza com um cilindro elevado e dois furos no SolidCraft. Ao arrastar, a vista gira cerca de um terço do caminho ao redor da peça e depois volta à posição inicial."
+      "h": "3e69444c1bae",
+      "t": "Girando uma peça no SolidCraft e voltando à vista inicial."
     },
     "alt:solidworks:app:solidcraft.slides[0].caption": {
       "h": "05c4669b86cc",

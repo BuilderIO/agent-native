@@ -5,8 +5,8 @@
       "t": "**Vérifiez l’extension avant de déplacer des diagrammes Visio vers draw.io.** Il ouvre les fichiers VSDX modernes mais laisse les anciens fichiers VDX derrière."
     },
     "alt:lucidchart:quickTake": {
-      "h": "1c67f16d1edd",
-      "t": "**Lucidchart** pour diagrammes formels d’équipe et échange Visio. **draw.io** pour modèles formels soignés. **Excalidraw** pour croquis en direct, même depuis du texte Mermaid."
+      "h": "e69744da3894",
+      "t": "**Lucidchart** pour les diagrammes d'équipe formels et les échanges Visio.\n**draw.io** pour des modèles formels soignés.\n**Excalidraw** pour des croquis en direct, même à partir de texte Mermaid."
     },
     "alt:lucidchart:overview": {
       "h": "72f5856618fb",

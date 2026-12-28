@@ -5,8 +5,8 @@
       "t": "**Une maquette peut mal s’afficher dans une autre application et revenir intacte dans Figma.** Que verra votre équipe ?"
     },
     "alt:figma:quickTake": {
-      "h": "8320ba3e1fef",
-      "t": "**OpenPencil** pour une modification de texte rapide que tu renverras dans Figma. **FigCraft** a plus de sens pour un prototype en solo. Garde **Figma** pour une équipe qui édite le même fichier ensemble."
+      "h": "aacb32aa1836",
+      "t": "**OpenPencil** pour une modification rapide de texte à renvoyer dans Figma.\n**FigCraft** est plus adapté à un prototype en solo.\nGardez **Figma** pour une équipe qui modifie le même fichier ensemble."
     },
     "alt:figma:overview": {
       "h": "3b33c0812f29",
@@ -809,12 +809,28 @@
       "t": "La note de FigCraft porte sur la consultation du même fichier que dans Figma, pas sur la modification. OpenPencil et Agent-Native Design ont été notés sur la modification."
     },
     "alt:figma:app:figcraft.slides[0].alt": {
-      "h": "0872cc2da6cf",
-      "t": "Six cartes de voyage passent sur moins de colonnes à mesure que la page rétrécit dans FigCraft."
+      "h": "ec3d0e672baf",
+      "t": "Modification d’un écran d’application de randonnée dans FigCraft avec une photo de sentier et un bouton Start hike."
     },
     "alt:figma:app:figcraft.slides[0].clip.alt": {
-      "h": "0872cc2da6cf",
-      "t": "Six cartes de voyage passent sur moins de colonnes à mesure que la page rétrécit dans FigCraft."
+      "h": "ec3d0e672baf",
+      "t": "Modification d’un écran d’application de randonnée dans FigCraft avec une photo de sentier et un bouton Start hike."
+    },
+    "alt:figma:app:figcraft.slides[1].alt": {
+      "h": "0219ba218837",
+      "t": "Ajustement de la mise en page des cartes de sentiers d’une application de randonnée dans FigCraft."
+    },
+    "alt:figma:app:figcraft.slides[1].clip.alt": {
+      "h": "0219ba218837",
+      "t": "Ajustement de la mise en page des cartes de sentiers d’une application de randonnée dans FigCraft."
+    },
+    "alt:figma:app:figcraft.slides[2].alt": {
+      "h": "f79485ffdcb7",
+      "t": "Modification du rayon d’angle d’une carte de sentier dans FigCraft."
+    },
+    "alt:figma:app:figcraft.slides[2].clip.alt": {
+      "h": "f79485ffdcb7",
+      "t": "Modification du rayon d’angle d’une carte de sentier dans FigCraft."
     }
   }
 }

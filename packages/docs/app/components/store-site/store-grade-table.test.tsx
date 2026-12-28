@@ -33,7 +33,12 @@ import { display, letterGrade } from "./store-grade";
 import { localizedFileSample } from "./store-grade-labels";
 import { gradePanels, PreviewGrades } from "./store-grade-preview";
 import type { GradeReasons } from "./store-grade-reasons";
-import { appGrades, GradeTable, originalGrades } from "./store-grade-table";
+import {
+  appGrades,
+  GradeTable,
+  originalGrades,
+  QuickTake,
+} from "./store-grade-table";
 import { featureReportMarkdown } from "./store-photo-report-data";
 import { Price, priceText } from "./store-price";
 import {
@@ -2353,6 +2358,18 @@ it.each(["de-DE", "hi-IN"] as const)(
     }
   },
 );
+
+it("keeps each recommendation with its qualification in a separate list item", () => {
+  const text = alternativesGuide("arc")?.quickTake;
+  assert.isDefined(text);
+  const { getAllByRole } = render(<QuickTake text={text} />);
+  const choices = getAllByRole("listitem");
+  expect(choices).toHaveLength(3);
+  expect(choices.at(0)?.textContent).toContain("Zen");
+  expect(choices.at(0)?.textContent).toContain("verify the import");
+  expect(choices.at(1)?.textContent).toContain("Brave");
+  expect(choices.at(2)?.textContent).toContain("Arc");
+});
 
 it("names Firefox in the Chrome Quick take and counts bookmark imports", () => {
   const chrome = alternativesGuide("google-chrome");

@@ -721,12 +721,12 @@
       "t": "Dans la version que vous installez ici, un trait rapide à la souris paraissait lisse, mais **modifier la taille ou la dureté du pinceau n’a pas modifié le trait**."
     },
     "rev:photocraft:story:brush-strokes.clip.alt": {
-      "h": "be818efaafa0",
-      "t": "L’éditeur web PhotoCraft sur un canevas blanc vierge avec l’outil Pinceau sélectionné où glisser sur le canevas peint une courbe en S noire lisse et met à jour l’histogramme, puis annuler vide le canevas jusqu’au blanc"
+      "h": "6db52bff5e06",
+      "t": "Coups de pinceau tracés sur la photo d’un phare côtier dans l’espace de travail par défaut de PhotoCraft."
     },
     "rev:photocraft:story:removing-objects.clip.alt": {
-      "h": "f8c755c8441d",
-      "t": "Éditeur web PhotoCraft avec une photo de ciel synthétique où le Pinceau correcteur localisé supprime une petite tache de poussière sombre dans le ciel dégagé, puis Annuler restaure l’image d’origine avec la tache"
+      "h": "f0d5796d1b97",
+      "t": "Suppression d’une bouée de sauvetage sur le sable d’une plage avec l’outil de retouche dans l’espace de travail par défaut de PhotoCraft."
     },
     "rev:photocraft:compat.warning": {
       "h": "28e51189ed61",

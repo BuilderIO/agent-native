@@ -5,8 +5,8 @@
       "t": "**你應該保留檔案的哪個版本？** 合併時，VS Code 將衝突的雙方放在結果上方。"
     },
     "alt:vs-code:quickTake": {
-      "h": "6600b1a6bd85",
-      "t": "**VS Code** 適合目錄規模、Copilot、Live Share 和筆記本。**VS Code (OSS)** 適合 Open VSX 代理。**Zed** 適合速度、Vim 和即時協作。"
+      "h": "1f7bdfe97b04",
+      "t": "需要龐大擴充套件庫、Copilot、Live Share 與筆記本支援就選 **VS Code**。\n使用 Open VSX 代理工具可選 **VS Code (OSS)**。\n追求速度、Vim 模式與即時協作就選 **Zed**。"
     },
     "alt:vs-code:overview": {
       "h": "27fa375708e3",

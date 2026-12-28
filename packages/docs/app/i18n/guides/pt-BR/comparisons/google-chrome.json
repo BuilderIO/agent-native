@@ -5,8 +5,8 @@
       "t": "**Um motivo para sair do Chrome é continuar usando uma extensão que o Chrome abandonou.** Onde você ainda pode usar o uBlock Origin original?"
     },
     "alt:google-chrome:quickTake": {
-      "h": "cd74b4fedfab",
-      "t": "**Firefox** é o melhor faz-tudo. Quer manter suas extensões do Chrome? **Brave**. Afogando em abas? **Zen** tem excelentes espaços de projeto."
+      "h": "8cf82c78e1f4",
+      "t": "**Firefox** é a opção mais equilibrada no geral.\n**Brave** permite manter suas extensões do Chrome.\n**Zen** organiza abas em workspaces para cada projeto."
     },
     "alt:google-chrome:overview": {
       "h": "118cdc4a2902",
@@ -145,8 +145,8 @@
       "t": "**O Brave tem sua própria sincronização.** Se você quer suas abas no celular, vai precisar do Brave lá também. Uma pessoa também relata ver mais verificações de que é humano."
     },
     "alt:google-chrome:app:brave.slides[0].alt": {
-      "h": "8d8b2c6a7a82",
-      "t": "Brave com o painel Shields aberto sobre uma página de agenda local, mostrando Shields ativado, 5 rastreadores, anúncios e mais bloqueados, e as opções avançadas expandidas"
+      "h": "14a8395c5b4c",
+      "t": "Brave Shields sobre os Cosmic Cliffs do telescópio Webb em uma página da NASA, mostrando quatro rastreadores, anúncios e outros itens bloqueados."
     },
     "alt:google-chrome:app:brave.slides[1].alt": {
       "h": "8fd3b09a2b2a",
@@ -853,16 +853,16 @@
       "t": "Google Chrome com guias na barra lateral esquerda, mostrando a página do NASA Earth Observatory"
     },
     "alt:google-chrome:app:firefox.slides[0].alt": {
-      "h": "9e0136c0c178",
-      "t": "Firefox no macOS aberto na página Earth da NASA, com a aba Earth e a barra de endereços science.nasa.gov visíveis acima de uma foto da Terra vista do espaço, ao lado das palavras Earth, Your home. Our mission."
+      "h": "9453ba58f4d5",
+      "t": "Firefox com abas verticais agrupadas em Japan trip e Try this food ao lado de um guia de Quioto."
     },
     "alt:google-chrome:app:firefox.slides[1].alt": {
-      "h": "d216d2dfcb2b",
-      "t": "Firefox no macOS em Reader View na página da Lua da NASA, com as abas Terra, Marte e Lua da Terra e a barra de endereços science.nasa.gov acima do artigo Earth's Moon, de Caela Barry, e seus controles de Reader View à esquerda"
+      "h": "5deda5df7a49",
+      "t": "The Gift of the Magi, de O. Henry, no modo de leitura do Firefox."
     },
     "alt:google-chrome:app:firefox.slides[2].alt": {
-      "h": "0110f1751c41",
-      "t": "Firefox no macOS aberto na página Apollo 11 da NASA, com a aba Apollo 11 e a barra de endereços nasa.gov acima dos fatos da missão e uma foto de Buzz Aldrin na Lua voltado para a bandeira dos EUA implantada"
+      "h": "f844a6c06b99",
+      "t": "Spring em reprodução em uma janela flutuante do Firefox sobre uma receita de okonomiyaki."
     },
     "alt:google-chrome:app:zen.slides[1].alt": {
       "h": "075fedb677a3",

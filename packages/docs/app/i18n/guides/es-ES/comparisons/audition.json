@@ -5,8 +5,8 @@
       "t": "**Para un pódcast, quizá solo necesites limpiar una voz.** Una mezcla completa requiere controlar cómo suenan juntas varias pistas."
     },
     "alt:audition:quickTake": {
-      "h": "c2ebc06240cd",
-      "t": "Usa **Audacity** para eliminar ruido constante de la narración, **SoundCraft** para mezclar pistas limpias y **Adobe Audition** para reparaciones complejas o entregas en OMF."
+      "h": "ae735c48ef30",
+      "t": "Usa **Audacity** para quitar ruido constante de una narración.\nElige **SoundCraft** para mezclar pistas limpias.\nQuédate con **Adobe Audition** para reparaciones difíciles o entregas OMF."
     },
     "alt:audition:overview": {
       "h": "d6bd6acf4af9",
@@ -129,12 +129,12 @@
       "t": "Kevin MacLeod"
     },
     "alt:audition:app:audacity.slides[1].alt": {
-      "h": "8c3da430ac1e",
-      "t": "Una frase hablada en Audacity 4 con una palabra resaltada de 1.18 a 1.74 segundos. Un barrido suave sustituye la palabra seleccionada por un bloque sólido de tono senoidal de 1,000 Hz, y luego restaura la forma de onda hablada. Recortado."
+      "h": "6f14357db6b9",
+      "t": "Recortando una grabación de voz en el segundo 59 en Audacity y deshaciendo el corte."
     },
     "alt:audition:app:audacity.slides[1].clip.alt": {
-      "h": "8c3da430ac1e",
-      "t": "Una frase hablada en Audacity 4 con una palabra resaltada de 1.18 a 1.74 segundos. Un barrido suave sustituye la palabra seleccionada por un bloque sólido de tono senoidal de 1,000 Hz, y luego restaura la forma de onda hablada. Recortado."
+      "h": "6f14357db6b9",
+      "t": "Recortando una grabación de voz en el segundo 59 en Audacity y deshaciendo el corte."
     },
     "alt:audition:app:audacity.rev.intro": {
       "h": "ddba946d58f5",

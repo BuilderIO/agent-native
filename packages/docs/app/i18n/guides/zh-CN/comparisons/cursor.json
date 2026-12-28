@@ -5,8 +5,8 @@
       "t": "**你是希望由编辑器来规划并修改代码，还是已经有了顺手的编程智能体？**"
     },
     "alt:cursor:quickTake": {
-      "h": "c33a92a63742",
-      "t": "想要 Tab 补全、可编辑计划和检查点就选 **Cursor**。搭配 Claude Code 或 Codex 可以试试 **Zed**。如果你的扩展在 Open VSX 上且喜欢熟悉的界面布局，就选 **VS Code (OSS)**。"
+      "h": "1574c8eac8d6",
+      "t": "需要 Tab 补全、可编辑计划和检查点选 **Cursor**。\n搭配 Claude Code 或 Codex 可以试试 **Zed**。\n如果你的扩展都在 Open VSX 上且想要熟悉布局，选 **VS Code (OSS)**。"
     },
     "alt:cursor:overview": {
       "h": "53955bbbc502",

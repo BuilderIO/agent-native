@@ -85,12 +85,12 @@
       "t": "VS Code (OSS) 中打开着一个笔记本文件"
     },
     "rev:code-server:slides[0].alt": {
-      "h": "101195dd15c5",
-      "t": "VS Code (OSS) 中打开着一个 TypeScript 文件。搜索 morning 一词后，第 1 行和第 4 行中的匹配项会高亮显示。底部输入了一条注释，随后将其删除，文件恢复到原来的样子。"
+      "h": "04f40ca89d08",
+      "t": "在 VS Code (OSS) 中编辑 TypeScript 文件里的 buildAgenda 函数。"
     },
     "rev:code-server:slides[0].clip.alt": {
-      "h": "101195dd15c5",
-      "t": "VS Code (OSS) 中打开着一个 TypeScript 文件。搜索 morning 一词后，第 1 行和第 4 行中的匹配项会高亮显示。底部输入了一条注释，随后将其删除，文件恢复到原来的样子。"
+      "h": "04f40ca89d08",
+      "t": "在 VS Code (OSS) 中编辑 TypeScript 文件里的 buildAgenda 函数。"
     },
     "rev:code-server:slides[1].alt": {
       "h": "a1393e3ab1ca",

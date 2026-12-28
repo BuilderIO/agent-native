@@ -5,8 +5,8 @@
       "t": "**Un proveedor puede abrir tu pieza y aun así no tener forma de editar el boceto que le dio forma.** ¿Qué debe sobrevivir a la entrega?"
     },
     "alt:solidworks:quickTake": {
-      "h": "5d4014f856e7",
-      "t": "**SOLIDWORKS** si los proveedores editan bocetos y relaciones. **SolidCraft** para piezas en el navegador que imprimes tú. **FreeCAD** cuando vienen dibujos y planificación CNC."
+      "h": "9d56177a659d",
+      "t": "**SOLIDWORKS** si los proveedores editan bocetos y relaciones de posición.\n**SolidCraft** para piezas en el navegador que imprimes tú mismo.\n**FreeCAD** cuando se suman planos y planificación CNC."
     },
     "alt:solidworks:overview": {
       "h": "05d770bbc905",
@@ -117,8 +117,8 @@
       "t": "Una pieza de SolidCraft seccionada para mostrar el interior, con las caras de corte rayadas"
     },
     "alt:solidworks:app:solidcraft.slides[1].alt": {
-      "h": "bc379eb6efb9",
-      "t": "Una placa gris con un cilindro elevado y dos agujeros en SolidCraft. Al arrastrar, la vista gira aproximadamente un tercio de vuelta alrededor de la pieza y luego vuelve a su posición inicial."
+      "h": "3e69444c1bae",
+      "t": "Girando una pieza en SolidCraft y volviendo a la vista inicial."
     },
     "alt:solidworks:app:solidcraft.rev.intro": {
       "h": "811b6f5de426",
@@ -765,8 +765,8 @@
       "t": "Aún no se puede probar"
     },
     "alt:solidworks:app:solidcraft.slides[1].clip.alt": {
-      "h": "bc379eb6efb9",
-      "t": "Una placa gris con un cilindro elevado y dos agujeros en SolidCraft. Al arrastrar, la vista gira aproximadamente un tercio de vuelta alrededor de la pieza y luego vuelve a su posición inicial."
+      "h": "3e69444c1bae",
+      "t": "Girando una pieza en SolidCraft y volviendo a la vista inicial."
     },
     "alt:solidworks:app:solidcraft.slides[0].caption": {
       "h": "05c4669b86cc",

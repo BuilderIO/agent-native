@@ -1063,7 +1063,7 @@ const koKR = {
       "cadcraft-group-circles":
         "독립된 원을 지름별로 비교하고 레이어별로 중심 좌표를 복사합니다.",
       "filmcraft-copy-chapters":
-        "타임라인 마커를 YouTube 챕터로 미리 보고 타임스탬프를 복사하세요.",
+        "YouTube 동영상용으로 마커에서 챕터 타임스탬프를 복사합니다.",
       "filmcraft-zoom-clicks":
         "기록한 클릭을 동영상 클립에서 편집할 수 있는 줌 키프레임으로 변환하세요.",
       "zed-test-screenshot":
@@ -1122,7 +1122,7 @@ const koKR = {
       "presenton-comments": "@Claude에게 슬라이드 다듬기를 요청합니다.",
       "presenton-flag-overflow": "텍스트가 잘린 슬라이드로 이동합니다.",
       "pireel-import-captions":
-        "SRT 파일을 타임라인에서 편집할 수 있는 자막으로 가져옵니다.",
+        "Import SRT를 클릭하고 .srt 파일을 선택해 편집 가능한 자막을 타임라인에 추가합니다.",
       "pireel-correct-all":
         "자막 시간을 바꾸지 않고 각 자막 안에서 반복되는 텍스트를 바꿉니다.",
       "musescore-find-parallels":
@@ -1329,7 +1329,7 @@ const koKR = {
       "dbeaver-copy-mermaid":
         "편집 가능한 데이터베이스 관계 다이어그램을 README에 바로 붙여넣으세요.",
       "ghostty-toggle-tabs":
-        "사이에 다른 탭이 여섯 개 있어도 로그와 셸 사이를 바로 오갈 수 있습니다.",
+        "Command+B를 눌러 Shell과 Logs 사이를 전환합니다. 데모에서는 가상의 출력을 사용합니다.",
       "zed-compare-syntax":
         "서식 수정이 가득한 파일에서 바뀐 표현식 하나만 확인하세요.",
       "zed-open-workspace":

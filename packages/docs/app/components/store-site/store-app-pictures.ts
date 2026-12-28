@@ -375,15 +375,15 @@ const pictures: Record<string, AppPicture[]> = {
   "chrome-devtools": [
     {
       src: "/store-preview/apps/chrome-devtools.webp",
-      width: 1280,
-      height: 800,
-      alt: "Chrome DevTools Elements panel beside a dark Pulse Analytics dashboard with API latency, checkout conversion and error rate cards and an active feature flags list",
+      width: 1440,
+      height: 1080,
+      alt: "Inspecting the agent-native.com headline in Chrome DevTools, with its element and styles beside the page.",
     },
     {
       src: "/store-preview/apps/chrome-devtools-2.webp",
       width: 1440,
-      height: 900,
-      alt: "A wider Chrome DevTools view of the same Pulse Analytics dashboard, with the Elements panel and a longer Styles list for the body element including the user agent stylesheet",
+      height: 1200,
+      alt: "Chrome DevTools docked at the bottom, showing a button’s box model.",
     },
   ],
   comfyui: [

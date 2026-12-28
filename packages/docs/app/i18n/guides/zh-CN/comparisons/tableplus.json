@@ -5,8 +5,8 @@
       "t": "**免费数据库客户端或许就能满足日常查询。**但如果要可视化编辑表结构或对比整张表，就可能需要更高级的版本。"
     },
     "alt:tableplus:quickTake": {
-      "h": "8624a89a5907",
-      "t": "需要 iPhone 端、实时仪表盘和图表编辑用 **TablePlus**。**DBeaver** 可免费处理 SQL，**DbGate** 则包含 MongoDB，不过两者的图表和高级对比功能均需付费。"
+      "h": "8fe2e4903252",
+      "t": "需要 iPhone 端、实时仪表盘和图表编辑时用 **TablePlus**。\n**DBeaver** 免费处理 SQL，图表和高级对比功能需另付费。\n**DbGate** 支持 MongoDB，但图表和高级对比同样收费。"
     },
     "alt:tableplus:overview": {
       "h": "931b302c6983",

@@ -5,8 +5,8 @@
       "t": "**普段のMac操作はFinderのままにして、フォルダー間でファイルを整理するときだけ別のファイルマネージャーを開くこともできます。**"
     },
     "alt:finder:quickTake": {
-      "h": "11a6ed646676",
-      "t": "iCloud、AirDrop、古いMacには**Finder**を使いましょう。macOS 26で2画面並べて整理するなら**RustyFiles**、頻繁なファイル移動やサーバー接続には**muCommander**を追加してみてください。"
+      "h": "75afb61d1baf",
+      "t": "iCloud、AirDrop、古いMacでは**Finder**を使用してください。\nmacOS 26で2画面並べて整理するなら**RustyFiles**を追加してください。\n頻繁なファイル移動やサーバー接続には**muCommander**を選びましょう。"
     },
     "alt:finder:overview": {
       "h": "3de42817d03a",

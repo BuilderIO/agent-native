@@ -225,8 +225,8 @@
       "t": "你仍可能在 Brave 自带的起始页上看到广告。"
     },
     "rev:brave:story:can-it-block-ads-without-any-setup.b[2].img[0].alt": {
-      "h": "8d8b2c6a7a82",
-      "t": "Brave 在本地日程页面上打开 Shields 面板，显示 Shields 已开启，已阻止 5 个跟踪器、广告等，并展开了高级选项"
+      "h": "14a8395c5b4c",
+      "t": "NASA 页面上韦伯望远镜 Cosmic Cliffs 图像上方打开的 Brave Shields，显示已拦截 4 个追踪器、广告及其他项目。"
     },
     "rev:brave:story:can-it-block-ads-without-any-setup.b[2].img[0].detail": {
       "h": "106bd5433860",
@@ -281,8 +281,8 @@
       "t": "**浏览器本身仍可能显示广告。**一位用户因为起始页上的广告离开了 Brave。"
     },
     "rev:brave:story:can-i-turn-off-the-crypto-and-the-sponsored-ads.b[3].img[0].alt": {
-      "h": "be21f54dcef8",
-      "t": "Brave 的起始页采用纯色背景并带有搜索框。下方统计显示已拦截 0 个跟踪器和广告；奖励面板会提供奖励，但在你启用前不会生效"
+      "h": "74b79a55e9a6",
+      "t": "Brave 新标签页，显示已拦截的追踪器和广告数量。"
     },
     "rev:brave:story:can-i-turn-off-the-crypto-and-the-sponsored-ads.b[3].img[0].detail": {
       "h": "d0b3b9edd263",

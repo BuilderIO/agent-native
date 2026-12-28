@@ -216,6 +216,18 @@ export function AppDetail({ app }: { app: App }) {
           </div>
           {appMods.length > 0 && (
             <StoreSectionNav
+              action={
+                canOpenInDesktop &&
+                isListed(app.id) && (
+                  <StoreActions
+                    guide
+                    type="app"
+                    id={app.id}
+                    align="end"
+                    hidePublisherLink
+                  />
+                )
+              }
               label={t("store.storeName")}
               sections={[
                 { id: "overview", label: t("store.overview") },

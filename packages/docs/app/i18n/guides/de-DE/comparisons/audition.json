@@ -5,8 +5,8 @@
       "t": "**Für einen Podcast musst du vielleicht nur eine Stimme bereinigen.** Ein kompletter Mix erfordert Kontrolle darüber, wie mehrere Spuren zusammen klingen."
     },
     "alt:audition:quickTake": {
-      "h": "c2ebc06240cd",
-      "t": "Nutze **Audacity**, um gleichmäßiges Rauschen aus Sprachaufnahmen zu entfernen, **SoundCraft** zum Abmischen sauberer Spuren und **Adobe Audition** für schwierige Reparaturen oder OMF-Übergaben."
+      "h": "ae735c48ef30",
+      "t": "Nutze **Audacity**, um gleichmäßiges Rauschen aus Sprachaufnahmen zu entfernen.\nWähle **SoundCraft**, um saubere Spuren abzumischen.\nBleib bei **Adobe Audition** für schwierige Reparaturen oder OMF-Übergaben."
     },
     "alt:audition:overview": {
       "h": "d6bd6acf4af9",
@@ -129,12 +129,12 @@
       "t": "Kevin MacLeod"
     },
     "alt:audition:app:audacity.slides[1].alt": {
-      "h": "8c3da430ac1e",
-      "t": "Ein gesprochener Satz in Audacity 4 mit einem Wort hervorgehoben von 1.18 bis 1.74 Sekunden. Ein weiches Wischen ersetzt das ausgewählte Wort durch einen massiven 1,000-Hz-Sinus-Tonblock und stellt dann die gesprochene Wellenform wieder her. Zugeschnitten."
+      "h": "6f14357db6b9",
+      "t": "Eine Sprachaufnahme bei 59 Sekunden in Audacity zuschneiden und den Schnitt rückgängig machen."
     },
     "alt:audition:app:audacity.slides[1].clip.alt": {
-      "h": "8c3da430ac1e",
-      "t": "Ein gesprochener Satz in Audacity 4 mit einem Wort hervorgehoben von 1.18 bis 1.74 Sekunden. Ein weiches Wischen ersetzt das ausgewählte Wort durch einen massiven 1,000-Hz-Sinus-Tonblock und stellt dann die gesprochene Wellenform wieder her. Zugeschnitten."
+      "h": "6f14357db6b9",
+      "t": "Eine Sprachaufnahme bei 59 Sekunden in Audacity zuschneiden und den Schnitt rückgängig machen."
     },
     "alt:audition:app:audacity.rev.intro": {
       "h": "ddba946d58f5",

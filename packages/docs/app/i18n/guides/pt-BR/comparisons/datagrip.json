@@ -5,8 +5,8 @@
       "t": "**Você costuma mais navegar e exportar dados ou alterar a estrutura do banco de dados?** Renomear uma coluna pode quebrar consultas salvas."
     },
     "alt:datagrip:quickTake": {
-      "h": "e8b8818266ad",
-      "t": "Escolha o **DataGrip** para pré-visualizar renomeações e gerar scripts de esquema. O **DBeaver** se conecta a muitos tipos de banco de dados de graça. O **DbGate** lida com MongoDB e exporta CSV ou JSON."
+      "h": "dc6f2d4a7eec",
+      "t": "Escolha o **DataGrip** para pré-visualizar renomeações e gerar scripts de esquema.\n**DBeaver** se conecta a muitos tipos de banco de dados de graça.\n**DbGate** lida com MongoDB e exporta CSV ou JSON."
     },
     "alt:datagrip:overview": {
       "h": "402a820c396f",

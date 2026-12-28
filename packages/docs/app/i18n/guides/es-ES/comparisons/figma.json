@@ -5,8 +5,8 @@
       "t": "**Un diseño puede verse mal en otra aplicación y volver intacto a Figma.** ¿Qué verá tu equipo?"
     },
     "alt:figma:quickTake": {
-      "h": "8320ba3e1fef",
-      "t": "**OpenPencil** para un cambio rápido de texto que devolverás a Figma. **FigCraft** tiene más sentido para un prototipo en solitario. Mantén **Figma** para un equipo que edita el mismo archivo juntos."
+      "h": "aacb32aa1836",
+      "t": "**OpenPencil** para un retoque rápido de texto que luego devolverás a Figma.\n**FigCraft** tiene más sentido para un prototipo en solitario.\nQuédate con **Figma** si tu equipo edita el mismo archivo a la vez."
     },
     "alt:figma:overview": {
       "h": "3b33c0812f29",
@@ -809,12 +809,28 @@
       "t": "La nota de FigCraft cubre la visualización del mismo archivo que en Figma, no la edición. OpenPencil y Agent-Native Design se calificaron en edición."
     },
     "alt:figma:app:figcraft.slides[0].alt": {
-      "h": "0872cc2da6cf",
-      "t": "Seis tarjetas de viaje se reorganizan en menos columnas a medida que la página se estrecha en FigCraft."
+      "h": "ec3d0e672baf",
+      "t": "Editando la pantalla de una app de senderismo en FigCraft con una foto de ruta y un botón Start hike."
     },
     "alt:figma:app:figcraft.slides[0].clip.alt": {
-      "h": "0872cc2da6cf",
-      "t": "Seis tarjetas de viaje se reorganizan en menos columnas a medida que la página se estrecha en FigCraft."
+      "h": "ec3d0e672baf",
+      "t": "Editando la pantalla de una app de senderismo en FigCraft con una foto de ruta y un botón Start hike."
+    },
+    "alt:figma:app:figcraft.slides[1].alt": {
+      "h": "0219ba218837",
+      "t": "Ajustando el diseño de las tarjetas de rutas de una app de senderismo en FigCraft."
+    },
+    "alt:figma:app:figcraft.slides[1].clip.alt": {
+      "h": "0219ba218837",
+      "t": "Ajustando el diseño de las tarjetas de rutas de una app de senderismo en FigCraft."
+    },
+    "alt:figma:app:figcraft.slides[2].alt": {
+      "h": "f79485ffdcb7",
+      "t": "Cambiando el radio de las esquinas de una tarjeta de ruta en FigCraft."
+    },
+    "alt:figma:app:figcraft.slides[2].clip.alt": {
+      "h": "f79485ffdcb7",
+      "t": "Cambiando el radio de las esquinas de una tarjeta de ruta en FigCraft."
     }
   }
 }

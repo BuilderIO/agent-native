@@ -5,8 +5,8 @@
       "t": "**هل تبدأ برسم أولي أم من قاعدة بيانات قائمة؟** الأول يتطلب تعديلات تصميم سهلة، والآخر يتطلب استيراداً يمكنك الوثوق به."
     },
     "alt:dbdiagram-io:quickTake": {
-      "h": "c8033aea2755",
-      "t": "استخدم **drawDB** لتصاميم DBML الجديدة وتصدير SQL المجاني. اختر **ChartDB** للبدء من SQL أو قاعدة بيانات حية، و**dbdiagram.io** لنشر المخططات أو العمل داخل VS Code."
+      "h": "09a2cf38f408",
+      "t": "استخدم **drawDB** لتصاميم DBML الجديدة وتصدير SQL مجاناً.\nاختر **ChartDB** للبدء من SQL أو قاعدة بيانات مباشرة.\nاختر **dbdiagram.io** لنشر المخططات أو العمل داخل VS Code."
     },
     "alt:dbdiagram-io:overview": {
       "h": "6e973454ad56",
@@ -149,12 +149,12 @@
       "t": "قاعدة بيانات رحلات مختلقة في drawDB كنص DBML بجانب المخطط، مع جدول crew_members مكتوب في الأسفل"
     },
     "alt:dbdiagram-io:app:drawdb.slides[4].alt": {
-      "h": "36884e8b02b3",
-      "t": "كتابة اسم حقل في محرّر الحقول ضمن لوحة Structure لجدول harbor_ferries افتراضي في drawDB."
+      "h": "69a22595520e",
+      "t": "كتابة DBML في drawDB تضيف جدول sailings مرتبطًا بجدول ferries."
     },
     "alt:dbdiagram-io:app:drawdb.slides[4].clip.alt": {
-      "h": "36884e8b02b3",
-      "t": "كتابة اسم حقل في محرّر الحقول ضمن لوحة Structure لجدول harbor_ferries افتراضي في drawDB."
+      "h": "69a22595520e",
+      "t": "كتابة DBML في drawDB تضيف جدول sailings مرتبطًا بجدول ferries."
     },
     "alt:dbdiagram-io:app:drawdb.rev.intro": {
       "h": "d5f5026e5f5c",

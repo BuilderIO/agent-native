@@ -19,7 +19,7 @@ export const googleSheetsAlternatives: AlternativesGuide = {
   ],
   lead: "**Does your sheet need live updates from people or other sheets?** A local workbook can look right while showing old results.",
   quickTake:
-    "Keep **Google Sheets** for shared budgets and IMPORTRANGE. Use **LibreOffice Calc** for local Excel files. In **GridCraft**, check formula results after you edit.",
+    "Keep **Google Sheets** for shared budgets and IMPORTRANGE.\nUse **LibreOffice Calc** for local Excel files.\nIn **GridCraft**, check formula results after you edit.",
   overview:
     "GridCraft suits spreadsheets only you use, kept as Excel files on your computer. **Univer Sheets is for developers who want a spreadsheet inside their own app.** LibreOffice Calc is the free spreadsheet in the LibreOffice suite, for Excel files you keep yourself.",
   original: {

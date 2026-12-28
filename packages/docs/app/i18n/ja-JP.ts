@@ -1067,7 +1067,7 @@ const jaJP = {
       "cadcraft-group-circles":
         "単独の円を直径で比較し、中心座標をレイヤー別にコピーします。",
       "filmcraft-copy-chapters":
-        "タイムラインのマーカーを YouTube のチャプターとしてプレビューし、タイムスタンプをコピーします。",
+        "マーカーから YouTube 動画用のチャプタータイムスタンプをコピーします。",
       "filmcraft-zoom-clicks":
         "記録したクリックを動画クリップ上の編集可能なズームキーフレームに変換します。",
       "zed-test-screenshot":
@@ -1126,7 +1126,7 @@ const jaJP = {
       "presenton-comments": "@Claude にスライドの改善を依頼します。",
       "presenton-flag-overflow": "テキストが見切れているスライドに移動します。",
       "pireel-import-captions":
-        "SRT ファイルを編集可能な字幕としてタイムラインに読み込みます。",
+        "Import SRT をクリックして .srt ファイルを選び、編集可能な字幕をタイムラインに追加します。",
       "pireel-correct-all":
         "字幕のタイミングを変えずに、各字幕の中で繰り返されるテキストを置き換えます。",
       "musescore-find-parallels":
@@ -1334,7 +1334,7 @@ const jaJP = {
       "dbeaver-copy-mermaid":
         "編集可能なデータベース関係図を README に直接貼り付けます。",
       "ghostty-toggle-tabs":
-        "間に別のタブが 6 つあっても、ログとシェルを直接行き来できます。",
+        "Command+B を押して Shell と Logs を切り替えます。デモでは架空の出力を使用しています。",
       "zed-compare-syntax":
         "書式変更だらけのファイルの中で、変更された 1 つの式を確認できます。",
       "zed-open-workspace":

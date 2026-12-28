@@ -208,17 +208,13 @@
       "h": "b634a02b1643",
       "t": "**FigCraft でレイヤーを選択すると、そのサイズを確認して CSS をコピーできます。**"
     },
-    "rev:figcraft:story:developer-handoff.b[1].t[0]": {
+    "rev:figcraft:story:developer-handoff.b[2].t[0]": {
       "h": "4a212e5d1ca3",
       "t": "Figma の Dev Mode では、Dev または Full シートを持つチームメンバー向けに、デザインの横に寸法やコードが表示されます。FigCraft は無料ですが、Figma へのエクスポートには寸法や開発者向けメモが含まれないため、別途送る必要があります。"
     },
-    "rev:figcraft:story:developer-handoff.b[2].t[0]": {
+    "rev:figcraft:story:developer-handoff.b[3].t[0]": {
       "h": "39242f35f1f9",
       "t": "**どちらも MCP に対応しており、AI コーディングアシスタントがデザインを読み取れます。** Figma のサーバーは Code Connect を通じて、デザインをコードベース内のコンポーネントに接続できます。"
-    },
-    "rev:figcraft:story:developer-handoff.b[3].t[0]": {
-      "h": "3293d4be8042",
-      "t": "レイヤーの確認やスクリーンショットの撮影には、FigCraft で別途 MCP を設定する必要があります。"
     },
     "rev:figcraft:story:clickable-prototype.heading": {
       "h": "356a369d6429",
@@ -489,12 +485,56 @@
       "t": "に基づいています。これらは試していません。"
     },
     "rev:figcraft:slides[0].alt": {
-      "h": "0872cc2da6cf",
-      "t": "FigCraftでページ幅が狭まるにつれて、6枚のトラベルカードがより少ない列に折り返される。"
+      "h": "ec3d0e672baf",
+      "t": "FigCraft でトレイル写真と Start hike ボタンのあるハイキングアプリの画面を編集している様子。"
     },
     "rev:figcraft:slides[0].clip.alt": {
-      "h": "0872cc2da6cf",
-      "t": "FigCraftでページ幅が狭まるにつれて、6枚のトラベルカードがより少ない列に折り返される。"
+      "h": "ec3d0e672baf",
+      "t": "FigCraft でトレイル写真と Start hike ボタンのあるハイキングアプリの画面を編集している様子。"
+    },
+    "rev:figcraft:slides[1].alt": {
+      "h": "0219ba218837",
+      "t": "FigCraft でハイキングアプリのトレイルカードのレイアウトを調整している様子。"
+    },
+    "rev:figcraft:slides[1].clip.alt": {
+      "h": "0219ba218837",
+      "t": "FigCraft でハイキングアプリのトレイルカードのレイアウトを調整している様子。"
+    },
+    "rev:figcraft:slides[2].alt": {
+      "h": "f79485ffdcb7",
+      "t": "FigCraft でトレイルカードの角丸を変更している様子。"
+    },
+    "rev:figcraft:slides[2].clip.alt": {
+      "h": "f79485ffdcb7",
+      "t": "FigCraft でトレイルカードの角丸を変更している様子。"
+    },
+    "rev:figcraft:story:change-every-button.clip.alt": {
+      "h": "2dd50fdbd4af",
+      "t": "メインボタンの色を変更すると、ハイキングアプリ内のリンクされたコピーも更新されます。"
+    },
+    "rev:figcraft:story:clickable-prototype.clip.alt": {
+      "h": "ecefa01ef542",
+      "t": "FigCraft でハイキングアプリのプロトタイプを再生している様子。"
+    },
+    "rev:figcraft:story:developer-handoff.b[4].t[0]": {
+      "h": "3293d4be8042",
+      "t": "レイヤーの確認やスクリーンショットの撮影には、FigCraft で別途 MCP を設定する必要があります。"
+    },
+    "rev:figcraft:story:developer-handoff.b[1].img[0].alt": {
+      "h": "407f26ccb911",
+      "t": "ハイキングアプリで選択された Start hike ボタン。"
+    },
+    "rev:figcraft:story:developer-handoff.b[1].img[0].detail": {
+      "h": "053f8cfe2a5f",
+      "t": "FigCraft"
+    },
+    "rev:figcraft:story:developer-handoff.b[1].img[1].alt": {
+      "h": "5a3e3437518a",
+      "t": "Start hike ボタンは幅 353 ピクセル、高さ 52 ピクセルで、角丸は 16 ピクセルです。"
+    },
+    "rev:figcraft:story:developer-handoff.b[1].img[1].detail": {
+      "h": "053f8cfe2a5f",
+      "t": "FigCraft"
     }
   }
 }

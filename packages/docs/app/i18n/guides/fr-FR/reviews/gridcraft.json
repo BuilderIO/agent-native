@@ -793,12 +793,12 @@
       "t": "Modification de l'identifiant de l'article dans l'édition web"
     },
     "rev:gridcraft:story:compare-and-reshape.b[1].img[0].alt": {
-      "h": "070af4902fea",
-      "t": "Un tableau mensuel de deux lignes sur Sheet1 dans GridCraft. Données, Dépivoter les colonnes crée un tableau dépivoté de six lignes sur une nouvelle feuille, puis Annuler supprime la nouvelle feuille et revient au départ."
+      "h": "5b2bbd6bca4d",
+      "t": "GridCraft transforme trois colonnes mensuelles en neuf lignes sur une nouvelle feuille et laisse l’original intact."
     },
     "rev:gridcraft:story:compare-and-reshape.b[1].img[0].detail": {
-      "h": "8a994c7817a0",
-      "t": "Deux lignes avec trois mois chacune deviennent six lignes sur une nouvelle feuille."
+      "h": "4df51d8fe31b",
+      "t": "Trois lignes de trois mois chacune deviennent neuf lignes sur une nouvelle feuille."
     },
     "rev:gridcraft:story:formulas.b[3].img[0].alt": {
       "h": "7c8972bc667f",

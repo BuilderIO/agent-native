@@ -5,8 +5,8 @@
       "t": "**Die Zeichnung bleibt beim Wechsel von AutoCAD womöglich erhalten, aber auf den Druckbögen fehlen Teile.** Was bekommt dein Kunde?"
     },
     "alt:autocad:quickTake": {
-      "h": "bf02403a0f24",
-      "t": "Nutzen Sie **CADCraft** für DXF-Pläne, die Sie als PDF abgeben. Es befindet sich noch in der Pre-Alpha-Phase. Behalten Sie **AutoCAD**, wenn ein Kunde eine bearbeitbare Zeichnung zurückbraucht."
+      "h": "086e5938ae54",
+      "t": "Nutze **CADCraft** für DXF-Pläne, die du als PDF auslieferst. Es ist noch im Pre-Alpha-Stadium.\nBleib bei **AutoCAD**, wenn ein Kunde eine bearbeitbare Zeichnung zurückbraucht."
     },
     "alt:autocad:overview": {
       "h": "d018850a2c08",

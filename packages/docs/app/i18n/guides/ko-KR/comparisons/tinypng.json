@@ -5,8 +5,8 @@
       "t": "**가장 빠른 압축 도구가 가장 큰 JPEG를 만들었습니다.** MAZANOKE가 가장 먼저 끝났지만 우리 설정에서는 TinyPNG가 가장 많은 공간을 절약했습니다."
     },
     "alt:tinypng:quickTake": {
-      "h": "9cb19848d29d",
-      "t": "개인 사진 폴더에는 **MAZANOKE**, 이미지 한 장이 디테일을 얼마나 잃을지 보려면 **Squoosh**, WordPress 업로드를 자동으로 압축하려면 **TinyPNG**를 고르세요."
+      "h": "9b706060e0f1",
+      "t": "개인 사진 폴더를 압축할 때는 **MAZANOKE**를 고르세요.\n이미지 한 장의 화질 손실 정도를 직접 비교하려면 **Squoosh**를 사용하세요.\nWordPress 업로드를 자동으로 압축하려면 **TinyPNG**를 선택하세요."
     },
     "alt:tinypng:overview": {
       "h": "f4d9d73aebb3",

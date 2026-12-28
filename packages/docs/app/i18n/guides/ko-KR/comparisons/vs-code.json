@@ -5,8 +5,8 @@
       "t": "**파일의 어느 버전을 유지해야 할까요?** VS Code는 병합할 때 충돌의 양쪽을 결과 위에 표시합니다."
     },
     "alt:vs-code:quickTake": {
-      "h": "6600b1a6bd85",
-      "t": "**VS Code**는 카탈로그 규모, Copilot, Live Share, 노트북용입니다. **VS Code (OSS)**는 Open VSX 에이전트용입니다. **Zed**는 속도, Vim, 실시간 협업용입니다."
+      "h": "1f7bdfe97b04",
+      "t": "방대한 확장 카탈로그, Copilot, Live Share, 노트북에는 **VS Code**가 적합해요.\nOpen VSX 에이전트를 쓰려면 **VS Code (OSS)**를 선택하세요.\n속도, Vim 모드, 실시간 협업이 중요하다면 **Zed**가 좋아요."
     },
     "alt:vs-code:overview": {
       "h": "27fa375708e3",

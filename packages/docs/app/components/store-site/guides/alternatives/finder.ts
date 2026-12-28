@@ -11,7 +11,7 @@ export const finderAlternatives: AlternativesGuide = {
   ],
   lead: "**You can keep Finder for everyday Mac tasks and open a second file manager when you’re sorting files across folders.**",
   quickTake:
-    "Use **Finder** for iCloud, AirDrop and older Macs. Add **RustyFiles** on macOS 26 for side-by-side sorting or **muCommander** for frequent moves and server connections.",
+    "Use **Finder** for iCloud, AirDrop and older Macs.\nAdd **RustyFiles** on macOS 26 for side-by-side sorting.\nChoose **muCommander** for frequent moves and server connections.",
   overview:
     "Finder, RustyFiles and muCommander all work with your existing folders. **RustyFiles and muCommander also let you browse a ZIP like a folder** without unpacking it first.",
   original: {

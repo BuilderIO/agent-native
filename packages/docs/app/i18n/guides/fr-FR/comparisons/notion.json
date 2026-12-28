@@ -5,8 +5,8 @@
       "t": "**Une application gratuite peut relier les commandes aux produits comme Notion.** Pouvez-vous transférer l'espace de travail que votre équipe a déjà créé ?"
     },
     "alt:notion:quickTake": {
-      "h": "a112c597a439",
-      "t": "Choisis **AppFlowy** pour un espace personnel sur ton ordinateur. Utilise **AFFiNE** quand les tableaux doivent rester près des notes. Garde **Notion** pour les autorisations partagées et les commentaires."
+      "h": "0eeb40ace525",
+      "t": "Choisissez **AppFlowy** pour un espace de travail personnel sur votre propre ordinateur.\nUtilisez **AFFiNE** lorsque vos tableaux vont de pair avec vos notes.\nGardez **Notion** pour les permissions partagées et les commentaires."
     },
     "alt:notion:overview": {
       "h": "86d21d0d3250",
@@ -201,12 +201,12 @@
       "t": "AFFiNE est un espace de travail gratuit où **une page peut se transformer en tableau blanc, puis redevenir une page**."
     },
     "alt:notion:app:affine.slides[0].alt": {
-      "h": "bcbf0c05e10d",
-      "t": "Une page Harbor Ferry Ops locale dans AFFiNE avec un kanban à trois cartes. Déplacer une carte de No Status vers Todo met à jour le nombre de cartes dans les deux colonnes et ajoute un badge Todo. Undo la remet ensuite à sa place."
+      "h": "e9041582ee0e",
+      "t": "Modification du plan de travail Hilltop Terrace dans AFFiNE, défilement du tableau puis annulation de la modification."
     },
     "alt:notion:app:affine.slides[0].clip.alt": {
-      "h": "bcbf0c05e10d",
-      "t": "Une page Harbor Ferry Ops locale dans AFFiNE avec un kanban à trois cartes. Déplacer une carte de No Status vers Todo met à jour le nombre de cartes dans les deux colonnes et ajoute un badge Todo. Undo la remet ensuite à sa place."
+      "h": "e9041582ee0e",
+      "t": "Modification du plan de travail Hilltop Terrace dans AFFiNE, défilement du tableau puis annulation de la modification."
     },
     "alt:notion:app:affine.slides[1].alt": {
       "h": "ac91f1570ec6",

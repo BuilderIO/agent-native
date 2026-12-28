@@ -5,8 +5,8 @@
       "t": "Illustrator 파일에서 오타를 발견했습니다. **글자가 도형으로 바뀐 뒤에도 고칠 수 있을까요?**"
     },
     "alt:illustrator:quickTake": {
-      "h": "ce17ea166f3a",
-      "t": "PDF로 납품할 로고에는 **VectorCraft**, 여러 페이지 SVG 프로젝트에는 **Inkscape**, 빠른 아이콘 복구에는 **SVG-Edit**를 고르세요. 편집 가능한 .ai 전달에는 **Illustrator**를 유지하세요."
+      "h": "832151428cb6",
+      "t": "PDF로 전달할 로고 작업에는 **VectorCraft**를 선택하세요.\n여러 페이지로 된 SVG 프로젝트에는 **Inkscape**를 사용하세요.\n간단한 아이콘 수정에는 **SVG-Edit**을 써보세요.\n편집 가능한 .ai 파일 전달이 필요하다면 **Illustrator**를 유지하세요."
     },
     "alt:illustrator:overview": {
       "h": "571a445493c8",

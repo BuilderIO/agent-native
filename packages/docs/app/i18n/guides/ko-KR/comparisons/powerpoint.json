@@ -5,8 +5,8 @@
       "t": "**팀이 함께 슬라이드를 작성할 건가요, 아니면 기존 프레젠테이션이 리허설한 그대로 재생되어야 하나요?**"
     },
     "alt:powerpoint:quickTake": {
-      "h": "f09bf817ff01",
-      "t": "무료 기본 편집에는 **PowerPoint on the web**, 협업에는 **Google Slides**, 오프라인 작업에는 **DeckCraft**를 사용하세요. 동영상과 복잡한 애니메이션이 들어간 자료는 데스크톱 **PowerPoint**를 유지하세요."
+      "h": "ab2c51c489b7",
+      "t": "무료 기본 편집에는 **웹용 PowerPoint**를 사용하세요.\n협업이 중요하다면 **Google Slides**를 선택하세요.\n오프라인 작업에는 **DeckCraft**를 써보세요.\n동영상과 복잡한 애니메이션에는 데스크톱 **PowerPoint**를 유지하세요."
     },
     "alt:powerpoint:overview": {
       "h": "94adb8b896df",
@@ -129,12 +129,12 @@
       "t": "DeckCraft에 기본 제공되는 Northern Lights 자료에서 도형을 끌어 옮기는 모습입니다."
     },
     "alt:powerpoint:app:deckcraft.slides[6].alt": {
-      "h": "24e3987ce150",
-      "t": "DeckCraft에서 가상의 Harbor Trip 자료에 Fade 전환 효과를 적용하는 모습입니다."
+      "h": "3c572a7390c6",
+      "t": "DeckCraft의 Northern Lights 프레젠테이션에서 Fade 전환을 미리 보는 모습."
     },
     "alt:powerpoint:app:deckcraft.slides[6].clip.alt": {
-      "h": "24e3987ce150",
-      "t": "DeckCraft에서 가상의 Harbor Trip 자료에 Fade 전환 효과를 적용하는 모습입니다."
+      "h": "3c572a7390c6",
+      "t": "DeckCraft의 Northern Lights 프레젠테이션에서 Fade 전환을 미리 보는 모습."
     },
     "alt:powerpoint:app:deckcraft.rev.intro": {
       "h": "a217481367ab",

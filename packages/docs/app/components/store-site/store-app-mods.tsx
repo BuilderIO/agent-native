@@ -135,7 +135,7 @@ export function StoreMods({
     .filter((mod) => mod.id !== current?.id)
     .sort((a, b) => Number(!!modDetail(b)) - Number(!!modDetail(a)));
   if (!list.length) return null;
-  const promos = leadMods(list, current ? 4 : 2);
+  const promos = leadMods(list, 2);
   const compact = list.filter((mod) => !promos.includes(mod));
   return (
     <section id="mods" className="flex scroll-mt-36 flex-col gap-5">

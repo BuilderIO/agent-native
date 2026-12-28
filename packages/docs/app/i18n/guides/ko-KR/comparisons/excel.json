@@ -5,8 +5,8 @@
       "t": "**Excel 파일에서 반드시 계속 작동해야 하는 기능은 무엇인가요?** 스프레드시트를 새로 만드는 것보다 매크로와 쿼리가 가득한 통합 문서를 옮기는 일이 훨씬 어렵습니다."
     },
     "alt:excel:quickTake": {
-      "h": "8bdb3e32c2a0",
-      "t": "Power Query, VBA, 실시간 공동 편집이 필요하면 **Excel**을 유지하세요. **LibreOffice Calc**는 일부 Excel 매크로를 무료로 실행할 수 있습니다. **GridCraft**는 가장 익숙한 레이아웃을 제공합니다."
+      "h": "396f2732431c",
+      "t": "Power Query, VBA, 실시간 공동 편집이 필요하다면 **Excel**을 유지하세요.\n**LibreOffice Calc**는 일부 Excel 매크로를 무료로 실행할 수 있어요.\n**GridCraft**는 가장 익숙한 레이아웃을 제공해요."
     },
     "alt:excel:overview": {
       "h": "904586be472f",

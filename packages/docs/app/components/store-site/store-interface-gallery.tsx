@@ -9,6 +9,7 @@ import type { Credit, Inline, StudyClip } from "./guides/types";
 import { Highlights } from "./store-highlights";
 import { pictureCopies } from "./store-picture-copies";
 import { CreditLine, creditText } from "./store-picture-credit";
+import { PictureLink } from "./store-picture-dialog";
 import { StoreScreenshot } from "./store-tiles";
 import { pictureSizes, StoreVideo } from "./store-video";
 
@@ -105,6 +106,34 @@ export function InterfaceGallery({
   const previewWidth = Math.floor(
     ((600 - 12 * (slides.length - 1)) / slides.length) * 1.6,
   );
+  const attribution = (
+    <>
+      {(credits.length > 0 || note) && (
+        <span className={"mt-1 block " + creditText}>
+          {note && (
+            <span
+              className={
+                note === "store.modDetail.spedUp" ? "sr-only" : undefined
+              }
+            >
+              {t(note) + " "}
+            </span>
+          )}
+          <CreditLine credits={credits} />
+        </span>
+      )}
+      {slide.credits && slide.credits.length > 0 && (
+        <span className={"mt-1 block " + creditText}>
+          <InlineText parts={slide.credits} />
+        </span>
+      )}
+      {!credits.length && !slide.credits?.length && !note && slide.source && (
+        <span className={"mt-1 block " + creditText}>
+          <a href={slide.source}>{t("guideSections.publisherImage")}</a>
+        </span>
+      )}
+    </>
+  );
   const figure = (
     <figure
       className={
@@ -139,9 +168,28 @@ export function InterfaceGallery({
           />
         </div>
       ) : (
-        <a
+        <PictureLink
           href={slide.src}
-          className="mx-auto block cursor-zoom-in"
+          alt={slide.alt}
+          move={
+            slides.filter((item) => !item.clip).length > 1
+              ? (by) =>
+                  setSelected((i) => {
+                    let next = i;
+                    do {
+                      next = (next + by + slides.length) % slides.length;
+                    } while (slides[next]?.clip);
+                    return next;
+                  })
+              : undefined
+          }
+          caption={
+            <>
+              <Highlights text={slide.caption || slide.alt} />
+              {attribution}
+            </>
+          }
+          className="mx-auto block min-w-0 w-full cursor-zoom-in"
           style={{ maxWidth: width }}
         >
           <StoreScreenshot
@@ -165,11 +213,11 @@ export function InterfaceGallery({
               (border ? " border border-[var(--b-border-subtle)]" : "") +
               (lightBackground(slide.src) ? " bg-white" : "") +
               (largeThumbs && !side
-                ? " mx-auto lg:max-w-[calc(max(340px,calc(100dvh-330px))*var(--pic-aspect))]"
+                ? " mx-auto lg:max-w-[min(100%,calc(max(340px,calc(100dvh-330px))*var(--pic-aspect)))]"
                 : "")
             }
           />
-        </a>
+        </PictureLink>
       )}
       {slides.length > 1 && (
         <div
@@ -267,33 +315,7 @@ export function InterfaceGallery({
                 <Highlights text={slide.caption} />
               </span>
             ))}
-          {(credits.length > 0 || note) && (
-            <span className={"mt-1 block " + creditText}>
-              {note && (
-                <span
-                  className={
-                    note === "store.modDetail.spedUp" ? "sr-only" : undefined
-                  }
-                >
-                  {t(note) + " "}
-                </span>
-              )}
-              <CreditLine credits={credits} />
-            </span>
-          )}
-          {slide.credits && slide.credits.length > 0 && (
-            <span className={"mt-1 block " + creditText}>
-              <InlineText parts={slide.credits} />
-            </span>
-          )}
-          {!credits.length &&
-            !slide.credits?.length &&
-            !note &&
-            slide.source && (
-              <span className={"mt-1 block " + creditText}>
-                <a href={slide.source}>{t("guideSections.publisherImage")}</a>
-              </span>
-            )}
+          {attribution}
         </figcaption>
       )}
     </figure>

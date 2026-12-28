@@ -5,8 +5,8 @@
       "t": "**에이전트를 어디에서 실행할까요?** 클라우드에서 작업을 돌릴 수도 있고, 컴퓨터에 에이전트별로 별도의 프로젝트 사본을 줄 수도 있습니다."
     },
     "alt:conductor:quickTake": {
-      "h": "7f59d45b808f",
-      "t": "Mac에서 클라우드 에이전트를 쓰려면 **Conductor**, Windows나 Linux에서 멀티 리포지토리 작업을 하려면 **T3 Code**, 작업마다 무료 워크스페이스를 쓰려면 **Emdash**를 선택하세요."
+      "h": "40d619df3cb3",
+      "t": "Mac에서 클라우드 에이전트를 쓰려면 **Conductor**를 선택하세요.\nWindows나 Linux에서 멀티 레포 작업을 한다면 **T3 Code**를 사용하세요.\n작업별 무료 워크스페이스가 필요하면 **Emdash**를 써보세요."
     },
     "alt:conductor:overview": {
       "h": "d6b141391a9f",
@@ -569,8 +569,8 @@
       "t": "T3 Code 또는 Emdash에서 Claude나 ChatGPT 요금제를 사용할 수 있나요?"
     },
     "cmp:conductor:qa[1][1]": {
-      "h": "86943f4ae668",
-      "t": "**네.** T3 Code는 이미 로그인한 Claude Code 또는 Codex를 실행하고, Emdash는 컴퓨터에 설치된 에이전트를 찾아 사용자의 요금제로 실행합니다."
+      "h": "bd3e2e95b22f",
+      "t": "**요금제에 Claude Code 또는 Codex CLI가 포함되어 있는지 확인하세요.** T3 Code와 Emdash는 로그인한 에이전트를 사용합니다. Codex CLI는 무료로 설치할 수 있습니다. OpenAI API 키를 사용하면 ChatGPT와 별도로 사용량이 청구됩니다."
     },
     "cmp:conductor:qa[1][2]": {
       "h": "ace8d96403cf",
@@ -653,8 +653,8 @@
       "t": "Bluesky, 2026"
     },
     "cmp:conductor:link[0]": {
-      "h": "5ce0faed26bc",
-      "t": "Conductor 워크플로"
+      "h": "09ffc8a855e8",
+      "t": "Codex CLI 로그인 및 요금 청구"
     },
     "orig:conductor:perf.summary": {
       "h": "afa27303984d",
@@ -687,6 +687,10 @@
     "cmp:conductor:trial.method": {
       "h": "203da092744b",
       "t": "2026년 12월 28일 · M4, 16 GB 메모리, macOS 27.0.1의 Mac에서 Conductor 0.107.2, T3 Code Beta, Emdash를 사용했습니다. 클론에는 T3 Code 0.1.18과 Emdash 1.2.29를, 다시 열기와 터미널에는 T3 Code 0.1.17과 Emdash 1.2.24를 사용했습니다. AI 모델에는 아무것도 보내지 않았습니다. Conductor는 로그인된 상태였고, T3 Code에는 AI 제공업체가 설정되지 않았으며, Emdash는 OpenCode 2.6.7을 사용했습니다.\n\n화면을 초당 60프레임으로 녹화했습니다. 각 작업은 창의 마지막 큰 변화에서 끝났고, 이어지는 5초의 정지 시간은 포함하지 않습니다. 앱은 번갈아 먼저 실행했고 3회의 중간 시간을 사용했습니다.\n\n클론에서는 21,501개 파일의 프로젝트를 복사하고, 새 프로젝트의 채팅에 입력할 수 있을 때까지 모든 클릭과 Return에 앱이 응답한 시간을 더했습니다. 입력 시간과 저희의 대기 시간은 뺐습니다. Conductor는 입력 4번, 나머지는 5번이 필요했습니다. 1회차에는 Conductor에서의 첫 클릭이 아무 일도 하지 않아 세 앱 모두 그 회차를 빼고 4회차를 진행했습니다. Conductor의 4회차에서는 늦은 화면 갱신으로 약 6초가 늘었습니다. 그대로 두었습니다.\n\n다시 열기에서는 모든 앱을 종료하고 Dock 클릭부터 클론한 프로젝트의 채팅에 입력할 수 있을 때까지 측정했습니다. Emdash는 1회차에 8.2초, 이후에는 약 3.4초가 걸렸습니다.\n\n터미널에서는 500만 줄의 110 MB 파일을 표시하는 명령에서 Return을 누르고 마지막 줄이 나타날 때까지 측정했습니다. 각 앱은 평소 터미널 크기를 유지했습니다. Emdash의 한 번은 7.1초, 나머지는 약 3초였습니다."
+    },
+    "cmp:conductor:link[1]": {
+      "h": "5ce0faed26bc",
+      "t": "Conductor 워크플로"
     }
   }
 }

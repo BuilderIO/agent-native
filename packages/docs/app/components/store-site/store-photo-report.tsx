@@ -77,6 +77,7 @@ export function FeatureReport({
   guide,
   grid,
   showIntro = true,
+  compareLink,
   intro,
   score,
   resolvedNames,
@@ -86,6 +87,7 @@ export function FeatureReport({
   guide?: Comparison | undefined;
   grid?: FeatureGrid | undefined;
   showIntro?: boolean;
+  compareLink?: React.ReactNode;
   intro?: React.ReactNode;
   score?: number | null;
   resolvedNames?: readonly string[] | undefined;
@@ -198,22 +200,24 @@ export function FeatureReport({
                   </li>
                 ))}
             </ul>
-            <button
-              type="button"
-              className="min-h-11 cursor-pointer text-sm underline underline-offset-4"
-              aria-controls="feature-table"
-              aria-expanded={all}
-              onClick={() => {
-                setExpanded(all ? [] : rows.map((r) => r.id));
-                setMore(!all);
-              }}
-            >
-              {english
-                ? all
-                  ? "Show summary"
-                  : "See all features"
-                : t(all ? "features.showSummary" : "features.seeFullReport")}
-            </button>
+            {compareLink ?? (
+              <button
+                type="button"
+                className="min-h-11 cursor-pointer text-sm underline underline-offset-4"
+                aria-controls="feature-table"
+                aria-expanded={all}
+                onClick={() => {
+                  setExpanded(all ? [] : rows.map((r) => r.id));
+                  setMore(!all);
+                }}
+              >
+                {english
+                  ? all
+                    ? "Show summary"
+                    : "See all features"
+                  : t(all ? "features.showSummary" : "features.seeFullReport")}
+              </button>
+            )}
           </div>
           {apps.length > 3 && (
             <p className="mb-2 text-xs text-[var(--b-text-secondary)] sm:hidden">

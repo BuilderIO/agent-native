@@ -5,8 +5,8 @@
       "t": "**Startest du mit einer Skizze oder einer bestehenden Datenbank?** Das eine verlangt einfache Designänderungen, das andere einen Import, dem du vertrauen kannst."
     },
     "alt:dbdiagram-io:quickTake": {
-      "h": "c8033aea2755",
-      "t": "Nutze **drawDB** für neue DBML-Entwürfe und kostenlosen SQL-Export. Wähle **ChartDB**, um aus SQL oder einer Live-Datenbank zu starten, und **dbdiagram.io**, um Diagramme zu veröffentlichen oder in VS Code zu arbeiten."
+      "h": "09a2cf38f408",
+      "t": "Nutze **drawDB** für neue DBML-Entwürfe und kostenlosen SQL-Export.\nWähle **ChartDB**, um direkt mit SQL oder einer Live-Datenbank zu starten.\nNimm **dbdiagram.io**, um Diagramme zu veröffentlichen oder in VS Code zu arbeiten."
     },
     "alt:dbdiagram-io:overview": {
       "h": "6e973454ad56",
@@ -149,12 +149,12 @@
       "t": "Eine erfundene Flugdatenbank in drawDB als DBML-Text neben dem Diagramm, mit einer am unteren Rand getippten Tabelle crew_members"
     },
     "alt:dbdiagram-io:app:drawdb.slides[4].alt": {
-      "h": "36884e8b02b3",
-      "t": "Eingabe eines Feldnamens im Feldeditor des Bereichs „Structure“ für eine erfundene Tabelle harbor_ferries in drawDB."
+      "h": "69a22595520e",
+      "t": "Beim Eingeben von DBML in drawDB wird eine sailings-Tabelle angelegt und mit ferries verknüpft."
     },
     "alt:dbdiagram-io:app:drawdb.slides[4].clip.alt": {
-      "h": "36884e8b02b3",
-      "t": "Eingabe eines Feldnamens im Feldeditor des Bereichs „Structure“ für eine erfundene Tabelle harbor_ferries in drawDB."
+      "h": "69a22595520e",
+      "t": "Beim Eingeben von DBML in drawDB wird eine sailings-Tabelle angelegt und mit ferries verknüpft."
     },
     "alt:dbdiagram-io:app:drawdb.rev.intro": {
       "h": "d5f5026e5f5c",

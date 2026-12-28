@@ -130,7 +130,7 @@ it.each(reviews)(
   },
 );
 
-it("opens FigCraft with responsive cards and keeps the Figma tab", () => {
+it("opens FigCraft with the hiking app and keeps the Figma tab", () => {
   const review = reviewFor("figcraft");
   assert(review);
   const page = show(review);
@@ -138,9 +138,10 @@ it("opens FigCraft with responsive cards and keeps the Figma tab", () => {
   expect(header.querySelectorAll("button[aria-pressed]")).toHaveLength(2);
   expect(header.querySelector('[aria-hidden="false"] img')).toBeTruthy();
   // oracle-change: The responsive layout replaces the coffee mockups.
-  expect(header.innerHTML).toContain("figcraft-cards-clip");
+  // oracle-change: Ridgeline now leads the gallery.
+  expect(header.innerHTML).toContain("apps/figcraft-clip.webp");
   expect(page.innerHTML).not.toMatch(
-    /figcraft-(developer|prototype-play|radius|prototype-link|component-before|component-after|button-css|order-button)/,
+    /figcraft-(prototype-link-clip|radius|prototype-link|component-before|component-after|button-css|order-button)/,
   );
 });
 

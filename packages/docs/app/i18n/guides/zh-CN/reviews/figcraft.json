@@ -208,17 +208,13 @@
       "h": "b634a02b1643",
       "t": "**在 FigCraft 中选择一个图层即可查看其尺寸并复制其 CSS。**"
     },
-    "rev:figcraft:story:developer-handoff.b[1].t[0]": {
+    "rev:figcraft:story:developer-handoff.b[2].t[0]": {
       "h": "4a212e5d1ca3",
       "t": "Figma 的 Dev Mode 会在设计旁显示尺寸和代码，供拥有 Dev 或 Full 席位的团队成员使用。FigCraft 免费，但导出的 Figma 文件不包含尺寸和开发者备注，因此需要单独发送这些内容。"
     },
-    "rev:figcraft:story:developer-handoff.b[2].t[0]": {
+    "rev:figcraft:story:developer-handoff.b[3].t[0]": {
       "h": "39242f35f1f9",
       "t": "**两者都支持 MCP，AI 编程助手可以通过它读取设计。**Figma 的服务器可以通过 Code Connect 将设计与代码库中的组件关联起来。"
-    },
-    "rev:figcraft:story:developer-handoff.b[3].t[0]": {
-      "h": "3293d4be8042",
-      "t": "FigCraft 需要单独设置 MCP，才能检查图层和截取屏幕截图。"
     },
     "rev:figcraft:story:clickable-prototype.heading": {
       "h": "356a369d6429",
@@ -489,12 +485,56 @@
       "t": "。我们没有实际试用这些功能。"
     },
     "rev:figcraft:slides[0].alt": {
-      "h": "0872cc2da6cf",
-      "t": "在 FigCraft 中，随着页面变窄，六张旅行卡片换行排列为更少的列。"
+      "h": "ec3d0e672baf",
+      "t": "在 FigCraft 中编辑带有步道照片和 Start hike 按钮的徒步应用界面。"
     },
     "rev:figcraft:slides[0].clip.alt": {
-      "h": "0872cc2da6cf",
-      "t": "在 FigCraft 中，随着页面变窄，六张旅行卡片换行排列为更少的列。"
+      "h": "ec3d0e672baf",
+      "t": "在 FigCraft 中编辑带有步道照片和 Start hike 按钮的徒步应用界面。"
+    },
+    "rev:figcraft:slides[1].alt": {
+      "h": "0219ba218837",
+      "t": "在 FigCraft 中调整徒步应用步道卡片的布局。"
+    },
+    "rev:figcraft:slides[1].clip.alt": {
+      "h": "0219ba218837",
+      "t": "在 FigCraft 中调整徒步应用步道卡片的布局。"
+    },
+    "rev:figcraft:slides[2].alt": {
+      "h": "f79485ffdcb7",
+      "t": "在 FigCraft 中更改步道卡片的圆角半径。"
+    },
+    "rev:figcraft:slides[2].clip.alt": {
+      "h": "f79485ffdcb7",
+      "t": "在 FigCraft 中更改步道卡片的圆角半径。"
+    },
+    "rev:figcraft:story:change-every-button.clip.alt": {
+      "h": "2dd50fdbd4af",
+      "t": "更改主按钮颜色后，徒步应用中的关联副本也会同步更新。"
+    },
+    "rev:figcraft:story:clickable-prototype.clip.alt": {
+      "h": "ecefa01ef542",
+      "t": "在 FigCraft 中播放徒步应用原型。"
+    },
+    "rev:figcraft:story:developer-handoff.b[4].t[0]": {
+      "h": "3293d4be8042",
+      "t": "FigCraft 需要单独设置 MCP，才能检查图层和截取屏幕截图。"
+    },
+    "rev:figcraft:story:developer-handoff.b[1].img[0].alt": {
+      "h": "407f26ccb911",
+      "t": "在徒步应用中选中的 Start hike 按钮。"
+    },
+    "rev:figcraft:story:developer-handoff.b[1].img[0].detail": {
+      "h": "053f8cfe2a5f",
+      "t": "FigCraft"
+    },
+    "rev:figcraft:story:developer-handoff.b[1].img[1].alt": {
+      "h": "5a3e3437518a",
+      "t": "Start hike 按钮宽 353 像素、高 52 像素，圆角为 16 像素。"
+    },
+    "rev:figcraft:story:developer-handoff.b[1].img[1].detail": {
+      "h": "053f8cfe2a5f",
+      "t": "FigCraft"
     }
   }
 }

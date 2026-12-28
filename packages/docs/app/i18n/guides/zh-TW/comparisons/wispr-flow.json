@@ -6,8 +6,8 @@
       "t": "免費聽寫工具能刪掉所有的「呃」，卻可能**寫錯客戶的名字**。聽寫完還得改多少？"
     },
     "alt:wispr-flow:quickTake": {
-      "h": "17793e11efc8",
-      "t": "只想離線聽寫就用 **Handy**，想自動去除贅詞就選 **Hex**，在 iPhone 上聽寫則可用 **OpenWhispr**。"
+      "h": "6579fa67eb93",
+      "t": "簡單的離線語音輸入請選 **Handy**。\n想自動去除語助詞可選 **Hex**。\n在 iPhone 上使用語音聽寫可用 **OpenWhispr**。"
     },
     "alt:wispr-flow:overview": {
       "h": "0a70646269ad",

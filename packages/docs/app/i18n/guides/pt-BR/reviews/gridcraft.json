@@ -793,12 +793,12 @@
       "t": "Alterando o ID do item na edição web"
     },
     "rev:gridcraft:story:compare-and-reshape.b[1].img[0].alt": {
-      "h": "070af4902fea",
-      "t": "Uma tabela mensal de duas linhas no Sheet1 do GridCraft. Data, Unpivot Columns cria uma tabela desagrupada de seis linhas em uma nova planilha, e o Undo remove a nova planilha, voltando ao início."
+      "h": "5b2bbd6bca4d",
+      "t": "O GridCraft transforma três colunas mensais em nove linhas em uma nova planilha e mantém o original intacto."
     },
     "rev:gridcraft:story:compare-and-reshape.b[1].img[0].detail": {
-      "h": "8a994c7817a0",
-      "t": "Duas linhas com três meses cada uma se tornam seis linhas em uma nova planilha."
+      "h": "4df51d8fe31b",
+      "t": "Três linhas com três meses cada viram nove linhas em uma nova planilha."
     },
     "rev:gridcraft:story:formulas.b[3].img[0].alt": {
       "h": "7c8972bc667f",

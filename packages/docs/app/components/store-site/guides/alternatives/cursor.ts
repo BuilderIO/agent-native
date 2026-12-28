@@ -6,7 +6,7 @@ export const cursorAlternatives: AlternativesGuide = {
   slug: "cursor",
   lead: "**Do you want the editor to plan and make changes, or do you already have a coding agent you like?**",
   quickTake:
-    "Choose **Cursor** for Tab completions, editable plans and checkpoints. Try **Zed** with Claude Code or Codex. Pick **VS Code (OSS)** for a familiar layout if your extensions are on Open VSX.",
+    "Choose **Cursor** for Tab completions, editable plans and checkpoints.\nTry **Zed** with Claude Code or Codex.\nPick **VS Code (OSS)** for a familiar layout if your extensions are on Open VSX.",
   overview:
     "**Cursor puts the agent first** and lets you drop into the code. **VS Code (OSS) feels closest to it**, because both grew out of VS Code. **Zed puts the code first** and lets you bring in an agent when you want one.",
   original: {

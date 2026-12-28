@@ -820,8 +820,8 @@ const shotSizes: Partial<Record<string, readonly Shot[]>> = {
   ],
   calendar: [[1860, 1215, "ceffec48c080"]],
   "chrome-devtools": [
-    [1280, 800],
-    [1440, 900],
+    [1440, 1080],
+    [1440, 1200],
   ],
   "code-server": [[2880, 1800]],
   codeedit: [
@@ -1040,7 +1040,7 @@ export type Screenshot = { src: string; width: number; height: number };
 const guideShots: Partial<Record<string, readonly Screenshot[]>> = {
   figcraft: [
     {
-      src: "/store-preview/guides/figcraft/figcraft-cards-clip.webp",
+      src: "/store-preview/apps/figcraft-clip.webp",
       width: 1280,
       height: 800,
     },

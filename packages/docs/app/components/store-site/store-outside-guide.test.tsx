@@ -84,6 +84,16 @@ it.each([
   expect(section).toContain(first.alt);
 });
 
+// oracle-change: Selecting a hero brings its screenshot to the front without linking to the raw file.
+function expectFrontPicture(opening: string, src: string) {
+  const front = opening.match(
+    /<div[^>]*aria-hidden="false"[^>]*>(.*?)<\/div>/s,
+  )?.[1];
+  expect(front).toContain(`src="${src}"`);
+  const links = opening.match(/<a\b[^>]*>/g) ?? [];
+  expect(links.some((tag) => tag.includes(`href="${src}"`))).toBe(false);
+}
+
 it.each([
   ["manus", "hermes-agent"],
   ["granola", "yogurt"],
@@ -101,7 +111,7 @@ it.each([
     const { html } = await comparisonPage(slug);
     const opening = html.split("<table").at(0);
     assert(opening);
-    expect(opening).toContain(`href="${next.src}" aria-hidden="false"`);
+    expectFrontPicture(opening, next.src);
     if ("caption" in next && next.caption)
       assert(opening.includes(next.caption), next.caption);
     const section = html.split(`id="option-${id}"`)[1]?.split("</section>")[0];
@@ -127,9 +137,7 @@ it.each([["gmail", "thunderbird"]])(
     const first = alternativesGuide(slug)?.apps[id]?.slides?.[0];
     assert(first);
     const { html } = await comparisonPage(slug);
-    expect(html.split("<table")[0]).toContain(
-      `href="${first.src}" aria-hidden="false"`,
-    );
+    expectFrontPicture(html.split("<table")[0] ?? "", first.src);
   },
 );
 

@@ -5,8 +5,8 @@
       "t": "**Welche Dateiversion solltest du behalten?** VS Code zeigt beim Zusammenführen beide Seiten eines Konflikts über dem Ergebnis."
     },
     "alt:vs-code:quickTake": {
-      "h": "6600b1a6bd85",
-      "t": "**VS Code** für Kataloggröße, Copilot, Live Share und Notebooks. **VS Code (OSS)** für Open-VSX-Agenten. **Zed** für Geschwindigkeit, Vim und Live-Zusammenarbeit."
+      "h": "1f7bdfe97b04",
+      "t": "**VS Code** für die riesige Erweiterungsauswahl, Copilot, Live Share und Notebooks.\n**VS Code (OSS)** für Agents aus Open VSX.\n**Zed** für Tempo, Vim und Live-Zusammenarbeit."
     },
     "alt:vs-code:overview": {
       "h": "27fa375708e3",

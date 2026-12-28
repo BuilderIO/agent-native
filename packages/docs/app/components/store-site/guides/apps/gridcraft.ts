@@ -264,7 +264,7 @@ export const gridcraft: AppGuide = {
             {
               label: "GridCraft with the Unpivot Columns mod",
               detail:
-                "Two rows with three months each become six rows on a new sheet.",
+                "Three rows with three months each become nine rows on a new sheet.",
               ...workflowImage(gridcraftUnpivot),
             },
           ],

@@ -5,8 +5,8 @@
       "t": "**你會和隊友分享指令結果，還是大多只在自己的終端機裡工作？**"
     },
     "alt:warp:quickTake": {
-      "h": "8d3e1ec1ac52",
-      "t": "需要指令區塊、輸出連結或 Windows 支援可選 **Warp**。**Ghostty** 在 Mac 或 Linux 上無須帳號即可使用。**iTerm2** 則提供豐富的 Mac 設定與歷史紀錄建議。"
+      "h": "789ea73d71f5",
+      "t": "需要指令區塊、輸出連結或 Windows 支援就選 **Warp**。\n**Ghostty** 在 Mac 與 Linux 上免登入帳號即可使用。\n**iTerm2** 提供豐富的 Mac 設定與歷史指令建議。"
     },
     "alt:warp:overview": {
       "h": "0d3b4e7634a8",

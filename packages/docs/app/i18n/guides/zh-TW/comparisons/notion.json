@@ -5,8 +5,8 @@
       "t": "**免費應用也能像 Notion 一樣把訂單關聯到產品。** 你能把團隊已經搭好的工作區帶過來嗎？"
     },
     "alt:notion:quickTake": {
-      "h": "a112c597a439",
-      "t": "個人工作區放自己電腦，選 **AppFlowy**。白板要貼著筆記放，用 **AFFiNE**。共享權限和留言留給 **Notion**。"
+      "h": "0eeb40ace525",
+      "t": "想在自己電腦上建立個人工作區可選 **AppFlowy**。\n需要把白板放在筆記旁時可用 **AFFiNE**。\n共用權限管理與留言討論請保留 **Notion**。"
     },
     "alt:notion:overview": {
       "h": "86d21d0d3250",
@@ -201,12 +201,12 @@
       "t": "AFFiNE 是免費工作區，**頁面可以切換成白板，也能再切回來**。"
     },
     "alt:notion:app:affine.slides[0].alt": {
-      "h": "bcbf0c05e10d",
-      "t": "AFFiNE 中的本機 Harbor Ferry Ops 頁面，包含三張卡片的 Kanban 看板。將卡片從 No Status 拖曳到 Todo 後，兩欄的卡片數量都會更新，並加上 Todo 標籤；接著按 Undo，卡片就會移回原處。"
+      "h": "e9041582ee0e",
+      "t": "在 AFFiNE 中編輯 Hilltop Terrace 工作計畫、捲動看板並復原變更。"
     },
     "alt:notion:app:affine.slides[0].clip.alt": {
-      "h": "bcbf0c05e10d",
-      "t": "AFFiNE 中的本機 Harbor Ferry Ops 頁面，包含三張卡片的 Kanban 看板。將卡片從 No Status 拖曳到 Todo 後，兩欄的卡片數量都會更新，並加上 Todo 標籤；接著按 Undo，卡片就會移回原處。"
+      "h": "e9041582ee0e",
+      "t": "在 AFFiNE 中編輯 Hilltop Terrace 工作計畫、捲動看板並復原變更。"
     },
     "alt:notion:app:affine.slides[1].alt": {
       "h": "ac91f1570ec6",

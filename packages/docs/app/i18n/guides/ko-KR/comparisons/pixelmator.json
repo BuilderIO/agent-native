@@ -5,8 +5,8 @@
       "t": "**두 무료 편집기 모두 사진을 왜곡할 수 있습니다.** 어느 쪽도 레이어를 바꾸기 위해 Pixelmator Pro 프로젝트를 다시 열 수 없습니다."
     },
     "alt:pixelmator:quickTake": {
-      "h": "9f707ab76670",
-      "t": "Apple silicon Mac에서 빠른 다듬질에는 **Compositor**를 고르세요. Windows나 Linux에서도 작업한다면 **PhotoCraft**를 시도하세요. .pxd 아카이브를 위해서는 **Pixelmator Pro**를 유지하세요."
+      "h": "5387cb67f1e0",
+      "t": "Apple silicon Mac에서 빠르게 보정하려면 **Compositor**를 선택하세요.\nWindows나 Linux에서도 작업한다면 **PhotoCraft**를 써보세요.\n기존 .pxd 보관함이 필요하다면 **Pixelmator Pro**를 유지하세요."
     },
     "alt:pixelmator:overview": {
       "h": "1bbcd6d89d08",

@@ -5,8 +5,8 @@
       "t": "**您可以保留圖紙，卻仍遺失需要列印的圖紙頁部分。** 從 AutoCAD 切換後，客戶會收到什麼？"
     },
     "alt:autocad:quickTake": {
-      "h": "bf02403a0f24",
-      "t": "若是以 PDF 交付的 DXF 平面圖，可使用 **CADCraft**，但它目前仍處於 pre-alpha 階段。若客戶需要回傳可編輯的圖面，請繼續使用 **AutoCAD**。"
+      "h": "086e5938ae54",
+      "t": "若只需將 DXF 平面圖匯出為 PDF 交付可用 **CADCraft**，但目前仍處於 pre-alpha 階段。\n如果客戶需要回傳可編輯的圖面，請保留 **AutoCAD**。"
     },
     "alt:autocad:overview": {
       "h": "d018850a2c08",

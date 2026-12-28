@@ -5,8 +5,8 @@
       "t": "**毎週のチャート動画なら同じアニメーションを再利用できます。** カスタムエフェクトのカットでは、各レイヤーをより細かく制御する必要があります。"
     },
     "alt:after-effects:quickTake": {
-      "h": "2fa7d04d24ee",
-      "t": "再利用可能なテンプレートには**HyperFrames**、コマンドラインから書き出せるタイトルには**EffectCraft**を選びましょう。クライアントの.aepファイルやプラグインを使う場合は**After Effects**を使い続けます。"
+      "h": "69a5cf6e3b85",
+      "t": "再利用可能なテンプレートには**HyperFrames**を選びましょう。\nコマンドラインから書き出せるタイトル制作には**EffectCraft**を使用してください。\nクライアントの.aepファイルやプラグインが必要なら**After Effects**を継続してください。"
     },
     "alt:after-effects:overview": {
       "h": "780c082899bc",
@@ -657,12 +657,12 @@
       "t": "無音の12秒のシーンを3つ、両アプリに同じ内容で作りました。動くたくさんの色付き長方形、フェードインする3つのタイトル、2枚の写真と1本の動画クリップです。M4チップ、16 GBメモリ、macOS 27.2の同じMacで、各アプリは1920 × 1080、毎秒25フレーム、300フレームのProRes 422 HQ動画を保存しました。HyperFramesのコマンドラインツール0.10.42と、Chrome 159.0.8154.113で動くEffectCraftのWeb版0.26.0を使いました。EffectCraftの計測はRenderをクリックした時点、HyperFramesはレンダリングコマンドの開始時点から始まり、どちらも動画ファイルが完成した時点で終わります。先に実行するアプリは交互に入れ替え、最初はEffectCraftにしました。この評価はレンダリングのみが対象で、プレビューや編集は含みません。After Effectsと比べたEffectCraftの評価は別のテストによるものです。NVIDIA L4グラフィックカードを積んだLinuxで別のシーンを試すと、EffectCraftのほうが速い結果でした。"
     },
     "alt:after-effects:app:effectcraft.slides[3].alt": {
-      "h": "95daf58e058b",
-      "t": "タイムラインの下に表示されたEffectCraftのグラフ画面。曲線上に速度ハンドルが表示されています。"
+      "h": "7f7cc23d213d",
+      "t": "EffectCraft のグラフビューでカーブを編集している様子。"
     },
     "alt:after-effects:app:effectcraft.slides[3].clip.alt": {
-      "h": "95daf58e058b",
-      "t": "タイムラインの下に表示されたEffectCraftのグラフ画面。曲線上に速度ハンドルが表示されています。"
+      "h": "7f7cc23d213d",
+      "t": "EffectCraft のグラフビューでカーブを編集している様子。"
     },
     "orig:after-effects:ch[0].fit": {
       "h": "8932a3f505ba",

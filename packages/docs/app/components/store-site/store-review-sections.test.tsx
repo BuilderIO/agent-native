@@ -21,7 +21,7 @@ function grades(review: AppGuide) {
       </MemoryRouter>
     </AgentNativeI18nProvider>,
   );
-  const table = container.querySelector("table");
+  const table = container.querySelector("[role=region] > table");
   const row = table?.querySelector("tbody tr");
   assert(table && row);
   const columns = [...table.querySelectorAll("thead th")].map(
