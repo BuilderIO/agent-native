@@ -152,7 +152,7 @@ export const onenote: GuideData = {
           "https://github.com/AlienTechSoftware/notecraft",
           "https://github.com/toeverything/AFFiNE/blob/v0.27.4/packages/frontend/core/src/desktop/dialogs/import/index.tsx#L374-L376",
         ],
-        note: "On a Mac, NoteCraft’s import tool converted all five notebooks we gave it but warned of missing pictures or files in two. Pen marks sat about two lines too high on both pages we checked. AFFiNE lists OneNote import as experimental in its desktop app. We haven’t tried it.",
+        note: "In NoteCraft 0.0.42 installed through Agent-Native on a Mac, Import File opened no file picker. We couldn’t select a .one file to test. NoteCraft’s separate Mac import tool converted all five notebooks we gave it but warned of missing pictures or files in two. Pen marks sat about two lines too high on both pages we checked. AFFiNE lists OneNote import as experimental in its desktop app. We haven’t tried it.",
         tested: [1],
       },
       {
@@ -238,7 +238,7 @@ export const onenote: GuideData = {
     ],
   },
   gridIntro:
-    "NoteCraft can import OneNote notebooks, but **pictures and pen marks can change in the move**. AFFiNE calls its OneNote import experimental.",
+    "NoteCraft’s own desktop app can import OneNote notebooks, but **pictures and pen marks can change in the move**. AFFiNE calls its OneNote import experimental.",
   feedback: [
     {
       name: "Microsoft OneNote",
@@ -295,7 +295,7 @@ export const onenote: GuideData = {
     ],
     [
       "Can any free app open OneNote files?",
-      "**Yes, NoteCraft’s desktop app** opens OneNote sections and whole notebooks, though pen marks can shift.",
+      "**Yes, NoteCraft’s desktop app** opens OneNote sections and whole notebooks, though pen marks can shift. In NoteCraft 0.0.42 installed through Agent-Native on a Mac, Import File opened no file picker. We couldn’t select a .one file to test.",
       "NoteCraft on GitHub",
       "https://github.com/AlienTechSoftware/notecraft",
     ],

@@ -6,7 +6,7 @@ export const onenoteAlternatives: AlternativesGuide = {
   slug: "onenote",
   lead: "**In NoteCraft, our underlines landed about two lines above the words we meant to mark** in the notebook we converted.",
   quickTake:
-    "**NoteCraft** to open old notebooks in folders you can back up. **Microsoft OneNote** for shared notebooks and pen marks staying put. **AFFiNE** for writing plus sketching from scratch.",
+    "**NoteCraft’s own desktop app** to open old notebooks in folders you can back up. **Microsoft OneNote** for shared notebooks and pen marks staying put. **AFFiNE** for writing plus sketching from scratch.",
   overview:
     "NoteCraft’s own desktop app puts a OneNote-style notebook over ordinary folders, though **pen marks can shift in the move** and there is no editable way back. AFFiNE is a fresh start pairing documents with a whiteboard.",
   original: {
@@ -122,9 +122,9 @@ export const onenoteAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "The choice of app matters if you want a backup. NoteCraft’s own desktop app stores ordinary files, while the version Get installs keeps notes inside the app between restarts.",
+          "The choice of app matters if you want a backup. NoteCraft’s own desktop app stores ordinary files, while the version Agent-Native installs keeps notes inside the app between restarts.",
         good: [
-          "**You can bring in old notebooks.** NoteCraft converted all of ours but warned about missing pictures or files, so check important pages against the originals.",
+          "**Use the separate import tool for old notebooks.** It converted all of ours but warned about missing pictures or files, so check important pages against the originals.",
           "**You can read your notes without NoteCraft.** NoteCraft’s own desktop app saves each page in a folder with its text and pictures.",
           "**You choose where to keep the folder.** Keep it on one computer or sync through Dropbox or iCloud without a NoteCraft account.",
         ],
