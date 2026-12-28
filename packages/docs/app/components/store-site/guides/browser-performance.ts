@@ -84,7 +84,8 @@ export const browserTrial: Trial = {
 
 export const browserPerformance = {
   summary: browserTrial.summary,
-  scope: "Three demanding pages stored on one Mac mini, three rounds each. These grades don’t measure how quickly websites load.",
+  scope:
+    "Three demanding pages stored on one Mac mini, three rounds each. These grades don’t measure how quickly websites load.",
   method: browserTrial.method,
   limits:
     "The times don’t cover starting a browser, loading websites or switching tabs. One round stopped after Chrome because a software updater was running. We don’t count its time, and we repeated the whole round.",

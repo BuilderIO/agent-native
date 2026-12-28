@@ -239,8 +239,7 @@ export const filmcraft: AppGuide = {
   ],
   studies: {},
   notes: {
-    prproj:
-      "FilmCraft can’t open Premiere project files.",
+    prproj: "FilmCraft can’t open Premiere project files.",
     multicam:
       "In FilmCraft 0.21.1 for Mac, we switched cameras twice during playback. Both cuts appeared in the exported MP4. We haven’t tried switching cameras in Premiere Pro.",
     nest: "Both let you use one sequence as a clip in another. We haven’t built a nested edit in either app.",

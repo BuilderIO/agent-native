@@ -15,14 +15,12 @@ export const lightroomTrial: Trial = {
   gradeNotes: {
     "Lightroom Classic":
       "darktable earned a C, and Lightroom Classic, RawTherapee and LightCraft a D. These results cover Lightroom Classic, the desktop app included in the same Adobe plan.",
-    LightCraft:
-      "Agent-Native 0.2.2233 · Chrome 159 · LightCraft 0.23.0",
+    LightCraft: "Agent-Native 0.2.2233 · Chrome 159 · LightCraft 0.23.0",
   },
   detailNotes: {
     darktable:
       "darktable brightened 20 raw photos quickest, but needed about twice as long as Lightroom Classic to export them.",
-    LightCraft:
-      "20 JPEG · Chrome 159 · ≈ 6 min 30 s",
+    LightCraft: "20 JPEG · Chrome 159 · ≈ 6 min 30 s",
   },
   translatedNotes: [
     "speed.lightroomClassicTimed",

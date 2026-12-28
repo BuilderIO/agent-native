@@ -72,8 +72,7 @@ export const shotcut: AppGuide = {
       "Shotcut can export a basic list of cuts as an EDL. The EDL, OpenTimelineIO and two XML files we tried on Linux didn’t open as edits.",
     captions:
       "Premiere Pro transcribed speech, with some corrections needed. Shotcut makes captions after you download a speech model in the app.",
-    steady:
-      "Shotcut’s Stabilize filter steadied a shaky clip.",
+    steady: "Shotcut’s Stabilize filter steadied a shaky clip.",
     cutout:
       "Premiere Pro outlined a person on one frame. We didn’t test tracking. We found no automatic cutout filter in Shotcut.",
     mixer:
