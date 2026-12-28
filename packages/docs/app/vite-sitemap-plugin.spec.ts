@@ -315,7 +315,7 @@ describe("docs agent web generation", () => {
     )?.markdown;
     // oracle-change: LibreOffice Calc is now linked through GridCraft, and Univer Sheets no longer is.
     expect(sheets).toContain(
-      "Speed grades here come from separate tests. GridCraft ran the same jobs against Google Sheets, Univer Sheets and LibreOffice Calc on a Mac, and we used it to put LibreOffice Calc on Google Sheets’ scale. Univer Sheets keeps the grade from its own run with GridCraft. GridCraft’s table grade is its Mac app’s, from the Excel comparison.",
+      "Speed grades here come from separate tests. GridCraft ran the same jobs against Google Sheets, Univer Sheets and LibreOffice Calc on a Mac, and we used it to put Univer Sheets and LibreOffice Calc on Google Sheets’ scale. GridCraft’s table grade is its Mac app’s, from the Excel comparison.",
     );
     expect(sheets).toContain(
       "GridCraft’s speed grade comes from our test against Excel.",

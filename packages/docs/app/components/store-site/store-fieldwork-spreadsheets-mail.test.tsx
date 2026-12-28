@@ -51,7 +51,8 @@ it("uses each Excel file result on the guide and the reviews", () => {
   };
   expect(scores(["univer"])).toMatchObject([none]);
   // oracle-change: Linked tests are now scaled job by job and need the same jobs and close shared times.
-  expect(scores(["univer"])[0]?.values[2]).toBeCloseTo(19.91, 2);
+  // oracle-change: Univer Sheets was rerun within 15% of GridCraft, so it’s on Google Sheets’ scale.
+  expect(scores(["univer"])[0]?.values[2]).toBeCloseTo(4.747, 2);
   expect(scores(["genoffice"])[0]?.values[2]).toBeCloseTo(21.477, 3);
   const sheets = rowsFor("google-sheets");
   const gridcraft = sheets.find((row) => row.id === "gridcraft");
@@ -86,7 +87,7 @@ it("uses each Excel file result on the guide and the reviews", () => {
   expect(guideScore(univer)).toMatchObject({ ...none, complete: true });
   // oracle-change: Univer Sheets earned a speed grade on Linux against GridCraft, so its speed value is no longer missing.
   // oracle-change: Univer was retimed against GridCraft on a Mac.
-  expect(guideScore(univer).values[2]).toBeCloseTo(19.91, 2);
+  expect(guideScore(univer).values[2]).toBeCloseTo(4.747, 2);
   const result = guideScore(calc);
   expect(result.complete).toBe(true);
   expect(result.score).not.toBeNull();

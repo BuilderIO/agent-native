@@ -1,16 +1,25 @@
 # Univer Sheets and GridCraft on a Mac: recalculate, paste and sort
 
-Median of three rounds per job · Mac · December 27, 2026
+Median of three rounds per job · Mac · December 28, 2026
 
-On December 27, 2026, we timed Univer Sheets 1.7.0, the free edition, and GridCraft’s web edition 0.20.0 in Chrome 159.0.8154.113 on the same Mac with an M4 chip, 16 GB of memory and macOS 26.6.2. Both held the same 120,000-row workbook with formulas. The free Univer Sheets can’t open Excel files, so we loaded the same values and formulas into it before timing. Each app recalculated after one changed rate, pasted 60,000 rows and sorted by three columns, three times, alternating which went first. A script gave both apps their commands directly, so the times leave out menus. We stopped at the last large change in the cells and checked every result. Right after sorting, Univer Sheets’ summary cell for the last row still showed the old value. GridCraft ran the same jobs in our Google Sheets test, so we used it to put Univer Sheets on Google Sheets’ scale.
+On December 28, 2026, we timed Univer Sheets 1.7.0, the free edition, and GridCraft’s web edition 0.20.0 in Chrome 159.0.8154.113 on one Mac with an M4 chip, 16 GB of memory and macOS 26.6.2, with the same 120,000-row workbook, jobs and harness as the run of December 27. A script gave both apps their commands directly. GridCraft ran the same jobs in our Google Sheets test, and its times here are within 15% of its times there on every job, so we used it to put Univer Sheets on Google Sheets’ scale.
 
-The rented Mac ran the jobs from 19:41 to 19:54 PT. GridCraft went first in round 2. Times varied by at most 2.8%, so there were no rounds 4 and 5. All 18 counted runs passed. After every job both apps held 120,004 rows, 1,440,025 cells and 600,005 formulas, and the recalculated totals, pasted rows and sort order matched. An untimed try at changing the rate after Univer Sheets’ sort stopped the page from responding to the test; we didn’t find the cause.
-
-Workbook SHA-256 starts def0fc019adf. The raw run files are in the test’s working folder, sheets1-1227.
-
-This replaces the two Linux tests, [against GridCraft](univer-gridcraft-linux.md) and [against LibreOffice Calc](univer-calc-linux.md), on the site.
+GridCraft went first in round 2. Times varied by at most 1.9%, so there were no rounds 4 and 5. Cell checks passed for every run. Univer Sheets’ “Calculating formulas...” bar was still running in the last frame of a paste, so its paste time is a floor. After its sort, the summary cell for the last row still showed the old value (220000, where GridCraft shows 133487). Node 26.13.1 drove this run (22.14.0 on December 27).
 
 Times in milliseconds, in round order.
+
+| App           | Task                                | Round 1 | Round 2 | Round 3 |
+| ------------- | ----------------------------------- | ------: | ------: | ------: |
+| Univer Sheets | Recalculate after changing one rate |   11863 |   11935 |   12036 |
+| Univer Sheets | Paste 60,000 rows                   |   34402 |   34580 |   34588 |
+| Univer Sheets | Sort by three columns               |   13890 |   13935 |   13979 |
+| GridCraft     | Recalculate after changing one rate |    2198 |    2216 |    2184 |
+| GridCraft     | Paste 60,000 rows                   |    3421 |    3416 |    3472 |
+| GridCraft     | Sort by three columns               |    5344 |    5366 |    5445 |
+
+## The run of December 27
+
+GridCraft’s paste here was 17% slower than in the Google Sheets test, too far apart to link, so the run above replaces it.
 
 | App           | Task                                | Round 1 | Round 2 | Round 3 |
 | ------------- | ----------------------------------- | ------: | ------: | ------: |
