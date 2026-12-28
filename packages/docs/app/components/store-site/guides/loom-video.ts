@@ -7,7 +7,7 @@ const localRecordingNote =
   "Clips is ours. Its server ran on the test Mac, so it had no internet wait. Loom used its online service, and its start time includes the countdown.";
 
 const summary =
-  "Cap exported a 20-second video in 1.55 seconds and Clips took 12.93 seconds. Both made a new video. Clips made the smaller file, 6.3 MB against 18.5 MB. Importing a two-minute video took just under ten seconds in both apps.";
+  "Cap’s command-line tool exported a 20-second video about eight times as fast as Clips. Clips made a smaller file, 6.3 MB against 18.5 MB. Both apps took just under ten seconds to import a two-minute video.";
 export const videoPerformance = {
   summary,
   scope:
@@ -79,7 +79,7 @@ export const videoTrial = {
 } satisfies Trial;
 
 const recordingSummary =
-  "Clips started recording a little sooner, in 4.5 seconds against Loom’s 4.9. Loom played the recording sooner after we stopped (5.7 seconds against 6.9) and reopened it in half the time (1.8 seconds against 3.6).";
+  "Online, Clips started recording a little sooner. Loom was quicker when it came time to share. The recording was ready to play about a second sooner, and reopening it took half as long.";
 
 export const recordingTrial: Trial = {
   apart: true,
@@ -142,7 +142,7 @@ export const recordingTrial: Trial = {
 };
 
 const localRecordingSummary =
-  "Clips started recording in 3.4 seconds and Loom in 5.0. After we stopped, the recording played in 2.1 seconds in Clips and 5.4 seconds in Loom.";
+  "With Clips running locally, recording started about a second and a half sooner than in online Loom. After we pressed Stop, the wait to watch the recording was less than half as long in Clips.";
 
 export const localRecordingTrial: Trial = {
   apart: true,

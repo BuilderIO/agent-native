@@ -58,7 +58,7 @@ export const marktext: AppGuide = {
   snag: "If you share those files through Git, check what changed before you send them on. MarkText can rewrite spacing outside the paragraph you edited.",
   comparison: "Features",
   tradeoff:
-    "MarkText costs nothing, gives you Typora’s way of writing and **can open several folders in one window**, but a Mac’s check rejected its download while accepting Typora.\n\nMarkText also sometimes changes text or spacing outside the part you edited.",
+    "MarkText gives you Typora’s way of writing for free and **can open several folders in one window**. Our Mac accepted Typora but blocked the unsigned MarkText download.\n\nMarkText also sometimes changes text or spacing outside the part you edited.",
   compatibility: {
     heading: "Can MarkText open my Typora files?",
     table: {
@@ -71,14 +71,14 @@ export const marktext: AppGuide = {
           app: "Markdown files (shared with Typora)",
           cells: [
             { status: "partial", text: "8 of 18 passed on Linux" },
-            "Both apps save ordinary Markdown files in your own folders, so there is nothing to convert. MarkText can change more of a file than you did. On Linux, 8 of 18 public files passed; Typora itself got 7 of them right.",
+            "There’s nothing to convert, but MarkText can change text outside the part you edit. MarkText handled eight of the 18 public files correctly on Linux. Typora handled seven on a Mac.",
           ],
         },
         {
           app: "Wide table rows",
           cells: [
             { status: "missing", text: "Extra cells lost on save" },
-            "Saving after a title change **erased the extra cells in rows wider than their headings for good**; Undo didn’t bring them back.",
+            "Saving after a title change **erased cells beyond the last column heading**. Undo didn’t bring them back.",
           ],
         },
         {
@@ -97,7 +97,7 @@ export const marktext: AppGuide = {
     },
   },
   takeaway:
-    "**Try MarkText for simple notes if you want Typora’s way of writing for free.** If you already use Typora on a Mac, we’d stay with it.\n\nA Mac’s check accepted Typora and rejected MarkText’s download, and we tested MarkText on Linux.\n\n**Wide tables can lose text on save in either app.** On a Mac, Typora also lost extra cells in rows wider than their headings when we edited the table and saved.\n\nEditing a paragraph below it left the cells alone.",
+    "**Try MarkText for simple notes if you want Typora’s way of writing for free.** If you already use Typora on a Mac, we’d stay with it.\n\nOur Mac accepted Typora but blocked the unsigned MarkText download. We used Linux for the editing checks.\n\n**Wide tables can lose text on save in either app.** On a Mac, Typora also lost extra cells in rows wider than their headings when we edited the table and saved.\n\nEditing a paragraph below it left the cells alone.",
   original: "typora",
   studies: {},
   stories: [
@@ -151,7 +151,7 @@ export const marktext: AppGuide = {
       kind: "images",
       id: "export-in-marktext",
       heading: "Can MarkText save a PDF or a Word document?",
-      body: "**MarkText can export a long book as a PDF, but it leaves out page numbers.** On Linux, the exported text matched the book letter for letter. On a Mac, the first eight and last four pages of the 592-page PDF had clean headings and paragraphs, with no text cut off.\n\nChoose Typora if you need page numbers. Both editors need a free helper called Pandoc for Word files. We haven’t tested Word export in either one.",
+      body: "**MarkText can export a long book as a PDF, but it leaves out page numbers.** On Linux, the exported text matched the book letter for letter. On a Mac, we used a copy built from source. The first eight and last four pages of its 592-page PDF had clean headings and paragraphs, with no text cut off.\n\nChoose Typora if you need page numbers. Both editors need a free helper called Pandoc for Word files. We haven’t tested Word export in either one.",
       images: [],
       credit: [
         {
@@ -199,7 +199,7 @@ export const marktext: AppGuide = {
   ],
   method: [
     [
-      "We used MarkText 0.24.0 on Linux in December 2026. We didn’t open it on a Mac, so it may look or behave a little differently there.",
+      "We used MarkText 0.24.0 on Linux in December 2026. Our only Mac check inside MarkText was a PDF export from a copy we built from source.",
     ],
     [
       "On Linux we wrote and changed sample notes, tried colored code, equations and a flowchart, made a table, pasted a picture, searched a folder and saved a web page. We also opened 20 public files from open-source projects, added two words to each title, saved them and used a command-line tool to compare every line.",

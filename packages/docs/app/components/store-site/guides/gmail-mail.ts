@@ -1,7 +1,7 @@
 import type { Trial } from "../store-fieldwork";
 
 const summary =
-  "After we fixed Agent-Native Mail and retested it on December 27, the first ten inbox rows appeared in 1.52 seconds, down from 17.92 seconds. Gmail took 1.04 seconds. Mail opened the 44-message conversation in 2.00 seconds and Gmail in 2.15.";
+  "Gmail still showed the inbox first, by about half a second. The gap used to be much wider. Our December 27 fix cut the wait for the first ten rows in Agent-Native Mail from nearly 18 seconds to about a second and a half. Both apps opened a 44-message conversation in about two seconds.";
 export const mailPerformance = {
   summary,
   scope: "Median of five rounds per job · Mac · December 27, 2026",
@@ -23,7 +23,7 @@ export const mailTrial = {
   gradeNotes: {
     Gmail: "Gmail opened the inbox first. Its search times varied by 80.3%.",
     "Agent-Native Mail":
-      "After the fix, Mail opened the inbox in 1.52 seconds. Its times for that job varied by 55.5%. Leaving out one round at a time gave grades from B to A.",
+      "Mail’s inbox opened much faster after the fix, but the wait still varied by 55.5%. Leaving out one round at a time put Mail on either side of the cutoff between A and B.",
   },
   images: [],
   runs: [

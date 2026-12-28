@@ -93,7 +93,7 @@ export const vectorcraft: AppGuide = {
     table: {
       rowLabel: "What you bring",
       takeaway:
-        "**Brushes and effects can flatten into plain shapes**, and only 11 of 20 exported SVGs came back intact in Illustrator.",
+        "**Brushes and effects can flatten into plain shapes.** Even SVGs can pick up pink boxes behind text when you reopen them in Illustrator.",
       columns: ["Result", "What to expect"],
       rows: [
         {
@@ -114,12 +114,12 @@ export const vectorcraft: AppGuide = {
           app: "Exported SVG edited in VectorCraft, reopened in Illustrator",
           cells: [
             { status: "partial", text: "11 of 20 passed" },
-            "**Pink boxes behind text** and fine lines across solid areas on maps were the two most common problems in the eight drawings that failed.",
+            "Eight drawings failed and one was hard to judge. The most common problems were **pink boxes behind text** and fine lines across solid areas on maps.",
           ],
         },
       ],
     },
-    body: "**Layers and live effects can change when saved back as .ai**, and 8 of 20 exported SVGs failed back in Illustrator (one was unclear).",
+    body: "**Keep the original .ai file if you need its layers and live effects.** Saving back to .ai can change both.",
     evidence: {
       label: "What VectorCraft reads and writes",
       href: "https://github.com/storytold/vectorcraft/blob/main/docs/file-format-parity.md",
@@ -263,7 +263,7 @@ export const vectorcraft: AppGuide = {
     ],
     [
       "Can I send a VectorCraft file to someone with Illustrator?",
-      "**PDF works for viewing or printing**, while 11 of 20 exported SVGs came back intact in Illustrator. VectorCraft also saves .ai files, though layers and effects can go missing.",
+      "**Send a PDF for viewing or printing.** For edits, watch for missing layers and effects in .ai files and stray lines or boxes in SVGs.",
       "What VectorCraft still lacks",
       "https://github.com/storytold/vectorcraft/blob/main/docs/gaps.md",
     ],

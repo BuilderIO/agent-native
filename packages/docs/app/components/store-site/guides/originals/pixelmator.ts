@@ -45,7 +45,7 @@ export const pixelmator: OriginalGuide = {
     },
   ],
   plans:
-    "You can **buy Pixelmator Pro for Mac once for $49.99** or subscribe to Apple Creator Studio for $12.99 a month or $129 a year. The subscription app includes Warp.\n\nApple released version 3.8 of the pay-once Mac app in April 2026. We tested version 5.0 of the subscription app.\n\nUS prices checked in December 2026.",
+    "You can **buy Pixelmator Pro for Mac once for $49.99** or subscribe to Apple Creator Studio for $12.99 a month or $129 a year. The subscription app includes Warp.\n\nThe examples here use the subscription app, version 5.0. Apple released version 3.8 of the standalone Mac app in April 2026.\n\nUS prices checked in December 2026.",
   choices: [
     {
       name: "GIMP",

@@ -18,7 +18,7 @@ export const zettlr: AppGuide = {
     good: [
       "**Citing a source takes a few letters.** Type @ and part of a name, pick the book, and Zettlr builds the reference list from a Zotero library. Typora has no Zotero link of its own.",
       "**Separate chapters become one document.** Put them in a project, choose their order and save them all as one file.",
-      "**Our heading edits left the rest of the text alone.** Saved files kept every word, even when they looked different on screen (tested on Linux).",
+      "**Changing a heading left the rest of the text intact.** On Linux, even files that looked different on screen kept every word when saved.",
     ],
     bad: [
       "**Autosave is off at first.** A forced quit on Linux loses unsaved work. Turn autosave on before you write anything.",

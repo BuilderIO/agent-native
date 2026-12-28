@@ -307,7 +307,7 @@ export const pixelmatorAlternatives: AlternativesGuide = {
           cells: [
             { status: "missing", text: "0 of 10 opened" },
             { status: "partial", text: "16 of 19 passed" },
-            "**None of our ten PXD files opened.** With layered Photoshop files, 16 of 19 templates kept their appearance and our edit.",
+            "**A layered PSD is the better starting point.** Most Photoshop templates kept both their appearance and our edit.",
           ],
         },
       ],

@@ -1,7 +1,7 @@
 import type { Trial } from "../store-fieldwork";
 
 const summary =
-  "Google Slides made the PDF in 19 seconds. DeckCraft took over three minutes, but saved a PowerPoint file in 0.18 seconds against Google’s 6.11 seconds.";
+  "For a PDF of the 465-slide deck, Google Slides finished in under 20 seconds and DeckCraft needed over three minutes. Saving a PowerPoint file reversed the result. DeckCraft finished almost instantly and Google Slides needed about six seconds.";
 export const googleSlidesTrial: Trial = {
   summary,
   graded: true,
@@ -61,7 +61,7 @@ export const googleSlidesTrial: Trial = {
 };
 
 const powerpointSummary =
-  "**DeckCraft duplicated 31 slides in 0.57 seconds and PowerPoint took 1.74.** PowerPoint saved the file in 0.65 seconds against DeckCraft’s 1.31. Opening took about three seconds in both.";
+  "**DeckCraft duplicated 31 slides in about a third of the time PowerPoint needed.** PowerPoint saved the file in half the time. Both opened it in about three seconds.";
 
 export const powerpointTrial: Trial = {
   fullGroup: true,
@@ -74,14 +74,14 @@ export const powerpointTrial: Trial = {
     DeckCraft:
       "DeckCraft’s grade applies to the Mac app alongside PowerPoint for Mac. Agent-Native installs the web edition.",
     "Google Slides":
-      "We timed opening and exporting a 465-slide deck against DeckCraft on one Mac. Google Slides ran online and DeckCraft ran locally. PowerPoint was outside this test.",
+      "This comparison covers opening and exporting a 465-slide deck on one Mac. Google Slides ran online and DeckCraft ran locally. PowerPoint was outside this comparison.",
   },
   separateGradeSources: {
     shared: "DeckCraft",
     other: "Microsoft PowerPoint",
     extra: "Google Slides",
     sentence:
-      "PowerPoint’s grade comes from timing it against DeckCraft’s Mac app. We graded Google Slides separately, against DeckCraft’s web edition on a 465-slide deck. The two grades can’t be compared directly.",
+      "PowerPoint’s grade compares it with DeckCraft’s Mac app. Google Slides’ grade compares it with DeckCraft’s web edition on a 465-slide deck. You can’t compare the two grades directly.",
   },
   summary: powerpointSummary,
   method:
