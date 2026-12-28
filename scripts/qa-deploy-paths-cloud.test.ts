@@ -3,7 +3,11 @@ import { createServer, type RequestListener, type Server } from "node:http";
 import type { AddressInfo } from "node:net";
 import { afterEach, beforeEach, describe, it } from "node:test";
 
-import {
+import "tsx";
+
+// Dynamic so that tsx is registered before the helper loads: plain `node --test`
+// cannot otherwise resolve an extensionless import inside it.
+const {
   baseEnv,
   fetchWithTimeout,
   NETLIFY_CLI_PACKAGE,
@@ -12,7 +16,7 @@ import {
   VERCEL_CLI_PACKAGE,
   vercelCliArgs,
   vercelEnv,
-} from "./qa-deploy-paths-cloud";
+} = await import("./qa-deploy-paths-cloud.ts");
 
 // What a developer's shell or a CI job can hold that a child process must not
 // see: the check's own credentials, other credentials, anything that redirects
@@ -226,5 +230,78 @@ describe("a request to the app under test", () => {
     const response = await fetchWithTimeout(url);
     assert.equal(response.status, 200);
     assert.equal(await response.text(), "pong");
+  });
+
+  it("repeats a read once when the connection resets before any response", async () => {
+    let requests = 0;
+    const url = await listen((request, response) => {
+      if (++requests === 1) request.socket.resetAndDestroy();
+      else response.end("pong");
+    });
+    const retries: string[] = [];
+    const [outcome] = await Promise.allSettled([
+      fetchWithTimeout(url, {}, undefined, (failure) => retries.push(failure)),
+    ]);
+    assert.equal(requests, 2);
+    assert.ok(outcome.status === "fulfilled");
+    assert.equal(await outcome.value.text(), "pong");
+    assert.match(retries.join(), /^TypeError \((ECONNRESET|UND_ERR_SOCKET)\)$/);
+  });
+
+  it("rejects when the repeated read also gets no response", async () => {
+    let requests = 0;
+    const url = await listen((request) => {
+      requests++;
+      request.socket.resetAndDestroy();
+    });
+    await assert.rejects(
+      fetchWithTimeout(url, {}, undefined, () => {}),
+      { name: "TypeError", message: "fetch failed" },
+    );
+    assert.equal(requests, 2);
+  });
+
+  it("does not repeat a read the server answered with an error status", async () => {
+    let requests = 0;
+    const url = await listen((_request, response) => {
+      requests++;
+      response.writeHead(503);
+      response.end("unavailable");
+    });
+    const retries: string[] = [];
+    const response = await fetchWithTimeout(url, {}, undefined, (failure) =>
+      retries.push(failure),
+    );
+    assert.equal(response.status, 503);
+    assert.equal(requests, 1);
+    assert.deepEqual(retries, []);
+  });
+
+  it("does not repeat a read that timed out", async () => {
+    let requests = 0;
+    const url = await listen(() => {
+      requests++;
+    });
+    const retries: string[] = [];
+    await assert.rejects(
+      fetchWithTimeout(url, {}, 300, (failure) => retries.push(failure)),
+      { name: "TimeoutError" },
+    );
+    assert.equal(requests, 1);
+    assert.deepEqual(retries, []);
+  });
+
+  it("refuses to opt a write into a retry before sending it", async () => {
+    let requests = 0;
+    const url = await listen((_request, response) => {
+      requests++;
+      response.end();
+    });
+    const [outcome] = await Promise.allSettled([
+      fetchWithTimeout(url, { method: "POST" }, undefined, () => {}),
+    ]);
+    assert.equal(requests, 0);
+    assert.ok(outcome.status === "rejected");
+    assert.match(String(outcome.reason), /Only a GET request can be retried/);
   });
 });

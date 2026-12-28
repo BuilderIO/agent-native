@@ -4595,6 +4595,12 @@ test("resolves the root script tests a guard-scoped change must run", () => {
   );
 });
 
+test("selects the deploy-path fetch regressions for its helper", () => {
+  assert.deepEqual(scriptTestsForPaths(["scripts/qa-deploy-paths-cloud.ts"]), [
+    "scripts/qa-deploy-paths-cloud.test.ts",
+  ]);
+});
+
 test("selects chat health regressions for its script or test changes", () => {
   const source = classifyChangedPaths(["scripts/chat-health.mjs"]);
   assert.equal(source.full, true);
@@ -5080,6 +5086,7 @@ test(
         "scripts/package-release-nightly-timeout.test.ts",
         "scripts/feedback-fix-proof.test.ts",
         "scripts/qa-deploy-paths-lib.ts",
+        "scripts/qa-deploy-paths-cloud.test.ts",
         "scripts/design-e2e-regression-pins.ts",
         "scripts/design-e2e-spec-selection.ts",
         ".github/workflows/auto-publish.yml",
