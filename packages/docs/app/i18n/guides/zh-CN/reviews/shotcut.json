@@ -121,8 +121,8 @@
       "t": "路线图"
     },
     "rev:shotcut:method[1][6]": {
-      "h": "656220974677",
-      "t": "。我们在文档中查阅了 Audio Mixing Assistant 和 Reframe。在 Mac 上，Shotcut 根据语音生成了字幕并导出了 SRT 文件。当闪避阈值设为 −30 dB 时，有人声处的音乐测得降低了约 8 到 10 dB。我们还尝试了画面稳定并导出了 EDL。我们在一个片段上运行了 Motion Tracker，但没有附加任何文字。在 Mac 版 Shotcut 26.11.15 中，我们在 30 fps 项目里将播放头停在 10 秒处导入了一份 UTF-8 格式的 SRT 文件。导出的字幕保留了重音符号、标点、换行和持续时间。每条字幕的开始和结束时间都向后顺延了 10 秒。退出 Shotcut 并重新打开项目后，字幕仍然存在。在使用相同视频和 SRT 文件的新项目中，我们在导入前将播放头归零。导出时三条字幕都准确保留了文字、开始时间和结束时间。"
+      "h": "c7ac34f2f502",
+      "t": "。我们在文档中查阅了 Audio Mixing Assistant 和 Reframe。在 Mac 上，Shotcut 根据语音生成了字幕并导出了 SRT 文件。当闪避阈值设为 −30 dB 时，有人声处的音乐测得降低了约 8 到 10 dB。我们还尝试了画面稳定并导出了 EDL。在 Mac 版 Shotcut 26.11.15 中，我们将跟踪器的关键帧加载到 Text: Simple 中。在导出的 MP4 中，标签在第 1、4 和 7 秒跟住了有纹理的色块。跟踪在平坦方块上发生了漂移。我们没有测试贴纸、蒙版或模糊。在 Mac 版 Shotcut 26.11.15 中，我们在 30 fps 项目里将播放头停在 10 秒处导入了一份 UTF-8 格式的 SRT 文件。导出的字幕保留了重音符号、标点、换行和持续时间。每条字幕的开始和结束时间都向后顺延了 10 秒。退出 Shotcut 并重新打开项目后，字幕仍然存在。在使用相同视频和 SRT 文件的新项目中，我们在导入前将播放头归零。导出时三条字幕都准确保留了文字、开始时间和结束时间。"
     },
     "rev:shotcut:method[2][0]": {
       "h": "00a4cfb6d8ee",
@@ -297,16 +297,16 @@
       "t": "Shotcut 能跟踪移动的主体吗？"
     },
     "rev:shotcut:story:tracking.b[0].t[0]": {
-      "h": "2d29a262ea06",
-      "t": "**Motion Tracker 可以在整段视频中跟踪主体。** "
+      "h": "c035b27e03a3",
+      "t": "**Shotcut 让标签跟住了移动主体。** 选择有一定纹理的位置。跟踪器在纯色方块上发生了漂移。 "
     },
     "rev:shotcut:story:tracking.b[0].t[1]": {
       "h": "a03a7b49345b",
       "t": "Shotcut 的运动跟踪器指南"
     },
     "rev:shotcut:story:tracking.b[0].t[2]": {
-      "h": "a58e32c020bf",
-      "t": " 展示了文字、蒙版或图片如何跟随同样的运动。我们还没有尝试把文字附加上去。"
+      "h": "e5687ce272d5",
+      "t": " 讲解了如何跟踪主体。在 Motion Tracker 中选择 Analyze，然后在 Text: Simple 滤镜中选择 Load Keyframes from Motion Tracker。"
     },
     "rev:shotcut:story:tracking.credit[0]": {
       "h": "4af16dbcf78f",

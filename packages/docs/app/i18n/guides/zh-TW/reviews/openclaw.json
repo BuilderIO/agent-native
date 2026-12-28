@@ -213,8 +213,8 @@
       "t": "OpenClaw 每週望遠鏡新聞自動化，排程在週一早上執行並傳送到聊天，目前尚未有活動"
     },
     "rev:openclaw:story:schedules.b[2].t[0]": {
-      "h": "2badb642bff2",
-      "t": "有位使用者每天早上透過 OpenClaw 查詢白銀價格。"
+      "h": "e38792ed824f",
+      "t": "有位使用者每天早上透過 OpenClaw 查詢白銀價格。我們自己沒有連續執行排程工作滿一整週。"
     },
     "rev:openclaw:story:schedules.b[3].t[0]": {
       "h": "bc3317f81b22",

@@ -121,8 +121,8 @@
       "t": "roteiro de desenvolvimento"
     },
     "rev:shotcut:method[1][6]": {
-      "h": "656220974677",
-      "t": ". Conferimos o Audio Mixing Assistant e o Reframe na documentação. No Mac, o Shotcut criou legendas a partir da fala e exportou um arquivo SRT. Com o limite de ducking definido para −30 dB, a música ficou cerca de 8 a 10 dB mais baixa durante a fala. Também testamos a estabilização e exportamos uma EDL. Executamos o Motion Tracker em um clipe, mas não anexamos texto a ele. No Shotcut 26.11.15 para Mac, importamos um arquivo SRT em UTF-8 com o indicador de reprodução em 10 segundos em um projeto de 30 fps. As legendas exportadas mantiveram acentos, pontuação, quebras de linha e durações. Todos os tempos de início e fim avançaram 10 segundos. As legendas continuavam lá depois de encerrar o Shotcut e reabrir o projeto. Em um novo projeto com o mesmo vídeo e arquivo SRT, movemos o indicador de reprodução para zero antes de importar. Todas as três legendas mantiveram exatamente o texto, os tempos de início e os tempos de fim na exportação."
+      "h": "c7ac34f2f502",
+      "t": ". Conferimos o Audio Mixing Assistant e o Reframe na documentação. No Mac, o Shotcut criou legendas a partir da fala e exportou um arquivo SRT. Com o limite de ducking definido para −30 dB, a música ficou cerca de 8 a 10 dB mais baixa durante a fala. Também testamos a estabilização e exportamos uma EDL. No Shotcut 26.11.15 para Mac, carregamos os keyframes do rastreador no Text: Simple. No MP4 exportado, o rótulo acompanhou uma área com textura a 1, 4 e 7 segundos. O rastreamento desviou em um quadrado liso. Não testamos adesivos, máscaras nem desfoque. No Shotcut 26.11.15 para Mac, importamos um arquivo SRT em UTF-8 com o indicador de reprodução em 10 segundos em um projeto de 30 fps. As legendas exportadas mantiveram acentos, pontuação, quebras de linha e durações. Todos os tempos de início e fim avançaram 10 segundos. As legendas continuavam lá depois de encerrar o Shotcut e reabrir o projeto. Em um novo projeto com o mesmo vídeo e arquivo SRT, movemos o indicador de reprodução para zero antes de importar. Todas as três legendas mantiveram exatamente o texto, os tempos de início e os tempos de fim na exportação."
     },
     "rev:shotcut:method[2][0]": {
       "h": "00a4cfb6d8ee",
@@ -297,16 +297,16 @@
       "t": "O Shotcut pode acompanhar um objeto em movimento?"
     },
     "rev:shotcut:story:tracking.b[0].t[0]": {
-      "h": "2d29a262ea06",
-      "t": "**O Motion Tracker pode acompanhar um objeto ao longo do clipe.** "
+      "h": "c035b27e03a3",
+      "t": "**O Shotcut manteve um rótulo em um assunto em movimento.** Escolha um ponto com alguma textura. O rastreador desviou em um quadrado liso. "
     },
     "rev:shotcut:story:tracking.b[0].t[1]": {
       "h": "a03a7b49345b",
       "t": "guia do Motion Tracker do Shotcut"
     },
     "rev:shotcut:story:tracking.b[0].t[2]": {
-      "h": "a58e32c020bf",
-      "t": " mostra como texto, uma máscara ou uma imagem podem acompanhar o mesmo movimento. Não tentamos anexar texto."
+      "h": "e5687ce272d5",
+      "t": " explica como rastrear um assunto. Escolha Analyze no Motion Tracker e, em seguida, escolha Load Keyframes from Motion Tracker no filtro Text: Simple."
     },
     "rev:shotcut:story:tracking.credit[0]": {
       "h": "4af16dbcf78f",

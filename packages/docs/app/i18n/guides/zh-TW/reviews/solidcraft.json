@@ -85,8 +85,8 @@
       "t": "**在 Windows 上，SolidCraft 開啟大型模型、移動零件與匯出模型三項都最快。** SOLIDWORKS 開啟模型與移動零件比 FreeCAD 快，但 FreeCAD 匯出快得多。這個模型使用了許多相同的零件，因此其他設計的結果可能不同。\n\nFreeCAD 的移動只有第一次較慢。"
     },
     "rev:solidcraft:method[0][0]": {
-      "h": "4dc9aa749c1c",
-      "t": "在 Mac 上使用 Agent-Native 安裝的 SolidCraft 0.62.0 網頁版，我們按兩下草圖尺寸並將其變更為 80 mm。我們用指標放置了前視圖與投影視圖。在另一項檢查中，擠出後從 80 mm 變更為 60 mm 的修改在重新開啟零件時並未保留。我們使用了 SolidCraft 的指令來處理組合件接合、重疊檢查、零件尺寸、陣列、鏡射、放樣、掃掠、展開圖、曲面加厚，以及 OBJ、3MF 和 IGES 匯出。我們在應用程式中開啟了這些結果。"
+      "h": "3f871abb0a6f",
+      "t": "在 Mac 上使用 Agent-Native 安裝的 SolidCraft 0.62.0 網頁版，我們按兩下草圖尺寸並將其變更為 80 mm。我們用指標放置了前視圖與投影視圖。擠出後，我們在 Parameters 中將 80 mm 變更為 60 mm，儲存零件並重新開啟。該尺寸依然顯示為 60 mm。我們使用了 SolidCraft 的指令來處理組合件接合、重疊檢查、零件尺寸、陣列、鏡射、放樣、掃掠、展開圖、曲面加厚，以及 OBJ、3MF 和 IGES 匯出。我們在應用程式中開啟了這些結果。"
     },
     "rev:solidcraft:method[1][0]": {
       "h": "df3c66419458",
@@ -173,8 +173,8 @@
       "t": "我可以修改零件，而不用重新繪製嗎？"
     },
     "rev:solidcraft:story:revise-a-part.b[0].t[0]": {
-      "h": "2cba2629a86c",
-      "t": "**按兩下草圖中的尺寸並輸入新尺寸。** 重新開啟後請再次檢查。我們將草圖變更為 80 mm，但在另一項獨立測試中，擠出後改為 60 mm 的變更並未保留。"
+      "h": "761594620edb",
+      "t": "**按兩下草圖中的尺寸並輸入新尺寸。** 對於已擠出的零件，請開啟 Parameters 並在該處變更尺寸。儲存並重新開啟後，我們的新尺寸依然保留。"
     },
     "rev:solidcraft:story:revise-a-part.b[1].t[0]": {
       "h": "bd5c4d03f407",
@@ -425,8 +425,8 @@
       "t": "兩者都能將板金折彎，並將展開形狀存成 DXF。"
     },
     "rev:solidcraft:note:constrained-sketches": {
-      "h": "43a5b0eabd23",
-      "t": "我們在 SolidCraft 中變更了草圖尺寸。若您在擠出後進行編輯，請在重新開啟後檢查尺寸。"
+      "h": "4f8f5016f014",
+      "t": "在 SolidCraft 的 Parameters 對話方塊中所做的修改，在儲存並重新開啟零件後依然保留。"
     },
     "rev:solidcraft:note:assembly-motion": {
       "h": "db2d55abfb66",

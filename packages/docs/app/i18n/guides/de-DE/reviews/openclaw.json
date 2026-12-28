@@ -213,8 +213,8 @@
       "t": "OpenClaw-Automatisierung für wöchentliche Teleskopnachrichten, aktiv mit einem Zeitplan montags morgens an einen Chat, noch ohne Aktivität"
     },
     "rev:openclaw:story:schedules.b[2].t[0]": {
-      "h": "2badb642bff2",
-      "t": "Eine Person lässt OpenClaw jeden Morgen den Silberpreis abrufen."
+      "h": "e38792ed824f",
+      "t": "Eine Person lässt OpenClaw jeden Morgen den Silberpreis abrufen. Wir selbst haben keinen geplanten Auftrag über eine volle Woche ausgeführt."
     },
     "rev:openclaw:story:schedules.b[3].t[0]": {
       "h": "bc3317f81b22",

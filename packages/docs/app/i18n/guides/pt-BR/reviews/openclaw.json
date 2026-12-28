@@ -213,8 +213,8 @@
       "t": "Automação do OpenClaw para notícias semanais sobre telescópio, ativa em um agendamento de segunda-feira de manhã para um chat, ainda sem atividade"
     },
     "rev:openclaw:story:schedules.b[2].t[0]": {
-      "h": "2badb642bff2",
-      "t": "Uma pessoa usa o OpenClaw para consultar o preço da prata todas as manhãs."
+      "h": "e38792ed824f",
+      "t": "Uma pessoa usa o OpenClaw para consultar o preço da prata todas as manhãs. Nós mesmos não executamos uma tarefa agendada durante uma semana inteira."
     },
     "rev:openclaw:story:schedules.b[3].t[0]": {
       "h": "bc3317f81b22",

@@ -57,8 +57,8 @@
       "t": "O T3 Code reúne seus agentes de programação em uma única caixa de entrada. Você pode acompanhar o trabalho pelo celular, mas o computador precisa ficar ligado."
     },
     "rev:t3:v.intro": {
-      "h": "aa89a22c4336",
-      "t": "Trabalhos de código separados no **T3 Code** podem alterar os mesmos arquivos. Escolha uma nova árvore de trabalho para manter as edições separadas."
+      "h": "077ffb41e2bc",
+      "t": "Dê ao Claude Code um bug para corrigir e ao Codex um recurso para criar. **O T3 Code mantém as duas tarefas em uma única barra lateral.** Abra qualquer uma das threads para revisar suas alterações."
     },
     "rev:t3:v.good[0]": {
       "h": "724062b9a155",
@@ -93,8 +93,8 @@
       "t": "O Conductor recebe metade dos pontos por tarefas na nuvem, que exigem pelo menos um plano Pro."
     },
     "rev:t3:method[1][0]": {
-      "h": "dde0ee281a6c",
-      "t": "Comparamos o T3 Code 0.1.17 (Beta) com o Conductor 0.107.2 em dezembro de 2026. Usamos a documentação dos desenvolvedores e relatos de usuários junto com as verificações abaixo.\n\nNesta análise, capturamos a imagem da caixa de mensagem do T3 Code e o cronometramos contra o Conductor. Um teste separado, feito com scripts, sobre como ele se recupera de uma edição malsucedida está na nossa página de metodologia e não conta aqui.\n\nUsamos uma conta gratuita do Conductor no teste de velocidade. Em 27 de dezembro, também testamos a importação de histórico do T3 Code em um perfil novo. O chat importado do Codex lembrou uma palavra-código anterior à troca. Não testamos chats do Claude Code vindos do Conductor nem a transferência de um espaço de trabalho inteiro."
+      "h": "46b219c4beba",
+      "t": "Comparamos o T3 Code 0.1.17 (Beta) com o Conductor 0.107.2 em dezembro de 2026. Usamos a documentação dos desenvolvedores e relatos de usuários junto com as verificações abaixo.\n\nNesta análise, capturamos a imagem da caixa de mensagem do T3 Code e o cronometramos contra o Conductor. Um teste separado, feito com scripts, sobre como ele se recupera de uma edição malsucedida está na nossa página de metodologia e não conta aqui.\n\nUsamos uma conta gratuita do Conductor no teste de velocidade. Em 27 de dezembro, também testamos a importação de histórico do T3 Code em um perfil novo. O chat importado do Codex lembrou uma palavra-código anterior à troca. Não testamos chats do Claude Code vindos do Conductor nem a transferência de um espaço de trabalho inteiro.\n\nNo exemplo separado do ChatGPT, usamos um navegador sem login e um projeto Git de exemplo. Colamos a resposta no greeting.js e verificamos o diff. Apenas esse arquivo foi alterado. Tanto a saudação com nome quanto a vazia funcionaram antes e depois de reiniciar. Não executamos essa edição no T3 Code, Claude Code ou Codex. As instruções para essas ferramentas vêm dos guias vinculados."
     },
     "rev:t3:method[2][0]": {
       "h": "96369fcfc48f",
@@ -573,10 +573,14 @@
       "t": "**Abra a pasta do projeto no T3 Code.** Experimente uma solicitação simples como “Mostre Olá, visitante! quando o nome estiver vazio. Deixe o restante do arquivo como está.” Abra o diff para comparar as linhas antigas e novas. Se ele tiver alterado coisas demais, comente nas linhas extras e peça para desfazer apenas essas alterações."
     },
     "rev:t3:story:switching.b[1].t[0]": {
-      "h": "9ac6fbb82f06",
-      "t": "**Abrir seu projeto não traz seus chats junto.** Se uma decisão estiver em uma conversa do ChatGPT, cole a parte relevante na nova thread. Não verificamos uma forma de importar o histórico do ChatGPT."
+      "h": "d37a34041cb6",
+      "t": "**Se você continuar no ChatGPT, salve a alteração no seu editor.** Pedimos uma saudação que usasse “guest” quando o nome estivesse em branco. O ChatGPT nos pediu para fazer o upload do arquivo. Quando pedimos o código para colar em vez disso, ele forneceu uma alteração funcional. Após reiniciar, o arquivo continuou funcionando, mas o link do chat sem login abriu uma conversa vazia."
     },
     "rev:t3:story:switching.b[2].t[0]": {
+      "h": "73dffbd570e5",
+      "t": "**Mantenha uma cópia de quaisquer instruções de que você precisar.** Se uma decisão estiver em uma conversa do ChatGPT, cole a parte relevante na nova thread. Não verificamos uma forma de importar o histórico do ChatGPT."
+    },
+    "rev:t3:story:switching.b[3].t[0]": {
       "h": "5defbc10ff5a",
       "t": "Para conversas locais recentes do Claude Code ou Codex, o T3 Code oferece uma opção de importação. Reenvie quaisquer anexos. O exemplo do Conductor abaixo mostra o que foi transferido de um chat do Codex."
     }
