@@ -2003,9 +2003,7 @@ it("pins every generated separate-tests note across comparisons and reviews and 
     conductor:
       "Speed grades here come from two tests. T3 Code ran in both, and we used it to put Emdash on the same scale as the Conductor test. This assumes Emdash and T3 Code would differ by as much on those jobs.",
     // oracle-change: Midjourney’s page now takes all three grades from one test, so it has no note.
-    // oracle-change: Notion was timed against AppFlowy, so AFFiNE’s older test is linked through AppFlowy.
-    notion:
-      "Speed grades here come from two tests. AppFlowy ran in both, and we used it to put AFFiNE on the same scale as the Notion test. This assumes AFFiNE and AppFlowy would differ by as much on those jobs.",
+    // oracle-change: Notion’s page now takes all three grades from one test, so it has no note.
     dropbox:
       "Speed grades here come from two separate tests, so they can’t all be compared with each other. Nextcloud was tested on Linux, Syncthing, Dropbox and Google Drive on a Mac. Syncthing ran in both, and its grade comes from the Mac.",
 
