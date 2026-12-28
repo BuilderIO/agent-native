@@ -9,8 +9,8 @@
       "t": "2026 年 12 月 · Mac 版 Zen 1.27.1b · 基于文档和我们的速度测试"
     },
     "rev:zen:intro": {
-      "h": "10df0c6a7c38",
-      "t": "Zen 是一款基于 Firefox 的免费浏览器，可以按项目将标签页整理到不同空间中。**你的 Arc 设置，包括标签页、固定项和登录状态，都能一起迁移吗？**"
+      "h": "726f15cc7391",
+      "t": "Zen 是一款基于 Firefox 的免费浏览器，为每个项目提供类似 Arc 的空间。**即使你更习惯顶部标签栏，标签页也始终位于侧边栏。**"
     },
     "rev:zen:choice": {
       "h": "c56527dc2cab",
@@ -57,8 +57,8 @@
       "t": "Zen 像 Arc 一样把标签页分到不同空间。Zen 表示其导入工具会跳过未固定的标签页。"
     },
     "rev:zen:v.intro": {
-      "h": "bb7113b596da",
-      "t": "**Zen** 表示，导入时会跳过 Arc 中未固定的标签页。我们没能验证迁移效果，请先保存这些链接。"
+      "h": "cf4baf6b6d71",
+      "t": "**Zen** 能将项目标签页归类整理，但它提示未固定的 Arc 标签页无法迁移。我们未能验证导入功能，请先保存这些链接。"
     },
     "rev:zen:v.good[0]": {
       "h": "fc849e9abf32",
@@ -457,8 +457,8 @@
       "t": "Zen 会在侧边栏中保留文件夹。"
     },
     "rev:zen:note:old-tabs-cleared-away": {
-      "h": "aaac4dfabb6d",
-      "t": "Zen 需要安装 Archive idle tabs 模组才能实现此功能。"
+      "h": "7134430c1a4e",
+      "t": "Zen 会一直保持旧标签页打开，直到你手动关闭。"
     },
     "rev:zen:note:peek-at-a-link-without-leaving-the-page": {
       "h": "df0584cf738a",

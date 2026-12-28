@@ -9,8 +9,8 @@
       "t": "Diciembre de 2026 · Zen 1.27.1b para Mac · Basado en la documentación y nuestra prueba de velocidad"
     },
     "rev:zen:intro": {
-      "h": "10df0c6a7c38",
-      "t": "Zen es un navegador gratuito basado en Firefox que organiza las pestañas en espacios por proyecto. **¿Puedes llevarte tu configuración de Arc, con pestañas, anclajes e inicios de sesión?**"
+      "h": "726f15cc7391",
+      "t": "Zen es un navegador gratuito basado en Firefox con espacios al estilo de Arc para cada proyecto. **Las pestañas permanecen en la barra lateral, aunque las prefieras arriba.**"
     },
     "rev:zen:choice": {
       "h": "c56527dc2cab",
@@ -57,8 +57,8 @@
       "t": "Zen agrupa las pestañas en espacios como Arc. Zen dice que su importador omite las pestañas sin fijar."
     },
     "rev:zen:v.intro": {
-      "h": "bb7113b596da",
-      "t": "Según **Zen**, el importador omite las pestañas sin fijar de Arc. No pudimos verificar la transferencia, así que guarda esos enlaces primero."
+      "h": "cf4baf6b6d71",
+      "t": "**Zen** mantiene juntas las pestañas de cada proyecto, pero indica que las pestañas sin fijar de Arc no se transferirán. No pudimos verificar la importación, así que guarda esos enlaces primero."
     },
     "rev:zen:v.good[0]": {
       "h": "fc849e9abf32",
@@ -457,8 +457,8 @@
       "t": "Zen mantiene las carpetas en la barra lateral."
     },
     "rev:zen:note:old-tabs-cleared-away": {
-      "h": "aaac4dfabb6d",
-      "t": "Zen necesita el mod Archive idle tabs para esto."
+      "h": "7134430c1a4e",
+      "t": "Zen mantiene abiertas las pestañas antiguas hasta que las cierres."
     },
     "rev:zen:note:peek-at-a-link-without-leaving-the-page": {
       "h": "df0584cf738a",

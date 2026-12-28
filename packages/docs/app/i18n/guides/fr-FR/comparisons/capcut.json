@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:capcut:lead": {
-      "h": "f1d76e88c3b8",
-      "t": "**Un ralentissement progressif peut disparaître dans FilmCraft.** Vérifiez la rampe de vitesse à l'exportation avant d'envoyer un montage."
+      "h": "a0171e75d66a",
+      "t": "**Un modèle prêt à l’emploi permet de publier rapidement une vidéo courte.** Pour des montages plus longs, le contrôle du rythme et de la colorimétrie compte davantage."
     },
     "alt:capcut:quickTake": {
-      "h": "d24bd0bcdc7e",
-      "t": "**Concat** crée des vidéos courtes sous-titrées sur votre appareil. **Kdenlive** convient aux interviews nécessitant d’harmoniser les couleurs entre les plans. Pour le montage sur téléphone et les modèles, restez sur **CapCut**."
+      "h": "d928618654a4",
+      "t": "Restez sur **CapCut** pour les modèles sur téléphone. Utilisez **Concat** pour des vidéos courtes sous-titrées sur votre appareil et **Kdenlive** pour harmoniser les couleurs entre des plans d’interview."
     },
     "alt:capcut:overview": {
       "h": "ea05809a63bd",
@@ -757,8 +757,8 @@
       "t": "CapCut a exporté gratuitement un zoom avec images clés. Concat peut effectuer un panoramique sur une photo. Les images clés Transform de Kdenlive ont fait passer un plan de 100 % à 160 %, et FilmCraft a également exporté un zoom animé."
     },
     "cmp:capcut:row:ramps.note": {
-      "h": "0d3dfce9696b",
-      "t": "CapCut nous a permis d’appliquer sa courbe de vitesse Montage sur Mac mais a demandé Pro à l’export. La courbe de vitesse Hero de Concat raccourcit la narration et déplace les sous-titres avec elle, tandis que la courbe Montage raccourcit un clip et peut laisser un trou avant le suivant. Dans Kdenlive, choisissez Smooth dans Time Remap pour un changement progressif. Linear nous a donné un saut soudain. Lorsque nous avons réglé un clip pour ralentir progressivement dans FilmCraft, il a été lu à vitesse normale."
+      "h": "6505d820f1b0",
+      "t": "CapCut nous a permis d’appliquer sa courbe de vitesse Montage sur Mac, mais a demandé Pro à l’exportation. La courbe de vitesse Hero de Concat raccourcit la narration et déplace les sous-titres avec elle, tandis que la courbe Montage raccourcit un clip et peut laisser un vide avant le suivant. Dans Kdenlive, choisissez Smooth dans Time Remap pour un changement progressif. Linear a provoqué un saut brusque. Lorsque nous avons réglé un clip pour ralentir progressivement dans FilmCraft, il a été lu à vitesse normale. Vérifiez le changement de vitesse dans votre export avant de le partager."
     },
     "cmp:capcut:row:color.note": {
       "h": "cb72df84bd34",

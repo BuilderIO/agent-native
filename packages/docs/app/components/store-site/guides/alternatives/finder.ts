@@ -9,9 +9,9 @@ export const finderAlternatives: AlternativesGuide = {
       text: "RustyFiles photos: NASA. Cosmic Cliffs: NASA, ESA, CSA and STScI",
     },
   ],
-  lead: "**Two files had the same date but different contents.** muCommander missed the difference when it compared the folders.",
+  lead: "**You can keep Finder for everyday Mac tasks and open a second file manager when you’re sorting files across folders.**",
   quickTake:
-    "**Finder** for iCloud, AirDrop and Macs before macOS 26. **RustyFiles** beside it for two-folder sorting. **muCommander** for all-day moves and server connections.",
+    "Use **Finder** for iCloud, AirDrop and older Macs. Add **RustyFiles** on macOS 26 for side-by-side sorting or **muCommander** for frequent moves and server connections.",
   overview:
     "Finder, RustyFiles and muCommander all work with your existing folders. **RustyFiles and muCommander also let you browse a ZIP like a folder** without unpacking it first.",
   original: {

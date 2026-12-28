@@ -5,9 +5,9 @@ import type { AlternativesGuide } from "../types";
 export const tableplusAlternatives: AlternativesGuide = {
   slug: "tableplus",
   credits: [{ text: "TablePlus picture: the bars don’t start at zero." }],
-  lead: "**In TablePlus, drawing the diagram can build the database.** You can add tables and link them right there.",
+  lead: "**A free database client may cover everyday queries.** Editing a schema visually or comparing entire tables can change which edition you need.",
   quickTake:
-    "**TablePlus** for iPhone, live boards, and diagram editing. **DBeaver** free covers basics; paid adds charts and whole-table compare. **DbGate** free covers MongoDB; Premium adds charts and structure compare.",
+    "Use **TablePlus** for iPhone, live dashboards and diagram editing. **DBeaver** handles SQL for free and **DbGate** includes MongoDB. Both charge for charts and advanced comparisons.",
   overview:
     "DBeaver shows PostgreSQL query plans as a tree, and DbGate includes MongoDB and Redis for free. TablePlus keeps a tidier window and can turn a query result straight into a chart on Mac.",
   original: {

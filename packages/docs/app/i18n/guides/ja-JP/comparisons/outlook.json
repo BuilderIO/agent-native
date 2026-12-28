@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:outlook:lead": {
-      "h": "524a96d361ce",
-      "t": "**古いメールアーカイブを Thunderbird に持っていきますか？** .pst ファイルのインポートには Windows 上の Outlook が必要です。"
+      "h": "ca2635120a28",
+      "t": "**複数の受信トレイをまとめる方が、Outlookで築いた会議の運用やアーカイブを移行するよりも簡単です。**"
     },
     "alt:outlook:quickTake": {
-      "h": "88b71f699f90",
-      "t": "**Outlook** は会議と Quick Steps が1日を回す場合に合います。**Thunderbird** はアカウント横断で無料で、メールは自分で仕分けます。**MailCraft** は旧 Outlook 向けで、IT 許可と送信テスト合格後です。"
+      "h": "5ef15edb4483",
+      "t": "会議機能やQuick Stepsには**Outlook**を使い続けましょう。複数アカウントの管理には**Thunderbird**を使います。IT部門がアクセスを承認し、送信テストを済ませた後なら、慣れたレイアウトの**MailCraft**を試してみてください。"
     },
     "alt:outlook:overview": {
       "h": "14a1bc71fb17",

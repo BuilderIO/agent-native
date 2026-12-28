@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:claude-code:lead": {
-      "h": "6a3d42aa386b",
-      "t": "**Claude Code में undo कुछ edits छोड़ सकता है।** इसके checkpoints shell commands से किए गए बदलावों को छोड़ देते हैं।"
+      "h": "6030b88f453a",
+      "t": "**क्या आप अपने Claude Code ऑटोमेशन बनाए रखना चाहेंगे या हर प्रोजेक्ट के लिए अलग मॉडल चुनना चाहेंगे?**"
     },
     "alt:claude-code:quickTake": {
-      "h": "3397b98e7884",
-      "t": "**Claude Code** CLAUDE.md, hooks और Anthropic cloud schedules के लिए। **OpenCode** provider चुनाव, local models और free public models के लिए। **Codex CLI** OpenAI, Ollama/LM Studio और Codex Cloud के लिए।"
+      "h": "077ab0ec7cd0",
+      "t": "CLAUDE.md, हुक्स और क्लाउड शेड्यूल के लिए **Claude Code** बनाए रखें। **OpenCode** लोकल और मुफ्त पब्लिक मॉडल्स को सपोर्ट करता है। Codex Cloud, Ollama या LM Studio के लिए **Codex CLI** चुनें।"
     },
     "alt:claude-code:overview": {
       "h": "ab5eac512747",

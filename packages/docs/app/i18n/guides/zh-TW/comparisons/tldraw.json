@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:tldraw:lead": {
-      "h": "3f956b2febf8",
-      "t": "**想讓標籤裡只有一個詞突出？** 你可以在 tldraw 裡加粗它，但 Excalidraw 會給整個標籤套樣式。"
+      "h": "074fa9e9f970",
+      "t": "**訪客只是臨時和你一起畫一次草圖，還是這塊白板未來會擴展成一連串的頁面與筆記？**"
     },
     "alt:tldraw:quickTake": {
-      "h": "387f77d93782",
-      "t": "一塊畫板內分頁和即時唯讀連結選 **tldraw**。立刻和訪客塗畫或嵌入產品用 **Excalidraw**。筆記旁的畫板用 **AFFiNE**。"
+      "h": "5b2820d8b913",
+      "t": "訪客草圖或嵌入畫布可用 **Excalidraw**。需要多頁面與即時唯讀連結可選 **tldraw**，想把繪圖跟筆記放在一起則選 **AFFiNE**。"
     },
     "alt:tldraw:overview": {
       "h": "a6300ff9a55c",

@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:substance-3d-painter:lead": {
-      "h": "5639a026525f",
-      "t": "**Prüfe das Bake, bevor du zu malen beginnst.** Material Maker kann dich ohne Warnung mit einer leeren Map zurücklassen."
+      "h": "53962a297522",
+      "t": "**Ein neues Modell zu bemalen gibt dir mehr Freiheit, als das Substance-Projekt eines Teammitglieds zu übernehmen.**"
     },
     "alt:substance-3d-painter:quickTake": {
-      "h": "8965dcce6631",
-      "t": "**Substance 3D Painter** für SPP Projekte und Teamarbeit. **TextureCraft** wirkt vertraut auf neuen Props. **ArmorPaint** zum direkten Malen ohne Abo."
+      "h": "95b19ae54c1e",
+      "t": "Bleibe bei **Substance 3D Painter** für gemeinsame SPP-Projekte. Probiere **TextureCraft** für vertraute Werkzeuge bei neuen Props aus oder **ArmorPaint**, um ohne Abo direkt zu malen."
     },
     "alt:substance-3d-painter:overview": {
       "h": "c40d2ce5a2cf",

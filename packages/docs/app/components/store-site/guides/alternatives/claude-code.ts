@@ -4,9 +4,9 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const claudeCodeAlternatives: AlternativesGuide = {
   slug: "claude-code",
-  lead: "**Undo in Claude Code can leave some edits behind.** Its checkpoints miss changes made through shell commands.",
+  lead: "**Would you rather keep your Claude Code automations or choose a different model for each project?**",
   quickTake:
-    "**Claude Code** for CLAUDE.md, hooks, and Anthropic cloud schedules. **OpenCode** for provider choice, local models, and free public models. **Codex CLI** for OpenAI, Ollama/LM Studio, and Codex Cloud.",
+    "Keep **Claude Code** for CLAUDE.md, hooks and cloud schedules. **OpenCode** supports local and free public models. Choose **Codex CLI** for Codex Cloud, Ollama or LM Studio.",
   overview:
     "**All three edit your project, run its tests and show what changed without leaving the conversation.** Claude Code can do this beside your file in VS Code, and OpenCode in its desktop app. Codex CLI works in a terminal, and its makers say you can also continue in its desktop app or on Codex Cloud.",
   original: {

@@ -162,7 +162,7 @@ export const powerpoint: GuideData = {
         id: "print-handouts",
         name: "Print handouts",
         values: ["verified", "partial", "mod", "verified"],
-        note: "DeckCraft prints through a PDF. Choose handouts, then pick your printer in the PDF viewer that opens. Open Slide can’t do this itself. The Print handouts mod adds a page with room for notes, but only in the Agent-Native version. In PowerPoint for Mac, File > Print offers handouts with 2, 3, 4, 6 or 9 slides per page. We saved a three-per-page handout as a PDF, with lines for notes beside each slide. We didn’t print on paper or try the other layouts.",
+        note: "DeckCraft prints through a PDF. Choose handouts, then arrange the slides on each sheet and pick your printer in the PDF viewer that opens. Open Slide can’t do this itself. The Print handouts mod adds a page with room for notes, but only in the Agent-Native version. In PowerPoint for Mac, File > Print offers handouts with 2, 3, 4, 6 or 9 slides per page. We saved a three-per-page handout as a PDF, with lines for notes beside each slide. We didn’t print on paper or try the other layouts.",
         sources: [
           "",
           "https://github.com/storytold/deckcraft/issues/607",

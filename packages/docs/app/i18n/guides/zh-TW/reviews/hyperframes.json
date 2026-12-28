@@ -53,8 +53,8 @@
       "t": "HyperFrames 能把網頁轉成完成的影片，因此同一個動畫範本可以換上新文字或數字後重新算圖。合成工作和 .aep 專案仍可使用 After Effects。"
     },
     "rev:hyperframes:v.intro": {
-      "h": "424a91cb1afc",
-      "t": "在 Mac 上從安裝的 **HyperFrames** 編輯器匯出 MP4，可能意味著要改用命令列。"
+      "h": "451dfb7528f0",
+      "t": "**HyperFrames** 適合每週圖表這類可重複製作的影片。指令列能順利產生 MP4，但在已安裝的 Mac 編輯器中匯出失敗。"
     },
     "rev:hyperframes:v.good[0]": {
       "h": "feac5e2f1229",
@@ -423,6 +423,10 @@
     "rev:hyperframes:story:without-code.clip.alt": {
       "h": "1384cf00c551",
       "t": "HyperFrames Studio 顯示預覽中的標題從 Autumn show 變為 Winter show，然後再變回來。"
+    },
+    "rev:hyperframes:intro": {
+      "h": "819ddc83171b",
+      "t": "HyperFrames 能將網頁轉換成可隨時更新文字或數字的影片。**你可能需要使用指令列才能匯出。**"
     }
   }
 }

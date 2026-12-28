@@ -8,9 +8,9 @@ import { works } from "../works";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const premiereProAlternatives: AlternativesGuide = {
   slug: "premiere-pro",
-  lead: "**Fine stripes disappeared while we edited a low-resolution copy in Kdenlive.** They came back in the 4K export.",
+  lead: "**Ask what the client wants back before you start cutting.** A finished video gives you more choice than an editable Premiere project.",
   quickTake:
-    "**Premiere Pro** is needed when clients want an editable project back. **Kdenlive** grades new interviews you finish yourself. **Shotcut** delivers finished video, not a handoff.",
+    "Keep **Premiere Pro** for project handoffs. Choose **Kdenlive** to grade interviews and **Shotcut** for simpler cuts you’ll deliver as video.",
   overview:
     "**Kdenlive suits a new interview or documentary you’ll finish yourself**, FilmCraft feels most like Premiere if you make short videos, and Shotcut handles a straightforward cut from mixed footage.",
   original: {

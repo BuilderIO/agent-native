@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:onenote:lead": {
-      "h": "fa11621c9937",
-      "t": "**使用 NoteCraft 的獨立匯入工具後，我們的底線高出了約兩行。** Agent-Native 中的版本無法匯入這本筆記本。"
+      "h": "15078d4634ff",
+      "t": "**搬移累積多年的 OneNote 筆記本比開新筆記本困難得多。**即使文字順利轉移，手寫筆跡仍可能偏移。"
     },
     "alt:onenote:quickTake": {
-      "h": "b336cf14f177",
-      "t": "**NoteCraft 自家的桌面應用程式**，用可備份資料夾打開舊筆記本。**Microsoft OneNote**，用於共享筆記本和留在原位的筆跡。**AFFiNE**，從零開始寫作加草圖。"
+      "h": "04a3dd3f9b91",
+      "t": "需要共用筆記本與手寫筆跡請保留 **OneNote**。**NoteCraft** 請使用獨立的 Mac 匯入工具，Get 版本無法匯入我們的筆記本。想寫新筆記與畫草圖可試試 **AFFiNE**。"
     },
     "alt:onenote:overview": {
       "h": "71766fd668ce",

@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:omnigraffle:lead": {
-      "h": "a3b2712ac606",
-      "t": "**Graphviz Online 能将整个网络重排为圆圈。** 难的是用手推动单个框。"
+      "h": "8ed7f2bd2591",
+      "t": "**你是需要精确摆放每个图形，还是只需展示元素之间的连接关系？**"
     },
     "alt:omnigraffle:quickTake": {
-      "h": "ef6d79cdb331",
-      "t": "在 Apple 设备上做精确比例工作用 **OmniGraffle**。无账号一起草绘用 **Excalidraw**。连接已存在于文本中时用 **Graphviz Online**。"
+      "h": "91f35f0cc08e",
+      "t": "在 Apple 设备上绘制比例图用 **OmniGraffle**，与无需账号的访客一起画草图用 **Excalidraw**，通过文本自动排版关系图则用 **Graphviz Online**。"
     },
     "alt:omnigraffle:overview": {
       "h": "a7bff0543d2a",

@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:after-effects:lead": {
-      "h": "2082479d0222",
-      "t": "**先测试一次短导出。** EffectCraft 0.26.0 在 Mac 上的 Chrome 中导出了一个 12 秒的 1080p MP4。此前三次尝试均失败。"
+      "h": "d26abc3d6693",
+      "t": "**每周数据图表可以复用同一套动画。**而定制特效镜头则需要对每个图层进行更精细的控制。"
     },
     "alt:after-effects:quickTake": {
-      "h": "18a9ee04a175",
-      "t": "**EffectCraft** 无截止压力，适合从命令行做自己频道标题。**HyperFrames** 用新文字重做一个模板。**Adobe After Effects** 留给客户 .aep 和插件。"
+      "h": "2fa7d04d24ee",
+      "t": "需要可复用模板就选 **HyperFrames**，需要通过命令行导出标题动画就选 **EffectCraft**。处理客户的 .aep 文件和插件时，请保留 **After Effects**。"
     },
     "alt:after-effects:overview": {
       "h": "780c082899bc",
@@ -413,8 +413,8 @@
       "t": "HyperFrames 展示了如何用代码让渐变从字母形状中显现出来。我们无法确认它是否支持把另一个视频轨道用作蒙版。"
     },
     "cmp:after-effects:row:mp4.note": {
-      "h": "272ee4bb9cef",
-      "t": "EffectCraft 0.26.0 在 Mac 上的 Chrome 中导出了一个 12 秒的 1080p MP4。此前三次尝试均失败。HyperFrames 可以从命令行制作 MP4。在早前的测试中，其 Mac 编辑器找不到也下载不了 Chrome。"
+      "h": "720ff06714d6",
+      "t": "先测试一段短视频导出。EffectCraft 0.26.0 在 Mac 上的 Chrome 中成功导出了 12 秒 1080p MP4，此前三次尝试均失败。HyperFrames 通过命令行生成了 MP4，但在此前的测试中，其 Mac 编辑器无法找到或下载 Chrome。"
     },
     "cmp:after-effects:row:nesting.note": {
       "h": "202d2ab3d83f",

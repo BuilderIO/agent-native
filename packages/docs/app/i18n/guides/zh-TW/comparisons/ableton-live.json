@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:ableton-live:lead": {
-      "h": "7dceab65076d",
-      "t": "**在循環上唱歌？** 你可以在 openDAW 網站上錄製自己的聲音，但透過 Get 安裝的版本沒有這個功能。"
+      "h": "e872f73d999d",
+      "t": "**從循環樂段開始創作音軌，比把整個 Live 專案連同樂器和外掛程式完整搬移過來容易得多。**"
     },
     "alt:ableton-live:quickTake": {
-      "h": "7a8db4883418",
-      "t": "想用內建樂器可以試試 **openDAW**。如果要錄製人聲，請使用網站版，並將 VST 段落轉為音訊匯入。"
+      "h": "ecbc7b46cf37",
+      "t": "如果需要 VST 外掛程式，建議保留 **Ableton Live**。編寫旋律可試試 **Helio**，想用內建樂器則可選 **openDAW**。若要在 openDAW 錄製人聲，請使用其網頁版，Get 版本不支援麥克風錄音。"
     },
     "alt:ableton-live:overview": {
       "h": "b7d362996d65",

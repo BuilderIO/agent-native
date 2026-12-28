@@ -5,9 +5,9 @@ import { works } from "../works";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const finalCutProAlternatives: AlternativesGuide = {
   slug: "final-cut-pro",
-  lead: "**Taking captions to FilmCraft?** We could edit the subtitles we brought in as an SRT file and save a new copy.",
+  lead: "**Starting a new cut gives you more options than reopening a Final Cut library.** Moving editors also changes how clips stay together.",
   quickTake:
-    "**Kdenlive** cuts multicam on Windows or Linux. **Shotcut** suits one camera plus captions. **Final Cut Pro** is for libraries and connected clips.",
+    "Keep **Final Cut Pro** for existing libraries and connected clips. Use **Kdenlive** for multicamera edits on Windows or Linux and **Shotcut** for single-camera footage with captions.",
   overview:
     "Kdenlive suits longer projects and has a multicam tool. Shotcut suits simple single-camera edits, and FilmCraft suits people who like Premiere Pro’s layout. All three use separate tracks, and **we found no match for the way Final Cut Pro keeps titles and music with a shot**.",
   original: {

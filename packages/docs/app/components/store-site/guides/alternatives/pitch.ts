@@ -11,9 +11,9 @@ export const pitchAlternatives: AlternativesGuide = {
       href: "https://svs.gsfc.nasa.gov/14175",
     },
   ],
-  lead: "**The title survived the move to Pitch.** The telescope photo that filled the cover of NASA’s presentation disappeared.",
+  lead: "**Will your team build the slides together or present a PowerPoint deck that needs to look exactly as it did before?**",
   quickTake:
-    "Choose **Pitch** for live team editing. Use **DeckCraft** to edit and send PowerPoint files for free. Build with a coding agent in **Open Slide** for a new deck published on your own site.",
+    "Choose **Pitch** for live team editing. Use **DeckCraft** to edit and send PowerPoint files for free. Build with a coding agent in **Open Slide** to publish a new deck on your site.",
   overview:
     "**DeckCraft is for people with PowerPoint decks to keep working on.** Open Slide is for people who already work with an AI coding agent and want the deck as files they keep.",
   original: {
@@ -85,7 +85,7 @@ export const pitchAlternatives: AlternativesGuide = {
         },
         {
           q: "Will my PowerPoint decks import cleanly into Pitch?",
-          a: "**Pictures can go missing even in a widescreen deck.** Pitch dropped the telescope photo from our NASA cover and changed the background from black to cream. Pitch also warns that animations and embedded videos won’t come across.",
+          a: "**Pictures can go missing even in a widescreen deck.** Pitch kept the title but dropped the telescope photo from our NASA cover and changed the background from black to cream. Pitch also warns that animations and embedded videos won’t come across.",
           sources: [
             [
               "Pitch on importing",

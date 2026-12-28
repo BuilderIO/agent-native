@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:word:lead": {
-      "h": "d2d804171c96",
-      "t": "**Revisa las notas al pie cuando un documento vuelve de LibreOffice Writer.** En Word, las nuestras se reiniciaron en 8 en vez de 1."
+      "h": "7a9fdbd4203a",
+      "t": "**Escribir por tu cuenta te da más libertad para cambiar de editor.** Cuando los documentos vuelven a Word, los saltos de página, las notas al pie y el control de cambios pueden desplazarse."
     },
     "alt:word:quickTake": {
-      "h": "541bd5aec840",
-      "t": "**Microsoft Word** cuando otros editan a diario, corren macros o importan los saltos exactos. **LibreOffice Writer** para trabajo largo en solitario. **ONLYOFFICE** para borradores compartidos vía un servicio conectado."
+      "h": "2e4c75a51019",
+      "t": "Quédate con **Microsoft Word** para maquetación exacta y macros. Prueba **LibreOffice Writer** para proyectos largos en solitario u **ONLYOFFICE** para borradores compartidos a través de un servicio conectado."
     },
     "alt:word:overview": {
       "h": "3c75a63f6897",

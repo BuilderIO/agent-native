@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:conductor:lead": {
-      "h": "a722059e6a80",
-      "t": "**Wird das neue Projekt gleich laufen?** T3 Code überspringt das Setup für Kopien, die ein Agent ohne Full access erstellt."
+      "h": "3be019398db3",
+      "t": "**Wo sollen deine Agenten arbeiten?** Du kannst Aufgaben in der Cloud ausführen oder jedem Agenten eine separate Kopie deines Projekts auf deinem Computer geben."
     },
     "alt:conductor:quickTake": {
-      "h": "07228f2425e5",
-      "t": "**Conductor** für Mac-Cloud-Agenten ohne eigenen Server. **T3 Code** für Windows, Linux, Android oder Multi-Repo-Aufgaben. **Emdash** für eine kostenlose plattformübergreifende Kopie pro Aufgabe."
+      "h": "7f59d45b808f",
+      "t": "Wähle **Conductor** für Cloud-Agenten auf dem Mac, **T3 Code** für Multi-Repo-Arbeit unter Windows oder Linux und **Emdash** für einen kostenlosen Workspace pro Aufgabe."
     },
     "alt:conductor:overview": {
       "h": "d6b141391a9f",

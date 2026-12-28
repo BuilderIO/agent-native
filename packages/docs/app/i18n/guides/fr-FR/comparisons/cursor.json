@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:cursor:lead": {
-      "h": "fc27608afb1a",
-      "t": "**Et si vous regrettez une modification déjà acceptée ?** Cursor enregistre des checkpoints avant les gros changements."
+      "h": "e43e2b3ee2a4",
+      "t": "**Voulez-vous que l’éditeur planifie et effectue les modifications, ou avez-vous déjà un agent de code qui vous convient ?**"
     },
     "alt:cursor:quickTake": {
-      "h": "1be335c8dfd5",
-      "t": "**Cursor** si Tab, les plans modifiables ou les checkpoints comptent au quotidien. **Zed** d'abord si vous utilisez surtout Claude Code ou Codex. **VS Code (OSS)** si la disposition familière et vos extensions Open VSX conviennent."
+      "h": "c33a92a63742",
+      "t": "Choisissez **Cursor** pour les complétions Tab, les plans modifiables et les points de contrôle. Essayez **Zed** avec Claude Code ou Codex. Optez pour **VS Code (OSS)** pour une interface familière si vos extensions sont sur Open VSX."
     },
     "alt:cursor:overview": {
       "h": "53955bbbc502",

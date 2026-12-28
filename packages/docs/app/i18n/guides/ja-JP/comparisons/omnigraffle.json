@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:omnigraffle:lead": {
-      "h": "a3b2712ac606",
-      "t": "**Graphviz Online はネットワーク全体を円形に並べ替えることができます。** 難しいのはボックスを 1 つだけ手でずらすことです。"
+      "h": "8ed7f2bd2591",
+      "t": "**すべての図形を正確に配置する必要がありますか、それとも要素同士のつながりを示せれば十分ですか？**"
     },
     "alt:omnigraffle:quickTake": {
-      "h": "ef6d79cdb331",
-      "t": "Apple デバイスで正確な縮尺の仕事には **OmniGraffle**。アカウントなしで一緒にスケッチするには **Excalidraw**。接続がすでにテキストにある場合は **Graphviz Online**。"
+      "h": "91f35f0cc08e",
+      "t": "Appleデバイスでの縮尺図には**OmniGraffle**、アカウント不要でゲストとスケッチするなら**Excalidraw**、テキストから接続図を自動レイアウトするなら**Graphviz Online**を使いましょう。"
     },
     "alt:omnigraffle:overview": {
       "h": "a7bff0543d2a",

@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:after-effects:lead": {
-      "h": "2082479d0222",
-      "t": "**Testen Sie zuerst einen kurzen Export.** EffectCraft 0.26.0 hat in Chrome auf einem Mac ein 12-sekündiges 1080p-MP4 exportiert. Drei frühere Versuche schlugen fehl."
+      "h": "d26abc3d6693",
+      "t": "**Ein wöchentliches Diagramm kann dieselbe Animation wiederverwenden.** Ein individueller Effekte-Shot erfordert mehr Kontrolle über jede einzelne Ebene."
     },
     "alt:after-effects:quickTake": {
-      "h": "18a9ee04a175",
-      "t": "**EffectCraft** passt zu eigenen Titeln ab Befehlzeile, ohne Fristen. **HyperFrames** baut eine Vorlage mit neuen Worten neu. **Adobe After Effects** bleibt für Kunden-.aep und Plug-ins."
+      "h": "2fa7d04d24ee",
+      "t": "Wähle **HyperFrames** für wiederverwendbare Vorlagen oder **EffectCraft** für Titel, die du über die Befehlszeile exportieren kannst. Behalte **After Effects** für .aep-Dateien von Kunden und Plug-ins."
     },
     "alt:after-effects:overview": {
       "h": "780c082899bc",
@@ -413,8 +413,8 @@
       "t": "HyperFrames zeigt, wie sich mit Code ein Farbverlauf durch die Formen von Buchstaben einblenden lässt. Wir konnten nicht bestätigen, ob sich eine andere Videospur als Maske verwenden lässt."
     },
     "cmp:after-effects:row:mp4.note": {
-      "h": "272ee4bb9cef",
-      "t": "EffectCraft 0.26.0 hat in Chrome auf einem Mac ein 12-sekündiges 1080p-MP4 exportiert. Drei frühere Versuche schlugen fehl. HyperFrames erzeugte MP4s über die Befehlszeile. Sein Mac-Editor konnte in unserem früheren Test Chrome nicht finden oder herunterladen."
+      "h": "720ff06714d6",
+      "t": "Teste zuerst einen kurzen Export. EffectCraft 0.26.0 exportierte eine 12-sekündige 1080p-MP4 in Chrome auf einem Mac. Drei frühere Versuche schlugen fehl. HyperFrames erzeugte MP4s über die Befehlszeile. Sein Mac-Editor konnte Chrome in unserem früheren Test weder finden noch herunterladen."
     },
     "cmp:after-effects:row:nesting.note": {
       "h": "202d2ab3d83f",

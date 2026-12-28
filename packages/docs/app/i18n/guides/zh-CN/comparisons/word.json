@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:word:lead": {
-      "h": "d2d804171c96",
-      "t": "**文档从 LibreOffice Writer 返回时，请检查脚注。** 在 Word 里，我们的脚注从 8 而非 1 重新开始。"
+      "h": "7a9fdbd4203a",
+      "t": "**独自写作时更换编辑器更自由。**但文档一旦发回 Word，分页符、脚注和修订记录都可能错位。"
     },
     "alt:word:quickTake": {
-      "h": "541bd5aec840",
-      "t": "**Microsoft Word**，当别人每天编辑、宏在运行或精确分页重要时。**LibreOffice Writer**，写个人长文档。**ONLYOFFICE**，通过已连接服务共享草稿。"
+      "h": "2e4c75a51019",
+      "t": "需要精确排版和宏就保留 **Microsoft Word**。长篇个人项目可以试试 **LibreOffice Writer**，通过联网服务协作草稿则用 **ONLYOFFICE**。"
     },
     "alt:word:overview": {
       "h": "3c75a63f6897",

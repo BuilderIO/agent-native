@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:premiere-pro:lead": {
-      "h": "4ef05ad15ed4",
-      "t": "**De fines rayures ont disparu pendant que nous montions une copie basse résolution dans Kdenlive.** Elles sont revenues à l'exportation 4K."
+      "h": "ba631934fe1a",
+      "t": "**Demandez ce que le client attend en retour avant de commencer le montage.** Une vidéo finalisée vous laisse plus de choix qu’un projet Premiere modifiable."
     },
     "alt:premiere-pro:quickTake": {
-      "h": "b4ec78d91969",
-      "t": "**Premiere Pro** reste quand les clients veulent un projet modifiable. **Kdenlive** étale de nouvelles interviews que vous terminez vous-même. **Shotcut** livre un montage en vidéo finie, pas en transfert modifiable."
+      "h": "d07690d70aa5",
+      "t": "Gardez **Premiere Pro** pour les livraisons de projets. Choisissez **Kdenlive** pour étalonner des interviews et **Shotcut** pour des montages plus simples livrés en vidéo."
     },
     "alt:premiere-pro:overview": {
       "h": "619baea61f35",

@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:amplitude:lead": {
-      "h": "6cb1027efbe5",
-      "t": "**Cada visitante parecía usar la misma versión de SO después de nuestro traslado a PostHog.** El importador había registrado su propia versión."
+      "h": "9aa6d27a206c",
+      "t": "**Cambiar de herramienta de analítica puede implicar reconstruir tus paneles.** Empezar de cero te da más libertad para decidir qué medir."
     },
     "alt:amplitude:quickTake": {
-      "h": "9c7fa5417b9e",
-      "t": "**Amplitude** si sus gráficos o plan gratuito ya encajan. **PostHog** si los ingenieros quieren flags y seguimiento de errores. **Umami** para embudos y repeticiones en tu servidor, sin factura por eventos."
+      "h": "90138f5fe643",
+      "t": "Quédate con **Amplitude** para los gráficos y cohortes que ya tienes. Elige **PostHog** para feature flags y seguimiento de errores, o aloja **Umami** tú mismo para embudos y grabaciones de sesiones sin tarifas por evento."
     },
     "alt:amplitude:overview": {
       "h": "b9ef890b0e20",
@@ -369,8 +369,8 @@
       "t": "Vuelve a crearlos"
     },
     "alt:amplitude:compat.table.row[0].c[2]": {
-      "h": "5c8c73e2712d",
-      "t": "PostHog puede importar eventos anteriores con un plan de pago, aunque la importación en sí es gratuita. **También hay que volver a crear las cohortes.**"
+      "h": "d993f0820d29",
+      "t": "PostHog puede importar eventos anteriores en un plan de pago, aunque la importación en sí es gratuita. En nuestra prueba autoalojada, los diez eventos mostraron la versión del sistema operativo del importador en lugar de la del visitante. **Las cohortes también hay que crearlas de nuevo.**"
     },
     "alt:amplitude:compat.table.row[1].c[0]": {
       "h": "1e6b7d9ee1db",

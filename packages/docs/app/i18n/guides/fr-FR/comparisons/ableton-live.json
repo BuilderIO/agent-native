@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:ableton-live:lead": {
-      "h": "7dceab65076d",
-      "t": "**Vous chantez sur une boucle ?** Vous pouvez enregistrer votre voix sur le site web d’openDAW, mais la version installée avec Get l’exclut."
+      "h": "e872f73d999d",
+      "t": "**Démarrer un morceau à partir de boucles est plus simple que de déplacer un set Live avec tous ses instruments et plug-ins intacts.**"
     },
     "alt:ableton-live:quickTake": {
-      "h": "7a8db4883418",
-      "t": "Essayez **openDAW** pour ses instruments intégrés. Pour enregistrer des voix, utilisez le site web. Importez vos parties VST en audio."
+      "h": "ecbc7b46cf37",
+      "t": "Gardez **Ableton Live** pour les plug-ins VST. Essayez **Helio** pour les mélodies ou **openDAW** pour les instruments intégrés. Pour enregistrer des voix dans openDAW, utilisez son site web. L’édition Get ne propose pas d’enregistrement au microphone."
     },
     "alt:ableton-live:overview": {
       "h": "b7d362996d65",

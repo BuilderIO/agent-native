@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:arc:lead": {
-      "h": "952101b0b324",
-      "t": "**O Zen diz que pode importar abas fixadas do Arc.** Salve a lista de links do Arc para poder reabrir as abas não fixadas por conta própria."
+      "h": "53d6fce2db1e",
+      "t": "**Sair do Arc significa decidir quais partes da sua configuração manter.** Salve seus links primeiro, especialmente as abas não fixadas."
     },
     "alt:arc:quickTake": {
-      "h": "f5545a44f328",
-      "t": "**Zen** para espaços, abas fixadas e prévias de links. Não conseguimos verificar a transferência do Arc. **Brave** para extensões do Chrome e app de celular, grupos refeitos. Mantenha o **Arc** até conferir os logins."
+      "h": "b4285c1612ca",
+      "t": "Escolha o **Zen** para espaços, abas fixadas e pré-visualizações de links. Não conseguimos verificar a importação. O **Brave** suporta extensões do Chrome e celulares, mas você precisará recriar os grupos. Mantenha o **Arc** até conferir todos os logins."
     },
     "alt:arc:overview": {
       "h": "a3e0034bd980",
@@ -217,12 +217,8 @@
       "t": "O Zen fecha as abas antigas como o Arc fazia?"
     },
     "alt:arc:app:zen.rev.qa[0].a": {
-      "h": "5379bb348973",
-      "t": "**Não sozinho.** As abas fixadas e as abas soltas ficam separadas, mas as soltas permanecem até você fechá-las. Nosso mod Archive idle tabs encontra as abas que você não usou e as guarda depois que você confirma."
-    },
-    "alt:arc:app:zen.rev.qa[0].sources[0]": {
-      "h": "8d7cdb40a9ed",
-      "t": "Arquivar abas inativas"
+      "h": "1ee2be3e97ae",
+      "t": "**Não sozinho.** As abas fixadas e as abas soltas ficam separadas, mas as soltas permanecem até você fechá-las."
     },
     "alt:arc:app:zen.rev.qa[1].q": {
       "h": "c5ff586d1913",
@@ -513,8 +509,8 @@
       "t": "Zen: usa complementos do Firefox."
     },
     "cmp:arc:row:old-tabs-cleared-away.note": {
-      "h": "744c8f5e2c02",
-      "t": "Zen: arquivar abas inativas. Procuramos por “archive”, “close” e “inactive” nas configurações do Brave e não encontramos uma opção que feche ou arquive abas antigas automaticamente. O Memory Saver libera a memória de uma aba, mas mantém a aba aberta."
+      "h": "caaabd75b708",
+      "t": "O Zen mantém as abas antigas abertas até você fechá-las. Procuramos por “archive”, “close” e “inactive” nas configurações do Brave e não encontramos uma opção que feche ou arquive abas antigas automaticamente. O Memory Saver libera a memória de uma aba, mas mantém a aba aberta."
     },
     "cmp:arc:row:pinned-tabs-that-stay-put.note": {
       "h": "b2fd40a25209",

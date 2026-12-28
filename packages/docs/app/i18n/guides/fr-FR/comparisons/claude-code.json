@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:claude-code:lead": {
-      "h": "6a3d42aa386b",
-      "t": "**Annuler dans Claude Code peut laisser certaines modifications.** Ses checkpoints ignorent les changements faits par commandes shell."
+      "h": "6030b88f453a",
+      "t": "**Préférez-vous conserver vos automatisations Claude Code ou choisir un modèle différent pour chaque projet ?**"
     },
     "alt:claude-code:quickTake": {
-      "h": "3397b98e7884",
-      "t": "**Claude Code** pour CLAUDE.md, les hooks et les plannings cloud Anthropic. **OpenCode** pour le choix du fournisseur, les modèles locaux et les modèles publics gratuits. **Codex CLI** pour OpenAI, Ollama/LM Studio et Codex Cloud."
+      "h": "077ab0ec7cd0",
+      "t": "Gardez **Claude Code** pour CLAUDE.md, les hooks et les tâches planifiées dans le cloud. **OpenCode** prend en charge des modèles locaux et publics gratuits. Choisissez **Codex CLI** pour Codex Cloud, Ollama ou LM Studio."
     },
     "alt:claude-code:overview": {
       "h": "ab5eac512747",

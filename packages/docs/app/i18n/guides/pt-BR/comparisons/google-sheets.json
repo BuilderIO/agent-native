@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:google-sheets:lead": {
-      "h": "11d8298e5123",
-      "t": "**O GridCraft atualizou a soma, mas deixou o resultado do QUERY inalterado em silêncio** ao editarmos uma planilha do Google baixada."
+      "h": "5e32104afeed",
+      "t": "**Sua planilha precisa de atualizações ao vivo de outras pessoas ou de outras planilhas?** Uma pasta de trabalho local pode parecer certa enquanto mostra resultados desatualizados."
     },
     "alt:google-sheets:quickTake": {
-      "h": "d053e61a5320",
-      "t": "**Google Sheets** para links compartilhados, permissões e orçamentos com IMPORTRANGE. **LibreOffice Calc** para um Excel privado seu. **GridCraft** para uma planilha privada familiar, totais conferidos."
+      "h": "43afb28d928c",
+      "t": "Mantenha o **Google Sheets** para orçamentos compartilhados e IMPORTRANGE. Use o **LibreOffice Calc** para arquivos locais do Excel. No **GridCraft**, confira os resultados das fórmulas depois de editar."
     },
     "alt:google-sheets:overview": {
       "h": "a2ccc71a5d70",
@@ -197,8 +197,8 @@
       "t": "As fórmulas do Google continuarão sendo atualizadas?"
     },
     "alt:google-sheets:app:gridcraft.rev.qa[0].a": {
-      "h": "c7500170d9b3",
-      "t": "**Algumas fórmulas podem mostrar resultados antigos.** QUERY manteve sua resposta antiga após um valor mudar, e o GridCraft avisa que IMPORTRANGE pode fazer o mesmo.\n\nUm FILTER com duas condições deu um total errado sem aviso. SORT retornou um erro ao ordenar do maior para o menor."
+      "h": "a0e28466ae1e",
+      "t": "**Algumas fórmulas podem mostrar resultados antigos.** Quando alteramos um valor em uma planilha baixada do Google Sheets, o GridCraft atualizou a soma, mas deixou o resultado de QUERY inalterado sem aviso. O GridCraft alerta que IMPORTRANGE também pode mostrar um resultado antigo.\n\nUm FILTER com duas condições deu um total errado sem aviso. SORT retornou um erro ao ordenar do maior para o menor."
     },
     "alt:google-sheets:app:gridcraft.rev.qa[0].sources[0]": {
       "h": "db25513e64c1",

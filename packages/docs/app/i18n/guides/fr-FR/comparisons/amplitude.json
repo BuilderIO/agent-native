@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:amplitude:lead": {
-      "h": "6cb1027efbe5",
-      "t": "**Chaque visiteur semblait utiliser la même version d'OS après notre passage à PostHog.** L'importateur avait enregistré sa propre version."
+      "h": "9aa6d27a206c",
+      "t": "**Changer d’outil d’analyse peut impliquer de reconstruire vos tableaux de bord.** Repartir de zéro vous laisse plus de liberté pour choisir quoi suivre."
     },
     "alt:amplitude:quickTake": {
-      "h": "9c7fa5417b9e",
-      "t": "**Amplitude** si ses graphiques ou son offre gratuite conviennent déjà. **PostHog** si les ingénieurs veulent flags et suivi d'erreurs. **Umami** pour tunnels et relectures sur votre serveur, sans facture par événement."
+      "h": "90138f5fe643",
+      "t": "Gardez **Amplitude** pour vos graphiques et cohortes existants. Choisissez **PostHog** pour les feature flags et le suivi d’erreurs, ou hébergez **Umami** vous-même pour les tunnels et replays sans facturation par événement."
     },
     "alt:amplitude:overview": {
       "h": "b9ef890b0e20",
@@ -369,8 +369,8 @@
       "t": "Refaites-les"
     },
     "alt:amplitude:compat.table.row[0].c[2]": {
-      "h": "5c8c73e2712d",
-      "t": "PostHog peut importer les événements passés avec un forfait payant, mais l’import lui-même est gratuit. **Les cohortes doivent aussi être recréées.**"
+      "h": "d993f0820d29",
+      "t": "PostHog peut importer des événements passés sur un forfait payant, bien que l’importation elle-même soit gratuite. Lors de notre test auto-hébergé, les dix événements affichaient la version du système d’exploitation de l’importateur au lieu de celle du visiteur. **Les cohortes doivent également être recréées.**"
     },
     "alt:amplitude:compat.table.row[1].c[0]": {
       "h": "1e6b7d9ee1db",

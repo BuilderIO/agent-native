@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:capcut:lead": {
-      "h": "f1d76e88c3b8",
-      "t": "**渐进减速可能在 FilmCraft 中消失。** 发送剪辑前，请在导出中检查速度变化。"
+      "h": "a0171e75d66a",
+      "t": "**现成模板能让你快速发布短视频。**对于更长的剪辑，对节奏和色彩的控制更为重要。"
     },
     "alt:capcut:quickTake": {
-      "h": "d24bd0bcdc7e",
-      "t": "**Concat** 在你的设备上制作带字幕短片。**Kdenlive** 适合需要镜头间色彩一致的访谈。如需手机剪辑和模板，请继续使用 **CapCut**。"
+      "h": "d928618654a4",
+      "t": "手机端模板可以继续用 **CapCut**。在本地制作带字幕的短视频用 **Concat**，需要统一采访镜头色彩则用 **Kdenlive**。"
     },
     "alt:capcut:overview": {
       "h": "ea05809a63bd",
@@ -757,8 +757,8 @@
       "t": "CapCut 免费导出了关键帧缩放。Concat 可以在照片上平移。Kdenlive 的 Transform 关键帧使镜头从 100% 缩放到 160%，FilmCraft 也导出了动态缩放。"
     },
     "cmp:capcut:row:ramps.note": {
-      "h": "0d3dfce9696b",
-      "t": "CapCut 允许我们在 Mac 上应用其 Montage 变速曲线，但在导出时提示需要 Pro。Concat 的 Hero 变速曲线会缩短旁白并让字幕随之移动，而 Montage 曲线会缩短片段，并可能在下一个片段前留下空隙。在 Kdenlive 中，在 Time Remap 中选择 Smooth 可实现渐变效果。Linear 会产生突变。当我们在 FilmCraft 中把一个片段设为逐渐减速时，它仍以正常速度播放。"
+      "h": "6505d820f1b0",
+      "t": "CapCut 允许我们在 Mac 上应用 Montage 变速曲线，但在导出时要求升级 Pro。Concat 的 Hero 变速曲线会缩短旁白并同步移动字幕，而 Montage 曲线缩短片段后可能会在下一段前留下空隙。在 Kdenlive 中，Time Remap 选择 Smooth 可实现平滑过渡，Linear 则会出现突变。我们在 FilmCraft 中将片段设为逐渐减速后，它仍按正常速度播放。分享前请务必检查导出文件中的变速效果。"
     },
     "cmp:capcut:row:color.note": {
       "h": "cb72df84bd34",

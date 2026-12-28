@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:pitch:lead": {
-      "h": "c1cb98da8177",
-      "t": "**O título sobreviveu à mudança para o Pitch.** A foto do telescópio que preenchia a capa da apresentação da NASA desapareceu."
+      "h": "9621fe27f94d",
+      "t": "**Sua equipe vai montar os slides junta ou apresentar um arquivo do PowerPoint que precisa ficar exatamente como era antes?**"
     },
     "alt:pitch:quickTake": {
-      "h": "781154f6de3e",
-      "t": "Escolha o **Pitch** para editar ao vivo com a equipe. Edite e envie arquivos PowerPoint de graça com o **DeckCraft**. Crie um deck novo com um agente de código no **Open Slide** e publique no seu site."
+      "h": "7ce2940b85c3",
+      "t": "Escolha o **Pitch** para edição em equipe ao vivo. Use o **DeckCraft** para editar e enviar arquivos do PowerPoint gratuitamente. Crie com um agente de código no **Open Slide** para publicar uma nova apresentação no seu site."
     },
     "alt:pitch:overview": {
       "h": "2715cdfa8eb9",
@@ -101,8 +101,8 @@
       "t": "Minhas apresentações em PowerPoint vão importar limpas para o Pitch?"
     },
     "alt:pitch:orig.rev.qa[2].a": {
-      "h": "8b6f5384ef20",
-      "t": "**Imagens podem sumir mesmo em um deck widescreen.** O Pitch removeu a foto do telescópio da nossa capa da NASA e mudou o fundo de preto para creme. O Pitch também alerta que animações e vídeos incorporados não serão mantidos."
+      "h": "fd8f63a31f4d",
+      "t": "**Imagens podem sumir mesmo em uma apresentação widescreen.** O Pitch manteve o título, mas removeu a foto do telescópio da nossa capa da NASA e mudou o fundo de preto para creme. O Pitch também avisa que animações e vídeos incorporados não são importados."
     },
     "alt:pitch:orig.rev.qa[2].sources[0]": {
       "h": "87704a6dc0f3",

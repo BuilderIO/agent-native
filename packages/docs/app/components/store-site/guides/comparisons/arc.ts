@@ -77,15 +77,10 @@ export const arc: GuideData = {
       {
         id: "old-tabs-cleared-away",
         name: "Old tabs cleared away",
-        values: ["verified", "mod", "missing"],
-        note: "Zen: Archive idle tabs. We searched Brave’s settings for “archive”, “close” and “inactive” and found no option that closes or archives old tabs by itself. Memory Saver frees a tab’s memory but keeps the tab.",
+        values: ["verified", "missing", "missing"],
+        note: "Zen keeps old tabs open until you close them. We searched Brave’s settings for “archive”, “close” and “inactive” and found no option that closes or archives old tabs by itself. Memory Saver frees a tab’s memory but keeps the tab.",
         tested: [2],
-        sources: [
-          "https://news.ycombinator.com/item?id=38147071",
-          "https://www.agent-native.com/apps/mods/zen-tab-cleanup/",
-          "",
-        ],
-        mod: "Archive idle tabs",
+        sources: ["https://news.ycombinator.com/item?id=38147071", "", ""],
       },
       {
         id: "pinned-tabs-that-stay-put",

@@ -157,7 +157,7 @@ export const capcut: GuideData = {
           "https://www.shotcut.org/features/",
           "https://github.com/storytold/filmcraft/issues/510",
         ],
-        note: "CapCut let us apply its Montage speed curve on Mac but asked for Pro at export. Concat’s Hero speed curve shortens narration and moves captions with it, while the Montage curve shortens a clip and can leave a gap before the next one. In Kdenlive, choose Smooth in Time Remap for a gradual change. Linear gave us a sudden jump. When we set a clip to slow down gradually in FilmCraft, it played at normal speed.",
+        note: "CapCut let us apply its Montage speed curve on Mac but asked for Pro at export. Concat’s Hero speed curve shortens narration and moves captions with it, while the Montage curve shortens a clip and can leave a gap before the next one. In Kdenlive, choose Smooth in Time Remap for a gradual change. Linear gave us a sudden jump. When we set a clip to slow down gradually in FilmCraft, it played at normal speed. Check the speed change in your export before sharing it.",
         tested: [0, 1, 2, 4],
       },
       {

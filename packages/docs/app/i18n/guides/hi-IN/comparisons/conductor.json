@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:conductor:lead": {
-      "h": "a722059e6a80",
-      "t": "**क्या नया project चलने के लिए तैयार होगा?** T3 Code Full access के बिना agent द्वारा बनाई गई copies का setup छोड़ देता है।"
+      "h": "3be019398db3",
+      "t": "**आपके एजेंट्स को कहां काम करना चाहिए?** आप क्लाउड में टास्क चला सकते हैं या अपने कंप्यूटर पर हर एजेंट को प्रोजेक्ट की अलग कॉपी दे सकते हैं।"
     },
     "alt:conductor:quickTake": {
-      "h": "07228f2425e5",
-      "t": "**Conductor** Mac पर server चलाए बिना cloud agents के लिए। **T3 Code** Windows, Linux, Android या multi-repo tasks के लिए। **Emdash** हर task के लिए free cross-platform copy के लिए।"
+      "h": "7f59d45b808f",
+      "t": "Mac पर क्लाउड एजेंट्स के लिए **Conductor**, Windows या Linux पर मल्टी-रेपो काम के लिए **T3 Code** और हर टास्क के लिए मुफ्त वर्कस्पेस हेतु **Emdash** चुनें।"
     },
     "alt:conductor:overview": {
       "h": "d6b141391a9f",

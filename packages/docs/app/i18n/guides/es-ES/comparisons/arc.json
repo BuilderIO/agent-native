@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:arc:lead": {
-      "h": "952101b0b324",
-      "t": "**Zen dice que puede importar las pestañas fijadas de Arc.** Guarda la lista de enlaces de Arc para poder volver a abrir las pestañas no fijadas por tu cuenta."
+      "h": "53d6fce2db1e",
+      "t": "**Dejar Arc implica decidir qué partes de tu configuración quieres conservar.** Guarda tus enlaces primero, sobre todo las pestañas sin fijar."
     },
     "alt:arc:quickTake": {
-      "h": "f5545a44f328",
-      "t": "**Zen** para espacios, pestañas fijadas y vistas previas de enlaces. No pudimos verificar la importación desde Arc. **Brave** para usar extensiones de Chrome y tener una app móvil. Tendrás que volver a crear los grupos a mano. Deja **Arc** instalado hasta comprobar que puedes iniciar sesión en tus sitios."
+      "h": "b4285c1612ca",
+      "t": "Elige **Zen** para espacios, pestañas fijadas y vistas previas de enlaces. No pudimos verificar la importación. **Brave** admite extensiones de Chrome y móviles, pero tendrás que reconstruir los grupos. Quédate con **Arc** hasta haber comprobado tus inicios de sesión."
     },
     "alt:arc:overview": {
       "h": "a3e0034bd980",
@@ -217,12 +217,8 @@
       "t": "¿Zen aparta las pestañas antiguas como hacía Arc?"
     },
     "alt:arc:app:zen.rev.qa[0].a": {
-      "h": "5379bb348973",
-      "t": "**No automáticamente.** Las pestañas fijadas y las demás se mantienen separadas, pero las que no están fijadas se quedan hasta que las cierres. Nuestro mod Archive idle tabs localiza las que no has usado y las aparta cuando lo confirmas."
-    },
-    "alt:arc:app:zen.rev.qa[0].sources[0]": {
-      "h": "8d7cdb40a9ed",
-      "t": "Archive idle tabs"
+      "h": "1ee2be3e97ae",
+      "t": "**No automáticamente.** Las pestañas fijadas y las demás se mantienen separadas, pero las que no están fijadas se quedan hasta que las cierres."
     },
     "alt:arc:app:zen.rev.qa[1].q": {
       "h": "c5ff586d1913",
@@ -513,8 +509,8 @@
       "t": "Zen: usa complementos de Firefox."
     },
     "cmp:arc:row:old-tabs-cleared-away.note": {
-      "h": "744c8f5e2c02",
-      "t": "Zen: archiva las pestañas inactivas. Buscamos “archive”, “close” e “inactive” en los ajustes de Brave y no encontramos ninguna opción que cierre o archive automáticamente las pestañas antiguas. Memory Saver libera la memoria de una pestaña, pero la mantiene abierta."
+      "h": "caaabd75b708",
+      "t": "Zen mantiene abiertas las pestañas antiguas hasta que las cierres. Buscamos “archive”, “close” e “inactive” en los ajustes de Brave y no encontramos ninguna opción que cierre o archive automáticamente las pestañas antiguas. Memory Saver libera la memoria de una pestaña, pero la mantiene abierta."
     },
     "cmp:arc:row:pinned-tabs-that-stay-put.note": {
       "h": "b2fd40a25209",

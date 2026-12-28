@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:audition:lead": {
-      "h": "658d31f93d4f",
-      "t": "**믹스를 보내기 전에 레벨을 확인하세요.** SoundCraft는 모노 녹음을 더 조용한 스테레오 파일로 만들었습니다."
+      "h": "ca4033efb7f3",
+      "t": "**팟캐스트라면 목소리 정리만으로도 충분할 수 있습니다.** 전체 믹싱에는 여러 트랙이 어우러지는 방식을 세밀하게 제어할 수 있어야 합니다."
     },
     "alt:audition:quickTake": {
-      "h": "f22cfaedca2b",
-      "t": "**Audacity**는 팟캐스트와 내레이션의 목소리 정리에. **SoundCraft**는 이미 깨끗한 트랙 믹싱에. **Adobe Audition**은 어려운 복구와 OMF 전달에."
+      "h": "c2ebc06240cd",
+      "t": "내레이션의 일정한 잡음을 제거할 때는 **Audacity**, 깔끔한 트랙을 믹싱할 때는 **SoundCraft**, 까다로운 복구나 OMF 전달에는 **Adobe Audition**을 사용하세요."
     },
     "alt:audition:overview": {
       "h": "d6bd6acf4af9",

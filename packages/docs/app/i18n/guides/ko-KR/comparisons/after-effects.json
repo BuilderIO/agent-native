@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:after-effects:lead": {
-      "h": "2082479d0222",
-      "t": "**먼저 짧은 내보내기를 테스트해 보세요.** EffectCraft 0.26.0은 Mac의 Chrome에서 12초짜리 1080p MP4를 내보냈습니다. 그전 세 번의 시도는 실패했습니다."
+      "h": "d26abc3d6693",
+      "t": "**주간 차트는 같은 애니메이션을 반복해서 쓸 수 있습니다.** 반면 맞춤형 효과 샷은 각 레이어를 더 세밀하게 제어해야 합니다."
     },
     "alt:after-effects:quickTake": {
-      "h": "18a9ee04a175",
-      "t": "**EffectCraft**는 마감 없이 명령줄로 내 채널 제목을 만들 때. **HyperFrames**는 새 단어로 템플릿을 다시 만듭니다. **Adobe After Effects**는 고객 .aep 파일과 플러그인을 위해 남습니다."
+      "h": "2fa7d04d24ee",
+      "t": "재사용 가능한 템플릿에는 **HyperFrames**를, 명령줄에서 내보낼 수 있는 타이틀에는 **EffectCraft**를 선택하세요. 클라이언트용 .aep 파일과 플러그인에는 **After Effects**를 유지하세요."
     },
     "alt:after-effects:overview": {
       "h": "780c082899bc",
@@ -413,8 +413,8 @@
       "t": "HyperFrames에는 코드를 사용해 글자 모양 안으로 그라데이션을 드러내는 방법이 나와 있습니다. 다른 영상 트랙을 마스크로 사용할 수 있는지는 확인하지 못했습니다."
     },
     "cmp:after-effects:row:mp4.note": {
-      "h": "272ee4bb9cef",
-      "t": "EffectCraft 0.26.0은 Mac의 Chrome에서 12초짜리 1080p MP4를 내보냈습니다. 그전 세 번의 시도는 실패했습니다. HyperFrames는 명령줄에서 MP4를 만들었습니다. 이전 테스트에서 Mac 에디터는 Chrome을 찾거나 다운로드하지 못했습니다."
+      "h": "720ff06714d6",
+      "t": "먼저 짧은 분량으로 내보내기를 테스트하세요. EffectCraft 0.26.0은 Mac의 Chrome에서 12초짜리 1080p MP4를 내보냈습니다. 앞서 세 번의 시도는 실패했습니다. HyperFrames는 명령줄에서 MP4를 생성했습니다. 이전 테스트에서 Mac용 에디터는 Chrome을 찾거나 다운로드하지 못했습니다."
     },
     "cmp:after-effects:row:nesting.note": {
       "h": "202d2ab3d83f",

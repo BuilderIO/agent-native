@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:claude-code:lead": {
-      "h": "6a3d42aa386b",
-      "t": "**قد يترك التراجع في Claude Code بعض التحريرات.** تتخطى نقاط حفظه التغييرات التي تتم بأوامر shell."
+      "h": "6030b88f453a",
+      "t": "**هل تفضل الاحتفاظ بأتمتة Claude Code أم اختيار نموذج مختلف لكل مشروع؟**"
     },
     "alt:claude-code:quickTake": {
-      "h": "3397b98e7884",
-      "t": "**Claude Code** لـ CLAUDE.md وhooks وجداول Anthropic السحابية. **OpenCode** لاختيار المزود والنماذج المحلية والنماذج العامة المجانية. **Codex CLI** لـ OpenAI وOllama/LM Studio وCodex Cloud."
+      "h": "077ab0ec7cd0",
+      "t": "احتفظ بأداة **Claude Code** لملف CLAUDE.md والخطافات والجداول السحابية. يدعم **OpenCode** النماذج المحلية والنماذج العامة المجانية. اختر **Codex CLI** لاستخدام Codex Cloud أو Ollama أو LM Studio."
     },
     "alt:claude-code:overview": {
       "h": "ab5eac512747",

@@ -1,16 +1,16 @@
 {
   "units": {
     "alt:typora:lead": {
-      "h": "e6500a33a4e1",
-      "t": "**Enregistrer dans MarkText a effacé des parties d'un tableau avec un | dans une cellule.** Basculer d'abord en vue source a conservé le texte."
+      "h": "7bde19129964",
+      "t": "**Voir une page mise en forme pendant la frappe est pratique pour les brouillons courts.** Une thèse exige aussi des citations et un moyen d’organiser les chapitres."
     },
     "alt:typora:quickTake": {
-      "h": "b42bc68b67c9",
-      "t": "**Typora** si acheté et aimé. **MarkText** pour la même page en direct gratuite, copies d'abord pour les lignes à | en trop. **Zettlr** pour thèses, livres et travaux cités."
+      "h": "7e2b042af7da",
+      "t": "Gardez **Typora** si vous appréciez sa mise en forme en direct. **MarkText** offre une vue similaire gratuitement, avec un risque de perte de texte dans les tableaux. Choisissez **Zettlr** pour les livres et les thèses."
     },
     "alt:typora:overview": {
-      "h": "bf756f41941d",
-      "t": "MarkText conserve l’affichage en page terminée de Typora. Sous Linux, la modification d’un titre dans MarkText a fait disparaître du texte dans un tableau qui n’avait pas été touché.\n\nZettlr a conservé le texte intact et propose des outils pour les citations et les chapitres. Dans Zettlr, certains tableaux ressemblaient encore à du code."
+      "h": "b3494823b1bc",
+      "t": "MarkText conserve la vue de page finalisée de Typora. **Enregistrez une copie avant de modifier des tableaux.** Sur Linux, l’enregistrement d’une modification de titre a effacé des parties d’un tableau intact contenant un | dans une cellule. Passer d’abord en vue source a préservé le texte.\n\nZettlr a gardé le texte intact et ajoute des outils pour les citations et les chapitres. Certains tableaux ressemblaient encore à du code dans Zettlr."
     },
     "alt:typora:orig.intro": {
       "h": "f52418527263",

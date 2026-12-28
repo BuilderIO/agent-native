@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:powerpoint:lead": {
-      "h": "0a4d4ce8807c",
-      "t": "**Handouts in DeckCraft zu drucken ist ein Umweg.** Du ordnest die Folien auf jedem Blatt in einem PDF-Viewer an."
+      "h": "5263adff7a00",
+      "t": "**Schreibt dein Team die Folien gemeinsam, oder muss eine bestehende Präsentation genau wie geprobt ablaufen?**"
     },
     "alt:powerpoint:quickTake": {
-      "h": "09049e5cdc5a",
-      "t": "Für einfache Bearbeitungen ist **PowerPoint im Web** kostenlos. Behalte die Desktop-App für Video und komplexe Animationen. **DeckCraft** für Offline-Bearbeitungen, **Google Slides** für die Zusammenarbeit."
+      "h": "f09bf817ff01",
+      "t": "Nutze **PowerPoint on the web** für kostenlose einfache Bearbeitungen, **Google Slides** für Zusammenarbeit und **DeckCraft** für Offline-Arbeit. Behalte die Desktop-Version von **PowerPoint** für Videos und komplexe Animationen."
     },
     "alt:powerpoint:overview": {
       "h": "94adb8b896df",
@@ -585,8 +585,8 @@
       "t": "Manche Effekte sehen in DeckCraft anders aus. Probieren Sie die, die zählen."
     },
     "cmp:powerpoint:row:print-handouts.note": {
-      "h": "272f0dca8b9e",
-      "t": "DeckCraft druckt über ein PDF. Wählen Sie Handzettel und wählen Sie dann Ihren Drucker im sich öffnenden PDF-Betrachter. Open Slide kann dies selbst nicht tun. Der Print-Handouts-Mod fügt eine Seite mit Platz zum Notieren hinzu, aber nur in der Agent-Native-Version. In PowerPoint für Mac bietet Datei > Drucken Handzettel mit 2, 3, 4, 6 oder 9 Folien pro Seite. Wir haben einen Handzettel mit drei pro Seite als PDF gespeichert, mit Linien zum Notieren neben jeder Folie. Wir haben nicht auf Papier gedruckt oder die anderen Layouts ausprobiert."
+      "h": "0d0bd9749dd3",
+      "t": "DeckCraft druckt über eine PDF-Datei. Wähle Handzettel, ordne dann die Folien auf jedem Blatt an und wähle deinen Drucker im sich öffnenden PDF-Viewer aus. Open Slide kann das selbst nicht. Die Mod Print handouts fügt eine Seite mit Platz für Notizen hinzu, aber nur in der Agent-Native-Version. In PowerPoint für Mac bietet Datei > Drucken Handzettel mit 2, 3, 4, 6 oder 9 Folien pro Seite. Wir haben einen Handzettel mit drei Folien pro Seite samt Notizlinien neben jeder Folie als PDF gespeichert. Auf Papier gedruckt oder die anderen Layouts getestet haben wir nicht."
     },
     "cmp:powerpoint:row:live-editing.note": {
       "h": "2f58d9e33f9c",
