@@ -105,8 +105,8 @@
       "t": "Figma ist die Referenz für das eigene Format, daher steht bei der Kompatibilität „Natives Format“. In die Gesamtnote fließt sie nicht ein."
     },
     "rev:openpencil:method[1][0]": {
-      "h": "dbf546845db8",
-      "t": "Mit Get wird die Web-App installiert. Wir haben 21 Designs in der Desktop-App von OpenPencil 0.18.0 ausprobiert und 20 Kopien auf dem Mac gespeichert. Bei einem Design kam es unter Linux zu einer Zeitüberschreitung. Den erneuten Versuch haben wir nicht mitgezählt."
+      "h": "77d0fa3aacb0",
+      "t": "Mit Get wird die Web-App installiert. Für eine separate Code-Prüfung haben wir eine Karte mit 320 × 148 Pixeln aus der Web-Demo im CSS-Modus kopiert. Wir haben das HTML geöffnet, die React-Komponente mit dem mitgelieferten CSS-Modul eingebunden und die Vue-Datei kompiliert. Den erzeugten Code ließen wir unverändert. In Chromium bei einer Fensterbreite von 390 Pixeln stimmten alle drei Versionen mit den drei Textzeilen, dem Innenabstand von 24 Pixeln, den Abständen von 12 Pixeln und dem Eckenradius von 16 Pixeln des Originals überein. Inter war lokal installiert. Responsives Skalieren und den Code-Export der Desktop-App haben wir nicht getestet. Wir haben 21 Designs in der Desktop-App von OpenPencil 0.18.0 ausprobiert und 20 Kopien auf dem Mac gespeichert. Bei einem Design kam es unter Linux zu einer Zeitüberschreitung. Den erneuten Versuch haben wir nicht mitgezählt."
     },
     "rev:openpencil:method[2][0]": {
       "h": "66a07647c154",
@@ -285,8 +285,8 @@
       "t": "Figma zeigt diese Werte als CSS, während OpenPencil Design JSX zeigt."
     },
     "rev:openpencil:story:developer-handoff.b[3].t[0]": {
-      "h": "953be25eb75b",
-      "t": "Für Messungen über ein Layout hinweg bietet Figma eine umfassendere Inspektionsansicht. Für den vollen Dev Mode ist ein Dev- oder Full-Sitz erforderlich. OpenPencil bietet den Export nach HTML, React und Vue. Wir haben jedoch nicht ausprobiert, diesen Code wiederzuverwenden."
+      "h": "3870de86a283",
+      "t": "Für Messungen über ein Layout hinweg bietet Figma eine umfassendere Inspektionsansicht. Für den vollen Dev Mode ist ein Dev- oder Full-Sitz erforderlich. In der Web-Demo von OpenPencil haben wir eine statische Karte als HTML, React und Vue kopiert. Alle drei behielten Text, Größe, Abstände und abgerundete Ecken bei. Für React mussten wir den kopierten Code in eine Komponente und ein CSS-Modul aufteilen."
     },
     "rev:openpencil:story:developer-handoff.credit[0]": {
       "h": "4d0b5206c28b",
