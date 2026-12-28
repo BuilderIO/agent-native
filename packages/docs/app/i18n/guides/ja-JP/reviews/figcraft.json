@@ -93,28 +93,12 @@
       "t": "FigCraft で作成した旅行ページ。タイトルカードと6つの旅行カードがあります。ページ幅を狭めるとカードが折り返して列数が減り、その後ページ幅を広げます。"
     },
     "rev:figcraft:slides[1].alt": {
-      "h": "8da06631b857",
-      "t": "FigCraft でプロトタイプリンクが2つの空白フレームをつないでいます。"
-    },
-    "rev:figcraft:slides[1].clip.alt": {
-      "h": "8da06631b857",
-      "t": "FigCraft でプロトタイプリンクが2つの空白フレームをつないでいます。"
-    },
-    "rev:figcraft:slides[2].alt": {
       "h": "2ee0c68984a5",
       "t": "FigCraft の開発者ビューで表示したコーヒーアプリの画面。ボタンを選択すると、右側のパネルにサイズ、位置、角の半径、色、CSS が表示されています"
     },
-    "rev:figcraft:slides[3].alt": {
+    "rev:figcraft:slides[2].alt": {
       "h": "d2cd4e4e2472",
       "t": "FigCraft のプロトタイププレーヤーで開いた商品画面「Pot of House Filter」"
-    },
-    "rev:figcraft:slides[4].alt": {
-      "h": "7a6a036a9def",
-      "t": "FigCraft の長方形で、角の半径を変えると角が鋭角から丸くなり、また鋭角に戻ります。"
-    },
-    "rev:figcraft:slides[4].clip.alt": {
-      "h": "7a6a036a9def",
-      "t": "FigCraft の長方形で、角の半径を変えると角が鋭角から丸くなり、また鋭角に戻ります。"
     },
     "rev:figcraft:perf": {
       "h": "f087c9184a9f",

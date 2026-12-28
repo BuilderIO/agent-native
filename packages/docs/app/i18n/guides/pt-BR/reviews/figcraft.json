@@ -93,28 +93,12 @@
       "t": "Uma página de viagens no FigCraft com um cartão de título e seis cartões de viagem. A página fica mais estreita, os cartões passam a ocupar menos colunas e, depois, a página volta a ficar mais larga."
     },
     "rev:figcraft:slides[1].alt": {
-      "h": "8da06631b857",
-      "t": "Um link de protótipo conecta dois frames em branco no FigCraft."
-    },
-    "rev:figcraft:slides[1].clip.alt": {
-      "h": "8da06631b857",
-      "t": "Um link de protótipo conecta dois frames em branco no FigCraft."
-    },
-    "rev:figcraft:slides[2].alt": {
       "h": "2ee0c68984a5",
       "t": "Tela de um aplicativo de café na visualização de desenvolvedor do FigCraft, com tamanho, posição, raio dos cantos, cor e CSS do botão selecionado no painel à direita"
     },
-    "rev:figcraft:slides[3].alt": {
+    "rev:figcraft:slides[2].alt": {
       "h": "d2cd4e4e2472",
       "t": "A tela do item, Pot of House Filter, aberta no reprodutor de protótipos do FigCraft"
-    },
-    "rev:figcraft:slides[4].alt": {
-      "h": "7a6a036a9def",
-      "t": "Um retângulo no FigCraft passa de cantos retos para cantos arredondados e volta a ter cantos retos conforme o raio dos cantos muda."
-    },
-    "rev:figcraft:slides[4].clip.alt": {
-      "h": "7a6a036a9def",
-      "t": "Um retângulo no FigCraft passa de cantos retos para cantos arredondados e volta a ter cantos retos conforme o raio dos cantos muda."
     },
     "rev:figcraft:perf": {
       "h": "f087c9184a9f",

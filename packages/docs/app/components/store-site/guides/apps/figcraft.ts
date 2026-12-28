@@ -1,9 +1,4 @@
-import {
-  clipSlide,
-  figcraftCards,
-  figcraftRadius,
-  figcraftPrototype,
-} from "../clips";
+import { clipSlide, figcraftCards } from "../clips";
 import { figmaPerformance } from "../figma-performance";
 import type { AppGuide } from "../types";
 
@@ -44,7 +39,6 @@ export const figcraft: AppGuide = {
   hideOriginalGallery: true,
   slides: [
     clipSlide(figcraftCards),
-    clipSlide(figcraftPrototype),
     {
       src: "/store-preview/guides/figcraft/figcraft-developer.webp",
       width: 2880,
@@ -57,7 +51,6 @@ export const figcraft: AppGuide = {
       width: 2880,
       height: 1692,
     },
-    clipSlide(figcraftRadius),
   ],
   headline: "How does FigCraft feel next to Figma?",
   body: "**If you know Figma, you’ll feel at home drawing frames and linking screens.** Select a button and you’ll find its size, position and corner radius in the panel on the right.",

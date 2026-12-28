@@ -652,15 +652,6 @@ export const soundcraftMixer: StudyClip = {
   alt: "The mixer in SoundCraft’s web edition with ten channels. In the Maximizer on the master channel, the threshold is dragged from 0 down to −17 dB, then back to 0.",
 };
 
-export const figcraftRadius: StudyClip = {
-  src: "/store-preview/guides/figcraft/figcraft-radius-clip.mp4?v=0b0b309b7a",
-  poster:
-    "/store-preview/guides/figcraft/figcraft-radius-clip.webp?v=7f0cc8e578",
-  width: 1280,
-  height: 800,
-  alt: "A rectangle in FigCraft changes from sharp corners to rounded corners and back again as the corner radius changes.",
-};
-
 export const lightcraftExposure: StudyClip = {
   src: "/store-preview/guides/lightroom/lightcraft-exposure-clip.mp4?v=0bb62e1bcc",
   poster:
@@ -1224,15 +1215,6 @@ export const notecraftChecklist: StudyClip = {
   width: 1280,
   height: 800,
   alt: "NoteCraft checklist with invented ferry launch tasks.",
-};
-
-export const figcraftPrototype: StudyClip = {
-  src: "/store-preview/guides/figcraft/figcraft-prototype-link-clip.mp4?v=1b5a082683",
-  poster:
-    "/store-preview/guides/figcraft/figcraft-prototype-link-clip.webp?v=c16a35d204",
-  width: 1280,
-  height: 800,
-  alt: "A prototype link connects two blank frames in FigCraft.",
 };
 
 export const figcraftAutoLayout: StudyClip = {

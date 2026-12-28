@@ -93,28 +93,12 @@
       "t": "Una página de viajes en FigCraft con una tarjeta de título y seis tarjetas de viaje. La página se estrecha, las tarjetas se reorganizan en menos columnas y, después, la página vuelve a ensancharse."
     },
     "rev:figcraft:slides[1].alt": {
-      "h": "8da06631b857",
-      "t": "Un enlace de prototipo conecta dos marcos en blanco en FigCraft."
-    },
-    "rev:figcraft:slides[1].clip.alt": {
-      "h": "8da06631b857",
-      "t": "Un enlace de prototipo conecta dos marcos en blanco en FigCraft."
-    },
-    "rev:figcraft:slides[2].alt": {
       "h": "2ee0c68984a5",
       "t": "Pantalla de una app de café en la vista para desarrolladores de FigCraft, con el tamaño, la posición, el radio de las esquinas, el color y el CSS del botón seleccionado en el panel derecho"
     },
-    "rev:figcraft:slides[3].alt": {
+    "rev:figcraft:slides[2].alt": {
       "h": "d2cd4e4e2472",
       "t": "La pantalla del producto, Pot of House Filter, abierta en el reproductor de prototipos de FigCraft"
-    },
-    "rev:figcraft:slides[4].alt": {
-      "h": "7a6a036a9def",
-      "t": "Un rectángulo en FigCraft pasa de tener esquinas rectas a redondeadas y vuelve a tenerlas rectas al cambiar el radio de las esquinas."
-    },
-    "rev:figcraft:slides[4].clip.alt": {
-      "h": "7a6a036a9def",
-      "t": "Un rectángulo en FigCraft pasa de tener esquinas rectas a redondeadas y vuelve a tenerlas rectas al cambiar el radio de las esquinas."
     },
     "rev:figcraft:perf": {
       "h": "f087c9184a9f",

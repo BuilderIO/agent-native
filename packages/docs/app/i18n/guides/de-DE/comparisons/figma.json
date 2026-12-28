@@ -145,26 +145,18 @@
       "t": "FigCraft mit einem flachen Poster namens First light, einer gelben Sonne hinter violetten Hügeln. Der Zeiger zieht die Sonne in den Himmel und dann zurück hinter die Hügel."
     },
     "alt:figma:app:figcraft.slides[2].alt": {
-      "h": "7a6a036a9def",
-      "t": "Ein Rechteck in FigCraft wechselt von scharfen Ecken zu abgerundeten Ecken und zurück, während sich der Eckenradius ändert."
-    },
-    "alt:figma:app:figcraft.slides[2].clip.alt": {
-      "h": "7a6a036a9def",
-      "t": "Ein Rechteck in FigCraft wechselt von scharfen Ecken zu abgerundeten Ecken und zurück, während sich der Eckenradius ändert."
-    },
-    "alt:figma:app:figcraft.slides[3].alt": {
       "h": "1f91248d3356",
       "t": "Abstände im automatischen Layout von FigCraft auf einer erfundenen Fährkarten-Mockup angepasst."
     },
-    "alt:figma:app:figcraft.slides[4].alt": {
+    "alt:figma:app:figcraft.slides[3].alt": {
       "h": "1c5d1d3f30e4",
       "t": "FigCraft mit einem Poster, einem Programmheft und einer Eintrittskarte nebeneinander, alle mit Hokusais Druck des Fuji. Das Poster ist ausgewählt. Links sind Seiten und Ebenen zu sehen, rechts Größe und Farben."
     },
-    "alt:figma:app:figcraft.slides[5].alt": {
+    "alt:figma:app:figcraft.slides[4].alt": {
       "h": "f7759dc703ff",
       "t": "Eine erfundene Mountain-Weather-Karte wird in FigCraft über die Arbeitsfläche gezogen."
     },
-    "alt:figma:app:figcraft.slides[5].clip.alt": {
+    "alt:figma:app:figcraft.slides[4].clip.alt": {
       "h": "f7759dc703ff",
       "t": "Eine erfundene Mountain-Weather-Karte wird in FigCraft über die Arbeitsfläche gezogen."
     },
@@ -792,7 +784,7 @@
       "h": "541823f5d23f",
       "t": "Text unterhalb der Überschrift im IT-Wallet-Design in OpenPencil ausgewählt, wobei OpenPencil warnt, dass fünf Schriftarten nicht verfügbar sind oder ersetzt wurden"
     },
-    "alt:figma:app:figcraft.slides[3].clip.alt": {
+    "alt:figma:app:figcraft.slides[2].clip.alt": {
       "h": "1f91248d3356",
       "t": "Abstände im automatischen Layout von FigCraft auf einer erfundenen Fährkarten-Mockup angepasst."
     },

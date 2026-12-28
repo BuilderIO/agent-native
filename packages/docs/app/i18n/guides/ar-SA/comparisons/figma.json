@@ -145,26 +145,18 @@
       "t": "FigCraft مع ملصق مسطح يسمى First light، شمس صفراء خلف تلال أرجوانية. المؤشر يسحب الشمس إلى السماء ثم يعيدها خلف التلال."
     },
     "alt:figma:app:figcraft.slides[2].alt": {
-      "h": "7a6a036a9def",
-      "t": "مستطيل في FigCraft يتغيّر من زوايا حادة إلى زوايا مدورة ويعود مجددًا كلما تغيّر نصف قطر الزاوية."
-    },
-    "alt:figma:app:figcraft.slides[2].clip.alt": {
-      "h": "7a6a036a9def",
-      "t": "مستطيل في FigCraft يتغيّر من زوايا حادة إلى زوايا مدورة ويعود مجددًا كلما تغيّر نصف قطر الزاوية."
-    },
-    "alt:figma:app:figcraft.slides[3].alt": {
       "h": "1f91248d3356",
       "t": "تعديل تباعد التخطيط التلقائي في FigCraft على نموذج بطاقة عبّارة مبتكر."
     },
-    "alt:figma:app:figcraft.slides[4].alt": {
+    "alt:figma:app:figcraft.slides[3].alt": {
       "h": "1c5d1d3f30e4",
       "t": "يعرض FigCraft ملصقًا وغلاف برنامج وتذكرة جنبًا إلى جنب، وكلها تُظهر طبعة هوكوساي لجبل فوجي. الملصق محدد، وتظهر الصفحات والطبقات على اليسار ومقاسه وألوانه على اليمين."
     },
-    "alt:figma:app:figcraft.slides[5].alt": {
+    "alt:figma:app:figcraft.slides[4].alt": {
       "h": "f7759dc703ff",
       "t": "سحب بطاقة مبتكرة واحدة من Mountain Weather عبر مساحة العمل في FigCraft."
     },
-    "alt:figma:app:figcraft.slides[5].clip.alt": {
+    "alt:figma:app:figcraft.slides[4].clip.alt": {
       "h": "f7759dc703ff",
       "t": "سحب بطاقة مبتكرة واحدة من Mountain Weather عبر مساحة العمل في FigCraft."
     },
@@ -792,7 +784,7 @@
       "h": "541823f5d23f",
       "t": "نص محدد أسفل العنوان في تصميم IT-Wallet في OpenPencil، الذي يحذر من أن خمسة أوجه خط غير متاحة أو مستبدلة"
     },
-    "alt:figma:app:figcraft.slides[3].clip.alt": {
+    "alt:figma:app:figcraft.slides[2].clip.alt": {
       "h": "1f91248d3356",
       "t": "تعديل تباعد التخطيط التلقائي في FigCraft على نموذج بطاقة عبّارة مبتكر."
     },

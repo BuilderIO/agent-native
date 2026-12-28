@@ -93,28 +93,12 @@
       "t": "Une page de voyage dans FigCraft avec une carte de titre et six cartes de voyage. La page se rétrécit, les cartes passent à moins de colonnes, puis la page s’élargit de nouveau."
     },
     "rev:figcraft:slides[1].alt": {
-      "h": "8da06631b857",
-      "t": "Un lien de prototype relie deux cadres vides dans FigCraft."
-    },
-    "rev:figcraft:slides[1].clip.alt": {
-      "h": "8da06631b857",
-      "t": "Un lien de prototype relie deux cadres vides dans FigCraft."
-    },
-    "rev:figcraft:slides[2].alt": {
       "h": "2ee0c68984a5",
       "t": "Écran d’une application de café dans la vue développeur de FigCraft, avec la taille, la position, le rayon des angles, la couleur et le CSS du bouton sélectionné dans le panneau de droite"
     },
-    "rev:figcraft:slides[3].alt": {
+    "rev:figcraft:slides[2].alt": {
       "h": "d2cd4e4e2472",
       "t": "Écran de l’article Pot of House Filter ouvert dans le lecteur de prototypes de FigCraft"
-    },
-    "rev:figcraft:slides[4].alt": {
-      "h": "7a6a036a9def",
-      "t": "Un rectangle dans FigCraft passe d’angles vifs à des angles arrondis, puis revient à des angles vifs lorsque le rayon des angles change."
-    },
-    "rev:figcraft:slides[4].clip.alt": {
-      "h": "7a6a036a9def",
-      "t": "Un rectangle dans FigCraft passe d’angles vifs à des angles arrondis, puis revient à des angles vifs lorsque le rayon des angles change."
     },
     "rev:figcraft:perf": {
       "h": "f087c9184a9f",

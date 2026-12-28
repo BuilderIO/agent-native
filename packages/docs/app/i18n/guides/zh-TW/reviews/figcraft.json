@@ -93,28 +93,12 @@
       "t": "FigCraft 中的旅遊頁面，包含一張標題卡片和六張行程卡片。頁面變窄時，卡片會換行並減少欄數，接著頁面再度變寬。"
     },
     "rev:figcraft:slides[1].alt": {
-      "h": "8da06631b857",
-      "t": "在 FigCraft 中，一條原型連結串接了兩個空白框架。"
-    },
-    "rev:figcraft:slides[1].clip.alt": {
-      "h": "8da06631b857",
-      "t": "在 FigCraft 中，一條原型連結串接了兩個空白框架。"
-    },
-    "rev:figcraft:slides[2].alt": {
       "h": "2ee0c68984a5",
       "t": "FigCraft 開發人員檢視畫面中的咖啡應用程式畫面，右側面板顯示所選按鈕的大小、位置、圓角半徑、顏色和 CSS"
     },
-    "rev:figcraft:slides[3].alt": {
+    "rev:figcraft:slides[2].alt": {
       "h": "d2cd4e4e2472",
       "t": "在 FigCraft 原型播放器中開啟的商品畫面「Pot of House Filter」"
-    },
-    "rev:figcraft:slides[4].alt": {
-      "h": "7a6a036a9def",
-      "t": "FigCraft 中的矩形隨著圓角半徑調整，從直角變成圓角，再變回直角。"
-    },
-    "rev:figcraft:slides[4].clip.alt": {
-      "h": "7a6a036a9def",
-      "t": "FigCraft 中的矩形隨著圓角半徑調整，從直角變成圓角，再變回直角。"
     },
     "rev:figcraft:perf": {
       "h": "f087c9184a9f",

@@ -1,6 +1,5 @@
 import {
   clipSlide,
-  figcraftRadius,
   openpencilBadge,
   openpencilCard,
   figcraftAutoLayout,
@@ -123,7 +122,6 @@ export const figmaAlternatives: AlternativesGuide = {
           height: 800,
           alt: "FigCraft with a flat poster called First light, a yellow sun behind purple hills. The pointer drags the sun up into the sky and then back down behind the hills.",
         }),
-        clipSlide(figcraftRadius),
         clipSlide(figcraftAutoLayout),
         {
           src: img + "mountain-weather-figcraft.webp?v=1dd550fc2a",

@@ -93,28 +93,12 @@
       "t": "FigCraft 中的旅行页面，包含一张标题卡片和六张行程卡片。页面变窄时，卡片会换行并排成更少的列；页面再次变宽时也是如此。"
     },
     "rev:figcraft:slides[1].alt": {
-      "h": "8da06631b857",
-      "t": "FigCraft 中的一条原型链接连接了两个空白画框。"
-    },
-    "rev:figcraft:slides[1].clip.alt": {
-      "h": "8da06631b857",
-      "t": "FigCraft 中的一条原型链接连接了两个空白画框。"
-    },
-    "rev:figcraft:slides[2].alt": {
       "h": "2ee0c68984a5",
       "t": "FigCraft 开发者视图中的咖啡应用界面；右侧面板显示所选按钮的尺寸、位置、圆角半径、颜色和 CSS"
     },
-    "rev:figcraft:slides[3].alt": {
+    "rev:figcraft:slides[2].alt": {
       "h": "d2cd4e4e2472",
       "t": "在 FigCraft 原型播放器中打开的商品界面：Pot of House Filter"
-    },
-    "rev:figcraft:slides[4].alt": {
-      "h": "7a6a036a9def",
-      "t": "FigCraft 中的矩形会随圆角半径变化，在直角和圆角之间切换。"
-    },
-    "rev:figcraft:slides[4].clip.alt": {
-      "h": "7a6a036a9def",
-      "t": "FigCraft 中的矩形会随圆角半径变化，在直角和圆角之间切换。"
     },
     "rev:figcraft:perf": {
       "h": "f087c9184a9f",
