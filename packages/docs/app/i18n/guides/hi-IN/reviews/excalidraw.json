@@ -567,6 +567,10 @@
     "rev:excalidraw:perf": {
       "h": "cf36ad66f438",
       "t": "Excalidraw ने हमारे 1,600 स्टिकी नोट्स वाले बोर्ड को एक चौथाई सेकंड में फिर से खोल दिया। Miro को तीन सेकंड से कुछ ज़्यादा समय लगा। Excalidraw बोर्ड को ब्राउज़र में ही रखता है, जबकि Miro उसे इंटरनेट पर लोड करता है।"
+    },
+    "rev:excalidraw:story:arrows-stay-attached.clip.alt": {
+      "h": "7b1af0df49ff",
+      "t": "Draft, Review और Publish बॉक्स वाला Excalidraw कैनवास जहाँ Review बॉक्स को नीचे खींचने से दोनों बाउंड एरो फैलते हैं और उससे जुड़े रहते हैं, फिर Undo Review और दोनों एरो को उनकी शुरुआती जगह पर वापस लाता है"
     }
   }
 }

@@ -3430,3 +3430,7 @@ guides/mermaid-review/mermaid-database.webp
 guides/memos/memos-find-a-note.mp4
 guides/memos/memos-find-a-note.webp
   Memos 26.11.3 on loopback with fictional seeded notes; searching for notebook highlights the matching words.
+
+guides/excalidraw/excalidraw-arrows-stay-attached.mp4
+guides/excalidraw/excalidraw-arrows-stay-attached.webp
+  Excalidraw web app with invented Draft, Review and Publish boxes; dragging Review stretches both bound arrows, which stay attached.

@@ -567,6 +567,10 @@
     "rev:excalidraw:perf": {
       "h": "cf36ad66f438",
       "t": "أعاد Excalidraw فتح لوحتنا التي تضم 1,600 ملاحظة لاصقة في ربع ثانية. واستغرق Miro أكثر من ثلاث ثوان بقليل. احتفظ Excalidraw باللوحة في المتصفح، بينما حمّلها Miro عبر الإنترنت."
+    },
+    "rev:excalidraw:story:arrows-stay-attached.clip.alt": {
+      "h": "7b1af0df49ff",
+      "t": "لوحة Excalidraw مع صناديق Draft وReview وPublish حيث يؤدي سحب صندوق Review إلى الأسفل إلى تمديد السهمين المرتبطين بحيث يبقيا متصلين به، ثم يعيد Undo صندوق Review والسهمين إلى أماكنهما الأصلية"
     }
   }
 }

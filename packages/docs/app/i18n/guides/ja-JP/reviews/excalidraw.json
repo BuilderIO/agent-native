@@ -567,6 +567,10 @@
     "rev:excalidraw:perf": {
       "h": "cf36ad66f438",
       "t": "Excalidraw は付箋 1,600 枚のボードを 4 分の 1 秒で開き直しました。Miro は 3 秒強かかりました。Excalidraw はボードをブラウザ内に保持していましたが、Miro はインターネット経由で読み込みました。"
+    },
+    "rev:excalidraw:story:arrows-stay-attached.clip.alt": {
+      "h": "7b1af0df49ff",
+      "t": "Draft、Review、Publish ボックスのある Excalidraw キャンバスで、Review ボックスを下にドラッグすると両方の結合矢印が伸びて接続したままとなり、Undo で Review と両矢印が元の位置に戻ります"
     }
   }
 }

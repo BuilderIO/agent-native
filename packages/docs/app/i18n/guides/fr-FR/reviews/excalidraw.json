@@ -567,6 +567,10 @@
     "rev:excalidraw:perf": {
       "h": "cf36ad66f438",
       "t": "Excalidraw a rouvert notre tableau de 1,600 notes autocollantes en un quart de seconde. Miro a mis un peu plus de trois secondes. Excalidraw conservait le tableau dans le navigateur, tandis que Miro l'a chargé via internet."
+    },
+    "rev:excalidraw:story:arrows-stay-attached.clip.alt": {
+      "h": "7b1af0df49ff",
+      "t": "Le canevas Excalidraw avec les encadrés Draft, Review et Publish où glisser l’encadré Review vers le bas étire les deux flèches liées pour qu’elles restent attachées, puis Undo ramène Review et les deux flèches à leur place de départ"
     }
   }
 }

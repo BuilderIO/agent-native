@@ -567,6 +567,10 @@
     "rev:excalidraw:perf": {
       "h": "cf36ad66f438",
       "t": "Excalidraw 只花了四分之一秒就重新開啟我們有 1,600 張便利貼的看板。Miro 花了超過三秒。Excalidraw 將看板存放在瀏覽器中，而 Miro 是透過網路載入。"
+    },
+    "rev:excalidraw:story:arrows-stay-attached.clip.alt": {
+      "h": "7b1af0df49ff",
+      "t": "Excalidraw 畫布上有 Draft、Review 和 Publish 三個方框，把 Review 方框往下拖會拉伸兩條綁定箭頭並讓它們保持連接，然後 Undo 把 Review 和兩條箭頭都恢復到起點"
     }
   }
 }

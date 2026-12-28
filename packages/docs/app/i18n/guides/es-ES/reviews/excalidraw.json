@@ -567,6 +567,10 @@
     "rev:excalidraw:perf": {
       "h": "cf36ad66f438",
       "t": "Excalidraw volvió a abrir nuestro tablero de 1,600 notas adhesivas en un cuarto de segundo. Miro tardó poco más de tres segundos. Excalidraw guardó el tablero en el navegador, mientras que Miro lo cargó a través de Internet."
+    },
+    "rev:excalidraw:story:arrows-stay-attached.clip.alt": {
+      "h": "7b1af0df49ff",
+      "t": "El lienzo de Excalidraw con cuadros Draft, Review y Publish donde arrastrar el cuadro Review hacia abajo estira ambas flechas vinculadas para que sigan unidas a él, y luego Undo devuelve Review y ambas flechas a su sitio"
     }
   }
 }
