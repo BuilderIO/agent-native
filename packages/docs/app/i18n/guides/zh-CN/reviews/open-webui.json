@@ -719,6 +719,10 @@
     "rev:open-webui:story:another-try.clip.alt": {
       "h": "703199df5f40",
       "t": "Open WebUI 0.14.3 首页里有合成的 Garden Guide 模型，问 When should I water the tomatoes? 会得到第一个回复，Regenerate 打开 Suggest a change，Try Again 生成带 Previous 和 Next 箭头的 2/2 第二个回复，切回显示 1/2，然后删除对话回到干净的首页"
+    },
+    "rev:open-webui:story:extra-setup.clip.alt": {
+      "h": "436d70387991",
+      "t": "隔离的 Open WebUI 0.14.3 Admin Settings Web Search 页面中，开启 Enable Web Search 会显示 Web Search Confirmation 开关、关闭的 Web Search Engine 选择器、Search Limits 和 Domain Filter List，再次关闭后隐藏，且不输入 API 密钥、不选择引擎、不运行搜索"
     }
   }
 }

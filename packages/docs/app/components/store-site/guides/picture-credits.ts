@@ -974,6 +974,8 @@ note(
   "/store-preview/guides/pdfcraft-review/pdfcraft-redaction.webp",
   "/store-preview/guides/pdfcraft-review/pdfcraft-forms.mp4",
   "/store-preview/guides/pdfcraft-review/pdfcraft-forms.webp",
+  "/store-preview/guides/open-webui/open-webui-extra-setup.mp4",
+  "/store-preview/guides/open-webui/open-webui-extra-setup.webp",
   "/store-preview/guides/designcraft/designcraft-print-pdf.mp4",
   "/store-preview/guides/designcraft/designcraft-print-pdf.webp",
   "/store-preview/guides/immich/immich-share-an-album.mp4",

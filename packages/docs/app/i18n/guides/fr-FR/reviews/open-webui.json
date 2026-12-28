@@ -719,6 +719,10 @@
     "rev:open-webui:story:another-try.clip.alt": {
       "h": "703199df5f40",
       "t": "L’écran d’accueil Open WebUI 0.14.3 avec le modèle synthétique Garden Guide où demander When should I water the tomatoes? obtient une première réponse, Regenerate ouvre Suggest a change et Try Again produit une deuxième réponse en 2/2 avec des flèches Previous et Next, revenir affiche 1/2, puis supprimer la conversation ramène à l’accueil propre"
+    },
+    "rev:open-webui:story:extra-setup.clip.alt": {
+      "h": "436d70387991",
+      "t": "Page Web Search des Admin Settings d’Open WebUI 0.14.3 dans une instance isolée où l’activation de Enable Web Search affiche le commutateur Web Search Confirmation, le sélecteur fermé Web Search Engine, Search Limits et Domain Filter List, puis sa désactivation les masque à nouveau sans saisir de clés API, sans choisir de moteur et sans lancer de recherche"
     }
   }
 }
