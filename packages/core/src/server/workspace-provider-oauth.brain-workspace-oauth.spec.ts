@@ -404,6 +404,8 @@ describe("workspace OAuth consent", () => {
           allowedApps: [],
           allowedUsers: [email],
           ownerEmail: email,
+          provider,
+          orgId,
           config: {
             personalProviderOAuth: true,
             workspaceConnectionScope: "user",
@@ -425,6 +427,7 @@ describe("workspace OAuth consent", () => {
         `https://example.test${workspaceProviderOAuthPath(provider, "start")}`,
       );
       start.searchParams.set("appId", appId);
+      start.searchParams.set("targetConnectionId", connectionId);
       start.searchParams.set("scope", "user");
       start.searchParams.set("requestedScopes", requested.join(" "));
       const response = await handleWorkspaceProviderOAuthStart(
@@ -457,7 +460,10 @@ describe("workspace OAuth consent", () => {
         fetchMock.mockResolvedValueOnce(Response.json(slackGrant(granted)));
       }
       await handleWorkspaceProviderOAuthCallback(
-        callbackEvent(provider, { requestedScopes: [...requested] }),
+        callbackEvent(provider, {
+          requestedScopes: [...requested],
+          personalTarget: { connectionId, accountId },
+        }),
         provider,
       );
       expect(mocks.upsertWorkspaceConnection).toHaveBeenCalledWith(
@@ -466,6 +472,197 @@ describe("workspace OAuth consent", () => {
       expect(mocks.upsertWorkspaceConnectionGrant).toHaveBeenCalledWith(
         expect.objectContaining({ connectionId, appId, scopes: requested }),
       );
+    },
+  );
+
+  it.each(["zoom", "slack"] as const)(
+    "only requests permissions from the selected %s account",
+    async (provider) => {
+      const requested = provider === "zoom" ? ["user:read:user"] : slackScopes;
+      const extra =
+        provider === "zoom" ? "meeting:write:meeting" : "search:read.public";
+      const account = {
+        provider,
+        orgId,
+        allowedApps: [],
+        allowedUsers: [email],
+        ownerEmail: email,
+        config: {
+          personalProviderOAuth: true,
+          workspaceConnectionScope: "user",
+        },
+      };
+      const start = new URL(
+        `https://example.test${workspaceProviderOAuthPath(provider, "start")}`,
+      );
+      start.searchParams.set("appId", appId);
+      start.searchParams.set("scope", "user");
+      start.searchParams.set("requestedScopes", requested.join(" "));
+      for (const target of [null, "a", "b"]) {
+        mocks.listWorkspaceConnections.mockResolvedValue([
+          {
+            ...account,
+            id: "a",
+            accountId: "first",
+            scopes: [...requested, extra],
+          },
+          { ...account, id: "b", accountId: "second", scopes: requested },
+        ]);
+        if (target) start.searchParams.set("targetConnectionId", target);
+        const response = await handleWorkspaceProviderOAuthStart(
+          mockEvent(new Request(start)),
+          provider,
+        );
+        if (!(response instanceof Response))
+          throw new Error("Missing redirect");
+        const url = new URL(response.headers.get("location") ?? "");
+        const consent =
+          url.searchParams.get(
+            provider === "zoom" ? "optional_scope" : "user_scope",
+          ) ?? "";
+        expect(consent.includes(extra)).toBe(target === "a");
+      }
+    },
+  );
+
+  it.each(["zoom", "slack"] as const)(
+    "retries a plain %s connect only for the matched account before any write",
+    async (provider) => {
+      const isZoom = provider === "zoom";
+      const identity = isZoom
+        ? "zoom-fixture-user"
+        : JSON.stringify(["T_FIXTURE", "U_FIXTURE"]);
+      const accountId = scopedOAuthAccountId(
+        provider,
+        email,
+        JSON.stringify([orgId, identity]),
+      );
+      const requestedScopes = isZoom ? ["user:read:user"] : slackScopes;
+      const extra = isZoom ? "meeting:write:meeting" : "search:read.public";
+      const connectionId = "fixture-connection";
+      const options = { requestedScopes, returnUrl: "/calendar/week" };
+      mocks.listWorkspaceConnections.mockResolvedValue([
+        {
+          id: connectionId,
+          accountId,
+          provider,
+          orgId,
+          allowedApps: [],
+          allowedUsers: [email],
+          ownerEmail: email,
+          config: {
+            personalProviderOAuth: true,
+            workspaceConnectionScope: "user",
+          },
+          scopes: [...requestedScopes, extra],
+        },
+      ]);
+      const consent = () => {
+        if (isZoom)
+          fetchMock
+            .mockResolvedValueOnce(
+              Response.json({ ...fixture, scope: requestedScopes.join(" ") }),
+            )
+            .mockResolvedValueOnce(Response.json({ id: identity }));
+        else
+          fetchMock.mockResolvedValueOnce(
+            Response.json(slackGrant(requestedScopes)),
+          );
+      };
+      consent();
+      const retry = await handleWorkspaceProviderOAuthCallback(
+        callbackEvent(provider, options),
+        provider,
+      );
+      if (!(retry instanceof Response)) throw new Error("Missing reconnect");
+      const url = new URL(retry.headers.get("location") ?? "");
+      expect(url.pathname).toBe(workspaceProviderOAuthPath(provider, "start"));
+      expect(url.searchParams.get("targetConnectionId")).toBe(connectionId);
+      expect(url.searchParams.get("requestedScopes")).toBe(
+        requestedScopes.join(" "),
+      );
+      expect(url.searchParams.get("return")).toBe(options.returnUrl);
+      expect(mocks.saveOAuthTokens).not.toHaveBeenCalled();
+      expect(mocks.upsertWorkspaceConnection).not.toHaveBeenCalled();
+      expect(mocks.upsertWorkspaceConnectionGrant).not.toHaveBeenCalled();
+      consent();
+      await handleWorkspaceProviderOAuthCallback(
+        callbackEvent(provider, {
+          ...options,
+          personalTarget: { connectionId, accountId },
+        }),
+        provider,
+      );
+      expect(mocks.saveOAuthTokens).toHaveBeenCalledOnce();
+      expect(mocks.upsertWorkspaceConnection).toHaveBeenCalledWith(
+        expect.objectContaining({ id: connectionId, scopes: requestedScopes }),
+      );
+      expect(mocks.upsertWorkspaceConnectionGrant).toHaveBeenCalledWith(
+        expect.objectContaining({
+          connectionId,
+          appId,
+          scopes: requestedScopes,
+        }),
+      );
+    },
+  );
+
+  it.each(["different", "gone", "revoked", "owner", "workspace"])(
+    "stops a %s Zoom reconnect before writes",
+    async (reason) => {
+      const accountId = scopedOAuthAccountId(
+        "zoom",
+        email,
+        JSON.stringify([orgId, "zoom-fixture-user"]),
+      );
+      const connectionId = "fixture-connection";
+      mocks.listWorkspaceConnections.mockResolvedValue(
+        reason === "gone"
+          ? []
+          : [
+              {
+                id: connectionId,
+                accountId,
+                provider: "zoom",
+                orgId: reason === "workspace" ? "other" : orgId,
+                allowedApps: reason === "revoked" ? ["other"] : [],
+                allowedUsers: [email],
+                ownerEmail: reason === "owner" ? otherEmail : email,
+                config: {
+                  personalProviderOAuth: true,
+                  workspaceConnectionScope: "user",
+                },
+                scopes: zoomScopes,
+              },
+            ],
+      );
+      fetchMock
+        .mockResolvedValueOnce(
+          Response.json({ ...fixture, scope: zoomScopes.join(" ") }),
+        )
+        .mockResolvedValueOnce(
+          Response.json({
+            id: reason === "different" ? "another" : "zoom-fixture-user",
+          }),
+        );
+      const result = await handleWorkspaceProviderOAuthCallback(
+        callbackEvent("zoom", { personalTarget: { connectionId, accountId } }),
+        "zoom",
+      );
+      const message =
+        result instanceof Response
+          ? await result.text()
+          : JSON.stringify(result);
+      expect(message).toContain(
+        reason === "different"
+          ? "Connect a different account"
+          : reason === "revoked"
+            ? "Grant this app access"
+            : "unavailable for reconnection",
+      );
+      expect(mocks.saveOAuthTokens).not.toHaveBeenCalled();
+      expect(mocks.upsertWorkspaceConnection).not.toHaveBeenCalled();
+      expect(mocks.upsertWorkspaceConnectionGrant).not.toHaveBeenCalled();
     },
   );
 
