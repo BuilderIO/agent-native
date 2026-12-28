@@ -1187,7 +1187,7 @@ export const mods = [
     id: "drawio-loose-connectors",
     app: "drawio",
     width: 1000,
-    height: 670,
+    height: 736,
     openApp: true,
   },
   {
