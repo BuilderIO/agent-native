@@ -322,11 +322,6 @@ function sharedSpeed(slug: string, name: string, reviewId?: string) {
       href: "/apps/reviews/stackedit/#performance",
       note: "StackEdit’s speed grade compares it with Zettlr on a Mac. Typora wasn’t in this test.",
     };
-  if (slug === "cursor" && name === "VS Code (OSS)")
-    return {
-      source: "vs-code",
-      note: "VS Code (OSS) has its speed grade from our December 24 test. It wasn’t in the test with Cursor.",
-    };
   if (
     slug === "premiere-pro" &&
     reviewId &&
