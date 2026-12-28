@@ -834,8 +834,16 @@ it("shows a different view below the opening on Loom and Lightroom", async () =>
   );
 });
 
+// oracle-change: The responsive card demo replaces the coffee gallery.
+it("shows responsive cards in the Figma comparison without the coffee mockups", async () => {
+  const root = await servedPage("figma");
+  expect(root.innerHTML).toContain("figcraft-cards-clip");
+  expect(root.innerHTML).not.toMatch(
+    /figcraft-(developer|prototype-play)|mountain-weather-figcraft/,
+  );
+});
+
 it.each([
-  ["figma", "figcraft", "figcraft-developer.webp"],
   ["figma", "openpencil", "openpencil.webp"],
   ["todoist", "super-productivity", "super-productivity-timer"],
 ])("keeps the selected still ahead of videos on %s", async (slug, id, src) => {

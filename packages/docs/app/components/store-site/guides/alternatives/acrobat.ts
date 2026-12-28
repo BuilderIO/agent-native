@@ -103,15 +103,15 @@ export const acrobatAlternatives: AlternativesGuide = {
       intro:
         "PdfCraft is a free, open-source PDF editor that **runs locally without an account**.",
       slides: [
-        clipSlide(pdfcraftPageJump),
         {
           src: "/store-preview/guides/acrobat/document-pdfcraft.webp",
-          alt: "Two spreads of NASA’s Earth at Night in PdfCraft, with tools on the left and bookmarks on the right.",
+          alt: "NASA’s Earth at Night in PdfCraft, with bookmarks beside the two-page spread.",
         },
         {
           src: "/store-preview/guides/acrobat/organize-pdfcraft.webp",
-          alt: "Page thumbnails of Earth at Night in PdfCraft’s Organize pages view.",
+          alt: "Selecting a page about Mount Etna in PdfCraft’s page organizer.",
         },
+        clipSlide(pdfcraftPageJump),
         {
           src: "/store-preview/guides/acrobat/edit-pdfcraft.webp",
           alt: "PdfCraft in editing mode with boxes around each block of text on a page about Mount Etna.",

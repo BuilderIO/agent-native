@@ -534,9 +534,11 @@ it("shows a review's credits outside Sources and grading, and none when it has n
   const figcraft = render("figcraft");
   expect(figcraft).not.toContain("figcraft-resize-clip");
   expect(figcraft).not.toContain('id="credits"');
+  // oracle-change: The moving cards now lead the page, with a static comparison in the story.
+  expect(figcraft).toContain("figcraft-cards-clip");
   expect(
     figcraft.split('id="trip-card-layout"')[1]?.split("</section>")[0],
-  ).toContain("figcraft-cards-clip");
+  ).toContain("figcraft-cards-widths");
   const bare = reviews.find((entry) => !entry.credits);
   assert.isDefined(bare);
   expect(render(bare.id)).not.toContain('id="credits"');

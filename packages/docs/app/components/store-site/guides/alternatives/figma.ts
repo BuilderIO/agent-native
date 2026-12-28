@@ -2,7 +2,7 @@ import {
   clipSlide,
   openpencilBadge,
   openpencilCard,
-  figcraftMountainWeather,
+  figcraftCards,
 } from "../clips";
 import type { AlternativesGuide } from "../types";
 import { works } from "../works";
@@ -106,29 +106,7 @@ export const figmaAlternatives: AlternativesGuide = {
     figcraft: {
       intro:
         "FigCraft lets you design offline and **link screens into a clickable prototype** without an account.",
-      slides: [
-        {
-          lead: true,
-          src: "/store-preview/guides/figcraft/figcraft-developer.webp",
-          width: 2880,
-          height: 1800,
-          alt: "A coffee app screen in FigCraft’s developer view, with the selected button’s size, position, corner radius, color and CSS in the right panel",
-        },
-        clipSlide({
-          src: img + "figcraft-sun-clip.mp4?v=ff2540fac7",
-          poster: img + "figcraft-sun-clip.webp?v=1c34cedf1e",
-          width: 1280,
-          height: 800,
-          alt: "FigCraft with a flat poster called First light, a yellow sun behind purple hills. The pointer drags the sun up into the sky and then back down behind the hills.",
-        }),
-        {
-          src: img + "mountain-weather-figcraft.webp?v=1dd550fc2a",
-          width: 2880,
-          height: 1800,
-          alt: "FigCraft with a poster, a programme cover and a ticket side by side, all showing Hokusai’s print of Mount Fuji. The poster is selected, with pages and layers on the left and its size and colors on the right.",
-        },
-        clipSlide(figcraftMountainWeather),
-      ],
+      slides: [clipSlide(figcraftCards)],
       review: {
         intro:
           "**A solo project can stay on your computer.** For shared components, FigCraft needs a server that the version Get installs can’t reach.",
@@ -136,7 +114,7 @@ export const figmaAlternatives: AlternativesGuide = {
           "**Developers can inspect a button’s size, color and CSS in FigCraft.** You can also link screens into a clickable prototype.",
           "To let an AI assistant **inspect layers locally**, use the MCP server in FigCraft’s separate command-line app.",
           "**Try a new layout without losing the old one.** You can name and keep earlier versions in the same file.",
-          "**Change a button’s color in one place.** All four linked copies picked up the new color.",
+          "**Change the main button’s color and the linked copies update together.**",
         ],
         bad: [
           "**A client sees a simpler prototype.** FigCraft 0.21.0’s web export lets you scroll a tall screen, but leaves out overlays and scrolling within part of a screen.",

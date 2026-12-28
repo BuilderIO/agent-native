@@ -42,12 +42,7 @@ export const compositor: AppGuide = {
   slides: [
     {
       src: "/store-preview/samples/riviera-compositor.webp",
-      alt: "Riviera travel poster imported with five separate layers in Compositor",
-      caption: "All five layers remain separate.",
-    },
-    {
-      src: "/store-preview/samples/riviera-compositor-sun.webp",
-      alt: "Compositor with the sun moved to the left behind the Riviera coastline",
+      alt: "The Riviera poster opens in Compositor with five separate layers.",
     },
   ],
   originalLead: "/store-preview/samples/riviera-photoshop.webp",

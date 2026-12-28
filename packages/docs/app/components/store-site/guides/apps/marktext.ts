@@ -38,7 +38,7 @@ export const marktext: AppGuide = {
     src: "/store-preview/guides/marktext/nord-marktext.webp",
     width: 1920,
     height: 1200,
-    alt: "MarkText in a dark theme with three files open in tabs and the Passage report page beside its table of contents",
+    alt: "MarkText using the Nord theme with three files open in tabs and the Passage report page beside its table of contents",
   },
   slides: [
     {

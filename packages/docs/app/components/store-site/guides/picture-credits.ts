@@ -606,7 +606,7 @@ credit(
 );
 credit(
   libraryOfCongress("https://www.loc.gov/item/2011630340/"),
-  "/store-preview/guides/photocraft/photocraft-blend-clip.mp4",
+  "/store-preview/guides/photocraft/photocraft-blend-clip.webp",
 );
 credit(
   libraryOfCongress("https://www.loc.gov/item/2015630916/"),

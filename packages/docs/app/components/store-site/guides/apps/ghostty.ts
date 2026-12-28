@@ -1,4 +1,3 @@
-import { clipSlide, ghosttySearchClip } from "../clips";
 import { terminalPerformance } from "../terminal-performance";
 import type { AppGuide } from "../types";
 
@@ -31,16 +30,15 @@ export const ghostty: AppGuide = {
   reason:
     "Open it and you are at a prompt: no account, no payment, with tabs and panes whenever you need them.",
   window: {
-    src: "/store-preview/guides/warp/ghostty-output.webp",
-    width: 2236,
-    height: 1584,
-    alt: "The output of a Git log in Ghostty, with green and red marks beside each changed file and the prompt at the bottom",
+    src: "/store-preview/guides/warp/ghostty-splits.webp",
+    alt: "Ghostty shows the Git log beside changed files and git status.",
+    width: 2600,
+    height: 1600,
   },
   slides: [
-    clipSlide(ghosttySearchClip),
     {
       src: "/store-preview/guides/warp/ghostty-palette.webp",
-      alt: "Ghostty’s command palette open over a Git log, with split typed and matching actions listed",
+      alt: "Searching for split in Ghostty’s command palette.",
       width: 2600,
       height: 1600,
     },
@@ -93,18 +91,6 @@ export const ghostty: AppGuide = {
           ],
         },
         {
-          images: [
-            {
-              label: "Ghostty",
-              src: "/store-preview/guides/warp/ghostty-splits.webp",
-              alt: "One Ghostty window with a Git log on the left, a list of changed files at the top right and git status below it",
-              width: 2600,
-              height: 1600,
-            },
-          ],
-        },
-
-        {
           text: [
             "**Getting them back after you quit takes a setting on a Mac, and isn’t possible on Linux.** On a Mac, set window-save-state to always and Ghostty restores your tabs and panes. Warp reopens tabs, panes and recent output by default.",
           ],
@@ -137,17 +123,6 @@ export const ghostty: AppGuide = {
         {
           text: [
             "**Search covers the whole pane.** Press Command-F on a Mac or Ctrl-Shift-F on Linux to find an error in the scrollback.",
-          ],
-        },
-        {
-          images: [
-            {
-              label: "Ghostty",
-              ...clipSlide(ghosttySearchClip),
-              alt: "Ghostty jumps between matching lines in the terminal and highlights the current match in orange",
-              width: ghosttySearchClip.width,
-              height: ghosttySearchClip.height,
-            },
           ],
         },
         {

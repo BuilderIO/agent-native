@@ -1,9 +1,4 @@
-import {
-  clipSlide,
-  photocraftBrightness,
-  photocraftBrushStrokes,
-  photocraftRemovingObjects,
-} from "../clips";
+import { photocraftBrushStrokes, photocraftRemovingObjects } from "../clips";
 import { photocraftCompositorPerformance } from "../photocraft-compositor-performance";
 import { posterWindows } from "../photocraft-poster";
 import { photoshopReports } from "../review-quotes";
@@ -44,7 +39,14 @@ export const photocraft: AppGuide = {
     height: 1250,
     alt: "The Bug Nebula in PhotoCraft with the red adjustment hidden",
   },
-  slides: [clipSlide(photocraftBrightness)],
+  slides: [
+    {
+      src: "/store-preview/guides/photocraft/photocraft-blend-clip.webp?v=74cbb22b28",
+      width: 1280,
+      height: 800,
+      alt: "A mountain photo open in PhotoCraft’s Layers panel.",
+    },
+  ],
   pairs: {
     windows: posterWindows,
     slides: [
@@ -143,9 +145,7 @@ export const photocraft: AppGuide = {
       "Photoshop picture: The title is an image in this file, so changing the wording means replacing the lettering.",
     ],
   ],
-  credits: [
-    { text: "The hue and brightness clips show the version available here." },
-  ],
+  credits: [{ text: "The hue clip shows the version available here." }],
   activity: "**It doesn’t tell you how many new features shipped.**",
   original: "photoshop",
   reports: [photoshopReports],

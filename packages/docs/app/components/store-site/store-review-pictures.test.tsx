@@ -130,22 +130,18 @@ it.each(reviews)(
   },
 );
 
-it("pairs FigCraft with Figma and keeps the developer and prototype stills", () => {
+it("opens FigCraft with responsive cards and keeps the Figma tab", () => {
   const review = reviewFor("figcraft");
   assert(review);
   const page = show(review);
   const header = find(page, "header");
   expect(header.querySelectorAll("button[aria-pressed]")).toHaveLength(2);
   expect(header.querySelector('[aria-hidden="false"] img')).toBeTruthy();
-  const previews = find(page, "#interface").querySelectorAll(
-    "button[aria-pressed]",
+  // oracle-change: The responsive layout replaces the coffee mockups.
+  expect(header.innerHTML).toContain("figcraft-cards-clip");
+  expect(page.innerHTML).not.toMatch(
+    /figcraft-(developer|prototype-play|radius|prototype-link|component-before|component-after|button-css|order-button)/,
   );
-  // oracle-change: Keep the two stills after retiring the blank linking and radius demos.
-  expect(previews.length).toBe(2);
-  const gallery = find(page, "#interface").innerHTML;
-  expect(gallery).toContain("figcraft-developer.webp");
-  expect(gallery).toContain("figcraft-prototype-play-close.webp");
-  expect(gallery).not.toMatch(/figcraft-(radius|prototype-link)-clip/);
 });
 
 it("keeps both header tabs for PhotoCraft’s matched poster pictures", () => {
@@ -162,7 +158,7 @@ it("keeps both header tabs for PhotoCraft’s matched poster pictures", () => {
 it("puts a workflow’s text before its pictures, in two columns", () => {
   const review = reviewFor("figcraft");
   assert(review);
-  const story = find(show(review), "#developer-handoff > div");
+  const story = find(show(review), "#back-in-figma > div");
   expect(story.className).toContain("lg:grid-cols-");
   const text = [...story.children].at(0);
   const pictures = [...story.children].at(1);
