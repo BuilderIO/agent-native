@@ -353,8 +353,8 @@
       "t": "क्या Compositor RAW फ़ोटो एडिट कर सकता है?"
     },
     "alt:photoshop:app:compositor.rev.qa[2].a": {
-      "h": "9eb79e97a273",
-      "t": "**हमने यह सत्यापित नहीं किया है कि Compositor RAW फ़ाइलें खोलता है।** Camera Raw फ़िल्टर ने उस छवि का एक्सपोज़र बदल दिया जो हमारे पास पहले से खुली थी।"
+      "h": "62632a019381",
+      "t": "**हाँ।** Mac पर, Compositor के साथ RAW फ़ाइल खोलें, Develop में एक्सपोज़र समायोजित करें और संपादन जारी रखने के लिए इसे आयात करें। यह Sony A7 III .ARW फ़ाइल के साथ काम कर गया।"
     },
     "alt:photoshop:app:compositor.rev.qa[2].sources[0]": {
       "h": "699856419c03",

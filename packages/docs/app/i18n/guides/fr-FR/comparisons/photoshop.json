@@ -353,8 +353,8 @@
       "t": "Compositor peut-il retoucher les photos RAW ?"
     },
     "alt:photoshop:app:compositor.rev.qa[2].a": {
-      "h": "9eb79e97a273",
-      "t": "**Nous n'avons pas vérifié que Compositor ouvre les fichiers RAW.** Le filtre Camera Raw a modifié l'exposition d'une image que nous avions déjà ouverte."
+      "h": "62632a019381",
+      "t": "**Oui.** Sur Mac, ouvrez le fichier RAW avec Compositor, ajustez l’exposition dans Develop et importez-le pour continuer à le modifier. Cela a fonctionné avec un fichier .ARW d’un Sony A7 III."
     },
     "alt:photoshop:app:compositor.rev.qa[2].sources[0]": {
       "h": "699856419c03",

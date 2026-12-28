@@ -353,8 +353,8 @@
       "t": "Compositor에서 RAW 사진을 편집할 수 있나요?"
     },
     "alt:photoshop:app:compositor.rev.qa[2].a": {
-      "h": "9eb79e97a273",
-      "t": "**저희는 Compositor가 RAW 파일을 여는지 확인하지 않았습니다.** Camera Raw 필터는 이미 열려 있던 이미지의 노출을 변경했습니다."
+      "h": "62632a019381",
+      "t": "**예.** Mac에서 Compositor로 RAW 파일을 열고 Develop에서 노출을 조정한 뒤 가져오면 계속 편집할 수 있습니다. Sony A7 III .ARW 파일에서 작동했습니다."
     },
     "alt:photoshop:app:compositor.rev.qa[2].sources[0]": {
       "h": "699856419c03",
