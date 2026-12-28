@@ -1,0 +1,178 @@
+diff --git a/crates/engine/src/masks.rs b/crates/engine/src/masks.rs
+index 57d66d2..4541c6f 100644
+--- a/crates/engine/src/masks.rs
++++ b/crates/engine/src/masks.rs
+@@ -610,2 +610,6 @@ pub struct PendingTrack {
+     epoch: u64,
++    #[cfg(target_arch = "wasm32")]
++    resume: Box<dyn FnMut() + Send + Sync>,
++    #[cfg(target_arch = "wasm32")]
++    revision: u64,
+ }
+@@ -664,43 +668,57 @@ fn track(s: &mut Session, p: &Value) -> Result<Value> {
+     let (prog, res, out) = (job.progress.clone(), job.result.clone(), keys.clone());
+-    let start_path = mask.path_at(mt0);
++    let mut path = mask.path_at(mt0);
++    let t0 = web_time::Instant::now();
++    let mut previous: Option<(filmcraft_render::track::Prepared, f64)> = None;
++    let mut done = 0u64;
+     let run = move || {
+         use std::sync::atomic::Ordering;
+-        let t0 = web_time::Instant::now();
+-        let gray = |t: Tick| -> Option<(filmcraft_render::track::Prepared, f64)> {
+-            let f = src.video_frame(filmcraft_media::FrameRequest { time: t, scale }).ok()?;
+-            let g = filmcraft_render::track::Gray::from_rgba8(f.width as usize, f.height as usize, &f.to_rgba8());
+-            Some((filmcraft_render::track::Prepared::new(g), f.width as f64 / size.0.max(1) as f64))
+-        };
+-        let mut path = start_path;
++        if prog.finished.load(Ordering::Relaxed) {
++            return;
++        }
+         let mut err: Option<String> = None;
+-        let mut done = 0u64;
+-        match gray(mt0) {
+-            None => err = Some("can't decode the clip".into()),
+-            Some((mut prev, mut k_prev)) => {
+-                lock(&out).push((mt0, path.clone()));
+-                for step in 1..=steps {
+-                    if prog.cancel.load(Ordering::Relaxed) {
+-                        err = Some("stopped".into());
+-                        break;
+-                    }
+-                    let t = if backward { mt0 - Tick(fd.0 * step as i64) } else { mt0 + Tick(fd.0 * step as i64) };
+-                    let Some((next, k)) = gray(t) else {
+-                        err = Some(format!("can't decode frame {step}"));
+-                        break;
+-                    };
+-                    let region: Vec<Vec2> = path.flatten(0.5).into_iter().map(|q| q * k_prev).collect();
+-                    let Some(st) = filmcraft_render::track::track_step(&prev, &next, &region, method) else {
+-                        err = Some(format!("lost track after {} frame(s): not enough detail inside the mask", step - 1));
+-                        break;
+-                    };
+-                    // frame pixels → clip pixels
+-                    let m = Affine::scale(1.0 / k, 1.0 / k).then_apply(&st.transform).then_apply(&Affine::scale(k_prev, k_prev));
+-                    path = path.transformed(&m);
+-                    lock(&out).push((t, path.clone()));
+-                    done += 1;
+-                    prog.done.store(done, Ordering::Relaxed);
+-                    *lock(&prog.status) = format!("Frame {step} of {steps} · {} features", st.inliers);
+-                    prev = next;
+-                    k_prev = k;
+-                }
++        loop {
++            if prog.cancel.load(Ordering::Relaxed) {
++                err = Some("stopped".into());
++                break;
++            }
++            let step = done + u64::from(previous.is_some());
++            let offset = Tick(fd.0 * step as i64);
++            let t = if backward { mt0 - offset } else { mt0 + offset };
++            // Only this request's pending flag belongs to the tracker. Restore
++            // the renderer's flag so it can retry its own outstanding request.
++            let prior = filmcraft_media::pending::take();
++            let frame = src.video_frame(filmcraft_media::FrameRequest { time: t, scale });
++            let pending = filmcraft_media::pending::take();
++            if prior {
++                filmcraft_media::pending::mark();
++            }
++            if cfg!(target_arch = "wasm32") && pending {
++                return;
++            }
++            let Ok(f) = frame else {
++                err = Some(if step == 0 { "can't decode the clip".into() } else { format!("can't decode frame {step}") });
++                break;
++            };
++            let k = f.width as f64 / size.0.max(1) as f64;
++            let g = filmcraft_render::track::Gray::from_rgba8(f.width as usize, f.height as usize, &f.to_rgba8());
++            let next = filmcraft_render::track::Prepared::new(g);
++            if let Some((prev, k_prev)) = previous.take() {
++                let region: Vec<Vec2> = path.flatten(0.5).into_iter().map(|q| q * k_prev).collect();
++                let Some(st) = filmcraft_render::track::track_step(&prev, &next, &region, method) else {
++                    err = Some(format!("lost track after {done} frame(s): not enough detail inside the mask"));
++                    break;
++                };
++                let m = Affine::scale(1.0 / k, 1.0 / k).then_apply(&st.transform).then_apply(&Affine::scale(k_prev, k_prev));
++                path = path.transformed(&m);
++                done += 1;
++                prog.done.store(done, Ordering::Relaxed);
++                *lock(&prog.status) = format!("Frame {step} of {steps} · {} features", st.inliers);
++            }
++            lock(&out).push((t, path.clone()));
++            if done == steps as u64 {
++                break;
++            }
++            previous = Some((next, k));
++            if cfg!(target_arch = "wasm32") {
++                return;
+             }
+@@ -727,11 +745,25 @@ fn track(s: &mut Session, p: &Value) -> Result<Value> {
+     };
+-    let run = crate::export_tools::guard_job(job.progress.clone(), job.result.clone(), run);
++    #[cfg(not(target_arch = "wasm32"))]
++    let worker = crate::export_tools::guard_job(job.progress.clone(), job.result.clone(), run);
+     s.jobs.push(job);
+-    s.mask_jobs.push(PendingTrack { job: id, target: MaskSel { clip, effect: ei, mask: mi }, seq: seq_id, keys, applied: 0, epoch: s.document_epoch });
+-    let wait = crate::commands::bool_p(p, "wait").unwrap_or(false);
+-    if wait || cfg!(target_arch = "wasm32") {
+-        run();
++    s.mask_jobs.push(PendingTrack {
++        job: id,
++        target: MaskSel { clip, effect: ei, mask: mi },
++        seq: seq_id,
++        keys,
++        applied: 0,
++        epoch: s.document_epoch,
++        #[cfg(target_arch = "wasm32")]
++        resume: Box::new(run),
++        #[cfg(target_arch = "wasm32")]
++        revision: s.revision,
++    });
++    #[cfg(target_arch = "wasm32")]
++    poll(s);
++    #[cfg(not(target_arch = "wasm32"))]
++    if crate::commands::bool_p(p, "wait").unwrap_or(false) {
++        worker();
+         poll(s);
+     } else {
+-        std::thread::Builder::new().name("filmcraft-mask-track".into()).spawn(run).map_err(|e| EngineError::Other(e.to_string()))?;
++        std::thread::Builder::new().name("filmcraft-mask-track".into()).spawn(worker).map_err(|e| EngineError::Other(e.to_string()))?;
+     }
+@@ -749,5 +781,7 @@ pub fn discard_jobs(s: &mut Session) {
+     use std::sync::atomic::Ordering;
+-    for pj in std::mem::take(&mut s.mask_jobs) {
++    for pj in &mut std::mem::take(&mut s.mask_jobs) {
+         if let Some(j) = s.jobs.iter().find(|j| j.id == pj.job) {
+             j.progress.cancel.store(true, Ordering::Relaxed);
++            #[cfg(target_arch = "wasm32")]
++            (pj.resume)();
+         }
+@@ -768,2 +802,4 @@ pub fn poll(s: &mut Session) {
+                 j.progress.cancel.store(true, Ordering::Relaxed);
++                #[cfg(target_arch = "wasm32")]
++                (s.mask_jobs[i].resume)();
+             }
+@@ -772,2 +808,24 @@ pub fn poll(s: &mut Session) {
+         }
++        // On the web, let the decoder and event loop run between frames.
++        // Commit once, and never write through stale clip/effect indices.
++        #[cfg(target_arch = "wasm32")]
++        {
++            let pj = &mut s.mask_jobs[i];
++            let Some(job) = s.jobs.iter().find(|j| j.id == pj.job) else {
++                s.mask_jobs.remove(i);
++                continue;
++            };
++            if pj.revision != s.revision {
++                job.progress.cancel.store(true, Ordering::Relaxed);
++                (pj.resume)();
++                s.mask_jobs.remove(i);
++                s.error_toast("masks.track", "the project changed; mask tracking stopped");
++                continue;
++            }
++            (pj.resume)();
++            if !job.progress.finished.load(Ordering::Relaxed) {
++                i += 1;
++                continue;
++            }
++        }
+         let finished = s.jobs.iter().find(|j| j.id == s.mask_jobs[i].job).is_none_or(|j| j.progress.finished.load(Ordering::Relaxed));
