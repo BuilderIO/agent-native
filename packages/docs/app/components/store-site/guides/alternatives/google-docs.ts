@@ -426,7 +426,7 @@ export const googleDocsAlternatives: AlternativesGuide = {
         ],
         bad: [
           "**Automated PDF exports can lose the first-page layout.** Several United Nations documents lost their letterhead or custom first page.",
-          "**A reviewer could miss a scripted edit** because it can look like ordinary text even with tracking on. We haven’t checked changes typed directly into the document.",
+          "**GenOffice Docs tracked our keyboard edits but missed a scripted edit.** With tracking on, the command-line tool saved its change as ordinary text.",
           "**You can’t write in it together.** One person edits at a time. It keeps a copy before each change the assistant makes, but not of your own edits.",
         ],
         quotes: [
@@ -497,8 +497,8 @@ export const googleDocsAlternatives: AlternativesGuide = {
           app: "GenOffice Docs",
           cells: [
             { status: "verified", text: "Opens .docx" },
-            { status: "partial", text: "Can miss new edits" },
-            "**Tracking can miss scripted edits.** One appeared as ordinary text, and we haven’t checked changes typed directly into the document.",
+            { status: "partial", text: "Tracked keyboard edits" },
+            "**Our insertion and deletion still showed as pending changes after reopening.** A scripted edit appeared as ordinary text.",
           ],
         },
       ],
