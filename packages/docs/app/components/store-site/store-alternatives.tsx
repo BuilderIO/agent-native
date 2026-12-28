@@ -38,7 +38,6 @@ import {
 import { appClip, openingWindow } from "./store-app-clips";
 import { AppReview } from "./store-app-review";
 import type { RankingRows } from "./store-benchmark-ranking";
-import { editorChoice } from "./store-choices";
 import {
   FeedbackBar,
   hasFeedbackQuotes,
@@ -1431,6 +1430,7 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
   const extras = hasPrimary ? additional : additional.slice(1);
   if (apps.length > 0 && !primary)
     throw new Error("Missing comparison items for " + guide.slug);
+  const readingNotes = page.choice ?? page.readingNotes;
   const verdict =
     page.stage2?.verdict ??
     page.reading?.takeaway ??
@@ -2010,26 +2010,8 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
           </Link>
         </>
       )}
-      {(page.choice ||
-        (page.locale !== "en-US" &&
-          guide.slug === "photoshop" &&
-          editorChoice("photoshop"))) && (
-        <ReadingNotes
-          locale={page.locale}
-          choice={
-            page.choice ?? {
-              voices: editorChoice("photoshop")!.voices.map((v) => ({
-                ...v,
-                label: t("psdFidelity.voiceLabel"),
-                body: t("psdFidelity.voiceBody"),
-              })),
-              sources: editorChoice("photoshop")!.sources.map((s, i) => ({
-                ...s,
-                label: t("psdFidelity.source" + i),
-              })),
-            }
-          }
-        />
+      {readingNotes && (
+        <ReadingNotes locale={page.locale} choice={readingNotes} />
       )}
       {related.length > 0 && (
         <RelatedGuides
