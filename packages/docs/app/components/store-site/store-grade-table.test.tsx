@@ -1473,9 +1473,14 @@ it("dates Arc’s release history without a letter, an Overall grade or a rank",
     "reports",
   );
   const view = render(<GradeTable products={[arc]} />);
-  // oracle-change: a shut-down app keeps its release months, without a letter.
-  const cell = view.getByText("12/2025–11/2026").closest("td");
+  // oracle-change: The date range belongs in the details, outside the grade cell.
+  const heading = view.getByRole("columnheader", { name: "Development" });
+  const column = heading.closest("th")?.cellIndex;
+  assert.isDefined(column);
+  const row = view.container.querySelector("tbody tr");
+  const cell = row?.children.item(column);
   expect(cell?.textContent).toContain("No longer available");
+  expect(cell?.textContent).not.toContain("12/2025–11/2026");
   expect(gradesMarkdown(arc, [true, true, true, true, true, true])).toContain(
     "- Development · No longer available. Arc had a release every month from December 2025 to November 2026. It shut down on December 22, 2026.",
   );
@@ -2001,6 +2006,9 @@ it("counts AutoCAD’s and CADCraft’s speed in their Overall, with no note abo
 it("pins every generated separate-tests note across comparisons and reviews and counts 3+ tests", () => {
   // oracle-change: A test with the page’s own product now grades the apps in it, and each note says so.
   const expectedBySlug: Record<string, string> = {
+    // oracle-change: The additional long-note trial includes Obsidian.
+    "apple-notes":
+      "Speed grades here come from two separate tests, so they can’t all be compared with each other. Obsidian was timed separately from Apple Notes, AFFiNE and Memos.",
     // oracle-change: All four editors now share one trial.
     // oracle-change: Helio and openDAW were retimed on a Mac on December 27.
     // oracle-change: Ableton Live’s page now grades all three apps from one session.
