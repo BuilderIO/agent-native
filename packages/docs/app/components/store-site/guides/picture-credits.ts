@@ -812,6 +812,8 @@ note(
   "/store-preview/guides/drawdb-review/drawdb-sql.webp",
   "/store-preview/guides/opendaw/opendaw-edit-a-melody.mp4",
   "/store-preview/guides/opendaw/opendaw-edit-a-melody.webp",
+  "/store-preview/guides/solidcraft-review/solidcraft-revise-a-part.mp4",
+  "/store-preview/guides/solidcraft-review/solidcraft-revise-a-part.webp",
   "/store-preview/mods/squoosh-presets.mp4",
   "/store-preview/mods/squoosh-presets-result.webp",
   "/store-preview/guides/excalidraw/excalidraw-mermaid-clip.mp4",

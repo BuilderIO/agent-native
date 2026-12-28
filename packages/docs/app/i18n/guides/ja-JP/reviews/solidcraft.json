@@ -603,6 +603,10 @@
     "rev:solidcraft:story:3d-printing.b[5].img[0].alt": {
       "h": "58dc12b9a786",
       "t": "SolidCraft の穴あきプレートです。Check bed fit により、パーツが6つの位置すべてでプリンターベッドに収まることが示されています。クリアランスが 25 mm に変更され、ダイアログが閉じます。"
+    },
+    "rev:solidcraft:story:revise-a-part.clip.alt": {
+      "h": "f0f907738db2",
+      "t": "SolidCraft Web アプリが Sample Plate の Holes スケッチを編集し、ボルト穴 1 つの直径を 10.10 mm から 16.00 mm に変更して 3D プレートを再構築し、元のサイズに戻すために変更を取り消します"
     }
   }
 }
