@@ -725,8 +725,8 @@
       "t": "计时方法和每次运行的结果"
     },
     "orig:google-photos:perf.summary": {
-      "h": "1ea5a00cc6c4",
-      "t": "Google Photos 上传 24 张照片的速度比另一款快了约一秒半。Immich 下载相册的速度快得多，用时不到对方的五分之一。两款应用创建相册都约需三秒。"
+      "h": "96bf9481dadf",
+      "t": "Google Photos 上传这些照片快了大约一秒半。Immich 下载相册快得多，不到五分之一的时间就完成了。两款应用创建相册都大约需要三秒。"
     },
     "orig:google-photos:perf.scope": {
       "h": "b8109cb57dbc",
@@ -761,8 +761,8 @@
       "t": "每项任务进行三轮配对测试 · Mac · 2026年12月27日"
     },
     "cmp:google-photos:trial.summary": {
-      "h": "1ea5a00cc6c4",
-      "t": "Google Photos 上传 24 张照片的速度比另一款快了约一秒半。Immich 下载相册的速度快得多，用时不到对方的五分之一。两款应用创建相册都约需三秒。"
+      "h": "96bf9481dadf",
+      "t": "Google Photos 上传这些照片快了大约一秒半。Immich 下载相册快得多，不到五分之一的时间就完成了。两款应用创建相册都大约需要三秒。"
     },
     "cmp:google-photos:trial.method": {
       "h": "bea4385ebfcf",
@@ -789,8 +789,8 @@
       "t": "每项任务三轮的中位数 · Mac · 2026年12月27日"
     },
     "cmp:google-photos:add[0].summary": {
-      "h": "38337cce6767",
-      "t": "**在 Mac 上，Ente Photos 添加 300 张照片稍早完成。**下载相册和在新浏览器中登录，Immich 快得多。"
+      "h": "90f094f8f5fc",
+      "t": "在我们自己的服务器上，**Ente Photos 添加照片略快一些，但 Immich 下载相册要快得多。** Immich 在新浏览器中登录也更快。"
     }
   }
 }

@@ -773,8 +773,8 @@
       "t": "作業ごとに3または5ラウンド · Mac · 2026年12月27日・28日"
     },
     "cmp:powerpoint:add[2].summary": {
-      "h": "490015143c5a",
-      "t": "**PowerPoint は 465 枚のスライドを数秒で PDF に保存しますが、DeckCraft のウェブ版では 4 分近くかかります。** DeckCraft は、PowerPoint の約 5 分の 1 の時間で全スライドを複製します。プレゼンテーションを開くのは PowerPoint のほうが約 1 秒早くなります。"
+      "h": "4e1d772077af",
+      "t": "**PowerPointは長いプレゼンテーションを数秒でPDFとして保存しますが、DeckCraftのWeb版はほぼ4分かかります。** DeckCraftはすべてのスライドをPowerPointの約5分の1の時間で複製します。プレゼンテーションを開く速度はPowerPointのほうが約1秒速くなります。"
     },
     "cmp:powerpoint:trial.summary": {
       "h": "e1a4f2ab86b2",
@@ -789,8 +789,8 @@
       "t": "開く処理は 3 ラウンド、各書き出しは 5 ラウンド · Mac · 2026年12月27日"
     },
     "cmp:powerpoint:add[0].summary": {
-      "h": "31545ffb0a28",
-      "t": "スライド 465 枚のデッキの PDF では、Google Slides は 20 秒未満で完了し、DeckCraft は 3 分以上かかりました。PowerPoint ファイルの保存では結果が逆転しました。DeckCraft はほぼ即座に完了し、Google Slides は約 6 秒かかりました。"
+      "h": "f983c451735e",
+      "t": "**Google Slidesは長いプレゼンテーションを数秒でPDFとして保存しました。DeckCraftは3分以上かかりました。** PowerPointファイルでは結果が逆転しました。DeckCraftはほぼ一瞬で保存し、Google Slidesは約6秒かかりました。"
     },
     "cmp:powerpoint:add[0].method": {
       "h": "f4e7b6fa4283",

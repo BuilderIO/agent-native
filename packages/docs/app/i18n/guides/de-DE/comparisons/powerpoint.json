@@ -773,8 +773,8 @@
       "t": "Drei oder fünf Durchgänge pro Aufgabe · Mac · 27. und 28. Dezember 2026"
     },
     "cmp:powerpoint:add[2].summary": {
-      "h": "490015143c5a",
-      "t": "**PowerPoint speichert eine Präsentation mit 465 Folien in wenigen Sekunden als PDF, während die Web-Edition von DeckCraft fast vier Minuten braucht.** DeckCraft dupliziert alle Folien in etwa einem Fünftel der Zeit, die PowerPoint benötigt. PowerPoint öffnet die Präsentation etwa eine Sekunde früher."
+      "h": "4e1d772077af",
+      "t": "**PowerPoint speichert eine lange Präsentation in wenigen Sekunden als PDF, während die Web-Edition von DeckCraft fast vier Minuten braucht.** DeckCraft dupliziert jede Folie in etwa einem Fünftel der Zeit, die PowerPoint benötigt. PowerPoint öffnet die Präsentation etwa eine Sekunde schneller."
     },
     "cmp:powerpoint:trial.summary": {
       "h": "e1a4f2ab86b2",
@@ -789,8 +789,8 @@
       "t": "Drei Runden zum Öffnen und fünf für jeden Export · Mac · 27. Dezember 2026"
     },
     "cmp:powerpoint:add[0].summary": {
-      "h": "31545ffb0a28",
-      "t": "Für ein PDF der Präsentation mit 465 Folien wurde Google Slides in unter 20 Sekunden fertig und DeckCraft brauchte über drei Minuten. Das Speichern einer PowerPoint-Datei kehrte das Ergebnis um. DeckCraft wurde fast sofort fertig und Google Slides brauchte etwa sechs Sekunden."
+      "h": "f983c451735e",
+      "t": "**Google Slides speicherte eine lange Präsentation in wenigen Sekunden als PDF. DeckCraft brauchte über drei Minuten.** Bei einer PowerPoint-Datei drehte sich der Vorteil um. DeckCraft speicherte fast sofort, während Google Slides etwa sechs Sekunden brauchte."
     },
     "cmp:powerpoint:add[0].method": {
       "h": "f4e7b6fa4283",

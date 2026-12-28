@@ -725,8 +725,8 @@
       "t": "So haben wir gemessen, alle Durchläufe"
     },
     "orig:google-photos:perf.summary": {
-      "h": "1ea5a00cc6c4",
-      "t": "Google Photos lud 24 Fotos etwa eineinhalb Sekunden eher hoch. Immich war beim Herunterladen des Albums deutlich schneller und fertig in weniger als einem Fünftel der Zeit. Das Erstellen eines Albums dauerte in beiden Apps etwa drei Sekunden."
+      "h": "96bf9481dadf",
+      "t": "Google Photos lud die Fotos etwa anderthalb Sekunden schneller hoch. Immich lud das Album deutlich schneller herunter und war in weniger als einem Fünftel der Zeit fertig. Ein Album zu erstellen dauerte in beiden Apps etwa drei Sekunden."
     },
     "orig:google-photos:perf.scope": {
       "h": "b8109cb57dbc",
@@ -761,8 +761,8 @@
       "t": "Drei gepaarte Runden pro Aufgabe · Mac · 27. Dezember 2026"
     },
     "cmp:google-photos:trial.summary": {
-      "h": "1ea5a00cc6c4",
-      "t": "Google Photos lud 24 Fotos etwa eineinhalb Sekunden eher hoch. Immich war beim Herunterladen des Albums deutlich schneller und fertig in weniger als einem Fünftel der Zeit. Das Erstellen eines Albums dauerte in beiden Apps etwa drei Sekunden."
+      "h": "96bf9481dadf",
+      "t": "Google Photos lud die Fotos etwa anderthalb Sekunden schneller hoch. Immich lud das Album deutlich schneller herunter und war in weniger als einem Fünftel der Zeit fertig. Ein Album zu erstellen dauerte in beiden Apps etwa drei Sekunden."
     },
     "cmp:google-photos:trial.method": {
       "h": "bea4385ebfcf",
@@ -789,8 +789,8 @@
       "t": "Median aus drei Durchgängen je Aufgabe · Mac · 27. Dezember 2026"
     },
     "cmp:google-photos:add[0].summary": {
-      "h": "38337cce6767",
-      "t": "**Ente Photos hatte auf dem Mac 300 Fotos etwas früher hinzugefügt.** Immich war beim Herunterladen des Albums und beim Anmelden in einem neuen Browser viel schneller."
+      "h": "90f094f8f5fc",
+      "t": "Auf unserem eigenen Server **fügte Ente Photos Fotos etwas schneller hinzu, aber Immich lud das Album deutlich schneller herunter.** Immich meldete sich auch in einem neuen Browser schneller an."
     }
   }
 }
