@@ -2,8 +2,12 @@
   "locale": "es-ES",
   "units": {
     "alt:wispr-flow:lead": {
-      "h": "d141de57b6a9",
-      "t": "¿Estás pensando en dejar Wispr Flow: preferirías mantener el dictado en la nube y pagar cada mes, o **ejecutar el dictado en tu propio ordenador gratis**? Hex, Handy y OpenWhispr hacen ese intercambio de tres formas distintas."
+      "h": "72aa0ddb7c97",
+      "t": "El dictado gratuito te ahorra una suscripción, pero ¿cuánto tardas en corregir el texto? **Hex eliminó las muletillas** de nuestra grabación, pero siempre escribió mal el nombre de Priya."
+    },
+    "alt:wispr-flow:quickTake": {
+      "h": "17793e11efc8",
+      "t": "Elige **Handy** para dictar sin conexión, **Hex** para pulir el texto mientras dictas u **OpenWhispr** para dictar en un iPhone."
     },
     "alt:wispr-flow:overview": {
       "h": "0a70646269ad",

@@ -2,8 +2,12 @@
   "locale": "zh-CN",
   "units": {
     "alt:granola:lead": {
-      "h": "0b02f96b8926",
-      "t": "通话进行到一半，Jon 改了截止日期，Maya 把一项工作交给 Sam。**哪款免费应用仍能把每个人的待办事项写对？**"
+      "h": "3377cb5bbeb3",
+      "t": "换掉 Granola 后，哪款应用的会议纪要能直接发给团队？在模拟会议中，**Meetily 记对了所有截止日期**，却弄错了是谁把任务交给了别人。"
+    },
+    "alt:granola:quickTake": {
+      "h": "0071c71fbb37",
+      "t": "整理待办事项选 **Meetily**，导入 Granola 旧笔记选 **Yogurt**，想自己修改转写稿就用 **Anarlog**。"
     },
     "alt:granola:overview": {
       "h": "1d95bfaf2084",

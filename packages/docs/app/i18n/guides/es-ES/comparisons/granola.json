@@ -2,8 +2,12 @@
   "locale": "es-ES",
   "units": {
     "alt:granola:lead": {
-      "h": "0b02f96b8926",
-      "t": "A mitad de una llamada, Jon mueve su fecha límite y Maya pasa un trabajo a Sam. **¿Qué app gratuita sigue acertando la lista de tareas de todos?**"
+      "h": "3377cb5bbeb3",
+      "t": "Si dejas Granola, ¿qué notas puedes enviar a tu equipo sin revisarlas? **Meetily acertó con todos los plazos** de nuestra llamada de prueba, pero confundió a la persona que había delegado una tarea."
+    },
+    "alt:granola:quickTake": {
+      "h": "0071c71fbb37",
+      "t": "Prueba **Meetily** para las tareas pendientes, **Yogurt** para importar tus notas de Granola o **Anarlog** para corregir la transcripción."
     },
     "alt:granola:overview": {
       "h": "1d95bfaf2084",
