@@ -58,7 +58,7 @@ export const searchDescriptions: Partial<Record<string, string>> = {
   "google-photos":
     "Ente Photos suits phone backup with 10 GB free hosted, then paid. Immich suits your own drive if you run a server. Keep Google Photos for no upkeep.",
   "google-sheets":
-    "GridCraft suits spreadsheets only you use. Univer Sheets suits developers building an app. Stay with Google Sheets if your team edits together.",
+    "LibreOffice Calc and GridCraft suit spreadsheets only you use. Univer Sheets suits app developers. Stay with Google Sheets if your team edits together.",
   granola:
     "Meetily suits private lists of who does what. Yogurt suits seeing who said what. Anarlog suits people with their own AI. Keep Granola for phone notes.",
   illustrator:
