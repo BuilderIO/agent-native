@@ -85,8 +85,8 @@
       "t": "Cuatro partes de distintos colores en el editor de notas de Helio, con A Dorian y A Ionian indicadas en la parte superior"
     },
     "rev:helio:perf": {
-      "h": "32e27f9556ec",
-      "t": "**Helio sigue siendo rápido incluso con una canción muy densa.** Abrir las notas, moverlas todas a otra tonalidad y guardar el audio final llevó menos de un segundo cada cosa.\n\nopenDAW nos hizo esperar con la misma canción. Mover todas las notas llevó varios segundos y guardar el audio unos 16, así que cuenta con pausas en arreglos grandes. Las canciones más pequeñas pueden parecer más rápidas, pero no medimos ninguna.\n\nEstos resultados corresponden a la web de openDAW. Get instala otra edición. Los resultados de Ableton Live cubren 16 pistas de audio, así que no muestran cómo maneja esta canción MIDI."
+      "h": "58834fe0eea1",
+      "t": "**Helio y Ableton Live se mantuvieron rápidos con una canción muy densa.** openDAW nos hizo esperar: mover todas las notas llevó unos siete segundos y guardar el audio, unos dieciséis. Las canciones más pequeñas pueden sentirse más rápidas, pero no cronometramos ninguna.\n\nEstos resultados corresponden a la web de openDAW. Get instala una edición distinta."
     },
     "rev:helio:method[0][0]": {
       "h": "ffc54f2df904",
@@ -381,20 +381,20 @@
       "t": "Ableton y Live son marcas registradas de Ableton AG, que no tiene relación con esta guía."
     },
     "orig:ableton-live:perf.summary": {
-      "h": "32e27f9556ec",
-      "t": "**Helio sigue siendo rápido incluso con una canción muy densa.** Abrir las notas, moverlas todas a otra tonalidad y guardar el audio final llevó menos de un segundo cada cosa.\n\nopenDAW nos hizo esperar con la misma canción. Mover todas las notas llevó varios segundos y guardar el audio unos 16, así que cuenta con pausas en arreglos grandes. Las canciones más pequeñas pueden parecer más rápidas, pero no medimos ninguna.\n\nEstos resultados corresponden a la web de openDAW. Get instala otra edición. Los resultados de Ableton Live cubren 16 pistas de audio, así que no muestran cómo maneja esta canción MIDI."
+      "h": "58834fe0eea1",
+      "t": "**Helio y Ableton Live se mantuvieron rápidos con una canción muy densa.** openDAW nos hizo esperar: mover todas las notas llevó unos siete segundos y guardar el audio, unos dieciséis. Las canciones más pequeñas pueden sentirse más rápidas, pero no cronometramos ninguna.\n\nEstos resultados corresponden a la web de openDAW. Get instala una edición distinta."
     },
     "orig:ableton-live:perf.scope": {
-      "h": "1f791256ca90",
-      "t": "Tiempos medianos de tres tareas MIDI y WAV, tres rondas cada una · 27 de diciembre de 2026"
+      "h": "02b6503b64f9",
+      "t": "Tiempos centrales de tres tareas MIDI y WAV, cinco rondas cada una · 28 de diciembre de 2026"
     },
     "orig:ableton-live:perf.method": {
-      "h": "c8f636351b80",
-      "t": "El 27 de diciembre de 2026 cronometramos Helio 3.18 y la web de openDAW Studio (versión fd15acfc, en Chrome 159.0.8154.113) en un mismo Mac con chip M4, 16 GB de memoria y macOS 26.6.2. Compilamos Helio para este Mac con el código fuente 3.18 de su creador. Ambas aplicaciones usaron el mismo archivo MIDI de 24.000 notas y 125 segundos. Cada aplicación hizo cada tarea tres veces, alternamos cuál empezaba y cuenta el tiempo intermedio. Cada aplicación dispone de una décima de segundo por tarea sin penalización, y una tarea solo cuenta si al menos una necesitó un segundo o más. La importación duró hasta que las notas se veían en el editor de notas. Para mover, se seleccionaron todas las notas y se subieron un semitono. La exportación duró hasta escribir el WAV estéreo. Las ventanas de archivos no se cronometraron."
+      "h": "71ed4295c37d",
+      "t": "El 28 de diciembre de 2026 cronometramos Ableton Live 12.4.17 Suite (versión de prueba), Helio 3.18 y la web de openDAW Studio (versión fd15acfc, en Chrome 159.0.8154.113) en un Mac con chip M4, 16 GB de memoria y macOS 26.6.2. Compilamos Helio para este Mac a partir del código 3.18 de su creador. Las tres usaron el mismo archivo MIDI de 24.000 notas y 125 segundos. Cada aplicación hizo cada tarea cinco veces, el orden cambió entre rondas y cuenta el tiempo central. Cada aplicación tiene una décima de segundo por tarea sin penalización, y una tarea solo cuenta si al menos una aplicación necesitó un segundo o más. Importar es abrir el archivo y después el editor de notas, sumados. Live además necesitó un clic para aceptar el tempo del archivo. Mover es seleccionar todas las notas y subirlas un semitono, sumados. Exportar duraba hasta que se escribía el archivo WAV estéreo. La elección de archivos no se cronometró. Live tocó las notas con su instrumento predeterminado, y openDAW y Helio con un tono sencillo."
     },
     "orig:ableton-live:perf.limits": {
-      "h": "f8c0ed8e8e70",
-      "t": "Fue una prueba aparte de la de Ableton Live. Un cronómetro de pantalla esperaba dos segundos sin cambios tras cada paso y no contó la pequeña animación de openDAW después de mover las notas. Ambas aplicaciones movieron las 24.000 notas al tono y momento correctos. Las duraciones no fueron exactas: Helio acortó todas las notas y openDAW cambió 528. Repetimos una ronda de openDAW porque nuestro cronómetro paró antes de tiempo. La prueba cubre tres tareas MIDI con una canción inventada; no medimos la grabación ni la mezcla."
+      "h": "590eaaa8afbb",
+      "t": "Cada paso termina en el último cambio en pantalla antes de dos segundos sin cambios; una exportación termina cuando se escribe el archivo. Live movió las 24.000 notas con exactitud. openDAW cambió la duración de 528, y en Helio comprobamos el inicio y la altura de las notas. Una exportación de Live tardó unos 2,2 segundos frente a unos 1,5 en las demás; conservamos las cinco. En una prueba aparte del 27 de diciembre, mostrar 16 pistas de audio importadas llevó a Live cerca de una quinta de segundo y a openDAW unos cinco segundos y medio. No cuenta para estas notas. No se cronometraron la grabación ni la mezcla."
     },
     "orig:ableton-live:perf.evidence": {
       "h": "807d499e54d6",

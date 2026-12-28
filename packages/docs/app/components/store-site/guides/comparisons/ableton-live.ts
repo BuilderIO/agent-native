@@ -1,11 +1,10 @@
-import { abletonLiveTrial, liveAudioTrial } from "../ableton-live-performance";
+import { abletonLiveTrial } from "../ableton-live-performance";
 import type { GuideData } from "./types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const abletonLive: GuideData = {
   slug: "ableton-live",
   trial: abletonLiveTrial,
-  additionalTrials: [liveAudioTrial],
   grid: {
     apps: ["Ableton Live", "openDAW", "Helio"],
     rows: [
