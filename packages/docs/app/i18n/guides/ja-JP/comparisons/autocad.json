@@ -633,8 +633,8 @@
       "t": "これらのアプリのいずれかでブロックを編集すると、そのコピーが更新されます。それは Linux 版 LibreCAD と QCAD Community でも成り立ちました。ダイナミックブロックを作れるのは AutoCAD のみですが、CADCraft は既存のものを調整できます。QCAD はブロック属性を Professional のために予約しています。"
     },
     "cmp:autocad:row:dimension-styles.note": {
-      "h": "af8ec5e25915",
-      "t": "AutoCAD と CADCraft はどちらも名前付き寸法スタイルを保存します。QCAD は寸法スタイルを Professional の機能として挙げています。LibreCAD は図面全体の寸法サイズ、単位、精度を設定し、切り替え用の名前付きスタイルはありません。"
+      "h": "143809849a78",
+      "t": "AutoCAD と CADCraft は名前付き寸法スタイルを保存します。Mac 上の LibreCAD と QCAD Community では、文字の高さを変更すると図面全体の寸法が更新されました。どちらも名前付きスタイルを切り替えることはできません。"
     },
     "cmp:autocad:row:hatches.note": {
       "h": "b0ee7bc9cccf",

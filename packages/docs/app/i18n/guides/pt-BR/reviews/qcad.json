@@ -149,8 +149,8 @@
       "t": "O AutoCAD é a referência para o próprio formato, por isso a compatibilidade aparece como “Formato nativo”. A nota geral não a considera."
     },
     "rev:qcad:method[13][0]": {
-      "h": "5125f6350de4",
-      "t": "A nota de Recursos compara o QCAD Community com as ferramentas profissionais do AutoCAD e dá o mesmo peso a cada linha. Cinco recursos exigem o QCAD Professional e não ganham pontos no Community: arquivos DWG, cópias ao longo de um caminho, estilos de cota, viewports de folhas e desenhos vinculados."
+      "h": "f1a33adebf9a",
+      "t": "A nota de Recursos dá o mesmo peso a cada linha. O QCAD Community não recebe pontos por arquivos DWG, cópias ao longo de um caminho, viewports de folhas ou desenhos vinculados. Ele recebe metade dos pontos pelas configurações de cota para o desenho inteiro."
     },
     "rev:qcad:compat.heading": {
       "h": "badbf9f61a15",
@@ -453,8 +453,8 @@
       "t": "Oculte camadas para simplificar a visualização ou bloqueie-as para evitar alterações acidentais. O QCAD também lista uma opção para mostrar apenas a camada ativa."
     },
     "rev:qcad:note:dimension-styles": {
-      "h": "a237614173bf",
-      "t": "O QCAD lista os estilos de cota nomeados como um recurso do Professional."
+      "h": "e9f94d2cc483",
+      "t": "Alterar a altura do texto atualizou nossa cota. Salvar estilos nomeados exige o QCAD Professional."
     },
     "rev:qcad:note:geometric-constraints": {
       "h": "df6092960e9d",

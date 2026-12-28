@@ -633,8 +633,8 @@
       "t": "이 앱 중 어느 것에서든 블록을 편집하면 사본이 업데이트돼요. Linux의 LibreCAD와 QCAD Community에서 그랬어요. 동적 블록을 만들 수 있는 건 AutoCAD뿐이지만 CADCraft는 기존 블록을 조정할 수 있어요. QCAD는 블록 속성을 Professional에 남겨 둬요."
     },
     "cmp:autocad:row:dimension-styles.note": {
-      "h": "af8ec5e25915",
-      "t": "AutoCAD와 CADCraft는 모두 이름 붙은 치수 스타일을 저장해요. QCAD는 치수 스타일을 Professional 기능으로 꼽아요. LibreCAD는 이름 붙은 스타일 전환 없이 도면 전체의 치수 크기, 단위, 정밀도를 설정해요."
+      "h": "143809849a78",
+      "t": "AutoCAD와 CADCraft는 이름 붙은 치수 스타일을 저장해요. Mac의 LibreCAD와 QCAD Community에서는 텍스트 높이를 변경하자 도면 전체의 치수가 업데이트되었어요. 두 앱 모두 이름 붙은 스타일 간 전환은 지원하지 않아요."
     },
     "cmp:autocad:row:hatches.note": {
       "h": "b0ee7bc9cccf",

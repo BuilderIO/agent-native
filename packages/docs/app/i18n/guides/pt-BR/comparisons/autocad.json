@@ -633,8 +633,8 @@
       "t": "Edite um bloco em qualquer destes apps e suas cópias atualizam. Isso se sustentou no LibreCAD e no QCAD Community no Linux. Só o AutoCAD pode criar blocos dinâmicos, embora o CADCraft consiga ajustar os existentes. O QCAD reserva atributos de bloco para o Professional."
     },
     "cmp:autocad:row:dimension-styles.note": {
-      "h": "af8ec5e25915",
-      "t": "O AutoCAD e o CADCraft salvam estilos de dimensão nomeados. O QCAD lista estilos de dimensão como recurso Professional. O LibreCAD define tamanho, unidades e precisão de dimensão para o desenho inteiro, sem estilos nomeados para alternar."
+      "h": "143809849a78",
+      "t": "O AutoCAD e o CADCraft salvam estilos de dimensão nomeados. No LibreCAD e no QCAD Community em um Mac, alterar a altura do texto atualizou as dimensões em todo o desenho. Nenhum dos dois permite alternar entre estilos nomeados."
     },
     "cmp:autocad:row:hatches.note": {
       "h": "b0ee7bc9cccf",

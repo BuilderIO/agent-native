@@ -149,8 +149,8 @@
       "t": "AutoCAD ist die Referenz für das eigene Format, daher steht bei der Kompatibilität „Natives Format“. In die Gesamtnote fließt sie nicht ein."
     },
     "rev:qcad:method[13][0]": {
-      "h": "5125f6350de4",
-      "t": "Die Bewertung für Funktionen vergleicht QCAD Community mit den professionellen Werkzeugen von AutoCAD und gewichtet jede Zeile gleich. Fünf Funktionen erfordern QCAD Professional und erhalten für Community keine Punkte: DWG-Dateien, Kopien entlang eines Pfads, Bemaßungsstile, Ansichtsfenster für Blätter und verknüpfte Zeichnungen."
+      "h": "f1a33adebf9a",
+      "t": "Die Bewertung für Funktionen gewichtet jede Zeile gleich. QCAD Community erhält keine Punkte für DWG-Dateien, Kopien entlang eines Pfads, Ansichtsfenster für Blätter oder verknüpfte Zeichnungen. Für zeichnungsweite Bemaßungseinstellungen erhält es halbe Punkte."
     },
     "rev:qcad:compat.heading": {
       "h": "badbf9f61a15",
@@ -453,8 +453,8 @@
       "t": "Blenden Sie Ebenen aus, um die Ansicht zu vereinfachen, oder sperren Sie sie, damit sie nicht versehentlich geändert werden. QCAD bietet außerdem eine Option, nur die aktive Ebene anzuzeigen."
     },
     "rev:qcad:note:dimension-styles": {
-      "h": "a237614173bf",
-      "t": "Laut QCAD sind benannte Bemaßungsstile eine Funktion von Professional."
+      "h": "e9f94d2cc483",
+      "t": "Das Ändern der Texthöhe hat unsere Bemaßung aktualisiert. Zum Speichern benannter Stile ist QCAD Professional erforderlich."
     },
     "rev:qcad:note:geometric-constraints": {
       "h": "df6092960e9d",

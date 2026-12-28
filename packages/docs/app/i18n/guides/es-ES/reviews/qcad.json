@@ -149,8 +149,8 @@
       "t": "AutoCAD es la referencia de su propio formato, así que en Compatibilidad aparece «Formato nativo». La nota general no la tiene en cuenta."
     },
     "rev:qcad:method[13][0]": {
-      "h": "5125f6350de4",
-      "t": "La nota en Funciones compara QCAD Community con las herramientas profesionales de AutoCAD y da el mismo peso a cada fila. Cinco funciones requieren QCAD Professional y no obtienen puntos para Community: archivos DWG, copias a lo largo de un trazado, estilos de cotas, ventanas gráficas de plano y dibujos enlazados."
+      "h": "f1a33adebf9a",
+      "t": "La nota en Funciones da el mismo peso a cada fila. QCAD Community no obtiene puntos por archivos DWG, copias a lo largo de un trazado, ventanas gráficas de plano ni dibujos enlazados. Obtiene la mitad de los puntos por los ajustes de cotas aplicables a todo el dibujo."
     },
     "rev:qcad:compat.heading": {
       "h": "badbf9f61a15",
@@ -453,8 +453,8 @@
       "t": "Oculte capas para simplificar la vista o bloquéelas para evitar cambios accidentales. QCAD también incluye una opción para mostrar solo la capa activa."
     },
     "rev:qcad:note:dimension-styles": {
-      "h": "a237614173bf",
-      "t": "QCAD indica que los estilos de cota con nombre son una función de Professional."
+      "h": "e9f94d2cc483",
+      "t": "Cambiar la altura del texto actualizó nuestra cota. Guardar estilos con nombre requiere QCAD Professional."
     },
     "rev:qcad:note:geometric-constraints": {
       "h": "df6092960e9d",

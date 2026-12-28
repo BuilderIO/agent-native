@@ -633,8 +633,8 @@
       "t": "Bearbeiten Sie einen Block in einer dieser Apps, und seine Kopien aktualisieren sich. Das stimmte in LibreCAD und QCAD Community unter Linux. Nur AutoCAD kann dynamische Blöcke erstellen, obwohl CADCraft bestehende anpassen kann. QCAD behält Blockattribute für Professional vor."
     },
     "cmp:autocad:row:dimension-styles.note": {
-      "h": "af8ec5e25915",
-      "t": "AutoCAD und CADCraft speichern beide benannte Maßstile. QCAD nennt Maßstile als Professional-Funktion. LibreCAD legt Maßgröße, Einheiten und Genauigkeit für die ganze Zeichnung fest, ohne benannte Stile zum Wechseln."
+      "h": "143809849a78",
+      "t": "AutoCAD und CADCraft speichern benannte Maßstile. In LibreCAD und QCAD Community auf einem Mac aktualisierte das Ändern der Texthöhe die Maße in der gesamten Zeichnung. Keine der beiden Apps lässt Sie zwischen benannten Stilen wechseln."
     },
     "cmp:autocad:row:hatches.note": {
       "h": "b0ee7bc9cccf",

@@ -9,8 +9,8 @@
       "t": "**Outlook** 適合會議和 Quick Steps 主宰工作日的時候。**Thunderbird** 跨帳戶免費，郵件由你整理。**MailCraft** 適合經典 Outlook，須 IT 核准且傳送測試通過。"
     },
     "alt:outlook:overview": {
-      "h": "2087a004f490",
-      "t": "Thunderbird 和 MailCraft 都能在同一個應用程式中管理郵件與行事曆，且不必按月付費，但兩者的出發點截然不同。Thunderbird 可將 Gmail、Outlook.com 和 Microsoft 365 工作帳戶的郵件放在同一個清單中，也能顯示 Google 行事曆。\n\nMailCraft 重現了傳統 Outlook 的版面，並可透過命令列匯入舊的 .pst 封存檔。"
+      "h": "82661b992182",
+      "t": "Thunderbird 和 MailCraft 都能在同一個應用程式中管理郵件與行事曆，且不必按月付費，但兩者的出發點截然不同。Thunderbird 可將 Gmail、Outlook.com 和 Microsoft 365 工作帳戶的郵件放在同一個清單中，也能顯示 Google 行事曆。\n\nMailCraft 重現了傳統 Outlook 的版面。它的商店版本拒絕了我們的測試 .pst 封存檔。"
     },
     "alt:outlook:orig.intro": {
       "h": "5aa73f64427a",
@@ -157,8 +157,8 @@
       "t": "MailCraft 的匯入視窗，選項是舊 Outlook 檔案內容要去哪裡"
     },
     "alt:outlook:app:mailcraft.slides[1].caption": {
-      "h": "36741f4190dd",
-      "t": "要匯入您自己的 .pst 檔案，請使用桌面應用程式的命令列工具。"
+      "h": "776d60c2a241",
+      "t": "匯入視窗拒絕了我們的合成 .pst 檔案。"
     },
     "alt:outlook:app:mailcraft.slides[2].alt": {
       "h": "574a3d03d394",
@@ -185,8 +185,8 @@
       "t": "**MailCraft 適合懷念傳統 Outlook 的人**，真正要考驗的是您的工作場所是否允許它登入。"
     },
     "alt:outlook:app:mailcraft.rev.good[0]": {
-      "h": "14e719f90b41",
-      "t": "**它能匯入舊的 Outlook 封存檔。** 它的命令列工具從一個測試 .pst 檔案匯入了郵件。Mac 版的匯入視窗什麼也沒匯入。"
+      "h": "2724c5f44386",
+      "t": "**請保留您原本的 Outlook 封存檔。** 透過 Agent-Native 安裝的 MailCraft 0.19.0 在 Mac 上拒絕了我們的合成 .pst 檔案。獨立的命令列工具在先前測試中曾成功匯入郵件。"
     },
     "alt:outlook:app:mailcraft.rev.good[1]": {
       "h": "f5efc8799459",
@@ -245,8 +245,8 @@
       "t": "MailCraft 是舊 Outlook 封存檔的好歸宿嗎？"
     },
     "alt:outlook:app:mailcraft.rev.qa[0].a": {
-      "h": "0af5c6114783",
-      "t": "**可以，但請當作單向搬移。** 它的命令列工具會把 .pst 郵件作為獨立副本匯入（我們測試 0.19.0 時，Mac 版匯入視窗什麼也沒匯入）：之後在 Outlook 的變更不會同步，MailCraft 也無法再存回 .pst，所以請保留原始檔案。"
+      "h": "e9b2e7269027",
+      "t": "**別依賴 Agent-Native 所安裝的版本來處理舊封存檔。** 透過 Agent-Native 安裝的 MailCraft 0.19.0 在 Mac 上拒絕了我們的合成 .pst 檔案。獨立的命令列工具在先前測試中曾成功匯入郵件。MailCraft 無法再存回 .pst。"
     },
     "alt:outlook:app:mailcraft.rev.qa[0].sources[0]": {
       "h": "d6d8def42958",
@@ -285,12 +285,12 @@
       "t": "MailCraft 的文件"
     },
     "alt:outlook:compat.table.takeaway": {
-      "h": "a0d211dc77de",
-      "t": "**舊的 .pst 封存檔需要 Windows 上的 Outlook 本身才能移轉。**"
+      "h": "0680c838b946",
+      "t": "**Thunderbird 需要 Windows 上的 Outlook。透過 Agent-Native 安裝的 MailCraft 拒絕了我們的 .pst 檔案。**"
     },
     "alt:outlook:compat.table.caption": {
-      "h": "538a287fec54",
-      "t": "在 Mac 上，MailCraft 0.19.0 的命令列工具匯入了一個測試 .pst；匯入視窗什麼也沒匯入。瀏覽器版開啟的是範例收件匣。"
+      "h": "0705d829823d",
+      "t": "透過 Agent-Native 安裝的 MailCraft 0.19.0 在 Mac 上拒絕了我們的合成 .pst 檔案。獨立的命令列工具在先前測試中曾成功匯入郵件。"
     },
     "alt:outlook:compat.table.col[0]": {
       "h": "8afea86dc948",
@@ -317,20 +317,20 @@
       "t": "您的雇主可能仍需允許您使用其他郵件應用程式，而且**工作帳戶必須能寄送郵件，不能只能收信**。"
     },
     "alt:outlook:compat.table.row[1].c[0]": {
-      "h": "1a8478716764",
-      "t": "據開發者表示，桌面版支援"
+      "h": "9968951a5537",
+      "t": "我們的測試封存檔遭到拒絕"
     },
     "alt:outlook:compat.table.row[1].c[1]": {
       "h": "bfcc14cf4248",
       "t": "桌面應用程式可以顯示同樣的伺服器郵件（文件說明）"
     },
     "alt:outlook:compat.table.row[1].c[2]": {
-      "h": "5b14ef28e912",
-      "t": "匯入的 .pst 是獨立副本，因此**之後的變更不會同步過去**。Quick Steps 沒有對應功能。"
+      "h": "5df33e569475",
+      "t": "獨立的命令列工具會匯入一份副本。**之後的變更不會同步過去。** Quick Steps 沒有對應功能。"
     },
     "alt:outlook:cred[0].text": {
-      "h": "4b34b9f76eec",
-      "t": "MailCraft 圖片：匯入 .pst 檔案需要使用桌面應用程式。"
+      "h": "0f2cf04c5929",
+      "t": "MailCraft 圖片：匯入視窗拒絕了我們的測試 .pst 檔案。"
     },
     "orig:outlook:win.alt": {
       "h": "32113473c534",
@@ -377,12 +377,12 @@
       "t": "我們如何為三款應用程式和每一輪測試計時"
     },
     "cmp:outlook:takeaway": {
-      "h": "eeff121fd906",
-      "t": "如果您想找一款能管理多個帳戶的免費郵件與行事曆應用程式，**請先試試 Thunderbird**。\n\n如果您懷念傳統 Outlook，**請試試 MailCraft 桌面應用程式**，並在試用期間保留 Outlook。舊的 .pst 檔案要用它的命令列工具處理。\n\n如果雇主不批准使用其他郵件應用程式，請繼續使用 Outlook。"
+      "h": "645f35b77bd7",
+      "t": "如果您想找一款能管理多個帳戶的免費郵件與行事曆應用程式，**請先試試 Thunderbird**。\n\n如果您懷念傳統 Outlook，**請試試 MailCraft 桌面應用程式**，並在試用期間保留 Outlook。請保留原本的 .pst 檔案。Agent-Native 所安裝的版本無法匯入我們的檔案。\n\n如果雇主不批准使用其他郵件應用程式，請繼續使用 Outlook。"
     },
     "cmp:outlook:method": {
-      "h": "7d3f43c3d212",
-      "t": "我們將 Microsoft 的協助頁面與 MailCraft 的文件、版本說明和已知缺口清單進行了比較。針對 Outlook for Mac 16.118，我們檢查了應用程式檔案中的英文選單命令和帳戶選項。我們未連接信箱、傳送訊息或預訂會議室。在瀏覽器版 0.17.1 中，我們選擇了 .pst 匯入命令。MailCraft 表示瀏覽器無法匯入該檔案。我們未選擇檔案，也未連接帳戶。對於登入、寄送郵件和安排會議，我們依賴文件和使用者報告。Thunderbird 的答覆來自其製作者在目前穩定版本中的程式碼。為配圖，我們在 Linux 上使用虛構的郵件和行程事件開啟了 Thunderbird 153.9，即其長期版本。我們未在其中連接帳戶或測試其功能。功能對比不包括搜尋郵件或附加檔案。"
+      "h": "cb2715056a7d",
+      "t": "我們將 Microsoft 的協助頁面與 MailCraft 的文件、版本說明和已知缺口清單進行了比較。針對 Outlook for Mac 16.118，我們檢查了應用程式檔案中的英文選單命令和帳戶選項。我們未連接信箱、傳送訊息或預訂會議室。在瀏覽器版 0.17.1 中，我們選擇了 .pst 匯入命令。MailCraft 表示瀏覽器無法匯入該檔案。我們未選擇檔案，也未連接帳戶。在 Mac 上，我們也嘗試將一個包含兩封郵件的合成 .pst 檔案匯入透過 Agent-Native 安裝的 MailCraft 0.19.0。我們沒有測試由 Outlook 建立的封存檔。對於登入、寄送郵件和安排會議，我們依賴文件和使用者報告。Thunderbird 的答覆來自其製作者在目前穩定版本中的程式碼。為配圖，我們在 Linux 上使用虛構的郵件和行程事件開啟了 Thunderbird 153.9，即其長期版本。我們未在其中連接帳戶或測試其功能。功能對比不包括搜尋郵件或附加檔案。"
     },
     "cmp:outlook:row:all-inboxes.note": {
       "h": "4d8516cdd836",
@@ -429,8 +429,8 @@
       "t": "Outlook for Mac 可透過憑證支援 S/MIME。MailCraft 桌面應用程式可簽署和加密郵件，但目前還不能開啟或儲存加密郵件中的附件。Thunderbird 可簽署和加密郵件，但您必須先設定自己的金鑰或憑證。"
     },
     "cmp:outlook:row:pst.note": {
-      "h": "177d6e9597c2",
-      "t": "Outlook for Mac 提供匯入 Windows .pst 封存檔案的指令。我們測試時，MailCraft 0.19.0 的 Mac 版匯入視窗什麼也沒匯入。它的命令列工具匯入了郵件。MailCraft 無法儲存 .pst。這裡的瀏覽器版無法匯入。Thunderbird 是透過同一台 Windows 電腦上的 Outlook 本身進行匯入。僅有 .pst 檔案是不夠的。"
+      "h": "ba2e8252570d",
+      "t": "Outlook for Mac 可以匯入 Windows .pst 封存檔案。透過 Agent-Native 安裝的 MailCraft 0.19.0 在 Mac 上拒絕了我們的合成 .pst 檔案。獨立的命令列工具在先前測試中曾成功匯入郵件。Thunderbird 需要同一台 Windows 電腦上的 Outlook。"
     },
     "cmp:outlook:row:m365.note": {
       "h": "0a52dcf350be",
@@ -533,8 +533,8 @@
       "t": "我可以把舊的 Outlook 郵件帶到 MailCraft 嗎？"
     },
     "cmp:outlook:qa[1][1]": {
-      "h": "b94c2ec060cb",
-      "t": "**測試中只能透過命令列。** MailCraft 0.19.0 的 Mac 版匯入視窗什麼也沒匯入。它的命令列工具匯入了郵件。"
+      "h": "6a88bd8af12c",
+      "t": "**保留 Outlook 以處理您的封存檔。** 透過 Agent-Native 安裝的 MailCraft 0.19.0 在 Mac 上拒絕了我們的合成 .pst 檔案。獨立的命令列工具在先前測試中曾成功匯入郵件。"
     },
     "cmp:outlook:qa[1][2]": {
       "h": "050e37712135",

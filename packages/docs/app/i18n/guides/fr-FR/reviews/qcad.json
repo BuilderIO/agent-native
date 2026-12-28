@@ -149,8 +149,8 @@
       "t": "AutoCAD sert de référence pour son propre format : sa compatibilité indique donc « Format natif ». La note globale n’en tient pas compte."
     },
     "rev:qcad:method[13][0]": {
-      "h": "5125f6350de4",
-      "t": "La note Fonctionnalités compare QCAD Community aux outils professionnels d’AutoCAD et accorde le même poids à chaque ligne. Cinq fonctionnalités nécessitent QCAD Professional et ne rapportent aucun point pour Community : les fichiers DWG, les copies le long d’un chemin, les styles de cotation, les fenêtres de présentation et les dessins liés."
+      "h": "f1a33adebf9a",
+      "t": "La note Fonctionnalités accorde le même poids à chaque ligne. QCAD Community ne reçoit aucun point pour les fichiers DWG, les copies le long d’un chemin, les fenêtres de présentation ou les dessins liés. Il reçoit la moitié des points pour les paramètres de cotation appliqués à l’ensemble du dessin."
     },
     "rev:qcad:compat.heading": {
       "h": "badbf9f61a15",
@@ -453,8 +453,8 @@
       "t": "Masquez des calques pour simplifier la vue ou verrouillez-les pour éviter les modifications accidentelles. QCAD propose aussi une option permettant d’afficher uniquement le calque actif."
     },
     "rev:qcad:note:dimension-styles": {
-      "h": "a237614173bf",
-      "t": "QCAD indique que les styles de cote nommés sont une fonctionnalité de Professional."
+      "h": "e9f94d2cc483",
+      "t": "Modifier la hauteur du texte a mis à jour notre cote. L’enregistrement de styles nommés nécessite QCAD Professional."
     },
     "rev:qcad:note:geometric-constraints": {
       "h": "df6092960e9d",

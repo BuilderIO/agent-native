@@ -149,8 +149,8 @@
       "t": "AutoCAD은(는) 자체 형식의 기준이므로 호환성에 ‘네이티브 형식’이라고 표시합니다. 종합 등급에는 반영하지 않습니다."
     },
     "rev:qcad:method[13][0]": {
-      "h": "5125f6350de4",
-      "t": "기능 등급은 QCAD Community를 AutoCAD의 전문가용 도구와 비교하며 각 항목에 동일한 비중을 둡니다. 다섯 가지 기능은 QCAD Professional이 필요하며 Community에서는 점수를 받지 못합니다: DWG 파일, 경로를 따라 복사, 치수 스타일, 시트 뷰포트, 연결된 도면."
+      "h": "f1a33adebf9a",
+      "t": "기능 등급은 각 항목에 동일한 비중을 둡니다. QCAD Community는 DWG 파일, 경로를 따라 복사, 시트 뷰포트, 연결된 도면에 대해 점수를 받지 못합니다. 도면 전체의 치수 설정에 대해서는 절반의 점수를 받습니다."
     },
     "rev:qcad:compat.heading": {
       "h": "badbf9f61a15",
@@ -453,8 +453,8 @@
       "t": "레이어를 숨겨 화면을 간소화하거나 잠가 실수로 변경되지 않게 할 수 있습니다. QCAD에는 활성 레이어만 표시하는 옵션도 있습니다."
     },
     "rev:qcad:note:dimension-styles": {
-      "h": "a237614173bf",
-      "t": "QCAD는 이름이 지정된 치수 스타일을 Professional 기능으로 안내합니다."
+      "h": "e9f94d2cc483",
+      "t": "텍스트 높이를 변경하자 치수가 업데이트되었습니다. 이름이 지정된 스타일을 저장하려면 QCAD Professional이 필요합니다."
     },
     "rev:qcad:note:geometric-constraints": {
       "h": "df6092960e9d",
