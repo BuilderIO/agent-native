@@ -81,8 +81,8 @@
       "t": "كتل متصلة وبلاطة خضراء مزججة على مكعّب مستدير في MaterialCraft على Mac"
     },
     "rev:materialcraft:perf": {
-      "h": "a4449f3cffef",
-      "t": "**أنهى Designer المهام الثلاث كلها في وقت أقصر.** بعد أن غيّرنا قيمة واحدة، تحدثت خريطة الألوان في نحو نصف ثانية في Designer وفي ثانية ونصف في MaterialCraft."
+      "h": "d5c97dfe178f",
+      "t": "**أنهى Designer المهام الثلاث كلها في وقت أقصر من تطبيق Mac لـ MaterialCraft.** بعد أن غيّرنا قيمة واحدة، تحدثت خريطة الألوان في نحو نصف ثانية في Designer وفي ثانية ونصف في MaterialCraft. لم نقم بتوقيت Material Maker مباشرة مقابل Designer، لذا لا يحمل درجة سرعة هنا."
     },
     "rev:materialcraft:method[0][0]": {
       "h": "1692883ed0a6",
@@ -385,20 +385,20 @@
       "t": "مادة حجرية في Substance 3D Designer، معروضة كوحدات مترابطة، وعلى أسطوانة، وكصورة مسطحة"
     },
     "orig:substance-3d-designer:perf.summary": {
-      "h": "a4449f3cffef",
-      "t": "**أنهى Designer المهام الثلاث كلها في وقت أقصر.** بعد أن غيّرنا قيمة واحدة، تحدثت خريطة الألوان في نحو نصف ثانية في Designer وفي ثانية ونصف في MaterialCraft."
+      "h": "d5c97dfe178f",
+      "t": "**أنهى Designer المهام الثلاث كلها في وقت أقصر من تطبيق Mac لـ MaterialCraft.** بعد أن غيّرنا قيمة واحدة، تحدثت خريطة الألوان في نحو نصف ثانية في Designer وفي ثانية ونصف في MaterialCraft. لم نقم بتوقيت Material Maker مباشرة مقابل Designer، لذا لا يحمل درجة سرعة هنا."
     },
     "orig:substance-3d-designer:perf.scope": {
       "h": "c6f60f9b9ed8",
       "t": "ثلاث جولات على جهاز Mac واحد بدقة 4,096 × 4,096 بكسل · 27 ديسمبر 2026"
     },
     "orig:substance-3d-designer:perf.method": {
-      "h": "8eb6f508c804",
-      "t": "شغّلنا Substance 3D Designer 16.1.2 و MaterialCraft 0.5.0 على جهاز Mac واحد من نوع M4 بذاكرة 16 GB ونظام macOS 26.6.2 في 27 ديسمبر 2026. عمل كلاهما بدقة 4,096 × 4,096 بكسل. تناوبنا على من يبدأ أولا عبر ثلاث جولات واستخدمنا الوقت الأوسط لكل مهمة. قمنا بتوقيت التعديل من لحظة المفتاح الذي طبّق الرقم حتى تحدثت خريطة الألوان النهائية. كان ذلك Return في Designer والرقم نفسه في MaterialCraft."
+      "h": "d6758cf26684",
+      "t": "شغّلنا Substance 3D Designer 16.1.2 وتطبيق Mac لـ MaterialCraft (0.5.0) على جهاز Mac واحد من نوع M4 بذاكرة 16 GB ونظام macOS 26.6.2 في 27 ديسمبر 2026. عمل كلاهما بدقة 4,096 × 4,096 بكسل. تناوبنا على من يبدأ أولا عبر ثلاث جولات واستخدمنا الوقت الأوسط لكل مهمة. قمنا بتوقيت التعديل من لحظة المفتاح الذي طبّق الرقم حتى تحدثت خريطة الألوان النهائية. كان ذلك Return في Designer والرقم نفسه في MaterialCraft."
     },
     "orig:substance-3d-designer:perf.limits": {
-      "h": "9321c3cc2986",
-      "t": "يبدأ MaterialCraft بمعاينة بدقة 512 بكسل. رفعناها لتطابق Designer، لذا قد يبدو MaterialCraft أسرع عند إعداده الافتراضي. استبعدنا الجولات السابقة ذات الدقات المختلفة. تأتي درجة Material Maker من اختبار منفصل على Linux مقابل MaterialCraft."
+      "h": "0b6c7ea4325f",
+      "t": "يبدأ MaterialCraft بمعاينة بدقة 512 بكسل. رفعناها لتطابق Designer، لذا قد يبدو MaterialCraft أسرع عند إعداده الافتراضي. استبعدنا الجولات السابقة ذات الدقات المختلفة. اختبرنا Material Maker مقابل نسخة الويب لـ MaterialCraft على Linux. واستخدم اختبار Designer تطبيق Mac لـ MaterialCraft، لذا لا يمكننا وضع Material Maker على المقياس نفسه."
     },
     "orig:substance-3d-designer:perf.evidence": {
       "h": "807d499e54d6",

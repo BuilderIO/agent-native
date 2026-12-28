@@ -89,8 +89,8 @@ it("shows the measured app and its result before standalone timings", () => {
   expect(speedRatios(data.grid.apps, trial)).toEqual([null, null, null, null]);
 });
 
-// oracle-change: The three two-Mac scores share a trial. Nextcloud keeps its Linux result.
-it("uses the two-Mac sync trial and keeps Nextcloud’s separate Linux grade", () => {
+// oracle-change: Nextcloud shares Syncthing with the three-app Mac trial.
+it("links the two Mac sync tests without displaying a second grade list", () => {
   const guide = alternatives.find((page) => page.slug === "dropbox");
   const review = reviewFor("syncthing");
   assert(guide && review);
@@ -104,7 +104,11 @@ it("uses the two-Mac sync trial and keeps Nextcloud’s separate Linux grade", (
   );
   expect(speed("google-drive")).toBeCloseTo(14.8, 1);
   expect(speed("syncthing")).toBeCloseTo(76.6, 1);
-  expect(speed("nextcloud")).toBeCloseTo(34.44036, 3);
+  // oracle-change: Nextcloud was retimed on Macs and is linked to the Dropbox test through Syncthing.
+  const extra = comparison.fieldwork?.additionalTrials?.[0];
+  expect(extra?.linkThrough).toBe("Syncthing");
+  expect(extra?.apart).toBeFalsy();
+  expect(speed("nextcloud")).toBeCloseTo(49.72593, 3);
   expect(page.score.performance).toBe(speed("syncthing"));
   expect(page.trials[0]?.runs.map((run) => run.app)).toEqual([
     "Syncthing",
@@ -177,15 +181,15 @@ it("keeps all three browsers in the speed comparison on both guides and reviews"
   };
   const chrome = scores("google-chrome");
   const arc = scores("arc");
-  expect(chrome.originalScores.performance).toBeCloseTo(50.5, 2);
+  // oracle-change: The Google Chrome page now uses its own December 28 test; Arc keeps the earlier one.
+  expect(chrome.originalScores.performance).toBeCloseTo(47.28, 2);
   expect(arc.originalScores.performance).toBeNull();
   // oracle-change: The shorter Arc note still excludes Arc from the timed browsers.
   const note =
     "Arc wasn’t timed here, so these grades don’t say how they compare with Arc.";
   for (const page of [chrome, arc]) {
     const brave = page.rows.find((row) => row.id === "brave");
-    expect(brave?.performance).toBeCloseTo(49.33, 2);
-    expect(brave?.performanceRange?.[1]).toBeGreaterThan(50);
+    expect(brave?.performance).toBeCloseTo(page === arc ? 49.33 : 47.41, 2);
     expect(page.rows.find((row) => row.id === "zen")?.performance).toBe(100);
   }
   expect(arc.rows.find((row) => row.id === "zen")?.performanceNote).toBe(note);
@@ -206,13 +210,12 @@ it("keeps all three browsers in the speed comparison on both guides and reviews"
   expect(zenPage.score.performance).toBe(100);
   expect(zenPage.score.performanceNote).toBe(note);
   expect(zenPage.originalScores.performance).toBeNull();
-  for (const page of [bravePage, zenPage]) {
-    expect(page.trials[0]?.runs).toEqual(chrome.fieldwork?.trial?.runs);
-    expect(page.trials[0]?.runs.map(({ app }) => app)).toEqual([
-      "Google Chrome",
-      "Brave",
-      "Zen",
-    ]);
+  for (const [page, guide, apps] of [
+    [bravePage, chrome, ["Google Chrome", "Brave", "Firefox", "Zen"]],
+    [zenPage, arc, ["Google Chrome", "Brave", "Zen"]],
+  ] as const) {
+    expect(page.trials[0]?.runs).toEqual(guide.fieldwork?.trial?.runs);
+    expect(page.trials[0]?.runs.map(({ app }) => app)).toEqual(apps);
   }
 });
 

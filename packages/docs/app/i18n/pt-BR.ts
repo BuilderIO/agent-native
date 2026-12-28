@@ -4771,8 +4771,6 @@ const ptBR = {
       "Testamos apenas o tldraw e o Excalidraw em páginas de teste locais que criamos, com 3.240 assentos por mapa. O AFFiNE ficou fora do teste.",
     drawioTimed:
       "O draw.io conseguiu A por pouco. Sem a primeira rodada, ficaria com B. Ao excluir uma rodada de cada vez, a pontuação variou de 89,9 a 93,0. Avaliamos o draw.io em comparação com o Excalidraw usando oito mapas de 3.240 assentos cada. Os dois editores rodaram localmente e sem conexão com a internet. O Lucidchart ficou fora do teste. A nota A do Excalidraw vem de outro teste com o tldraw.",
-    syncAppsTimed:
-      "Medimos o tempo de sincronização do Syncthing e do Nextcloud entre duas pastas locais no mesmo computador Linux. Incluímos a espera até cada aplicativo detectar as mudanças. Não medimos a velocidade da rede nem testamos o Dropbox ou o Google Drive.",
     mailAppsTimed:
       "Nossas notas de velocidade para o MailCraft e o Thunderbird comparam apenas esses dois apps, no Linux, com 100,000 mensagens inventadas. Cronometramos o app para desktop do MailCraft no Linux. O Outlook não estava nesse teste.",
   },
@@ -4826,6 +4824,7 @@ const ptBR = {
       "No app para desktop do Agent-Native, você pode pedir à IA alterações em {{name}}, com uma conta de IA conectada. Os mods abaixo ainda não estão disponíveis para instalação.",
   },
   guideSections: {
+    publisherImage: "Imagem do desenvolvedor",
     appWithMod: "{{app}} com o mod {{mod}}",
     moreHighlightsOne: "Mais {{count}} destaque de relato de usuário",
     moreHighlightsOther: "Mais {{count}} destaques de relatos de usuários",

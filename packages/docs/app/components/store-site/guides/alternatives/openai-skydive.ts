@@ -86,7 +86,6 @@ export const openaiSkydiveAlternatives: AlternativesGuide = {
           alt: "LibreOffice Calc showing the Harbor Bakery orders sheet with Friday Croissants at 24, after Freefall's first edit attempt on Linux",
           caption:
             "Freefall ran headless for this test, so its window is not shown. The value stayed 24.",
-          source: "https://github.com/walidboulanouar/freefall",
           width: 1600,
           height: 1000,
         },
@@ -164,7 +163,6 @@ export const openaiSkydiveAlternatives: AlternativesGuide = {
           alt: "LibreOffice Calc with Opensky's Thinking bar at the top and the orders sheet unchanged, Friday Croissants still 24",
           caption:
             "Opensky showed Thinking during our first Linux test. No cell changed in that run.",
-          source: "https://github.com/saadkamal/opensky",
           width: 1600,
           height: 1000,
         },
@@ -173,7 +171,6 @@ export const openaiSkydiveAlternatives: AlternativesGuide = {
           alt: "In a separate Mac demo on a made-up Maple Bakery form, Opensky's built-in commands show Done while the delivery note reads Ring the bell and page events log save #1, with no AI model connected",
           caption:
             "In a separate Mac demo, Opensky’s built-in commands typed ‘Ring the bell’ and pressed Enter. The note survived a reload. No AI model ran.",
-          source: "https://github.com/saadkamal/opensky",
           width: 860,
           height: 700,
         },
@@ -241,7 +238,6 @@ export const openaiSkydiveAlternatives: AlternativesGuide = {
           alt: "LibreOffice Calc with DeskDive's Ready and Stop bar and a label reading Friday croissants 24 over the sheet",
           caption:
             "Highlight only: DeskDive labelled the cell without clicking or changing it.",
-          source: "https://github.com/lymvista/DeskDive",
           width: 1600,
           height: 1000,
         },
@@ -306,7 +302,6 @@ export const openaiSkydiveAlternatives: AlternativesGuide = {
           alt: "LibreOffice Calc with the unit price cell for Friday Croissants selected, while the quantity stays 24",
           caption:
             "LocalDive ran from a terminal here, so its window is not shown. It selected the price cell, not the quantity.",
-          source: "https://github.com/EschatiaLabs/localdive",
           width: 1600,
           height: 1000,
         },

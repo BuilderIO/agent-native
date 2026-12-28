@@ -4803,8 +4803,6 @@ const deDE = {
       "Wir haben nur tldraw und Excalidraw getestet. Beide liefen in unseren eigenen lokalen Testseiten mit je 3.240 Plätzen pro Sitzplan. AFFiNE war bei diesem Test nicht dabei.",
     drawioTimed:
       "draw.io erreichte knapp ein A. Ohne die erste Runde wäre es ein B gewesen. Ließen wir jeweils eine Runde weg, lagen die Werte zwischen 89,9 und 93,0 Punkten. Wir haben draw.io mit Excalidraw anhand von acht Sitzplänen mit je 3.240 Plätzen verglichen. Beide Editoren liefen lokal und offline. Lucidchart war nicht dabei. Die Note A für Excalidraw stammt aus dem separaten Test mit tldraw.",
-    syncAppsTimed:
-      "Wir haben Syncthing und Nextcloud mit zwei lokalen Ordnern auf einem Linux-Rechner gemessen. Die Wartezeit, bis die Apps Änderungen bemerken, zählt mit. Wir haben weder die Netzwerkgeschwindigkeit gemessen noch Dropbox oder Google Drive getestet.",
     mailAppsTimed:
       "Unsere Geschwindigkeitsnoten für MailCraft und Thunderbird vergleichen nur diese beiden Apps, unter Linux, mit 100,000 erfundenen Nachrichten. Wir haben die Desktop-App von MailCraft unter Linux gestoppt. Outlook war bei diesem Test nicht dabei.",
   },
@@ -4859,6 +4857,7 @@ const deDE = {
       "In der Agent-Native Desktop-App kannst du die KI um Änderungen an {{name}} bitten, mit einem verbundenen KI-Konto. Die Mods unten sind noch nicht zur Installation verfügbar.",
   },
   guideSections: {
+    publisherImage: "Bild vom Anbieter",
     appWithMod: "{{app}} mit der Mod „{{mod}}“",
     moreHighlightsOne: "{{count}} weiteres Highlight aus Nutzerberichten",
     moreHighlightsOther: "{{count}} weitere Highlights aus Nutzerberichten",

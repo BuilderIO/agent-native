@@ -81,8 +81,8 @@
       "t": "Mac版 MaterialCraft で、つないだブロックと丸みのある立方体に表示された緑の釉薬タイル"
     },
     "rev:materialcraft:perf": {
-      "h": "a4449f3cffef",
-      "t": "**Designer は 3 つの作業すべてをより早く終えた。** 1 つの値を変更した後、カラーマップは Designer では約半秒、MaterialCraft では 1 秒半で更新された。"
+      "h": "d5c97dfe178f",
+      "t": "**Designer は 3 つの作業すべてを MaterialCraft の Mac アプリより早く終えた。** 1 つの値を変更した後、カラーマップは Designer では約半秒、MaterialCraft では 1 秒半で更新された。Material Maker を Designer と直接並べて計測していないため、ここには速度の評価がない。"
     },
     "rev:materialcraft:method[0][0]": {
       "h": "1692883ed0a6",
@@ -385,20 +385,20 @@
       "t": "Substance 3D Designerで作成した石のマテリアル。つながったブロック、円柱に適用した状態、平面画像を表示"
     },
     "orig:substance-3d-designer:perf.summary": {
-      "h": "a4449f3cffef",
-      "t": "**Designer は 3 つの作業すべてをより早く終えた。** 1 つの値を変更した後、カラーマップは Designer では約半秒、MaterialCraft では 1 秒半で更新された。"
+      "h": "d5c97dfe178f",
+      "t": "**Designer は 3 つの作業すべてを MaterialCraft の Mac アプリより早く終えた。** 1 つの値を変更した後、カラーマップは Designer では約半秒、MaterialCraft では 1 秒半で更新された。Material Maker を Designer と直接並べて計測していないため、ここには速度の評価がない。"
     },
     "orig:substance-3d-designer:perf.scope": {
       "h": "c6f60f9b9ed8",
       "t": "1 台の Mac で 4,096 × 4,096 ピクセル、3 ラウンド · 2026 年 12 月 27 日"
     },
     "orig:substance-3d-designer:perf.method": {
-      "h": "8eb6f508c804",
-      "t": "2026 年 12 月 27 日に、メモリ 16 GB と macOS 26.6.2 を搭載した 1 台の M4 Mac 上で Substance 3D Designer 16.1.2 と MaterialCraft 0.5.0 を実行した。どちらも 4,096 × 4,096 ピクセルで動作した。3 ラウンドにわたって先行するアプリを交互に入れ替え、各作業では中央値の所要時間を採用した。編集の計測は、数値を適用するキーから最終カラーマップが更新されるまでとした。Designer では Return、MaterialCraft では数字そのものがそのキーに当たる。"
+      "h": "d6758cf26684",
+      "t": "2026 年 12 月 27 日に、メモリ 16 GB と macOS 26.6.2 を搭載した 1 台の M4 Mac 上で Substance 3D Designer 16.1.2 と MaterialCraft の Mac アプリ (0.5.0) を実行した。どちらも 4,096 × 4,096 ピクセルで動作した。3 ラウンドにわたって先行するアプリを交互に入れ替え、各作業では中央値の所要時間を採用した。編集の計測は、数値を適用するキーから最終カラーマップが更新されるまでとした。Designer では Return、MaterialCraft では数字そのものがそのキーに当たる。"
     },
     "orig:substance-3d-designer:perf.limits": {
-      "h": "9321c3cc2986",
-      "t": "MaterialCraft は 512 ピクセルのプレビューから始まる。Designer に合わせてこれを引き上げたため、デフォルト設定では MaterialCraft の方が速く感じられる可能性がある。解像度の異なる以前の実行結果は除外した。Material Maker の評価は、MaterialCraft との別途実施した Linux テストに基づく。"
+      "h": "0b6c7ea4325f",
+      "t": "MaterialCraft は 512 ピクセルのプレビューから始まる。Designer に合わせてこれを引き上げたため、デフォルト設定では MaterialCraft の方が速く感じられる可能性がある。解像度の異なる以前の実行結果は除外した。Material Maker は Linux 上で MaterialCraft の Web 版と比較した。Designer のテストでは MaterialCraft の Mac アプリを使ったため、Material Maker を同じ尺度には載せられない。"
     },
     "orig:substance-3d-designer:perf.evidence": {
       "h": "807d499e54d6",

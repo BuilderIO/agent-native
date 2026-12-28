@@ -864,25 +864,17 @@
       "h": "a35078f51d6b",
       "t": "Nous avons utilisé le mode de diffusion en continu, le chronomètre a donc inclus le téléchargement des fichiers à l'ouverture."
     },
-    "cmp:dropbox:add[0].gn[Syncthing]": {
-      "h": "1181ce79c966",
-      "t": "Nous avons chronométré les deux extrémités sur une seule machine Linux. Les attentes incluent le temps que chaque application a mis à remarquer les changements. Dropbox et Google Drive ne faisaient pas partie de ce test Linux."
-    },
-    "cmp:dropbox:add[0].gn[Nextcloud]": {
-      "h": "1181ce79c966",
-      "t": "Nous avons chronométré les deux extrémités sur une seule machine Linux. Les attentes incluent le temps que chaque application a mis à remarquer les changements. Dropbox et Google Drive ne faisaient pas partie de ce test Linux."
-    },
     "cmp:dropbox:add[0].scope": {
-      "h": "b2dbdd7905a0",
-      "t": "Temps médian jusqu’à ce que le deuxième dossier contienne une copie complète, cinq essais · 26 décembre 2026"
+      "h": "07fe249648f4",
+      "t": "Médiane de sept séries par tâche · Mac · 27 décembre 2026"
     },
     "cmp:dropbox:add[0].summary": {
-      "h": "b371377cac72",
-      "t": "Syncthing a déplacé 400 petits fichiers vers un second dossier bien plus vite que Nextcloud, et un fichier de 1 GiB est arrivé en bien moins de la moitié du temps. Modifier une petite partie de ce fichier a pris presque aussi longtemps que tout envoyer dans les deux cas, donc les petites modifications ne vous font pas gagner beaucoup de temps."
+      "h": "3cc13e81d6a3",
+      "t": "**Entre deux Mac, Syncthing a été plus rapide que Nextcloud pour transférer 400 petits fichiers et détecter une modification.** Un fichier de 256 Mio est arrivé en un temps comparable avec les deux."
     },
     "cmp:dropbox:add[0].method": {
-      "h": "f0a38ff4d01b",
-      "t": "Nous avons chronométré Syncthing 2.2.0 et Nextcloud Desktop 35.0.7 à partir du moment où nous avons placé les fichiers dans un dossier jusqu’à ce que le deuxième ordinateur dispose d’une copie complète. Nous avons vérifié deux fois chaque fichier par somme de contrôle. Les deux côtés fonctionnaient sur une seule machine Linux, avec six processeurs logiques et 24 GiB de mémoire chacun. Nextcloud Server 35.0.4, MariaDB 12.3.4 et Redis 8.12.2 partageaient la capacité allouée au côté récepteur. Nous avons alterné l’ordre de lancement des applications et varié le délai avant chaque essai. Syncthing utilisait une connexion directe, avec la découverte globale, les relais, le parcours NAT, les rapports d’utilisation et les rapports de plantage désactivés. Nous avons conservé les intervalles de vérification par défaut. Syncthing attend 10 secondes pour regrouper les modifications locales. Par défaut, Nextcloud Desktop vérifie les modifications sur le serveur toutes les 30 secondes. Une modification effectuée juste avant la vérification suivante peut arriver bien plus vite qu’une modification effectuée juste après. Sur cinq essais, les 400 fichiers ont pris de 12.0 à 13.9 secondes avec Syncthing et de 32.4 à 55.8 secondes avec Nextcloud. Le fichier de 1 GiB a pris de 15.6 à 18.4 secondes avec Syncthing et de 30.1 à 54.1 secondes avec Nextcloud. Après la modification, Syncthing a pris de 15.94 à 15.96 secondes et Nextcloud de 28.6 à 52.6 secondes."
+      "h": "0f8e593f8360",
+      "t": "Le 27 décembre 2026, nous avons synchronisé des fichiers entre deux Mac mini M4 avec 16 Go de mémoire et macOS 26.6.2 sur le même réseau, avec Syncthing 2.2.0 et Nextcloud Desktop 35.0.7 avec Nextcloud Server 35.0.4 sur le Mac émetteur. Nous avons chronométré chaque enregistrement jusqu’à ce que le second Mac ait une copie complète et identique, vérifiée par SHA-256. Nous avons utilisé 400 fichiers de 16 Kio dans 20 dossiers, un fichier de 256 Mio et une modification de 8 Mio au milieu de ce fichier. Chaque application a effectué chaque tâche sept fois, en alternant celle qui commençait, et le temps médian compte. Avant chaque enregistrement, nous avons attendu entre 31 et 60 secondes au hasard. Le client Nextcloud interroge le serveur environ toutes les 30 secondes et nous n’avons pas ajouté son service de notification, donc ses temps varient beaucoup. Syncthing s’est connecté directement et attend environ 10 secondes avant de synchroniser. Une série de Nextcloud s’est arrêtée quand notre propre connexion au serveur a lâché ; nous avons donc refait le gros fichier et la modification. C’était un test distinct de celui avec Dropbox et Google Drive, sur d’autres Mac du même type. Syncthing figurait dans les deux et nous a servi à placer Nextcloud sur la même échelle."
     }
   }
 }

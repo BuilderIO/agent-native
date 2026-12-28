@@ -864,25 +864,17 @@
       "h": "a35078f51d6b",
       "t": "Usamos o modo de streaming, então o tempo incluiu o download dos arquivos ao abrir."
     },
-    "cmp:dropbox:add[0].gn[Syncthing]": {
-      "h": "1181ce79c966",
-      "t": "Medimos as duas pontas em uma única máquina Linux. As esperas incluem o tempo que cada aplicativo levou para notar as mudanças. O Dropbox e o Google Drive não fizeram parte deste teste no Linux."
-    },
-    "cmp:dropbox:add[0].gn[Nextcloud]": {
-      "h": "1181ce79c966",
-      "t": "Medimos as duas pontas em uma única máquina Linux. As esperas incluem o tempo que cada aplicativo levou para notar as mudanças. O Dropbox e o Google Drive não fizeram parte deste teste no Linux."
-    },
     "cmp:dropbox:add[0].scope": {
-      "h": "b2dbdd7905a0",
-      "t": "Tempo mediano até a segunda pasta ter uma cópia completa, cinco rodadas · 26 de dezembro de 2026"
+      "h": "07fe249648f4",
+      "t": "Mediana de sete rodadas por tarefa · Mac · 27 de dezembro de 2026"
     },
     "cmp:dropbox:add[0].summary": {
-      "h": "b371377cac72",
-      "t": "O Syncthing moveu 400 arquivos pequenos para uma segunda pasta bem mais rápido que o Nextcloud, e um arquivo de 1 GiB chegou em bem menos da metade do tempo. Mudar uma parte pequena daquele arquivo levou quase o mesmo tempo que enviar tudo nos dois, então edições pequenas não economizam muito tempo."
+      "h": "3cc13e81d6a3",
+      "t": "**Entre dois Macs, o Syncthing foi mais rápido que o Nextcloud ao transferir 400 arquivos pequenos e detectar uma alteração.** Um arquivo de 256 MiB chegou em um tempo parecido nos dois."
     },
     "cmp:dropbox:add[0].method": {
-      "h": "f0a38ff4d01b",
-      "t": "Medimos o tempo do Syncthing 2.2.0 e do Nextcloud Desktop 35.0.7 desde o momento em que colocamos os arquivos em uma pasta até o segundo computador ter uma cópia completa. Conferimos cada arquivo duas vezes usando checksum. As duas pontas rodaram em uma máquina Linux com seis CPUs lógicas e 24 GiB de memória por lado. Nextcloud Server 35.0.4, MariaDB 12.3.4 e Redis 8.12.2 compartilharam o limite de recursos do lado que recebeu os arquivos. Alternamos qual app rodava primeiro e variamos o intervalo antes de cada tarefa. O Syncthing usou uma conexão direta, com descoberta global, retransmissores, travessia de NAT, relatórios de uso e relatórios de falhas desativados. Mantivemos os intervalos de verificação padrão. O Syncthing espera 10 segundos para agrupar alterações locais. Por padrão, o Nextcloud Desktop verifica se há alterações no servidor a cada 30 segundos. Uma alteração feita pouco antes da próxima verificação pode chegar bem mais rápido do que uma feita logo depois dela. Ao longo de cinco rodadas, os 400 arquivos levaram de 12.0 a 13.9 segundos no Syncthing e de 32.4 a 55.8 no Nextcloud. O arquivo de 1 GiB levou de 15.6 a 18.4 segundos no Syncthing e de 30.1 a 54.1 no Nextcloud. Após a edição, o Syncthing levou de 15.94 a 15.96 segundos e o Nextcloud, de 28.6 a 52.6."
+      "h": "0f8e593f8360",
+      "t": "Em 27 de dezembro de 2026, sincronizamos arquivos entre dois Mac mini M4 com 16 GB de memória e macOS 26.6.2 na mesma rede, com o Syncthing 2.2.0 e o Nextcloud Desktop 35.0.7 com o Nextcloud Server 35.0.4 no Mac remetente. Cronometramos cada gravação até o segundo Mac ter uma cópia completa e idêntica, conferida por SHA-256. Usamos 400 arquivos de 16 KiB em 20 pastas, um arquivo de 256 MiB e uma alteração de 8 MiB no meio desse arquivo. Cada app fez cada tarefa sete vezes, alternamos qual começava e vale o tempo do meio. Antes de cada gravação esperamos de 31 a 60 segundos, ao acaso. O cliente do Nextcloud consulta o servidor cerca de a cada 30 segundos e não adicionamos o serviço de push, por isso seus tempos variam muito. O Syncthing se conectou diretamente e espera cerca de 10 segundos antes de sincronizar. Uma rodada do Nextcloud parou quando nossa própria conexão com o servidor caiu, então refizemos o arquivo grande e a alteração. Foi um teste separado do teste com Dropbox e Google Drive, em outros Macs do mesmo tipo. O Syncthing participou dos dois e o usamos para colocar o Nextcloud na mesma escala."
     }
   }
 }

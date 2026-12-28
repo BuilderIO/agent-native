@@ -105,8 +105,8 @@
       "t": "Figma sert de référence pour son propre format : sa compatibilité indique donc « Format natif ». La note globale n’en tient pas compte."
     },
     "rev:openpencil:method[1][0]": {
-      "h": "dbf546845db8",
-      "t": "Get installe l’application web. Nous avons essayé 21 créations dans l’application de bureau OpenPencil 0.18.0 et enregistré 20 copies sur le Mac. Une création a expiré sous Linux, et nous n’avons pas compté son nouvel essai."
+      "h": "77d0fa3aacb0",
+      "t": "Get installe l’application web. Pour une vérification distincte du code, nous avons copié une carte de 320 × 148 pixels depuis la démo web en mode CSS. Nous avons ouvert le HTML, monté le composant React avec son module CSS fourni et compilé le fichier Vue. Nous n’avons pas modifié le code généré. Dans Chromium, avec une fenêtre de 390 pixels de large, les trois versions correspondaient aux trois lignes de texte de l’original, à la marge intérieure de 24 pixels, aux espacements de 12 pixels et au rayon d’angle de 16 pixels. Inter était installée localement. Nous n’avons testé ni le redimensionnement adaptatif ni l’export de code depuis l’application de bureau. Nous avons essayé 21 créations dans l’application de bureau OpenPencil 0.18.0 et enregistré 20 copies sur le Mac. Une création a expiré sous Linux, et nous n’avons pas compté son nouvel essai."
     },
     "rev:openpencil:method[2][0]": {
       "h": "66a07647c154",
@@ -285,8 +285,8 @@
       "t": "Figma affiche ces valeurs en CSS, tandis qu'OpenPencil affiche du Design JSX."
     },
     "rev:openpencil:story:developer-handoff.b[3].t[0]": {
-      "h": "953be25eb75b",
-      "t": "Pour mesurer les éléments d’une mise en page, Figma propose une vue d’inspection plus complète, et le Mode Dev complet nécessite une licence Dev ou Full. OpenPencil propose l’export HTML, React et Vue, mais nous n’avons pas essayé de réutiliser ce code."
+      "h": "3870de86a283",
+      "t": "Pour mesurer les éléments d’une mise en page, Figma propose une vue d’inspection plus complète, et le Mode Dev complet nécessite une licence Dev ou Full. Dans la démo web d’OpenPencil, nous avons copié une carte statique en HTML, React et Vue. Les trois ont conservé le texte, la taille, les espacements et les coins arrondis. Pour React, nous avons dû séparer le code copié en un composant et un module CSS."
     },
     "rev:openpencil:story:developer-handoff.credit[0]": {
       "h": "4d0b5206c28b",

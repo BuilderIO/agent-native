@@ -105,8 +105,8 @@
       "t": "Figma es la referencia de su propio formato, así que en Compatibilidad aparece «Formato nativo». La nota general no la tiene en cuenta."
     },
     "rev:openpencil:method[1][0]": {
-      "h": "dbf546845db8",
-      "t": "Get instala la aplicación web. Probamos 21 diseños en la aplicación de escritorio OpenPencil 0.18.0 y guardamos 20 copias en el Mac. Un diseño agotó el tiempo de espera en Linux y no contamos su repetición."
+      "h": "77d0fa3aacb0",
+      "t": "Get instala la aplicación web. Para una comprobación aparte del código, copiamos una tarjeta de 320 × 148 píxeles desde la demo web en modo CSS. Abrimos el HTML, montamos el componente de React con su módulo CSS incluido y compilamos el archivo de Vue. Dejamos intacto el código generado. En Chromium con un ancho de ventana de 390 píxeles, las tres versiones coincidieron con las tres líneas de texto del original, el relleno de 24 píxeles, los espacios de 12 píxeles y el radio de esquina de 16 píxeles. Inter estaba instalada localmente. No probamos el ajuste adaptable ni la exportación de código en la aplicación de escritorio. Probamos 21 diseños en la aplicación de escritorio OpenPencil 0.18.0 y guardamos 20 copias en el Mac. Un diseño agotó el tiempo de espera en Linux y no contamos su repetición."
     },
     "rev:openpencil:method[2][0]": {
       "h": "66a07647c154",
@@ -285,8 +285,8 @@
       "t": "Figma muestra esos valores como CSS, mientras que OpenPencil muestra Design JSX."
     },
     "rev:openpencil:story:developer-handoff.b[3].t[0]": {
-      "h": "953be25eb75b",
-      "t": "Para medir un diseño, Figma ofrece una vista de inspección más completa, y el modo Dev completo requiere una licencia Dev o Full. OpenPencil permite exportar a HTML, React y Vue, pero no hemos probado si se puede reutilizar ese código."
+      "h": "3870de86a283",
+      "t": "Para medir un diseño, Figma ofrece una vista de inspección más completa, y el modo Dev completo requiere una licencia Dev o Full. En la demo web de OpenPencil, copiamos una tarjeta estática en HTML, React y Vue. Las tres conservaron el texto, el tamaño, el espaciado y las esquinas redondeadas. En React, tuvimos que dividir el código copiado en un componente y un módulo CSS."
     },
     "rev:openpencil:story:developer-handoff.credit[0]": {
       "h": "4d0b5206c28b",

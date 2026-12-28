@@ -327,11 +327,6 @@ function sharedSpeed(slug: string, name: string, reviewId?: string) {
       source: "vs-code",
       note: "VS Code (OSS) has its speed grade from our December 24 test. It wasn’t in the test with Cursor.",
     };
-  if (slug === "final-cut-pro" && name === "Shotcut")
-    return {
-      source: "capcut",
-      note: `${name} got its speed letter in our test with CapCut. Final Cut Pro wasn’t in that test. The letter covers several jobs, and the export times on this page are a separate measurement.`,
-    };
   if (
     slug === "premiere-pro" &&
     reviewId &&
@@ -345,12 +340,6 @@ function sharedSpeed(slug: string, name: string, reviewId?: string) {
     return {
       source: "capcut",
       note: `FilmCraft got its speed letter in our test with CapCut. Premiere Pro wasn’t in that test. ${filmcraftNote} ${startScreens}`,
-      replacesSourceNote: true,
-    };
-  if (slug === "final-cut-pro" && name === "FilmCraft")
-    return {
-      source: "capcut",
-      note: `FilmCraft got its speed letter in our test with CapCut. Final Cut Pro wasn’t in that test. ${filmcraftNote} That web edition stopped working twice with 4K files while we prepared another test. ${startScreens}`,
       replacesSourceNote: true,
     };
   if (

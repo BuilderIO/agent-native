@@ -45,8 +45,8 @@
       "t": "**SolidCraft는 출력할 부품을 계획하는 신규 제작에 잘 맞습니다.** 스케치는 편집 가능하게 유지되며 STL, 3MF, 다중 뷰 도면을 내보냅니다.\n\n취미 프로젝트의 경우 SOLIDWORKS는 연간 $48짜리 Makers 에디션도 제공합니다. 상용 SOLIDWORKS는 네이티브 Makers 파일을 열 수 없습니다.\n\n**고객이 스케치나 어셈블리를 수정해야 한다면 SOLIDWORKS를 유지하세요.** STEP 사본은 설계 이력을 남기지 않습니다.\n\n밀링용 절삭을 계획해야 한다면 SOLIDWORKS는 구독에 기본 밀링 기능을 포함합니다. FreeCAD는 그 작업에 쓸 수 있는 무료 옵션입니다."
     },
     "rev:solidcraft:feedback": {
-      "h": "9008acde0202",
-      "t": "SolidCraft 0.69.1과 SOLIDWORKS Design Standard를 비교했습니다. 단축키, 도면 시트, 데스크톱 채팅, 메시 내보내기는 SolidCraft 문서를 참고했습니다."
+      "h": "2d92fafb702d",
+      "t": "SolidCraft 0.69.1과 SOLIDWORKS Design Standard를 비교했습니다. 단축키, 도면 시트, 데스크톱 채팅, 3MF 내보내기는 SolidCraft 문서를 참고했습니다."
     },
     "rev:solidcraft:desc": {
       "h": "a94af6c76380",
@@ -93,8 +93,8 @@
       "t": "플러그인 없이 Linux의 SolidCraft 0.73.0에서 STEP 제어 파일은 열렸지만, 확인된 .sldprt 부품 10개는 하나도 열리지 않았습니다. 파일 열기만 확인했습니다."
     },
     "rev:solidcraft:method[2][0]": {
-      "h": "c849887e3564",
-      "t": "SolidCraft 0.62.0에서 단면 뷰를 저장했습니다. 메시 내보내기 이미지는 0.69.1의 선택 항목을 보여 줍니다. 두 이미지는 모두 웹 앱에서 가져왔습니다."
+      "h": "a62f017175b1",
+      "t": "SolidCraft 0.62.0에서 단면 뷰를 저장했습니다. 메시 내보내기 이미지는 0.69.1의 선택 항목을 보여 줍니다. 두 이미지는 모두 웹 앱에서 가져왔습니다. 플레이트는 SolidCraft 0.75.0의 Mac 명령줄 도구로 따로 내보냈습니다. 두 STL 메시 모두 닫힌 상태였고 부피 오차는 0.01% 미만이었습니다. 각 파일을 PrusaSlicer 2.7.2에서 열어 레이어당 0.2 mm로 슬라이싱했습니다. 40개 레이어 전체의 툴패스와 1, 20, 40번째 레이어의 미리보기를 확인했습니다. 데스크톱 내보내기 창이나 슬라이서 직접 연결은 테스트하지 않았습니다."
     },
     "rev:solidcraft:method[3][0]": {
       "h": "9576d3bcdc23",
@@ -157,8 +157,8 @@
       "t": "STL 확인됨, 3MF 문서화됨"
     },
     "rev:solidcraft:compat.table.row[2].c[1]": {
-      "h": "f27cfe9ed2c3",
-      "t": "구멍이 2개인 플레이트가 STL로 치수를 유지했습니다. 슬라이서를 사용하거나 부품을 출력하지는 않았습니다."
+      "h": "460e97e3e64e",
+      "t": "두 STL 파일 모두 PrusaSlicer에서 플레이트 치수를 유지했습니다. 두 구멍은 모든 레이어에서 열린 상태를 유지했습니다. 부품을 출력하지는 않았습니다."
     },
     "rev:solidcraft:compat.table.row[3].c[0]": {
       "h": "a18be42bfcd3",
@@ -253,8 +253,8 @@
       "t": ". EasyPrint는 부품을 온라인 슬라이서에 업로드하며 Printables 로그인이 필요합니다."
     },
     "rev:solidcraft:story:3d-printing.b[2].t[0]": {
-      "h": "53c08ba51e6b",
-      "t": "SolidCraft의 Mac 명령줄 도구(0.75.0)는 구멍이 2개인 60 × 40 × 8 mm 플레이트를 내보냈습니다. 표준 STL 파일과 가장 정밀한 STL 파일 모두 닫힌 메쉬였고 치수가 올바랐으며 부피 오차가 0.01% 미만이었습니다. 데스크톱 내보내기 창이나 3MF는 테스트하지 않았습니다."
+      "h": "d9c352d467d9",
+      "t": "SolidCraft의 Mac 명령줄 도구로 만든 표준 및 최고 정밀도 STL 파일 모두 PrusaSlicer에서 60 × 40 × 8 mm로 측정되었습니다. 각 파일에서 두 구멍 모두 40개 레이어 전체에 걸쳐 열려 있었습니다. 부품을 출력하거나 3MF를 테스트하지는 않았습니다."
     },
     "rev:solidcraft:story:3d-printing.b[3].img[0].alt": {
       "h": "18cc7316a736",

@@ -105,8 +105,8 @@
       "t": "Figma 是自身格式的基准，因此兼容性显示为“原生格式”。总体评分不计入这一项。"
     },
     "rev:openpencil:method[1][0]": {
-      "h": "dbf546845db8",
-      "t": "选择 Get 会安装网页版应用。我们在 OpenPencil 0.18.0 的桌面应用中测试了 21 个设计，并在 Mac 上保存了 20 份副本。有一个设计在 Linux 上超时，我们没有把它的重复项计入。"
+      "h": "77d0fa3aacb0",
+      "t": "选择 Get 会安装网页版应用。在一次单独的代码检查中，我们以 CSS 模式从网页演示版复制了一张 320 × 148 像素的卡片。我们打开了 HTML，连同随附的 CSS 模块挂载了 React 组件，并编译了 Vue 文件。我们没有改动生成的代码。在窗口宽度为 390 像素的 Chromium 中，三个版本都与原稿的三行文字、24 像素内边距、12 像素间距和 16 像素圆角半径一致。本地已安装 Inter 字体。我们没有测试响应式缩放或桌面端代码导出。我们在 OpenPencil 0.18.0 的桌面应用中测试了 21 个设计，并在 Mac 上保存了 20 份副本。有一个设计在 Linux 上超时，我们没有把它的重复项计入。"
     },
     "rev:openpencil:method[2][0]": {
       "h": "66a07647c154",
@@ -285,8 +285,8 @@
       "t": "Figma 将这些值显示为 CSS，而 OpenPencil 显示的是 Design JSX。"
     },
     "rev:openpencil:story:developer-handoff.b[3].t[0]": {
-      "h": "953be25eb75b",
-      "t": "要查看整个布局的尺寸，Figma 提供了更完整的检查视图；完整 Dev Mode 需要 Dev 或 Full 席位。OpenPencil 支持导出 HTML、React 和 Vue，但我们没有试过复用导出的代码。"
+      "h": "3870de86a283",
+      "t": "要查看整个布局的尺寸，Figma 提供了更完整的检查视图；完整 Dev Mode 需要 Dev 或 Full 席位。在 OpenPencil 的网页演示版中，我们将一张静态卡片复制为 HTML、React 和 Vue。三者都保留了文字、尺寸、间距和圆角。对于 React，我们需要将复制的代码拆分为组件和 CSS 模块。"
     },
     "rev:openpencil:story:developer-handoff.credit[0]": {
       "h": "4d0b5206c28b",

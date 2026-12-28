@@ -12,8 +12,6 @@ import { CreditLine, creditText } from "./store-picture-credit";
 import { StoreScreenshot } from "./store-tiles";
 import { pictureSizes, StoreVideo } from "./store-video";
 
-export const publisherScreenshot = "Image from the publisher"; // i18n-ignore: English comparison articles only.
-
 /**
  * True only while the measured box, plus the 64px header, 54px section bar
  * and a gap below them, fits the window height. Re-measures on resize and on
@@ -306,11 +304,14 @@ export function InterfaceGallery({
               <InlineText parts={slide.credits} />
             </span>
           )}
-          {!credits.length && slide.source && (
-            <span className={"mt-1 block " + creditText}>
-              <a href={slide.source}>{publisherScreenshot}</a>
-            </span>
-          )}
+          {!credits.length &&
+            !slide.credits?.length &&
+            !note &&
+            slide.source && (
+              <span className={"mt-1 block " + creditText}>
+                <a href={slide.source}>{t("guideSections.publisherImage")}</a>
+              </span>
+            )}
         </figcaption>
       )}
     </figure>

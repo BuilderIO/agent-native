@@ -1488,7 +1488,7 @@ it.each([
   ["photoshop", ["photocraft", "compositor"]],
   ["capcut", ["filmcraft", "shotcut", "kdenlive"]],
   ["premiere-pro", ["filmcraft"]],
-  ["final-cut-pro", ["filmcraft"]],
+  // oracle-change: Final Cut Pro’s page now times FilmCraft itself, so it has no borrowed note.
 ] as const)(
   "keeps %s speed grades with their translated limits",
   async (slug, ids) => {
@@ -1690,39 +1690,44 @@ for (const { slug, names, sources } of [
   );
 }
 
-// oracle-change: The Midjourney page’s grades now come from one test, so it has no two-test notice.
-it.each(["conductor", "tableplus", "substance-3d-designer"])(
+async function germanSpeedPage(slug: string) {
+  const path = "/de-de/apps/alternatives/" + slug + "/";
+  const page = await loader({
+    params: { slug, locale: "de-de" },
+    request: new Request(siteUrl + path),
+  });
+  if (!("title" in page)) throw new Error(path);
+  const messages = await loadDocsMessages("de-DE");
+  assert(messages);
+  const renderPage = (data: typeof page) =>
+    renderToStaticMarkup(
+      <AgentNativeI18nProvider
+        catalog={docsI18nCatalog}
+        initialLocale="de-DE"
+        initialMessages={messages}
+      >
+        <MemoryRouter initialEntries={[path]}>
+          <StoreAlternatives page={data} />
+        </MemoryRouter>
+      </AgentNativeI18nProvider>,
+    );
+  const checkLinks = (html: string) => {
+    expect(html.includes('id="performance"')).toBe(true);
+    expect(html.split("<tbody")[1]?.split("</tbody>")[0]).toContain(
+      'href="#performance"',
+    );
+  };
+  const html = renderPage(page);
+  checkLinks(html);
+  expect(html.includes("Speed grades here come from two tests")).toBe(false);
+  return { page, html, checkLinks, renderPage };
+}
+
+it.each(["conductor", "tableplus"])(
   "links German %s grades to timings and translates the two-test notice",
   async (slug) => {
-    const path = "/de-de/apps/alternatives/" + slug + "/";
-    const page = await loader({
-      params: { slug, locale: "de-de" },
-      request: new Request(siteUrl + path),
-    });
-    if (!("title" in page)) throw new Error(path);
-    const messages = await loadDocsMessages("de-DE");
-    assert(messages);
-    const renderPage = (data: typeof page) =>
-      renderToStaticMarkup(
-        <AgentNativeI18nProvider
-          catalog={docsI18nCatalog}
-          initialLocale="de-DE"
-          initialMessages={messages}
-        >
-          <MemoryRouter initialEntries={[path]}>
-            <StoreAlternatives page={data} />
-          </MemoryRouter>
-        </AgentNativeI18nProvider>,
-      );
-    const checkLinks = (html: string) => {
-      expect(html.includes('id="performance"')).toBe(true);
-      expect(html.split("<tbody")[1]?.split("</tbody>")[0]).toContain(
-        'href="#performance"',
-      );
-    };
-    const html = renderPage(page);
-    checkLinks(html);
-    expect(html.includes("Speed grades here come from two tests")).toBe(false);
+    const { page, html } = await germanSpeedPage(slug);
+
     expect(
       html.includes(
         page.separateTests?.linked
@@ -1730,19 +1735,32 @@ it.each(["conductor", "tableplus", "substance-3d-designer"])(
           : "kommt in zwei Vergleichen vor",
       ),
     ).toBe(true);
-    if (slug === "midjourney") {
-      const fieldwork = page.fieldwork;
-      assert(fieldwork?.trial);
-      checkLinks(
-        renderPage({
-          ...page,
-          fieldwork: {
-            ...fieldwork,
-            trial: undefined,
-            additionalTrials: [fieldwork.trial],
-          },
-        }),
-      );
-    }
   },
 );
+
+// oracle-change: Designer has one graded trial. The web comparison supplies no Material Maker grade.
+it("links German Designer timings and calculates Material Maker’s overall without speed", async () => {
+  const { page, html } = await germanSpeedPage("substance-3d-designer");
+  expect(page.separateTests).toBeFalsy();
+  expect(html).toContain("Material Maker nicht direkt gegen Designer gemessen");
+  const maker = html.split('id="score-material-maker"')[1]?.split("</tr>")[0];
+  expect(maker).toContain("49.8");
+  expect(maker).toContain("Nicht getestet");
+  expect(maker).not.toContain('href="#performance"');
+});
+
+it("links German Midjourney grades to a chart supplied only as an additional trial", async () => {
+  const { page, checkLinks, renderPage } = await germanSpeedPage("midjourney");
+  const fieldwork = page.fieldwork;
+  assert(fieldwork?.trial);
+  checkLinks(
+    renderPage({
+      ...page,
+      fieldwork: {
+        ...fieldwork,
+        trial: undefined,
+        additionalTrials: [fieldwork.trial],
+      },
+    }),
+  );
+});

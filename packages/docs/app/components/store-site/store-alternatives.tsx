@@ -106,11 +106,7 @@ import {
   SectionNav,
 } from "./store-guide-parts";
 import { Highlights, Recommendation } from "./store-highlights";
-import {
-  InterfaceGallery,
-  publisherScreenshot,
-  useMeasuredFit,
-} from "./store-interface-gallery";
+import { InterfaceGallery, useMeasuredFit } from "./store-interface-gallery";
 import {
   publisherScreens,
   interfaceReferences,
@@ -1814,7 +1810,7 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
                   href={item.source}
                   className="text-sm underline underline-offset-4"
                 >
-                  {article.source}
+                  {t("guideSections.publisherImage")}
                 </a>
               </div>
             ))}
@@ -2122,7 +2118,6 @@ const article = {
   suiteScope:
     "The GenOffice example covers one edit from the command line. LibreOffice’s command-line tool saved 20 files without edits. The ONLYOFFICE example comes from its documentation. None of these examples affects the grades above.",
   samples: "Sample files",
-  source: publisherScreenshot,
   more: "Learn more about ",
   view: "See the ",
   workspace: " interface",

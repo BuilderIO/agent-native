@@ -4709,8 +4709,6 @@ const enUS = {
       "We tested local copies of tldraw and Excalidraw inside our own test pages, with 3,240 seats per chart. AFFiNE wasn’t in this test.",
     drawioTimed:
       "draw.io barely earned an A. Without round one it would get a B. Leaving out one round at a time gave scores from 89.9 to 93.0. We graded draw.io against Excalidraw on eight seating charts with 3,240 seats each. Both editors ran locally and offline. Lucidchart wasn’t in this test. Excalidraw’s A comes from the separate test with tldraw.",
-    syncAppsTimed:
-      "We timed Syncthing and Nextcloud between two local folders on one Linux machine. The times include waiting for each app to notice changes. We didn’t measure network speed or test Dropbox or Google Drive.",
     mailAppsTimed:
       "Our speed grades for MailCraft and Thunderbird compare those two apps only, on Linux, with 100,000 made-up messages. We timed MailCraft’s desktop app on Linux. Outlook wasn’t in that test.",
   },
@@ -4763,6 +4761,7 @@ const enUS = {
       "In the Agent-Native desktop app, you can ask AI for changes to {{name}}, with an AI account connected. The mods below aren’t available to install yet.",
   },
   guideSections: {
+    publisherImage: "Image from the publisher",
     appWithMod: "{{app}} with the {{mod}} mod",
     moreHighlightsOne: "{{count}} more user report highlight",
     moreHighlightsOther: "{{count}} more user report highlights",

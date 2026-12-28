@@ -125,8 +125,8 @@
       "t": "**Redimensione uma peça a partir do esboço.** O SolidCraft explica como a alteração de uma dimensão atualiza os recursos que dependem dela."
     },
     "alt:solidworks:app:solidcraft.rev.good[1]": {
-      "h": "eeba4f555365",
-      "t": "**Use seu próprio slicer.** A ferramenta de linha de comando do SolidCraft para Mac exportou uma placa de dois furos como STL, com as dimensões corretas. O SolidCraft também lista exportação 3MF. Não tentamos o 3MF nem imprimimos a peça."
+      "h": "9074fd8796ce",
+      "t": "**Use seu próprio slicer.** No PrusaSlicer, os dois arquivos STL gerados pela ferramenta de linha de comando para Mac do SolidCraft mantiveram as dimensões da placa e os dois furos permaneceram abertos em todas as 40 camadas. Não tentamos o 3MF nem imprimimos a peça."
     },
     "alt:solidworks:app:solidcraft.rev.good[2]": {
       "h": "e959a73bed36",
@@ -489,8 +489,8 @@
       "t": "**O SolidCraft oferece o básico para projetar uma peça para impressão 3D.** O FreeCAD também permite planejar cortes para uma fresadora.\n\nMantenha os arquivos SOLIDWORKS originais se precisar editar esboços ou vínculos da montagem. Uma cópia STEP não preserva nenhum dos dois."
     },
     "cmp:solidworks:takeaway": {
-      "h": "8206f02247d9",
-      "t": "**Fique com o SOLIDWORKS se clientes precisam de um conjunto editável de volta.** Você também pode mudar um esboço e levar essa mudança para seus designs existentes.\n\n**Experimente o SolidCraft para peças novas que você vai imprimir em 3D.** Ele exporta STL e 3MF para seu fatiador, embora não tenhamos testado nenhuma das exportações.\n\n**Experimente o FreeCAD se você quer modelar uma peça e planejar a usinagem em um aplicativo gratuito para desktop.** Chapa metálica precisa do complemento separado SheetMetal e de uma dependência do Python."
+      "h": "1e2049bc3eba",
+      "t": "**Fique com o SOLIDWORKS se clientes precisam de um conjunto editável de volta.** Você também pode mudar um esboço e levar essa mudança para seus designs existentes.\n\n**Experimente o SolidCraft para peças novas que você vai imprimir em 3D.** Nossos arquivos STL mantiveram os dois furos abertos no PrusaSlicer. O SolidCraft também lista exportação 3MF. Não testamos 3MF nem imprimimos a peça.\n\n**Experimente o FreeCAD se você quer modelar uma peça e planejar a usinagem em um aplicativo gratuito para desktop.** Chapa metálica precisa do complemento separado SheetMetal e de uma dependência do Python."
     },
     "cmp:solidworks:method": {
       "h": "3c3cabe15f12",

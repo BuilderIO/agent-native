@@ -645,20 +645,20 @@
       "t": "无需重新编码视频即可裁剪录制内容"
     },
     "orig:final-cut-pro:perf.summary": {
-      "h": "67a439fd5512",
-      "t": "**如果你经常等导出，就选 Final Cut Pro。** 就连一分钟的影片，Kdenlive 也让我们等得更久；五分钟的影片差距更大。\n\n在时间线上移动，两款都不会拖你后腿。Kdenlive 在这一点上稍快一点，两款打开一个十分钟项目都大约需要五秒。"
+      "h": "c1f47f90b201",
+      "t": "**Final Cut Pro 的导出速度远快于免费编辑器。** 一分钟的影片它用了约 6 秒，Kdenlive 用了 17 秒，Shotcut 32 秒，FilmCraft 74 秒。\n\n打开十分钟的项目并在其中跳转，FilmCraft 最快。"
     },
     "orig:final-cut-pro:perf.scope": {
-      "h": "ec32621fadc7",
-      "t": "三项任务的中位用时；Final Cut Pro 测试五轮，Kdenlive 测试三轮 · 2026 年 12 月 25 日和 26 日"
+      "h": "687ff6d246bd",
+      "t": "三项任务的中位时间，四款编辑器各三轮，同一台 Mac · 2026 年 12 月 27 日和 28 日"
     },
     "orig:final-cut-pro:perf.method": {
-      "h": "5e75d331c676",
-      "t": "我们于 2026 年 12 月 25 日测试了 Final Cut Pro 13.0.1，并于 12 月 26 日测试了 Kdenlive 26.12.0。两者使用同一型号的 MacBook Pro（M5 Pro，18 核，48 GB 内存，macOS 27.2）。Final Cut Pro 测试五轮，Kdenlive 测试三轮，取中间值。每个软件每项任务得 0.1 分，不扣分；每次跳转得 0.1 分；只有至少一个软件耗时达到一秒的任务才计入。打开项目的计时从发出第一个命令开始，到屏幕上完成的十分钟剪辑不再变化为止，测试时软件已在运行。测试跳转时，我们在两个软件中都点击时间线上的相同八个位置，并将八次等待时间相加，每次都计时到最终画面显示为止。导出测试使用单独的一段一分钟剪辑，分辨率为 1080p，帧率为每秒 25 帧，格式为 H.264。计时到输出文件最后一次发生变化为止。剪辑使用 4K 片段、标题和音乐。"
+      "h": "416274fcf7ce",
+      "t": "我们于 2026 年 12 月 27 日和 28 日在同一台 MacBook Pro（M5 Pro，18 核，48 GB 内存，macOS 27.2）上一次性测试了 Final Cut Pro 13.0.1、Kdenlive 26.12.0、FilmCraft 0.21.1 的 Mac 应用和 Shotcut 26.11.15。各应用轮流测试三轮，取中间值。每项任务给每款应用 0.1 秒的宽限（跳转则每次跳转 0.1 秒），不扣分；只有至少一款应用耗时达到一秒的任务才计分。打开时间从确认切换到十分钟剪辑开始，到屏幕不再有任何变化为止，应用事先已在运行。完成这一步 Final Cut Pro 需要三个操作，其他应用需要一个，操作之间的停顿不计入。跳转测试中，我们在时间线上点击相同的八个位置，将八次等待时间相加，每次都等到最终画面出现。导出使用另一个一分钟的剪辑，格式为 1080p、每秒 25 帧的 ProRes 422 Proxy，带立体声，到成品文件最后一次变化时结束。剪辑使用相同的源文件、一个标题和音乐。"
     },
     "orig:final-cut-pro:perf.limits": {
-      "h": "fd8f2ec1210d",
-      "t": "两款应用在不同日子运行。我们的 CapCut 对比在另一款 Mac 机型上对 Kdenlive 计时。Kdenlive 用市电运行。Final Cut Pro 的电源来源我们没有记录。Final Cut Pro 打开项目的时间波动最大，从4.5秒到6.8秒不等。跳转时 Final Cut Pro 的画面更大，为597乘336点，对比 Kdenlive 的420乘236点。Final Cut Pro 用它更快的单通道 H.264 设置导出，由其自行选择数据速率。Kdenlive 用 Apple 的硬件编码器以平均20 Mb/s 导出。我们检查了每个导出文件，但没有比较画质。"
+      "h": "b3d73df6a892",
+      "t": "准备期间 Kdenlive 退出了两次。Shotcut 在准备期间退出两次，另有一次发生在一段之后重录的录制过程中。计分时间均未受影响。我们不知道原因出在应用还是测试工具。测试工具停止扫描其文件窗口后，Shotcut 就不再退出。四款应用的画面显示尺寸相同。我们检查了全部 12 个导出文件的时长、格式、标题和声音，但没有比较画质。"
     },
     "orig:final-cut-pro:perf.evidence": {
       "h": "807d499e54d6",
@@ -673,8 +673,8 @@
       "t": "**如果你需要修订现有的素材库，请继续使用 Final Cut Pro**，或依赖连接片段随场景一起移动的方式。在我们的测试中，没有一款免费编辑器能完整打开 Final Cut Pro XML 文件。\n\n**如果你在 Windows 或 Linux 上用多台摄像机拍摄，请考虑 Kdenlive。** 它可以在播放期间在不同角度之间切换，但我们还没有试用过它。\n\n**对于带字幕的单机位剪辑，请选择 Shotcut。** 你可以导入 SRT 文件，或在应用内下载语音模型，我们还没有试用过这种方式。\n\n**如果你熟悉 Premiere Pro 的布局，请试试 FilmCraft 来做一个新的短片剪辑。** 它的制作者称其为 alpha 版本，我们还没有在 Final Cut Pro 中打开过它的文件。"
     },
     "cmp:final-cut-pro:method": {
-      "h": "132eb0e79695",
-      "t": "在 FilmCraft 0.21.1 网页版中，一个设置为在八秒内从 100% 慢放到 25% 的片段，在预览和导出的 MOV 中都以正常速度播放。该版本还导入了两条字幕，并将它们保存到新的 SRT 文件中。它也读取了 11 个 FCPXML 文件。\n\nFilmCraft 的片段和图片展示的是 Mac 应用。\n\n我们在 Mac 上分别用 Kdenlive、独立版 FilmCraft Mac 应用和 Shotcut 打开了同一批脚本生成的项目。字幕取自影片。\n\n我们看到 Kdenlive 的色轮和示波器同时显示。在 FilmCraft 和 Shotcut 中，我们看到了示波器，并查阅文档确认色轮功能。\n\n我们还查看了三个剪辑软件的菜单和工具，检查缺少的功能。点击 Get 会安装 FilmCraft 0.21.1 网页版。\n\n我们在桌面应用之外，通过 macOS 26.6.2 上的 Chrome 159.0.8154.113 运行它。FilmCraft 可以导入 SRT 字幕，并将其另存为独立的 SRT 文件。\n\n在网页版中，导出的 MP4 和 MOV 都保留了字幕和声音。其他功能检查依据开发者文档和公开源代码。\n\n我们使用 FilmCraft 命令行工具将一个 FilmCraft 剪辑导出为 FCPXML，然后在 FilmCraft 中重新打开。Final Cut Pro 13.0.1 仅用于速度测试和拍摄同一批剪辑的图片；我们没有在 FilmCraft 中打开它的项目。\n\n我们也没有试用 Shotcut 或 Kdenlive 的转录功能，也没有试用 Kdenlive 的人物抠像功能。Final Cut Pro 是自身格式的基准，因此兼容性显示为“原生格式”。\n\n总体评分不计入这一项。我们在 Linux 上用 Shotcut 26.11.15 试了一个公开的 FCPXML 示例文件，但它无法打开。\n\n我们在 Kdenlive 26.12.0 中通过 Open、OpenTimelineIO 导入、Add Clip 和拖放尝试打开自己的 FCPXML 1.13 测试项目，但都没有成功。Kdenlive 手册将 Open 列为打开 .kdenlive 项目的方式，并将 OpenTimelineIO 导入列为单独选项。\n\nFinal Cut Pro 的功能详情来自 Apple，用户评论来自链接的报告。Kdenlive 没有代码更改图表，因为我们在 GitHub 上看到的公开副本是一个镜像。\n\n2026 年 12 月 24 日，我们没能完成 Final Cut Pro 和 Kdenlive 的公平速度测试。在查看测试用时之前，我们丢弃了三组测试轮次。\n\n随后，Kdenlive 在准备下一组测试时第二次退出。按照我们的规则，计时测试开始前退出两次，就不评定速度分数。\n\nKdenlive 在 2026 年 12 月 24 日退出了三次，但都不是在计时任务期间。第一次是在清理一组已丢弃的测试后，当时它的导出预设窗口还开着。\n\n这次不计入退出次数上限，因为那组测试已经结束。第二次是在设置新的一组测试并打开第一个测试项目时。\n\n第三次是在它的 Open 窗口中，我们正准备输入测试项目的文件夹路径，当时没有打开任何项目。Shotcut 当天在设置过程中退出了两次，都是在第一个项目仍打开时尝试打开第二个测试项目。\n\n我们不知道两个软件为什么退出。我们的测试工具会从外部读取应用窗口，因此无法排除这可能造成了影响。\n\n上文提到的 2026 年 12 月 22 日导出和打开用时来自另一项已完成的测试，仍然有效。2026 年 12 月。"
+      "h": "92b4f38d69d2",
+      "t": "在 FilmCraft 0.21.1 网页版中，一个设置为在八秒内从 100% 慢放到 25% 的片段，在预览和导出的 MOV 中都以正常速度播放。该版本还导入了两条字幕，并将它们保存到新的 SRT 文件中。它也读取了 11 个 FCPXML 文件。\n\nFilmCraft 的片段和图片展示的是 Mac 应用。\n\n我们在 Mac 上分别用 Kdenlive、独立版 FilmCraft Mac 应用和 Shotcut 打开了同一批脚本生成的项目。字幕取自影片。\n\n我们看到 Kdenlive 的色轮和示波器同时显示。在 FilmCraft 和 Shotcut 中，我们看到了示波器，并查阅文档确认色轮功能。\n\n我们还查看了三个剪辑软件的菜单和工具，检查缺少的功能。点击 Get 会安装 FilmCraft 0.21.1 网页版。\n\n我们在桌面应用之外，通过 macOS 26.6.2 上的 Chrome 159.0.8154.113 运行它。FilmCraft 可以导入 SRT 字幕，并将其另存为独立的 SRT 文件。\n\n在网页版中，导出的 MP4 和 MOV 都保留了字幕和声音。其他功能检查依据开发者文档和公开源代码。\n\n我们使用 FilmCraft 命令行工具将一个 FilmCraft 剪辑导出为 FCPXML，然后在 FilmCraft 中重新打开。Final Cut Pro 13.0.1 仅用于速度测试和拍摄同一批剪辑的图片；我们没有在 FilmCraft 中打开它的项目。\n\n我们也没有试用 Shotcut 或 Kdenlive 的转录功能，也没有试用 Kdenlive 的人物抠像功能。Final Cut Pro 是自身格式的基准，因此兼容性显示为“原生格式”。\n\n总体评分不计入这一项。我们在 Linux 上用 Shotcut 26.11.15 试了一个公开的 FCPXML 示例文件，但它无法打开。\n\n我们在 Kdenlive 26.12.0 中通过 Open、OpenTimelineIO 导入、Add Clip 和拖放尝试打开自己的 FCPXML 1.13 测试项目，但都没有成功。Kdenlive 手册将 Open 列为打开 .kdenlive 项目的方式，并将 OpenTimelineIO 导入列为单独选项。\n\nFinal Cut Pro 的功能详情来自 Apple，用户评论来自链接的报告。Kdenlive 没有代码更改图表，因为我们在 GitHub 上看到的公开副本是一个镜像。\n\n上面的 12 月 22 日导出时间来自另一项已完成的测试，仍然有效。2026 年 12 月。"
     },
     "cmp:final-cut-pro:row:magnetic.note": {
       "h": "ec1e9e337b08",
@@ -849,16 +849,12 @@
       "t": "Linux 应用商店，2026年5月"
     },
     "cmp:final-cut-pro:trial.summary": {
-      "h": "67a439fd5512",
-      "t": "**如果你经常等导出，就选 Final Cut Pro。** 就连一分钟的影片，Kdenlive 也让我们等得更久；五分钟的影片差距更大。\n\n在时间线上移动，两款都不会拖你后腿。Kdenlive 在这一点上稍快一点，两款打开一个十分钟项目都大约需要五秒。"
+      "h": "c1f47f90b201",
+      "t": "**Final Cut Pro 的导出速度远快于免费编辑器。** 一分钟的影片它用了约 6 秒，Kdenlive 用了 17 秒，Shotcut 32 秒，FilmCraft 74 秒。\n\n打开十分钟的项目并在其中跳转，FilmCraft 最快。"
     },
     "cmp:final-cut-pro:trial.method": {
-      "h": "cb8cc3d23b7e",
-      "t": "我们于2026年12月25日对 Final Cut Pro 13.0.1 计时，于12月26日对 Kdenlive 26.12.0 计时，两者都在同一款 MacBook Pro 机型上（M5 Pro，18核，48 GB 内存，macOS 27.2）。Final Cut Pro 做了五轮，Kdenlive 做了三轮，取中间耗时。每款应用每项任务有0.1秒不扣分，跳转每跳0.1秒不扣分，且至少有一款应用需要一秒或更久时，该任务才计分。打开从第一条命令开始，直到已运行的应用里那个成片的十分钟剪辑停止在屏幕上变化为止。跳转时，我们在两款应用的时间线上点击了同样的八个位置，把八次等待加总，每次都等到最终画面出现时为止。导出是一个单独的一分钟剪辑，分辨率1080p，每秒25帧，H.264 编码。导出在成片文件最后一次变化时结束。这些剪辑用到4K片段、一个标题和音乐。两款应用在不同日子运行。我们的 CapCut 对比在另一款 Mac 机型上对 Kdenlive 计时。Kdenlive 用市电运行。Final Cut Pro 的电源来源我们没有记录。Final Cut Pro 打开项目的时间波动最大，从4.5秒到6.8秒不等。跳转时 Final Cut Pro 的画面更大，为597乘336点，对比 Kdenlive 的420乘236点。Final Cut Pro 用它更快的单通道 H.264 设置导出，由其自行选择数据速率。Kdenlive 用 Apple 的硬件编码器以平均20 Mb/s 导出。我们检查了每个导出文件，但没有比较画质。"
-    },
-    "cmp:final-cut-pro:trial.gn[Kdenlive]": {
-      "h": "919830a6dd40",
-      "t": "这个评级比较的是 Kdenlive 与 Final Cut Pro。它低于我们在 CapCut 对比中的评级，那里覆盖的是不同的任务。"
+      "h": "bc658f622c70",
+      "t": "我们于 2026 年 12 月 27 日和 28 日在同一台 MacBook Pro（M5 Pro，18 核，48 GB 内存，macOS 27.2）上一次性测试了 Final Cut Pro 13.0.1、Kdenlive 26.12.0、FilmCraft 0.21.1 的 Mac 应用和 Shotcut 26.11.15。各应用轮流测试三轮，取中间值。每项任务给每款应用 0.1 秒的宽限（跳转则每次跳转 0.1 秒），不扣分；只有至少一款应用耗时达到一秒的任务才计分。打开时间从确认切换到十分钟剪辑开始，到屏幕不再有任何变化为止，应用事先已在运行。完成这一步 Final Cut Pro 需要三个操作，其他应用需要一个，操作之间的停顿不计入。跳转测试中，我们在时间线上点击相同的八个位置，将八次等待时间相加，每次都等到最终画面出现。导出使用另一个一分钟的剪辑，格式为 1080p、每秒 25 帧的 ProRes 422 Proxy，带立体声，到成品文件最后一次变化时结束。剪辑使用相同的源文件、一个标题和音乐。准备期间 Kdenlive 退出了两次。Shotcut 在准备期间退出两次，另有一次发生在一段之后重录的录制过程中。计分时间均未受影响。我们不知道原因出在应用还是测试工具。测试工具停止扫描其文件窗口后，Shotcut 就不再退出。四款应用的画面显示尺寸相同。我们检查了全部 12 个导出文件的时长、格式、标题和声音，但没有比较画质。"
     },
     "cmp:final-cut-pro:add[0].metric": {
       "h": "ae8e2f2db3fc",
@@ -871,18 +867,6 @@
     "cmp:final-cut-pro:add[0].method": {
       "h": "dc553e8a87de",
       "t": "2026年12月22日 · 在 M5 Pro MacBook Pro 上，Final Cut Pro 13.0.1、Kdenlive 26.12.0 和 Shotcut 26.11.15 各测试三轮。"
-    },
-    "cmp:final-cut-pro:add[1].metric": {
-      "h": "e1a1c9164e27",
-      "t": "打开项目"
-    },
-    "cmp:final-cut-pro:add[1].summary": {
-      "h": "c487c80e7684",
-      "t": "Shotcut 和 Kdenlive 都在一秒多一点的时间内显示了项目。Final Cut Pro 在已打开的资料库中切换项目，因此它的耗时无法直接比较。"
-    },
-    "cmp:final-cut-pro:add[1].method": {
-      "h": "9239dc7b0bea",
-      "t": "2026年12月22日 · 在 M5 Pro MacBook Pro 上各测试三轮。Kdenlive 和 Shotcut 显示了大约一分钟的内容。"
     },
     "cmp:final-cut-pro:qa[0][0]": {
       "h": "dbf144416fe8",

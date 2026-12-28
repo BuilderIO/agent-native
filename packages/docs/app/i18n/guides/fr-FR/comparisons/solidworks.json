@@ -125,8 +125,8 @@
       "t": "**Redimensionnez une pièce à partir de son esquisse.** SolidCraft explique comment la modification d’une dimension met à jour les fonctions qui en dépendent."
     },
     "alt:solidworks:app:solidcraft.rev.good[1]": {
-      "h": "eeba4f555365",
-      "t": "**Utilisez votre propre trancheur.** L'outil en ligne de commande Mac de SolidCraft a exporté une plaque à deux trous en STL avec les bonnes dimensions. SolidCraft liste aussi l'export 3MF. Nous n'avons ni essayé le 3MF ni imprimé la pièce."
+      "h": "9074fd8796ce",
+      "t": "**Utilisez votre propre trancheur.** Dans PrusaSlicer, les deux fichiers STL issus de l’outil en ligne de commande Mac de SolidCraft ont conservé les dimensions de la plaque et les deux trous sont restés ouverts sur les 40 couches. Nous n’avons ni essayé le 3MF ni imprimé la pièce."
     },
     "alt:solidworks:app:solidcraft.rev.good[2]": {
       "h": "e959a73bed36",
@@ -489,8 +489,8 @@
       "t": "**SolidCraft couvre les bases de la conception d’une pièce destinée à l’impression 3D.** FreeCAD vous permet aussi de planifier des découpes pour une fraiseuse.\n\nConservez les fichiers SOLIDWORKS d’origine si vous devez modifier les esquisses ou les contraintes d’assemblage. Une copie STEP ne les conserve pas."
     },
     "cmp:solidworks:takeaway": {
-      "h": "8206f02247d9",
-      "t": "**Restez avec SOLIDWORKS si vos clients ont besoin d’un assemblage modifiable en retour.** Vous pouvez aussi modifier une esquisse et appliquer ce changement à vos designs existants.\n\n**Essayez SolidCraft pour de nouvelles pièces que vous imprimerez en 3D.** Il exporte en STL et 3MF pour votre trancheur, même si nous n’avons testé aucun des deux exports.\n\n**Essayez FreeCAD si vous voulez modéliser une pièce et planifier l’usinage dans une seule application de bureau gratuite.** La tôle requiert le module séparé SheetMetal et une dépendance Python."
+      "h": "1e2049bc3eba",
+      "t": "**Restez avec SOLIDWORKS si vos clients ont besoin d’un assemblage modifiable en retour.** Vous pouvez aussi modifier une esquisse et appliquer ce changement à vos designs existants.\n\n**Essayez SolidCraft pour de nouvelles pièces que vous imprimerez en 3D.** Nos fichiers STL ont gardé les deux trous ouverts dans PrusaSlicer. SolidCraft liste aussi l’export 3MF. Nous n’avons ni testé le 3MF ni imprimé la pièce.\n\n**Essayez FreeCAD si vous voulez modéliser une pièce et planifier l’usinage dans une seule application de bureau gratuite.** La tôle requiert le module séparé SheetMetal et une dépendance Python."
     },
     "cmp:solidworks:method": {
       "h": "3c3cabe15f12",
