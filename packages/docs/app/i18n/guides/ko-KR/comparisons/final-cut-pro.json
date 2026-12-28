@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:final-cut-pro:lead": {
-      "h": "a7629703b9c0",
-      "t": "**FilmCraft에 자막을 가져가시나요?** SRT 파일로 가져온 자막을 편집하고 새 사본으로 저장할 수 있었습니다."
+      "h": "a008d814f124",
+      "t": "**새 컷을 시작하면 Final Cut 라이브러리를 다시 여는 것보다 선택지가 넓어집니다.** 편집기를 바꾸면 클립이 묶여 있는 방식도 달라집니다."
     },
     "alt:final-cut-pro:quickTake": {
-      "h": "148e3476681a",
-      "t": "**Kdenlive**는 Windows나 Linux에서 멀티캠을 자릅니다. **Shotcut**은 단일 카메라와 자막에 맞습니다. **Final Cut Pro**는 라이브러리와 연결 클립을 위해 남습니다."
+      "h": "583361396c2b",
+      "t": "기존 라이브러리와 연결된 클립을 유지하려면 **Final Cut Pro**를 계속 쓰세요. Windows나 Linux에서 멀티카메라 편집을 하려면 **Kdenlive**를, 자막이 있는 단일 카메라 영상에는 **Shotcut**을 사용하세요."
     },
     "alt:final-cut-pro:overview": {
       "h": "1cf378ff4f20",
@@ -705,8 +705,8 @@
       "t": "Kdenlive의 Object Mask는 Terminal에서 이전 패키지를 설치하기 전까지 Mac에서 충돌을 일으켰습니다. 움직이는 인물은 테스트하지 않았습니다. Shotcut이나 FilmCraft에서는 자동 피사체 분리 기능을 찾지 못했습니다."
     },
     "cmp:final-cut-pro:row:srt.note": {
-      "h": "5d698944889f",
-      "t": "FilmCraft는 자막을 가져와 새 SRT 파일에 저장했습니다."
+      "h": "13297dc8f192",
+      "t": "FilmCraft에 SRT 파일을 가져와 자막을 편집한 뒤 새 SRT 파일로 저장했습니다."
     },
     "cmp:final-cut-pro:row:nest.note": {
       "h": "9b0c866203b3",

@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:final-cut-pro:lead": {
-      "h": "a7629703b9c0",
-      "t": "**Levando legendas ao FilmCraft?** Conseguimos editar as legendas trazidas como arquivo SRT e salvar uma nova cópia."
+      "h": "a008d814f124",
+      "t": "**Começar uma nova edição dá mais opções do que reabrir uma biblioteca do Final Cut.** Trocar de editor também muda como os clipes permanecem vinculados."
     },
     "alt:final-cut-pro:quickTake": {
-      "h": "148e3476681a",
-      "t": "**Kdenlive** corta multicâmera no Windows ou Linux. **Shotcut** serve para uma câmera mais legendas. **Final Cut Pro** fica para bibliotecas e clipes conectados."
+      "h": "583361396c2b",
+      "t": "Mantenha o **Final Cut Pro** para bibliotecas existentes e clipes conectados. Use o **Kdenlive** para edições multicâmera no Windows ou Linux e o **Shotcut** para gravações de câmera única com legendas."
     },
     "alt:final-cut-pro:overview": {
       "h": "1cf378ff4f20",
@@ -705,8 +705,8 @@
       "t": "O Object Mask do Kdenlive travou no Mac até instalarmos pacotes mais antigos no Terminal. Não testamos uma pessoa em movimento. Não encontramos recorte automático de assuntos no Shotcut nem no FilmCraft."
     },
     "cmp:final-cut-pro:row:srt.note": {
-      "h": "5d698944889f",
-      "t": "O FilmCraft importou nossas legendas e as salvou em um novo arquivo SRT."
+      "h": "13297dc8f192",
+      "t": "Importamos um arquivo SRT no FilmCraft, editamos as legendas e salvamos um novo arquivo SRT."
     },
     "cmp:final-cut-pro:row:nest.note": {
       "h": "9b0c866203b3",

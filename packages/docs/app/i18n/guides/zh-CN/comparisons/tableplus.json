@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:tableplus:lead": {
-      "h": "bc9ca8e85fdd",
-      "t": "**在 TablePlus 中，绘制图可以构建数据库。** 你可以直接在那里添加表并将它们链接起来。"
+      "h": "c470829e0bd3",
+      "t": "**免费数据库客户端或许就能满足日常查询。**但如果要可视化编辑表结构或对比整张表，就可能需要更高级的版本。"
     },
     "alt:tableplus:quickTake": {
-      "h": "305e018e0155",
-      "t": "**TablePlus** 适合 iPhone、实时看板和图编辑。**DBeaver** 免费版涵盖基础功能；付费版增加图表和整表比较。**DbGate** 免费版涵盖 MongoDB；Premium 增加图表和结构比较。"
+      "h": "8624a89a5907",
+      "t": "需要 iPhone 端、实时仪表盘和图表编辑用 **TablePlus**。**DBeaver** 可免费处理 SQL，**DbGate** 则包含 MongoDB，不过两者的图表和高级对比功能均需付费。"
     },
     "alt:tableplus:overview": {
       "h": "931b302c6983",

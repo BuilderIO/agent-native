@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:tldraw:lead": {
-      "h": "3f956b2febf8",
-      "t": "**想让标签里只有一个词突出？** 你可以在 tldraw 里加粗它，但 Excalidraw 会给整个标签套样式。"
+      "h": "074fa9e9f970",
+      "t": "**访客只是临时和你画一次草图，还是这块白板会逐渐发展成页面和笔记集合？**"
     },
     "alt:tldraw:quickTake": {
-      "h": "387f77d93782",
-      "t": "一块画板内分页和实时只读链接选 **tldraw**。立刻和访客涂画或嵌入产品用 **Excalidraw**。笔记旁的画板用 **AFFiNE**。"
+      "h": "5b2820d8b913",
+      "t": "访客草图或嵌入式画布用 **Excalidraw**。需要多页面和实时只读链接选 **tldraw**，想把绘图和笔记放在一起则选 **AFFiNE**。"
     },
     "alt:tldraw:overview": {
       "h": "a6300ff9a55c",

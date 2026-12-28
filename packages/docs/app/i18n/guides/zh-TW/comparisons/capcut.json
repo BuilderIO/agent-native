@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:capcut:lead": {
-      "h": "f1d76e88c3b8",
-      "t": "**漸進減速可能在 FilmCraft 中消失。** 傳送剪輯前，請在匯出中檢查速度變化。"
+      "h": "a0171e75d66a",
+      "t": "**現成範本能讓你快速發布短影音。**但對於較長的剪輯專案，節奏與色彩控制更加重要。"
     },
     "alt:capcut:quickTake": {
-      "h": "d24bd0bcdc7e",
-      "t": "**Concat** 在你的裝置上製作帶字幕短片。**Kdenlive** 適合需要鏡頭間色彩一致的訪談。若需要手機剪輯和範本，請繼續使用 **CapCut**。"
+      "h": "d928618654a4",
+      "t": "需要手機範本請繼續使用 **CapCut**。在裝置上製作帶字幕的短片可用 **Concat**，要在訪談鏡頭間統一色彩則用 **Kdenlive**。"
     },
     "alt:capcut:overview": {
       "h": "ea05809a63bd",
@@ -757,8 +757,8 @@
       "t": "CapCut 免費匯出了關鍵影格縮放效果。Concat 可以在照片上進行平移。Kdenlive 的 Transform 關鍵影格將鏡頭從 100% 放大到 160%，FilmCraft 也匯出了動畫縮放效果。"
     },
     "cmp:capcut:row:ramps.note": {
-      "h": "0d3dfce9696b",
-      "t": "CapCut 讓我們在 Mac 上套用其 Montage 速度曲線，但在匯出時要求 Pro。Concat 的 Hero 速度曲線會縮短旁白並讓字幕隨之移動，Montage 曲線則會縮短片段，並可能在下一片段前留下空檔。在 Kdenlive 中，於 Time Remap 選擇 Smooth 可實現漸進變化；Linear 則會產生突變。當我們在 FilmCraft 中將片段設定為逐漸放慢時，它卻以正常速度播放。"
+      "h": "6505d820f1b0",
+      "t": "CapCut 允許我們在 Mac 上套用 Montage 速度曲線，但匯出時要求升級 Pro。Concat 的 Hero 速度曲線會縮短旁白並同步移動字幕，而 Montage 曲線會縮短片段且可能在下一個片段前留下空隙。在 Kdenlive 中，請在時間重映射選擇 Smooth 以獲得漸進變化，Linear 會造成突兀的跳躍。當我們在 FilmCraft 中將片段設為逐漸放慢時，它卻以正常速度播放。分享前請務必檢查匯出成品的速度變化。"
     },
     "cmp:capcut:row:color.note": {
       "h": "cb72df84bd34",

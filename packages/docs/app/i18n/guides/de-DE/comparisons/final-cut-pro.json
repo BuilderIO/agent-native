@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:final-cut-pro:lead": {
-      "h": "a7629703b9c0",
-      "t": "**Bringst du Untertitel zu FilmCraft?** Wir konnten die als SRT-Datei mitgebrachten Untertitel bearbeiten und eine neue Kopie speichern."
+      "h": "a008d814f124",
+      "t": "**Einen neuen Schnitt zu beginnen gibt dir mehr Optionen, als eine Final Cut-Mediathek erneut zu öffnen.** Ein Wechsel des Schnittprogramms ändert auch, wie Clips miteinander verbunden bleiben."
     },
     "alt:final-cut-pro:quickTake": {
-      "h": "148e3476681a",
-      "t": "**Kdenlive** schneidet Multicam unter Windows oder Linux. **Shotcut** passt zu einer Kamera plus Untertiteln. **Final Cut Pro** bleibt für Mediatheken und verbundene Clips."
+      "h": "583361396c2b",
+      "t": "Behalte **Final Cut Pro** für bestehende Mediatheken und verbundene Clips. Nutze **Kdenlive** für Multikamera-Schnitte unter Windows oder Linux und **Shotcut** für Einzelkamera-Material mit Untertiteln."
     },
     "alt:final-cut-pro:overview": {
       "h": "1cf378ff4f20",
@@ -705,8 +705,8 @@
       "t": "Kdenlives Object Mask stürzte auf dem Mac ab, bis wir ältere Pakete im Terminal installierten. Wir haben keine sich bewegende Person getestet. In Shotcut oder FilmCraft haben wir keine automatische Motivfreistellung gefunden."
     },
     "cmp:final-cut-pro:row:srt.note": {
-      "h": "5d698944889f",
-      "t": "FilmCraft hat unsere Untertitel importiert und in einer neuen SRT-Datei gespeichert."
+      "h": "13297dc8f192",
+      "t": "Wir haben eine SRT-Datei in FilmCraft importiert, die Untertitel bearbeitet und eine neue SRT-Datei gespeichert."
     },
     "cmp:final-cut-pro:row:nest.note": {
       "h": "9b0c866203b3",

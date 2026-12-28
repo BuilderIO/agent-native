@@ -447,10 +447,10 @@ export const artsQuestions: Record<string, Question[]> = {
       "https://github.com/zen-browser/desktop/blob/a9b6d24f890de22ec0ea6b547d278431a2c02ed1/src/zen/migration/ZenProfileMigrators.sys.mjs#L24-L154",
     ],
     [
-      "What comes back when I restore archived tabs in Zen?",
-      "**The optional Archive idle tabs mod reopens saved links.** Save unfinished work first. Two tabs showing different sections of the same page can appear under Duplicates. Review the selection before choosing Archive & Close. In Local Archive, choose Restore and check which account is active. If the original container fails to open, the mod retries without specifying a container.",
-      "See the simulated tab and container checks",
-      "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/dev/zen-archive.md",
+      "Can Zen put old tabs away automatically?",
+      "**No.** To save a group of tabs for later, select them in the sidebar, right-click and choose “Bookmark Tabs…”. Save any unfinished work before closing them. Bookmarks keep the links, not what you typed on the pages.",
+      "Bookmark tabs in Zen",
+      "https://docs.zen-browser.app/user-manual/bookmarks",
     ],
     [
       "Does an Arc Markdown export include my Easels?",

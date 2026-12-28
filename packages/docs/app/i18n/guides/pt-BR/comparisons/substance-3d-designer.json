@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:substance-3d-designer:lead": {
-      "h": "7bdb2bcf0249",
-      "t": "**Uma textura pode voltar mais nítida do que você pretendia.** O MaterialCraft salvou uma resolução maior que o padrão do Designer."
+      "h": "c6b3459dac24",
+      "t": "**O próximo artista precisa ajustar o material ou apenas usar as texturas finalizadas?**"
     },
     "alt:substance-3d-designer:quickTake": {
-      "h": "c90ff0798bea",
-      "t": "**Substance 3D Designer** mantém os controles SBSAR funcionando no Painter. **MaterialCraft** parece familiar e entrega imagens finais. **Material Maker** cria seus materiais para jogos."
+      "h": "c0ed4eece62e",
+      "t": "Mantenha o **Substance 3D Designer** para controles deslizantes SBSAR no Painter. Escolha o **MaterialCraft** para controles familiares e exportação de imagens, ou o **Material Maker** para criar materiais de jogos."
     },
     "alt:substance-3d-designer:overview": {
       "h": "a5666d730b5e",

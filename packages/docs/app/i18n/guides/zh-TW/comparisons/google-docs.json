@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:google-docs:lead": {
-      "h": "34c584c42c96",
-      "t": "**一份聯合國預算文件用 WordCraft 匯出成 PDF 後，一個字沒多卻增加了 9 頁。** 一張長表格占了更多頁面。"
+      "h": "e7dfaa17ced2",
+      "t": "**你們是要共同撰寫文件，還是要準備可供列印的報告？**共編草稿在線上看起來沒問題，但匯出後頁數仍可能會增加。"
     },
     "alt:google-docs:quickTake": {
-      "h": "8209f9062889",
-      "t": "**Google Docs**，用一個共享連結日常工作。**LibreOffice Writer**，寫個人長報告和論文。**ONLYOFFICE**，透過你自己的服務共同編輯。"
+      "h": "bdd25c057dee",
+      "t": "共編草稿可用 **Google Docs**，透過自家服務即時編輯可用 **ONLYOFFICE**，長篇報告則用 **LibreOffice Writer**。列印前請先檢查分頁位置。"
     },
     "alt:google-docs:overview": {
       "h": "4278d9174558",

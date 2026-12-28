@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:dbdiagram-io:lead": {
-      "h": "be88d3ca819a",
-      "t": "**drawDB에서 열 이름을 바꾸면 인덱스가 여전히 옛 이름을 가리킬 수 있습니다**, 저장한 뒤에도 그렇습니다."
+      "h": "02ccbc508b92",
+      "t": "**스케치부터 시작하시나요, 아니면 기존 데이터베이스에서 시작하시나요?** 전자는 손쉬운 설계 변경이, 후자는 믿을 수 있는 가져오기가 중요합니다."
     },
     "alt:dbdiagram-io:quickTake": {
-      "h": "f90698e643b0",
-      "t": "작은 팀, VS Code, 게시에는 **dbdiagram.io**. DBML로 새 디자인을 입력하고 무료로 SQL로 내보내려면 **drawDB**. SQL 입력, SQL 출력 워크플로에는 **ChartDB**."
+      "h": "c8033aea2755",
+      "t": "새 DBML 설계와 무료 SQL 내보내기에는 **drawDB**를 사용하세요. SQL이나 라이브 데이터베이스에서 시작하려면 **ChartDB**를, 다이어그램을 게시하거나 VS Code에서 작업하려면 **dbdiagram.io**를 선택하세요."
     },
     "alt:dbdiagram-io:overview": {
       "h": "6e973454ad56",

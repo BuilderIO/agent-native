@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:warp:lead": {
-      "h": "10beef14b2ee",
-      "t": "**Une faute de frappe au milieu d'une longue commande ?** Warp vous laisse la modifier comme un paragraphe avant de l'exécuter."
+      "h": "642aed5f8796",
+      "t": "**Partagez-vous les résultats de commandes avec vos collègues ou travaillez-vous surtout dans votre propre shell ?**"
     },
     "alt:warp:quickTake": {
-      "h": "ae0352f0930d",
-      "t": "**Warp** pour les blocs, les liens de sortie, les longues commandes ou Windows. **Ghostty** pour un terminal Mac ou Linux calme, sans compte. **iTerm2** pour des réglages Mac cliquables et des suggestions d'historique."
+      "h": "8d3e1ec1ac52",
+      "t": "Choisissez **Warp** pour les blocs de commandes, les liens de sortie ou Windows. **Ghostty** ne nécessite aucun compte sur Mac ou Linux. **iTerm2** propose des réglages Mac et des suggestions issues de votre historique."
     },
     "alt:warp:overview": {
       "h": "0d3b4e7634a8",

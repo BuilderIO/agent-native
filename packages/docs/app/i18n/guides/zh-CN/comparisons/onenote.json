@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:onenote:lead": {
-      "h": "fa11621c9937",
-      "t": "**使用 NoteCraft 的独立导入器后，我们的下划线偏高了约两行。**Agent-Native 中的版本无法导入该笔记本。"
+      "h": "15078d4634ff",
+      "t": "**迁移多年的 OneNote 笔记本，比新建一个要困难得多。**即使文字完整迁过来了，手写笔迹也可能发生偏移。"
     },
     "alt:onenote:quickTake": {
-      "h": "b336cf14f177",
-      "t": "**NoteCraft 自家的桌面应用**，用可备份文件夹打开旧笔记本。**Microsoft OneNote**，用于共享笔记本和留在原位的笔迹。**AFFiNE**，从零开始写作加草图。"
+      "h": "04a3dd3f9b91",
+      "t": "共享笔记本和手写笔迹请保留 **OneNote**。使用 **NoteCraft** 时请配合独立的 Mac 导入工具，Get 版本无法导入我们的笔记本。新建笔记和草图可以试试 **AFFiNE**。"
     },
     "alt:onenote:overview": {
       "h": "71766fd668ce",

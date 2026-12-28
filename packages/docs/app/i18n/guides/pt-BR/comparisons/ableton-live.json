@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:ableton-live:lead": {
-      "h": "7dceab65076d",
-      "t": "**Cantando sobre um loop?** Você pode gravar sua voz no site do openDAW, mas a versão que instala com Get deixa isso de fora."
+      "h": "e872f73d999d",
+      "t": "**Começar uma faixa a partir de loops é mais fácil do que migrar um projeto do Live mantendo seus instrumentos e plug-ins intactos.**"
     },
     "alt:ableton-live:quickTake": {
-      "h": "7a8db4883418",
-      "t": "Experimente o **openDAW** pelos instrumentos integrados. Para gravar vozes, use o site. Traga partes de VST como áudio."
+      "h": "ecbc7b46cf37",
+      "t": "Mantenha o **Ableton Live** para plug-ins VST. Experimente o **Helio** para melodias ou o **openDAW** para instrumentos integrados. Para gravar vocais no openDAW, use o site dele. A edição Get não tem gravação por microfone."
     },
     "alt:ableton-live:overview": {
       "h": "b7d362996d65",

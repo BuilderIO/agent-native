@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:pitch:lead": {
-      "h": "c1cb98da8177",
-      "t": "**標題在搬到 Pitch 後保住了。** 填滿 NASA 簡報封面的那張望遠鏡照片消失了。"
+      "h": "9621fe27f94d",
+      "t": "**你的團隊是要共同製作投影片，還是要簡報一份必須與原本外觀完全一致的 PowerPoint 檔案？**"
     },
     "alt:pitch:quickTake": {
-      "h": "781154f6de3e",
-      "t": "團隊即時編輯選 **Pitch**。免費編輯和傳送 PowerPoint 檔案用 **DeckCraft**。用程式智能體做新簡報，用 **Open Slide** 發布到自己的網站。"
+      "h": "7ce2940b85c3",
+      "t": "團隊即時共編可選 **Pitch**。免費編輯與傳送 PowerPoint 檔案可用 **DeckCraft**。想在 **Open Slide** 中搭配寫程式代理製作並在網站上發布新簡報，也很適合。"
     },
     "alt:pitch:overview": {
       "h": "2715cdfa8eb9",
@@ -101,8 +101,8 @@
       "t": "我的 PowerPoint 簡報能乾淨匯入 Pitch 嗎？"
     },
     "alt:pitch:orig.rev.qa[2].a": {
-      "h": "8b6f5384ef20",
-      "t": "**即使是寬螢幕簡報，圖片也可能遺失。** Pitch 從我們的 NASA 封面刪掉望遠鏡照片，並把背景由黑色改為乳白色。Pitch 也警告動畫和嵌入影片不會轉過去。"
+      "h": "fd8f63a31f4d",
+      "t": "**即使是寬螢幕簡報，圖片仍可能遺失。**Pitch 保留了標題，但弄丟了我們 NASA 封面上的望遠鏡照片，並將背景從黑色改成米白色。Pitch 也提醒動畫與內嵌影片無法順利匯入。"
     },
     "alt:pitch:orig.rev.qa[2].sources[0]": {
       "h": "87704a6dc0f3",

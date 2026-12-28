@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:outlook:lead": {
-      "h": "524a96d361ce",
-      "t": "**要把舊郵件封存帶到 Thunderbird？** 匯入 .pst 檔案需要 Windows 上的 Outlook。"
+      "h": "ca2635120a28",
+      "t": "**整合多個收件匣很容易，但要搬移你在 Outlook 中建立的會議習慣與封存郵件就難多了。**"
     },
     "alt:outlook:quickTake": {
-      "h": "88b71f699f90",
-      "t": "**Outlook** 適合會議和 Quick Steps 主宰工作日的時候。**Thunderbird** 跨帳戶免費，郵件由你整理。**MailCraft** 適合經典 Outlook，須 IT 核准且傳送測試通過。"
+      "h": "5ef15edb4483",
+      "t": "需要會議管理與快速步驟請保留 **Outlook**。管理多個帳號可用 **Thunderbird**。一旦 IT 核准存取權且你已測試過寄信功能，可以試試版面熟悉的 **MailCraft**。"
     },
     "alt:outlook:overview": {
       "h": "14a1bc71fb17",

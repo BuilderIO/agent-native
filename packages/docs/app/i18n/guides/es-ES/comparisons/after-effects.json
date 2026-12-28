@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:after-effects:lead": {
-      "h": "2082479d0222",
-      "t": "**Prueba primero con una exportación corta.** EffectCraft 0.26.0 exportó un MP4 de 12 segundos en 1080p en Chrome en un Mac. Tres intentos anteriores fallaron."
+      "h": "d26abc3d6693",
+      "t": "**Un gráfico semanal puede reutilizar la misma animación.** Un plano de efectos a medida exige más control sobre cada capa."
     },
     "alt:after-effects:quickTake": {
-      "h": "18a9ee04a175",
-      "t": "**EffectCraft** sirve para títulos propios desde la línea de comandos, sin plazos. **HyperFrames** rehace una plantilla con palabras nuevas. **Adobe After Effects** queda para .aep de clientes y complementos."
+      "h": "2fa7d04d24ee",
+      "t": "Elige **HyperFrames** para plantillas reutilizables o **EffectCraft** para títulos que puedas exportar desde la línea de comandos. Quédate con **After Effects** para archivos .aep de clientes y plug-ins."
     },
     "alt:after-effects:overview": {
       "h": "780c082899bc",
@@ -413,8 +413,8 @@
       "t": "HyperFrames muestra cómo revelar un degradado a través de las formas de las letras mediante código. No pudimos confirmar que se pueda usar otra pista de vídeo como máscara."
     },
     "cmp:after-effects:row:mp4.note": {
-      "h": "272ee4bb9cef",
-      "t": "EffectCraft 0.26.0 exportó un MP4 de 12 segundos en 1080p en Chrome en un Mac. Tres intentos anteriores fallaron. HyperFrames creó MP4 desde la línea de comandos. Su editor para Mac no pudo encontrar ni descargar Chrome en nuestra prueba anterior."
+      "h": "720ff06714d6",
+      "t": "Prueba primero con una exportación corta. EffectCraft 0.26.0 exportó un MP4 de 12 segundos a 1080p en Chrome en un Mac. Tres intentos anteriores fallaron. HyperFrames generó archivos MP4 desde la línea de comandos. Su editor para Mac no pudo encontrar ni descargar Chrome en nuestra prueba anterior."
     },
     "cmp:after-effects:row:nesting.note": {
       "h": "202d2ab3d83f",

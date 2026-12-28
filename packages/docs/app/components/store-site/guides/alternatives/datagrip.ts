@@ -4,9 +4,9 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const datagripAlternatives: AlternativesGuide = {
   slug: "datagrip",
-  lead: "**A filter can miss rows you haven’t loaded.** In DataGrip, choose Filter by on a cell to search the whole table.",
+  lead: "**Do you mostly browse and export data, or change the structure of the database?** A column rename can break saved queries.",
   quickTake:
-    "**DataGrip** for complex SQL, rename previews, schema scripts, and Git. **DBeaver** for many database types in one free app. **DbGate** for free MongoDB and simple CSV or JSON export.",
+    "Choose **DataGrip** to preview renames and generate schema scripts. **DBeaver** connects to many database types for free. **DbGate** handles MongoDB and exports CSV or JSON.",
   overview:
     "DBeaver covers the widest range of databases and shows the SQL behind an edit before you save it. DbGate includes MongoDB for free and writes a join from the links between tables.",
   original: {

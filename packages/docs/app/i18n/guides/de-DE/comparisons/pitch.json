@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:pitch:lead": {
-      "h": "c1cb98da8177",
-      "t": "**Der Titel überstand den Wechsel zu Pitch.** Das Teleskopbild, das das Titelbild der NASA-Präsentation füllte, verschwand."
+      "h": "9621fe27f94d",
+      "t": "**Baut dein Team die Folien gemeinsam auf oder präsentierst du ein PowerPoint-Deck, das genau so aussehen muss wie zuvor?**"
     },
     "alt:pitch:quickTake": {
-      "h": "781154f6de3e",
-      "t": "Wähle **Pitch** für Live-Bearbeitung im Team. Bearbeite und sende PowerPoint-Dateien kostenlos mit **DeckCraft**. Erstelle ein neues Deck mit einem Coding-Agenten in **Open Slide** und veröffentliche es auf deiner eigenen Website."
+      "h": "7ce2940b85c3",
+      "t": "Wähle **Pitch** für gemeinsame Live-Bearbeitung im Team. Nutze **DeckCraft**, um PowerPoint-Dateien kostenlos zu bearbeiten und zu versenden. Erstelle mit einem Coding-Agenten in **Open Slide** ein neues Deck, um es auf deiner Website zu veröffentlichen."
     },
     "alt:pitch:overview": {
       "h": "2715cdfa8eb9",
@@ -101,8 +101,8 @@
       "t": "Werden meine PowerPoint-Decks sauber in Pitch importiert?"
     },
     "alt:pitch:orig.rev.qa[2].a": {
-      "h": "8b6f5384ef20",
-      "t": "**Bilder können selbst in einem Breitbild-Deck verschwinden.** Pitch ließ das Teleskopfoto von unserem NASA-Cover fallen und änderte den Hintergrund von Schwarz zu Creme. Pitch warnt auch, dass Animationen und eingebettete Videos nicht mitkommen werden."
+      "h": "fd8f63a31f4d",
+      "t": "**Selbst in einem Breitbild-Deck können Bilder verloren gehen.** Pitch behielt den Titel, entfernte aber das Teleskopfoto von unserem NASA-Deckblatt und änderte den Hintergrund von Schwarz zu Cremeweiß. Pitch warnt zudem davor, dass Animationen und eingebettete Videos nicht übernommen werden."
     },
     "alt:pitch:orig.rev.qa[2].sources[0]": {
       "h": "87704a6dc0f3",

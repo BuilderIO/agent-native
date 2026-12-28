@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:onenote:lead": {
-      "h": "fa11621c9937",
-      "t": "**Después de usar el importador independiente de NoteCraft, nuestros subrayados quedaron unas dos líneas demasiado altos.** La versión en Agent-Native no pudo importar el cuaderno."
+      "h": "15078d4634ff",
+      "t": "**Migrar años de blocs de notas de OneNote es más difícil que empezar uno nuevo.** Los trazos de lápiz pueden desplazarse aunque el texto se importe bien."
     },
     "alt:onenote:quickTake": {
-      "h": "b336cf14f177",
-      "t": "**La aplicación de escritorio propia de NoteCraft** para abrir cuadernos antiguos en carpetas que puedes respaldar. **Microsoft OneNote** para cuadernos compartidos y marcas a mano en su sitio. **AFFiNE** para escribir y esbozar desde cero."
+      "h": "04a3dd3f9b91",
+      "t": "Quédate con **OneNote** para blocs compartidos y trazos de lápiz. Usa el importador independiente para Mac de **NoteCraft**. La edición Get no pudo importar nuestros blocs. Prueba **AFFiNE** para notas y bocetos nuevos."
     },
     "alt:onenote:overview": {
       "h": "71766fd668ce",

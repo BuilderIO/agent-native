@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:final-cut-pro:lead": {
-      "h": "a7629703b9c0",
-      "t": "**FilmCraft に字幕を持っていきますか？** SRT ファイルとして持ち込んだ字幕を編集して、新しいコピーを保存できました。"
+      "h": "a008d814f124",
+      "t": "**Final Cutライブラリを開き直すよりも、新しく編集を始める方が選択肢が広がります。** 編集ソフトを変えると、クリップの連結方法も変わります。"
     },
     "alt:final-cut-pro:quickTake": {
-      "h": "148e3476681a",
-      "t": "**Kdenlive** は Windows や Linux でのマルチカメラ編集に。**Shotcut** は単一カメラと字幕に。**Final Cut Pro** はライブラリと接続クリップ用に残ります。"
+      "h": "583361396c2b",
+      "t": "既存のライブラリや接続クリップには**Final Cut Pro**を使い続けましょう。WindowsやLinuxでのマルチカメラ編集には**Kdenlive**、字幕付きのシングルカメラ映像には**Shotcut**を使います。"
     },
     "alt:final-cut-pro:overview": {
       "h": "1cf378ff4f20",
@@ -705,8 +705,8 @@
       "t": "Kdenlive の Object Mask は、Terminal で古いパッケージをインストールするまで Mac でクラッシュしました。動く人物のテストはしていません。Shotcut または FilmCraft には被写体の自動切り抜き機能は見つかりませんでした。"
     },
     "cmp:final-cut-pro:row:srt.note": {
-      "h": "5d698944889f",
-      "t": "FilmCraft は字幕を読み込み、新しい SRT ファイルに保存できました。"
+      "h": "13297dc8f192",
+      "t": "FilmCraftにSRTファイルをインポートし、字幕を編集して新しいSRTファイルとして保存できました。"
     },
     "cmp:final-cut-pro:row:nest.note": {
       "h": "9b0c866203b3",

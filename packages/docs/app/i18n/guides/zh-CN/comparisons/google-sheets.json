@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:google-sheets:lead": {
-      "h": "11d8298e5123",
-      "t": "**我们编辑下载的 Google 表格时，GridCraft 更新了总和，却悄悄让 QUERY 的结果保持不变。**"
+      "h": "5e32104afeed",
+      "t": "**你的表格需要他人或其他工作表的实时更新吗？**本地工作簿看起来可能没问题，但显示的却是旧数据。"
     },
     "alt:google-sheets:quickTake": {
-      "h": "d053e61a5320",
-      "t": "**Google Sheets**，用于共享链接、权限和 IMPORTRANGE 预算。**LibreOffice Calc**，用于你自己的私有 Excel 文件。**GridCraft**，用于熟悉的私有表格，合计要核查。"
+      "h": "43afb28d928c",
+      "t": "共享预算表和 IMPORTRANGE 继续用 **Google Sheets**。处理本地 Excel 文件用 **LibreOffice Calc**。在 **GridCraft** 中编辑后，请检查公式计算结果。"
     },
     "alt:google-sheets:overview": {
       "h": "a2ccc71a5d70",
@@ -197,8 +197,8 @@
       "t": "Google 公式还会继续更新吗？"
     },
     "alt:google-sheets:app:gridcraft.rev.qa[0].a": {
-      "h": "c7500170d9b3",
-      "t": "**部分公式可能显示旧结果。** 值发生变化后，QUERY 仍保留旧答案，GridCraft 也警告 IMPORTRANGE 可能出现同样情况。\n\n带两个条件的 FILTER 在无警告的情况下给出了错误总计。SORT 从大到小排序时返回错误。"
+      "h": "a0e28466ae1e",
+      "t": "**部分公式可能显示旧结果。**当我们修改下载的 Google 表格中的数值时，GridCraft 更新了求和结果，但 QUERY 结果未变且没有任何提示。GridCraft 也提醒 IMPORTRANGE 同样可能显示旧结果。\n\n带两个条件的 FILTER 给出了错误的总计且无任何提示。按从高到低排序时，SORT 返回了错误。"
     },
     "alt:google-sheets:app:gridcraft.rev.qa[0].sources[0]": {
       "h": "db25513e64c1",

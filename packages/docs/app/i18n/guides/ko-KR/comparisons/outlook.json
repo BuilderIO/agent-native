@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:outlook:lead": {
-      "h": "524a96d361ce",
-      "t": "**오래된 메일 아카이브를 Thunderbird로 가져가시나요?** .pst 파일을 가져오려면 Windows의 Outlook이 필요합니다."
+      "h": "ca2635120a28",
+      "t": "**여러 받은 편지함을 하나로 합치는 일은 Outlook에 쌓아 둔 회의 루틴과 보관함을 옮기는 것보다 쉽습니다.**"
     },
     "alt:outlook:quickTake": {
-      "h": "88b71f699f90",
-      "t": "**Outlook**은 회의와 Quick Steps가 하루를 이끌 때 맞습니다. **Thunderbird**는 계정 전반에 무료이며 메일은 직접 정리합니다. **MailCraft**는 클래식 Outlook에 맞고, IT 승인과 보내기 테스트 통과 후입니다."
+      "h": "5ef15edb4483",
+      "t": "회의 관리와 Quick Steps가 필요하면 **Outlook**을 유지하세요. 여러 계정을 관리할 때는 **Thunderbird**를 사용하세요. IT 부서에서 액세스를 승인하고 발송 테스트를 마쳤다면 익숙한 레이아웃의 **MailCraft**를 써 보세요."
     },
     "alt:outlook:overview": {
       "h": "14a1bc71fb17",

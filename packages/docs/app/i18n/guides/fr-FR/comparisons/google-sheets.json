@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:google-sheets:lead": {
-      "h": "11d8298e5123",
-      "t": "**GridCraft a mis à jour la somme, mais a laissé en silence le résultat de QUERY inchangé** lorsque nous avons modifié une feuille Google téléchargée."
+      "h": "5e32104afeed",
+      "t": "**Votre feuille a-t-elle besoin de mises à jour en direct provenant d’autres personnes ou d’autres feuilles ?** Un classeur local peut sembler correct tout en affichant d’anciens résultats."
     },
     "alt:google-sheets:quickTake": {
-      "h": "d053e61a5320",
-      "t": "**Google Sheets** pour les liens partagés, les autorisations et les budgets IMPORTRANGE. **LibreOffice Calc** pour votre fichier Excel privé. **GridCraft** pour une feuille privée familière, totaux vérifiés."
+      "h": "43afb28d928c",
+      "t": "Gardez **Google Sheets** pour les budgets partagés et IMPORTRANGE. Utilisez **LibreOffice Calc** pour les fichiers Excel locaux. Dans **GridCraft**, vérifiez les résultats des formules après modification."
     },
     "alt:google-sheets:overview": {
       "h": "a2ccc71a5d70",
@@ -197,8 +197,8 @@
       "t": "Les formules Google continueront-elles à se mettre à jour ?"
     },
     "alt:google-sheets:app:gridcraft.rev.qa[0].a": {
-      "h": "c7500170d9b3",
-      "t": "**Certaines formules peuvent afficher d’anciens résultats.** QUERY a conservé son ancienne réponse après le changement d’une valeur, et GridCraft avertit qu’IMPORTRANGE peut faire de même.\n\nUn FILTER à deux conditions a donné un total incorrect sans avertissement. SORT a renvoyé une erreur lors d’un tri décroissant."
+      "h": "a0e28466ae1e",
+      "t": "**Certaines formules peuvent afficher d’anciens résultats.** Lorsque nous avons modifié une valeur dans une feuille Google téléchargée, GridCraft a mis à jour la somme mais a laissé le résultat de QUERY inchangé sans avertissement. GridCraft avertit qu’IMPORTRANGE peut aussi afficher un ancien résultat.\n\nUn FILTER à deux conditions a donné un total erroné sans avertissement. SORT a renvoyé une erreur lors d’un tri du plus grand au plus petit."
     },
     "alt:google-sheets:app:gridcraft.rev.qa[0].sources[0]": {
       "h": "db25513e64c1",

@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:final-cut-pro:lead": {
-      "h": "a7629703b9c0",
-      "t": "**Vous apportez des sous-titres à FilmCraft ?** Nous avons pu modifier les sous-titres importés comme fichier SRT et enregistrer une nouvelle copie."
+      "h": "a008d814f124",
+      "t": "**Commencer un nouveau montage offre plus d’options que de rouvrir une bibliothèque Final Cut.** Changer de logiciel de montage modifie aussi la manière dont les plans restent liés entre eux."
     },
     "alt:final-cut-pro:quickTake": {
-      "h": "148e3476681a",
-      "t": "**Kdenlive** monte multicaméras sous Windows ou Linux. **Shotcut** convient à une caméra plus sous-titres. **Final Cut Pro** reste pour bibliothèques et clips liés."
+      "h": "583361396c2b",
+      "t": "Gardez **Final Cut Pro** pour vos bibliothèques existantes et vos plans connectés. Utilisez **Kdenlive** pour les montages multicaméras sur Windows ou Linux et **Shotcut** pour des séquences à une caméra avec sous-titres."
     },
     "alt:final-cut-pro:overview": {
       "h": "1cf378ff4f20",
@@ -705,8 +705,8 @@
       "t": "Object Mask de Kdenlive a planté sur Mac jusqu’à ce que nous installions d’anciens paquets dans Terminal. Nous n’avons pas testé de personne en mouvement. Nous n’avons trouvé aucun détourage automatique du sujet dans Shotcut ou FilmCraft."
     },
     "cmp:final-cut-pro:row:srt.note": {
-      "h": "5d698944889f",
-      "t": "FilmCraft a importé nos sous-titres et les a enregistrés dans un nouveau fichier SRT."
+      "h": "13297dc8f192",
+      "t": "Nous avons importé un fichier SRT dans FilmCraft, modifié les sous-titres et enregistré un nouveau fichier SRT."
     },
     "cmp:final-cut-pro:row:nest.note": {
       "h": "9b0c866203b3",

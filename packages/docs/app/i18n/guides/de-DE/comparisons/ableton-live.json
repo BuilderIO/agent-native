@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:ableton-live:lead": {
-      "h": "7dceab65076d",
-      "t": "**Du singst über eine Loop?** Auf openDAWs Website kannst du deine Stimme aufnehmen, aber die mit Get installierte Version lässt das weg."
+      "h": "e872f73d999d",
+      "t": "**Einen Track aus Loops zu starten ist einfacher, als ein Live-Set mitsamt seinen Instrumenten und Plug-ins unbeschadet umzuziehen.**"
     },
     "alt:ableton-live:quickTake": {
-      "h": "7a8db4883418",
-      "t": "Probieren Sie **openDAW** wegen der integrierten Instrumente aus. Nutzen Sie für Gesangsaufnahmen die Website. Bringen Sie VST-Parts als Audio mit."
+      "h": "ecbc7b46cf37",
+      "t": "Behalte **Ableton Live** für VST-Plug-ins. Probiere **Helio** für Melodien oder **openDAW** für integrierte Instrumente aus. Um Vocals in openDAW aufzunehmen, nutze die Website. Der Get-Edition fehlt die Mikrofonaufnahme."
     },
     "alt:ableton-live:overview": {
       "h": "b7d362996d65",

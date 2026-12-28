@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:claude-code:lead": {
-      "h": "6a3d42aa386b",
-      "t": "**在 Claude Code 中撤销可能留下某些编辑。** 其检查点会跳过通过 shell 命令所做的更改。"
+      "h": "6030b88f453a",
+      "t": "**你是更想保留现有的 Claude Code 自动化配置，还是为每个项目选择不同的模型？**"
     },
     "alt:claude-code:quickTake": {
-      "h": "3397b98e7884",
-      "t": "**Claude Code** 适合 CLAUDE.md、hooks 和 Anthropic 云计划。**OpenCode** 适合选择提供商、本地模型和免费公开模型。**Codex CLI** 适合 OpenAI、Ollama/LM Studio 和 Codex Cloud。"
+      "h": "077ab0ec7cd0",
+      "t": "需要 CLAUDE.md、hooks 和云端定时任务就继续使用 **Claude Code**。**OpenCode** 支持本地及免费公共模型。使用 Codex Cloud、Ollama 或 LM Studio 则选择 **Codex CLI**。"
     },
     "alt:claude-code:overview": {
       "h": "ab5eac512747",

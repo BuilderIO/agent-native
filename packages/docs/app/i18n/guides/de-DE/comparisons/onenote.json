@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:onenote:lead": {
-      "h": "fa11621c9937",
-      "t": "**Nachdem wir den separaten Importer von NoteCraft verwendet hatten, lagen unsere Unterstriche etwa zwei Zeilen zu hoch.** Die Version in Agent-Native konnte das Notizbuch nicht importieren."
+      "h": "15078d4634ff",
+      "t": "**Jahrelange OneNote-Notizbücher umzuziehen ist schwieriger, als ein neues zu beginnen.** Stiftmarkierungen können sich verschieben, selbst wenn der Text erhalten bleibt."
     },
     "alt:onenote:quickTake": {
-      "h": "b336cf14f177",
-      "t": "**NoteCrafts eigene Desktop-App** um alte Notizbücher in Ordnern zu öffnen, die du sichern kannst. **Microsoft OneNote** für gemeinsame Notizbücher und Stiftmarkierungen an Ort und Stelle. **AFFiNE** für Schreiben plus Skizzieren von Grund auf."
+      "h": "04a3dd3f9b91",
+      "t": "Behalte **OneNote** für geteilte Notizbücher und Stiftmarkierungen. Nutze den separaten Mac-Importer für **NoteCraft**. Die Get-Edition konnte unsere Notizbücher nicht importieren. Probiere **AFFiNE** für neue Notizen und Skizzen aus."
     },
     "alt:onenote:overview": {
       "h": "71766fd668ce",

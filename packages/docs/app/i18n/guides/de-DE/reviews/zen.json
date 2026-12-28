@@ -9,8 +9,8 @@
       "t": "Dezember 2026 · Zen 1.27.1b für Mac · Basierend auf der Dokumentation und unserem Geschwindigkeitstest"
     },
     "rev:zen:intro": {
-      "h": "10df0c6a7c38",
-      "t": "Zen ist ein kostenloser Browser auf Firefox-Basis, der Tabs nach Projekten in Spaces organisiert. **Können Sie Ihre Arc-Einrichtung mit Tabs, angepinnten Tabs und Anmeldungen übernehmen?**"
+      "h": "726f15cc7391",
+      "t": "Zen ist ein kostenloser Firefox-basierter Browser mit Spaces im Arc-Stil für jedes Projekt. **Tabs bleiben in der Seitenleiste, selbst wenn du sie lieber oben hättest.**"
     },
     "rev:zen:choice": {
       "h": "c56527dc2cab",
@@ -57,8 +57,8 @@
       "t": "Zen gruppiert Tabs wie Arc in Bereichen. Laut Zen überspringt der Import nicht angeheftete Tabs."
     },
     "rev:zen:v.intro": {
-      "h": "bb7113b596da",
-      "t": "Laut **Zen** überspringt der Import nicht angeheftete Arc-Tabs. Wir konnten die Übertragung nicht prüfen, also sichere diese Links vorher."
+      "h": "cf4baf6b6d71",
+      "t": "**Zen** hält Projekt-Tabs zusammen, weist aber darauf hin, dass nicht angeheftete Arc-Tabs nicht übertragen werden. Wir konnten den Import nicht verifizieren, also sichere diese Links zuerst."
     },
     "rev:zen:v.good[0]": {
       "h": "fc849e9abf32",
@@ -457,8 +457,8 @@
       "t": "Zen behält Ordner in der Seitenleiste."
     },
     "rev:zen:note:old-tabs-cleared-away": {
-      "h": "aaac4dfabb6d",
-      "t": "Dafür benötigt Zen den Mod „Archive idle tabs“."
+      "h": "7134430c1a4e",
+      "t": "Zen lässt alte Tabs geöffnet, bis Sie sie schließen."
     },
     "rev:zen:note:peek-at-a-link-without-leaving-the-page": {
       "h": "df0584cf738a",

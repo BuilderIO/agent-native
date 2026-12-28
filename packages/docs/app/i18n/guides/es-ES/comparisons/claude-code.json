@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:claude-code:lead": {
-      "h": "6a3d42aa386b",
-      "t": "**Deshacer en Claude Code puede dejar algunas ediciones.** Sus checkpoints omiten cambios hechos con comandos de shell."
+      "h": "6030b88f453a",
+      "t": "**¿Prefieres conservar tus automatizaciones de Claude Code o elegir un modelo distinto para cada proyecto?**"
     },
     "alt:claude-code:quickTake": {
-      "h": "3397b98e7884",
-      "t": "**Claude Code** para CLAUDE.md, hooks y horarios en la nube de Anthropic. **OpenCode** para elegir proveedor, modelos locales y modelos gratuitos públicos. **Codex CLI** para OpenAI, Ollama/LM Studio y Codex Cloud."
+      "h": "077ab0ec7cd0",
+      "t": "Quédate con **Claude Code** para CLAUDE.md, hooks y tareas programadas en la nube. **OpenCode** admite modelos locales y públicos gratuitos. Elige **Codex CLI** para Codex Cloud, Ollama o LM Studio."
     },
     "alt:claude-code:overview": {
       "h": "ab5eac512747",

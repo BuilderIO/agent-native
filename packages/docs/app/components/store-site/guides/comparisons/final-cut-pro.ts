@@ -109,7 +109,7 @@ export const finalCutPro: GuideData = {
           "#scoring",
           "https://www.shotcut.org/features/",
         ],
-        note: "FilmCraft imported our captions and saved them in a new SRT file.",
+        note: "We imported an SRT file into FilmCraft, edited the captions and saved a new SRT file.",
         tested: [1, 2],
       },
       {

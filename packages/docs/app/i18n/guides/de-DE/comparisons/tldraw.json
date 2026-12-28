@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:tldraw:lead": {
-      "h": "3f956b2febf8",
-      "t": "**Soll nur ein Wort in einer Beschriftung hervorstechen?** Du kannst es in tldraw fett machen, aber Excalidraw gestaltet die ganze Beschriftung."
+      "h": "074fa9e9f970",
+      "t": "**Skizzieren Gäste nur einmal mit dir, oder wächst das Board zu einer Sammlung aus Seiten und Notizen heran?**"
     },
     "alt:tldraw:quickTake": {
-      "h": "387f77d93782",
-      "t": "Wähle **tldraw** für Seiten in einem Board und Live-Anseellinks. Skizziere sofort mit Gästen oder bette es mit **Excalidraw** in ein Produkt ein. Halte Boards neben Notizen mit **AFFiNE**."
+      "h": "5b2820d8b913",
+      "t": "Nutze **Excalidraw** für Gast-Skizzen oder eine eingebettete Zeichenfläche. Wähle **tldraw** für mehrere Seiten und Live-Ansichtslinks oder **AFFiNE**, um Zeichnungen neben Notizen abzulegen."
     },
     "alt:tldraw:overview": {
       "h": "a6300ff9a55c",

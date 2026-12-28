@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:google-docs:lead": {
-      "h": "34c584c42c96",
-      "t": "**一份联合国预算文件通过 WordCraft 导出成 PDF 后，一个字没加却多了 9 页。** 一张长表格占用了更多页面。"
+      "h": "e7dfaa17ced2",
+      "t": "**你们是在协同撰写，还是在准备打印报告？**共享草稿在线上看着正常，导出后却可能多出页数。"
     },
     "alt:google-docs:quickTake": {
-      "h": "8209f9062889",
-      "t": "**Google Docs**，用一个共享链接日常工作。**LibreOffice Writer**，写个人长报告和论文。**ONLYOFFICE**，通过你自己的服务共同编辑。"
+      "h": "bdd25c057dee",
+      "t": "共享草稿用 **Google Docs**，通过自有服务实时协作编辑用 **ONLYOFFICE**，长篇报告用 **LibreOffice Writer**。打印前请务必检查分页符。"
     },
     "alt:google-docs:overview": {
       "h": "4278d9174558",

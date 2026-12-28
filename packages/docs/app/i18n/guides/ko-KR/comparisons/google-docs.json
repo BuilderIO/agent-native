@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:google-docs:lead": {
-      "h": "34c584c42c96",
-      "t": "**유엔 예산안을 WordCraft에서 PDF로 내보내자 단어 하나 추가하지 않았는데도 9페이지가 늘었습니다.** 긴 표가 더 많은 페이지에 걸쳐 나뉘었습니다."
+      "h": "e7dfaa17ced2",
+      "t": "**함께 문서를 작성하시나요, 아니면 인쇄용 보고서를 준비하시나요?** 공유 초안은 화면에서 멀쩡해 보여도 내보내면 페이지 수가 늘어날 수 있습니다."
     },
     "alt:google-docs:quickTake": {
-      "h": "8209f9062889",
-      "t": "**Google Docs**는 하나의 공유 링크로 매일 일할 때. **LibreOffice Writer**는 혼자 쓰는 긴 보고서와 논문에. **ONLYOFFICE**는 내 서비스를 통한 공동 편집에."
+      "h": "bdd25c057dee",
+      "t": "공유 초안은 **Google Docs**, 자체 서비스 기반 실시간 편집은 **ONLYOFFICE**, 긴 보고서는 **LibreOffice Writer**를 사용하세요. 인쇄하기 전에 페이지 나누기를 확인하세요."
     },
     "alt:google-docs:overview": {
       "h": "4278d9174558",
