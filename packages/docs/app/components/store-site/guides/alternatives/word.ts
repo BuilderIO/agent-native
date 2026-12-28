@@ -21,10 +21,8 @@ export const wordAlternatives: AlternativesGuide = {
       "Microsoft Word combines **page layout, tracked changes and live editing in one document**.",
     slides: [
       {
-        src: "/store-preview/guides/word/editor-microsoft-word.webp",
-        alt: "Microsoft Word for Mac checking spelling and grammar in an article about coffee",
-        source:
-          "https://apps.apple.com/us/app/microsoft-word/id462054704?mt=12",
+        src: "/store-preview/guides/word/spring-garden-notes.png",
+        alt: "Microsoft Word in dark mode showing community garden notes and a table of spring tasks, teams and due dates.",
       },
       {
         src: "/store-preview/guides/word/comments-microsoft-word.webp",
