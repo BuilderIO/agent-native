@@ -756,6 +756,15 @@ export const squooshTransparent: StudyClip = {
   alt: "Squoosh with a transparent hexagon logo where the original sits on the left and MozJPEG flattening the transparent background to black on the right, then switching to lossless WebP restores the transparent background and cuts the file size, then switching back to MozJPEG returns to the start",
 };
 
+export const squooshFormatsLimits: StudyClip = {
+  src: "/store-preview/guides/squoosh/squoosh-formats-and-limits.mp4?v=3906c8a511",
+  poster:
+    "/store-preview/guides/squoosh/squoosh-formats-and-limits.webp?v=1f8352730d",
+  width: 1280,
+  height: 800,
+  alt: "Squoosh on loopback with a Matterhorn photo at Quality 75 and 100 kB where setting Limit size 200 kB and Fit raises Quality to 86 at 191 kB and dragging the compare handle reveals the compressed side, then restoring Quality 75 returns to the start",
+};
+
 export const ghosttySplit: StudyClip = {
   src: "/store-preview/apps/ghostty-clip.mp4?v=1ce8b9fc19",
   poster: "/store-preview/apps/ghostty-clip.webp?v=de564eb0fb",
