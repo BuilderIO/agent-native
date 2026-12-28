@@ -588,11 +588,15 @@
       "h": "f83d298e6751",
       "t": "Não avaliado"
     },
-    "rev:concat:slides[5].alt": {
-      "h": "5a33da67cb8e",
-      "t": "Editor de desktop Concat 0.2.15 com um projeto sintético Trail-Cut onde arrastar três clipes de cor para a linha do tempo os une em sequência, mover o cursor de reprodução para o terceiro clipe mostra sua prévia completa e excluir os clipes limpa a linha do tempo de volta ao vazio"
+    "rev:concat:story:join-clips.heading": {
+      "h": "c0b0d1957311",
+      "t": "Você consegue alinhar e pré-visualizar vários clipes na linha do tempo?"
     },
-    "rev:concat:slides[5].clip.alt": {
+    "rev:concat:story:join-clips.b[0].t[0]": {
+      "h": "d0090a0c5733",
+      "t": "**Sim. Arrastar clipes para a trilha V1 os encaixa um atrás do outro em ordem.** Mover o cursor de reprodução pela sequência pré-visualiza cada tomada imediatamente, e selecionar clipes na trilha permite limpá-los quando você quer começar de novo."
+    },
+    "rev:concat:story:join-clips.clip.alt": {
       "h": "5a33da67cb8e",
       "t": "Editor de desktop Concat 0.2.15 com um projeto sintético Trail-Cut onde arrastar três clipes de cor para a linha do tempo os une em sequência, mover o cursor de reprodução para o terceiro clipe mostra sua prévia completa e excluir os clipes limpa a linha do tempo de volta ao vazio"
     }

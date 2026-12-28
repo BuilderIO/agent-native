@@ -719,6 +719,10 @@
     "rev:open-webui:story:another-try.clip.alt": {
       "h": "703199df5f40",
       "t": "合成 Garden Guide モデルを表示する Open WebUI 0.14.3 ホームで、When should I water the tomatoes? と尋ねると最初の回答が得られ、Regenerate で Suggest a change が開き、Try Again で Previous と Next の矢印付き 2/2 の2つ目の回答が生成され、戻ると 1/2 が表示され、チャットを削除するとクリーンなホームに戻ります"
+    },
+    "rev:open-webui:story:extra-setup.clip.alt": {
+      "h": "436d70387991",
+      "t": "隔離された Open WebUI 0.14.3 の Admin Settings Web Search ページで、Enable Web Search をオンにすると Web Search Confirmation トグル、閉じた Web Search Engine セレクター、Search Limits、Domain Filter List が表示され、オフに戻すと再び隠れ、API キーの入力、エンジンの選択、検索の実行はいずれもありません"
     }
   }
 }

@@ -636,19 +636,8 @@ export const gradeReasons: Partial<
     PhotoCraft: {},
   },
   "alternatives/powerpoint": {
-    DeckCraft: {
-      Compatibility: {
-        sentence: "19 files had clear results.",
-        status: "Not graded",
-      },
-    },
-    "Google Slides": {
-      Compatibility: {
-        sentence:
-          "We timed one presentation. We haven’t checked how well a set of PowerPoint files survives editing and saving in Google Slides.",
-        status: "Not tested",
-      },
-    },
+    DeckCraft: {},
+    "Google Slides": {},
     "Microsoft PowerPoint": {},
     "Open Slide": {},
   },

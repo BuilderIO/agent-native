@@ -503,6 +503,14 @@
     "rev:designcraft:story:open-indd.b[4].t[0]": {
       "h": "0e238a86cb4d",
       "t": "Si vous utilisez l’application de cette page, demandez aussi une copie IDML. C’est le format que nous avons vérifié ici."
+    },
+    "rev:designcraft:story:print-pdf.clip.alt": {
+      "h": "9306a3a3c589",
+      "t": "Boîte de dialogue d’export de l’application web DesignCraft avec le préréglage Commercial Printing où PDF/X Standard commence à None et la sélection de PDF/X-4 change l’étiquette Preset en Custom, puis Annuler ferme la boîte sans exporter"
+    },
+    "rev:designcraft:story:data-merge.clip.alt": {
+      "h": "ba6a834fcc8f",
+      "t": "Édition web de DesignCraft ouvrant Window, Utilities et Data Merge affichant No data source, où cliquer Select Data Source n’ouvre aucun sélecteur de fichiers et affiche le message Pass csv, rows, or bytes from the control channel, puis fermer le panneau restaure la mise en page de l’invitation"
     }
   }
 }

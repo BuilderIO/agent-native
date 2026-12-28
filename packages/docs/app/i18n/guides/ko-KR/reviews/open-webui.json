@@ -719,6 +719,10 @@
     "rev:open-webui:story:another-try.clip.alt": {
       "h": "703199df5f40",
       "t": "합성 Garden Guide 모델이 있는 Open WebUI 0.14.3 홈에서 When should I water the tomatoes?라고 묻자 첫 답변이 나오고, Regenerate로 Suggest a change가 열리며 Try Again이 Previous와 Next 화살표와 함께 2/2의 두 번째 답변을 만들며, 되돌아가면 1/2가 나타나고, 채팅을 삭제하면 깨끗한 홈으로 돌아갑니다"
+    },
+    "rev:open-webui:story:extra-setup.clip.alt": {
+      "h": "436d70387991",
+      "t": "격리된 Open WebUI 0.14.3 Admin Settings Web Search 페이지에서 Enable Web Search를 켜면 Web Search Confirmation 토글, 닫힌 Web Search Engine 선택기, Search Limits, Domain Filter List가 나타나고 끄면 다시 숨겨지며 API 키 입력, 엔진 선택, 검색 실행은 없습니다"
     }
   }
 }

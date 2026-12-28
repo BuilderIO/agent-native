@@ -503,6 +503,14 @@
     "rev:designcraft:story:open-indd.b[4].t[0]": {
       "h": "0e238a86cb4d",
       "t": "Wenn Sie die App auf dieser Seite verwenden, fragen Sie auch nach einer IDML-Kopie. Dieses Format haben wir dort überprüft."
+    },
+    "rev:designcraft:story:print-pdf.clip.alt": {
+      "h": "9306a3a3c589",
+      "t": "DesignCraft Web-App Exportdialog mit der Voreinstellung Commercial Printing, bei der PDF/X Standard zuerst auf None steht und die Auswahl von PDF/X-4 die Preset-Bezeichnung auf Custom ändert, dann schließt Abbrechen den Dialog ohne Export"
+    },
+    "rev:designcraft:story:data-merge.clip.alt": {
+      "h": "ba6a834fcc8f",
+      "t": "DesignCraft Web-Edition öffnet Window, Utilities und Data Merge mit No data source, wobei ein Klick auf Select Data Source keinen Dateiauswahldialog öffnet und die Meldung Pass csv, rows, or bytes from the control channel zeigt, dann stellt Schließen des Panels das Einladungslayout wieder her"
     }
   }
 }

@@ -503,6 +503,14 @@
     "rev:designcraft:story:open-indd.b[4].t[0]": {
       "h": "0e238a86cb4d",
       "t": "إذا كنت تستخدم التطبيق من هذه الصفحة، فاطلب أيضًا نسخة بصيغة IDML. هذه هي الصيغة التي تحققنا منها هناك."
+    },
+    "rev:designcraft:story:print-pdf.clip.alt": {
+      "h": "9306a3a3c589",
+      "t": "مربع حوار تصدير تطبيق DesignCraft على الويب مع إعداد Commercial Printing المسبق حيث يبدأ PDF/X Standard على None ويؤدي اختيار PDF/X-4 إلى تغيير تسمية Preset إلى Custom ثم يغلق إلغاء مربع الحوار دون تصدير"
+    },
+    "rev:designcraft:story:data-merge.clip.alt": {
+      "h": "ba6a834fcc8f",
+      "t": "إصدار DesignCraft على الويب يفتح Window وUtilities وData Merge مع عرض No data source حيث لا يؤدي النقر على Select Data Source إلى فتح منتقي ملفات ويعرض الرسالة Pass csv, rows, or bytes from the control channel ثم يؤدي إغلاق اللوحة إلى استعادة تخطيط الدعوة"
     }
   }
 }

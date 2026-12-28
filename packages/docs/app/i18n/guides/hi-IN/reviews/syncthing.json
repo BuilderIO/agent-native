@@ -583,6 +583,14 @@
     "rev:syncthing:story:can-i-get-back-a-file-i-deleted.clip.alt": {
       "h": "4bee27557942",
       "t": "Syncthing मुख्य पृष्ठ पर एक काल्पनिक Studio drafts फ़ोल्डर दिखता है जहाँ Edit और File Versioning टैब खोलकर Simple File Versioning चुनने से इसके Keep Versions विकल्प दिखते हैं, फिर बंद करने से मुख्य पृष्ठ वापस आ जाता है"
+    },
+    "rev:syncthing:story:can-two-people-edit-the-same-file.b[3].img[0].alt": {
+      "h": "115e5197ac66",
+      "t": "Workshop Notes फ़ोल्डर में Syncthing के हाल के बदलाव Desk Mac की meeting-notes.md और Studio Laptop की conflicting copy meeting-notes.sync-conflict-20261227-212341-LFOHIJ3.md दोनों को सूचीबद्ध करते हैं"
+    },
+    "rev:syncthing:story:can-two-people-edit-the-same-file.b[3].img[0].detail": {
+      "h": "d053d72a81a0",
+      "t": "हाल के बदलाव"
     }
   }
 }
