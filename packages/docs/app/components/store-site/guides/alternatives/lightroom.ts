@@ -146,7 +146,7 @@ export const lightroomAlternatives: AlternativesGuide = {
         bad: [
           "**The Mac download we checked had no developer signature.** macOS blocks it on first launch until you allow it in Privacy and Security.",
           "**Its many tools and unfamiliar names have a steep learning curve.** Finding everyday adjustments can slow you down in the first week.",
-          "**AI tools need setup.** Each job needs a model download, from selecting a subject to reducing noise or enlarging a photo, and there’s no dedicated Sky or Subject button.",
+          "**Use the regular Noise Reduction slider.** AI Denoise made no difference to our RAW export in LightCraft from Agent-Native.",
           "**There’s no phone app or online storage.** You’ll need to sync folders yourself to use a second computer.",
         ],
         questions: [
