@@ -27,6 +27,17 @@ Seconds in round order
 | ComfyUI    | Change part of an image | 473.4, 496.5, 501.7    |
 | ComfyUI    | Make subtle variations  | 219.5, 203.1, 209.4    |
 
-## InvokeAI on the same page
+## InvokeAI, same Mac, same day
 
-InvokeAI wasn’t timed against Midjourney. Its times come from the [separate InvokeAI and ComfyUI test](../invokeai-comfyui/README.md), and the two tests’ times are never combined. Only the grade is linked, through ComfyUI, which ran in both: InvokeAI’s score in that test, divided by ComfyUI’s score in that test, times ComfyUI’s score here (99.9 ÷ 94.5 × 5.7 = 6.0). This assumes InvokeAI and ComfyUI would differ by as much on these jobs, which we didn’t measure.
+InvokeAI 7.0.1 then ran the same three jobs on the same Mac, with the same model file, prompts, seeds, sizes and step counts. It is compared with the ComfyUI runs above, so all three apps are on one scale. Each job was one press of Invoke, and the clock ran from that press until all four finished pictures were showing and nothing was still working, checked every 150 milliseconds. ComfyUI was checked with a screenshot about every 2 seconds.
+
+- The two apps didn’t take turns. ComfyUI did all its runs first (5:28 to 6:53 p.m.), InvokeAI afterwards (7:56 to 8:44 p.m.).
+- InvokeAI used torch 2.7.1 and ComfyUI torch 2.16.0. InvokeAI spaces its Euler steps its own way, so the pictures differ.
+- InvokeAI’s negative prompt was a single space, where ComfyUI’s was empty.
+- The two apps repaint a masked area in their own ways. Both used the same source picture and mask.
+
+| App      | Task                    | Times                     |
+| -------- | ----------------------- | ------------------------- |
+| InvokeAI | Make four new images    | 381.942, 391.464, 389.795 |
+| InvokeAI | Change part of an image | 402.555, 395.826, 388.953 |
+| InvokeAI | Make subtle variations  | 156.376, 135.184, 136.148 |
