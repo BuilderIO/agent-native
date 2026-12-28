@@ -1,3 +1,5 @@
+import { useT } from "@agent-native/core/client/i18n";
+
 import { TimingChart, TimingSection } from "./store-editor-timing";
 import {
   Grade,
@@ -780,6 +782,7 @@ export function MeasurementsDownload({
   fieldwork: Fieldwork;
   slug: string;
 }) {
+  const t = useT();
   const severalTests =
     !!fieldwork.trial &&
     separateTestExtras(fieldwork.trial, fieldwork.additionalTrials ?? [])
@@ -815,7 +818,7 @@ export function MeasurementsDownload({
       download={slug + "-measurements.csv"}
       href={"data:text/csv;charset=utf-8," + encodeURIComponent(csv)}
     >
-      {copy.download} {data.length} {copy.csv}
+      {t("guideSections.downloadMeasurements", { count: data.length })}
     </a>
   );
 }
@@ -990,8 +993,6 @@ export function WorkflowTrial({
 const copy = {
   timing: "Performance comparison",
   details: "Test details",
-  download: "Download",
-  csv: "measurements (CSV)",
   matched:
     "These times cover only the steps shown. Small differences may reflect background activity.",
   extra:
