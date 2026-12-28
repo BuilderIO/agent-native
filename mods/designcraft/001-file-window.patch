@@ -16,28 +16,35 @@ index c478d88..086a98b 100644
  mod web;
  
 diff --git a/apps/designcraft-web/src/web.rs b/apps/designcraft-web/src/web.rs
-index f1eedc1..94176c9 100644
+index f1eedc1..fb76e8b 100644
 --- a/apps/designcraft-web/src/web.rs
 +++ b/apps/designcraft-web/src/web.rs
-@@ -367,6 +367,14 @@ struct WebShell {
+@@ -367,6 +367,11 @@ struct WebShell {
  
  impl eframe::App for WebShell {
      fn logic(&mut self, ctx: &egui::Context, _frame: &mut eframe::Frame) {
-+        if (!self.app.services.wait_for_dialog || self.app.ui.dialog.is_none())
-+            && let Some(finish) = self.app.services.file_window.finish()
++        if let Some(finish) = self.app.services.file_window.finish()
++            && let Err(error) = finish(&mut self.app)
 +        {
-+            self.app.services.wait_for_dialog = false;
-+            if let Err(error) = finish(&mut self.app) {
-+                self.app.status(error);
-+            }
++            self.app.status(error);
 +        }
          let graphics = self.graphics.clone();
          let errors = std::mem::take(&mut *self.read_errors.lock().unwrap_or_else(|e| e.into_inner()));
          if let Some(error) = errors.into_iter().last() {
-@@ -445,6 +453,7 @@ impl eframe::App for WebShell {
+@@ -445,6 +450,17 @@ impl eframe::App for WebShell {
  
      fn ui(&mut self, ui: &mut egui::Ui, _frame: &mut eframe::Frame) {
          let _ = self.graphics.run_if_healthy(|| self.app.ui(ui));
++        if let Some((uid, options)) = self.app.services.pending_import.take() {
++            if self.app.session.active().map(|doc| doc.uid) != Some(uid) {
++                self.app.status("Return to the original document and choose the file again.".to_owned());
++            } else if self.app.ui.dialog.is_some() {
++                self.app.services.pending_import = Some((uid, options));
++            } else {
++                self.app.ui.dialog = Some(options);
++                ui.ctx().request_repaint();
++            }
++        }
 +        crate::browser_picker::show(&mut self.app.services.file_window, ui.ctx());
      }
  
@@ -451,10 +458,10 @@ index b1dfc70..fda603d 100644
  pub mod canvas;
  pub mod channel;
 diff --git a/crates/ui-egui/src/menus/run.rs b/crates/ui-egui/src/menus/run.rs
-index cce87f5..3a30565 100644
+index cce87f5..46442a0 100644
 --- a/crates/ui-egui/src/menus/run.rs
 +++ b/crates/ui-egui/src/menus/run.rs
-@@ -40,7 +40,34 @@ fn toggle_tabs_panel(app: &mut DesignApp) {
+@@ -40,7 +40,43 @@ fn toggle_tabs_panel(app: &mut DesignApp) {
  /// chosen file under `key`.
  #[track_caller]
  fn rerun_with_path(app: &mut DesignApp, purpose: &str, id: &str, p: &Value, key: &'static str) -> Result<Value, String> {
@@ -464,8 +471,9 @@ index cce87f5..3a30565 100644
 +            return Ok(Value::Null);
 +        }
 +        let cell = id == "app.graphicCell";
-+        // Place with Options may need to open its own modal after the file is read.
-+        app.services.wait_for_dialog = !cell;
++        if !cell && app.services.pending_import.is_some() {
++            return Err("Finish the pending import before placing another file.".into());
++        }
 +        return app.pick_bytes(if cell { "relink" } else { purpose }, Bound::Document, move |app, name, bytes| {
 +            let source = json!({"name": name, "base64": designcraft_engine::cmd::base64_encode(&bytes)});
 +            if cell {
@@ -475,11 +483,19 @@ index cce87f5..3a30565 100644
 +                return app.place_file(source);
 +            }
 +            let info = app.run("place.styles", source.clone())?;
-+            app.ui.dialog = Some(crate::dialogs::Dialog::new(
++            let options = crate::dialogs::Dialog::new(
 +                "importOptions",
 +                json!({"source": source, "path": name, "styles": info["paragraph"], "charStyles": info["character"],
 +                    "conflicts": info["conflicts"], "styleConflicts": "useExisting", "removeStyles": false, "map": {}}),
-+            ));
++            );
++            // Defer only a parsed options dialog. The file window is already
++            // free for the active dialog's own controls (cover, profile, …).
++            if app.ui.dialog.is_some() {
++                let uid = app.session.active().ok_or("Open a document first.")?.uid;
++                app.services.pending_import = Some((uid, options));
++            } else {
++                app.ui.dialog = Some(options);
++            }
 +            Ok(Value::Null)
 +        });
 +    }
@@ -584,7 +600,7 @@ index 2b19770..8c32fbc 100644
              }
              crate::rtl::label(ui, egui::RichText::new(format!("{first}–{}", first + pages.saturating_sub(1))).size(10.5).color(t.text_dim));
 diff --git a/crates/ui-egui/src/services.rs b/crates/ui-egui/src/services.rs
-index 8fe521a..7e2affd 100644
+index 8fe521a..bf7f494 100644
 --- a/crates/ui-egui/src/services.rs
 +++ b/crates/ui-egui/src/services.rs
 @@ -57,6 +57,10 @@ pub type Inbox = std::sync::Arc<std::sync::Mutex<Vec<ImportedFile>>>;
@@ -594,7 +610,7 @@ index 8fe521a..7e2affd 100644
 +    #[cfg(target_arch = "wasm32")]
 +    pub file_window: crate::file_window::FileWindow<crate::DesignApp>,
 +    #[cfg(target_arch = "wasm32")]
-+    pub wait_for_dialog: bool,
++    pub pending_import: Option<(u64, crate::dialogs::Dialog)>,
      pub read: Option<ReadFn>,
      pub write: Option<WriteFn>,
      /// Asynchronous open dialog for a purpose (`open`, `place`); the chosen file arrives later
