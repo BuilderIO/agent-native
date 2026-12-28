@@ -461,8 +461,8 @@
       "t": "CapCut fournit des designs prêts à l'emploi. Dans Concat, vous pouvez enregistrer votre propre intro et la réutiliser avec de nouvelles séquences. Choisissez le plan de remplacement lorsque vous créez le projet. Les titres et le fondu enchaîné sont restés modifiables, et le plan fixe a suivi même après que nous avons déplacé le projet d'origine."
     },
     "rev:concat:note:ramps": {
-      "h": "760ba8c557cf",
-      "t": "La courbe de vitesse Hero de Concat a raccourci la narration et décalé automatiquement les sous-titres. La courbe Montage a raccourci un clip et laissé un espace avant la photo suivante."
+      "h": "3e173203db77",
+      "t": "CapCut a demandé Pro lorsque nous avons essayé d'exporter avec la courbe de vitesse Montage sur Mac. La courbe de vitesse Hero de Concat a raccourci la narration et décalé automatiquement les sous-titres. La courbe Montage a raccourci un clip et laissé un espace avant la photo suivante."
     },
     "rev:concat:note:green": {
       "h": "51737d7741bb",
@@ -517,8 +517,8 @@
       "t": "Les deux prennent en charge les fondus enchaînés. Nous n’avons essayé que celui de Concat."
     },
     "rev:concat:note:keyframes": {
-      "h": "015b8d5907ff",
-      "t": "Les deux permettent de zoomer et de faire un panoramique sur les plans avec des images clés. Nous n’avons essayé que celui de Concat."
+      "h": "3814bee3b6ae",
+      "t": "Les deux permettent de zoomer et de faire un panoramique sur les plans avec des images clés. CapCut a exporté notre zoom gratuitement sur Mac."
     },
     "orig:capcut:plans": {
       "h": "33fe6fce48f9",

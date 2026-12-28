@@ -461,8 +461,8 @@
       "t": "O CapCut fornece designs prontos. No Concat, você pode salvar sua própria abertura e reutilizá-la com imagens novas. Escolha o clipe de substituição ao criar o projeto. Os títulos e a dissolução permaneceram editáveis, e o clipe fixo veio junto mesmo depois de movermos o projeto original."
     },
     "rev:concat:note:ramps": {
-      "h": "760ba8c557cf",
-      "t": "A curva de velocidade Hero do Concat encurtou a narração e ajustou as legendas automaticamente. A curva Montage encurtou um clipe e deixou um espaço antes da foto seguinte."
+      "h": "3e173203db77",
+      "t": "O CapCut pediu o Pro quando tentamos exportar com a curva de velocidade Montage no Mac. A curva de velocidade Hero do Concat encurtou a narração e ajustou as legendas automaticamente. A curva Montage encurtou um clipe e deixou um espaço antes da foto seguinte."
     },
     "rev:concat:note:green": {
       "h": "51737d7741bb",
@@ -517,8 +517,8 @@
       "t": "Os dois permitem transições de dissolução. Só testamos as do Concat."
     },
     "rev:concat:note:keyframes": {
-      "h": "015b8d5907ff",
-      "t": "Os dois permitem ampliar e deslocar a imagem nos trechos usando keyframes. Só testamos os do Concat."
+      "h": "3814bee3b6ae",
+      "t": "Os dois permitem ampliar e deslocar a imagem nos trechos usando keyframes. O CapCut exportou nosso zoom gratuitamente no Mac."
     },
     "orig:capcut:plans": {
       "h": "33fe6fce48f9",

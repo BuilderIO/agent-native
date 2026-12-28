@@ -461,8 +461,8 @@
       "t": "CapCut 提供现成的设计。在 Concat 中，你可以保存自己的片头，并用新素材复用它。创建项目时选择替换片段。标题和叠化仍可编辑，即使我们移动了原始项目，那段固定片段也一同带了过来。"
     },
     "rev:concat:note:ramps": {
-      "h": "760ba8c557cf",
-      "t": "Concat 的 Hero 速度曲线缩短了旁白，并自动调整了字幕。Montage 曲线缩短了一个片段，导致下一张照片前留下空隙。"
+      "h": "3e173203db77",
+      "t": "在 Mac 上尝试使用 Montage 速度曲线导出时，CapCut 提示需要 Pro。Concat 的 Hero 速度曲线缩短了旁白，并自动调整了字幕。Montage 曲线缩短了一个片段，导致下一张照片前留下空隙。"
     },
     "rev:concat:note:green": {
       "h": "51737d7741bb",
@@ -517,8 +517,8 @@
       "t": "两者都支持淡化转场。我们只测试过 Concat 的。"
     },
     "rev:concat:note:keyframes": {
-      "h": "015b8d5907ff",
-      "t": "两者都可以通过关键帧对镜头进行缩放和平移。我们只测试过 Concat 的。"
+      "h": "3814bee3b6ae",
+      "t": "两者都可以通过关键帧对镜头进行缩放和平移。CapCut 在 Mac 上免费导出了我们的缩放效果。"
     },
     "orig:capcut:plans": {
       "h": "33fe6fce48f9",

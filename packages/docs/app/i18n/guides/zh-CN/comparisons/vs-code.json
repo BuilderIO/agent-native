@@ -777,8 +777,8 @@
       "t": "VS Code 和 Zed 都允许切换模型。在 VS Code (OSS) 中，免费扩展 Twinny 支持 Mistral、DeepSeek 和 OpenRouter，可用于获取建议。Cursor 也能切换模型，但在新的个人套餐中，要在智能体里使用其他公司的模型，需要订阅每月 $30 或更高的套餐，另加用量费用。服务商可能会按使用量收费。"
     },
     "cmp:vs-code:row:agents.note": {
-      "h": "865cd1aafce2",
-      "t": "VS Code、Zed 和 Cursor 都支持 Claude Code 和 Codex。Open VSX 上列有这两个扩展，。VS Code (OSS) 从 Open VSX 安装它们，而不是从 Microsoft 的市场安装。"
+      "h": "dc1e270c8089",
+      "t": "VS Code、Zed 和 Cursor 都支持 Claude Code 和 Codex。在 VS Code 中，我们在配置了本地 Ollama 模型和自定义模型目录后，Codex 无需登录即可编辑文件并运行命令。Open VSX 上列有这两个扩展，。VS Code (OSS) 从 Open VSX 安装它们，而不是从 Microsoft 的市场安装。"
     },
     "cmp:vs-code:row:parallel.note": {
       "h": "767026dcd7b4",

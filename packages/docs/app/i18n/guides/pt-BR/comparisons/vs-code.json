@@ -777,8 +777,8 @@
       "t": "VS Code e Zed permitem trocar de modelo. Para sugestões no VS Code (OSS), a extensão gratuita Twinny é compatível com Mistral, DeepSeek e OpenRouter. O Cursor também permite trocar de modelo, mas usar modelos de outras empresas no agente exige um plano mensal de $30 ou superior nos novos planos individuais, além do custo de uso. Os provedores podem cobrar pelo uso."
     },
     "cmp:vs-code:row:agents.note": {
-      "h": "865cd1aafce2",
-      "t": "VS Code, Zed e Cursor são compatíveis com Claude Code e Codex. O Open VSX lista as duas extensões. O VS Code (OSS) as instala pelo Open VSX, em vez do Marketplace da Microsoft."
+      "h": "dc1e270c8089",
+      "t": "VS Code, Zed e Cursor são compatíveis com Claude Code e Codex. No VS Code, o Codex editou arquivos e executou comandos sem login depois que configuramos um modelo local do Ollama e um catálogo de modelos personalizado. O Open VSX lista as duas extensões. O VS Code (OSS) as instala pelo Open VSX, em vez do Marketplace da Microsoft."
     },
     "cmp:vs-code:row:parallel.note": {
       "h": "767026dcd7b4",

@@ -461,8 +461,8 @@
       "t": "CapCut liefert fertige Designs. In Concat kannst du dein eigenes Intro speichern und mit neuem Filmmaterial wiederverwenden. Wähle den Ersatz-Clip, wenn du das Projekt erstellst. Titel und Überblendung blieben bearbeitbar, und der feste Clip kam mit, selbst nachdem wir das Originalprojekt verschoben hatten."
     },
     "rev:concat:note:ramps": {
-      "h": "760ba8c557cf",
-      "t": "Die Hero-Geschwindigkeitskurve von Concat verkürzte die Erzählspur und passte die Untertitel automatisch an. Die Montage-Kurve verkürzte einen Clip und ließ vor dem nächsten Foto eine Lücke."
+      "h": "3e173203db77",
+      "t": "CapCut verlangte Pro, als wir auf dem Mac versuchten, mit der Montage-Geschwindigkeitskurve zu exportieren. Die Hero-Geschwindigkeitskurve von Concat verkürzte die Erzählspur und passte die Untertitel automatisch an. Die Montage-Kurve verkürzte einen Clip und ließ vor dem nächsten Foto eine Lücke."
     },
     "rev:concat:note:green": {
       "h": "51737d7741bb",
@@ -517,8 +517,8 @@
       "t": "Beide unterstützen Überblendungen. Wir haben nur die Funktion von Concat ausprobiert."
     },
     "rev:concat:note:keyframes": {
-      "h": "015b8d5907ff",
-      "t": "Mit beiden können Sie Aufnahmen per Keyframes zoomen und schwenken. Wir haben nur die Funktion von Concat ausprobiert."
+      "h": "3814bee3b6ae",
+      "t": "Mit beiden können Sie Aufnahmen per Keyframes zoomen und schwenken. CapCut exportierte unseren Zoom auf dem Mac kostenlos."
     },
     "orig:capcut:plans": {
       "h": "33fe6fce48f9",
