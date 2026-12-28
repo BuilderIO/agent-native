@@ -280,10 +280,6 @@
       "h": "4e968a77eea2",
       "t": "Für Kolleginnen und Kollegen fügen Sie den Text in eine E-Mail oder ein Dokument ein. Die Farben werden mit dem kopierten Text übernommen."
     },
-    "rev:ghostty:story:one-result.b[2].t[0]": {
-      "h": "293a079f3f7b",
-      "t": "Warp kann stattdessen einen einzelnen Befehl samt Ergebnis auf einer Webseite anzeigen. Das geht schneller, wenn du oft Ausgaben teilst. Jeder mit dem Link kann sie jedoch lesen. Prüfe deshalb vorher, was darin steht."
-    },
     "rev:ghostty:story:one-result.credit[0]": {
       "h": "949b2bad4e06",
       "t": "Quellen: "
@@ -639,6 +635,14 @@
     "hl:ghostty[4].source": {
       "h": "3de26845a16d",
       "t": "Lobsters, 2026"
+    },
+    "rev:ghostty:story:one-result.b[3].t[0]": {
+      "h": "293a079f3f7b",
+      "t": "Warp kann stattdessen einen einzelnen Befehl samt Ergebnis auf einer Webseite anzeigen. Das geht schneller, wenn du oft Ausgaben teilst. Jeder mit dem Link kann sie jedoch lesen. Prüfe deshalb vorher, was darin steht."
+    },
+    "rev:ghostty:story:one-result.b[1].img[0].alt": {
+      "t": "Ghostty 1.4.0-Terminal mit drei synthetischen Befehlen an fieldnotes-Prompts, bei dem nur die drei Ausgabezeilen des zweiten Befehls nach Command-Dreifachklick hervorgehoben sind, während Befehlszeile, Prompts und benachbarte Ausgaben unmarkiert bleiben",
+      "h": "8677792ab28b"
     }
   }
 }

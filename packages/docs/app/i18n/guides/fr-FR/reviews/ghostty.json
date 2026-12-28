@@ -280,10 +280,6 @@
       "h": "4e968a77eea2",
       "t": "Pour un collègue, collez-le dans un e-mail ou un document. Les couleurs sont conservées dans le texte copié."
     },
-    "rev:ghostty:story:one-result.b[2].t[0]": {
-      "h": "293a079f3f7b",
-      "t": "Warp peut plutôt afficher une commande et son résultat sur une page web. C’est plus rapide si vous partagez souvent des sorties, mais toute personne disposant du lien peut les lire. Vérifiez donc leur contenu avant de les partager."
-    },
     "rev:ghostty:story:one-result.credit[0]": {
       "h": "949b2bad4e06",
       "t": "Sources : "
@@ -639,6 +635,14 @@
     "hl:ghostty[4].source": {
       "h": "3de26845a16d",
       "t": "Lobsters, 2026"
+    },
+    "rev:ghostty:story:one-result.b[3].t[0]": {
+      "h": "293a079f3f7b",
+      "t": "Warp peut plutôt afficher une commande et son résultat sur une page web. C’est plus rapide si vous partagez souvent des sorties, mais toute personne disposant du lien peut les lire. Vérifiez donc leur contenu avant de les partager."
+    },
+    "rev:ghostty:story:one-result.b[1].img[0].alt": {
+      "t": "Terminal Ghostty 1.4.0 avec trois commandes synthétiques aux invites fieldnotes, où seules les trois lignes de sortie de la deuxième commande sont surlignées après un triple-clic Command, tandis que la ligne de commande, les invites et les sorties voisines restent non sélectionnées",
+      "h": "8677792ab28b"
     }
   }
 }

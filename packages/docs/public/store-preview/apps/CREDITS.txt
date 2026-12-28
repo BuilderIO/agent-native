@@ -3782,3 +3782,6 @@ guides/wispr-flow/handy-dictation-clip.webp
 
 guides/notecraft/notecraft-ocr-search-results.webp
   NoteCraft 0.0.44 on Mac with a synthetic scan image and official ocrs text-reader models; cropped to the search dropdown, Dec 2026.
+
+guides/ghostty/ghostty-one-result.webp
+  Ghostty 1.4.0 on Mac with synthetic shell-integration commands; cropped to the terminal output, Dec 2026.

@@ -191,6 +191,17 @@ export const ghostty: AppGuide = {
           ],
         },
         {
+          images: [
+            {
+              label: "Ghostty",
+              src: "/store-preview/guides/ghostty/ghostty-one-result.webp?v=cc030a8e25",
+              alt: "Ghostty 1.4.0 terminal showing three synthetic commands at fieldnotes prompts, with only the second command's three output lines highlighted after Command-triple-click while the command line, prompts and neighboring outputs remain unselected",
+              width: 1280,
+              height: 224,
+            },
+          ],
+        },
+        {
           text: [
             "For a colleague, paste it into an email or a document. The colors come with the copied text.",
           ],

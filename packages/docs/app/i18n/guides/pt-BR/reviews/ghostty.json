@@ -280,10 +280,6 @@
       "h": "4e968a77eea2",
       "t": "Para compartilhar com um colega, cole o conteúdo em um e-mail ou documento. As cores são copiadas junto com o texto."
     },
-    "rev:ghostty:story:one-result.b[2].t[0]": {
-      "h": "293a079f3f7b",
-      "t": "O Warp pode colocar um comando e seu resultado em uma página da web. É mais rápido se você compartilha saídas com frequência, mas qualquer pessoa com o link pode ler, então confira o conteúdo antes."
-    },
     "rev:ghostty:story:one-result.credit[0]": {
       "h": "949b2bad4e06",
       "t": "Fontes: "
@@ -639,6 +635,14 @@
     "hl:ghostty[4].source": {
       "h": "3de26845a16d",
       "t": "Lobsters, 2026"
+    },
+    "rev:ghostty:story:one-result.b[3].t[0]": {
+      "h": "293a079f3f7b",
+      "t": "O Warp pode colocar um comando e seu resultado em uma página da web. É mais rápido se você compartilha saídas com frequência, mas qualquer pessoa com o link pode ler, então confira o conteúdo antes."
+    },
+    "rev:ghostty:story:one-result.b[1].img[0].alt": {
+      "t": "Terminal Ghostty 1.4.0 com três comandos sintéticos em prompts fieldnotes, onde apenas as três linhas de saída do segundo comando ficam destacadas após Command-triple-click, enquanto a linha de comando, os prompts e as saídas vizinhas permanecem sem seleção",
+      "h": "8677792ab28b"
     }
   }
 }
