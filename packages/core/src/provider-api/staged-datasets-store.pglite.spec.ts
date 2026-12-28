@@ -11,7 +11,7 @@ const migratedSchema = useMigratedPglite();
 let pglite: Awaited<ReturnType<typeof createTestPglite>>;
 // Every statement the store sends, with the transaction it ran in (null when
 // outside one), so ordering under the app lock can be asserted.
-const log: { tx: number | null; sql: string; args: readonly unknown[] }[] = [];
+const log: { tx: number | null; text: string; args: readonly unknown[] }[] = [];
 let txCounter = 0;
 // Makes the write's ownership lookup miss this id once, as if another owner
 // created it between that lookup and the guarded upsert.
@@ -20,7 +20,7 @@ let hideOwnerLookupOnce: string | null = null;
 const record = (tx: number | null, input: DbExecInput) =>
   log.push({
     tx,
-    sql: typeof input === "string" ? input : input.sql,
+    text: typeof input === "string" ? input : input.sql,
     args: typeof input === "string" ? [] : (input.args ?? []),
   });
 
@@ -201,7 +201,7 @@ afterEach(async () => {
 });
 
 const indexOf = (pattern: RegExp) =>
-  log.findIndex((entry) => pattern.test(entry.sql));
+  log.findIndex((entry) => pattern.test(entry.text));
 
 describe("staged dataset quotas on Postgres", () => {
   it("never evicts another owner's fresh dataset to fit a write", async () => {
@@ -856,7 +856,7 @@ describe("staged dataset row inserts on Postgres", () => {
       columns: [],
     });
   const rowInserts = () =>
-    log.filter((e) => /INSERT INTO staged_dataset_rows/.test(e.sql));
+    log.filter((e) => /INSERT INTO staged_dataset_rows/.test(e.text));
 
   it("writes rows in multi-row statements inside the locked transaction", async () => {
     await stageRows(Array.from({ length: 1_200 }, (_, i) => ({ i })));
@@ -935,10 +935,10 @@ describe("staged dataset superseded ids on Postgres", () => {
     expect(await rowCount("ada_legacy")).toBe(0);
     const retire = log.find(
       (e) =>
-        /DELETE FROM staged_datasets WHERE id/.test(e.sql) &&
+        /DELETE FROM staged_datasets WHERE id/.test(e.text) &&
         e.args[0] === "ada_legacy",
     );
-    const write = log.find((e) => /INSERT INTO staged_datasets/.test(e.sql));
+    const write = log.find((e) => /INSERT INTO staged_datasets/.test(e.text));
     expect(retire?.tx).toBeTypeOf("number");
     expect(retire?.tx).toBe(write?.tx);
   });
@@ -987,9 +987,9 @@ describe("deleteStagedDataset on Postgres", () => {
 
     expect(await liveIds()).toEqual(["lin_mine"]);
     expect(await storedRows("lin_mine")).toEqual([SEED_ROW]);
-    expect(log.some((e) => /DELETE FROM staged_dataset_rows/.test(e.sql))).toBe(
-      false,
-    );
+    expect(
+      log.some((e) => /DELETE FROM staged_dataset_rows/.test(e.text)),
+    ).toBe(false);
   });
 
   it("deletes the marker of a removed dataset and reports it deleted", async () => {
