@@ -775,17 +775,17 @@
     "url": "https://github.com/thunderbird/thunderbird-desktop"
   },
   "Meetily": {
-    "level": "settings",
-    "note": "Choose which AI writes the summary: the built-in one, Ollama, Claude, Groq, OpenRouter or your own OpenAI-compatible server.",
+    "level": "source",
+    "note": "You can change the code in Meetily Community. Meetily Pro is separate. Choose which AI writes the summary: the built-in one, Ollama, Claude, Groq, OpenRouter or your own OpenAI-compatible server.",
     "url": "https://github.com/Zackriya-Solutions/meetily/blob/v0.5.1/README.md"
   },
   "Anarlog": {
-    "level": "settings",
+    "level": "source",
     "note": "Choose the transcription model and the summary model separately, on your computer or online.",
     "url": "https://docs.anarlog.so/models-and-providers"
   },
   "Yogurt": {
-    "level": "settings",
+    "level": "source",
     "note": "Turn on AI apps in Settings to let another assistant read your meetings. It’s off by default, and a second setting lets the assistant make changes.",
     "url": "https://github.com/FrigadeHQ/yogurt/blob/v0.3.126/README.md"
   },

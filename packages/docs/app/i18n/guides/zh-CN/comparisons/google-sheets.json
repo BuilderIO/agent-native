@@ -537,8 +537,8 @@
       "t": "这四款应用都支持公式、排序和筛选。如果您要与他人协作，**Google Sheets 会在您输入时显示更改。** LibreOffice Calc 会在您保存共享文件时合并编辑内容。"
     },
     "cmp:google-sheets:takeaway": {
-      "h": "885b0f8cd1ff",
-      "t": "**个人电子表格可在本地电脑上尝试 GridCraft 或 LibreOffice Calc。****共享链接、权限管理和版本历史记录则建议继续使用 Google Sheets。**\n\n如果共享预算表依赖 IMPORTRANGE 从其他文件更新价格或总计，请继续留在 Sheets 中。"
+      "h": "36c0cef468d7",
+      "t": "**个人电子表格可在本地电脑上尝试 GridCraft 或 LibreOffice Calc。****共享链接、权限管理和版本历史记录则建议继续使用 Google Sheets。**\n\n要在应用里嵌入电子表格，可以用 **Univer Sheets**。免费本地版没有实时协作和版本历史记录。\n\n如果共享预算表依赖 IMPORTRANGE 从其他文件更新价格或总计，请继续留在 Sheets 中。"
     },
     "cmp:google-sheets:method": {
       "h": "172398501b67",

@@ -677,8 +677,8 @@
       "t": "日常使用方面，五款应用中有四款涵盖了基本功能：公式、筛选器、Excel 文件和常见图表。**如果您需要宏、Power Query 或多人共同编辑一个工作簿，Excel 更胜一筹。**"
     },
     "cmp:excel:takeaway": {
-      "h": "9da7564ec092",
-      "t": "**你自己管理电子表格时，LibreOffice Calc 涵盖了我们清单中最多的 Excel 功能。** 如果熟悉的操作方式更重要，就选 GridCraft。\n\n**共享工作簿、宏和 Power Query 就保留 Excel。** 一份在别的编辑器中看起来正确的副本，同事在 Excel 中打开时仍可能改变。"
+      "h": "40daac85e06f",
+      "t": "**你自己管理电子表格时，LibreOffice Calc 涵盖了我们清单中最多的 Excel 功能。** 如果熟悉的操作方式更重要，就选 GridCraft。\n\n要在应用里嵌入电子表格，可以选 **Univer Sheets**。免费本地版无法打开或保存 Excel 文件。\n\n**共享工作簿、宏和 Power Query 就保留 Excel。** 一份在别的编辑器中看起来正确的副本，同事在 Excel 中打开时仍可能改变。"
     },
     "cmp:excel:method": {
       "h": "6c3f25691c95",

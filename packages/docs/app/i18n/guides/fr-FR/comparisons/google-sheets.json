@@ -537,8 +537,8 @@
       "t": "Les quatre outils gèrent les formules, le tri et le filtrage. Si vous travaillez à plusieurs, **Google Sheets affiche les modifications au fur et à mesure de la saisie.** LibreOffice Calc regroupe les modifications lorsque vous enregistrez un fichier partagé."
     },
     "cmp:google-sheets:takeaway": {
-      "h": "885b0f8cd1ff",
-      "t": "**Essayez GridCraft ou LibreOffice Calc pour un tableur personnel** sur votre propre ordinateur. **Restez sur Google Sheets pour les liens partagés, les autorisations et l'historique des versions.**\n\nGardez un budget partagé dans Sheets s'il repose sur IMPORTRANGE pour mettre à jour des prix ou des totaux depuis un autre fichier."
+      "h": "36c0cef468d7",
+      "t": "**Essayez GridCraft ou LibreOffice Calc pour un tableur personnel** sur votre propre ordinateur. **Restez sur Google Sheets pour les liens partagés, les autorisations et l'historique des versions.**\n\nUtilisez **Univer Sheets** pour intégrer un tableur à votre application. L’édition locale gratuite ne propose ni collaboration en temps réel ni historique des versions.\n\nGardez un budget partagé dans Sheets s'il repose sur IMPORTRANGE pour mettre à jour des prix ou des totaux depuis un autre fichier."
     },
     "cmp:google-sheets:method": {
       "h": "172398501b67",

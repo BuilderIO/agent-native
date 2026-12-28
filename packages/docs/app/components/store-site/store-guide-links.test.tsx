@@ -42,6 +42,13 @@ it.each(DOCS_LOCALES)(
         </AgentNativeI18nProvider>,
       );
       const slug = path.split("/").at(-2);
+      if (slug === "capcut" || slug === "google-photos") {
+        const intro = html.split("<table")[0];
+        expect(intro).toContain(
+          `href="#interface">${messages.alternatives.compareApps}</a>`,
+        );
+        expect(intro).not.toContain("/download/#store=app/");
+      }
       const advice =
         slug &&
         (path.includes("/reviews/")

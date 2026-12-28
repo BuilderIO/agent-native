@@ -9,6 +9,7 @@ const esES = {
     linkTitle: "Alternativas a {{product}}",
     hub: "Alternativas de código abierto",
     title: "Alternativas de código abierto a {{product}}",
+    compareApps: "Comparar las apps",
     guideTitle: "Las mejores alternativas gratis a {{product}} en 2027",
     workflow: "Qué puedes hacer",
     compare: "Comparar",

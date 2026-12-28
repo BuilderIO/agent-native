@@ -537,8 +537,8 @@
       "t": "네 가지 앱 모두 수식, 정렬, 필터링을 지원합니다. 함께 작업한다면 **Google Sheets에서는 입력하는 동안 변경 사항이 표시됩니다.** LibreOffice Calc에서는 공유 파일을 저장할 때 수정 내용이 합쳐집니다."
     },
     "cmp:google-sheets:takeaway": {
-      "h": "885b0f8cd1ff",
-      "t": "내 컴퓨터에서 쓰는 **개인용 스프레드시트라면 GridCraft나 LibreOffice Calc를 사용해 보세요.** **공유 링크, 권한 설정, 버전 기록이 필요하다면 Google Sheets를 계속 사용하세요.**\n\n다른 파일에서 가격이나 합계를 업데이트하기 위해 IMPORTRANGE에 의존하는 공유 예산 시트라면 Sheets에 그대로 두는 것이 좋습니다."
+      "h": "36c0cef468d7",
+      "t": "내 컴퓨터에서 쓰는 **개인용 스프레드시트라면 GridCraft나 LibreOffice Calc를 사용해 보세요.** **공유 링크, 권한 설정, 버전 기록이 필요하다면 Google Sheets를 계속 사용하세요.**\n\n앱에 스프레드시트를 넣으려면 **Univer Sheets**를 사용하세요. 무료 로컬 버전에는 실시간 공동 편집과 버전 기록이 없습니다.\n\n다른 파일에서 가격이나 합계를 업데이트하기 위해 IMPORTRANGE에 의존하는 공유 예산 시트라면 Sheets에 그대로 두는 것이 좋습니다."
     },
     "cmp:google-sheets:method": {
       "h": "172398501b67",

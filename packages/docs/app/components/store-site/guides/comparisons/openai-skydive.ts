@@ -102,7 +102,7 @@ export const openaiSkydive: GuideData = {
           "https://github.com/lymvista/DeskDive",
           "https://github.com/EschatiaLabs/localdive",
         ],
-        note: "Skydive needs ChatGPT Pro (from $100 a month, checked Dec 26, 2026) or Business Premium. The four here are free apart from any model or API costs you choose; our tests used no-key local routes.",
+        note: "Skydive needs ChatGPT Pro (from US$100 a month, checked Dec 26, 2026) or Business Premium. The four here are free apart from any model or API costs you choose; our tests used no-key local routes.",
       },
     ],
   },
@@ -153,7 +153,7 @@ export const openaiSkydive: GuideData = {
   questions: [
     [
       "Who can use Skydive, and what does it cost?",
-      "**Pro and Business Premium users.** OpenAI launched it for Pro users outside the EEA, UK and Switzerland and Business Premium users globally, drawing on ChatGPT and Codex limits: about 5 hours a week on Pro 100, 10 on Pro 200, and 25 on Pro 500 at Default speed. OpenAI’s pricing page lists the tiers at $100, $200 and $500 a month, checked Dec 26, 2026.",
+      "**Pro and Business Premium users.** OpenAI launched it for Pro users outside the EEA, UK and Switzerland and Business Premium users globally, drawing on ChatGPT and Codex limits: about 5 hours a week on Pro 100, 10 on Pro 200, and 25 on Pro 500 at Default speed. OpenAI’s pricing page lists the tiers at US$100, US$200 and US$500 a month, checked Dec 26, 2026.",
       "OpenAI pricing",
       "https://chatgpt.com/pricing",
     ],

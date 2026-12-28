@@ -537,8 +537,8 @@
       "t": "Alle vier Apps unterstützen Formeln, Sortieren und Filtern. Wenn Sie zusammenarbeiten, **zeigt Google Sheets Änderungen während der Eingabe an.** LibreOffice Calc führt Bearbeitungen zusammen, wenn Sie eine gemeinsame Datei speichern."
     },
     "cmp:google-sheets:takeaway": {
-      "h": "885b0f8cd1ff",
-      "t": "**Probiere GridCraft oder LibreOffice Calc für eine persönliche Tabelle** auf deinem eigenen Rechner aus. **Bleibe bei Google Sheets für geteilte Links, Berechtigungen und den Versionsverlauf.**\n\nLass ein gemeinsames Budget in Sheets, wenn es auf IMPORTRANGE angewiesen ist, um Preise oder Summen aus einer anderen Datei zu aktualisieren."
+      "h": "36c0cef468d7",
+      "t": "**Probiere GridCraft oder LibreOffice Calc für eine persönliche Tabelle** auf deinem eigenen Rechner aus. **Bleibe bei Google Sheets für geteilte Links, Berechtigungen und den Versionsverlauf.**\n\nMit **Univer Sheets** kannst du eine Tabelle in deine App einbetten. Der kostenlosen lokalen Ausgabe fehlen die Zusammenarbeit in Echtzeit und der Versionsverlauf.\n\nLass ein gemeinsames Budget in Sheets, wenn es auf IMPORTRANGE angewiesen ist, um Preise oder Summen aus einer anderen Datei zu aktualisieren."
     },
     "cmp:google-sheets:method": {
       "h": "172398501b67",

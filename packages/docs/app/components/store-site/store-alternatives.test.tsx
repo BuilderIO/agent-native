@@ -797,7 +797,7 @@ it("shows Google Docs above its alternatives heading", async () => {
 });
 
 it.each(["capcut", "google-photos"])(
-  "offers Get in the introduction and in the section of a single app on %s",
+  "links to the comparison before offering Get in the app section on %s",
   async (slug) => {
     const path = "/apps/alternatives/" + slug + "/";
     const page = await loader({
@@ -822,7 +822,13 @@ it.each(["capcut", "google-photos"])(
     const table = html.indexOf('id="matrix"');
     // oracle-change: The apps with their pictures come first now, then Features. The verdict comes after feedback.
     const gallery = html.indexOf('id="interface"');
-    expect(gallery).toBeGreaterThan(firstAction);
+    // oracle-change: When a different app leads, the introduction links to the comparison instead of installing the Store app.
+    const compare = html.indexOf('href="#interface">Compare the apps</a>');
+    expect(compare).toBeGreaterThan(0);
+    expect(gallery).toBeGreaterThan(compare);
+    const section = html.indexOf('id="option-' + app.toLowerCase() + '"');
+    expect(section).toBeGreaterThan(gallery);
+    expect(firstAction).toBeGreaterThan(section);
     expect(table).toBeGreaterThan(gallery);
     expect(html.indexOf('id="recommendation"')).toBeGreaterThan(
       html.indexOf('id="reports"'),
@@ -859,14 +865,15 @@ it.each(["capcut", "google-photos"])(
     const above = html.split("<table")[0];
     for (const src of hidden) expect(above).not.toContain(src);
     const hero = bare ? firstAction : html.indexOf('src="' + heroSrc);
-    expect(bare || firstAction < hero).toBe(true);
+    // oracle-change: The comparison link precedes the picture, Get stays with the product.
+    expect(bare || compare < hero).toBe(true);
     // oracle-change: The pictures come before the feature table.
     expect(bare || hero < table).toBe(true);
     expect(html.slice(gallery)).not.toContain("optional Zoom clicks mod");
     // oracle-change: A single app has Get in its own section and beside its free price. The CapCut guide also links to it from “Make your own mod”.
     expect(
       html.split("/download/#store=app/" + app.toLowerCase()),
-    ).toHaveLength(slug === "capcut" ? 5 : 4);
+    ).toHaveLength(slug === "capcut" ? 4 : 3);
   },
 );
 

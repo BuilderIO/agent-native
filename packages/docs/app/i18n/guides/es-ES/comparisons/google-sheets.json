@@ -537,8 +537,8 @@
       "t": "Las cuatro apps permiten usar fórmulas, ordenar y filtrar. Si trabajas en equipo, **Google Sheets muestra los cambios mientras escribes.** LibreOffice Calc combina las ediciones cuando guardas un archivo compartido."
     },
     "cmp:google-sheets:takeaway": {
-      "h": "885b0f8cd1ff",
-      "t": "**Prueba GridCraft o LibreOffice Calc para una hoja de cálculo personal** en tu propio ordenador. **Quédate con Google Sheets para enlaces compartidos, permisos e historial de versiones.**\n\nMantén un presupuesto compartido en Sheets si depende de IMPORTRANGE para actualizar precios o totales desde otro archivo."
+      "h": "36c0cef468d7",
+      "t": "**Prueba GridCraft o LibreOffice Calc para una hoja de cálculo personal** en tu propio ordenador. **Quédate con Google Sheets para enlaces compartidos, permisos e historial de versiones.**\n\nUsa **Univer Sheets** para integrar una hoja de cálculo en tu app. La edición local gratuita no incluye colaboración en tiempo real ni historial de versiones.\n\nMantén un presupuesto compartido en Sheets si depende de IMPORTRANGE para actualizar precios o totales desde otro archivo."
     },
     "cmp:google-sheets:method": {
       "h": "172398501b67",

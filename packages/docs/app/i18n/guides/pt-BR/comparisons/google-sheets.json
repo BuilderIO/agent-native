@@ -537,8 +537,8 @@
       "t": "Os quatro lidam com fórmulas, classificação e filtros. Se vocês trabalham em equipe, **o Google Sheets mostra as alterações enquanto você digita.** O LibreOffice Calc combina as edições quando você salva um arquivo compartilhado."
     },
     "cmp:google-sheets:takeaway": {
-      "h": "885b0f8cd1ff",
-      "t": "**Experimente o GridCraft ou o LibreOffice Calc para uma planilha pessoal** no seu próprio computador. **Fique no Google Sheets para links compartilhados, permissões e histórico de versões.**\n\nMantenha um orçamento compartilhado no Sheets se ele depender do IMPORTRANGE para atualizar preços ou totais de outro arquivo."
+      "h": "36c0cef468d7",
+      "t": "**Experimente o GridCraft ou o LibreOffice Calc para uma planilha pessoal** no seu próprio computador. **Fique no Google Sheets para links compartilhados, permissões e histórico de versões.**\n\nUse o **Univer Sheets** para incorporar uma planilha ao seu app. A edição local gratuita não oferece colaboração em tempo real nem histórico de versões.\n\nMantenha um orçamento compartilhado no Sheets se ele depender do IMPORTRANGE para atualizar preços ou totais de outro arquivo."
     },
     "cmp:google-sheets:method": {
       "h": "172398501b67",

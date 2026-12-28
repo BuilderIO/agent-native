@@ -34,8 +34,8 @@
       "t": "**اختبار السرعة الخاص بـ OpenAI سريع.** قاست OpenAI استجابات أسرع بـ 17 مرة في Default و26 مرة في Fastest مقارنة باستخدامها الحالي للحاسوب، وحوالي دقيقتين لكل مهمة سطح مكتب مقابل 11 دقيقة سابقا."
     },
     "alt:openai-skydive:orig.rev.bad[0]": {
-      "h": "2b45ecaea826",
-      "t": "**يحتاج إلى خطة ChatGPT مرتفعة.** عند الإطلاق هو لمستخدمي Pro خارج EEA وUK وسويسرا ولمستخدمي Business Premium عالميا، والساعات المذكورة أعلاه تخصم من مخصص ChatGPT وCodex الخاص بك. تسرد صفحة أسعار OpenAI خطة Pro من $100 شهريا، في ثلاث فئات بـ $100 و$200 و$500 (تم التحقق في Dec 26, 2026)."
+      "h": "674ea18c0c79",
+      "t": "**يحتاج إلى خطة ChatGPT مرتفعة.** عند الإطلاق هو لمستخدمي Pro خارج EEA وUK وسويسرا ولمستخدمي Business Premium عالميا، والساعات المذكورة أعلاه تخصم من مخصص ChatGPT وCodex الخاص بك. تسرد صفحة أسعار OpenAI خطة Pro من US$100 شهريا، في ثلاث فئات بـ US$100 وUS$200 وUS$500 (تم التحقق في Dec 26, 2026)."
     },
     "alt:openai-skydive:orig.rev.bad[1]": {
       "h": "33016cc6d7c5",
@@ -50,8 +50,8 @@
       "t": "من يمكنه استخدام Skydive، وكم تكلفته؟"
     },
     "alt:openai-skydive:orig.rev.qa[0].a": {
-      "h": "d2408075c6be",
-      "t": "أطلقته OpenAI لمستخدمي Pro خارج EEA وUK وسويسرا ولمستخدمي Business Premium عالميا. ليس لـ Skydive سعر منفصل: يخصم من حدود استخدام ChatGPT وCodex الخاصة بك، حوالي 5 ساعات أسبوعيا على Pro 100، و10 على Pro 200، و25 على Pro 500 بسرعة Default. تسرد صفحة أسعار OpenAI فئات Pro الثلاث بـ $100 و$200 و$500 شهريا (تم التحقق في Dec 26, 2026). أبلغت Toolfolio عن تجربة Plus بساعة واحدة أسبوعيا حتى Jan 2, 2027. يقول CreatorManch إن إصدار Mac يحتاج macOS 26 أو أحدث."
+      "h": "3538e616ed50",
+      "t": "أطلقته OpenAI لمستخدمي Pro خارج EEA وUK وسويسرا ولمستخدمي Business Premium عالميا. ليس لـ Skydive سعر منفصل: يخصم من حدود استخدام ChatGPT وCodex الخاصة بك، حوالي 5 ساعات أسبوعيا على Pro 100، و10 على Pro 200، و25 على Pro 500 بسرعة Default. تسرد صفحة أسعار OpenAI فئات Pro الثلاث بـ US$100 وUS$200 وUS$500 شهريا (تم التحقق في Dec 26, 2026). أبلغت Toolfolio عن تجربة Plus بساعة واحدة أسبوعيا حتى Jan 2, 2027. يقول CreatorManch إن إصدار Mac يحتاج macOS 26 أو أحدث."
     },
     "alt:openai-skydive:orig.rev.qa[0].sources[0]": {
       "h": "5c05ff120307",
@@ -478,8 +478,8 @@
       "t": "صورة LocalDive: اختبار Linux الخاص بنا ببيانات مختلقة، Dec 2026."
     },
     "orig:openai-skydive:plans": {
-      "h": "7ddf657daa7e",
-      "t": "يأتي Skydive مع ChatGPT Pro، من $100 شهريا في ثلاث فئات، ومع Business Premium. يخصم من حدود استخدام ChatGPT وCodex الخاصة بك: حوالي 5 ساعات أسبوعيا على Pro 100، و10 ساعات على Pro 200، و25 ساعة على Pro 500 بسرعة Default، أو 2.7 ساعة في Fastest. تم التحقق في Dec 26, 2026."
+      "h": "b4a926900e0b",
+      "t": "يأتي Skydive مع ChatGPT Pro، من US$100 شهريا في ثلاث فئات، ومع Business Premium. يخصم من حدود استخدام ChatGPT وCodex الخاصة بك: حوالي 5 ساعات أسبوعيا على Pro 100، و10 ساعات على Pro 200، و25 ساعة على Pro 500 بسرعة Default، أو 2.7 ساعة في Fastest. تم التحقق في Dec 26, 2026."
     },
     "orig:openai-skydive:guideLink": {
       "h": "33ca0556e243",
@@ -570,8 +570,8 @@
       "t": "أطلقت OpenAI‏ Skydive لـ Mac، ثم Windows في Dec 18, 2026، دون إصدار Linux مدرج. عملت الخيارات المجانية الأربعة كلها على Linux في اختباراتنا (إصدار Freefall لـ Linux هو معاينة، وLocalDive يحتاج X11)."
     },
     "cmp:openai-skydive:row:free-to-try.note": {
-      "h": "be0d2cd7ffcc",
-      "t": "يحتاج Skydive‏ ChatGPT Pro (من $100 شهريا، تم التحقق في Dec 26, 2026) أو Business Premium. الأربعة هنا مجانية بخلاف أي تكاليف نموذج أو API تختارها؛ استخدمت اختباراتنا مسارات محلية دون مفتاح."
+      "h": "7fd0f770ad39",
+      "t": "يحتاج Skydive‏ ChatGPT Pro (من US$100 شهريا، تم التحقق في Dec 26, 2026) أو Business Premium. الأربعة هنا مجانية بخلاف أي تكاليف نموذج أو API تختارها؛ استخدمت اختباراتنا مسارات محلية دون مفتاح."
     },
     "cmp:openai-skydive:fb[0].love": {
       "h": "76c3d58bbbb5",
@@ -638,8 +638,8 @@
       "t": "من يمكنه استخدام Skydive، وكم تكلفته؟"
     },
     "cmp:openai-skydive:qa[0][1]": {
-      "h": "34fb1f521c72",
-      "t": "**مستخدمو Pro وBusiness Premium.** أطلقته OpenAI لمستخدمي Pro خارج EEA وUK وسويسرا ولمستخدمي Business Premium عالميا، مخصوما من حدود ChatGPT وCodex: حوالي 5 ساعات أسبوعيا على Pro 100، و10 على Pro 200، و25 على Pro 500 بسرعة Default. تسرد صفحة أسعار OpenAI الفئات بـ $100 و$200 و$500 شهريا، تم التحقق في Dec 26, 2026."
+      "h": "12f0bb919b7e",
+      "t": "**مستخدمو Pro وBusiness Premium.** أطلقته OpenAI لمستخدمي Pro خارج EEA وUK وسويسرا ولمستخدمي Business Premium عالميا، مخصوما من حدود ChatGPT وCodex: حوالي 5 ساعات أسبوعيا على Pro 100، و10 على Pro 200، و25 على Pro 500 بسرعة Default. تسرد صفحة أسعار OpenAI الفئات بـ US$100 وUS$200 وUS$500 شهريا، تم التحقق في Dec 26, 2026."
     },
     "cmp:openai-skydive:qa[0][2]": {
       "h": "70140138a433",

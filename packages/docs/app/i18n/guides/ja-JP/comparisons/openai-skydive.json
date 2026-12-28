@@ -34,8 +34,8 @@
       "t": "**OpenAI 自身の速度テストは高速です。** OpenAI の測定では、Default では既存のコンピューター操作より 17 倍速く、Fastest では 26 倍速く、デスクトップタスク1件あたり約 2 分で、以前は 11 分でした。"
     },
     "alt:openai-skydive:orig.rev.bad[0]": {
-      "h": "2b45ecaea826",
-      "t": "**上位の ChatGPT プランが必要です。** 提供開始時は EEA、UK、Switzerland の外側の Pro ユーザーと、世界中の Business Premium ユーザーが対象で、上記の時間はあなたの ChatGPT と Codex の枠から差し引かれます。OpenAI の料金ページでは、Pro は月 $100 からで、$100、$200、$500 の3段階です（Dec 26, 2026 確認）。"
+      "h": "674ea18c0c79",
+      "t": "**上位の ChatGPT プランが必要です。** 提供開始時は EEA、UK、Switzerland の外側の Pro ユーザーと、世界中の Business Premium ユーザーが対象で、上記の時間はあなたの ChatGPT と Codex の枠から差し引かれます。OpenAI の料金ページでは、Pro は月 US$100 からで、US$100、US$200、US$500 の3段階です（Dec 26, 2026 確認）。"
     },
     "alt:openai-skydive:orig.rev.bad[1]": {
       "h": "33016cc6d7c5",
@@ -50,8 +50,8 @@
       "t": "Skydive を使えるのは誰で、料金はいくらですか？"
     },
     "alt:openai-skydive:orig.rev.qa[0].a": {
-      "h": "d2408075c6be",
-      "t": "OpenAI はこれを、EEA、UK、Switzerland の外側の Pro ユーザーと、世界中の Business Premium ユーザーに展開しました。Skydive に別料金はありません。ChatGPT と Codex の利用制限から差し引かれ、Default 速度では Pro 100 で週約 5 時間、Pro 200 で 10 時間、Pro 500 で 25 時間です。OpenAI の料金ページでは、3つの Pro ティアは月 $100、$200、$500 です（Dec 26, 2026 確認）。Toolfolio は Jan 2, 2027 まで週1時間の Plus トライアルがあったと報じました。CreatorManch によれば、Mac 版には macOS 26 以降が必要です。"
+      "h": "3538e616ed50",
+      "t": "OpenAI はこれを、EEA、UK、Switzerland の外側の Pro ユーザーと、世界中の Business Premium ユーザーに展開しました。Skydive に別料金はありません。ChatGPT と Codex の利用制限から差し引かれ、Default 速度では Pro 100 で週約 5 時間、Pro 200 で 10 時間、Pro 500 で 25 時間です。OpenAI の料金ページでは、3つの Pro ティアは月 US$100、US$200、US$500 です（Dec 26, 2026 確認）。Toolfolio は Jan 2, 2027 まで週1時間の Plus トライアルがあったと報じました。CreatorManch によれば、Mac 版には macOS 26 以降が必要です。"
     },
     "alt:openai-skydive:orig.rev.qa[0].sources[0]": {
       "h": "5c05ff120307",
@@ -478,8 +478,8 @@
       "t": "LocalDive の画像。Dec 2026 の、作ったデータを使った私たちの Linux テストです。"
     },
     "orig:openai-skydive:plans": {
-      "h": "7ddf657daa7e",
-      "t": "Skydive は ChatGPT Pro（月 $100 から、3段階）と Business Premium に付属します。ChatGPT と Codex の利用制限から差し引かれます。Default 速度では Pro 100 で週約 5 時間、Pro 200 で 10 時間、Pro 500 で 25 時間、Fastest では 2.7 時間です。Dec 26, 2026 確認。"
+      "h": "b4a926900e0b",
+      "t": "Skydive は ChatGPT Pro（月 US$100 から、3段階）と Business Premium に付属します。ChatGPT と Codex の利用制限から差し引かれます。Default 速度では Pro 100 で週約 5 時間、Pro 200 で 10 時間、Pro 500 で 25 時間、Fastest では 2.7 時間です。Dec 26, 2026 確認。"
     },
     "orig:openai-skydive:guideLink": {
       "h": "33ca0556e243",
@@ -570,8 +570,8 @@
       "t": "OpenAI は Skydive を Mac 向けに提供開始し、次に Dec 18, 2026 に Windows 向けに提供しました。Linux 版は挙げられていません。私たちのテストでは無料の選択肢4つすべてが Linux で動作しました（Freefall の Linux ビルドはプレビューであり、LocalDive には X11 が必要です）。"
     },
     "cmp:openai-skydive:row:free-to-try.note": {
-      "h": "be0d2cd7ffcc",
-      "t": "Skydive には ChatGPT Pro（月 $100 から、Dec 26, 2026 確認）または Business Premium が必要です。ここにある4つは、選択するモデルや API のコストを除き無料です。私たちのテストではキー不要のローカル経路を使いました。"
+      "h": "7fd0f770ad39",
+      "t": "Skydive には ChatGPT Pro（月 US$100 から、Dec 26, 2026 確認）または Business Premium が必要です。ここにある4つは、選択するモデルや API のコストを除き無料です。私たちのテストではキー不要のローカル経路を使いました。"
     },
     "cmp:openai-skydive:fb[0].love": {
       "h": "76c3d58bbbb5",
@@ -638,8 +638,8 @@
       "t": "Skydive を使えるのは誰で、料金はいくらですか？"
     },
     "cmp:openai-skydive:qa[0][1]": {
-      "h": "34fb1f521c72",
-      "t": "**Pro ユーザーと Business Premium ユーザーです。** OpenAI はこれを、EEA、UK、Switzerland の外側の Pro ユーザーと世界中の Business Premium ユーザーに提供し、ChatGPT と Codex の制限から差し引いています。Default 速度では Pro 100 で週約 5 時間、Pro 200 で 10 時間、Pro 500 で 25 時間です。OpenAI の料金ページでは、ティアは月 $100、$200、$500 として挙げられており、Dec 26, 2026 確認です。"
+      "h": "12f0bb919b7e",
+      "t": "**Pro ユーザーと Business Premium ユーザーです。** OpenAI はこれを、EEA、UK、Switzerland の外側の Pro ユーザーと世界中の Business Premium ユーザーに提供し、ChatGPT と Codex の制限から差し引いています。Default 速度では Pro 100 で週約 5 時間、Pro 200 で 10 時間、Pro 500 で 25 時間です。OpenAI の料金ページでは、ティアは月 US$100、US$200、US$500 として挙げられており、Dec 26, 2026 確認です。"
     },
     "cmp:openai-skydive:qa[0][2]": {
       "h": "70140138a433",

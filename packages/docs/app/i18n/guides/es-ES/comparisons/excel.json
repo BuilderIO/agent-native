@@ -677,8 +677,8 @@
       "t": "Para el trabajo diario, cuatro de las cinco aplicaciones cubren lo básico: fórmulas, filtros, archivos de Excel y gráficos habituales. **Excel destaca cuando necesitas macros, Power Query o que varias personas trabajen en un mismo libro.**"
     },
     "cmp:excel:takeaway": {
-      "h": "9da7564ec092",
-      "t": "**Para hojas de cálculo que gestionas tú mismo, LibreOffice Calc cubre la mayoría de funciones de Excel** de nuestra lista. Elige GridCraft si los controles familiares importan más.\n\n**Conserva Excel para libros compartidos, macros y Power Query.** Una copia que se ve bien en otro editor aún puede cambiar cuando un colega la abre en Excel."
+      "h": "40daac85e06f",
+      "t": "**Para hojas de cálculo que gestionas tú mismo, LibreOffice Calc cubre la mayoría de funciones de Excel** de nuestra lista. Elige GridCraft si los controles familiares importan más.\n\nElige **Univer Sheets** para integrar una hoja de cálculo en tu app. La edición local gratuita no puede abrir ni guardar archivos de Excel.\n\n**Conserva Excel para libros compartidos, macros y Power Query.** Una copia que se ve bien en otro editor aún puede cambiar cuando un colega la abre en Excel."
     },
     "cmp:excel:method": {
       "h": "6c3f25691c95",

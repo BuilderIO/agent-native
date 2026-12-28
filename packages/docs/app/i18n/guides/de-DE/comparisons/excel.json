@@ -677,8 +677,8 @@
       "t": "Für den Alltag decken vier der fünf Apps die Grundlagen ab: Formeln, Filter, Excel-Dateien und einfache Diagramme. **Excel liegt vorn, wenn Sie Makros, Power Query oder eine Arbeitsmappe für mehrere Personen benötigen.**"
     },
     "cmp:excel:takeaway": {
-      "h": "9da7564ec092",
-      "t": "**Für Tabellenkalkulationen, die Sie selbst verwalten, deckt LibreOffice Calc die meisten Excel-Funktionen ab** auf unserer Liste. Wählen Sie GridCraft, wenn vertraute Bedienelemente wichtiger sind.\n\n**Behalten Sie Excel für gemeinsame Arbeitsmappen, Makros und Power Query.** Eine Kopie, die in einem anderen Editor richtig aussieht, kann sich immer noch ändern, wenn ein Kollege sie in Excel öffnet."
+      "h": "40daac85e06f",
+      "t": "**Für Tabellenkalkulationen, die Sie selbst verwalten, deckt LibreOffice Calc die meisten Excel-Funktionen ab** auf unserer Liste. Wählen Sie GridCraft, wenn vertraute Bedienelemente wichtiger sind.\n\nMit **Univer Sheets** kannst du eine Tabelle in deine App einbetten. Die kostenlose lokale Ausgabe kann keine Excel-Dateien öffnen oder speichern.\n\n**Behalten Sie Excel für gemeinsame Arbeitsmappen, Makros und Power Query.** Eine Kopie, die in einem anderen Editor richtig aussieht, kann sich immer noch ändern, wenn ein Kollege sie in Excel öffnet."
     },
     "cmp:excel:method": {
       "h": "6c3f25691c95",

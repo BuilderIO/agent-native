@@ -537,8 +537,8 @@
       "t": "這四款都能處理公式、排序和篩選。如果你們一起工作，**Google Sheets 會在你輸入時顯示變更。**LibreOffice Calc 則會在你儲存共用檔案時合併編輯內容。"
     },
     "cmp:google-sheets:takeaway": {
-      "h": "885b0f8cd1ff",
-      "t": "**若要在自己電腦上處理個人試算表，可以試試 GridCraft 或 LibreOffice Calc。** **若需要共用連結、權限控管與版本紀錄，請繼續使用 Google 試算表。**\n\n如果共用預算表依賴 IMPORTRANGE 從其他檔案更新價格或總計，請將其保留在 Google 試算表中。"
+      "h": "36c0cef468d7",
+      "t": "**若要在自己電腦上處理個人試算表，可以試試 GridCraft 或 LibreOffice Calc。** **若需要共用連結、權限控管與版本紀錄，請繼續使用 Google 試算表。**\n\n想在應用程式裡嵌入試算表，可以用 **Univer Sheets**。免費本機版沒有即時協作和版本記錄。\n\n如果共用預算表依賴 IMPORTRANGE 從其他檔案更新價格或總計，請將其保留在 Google 試算表中。"
     },
     "cmp:google-sheets:method": {
       "h": "172398501b67",

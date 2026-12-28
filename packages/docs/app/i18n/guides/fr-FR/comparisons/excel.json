@@ -677,8 +677,8 @@
       "t": "Pour les tâches courantes, quatre des cinq applications couvrent l’essentiel : formules, filtres, fichiers Excel et graphiques classiques. **Excel prend l’avantage si vous avez besoin de macros, de Power Query ou d’un classeur partagé entre plusieurs personnes.**"
     },
     "cmp:excel:takeaway": {
-      "h": "9da7564ec092",
-      "t": "**Pour des tableurs que vous gérez vous-même, LibreOffice Calc couvre le plus de fonctionnalités Excel** sur notre liste. Choisissez GridCraft si des contrôles familiers comptent davantage.\n\n**Gardez Excel pour les classeurs partagés, les macros et Power Query.** Une copie qui semble correcte dans un autre éditeur peut quand même changer lorsqu’un collègue l’ouvre dans Excel."
+      "h": "40daac85e06f",
+      "t": "**Pour des tableurs que vous gérez vous-même, LibreOffice Calc couvre le plus de fonctionnalités Excel** sur notre liste. Choisissez GridCraft si des contrôles familiers comptent davantage.\n\nChoisissez **Univer Sheets** pour intégrer un tableur à votre application. L’édition locale gratuite ne peut ni ouvrir ni enregistrer de fichiers Excel.\n\n**Gardez Excel pour les classeurs partagés, les macros et Power Query.** Une copie qui semble correcte dans un autre éditeur peut quand même changer lorsqu’un collègue l’ouvre dans Excel."
     },
     "cmp:excel:method": {
       "h": "6c3f25691c95",

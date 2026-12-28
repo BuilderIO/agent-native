@@ -677,8 +677,8 @@
       "t": "日常工作所需的基本功能，包括公式、篩選器、Excel 檔案和一般圖表，五款應用程式中有四款都支援。**如果您需要巨集、Power Query 或多人共用同一個活頁簿，Excel 就更出色。**"
     },
     "cmp:excel:takeaway": {
-      "h": "9da7564ec092",
-      "t": "**自己管理的試算表方面，LibreOffice Calc 涵蓋了最多 Excel 功能**，以我們的清單計。若熟悉的控制方式更重要，就選 GridCraft。\n\n**共用工作簿、巨集和 Power Query 保留 Excel。** 一份在另一個編輯器中看起來正確的副本，同事在 Excel 中開啟時仍然可能改變。"
+      "h": "40daac85e06f",
+      "t": "**自己管理的試算表方面，LibreOffice Calc 涵蓋了最多 Excel 功能**，以我們的清單計。若熟悉的控制方式更重要，就選 GridCraft。\n\n想在應用程式裡嵌入試算表，可以選 **Univer Sheets**。免費本機版無法開啟或儲存 Excel 檔案。\n\n**共用工作簿、巨集和 Power Query 保留 Excel。** 一份在另一個編輯器中看起來正確的副本，同事在 Excel 中開啟時仍然可能改變。"
     },
     "cmp:excel:method": {
       "h": "6c3f25691c95",

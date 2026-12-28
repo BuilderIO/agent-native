@@ -677,8 +677,8 @@
       "t": "Para o trabalho do dia a dia, quatro dos cinco aplicativos cobrem o básico: fórmulas, filtros, arquivos do Excel e gráficos comuns. **O Excel se destaca quando você precisa de macros, Power Query ou de várias pessoas trabalhando na mesma pasta de trabalho.**"
     },
     "cmp:excel:takeaway": {
-      "h": "9da7564ec092",
-      "t": "**Para planilhas que você gerencia você mesmo, o LibreOffice Calc cobre a maioria dos recursos do Excel** da nossa lista. Escolha o GridCraft se controles familiares importarem mais.\n\n**Mantenha o Excel para pastas de trabalho compartilhadas, macros e Power Query.** Uma cópia que parece correta em outro editor ainda pode mudar quando um colega a abre no Excel."
+      "h": "40daac85e06f",
+      "t": "**Para planilhas que você gerencia você mesmo, o LibreOffice Calc cobre a maioria dos recursos do Excel** da nossa lista. Escolha o GridCraft se controles familiares importarem mais.\n\nEscolha o **Univer Sheets** para incorporar uma planilha ao seu app. A edição local gratuita não abre nem salva arquivos do Excel.\n\n**Mantenha o Excel para pastas de trabalho compartilhadas, macros e Power Query.** Uma cópia que parece correta em outro editor ainda pode mudar quando um colega a abre no Excel."
     },
     "cmp:excel:method": {
       "h": "6c3f25691c95",

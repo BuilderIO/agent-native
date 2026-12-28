@@ -9,6 +9,7 @@ const jaJP = {
     linkTitle: "{{product}} の代替アプリ",
     hub: "オープンソースの代替アプリ",
     title: "{{product}} に代わるオープンソースアプリ",
+    compareApps: "アプリを比較",
     guideTitle: "2027年版 {{product}} のおすすめ無料代替アプリ",
     workflow: "できること",
     compare: "比較する",
