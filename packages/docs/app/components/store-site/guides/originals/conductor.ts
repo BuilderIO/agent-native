@@ -33,6 +33,11 @@ export const conductor: OriginalGuide = {
     "Conductor is free on your Mac, using your own plans or keys for each agent. Conductor Cloud needs a paid plan, and its public pages don’t show the price. Checked December 2026.",
   choices: [
     {
+      name: "OpenCode",
+      href: "/apps/reviews/opencode/",
+      fit: "for switching between local and hosted models in one coding agent",
+    },
+    {
       name: "Paradev",
       href: "https://paradev.com/",
       fit: "for another open-source app that runs coding agents in parallel",

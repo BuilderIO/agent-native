@@ -292,7 +292,7 @@ export const claudeCodeAlternatives: AlternativesGuide = {
           cells: [
             "Claude Code still reads CLAUDE.md",
             "Choose New worktree for a separate copy",
-            "Open the same folder and select Claude Code. Type $ to see skills. In Settings → Tools, look for MCP servers under Found in your agents.",
+            "New Claude Code threads used our Claude skills and MCP tools without an import. To share a tool with Codex too, add it under Settings → Tools.",
           ],
         },
         {
@@ -305,7 +305,7 @@ export const claudeCodeAlternatives: AlternativesGuide = {
         },
       ],
       caption:
-        "These tools open your existing folder. T3 Code runs the agent you choose, so we didn’t score it as a fourth agent.",
+        "We edited package descriptions by hand in T3 Code. OpenCode and Codex CLI added a blank line with scripted replies. All ten projects kept each edit, but only the agents did the same job.",
     },
     body: "**In OpenCode the last matching permission rule wins.** **Overnight jobs differ:** Claude cloud tasks and Codex Cloud sessions run while your computer is off, and OpenCode needs a machine you keep on.",
     evidence: {
