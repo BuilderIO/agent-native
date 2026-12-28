@@ -563,6 +563,10 @@
     "rev:graphviz:story:flowchart.clip.alt": {
       "h": "05d89f29c88f",
       "t": "架空のフライト遅延フローチャートを表示する Graphviz Online で、C -> D; と入力するとプレビューで Announce と Board がライブ接続され、元のテキストに戻すと Board が再び切り離されます"
+    },
+    "rev:graphviz:story:share.clip.alt": {
+      "h": "87d36aa625fe",
+      "t": "DOT エディターの横に架空の円形ルートマップを表示する Graphviz Online で、マップをパンしてエディターを隠すとマップがウィンドウ全体になり、エディターを再表示すると分割表示に戻ります"
     }
   }
 }

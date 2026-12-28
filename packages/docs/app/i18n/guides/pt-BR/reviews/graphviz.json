@@ -563,6 +563,10 @@
     "rev:graphviz:story:flowchart.clip.alt": {
       "h": "05d89f29c88f",
       "t": "O Graphviz Online com um fluxograma fictício de atraso de voo onde digitar C -> D; conecta Announce a Board ao vivo na prévia, e restaurar o texto original desconecta Board de novo"
+    },
+    "rev:graphviz:story:share.clip.alt": {
+      "h": "87d36aa625fe",
+      "t": "O Graphviz Online com um mapa de rotas circular fictício ao lado de seu editor DOT onde arrastar o mapa e ocultar o editor dá a janela inteira ao mapa, e mostrar o editor de novo restaura a vista dividida"
     }
   }
 }

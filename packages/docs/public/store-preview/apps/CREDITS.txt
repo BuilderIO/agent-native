@@ -3586,3 +3586,7 @@ guides/wordcraft/wordcraft-long-documents.webp
 guides/vikunja/vikunja-repeating-in-vikunja.mp4
 guides/vikunja/vikunja-repeating-in-vikunja.webp
   Self-hosted Vikunja 2.9.1 with fictional Studio upkeep tasks; Water studio ferns every 2 weeks shows Repeat Every 2 weeks in its detail.
+
+guides/graphviz-review/graphviz-share.mp4
+guides/graphviz-review/graphviz-share.webp
+  Graphviz Online with a fictional circular routes graph; hiding the DOT editor gives the map the whole window. Captured frame by frame and sped up.
