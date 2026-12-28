@@ -2,6 +2,7 @@ import { Client } from "@modelcontextprotocol/client";
 import { InMemoryTransport } from "@modelcontextprotocol/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+import type { ActionRunContext } from "../action.js";
 import { getRequestContext } from "../server/request-context.js";
 import {
   createMCPServerForRequest,
@@ -554,6 +555,32 @@ describe("the MCP script catalog", () => {
     ]);
     // Every call carries the script's run id into its audit context.
     expect(runs.every((run) => run.runId === payload.runId)).toBe(true);
+  });
+
+  it("passes an action's progress to the client while the script runs", async () => {
+    const app = config();
+    app.actions["scan-documents"] = {
+      tool: { description: "Scan documents", parameters: undefined },
+      readOnly: true,
+      mcpTool: true,
+      mcpScript: "read",
+      run: async (_args: unknown, ctx?: ActionRunContext) => {
+        ctx?.reportProgress?.({ message: "scanning" });
+        return { scanned: 2 };
+      },
+    } as unknown as MCPConfig["actions"][string];
+    const client = await clientFor(user, { scriptCatalog: true }, app);
+    const events: string[] = [];
+    await client
+      .callTool(
+        {
+          name: "run-script",
+          arguments: { code: "return await api.scanDocuments();" },
+        },
+        { onprogress: ({ message }) => events.push(`progress:${message}`) },
+      )
+      .then(() => events.push("result"));
+    expect(events).toEqual(["progress:scanning", "result"]);
   });
 
   it("keeps what a script threw out of analytics", async () => {

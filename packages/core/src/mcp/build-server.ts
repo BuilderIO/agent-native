@@ -214,6 +214,7 @@ import {
   mcpResponseOutputCheck,
   type McpResponseOutputCheck,
 } from "./output-contract.js";
+import { withMcpProgress } from "./progress.js";
 import {
   pauseScriptRun,
   resumeScriptRun,
@@ -5130,47 +5131,54 @@ export async function createMCPServerForRequest(
       writes: ReturnType<typeof writesFor>,
       resume?: McpScriptResume,
     ) =>
-      runMcpScript({
-        code,
-        catalog,
-        ...(caller ? { caller } : {}),
-        known: reachable,
-        runId,
-        signal: ctx.mcpReq.signal,
-        ...(writes ? { writes } : {}),
-        ...(approvalCaller && typeof code === "string"
-          ? { approvals: scriptApprovalsFor(approvalCaller, code, resume) }
-          : {}),
-        callAction: async (action, callArgs, write, approved) => {
-          const contract = scriptOutputContract(
-            action,
-            Object.hasOwn(catalog.actions, action)
-              ? catalog.actions[action]
-              : undefined,
-          );
-          if ("refused" in contract) return contract.refused;
-          const run = () =>
-            executeMcpActionCall(actionCallContext, {
-              name: action,
-              args: callArgs,
-              callable: catalog.actions,
-              actionRunContext: { ...attribution, runId, ...write?.runContext },
-              ...(write ? { prepared: write.prepared } : {}),
-              ...(approved ? { scriptApproval: approved } : {}),
-            });
-          return contract.hold(
-            await (callerContext
-              ? runWithRequestContext(callerContext, run)
-              : run()),
-          );
-        },
-        recordDenial: (denial) =>
-          recordMcpScriptDenial(denial, {
-            userEmail: effectiveIdentity?.userEmail,
-            orgId: callerContext?.orgId,
-            ...attribution,
-          }),
-      });
+      withMcpProgress(ctx, (reportProgress) =>
+        runMcpScript({
+          code,
+          catalog,
+          ...(caller ? { caller } : {}),
+          known: reachable,
+          runId,
+          signal: ctx.mcpReq.signal,
+          ...(writes ? { writes } : {}),
+          ...(approvalCaller && typeof code === "string"
+            ? { approvals: scriptApprovalsFor(approvalCaller, code, resume) }
+            : {}),
+          callAction: async (action, callArgs, write, approved) => {
+            const contract = scriptOutputContract(
+              action,
+              Object.hasOwn(catalog.actions, action)
+                ? catalog.actions[action]
+                : undefined,
+            );
+            if ("refused" in contract) return contract.refused;
+            const run = () =>
+              executeMcpActionCall(actionCallContext, {
+                name: action,
+                args: callArgs,
+                callable: catalog.actions,
+                actionRunContext: {
+                  ...attribution,
+                  runId,
+                  ...write?.runContext,
+                  ...(reportProgress ? { reportProgress } : {}),
+                },
+                ...(write ? { prepared: write.prepared } : {}),
+                ...(approved ? { scriptApproval: approved } : {}),
+              });
+            return contract.hold(
+              await (callerContext
+                ? runWithRequestContext(callerContext, run)
+                : run()),
+            );
+          },
+          recordDenial: (denial) =>
+            recordMcpScriptDenial(denial, {
+              userEmail: effectiveIdentity?.userEmail,
+              orgId: callerContext?.orgId,
+              ...attribution,
+            }),
+        }),
+      );
     let payload =
       resumed && approvalCaller
         ? await resumeScriptRun({
