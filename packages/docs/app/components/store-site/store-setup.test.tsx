@@ -13,6 +13,7 @@ import { MemoryRouter } from "react-router";
 import { afterEach, expect, it, vi } from "vitest";
 
 import { docsI18nCatalog } from "../../i18n";
+import { storeDestination } from "./store-destination";
 import { modName } from "./store-mods-copy";
 import { isReleasedMod, mods } from "./store-mods-data";
 import { StoreActions, MakeModAction } from "./store-open";
@@ -322,6 +323,33 @@ it("offers the official Ghostty download separately from the installer and retur
   ).toBe(install.getAttribute("href"));
 });
 
+it.each(["drawio", "handy", "hex", "meetily", "openwhispr"] as const)(
+  "opens the %s search without changing the download link or label",
+  async (id) => {
+    vi.stubGlobal("fetch", async () => Response.json(release));
+    renderStore("Linux", <StoreActions type="app" id={id} guide />);
+    const get = screen.getByRole("link", { name: /^Get / });
+    expect(get.getAttribute("href")).toBe("/download/#store=app/" + id);
+    fireEvent.click(get);
+    fireEvent.click(
+      await screen.findByRole("button", { name: /Get via Agent-Native/ }),
+    );
+    const open = await screen.findByRole("link", {
+      name: "Open in Agent-Native",
+    });
+    expect(open.getAttribute("href")).toBe(
+      "agentnative-app://store/?tab=apps&q=" + id,
+    );
+  },
+);
+
+it("opens the draw.io search from its mods", () => {
+  for (const id of ["drawio-loose-connectors", "drawio-compare-revisions"])
+    expect(storeDestination({ type: "mod", id })?.desktop).toBe(
+      "agentnative-app://store/?tab=apps&q=drawio",
+    );
+});
+
 it("keeps the search destination for apps without a detail route", async () => {
   vi.stubGlobal("fetch", async () => Response.json(release));
   show("Linux x86_64", "codeedit");
@@ -413,7 +441,8 @@ it("gives every released mod the way into Desktop that fits it", () => {
         : "none"
       : found.join() === "Open in Agent-Native" + store + "mod/" + mod.id
         ? "mod"
-        : /^Open [^,]+ agentnative-app:\/\/store\/app\/([a-z0-9-]+)$/.exec(
+        : // oracle-change: public Desktop 0.2.2534 has no draw.io page, so its mods open the search.
+          /^Open [^,]+ agentnative-app:\/\/store\/(?:app\/|\?tab=apps&q=)([a-z0-9-]+)$/.exec(
               found.join(),
             )?.[1] === mod.app
           ? "app"
