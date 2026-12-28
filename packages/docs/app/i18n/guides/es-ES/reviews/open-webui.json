@@ -703,6 +703,10 @@
     "rev:open-webui:story:documents.b[4].t[0]": {
       "h": "b60c13011543",
       "t": "**La búsqueda puede pasar por alto pasajes en archivos largos.** Enviar el documento entero requiere activar Precargar archivos, y todo el texto aún tiene que caber en la memoria del modelo."
+    },
+    "rev:open-webui:story:models-and-tools.clip.alt": {
+      "h": "0f83bd1a4204",
+      "t": "La pantalla principal del chat de Open WebUI 0.14.3 muestra el selector de modelo llama3.2:3b donde escribir /model abre la lista de modelos, seleccionar qwen2.5:7b actualiza el selector en el mismo chat y volver a seleccionar llama3.2:3b restaura el modelo original"
     }
   }
 }

@@ -3382,3 +3382,7 @@ guides/wordcraft/wordcraft-tracked-changes.webp
 guides/marktext/marktext-export.mp4
 guides/marktext/marktext-export.webp
   MarkText 0.24.0 on Linux with a fictional hiking note.
+
+guides/open-webui/open-webui-switch-model.mp4
+guides/open-webui/open-webui-switch-model.webp
+  Open WebUI v0.14.3 on local loopback with a stub /v1/models list (llama3.2:3b, qwen2.5:7b, mistral:7b); model selection switch only, no message sent and no external provider contacted.
