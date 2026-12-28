@@ -18,7 +18,7 @@ const designDocs = "https://www.agent-native.com/docs/template-design-features";
 export const figmaAlternatives: AlternativesGuide = {
   slug: "figma",
   keepAppOrder: true,
-  lead: "**The hardest part of leaving Figma is that your team may be staying.** A design can look wrong in OpenPencil and still come back intact in Figma.",
+  lead: "**A design can look wrong in another app and still come back intact in Figma.** What will your teammates see?",
   quickTake:
     "**OpenPencil** is our pick for a quick text change. **FigCraft** makes more sense for a solo prototype. Keep **Figma** for a team that edits the same file together.",
   overview:
