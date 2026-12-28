@@ -4826,8 +4826,6 @@ const frFR = {
       "Nous avons testé uniquement tldraw et Excalidraw dans nos propres pages de test locales, avec 3 240 places par plan de salle. AFFiNE ne faisait pas partie du test.",
     drawioTimed:
       "draw.io a obtenu un A de justesse. Sans le premier tour, il aurait eu un B. En écartant un tour à la fois, nous avons obtenu des scores de 89,9 à 93,0. Nous avons évalué draw.io face à Excalidraw sur huit plans de salle de 3 240 places chacun. Les deux éditeurs fonctionnaient en local, hors ligne. Lucidchart ne faisait pas partie du test. La note A d’Excalidraw vient d’un autre test avec tldraw.",
-    syncAppsTimed:
-      "Nous avons chronométré Syncthing et Nextcloud entre deux dossiers locaux sur un même ordinateur Linux. Les temps incluent le délai de détection des changements. Nous n’avons pas mesuré la vitesse du réseau ni testé Dropbox ou Google Drive.",
     mailAppsTimed:
       "Nos notes de vitesse pour MailCraft et Thunderbird ne comparent que ces deux applications, sur Linux, avec 100 000 messages fictifs. Nous avons chronométré l'application de bureau de MailCraft sur Linux. Outlook ne faisait pas partie de ce test.",
   },

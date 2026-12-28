@@ -4789,8 +4789,6 @@ const esES = {
       "Solo probamos tldraw y Excalidraw en nuestras propias páginas de prueba locales, con 3240 asientos por plano. AFFiNE no participó en esta prueba.",
     drawioTimed:
       "draw.io consiguió una A por muy poco. Sin la primera ronda habría obtenido una B. Al omitir una ronda cada vez, la puntuación varió entre 89,9 y 93,0. Evaluamos draw.io frente a Excalidraw con ocho planos de 3240 asientos cada uno. Ambos editores se ejecutaron en local y sin conexión. Lucidchart no participó en esta prueba. La A de Excalidraw procede de otra prueba con tldraw.",
-    syncAppsTimed:
-      "Medimos cuánto tardaron Syncthing y Nextcloud en sincronizar dos carpetas locales en un mismo equipo Linux. Incluimos la espera hasta que cada aplicación detectó los cambios. No medimos la velocidad de la red ni probamos Dropbox o Google Drive.",
     mailAppsTimed:
       "Nuestras notas de velocidad para MailCraft y Thunderbird comparan solo esas dos aplicaciones, en Linux, con 100,000 mensajes inventados. Cronometramos la aplicación de escritorio de MailCraft en Linux. Outlook no estaba en esa prueba.",
   },

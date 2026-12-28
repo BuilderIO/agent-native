@@ -2020,8 +2020,9 @@ it("pins every generated separate-tests note across comparisons and reviews and 
       "Speed grades here come from two tests. T3 Code ran in both, and we used it to put Emdash on the same scale as the Conductor test. This assumes Emdash and T3 Code would differ by as much on those jobs.",
     // oracle-change: Midjourney’s page now takes all three grades from one test, so it has no note.
     // oracle-change: Notion’s page now takes all three grades from one test, so it has no note.
+    // oracle-change: Nextcloud is linked to the Dropbox test through Syncthing.
     dropbox:
-      "Speed grades here come from two separate tests, so they can’t all be compared with each other. Nextcloud was tested on Linux, Syncthing, Dropbox and Google Drive on a Mac. Syncthing ran in both, and its grade comes from the Mac.",
+      "Speed grades here come from two tests. Syncthing ran in both, and we used it to put Nextcloud on the same scale as the Dropbox test. This assumes Nextcloud and Syncthing would differ by as much on those jobs.",
 
     // oracle-change: Open WebUI keeps the Jan result across both separate composer tests.
     // oracle-change: The Figma viewing result is distinct from the three editing grades.

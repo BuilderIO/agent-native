@@ -988,8 +988,9 @@ it("uses the same two-Mac sync test for all three apps and keeps Nextcloud separ
     14.8,
     1,
   );
+  // oracle-change: Nextcloud was retimed on Macs and is linked to the Dropbox test through Syncthing.
   expect(rows.find((r) => r.app === "Nextcloud")?.performance).toBeCloseTo(
-    34.44,
+    49.73,
     2,
   );
   expect(rows.find((r) => r.app === "Nextcloud")?.performanceNote).toContain(
@@ -2050,7 +2051,7 @@ it("keeps unlinked speed tests out of a speed column", () => {
     lucidchart: ["Excalidraw", "Mermaid Live Editor", "drawDB"],
     omnigraffle: ["Graphviz Online"],
     "google-chrome": ["Firefox"],
-    dropbox: ["Nextcloud"],
+    // oracle-change: Nextcloud was retimed on Macs and is linked to the Dropbox test through Syncthing.
     chatgpt: ["Gemini", "Jan"],
     superhuman: ["Thunderbird"],
     outlook: ["MailCraft"],

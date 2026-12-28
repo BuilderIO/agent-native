@@ -104,7 +104,8 @@ it("uses the two-Mac sync trial and keeps Nextcloud’s separate Linux grade", (
   );
   expect(speed("google-drive")).toBeCloseTo(14.8, 1);
   expect(speed("syncthing")).toBeCloseTo(76.6, 1);
-  expect(speed("nextcloud")).toBeCloseTo(34.44036, 3);
+  // oracle-change: Nextcloud was retimed on Macs and is linked to the Dropbox test through Syncthing.
+  expect(speed("nextcloud")).toBeCloseTo(49.72593, 3);
   expect(page.score.performance).toBe(speed("syncthing"));
   expect(page.trials[0]?.runs.map((run) => run.app)).toEqual([
     "Syncthing",
