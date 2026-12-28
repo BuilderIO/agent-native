@@ -333,8 +333,8 @@
       "t": "Compositor 能打开我所有的 PSD 文件吗？"
     },
     "alt:photoshop:app:compositor.rev.qa[1].a": {
-      "h": "834b3b982978",
-      "t": "Compositor 2.1.1 无法打开我们的 32 位 PSD 文件；在两个包含智能对象的小样本中，智能对象都被合并了。请先阅读导入警告，并在副本上操作。\n\n代码支持 8 位和 16 位 RGB 或 CMYK 文件，但不支持灰度文件。README 仍只列出 8 位 RGB。"
+      "h": "c8947b261774",
+      "t": "**不行。** Compositor 拒绝了我们的 32 位 PSD 文件，并在包含 Smart Objects 的两个样本中都将其合并了。请检查导入警告并保留你的原始 PSD。"
     },
     "alt:photoshop:app:compositor.rev.qa[1].sources[0]": {
       "h": "c847bd470969",
@@ -353,8 +353,8 @@
       "t": "Compositor 能编辑 RAW 照片吗？"
     },
     "alt:photoshop:app:compositor.rev.qa[2].a": {
-      "h": "b6d67438dd2f",
-      "t": "Compositor 在文档中说明了 RAW 显影功能，但我们尚未打开过 RAW 文件。在 Mac 版 Compositor 1.9.5 中，我们对一张合成图片使用了 Camera Raw 滤镜。将 Exposure 设为 +1 会让导出的像素变亮，设为 −1 则变暗。在 0 以及执行 Undo 后，像素与原图一致。"
+      "h": "9eb79e97a273",
+      "t": "**我们尚未验证 Compositor 是否能打开 RAW 文件。** Camera Raw 滤镜改变了我们已经打开的图像的曝光。"
     },
     "alt:photoshop:app:compositor.rev.qa[2].sources[0]": {
       "h": "699856419c03",

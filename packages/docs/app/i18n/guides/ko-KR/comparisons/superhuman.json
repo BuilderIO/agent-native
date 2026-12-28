@@ -249,8 +249,8 @@
       "t": "무료 데스크톱 앱으로 오프라인에서도 사용하고 싶거나, 여러 계정을 하나의 받은편지함에 모으고 싶거나, Microsoft 365에 연결해야 한다면 **먼저 Thunderbird를 사용해 보세요**.\n\nGmail을 사용하며 월 이용료 없이 브라우저에서 키보드 메일 분류, 분할 탭, 나중에 알림, AI 요약 기능을 원한다면 **현재 앱과 함께 Agent-Native Mail을 사용해 보세요**.\n\n속도, 후속 알림, 읽음 확인, iPhone 지원이나 오프라인 지원을 한곳에서 이용하고 있다면 **Superhuman을 계속 사용하세요**."
     },
     "cmp:superhuman:method": {
-      "h": "1d7c9a4e462c",
-      "t": "2026년 12월 27일 Superhuman에 로그인해 받은편지함 열기, 메일 한 통 열기, 제목 검색에 걸린 시간을 측정했습니다. 12월 28일에는 Superhuman에서 샘플 메일 8통으로 검색, 키보드 단축키, 라벨, 답장이 없을 때의 알림 기능을 확인했습니다. 임시보관함에 텍스트 파일을 첨부한 뒤 보내지 않고 삭제했습니다. 나머지 기능은 Superhuman의 도움말과 요금제 페이지를 참고했습니다. 이 페이지는 더 새로운 Agent-Native Mail 웹 앱을 다룹니다. templates/mail 공개 코드와 Apps & Mods 등록 정보, 게시된 모드 사진을 확인했습니다. Linux에서 로컬 Gmail 대체 환경으로 발신자 차단을 테스트하고 Thunderbird 162.0에서 뉴스레터 두 개를 확인하기도 했습니다. 확인하지 못한 내용은 unknown으로 표시합니다. unknown 항목이 등급을 바꿀 수 있는 동안에는 앱 기능 등급을 매기지 않습니다. 저희가 Agent-Native Mail을 만듭니다. Thunderbird 답변은 공개 코드와 릴리스 날짜를 근거로 합니다. 사진을 위해 Linux에서 가상 메일과 일정으로 Thunderbird 장기 릴리스 153.9를 열었습니다. 이전 사진 촬영 세션에서는 실제 계정을 사용하지 않았습니다. 이후 Linux 테스트에서는 Agent-Native Mail이 가상 Gmail 계정 두 개를 하나의 받은편지함으로 합쳤습니다. 각 앱 사용자 피드백 출처는 리포트와 함께 나열됩니다. 사용자 피드백 등급에는 리포트 3건이 필요합니다. 여기서 호환성은 저장된 메일 파일(.eml 및 .mbox)을 여는 것을 의미합니다. 세 앱 모두 같은 Gmail 사서함으로 작업할 수 있으므로 메일을 파일로 보관할 때만 중요합니다. 첨부 파일 전송은 확인하지 않았습니다."
+      "h": "f8bec3369667",
+      "t": "2026년 12월 23일에 Agent-Native Mail이 지원하는 계정을 확인했습니다. 2026년 12월 27일 Superhuman에 로그인해 받은편지함 열기, 메일 한 통 열기, 제목 검색에 걸린 시간을 측정했습니다. 12월 28일에는 Superhuman에서 샘플 메일 8통으로 검색, 키보드 단축키, 라벨, 답장이 없을 때의 알림 기능을 확인했습니다. 임시보관함에 텍스트 파일을 첨부한 뒤 보내지 않고 삭제했습니다. 나머지 기능은 Superhuman의 도움말과 요금제 페이지를 참고했습니다. 이 페이지는 더 새로운 Agent-Native Mail 웹 앱을 다룹니다. templates/mail 공개 코드와 Apps & Mods 등록 정보, 게시된 모드 사진을 확인했습니다. Linux에서 로컬 Gmail 대체 환경으로 발신자 차단을 테스트하고 Thunderbird 162.0에서 뉴스레터 두 개를 확인하기도 했습니다. 확인하지 못한 내용은 unknown으로 표시합니다. unknown 항목이 등급을 바꿀 수 있는 동안에는 앱 기능 등급을 매기지 않습니다. 저희가 Agent-Native Mail을 만듭니다. Thunderbird 답변은 공개 코드와 릴리스 날짜를 근거로 합니다. 사진을 위해 Linux에서 가상 메일과 일정으로 Thunderbird 장기 릴리스 153.9를 열었습니다. 이전 사진 촬영 세션에서는 실제 계정을 사용하지 않았습니다. 이후 Linux 테스트에서는 Agent-Native Mail이 가상 Gmail 계정 두 개를 하나의 받은편지함으로 합쳤습니다. 각 앱 사용자 피드백 출처는 리포트와 함께 나열됩니다. 사용자 피드백 등급에는 리포트 3건이 필요합니다. 여기서 호환성은 저장된 메일 파일(.eml 및 .mbox)을 여는 것을 의미합니다. 세 앱 모두 같은 Gmail 사서함으로 작업할 수 있으므로 메일을 파일로 보관할 때만 중요합니다. 첨부 파일 전송은 확인하지 않았습니다."
     },
     "cmp:superhuman:row:accounts.note": {
       "h": "0e247720e8b3",
@@ -317,8 +317,8 @@
       "t": "Superhuman에서 Gmail 받은편지함을 열고 검색했습니다. Agent-Native Mail도 Gmail과 연동됩니다. Thunderbird는 Gmail 계정에 연결해 “All Mail” 폴더를 표시합니다."
     },
     "cmp:superhuman:row:m365.note": {
-      "h": "7f61741686d3",
-      "t": "Superhuman은 Gmail과 Microsoft 365와 연동됩니다. 2026년 12월 23일에 라이브된 Agent-Native Mail 버전은 Gmail에만 연결됩니다. Thunderbird에서는 Microsoft 365 계정을 설정할 수 있습니다. 보내기가 동작하는지는 확인하지 못했으니, 업무에 의존하기 전에 확인하세요."
+      "h": "03747889648a",
+      "t": "Superhuman은 Gmail 및 Microsoft 365와 연동됩니다. Agent-Native Mail은 Gmail에만 연결됩니다. Thunderbird에서는 Microsoft 365 계정을 설정할 수 있습니다. 보내기가 동작하는지는 확인하지 못했으니, 업무에 의존하기 전에 확인하세요."
     },
     "cmp:superhuman:row:phone.note": {
       "h": "dad18b11c980",
@@ -357,8 +357,8 @@
       "t": "Agent-Native Mail은 Outlook과 호환되나요?"
     },
     "cmp:superhuman:qa[0][1]": {
-      "h": "d13699ce59cd",
-      "t": "**Agent-Native Mail은 호환되지 않습니다.** 2026년 12월 23일 기준으로 제공되는 버전은 Gmail에만 연결됩니다. Superhuman은 Gmail 및 Microsoft 365와 호환됩니다."
+      "h": "3addd5b06f5c",
+      "t": "**아니요.** Agent-Native Mail은 Gmail에만 연결됩니다. Superhuman은 Gmail 및 Microsoft 365와 연동됩니다."
     },
     "cmp:superhuman:qa[0][2]": {
       "h": "45887a1455a6",

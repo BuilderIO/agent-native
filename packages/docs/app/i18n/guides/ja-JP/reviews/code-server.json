@@ -101,8 +101,8 @@
       "t": "VS Code (OSS) で開いた TypeScript ファイル。6 行目の plan 関数に移動して折りたたむと、7 行目の関数本体が非表示になります。展開すると 7 行目が再び表示され、その後カーソルが 1 行目に戻ります。"
     },
     "rev:code-server:perf": {
-      "h": "ce00a18641d1",
-      "t": "**3 つの大きなファイル編集すべてを最初に終えたのは Zed** で、次いで Microsoft の VS Code、Cursor、VS Code (OSS) の順でした。サインアウトした状態で、並べ替え、大文字・小文字の変換、重複行の削除にかかる時間を計測しました。この評価は、Tab がコードをどれほど速く提案するかや、エージェントがタスクをどれほど速く終えるかを示すものではありません。"
+      "h": "3ced30af05fc",
+      "t": "**3 つの大きなファイル編集すべてを最初に終えたのは Zed** で、次いで Microsoft の VS Code、Cursor、VS Code (OSS) の順でした。これらの編集はサインインなしで動作します。この評価は、Tab がコードをどれほど速く提案するかや、エージェントがタスクをどれほど速く終えるかを示すものではありません。"
     },
     "rev:code-server:method[0][0]": {
       "h": "40c589c021fe",
@@ -621,8 +621,8 @@
       "t": "どちらのエディタもブレークポイントでデバッグします。VS Code (OSS) では言語デバッガは Open VSX の拡張機能として提供されます。"
     },
     "rev:code-server:note:ai": {
-      "h": "3df609c34a19",
-      "t": "Microsoft の VS Code には Copilot が含まれています。Agent-Native の VS Code (OSS) には GitHub Copilot が含まれています。チャットを開き、GitHub サインイン画面まで到達しました。サインイン後のテストは行っていません。"
+      "h": "ce9760b0f6bd",
+      "t": "Microsoft の VS Code には Copilot が含まれています。Agent-Native の VS Code (OSS) には GitHub Copilot が含まれています。GitHub サインイン画面まで到達しましたが、提案やエージェントモードは確認できませんでした。"
     },
     "rev:code-server:note:predictions": {
       "h": "325340cbf945",
@@ -701,8 +701,8 @@
       "t": "同じオープンコアから作られたデスクトップアプリとして"
     },
     "orig:vs-code:perf.summary": {
-      "h": "ce00a18641d1",
-      "t": "**3 つの大きなファイル編集すべてを最初に終えたのは Zed** で、次いで Microsoft の VS Code、Cursor、VS Code (OSS) の順でした。サインアウトした状態で、並べ替え、大文字・小文字の変換、重複行の削除にかかる時間を計測しました。この評価は、Tab がコードをどれほど速く提案するかや、エージェントがタスクをどれほど速く終えるかを示すものではありません。"
+      "h": "3ced30af05fc",
+      "t": "**3 つの大きなファイル編集すべてを最初に終えたのは Zed** で、次いで Microsoft の VS Code、Cursor、VS Code (OSS) の順でした。これらの編集はサインインなしで動作します。この評価は、Tab がコードをどれほど速く提案するかや、エージェントがタスクをどれほど速く終えるかを示すものではありません。"
     },
     "orig:vs-code:perf.scope": {
       "h": "cd6454198007",

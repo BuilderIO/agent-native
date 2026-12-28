@@ -273,8 +273,8 @@
       "t": "**Gmail アカウント用の無料デスクトップアプリを使いたいなら、まず Thunderbird を試してみてください。**オフラインで使え、複数のアカウントをまとめられます。\n\n**同じ受信トレイを別の Web 画面で見たいなら、Agent-Native Mail を試してみてください。**スマートフォンアプリをよく使うなら、Gmail を使い続けるのがおすすめです。"
     },
     "cmp:gmail:method": {
-      "h": "d48df25fa9e4",
-      "t": "Gmail の Web 更新を 5 か月で確認しました。Google の発表では、すべての展開がいつ完了したかは分かりません。\n\nGmail に関する回答は Google のヘルプページに基づいています。このページは新しい Agent-Native Mail Web アプリを対象としています。その Apps & Mods 掲載情報と公開済み mod 画像を使いました。確認できなかったことは不明としています。Agent-Native Mail は私たちが作っています。\n\nThunderbird に関する回答は、その公開コードとリリース日に基づいています。画像のために、作り話のメールと予定で Linux 上の Thunderbird 153.9（長期リリース版）を開きました。アカウント接続や機能テストはしていません。\n\nここでの互換性とは、保存済みメールファイル（.eml と .mbox）を開くことです。3 つのアプリすべてが Gmail メールボックスと動作するため、メールをファイルとして保持する場合にのみ重要です。\n\nGemini モデルがこのページのユーザーレビューを仕分けるのを手伝いました。その開発元である Google は Gmail も作っています。\n\nGmail は Google LLC の商標です。このガイドは Google に承認されたものではなく、Google と提携しているものでもありません。"
+      "h": "ac1e9ab2f6b3",
+      "t": "2026年12月23日 に Agent-Native Mail がサポートするアカウントを確認しました。Gmail の Web 更新を 5 か月で確認しました。Google の発表では、すべての展開がいつ完了したかは分かりません。\n\nGmail に関する回答は Google のヘルプページに基づいています。このページは新しい Agent-Native Mail Web アプリを対象としています。その Apps & Mods 掲載情報と公開済み mod 画像を使いました。確認できなかったことは不明としています。Agent-Native Mail は私たちが作っています。\n\nThunderbird に関する回答は、その公開コードとリリース日に基づいています。画像のために、作り話のメールと予定で Linux 上の Thunderbird 153.9（長期リリース版）を開きました。アカウント接続や機能テストはしていません。\n\nここでの互換性とは、保存済みメールファイル（.eml と .mbox）を開くことです。3 つのアプリすべてが Gmail メールボックスと動作するため、メールをファイルとして保持する場合にのみ重要です。\n\nGemini モデルがこのページのユーザーレビューを仕分けるのを手伝いました。その開発元である Google は Gmail も作っています。\n\nGmail は Google LLC の商標です。このガイドは Google に承認されたものではなく、Google と提携しているものでもありません。"
     },
     "cmp:gmail:row:accounts.note": {
       "h": "a4ba24ad75c3",
@@ -525,8 +525,8 @@
       "t": "Agent-Native Mail は Outlook や iCloud のメールでも使えますか？"
     },
     "cmp:gmail:qa[5][1]": {
-      "h": "5f25be990bc2",
-      "t": "**いいえ。** 2026年12月23日時点の公開版は、Gmail にのみ接続できます。Gmail のスマートフォンアプリには、Outlook、iCloud、Yahoo のアカウントを追加できます。"
+      "h": "21748d121d63",
+      "t": "**いいえ。** Agent-Native Mail は Gmail にのみ接続できます。Gmail のスマートフォンアプリには、Outlook、iCloud、Yahoo のアカウントを追加できます。"
     },
     "cmp:gmail:qa[5][2]": {
       "h": "0b8c5f127f7e",

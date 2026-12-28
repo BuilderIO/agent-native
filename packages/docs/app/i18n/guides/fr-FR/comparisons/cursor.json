@@ -193,8 +193,8 @@
       "t": "Quelle aide l'IA obtenez-vous dans VS Code (OSS) ?"
     },
     "alt:cursor:app:code-server.rev.qa[0].a": {
-      "h": "baefd26bcdd4",
-      "t": "**GitHub Copilot est intégré.** Dans la version basée sur code-server 4.150.0, nous avons ouvert Copilot 0.78.0 et accédé à la connexion GitHub. Nous n’avons pas testé les suggestions ni le mode agent après la connexion. L'extension gratuite Twinny utilise une clé Mistral, DeepSeek ou OpenRouter pour les suggestions au fur et à mesure que vous tapez, bien que ces fournisseurs puissent facturer l'utilisation."
+      "h": "860cf7acbff5",
+      "t": "**GitHub Copilot est intégré et nécessite une connexion GitHub.** Nous avons accédé à l'écran de connexion mais n'avons pas testé les suggestions ni le mode agent après la connexion. L'extension gratuite Twinny propose également des suggestions avec une clé Mistral, DeepSeek ou OpenRouter. Ces fournisseurs peuvent facturer l'utilisation."
     },
     "alt:cursor:app:code-server.rev.qa[0].sources[0]": {
       "h": "8dffc492e80f",
@@ -357,8 +357,8 @@
       "t": "Pouvez-vous apporter votre configuration et vos extensions avec vous ?"
     },
     "alt:cursor:compat.body": {
-      "h": "cd8b7503a763",
-      "t": "**Vous passez à VS Code de Microsoft ?** Exportez votre profil Cursor vers un fichier local. Dans VS Code, ouvrez Profiles, choisissez Import Profile et basculez vers le nouveau profil. Sur notre Mac, le thème, les paramètres et les deux raccourcis personnalisés ont été repris. Deux des trois extensions ont été transférées. Remote Containers de Cursor a disparu sans avertissement, nous avons donc installé Dev Containers de Microsoft séparément.\n\nNous avons testé cette migration dans VS Code 1.151.1 de Microsoft. L’édition VS Code (OSS) dans Agent-Native utilise Open VSX. Vérifiez ce catalogue pour les extensions dont vous avez besoin. Cursor Tab et les agents cloud restent dans Cursor."
+      "h": "653da81afe2c",
+      "t": "**Vous passez à VS Code de Microsoft ?** Exportez votre profil Cursor vers un fichier local. Dans VS Code, ouvrez Profiles, choisissez Import Profile et basculez vers le nouveau profil. Le thème, les paramètres et les deux raccourcis personnalisés ont été repris, mais pas l'extension Remote Containers de Cursor. Installez Dev Containers de Microsoft séparément si vous en avez besoin.\n\nL’édition VS Code (OSS) dans Agent-Native utilise Open VSX. Vérifiez ce catalogue pour les extensions dont vous avez besoin. Cursor Tab et les agents cloud restent dans Cursor."
     },
     "alt:cursor:compat.evidence": {
       "h": "a41d989e383b",
@@ -501,8 +501,8 @@
       "t": "Cursor"
     },
     "cmp:cursor:gridIntro": {
-      "h": "9b06a1a4f19c",
-      "t": "**Avec Cursor, vous pouvez cliquer sur une partie de la page et demander à son agent de la modifier.** Ses suggestions Tab incitent certaines personnes à rester.\n\n**Zed vous laisse choisir un agent**, mais offre moins de fonctionnalités pour les notebooks et les tests. VS Code (OSS) dans Agent-Native inclut GitHub Copilot. Nous avons ouvert le chat et accédé à la connexion GitHub. Nous ne l’avons pas testé une fois connecté."
+      "h": "708140b9d917",
+      "t": "**Avec Cursor, vous pouvez cliquer sur une partie de la page et demander à son agent de la modifier.** Ses suggestions Tab incitent certaines personnes à rester.\n\n**Zed vous laisse choisir un agent**, mais offre moins de fonctionnalités pour les notebooks et les tests. VS Code (OSS) dans Agent-Native inclut GitHub Copilot. Nous avons accédé à la connexion GitHub mais n'avons pas pu vérifier les suggestions ni le mode agent."
     },
     "cmp:cursor:takeaway": {
       "h": "4369f4935b2e",
@@ -513,8 +513,8 @@
       "t": "Nous avons chronométré trois modifications sur de gros fichiers en étant déconnecté. Séparément, nous avons essayé une tâche de codage sur le plan gratuit de Cursor en étant connecté. Le résultat a réussi les quatre tests. Nous n’avons pas exécuté la même tâche dans chaque éditeur, donc cela ne compte pas pour la vitesse. Sur un Mac, nous avons aussi transféré un profil de test de Cursor 3.36.4 vers VS Code 1.151.1 de Microsoft en étant déconnecté des deux. Pour VS Code (OSS), nous avons comparé la version Agent-Native, qui exécute code-server 4.150.0. Nous avons comparé deux fichiers à deux reprises dans Cursor 3.36.4 sur un Mac à l’aide de la commande intégrée. Les agents cloud de Cursor comptent pour un demi-point parce qu’ils requièrent un plan plus cher.\n\nLes fonctionnalités viennent de la documentation, du code source et des pages d’extensions de chaque produit. Toutes les trois sont vérifiées sur les mêmes 36 fonctionnalités, y compris celles que les gens demandent dans leurs commentaires. Un éditeur obtient un point complet pour chacune d’elles qu’il possède, même si une extension gratuite l’ajoute, et un demi-point pour une prise en charge partielle.\n\nLes captures de Cursor viennent de son site web. La capture des agents parallèles dans Zed vient du site web de Zed. Nous avons pris les autres captures de Zed. La capture de VS Code (OSS) vient de la fiche du mod Vertical Tabs. Nous avons vérifié les fiches Open VSX pour VS Code (OSS).\n\nLe développement suit les mois avec une sortie publique datée de décembre 2025 à novembre 2026. Nous avons vérifié le journal des modifications de Cursor et les sorties publiques de VS Code (OSS) et de Zed. Les graphiques montrent des changements dans le code, qui ne sont pas notés.\n\nLes avis utilisateurs viennent de personnes décrivant leur propre usage dans des publications et commentaires publics. Les avis positifs comptent en entier et les avis mitigés pour moitié. Un éditeur a besoin d’au moins 3 rapports au total pour obtenir une note.\n\nClaude a rédigé ce guide, GPT l’a modifié, et Gemini et Muse ont aidé à trier les rapports utilisateurs. Leurs éditeurs, Anthropic, OpenAI, Google et Meta, produisent tous des agents de codage qui concurrencent Cursor."
     },
     "cmp:cursor:row:ai.note": {
-      "h": "d3428be6c193",
-      "t": "Cursor et Zed ont des agents qui peuvent lire votre projet et modifier plusieurs fichiers. VS Code (OSS) dans Agent-Native inclut GitHub Copilot. Nous avons ouvert le chat et accédé à la connexion GitHub. Nous ne l’avons pas testé une fois connecté."
+      "h": "9886ceb31f15",
+      "t": "Cursor et Zed ont des agents qui peuvent lire votre projet et modifier plusieurs fichiers. VS Code (OSS) dans Agent-Native inclut GitHub Copilot. Nous avons accédé à la connexion GitHub mais n'avons pas pu vérifier les suggestions ni le mode agent."
     },
     "cmp:cursor:row:predictions.note": {
       "h": "82f56d6df168",
@@ -865,8 +865,8 @@
       "t": "Trois tours par tâche · Mac · 28 décembre 2026"
     },
     "cmp:cursor:trial.summary": {
-      "h": "ce00a18641d1",
-      "t": "**Zed a terminé les trois modifications sur de gros fichiers en premier**, suivi de VS Code de Microsoft, de Cursor et de VS Code (OSS). Nous avons chronométré le tri, le changement de casse et la suppression des lignes en double en étant déconnecté. La note ne dit rien sur la rapidité avec laquelle Tab suggère du code ou un agent termine une tâche."
+      "h": "3ced30af05fc",
+      "t": "**Zed a terminé les trois modifications sur de gros fichiers en premier**, suivi de VS Code de Microsoft, de Cursor et de VS Code (OSS). Ces modifications fonctionnent sans se connecter. La note ne dit rien sur la rapidité avec laquelle Tab suggère du code ou un agent termine une tâche."
     },
     "cmp:cursor:trial.method": {
       "h": "20fe9bcc4dd1",

@@ -577,8 +577,8 @@
       "t": "pour une application de bureau issue du même cœur ouvert"
     },
     "orig:vs-code:perf.summary": {
-      "h": "ce00a18641d1",
-      "t": "**Zed a terminé les trois modifications sur de gros fichiers en premier**, suivi de VS Code de Microsoft, de Cursor et de VS Code (OSS). Nous avons chronométré le tri, le changement de casse et la suppression des lignes en double en étant déconnecté. La note ne dit rien sur la rapidité avec laquelle Tab suggère du code ou un agent termine une tâche."
+      "h": "3ced30af05fc",
+      "t": "**Zed a terminé les trois modifications sur de gros fichiers en premier**, suivi de VS Code de Microsoft, de Cursor et de VS Code (OSS). Ces modifications fonctionnent sans se connecter. La note ne dit rien sur la rapidité avec laquelle Tab suggère du code ou un agent termine une tâche."
     },
     "orig:vs-code:perf.scope": {
       "h": "cd6454198007",
@@ -733,8 +733,8 @@
       "t": "VS Code (OSS) les exécute, mais les récupère depuis un catalogue ouvert appelé Open VSX, au lieu de celui de Microsoft. La plupart des extensions populaires s’y trouvent. Zed ne peut pas les exécuter. Cursor utilise aussi Open VSX et remplace certaines extensions Microsoft par les siennes."
     },
     "cmp:vs-code:row:ai.note": {
-      "h": "63ad92cb9742",
-      "t": "VS Code inclut Copilot. Zed et Cursor ont leurs propres agents. VS Code (OSS) dans Agent-Native inclut GitHub Copilot. Nous avons ouvert le chat et accédé à la connexion GitHub. Nous ne l’avons pas testé une fois connecté."
+      "h": "3470b83a02f4",
+      "t": "VS Code inclut Copilot. Zed et Cursor ont leurs propres agents. VS Code (OSS) dans Agent-Native inclut GitHub Copilot. Nous avons accédé à la connexion GitHub mais n'avons pas pu vérifier les suggestions ni le mode agent."
     },
     "cmp:vs-code:row:predictions.note": {
       "h": "99c9c20102a4",
@@ -929,8 +929,8 @@
       "t": "Hacker News, 2026"
     },
     "cmp:vs-code:trial.summary": {
-      "h": "ce00a18641d1",
-      "t": "**Zed a terminé les trois modifications sur de gros fichiers en premier**, suivi de VS Code de Microsoft, de Cursor et de VS Code (OSS). Nous avons chronométré le tri, le changement de casse et la suppression des lignes en double en étant déconnecté. La note ne dit rien sur la rapidité avec laquelle Tab suggère du code ou un agent termine une tâche."
+      "h": "3ced30af05fc",
+      "t": "**Zed a terminé les trois modifications sur de gros fichiers en premier**, suivi de VS Code de Microsoft, de Cursor et de VS Code (OSS). Ces modifications fonctionnent sans se connecter. La note ne dit rien sur la rapidité avec laquelle Tab suggère du code ou un agent termine une tâche."
     },
     "cmp:vs-code:trial.method": {
       "h": "20fe9bcc4dd1",

@@ -577,8 +577,8 @@
       "t": "适用于基于相同开源核心构建的桌面应用"
     },
     "orig:vs-code:perf.summary": {
-      "h": "ce00a18641d1",
-      "t": "**Zed 最先完成全部三项大文件编辑**，其次是 Microsoft 的 VS Code、Cursor 和 VS Code (OSS)。我们在未登录状态下，分别计时测试了排序、转换大小写和删除重复行。该评级不反映 Tab 提供代码建议或智能体完成任务的速度。"
+      "h": "3ced30af05fc",
+      "t": "**Zed 最先完成全部三项大文件编辑**，其次是 Microsoft 的 VS Code、Cursor 和 VS Code (OSS)。这些编辑无需登录即可完成。该评级不反映 Tab 提供代码建议或智能体完成任务的速度。"
     },
     "orig:vs-code:perf.scope": {
       "h": "cd6454198007",
@@ -733,8 +733,8 @@
       "t": "VS Code (OSS) 可以运行这些扩展，但它从名为 Open VSX 的开放目录获取扩展，而不是 Microsoft 的市场。大多数热门扩展都在其中。Zed 无法运行这些扩展。Cursor 也使用 Open VSX，并用自家的扩展替代了 Microsoft 的部分扩展。"
     },
     "cmp:vs-code:row:ai.note": {
-      "h": "63ad92cb9742",
-      "t": "VS Code 内置 Copilot。Zed 和 Cursor 有自己的智能体。Agent-Native 中的 VS Code (OSS) 包含 GitHub Copilot。我们打开了聊天窗口，并到达了 GitHub 登录页面。我们没有测试登录后的使用情况。"
+      "h": "3470b83a02f4",
+      "t": "VS Code 包含 Copilot。Zed 和 Cursor 拥有自己的智能体。Agent-Native 中的 VS Code (OSS) 包含 GitHub Copilot。我们到达了 GitHub 登录页面，但无法验证代码建议或智能体模式。"
     },
     "cmp:vs-code:row:predictions.note": {
       "h": "99c9c20102a4",
@@ -929,8 +929,8 @@
       "t": "Hacker News，2026"
     },
     "cmp:vs-code:trial.summary": {
-      "h": "ce00a18641d1",
-      "t": "**Zed 最先完成全部三项大文件编辑**，其次是 Microsoft 的 VS Code、Cursor 和 VS Code (OSS)。我们在未登录状态下，分别计时测试了排序、转换大小写和删除重复行。该评级不反映 Tab 提供代码建议或智能体完成任务的速度。"
+      "h": "3ced30af05fc",
+      "t": "**Zed 最先完成全部三项大文件编辑**，其次是 Microsoft 的 VS Code、Cursor 和 VS Code (OSS)。这些编辑无需登录即可完成。该评级不反映 Tab 提供代码建议或智能体完成任务的速度。"
     },
     "cmp:vs-code:trial.method": {
       "h": "20fe9bcc4dd1",

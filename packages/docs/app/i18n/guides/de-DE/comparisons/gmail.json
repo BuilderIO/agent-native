@@ -273,8 +273,8 @@
       "t": "**Probieren Sie zuerst Thunderbird aus, wenn Sie eine kostenlose Desktop-App für Ihr Gmail-Konto möchten.** Sie funktioniert offline und führt mehrere Konten zusammen.\n\n**Probieren Sie Agent-Native Mail aus, wenn Sie eine andere Webansicht desselben Posteingangs möchten.** Bleiben Sie bei Gmail, wenn Sie auf die Smartphone-Apps angewiesen sind."
     },
     "cmp:gmail:method": {
-      "h": "d48df25fa9e4",
-      "t": "Wir haben Gmail-Updates im Web in fünf Monaten bestätigt. Googles Ankündigungen sagen uns nicht, wann jede Einführung abgeschlossen war.\n\nDie Antworten zu Gmail stammen von den Hilfe-Seiten von Google. Diese Seite deckt die neuere Agent-Native Mail-Web-App ab. Wir haben ihren Eintrag in Apps & Mods und veröffentlichte Mod-Bilder verwendet. Alles, was wir nicht bestätigen konnten, ist als unbekannt markiert. Wir stellen Agent-Native Mail her.\n\nDie Antworten zu Thunderbird stammen aus seinem öffentlichen Code und seinen Veröffentlichungsdaten. Für die Bilder haben wir Thunderbird 153.9, seine Langzeitversion, unter Linux mit erfundenen Mails und Ereignissen geöffnet. Wir haben kein Konto verbunden oder seine Funktionen getestet.\n\nKompatibilität bedeutet hier das Öffnen gespeicherter Mail-Dateien (.eml und .mbox). Alle drei Apps arbeiten mit deinem Gmail-Postfach, sodass es nur wichtig ist, wenn du Mails als Dateien aufbewahrst.\n\nEin Gemini-Modell half dabei, die Nutzerbewertungen auf dieser Seite zu sortieren. Sein Hersteller, Google, stellt auch Gmail her.\n\nGmail ist eine Marke von Google LLC. Diese Anleitung wird in keiner Weise von Google unterstützt oder ist mit Google verbunden."
+      "h": "ac1e9ab2f6b3",
+      "t": "Wir haben am 23. Dezember 2026 geprüft, welche Konten Agent-Native Mail unterstützt. Wir haben Gmail-Updates im Web in fünf Monaten bestätigt. Googles Ankündigungen sagen uns nicht, wann jede Einführung abgeschlossen war.\n\nDie Antworten zu Gmail stammen von den Hilfe-Seiten von Google. Diese Seite deckt die neuere Agent-Native Mail-Web-App ab. Wir haben ihren Eintrag in Apps & Mods und veröffentlichte Mod-Bilder verwendet. Alles, was wir nicht bestätigen konnten, ist als unbekannt markiert. Wir stellen Agent-Native Mail her.\n\nDie Antworten zu Thunderbird stammen aus seinem öffentlichen Code und seinen Veröffentlichungsdaten. Für die Bilder haben wir Thunderbird 153.9, seine Langzeitversion, unter Linux mit erfundenen Mails und Ereignissen geöffnet. Wir haben kein Konto verbunden oder seine Funktionen getestet.\n\nKompatibilität bedeutet hier das Öffnen gespeicherter Mail-Dateien (.eml und .mbox). Alle drei Apps arbeiten mit deinem Gmail-Postfach, sodass es nur wichtig ist, wenn du Mails als Dateien aufbewahrst.\n\nEin Gemini-Modell half dabei, die Nutzerbewertungen auf dieser Seite zu sortieren. Sein Hersteller, Google, stellt auch Gmail her.\n\nGmail ist eine Marke von Google LLC. Diese Anleitung wird in keiner Weise von Google unterstützt oder ist mit Google verbunden."
     },
     "cmp:gmail:row:accounts.note": {
       "h": "a4ba24ad75c3",
@@ -525,8 +525,8 @@
       "t": "Kann ich Agent-Native Mail mit Outlook oder iCloud-E-Mails nutzen?"
     },
     "cmp:gmail:qa[5][1]": {
-      "h": "5f25be990bc2",
-      "t": "**Nein.** Die am 23. Dezember 2026 aktive Version verbindet sich nur mit Gmail. Die Handy-App von Gmail kann Outlook-, iCloud- und Yahoo-Konten hinzufügen."
+      "h": "21748d121d63",
+      "t": "**Nein.** Agent-Native Mail verbindet sich nur mit Gmail. Die Handy-App von Gmail kann Outlook-, iCloud- und Yahoo-Konten hinzufügen."
     },
     "cmp:gmail:qa[5][2]": {
       "h": "0b8c5f127f7e",

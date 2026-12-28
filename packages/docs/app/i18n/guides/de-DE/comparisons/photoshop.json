@@ -333,8 +333,8 @@
       "t": "Kann Compositor alle meine PSDs öffnen?"
     },
     "alt:photoshop:app:compositor.rev.qa[1].a": {
-      "h": "834b3b982978",
-      "t": "Compositor 2.1.1 lehnte unsere 32-Bit-PSD-Dateien ab und reduzierte Smart Objects in beiden kleinen Beispieldateien, die solche Objekte enthielten, auf eine Ebene. Lesen Sie die Importwarnungen, bevor Sie mit einer Kopie arbeiten.\n\nDer Code akzeptiert 8-Bit- und 16-Bit-RGB- oder CMYK-Dateien, lehnt Graustufen aber ab. In der README sind weiterhin nur 8-Bit-RGB-Dateien aufgeführt."
+      "h": "c8947b261774",
+      "t": "**Nein.** Compositor lehnte unsere 32-Bit-PSDs ab und reduzierte Smart Objects in beiden Beispieldateien, die solche enthielten, auf eine Ebene. Prüfen Sie die Importwarnungen und behalten Sie Ihre Original-PSD."
     },
     "alt:photoshop:app:compositor.rev.qa[1].sources[0]": {
       "h": "c847bd470969",
@@ -353,8 +353,8 @@
       "t": "Kann Compositor RAW-Fotos bearbeiten?"
     },
     "alt:photoshop:app:compositor.rev.qa[2].a": {
-      "h": "b6d67438dd2f",
-      "t": "Compositor dokumentiert die RAW-Entwicklung, aber wir haben keine RAW-Datei geöffnet. In Compositor 1.9.5 für Mac nutzten wir den Camera Raw-Filter an einem synthetischen Bild. Exposure auf +1 hellte die exportierten Pixel auf und −1 dunkelte sie ab. Bei null und nach Undo stimmten die Pixel mit dem Original überein."
+      "h": "9eb79e97a273",
+      "t": "**Wir haben nicht verifiziert, dass Compositor RAW-Dateien öffnet.** Der Camera Raw-Filter änderte die Belichtung eines Bildes, das wir bereits geöffnet hatten."
     },
     "alt:photoshop:app:compositor.rev.qa[2].sources[0]": {
       "h": "699856419c03",
