@@ -1,3 +1,4 @@
+import { clipsTimedComment } from "../clips";
 import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const loomAlternatives: AlternativesGuide = {
@@ -141,6 +142,7 @@ export const loomAlternatives: AlternativesGuide = {
         },
       ],
       review: {
+        clip: clipsTimedComment,
         intro:
           "**Clips works much like Loom**, with a page for each recording where people can watch and comment. Because you connect your own storage, there’s no fixed 25-video cap.",
         good: [
