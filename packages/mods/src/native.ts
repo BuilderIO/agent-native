@@ -14,6 +14,7 @@ import {
   rmSync,
   statfsSync,
 } from "node:fs";
+import { createConnection } from "node:net";
 import { basename, dirname, join } from "node:path";
 
 import {
@@ -24,6 +25,7 @@ import {
   json,
   read,
   save,
+  withAsyncLease,
   withLease,
 } from "./runtime.ts";
 import { toolEnvironment } from "./toolchain.ts";
@@ -594,17 +596,34 @@ function zedTarget(own: string, env: NodeJS.ProcessEnv) {
 
 // Two copies must never write to the same data folder.
 function runningZed(profile: string) {
-  const list = spawnSync("/bin/ps", ["-axww", "-o", "command="], {
+  const list = spawnSync("/bin/ps", ["-axww", "-o", "pid=,command="], {
     encoding: "utf8",
     maxBuffer: 64 * 1024 * 1024,
   });
   check(list.status === 0, "Could not check whether My Editor is open.");
   const built = join(profile, "built") + "/";
   const end = "/Contents/MacOS/my-editor";
-  for (const line of list.stdout.split("\n"))
-    if (line.startsWith(built) && line.includes(end))
-      return line.slice(0, line.indexOf(end) + end.length);
+  for (const line of list.stdout.split("\n")) {
+    const match = /^\s*(\d+)\s+(.+)$/.exec(line);
+    if (!match) continue;
+    const command = match[2];
+    if (command?.startsWith(built) && command.includes(end))
+      return {
+        pid: Number(match[1]),
+        executable: command.slice(0, command.indexOf(end) + end.length),
+      };
+  }
   return undefined;
+}
+
+// Only this exact build may receive the handoff. Never report open(1)'s pid.
+export function activeZedPid(common: string, commit: string) {
+  const running = runningZed(join(common, "agent-native", "zed"));
+  const expected = join(
+    zedBuild(common, commit),
+    "My Editor.app/Contents/MacOS/my-editor",
+  );
+  return running?.executable === expected ? running.pid : undefined;
 }
 
 function zedLaunch(
@@ -632,7 +651,7 @@ function zedLaunch(
   return withLease(common, () => {
     const running = runningZed(profile);
     check(
-      !running || running === executable,
+      !running || running.executable === executable,
       "My Editor is open with an earlier set of mods. Save your work, quit it and run the same command again.",
       3,
     );
@@ -715,7 +734,34 @@ function zedLaunch(
   });
 }
 
-export function nativeLaunch(
+// VS Code hands the launch to the instance serving this profile. A socket
+// file alone can be stale after a crash, so check for a listener without
+// sending a command or changing the running window.
+async function checkCodeClosed(data: string) {
+  for (const entry of readdirSync(data, { withFileTypes: true })) {
+    if (!entry.isSocket() || !/^\d\.\d\d-main\.sock$/.test(entry.name))
+      continue;
+    const running = await new Promise<boolean>((resolve, reject) => {
+      const socket = createConnection(join(data, entry.name));
+      socket.once("connect", () => {
+        socket.destroy();
+        resolve(true);
+      });
+      socket.once("error", (error: NodeJS.ErrnoException) => {
+        if (error.code === "ECONNREFUSED" || error.code === "ENOENT")
+          resolve(false);
+        else reject(error);
+      });
+    });
+    check(
+      !running,
+      "Quit My Code and open it again to see your changes. Your open window was left untouched.",
+      1,
+    );
+  }
+}
+
+export async function nativeLaunch(
   id: string,
   cwd: string,
   common: string,
@@ -741,8 +787,9 @@ export function nativeLaunch(
     existsSync(executable) &&
     existsSync(join(cwd, "out/main.js")) &&
     existsSync(join(cwd, "node_modules"));
-  return withLease(common, () => {
+  return withAsyncLease(common, async () => {
     const data = codeUserData(common);
+    await checkCodeClosed(data);
     const folders = ["home", "extensions", "shared", "built"].map((name) =>
       join(profile, name),
     );
