@@ -50,6 +50,7 @@ export function useActivityText() {
     return activityFacts(item)
       .map(({ key, values }) =>
         t(
+          // i18n-key-ignore -- one key for each sentence kind activityFacts returns.
           "gradePreview.activity." + key,
           Object.fromEntries(
             Object.entries(values).map(([name, value]) => [
@@ -185,7 +186,7 @@ export function Development({
         : charts.length === 3
           ? "grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 sm:gap-x-9"
           : "grid-cols-2 sm:gap-x-9 lg:grid-cols-4";
-  const [first] = charts;
+  const first = charts.at(0);
   return (
     <section
       id="development"

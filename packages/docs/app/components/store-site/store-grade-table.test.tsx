@@ -444,7 +444,7 @@ it("counts the twelve verified Office release months on guides and their reviews
       expect(originalScores.development).toBeGreaterThanOrEqual(75);
       expect(product.cells.at(-1)?.reason).toBeUndefined();
       expect(gradeText(product.cells.at(-1) ?? { value: null })).toBe(
-        (originalScores.development! >= 90 ? "A" : "B") +
+        (Number(originalScores.development) >= 90 ? "A" : "B") +
           " · " +
           originalScores.development +
           "/100",

@@ -35,14 +35,20 @@ it("can rebuild every open source score from its weekly points", () => {
     );
     const rebuilt =
       60 * Math.min(1, Math.log1p(average) / Math.log(7)) + (40 * steady) / n;
-    expect(Math.abs(rebuilt - score), name).toBeLessThan(0.06);
+    expect({ name, close: Math.abs(rebuilt - score) < 0.06 }).toEqual({
+      name,
+      close: true,
+    });
   }
 });
 
 it("never gives an F to a count that isn’t finished", () => {
   for (const [name, record] of records) {
-    expect(["complete", "ended"], name).toContain(record.status);
-    expect(record.score, name).toBeGreaterThanOrEqual(0);
+    expect({
+      name,
+      finished: ["complete", "ended"].includes(record.status),
+      scored: record.score >= 0,
+    }).toEqual({ name, finished: true, scored: true });
   }
   // AutoCAD and SolidCraft are still being counted.
   for (const name of ["AutoCAD", "SolidCraft"]) {

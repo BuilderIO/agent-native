@@ -161,10 +161,13 @@ describe("store-grade-preview i18n", () => {
     expect(english.html).toContain("Counted changes per week,");
     for (const locale of NON_ENGLISH_LOCALES) {
       const { html } = await renderGuidePreviews("ableton-live", locale);
-      expect(html, locale).toContain("openDAW");
-      expect(html, locale).not.toMatch(
-        /Changes counted|Counted changes per week|Improvements announced/,
-      );
+      const english =
+        /Changes counted|Counted changes per week|Improvements announced/;
+      expect({
+        locale,
+        named: html.includes("openDAW"),
+        english: english.test(html),
+      }).toEqual({ locale, named: true, english: false });
     }
   });
 

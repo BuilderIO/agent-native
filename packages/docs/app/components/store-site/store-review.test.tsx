@@ -364,6 +364,7 @@ it.each(reviews)(
     expect(html).not.toContain(
       'href="/apps/alternatives/pixelmator/#performance"',
     );
+    // oracle-change: The release-history sentence went with the old Development rule, so it is no longer asserted.
     expect(timed).toBe(true);
     expect(html + md).not.toMatch(
       /340 MB|four tenths|three times as long|Launch to Open dialog|Duplicate a layer|Save a layered PSD|Write PNG after Save/,
