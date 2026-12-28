@@ -402,9 +402,8 @@ export function cliEntryCoreSpecs(paths: readonly string[]): readonly string[] {
 // These specs build every app's MCP catalog by running each template's real
 // agent-chat plugin, which reaches template code, framework tools, and tools
 // that workspace packages register through dynamic imports `vitest --changed`
-// cannot follow. They run for any workspace source change and skip only files
-// that cannot change a catalog. Do not narrow this to the directories known to
-// register tools: a missed directory skips the contract without any failure.
+// cannot follow. Unknown packages must still select every app. Only the docs
+// site and standalone mod CLIs sit outside the catalog dependency graph.
 const CATALOG_CONTRACT_CORE_SPECS = [
   "src/action-conformance-inventory.spec.ts",
   "src/mcp/advertised-tool-annotations.spec.ts",
@@ -422,14 +421,18 @@ const HIDDEN_INLINE_APP_SLUGS = new Set([
   "slides",
 ]);
 
-export function catalogContractAppsForChangedPaths(
+const NON_CODE_ASSET_RE =
+  /\.(?:css|scss|sass|less|png|jpe?g|gif|webp|avif|ico|svg|woff2?|ttf|otf|eot|mp3|mp4|wav|webm|mov)$/iu;
+
+export function catalogContractPlan(
   paths: readonly string[],
   repositoryRoot = ROOT,
-): string {
+): { apps: string; specs: readonly string[] } {
   const templateSlugs = new Set<string>();
   for (const rawPath of paths) {
     const normalized = normalizeChangedPath(rawPath);
     if (
+      /^packages\/(?:docs|mods|an-mod)\//u.test(normalized) ||
       isStandaloneE2eRunner(normalized, repositoryRoot) ||
       isDocsPath(normalized) ||
       TEST_FILE_RE.test(normalized) ||
@@ -438,11 +441,23 @@ export function catalogContractAppsForChangedPaths(
     ) {
       continue;
     }
-    if (normalized.startsWith("packages/")) return "";
     const match = /^templates\/([^/]+)\//u.exec(normalized);
-    if (match?.[1]) templateSlugs.add(match[1]);
+    if (match?.[1]) {
+      templateSlugs.add(match[1]);
+    } else if (/^(?:templates|packages)\//u.test(normalized)) {
+      return { apps: "", specs: CATALOG_CONTRACT_CORE_SPECS };
+    }
   }
-  return [...templateSlugs].sort().join(",");
+  if (!templateSlugs.size) return { apps: "", specs: [] };
+  const slugs = [...templateSlugs].sort();
+  return {
+    apps: slugs.join(","),
+    specs: slugs.some((slug) => HIDDEN_INLINE_APP_SLUGS.has(slug))
+      ? CATALOG_CONTRACT_CORE_SPECS
+      : CATALOG_CONTRACT_CORE_SPECS.filter(
+          (spec) => spec !== "src/mcp/hidden-inline-apps.spec.ts",
+        ),
+  };
 }
 
 // The tool-search benchmark ranks requests against templates' action
@@ -466,35 +481,6 @@ export function toolSearchBenchmarkCoreSpecs(
   })
     ? [TOOL_SEARCH_BENCHMARK_CORE_SPEC]
     : [];
-}
-const NON_CODE_ASSET_RE =
-  /\.(?:css|scss|sass|less|png|jpe?g|gif|webp|avif|ico|svg|woff2?|ttf|otf|eot|mp3|mp4|wav|webm|mov)$/iu;
-
-export function catalogContractCoreSpecs(
-  paths: readonly string[],
-  repositoryRoot = ROOT,
-): readonly string[] {
-  const triggered = paths.some((path) => {
-    const normalized = normalizeChangedPath(path);
-    return (
-      /^(?:templates|packages)\//u.test(normalized) &&
-      !isStandaloneE2eRunner(normalized, repositoryRoot) &&
-      !isDocsPath(normalized) &&
-      !TEST_FILE_RE.test(normalized) &&
-      !/\.d\.[cm]?ts$/u.test(normalized) &&
-      !NON_CODE_ASSET_RE.test(normalized)
-    );
-  });
-  if (!triggered) return [];
-  const scopedApps = catalogContractAppsForChangedPaths(paths, repositoryRoot);
-  if (!scopedApps) return CATALOG_CONTRACT_CORE_SPECS;
-  const slugs = scopedApps.split(",");
-  if (slugs.some((slug) => HIDDEN_INLINE_APP_SLUGS.has(slug))) {
-    return CATALOG_CONTRACT_CORE_SPECS;
-  }
-  return CATALOG_CONTRACT_CORE_SPECS.filter(
-    (spec) => spec !== "src/mcp/hidden-inline-apps.spec.ts",
-  );
 }
 
 function listCoreSrcTests(coreDir: string): string[] {
@@ -1088,13 +1074,12 @@ async function main(): Promise<void> {
     const changedPaths = readChangedPaths(baseSha);
     const fullCore = requiresFullCoreFastTests(changedPaths);
     coreMode = fullCore ? "full" : "changed";
-    catalogContractApps = fullCore
-      ? ""
-      : catalogContractAppsForChangedPaths(changedPaths);
+    const catalog = fullCore ? undefined : catalogContractPlan(changedPaths);
+    catalogContractApps = catalog?.apps ?? "";
     coreTestFiles = [
       ...new Set([
         ...readCoreFastTestFiles(fullCore ? undefined : baseSha),
-        ...(fullCore ? [] : catalogContractCoreSpecs(changedPaths)),
+        ...(catalog?.specs ?? []),
         ...(fullCore ? [] : toolSearchBenchmarkCoreSpecs(changedPaths)),
         ...(fullCore ? [] : cliEntryCoreSpecs(changedPaths)),
       ]),
