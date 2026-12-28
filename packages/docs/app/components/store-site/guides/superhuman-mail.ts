@@ -1,7 +1,7 @@
 import type { Trial } from "../store-fieldwork";
 
 const superhumanSummary =
-  "Superhuman was quicker for reading new mail. Both the inbox and an individual message opened in under a second. Agent-Native Mail was quicker for finding old mail, finishing seven searches in less than a third of the time.";
+  "Superhuman was quicker for reading new mail. Both the inbox and an individual message opened in under a second. With both apps already open, Agent-Native Mail found old mail faster, finishing seven subject searches in less than a third of the time.";
 
 export const superhumanPerformance = {
   summary: superhumanSummary,
@@ -10,7 +10,7 @@ export const superhumanPerformance = {
   method:
     "We opened the same mailbox in Chrome 159 on one M4 Mac, using Superhuman’s official extension and the hosted version of Agent-Native Mail. We alternated which app went first. From a link in a new signed-in tab, we waited until we could read ten inbox rows or the subject and first line of a message. For seven different subject searches, we added up the waits from pressing Return to seeing the matching row, leaving out typing and pauses.",
   limits:
-    "The times include network and server delays. Chrome may have reused cached data. Mail’s inbox times varied by 22%, so we added two rounds for both apps. Mail scored 50.53, just above the 50 needed for a C. Leaving out one round at a time gave Mail 50.6 to 50.9 and Superhuman 85.3 to 86.0. Neither letter changed.",
+    "The times include network and server delays. Chrome may have reused cached data. Mail’s inbox times varied by 22%, so we added two rounds for both apps. Mail scored 50.53, just above the 50 needed for a C. Leaving out one round at a time gave Mail 50.6 to 50.9 and Superhuman 85.3 to 86.0. Neither letter changed. Our Gmail page uses a separate test, so don’t compare times or grades between the two pages. There, each search started from a link in a new tab, so the time includes loading the app. Here, both apps were already open. Both tests timed the inbox from a link in a new tab, but in separate sessions. Mail took 2.53 seconds here and 1.52 seconds there, and we don’t know why.",
   evidence: "How we timed both apps and every round",
 };
 
@@ -26,7 +26,7 @@ export const superhumanTrial = {
     Superhuman:
       "Superhuman opened the inbox and a message faster than Agent-Native Mail.",
     "Agent-Native Mail":
-      "Mail’s advantage was search. Its C was close to a D, but leaving out any one round kept it at C.",
+      "This grade compares Mail with Superhuman only. Mail’s advantage was search. Its C was close to a D, but leaving out any one round kept it at C.",
   },
   images: [],
   runs: [

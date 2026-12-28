@@ -8,7 +8,7 @@ export const mailPerformance = {
   method:
     "On December 27, 2026, we used the same signed-in test mailbox in both hosted apps on an M4 Mac in Chrome 159. We clicked a link in a fresh tab and waited for ten readable inbox rows, an unobscured subject search result or the latest message in a 44-message conversation. Each result had to stay visible for two frames. We counted selecting a matching suggestion in Mail and expanding trimmed content in Gmail when needed. We alternated which app went first. At least one app varied by more than 15% on each job, so we added two rounds and used the middle of all five.",
   limits:
-    "Times include the network and servers. The browser may have reused cached data. Gmail search ranged from 2.33 to 5.97 seconds and Mail’s inbox from 1.46 to 2.30 seconds. Twice, a shortcut in Mail failed to show the message within 24 seconds. For all five timed runs we used the link Mail created when we opened the conversation. Mail scored 90.84 (A). Leaving out one round at a time gave 86.99 to 90.77, with a B in four of the five cases.",
+    "Times include the network and servers. The browser may have reused cached data. Gmail search ranged from 2.33 to 5.97 seconds and Mail’s inbox from 1.46 to 2.30 seconds. Twice, a shortcut in Mail failed to show the message within 24 seconds. For all five timed runs we used the link Mail created when we opened the conversation. Mail scored 90.84 (A). Leaving out one round at a time gave 86.99 to 90.77, with a B in four of the five cases. Our Superhuman page uses a separate test, so don’t compare times or grades between the two pages. Here, each search started from a link in a new tab, so the time includes loading the app. There, both apps were already open.",
   evidence: "How we timed it, and every run",
 };
 
@@ -23,7 +23,7 @@ export const mailTrial = {
   gradeNotes: {
     Gmail: "Gmail opened the inbox first. Its search times varied by 80.3%.",
     "Agent-Native Mail":
-      "Mail’s inbox opened much faster after the fix, but the wait still varied by 55.5%. Leaving out one round at a time put Mail on either side of the cutoff between A and B.",
+      "This grade compares Mail with Gmail only. Mail’s inbox opened much faster after the fix, but the wait still varied by 55.5%. Leaving out one round at a time put Mail on either side of the cutoff between A and B.",
   },
   images: [],
   runs: [
