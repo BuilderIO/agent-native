@@ -653,8 +653,8 @@
       "t": "Qual aplicativo manteve melhor o layout ao abrir arquivos MusicXML?"
     },
     "cmp:sibelius:qa[8][1]": {
-      "h": "9ba6292b820a",
-      "t": "**O MuseScore Studio ficou em primeiro lugar em 8 de 13 partituras** e o Sibelius First em cinco. Um avaliador de IA analisou as páginas sem saber o nome dos aplicativos. Ele classificou seis layouts do MuseScore como bons, cinco razoáveis e dois fracos. No Sibelius foram quatro bons, sete razoáveis e dois fracos. O LilyPond gerou dez PDFs: dois bons, três razoáveis e cinco fracos. Nenhum ficou em primeiro.\n\nTrês arquivos começaram no MuseScore. Mesmo sem eles, o MuseScore ficou em primeiro em sete das dez partituras restantes e o Sibelius em três. Verifique o andamento além do layout. O MuseScore omitiu a palavra “Moderato” em uma partitura."
+      "h": "c47648a9ca90",
+      "t": "**O MuseScore Studio produziu o layout preferido com mais frequência.** Um avaliador de IA viu as páginas sem os nomes dos aplicativos. Em 13 partituras, ele escolheu o MuseScore oito vezes e o Sibelius First cinco vezes. Ele classificou seis layouts do MuseScore como bons, cinco razoáveis e dois fracos. No Sibelius foram quatro bons, sete razoáveis e dois fracos. O LilyPond gerou dez PDFs: dois bons, três razoáveis e cinco fracos. Nenhum ficou em primeiro.\n\nTrês arquivos começaram no MuseScore. Mesmo sem eles, o MuseScore ficou em primeiro em sete das dez partituras restantes e o Sibelius em três. Verifique o andamento além do layout. O MuseScore omitiu a palavra “Moderato” em uma partitura."
     },
     "cmp:sibelius:qa[8][2]": {
       "h": "e2a2299377f0",

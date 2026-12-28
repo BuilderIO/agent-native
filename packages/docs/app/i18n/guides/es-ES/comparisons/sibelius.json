@@ -653,8 +653,8 @@
       "t": "¿Qué aplicación mantuvo el diseño al abrir MusicXML?"
     },
     "cmp:sibelius:qa[8][1]": {
-      "h": "9ba6292b820a",
-      "t": "**MuseScore Studio quedó en primer lugar en 8 de 13 partituras** y Sibelius First en cinco. Un evaluador de IA vio las páginas sin los nombres de las aplicaciones. Calificó seis diseños de MuseScore como buenos, cinco aceptables y dos deficientes. Para Sibelius las cifras fueron cuatro buenos, siete aceptables y dos deficientes. LilyPond produjo diez PDF: dos buenos, tres aceptables y cinco deficientes. Ninguno quedó primero.\n\nTres archivos empezaron en MuseScore. Incluso sin ellos, MuseScore quedó primero en siete de las diez partituras restantes y Sibelius en tres. Comprueba el tempo además del diseño. MuseScore omitió la palabra «Moderato» en una partitura."
+      "h": "c47648a9ca90",
+      "t": "**MuseScore Studio produjo el diseño preferido con más frecuencia.** Un evaluador de IA vio las páginas sin los nombres de las aplicaciones. En 13 partituras eligió MuseScore ocho veces y Sibelius First cinco veces. Calificó seis diseños de MuseScore como buenos, cinco aceptables y dos deficientes. Para Sibelius las cifras fueron cuatro buenos, siete aceptables y dos deficientes. LilyPond produjo diez PDF: dos buenos, tres aceptables y cinco deficientes. Ninguno quedó primero.\n\nTres archivos empezaron en MuseScore. Incluso sin ellos, MuseScore quedó primero en siete de las diez partituras restantes y Sibelius en tres. Comprueba el tempo además del diseño. MuseScore omitió la palabra «Moderato» en una partitura."
     },
     "cmp:sibelius:qa[8][2]": {
       "h": "e2a2299377f0",
