@@ -1,9 +1,9 @@
-import { calendarSummary } from "../calendar-performance";
 import { calendarWeekPlanning } from "../clips";
 import type { AppGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const calendar: AppGuide = {
-  performance: calendarSummary,
+  performance:
+    "**Agent-Native Calendar found five known events in about a third of the time Google Calendar took.**",
   id: "calendar",
   name: "Agent-Native Calendar",
   path: "/apps/reviews/calendar/",
