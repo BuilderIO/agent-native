@@ -1327,6 +1327,16 @@ it("grades Pixelmator Pro and Compositor on one large picture and names the vers
   // oracle-change: PhotoCraft uses the Compositor result, not a Pixelmator timing.
   expect(speed("PhotoCraft")).toBeCloseTo(74.66, 2);
   assert(fieldwork?.trial);
+  // oracle-change: The M5 comparison has its own grades and leaves the table above unchanged.
+  const layered = fieldwork.additionalTrials?.at(0);
+  assert(layered?.apart && layered.graded);
+  const ratios = speedRatios(
+    ["Pixelmator Pro", "Compositor", "PhotoCraft"],
+    layered,
+  );
+  expect(ratios.map((r) => r && Number((100 / r).toFixed(2)))).toEqual([
+    51.96, 92.36, 79.9,
+  ]);
   expect(fieldwork.trial.timedVersions).toEqual([
     { app: "Compositor", timed: "1.9.5", checked: "2.1.1" },
   ]);
