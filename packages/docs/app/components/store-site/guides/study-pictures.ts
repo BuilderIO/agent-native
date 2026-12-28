@@ -186,8 +186,8 @@ export function reviewMedia(review: AppGuide) {
       ? review.window
       : undefined;
   const openingFromWindow = openingWindow({
-    ...review,
-    window: reviewWindow,
+    id: review.id,
+    ...(reviewWindow && { window: reviewWindow }),
     opensWithClip: !!clip,
   });
   const first =

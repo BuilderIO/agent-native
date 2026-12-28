@@ -232,7 +232,7 @@ it("shows the Hindi Concat clip once in its story and localizes a gallery-only o
 
   const galleryOnly: AppGuide = {
     ...loaded.review,
-    stories: loaded.review.stories?.filter((s) => s !== story),
+    stories: (loaded.review.stories ?? []).filter((s) => s !== story),
     slides: [
       ...loaded.review.slides,
       {
@@ -306,27 +306,26 @@ it("matches full asset paths (never basename alone) and localizes every matching
         }
       }
       const clip = pictures.clip;
-      if (clip) {
-        expect(inlinePaths.has(assetPath(clip.poster))).toBe(false);
-        expect(inlinePaths.has(assetPath(clip.src))).toBe(false);
-        const matchingSlide = localized.slides.find(
-          (s) =>
-            assetPath(s.src) === assetPath(clip.poster) ||
-            assetPath(s.clip?.poster) === assetPath(clip.poster) ||
-            assetPath(s.clip?.src) === assetPath(clip.src),
-        );
-        if (matchingSlide) {
-          expect(clip.alt).toBe(matchingSlide.clip?.alt ?? matchingSlide.alt);
-        } else if (
-          localized.window &&
-          assetPath(localized.window.src) === assetPath(clip.poster)
-        ) {
-          expect(clip.alt).toBe(localized.window.alt);
-        }
-      }
-      if (pictures.windows[0]) {
-        expect(inlinePaths.has(assetPath(pictures.windows[0].src))).toBe(false);
-      }
+      const opening = [pictures.windows[0]?.src, clip?.poster, clip?.src];
+      expect(
+        opening.filter((src) => src && inlinePaths.has(assetPath(src))),
+        localized.id,
+      ).toEqual([]);
+      if (!clip) continue;
+      const matchingSlide = localized.slides.find(
+        (s) =>
+          assetPath(s.src) === assetPath(clip.poster) ||
+          assetPath(s.clip?.poster) === assetPath(clip.poster) ||
+          assetPath(s.clip?.src) === assetPath(clip.src),
+      );
+      const matchingWindow =
+        assetPath(localized.window?.src) === assetPath(clip.poster)
+          ? localized.window
+          : undefined;
+      const expectedAlt =
+        matchingSlide?.clip?.alt ?? matchingSlide?.alt ?? matchingWindow?.alt;
+      if (expectedAlt === undefined) continue;
+      expect(clip.alt, localized.id).toBe(expectedAlt);
     }
   }
 });
