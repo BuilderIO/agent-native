@@ -191,7 +191,7 @@ export const solidcraft: AppGuide = {
         },
         {
           text: [
-            "Both the standard and finest STL files from SolidCraft’s Mac command-line tool measured 60 × 40 × 8 mm in PrusaSlicer. Both holes stayed open through all 40 layers in each file. For a separate 3MF export from the web app, PrusaSlicer showed the same 50 × 30 × 4 mm plate we drew. Its 8 mm hole stayed open through all 20 layers. We didn’t print either part.",
+            "Both the standard and finest STL files from SolidCraft’s Mac command-line tool measured 60 × 40 × 8 mm in PrusaSlicer. Both holes stayed open through all 40 layers in each file. For a separate 3MF export from the web app, PrusaSlicer showed the same 50 × 30 × 4 mm plate we made. Its 8 mm hole stayed open through all 20 layers. We didn’t print either part.",
           ],
         },
         {
@@ -234,7 +234,7 @@ export const solidcraft: AppGuide = {
       "Without plugins, SolidCraft 0.73.0 on Linux opened our STEP control file but none of the 10 verified .sldprt parts. We checked opening only.",
     ],
     [
-      "We saved the section view in SolidCraft 0.62.0. The mesh export picture shows the choices in 0.69.1. Both pictures come from the web app. We exported the plate separately with SolidCraft 0.75.0’s Mac command-line tool. Both STL meshes were closed. We opened each file in PrusaSlicer 2.7.2 and sliced it at 0.2 mm per layer. We checked the toolpaths for all 40 layers and the previews for layers 1, 20 and 40. In SolidCraft 0.75.0 in Chromium on Linux, we exported a different plate as 3MF using Save As Mesh at Standard quality. PrusaSlicer 2.7.2 sliced it at 0.2 mm per layer. We checked the toolpaths for all 20 layers. We didn’t test the desktop export window or the direct connection to a slicer.",
+      "We saved the section view in SolidCraft 0.62.0. The mesh export picture shows the choices in 0.69.1. Both pictures come from the web app. We exported the plate separately with SolidCraft 0.75.0’s Mac command-line tool. Both STL meshes were closed, with less than 0.01% error in volume. We opened each file in PrusaSlicer 2.7.2 and sliced it at 0.2 mm per layer. We checked the toolpaths for all 40 layers and the previews for layers 1, 20 and 40. In SolidCraft 0.75.0 in Chromium on Linux, we exported a different plate as 3MF using Save As Mesh at Standard quality. PrusaSlicer 2.7.2 sliced it at 0.2 mm per layer. We checked the toolpaths for all 20 layers. We didn’t test the desktop export window or the direct connection to a slicer.",
     ],
     [
       "SLDPRT is SOLIDWORKS’s own format, so its Compatibility says Native. Overall leaves it out.",
