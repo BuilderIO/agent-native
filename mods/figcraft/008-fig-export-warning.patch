@@ -1,122 +1,16 @@
-diff --git a/apps/figcraft-web/src/host.rs b/apps/figcraft-web/src/host.rs
-index a36e42cd5..babcf324a 100644
---- a/apps/figcraft-web/src/host.rs
-+++ b/apps/figcraft-web/src/host.rs
-@@ -265,6 +265,12 @@ impl Bridge {
-         sent
-     }
- 
-+    /// Hand the host a backup copy without adopting its name or overwriting the open document.
-+    pub fn post_copy(&self, path: &str, bytes: &[u8]) -> bool {
-+        let name = file_name(path);
-+        self.host.post_save(&name, bytes, None, true).is_ok()
-+    }
-+
-     /// Hand the host the document's own file (Save, Save As) as `file`. To a host that confirms
-     /// saves it goes with an `id` and stays unsaved until the host answers ([`Delivery::Pending`]);
-     /// otherwise as [`post_save`](Self::post_save).
 diff --git a/apps/figcraft-web/src/web.rs b/apps/figcraft-web/src/web.rs
-index 6bd00c63e..b0bbb4fcd 100644
+index 6bd00c63e..e2593c038 100644
 --- a/apps/figcraft-web/src/web.rs
 +++ b/apps/figcraft-web/src/web.rs
-@@ -47,6 +47,7 @@ extern "C" {
- 
- thread_local! {
-     static PENDING_SAVE: std::cell::RefCell<Option<(String, FileSnapshot)>> = const { std::cell::RefCell::new(None) };
-+    static PENDING_COPY: std::cell::RefCell<Option<String>> = const { std::cell::RefCell::new(None) };
- }
- 
- fn finish_save(fig: &mut FigApp, ctx: &egui::Context) {
-@@ -64,12 +65,26 @@ fn finish_save(fig: &mut FigApp, ctx: &egui::Context) {
-             _ => fig.document_not_stored(&name, "the file write could not be confirmed. Try saving again."),
-         }
-     });
-+    PENDING_COPY.with_borrow_mut(|pending| {
-+        if pending.is_none() { return; }
-+        let result = save_result();
-+        if result.is_empty() {
-+            ctx.request_repaint_after(std::time::Duration::from_millis(150));
-+            return;
-+        }
-+        let Some(name) = pending.take() else { return };
-+        match result.as_str() {
-+            "completed" => fig.toast(format!("Saved copy {name}")),
-+            "cancelled" => fig.toast("Save cancelled"),
-+            _ => fig.document_not_stored(&name, "the file write could not be confirmed. Try saving again."),
-+        }
-+    });
- }
+@@ -68,7 +68,7 @@ fn finish_save(fig: &mut FigApp, ctx: &egui::Context) {
  
  // Ask and Save both own the document until the close flow settles.
  fn editing_blocked(fig: &FigApp) -> bool {
 -    fig.ui.close_tab.is_some() || fig.ui.confirm_close || fig.ui.save_on_close
--        || PENDING_SAVE.with_borrow(Option::is_some)
 +    fig.ui.close_tab.is_some() || fig.ui.confirm_close || fig.ui.save_on_close || fig.ui.fig_export_confirm.is_some()
-+        || PENDING_SAVE.with_borrow(Option::is_some) || PENDING_COPY.with_borrow(Option::is_some)
+         || PENDING_SAVE.with_borrow(Option::is_some)
          || fig.ui.view_only.is_some() || fig.ui.present.is_some()
          || fig.ui.present_active.is_some() || !fig.framework_dialogs.stack().is_empty()
-         || fig.session.ds().is_ok_and(|d| d.interaction.is_some() || d.text_edit.is_some() || d.preview.is_some())
-@@ -643,6 +658,20 @@ impl Services for WebServices {
-         self.ctx.request_repaint();
-         Delivery::Pending
-     }
-+    fn deliver_copy(&mut self, name: &str, bytes: &[u8]) -> Delivery {
-+        if crate::api::capture(name, bytes) {
-+            return Delivery::Saved;
-+        }
-+        if let Some(bridge) = &self.host {
-+            return if bridge.post_copy(name, bytes) { Delivery::Saved } else { Delivery::Refused };
-+        }
-+        if !save_document(name, bytes).unwrap_or(false) {
-+            return Delivery::Refused;
-+        }
-+        PENDING_COPY.set(Some(name.to_owned()));
-+        self.ctx.request_repaint();
-+        Delivery::Pending
-+    }
-     fn host_file(&self) -> Option<String> {
-         self.host.as_ref()?.host_file()
-     }
-diff --git a/crates/engine/src/cmd/file/save.rs b/crates/engine/src/cmd/file/save.rs
-index ed16c078e..ad2b0a8d7 100644
---- a/crates/engine/src/cmd/file/save.rs
-+++ b/crates/engine/src/cmd/file/save.rs
-@@ -327,6 +327,23 @@ impl PreparedNativeSave {
-         Ok(Some(prepared))
-     }
- 
-+    /// Prepare an atomic `.figcraft` backup copy of the active file tab at `path` without
-+    /// modifying or rebinding the open document, refusing to overwrite the open file itself
-+    /// (including through case-insensitivity or symlinks) or any other open tab.
-+    pub fn prepare_copy(s: &mut Session, path: String) -> Result<Self> {
-+        crate::branches::sync(s);
-+        let i = crate::branches::file_tab(s);
-+        let ds = s.docs.get(i).ok_or(EngineError::NoDocument)?;
-+        if ds.path.as_deref().is_some_and(|p| crate::file_access::same_file(p, &path)) {
-+            return Err(EngineError::Other("Choose a different file name to save a copy.".into()));
-+        }
-+        check_destination(s, i, &path, false)?;
-+        let prepared = Self::of(s.docs.get_mut(i).ok_or(EngineError::NoDocument)?, path, false)?;
-+        s.save_gates.retain(|(_, gate)| gate.strong_count() > 0);
-+        s.save_gates.push((prepared.snapshot.uid, Arc::downgrade(&prepared.gate)));
-+        Ok(prepared)
-+    }
-+
-     /// The snapshot of `ds` saved to `path` (whose checks passed), with the images it needs from
-     /// the file it replaces pinned.
-     fn of(ds: &mut DocState, path: String, overwrite: bool) -> Result<Self> {
-@@ -368,6 +385,11 @@ impl PreparedNativeSave {
- 
- #[cfg(not(target_arch = "wasm32"))]
- impl CompletedNativeSave {
-+    /// Destination path that was written.
-+    pub fn path(&self) -> &str {
-+        &self.prepared.path
-+    }
-+
-     /// The tab is saved as of the snapshot; edits made while the file was written stay unsaved.
-     /// Nothing changes when the tab was closed, saved, reverted or given another path since.
-     pub fn commit(self, s: &mut Session) -> Value {
 diff --git a/crates/format/src/fig.rs b/crates/format/src/fig.rs
 index b8ce5b681..d672677f7 100644
 --- a/crates/format/src/fig.rs
@@ -545,65 +439,6 @@ index 7f8d1269b..0874c9aae 100644
              if let Some(r) = app.run("file.saveAs", json!({"path": p.to_string_lossy()})) {
                  dialogs::file_saved(app, &r);
              }
-diff --git a/crates/ui-egui/src/control_async.rs b/crates/ui-egui/src/control_async.rs
-index 8dd8dfa63..45c58fd3d 100644
---- a/crates/ui-egui/src/control_async.rs
-+++ b/crates/ui-egui/src/control_async.rs
-@@ -22,6 +22,7 @@ use crate::control::{ControlReply, ControlRequest, in_document};
- enum DoneSave {
-     Control { id: Value, reply: Sender<ControlReply>, result: Result<CompletedNativeSave, String> },
-     Ui(Result<CompletedNativeSave, String>),
-+    Copy(Result<String, String>),
- }
- 
- /// Completion channel for background saves that need a fast UI-thread commit once their disk write
-@@ -82,6 +83,8 @@ fn finish(app: &mut FigApp, done: DoneSave) {
-             app.toast_saved(&r);
-         }
-         DoneSave::Ui(Err(err)) => app.show_error(err),
-+        DoneSave::Copy(Ok(name)) => app.toast(crate::i18n::trf("Saved copy {name}", &[("name", &name)])),
-+        DoneSave::Copy(Err(err)) => app.show_error(err),
-     }
-     while !app.async_control.has_in_flight() && !app.async_control.save_again.is_empty() {
-         let (uid, roots) = app.async_control.save_again.remove(0);
-@@ -109,6 +112,37 @@ fn write(prepared: PreparedNativeSave, roots: Option<&Arc<Roots>>) -> Result<Com
-     figcraft_engine::file_access::confined(roots, || figcraft_engine::guard::run("file.save", || prepared.write())).map_err(|e| e.to_string())
- }
- 
-+/// Write an atomic `.figcraft` backup copy on another thread using FigCraft's native save
-+/// checks (`same_file`, other open tabs, lazy image pinning, `file_access::Roots`), without
-+/// committing or mutating the open document.
-+pub(crate) fn spawn_ui_copy(app: &mut FigApp, path: String) {
-+    let roots = figcraft_engine::file_access::current().or_else(|| app.automation_roots.clone());
-+    let prepared = match figcraft_engine::file_access::confined(roots.as_ref(), || PreparedNativeSave::prepare_copy(&mut app.session, path)) {
-+        Ok(p) => p,
-+        Err(err) => {
-+            app.show_error(err.to_string());
-+            return;
-+        }
-+    };
-+    let tx = app.async_control.tx.clone();
-+    let repaint = app.ui_context.clone();
-+    let spawned = std::thread::Builder::new().name("figcraft-ui-copy".into()).stack_size(figcraft_render::RENDER_STACK).spawn(move || {
-+        let res = write(prepared, roots.as_ref()).map(|done| {
-+            std::path::Path::new(done.path()).file_name().map(|f| f.to_string_lossy().into_owned()).unwrap_or_else(|| done.path().to_owned())
-+        });
-+        let _ = tx.send(DoneSave::Copy(res));
-+        if let Some(ctx) = repaint {
-+            ctx.request_repaint();
-+        }
-+    });
-+    match spawned {
-+        Ok(_) => {
-+            app.async_control.in_flight += 1;
-+        }
-+        Err(err) => app.show_error(format!("couldn't start save worker: {err}")),
-+    }
-+}
-+
- /// Spawn a background native save for the UI Save action (`Cmd/Ctrl+S`). Returns `true` if handled
- /// (either spawned or failed with an error toast), or `false` to fall back to synchronous save /
- /// Save As dialog.
 diff --git a/crates/ui-egui/src/dialogs.rs b/crates/ui-egui/src/dialogs.rs
 index 9d1d8fe39..8f0c9a8cd 100644
 --- a/crates/ui-egui/src/dialogs.rs
@@ -644,11 +479,10 @@ index 9d1d8fe39..8f0c9a8cd 100644
  
  /// Preferences › AI agents…: the shared Agents page over the saved agent settings, shown with the
 diff --git a/crates/ui-egui/src/dialogs/export.rs b/crates/ui-egui/src/dialogs/export.rs
-index 63f41303a..eef11e7ac 100644
+index 63f41303a..d1a237732 100644
 --- a/crates/ui-egui/src/dialogs/export.rs
 +++ b/crates/ui-egui/src/dialogs/export.rs
-@@ -1,6 +1,12 @@
-+use std::ffi::OsStr;
+@@ -1,6 +1,11 @@
 +use std::path::PathBuf;
 +use std::sync::{Arc, Weak};
 +
@@ -661,7 +495,7 @@ index 63f41303a..eef11e7ac 100644
  };
  
  /// A `.fig` Save as result is an export; only native saves report that the document was saved
-@@ -38,9 +44,129 @@ pub(crate) fn fig_exported(app: &mut FigApp, result: &Value) {
+@@ -38,9 +43,73 @@ pub(crate) fn fig_exported(app: &mut FigApp, result: &Value) {
      });
  }
  
@@ -717,62 +551,6 @@ index 63f41303a..eef11e7ac 100644
 +    save_fig_now(app, &name, path, Some(snapshot));
 +}
 +
-+/// Write a `.figcraft` backup copy of the open document without renaming it, rebinding its path,
-+/// overwriting an open tab, or marking it saved.
-+fn save_figcraft_copy(app: &mut FigApp, name: &str, expected: DocSnapshotKey) {
-+    if !expected.matches(app) {
-+        app.toast(tr("The document changed; export cancelled."));
-+        return;
-+    }
-+    let filename = format!("{name}.figcraft");
-+    if app.services.downloads() {
-+        let file_idx = figcraft_engine::branches::file_tab(&app.session);
-+        let Some(ds) = app.session.docs.get(file_idx) else {
-+            app.toast(tr("The document changed; export cancelled."));
-+            return;
-+        };
-+        match figcraft_engine::cmd::file::file_bytes(ds) {
-+            Ok(bytes) => match app.services.deliver_copy(&filename, &bytes) {
-+                crate::Delivery::Saved => app.toast(trf("Saved copy {name}", &[("name", &filename)])),
-+                crate::Delivery::Pending => app.toast(trf("Saving copy {name}…", &[("name", &filename)])),
-+                crate::Delivery::Refused => app.show_error(trf("Couldn't download {name}", &[("name", &filename)])),
-+            },
-+            Err(e) => app.show_error(e.to_string()),
-+        }
-+        return;
-+    }
-+    app.pick_save(tr("Save .figcraft copy"), &filename, &["figcraft"], move |app, mut p| {
-+        if !expected.matches(app) {
-+            app.toast(tr("The document changed; export cancelled."));
-+            return;
-+        }
-+        if p.extension().is_none_or(OsStr::is_empty) {
-+            if !p.set_extension("figcraft") {
-+                app.toast(tr("Use the .figcraft extension."));
-+                return;
-+            }
-+            match p.try_exists() {
-+                Ok(false) => {}
-+                Ok(true) => {
-+                    app.toast(tr("A .figcraft file with this name already exists. Choose its full name to confirm replacement."));
-+                    return;
-+                }
-+                Err(e) => {
-+                    app.toast(e.to_string());
-+                    return;
-+                }
-+            }
-+        } else if !p.extension().and_then(OsStr::to_str).is_some_and(|e| e.eq_ignore_ascii_case("figcraft")) {
-+            app.toast(tr("Use the .figcraft extension."));
-+            return;
-+        }
-+        #[cfg(not(target_arch = "wasm32"))]
-+        crate::control_async::spawn_ui_copy(app, p.to_string_lossy().into_owned());
-+        #[cfg(target_arch = "wasm32")]
-+        let _ = p;
-+    });
-+}
-+
  /// Save the whole file as `.fig`; the toast says how much was left out.
 -fn save_fig(app: &mut FigApp, name: &str) {
 +fn save_fig_now(app: &mut FigApp, name: &str, path: Option<PathBuf>, expected: Option<DocSnapshotKey>) {
@@ -792,7 +570,7 @@ index 63f41303a..eef11e7ac 100644
      if app.services.downloads() {
          if let Some(mut r) = app.run("file.export", json!({"format": "fig"}))
              && app.download(&filename, &r)
-@@ -50,13 +176,154 @@ fn save_fig(app: &mut FigApp, name: &str) {
+@@ -50,13 +119,159 @@ fn save_fig(app: &mut FigApp, name: &str) {
          }
          return;
      }
@@ -815,13 +593,13 @@ index 63f41303a..eef11e7ac 100644
 +    let has_images = loss.omitted_images > 0;
 +    let has_layers = loss.omitted_layers > 0;
 +    match (has_components, has_images, has_layers) {
-+        (true, true, true) => tr("This Figma file won't keep components, variants, some images or all layers."),
-+        (true, true, false) => tr("This Figma file won't keep components, variants or some images."),
-+        (true, false, true) => tr("This Figma file won't keep components, variants or all layers."),
-+        (true, false, false) => tr("This Figma file won't keep components or variants."),
-+        (false, true, true) => tr("This Figma file won't keep some images or all layers."),
-+        (false, true, false) => tr("This Figma file won't keep some images."),
-+        _ => tr("This Figma file won't keep all layers."),
++        (true, true, true) => tr("Some things can't be stored in a .fig file: components, variants, some images and some layers."),
++        (true, true, false) => tr("Some things can't be stored in a .fig file: components, variants and some images."),
++        (true, false, true) => tr("Some things can't be stored in a .fig file: components, variants and some layers."),
++        (true, false, false) => tr("Some things can't be stored in a .fig file: components and variants."),
++        (false, true, true) => tr("Some things can't be stored in a .fig file: some images and some layers."),
++        (false, true, false) => tr("Some things can't be stored in a .fig file: some images."),
++        _ => tr("Some things can't be stored in a .fig file: some layers."),
 +    }
 +}
 +
@@ -874,8 +652,9 @@ index 63f41303a..eef11e7ac 100644
 +    let t = Tokens::get(ctx);
 +    let loss = confirm.loss.clone();
 +
++    #[derive(Clone, Copy)]
 +    enum Action {
-+        SaveCopy,
++        SaveFirst,
 +        ExportAnyway,
 +        Cancel,
 +    }
@@ -892,23 +671,18 @@ index 63f41303a..eef11e7ac 100644
 +            crate::widgets::label(ui, &details, t.text_secondary);
 +        }
 +        ui.add_space(6.0);
-+        crate::widgets::label(
-+            ui,
-+            tr("Save a .figcraft copy to keep everything. The open document stays unchanged."),
-+            t.text_secondary,
-+        );
++        crate::widgets::label(ui, tr("Save the .figcraft file first to keep everything."), t.text_secondary);
 +        ui.add_space(14.0);
 +        let mut action = None;
 +        ui.horizontal_wrapped(|ui| {
-+            let save_copy = crate::widgets::button(ui, tr("Save .figcraft copy"), true, true);
++            let save_first = crate::widgets::button(ui, tr("Save first"), true, true);
 +            if first_frame && ui.is_visible() {
 +                confirm.previous_focus = Some(previous_focus);
-+                save_copy.request_focus();
-+                crate::a11y::named_button(&save_copy, tr("Save .figcraft copy"));
++                save_first.request_focus();
++                crate::a11y::named_button(&save_first, tr("Save first"));
 +            }
 +            let export_anyway = crate::widgets::button(ui, tr("Export anyway"), false, true);
-+            let cancel = crate::widgets::button(ui, tr("Cancel"), false, true);
-+            for button in [&save_copy, &export_anyway, &cancel] {
++            for button in [&save_first, &export_anyway] {
 +                if button.has_focus() {
 +                    ui.painter().rect_stroke(
 +                        button.rect.expand(2.0),
@@ -918,12 +692,10 @@ index 63f41303a..eef11e7ac 100644
 +                    );
 +                }
 +            }
-+            if save_copy.clicked() {
-+                action = Some(Action::SaveCopy);
++            if save_first.clicked() {
++                action = Some(Action::SaveFirst);
 +            } else if export_anyway.clicked() {
 +                action = Some(Action::ExportAnyway);
-+            } else if cancel.clicked() {
-+                action = Some(Action::Cancel);
 +            }
 +        });
 +        action
@@ -931,24 +703,35 @@ index 63f41303a..eef11e7ac 100644
 +
 +    let should_close = response.should_close();
 +    let action = response.inner.or_else(|| should_close.then_some(Action::Cancel));
-+    if let Some(action) = action
-+        && let Some(done) = app.ui.fig_export_confirm.take()
-+    {
-+        if let Some(focus) = done.previous_focus.flatten() {
-+            ctx.memory_mut(|m| m.request_focus(focus));
++    match action {
++        Some(Action::SaveFirst) => {
++            // Run FigCraft's normal Save command (same as Cmd/Ctrl+S) and leave the warning open;
++            // normal Save handles branch sync, version preview, Cancel, and status reporting itself.
++            app.save_in_background();
 +        }
-+        match action {
-+            Action::SaveCopy => save_figcraft_copy(app, &done.name, done.snapshot),
-+            Action::ExportAnyway => save_fig_now(app, &done.name, done.path, Some(done.snapshot)),
-+            Action::Cancel => {}
++        Some(Action::ExportAnyway) => {
++            if let Some(done) = app.ui.fig_export_confirm.take() {
++                if let Some(focus) = done.previous_focus.flatten() {
++                    ctx.memory_mut(|m| m.request_focus(focus));
++                }
++                save_fig_now(app, &done.name, done.path, Some(done.snapshot));
++            }
 +        }
++        Some(Action::Cancel) => {
++            if let Some(done) = app.ui.fig_export_confirm.take()
++                && let Some(focus) = done.previous_focus.flatten()
++            {
++                ctx.memory_mut(|m| m.request_focus(focus));
++            }
++        }
++        None => {}
 +    }
 +}
 +
  /// What the Export dialog was asked to do.
  enum ExportChoice {
      /// Every layer with export settings, with those settings.
-@@ -80,7 +347,7 @@ const APP_LAYOUTS: [(&str, &str, &str); 3] = [
+@@ -80,7 +295,7 @@ const APP_LAYOUTS: [(&str, &str, &str); 3] = [
  /// the selection (or the page) as one file.
  pub(super) fn export_dialog(app: &mut FigApp, ctx: &Context) {
      let t = Tokens::get(ctx);
@@ -957,7 +740,7 @@ index 63f41303a..eef11e7ac 100644
      let sel = app.session.selection();
      let Ok(ds) = app.session.ds() else {
          app.ui.export_preview = false;
-@@ -104,7 +371,26 @@ pub(super) fn export_dialog(app: &mut FigApp, ctx: &Context) {
+@@ -104,7 +319,26 @@ pub(super) fn export_dialog(app: &mut FigApp, ctx: &Context) {
          preset(1.0, ExportFormat::VectorDrawable),
      ];
      let mut choice = None;
@@ -985,7 +768,7 @@ index 63f41303a..eef11e7ac 100644
          ui.set_width(320.0);
          let caption = |ui: &mut egui::Ui, s: &str| {
              ui.label(RichText::new(s).font(regular(11.0)).color(t.text_secondary));
-@@ -117,9 +403,12 @@ pub(super) fn export_dialog(app: &mut FigApp, ctx: &Context) {
+@@ -117,9 +351,12 @@ pub(super) fn export_dialog(app: &mut FigApp, ctx: &Context) {
          };
          let row_tip = |ui: &mut egui::Ui, label: &str, tip: Option<&str>| {
              let (r, resp) = ui.allocate_exact_size(vec2(320.0, 30.0), Sense::click());
@@ -999,7 +782,7 @@ index 63f41303a..eef11e7ac 100644
              ui.painter().text(r.left_center() + vec2(10.0, 0.0), Align2::LEFT_CENTER, label, regular(12.0), t.text);
              match tip {
                  Some(tip) => resp.on_hover_text(tip).clicked(),
-@@ -172,18 +461,374 @@ pub(super) fn export_dialog(app: &mut FigApp, ctx: &Context) {
+@@ -172,18 +409,306 @@ pub(super) fn export_dialog(app: &mut FigApp, ctx: &Context) {
          if row(ui, tr(".fig (experimental)")) {
              choice = Some(ExportChoice::Fig);
          }
@@ -1026,7 +809,7 @@ index 63f41303a..eef11e7ac 100644
 +#[cfg(test)]
 +mod tests {
 +    use std::collections::BTreeMap;
-+    use std::sync::Arc;
++    use std::sync::{Arc, Mutex};
 +
 +    use egui::{Event, Key, Modifiers, vec2};
 +    use figcraft_doc::{ImageData, Node, NodeId, NodeKind, color::{ImageScaleMode, Paint}};
@@ -1037,6 +820,7 @@ index 63f41303a..eef11e7ac 100644
 +    use crate::import_report_tests::shown_texts;
 +    use crate::layers_drag_tests::Ui;
 +    use crate::variables_export_ui_tests::{Browser, Downloads};
++    use crate::{Delivery, DialogFuture, Services};
 +
 +    fn key_events(key: Key) -> Vec<Event> {
 +        vec![
@@ -1077,7 +861,12 @@ index 63f41303a..eef11e7ac 100644
 +        pic_node.fills.push(Paint::image(img_key, ImageScaleMode::Fill));
 +        doc.insert(pic_node, comp, None).unwrap();
 +        let inst = doc.alloc_id();
-+        doc.insert(Node::new(inst, NodeKind::Instance { component: comp, props: BTreeMap::new() }, "AvatarInstance", 40.0, 40.0), page, None).unwrap();
++        doc.insert(
++            Node::new(inst, NodeKind::Instance { component: comp, props: BTreeMap::new() }, "AvatarInstance", 40.0, 40.0),
++            page,
++            None,
++        )
++        .unwrap();
 +        s.docs[0].revision += 1;
 +        (s, rect_id)
 +    }
@@ -1103,8 +892,8 @@ index 63f41303a..eef11e7ac 100644
 +        let out = u.frame_output(vec![]);
 +        let texts = shown_texts(out.shapes);
 +        assert!(texts.iter().any(|t| t == "PNG @3x"), "PNG @3x preset missing: {texts:?}");
-+        assert!(texts.iter().any(|t| t == "AlphaBox.png"), "selected layer export job AlphaBox.png missing: {texts:?}");
-+        assert!(!texts.iter().any(|t| t == "BetaBox.png"), "unselected layer export job BetaBox.png must not appear: {texts:?}");
++        assert!(texts.iter().any(|t| t == "AlphaBox.png"), "selected layer AlphaBox.png missing: {texts:?}");
++        assert!(!texts.iter().any(|t| t == "BetaBox.png"), "unselected layer BetaBox.png must not appear: {texts:?}");
 +    }
 +
 +    #[test]
@@ -1126,13 +915,10 @@ index 63f41303a..eef11e7ac 100644
 +        for k in [Key::ArrowRight, Key::ArrowDown, Key::Enter, Key::Space, Key::F6, Key::Delete] {
 +            u.frame(key_events(k));
 +        }
-+        let after_pos = u.app.session.doc().unwrap().node(r).unwrap().transform.translation();
-+        assert_eq!(before_pos, after_pos, "keys while Export dialog is open must never nudge canvas layers");
-+        assert!(u.app.session.doc().unwrap().node(r).is_some(), "Delete must not delete canvas layer behind Export dialog");
-+        assert_eq!(u.app.session.selection(), vec![r], "canvas selection must stay intact");
++        assert_eq!(u.app.session.doc().unwrap().node(r).unwrap().transform.translation(), before_pos);
++        assert!(u.app.session.doc().unwrap().node(r).is_some());
++        assert_eq!(u.app.session.selection(), vec![r]);
 +
-+        // Focus the Bleed TextEdit inside the Export modal and press ArrowLeft/ArrowRight:
-+        // focus must stay on the Bleed field and never leave it or nudge canvas layers.
 +        let bleed_id = egui::Id::unique("export_dialog_print").with("bleed");
 +        u.ctx.memory_mut(|m| m.request_focus(bleed_id));
 +        u.frame(vec![]);
@@ -1140,72 +926,48 @@ index 63f41303a..eef11e7ac 100644
 +            u.frame(key_events(k));
 +        }
 +        assert_eq!(u.app.session.doc().unwrap().node(r).unwrap().transform.translation(), before_pos);
-+        // Tab cycles inside the Export modal and never escapes to the background layer.
++
 +        for _ in 0..12 {
 +            u.frame(key_events(Key::Tab));
 +            if let Some(focused) = u.ctx.memory(|m| m.focused()) {
-+                let on_bg = u.ctx.read_response(focused).is_some_and(|r| r.layer_id == egui::LayerId::background());
++                let on_bg = u.ctx.read_response(focused).is_some_and(|resp| resp.layer_id == egui::LayerId::background());
 +                assert!(!on_bg, "Tab focus must stay trapped inside Export modal");
 +            }
 +        }
-+        // Escape closes Export dialog without deselecting the canvas layer.
++
 +        u.frame(key_events(Key::Escape));
 +        assert!(!u.app.ui.export_preview, "Escape closes Export dialog");
 +        assert_eq!(u.app.session.selection(), vec![r], "Escape must not leak select.none to canvas");
 +    }
 +
 +    #[test]
-+    fn fig_export_warning_blocks_canvas_save_copy_leaves_doc_unchanged_and_cancels_on_change() {
++    fn fig_export_warning_blocks_canvas_exports_on_confirm_and_skips_plain_doc() {
 +        let (s, rect_id) = make_library_loss_session();
 +        let got = Downloads::default();
 +        let mut u = Ui::new(s);
 +        u.app.services = Box::new(Browser { got: got.clone(), deliver: true });
 +        u.frame(vec![]);
 +
-+        assert!(u.app.session.ds().unwrap().is_dirty(), "doc starts dirty");
-+        assert!(u.app.session.ds().unwrap().path.is_none());
 +        let before_pos = u.app.session.doc().unwrap().node(rect_id).unwrap().transform.translation();
-+
 +        request_fig_export(&mut u.app, "Kit".into(), None);
-+        assert!(u.app.ui.fig_export_confirm.is_some(), "lossy doc opens warning modal");
-+        assert!(got.lock().unwrap().is_empty(), "no write before user confirms");
++        assert!(u.app.ui.fig_export_confirm.is_some());
++        assert!(got.lock().unwrap().is_empty());
 +
 +        u.frame(vec![]);
 +        u.frame(vec![]);
-+
-+        // Canvas shortcuts (arrows, Delete, F6) must NOT affect canvas while modal is open.
 +        for k in [Key::ArrowRight, Key::ArrowDown, Key::Delete, Key::F6] {
 +            u.frame(key_events(k));
 +        }
 +        assert_eq!(u.app.session.doc().unwrap().node(rect_id).unwrap().transform.translation(), before_pos);
 +        assert!(u.app.session.doc().unwrap().node(rect_id).is_some());
 +
-+        // Escape closes modal without writing and without deselecting canvas.
++        // Escape cancels warning with zero writes and preserves selection.
 +        u.frame(key_events(Key::Escape));
 +        assert!(u.app.ui.fig_export_confirm.is_none());
 +        assert!(got.lock().unwrap().is_empty());
 +        assert_eq!(u.app.session.selection(), vec![rect_id]);
 +
-+        // Reopen and trigger "Save .figcraft copy" (default focused button -> Enter).
-+        request_fig_export(&mut u.app, "Kit".into(), None);
-+        u.frame(vec![]);
-+        u.frame(vec![]);
-+        u.frame(key_events(Key::Enter));
-+        assert!(u.app.ui.fig_export_confirm.is_none());
-+        {
-+            let downloads = got.lock().unwrap();
-+            assert_eq!(downloads.len(), 1, "downloaded .figcraft copy");
-+            assert_eq!(downloads[0].0, "Kit.figcraft");
-+            assert!(!downloads[0].1.is_empty());
-+        }
-+        // Open document must be completely unchanged!
-+        let ds = u.app.session.ds().unwrap();
-+        assert_eq!(ds.doc.name, "Kit", "open doc name unchanged");
-+        assert!(ds.path.is_none(), "open doc path unchanged");
-+        assert!(ds.is_dirty(), "open doc dirty state unchanged");
-+
-+        // Reopen, trigger "Export anyway" via Tab + Enter.
-+        got.lock().unwrap().clear();
++        // Tab from default "Save first" to "Export anyway" + Enter exports .fig.
 +        request_fig_export(&mut u.app, "Kit".into(), None);
 +        u.frame(vec![]);
 +        u.frame(vec![]);
@@ -1214,107 +976,16 @@ index 63f41303a..eef11e7ac 100644
 +        assert!(u.app.ui.fig_export_confirm.is_none());
 +        {
 +            let downloads = got.lock().unwrap();
-+            assert_eq!(downloads.len(), 1, "downloaded .fig after explicit confirmation");
++            assert_eq!(downloads.len(), 1);
 +            assert_eq!(downloads[0].0, "Kit.fig");
 +        }
 +
-+        // Reopen, edit the document while modal is open -> must cancel with toast and 0 writes.
++        // Plain doc exports directly without warning.
 +        got.lock().unwrap().clear();
-+        request_fig_export(&mut u.app, "Kit".into(), None);
-+        u.frame(vec![]);
-+        u.app.run("shape.rectangle", json!({"x": 10, "y": 10, "width": 20, "height": 20}));
-+        u.frame(vec![]);
-+        assert!(u.app.ui.fig_export_confirm.is_none(), "stale warning auto-cancels after edit");
-+        assert!(got.lock().unwrap().is_empty(), "no write after document changed");
-+        assert!(
-+            u.app.ui.toast.as_ref().is_some_and(|t| t.0.contains("cancelled")),
-+            "toast explains cancellation: {:?}",
-+            u.app.ui.toast
-+        );
-+
-+        // Reopen, switch tabs while modal is open -> must cancel with toast and 0 writes.
-+        request_fig_export(&mut u.app, "Kit".into(), None);
-+        u.frame(vec![]);
 +        u.app.run("file.new", json!({}));
-+        u.frame(vec![]);
-+        assert!(u.app.ui.fig_export_confirm.is_none(), "stale warning auto-cancels after tab switch");
-+        assert!(got.lock().unwrap().is_empty());
-+
-+        // Plain doc (newly created tab): exports directly with NO warning modal.
 +        request_fig_export(&mut u.app, "Plain".into(), None);
-+        assert!(u.app.ui.fig_export_confirm.is_none(), "plain doc shows no warning");
-+        let downloads = got.lock().unwrap();
-+        assert_eq!(downloads.len(), 1);
-+        assert_eq!(downloads[0].0, "Plain.fig");
-+    }
-+
-+    #[test]
-+    fn desktop_save_figcraft_copy_writes_copy_without_mutating_open_document() {
-+        use std::sync::Mutex;
-+        use crate::{DialogFuture, Services};
-+
-+        struct CopyPicker {
-+            path: Option<PathBuf>,
-+            exts: Arc<Mutex<Vec<Vec<String>>>>,
-+        }
-+        impl Services for CopyPicker {
-+            fn pick_save(&mut self, _title: &str, _name: &str, exts: &[&str]) -> DialogFuture {
-+                self.exts.lock().unwrap().push(exts.iter().map(|e| (*e).to_string()).collect());
-+                Box::pin(std::future::ready(self.path.take()))
-+            }
-+        }
-+
-+        let dir = std::env::temp_dir().join(format!("figcraft-stage1-copy-{}", std::process::id()));
-+        let _ = std::fs::remove_dir_all(&dir);
-+        std::fs::create_dir_all(&dir).unwrap();
-+        let copy_path = dir.join("Kit-backup.figcraft");
-+
-+        let (s, _) = make_library_loss_session();
-+        let exts = Arc::new(Mutex::new(Vec::new()));
-+        let mut u = Ui::new(s);
-+        u.app.services = Box::new(CopyPicker { path: Some(copy_path.clone()), exts: exts.clone() });
-+        u.frame(vec![]);
-+
-+        let before_name = u.app.session.doc().unwrap().name.clone();
-+        assert!(u.app.session.ds().unwrap().path.is_none());
-+        assert!(u.app.session.ds().unwrap().is_dirty());
-+
-+        request_fig_export(&mut u.app, "Kit".into(), Some(dir.join("Kit.fig")));
-+        u.frame(vec![]);
-+        u.frame(vec![]);
-+        // Enter triggers focused default button "Save .figcraft copy".
-+        u.frame(key_events(Key::Enter));
-+        u.app.poll_dialog(&u.ctx);
-+        crate::control_async::finish_saves(&mut u.app);
-+
-+        assert!(copy_path.is_file(), "backup .figcraft file written on disk");
-+        assert!(!dir.join("Kit.fig").exists(), ".fig file was not written");
-+        assert_eq!(*exts.lock().unwrap(), vec![vec!["figcraft".to_string()]], "picker only allows .figcraft");
-+        let ds = u.app.session.ds().unwrap();
-+        assert_eq!(ds.doc.name, before_name, "open doc name unchanged");
-+        assert!(ds.path.is_none(), "open doc path unchanged");
-+        assert!(ds.is_dirty(), "open doc remains dirty");
-+
-+        // Refuses overwriting the open document via symlink (same_file check in PreparedNativeSave::prepare_copy).
-+        let open_path = dir.join("OpenDoc.figcraft");
-+        std::fs::write(&open_path, b"original-bytes").unwrap();
-+        u.app.session.docs[0].path = Some(open_path.to_string_lossy().into_owned());
-+        #[cfg(unix)]
-+        {
-+            let link_path = dir.join("OpenDocLink.figcraft");
-+            std::os::unix::fs::symlink(&open_path, &link_path).unwrap();
-+            let exts2 = Arc::new(Mutex::new(Vec::new()));
-+            u.app.services = Box::new(CopyPicker { path: Some(link_path), exts: exts2 });
-+            request_fig_export(&mut u.app, "Kit".into(), Some(dir.join("Kit.fig")));
-+            u.frame(vec![]);
-+            u.frame(vec![]);
-+            u.frame(key_events(Key::Enter));
-+            u.app.poll_dialog(&u.ctx);
-+            crate::control_async::finish_saves(&mut u.app);
-+            assert_eq!(std::fs::read(&open_path).unwrap(), b"original-bytes", "symlink target open file must not be overwritten");
-+            assert!(u.app.ui.last_error.is_some(), "refusing open file symlink reports an error");
-+        }
-+        let _ = std::fs::remove_dir_all(&dir);
++        assert!(u.app.ui.fig_export_confirm.is_none());
++        assert_eq!(got.lock().unwrap()[0].0, "Plain.fig");
 +    }
 +
 +    #[test]
@@ -1326,55 +997,99 @@ index 63f41303a..eef11e7ac 100644
 +        u.frame(vec![]);
 +
 +        request_fig_export(&mut u.app, "Kit".into(), None);
-+        assert!(u.app.ui.fig_export_confirm.is_some());
 +        u.frame(vec![]);
 +
 +        let rev_before = u.app.session.ds().unwrap().revision;
 +        u.app.run("doc.list", json!({}));
-+        assert!(u.app.session.ds().unwrap().revision > rev_before, "doc.list advances ds.revision");
++        assert!(u.app.session.ds().unwrap().revision > rev_before);
 +        u.frame(vec![]);
-+        assert!(u.app.ui.fig_export_confirm.is_some(), "read-only command must not cancel the export warning");
++        assert!(u.app.ui.fig_export_confirm.is_some(), "doc.list must not cancel the export warning");
 +
 +        u.app.run("shape.rectangle", json!({"x": 10, "y": 10, "width": 20, "height": 20}));
 +        u.frame(vec![]);
 +        assert!(u.app.ui.fig_export_confirm.is_none(), "real edit cancels the export warning");
 +        assert!(got.lock().unwrap().is_empty());
++
++        // Tab switch also cancels the export warning.
++        request_fig_export(&mut u.app, "Kit".into(), None);
++        u.frame(vec![]);
++        u.app.run("file.new", json!({}));
++        u.frame(vec![]);
++        assert!(u.app.ui.fig_export_confirm.is_none(), "tab switch cancels the export warning");
++        assert!(got.lock().unwrap().is_empty());
 +    }
 +
 +    #[test]
-+    fn save_figcraft_copy_waits_for_pending_delivery_instead_of_claiming_saved() {
-+        use std::sync::Mutex;
-+        use crate::{Delivery, Services};
-+
-+        struct PendingCopyHost {
-+            copies: Arc<Mutex<Vec<String>>>,
++    fn save_first_calls_normal_save_command_without_reporting_itself() {
++        struct RecordingHost {
++            delivered: Arc<Mutex<Vec<String>>>,
 +        }
-+        impl Services for PendingCopyHost {
++        impl Services for RecordingHost {
 +            fn downloads(&self) -> bool {
 +                true
 +            }
-+            fn deliver_copy(&mut self, name: &str, _bytes: &[u8]) -> Delivery {
-+                self.copies.lock().unwrap().push(name.to_string());
++            fn deliver_document(&mut self, name: &str, _bytes: &[u8], _file: figcraft_engine::cmd::file::FileSnapshot) -> Delivery {
++                self.delivered.lock().unwrap().push(name.to_string());
 +                Delivery::Pending
 +            }
 +        }
 +
 +        let (s, _) = make_library_loss_session();
-+        let copies = Arc::new(Mutex::new(Vec::new()));
++        let delivered = Arc::new(Mutex::new(Vec::new()));
 +        let mut u = Ui::new(s);
-+        u.app.services = Box::new(PendingCopyHost { copies: copies.clone() });
++        u.app.services = Box::new(RecordingHost { delivered: delivered.clone() });
 +        u.frame(vec![]);
 +
 +        request_fig_export(&mut u.app, "Kit".into(), None);
 +        u.frame(vec![]);
 +        u.frame(vec![]);
++        // Enter triggers focused default button "Save first".
 +        u.frame(key_events(Key::Enter));
 +
-+        assert_eq!(*copies.lock().unwrap(), vec!["Kit.figcraft".to_string()]);
++        // Normal Save path ran deliver_document("Kit.figcraft"), NOT a custom copy toast, and left warning open.
++        assert_eq!(*delivered.lock().unwrap(), vec!["Kit.figcraft".to_string()]);
++        assert!(u.app.ui.fig_export_confirm.is_some(), "Save first leaves the warning open");
 +        let toast = u.app.ui.toast.as_ref().map(|t| t.0.as_str()).unwrap_or("");
-+        assert!(toast.contains("Saving copy"), "pending save sheet must not claim Saved copy yet: {toast:?}");
-+        assert!(!toast.contains("Saved copy"), "must not report Saved copy before confirmation: {toast:?}");
-+        assert!(u.app.session.ds().unwrap().is_dirty(), "open document remains dirty");
++        assert!(!toast.contains("Saved copy"), "Save first must not report a copy toast itself: {toast:?}");
++    }
++
++    #[test]
++    fn save_first_cancel_leaves_warning_open() {
++        type Picks = Arc<Mutex<Vec<(String, String, Vec<String>)>>>;
++        struct CancelSavePicker {
++            picks: Picks,
++        }
++        impl Services for CancelSavePicker {
++            fn pick_save(&mut self, title: &str, name: &str, exts: &[&str]) -> DialogFuture {
++                self.picks
++                    .lock()
++                    .unwrap()
++                    .push((title.to_string(), name.to_string(), exts.iter().map(|e| (*e).to_string()).collect()));
++                Box::pin(std::future::ready(None))
++            }
++        }
++
++        let (s, _) = make_library_loss_session();
++        let picks = Arc::new(Mutex::new(Vec::new()));
++        let mut u = Ui::new(s);
++        u.app.services = Box::new(CancelSavePicker { picks: picks.clone() });
++        u.frame(vec![]);
++
++        request_fig_export(&mut u.app, "Kit".into(), None);
++        u.frame(vec![]);
++        u.frame(vec![]);
++        // Enter triggers "Save first" -> normal Save opens Save as picker with both native extensions.
++        u.frame(key_events(Key::Enter));
++        u.app.poll_dialog(&u.ctx);
++        u.frame(vec![]);
++
++        assert_eq!(
++            *picks.lock().unwrap(),
++            vec![("Save as".to_string(), "Kit.figcraft".to_string(), vec!["figcraft".to_string(), "fig".to_string()])],
++            "Save first invokes the normal Save / Save as flow"
++        );
++        assert!(u.app.ui.fig_export_confirm.is_some(), "cancelling Save must leave the export warning open");
++        assert!(u.app.ui.toast.is_none(), "Save first must not emit any toast of its own on Cancel: {:?}", u.app.ui.toast);
 +    }
 +}
 diff --git a/crates/ui-egui/src/lib.rs b/crates/ui-egui/src/lib.rs
@@ -1398,22 +1113,6 @@ index a0d3b1fa5..822cf72d5 100644
              screenshot_requests: Vec::new(),
              frame_ms: 0.0,
              render_ms: 0.0,
-diff --git a/crates/ui-egui/src/services.rs b/crates/ui-egui/src/services.rs
-index 2fdf42e93..ccbb4aca7 100644
---- a/crates/ui-egui/src/services.rs
-+++ b/crates/ui-egui/src/services.rs
-@@ -38,6 +38,11 @@ pub trait Services {
-     fn deliver_document(&mut self, name: &str, bytes: &[u8], _file: FileSnapshot) -> Delivery {
-         if self.download(name, bytes) { Delivery::Saved } else { Delivery::Refused }
-     }
-+    /// Hand a backup copy of the document over without rebinding or marking the open document
-+    /// saved. Returns [`Delivery::Pending`] when a save sheet or host confirms the write later.
-+    fn deliver_copy(&mut self, name: &str, bytes: &[u8]) -> Delivery {
-+        if self.download(name, bytes) { Delivery::Saved } else { Delivery::Refused }
-+    }
-     /// The document file a host page opened, where the app runs inside one (the browser's host
-     /// mode): a Save of that document keeps this name instead of the document's own.
-     fn host_file(&self) -> Option<String> {
 diff --git a/crates/ui-egui/src/shortcuts.rs b/crates/ui-egui/src/shortcuts.rs
 index e79020e8c..d42b26c82 100644
 --- a/crates/ui-egui/src/shortcuts.rs
