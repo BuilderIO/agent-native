@@ -32,7 +32,7 @@ export const methodSections: MethodSection[] = [
       {
         topic: topic(0),
         explanation:
-          "Each feature counts equally. Full support earns one point. Partial support, a required mod or a feature the maker offers only in a paid plan or another edition earns half a point. Missing features earn zero.",
+          "Each feature counts equally. Full support earns one point. Partial support, a required mod or a paid upgrade within the installed app earns half a point. Missing features and those that require a different edition or app earn zero.",
         sources: [["Feature checks", evidence + "README.md#feature-checks"]],
       },
       {

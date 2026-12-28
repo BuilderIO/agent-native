@@ -122,7 +122,7 @@ export const dbeaver: AppGuide = {
       "The feature comparison uses DataGrip as the reference. Most of DBeaver’s user feedback comes from Hacker News.",
     ],
     [
-      "Each feature available only in a paid edition of DBeaver earns half a point for DBeaver Community.",
+      "Features that require a separate paid edition earn no points. DBeaver Community gets half credit for comparing data because the Compare results mod checks only the rows loaded in two open results.",
     ],
   ],
   original: "datagrip",

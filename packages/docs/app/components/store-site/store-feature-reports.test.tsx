@@ -764,7 +764,8 @@ it("distinguishes the tested button handoff from full design system support", as
     // an .ipynb editor and a three-way merge editor. Running notebook cells remains unchecked.
     ["panels", ["verified", "verified", "missing", "verified"]],
     ["notebooks", ["verified", "verified", "partial", "verified"]],
-    ["merge", ["verified", "verified", "partial", "partial"]],
+    // oracle-change: Cursor 3.36.4 showed both changes and an editable result with git.mergeEditor enabled.
+    ["merge", ["verified", "verified", "partial", "verified"]],
     ["browser", ["verified", "verified", "missing", "partial"]],
   ] as const)
     expect(editors.rows.find((row) => row.id === id)?.values).toEqual(values);

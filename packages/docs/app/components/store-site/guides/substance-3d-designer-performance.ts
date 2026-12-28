@@ -62,7 +62,7 @@ export const linuxMaterialTrial: Trial = {
 };
 
 const macSummary =
-  "**Material Maker opened the graph and showed a change soonest on a Mac.** Designer saved the three maps in under a second, while MaterialCraft took about two and Material Maker about eleven.\n\nWe timed the MaterialCraft 0.5.0 Mac app. Get opens the web version, also 0.5.0, which we haven’t timed on this Mac.";
+  "**Material Maker opened the graph and showed a change soonest on a Mac.** Designer saved the three maps in under a second, while MaterialCraft took about two and Material Maker about eleven.\n\nThe speed grade is for MaterialCraft’s Mac app. Get opens the web version. Both are 0.5.0, but only the Mac app ran in this comparison.";
 
 export const substance3dDesignerPerformance = {
   summary: macSummary,
