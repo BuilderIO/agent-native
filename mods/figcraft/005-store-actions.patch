@@ -1,0 +1,172 @@
+diff --git a/apps/figcraft-web/agent-native.js b/apps/figcraft-web/agent-native.js
+index cf74390..60132c1 100644
+--- a/apps/figcraft-web/agent-native.js
++++ b/apps/figcraft-web/agent-native.js
+@@ -18,6 +18,7 @@
+   const deliveries = new Map();
+   let connection;
+   let wake;
++  let storeActions = "[]";
+   const mods = { colorVariants: false, photoCopy: false };
+   let colorVariantsGeneration = 0;
+   function setMods(colorVariants, photoCopy) {
+@@ -232,6 +233,7 @@
+       });
+     },
+     colorVariantsEnabled: () => !!connection && mods.colorVariants,
++    storeActions: () => connection ? storeActions : "[]",
+     photoCopyEnabled: () => !!connection && mods.photoCopy,
+     openPhoto(bytes) {
+       if (!connection || !mods.photoCopy || !bytes?.length || bytes.length > 24000000) return false;
+@@ -299,11 +301,23 @@
+     pending.clear();
+     connection = event.ports[0];
+     api.assistants = [];
++    storeActions = "[]";
+     setMods(false, false);
+     const port = connection;
++    port.postMessage({ type: "requestFigcraftActions" });
+     publishCanvas(canvas);
+     port.onmessage = ({ data }) => {
+       if (port !== connection || !data) return;
++      if (data.type === "figcraftActions") {
++        if (!Array.isArray(data.actions) || !data.actions.every(row =>
++          Array.isArray(row) && row.length === 3 && row.every(value => typeof value === "string"))) {
++          console.error("Invalid FigCraft Store actions");
++          return;
++        }
++        storeActions = JSON.stringify(data.actions);
++        wake?.();
++        return;
++      }
+       if (data.type === "figcraftMods") {
+         setMods(data.colorVariants, data.photoCopy);
+         return;
+diff --git a/apps/figcraft-web/src/web.rs b/apps/figcraft-web/src/web.rs
+index 8cc99e9..6bd00c6 100644
+--- a/apps/figcraft-web/src/web.rs
++++ b/apps/figcraft-web/src/web.rs
+@@ -35,6 +35,8 @@ extern "C" {
+     fn color_variants_enabled() -> bool;
+     #[wasm_bindgen(js_namespace = agentNative, js_name = photoCopyEnabled)]
+     fn photo_copy_enabled() -> bool;
++    #[wasm_bindgen(js_namespace = agentNative, js_name = storeActions)]
++    fn store_actions_json() -> String;
+     #[wasm_bindgen(js_namespace = agentNative, js_name = preview)]
+     fn preview_layout(doc: &str, id: &str);
+     #[wasm_bindgen(js_namespace = agentNative, js_name = proposals)]
+@@ -651,6 +653,9 @@ impl Services for WebServices {
+         notify_assistant(name, &doc.to_string(), &thread.to_string(), text, &page.to_string(), at.0, at.1, owner, index);
+     }
+     fn color_variants_enabled(&self) -> bool { color_variants_enabled() }
++    fn store_actions(&self) -> Vec<(String, String, String)> {
++        serde_json::from_str(&store_actions_json()).expect("invalid FigCraft Store actions")
++    }
+     fn photo_copy_enabled(&self) -> bool { photo_copy_enabled() }
+     fn preview_layout(&self, doc: u64, id: u64) {
+         if color_variants_enabled() { preview_layout(&doc.to_string(), &id.to_string()); }
+diff --git a/crates/ui-egui/src/menus/palette.rs b/crates/ui-egui/src/menus/palette.rs
+index 4ceec30..4b3cec6 100644
+--- a/crates/ui-egui/src/menus/palette.rs
++++ b/crates/ui-egui/src/menus/palette.rs
+@@ -1,3 +1,6 @@
++#[path = "store_commands.rs"]
++mod store_commands;
++
+ use super::{
+     Align2, Color32, CornerRadius, FigApp, Id, MENU, Rect, SEP, Sense, Stroke, StrokeKind, Tokens, Ui, available, i18n, invoke, json, pos2,
+     pretty_shortcut, record_recent, regular, tr, vec2,
+@@ -160,7 +163,26 @@ pub(crate) fn palette_sections(app: &FigApp, q: &str, tab: PaletteTab) -> Vec<(S
+         PaletteTab::All => {
+             let recents = app.session.prefs.recent_actions.iter().filter_map(|key| recent_row(app, key, q)).collect();
+             let mut out = vec![(tr("Recents").to_string(), recents)];
+-            out.extend(command_sections(q));
++            let mut commands = command_sections(q);
++            let query = q.trim().to_lowercase();
++            let mut mods = Vec::new();
++            for (id, title, _) in app.services.store_actions() {
++                if !matches(&query, &title, "") { continue; }
++                let ids = store_commands::commands(&id);
++                let mut found = false;
++                for m in MENU.iter().filter(|m| ids.contains(&m.id) && available(m.id)) {
++                    let label = if ids.len() > 1 { format!("{title} — {}", m.label) } else { title.clone() };
++                    let row = command_row(m.id, label);
++                    for (_, rows) in &mut commands { rows.retain(|r| r.key != row.key); }
++                    mods.push(row);
++                    found = true;
++                }
++                if !found {
++                    mods.push(ActionRow { key: format!("mod:{id}"), label: title, hint: String::new(), tile: None });
++                }
++            }
++            out.push(("Mods".into(), mods));
++            out.extend(commands);
+             out
+         }
+         PaletteTab::Assets => asset_sections(app, q),
+@@ -177,7 +199,14 @@ pub(crate) fn palette_sections(app: &FigApp, q: &str, tab: PaletteTab) -> Vec<(S
+ /// Run a palette row: `command:<id>`, `plugin:<plugin>/<command>`, `widget:<plugin>`,
+ /// `component:<node>` or `style:<id>`.
+ pub(crate) fn run_action(app: &mut FigApp, key: &str) {
+-    if let Some(id) = key.strip_prefix("command:") {
++    if let Some(id) = key.strip_prefix("mod:") {
++        if let Some((_, _, help)) = app.services.store_actions().into_iter().find(|(key, _, _)| key == id) {
++            match id {
++                "photo-copy" | "color-variants" => invoke(app, &format!("mod.{id}")),
++                _ => app.toast(help),
++            }
++        }
++    } else if let Some(id) = key.strip_prefix("command:") {
+         record_recent(app, key);
+         invoke(app, id);
+     } else if let Some(rest) = key.strip_prefix("plugin:") {
+@@ -444,3 +473,37 @@ pub(crate) fn recent_row(app: &FigApp, key: &str, q: &str) -> Option<ActionRow>
+     }
+     None
+ }
++
++#[cfg(test)]
++mod store_tests {
++    use super::*;
++
++    #[test]
++    fn installed_store_names_reach_actions() {
++        struct Enabled;
++        impl crate::Services for Enabled {
++            fn photo_copy_enabled(&self) -> bool { true }
++            fn color_variants_enabled(&self) -> bool { true }
++            fn store_actions(&self) -> Vec<(String, String, String)> {
++                vec![
++                    ("photo-copy".into(), "Edit copy in PhotoCraft".into(), String::new()),
++                    ("color-variants".into(), "Preview color variant".into(), String::new()),
++                    ("future-mod".into(), "Future Store title".into(), "Open the inspector".into()),
++                    ("figcraft-simulate-colorblindness".into(), "Simulate colorblindness".into(), "View > Color vision".into()),
++                ]
++            }
++        }
++        let mut app = FigApp::new(figcraft_engine::Session::new(), Box::new(Enabled));
++        for (_, title, _) in app.services.store_actions() {
++            let rows = palette_sections(&app, &title.to_uppercase(), PaletteTab::All);
++            let hits: Vec<_> = rows.iter().flat_map(|(_, rows)| rows).filter(|r| r.label.contains(&title)).collect();
++            assert!(!hits.is_empty(), "{title}");
++            if title == "Simulate colorblindness" && available("view.visionNormal") {
++                assert_eq!(hits.len(), 5);
++                assert!(hits.iter().any(|r| r.key == "command:view.visionDeuteranopia"));
++            }
++        }
++        app.services = Box::new(crate::NoServices);
++        assert!(palette_sections(&app, "Future Store title", PaletteTab::All).is_empty());
++    }
++}
+diff --git a/crates/ui-egui/src/services.rs b/crates/ui-egui/src/services.rs
+index 546d930..2fdf42e 100644
+--- a/crates/ui-egui/src/services.rs
++++ b/crates/ui-egui/src/services.rs
+@@ -52,6 +52,7 @@ pub trait Services {
+     fn assistant_names(&self) -> Vec<String> { Vec::new() }
+     fn mention_assistant(&self, _name: &str, _doc: u64, _thread: u64, _text: &str, _page: u64, _at: (f64, f64), _owner: &str, _index: usize) {}
+     fn color_variants_enabled(&self) -> bool { false }
++    fn store_actions(&self) -> Vec<(String, String, String)> { Vec::new() }
+     fn photo_copy_enabled(&self) -> bool { false }
+     fn preview_layout(&self, _doc: u64, _id: u64) {}
+     fn edit_photo(&mut self, _png: &[u8]) {}

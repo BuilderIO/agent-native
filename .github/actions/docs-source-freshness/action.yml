@@ -7,7 +7,7 @@ inputs:
     description: Exact commit SHA used to build or migrate docs.
     required: true
   select-snapshot:
-    description: Allow the initial queue check to pin current main for a delayed push.
+    description: Allow the initial queue check to pin current main for a queued push.
     required: false
     default: "false"
   fail-on-stale:
@@ -289,8 +289,7 @@ runs:
           if (!/^[0-9a-f]{40}$/.test(mainSha)) throw new Error("Invalid docs main revision.");
           const selectSnapshot = process.env.SELECT_SNAPSHOT === "true";
           const catchUp = selectSnapshot && context.eventName === "push" &&
-            process.env.GITHUB_RUN_ATTEMPT === "1" &&
-            Date.now() - Date.parse(context.payload.head_commit?.timestamp) >= 20 * 60_000;
+            process.env.GITHUB_RUN_ATTEMPT === "1";
           if (sourceRef === mainSha) {
             if (catchUp) core.setOutput("snapshot", mainSha);
             core.setOutput("current", "true");
