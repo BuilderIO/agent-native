@@ -19,7 +19,7 @@ import {
 } from "../apps-domain-cutover";
 import { isDocsPath, sitePathForLocale } from "../docs-locale";
 import MobileDocsNav from "../MobileDocsNav";
-import { benchmarkIndex } from "../store-site/benchmark-pages";
+import { benchmarkIndex } from "../store-site/benchmark-index";
 import {
   useStorePath,
   useDesktopDownloadPath,
