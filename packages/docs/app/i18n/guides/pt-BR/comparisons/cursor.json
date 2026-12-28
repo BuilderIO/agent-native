@@ -529,7 +529,7 @@
       "t": "Você pode revisar alterações e fazer commit sem sair de nenhum dos três."
     },
     "cmp:cursor:row:debugging.note": {
-      "h": "d2eab1c5d759",
+      "h": "87a0d9a00ca4",
       "t": "Cursor e Zed têm depuradores. O Open VSX lista o depurador de Python. No VS Code (OSS), a depuração funciona da mesma forma, com depuradores de linguagem instalados como extensões."
     },
     "cmp:cursor:row:vscode-extensions.note": {
@@ -565,8 +565,8 @@
       "t": "No Cursor e no Zed, você pode perguntar sobre o código sem indicar um arquivo. O agente pesquisa o projeto para você. No VS Code (OSS), essa busca é feita por uma extensão de agente."
     },
     "cmp:cursor:row:extensions.note": {
-      "h": "7de3a0ff67b2",
-      "t": "Cursor e VS Code (OSS) usam o Open VSX, que é bem maior. O Zed tem um catálogo próprio."
+      "h": "8e7673ad219a",
+      "t": "Cursor e VS Code (OSS) usam o Open VSX, que é bem maior. O Zed tem um catálogo próprio. O Cursor pediu que fizéssemos login para pesquisar. Sem login, conseguimos instalar Python, Jupyter, Vim, Cline e httpYac pelo ID. O Cursor não encontrou o Live Share nem a extensão C/C++ da Microsoft dessa forma."
     },
     "cmp:cursor:row:panels.note": {
       "h": "6086cfadf3d9",
@@ -589,7 +589,7 @@
       "t": "Cursor e Zed oferecem suporte a MCP, uma forma de dar a um agente acesso a ferramentas como um banco de dados ou um rastreador de tarefas. O VS Code (OSS) também lê as configurações de servidores MCP, e os agentes acessam esses servidores por meio de uma extensão."
     },
     "cmp:cursor:row:agents.note": {
-      "h": "46594bba7650",
+      "h": "dca8cebe2a9a",
       "t": "Cursor e Zed oferecem suporte a Claude Code e Codex. O Open VSX lista as duas extensões. O VS Code (OSS) instala essas extensões pelo Open VSX, em vez do Marketplace da Microsoft."
     },
     "cmp:cursor:row:parallel.note": {
@@ -597,15 +597,15 @@
       "t": "Cursor e Zed podem executar mais de um agente ao mesmo tempo. No VS Code (OSS), os agentes vêm de extensões, então vários podem ser executados por meio delas."
     },
     "cmp:cursor:row:merge.note": {
-      "h": "af4d3ab329e0",
-      "t": "No Cursor, você pode pedir ao agente que resolva um conflito específico ou todos os conflitos de um arquivo. A documentação não menciona uma visualização lado a lado. O VS Code (OSS) mostra as duas versões acima do resultado. No Zed, você pode escolher um dos lados ou ambos."
+      "h": "0bef89135d84",
+      "t": "No Cursor, você pode manter qualquer uma das alterações ou ambas diretamente no arquivo, sem IA. Com o editor de mesclagem do Git ativado, o Cursor mostrou ambas as alterações lado a lado acima do resultado editável. O VS Code (OSS) mostra as duas versões acima do resultado. O Zed permite escolher qualquer um dos lados ou ambos."
     },
     "cmp:cursor:row:notebooks.note": {
       "h": "b2c673fb608e",
       "t": "O Cursor abre notebooks Jupyter com uma extensão gratuita. O VS Code (OSS) inclui um editor para arquivos de notebook Jupyter. Não verificamos se ele consegue executar as células. O Zed pode executar células em um arquivo comum, mas não tem um editor completo de notebooks."
     },
     "cmp:cursor:row:web-requests.note": {
-      "h": "d29794cee235",
+      "h": "7697f529847d",
       "t": "O Cursor tem a extensão gratuita httpYac. O Open VSX também a lista, e ela funciona da mesma forma no VS Code (OSS). A extensão Kulala HTTP do Zed precisa de uma ferramenta separada."
     },
     "cmp:cursor:row:containers.note": {

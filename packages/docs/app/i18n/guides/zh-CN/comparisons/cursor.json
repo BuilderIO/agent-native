@@ -529,7 +529,7 @@
       "t": "三者都不出应用就能审查更改并提交。"
     },
     "cmp:cursor:row:debugging.note": {
-      "h": "d2eab1c5d759",
+      "h": "87a0d9a00ca4",
       "t": "Cursor 和 Zed 都有调试器。Open VSX 列出了 Python 调试器，。在 VS Code (OSS) 中，调试方式相同，需要将语言调试器作为扩展安装。"
     },
     "cmp:cursor:row:vscode-extensions.note": {
@@ -565,8 +565,8 @@
       "t": "在 Cursor 和 Zed 中，你可以不指定文件，直接询问代码相关问题。智能体会为你搜索整个项目。在 VS Code (OSS) 中，搜索功能来自智能体扩展。"
     },
     "cmp:cursor:row:extensions.note": {
-      "h": "7de3a0ff67b2",
-      "t": "Cursor 和 VS Code (OSS) 用 Open VSX，它大得多。Zed 有它自己的目录。"
+      "h": "8e7673ad219a",
+      "t": "Cursor 和 VS Code (OSS) 用 Open VSX，它大得多。Zed 有它自己的目录。Cursor 要求登录才能搜索。在未登录状态下，我们可以通过 ID 安装 Python、Jupyter、Vim、Cline 和 httpYac，但 Cursor 无法通过这种方式找到 Live Share 或 Microsoft 的 C/C++ 扩展。"
     },
     "cmp:cursor:row:panels.note": {
       "h": "6086cfadf3d9",
@@ -589,7 +589,7 @@
       "t": "Cursor 和 Zed 都支持 MCP，这是一种让智能体使用数据库或工单跟踪器等工具的方式。VS Code (OSS) 也能读取 MCP 服务器设置，智能体则通过扩展连接这些服务器。"
     },
     "cmp:cursor:row:agents.note": {
-      "h": "46594bba7650",
+      "h": "dca8cebe2a9a",
       "t": "Cursor 和 Zed 都支持 Claude Code 和 Codex。Open VSX 列出了这两个扩展，。VS Code (OSS) 从 Open VSX 安装它们，而不是从 Microsoft 的 Marketplace 安装。"
     },
     "cmp:cursor:row:parallel.note": {
@@ -597,15 +597,15 @@
       "t": "Cursor 和 Zed 都可以同时运行多个智能体。在 VS Code (OSS) 中，智能体由扩展提供，因此可以通过扩展同时运行多个智能体。"
     },
     "cmp:cursor:row:merge.note": {
-      "h": "af4d3ab329e0",
-      "t": "在 Cursor 中，你可以让智能体解决文件中的一个冲突或全部冲突。其文档没有提到并排视图。VS Code (OSS) 会在结果上方显示两个版本。Zed 允许你选择任一侧或同时保留两侧。"
+      "h": "0bef89135d84",
+      "t": "在 Cursor 中，无需 AI 即可直接在文件内保留其中一方或双方的更改。启用 Git 合并编辑器后，Cursor 会在可编辑结果上方并排显示两处更改。VS Code (OSS) 会在结果上方显示两个版本。Zed 允许选择任意一方或双方。"
     },
     "cmp:cursor:row:notebooks.note": {
       "h": "b2c673fb608e",
       "t": "Cursor 通过免费扩展打开 Jupyter 笔记本。VS Code (OSS) 内置 Jupyter 笔记本文件编辑器。我们尚未确认它能否运行单元格。Zed 可以运行普通文件中的单元格，但没有完整的笔记本编辑器。"
     },
     "cmp:cursor:row:web-requests.note": {
-      "h": "d29794cee235",
+      "h": "7697f529847d",
       "t": "Cursor 有免费的 httpYac 扩展。Open VSX 也列出了它，，在 VS Code (OSS) 中的使用方式相同。Zed 的 Kulala HTTP 扩展需要单独的工具。"
     },
     "cmp:cursor:row:containers.note": {

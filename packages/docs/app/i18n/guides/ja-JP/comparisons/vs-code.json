@@ -705,8 +705,8 @@
       "t": "Zed の分割ペイン。"
     },
     "cmp:vs-code:gridIntro": {
-      "h": "9990a312e28a",
-      "t": "**Zed は VS Code のコードを使わずに、その機能の大部分を備えています。** 使えなくなるのは、VS Code の拡張機能、マージ競合の左右比較表示、ブラウザーでの作業です。ノートブックの機能にも制限があります。\n\nその代わり、複数ファイルの同時編集が得意です。**VS Code (OSS) は VS Code のオープンソースコアを共有しています。**\n\nライブコラボレーション、開発コンテナー、ショートカットの利用には追加の設定が必要です。**Cursor も同じ項目の大部分に対応しています。** マージ競合、ライブコラボレーション、ポートフォワーディング、ブラウザーでの作業には一部制限があり、コードは非公開です。"
+      "h": "02fd9d3b0c9b",
+      "t": "**Zed は VS Code のコードを使わずに、その機能の大部分を備えています。** 使えなくなるのは、VS Code の拡張機能、マージ競合の左右比較表示、ブラウザーでの作業です。ノートブックの機能にも制限があります。\n\nその代わり、複数ファイルの同時編集が得意です。**VS Code (OSS) は VS Code のオープンソースコアを共有しています。**\n\nライブコラボレーション、開発コンテナー、ショートカットの利用には追加の設定が必要です。**Cursor も同じ項目の大部分に対応しています。** ライブコラボレーション、ポートフォワーディング、ブラウザーでの作業には一部制限があり、コードは非公開です。"
     },
     "cmp:vs-code:takeaway": {
       "h": "641daa1c8eb8",
@@ -725,7 +725,7 @@
       "t": "4 つすべてにあります。VS Code (OSS) では、エディターを実行しているマシンでコマンドが実行されます。"
     },
     "cmp:vs-code:row:debugging.note": {
-      "h": "fa37430017f9",
+      "h": "df465886686d",
       "t": "VS Code、Zed、Cursor にはデバッガーがあります。Open VSX には Python デバッガーが掲載されています。VS Code (OSS) でも同じようにデバッグでき、言語用デバッガーは拡張機能としてインストールします。"
     },
     "cmp:vs-code:row:vscode-extensions.note": {
@@ -761,8 +761,8 @@
       "t": "VS Code、VS Code (OSS)、Zed では、2 つのファイルを選んで違いを確認できます。Cursor では組み込みの Compare Active File With… コマンドを使います。"
     },
     "cmp:vs-code:row:extensions.note": {
-      "h": "decfbe0317ea",
-      "t": "VS Code には、ほかを大きく上回る拡張機能カタログがあります。VS Code (OSS) と Cursor は Open VSX という、より小規模なカタログを使います。Zed には独自のカタログがあります。"
+      "h": "1280a39c7e3e",
+      "t": "VS Code には、ほかを大きく上回る拡張機能カタログがあります。VS Code (OSS) と Cursor は Open VSX という、より小規模なカタログを使います。Zed には独自のカタログがあります。Cursorでは検索するためにサインインを求められました。サインアウトした状態でもID指定でPython、Jupyter、Vim、Cline、httpYacをインストールできましたが、Live ShareやMicrosoftのC/C++拡張機能はその方法では見つかりませんでした。"
     },
     "cmp:vs-code:row:panels.note": {
       "h": "d005645f757f",
@@ -777,7 +777,7 @@
       "t": "VS Code と Zed ではモデルを切り替えられます。VS Code (OSS) で候補を表示するには、無料の Twinny 拡張機能を使うと Mistral、DeepSeek、OpenRouter に対応できます。Cursor でもモデルを切り替えられますが、新しい個人向けプランでは、エージェントで他社のモデルを使うには月額 $30 以上のプランと利用料が必要です。プロバイダーによっては利用料がかかります。"
     },
     "cmp:vs-code:row:agents.note": {
-      "h": "6989b0de4338",
+      "h": "865cd1aafce2",
       "t": "VS Code、Zed、Cursor は Claude Code と Codex に対応しています。Open VSX にはどちらの拡張機能も掲載されています。VS Code (OSS) では Microsoft のマーケットプレイスではなく Open VSX からインストールします。"
     },
     "cmp:vs-code:row:parallel.note": {
@@ -785,15 +785,15 @@
       "t": "VS Code、Zed、Cursor では、複数のエージェントを同時に実行できます。VS Code (OSS) では拡張機能からエージェントを追加するため、複数のエージェントを実行できます。"
     },
     "cmp:vs-code:row:merge.note": {
-      "h": "ba1e31910706",
-      "t": "VS Code と VS Code (OSS) では、結果の上に 2 つのバージョンが表示されます。Zed ではファイル内に競合箇所が示され、どちらか一方、または両方を採用できます。Cursor ではエージェントに競合の解決を依頼できます。"
+      "h": "f7ba1921560a",
+      "t": "VS CodeとVS Code (OSS)は結果の上に2つのバージョンを表示します。Zedはファイル内に競合を表示し、どちらか一方または両方を選べます。Cursorでは、AIを使わずにファイル内でどちらか一方または両方の変更を残せます。Gitマージエディターを有効にすると、編集可能な結果の上に2つの変更が並べて表示されました。"
     },
     "cmp:vs-code:row:notebooks.note": {
       "h": "2a1142ad1eae",
       "t": "VS Code では無料の拡張機能を使って Jupyter ノートブックを開けます。VS Code (OSS) には Jupyter ノートブックファイル用のエディターが含まれています。セルを実行できるかどうかは確認していません。Zed では通常のファイル内のセルを実行できますが、ノートブック専用のエディターはありません。Cursor では無料の Jupyter 拡張機能を使ってノートブックのセルを実行できます。"
     },
     "cmp:vs-code:row:web-requests.note": {
-      "h": "57b4d94b7f2f",
+      "h": "df8cd66ea991",
       "t": "VS Code には無料の httpYac 拡張機能があります。Open VSX にも掲載されており、VS Code (OSS) でも同じように動作します。Zed の Kulala HTTP 拡張機能には別のツールが必要です。Cursor では Open VSX の httpYac を使えます。"
     },
     "cmp:vs-code:row:containers.note": {
