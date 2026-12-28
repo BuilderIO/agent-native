@@ -507,6 +507,10 @@
     "rev:designcraft:story:print-pdf.clip.alt": {
       "h": "9306a3a3c589",
       "t": "DesignCraft web app के export dialog में Commercial Printing preset के साथ जहां PDF/X Standard शुरुआत में None पर सेट होता है और PDF/X-4 चुनने से Preset label Custom में बदल जाता है, फिर Cancel dialog बंद करता है बिना export किए"
+    },
+    "rev:designcraft:story:data-merge.clip.alt": {
+      "h": "ba6a834fcc8f",
+      "t": "DesignCraft web edition Window, Utilities और Data Merge खोलता है जिसमें No data source दिखता है, जहां Select Data Source पर क्लिक करने से कोई file chooser नहीं खुलता और Pass csv, rows, or bytes from the control channel संदेश दिखता है, फिर panel बंद करने से invitation layout लौट आता है"
     }
   }
 }

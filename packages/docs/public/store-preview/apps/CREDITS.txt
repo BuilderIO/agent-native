@@ -3734,3 +3734,7 @@ guides/designcraft/designcraft-print-pdf.webp
 guides/open-webui/open-webui-extra-setup.mp4
 guides/open-webui/open-webui-extra-setup.webp
   Open WebUI 0.14.3 on a local loopback instance with fictional settings; sped up slightly from stepped captures.
+
+guides/designcraft/designcraft-data-merge.mp4
+guides/designcraft/designcraft-data-merge.webp
+  DesignCraft web with a fictional Autumn Studio Preview invitation; sped up slightly from stepped captures.

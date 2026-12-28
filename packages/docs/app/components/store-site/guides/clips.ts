@@ -1808,6 +1808,15 @@ export const openWebuiExtraSetup: StudyClip = {
   alt: "Open WebUI 0.14.3 Admin Settings Web Search page in an isolated instance where turning Enable Web Search on reveals the Web Search Confirmation toggle, the closed Web Search Engine selector, Search Limits and Domain Filter List, then turning it back off hides them again with no API keys entered, no engine chosen and no search run",
 };
 
+export const designcraftDataMerge: StudyClip = {
+  src: "/store-preview/guides/designcraft/designcraft-data-merge.mp4?v=b036390016",
+  poster:
+    "/store-preview/guides/designcraft/designcraft-data-merge.webp?v=53328e90bf",
+  width: 1280,
+  height: 800,
+  alt: "DesignCraft web edition opening Window, Utilities and Data Merge showing No data source, where clicking Select Data Source opens no file chooser and shows the message Pass csv, rows, or bytes from the control channel, then closing the panel restores the invitation layout",
+};
+
 export const cadcraftPlan: StudyClip = {
   src: "/store-preview/guides/cadcraft/plan-cadcraft-clip.mp4?v=e21b41f4ed",
   poster: "/store-preview/guides/cadcraft/plan-cadcraft-clip.webp?v=b4dd618b34",

@@ -507,6 +507,10 @@
     "rev:designcraft:story:print-pdf.clip.alt": {
       "h": "9306a3a3c589",
       "t": "DesignCraft 网页应用导出对话框中，Commercial Printing 预设的 PDF/X Standard 最初设置为 None，选择 PDF/X-4 后 Preset 标签变为 Custom，然后取消关闭对话框且不导出"
+    },
+    "rev:designcraft:story:data-merge.clip.alt": {
+      "h": "ba6a834fcc8f",
+      "t": "DesignCraft 网页版打开 Window、Utilities 和 Data Merge 后显示 No data source，点击 Select Data Source 不会打开文件选择器，而是显示消息 Pass csv, rows, or bytes from the control channel，然后关闭面板恢复邀请函布局"
     }
   }
 }
