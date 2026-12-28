@@ -6,8 +6,6 @@ export const zettlr: AppGuide = {
   id: "zettlr",
   name: "Zettlr",
   path: "/apps/reviews/zettlr/",
-  quickTake:
-    "Choose **Zettlr** for long drafts with citations. Turn on autosave before you start writing.",
   title:
     "Zettlr review: is it a good free Typora alternative for long writing in 2027?",
   description:

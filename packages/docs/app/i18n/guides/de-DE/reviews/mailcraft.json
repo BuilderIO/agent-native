@@ -464,10 +464,6 @@
       "h": "99cdd31b403c",
       "t": "Reduzierte Multifunktionsleiste"
     },
-    "rev:mailcraft:quickTake": {
-      "h": "ed4bd5031984",
-      "t": "Prüfe die Edition vor dem Wechsel. Außerhalb des Mac öffnet Get **MailCraft** in einem Browser ohne Live-Mail."
-    },
     "rev:mailcraft:v.bad[4]": {
       "h": "6663c1cbe7c0",
       "t": "**Still, wenn geschlossen, mit begrenzter Handy-Abdeckung.** Erinnerungen und Benachrichtigungen über neue Mail erscheinen nur, solange MailCraft läuft (eine Einstellung hält die App im Hintergrund am Laufen), geplante Mail geht verspätet raus, wenn die App nicht läuft, und es gibt keine iPhone-App; Android akzeptiert nur Microsoft-Konten."

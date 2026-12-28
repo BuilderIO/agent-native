@@ -720,10 +720,6 @@
       "h": "b9e4517790a9",
       "t": "Shotcut 的 9:16 竖屏项目时间线上有一条宽幅气球片段，把 Size, Position & Rotate 里的 Position X 从 -545 改为 -260 会让气球居中于竖框内，然后恢复为 -545 回到初始构图"
     },
-    "rev:shotcut:quickTake": {
-      "h": "69af6acb4271",
-      "t": "自己完成到底的视频请选择 **Shotcut**。多机位剪辑中切换机位角度的工作请保留 Premiere。"
-    },
     "rev:shotcut:qa[6][0]": {
       "h": "e64637cac87d",
       "t": "脚本或 AI 助手可以编辑我的 Shotcut 时间线吗？"

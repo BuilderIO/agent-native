@@ -720,10 +720,6 @@
       "h": "b9e4517790a9",
       "t": "Shotcut en un proyecto vertical 9:16 con un clip ancho de globo en la línea de tiempo donde cambiar Position X de Size, Position & Rotate de -545 a -260 centra el globo dentro del encuadre vertical, y luego restaurar -545 vuelve al encuadre inicial"
     },
-    "rev:shotcut:quickTake": {
-      "h": "69af6acb4271",
-      "t": "Elige **Shotcut** para videos que terminas tú mismo. Mantén Premiere para cambiar entre ángulos de cámara en una edición multicámara."
-    },
     "rev:shotcut:qa[6][0]": {
       "h": "e64637cac87d",
       "t": "¿Puede un script o un asistente de IA editar mi línea de tiempo de Shotcut?"

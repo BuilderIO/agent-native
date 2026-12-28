@@ -11,8 +11,6 @@ export const figcraft: AppGuide = {
   opensWithClip: true,
   name: "FigCraft",
   path: "/apps/reviews/figcraft/",
-  quickTake:
-    "The **FigCraft** alpha lets you link screens into a prototype. Without live collaboration, agree who keeps the latest file.",
   title: "FigCraft review 2027: Can it replace Figma?",
   description:
     "FigCraft is a free, open-source design app that runs offline. It covers drawing, prototypes and developer handoff, but a Figma copy can lose notes and pattern fills.",

@@ -751,10 +751,6 @@
     "rev:photocraft:story:removing-objects.clip.alt": {
       "h": "f8c755c8441d",
       "t": "PhotoCraft ウェブエディターで合成した空の写真の開けた空からスポット修復ブラシが小さな暗い塵の斑点を取り除き、元に戻すと斑点のある元の画像に戻ります"
-    },
-    "rev:photocraft:quickTake": {
-      "h": "d70b745ea29f",
-      "t": "慣れたPhotoshopのショートカットで個人プロジェクトを試すなら **PhotoCraft** を。アプリがアルファの間は頻繁に保存してください。"
     }
   }
 }

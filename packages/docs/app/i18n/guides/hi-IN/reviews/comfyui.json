@@ -551,10 +551,6 @@
     "rev:comfyui:story:many-pictures.b[2].img[1].detail": {
       "h": "3fb0cf8301a2",
       "t": "ComfyUI API 600x450"
-    },
-    "rev:comfyui:quickTake": {
-      "h": "dd6cf978e088",
-      "t": "स्थानीय मॉडल के साथ दोहराए जा सकने वाले काम के लिए **ComfyUI** चुनें। प्रॉम्प्ट से विचार आज़माने में Midjourney सरल है।"
     }
   }
 }

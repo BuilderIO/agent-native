@@ -579,10 +579,6 @@
     "rev:librecad:story:zoom-to-detail.clip.alt": {
       "h": "308c89b95d4c",
       "t": "مخطط LibreCAD لأرضية استوديو مختلق. يحيط Window Zoom بجزيرة المطبخ، ويظهر بُعدها 2410، ثم يعيد Auto Zoom العرض إلى المخطط الكامل."
-    },
-    "rev:librecad:quickTake": {
-      "h": "b2b5c59e8081",
-      "t": "استخدم **LibreCAD** لورقة واحدة مرسومة بمقياس رسم. احتفظ بـ AutoCAD إذا احتاج العميل إلى ملف DWG مرة أخرى."
     }
   }
 }

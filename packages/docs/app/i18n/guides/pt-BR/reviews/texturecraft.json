@@ -499,10 +499,6 @@
     "rev:texturecraft:story:game-textures.clip.alt": {
       "h": "5ed29f06f67e",
       "t": "No TextureCraft, o Budget maps lista quanta memória os mapas de textura de um vaso de tijolos e seu suporte precisam. Escolher formatos compactados sem níveis mip reduz o total de 29.33 MB para 7 MB. Depois a janela fecha."
-    },
-    "rev:texturecraft:quickTake": {
-      "h": "1e9a4751ec88",
-      "t": "Comece do zero no **TextureCraft** se quiser pintar na textura plana e ver cada pincelada no modelo."
     }
   }
 }

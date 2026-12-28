@@ -643,10 +643,6 @@
     "rev:ghostty:story:one-result.b[1].img[0].alt": {
       "t": "fieldnotes prompts पर तीन synthetic commands वाला Ghostty 1.4.0 terminal, जिसमें Command-triple-click के बाद केवल दूसरे command की तीन output lines highlight हैं, जबकि command line, prompts और पड़ोसी outputs बिना चुने रहती हैं",
       "h": "8677792ab28b"
-    },
-    "rev:ghostty:quickTake": {
-      "h": "22054268c8e5",
-      "t": "ड्रॉप-डाउन शॉर्टकट वाले Mac टर्मिनल के लिए **Ghostty** आज़माएँ। Linux पर फिर खोलने के बाद पैन लेआउट दोबारा बनाने पड़ेंगे।"
     }
   }
 }

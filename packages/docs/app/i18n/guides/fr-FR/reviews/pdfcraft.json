@@ -580,10 +580,6 @@
       "h": "baf2be633c1c",
       "t": "PdfCraft web 0.23.2 Remplir et signer sur un formulaire fictif WorkshopPermit.pdf où saisir un nom, une adresse, une date et une signature tapée inventés dans les quatre champs du formulaire remplit le formulaire vierge, puis annuler vide chaque champ"
     },
-    "rev:pdfcraft:quickTake": {
-      "h": "f85201d4a444",
-      "t": "Utilisez **PdfCraft** pour trier des pages et remplir des formulaires. Choisissez un autre outil pour masquer des informations sensibles."
-    },
     "rev:pdfcraft:v.bad[5]": {
       "h": "b0fa578969d2",
       "t": "**L’outil en ligne de commande écrase votre original par défaut.** Passez un nouveau nom de fichier si vous voulez laisser le PDF source intact."

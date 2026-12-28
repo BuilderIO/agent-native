@@ -515,10 +515,6 @@
     "rev:designcraft:story:data-merge.clip.alt": {
       "h": "ba6a834fcc8f",
       "t": "Édition web de DesignCraft ouvrant Window, Utilities et Data Merge affichant No data source, où cliquer Select Data Source n’ouvre aucun sélecteur de fichiers et affiche le message Pass csv, rows, or bytes from the control channel, puis fermer le panneau restaure la mise en page de l’invitation"
-    },
-    "rev:designcraft:quickTake": {
-      "h": "e9f34af098d5",
-      "t": "Essayez la pré-alpha de **DesignCraft** pour les publications livrées en PDF. Vérifiez les fichiers IDML dans InDesign avant de les transmettre."
     }
   }
 }

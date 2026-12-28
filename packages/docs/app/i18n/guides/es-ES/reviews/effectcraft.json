@@ -519,10 +519,6 @@
     "rev:effectcraft:story:title-over-video.clip.alt": {
       "h": "03702415ce75",
       "t": "Una película sobre la Noruega ártica abierta en EffectCraft. Las palabras Arctic Norway aparecen letra a letra sobre un río nevado, una línea más pequeña se desvanece en la parte inferior y luego el cabezal de reproducción vuelve al inicio."
-    },
-    "rev:effectcraft:quickTake": {
-      "h": "a565e6e3a9de",
-      "t": "**EffectCraft** exportó un MP4 corto en un Mac, pero volver a vincular el metraje puede dejarte con barras de color de vuelta en After Effects."
     }
   }
 }

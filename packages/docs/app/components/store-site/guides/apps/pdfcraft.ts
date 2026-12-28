@@ -16,8 +16,6 @@ export const pdfcraft: AppGuide = {
   id: "pdfcraft",
   name: "PdfCraft",
   path: "/apps/reviews/pdfcraft/",
-  quickTake:
-    "Use **PdfCraft** for sorting pages and filling forms. Choose another tool to redact sensitive information.",
   title: "PdfCraft review: Can you cancel Acrobat in 2027?",
   description:
     "PdfCraft is a free PDF editor for combining files, rearranging pages and filling forms. Changing one word shifted the layout in our test, and hidden text survived redaction.",

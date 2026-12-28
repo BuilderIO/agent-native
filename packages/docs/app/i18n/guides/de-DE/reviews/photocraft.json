@@ -751,10 +751,6 @@
     "rev:photocraft:story:removing-objects.clip.alt": {
       "h": "f8c755c8441d",
       "t": "PhotoCraft Web-Editor mit einem synthetischen Himmelsfoto, bei dem der Fleckreparaturpinsel einen kleinen dunklen Staubfleck aus dem offenen Himmel entfernt und ein Rückgängigmachen das Originalbild mit dem Fleck wiederherstellt"
-    },
-    "rev:photocraft:quickTake": {
-      "h": "d70b745ea29f",
-      "t": "Probiere **PhotoCraft** für persönliche Projekte mit vertrauten Photoshop-Tastenkürzeln. Speichere oft, solange die App in Alpha ist."
     }
   }
 }

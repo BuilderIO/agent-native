@@ -9,8 +9,6 @@ export const compositor: AppGuide = {
   id: "compositor",
   name: "Compositor",
   path: "/apps/reviews/compositor/",
-  quickTake:
-    "Choose **Compositor** for your own graphics on Apple silicon. Keep Photoshop for clients who expect editable PSDs.",
   title: "Compositor review 2027: Can it replace Photoshop?",
   intro:
     "A poster that’s ready to print today might still need **another round of edits in Photoshop** next month. Will your colors, lettering and layers survive the round trip?",

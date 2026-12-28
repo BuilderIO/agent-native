@@ -499,10 +499,6 @@
     "rev:texturecraft:story:game-textures.clip.alt": {
       "h": "5ed29f06f67e",
       "t": "Dans TextureCraft, Budget maps liste la mémoire nécessaire pour les textures d'un vase en briques et de son support. Choisir des formats compressés sans niveaux mip fait passer le total de 29.33 MB à 7 MB. La fenêtre se ferme ensuite."
-    },
-    "rev:texturecraft:quickTake": {
-      "h": "1e9a4751ec88",
-      "t": "Partez de zéro dans **TextureCraft** pour peindre sur une texture à plat et voir chaque coup de pinceau sur le modèle."
     }
   }
 }

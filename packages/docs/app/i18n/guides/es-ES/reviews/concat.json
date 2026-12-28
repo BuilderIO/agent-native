@@ -600,10 +600,6 @@
       "h": "5a33da67cb8e",
       "t": "Editor de escritorio Concat 0.2.15 con un proyecto sintético Trail-Cut donde arrastrar tres clips de color a la línea de tiempo los une seguidos, desplazar el cabezal hasta el tercer clip muestra su vista previa completa y borrar los clips vuelve a vaciar la línea de tiempo"
     },
-    "rev:concat:quickTake": {
-      "h": "2852e7f95701",
-      "t": "Prueba la beta de **Concat** para vídeos cortos que grabes tú mismo, sobre todo si reutilizas un estilo de subtítulos."
-    },
     "rev:concat:method[13][1]": {
       "h": "a89cfb4e586d",
       "t": "Intel IoT DevKit"

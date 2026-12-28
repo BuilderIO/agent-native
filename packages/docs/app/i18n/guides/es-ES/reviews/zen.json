@@ -631,10 +631,6 @@
     "rev:zen:slides[1].clip.alt": {
       "h": "b1180a643652",
       "t": "Zen se desplaza hacia abajo en un artículo sobre árboles urbanos hasta un gráfico de temperaturas y luego vuelve hacia la parte superior."
-    },
-    "rev:zen:quickTake": {
-      "h": "c0bbb160bf00",
-      "t": "Elige **Zen** para darle a cada proyecto su propio espacio. Las pestañas quedan a un lado aunque las prefieras arriba."
     }
   }
 }

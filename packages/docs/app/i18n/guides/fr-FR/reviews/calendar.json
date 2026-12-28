@@ -499,10 +499,6 @@
     "rev:calendar:story:week-planning.b[3].img[0].alt": {
       "h": "25c1d8a13c42",
       "t": "Une semaine synthétique dans Agent-Native Calendar affichant la barre latérale avec Scheduling, Meet with et My calendars, Find a new time dans le panneau d'événement, et le mod optionnel Conflict Preview suggérant 13 h et 14 h pour une réunion qui se chevauche"
-    },
-    "rev:calendar:quickTake": {
-      "h": "a220dc4c2619",
-      "t": "Utilisez **Agent-Native Calendar** pour planifier à votre bureau. Gardez Google Calendar pour les alertes téléphoniques et l’import d’événements récurrents."
     }
   }
 }

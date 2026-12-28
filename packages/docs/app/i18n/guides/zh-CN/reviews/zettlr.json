@@ -475,10 +475,6 @@
     "orig:typora:st:zettlr-chapters-in-zettlr.credit[0]": {
       "h": "fe8e421e0918",
       "t": "如何在 Zettlr 中设置项目"
-    },
-    "rev:zettlr:quickTake": {
-      "h": "8c5778df56bd",
-      "t": "长草稿且需要引用时请选择 **Zettlr**。开始写作前请开启自动保存。"
     }
   }
 }

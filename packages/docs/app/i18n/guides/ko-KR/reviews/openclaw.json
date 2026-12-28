@@ -687,10 +687,6 @@
     "rev:openclaw:story:browser-and-models.b[3].img[0].detail": {
       "h": "f873c1e1b69c",
       "t": "모델 설정"
-    },
-    "rev:openclaw:quickTake": {
-      "h": "01473202b838",
-      "t": "어시스턴트가 기억하는 내용을 일반 파일로 읽고 편집하고 싶다면 **OpenClaw**를 선택하세요."
     }
   }
 }

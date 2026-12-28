@@ -423,10 +423,6 @@
     "rev:mail:story:keyboard-triage.clip.alt": {
       "h": "40b6883c2cf5",
       "t": "Boîte de réception d’Agent-Native Mail sur un compte fictif où appuyer sur j descend dans la boîte au clavier, appuyer sur h ouvre le menu Remind me avec la semaine prochaine en surbrillance, puis appuyer sur Escape ferme le menu et revient à la boîte de réception"
-    },
-    "rev:mail:quickTake": {
-      "h": "d49155e367fa",
-      "t": "Essayez **Agent-Native Mail** pour les raccourcis clavier entre boîtes de réception. Cette version alpha nécessite une connexion internet."
     }
   }
 }

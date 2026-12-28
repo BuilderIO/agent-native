@@ -587,10 +587,6 @@
     "rev:syncthing:story:can-two-people-edit-the-same-file.b[3].img[0].detail": {
       "h": "d053d72a81a0",
       "t": "أحدث التغييرات"
-    },
-    "rev:syncthing:quickTake": {
-      "h": "61931a1fc8cc",
-      "t": "فعّل إصدارات الملفات في **Syncthing** إذا أردت طريقًا للعودة من حذف عرضي. الحذف يتزامن أيضًا."
     }
   }
 }

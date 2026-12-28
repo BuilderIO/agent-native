@@ -451,10 +451,6 @@
     "rev:helio:story:scales.clip.alt": {
       "h": "8178f9032b6c",
       "t": "Helio 3.18 für Mac mit seiner eingebauten Demo-Melodie, die Abschnitte in A-Dorisch und A-Ionisch zeigt, bei dem das Wechseln der A-Dorisch-Tonart zu A-Phrygisch die hervorgehobenen Zeilen bei unbewegten Noten ändert und das Zurückwechseln dann A-Dorisch wiederherstellt"
-    },
-    "rev:helio:quickTake": {
-      "h": "26feb28554ab",
-      "t": "Probiere auf dem Mac in **Helio** ein anderes Ende und kehre zu einer gespeicherten Version zurück. Nimm Gesang anderswo auf."
     }
   }
 }

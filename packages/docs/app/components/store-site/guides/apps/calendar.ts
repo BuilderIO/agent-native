@@ -6,8 +6,6 @@ export const calendar: AppGuide = {
   id: "calendar",
   name: "Agent-Native Calendar",
   path: "/apps/reviews/calendar/",
-  quickTake:
-    "Use **Agent-Native Calendar** for planning at your desk. Keep Google Calendar for phone alerts and importing recurring events.",
   title: "Agent-Native Calendar review 2027: Worth adding to Google Calendar?",
   description:
     "Agent-Native Calendar adds multi-account planning, slot finding and booking links on top of Google Calendar. See what it adds and where Google Calendar wins.",

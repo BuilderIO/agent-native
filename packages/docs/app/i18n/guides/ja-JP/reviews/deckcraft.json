@@ -515,10 +515,6 @@
     "rev:deckcraft:story:copy-and-paste-in-deckcraft.clip.alt": {
       "h": "0424a72cc18a",
       "t": "スライド1で Northern Lights タイトルが選択された DeckCraft ウェブエディターで、Command-V が一致する書式でプレーンテキスト Aurora Season Guide を貼り付け、元に戻すと Northern Lights に復元されます"
-    },
-    "rev:deckcraft:quickTake": {
-      "h": "d068a7bc4e87",
-      "t": "発表用コンピューターでリハーサルしてください。**DeckCraft**のWeb版では、インストール済みのフォントは使えません。"
     }
   }
 }

@@ -14,8 +14,6 @@ export const wordcraft: AppGuide = {
   id: "wordcraft",
   name: "WordCraft",
   path: "/apps/reviews/wordcraft/",
-  quickTake:
-    "Use **WordCraft** for solo drafts. Save before reloading the web edition because there’s no version history to fall back on.",
   title: "WordCraft review 2027: A free Microsoft Word alternative",
   description:
     "WordCraft is a free word processor with Word’s tabs, styles and review tools, for documents you write and edit on your own. It can’t run Word macros or edit live with colleagues.",

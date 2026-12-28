@@ -7,8 +7,6 @@ export const appflowy: AppGuide = {
   id: "appflowy",
   name: "AppFlowy",
   path: "/apps/reviews/appflowy/",
-  quickTake:
-    "Choose **AppFlowy** for offline work without an account. Sharing a workspace in the cloud takes more setup.",
   title: "AppFlowy review: can you have Notion without the cloud?",
   description:
     "AppFlowy suits people who like how Notion works but want their notes on their own computer. Keep Notion if other people depend on your workspace.",

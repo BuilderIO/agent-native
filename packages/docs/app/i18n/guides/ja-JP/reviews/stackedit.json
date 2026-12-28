@@ -491,10 +491,6 @@
     "rev:stackedit:story:math-in-stackedit.clip.alt": {
       "h": "bd0e52efa895",
       "t": "Markdown ペインに v = lambda f のディスプレイ数式ブロックを入力するとライブプレビューに KaTeX 数式がレンダリングされる StackEdit の分割エディターで、ブロックを削除するとシードノートに戻ります"
-    },
-    "rev:stackedit:quickTake": {
-      "h": "22cd3e633b13",
-      "t": "短いMarkdown下書きには**StackEdit**を選び、ファイルの横にある画像はインポート時に残されることを覚えておいてください。"
     }
   }
 }

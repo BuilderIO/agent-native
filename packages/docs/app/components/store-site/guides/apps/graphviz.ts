@@ -17,8 +17,6 @@ export const graphviz: AppGuide = {
   id: "graphviz",
   name: "Graphviz Online",
   path: "/apps/reviews/graphviz/",
-  quickTake:
-    "Choose **Graphviz Online** when your diagram starts as a list of connections. Keep sensitive diagrams off shared links.",
   title:
     "Graphviz Online review 2027: A free OmniGraffle alternative for network diagrams",
   description:

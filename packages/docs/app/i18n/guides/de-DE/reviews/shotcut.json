@@ -720,10 +720,6 @@
       "h": "b9e4517790a9",
       "t": "Shotcut in einem vertikalen 9:16-Projekt mit einem breiten Ballonclip auf der Timeline, bei dem das Ändern von Position X unter Size, Position & Rotate von -545 auf -260 den Ballon im vertikalen Rahmen zentriert und die Wiederherstellung von -545 dann zur ursprünglichen Rahmung zurückkehrt"
     },
-    "rev:shotcut:quickTake": {
-      "h": "69af6acb4271",
-      "t": "Wähle **Shotcut** für Videos, die du selbst fertigstellst. Behalte Premiere zum Umschalten zwischen Kameraeinstellungen in einem Multicam-Schnitt."
-    },
     "rev:shotcut:qa[6][0]": {
       "h": "e64637cac87d",
       "t": "Kann ein Skript oder ein KI-Assistent meine Shotcut-Timeline bearbeiten?"

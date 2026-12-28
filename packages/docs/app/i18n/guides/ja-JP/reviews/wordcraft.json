@@ -716,10 +716,6 @@
       "h": "40d9ecb51e45",
       "t": "架空の Winter Light Archive Report を表示する WordCraft ウェブ 0.21.0 で、References と Table of Contents がドキュメント冒頭の見出しから Automatic Table 1 目次を構築し、元に戻すと消えて元の表示に戻ります"
     },
-    "rev:wordcraft:quickTake": {
-      "h": "016a3d1f4058",
-      "t": "**WordCraft** は単独の下書きに使ってください。ウェブ版を再読み込みする前に保存してください。元に戻せるバージョン履歴がないためです。"
-    },
     "rev:wordcraft:v.bad[3]": {
       "h": "234b618dbc1b",
       "t": "**ページ番号は Word と異なることがあります。** 長い表により、予算が数ページ伸びました。"

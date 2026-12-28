@@ -567,10 +567,6 @@
     "rev:t3:story:several-models.b[1].img[0].detail": {
       "h": "8ab35adb3477",
       "t": "Sélecteur multi-modèles"
-    },
-    "rev:t3:quickTake": {
-      "h": "e3eda3bd9ebb",
-      "t": "Utilisez **T3 Code** pour répondre aux agents depuis votre téléphone pendant que votre ordinateur reste allumé."
     }
   }
 }

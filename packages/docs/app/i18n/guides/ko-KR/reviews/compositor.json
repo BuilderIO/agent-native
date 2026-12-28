@@ -695,10 +695,6 @@
     "rev:compositor:story:daily-editing.clip.alt": {
       "h": "131851b927e3",
       "t": "Mac용 Compositor 1.9.5에서 바다와 모래 그라데이션, 태양 원반, WORKSHOP 제목 텍스트 레이어로 만든 합성 레이어 포스터를 보여주며 제목을 더블 클릭하고 ATELIER를 입력하면 레이어 이름은 WORKSHOP으로 유지된 채 캔버스 단어가 편집되고, 실행 취소하면 WORKSHOP으로 복원됩니다"
-    },
-    "rev:compositor:quickTake": {
-      "h": "99034c589d6d",
-      "t": "Apple silicon에서 내 그래픽에는 **Compositor**를 선택하세요. 편집 가능한 PSD를 기대하는 고객에게는 Photoshop을 유지하세요."
     }
   }
 }

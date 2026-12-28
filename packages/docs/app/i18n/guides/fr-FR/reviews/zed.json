@@ -887,10 +887,6 @@
     "rev:zed:story:changes.clip.alt": {
       "h": "085932ece36e",
       "t": "L’éditeur Zed avec un fichier schedule.ts fictif où modifier rounds de 6 à 8 et enregistrer illumine la gouttière git, ouvrir git diff affiche Uncommitted Changes côte à côte, puis annuler et enregistrer restaure rounds 6"
-    },
-    "rev:zed:quickTake": {
-      "h": "9b9a0673bc49",
-      "t": "Essayez **Zed** pour le débogage intégré de Python et TypeScript. Vous pouvez commencer à modifier sans compte."
     }
   }
 }

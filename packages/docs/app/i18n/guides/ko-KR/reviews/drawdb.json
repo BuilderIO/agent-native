@@ -595,10 +595,6 @@
     "rev:drawdb:story:type-or-click.clip.alt": {
       "h": "8c9fdff7cb34",
       "t": "두 표 다이어그램 옆에 authors와 books DBML이 있는 drawDB 편집기에서 loans 표 블록을 입력하면 loans 카드와 books로의 외래 키가 실시간으로 추가되고, 실행 취소하면 두 표 다이어그램으로 복원됩니다"
-    },
-    "rev:drawdb:quickTake": {
-      "h": "fb92353ba208",
-      "t": "계정 없이 **drawDB**에서 스케치하세요. 브라우저를 바꾸기 전에 프로젝트 복사본을 내려받으세요."
     }
   }
 }

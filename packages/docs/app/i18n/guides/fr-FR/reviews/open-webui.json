@@ -723,10 +723,6 @@
     "rev:open-webui:story:extra-setup.clip.alt": {
       "h": "436d70387991",
       "t": "Page Web Search des Admin Settings d’Open WebUI 0.14.3 dans une instance isolée où l’activation de Enable Web Search affiche le commutateur Web Search Confirmation, le sélecteur fermé Web Search Engine, Search Limits et Domain Filter List, puis sa désactivation les masque à nouveau sans saisir de clés API, sans choisir de moteur et sans lancer de recherche"
-    },
-    "rev:open-webui:quickTake": {
-      "h": "3e8bb06f2062",
-      "t": "Choisissez **Open WebUI** pour le chat local. L’édition complète offre la recherche de documents que l’édition installée laisse de côté."
     }
   }
 }

@@ -603,10 +603,6 @@
     "rev:solidcraft:story:inspect-a-section.clip.alt": {
       "h": "c2f9cf3ad4cd",
       "t": "SolidCraft zeigt sein eingebautes Sample-Plate-Teil, bei dem das Öffnen von Section Analysis mit 25 mm einen schraffierten Schnitt durch die zentrale Bossbohrung und beide Seitenlöcher legt, sodass jedes Loch sichtbar durchgehend offen ist, und das Schließen des Schnitts dann die massive Platte wiederherstellt"
-    },
-    "rev:solidcraft:quickTake": {
-      "h": "16341e257613",
-      "t": "Nutze **SolidCraft** für Teile, die du an einen Slicer schickst. Wähle die Desktop-App für eine direkte Verbindung."
     }
   }
 }

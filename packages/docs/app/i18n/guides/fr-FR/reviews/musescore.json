@@ -451,10 +451,6 @@
     "rev:musescore:story:notation-and-parts.clip.alt": {
       "h": "068622363608",
       "t": "MuseScore Studio affiche une partition à cordes fictive en quatre parties où ouvrir File puis Export affiche la boîte de dialogue d’export avec des cases pour Main score et les parties, puis Cancel ramène à la partition au repos"
-    },
-    "rev:musescore:quickTake": {
-      "h": "e57d8c2e23bf",
-      "t": "Écrivez gratuitement des partitions orchestrales complètes dans **MuseScore Studio**. Prévoyez du temps pour placer vous-même les tournes de page aux pauses."
     }
   }
 }

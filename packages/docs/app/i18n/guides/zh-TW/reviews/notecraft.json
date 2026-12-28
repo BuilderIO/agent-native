@@ -388,10 +388,6 @@
       "h": "3c8b445822ff",
       "t": "印刷文字搜尋結果"
     },
-    "rev:notecraft:quickTake": {
-      "h": "bf5e2c16bdff",
-      "t": "選擇 **NoteCraft** 在桌面資料夾中保存個人筆記。共享筆記本應放在別處。"
-    },
     "rev:notecraft:v.bad[4]": {
       "h": "056e50b9d2f0",
       "t": "**保留原始筆記本。** NoteCraft 的獨立匯入工具可轉換 OneNote 章節，但我們找不到將可編輯筆記本送回去的方法。"

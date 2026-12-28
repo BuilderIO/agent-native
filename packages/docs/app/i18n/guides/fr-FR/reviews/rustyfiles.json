@@ -555,10 +555,6 @@
     "rev:rustyfiles:slides[3].clip.alt": {
       "h": "7a7fb652d280",
       "t": "RustyFiles 1.3.3 parcourant le contenu d’une archive FieldKit.zip fictive sans l’extraire. L’enregistrement est accéléré."
-    },
-    "rev:rustyfiles:quickTake": {
-      "h": "81bde129cdd3",
-      "t": "Triez des photos côte à côte avec **RustyFiles** sur Mac. Gardez Finder pour AirDrop dans l’édition Agent-Native."
     }
   }
 }

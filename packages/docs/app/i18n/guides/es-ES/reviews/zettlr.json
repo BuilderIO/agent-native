@@ -475,10 +475,6 @@
     "orig:typora:st:zettlr-chapters-in-zettlr.credit[0]": {
       "h": "fe8e421e0918",
       "t": "Cómo configurar un proyecto en Zettlr"
-    },
-    "rev:zettlr:quickTake": {
-      "h": "8c5778df56bd",
-      "t": "Elige **Zettlr** para borradores largos con citas. Activa el autoguardado antes de empezar a escribir."
     }
   }
 }

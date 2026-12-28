@@ -927,10 +927,6 @@
     "rev:dbeaver:st:database-diagram.clip.alt": {
       "h": "cdb50637fefe",
       "t": "DBeaver Community avec une base de données de bibliothèque à trois tables déployée à gauche où créer un nouveau diagramme ouvre un diagramme ER reliant chapters, books et authors avec leurs colonnes et lignes de clés étrangères, puis fermer l’onglet ramène à la vue de départ"
-    },
-    "rev:dbeaver:quickTake": {
-      "h": "919dd00cea1b",
-      "t": "Explorez gratuitement des bases de données inconnues avec **DBeaver** Community. Avant de renommer une colonne, vérifiez les références dans votre SQL enregistré."
     }
   }
 }

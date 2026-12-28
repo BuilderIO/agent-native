@@ -511,10 +511,6 @@
     "rev:posthog:story:funnels.clip.alt": {
       "h": "64de09c79a2a",
       "t": "O PostHog no Linux mostra um funil de cadastro fictício. De 403 visitantes da página inicial, 42 chegaram à página de cadastro e 21 se cadastraram. O gráfico mostra que 361 visitantes abandonaram na primeira etapa. Selecionar essa etapa abre uma lista de visitantes."
-    },
-    "rev:posthog:quickTake": {
-      "h": "bb34ffd974f2",
-      "t": "Estime os custos do **PostHog** Cloud pela parcela de eventos ligados a usuários conhecidos. Eventos anônimos custam menos."
     }
   }
 }

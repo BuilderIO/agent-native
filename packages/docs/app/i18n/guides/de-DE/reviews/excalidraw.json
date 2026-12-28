@@ -576,10 +576,6 @@
       "h": "a5a1bd46d56b",
       "t": "Wir haben dieselbe Zeichnung in der selbst gehosteten Web-App als PNG und SVG mit aktiviertem und deaktiviertem Embed scene exportiert. Für jede Datei starteten wir Chromium unter Linux neu und zogen sie auf eine leere Zeichenfläche. File > Open haben wir nicht verwendet. Für die Kompatibilitätsnote zählt nur der Mermaid-Test."
     },
-    "rev:excalidraw:quickTake": {
-      "h": "882c939979ab",
-      "t": "Wählen Sie **Excalidraw** für schnelle gemeinsame Skizzen. Kostenlose Workshops brauchen einen anderen Weg für Abstimmungen und Zeitnahme."
-    },
     "rev:excalidraw:v.good[4]": {
       "h": "1077e26aa124",
       "t": "**Dort weitermachen, wo Sie aufgehört haben.** Ein verschobenes Kästchen und die daran befestigten Pfeile blieben nach dem erneuten Laden online an ihrem Platz."

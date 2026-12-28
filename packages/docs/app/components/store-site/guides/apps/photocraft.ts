@@ -15,8 +15,6 @@ export const photocraft: AppGuide = {
   id: "photocraft",
   name: "PhotoCraft",
   path: "/apps/reviews/photocraft/",
-  quickTake:
-    "Try **PhotoCraft** for personal projects with familiar Photoshop shortcuts. Save often while the app is in alpha.",
   title: "PhotoCraft review 2027: Can it replace Photoshop?",
   description:
     "PhotoCraft brings Photoshop’s layout, shortcuts and PSD workflow to a free early-alpha editor, without Photoshop plug-ins, Generative Fill or clean one-click cutouts.",

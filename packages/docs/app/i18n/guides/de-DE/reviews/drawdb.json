@@ -595,10 +595,6 @@
     "rev:drawdb:story:type-or-click.clip.alt": {
       "h": "8c9fdff7cb34",
       "t": "Der drawDB-Editor mit authors- und books-DBML neben einem Zwei-Tabellen-Diagramm, bei dem das Tippen eines loans-Tabellenblocks die loans-Karte und ihren Fremdschlüssel zu books live hinzufügt und Undo dann das Zwei-Tabellen-Diagramm wiederherstellt"
-    },
-    "rev:drawdb:quickTake": {
-      "h": "fb92353ba208",
-      "t": "Skizzieren Sie in **drawDB** ohne Konto. Laden Sie eine Projektkopie herunter, bevor Sie den Browser wechseln."
     }
   }
 }

@@ -435,10 +435,6 @@
     "rev:vikunja:story:repeating-in-vikunja.clip.alt": {
       "h": "6a12207e4538",
       "t": "Vikunja のタスク詳細には、そのタスクが2週間ごとに繰り返されることが示されています。"
-    },
-    "rev:vikunja:quickTake": {
-      "h": "15fc118ff564",
-      "t": "セルフホスト版 **Vikunja** では、日付はタスク内で編集してください。タイムラインのバーをドラッグしても、期限が変わらないことがあります。"
     }
   }
 }

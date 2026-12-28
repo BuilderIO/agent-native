@@ -515,10 +515,6 @@
     "rev:immich:story:share-an-album.clip.alt": {
       "h": "0e9823dae0f9",
       "t": "自托管 Immich 4.0.1 显示虚构的 Coastal Lights 相册，打开分享和选项并滚动创建链接表单可查看密码、过期、元数据、下载和上传选项，取消后返回相册且不创建链接"
-    },
-    "rev:immich:quickTake": {
-      "h": "003f752664a8",
-      "t": "用 **Immich** 托管你的家庭照片。它的网页编辑器可以裁剪、旋转和翻转图片。"
     }
   }
 }

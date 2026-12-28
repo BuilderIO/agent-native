@@ -867,10 +867,6 @@
     "rev:lightcraft:story:develop-and-export.b[8].img[0].detail": {
       "h": "4ce2a4a515e5",
       "t": "Bibliothekssicherung"
-    },
-    "rev:lightcraft:quickTake": {
-      "h": "e60e07263823",
-      "t": "Get ist für **LightCraft** pausiert, nachdem große RAW-Exporte die Alpha-Version abstürzen ließen. Kleinere Stapel funktionierten in unseren Tests."
     }
   }
 }

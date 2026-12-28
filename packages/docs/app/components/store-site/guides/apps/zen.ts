@@ -8,8 +8,6 @@ export const zen: AppGuide = {
   id: "zen",
   name: "Zen",
   path: "/apps/reviews/zen/",
-  quickTake:
-    "Choose **Zen** to give each project its own space. The tabs stay on the side even if you prefer them on top.",
   title: "Zen review 2027: Is it the new Arc?",
   description:
     "Zen groups tabs in spaces like Arc. Zen says its importer skips unpinned tabs.",

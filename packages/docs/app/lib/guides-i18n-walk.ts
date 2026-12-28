@@ -208,7 +208,6 @@ const review = fields(
     ...words(
       "title",
       "edition",
-      "quickTake",
       "intro",
       "launch",
       "speed",

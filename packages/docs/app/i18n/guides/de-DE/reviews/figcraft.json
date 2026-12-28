@@ -512,10 +512,6 @@
       "h": "8bdfbd742036",
       "t": "GitHub, 2026"
     },
-    "rev:figcraft:quickTake": {
-      "h": "35626aa53499",
-      "t": "Die Alpha von **FigCraft** lässt Sie Bildschirme zu einem Prototyp verknüpfen. Ohne Live-Zusammenarbeit vereinbaren Sie, wer die neueste Datei behält."
-    },
     "rev:figcraft:method[4][0]": {
       "h": "14aac4ad2678",
       "t": "In der öffentlichen Web-App von FigCraft konnten zwei Browser über einen nicht ablaufenden Code gemeinsam bearbeiten. Die Wiederverwendung einer veröffentlichten Bibliothek in einer anderen Datei konnten wir nicht bestätigen. Die Agent-Native-Edition blockiert diesen Server."

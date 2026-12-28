@@ -567,10 +567,6 @@
     "rev:t3:story:several-models.b[1].img[0].detail": {
       "h": "8ab35adb3477",
       "t": "다중 모델 선택기"
-    },
-    "rev:t3:quickTake": {
-      "h": "e3eda3bd9ebb",
-      "t": "컴퓨터를 켜 둔 채 휴대폰으로 **T3 Code**에서 에이전트에게 답하세요."
     }
   }
 }

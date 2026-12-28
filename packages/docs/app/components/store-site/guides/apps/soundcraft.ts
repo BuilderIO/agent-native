@@ -8,8 +8,6 @@ export const soundcraft: AppGuide = {
   id: "soundcraft",
   name: "SoundCraft",
   path: "/apps/reviews/soundcraft/",
-  quickTake:
-    "Mix existing WAV files in **SoundCraft**. Record voices elsewhere because the installed edition can’t use a microphone.",
   title: "SoundCraft review: Can it replace Audition in 2027?",
   description:
     "SoundCraft is a free, open-source mixing studio for finishing a show from clean voices and music. Rescuing noisy recordings and shared team sessions are where Audition differs.",

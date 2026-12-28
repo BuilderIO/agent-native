@@ -19,8 +19,6 @@ export const openpencil: AppGuide = {
   name: "OpenPencil",
   path: "/apps/reviews/openpencil/",
   opensWithClip: true,
-  quickTake:
-    "Use **OpenPencil** for offline design without an account. Keep Figma for prototypes that link whole screens.",
   title: "OpenPencil review 2027: Can it replace Figma?",
   description:
     "OpenPencil lets you edit local Figma files for free. See how it handles design changes and where you’ll miss prototypes, plugins and team libraries.",

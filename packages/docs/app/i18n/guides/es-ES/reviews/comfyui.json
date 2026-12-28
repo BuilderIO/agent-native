@@ -551,10 +551,6 @@
     "rev:comfyui:story:many-pictures.b[2].img[1].detail": {
       "h": "3fb0cf8301a2",
       "t": "ComfyUI API 600x450"
-    },
-    "rev:comfyui:quickTake": {
-      "h": "dd6cf978e088",
-      "t": "Elige **ComfyUI** para trabajo repetible con modelos locales. Midjourney es más sencillo para probar ideas desde una instrucción."
     }
   }
 }

@@ -599,10 +599,6 @@
     "rev:squoosh:story:formats-and-limits.clip.alt": {
       "h": "ef26d0b3880a",
       "t": "Squoosh는 200 kB 제한에 맞춰 사진을 191 kB로 맞춥니다."
-    },
-    "rev:squoosh:quickTake": {
-      "h": "60506a41c3f6",
-      "t": "손으로 다듬을 가치가 있는 이미지 한 장에는 **Squoosh**를 쓰고, 폴더 전체에는 TinyPNG가 더 쉽습니다."
     }
   }
 }

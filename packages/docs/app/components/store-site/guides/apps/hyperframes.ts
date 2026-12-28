@@ -10,8 +10,6 @@ export const hyperframes: AppGuide = {
   id: "hyperframes",
   name: "HyperFrames",
   path: "/apps/reviews/hyperframes/",
-  quickTake:
-    "Use **HyperFrames** for videos you generate from data. Keep After Effects for green-screen work.",
   title: "HyperFrames review: Can it replace After Effects in 2027?",
   description:
     "HyperFrames turns a web page into finished video, so the same animated template can be re-rendered with new words or numbers. Keep After Effects for compositing and .aep projects.",

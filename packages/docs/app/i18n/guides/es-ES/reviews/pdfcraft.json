@@ -580,10 +580,6 @@
       "h": "baf2be633c1c",
       "t": "PdfCraft web 0.23.2 Rellenar y firmar en un formulario ficticio WorkshopPermit.pdf donde escribir un nombre, una dirección, una fecha y una firma tecleada inventados en los cuatro campos del formulario rellena el formulario en blanco y deshacer borra cada campo de nuevo"
     },
-    "rev:pdfcraft:quickTake": {
-      "h": "f85201d4a444",
-      "t": "Usa **PdfCraft** para ordenar páginas y rellenar formularios. Elige otra herramienta para tachar información sensible."
-    },
     "rev:pdfcraft:v.bad[5]": {
       "h": "b0fa578969d2",
       "t": "**La herramienta de línea de comandos sobrescribe tu original de forma predeterminada.** Pasa un nombre de archivo nuevo si quieres dejar el PDF fuente intacto."

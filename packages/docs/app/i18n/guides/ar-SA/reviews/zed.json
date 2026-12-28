@@ -887,10 +887,6 @@
     "rev:zed:story:changes.clip.alt": {
       "h": "085932ece36e",
       "t": "محرر Zed مع ملف schedule.ts خيالي حيث تضيء تعديلات rounds من 6 إلى 8 وحفظها هامش git، ويُظهر فتح git diff تغييرات Uncommitted جنبًا إلى جنب، ثم يعيد التراجع والحفظ rounds 6"
-    },
-    "rev:zed:quickTake": {
-      "h": "9b9a0673bc49",
-      "t": "جرّب **Zed** للتصحيح المدمج في Python وTypeScript. يمكنك بدء التحرير من دون حساب."
     }
   }
 }

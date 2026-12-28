@@ -643,10 +643,6 @@
     "rev:ghostty:story:one-result.b[1].img[0].alt": {
       "t": "Terminal Ghostty 1.4.0 con tres comandos sintéticos en prompts fieldnotes, donde solo las tres líneas de salida del segundo comando están resaltadas tras Command-triple-click, mientras la línea de comando, los prompts y las salidas vecinas permanecen sin seleccionar",
       "h": "8677792ab28b"
-    },
-    "rev:ghostty:quickTake": {
-      "h": "22054268c8e5",
-      "t": "Prueba **Ghostty** como terminal para Mac con un atajo desplegable. En Linux tendrás que reconstruir los diseños de paneles al reabrir."
     }
   }
 }

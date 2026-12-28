@@ -595,10 +595,6 @@
     "rev:brave:story:can-i-bring-everything-from-chrome.b[3].img[0].detail": {
       "h": "64759ebf5596",
       "t": "Opções de importação"
-    },
-    "rev:brave:quickTake": {
-      "h": "5553f135ff1f",
-      "t": "Escolha o **Brave** pelo bloqueador de anúncios integrado. Fique com o Chrome se depende da Conta do Google para sincronizar os dispositivos."
     }
   }
 }

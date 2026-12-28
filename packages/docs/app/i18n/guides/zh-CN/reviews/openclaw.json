@@ -687,10 +687,6 @@
     "rev:openclaw:story:browser-and-models.b[3].img[0].detail": {
       "h": "f873c1e1b69c",
       "t": "模型设置"
-    },
-    "rev:openclaw:quickTake": {
-      "h": "01473202b838",
-      "t": "如果你想在普通文件中阅读和编辑助手记住的内容，请选择 **OpenClaw**。"
     }
   }
 }

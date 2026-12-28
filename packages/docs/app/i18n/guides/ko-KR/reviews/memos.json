@@ -552,10 +552,6 @@
       "h": "96e9a0f5e94d",
       "t": "Memos에서는 메모를 이미지나 링크로 공유할 수 있습니다."
     },
-    "rev:memos:quickTake": {
-      "h": "4ff22562c05d",
-      "t": "빠른 개인 메모에는 **Memos**를 쓰세요. 모두 항목을 체크해야 한다면 공유 체크리스트는 다른 곳에 두세요."
-    },
     "rev:memos:v.bad[3]": {
       "h": "e2ba5e96b6cc",
       "t": "**Apple Notes 아카이브를 가져올 방법은 없습니다.** Memos 가져오기 페이지는 자체 ZIP 백업을 예상하며 저희의 Apple Notes Markdown 파일을 거부했습니다."

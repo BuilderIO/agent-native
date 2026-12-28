@@ -751,10 +751,6 @@
     "rev:photocraft:story:removing-objects.clip.alt": {
       "h": "f8c755c8441d",
       "t": "PhotoCraft 웹 편집기에서 합성 하늘 사진의 열린 하늘에서 스팟 복원 브러시가 작은 어두운 먼지 얼룩을 제거하고 실행 취소하면 얼룩이 있는 원래 이미지로 돌아갑니다"
-    },
-    "rev:photocraft:quickTake": {
-      "h": "d70b745ea29f",
-      "t": "익숙한 Photoshop 단축키로 개인 프로젝트를 시도하려면 **PhotoCraft**를 사용하세요. 앱이 알파인 동안 자주 저장하세요."
     }
   }
 }

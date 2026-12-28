@@ -716,10 +716,6 @@
       "h": "40d9ecb51e45",
       "t": "WordCraft web 0.21.0 con un informe ficticio Winter Light Archive donde References y Table of Contents construye una tabla de contenido Automatic Table 1 desde los encabezados al principio del documento, y luego deshacer la quita de vuelta a la vista inicial"
     },
-    "rev:wordcraft:quickTake": {
-      "h": "016a3d1f4058",
-      "t": "Usa **WordCraft** para borradores en solitario. Guarda antes de recargar la edición web porque no hay historial de versiones al que recurrir."
-    },
     "rev:wordcraft:v.bad[3]": {
       "h": "234b618dbc1b",
       "t": "**Los números de página pueden diferir de los de Word.** Las tablas largas alargaron un presupuesto varias páginas."

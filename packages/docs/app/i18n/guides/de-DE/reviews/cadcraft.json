@@ -543,10 +543,6 @@
     "rev:cadcraft:story:draft-a-panel.clip.alt": {
       "h": "0d8051efb8d0",
       "t": "Die CADCraft-Webapp mit der synthetischen Jubilee-back-panel-DXF, bei der der Hatch-Dialog mit voreingestelltem ANSI31 einen Innenpunkt wählt und die Platte mit Schraffur füllt, wobei jedes Loch, jeder Schlitz und Ausschnitt frei bleibt, mit dem Rad hinein- und herauszoomt, dann die Schraffur über Properties cyan einfärbt und zweifaches Undo die schlichte Platte wiederherstellt"
-    },
-    "rev:cadcraft:quickTake": {
-      "h": "e44968383361",
-      "t": "Nutze **CADCraft** für persönliche DXF-Pläne, die du als PDF druckst. Es ist noch Pre-Alpha, und die installierte Webedition kann keine DWGs öffnen."
     }
   }
 }

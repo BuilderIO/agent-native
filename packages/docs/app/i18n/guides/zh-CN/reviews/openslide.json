@@ -444,10 +444,6 @@
       "h": "4b5740128a43",
       "t": "**最早把 465 页演示文稿做成 PDF 的是 PowerPoint。** PowerPoint 用了几秒，Open Slide 约九秒，DeckCraft 网页版将近四分钟。DeckCraft 保存 PowerPoint 文件比 PowerPoint 稍早，而 PowerPoint 最先打开演示文稿。此后，DeckCraft 的 PDF 导出速度提升到了大约两倍。"
     },
-    "rev:openslide:quickTake": {
-      "h": "24e4e6711523",
-      "t": "在 **Open Slide** 中手动搭建幻灯片，或让编程代理从终端起草。"
-    },
     "rev:openslide:qa[6][0]": {
       "h": "10661b8e3939",
       "t": "可以把 Open Slide 演示文稿分享为网页吗？"

@@ -579,10 +579,6 @@
     "rev:librecad:story:zoom-to-detail.clip.alt": {
       "h": "308c89b95d4c",
       "t": "架空のスタジオの LibreCAD 間取り図。Window Zoom でキッチンアイランドを囲み、2410 の寸法を表示した後、Auto Zoom で全体図に戻ります。"
-    },
-    "rev:librecad:quickTake": {
-      "h": "b2b5c59e8081",
-      "t": "縮尺で描いた1枚のシートには **LibreCAD** を使ってください。クライアントがDWGで戻すことを求める場合はAutoCADを維持してください。"
     }
   }
 }

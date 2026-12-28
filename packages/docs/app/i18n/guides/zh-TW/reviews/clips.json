@@ -415,10 +415,6 @@
     "rev:clips:story:comments.clip.alt": {
       "h": "8832efe9f6f5",
       "t": "Agent-Native Clips 顯示一個虛構的 Juniper Supply 導覽畫面，暫停在開頭。點擊 0:08 留言時間戳，播放器會直接跳到 Delivery and settings，並在時間軸上標出該留言，接著往回拖曳即可回到開頭。"
-    },
-    "rev:clips:quickTake": {
-      "h": "0ae7ec90c185",
-      "t": "在 **Agent-Native Clips** 裡錄影前，請先檢查分享設定。新錄影預設公開。"
     }
   }
 }

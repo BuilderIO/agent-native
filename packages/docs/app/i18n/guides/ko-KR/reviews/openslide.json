@@ -444,10 +444,6 @@
       "h": "4b5740128a43",
       "t": "**465장 프레젠테이션의 PDF를 가장 먼저 만든 앱은 PowerPoint였습니다.** PowerPoint는 몇 초, Open Slide는 약 9초, DeckCraft 웹 버전은 거의 4분이 걸렸습니다. PowerPoint 파일 저장은 DeckCraft가 PowerPoint보다 조금 빨랐고, 프레젠테이션은 PowerPoint가 가장 먼저 열었습니다. 이후 DeckCraft의 PDF 내보내기는 약 두 배 빨라졌습니다."
     },
-    "rev:openslide:quickTake": {
-      "h": "24e4e6711523",
-      "t": "**Open Slide**에서 덱을 손으로 만들거나 터미널에서 코딩 에이전트에게 초안을 맡기세요."
-    },
     "rev:openslide:qa[6][0]": {
       "h": "10661b8e3939",
       "t": "Open Slide 프레젠테이션을 웹페이지로 공유할 수 있나요?"

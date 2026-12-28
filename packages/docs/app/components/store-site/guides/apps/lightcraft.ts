@@ -10,8 +10,6 @@ export const lightcraft: AppGuide = {
   name: "LightCraft",
   path: "/apps/reviews/lightcraft/",
   performance: lightroomPerformance.summary,
-  quickTake:
-    "Get is paused for **LightCraft** after large RAW exports crashed the alpha. Smaller batches worked in our tests.",
   title: "LightCraft review: Can it replace Lightroom in 2027?",
   description:
     "LightCraft has a familiar Lightroom layout. Large RAW exports crashed in the web edition we tested, so we’ve paused Get for now.",

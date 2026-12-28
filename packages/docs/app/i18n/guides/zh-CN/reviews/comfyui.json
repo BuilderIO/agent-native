@@ -551,10 +551,6 @@
     "rev:comfyui:story:many-pictures.b[2].img[1].detail": {
       "h": "3fb0cf8301a2",
       "t": "ComfyUI API 600x450"
-    },
-    "rev:comfyui:quickTake": {
-      "h": "dd6cf978e088",
-      "t": "需要用本地模型做可重复的工作时请选择 **ComfyUI**。从提示词尝试想法，Midjourney 更简单。"
     }
   }
 }

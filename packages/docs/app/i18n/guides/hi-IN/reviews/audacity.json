@@ -515,10 +515,6 @@
     "rev:audacity:story:voice-and-music.b[2].img[0].detail": {
       "h": "465045299b29",
       "t": "वॉल्यूम एनवेलप"
-    },
-    "rev:audacity:quickTake": {
-      "h": "188fc95826e8",
-      "t": "साक्षात्कार संपादन के लिए **Audacity** चुनें। अगर आप पूरे फ़ोल्डर पर वही प्रभाव लगाते हैं तो Audition काम आएगा।"
     }
   }
 }

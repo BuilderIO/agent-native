@@ -12,8 +12,6 @@ export const shotcut: AppGuide = {
   id: "shotcut",
   name: "Shotcut",
   path: "/apps/reviews/shotcut/",
-  quickTake:
-    "Choose **Shotcut** for videos you finish yourself. Keep Premiere for switching between camera angles in a multicamera edit.",
   title: "Shotcut review: Is it a good free Premiere Pro alternative in 2027?",
   description:
     "Shotcut suits people who make their own tutorials, talking heads and family films. Keep Premiere Pro if people send you its projects or you use several cameras.",

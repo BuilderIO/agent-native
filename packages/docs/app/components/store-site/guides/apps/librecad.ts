@@ -8,8 +8,6 @@ export const librecad: AppGuide = {
   id: "librecad",
   name: "LibreCAD",
   path: "/apps/reviews/librecad/",
-  quickTake:
-    "Use **LibreCAD** for a single sheet drawn to scale. Keep AutoCAD if the client needs a DWG back.",
   title: "LibreCAD review: Can it replace AutoCAD?",
   description:
     "LibreCAD draws 2D plans and parts you exchange as DXF and print as a scaled PDF sheet. See how its sheets, units and text survive a round trip.",

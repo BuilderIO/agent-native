@@ -867,10 +867,6 @@
     "rev:lightcraft:story:develop-and-export.b[8].img[0].detail": {
       "h": "4ce2a4a515e5",
       "t": "圖庫備份"
-    },
-    "rev:lightcraft:quickTake": {
-      "h": "e60e07263823",
-      "t": "**LightCraft** 的取得已暫停，因為大型 RAW 匯出讓 alpha 版當機了。我們的測試裡，小批量執行正常。"
     }
   }
 }

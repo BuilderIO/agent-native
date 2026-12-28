@@ -576,10 +576,6 @@
       "h": "a5a1bd46d56b",
       "t": "Exportamos el mismo dibujo como PNG y SVG con Embed scene activado y desactivado en la aplicación web autoalojada. Iniciamos Chromium en Linux por separado para cada archivo y lo soltamos en un lienzo vacío. No usamos File > Open. Solo la prueba de Mermaid cuenta para la nota de Compatibilidad."
     },
-    "rev:excalidraw:quickTake": {
-      "h": "882c939979ab",
-      "t": "Elige **Excalidraw** para bocetos compartidos rápidos. Los talleres gratuitos necesitan otra forma de votar y llevar el tiempo."
-    },
     "rev:excalidraw:v.good[4]": {
       "h": "1077e26aa124",
       "t": "**Retoma el trabajo donde lo dejaste.** Un cuadro movido y sus flechas conectadas permanecieron en su sitio después de recargar la página."

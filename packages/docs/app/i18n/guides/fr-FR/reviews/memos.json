@@ -552,10 +552,6 @@
       "h": "96e9a0f5e94d",
       "t": "Memos permet de partager une note sous forme d'image ou de lien."
     },
-    "rev:memos:quickTake": {
-      "h": "4ff22562c05d",
-      "t": "Utilisez **Memos** pour des notes personnelles rapides. Gardez les listes partagées ailleurs si tout le monde doit cocher des éléments."
-    },
     "rev:memos:v.bad[3]": {
       "h": "e2ba5e96b6cc",
       "t": "**Aucune entrée pour les archives Apple Notes.** La page d’import de Memos attend sa propre sauvegarde ZIP et a rejeté nos fichiers Markdown Apple Notes."

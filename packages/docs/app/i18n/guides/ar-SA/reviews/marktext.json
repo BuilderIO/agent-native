@@ -487,10 +487,6 @@
     "rev:marktext:story:export-in-marktext.clip.alt": {
       "h": "ebd389eb034e",
       "t": "MarkText 0.24.0 على Linux يفتح File ثم Export ثم Export as HTML على ملاحظة تنزه خيالية لعرض مربع حوار Export Options مع تبويبات Page وStyle وTheme وTable of Contents، ثم يغلقه عائدًا إلى المحرر"
-    },
-    "rev:marktext:quickTake": {
-      "h": "16a5261c26f9",
-      "t": "اختر **MarkText** للملاحظات التي تعرض التنسيق أثناء الكتابة. منع جهاز Mac لدينا التنزيل غير الموقّع."
     }
   }
 }

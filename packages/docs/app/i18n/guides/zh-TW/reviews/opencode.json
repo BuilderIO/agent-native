@@ -679,10 +679,6 @@
     "rev:opencode:story:models.clip.alt": {
       "h": "a0b8cac8d05f",
       "t": "Linux 版 OpenCode 2.6.7 終端機在虛構筆記工作區中，用其 leader 鍵開啟模型選擇器會列出未登入的模型目錄並有選定項，然後按下 Escape 關閉選擇器回到提示字元"
-    },
-    "rev:opencode:quickTake": {
-      "h": "79085467a85d",
-      "t": "使用 **OpenCode** 將不同的程式任務交給不同的模型，包括在你自己電腦上執行的模型。"
     }
   }
 }

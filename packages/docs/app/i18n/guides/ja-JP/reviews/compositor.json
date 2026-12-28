@@ -695,10 +695,6 @@
     "rev:compositor:story:daily-editing.clip.alt": {
       "h": "131851b927e3",
       "t": "Mac 用 Compositor 1.9.5 で海と砂のグラデーション、太陽円盤、WORKSHOP 見出しテキストレイヤーからなる合成レイヤーポスターを表示し、見出しをダブルクリックして ATELIER と入力するとレイヤー名が WORKSHOP のままキャンバスの単語が編集され、元に戻すと WORKSHOP に復元されます"
-    },
-    "rev:compositor:quickTake": {
-      "h": "99034c589d6d",
-      "t": "Apple siliconでの自分のグラフィックスには **Compositor** を選んでください。編集可能なPSDを期待するクライアントにはPhotoshopを残してください。"
     }
   }
 }

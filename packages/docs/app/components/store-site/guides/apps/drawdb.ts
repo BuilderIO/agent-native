@@ -15,8 +15,6 @@ export const drawdb: AppGuide = {
   id: "drawdb",
   name: "drawDB",
   path: "/apps/reviews/drawdb/",
-  quickTake:
-    "Sketch in **drawDB** without an account. Download a project copy before switching browsers.",
   title: "drawDB review: Can it replace dbdiagram.io?",
   description:
     "drawDB is a free, open-source database designer you can use in the browser without an account. Free diagrams stay in one browser, and live editing with colleagues costs extra.",

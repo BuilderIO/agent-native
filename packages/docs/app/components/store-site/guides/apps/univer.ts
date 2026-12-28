@@ -12,8 +12,6 @@ export const univer: AppGuide = {
   id: "univer",
   name: "Univer Sheets",
   path: "/apps/reviews/univer/",
-  quickTake:
-    "Choose **Univer Sheets** to build a spreadsheet into your website. Budget for a paid plan if customers need charts.",
   title: "Univer Sheets review: a free spreadsheet for your own app",
   description:
     "Univer Sheets embeds a free spreadsheet in your own web app, with formulas, sorting, filtering, comments and color rules. Excel files, charts and live editing are paid features, from $99 a month.",

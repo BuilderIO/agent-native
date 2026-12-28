@@ -911,10 +911,6 @@
     "rev:code-server:story:extensions.clip.alt": {
       "h": "d97fcd8aec76",
       "t": "code-server में Pylance खोजने पर कोई एक्सटेंशन नहीं मिलता है।"
-    },
-    "rev:code-server:quickTake": {
-      "h": "96b80f33c863",
-      "t": "विभिन्न उपकरणों से पहुँच के लिए **VS Code (OSS)** खुद होस्ट करें। उस पहुँच की सुरक्षा करें क्योंकि आगंतुक होस्ट पर कमांड चला सकते हैं।"
     }
   }
 }

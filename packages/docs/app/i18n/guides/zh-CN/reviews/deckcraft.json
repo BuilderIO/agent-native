@@ -515,10 +515,6 @@
     "rev:deckcraft:story:copy-and-paste-in-deckcraft.clip.alt": {
       "h": "0424a72cc18a",
       "t": "DeckCraft 网页版编辑器里第 1 张幻灯片选中了 Northern Lights 标题，Command-V 会以匹配样式粘贴纯文本 Aurora Season Guide，然后撤销恢复 Northern Lights"
-    },
-    "rev:deckcraft:quickTake": {
-      "h": "d068a7bc4e87",
-      "t": "请在演示电脑上预演。**DeckCraft** 的网页版无法使用你已安装的字体。"
     }
   }
 }

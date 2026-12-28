@@ -867,10 +867,6 @@
     "rev:lightcraft:story:develop-and-export.b[8].img[0].detail": {
       "h": "4ce2a4a515e5",
       "t": "Library backup"
-    },
-    "rev:lightcraft:quickTake": {
-      "h": "e60e07263823",
-      "t": "**LightCraft** के लिए Get रुका है क्योंकि बड़े RAW निर्यातों ने अल्फ़ा को क्रैश कर दिया था। हमारे परीक्षणों में छोटे बैच चले।"
     }
   }
 }

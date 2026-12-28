@@ -487,10 +487,6 @@
     "rev:marktext:story:export-in-marktext.clip.alt": {
       "h": "ebd389eb034e",
       "t": "Linux 上的 MarkText 0.24.0 在一篇虚构的徒步笔记上打开 File、Export 和 Export as HTML，显示带有 Page、Style、Theme 和 Table of Contents 标签页的 Export Options 对话框，然后关闭回到编辑器"
-    },
-    "rev:marktext:quickTake": {
-      "h": "16a5261c26f9",
-      "t": "选择 **MarkText** 来写能实时显示格式的笔记。我们的 Mac 拦截了未签名的下载。"
     }
   }
 }

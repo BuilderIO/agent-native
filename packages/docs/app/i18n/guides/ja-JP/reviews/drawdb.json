@@ -595,10 +595,6 @@
     "rev:drawdb:story:type-or-click.clip.alt": {
       "h": "8c9fdff7cb34",
       "t": "2テーブル図の横に authors と books の DBML を表示する drawDB エディターで、loans テーブルブロックを入力すると loans カードと books への外部キーがライブで追加され、元に戻すと2テーブル図に戻ります"
-    },
-    "rev:drawdb:quickTake": {
-      "h": "fb92353ba208",
-      "t": "アカウントなしで**drawDB**でスケッチできます。ブラウザを切り替える前にプロジェクトのコピーをダウンロードしてください。"
     }
   }
 }

@@ -927,10 +927,6 @@
     "rev:dbeaver:st:database-diagram.clip.alt": {
       "h": "cdb50637fefe",
       "t": "DBeaver Community con una base de datos de biblioteca de tres tablas expandida a la izquierda donde crear un diagrama nuevo abre un diagrama ER que conecta chapters, books y authors con sus columnas y líneas de clave externa, y luego cerrar la pestaña vuelve a la vista inicial"
-    },
-    "rev:dbeaver:quickTake": {
-      "h": "919dd00cea1b",
-      "t": "Explora bases de datos desconocidas gratis con **DBeaver** Community. Antes de renombrar una columna, busca referencias en tu SQL guardado."
     }
   }
 }

@@ -643,10 +643,6 @@
     "rev:kdenlive:story:can-kdenlive-do-serious-color-work.clip.alt": {
       "h": "5273dbd57281",
       "t": "Dans l’effet Lift/Gamma/Gain de Kdenlive, glisser la roue chromatique Gamma déplace le clip de prévisualisation synthétique vers un magenta chaud avant de revenir doucement au neutre"
-    },
-    "rev:kdenlive:quickTake": {
-      "h": "e15c5a663f67",
-      "t": "Essayez **Kdenlive** pour des films que vous montez vous-même. Prévoyez un temps d’installation supplémentaire pour les sous-titres automatiques."
     }
   }
 }

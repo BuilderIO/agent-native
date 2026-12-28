@@ -8,8 +8,6 @@ export const zed: AppGuide = {
   id: "zed",
   name: "Zed",
   path: "/apps/reviews/zed/",
-  quickTake:
-    "Try **Zed** for built-in Python and TypeScript debugging. You can start editing without an account.",
   title: "Zed review 2027: Can it replace VS Code or Cursor?",
   description:
     "Zed is a free, open-source code editor that runs the AI agent you choose, or none at all. You don’t need an account to edit.\n\nZed has its own extension catalog, so check for tools you depend on before switching.",

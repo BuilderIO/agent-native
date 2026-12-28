@@ -603,10 +603,6 @@
     "rev:solidcraft:story:inspect-a-section.clip.alt": {
       "h": "c2f9cf3ad4cd",
       "t": "내장 Sample Plate 부품을 표시하는 SolidCraft에서 25 mm로 Section Analysis를 열면 중앙 보스 구멍과 양쪽 구멍을 가로지르는 해칭 단면이 잘리며 모든 구멍이 관통된 것이 보이고, 단면을 닫으면 단단한 플레이트로 복원됩니다"
-    },
-    "rev:solidcraft:quickTake": {
-      "h": "16341e257613",
-      "t": "슬라이서로 보낼 부품에는 **SolidCraft**를 쓰고, 직접 연결에는 데스크톱 앱을 선택하세요."
     }
   }
 }

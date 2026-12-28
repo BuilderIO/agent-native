@@ -751,10 +751,6 @@
     "rev:photocraft:story:removing-objects.clip.alt": {
       "h": "f8c755c8441d",
       "t": "Editor web PhotoCraft com uma foto sintética do céu onde o Pincel de correção pontual remove uma pequena mancha de poeira escura do céu aberto e desfazer restaura a imagem original com a mancha"
-    },
-    "rev:photocraft:quickTake": {
-      "h": "d70b745ea29f",
-      "t": "Experimente o **PhotoCraft** para projetos pessoais com atalhos familiares do Photoshop. Salve com frequência enquanto o app estiver em alfa."
     }
   }
 }

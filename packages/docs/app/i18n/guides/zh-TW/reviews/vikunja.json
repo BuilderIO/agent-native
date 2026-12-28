@@ -435,10 +435,6 @@
     "rev:vikunja:story:repeating-in-vikunja.clip.alt": {
       "h": "6a12207e4538",
       "t": "Vikunja 中的工作詳情顯示該工作每兩週重複一次。"
-    },
-    "rev:vikunja:quickTake": {
-      "h": "15fc118ff564",
-      "t": "在自架版 **Vikunja** 中，請在任務內部編輯日期。拖曳時間軸條塊可能會讓截止日期保持不變。"
     }
   }
 }

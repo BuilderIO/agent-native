@@ -643,10 +643,6 @@
     "rev:kdenlive:story:can-kdenlive-do-serious-color-work.clip.alt": {
       "h": "5273dbd57281",
       "t": "Kdenlive の Lift/Gamma/Gain エフェクトで Gamma カラーホイールをドラッグすると、合成プレビュークリップが暖かいマゼンタに寄り、その後スムーズにニュートラルに戻ります"
-    },
-    "rev:kdenlive:quickTake": {
-      "h": "e15c5a663f67",
-      "t": "自分で編集する映画には **Kdenlive** を試してください。自動字幕には追加のセットアップ時間を確保してください。"
     }
   }
 }

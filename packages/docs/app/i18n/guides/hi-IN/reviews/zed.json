@@ -887,10 +887,6 @@
     "rev:zed:story:changes.clip.alt": {
       "h": "085932ece36e",
       "t": "काल्पनिक schedule.ts फ़ाइल के साथ Zed एडिटर जहाँ rounds को 6 से 8 बदलकर सहेजने से git गटर जगमगाता है, git diff खोलने पर Uncommitted Changes साथ-साथ दिखते हैं, फिर Undo करके सहेजने से rounds 6 वापस आ जाता है"
-    },
-    "rev:zed:quickTake": {
-      "h": "9b9a0673bc49",
-      "t": "अंतर्निहित Python और TypeScript डीबगिंग के लिए **Zed** आज़माएँ। आप बिना खाते के संपादन शुरू कर सकते हैं।"
     }
   }
 }

@@ -567,10 +567,6 @@
     "rev:t3:story:several-models.b[1].img[0].detail": {
       "h": "8ab35adb3477",
       "t": "マルチモデルピッカー"
-    },
-    "rev:t3:quickTake": {
-      "h": "e3eda3bd9ebb",
-      "t": "コンピュータを起こしたまま、スマホから**T3 Code**でエージェントに返信してください。"
     }
   }
 }

@@ -567,10 +567,6 @@
     "rev:t3:story:several-models.b[1].img[0].detail": {
       "h": "8ab35adb3477",
       "t": "多模型選擇器"
-    },
-    "rev:t3:quickTake": {
-      "h": "e3eda3bd9ebb",
-      "t": "讓電腦保持開機，用 **T3 Code** 從手機回覆智能體。"
     }
   }
 }

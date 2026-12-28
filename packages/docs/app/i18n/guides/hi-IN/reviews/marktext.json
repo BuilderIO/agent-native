@@ -487,10 +487,6 @@
     "rev:marktext:story:export-in-marktext.clip.alt": {
       "h": "ebd389eb034e",
       "t": "Linux पर MarkText 0.24.0 एक काल्पनिक हाइकिंग नोट पर File, Export और Export as HTML खोलता है, जिससे Page, Style, Theme और Table of Contents टैब के साथ Export Options डायलॉग दिखता है, फिर एडिटर पर वापस बंद हो जाता है"
-    },
-    "rev:marktext:quickTake": {
-      "h": "16a5261c26f9",
-      "t": "टाइप करते समय स्वरूपण दिखाने वाली नोट्स के लिए **MarkText** चुनें। हमारे Mac ने हस्ताक्षर न किए डाउनलोड को अवरुद्ध कर दिया।"
     }
   }
 }

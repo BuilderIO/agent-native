@@ -388,10 +388,6 @@
       "h": "3c8b445822ff",
       "t": "Treffer für gedruckten Text"
     },
-    "rev:notecraft:quickTake": {
-      "h": "bf5e2c16bdff",
-      "t": "Wähle **NoteCraft** für persönliche Notizen in Desktopordnern. Behalte ein gemeinsam genutztes Notizbuch anderswo."
-    },
     "rev:notecraft:v.bad[4]": {
       "h": "056e50b9d2f0",
       "t": "**Behalten Sie das ursprüngliche Notizbuch.** Der separate Importer von NoteCraft wandelt OneNote-Abschnitte um, aber wir haben keinen Weg gefunden, ein bearbeitbares Notizbuch zurückzusenden."

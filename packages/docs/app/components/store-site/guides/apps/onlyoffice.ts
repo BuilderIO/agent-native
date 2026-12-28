@@ -8,8 +8,6 @@ export const onlyoffice: AppGuide = {
   id: "onlyoffice",
   name: "ONLYOFFICE Document Editor",
   path: "/apps/reviews/onlyoffice/",
-  quickTake:
-    "Use **ONLYOFFICE Document Editor** offline on your own. Editing together requires a connected service or server.",
   title: "ONLYOFFICE review 2027: A free offline Microsoft Word alternative",
   description:
     "ONLYOFFICE lets you edit Word files offline for free. We checked what happened to page breaks, comments and tracked changes when we saved a copy for someone using Word.",

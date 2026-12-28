@@ -643,10 +643,6 @@
     "rev:kdenlive:story:can-kdenlive-do-serious-color-work.clip.alt": {
       "h": "5273dbd57281",
       "t": "在 Kdenlive 的 Lift/Gamma/Gain 效果中，拖动 Gamma 色轮会将合成预览片段推向暖品红色，随后平滑地恢复中性"
-    },
-    "rev:kdenlive:quickTake": {
-      "h": "e15c5a663f67",
-      "t": "试试 **Kdenlive** 来剪你自己编辑的影片。给自动字幕预留额外的设置时间。"
     }
   }
 }

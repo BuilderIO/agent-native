@@ -464,10 +464,6 @@
       "h": "99cdd31b403c",
       "t": "收合的功能區"
     },
-    "rev:mailcraft:quickTake": {
-      "h": "ed4bd5031984",
-      "t": "切換之前先確認版本。在 Mac 之外，取得會在沒有即時郵件的瀏覽器裡開啟 **MailCraft**。"
-    },
     "rev:mailcraft:v.bad[4]": {
       "h": "6663c1cbe7c0",
       "t": "**關閉後很安靜，手機涵蓋也有限。** 提醒和新郵件警示只會在 MailCraft 執行時出現（有一個設定能讓它在背景繼續執行），若沒有執行，排程郵件會晚寄，而且沒有 iPhone 應用程式；Android 只支援 Microsoft 帳號。"

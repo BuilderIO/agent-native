@@ -487,10 +487,6 @@
     "rev:marktext:story:export-in-marktext.clip.alt": {
       "h": "ebd389eb034e",
       "t": "MarkText 0.24.0 sous Linux ouvre File, Export et Export as HTML sur une note de randonnée fictive pour afficher la boîte de dialogue Export Options avec ses onglets Page, Style, Theme et Table of Contents, puis se referme sur l’éditeur"
-    },
-    "rev:marktext:quickTake": {
-      "h": "16a5261c26f9",
-      "t": "Choisissez **MarkText** pour des notes qui affichent la mise en forme pendant la saisie. Notre Mac a bloqué le téléchargement non signé."
     }
   }
 }

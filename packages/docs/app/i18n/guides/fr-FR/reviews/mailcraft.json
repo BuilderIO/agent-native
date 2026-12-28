@@ -464,10 +464,6 @@
       "h": "99cdd31b403c",
       "t": "Ruban réduit"
     },
-    "rev:mailcraft:quickTake": {
-      "h": "ed4bd5031984",
-      "t": "Vérifiez l’édition avant de changer. Hors Mac, Obtenir ouvre **MailCraft** dans un navigateur sans courrier réel."
-    },
     "rev:mailcraft:v.bad[4]": {
       "h": "6663c1cbe7c0",
       "t": "**Silencieux lorsqu'il est fermé, avec une couverture mobile limitée.** Les rappels et les alertes de nouveau courrier n'apparaissent que pendant que MailCraft tourne (un réglage le garde en arrière-plan), le courrier programmé part en retard s'il ne tourne pas, et il n'y a pas d'application iPhone ; Android ne prend que les comptes Microsoft."

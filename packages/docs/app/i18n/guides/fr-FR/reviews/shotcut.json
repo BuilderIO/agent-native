@@ -720,10 +720,6 @@
       "h": "b9e4517790a9",
       "t": "Shotcut dans un projet vertical 9:16 avec un clip large de ballon sur la timeline où changer Position X de Size, Position & Rotate de -545 à -260 centre le ballon dans le cadre vertical, puis restaurer -545 ramène au cadrage initial"
     },
-    "rev:shotcut:quickTake": {
-      "h": "69af6acb4271",
-      "t": "Choisissez **Shotcut** pour des vidéos que vous terminez vous-même. Gardez Premiere pour passer d’un angle de caméra à l’autre dans un montage multicaméra."
-    },
     "rev:shotcut:qa[6][0]": {
       "h": "e64637cac87d",
       "t": "Un script ou un assistant IA peut-il modifier ma timeline Shotcut ?"

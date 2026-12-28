@@ -9,8 +9,6 @@ export const clips: AppGuide = {
   id: "clips",
   name: "Agent-Native Clips",
   path: "/apps/reviews/clips/",
-  quickTake:
-    "Check sharing before you record in **Agent-Native Clips**. New recordings are public by default.",
   title: "Agent-Native Clips review 2027: Can it replace Loom?",
   description:
     "Agent-Native Clips lets you trim screen recordings for free. See when it’s worth setting up your own storage and when to stick with Loom.",

@@ -603,10 +603,6 @@
     "rev:openpencil:story:edit-a-figma-file.clip.alt": {
       "h": "38b187c8b51f",
       "t": "El lienzo a pantalla completa de la demostración de OpenPencil con el título ficticio Hello. seleccionado donde hacer doble clic edita el título a Spring launch notes are ready for everyone today, y luego deshacer restaura Hello."
-    },
-    "rev:openpencil:quickTake": {
-      "h": "efe6b29ef44d",
-      "t": "Usa **OpenPencil** para diseñar sin conexión y sin cuenta. Mantén Figma para prototipos que enlazan pantallas completas."
     }
   }
 }

@@ -7,8 +7,6 @@ export const comfyui: AppGuide = {
   id: "comfyui",
   name: "ComfyUI",
   path: "/apps/reviews/comfyui/",
-  quickTake:
-    "Choose **ComfyUI** for repeatable work with local models. Midjourney is simpler for trying ideas from a prompt.",
   title: "ComfyUI review: Is it worth leaving Midjourney for in 2027?",
   intro:
     "Once the first product shot looks right, how much setup goes into **repeating the same edit across a catalog**? And can your hardware keep up once you supply the AI models yourself?",

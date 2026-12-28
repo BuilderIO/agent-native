@@ -679,10 +679,6 @@
     "rev:opencode:story:models.clip.alt": {
       "h": "a0b8cac8d05f",
       "t": "Le terminal Linux OpenCode 2.6.7 dans un espace de notes fictif où ouvrir le sélecteur de modèle avec sa touche leader liste le catalogue de modèles déconnecté avec une sélection, puis Escape ferme le sélecteur et revient à l’invite"
-    },
-    "rev:opencode:quickTake": {
-      "h": "79085467a85d",
-      "t": "Utilisez **OpenCode** pour confier différentes tâches de code à différents modèles, y compris un modèle tournant sur votre propre ordinateur."
     }
   }
 }

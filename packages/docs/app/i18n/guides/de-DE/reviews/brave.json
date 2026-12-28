@@ -595,10 +595,6 @@
     "rev:brave:story:can-i-bring-everything-from-chrome.b[3].img[0].detail": {
       "h": "64759ebf5596",
       "t": "Importoptionen"
-    },
-    "rev:brave:quickTake": {
-      "h": "5553f135ff1f",
-      "t": "Wähle **Brave**, wenn dir ein eingebauter Werbeblocker wichtig ist. Bleib bei Chrome, wenn du deine Geräte über dein Google-Konto synchronisieren willst."
     }
   }
 }

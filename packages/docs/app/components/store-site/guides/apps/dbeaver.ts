@@ -8,8 +8,6 @@ export const dbeaver: AppGuide = {
   id: "dbeaver",
   name: "DBeaver",
   path: "/apps/reviews/dbeaver/",
-  quickTake:
-    "Explore unfamiliar databases free with **DBeaver** Community. Before renaming a column, check your saved SQL for references.",
   title: "DBeaver review: Can it replace DataGrip or TablePlus?",
   description:
     "DBeaver Community is a free SQL editor that keeps several databases in one window. It draws links between tables and previews edits as SQL before they run. Renaming a column across queries needs care, and charts of query results are a paid extra.",

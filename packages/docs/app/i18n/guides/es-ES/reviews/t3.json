@@ -567,10 +567,6 @@
     "rev:t3:story:several-models.b[1].img[0].detail": {
       "h": "8ab35adb3477",
       "t": "Selector multimodelo"
-    },
-    "rev:t3:quickTake": {
-      "h": "e3eda3bd9ebb",
-      "t": "Usa **T3 Code** para responder a los agentes desde el teléfono mientras tu ordenador sigue encendido."
     }
   }
 }

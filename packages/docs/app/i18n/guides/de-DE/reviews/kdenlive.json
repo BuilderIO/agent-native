@@ -643,10 +643,6 @@
     "rev:kdenlive:story:can-kdenlive-do-serious-color-work.clip.alt": {
       "h": "5273dbd57281",
       "t": "Im Lift/Gamma/Gain-Effekt von Kdenlive verschiebt das Ziehen des Gamma-Farbrads den synthetischen Vorschaoclip zu warmem Magenta, bevor er sanft zu neutral zurückkehrt"
-    },
-    "rev:kdenlive:quickTake": {
-      "h": "e15c5a663f67",
-      "t": "Versuche **Kdenlive** für Filme, die du selbst schneidest. Plane Extrazeit für automatische Untertitel ein."
     }
   }
 }

@@ -595,10 +595,6 @@
     "rev:brave:story:can-i-bring-everything-from-chrome.b[3].img[0].detail": {
       "h": "64759ebf5596",
       "t": "Import विकल्प"
-    },
-    "rev:brave:quickTake": {
-      "h": "5553f135ff1f",
-      "t": "अगर ब्राउज़र में ही विज्ञापन रोकना चाहते हैं तो **Brave** चुनें। डिवाइस सिंक करने के लिए Google खाते पर निर्भर हैं तो Chrome रखें।"
     }
   }
 }

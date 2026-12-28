@@ -435,10 +435,6 @@
     "rev:vikunja:story:repeating-in-vikunja.clip.alt": {
       "h": "6a12207e4538",
       "t": "Os detalhes da tarefa no Vikunja mostram que a tarefa se repete a cada duas semanas."
-    },
-    "rev:vikunja:quickTake": {
-      "h": "15fc118ff564",
-      "t": "No **Vikunja** auto-hospedado, edite as datas dentro da tarefa. Arrastar uma barra da linha do tempo pode deixar o prazo inalterado."
     }
   }
 }

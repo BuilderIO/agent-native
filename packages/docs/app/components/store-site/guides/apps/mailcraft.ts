@@ -7,8 +7,6 @@ export const mailcraft: AppGuide = {
   id: "mailcraft",
   name: "MailCraft",
   path: "/apps/reviews/mailcraft/",
-  quickTake:
-    "Check the edition before switching. Outside the Mac, Get opens **MailCraft** in a browser without live mail.",
   title: "MailCraft review 2027: Can it replace Outlook?",
   description:
     "MailCraft is a free mail and calendar app in classic Outlook style, with fast local search. See where it matches Outlook and where it stops.",

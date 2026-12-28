@@ -911,10 +911,6 @@
     "rev:code-server:story:extensions.clip.alt": {
       "h": "d97fcd8aec76",
       "t": "code-server에서 Pylance를 검색하면 확장 프로그램이 검색되지 않습니다."
-    },
-    "rev:code-server:quickTake": {
-      "h": "96b80f33c863",
-      "t": "여러 기기에서 접속하려면 **VS Code (OSS)**를 직접 호스팅하세요. 방문자가 호스트에서 명령을 실행할 수 있으므로 그 접근을 보호하세요."
     }
   }
 }

@@ -555,10 +555,6 @@
     "rev:rustyfiles:slides[3].clip.alt": {
       "h": "7a7fb652d280",
       "t": "RustyFiles 1.3.3 को बिना निकाले, काल्पनिक FieldKit.zip आर्काइव के अंदर ब्राउज़ करते हुए। रिकॉर्डिंग तेज़ की गई है।"
-    },
-    "rev:rustyfiles:quickTake": {
-      "h": "81bde129cdd3",
-      "t": "Mac पर **RustyFiles** में फ़ोटो बगल-बगल छाँटें। Agent-Native संस्करण में AirDrop के लिए Finder रखें।"
     }
   }
 }

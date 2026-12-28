@@ -643,10 +643,6 @@
     "rev:ghostty:story:one-result.b[1].img[0].alt": {
       "t": "Terminal Ghostty 1.4.0 avec trois commandes synthétiques aux invites fieldnotes, où seules les trois lignes de sortie de la deuxième commande sont surlignées après un triple-clic Command, tandis que la ligne de commande, les invites et les sorties voisines restent non sélectionnées",
       "h": "8677792ab28b"
-    },
-    "rev:ghostty:quickTake": {
-      "h": "22054268c8e5",
-      "t": "Essayez **Ghostty** comme terminal Mac avec un raccourci déroulant. Sous Linux, il faudra reconstruire les dispositions de volets à la réouverture."
     }
   }
 }

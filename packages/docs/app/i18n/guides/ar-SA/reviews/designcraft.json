@@ -515,10 +515,6 @@
     "rev:designcraft:story:data-merge.clip.alt": {
       "h": "ba6a834fcc8f",
       "t": "إصدار DesignCraft على الويب يفتح Window وUtilities وData Merge مع عرض No data source حيث لا يؤدي النقر على Select Data Source إلى فتح منتقي ملفات ويعرض الرسالة Pass csv, rows, or bytes from the control channel ثم يؤدي إغلاق اللوحة إلى استعادة تخطيط الدعوة"
-    },
-    "rev:designcraft:quickTake": {
-      "h": "e9f34af098d5",
-      "t": "جرّب النسخة قبل الألفا من **DesignCraft** للنشرات التي تسلّمها بصيغة PDF. تحقق من ملفات IDML في InDesign قبل تسليمها."
     }
   }
 }

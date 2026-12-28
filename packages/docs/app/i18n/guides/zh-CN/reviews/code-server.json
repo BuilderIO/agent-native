@@ -911,10 +911,6 @@
     "rev:code-server:story:extensions.clip.alt": {
       "h": "d97fcd8aec76",
       "t": "在 code-server 中搜索 Pylance 未返回任何扩展。"
-    },
-    "rev:code-server:quickTake": {
-      "h": "96b80f33c863",
-      "t": "想从不同设备访问，就自己托管 **VS Code (OSS)**。请保护好访问，因为访客能在主机上运行命令。"
     }
   }
 }

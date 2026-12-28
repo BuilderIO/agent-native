@@ -679,10 +679,6 @@
     "rev:opencode:story:models.clip.alt": {
       "h": "a0b8cac8d05f",
       "t": "La terminal Linux de OpenCode 2.6.7 en un espacio de trabajo de notas ficticio donde abrir el selector de modelo con su tecla líder enumera el catálogo de modelos sin sesión con una selección, y luego Escape cierra el selector de vuelta al indicador"
-    },
-    "rev:opencode:quickTake": {
-      "h": "79085467a85d",
-      "t": "Usa **OpenCode** para dar diferentes tareas de programación a diferentes modelos, incluido uno que funciona en tu propio ordenador."
     }
   }
 }

@@ -515,10 +515,6 @@
     "rev:designcraft:story:data-merge.clip.alt": {
       "h": "ba6a834fcc8f",
       "t": "DesignCraft ウェブ版で Window、Utilities、Data Merge を開くと No data source と表示され、Select Data Source をクリックしてもファイル選択ダイアログは開かず、Pass csv, rows, or bytes from the control channel というメッセージが表示され、パネルを閉じると招待状レイアウトに戻ります"
-    },
-    "rev:designcraft:quickTake": {
-      "h": "e9f34af098d5",
-      "t": "PDFで納品する出版物には**DesignCraft**のプレアルファ版を試してみてください。引き渡す前にInDesignでIDMLファイルを確認してください。"
     }
   }
 }

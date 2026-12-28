@@ -483,10 +483,6 @@
     "rev:vectorcraft:story:print-and-type.b[3].img[0].detail": {
       "h": "a40174995a7d",
       "t": "シアンプレート詳細"
-    },
-    "rev:vectorcraft:quickTake": {
-      "h": "31dd84c21b12",
-      "t": "SVG を一から描くなら **VectorCraft** を試してみましょう。顧客が効果を編集する場合に備え、Illustrator ファイルも残しておきましょう。"
     }
   }
 }

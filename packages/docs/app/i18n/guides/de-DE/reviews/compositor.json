@@ -695,10 +695,6 @@
     "rev:compositor:story:daily-editing.clip.alt": {
       "h": "131851b927e3",
       "t": "Compositor 1.9.5 für Mac mit einem synthetischen Layer-Poster aus Meer- und Sandverlauf, Sonnenscheibe und WORKSHOP-Schlagzeilen-Textlayern, bei dem ein Doppelklick auf die Schlagzeile und Tippen von ATELIER das Wort auf der Zeichenfläche ändert, während der Layer-Name WORKSHOP bleibt, und Undo dann WORKSHOP wiederherstellt"
-    },
-    "rev:compositor:quickTake": {
-      "h": "99034c589d6d",
-      "t": "Wähle **Compositor** für eigene Grafiken auf Apple Silicon. Behalte Photoshop für Kunden, die editierbare PSDs erwarten."
     }
   }
 }

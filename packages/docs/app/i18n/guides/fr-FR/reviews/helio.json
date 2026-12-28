@@ -451,10 +451,6 @@
     "rev:helio:story:scales.clip.alt": {
       "h": "8178f9032b6c",
       "t": "Helio 3.18 pour Mac avec son air de démonstration intégré montrant des sections A Dorian et A Ionian où changer l’armure A Dorian en A Phrygian modifie les lignes surlignées sans déplacer les notes, puis revenir restaure A Dorian"
-    },
-    "rev:helio:quickTake": {
-      "h": "26feb28554ab",
-      "t": "Essayez une autre fin dans **Helio** sur Mac et revenez à une version enregistrée. Enregistrez la voix ailleurs."
     }
   }
 }

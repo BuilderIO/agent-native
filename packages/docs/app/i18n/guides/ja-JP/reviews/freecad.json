@@ -591,10 +591,6 @@
     "rev:freecad:story:moving-assembly.clip.alt": {
       "h": "e567ed1ac76f",
       "t": "FreeCAD の分解図で、2本のネジがプレートから持ち上がります。"
-    },
-    "rev:freecad:quickTake": {
-      "h": "034a5eff2844",
-      "t": "複数のサイズで作る部品には **FreeCAD** を選んでください。スプレッドシートで各バージョンの厚みを設定できます。"
     }
   }
 }

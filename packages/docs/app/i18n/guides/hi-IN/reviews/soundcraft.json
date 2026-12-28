@@ -467,10 +467,6 @@
     "rev:soundcraft:slides[2].credit.text": {
       "h": "ccb21f20e016",
       "t": "Kevin MacLeod"
-    },
-    "rev:soundcraft:quickTake": {
-      "h": "9480a8dcc8ad",
-      "t": "मौजूदा WAV फ़ाइलों को **SoundCraft** में मिक्स करें। आवाज़ें कहीं और रिकॉर्ड करें क्योंकि इंस्टॉल किया संस्करण माइक्रोफ़ोन इस्तेमाल नहीं कर सकता।"
     }
   }
 }

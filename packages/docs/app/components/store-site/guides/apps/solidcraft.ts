@@ -8,8 +8,6 @@ export const solidcraft: AppGuide = {
   id: "solidcraft",
   name: "SolidCraft",
   path: "/apps/reviews/solidcraft/",
-  quickTake:
-    "Use **SolidCraft** for parts you send to a slicer. Choose the desktop app for a direct connection.",
   title: "SolidCraft review: A free 3D design app compared with SOLIDWORKS",
   description:
     "SolidCraft is a free, open-source 3D design app for making parts to print. Choose SOLIDWORKS if you need to edit native assemblies or plan machining.",

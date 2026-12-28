@@ -475,10 +475,6 @@
     "orig:typora:st:zettlr-chapters-in-zettlr.credit[0]": {
       "h": "fe8e421e0918",
       "t": "Comment configurer un projet dans Zettlr"
-    },
-    "rev:zettlr:quickTake": {
-      "h": "8c5778df56bd",
-      "t": "Choisissez **Zettlr** pour de longs brouillons avec des citations. Activez la sauvegarde automatique avant de commencer à écrire."
     }
   }
 }

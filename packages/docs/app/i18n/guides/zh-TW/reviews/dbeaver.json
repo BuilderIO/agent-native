@@ -927,10 +927,6 @@
     "rev:dbeaver:st:database-diagram.clip.alt": {
       "h": "cdb50637fefe",
       "t": "DBeaver Community 左側展開著一個三表圖書館資料庫，新建圖表會開啟一張 ER 圖，把 chapters、books 和 authors 連同其欄位與外鍵線連起來，然後關閉標籤頁即回到初始檢視"
-    },
-    "rev:dbeaver:quickTake": {
-      "h": "919dd00cea1b",
-      "t": "使用 **DBeaver** Community 免費探索陌生資料庫。重新命名欄位前，請先在已儲存的 SQL 中檢查參照。"
     }
   }
 }

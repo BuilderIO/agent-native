@@ -927,10 +927,6 @@
     "rev:dbeaver:st:database-diagram.clip.alt": {
       "h": "cdb50637fefe",
       "t": "왼쪽에 펼쳐진 세 테이블 라이브러리 데이터베이스가 있는 DBeaver Community에서 새 다이어그램을 만들면 chapters, books, authors를 열과 외래 키 선으로 연결하는 ER 다이어그램이 열리고, 탭을 닫으면 시작 화면으로 돌아갑니다"
-    },
-    "rev:dbeaver:quickTake": {
-      "h": "919dd00cea1b",
-      "t": "**DBeaver** Community로 익숙하지 않은 데이터베이스를 무료로 살펴보세요. 열 이름을 바꾸기 전에 저장된 SQL에서 참조를 확인하세요."
     }
   }
 }

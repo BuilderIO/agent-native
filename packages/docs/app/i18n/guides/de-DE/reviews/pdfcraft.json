@@ -580,10 +580,6 @@
       "h": "baf2be633c1c",
       "t": "PdfCraft Web 0.23.2 Ausfüllen und Signieren bei einem fiktiven WorkshopPermit.pdf-Formular, bei dem die Eingabe eines fiktiven Namens, einer Adresse, eines Datums und einer getippten Unterschrift in die vier Formularfelder das leere Formular ausfüllt und ein Rückgängigmachen jedes Feld wieder leert"
     },
-    "rev:pdfcraft:quickTake": {
-      "h": "f85201d4a444",
-      "t": "Nutze **PdfCraft** zum Sortieren von Seiten und Ausfüllen von Formularen. Wähle zum Schwärzen sensibler Informationen ein anderes Werkzeug."
-    },
     "rev:pdfcraft:v.bad[5]": {
       "h": "b0fa578969d2",
       "t": "**Das Kommandozeilenwerkzeug überschreibt standardmäßig dein Original.** Übergib einen neuen Dateinamen, wenn du die Quell-PDF unberührt lassen willst."

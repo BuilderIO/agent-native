@@ -499,10 +499,6 @@
     "rev:calendar:story:week-planning.b[3].img[0].alt": {
       "h": "25c1d8a13c42",
       "t": "Agent-Native Calendar में सिंथेटिक सप्ताह, Scheduling, Meet with और My calendars वाला साइडबार, इवेंट पैनल में Find a new time, और ओवरलैपिंग मीटिंग के लिए 1 PM और 2 PM सुझाता वैकल्पिक Conflict Preview mod दिखाते हुए"
-    },
-    "rev:calendar:quickTake": {
-      "h": "a220dc4c2619",
-      "t": "डेस्क पर योजना के लिए **Agent-Native Calendar** उपयोग करें। फ़ोन अलर्ट और दोहराए जाने वाले इवेंट आयात के लिए Google Calendar रखें।"
     }
   }
 }

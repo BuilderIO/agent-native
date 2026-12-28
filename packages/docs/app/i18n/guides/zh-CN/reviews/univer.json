@@ -572,10 +572,6 @@
       "h": "6d2d5e6ff180",
       "t": "Univer Sheets 中的 Quick pivot 按地区和月份对销售额进行分组。"
     },
-    "rev:univer:quickTake": {
-      "h": "1041f4a2ed6a",
-      "t": "想在网站里嵌入电子表格，可以选 **Univer Sheets**。如果客户需要图表，记得把付费套餐计入预算。"
-    },
     "orig:excel:perf.short[f9bacf4cae35]": {
       "h": "1509f561f241",
       "t": "保存"

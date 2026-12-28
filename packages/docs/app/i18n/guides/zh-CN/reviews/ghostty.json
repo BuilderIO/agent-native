@@ -643,10 +643,6 @@
     "rev:ghostty:story:one-result.b[1].img[0].alt": {
       "t": "Ghostty 1.4.0 终端在 fieldnotes 提示符下显示三条合成命令，仅第二条命令的三行输出在 Command 三击后高亮，命令行、提示符和相邻输出未被选中",
       "h": "8677792ab28b"
-    },
-    "rev:ghostty:quickTake": {
-      "h": "22054268c8e5",
-      "t": "试试把 **Ghostty** 当作带下拉快捷键的 Mac 终端。在 Linux 上重开后需要重建分屏布局。"
     }
   }
 }

@@ -515,10 +515,6 @@
     "rev:designcraft:story:data-merge.clip.alt": {
       "h": "ba6a834fcc8f",
       "t": "DesignCraft 網頁版開啟 Window、Utilities 和 Data Merge 後顯示 No data source，點擊 Select Data Source 不會開啟檔案選擇器，而是顯示訊息 Pass csv, rows, or bytes from the control channel，然後關閉面板恢復邀請函版面"
-    },
-    "rev:designcraft:quickTake": {
-      "h": "e9f34af098d5",
-      "t": "對於以 PDF 交付的出版品，不妨試試 **DesignCraft** 的預 alpha 版。移交前請先在 InDesign 中檢查 IDML 檔案。"
     }
   }
 }

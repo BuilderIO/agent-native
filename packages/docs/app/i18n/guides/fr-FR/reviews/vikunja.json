@@ -435,10 +435,6 @@
     "rev:vikunja:story:repeating-in-vikunja.clip.alt": {
       "h": "6a12207e4538",
       "t": "Les détails de la tâche dans Vikunja indiquent qu’elle se répète toutes les deux semaines."
-    },
-    "rev:vikunja:quickTake": {
-      "h": "15fc118ff564",
-      "t": "Dans **Vikunja** auto-hébergé, modifiez les dates dans la tâche elle-même. Glisser une barre de frise peut laisser l’échéance inchangée."
     }
   }
 }

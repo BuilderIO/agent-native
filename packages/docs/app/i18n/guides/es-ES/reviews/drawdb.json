@@ -595,10 +595,6 @@
     "rev:drawdb:story:type-or-click.clip.alt": {
       "h": "8c9fdff7cb34",
       "t": "El editor drawDB con DBML de authors y books junto a un diagrama de dos tablas donde escribir un bloque de tabla loans añade la tarjeta loans y su clave foránea a books en vivo, y luego deshacer restaura el diagrama de dos tablas"
-    },
-    "rev:drawdb:quickTake": {
-      "h": "fb92353ba208",
-      "t": "Esboza en **drawDB** sin una cuenta. Descarga una copia del proyecto antes de cambiar de navegador."
     }
   }
 }

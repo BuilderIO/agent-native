@@ -555,10 +555,6 @@
     "rev:rustyfiles:slides[3].clip.alt": {
       "h": "7a7fb652d280",
       "t": "RustyFiles 1.3.3에서 압축을 풀지 않고 가상의 FieldKit.zip 아카이브를 살펴봅니다. 녹화 영상은 빠르게 재생됩니다."
-    },
-    "rev:rustyfiles:quickTake": {
-      "h": "81bde129cdd3",
-      "t": "Mac에서 **RustyFiles**로 사진을 나란히 정렬하고, Agent-Native 에디션의 AirDrop은 Finder로 유지하세요."
     }
   }
 }

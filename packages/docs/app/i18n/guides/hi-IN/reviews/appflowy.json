@@ -463,10 +463,6 @@
     "rev:appflowy:story:tables-boards-and-calendars-in-appflowy.clip.alt": {
       "h": "3fa4f5268054",
       "t": "Mac के लिए AppFlowy 0.16.0 के साथ Grid टेबल दृश्य में New Workshop tasks डेटाबेस जहाँ Board दृश्य पर जाने से Review, Build और Host कॉलम दिखते हैं, फिर Grid पर लौटने से टेबल वापस आ जाती है"
-    },
-    "rev:appflowy:quickTake": {
-      "h": "b9e89ee78f4a",
-      "t": "बिना खाते के ऑफ़लाइन काम के लिए **AppFlowy** चुनें। क्लाउड में कार्यक्षेत्र साझा करने में अधिक सेटअप लगता है।"
     }
   }
 }

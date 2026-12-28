@@ -7,8 +7,6 @@ export const ghostty: AppGuide = {
   id: "ghostty",
   name: "Ghostty",
   path: "/apps/reviews/ghostty/",
-  quickTake:
-    "Try **Ghostty** for a Mac terminal with a drop-down shortcut. On Linux you’ll need to rebuild pane layouts after reopening.",
   title: "Ghostty review 2027: Can it replace Warp?",
   description:
     "Ghostty is a free terminal with tabs, split panes and search. See how it compares with Warp for everyday commands and team workflows.",

@@ -444,10 +444,6 @@
       "h": "4b5740128a43",
       "t": "**PowerPoint fue el primero en crear un PDF de una presentación de 465 diapositivas.** Tardó unos segundos, Open Slide unos nueve y la edición web de DeckCraft casi cuatro minutos. DeckCraft guardó un archivo de PowerPoint un poco antes que PowerPoint, y PowerPoint fue el primero en abrir la presentación. Desde entonces, la exportación a PDF de DeckCraft se ha vuelto aproximadamente el doble de rápida."
     },
-    "rev:openslide:quickTake": {
-      "h": "24e4e6711523",
-      "t": "Crea una presentación a mano en **Open Slide** o pide a un agente de codificación que la redacte desde la terminal."
-    },
     "rev:openslide:qa[6][0]": {
       "h": "10661b8e3939",
       "t": "¿Puedo compartir una presentación de Open Slide como página web?"

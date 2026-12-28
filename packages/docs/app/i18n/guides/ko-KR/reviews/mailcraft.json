@@ -464,10 +464,6 @@
       "h": "99cdd31b403c",
       "t": "접힌 리본"
     },
-    "rev:mailcraft:quickTake": {
-      "h": "ed4bd5031984",
-      "t": "전환 전에 버전을 확인하세요. Mac 밖에서는 Get이 실시간 메일 없이 브라우저에서 **MailCraft**를 엽니다."
-    },
     "rev:mailcraft:v.bad[4]": {
       "h": "6663c1cbe7c0",
       "t": "**닫으면 조용해지며 휴대폰 커버리지가 제한됩니다.** 알림과 새 메일 경고는 MailCraft가 실행 중일 때만 나타나고(설정으로 백그라운드에서 실행 상태를 유지), 실행 중이 아니면 예약 메일이 늦게 발송되며 iPhone 앱은 없고 Android는 Microsoft 계정만 지원합니다."

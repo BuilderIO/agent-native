@@ -7,8 +7,6 @@ export const immich: AppGuide = {
   id: "immich",
   name: "Immich",
   path: "/apps/reviews/immich/",
-  quickTake:
-    "Host your family photos with **Immich**. Its web editor can crop, rotate and flip pictures.",
   title: "Immich review: Can it replace Google Photos in 2027?",
   intro:
     "When one computer backs up the whole family’s phones, **protecting the albums and names** matters as much as saving the photos.",

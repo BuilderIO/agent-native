@@ -8,8 +8,6 @@ export const openWebui: AppGuide = {
   id: "open-webui",
   name: "Open WebUI",
   path: "/apps/reviews/open-webui/",
-  quickTake:
-    "Choose **Open WebUI** for local chat. The full edition offers document search that the installed edition leaves out.",
   title: "Open WebUI review 2027: Can it replace ChatGPT?",
   description:
     "Open WebUI runs local or hosted AI models in a free chat interface you control, trading ChatGPT’s built-in search, image tools and hosting for model choice and offline use.",

@@ -576,10 +576,6 @@
       "h": "a5a1bd46d56b",
       "t": "我们在自托管网页应用中分别在开启和关闭 Embed scene 的情况下将同一幅图导出为 PNG 和 SVG。我们在 Linux 上为每个文件单独启动 Chromium，并将其拖放到空白画布上。我们没有使用 File > Open。兼容性评分仅计入 Mermaid 测试。"
     },
-    "rev:excalidraw:quickTake": {
-      "h": "882c939979ab",
-      "t": "快速共享草图请选择 **Excalidraw**。免费研讨会进行投票和计时需要另找办法。"
-    },
     "rev:excalidraw:v.good[4]": {
       "h": "1077e26aa124",
       "t": "**接着上次继续。** 在线重新加载后，移动过的方框及其连接的箭头仍保持原位。"

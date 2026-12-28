@@ -7,8 +7,6 @@ export const kdenlive: AppGuide = {
   id: "kdenlive",
   name: "Kdenlive",
   path: "/apps/reviews/kdenlive/",
-  quickTake:
-    "Try **Kdenlive** for films you edit yourself. Allow extra setup time for automatic captions.",
   title: "Kdenlive review: Can it replace Premiere Pro in 2027?",
   description:
     "Kdenlive is a free video editor with color wheels, scopes and captions. See what happens to a Premiere timeline when you open it there.",

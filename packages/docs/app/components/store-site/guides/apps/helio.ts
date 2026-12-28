@@ -7,8 +7,6 @@ export const helio: AppGuide = {
   id: "helio",
   name: "Helio",
   path: "/apps/reviews/helio/",
-  quickTake:
-    "Try a different ending in **Helio** on Mac and return to a saved version. Record vocals elsewhere.",
   title: "Helio review: A free, calm place to write music in 2027",
   description:
     "Helio is a free app for writing melodies and chords on one shared note grid. Recording voices or guitar and mixing happen in another app.",

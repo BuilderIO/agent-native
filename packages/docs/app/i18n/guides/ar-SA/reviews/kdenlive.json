@@ -643,10 +643,6 @@
     "rev:kdenlive:story:can-kdenlive-do-serious-color-work.clip.alt": {
       "h": "5273dbd57281",
       "t": "في تأثير Lift/Gamma/Gain في Kdenlive، يؤدي سحب عجلة ألوان Gamma إلى إزاحة مقطع المعاينة الاصطناعي نحو الأرجواني الدافئ قبل العودة بسلاسة إلى الحيادي"
-    },
-    "rev:kdenlive:quickTake": {
-      "h": "e15c5a663f67",
-      "t": "جرّب **Kdenlive** لأفلام تحررها بنفسك. خصّص وقت إعداد إضافيًا للترجمة التلقائية."
     }
   }
 }

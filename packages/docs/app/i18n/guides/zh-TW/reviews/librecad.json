@@ -579,10 +579,6 @@
     "rev:librecad:story:zoom-to-detail.clip.alt": {
       "h": "308c89b95d4c",
       "t": "LibreCAD 的虛構工作室平面圖。Window Zoom 框住廚房中島，顯示其 2410 標註，然後 Auto Zoom 回到完整平面圖。"
-    },
-    "rev:librecad:quickTake": {
-      "h": "b2b5c59e8081",
-      "t": "單張按比例繪製的圖紙請用 **LibreCAD**。若客戶需要 DWG 檔案，則保留 AutoCAD。"
     }
   }
 }

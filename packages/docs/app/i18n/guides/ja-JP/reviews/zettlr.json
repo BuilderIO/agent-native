@@ -475,10 +475,6 @@
     "orig:typora:st:zettlr-chapters-in-zettlr.credit[0]": {
       "h": "fe8e421e0918",
       "t": "Zettlr でプロジェクトを設定する方法"
-    },
-    "rev:zettlr:quickTake": {
-      "h": "8c5778df56bd",
-      "t": "引用のある長い下書きには **Zettlr** を選んでください。書き始める前に自動保存をオンにしてください。"
     }
   }
 }

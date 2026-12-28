@@ -588,10 +588,6 @@
       "h": "418a4a11044a",
       "t": "**O Excalidraw foi o mais rápido no conjunto das nossas três tarefas de fluxograma.** O Graphviz Online abriu o grafo mais cedo, mas levou mais de quatro vezes o tempo dos outros dois para mudar um rótulo ou trocar o grafo. O OmniGraffle foi o mais lento para abri-lo."
     },
-    "rev:graphviz:quickTake": {
-      "h": "44f46f902761",
-      "t": "Escolha o **Graphviz Online** quando seu diagrama começa como uma lista de conexões. Mantenha diagramas sensíveis longe de links compartilhados."
-    },
     "rev:graphviz:v.bad[4]": {
       "h": "7e39f6df81ed",
       "t": "**Mapas muito grandes podem falhar no navegador.** Uma pessoa relatou em 2022 que um diagrama grande falhou no editor web."

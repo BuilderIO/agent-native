@@ -388,10 +388,6 @@
       "h": "3c8b445822ff",
       "t": "Resultado de busca de texto impresso"
     },
-    "rev:notecraft:quickTake": {
-      "h": "bf5e2c16bdff",
-      "t": "Escolha o **NoteCraft** para notas pessoais em pastas do desktop. Mantenha um caderno compartilhado em outro lugar."
-    },
     "rev:notecraft:v.bad[4]": {
       "h": "056e50b9d2f0",
       "t": "**Mantenha o bloco de anotações original.** O importador separado do NoteCraft converte seções do OneNote, mas não encontramos nenhuma maneira de devolver um bloco de anotações editável."

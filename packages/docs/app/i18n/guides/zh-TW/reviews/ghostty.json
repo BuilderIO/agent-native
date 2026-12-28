@@ -643,10 +643,6 @@
     "rev:ghostty:story:one-result.b[1].img[0].alt": {
       "t": "Ghostty 1.4.0 終端機在 fieldnotes 提示符下顯示三條合成命令，僅第二條命令的三行輸出在 Command 三擊後反白，命令列、提示符和相鄰輸出未被選取",
       "h": "8677792ab28b"
-    },
-    "rev:ghostty:quickTake": {
-      "h": "22054268c8e5",
-      "t": "試試把 **Ghostty** 當作帶下拉快捷鍵的 Mac 終端機。在 Linux 上重開後需要重建分窗布局。"
     }
   }
 }

@@ -15,8 +15,6 @@ export const codeServer: AppGuide = {
   id: "code-server",
   name: "VS Code (OSS)",
   path: "/apps/reviews/code-server/",
-  quickTake:
-    "Self-host **VS Code (OSS)** for access from different devices. Protect that access because visitors can run commands on the host.",
   title: "VS Code (OSS) review 2027: Can it replace Visual Studio Code?",
   description:
     "VS Code (OSS) opens your existing projects inside Agent-Native, but its extension catalog is missing some of Microsoft’s most popular tools.",

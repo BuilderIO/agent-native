@@ -840,10 +840,6 @@
       "h": "fa5797f32586",
       "t": "GridCraft 的樞紐分析表依地區顯示銷售額，並為每個月份建立獨立欄位。"
     },
-    "rev:gridcraft:quickTake": {
-      "h": "a512f220bda9",
-      "t": "獨自工作時用 **GridCraft**。刪列前先清除篩選，因為隱藏列也可能一起消失。"
-    },
     "orig:excel:perf.short[f9bacf4cae35]": {
       "h": "1509f561f241",
       "t": "儲存"

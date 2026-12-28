@@ -515,10 +515,6 @@
     "rev:deckcraft:story:copy-and-paste-in-deckcraft.clip.alt": {
       "h": "0424a72cc18a",
       "t": "El editor web de DeckCraft con el título Northern Lights seleccionado en la diapositiva 1 donde Command-V pega el texto plano Aurora Season Guide con el estilo coincidente, y luego deshacer restaura Northern Lights"
-    },
-    "rev:deckcraft:quickTake": {
-      "h": "d068a7bc4e87",
-      "t": "Ensaya en el ordenador de presentación. La edición web de **DeckCraft** no puede usar tus fuentes instaladas."
     }
   }
 }

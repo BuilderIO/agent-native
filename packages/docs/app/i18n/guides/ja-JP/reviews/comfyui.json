@@ -551,10 +551,6 @@
     "rev:comfyui:story:many-pictures.b[2].img[1].detail": {
       "h": "3fb0cf8301a2",
       "t": "ComfyUI API 600x450"
-    },
-    "rev:comfyui:quickTake": {
-      "h": "dd6cf978e088",
-      "t": "ローカルモデルで繰り返せる作業には **ComfyUI** を選んでください。プロンプトからアイデアを試すならMidjourneyの方が簡単です。"
     }
   }
 }

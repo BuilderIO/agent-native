@@ -12,8 +12,6 @@ export const designcraft: AppGuide = {
   id: "designcraft",
   name: "DesignCraft",
   path: "/apps/reviews/designcraft/",
-  quickTake:
-    "Try the **DesignCraft** pre-alpha for publications you deliver as PDFs. Check IDML files in InDesign before handing them over.",
   title: "DesignCraft review: Can it replace InDesign in 2027?",
   description:
     "DesignCraft is a free alternative to InDesign for newsletters, magazines and books. It shines when you publish a PDF, but sharing editable layouts is harder.",

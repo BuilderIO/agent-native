@@ -431,10 +431,6 @@
     "rev:svgedit:story:limits-and-print.clip.alt": {
       "h": "1b4bbb871f70",
       "t": "SVG-Edit 的导出对话框将 PNG 显示为图像类型。"
-    },
-    "rev:svgedit:quickTake": {
-      "h": "b6d05f454a6b",
-      "t": "要在浏览器里修复网页图形，请用 **SVG-Edit**。如果收到 Illustrator 文件，请对方给一份 SVG 副本。"
     }
   }
 }

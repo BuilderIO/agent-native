@@ -435,10 +435,6 @@
     "rev:vikunja:story:repeating-in-vikunja.clip.alt": {
       "h": "6a12207e4538",
       "t": "Die Aufgabendetails in Vikunja zeigen, dass sich die Aufgabe alle zwei Wochen wiederholt."
-    },
-    "rev:vikunja:quickTake": {
-      "h": "15fc118ff564",
-      "t": "Bearbeite Daten in selbst gehostetem **Vikunja** in der Aufgabe selbst. Das Ziehen eines Zeitachsenbalkens kann die Frist unverändert lassen."
     }
   }
 }

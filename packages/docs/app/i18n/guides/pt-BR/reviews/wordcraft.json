@@ -716,10 +716,6 @@
       "h": "40d9ecb51e45",
       "t": "O WordCraft web 0.21.0 com um relatório fictício Winter Light Archive onde References e Table of Contents constrói uma lista de conteúdos Automatic Table 1 a partir dos títulos no topo do documento, e desfazer a remove de volta à visualização inicial"
     },
-    "rev:wordcraft:quickTake": {
-      "h": "016a3d1f4058",
-      "t": "Use o **WordCraft** para rascunhos solo. Salve antes de recarregar a edição web porque não há histórico de versões ao qual voltar."
-    },
     "rev:wordcraft:v.bad[3]": {
       "h": "234b618dbc1b",
       "t": "**Números de página podem diferir dos do Word.** Tabelas longas ampliaram um orçamento em várias páginas."

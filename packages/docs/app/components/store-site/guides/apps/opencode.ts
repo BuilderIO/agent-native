@@ -6,8 +6,6 @@ export const opencode: AppGuide = {
   id: "opencode",
   name: "OpenCode",
   path: "/apps/reviews/opencode/",
-  quickTake:
-    "Use **OpenCode** to give different coding jobs to different models, including one running on your own computer.",
   title: "OpenCode review 2027: Can it replace Claude Code?",
   description:
     "OpenCode lets you switch between local and hosted AI models in the terminal or desktop app.",

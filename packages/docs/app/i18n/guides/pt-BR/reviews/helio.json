@@ -451,10 +451,6 @@
     "rev:helio:story:scales.clip.alt": {
       "h": "8178f9032b6c",
       "t": "O Helio 3.18 para Mac com sua melodia de demonstração integrada mostrando seções A Dorian e A Ionian onde alternar a armadura A Dorian para A Phrygian muda as linhas destacadas sem mover as notas, e alternar de volta restaura A Dorian"
-    },
-    "rev:helio:quickTake": {
-      "h": "26feb28554ab",
-      "t": "Teste um final diferente no **Helio** no Mac e volte a uma versão salva. Grave os vocais em outro lugar."
     }
   }
 }

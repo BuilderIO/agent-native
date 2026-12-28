@@ -576,10 +576,6 @@
       "h": "a5a1bd46d56b",
       "t": "我們在自架網頁應用程式中，分別於開啟與關閉 Embed scene 的狀態下，將同一張圖匯出為 PNG 與 SVG。我們在 Linux 上為每個檔案分別啟動 Chromium，並將它拖放到空白畫布上。我們沒有使用 File > Open。相容性等級僅計入 Mermaid 測試。"
     },
-    "rev:excalidraw:quickTake": {
-      "h": "882c939979ab",
-      "t": "快速共用草圖請選擇 **Excalidraw**。免費研討會進行投票和計時需要另找辦法。"
-    },
     "rev:excalidraw:v.good[4]": {
       "h": "1077e26aa124",
       "t": "**接著上次的進度繼續。**在線上重新載入後，移動過的方框和連接的箭頭仍維持原位。"

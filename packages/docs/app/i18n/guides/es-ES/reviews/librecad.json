@@ -579,10 +579,6 @@
     "rev:librecad:story:zoom-to-detail.clip.alt": {
       "h": "308c89b95d4c",
       "t": "Plano de planta de LibreCAD de un estudio inventado. Window Zoom encuadra la isla de cocina y muestra su cota 2410, y luego Auto Zoom vuelve al plano completo."
-    },
-    "rev:librecad:quickTake": {
-      "h": "b2b5c59e8081",
-      "t": "Usa **LibreCAD** para una sola hoja dibujada a escala. Quédate con AutoCAD si el cliente necesita un DWG de vuelta."
     }
   }
 }

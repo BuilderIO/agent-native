@@ -8,8 +8,6 @@ export const openclaw: AppGuide = {
   id: "openclaw",
   name: "OpenClaw",
   path: "/apps/reviews/openclaw/",
-  quickTake:
-    "Choose **OpenClaw** if you want to read and edit what your assistant remembers in ordinary files.",
   title: "OpenClaw review 2027: A free Manus alternative",
   description:
     "OpenClaw runs an AI assistant on a computer you manage, and the edition you choose determines whether it can work on a schedule.",

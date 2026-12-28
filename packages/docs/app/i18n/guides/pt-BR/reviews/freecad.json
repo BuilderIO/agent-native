@@ -591,10 +591,6 @@
     "rev:freecad:story:moving-assembly.clip.alt": {
       "h": "e567ed1ac76f",
       "t": "Dois parafusos se levantam de uma placa na vista explodida do FreeCAD."
-    },
-    "rev:freecad:quickTake": {
-      "h": "034a5eff2844",
-      "t": "Escolha o **FreeCAD** para peças que você faz em vários tamanhos. Uma planilha pode definir a espessura de cada versão."
     }
   }
 }

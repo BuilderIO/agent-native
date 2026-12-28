@@ -10,8 +10,6 @@ export const openslide: AppGuide = {
   name: "Open Slide",
   path: "/apps/reviews/openslide/",
   opensWithClip: true,
-  quickTake:
-    "Build a deck by hand in **Open Slide** or ask a coding agent to draft it from the terminal.",
   title: "Open Slide review 2027: AI-built slide decks for developers",
   description:
     "Open Slide builds new widescreen decks either by hand in Agent-Native or via Claude Code and Codex in a terminal, without importing existing PowerPoint (.pptx) files.",

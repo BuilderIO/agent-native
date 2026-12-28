@@ -512,10 +512,6 @@
       "h": "8bdfbd742036",
       "t": "GitHub，2026 年"
     },
-    "rev:figcraft:quickTake": {
-      "h": "35626aa53499",
-      "t": "**FigCraft** 的 alpha 版允许你把画面链接成原型。由于没有实时协作，请约定谁保存最新文件。"
-    },
     "rev:figcraft:method[4][0]": {
       "h": "14aac4ad2678",
       "t": "在 FigCraft 的公开网页应用中，两个浏览器可以使用不过期的代码一起编辑。我们无法确认已发布的组件库能否在另一个文件中复用。Agent-Native 版本会拦截该服务器。"

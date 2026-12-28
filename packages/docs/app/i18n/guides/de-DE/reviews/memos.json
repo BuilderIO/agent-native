@@ -552,10 +552,6 @@
       "h": "96e9a0f5e94d",
       "t": "In Memos können Sie eine Notiz als Bild oder Link teilen."
     },
-    "rev:memos:quickTake": {
-      "h": "4ff22562c05d",
-      "t": "Nutze **Memos** für schnelle persönliche Notizen. Behalte gemeinsame Checklisten anderswo, wenn alle Punkte abhaken müssen."
-    },
     "rev:memos:v.bad[3]": {
       "h": "e2ba5e96b6cc",
       "t": "**Kein Zugang für Apple Notes-Archive.** Die Importseite von Memos erwartet das eigene ZIP-Backup und lehnte unsere Apple Notes-Markdown-Dateien ab."

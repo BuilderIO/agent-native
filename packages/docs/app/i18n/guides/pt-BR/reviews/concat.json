@@ -600,10 +600,6 @@
       "h": "5a33da67cb8e",
       "t": "Editor de desktop Concat 0.2.15 com um projeto sintético Trail-Cut onde arrastar três clipes de cor para a linha do tempo os une em sequência, mover o cursor de reprodução para o terceiro clipe mostra sua prévia completa e excluir os clipes limpa a linha do tempo de volta ao vazio"
     },
-    "rev:concat:quickTake": {
-      "h": "2852e7f95701",
-      "t": "Experimente o beta do **Concat** em vídeos curtos que você grava por conta própria, especialmente se reutiliza um estilo de legenda."
-    },
     "rev:concat:method[13][1]": {
       "h": "a89cfb4e586d",
       "t": "Intel IoT DevKit"

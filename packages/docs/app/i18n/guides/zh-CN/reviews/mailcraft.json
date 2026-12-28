@@ -464,10 +464,6 @@
       "h": "99cdd31b403c",
       "t": "已收起的功能区"
     },
-    "rev:mailcraft:quickTake": {
-      "h": "ed4bd5031984",
-      "t": "切换之前先确认版本。在 Mac 之外，获取会在没有实时邮件的浏览器里打开 **MailCraft**。"
-    },
     "rev:mailcraft:v.bad[4]": {
       "h": "6663c1cbe7c0",
       "t": "**关着时很安静，手机覆盖有限。**提醒和新邮件通知只在 MailCraft 运行时出现（有一项设置可让它在后台运行），定时邮件若它不在运行就会晚发；它没有 iPhone 应用，Android 只支持 Microsoft 账户。"

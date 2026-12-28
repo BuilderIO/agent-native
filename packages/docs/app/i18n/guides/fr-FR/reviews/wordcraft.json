@@ -716,10 +716,6 @@
       "h": "40d9ecb51e45",
       "t": "WordCraft web 0.21.0 avec un rapport fictif Winter Light Archive où References et Table of Contents construit une table des matières Automatic Table 1 à partir des titres en haut du document, puis annuler la supprime et revient à la vue de départ"
     },
-    "rev:wordcraft:quickTake": {
-      "h": "016a3d1f4058",
-      "t": "Utilisez **WordCraft** pour des brouillons en solo. Enregistrez avant de recharger l’édition web, car il n’y a aucun historique de versions vers lequel revenir."
-    },
     "rev:wordcraft:v.bad[3]": {
       "h": "234b618dbc1b",
       "t": "**Les numéros de page peuvent différer de ceux de Word.** De longs tableaux ont étiré un budget de plusieurs pages."

@@ -555,10 +555,6 @@
     "rev:rustyfiles:slides[3].clip.alt": {
       "h": "7a7fb652d280",
       "t": "RustyFiles 1.3.3で、架空のFieldKit.zipアーカイブを解凍せずに閲覧しています。録画は早送りです。"
-    },
-    "rev:rustyfiles:quickTake": {
-      "h": "81bde129cdd3",
-      "t": "Macの **RustyFiles** で写真を並べて仕分けし、Agent-Native版のAirDropにはFinderを使ってください。"
     }
   }
 }

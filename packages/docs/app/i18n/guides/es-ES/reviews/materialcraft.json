@@ -427,10 +427,6 @@
     "rev:materialcraft:story:check-the-finish.clip.alt": {
       "h": "6362c5e6a3e8",
       "t": "El grafo de muestra Atomic y la vista previa 3D de Rounded cube en MaterialCraft. Al ajustar Base Color a cobre y subir Metalness a 1, el cubo blanco se convierte en cobre metálico brillante con relieve punteado, la vista 3D se inclina para captar los reflejos en las esquinas y luego los ajustes vuelven al acabado blanco."
-    },
-    "rev:materialcraft:quickTake": {
-      "h": "4d02b8374ea5",
-      "t": "Comparte un proyecto de **MaterialCraft** en el navegador sin cuenta. Prueba patrones detallados pronto porque las texturas finas pueden provocar errores."
     }
   }
 }

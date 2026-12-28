@@ -464,10 +464,6 @@
       "h": "99cdd31b403c",
       "t": "Cinta contraída"
     },
-    "rev:mailcraft:quickTake": {
-      "h": "ed4bd5031984",
-      "t": "Comprueba la edición antes de cambiar. Fuera de Mac, Obtener abre **MailCraft** en un navegador sin correo real."
-    },
     "rev:mailcraft:v.bad[4]": {
       "h": "6663c1cbe7c0",
       "t": "**Silencioso cuando está cerrado, con cobertura telefónica limitada.** Los recordatorios y las alertas de correo nuevo solo aparecen mientras MailCraft está en ejecución (un ajuste lo mantiene en segundo plano), el correo programado sale tarde si no lo está, y no hay app para iPhone; Android acepta solo cuentas de Microsoft."

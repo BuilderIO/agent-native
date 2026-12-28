@@ -415,10 +415,6 @@
     "rev:clips:story:comments.clip.alt": {
       "h": "8832efe9f6f5",
       "t": "Agent-Native Clips에서 가상 Juniper Supply 워크스루가 시작 지점에서 일시 정지된 모습입니다. 0:08 댓글 타임스탬프를 클릭하면 플레이어가 타임라인에 댓글이 강조 표시된 상태로 Delivery and settings로 바로 이동하고, 되감으면 시작 지점으로 돌아갑니다."
-    },
-    "rev:clips:quickTake": {
-      "h": "0ae7ec90c185",
-      "t": "**Agent-Native Clips**에서 녹화하기 전에 공유를 확인하세요. 새 녹화는 기본적으로 공개됩니다."
     }
   }
 }

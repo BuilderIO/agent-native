@@ -579,10 +579,6 @@
     "rev:librecad:story:zoom-to-detail.clip.alt": {
       "h": "308c89b95d4c",
       "t": "Planta baixa do LibreCAD de um estúdio inventado. Window Zoom enquadra a ilha da cozinha, mostrando sua dimensão 2410, e então Auto Zoom retorna à planta completa."
-    },
-    "rev:librecad:quickTake": {
-      "h": "b2b5c59e8081",
-      "t": "Use o **LibreCAD** para uma única folha desenhada em escala. Mantenha o AutoCAD se o cliente precisar de um DWG de volta."
     }
   }
 }

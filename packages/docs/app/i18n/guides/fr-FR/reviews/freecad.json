@@ -591,10 +591,6 @@
     "rev:freecad:story:moving-assembly.clip.alt": {
       "h": "e567ed1ac76f",
       "t": "Deux vis se soulèvent d'une plaque dans la vue éclatée de FreeCAD."
-    },
-    "rev:freecad:quickTake": {
-      "h": "034a5eff2844",
-      "t": "Choisissez **FreeCAD** pour des pièces fabriquées en plusieurs tailles. Un tableur peut régler l’épaisseur de chaque version."
     }
   }
 }

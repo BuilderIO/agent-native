@@ -591,10 +591,6 @@
     "rev:freecad:story:moving-assembly.clip.alt": {
       "h": "e567ed1ac76f",
       "t": "在 FreeCAD 的爆炸视图中，2 颗螺丝从一块板上抬起。"
-    },
-    "rev:freecad:quickTake": {
-      "h": "034a5eff2844",
-      "t": "要做多种尺寸的零件，就选 **FreeCAD**。电子表格可以为每个版本设定厚度。"
     }
   }
 }

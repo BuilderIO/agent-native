@@ -451,10 +451,6 @@
     "rev:helio:story:scales.clip.alt": {
       "h": "8178f9032b6c",
       "t": "Mac용 Helio 3.18에서 내장 데모 곡이 A Dorian과 A Ionian 섹션을 보여주며, A Dorian 조성을 A Phrygian으로 순환하면 음표를 움직이지 않고 강조 행이 바뀌고, 되돌리면 A Dorian으로 복원됩니다"
-    },
-    "rev:helio:quickTake": {
-      "h": "26feb28554ab",
-      "t": "Mac에서 **Helio**의 다른 엔딩을 시도하고 저장된 버전으로 돌아가세요. 보컬은 다른 곳에서 녹음하세요."
     }
   }
 }

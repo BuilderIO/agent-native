@@ -388,10 +388,6 @@
       "h": "3c8b445822ff",
       "t": "Résultat de recherche de texte imprimé"
     },
-    "rev:notecraft:quickTake": {
-      "h": "bf5e2c16bdff",
-      "t": "Choisissez **NoteCraft** pour des notes personnelles dans des dossiers de bureau. Gardez un cahier partagé ailleurs."
-    },
     "rev:notecraft:v.bad[4]": {
       "h": "056e50b9d2f0",
       "t": "**Gardez le bloc-notes d’origine.** L’importateur séparé de NoteCraft convertit les sections OneNote, mais nous n’avons trouvé aucun moyen de renvoyer un bloc-notes modifiable."

@@ -643,10 +643,6 @@
     "rev:kdenlive:story:can-kdenlive-do-serious-color-work.clip.alt": {
       "h": "5273dbd57281",
       "t": "Kdenlive के Lift/Gamma/Gain effect में Gamma color wheel को खींचने से synthetic preview clip गर्म magenta की ओर खिसकता है और फिर smoothly neutral पर लौट आता है"
-    },
-    "rev:kdenlive:quickTake": {
-      "h": "e15c5a663f67",
-      "t": "**Kdenlive** उन फ़िल्मों के लिए आज़माएँ जिन्हें आप खुद संपादित करते हैं। स्वतः कैप्शन के लिए अतिरिक्त सेटअप समय दें।"
     }
   }
 }

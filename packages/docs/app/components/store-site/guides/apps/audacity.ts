@@ -8,8 +8,6 @@ export const audacity: AppGuide = {
   id: "audacity",
   name: "Audacity",
   path: "/apps/reviews/audacity/",
-  quickTake:
-    "Choose **Audacity** for editing interviews. Audition saves work if you apply the same effects to a whole folder.",
   title: "Audacity review: Is it a good free alternative to Audition in 2027?",
   description:
     "Audacity suits people who record and clean up speech and want to stop paying. Keep Audition if you process files by the folder or trade sessions.",

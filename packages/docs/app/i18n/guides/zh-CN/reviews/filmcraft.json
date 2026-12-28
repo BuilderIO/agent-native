@@ -628,10 +628,6 @@
       "h": "fcaa9982435d",
       "t": "FilmCraft 的 Color Grading 工作区正在调整山景片段 Dawn.mp4 的 Basic Correction Temperature（-55.2），旁边显示实时 RGB Parade 示波器。"
     },
-    "rev:filmcraft:quickTake": {
-      "h": "46930753380c",
-      "t": "如果你需要可编辑字幕，就在 **FilmCraft** 里从新剪辑开始。Get 安装的是与 Mac 应用分开展示的网页版。"
-    },
     "rev:filmcraft:v.bad[3]": {
       "h": "ec8351968a80",
       "t": "**处理 4K 素材时可能会中断。** FilmCraft 在处理 4K 片段时中断了两次，其中一次发生在导出结束时。"

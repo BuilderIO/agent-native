@@ -720,10 +720,6 @@
       "h": "b9e4517790a9",
       "t": "Shotcut 的 9:16 直式專案時間軸上有一條寬幅氣球片段，把 Size, Position & Rotate 裡的 Position X 從 -545 改為 -260 會讓氣球居中於直式畫框內，然後恢復為 -545 即回到初始構圖"
     },
-    "rev:shotcut:quickTake": {
-      "h": "69af6acb4271",
-      "t": "自己完成到底的影片請選擇 **Shotcut**。多機位剪輯中切換機位角度的工作請保留 Premiere。"
-    },
     "rev:shotcut:qa[6][0]": {
       "h": "e64637cac87d",
       "t": "指令碼或 AI 助理可以編輯我的 Shotcut 時間軸嗎？"

@@ -595,10 +595,6 @@
     "rev:brave:story:can-i-bring-everything-from-chrome.b[3].img[0].detail": {
       "h": "64759ebf5596",
       "t": "导入选项"
-    },
-    "rev:brave:quickTake": {
-      "h": "5553f135ff1f",
-      "t": "想用浏览器内置的广告拦截功能，可以选 **Brave**。如果依赖 Google 账号同步设备，就继续用 Chrome。"
     }
   }
 }

@@ -595,10 +595,6 @@
     "rev:brave:story:can-i-bring-everything-from-chrome.b[3].img[0].detail": {
       "h": "64759ebf5596",
       "t": "匯入選項"
-    },
-    "rev:brave:quickTake": {
-      "h": "5553f135ff1f",
-      "t": "想用瀏覽器內建的廣告封鎖功能，可以選 **Brave**。如果仰賴 Google 帳戶同步裝置，就繼續用 Chrome。"
     }
   }
 }

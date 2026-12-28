@@ -435,10 +435,6 @@
     "rev:vikunja:story:repeating-in-vikunja.clip.alt": {
       "h": "6a12207e4538",
       "t": "Vikunja의 작업 세부 정보는 작업이 2주마다 반복됨을 보여 줍니다."
-    },
-    "rev:vikunja:quickTake": {
-      "h": "15fc118ff564",
-      "t": "셀프호스팅 **Vikunja**에서는 작업 안에서 날짜를 편집하세요. 타임라인 막대를 끌어도 마감 기한이 그대로 남을 수 있습니다."
     }
   }
 }

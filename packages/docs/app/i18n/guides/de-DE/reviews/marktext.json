@@ -487,10 +487,6 @@
     "rev:marktext:story:export-in-marktext.clip.alt": {
       "h": "ebd389eb034e",
       "t": "MarkText 0.24.0 unter Linux öffnet File, Export und Export as HTML an einer fiktiven Wandernotiz, um den Dialog Export Options mit den Registerkarten Page, Style, Theme und Table of Contents anzuzeigen, und schließt dann zurück zum Editor"
-    },
-    "rev:marktext:quickTake": {
-      "h": "16a5261c26f9",
-      "t": "Wähle **MarkText** für Notizen, die Formatierung beim Tippen zeigen. Unser Mac hat den unsignierten Download blockiert."
     }
   }
 }

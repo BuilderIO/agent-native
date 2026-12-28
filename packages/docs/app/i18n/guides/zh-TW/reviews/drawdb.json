@@ -595,10 +595,6 @@
     "rev:drawdb:story:type-or-click.clip.alt": {
       "h": "8c9fdff7cb34",
       "t": "drawDB 編輯器裡 authors 和 books 的 DBML 在兩張表圖旁，輸入 loans 表塊會即時加入 loans 卡片及其指向 books 的外鍵，然後復原即恢復兩張表圖"
-    },
-    "rev:drawdb:quickTake": {
-      "h": "fb92353ba208",
-      "t": "無需帳號即可在 **drawDB** 中繪製草圖。切換瀏覽器前，請先下載一份專案副本。"
     }
   }
 }

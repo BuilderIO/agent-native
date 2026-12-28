@@ -716,10 +716,6 @@
       "h": "40d9ecb51e45",
       "t": "WordCraft 網頁版 0.21.0 中有一篇虛構的 Winter Light Archive Report，References 和 Table of Contents 會從文件頂端的標題產生 Automatic Table 1 目錄，然後復原即移除它回到初始檢視"
     },
-    "rev:wordcraft:quickTake": {
-      "h": "016a3d1f4058",
-      "t": "單獨草稿請使用 **WordCraft**。重新載入網頁版前請先儲存，因為沒有版本歷史可以退回去。"
-    },
     "rev:wordcraft:v.bad[3]": {
       "h": "234b618dbc1b",
       "t": "**頁碼可能與 Word 不同。** 很長的表格讓一份預算增加了好幾頁。"

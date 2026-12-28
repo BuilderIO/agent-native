@@ -695,10 +695,6 @@
     "rev:compositor:story:daily-editing.clip.alt": {
       "h": "131851b927e3",
       "t": "Compositor 1.9.5 على Mac مع ملصق طبقي اصطناعي من تدرج بحر ورمل وقرص شمس وطبقات نص عنوان WORKSHOP حيث يؤدي النقر المزدوج على العنوان وكتابة ATELIER إلى تحرير كلمة اللوحة بينما يبقى اسم الطبقة WORKSHOP، ثم يعيد التراجع WORKSHOP"
-    },
-    "rev:compositor:quickTake": {
-      "h": "99034c589d6d",
-      "t": "اختر **Compositor** لرسومك الخاصة على Apple silicon. أبقِ Photoshop للعملاء الذين يتوقعون ملفات PSD قابلة للتحرير."
     }
   }
 }

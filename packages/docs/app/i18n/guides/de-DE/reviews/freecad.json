@@ -591,10 +591,6 @@
     "rev:freecad:story:moving-assembly.clip.alt": {
       "h": "e567ed1ac76f",
       "t": "Zwei Schrauben heben sich in der Explosionsansicht von FreeCAD aus einer Platte heraus."
-    },
-    "rev:freecad:quickTake": {
-      "h": "034a5eff2844",
-      "t": "Wähle **FreeCAD** für Teile, die du in mehreren Größen fertigst. Eine Tabelle kann die Dicke für jede Version einstellen."
     }
   }
 }

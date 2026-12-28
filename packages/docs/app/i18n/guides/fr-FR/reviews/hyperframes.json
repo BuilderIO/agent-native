@@ -423,10 +423,6 @@
     "rev:hyperframes:story:without-code.clip.alt": {
       "h": "1384cf00c551",
       "t": "HyperFrames Studio montre le titre passer de Autumn show à Winter show dans l’aperçu, puis revenir en arrière."
-    },
-    "rev:hyperframes:quickTake": {
-      "h": "980453560c8c",
-      "t": "Utilisez **HyperFrames** pour des vidéos générées à partir de données. Gardez After Effects pour le fond vert."
     }
   }
 }

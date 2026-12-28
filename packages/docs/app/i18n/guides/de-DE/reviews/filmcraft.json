@@ -628,10 +628,6 @@
       "h": "fcaa9982435d",
       "t": "Der Color-Grading-Arbeitsbereich von FilmCraft passt die Temperatur unter Basic Correction (-55.2) im Landschaftsclip Dawn.mp4 an. Daneben sind die Live-RGB-Parade-Scope-Anzeigen zu sehen."
     },
-    "rev:filmcraft:quickTake": {
-      "h": "46930753380c",
-      "t": "Beginne einen neuen Schnitt in **FilmCraft**, wenn du bearbeitbare Untertitel brauchst. Get installiert die Web-Edition, die getrennt von der Mac-App gezeigt wird."
-    },
     "rev:filmcraft:v.bad[3]": {
       "h": "ec8351968a80",
       "t": "**Bei 4K-Arbeit kann es anhalten.** FilmCraft stoppte zweimal bei 4K-Clips, einmal am Ende eines Exports."

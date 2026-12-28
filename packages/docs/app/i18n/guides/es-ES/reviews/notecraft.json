@@ -388,10 +388,6 @@
       "h": "3c8b445822ff",
       "t": "Coincidencia de texto impreso"
     },
-    "rev:notecraft:quickTake": {
-      "h": "bf5e2c16bdff",
-      "t": "Elige **NoteCraft** para notas personales en carpetas de escritorio. Guarda un cuaderno compartido en otro lugar."
-    },
     "rev:notecraft:v.bad[4]": {
       "h": "056e50b9d2f0",
       "t": "**Conserva el bloc de notas original.** El importador independiente de NoteCraft convierte secciones de OneNote, pero no encontramos ninguna forma de devolver un bloc de notas editable."

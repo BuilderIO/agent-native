@@ -491,10 +491,6 @@
     "rev:stackedit:story:math-in-stackedit.clip.alt": {
       "h": "bd0e52efa895",
       "t": "Der geteilte StackEdit-Editor, bei dem die Eingabe eines Display-Math-Blocks mit v = lambda f im Markdown-Bereich die KaTeX-Gleichung in der Live-Vorschau rendert und das Löschen des Blocks dann die Ausgangsnotiz wiederherstellt"
-    },
-    "rev:stackedit:quickTake": {
-      "h": "22cd3e633b13",
-      "t": "Wähle **StackEdit** für kurze Markdown-Entwürfe. Bilder neben deiner Datei bleiben beim Import zurück."
     }
   }
 }

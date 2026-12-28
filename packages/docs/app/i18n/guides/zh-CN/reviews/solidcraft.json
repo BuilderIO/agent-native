@@ -603,10 +603,6 @@
     "rev:solidcraft:story:inspect-a-section.clip.alt": {
       "h": "c2f9cf3ad4cd",
       "t": "SolidCraft 显示其内置的 Sample Plate 零件，打开 25 mm 的 Section Analysis 会切出一个剖面，穿过中央轴套孔和两侧的孔，让每个孔都明显贯通，然后关闭剖面恢复实心板材"
-    },
-    "rev:solidcraft:quickTake": {
-      "h": "16341e257613",
-      "t": "要把零件送往切片软件时，请使用 **SolidCraft**。需要直接连接请选择桌面应用。"
     }
   }
 }

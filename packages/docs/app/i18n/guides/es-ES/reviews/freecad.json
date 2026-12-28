@@ -591,10 +591,6 @@
     "rev:freecad:story:moving-assembly.clip.alt": {
       "h": "e567ed1ac76f",
       "t": "Dos tornillos salen de una placa en la vista explotada de FreeCAD."
-    },
-    "rev:freecad:quickTake": {
-      "h": "034a5eff2844",
-      "t": "Elige **FreeCAD** para piezas que fabricas en varios tamaños. Una hoja de cálculo puede fijar el grosor de cada versión."
     }
   }
 }

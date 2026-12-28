@@ -600,10 +600,6 @@
       "h": "5a33da67cb8e",
       "t": "Desktop-Editor Concat 0.2.15 mit einem synthetischen Trail-Cut-Projekt, bei dem das Ziehen von drei Farbclips auf die Zeitleiste sie direkt aneinanderfügt, das Ziehen des Abspielkopfs in den dritten Clip dessen volle Vorschau zeigt und das Löschen der Clips die Zeitleiste wieder leert"
     },
-    "rev:concat:quickTake": {
-      "h": "2852e7f95701",
-      "t": "Probieren Sie die Beta von **Concat** für kurze Videos, die Sie selbst drehen, besonders wenn Sie einen Untertitelstil wiederverwenden."
-    },
     "rev:concat:method[13][1]": {
       "h": "a89cfb4e586d",
       "t": "Intel IoT DevKit"

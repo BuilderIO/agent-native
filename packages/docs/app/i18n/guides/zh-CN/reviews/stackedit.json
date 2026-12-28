@@ -491,10 +491,6 @@
     "rev:stackedit:story:math-in-stackedit.clip.alt": {
       "h": "bd0e52efa895",
       "t": "StackEdit 的分屏编辑器中，在 Markdown 面板输入带 v = lambda f 的展示数学块后，实时预览会渲染出 KaTeX 公式，然后删除该块恢复种子笔记"
-    },
-    "rev:stackedit:quickTake": {
-      "h": "22cd3e633b13",
-      "t": "短篇 Markdown 草稿请选择 **StackEdit**。存放在文件旁边的图片在导入时不会跟过来。"
     }
   }
 }

@@ -603,10 +603,6 @@
     "rev:solidcraft:story:inspect-a-section.clip.alt": {
       "h": "c2f9cf3ad4cd",
       "t": "O SolidCraft mostrando sua peça Sample Plate integrada onde abrir Section Analysis a 25 mm corta um corte hachurado pela passagem central do ressalto e pelos dois furos laterais para que cada furo fique visivelmente aberto de ponta a ponta, e fechar a seção restaura a placa sólida"
-    },
-    "rev:solidcraft:quickTake": {
-      "h": "16341e257613",
-      "t": "Use o **SolidCraft** para peças que você envia a um fatiador. Escolha o aplicativo para desktop para uma conexão direta."
     }
   }
 }

@@ -491,10 +491,6 @@
     "rev:stackedit:story:math-in-stackedit.clip.alt": {
       "h": "bd0e52efa895",
       "t": "El editor dividido de StackEdit donde escribir un bloque de matemáticas en pantalla con v = lambda f en el panel Markdown renderiza la ecuación KaTeX en la vista previa en vivo, y luego borrar el bloque restaura la nota inicial"
-    },
-    "rev:stackedit:quickTake": {
-      "h": "22cd3e633b13",
-      "t": "Elige **StackEdit** para borradores cortos en Markdown. Las imágenes guardadas junto a tu archivo se quedan atrás al importarlo."
     }
   }
 }

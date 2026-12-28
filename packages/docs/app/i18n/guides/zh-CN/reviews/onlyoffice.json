@@ -712,10 +712,6 @@
       "h": "9cb6dbef67ba",
       "t": "实时共同编辑"
     },
-    "rev:onlyoffice:quickTake": {
-      "h": "f4dede00ccaa",
-      "t": "独自离线使用 **ONLYOFFICE Document Editor**。共同编辑需要已连接的服务或服务器。"
-    },
     "rev:onlyoffice:v.bad[3]": {
       "h": "9656bc3fde6c",
       "t": "有人反馈**给单个词和短语设置样式有困难**。"

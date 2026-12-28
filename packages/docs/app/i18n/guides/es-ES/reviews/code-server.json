@@ -911,10 +911,6 @@
     "rev:code-server:story:extensions.clip.alt": {
       "h": "d97fcd8aec76",
       "t": "Buscar Pylance en code-server no devuelve extensiones."
-    },
-    "rev:code-server:quickTake": {
-      "h": "96b80f33c863",
-      "t": "Aloja **VS Code (OSS)** por tu cuenta para acceder desde distintos dispositivos. Protege ese acceso porque las visitas pueden ejecutar comandos en el anfitrión."
     }
   }
 }

@@ -643,10 +643,6 @@
     "rev:kdenlive:story:can-kdenlive-do-serious-color-work.clip.alt": {
       "h": "5273dbd57281",
       "t": "Kdenlive의 Lift/Gamma/Gain 효과에서 Gamma 색상 휠을 드래그하면 합성 미리보기 클립이 따뜻한 마젠타 쪽으로 이동했다가 부드럽게 중립으로 돌아옵니다"
-    },
-    "rev:kdenlive:quickTake": {
-      "h": "e15c5a663f67",
-      "t": "직접 편집하는 영화에는 **Kdenlive**를 시험해 보세요. 자동 자막을 위해 추가 설정 시간을 두세요."
     }
   }
 }

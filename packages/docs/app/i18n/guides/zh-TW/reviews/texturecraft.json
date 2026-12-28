@@ -499,10 +499,6 @@
     "rev:texturecraft:story:game-textures.clip.alt": {
       "h": "5ed29f06f67e",
       "t": "在 TextureCraft 中，Budget maps 列出磚砌花瓶及其底座的紋理貼圖所需記憶體。選用不含 mip 等級的壓縮格式後，總量從 29.33 MB 降到 7 MB。接著視窗關閉。"
-    },
-    "rev:texturecraft:quickTake": {
-      "h": "1e9a4751ec88",
-      "t": "如果想在平面紋理上繪製，同時在模型上看到每一筆的效果，可以用 **TextureCraft** 建立新專案。"
     }
   }
 }

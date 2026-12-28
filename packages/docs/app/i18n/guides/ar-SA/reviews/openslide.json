@@ -444,10 +444,6 @@
       "h": "4b5740128a43",
       "t": "**كان PowerPoint أول من أنشأ ملف PDF لعرض من 465 شريحة.** استغرق بضع ثوانٍ، وOpen Slide نحو تسع، وإصدار الويب من DeckCraft قرابة أربع دقائق. وحفظ DeckCraft ملف PowerPoint قبل PowerPoint بقليل، وفتح PowerPoint العرض أولًا. وأصبح تصدير PDF في DeckCraft منذ ذلك الحين أسرع بنحو الضعف."
     },
-    "rev:openslide:quickTake": {
-      "h": "24e4e6711523",
-      "t": "ابنِ عرضاً يدوياً في **Open Slide** أو اطلب من وكيل ترميز صياغته من الطرفية."
-    },
     "rev:openslide:qa[6][0]": {
       "h": "10661b8e3939",
       "t": "هل يمكنني مشاركة عرض Open Slide كصفحة ويب؟"

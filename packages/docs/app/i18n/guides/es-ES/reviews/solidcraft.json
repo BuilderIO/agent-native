@@ -603,10 +603,6 @@
     "rev:solidcraft:story:inspect-a-section.clip.alt": {
       "h": "c2f9cf3ad4cd",
       "t": "SolidCraft muestra su pieza Sample Plate integrada donde abrir Section Analysis a 25 mm corta una sección rayada a través del orificio central del buje y ambos agujeros laterales para que cada agujero se vea abierto de parte a parte, y luego cerrar la sección restaura la placa sólida"
-    },
-    "rev:solidcraft:quickTake": {
-      "h": "16341e257613",
-      "t": "Usa **SolidCraft** para piezas que envíes a un laminador. Elige la aplicación de escritorio para una conexión directa."
     }
   }
 }

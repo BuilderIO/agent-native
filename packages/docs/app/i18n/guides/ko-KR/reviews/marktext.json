@@ -487,10 +487,6 @@
     "rev:marktext:story:export-in-marktext.clip.alt": {
       "h": "ebd389eb034e",
       "t": "Linux의 MarkText 0.24.0이 가상의 하이킹 노트에서 File, Export, Export as HTML을 열어 Page, Style, Theme, Table of Contents 탭이 있는 Export Options 대화상자를 표시한 뒤, 편집기로 돌아가 닫힙니다"
-    },
-    "rev:marktext:quickTake": {
-      "h": "16a5261c26f9",
-      "t": "입력하면서 서식을 보여주는 노트에는 **MarkText**를 고르세요. 저희 Mac에서는 서명되지 않은 다운로드를 차단했습니다."
     }
   }
 }

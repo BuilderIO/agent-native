@@ -599,10 +599,6 @@
     "rev:squoosh:story:formats-and-limits.clip.alt": {
       "h": "ef26d0b3880a",
       "t": "Squoosh passt ein Foto mit 191 kB unter ein Limit von 200 kB ein."
-    },
-    "rev:squoosh:quickTake": {
-      "h": "60506a41c3f6",
-      "t": "Nutze **Squoosh** für ein einzelnes Bild, das sich Feineinstellung von Hand lohnt. TinyPNG ist für einen ganzen Ordner einfacher."
     }
   }
 }

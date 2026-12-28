@@ -8,8 +8,6 @@ export const syncthing: AppGuide = {
   name: "Syncthing",
   path: "/apps/reviews/syncthing/",
   opensWithClip: true,
-  quickTake:
-    "Enable versioning in **Syncthing** if you want a way back from an accidental deletion. Deletions sync too.",
   title: "Syncthing review 2027: Can it replace Dropbox?",
   description:
     "Syncthing keeps folders in sync between your own devices for free. Both devices need to be online together, and there’s no Dropbox-style link to send a client.",

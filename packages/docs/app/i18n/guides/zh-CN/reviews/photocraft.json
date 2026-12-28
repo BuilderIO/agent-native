@@ -751,10 +751,6 @@
     "rev:photocraft:story:removing-objects.clip.alt": {
       "h": "f8c755c8441d",
       "t": "PhotoCraft 网页编辑器中，污点修复画笔将合成天空照片开阔天空中的一小块深色尘斑去除，撤销后恢复带尘斑的原图"
-    },
-    "rev:photocraft:quickTake": {
-      "h": "d70b745ea29f",
-      "t": "用熟悉的 Photoshop 快捷键尝试 **PhotoCraft** 做个人项目。应用处于阿尔法阶段时请经常保存。"
     }
   }
 }

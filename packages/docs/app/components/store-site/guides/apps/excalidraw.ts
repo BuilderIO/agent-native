@@ -14,8 +14,6 @@ export const excalidraw: AppGuide = {
   id: "excalidraw",
   name: "Excalidraw",
   path: "/apps/reviews/excalidraw/",
-  quickTake:
-    "Choose **Excalidraw** for quick shared sketches. Free workshops need another way to run votes and keep time.",
   title: "Excalidraw review 2027: Can it replace Miro?",
   description:
     "Excalidraw is a free whiteboard with a hand-drawn look that turns a short flowchart into boxes you can move. Miro offers voting and a timer for workshops on paid plans.",

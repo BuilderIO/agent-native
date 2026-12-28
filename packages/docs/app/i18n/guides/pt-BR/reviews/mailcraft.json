@@ -464,10 +464,6 @@
       "h": "99cdd31b403c",
       "t": "Faixa de opções recolhida"
     },
-    "rev:mailcraft:quickTake": {
-      "h": "ed4bd5031984",
-      "t": "Confira a edição antes de mudar. Fora do Mac, o obter abre o **MailCraft** em um navegador sem e-mail real."
-    },
     "rev:mailcraft:v.bad[4]": {
       "h": "6663c1cbe7c0",
       "t": "**Silencioso quando fechado, com cobertura limitada no celular.** Lembretes e alertas de correio novo aparecem apenas enquanto o MailCraft está em execução (uma configuração o mantém em execução em segundo plano), o correio agendado sai atrasado se ele não estiver, e não há app para iPhone; o Android aceita somente contas Microsoft."

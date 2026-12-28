@@ -12,8 +12,6 @@ export const vikunja: AppGuide = {
   performance: todoistPerformance.summary,
   name: "Vikunja",
   path: "/apps/reviews/vikunja/",
-  quickTake:
-    "In self-hosted **Vikunja**, edit dates inside the task. Dragging a timeline bar may leave the deadline unchanged.",
   title: "Vikunja review: Is it a good Todoist alternative in 2027?",
   description:
     "Vikunja is an open-source to-do app you run on your own server or pay to have hosted, with shared projects as a list, board, table or timeline. Its phone apps aren’t finished, and repeating dates are simpler than Todoist’s.",

@@ -10,8 +10,6 @@ export const filmcraft: AppGuide = {
   id: "filmcraft",
   name: "FilmCraft",
   path: "/apps/reviews/filmcraft/",
-  quickTake:
-    "Start a new cut in **FilmCraft** if you need editable subtitles. Get installs the web edition shown separately from the Mac app.",
   title: "FilmCraft review: Can a free editor replace Premiere Pro in 2027?",
   description:
     "FilmCraft is a free video editor with a Premiere-style timeline. See how it handles existing edits, SRT captions and 4K exports.",

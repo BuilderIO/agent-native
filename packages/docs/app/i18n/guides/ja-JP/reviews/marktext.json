@@ -487,10 +487,6 @@
     "rev:marktext:story:export-in-marktext.clip.alt": {
       "h": "ebd389eb034e",
       "t": "Linux 上の MarkText 0.24.0 が架空のハイキングノートで File、Export、Export as HTML を開き、Page、Style、Theme、Table of Contents タブを持つ Export Options ダイアログを表示した後、エディターに戻って閉じます"
-    },
-    "rev:marktext:quickTake": {
-      "h": "16a5261c26f9",
-      "t": "入力しながら書式を示すノートには **MarkText** を選んでください。当社のMacでは未署名のダウンロードがブロックされました。"
     }
   }
 }

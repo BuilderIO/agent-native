@@ -695,10 +695,6 @@
     "rev:compositor:story:daily-editing.clip.alt": {
       "h": "131851b927e3",
       "t": "Mac 版 Compositor 1.9.5 裡有一張合成圖層海報，由海天與沙地漸變、太陽圓盤和 WORKSHOP 標題文字層組成，雙擊標題輸入 ATELIER 會編輯畫布上的詞而圖層名仍為 WORKSHOP，然後復原即恢復 WORKSHOP"
-    },
-    "rev:compositor:quickTake": {
-      "h": "99034c589d6d",
-      "t": "在 Apple silicon 上做自己的圖形請選擇 **Compositor**。期待可編輯 PSD 的客戶請保留 Photoshop。"
     }
   }
 }

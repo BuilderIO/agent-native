@@ -6,8 +6,6 @@ export const concat: AppGuide = {
   id: "concat",
   name: "Concat",
   path: "/apps/reviews/concat/",
-  quickTake:
-    "Try the **Concat** beta for short videos you shoot yourself, especially if you reuse a caption style.",
   title: "Concat review 2027: Can it replace CapCut for captioned shorts?",
   description:
     "Concat suits people who cut and caption their own videos for free. Keep CapCut if you edit on an iPhone or start with ready-made templates.",

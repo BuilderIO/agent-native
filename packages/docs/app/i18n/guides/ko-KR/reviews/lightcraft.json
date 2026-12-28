@@ -867,10 +867,6 @@
     "rev:lightcraft:story:develop-and-export.b[8].img[0].detail": {
       "h": "4ce2a4a515e5",
       "t": "라이브러리 백업"
-    },
-    "rev:lightcraft:quickTake": {
-      "h": "e60e07263823",
-      "t": "큰 RAW 내보내기가 알파판을 충돌시킨 뒤 **LightCraft**의 Get은 일시 중단됐습니다. 더 작은 배치는 테스트에서 됐습니다."
     }
   }
 }

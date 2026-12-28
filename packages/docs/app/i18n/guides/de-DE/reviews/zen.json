@@ -631,10 +631,6 @@
     "rev:zen:slides[1].clip.alt": {
       "h": "b1180a643652",
       "t": "Zen scrollt in einem Artikel über Straßenbäume nach unten zu einem Temperaturdiagramm und dann zurück nach oben."
-    },
-    "rev:zen:quickTake": {
-      "h": "c0bbb160bf00",
-      "t": "Mit **Zen** bekommt jedes Projekt seinen eigenen Bereich. Die Tabs bleiben an der Seite, auch wenn du sie lieber oben hättest."
     }
   }
 }

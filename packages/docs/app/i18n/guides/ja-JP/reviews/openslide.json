@@ -444,10 +444,6 @@
       "h": "4b5740128a43",
       "t": "**465 枚のプレゼンテーションの PDF を最も早く作ったのは PowerPoint でした。** かかった時間は PowerPoint が数秒、Open Slide が約9秒、DeckCraft の Web 版が4分近くでした。PowerPoint ファイルの保存は DeckCraft が PowerPoint より少し早く、プレゼンテーションを最初に開いたのは PowerPoint でした。なお、DeckCraft の PDF 書き出しはその後、約 2 倍の速さになっています。"
     },
-    "rev:openslide:quickTake": {
-      "h": "24e4e6711523",
-      "t": "**Open Slide** でデッキを手作業で作るか、ターミナルからコーディングエージェントに下書きさせてください。"
-    },
     "rev:openslide:qa[6][0]": {
       "h": "10661b8e3939",
       "t": "Open Slide のスライドデッキをウェブページとして共有できますか？"

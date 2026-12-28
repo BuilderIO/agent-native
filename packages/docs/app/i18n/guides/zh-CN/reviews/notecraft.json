@@ -388,10 +388,6 @@
       "h": "3c8b445822ff",
       "t": "印刷文字搜索结果"
     },
-    "rev:notecraft:quickTake": {
-      "h": "bf5e2c16bdff",
-      "t": "选择 **NoteCraft** 在桌面文件夹中保存个人笔记。共享笔记本应放在别处。"
-    },
     "rev:notecraft:v.bad[4]": {
       "h": "056e50b9d2f0",
       "t": "**请保留原笔记本。**NoteCraft 的独立导入器可以转换 OneNote 分区，但我们没有找到将可编辑笔记本导回去的方法。"

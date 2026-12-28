@@ -7,8 +7,6 @@ export const rustyfiles: AppGuide = {
   id: "rustyfiles",
   name: "RustyFiles",
   path: "/apps/reviews/rustyfiles/",
-  quickTake:
-    "Sort photos side by side in **RustyFiles** on Mac. Keep Finder for AirDrop in the Agent-Native edition.",
   title: "RustyFiles review 2027: Should your Mac have a second Finder?",
   description:
     "RustyFiles puts two folders side by side on a Mac and lets you browse a ZIP before unpacking it, but a ZIP it creates can leave out linked files.",

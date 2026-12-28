@@ -840,10 +840,6 @@
       "h": "fa5797f32586",
       "t": "A tabela dinâmica do GridCraft mostra as vendas por região com uma coluna para cada mês."
     },
-    "rev:gridcraft:quickTake": {
-      "h": "a512f220bda9",
-      "t": "Use o **GridCraft** para trabalho individual. Limpe os filtros antes de excluir linhas, porque as linhas ocultas também podem desaparecer."
-    },
     "orig:excel:perf.short[f9bacf4cae35]": {
       "h": "1509f561f241",
       "t": "Salvar"

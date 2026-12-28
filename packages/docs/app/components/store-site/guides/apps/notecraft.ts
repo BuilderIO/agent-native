@@ -11,8 +11,6 @@ export const notecraft: AppGuide = {
   id: "notecraft",
   name: "NoteCraft",
   path: "/apps/reviews/notecraft/",
-  quickTake:
-    "Choose **NoteCraft** for personal notes in desktop folders. Keep a shared notebook elsewhere.",
   title: "NoteCraft review: can it replace OneNote?",
   description:
     "NoteCraft’s desktop app saves notes in ordinary folders. We tried moving five OneNote notebooks and checked what happened to pictures, handwriting and page dates.",

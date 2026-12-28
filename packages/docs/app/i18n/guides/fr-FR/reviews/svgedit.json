@@ -431,10 +431,6 @@
     "rev:svgedit:story:limits-and-print.clip.alt": {
       "h": "1b4bbb871f70",
       "t": "La boîte de dialogue d'exportation de SVG-Edit affiche PNG comme type d'image."
-    },
-    "rev:svgedit:quickTake": {
-      "h": "b6d05f454a6b",
-      "t": "Utilisez **SVG-Edit** pour corriger un graphique web dans votre navigateur. Demandez une copie SVG si vous recevez un fichier Illustrator."
     }
   }
 }

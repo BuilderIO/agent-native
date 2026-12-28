@@ -587,10 +587,6 @@
     "rev:syncthing:story:can-two-people-edit-the-same-file.b[3].img[0].detail": {
       "h": "d053d72a81a0",
       "t": "हाल के बदलाव"
-    },
-    "rev:syncthing:quickTake": {
-      "h": "61931a1fc8cc",
-      "t": "यदि आप गलती से हुए हटाने से वापस आना चाहते हैं तो **Syncthing** में वर्ज़निंग चालू करें। हटाना भी सिंक होता है।"
     }
   }
 }

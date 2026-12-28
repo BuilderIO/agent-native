@@ -628,10 +628,6 @@
       "h": "fcaa9982435d",
       "t": "Espacio de trabajo Color Grading de FilmCraft, ajustando Basic Correction Temperature (-55.2) en el clip de paisaje montañoso Dawn.mp4, junto a los medidores RGB Parade en tiempo real."
     },
-    "rev:filmcraft:quickTake": {
-      "h": "46930753380c",
-      "t": "Empieza un corte nuevo en **FilmCraft** si necesitas subtítulos editables. Get instala la edición web mostrada por separado de la app para Mac."
-    },
     "rev:filmcraft:v.bad[3]": {
       "h": "ec8351968a80",
       "t": "**Puede detenerse durante trabajos en 4K.** FilmCraft se detuvo dos veces con clips en 4K, una de ellas al final de una exportación."

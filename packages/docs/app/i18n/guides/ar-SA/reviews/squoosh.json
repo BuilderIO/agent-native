@@ -599,10 +599,6 @@
     "rev:squoosh:story:formats-and-limits.clip.alt": {
       "h": "ef26d0b3880a",
       "t": "يلائم Squoosh صورة تحت حد 200 kB بحجم 191 kB."
-    },
-    "rev:squoosh:quickTake": {
-      "h": "60506a41c3f6",
-      "t": "استخدم **Squoosh** لصورة واحدة تستحق الضبط اليدوي. TinyPNG أسهل لمجلد بأكمله."
     }
   }
 }

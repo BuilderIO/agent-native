@@ -9,8 +9,6 @@ export const t3: AppGuide = {
   performanceText: conductorPerformance,
   name: "T3 Code",
   path: "/apps/reviews/t3/",
-  quickTake:
-    "Use **T3 Code** to answer agents from your phone while your computer stays awake.",
   title: "T3 Code review 2027: Claude Code and Codex in one app",
   description:
     "T3 Code brings your coding agents into one inbox. You can follow their work from your phone, but your computer has to stay on.",

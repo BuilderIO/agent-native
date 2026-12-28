@@ -515,10 +515,6 @@
     "rev:deckcraft:story:copy-and-paste-in-deckcraft.clip.alt": {
       "h": "0424a72cc18a",
       "t": "स्लाइड 1 पर Northern Lights टाइटल चयनित के साथ DeckCraft वेब एडिटर जहाँ Command-V मिलते-जुलते स्टाइल में सादा पाठ Aurora Season Guide पेस्ट करता है, फिर Undo करने से Northern Lights वापस आ जाता है"
-    },
-    "rev:deckcraft:quickTake": {
-      "h": "d068a7bc4e87",
-      "t": "प्रस्तुति वाले कंप्यूटर पर अभ्यास करें। **DeckCraft** का वेब संस्करण आपके इंस्टॉल किए गए फ़ॉन्ट इस्तेमाल नहीं कर सकता।"
     }
   }
 }

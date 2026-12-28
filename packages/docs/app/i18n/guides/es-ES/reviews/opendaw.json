@@ -463,10 +463,6 @@
     "rev:opendaw:story:saving.clip.alt": {
       "h": "95be6411a97d",
       "t": "La aplicación web openDAW Studio con un proyecto de batería y bajo preparado donde el menú de la aplicación resalta Save Bundle File to Disk para el paquete .odb portable, y luego Escape cierra el menú de vuelta al proyecto"
-    },
-    "rev:opendaw:quickTake": {
-      "h": "e001144e855f",
-      "t": "Prueba **openDAW** por sus instrumentos integrados. Trae como audio las partes que dependen de plug-ins VST."
     }
   }
 }

@@ -512,10 +512,6 @@
       "h": "8bdfbd742036",
       "t": "GitHub, 2026"
     },
-    "rev:figcraft:quickTake": {
-      "h": "35626aa53499",
-      "t": "La alfa de **FigCraft** te permite enlazar pantallas en un prototipo. Sin colaboración en vivo, acuerden quién guarda el archivo más reciente."
-    },
     "rev:figcraft:method[4][0]": {
       "h": "14aac4ad2678",
       "t": "En la aplicación web pública de FigCraft, dos navegadores pudieron editar juntos con un código sin caducidad. No pudimos confirmar la reutilización de una biblioteca publicada en otro archivo. La edición de Agent-Native bloquea ese servidor."

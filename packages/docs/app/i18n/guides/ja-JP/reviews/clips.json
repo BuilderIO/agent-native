@@ -415,10 +415,6 @@
     "rev:clips:story:comments.clip.alt": {
       "h": "8832efe9f6f5",
       "t": "Agent-Native Clips が、架空の Juniper Supply ウォークスルーが開始位置で一時停止している様子を表示しています。0:08 のコメント タイムスタンプをクリックすると、プレーヤーはタイムライン上でコメントがハイライト表示された Delivery and settings へ直接ジャンプし、スクラブして戻ると開始位置に戻ります。"
-    },
-    "rev:clips:quickTake": {
-      "h": "0ae7ec90c185",
-      "t": "**Agent-Native Clips** で録画する前に共有を確認してください。新しい録画は初期設定で公開されます。"
     }
   }
 }

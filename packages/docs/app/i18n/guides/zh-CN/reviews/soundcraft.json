@@ -467,10 +467,6 @@
     "rev:soundcraft:slides[2].credit.text": {
       "h": "ccb21f20e016",
       "t": "Kevin MacLeod"
-    },
-    "rev:soundcraft:quickTake": {
-      "h": "9480a8dcc8ad",
-      "t": "请在 **SoundCraft** 中混音现有的 WAV 文件。安装版本用不了麦克风，请在别处录制人声。"
     }
   }
 }

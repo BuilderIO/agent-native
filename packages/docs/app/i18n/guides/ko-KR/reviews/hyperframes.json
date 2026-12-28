@@ -423,10 +423,6 @@
     "rev:hyperframes:story:without-code.clip.alt": {
       "h": "1384cf00c551",
       "t": "HyperFrames Studio에서 미리보기의 제목이 Autumn show에서 Winter show로 바뀌었다가 다시 되돌아가는 모습을 보여줍니다."
-    },
-    "rev:hyperframes:quickTake": {
-      "h": "980453560c8c",
-      "t": "데이터로 생성하는 영상에는 **HyperFrames**를 사용하세요. 그린스크린 작업은 After Effects에 두세요."
     }
   }
 }

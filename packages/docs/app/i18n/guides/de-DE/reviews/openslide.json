@@ -444,10 +444,6 @@
       "h": "4b5740128a43",
       "t": "**PowerPoint erstellte am frühesten ein PDF aus einer Präsentation mit 465 Folien.** Es brauchte wenige Sekunden, Open Slide etwa neun und die Webversion von DeckCraft fast vier Minuten. DeckCraft speicherte eine PowerPoint-Datei etwas früher als PowerPoint, und PowerPoint öffnete die Präsentation zuerst. Der PDF-Export von DeckCraft ist inzwischen etwa doppelt so schnell geworden."
     },
-    "rev:openslide:quickTake": {
-      "h": "24e4e6711523",
-      "t": "Baue ein Deck von Hand in **Open Slide** oder bitte einen Codieragenten, es aus dem Terminal zu entwerfen."
-    },
     "rev:openslide:qa[6][0]": {
       "h": "10661b8e3939",
       "t": "Kann ich eine Open-Slide-Präsentation als Webseite teilen?"

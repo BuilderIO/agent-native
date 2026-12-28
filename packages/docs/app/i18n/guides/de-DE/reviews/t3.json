@@ -567,10 +567,6 @@
     "rev:t3:story:several-models.b[1].img[0].detail": {
       "h": "8ab35adb3477",
       "t": "Multi-Modell-Auswahl"
-    },
-    "rev:t3:quickTake": {
-      "h": "e3eda3bd9ebb",
-      "t": "Beantworte Agenten vom Handy aus mit **T3 Code**, während dein Computer wach bleibt."
     }
   }
 }

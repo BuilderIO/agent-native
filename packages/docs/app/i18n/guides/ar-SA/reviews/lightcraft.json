@@ -867,10 +867,6 @@
     "rev:lightcraft:story:develop-and-export.b[8].img[0].detail": {
       "h": "4ce2a4a515e5",
       "t": "النسخة الاحتياطية للمكتبة"
-    },
-    "rev:lightcraft:quickTake": {
-      "h": "e60e07263823",
-      "t": "توقف زر الحصول عن **LightCraft** بعد تحطم التصدير الكبير بملفات RAW للنسخة التجريبية. نجحت الدفعات الأصغر في اختباراتنا."
     }
   }
 }

@@ -867,10 +867,6 @@
     "rev:lightcraft:story:develop-and-export.b[8].img[0].detail": {
       "h": "4ce2a4a515e5",
       "t": "Sauvegarde de la bibliothèque"
-    },
-    "rev:lightcraft:quickTake": {
-      "h": "e60e07263823",
-      "t": "L’obtention est en pause pour **LightCraft** après que de gros exports RAW ont planté la version alpha. De plus petits lots ont fonctionné lors de nos tests."
     }
   }
 }

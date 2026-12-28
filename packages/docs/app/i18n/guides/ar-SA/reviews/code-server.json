@@ -911,10 +911,6 @@
     "rev:code-server:story:extensions.clip.alt": {
       "h": "d97fcd8aec76",
       "t": "لا يُرجع البحث عن Pylance في code-server أي إضافات."
-    },
-    "rev:code-server:quickTake": {
-      "h": "96b80f33c863",
-      "t": "استضف **VS Code (OSS)** بنفسك للوصول من أجهزة مختلفة. احمِ ذلك الوصول لأن الزوار يمكنهم تشغيل أوامر على المضيف."
     }
   }
 }

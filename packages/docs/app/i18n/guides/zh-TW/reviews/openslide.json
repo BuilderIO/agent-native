@@ -444,10 +444,6 @@
       "h": "4b5740128a43",
       "t": "**最早把 465 張投影片的簡報做成 PDF 的是 PowerPoint。** PowerPoint 花了幾秒，Open Slide 約九秒，DeckCraft 網頁版將近四分鐘。DeckCraft 儲存 PowerPoint 檔案比 PowerPoint 稍早，而 PowerPoint 最先開啟簡報。此後 DeckCraft 的 PDF 匯出速度已提升為大約兩倍快。"
     },
-    "rev:openslide:quickTake": {
-      "h": "24e4e6711523",
-      "t": "在 **Open Slide** 中手動搭建投影片，或讓程式代理從終端機起草。"
-    },
     "rev:openslide:qa[6][0]": {
       "h": "10661b8e3939",
       "t": "可以將 Open Slide 簡報分享成網頁嗎？"

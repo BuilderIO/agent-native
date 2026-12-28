@@ -515,10 +515,6 @@
     "rev:designcraft:story:data-merge.clip.alt": {
       "h": "ba6a834fcc8f",
       "t": "DesignCraft 웹 에디션에서 Window, Utilities, Data Merge를 열면 No data source가 표시되고 Select Data Source를 클릭해도 파일 선택기가 열리지 않으며 Pass csv, rows, or bytes from the control channel 메시지가 표시되고 패널을 닫으면 초대 레이아웃으로 돌아갑니다"
-    },
-    "rev:designcraft:quickTake": {
-      "h": "e9f34af098d5",
-      "t": "PDF로 전달하는 출판물에는 **DesignCraft** 프리알파를 써보세요. 넘기기 전에 InDesign에서 IDML 파일을 확인하세요."
     }
   }
 }

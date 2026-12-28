@@ -911,10 +911,6 @@
     "rev:code-server:story:extensions.clip.alt": {
       "h": "d97fcd8aec76",
       "t": "在 code-server 中搜尋 Pylance 未找到任何擴充套件。"
-    },
-    "rev:code-server:quickTake": {
-      "h": "96b80f33c863",
-      "t": "想從不同裝置存取，就自己託管 **VS Code (OSS)**。請保護好存取，因為訪客能在主機上執行命令。"
     }
   }
 }

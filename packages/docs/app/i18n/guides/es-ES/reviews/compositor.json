@@ -695,10 +695,6 @@
     "rev:compositor:story:daily-editing.clip.alt": {
       "h": "131851b927e3",
       "t": "Compositor 1.9.5 para Mac con un póster sintético en capas de degradado de mar y arena, disco solar y capas de texto de titular WORKSHOP donde hacer doble clic en el titular y escribir ATELIER edita la palabra del lienzo mientras el nombre de la capa sigue siendo WORKSHOP, y luego deshacer restaura WORKSHOP"
-    },
-    "rev:compositor:quickTake": {
-      "h": "99034c589d6d",
-      "t": "Elige **Compositor** para tus gráficos en Apple silicon. Quédate con Photoshop para clientes que esperan PSD editables."
     }
   }
 }

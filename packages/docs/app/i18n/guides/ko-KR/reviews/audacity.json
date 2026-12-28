@@ -515,10 +515,6 @@
     "rev:audacity:story:voice-and-music.b[2].img[0].detail": {
       "h": "465045299b29",
       "t": "볼륨 엔벨로프"
-    },
-    "rev:audacity:quickTake": {
-      "h": "188fc95826e8",
-      "t": "인터뷰 편집에는 **Audacity**를 선택하세요. 같은 효과를 폴더 전체에 적용한다면 Audition이 도움이 됩니다."
     }
   }
 }

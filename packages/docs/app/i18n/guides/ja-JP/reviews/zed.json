@@ -887,10 +887,6 @@
     "rev:zed:story:changes.clip.alt": {
       "h": "085932ece36e",
       "t": "架空の schedule.ts ファイルを表示する Zed エディターで、rounds を6から8に編集して保存すると git ガターが点灯し、git diff を開くと Uncommitted Changes が並べて表示され、元に戻して保存すると rounds 6 に復元されます"
-    },
-    "rev:zed:quickTake": {
-      "h": "9b9a0673bc49",
-      "t": "Python と TypeScript の組み込みデバッグには **Zed** を試してください。アカウントなしで編集を始められます。"
     }
   }
 }
