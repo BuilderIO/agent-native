@@ -367,7 +367,7 @@ export const shotcut: AppGuide = {
     ],
     [
       "Should I choose Shotcut or Kdenlive?",
-      "**Start with Shotcut if your videos are short and simple.** If you film with several cameras, look at Kdenlive, though we haven’t tried switching angles in it.\n\nKdenlive can also exchange timelines with other editors, but none of ours came back intact. One person who has used both finds Shotcut simpler and Kdenlive better equipped, and suggests trying each.",
+      "**Start with Shotcut if your videos are short and simple.** If you film with several cameras, look at Kdenlive. On a Mac, we switched angles during playback and the exported MP4 kept both cuts.\n\nKdenlive can also exchange timelines with other editors, but none of ours came back intact. One person who has used both finds Shotcut simpler and Kdenlive better equipped, and suggests trying each.",
       "Someone who has used Premiere Pro, Kdenlive and Shotcut",
       "https://news.ycombinator.com/item?id=47816252",
     ],

@@ -146,7 +146,7 @@ export const finalCutProAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "You can **switch angles as an interview plays** and turn the whole scene into one clip for the longer edit. We haven’t tried that ourselves.",
+          "You can **switch angles as an interview plays**. On a Mac, we clicked between two angles and the exported MP4 kept both cuts. We haven’t tried using the whole scene as one clip in a longer edit.",
         good: [
           "**Reuse a scene without copying it.** When you change a nested sequence, every place you’ve used it updates.",
           "**Check color and brightness together.** The color wheels sit beside the scopes, so you can check levels without switching panels.",
