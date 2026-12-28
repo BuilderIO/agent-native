@@ -457,20 +457,20 @@
       "t": "适合绘画和数字绘画"
     },
     "orig:photoshop:perf.summary": {
-      "h": "ac10cb3106e2",
-      "t": "**Photoshop 在三项任务中都最快**，这是在 Mac 上与 GIMP 和 PhotoCraft 进行测试得出的结果。在另一项使用更大文件的单独测试中，Compositor 导出一张 PNG 的时间约为 PhotoCraft 所用时间的一半。"
+      "h": "5647800e6d4c",
+      "t": "**Photoshop 在三项任务中都最快**，这是在 Mac 上与 GIMP 和 PhotoCraft 进行测试得出的结果。在用更大文件与 Compositor 的对比中，Compositor 打开 PSD 和保存 PNG 都更快。"
     },
     "orig:photoshop:perf.scope": {
-      "h": "1f70bee3c045",
-      "t": "两次 Mac 测试和一次 Linux 测试，每次包含三项任务 · 2026 年 12 月 26 日和 27 日"
+      "h": "b5b2bf470a5c",
+      "t": "三项 Mac 测试和一项 Linux 测试，各三项任务 · 2026 年 12 月 26 日至 28 日"
     },
     "orig:photoshop:perf.method": {
       "h": "16e4afc8b87e",
       "t": "我们在同一台 Mac mini (M4, 10 核, 16 GB 内存, macOS 26.6.2, 1920 × 1080 显示器) 上运行了 Mac 版 Compositor 1.9.5 (build 91)，以及在 Google Chrome 159.0.8154.113 中运行的网页版 PhotoCraft 0.24.6。两款应用均离线运行。我们尚未对本页部分功能核查所用的版本 Compositor 2.1.1 进行计时。我们使用了一个合成的未压缩 8192 × 6144 RGB PSD (604 MB)，其中包含三个不透明的 8-bit 光栅图层。在每轮 PhotoCraft 测试开始前，我们都将“文件夹”窗口恢复到相同的初始状态。2026 年 12 月 26 日，两款应用分别在独立会话中各导出两份文件三次。12 月 27 日，两款应用在同一台 Mac 上轮流率先打开文件，共进行五轮。每项任务均以中间值时间作为最终计时。打开时间从在文件选择器中确认文件开始，到最后一次可见变化结束，其中包括 PhotoCraft 的内存提示，以及点击中间图层后的响应时间。PhotoCraft 的计时还包括所选图层周围闪烁的轮廓。即使不计闪烁，打开耗时仍约为三秒，PhotoCraft 的评级依然为 C。PNG 导出和分层 PSD 保存的计时从发出命令开始，到文件最后一次变化结束，不包括输入路径和五秒稳定性检查。我们在查看计时结果之前亲自检查了每张成品图片，并逐像素核验了 PNG、PSD 预览以及全部三个图层的每一个像素。由于这些都是简单的图像图层，本次测试无法说明文本、蒙版或效果是否仍可编辑。我们在另一项单独测试中对 Photoshop 与 GIMP 和 PhotoCraft 进行了计时，结果见下文。"
     },
     "orig:photoshop:perf.limits": {
-      "h": "3c5549e0e04b",
-      "t": "Photoshop 的任务由脚本运行，因此其耗时不包括菜单和对话框。我们尚未对 Photoshop 与 Compositor 进行计时对比。这些文件只有简单的图像图层。"
+      "h": "e77dbf8a86f5",
+      "t": "Photoshop 的任务由脚本运行，因此其耗时不包括菜单和对话框。这些文件只有简单的图像图层。"
     },
     "orig:photoshop:perf.evidence": {
       "h": "807d499e54d6",
@@ -759,6 +759,26 @@
     "cmp:photoshop:add[1].gn[Photoshop]": {
       "h": "fc15f681802e",
       "t": "Photoshop 的任务由脚本运行，因此其耗时不包括菜单和对话框。我们通过键盘和鼠标运行了 GIMP 和 PhotoCraft。"
+    },
+    "cmp:photoshop:add[2].summary": {
+      "h": "fdf4f8dd115c",
+      "t": "**在 Mac 上，Compositor 打开大型 PSD、保存全尺寸 PNG 都比 Photoshop 快。**缩小到一半两者都约需一秒。"
+    },
+    "cmp:photoshop:add[2].method": {
+      "h": "d9b96bcb7e1e",
+      "t": "2026 年 12 月 27 日和 28 日 · Photoshop 2027（28.1.0）和 Compositor 1.9.5（build 91）在同一台配备 M4 芯片、macOS 26.6.2 的 Mac 上运行。两个应用都打开相同文件的新副本。打开使用 604 MB、8,192 × 6,144 像素的 PSD。导出 PNG 和缩小到一半使用 708 MB、10,240 × 7,680 像素的 PSD，因为在较小文件上两个应用都在一秒内完成这些任务。打开和缩小根据屏幕录像计时，从按下到画面完成，精度约三十分之一秒。导出从在保存窗口按 Return 开始，到文件最后一次写入为止。打开和导出取三轮的中位时间，缩小因 Photoshop 的用时波动超过 15% 而取五轮的中位时间。两个应用没有轮换先后：除缩小第 4 轮外，都是 Photoshop 先做。测试文件被覆盖后，我们重做了 Photoshop 的第一次打开；录像丢失后，重录了 Compositor 的第二次打开。Compositor 会显示一个小小的“Working...”标记，在 PNG 写完后最多停留 0.1 秒。本测试中 Photoshop 得 69 分（C），Compositor 得 100 分。表中 Photoshop 的评级来自它与 GIMP 和 PhotoCraft 的测试，那次使用较小的文件，并用脚本执行 Photoshop 的任务。"
+    },
+    "cmp:photoshop:add[2].scope": {
+      "h": "c7b8c555cfa3",
+      "t": "打开和导出三轮，缩小五轮 · Mac · 2026 年 12 月 27 日和 28 日"
+    },
+    "cmp:photoshop:add[2].metric": {
+      "h": "5fa9e8706d1e",
+      "t": "Mac 上的 Photoshop 和 Compositor"
+    },
+    "cmp:photoshop:add[2].gn[Compositor]": {
+      "h": "3125940ea1ef",
+      "t": "本比较涵盖在同一台 Mac 上用 Compositor 和 Photoshop 打开大型 PSD、保存 PNG 并调整其大小。"
     }
   }
 }

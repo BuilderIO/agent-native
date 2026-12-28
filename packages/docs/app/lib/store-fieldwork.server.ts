@@ -6,7 +6,10 @@ import { guideData } from "../components/store-site/guides/comparisons";
 import type { GuideFeedback } from "../components/store-site/guides/comparisons/types";
 import { gimpTrial } from "../components/store-site/guides/gimp-performance";
 import { photocraftCompositorTrial } from "../components/store-site/guides/photocraft-compositor-performance";
-import { photoshopMacTrial } from "../components/store-site/guides/photoshop-performance";
+import {
+  photoshopCompositorTrial,
+  photoshopMacTrial,
+} from "../components/store-site/guides/photoshop-performance";
 import { stackeditZettlrTrial } from "../components/store-site/guides/stackedit-zettlr-performance";
 import { typoraZettlrTrial } from "../components/store-site/guides/typora-zettlr-performance";
 import {
@@ -8149,7 +8152,11 @@ function allFieldwork(locale: string, slug?: string): Fieldwork | undefined {
   if (locale === "en-US" && slug === "photoshop") {
     return {
       trial: photocraftCompositorTrial,
-      additionalTrials: [gimpTrial, photoshopMacTrial],
+      additionalTrials: [
+        gimpTrial,
+        photoshopMacTrial,
+        photoshopCompositorTrial,
+      ],
     };
   }
   if (locale === "en-US" && slug === "typora") {

@@ -457,20 +457,20 @@
       "t": "zum Zeichnen und digitalen Malen"
     },
     "orig:photoshop:perf.summary": {
-      "h": "ac10cb3106e2",
-      "t": "**Photoshop war bei allen drei Aufgaben am schnellsten** in einem Mac-Test gegen GIMP und PhotoCraft. In einem separaten Test mit einer größeren Datei exportierte Compositor ein PNG in etwa der Hälfte der Zeit, die PhotoCraft brauchte."
+      "h": "5647800e6d4c",
+      "t": "**Photoshop war bei allen drei Aufgaben am schnellsten** in einem Mac-Test gegen GIMP und PhotoCraft. Gegen Compositor mit größeren Dateien öffnete Compositor eine PSD und speicherte ein PNG schneller."
     },
     "orig:photoshop:perf.scope": {
-      "h": "1f70bee3c045",
-      "t": "Zwei Mac-Tests und ein Linux-Test, mit je drei Aufgaben · 26. und 27. Dezember 2026"
+      "h": "b5b2bf470a5c",
+      "t": "Drei Mac-Tests und ein Linux-Test, mit je drei Aufgaben · 26. bis 28. Dezember 2026"
     },
     "orig:photoshop:perf.method": {
       "h": "16e4afc8b87e",
       "t": "Wir haben Compositor 1.9.5 (build 91) als Mac-App und PhotoCraft 0.24.6 für das Web in Google Chrome 159.0.8154.113 auf demselben Mac mini (M4, 10 Kerne, 16 GB Arbeitsspeicher, macOS 26.6.2, 1920 × 1080 Display) ausgeführt. Beide Apps liefen offline. Compositor 2.1.1 haben wir nicht zeitlich gemessen; diese Version wurde für einige Funktionsprüfungen auf dieser Seite verwendet. Verwendet wurde eine synthetische, unkomprimierte RGB PSD mit 8192 × 6144 (604 MB) und drei deckenden 8-bit-Rasterebenen. Vor jeder PhotoCraft-Runde stellten wir das Fenster „Ordner“ auf denselben Ausgangszustand zurück. Am 26. Dezember 2026 exportierte jede App beide Dateien dreimal in getrennten Sitzungen. Am 27. Dezember öffneten die Apps die Datei abwechselnd über fünf Runden auf demselben Mac zuerst. Für jeden Vorgang zählt die mittlere Zeit. Das Öffnen wurde vom Bestätigen der Datei in der Auswahl bis zur letzten sichtbaren Änderung gemessen, einschließlich der Speicherwarnung von PhotoCraft und der Reaktion auf einen Klick auf die mittlere Ebene. Die Zeit von PhotoCraft umfasst auch die Umrandung, die um die ausgewählte Ebene blinkt. Selbst ohne dieses Blinken dauert das Öffnen etwa drei Sekunden, und PhotoCraft erhält trotzdem ein C. Der PNG-Export und das Speichern der mehrlagigen PSD wurden vom Befehl bis zur letzten Dateiänderung gemessen, ohne die Pfadeingabe und die Prüfung der Stabilität über fünf Sekunden. Wir prüften jedes fertige Bild selbst, bevor wir die Zeiten öffneten, und verifizierten jedes Pixel in der PNG, in der PSD-Vorschau und in allen drei Ebenen. Da es sich um einfache Bildebenen handelte, sagt der Test nichts darüber aus, ob Text, Masken oder Effekte editierbar bleiben. Photoshop haben wir in einem separaten Test mit GIMP und PhotoCraft zeitlich gemessen; dieser wird unten gezeigt."
     },
     "orig:photoshop:perf.limits": {
-      "h": "3c5549e0e04b",
-      "t": "Ein Skript führte die Aufgaben von Photoshop aus, sodass seine Zeiten Menüs und Dialoge auslassen. Wir haben Photoshop nicht gegen Compositor gemessen. Die Dateien enthielten nur einfache Bildebenen."
+      "h": "e77dbf8a86f5",
+      "t": "Ein Skript führte die Aufgaben von Photoshop aus, sodass seine Zeiten Menüs und Dialoge auslassen. Die Dateien enthielten nur einfache Bildebenen."
     },
     "orig:photoshop:perf.evidence": {
       "h": "807d499e54d6",
@@ -759,6 +759,26 @@
     "cmp:photoshop:add[1].gn[Photoshop]": {
       "h": "fc15f681802e",
       "t": "Ein Skript führte die Aufgaben von Photoshop aus, sodass seine Zeiten Menüs und Dialoge auslassen. Wir steuerten GIMP und PhotoCraft über Tastatur und Maus."
+    },
+    "cmp:photoshop:add[2].summary": {
+      "h": "fdf4f8dd115c",
+      "t": "**Compositor öffnete auf dem Mac eine große PSD und speicherte ein PNG in voller Größe schneller als Photoshop.** Das Verkleinern auf die Hälfte dauerte bei beiden etwa eine Sekunde."
+    },
+    "cmp:photoshop:add[2].method": {
+      "h": "d9b96bcb7e1e",
+      "t": "27. und 28. Dezember 2026 · Photoshop 2027 (28.1.0) und Compositor 1.9.5 (Build 91) liefen auf einem Mac mit M4-Chip und macOS 26.6.2. Beide Apps öffneten frische Kopien derselben Dateien. Zum Öffnen diente eine PSD mit 604 MB und 8,192 × 6,144 Pixeln. Für den PNG-Export und das Verkleinern auf die Hälfte diente eine PSD mit 708 MB und 10,240 × 7,680 Pixeln, weil beide Apps diese Aufgaben mit der kleineren Datei in unter einer Sekunde erledigten. Öffnen und Verkleinern wurden in einer Bildschirmaufnahme vom Tastendruck bis zum fertigen Bild gemessen, auf etwa eine Dreißigstelsekunde genau. Der Export lief vom Drücken der Eingabetaste im Speicherfenster bis zum letzten Schreiben der Datei. Für Öffnen und Export zählt die mittlere Zeit aus drei Runden, für das Verkleinern aus fünf, weil die Zeiten von Photoshop um mehr als 15% schwankten. Die Apps wechselten sich beim Start nicht ab: Photoshop begann in jeder Runde außer der vierten zum Verkleinern. Das erste Öffnen mit Photoshop wiederholten wir, nachdem seine Testdatei überschrieben worden war, und das zweite Öffnen mit Compositor nahmen wir neu auf, weil die Aufnahme verloren gegangen war. Compositor zeigt ein kleines Zeichen „Working...“, das bis zu eine Zehntelsekunde nach dem Schreiben des PNG sichtbar blieb. In diesem Test erhielt Photoshop 69 Punkte, ein C, und Compositor 100. Die Note von Photoshop in der Tabelle stammt aus seinem Test mit GIMP und PhotoCraft, der eine kleinere Datei nutzte und die Aufgaben von Photoshop per Skript ausführte."
+    },
+    "cmp:photoshop:add[2].scope": {
+      "h": "c7b8c555cfa3",
+      "t": "Drei Runden für Öffnen und Export, fünf für das Verkleinern · Mac · 27. und 28. Dezember 2026"
+    },
+    "cmp:photoshop:add[2].metric": {
+      "h": "5fa9e8706d1e",
+      "t": "Photoshop und Compositor auf einem Mac"
+    },
+    "cmp:photoshop:add[2].gn[Compositor]": {
+      "h": "3125940ea1ef",
+      "t": "Dieser Vergleich umfasst das Öffnen einer großen PSD, das Speichern eines PNG und das Verkleinern in Compositor und Photoshop auf einem Mac."
     }
   }
 }

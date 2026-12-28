@@ -62,11 +62,15 @@ export async function loadLocalizedReview(
     const key = [base.review.id + ":" + app, app].find(
       (id) => speedNotes[id] === row.performanceNote,
     );
+    // The note belongs to whichever of the page's tests graded the app.
+    const index = [trial, ...(additionalTrials ?? [])].findIndex(
+      (test) => test?.gradeNotes?.[name] === row.performanceNote,
+    );
     const note = key
       ? local.speedNotes[key]
-      : row.performanceNote === trial?.gradeNotes?.[name]
-        ? local.trial?.gradeNotes?.[name]
-        : undefined;
+      : [local.trial, ...(local.additionalTrials ?? [])][index]?.gradeNotes?.[
+          name
+        ];
     return localizedSpeed(row, paired, note);
   }
   function translateTrial(item: Trial): Trial {

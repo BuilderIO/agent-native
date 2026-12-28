@@ -525,20 +525,20 @@
       "t": "para dibujar y pintar digitalmente"
     },
     "orig:photoshop:perf.summary": {
-      "h": "ac10cb3106e2",
-      "t": "**Photoshop fue el más rápido en las tres tareas** en una prueba en Mac frente a GIMP y PhotoCraft. En una prueba separada con un archivo más grande, Compositor exportó un PNG en aproximadamente la mitad del tiempo que tardó PhotoCraft."
+      "h": "5647800e6d4c",
+      "t": "**Photoshop fue el más rápido en las tres tareas** en una prueba en Mac frente a GIMP y PhotoCraft. Frente a Compositor con archivos más grandes, Compositor abrió un PSD y guardó un PNG antes."
     },
     "orig:photoshop:perf.scope": {
-      "h": "1f70bee3c045",
-      "t": "Dos pruebas en Mac y una en Linux, con tres tareas cada una · 26 y 27 de diciembre de 2026"
+      "h": "b5b2bf470a5c",
+      "t": "Tres pruebas en Mac y una en Linux, con tres tareas cada una · del 26 al 28 de diciembre de 2026"
     },
     "orig:photoshop:perf.method": {
       "h": "379077ebf2a4",
       "t": "El 26 de diciembre de 2026 ejecutamos Compositor 1.9.5 (compilación 91) como aplicación de Mac y PhotoCraft 0.24.6 para la web en Google Chrome 159.0.8154.113 en el mismo Mac mini (M4, 10 núcleos, 16 GB de memoria, macOS 26.6.2, pantalla de 1920 × 1080). Ambas aplicaciones se ejecutaron sin conexión en sesiones separadas en el mismo Mac, sin alternar. No hemos cronometrado Compositor 2.1.1, la versión usada para algunas comprobaciones de funciones en esta página. Tras practicar, cada aplicación ejecutó tres rondas contadas sobre un PSD RGB sintético sin comprimir de 8192 × 6144 (604 MB) con tres capas rasterizadas opacas de 8 bits, y cuenta el tiempo intermedio de cada tarea. Dejamos la ventana de Carpeta en el mismo estado inicial antes de cada ronda de PhotoCraft. Abrir corrió desde confirmar el archivo en el selector hasta el último redibujado visible del lienzo y un clic en la capa central para confirmar que el editor respondía, incluido el aviso de confirmación de memoria de PhotoCraft. PhotoCraft obtuvo 74,66, justo por debajo del umbral de 75 para la B. En Compositor, un leve rastro del diálogo de apertura seguía desvaneciéndose cuando nuestro temporizador dio la imagen por lista. Su tiempo de apertura puede ser hasta unos 53 ms demasiado corto, y la calificación de PhotoCraft podría entonces ser una B. La exportación a PNG y el guardado de PSD con capas corrieron desde el comando hasta el último cambio de archivo, excluyendo la introducción de la ruta y la comprobación de estabilidad de cinco segundos. Inspeccionamos cada imagen terminada nosotros mismos antes de abrir los tiempos y verificamos cada píxel en el PNG, la vista previa del PSD y las tres capas. Eran capas de imagen simples, así que la prueba no dice nada sobre mantener editables el texto, las máscaras o los efectos. Cronometramos Photoshop en una prueba separada con GIMP y PhotoCraft, que se muestra a continuación."
     },
     "orig:photoshop:perf.limits": {
-      "h": "3c5549e0e04b",
-      "t": "Un script ejecutó las tareas de Photoshop, así que sus tiempos no incluyen menús ni diálogos. No hemos cronometrado Photoshop frente a Compositor. Los archivos tenían solo capas de imagen simples."
+      "h": "e77dbf8a86f5",
+      "t": "Un script ejecutó las tareas de Photoshop, así que sus tiempos no incluyen menús ni diálogos. Los archivos tenían solo capas de imagen simples."
     },
     "orig:photoshop:perf.evidence": {
       "h": "807d499e54d6",

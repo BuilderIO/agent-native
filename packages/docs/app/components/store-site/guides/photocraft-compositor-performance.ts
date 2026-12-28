@@ -12,7 +12,7 @@ export const photocraftCompositorTrial: Trial = {
     other: "Compositor",
     extra: "GIMP",
     sentence:
-      "Photoshop, GIMP and PhotoCraft’s speed grades compare the three on the same Mac. Compositor’s grade only compares it with PhotoCraft, so don’t set it beside theirs.",
+      "Photoshop, GIMP and PhotoCraft’s speed grades compare the three on the same Mac. Compositor’s grade compares it with Photoshop on other files, so don’t set it beside GIMP’s or PhotoCraft’s.",
   },
   platform: "mac",
   graded: true,

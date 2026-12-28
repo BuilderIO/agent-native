@@ -22,7 +22,9 @@ export function comparisonBundleInput(
       const app = "app" in row ? row.app : row.name;
       const name = trial?.timedAs?.[app] ?? app;
       if (
-        row.performanceNote === trial?.gradeNotes?.[name] ||
+        [trial, ...(additionalTrials ?? [])].some(
+          (test) => test?.gradeNotes?.[name] === row.performanceNote,
+        ) ||
         row.performanceNote === speedNotes[app]
       )
         continue;
