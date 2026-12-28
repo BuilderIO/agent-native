@@ -1147,9 +1147,14 @@ it("keeps the 300-task network grades separate from the 3,000-task local test", 
   const { originalScores, rows, fieldwork } = guideScores(guide);
   expect(originalScores.performance).toBeCloseTo(70.7352, 3);
   const network = speedScores(["Todoist", "Vikunja"], fieldwork?.trial);
-  expect(network[0]?.range?.map((value) => value.toFixed(2))).toEqual([
-    "70.16",
-    "74.64",
+  // oracle-change: Neither app crosses a letter cutoff when a pair is omitted.
+  expect(network.map((result) => result?.range)).toEqual([
+    undefined,
+    undefined,
+  ]);
+  expect(network.map((result) => result?.score.toFixed(2))).toEqual([
+    "70.74",
+    "69.89",
   ]);
   const local = fieldwork?.additionalTrials?.at(0);
   expect(
