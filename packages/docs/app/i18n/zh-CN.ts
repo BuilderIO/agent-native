@@ -1665,8 +1665,8 @@ const zhCN = {
     macLaunch: "两条负面反馈都来自在 Mac 上打不开它的用户（macOS Sequoia）。",
     alternativeToSince2023: "它在 AlternativeTo 上的反馈来自 2023 年及以后。",
     ownVideo: "根据我们自己视频下的评论统计。",
-    unknownPlatform:
-      "这些反馈大多无法判断来自哪个系统，我们也没有找到经核实的 Mac 反馈。",
+    rustyFilesPlatforms:
+      "92 条反馈中，35 条来自 Windows 用户，1 条来自在 Windows 和 Mac 上都用过 RustyFiles 的用户。其余 56 条未注明系统，因此这些反馈很难反映 Mac 版的使用体验。",
     trackerVerdicts:
       "这些反馈大多来自项目自己的 GitHub 问题跟踪器，人们去那里通常是因为遇到了问题。没有整体评价的崩溃和缺陷报告不计入。",
     trackerEarly:

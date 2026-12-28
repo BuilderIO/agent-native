@@ -1843,8 +1843,8 @@ const ptBR = {
     alternativeToSince2023:
       "Os relatos do AlternativeTo são de 2023 em diante.",
     ownVideo: "Contado a partir de comentários no nosso próprio vídeo.",
-    unknownPlatform:
-      "Não sabemos de qual sistema veio a maioria destes relatos e não encontramos nenhum relato verificado de Mac.",
+    rustyFilesPlatforms:
+      "Dos 92 relatos, 35 vieram de usuários do Windows e um de quem usou o RustyFiles tanto no Windows quanto no Mac. Os outros 56 não informaram o sistema. Por isso, os relatos dizem pouco sobre a versão para Mac.",
     trackerVerdicts:
       "A maioria destes relatos vem do próprio rastreador do projeto no GitHub, aonde as pessoas vão principalmente com problemas. Relatos de travamentos e bugs sem uma opinião geral não são contados.",
     trackerEarly:

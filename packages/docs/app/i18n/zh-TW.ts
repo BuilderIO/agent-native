@@ -1680,8 +1680,8 @@ const messages = {
     macLaunch: "兩則負面回饋都來自在 Mac 上打不開它的使用者（macOS Sequoia）。",
     alternativeToSince2023: "它在 AlternativeTo 上的回饋來自 2023 年及之後。",
     ownVideo: "根據我們自己影片下的留言統計。",
-    unknownPlatform:
-      "這些回報大多無法判斷來自哪個系統，我們也沒有找到經查證的 Mac 回報。",
+    rustyFilesPlatforms:
+      "92 則回饋中，35 則來自 Windows 使用者，1 則來自同時在 Windows 和 Mac 上用過 RustyFiles 的使用者。其餘 56 則未註明系統，因此這些回饋很難反映 Mac 版的使用體驗。",
     trackerVerdicts:
       "這些回饋大多來自專案自己的 GitHub 問題追蹤器，人們去那裡通常是因為遇到了問題。沒有整體評價的當機和錯誤回報不計入。",
     trackerEarly:

@@ -1856,8 +1856,8 @@ const deDE = {
     alternativeToSince2023:
       "Die Berichte von AlternativeTo stammen aus der Zeit ab 2023.",
     ownVideo: "Gezählt aus Kommentaren unter unserem eigenen Video.",
-    unknownPlatform:
-      "Bei den meisten dieser Berichte wissen wir nicht, von welchem System sie stammen, und wir haben keine bestätigten Berichte vom Mac gefunden.",
+    rustyFilesPlatforms:
+      "Von 92 Berichten stammten 35 von Personen, die RustyFiles unter Windows nutzten, und einer von jemandem, der es unter Windows und auf dem Mac nutzte. Die übrigen 56 nannten kein System. Über die Mac-Version sagen diese Berichte daher wenig aus.",
     trackerVerdicts:
       "Die meisten dieser Berichte stammen aus dem eigenen GitHub-Tracker des Projekts, an den sich Menschen vor allem mit Problemen wenden. Absturz- und Fehlermeldungen ohne Gesamturteil werden nicht gezählt.",
     trackerEarly:
