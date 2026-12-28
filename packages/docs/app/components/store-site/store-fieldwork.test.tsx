@@ -998,15 +998,15 @@ it("grades Notion from its own test with AppFlowy, and links AFFiNE through AppF
   expect(reviewReport(review).score.performanceNote).toBeUndefined();
 });
 
-// oracle-change: Midjourney and ComfyUI now have their own test, so both take their grades from it. InvokeAI keeps its December 25 grade.
-it("grades Midjourney and ComfyUI from their own test, and keeps InvokeAI’s", () => {
+// oracle-change: InvokeAI ran the Midjourney test’s three jobs on the same Mac, so all three apps share one test.
+it("grades Midjourney, ComfyUI and InvokeAI from one test", () => {
   const guide = alternatives.find((page) => page.slug === "midjourney");
   assert(guide);
   const { originalScores, rows } = guideScores(guide);
   expect(originalScores.performance).toBe(100);
   const speed = (id: string) => rows.find((row) => row.id === id)?.performance;
-  // oracle-change: InvokeAI’s test with ComfyUI is put on the Midjourney test’s scale through ComfyUI.
-  expect(speed("invokeai")).toBeCloseTo(6.04, 2);
+  // oracle-change: InvokeAI’s own times on these jobs replace the grade linked from its December 25 test.
+  expect(speed("invokeai")).toBeCloseTo(7.56, 2);
   expect(speed("comfyui")).toBeCloseTo(5.72, 2);
   const review = reviews.find((item) => item.id === "comfyui");
   assert(review);

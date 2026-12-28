@@ -1645,7 +1645,8 @@ for (const { slug, names, sources } of [
   );
 }
 
-it.each(["midjourney", "conductor", "tableplus", "substance-3d-designer"])(
+// oracle-change: The Midjourney page’s grades now come from one test, so it has no two-test notice.
+it.each(["conductor", "tableplus", "substance-3d-designer"])(
   "links German %s grades to timings and translates the two-test notice",
   async (slug) => {
     const path = "/de-de/apps/alternatives/" + slug + "/";
