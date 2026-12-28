@@ -1692,7 +1692,7 @@ for (const { slug, names, sources } of [
 
 // oracle-change: The Midjourney page’s grades now come from one test, so it has no two-test notice.
 it.each(["conductor", "tableplus", "substance-3d-designer"])(
-  "links German %s grades to timings and translates the two-test notice",
+  "links German %s grades to timings and explains which tests count",
   async (slug) => {
     const path = "/de-de/apps/alternatives/" + slug + "/";
     const page = await loader({
@@ -1723,13 +1723,27 @@ it.each(["conductor", "tableplus", "substance-3d-designer"])(
     const html = renderPage(page);
     checkLinks(html);
     expect(html.includes("Speed grades here come from two tests")).toBe(false);
-    expect(
-      html.includes(
-        page.separateTests?.linked
-          ? "war in zwei Tests dabei"
-          : "kommt in zwei Vergleichen vor",
-      ),
-    ).toBe(true);
+    // oracle-change: Designer has one graded trial. The web comparison supplies no Material Maker grade.
+    if (slug === "substance-3d-designer") {
+      expect(page.separateTests).toBeFalsy();
+      expect(html).toContain(
+        "Material Maker nicht direkt gegen Designer gemessen",
+      );
+      const maker = html
+        .split('id="score-material-maker"')[1]
+        ?.split("</tr>")[0];
+      expect(maker).toContain("49.8");
+      expect(maker).toContain("Nicht getestet");
+      expect(maker).not.toContain('href="#performance"');
+    } else {
+      expect(
+        html.includes(
+          page.separateTests?.linked
+            ? "war in zwei Tests dabei"
+            : "kommt in zwei Vergleichen vor",
+        ),
+      ).toBe(true);
+    }
     if (slug === "midjourney") {
       const fieldwork = page.fieldwork;
       assert(fieldwork?.trial);
