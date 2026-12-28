@@ -353,8 +353,8 @@
       "t": "هل يستطيع Compositor تحرير صور RAW؟"
     },
     "alt:photoshop:app:compositor.rev.qa[2].a": {
-      "h": "9eb79e97a273",
-      "t": "**لم نتحقق من أن Compositor يفتح ملفات RAW.** غيّر فلتر Camera Raw التعريض الضوئي لصورة كانت مفتوحة لدينا بالفعل."
+      "h": "62632a019381",
+      "t": "**نعم.** على Mac، افتح ملف RAW باستخدام Compositor، وعدّل التعريض في Develop، ثم استورده لمواصلة التحرير. نجح هذا مع ملف Sony A7 III .ARW."
     },
     "alt:photoshop:app:compositor.rev.qa[2].sources[0]": {
       "h": "699856419c03",

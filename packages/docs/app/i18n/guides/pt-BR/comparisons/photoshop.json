@@ -353,8 +353,8 @@
       "t": "O Compositor edita fotos RAW?"
     },
     "alt:photoshop:app:compositor.rev.qa[2].a": {
-      "h": "9eb79e97a273",
-      "t": "**Não verificamos se o Compositor abre arquivos RAW.** O filtro Camera Raw alterou a exposição de uma imagem que já tínhamos aberta."
+      "h": "62632a019381",
+      "t": "**Sim.** Em um Mac, abra o arquivo RAW com o Compositor, ajuste a exposição em Develop e importe-o para continuar editando. Isso funcionou com um arquivo .ARW de uma Sony A7 III."
     },
     "alt:photoshop:app:compositor.rev.qa[2].sources[0]": {
       "h": "699856419c03",

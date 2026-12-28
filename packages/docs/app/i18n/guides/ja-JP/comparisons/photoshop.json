@@ -353,8 +353,8 @@
       "t": "Compositor で RAW 写真を編集できますか？"
     },
     "alt:photoshop:app:compositor.rev.qa[2].a": {
-      "h": "9eb79e97a273",
-      "t": "**Compositor が RAW ファイルを開けるかは確認していません。** Camera Raw フィルターは、既に開いていた画像の露出を変更しました。"
+      "h": "62632a019381",
+      "t": "**はい。** Mac で Compositor を使って RAW ファイルを開き、Develop で露出を調整してから読み込むと編集を続けられます。これは Sony A7 III の .ARW ファイルで機能しました。"
     },
     "alt:photoshop:app:compositor.rev.qa[2].sources[0]": {
       "h": "699856419c03",
