@@ -241,8 +241,8 @@
       "t": "DataGrip에서 DBeaver로 옮기는 것은 얼마나 쉬운가요?"
     },
     "alt:datagrip:app:dbeaver.rev.qa[0].a": {
-      "h": "dbf965e2b136",
-      "t": "**DBeaver로 연결 설정을 가져올 수 있습니다.** 비밀번호를 다시 입력하고 SSH 터널을 다시 설정하세요. 직접 작성한 DataGrip 프로젝트 파일의 두 연결 모두 DBeaver 26.3.1에서 드라이버, 호스트, 포트, 데이터베이스, 사용자 이름이 유지됐습니다."
+      "h": "1b0cb2651ac9",
+      "t": "**DBeaver로 연결 설정을 가져올 수 있습니다.** 비밀번호를 다시 입력하고 SSH 터널을 다시 설정하세요. DBeaver는 샘플 프로젝트 파일의 드라이버, 호스트, 포트, 데이터베이스, 사용자 이름을 유지했습니다."
     },
     "alt:datagrip:app:dbeaver.rev.qa[0].sources[0]": {
       "h": "3761412b9347",

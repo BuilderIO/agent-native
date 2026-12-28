@@ -153,12 +153,12 @@
       "t": "DBeaver öffnete alle zehn Dateien. Wir verbanden uns nicht mit einer Datenbank und führten das SQL nicht aus."
     },
     "rev:dbeaver:compat.table.row[1].c[0]": {
-      "h": "e872bdd3db14",
-      "t": "In DBeavers Import-Anleitung aufgeführt"
+      "h": "e26e21e15596",
+      "t": "Verbindungsdaten importiert"
     },
     "rev:dbeaver:compat.table.row[1].c[1]": {
-      "h": "f44c15460015",
-      "t": "Die Anleitung deckt Verbindungen ab. Du musst **Passwörter und SSH-Schlüssel separat angeben**. Wir haben den Import noch nicht ausprobiert."
+      "h": "fcc09cd49860",
+      "t": "DBeaver 26.3.1 übernahm bei beiden Verbindungen aus unseren von Hand erstellten Projektdateien Host und Benutzernamen. **Gib die Passwörter erneut ein und richte die SSH-Tunnel neu ein.**"
     },
     "rev:dbeaver:compat.table.row[2].c[0]": {
       "h": "7623b3d1fa6b",

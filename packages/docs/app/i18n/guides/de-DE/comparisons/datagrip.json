@@ -241,8 +241,8 @@
       "t": "Wie einfach ist der Wechsel von DataGrip zu DBeaver?"
     },
     "alt:datagrip:app:dbeaver.rev.qa[0].a": {
-      "h": "dbf965e2b136",
-      "t": "**DBeaver kann deine Verbindungen importieren.** Gib die Passwörter erneut ein und richte die SSH-Tunnel neu ein. Bei beiden Verbindungen aus von Hand erstellten DataGrip-Projektdateien übernahm DBeaver 26.3.1 Treiber, Host, Port, Datenbank und Benutzernamen."
+      "h": "1b0cb2651ac9",
+      "t": "**DBeaver kann deine Verbindungen importieren.** Gib die Passwörter erneut ein und richte die SSH-Tunnel neu ein. DBeaver übernahm Treiber, Host, Port, Datenbank und Benutzernamen aus unseren Beispieldateien."
     },
     "alt:datagrip:app:dbeaver.rev.qa[0].sources[0]": {
       "h": "3761412b9347",

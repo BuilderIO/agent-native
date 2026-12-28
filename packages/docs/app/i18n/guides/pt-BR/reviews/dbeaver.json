@@ -153,12 +153,12 @@
       "t": "O DBeaver abriu todos os dez arquivos. Não nos conectamos a um banco de dados nem executamos o SQL."
     },
     "rev:dbeaver:compat.table.row[1].c[0]": {
-      "h": "e872bdd3db14",
-      "t": "Listado no guia de importação do DBeaver"
+      "h": "e26e21e15596",
+      "t": "Dados de conexão importados"
     },
     "rev:dbeaver:compat.table.row[1].c[1]": {
-      "h": "f44c15460015",
-      "t": "O guia cobre conexões. Você precisará **fornecer senhas e chaves SSH separadamente**. Não testamos a importação."
+      "h": "fcc09cd49860",
+      "t": "O DBeaver 26.3.1 manteve o host e o nome de usuário das duas conexões nos arquivos de projeto que criamos à mão. **Digite as senhas de novo e reconfigure os túneis SSH.**"
     },
     "rev:dbeaver:compat.table.row[2].c[0]": {
       "h": "7623b3d1fa6b",

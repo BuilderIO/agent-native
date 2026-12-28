@@ -76,8 +76,8 @@ export const dbeaver: AppGuide = {
         {
           app: "DataGrip project",
           cells: [
-            { status: "partial", text: "Listed in DBeaver’s import guide" },
-            "The guide covers connections. You’ll need to **supply passwords and SSH keys separately**. We haven’t tried the import.",
+            { status: "partial", text: "Connection details imported" },
+            "DBeaver 26.3.1 kept the host and username for both connections in our hand-written project files. **Enter passwords and set up SSH tunnels again.**",
           ],
         },
         {
