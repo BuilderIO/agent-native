@@ -357,8 +357,8 @@
       "t": "SoundCraft에서는 세션을 OMF 파일로 묶을 수 없습니다. 같은 시점에서 시작하는 WAV 파일을 각각 보내세요."
     },
     "rev:soundcraft:note:macros": {
-      "h": "92cf7820adc9",
-      "t": "Audition은 녹음 파일이 들어 있는 폴더를 한 번에 처리할 수 있어요. SoundCraft는 저장된 명령을 실행할 수 있지만, 폴더에 이 기능을 사용해 보지는 않았어요."
+      "h": "10044ed27aae",
+      "t": "Audition은 녹음 파일이 들어 있는 폴더를 한 번에 처리할 수 있어요. 스토어에서 설치한 SoundCraft에서는 매크로를 찾지 못했습니다. 별도의 명령줄 도구로 저장한 명령을 한 번에 한 세션씩 실행할 수 있습니다."
     },
     "rev:soundcraft:note:sibilance": {
       "h": "60333f4f0a7c",

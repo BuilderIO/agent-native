@@ -357,8 +357,8 @@
       "t": "SoundCraft 無法將工作階段打包成 OMF 檔案。您可以改傳送分開的 WAV 檔案，並讓它們從同一時間點開始。"
     },
     "rev:soundcraft:note:macros": {
-      "h": "92cf7820adc9",
-      "t": "Audition 可一次處理整個資料夾中的錄音。SoundCraft 可以執行儲存的指令，但我們尚未測試用它處理資料夾。"
+      "h": "10044ed27aae",
+      "t": "Audition 可一次處理整個資料夾中的錄音。我們在商店版 SoundCraft 中找不到巨集。另行提供的命令列工具可執行儲存的指令，每次處理一個工作階段。"
     },
     "rev:soundcraft:note:sibilance": {
       "h": "60333f4f0a7c",
