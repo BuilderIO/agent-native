@@ -89,8 +89,8 @@ it("shows the measured app and its result before standalone timings", () => {
   expect(speedRatios(data.grid.apps, trial)).toEqual([null, null, null, null]);
 });
 
-// oracle-change: The three two-Mac scores share a trial. Nextcloud keeps its Linux result.
-it("uses the two-Mac sync trial and keeps Nextcloud’s separate Linux grade", () => {
+// oracle-change: Nextcloud shares Syncthing with the three-app Mac trial.
+it("links the two Mac sync tests without displaying a second grade list", () => {
   const guide = alternatives.find((page) => page.slug === "dropbox");
   const review = reviewFor("syncthing");
   assert(guide && review);
@@ -105,6 +105,9 @@ it("uses the two-Mac sync trial and keeps Nextcloud’s separate Linux grade", (
   expect(speed("google-drive")).toBeCloseTo(14.8, 1);
   expect(speed("syncthing")).toBeCloseTo(76.6, 1);
   // oracle-change: Nextcloud was retimed on Macs and is linked to the Dropbox test through Syncthing.
+  const extra = comparison.fieldwork?.additionalTrials?.[0];
+  expect(extra?.linkThrough).toBe("Syncthing");
+  expect(extra?.apart).toBeFalsy();
   expect(speed("nextcloud")).toBeCloseTo(49.72593, 3);
   expect(page.score.performance).toBe(speed("syncthing"));
   expect(page.trials[0]?.runs.map((run) => run.app)).toEqual([

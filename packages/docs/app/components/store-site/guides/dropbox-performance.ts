@@ -10,7 +10,6 @@ const limits =
 
 export const dropboxTrial: Trial = {
   graded: true,
-  apart: true,
   fullGroup: true,
   platform: "mac",
   linkThrough: "Syncthing",
