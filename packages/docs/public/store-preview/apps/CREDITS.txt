@@ -3566,3 +3566,7 @@ guides/opencode/opencode-model-picker.webp
 guides/zed/zed-changes.mp4
 guides/zed/zed-changes.webp
   Zed for Mac with a fictional workshop schedule.ts file; git diff shows uncommitted rounds 6 versus 8 side by side. Captured frame by frame and sped up.
+
+guides/openclaw/openclaw-skills.mp4
+guides/openclaw/openclaw-skills.webp
+  OpenClaw upstream Linux CLI signed out in a fictional demo workspace; skills info recognizes demo-notes locally and nothing is executed.
