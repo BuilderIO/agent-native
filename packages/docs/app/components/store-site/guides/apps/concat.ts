@@ -185,7 +185,7 @@ export const concat: AppGuide = {
           app: "Finished MP4",
           cells: [
             { status: "verified", text: "Worked once" },
-            "Rendered MP4s can pass back and forth between Concat and CapCut. Video export doesn’t include a separate caption file, so export your SRT separately.",
+            "Rendered MP4s can pass back and forth between Concat and CapCut. Save captions as a separate SRT file. CapCut asked for Pro when we tried to export one on Mac while signed out.",
           ],
         },
       ],
@@ -301,7 +301,7 @@ export const concat: AppGuide = {
       "CapCut says a free 4K web export may carry a watermark. Neither the standard Concat export nor a six-second 4K clip showed a watermark at the start, middle or end.",
     exchange:
       "Concat can open a simple CapCut cut with its clips in order, but we found no way to send an editable timeline back to CapCut.",
-    srt: "CapCut documents SRT import on desktop and web. Concat imports and exports edited SRT files; remove lines past the last shot or export continues over black.",
+    srt: "CapCut imported an SRT on Mac but asked for Pro to export it. Concat imports and exports edited SRT files; remove lines past the last shot or export continues over black.",
     vertical:
       "Concat switches between vertical, square and wide layouts and exports vertical video, though wide clips need enlarging or keyframed panning to fill a vertical frame.",
     dissolves: "Both support dissolves. We’ve only tried Concat’s.",

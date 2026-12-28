@@ -16,7 +16,7 @@ export const openclaw: AppGuide = {
   edition: "Documentation reviewed December 2026",
   choice: "A free Manus alternative you run yourself",
   reason:
-    "OpenClaw’s own download can run jobs on a schedule and send the results to a chat app. The Agent-Native edition turns both features off.",
+    "OpenClaw’s own download can run jobs on a schedule and send the results to a chat app. Scheduled tasks and chat app connections aren’t available in the OpenClaw version you get in Agent-Native.",
   verdict: {
     intro:
       "Overnight reports need a computer that stays awake. The Agent-Native edition of **OpenClaw** disables scheduling altogether.",
