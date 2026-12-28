@@ -669,8 +669,8 @@
       "t": "Apple 的 Magnetic Timeline 默认把关联片段随镜头一起保留。**我们在三款基于轨道的编辑器中没有找到等效功能。** 四款应用都记录支持 SRT 字幕，因此即使你更换剪辑方式，也能带入字幕文件。"
     },
     "cmp:final-cut-pro:takeaway": {
-      "h": "5d908b112853",
-      "t": "**如果你需要修订现有的素材库，请继续使用 Final Cut Pro**，或依赖连接片段随场景一起移动的方式。在我们的测试中，没有一款免费编辑器能完整打开 Final Cut Pro XML 文件。\n\n**如果你在 Windows 或 Linux 上用多台相机拍摄，可以看看 Kdenlive。** 播放期间点击某个机位即可切过去。我们在 Mac 上所做的两次切换都保留在了导出的 MP4 中。\n\n**对于带字幕的单机位剪辑，请选择 Shotcut。** 你可以导入 SRT 文件，或在应用内下载语音模型，我们还没有试用过这种方式。\n\n**如果你熟悉 Premiere Pro 的布局，请试试 FilmCraft 来做一个新的短片剪辑。** 它的制作者称其为 alpha 版本，我们还没有在 Final Cut Pro 中打开过它的文件。"
+      "h": "a9bf2463e928",
+      "t": "**如果你需要修订现有的素材库，请继续使用 Final Cut Pro**，或依赖连接片段随场景一起移动的方式。在我们的测试中，没有一款免费编辑器能完整打开 Final Cut Pro XML 文件。\n\n**如果你在 Windows 或 Linux 上用多台相机拍摄，可以看看 Kdenlive。** 播放期间点击某个机位即可切过去。我们在 Mac 上所做的两次切换都保留在了导出的 MP4 中。\n\n**如果要剪辑带字幕的单机位视频，可以选择 Shotcut。** 重新打开项目后我们的 SRT 字幕仍在，但在导出的 SRT 文件中它们都晚了 10 秒开始。我们尚未试用自动转写。\n\n**如果你熟悉 Premiere Pro 的布局，请试试 FilmCraft 来做一个新的短片剪辑。** 它的制作者称其为 alpha 版本，我们还没有在 Final Cut Pro 中打开过它的文件。"
     },
     "cmp:final-cut-pro:method": {
       "h": "92b4f38d69d2",

@@ -121,8 +121,8 @@
       "t": "開發路線圖"
     },
     "rev:shotcut:method[1][6]": {
-      "h": "111310c76948",
-      "t": "。這包括字幕、自動閃避、Audio Mixing Assistant、Reframe 和剪接清單，這些功能我們都沒有親自執行。我們在一段片段上執行了 Motion Tracker，但沒有將任何文字附加到追蹤結果。"
+      "h": "33498b70e546",
+      "t": "。這包括自動轉錄、自動閃避、Audio Mixing Assistant、Reframe 與剪輯清單，這些功能我們都沒有親自執行過。我們在一個片段上執行了 Motion Tracker，但沒有附加任何文字。在 Mac 版 Shotcut 26.11.15 中，我們在 30 fps 專案裡將播放頭停在 10 秒處匯入了一份 UTF-8 格式的 SRT 檔案。匯出的字幕保留了重音符號、標點、換行與持續時間。每條字幕的開始與結束時間都向後平移了 10 秒。結束 Shotcut 並重新開啟專案後，字幕依然存在。"
     },
     "rev:shotcut:method[2][0]": {
       "h": "00a4cfb6d8ee",
@@ -437,8 +437,8 @@
       "t": "兩者都有響度計。我們還沒在任何一款應用程式中測量混音。"
     },
     "rev:shotcut:note:srt": {
-      "h": "0f30b70d8905",
-      "t": "我們在 Premiere Pro 中匯入和匯出了 SRT 檔案。Shotcut 也支援 SRT，但我們還沒在那裡試過。"
+      "h": "7e95cc059ad5",
+      "t": "我們在兩款剪輯軟體中都匯入並匯出了 SRT 檔案。Shotcut 保留了文字、換行與持續時間，但我們匯出的檔案中每條字幕都晚了 10 秒才開始。"
     },
     "orig:premiere-pro:plans": {
       "h": "f4c5c7565026",
