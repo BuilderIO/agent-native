@@ -361,15 +361,13 @@ it("keeps Figma viewing separate from the three editing grades", () => {
   expect(100 / figcraft).toBeCloseTo(100, 4);
   const speed = (id: string) => rows.find((row) => row.id === id)?.performance;
   expect(speed("figcraft")).toBe(100);
-  expect(speed("openpencil")).toBeCloseTo(24.139, 3);
-  expect(speed("design")).toBeCloseTo(16.788, 3);
+  // oracle-change: The editing grades come from the Dec 28 paste, duplicate and export test.
+  expect(speed("openpencil")).toBeCloseTo(25.78, 1);
+  expect(speed("design")).toBeCloseTo(12.45, 1);
   const summary = fieldwork?.trial?.summary;
-  // oracle-change: The sample and loading conditions now appear in the method.
+  // oracle-change: The method now describes the made-up drawings used on Dec 28.
   expect(fieldwork?.trial?.method).toContain(
-    "This was one design with 9,704 layers",
-  );
-  expect(fieldwork?.trial?.method).toContain(
-    "don’t include loading the web app",
+    "The drawings were simple made-up shapes",
   );
   expect(fieldwork?.trial?.method).toContain("Figma wasn’t in this test.");
   expect(summary).toContain("Agent-Native Design (which we make)");

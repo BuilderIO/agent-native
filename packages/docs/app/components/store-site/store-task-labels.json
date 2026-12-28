@@ -297,7 +297,10 @@
     "Work through a server log of 403 million lines": "عالج سجل خادم من 403 مليون سطر",
     "Write a layered PSD": "أنشئ ملف PSD متعدد الطبقات",
     "Zoom in and out five times": "كبّر وصغّر خمس مرات",
-    "Zoom out to all 300,000 objects": "صغّر لعرض جميع الكائنات البالغ عددها 300,000"
+    "Zoom out to all 300,000 objects": "صغّر لعرض جميع الكائنات البالغ عددها 300,000",
+    "Paste 3,150 shapes": "لصق 3,150 شكلًا",
+    "Duplicate 315 shapes": "تكرار 315 شكلًا",
+    "Export 70 shapes as a 1,600 x 1,000 PNG": "تصدير 70 شكلًا كصورة PNG بحجم 1,600 × 1,000"
   },
   "de-DE": {
     "Add 400 small files in 20 folders": "400 kleine Dateien in 20 Ordnern hinzufügen",
@@ -597,7 +600,10 @@
     "Work through a server log of 403 million lines": "Arbeite ein Server-Log mit 403 Millionen Zeilen durch",
     "Write a layered PSD": "Erstelle eine PSD mit Ebenen",
     "Zoom in and out five times": "Zoome fünfmal ein und aus",
-    "Zoom out to all 300,000 objects": "Zoome heraus, um alle 300,000 Objekte zu sehen"
+    "Zoom out to all 300,000 objects": "Zoome heraus, um alle 300,000 Objekte zu sehen",
+    "Paste 3,150 shapes": "3.150 Formen einfügen",
+    "Duplicate 315 shapes": "315 Formen duplizieren",
+    "Export 70 shapes as a 1,600 x 1,000 PNG": "70 Formen als PNG mit 1.600 × 1.000 exportieren"
   },
   "es-ES": {
     "Add 400 small files in 20 folders": "Añadir 400 archivos pequeños en 20 carpetas",
@@ -897,7 +903,10 @@
     "Work through a server log of 403 million lines": "Procesa un registro del servidor de 403 millones de líneas",
     "Write a layered PSD": "Crea un PSD por capas",
     "Zoom in and out five times": "Acércate y aléjate cinco veces",
-    "Zoom out to all 300,000 objects": "Aléjate con zoom para ver los 300.000 objetos"
+    "Zoom out to all 300,000 objects": "Aléjate con zoom para ver los 300.000 objetos",
+    "Paste 3,150 shapes": "Pegar 3.150 formas",
+    "Duplicate 315 shapes": "Duplicar 315 formas",
+    "Export 70 shapes as a 1,600 x 1,000 PNG": "Exportar 70 formas como PNG de 1.600 × 1.000"
   },
   "fr-FR": {
     "Add 400 small files in 20 folders": "Ajouter 400 petits fichiers dans 20 dossiers",
@@ -1197,7 +1206,10 @@
     "Work through a server log of 403 million lines": "Traiter un journal serveur de 403 millions de lignes",
     "Write a layered PSD": "Créer un PSD avec calques",
     "Zoom in and out five times": "Effectuer un zoom avant et arrière cinq fois",
-    "Zoom out to all 300,000 objects": "Dézoomer pour voir les 300 000 objets"
+    "Zoom out to all 300,000 objects": "Dézoomer pour voir les 300 000 objets",
+    "Paste 3,150 shapes": "Coller 3 150 formes",
+    "Duplicate 315 shapes": "Dupliquer 315 formes",
+    "Export 70 shapes as a 1,600 x 1,000 PNG": "Exporter 70 formes en PNG de 1 600 × 1 000"
   },
   "hi-IN": {
     "Add 400 small files in 20 folders": "20 फ़ोल्डरों में 400 छोटी फ़ाइलें जोड़ें",
@@ -1497,7 +1509,10 @@
     "Work through a server log of 403 million lines": "403 मिलियन पंक्तियों वाला सर्वर लॉग प्रोसेस करें",
     "Write a layered PSD": "लेयर्ड PSD बनाएँ",
     "Zoom in and out five times": "पाँच बार ज़ूम इन और ज़ूम आउट करें",
-    "Zoom out to all 300,000 objects": "सभी 300,000 ऑब्जेक्ट दिखाने के लिए ज़ूम आउट करें"
+    "Zoom out to all 300,000 objects": "सभी 300,000 ऑब्जेक्ट दिखाने के लिए ज़ूम आउट करें",
+    "Paste 3,150 shapes": "3,150 आकार पेस्ट करें",
+    "Duplicate 315 shapes": "315 आकार डुप्लिकेट करें",
+    "Export 70 shapes as a 1,600 x 1,000 PNG": "70 आकार 1,600 × 1,000 PNG के रूप में एक्सपोर्ट करें"
   },
   "ja-JP": {
     "Add 400 small files in 20 folders": "20個のフォルダに小さなファイルを400個追加する",
@@ -1797,7 +1812,10 @@
     "Work through a server log of 403 million lines": "4億300万行のサーバーログを処理する",
     "Write a layered PSD": "レイヤー付きPSDを作成する",
     "Zoom in and out five times": "ズームインとズームアウトを5回行う",
-    "Zoom out to all 300,000 objects": "300,000オブジェクトすべてが見えるまでズームアウトする"
+    "Zoom out to all 300,000 objects": "300,000オブジェクトすべてが見えるまでズームアウトする",
+    "Paste 3,150 shapes": "3,150 個の図形を貼り付ける",
+    "Duplicate 315 shapes": "315 個の図形を複製する",
+    "Export 70 shapes as a 1,600 x 1,000 PNG": "70 個の図形を 1,600 × 1,000 の PNG に書き出す"
   },
   "ko-KR": {
     "Add 400 small files in 20 folders": "폴더 20개에 작은 파일 400개 추가",
@@ -2097,7 +2115,10 @@
     "Work through a server log of 403 million lines": "서버 로그 403백만 줄 처리하기",
     "Write a layered PSD": "레이어가 있는 PSD 작성하기",
     "Zoom in and out five times": "5번 확대하고 축소하기",
-    "Zoom out to all 300,000 objects": "객체 300,000개 전체가 보이도록 축소하기"
+    "Zoom out to all 300,000 objects": "객체 300,000개 전체가 보이도록 축소하기",
+    "Paste 3,150 shapes": "도형 3,150개 붙여넣기",
+    "Duplicate 315 shapes": "도형 315개 복제하기",
+    "Export 70 shapes as a 1,600 x 1,000 PNG": "도형 70개를 1,600 × 1,000 PNG로 내보내기"
   },
   "pt-BR": {
     "Add 400 small files in 20 folders": "Adicionar 400 arquivos pequenos em 20 pastas",
@@ -2397,7 +2418,10 @@
     "Work through a server log of 403 million lines": "Processe um log do servidor com 403 milhões de linhas",
     "Write a layered PSD": "Escreva um PSD em camadas",
     "Zoom in and out five times": "Amplie e reduza cinco vezes",
-    "Zoom out to all 300,000 objects": "Afaste para ver todos os 300.000 objetos"
+    "Zoom out to all 300,000 objects": "Afaste para ver todos os 300.000 objetos",
+    "Paste 3,150 shapes": "Colar 3.150 formas",
+    "Duplicate 315 shapes": "Duplicar 315 formas",
+    "Export 70 shapes as a 1,600 x 1,000 PNG": "Exportar 70 formas como PNG de 1.600 × 1.000"
   },
   "zh-CN": {
     "Add 400 small files in 20 folders": "添加 400 个小文件到 20 个文件夹中",
@@ -2697,7 +2721,10 @@
     "Work through a server log of 403 million lines": "处理一个包含 403 百万行内容的服务器日志",
     "Write a layered PSD": "写出一个分层 PSD 文件",
     "Zoom in and out five times": "放大和缩小五次",
-    "Zoom out to all 300,000 objects": "缩小视图以查看全部 300,000 个对象"
+    "Zoom out to all 300,000 objects": "缩小视图以查看全部 300,000 个对象",
+    "Paste 3,150 shapes": "粘贴 3,150 个形状",
+    "Duplicate 315 shapes": "复制 315 个形状",
+    "Export 70 shapes as a 1,600 x 1,000 PNG": "将 70 个形状导出为 1,600 × 1,000 的 PNG"
   },
   "zh-TW": {
     "Add 400 small files in 20 folders": "在 20 個資料夾中新增 400 個小檔案",
@@ -2997,6 +3024,9 @@
     "Work through a server log of 403 million lines": "處理一份有 403,000,000 行的伺服器記錄",
     "Write a layered PSD": "建立一份圖層 PSD",
     "Zoom in and out five times": "放大和縮小五次",
-    "Zoom out to all 300,000 objects": "縮小到顯示全部 300,000 個物件"
+    "Zoom out to all 300,000 objects": "縮小到顯示全部 300,000 個物件",
+    "Paste 3,150 shapes": "貼上 3,150 個形狀",
+    "Duplicate 315 shapes": "複製 315 個形狀",
+    "Export 70 shapes as a 1,600 x 1,000 PNG": "將 70 個形狀匯出為 1,600 × 1,000 的 PNG"
   }
 }
