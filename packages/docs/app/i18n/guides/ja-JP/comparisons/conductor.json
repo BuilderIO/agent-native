@@ -376,6 +376,10 @@
       "h": "42029fb75c8c",
       "t": "Emdashの画像：架空のショップを使ったサンプル画面。"
     },
+    "orig:conductor:win.alt": {
+      "h": "81f3c5216eaa",
+      "t": "calc.py の算術関数の変更を示す Conductor のチャット"
+    },
     "orig:conductor:plans": {
       "h": "0303a8e2d78a",
       "t": "ConductorはMacで無料で使え、各エージェントには自分のプランまたはキーを利用できます。Conductor Cloudには有料プランが必要ですが、公開ページに料金は記載されていません。2026年12月確認。"

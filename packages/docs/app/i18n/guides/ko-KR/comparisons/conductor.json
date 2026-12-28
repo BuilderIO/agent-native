@@ -376,6 +376,10 @@
       "h": "42029fb75c8c",
       "t": "Emdash 화면: 임의의 상점을 이용한 예시 화면입니다."
     },
+    "orig:conductor:win.alt": {
+      "h": "81f3c5216eaa",
+      "t": "calc.py의 산술 함수 변경 내용을 보여 주는 Conductor 채팅"
+    },
     "orig:conductor:plans": {
       "h": "0303a8e2d78a",
       "t": "Conductor는 Mac에서 무료로 사용할 수 있으며, 각 에이전트에 본인의 요금제나 키를 사용합니다. Conductor Cloud는 유료 요금제가 필요하고, 공개 페이지에는 가격이 표시되어 있지 않습니다. 2026년 12월 확인."

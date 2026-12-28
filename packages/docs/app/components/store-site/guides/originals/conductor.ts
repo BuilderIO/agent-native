@@ -7,6 +7,12 @@ export const conductor: OriginalGuide = {
   performance: conductorPerformance,
   name: "Conductor",
   icon: "/store-preview/brands/conductor.png",
+  window: {
+    src: "/store-preview/guides/conductor/conductor-0.107.2-matrix1228-window.png",
+    width: 1920,
+    height: 960,
+    alt: "Conductor chat showing changes to arithmetic functions in calc.py",
+  },
   slides: [
     {
       src: "/store-preview/guides/conductor/conductor-workspace.webp",

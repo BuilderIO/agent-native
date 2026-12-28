@@ -376,6 +376,10 @@
       "h": "42029fb75c8c",
       "t": "Imagens do Emdash: exemplo montado com uma loja fictícia."
     },
+    "orig:conductor:win.alt": {
+      "h": "81f3c5216eaa",
+      "t": "Conversa no Conductor mostrando alterações nas funções aritméticas de calc.py"
+    },
     "orig:conductor:plans": {
       "h": "0303a8e2d78a",
       "t": "O Conductor é gratuito no seu Mac, usando seus próprios planos ou chaves para cada agente. O Conductor Cloud exige um plano pago, mas as páginas públicas não informam o preço. Verificado em dezembro de 2026."

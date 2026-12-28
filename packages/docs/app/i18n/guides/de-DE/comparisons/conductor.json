@@ -376,6 +376,10 @@
       "h": "42029fb75c8c",
       "t": "Emdash-Bilder: inszeniertes Beispiel mit einem erfundenen Geschäft."
     },
+    "orig:conductor:win.alt": {
+      "h": "81f3c5216eaa",
+      "t": "Conductor-Chat mit Änderungen an Rechenfunktionen in calc.py"
+    },
     "orig:conductor:plans": {
       "h": "0303a8e2d78a",
       "t": "Conductor ist auf Ihrem Mac kostenlos. Sie nutzen dafür Ihre eigenen Tarife oder Schlüssel für jeden Agenten. Für Conductor Cloud ist ein kostenpflichtiger Tarif nötig, und auf den öffentlichen Seiten steht kein Preis. Geprüft im Dezember 2026."
