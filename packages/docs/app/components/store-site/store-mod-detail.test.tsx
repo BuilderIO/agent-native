@@ -614,6 +614,17 @@ it.each(aloneMods.filter(modCardVideo).map((mod) => mod.id))(
   },
 );
 
+it("shows the RAW export pause on both LightCraft mod cards and rows", () => {
+  const list = modsForApp("lightcraft");
+  const { container } = render(
+    <MemoryRouter>
+      <ModPromoGrid list={list} />
+      <ModRows list={list} />
+    </MemoryRouter>,
+  );
+  expect(container.textContent?.match(/store\.getPaused/g)).toHaveLength(4);
+});
+
 it("says when a mod can't be installed and plays its clip only on its own page", () => {
   for (const id of withdrawnMods) {
     const mod = findMod(id);
