@@ -417,20 +417,20 @@
       "t": "Ableton y Live son marcas registradas de Ableton AG, que no tiene relación con esta guía."
     },
     "orig:ableton-live:perf.summary": {
-      "h": "32e27f9556ec",
-      "t": "**Helio sigue siendo rápido incluso con una canción muy densa.** Abrir las notas, moverlas todas a otra tonalidad y guardar el audio final llevó menos de un segundo cada cosa.\n\nopenDAW nos hizo esperar con la misma canción. Mover todas las notas llevó varios segundos y guardar el audio unos 16, así que cuenta con pausas en arreglos grandes. Las canciones más pequeñas pueden parecer más rápidas, pero no medimos ninguna.\n\nEstos resultados corresponden a la web de openDAW. Get instala otra edición. Los resultados de Ableton Live cubren 16 pistas de audio, así que no muestran cómo maneja esta canción MIDI."
+      "h": "58834fe0eea1",
+      "t": "**Helio y Ableton Live se mantuvieron rápidos con una canción muy densa.** openDAW nos hizo esperar: mover todas las notas llevó unos siete segundos y guardar el audio, unos dieciséis. Las canciones más pequeñas pueden sentirse más rápidas, pero no cronometramos ninguna.\n\nEstos resultados corresponden a la web de openDAW. Get instala una edición distinta."
     },
     "orig:ableton-live:perf.scope": {
-      "h": "1f791256ca90",
-      "t": "Tiempos medianos de tres tareas MIDI y WAV, tres rondas cada una · 27 de diciembre de 2026"
+      "h": "02b6503b64f9",
+      "t": "Tiempos centrales de tres tareas MIDI y WAV, cinco rondas cada una · 28 de diciembre de 2026"
     },
     "orig:ableton-live:perf.method": {
-      "h": "c8f636351b80",
-      "t": "El 27 de diciembre de 2026 cronometramos Helio 3.18 y la web de openDAW Studio (versión fd15acfc, en Chrome 159.0.8154.113) en un mismo Mac con chip M4, 16 GB de memoria y macOS 26.6.2. Compilamos Helio para este Mac con el código fuente 3.18 de su creador. Ambas aplicaciones usaron el mismo archivo MIDI de 24.000 notas y 125 segundos. Cada aplicación hizo cada tarea tres veces, alternamos cuál empezaba y cuenta el tiempo intermedio. Cada aplicación dispone de una décima de segundo por tarea sin penalización, y una tarea solo cuenta si al menos una necesitó un segundo o más. La importación duró hasta que las notas se veían en el editor de notas. Para mover, se seleccionaron todas las notas y se subieron un semitono. La exportación duró hasta escribir el WAV estéreo. Las ventanas de archivos no se cronometraron."
+      "h": "71ed4295c37d",
+      "t": "El 28 de diciembre de 2026 cronometramos Ableton Live 12.4.17 Suite (versión de prueba), Helio 3.18 y la web de openDAW Studio (versión fd15acfc, en Chrome 159.0.8154.113) en un Mac con chip M4, 16 GB de memoria y macOS 26.6.2. Compilamos Helio para este Mac a partir del código 3.18 de su creador. Las tres usaron el mismo archivo MIDI de 24.000 notas y 125 segundos. Cada aplicación hizo cada tarea cinco veces, el orden cambió entre rondas y cuenta el tiempo central. Cada aplicación tiene una décima de segundo por tarea sin penalización, y una tarea solo cuenta si al menos una aplicación necesitó un segundo o más. Importar es abrir el archivo y después el editor de notas, sumados. Live además necesitó un clic para aceptar el tempo del archivo. Mover es seleccionar todas las notas y subirlas un semitono, sumados. Exportar duraba hasta que se escribía el archivo WAV estéreo. La elección de archivos no se cronometró. Live tocó las notas con su instrumento predeterminado, y openDAW y Helio con un tono sencillo."
     },
     "orig:ableton-live:perf.limits": {
-      "h": "f8c0ed8e8e70",
-      "t": "Fue una prueba aparte de la de Ableton Live. Un cronómetro de pantalla esperaba dos segundos sin cambios tras cada paso y no contó la pequeña animación de openDAW después de mover las notas. Ambas aplicaciones movieron las 24.000 notas al tono y momento correctos. Las duraciones no fueron exactas: Helio acortó todas las notas y openDAW cambió 528. Repetimos una ronda de openDAW porque nuestro cronómetro paró antes de tiempo. La prueba cubre tres tareas MIDI con una canción inventada; no medimos la grabación ni la mezcla."
+      "h": "590eaaa8afbb",
+      "t": "Cada paso termina en el último cambio en pantalla antes de dos segundos sin cambios; una exportación termina cuando se escribe el archivo. Live movió las 24.000 notas con exactitud. openDAW cambió la duración de 528, y en Helio comprobamos el inicio y la altura de las notas. Una exportación de Live tardó unos 2,2 segundos frente a unos 1,5 en las demás; conservamos las cinco. En una prueba aparte del 27 de diciembre, mostrar 16 pistas de audio importadas llevó a Live cerca de una quinta de segundo y a openDAW unos cinco segundos y medio. No cuenta para estas notas. No se cronometraron la grabación ni la mezcla."
     },
     "orig:ableton-live:perf.evidence": {
       "h": "807d499e54d6",
@@ -585,20 +585,12 @@
       "t": "GitHub, 2025"
     },
     "cmp:ableton-live:trial.summary": {
-      "h": "32e27f9556ec",
-      "t": "**Helio sigue siendo rápido incluso con una canción muy densa.** Abrir las notas, moverlas todas a otra tonalidad y guardar el audio final llevó menos de un segundo cada cosa.\n\nopenDAW nos hizo esperar con la misma canción. Mover todas las notas llevó varios segundos y guardar el audio unos 16, así que cuenta con pausas en arreglos grandes. Las canciones más pequeñas pueden parecer más rápidas, pero no medimos ninguna.\n\nEstos resultados corresponden a la web de openDAW. Get instala otra edición. Los resultados de Ableton Live cubren 16 pistas de audio, así que no muestran cómo maneja esta canción MIDI."
+      "h": "58834fe0eea1",
+      "t": "**Helio y Ableton Live se mantuvieron rápidos con una canción muy densa.** openDAW nos hizo esperar: mover todas las notas llevó unos siete segundos y guardar el audio, unos dieciséis. Las canciones más pequeñas pueden sentirse más rápidas, pero no cronometramos ninguna.\n\nEstos resultados corresponden a la web de openDAW. Get instala una edición distinta."
     },
     "cmp:ableton-live:trial.method": {
-      "h": "40bf4a8d9fc0",
-      "t": "El 27 de diciembre de 2026 cronometramos Helio 3.18 y la web de openDAW Studio (versión fd15acfc, en Chrome 159.0.8154.113) en un mismo Mac con chip M4, 16 GB de memoria y macOS 26.6.2. Compilamos Helio para este Mac con el código fuente 3.18 de su creador. Ambas aplicaciones usaron el mismo archivo MIDI de 24.000 notas y 125 segundos. Cada aplicación hizo cada tarea tres veces, alternamos cuál empezaba y cuenta el tiempo intermedio. Cada aplicación dispone de una décima de segundo por tarea sin penalización, y una tarea solo cuenta si al menos una necesitó un segundo o más. La importación duró hasta que las notas se veían en el editor de notas. Para mover, se seleccionaron todas las notas y se subieron un semitono. La exportación duró hasta escribir el WAV estéreo. Las ventanas de archivos no se cronometraron. Fue una prueba aparte de la de Ableton Live. Un cronómetro de pantalla esperaba dos segundos sin cambios tras cada paso y no contó la pequeña animación de openDAW después de mover las notas. Ambas aplicaciones movieron las 24.000 notas al tono y momento correctos. Las duraciones no fueron exactas: Helio acortó todas las notas y openDAW cambió 528. Repetimos una ronda de openDAW porque nuestro cronómetro paró antes de tiempo. La prueba cubre tres tareas MIDI con una canción inventada; no medimos la grabación ni la mezcla."
-    },
-    "cmp:ableton-live:trial.gn[Ableton Live]": {
-      "h": "229c11559d98",
-      "t": "Esta nota compara Ableton Live con openDAW en un Mac con 16 pistas de audio. La nota de Helio lo compara con openDAW en tareas MIDI en un Mac."
-    },
-    "cmp:ableton-live:trial.gn[openDAW]": {
-      "h": "d2e332b477d8",
-      "t": "Abrir el editor de notas cuenta en la primera tarea de openDAW."
+      "h": "86a37b726cdb",
+      "t": "El 28 de diciembre de 2026 cronometramos Ableton Live 12.4.17 Suite (versión de prueba), Helio 3.18 y la web de openDAW Studio (versión fd15acfc, en Chrome 159.0.8154.113) en un Mac con chip M4, 16 GB de memoria y macOS 26.6.2. Compilamos Helio para este Mac a partir del código 3.18 de su creador. Las tres usaron el mismo archivo MIDI de 24.000 notas y 125 segundos. Cada aplicación hizo cada tarea cinco veces, el orden cambió entre rondas y cuenta el tiempo central. Cada aplicación tiene una décima de segundo por tarea sin penalización, y una tarea solo cuenta si al menos una aplicación necesitó un segundo o más. Importar es abrir el archivo y después el editor de notas, sumados. Live además necesitó un clic para aceptar el tempo del archivo. Mover es seleccionar todas las notas y subirlas un semitono, sumados. Exportar duraba hasta que se escribía el archivo WAV estéreo. La elección de archivos no se cronometró. Live tocó las notas con su instrumento predeterminado, y openDAW y Helio con un tono sencillo. Cada paso termina en el último cambio en pantalla antes de dos segundos sin cambios; una exportación termina cuando se escribe el archivo. Live movió las 24.000 notas con exactitud. openDAW cambió la duración de 528, y en Helio comprobamos el inicio y la altura de las notas. Una exportación de Live tardó unos 2,2 segundos frente a unos 1,5 en las demás; conservamos las cinco. En una prueba aparte del 27 de diciembre, mostrar 16 pistas de audio importadas llevó a Live cerca de una quinta de segundo y a openDAW unos cinco segundos y medio. No cuenta para estas notas. No se cronometraron la grabación ni la mezcla."
     },
     "cmp:ableton-live:trial.dn[Helio]": {
       "h": "7cd5fdbbffda",
@@ -671,22 +663,6 @@
     "cmp:ableton-live:gridIntro": {
       "h": "8618928886f2",
       "t": "**Ableton Live es el único de estos programas que combina grabación de audio, composición de tomas y complementos VST en un solo estudio.** Los tres permiten editar notas, dibujar automatizaciones y exportar una mezcla final.\n\nopenDAW incorpora la activación de loops y la deformación de audio en el navegador, aunque la grabación solo funciona en su sitio web y no carga VST. Helio funciona en un teléfono y admite VST en un ordenador, pero trabaja con notas MIDI en lugar de grabaciones de audio."
-    },
-    "cmp:ableton-live:add[0].scope": {
-      "h": "1ff7ae4e5b1c",
-      "t": "Tres importaciones, tres exportaciones y cinco reaperturas · Mac · 27 de diciembre de 2026"
-    },
-    "cmp:ableton-live:add[0].metric": {
-      "h": "ebe41be132cf",
-      "t": "Mezclar 16 pistas de audio en un Mac"
-    },
-    "cmp:ableton-live:add[0].summary": {
-      "h": "ef1f0898ccad",
-      "t": "Las 16 pistas aparecieron en aproximadamente una quinta parte de un segundo en Ableton Live y en cinco segundos y medio en openDAW. Live puede reproducir las pistas mientras dibuja sus formas de onda. Live también terminó la exportación en WAV y volvió a abrir la sesión guardada antes."
-    },
-    "cmp:ableton-live:add[0].method": {
-      "h": "087903c98230",
-      "t": "En un Mac M4 con 16 GB de memoria y macOS 26.6.2, importamos 16 archivos WAV estéreo sintéticos de 90 segundos cada uno en la prueba de escritorio de Ableton Live 12 Suite y en openDAW en Chrome 159. openDAW aceptó los mismos archivos en un ZIP sin comprimir. Repetimos las importaciones usando grabaciones de pantalla porque las comprobaciones de software anteriores podían ir por detrás de la pantalla. Nos detuvimos en el primer fotograma que mostraba las 16 pistas en su sitio y el diálogo de importación cerrado. La mediana fue de 192.8 ms en Live y de 5594.9 ms en openDAW. En una comprobación separada, ambas aplicaciones iniciaron la reproducción al pulsar la barra espaciadora por primera vez. Live seguía dibujando sus formas de onda. Cronometramos cada mezcla estéreo desde el último cambio hasta el WAV completo en disco, excluyendo el tiempo empleado en introducir la ruta. Comprobamos los archivos de 44.1 kHz y 16 bits después de cronometrarlos. Repetimos las exportaciones porque los cronómetros originales se detenían en puntos diferentes. Conservamos las cinco rondas para volver a abrir la sesión guardada de cada aplicación. Los tiempos de reapertura de Live oscilaron entre 0.82 y 1.01 segundos. Alternamos qué aplicación iba primero."
     }
   }
 }

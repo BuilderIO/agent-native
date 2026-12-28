@@ -1999,8 +1999,7 @@ it("pins every generated separate-tests note across comparisons and reviews and 
   const expectedBySlug: Record<string, string> = {
     // oracle-change: All four editors now share one trial.
     // oracle-change: Helio and openDAW were retimed on a Mac on December 27.
-    "ableton-live":
-      "Ableton Live’s and openDAW’s speed grades compare them on a Mac with 16 audio tracks. Helio’s grade compares it with openDAW on MIDI jobs on a Mac.",
+    // oracle-change: Ableton Live’s page now grades all three apps from one session.
     // oracle-change: Conductor and T3 Code have their own test, and Emdash keeps the one with T3 Code.
     conductor:
       "Speed grades here come from two tests. T3 Code ran in both, and we used it to put Emdash on the same scale as the Conductor test. This assumes Emdash and T3 Code would differ by as much on those jobs.",

@@ -43,7 +43,7 @@ export const opendaw: AppGuide = {
   tradeoff:
     "**Vocal comping is a clear gap.** Ableton Live lets you build one vocal from the best parts of multiple takes, while openDAW puts each take on its own track and leaves the piecing together to you.",
   performance:
-    "**Expect pauses once a song gets big.** In a very dense song on openDAW’s website, moving every note to a new key took several seconds and saving the audio took about 16.\n\nThe chart shows it beside Helio, a free note editor that did each of those jobs in under a second. Smaller songs may feel quicker, but we didn’t time one.\n\nWe timed the website against Ableton Live separately on a Mac with 16 audio tracks.",
+    "**Expect pauses once a song gets big.** In a very dense song on openDAW’s website, moving every note to a new key took several seconds and saving the audio took about 16.\n\nThe chart shows it beside Ableton Live and Helio, a free note editor. Both did each of those jobs much sooner. Smaller songs may feel quicker, but we didn’t time one.",
   compatibility: {
     heading: "Can I open my Ableton Live songs in openDAW?",
     table: {

@@ -661,26 +661,19 @@ it("grades Univer Sheets through GridCraft on a Mac and keeps GridCraft's Excel 
   ).toBeCloseTo(19.73833113299, 8);
 });
 
-// oracle-change: The December 27 Mac audio test grades Live separately from the December 26 Linux MIDI test.
-it("keeps Helio and openDAW MIDI grades separate from Live audio grades", () => {
+// oracle-change: One Mac session on Dec 28 timed all three apps on the same MIDI song, so it replaces the separate audio and MIDI tests.
+it("grades Ableton Live, openDAW and Helio from one session", () => {
   const guide = alternatives.find((page) => page.slug === "ableton-live");
   assert(guide);
   const { originalScores, rows, fieldwork } = guideScores(guide);
-  expect(originalScores.performance).toBe(100);
-  const audio = fieldwork?.additionalTrials?.[0];
-  assert(audio?.apart);
-  expect(speedScores(["Ableton Live", "openDAW"], audio)[1]?.score).toBeCloseTo(
-    // oracle-change: T1–T3 imports end on the first frame with all 16 tracks in place.
-    19.4161,
-    4,
-  );
+  expect(originalScores.performance).toBeCloseTo(71.02, 1);
   const speed = (app: string) =>
     rows.find((row) => row.app === app)?.performance;
-  expect(speed("Helio")).toBeCloseTo(100, 2);
-  // oracle-change: openDAW takes its grade from the test with Ableton Live, the page’s own product.
-  expect(speed("openDAW")).toBeCloseTo(19.42, 2);
+  expect(speed("Helio")).toBeCloseTo(91.8, 1);
+  expect(speed("openDAW")).toBeCloseTo(8.3, 1);
+  expect(fieldwork?.additionalTrials ?? []).toEqual([]);
   expect(fieldwork?.trial?.runs.map(({ tasks }) => tasks.length)).toEqual([
-    3, 3,
+    3, 3, 3,
   ]);
 });
 
@@ -2029,7 +2022,7 @@ it("keeps unlinked speed tests out of a speed column", () => {
     // oracle-change: AutoCAD’s page now grades all four apps from one session.
     // oracle-change: Both editor pages now use the four-app test.
     manus: ["Hermes Agent"],
-    "ableton-live": ["Helio"],
+    // oracle-change: Ableton Live’s page now grades all three apps from one session.
     // oracle-change: One Mac test now grades all three Sibelius page apps, so none is unlinked.
     "after-effects": ["HyperFrames"],
     // oracle-change: Painter was timed on a Mac, so the earlier Linux test of these two is the unlinked one.

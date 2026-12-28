@@ -100,11 +100,12 @@ it("keeps grade caveats visible while moving version numbers inside Show all tim
     </MemoryRouter>,
   );
   const [visible = "", details = ""] = html.split("Show all timings");
-  expect(visible).toContain("Opening the note editor counts");
+  // oracle-change: One three-app session needs no grade note; what counts is in the method.
+  expect(visible).toContain("Get installs a different edition");
   expect(visible).not.toContain("on Linux without a graphics card");
   expect(visible).not.toContain("3.18");
   expect(visible).not.toContain("159.0.8154.113");
-  // oracle-change: Helio and openDAW were retimed on a Mac on December 27.
+  // oracle-change: Ableton Live, Helio and openDAW were timed together on December 28.
   expect(details).toContain("on a Mac, on the same MIDI file");
   expect(details).toContain("3.18");
   expect(details).toContain("159.0.8154.113");
