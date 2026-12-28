@@ -129,8 +129,8 @@
       "t": "Déplacer tous les éléments"
     },
     "rev:librecad:method[0][0]": {
-      "h": "2fc3d0cc1432",
-      "t": "Une section mesurait 111 à l'œil et 110 avec l'accrochage aux extrémités. Dans le test d'étirement, la cote est passée de 37 à 47."
+      "h": "c0df9bff1966",
+      "t": "Une section mesurait 111 à l’œil et 110 avec l’accrochage aux extrémités. Sur la pièce à épaulement, la cote est passée de 37 à 47. Dans une vérification séparée sur LibreCAD 2.2.1.6 sous Ubuntu 24.04.5, nous avons placé les points de référence de la cote à 5 mm au-dessus des coins supérieurs du rectangle. Nous avons sélectionné les deux coins droits à chaque fois et les avons déplacés de 20 mm vers la droite. La hauteur est restée à 50 mm. Cette vérification n’a pas modifié les notes."
     },
     "rev:librecad:method[1][0]": {
       "h": "6d68b98e6ea1",
@@ -265,8 +265,8 @@
       "t": "Une pièce conserve-t-elle sa forme si je l’étire ?"
     },
     "rev:librecad:story:stretch-dimensions.body": {
-      "h": "0678d51837ea",
-      "t": "**L'étirement a déformé notre pièce même si la cote s'est mise à jour.** Avec les points de cote inclus, la mesure est passée de 37 à 47, mais des épaulements droits sont devenus des pentes.\n\nNous n'avons pas pu confirmer si les cotes suivent les modifications automatiquement."
+      "h": "4aee7aba5d13",
+      "t": "**L'étirement a déformé notre pièce même si la cote s'est mise à jour.** Avec les points de cote inclus, la mesure est passée de 37 à 47, mais des épaulements droits sont devenus des pentes.\n\nIncluez le point de référence de la cote lorsque vous étirez un dessin. Nous avons étiré deux rectangles identiques de 100 mm à 120 mm. L’étiquette est restée à 100 mm sur la copie où nous avons laissé le point de référence droit hors de la sélection. Sur l’autre copie, nous l’avons inclus et l’étiquette est passée à 120 mm. Les deux étiquettes sont restées telles quelles après réouverture des fichiers."
     },
     "rev:librecad:story:stretch-dimensions.img[0].alt": {
       "h": "ff59c1498ae5",
