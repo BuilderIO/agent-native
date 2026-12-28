@@ -150,6 +150,8 @@ const koKR = {
     comfyResizeAlt: "ComfyUI의 크기 조절 단계 옆에 표시된 나비 사진의 축소본",
     comfyResizeCaption:
       "ComfyUI가 나비 사진의 크기를 조절하고 결과를 보여 줍니다. 모델은 사용하지 않습니다.",
+    codeServerPromoAlt:
+      "VS Code (OSS)에서 pricing.ts에 export const dayPassFee = 15; 입력하기.",
     t3PromoAlt:
       "T3 Code가 trail-log 프로젝트에 테스트를 추가하고 테스트를 실행한 뒤 네 개 모두 통과한 결과를 보여 줍니다.",
     photocraftPromoAlt:
@@ -3999,6 +4001,11 @@ const koKR = {
     customizeApp:
       "원하는 내용을 설명해 {{app}}를 맞춤 설정하고 **기능을 추가**하세요.",
     appOnly: "앱만 사용",
+    standardWeb: "{{app}} 표준 버전 열기",
+    standardWebNote: "Agent-Native 맞춤 설정 도구 없이 브라우저에서 {{app}} 앱을 사용하세요.",
+    visitApp: "{{app}} 사이트 방문",
+    visitAppNote: "프로젝트 웹사이트에서 {{app}} 앱에 대해 알아보세요.",
+    sourceNote: "GitHub에서 {{app}} 소스 코드를 살펴보세요.",
     appOnlyNote: "Agent-Native 맞춤 설정 도구 없이 {{app}}를 다운로드하세요.",
     viaTitle: "Agent-Native로 {{app}} 받기",
     viaSetup:

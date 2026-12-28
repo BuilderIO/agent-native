@@ -122,6 +122,8 @@ const zhCN = {
     comfyResizeAlt: "ComfyUI 中的尺寸调整步骤和旁边缩小后的蝴蝶照片",
     comfyResizeCaption:
       "ComfyUI 调整一张蝴蝶照片的尺寸并显示结果。这个过程没有使用模型。",
+    codeServerPromoAlt:
+      "在 VS Code (OSS) 的 pricing.ts 中输入 export const dayPassFee = 15;。",
     t3PromoAlt:
       "T3 Code 为 trail-log 项目添加一项测试，运行测试后显示四项全部通过。",
     photocraftPromoAlt:
@@ -3811,6 +3813,11 @@ const zhCN = {
     getVia: "通过 Agent-Native 获取",
     customizeApp: "通过描述你的需求，自定义 {{app}} 并**添加功能**。",
     appOnly: "仅应用",
+    standardWeb: "打开标准版 {{app}}",
+    standardWebNote: "在浏览器中使用 {{app}}，不含 Agent-Native 的自定义工具。",
+    visitApp: "访问 {{app}}",
+    visitAppNote: "在项目网站上了解 {{app}}。",
+    sourceNote: "在 GitHub 上查看 {{app}} 的源代码。",
     appOnlyNote: "不使用 Agent-Native 的自定义工具，直接下载 {{app}}。",
     viaTitle: "通过 Agent-Native 获取 {{app}}",
     viaSetup:

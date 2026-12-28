@@ -10,6 +10,8 @@ export type App = {
   source: string;
   url: string;
   publisherDownload?: string;
+  /** The URL opens the usable browser app, not an information page. */
+  browserApp?: true;
   version?: string;
   icon: string;
 };
@@ -186,7 +188,7 @@ export const apps: App[] = [
     name: "Lapce",
     category: "Developer tools",
     source: "https://github.com/lapce/lapce",
-    url: "https://lap.dev/",
+    url: "https://lap.dev/lapce/",
     version: "0.4.6",
     icon: "lapce.svg",
   },
@@ -352,6 +354,7 @@ export const apps: App[] = [
   },
   {
     id: "readest",
+    browserApp: true,
     name: "Readest",
     category: "Reading",
     source: "https://github.com/readest/readest",
@@ -360,6 +363,7 @@ export const apps: App[] = [
   },
   {
     id: "marimo",
+    browserApp: true,
     name: "marimo",
     category: "Data",
     source: "https://github.com/marimo-team/marimo",
@@ -368,6 +372,7 @@ export const apps: App[] = [
   },
   {
     id: "drawdb",
+    browserApp: true,
     name: "drawDB",
     category: "Development",
     source: "https://github.com/drawdb-io/drawdb",
@@ -534,6 +539,7 @@ export const apps: App[] = [
   },
   {
     id: "solidcraft",
+    browserApp: true,
     name: "SolidCraft",
     category: "3D",
     source: "https://github.com/tangency-labs/solidcraft",
@@ -596,6 +602,7 @@ export const apps: App[] = [
   },
   {
     id: "excalidraw",
+    browserApp: true,
     name: "Excalidraw",
     category: "Drawing",
     source: "https://github.com/excalidraw/excalidraw",
@@ -604,6 +611,7 @@ export const apps: App[] = [
   },
   {
     id: "mermaid",
+    browserApp: true,
     name: "Mermaid Live Editor", // i18n-ignore: upstream product name
     category: "Diagrams",
     source: "https://github.com/mermaid-js/mermaid-live-editor",
@@ -612,6 +620,7 @@ export const apps: App[] = [
   },
   {
     id: "squoosh",
+    browserApp: true,
     name: "Squoosh",
     category: "Photography",
     source: "https://github.com/GoogleChromeLabs/squoosh",
@@ -620,6 +629,7 @@ export const apps: App[] = [
   },
   {
     id: "jsoncrack",
+    browserApp: true,
     name: "JSON Crack", // i18n-ignore: upstream product name
     category: "Data",
     source: "https://github.com/AykutSarac/jsoncrack.com",
@@ -628,6 +638,7 @@ export const apps: App[] = [
   },
   {
     id: "stackedit",
+    browserApp: true,
     name: "StackEdit",
     category: "Writing",
     source: "https://github.com/benweet/stackedit",
@@ -636,6 +647,7 @@ export const apps: App[] = [
   },
   {
     id: "svgedit",
+    browserApp: true,
     name: "SVG-Edit", // i18n-ignore: upstream product name
     category: "Drawing",
     source: "https://github.com/SVG-Edit/svgedit",
@@ -644,6 +656,7 @@ export const apps: App[] = [
   },
   {
     id: "jspaint",
+    browserApp: true,
     name: "JS Paint", // i18n-ignore: upstream product name
     category: "Drawing",
     source: "https://github.com/1j01/jspaint",
@@ -652,6 +665,7 @@ export const apps: App[] = [
   },
   {
     id: "graphviz",
+    browserApp: true,
     name: "Graphviz Online", // i18n-ignore: upstream product name
     category: "Diagrams",
     source: "https://github.com/dreampuf/GraphvizOnline",
@@ -762,6 +776,7 @@ export const apps: App[] = [
   },
   {
     id: "markmap",
+    browserApp: true,
     name: "Markmap",
     category: "Diagrams",
     source: "https://github.com/markmap/markmap",
@@ -770,6 +785,7 @@ export const apps: App[] = [
   },
   {
     id: "worldmonitor",
+    browserApp: true,
     name: "World Monitor", // i18n-ignore: upstream product name
     category: "Data",
     source: "https://github.com/koala73/worldmonitor",
@@ -788,6 +804,7 @@ export const apps: App[] = [
   },
   {
     id: "sculta",
+    browserApp: true,
     name: "Sculta",
     category: "3D",
     source: "https://github.com/wrong-nebula/sculta",
@@ -805,6 +822,7 @@ export const apps: App[] = [
   },
   {
     id: "pixelorama",
+    browserApp: true,
     name: "Pixelorama",
     category: "Drawing",
     source: "https://github.com/Orama-Interactive/Pixelorama",
@@ -813,6 +831,7 @@ export const apps: App[] = [
   },
   {
     id: "opencut",
+    browserApp: true,
     name: "OpenCut Classic", // i18n-ignore: upstream product name
     category: "Video",
     source: "https://github.com/OpenCut-app/OpenCut",

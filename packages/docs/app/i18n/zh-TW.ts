@@ -120,6 +120,8 @@ const messages = {
     comfyResizeAlt: "ComfyUI 的尺寸調整步驟和旁邊縮小後的蝴蝶照片",
     comfyResizeCaption:
       "ComfyUI 調整一張蝴蝶照片的大小並顯示結果。這個過程沒有使用模型。",
+    codeServerPromoAlt:
+      "在 VS Code (OSS) 的 pricing.ts 中輸入 export const dayPassFee = 15;。",
     t3PromoAlt:
       "T3 Code 為 trail-log 專案新增一項測試，執行測試後顯示四項全部通過。",
     photocraftPromoAlt:
@@ -3826,6 +3828,11 @@ const messages = {
     getVia: "透過 Agent-Native 取得",
     customizeApp: "透過描述你的需求，自訂 {{app}} 並**新增功能**。",
     appOnly: "僅應用程式",
+    standardWeb: "開啟標準版 {{app}}",
+    standardWebNote: "在瀏覽器中使用 {{app}}，不含 Agent-Native 的自訂工具。",
+    visitApp: "造訪 {{app}}",
+    visitAppNote: "在專案網站上深入瞭解 {{app}}。",
+    sourceNote: "在 GitHub 上查看 {{app}} 的原始碼。",
     appOnlyNote: "不使用 Agent-Native 的自訂工具，直接下載 {{app}}。",
     viaTitle: "透過 Agent-Native 取得 {{app}}",
     viaSetup:

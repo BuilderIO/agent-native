@@ -142,6 +142,7 @@ const arSA = {
     comfyResizeAlt: "خطوة تغيير الحجم في ComfyUI بجوار صورة الفراشة المصغّرة",
     comfyResizeCaption:
       "يغيّر ComfyUI حجم صورة فراشة ويعرض النتيجة دون استخدام أي نموذج.",
+    codeServerPromoAlt: "كتابة ‎export const dayPassFee = 15;‎ في ملف pricing.ts في VS Code (OSS).",
     t3PromoAlt:
       "يضيف T3 Code اختبارًا إلى مشروع trail-log، ثم يشغّل الاختبارات ويعرض نجاح الاختبارات الأربعة.",
     photocraftPromoAlt:
@@ -3987,6 +3988,11 @@ const arSA = {
     getVia: "الحصول عبر Agent-Native",
     customizeApp: "خصّص {{app}} و**أضف ميزات** بوصف ما تريده.",
     appOnly: "التطبيق فقط",
+    standardWeb: "فتح الإصدار القياسي من {{app}}",
+    standardWebNote: "استخدم {{app}} في متصفحك بدون أدوات التخصيص من Agent-Native.",
+    visitApp: "زيارة موقع {{app}}",
+    visitAppNote: "تعرّف على {{app}} في موقع المشروع.",
+    sourceNote: "تصفّح الشفرة المصدرية لتطبيق {{app}} على GitHub.",
     appOnlyNote: "نزّل {{app}} دون أدوات التخصيص من Agent-Native.",
     viaTitle: "احصل على {{app}} عبر Agent-Native",
     viaSetup:

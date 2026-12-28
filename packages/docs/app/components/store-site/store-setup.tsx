@@ -115,6 +115,15 @@ export function publisherUrl(app: App) {
   return app.publisherDownload || website || app.source;
 }
 
+function publisherCopy(app: App, t: ReturnType<typeof useT>) {
+  const name = { app: app.name };
+  if (app.publisherDownload) return { title: t("downloadPage.appOnly"), note: t("downloadPage.appOnlyNote", name) };
+  if (!app.url.startsWith("https://") || app.url === app.source)
+    return { title: t("store.source"), note: t("downloadPage.sourceNote", name) };
+  if (app.browserApp) return { title: t("downloadPage.standardWeb", name), note: t("downloadPage.standardWebNote", name) };
+  return { title: t("downloadPage.visitApp", name), note: t("downloadPage.visitAppNote", name) };
+}
+
 function PublisherLink({ app }: { app: App }) {
   const t = useT();
   const href = publisherUrl(app);
@@ -127,9 +136,7 @@ function PublisherLink({ app }: { app: App }) {
           ? t("downloadPage.downloadFrom", {
               host: new URL(href).hostname.replace(/^www\./, ""),
             })
-          : href === app.url
-            ? t("store.open", { app: app.name })
-            : t("store.source")}
+          : publisherCopy(app, t).title}
       </a>
     </div>
   );
@@ -506,6 +513,7 @@ export function StoreSetup(props: SetupProps) {
   const release = useDesktopRelease(!props.mobileForm && (warm || open));
   const trigger = useRef<HTMLAnchorElement>(null);
   const choiceApp = props.publisher ? props.app : undefined;
+  const choice = choiceApp && publisherCopy(choiceApp, t);
   const action = (
     <a
       ref={trigger}
@@ -552,7 +560,7 @@ export function StoreSetup(props: SetupProps) {
   );
   return (
     <Dialog open={open} onOpenChange={setOpen}>
-      {choiceApp && props.publisher ? (
+      {choiceApp && choice && props.publisher ? (
         <Popover open={picking} onOpenChange={setPicking}>
           <PopoverTrigger asChild>{action}</PopoverTrigger>
           <PopoverContent
@@ -608,16 +616,10 @@ export function StoreSetup(props: SetupProps) {
               </span>
               <span className="flex-1">
                 <strong className="text-lg font-semibold">
-                  {choiceApp.publisherDownload
-                    ? t("downloadPage.appOnly")
-                    : props.publisher === choiceApp.url
-                      ? t("store.open", { app: choiceApp.name })
-                      : t("store.source")}
+                  {choice.title}
                 </strong>
                 <span className={choiceNote}>
-                  {choiceApp.publisherDownload
-                    ? t("downloadPage.appOnlyNote", { app: choiceApp.name })
-                    : new URL(props.publisher).hostname}
+                  {choice.note}
                 </span>
               </span>
             </a>
