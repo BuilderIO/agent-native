@@ -483,6 +483,10 @@
     "rev:stackedit:story:math-in-stackedit.clip.alt": {
       "h": "bd0e52efa895",
       "t": "L’éditeur partagé StackEdit où taper un bloc mathématique en affichage avec v = lambda f dans le volet Markdown rend l’équation KaTeX dans l’aperçu en direct, puis supprimer le bloc restaure la note d’origine"
+    },
+    "rev:stackedit:story:preview-in-stackedit.clip.alt": {
+      "h": "77e3134a00a4",
+      "t": "La vue partagée StackEdit avec une note Markdown fictive Seedling care à gauche et son aperçu à droite où taper un bloc d’organigramme Mermaid rend un diagramme Seed, Sprout, Repot en direct dans l’aperçu, puis supprimer le bloc restaure la note d’origine"
     }
   }
 }

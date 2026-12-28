@@ -233,6 +233,15 @@ export const stackeditMath: StudyClip = {
   alt: "StackEdit split editor where typing a display-math block with v = lambda f in the Markdown pane renders the KaTeX equation in the live preview, then deleting the block restores the seed note",
 };
 
+export const stackeditMermaidPreview: StudyClip = {
+  src: "/store-preview/guides/stackedit/stackedit-mermaid-preview.mp4?v=405079bcec",
+  poster:
+    "/store-preview/guides/stackedit/stackedit-mermaid-preview.webp?v=6841a378f1",
+  width: 1280,
+  height: 800,
+  alt: "StackEdit split view with a fictional Seedling care Markdown note on the left and its preview on the right where typing a Mermaid flowchart block renders a Seed, Sprout, Repot diagram live in the preview, then removing the block restores the original note",
+};
+
 export const readestReader: StudyClip = {
   src: "/store-preview/apps/readest-clip.mp4?v=7e7fcf9dc9",
   poster: "/store-preview/apps/readest-clip.webp?v=bec602d617",
