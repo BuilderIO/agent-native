@@ -447,6 +447,10 @@
     "rev:musescore:story:notation-and-parts.img[1].alt": {
       "h": "0368166f672c",
       "t": "El diálogo Export de MuseScore Studio para String Quartet in G, con casillas de verificación para la partitura principal y la parte de cada intérprete junto a un menú Format que enumera PDF, PNG, SVG, audio, MIDI y MusicXML"
+    },
+    "rev:musescore:story:notation-and-parts.clip.alt": {
+      "h": "068622363608",
+      "t": "MuseScore Studio muestra una partitura de cuerda ficticia de cuatro partes donde abrir File y Export muestra el diálogo de exportación con casillas para Main score y las partes, y luego Cancel vuelve a la partitura en reposo"
     }
   }
 }

@@ -447,6 +447,10 @@
     "rev:musescore:story:notation-and-parts.img[1].alt": {
       "h": "0368166f672c",
       "t": "String Quartet in G를 위한 MuseScore Studio의 Export 대화 상자로, 메인 악보와 각 연주자의 파트에 대한 확인란이 옆에 있고 PDF, PNG, SVG, 오디오, MIDI, MusicXML을 나열한 Format 메뉴가 있는 모습"
+    },
+    "rev:musescore:story:notation-and-parts.clip.alt": {
+      "h": "068622363608",
+      "t": "가상의 현악 4성 악보를 표시하는 MuseScore Studio에서 File과 Export를 열면 Main score와 파트 체크박스가 있는 Export 대화상자가 표시되고, Cancel을 누르면 정지 상태의 악보로 돌아갑니다"
     }
   }
 }

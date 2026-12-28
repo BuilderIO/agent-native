@@ -447,6 +447,10 @@
     "rev:musescore:story:notation-and-parts.img[1].alt": {
       "h": "0368166f672c",
       "t": "MuseScore Studio中《String Quartet in G》的匯出對話框，主樂譜和每位演奏者分譜的核取方塊旁邊是一個列出PDF、PNG、SVG、音訊、MIDI和MusicXML的Format選單"
+    },
+    "rev:musescore:story:notation-and-parts.clip.alt": {
+      "h": "068622363608",
+      "t": "MuseScore Studio 顯示一份虛構的四聲部弦樂樂譜，開啟 File 和 Export 會顯示帶有 Main score 和各聲部核取方塊的匯出對話框，然後 Cancel 回到靜止的樂譜"
     }
   }
 }

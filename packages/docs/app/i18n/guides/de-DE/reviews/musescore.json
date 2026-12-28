@@ -447,6 +447,10 @@
     "rev:musescore:story:notation-and-parts.img[1].alt": {
       "h": "0368166f672c",
       "t": "Der Exportdialog in MuseScore Studio für String Quartet in G mit Kontrollkästchen für die Hauptpartitur und die Stimme jedes Spielers neben einem Formatmenü mit PDF, PNG, SVG, Audio, MIDI und MusicXML"
+    },
+    "rev:musescore:story:notation-and-parts.clip.alt": {
+      "h": "068622363608",
+      "t": "MuseScore Studio zeigt eine fiktive vierstimmige Streichpartitur, bei der das Öffnen von File und Export den Exportdialog mit Kontrollkästchen für Main score und die Stimmen öffnet und Cancel dann zur ruhenden Partitur zurückkehrt"
     }
   }
 }
