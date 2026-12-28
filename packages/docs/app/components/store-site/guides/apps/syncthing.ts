@@ -359,7 +359,7 @@ export const syncthing: AppGuide = {
   ],
   verdict: {
     intro:
-      "Shut your laptop too soon and your desktop may keep yesterday’s draft. **Syncthing** needs both computers online together.",
+      "**Syncthing** keeps folders in sync directly between your own devices. They need to be online at the same time for changes to come through.",
     good: [
       "**Your files stay local.** Each device keeps its own copy. You can edit files offline and sync later.",
       "**You supply the storage.** Syncthing is free and needs no account. Your drives set the limit, and Syncthing says the files are encrypted in transit.",

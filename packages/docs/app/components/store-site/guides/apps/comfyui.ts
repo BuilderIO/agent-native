@@ -350,7 +350,7 @@ export const comfyui: AppGuide = {
   ],
   verdict: {
     intro:
-      "Need another shot in the same style? **ComfyUI** can save the workflow inside the original PNG.",
+      "**ComfyUI** lets you save a sequence of image edits and reuse it with new pictures. Midjourney takes less setup if you just want to try an idea.",
     good: [
       "**You can bring your own style.** One user made a comic with a model trained on their own drawings.",
       "**Use one workflow for a whole catalog.** Set the framing or resize once, export the workflow as JSON and automate the rest through ComfyUI’s API.",

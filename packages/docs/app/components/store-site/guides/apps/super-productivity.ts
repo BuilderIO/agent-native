@@ -24,7 +24,7 @@ export const superProductivity: AppGuide = {
   slides: [clipSlide(superProductivityPriority)],
   verdict: {
     intro:
-      "An afternoon’s work can disappear from your daily total in **Super Productivity** if you leave the time estimate blank.",
+      "**Super Productivity** helps you plan your day and track how long each task takes. Todoist is better for planning work with teammates.",
     good: [
       "**You can compare your estimate with the time you spent.** A timer on each task shows where the hours went, which helps if you bill by the hour.",
       "**You can see if the work will fit.** The planner adds up your estimates for each day, and a task without an estimate adds nothing to the total, so allow for those yourself.",
