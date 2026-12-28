@@ -433,8 +433,7 @@ const deDE = {
         task: "Einen vorgeschlagenen Befehl ändern",
         workflow:
           "Gib an der leeren Eingabeaufforderung @claude oder @codex ein und frag nach dem Fehler. Der Agent erklärt ihn und trägt einen Befehl ein. Mit Command-R bittest du um eine Änderung. Nichts wird ausgeführt, bis du die Eingabetaste drückst.",
-        alt:
-          "Das Terminal meldet, dass Port 3000 reserviert ist. Claude hat PORT=3001 npm run dev eingetragen, darunter steht eine kurze Erklärung.",
+        alt: "Das Terminal meldet, dass Port 3000 reserviert ist. Claude hat PORT=3001 npm run dev eingetragen, darunter steht eine kurze Erklärung.",
       },
       "ghostty-toggle-tabs": {
         task: "Zurück zum zuletzt aktiven Terminal-Tab springen",

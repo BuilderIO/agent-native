@@ -387,8 +387,7 @@ const messages = {
         task: "修改建議的指令",
         workflow:
           "在空白命令列輸入 @claude 或 @codex，詢問錯誤原因。代理程式會解釋錯誤，並在提示字元後填入一個指令。按下 Command-R 即可要求修改。在你按下 Return 鍵之前，不會執行任何指令。",
-        alt:
-          "終端機顯示連接埠 3000 已被保留。Claude 在提示字元後填入 PORT=3001 npm run dev，下方有簡短說明。",
+        alt: "終端機顯示連接埠 3000 已被保留。Claude 在提示字元後填入 PORT=3001 npm run dev，下方有簡短說明。",
       },
       "ghostty-toggle-tabs": {
         task: "跳回上一個活動終端分頁",

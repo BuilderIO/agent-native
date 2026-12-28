@@ -74,6 +74,7 @@ import {
   DesignSamples,
 } from "./store-editor-timing";
 import { EditorWindows, heroGrid, heroText } from "./store-editor-windows";
+import { EditorialColumn } from "./store-editorial-column";
 import { appIcon, brandIcon, EvenIcon } from "./store-even-icon";
 import { EvidenceLabels } from "./store-evidence-labels";
 import { ExtensionCatalog } from "./store-extension-catalog";
@@ -108,7 +109,6 @@ import {
   SectionNav,
 } from "./store-guide-parts";
 import { Highlights, Recommendation } from "./store-highlights";
-import { EditorialColumn } from "./store-editorial-column";
 import { InterfaceGallery } from "./store-interface-gallery";
 import {
   publisherScreens,

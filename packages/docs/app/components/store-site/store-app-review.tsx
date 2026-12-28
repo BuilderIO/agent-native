@@ -5,8 +5,8 @@ import { Fragment, useState, type ReactNode } from "react";
 import { localizeStoreHref } from "../docs-locale";
 import { clipSlide } from "./guides/clips";
 import type { AppReviewText, ReviewQuote, Verdict } from "./guides/types";
-import { Highlights } from "./store-highlights";
 import { EditorialColumn } from "./store-editorial-column";
+import { Highlights } from "./store-highlights";
 import { InterfaceGallery } from "./store-interface-gallery";
 import { GuideQuestion } from "./store-question-columns";
 

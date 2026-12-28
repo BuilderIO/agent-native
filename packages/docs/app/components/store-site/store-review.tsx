@@ -25,6 +25,7 @@ import { Development } from "./store-development-chart";
 import { EditorLabel } from "./store-editor-label";
 import { EditorPerformance } from "./store-editor-performance";
 import { EditorWindows, heroGrid, heroText } from "./store-editor-windows";
+import { EditorialColumn } from "./store-editorial-column";
 import { appIcon, EvenIcon } from "./store-even-icon";
 import { EvidenceLabels } from "./store-evidence-labels";
 import { PsdFidelity } from "./store-file-fidelity";
@@ -41,7 +42,6 @@ import {
   SectionNav,
 } from "./store-guide-parts";
 import { Highlights, Recommendation } from "./store-highlights";
-import { EditorialColumn } from "./store-editorial-column";
 import { InterfaceGallery } from "./store-interface-gallery";
 import { ReviewMods } from "./store-mods";
 import { isReleasedMod, modsForApp } from "./store-mods-data";

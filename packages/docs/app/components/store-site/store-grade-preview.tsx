@@ -1135,16 +1135,7 @@ export function PreviewGrades(
         }
       >
         {graded.map(
-          ({
-            label,
-            value,
-            native,
-            reason,
-            fileResult,
-            href,
-            go,
-            panel,
-          }) => {
+          ({ label, value, native, reason, fileResult, href, go, panel }) => {
             const linked =
               href !== "#file-compatibility" || props.filesLive !== false;
             const sampleLabel = gradeSampleLabel(
@@ -1178,9 +1169,7 @@ export function PreviewGrades(
                     <Grade value={value} field={label} />
                   )}
                 </span>
-                {sampleLabel && (
-                  <span className="sr-only"> {sampleLabel}</span>
-                )}
+                {sampleLabel && <span className="sr-only"> {sampleLabel}</span>}
               </>
             );
             const className = "block w-fit rounded";

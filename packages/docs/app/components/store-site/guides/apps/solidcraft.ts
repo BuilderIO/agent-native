@@ -272,7 +272,8 @@ export const solidcraft: AppGuide = {
       "SolidCraft says it can read and write STEP files. You can add features to an imported shape, but it lacks the original sketches and mates.",
     configurations: "One part can hold several sets of dimensions.",
     thickening: "Give a surface thickness so it can be made.",
-    threads: "In SolidCraft we placed an M5 tapped hole. We didn’t check the spiral geometry.",
+    threads:
+      "In SolidCraft we placed an M5 tapped hole. We didn’t check the spiral geometry.",
     "exploded-views": "Pull an assembly apart to show how it fits together.",
     "iges-files": "SolidCraft reopened the IGES file it exported.",
     "mesh-import": "Both bring in mesh models as a starting point.",

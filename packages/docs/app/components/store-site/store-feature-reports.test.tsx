@@ -585,7 +585,10 @@ it("lists the apps in the section menu and marks the one being read", async () =
   const button = view.getByRole("button", { name: /^Apps/ });
   // The native popover can paint before the later toggle event.
   button.getBoundingClientRect = () => new DOMRect(120, 68, 90, 32);
-  fireEvent(menu, Object.assign(new Event("beforetoggle"), { newState: "open" }));
+  fireEvent(
+    menu,
+    Object.assign(new Event("beforetoggle"), { newState: "open" }),
+  );
   expect(menu.style.top).toBe("113px");
   expect(menu.style.left).toBe("100px");
   const icons = () =>
