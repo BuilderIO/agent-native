@@ -69,8 +69,8 @@
       "t": "**Organize uma tese por capítulo.** O WordCraft cria um sumário a partir dos títulos e informa que aceita citações do Zotero."
     },
     "rev:wordcraft:v.bad[0]": {
-      "h": "4cd5409c6f55",
-      "t": "**Salve uma cópia com a data antes de fazer uma edição grande.** O WordCraft ainda está em alfa, usuários relataram falhas e não há histórico de versões para recuperar alterações."
+      "h": "de736bcb675c",
+      "t": "**Salve uma cópia antes de recarregar.** No WordCraft 0.21.0 na web, o AutoSave estava desligado. Aceitamos o aviso do navegador e perdemos nossa edição não salva. Não há histórico de versões para recorrer."
     },
     "rev:wordcraft:v.bad[1]": {
       "h": "1f840cd584dc",
@@ -337,8 +337,8 @@
       "t": "O WordCraft é seguro para documentos importantes?"
     },
     "rev:wordcraft:qa[1][1]": {
-      "h": "0293de1fdbf7",
-      "t": "**Salve antes de recarregar o WordCraft no navegador.** Na edição web, o AutoSave parecia estar desativado. Confirmamos o aviso de recarregamento do navegador e perdemos a edição não salva.\n\nO WordCraft diz que seu aplicativo para desktop salva cópias de recuperação, exceto em arquivos protegidos por senha. Não testamos recuperação após travamento nem recarregar com o AutoSave ativado."
+      "h": "b209b556622e",
+      "t": "O WordCraft afirma que seu app de desktop **salva cópias de recuperação, exceto para arquivos protegidos por senha**. Nossa verificação cobriu um recarregamento comum no app web. Não testamos a recuperação de falhas nem ativamos o AutoSave."
     },
     "rev:wordcraft:qa[1][2]": {
       "h": "c4666edef3b8",

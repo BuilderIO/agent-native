@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:claude-code:lead": {
-      "h": "aa2d8d427eca",
-      "t": "Claude Code 将您绑定在 Anthropic 的模型和订阅上。**免费替代品能否让您自行选择模型，并完成同样的编程任务？**"
+      "h": "ce9f98a22bee",
+      "t": "Claude Code 使用 Anthropic 的模型。你可以通过 Claude 订阅或按 API 用量付费。**免费替代品能否让你自行选择模型，并完成同样的编程任务？**"
     },
     "alt:claude-code:overview": {
       "h": "ab5eac512747",

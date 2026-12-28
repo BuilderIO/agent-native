@@ -109,70 +109,66 @@
       "t": "Syncthing 400 छोटी फ़ाइलों के साथ सबसे तेज़ था। Dropbox एक बड़ी फ़ाइल के साथ और उस फ़ाइल में किए गए बदलाव के साथ सबसे तेज़ था। Google Drive तीनों कामों में सबसे धीमा था। Syncthing A (100) से B (76.6) पर गया क्योंकि पहले परीक्षण में इसकी तुलना केवल Nextcloud से की गई थी, जबकि इस परीक्षण में इसकी तुलना Dropbox और Google Drive से की जाती है।"
     },
     "rev:syncthing:method[0][0]": {
-      "h": "c5e06adece35",
-      "t": "हमने Dropbox का Development ग्रेड हटा दिया, क्योंकि हम यह पुष्टि नहीं कर पाए कि उसका फ़ाइल सिंक ऐप जुलाई, अगस्त या सितंबर में बदला था या नहीं।"
-    },
-    "rev:syncthing:method[1][0]": {
       "h": "9f750f89f4b3",
       "t": "हमने एक Mac पर Syncthing 2.2.0 की दो स्थानीय कॉपी सेट करने के लिए स्क्रिप्ट का इस्तेमाल किया। हमने शेयर किए गए तीन फ़ोल्डरों में से एक के इग्नोर नियम जाँचे।\n\nSyncthing ने कैप्शन और हटाई गई JPEG, दोनों के लिए एक-एक वर्शन दिखाया। हमने इनमें से किसी फ़ाइल को वापस नहीं लाया।\n\nसुविधाओं की तालिका Syncthing के दस्तावेज़ों और Dropbox के सहायता व मूल्य पेजों पर आधारित है।"
     },
-    "rev:syncthing:method[2][0]": {
+    "rev:syncthing:method[1][0]": {
       "h": "6dc611a2e4d9",
       "t": "Syncthing में जानें कि डिवाइसों को कैसे "
     },
-    "rev:syncthing:method[2][1]": {
+    "rev:syncthing:method[1][1]": {
       "h": "01b481217c63",
       "t": "जोड़ा जाए और फ़ोल्डर साझा किए जाएँ"
     },
-    "rev:syncthing:method[2][2]": {
+    "rev:syncthing:method[1][2]": {
       "h": "2bac7607784b",
       "t": " और बदलाव भेज सकने वाले डिवाइसों को कैसे "
     },
-    "rev:syncthing:method[2][3]": {
+    "rev:syncthing:method[1][3]": {
       "h": "8037dcf9117f",
       "t": "सीमित किया जाए"
     },
-    "rev:syncthing:method[2][4]": {
+    "rev:syncthing:method[1][4]": {
       "h": "cdb4ee2aea69",
       "t": "."
     },
-    "rev:syncthing:method[3][0]": {
+    "rev:syncthing:method[2][0]": {
       "h": "0f1f9452b2aa",
       "t": "जानें कि Syncthing में "
     },
-    "rev:syncthing:method[3][1]": {
+    "rev:syncthing:method[2][1]": {
       "h": "44313c5a973b",
       "t": "टकराव वाले बदलावों"
     },
-    "rev:syncthing:method[3][2]": {
+    "rev:syncthing:method[2][2]": {
       "h": "6201111b83a0",
       "t": " और "
     },
-    "rev:syncthing:method[3][3]": {
+    "rev:syncthing:method[2][3]": {
       "h": "eab85c969601",
       "t": "पुराने वर्शन"
     },
-    "rev:syncthing:method[3][4]": {
+    "rev:syncthing:method[2][4]": {
       "h": "b02d69de2314",
       "t": " को कैसे सँभाला जाता है, और Dropbox में "
     },
-    "rev:syncthing:method[3][5]": {
+    "rev:syncthing:method[2][5]": {
       "h": "3784a10c4006",
       "t": "टकराव वाली कॉपियों"
     },
-    "rev:syncthing:method[3][6]": {
+    "rev:syncthing:method[2][6]": {
       "h": "6201111b83a0",
       "t": " और "
     },
-    "rev:syncthing:method[3][7]": {
+    "rev:syncthing:method[2][7]": {
       "h": "6ac2bb81735c",
       "t": "मिटाई गई फ़ाइलों"
     },
-    "rev:syncthing:method[3][8]": {
+    "rev:syncthing:method[2][8]": {
       "h": "cdb4ee2aea69",
       "t": " को कैसे सँभाला जाता है।"
     },
-    "rev:syncthing:method[4][0]": {
+    "rev:syncthing:method[3][0]": {
       "h": "1a163a33a171",
       "t": "तस्वीरें: इनमें एक Mac पर Syncthing की दो कॉपी दिखाई गई हैं, जिनके नाम Studio (Studio Mac के रूप में सूचीबद्ध) और Laptop हैं। हमने Studio Mac पर एक फ़ोल्डर के लिए इग्नोर नियम लगाए; Archive सबफ़ोल्डर और एक .tmp फ़ाइल उसी कॉपी में बने रहे।\n\nCaptions.txt की तीन एंट्री पहली सिंक और बाद के दो बदलाव दिखाती हैं। हमने इनमें से किसी फ़ाइल को वापस नहीं लाया।\n\nहमने Laptop के receive-only फ़ोल्डर में एक ड्राफ़्ट जोड़ा; ड्राफ़्ट जोड़ने के ग्यारह सेकंड बाद वह Studio से गायब था।"
     },

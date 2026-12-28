@@ -117,8 +117,8 @@
       "t": "Im Fotoraster von LightCraft sind Löwenmäulchen, das Matterhorn und ein Leuchtturm an der Küste zu sehen. Das Matterhorn wird über einer Leiste mit kleinen Bildern groß angezeigt, dann kehrt die Ansicht zum Raster zurück."
     },
     "rev:lightcraft:perf": {
-      "h": "31f6622c87a1",
-      "t": "**Lightroom Classic ist am schnellsten beim Exportieren eines fertigen Shootings, mit darktable dicht dahinter.** RawTherapee dauert spürbar länger, und LightCraft kann selbst mit einer Fehlerbehebung, die die eigene Version der Anbieter nicht hat, mehrere Minuten brauchen.\n\nZum Öffnen eines neuen Ordners wirken darktable und RawTherapee fast augenblicklich, und darktable hellt eine Stapelverarbeitung am schnellsten auf."
+      "h": "702d4b968317",
+      "t": "**Lightroom Classic exportierte 20 Raw-Fotos in etwa der halben Zeit, die darktable brauchte.** RawTherapee braucht spürbar länger, und LightCraft kann selbst mit einem Absturzfix, den die eigene Veröffentlichung der Hersteller nicht enthält, mehrere Minuten brauchen.\n\nEinen neuen Ordner zu öffnen fühlt sich in darktable und RawTherapee fast augenblicklich an, und darktable hellt einen Stapel am schnellsten auf."
     },
     "rev:lightcraft:method[0][0]": {
       "h": "9993270f0adf",

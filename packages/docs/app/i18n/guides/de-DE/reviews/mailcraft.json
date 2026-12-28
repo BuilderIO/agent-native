@@ -41,8 +41,8 @@
       "t": "**Die Desktop-App von MailCraft wirkt am stärksten, wenn es darum geht, mehrere Posteingänge mit klassischen Outlook-Ordnern und Regeln zu verwalten.** Die Entwickler beschreiben eine Ansicht namens All Inboxes und serverseitige Regeln für Microsoft-Konten.\n\nFür ein Arbeitskonto zählen zwei Grenzen: MailCraft kann Anhänge aus verschlüsselten Nachrichten nicht öffnen oder speichern, und die App kann keinen Besprechungsraum buchen."
     },
     "rev:mailcraft:takeaway": {
-      "h": "c439731aa260",
-      "t": "**Probiere MailCraft aus, wenn du das Layout des klassischen Outlook vermisst oder eine schnelle Desktop-Mail-App unter Linux willst.**\n\n**Bleibe bei Outlook, wenn du dich auf Quick Steps, Raumbuchungen, Outlook-Add-Ins oder eine iPhone-App verlässt**, oder wenn dein Arbeitgeber keine weitere Mail-App genehmigen will."
+      "h": "69982090e9ad",
+      "t": "**Probiere MailCraft aus, wenn du das Layout des klassischen Outlook vermisst.** Für einen Live-Posteingang unter Linux probiere die eigene Desktop-App von MailCraft aus. Die Browser-Version, die du hier erhältst, öffnet Beispielnachrichten und lokale Dateien. Ein Live-Konto haben wir nicht geprüft.\n\n**Bleibe bei Outlook, wenn du dich auf Quick Steps, Raumbuchungen, Outlook-Add-Ins oder eine iPhone-App verlässt**, oder wenn dein Arbeitgeber keine weitere Mail-App genehmigen will."
     },
     "rev:mailcraft:feedback": {
       "h": "21bdf11d7642",

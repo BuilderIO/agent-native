@@ -89,26 +89,22 @@
       "t": "Esta análise cobre a versão beta e se baseia na documentação pública e no código. Nós criamos o Agent-Native Clips."
     },
     "rev:clips:method[1][0]": {
-      "h": "d104d76a5777",
-      "t": "As informações sobre os recursos e planos do Loom vêm da análise do ScreenOtter publicada em 10 de dezembro de 2026. O ScreenOtter oferece um gravador concorrente, e seu autor testou o Loom durante um período de avaliação. Não usamos uma conta do Loom nem conferimos a lista de preços por conta própria."
+      "h": "53865e746e23",
+      "t": "As informações sobre os recursos e planos do Loom vêm da análise do ScreenOtter publicada em 10 de dezembro de 2026. O ScreenOtter oferece um gravador concorrente, e seu autor testou o Loom durante um período de avaliação. Cronometramos o Loom em uma conta de avaliação. Não conferimos a lista de preços por conta própria."
     },
     "rev:clips:method[2][0]": {
       "h": "940250443e04",
       "t": "As notas de versão do Clips descrevem a gravação de vídeo da câmera no app móvel Agent-Native, mas não encontramos um app do Clips para celular que grave a tela."
     },
     "rev:clips:method[3][0]": {
-      "h": "393e5634c60f",
-      "t": "Demos nota D ao Loom em Desenvolvimento. A lista de versões, que consultamos em 22 de dezembro de 2026, mostrava atualizações para web ou Mac em apenas três dos 12 meses entre dezembro de 2025 e novembro de 2026."
-    },
-    "rev:clips:method[4][0]": {
       "h": "371f8008b5c6",
       "t": "Não demos nota ao Loom em Personalização."
     },
-    "rev:clips:method[5][0]": {
+    "rev:clips:method[4][0]": {
       "h": "26e3fa5b97ac",
       "t": "Abrimos 10 arquivos MP4 publicados na documentação do VS Code da Microsoft no leitor de arquivos da versão beta do Clips, no Chrome 159 em Ubuntu 24.04. A largura e a altura da imagem, a duração e três quadros de prévia corresponderam em todos os arquivos."
     },
-    "rev:clips:method[6][0]": {
+    "rev:clips:method[5][0]": {
       "h": "be94bf11e28a",
       "t": "Não testamos áudio, uploads nem links do Loom."
     },

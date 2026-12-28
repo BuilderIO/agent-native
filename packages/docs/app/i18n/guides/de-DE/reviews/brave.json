@@ -45,8 +45,8 @@
       "t": "**Der größte Unterschied zeigt sich, bevor Sie einen Werbeblocker installieren.** Chrome filtert nur die aufdringlichste Werbung heraus, während Brave angibt, dass Shields standardmäßig Werbung und Tracker von Drittanbietern blockiert."
     },
     "rev:brave:takeaway": {
-      "h": "b0eff4959ca5",
-      "t": "**Probiere Brave, wenn dir Chromes Layout gefällt und du weniger Werbung willst.** Passwörter werden nicht von Chrome nach Brave übertragen, also behalte Chrome anfangs für Anmeldungen.\n\nBleibe bei Chrome, wenn dein Arbeitgeber es verwaltet oder wenn du willst, dass dein Telefon und dein Computer weiterhin über Google Tabs teilen.\n\nProbiere Zen, wenn du einen separaten Bereich für jedes Projekt willst und Firefox-Add-ons verwenden kannst."
+      "h": "88605428cf0b",
+      "t": "**Probiere Brave, wenn dir Chromes Layout gefällt und du weniger Werbung willst.** Der Chrome-Importer von Brave bot in unserem Test keine Passwörter an. Behalte Chrome für Anmeldungen griffbereit oder übertrage Passwörter separat per CSV. Lösche die lesbare Datei direkt nach dem Importieren.\n\nBleibe bei Chrome, wenn dein Arbeitgeber es verwaltet oder wenn du willst, dass dein Telefon und dein Computer weiterhin über Google Tabs teilen.\n\nProbiere Zen, wenn du einen separaten Bereich für jedes Projekt willst und Firefox-Add-ons verwenden kannst."
     },
     "rev:brave:feedback": {
       "h": "2f465d2421f3",

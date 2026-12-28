@@ -73,8 +73,8 @@
       "t": "**Il est gratuit et reçoit de nouveau des mises à jour.** Après plus de quatre ans sans nouvelle version, les mises à jour ont repris en mai 2026. Typora coûte $14.99 en paiement unique, hors taxes."
     },
     "rev:marktext:v.bad[0]": {
-      "h": "a7aef433d5f4",
-      "t": "**Les lignes de tableaux larges peuvent perdre du texte à l’enregistrement.** Enregistrer après un changement de titre tronquait le texte dans les lignes plus larges que leurs titres, tandis qu’une modification préalable dans la vue source (Ctrl+E) conservait le texte."
+      "h": "2e366df19122",
+      "t": "**Faites une copie avant de modifier un tableau contenant un | dans une cellule.** L’enregistrement d’un fichier a fait perdre environ 8 000 mots sur 212 lignes. Le passage en vue source (Ctrl+E) avant la modification a permis de conserver le texte."
     },
     "rev:marktext:v.bad[1]": {
       "h": "01e297bcdee4",

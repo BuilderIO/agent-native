@@ -61,8 +61,8 @@
       "t": "**Repérez une page grâce à sa miniature.** Dans un long document, vous pouvez repérer une page numérisée à l’envers ou un doublon sans ouvrir chaque page."
     },
     "rev:pdfcraft:v.good[1]": {
-      "h": "3fc36f8da025",
-      "t": "**Remplissez des formulaires ordinaires.** Trois formulaires ont conservé leurs réponses dans un autre lecteur après un enregistrement en ligne de commande, même si nous ne les avons pas vérifiés dans Acrobat."
+      "h": "307d9e4eb56d",
+      "t": "**Remplissez des formulaires ordinaires.** Dans l’application web, vous pouvez saisir votre nom et votre adresse, puis taper une signature et une date."
     },
     "rev:pdfcraft:v.good[2]": {
       "h": "6bdfd55e31c7",
@@ -153,8 +153,8 @@
       "t": "Get installe la version web. Nous avons vérifié Save avec PdfCraft 0.23.2 dans Agent-Native Desktop 0.2.2099 et comparé l’interface dans les applications Mac."
     },
     "rev:pdfcraft:method[1][0]": {
-      "h": "13ca2f14b8f1",
-      "t": "Nos 23 PDF comprenaient trois originaux et 20 fichiers créés à partir de présentations publiées. À part, nous avons divisé un livre en dix fichiers et rempli trois formulaires en ligne de commande sur Mac. Nous avons vérifié les réponses dans MuPDF, et non dans Acrobat."
+      "h": "2d9713e6b4a0",
+      "t": "Nos 23 PDF comprenaient trois originaux et 20 fichiers créés à partir de présentations publiées. À part, nous avons divisé un livre en dix fichiers et rempli trois formulaires en ligne de commande sur Mac. Nous avons lu six champs par formulaire dans MuPDF. Notre vérification acceptait une correspondance sur le premier caractère seul, si bien qu’elle n’a pas pu confirmer chaque réponse dans son intégralité. Nous n’avons pas vérifié les réponses dans Acrobat."
     },
     "rev:pdfcraft:method[2][0]": {
       "h": "0ac8a82ba2cc",
@@ -261,8 +261,12 @@
       "t": "PdfCraft peut-il remplir et signer un formulaire ?"
     },
     "rev:pdfcraft:story:forms.body": {
-      "h": "f85ea609ad0e",
-      "t": "**Les réponses aux formulaires ordinaires sont restées visibles dans un autre lecteur, même si nous ne les avons pas vérifiées dans Acrobat.** PdfCraft avertit que certains anciens formulaires gouvernementaux bénéficient d’une prise en charge limitée.\n\nVous pouvez taper une signature et une date, comme montré ici. Vous ne pouvez pas ajouter un horodatage de confiance pour prouver quand vous avez signé."
+      "h": "74fb291c69fc",
+      "t": "**Rouvrez la copie enregistrée et vérifiez chaque réponse avant de l’envoyer.** Nous avons vérifié trois formulaires dans un autre lecteur, mais nous n’avons pas vérifié chaque caractère. PdfCraft avertit que certains anciens formulaires gouvernementaux bénéficient d’une prise en charge limitée.\n\nVous pouvez taper une signature et une date, comme montré ici. Vous ne pouvez pas ajouter un horodatage de confiance pour prouver quand vous avez signé."
+    },
+    "rev:pdfcraft:story:forms.clip.alt": {
+      "h": "baf2be633c1c",
+      "t": "PdfCraft web 0.23.2 Fill and Sign sur un formulaire de permis fictif WorkshopPermit.pdf où la saisie d’un nom, d’une adresse, d’une date et d’une signature fictifs dans les quatre champs remplit le formulaire vierge, puis où l’annulation efface chaque champ pour revenir au document vierge"
     },
     "rev:pdfcraft:story:forms.img[0].alt": {
       "h": "5724f9b03b61",
@@ -541,8 +545,8 @@
       "t": "Le ticket ouvert de PdfCraft au sujet des images"
     },
     "rev:pdfcraft:note:fill-forms": {
-      "h": "5d397a759ec2",
-      "t": "Les réponses sont restées dans les copies enregistrées par PdfCraft de trois formulaires ordinaires. Il ne prend en charge que partiellement un ancien type de formulaire utilisé par certains gouvernements. Dans Acrobat Pro, le texte, la case à cocher et la sélection dans une liste d'un formulaire sont restés modifiables après enregistrement et réouverture."
+      "h": "2ea6f6acc52f",
+      "t": "Nous avons trouvé du texte dans les champs que nous avons vérifiés sur trois formulaires enregistrés. Nous n’avons pas vérifié chaque caractère. Il ne prend en charge que partiellement un ancien type de formulaire utilisé par certains gouvernements. Dans Acrobat Pro, le texte, la case à cocher et la sélection dans une liste d'un formulaire sont restés modifiables après enregistrement et réouverture."
     },
     "rev:pdfcraft:note:edit-text": {
       "h": "0cd757ca5e24",

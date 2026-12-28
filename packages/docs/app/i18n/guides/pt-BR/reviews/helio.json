@@ -93,14 +93,10 @@
       "t": "O Ableton Live é a referência para o próprio formato, por isso a compatibilidade aparece como “Formato nativo”. A nota geral não a considera."
     },
     "rev:helio:method[1][0]": {
-      "h": "0b23ec5b15ad",
-      "t": "Helio não tem nota de Desenvolvimento, pois não conseguimos verificar as datas de lançamento das versões na lista de alterações."
-    },
-    "rev:helio:method[2][0]": {
       "h": "5b7b32d43030",
       "t": "Em uma melodia de 16 notas que exportamos do Helio em um Mac, cada altura, instante inicial e duração de nota correspondeu ao que escrevemos. A velocidade MIDI de cada nota caiu de 96 para 95. No Helio 3.18 para Mac, exportamos quatro notas de piano em WAV e FLAC. Os dois arquivos estéreo duraram 16 segundos e foram decodificados em amostras de áudio idênticas a 48 kHz. Em um teste separado, recriamos o projeto e clicamos uma vez em Render to OGG. Nenhum arquivo apareceu, portanto não conseguimos verificar essa exportação. Não avaliamos a qualidade do som."
     },
-    "rev:helio:method[3][0]": {
+    "rev:helio:method[2][0]": {
       "h": "53704dfd55fb",
       "t": "No Helio 3.18 em um Mac, escolhemos um Set vazio do Ableton Live 9.1.5 em Open a project. O Helio voltou ao Studio sem adicionar o projeto. O mesmo comando abriu nosso arquivo MIDI de duas notas. Não encontramos um leitor de Live Set no código do Helio."
     },

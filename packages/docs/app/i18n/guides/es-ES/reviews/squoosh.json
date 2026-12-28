@@ -61,8 +61,8 @@
       "t": "**¿Cuánto puede reducir una foto** antes de que se pierdan los detalles, sin subirla al servidor de otra persona? ¿Y merece la pena ajustar cada imagen a mano si eso implica renunciar a la cola por lotes de TinyPNG?"
     },
     "rev:squoosh:v.good[0]": {
-      "h": "dbc449ba50f8",
-      "t": "**Comprueba qué se pierde antes de guardar.** Ajusta la calidad, el formato o las dimensiones y fíjate si aparecen bordes pixelados en la vista previa."
+      "h": "46df0738eaa8",
+      "t": "**Comprueba qué se pierde antes de guardar.** Ajusta la calidad y fíjate si aparecen bordes pixelados. Con los ajustes que elegimos, TinyPNG generó los JPEG más pequeños. MAZANOKE fue la más rápida, pero generó los más grandes."
     },
     "rev:squoosh:v.good[1]": {
       "h": "d5fb294957f7",
@@ -93,8 +93,8 @@
       "t": "Una imagen ficticia llamada harbor-photo.png abierta en Squoosh. Al activar Resize y cambiar Width de 640 a 320, Height pasa a 240 y el archivo resultante baja de 3.83 kB a 1.91 kB. Al desactivar Resize, se restaura el tamaño inicial."
     },
     "rev:squoosh:perf": {
-      "h": "d0bfb86c0695",
-      "t": "MAZANOKE terminó los tres trabajos más rápido que las demás. Comprimió el JPEG en 1.1 segundos, frente a los 3.2 segundos de Squoosh y los 25.1 segundos de TinyPNG. TinyPNG superó a Squoosh con el PNG, 5.3 segundos frente a 6.8. La prueba anterior cubría solo la conversión, dejaba fuera a TinyPNG y dio a MAZANOKE una nota más baja por lo lenta que era su exportación a PNG."
+      "h": "3310bc431133",
+      "t": "MAZANOKE terminó los tres trabajos más rápido pero generó los JPEG más grandes. TinyPNG generó los más pequeños. Los ajustes de calidad fueron distintos. Comprimió el JPEG en 1.1 segundos, frente a los 3.2 segundos de Squoosh y los 25.1 segundos de TinyPNG. TinyPNG superó a Squoosh con el PNG, 5.3 segundos frente a 6.8. La prueba anterior cubría solo la conversión, dejaba fuera a TinyPNG y dio a MAZANOKE una nota más baja por lo lenta que era su exportación a PNG."
     },
     "rev:squoosh:method[0][0]": {
       "h": "40542c7c911c",

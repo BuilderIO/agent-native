@@ -5,8 +5,8 @@
       "t": "TinyPNGに代わるツールで、**商品写真をまとめて縮小できますか**？それとも、画質を1枚ずつ調整する必要がありますか？"
     },
     "alt:tinypng:overview": {
-      "h": "a9387df443bc",
-      "t": "WordPress の画像を自動でアップロードする場合は TinyPNG を使い続けましょう。形式を自分で選ぶなら、保存前に AVIF と JPEG XL をプレビューできる Squoosh が便利です。"
+      "h": "f4d9d73aebb3",
+      "t": "WordPress の画像を自動でアップロードする場合は TinyPNG を使い続けましょう。当社のテストで最も小さい JPEG を作成しました。MAZANOKE は最速でしたが、使用した設定では最も大きくなりました。形式を自分で選ぶなら、保存前に AVIF と JPEG XL をプレビューできる Squoosh が便利です。"
     },
     "alt:tinypng:orig.intro": {
       "h": "634477222eb9",
@@ -385,8 +385,8 @@
       "t": "無料のTinyPNG代替サービスを比較"
     },
     "orig:tinypng:perf.summary": {
-      "h": "d0bfb86c0695",
-      "t": "MAZANOKEが3つの処理をすべて最速で完了しました。JPEGの圧縮は1.1秒で、Squooshの3.2秒、TinyPNGの25.1秒と比べてはるかに速いものでした。PNGではTinyPNGがSquooshを上回り、5.3秒対6.8秒でした。以前のテストでは変換のみを対象とし、TinyPNGは除外されていたため、PNGの書き出しが遅かったMAZANOKEの評価は低くなっていました。"
+      "h": "3310bc431133",
+      "t": "MAZANOKEが3つの処理をすべて最速で完了しましたが、最も大きいJPEGを作成しました。TinyPNGが最も小さくなりました。画質設定は異なっていました。JPEGの圧縮は1.1秒で、Squooshの3.2秒、TinyPNGの25.1秒と比べてはるかに速いものでした。PNGではTinyPNGがSquooshを上回り、5.3秒対6.8秒でした。以前のテストでは変換のみを対象とし、TinyPNGは除外されていたため、PNGの書き出しが遅かったMAZANOKEの評価は低くなっていました。"
     },
     "orig:tinypng:perf.scope": {
       "h": "d63962c323e7",
@@ -529,8 +529,8 @@
       "t": "Hacker News、2025年"
     },
     "cmp:tinypng:trial.summary": {
-      "h": "d0bfb86c0695",
-      "t": "MAZANOKEが3つの処理をすべて最速で完了しました。JPEGの圧縮は1.1秒で、Squooshの3.2秒、TinyPNGの25.1秒と比べてはるかに速いものでした。PNGではTinyPNGがSquooshを上回り、5.3秒対6.8秒でした。以前のテストでは変換のみを対象とし、TinyPNGは除外されていたため、PNGの書き出しが遅かったMAZANOKEの評価は低くなっていました。"
+      "h": "3310bc431133",
+      "t": "MAZANOKEが3つの処理をすべて最速で完了しましたが、最も大きいJPEGを作成しました。TinyPNGが最も小さくなりました。画質設定は異なっていました。JPEGの圧縮は1.1秒で、Squooshの3.2秒、TinyPNGの25.1秒と比べてはるかに速いものでした。PNGではTinyPNGがSquooshを上回り、5.3秒対6.8秒でした。以前のテストでは変換のみを対象とし、TinyPNGは除外されていたため、PNGの書き出しが遅かったMAZANOKEの評価は低くなっていました。"
     },
     "cmp:tinypng:trial.method": {
       "h": "39158c90db6a",

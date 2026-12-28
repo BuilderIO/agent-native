@@ -181,8 +181,8 @@
       "t": "**有些网站要求额外验证。** 有人说以前没麻烦访问的网站开始要求证明他们是人类。"
     },
     "alt:google-chrome:app:brave.rev.bad[2]": {
-      "h": "9cac81773b86",
-      "t": "**已保存的密码不会从 Chrome 迁移到 Brave。** 在你能在 Brave 中登录所需的网站之前，请保留 Chrome 可用。"
+      "h": "50d08fe17563",
+      "t": "**在我们的 Chrome 导入测试中，Brave 未提供密码导入选项。** 你可以通过 CSV 单独迁移密码。导入后请立即删除该文件，因为任何打开它的人都能读取其中的密码。"
     },
     "alt:google-chrome:app:brave.rev.q[0].text": {
       "h": "a3b2b252438c",

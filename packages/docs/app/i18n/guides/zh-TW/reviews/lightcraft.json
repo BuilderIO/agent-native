@@ -117,8 +117,8 @@
       "t": "LightCraft 的照片格狀檢視中有金魚草、馬特洪峰和海岸燈塔。馬特洪峰放大顯示在一排小圖上方，接著畫面回到格狀檢視。"
     },
     "rev:lightcraft:perf": {
-      "h": "31f6622c87a1",
-      "t": "**Lightroom Classic 匯出完成拍攝的速度最快，darktable 緊隨其後。** RawTherapee 明顯更慢，即使 LightCraft 有其製造商自身發行版缺少的當機修復，它仍可能需要數分鐘。\n\n開啟新資料夾時，darktable 和 RawTherapee 感覺幾乎立即完成，darktable 使一批照片變亮最快。"
+      "h": "702d4b968317",
+      "t": "**Lightroom Classic 匯出 20 張 RAW 相片的時間約為 darktable 的一半。** RawTherapee 明顯較慢，LightCraft 即使套用修復當機的修正，仍可能要花好幾分鐘，而製作團隊自己的版本並沒有這項修正。\n\n開啟新資料夾時，darktable 與 RawTherapee 幾乎瞬間完成，darktable 調亮整批照片最快。"
     },
     "rev:lightcraft:method[0][0]": {
       "h": "9993270f0adf",

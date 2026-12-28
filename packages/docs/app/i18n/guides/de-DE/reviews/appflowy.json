@@ -117,22 +117,18 @@
       "t": "AppFlowy ergänzte Formeln in Version 0.14.5 im September 2026. Die Markdown-Exporte hatten fast keine Leerzeilen, und keine unserer 12 Seiten sah in Notion wieder richtig aus."
     },
     "rev:appflowy:method[1][0]": {
-      "h": "efbea5169149",
-      "t": "Die Bewertung für Entwicklung von Notion sank von A auf B, nachdem wir die vollständige Liste der Releases geprüft und festgestellt hatten, dass für Juni und November keine Einträge vorhanden waren."
-    },
-    "rev:appflowy:method[2][0]": {
       "h": "b351fc394e08",
       "t": "Für die Funktionsprüfung nutzten wir im Dezember 2026 AppFlowy 0.15.3 auf einem Mac ohne Konto. Wir importierten zwei Markdown-Seiten und drei CSV-Dateien, die wir im Format von Notion erstellt hatten. Wir legten ein Board und einen Kalender an und exportierten Seiten und Tabellen. Für diese Prüfung meldeten wir uns weder bei Notion noch bei AppFlowys Cloud an. Für Notions Funktionen sowie AppFlowys Cloud-Importe und Freigaben nutzten wir die Handbücher, Preisseiten und Versionshinweise der Hersteller. Eine Formel testeten wir separat in einem lokalen Arbeitsbereich in AppFlowy 0.16.0 auf einem Mac. Die Summe aktualisierte sich beim Bearbeiten der Menge, aber die App blieb beim Neustart hängen. In einem anderen lokalen Arbeitsbereich in 0.16.0 fügten wir Orders eine Relation hinzu und aktivierten Two-way relation. AppFlowy fügte in Products eine Spalte hinzu, die zurück auf Orders verwies. Wir prüften beide Verknüpfungen nach dem Umbenennen des Produkts und einem Neustart der App. Am 25. Dezember 2026 lehnten sowohl AppFlowy 0.15.3 als auch 0.16.0 die 1,4-MB-Markdown-Datei auf einem abgemeldeten Mac ab. Beide Versionen akzeptierten die in drei Teile aufgeteilte Datei."
     },
-    "rev:appflowy:method[3][0]": {
+    "rev:appflowy:method[2][0]": {
       "h": "7df4036ac844",
       "t": "Für die Bewertung der Kompatibilität haben wir gemeinsam zehn Markdown-Seiten aus einem öffentlichen Notion-Export des Blendle-Mitarbeiterhandbuchs ausgewählt. Wir haben die Funktion Text & Markdown in AppFlowy 0.15.3 auf einem Mac ohne Internetverbindung verwendet. Wir haben jeden Titel geprüft und Anfang und Ende jeder Seite mit dem Originaltext verglichen. Wir haben weder eine ZIP-Datei noch einen ganzen Arbeitsbereich importiert. Die Titel enthielten Datei-IDs. Layout, Links, Bilder und Datenbanken haben wir nicht bewertet."
     },
-    "rev:appflowy:method[4][0]": {
+    "rev:appflowy:method[3][0]": {
       "h": "5319b0d46613",
       "t": "Für den separaten Rückumzugstest haben wir 12 Seiten verwendet, die wir in Notion erstellt und als Markdown exportiert hatten. Wir legten die 12 Seiten fest, bevor die beiden Bewertenden Seiten in AppFlowy sahen. Wir öffneten sie in AppFlowy 0.15.3. Elf liefen auf einem Mac ohne Konto und mit gesperrtem Internetzugriff für die App. Die erste lief auf einem anderen Mac mit Internetverbindung. Wir haben nicht erfasst, ob AppFlowy selbst online ging oder angemeldet war. Auf jeder Hauptseite änderten wir eine kurze Formulierung, exportierten die Seite als Markdown und importierten sie wieder in Notion. Notion erhielt die ZIP-Datei genau so, wie AppFlowy sie gespeichert hatte. Wir haben nicht versucht, sie zu entpacken und die Markdown-Datei einzeln zu importieren. Der Browser, den wir für Notion verwendeten, nutzte einen Ersatz-Schlüsselbund statt des eigenen Passwortspeichers des Macs. Eine Seite enthält eine Datenbank. Wir haben sie als CSV importiert und nur innerhalb von AppFlowy bewertet. Eine andere Seite hat zwei Unterseiten. Wir haben nur die Hauptseite bewertet. Diese Teile haben wir später als geplant importiert. Deshalb haben wir AppFlowy nicht dafür abgewertet, dass sie als separate Seiten erschienen. Keine der 12 Seiten enthielt Bilder. Eine Seite galt als bestanden, wenn sie in AppFlowy und anschließend wieder in Notion richtig aussah und unsere Änderung enthielt. Ein doppelt angezeigter Titel oder zusätzlicher Text aus dem Dateinamen allein führte nicht dazu, dass eine Seite durchfiel. Bewertet haben zwei verschiedene KI-Modelle. Sie sahen Bilder jeder Seite, die wir privat halten."
     },
-    "rev:appflowy:method[5][0]": {
+    "rev:appflowy:method[4][0]": {
       "h": "81c263c9cc3b",
       "t": "Bilder: Ohne Konto importiert AppFlowy Text-, Markdown- und CSV-Dateien."
     },

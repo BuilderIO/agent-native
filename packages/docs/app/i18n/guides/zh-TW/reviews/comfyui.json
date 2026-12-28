@@ -97,8 +97,8 @@
       "t": "ComfyUI 的調整尺寸步驟與縮小後的蝴蝶照片"
     },
     "rev:comfyui:perf": {
-      "h": "c8745d2b4c1c",
-      "t": "在 16 GB 的 Mac 上，Midjourney 完成三項圖片工作都比 ComfyUI 或 InvokeAI 快得多。"
+      "h": "854206201558",
+      "t": "在 16 GB 的 Mac 上，Midjourney V7 完成三項圖片工作都比 ComfyUI 或 InvokeAI 快得多。"
     },
     "rev:comfyui:method[0][0]": {
       "h": "d6e2ecdb1236",
@@ -313,8 +313,8 @@
       "t": "三項工作各進行三輪的中位時間 · December 27, 2026"
     },
     "orig:midjourney:perf.method": {
-      "h": "6d9cf454bac7",
-      "t": "2026 年 12 月 27 日，我們計時了使用每月 Basic 方案的 Midjourney 網站（V7、Fast 模式、正方形、Standard、關閉個人化），以及在一台 16 GB 記憶體的 M4 Mac 上搭配 SDXL Base 1.0 的 ComfyUI 0.50.0。ComfyUI 在這台 Mac 上運算，Midjourney 則透過我們的網路連線在自家伺服器上執行。每項工作是一次產生四張圖片的要求，各執行三次。從送出要求計時到四張完成的圖片全部顯示且進度標記消失，排隊等待也算在內。ComfyUI 的圖片為 1024 × 1024。撰寫提示、選擇 Remix、塗遮罩與載入步驟都在開始計時前完成。兩款應用程式修改圖片局部的方式不同。Midjourney 用 Remix Strong 依新提示重做圖片，ComfyUI 則重畫我們塗過的區域。Midjourney 從畫面上第一次顯示已收到要求時開始計時，ComfyUI 從按下 Run 時開始。在 Midjourney 的一次修改中，最後一張圖片先出現在側邊縮圖列，之後我們才能看到四張原尺寸圖片，我們採用較早的那個時間點。"
+      "h": "f67ffa3a5a0e",
+      "t": "Midjourney 於 2026 年 12 月 9 日將 V9 設為預設版本。我們沒有對 V9 進行計時。2026 年 12 月 27 日，我們計時了使用每月 Basic 方案的 Midjourney 網站（V7、Fast 模式、正方形、Standard、關閉個人化），以及在一台 16 GB 記憶體的 M4 Mac 上搭配 SDXL Base 1.0 的 ComfyUI 0.50.0。ComfyUI 在這台 Mac 上運算，Midjourney 則透過我們的網路連線在自家伺服器上執行。每項工作是一次產生四張圖片的要求，各執行三次。從送出要求計時到四張完成的圖片全部顯示且進度標記消失，排隊等待也算在內。ComfyUI 的圖片為 1024 × 1024。撰寫提示、選擇 Remix、塗遮罩與載入步驟都在開始計時前完成。兩款應用程式修改圖片局部的方式不同。Midjourney 用 Remix Strong 依新提示重做圖片，ComfyUI 則重畫我們塗過的區域。Midjourney 從畫面上第一次顯示已收到要求時開始計時，ComfyUI 從按下 Run 時開始。在 Midjourney 的一次修改中，最後一張圖片先出現在側邊縮圖列，之後我們才能看到四張原尺寸圖片，我們採用較早的那個時間點。"
     },
     "orig:midjourney:perf.limits": {
       "h": "084c74bdb636",

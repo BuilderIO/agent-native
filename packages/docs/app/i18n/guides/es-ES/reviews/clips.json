@@ -89,26 +89,22 @@
       "t": "Esta reseña abarca la versión beta y se basa en su documentación y código públicos. Creamos Agent-Native Clips."
     },
     "rev:clips:method[1][0]": {
-      "h": "d104d76a5777",
-      "t": "La información sobre las funciones y los planes de Loom procede de la reseña de ScreenOtter del 10 de diciembre de 2026. ScreenOtter desarrolla una herramienta de grabación rival y su autor probó Loom con una versión de prueba. No hemos usado una cuenta de Loom ni consultado sus precios."
+      "h": "53865e746e23",
+      "t": "La información sobre las funciones y los planes de Loom procede de la reseña de ScreenOtter del 10 de diciembre de 2026. ScreenOtter desarrolla una herramienta de grabación rival y su autor probó Loom con una versión de prueba. Cronometramos Loom en una cuenta de prueba. No consultamos su lista de precios nosotros mismos."
     },
     "rev:clips:method[2][0]": {
       "h": "940250443e04",
       "t": "Las notas de la versión de Clips describen cómo grabar vídeo de la cámara en la app móvil Agent-Native, pero no encontramos una app de Clips para grabar la pantalla del teléfono."
     },
     "rev:clips:method[3][0]": {
-      "h": "393e5634c60f",
-      "t": "Le dimos a Loom una D en Desarrollo. La lista de versiones que consultamos el 22 de diciembre de 2026 mostraba actualizaciones para la web o Mac en solo tres de los 12 meses, de diciembre de 2025 a noviembre de 2026."
-    },
-    "rev:clips:method[4][0]": {
       "h": "371f8008b5c6",
       "t": "No hemos puntuado a Loom en Personalización."
     },
-    "rev:clips:method[5][0]": {
+    "rev:clips:method[4][0]": {
       "h": "26e3fa5b97ac",
       "t": "Abrimos 10 archivos MP4 publicados en la documentación de VS Code de Microsoft con el lector de archivos de la versión beta de Clips, en Chrome 159 en Ubuntu 24.04. En todos los archivos coincidían el ancho y el alto de la imagen, la duración y tres fotogramas de vista previa."
     },
-    "rev:clips:method[6][0]": {
+    "rev:clips:method[5][0]": {
       "h": "be94bf11e28a",
       "t": "No probamos el audio, las subidas ni los enlaces de Loom."
     },

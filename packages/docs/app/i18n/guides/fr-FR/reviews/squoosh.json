@@ -61,8 +61,8 @@
       "t": "**Jusqu’à quel point peut-on réduire une photo** avant que les détails fins ne se dégradent, sans l’envoyer sur le serveur de quelqu’un d’autre ? Et régler chaque image à la main vaut-il la peine de renoncer à la file de traitement par lots de TinyPNG ?"
     },
     "rev:squoosh:v.good[0]": {
-      "h": "dbc449ba50f8",
-      "t": "**Voyez ce que vous perdez avant d’enregistrer.** Ajustez la qualité, le format ou les dimensions et repérez les contours pixélisés dans l’aperçu."
+      "h": "46df0738eaa8",
+      "t": "**Voyez ce que vous perdez avant d’enregistrer.** Ajustez la qualité et repérez les contours pixélisés. Avec les réglages que nous avons choisis, TinyPNG a produit les JPEG les plus petits. MAZANOKE a été le plus rapide, mais a produit les plus volumineux."
     },
     "rev:squoosh:v.good[1]": {
       "h": "d5fb294957f7",
@@ -93,8 +93,8 @@
       "t": "Une image fictive harbor-photo.png ouverte dans Squoosh. Activez Resize et changez Width de 640 à 320 : Height passe à 240 et la sortie diminue de 3.83 kB à 1.91 kB. Désactivez ensuite Resize pour retrouver les réglages de départ."
     },
     "rev:squoosh:perf": {
-      "h": "d0bfb86c0695",
-      "t": "MAZANOKE a terminé les trois tâches le plus vite. Il a compressé le JPEG en 1,1 seconde, contre 3,2 secondes pour Squoosh et 25,1 secondes pour TinyPNG. TinyPNG a battu Squoosh sur le PNG : 5,3 secondes contre 6,8. Le test précédent ne couvrait que la conversion, excluait TinyPNG et donnait à MAZANOKE une note plus basse en raison de la lenteur de son exportation PNG."
+      "h": "3310bc431133",
+      "t": "MAZANOKE a terminé les trois tâches le plus rapidement, mais a produit les JPEG les plus volumineux. TinyPNG a produit les plus petits. Les réglages de qualité étaient différents. Il a compressé le JPEG en 1,1 seconde, contre 3,2 secondes pour Squoosh et 25,1 secondes pour TinyPNG. TinyPNG a battu Squoosh sur le PNG : 5,3 secondes contre 6,8. Le test précédent ne couvrait que la conversion, excluait TinyPNG et donnait à MAZANOKE une note plus basse en raison de la lenteur de son exportation PNG."
     },
     "rev:squoosh:method[0][0]": {
       "h": "40542c7c911c",

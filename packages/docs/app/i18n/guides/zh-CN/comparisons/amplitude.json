@@ -645,8 +645,8 @@
       "t": "我们在两个服务中都加载了相同的 16,060 条虚拟事件，涉及 4,200 名用户。我们在已预热且已登录的 Chrome 159 浏览器中（运行于 M4 Mac 上）点击了已保存报告的链接，并计时预期结果和图表出现的耗时。这些时间包含网络和服务器处理的时间。我们的连接速度测得下行 763 Mbps、上行 810 Mbps。时间波动很大。其中一份 PostHog 留存报告耗时 15 秒。我们保留了该结果，并采用三次运行的中间值。我们替换了之前一组数据，因为测试期间另一个应用被打开了。两组数据给出的字母评分相同。第一轮测试期间可能同时进行了一次约 576 KB 的本地文件传输，但那份慢报告出现在第三轮。"
     },
     "orig:amplitude:perf.limits": {
-      "h": "82f76232fbee",
-      "t": "我们在 Linux 上对 PostHog 和 Umami 的自托管版本进行了计时。Store 连接到 PostHog Cloud。自托管的 PostHog 和 Umami 是在 Mac 上另行测试的。"
+      "h": "88adac347b3e",
+      "t": "我们对 Amplitude 与 PostHog Cloud（你在本处连接的服务）进行了计时对比。我们在 Linux 上单独测试了自托管的 PostHog 和 Umami。"
     },
     "orig:amplitude:perf.evidence": {
       "h": "807d499e54d6",

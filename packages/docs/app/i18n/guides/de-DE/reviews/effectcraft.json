@@ -509,8 +509,8 @@
       "t": "GitHub, 2026"
     },
     "rev:effectcraft:story:title-over-video.b[1].t[0]": {
-      "h": "b14f790e3c67",
-      "t": "**Um den Titel in einem anderen Videoschnittprogramm einzufügen, speichern Sie ihn als ProRes 4444.** Dabei bleibt der Hintergrund durchsichtig."
+      "h": "9513d66fb992",
+      "t": "**Verwenden Sie für einen transparenten Titel das Mac-Befehlszeilentool.** Sein ProRes 4444-Export behielt den Hintergrund in dem von uns geprüften Frame transparent. Die Transparenz im Web-Editor haben wir nicht überprüft."
     },
     "rev:effectcraft:story:title-over-video.b[2].t[0]": {
       "h": "ab5ba9efe2f5",

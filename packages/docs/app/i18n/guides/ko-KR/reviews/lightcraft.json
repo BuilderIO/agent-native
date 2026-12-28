@@ -117,8 +117,8 @@
       "t": "LightCraft 사진 격자에 금어초, 마터호른, 해안의 등대가 보임. 마터호른을 열면 작은 사진 띠 위에 크게 표시되고, 다시 격자로 돌아옴."
     },
     "rev:lightcraft:perf": {
-      "h": "31f6622c87a1",
-      "t": "**Lightroom Classic이 완성된 촬영분을 내보내는 데 가장 빠르고, darktable이 바로 뒤를 따릅니다.** RawTherapee는 눈에 띄게 더 오래 걸리고, LightCraft는 제작사 자체 릴리스에는 없는 충돌 수정이 있어도 몇 분이 걸릴 수 있습니다.\n\n새 폴더를 여는 것은 darktable과 RawTherapee가 거의 즉시처럼 느껴지고, darktable이 배치 사진의 밝기를 가장 빨리 올립니다."
+      "h": "702d4b968317",
+      "t": "**Lightroom Classic은 darktable이 걸린 시간의 약 절반 만에 RAW 사진 20장을 내보냈습니다.** RawTherapee는 눈에 띄게 더 오래 걸리고, LightCraft는 제공업체 공식 릴리스에는 없는 충돌 수정 버전을 써도 몇 분이 걸릴 수 있습니다.\n\n새 폴더를 여는 속도는 darktable과 RawTherapee 모두 거의 즉각적으로 느껴지며, 일괄 밝기 조정은 darktable이 가장 빠릅니다."
     },
     "rev:lightcraft:method[0][0]": {
       "h": "9993270f0adf",

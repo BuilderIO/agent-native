@@ -129,26 +129,22 @@
       "t": "Para conocer las opiniones sobre el editor, excluimos las publicaciones que hablan solo del lenguaje Mermaid."
     },
     "rev:mermaid:method[1][0]": {
-      "h": "2e8df4e5a9db",
-      "t": "Las notas de versión de Lucid abarcan varias aplicaciones. No pudimos determinar en qué meses cambió Lucidchart en concreto, así que dejamos sin calificar su Desarrollo."
-    },
-    "rev:mermaid:method[2][0]": {
       "h": "9580325eb8bc",
       "t": "Lo que decimos sobre trasladar un diagrama de Lucidchart a Mermaid procede de las propias páginas de Lucid. Una enumera "
     },
-    "rev:mermaid:method[2][1]": {
+    "rev:mermaid:method[1][1]": {
       "h": "8efe879f8ac4",
       "t": "los planes que pueden conectarse a un asistente de IA"
     },
-    "rev:mermaid:method[2][2]": {
+    "rev:mermaid:method[1][2]": {
       "h": "4044a011a80a",
       "t": ". Otra, de noviembre de 2026, indica que "
     },
-    "rev:mermaid:method[2][3]": {
+    "rev:mermaid:method[1][3]": {
       "h": "746ce0726c11",
       "t": "Lucid actualmente no exporta a Mermaid"
     },
-    "rev:mermaid:method[2][4]": {
+    "rev:mermaid:method[1][4]": {
       "h": "cdb4ee2aea69",
       "t": "."
     },

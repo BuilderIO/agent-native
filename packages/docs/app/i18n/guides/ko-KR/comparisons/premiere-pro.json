@@ -649,8 +649,8 @@
       "t": "Shotcut에서는 멀티캠 도구를 찾지 못했습니다. 개발 계획에는 포함되어 있습니다."
     },
     "cmp:premiere-pro:row:proxies.note": {
-      "h": "541864dd4613",
-      "t": "Kdenlive는 Mac에서 x264로 640 × 360 편집용 복사본을 만들어 주었습니다. Automatic (VideoToolBox)는 이를 4K로 유지했습니다. 내보낼 때 Use Proxy Clips를 끄자 4K 영상에는 프록시에서 사라졌던 가는 줄무늬가 유지되었습니다."
+      "h": "a91805d3e4e5",
+      "t": "Mac용 Kdenlive에서 x264는 640 × 360 편집용 복사본을 만들어 주었습니다. Automatic (VideoToolBox)는 이를 4K로 유지했습니다. 내보낼 때 Use Proxy Clips를 끄자 4K 영상에는 프록시에서 사라졌던 가는 줄무늬가 유지되었습니다."
     },
     "cmp:premiere-pro:row:captions.note": {
       "h": "9eedc175fe02",

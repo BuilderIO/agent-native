@@ -649,8 +649,8 @@
       "t": "我们没有在 Shotcut 中找到多机位工具。该功能已列入计划。"
     },
     "cmp:premiere-pro:row:proxies.note": {
-      "h": "541864dd4613",
-      "t": "在我们的 Mac 上，Kdenlive 使用 x264 生成了 640 × 360 的编辑副本。Automatic (VideoToolBox) 将其保持在 4K。导出时关闭 Use Proxy Clips，4K 视频保留了代理中消失的细条纹。"
+      "h": "a91805d3e4e5",
+      "t": "在 Mac 版 Kdenlive 中，x264 为我们生成了 640 × 360 的编辑副本。Automatic (VideoToolBox) 将其保持在 4K。导出时关闭 Use Proxy Clips，4K 视频保留了代理中消失的细条纹。"
     },
     "cmp:premiere-pro:row:captions.note": {
       "h": "9eedc175fe02",

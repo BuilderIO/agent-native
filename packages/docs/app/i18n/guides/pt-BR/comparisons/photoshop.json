@@ -361,8 +361,8 @@
       "t": "O filtro Camera Raw"
     },
     "alt:photoshop:app:gimp.intro": {
-      "h": "2842aeb3b1bf",
-      "t": "O GIMP é um editor de fotos gratuito para quem deseja **personalizar filtros ou automatizar um lote de imagens**. Nossos resultados cobrem apenas o GIMP 3.2.2 no Linux."
+      "h": "bd486e5a98f0",
+      "t": "O GIMP é um editor de fotos gratuito para quem deseja **personalizar filtros ou automatizar um lote de imagens**. Nossos resultados de velocidade cobrem o GIMP 3.2.8 no Mac e 3.2.2 no Linux."
     },
     "alt:photoshop:app:gimp.rev.intro": {
       "h": "e0ad8b205087",

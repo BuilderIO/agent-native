@@ -89,26 +89,22 @@
       "t": "Dieser Test behandelt die Beta und basiert auf der öffentlich verfügbaren Dokumentation und dem Code. Wir entwickeln Agent-Native Clips."
     },
     "rev:clips:method[1][0]": {
-      "h": "d104d76a5777",
-      "t": "Unsere Angaben zu den Funktionen und Tarifen von Loom stammen aus dem Test von ScreenOtter vom 10. Dezember 2026. ScreenOtter entwickelt einen konkurrierenden Recorder, und der Autor hat Loom mit einem Testzugang ausprobiert. Wir haben kein Loom-Konto genutzt und die Preisliste nicht selbst geprüft."
+      "h": "53865e746e23",
+      "t": "Unsere Angaben zu den Funktionen und Tarifen von Loom stammen aus dem Test von ScreenOtter vom 10. Dezember 2026. ScreenOtter entwickelt einen konkurrierenden Recorder, und der Autor hat Loom mit einem Testzugang ausprobiert. Wir haben Loom mit einem Testkonto getimt. Die Preisliste haben wir nicht selbst geprüft."
     },
     "rev:clips:method[2][0]": {
       "h": "940250443e04",
       "t": "In den Versionshinweisen von Clips wird die Aufnahme von Kameravideos in der mobilen Agent-Native-App beschrieben. Wir haben jedoch keine Clips-App für Smartphones zur Bildschirmaufnahme gefunden."
     },
     "rev:clips:method[3][0]": {
-      "h": "393e5634c60f",
-      "t": "Wir haben Loom bei Entwicklung mit D bewertet. Die Versionsübersicht, die wir am 22. Dezember 2026 gelesen haben, zeigte von Dezember 2025 bis November 2026 Web- oder Mac-Updates in nur drei der 12 Monate."
-    },
-    "rev:clips:method[4][0]": {
       "h": "371f8008b5c6",
       "t": "Wir haben Loom bei Anpassung nicht bewertet."
     },
-    "rev:clips:method[5][0]": {
+    "rev:clips:method[4][0]": {
       "h": "26e3fa5b97ac",
       "t": "Wir haben 10 MP4-Dateien aus der VS-Code-Dokumentation von Microsoft im Dateileser der Clips-Beta mit Chrome 159 unter Ubuntu 24.04 geöffnet. Bildbreite und -höhe, Dauer und drei Vorschaubilder stimmten bei jeder Datei überein."
     },
-    "rev:clips:method[6][0]": {
+    "rev:clips:method[5][0]": {
       "h": "be94bf11e28a",
       "t": "Wir haben Audio, Uploads und Loom-Links nicht getestet."
     },

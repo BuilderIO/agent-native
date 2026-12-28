@@ -73,14 +73,18 @@
       "t": "**快速匯出 PDF。**修正內容後，我們只花了幾秒鐘就重新校對完整本書。"
     },
     "rev:designcraft:v.bad[0]": {
+      "h": "b8f621041be6",
+      "t": "**重新載入網頁應用程式前請先儲存。**您可能會遺失未儲存的編輯。"
+    },
+    "rev:designcraft:v.bad[1]": {
       "h": "cff3d08c10e3",
       "t": "**匯入的文字可能會消失。**缺少字型時，我們發現標題不見了；DesignCraft 也會略過尾註，且不會提醒您。"
     },
-    "rev:designcraft:v.bad[1]": {
+    "rev:designcraft:v.bad[2]": {
       "h": "84dac5a861e2",
       "t": "**交接給 InDesign 不可靠。**16 個版面中只有 5 個能完整回到 InDesign。"
     },
-    "rev:designcraft:v.bad[2]": {
+    "rev:designcraft:v.bad[3]": {
       "h": "e1a97b05c534",
       "t": "**PDF/X-1a 中的藍色漸層可能出現色帶。** 一名使用者回報，匯出為 PDF/X-1a 的藍色漸層出現了灰色或棕色色帶。"
     },

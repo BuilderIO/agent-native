@@ -89,26 +89,22 @@
       "t": "Cet avis porte sur la bêta et s’appuie sur sa documentation publique et son code. Nous créons Agent-Native Clips."
     },
     "rev:clips:method[1][0]": {
-      "h": "d104d76a5777",
-      "t": "Nos informations sur les fonctionnalités et les formules de Loom proviennent de l’avis de ScreenOtter publié le 10 décembre 2026. ScreenOtter propose un enregistreur concurrent, et son auteur a essayé Loom pendant une période d’essai. Nous n’avons pas utilisé de compte Loom ni vérifié nous-mêmes sa liste de prix."
+      "h": "53865e746e23",
+      "t": "Nos informations sur les fonctionnalités et les formules de Loom proviennent de l’avis de ScreenOtter publié le 10 décembre 2026. ScreenOtter propose un enregistreur concurrent, et son auteur a essayé Loom pendant une période d’essai. Nous avons chronométré Loom sur un compte d’essai. Nous n’avons pas vérifié nous-mêmes sa liste de prix."
     },
     "rev:clips:method[2][0]": {
       "h": "940250443e04",
       "t": "Les notes de version de Clips mentionnent l’enregistrement vidéo avec caméra dans l’application mobile Agent-Native, mais nous n’avons trouvé aucune application mobile Clips pour enregistrer l’écran."
     },
     "rev:clips:method[3][0]": {
-      "h": "393e5634c60f",
-      "t": "Nous avons attribué la note D à Loom pour le Développement. Sa liste de versions, que nous avons consultée le 22 décembre 2026, indiquait des mises à jour Web ou Mac pour seulement trois des 12 mois compris entre décembre 2025 et novembre 2026."
-    },
-    "rev:clips:method[4][0]": {
       "h": "371f8008b5c6",
       "t": "Nous n’avons pas évalué Loom pour la Personnalisation."
     },
-    "rev:clips:method[5][0]": {
+    "rev:clips:method[4][0]": {
       "h": "26e3fa5b97ac",
       "t": "Nous avons ouvert 10 fichiers MP4 publiés dans la documentation de VS Code de Microsoft avec le lecteur de fichiers de la bêta de Clips, dans Chrome 159 sur Ubuntu 24.04. Pour chaque fichier, la largeur et la hauteur de l’image, la durée et trois images d’aperçu correspondaient."
     },
-    "rev:clips:method[6][0]": {
+    "rev:clips:method[5][0]": {
       "h": "be94bf11e28a",
       "t": "Nous n’avons pas testé l’audio, les envois ni les liens Loom."
     },

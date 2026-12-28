@@ -22,8 +22,8 @@
       "t": "**它能在任何应用里听写。** Wispr Flow 定价页面列出了在任何应用中听写，格式化会考虑应用名称和周围的文本框。"
     },
     "alt:wispr-flow:orig.rev.good[1]": {
-      "h": "2fde94e317c9",
-      "t": "**它也能在手机上运行。** Wispr Flow 提供 Mac、Windows、iPhone 和 Android 应用，这是这里三款免费应用都没有的。"
+      "h": "93ba55839ebf",
+      "t": "**它也能在手机上运行。** Wispr Flow 提供 Mac、Windows、iPhone 和 Android 应用。OpenWhispr 也提供 iPhone 和 iPad 应用。"
     },
     "alt:wispr-flow:orig.rev.bad[0]": {
       "h": "4062c09cd1d4",
@@ -34,6 +34,10 @@
       "t": "**模型训练在 Free 和 Pro 上默认开启。** Wispr 帮助中心表示，除非你在 Settings > Data and Privacy 中关掉，或在注册时选择 Don't use my data for training，否则默认开启。"
     },
     "alt:wispr-flow:orig.rev.bad[2]": {
+      "h": "41b2fbce16fb",
+      "t": "**此处引用的错误率来自竞品。** 测试由单人朗读 525 条合成提示词完成。你的实际结果可能会有所不同。"
+    },
+    "alt:wispr-flow:orig.rev.bad[3]": {
       "h": "38ebd288a398",
       "t": "**免费套餐会用完。** Free 包含每周听写额度。Pro 每月 $15，或按年计费时每月 $12。"
     },
@@ -50,8 +54,8 @@
       "t": "有明显的退步：Word Error Rate 从 9.0% 升到 11.2%（越低越好）"
     },
     "alt:wispr-flow:orig.rev.q[1].source": {
-      "h": "65fb754378fe",
-      "t": "Hacker News，2026 年 6 月"
+      "h": "fe5688bdd224",
+      "t": "竞品针对一位朗读合成提示词说话者的测试，Hacker News，2026 年 6 月"
     },
     "alt:wispr-flow:orig.rev.qa[0].q": {
       "h": "335c8cae951c",
@@ -314,8 +318,8 @@
       "t": "**不开启清理，语气词就保留。** 在我们的测试中“um”和“you know”保留了，一句话在错误位置断开，$1,240 前少了空格。"
     },
     "alt:wispr-flow:app:openwhispr.rev.bad[2]": {
-      "h": "836ce706abf2",
-      "t": "**云模式需要账户，且没有手机应用。** 云处理只通过你连接的提供商进行，OpenWhispr 制造方把个人云 API 和 MCP 功能列为付费功能。没有手机应用；OpenWhispr 适用于 Mac、Windows 和 Linux。"
+      "h": "1433ded88ff6",
+      "t": "**云模式需要账户。** 你需要自行连接提供商。OpenWhispr 对其个人云 API 和 MCP 功能收费。"
     },
     "alt:wispr-flow:app:openwhispr.rev.q[0].text": {
       "h": "9d6b7df65988",
@@ -414,12 +418,12 @@
       "t": "GitHub 上的 OpenWhispr"
     },
     "cmp:wispr-flow:gridIntro": {
-      "h": "c9deb42f7f20",
-      "t": "**三款免费应用都在你的电脑上听写；Wispr Flow 在它的云端听写。** 你放弃的是手机应用，得到的是无每周额度的离线听写。"
+      "h": "58a60c6ba334",
+      "t": "**三款免费应用都在你的电脑上听写；Wispr Flow 在它的云端听写。** 在 iPhone 上，可尝试使用 OpenWhispr 进行没有每周额度限制的离线听写。"
     },
     "cmp:wispr-flow:takeaway": {
-      "h": "66b9e97b117c",
-      "t": "**若要免费、完全离线的听写且别无他求，改用 Handy**。\n\n**若要可控清理步骤且去除语气词的本地听写，改用 Hex**。\n\n**若要清理、翻译和助手（本地模型或你连接的提供商），改用 OpenWhispr**。\n\n**谁应留在 Wispr Flow？** 如果云端没问题、你想要手机应用，并且处处精致的格式化比月费更重要，就留下。如果你不想让你的听写用于改进模型，请在 Settings > Data and Privacy 中关掉其模型训练选项。"
+      "h": "2e41fdf459dc",
+      "t": "**若要免费、完全离线的听写且别无他求，改用 Handy**。\n\n**若要可控清理步骤且去除语气词的本地听写，改用 Hex**。\n\n**若要清理、翻译和助手（本地模型或你连接的提供商），改用 OpenWhispr**。\n\n**谁应留在 Wispr Flow？** 如果你在手机和电脑上均进行听写，且精致的格式化值得支付月费，请留下。若想在 iPhone 上进行离线听写，请先尝试 OpenWhispr。如果你不希望自己的听写被用于改进其模型，请在 Settings > Data and Privacy 中关闭其模型训练选项。"
     },
     "cmp:wispr-flow:method": {
       "h": "fc2c755e7afb",
@@ -450,8 +454,8 @@
       "t": "Wispr Flow 列出了适用于 Mac 和 Windows 的“粘贴上一段转录稿”快捷键。在我们的 Linux 测试中，在 Hex 中每按一次 Ctrl+Alt+V 就会粘贴一份副本。我们在 Handy 或 OpenWhispr 中没有找到等效的快捷键。在这两个应用里，请从历史记录中复制口述内容，然后自己粘贴。"
     },
     "cmp:wispr-flow:row:phones.note": {
-      "h": "0a8a56590893",
-      "t": "Wispr Flow 运行在 Mac、Windows、iPhone 和 Android 上。Hex、Handy 和 OpenWhispr 是 Mac、Windows 和 Linux 的桌面应用。"
+      "h": "fb5b37c5107a",
+      "t": "Wispr Flow 运行在 iPhone 和 Android 上。OpenWhispr 提供 iPhone 和 iPad 应用。Hex 和 Handy 运行在 Mac、Windows 和 Linux 上。"
     },
     "cmp:wispr-flow:row:open-source.note": {
       "h": "221a3ca6370f",
@@ -558,12 +562,12 @@
       "t": "这些免费应用能在手机上用吗？"
     },
     "cmp:wispr-flow:qa[4][1]": {
-      "h": "4950190cdbf8",
-      "t": "**不能。** Hex、Handy 和 OpenWhispr 是 Mac、Windows 和 Linux 的桌面应用。Wispr Flow 也运行在 iPhone 和 Android 上。"
+      "h": "b7bff45a9410",
+      "t": "**OpenWhispr 在 iPhone 和 iPad 上提供免费的设备端听写。** Hex 和 Handy 是桌面应用。我们的测试结果涵盖桌面版本。"
     },
     "cmp:wispr-flow:qa[4][2]": {
-      "h": "4f3971a8c233",
-      "t": "Wispr Flow 定价"
+      "h": "0f1e1e9e8992",
+      "t": "适用于 iPhone 和 iPad 的 OpenWhispr"
     },
     "alt:wispr-flow:app:openwhispr.rev.bad[3]": {
       "h": "00f7e70704ae",

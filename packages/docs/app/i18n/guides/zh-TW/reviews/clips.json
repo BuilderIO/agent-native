@@ -89,26 +89,22 @@
       "t": "這篇評測介紹 beta 版，內容根據公開文件和程式碼整理。我們是 Agent-Native Clips 的開發者。"
     },
     "rev:clips:method[1][0]": {
-      "h": "d104d76a5777",
-      "t": "關於 Loom 功能和方案的說明，取自 ScreenOtter 於 December 10, 2026 發布的評測。ScreenOtter 推出競品錄影工具，作者曾透過試用方案體驗 Loom。我們沒有使用過 Loom 帳戶，也沒有自行查看其價格表。"
+      "h": "53865e746e23",
+      "t": "關於 Loom 功能和方案的說明，取自 ScreenOtter 於 December 10, 2026 發布的評測。ScreenOtter 推出競品錄影工具，作者曾透過試用方案體驗 Loom。我們使用試用帳戶對 Loom 進行了計時。我們沒有自行查看其價格表。"
     },
     "rev:clips:method[2][0]": {
       "h": "940250443e04",
       "t": "Clips 的版本更新說明提到，可在 Agent-Native 行動 App 中錄製相機影片，但我們找不到可錄製螢幕的 Clips 手機 App。"
     },
     "rev:clips:method[3][0]": {
-      "h": "393e5634c60f",
-      "t": "我們在開發項目給 Loom D。根據我們於 December 22, 2026 查看其版本更新清單的結果，從 December 2025 到 November 2026 的 12 個月中，只有三個月發布了網頁版或 Mac 更新。"
-    },
-    "rev:clips:method[4][0]": {
       "h": "371f8008b5c6",
       "t": "我們沒有替 Loom 評估自訂功能。"
     },
-    "rev:clips:method[5][0]": {
+    "rev:clips:method[4][0]": {
       "h": "26e3fa5b97ac",
       "t": "我們在 Ubuntu 24.04 上使用 Chrome 159，透過 Clips beta 版的檔案閱讀器開啟 Microsoft VS Code 文件中發布的 10 個 MP4。每個檔案的畫面寬度和高度、片長與三個預覽畫面都相符。"
     },
-    "rev:clips:method[6][0]": {
+    "rev:clips:method[5][0]": {
       "h": "be94bf11e28a",
       "t": "我們沒有測試音訊、上傳功能或 Loom 連結。"
     },

@@ -73,8 +73,8 @@
       "t": "**Es gratis y vuelve a recibir actualizaciones.** Tras más de cuatro años sin versiones nuevas, se publican actualizaciones desde mayo de 2026. Typora cuesta $14.99 en un único pago, antes de impuestos."
     },
     "rev:marktext:v.bad[0]": {
-      "h": "a7aef433d5f4",
-      "t": "**Las filas de tablas anchas pueden perder texto al guardar.** Guardar tras cambiar un título cortó el texto en las filas más anchas que sus encabezados, mientras que editar primero en la vista de código fuente (Ctrl+E) conservó el texto."
+      "h": "2e366df19122",
+      "t": "**Haz una copia antes de editar una tabla con un | dentro de una celda.** Al guardar un archivo se perdieron unas 8.000 palabras en 212 filas. Cambiar a la vista de código fuente (Ctrl+E) antes de editar conservó el texto."
     },
     "rev:marktext:v.bad[1]": {
       "h": "01e297bcdee4",

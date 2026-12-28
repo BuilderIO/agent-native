@@ -93,8 +93,8 @@
       "t": "2026 年 12 月 23 日，我們在 PowerPoint for Mac 16.118 中試用了巨集、變更字型和列印講義。12 月 24 日，我們在其中加入圖片和圖表。Google 與 PowerPoint 的比較資料確認，使用者可以在 SharePoint 或 OneDrive 上共同編輯簡報。我們沒有親自嘗試。"
     },
     "rev:openslide:method[2][0]": {
-      "h": "e65cb264d554",
-      "t": "我們找不到將 PowerPoint 檔案匯入 Open Slide 的方式，因此相容性給了 0 分，總評為 C。反向測試中，我們從 Chrome 的 Agent-Native 版 Open Slide 2.6.0 匯出三頁文字投影片，並在 Mac 版 PowerPoint 16.118 中檢查文字順序與換行。我們沒有測試純圖片匯出。另外，一份來自 Open Slide core 2.6.0 與 CLI 2.0.1 的六頁簡報在 Mac 版 PowerPoint 16.118 中開啟時沒有修復提示。我們沒有檢查 Windows 或影片。在另一份本機建置的 Open Slide 2.6.0 中，我們在程式碼裡為一個矩形加入 600 ms 淡入，另一個保持靜態。我們在 Present 模式中前後切換步驟看到了淡入效果。匯出的投影片 XML 中包含兩個形狀，但沒有動畫時間資訊。我們沒有在 PowerPoint 中播放該檔案。"
+      "h": "64b9af6f5fce",
+      "t": "我們找不到將 PowerPoint 檔案匯入 Open Slide 的方式，因此相容性給了 0 分。反向測試中，我們從 Chrome 的 Agent-Native 版 Open Slide 2.6.0 匯出三頁文字投影片，並在 Mac 版 PowerPoint 16.118 中檢查文字順序與換行。我們沒有測試純圖片匯出。另外，一份來自 Open Slide core 2.6.0 與 CLI 2.0.1 的六頁簡報在 Mac 版 PowerPoint 16.118 中開啟時沒有修復提示。我們沒有檢查 Windows 或影片。在另一份本機建置的 Open Slide 2.6.0 中，我們在程式碼裡為一個矩形加入 600 ms 淡入，另一個保持靜態。我們在 Present 模式中前後切換步驟看到了淡入效果。匯出的投影片 XML 中包含兩個形狀，但沒有動畫時間資訊。我們沒有在 PowerPoint 中播放該檔案。"
     },
     "rev:openslide:method[3][0]": {
       "h": "d122444353f7",
