@@ -692,6 +692,10 @@
     "alt:granola:app:meetily.slides[2].caption": {
       "h": "9b3621036814",
       "t": "Chaque ligne a une heure, mais pas de nom."
+    },
+    "alt:granola:app:meetily.slides[3].clip.alt": {
+      "h": "022c1ce00bd3",
+      "t": "Application bureau Meetily 0.5.1 important localement un enregistrement audio synthétique où la boîte de dialogue d’import affiche une transcription horodatée commençant par The Cedar Workshop budget review, puis revient à l’écran d’accueil Meetily"
     }
   }
 }

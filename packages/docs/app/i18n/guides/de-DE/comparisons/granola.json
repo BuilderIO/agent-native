@@ -692,6 +692,10 @@
     "alt:granola:app:meetily.slides[2].caption": {
       "h": "9b3621036814",
       "t": "Jede Zeile hat eine Zeit, aber keinen Namen."
+    },
+    "alt:granola:app:meetily.slides[3].clip.alt": {
+      "h": "022c1ce00bd3",
+      "t": "Meetily 0.5.1 Desktop-App importiert lokal eine synthetische Audioaufnahme, bei dem der Importdialog ein Zeitstempel-Transkript zeigt, das mit The Cedar Workshop budget review beginnt, und dann zum Meetily-Startbildschirm zurückkehrt"
     }
   }
 }

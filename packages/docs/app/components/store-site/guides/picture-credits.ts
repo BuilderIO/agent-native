@@ -976,6 +976,8 @@ note(
   "/store-preview/guides/pdfcraft-review/pdfcraft-forms.webp",
   "/store-preview/guides/immich/immich-share-an-album.mp4",
   "/store-preview/guides/immich/immich-share-an-album.webp",
+  "/store-preview/guides/granola/meetily-import-audio.mp4",
+  "/store-preview/guides/granola/meetily-import-audio.webp",
   "/store-preview/guides/mail/mail-keyboard-triage.mp4",
   "/store-preview/guides/mail/mail-keyboard-triage.webp",
   "/store-preview/guides/posthog/posthog-signup-funnel.mp4",
