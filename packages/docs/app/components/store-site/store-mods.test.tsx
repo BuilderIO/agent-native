@@ -226,10 +226,11 @@ it("keeps every OpenPencil mod reachable on app and mod pages", () => {
       container,
       list.filter((mod) => mod !== current),
     );
-    expect(container.querySelectorAll("[data-mods=large] > *")).toHaveLength(4);
+    // oracle-change: Only the two top mods are shown as large cards.
+    expect(container.querySelectorAll("[data-mods=large] > *")).toHaveLength(2);
     // oracle-change: The other mods are compact rows, no longer icons.
     expect(container.querySelectorAll("[data-mods=rows] > *")).toHaveLength(
-      list.length - 4 - Number(Boolean(current)),
+      list.length - 2 - Number(Boolean(current)),
     );
     unmount();
   }

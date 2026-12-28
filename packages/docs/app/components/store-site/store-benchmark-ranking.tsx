@@ -619,7 +619,7 @@ function Row({
           <a
             href={r.href}
             className="inline-flex rounded no-underline! hover:bg-black/5 dark:hover:bg-white/5 focus-visible:outline-2"
-            aria-label={r.app + " · " + r.score}
+            aria-label={r.app + " " + text.overall.replace("{{n}}", display(r.score))}
           >
             <Grade value={r.score} />
           </a>
