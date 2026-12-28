@@ -653,6 +653,16 @@ const siteClips: Record<string, ModClip> = {
       alt: "The Product Launch Brief deck in OpenSlide. Right-clicking slide 2 and choosing Skip slide dims its thumbnail and adds a crossed-eye badge, then Unskip slide brings it back.",
     },
   },
+  "syncthing-test-ignores": {
+    src: "/store-preview/mods/syncthing-test-ignores.mp4?v=cf67765dc9",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/syncthing-test-ignores-result.webp?v=b6ff0d1e98",
+      alt: "The Ignore Patterns tab of a Harbor notes folder in Syncthing. After typing three patterns and four test paths, a table shows which paths are ignored or included and the first matching rule.",
+    },
+  },
   "materialcraft-trace-impact": {
     src: "/store-preview/mods/materialcraft-trace-impact.mp4?v=cf4031ed6e",
     width: 1280,
@@ -1118,16 +1128,6 @@ const siteClips: Record<string, ModClip> = {
       poster:
         "/store-preview/mods/audacity-detect-plosives-result.webp?v=103c28e905",
       alt: "In Audacity, the Detect plosives mod labels three low thumps in a synthetic voice recording. Undo removes the labels and restores the waveform view.",
-    },
-  },
-  "audacity-tame-sibilance": {
-    src: "/store-preview/mods/audacity-tame-sibilance.mp4?v=6a07be4158",
-    width: 1280,
-    height: 800,
-    alone: {
-      poster:
-        "/store-preview/mods/audacity-tame-sibilance-result.webp?v=c1bb960a4b",
-      alt: "In Audacity, Tame sibilance softens three harsh sibilant bursts in synthetic harmonic voice tones. Undo restores the original waveform.",
     },
   },
 };
