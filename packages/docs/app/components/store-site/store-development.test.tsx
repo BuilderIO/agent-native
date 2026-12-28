@@ -105,23 +105,25 @@ it("counts what a closed source maker announced", () => {
 
 it("says the date and count of a bar when you focus it", () => {
   const view = render(<Development names={["Syncthing"]} />);
-  const [first] = view.getAllByRole("button", { name: /^Week of/ });
-  fireEvent.focus(first!);
+  const first = view.getAllByRole("button", {
+    name: /^Week of/,
+  })[0] as HTMLElement;
+  fireEvent.focus(first);
   expect(view.getByRole("tooltip").textContent).toMatch(
     /^Week of June 29, 2026\. Counted changes: \d+$/,
   );
-  fireEvent.blur(first!);
+  fireEvent.blur(first);
   expect(view.queryByRole("tooltip")).toBeNull();
 });
 
 it("leaves a gap, not a zero, for a month we couldn’t read", () => {
   const [name] = records.find(
     ([, { months }]) => months?.includes(null) && months.some((m) => m),
-  )!;
+  ) ?? [""];
   const view = render(<Development names={[name]} />);
   const unread = view.getAllByRole("button", { name: /not checked$/ });
   expect(unread.length).toBeGreaterThan(0);
-  expect(unread[0]!.querySelector("span")).toBeNull();
+  expect(unread[0]?.querySelector("span")).toBeNull();
 });
 
 it("gives an app that shut down an F", () => {
