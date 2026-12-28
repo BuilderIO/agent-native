@@ -4643,6 +4643,50 @@ const koKR = {
       "이 등급은 경계선상에 있습니다. 한 라운드를 제외하면 점수는 {{low}}에서 {{high}} 사이입니다.",
     partlyTested:
       "지금까지 등급이 매겨진 영역 {{total}}개 중 {{done}}개를 테스트했습니다.",
+    commercialMacOS:
+      "오랫동안 자리 잡은 상업용 제품이며 여전히 정기적으로 업데이트됩니다. {{app}}은 macOS의 일부이며, Apple이 {{date}}에 업데이트했습니다.",
+    commercialTinyPNG:
+      "오랫동안 자리 잡은 상업용 제품이며 여전히 정기적으로 업데이트됩니다. TinyPNG가 {{date}}에 WordPress 플러그인을 3.9.1로 업데이트했습니다.",
+    commercialAutoCAD:
+      "오랫동안 자리 잡은 상업용 제품이며 여전히 정기적으로 업데이트됩니다. Autodesk가 {{date}}에 AutoCAD 2027을 출시했고 이후 2027.1을 발표했습니다.",
+    commercialSkydive:
+      "Skydive는 Mac용 ChatGPT의 모드입니다. 이 등급은 새 데스크톱 앱이 {{chatgptDate}}에 출시된 ChatGPT를 기준으로 합니다. OpenAI는 {{skydiveDate}}에 Skydive를 추가했습니다.",
+    gradeNoteArc:
+      "Arc는 {{period}} 매달 릴리스를 내놓았습니다. {{date}}에 서비스를 종료했습니다.",
+    gradeNoteSvgEdit:
+      "SVG-Edit의 릴리스 목록에는 {{period}}에 릴리스가 없습니다. 이후 7.5.0 버전이 {{date}}에 출시되었습니다.",
+    partialOneUnknown:
+      "최근 {{counted}}개월 중 최소 {{released}}개월은 날짜가 기록된 릴리스가 있었습니다. 1개월에 대해서는 릴리스 날짜를 찾을 수 없었습니다.",
+    partialOtherUnknown:
+      "최근 {{counted}}개월 중 최소 {{released}}개월은 날짜가 기록된 릴리스가 있었습니다. 나머지 {{unknown}}개월에 대해서는 릴리스 날짜를 찾을 수 없었습니다.",
+    partialManyUnknown:
+      "최근 {{counted}}개월 중 최소 {{released}}개월은 날짜가 기록된 릴리스가 있었습니다. {{unknown}}개월에 대해서는 릴리스 날짜를 찾을 수 없었습니다.",
+    releasesEveryLast:
+      "{{app}}은 최근 {{counted}}개월 동안 매달 공개 릴리스가 있었습니다.",
+    releasesOfLast:
+      "{{app}}은 최근 {{counted}}개월 중 {{released}}개월에 공개 릴리스가 있었습니다.",
+    releasesPhotoshopNote:
+      "Adobe는 27.11을 9월 릴리스라고 부르지만, 실제로는 {{date}}에 출시되었습니다.",
+    releasesOfOneFull:
+      "{{app}}은 온전한 1개월인 {{period}} 중 {{released}}개월에 공개 릴리스가 있었습니다.",
+    releasesOfShortFull:
+      "{{app}}은 온전한 {{counted}}개월인 {{period}} 중 {{released}}개월에 공개 릴리스가 있었습니다.",
+    releasesAllFull:
+      "{{app}}은 온전한 달 {{counted}}개월인 {{period}} 모두에 공개 릴리스가 있었습니다.",
+    releasesOfItsFull:
+      "{{app}}은 온전한 달 {{counted}}개월인 {{period}} 중 {{released}}개월에 공개 릴리스가 있었습니다.",
+    newSinceOnlyMonth:
+      "{{date}}에 처음 출시되었습니다. 지금까지 온전한 달은 1개월뿐이며 그 기간에 공개 업데이트가 있었습니다.",
+    newSinceBothMonths:
+      "{{date}}에 처음 출시되었습니다. 지금까지 온전한 달 2개월 모두에 공개 업데이트가 있었습니다.",
+    newSinceAllMonths:
+      "{{date}}에 처음 출시되었습니다. 지금까지 온전한 달 {{counted}}개월 모두에 공개 업데이트가 있었습니다.",
+    newSinceSomeMonths:
+      "{{date}}에 처음 출시되었습니다. 지금까지 온전한 달 {{counted}}개월 중 {{released}}개월에 공개 업데이트가 있었습니다.",
+    periodRange: "{{start}}~{{end}}",
+    periodBetween: "{{start}}와 {{end}} 사이",
+    theGood: "좋은 점",
+    theBad: "아쉬운 점",
   },
   col: {
     overall: "종합",

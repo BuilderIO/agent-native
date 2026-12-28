@@ -4662,6 +4662,50 @@ const enUS = {
     borderlineRange:
       "This grade is borderline. The score runs from {{low}} to {{high}} with one round left out.",
     partlyTested: "Tested on {{done}} of {{total}} graded areas so far.",
+    commercialMacOS:
+      "Established commercial product, still updated regularly. {{app}} is part of macOS, which Apple updated on {{date}}.",
+    commercialTinyPNG:
+      "Established commercial product, still updated regularly. TinyPNG updated its WordPress plugin to 3.9.1 on {{date}}.",
+    commercialAutoCAD:
+      "Established commercial product, still updated regularly. Autodesk released AutoCAD 2027 on {{date}} and has since announced 2027.1.",
+    commercialSkydive:
+      "Skydive is a mode of ChatGPT for Mac. The grade covers ChatGPT, whose new desktop app came out on {{chatgptDate}}. OpenAI added Skydive on {{skydiveDate}}.",
+    gradeNoteArc:
+      "Arc had a release every month from {{period}}. It shut down on {{date}}.",
+    gradeNoteSvgEdit:
+      "SVG-Edit’s release list shows nothing between {{period}}. Version 7.5.0 followed on {{date}}.",
+    partialOneUnknown:
+      "At least {{released}} of the last {{counted}} months had a dated release. We couldn’t find release dates for 1 month.",
+    partialOtherUnknown:
+      "At least {{released}} of the last {{counted}} months had a dated release. We couldn’t find release dates for the other {{unknown}} months.",
+    partialManyUnknown:
+      "At least {{released}} of the last {{counted}} months had a dated release. We couldn’t find release dates for {{unknown}} months.",
+    releasesEveryLast:
+      "{{app}} had a public release in each of the last {{counted}} months.",
+    releasesOfLast:
+      "{{app}} had public releases in {{released}} of the last {{counted}} months.",
+    releasesPhotoshopNote:
+      "Adobe calls 27.11 its September release, but it came out on {{date}}.",
+    releasesOfOneFull:
+      "{{app}} had public releases in {{released}} of 1 full month, {{period}}.",
+    releasesOfShortFull:
+      "{{app}} had public releases in {{released}} of {{counted}} full months, {{period}}.",
+    releasesAllFull:
+      "{{app}} had a public release in all {{counted}} of its full months, {{period}}.",
+    releasesOfItsFull:
+      "{{app}} had public releases in {{released}} of its {{counted}} full months, {{period}}.",
+    newSinceOnlyMonth:
+      "First released on {{date}}. It had a public update in its only full month so far.",
+    newSinceBothMonths:
+      "First released on {{date}}. It had public updates in both of its full months so far.",
+    newSinceAllMonths:
+      "First released on {{date}}. It had public updates in all {{counted}} of its full months so far.",
+    newSinceSomeMonths:
+      "First released on {{date}}. It had public updates in {{released}} of its {{counted}} full months so far.",
+    periodRange: "{{start}} to {{end}}",
+    periodBetween: "{{start}} and {{end}}",
+    theGood: "The good",
+    theBad: "The bad",
   },
   col: {
     overall: "Overall",

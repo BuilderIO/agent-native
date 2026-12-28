@@ -8,6 +8,7 @@ import { guideScores } from "../../lib/store-report.server";
 import { localizedTaskLabels } from "../../lib/task-labels.server";
 import { DOCS_LOCALES } from "../docs-locale";
 import { alternatives } from "./store-alternatives-data";
+import { GoodAndBad } from "./store-app-review";
 import { PreviewGrades } from "./store-grade-preview";
 import { appGrades, originalGrades } from "./store-grade-table";
 
@@ -130,6 +131,107 @@ describe("store-grade-preview i18n", () => {
           Object.keys(taskLabels ?? {}).length,
           `${locale}/${slug} missing taskLabels`,
         ).toBeGreaterThanOrEqual(Math.min(taskCount, 1));
+      }
+    }
+  });
+
+  it("localizes Development panels (openDAW, Helio, PdfCraft), chart ranges, and caveats in German and Hindi", async () => {
+    for (const locale of ["de-DE", "hi-IN"] as const) {
+      const ableton = await renderGuidePreviews("ableton-live", locale);
+      expect(ableton.html).not.toContain(
+        "a public release in each of the last 12 months",
+      );
+      expect(ableton.html).not.toContain(
+        "public releases in 2 of the last 12 months",
+      );
+      expect(ableton.html).not.toContain("June to November 2026");
+      expect(ableton.html).toContain("openDAW");
+      expect(ableton.html).toContain("Helio");
+      expect(ableton.html).toContain("12");
+      expect(ableton.html).toContain("2");
+
+      const acrobat = await renderGuidePreviews("acrobat", locale);
+      expect(acrobat.html).not.toContain(
+        "public releases in 1 of 1 full month, November 2026",
+      );
+      expect(acrobat.html).not.toContain("September to November 2026");
+      expect(acrobat.html).not.toContain("First released on");
+      expect(acrobat.html).toContain("PdfCraft");
+
+      if (locale === "de-DE") {
+        expect(acrobat.html).toContain("November 2026");
+        expect(acrobat.html).toContain("September bis November 2026");
+        expect(ableton.html).toContain("Juni bis November 2026");
+      } else {
+        expect(acrobat.html).toContain("नवंबर 2026");
+        expect(acrobat.html).toContain("सितंबर से नवंबर 2026");
+        expect(ableton.html).toContain("जून से नवंबर 2026");
+      }
+    }
+  });
+
+  it("localizes partial, historical, commercial special-case, and Photoshop release notes across all 10 locales while preserving English", async () => {
+    const enAbleton = await renderGuidePreviews("ableton-live", "en-US");
+    expect(enAbleton.html).toContain(
+      "openDAW had a public release in each of the last 12 months",
+    );
+    expect(enAbleton.html).toContain(
+      "Helio had public releases in 2 of the last 12 months",
+    );
+    const enAcrobat = await renderGuidePreviews("acrobat", "en-US");
+    expect(enAcrobat.html).toContain(
+      "PdfCraft had public releases in 1 of 1 full month, November 2026",
+    );
+
+    for (const locale of NON_ENGLISH_LOCALES) {
+      for (const slug of ["photoshop", "miro", "apple-notes"]) {
+        const { html } = await renderGuidePreviews(slug, locale);
+        expect(
+          html,
+          `${locale}/${slug} leaked English releaseSummary`,
+        ).not.toContain("public releases in ");
+        expect(
+          html,
+          `${locale}/${slug} leaked English every-month`,
+        ).not.toContain("a public release in each of the last ");
+        expect(
+          html,
+          `${locale}/${slug} leaked English partialNote`,
+        ).not.toContain("We couldn’t find release dates for");
+        expect(
+          html,
+          `${locale}/${slug} leaked English Photoshop note`,
+        ).not.toContain("Adobe calls 27.11 its September release");
+        expect(
+          html,
+          `${locale}/${slug} leaked English macOS note`,
+        ).not.toContain("is part of macOS, which Apple updated");
+      }
+    }
+  });
+
+  it("localizes The good and The bad headings in German and Hindi while preserving English", async () => {
+    const verdict = { good: ["Fast."], bad: ["Large."] };
+    for (const [locale, good, bad] of [
+      ["en-US", "The good", "The bad"],
+      ["de-DE", "Das Gute", "Das Schlechte"],
+      ["hi-IN", "अच्छी बातें", "कमियाँ"],
+    ] as const) {
+      const messages = await loadDocsMessages(locale);
+      const html = renderToStaticMarkup(
+        <AgentNativeI18nProvider
+          catalog={docsI18nCatalog}
+          initialLocale={locale}
+          initialMessages={messages}
+        >
+          <GoodAndBad verdict={verdict} />
+        </AgentNativeI18nProvider>,
+      );
+      expect(html).toContain(good);
+      expect(html).toContain(bad);
+      if (locale !== "en-US") {
+        expect(html).not.toContain("The good");
+        expect(html).not.toContain("The bad");
       }
     }
   });

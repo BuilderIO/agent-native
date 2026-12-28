@@ -4750,6 +4750,50 @@ const esES = {
       "Esta valoración es límite. La puntuación va de {{low}} a {{high}} sin contar una ronda.",
     partlyTested:
       "Probado hasta ahora en {{done}} de {{total}} áreas valoradas.",
+    commercialMacOS:
+      "Producto comercial consolidado que sigue recibiendo actualizaciones periódicas. {{app}} forma parte de macOS, que Apple actualizó el {{date}}.",
+    commercialTinyPNG:
+      "Producto comercial consolidado que sigue recibiendo actualizaciones periódicas. TinyPNG actualizó su plugin para WordPress a la versión 3.9.1 el {{date}}.",
+    commercialAutoCAD:
+      "Producto comercial consolidado que sigue recibiendo actualizaciones periódicas. Autodesk lanzó AutoCAD 2027 el {{date}} y desde entonces ha anunciado la versión 2027.1.",
+    commercialSkydive:
+      "Skydive es un modo de ChatGPT para Mac. La nota corresponde a ChatGPT, cuya nueva app de escritorio salió el {{chatgptDate}}. OpenAI añadió Skydive el {{skydiveDate}}.",
+    gradeNoteArc:
+      "Arc tuvo una versión cada mes desde {{period}}. Cerró el {{date}}.",
+    gradeNoteSvgEdit:
+      "La lista de versiones de SVG-Edit no muestra ninguna entre {{period}}. La versión 7.5.0 llegó después, el {{date}}.",
+    partialOneUnknown:
+      "Al menos {{released}} de los últimos {{counted}} meses tuvieron una versión con fecha. No pudimos encontrar las fechas de publicación de 1 mes.",
+    partialOtherUnknown:
+      "Al menos {{released}} de los últimos {{counted}} meses tuvieron una versión con fecha. No pudimos encontrar las fechas de publicación de los demás {{unknown}} meses.",
+    partialManyUnknown:
+      "Al menos {{released}} de los últimos {{counted}} meses tuvieron una versión con fecha. No pudimos encontrar las fechas de publicación de {{unknown}} meses.",
+    releasesEveryLast:
+      "{{app}} tuvo una versión pública en cada uno de los últimos {{counted}} meses.",
+    releasesOfLast:
+      "{{app}} tuvo versiones públicas en {{released}} de los últimos {{counted}} meses.",
+    releasesPhotoshopNote:
+      "Adobe llama a la 27.11 su versión de septiembre, pero salió el {{date}}.",
+    releasesOfOneFull:
+      "{{app}} tuvo versiones públicas en {{released}} de 1 mes completo, {{period}}.",
+    releasesOfShortFull:
+      "{{app}} tuvo versiones públicas en {{released}} de {{counted}} meses completos, {{period}}.",
+    releasesAllFull:
+      "{{app}} tuvo una versión pública en todos sus {{counted}} meses completos, {{period}}.",
+    releasesOfItsFull:
+      "{{app}} tuvo versiones públicas en {{released}} de sus {{counted}} meses completos, {{period}}.",
+    newSinceOnlyMonth:
+      "Se publicó por primera vez el {{date}}. Hasta ahora ha tenido una actualización pública en su único mes completo.",
+    newSinceBothMonths:
+      "Se publicó por primera vez el {{date}}. Hasta ahora ha tenido actualizaciones públicas en sus dos meses completos.",
+    newSinceAllMonths:
+      "Se publicó por primera vez el {{date}}. Hasta ahora ha tenido actualizaciones públicas en todos sus {{counted}} meses completos.",
+    newSinceSomeMonths:
+      "Se publicó por primera vez el {{date}}. Hasta ahora ha tenido actualizaciones públicas en {{released}} de sus {{counted}} meses completos.",
+    periodRange: "{{start}} a {{end}}",
+    periodBetween: "{{start}} y {{end}}",
+    theGood: "Lo bueno",
+    theBad: "Lo malo",
   },
   col: {
     overall: "General",
