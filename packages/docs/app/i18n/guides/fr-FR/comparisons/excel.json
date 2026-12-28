@@ -721,8 +721,8 @@
       "t": "Les cinq ont SUMIFS, COUNTIFS et AVERAGEIFS. Nous les avons essayés avec deux conditions dans GenOffice Sheets, et les résultats étaient justes."
     },
     "cmp:excel:row:csv.note": {
-      "h": "405a45f75aee",
-      "t": "Excel, LibreOffice Calc, GridCraft et GenOffice Sheets ouvrent un fichier CSV en colonnes modifiables. GridCraft et GenOffice Sheets devinent le séparateur et l’encodage du texte sans vous laisser choisir, un fichier inhabituel peut donc arriver faux. Dans Univer Sheets, nous n’avons trouvé aucune commande de menu pour en ouvrir un dans l’édition Store. Nous n’avons pas essayé de glisser un fichier."
+      "h": "909364822aad",
+      "t": "Excel, LibreOffice Calc, GridCraft et GenOffice Sheets ouvrent un fichier CSV en colonnes modifiables. GridCraft et GenOffice Sheets devinent le séparateur et l’encodage du texte sans vous laisser choisir, un fichier inhabituel peut donc arriver faux. Dans Univer Sheets, nous n’avons trouvé aucune commande de menu pour en ouvrir un dans l’édition Store. Dans une version compilée localement à partir du code source de la version 1.6.3 du Store, la feuille est restée inchangée quand nous y avons déposé notre fichier CSV par glisser-déposer."
     },
     "cmp:excel:row:pivottables.note": {
       "h": "0d8c56dcb2d4",

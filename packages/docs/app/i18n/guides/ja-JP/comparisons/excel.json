@@ -721,8 +721,8 @@
       "t": "5つすべてに SUMIFS、COUNTIFS、AVERAGEIFS があります。GenOffice Sheets で2条件で試しましたが、結果は正しいものでした。"
     },
     "cmp:excel:row:csv.note": {
-      "h": "405a45f75aee",
-      "t": "Excel、LibreOffice Calc、GridCraft、GenOffice Sheets は CSV ファイルを編集可能な列として開きます。GridCraft と GenOffice Sheets は区切り文字と文字エンコーディングを選ばせずに推測するため、通常と異なるファイルは間違って入ることがあります。Univer Sheets では、Store 版でそれを開くメニューコマンドは見つかりませんでした。ファイルのドラッグは試していません。"
+      "h": "909364822aad",
+      "t": "Excel、LibreOffice Calc、GridCraft、GenOffice Sheets は CSV ファイルを編集可能な列として開きます。GridCraft と GenOffice Sheets は区切り文字と文字エンコーディングを選ばせずに推測するため、通常と異なるファイルは間違って入ることがあります。Univer Sheets では、Store 版でそれを開くメニューコマンドは見つかりませんでした。Store 版 1.6.3 のソースコードからローカルでビルドしたアプリでは、CSV ファイルをシートにドラッグ＆ドロップしても、シートに変化はありませんでした。"
     },
     "cmp:excel:row:pivottables.note": {
       "h": "0d8c56dcb2d4",

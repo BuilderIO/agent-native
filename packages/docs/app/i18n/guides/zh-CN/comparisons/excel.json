@@ -721,8 +721,8 @@
       "t": "五款都有 SUMIFS、COUNTIFS 和 AVERAGEIFS。我们在 GenOffice Sheets 里用两个条件试过，结果都对。"
     },
     "cmp:excel:row:csv.note": {
-      "h": "405a45f75aee",
-      "t": "Excel、LibreOffice Calc、GridCraft 和 GenOffice Sheets 都能把 CSV 文件打开成可编辑的列。GridCraft 和 GenOffice Sheets 猜分隔符和文本编码，不让你选，所以不寻常的文件可能导进来就是错的。在 Univer Sheets 里，我们在“商店”版菜单里没找到打开 CSV 的命令。我们没有试把文件拖进去。"
+      "h": "909364822aad",
+      "t": "Excel、LibreOffice Calc、GridCraft 和 GenOffice Sheets 都能把 CSV 文件打开成可编辑的列。GridCraft 和 GenOffice Sheets 猜分隔符和文本编码，不让你选，所以不寻常的文件可能导进来就是错的。在 Univer Sheets 里，我们在“商店”版菜单里没找到打开 CSV 的命令。我们用商店版 1.6.3 的源代码在本地构建了应用。把 CSV 文件拖放到工作表上后，工作表没有变化。"
     },
     "cmp:excel:row:pivottables.note": {
       "h": "0d8c56dcb2d4",

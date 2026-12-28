@@ -721,8 +721,8 @@
       "t": "다섯 모두 SUMIFS, COUNTIFS, AVERAGEIFS를 갖추고 있어요. GenOffice Sheets에서 두 조건으로 시도했고 결과가 맞았어요."
     },
     "cmp:excel:row:csv.note": {
-      "h": "405a45f75aee",
-      "t": "Excel, LibreOffice Calc, GridCraft, GenOffice Sheets는 CSV 파일을 편집할 수 있는 열로 열어요. GridCraft와 GenOffice Sheets는 고를 수 없게 구분자와 텍스트 인코딩을 추정하므로 특이한 파일은 잘못 들어올 수 있어요. Univer Sheets에서는 Store 에디션에서 여는 메뉴 명령을 찾지 못했어요. 파일을 끌어다 넣기는 시도하지 않았어요."
+      "h": "909364822aad",
+      "t": "Excel, LibreOffice Calc, GridCraft, GenOffice Sheets는 CSV 파일을 편집할 수 있는 열로 열어요. GridCraft와 GenOffice Sheets는 고를 수 없게 구분자와 텍스트 인코딩을 추정하므로 특이한 파일은 잘못 들어올 수 있어요. Univer Sheets에서는 Store 에디션에서 여는 메뉴 명령을 찾지 못했어요. Store 버전 1.6.3의 소스 코드로 로컬에서 빌드한 앱에서는 CSV 파일을 시트에 끌어다 놓아도 시트가 바뀌지 않았습니다."
     },
     "cmp:excel:row:pivottables.note": {
       "h": "0d8c56dcb2d4",

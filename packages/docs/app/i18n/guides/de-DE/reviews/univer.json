@@ -509,8 +509,8 @@
       "t": "In Excel können Sie den Bereich, die Ausrichtung und die Skalierung auswählen. Zum Drucken in Univer Sheets ist ein kostenpflichtiger Tarif erforderlich."
     },
     "rev:univer:note:csv": {
-      "h": "cb0a2871502a",
-      "t": "Excel öffnet CSV-Dateien in bearbeitbaren Spalten. In der Store-Version von Univer Sheets haben wir keinen Menübefehl zum Öffnen einer CSV-Datei gefunden. Das Hineinziehen einer Datei haben wir nicht ausprobiert."
+      "h": "9a39ae40f25f",
+      "t": "Excel öffnet CSV-Dateien in bearbeitbaren Spalten. In der Store-Version von Univer Sheets haben wir keinen Menübefehl zum Öffnen einer CSV-Datei gefunden. In einer lokal aus dem Quellcode der Store-Version 1.6.3 erstellten Version blieb das Tabellenblatt unverändert, als wir unsere CSV-Datei darauf zogen und ablegten."
     },
     "rev:univer:note:tables": {
       "h": "712d960bb28e",

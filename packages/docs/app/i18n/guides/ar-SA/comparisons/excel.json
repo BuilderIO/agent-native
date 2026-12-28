@@ -721,8 +721,8 @@
       "t": "لدى الخمسة كلها SUMIFS وCOUNTIFS وAVERAGEIFS. جربناها بشرطين في GenOffice Sheets، وكانت النتائج صحيحة."
     },
     "cmp:excel:row:csv.note": {
-      "h": "405a45f75aee",
-      "t": "يفتح Excel وLibreOffice Calc وGridCraft وGenOffice Sheets ملف CSV إلى أعمدة تستطيع تحريرها. يخمن GridCraft وGenOffice Sheets الفاصل وترميز النص دون تركك تختار، لذا قد يأتي ملف غير عادي خاطئًا. في Univer Sheets، لم نجد أمر قائمة لفتح واحد في طبعة Store. لم نجرب سحب ملف."
+      "h": "909364822aad",
+      "t": "يفتح Excel وLibreOffice Calc وGridCraft وGenOffice Sheets ملف CSV إلى أعمدة تستطيع تحريرها. يخمن GridCraft وGenOffice Sheets الفاصل وترميز النص دون تركك تختار، لذا قد يأتي ملف غير عادي خاطئًا. في Univer Sheets، لم نجد أمر قائمة لفتح واحد في طبعة Store. في نسخة بنيناها محليًا من شفرة إصدار المتجر 1.6.3، بقيت الورقة كما هي بعد سحب ملف CSV وإفلاته عليها."
     },
     "cmp:excel:row:pivottables.note": {
       "h": "0d8c56dcb2d4",

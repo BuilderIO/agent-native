@@ -721,8 +721,8 @@
       "t": "पाँचों के पास SUMIFS, COUNTIFS और AVERAGEIFS हैं। हमने उन्हें GenOffice Sheets में दो शर्तों के साथ आज़माया, और परिणाम सही थे।"
     },
     "cmp:excel:row:csv.note": {
-      "h": "405a45f75aee",
-      "t": "Excel, LibreOffice Calc, GridCraft और GenOffice Sheets किसी CSV फ़ाइल को संपादन योग्य कॉलमों में खोलते हैं। GridCraft और GenOffice Sheets आपको चुनने दिए बिना विभाजक और टेक्स्ट एन्कोडिंग का अनुमान लगाते हैं, इसलिए असामान्य फ़ाइल गलत आ सकती है। Univer Sheets में, हमें Store संस्करण में उसे खोलने का कोई मेनू कमांड नहीं मिला। हमने फ़ाइल को अंदर खींचने की कोशिश नहीं की।"
+      "h": "909364822aad",
+      "t": "Excel, LibreOffice Calc, GridCraft और GenOffice Sheets किसी CSV फ़ाइल को संपादन योग्य कॉलमों में खोलते हैं। GridCraft और GenOffice Sheets आपको चुनने दिए बिना विभाजक और टेक्स्ट एन्कोडिंग का अनुमान लगाते हैं, इसलिए असामान्य फ़ाइल गलत आ सकती है। Univer Sheets में, हमें Store संस्करण में उसे खोलने का कोई मेनू कमांड नहीं मिला। हमने Store के संस्करण 1.6.3 के सोर्स कोड से स्थानीय रूप से ऐप बनाया। उसमें CSV फ़ाइल को खींचकर शीट पर छोड़ने से शीट में कोई बदलाव नहीं हुआ।"
     },
     "cmp:excel:row:pivottables.note": {
       "h": "0d8c56dcb2d4",
