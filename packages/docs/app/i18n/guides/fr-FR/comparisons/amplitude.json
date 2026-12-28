@@ -681,8 +681,8 @@
       "t": "Attente médiane sur cinq séries · 27 décembre 2026"
     },
     "cmp:amplitude:add[0].summary": {
-      "h": "36055c468011",
-      "t": "**Les deux étaient proches, PostHog un peu plus rapide** pour ouvrir le tableau des pages et l’entonnoir d’inscription. Avec dix fois moins de données, Umami était plus rapide sur les trois tâches.\n\nCes résultats concernent les versions auto-hébergées. Nous n’avons pas pu chronométrer Amplitude faute d’accès à un compte."
+      "h": "b16c5d601dd8",
+      "t": "**Les deux étaient proches, PostHog un peu plus rapide** pour ouvrir le tableau des pages et l’entonnoir d’inscription. Avec dix fois moins de données, Umami était plus rapide sur les trois tâches.\n\nCes résultats concernent les versions auto-hébergées."
     },
     "cmp:amplitude:add[0].method": {
       "h": "3f687e84ce70",

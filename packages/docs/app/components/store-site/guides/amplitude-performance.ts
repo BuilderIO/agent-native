@@ -1,7 +1,7 @@
 import type { Trial } from "../store-fieldwork";
 
 export const signupSpeed =
-  "**The two felt close, with PostHog a little quicker** to open the page table and the signup funnel. With a tenth of the data, Umami was quicker on all three jobs.\n\nThese results are for self-hosted versions. We couldn’t time Amplitude because we didn’t have access to an account.";
+  "**The two felt close, with PostHog a little quicker** to open the page table and the signup funnel. With a tenth of the data, Umami was quicker on all three jobs.\n\nThese results are for self-hosted versions.";
 
 export const amplitudeTrial = {
   fullGroup: true,

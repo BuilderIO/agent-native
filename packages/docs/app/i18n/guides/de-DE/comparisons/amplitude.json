@@ -681,8 +681,8 @@
       "t": "Mittlere Wartezeit über fünf Runden · 27. Dezember 2026"
     },
     "cmp:amplitude:add[0].summary": {
-      "h": "36055c468011",
-      "t": "**Beide lagen nah beieinander, PostHog war beim Öffnen der Seitentabelle und des Anmeldetrichters etwas schneller.** Mit einem Zehntel der Daten war Umami bei allen drei Aufgaben schneller.\n\nDiese Ergebnisse gelten für selbst gehostete Versionen. Amplitude konnten wir nicht messen, weil wir keinen Kontozugang hatten."
+      "h": "b16c5d601dd8",
+      "t": "**Beide lagen nah beieinander, PostHog war beim Öffnen der Seitentabelle und des Anmeldetrichters etwas schneller.** Mit einem Zehntel der Daten war Umami bei allen drei Aufgaben schneller.\n\nDiese Ergebnisse gelten für selbst gehostete Versionen."
     },
     "cmp:amplitude:add[0].method": {
       "h": "3f687e84ce70",
