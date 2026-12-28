@@ -1961,7 +1961,7 @@ describe("scopedAnalyticsSql", () => {
         scoped.sql,
         scoped.args,
       );
-      const row = rows.at(0);
+      const row = rows.shift();
       if (!row) throw new Error("COUNT returned no row");
       return Number(row.n);
     };
