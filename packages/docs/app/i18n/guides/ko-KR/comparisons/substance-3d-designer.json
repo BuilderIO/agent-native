@@ -325,16 +325,16 @@
       "t": "Substance 3D Designer에서 만든 돌 머티리얼을 연결된 블록으로 표시한 모습, 원기둥에 적용한 모습, 평면 이미지"
     },
     "orig:substance-3d-designer:perf.summary": {
-      "h": "407c464604ff",
-      "t": "**Designer가 세 가지 작업을 모두 MaterialCraft Mac 앱보다 더 빨리 마쳤습니다.** 값을 하나 바꾼 뒤 컬러 맵이 업데이트되는 데 Designer에서는 약 0.5초, MaterialCraft에서는 1.5초가 걸렸습니다. Material Maker의 비교에는 MaterialCraft 웹 버전을 사용했기 때문에 여기서는 속도 등급이 없습니다."
+      "h": "d5c97dfe178f",
+      "t": "**Designer가 세 가지 작업을 모두 MaterialCraft Mac 앱보다 더 빨리 마쳤습니다.** 값을 하나 바꾼 뒤 컬러 맵이 업데이트되는 데 Designer에서는 약 0.5초, MaterialCraft에서는 1.5초가 걸렸습니다. Material Maker를 Designer와 직접 비교해 시간을 측정하지 않았으므로 여기서는 속도 등급이 없습니다."
     },
     "orig:substance-3d-designer:perf.scope": {
       "h": "c6f60f9b9ed8",
       "t": "Mac 한 대에서 4,096 × 4,096 픽셀로 세 라운드 측정 · 2026년 12월 27일"
     },
     "orig:substance-3d-designer:perf.method": {
-      "h": "8eb6f508c804",
-      "t": "2026년 12월 27일에 메모리가 16 GB이고 macOS 26.6.2를 실행 중인 M4 Mac 한 대에서 Substance 3D Designer 16.1.2와 MaterialCraft 0.5.0을 실행했습니다. 두 앱 모두 4,096 × 4,096 픽셀에서 작동했습니다. 세 라운드에 걸쳐 어느 앱이 먼저 실행될지 번갈아 정했고 각 작업의 중간 측정 시간을 사용했습니다. 편집 시간은 숫자를 적용하는 키를 누른 시점부터 최종 컬러 맵이 업데이트될 때까지 측정했습니다. Designer에서는 Return 키, MaterialCraft에서는 숫자 자체를 입력하는 키가 해당합니다."
+      "h": "d6758cf26684",
+      "t": "2026년 12월 27일에 메모리가 16 GB이고 macOS 26.6.2를 실행 중인 M4 Mac 한 대에서 Substance 3D Designer 16.1.2와 MaterialCraft Mac 앱(0.5.0)을 실행했습니다. 두 앱 모두 4,096 × 4,096 픽셀에서 작동했습니다. 세 라운드에 걸쳐 어느 앱이 먼저 실행될지 번갈아 정했고 각 작업의 중간 측정 시간을 사용했습니다. 편집 시간은 숫자를 적용하는 키를 누른 시점부터 최종 컬러 맵이 업데이트될 때까지 측정했습니다. Designer에서는 Return 키, MaterialCraft에서는 숫자 자체를 입력하는 키가 해당합니다."
     },
     "orig:substance-3d-designer:perf.limits": {
       "h": "0b6c7ea4325f",
@@ -453,12 +453,12 @@
       "t": "GitHub, 2026"
     },
     "cmp:substance-3d-designer:trial.summary": {
-      "h": "407c464604ff",
-      "t": "**Designer가 세 가지 작업을 모두 MaterialCraft Mac 앱보다 더 빨리 마쳤습니다.** 값을 하나 바꾼 뒤 컬러 맵이 업데이트되는 데 Designer에서는 약 0.5초, MaterialCraft에서는 1.5초가 걸렸습니다. Material Maker의 비교에는 MaterialCraft 웹 버전을 사용했기 때문에 여기서는 속도 등급이 없습니다."
+      "h": "d5c97dfe178f",
+      "t": "**Designer가 세 가지 작업을 모두 MaterialCraft Mac 앱보다 더 빨리 마쳤습니다.** 값을 하나 바꾼 뒤 컬러 맵이 업데이트되는 데 Designer에서는 약 0.5초, MaterialCraft에서는 1.5초가 걸렸습니다. Material Maker를 Designer와 직접 비교해 시간을 측정하지 않았으므로 여기서는 속도 등급이 없습니다."
     },
     "cmp:substance-3d-designer:trial.method": {
-      "h": "f15b633342b6",
-      "t": "2026년 12월 27일에 메모리가 16 GB이고 macOS 26.6.2를 실행 중인 M4 Mac 한 대에서 Substance 3D Designer 16.1.2와 MaterialCraft 0.5.0을 실행했습니다. 두 앱 모두 4,096 × 4,096 픽셀에서 작동했습니다. 세 라운드에 걸쳐 어느 앱이 먼저 실행될지 번갈아 정했고 각 작업의 중간 측정 시간을 사용했습니다. 편집 시간은 숫자를 적용하는 키를 누른 시점부터 최종 컬러 맵이 업데이트될 때까지 측정했습니다. Designer에서는 Return 키, MaterialCraft에서는 숫자 자체를 입력하는 키가 해당합니다. MaterialCraft는 512픽셀 미리보기로 시작합니다. Designer와 맞추기 위해 크기를 키웠으므로 MaterialCraft는 기본 설정에서 더 빠르게 느껴질 수 있습니다. 해상도가 달랐던 이전 실행 결과는 제외했습니다. Material Maker는 Linux에서 MaterialCraft 웹 버전과 비교해 테스트했습니다. Designer 테스트에서는 MaterialCraft Mac 앱을 사용했기 때문에 Material Maker를 같은 척도에 둘 수 없습니다."
+      "h": "e0c07a0f02ca",
+      "t": "2026년 12월 27일에 메모리가 16 GB이고 macOS 26.6.2를 실행 중인 M4 Mac 한 대에서 Substance 3D Designer 16.1.2와 MaterialCraft Mac 앱(0.5.0)을 실행했습니다. 두 앱 모두 4,096 × 4,096 픽셀에서 작동했습니다. 세 라운드에 걸쳐 어느 앱이 먼저 실행될지 번갈아 정했고 각 작업의 중간 측정 시간을 사용했습니다. 편집 시간은 숫자를 적용하는 키를 누른 시점부터 최종 컬러 맵이 업데이트될 때까지 측정했습니다. Designer에서는 Return 키, MaterialCraft에서는 숫자 자체를 입력하는 키가 해당합니다. MaterialCraft는 512픽셀 미리보기로 시작합니다. Designer와 맞추기 위해 크기를 키웠으므로 MaterialCraft는 기본 설정에서 더 빠르게 느껴질 수 있습니다. 해상도가 달랐던 이전 실행 결과는 제외했습니다. Material Maker는 Linux에서 MaterialCraft 웹 버전과 비교해 테스트했습니다. Designer 테스트에서는 MaterialCraft Mac 앱을 사용했기 때문에 Material Maker를 같은 척도에 둘 수 없습니다."
     },
     "cmp:substance-3d-designer:qa[0][0]": {
       "h": "b15c561718ba",
