@@ -220,6 +220,10 @@
       "h": "25c23df5bcad",
       "t": "Agent-Native Mail 图片：展示的是我们的 Priority Inbox 和 Unanswered questions 模组。"
     },
+    "orig:superhuman:win.alt": {
+      "h": "3704bde793b8",
+      "t": "Superhuman 显示一封附有 PDF 的周五潮汐时间邮件"
+    },
     "orig:superhuman:plans": {
       "h": "67c6243162de",
       "t": "Superhuman Mail 没有免费方案。Starter 每人每月 $30，按年付费则每月 $25。Business 每月 $40，按年付费则每月 $33，并提供自动起草邮件和询问邮件内容的功能。美国价格，已于 2026 年 12 月核实。"

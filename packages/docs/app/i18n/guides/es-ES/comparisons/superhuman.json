@@ -220,6 +220,10 @@
       "h": "25c23df5bcad",
       "t": "Imágenes de Agent-Native Mail: se muestran con nuestros mods Priority Inbox y Unanswered questions."
     },
+    "orig:superhuman:win.alt": {
+      "h": "3704bde793b8",
+      "t": "Superhuman muestra un mensaje sobre las mareas del viernes con un PDF adjunto"
+    },
     "orig:superhuman:plans": {
       "h": "67c6243162de",
       "t": "Superhuman Mail no tiene un plan gratuito. Starter cuesta $30 por persona al mes, o $25 al mes con facturación anual. Business cuesta $40, o $33 al mes con facturación anual, e incluye borradores automáticos y preguntas sobre su correo. Precios de EE. UU., comprobados en diciembre de 2026."

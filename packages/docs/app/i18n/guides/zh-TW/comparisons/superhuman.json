@@ -591,6 +591,10 @@
     "cmp:superhuman:trial.gn[Agent-Native Mail]": {
       "h": "267f5b8057eb",
       "t": "Mail 的優勢在於搜尋。它的 C 級接近 D 級，但排除任何一輪，仍能保持在 C 級。"
+    },
+    "orig:superhuman:win.alt": {
+      "h": "3704bde793b8",
+      "t": "Superhuman 顯示一封附有 PDF 的週五潮汐時間郵件"
     }
   }
 }

@@ -6,6 +6,12 @@ export const superhuman: OriginalGuide = {
   slug: "superhuman",
   name: "Superhuman",
   icon: "/store-preview/brands/superhuman.png",
+  window: {
+    src: "/store-preview/guides/superhuman/tide-times.png",
+    width: 1460,
+    height: 640,
+    alt: "Superhuman showing a message about Friday’s tide times with a PDF attached",
+  },
   slides: [],
   interfaceLink: {
     text: "See Superhuman on its site",
