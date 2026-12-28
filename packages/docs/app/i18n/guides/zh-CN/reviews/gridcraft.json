@@ -827,6 +827,10 @@
     "rev:gridcraft:story:formulas.b[6].t[0]": {
       "h": "5234c2877741",
       "t": "在该报告中，GridCraft 将德语格式的 107,689 读成了大 1000 倍的数字，还把 1/4 当作 1 月 4 日，而不是 4 月 1 日。公式名称必须使用英文，所以即使您习惯输入 SUMME，也要输入 SUM。"
+    },
+    "rev:gridcraft:story:charts.clip.alt": {
+      "h": "d81fbd160aca",
+      "t": "GridCraft 表格中选中了虚构的 Month 和 Sales 表，Insert 和 Clustered Column 会在数据旁创建 Sales 柱状图，然后撤销并重新选定表格恢复到初始选定范围"
     }
   }
 }
