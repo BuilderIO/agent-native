@@ -503,6 +503,10 @@
     "hl:audacity[1].source": {
       "h": "0a1dccdc95a6",
       "t": "Audacity Forum, 2026"
+    },
+    "rev:audacity:story:steady-noise.clip.alt": {
+      "h": "bea95ea1f310",
+      "t": "Mac용 Audacity 4.0.2에서 생성한 팟캐스트 인트로 트랙에 60Hz 험과 가상의 내레이션이 있고, 험만 있는 리드인을 선택해 노이즈 프로필을 얻고 Noise Reduction을 적용하면 내레이션을 유지한 채 험 밴드가 얇아지며, 실행 취소하면 두꺼운 험 파형으로 복원됩니다"
     }
   }
 }
