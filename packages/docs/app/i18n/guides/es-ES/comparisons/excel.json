@@ -761,12 +761,12 @@
       "t": "LibreOffice Calc ejecuta algunas si lo permites en sus ajustes de seguridad. GenOffice Sheets y GridCraft no pueden ejecutar macros de Excel. Sus herramientas de línea de comandos conservaron las macros en los archivos que editamos."
     },
     "cmp:excel:fb[0].love": {
-      "h": "6d51866c851d",
-      "t": "**Probar una idea rápidamente.** Una persona dice que nada supera poder pensar, hacer un cambio y ver el resultado."
+      "h": "2abac4dd76d4",
+      "t": "**Probar una idea rápidamente** y ver el resultado conforme cambian los números."
     },
     "cmp:excel:fb[0].miss": {
-      "h": "78c6b14d6ad3",
-      "t": "**Macros que funcionan en todos los ordenadores.** Una persona dice que las macros de colegas en Windows siguen fallando regularmente en su Mac."
+      "h": "48099d2e300c",
+      "t": "**Macros que funcionan entre plataformas.** Las macros de Windows pueden fallar en un Mac."
     },
     "cmp:excel:fb[0].q[0].text": {
       "h": "60ea0c5d885a",
@@ -789,8 +789,8 @@
       "t": "Que **gestiona las hojas de cálculo cotidianas**. Algunas personas también dicen que puede abrir sus archivos de Excel."
     },
     "cmp:excel:fb[1].miss": {
-      "h": "ca532b4fa634",
-      "t": "**Funciones de Excel que no están**, y una interfaz más sencilla. Una persona encontró Calc lenta y propensa a cerrarse en hojas grandes."
+      "h": "23035ed0d9d0",
+      "t": "**Más funciones de Excel**, una interfaz más sencilla y mejor estabilidad con archivos grandes."
     },
     "cmp:excel:fb[2].love": {
       "h": "8bbf03ac22c4",
@@ -809,20 +809,20 @@
       "t": "Opiniones de la tienda de aplicaciones de Linux, 2026"
     },
     "cmp:excel:fb[3].love": {
-      "h": "b931b7b42315",
-      "t": "Un bloguero la usa a menudo y le gustan sus **gráficos y PivotTables**."
+      "h": "78d163552e47",
+      "t": "**Gráficos y tablas dinámicas** para resumir datos."
     },
     "cmp:excel:fb[3].miss": {
-      "h": "d4ba7d23d99e",
-      "t": "**Gráficos que caben en un PDF.** Una persona tuvo un gráfico cortado cuando convirtió un libro en un PDF con la herramienta de línea de comandos de GenOffice."
+      "h": "4b869b5e9457",
+      "t": "**Exportaciones a PDF que mantienen los gráficos intactos.** La conversión desde la línea de comandos puede recortar un gráfico."
     },
     "cmp:excel:fb[4].love": {
-      "h": "885598f6cf7b",
-      "t": "Un desarrollador que crea con ella la llama **muy potente**."
+      "h": "04deac0d9a64",
+      "t": "**Un potente motor de hojas de cálculo** para desarrolladores."
     },
     "cmp:excel:fb[4].miss": {
-      "h": "89e671744d23",
-      "t": "El mismo desarrollador la encontró difícil de usar y quiso **mejor documentación**."
+      "h": "1061dff6ede3",
+      "t": "**Documentación más clara** para integrar el motor."
     },
     "cmp:excel:fb[4].q[0].text": {
       "h": "9e7f746b9979",

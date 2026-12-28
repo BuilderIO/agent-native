@@ -337,8 +337,8 @@
       "t": "El informe sobre el tamaño de los archivos"
     },
     "rev:texturecraft:rep:fb[0].miss": {
-      "h": "370b2c93eeca",
-      "t": "**Problemas de inicio y control del pincel.** Un usuario de Windows no pudo iniciar tres versiones anteriores. Otro comenta que cuesta cambiar el tamaño del pincel con un lápiz sin cambiar también la dureza."
+      "h": "852abd80ffe9",
+      "t": "**Control más sencillo del pincel con un lápiz óptico.** Las primeras versiones de Windows también registraron informes de fallos al iniciar."
     },
     "rev:texturecraft:rep:fb[0].q[0].text": {
       "h": "6344b8813616",

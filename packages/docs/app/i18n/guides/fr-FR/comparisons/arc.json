@@ -145,8 +145,8 @@
       "t": "**Vos extensions Chrome restent de côté.** Zen utilise les modules complémentaires Firefox et n'a pas d'application pour téléphone."
     },
     "alt:arc:app:zen.slides[0].alt": {
-      "h": "15ca3e86dae9",
-      "t": "Écran Manage Spaces de Zen, avec un espace Personal et un espace Work, chacun affichant des onglets différents"
+      "h": "805319185363",
+      "t": "Zen Spaces affiche Personal et Work côte à côte, chacun avec ses propres onglets."
     },
     "alt:arc:app:zen.rev.intro": {
       "h": "2c4b17eac71a",
@@ -173,10 +173,6 @@
       "t": "**Vos extensions Chrome ne vous suivent pas.** Beaucoup ont une version Firefox, mais pas toutes. Une personne qui a changé de navigateur et y est restée indique que certaines extensions sont parfois moins bonnes."
     },
     "alt:arc:app:zen.rev.bad[1]": {
-      "h": "2af3a84e8fff",
-      "t": "**Testez votre service de streaming avant de changer.** Zen a lu des vidéos protégées sur un Mac, mais nous n'avons pas vérifié Netflix."
-    },
-    "alt:arc:app:zen.rev.bad[2]": {
       "h": "3d515abb0cb3",
       "t": "**Les sites interactifs semblaient incorrects dans Zen pour une personne revenue à Arc, et Zen consomme parfois beaucoup de mémoire pour une autre.**"
     },
@@ -265,8 +261,8 @@
       "t": "Brave avec cinq onglets dans la barre latérale gauche, affichant un magazine fictif appelé Larkhollow Journal, avec des photos d’un lac, d’un sommet de montagne et d’un phare côtier"
     },
     "alt:arc:app:brave.slides[1].alt": {
-      "h": "14a8395c5b4c",
-      "t": "Brave Shields au-dessus des Cosmic Cliffs de Webb sur une page de la NASA, indiquant quatre traqueurs, publicités et autres éléments bloqués."
+      "h": "9681019f0f6a",
+      "t": "Brave Shields est activé sur l’article Wikipédia consacré à la photosynthèse et indique zéro élément bloqué."
     },
     "alt:arc:app:brave.slides[2].alt": {
       "h": "46833aaba8a3",
@@ -485,8 +481,8 @@
       "t": "**Choisissez Zen en premier** si vous utilisiez Arc pour ses espaces, ses onglets épinglés et ses aperçus de liens.\n\n**Choisissez Brave** si vous dépendez d’une extension Chrome ou si vous voulez utiliser le même navigateur sur votre téléphone.\n\n**Envisagez Dia** si les mots de passe et les extensions comptent le plus. The Browser Company indique que Dia importe les deux depuis Arc. Nous n’avons ni testé ni chronométré ce transfert."
     },
     "cmp:arc:method": {
-      "h": "6413b9449a6a",
-      "t": "Dernière mise à jour : décembre 2026. Le tableau des fonctionnalités couvre Arc, Zen et Brave. Ses réponses proviennent des sites web, de la documentation, des notes de version et du code public des éditeurs, ainsi que de rapports publiés sur Arc. Nous avons testé nous-mêmes Brave 1.101.68 le 23 décembre 2026 pour les anciens onglets, les aperçus de liens et l’ouverture des liens dans un espace choisi. Nous avons essayé Glance de Zen dans Zen 1.27.1b nous-mêmes le 23 décembre 2026 : Maj-clic a ouvert notre lien de test par-dessus la page. Dans Zen 1.28b sur Mac, nous avons utilisé un script pour créer un espace et une règle correspondant à une partie d’une adresse web. Nous avons vérifié où les liens s’ouvraient, sans configurer la règle dans les Réglages. Nous n’avons pas pu confirmer ce qui se passe lorsqu’on clique sur un lien non correspondant dans une page. Le 27 décembre, nous avons aussi lu des vidéos de test publiques Widevine sur un Mac dans Zen 1.28b, une version ultérieure à la compilation 1.27.1b que nous avons examinée, et dans Brave 1.101.68. Tout ce qui concerne la fermeture d’Arc provient du site de son éditeur, lu le jour de sa fermeture. Arc était déjà fermé, nous n’avons donc pas pu essayer de transférer de vrais espaces Arc vers Zen. La note de compatibilité mesure si les titres de signets modifiés et les dossiers ont survécu à l’exportation et à l’importation sur 20 liens de projet. Nous avons laissé les signets et la synchronisation entre ordinateurs hors du tableau des fonctionnalités, car nous n’avons pas pu les vérifier dans Arc. Ce que Zen importe provient de ses notes de version et de son code source. La liste reflète ce que veulent certains utilisateurs d’Arc, comme transférer les espaces Arc, ces notes diffèrent donc de celles de notre page Chrome. La vérification vidéo ne couvre que Mac. Le « non » de Brave pour les espaces Arc provient du code d’importation Mac de la version 1.101.67. Nous avons aussi ouvert les fenêtres d’import de Zen 1.28b et de Brave 1.101.68. Deux lignes n’accordent aucun point à Arc. Nous n’avons pas pu vérifier la lecture Netflix, et l’importation des espaces depuis Arc ne s’applique qu’aux navigateurs vers lesquels vous migrez."
+      "h": "53b455e7e249",
+      "t": "Dernière mise à jour en décembre 2026. Le tableau comparatif couvre Arc, Zen et Brave. Ses réponses proviennent des sites des éditeurs, de la documentation, des notes de version, du code public et d’articles publiés sur Arc. Nous avons testé nous-mêmes Brave 1.101.68 le 23 décembre 2026 pour les anciens onglets, les aperçus de liens et l’ouverture de liens dans un espace choisi. Nous avons testé Glance de Zen dans Zen 1.27.1b le 23 décembre 2026 : Maj-clic a ouvert notre lien de test par-dessus la page. Dans Zen 1.28b sur Mac, nous avons utilisé un script pour créer un espace et une règle correspondant à une partie d’adresse web. Nous avons vérifié où les liens s’ouvraient, sans configurer la règle via les réglages. Nous n’avons pas pu confirmer ce qui se passe lorsqu’on clique sur un lien ne correspondant pas à la règle dans une page. Le 27 décembre, nous avons aussi lu des vidéos de test Widevine publiques sur Mac dans Zen 1.28b, une version plus récente que la build 1.27.1b évaluée, et dans Brave 1.101.68. Tout ce qui concerne la fermeture d’Arc provient du site de son éditeur, consulté le jour de la fermeture. Arc étant déjà fermé, nous n’avons pas pu essayer de transférer de vrais espaces Arc vers Zen. La note de compatibilité mesure si les titres et dossiers de favoris modifiés survivent à l’export et à l’import sur 20 liens de projet. Nous avons exclu les favoris et la synchronisation entre ordinateurs du tableau comparatif, car nous ne pouvions pas les vérifier dans Arc. Ce que Zen importe provient de ses notes de version et de son code source. La liste reflète ce que recherchent certains utilisateurs d’Arc, comme récupérer les espaces Arc, si bien que ces notes diffèrent de celles de notre page Chrome. Le test vidéo concerne uniquement Mac. Le non de Brave pour les espaces Arc provient du code d’import Mac de la version 1.101.67. Nous avons aussi ouvert les fenêtres d’importation dans Zen 1.28b et Brave 1.101.68. Deux lignes n’attribuent aucun point à Arc. Nous n’avons pas pu vérifier la lecture vidéo protégée dans Arc, et l’importation d’espaces depuis Arc ne s’applique qu’aux navigateurs vers lesquels vous migrez."
     },
     "cmp:arc:row:a-space-for-each-project.note": {
       "h": "7954db48262c",
@@ -529,8 +525,8 @@
       "t": "Zen : cela s’appelle aussi Boosts. Brave : avec une extension."
     },
     "cmp:arc:row:netflix-and-other-protected-video.note": {
-      "h": "7643e4f49e05",
-      "t": "Zen et Brave ont lu des vidéos protégées sur un Mac. Dans Brave, activez d'abord Widevine. Nous n'avons pas vérifié Netflix. Arc ne permet plus de se connecter."
+      "h": "37c00b9308b5",
+      "t": "Zen et Brave ont lu les échantillons vidéo protégés. Dans Brave, activez d’abord Widevine. Arc ne permet plus de se connecter."
     },
     "cmp:arc:row:your-arc-spaces-imported.note": {
       "h": "486d4bfa5dbb",
@@ -541,8 +537,8 @@
       "t": "**Sa façon de concevoir les onglets.**"
     },
     "cmp:arc:fb[0].miss": {
-      "h": "381f383c96dc",
-      "t": "**Une personne n’aime pas que les onglets disparaissent pendant les longs projets.**"
+      "h": "22694024937b",
+      "t": "**Des onglets qui restent ouverts** tout au long d’un projet de longue haleine."
     },
     "cmp:arc:fb[0].q[0].text": {
       "h": "27dca654fec0",
@@ -573,8 +569,8 @@
       "t": "**On dirait Arc.**"
     },
     "cmp:arc:fb[1].miss": {
-      "h": "ef7c5cd8b8bb",
-      "t": "**Utilisation élevée de la mémoire et ralentissements.** Un propriétaire de M1 Max a trouvé Zen lent. Un autre a indiqué qu'il fonctionnait bien sur un ordinateur plus ancien."
+      "h": "8061a317aff7",
+      "t": "**Une consommation mémoire réduite.** Les retours sur la vitesse varient, même sur des ordinateurs puissants."
     },
     "cmp:arc:fb[1].q[0].text": {
       "h": "ee82122657af",
@@ -801,12 +797,12 @@
       "t": "Mastodon, 2026"
     },
     "alt:arc:app:zen.slides[1].alt": {
-      "h": "075fedb677a3",
-      "t": "Défilement du guide de Yellowstone du National Park Service dans Zen Browser."
+      "h": "0b287a7056cd",
+      "t": "Ouverture d’un lien dans un panneau Glance par-dessus un guide de Yosemite dans Zen, puis fermeture."
     },
     "alt:arc:app:zen.slides[1].clip.alt": {
-      "h": "075fedb677a3",
-      "t": "Défilement du guide de Yellowstone du National Park Service dans Zen Browser."
+      "h": "0b287a7056cd",
+      "t": "Ouverture d’un lien dans un panneau Glance par-dessus un guide de Yosemite dans Zen, puis fermeture."
     },
     "cmp:arc:row:netflix-and-other-protected-video.why[0]": {
       "h": "9c4839f2497c",

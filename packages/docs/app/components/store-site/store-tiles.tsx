@@ -182,7 +182,10 @@ export function FeatureCard({
   const ratio = shape ? shape.width / shape.height : frameRatio;
   const tall = ratio < frameRatio;
   const clip = video && image && (
-    <div className="w-full rounded-[inherit]">
+    <div
+      className="mx-auto w-full rounded-[inherit]"
+      style={tall ? { width: (ratio / frameRatio) * 100 + "%" } : undefined}
+    >
       <StoreVideo
         clip={video}
         poster={image}
@@ -237,7 +240,7 @@ export function FeatureCard({
       )}
     </>
   );
-  // Every picture spans the card from its top edge. Tall ones lose their bottom
+  // Videos fit the frame so toolbars stay visible. Tall stills lose their bottom
   // edge, and wide ones leave a little space below, so pictures, names and
   // text line up across a row. The hero's text is beside its picture, on one surface.
   const content = compact ? (

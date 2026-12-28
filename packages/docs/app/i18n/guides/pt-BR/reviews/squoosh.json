@@ -293,8 +293,8 @@
       "t": "Editor web do Squoosh"
     },
     "rev:squoosh:rep:fb[0].love": {
-      "h": "661e17686d51",
-      "t": "Um usuário prefere **a qualidade de imagem do TinyPNG** à do Photoshop com o mesmo tamanho de arquivo."
+      "h": "ab76360fb3b2",
+      "t": "**Qualidade de imagem em arquivos pequenos.**"
     },
     "rev:squoosh:rep:fb[0].q[0].text": {
       "h": "7ab6283c6aea",
@@ -313,12 +313,12 @@
       "t": "Hacker News, 2024"
     },
     "rev:squoosh:rep:fb[1].love": {
-      "h": "25aecceea649",
-      "t": "Um usuário gosta **do layout para reduzir imagens grandes**."
+      "h": "ea144a4299f7",
+      "t": "**Uma forma fácil de reduzir imagens grandes** comparando os resultados."
     },
     "rev:squoosh:rep:fb[1].miss": {
-      "h": "05ad9057d936",
-      "t": "Um usuário diz que **a quantidade de configurações pode parecer exagerada**."
+      "h": "51f86ad66380",
+      "t": "**Controles mais simples.** A quantidade de configurações pode assustar."
     },
     "rev:squoosh:rep:fb[1].q[0].text": {
       "h": "dfd90e783304",

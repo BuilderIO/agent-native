@@ -601,8 +601,8 @@
       "t": "O DeckCraft e o Google Slides não são compatíveis com arquivos PPTM. Se você tiver uma cópia PPTX sem macros, use-a. No PowerPoint para Mac, uma macro que escrevemos foi executada após o aviso habitual e continuou no arquivo depois de salvá-lo. Não testamos macros criadas no Windows."
     },
     "cmp:powerpoint:fb[0].love": {
-      "h": "31353397a24e",
-      "t": "As pessoas gostam do PowerPoint por **diagramas rápidos** e por alinhar coisas. Uma pessoa na academia o chama de \"a melhor ferramenta para preparar apresentações de pesquisa\"."
+      "h": "330ca97871f9",
+      "t": "**Diagramas rápidos** e ferramentas para alinhar objetos."
     },
     "cmp:powerpoint:fb[0].miss": {
       "h": "ef1d8ebda256",
@@ -625,8 +625,8 @@
       "t": "Hacker News, 2026"
     },
     "cmp:powerpoint:fb[1].love": {
-      "h": "78335dcdc0c0",
-      "t": "Um fã gosta de **como o DeckCraft lida com arquivos do PowerPoint** em um laptop modesto."
+      "h": "382c57d6616b",
+      "t": "**Trabalhar com arquivos do PowerPoint** em um notebook modesto."
     },
     "cmp:powerpoint:fb[1].miss": {
       "h": "c171427715df",
@@ -661,8 +661,8 @@
       "t": "Desenvolvedores elogiam a **exportação em PDF do Open Slide** e a ideia por trás dela. O elogio que citamos vem de sua lista pública de problemas."
     },
     "cmp:powerpoint:fb[2].miss": {
-      "h": "8c2f5d39ba59",
-      "t": "Duas pessoas relatam **animações perdidas no caminho para o PowerPoint**, e outra diz que tabelas são difíceis de editar lá. Esses relatos vêm da lista pública de problemas do Open Slide, onde as pessoas vão quando algo quebra."
+      "h": "fb9c9dd8ad32",
+      "t": "**Tabelas editáveis e animações intactas** ao exportar para PowerPoint. Os relatos vêm da lista pública de issues do Open Slide."
     },
     "cmp:powerpoint:fb[2].q[0].text": {
       "h": "00f1420728a2",

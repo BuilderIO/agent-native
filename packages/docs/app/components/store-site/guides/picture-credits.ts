@@ -76,10 +76,7 @@ credit(
   "/store-preview/guides/squoosh/squoosh-quality.webp",
 );
 credit(
-  {
-    text: "Yellowstone National Park, National Park Service",
-    href: "https://www.nps.gov/yell/index.htm",
-  },
+  [works.halfDome, works.yosemitePark],
   "/store-preview/apps/zen-clip.mp4",
   "/store-preview/apps/zen-clip.webp",
 );
@@ -91,13 +88,7 @@ credit(
   "/store-preview/guides/brave/brave-vertical-tabs.mp4",
   "/store-preview/guides/brave/brave-vertical-tabs.webp",
 );
-credit(
-  {
-    text: "Wikivoyage and Nick Csakany",
-    href: "/store-preview/apps/CREDITS.txt",
-  },
-  "/store-preview/apps/brave.webp",
-);
+credit(works.photosynthesis, "/store-preview/apps/brave.webp");
 credit(
   {
     text: "Wikivoyage, Ximonic, Inkey and Lukas Beck",
@@ -1193,12 +1184,9 @@ credit(
   "/store-preview/guides/photocraft/photocraft-paint-strokes.webp",
 );
 credit(
-  {
-    text: "Cosmic Cliffs · NASA, ESA, CSA, STScI",
-    href: "https://science.nasa.gov/asset/webb/cosmic-cliffs-in-the-carina-nebula-nircam-image/",
-  },
+  works.photosynthesis,
   "/store-preview/guides/google-chrome/brave-shields.webp",
-  "/store-preview/guides/google-chrome/brave-shields.webp?v=c12fa66997",
+  "/store-preview/guides/google-chrome/brave-shields.webp?v=9713ec673f",
 );
 credit(
   {
@@ -1229,3 +1217,8 @@ credit(
   },
   "/store-preview/guides/google-chrome/firefox-picture-in-picture.webp",
 );
+credit(
+  [works.halfDome, works.yosemitePark],
+  "/store-preview/guides/arc/zen-glance.webp",
+);
+credit(works.yosemitePark, "/store-preview/guides/arc/zen-spaces.webp");

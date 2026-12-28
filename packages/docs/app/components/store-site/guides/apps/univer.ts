@@ -352,8 +352,8 @@ export const univer: AppGuide = {
   reports: [
     {
       name: "Univer Sheets",
-      love: "One developer who builds with it calls it **very powerful**.",
-      miss: "The same developer found it hard to use and wanted **better documentation**.",
+      love: "**A powerful spreadsheet engine** for developers.",
+      miss: "**Clearer documentation** for integrating the engine.",
       quotes: [
         {
           text: "My experience with it has been that it’s very powerful, but quite difficult to use due to the boilerplate involved, the lacking documentation, and the fact that it seems to be developed mainly for the Chinese market.",

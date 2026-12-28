@@ -52,6 +52,11 @@
       "repo": "cjpais/Handy"
     },
     {
+      "id": "anarlog",
+      "name": "Anarlog",
+      "repo": "fastrepl/anarlog"
+    },
+    {
       "id": "meetily",
       "name": "Meetily Community",
       "repo": "Zackriya-Solutions/meetily"
@@ -60,6 +65,11 @@
       "id": "openwhispr",
       "name": "OpenWhispr",
       "repo": "OpenWhispr/openwhispr"
+    },
+    {
+      "id": "kdenlive",
+      "name": "Kdenlive",
+      "repo": "KDE/kdenlive"
     },
     {
       "id": "audacity",
@@ -3535,6 +3545,22 @@
       "title": "Tame sibilance",
       "summary": "Soften harsh S and SH sounds in a voice recording.",
       "url": "https://www.agent-native.com/apps/mods/audacity-tame-sibilance/",
+      "status": "desktop"
+    },
+    {
+      "id": "kdenlive-cut-pauses",
+      "app": "kdenlive",
+      "title": "Cut the pauses",
+      "summary": "Make a tighter copy of your timeline with the silent gaps removed.",
+      "url": "https://www.agent-native.com/apps/mods/kdenlive-cut-pauses/",
+      "status": "desktop"
+    },
+    {
+      "id": "kdenlive-vertical-copy",
+      "app": "kdenlive",
+      "title": "Make a vertical copy",
+      "summary": "Turn a wide project into a 9:16 copy you can still adjust clip by clip.",
+      "url": "https://www.agent-native.com/apps/mods/kdenlive-vertical-copy/",
       "status": "desktop"
     },
     {

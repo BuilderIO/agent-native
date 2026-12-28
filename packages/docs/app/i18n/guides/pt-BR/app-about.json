@@ -1695,6 +1695,22 @@
     "app:anicraft:features.3": {
       "h": "1e50a7ade8ae",
       "t": "Crie movimentos automaticamente entre poses-chave"
+    },
+    "app:kdenlive:overview": {
+      "h": "2063849a1267",
+      "t": "Edite vídeos em uma linha do tempo multipista em um Mac com chip da Apple."
+    },
+    "app:kdenlive:features.0": {
+      "h": "f1a6bcfe265d",
+      "t": "Corte vídeos em várias faixas"
+    },
+    "app:kdenlive:features.1": {
+      "h": "bb6d20f88c63",
+      "t": "Misture diálogos e música"
+    },
+    "app:kdenlive:features.2": {
+      "h": "39e62054e902",
+      "t": "Adicione legendas"
     }
   }
 }

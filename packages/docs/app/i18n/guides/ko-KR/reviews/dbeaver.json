@@ -257,8 +257,8 @@
       "t": "**DataGrip은 SQL 자동 완성 기능이 좋다는 평가를 받습니다.**"
     },
     "rev:dbeaver:rep:fb[0].miss": {
-      "h": "1b79e35003dc",
-      "t": "**한 사용자는 DataGrip을 켜는 일을 오래된 자동차에 시동 거는 것에 비유합니다.**"
+      "h": "a7d67afac47c",
+      "t": "**더 빠른 실행.** DataGrip이 열리기를 기다리는 것은 답답할 수 있습니다."
     },
     "rev:dbeaver:rep:fb[0].q[0].text": {
       "h": "0040abf4995d",
@@ -277,12 +277,12 @@
       "t": "Hacker News, 2026"
     },
     "rev:dbeaver:rep:fb[1].love": {
-      "h": "a6ad2c77df0f",
-      "t": "**한 사용자는 TablePlus의 디자인과 빠른 속도를 칭찬합니다.**"
+      "h": "809d420b2f33",
+      "t": "빠르게 반응하는 **세련된 인터페이스**."
     },
     "rev:dbeaver:rep:fb[1].miss": {
-      "h": "d37013cccf48",
-      "t": "**한 사용자는 무료 버전의 탭 개수 제한이 불편하다고 합니다.**"
+      "h": "ff3257630646",
+      "t": "무료 버전에서 **더 많은 탭 열기**."
     },
     "rev:dbeaver:rep:fb[1].q[0].text": {
       "h": "65a167ec0b46",
@@ -301,8 +301,8 @@
       "t": "Hacker News, 2023"
     },
     "rev:dbeaver:rep:fb[2].love": {
-      "h": "4d1735fab123",
-      "t": "**한 사용자는 DBeaver에서 여러 데이터베이스에 연결할 수 있는 점을 좋아합니다.**"
+      "h": "5fe75af21cfe",
+      "t": "한 앱에서 **여러 데이터베이스에 연결하기**."
     },
     "rev:dbeaver:rep:fb[2].miss": {
       "h": "d35b8c57071e",

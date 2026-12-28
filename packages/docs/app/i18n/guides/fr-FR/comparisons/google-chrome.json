@@ -145,8 +145,8 @@
       "t": "**Brave a sa propre synchronisation.** Si vous voulez que vos onglets soient sur votre téléphone, vous aurez également besoin de Brave. Une personne déclare également avoir vu plus de contrôles indiquant qu’elle est humaine."
     },
     "alt:google-chrome:app:brave.slides[0].alt": {
-      "h": "14a8395c5b4c",
-      "t": "Brave Shields au-dessus des Cosmic Cliffs de Webb sur une page de la NASA, indiquant quatre traqueurs, publicités et autres éléments bloqués."
+      "h": "9681019f0f6a",
+      "t": "Brave Shields est activé sur l’article Wikipédia consacré à la photosynthèse et indique zéro élément bloqué."
     },
     "alt:google-chrome:app:brave.slides[1].alt": {
       "h": "8fd3b09a2b2a",
@@ -277,16 +277,16 @@
       "t": "**Zen demande des modules Firefox à la place des extensions Chrome et n'a pas d'application mobile.**"
     },
     "alt:google-chrome:app:zen.slides[0].alt": {
-      "h": "a5115b13e8f0",
-      "t": "Deux pages côte à côte en Zen, une avec une photo de la Terre entière et une avec la Terre au-dessus de la Lune, et les onglets dans une barre latérale à gauche"
+      "h": "c773bac31abb",
+      "t": "Zen Split View affiche côte à côte les guides des parcs nationaux de Zion et de Yellowstone."
     },
     "alt:google-chrome:app:zen.slides[0].credit[0]": {
-      "h": "0ab9772f2aab",
-      "t": "Équipage de NASA/Apollo 17"
+      "h": "5a09f629c258",
+      "t": "Parc national de Zion · Contributeurs de Wikivoyage"
     },
     "alt:google-chrome:app:zen.slides[0].credit[1]": {
-      "h": "23a3bd8b5611",
-      "t": "NASA/Bill Anders"
+      "h": "7af0ef53ae3a",
+      "t": "Parc national de Yellowstone · Contributeurs de Wikivoyage"
     },
     "alt:google-chrome:app:zen.rev.intro": {
       "h": "6180040cb71b",
@@ -305,14 +305,10 @@
       "t": "**Vous pouvez consulter un lien sans perdre votre place.** Un coup d'œil l'ouvre sur la page sur laquelle vous vous trouvez. Fermez-le ou conservez-le sous forme d'onglet. Jusqu'à quatre pages peuvent également être placées côte à côte."
     },
     "alt:google-chrome:app:zen.rev.bad[0]": {
-      "h": "2af3a84e8fff",
-      "t": "**Testez votre service de streaming avant de changer.** Zen a lu des vidéos protégées sur un Mac, mais nous n'avons pas vérifié Netflix."
-    },
-    "alt:google-chrome:app:zen.rev.bad[1]": {
       "h": "21f735352c6d",
       "t": "**Il n'y a pas d'application pour téléphone Zen.** Vous pouvez utiliser Firefox sur votre téléphone avec le même compte Mozilla."
     },
-    "alt:google-chrome:app:zen.rev.bad[2]": {
+    "alt:google-chrome:app:zen.rev.bad[1]": {
       "h": "fe236be93f16",
       "t": "**Une personne trouvait les sites interactifs incorrects dans Zen, et une autre trouvait que Zen consommait parfois beaucoup de mémoire.**"
     },
@@ -451,10 +447,6 @@
     "alt:google-chrome:compat.table.takeaway": {
       "h": "ba98345ac5af",
       "t": "**Brave, Zen et Firefox importent les favoris de Chrome.** Zen et Firefox ont aussi repris notre mot de passe enregistré de test."
-    },
-    "alt:google-chrome:compat.table.caption": {
-      "h": "08c088797943",
-      "t": "Nous n’avons pas confirmé la prise en charge des onglets ouverts dans Zen."
     },
     "alt:google-chrome:compat.table.col[0]": {
       "h": "ef02b11f8d9e",
@@ -601,8 +593,8 @@
       "t": "Google Chrome : uniquement les annonces très intrusives. Firefox : les traqueurs connus sont bloqués automatiquement, mais il faut une extension pour bloquer les annonces elles-mêmes. Zen propose uBlock Origin, une extension gratuite, pendant la configuration lorsqu’elle est disponible. Vous pouvez refuser."
     },
     "cmp:google-chrome:row:netflix-and-other-protected-video.note": {
-      "h": "9e8bc7ad5a24",
-      "t": "Chrome, Brave et Zen ont lu des vidéos protégées sur un Mac. Dans Brave, activez d'abord Widevine. Google indique que Firefox est compatible. Nous n'avons pas vérifié Netflix."
+      "h": "5aba42757cb5",
+      "t": "Chrome, Brave et Zen ont lu les échantillons vidéo protégés. Dans Brave, activez d’abord Widevine. Google indique que Firefox est compatible."
     },
     "cmp:google-chrome:row:private-windows.note": {
       "h": "dd23d59fb0de",
@@ -629,8 +621,8 @@
       "t": "Google Chrome : Gemini. Brave : Leo. Zen désactive le chatbot fourni avec Firefox. Firefox : choisissez ChatGPT, Claude, Gemini ou un autre fournisseur dans le volet latéral, et désactivez-le dans les paramètres."
     },
     "cmp:google-chrome:fb[0].love": {
-      "h": "0cb195343ca9",
-      "t": "**Les gens aiment ces sites, ils fonctionnent tout simplement.** Une personne reste pour la synchronisation des mots de passe."
+      "h": "4fba28da2d4f",
+      "t": "**Des sites qui fonctionnent sans accroc** et des mots de passe qui restent synchronisés."
     },
     "cmp:google-chrome:fb[0].miss": {
       "h": "af47186501af",
@@ -865,12 +857,12 @@
       "t": "Spring en lecture dans une fenêtre flottante de Firefox par-dessus une recette d’okonomiyaki."
     },
     "alt:google-chrome:app:zen.slides[1].alt": {
-      "h": "075fedb677a3",
-      "t": "Défilement du guide de Yellowstone du National Park Service dans Zen Browser."
+      "h": "0b287a7056cd",
+      "t": "Ouverture d’un lien dans un panneau Glance par-dessus un guide de Yosemite dans Zen, puis fermeture."
     },
     "alt:google-chrome:app:zen.slides[1].clip.alt": {
-      "h": "075fedb677a3",
-      "t": "Défilement du guide de Yellowstone du National Park Service dans Zen Browser."
+      "h": "0b287a7056cd",
+      "t": "Ouverture d’un lien dans un panneau Glance par-dessus un guide de Yosemite dans Zen, puis fermeture."
     },
     "cmp:google-chrome:add[0].summary": {
       "h": "5a8a86ccb52d",

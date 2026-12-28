@@ -165,8 +165,8 @@
       "t": "用意するもの"
     },
     "rev:lightcraft:compat.table.takeaway": {
-      "h": "0d23a51b2cf0",
-      "t": "Agent-Native 0.2.2490·**メモリ16 GBのMac 1台で、LightCraftはソニーの61 MPのRAW写真を原寸で書き出せました。**"
+      "h": "15dad8addf0e",
+      "t": "**LightCraftはメモリ16 GBのMacで61 MPのSony RAW写真をフルサイズでエクスポートしました。**"
     },
     "rev:lightcraft:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -369,8 +369,8 @@
       "t": "LightCraft のデスクトップアプリをダウンロード"
     },
     "rev:lightcraft:rep:fb[0].love": {
-      "h": "0c16ef8d9df6",
-      "t": "1人は、**あまり学習しなくても良い結果が得られた**と話していました。2人は、高ISO撮影時のLightroomのノイズ低減を評価していました。"
+      "h": "15e97fa195c7",
+      "t": "**高ISO写真のノイズ軽減**と短い学習曲線。"
     },
     "rev:lightcraft:rep:fb[0].miss": {
       "h": "db8a97c3252c",
@@ -401,8 +401,8 @@
       "t": "Hacker News、2025年"
     },
     "rev:lightcraft:rep:fb[1].love": {
-      "h": "e974b207ec88",
-      "t": "**色を編集するための使い慣れた操作。**色補正を試した1人は、レイアウトがLightroomによく似ていると感じました。"
+      "h": "6790333ed0ee",
+      "t": "Lightroomからの移行者にとって**馴染みのあるカラー調整機能**。"
     },
     "rev:lightcraft:rep:fb[1].miss": {
       "h": "66abe1a20342",

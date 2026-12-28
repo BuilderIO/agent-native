@@ -165,8 +165,8 @@
       "t": "O que você traz"
     },
     "rev:lightcraft:compat.table.takeaway": {
-      "h": "0d23a51b2cf0",
-      "t": "Agent-Native 0.2.2490 · **Em um Mac com 16 GB de memória, o LightCraft exportou uma foto RAW da Sony de 61 MP em tamanho original.**"
+      "h": "15dad8addf0e",
+      "t": "**O LightCraft exportou uma foto Sony RAW de 61 MP em tamanho original** em um Mac com 16 GB de memória."
     },
     "rev:lightcraft:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -369,8 +369,8 @@
       "t": "Baixe o app para desktop do LightCraft"
     },
     "rev:lightcraft:rep:fb[0].love": {
-      "h": "0c16ef8d9df6",
-      "t": "Uma pessoa conseguiu **bons resultados sem precisar aprender muito**. Duas pessoas elogiaram a redução de ruído do Lightroom em fotos com ISO alto."
+      "h": "15e97fa195c7",
+      "t": "**Redução de ruído para fotos com ISO alto** e curva de aprendizado curta."
     },
     "rev:lightcraft:rep:fb[0].miss": {
       "h": "db8a97c3252c",
@@ -401,8 +401,8 @@
       "t": "Hacker News, 2025"
     },
     "rev:lightcraft:rep:fb[1].love": {
-      "h": "e974b207ec88",
-      "t": "**Controles de edição de cor familiares.** Uma pessoa que testou a correção de cores achou o layout muito parecido com o do Lightroom."
+      "h": "6790333ed0ee",
+      "t": "**Controles de cor familiares** para quem vem do Lightroom."
     },
     "rev:lightcraft:rep:fb[1].miss": {
       "h": "66abe1a20342",

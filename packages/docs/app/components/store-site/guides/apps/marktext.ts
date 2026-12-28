@@ -255,8 +255,8 @@ export const marktext: AppGuide = {
   reports: [
     {
       name: "MarkText",
-      love: "**Writing in MarkText.** One person uses it daily for notes in a folder synced with Git.",
-      miss: "In 2021 one person called MarkText “rather buggy” and said it had lost their data. The older complaint that nobody was updating it no longer holds.",
+      love: "**Writing everyday notes** in folders that can sync with Git.",
+      miss: "**Reliable saving.** A 2021 report describes lost data. Development has since resumed.",
       quotes: [
         {
           text: "MarkText 0.21.1 is a huge step forward, thank you! I use it daily for note-taking on a Git-synced folder of Markdown files.",

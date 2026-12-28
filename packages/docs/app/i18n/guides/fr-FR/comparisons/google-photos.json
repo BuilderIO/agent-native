@@ -265,10 +265,6 @@
       "t": "Immich avec des photos de paysages regroupées par jour, et des albums, favoris et l'archive dans la barre latérale"
     },
     "alt:google-photos:app:immich.slides[1].alt": {
-      "h": "6824363fc8da",
-      "t": "Un album Travel highlights dans Immich avec des photos de phare et de désert regroupées par jour"
-    },
-    "alt:google-photos:app:immich.slides[2].alt": {
       "h": "e9213fdc05d7",
       "t": "Un phare sur un cap boisé ouvert dans le visionneur de photos d'Immich"
     },
@@ -557,8 +553,8 @@
       "t": "Avec Immich, vous ou quelqu'un de confiance installez les mises à jour et faites les sauvegardes. Ente Photos fonctionne aussi comme un service hébergé avec 10 GB gratuits, vous pouvez donc éviter de vous occuper d'un serveur. L'auto-hébergement est l'autre choix."
     },
     "cmp:google-photos:fb[0].love": {
-      "h": "494f60eec7eb",
-      "t": "**Retrouver de vieilles photos et partager avec la famille.** L'album d'un parent ajoute automatiquement des photos de sa fille."
+      "h": "29872d8f1d6b",
+      "t": "**Retrouver d’anciennes photos** et partager des albums familiaux qui se mettent à jour automatiquement."
     },
     "cmp:google-photos:fb[0].miss": {
       "h": "29cfff7044f7",
@@ -589,12 +585,12 @@
       "t": "Hacker News, 2026"
     },
     "cmp:google-photos:fb[1].love": {
-      "h": "47c01d74203d",
-      "t": "**Posséder leurs fichiers sans perdre les conforts de Google Photos.** Un utilisateur dit que les applications téléphone se sont améliorées."
+      "h": "2d6dfbc6d9c9",
+      "t": "**Garder le contrôle de ses fichiers** tout en conservant une recherche photo familière et des applications mobiles."
     },
     "cmp:google-photos:fb[1].miss": {
-      "h": "f67fe739a601",
-      "t": "**Partager avec des amis a demandé un certain savoir-faire à une personne.** Plusieurs ont trouvé les mises à jour délicates, et certains hésitaient à mettre à jour à nouveau."
+      "h": "0ff2390ac11a",
+      "t": "**Des mises à niveau plus simples** et un partage facilité avec des amis. Plusieurs personnes ont trouvé les mises à jour délicates."
     },
     "cmp:google-photos:fb[1].q[0].text": {
       "h": "ec9fb30b3f9b",

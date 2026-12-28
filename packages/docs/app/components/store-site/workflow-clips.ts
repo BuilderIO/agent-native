@@ -1,3 +1,14 @@
+export const cadcraftGroupCircles = {
+  src: "/store-preview/mods/cadcraft-group-circles.mp4?v=c7aa99f172",
+  width: 1280,
+  height: 800,
+  alone: {
+    poster:
+      "/store-preview/mods/cadcraft-group-circles-result.webp?v=9d096466aa",
+    alt: "CADCraft groups 11 circles by their four diameters.",
+  },
+};
+
 export const gridcraftUnpivot = {
   src: "/store-preview/mods/gridcraft-unpivot-columns.mp4?v=de4fc62eb5",
   width: 1280,

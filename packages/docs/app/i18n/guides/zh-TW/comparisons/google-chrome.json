@@ -145,8 +145,8 @@
       "t": "**Brave 有自己的同步功能。**如果你想讓分頁出現在手機上，你的手機也需要安裝 Brave。還有一人回報，看到更多「你是人類嗎」的驗證。"
     },
     "alt:google-chrome:app:brave.slides[0].alt": {
-      "h": "14a8395c5b4c",
-      "t": "NASA 頁面上韋伯望遠鏡 Cosmic Cliffs 影像上方開啟的 Brave Shields，顯示已封鎖 4 個追蹤器、廣告及其他項目。"
+      "h": "9681019f0f6a",
+      "t": "Wikipedia 光合作用條目上已開啟 Brave Shields，顯示已封鎖項目為 0。"
     },
     "alt:google-chrome:app:brave.slides[1].alt": {
       "h": "8fd3b09a2b2a",
@@ -277,16 +277,16 @@
       "t": "**Zen 需要用 Firefox 附加元件取代 Chrome 擴充功能，也沒有手機應用程式。**"
     },
     "alt:google-chrome:app:zen.slides[0].alt": {
-      "h": "a5115b13e8f0",
-      "t": "Zen 中兩個頁面並排，一個有整個地球的照片，另一個有月球上方的地球，分頁在左側邊欄"
+      "h": "c773bac31abb",
+      "t": "Zen Split View 並排顯示錫安與黃石國家公園指南。"
     },
     "alt:google-chrome:app:zen.slides[0].credit[0]": {
-      "h": "0ab9772f2aab",
-      "t": "NASA/Apollo 17 crew"
+      "h": "5a09f629c258",
+      "t": "錫安國家公園 · Wikivoyage 貢獻者"
     },
     "alt:google-chrome:app:zen.slides[0].credit[1]": {
-      "h": "23a3bd8b5611",
-      "t": "NASA/Bill Anders"
+      "h": "7af0ef53ae3a",
+      "t": "黃石國家公園 · Wikivoyage 貢獻者"
     },
     "alt:google-chrome:app:zen.rev.intro": {
       "h": "6180040cb71b",
@@ -305,14 +305,10 @@
       "t": "**你可以不失去位置就查看連結。**「Glance」會在此刻的頁面上方開啟它。關閉它，或把它留作分頁。最多也可以把四個頁面並排放置。"
     },
     "alt:google-chrome:app:zen.rev.bad[0]": {
-      "h": "2af3a84e8fff",
-      "t": "**切換前請先試用你的串流服務。** Zen 可以在 Mac 上播放受保護影片，但我們沒有測試 Netflix。"
-    },
-    "alt:google-chrome:app:zen.rev.bad[1]": {
       "h": "21f735352c6d",
       "t": "**Zen 沒有手機應用程式。**你可以在手機上用 Firefox，搭配同一個 Mozilla 帳戶。"
     },
-    "alt:google-chrome:app:zen.rev.bad[2]": {
+    "alt:google-chrome:app:zen.rev.bad[1]": {
       "h": "fe236be93f16",
       "t": "**互動式網站有一人在 Zen 中看起來錯誤，另一人則發現 Zen 有時會用掉大量記憶體。**"
     },
@@ -451,10 +447,6 @@
     "alt:google-chrome:compat.table.takeaway": {
       "h": "ba98345ac5af",
       "t": "**Brave、Zen 和 Firefox 都能匯入 Chrome 書籤。** Zen 和 Firefox 也帶來了我們儲存的測試密碼。"
-    },
-    "alt:google-chrome:compat.table.caption": {
-      "h": "08c088797943",
-      "t": "我們尚未確認 Zen 是否能匯入已開啟的分頁。"
     },
     "alt:google-chrome:compat.table.col[0]": {
       "h": "ef02b11f8d9e",
@@ -601,8 +593,8 @@
       "t": "Google Chrome：只封鎖侵擾性很強的廣告。Firefox：會自動封鎖已知追蹤器，但封鎖廣告本身需要安裝附加元件。Zen 在設定期間會預先選取免費附加元件 uBlock Origin（若可用），您可以選擇不要安裝。"
     },
     "cmp:google-chrome:row:netflix-and-other-protected-video.note": {
-      "h": "9e8bc7ad5a24",
-      "t": "Chrome、Brave 與 Zen 可以在 Mac 上播放受保護影片。在 Brave 中請先開啟 Widevine。Google 將 Firefox 列為相容。我們沒有測試 Netflix。"
+      "h": "5aba42757cb5",
+      "t": "Chrome、Brave 與 Zen 皆成功播放受保護的測試影片。在 Brave 中需先開啟 Widevine。Google 亦將 Firefox 列為相容瀏覽器。"
     },
     "cmp:google-chrome:row:private-windows.note": {
       "h": "dd23d59fb0de",
@@ -629,8 +621,8 @@
       "t": "Google Chrome：Gemini。Brave：Leo。Zen 會關閉 Firefox 隨附的聊天機器人。Firefox：可在側邊欄選擇 ChatGPT、Claude、Gemini 或其他服務商，也能在設定中關閉。"
     },
     "cmp:google-chrome:fb[0].love": {
-      "h": "0cb195343ca9",
-      "t": "**人們喜歡網站就是能運作。**有人為了密碼同步而留下。"
+      "h": "4fba28da2d4f",
+      "t": "**網頁順暢運作不折騰**，密碼也能保持同步。"
     },
     "cmp:google-chrome:fb[0].miss": {
       "h": "af47186501af",
@@ -865,12 +857,12 @@
       "t": "在大阪燒食譜上方的 Firefox 浮動視窗中播放的《Spring》。"
     },
     "alt:google-chrome:app:zen.slides[1].alt": {
-      "h": "075fedb677a3",
-      "t": "在 Zen Browser 中捲動瀏覽 National Park Service 的黃石指南。"
+      "h": "0b287a7056cd",
+      "t": "在 Zen 的優勝美地指南上方透過 Glance 面板開啟連結，然後將其關閉。"
     },
     "alt:google-chrome:app:zen.slides[1].clip.alt": {
-      "h": "075fedb677a3",
-      "t": "在 Zen Browser 中捲動瀏覽 National Park Service 的黃石指南。"
+      "h": "0b287a7056cd",
+      "t": "在 Zen 的優勝美地指南上方透過 Glance 面板開啟連結，然後將其關閉。"
     },
     "cmp:google-chrome:add[0].summary": {
       "h": "5a8a86ccb52d",

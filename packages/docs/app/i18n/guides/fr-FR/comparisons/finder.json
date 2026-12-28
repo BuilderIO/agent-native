@@ -613,12 +613,12 @@
       "t": "Nouveau"
     },
     "cmp:finder:fb[1].love": {
-      "h": "e26e9db5a299",
-      "t": "**Des miniatures de photos rapides.** Un critique sous Windows indique que les miniatures apparaissaient presque instantanément pendant le défilement d’un grand dossier de photos."
+      "h": "77da2029247a",
+      "t": "**Des vignettes photo rapides** lors du défilement des dossiers sous Windows."
     },
     "cmp:finder:fb[1].miss": {
-      "h": "0c0724995826",
-      "t": "**Un glisser-déposer fiable.** Un utilisateur de Windows 11 a signalé que le glissement de fichiers ou de dossiers échouait parfois au démarrage."
+      "h": "68a11a19ed3d",
+      "t": "**Un glisser-déposer fiable** des fichiers et dossiers sous Windows 11."
     },
     "alt:finder:orig.slides[0].alt": {
       "h": "d009cc90b973",

@@ -469,12 +469,12 @@
       "t": "L’application AppFlowy et l’éditeur d’AFFiNE sont open source. Leurs serveurs ont des licences distinctes, tout comme une partie du code natif de l’application de bureau d’AFFiNE."
     },
     "cmp:notion:fb[0].love": {
-      "h": "1761d8d3bf3a",
-      "t": "**Collaboration.** Une personne trouve les outils de collaboration de Notion « vraiment puissants »."
+      "h": "9c1bb18293e6",
+      "t": "**Travailler ensemble** dans un espace partagé."
     },
     "cmp:notion:fb[0].miss": {
-      "h": "96f6e667b133",
-      "t": "**Une navigation plus simple.** Une personne trouve que Notion est peu pratique à parcourir lorsque les pages sont imbriquées."
+      "h": "ff17f47d5167",
+      "t": "**Une navigation plus simple** dans les pages imbriquées."
     },
     "cmp:notion:fb[0].q[0].text": {
       "h": "f958423d3eef",
@@ -493,12 +493,12 @@
       "t": "Hacker News, 2025"
     },
     "cmp:notion:fb[1].love": {
-      "h": "c21216d2be23",
-      "t": "**Plans et listes de tâches.** En 2024, une personne a trouvé AppFlowy facile à utiliser et adapté à la « création de plans, de listes de tâches » et à l’organisation d’un projet."
+      "h": "e114fb333f59",
+      "t": "**Organiser ses projets** avec des plans et des listes de tâches."
     },
     "cmp:notion:fb[1].miss": {
-      "h": "2e8845c2a192",
-      "t": "**Des mises à jour qui ne cassent rien.** En juin 2026, une personne utilisant Linux a déclaré que la dernière mise à jour avait « complètement cassé » AppFlowy, et que la réinstallation n’avait rien résolu. Gardez des copies de tout ce qui est important."
+      "h": "bb3078b7d6bf",
+      "t": "**Des mises à jour fiables.** Un signalement sous Linux décrit l’application cassée après une mise à niveau."
     },
     "cmp:notion:fb[1].q[0].text": {
       "h": "51e35c7e288b",

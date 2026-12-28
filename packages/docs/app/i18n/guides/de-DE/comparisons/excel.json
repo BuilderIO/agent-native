@@ -761,12 +761,12 @@
       "t": "LibreOffice Calc führt einige davon aus, wenn Sie es in seinen Sicherheitseinstellungen erlauben. GenOffice Sheets und GridCraft können Excel-Makros nicht ausführen. Ihre Befehlszeilen-Tools behielten die Makros in den von uns bearbeiteten Dateien."
     },
     "cmp:excel:fb[0].love": {
-      "h": "6d51866c851d",
-      "t": "**Eine Idee schnell ausprobieren.** Eine Person sagt, nichts schlage, wie Sie denken, eine Änderung machen und das Ergebnis sehen können."
+      "h": "2abac4dd76d4",
+      "t": "**Eine Idee schnell ausprobieren** und das Ergebnis sehen, sobald sich die Zahlen ändern."
     },
     "cmp:excel:fb[0].miss": {
-      "h": "78c6b14d6ad3",
-      "t": "**Makros, die auf jedem Computer funktionieren.** Eine Person sagt, Makros von Kollegen unter Windows brechen auf ihrem Mac regelmäßig."
+      "h": "48099d2e300c",
+      "t": "**Makros, die plattformübergreifend funktionieren.** Windows-Makros können auf einem Mac fehlschlagen."
     },
     "cmp:excel:fb[0].q[0].text": {
       "h": "60ea0c5d885a",
@@ -789,8 +789,8 @@
       "t": "Dass es **Alltagstabellen bewältigt**. Einige sagen auch, es könne ihre Excel-Dateien öffnen."
     },
     "cmp:excel:fb[1].miss": {
-      "h": "ca532b4fa634",
-      "t": "**Excel-Funktionen, die nicht vorhanden sind**, und eine leichtere Oberfläche. Eine Person fand Calc auf großen Blättern langsam und absturzanfällig."
+      "h": "23035ed0d9d0",
+      "t": "**Mehr Excel-Funktionen**, eine einfachere Oberfläche und bessere Stabilität bei großen Dateien."
     },
     "cmp:excel:fb[2].love": {
       "h": "8bbf03ac22c4",
@@ -809,20 +809,20 @@
       "t": "Bewertungen im Linux-App-Store, 2026"
     },
     "cmp:excel:fb[3].love": {
-      "h": "b931b7b42315",
-      "t": "Ein Blogger nutzt es oft und mag seine **Diagramme und PivotTables**."
+      "h": "78d163552e47",
+      "t": "**Diagramme und Pivot-Tabellen** zum Zusammenfassen von Daten."
     },
     "cmp:excel:fb[3].miss": {
-      "h": "d4ba7d23d99e",
-      "t": "**Diagramme, die in ein PDF passen.** Eine Person hatte ein Diagramm abgeschnitten, als sie eine Arbeitsmappe mit dem Befehlszeilen-Tool von GenOffice in ein PDF verwandelte."
+      "h": "4b869b5e9457",
+      "t": "**PDF-Exporte, die Diagramme vollständig erhalten.** Bei der Konvertierung über die Befehlszeile kann ein Diagramm abgeschnitten werden."
     },
     "cmp:excel:fb[4].love": {
-      "h": "885598f6cf7b",
-      "t": "Ein Entwickler, der damit baut, nennt es **sehr leistungsstark**."
+      "h": "04deac0d9a64",
+      "t": "**Eine leistungsstarke Tabellenkalkulations-Engine** für Entwickler."
     },
     "cmp:excel:fb[4].miss": {
-      "h": "89e671744d23",
-      "t": "Derselbe Entwickler fand es schwer zu benutzen und wünschte sich **bessere Dokumentation**."
+      "h": "1061dff6ede3",
+      "t": "**Klarere Dokumentation** für die Integration der Engine."
     },
     "cmp:excel:fb[4].q[0].text": {
       "h": "9e7f746b9979",

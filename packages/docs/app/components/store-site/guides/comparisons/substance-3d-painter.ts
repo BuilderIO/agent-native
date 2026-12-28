@@ -32,7 +32,7 @@ export const substance3dPainter: GuideData = {
     },
     {
       name: "TextureCraft",
-      miss: "**Early-version rough edges.** One user found key brush controls hard to discover, and another hit startup crashes on Windows before a later update removed a suspected memory check.",
+      miss: "**More obvious brush controls.** Earlier Windows versions also drew complaints about startup crashes.",
       quotes: [
         {
           emphasis: "difficult to discover and difficult to adjust precisely",

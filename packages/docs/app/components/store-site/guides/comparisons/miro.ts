@@ -241,7 +241,7 @@ export const miro: GuideData = {
     {
       name: "Miro",
       love: "**One place for everything.** Teams use Miro for diagrams, retrospectives and sharing early ideas. People say it helps everyone take part.",
-      miss: "**Finding things again on a big board can be hard.** One person disliked the pricing, one waited 15 seconds for a blank board and two felt Miro had too many features.",
+      miss: "**Finding things on large boards.** Cost, loading times and the number of tools also draw criticism.",
       quotes: [
         {
           emphasis: "a swiss-army knife type tool",
@@ -266,7 +266,7 @@ export const miro: GuideData = {
     {
       name: "Excalidraw",
       love: "**Speed and calm.** People open it, sketch the idea and share it without asking anyone to sign up.",
-      miss: "**One person wants a more polished look for clients.** Others want an easier way to organize their drawings, bold text and better-behaved arrows.",
+      miss: "**More polish for client work** and easier ways to organize drawings, style text and route arrows.",
       quotes: [
         {
           emphasis: "No login required",

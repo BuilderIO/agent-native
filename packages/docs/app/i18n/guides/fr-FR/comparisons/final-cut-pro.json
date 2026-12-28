@@ -500,10 +500,6 @@
       "h": "1b5091353396",
       "t": "Téléchargements Mac de Shotcut"
     },
-    "alt:final-cut-pro:out:kdenlive.action": {
-      "h": "6c92b940bba1",
-      "t": "Visiter Kdenlive"
-    },
     "alt:final-cut-pro:out:shotcut.action": {
       "h": "3dc0436583f9",
       "t": "Visiter Shotcut"
@@ -729,8 +725,8 @@
       "t": "Les monteurs saluent **la rapidité du montage**. Les utilisateurs de longue date apprécient aussi les mises à jour incluses dans un achat unique."
     },
     "cmp:final-cut-pro:fb[0].miss": {
-      "h": "2af3262ff00b",
-      "t": "Un développeur a signalé **un plantage lors de l’importation XML** lorsque le fichier généré ne correspondait pas à ce qu’attend Final Cut Pro."
+      "h": "f0d849ae30e3",
+      "t": "**Des imports XML plus tolérants.** Des signalements mentionnent un plantage face à une structure de fichier inattendue."
     },
     "cmp:final-cut-pro:fb[0].q[0].text": {
       "h": "e2863c338989",
@@ -757,12 +753,12 @@
       "t": "Hacker News, 2025, à propos de la génération XML"
     },
     "cmp:final-cut-pro:fb[1].love": {
-      "h": "ef075543f8b9",
-      "t": "Un monteur dit utiliser Kdenlive depuis sept ans pour **quelques documentaires par an**."
+      "h": "a407c35c7f44",
+      "t": "**Un éditeur capable de gérer des années de travail documentaire.**"
     },
     "cmp:final-cut-pro:fb[1].miss": {
-      "h": "5466ed1502c8",
-      "t": "Certains monteurs signalent **des plantages et des aperçus saccadés**. L’un d’eux a dit que même des effets simples rendaient difficile le défilement dans les séquences."
+      "h": "473ed00e5efe",
+      "t": "**Des aperçus plus fluides et moins de plantages.** Le défilement rapide sur les effets peut saccader."
     },
     "cmp:final-cut-pro:fb[1].q[0].text": {
       "h": "3743298fb2d2",
@@ -789,12 +785,12 @@
       "t": "Boutique d’applications Linux, janvier 2026"
     },
     "cmp:final-cut-pro:fb[2].love": {
-      "h": "9d46d10325f0",
-      "t": "Un monteur venant de Premiere a apprécié **les commandes familières**. Un autre a utilisé la ligne de commande de FilmCraft pour créer des vidéos de produits à partir d’enregistrements téléphoniques."
+      "h": "d61d167b773d",
+      "t": "**Des commandes familières pour les utilisateurs de Premiere** et la possibilité de créer des vidéos en ligne de commande."
     },
     "cmp:final-cut-pro:fb[2].miss": {
-      "h": "c75410aff5b7",
-      "t": "Un critique de ProVideo Coalition **n’a pas réussi à reconnecter des fichiers multimédias manquants**."
+      "h": "4e1f2f5244c3",
+      "t": "**Un moyen fiable de reconnecter les rushes manquants.**"
     },
     "cmp:final-cut-pro:fb[2].q[0].text": {
       "h": "21b0c0b6b232",
@@ -821,12 +817,12 @@
       "t": "Hacker News, 2026"
     },
     "cmp:final-cut-pro:fb[3].love": {
-      "h": "43a53133b3f9",
-      "t": "Deux monteurs ont vanté **Shotcut sur des ordinateurs portables anciens**, l’un sur un MacBook Pro et l’autre sur un ThinkPad."
+      "h": "40d02cbc2ee7",
+      "t": "**Un montage fluide sur les anciens ordinateurs portables.**"
     },
     "cmp:final-cut-pro:fb[3].miss": {
-      "h": "462b55756ecd",
-      "t": "Un ancien utilisateur de Final Cut Pro regrettait l’absence d’**effets prêts à l’emploi**. Un avis signalait une lecture saccadée après l’ajout de texte ou d’effets. Un autre signalait des blocages et des plantages fréquents."
+      "h": "52ff04f57bca",
+      "t": "**Davantage d’effets prêts à l’emploi** et moins de blocages ou de soucis de lecture après l’ajout d’effets et de texte."
     },
     "cmp:final-cut-pro:fb[3].q[0].text": {
       "h": "934da52ea031",

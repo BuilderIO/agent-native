@@ -1695,6 +1695,22 @@
     "app:anicraft:features.3": {
       "h": "1e50a7ade8ae",
       "t": "自動建立關鍵姿勢之間的動作"
+    },
+    "app:kdenlive:overview": {
+      "h": "2063849a1267",
+      "t": "在配備 Apple 晶片的 Mac 上以多軌時間軸剪輯影片。"
+    },
+    "app:kdenlive:features.0": {
+      "h": "f1a6bcfe265d",
+      "t": "跨軌道剪輯影片"
+    },
+    "app:kdenlive:features.1": {
+      "h": "bb6d20f88c63",
+      "t": "混合對白與音樂"
+    },
+    "app:kdenlive:features.2": {
+      "h": "39e62054e902",
+      "t": "新增字幕"
     }
   }
 }

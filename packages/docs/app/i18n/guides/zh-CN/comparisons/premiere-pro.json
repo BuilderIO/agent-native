@@ -480,10 +480,6 @@
       "h": "bd69ee94c954",
       "t": "Shotcut 的音频控制"
     },
-    "alt:premiere-pro:out:kdenlive.action": {
-      "h": "6c92b940bba1",
-      "t": "访问 Kdenlive"
-    },
     "alt:premiere-pro:out:shotcut.action": {
       "h": "3dc0436583f9",
       "t": "访问 Shotcut"
@@ -693,12 +689,12 @@
       "t": "我们试过的三个免费编辑器都无法打开 Premiere 项目。"
     },
     "cmp:premiere-pro:fb[0].love": {
-      "h": "568645fcf03c",
-      "t": "编辑人员看重**在 Adobe 应用之间协作**。一位编辑表示，使用 Premiere 的唯一理由就是和其他 Premiere 用户协作。"
+      "h": "e800837c72c1",
+      "t": "**跨 Adobe 应用协作**，尤其适合共享项目。"
     },
     "cmp:premiere-pro:fb[0].miss": {
-      "h": "bc04b803aeec",
-      "t": "一位剪辑师因 Premiere **不稳定**而改用 Kdenlive，并表示在 Kdenlive 中丢失工作的情况更少。"
+      "h": "02e51f05e793",
+      "t": "**更好的稳定性。** 崩溃可能会导致编辑内容丢失。"
     },
     "cmp:premiere-pro:fb[0].q[0].text": {
       "h": "7e895d32b4ab",
@@ -733,8 +729,8 @@
       "t": "Hacker News，2026"
     },
     "cmp:premiere-pro:fb[1].love": {
-      "h": "023dc9fcc32a",
-      "t": "一位剪辑师认为，Kdenlive **比 iMovie 更进一步**，而且没有 Resolve 那么陡的学习门槛。"
+      "h": "6f01f10d6771",
+      "t": "**超越 iMovie 的成长空间**，且没有陡峭的学习曲线。"
     },
     "cmp:premiere-pro:fb[1].miss": {
       "h": "7d8640454fc8",
@@ -773,8 +769,8 @@
       "t": "Linux 应用商店，2026 年 1 月"
     },
     "cmp:premiere-pro:fb[2].love": {
-      "h": "d9d86a00a138",
-      "t": "一位剪辑师表示，用它剪视频**从没遇到问题**。"
+      "h": "c360d3f8e7de",
+      "t": "**熟悉的 Premiere 风格操控**和直观的剪辑体验。"
     },
     "cmp:premiere-pro:fb[2].q[0].text": {
       "h": "21b0c0b6b232",
@@ -797,8 +793,8 @@
       "t": "编辑们提到，在较旧的笔记本电脑上剪辑会**变慢**，包括 2014 年款 MacBook Pro。"
     },
     "cmp:premiere-pro:fb[3].miss": {
-      "h": "3e9d8357af49",
-      "t": "有些人反映会**卡死和崩溃**。一位用户发现，添加文字或特效后播放会卡顿。"
+      "h": "ef93c05a4995",
+      "t": "**更少的卡死和崩溃**，尤其是在预览文字和特效时。"
     },
     "cmp:premiere-pro:fb[3].q[0].text": {
       "h": "934da52ea031",
@@ -921,8 +917,8 @@
       "t": "**如果您使用多台摄像机拍摄，请先排除 Shotcut。**我们没有在其中找到多机位工具，而其他三款都有。\n\n字幕方面则正好相反。Shotcut 可以在应用内根据语音生成字幕，Kdenlive 需要插件和模型，而 FilmCraft 需要您自己提供文字。"
     },
     "cmp:premiere-pro:fb[2].miss": {
-      "h": "90018ef24921",
-      "t": "另一位用户则选择继续使用 DaVinci Resolve Studio，因为 FilmCraft **的成熟度还不如**其姊妹应用 PhotoCraft。"
+      "h": "4e1f2f5244c3",
+      "t": "**可靠地重新链接缺失素材的方式。**"
     },
     "cmp:premiere-pro:trial.scope": {
       "h": "eeb2145dde0d",

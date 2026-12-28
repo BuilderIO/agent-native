@@ -843,6 +843,8 @@ const enUS = {
       "pireel-correct-all": "Find and replace",
       "musescore-find-parallels": "Find parallels",
       "musescore-check-page-turns": "Check page turns",
+      "kdenlive-cut-pauses": "Cut the pauses",
+      "kdenlive-vertical-copy": "Make a vertical copy",
       "audacity-detect-plosives": "Detect plosives",
       "audacity-tame-sibilance": "Tame sibilance",
       "figcraft-classic-tools": "Classic UI",
@@ -1141,6 +1143,10 @@ const enUS = {
         "Find parallel fifths and octaves where two parts play single notes starting together.",
       "musescore-check-page-turns":
         "Find page turns where a player has too little time to turn the page.",
+      "kdenlive-cut-pauses":
+        "Make a tighter copy of your timeline with the silent gaps removed.",
+      "kdenlive-vertical-copy":
+        "Turn a wide project into a 9:16 copy you can still adjust clip by clip.",
       "audacity-detect-plosives":
         "Label the pops and thumps in a voice recording so you can fix each one.",
       "audacity-tame-sibilance":
@@ -1582,6 +1588,8 @@ const enUS = {
     craftTagline: "Open source {{product}} alternative",
     summaries: {
       hex: "Turn speech into text offline with Hex.",
+      anarlog:
+        "Take meeting notes and transcribe speech on an Apple silicon Mac with macOS 26 or later.",
       meetily: "Turn a meeting recording into a transcript and summary.",
       handy: "Dictate into any app with speech recognition on your computer.",
       openwhispr: "Dictate text or transcribe a recording locally.",
@@ -1589,6 +1597,7 @@ const enUS = {
       pireel: "Trim clips, add captions and export an MP4.",
       presenton: "Draft slides by hand or with an AI model you choose.",
 
+      kdenlive: "Edit video on a multitrack timeline on an Apple silicon Mac.",
       audacity: "Clean up and cut podcasts, interviews and voice-overs.",
       "chrome-devtools": "Inspect local web pages in Chromium.",
       codeedit: "Edit projects in a native Swift editor.",

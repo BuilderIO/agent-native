@@ -349,12 +349,12 @@
       "t": "Éléments supprimés des fichiers .ppt par DeckCraft"
     },
     "rev:deckcraft:rep:fb[0].love": {
-      "h": "9d4c81f6f0d3",
-      "t": "Un utilisateur apprécie le fonctionnement de DeckCraft sur un ordinateur portable peu puissant. Un autre apprécie de pouvoir le scripter."
+      "h": "0808b9fef99b",
+      "t": "**Fonctionner sur un ordinateur portable modeste** et pouvoir scripter des modifications."
     },
     "rev:deckcraft:rep:fb[0].miss": {
-      "h": "8080524bff9a",
-      "t": "Un présentateur a signalé que le public pouvait voir ses notes du présentateur. Ce problème GitHub n’est pas inclus dans le décompte ci-dessus."
+      "h": "39e3d95a6bdc",
+      "t": "**Des notes de présentateur privées.** Un signalement GitHub décrit des notes visibles sur l’écran partagé. Il n’est pas inclus dans le décompte ci-dessus."
     },
     "rev:deckcraft:rep:fb[0].q[0].text": {
       "h": "dd504ca20d23",

@@ -813,12 +813,12 @@
       "t": "DataGrip no tiene depurador de PostgreSQL. El DBeaver gratuito necesita una extensión, y tu servidor también. No encontramos depurador de PostgreSQL en DbGate."
     },
     "cmp:datagrip:fb[0].love": {
-      "h": "3975a7898cde",
-      "t": "**Un cambio bienvenido.** Una persona pasó de DBeaver a DataGrip y «no podría estar más feliz»."
+      "h": "50eff20cb2b1",
+      "t": "**Sugerencias de SQL** que ayudan al escribir consultas."
     },
     "cmp:datagrip:fb[0].miss": {
-      "h": "d4cf3a9d87af",
-      "t": "**Un arranque más rápido.** Una persona odia abrir DataGrip y lo compara con arrancar un coche de manivela."
+      "h": "a7d67afac47c",
+      "t": "**Un arranque más rápido.** Esperar a que se abra DataGrip puede resultar frustrante."
     },
     "cmp:datagrip:fb[0].q[0].text": {
       "h": "737f51d6d168",
@@ -841,8 +841,8 @@
       "t": "**A la gente le gusta que una sola app gratuita abra cualquier base de datos que le den.** Varios elogian sus diagramas, y a un par les gusta cómo protege los datos en producción."
     },
     "cmp:datagrip:fb[1].miss": {
-      "h": "17b344128cba",
-      "t": "**DBeaver puede resultar recargado.** La gente se queja de ventanas emergentes y de demasiados clics. Una persona lo encuentra anticuado."
+      "h": "c20a28e37ddb",
+      "t": "**Menos ruido visual.** Las ventanas emergentes y los clics adicionales estorban."
     },
     "cmp:datagrip:fb[1].q[0].text": {
       "h": "015f05e9dd2e",

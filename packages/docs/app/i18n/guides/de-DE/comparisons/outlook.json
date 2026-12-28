@@ -453,12 +453,12 @@
       "t": "Unter Linux verwenden Sie Outlook im Browser. Die inoffizielle Linux-App verpackt die Webversion. MailCraft hat eine eigene Linux-App. Thunderbird ebenfalls, genauso wie für Windows und Mac."
     },
     "cmp:outlook:fb[0].love": {
-      "h": "9cf1cdc45f87",
-      "t": "**E-Mail und Kalender an einem Ort.** Eine Person ist aus diesem Grund auf dem Handy zu Outlook gewechselt und kann sich nicht vorstellen, zurückzugehen."
+      "h": "4f6bc5e45ca6",
+      "t": "**E-Mails und Kalender zusammen** auf dem Smartphone."
     },
     "cmp:outlook:fb[0].miss": {
-      "h": "c176f863f5c7",
-      "t": "**E-Mails und Suche, auf die Sie sich verlassen können.** Eine Person konnte das neue Outlook nicht mit einigen ihrer Konten synchronisieren. Eine andere sagt, die Suche finde Nachrichten nicht, selbst wenn sie die genauen Wörter eingibt."
+      "h": "8652ff0f7c76",
+      "t": "**Verlässlichere Synchronisierung und Suche** über mehrere E-Mail-Konten hinweg."
     },
     "cmp:outlook:fb[0].q[0].text": {
       "h": "54579989defb",
@@ -485,12 +485,12 @@
       "t": "Hacker News, November 2026"
     },
     "cmp:outlook:fb[1].love": {
-      "h": "ec9e631c5ecb",
-      "t": "**Verbindung, wenn Outlook nicht konnte.** Eine Person nutzte MailCraft an einem Morgen, an dem Outlook keine Verbindung aufbauen wollte."
+      "h": "f39551b069a3",
+      "t": "**Ein weiterer Weg zum Postfach**, wenn Outlook keine Verbindung herstellt."
     },
     "cmp:outlook:fb[1].miss": {
-      "h": "db02b35b8f65",
-      "t": "**Anmeldung bei der Arbeit.** Eine Person konnte sich nicht anmelden, weil der Arbeitsplatz Drittanbieter-Apps in Microsoft 365 blockiert.\n\nDie meisten Berichte stammen aus dem Problem-Tracker von MailCraft, den Nutzerinnen und Nutzer aufrufen, wenn etwas nicht funktioniert. Sie zeigen daher, was schiefgehen kann, aber nicht, wie oft."
+      "h": "2f8214630123",
+      "t": "**Anmeldung am Arbeitsplatz.** Die Microsoft-365-Richtlinie eines Arbeitgebers kann Drittanbieter-Apps blockieren.\n\nDie meisten Berichte stammen aus dem Issue-Tracker von MailCraft. Sie zeigen, was schiefgehen kann, nicht wie oft."
     },
     "cmp:outlook:fb[1].q[0].text": {
       "h": "4e6741bf202f",

@@ -1,4 +1,4 @@
-import { braveSlide, clipSlide, zenScroll } from "../clips";
+import { braveSlide, clipSlide, zenGlance } from "../clips";
 import type { AlternativesGuide } from "../types";
 import { libraryOfCongress, works } from "../works";
 
@@ -131,8 +131,8 @@ export const googleChromeAlternatives: AlternativesGuide = {
       bad: "**Brave has its own sync.** If you want your tabs on your phone, you’ll need Brave there too. One person also reports seeing more checks that they’re human.",
       slides: [
         {
-          src: "/store-preview/guides/google-chrome/brave-shields.webp?v=c12fa66997",
-          alt: "Brave Shields over Webb’s Cosmic Cliffs on a NASA page, showing four trackers, ads and other items blocked.",
+          src: "/store-preview/guides/google-chrome/brave-shields.webp?v=9713ec673f",
+          alt: "Brave Shields is on for Wikipedia’s photosynthesis article and shows zero items blocked.",
           width: 1280,
           height: 800,
         },
@@ -239,12 +239,12 @@ export const googleChromeAlternatives: AlternativesGuide = {
       slides: [
         {
           src: "/store-preview/apps/zen.webp",
-          alt: "Two pages side by side in Zen, one with a photo of the whole Earth and one with the Earth above the Moon, and the tabs in a sidebar on the left",
-          width: 2176,
-          height: 1360,
-          credit: [works.blueMarble, works.earthrise],
+          alt: "Zen Split View shows the Zion and Yellowstone national park guides side by side.",
+          width: 1280,
+          height: 800,
+          credit: [works.zionPark, works.yellowstonePark],
         },
-        clipSlide(zenScroll),
+        clipSlide(zenGlance),
       ],
       review: {
         intro:
@@ -255,7 +255,6 @@ export const googleChromeAlternatives: AlternativesGuide = {
           "**You can check a link without losing your place.** Glance opens it over the page you’re on. Close it, or keep it as a tab. Up to four pages can also sit side by side.",
         ],
         bad: [
-          "**Try your streaming service before switching.** Zen played protected video on a Mac, but we didn’t check Netflix.",
           "**There’s no Zen phone app.** You can use Firefox on your phone with the same Mozilla account.",
           "**Interactive sites looked wrong in Zen for one person, and Zen sometimes uses up memory for another.**",
         ],
@@ -413,7 +412,6 @@ export const googleChromeAlternatives: AlternativesGuide = {
           ],
         },
       ],
-      caption: "We haven’t confirmed Zen’s open tabs.",
     },
     body: "**You can save your Google passwords to a file.** Anyone who opens that file can read it, so delete it once you’re done.",
     evidence: {

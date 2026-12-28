@@ -191,7 +191,9 @@ export function guideAppNames(
 
 export function storeEdition(outside: OutsideApp) {
   return storeApps.find(
-    (app) => app.id === outside.id && app.source === outside.href,
+    (app) =>
+      app.id === outside.id &&
+      (app.source === outside.href || app.url === outside.href),
   );
 }
 

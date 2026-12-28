@@ -381,12 +381,8 @@
       "t": "架空の5ページノートブックを開いた NoteCraft Desktop 0.0.42 で、Search all pages に Aurora と入力するとページの横に結果ドロップダウンが開き、5件の一致の中から一致する closing-notes スニペットがハイライトされ、検索をクリアすると開いたページに戻ります"
     },
     "rev:notecraft:story:searching-in-notecraft.img[1].alt": {
-      "h": "03f599ab0018",
-      "t": "QUERCUS と入力された NoteCraft 0.0.44 の検索ボックスで、Bench Notebook > General の下に一致するノート Bench Scan が 1 件だけ表示され、スニペット quercus 1 1 が示されています"
-    },
-    "rev:notecraft:story:searching-in-notecraft.img[1].detail": {
-      "h": "3c8b445822ff",
-      "t": "印刷テキスト検索ヒット"
+      "h": "304d8eb5e07c",
+      "t": "「QUERCUS」と入力されたNoteCraftの検索ボックス。Bench Notebook > General配下で一致した1件のノート「Bench Scan」と、スニペット「quercus 1 1」が表示されています。"
     },
     "rev:notecraft:v.bad[4]": {
       "h": "056e50b9d2f0",

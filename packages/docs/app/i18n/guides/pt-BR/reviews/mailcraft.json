@@ -261,12 +261,12 @@
       "t": "O pedido dessa pessoa ao MailCraft"
     },
     "rev:mailcraft:rep:fb[0].love": {
-      "h": "82baeae32d70",
-      "t": "**Os calendários compartilhados funcionaram.** Uma pessoa testou uma conta do Exchange Online e conseguiu usar o próprio calendário e os calendários compartilhados."
+      "h": "e5cbc1f1f6af",
+      "t": "**Acesso a calendários pessoais e compartilhados** com uma conta de teste do Exchange Online."
     },
     "rev:mailcraft:rep:fb[0].miss": {
-      "h": "8afb862fa5bf",
-      "t": "**Conectar uma conta.** O empregador de uma pessoa bloqueava apps de terceiros no Microsoft 365. Outra não conseguiu configurar suas contas POP3. Esses relatos no GitHub não estão incluídos na contagem acima."
+      "h": "3a1c1bdff2bb",
+      "t": "**Configuração de conta mais fácil.** Relatos mencionam restrições corporativas no Microsoft 365 e dificuldade para conectar contas POP3. Esses relatos do GitHub não entram na contagem acima."
     },
     "rev:mailcraft:rep:fb[0].q[0].text": {
       "h": "352c7bc8e599",
@@ -441,8 +441,8 @@
       "t": "Rolar pelas mensagens de exemplo do MailCraft mantém o e-mail aberto visível à direita."
     },
     "rev:mailcraft:story:daily-triage.img[0].detail": {
-      "h": "92dc6202312b",
-      "t": "Caixa de entrada de demonstração (0.17.1)"
+      "h": "13d8ea1d8c62",
+      "t": "Caixa de entrada de demonstração"
     },
     "rev:mailcraft:compat.table.row[4].c[0]": {
       "h": "9712d240a3df",

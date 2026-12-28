@@ -881,12 +881,12 @@
       "t": "WordCraft, LibreOffice Writer, ONLYOFFICE et GenOffice Docs ont tous des versions Linux. Word de bureau fonctionne sous Windows et Mac seulement : les exigences Microsoft 365 pour ordinateur de bureau du Rhode Island College, en avril 2026, listent des versions Windows et macOS prises en charge sans version Linux. Word sur le web est une édition séparée qui tourne dans un navigateur, et lancer la version Windows via Wine sous Linux est une voie séparée, pas une version Linux de Microsoft."
     },
     "cmp:word:fb[0].love": {
-      "h": "ee97806779fa",
-      "t": "**Voir en direct les modifications d’un coéditeur.** Une personne apprécie de voir chaque modification apparaître au fur et à mesure."
+      "h": "e19e4ba5bbb5",
+      "t": "**Voir les modifications des coauteurs** en temps réel."
     },
     "cmp:word:fb[0].miss": {
-      "h": "b15526addb35",
-      "t": "**Déplacer des images sans tâtonner.** Une personne utilise Word depuis presque toujours et ne sait toujours pas quelles sont les règles."
+      "h": "423ef8091023",
+      "t": "**Déplacer des images** sans décaler le reste de la page."
     },
     "cmp:word:fb[0].q[0].text": {
       "h": "66d8140cc5bf",
@@ -905,12 +905,12 @@
       "t": "Hacker News, 2026"
     },
     "cmp:word:fb[1].love": {
-      "h": "eed55aa4110b",
-      "t": "Une personne dit que WordCraft **n’a pas planté chez elle** et estime qu’il dispose déjà de 90 % des fonctionnalités."
+      "h": "7b1c93993776",
+      "t": "**Un large éventail d’outils d’édition.** Les retours sur la stabilité sont mitigés."
     },
     "cmp:word:fb[1].miss": {
-      "h": "5989982aa5b1",
-      "t": "Une personne utilisant un Mac dit que WordCraft a **planté** quand elle a transformé une ligne de texte en titre."
+      "h": "8b0cd8d97277",
+      "t": "**Une mise en forme plus fiable.** Transformer un texte en titre a provoqué un plantage sur Mac."
     },
     "cmp:word:fb[1].q[0].text": {
       "h": "3c068a6a74db",
@@ -937,12 +937,12 @@
       "t": "Hacker News, 2026"
     },
     "cmp:word:fb[2].love": {
-      "h": "6a9c66b66505",
-      "t": "Deux personnes font l’éloge de LibreOffice Writer pour les **longs travaux** : l’une pour un roman, l’autre pour une thèse complète. Une autre **échange des fichiers avec des utilisateurs de Word** et rencontre rarement des problèmes."
+      "h": "05c9c7e0de5a",
+      "t": "**Les longs documents**, du roman à la thèse. Certains auteurs échangent aussi des fichiers avec des utilisateurs de Word sans problème."
     },
     "cmp:word:fb[2].miss": {
-      "h": "cba560d69a6e",
-      "t": "Plusieurs personnes ont eu du mal à **échanger des fichiers avec Word**. L’une dit que ses fichiers Word ont toujours un aspect différent dans LibreOffice. Une petite entreprise familiale est revenue à Word, car ses documents étaient mal alignés. La version du Mac App Store coûte $8.99. Le téléchargement sur le site de LibreOffice est gratuit."
+      "h": "2d05552bd8a8",
+      "t": "**Une mise en forme cohérente** lors du passage d’un document entre Writer et Word."
     },
     "cmp:word:fb[2].q[0].text": {
       "h": "1a4af8dce540",
@@ -981,8 +981,8 @@
       "t": "Les utilisateurs apprécient **sa gestion des fichiers Word** et la possibilité d’écrire à plusieurs."
     },
     "cmp:word:fb[3].miss": {
-      "h": "70cd1c124d40",
-      "t": "Une personne est partie après avoir **perdu plusieurs jours de travail** il y a quelques années."
+      "h": "53687e9ac815",
+      "t": "**Une protection contre la perte de travail.** Un signalement plus ancien décrit la perte de plusieurs jours de modifications."
     },
     "cmp:word:fb[3].q[0].text": {
       "h": "6f61e63a9cee",
@@ -1009,8 +1009,8 @@
       "t": "Hacker News, 2026"
     },
     "cmp:word:fb[4].miss": {
-      "h": "0525b877ef54",
-      "t": "Une personne a vu **les en-têtes et les pieds de page se décaler** lors de la conversion d’anciens fichiers .doc en .docx."
+      "h": "7c103785747e",
+      "t": "**Des en-têtes et pieds de page qui restent en place** lors de la conversion d’anciens fichiers .doc en .docx."
     },
     "cmp:word:fb[4].q[0].text": {
       "h": "d578361c59a0",

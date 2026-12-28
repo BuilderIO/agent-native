@@ -1208,7 +1208,7 @@ function AppSections({
             </div>
             <div className={actionLinks}>
               {!found && get}
-              {outside && (
+              {outside && !edition && (
                 <a href={outside.href} className={link}>
                   {outside.action}
                   <IconArrowUpRight size={16} aria-hidden />
@@ -1465,7 +1465,7 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
   );
   const firstWindow = hero.windows.at(0);
   const compareFirst =
-    single &&
+    (single || ranked[0]?.id !== primary?.id) &&
     primary &&
     (ranked[0]?.id !== primary.id ||
       (firstWindow && firstWindow.name !== primary.name));

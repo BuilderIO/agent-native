@@ -361,12 +361,12 @@
       "t": "Consulter la configuration requise"
     },
     "rev:compositor:rep:fb[0].love": {
-      "h": "e4076cf15fc9",
-      "t": "Des outils pour un travail professionnel. Plusieurs personnes préfèrent nettement Photoshop à GIMP. L’une d’elles apprécie le **remplissage génératif** pour « des tâches courantes, comme ajouter une rangée de briques à un mur »."
+      "h": "9c86e2ec5b35",
+      "t": "**Des outils de retouche professionnels**, dont le Remplissage génératif pour les retouches courantes."
     },
     "rev:compositor:rep:fb[0].miss": {
-      "h": "7bdcaeb02fb3",
-      "t": "Une **interface plus simple** et un prix plus bas. Une personne décrit « des menus imbriqués dans des menus, eux-mêmes imbriqués dans des boîtes de dialogue ». Une autre en a « vraiment assez de débourser 90 $ par mois pour Photoshop, Illustrator et Acrobat »."
+      "h": "cd485ae24534",
+      "t": "**Des menus plus simples et un prix plus bas.**"
     },
     "rev:compositor:rep:fb[0].q[0].text": {
       "h": "291278d3ba50",

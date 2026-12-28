@@ -361,12 +361,12 @@
       "t": "查看应用要求"
     },
     "rev:compositor:rep:fb[0].love": {
-      "h": "e4076cf15fc9",
-      "t": "适合专业工作的工具。几位用户给 Photoshop 的评价远高于 GIMP。一位用户喜欢**生成式填充**，可以用于“给墙面添上一排砖之类的日常操作”。"
+      "h": "9c86e2ec5b35",
+      "t": "**专业级编辑工具**，包括用于日常修图的 Generative Fill。"
     },
     "rev:compositor:rep:fb[0].miss": {
-      "h": "7bdcaeb02fb3",
-      "t": "**界面更简单**，价格也更低。一位用户形容它是“菜单里套菜单，菜单里还有对话框”。另一位用户说自己“真的受够了每月花 $90 订阅 Photoshop、Illustrator 和 Acrobat”。"
+      "h": "cd485ae24534",
+      "t": "**更简洁的菜单和更低的价格。**"
     },
     "rev:compositor:rep:fb[0].q[0].text": {
       "h": "291278d3ba50",

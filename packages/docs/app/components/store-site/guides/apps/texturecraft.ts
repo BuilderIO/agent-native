@@ -296,7 +296,7 @@ export const texturecraft: AppGuide = {
   reports: [
     {
       name: "TextureCraft",
-      miss: "**Startup problems and brush control.** One Windows user couldn’t launch three older versions. Another says it’s hard to change brush size with a pen without also changing hardness.",
+      miss: "**Easier brush control with a pen.** Early Windows versions also drew reports of startup failures.",
       quotes: [
         {
           emphasis: "close at startup",

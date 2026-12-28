@@ -270,8 +270,8 @@ export const superProductivity: AppGuide = {
   reports: [
     {
       name: "Todoist",
-      love: "**Todoist handles repeating tasks and long-term schedules reliably.** One person says recurring tasks have them “locked into Todoist”, and another says once set up “it works a charm, especially for repeating tasks/chores”.",
-      miss: "**Start dates and calendar sync hiccups.** One person spends hours a week working around the lack of start dates, and another saw Google Calendar sync make “old items to reappear as not done”.",
+      love: "**Recurring tasks and schedules** that work well even far in advance.",
+      miss: "**Start dates** without workarounds and more reliable syncing with Google Calendar.",
       quotes: [
         {
           text: "Recurring tasks or tasks far into the future is what has me locked into Todoist.",
@@ -301,8 +301,8 @@ export const superProductivity: AppGuide = {
     },
     {
       name: "Super Productivity",
-      love: "**Super Productivity helps with planning the day and tracking time.** One user says it makes both “so much easier”, and another recommends it after two months of daily use.",
-      miss: "**A steadier focus mode.** In 2026, one person said the app crashes when they minimize it in focus mode.",
+      love: "**Planning the day and tracking time** in the same place.",
+      miss: "**More reliable focus mode.** Minimizing the app has triggered a crash.",
       quotes: [
         {
           text: "It makes tracking my time and planning my day so much easier.",

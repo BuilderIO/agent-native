@@ -369,12 +369,12 @@
       "t": "WordCraft en Apps & Mods"
     },
     "rev:wordcraft:rep:fb[0].love": {
-      "h": "ee97806779fa",
-      "t": "**Ver en directo los cambios de quien coedita.** A una persona le gusta que cada cambio aparezca a medida que se hace."
+      "h": "e19e4ba5bbb5",
+      "t": "**Ver las ediciones de los coautores** en tiempo real."
     },
     "rev:wordcraft:rep:fb[0].miss": {
-      "h": "b15526addb35",
-      "t": "**Mover imágenes sin tener que adivinar.** Una persona lleva casi toda la vida usando Word y aún no sabe cuáles son las reglas."
+      "h": "423ef8091023",
+      "t": "**Mover imágenes** sin descolocar el resto de la página."
     },
     "rev:wordcraft:rep:fb[0].q[0].text": {
       "h": "66d8140cc5bf",
@@ -393,12 +393,12 @@
       "t": "Hacker News, 2026"
     },
     "rev:wordcraft:rep:fb[1].love": {
-      "h": "279892f4a551",
-      "t": "**Escribir con otras personas.** Una persona prefiere sus comentarios y la edición en directo a los de Word."
+      "h": "ad3f25b112b8",
+      "t": "**Comentarios y edición en directo** con otros redactores."
     },
     "rev:wordcraft:rep:fb[1].miss": {
-      "h": "6563687a1252",
-      "t": "**Rematar la maquetación.** Una persona suele pasar los documentos a otra aplicación, como LibreOffice, para darles formato."
+      "h": "3c56bea8cafe",
+      "t": "**Más control sobre el diseño final** sin llevar el documento a otra app."
     },
     "rev:wordcraft:rep:fb[1].q[0].text": {
       "h": "c5b81f817644",
@@ -417,12 +417,12 @@
       "t": "Hacker News, 2020"
     },
     "rev:wordcraft:rep:fb[2].love": {
-      "h": "e1bd407c87c7",
-      "t": "**Una persona afirma que no se le bloquea.** Calcula que WordCraft ya tiene el 90% de las funciones."
+      "h": "7b1c93993776",
+      "t": "**Una amplia gama de herramientas de edición.** Los informes sobre estabilidad son dispares."
     },
     "rev:wordcraft:rep:fb[2].miss": {
-      "h": "dd28b4c7cd6d",
-      "t": "**Menos bloqueos y problemas de formato.** La copia de una persona se bloqueó al convertir un texto en un titular. Otra no pudo quitar el espacio después de los párrafos."
+      "h": "9225b4815ad5",
+      "t": "**Formato más fiable.** Los informes incluyen cierres inesperados al cambiar encabezados y problemas al ajustar el espaciado entre párrafos."
     },
     "rev:wordcraft:rep:fb[2].q[0].text": {
       "h": "3c068a6a74db",

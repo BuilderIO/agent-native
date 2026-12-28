@@ -32,10 +32,10 @@ export const immich: AppGuide = {
     ],
   },
   window: {
-    src: "/store-preview/apps/immich-2.webp?v=4cdb1fadf4fc",
+    src: "/store-preview/apps/immich.webp?v=fa76fa589052",
     width: 2880,
     height: 1800,
-    alt: "A Travel highlights album in Immich with lighthouse and desert photos grouped by day",
+    alt: "Immich with landscape photos grouped by day, and albums, favorites and the archive in the sidebar",
   },
   slides: [
     {
@@ -43,12 +43,6 @@ export const immich: AppGuide = {
       width: 2880,
       height: 1800,
       alt: "Immich with landscape photos grouped by day, and albums, favorites and the archive in the sidebar",
-    },
-    {
-      src: "/store-preview/apps/immich-2.webp?v=4cdb1fadf4fc",
-      width: 2880,
-      height: 1800,
-      alt: "A Travel highlights album in Immich with lighthouse and desert photos grouped by day",
     },
     {
       src: "/store-preview/apps/immich-3.webp?v=ceb7399d2be9",
@@ -299,8 +293,8 @@ export const immich: AppGuide = {
   reports: [
     {
       name: "Google Photos",
-      love: "**Finding old photos and sharing with family.** One parent’s album adds pictures of their daughter automatically.",
-      miss: "**Getting a whole library out.** Google Takeout can split it across several downloads. One person reported missing photos.",
+      love: "**Finding old photos** and sharing family albums that update automatically.",
+      miss: "**A simpler way to export a whole library.** Takeout can split the download into archives and reports mention missing photos.",
       quotes: [
         {
           text: "I have a Google Photos album (shared with a few close family members) that automatically adds photos of my daughter and syncs them with the Aura frames her grandparents have.",
@@ -324,8 +318,8 @@ export const immich: AppGuide = {
     },
     {
       name: "Immich",
-      love: "**Owning their photos without giving up search.** One now uses Google Photos only for editing.",
-      miss: "**Updates people can trust.** Upgrades can take some know-how. One person also found it tricky to share photos with friends while keeping their server private.",
+      love: "**Owning their photos** without giving up search.",
+      miss: "**Easier upgrades** and simpler sharing with friends while keeping the server private.",
       quotes: [
         {
           text: "I still keep the Google Photos app around for it's editing features but other than that, the Immich app does everything I need.",

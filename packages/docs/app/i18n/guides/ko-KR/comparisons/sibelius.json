@@ -377,8 +377,8 @@
       "t": "**비용을 들이지 않고 오선보를 8개 넘게 사용하거나, 가르치거나, 학교 또는 지역 단체를 위해 편곡하거나, 작곡하려면 MuseScore Studio를 선택하세요.** 새 곡을 시작하기에 가장 쉬운 방법입니다.\n\n**음악을 텍스트로 입력하는 방식이 괜찮고 인쇄된 악보를 가장 중요하게 생각한다면 Frescobaldi와 함께 LilyPond를 선택하세요.** 기존 악보보다는 새 악보에 더 잘 맞습니다. 옮겨 본 악보 대부분은 손질이 필요했습니다.\n\n**출판사, 사보 담당자 또는 연주 단체가 Sibelius 파일을 기대하거나, 이미 리허설 중인 파트가 있다면 Sibelius를 계속 사용하세요.** 두 무료 앱 모두 Sibelius 파일을 열 수 없습니다.\n\n유료 에디션을 사용할 수 있을 때 기존 악보를 MusicXML로 내보낼 수 있도록 Sibelius를 충분히 오래 유지하고, 에디션에서 지원한다면 PDF도 저장하세요."
     },
     "cmp:sibelius:method": {
-      "h": "72163c0e6886",
-      "t": "Sibelius는 자기 형식의 기준이므로 호환성 항목에는 네이티브로 표시됩니다. 종합 평가에서는 제외됩니다.\n\nSibelius, MuseScore Studio, LilyPond를 각 프로그램의 기능, 사용자 평가, 가격, 무료로 선택할 수 있는 두 제품의 개발 활성도를 기준으로 비교했습니다. LilyPond와 Frescobaldi는 한 행을 공유하므로 둘 중 하나라도 출시가 있으면 그 달은 출시가 있는 것으로 셉니다.\n\n기능 표시는 MuseScore Studio를 직접 사용해본 결과와 소스 코드, 두 제조사 모두의 도움말 페이지에서 가져왔습니다. 아래에 설명한 MusicXML 테스트를 제외하고 LilyPond와 Frescobaldi의 표시는 각 매뉴얼, 가이드, 소스 코드에서 읽었습니다.\n\n사진을 위해 Linux에서 Frescobaldi로 바흐 코랄과 쇼팽 프렐루드를 열었습니다. 다른 행은 저희가 직접 테스트하지 않아 테스트 완료로 표시된 행은 없습니다. Frescobaldi의 기능 목록이나 저희가 살펴본 LilyPond와 Frescobaldi의 매뉴얼과 코드에서는 병렬 검사 기능을 찾을 수 없었습니다.\n\nSibelius의 iPhone 및 iPad 앱에 대한 App Store 리뷰는 제외합니다. 별도 사이트인 musescore.com에 대한 불만만으로는 MuseScore Studio에 감점하지 않습니다.\n\n명령줄 검사에서는 MuseScore Studio가 자체 MusicXML 악보를 짧게 다시 열었을 때 이조된 음표를 그대로 유지했습니다.\n\n난이도가 유난히 높은 악보 63개는 13세기와 14세기 다성 음악을 위한 중세 음률 표기법(mensural notation)을 사용합니다. Sibelius 7.5.1에서 MusicXML로 내보낸 것입니다. 악보는 Karen Desmond가 편집하고 인코딩한 Measuring Polyphony에서 가져왔습니다 (CC BY 3.0 US).\n\nLinux에서는 MuseScore Studio 4.7.8에서 내보낸 MusicXML을 다시 읽고 기본 설정으로 LilyPond 2.26.0을 사용했습니다. Frescobaldi는 동일한 변환기 musicxml2ly를 사용해 MusicXML을 가져옵니다. PDF가 없는 악보는 LilyPond 검사를 통과하지 못한 것으로 처리했습니다.\n\n각 파트와 마디에서 음표, 쉼표, 음표 길이, 튜플릿, 가사, 지시, 다이나믹, 조성, 박자가 누락, 추가, 변경되지 않았는지 확인했습니다. 레이아웃, 색상, 타이, 슬러, 아티큘레이션, 마디선, 음자리표, 오디오, Sibelius로 편집 내용을 다시 보내는 것은 평가하지 않았습니다.\n\nLilyPond의 변환기는 음표 종류가 적혀 있지 않은 긴 음표 4,857개를 온음표로 취급했습니다. MuseScore는 한 음표에 같은 절 번호로 들어간 항목이 둘 다 있을 때 두 번째 가사를 가끔 누락했습니다."
+      "h": "1a1c01000f78",
+      "t": "12월 28일에 MusicXML 파일 13개를 열었습니다. MuseScore Studio는 13개 모두에서 음표, 리듬, 가사, 다이나믹, 조성, 박자를 유지했고 13개 모두를 PDF, MusicXML, MIDI로 내보냈습니다. 파일 01에서는 Moderato 표기가 사라졌습니다. 무료 Sibelius First 2026.11은 13개를 모두 열었습니다. PDF와 MusicXML 내보내기에는 유료 에디션이 필요해 인쇄 미리 보기를 사용했고 해당 내보내기는 채점하지 않았습니다. MIDI를 저장하려 할 때 이 버전은 두 번 종료되었습니다.\n\nLilyPond 2.24.4는 PDF 10개를 생성했습니다. LilyPond는 파일 05에서 실패했고 MusicXML 변환기는 06과 10에서 실패했습니다. 완전 일치를 확인한 파일은 03과 13뿐이었습니다. LilyPond에는 MusicXML 내보내기가 없으며 MIDI는 확인하지 않았습니다. 이 결과는 가져온 MusicXML에만 적용됩니다.\n\nAI 심사위원 한 명이 앱 이름을 모르는 상태에서 레이아웃을 평가했습니다. MuseScore에서 만든 파일 09, 10, 11을 제외하면 우수·보통·미흡 수는 MuseScore가 4·5·1, Sibelius가 2·6·2, LilyPond가 2·2·4였습니다. 1위는 MuseScore 7회, Sibelius 3회, LilyPond 0회였습니다. 이 점검으로 등급은 바뀌지 않았습니다.\n\nSibelius는 자기 형식의 기준이므로 호환성 항목에는 네이티브로 표시됩니다. 종합 평가에서는 제외됩니다.\n\nSibelius, MuseScore Studio, LilyPond를 각 프로그램의 기능, 사용자 평가, 가격, 무료로 선택할 수 있는 두 제품의 개발 활성도를 기준으로 비교했습니다. LilyPond와 Frescobaldi는 한 행을 공유하므로 둘 중 하나라도 출시가 있으면 그 달은 출시가 있는 것으로 셉니다.\n\n기능 표시는 MuseScore Studio를 직접 사용해본 결과와 소스 코드, 두 제조사 모두의 도움말 페이지에서 가져왔습니다. 아래에 설명한 MusicXML 테스트를 제외하고 LilyPond와 Frescobaldi의 표시는 각 매뉴얼, 가이드, 소스 코드에서 읽었습니다.\n\n사진을 위해 Linux에서 Frescobaldi로 바흐 코랄과 쇼팽 프렐루드를 열었습니다. 다른 행은 저희가 직접 테스트하지 않아 테스트 완료로 표시된 행은 없습니다. Frescobaldi의 기능 목록이나 저희가 살펴본 LilyPond와 Frescobaldi의 매뉴얼과 코드에서는 병렬 검사 기능을 찾을 수 없었습니다.\n\nSibelius의 iPhone 및 iPad 앱에 대한 App Store 리뷰는 제외합니다. 별도 사이트인 musescore.com에 대한 불만만으로는 MuseScore Studio에 감점하지 않습니다.\n\n명령줄 검사에서는 MuseScore Studio가 자체 MusicXML 악보를 짧게 다시 열었을 때 이조된 음표를 그대로 유지했습니다.\n\n난이도가 유난히 높은 악보 63개는 13세기와 14세기 다성 음악을 위한 중세 음률 표기법(mensural notation)을 사용합니다. Sibelius 7.5.1에서 MusicXML로 내보낸 것입니다. 악보는 Karen Desmond가 편집하고 인코딩한 Measuring Polyphony에서 가져왔습니다 (CC BY 3.0 US).\n\nLinux에서는 MuseScore Studio 4.7.8에서 내보낸 MusicXML을 다시 읽고 기본 설정으로 LilyPond 2.26.0을 사용했습니다. Frescobaldi는 동일한 변환기 musicxml2ly를 사용해 MusicXML을 가져옵니다. PDF가 없는 악보는 LilyPond 검사를 통과하지 못한 것으로 처리했습니다.\n\n각 파트와 마디에서 음표, 쉼표, 음표 길이, 튜플릿, 가사, 지시, 다이나믹, 조성, 박자가 누락, 추가, 변경되지 않았는지 확인했습니다. 이 63곡에 대해서는 레이아웃, 색상, 타이, 슬러, 아티큘레이션, 마디줄, 음자리표, 오디오 또는 편집 내용을 Sibelius로 다시 보내는 기능은 평가하지 않았습니다.\n\nLilyPond의 변환기는 음표 종류가 적혀 있지 않은 긴 음표 4,857개를 온음표로 취급했습니다. MuseScore는 한 음표에 같은 절 번호로 들어간 항목이 둘 다 있을 때 두 번째 가사를 가끔 누락했습니다."
     },
     "cmp:sibelius:row:midi-entry.note": {
       "h": "9dd4c72900dc",
@@ -441,12 +441,12 @@
       "t": "Sibelius First에서는 오선보가 최대 여덟 단인 악보를 편집할 수 있습니다. MuseScore Studio와 LilyPond에는 이런 제한이 없습니다."
     },
     "cmp:sibelius:fb[0].love": {
-      "h": "ac21dc75a8df",
-      "t": "**작곡가들은 대대적인 수정 작업을 잘 처리하는 점을 높이 평가합니다.** 한 작곡가는 리허설 중인 뮤지컬 네 편에 사용했고, 다른 작곡가는 Finale보다 사용하기 쉽다고 했습니다."
+      "h": "e6d3dba6ac2a",
+      "t": "리허설 중 편곡이 바뀔 때 **악보를 빠르게 수정하기**."
     },
     "cmp:sibelius:fb[0].miss": {
-      "h": "e0fcea4e6131",
-      "t": "**악보 옮기기는 어려울 수 있습니다.** 한 음악가는 Sibelius와 MuseScore 사이 양방향 MusicXML 교환에 어려움이 있었다고 보고했습니다."
+      "h": "79010bf73f28",
+      "t": "MuseScore와의 **더 안정적인 MusicXML 교환**."
     },
     "cmp:sibelius:fb[0].q[0].text": {
       "h": "3a1c2e3948c8",
@@ -647,6 +647,18 @@
     "orig:sibelius:ch[0].fit": {
       "h": "202f79ce1fcf",
       "t": "최대 8명의 연주자용 악보에 적합하며 무료이지만 오픈 소스는 아닙니다"
+    },
+    "cmp:sibelius:qa[8][0]": {
+      "h": "0cbe51733820",
+      "t": "MusicXML을 열 때 레이아웃을 가장 잘 유지한 앱은 무엇인가요?"
+    },
+    "cmp:sibelius:qa[8][1]": {
+      "h": "0dd52a130f54",
+      "t": "**13곡 중 8곡에서 MuseScore Studio가 1위**를 차지했고 5곡에서는 Sibelius First가 1위였습니다. AI 심사위원 한 명이 앱 이름을 모른 채 페이지를 평가했습니다. MuseScore 레이아웃은 우수 6개, 보통 5개, 미흡 2개로 평가됐습니다. Sibelius는 우수 4개, 보통 7개, 미흡 2개였습니다. LilyPond는 PDF 10개를 생성했고 우수 2개, 보통 3개, 미흡 5개로 1위는 없었습니다.\n\n파일 3개는 MuseScore에서 시작했습니다. 이를 제외해도 나머지 10곡 중 7곡에서 MuseScore가 1위였고 Sibelius는 3곡에서 1위였습니다. 레이아웃뿐 아니라 템포도 확인하세요. MuseScore는 한 악보에서 “Moderato” 표기를 빠뜨렸습니다."
+    },
+    "cmp:sibelius:qa[8][2]": {
+      "h": "e2a2299377f0",
+      "t": "MusicXML 가져오기 및 레이아웃 결과"
     }
   }
 }

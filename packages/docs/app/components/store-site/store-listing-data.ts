@@ -12,6 +12,16 @@ export const listings: Readonly<Record<string, Listing | undefined>> = {
     overview: enUS.store.listing.handy.overview,
     features: Object.values(enUS.store.listing.handy.features),
   },
+  anarlog: {
+    alternative: "Granola",
+    overview:
+      "Take notes alongside a meeting transcript on an Apple silicon Mac running macOS 26 or later.",
+    features: [
+      "Type notes as you record",
+      "Read the transcript",
+      "Summarize a meeting",
+    ],
+  },
   meetily: {
     alternative: "Granola",
     overview: enUS.store.listing.meetily.overview,
@@ -33,6 +43,15 @@ export const listings: Readonly<Record<string, Listing | undefined>> = {
   presenton: {
     overview: enUS.store.listing.presenton.overview,
     features: Object.values(enUS.store.listing.presenton.features),
+  },
+  kdenlive: {
+    alternative: "Premiere Pro",
+    overview: "Edit video on a multitrack timeline on an Apple silicon Mac.",
+    features: [
+      "Cut video across tracks",
+      "Mix dialogue and music",
+      "Add subtitles",
+    ],
   },
   audacity: {
     alternative: "Adobe Audition",

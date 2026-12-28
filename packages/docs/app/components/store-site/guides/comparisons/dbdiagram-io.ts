@@ -305,8 +305,8 @@ export const dbdiagramIo: GuideData = {
   feedback: [
     {
       name: "dbdiagram.io",
-      love: "**One person enjoyed learning DBML with dbdiagram.io**. Another liked how easy it was to keep DBML in version control.",
-      miss: "**Export and layout.** One user reported needing to sign in to export. Another said the layout sometimes changed unexpectedly.",
+      love: "**DBML is easy to learn** and fits into version control.",
+      miss: "**Export without signing in** and a layout that stays put.",
       quotes: [
         {
           emphasis: "enjoyed learning dbml",

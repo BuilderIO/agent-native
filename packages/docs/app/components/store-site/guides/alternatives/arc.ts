@@ -1,4 +1,4 @@
-import { clipSlide, zenScroll } from "../clips";
+import { clipSlide, zenGlance } from "../clips";
 import type { AlternativesGuide } from "../types";
 import { libraryOfCongress } from "../works";
 
@@ -105,11 +105,11 @@ export const arcAlternatives: AlternativesGuide = {
       slides: [
         {
           src: "/store-preview/guides/arc/zen-spaces.webp",
-          alt: "Zen’s Manage Spaces screen, showing a Personal space and a Work space with different tabs open in each",
-          width: 1440,
-          height: 900,
+          alt: "Zen Spaces shows Personal and Work side by side, each with its own tabs.",
+          width: 1280,
+          height: 800,
         },
-        clipSlide(zenScroll),
+        clipSlide(zenGlance),
       ],
       review: {
         intro:
@@ -122,7 +122,6 @@ export const arcAlternatives: AlternativesGuide = {
         ],
         bad: [
           "**Your Chrome extensions stay behind.** Many have a Firefox version, but not all. One person who moved and stayed says the extensions are sometimes worse.",
-          "**Try your streaming service before switching.** Zen played protected video on a Mac, but we didn’t check Netflix.",
           "**Interactive sites looked wrong in Zen for one person who went back to Arc, and Zen sometimes uses up memory for another.**",
         ],
         quotes: [
@@ -198,8 +197,8 @@ export const arcAlternatives: AlternativesGuide = {
           height: 900,
         },
         {
-          src: "/store-preview/guides/google-chrome/brave-shields.webp?v=c12fa66997",
-          alt: "Brave Shields over Webb’s Cosmic Cliffs on a NASA page, showing four trackers, ads and other items blocked.",
+          src: "/store-preview/guides/google-chrome/brave-shields.webp?v=9713ec673f",
+          alt: "Brave Shields is on for Wikipedia’s photosynthesis article and shows zero items blocked.",
           width: 1280,
           height: 800,
         },

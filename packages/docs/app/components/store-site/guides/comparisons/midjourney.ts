@@ -170,7 +170,7 @@ export const midjourney: GuideData = {
     {
       name: "Midjourney",
       love: "**People love its style** and the ideas they stumble on while experimenting.",
-      miss: "**People want precise control.** Midjourney can miss details in a prompt. One person wished for an easier way to make small changes.",
+      miss: "**More precise control** over details specified in a prompt.",
       quotes: [
         {
           text: "I still use Midjourney, because all of these major players are so bad at stylistic and creative work.",

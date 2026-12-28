@@ -145,8 +145,8 @@
       "t": "**Brave का अपना सिंक है।** यदि आप अपने टैब फ़ोन पर चाहते हैं, तो आपको वहाँ Brave भी चाहिए होगा। एक व्यक्ति यह भी बताता है कि वे अधिक बार देखते हैं कि वे इंसान हैं या नहीं, यह जाँचने के लिए कहा जाता है।"
     },
     "alt:google-chrome:app:brave.slides[0].alt": {
-      "h": "14a8395c5b4c",
-      "t": "NASA के पेज पर Webb की Cosmic Cliffs के ऊपर खुला Brave Shields, जो चार ट्रैकर्स, विज्ञापन और अन्य आइटम ब्लॉक दिखाता है।"
+      "h": "9681019f0f6a",
+      "t": "Wikipedia के प्रकाश संश्लेषण लेख पर Brave Shields चालू है और शून्य आइटम ब्लॉक दिखाता है।"
     },
     "alt:google-chrome:app:brave.slides[1].alt": {
       "h": "8fd3b09a2b2a",
@@ -277,16 +277,16 @@
       "t": "**Zen को Chrome एक्सटेंशन की जगह Firefox ऐड-ऑन चाहिए, और इसका कोई फ़ोन ऐप नहीं है।**"
     },
     "alt:google-chrome:app:zen.slides[0].alt": {
-      "h": "a5115b13e8f0",
-      "t": "Zen में बगल-बगल दो पेज, एक पूरी पृथ्वी की फ़ोटो के साथ और एक चंद्रमा के ऊपर पृथ्वी के साथ, और बाईं ओर साइडबार में टैब"
+      "h": "c773bac31abb",
+      "t": "Zen Split View में Zion और Yellowstone राष्ट्रीय उद्यानों की गाइड अगल-बगल दिखती हैं।"
     },
     "alt:google-chrome:app:zen.slides[0].credit[0]": {
-      "h": "0ab9772f2aab",
-      "t": "NASA/Apollo 17 crew"
+      "h": "5a09f629c258",
+      "t": "Zion National Park · Wikivoyage योगदानकर्ता"
     },
     "alt:google-chrome:app:zen.slides[0].credit[1]": {
-      "h": "23a3bd8b5611",
-      "t": "NASA/Bill Anders"
+      "h": "7af0ef53ae3a",
+      "t": "Yellowstone National Park · Wikivoyage योगदानकर्ता"
     },
     "alt:google-chrome:app:zen.rev.intro": {
       "h": "6180040cb71b",
@@ -305,14 +305,10 @@
       "t": "**आप अपनी जगह खोए बिना लिंक जाँच सकते हैं।** Glance उसे आपके चल रहे पेज पर खोलता है। उसे बंद करें, या टैब के रूप में रखें। चार पेज तक बगल-बगल भी बैठ सकते हैं।"
     },
     "alt:google-chrome:app:zen.rev.bad[0]": {
-      "h": "2af3a84e8fff",
-      "t": "**स्विच करने से पहले अपनी स्ट्रीमिंग सेवा आज़माएँ।** Mac पर Zen में सुरक्षित वीडियो चला, लेकिन हमने Netflix की जाँच नहीं की।"
-    },
-    "alt:google-chrome:app:zen.rev.bad[1]": {
       "h": "21f735352c6d",
       "t": "**कोई Zen फ़ोन ऐप नहीं है।** आप उसी Mozilla अकाउंट के साथ फ़ोन पर Firefox इस्तेमाल कर सकते हैं।"
     },
-    "alt:google-chrome:app:zen.rev.bad[2]": {
+    "alt:google-chrome:app:zen.rev.bad[1]": {
       "h": "fe236be93f16",
       "t": "**Zen में इंटरैक्टिव साइट्स एक व्यक्ति के लिए ग़लत लग रही थीं, और Zen कभी-कभी दूसरे के लिए मेमोरी ख़त्म कर देता है।**"
     },
@@ -451,10 +447,6 @@
     "alt:google-chrome:compat.table.takeaway": {
       "h": "ba98345ac5af",
       "t": "**Brave, Zen और Firefox Chrome के बुकमार्क आयात करते हैं।** Zen और Firefox हमारा सहेजा हुआ परीक्षण पासवर्ड भी ले आए।"
-    },
-    "alt:google-chrome:compat.table.caption": {
-      "h": "08c088797943",
-      "t": "हम Zen में खुले टैब की पुष्टि नहीं कर पाए हैं।"
     },
     "alt:google-chrome:compat.table.col[0]": {
       "h": "ef02b11f8d9e",
@@ -601,8 +593,8 @@
       "t": "Google Chrome: सिर्फ़ बहुत दखल देने वाले विज्ञापन। Firefox: जाने-पहचाने ट्रैकर्स अपने आप ब्लॉक होते हैं, लेकिन विज्ञापनों को ब्लॉक करने के लिए ऐड-ऑन चाहिए। Zen सेटअप के दौरान मुफ़्त ऐड-ऑन uBlock Origin को पहले से चुनता है, अगर यह उपलब्ध हो। आप इसे न चुन सकते हैं।"
     },
     "cmp:google-chrome:row:netflix-and-other-protected-video.note": {
-      "h": "9e8bc7ad5a24",
-      "t": "Mac पर Chrome, Brave और Zen में सुरक्षित वीडियो चला। Brave में, पहले Widevine चालू करें। Google ने Firefox को संगत के रूप में सूचीबद्ध किया है। हमने Netflix की जाँच नहीं की।"
+      "h": "5aba42757cb5",
+      "t": "Chrome, Brave और Zen ने सुरक्षित वीडियो सैंपल चला दिए। Brave में पहले Widevine चालू करें। Google ने Firefox को भी संगत बताया है।"
     },
     "cmp:google-chrome:row:private-windows.note": {
       "h": "dd23d59fb0de",
@@ -629,8 +621,8 @@
       "t": "Google Chrome: Gemini। Brave: Leo। Zen, Firefox के साथ आने वाला चैटबॉट बंद कर देता है। Firefox: साइडबार में ChatGPT, Claude, Gemini या कोई दूसरा प्रदाता चुनें और सेटिंग में इसे बंद करें।"
     },
     "cmp:google-chrome:fb[0].love": {
-      "h": "0cb195343ca9",
-      "t": "**लोगों को पसंद है कि साइटें बस काम करें।** एक व्यक्ति पासवर्ड सिंक के लिए रहता है।"
+      "h": "4fba28da2d4f",
+      "t": "**बिना झंझट चलने वाली साइटें** और सिंक रहने वाले पासवर्ड।"
     },
     "cmp:google-chrome:fb[0].miss": {
       "h": "af47186501af",
@@ -865,12 +857,12 @@
       "t": "ओकोनोमियाकी रेसिपी के ऊपर Firefox की फ़्लोटिंग विंडो में चलती हुई फ़िल्म Spring।"
     },
     "alt:google-chrome:app:zen.slides[1].alt": {
-      "h": "075fedb677a3",
-      "t": "Zen Browser में National Park Service की Yellowstone गाइड स्क्रॉल करना।"
+      "h": "0b287a7056cd",
+      "t": "Zen में Yosemite गाइड के ऊपर Glance पैनल में एक लिंक खोलना और फिर उसे बंद करना।"
     },
     "alt:google-chrome:app:zen.slides[1].clip.alt": {
-      "h": "075fedb677a3",
-      "t": "Zen Browser में National Park Service की Yellowstone गाइड स्क्रॉल करना।"
+      "h": "0b287a7056cd",
+      "t": "Zen में Yosemite गाइड के ऊपर Glance पैनल में एक लिंक खोलना और फिर उसे बंद करना।"
     },
     "cmp:google-chrome:add[0].summary": {
       "h": "5a8a86ccb52d",

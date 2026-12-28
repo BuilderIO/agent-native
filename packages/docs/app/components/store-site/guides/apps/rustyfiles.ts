@@ -288,8 +288,8 @@ export const rustyfiles: AppGuide = {
   reports: [
     {
       name: "RustyFiles",
-      love: "A Windows reviewer liked **how quickly photo thumbnails appeared** while scrolling.",
-      miss: "On Windows 11, one person sometimes couldn’t **start dragging a file or folder**.",
+      love: "**Fast photo thumbnails** when scrolling through folders on Windows.",
+      miss: "**Reliable dragging** of files and folders on Windows 11.",
       quotes: [
         {
           text: "I opened one of my photo folders, and the thumbnails appeared almost instantly as I scrolled through the large collection.",
