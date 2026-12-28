@@ -427,6 +427,10 @@
     "rev:vikunja:story:timeline-in-vikunja.clip.alt": {
       "h": "ace95ae12c53",
       "t": "Vikunja 2.9.1 wechselt von einer fiktiven Aufgabenliste zur Ausstellung im Herbst zur Gantt-Zeitachse, nachdem die Daten von Track lighting um zwei Tage nach hinten verschoben wurden, sodass sich sein Balken nach rechts verschiebt, und stellt dann die ursprünglichen Daten und die Listenansicht wieder her"
+    },
+    "rev:vikunja:story:sharing-in-vikunja.clip.alt": {
+      "h": "c521e68475d6",
+      "t": "Selbst gehostetes Vikunja 2.9.1 mit der Autumn-Launch-Projektliste, bei dem Share this project einen Link-Freigabe-Dialog mit Read-only-Berechtigung öffnet und Cancel den Dialog dann zurück zur Projektliste schließt"
     }
   }
 }

@@ -3530,3 +3530,7 @@ guides/gridcraft/gridcraft-compare-and-reshape.webp
 guides/illustrator/svgedit-limits-and-print.mp4
 guides/illustrator/svgedit-limits-and-print.webp
   SVG-Edit 7.5.0 on loopback with a synthetic red rectangle artwork; the Export dialog defaults to PNG at Quality 100 and is never confirmed.
+
+guides/vikunja/vikunja-sharing-in-vikunja.mp4
+guides/vikunja/vikunja-sharing-in-vikunja.webp
+  Self-hosted Vikunja 2.9.1 with a fictional Autumn Launch project; the Share this project dialog shows Read only link permission and no link is created.

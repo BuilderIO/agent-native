@@ -427,6 +427,10 @@
     "rev:vikunja:story:timeline-in-vikunja.clip.alt": {
       "h": "ace95ae12c53",
       "t": "Vikunja 2.9.1 は架空の秋の展示タスクリストから、Track lighting の日付を2日後に編集してバーが右にずれた後、Gantt タイムラインに切り替わり、元の日付とリスト表示に戻ります"
+    },
+    "rev:vikunja:story:sharing-in-vikunja.clip.alt": {
+      "h": "c521e68475d6",
+      "t": "Autumn Launch プロジェクト一覧を表示するセルフホスト Vikunja 2.9.1 で、Share this project が読み取り専用権限に設定されたリンク共有ダイアログを開き、Cancel でダイアログが閉じてプロジェクト一覧に戻ります"
     }
   }
 }
