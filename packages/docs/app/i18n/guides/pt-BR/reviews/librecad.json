@@ -265,8 +265,8 @@
       "t": "A peça mantém o formato se eu esticá-la?"
     },
     "rev:librecad:story:stretch-dimensions.body": {
-      "h": "fd1fb6270c19",
-      "t": "**Esticar distorceu nossa peça mesmo com a cota atualizada.** Com os pontos da cota incluídos, a medida mudou de 37 para 47, mas ombros retos viraram rampas.\n\nEm um teste separado, esticamos duas cópias de um retângulo de 100 mm para 120 mm. O rótulo permaneceu em 100 mm quando deixamos seu ponto de referência direito fora da seleção. Quando incluímos esse ponto, o rótulo mudou para 120 mm. Ambos os rótulos continuaram assim depois que reabrimos os arquivos."
+      "h": "4aee7aba5d13",
+      "t": "**Esticar distorceu nossa peça mesmo com a cota atualizada.** Com os pontos da cota incluídos, a medida mudou de 37 para 47, mas ombros retos viraram rampas.\n\nInclua o ponto de referência da dimensão ao esticar um desenho. Esticamos dois retângulos idênticos de 100 mm para 120 mm. O rótulo permaneceu em 100 mm na cópia em que deixamos o ponto de referência direito fora da seleção. Na outra cópia, nós o incluímos e o rótulo mudou para 120 mm. Ambos os rótulos continuaram assim depois que reabrimos os arquivos."
     },
     "rev:librecad:story:stretch-dimensions.img[0].alt": {
       "h": "ff59c1498ae5",

@@ -265,8 +265,8 @@
       "t": "Une pièce conserve-t-elle sa forme si je l’étire ?"
     },
     "rev:librecad:story:stretch-dimensions.body": {
-      "h": "fd1fb6270c19",
-      "t": "**L'étirement a déformé notre pièce même si la cote s'est mise à jour.** Avec les points de cote inclus, la mesure est passée de 37 à 47, mais des épaulements droits sont devenus des pentes.\n\nDans un test séparé, nous avons étiré deux copies d’un rectangle de 100 mm à 120 mm. L’étiquette est restée à 100 mm lorsque nous avons laissé son point de référence droit en dehors de la sélection. Lorsque nous avons inclus ce point, l’étiquette est passée à 120 mm. Les deux étiquettes sont restées telles quelles après réouverture des fichiers."
+      "h": "4aee7aba5d13",
+      "t": "**L'étirement a déformé notre pièce même si la cote s'est mise à jour.** Avec les points de cote inclus, la mesure est passée de 37 à 47, mais des épaulements droits sont devenus des pentes.\n\nIncluez le point de référence de la cote lorsque vous étirez un dessin. Nous avons étiré deux rectangles identiques de 100 mm à 120 mm. L’étiquette est restée à 100 mm sur la copie où nous avons laissé le point de référence droit hors de la sélection. Sur l’autre copie, nous l’avons inclus et l’étiquette est passée à 120 mm. Les deux étiquettes sont restées telles quelles après réouverture des fichiers."
     },
     "rev:librecad:story:stretch-dimensions.img[0].alt": {
       "h": "ff59c1498ae5",
