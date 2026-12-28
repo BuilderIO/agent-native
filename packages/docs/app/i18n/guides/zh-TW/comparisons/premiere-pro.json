@@ -929,8 +929,8 @@
       "t": "Premiere Pro 跑了五輪，另外三款編輯器各跑三輪。評級採用中間時間。"
     },
     "cmp:premiere-pro:trial.method": {
-      "h": "f02f551d60e1",
-      "t": "2026 年 12 月 27 日，我們在同一台 Mac 上用相同的片段為四款編輯器計時。沒有看到任何時間的 AI 模型檢查了每一步在哪裡結束。Premiere Pro 的第四輪在最後一個計時步驟之後停止，我們保留了這一輪的時間。Premiere Pro 開啟專案時，有兩輪用了約 1.5 秒，另外三輪用了約 6 秒。如果只算前三輪，它的評級是 C（62.0）。"
+      "h": "61e2a2053fd1",
+      "t": "2026 年 12 月 27 日，我們在同一台 Mac 上用相同的片段為四款編輯器計時。沒有看到任何時間的 AI 模型檢查了每一步在哪裡結束。Premiere Pro 的第四輪在最後一個計時步驟之後停止，我們保留了這一輪的時間。Premiere Pro 開啟專案時，有兩輪用了約 1.5 秒，另外三輪用了約 6 秒。如果只算前三輪，它的評級是 C（62.0）。FilmCraft 網頁版（即「Get」安裝的版本）在另一台 Mac 上單獨計時：開啟專案 1.11 秒，匯入素材 1.73 秒，八次跳轉 1.12 秒，匯出 121.6 秒。"
     },
     "cmp:premiere-pro:trial.gn[Premiere Pro]": {
       "h": "978d6075de3c",
@@ -941,8 +941,8 @@
       "t": "Kdenlive 的開啟和匯入時間包含它自己的小訊息，這些訊息在全部載入完成後才消失。去掉這些訊息，Kdenlive 會得 D（30.1）。"
     },
     "cmp:premiere-pro:trial.summary": {
-      "h": "206e9209e106",
-      "t": "**Mac 版 FilmCraft 開啟專案遠快於 Premiere Pro，並在 10 秒內匯出了一分鐘影片。** 「Get」安裝的是 FilmCraft 網頁版。我們在另一台 Mac 上單獨計時：開啟專案 1.11 秒，匯入素材 1.73 秒，八次跳轉 1.12 秒，匯出 121.6 秒，因為它不使用 Mac 的影片硬體。Premiere Pro、Kdenlive 和 Shotcut 的評級來自包含 Premiere Pro 的測試。"
+      "h": "1876ae099b4c",
+      "t": "**Mac 版 FilmCraft 開啟專案遠快於 Premiere Pro，並在 10 秒內匯出了一分鐘影片。** 「Get」安裝的是 FilmCraft 網頁版。該版本不使用 Mac 的影片硬體，匯出花了約兩分鐘。Premiere Pro、Kdenlive 和 Shotcut 的評級來自包含 Premiere Pro 的測試。"
     },
     "orig:premiere-pro:perf.summary": {
       "h": "af5cc4a454eb",

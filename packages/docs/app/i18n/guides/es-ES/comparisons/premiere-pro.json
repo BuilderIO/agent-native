@@ -929,8 +929,8 @@
       "t": "Premiere Pro hizo cinco rondas y los otros tres editores, tres cada uno. La nota usa el tiempo mediano."
     },
     "cmp:premiere-pro:trial.method": {
-      "h": "f02f551d60e1",
-      "t": "Medimos los cuatro editores en el mismo Mac y con los mismos clips el 27 de diciembre de 2026. Modelos de IA que no vieron los tiempos comprobaron dónde terminaba cada paso. La cuarta ronda de Premiere Pro se detuvo después del último paso cronometrado y conservamos sus tiempos. Premiere Pro abrió el proyecto en unos 1.5 segundos en dos rondas y en unos 6 segundos en las otras tres. Solo con sus tres primeras rondas, obtendría una C (62.0)."
+      "h": "61e2a2053fd1",
+      "t": "Medimos los cuatro editores en el mismo Mac y con los mismos clips el 27 de diciembre de 2026. Modelos de IA que no vieron los tiempos comprobaron dónde terminaba cada paso. La cuarta ronda de Premiere Pro se detuvo después del último paso cronometrado y conservamos sus tiempos. Premiere Pro abrió el proyecto en unos 1.5 segundos en dos rondas y en unos 6 segundos en las otras tres. Solo con sus tres primeras rondas, obtendría una C (62.0). La edición web de FilmCraft, la copia que instala «Get», se midió aparte en otro Mac: abrir el proyecto llevó 1,11 segundos, importar el material 1,73, los ocho saltos 1,12 y exportar 121,6."
     },
     "cmp:premiere-pro:trial.gn[Premiere Pro]": {
       "h": "978d6075de3c",
@@ -941,8 +941,8 @@
       "t": "Los tiempos de Kdenlive para abrir e importar incluyen pequeños mensajes propios que desaparecen cuando todo está cargado. Sin ellos, Kdenlive obtendría D (30.1)."
     },
     "cmp:premiere-pro:trial.summary": {
-      "h": "206e9209e106",
-      "t": "**FilmCraft para Mac abrió el proyecto mucho antes que Premiere Pro y exportó un minuto de vídeo en menos de 10 segundos.** «Get» instala la edición web de FilmCraft. La medimos aparte, en otro Mac: abrió el proyecto en 1,11 segundos, importó el material en 1,73, hizo los ocho saltos en 1,12 y tardó 121,6 segundos en exportar, porque no usa el hardware de vídeo del Mac. Las notas de Premiere Pro, Kdenlive y Shotcut vienen de la prueba que incluyó Premiere Pro."
+      "h": "1876ae099b4c",
+      "t": "**FilmCraft para Mac abrió el proyecto mucho antes que Premiere Pro y exportó un minuto de vídeo en menos de 10 segundos.** «Get» instala la edición web de FilmCraft. Esa edición tardó unos dos minutos en exportar, porque no usa el hardware de vídeo del Mac. Las notas de Premiere Pro, Kdenlive y Shotcut vienen de la prueba que incluyó Premiere Pro."
     },
     "orig:premiere-pro:perf.summary": {
       "h": "af5cc4a454eb",

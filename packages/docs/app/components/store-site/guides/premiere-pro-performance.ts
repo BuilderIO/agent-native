@@ -47,10 +47,11 @@ export const premiereProTrial: Trial = {
   scope:
     "Premiere Pro ran five rounds and the other three editors ran three each. The grade uses the middle time.",
   summary:
-    "**FilmCraft for Mac opened the project far sooner than Premiere Pro, and exported a minute of video in under 10 seconds.** Get installs FilmCraft’s web edition. We timed it separately, on another Mac: it opened the project in 1.11 seconds, brought in the footage in 1.73, made the eight jumps in 1.12 and took 121.6 seconds to export, because it doesn’t use the Mac’s video hardware. The Premiere Pro, Kdenlive and Shotcut grades come from the test that included Premiere Pro.",
+    "**FilmCraft for Mac opened the project far sooner than Premiere Pro, and exported a minute of video in under 10 seconds.** Get installs FilmCraft’s web edition. That edition took about two minutes to export, because it doesn’t use the Mac’s video hardware. The Premiere Pro, Kdenlive and Shotcut grades come from the test that included Premiere Pro.",
   method: [
     "We timed all four editors on the same Mac with the same clips on December 27, 2026. AI models that saw no times checked where each step ended. Premiere Pro’s fourth round stopped after its last timed step, and we kept its times.",
     ...variedNotes,
+    "FilmCraft’s web edition, the copy Get installs, was timed separately on another Mac: opening the project took 1.11 seconds, bringing in the footage 1.73, the eight jumps 1.12 and exporting 121.6.",
   ].join(" "),
   source:
     "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/capcut-shotcut/README.md#premiere-pro-speed-test",
