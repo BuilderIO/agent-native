@@ -151,8 +151,19 @@ it("keeps the local OpenClaw edition distinct from upstream automation and names
   const watermark = storeFieldwork("en-US", "capcut")?.grid?.rows.find(
     (r) => r.id === "watermark",
   );
+  // oracle-change: Signed-out CapCut for Mac exported plain 1080p and 4K clips
+  // without a watermark. Automatic caption and SRT exports both prompted for Pro.
+  expect(watermark?.tested).toContain(0);
+  for (const id of ["captions", "srt"]) {
+    const row = storeFieldwork("en-US", "capcut")?.grid?.rows.find(
+      (item) => item.id === id,
+    );
+    expect(row?.values[0]).toBe("partial");
+    expect(row?.tested).toContain(0);
+    expect(row?.note).toContain("Pro");
+  }
   expect(watermark?.values).toEqual([
-    "partial",
+    "verified",
     "verified",
     "verified",
     "verified",
