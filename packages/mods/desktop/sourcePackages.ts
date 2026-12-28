@@ -439,7 +439,10 @@ export const sourcePackages = {
   },
   "pdfcraft-agent-mentions": {
     manifest: pdfcraftAgentMentions,
-    patchId: "a43c1da607e0bbe21cb061ddd6b3887b770aa43dacf73aeae3645815e48bc092",
+    patchId: "985cf0b96ec4cdcdb1acc80d0b9dffa83b3ceda96ee3c7f4b41fcff05487360a",
+    previousPatchIds: [
+      "a43c1da607e0bbe21cb061ddd6b3887b770aa43dacf73aeae3645815e48bc092",
+    ],
   },
   "pdfcraft-ocr": {
     manifest: pdfcraftOcr,
