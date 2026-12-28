@@ -732,14 +732,6 @@ export const drawdbEdit: StudyClip = {
   alt: "The made-up Botanic garden schema in drawDB. Expanding the gardens table in the sidebar and clicking Add column adds a fifth row to the table card and raises Problems from 0 to 2, then undoing and collapsing returns the schema to the start.",
 };
 
-export const drawdbSql: StudyClip = {
-  src: "/store-preview/guides/drawdb-review/drawdb-sql.mp4?v=86b50d1f57",
-  poster: "/store-preview/guides/drawdb-review/drawdb-sql.webp?v=a6f09dc080",
-  width: 1280,
-  height: 800,
-  alt: "drawDB web editor importing a fictional PostgreSQL file with three tables and one view, showing Tables (3), Views (0) and Problems 0 with no warning, then clearing back to the blank canvas",
-};
-
 export const openslideNotes: StudyClip = {
   src: "/store-preview/apps/openslide-notes-clip.mp4?v=55460922e7",
   poster: "/store-preview/apps/openslide-notes-clip.webp?v=bcb5874b44",
@@ -1468,15 +1460,6 @@ export const audacityNoiseReduction: StudyClip = {
   alt: "Noise Reduction running in Audacity 4.0.2 on synthetic bench audio with a noise-only profile selection.",
   caption:
     "Synthetic bench audio. Pauses trimmed; plays faster than real time.",
-};
-
-export const audacitySteadyNoise: StudyClip = {
-  src: "/store-preview/guides/audacity/audacity-steady-noise.mp4?v=9f3b904fca",
-  poster:
-    "/store-preview/guides/audacity/audacity-steady-noise.webp?v=e793cdb67b",
-  width: 1280,
-  height: 800,
-  alt: "Audacity 4.0.2 for Mac with a generated podcast intro track of steady 60 Hz hum and fictional narration where selecting the hum-only lead-in, getting its noise profile and applying Noise Reduction thins the hum band while narration stays intact, then undoing restores the thick hum waveform",
 };
 
 export const rustyfilesZip: StudyClip = {
