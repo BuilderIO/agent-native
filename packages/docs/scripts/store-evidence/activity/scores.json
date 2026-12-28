@@ -537,16 +537,16 @@
   "DataGrip": {
     "kind": "closed",
     "status": "complete",
-    "score": 93.3,
+    "score": 100,
     "from": "2025-12-01",
     "to": "2026-11-30",
-    "improvements": 31,
+    "improvements": 32,
     "monthsWithOne": 5,
-    "monthsFixOnly": 0,
+    "monthsFixOnly": 5,
     "atLeast": true,
     "fixOnly": false,
     "source": "https://www.jetbrains.com/help/datagrip/2025.3/release-notes-datagrip.html",
-    "months": [8, null, null, 7, null, 1, null, 8, null, null, null, 7]
+    "months": [8, 0, 0, 7, 0, 1, 0, 9, 0, null, 0, 7]
   },
   "dbdiagram.io": {
     "kind": "closed",
@@ -1877,16 +1877,16 @@
   "Premiere Pro": {
     "kind": "closed",
     "status": "complete",
-    "score": 93.3,
+    "score": 96.7,
     "from": "2025-12-01",
     "to": "2026-11-30",
     "improvements": 22,
     "monthsWithOne": 5,
-    "monthsFixOnly": 0,
+    "monthsFixOnly": 1,
     "atLeast": true,
     "fixOnly": false,
     "source": "https://community.adobe.com/announcements-727/welcome-to-adobe-premiere-27-0-1655028",
-    "months": [null, 5, null, 0, 3, null, 3, null, null, 3, null, 8]
+    "months": [null, 5, null, null, 3, 0, 3, null, null, 3, null, 8]
   },
   "QCAD Community": {
     "kind": "open",
