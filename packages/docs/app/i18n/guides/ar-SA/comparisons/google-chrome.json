@@ -400,6 +400,14 @@
       "h": "3c3827938b0b",
       "t": "**يحظر Firefox أجهزة التتبع، لكن قد لا تزال ترى إعلانات.** توصي Mozilla بإضافة لحظر الإعلانات."
     },
+    "alt:google-chrome:app:firefox.rev.q[0].text": {
+      "h": "4a7371192a9f",
+      "t": "انتقلت قبل عامين تقريبًا إلى Firefox مع uBlock Origin ولن أعود أبدًا إلى Google Chrome."
+    },
+    "alt:google-chrome:app:firefox.rev.q[0].source": {
+      "h": "b315357fca76",
+      "t": "Bluesky, 2026-02-23"
+    },
     "alt:google-chrome:app:firefox.rev.qa[0].q": {
       "h": "884463e04029",
       "t": "كيف يزامن Firefox بين الأجهزة؟"

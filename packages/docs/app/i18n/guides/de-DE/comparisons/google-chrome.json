@@ -400,6 +400,14 @@
       "h": "3c3827938b0b",
       "t": "**Firefox blockiert Tracker, aber Sie sehen möglicherweise weiterhin Werbung.** Mozilla empfiehlt eine Erweiterung zum Blockieren von Werbung."
     },
+    "alt:google-chrome:app:firefox.rev.q[0].text": {
+      "h": "4a7371192a9f",
+      "t": "Ich bin vor ein paar Jahren zu Firefox mit uBlock Origin gewechselt und werde nie wieder zu Google Chrome zurückkehren."
+    },
+    "alt:google-chrome:app:firefox.rev.q[0].source": {
+      "h": "b315357fca76",
+      "t": "Bluesky, 2026-02-23"
+    },
     "alt:google-chrome:app:firefox.rev.qa[0].q": {
       "h": "884463e04029",
       "t": "Wie synchronisiert Firefox zwischen Geräten?"

@@ -400,6 +400,14 @@
       "h": "3c3827938b0b",
       "t": "**Firefox는 트래커를 차단하지만 광고는 여전히 볼 수 있습니다.** Mozilla는 광고 차단용 확장을 권합니다."
     },
+    "alt:google-chrome:app:firefox.rev.q[0].text": {
+      "h": "4a7371192a9f",
+      "t": "몇 년 전 uBlock Origin을 설치한 Firefox로 옮겼고 Google Chrome으로는 절대 돌아가지 않을 거예요."
+    },
+    "alt:google-chrome:app:firefox.rev.q[0].source": {
+      "h": "b315357fca76",
+      "t": "Bluesky, 2026-02-23"
+    },
     "alt:google-chrome:app:firefox.rev.qa[0].q": {
       "h": "884463e04029",
       "t": "Firefox는 기기들에서 어떻게 동기화하나요?"

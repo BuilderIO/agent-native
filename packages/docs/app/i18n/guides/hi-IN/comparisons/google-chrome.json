@@ -400,6 +400,14 @@
       "h": "3c3827938b0b",
       "t": "**Firefox ट्रैकर ब्लॉक करता है, लेकिन आपको फिर भी विज्ञापन दिख सकते हैं।** Mozilla विज्ञापन ब्लॉक करने के लिए एक्सटेंशन की सिफ़ारिश करता है।"
     },
+    "alt:google-chrome:app:firefox.rev.q[0].text": {
+      "h": "4a7371192a9f",
+      "t": "मैंने कुछ साल पहले uBlock Origin के साथ Firefox इस्तेमाल करना शुरू किया और अब मैं कभी Google Chrome पर वापस नहीं जाऊँगा।"
+    },
+    "alt:google-chrome:app:firefox.rev.q[0].source": {
+      "h": "b315357fca76",
+      "t": "Bluesky, 2026-02-23"
+    },
     "alt:google-chrome:app:firefox.rev.qa[0].q": {
       "h": "884463e04029",
       "t": "Firefox उपकरणों के बीच कैसे सिंक करता है?"
