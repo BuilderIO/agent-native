@@ -1033,11 +1033,20 @@ it("grades Lightroom Classic and darktable on the Lightroom guide", () => {
   const speed = (id: string) => rows.find((row) => row.id === id)?.performance;
   expect(speed("darktable")).toBeCloseTo(67.8991, 4);
   expect(speed("lightcraft")).toBeCloseTo(7.3048, 4);
-  const desktop = fieldwork?.additionalTrials?.find((trial) => trial.runs.some(({app}) => app === "RapidRAW"));
+  const desktop = fieldwork?.additionalTrials?.find((trial) =>
+    trial.runs.some(({ app }) => app === "RapidRAW"),
+  );
   assert(desktop?.apart);
-  const editors = desktop.runs.map(({app}) => app);
-  expect(editors).toEqual(["RapidRAW", "darktable", "RawTherapee", "LightCraft Desktop"]);
-  expect(speedScores(editors, desktop).map((result) => result?.score.toFixed(2))).toEqual(["76.64","70.53","28.38","49.77"]);
+  const editors = desktop.runs.map(({ app }) => app);
+  expect(editors).toEqual([
+    "RapidRAW",
+    "darktable",
+    "RawTherapee",
+    "LightCraft Desktop",
+  ]);
+  expect(
+    speedScores(editors, desktop).map((result) => result?.score.toFixed(2)),
+  ).toEqual(["76.64", "70.53", "28.38", "49.77"]);
   assert(fieldwork?.trial);
   const names = ["darktable", "Lightroom Classic", "RawTherapee", "LightCraft"];
   expect(

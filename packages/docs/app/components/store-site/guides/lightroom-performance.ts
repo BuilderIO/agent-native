@@ -128,10 +128,118 @@ export const lightroomPerformance = {
 };
 
 export const rapidRawTrial: Trial = {
- graded:true, apart:true, fullGroup:true,platform:"mac",
- scope:"20 RAW photos on one Mac · December 28, 2026",
- summary:"**RapidRAW brightened and exported the batch fastest.** RawTherapee showed the new photos first. RapidRAW’s exports looked a little brighter than darktable’s and LightCraft’s at the same setting.\n\nLightCraft Desktop is the maker’s Mac app. Get installs the web edition shown in the Lightroom comparison. Lightroom didn’t take part here.",
- method:"We alternated RapidRAW 1.7.5, darktable 5.8.0, RawTherapee 5.13 and LightCraft Desktop 0.24.0 on one Mac and used the median of five rounds. Each editor applied +1.00 to the same 20 photos, but the brightness controls differ. Each export produced 20 full-size files, 8-bit JPEGs or 16-bit TIFFs. The TIFF times varied most in darktable, from 24.7 to 34.3 seconds. The Lightroom comparison used a different Mac and LightCraft’s web edition, 0.23.0.",
- source:"https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/lightroom-classic-darktable-rawtherapee/rapidraw.md",
- images:[], runs:[{"app":"RapidRAW","tasks":[{"task":"Show 20 new raw photos","ms":[857,855,858,840,840],"rounds":[1,2,3,4,5]},{"task":"Brighten 20 raw photos by one stop","ms":[2174,2113,2361,2038,2073],"rounds":[1,2,3,4,5]},{"task":"Export 20 raw photos as full-size JPEGs","ms":[14275,14176,14069,14420,14219],"rounds":[1,2,3,4,5]},{"task":"Export 20 raw photos as full-size TIFFs","ms":[15253,15046,15279,15151,14715],"rounds":[1,2,3,4,5]}]},{"app":"darktable","tasks":[{"task":"Show 20 new raw photos","ms":[424,446,424,441,424],"rounds":[1,2,3,4,5]},{"task":"Brighten 20 raw photos by one stop","ms":[3269,2603,3559,2991,3359],"rounds":[1,2,3,4,5]},{"task":"Export 20 raw photos as full-size JPEGs","ms":[16205,16141,16259,16285,16228],"rounds":[1,2,3,4,5]},{"task":"Export 20 raw photos as full-size TIFFs","ms":[24674,34271,26488,25608,24914],"rounds":[1,2,3,4,5]}]},{"app":"RawTherapee","tasks":[{"task":"Show 20 new raw photos","ms":[189,223,188,195,227],"rounds":[1,2,3,4,5]},{"task":"Brighten 20 raw photos by one stop","ms":[16635,16586,16776,16658,16644],"rounds":[1,2,3,4,5]},{"task":"Export 20 raw photos as full-size JPEGs","ms":[66494,65385,65658,65358,64905],"rounds":[1,2,3,4,5]},{"task":"Export 20 raw photos as full-size TIFFs","ms":[67486,71349,70995,66840,68474],"rounds":[1,2,3,4,5]}]},{"app":"LightCraft Desktop","tasks":[{"task":"Show 20 new raw photos","ms":[1488,1496,1458,1517,1467],"rounds":[1,2,3,4,5]},{"task":"Brighten 20 raw photos by one stop","ms":[2644,2643,3131,2464,2516],"rounds":[1,2,3,4,5]},{"task":"Export 20 raw photos as full-size JPEGs","ms":[24905,24890,25172,24983,25059],"rounds":[1,2,3,4,5]},{"task":"Export 20 raw photos as full-size TIFFs","ms":[23507,23752,23975,23647,23521],"rounds":[1,2,3,4,5]}]}]
+  graded: true,
+  apart: true,
+  fullGroup: true,
+  platform: "mac",
+  scope: "20 RAW photos on one Mac · December 28, 2026",
+  summary:
+    "**RapidRAW brightened and exported the batch fastest.** RawTherapee showed the new photos first. RapidRAW’s exports looked a little brighter than darktable’s and LightCraft’s at the same setting.\n\nLightCraft Desktop is the maker’s Mac app. Get installs the web edition shown in the Lightroom comparison. Lightroom didn’t take part here.",
+  method:
+    "We alternated RapidRAW 1.7.5, darktable 5.8.0, RawTherapee 5.13 and LightCraft Desktop 0.24.0 on one Mac and used the median of five rounds. Each editor applied +1.00 to the same 20 photos, but the brightness controls differ. Each export produced 20 full-size files, 8-bit JPEGs or 16-bit TIFFs. The TIFF times varied most in darktable, from 24.7 to 34.3 seconds. The Lightroom comparison used a different Mac and LightCraft’s web edition, 0.23.0.",
+  source:
+    "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/lightroom-classic-darktable-rawtherapee/rapidraw.md",
+  images: [],
+  runs: [
+    {
+      app: "RapidRAW",
+      tasks: [
+        {
+          task: "Show 20 new raw photos",
+          ms: [857, 855, 858, 840, 840],
+          rounds: [1, 2, 3, 4, 5],
+        },
+        {
+          task: "Brighten 20 raw photos by one stop",
+          ms: [2174, 2113, 2361, 2038, 2073],
+          rounds: [1, 2, 3, 4, 5],
+        },
+        {
+          task: "Export 20 raw photos as full-size JPEGs",
+          ms: [14275, 14176, 14069, 14420, 14219],
+          rounds: [1, 2, 3, 4, 5],
+        },
+        {
+          task: "Export 20 raw photos as full-size TIFFs",
+          ms: [15253, 15046, 15279, 15151, 14715],
+          rounds: [1, 2, 3, 4, 5],
+        },
+      ],
+    },
+    {
+      app: "darktable",
+      tasks: [
+        {
+          task: "Show 20 new raw photos",
+          ms: [424, 446, 424, 441, 424],
+          rounds: [1, 2, 3, 4, 5],
+        },
+        {
+          task: "Brighten 20 raw photos by one stop",
+          ms: [3269, 2603, 3559, 2991, 3359],
+          rounds: [1, 2, 3, 4, 5],
+        },
+        {
+          task: "Export 20 raw photos as full-size JPEGs",
+          ms: [16205, 16141, 16259, 16285, 16228],
+          rounds: [1, 2, 3, 4, 5],
+        },
+        {
+          task: "Export 20 raw photos as full-size TIFFs",
+          ms: [24674, 34271, 26488, 25608, 24914],
+          rounds: [1, 2, 3, 4, 5],
+        },
+      ],
+    },
+    {
+      app: "RawTherapee",
+      tasks: [
+        {
+          task: "Show 20 new raw photos",
+          ms: [189, 223, 188, 195, 227],
+          rounds: [1, 2, 3, 4, 5],
+        },
+        {
+          task: "Brighten 20 raw photos by one stop",
+          ms: [16635, 16586, 16776, 16658, 16644],
+          rounds: [1, 2, 3, 4, 5],
+        },
+        {
+          task: "Export 20 raw photos as full-size JPEGs",
+          ms: [66494, 65385, 65658, 65358, 64905],
+          rounds: [1, 2, 3, 4, 5],
+        },
+        {
+          task: "Export 20 raw photos as full-size TIFFs",
+          ms: [67486, 71349, 70995, 66840, 68474],
+          rounds: [1, 2, 3, 4, 5],
+        },
+      ],
+    },
+    {
+      app: "LightCraft Desktop",
+      tasks: [
+        {
+          task: "Show 20 new raw photos",
+          ms: [1488, 1496, 1458, 1517, 1467],
+          rounds: [1, 2, 3, 4, 5],
+        },
+        {
+          task: "Brighten 20 raw photos by one stop",
+          ms: [2644, 2643, 3131, 2464, 2516],
+          rounds: [1, 2, 3, 4, 5],
+        },
+        {
+          task: "Export 20 raw photos as full-size JPEGs",
+          ms: [24905, 24890, 25172, 24983, 25059],
+          rounds: [1, 2, 3, 4, 5],
+        },
+        {
+          task: "Export 20 raw photos as full-size TIFFs",
+          ms: [23507, 23752, 23975, 23647, 23521],
+          rounds: [1, 2, 3, 4, 5],
+        },
+      ],
+    },
+  ],
 };
