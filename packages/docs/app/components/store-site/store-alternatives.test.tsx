@@ -4,6 +4,7 @@ import { MemoryRouter } from "react-router";
 import { assert, expect, it, vi } from "vitest";
 
 import { docsI18nCatalog, loadDocsMessages } from "../../i18n";
+import en from "../../i18n/en-US";
 import { buildAlternativesPages } from "../../lib/alternatives-pages.server";
 import * as bundles from "../../lib/guides-i18n.server";
 import { localizedSpeed } from "../../lib/store-report.server";
@@ -28,17 +29,40 @@ import {
 } from "./store-alternatives-data";
 import { appClip } from "./store-app-clips";
 import { feedbackMarkdown } from "./store-community-data";
+import { comparisonPage } from "./store-comparison";
 import { appScreenshots, isReleased, storeApps } from "./store-content";
 import { hasGuideTimings } from "./store-fieldwork";
 import { guideScore } from "./store-file-results";
 import { listingCopy } from "./store-listing-copy";
-import { modsForApp } from "./store-mods-data";
+import { isReleasedMod, modsForApp } from "./store-mods-data";
 import { FeatureReport } from "./store-photo-report";
 import type { FeatureGrid } from "./store-photo-report-data";
 import { appValues, originalValues } from "./store-scoring";
 import { decodeHtml } from "./store-test-pages";
 
 const siteUrl = "https://www.agent-native.com";
+
+it("shows a non-indexed mod only with its translated name and summary", () => {
+  const guide = alternatives.find((g) => g.slug === "google-photos");
+  assert(guide);
+  const id = "immich-library-shortcuts";
+  function visible(name: string, summary: string) {
+    const store = {
+      ...en.store,
+      modNames: { ...en.store.modNames, [id]: name },
+      modSummaries: { ...en.store.modSummaries, [id]: summary },
+    };
+    const page = comparisonPage(
+      "de-DE",
+      { alternatives: en.alternatives, store },
+      guide,
+    );
+    return page.tasks.some((task) => task.mod.id === id);
+  }
+  expect(visible("Tastenkürzel", "Fotos öffnen")).toBe(true);
+  expect(visible("", "Fotos öffnen")).toBe(false);
+  expect(visible("Tastenkürzel", "")).toBe(false);
+});
 
 it("keeps the same two outside editors on the English and German Typora pages", () => {
   const guide = alternatives.find(({ slug }) => slug === "typora");
@@ -359,7 +383,11 @@ it.each([
     // oracle-change: Design guides now surface the same published mods as the Store catalog.
     expect(
       page.tasks.filter((t) => t.mod.app === app).map((t) => t.mod.id),
-    ).toEqual(modsForApp(app).map((m) => m.id));
+    ).toEqual(
+      modsForApp(app)
+        .filter(isReleasedMod)
+        .map((m) => m.id),
+    );
     const html = renderToStaticMarkup(
       <AgentNativeI18nProvider catalog={docsI18nCatalog} initialLocale="en-US">
         <MemoryRouter initialEntries={[path]}>
@@ -453,7 +481,11 @@ it("leads the Figma guide with FigCraft and OpenPencil before Agent-Native Desig
   ]);
   expect(
     page.tasks.filter((t) => t.mod.app === "figcraft").map((t) => t.mod.id),
-  ).toEqual(modsForApp("figcraft").map((m) => m.id));
+  ).toEqual(
+    modsForApp("figcraft")
+      .filter(isReleasedMod)
+      .map((m) => m.id),
+  );
   const html = renderToStaticMarkup(
     <AgentNativeI18nProvider catalog={docsI18nCatalog} initialLocale="en-US">
       <MemoryRouter initialEntries={[path]}>

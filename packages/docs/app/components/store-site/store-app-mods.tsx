@@ -10,7 +10,7 @@ import { modDetail } from "./store-mod-details";
 import { hostApp, needsTerminal } from "./store-mod-hosts";
 import { listingModIntro, modIntro, modTarget } from "./store-mod-ideas";
 import { AppBadge, AppModList, leadMods, ModCards } from "./store-mod-rows";
-import { modsForApp, offersMods } from "./store-mods-data";
+import { isReleasedMod, modsForApp, offersMods } from "./store-mods-data";
 import { MakeModAction } from "./store-open";
 import { modsHub } from "./store-pages";
 import { useStorePath } from "./store-site-flag";
@@ -81,7 +81,7 @@ export function ReviewMods({
   const t = useT();
   const english = (useOptionalLocale()?.locale ?? "en-US") === "en-US";
   const path = useStorePath();
-  const list = modsForApp(appId);
+  const list = modsForApp(appId).filter(isReleasedMod);
   if (!list.length) return null;
   const link = "underline! underline-offset-4";
   const intro = english
