@@ -56,6 +56,7 @@ async function clientFor(
     ctx?: ActionRunContext,
   ) => boolean | Promise<boolean>,
   extra: Record<string, { default: ReturnType<typeof defineAction> }> = {},
+  requestMeta: { fullCatalog?: boolean } = {},
 ) {
   const actions = {
     ...extra,
@@ -84,6 +85,7 @@ async function clientFor(
   const server = await createMCPServerForRequest(config, alice, {
     origin: "http://localhost:8100",
     transport: "http",
+    ...requestMeta,
   });
   const [clientTransport, serverTransport] =
     InMemoryTransport.createLinkedPair();
@@ -112,6 +114,35 @@ describe("agentDiscoveryAvailable over MCP", () => {
     await expect(
       client.callTool({ name: "gated-edit", arguments: {} }),
     ).resolves.toMatchObject({ isError: true });
+  });
+
+  it("refuses a gated tool on the full catalog too", async () => {
+    const run = vi.fn(async () => ({ ran: true }));
+    const client = await clientFor(
+      undefined,
+      {
+        "gated-write": {
+          default: defineAction({
+            description: "Write the app's code.",
+            http: false,
+            mcpTool: true,
+            agentDiscoveryAvailable: async () => false,
+            run,
+          }),
+        },
+      },
+      { fullCatalog: true },
+    );
+    const names = await listed(client);
+    expect(names).not.toContain("gated-write");
+    expect(names).toContain("plain-read");
+    await expect(
+      client.callTool({ name: "gated-write", arguments: {} }),
+    ).resolves.toMatchObject({
+      isError: true,
+      content: [{ text: expect.stringContaining("Unknown tool: gated-write") }],
+    });
+    expect(run).not.toHaveBeenCalled();
   });
 
   it("lists and runs a tool whose predicate says true, asking for this caller", async () => {

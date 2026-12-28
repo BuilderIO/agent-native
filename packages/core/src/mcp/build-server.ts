@@ -1494,9 +1494,9 @@ function explicitlyRequestsFullMcpCatalog(
 ): boolean {
   // Full catalog is a deliberate, rare opt-in — NEVER a default, and NEVER
   // inferred from the client name / user-agent. It is reached only by an
-  // explicit deployment env or a token minted with
-  // `agent-native connect --full-catalog` (which embeds `catalog_scope: "full"`,
-  // surfaced here as requestMeta.fullCatalog). Dumping ~105 tool schemas
+  // explicit deployment env, the `X-Agent-Native-MCP-Full-Catalog` header, or a
+  // token minted with `agent-native connect --full-catalog` (which embeds
+  // `catalog_scope: "full"`); the last two set requestMeta.fullCatalog. Dumping ~105 tool schemas
   // (100k+ tokens) into a context window just because a client called itself
   // "code"/"cursor"/"codex" was a recurring footgun. Everything else gets the
   // connector/compact catalog plus `tool-search`, which keeps every tool
@@ -3901,18 +3901,15 @@ export async function createMCPServerForRequest(
     advertisable,
     inputSchema: advertisedInputSchema,
   } = advertisedInputSchemas(actions);
-  const scopeVisibleActions = Object.fromEntries(
-    Object.entries(actions).filter(([, entry]) =>
-      isActionVisibleForOAuthScope(entry, effectiveIdentity?.oauthScopes),
-    ),
-  );
   const orgIdPromise = resolveMcpIdentityOrgId(effectiveIdentity);
   const orgId = await orgIdPromise;
   const verifiedServiceIdentity = verifiedServiceIdentityForRequest(
     effectiveIdentity,
     orgId,
   );
-  const visibleActions = await runWithRequestContext(
+  // Not scope-filtered yet: a full-catalog call outside its scope gets the
+  // scope refusal, not "unknown tool".
+  const availableActions = await runWithRequestContext(
     {
       userEmail: effectiveIdentity?.userEmail,
       orgId,
@@ -3925,13 +3922,18 @@ export async function createMCPServerForRequest(
         : {}),
     },
     () =>
-      filterActionsAvailableForDiscovery(scopeVisibleActions, {
+      filterActionsAvailableForDiscovery(actions, {
         caller: "mcp",
         ...(effectiveIdentity?.userEmail
           ? { userEmail: effectiveIdentity.userEmail }
           : {}),
         orgId: orgId ?? null,
       }),
+  );
+  const visibleActions = Object.fromEntries(
+    Object.entries(availableActions).filter(([, entry]) =>
+      isActionVisibleForOAuthScope(entry, effectiveIdentity?.oauthScopes),
+    ),
   );
   const scriptCatalogOffered =
     !directoryCatalog && mcpScriptCatalogOfferedToOrg(orgId);
@@ -3983,7 +3985,7 @@ export async function createMCPServerForRequest(
           ),
         )
       : entries;
-  const fullCatalogActions = honorsAskAppOnly(actions);
+  const fullCatalogActions = honorsAskAppOnly(availableActions);
   const preserveCompactActions =
     config.connectorCatalog === undefined && !automaticConnectorPolicyActive;
   const advertisedActionsBeforeToolSearchScope = appCatalog

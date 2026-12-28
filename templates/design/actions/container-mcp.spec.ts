@@ -10,7 +10,10 @@ import { runWithRequestContext } from "@agent-native/core/server/request-context
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { z } from "zod";
 
-import { callContainerTool } from "../server/lib/container-tools.js";
+import {
+  callContainerTool,
+  commitContainerTurn,
+} from "../server/lib/container-tools.js";
 
 const flag = vi.hoisted(() => ({ on: false }));
 
@@ -37,6 +40,13 @@ vi.mock("@agent-native/core/sharing", async (importOriginal) => ({
       }),
     },
   }),
+}));
+
+const runs = vi.hoisted(() => ({ markRunFinished: vi.fn() }));
+
+vi.mock("../server/lib/app-runs.js", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("../server/lib/app-runs.js")>()),
+  markRunFinished: runs.markRunFinished,
 }));
 
 vi.mock("../server/lib/an-studio.js", () => ({
@@ -182,7 +192,7 @@ describe("container tools over MCP", () => {
   });
 });
 
-describe("container sessions without a turn id", () => {
+describe("container sessions", () => {
   beforeEach(() => {
     flag.on = true;
     vi.useFakeTimers();
@@ -199,10 +209,85 @@ describe("container sessions without a turn id", () => {
   });
   afterEach(() => vi.useRealTimers());
 
-  const read = (designId: string) =>
-    runWithRequestContext({ userEmail: "container@example.com" }, () =>
-      callContainerTool(designId, "read", {}, z.unknown(), undefined),
+  const asUser = <T>(work: () => Promise<T>) =>
+    runWithRequestContext({ userEmail: "container@example.com" }, work);
+  const read = (designId: string, turnId?: string) =>
+    asUser(() =>
+      callContainerTool(
+        designId,
+        "read",
+        {},
+        z.unknown(),
+        turnId ? { turnId } : undefined,
+      ),
     );
+  const closeOf = (opened: number) => {
+    const result = sockets.open.mock.results.at(opened);
+    if (!result) throw new Error(`socket ${opened} was never opened`);
+    return result.value.close;
+  };
+  async function holdCall(designId: string, turnId: string) {
+    let finish = () => {};
+    sockets.call.mockImplementation(async (method: string) =>
+      method === "read"
+        ? new Promise((resolve) => {
+            finish = () => resolve({ isError: false, toolResult: "ok" });
+          })
+        : { isError: false, toolResult: "project rules" },
+    );
+    const done = read(designId, turnId);
+    await vi.advanceTimersByTimeAsync(0);
+    return () => {
+      finish();
+      return done;
+    };
+  }
+  const commit = (designId: string) => {
+    sockets.call.mockImplementation(async (method: string) =>
+      method === "commit"
+        ? { status: "committed", sha: "abc" }
+        : { isError: false, toolResult: "ok" },
+    );
+    return asUser(() =>
+      commitContainerTurn(designId, "change", { turnId: "t1" }),
+    );
+  };
+
+  it("closes a replaced session only after its running calls finish", async () => {
+    const finishFirst = await holdCall("replaced", "t1");
+    const finishSecond = await holdCall("replaced", "t2");
+    expect(sockets.open).toHaveBeenCalledTimes(2);
+    expect(closeOf(0)).not.toHaveBeenCalled();
+
+    await finishFirst();
+    expect(closeOf(0)).toHaveBeenCalled();
+    await finishSecond();
+    expect(closeOf(1)).not.toHaveBeenCalled();
+  });
+
+  it("closes only the committing session, not a newer one still running", async () => {
+    let finishNewer = async (): Promise<unknown> => undefined;
+    runs.markRunFinished.mockImplementationOnce(async () => {
+      finishNewer = await holdCall("committing", "t2");
+    });
+
+    await commit("committing");
+
+    expect(closeOf(0)).toHaveBeenCalled();
+    expect(closeOf(1)).not.toHaveBeenCalled();
+    await finishNewer();
+  });
+
+  it("reports a commit that landed even if access changes right after", async () => {
+    runs.markRunFinished.mockImplementationOnce(async () => {
+      flag.on = false;
+    });
+
+    await expect(commit("revoked")).resolves.toMatchObject({
+      status: "committed",
+    });
+    expect(closeOf(0)).toHaveBeenCalled();
+  });
 
   it("reuses the session for close calls and reloads instructions after an idle gap", async () => {
     expect((await read("idle")).projectInstructions).toBe("project rules");
