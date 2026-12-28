@@ -90,7 +90,7 @@ export const googlePhotosTrial: Trial = {
     "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/google-photos-immich/README.md",
   gradeNotes: {
     "Google Photos":
-      "We timed three online jobs with the same photos. The times include server and network waits.",
+      "Uploading photos, creating an album and downloading it all depend on your connection and how quickly each server responds.",
     Immich:
       "We reached the rented Immich server through a relay. The Linux test against Ente Photos used a different setup and different jobs.",
   },

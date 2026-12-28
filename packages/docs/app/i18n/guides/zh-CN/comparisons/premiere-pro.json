@@ -937,8 +937,8 @@
       "t": "2026 年 12 月 27 日，我们在同一台 Mac 上用相同的片段为四款编辑器计时。没有看到任何时间的 AI 模型检查了每一步在哪里结束。Premiere Pro 的第四轮在最后一个计时步骤之后停止，我们保留了这一轮的时间。Premiere Pro 跑了五轮，另外三款编辑器各跑三轮。评级采用中间时间。Premiere Pro 打开项目时，有两轮用了约 1.5 秒，另外三轮用了约 6 秒。如果只算前三轮，它的评级是 C（62.0）。项目打开约五秒后，Premiere Pro 的“Progress Dashboard”图标会再变化一次。我们没有计入这第二次变化。如果计入，Premiere Pro 会得 D（38.1）。Kdenlive 的打开和导入时间包括它自己的小提示，这些提示在全部加载完成后才消失。去掉这些提示，Kdenlive 会得 D（30.1）。 这里的评分来自包含 Premiere Pro 的四款编辑器测试。我们在 FilmCraft、Kdenlive 和 Shotcut 的评测中采用了之前的 CapCut 测试结果，那次比较的编辑器组合不同。"
     },
     "cmp:premiere-pro:trial.gn[FilmCraft]": {
-      "h": "7beb122bac78",
-      "t": "我们计时的是 FilmCraft 的 Mac 应用，而不是通过 Get 安装的网页版。"
+      "h": "ad9a71298879",
+      "t": "FilmCraft 的速度评级适用于 Mac 应用。Get 安装的是网页版，因此感受可能不同。"
     },
     "orig:premiere-pro:perf.summary": {
       "h": "af5cc4a454eb",
@@ -977,8 +977,8 @@
       "t": "Premiere Pro 的速度分级来自与 FilmCraft、Kdenlive 和 Shotcut 的一次单独测试。在那次测试里，FilmCraft 得了 A。项目打开大约五秒后，Premiere Pro 的 Progress Dashboard 图标会第二次发生变化。我们没有计入那第二次变化。如果计入，Premiere Pro 会得到 D (38.1)。"
     },
     "cmp:premiere-pro:speed[FilmCraft]": {
-      "h": "80bf16a84ca5",
-      "t": "FilmCraft 的速度分级字母来自我们与 CapCut 的测试。Premiere Pro 没有参加那次测试。我们计时的是 FilmCraft 的 Mac 应用，不是“获取”安装的网页版。CapCut 从主页开始，必须构建它的编辑器。FilmCraft、Shotcut 和 Kdenlive 启动时就已经打开了一个空编辑器。"
+      "h": "2c7bfd805ca5",
+      "t": "FilmCraft 在我们与 CapCut 的测试中获得了速度字母评级。Premiere Pro 未包含在该测试中。FilmCraft 的速度评级适用于 Mac 应用。Get 安装的是网页版，因此感受可能不同。CapCut 从主屏幕启动，必须构建其编辑器。FilmCraft、Shotcut 和 Kdenlive 启动时已打开一个空编辑器。"
     }
   }
 }

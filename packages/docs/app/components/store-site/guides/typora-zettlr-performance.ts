@@ -20,9 +20,9 @@ export const typoraZettlrTrial: Trial = {
     "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/typora-zettlr-mac/README.md",
   gradeNotes: {
     Typora:
-      "Close call: on a steadier run, Typora could get a C. We timed it against Zettlr on a Mac, six rounds each.",
+      "Typora was close to a C against Zettlr on the Mac. More consistent times could change the letter.",
     Zettlr:
-      "Close call: on a steadier run, Zettlr could get a B. We timed it against Typora on a Mac, six rounds each.",
+      "Zettlr was close to a B against Typora on the Mac. More consistent times could change the letter.",
   },
   images: [],
   runs: [

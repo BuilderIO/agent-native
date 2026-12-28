@@ -329,8 +329,8 @@
       "t": "유료 Ultimate 에디션입니다. Sibelius는 Avid의 상표이며, Avid는 이 가이드와 관련이 없습니다."
     },
     "orig:sibelius:perf.summary": {
-      "h": "d5e2dc977e14",
-      "t": "MuseScore Studio는 Linux에서 240마디를 0.33초 만에 조옮김한 반면, Frescobaldi는 13.47초가 걸렸습니다. Sibelius First는 훨씬 더 긴 악보로 Mac에서 별도로 측정했습니다."
+      "h": "dc48d34def3f",
+      "t": "MuseScore Studio는 Linux에서 마디 240개를 0.33초에 이조했고, Frescobaldi는 13.47초가 걸렸습니다. Sibelius First와의 Mac 비교에서는 훨씬 긴 악보를 사용하므로 시간을 직접 비교할 수 없습니다."
     },
     "orig:sibelius:perf.scope": {
       "h": "03bc245795bc",
@@ -465,8 +465,8 @@
       "t": "**더 부드러운 노트 입력을 그리워합니다.**"
     },
     "cmp:sibelius:trial.summary": {
-      "h": "d5e2dc977e14",
-      "t": "MuseScore Studio는 Linux에서 240마디를 0.33초 만에 조옮김한 반면, Frescobaldi는 13.47초가 걸렸습니다. Sibelius First는 훨씬 더 긴 악보로 Mac에서 별도로 측정했습니다."
+      "h": "dc48d34def3f",
+      "t": "MuseScore Studio는 Linux에서 마디 240개를 0.33초에 이조했고, Frescobaldi는 13.47초가 걸렸습니다. Sibelius First와의 Mac 비교에서는 훨씬 긴 악보를 사용하므로 시간을 직접 비교할 수 없습니다."
     },
     "cmp:sibelius:trial.method": {
       "h": "ea528d36eca6",
@@ -629,8 +629,8 @@
       "t": "MuseScore Studio의 G장조 현악 4중주 4단 악보입니다. 파란 재생 헤드가 마디를 가로질러 이동한 뒤 시작으로 돌아갑니다."
     },
     "cmp:sibelius:trial.gn[Sibelius First]": {
-      "h": "864defdae758",
-      "t": "무료 버전인 Sibelius First는 Mac에서 측정했습니다. MuseScore Studio는 별도로 진행한 Linux 테스트의 등급을 그대로 유지합니다."
+      "h": "45ceb3d59c63",
+      "t": "Sibelius 등급은 무료 Mac 에디션인 Sibelius First를 다룹니다. MuseScore Studio는 별도의 Linux 테스트에서 받은 등급을 유지합니다."
     },
     "cmp:sibelius:add[0].scope": {
       "h": "2d40577dd474",

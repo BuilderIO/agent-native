@@ -329,8 +329,8 @@
       "t": "付費版 Ultimate。Sibelius 是 Avid 的商標，Avid 與本指南沒有關聯。"
     },
     "orig:sibelius:perf.summary": {
-      "h": "d5e2dc977e14",
-      "t": "MuseScore Studio 在 Linux 上以 0.33 秒轉調了 240 小節，相比之下 Frescobaldi 用了 13.47 秒。我們另外在 Mac 上以一份長得多的樂譜測試了 Sibelius First。"
+      "h": "dc48d34def3f",
+      "t": "在 Linux 上，MuseScore Studio 移調 240 小節花了 0.33 秒，而 Frescobaldi 花了 13.47 秒。Mac 上與 Sibelius First 的比較使用的是長得多的樂譜，所以兩者的時間無法直接比較。"
     },
     "orig:sibelius:perf.scope": {
       "h": "03bc245795bc",
@@ -465,8 +465,8 @@
       "t": "**他們懷念更順暢的音符輸入。**"
     },
     "cmp:sibelius:trial.summary": {
-      "h": "d5e2dc977e14",
-      "t": "MuseScore Studio 在 Linux 上以 0.33 秒轉調了 240 小節，相比之下 Frescobaldi 用了 13.47 秒。我們另外在 Mac 上以一份長得多的樂譜測試了 Sibelius First。"
+      "h": "dc48d34def3f",
+      "t": "在 Linux 上，MuseScore Studio 移調 240 小節花了 0.33 秒，而 Frescobaldi 花了 13.47 秒。Mac 上與 Sibelius First 的比較使用的是長得多的樂譜，所以兩者的時間無法直接比較。"
     },
     "cmp:sibelius:trial.method": {
       "h": "ea528d36eca6",
@@ -629,8 +629,8 @@
       "t": "MuseScore Studio 中的四譜表絃樂四重奏《G 大調》總譜。藍色播放頭掃過各小節，然後回到開頭。"
     },
     "cmp:sibelius:trial.gn[Sibelius First]": {
-      "h": "864defdae758",
-      "t": "我們在 Mac 上測試了免費的 Sibelius First。MuseScore Studio 保留它在另外一項 Linux 測試中得到的等級。"
+      "h": "45ceb3d59c63",
+      "t": "Sibelius 的等級涵蓋免費的 Mac 版本 Sibelius First。MuseScore Studio 則保留它在另一項 Linux 測試中得到的等級。"
     },
     "cmp:sibelius:add[0].scope": {
       "h": "2d40577dd474",

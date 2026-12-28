@@ -394,7 +394,8 @@ export function StoreReview({
               <div className="grid gap-3">
                 <ReviewParagraphs value={review.tradeoff} />
                 <Link
-                  to={`/apps/alternatives/${review.original}/`}
+                  data-an-prefetch="viewport"
+                  to={path(`/apps/alternatives/${review.original}/`)}
                   className={link}
                 >
                   {words.compare + original.name + words.alternatives}

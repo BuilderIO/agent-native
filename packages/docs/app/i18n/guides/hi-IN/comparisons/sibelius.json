@@ -329,8 +329,8 @@
       "t": "पेड Ultimate एडिशन। Sibelius, Avid का ट्रेडमार्क है। Avid का इस गाइड से कोई संबंध नहीं है।"
     },
     "orig:sibelius:perf.summary": {
-      "h": "d5e2dc977e14",
-      "t": "MuseScore Studio ने Linux पर 240 bars को 0.33 seconds में transpose किया, जबकि Frescobaldi में 13.47 seconds लगे। हमने Sibelius First को अलग से Mac पर, बहुत लंबे score के साथ समय मापा।"
+      "h": "dc48d34def3f",
+      "t": "MuseScore Studio ने Linux पर 240 bars का transpose 0.33 सेकंड में किया, जबकि Frescobaldi में 13.47 सेकंड लगे। Sibelius First के साथ Mac तुलना में बहुत लंबा score इस्तेमाल किया गया है, इसलिए समय सीधे तुलनीय नहीं हैं।"
     },
     "orig:sibelius:perf.scope": {
       "h": "03bc245795bc",
@@ -465,8 +465,8 @@
       "t": "**वे अधिक चिकनी नोट एंट्री मिस करते हैं।**"
     },
     "cmp:sibelius:trial.summary": {
-      "h": "d5e2dc977e14",
-      "t": "MuseScore Studio ने Linux पर 240 bars को 0.33 seconds में transpose किया, जबकि Frescobaldi में 13.47 seconds लगे। हमने Sibelius First को अलग से Mac पर, बहुत लंबे score के साथ समय मापा।"
+      "h": "dc48d34def3f",
+      "t": "MuseScore Studio ने Linux पर 240 bars का transpose 0.33 सेकंड में किया, जबकि Frescobaldi में 13.47 सेकंड लगे। Sibelius First के साथ Mac तुलना में बहुत लंबा score इस्तेमाल किया गया है, इसलिए समय सीधे तुलनीय नहीं हैं।"
     },
     "cmp:sibelius:trial.method": {
       "h": "ea528d36eca6",
@@ -629,8 +629,8 @@
       "t": "MuseScore Studio में G में चार-स्टाफ़ String Quartet स्कोर। नीला प्लेहेड बारों पर आगे बढ़ता है, फिर शुरुआत पर लौट आता है।"
     },
     "cmp:sibelius:trial.gn[Sibelius First]": {
-      "h": "864defdae758",
-      "t": "हमने Mac पर मुफ़्त Sibelius First का समय मापा। MuseScore Studio को अलग Linux test से मिला उसका grade ही बरकरार है।"
+      "h": "45ceb3d59c63",
+      "t": "Sibelius का ग्रेड मुफ़्त Mac edition, Sibelius First को कवर करता है। MuseScore Studio अपना ग्रेड अलग Linux परीक्षण से रखता है।"
     },
     "cmp:sibelius:add[0].scope": {
       "h": "2d40577dd474",

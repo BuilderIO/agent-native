@@ -70,9 +70,9 @@ export const powerpointTrial: Trial = {
     "Three rounds for saving and five for opening and duplicating · Mac · December 27, 2026",
   gradeNotes: {
     "Microsoft PowerPoint":
-      "We timed PowerPoint for Mac against DeckCraft for Mac on opening, duplicating and saving a 31-slide presentation.",
+      "The Mac comparison covers opening, duplicating and saving a 31-slide presentation in PowerPoint and DeckCraft.",
     DeckCraft:
-      "We timed DeckCraft’s Mac app against PowerPoint for Mac. Agent-Native installs the web edition.",
+      "DeckCraft’s grade applies to the Mac app alongside PowerPoint for Mac. Agent-Native installs the web edition.",
     "Google Slides":
       "We timed opening and exporting a 465-slide deck against DeckCraft on one Mac. Google Slides ran online and DeckCraft ran locally. PowerPoint was outside this test.",
   },

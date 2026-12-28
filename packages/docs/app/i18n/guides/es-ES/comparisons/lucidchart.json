@@ -1013,8 +1013,8 @@
       "t": "Esta nota procede de una prueba independiente en Linux contra el otro editor únicamente. No se combina con draw.io, Excalidraw ni tldraw."
     },
     "cmp:lucidchart:speed[Mermaid Live Editor]": {
-      "h": "a328ba94802d",
-      "t": "Cronometramos Graphviz Online frente a Mermaid Live Editor en Linux. Lucidchart no formaba parte de esta prueba."
+      "h": "c913c8305960",
+      "t": "Los resultados de Linux comparan Graphviz Online con Mermaid Live Editor. Lucidchart no formaba parte de esta prueba."
     },
     "cmp:lucidchart:trial.metric": {
       "h": "5c05fd0c9a94",
