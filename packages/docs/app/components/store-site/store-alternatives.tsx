@@ -1418,7 +1418,6 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
   });
   const single = apps.length === 1;
   const original = pageOriginal(page, guide.slug);
-  const scores = page.scores ?? [];
   const additional = page.fieldwork?.additionalTrials ?? [];
   const extra = additional.at(0);
   const hasPrimary = hasGuideTimings(page.fieldwork?.trial);
@@ -1439,6 +1438,24 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
   const performanceLive =
     desktopEditors || hasPrimary || hasGuideTimings(extra);
   const english = isRich(page);
+  // Only the workflow layout renders extra trials as separate fragment targets.
+  const scores = (page.scores ?? []).map((row) => {
+    if (
+      row.performanceHref ||
+      row.performance === null ||
+      (original?.performance && english && page.fieldwork?.trial)
+    )
+      return row;
+    const main = hasPrimary ? page.fieldwork?.trial : extra;
+    if (main?.runs.some((run) => run.app === row.app)) return row;
+    const index = extras.findIndex(
+      (trial) =>
+        hasGuideTimings(trial) && trial.runs.some((run) => run.app === row.app),
+    );
+    return index < 0
+      ? row
+      : { ...row, performanceHref: "#performance-" + (index + 2) };
+  });
   const words = pageWords(page, guide.slug);
   const psds = (Boolean(decision) || english) && guide.slug === "photoshop";
   const sharing = psds ? undefined : words?.compatibility;
@@ -1705,6 +1722,7 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
         <>
           {page.fieldwork?.trial && (
             <WorkflowTrial
+              taskLabels={page.taskLabels}
               trial={page.fieldwork.trial}
               names={primaryTimingNames(page.fieldwork)}
               score={
@@ -1716,14 +1734,18 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
             />
           )}
           {extra && !hasPrimary && (
-            <WorkflowTrial trial={extra} names={extra.runs.map((r) => r.app)} />
+            <WorkflowTrial
+              taskLabels={page.taskLabels}
+              trial={extra}
+              names={extra.runs.map((r) => r.app)}
+            />
           )}
           {extras.map((trial, index) =>
             hasGuideTimings(trial) ? (
               <details key={trial.source} className="group/extra min-w-0">
                 <summary className="flex cursor-pointer list-none items-center justify-center gap-2 rounded-lg border border-[var(--b-border-default)] px-4 py-3 text-center text-sm font-medium hover:bg-white/5 [&::-webkit-details-marker]:hidden">
-                  {article.moreTasks} · {trial.runs[0]?.tasks.length} ·{" "}
-                  {trial.runs.map((r) => r.app).join(" vs. ")}
+                  {t("guideSections.moreTasks")} · {trial.runs[0]?.tasks.length}{" "}
+                  · {trial.runs.map((r) => r.app).join(" vs. ")}
                   <IconChevronDown
                     size={17}
                     aria-hidden
@@ -1731,13 +1753,19 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
                   />
                 </summary>
                 <WorkflowTrial
+                  taskLabels={page.taskLabels}
                   id={"performance-" + (index + 2)}
                   trial={trial}
                   names={trial.runs.map((r) => r.app)}
                 />
               </details>
             ) : (
-              <WorkflowTrial key={trial.source} trial={trial} names={[]} />
+              <WorkflowTrial
+                taskLabels={page.taskLabels}
+                key={trial.source}
+                trial={trial}
+                names={[]}
+              />
             ),
           )}
         </>
@@ -2123,7 +2151,6 @@ const article = {
   workspace: " interface",
   sourceCode: "Source code", // i18n-ignore: English editorial edition.
   related: "Related links",
-  moreTasks: "More tasks",
   verdict: "Should you switch?",
   editorMods: "Show mods by editor",
 };

@@ -34,6 +34,30 @@ it.each(DOCS_LOCALES)(
           <MemoryRouter initialEntries={[path]}>{node}</MemoryRouter>
         </AgentNativeI18nProvider>,
       );
+      if (path.endsWith("/alternatives/google-sheets/")) {
+        const row = (id: string) =>
+          html.split('<tr id="score-' + id + '"')[1]?.split("</tr>")[0];
+        expect(row("gridcraft")).toContain(" · D · 29/100");
+        expect(row("gridcraft")).toContain(
+          'href="' + prefix + '/apps/alternatives/excel/#performance"',
+        );
+        expect(row("univer")).toContain('href="#performance-2"');
+        expect(row("libreoffice")).toContain('href="#performance-3"');
+        if (seg) {
+          for (const phrase of [
+            "its own tests.",
+            "in the app’s menus.",
+            "More tasks",
+            "Performance comparison",
+            "Methodology",
+            "Recalculate after changing one rate",
+            "Paste 60,000 rows",
+            "Sort by three columns",
+          ]) {
+            expect(html.includes(phrase), locale + " " + phrase).toBe(false);
+          }
+        }
+      }
       if (path.endsWith("/alternatives/substance-3d-designer/"))
         designerHtml = html;
       if (path.endsWith("/alternatives/google-docs/")) docsHtml = html;

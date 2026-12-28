@@ -30,7 +30,7 @@ import {
   hasLine,
 } from "./store-development-chart";
 import { matchedTasks, type Trial } from "./store-fieldwork";
-import { guideScore } from "./store-file-results";
+import { fileGrade, guideScore } from "./store-file-results";
 import { Grade, Native } from "./store-grade";
 import {
   columnTextKeys,
@@ -1057,6 +1057,18 @@ function CompatibilityPanel({
     );
   }
   if (compatibility?.instead) {
+    if (!english && product.name === "Univer Sheets") {
+      const sheets =
+        compatibility.instead ===
+        fileGrade("google-sheets", product.name)?.instead;
+      return (
+        <p className={line}>
+          {sheets
+            ? t("guideSections.univerSheets")
+            : t("guideSections.univerExcel")}
+        </p>
+      );
+    }
     return <p className={line}>{compatibility.instead + "."}</p>;
   }
   if (compatibility?.separate) {
@@ -1140,6 +1152,17 @@ function BorderlineLine({ range }: { range: readonly [number, number] }) {
  * Every grade that applies to one product, in page order, each with its panel.
  * One we don't have yet stays, and its panel says what's missing.
  */
+function GradeNote({ note }: { note: string }) {
+  const { t, english } = usePreviewLocale();
+  return (
+    <p className={line + " mt-1.5"}>
+      {!english && note === fileGrade("excel", "LibreOffice Calc")?.note
+        ? t("guideSections.excelSample")
+        : note}
+    </p>
+  );
+}
+
 export function gradePanels({
   product,
   products: everyProduct,
@@ -1280,7 +1303,7 @@ export function gradePanels({
                     ))) &&
                 panels[label]
               )}
-              {note && <p className={line + " mt-1.5"}>{note}</p>}
+              {note && <GradeNote note={note} />}
               {range && <BorderlineLine range={range} />}
             </>
           ),

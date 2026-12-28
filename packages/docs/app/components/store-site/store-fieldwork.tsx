@@ -1,4 +1,4 @@
-import { useT } from "@agent-native/core/client/i18n";
+import { useOptionalLocale, useT } from "@agent-native/core/client/i18n";
 
 import { TimingChart, TimingSection } from "./store-editor-timing";
 import {
@@ -851,13 +851,23 @@ export function WorkflowTrial({
   range,
   trial,
   names,
+  taskLabels,
 }: {
+  taskLabels?: Record<string, string> | undefined;
   id?: string;
   trial: Trial;
   score?: number | null;
   range?: ScoreRange | undefined;
   names: readonly string[];
 }) {
+  const t = useT();
+  const english = (useOptionalLocale()?.locale ?? "en-US") === "en-US";
+  const countText = (m: Measurement) =>
+    english || m.attempts !== undefined
+      ? sampleCount(m)
+      : m.ms.length === 1
+        ? t("guideSections.roundOne", { count: 1 })
+        : t("guideSections.roundOther", { count: m.ms.length });
   if (!hasGuideTimings(trial))
     return (
       <div className="grid max-w-[68ch] gap-3 leading-relaxed">
@@ -872,7 +882,7 @@ export function WorkflowTrial({
         <p className="m-0 text-sm text-[var(--b-text-secondary)]">
           {trial.method}{" "}
           <a className="underline underline-offset-4" href={trial.source}>
-            {copy.details}
+            {t("guideSections.testDetails")}
           </a>
         </p>
       </div>
@@ -910,7 +920,9 @@ export function WorkflowTrial({
                   : "text-sm text-[var(--b-text-secondary)]"
               }
             >
-              {labels[measurement.task] ?? measurement.task}
+              {taskLabels?.[measurement.task] ??
+                labels[measurement.task] ??
+                measurement.task}
             </span>
           </dt>
           <dd className="m-0 flex flex-wrap items-baseline gap-x-3 tabular-nums md:flex-col md:items-end">
@@ -921,7 +933,7 @@ export function WorkflowTrial({
               {copy.median}
             </span>
             <span className="text-sm text-[var(--b-text-secondary)]">
-              {sampleCount(measurement)}
+              {countText(measurement)}
             </span>
           </dd>
         </div>
@@ -933,7 +945,7 @@ export function WorkflowTrial({
       id={id}
       score={score}
       range={range}
-      heading={trial.metric ?? copy.timing}
+      heading={trial.metric}
       summary={
         singleApp || rows.length
           ? trial.summary
@@ -967,8 +979,9 @@ export function WorkflowTrial({
           <p>{trial.method}</p>
           {samples.map(({ app, measurement }) => (
             <p key={app + measurement.task}>
-              <strong>{app}</strong> · {measurement.task} (
-              {sampleCount(measurement)})<br />
+              <strong>{app}</strong> ·{" "}
+              {taskLabels?.[measurement.task] ?? measurement.task} (
+              {countText(measurement)})<br />
               {measurement.ms
                 .map((t) => milliseconds.format(t) + " ms")
                 .join(" · ")}
@@ -978,7 +991,9 @@ export function WorkflowTrial({
       }
     >
       {trial.apart && <ApartGrades trial={trial} />}
-      {rows.length > 0 && <TimingChart names={[...names]} rows={rows} />}
+      {rows.length > 0 && (
+        <TimingChart names={[...names]} rows={rows} taskLabels={taskLabels} />
+      )}
       {rows.length > 0 && separate.length > 0 && (
         <p className="text-sm text-[var(--b-text-secondary)]">{copy.extra}</p>
       )}
@@ -992,7 +1007,6 @@ export function WorkflowTrial({
 
 const copy = {
   timing: "Performance comparison",
-  details: "Test details",
   matched:
     "These times cover only the steps shown. Small differences may reflect background activity.",
   extra:

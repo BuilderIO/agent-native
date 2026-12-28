@@ -152,7 +152,7 @@ export function TimingChart({
 }
 export function TimingSection({
   id = "performance",
-  heading = article.performance,
+  heading,
   score,
   range,
   summary,
@@ -161,7 +161,7 @@ export function TimingSection({
   method,
 }: {
   id?: string;
-  heading?: string;
+  heading?: string | undefined;
   score?: number | null | undefined;
   range?: ScoreRange | undefined;
   summary: string;
@@ -169,13 +169,16 @@ export function TimingSection({
   more: ReactNode;
   method: string;
 }) {
+  const t = useT();
   return (
     <section
       id={id}
       className="min-w-0 scroll-mt-32 border-t border-[var(--b-border-subtle)] pt-7"
     >
       <div className="flex items-baseline justify-between gap-3">
-        <h2 className="m-0 text-2xl font-medium tracking-tight">{heading}</h2>
+        <h2 className="m-0 text-2xl font-medium tracking-tight">
+          {heading ?? t("guideSections.performanceComparison")}
+        </h2>
         <Grade value={score ?? null} />
       </div>
       <div className="my-4 grid max-w-[68ch] gap-3 leading-relaxed text-[var(--b-text-secondary)]">
@@ -191,7 +194,7 @@ export function TimingSection({
       {children}
       <details className="group border-t border-[var(--b-border-subtle)]">
         <summary className="flex cursor-pointer list-none items-center gap-2 [&::-webkit-details-marker]:hidden py-4 text-sm">
-          Methodology
+          {t("guideSections.methodology")}
           <IconChevronDown
             size={17}
             aria-hidden
@@ -208,7 +211,7 @@ export function TimingSection({
           className="inline-block my-4 text-sm underline underline-offset-4"
           href={method}
         >
-          {article.setup}
+          {t("guideSections.testSetup")}
         </a>
         <div className="mb-4">
           <DataDate section="performance" />
@@ -495,8 +498,6 @@ export function DesignSamples({ app }: { app?: string }) {
 // Editorial content for the English comparison edition.
 const article = {
   median: "Median time · Longer bars are faster",
-  performance: "Performance comparison",
-  setup: "Test setup, code and results",
   openLarge: "Open a 50 MiB text file",
   editLarge: "Insert a character in 50 MiB",
   command: "Extension command · M4 Max",

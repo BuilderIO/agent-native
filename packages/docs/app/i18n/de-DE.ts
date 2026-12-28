@@ -4899,9 +4899,12 @@ const deDE = {
     testSetup: "Testaufbau, Code und Ergebnisse",
     testDetails: "Testdetails",
     updatedMonth: "Zuletzt aktualisiert {{month}}",
-    excelSample: "Bewertet anhand von 20 Arbeitsmappen, die andere Personen veröffentlicht haben. Zwei der 20 sind Beispieldateien, die eine Softwarebibliothek für eigene Tests bereithält.",
-    univerExcel: "Die kostenlose Edition kann keine Excel-Dateien öffnen oder speichern. Der Hersteller verkauft das als Teil der kostenpflichtigen Version, und wir haben in den Menüs der App keinen Weg dafür gefunden.",
-    univerSheets: "Die kostenlose Edition kann keine Excel-Dateien öffnen oder speichern, auch nicht solche, die Sie aus Google Sheets herunterladen. Der Hersteller verkauft das als Teil der kostenpflichtigen Version, und wir haben in den Menüs der App keinen Weg dafür gefunden.",
+    excelSample:
+      "Bewertet anhand von 20 Arbeitsmappen, die andere Personen veröffentlicht haben. Zwei der 20 sind Beispieldateien, die eine Softwarebibliothek für eigene Tests bereithält.",
+    univerExcel:
+      "Die kostenlose Edition kann keine Excel-Dateien öffnen oder speichern. Der Hersteller verkauft das als Teil der kostenpflichtigen Version, und wir haben in den Menüs der App keinen Weg dafür gefunden.",
+    univerSheets:
+      "Die kostenlose Edition kann keine Excel-Dateien öffnen oder speichern, auch nicht solche, die Sie aus Google Sheets herunterladen. Der Hersteller verkauft das als Teil der kostenpflichtigen Version, und wir haben in den Menüs der App keinen Weg dafür gefunden.",
   },
   gradePreview: {
     can: "Was {{app}} kann",

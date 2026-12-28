@@ -4888,9 +4888,12 @@ const esES = {
     testSetup: "Configuración de la prueba, código y resultados",
     testDetails: "Detalles de la prueba",
     updatedMonth: "Última actualización: {{month}}",
-    excelSample: "Calificado sobre 20 libros publicados por otras personas. Dos de los 20 son archivos de ejemplo que una biblioteca de software mantiene para sus propias pruebas.",
-    univerExcel: "La edición gratuita no puede abrir ni guardar archivos de Excel. Su fabricante vende eso como parte de la versión de pago, y no encontramos ninguna forma de hacerlo en los menús de la aplicación.",
-    univerSheets: "La edición gratuita no puede abrir ni guardar archivos de Excel, incluidos los que descargas de Google Sheets. Su fabricante vende eso como parte de la versión de pago, y no encontramos ninguna forma de hacerlo en los menús de la aplicación.",
+    excelSample:
+      "Calificado sobre 20 libros publicados por otras personas. Dos de los 20 son archivos de ejemplo que una biblioteca de software mantiene para sus propias pruebas.",
+    univerExcel:
+      "La edición gratuita no puede abrir ni guardar archivos de Excel. Su fabricante vende eso como parte de la versión de pago, y no encontramos ninguna forma de hacerlo en los menús de la aplicación.",
+    univerSheets:
+      "La edición gratuita no puede abrir ni guardar archivos de Excel, incluidos los que descargas de Google Sheets. Su fabricante vende eso como parte de la versión de pago, y no encontramos ninguna forma de hacerlo en los menús de la aplicación.",
   },
   gradePreview: {
     can: "Qué puede hacer {{app}}",

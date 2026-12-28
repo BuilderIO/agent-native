@@ -4867,9 +4867,12 @@ const ptBR = {
     testSetup: "Configuração do teste, código e resultados",
     testDetails: "Detalhes do teste",
     updatedMonth: "Última atualização: {{month}}",
-    excelSample: "Avaliado em 20 pastas de trabalho publicadas por outras pessoas. Duas das 20 são arquivos de exemplo que uma biblioteca de software mantém para seus próprios testes.",
-    univerExcel: "A edição gratuita não consegue abrir nem salvar arquivos do Excel. O fabricante vende isso como parte da versão paga, e não encontramos nenhuma forma de fazer isso nos menus do app.",
-    univerSheets: "A edição gratuita não consegue abrir nem salvar arquivos do Excel, incluindo os que você baixa do Google Sheets. O fabricante vende isso como parte da versão paga, e não encontramos nenhuma forma de fazer isso nos menus do app.",
+    excelSample:
+      "Avaliado em 20 pastas de trabalho publicadas por outras pessoas. Duas das 20 são arquivos de exemplo que uma biblioteca de software mantém para seus próprios testes.",
+    univerExcel:
+      "A edição gratuita não consegue abrir nem salvar arquivos do Excel. O fabricante vende isso como parte da versão paga, e não encontramos nenhuma forma de fazer isso nos menus do app.",
+    univerSheets:
+      "A edição gratuita não consegue abrir nem salvar arquivos do Excel, incluindo os que você baixa do Google Sheets. O fabricante vende isso como parte da versão paga, e não encontramos nenhuma forma de fazer isso nos menus do app.",
   },
   gradePreview: {
     can: "O que {{app}} pode fazer",
