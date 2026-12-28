@@ -12,7 +12,7 @@ export const cursor: GuideData = {
         id: "ai",
         name: "AI assistant",
         values: ["verified", "missing", "verified"],
-        note: "Cursor and Zed have agents that can read your project and edit several files. VS Code (OSS) in Agent-Native includes GitHub Copilot. We opened chat and reached GitHub sign-in. We didn’t test it signed in.",
+        note: "Cursor and Zed have agents that can read your project and edit several files. VS Code (OSS) in Agent-Native includes GitHub Copilot. We reached GitHub sign-in but couldn’t verify suggestions or agent mode.",
         sources: [
           "https://docs.grok.com/build/agents-window/agent/overview",
           "https://code.visualstudio.com/docs/supporting/faq",
@@ -420,7 +420,7 @@ export const cursor: GuideData = {
     ],
   },
   gridIntro:
-    "**Cursor lets you click part of a page and ask its agent to change it.** Its Tab suggestions are a reason some people stay.\n\n**Zed lets you choose an agent** but does less for notebooks and tests. VS Code (OSS) in Agent-Native includes GitHub Copilot. We opened chat and reached GitHub sign-in. We didn’t test it signed in.",
+    "**Cursor lets you click part of a page and ask its agent to change it.** Its Tab suggestions are a reason some people stay.\n\n**Zed lets you choose an agent** but does less for notebooks and tests. VS Code (OSS) in Agent-Native includes GitHub Copilot. We reached GitHub sign-in but couldn’t verify suggestions or agent mode.",
   feedback: [
     {
       name: "Cursor",
