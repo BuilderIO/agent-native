@@ -389,8 +389,8 @@
       "t": "Syncthing 关于备份的建议"
     },
     "rev:syncthing:rep:fb[0].love": {
-      "h": "b52cebf381b3",
-      "t": "**简单的文件夹同步**，可以多年稳定运行不出问题。"
+      "h": "e7524594ba0b",
+      "t": "**轻松同步文件夹。** 长期用户报告称多年来同步一直可靠。"
     },
     "rev:syncthing:rep:fb[0].miss": {
       "h": "7e45d1e6c0f9",
