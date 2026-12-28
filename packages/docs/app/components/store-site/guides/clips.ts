@@ -1425,6 +1425,15 @@ export const vikunjaTimelineViews: StudyClip = {
   alt: "Vikunja 2.9.1 switching from a fictional Autumn exhibition task list to the Gantt timeline after editing Track lighting dates forward by two days so its bar shifts right, then restoring the original dates and list view",
 };
 
+export const vikunjaSharing: StudyClip = {
+  src: "/store-preview/guides/vikunja/vikunja-sharing-in-vikunja.mp4?v=d3441653dd",
+  poster:
+    "/store-preview/guides/vikunja/vikunja-sharing-in-vikunja.webp?v=6e19c3016c",
+  width: 1280,
+  height: 800,
+  alt: "Self-hosted Vikunja 2.9.1 with the Autumn Launch project list where Share this project opens a link-share dialog set to Read only permission, then Cancel closes the dialog back to the project list",
+};
+
 export const notecraftPage: StudyClip = {
   src: "/store-preview/guides/onenote/page-notecraft-clip.mp4?v=e2f17d16b2",
   poster: "/store-preview/guides/onenote/page-notecraft-clip.webp?v=2414b1994c",

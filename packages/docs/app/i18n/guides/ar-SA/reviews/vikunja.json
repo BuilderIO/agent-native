@@ -427,6 +427,10 @@
     "rev:vikunja:story:timeline-in-vikunja.clip.alt": {
       "h": "ace95ae12c53",
       "t": "Vikunja 2.9.1 ينتقل من قائمة مهام معرض الخريف الخيالية إلى خط Gantt الزمني بعد تعديل تواريخ Track lighting إلى الأمام بيومين فينزاح شريطها إلى اليمين، ثم يعيد التواريخ الأصلية وعرض القائمة"
+    },
+    "rev:vikunja:story:sharing-in-vikunja.clip.alt": {
+      "h": "c521e68475d6",
+      "t": "Vikunja 2.9.1 ذاتية الاستضافة مع قائمة مشروع Autumn Launch حيث يفتح Share this project حوار مشاركة رابط مضبوطًا على إذن Read only، ثم يغلق Cancel الحوار ويعيد قائمة المشروع"
     }
   }
 }

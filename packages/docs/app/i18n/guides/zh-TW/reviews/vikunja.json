@@ -427,6 +427,10 @@
     "rev:vikunja:story:timeline-in-vikunja.clip.alt": {
       "h": "ace95ae12c53",
       "t": "Vikunja 2.9.1 從虛構的秋季展覽任務清單切換到 Gantt 時間軸，此前將 Track lighting 的日期往後改了兩天，使其長條右移，隨後恢復原始日期和清單檢視"
+    },
+    "rev:vikunja:story:sharing-in-vikunja.clip.alt": {
+      "h": "c521e68475d6",
+      "t": "自架 Vikunja 2.9.1 的 Autumn Launch 專案清單中，Share this project 會開啟一個設為唯讀權限的連結共享對話框，然後 Cancel 關閉對話框回到專案清單"
     }
   }
 }
