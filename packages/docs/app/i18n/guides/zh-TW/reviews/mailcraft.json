@@ -45,8 +45,8 @@
       "t": "**如果你想念經典 Outlook 的版面，或想要一個在 Linux 上快速的桌面郵件應用程式，可以試試 MailCraft。**\n\n**如果你依賴 Quick Steps、會議室預訂、Outlook 外掛或 iPhone 應用程式，請繼續用 Outlook**，或你的雇主不核准另一個郵件應用程式時也請這樣做。"
     },
     "rev:mailcraft:feedback": {
-      "h": "21bdf11d7642",
-      "t": "我們使用了 MailCraft 的文件、發行說明和已知缺口清單，以及使用者的回報。在瀏覽器版 0.17.1 中，我們選擇了 .pst 匯入指令。MailCraft 表示瀏覽器無法匯入該檔案。我們沒有選取檔案，也沒有連接帳號。\n\n除了它在 Linux 上以 MailCraft 0.19.0 和 100,000 封合成訊息計時測得的速度之外，我們對 MailCraft 桌面應用程式的資訊來自它的文件。Mac 版的建置和瀏覽器信箱複製（包括已儲存的草稿，以及保留現有的瀏覽器信箱）的說明，來自 Agent-Native Desktop 的原始碼（公開的 Desktop 0.2.2286），不是來自正式帳號測試，而所有 MailCraft 截圖和短片顯示的都是合成範例郵件。Outlook 的資料來自我們記錄到 December 21, 2026 為止的 Microsoft 頁面。對於 Outlook for Mac 16.118，我們檢查了應用程式檔案中的英文選單指令和帳號選項。我們沒有連接信箱、沒有寄出訊息，也沒有預訂會議室。MailCraft 自己問題追蹤器中的回報不計入評級，因為人們出問題時才會去那裡。MailCraft 的製作者獨立於我們，但我們為它製作了兩個模組。這裡引用的 GitHub issue 不計入使用者回報數量。"
+      "h": "6a3f9270cd96",
+      "t": "我們使用了 MailCraft 的文件、發行說明和已知缺口清單，以及使用者的回報。在瀏覽器版 0.17.1 中，我們選擇了 .pst 匯入指令。MailCraft 表示瀏覽器無法匯入該檔案。我們沒有選取檔案，也沒有連接帳號。\n\n除速度外，我們對 MailCraft 桌面應用程式的資訊來自它的文件。Mac 版的建置和瀏覽器信箱複製（包括已儲存的草稿，以及保留現有的瀏覽器信箱）的說明，來自 Agent-Native Desktop 的原始碼（公開的 Desktop 0.2.2286），不是來自正式帳號測試，而所有 MailCraft 截圖和短片顯示的都是合成範例郵件。Outlook 的資料來自我們記錄到 December 21, 2026 為止的 Microsoft 頁面。對於 Outlook for Mac 16.118，我們檢查了應用程式檔案中的英文選單指令和帳號選項。我們沒有連接信箱、沒有寄出訊息，也沒有預訂會議室。MailCraft 自己問題追蹤器中的回報不計入評級，因為人們出問題時才會去那裡。MailCraft 的製作者獨立於我們，但我們為它製作了兩個模組。這裡引用的 GitHub issue 不計入使用者回報數量。"
     },
     "rev:mailcraft:desc": {
       "h": "9d5652d5aba0",
@@ -97,8 +97,8 @@
       "t": "MailCraft 日曆中一週的虛構會議"
     },
     "rev:mailcraft:perf": {
-      "h": "e1f036f85e93",
-      "t": "**在包含 100,000 封郵件的資料夾中，MailCraft 的桌面應用程式在三項工作中都最快。** 在該資料夾中，排序和查找郵件用時不到一秒，而 Thunderbird 則需要數秒。\n\nThunderbird 的清單在結果首次出現後仍可能持續變化超過一秒。在一般的信箱中，這個差距可能較小。Outlook 不在此次 Linux 比較中。"
+      "h": "099ce13cd284",
+      "t": "**在 Mac 上，MailCraft 桌面應用程式在三項工作中都最快。** 它和 Thunderbird 開啟七封郵件合計不到一秒，Outlook 大約用了三秒。啟動後，Outlook 比 Thunderbird 更早顯示收件匣，但搜尋耗時較長。"
     },
     "rev:mailcraft:compat.heading": {
       "h": "23b3b2248a3c",
@@ -313,24 +313,24 @@
       "t": "協助小型公司的郵件服務移出 Microsoft"
     },
     "orig:outlook:perf.summary": {
-      "h": "91c11f47c8db",
-      "t": "Outlook 在啟動後更快顯示收件匣。Thunderbird 查找郵件的速度更快，且開啟七封已下載郵件所花的時間約為 Outlook 的四分之一。"
+      "h": "099ce13cd284",
+      "t": "**在 Mac 上，MailCraft 桌面應用程式在三項工作中都最快。** 它和 Thunderbird 開啟七封郵件合計不到一秒，Outlook 大約用了三秒。啟動後，Outlook 比 Thunderbird 更早顯示收件匣，但搜尋耗時較長。"
     },
     "orig:outlook:perf.scope": {
-      "h": "d65fa2873ae4",
-      "t": "每項工作進行三輪的中間時間 · Mac · 2026 年 12 月 27 日"
+      "h": "9db6bfcfacc0",
+      "t": "每項工作進行三輪的中間時間 · Mac · 2026 年 12 月 28 日"
     },
     "orig:outlook:perf.method": {
-      "h": "3c349ab9ca09",
-      "t": "兩個應用程式都使用我們本機伺服器上的虛構郵件。我們在結束每個應用程式後重新啟動，並在收件匣列可讀時停止計時。在封存中，我們搜尋七封已知郵件並開啟七封郵件。我們將每項工作的等待時間相加，並排除操作之間的停頓。Thunderbird 的快速篩選會在文字輸入時即進行搜尋，因此我們在貼上搜尋文字時開始計時。在 Outlook 中，我們按下 Return 開始每次搜尋。"
+      "h": "97903f87af3a",
+      "t": "2026年12月28日，我們在同一台 Mac mini（M2，16 GB，macOS 26.6.2）上對 Microsoft Outlook 16.118、Thunderbird 162.0 和 MailCraft 0.19.0 Mac 桌面應用程式計時。三者都使用我們本機伺服器上的虛構郵件：收件匣 6,001 封、Archive 2,000 封、寄件備份 300 封。每次先結束三個應用程式，再啟動其中一個，收件匣清單不再變化時停止計時。在 Archive 中，我們貼上三個尋找已知便箋的搜尋詞，相符的結果出現時停止。我們開啟七封已下載的郵件，從每次點按計時到閱讀窗格不再變化。每項工作的等待時間相加，不含操作之間的停頓。應用程式順序每輪更換。"
     },
     "orig:outlook:perf.limits": {
-      "h": "5d7e0305acb2",
-      "t": "對於啟動和搜尋，我們使用第一個可讀的畫面。對於每封郵件，我們從點擊計時到閱讀窗格停止變化為止。兩個應用程式都已下載該資料夾。它們對郵件的排序方式不同，因此郵件的格式和大小相同，但內容不同。遠端伺服器可能會改變這些時間。Outlook 得到 74.78 分，略低於獲得 B 級所需的 75 分。每次排除一輪後，分數為 74.65 至 75.59，是 C 級或 B 級。"
+      "h": "1374ed324cbe",
+      "t": "Thunderbird 使用快速篩選器搜尋，Outlook 在選取「目前資料夾」時搜尋，MailCraft 使用其搜尋框。在 Outlook 中我們還按了 Return。每個應用程式開啟的是自己 Archive 排序中的前七封郵件，因此並非同一批郵件，而且練習時已經開啟過。我們在 MailCraft 和 Thunderbird 中核對了三個資料夾的數量；在 Outlook 中沒有核對 Archive 的總數。有一輪 Thunderbird 啟動用了約五秒：收件匣各列在此前不久已可閱讀，隨後遲到的回覆計數才讓清單完成。每次去掉一輪，Thunderbird 會得到 C 或 D。開啟附件在三個應用程式中都不到一秒，因此不計分。Outlook 和 MailCraft 透過本機加密中繼連接伺服器，Thunderbird 直接連接。遠端伺服器可能會改變這些時間。我們沒有逐輪記錄背景活動。"
     },
     "orig:outlook:perf.evidence": {
-      "h": "807d499e54d6",
-      "t": "計時方式和每次測試結果"
+      "h": "b389f939781e",
+      "t": "我們如何為三款應用程式和每一輪測試計時"
     },
     "gr:reviews/mailcraft:MailCraft:Compatibility.s": {
       "h": "fe143b860de8",

@@ -126,7 +126,6 @@
   "/apps/reviews/lightcraft/ Graded on 10 published RAW photos from Canon, Fujifilm, Nikon and Sony cameras on Ubuntu 24.04.",
   "/apps/reviews/lightcraft/ In a separate check with one Canon RAW file in LightCraft web 0.23.0, the Export window stayed open without an error message.",
   "/apps/reviews/mail/ Documented in the Mail project and template code; we tested search with only one account.",
-  "/apps/reviews/mailcraft/ Apart from its speed, which we timed on Linux in MailCraft 0.19.0 with 100,000 synthetic messages, our information about MailCraft’s desktop app comes from its documentation.",
   "/apps/reviews/mailcraft/ In version 0.19.0 on a Mac, choosing a .pst in the Import window brought nothing in.",
   "/apps/reviews/marktext/ Typora itself got 7 right out of the 18 we counted for it.",
   "/apps/reviews/memos/ Apple Notes opened a note of about 176,000 words in 0.14 seconds.",
