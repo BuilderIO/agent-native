@@ -596,17 +596,33 @@ function zedTarget(own: string, env: NodeJS.ProcessEnv) {
 
 // Two copies must never write to the same data folder.
 function runningZed(profile: string) {
-  const list = spawnSync("/bin/ps", ["-axww", "-o", "command="], {
+  const list = spawnSync("/bin/ps", ["-axww", "-o", "pid=,command="], {
     encoding: "utf8",
     maxBuffer: 64 * 1024 * 1024,
   });
   check(list.status === 0, "Could not check whether My Editor is open.");
   const built = join(profile, "built") + "/";
   const end = "/Contents/MacOS/my-editor";
-  for (const line of list.stdout.split("\n"))
-    if (line.startsWith(built) && line.includes(end))
-      return line.slice(0, line.indexOf(end) + end.length);
+  for (const line of list.stdout.split("\n")) {
+    const match = /^\s*(\d+)\s+(.+)$/.exec(line);
+    const command = match?.[2];
+    if (command?.startsWith(built) && command.includes(end))
+      return {
+        pid: Number(match![1]),
+        executable: command.slice(0, command.indexOf(end) + end.length),
+      };
+  }
   return undefined;
+}
+
+// Only this exact build may receive the handoff. Never report open(1)'s pid.
+export function activeZedPid(common: string, commit: string) {
+  const running = runningZed(join(common, "agent-native", "zed"));
+  const expected = join(
+    zedBuild(common, commit),
+    "My Editor.app/Contents/MacOS/my-editor",
+  );
+  return running?.executable === expected ? running.pid : undefined;
 }
 
 function zedLaunch(
@@ -634,7 +650,7 @@ function zedLaunch(
   return withLease(common, () => {
     const running = runningZed(profile);
     check(
-      !running || running === executable,
+      !running || running.executable === executable,
       "My Editor is open with an earlier set of mods. Save your work, quit it and run the same command again.",
       3,
     );

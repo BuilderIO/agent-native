@@ -29,7 +29,7 @@ import {
 } from "./appCommands.ts";
 import { type App, type Catalog, payload } from "./catalog.ts";
 import { brandedFigCraft, figCraftLaunch } from "./figcraft.ts";
-import { brandedContent, nativeLaunch } from "./native.ts";
+import { activeZedPid, brandedContent, nativeLaunch } from "./native.ts";
 import { fetchRepo, origin, remoteLocation } from "./packages.ts";
 import {
   activeSource,
@@ -917,9 +917,27 @@ export async function openApp(
     for (const signal of signals) process.off(signal, cancelStartup);
   }
   // A clean exit can mean a handoff to an older process, not a new window.
-  const pid = child.pid;
+  const focusEditor =
+    builtinNative && app.id === "zed" && executable === "/usr/bin/open";
+  if (customPlan && child.exitCode === 0) {
+    // A repository can use a launcher that hands off and exits successfully.
+    // The source is available, but we have no running process to attest to.
+    return {
+      state: "source_ready",
+      cwd,
+      source,
+      commit: state.commit,
+      message:
+        "The launch command finished. Check the app window to confirm it opened.",
+    };
+  }
+  const pid = focusEditor
+    ? activeZedPid(rootOf(app.root).common, state.commit)
+    : child.exitCode === null && child.signalCode === null
+      ? child.pid
+      : undefined;
   check(
-    pid && child.exitCode === null && child.signalCode === null && alive(pid),
+    pid && alive(pid),
     app.id === "vscode"
       ? "Quit My Code and open it again to see your changes."
       : "The app exited before startup could be verified. If it is already open, quit it and try again.",

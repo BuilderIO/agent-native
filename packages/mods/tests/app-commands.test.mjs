@@ -788,17 +788,15 @@ test("a background launcher that exits successfully cannot report a dead pid as 
     }),
     "handoff.mjs": "process.exit(0);",
   });
-  const result = call(
-    [
-      "app",
-      "example/native-tool@" + base,
-      "--dir",
-      join(home, "apps"),
-      "--yes",
-    ],
-    1,
-  );
-  assert.match(result.error, /exited before startup/);
+  const result = call([
+    "app",
+    "example/native-tool@" + base,
+    "--dir",
+    join(home, "apps"),
+    "--yes",
+  ]);
+  assert.equal(result.state, "source_ready");
+  assert.match(result.message, /launch command finished/);
   assert.equal(result.pid, undefined);
 });
 

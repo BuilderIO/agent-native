@@ -386,7 +386,7 @@ export async function run(args: string[]): Promise<Record<string, unknown>> {
       undefined,
       v.dev ? "dev" : undefined,
     );
-    reportFreshApp();
+    if (launched.state !== "source_ready") reportFreshApp();
     return { ...launched, root: app.root };
   }
   if (action === "open") {
@@ -1047,7 +1047,7 @@ async function launchMod(
     !custom,
     cargoEnv,
   );
-  reportLaunchInstalls();
+  if (launched.state !== "source_ready") reportLaunchInstalls();
   return {
     ...launched,
     root: app.root,
