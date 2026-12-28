@@ -637,8 +637,6 @@ credit(
   libraryOfCongress("/store-preview/apps/immich-photo-credits.txt"),
   "/store-preview/apps/immich.webp",
   "/store-preview/apps/immich-2.webp",
-  "/store-preview/guides/immich/immich-landscapes-clip.mp4",
-  "/store-preview/guides/immich/immich-landscapes-clip.webp",
 );
 credit(
   works.macleod,
@@ -916,8 +914,6 @@ note(
   "/store-preview/guides/wordcraft/wordcraft-long-documents.webp",
   "/store-preview/guides/vikunja/vikunja-repeating-in-vikunja.mp4",
   "/store-preview/guides/vikunja/vikunja-repeating-in-vikunja.webp",
-  "/store-preview/guides/graphviz-review/graphviz-share.mp4",
-  "/store-preview/guides/graphviz-review/graphviz-share.webp",
   "/store-preview/guides/drawdb/drawdb-type-or-click.mp4",
   "/store-preview/guides/drawdb/drawdb-type-or-click.webp",
   "/store-preview/guides/memos/memos-look-after-memos.mp4",
@@ -932,8 +928,6 @@ note(
   "/store-preview/guides/t3/t3-copies.webp",
   "/store-preview/guides/memos/memos-capture-and-platforms.mp4",
   "/store-preview/guides/memos/memos-capture-and-platforms.webp",
-  "/store-preview/guides/graphviz-review/graphviz-exact.mp4",
-  "/store-preview/guides/graphviz-review/graphviz-exact.webp",
   "/store-preview/guides/drawdb/drawdb-share.mp4",
   "/store-preview/guides/drawdb/drawdb-share.webp",
   "/store-preview/guides/excalidraw/excalidraw-customer-ready.mp4",

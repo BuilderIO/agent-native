@@ -207,24 +207,6 @@ export const graphvizFlowchart: StudyClip = {
   alt: "Graphviz Online with a fictional flight-delay flowchart where typing C -> D; connects Announce to Board live in the preview, then restoring the original text disconnects Board again",
 };
 
-export const graphvizShare: StudyClip = {
-  src: "/store-preview/guides/graphviz-review/graphviz-share.mp4?v=45c1aa4af9",
-  poster:
-    "/store-preview/guides/graphviz-review/graphviz-share.webp?v=be4148f382",
-  width: 1280,
-  height: 800,
-  alt: "Graphviz Online with a fictional circular routes map beside its DOT editor where panning the map and hiding the editor gives the map the whole window, then showing the editor again restores the split view",
-};
-
-export const graphvizExact: StudyClip = {
-  src: "/store-preview/guides/graphviz-review/graphviz-exact.mp4?v=ada2388b97",
-  poster:
-    "/store-preview/guides/graphviz-review/graphviz-exact.webp?v=a496524c18",
-  width: 1280,
-  height: 800,
-  alt: 'Graphviz Online with a fictional circular routes graph in dot layout where switching Engine to neato and typing HillStation [pos="1,5!"] pins HillStation at top-center while the other places settle around it, then undoing and switching back to dot restores the layout',
-};
-
 export const graphvizArrange: StudyClip = {
   src: "/store-preview/guides/graphviz-review/graphviz-arrange.mp4?v=cc48b78807",
   poster:
@@ -651,7 +633,7 @@ export const gridcraftFormulas: StudyClip = {
     "/store-preview/guides/gridcraft/gridcraft-formulas.webp?v=6db0e5bc74",
   width: 1280,
   height: 800,
-  alt: "GridCraft web edition on loopback with a fictional parts list where typing =XLOOKUP(D2,A2:A6,B2:B6) under Lookup Monitor arm calculates 129 live, reselecting the result shows the formula beside 129, then undoing removes it back to the empty cell",
+  alt: "GridCraft web edition with a fictional parts list where typing =XLOOKUP(D2,A2:A6,B2:B6) under Lookup Monitor arm calculates 129 live, reselecting the result shows the formula beside 129, then undoing removes it back to the empty cell",
 };
 
 export const gridcraftMacros: StudyClip = {
@@ -659,7 +641,7 @@ export const gridcraftMacros: StudyClip = {
   poster: "/store-preview/guides/gridcraft/gridcraft-macros.webp?v=eb964bce5e",
   width: 1280,
   height: 800,
-  alt: "GridCraft web edition on loopback with a blank sheet where recording a macro named Answer42 types 42 at B2, stopping and running it at B5 replays 42 with a Ran macro Answer42 toast, then three undos restore the blank sheet",
+  alt: "GridCraft web edition with a blank sheet where recording a macro named Answer42 types 42 at B2, stopping and running it at B5 replays 42 with a Ran macro Answer42 toast, then three undos restore the blank sheet",
 };
 
 export const gridcraftPivottables: StudyClip = {
@@ -668,7 +650,7 @@ export const gridcraftPivottables: StudyClip = {
     "/store-preview/guides/gridcraft/gridcraft-pivottables.webp?v=2341e6ae65",
   width: 1280,
   height: 800,
-  alt: "GridCraft web edition on loopback with a fictional Region, Month and Sales table selected where Insert PivotTable, checking Region, Month and Sales and moving Month to Column Labels shows regions by Feb, Jan and Mar totaling 1803, then moving Month back and undoing restores the selected table",
+  alt: "GridCraft web edition with a fictional Region, Month and Sales table selected where Insert PivotTable, checking Region, Month and Sales and moving Month to Column Labels shows regions by Feb, Jan and Mar totaling 1803, then moving Month back and undoing restores the selected table",
 };
 
 export const superProductivityPriority: StudyClip = {
@@ -1870,15 +1852,6 @@ export const effectcraftTilt3d: StudyClip = {
   width: 1280,
   height: 800,
   alt: "EffectCraft’s 3D Showcase sample with its camera, lights and cards listed in the timeline. The title, reading Classic 3D, tips fifteen degrees on its X axis and back.",
-};
-
-export const immichLandscapes: StudyClip = {
-  src: "/store-preview/guides/immich/immich-landscapes-clip.mp4?v=2e01c9779c",
-  poster:
-    "/store-preview/guides/immich/immich-landscapes-clip.webp?v=0be8033941",
-  width: 1280,
-  height: 800,
-  alt: "Immich's Landscapes album with 13 photos in a grid. The first photo, white houses above a green coast, opens full-screen, then steps to a dusky valley and a misty heath before returning to the grid.",
 };
 
 export const librecadIsland: StudyClip = {

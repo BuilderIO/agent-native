@@ -829,16 +829,16 @@
       "t": "A edição web do GridCraft com uma tabela larga Region, Jan, Feb e Mar selecionada onde Data e Unpivot Columns a remodela em seis linhas organizadas Region, Month e Sales em uma nova planilha Sheet1 (Unpivoted), e desfazer restaura a tabela larga"
     },
     "rev:gridcraft:story:formulas.clip.alt": {
-      "h": "bf14ce957202",
-      "t": "A edição web do GridCraft em loopback com uma lista de peças fictícia onde digitar =XLOOKUP(D2,A2:A6,B2:B6) sob Lookup Monitor arm calcula 129 ao vivo, reselecionar o resultado mostra a fórmula ao lado de 129, e desfazer a remove de volta para a célula vazia"
+      "h": "e900f7224e25",
+      "t": "A edição web do GridCraft com uma lista de peças fictícia onde digitar =XLOOKUP(D2,A2:A6,B2:B6) sob Lookup Monitor arm calcula 129 ao vivo, reselecionar o resultado mostra a fórmula ao lado de 129, e desfazer a remove de volta para a célula vazia"
     },
     "rev:gridcraft:story:macros.clip.alt": {
-      "h": "f85974c9cc92",
-      "t": "A edição web do GridCraft em loopback com uma planilha em branco onde gravar uma macro chamada Answer42 digita 42 em B2, parar e executar em B5 reproduz 42 com um aviso Ran macro Answer42, e três desfazer restauram a planilha em branco"
+      "h": "0bfbee318a02",
+      "t": "A edição web do GridCraft com uma planilha em branco onde gravar uma macro chamada Answer42 digita 42 em B2, parar e executar em B5 reproduz 42 com um aviso Ran macro Answer42, e três desfazer restauram a planilha em branco"
     },
     "rev:gridcraft:story:pivottables.clip.alt": {
-      "h": "3b0f18d5a0b4",
-      "t": "A edição web do GridCraft em loopback com uma tabela fictícia Region, Month e Sales selecionada onde Insert PivotTable, marcar Region, Month e Sales e mover Month para Column Labels mostra as regiões por Feb, Jan e Mar totalizando 1803, e mover Month de volta e desfazer restaura a tabela selecionada"
+      "h": "7783b8eb3e31",
+      "t": "A edição web do GridCraft com uma tabela fictícia Region, Month e Sales selecionada onde Insert PivotTable, marcar Region, Month e Sales e mover Month para Column Labels mostra as regiões por Feb, Jan e Mar totalizando 1803, e mover Month de volta e desfazer restaura a tabela selecionada"
     },
     "rev:gridcraft:quickTake": {
       "h": "a512f220bda9",

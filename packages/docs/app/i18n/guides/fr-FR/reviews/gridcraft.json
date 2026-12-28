@@ -829,16 +829,16 @@
       "t": "L’édition web GridCraft avec un large tableau Region, Jan, Feb et Mar sélectionné où Data et Unpivot Columns le remodèle en six lignes rangées Region, Month et Sales sur une nouvelle feuille Sheet1 (Unpivoted), puis annuler restaure le large tableau"
     },
     "rev:gridcraft:story:formulas.clip.alt": {
-      "h": "bf14ce957202",
-      "t": "L’édition web GridCraft en boucle locale avec une liste de pièces fictive où taper =XLOOKUP(D2,A2:A6,B2:B6) sous Lookup Monitor arm calcule 129 en direct, resélectionner le résultat affiche la formule à côté de 129, puis annuler la supprime et revient à la cellule vide"
+      "h": "e900f7224e25",
+      "t": "L’édition web GridCraft avec une liste de pièces fictive où taper =XLOOKUP(D2,A2:A6,B2:B6) sous Lookup Monitor arm calcule 129 en direct, resélectionner le résultat affiche la formule à côté de 129, puis annuler la supprime et revient à la cellule vide"
     },
     "rev:gridcraft:story:macros.clip.alt": {
-      "h": "f85974c9cc92",
-      "t": "L’édition web GridCraft en boucle locale avec une feuille vierge où enregistrer une macro nommée Answer42 tape 42 en B2, arrêter et l’exécuter en B5 rejoue 42 avec un toast Ran macro Answer42, puis trois annulations restaurent la feuille vierge"
+      "h": "0bfbee318a02",
+      "t": "L’édition web GridCraft avec une feuille vierge où enregistrer une macro nommée Answer42 tape 42 en B2, arrêter et l’exécuter en B5 rejoue 42 avec un toast Ran macro Answer42, puis trois annulations restaurent la feuille vierge"
     },
     "rev:gridcraft:story:pivottables.clip.alt": {
-      "h": "3b0f18d5a0b4",
-      "t": "L’édition web GridCraft en boucle locale avec un tableau fictif Region, Month et Sales sélectionné où Insert PivotTable, cocher Region, Month et Sales et déplacer Month vers Column Labels affiche les régions par Feb, Jan et Mar totalisant 1803, puis ramener Month et annuler restaure le tableau sélectionné"
+      "h": "7783b8eb3e31",
+      "t": "L’édition web GridCraft avec un tableau fictif Region, Month et Sales sélectionné où Insert PivotTable, cocher Region, Month et Sales et déplacer Month vers Column Labels affiche les régions par Feb, Jan et Mar totalisant 1803, puis ramener Month et annuler restaure le tableau sélectionné"
     },
     "rev:gridcraft:quickTake": {
       "h": "a512f220bda9",

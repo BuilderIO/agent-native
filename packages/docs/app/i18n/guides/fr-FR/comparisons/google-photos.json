@@ -772,10 +772,6 @@
       "h": "0ae40a7b38e3",
       "t": "Nous avons accédé au serveur Immich loué via un relais. Le test Linux face à Ente Photos utilisait une configuration différente et des tâches différentes."
     },
-    "alt:google-photos:app:immich.rev.clip.alt": {
-      "h": "eff54c48bc1d",
-      "t": "L’album Landscapes d’Immich avec 13 photos en grille. La première photo, des maisons blanches au-dessus d’une côte verte, s’ouvre en plein écran, puis passe à une vallée au crépuscule et à une lande brumeuse avant de revenir à la grille."
-    },
     "cmp:google-photos:trial.gn[Google Photos]": {
       "h": "0447b4507ec0",
       "t": "Le téléversement de photos, la création d'un album et son téléchargement dépendent tous de votre connexion et de la rapidité de réponse de chaque serveur."

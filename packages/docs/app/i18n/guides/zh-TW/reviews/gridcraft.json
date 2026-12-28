@@ -829,16 +829,16 @@
       "t": "GridCraft 網頁版中選取了一張寬表 Region、Jan、Feb 和 Mar，Data 和 Unpivot Columns 會把它在新的 Sheet1 (Unpivoted) 工作表上重塑為整齊的六列 Region、Month 和 Sales，然後復原即恢復寬表"
     },
     "rev:gridcraft:story:formulas.clip.alt": {
-      "h": "bf14ce957202",
-      "t": "本機 loopback 的 GridCraft 網頁版裡有一份虛構零件清單，在 Lookup Monitor arm 下輸入 =XLOOKUP(D2,A2:A6,B2:B6) 會即時算出 129，重新選取結果會在 129 旁顯示公式，然後復原即移除它回到空儲存格"
+      "h": "e900f7224e25",
+      "t": "GridCraft 網頁版裡有一份虛構零件清單，在 Lookup Monitor arm 下輸入 =XLOOKUP(D2,A2:A6,B2:B6) 會即時算出 129，重新選取結果會在 129 旁顯示公式，然後復原即移除它回到空儲存格"
     },
     "rev:gridcraft:story:macros.clip.alt": {
-      "h": "f85974c9cc92",
-      "t": "本機 loopback 的 GridCraft 網頁版中有一張空白表，錄製名為 Answer42 的巨集會在 B2 輸入 42，停止並在 B5 執行會播放 42 並彈出 Ran macro Answer42 提示，然後三次復原即恢復空白表"
+      "h": "0bfbee318a02",
+      "t": "GridCraft 網頁版中有一張空白表，錄製名為 Answer42 的巨集會在 B2 輸入 42，停止並在 B5 執行會播放 42 並彈出 Ran macro Answer42 提示，然後三次復原即恢復空白表"
     },
     "rev:gridcraft:story:pivottables.clip.alt": {
-      "h": "3b0f18d5a0b4",
-      "t": "本機 loopback 的 GridCraft 網頁版中選取了一張虛構的 Region、Month 和 Sales 表，Insert PivotTable、勾選 Region、Month 和 Sales 並把 Month 移到 Column Labels 會按 Feb、Jan 和 Mar 顯示各區並合計 1803，然後把 Month 移回並復原即恢復選取的表"
+      "h": "7783b8eb3e31",
+      "t": "GridCraft 網頁版中選取了一張虛構的 Region、Month 和 Sales 表，Insert PivotTable、勾選 Region、Month 和 Sales 並把 Month 移到 Column Labels 會按 Feb、Jan 和 Mar 顯示各區並合計 1803，然後把 Month 移回並復原即恢復選取的表"
     },
     "rev:gridcraft:quickTake": {
       "h": "a512f220bda9",
