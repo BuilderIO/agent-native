@@ -162,7 +162,7 @@ export const qcad: AppGuide = {
       "With autosave set to one minute, we recovered unsaved inserts after forcing QCAD to close and saved a new copy.",
     ],
     [
-      "All five attributes on our build plate stayed in the saved DXF but lost their connection to the block.",
+      "All five attributes on our build plate stayed in the saved DXF but lost their connection to the block. In a separate drawing in QCAD Community Edition 27.1.0 on a Mac, we placed the dimension points 5 mm above the top corners of two 100 × 60 mm rectangles. We stretched each right edge by 20 mm, including the right dimension point only on the second rectangle. The numbers didn’t appear on screen, so we measured the distance between the reference points in the saved DXF.",
     ],
     [
       "In our floor plan picture, we made the glazing cyan so it stands out from the walls. We tried layers, blocks, snaps, hatches, circular copies, paper space and file exchange.\n\nTyping @120,0 moved 14 selected elements 120 units to the right. Undo on the toolbar returned them to their starting positions.",
@@ -217,7 +217,7 @@ export const qcad: AppGuide = {
     ],
     [
       "Will dimensions follow a stretched part?",
-      "**Both measurements updated when we stretched the part with the dimension points selected.** We didn’t check whether they would follow the edit on their own.",
+      "**Include the dimension’s reference point when you stretch the part.** Both rectangles widened from 100 to 120 mm. In the saved DXF, the dimension still spanned 100 mm where we missed its right reference point. Where we included it, the dimension spanned 120 mm.",
       "QCAD’s drawing tools",
       "https://qcad.org/en/features/",
     ],
