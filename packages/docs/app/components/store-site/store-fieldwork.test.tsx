@@ -1959,7 +1959,7 @@ it("grades Sibelius First, MuseScore Studio and LilyPond from one Mac test", () 
   expect(fieldwork?.additionalTrials?.some((t) => t.graded)).toBe(false);
 });
 
-it("uses the matched Mac graph for Designer and MaterialCraft and keeps Material Maker on Linux", () => {
+it("uses the matched Mac graph for Designer and MaterialCraft and leaves the separate web comparison ungraded", () => {
   const guide = alternatives.find(
     (page) => page.slug === "substance-3d-designer",
   );
@@ -1972,7 +1972,9 @@ it("uses the matched Mac graph for Designer and MaterialCraft and keeps Material
     2,
   );
   expect(reviewReport(review).score.performance).toBeCloseTo(60.28, 2);
-  expect(rows.find((r) => r.app === "Material Maker")?.performance).toBe(100);
+  // oracle-change: The Linux test used a different edition of MaterialCraft.
+  expect(rows.find((r) => r.app === "Material Maker")?.performance).toBeNull();
+  expect(fieldwork?.additionalTrials?.[0]?.unranked).toBe(true);
   assert(fieldwork?.trial);
   expect(
     matchedTasks(
