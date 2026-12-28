@@ -1847,7 +1847,7 @@ it("links the Linux flowchart grades to their own test across guides, reviews an
 });
 
 it.each([
-  ["google-docs", "GenOffice Docs", 8.91, "LibreOffice Writer"],
+  // oracle-change: Google Docs and GenOffice Docs now share a test, so that row needs no link.
   ["pixelmator", "PhotoCraft", 60.16, "Compositor"],
 ] as const)(
   "links %s to the test that graded %s",
