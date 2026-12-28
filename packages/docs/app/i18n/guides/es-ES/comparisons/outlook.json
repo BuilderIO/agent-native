@@ -245,8 +245,8 @@
       "t": "¿Es MailCraft un buen hogar para archivos antiguos de Outlook?"
     },
     "alt:outlook:app:mailcraft.rev.qa[0].a": {
-      "h": "e9b2e7269027",
-      "t": "**No confíes en la versión que instala Agent-Native para archivos antiguos.** MailCraft 0.19.0 instalado a través de Agent-Native rechazó nuestro .pst sintético en un Mac. La herramienta de línea de comandos independiente importó el correo en una prueba anterior. MailCraft no puede volver a guardar un .pst."
+      "h": "6146ba711fd4",
+      "t": "**Conserva Outlook para tus archivos de correo.** La aplicación MailCraft que Agent-Native instaló en nuestro Mac no pudo abrir nuestro archivo .pst. En una prueba anterior, una herramienta de línea de comandos independiente importó el correo, pero MailCraft no puede volver a guardarlo en un .pst."
     },
     "alt:outlook:app:mailcraft.rev.qa[0].sources[0]": {
       "h": "d6d8def42958",
@@ -537,8 +537,8 @@
       "t": "¿Puedo pasar mi antiguo correo de Outlook a MailCraft?"
     },
     "cmp:outlook:qa[1][1]": {
-      "h": "6a88bd8af12c",
-      "t": "**Conserva Outlook para tus archivos.** MailCraft 0.19.0 instalado a través de Agent-Native rechazó nuestro .pst sintético en un Mac. La herramienta de línea de comandos independiente importó el correo en una prueba anterior."
+      "h": "6146ba711fd4",
+      "t": "**Conserva Outlook para tus archivos de correo.** La aplicación MailCraft que Agent-Native instaló en nuestro Mac no pudo abrir nuestro archivo .pst. En una prueba anterior, una herramienta de línea de comandos independiente importó el correo, pero MailCraft no puede volver a guardarlo en un .pst."
     },
     "cmp:outlook:qa[1][2]": {
       "h": "050e37712135",

@@ -205,8 +205,8 @@
       "t": "我可以同时使用 MailCraft 和 Outlook 吗？"
     },
     "rev:mailcraft:qa[1][1]": {
-      "h": "443ca16d1835",
-      "t": "**对于服务器上的邮件，两款应用可以显示同一个邮箱。** 对于旧存档，请保留 Outlook。通过 Agent-Native 安装的 MailCraft 0.19.0 在 Mac 上拒绝了我们的合成 .pst 文件。单独的命令行工具在早前的测试中导入了邮件。"
+      "h": "701307bde817",
+      "t": "**保留 Outlook 来查阅邮件存档。** Agent-Native 在我们的 Mac 上安装的 MailCraft 无法打开我们的 .pst 文件。在之前的测试中，单独的命令行工具可以导入邮件，但 MailCraft 无法将邮件存回 .pst 文件。 如果邮件保存在服务器上，两个应用都能显示同一个邮箱。"
     },
     "rev:mailcraft:qa[1][2]": {
       "h": "b9c83815329b",

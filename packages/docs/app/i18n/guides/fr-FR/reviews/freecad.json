@@ -345,8 +345,8 @@
       "t": "Puis-je utiliser un fichier STL ou 3MF existant dans FreeCAD ?"
     },
     "rev:freecad:qa[4][1]": {
-      "h": "b15e9ed3c313",
-      "t": "**Oui, si vous devez repositionner un maillage.** Nous avons déplacé les deux types de maillages et rouvert les copies enregistrées dans FreeCAD.\n\nUn script a vérifié les coordonnées et le nombre de facettes. Nous n’avons pas vérifié si un logiciel de découpe conserverait ses réglages d’impression."
+      "h": "bcc0ddf3a445",
+      "t": "**Oui, vous pouvez déplacer un maillage STL ou 3MF.** Les deux maillages ont conservé leur nouvelle position à la réouverture des fichiers FreeCAD enregistrés. Nous n’avons pas vérifié si un logiciel de découpe conserverait les paramètres d’impression."
     },
     "rev:freecad:qa[4][2]": {
       "h": "e71558569efe",

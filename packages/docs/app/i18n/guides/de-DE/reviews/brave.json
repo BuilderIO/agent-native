@@ -365,8 +365,8 @@
       "t": "Funktioniert Netflix?"
     },
     "rev:brave:qa[4][1]": {
-      "h": "b283f0e04a0c",
-      "t": "**Schalten Sie für geschützte Videos Widevine ein.** Danach lief ein geschütztes Testvideo in Brave 1.101.68 auf einem Mac. Netflix selbst haben wir nicht ausprobiert."
+      "h": "5ffe79e18ec5",
+      "t": "**Aktivieren Sie Widevine für geschützte Videos.** Unser geschützter Clip lief, Netflix selbst haben wir aber nicht getestet."
     },
     "rev:brave:qa[4][2]": {
       "h": "49309385a3e5",

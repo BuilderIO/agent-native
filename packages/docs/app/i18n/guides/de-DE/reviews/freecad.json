@@ -345,8 +345,8 @@
       "t": "Kann ich eine vorhandene STL- oder 3MF-Datei in FreeCAD verwenden?"
     },
     "rev:freecad:qa[4][1]": {
-      "h": "b15e9ed3c313",
-      "t": "**Ja, wenn Sie ein Mesh neu positionieren müssen.** Wir haben beide Arten verschoben und die gespeicherten FreeCAD-Kopien erneut geöffnet.\n\nEin Skript prüfte die Koordinaten und die Anzahl der Flächen. Wir haben nicht geprüft, ob ein Slicer die Druckeinstellungen beibehält."
+      "h": "bcc0ddf3a445",
+      "t": "**Ja, Sie können ein STL- oder 3MF-Netz verschieben.** Beide Netze blieben beim erneuten Öffnen der gespeicherten FreeCAD-Dateien an ihrer neuen Position. Ob ein Slicer die Druckeinstellungen übernimmt, haben wir nicht geprüft."
     },
     "rev:freecad:qa[4][2]": {
       "h": "e71558569efe",

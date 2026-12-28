@@ -38,7 +38,7 @@ export const acrobat: GuideData = {
         name: "Change existing text",
         values: ["verified", "partial", "verified"],
         tested: [0, 1],
-        note: "PdfCraft in Agent-Native saved the letters we added inside a word on a Mac. Its command-line tool replaced a word in our test, but bullets and indents shifted on one page. It wouldn’t change a signed file. PdfCraft’s makers list reliable text editing as thin or missing. In Acrobat Pro, we replaced one word in ordinary text and the change stayed after saving and reopening, with the same line breaks. We didn’t try columns, tables or scanned pages. ONLYOFFICE’s PDF Editor has an Edit Text button that marks up text boxes for editing.",
+        note: "PdfCraft’s Mac app saved a small text change, but we didn’t check the layout. Replacing a word with PdfCraft’s command-line tool shifted bullets and indents on one page. The tool couldn’t edit a signed file. PdfCraft’s makers list reliable text editing as thin or missing. In Acrobat Pro, we replaced one word in ordinary text and the change stayed after saving and reopening, with the same line breaks. We didn’t try columns, tables or scanned pages. ONLYOFFICE’s PDF Editor has an Edit Text button that marks up text boxes for editing.",
         sources: [
           "",
           "https://github.com/storytold/pdfcraft/blob/v0.23.2/README.md",
@@ -236,7 +236,7 @@ export const acrobat: GuideData = {
   questions: [
     [
       "Is there a free PDF editor as good as Acrobat?",
-      "**For everyday jobs, PdfCraft comes close, and ONLYOFFICE edits PDF text in the free desktop app.** Replacing a word in PdfCraft shifted bullets and indents on one page.",
+      "**For everyday jobs, PdfCraft comes close, and ONLYOFFICE edits PDF text in the free desktop app.** PdfCraft’s Mac app saved a small text change, but we didn’t check the layout. Replacing a word with PdfCraft’s command-line tool shifted bullets and indents on one page.",
       "PdfCraft’s features",
       "https://github.com/storytold/pdfcraft#readme",
     ],

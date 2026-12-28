@@ -345,8 +345,8 @@
       "t": "EffectCraft はブラウザで使えますか？"
     },
     "rev:effectcraft:qa[1][1]": {
-      "h": "afd1530495c6",
-      "t": "**はい。** EffectCraft 0.26.0はMac上のChromeで12秒の1080p MP4を書き出しました。それ以前の3回の試行は失敗しました。ProResも動作しました。"
+      "h": "5c46750ffcb5",
+      "t": "**はい。ただし、まず短い動画で書き出しを試してください。** MacのChromeでMP4とProResの両方に書き出せましたが、それ以前にMP4の書き出しに何度か失敗しました。"
     },
     "rev:effectcraft:qa[1][2]": {
       "h": "0b40b9281ccb",
