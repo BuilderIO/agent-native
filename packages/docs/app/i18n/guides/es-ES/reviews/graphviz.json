@@ -559,6 +559,10 @@
     "rev:graphviz:story:exact.clip.alt": {
       "h": "3d344c28721d",
       "t": "Una lista inventada de rutas de ferry en Graphviz Online. Elegir circo en el menú Engine vuelve a dibujar el mapa con Harbor en el centro y las demás paradas a su alrededor. El mapa se mueve y se vuelve a colocar, y luego dot devuelve el primer diseño."
+    },
+    "rev:graphviz:story:flowchart.clip.alt": {
+      "h": "05d89f29c88f",
+      "t": "Graphviz Online con un diagrama de flujo ficticio de retraso de vuelo donde escribir C -> D; conecta Announce con Board en vivo en la vista previa, y luego restaurar el texto original desconecta Board de nuevo"
     }
   }
 }

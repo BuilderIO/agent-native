@@ -559,6 +559,10 @@
     "rev:graphviz:story:exact.clip.alt": {
       "h": "3d344c28721d",
       "t": "قائمة مختلقة لمسارات عبّارات في Graphviz Online. اختيار circo في قائمة Engine يعيد رسم الخريطة مع Harbor في المنتصف والمحطات الأخرى حولها. تُنقل الخريطة وتوضع مجددا، ثم يعيد dot التخطيط الأول."
+    },
+    "rev:graphviz:story:flowchart.clip.alt": {
+      "h": "05d89f29c88f",
+      "t": "Graphviz Online مع مخطط انسيابي خيالي لتأخير رحلة حيث تؤدي كتابة C -> D; إلى توصيل Announce بـ Board مباشرة في المعاينة، ثم تعيد استعادة النص الأصلي فصل Board مجددًا"
     }
   }
 }

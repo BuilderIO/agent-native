@@ -559,6 +559,10 @@
     "rev:graphviz:story:exact.clip.alt": {
       "h": "3d344c28721d",
       "t": "Graphviz Online 中一份虚构的渡轮路线列表。在 Engine 菜单中选择 circo，会以 Harbor 为中心、其他停靠点环绕四周重绘地图。地图被移动又放回，然后 dot 恢复了最初布局。"
+    },
+    "rev:graphviz:story:flowchart.clip.alt": {
+      "h": "05d89f29c88f",
+      "t": "Graphviz Online 显示一张虚构的航班延误流程图，输入 C -> D; 会在预览中实时把 Announce 连到 Board，然后恢复原文会再次断开 Board"
     }
   }
 }

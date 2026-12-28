@@ -181,6 +181,15 @@ export const graphvizFormat: StudyClip = {
   alt: "Graphviz Online with its text hidden, showing a circle of cities and their airline routes. The format changes from SVG to PNG, which shows the picture much larger, then changes back.",
 };
 
+export const graphvizFlowchart: StudyClip = {
+  src: "/store-preview/guides/graphviz-review/graphviz-flowchart.mp4?v=6df7eeae3f",
+  poster:
+    "/store-preview/guides/graphviz-review/graphviz-flowchart.webp?v=4716628466",
+  width: 1280,
+  height: 800,
+  alt: "Graphviz Online with a fictional flight-delay flowchart where typing C -> D; connects Announce to Board live in the preview, then restoring the original text disconnects Board again",
+};
+
 export const kdenlivePlay: StudyClip = {
   src: "/store-preview/guides/kdenlive/kdenlive-play-clip.mp4?v=98182d4c76",
   poster: "/store-preview/guides/kdenlive/kdenlive-play-clip.webp?v=03c86ae1c9",

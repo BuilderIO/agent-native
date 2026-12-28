@@ -559,6 +559,10 @@
     "rev:graphviz:story:exact.clip.alt": {
       "h": "3d344c28721d",
       "t": "Graphviz Online 中一份虛構的渡輪路線清單。在 Engine 選單中選 circo 會重新繪製地圖，Harbor 置於中間，其他停靠站圍繞在四周。地圖會被移動再放回去，接著 dot 會帶回第一種版面。"
+    },
+    "rev:graphviz:story:flowchart.clip.alt": {
+      "h": "05d89f29c88f",
+      "t": "Graphviz Online 顯示一張虛構的班機延誤流程圖，輸入 C -> D; 會在預覽中即時把 Announce 連到 Board，然後恢復原文即再次斷開 Board"
     }
   }
 }
