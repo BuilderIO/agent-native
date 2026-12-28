@@ -112,7 +112,7 @@ const activeExample = () =>
   screen
     .getByRole("heading", { name: "Agent Skills" })
     .closest(".mod-cli-example")
-    ?.querySelector("code")?.textContent;
+    ?.querySelector('[aria-hidden="false"] code')?.textContent;
 
 it("rotates only while visible and stops for hover, focus and copy", async () => {
   vi.useFakeTimers();

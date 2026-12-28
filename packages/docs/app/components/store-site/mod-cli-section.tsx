@@ -117,54 +117,49 @@ export function ModCliSection() {
           </Link>
         </div>
         <div className="mod-cli-deck rounded-2xl border border-solid border-[var(--b-border-default)] bg-[var(--b-bg-page)]">
-          <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-5 sm:px-7">
+          <div className="mod-cli-example">
             <h3 className={label}>
               <IconDeviceDesktop size={18} aria-hidden />
               Agent-Native Desktop
             </h3>
-            <DesktopDownload />
+            <div>
+              <DesktopDownload />
+            </div>
           </div>
-          <div className="mod-cli-layers">
-            {slides.map(({ repo, install, skill }, index) => (
-              <div
-                key={repo}
-                aria-hidden={index !== step}
-                inert={index !== step}
-                className="mod-cli-slide grid grid-rows-subgrid min-w-0 overflow-hidden rounded-b-2xl border-t border-solid border-[var(--b-border-default)] bg-[var(--b-bg-inset)]"
-              >
-                <div className="mod-cli-example flex flex-col gap-3 px-4 pt-4 pb-6 sm:px-7">
-                  <div className="flex items-center justify-between">
-                    <h3 className={label}>
-                      <IconTerminal2 size={18} aria-hidden />
-                      {t("store.cliTerminal")}
-                    </h3>
-                    <CopySnippet
-                      label={t("common.copyCode")}
-                      value={install}
-                      className="mod-cli-copy"
-                      onCopy={pause}
-                    />
+          {(["install", "skill"] as const).map((kind) => {
+            const terminal = kind === "install";
+            const Icon = terminal ? IconTerminal2 : IconSparkles;
+            return (
+              <div key={kind} className="mod-cli-example">
+                <h3 className={label}>
+                  <Icon size={18} aria-hidden />
+                  {terminal ? t("store.cliTerminal") : t("store.cliSkills")}
+                </h3>
+                <div className="flex min-w-0 items-center gap-2">
+                  <div className="mod-cli-layers">
+                    {slides.map((slide, index) => (
+                      <div
+                        key={slide.repo}
+                        aria-hidden={index !== step}
+                        inert={index !== step}
+                      >
+                        <Command prompt={terminal}>{slide[kind]}</Command>
+                      </div>
+                    ))}
                   </div>
-                  <Command prompt>{install}</Command>
-                </div>
-                <div className="mod-cli-example flex flex-col gap-3 border-t border-solid border-[var(--b-border-default)] bg-[var(--b-bg-page)] px-4 pt-4 pb-6 sm:px-7">
-                  <div className="flex items-center justify-between">
-                    <h3 className={label}>
-                      <IconSparkles size={18} aria-hidden />
-                      {t("store.cliSkills")}
-                    </h3>
-                    <CopySnippet
-                      label={t("siteContent.copyPrompt")}
-                      value={skill}
-                      className="mod-cli-copy"
-                      onCopy={pause}
-                    />
-                  </div>
-                  <Command>{skill}</Command>
+                  <CopySnippet
+                    label={
+                      terminal
+                        ? t("common.copyCode")
+                        : t("siteContent.copyPrompt")
+                    }
+                    value={slides[step]![kind]}
+                    onCopy={pause}
+                  />
                 </div>
               </div>
-            ))}
-          </div>
+            );
+          })}
         </div>
       </GridInner>
     </PageSection>
