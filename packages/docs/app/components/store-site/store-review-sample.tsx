@@ -49,7 +49,7 @@ function Features({ sample, to }: { sample: ReviewSample; to: string }) {
           </tr>
         </thead>
         <tbody>
-          {sample.features.map(({ id, name, values, said }) => (
+          {sample.features.map(({ id, name, values }) => (
             <tr key={id} className={"border-b " + line}>
               <th
                 scope="row"
@@ -59,16 +59,12 @@ function Features({ sample, to }: { sample: ReviewSample; to: string }) {
               </th>
               {values.map((status, i) => (
                 <td key={sample.apps[i]} className="py-2 align-top">
-                  {said?.[i] ? (
-                    <span className={"text-[13px] " + muted}>{said[i]}</span>
-                  ) : (
-                    <span className="inline-flex max-w-full items-center gap-1 max-sm:text-[13px] sm:gap-2 lg:max-xl:gap-1 lg:max-xl:text-[13px]">
-                      <Mark status={status} />
-                      <span aria-hidden className="[overflow-wrap:anywhere]">
-                        {labels[status]}
-                      </span>
+                  <span className="inline-flex max-w-full items-center gap-1 max-sm:text-[13px] sm:gap-2 lg:max-xl:gap-1 lg:max-xl:text-[13px]">
+                    <Mark status={status} />
+                    <span aria-hidden className="[overflow-wrap:anywhere]">
+                      {labels[status]}
                     </span>
-                  )}
+                  </span>
                 </td>
               ))}
             </tr>
