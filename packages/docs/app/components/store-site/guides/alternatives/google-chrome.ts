@@ -1,4 +1,4 @@
-import { braveScroll, clipSlide, zenScroll } from "../clips";
+import { braveSlide, clipSlide, zenScroll } from "../clips";
 import type { AlternativesGuide } from "../types";
 import { libraryOfCongress, works } from "../works";
 
@@ -142,7 +142,7 @@ export const googleChromeAlternatives: AlternativesGuide = {
           width: 1440,
           height: 900,
         },
-        clipSlide(braveScroll),
+        braveSlide,
         {
           src: "/store-preview/guides/google-chrome/brave-shields-options.webp",
           alt: "Brave with Shields advanced options open over the local Larkhollow Journal page, showing controls for trackers and ads, HTTPS upgrades, scripts, fingerprinting and third-party cookies",

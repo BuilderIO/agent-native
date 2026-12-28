@@ -15,6 +15,7 @@ import {
   storybookThemes,
   audacityPlay,
   braveScroll,
+  braveSlide,
   codeServerEdit,
   designcraftMagazine,
   effectcraftIntro,
@@ -77,7 +78,7 @@ const clips: Record<string, AppClip> = {
   rustyfiles: rustyfilesRename,
   "actual-budget": actualBudgetRegister,
   audacity: audacityPlay,
-  brave: braveScroll,
+  brave: { ...braveScroll, alt: braveSlide.alt },
   "code-server": codeServerEdit,
   compositor: {
     src: "/store-preview/apps/compositor-clip.mp4?v=13c3516f56",

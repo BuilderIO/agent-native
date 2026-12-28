@@ -1,4 +1,4 @@
-import { clipSlide, figcraftCards, lightcraftNightfall } from "./guides/clips";
+import { clipSlide, lightcraftNightfall } from "./guides/clips";
 import type { GuideSlide, StudyClip } from "./guides/types";
 import { libraryOfCongress, works } from "./guides/works";
 import type { App } from "./store-content";
@@ -21,7 +21,6 @@ export type AppPicture = Omit<GuideSlide, "caption" | "clip"> & {
  * credits at the bottom.
  */
 const pictures: Record<string, AppPicture[]> = {
-  figcraft: [clipSlide(figcraftCards)],
   compositor: [
     {
       src: "/store-preview/samples/riviera-compositor.webp",
@@ -240,6 +239,12 @@ const pictures: Record<string, AppPicture[]> = {
     },
   ],
   brave: [
+    {
+      src: "/store-preview/apps/brave.webp?v=e6e3a86e8993",
+      width: 1600,
+      height: 1045,
+      alt: "Reading about Hallstatt in Brave, with its best-known view on screen.",
+    },
     {
       lead: true,
       src: "/store-preview/guides/google-chrome/brave-shields-options.webp",

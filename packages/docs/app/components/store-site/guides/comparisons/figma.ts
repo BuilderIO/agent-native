@@ -300,7 +300,7 @@ export const figma: GuideData = {
     ],
     [
       "Why isn’t Penpot in this comparison?",
-      "Penpot is a strong open-source choice for teams, and it has prototypes. **It doesn’t open a Figma file directly.** You convert each one with a plugin inside Figma first. We chose apps that take a Figma file as it is.",
+      "Penpot is a strong open-source choice for teams, and it has prototypes. **It doesn’t open a Figma file directly.** You convert each one with a plugin inside Figma first. We opened Penpot’s sample conversion. The components and text layers were there, but some lines wrapped oddly. We didn’t run the exporter in Figma.",
       "Visit Penpot",
       "https://penpot.app/",
     ],

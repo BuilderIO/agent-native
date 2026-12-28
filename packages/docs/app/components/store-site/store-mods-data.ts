@@ -957,8 +957,8 @@ const siteClips: Record<string, ModClip> = {
     width: 1280,
     height: 800,
     alone: {
-      poster: "/store-preview/mods/drawdb-copy-join-result.webp?v=c9c54714c1",
-      alt: "A made-up five-table Harbor ferry schema in drawDB. Copy join picks bookings and harbors, shows the three-table SQL join to copy, and closes back to the diagram.",
+      poster: "/store-preview/mods/drawdb-copy-join-result.webp?v=70aaf0b3ed",
+      alt: "Copy join in drawDB: from bookings to harbors, the mod writes the three-table SQL join, ready to copy.",
     },
   },
   "pdfcraft-compare-ocr": {

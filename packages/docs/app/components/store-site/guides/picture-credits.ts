@@ -26,10 +26,68 @@ function note(text: PictureNote, ...files: string[]) {
 
 credit(
   {
-    text: "Wikivoyage, Ximonic, Inkey and Lukas Beck",
+    text: "Blue Flower by The People's Internet (resized and cropped)",
+    href: "https://commons.wikimedia.org/wiki/File:Blue_Flower_Transparent_Background.png",
+    license: {
+      name: "CC0 1.0",
+      href: "https://creativecommons.org/publicdomain/zero/1.0/",
+    },
+  },
+  "/store-preview/guides/squoosh/squoosh-transparent.mp4",
+  "/store-preview/guides/squoosh/squoosh-transparent.webp",
+);
+credit(
+  {
+    text: "Heceta Head Light by Anita Ritenour (resized and cropped)",
+    href: "https://commons.wikimedia.org/wiki/File:Heceta_Head_Light_-_middle_distance.jpg",
+    license: {
+      name: "CC BY 2.0",
+      href: "https://creativecommons.org/licenses/by/2.0/",
+    },
+  },
+  "/store-preview/guides/squoosh/squoosh-resize-clip.mp4",
+  "/store-preview/guides/squoosh/squoosh-resize-clip.webp",
+);
+credit(
+  {
+    text: "Heceta Head Lighthouse by Lisa Andres (resized and cropped)",
+    href: "https://commons.wikimedia.org/wiki/File:Heceta_Head_Lighthouse,_Oregon_(1344603739).jpg",
+    license: {
+      name: "CC BY 2.0",
+      href: "https://creativecommons.org/licenses/by/2.0/",
+    },
+  },
+  "/store-preview/guides/squoosh/squoosh-quality.mp4",
+  "/store-preview/guides/squoosh/squoosh-quality.webp",
+);
+credit(
+  {
+    text: "Yellowstone National Park, National Park Service",
+    href: "https://www.nps.gov/yell/index.htm",
+  },
+  "/store-preview/apps/zen-clip.mp4",
+  "/store-preview/apps/zen-clip.webp",
+);
+credit(
+  {
+    text: "Wikivoyage, Ximonic, Inkey, Lukas Beck, Marcok, Yasiruae, ויקיג'אנקי and Thomas Shahan",
+    href: "/store-preview/apps/CREDITS.txt",
+  },
+  "/store-preview/guides/brave/brave-vertical-tabs.mp4",
+  "/store-preview/guides/brave/brave-vertical-tabs.webp",
+);
+credit(
+  {
+    text: "Wikivoyage and Nick Csakany",
     href: "/store-preview/apps/CREDITS.txt",
   },
   "/store-preview/apps/brave.webp",
+);
+credit(
+  {
+    text: "Wikivoyage, Ximonic, Inkey and Lukas Beck",
+    href: "/store-preview/apps/CREDITS.txt",
+  },
   "/store-preview/apps/brave-clip.webp",
 );
 credit(
@@ -394,8 +452,6 @@ credit(
   "/store-preview/mods/photocraft-history-wipe.webp",
   "/store-preview/apps/compositor-clip.mp4",
   "/store-preview/apps/immich-3.webp",
-  "/store-preview/guides/squoosh/squoosh-quality.mp4",
-  "/store-preview/guides/squoosh/squoosh-quality.webp",
   "/store-preview/apps/notecraft-clip.mp4",
   "/store-preview/apps/notecraft-clip.webp",
   "/store-preview/guides/photocraft/photocraft-brightness-clip.mp4",
@@ -882,8 +938,6 @@ note(
   "/store-preview/guides/photocraft/photocraft-paint-strokes.webp",
   "/store-preview/guides/powerpoint/deckcraft-fonts.mp4",
   "/store-preview/guides/powerpoint/deckcraft-fonts.webp",
-  "/store-preview/guides/squoosh/squoosh-transparent.mp4",
-  "/store-preview/guides/squoosh/squoosh-transparent.webp",
   "/store-preview/guides/illustrator/svgedit-recolor-icon.mp4",
   "/store-preview/guides/illustrator/svgedit-recolor-icon.webp",
   "/store-preview/guides/mermaid-review/mermaid-picture.mp4",
@@ -900,8 +954,6 @@ note(
   "/store-preview/guides/stackedit/stackedit-keeping-notes-safe.webp",
   "/store-preview/guides/appflowy/appflowy-views.mp4",
   "/store-preview/guides/appflowy/appflowy-views.webp",
-  "/store-preview/guides/brave/brave-vertical-tabs.mp4",
-  "/store-preview/guides/brave/brave-vertical-tabs.webp",
   "/store-preview/guides/gridcraft/gridcraft-compare-and-reshape.mp4",
   "/store-preview/guides/gridcraft/gridcraft-compare-and-reshape.webp",
   "/store-preview/guides/illustrator/svgedit-limits-and-print.mp4",
