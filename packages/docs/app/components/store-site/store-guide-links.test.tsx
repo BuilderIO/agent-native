@@ -159,8 +159,9 @@ it.each(DOCS_LOCALES)(
     expect(row("libreoffice")).toContain('href="#performance-3"');
     for (const phrase of [
       "its own tests.",
-      "Established commercial products still sold",
-      "We use the maker’s dated release notes",
+      // oracle-change: The Development rule was replaced.
+      "Open source apps: We look at the code merged",
+      "For open source apps, a change to 100 or more lines",
       "in the app’s menus.",
       "More tasks",
       "Performance comparison",

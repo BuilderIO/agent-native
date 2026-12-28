@@ -330,7 +330,7 @@ export const zed: AppGuide = {
   takeaway:
     "**Try Zed if you often edit several files together** or want to use Claude Code or Codex beside your code. **Keep VS Code for notebooks, its merge editor or an extension you can’t replace.** Stay with Cursor if you’d miss its Tab suggestions.\n\nOpen a real project in Zed for a week and note each time you go back.",
   feedback:
-    "The grades compare Zed with VS Code. We used both Mac apps to edit files, run a program in the terminal, debug it, review Git changes and resolve a merge conflict.\n\nOther features come from documentation and public code. We used Cursor’s documentation, pictures and user reports for the advice on switching from Cursor.\n\nDevelopment tracks months with a dated public release from December 2025 through November 2026. Comments on how fast Zed feels come from users.",
+    "The grades compare Zed with VS Code. We used both Mac apps to edit files, run a program in the terminal, debug it, review Git changes and resolve a merge conflict.\n\nOther features come from documentation and public code. We used Cursor’s documentation, pictures and user reports for the advice on switching from Cursor.\n\nComments on how fast Zed feels come from users.",
   method: [
     [
       "We used AI models from Anthropic, OpenAI, Google and Meta to help prepare this review and sort user reports. Some of these companies also make competing coding tools.",

@@ -45,8 +45,8 @@
       "t": "**Experimente o Zed se você costuma editar vários arquivos juntos** ou quer usar o Claude Code ou o Codex ao lado do seu código. **Continue com o VS Code se você precisa de notebooks, do editor de mesclagem ou de uma extensão que não tem substituto.** Fique com o Cursor se sentiria falta das sugestões do Tab.\n\nAbra um projeto real no Zed por uma semana e anote cada vez que voltar ao outro editor."
     },
     "rev:zed:feedback": {
-      "h": "05fcd98af65a",
-      "t": "As notas comparam o Zed ao VS Code. Usamos os dois apps para Mac para editar arquivos, executar um programa no terminal, depurá-lo, revisar alterações no Git e resolver um conflito de mesclagem.\n\nAs informações sobre outros recursos vêm da documentação e de código público. Para as recomendações sobre trocar o Cursor, usamos a documentação do Cursor, imagens e relatos de usuários.\n\nDesenvolvimento acompanha os meses com um lançamento público datado, de dezembro de 2025 a novembro de 2026. Os comentários sobre a velocidade do Zed vêm de usuários."
+      "h": "3a4395ea33ed",
+      "t": "As notas comparam o Zed ao VS Code. Usamos os dois apps para Mac para editar arquivos, executar um programa no terminal, depurá-lo, revisar alterações no Git e resolver um conflito de mesclagem.\n\nAs informações sobre outros recursos vêm da documentação e de código público. Para as recomendações sobre trocar o Cursor, usamos a documentação do Cursor, imagens e relatos de usuários.\n\nOs comentários sobre a velocidade do Zed vêm de usuários."
     },
     "rev:zed:desc": {
       "h": "5a0bf8250836",

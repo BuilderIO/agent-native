@@ -105,38 +105,34 @@
       "t": "Wir haben drei vorgegebene Aufträge im Terminal gemessen, ohne dass ein KI-Modell lief. Dazu gehörte das Lesen und Bearbeiten von 40 Dateien. Bei der Leistungsbewertung werden die Wartezeiten, die wir in jede Antwort eingebaut haben, nicht berücksichtigt."
     },
     "rev:opencode:method[2][0]": {
-      "h": "59594645f548",
-      "t": "Bei der Entwicklung zählt, in wie vielen der letzten 12 vollständigen Monate (Dezember 2025 bis November 2026) ein öffentliches Release mit Datum erschienen ist."
-    },
-    "rev:opencode:method[3][0]": {
       "h": "3932a1e6f862",
       "t": "Geplante Aufgaben bei ausgeschaltetem Computer zählen für OpenCode einen halben Punkt, weil "
     },
-    "rev:opencode:method[3][1]": {
+    "rev:opencode:method[2][1]": {
       "h": "55c11e24e911",
       "t": "der dauerhaft laufende Server"
     },
-    "rev:opencode:method[3][2]": {
+    "rev:opencode:method[2][2]": {
       "h": "1a56d327ae0b",
       "t": " von Ihnen betrieben werden muss. OpenCodes "
     },
-    "rev:opencode:method[3][3]": {
+    "rev:opencode:method[2][3]": {
       "h": "a02ba163f3a0",
       "t": "Zeitplaner"
     },
-    "rev:opencode:method[3][4]": {
+    "rev:opencode:method[2][4]": {
       "h": "30ded064bcd0",
       "t": " prüft auf diesem Computer, ob Aufgaben anstehen. Anthropic hostet Claude Codes "
     },
-    "rev:opencode:method[3][5]": {
+    "rev:opencode:method[2][5]": {
       "h": "6978d4cc6d37",
       "t": "geplante Cloud-Aufgaben"
     },
-    "rev:opencode:method[3][6]": {
+    "rev:opencode:method[2][6]": {
       "h": "cdb4ee2aea69",
       "t": "."
     },
-    "rev:opencode:method[4][0]": {
+    "rev:opencode:method[3][0]": {
       "h": "33670b187384",
       "t": "Anthropic entwickelt Claude Code und das Claude-Modell, mit dem dieser Testbericht entworfen wurde. OpenAI hat ihn mit GPT überarbeitet.\n\nGoogle Gemini und Meta Muse haben dabei geholfen, Nutzerberichte zu ordnen. OpenAI, Google und Meta entwickeln ebenfalls Coding-Tools."
     },

@@ -181,22 +181,14 @@
       "t": "。我們尚未親自重現這些問題。"
     },
     "rev:photocraft:method[8][0]": {
-      "h": "44d93ce0c6cd",
-      "t": "我們計算過去 12 個完整月份中有日期的版本發布月份，起算點是應用程式推出後的第一個完整月份。目前 PhotoCraft 只有一個符合條件的月份：2026 年 11 月。發布未滿六個月的應用程式，還需要在首次發布後公開更新兩次，且兩次更新至少相隔兩週。 "
-    },
-    "rev:photocraft:method[8][1]": {
-      "h": "91cba5ac5c49",
-      "t": "PhotoCraft 版本發布"
-    },
-    "rev:photocraft:method[9][0]": {
       "h": "69db6b40e753",
       "t": "PhotoCraft 的相容性評等涵蓋 19 個已發布範本。"
     },
-    "rev:photocraft:method[10][0]": {
+    "rev:photocraft:method[9][0]": {
       "h": "88228928ff72",
       "t": "在 PhotoCraft for Mac 裡，點一下後，貓頭鷹周圍還留著大片背景。框選有幫助，但邊緣還是要手動修掉。"
     },
-    "rev:photocraft:method[11][0]": {
+    "rev:photocraft:method[10][0]": {
       "h": "959e3228a011",
       "t": "Photoshop 圖片：這個檔案中的標題是圖片，因此若要修改文字，就得換掉整個字樣圖片。"
     },

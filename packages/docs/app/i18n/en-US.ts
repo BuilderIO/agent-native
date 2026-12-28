@@ -4839,6 +4839,8 @@ const enUS = {
       "In the Agent-Native desktop app, you can ask AI for changes to {{name}}, with an AI account connected. The mods below aren’t available to install yet.",
   },
   guideSections: {
+    devChartsWeekly:
+      "Counted changes per week, on the same scale. Each chart starts with the app’s first counted week.",
     downloadMeasurements: "Download {{count}} measurements (CSV)",
     publisherImage: "Image from the publisher",
     appWithMod: "{{app}} with the {{mod}} mod",
@@ -4860,21 +4862,7 @@ const enUS = {
     roundOther: "{{count}} rounds",
     activeDevelopment: "Active development",
     howWeGradeDevelopment: "How we grade development",
-    devChartAllSameScale:
-      "Changes to each project’s public code per month, {{period}}, all on the same scale.",
-    devChartOneLine: "Changes to its public code per month, {{period}}.",
-    devChartSingleMonth:
-      "Changes to its public code, including automated changes.",
-    devChartMixed: "Monthly changes to public code.",
-    devChartMixedSameScale:
-      "Monthly changes to public code. All line charts use the same scale.",
-    devChartsFootnote:
-      "The chart counts changes on each project’s main branch, including automated changes. It doesn’t affect the grade.",
     dataAndMethod: "Data and method",
-    secondSource: "second source",
-    sinceMonth: "Since {{month}}",
-    changeInPeriodOne: "change in {{period}}",
-    changeInPeriodOther: "changes in {{period}}",
     moreTasks: "More tasks",
     performanceComparison: "Performance comparison",
     methodology: "Methodology",
@@ -4890,25 +4878,34 @@ const enUS = {
     sheetsSample:
       "The grade covers opening Excel workbooks with the right contents. It doesn’t cover charts, pictures, colors or saving changes back to Google Sheets.",
     developmentRule:
-      "Established commercial products still sold and supported get an A when we verify a dated release and continued support. For other apps, we count the share of full months with at least one dated release in the past year, starting when the app came out. If records are missing, we check the letter both with and without updates in every unknown month. We show the lower score only if both letters agree. Otherwise we show the minimum number of months with updates and leave the grade blank. An app with fewer than six full months also needs at least two public updates after its first release, two weeks or more apart. Every grade counts toward Overall. Short records are less certain.",
+      "Open source apps: We look at the code merged in the last 26 weeks, or since the app started if it’s newer. 60% of the grade is how much real work landed: merged pull requests and direct changes, each counted once. 40% is how many weeks had some. Bots, generated files, translations and tiny edits don’t count. Closed source apps: We count the real improvements the maker announced from December 2025 to November 2026. 60% of the grade is how many there were, with full marks at 12. 40% is how many months had one, with full marks at six. A month with only documented fixes counts half.",
     developmentLimits:
-      "We use the maker’s dated release notes for the app, with or without version numbers, including Mac App Store histories for Mac apps. When we can’t read the maker’s notes, we also accept public version histories such as Homebrew’s and dated news reports of a release. For web apps, we also count a successful public deployment when we can show that it changed something people see in the app. For established products, updates to the mobile app, operating system or official plugin can show continued support. For monthly counts we exclude undated announcements, partial rollouts, previews, nightly builds, phone and tablet updates, community roundups, code changes alone and releases of a library or package alone.",
+      "For open source apps, a change to 100 or more lines of code counts as one, and a change to 10 to 99 lines as half. One week counts for at most 20. For closed source apps, one yearly update with nothing else can’t get above a C. An app that has ended or released nothing gets an F. An app we haven’t finished counting keeps its earlier grade.",
   },
   gradePreview: {
+    activity: {
+      shipsVsCode:
+        "This app ships Microsoft’s open-source VS Code editor, so we count the work done there.",
+      fromNotes:
+        "Little of this app’s work shows in its public code, so we count the improvements in its release notes.",
+      pullRequests:
+        "Pull requests merged in the same weeks: {{merged}}. Opened: {{opened}}.",
+      newApp:
+        "This app is newer than 26 weeks, so we count every full week since it started.",
+      fixMonths: "Months with only fixes: {{months}}.",
+      open: "Changes counted: {{changes}}. Weeks with at least one: {{busy}} out of {{weeks}}.",
+      closed:
+        "Improvements announced from December 2025 to November 2026: {{count}}. Months with one: {{months}}.",
+      closedAtLeast:
+        "Improvements announced from December 2025 to November 2026: at least {{count}}. Months with one: at least {{months}}.",
+      fixOnly: "Only fixes came out from December 2025 to November 2026.",
+      ended: "It shut down on {{date}}.",
+      nothing: "Nothing came out from December 2025 to November 2026.",
+      kept: "We haven’t finished counting its recent work, so it keeps its earlier grade.",
+      uncounted: "We haven’t counted {{app}}’s recent work yet.",
+    },
+    weeklyChanges: "Counted changes per week, {{from}} to {{to}}.",
     can: "What {{app}} can do",
-    releases: "{{app}} had {{summary}}",
-    noReleases: "We haven’t found a public release history for {{app}}.",
-    tooFewMonths: "We couldn’t check every month of {{app}}’s release history.",
-    noVersions: "We found no dated release notes for {{app}}.",
-    noMonth: "{{app}} has no full month of releases to check yet.",
-    fewUpdates:
-      "{{app}} is new, and we haven’t confirmed two updates at least two weeks apart.",
-    changes:
-      "Changes to its public code each month, {{period}}, automated ones included. ",
-    scale: "All line charts use the same scale. ",
-    line: "It doesn’t affect the grade.",
-    oneLine: "The line doesn’t affect the grade.",
-    month: "This count includes automated changes to public code. ",
     half: "Partial support or a mod counts as half.",
     share:
       "A grade needs 3 firsthand reports. Fewer than 10 is a small sample. Mixed reports count half.",
@@ -4945,53 +4942,9 @@ const enUS = {
     feedbackShare: "{{total}} reports ({{pct}}% positive)",
     feedbackOneReport: "1 report",
     feedbackNoReports: "No public reports yet",
-    commercialActive:
-      "Established commercial product, still updated regularly.",
     borderlineRange:
       "This grade is borderline. The score runs from {{low}} to {{high}} with one round left out.",
     partlyTested: "Tested on {{done}} of {{total}} graded areas so far.",
-    commercialMacOS:
-      "Established commercial product, still updated regularly. {{app}} is part of macOS, which Apple updated on {{date}}.",
-    commercialTinyPNG:
-      "Established commercial product, still updated regularly. TinyPNG updated its WordPress plugin to 3.9.1 on {{date}}.",
-    commercialAutoCAD:
-      "Established commercial product, still updated regularly. Autodesk released AutoCAD 2027 on {{date}} and has since announced 2027.1.",
-    commercialSkydive:
-      "Skydive is a mode of ChatGPT for Mac. The grade covers ChatGPT, whose new desktop app came out on {{chatgptDate}}. OpenAI added Skydive on {{skydiveDate}}.",
-    gradeNoteArc:
-      "Arc had a release every month from {{period}}. It shut down on {{date}}.",
-    gradeNoteSvgEdit:
-      "SVG-Edit’s release list shows nothing between {{period}}. Version 7.5.0 followed on {{date}}.",
-    partialOneUnknown:
-      "At least {{released}} of the last {{counted}} months had a dated release. We couldn’t find release dates for 1 month.",
-    partialOtherUnknown:
-      "At least {{released}} of the last {{counted}} months had a dated release. We couldn’t find release dates for the other {{unknown}} months.",
-    partialManyUnknown:
-      "At least {{released}} of the last {{counted}} months had a dated release. We couldn’t find release dates for {{unknown}} months.",
-    releasesEveryLast:
-      "{{app}} had a public release in each of the last {{counted}} months.",
-    releasesOfLast:
-      "{{app}} had public releases in {{released}} of the last {{counted}} months.",
-    releasesPhotoshopNote:
-      "Adobe calls 27.11 its September release, but it came out on {{date}}.",
-    releasesOfOneFull:
-      "{{app}} had public releases in {{released}} of 1 full month, {{period}}.",
-    releasesOfShortFull:
-      "{{app}} had public releases in {{released}} of {{counted}} full months, {{period}}.",
-    releasesAllFull:
-      "{{app}} had a public release in all {{counted}} of its full months, {{period}}.",
-    releasesOfItsFull:
-      "{{app}} had public releases in {{released}} of its {{counted}} full months, {{period}}.",
-    newSinceOnlyMonth:
-      "First released on {{date}}. It had a public update in its only full month so far.",
-    newSinceBothMonths:
-      "First released on {{date}}. It had public updates in both of its full months so far.",
-    newSinceAllMonths:
-      "First released on {{date}}. It had public updates in all {{counted}} of its full months so far.",
-    newSinceSomeMonths:
-      "First released on {{date}}. It had public updates in {{released}} of its {{counted}} full months so far.",
-    periodRange: "{{start}} to {{end}}",
-    periodBetween: "{{start}} and {{end}}",
     theGood: "The good",
     theBad: "The bad",
   },

@@ -359,7 +359,7 @@ export const codeServer: AppGuide = {
   takeaway:
     "**Try VS Code (OSS) if you want to customize the editor inside Agent-Native.**\n\n**Keep VS Code if you rely on Pylance or Microsoft’s C# or C++ tools.** To use one project from a laptop and a tablet, you can host code-server yourself.",
   feedback:
-    "We checked the projects’ documentation, public code and Open VSX listings. We didn’t sign in to any AI service.\n\nDevelopment tracks months with a dated public release from December 2025 through November 2026.",
+    "We checked the projects’ documentation, public code and Open VSX listings. We didn’t sign in to any AI service.",
   method: [
     [
       "We checked the features of the version you install here. We copied settings.json and keybindings.json that we made for the test into self-hosted code-server 4.150.0 on a Mac. Before and after restarting the server, we checked the theme, relative line numbers and word wrap, then used Alt+Shift+U and checked the saved text. We didn’t try this move in the version you install here.",

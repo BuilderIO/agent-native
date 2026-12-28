@@ -105,38 +105,34 @@
       "t": "Nous avons chronométré trois tâches scriptées dans le terminal, sans modèle d’IA en cours d’exécution, dont la lecture et la modification de 40 fichiers. La note de vitesse ne tient pas compte des délais ajoutés à chaque réponse."
     },
     "rev:opencode:method[2][0]": {
-      "h": "59594645f548",
-      "t": "Le développement compte les mois ayant une version publique datée au cours des 12 derniers mois complets (de décembre 2025 à novembre 2026)."
-    },
-    "rev:opencode:method[3][0]": {
       "h": "3932a1e6f862",
       "t": "Les tâches planifiées quand votre ordinateur est éteint valent un demi-point pour OpenCode, car "
     },
-    "rev:opencode:method[3][1]": {
+    "rev:opencode:method[2][1]": {
       "h": "55c11e24e911",
       "t": "le serveur toujours actif"
     },
-    "rev:opencode:method[3][2]": {
+    "rev:opencode:method[2][2]": {
       "h": "1a56d327ae0b",
       "t": " est à vous de le faire tourner. Le "
     },
-    "rev:opencode:method[3][3]": {
+    "rev:opencode:method[2][3]": {
       "h": "a02ba163f3a0",
       "t": "planificateur"
     },
-    "rev:opencode:method[3][4]": {
+    "rev:opencode:method[2][4]": {
       "h": "30ded064bcd0",
       "t": " d’OpenCode recherche les tâches sur cette machine. Anthropic héberge les "
     },
-    "rev:opencode:method[3][5]": {
+    "rev:opencode:method[2][5]": {
       "h": "6978d4cc6d37",
       "t": "tâches planifiées dans le cloud"
     },
-    "rev:opencode:method[3][6]": {
+    "rev:opencode:method[2][6]": {
       "h": "cdb4ee2aea69",
       "t": " de Claude Code."
     },
-    "rev:opencode:method[4][0]": {
+    "rev:opencode:method[3][0]": {
       "h": "33670b187384",
       "t": "Anthropic crée Claude Code et le modèle Claude qui a rédigé cet avis. Le GPT d’OpenAI l’a modifié.\n\nGemini de Google et Muse de Meta ont aidé à trier les avis des utilisateurs. OpenAI, Google et Meta créent aussi des outils de programmation."
     },

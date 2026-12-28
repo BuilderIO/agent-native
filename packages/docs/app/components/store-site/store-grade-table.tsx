@@ -541,14 +541,10 @@ function Row({
           ) : (
             <Grade value={value} field={column} />
           );
-          const period =
-            item.gone &&
-            column === "Development" &&
-            development(name)?.releases?.historicalPeriod;
           const caption =
             column === "User feedback" && item.count != null
               ? feedbackSample(item.count, t)
-              : period || undefined;
+              : undefined;
           const grade =
             caption && !dash ? (
               <span className="flex flex-col items-start gap-1">

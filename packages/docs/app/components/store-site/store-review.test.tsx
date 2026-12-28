@@ -364,12 +364,6 @@ it.each(reviews)(
     expect(html).not.toContain(
       'href="/apps/alternatives/pixelmator/#performance"',
     );
-    // oracle-change: The page gives the full release date and says how short the record is.
-    expect(
-      html.includes(
-        "First released on October 2, 2026. It had a public update in its only full month so far.",
-      ),
-    ).toBe(photo);
     expect(timed).toBe(true);
     expect(html + md).not.toMatch(
       /340 MB|four tenths|three times as long|Launch to Open dialog|Duplicate a layer|Save a layered PSD|Write PNG after Save/,

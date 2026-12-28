@@ -181,22 +181,14 @@
       "t": "입니다. 직접 재현하지는 못했습니다."
     },
     "rev:photocraft:method[8][0]": {
-      "h": "44d93ce0c6cd",
-      "t": "최근 12개월 전체 기간을 기준으로 날짜가 표시된 릴리스가 있었던 달을 셉니다. 앱을 사용할 수 있게 된 첫 달 전체부터 계산합니다. PhotoCraft는 지금까지 한 달, 2026년 11월에만 릴리스가 있었습니다. 릴리스 기간이 6개월 미만인 앱은 첫 출시 이후 최소 2주 간격으로 공개 업데이트를 두 번 이상 제공해야 합니다. "
-    },
-    "rev:photocraft:method[8][1]": {
-      "h": "91cba5ac5c49",
-      "t": "PhotoCraft 릴리스"
-    },
-    "rev:photocraft:method[9][0]": {
       "h": "69db6b40e753",
       "t": "PhotoCraft의 호환성 등급은 공개된 템플릿 19개를 기준으로 합니다."
     },
-    "rev:photocraft:method[10][0]": {
+    "rev:photocraft:method[9][0]": {
       "h": "88228928ff72",
       "t": "Mac용 PhotoCraft에서는 한 번의 클릭으로 올빼미 주변 배경이 많이 남았습니다. 상자를 그려 선택하니 도움이 됐지만, 여전히 가장자리를 다듬어야 했습니다."
     },
-    "rev:photocraft:method[11][0]": {
+    "rev:photocraft:method[10][0]": {
       "h": "959e3228a011",
       "t": "Photoshop 이미지: 이 파일에서 제목은 이미지이므로 문구를 바꾸려면 글자를 교체해야 합니다."
     },

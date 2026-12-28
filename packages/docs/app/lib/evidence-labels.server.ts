@@ -1,5 +1,4 @@
 import { options } from "../components/store-site/store-comparison-sources";
-import { development } from "../components/store-site/store-development";
 import translations from "../components/store-site/store-evidence-labels.json";
 
 const catalogs: Partial<Record<string, Record<string, string>>> = translations;
@@ -19,7 +18,6 @@ export function localizedEvidenceLabels(
   add("Customize with mods");
   for (const name of new Set(names)) {
     add(options[name]?.note);
-    add(development(name)?.changes?.scope);
   }
   return labels;
 }

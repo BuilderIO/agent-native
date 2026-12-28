@@ -181,22 +181,14 @@
       "t": "。我们自己尚未复现这些问题。"
     },
     "rev:photocraft:method[8][0]": {
-      "h": "44d93ce0c6cd",
-      "t": "我们统计过去 12 个完整月份中有发布日期的月份，从应用正式可用后的第一个完整月份开始计算。PhotoCraft 目前只有一个这样的月份：2026 年 11 月。少于六个月的应用还需要在首次发布后有两次公开更新，且两次更新至少间隔两周。"
-    },
-    "rev:photocraft:method[8][1]": {
-      "h": "91cba5ac5c49",
-      "t": "PhotoCraft 发布记录"
-    },
-    "rev:photocraft:method[9][0]": {
       "h": "69db6b40e753",
       "t": "PhotoCraft 的兼容性评分基于 19 个已发布模板。"
     },
-    "rev:photocraft:method[10][0]": {
+    "rev:photocraft:method[9][0]": {
       "h": "88228928ff72",
       "t": "在 PhotoCraft for Mac 里，点一下后猫头鹰周围还留着不少背景。框选有帮助，但我们还是得修干净边缘。"
     },
-    "rev:photocraft:method[11][0]": {
+    "rev:photocraft:method[10][0]": {
       "h": "959e3228a011",
       "t": "Photoshop 图片：此文件中的标题是图片，因此要修改文字就得替换这部分字样。"
     },

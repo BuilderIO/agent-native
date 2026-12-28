@@ -4946,6 +4946,8 @@ const deDE = {
       "In der Agent-Native Desktop-App kannst du die KI um Änderungen an {{name}} bitten, mit einem verbundenen KI-Konto. Die Mods unten sind noch nicht zur Installation verfügbar.",
   },
   guideSections: {
+    devChartsWeekly:
+      "Gezählte Änderungen pro Woche, im selben Maßstab. Jedes Diagramm beginnt mit der ersten gezählten Woche der App.",
     downloadMeasurements: "{{count}} Messwerte herunterladen (CSV)",
     publisherImage: "Bild vom Anbieter",
     appWithMod: "{{app}} mit der Mod „{{mod}}“",
@@ -4967,21 +4969,7 @@ const deDE = {
     roundOther: "{{count}} Runden",
     activeDevelopment: "Aktive Entwicklung",
     howWeGradeDevelopment: "Wie wir die Entwicklung bewerten",
-    devChartAllSameScale:
-      "Änderungen am öffentlichen Code jedes Projekts pro Monat, {{period}}, alle im selben Maßstab.",
-    devChartOneLine: "Änderungen am öffentlichen Code pro Monat, {{period}}.",
-    devChartSingleMonth:
-      "Änderungen am öffentlichen Code, einschließlich automatisierter Änderungen.",
-    devChartMixed: "Monatliche Änderungen am öffentlichen Code.",
-    devChartMixedSameScale:
-      "Monatliche Änderungen am öffentlichen Code. Alle Liniendiagramme verwenden denselben Maßstab.",
-    devChartsFootnote:
-      "Das Diagramm zählt Änderungen im Main-Branch jedes Projekts, einschließlich automatisierter Änderungen. Dies hat keinen Einfluss auf die Bewertung.",
     dataAndMethod: "Daten und Methodik",
-    secondSource: "zweite Quelle",
-    sinceMonth: "Seit {{month}}",
-    changeInPeriodOne: "Änderung in {{period}}",
-    changeInPeriodOther: "Änderungen in {{period}}",
     moreTasks: "Weitere Aufgaben",
     performanceComparison: "Leistungsvergleich",
     methodology: "Methodik",
@@ -4997,30 +4985,35 @@ const deDE = {
     sheetsSample:
       "Die Bewertung bezieht sich darauf, Excel-Arbeitsmappen mit dem richtigen Inhalt zu öffnen. Sie deckt keine Diagramme, Bilder, Farben oder das Zurückspeichern von Änderungen in Google Sheets ab.",
     developmentRule:
-      "Etablierte kommerzielle Produkte, die weiterhin verkauft und unterstützt werden, erhalten ein A, wenn wir eine datierte Veröffentlichung und fortlaufende Unterstützung verifizieren. Bei anderen Apps zählen wir den Anteil der vollen Monate mit mindestens einer datierten Veröffentlichung im vergangenen Jahr, beginnend mit dem Erscheinen der App. Fehlen Aufzeichnungen, prüfen wir die Note sowohl mit als auch ohne Updates in jedem unbekannten Monat. Wir zeigen das niedrigere Ergebnis nur, wenn beide Buchstaben übereinstimmen. Andernfalls zeigen wir die Mindestzahl der Monate mit Updates und lassen die Note leer. Eine App mit weniger als sechs vollen Monaten benötigt außerdem mindestens zwei öffentliche Updates nach der ersten Veröffentlichung im Abstand von mindestens zwei Wochen. Jede Note zählt für die Gesamtbewertung. Kurze Zeiträume sind weniger aussagekräftig.",
+      "Open-Source-Apps: Wir betrachten den Code, der in den letzten 26 Wochen übernommen wurde, bei neueren Apps seit ihrem Start. 60 % der Note hängen davon ab, wie viel echte Arbeit dazukam: gemergte Pull Requests und direkte Änderungen, jede einmal gezählt. 40 % davon, in wie vielen Wochen es welche gab. Bots, generierte Dateien, Übersetzungen und winzige Änderungen zählen nicht. Apps mit geschlossenem Quellcode: Wir zählen die echten Verbesserungen, die der Hersteller von Dezember 2025 bis November 2026 angekündigt hat. 60 % der Note hängen von ihrer Anzahl ab, mit voller Punktzahl ab 12. 40 % von der Zahl der Monate mit mindestens einer, mit voller Punktzahl ab sechs. Ein Monat nur mit dokumentierten Fehlerbehebungen zählt halb.",
     developmentLimits:
-      "Wir verwenden die datierten Versionshinweise des Herstellers für die App, mit oder ohne Versionsnummern, einschließlich der Mac-App-Store-Verläufe für Mac-Apps. Wenn wir die Hinweise des Herstellers nicht einsehen können, akzeptieren wir auch öffentliche Versionsverläufe wie den von Homebrew sowie datierte Nachrichtenberichte über eine Veröffentlichung. Bei Web-Apps zählen wir auch eine erfolgreiche öffentliche Bereitstellung, wenn wir zeigen können, dass sie etwas Sichtbares in der App verändert hat. Bei etablierten Produkten können Updates der Mobil-App, des Betriebssystems oder eines offiziellen Plugins fortlaufende Unterstützung belegen. Bei den Monatszählungen schließen wir undatierte Ankündigungen, schrittweise Rollouts, Vorabversionen, Nightly-Builds, Smartphone- und Tablet-Updates, Community-Zusammenfassungen, reine Codeänderungen sowie reine Bibliotheks- oder Paketveröffentlichungen aus.",
+      "Bei Open-Source-Apps zählt eine Änderung an 100 oder mehr Codezeilen als eins, eine an 10 bis 99 Zeilen als halb. Eine Woche zählt höchstens 20. Bei Apps mit geschlossenem Quellcode kommt ein einziges Jahresupdate ohne weitere nicht über ein C hinaus. Eine eingestellte App oder eine ohne jede Veröffentlichung bekommt ein F. Eine App, die wir noch nicht fertig gezählt haben, behält ihre bisherige Note.",
   },
   gradePreview: {
+    activity: {
+      shipsVsCode:
+        "Diese App liefert Microsofts Open-Source-Editor VS Code aus, deshalb zählen wir die Arbeit dort.",
+      fromNotes:
+        "Von der Arbeit an dieser App ist im öffentlichen Code wenig zu sehen, deshalb zählen wir die Verbesserungen in ihren Versionshinweisen.",
+      pullRequests:
+        "In denselben Wochen gemergte Pull Requests: {{merged}}. Geöffnet: {{opened}}.",
+      newApp:
+        "Diese App ist keine 26 Wochen alt, deshalb zählen wir jede volle Woche seit ihrem Start.",
+      fixMonths: "Monate nur mit Fehlerbehebungen: {{months}}.",
+      open: "Gezählte Änderungen: {{changes}}. Wochen mit mindestens einer: {{busy}} von {{weeks}}.",
+      closed:
+        "Angekündigte Verbesserungen von Dezember 2025 bis November 2026: {{count}}. Monate mit mindestens einer: {{months}}.",
+      closedAtLeast:
+        "Angekündigte Verbesserungen von Dezember 2025 bis November 2026: mindestens {{count}}. Monate mit mindestens einer: mindestens {{months}}.",
+      fixOnly:
+        "Von Dezember 2025 bis November 2026 erschienen nur Fehlerbehebungen.",
+      ended: "Die App wurde am {{date}} eingestellt.",
+      nothing: "Von Dezember 2025 bis November 2026 ist nichts erschienen.",
+      kept: "Wir haben die jüngste Arbeit noch nicht fertig gezählt, deshalb bleibt die bisherige Note.",
+      uncounted: "Wir haben die jüngste Arbeit an {{app}} noch nicht gezählt.",
+    },
+    weeklyChanges: "Gezählte Änderungen pro Woche, {{from}} bis {{to}}.",
     can: "Was {{app}} kann",
-    releases: "{{app}} hatte {{summary}}",
-    noReleases:
-      "Wir haben keine öffentliche Versionshistorie für {{app}} gefunden.",
-    tooFewMonths:
-      "Wir konnten nicht jeden Monat der Versionshistorie von {{app}} prüfen.",
-    noVersions:
-      "Wir haben keine datierten Versionshinweise für {{app}} gefunden.",
-    noMonth:
-      "{{app}} hat noch keinen vollständigen Monat mit Veröffentlichungen zur Prüfung.",
-    fewUpdates:
-      "{{app}} ist neu, und wir haben noch keine zwei Updates im Abstand von mindestens zwei Wochen bestätigt.",
-    changes:
-      "Änderungen am öffentlichen Code pro Monat, {{period}}, einschließlich automatischer Änderungen. ",
-    scale: "Alle Liniendiagramme verwenden dieselbe Skala. ",
-    line: "Das beeinflusst die Bewertung nicht.",
-    oneLine: "Die Linie beeinflusst die Bewertung nicht.",
-    month:
-      "Diese Zählung umfasst automatische Änderungen am öffentlichen Code. ",
     half: "Teilweise Unterstützung oder ein Mod zählt als halb.",
     share:
       "Für eine Bewertung sind 3 Berichte aus erster Hand nötig. Weniger als 10 sind eine kleine Stichprobe. Gemischte Berichte zählen halb.",
@@ -5059,54 +5052,10 @@ const deDE = {
     feedbackShare: "{{total}} Berichte ({{pct}}% positiv)",
     feedbackOneReport: "1 Bericht",
     feedbackNoReports: "Noch keine öffentlichen Berichte",
-    commercialActive:
-      "Etabliertes kommerzielles Produkt, das noch regelmäßig aktualisiert wird.",
     borderlineRange:
       "Diese Bewertung ist grenzwertig. Die Punktzahl reicht von {{low}} bis {{high}}, wenn eine Runde ausgelassen wird.",
     partlyTested:
       "Bisher in {{done}} von {{total}} bewerteten Bereichen getestet.",
-    commercialMacOS:
-      "Etabliertes kommerzielles Produkt, das noch immer regelmäßig aktualisiert wird. {{app}} ist Teil von macOS, das Apple am {{date}} aktualisiert hat.",
-    commercialTinyPNG:
-      "Etabliertes kommerzielles Produkt, das noch immer regelmäßig aktualisiert wird. TinyPNG hat sein WordPress-Plugin am {{date}} auf 3.9.1 aktualisiert.",
-    commercialAutoCAD:
-      "Etabliertes kommerzielles Produkt, das noch immer regelmäßig aktualisiert wird. Autodesk hat AutoCAD 2027 am {{date}} veröffentlicht und seitdem 2027.1 angekündigt.",
-    commercialSkydive:
-      "Skydive ist ein Modus von ChatGPT für Mac. Die Bewertung gilt für ChatGPT, dessen neue Desktop-App am {{chatgptDate}} erschienen ist. OpenAI hat Skydive am {{skydiveDate}} hinzugefügt.",
-    gradeNoteArc:
-      "Arc hatte von {{period}} an jeden Monat eine Veröffentlichung. Es wurde am {{date}} eingestellt.",
-    gradeNoteSvgEdit:
-      "In der Veröffentlichungsliste von SVG-Edit steht zwischen {{period}} nichts. Version 7.5.0 folgte am {{date}}.",
-    partialOneUnknown:
-      "Mindestens {{released}} der letzten {{counted}} Monate hatten eine datierte Veröffentlichung. Für 1 Monat konnten wir keine Veröffentlichungsdaten finden.",
-    partialOtherUnknown:
-      "Mindestens {{released}} der letzten {{counted}} Monate hatten eine datierte Veröffentlichung. Für die übrigen {{unknown}} Monate konnten wir keine Veröffentlichungsdaten finden.",
-    partialManyUnknown:
-      "Mindestens {{released}} der letzten {{counted}} Monate hatten eine datierte Veröffentlichung. Für {{unknown}} Monate konnten wir keine Veröffentlichungsdaten finden.",
-    releasesEveryLast:
-      "{{app}} hatte in jedem der letzten {{counted}} Monate eine öffentliche Veröffentlichung.",
-    releasesOfLast:
-      "{{app}} hatte öffentliche Veröffentlichungen in {{released}} der letzten {{counted}} Monate.",
-    releasesPhotoshopNote:
-      "Adobe bezeichnet 27.11 als seine September-Veröffentlichung, sie erschien jedoch am {{date}}.",
-    releasesOfOneFull:
-      "{{app}} hatte öffentliche Veröffentlichungen in {{released}} von 1 vollem Monat, {{period}}.",
-    releasesOfShortFull:
-      "{{app}} hatte öffentliche Veröffentlichungen in {{released}} von {{counted}} vollen Monaten, {{period}}.",
-    releasesAllFull:
-      "{{app}} hatte in allen {{counted}} seiner vollen Monate eine öffentliche Veröffentlichung, {{period}}.",
-    releasesOfItsFull:
-      "{{app}} hatte öffentliche Veröffentlichungen in {{released}} seiner {{counted}} vollen Monate, {{period}}.",
-    newSinceOnlyMonth:
-      "Erstmals veröffentlicht am {{date}}. Es hatte bisher in seinem einzigen vollen Monat ein öffentliches Update.",
-    newSinceBothMonths:
-      "Erstmals veröffentlicht am {{date}}. Es hatte bisher in beiden seiner vollen Monate öffentliche Updates.",
-    newSinceAllMonths:
-      "Erstmals veröffentlicht am {{date}}. Es hatte bisher in allen {{counted}} seiner vollen Monate öffentliche Updates.",
-    newSinceSomeMonths:
-      "Erstmals veröffentlicht am {{date}}. Es hatte bisher in {{released}} seiner {{counted}} vollen Monate öffentliche Updates.",
-    periodRange: "{{start}} bis {{end}}",
-    periodBetween: "{{start}} und {{end}}",
     theGood: "Das Gute",
     theBad: "Das Schlechte",
   },
