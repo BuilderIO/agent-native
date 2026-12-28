@@ -260,8 +260,8 @@ export const loom: GuideData = {
     [
       "Can I download my videos from Loom’s free plan?",
       "**No.** Loom’s free Starter plan doesn’t include downloads, so check that before you plan a move.",
-      "Loom’s Starter plan FAQ",
-      "https://support.atlassian.com/loom/docs/starter-plan-faq/",
+      "Loom’s pricing page",
+      "https://www.atlassian.com/software/loom/pricing",
     ],
     [
       "Is Agent-Native Clips finished?",
