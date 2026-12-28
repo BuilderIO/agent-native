@@ -125,8 +125,8 @@
       "t": "**스케치에서 부품 크기를 조정하세요.** SolidCraft는 치수를 변경하면 이에 따라 달라지는 기능이 어떻게 업데이트되는지 보여 줍니다."
     },
     "alt:solidworks:app:solidcraft.rev.good[1]": {
-      "h": "9074fd8796ce",
-      "t": "**자신의 슬라이서를 사용하세요.** PrusaSlicer에서 SolidCraft의 Mac 명령줄 도구로 내보낸 두 STL 파일 모두 플레이트 치수를 유지했고, 두 구멍도 40개 레이어 전체에서 열려 있었습니다. 3MF를 시도하거나 부품을 출력하지는 않았습니다."
+      "h": "ae291682959c",
+      "t": "**원하는 슬라이서를 사용하세요.** PrusaSlicer에서 SolidCraft의 Mac 명령줄 도구로 내보낸 두 STL 파일 모두 판의 치수를 유지했고 두 구멍이 40개 층 전체에서 열린 상태를 유지했습니다. 웹 앱에서 3MF로 내보낸 다른 판의 구멍 하나도 20개 층 전체에서 열린 상태를 유지했습니다. 두 부품 모두 출력하지는 않았습니다."
     },
     "alt:solidworks:app:solidcraft.rev.good[2]": {
       "h": "e959a73bed36",
@@ -489,8 +489,8 @@
       "t": "**SolidCraft는 3D 프린팅용 부품 설계에 필요한 기본 기능을 제공합니다.** FreeCAD에서는 밀링용 절삭 계획도 세울 수 있습니다.\n\n스케치나 어셈블리 메이트를 편집해야 한다면 원본 SOLIDWORKS 파일을 보관하세요. STEP 사본에는 둘 다 남지 않습니다."
     },
     "cmp:solidworks:takeaway": {
-      "h": "1e2049bc3eba",
-      "t": "**고객이 편집 가능한 어셈블리를 되돌려 받아야 한다면 SOLIDWORKS를 계속 사용하세요.** 스케치 하나를 바꾸고 그 변경을 기존 디자인에 이어갈 수도 있습니다.\n\n**3D 프린트할 새 부품에는 SolidCraft를 시도해 보세요.** 우리가 내보낸 STL 파일은 PrusaSlicer에서 두 구멍 모두 열린 상태를 유지했습니다. SolidCraft는 3MF 내보내기도 목록에 올리고 있습니다. 3MF를 테스트하거나 부품을 출력하지는 않았습니다.\n\n**한 무료 데스크톱 앱에서 부품을 모델링하고 가공 계획까지 하려면 FreeCAD를 시도해 보세요.** 판금에는 별도 SheetMetal 애드온과 Python 의존성이 필요합니다."
+      "h": "639f3ef0a077",
+      "t": "**고객에게 편집 가능한 어셈블리를 돌려줘야 한다면 SOLIDWORKS를 유지하세요.** 스케치 하나를 바꿔 기존 설계 전체에 반영할 수도 있습니다.\n\n**3D 출력할 새 부품에는 SolidCraft를 사용해 보세요.** PrusaSlicer는 STL 파일의 두 구멍과 웹 앱에서 내보낸 별도 3MF 파일의 구멍 하나를 모두 열린 상태로 유지했습니다. 두 부품 모두 출력하지는 않았습니다.\n\n**무료 데스크톱 앱 하나로 부품을 모델링하고 가공 계획까지 세우고 싶다면 FreeCAD를 사용해 보세요.** 판금 작업에는 별도의 SheetMetal 애드온과 Python 종속성이 필요합니다."
     },
     "cmp:solidworks:method": {
       "h": "d6c3cdf70458",
@@ -549,8 +549,8 @@
       "t": "Linux용 FreeCAD에서 테스트한 STL 메시를 이동할 수 있었습니다. OBJ 지원 여부는 파일 안내를 참고했습니다."
     },
     "cmp:solidworks:row:3mf-printing.note": {
-      "h": "38182d30521a",
-      "t": "SolidCraft의 파일 안내에는 3MF 내보내기가 나옵니다. Linux용 FreeCAD에서 3MF를 열고 메시를 이동했습니다. 모델을 슬라이스하거나 출력하지는 않았습니다."
+      "h": "fa59154edcdb",
+      "t": "SolidCraft의 3MF 판에 있는 구멍은 PrusaSlicer에서 20개 층 모두 열린 상태를 유지했습니다. Linux의 FreeCAD에서는 다른 3MF를 열어 슬라이스하지 않고 메시를 이동했습니다. 두 부품 모두 출력하지는 않았습니다."
     },
     "cmp:solidworks:row:iges-files.note": {
       "h": "420203f35559",
