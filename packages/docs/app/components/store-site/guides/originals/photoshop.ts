@@ -28,6 +28,11 @@ export const photoshop: OriginalGuide = {
     "Adobe’s Photography plan includes Photoshop and Lightroom for **$19.99 a month** in the US, billed monthly with an annual commitment.\n\nIf you keep that plan for Lightroom, switching photo editors saves you nothing. Prices checked in December 2026.",
   choices: [
     {
+      name: "Affinity",
+      href: "https://www.affinity.studio/",
+      fit: "for free photo editing and design with PSD files, if closed source is fine. It needs a free Canva account, and its generative AI tools need a paid plan",
+    },
+    {
       name: "Photopea",
       href: "https://www.photopea.com/",
       fit: "for editing in a browser without installing anything",
