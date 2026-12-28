@@ -2075,8 +2075,9 @@ it("pins every generated separate-tests note across comparisons and reviews and 
     "google-sheets":
       "Speed grades here come from separate tests. GridCraft ran the same jobs against Google Sheets and against Univer Sheets on a Mac, and we used it to put Univer Sheets on Google Sheets’ scale. GridCraft and LibreOffice Calc keep their Mac grades from the Excel comparison.",
     // oracle-change: Inkscape was timed against VectorCraft on a Mac on December 27, replacing its Linux run.
+    // oracle-change: Inkscape is now linked to the Illustrator test through VectorCraft.
     illustrator:
-      "Speed grades here come from two separate tests, so they can’t all be compared with each other. VectorCraft appears in both tests; its grade comes from the one with Adobe Illustrator.",
+      "Speed grades here come from two tests. VectorCraft ran in both, and we used it to put Inkscape on the same scale as the Adobe Illustrator test. This assumes Inkscape and VectorCraft would differ by as much on those jobs.",
     // oracle-change: Scribus’s Mac test links to the InDesign test through DesignCraft.
     indesign:
       "Speed grades here come from two tests. DesignCraft ran in both, and we used it to put Scribus on the same scale as the Adobe InDesign test. This assumes Scribus and DesignCraft would differ by as much on those jobs.",
@@ -2087,7 +2088,8 @@ it("pins every generated separate-tests note across comparisons and reviews and 
     // oracle-change: PowerPoint is now timed against DeckCraft’s web edition, apart from Google Slides.
     powerpoint:
       "PowerPoint and DeckCraft’s grades compare PowerPoint for Mac with DeckCraft’s web edition. Google Slides’ grade compares it with the same web edition. PowerPoint and Google Slides weren’t compared directly, so don’t set their grades side by side.",
-    warp: "Speed grades here come from two separate tests, so they can’t all be compared with each other. Warp appears in both tests; its grade comes from the one with Ghostty.",
+    // oracle-change: iTerm2 is now on Ghostty’s scale through Warp.
+    warp: "Speed grades here come from two tests. Warp ran in both, and we used it to put iTerm2 on the same scale as the Warp test. This assumes iTerm2 and Warp would differ by as much on those jobs.",
     // oracle-change: The three-app test is separate from the main pair grades.
     pixelmator:
       "The table compares Pixelmator Pro with Compositor on one file and PhotoCraft with Compositor on another. The M5 test below uses the same file for all three and doesn’t affect Overall.",
@@ -2097,8 +2099,9 @@ it("pins every generated separate-tests note across comparisons and reviews and 
       "Speed grades here come from two tests. MaterialCraft ran in both, and we used it to put Material Maker on the same scale as the Substance 3D Designer test. This assumes Material Maker and MaterialCraft would differ by as much on those jobs.",
     tableplus:
       "Speed grades here come from two tests. TablePlus ran in both, and we used it to put DbGate on the same scale as the TablePlus test. This assumes DbGate and TablePlus would differ by as much on those jobs.",
+    // oracle-change: DbGate is now linked to the DBeaver test through DataGrip.
     datagrip:
-      "Speed grades here come from two separate tests, so they can’t all be compared with each other. DataGrip appears in both tests; its grade comes from the one with DBeaver.",
+      "Speed grades here come from two tests. DataGrip ran in both, and we used it to put DbGate on the same scale as the DataGrip test. This assumes DbGate and DataGrip would differ by as much on those jobs.",
     // oracle-change: Photoshop now has a speed grade from its own Mac test with GIMP and PhotoCraft.
     photoshop:
       "Photoshop, GIMP and PhotoCraft’s speed grades compare the three on the same Mac. Compositor’s grade only compares it with PhotoCraft, so don’t set it beside theirs.",
