@@ -419,6 +419,10 @@
     "rev:svgedit:story:ungroup-and-curves.clip.alt": {
       "h": "ebbd67f1101c",
       "t": "在 SVG-Edit 7.5.0 中開啟的虛構 Trail Camp 營火徽章。按右鍵會取消形狀群組，拖曳外層火焰頂部的曲線節點可重塑火焰形狀，拖回原位並重新群組後即可恢復初始狀態。"
+    },
+    "rev:svgedit:story:recolor-icon.clip.alt": {
+      "h": "fd575dc23714",
+      "t": "SVG-Edit 的小房子插圖中，選取藍色房屋主體並點選橙色色票後，只有牆面變了顏色，屋頂、窗戶、門和太陽都不變，然後復原即恢復藍色牆面"
     }
   }
 }

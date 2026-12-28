@@ -874,6 +874,8 @@ note(
   "/store-preview/guides/powerpoint/deckcraft-fonts.webp",
   "/store-preview/guides/squoosh/squoosh-transparent.mp4",
   "/store-preview/guides/squoosh/squoosh-transparent.webp",
+  "/store-preview/guides/illustrator/svgedit-recolor-icon.mp4",
+  "/store-preview/guides/illustrator/svgedit-recolor-icon.webp",
   "/store-preview/mods/squoosh-presets.mp4",
   "/store-preview/mods/squoosh-presets-result.webp",
   "/store-preview/guides/excalidraw/excalidraw-mermaid-clip.mp4",

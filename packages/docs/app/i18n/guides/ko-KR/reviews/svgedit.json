@@ -419,6 +419,10 @@
     "rev:svgedit:story:ungroup-and-curves.clip.alt": {
       "h": "ebbd67f1101c",
       "t": "SVG-Edit 7.5.0에 열린 가상의 Trail Camp 캠프파이어 배지입니다. 오른쪽 클릭으로 도형 그룹을 해제하고, 바깥쪽 불꽃의 위쪽 곡선 노드를 드래그하면 불꽃 모양이 바뀌며, 다시 제자리로 끌어와 그룹을 묶으면 처음 상태로 돌아갑니다."
+    },
+    "rev:svgedit:story:recolor-icon.clip.alt": {
+      "h": "fd575dc23714",
+      "t": "파란색 집 본체를 선택하고 주황색 스와치를 고르면 벽만 다시 색칠되고 지붕, 창문, 문, 태양은 그대로인 SVG-Edit 집 일러스트에서, 실행 취소하면 파란 벽으로 복원됩니다"
     }
   }
 }
