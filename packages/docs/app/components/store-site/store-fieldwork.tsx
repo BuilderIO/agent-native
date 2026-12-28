@@ -827,25 +827,28 @@ export function MeasurementsDownload({
   );
 }
 
+export function timingNotes(trial: Trial, summary: string) {
+  const notes = trial.runs.flatMap(({ app }) => [
+    trial.gradeNotes?.[app],
+    trial.detailNotes?.[app],
+  ]);
+  return [...new Set(notes)].filter(
+    (note): note is string => !!note && !summary.includes(note),
+  );
+}
+
 export function ApartGrades({ trial }: { trial: Trial }) {
   const apps = trial.runs.map((r) => r.app);
   const scores = speedScores(apps, trial);
   return (
-    <>
-      <ul className="m-0 mb-4 flex list-none flex-wrap gap-x-6 gap-y-2 p-0 text-sm">
-        {apps.map((app, i) => (
-          <li key={app} className="flex items-baseline gap-2">
-            {app}
-            <Grade value={scores[i]?.score ?? null} />
-          </li>
-        ))}
-      </ul>
-      {[...new Set(Object.values(trial.gradeNotes ?? {}))].map((note) => (
-        <p key={note} className="m-0 text-sm">
-          {note}
-        </p>
+    <ul className="m-0 mb-4 flex list-none flex-wrap gap-x-6 gap-y-2 p-0 text-sm">
+      {apps.map((app, i) => (
+        <li key={app} className="flex items-baseline gap-2">
+          {app}
+          <Grade value={scores[i]?.score ?? null} />
+        </li>
       ))}
-    </>
+    </ul>
   );
 }
 
@@ -973,11 +976,7 @@ export function WorkflowTrial({
                   </p>
                 ))
             ))}
-          {[
-            ...new Set(
-              names.flatMap((name) => trial.detailNotes?.[name] ?? []),
-            ),
-          ].map((note) => (
+          {timingNotes(trial, trial.summary).map((note) => (
             <p key={note}>{note}</p>
           ))}
           <p>{trial.method}</p>
