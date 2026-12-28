@@ -56,7 +56,6 @@ import {
 
 import { getGithubStarCount } from "../server/lib/github-star-count.server";
 import { isBetaDocsBuild } from "./components/deployment-links";
-import { DOCS_ORIGIN, externalLinkProps } from "./components/external-links";
 import { hasDocBlockSyntax } from "./components/doc-block-detection";
 import {
   DEFAULT_DOCS_LOCALE,
@@ -70,6 +69,7 @@ import {
   canonicalPathForPath,
   docsMarkdownPathForPath,
 } from "./components/docs-seo";
+import { DOCS_ORIGIN, externalLinkProps } from "./components/external-links";
 import { STORE_META } from "./components/store-site/store-page-meta";
 import {
   STORE_PREVIEW_INIT_SCRIPT,

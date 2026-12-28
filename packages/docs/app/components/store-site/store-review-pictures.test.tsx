@@ -130,7 +130,7 @@ it.each(reviews)(
   },
 );
 
-it("pairs FigCraft with Figma and keeps four distinct gallery previews", () => {
+it("pairs FigCraft with Figma and keeps the developer and prototype stills", () => {
   const review = reviewFor("figcraft");
   assert(review);
   const page = show(review);
@@ -140,7 +140,12 @@ it("pairs FigCraft with Figma and keeps four distinct gallery previews", () => {
   const previews = find(page, "#interface").querySelectorAll(
     "button[aria-pressed]",
   );
-  expect(previews.length).toBe(4);
+  // oracle-change: Keep the two stills after retiring the blank linking and radius demos.
+  expect(previews.length).toBe(2);
+  const gallery = find(page, "#interface").innerHTML;
+  expect(gallery).toContain("figcraft-developer.webp");
+  expect(gallery).toContain("figcraft-prototype-play-close.webp");
+  expect(gallery).not.toMatch(/figcraft-(radius|prototype-link)-clip/);
 });
 
 it("keeps both header tabs for PhotoCraft’s matched poster pictures", () => {

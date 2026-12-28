@@ -628,6 +628,8 @@ it("says when a mod can't be installed and plays its clip only on its own page",
 });
 
 it.each([
+  "cadcraft-group-circles",
+  "cadcraft-total-paths",
   "pdfcraft-interleave-scans",
   "audacity-tame-sibilance",
   "squoosh-crop-freely",
