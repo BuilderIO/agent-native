@@ -719,6 +719,15 @@ export const mermaidSequence: StudyClip = {
   alt: "Mermaid Live Editor with a fictional flight-delay sequence diagram where typing Gate->>Passengers: Boarding time adds a new handoff arrow and shifts the later Gate change message down, then deleting the line restores the original diagram",
 };
 
+export const mermaidDatabase: StudyClip = {
+  src: "/store-preview/guides/mermaid-review/mermaid-database.mp4?v=7bd4953a20",
+  poster:
+    "/store-preview/guides/mermaid-review/mermaid-database.webp?v=a3d8c4a7b1",
+  width: 1280,
+  height: 800,
+  alt: 'Mermaid Live Editor with a fictional airport database erDiagram where typing BOOKING ||--|{ TICKET : "issues" adds a TICKET table linked below BOOKING, then deleting the line restores the three-table diagram',
+};
+
 export const storybookThemes: StudyClip = {
   src: "/store-preview/apps/storybook-clip.mp4?v=3539f714c1",
   poster: "/store-preview/apps/storybook-clip.webp?v=a8395b99ac",

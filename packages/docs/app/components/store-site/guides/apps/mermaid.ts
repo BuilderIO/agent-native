@@ -4,6 +4,7 @@ import {
   mermaidTickets,
   mermaidPicture,
   mermaidSequence,
+  mermaidDatabase,
 } from "../clips";
 import type { AppGuide } from "../types";
 import { works } from "../works";
@@ -270,6 +271,7 @@ export const mermaid: AppGuide = {
           ],
         },
       ],
+      clip: mermaidDatabase,
       credit: [
         "Sources: ",
         {

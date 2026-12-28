@@ -587,6 +587,10 @@
     "rev:mermaid:story:sequence.clip.alt": {
       "h": "789704f7e9b1",
       "t": "Mermaid Live Editor में काल्पनिक उड़ान-विलंब अनुक्रम आरेख के साथ, जहाँ Gate->>Passengers: Boarding time टाइप करने से एक नया हैंडऑफ़ तीर जुड़ता है और बाद वाला Gate change संदेश नीचे खिसक जाता है, फिर पंक्ति हटाने से मूल आरेख वापस आ जाता है"
+    },
+    "rev:mermaid:story:database.clip.alt": {
+      "h": "0dd9848768c7",
+      "t": "Mermaid Live Editor में काल्पनिक हवाई अड्डा डेटाबेस erDiagram के साथ, जहाँ BOOKING ||--|{ TICKET : \"issues\" टाइप करने से BOOKING के नीचे जुड़ी TICKET तालिका जुड़ती है, फिर पंक्ति हटाने से तीन-तालिका आरेख वापस आ जाता है"
     }
   }
 }

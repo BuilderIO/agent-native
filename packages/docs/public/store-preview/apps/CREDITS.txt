@@ -3422,3 +3422,7 @@ guides/dropbox/syncthing-file-versioning.webp
 guides/musescore/musescore-notation-parts.mp4
 guides/musescore/musescore-notation-parts.webp
   MuseScore Studio 4.7.8 on Linux with a fictional four-part string score; the Export dialog shows the Main score and part checkboxes.
+
+guides/mermaid-review/mermaid-database.mp4
+guides/mermaid-review/mermaid-database.webp
+  Mermaid Live Editor with a fictional airport erDiagram; transitions disabled before capture and sped up slightly from stepped captures.

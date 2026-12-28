@@ -846,6 +846,8 @@ note(
   "/store-preview/guides/dropbox/syncthing-file-versioning.webp",
   "/store-preview/guides/musescore/musescore-notation-parts.mp4",
   "/store-preview/guides/musescore/musescore-notation-parts.webp",
+  "/store-preview/guides/mermaid-review/mermaid-database.mp4",
+  "/store-preview/guides/mermaid-review/mermaid-database.webp",
   "/store-preview/mods/squoosh-presets.mp4",
   "/store-preview/mods/squoosh-presets-result.webp",
   "/store-preview/guides/excalidraw/excalidraw-mermaid-clip.mp4",
