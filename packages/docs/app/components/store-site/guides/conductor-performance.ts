@@ -1,7 +1,7 @@
 import type { Trial } from "../store-fieldwork";
 
 const conductorSummary =
-  "**T3 Code showed a very large file in its terminal far sooner than Conductor.** Conductor reopened the project fastest in the three-app test. Conductor and T3 Code both cloned it faster than Emdash.\n\n**OpenCode Desktop also displayed the file much faster than Conductor in a separate test.** Only this one terminal task matched, so it didn’t count toward the grades.";
+  "**T3 Code showed a very large file in its terminal far sooner than Conductor.** Conductor reopened the project fastest in the three-app test. Conductor and T3 Code both cloned it faster than Emdash.\n\n**OpenCode Desktop also displayed the file much faster than Conductor.** In that separate comparison, only this one terminal task matched, so it didn’t count toward the grades.";
 export const conductorTrial = {
   summary: conductorSummary,
   graded: true,

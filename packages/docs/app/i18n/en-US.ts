@@ -166,6 +166,7 @@ const enUS = {
       "In FigCraft, the lighthouse photo expands across the Pacific Light layout, then its corners are rounded.",
     hyperframesPromoAlt:
       "Scrubbing through the “My first video” starter project in HyperFrames with the timeline visible.",
+    codeServerPromoAlt: "Editing the day pass fee in the trailPass function in VS Code (OSS).",
     opencodePromoAlt:
       "OpenCode with a small invented project, trail-log, open. Typing @src in the message box lists the src folder and its TypeScript and CSS files, the list scrolls, then the box is cleared.",
     clipsChaptersAlt:

@@ -181,7 +181,8 @@ it("lists the credits its pictures need under the reviews, by app", () => {
     [...(lines.get(name)?.querySelectorAll("a") ?? [])].map((a) => a.href);
   const by = "https://creativecommons.org/licenses/by/";
   for (const [name, credit, license] of [
-    ["HyperFrames", "anotherview", by + "3.0/"],
+    // oracle-change: The new PhotoCraft demo uses Foggy Mountains under CC BY-SA.
+    ["PhotoCraft", "Mr. Waleed Ahmed Khan", "https://creativecommons.org/licenses/by-sa/3.0/"],
     // oracle-change: Kdenlive now shows our own sunset and lighthouse recording.
     // oracle-change: The author and the license are two links.
     ["Shotcut", "anotherview, CC BY 3.0", by + "3.0/"],
@@ -198,6 +199,8 @@ it("lists the credits its pictures need under the reviews, by app", () => {
     lines.get("DBeaver")?.querySelector(".sr-only")?.textContent,
   ).toContain("Recording sped up.");
   // oracle-change: Cards whose picture needs no credit have no line.
+  // The HyperFrames demo uses its built-in starter project.
+  expect(lines.has("HyperFrames")).toBe(false);
   expect(lines.has("Kdenlive")).toBe(false);
   expect(lines.has("Audacity")).toBe(false);
   expect(lines.has("Graphviz Online")).toBe(false);

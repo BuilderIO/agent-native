@@ -1,3 +1,8 @@
+import {
+  claudeWorkspaceEvidence,
+  claudeWorkspaceMethod,
+  claudeWorkspaceSummary,
+} from "../claude-workspace-performance";
 import { t3Copies } from "../clips";
 import { conductorPerformance } from "../conductor-performance";
 import type { AppGuide } from "../types";
@@ -7,11 +12,15 @@ export const t3: AppGuide = {
   id: "t3",
   performance:
     conductorPerformance.summary +
+    "\n\n" +
+    claudeWorkspaceSummary +
     "\n\n**OpenCode’s local server started responding sooner than T3 Code’s.** In this separate test, their pairing pages appeared almost equally quickly. We didn’t measure when you could start coding.",
   performanceText: {
     ...conductorPerformance,
     method:
       conductorPerformance.method +
+      "\n\n" +
+      claudeWorkspaceMethod +
       "\n\nSeparate startup test, excluded from the grade. On December 20, we ran OpenCode 2.6.6 and T3 Code 0.1.17 on one M4 Max Mac. Across six rounds, the median time to serve the first script was 259 ms versus 1,180 ms with fresh profiles and 115 ms versus 565 ms after restarting. With both servers already running, the first visible content on the pairing page took 360 ms versus 402 ms.",
   },
   name: "T3 Code",
@@ -477,6 +486,8 @@ export const t3: AppGuide = {
     ],
     [
       "We compared T3 Code 0.1.17 (Beta) with Conductor 0.107.2 in December 2026. We used the makers’ documentation and user reports alongside the checks below.\n\nFor this review we took a picture of T3 Code’s message box and timed it against Conductor. In a separate test, OpenCode 2.6.6 alone and through T3 Code 0.1.17 both fixed a CSV export without changing the existing filename or a note outside version control. A script supplied the retry and the fix. This didn’t count toward the grades.",
+      { text: "Claude Code in T3 Code and in a terminal", href: claudeWorkspaceEvidence },
+      ", ",
       {
         text: "OpenCode and T3 Code startup times",
         href: "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/coding-tools/README.md",
