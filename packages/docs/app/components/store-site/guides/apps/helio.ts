@@ -1,4 +1,5 @@
 import { abletonLivePerformance } from "../ableton-live-performance";
+import { helioScales } from "../clips";
 import type { AppGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -129,6 +130,7 @@ export const helio: AppGuide = {
           alt: "Helio’s example with its first section changed to a scale called Studio Blues, so some of the notes have moved",
         },
       ],
+      clip: helioScales,
     },
     {
       kind: "images",

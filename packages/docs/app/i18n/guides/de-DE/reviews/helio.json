@@ -451,6 +451,10 @@
     "rev:helio:cred[1].text": {
       "h": "0022098b395c",
       "t": "Originale Bildschirmaufnahme von Helio 3.18 unter Ubuntu 24.04 mit einem erfundenen dreispurigen MIDI-Projekt namens Morning Tune."
+    },
+    "rev:helio:story:scales.clip.alt": {
+      "h": "8178f9032b6c",
+      "t": "Helio 3.18 für Mac mit seiner eingebauten Demo-Melodie, die Abschnitte in A-Dorisch und A-Ionisch zeigt, bei dem das Wechseln der A-Dorisch-Tonart zu A-Phrygisch die hervorgehobenen Zeilen bei unbewegten Noten ändert und das Zurückwechseln dann A-Dorisch wiederherstellt"
     }
   }
 }

@@ -112,6 +112,14 @@ export const openWebuiDocuments: StudyClip = {
   alt: "Open WebUI home where attaching the synthetic garden-handbook.md file and typing When should I water the tomatoes? opens the rendered document preview pane beside the composer, then removing the file and clearing the input restores the clean home",
 };
 
+export const helioScales: StudyClip = {
+  src: "/store-preview/guides/helio/helio-scales.mp4?v=57cc896193",
+  poster: "/store-preview/guides/helio/helio-scales.webp?v=1e54528ce6",
+  width: 1280,
+  height: 800,
+  alt: "Helio 3.18 for Mac with its built-in demo tune showing A Dorian and A Ionian sections where cycling the A Dorian key signature to A Phrygian changes the highlighted rows with notes unmoved, then cycling back restores A Dorian",
+};
+
 export const hyperframesFilm: StudyClip = {
   src: "/store-preview/apps/hyperframes-clip.mp4?v=82292a3368",
   poster: "/store-preview/apps/hyperframes-clip.webp?v=e45d350d90",
