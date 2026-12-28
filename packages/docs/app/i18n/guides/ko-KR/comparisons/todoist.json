@@ -9,8 +9,8 @@
       "t": "시간 과금과 추정 시간으로 짜는 하루에는 **Super Productivity**를 고르세요. 내 서버 공유 프로젝트에는 **Vikunja**를 쓰고, 이미 공유 중인 폰 중심 목록에는 **Todoist**를 유지하세요."
     },
     "alt:todoist:overview": {
-      "h": "2698b613d1bc",
-      "t": "Super Productivity는 하루 타이머와 계획을 추가하고 작업을 자체 기기에 보관합니다. Vikunja는 다른 사람들과 공유 프로젝트를 지원합니다.\n\nSuper Productivity의 공식 Mac 앱은 마감일을 유지했습니다. Todoist 가져오기 기능은 스토어 버전에서 열리지 않았습니다. CSV 파일을 사용했을 때 Vikunja는 6개 날짜 중 4개를 잃었습니다."
+      "h": "685a3450b06d",
+      "t": "Super Productivity는 하루 타이머와 계획을 추가하고 작업을 자체 기기에 보관합니다. Vikunja는 다른 사람들과 공유 프로젝트를 지원합니다.\n\nSuper Productivity의 공식 Mac 앱은 마감일을 유지했습니다. Todoist 가져오기 기능은 스토어 버전에서 열리지 않았습니다. CSV 파일을 사용했을 때 Vikunja에는 마감일 6개 중 하나도 올바르게 들어오지 않았습니다."
     },
     "alt:todoist:orig.intro": {
       "h": "4f0866e2d21c",
@@ -277,8 +277,8 @@
       "t": "Vikunja가 제 Todoist 계정을 가져올 수 있나요?"
     },
     "alt:todoist:app:vikunja.rev.qa[0].a": {
-      "h": "bf21e449fa65",
-      "t": "자체 호스팅 서버에서는 Vikunja의 Todoist 가져오기 도구가 기본적으로 꺼져 있습니다. 서버 관리자가 Todoist에 등록하고 활성화해야 합니다. 저희는 대신 CSV를 시도했습니다. 열을 맞춘 후에도 일부 마감일이 사라졌고 우선순위가 반대로 바뀌었습니다."
+      "h": "faac644a9280",
+      "t": "자체 호스팅 서버에서는 Vikunja의 Todoist 가져오기 도구가 기본적으로 꺼져 있습니다. 서버 관리자가 Todoist에 등록하고 활성화해야 합니다. 저희는 대신 CSV를 시도했습니다. 열을 맞춘 후에도 올바르게 들어온 마감일은 없었고 우선순위는 반대로 바뀌었습니다. 이 손실의 일부는 Todoist 내보내기 때문입니다."
     },
     "alt:todoist:app:vikunja.rev.qa[0].sources[0]": {
       "h": "77254703d0be",
@@ -325,8 +325,8 @@
       "t": "Todoist 프로젝트와 할 일을 가져갈 수 있나요?"
     },
     "alt:todoist:compat.body": {
-      "h": "c7108360560e",
-      "t": "**Vikunja에서 7개 작업이 11개 행이 되었습니다.** 6개 마감일 중 2개만 유지되었고, 우선순위는 반대로 바뀌었습니다. 저희는 Vikunja의 직접 Todoist 가져오기 도구를 테스트하지 않았습니다."
+      "h": "870fd3c9585a",
+      "t": "**Vikunja에서 7개 작업이 11개 행이 되었습니다.** 마감일 6개 중 올바르게 들어온 것은 없었고, 우선순위는 반대로 바뀌었습니다. 저희는 Vikunja의 직접 Todoist 가져오기 도구를 테스트하지 않았습니다."
     },
     "alt:todoist:compat.evidence": {
       "h": "9b0137d3a04b",
@@ -365,8 +365,8 @@
       "t": "설정 필요"
     },
     "alt:todoist:compat.table.row[1].c[1]": {
-      "h": "d41f2804a855",
-      "t": "일부 날짜 누락"
+      "h": "91dea5418caf",
+      "t": "마감일 누락 또는 오류"
     },
     "alt:todoist:compat.table.row[1].c[2]": {
       "h": "800ebbe02ba6",
@@ -557,8 +557,8 @@
       "t": "Todoist에서 작업을 옮길 수 있나요?"
     },
     "cmp:todoist:qa[2][1]": {
-      "h": "2de71340c55a",
-      "t": "**Todoist에서 가져오려면 개발사에서 Super Productivity를 다운로드하세요.** 가져오기 도구는 스토어 버전에서 열리지 않았습니다. Todoist 설정의 키가 필요하며 CSV 파일은 읽을 수 없습니다. 저희 작업, 날짜, 하위 작업이 이전되었습니다.\n\n자체 호스팅 서버에서는 Vikunja의 Todoist 가져오기 도구가 기본적으로 꺼져 있습니다. 서버 관리자가 Todoist에 등록하고 활성화해야 합니다. 저희 CSV 가져오기에서는 6개 마감일 중 4개가 유실되었습니다."
+      "h": "19db2e85b706",
+      "t": "**Todoist에서 가져오려면 개발사에서 Super Productivity를 다운로드하세요.** 가져오기 도구는 스토어 버전에서 열리지 않았습니다. Todoist 설정의 키가 필요하며 CSV 파일은 읽을 수 없습니다. 저희 작업, 날짜, 하위 작업이 이전되었습니다.\n\n자체 호스팅 서버에서는 Vikunja의 Todoist 가져오기 도구가 기본적으로 꺼져 있습니다. 서버 관리자가 Todoist에 등록하고 활성화해야 합니다. 저희 CSV 가져오기에서는 마감일 6개 중 하나도 올바르게 들어오지 않았습니다."
     },
     "cmp:todoist:qa[2][2]": {
       "h": "f34268e42a88",

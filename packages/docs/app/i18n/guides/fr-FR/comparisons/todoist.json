@@ -9,8 +9,8 @@
       "t": "Choisis **Super Productivity** pour facturer à l’heure et planifier selon des estimations. Utilise **Vikunja** pour des projets partagés sur ton propre serveur. Garde **Todoist** pour les listes déjà partagées depuis le téléphone."
     },
     "alt:todoist:overview": {
-      "h": "2698b613d1bc",
-      "t": "Super Productivity ajoute un minuteur et un planning pour chaque jour, et garde vos tâches sur vos propres appareils. Vikunja prend en charge des projets partagés avec d'autres personnes.\n\nL’application Mac officielle de Super Productivity a conservé nos dates d'échéance. L’importateur Todoist ne s’est pas ouvert dans notre version du Store. Vikunja a perdu quatre dates sur six lorsque nous avons utilisé un fichier CSV."
+      "h": "685a3450b06d",
+      "t": "Super Productivity ajoute un minuteur et un planning pour chaque jour, et garde vos tâches sur vos propres appareils. Vikunja prend en charge des projets partagés avec d'autres personnes.\n\nL’application Mac officielle de Super Productivity a conservé nos dates d'échéance. L’importateur Todoist ne s’est pas ouvert dans notre version du Store. Avec un fichier CSV, aucune des six échéances n’est arrivée correctement dans Vikunja."
     },
     "alt:todoist:orig.intro": {
       "h": "4f0866e2d21c",
@@ -277,8 +277,8 @@
       "t": "Vikunja peut-il importer mon compte Todoist ?"
     },
     "alt:todoist:app:vikunja.rev.qa[0].a": {
-      "h": "bf21e449fa65",
-      "t": "Sur un serveur auto-hébergé, l'importateur Todoist de Vikunja est désactivé par défaut. L'administrateur du serveur doit l'enregistrer auprès de Todoist et l'activer. Nous avons essayé le format CSV à la place. Même après avoir fait correspondre les colonnes, certaines dates d'échéance ont disparu et les priorités ont été inversées."
+      "h": "faac644a9280",
+      "t": "Sur un serveur auto-hébergé, l'importateur Todoist de Vikunja est désactivé par défaut. L'administrateur du serveur doit l'enregistrer auprès de Todoist et l'activer. Nous avons essayé le format CSV à la place. Même après avoir fait correspondre les colonnes, aucune échéance n’est arrivée correctement et les priorités ont été inversées. Une partie de cette perte vient de l’export de Todoist."
     },
     "alt:todoist:app:vikunja.rev.qa[0].sources[0]": {
       "h": "77254703d0be",
@@ -325,8 +325,8 @@
       "t": "Puis-je apporter mes projets et tâches Todoist ?"
     },
     "alt:todoist:compat.body": {
-      "h": "c7108360560e",
-      "t": "**Sept tâches sont devenues onze lignes dans Vikunja.** Seules deux dates d'échéance sur six ont survécu, et les priorités ont été inversées. Nous n'avons pas testé l'importateur direct Todoist de Vikunja."
+      "h": "870fd3c9585a",
+      "t": "**Sept tâches sont devenues onze lignes dans Vikunja.** Aucune des six échéances n’est arrivée correctement, et les priorités ont été inversées. Nous n'avons pas testé l'importateur direct Todoist de Vikunja."
     },
     "alt:todoist:compat.evidence": {
       "h": "9b0137d3a04b",
@@ -365,8 +365,8 @@
       "t": "Configuration requise"
     },
     "alt:todoist:compat.table.row[1].c[1]": {
-      "h": "d41f2804a855",
-      "t": "Certaines dates ont été perdues"
+      "h": "91dea5418caf",
+      "t": "Échéances perdues ou fausses"
     },
     "alt:todoist:compat.table.row[1].c[2]": {
       "h": "800ebbe02ba6",
@@ -557,8 +557,8 @@
       "t": "Puis-je transférer mes tâches depuis Todoist ?"
     },
     "cmp:todoist:qa[2][1]": {
-      "h": "2de71340c55a",
-      "t": "**Téléchargez Super Productivity auprès de son éditeur pour importer depuis Todoist.** L’importateur ne s’est pas ouvert dans notre version du Store. Il nécessite une clé issue des paramètres de Todoist et ne peut pas lire les fichiers CSV. Nos tâches, dates et notre sous-tâche ont été transférées.\n\nSur un serveur auto-hébergé, l'importateur Todoist de Vikunja est désactivé par défaut. L'administrateur du serveur doit l'enregistrer auprès de Todoist et l'activer. Notre importation CSV a perdu quatre dates d'échéance sur six."
+      "h": "19db2e85b706",
+      "t": "**Téléchargez Super Productivity auprès de son éditeur pour importer depuis Todoist.** L’importateur ne s’est pas ouvert dans notre version du Store. Il nécessite une clé issue des paramètres de Todoist et ne peut pas lire les fichiers CSV. Nos tâches, dates et notre sous-tâche ont été transférées.\n\nSur un serveur auto-hébergé, l'importateur Todoist de Vikunja est désactivé par défaut. L'administrateur du serveur doit l'enregistrer auprès de Todoist et l'activer. Avec notre importation CSV, aucune des six échéances n’est arrivée correctement."
     },
     "cmp:todoist:qa[2][2]": {
       "h": "f34268e42a88",
