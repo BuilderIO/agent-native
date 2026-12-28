@@ -733,8 +733,8 @@
       "t": "VS Code (OSS)에서도 확장 프로그램을 실행할 수 있지만, Microsoft 대신 Open VSX라는 공개 카탈로그에서 가져옵니다. 인기 있는 확장 프로그램은 대부분 있습니다. Zed에서는 실행할 수 없습니다. Cursor도 Open VSX를 사용하며 일부 Microsoft 확장 프로그램을 자체 확장 프로그램으로 대체합니다."
     },
     "cmp:vs-code:row:ai.note": {
-      "h": "63ad92cb9742",
-      "t": "VS Code에는 Copilot이 포함되어 있습니다. Zed와 Cursor에는 자체 에이전트가 있습니다. Agent-Native의 VS Code (OSS)에는 GitHub Copilot이 포함되어 있습니다. 채팅을 열어 GitHub 로그인 화면까지 도달했습니다. 로그인한 상태에서는 테스트하지 않았습니다."
+      "h": "3470b83a02f4",
+      "t": "VS Code에는 Copilot이 포함되어 있습니다. Zed와 Cursor에는 자체 에이전트가 있습니다. Agent-Native의 VS Code (OSS)에는 GitHub Copilot이 포함되어 있습니다. GitHub 로그인 화면까지 도달했지만 제안 기능이나 에이전트 모드는 확인할 수 없었습니다."
     },
     "cmp:vs-code:row:predictions.note": {
       "h": "99c9c20102a4",

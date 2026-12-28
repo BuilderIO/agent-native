@@ -193,8 +193,8 @@
       "t": "在 VS Code (OSS) 里你能得到什么 AI 帮助？"
     },
     "alt:cursor:app:code-server.rev.qa[0].a": {
-      "h": "baefd26bcdd4",
-      "t": "**内置 GitHub Copilot。** 在基于 code-server 4.150.0 的版本中，我们打开了 Copilot 0.78.0，并到达了 GitHub 登录页面。我们没有测试登录后的建议或代理模式。免费 Twinny 扩展接受 Mistral、DeepSeek 或 OpenRouter 的密钥，给你输入时的建议，不过那些服务商可能按使用收费。"
+      "h": "860cf7acbff5",
+      "t": "**内置 GitHub Copilot，且需要登录 GitHub。** 我们到达了登录页面，但未测试登录后的建议或智能体模式。免费的 Twinny 扩展也可以配合 Mistral、DeepSeek 或 OpenRouter 密钥提供建议。这些提供商可能会按用量收费。"
     },
     "alt:cursor:app:code-server.rev.qa[0].sources[0]": {
       "h": "8dffc492e80f",
@@ -501,8 +501,8 @@
       "t": "Cursor"
     },
     "cmp:cursor:gridIntro": {
-      "h": "9b06a1a4f19c",
-      "t": "**在 Cursor 中，您可以点击页面的一部分，让它的代理进行修改。**它的 Tab 补全建议也是一些人继续使用它的原因。\n\n**Zed 允许您选择代理**，但对笔记本和测试的支持较少。Agent-Native 中的 VS Code (OSS) 包含 GitHub Copilot。我们打开了聊天窗口，并到达了 GitHub 登录页面。我们没有测试登录后的使用情况。"
+      "h": "708140b9d917",
+      "t": "**Cursor 允许你点击页面的一部分并让其智能体进行修改。** 它的 Tab 建议也是一些人继续使用它的原因。\n\n**Zed 允许你选择智能体**，但对笔记本和测试的支持较少。Agent-Native 中的 VS Code (OSS) 包含 GitHub Copilot。我们到达了 GitHub 登录页面，但无法验证代码建议或智能体模式。"
     },
     "cmp:cursor:takeaway": {
       "h": "4369f4935b2e",
@@ -513,8 +513,8 @@
       "t": "我们在未登录状态下计时测试了三项大文件编辑。另外，我们在登录状态下使用 Cursor 免费套餐尝试了一项编程任务。结果通过了全部四项测试。我们没有在每款编辑器中运行同一项任务，因此该项不计入速度评分。在 Mac 上，我们还在两者均未登录的状态下，将一个测试配置文件从 Cursor 3.36.4 迁移到了 Microsoft 的 VS Code 1.151.1。对于 VS Code (OSS)，我们对比的是 Agent-Native 版本，其运行 code-server 4.150.0。我们在 Mac 上使用内置命令在 Cursor 3.36.4 中对比了两次两个文件。Cursor 的云端智能体计半分，因为它需要更高价格的套餐。\n\n功能依据各产品的文档、源代码和扩展页面。三款编辑器按相同的 36 项功能核查，包括用户在评论中要求的功能。编辑器只要具备某项功能即得 1 分，即使该功能由免费扩展提供；部分支持得 0.5 分。\n\nCursor 的图片来自其官网。Zed 并行智能体的图片来自 Zed 官网。其他 Zed 图片由我们拍摄。VS Code (OSS) 的图片来自 Vertical Tabs 模组的页面。我们核查了 VS Code (OSS) 在 Open VSX 上的扩展列表。\n\n开发活跃度统计 2025 年 12 月至 2026 年 11 月中发布了带日期公开版本的月份。我们查看了 Cursor 的更新日志，以及 VS Code (OSS) 和 Zed 的公开发布。图表展示代码变更，不计入评级。\n\n用户反馈来自人们在公开帖子和评论中描述自身使用情况的报告。正面报告计满分，混合报告计半分。一款编辑器至少需要 3 份报告才能获得评级。\n\nClaude 起草了本指南，GPT 进行了编辑，Gemini 和 Muse 协助整理了用户报告。其厂商 Anthropic、OpenAI、Google 和 Meta 都制作了与 Cursor 竞争的编程智能体。"
     },
     "cmp:cursor:row:ai.note": {
-      "h": "d3428be6c193",
-      "t": "Cursor 和 Zed 都有能够读取项目并编辑多个文件的智能体。Agent-Native 中的 VS Code (OSS) 包含 GitHub Copilot。我们打开了聊天窗口，并到达了 GitHub 登录页面。我们没有测试登录后的使用情况。"
+      "h": "9886ceb31f15",
+      "t": "Cursor 和 Zed 拥有可以读取项目并编辑多个文件的智能体。Agent-Native 中的 VS Code (OSS) 包含 GitHub Copilot。我们到达了 GitHub 登录页面，但无法验证代码建议或智能体模式。"
     },
     "cmp:cursor:row:predictions.note": {
       "h": "82f56d6df168",

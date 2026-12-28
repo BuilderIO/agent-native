@@ -621,8 +621,8 @@
       "t": "두 에디터 모두 중단점으로 디버깅합니다. VS Code (OSS)에서는 언어 디버거가 Open VSX 확장으로 제공됩니다."
     },
     "rev:code-server:note:ai": {
-      "h": "3df609c34a19",
-      "t": "Microsoft의 VS Code에는 Copilot이 포함되어 있습니다. Agent-Native의 VS Code (OSS)에는 GitHub Copilot이 포함되어 있습니다. 채팅을 열어 GitHub 로그인 화면까지 도달했습니다. 로그인한 상태에서는 테스트하지 않았습니다."
+      "h": "ce9760b0f6bd",
+      "t": "Microsoft의 VS Code에는 Copilot이 포함되어 있습니다. Agent-Native의 VS Code (OSS)에는 GitHub Copilot이 포함되어 있습니다. GitHub 로그인 화면까지 도달했지만 제안 기능이나 에이전트 모드는 확인할 수 없었습니다."
     },
     "rev:code-server:note:predictions": {
       "h": "325340cbf945",

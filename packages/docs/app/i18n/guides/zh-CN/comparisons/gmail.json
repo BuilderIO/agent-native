@@ -273,8 +273,8 @@
       "t": "**如果你想为 Gmail 账号使用一款免费的桌面应用，可以先试试 Thunderbird。**它支持离线使用，还能汇总多个账号。\n\n**如果你想用不同的网页界面查看同一个收件箱，可以试试 Agent-Native Mail。**如果你常用 Gmail 手机应用，可以继续使用 Gmail。"
     },
     "cmp:gmail:method": {
-      "h": "d48df25fa9e4",
-      "t": "我们确认 Gmail 网页版在五个月有更新。Google 的公告没有说明每次推送何时全部完成。\n\nGmail 的答案来自 Google 的帮助页面。本页涵盖的是较新的 Agent-Native Mail 网页应用。我们使用了它在 Apps & Mods 中的上架说明和已发布的模组图片。任何我们无法确认的内容都标记为 unknown。我们是 Agent-Native Mail 的制作者。\n\nThunderbird 的答案来自其公开代码和发布日期。图片方面，我们在 Linux 上打开了其长期支持版本 Thunderbird 153.9，并放入虚构的邮件和事件。我们没有连接账户，也没有测试其功能。\n\n这里的兼容性是指打开已保存的邮件文件（.eml 和 .mbox）。三款应用都可以与你的 Gmail 邮箱配合工作，因此这项只有在你以文件形式保存邮件时才重要。\n\n一个 Gemini 模型协助整理了本页的用户评价。它的制作者 Google 同时也是 Gmail 的制作者。\n\nGmail 是 Google LLC 的商标。本指南与 Google 没有任何背书或隶属关系。"
+      "h": "ac1e9ab2f6b3",
+      "t": "我们在 2026 年 12 月 23 日核查了 Agent-Native Mail 支持的账户。我们确认了 Gmail 网页版在五个月内的更新情况。Google 的公告没有说明每次推送何时全部完成。\n\nGmail 的答案来自 Google 的帮助页面。本页涵盖的是较新的 Agent-Native Mail 网页应用。我们使用了它在 Apps & Mods 中的上架说明和已发布的模组图片。任何我们无法确认的内容都标记为 unknown。我们是 Agent-Native Mail 的制作者。\n\nThunderbird 的答案来自其公开代码和发布日期。图片方面，我们在 Linux 上打开了其长期支持版本 Thunderbird 153.9，并放入虚构的邮件和事件。我们没有连接账户，也没有测试其功能。\n\n这里的兼容性是指打开已保存的邮件文件（.eml 和 .mbox）。三款应用都可以与你的 Gmail 邮箱配合工作，因此这项只有在你以文件形式保存邮件时才重要。\n\n一个 Gemini 模型协助整理了本页的用户评价。它的制作者 Google 同时也是 Gmail 的制作者。\n\nGmail 是 Google LLC 的商标。本指南与 Google 没有任何背书或隶属关系。"
     },
     "cmp:gmail:row:accounts.note": {
       "h": "a4ba24ad75c3",
@@ -525,8 +525,8 @@
       "t": "Agent-Native Mail 能和 Outlook 或 iCloud 邮件一起用吗？"
     },
     "cmp:gmail:qa[5][1]": {
-      "h": "5f25be990bc2",
-      "t": "**不能。** 2026 年 12 月 23 日上线的版本只连接 Gmail。Gmail 手机应用可以添加 Outlook、iCloud 和 Yahoo 账户。"
+      "h": "21748d121d63",
+      "t": "**不能。** Agent-Native Mail 仅连接 Gmail。Gmail 手机应用可以添加 Outlook、iCloud 和 Yahoo 账户。"
     },
     "cmp:gmail:qa[5][2]": {
       "h": "0b8c5f127f7e",

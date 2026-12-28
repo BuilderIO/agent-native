@@ -733,8 +733,8 @@
       "t": "VS Code (OSS) इन्हें चला सकता है, लेकिन Microsoft के बजाय Open VSX नाम की ओपन कैटलॉग से लेता है। ज़्यादातर लोकप्रिय एक्सटेंशन वहाँ हैं। Zed इन्हें नहीं चला सकता। Cursor भी Open VSX इस्तेमाल करता है और Microsoft के कुछ एक्सटेंशन को अपने एक्सटेंशन से बदल देता है।"
     },
     "cmp:vs-code:row:ai.note": {
-      "h": "63ad92cb9742",
-      "t": "VS Code में Copilot शामिल है। Zed और Cursor के अपने एजेंट हैं। Agent-Native के VS Code (OSS) में GitHub Copilot शामिल है। हमने चैट खोला और GitHub साइन-इन तक पहुँचे। हमने साइन इन करके इसे टेस्ट नहीं किया।"
+      "h": "3470b83a02f4",
+      "t": "VS Code में Copilot शामिल है। Zed और Cursor के अपने एजेंट हैं। Agent-Native के VS Code (OSS) में GitHub Copilot शामिल है। हम GitHub साइन-इन तक पहुँचे लेकिन सुझावों या एजेंट मोड को सत्यापित नहीं कर सके।"
     },
     "cmp:vs-code:row:predictions.note": {
       "h": "99c9c20102a4",

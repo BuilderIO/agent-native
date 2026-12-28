@@ -733,8 +733,8 @@
       "t": "يشغّلها VS Code (OSS)، لكنه يحصل عليها من كتالوج مفتوح يُسمى Open VSX بدلًا من Microsoft. تتوفر هناك معظم الإضافات الشائعة. لا يستطيع Zed تشغيلها. يستخدم Cursor أيضًا Open VSX، ويستبدل بعض إضافات Microsoft بإضافاته الخاصة."
     },
     "cmp:vs-code:row:ai.note": {
-      "h": "63ad92cb9742",
-      "t": "يتضمن VS Code Copilot. لدى Zed وCursor وكلاؤهما الخاصون. يتضمن VS Code (OSS) في Agent-Native ميزة GitHub Copilot. فتحنا الدردشة ووصلنا إلى تسجيل الدخول إلى GitHub. لم نختبره بعد تسجيل الدخول."
+      "h": "3470b83a02f4",
+      "t": "يتضمن VS Code ميزة Copilot. ولدى Zed وCursor وكلاؤهما الخاصون. يتضمن VS Code (OSS) في Agent-Native ميزة GitHub Copilot. وصلنا إلى تسجيل الدخول إلى GitHub لكننا لم نتمكن من التحقق من الاقتراحات أو وضع الوكيل."
     },
     "cmp:vs-code:row:predictions.note": {
       "h": "99c9c20102a4",

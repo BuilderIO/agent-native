@@ -170,8 +170,8 @@
       "t": "Ist Hex kostenlos?"
     },
     "alt:wispr-flow:app:hex.rev.qa[0].a": {
-      "h": "1b9444cceaa6",
-      "t": "**Ja.** Hex 3.9.1 (19. Dezember 2026) ist auf GitHub MIT-lizenziert, mit etwa 12,000 Sternen, als wir am 26. Dezember 2026 prüften."
+      "h": "0a4a55d0184c",
+      "t": "**Ja.** Sie können kostenlos auf Ihrem Computer diktieren."
     },
     "alt:wispr-flow:app:hex.rev.qa[0].sources[0]": {
       "h": "426df2a93f3e",
@@ -182,8 +182,8 @@
       "t": "Funktioniert Hex offline?"
     },
     "alt:wispr-flow:app:hex.rev.qa[1].a": {
-      "h": "cd4ac928de7c",
-      "t": "**Ja, nach dem ersten Lauf.** Sein Hersteller sagt, es lädt beim ersten Lauf ein Sprachmodell herunter und transkribiert von da an auf Ihrem Rechner. Gesondert transkribierte auf einem gemieteten Mac am 26. Dezember 2026 das Befehlszeilen-Tool von Hex 3.9.1 eine erfundene Aufnahme offline und behielt Dienstag um 10, Mayas Budget für Friday, April 15 und die Summe $500 bei, mit neu formatierten Zahlen und Daten. Sein Mac-Fenster haben wir nicht getestet. In Dateitests mit unseren erfundenen Passagen auf demselben Mac behielt Hex Priya, Thursday, $1,240 und den Ausdruck mit 36 views bei, aber eine gesprochene New-Paragraph-Anweisung blieb Komma-Text und Füllwörter blieben in der zweiten Passage. Unter Linux mit synthetischer Sprache über ein virtuelles Mikrofon kam dieselbe Passage mit getrenntem Netzwerk Wort für Wort gleich heraus."
+      "h": "8211f4939be4",
+      "t": "**Ja.** Laden Sie das Sprachmodell herunter, während Sie online sind. Hex kann dann auf Ihrem Computer transkribieren. Wir haben Offline-Diktat unter Linux und Offline-Dateitranskription auf einem Mac verifiziert."
     },
     "alt:wispr-flow:app:hex.rev.qa[1].sources[0]": {
       "h": "426df2a93f3e",
@@ -254,8 +254,8 @@
       "t": "Ist Handy kostenlos?"
     },
     "alt:wispr-flow:app:handy.rev.qa[0].a": {
-      "h": "fb33acdaf616",
-      "t": "**Ja.** Handy 0.10.3 (7. Dezember 2026) ist auf GitHub MIT-lizenziert, mit etwa 44,000 Sternen, als wir am 26. Dezember 2026 prüften."
+      "h": "eb7bab046404",
+      "t": "**Ja.** Handy kann kostenlos heruntergeladen und verwendet werden."
     },
     "alt:wispr-flow:app:handy.rev.qa[0].sources[0]": {
       "h": "19563184253d",
@@ -266,8 +266,8 @@
       "t": "Funktioniert Handy offline?"
     },
     "alt:wispr-flow:app:handy.rev.qa[1].a": {
-      "h": "269aac5862d9",
-      "t": "**Ja.** Sein Hersteller sagt, Handy arbeitet vollständig offline, ohne Informationen in die Cloud zu senden. Auf einem gemieteten Mac am 26. Dezember 2026 transkribierte Handys Befehlszeilen-Tool eine erfundene Aufnahme offline mit Whisper Small und gab dieselben Wörter wie Hex mit demselben Skript zurück, mit neu formatierten Zahlen und Daten. Unter Linux mit synthetischer Sprache über ein virtuelles Mikrofon fügte Handy am Cursor in einem leeren Dokument und einem nicht gesendeten Entwurf ein und arbeitete offline genauso. Seine Zeichensetzung variierte zwischen Versuchen und der Name kam jedes Mal falsch heraus. Wir haben es nicht mit einem echten Mikrofon getestet."
+      "h": "808c5ca50732",
+      "t": "**Ja.** Laden Sie zuerst ein Sprachmodell herunter. Handy kann dann tippen, was Sie sagen, ohne eine Internetverbindung. Wir haben Offline-Diktat unter Linux und Offline-Dateitranskription auf einem Mac verifiziert."
     },
     "alt:wispr-flow:app:handy.rev.qa[1].sources[0]": {
       "h": "19563184253d",
@@ -342,8 +342,8 @@
       "t": "Ist OpenWhispr kostenlos?"
     },
     "alt:wispr-flow:app:openwhispr.rev.qa[0].a": {
-      "h": "7aaa94777af2",
-      "t": "**Ja für die quelloffene App.** OpenWhispr 1.12.8 (24. Dezember 2026) ist auf GitHub MIT-lizenziert, mit etwa 14,000 Sternen, als wir am 26. Dezember 2026 prüften. Cloud-Anbieter berechnen ihre eigenen Minuten."
+      "h": "727b4f4091fb",
+      "t": "**Ja, wenn Sie ein lokales Modell verwenden.** Cloud-Anbieter können Gebühren für die Transkription erheben."
     },
     "alt:wispr-flow:app:openwhispr.rev.qa[0].sources[0]": {
       "h": "504474788075",
@@ -354,8 +354,8 @@
       "t": "Funktioniert OpenWhispr offline?"
     },
     "alt:wispr-flow:app:openwhispr.rev.qa[1].a": {
-      "h": "471e116840cd",
-      "t": "**Ja, mit lokalen Modellen.** Sein Hersteller sagt, lokale Transkription bedeutet, Ihr Audio verlässt Ihr Gerät nie. Cloud-Verarbeitung ist eine separate, optionale Wahl. Unter Linux mit synthetischer Sprache über ein virtuelles Mikrofon fügte seine On-Device-Route in beiden Zielen am Cursor ein und kam mit getrenntem Netzwerk Wort für Wort gleich heraus. Seine Cloud-Route braucht ein Konto und wurde nicht getestet."
+      "h": "d104eba48fbd",
+      "t": "**Ja.** Wählen Sie ein lokales Modell und laden Sie es herunter, bevor Sie offline gehen. Wir haben unter Linux bei getrennter Internetverbindung in ein Dokument und einen E-Mail-Entwurf diktiert. Cloud-Transkription erfordert eine Verbindung und ein Konto."
     },
     "alt:wispr-flow:app:openwhispr.rev.qa[1].sources[0]": {
       "h": "504474788075",
