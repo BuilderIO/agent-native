@@ -92,9 +92,6 @@ export const syncthing: AppGuide = {
   studies: {},
   method: [
     [
-      "We removed Dropbox’s Development grade because we couldn’t confirm whether its file sync app changed in July, August or September.",
-    ],
-    [
       "We used a script to set up two local copies of Syncthing 2.2.0 on one Mac. We checked ignore rules in one of the three shared folders.\n\nSyncthing listed one version each for the caption and the deleted JPEG. We didn’t restore either file.\n\nThe feature table draws on Syncthing’s documentation and Dropbox’s help and pricing pages.",
     ],
     [

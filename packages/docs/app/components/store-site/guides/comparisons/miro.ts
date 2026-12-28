@@ -331,10 +331,10 @@ export const miro: GuideData = {
       "https://plus.excalidraw.com/docs/self-hosting/excalidraw-open-source-selfhosting",
     ],
     [
-      "What did Miro announce about Bending Spoons?",
-      "Miro announced in September 2026 that it had agreed to be acquired by Bending Spoons.",
-      "Miro’s announcement",
-      "https://miro.com/blog/miro-bending-spoons/",
+      "Who owns Miro?",
+      "Bending Spoons bought Miro on October 26, 2026.",
+      "Bending Spoons’ acquisition announcement",
+      "https://investors.bendingspoons.com/newsroom/bending-spoons-completes-the-acquisition-of-miro",
     ],
     [
       "What about tldraw as a Miro alternative?",
