@@ -221,8 +221,8 @@
       "t": "Excalidraw から送る PNG を編集し続けられますか？"
     },
     "alt:tldraw:app:excalidraw.rev.qa[1].a": {
-      "h": "655fda9cebb8",
-      "t": "PNGメニューには「Include drawing data」があります。書き出したPNGを編集用に再オープンできるかどうかは確認していません。"
+      "h": "84f326d80395",
+      "t": "**はい、書き出し時に図を埋め込めば編集できます。** Linux上のセルフホストWebアプリで Embed scene をオンにし、書き出したPNGを空のExcalidrawキャンバスにドロップしたところ、テキストの編集と長方形の移動を別々に行えました。Embed scene をオフにすると、図は1枚の画像として動きました。"
     },
     "alt:tldraw:app:excalidraw.rev.qa[1].sources[0]": {
       "h": "9303c16b6f7a",
