@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "affine-reminders",
+  "app": "affine",
+  "title": "Remind me",
+  "description": "Get a reminder about any line or to-do, while AFFiNE is open or when you return.",
+  "summary": "Get a reminder about any line or to-do, while AFFiNE is open or when you return.",
+  "base": "c74befc12203a9655b3317c75fb497005a045254",
+  "version": 1,
+  "defaultOn": false,
+  "icon": "assets/icon.svg",
+  "promoTile": "assets/preview-1.webp",
+  "screenshots": ["assets/preview-1.webp", "assets/preview-2.webp"],
+  "author": "Agent Native",
+  "kind": "source",
+  "metadata": {
+    "intent": "Add Remind me to the slash menu. Keep reminders outside the docs, announce each one once, show missed ones at the next open, and list them in the sidebar only when there are any."
+  }
+}

@@ -1,5 +1,7 @@
 import actualBalances from "../../../mods/actual-budget/actual-budget-check-balances/mod.json" with { type: "json" };
 import actualRepeats from "../../../mods/actual-budget/actual-budget-find-repeats/mod.json" with { type: "json" };
+import affineExport from "../../../mods/affine/affine-export-markdown/mod.json" with { type: "json" };
+import affineReminders from "../../../mods/affine/affine-reminders/mod.json" with { type: "json" };
 import cadcraftGroupCircles from "../../../mods/cadcraft/cadcraft-group-circles/mod.json" with { type: "json" };
 import cadcraftTotalPaths from "../../../mods/cadcraft/cadcraft-total-paths/mod.json" with { type: "json" };
 import deckcraftEstimatePacing from "../../../mods/deckcraft/deckcraft-estimate-pacing/mod.json" with { type: "json" };
@@ -188,6 +190,14 @@ export const sourcePackages = {
   "actual-budget-find-repeats": {
     manifest: actualRepeats,
     patchId: "5cd5d1f24c7e41a5e26d9ac0f2ebc981f10f4576ab6d547863b1d616d5d47ca0",
+  },
+  "affine-export-markdown": {
+    manifest: affineExport,
+    patchId: "dd41288ae41ebbacc43ea48032c068bfce5acd56a7bdee6b092b7bfc6463c3a9",
+  },
+  "affine-reminders": {
+    manifest: affineReminders,
+    patchId: "24c49b8e8777e211c6552ec779999caf81f59fcd644a2864e8f29e82e0837b59",
   },
   "pireel-import-captions": {
     manifest: pireelImport,
