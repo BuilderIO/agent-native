@@ -197,8 +197,8 @@
       "t": "可以重新打开旧工作流吗？"
     },
     "rev:comfyui:story:recipe-in-picture.b[0].t[0]": {
-      "h": "58f98eee4cde",
-      "t": "**是的，将 ComfyUI PNG 拖到画布上即可还原其工作流**，前提是文件中仍保留元数据。有用户表示，只要把文档中的截图拖进编辑器，就能加载完整布局。我们把保存好的 PNG 拖到空白画布上，六个框就连同各自的设置一起恢复了，在点击 Run 之前结果框都是空的。"
+      "h": "f1c0ffc3c764",
+      "t": "**把 ComfyUI 的原始 PNG 拖到画布上。** 只要工作流元数据完整，步骤和设置就会恢复。重新运行工作流才能看到结果。"
     },
     "rev:comfyui:story:many-pictures.heading": {
       "h": "f3d97cefe0d2",
