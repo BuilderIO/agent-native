@@ -131,6 +131,8 @@ export function PictureDialog({
             key={src}
             src={src}
             alt={alt}
+            loading="lazy"
+            decoding="async"
             referrerPolicy="no-referrer"
             className="min-h-0 max-h-full min-w-0 max-w-full place-self-center rounded-lg object-contain"
           />
