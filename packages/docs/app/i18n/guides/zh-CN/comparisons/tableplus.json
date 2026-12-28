@@ -669,8 +669,8 @@
       "t": "**如果 TablePlus 免费版的两个标签页已不够用，**并且你想要更丰富的功能（包括 PostgreSQL 可视化查询计划），可以切换到 DBeaver。\n\n**如果你想在一个应用中使用 MongoDB、Redis 和免费图表，**而且不需要 iPhone 应用或实时仪表板，可以切换到 DbGate。\n\n**如果你已经付费且用得顺手，**或者正在使用它的 iPhone 应用或依赖它的实时仪表板，可以继续使用 TablePlus。"
     },
     "cmp:tableplus:method": {
-      "h": "89f6bc1702d4",
-      "t": "DBeaver 中每项仅在付费版本提供的功能，在 DBeaver Community 的评分中计半分。未经测试的功能、价格、许可证和支持的数据库信息来自各应用的文档、价格页面和公开源代码（包括 DbGate 7.4.0）。"
+      "h": "5d64b92e22fc",
+      "t": "需要单独付费版本的功能不计分。DBeaver Community 在数据对比项获得半分，因为 Compare results 模组只检查两个已打开结果中已加载的行。未测试的功能、价格、许可证和受支持数据库的详细信息来自各应用的文档、定价页面和公开源代码（包括 DbGate 7.4.0）。"
     },
     "cmp:tableplus:row:browse-tables.note": {
       "h": "8d953380e58f",

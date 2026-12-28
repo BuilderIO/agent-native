@@ -405,8 +405,8 @@
       "t": "Substance 3D Painter 中一台绿色绘画机器和几罐颜料，左侧显示材质，右侧显示图层"
     },
     "orig:substance-3d-painter:perf.summary": {
-      "h": "3f35c6417dbc",
-      "t": "**TextureCraft 创建项目和烘焙贴图都比 Substance 3D Painter 快。** Painter 导出纹理只用了大约一半的时间。\n\n我们计时测试的是 TextureCraft 0.7.4 Mac 应用。Get 打开的是 0.7.3 网页版，我们尚未对其进行计时测试。"
+      "h": "4dcd8d06e34a",
+      "t": "**TextureCraft 创建项目和烘焙贴图都比 Substance 3D Painter 快。** Painter 导出纹理只用了大约一半的时间。\n\n该速度评级针对 TextureCraft 的 Mac 应用 0.7.4 版。Get 打开的是 0.7.3 网页版，目前尚无速度评级。"
     },
     "orig:substance-3d-painter:perf.scope": {
       "h": "9da785302ae0",
@@ -521,8 +521,8 @@
       "t": "**早期版本仍有不够成熟的地方。**一位用户觉得一些关键笔刷控件很难找到，另一位用户则遇到 Windows 启动崩溃；后续更新移除了一个疑似相关的内存检查。"
     },
     "cmp:substance-3d-painter:trial.summary": {
-      "h": "3f35c6417dbc",
-      "t": "**TextureCraft 创建项目和烘焙贴图都比 Substance 3D Painter 快。** Painter 导出纹理只用了大约一半的时间。\n\n我们计时测试的是 TextureCraft 0.7.4 Mac 应用。Get 打开的是 0.7.3 网页版，我们尚未对其进行计时测试。"
+      "h": "4dcd8d06e34a",
+      "t": "**TextureCraft 创建项目和烘焙贴图都比 Substance 3D Painter 快。** Painter 导出纹理只用了大约一半的时间。\n\n该速度评级针对 TextureCraft 的 Mac 应用 0.7.4 版。Get 打开的是 0.7.3 网页版，目前尚无速度评级。"
     },
     "cmp:substance-3d-painter:trial.method": {
       "h": "9305d5f3d94f",

@@ -329,8 +329,8 @@
       "t": "Um material de pedra no Substance 3D Designer, mostrado como blocos conectados, em um cilindro e como imagem plana"
     },
     "orig:substance-3d-designer:perf.summary": {
-      "h": "89fdb46196e6",
-      "t": "**No Mac, o Material Maker foi o que abriu o grafo e mostrou uma mudança mais rápido.** O Designer salvou os três mapas em menos de um segundo, enquanto o MaterialCraft levou cerca de dois e o Material Maker cerca de onze.\n\nCronometramos o aplicativo para Mac do MaterialCraft 0.5.0. O Get abre a versão web, também 0.5.0, que não cronometramos neste Mac."
+      "h": "97db985c314f",
+      "t": "**No Mac, o Material Maker foi o que abriu o grafo e mostrou uma mudança mais rápido.** O Designer salvou os três mapas em menos de um segundo, enquanto o MaterialCraft levou cerca de dois e o Material Maker cerca de onze.\n\nA nota de velocidade é do aplicativo para Mac do MaterialCraft. O Get abre a versão web. Ambas são 0.5.0, mas apenas o aplicativo para Mac participou desta comparação."
     },
     "orig:substance-3d-designer:perf.scope": {
       "h": "954b97b45b2a",
@@ -457,8 +457,8 @@
       "t": "GitHub, 2026"
     },
     "cmp:substance-3d-designer:trial.summary": {
-      "h": "89fdb46196e6",
-      "t": "**No Mac, o Material Maker foi o que abriu o grafo e mostrou uma mudança mais rápido.** O Designer salvou os três mapas em menos de um segundo, enquanto o MaterialCraft levou cerca de dois e o Material Maker cerca de onze.\n\nCronometramos o aplicativo para Mac do MaterialCraft 0.5.0. O Get abre a versão web, também 0.5.0, que não cronometramos neste Mac."
+      "h": "97db985c314f",
+      "t": "**No Mac, o Material Maker foi o que abriu o grafo e mostrou uma mudança mais rápido.** O Designer salvou os três mapas em menos de um segundo, enquanto o MaterialCraft levou cerca de dois e o Material Maker cerca de onze.\n\nA nota de velocidade é do aplicativo para Mac do MaterialCraft. O Get abre a versão web. Ambas são 0.5.0, mas apenas o aplicativo para Mac participou desta comparação."
     },
     "cmp:substance-3d-designer:trial.method": {
       "h": "af0fcd11525d",

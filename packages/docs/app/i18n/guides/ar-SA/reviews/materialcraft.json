@@ -81,8 +81,8 @@
       "t": "كتل متصلة وبلاطة خضراء مزججة على مكعّب مستدير في MaterialCraft على Mac"
     },
     "rev:materialcraft:perf": {
-      "h": "89fdb46196e6",
-      "t": "**كان Material Maker الأسرع على Mac في فتح المخطط وإظهار التغيير.** حفظ Designer الخرائط الثلاث في أقل من ثانية، بينما استغرق MaterialCraft نحو ثانيتين وMaterial Maker نحو إحدى عشرة ثانية.\n\nقِسنا وقت تطبيق MaterialCraft 0.5.0 لنظام Mac. يفتح Get نسخة الويب، وهي أيضاً 0.5.0، ولم نقِس وقتها على جهاز Mac هذا."
+      "h": "97db985c314f",
+      "t": "**كان Material Maker الأسرع على Mac في فتح المخطط وإظهار التغيير.** حفظ Designer الخرائط الثلاث في أقل من ثانية، بينما استغرق MaterialCraft نحو ثانيتين وMaterial Maker نحو إحدى عشرة ثانية.\n\nتقييم السرعة خاص بتطبيق MaterialCraft لنظام Mac. يفتح Get نسخة الويب. كلاهما بالإصدار 0.5.0، لكن تطبيق Mac فقط هو الذي دخل في هذه المقارنة."
     },
     "rev:materialcraft:method[0][0]": {
       "h": "1692883ed0a6",
@@ -385,8 +385,8 @@
       "t": "مادة حجرية في Substance 3D Designer، معروضة كوحدات مترابطة، وعلى أسطوانة، وكصورة مسطحة"
     },
     "orig:substance-3d-designer:perf.summary": {
-      "h": "89fdb46196e6",
-      "t": "**كان Material Maker الأسرع على Mac في فتح المخطط وإظهار التغيير.** حفظ Designer الخرائط الثلاث في أقل من ثانية، بينما استغرق MaterialCraft نحو ثانيتين وMaterial Maker نحو إحدى عشرة ثانية.\n\nقِسنا وقت تطبيق MaterialCraft 0.5.0 لنظام Mac. يفتح Get نسخة الويب، وهي أيضاً 0.5.0، ولم نقِس وقتها على جهاز Mac هذا."
+      "h": "97db985c314f",
+      "t": "**كان Material Maker الأسرع على Mac في فتح المخطط وإظهار التغيير.** حفظ Designer الخرائط الثلاث في أقل من ثانية، بينما استغرق MaterialCraft نحو ثانيتين وMaterial Maker نحو إحدى عشرة ثانية.\n\nتقييم السرعة خاص بتطبيق MaterialCraft لنظام Mac. يفتح Get نسخة الويب. كلاهما بالإصدار 0.5.0، لكن تطبيق Mac فقط هو الذي دخل في هذه المقارنة."
     },
     "orig:substance-3d-designer:perf.scope": {
       "h": "954b97b45b2a",

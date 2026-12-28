@@ -669,8 +669,8 @@
       "t": "**무료 TablePlus의 탭 두 개로 부족해졌고** 더 깊이 있는 기능, 특히 시각적인 PostgreSQL 쿼리 계획이 필요하다면 DBeaver로 전환하세요.\n\n**MongoDB, Redis, 무료 다이어그램을 한 앱에서 사용하고 싶고** iPhone 앱이나 실시간 대시보드가 필요하지 않다면 DbGate로 전환하세요.\n\n**이미 결제했고 만족스럽게 사용 중이거나** iPhone 앱을 쓰거나 실시간 대시보드에 의존한다면 TablePlus를 계속 사용하세요."
     },
     "cmp:tableplus:method": {
-      "h": "89f6bc1702d4",
-      "t": "DBeaver 유료 버전에서만 제공되는 각 기능은 DBeaver Community에 0.5점을 줍니다. 테스트하지 않은 기능, 가격, 라이선스, 지원 데이터베이스 정보는 각 앱의 문서와 가격 페이지, 공개 소스 코드(DbGate 7.4.0 포함)를 참고했습니다."
+      "h": "5d64b92e22fc",
+      "t": "별도의 유료 에디션이 필요한 기능은 점수를 받지 못합니다. DBeaver Community는 Compare results 모드가 열려 있는 두 결과에 불러온 행만 비교하기 때문에 데이터 비교 항목에서 절반의 점수를 받습니다. 테스트하지 않은 기능, 가격, 라이선스, 지원 데이터베이스 정보는 각 앱의 문서, 가격 페이지, 공개 소스 코드(DbGate 7.4.0 포함)를 참고했습니다."
     },
     "cmp:tableplus:row:browse-tables.note": {
       "h": "8d953380e58f",

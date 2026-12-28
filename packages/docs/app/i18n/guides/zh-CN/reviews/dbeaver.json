@@ -873,8 +873,8 @@
       "t": "DataGrip 没有 PostgreSQL 调试器。免费版 DBeaver 需要安装扩展，且你的服务器也需要安装对应扩展。"
     },
     "rev:dbeaver:method[3][0]": {
-      "h": "4a2958369d36",
-      "t": "在 DBeaver 中仅限付费版提供的每项功能，DBeaver Community 版得半分。"
+      "h": "a58df6eb1851",
+      "t": "需要单独付费版本的功能不计分。DBeaver Community 在数据对比项获得半分，因为 Compare results 模组只检查两个已打开结果中已加载的行。"
     },
     "rev:dbeaver:compat.table.row[3].c[0]": {
       "h": "237ae23382a2",
