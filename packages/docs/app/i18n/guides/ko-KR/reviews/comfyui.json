@@ -535,6 +535,22 @@
     "rev:comfyui:story:boxes.clip.alt": {
       "h": "aa85733958a4",
       "t": "CPU 루프백의 ComfyUI 0.50.0 프런트엔드 1.62.4에서 합성 정원 이미지 워크플로를 보여주며 가운데 Upscale Image 상자를 512에서 1024로 스크럽하고 오른쪽으로 끌었다 돌아와도 링크가 연결된 상태이며, 512를 다시 입력하면 시작 워크플로로 복원됩니다"
+    },
+    "rev:comfyui:story:many-pictures.b[2].img[0].alt": {
+      "h": "5931a4b655de",
+      "t": "리사이즈 전 1200x900의 합성 제품 사진 네 장(파란 머그, 앰버 램프, 세이지 볼, 클레이 화병)을 보여주는 2x2 컨택트 시트"
+    },
+    "rev:comfyui:story:many-pictures.b[2].img[0].detail": {
+      "h": "f9da0e72d683",
+      "t": "1200x900 원본"
+    },
+    "rev:comfyui:story:many-pictures.b[2].img[1].alt": {
+      "h": "79e886d4b40c",
+      "t": "LoadImage, ImageScale, SaveImage 노드를 사용하는 ComfyUI 로컬 API 일괄 리사이즈 워크플로를 실행하고 모델 다운로드 없이 600x450이 된 같은 합성 제품 사진 네 장의 2x2 컨택트 시트"
+    },
+    "rev:comfyui:story:many-pictures.b[2].img[1].detail": {
+      "h": "3fb0cf8301a2",
+      "t": "ComfyUI API 600x450"
     }
   }
 }
