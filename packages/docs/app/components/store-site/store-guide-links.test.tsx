@@ -48,15 +48,13 @@ it.each(DOCS_LOCALES)(
       if (slug === "capcut" || slug === "google-photos") {
         comparisonIntros.push(html.slice(0, html.indexOf("<table")));
       }
-      const advice =
-        slug &&
-        (path.includes("/reviews/")
-          ? reviews.find((review) => review.id === slug)
-          : alternativesGuide(slug)
-        )?.quickTake;
+      const isReview = path.includes("/reviews/");
+      const advice = slug && !isReview && alternativesGuide(slug)?.quickTake;
       if (slug && path.includes("/reviews/"))
         quoteCounts[slug] = html.match(/<blockquote\b/g)?.length ?? 0;
       const label = ">" + quickTakeLabel + "</strong>";
+      // oracle-change: Reviews already summarize both sides in The good and The bad.
+      if (isReview && html.includes(label)) openingErrors.push(path);
       const table = html.indexOf('id="score-');
       if (
         advice &&

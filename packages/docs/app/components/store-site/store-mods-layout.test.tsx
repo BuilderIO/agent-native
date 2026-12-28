@@ -50,11 +50,8 @@ function expectFourLarge(page: ParentNode, list: readonly Mod[]) {
   const large = shown("large");
   const rows = shown("rows");
   expect(large.length).toBeLessThanOrEqual(4);
-  // oracle-change: A review shows one mod's video above the list, so one fewer can be large there.
-  const example = page.querySelectorAll("[data-mod-example]").length;
-  expect(large.length).toBeGreaterThanOrEqual(
-    list.length > 4 ? 4 - example : 0,
-  );
+  // oracle-change: All mod cards now appear together in the Mods section.
+  if (list.length > 4) expect(large).toHaveLength(4);
   // oracle-change: The mods that were icons are rows with a name, a summary and a button.
   expect(rows).toHaveLength(list.length - large.length);
   for (const row of rows) {

@@ -1448,9 +1448,6 @@ const deDE = {
     photocraftIntro:
       "Bearbeite Fotos mit Ebenen und Masken. Ergänze PhotoCraft in Agent-Native um eine verschiebbare Trennlinie, um deine Änderungen mit einer früheren Version zu vergleichen.",
     modDetail: {
-      modRequest:
-        "Bitten Sie Ihren Agenten: „Füge die Mod {{mod}} zu {{app}} hinzu.“",
-      customizeQuestion: "Kann ich die App anpassen?",
       about: "Über {{app}}",
       more: "Weitere Mods für {{app}}",
       alternativeInfo:
@@ -4937,13 +4934,12 @@ const deDE = {
     seeAllMods: "Alle Mods anzeigen",
     whatAreMods: "Was sind Mods?",
     modIntroTarget:
-      "In der Agent-Native Desktop-App kannst du die KI um Änderungen an {{name}} bitten. Um einen vorhandenen Mod zu verwenden, öffne unten einen Mod und lade ihn über seine Seite herunter. Für beides wird ein mit der App verbundenes KI-Konto benötigt.",
+      "Beschreibe, was du in {{name}} **ergänzen oder ändern** möchtest. Agent-Native erstellt dafür einen Mod. Du kannst auch unten einen **Mod aus der Community installieren**.",
     modIntroExisting:
-      "Öffne unten einen Mod und lade ihn in der Agent-Native Desktop-App herunter. Du benötigst ein mit der App verbundenes KI-Konto.",
-    modIntroPaused:
-      "Mods laufen in der Agent-Native Desktop-App mit einem verbundenen KI-Konto.",
+      "Mit Community-Mods in Agent-Native kannst du **Funktionen hinzufügen**.",
+    modIntroPaused: "Mods laufen in Agent-Native.",
     modIntroUnavailable:
-      "In der Agent-Native Desktop-App kannst du die KI um Änderungen an {{name}} bitten, mit einem verbundenen KI-Konto. Die Mods unten sind noch nicht zur Installation verfügbar.",
+      "Beschreibe in Agent-Native, welche **Funktion du zu {{name}} hinzufügen** möchtest. Die folgenden Mods lassen sich noch nicht installieren.",
   },
   guideSections: {
     downloadMeasurements: "{{count}} Messwerte herunterladen (CSV)",

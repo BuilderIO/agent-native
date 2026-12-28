@@ -1428,8 +1428,6 @@ const enUS = {
     photocraftIntro:
       "Edit photos with layers and masks. Customize PhotoCraft in Agent-Native with a draggable divider that compares your edits with an earlier version.",
     modDetail: {
-      modRequest: "Ask your agent, “Add the {{mod}} mod to {{app}}.”",
-      customizeQuestion: "Can I change it?",
       // i18n-copy-ignore: Japanese, Korean and Chinese already say "About"; the other locales change here too
       about: "About {{app}}",
       more: "More mods for {{app}}",
@@ -4830,13 +4828,11 @@ const enUS = {
     seeAllMods: "See all mods",
     whatAreMods: "What are mods?",
     modIntroTarget:
-      "In the Agent-Native desktop app, you can ask AI for changes to {{name}}. To use an existing mod, open one below and get it from its page. Both need an AI account connected to the app.",
-    modIntroExisting:
-      "Open a mod below and get it in the Agent-Native desktop app. You’ll need an AI account connected to the app.",
-    modIntroPaused:
-      "Mods run in the Agent-Native desktop app with an AI account connected.",
+      "Describe what you want to **add or change** in {{name}}, and Agent-Native will build a mod for you. You can also **install a community mod** below.",
+    modIntroExisting: "**Add features** with community mods in Agent-Native.",
+    modIntroPaused: "Mods run in Agent-Native.",
     modIntroUnavailable:
-      "In the Agent-Native desktop app, you can ask AI for changes to {{name}}, with an AI account connected. The mods below aren’t available to install yet.",
+      "Describe a feature you want to **add to {{name}}** in Agent-Native. The mods below aren’t available to install yet.",
   },
   guideSections: {
     downloadMeasurements: "Download {{count}} measurements (CSV)",

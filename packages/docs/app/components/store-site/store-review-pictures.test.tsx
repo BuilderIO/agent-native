@@ -60,18 +60,8 @@ it.each(reviews)(
     const page = show(review);
     const gallery = find(page, "#interface");
     expect(page.querySelector('img[src*="photocraft-brush"]')).toBeNull();
-    for (const example of page.querySelectorAll("[data-mod-example]")) {
-      const poster = find(example, "img").getAttribute("src");
-      expect(find(example, "a").getAttribute("href")).toContain(
-        example.getAttribute("data-mod-example"),
-      );
-      expect(example.querySelector("video")).not.toBeNull();
-      expect(
-        [...page.querySelectorAll("#mods img")].map((img) =>
-          img.getAttribute("src"),
-        ),
-      ).not.toContain(poster);
-    }
+    // oracle-change: A single mod should never precede the feature comparison.
+    expect(page.querySelector("[data-mod-example]")).toBeNull();
     const rendered = [
       ...gallery.querySelectorAll("button[aria-label], img[alt]"),
     ].map((el) => el.getAttribute("aria-label") ?? el.getAttribute("alt"));

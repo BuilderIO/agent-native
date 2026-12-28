@@ -1445,8 +1445,6 @@ const ptBR = {
     photocraftIntro:
       "Edite fotos com camadas e máscaras. No Agent-Native, adicione ao PhotoCraft uma divisória que você pode arrastar para comparar suas edições com uma versão anterior.",
     modDetail: {
-      modRequest: "Peça ao seu agente: “Adicione o mod {{mod}} ao {{app}}.”",
-      customizeQuestion: "Posso personalizar o aplicativo?",
       about: "Sobre {{app}}",
       more: "Mais mods para {{app}}",
       alternativeInfo:
@@ -4903,13 +4901,12 @@ const ptBR = {
     seeAllMods: "Ver todos os mods",
     whatAreMods: "O que são mods?",
     modIntroTarget:
-      "No app para desktop do Agent-Native, você pode pedir à IA alterações em {{name}}. Para usar um mod existente, abra um abaixo e obtenha-o na página dele. Ambos precisam de uma conta de IA conectada ao app.",
+      "Descreva o que você quer **adicionar ou alterar** no {{name}} e o Agent-Native criará um mod para você. Você também pode **instalar um mod da comunidade** abaixo.",
     modIntroExisting:
-      "Abra um mod abaixo e obtenha-o no app para desktop do Agent-Native. Você precisará de uma conta de IA conectada ao app.",
-    modIntroPaused:
-      "Os mods funcionam no app para desktop do Agent-Native com uma conta de IA conectada.",
+      "**Adicione recursos** com mods da comunidade no Agent-Native.",
+    modIntroPaused: "Os mods funcionam no Agent-Native.",
     modIntroUnavailable:
-      "No app para desktop do Agent-Native, você pode pedir à IA alterações em {{name}}, com uma conta de IA conectada. Os mods abaixo ainda não estão disponíveis para instalação.",
+      "Descreva no Agent-Native o recurso que você quer **adicionar ao {{name}}**. Ainda não é possível instalar os mods abaixo.",
   },
   guideSections: {
     downloadMeasurements: "Baixar {{count}} medições (CSV)",

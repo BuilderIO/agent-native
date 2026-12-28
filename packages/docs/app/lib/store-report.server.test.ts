@@ -372,11 +372,10 @@ it("keeps every review complete, with its pictures and Markdown edition", () => 
   ]);
   expect(missingPictures(reviews)).toEqual([]);
   for (const review of reviews) {
-    if (!review.quickTake) continue;
+    // oracle-change: Individual reviews use The good and The bad. Comparisons keep Quick take.
     const page = pages.find(({ path }) => path === review.path);
-    expect(page?.markdown).toContain(
-      "## Quick take\n\n" + review.quickTake + "\n\n## Grades",
-    );
+    expect(page?.markdown).toContain("## Grades");
+    expect(page?.markdown).not.toContain("## Quick take");
   }
   const zen = pages.find(({ path }) => path === "/apps/reviews/zen/");
   assert.isDefined(zen);

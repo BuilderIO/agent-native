@@ -201,7 +201,8 @@ describe("store Highlights and plain-text stripping", () => {
     }
   });
 
-  it("includes the Desktop + AI account note above Mods in listing Markdown and on notecraft/lightcraft web pages", () => {
+  // oracle-change: Connection requirements belong in setup.
+  it("describes mods without an account prompt above Mods in listing Markdown and on notecraft/lightcraft web pages", () => {
     const pages = new Map(
       buildStorePages("true").map((page) => [page.path, page.markdown]),
     );
@@ -211,8 +212,8 @@ describe("store Highlights and plain-text stripping", () => {
       assert.isDefined(md);
       const modsSection = md.split("## Mods\n\n").at(1) ?? "";
       const beforeBullets = modsSection.split("\n- ").at(0) ?? "";
-      expect(beforeBullets).toContain("Agent-Native desktop app");
-      expect(beforeBullets).toContain("AI account");
+      expect(beforeBullets).toContain("Agent-Native");
+      expect(beforeBullets).not.toContain("AI account");
     }
 
     for (const id of ["notecraft", "lightcraft"]) {
@@ -230,8 +231,8 @@ describe("store Highlights and plain-text stripping", () => {
       );
       const modsSection =
         html.split('id="mods"').at(1)?.split("</section>").at(0) ?? "";
-      expect(modsSection).toContain("Agent-Native desktop app");
-      expect(modsSection).toContain("AI account");
+      expect(modsSection).toContain("Agent-Native");
+      expect(modsSection).not.toContain("AI account");
       expect(modsSection.includes(enUS.store.getPaused)).toBe(
         id === "lightcraft",
       );
