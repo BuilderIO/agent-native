@@ -793,8 +793,8 @@
       "t": "LibreOffice Calc 的速度評級來自我們與 Excel 的測試。Google Sheets 未包含在該測試中。"
     },
     "cmp:google-sheets:speed[GridCraft]": {
-      "h": "a9aac53f0026",
-      "t": "GridCraft 的速度等級來自我們與 Excel 的對比測試。其網頁版也參與了我們與 Google Sheets 的獨立測試。此評級針對 GridCraft 的 Mac 應用程式，來自我們 12 月 22 日與 Excel 和 LibreOffice Calc 一起做的測試。"
+      "h": "2878ce38b1e8",
+      "t": "GridCraft 的速度評級來自我們與 Excel 的對比測試。其網頁版也在我們與 Google Sheets 的單獨測試中執行過。這項評級涵蓋在 GridCraft 網頁版中的開啟、貼上與儲存，不包含重新計算、篩選、排序和 PivotTable。在 GridCraft 中貼上大型表格之前，請將 Agent-Native Desktop 更新至 0.2.2395 或更新版本。在舊版本中，使用 Command-V 貼上可能會缺少大部分列，而且不會顯示任何錯誤。"
     },
     "alt:google-sheets:app:libreoffice.slides[1].alt": {
       "h": "39ac72f3ca9c",
@@ -813,8 +813,8 @@
       "t": "此評級涵蓋在 Chrome 中重新計算、貼上和排序一個 120,000 列的 Excel 試算表。Google Sheets 在線上執行，GridCraft 的網頁版則在本機 Mac 上執行。"
     },
     "cmp:google-sheets:trial.gn[GridCraft]": {
-      "h": "66f0d56e77b8",
-      "t": "GridCraft 網頁版也參加了這次測試。表中顯示的是其 Mac 應用程式在我們的 Excel 測試中得到的評級。"
+      "h": "53ee0af18f77",
+      "t": "GridCraft 網頁版也參加了這次測試。表中顯示的是其在我們的 Excel 測試中得到的評級。"
     },
     "cmp:google-sheets:add[1].summary": {
       "h": "96d09bd4763d",

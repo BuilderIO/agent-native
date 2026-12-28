@@ -793,8 +793,8 @@
       "t": "Die Geschwindigkeitsnote von LibreOffice Calc stammt aus unserem Test gegen Excel. Google Sheets war in diesem Test nicht dabei."
     },
     "cmp:google-sheets:speed[GridCraft]": {
-      "h": "a9aac53f0026",
-      "t": "Die Geschwindigkeitsnote von GridCraft stammt aus unserem Test gegen Excel. Seine Web-Edition lief auch in unserem separaten Test gegen Google Sheets. Diese Note gilt für die Mac-App von GridCraft und stammt aus unserem Test vom 22. Dezember mit Excel und LibreOffice Calc."
+      "h": "2878ce38b1e8",
+      "t": "Die Geschwindigkeitsnote von GridCraft stammt aus unserem Test gegen Excel. Seine Web-Edition lief auch in unserem separaten Test gegen Google Sheets. Diese Note umfasst das Öffnen, Einfügen und Speichern in der Web-Edition von GridCraft. Sie lässt das Neuberechnen, Filtern, Sortieren und PivotTables aus. Aktualisieren Sie Agent-Native Desktop auf 0.2.2395 oder neuer, bevor Sie große Tabellen in GridCraft einfügen. In älteren Versionen kann Command-V die meisten Zeilen auslassen, ohne dass eine Fehlermeldung erscheint."
     },
     "alt:google-sheets:app:libreoffice.slides[1].alt": {
       "h": "39ac72f3ca9c",
@@ -813,8 +813,8 @@
       "t": "Diese Note deckt das Neuberechnen, Einfügen und Sortieren einer Excel-Arbeitsmappe mit 120.000 Zeilen in Chrome ab. Google Sheets lief online und GridCrafts Web-Edition lief lokal auf dem Mac."
     },
     "cmp:google-sheets:trial.gn[GridCraft]": {
-      "h": "66f0d56e77b8",
-      "t": "Die Web-Edition von GridCraft lief auch in diesem Test. Die Tabelle zeigt die Note der Mac-App aus unserem Excel-Test."
+      "h": "53ee0af18f77",
+      "t": "Die Web-Edition von GridCraft lief auch in diesem Test. Die Tabelle zeigt ihre Note aus unserem Excel-Test."
     },
     "cmp:google-sheets:add[1].summary": {
       "h": "96d09bd4763d",
