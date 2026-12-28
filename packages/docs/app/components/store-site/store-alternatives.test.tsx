@@ -1261,7 +1261,9 @@ it.each(["tinypng", "lucidchart", "miro", "outlook"])(
     // oracle-change: Miro’s own board joins the two alternatives in the opening.
     expect(screenshots).toHaveLength(3);
     expect(
-      screenshots.some((shot) => shot.includes("miro-original-2026-12-28-nobar.png")),
+      screenshots.some((shot) =>
+        shot.includes("miro-original-2026-12-28-nobar.png"),
+      ),
     ).toBe(slug === "miro");
     expect(
       screenshots.some((shot) =>
