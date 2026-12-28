@@ -684,6 +684,15 @@ export const mermaidFlowchartEdit: StudyClip = {
   alt: "Mermaid Live Editor with a fictional three-lane flight delay flowchart where typing D --> E adds a cross-lane arrow from Notify gate agent to Post boarding time and rearranges the layout, then deleting the line restores the original diagram",
 };
 
+export const mermaidSequence: StudyClip = {
+  src: "/store-preview/guides/mermaid-review/mermaid-sequence.mp4?v=8e8c1de3d6",
+  poster:
+    "/store-preview/guides/mermaid-review/mermaid-sequence.webp?v=c199b0d741",
+  width: 1280,
+  height: 800,
+  alt: "Mermaid Live Editor with a fictional flight-delay sequence diagram where typing Gate->>Passengers: Boarding time adds a new handoff arrow and shifts the later Gate change message down, then deleting the line restores the original diagram",
+};
+
 export const storybookThemes: StudyClip = {
   src: "/store-preview/apps/storybook-clip.mp4?v=3539f714c1",
   poster: "/store-preview/apps/storybook-clip.webp?v=a8395b99ac",

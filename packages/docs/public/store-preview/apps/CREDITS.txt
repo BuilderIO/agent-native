@@ -3406,3 +3406,7 @@ guides/comfyui/comfyui-reopen-workflow.webp
 guides/code-server/code-server-quick-open.mp4
 guides/code-server/code-server-quick-open.webp
   code-server 4.151.0 on loopback with a synthetic slots workspace; Cmd+P Quick Open switches from slots.ts to SlotPicker.tsx.
+
+guides/mermaid-review/mermaid-sequence.mp4
+guides/mermaid-review/mermaid-sequence.webp
+  Mermaid Live Editor with a fictional flight-delay sequence diagram; transitions disabled before capture and sped up slightly from stepped captures.
