@@ -23,7 +23,7 @@ The mods list, mod page, app page, review and comparison page each have one shar
 
 When editing a guide or a new page, jump straight to each changed section without reading the introduction. Can a reader name the app, see what they gain, choose the right edition and take the first step? Follow the link and check the destination and the named control. Repeat on the relevant promotion, detail page, website and Desktop paths. Keep a limit beside the action only when it changes the choice or the next step. Put setup, versions, exact timings, counts, grade scope and test exceptions in expandable details. Keep attribution with the example it covers.
 
-Build each proposed how-to around a task the downloadable Agent-Native edition can complete. Install it through Get and verify the whole task in that edition. Use the shared Get dropdown with Get via Agent-Native and App only where applicable. Link the relevant full review in context.
+Build each proposed how-to around a task the downloadable Agent-Native edition can complete. Install it through Get and verify the whole task in that edition. Use the shared Get dropdown with Get via Agent-Native and App only where applicable. Link the relevant full review in context. Comparisons can include outside apps, even if they are unavailable through Get. Offer Get and review links only where supported. Fold useful examples from other editions into a comparison or FAQ and identify the edition used.
 
 Judge the words and the footage separately. A clear PhotoCraft demo still needs a label such as “Edit text in PhotoCraft” and a direct link to the standalone edition when that is the one readers need. Say what stayed editable in the finished example.
 
