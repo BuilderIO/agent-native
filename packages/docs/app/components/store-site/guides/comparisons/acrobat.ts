@@ -38,7 +38,7 @@ export const acrobat: GuideData = {
         name: "Change existing text",
         values: ["verified", "partial", "verified"],
         tested: [0, 1],
-        note: "In PdfCraft 0.23.2 in Agent-Native on a Mac, we typed inside a word and found the added letters in the saved PDF. Its command-line tool replaced a word in our test, but bullets and indents shifted on one page. It wouldn’t change a signed file. PdfCraft’s makers list reliable text editing as thin or missing. In Acrobat Pro, we replaced one word in ordinary text and the change stayed after saving and reopening, with the same line breaks. We didn’t try columns, tables or scanned pages. ONLYOFFICE’s PDF Editor has an Edit Text button that marks up text boxes for editing.",
+        note: "PdfCraft in Agent-Native saved the letters we added inside a word on a Mac. Its command-line tool replaced a word in our test, but bullets and indents shifted on one page. It wouldn’t change a signed file. PdfCraft’s makers list reliable text editing as thin or missing. In Acrobat Pro, we replaced one word in ordinary text and the change stayed after saving and reopening, with the same line breaks. We didn’t try columns, tables or scanned pages. ONLYOFFICE’s PDF Editor has an Edit Text button that marks up text boxes for editing.",
         sources: [
           "",
           "https://github.com/storytold/pdfcraft/blob/v0.23.2/README.md",

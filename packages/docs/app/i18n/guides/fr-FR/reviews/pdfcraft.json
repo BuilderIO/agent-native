@@ -285,8 +285,8 @@
       "t": "Puis-je corriger une coquille sans perturber la mise en page ?"
     },
     "rev:pdfcraft:story:edit-text.body": {
-      "h": "10ce6b62ba01",
-      "t": "Dans PdfCraft 0.23.2 dans Agent-Native sur un Mac, nous avons saisi du texte à l’intérieur d’un mot et retrouvé les lettres ajoutées dans le PDF enregistré. **Le remplacement d’un mot avec l’outil en ligne de commande a décalé les puces et les retraits sur notre page**, même si la police est restée la même. Si vous disposez du document d’origine, modifiez-le là-bas et générez un nouveau PDF.\n\nSur Mac, des cadres indiquent le texte modifiable. PdfCraft n’utilise que des polices sous licence ouverte installées sur votre ordinateur, le texte de remplacement peut donc avoir un aspect différent."
+      "h": "4e1fe805e6e6",
+      "t": "Sur Mac, PdfCraft dans Agent-Native a conservé les lettres ajoutées au milieu d’un mot. **Le remplacement d’un mot avec l’outil en ligne de commande a décalé les puces et les retraits sur notre page**, même si la police est restée la même. Si vous disposez du document d’origine, modifiez-le là-bas et générez un nouveau PDF.\n\nSur Mac, des cadres indiquent le texte modifiable. PdfCraft n’utilise que des polices sous licence ouverte installées sur votre ordinateur, le texte de remplacement peut donc avoir un aspect différent."
     },
     "rev:pdfcraft:story:edit-text.img[0].alt": {
       "h": "ca8eb72e99b9",
@@ -549,8 +549,8 @@
       "t": "Nous avons trouvé du texte dans les champs que nous avons vérifiés sur trois formulaires enregistrés. Nous n’avons pas vérifié chaque caractère. Il ne prend en charge que partiellement un ancien type de formulaire utilisé par certains gouvernements. Dans Acrobat Pro, le texte, la case à cocher et la sélection dans une liste d'un formulaire sont restés modifiables après enregistrement et réouverture."
     },
     "rev:pdfcraft:note:edit-text": {
-      "h": "5a07360e8dea",
-      "t": "Dans PdfCraft 0.23.2 dans Agent-Native sur un Mac, nous avons saisi du texte à l’intérieur d’un mot et retrouvé les lettres ajoutées dans le PDF enregistré. Avec l’outil en ligne de commande, remplacer un mot a décalé les puces et les retraits sur une page, et un fichier signé n'a pas pu être modifié du tout. Ses créateurs préviennent que la modification de texte est limitée. Dans Acrobat Pro, un changement d'un mot a conservé les mêmes sauts de ligne après réouverture. Les colonnes, les tableaux et les numérisations n'ont pas été essayés."
+      "h": "c68fc4987e44",
+      "t": "Sur Mac, PdfCraft dans Agent-Native a conservé les lettres ajoutées au milieu d’un mot. Avec l’outil en ligne de commande, remplacer un mot a décalé les puces et les retraits sur une page, et un fichier signé n'a pas pu être modifié du tout. Ses créateurs préviennent que la modification de texte est limitée. Dans Acrobat Pro, un changement d'un mot a conservé les mêmes sauts de ligne après réouverture. Les colonnes, les tableaux et les numérisations n'ont pas été essayés."
     },
     "rev:pdfcraft:note:review-comments": {
       "h": "f47430769771",

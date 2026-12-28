@@ -218,7 +218,7 @@ export const pdfcraft: AppGuide = {
       kind: "images",
       id: "edit-text",
       heading: "Can I fix a typo without disturbing the layout?",
-      body: "In PdfCraft 0.23.2 in Agent-Native on a Mac, we typed inside a word and found the added letters in the saved PDF. **Replacing one word with the command-line tool shifted the bullets and indents on our page**, even though the font stayed the same. If you have the original document, edit it there and make a fresh PDF.\n\nOn Mac, boxes mark the text you can edit. PdfCraft uses only openly licensed fonts installed on your computer, so the replacement can look different.",
+      body: "PdfCraft in Agent-Native saved the letters we added inside a word on a Mac. **Replacing one word with the command-line tool shifted the bullets and indents on our page**, even though the font stayed the same. If you have the original document, edit it there and make a fresh PDF.\n\nOn Mac, boxes mark the text you can edit. PdfCraft uses only openly licensed fonts installed on your computer, so the replacement can look different.",
       images: [
         {
           label: "PdfCraft",
@@ -311,7 +311,7 @@ export const pdfcraft: AppGuide = {
     "fill-forms":
       "We found text in the fields we checked on three saved forms. We didn’t verify every character. It only partly supports an older form type some governments use. In Acrobat Pro, the text, checkbox and list selection in one form stayed editable after saving and reopening.",
     "edit-text":
-      "In PdfCraft 0.23.2 in Agent-Native on a Mac, we typed inside a word and found the added letters in the saved PDF. With the command-line tool, replacing a word shifted bullets and indents on one page, and a signed file could not be edited at all. Its makers warn that text editing is limited. In Acrobat Pro, a one-word change kept the same line breaks after reopening. Columns, tables and scans were not tried.",
+      "PdfCraft in Agent-Native saved the letters we added inside a word on a Mac. With the command-line tool, replacing a word shifted bullets and indents on one page, and a signed file could not be edited at all. Its makers warn that text editing is limited. In Acrobat Pro, a one-word change kept the same line breaks after reopening. Columns, tables and scans were not tried.",
     "review-comments":
       "A note and a highlight added with PdfCraft’s command-line tool appeared in another PDF reader.",
     "organize-pages":

@@ -525,8 +525,8 @@
       "t": "我們在已登入 Acrobat Pro 時以及未登入免費 Acrobat Reader 時，以憑證簽署 PDF。重新在同一台 Mac 上開啟副本時，每款應用程式都將我們自己的簽名標為有效。\n\n收件者的 PDF 閱讀器可能不會信任你自行建立的憑證。\n\nPdfCraft 可以加入簽名，或以憑證簽署。另一個程式確認我們用 PdfCraft 命令列工具製作的簽名完好無損。\n\nONLYOFFICE 會將手繪、輸入或上傳的簽名以圖像形式插入。我們沒有找到在 ONLYOFFICE 中以憑證簽署 PDF 的文件。"
     },
     "cmp:acrobat:row:edit-text.note": {
-      "h": "004a0b9c7f3e",
-      "t": "在 Mac 上 Agent-Native 中的 PdfCraft 0.23.2 裡，我們在一個單字中輸入文字，並在儲存的 PDF 中找到新增的字母。它的命令列工具在測試中取代了一個詞，但有一頁的項目符號和縮排跑掉了。它無法修改已簽署的檔案。PdfCraft 的開發團隊將可靠的文字編輯列為有限或缺少的功能。在 Acrobat Pro 中，我們取代了一般文字中的一個詞，儲存並重新開啟後，變更仍保留，換行也相同。我們沒有測試欄、表格或掃描頁面。ONLYOFFICE 的 PDF Editor 有 Edit Text 按鈕，可標記文字方框以供編輯。"
+      "h": "761cddad086b",
+      "t": "在 Mac 的 Agent-Native 中，PdfCraft 保留了我們在單字中間加入的字母。它的命令列工具在測試中取代了一個詞，但有一頁的項目符號和縮排跑掉了。它無法修改已簽署的檔案。PdfCraft 的開發團隊將可靠的文字編輯列為有限或缺少的功能。在 Acrobat Pro 中，我們取代了一般文字中的一個詞，儲存並重新開啟後，變更仍保留，換行也相同。我們沒有測試欄、表格或掃描頁面。ONLYOFFICE 的 PDF Editor 有 Edit Text 按鈕，可標記文字方框以供編輯。"
     },
     "cmp:acrobat:row:review-comments.note": {
       "h": "ff071c15cb22",

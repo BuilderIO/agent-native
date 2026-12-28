@@ -285,8 +285,8 @@
       "t": "Posso corrigir um erro de digitação sem mexer no layout?"
     },
     "rev:pdfcraft:story:edit-text.body": {
-      "h": "10ce6b62ba01",
-      "t": "No PdfCraft 0.23.2 no Agent-Native em um Mac, digitamos dentro de uma palavra e encontramos as letras adicionadas no PDF salvo. **Substituir uma palavra com a ferramenta de linha de comando deslocou os marcadores e recuos da nossa página**, mesmo com a mesma fonte. Se você tem o documento original, edite-o nele e gere um novo PDF.\n\nNo Mac, as caixas marcam o texto que você pode editar. O PdfCraft usa apenas fontes com licença aberta instaladas no seu computador, então o texto substituído pode ficar diferente."
+      "h": "4e1fe805e6e6",
+      "t": "No Mac, o PdfCraft no Agent-Native salvou as letras que inserimos no meio de uma palavra. **Substituir uma palavra com a ferramenta de linha de comando deslocou os marcadores e recuos da nossa página**, mesmo com a mesma fonte. Se você tem o documento original, edite-o nele e gere um novo PDF.\n\nNo Mac, as caixas marcam o texto que você pode editar. O PdfCraft usa apenas fontes com licença aberta instaladas no seu computador, então o texto substituído pode ficar diferente."
     },
     "rev:pdfcraft:story:edit-text.img[0].alt": {
       "h": "ca8eb72e99b9",
@@ -549,8 +549,8 @@
       "t": "Encontramos texto nos campos que verificamos em três formulários salvos. Não verificamos cada caractere. Ele oferece apenas suporte parcial a um tipo de formulário mais antigo usado por alguns governos. No Acrobat Pro, o texto, a caixa de seleção e a seleção de lista em um formulário continuaram editáveis depois de salvar e reabrir."
     },
     "rev:pdfcraft:note:edit-text": {
-      "h": "5a07360e8dea",
-      "t": "No PdfCraft 0.23.2 no Agent-Native em um Mac, digitamos dentro de uma palavra e encontramos as letras adicionadas no PDF salvo. Com a ferramenta de linha de comando, substituir uma palavra deslocou marcadores e recuos em uma página, e um arquivo assinado não pôde ser editado de forma alguma. Os criadores avisam que a edição de texto é limitada. No Acrobat Pro, uma alteração de uma palavra manteve as mesmas quebras de linha depois de reabrir. Colunas, tabelas e digitalizações não foram testadas."
+      "h": "c68fc4987e44",
+      "t": "No Mac, o PdfCraft no Agent-Native salvou as letras que inserimos no meio de uma palavra. Com a ferramenta de linha de comando, substituir uma palavra deslocou marcadores e recuos em uma página, e um arquivo assinado não pôde ser editado de forma alguma. Os criadores avisam que a edição de texto é limitada. No Acrobat Pro, uma alteração de uma palavra manteve as mesmas quebras de linha depois de reabrir. Colunas, tabelas e digitalizações não foram testadas."
     },
     "rev:pdfcraft:note:review-comments": {
       "h": "f47430769771",
