@@ -120,7 +120,7 @@ import { AppModList, ModCards } from "./store-mods";
 import { modImage } from "./store-mods-data";
 import { modName } from "./store-mods-text";
 import { MakeModAction, sourceLink, StoreActions } from "./store-open";
-import { modHref, modsHub } from "./store-pages";
+import { modsHub } from "./store-pages";
 import { StoreDisclaimer } from "./store-parts";
 import { FeatureReport } from "./store-photo-report";
 import { type FeatureGrid, featureReport } from "./store-photo-report-data";
@@ -1060,7 +1060,7 @@ function AppSections({
   const t = useT();
   const english = page.locale === "en-US";
   const words = pageWords(page, guide.slug);
-  const { captures, displayName, highlight, reference, decision } = screens;
+  const { captures, displayName, reference, decision } = screens;
   const sections = [
     ...inPageOrder(
       guide.slug,
@@ -1120,11 +1120,11 @@ function AppSections({
         const item = app && storeItem(page, app.id);
         if (app && !item)
           throw new Error("Missing comparison item for " + app.id);
-        const found = english ? reviewFor(id) : undefined;
+        const found = reviewFor(id);
         const review = found?.original === guide.slug ? found : undefined;
         const edition = app ?? (outside && storeEdition(outside));
         const about =
-          review?.path ??
+          (review && localizeStoreHref(review.path, page.locale)) ??
           (item
             ? path(item.path)
             : edition && path("/apps/store/" + edition.id + "/"));
@@ -1188,14 +1188,20 @@ function AppSections({
               {found && (
                 <Link
                   data-an-prefetch="viewport"
-                  to={found.path}
+                  to={localizeStoreHref(found.path, page.locale)}
                   className={buttonClassName({
-                    variant: "secondary",
+                    variant: "cta",
                     className: "max-w-full whitespace-normal! text-start",
                   })}
                 >
-                  {reviewLinkLabel(name)}
-                  <IconArrowRight size={16} aria-hidden />
+                  {english
+                    ? reviewLinkLabel(name)
+                    : t("nav.appReview", { app: name })}
+                  <IconArrowRight
+                    className="shrink-0 rtl:rotate-180"
+                    size={16}
+                    aria-hidden
+                  />
                 </Link>
               )}
               {found && get}
@@ -1203,12 +1209,6 @@ function AppSections({
                 <Link className={link} to={path(item.path)}>
                   {t("store.modDetail.about", { app: name })}
                   <IconArrowRight size={15} aria-hidden />
-                </Link>
-              )}
-              {english && highlight && app?.id === highlight.app && (
-                <Link className={link} to={modHref(path, highlight)}>
-                  {modName(highlight.id)} mod
-                  <IconArrowRight size={16} aria-hidden />
                 </Link>
               )}
               {!listed && decision && (

@@ -222,6 +222,7 @@ function ReviewContent({
     ];
   });
   const galleries = editors.filter(({ slides }) => slides.length > 0);
+  const soloGallery = galleries.length === 1;
   const { verdict } = review;
   const studies = reviewSections(review, original);
   const own = appGrades(
@@ -336,14 +337,26 @@ function ReviewContent({
               mods: guideMods.length > 0,
             }}
           />
-          <section id="interface" className={section}>
-            <h2 className={heading}>{review.headline}</h2>
-            <ReviewParagraphs value={review.body} />
+          <section
+            id="interface"
+            className={
+              section +
+              (soloGallery
+                ? " lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:grid-rows-[auto_1fr] lg:gap-x-12"
+                : "")
+            }
+          >
+            <div className="grid min-w-0 content-start gap-5">
+              <h2 className={heading}>{review.headline}</h2>
+              <ReviewParagraphs value={review.body} />
+            </div>
             {galleries.length > 0 && (
               <div
                 className={
                   "grid min-w-0 gap-6 " +
-                  (galleries.length > 1 ? "md:grid-cols-2" : "")
+                  (soloGallery
+                    ? "lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-start"
+                    : "md:grid-cols-2")
                 }
               >
                 {galleries.map(({ name, slides }) => (
@@ -356,14 +369,16 @@ function ReviewContent({
                 ))}
               </div>
             )}
-            {review.clip && <ClipFigure clip={review.clip} />}
-            {original.interfaceLink && (
-              <a className={link} href={original.interfaceLink.href}>
-                {original.interfaceLink.text}
-              </a>
-            )}
-            <ReviewParagraphs value={review.result} />
-            <ReviewParagraphs value={review.snag} />
+            <div className="grid min-w-0 content-start gap-5">
+              {review.clip && <ClipFigure clip={review.clip} />}
+              {original.interfaceLink && (
+                <a className={link} href={original.interfaceLink.href}>
+                  {original.interfaceLink.text}
+                </a>
+              )}
+              <ReviewParagraphs value={review.result} />
+              <ReviewParagraphs value={review.snag} />
+            </div>
           </section>
           <FeatureReport
             resolvedNames={featureNames}

@@ -44,7 +44,7 @@ type SetupProps = (
 };
 /** A Get that reads as a link. */
 export const getLink =
-  "inline-flex cursor-pointer items-center border-0 bg-transparent p-0 text-sm font-medium text-[var(--b-text-primary)] underline! underline-offset-4 max-sm:min-h-11";
+  "inline-flex cursor-pointer items-center border-0 bg-transparent p-0 text-sm font-medium text-[var(--b-text-primary)] no-underline! hover:text-[var(--b-text-secondary)] max-sm:min-h-11";
 const secondary =
   "text-sm text-[var(--b-text-secondary)] underline-offset-4 hover:underline";
 

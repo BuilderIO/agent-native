@@ -50,6 +50,13 @@ it.each(DOCS_LOCALES.filter((locale) => locale !== "en-US"))(
       </AgentNativeI18nProvider>,
     );
 
+    const reviewActions = container.querySelectorAll(
+      `#option-photocraft a[href="/${seg}/apps/reviews/photocraft/"]`,
+    );
+    expect([...reviewActions].some((link) => link.querySelector("svg"))).toBe(
+      true,
+    );
+
     // Compositor's speed note comes from the larger-file test, not the first trial.
     expect(
       container.querySelector('#score-compositor a[href="#performance"]')
