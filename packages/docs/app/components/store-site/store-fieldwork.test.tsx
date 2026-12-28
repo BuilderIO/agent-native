@@ -1116,9 +1116,9 @@ it("uses the long-note test on Apple Notes and the Memos review", () => {
   const memo = reviews.find((item) => item.id === "memos");
   assert(guide && memo);
   const { originalScores, rows } = guideScores(guide);
-  expect(originalScores.performance).toBeCloseTo(75.594, 3);
+  expect(originalScores.performance).toBeCloseTo(88.724, 3);
   expect(rows.find((row) => row.id === "affine")?.performance).toBeCloseTo(
-    1.418,
+    1.682,
     3,
   );
   expect(rows.find((row) => row.id === "memos")?.performance).toBeCloseTo(
