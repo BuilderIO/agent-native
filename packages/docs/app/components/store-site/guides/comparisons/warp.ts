@@ -80,7 +80,7 @@ export const warp: GuideData = {
         id: "command-palette",
         name: "Search for any action",
         values: ["verified", "verified", "partial"],
-        note: "Warp and Ghostty have a command palette. iTerm2’s Open Quickly (Cmd+Shift+O) searches sessions, tabs and hosts, and a query starting with / gives shortcuts to various commands. It is not a search of every action.",
+        note: "Warp and Ghostty have a command palette. In iTerm2’s Open Quickly (Cmd+Shift+O), we found menu commands by typing split or find without a slash. We could run Show Composer, but we haven’t checked every action.",
         sources: [
           "https://docs.warp.dev/terminal/command-palette/",
           "https://ghostty.org/docs/config/keybind/reference",

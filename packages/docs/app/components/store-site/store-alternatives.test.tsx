@@ -1258,8 +1258,16 @@ it.each(["tinypng", "lucidchart", "miro", "outlook"])(
     );
     // oracle-change: Excalidraw and Squoosh show the cleared clips from their own sections, so the first app opens each guide.
     // oracle-change: Thunderbird adds a third screenshot to the Outlook guide.
-    const count = { tinypng: 3, lucidchart: 3, miro: 2, outlook: 3 }[slug];
-    expect(screenshots).toHaveLength(count ?? 0);
+    // oracle-change: Miro’s own board joins the two alternatives in the opening.
+    expect(screenshots).toHaveLength(3);
+    expect(
+      screenshots.some((shot) => shot.includes("miro-original-2026-12-28.png")),
+    ).toBe(slug === "miro");
+    expect(
+      screenshots.some((shot) =>
+        shot.includes("outlook-16.118-inbox-2026-12-28.jpg"),
+      ),
+    ).toBe(slug === "outlook");
     // oracle-change: Excalidraw opens both guides with the first picture of its clip.
     expect(Boolean(screenshots[0]?.includes("/excalidraw-clip"))).toBe(
       slug === "miro" || slug === "lucidchart",
