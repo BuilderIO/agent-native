@@ -4398,6 +4398,7 @@ const zhCN = {
       "在 Agent-Native 桌面应用中，你可以让 AI 在连接 AI 账户的情况下修改 {{name}}。下面的模组目前还不能安装。",
   },
   guideSections: {
+    appWithMod: "使用 {{mod}} 模组的 {{app}}",
     moreHighlightsOne: "还有 {{count}} 条用户反馈亮点",
     moreHighlightsOther: "还有 {{count}} 条用户反馈亮点",
     whatPeopleLike: "大家喜欢的地方",

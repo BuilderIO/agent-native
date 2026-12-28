@@ -4620,6 +4620,7 @@ const enUS = {
       "In the Agent-Native desktop app, you can ask AI for changes to {{name}}, with an AI account connected. The mods below aren’t available to install yet.",
   },
   guideSections: {
+    appWithMod: "{{app}} with the {{mod}} mod",
     moreHighlightsOne: "{{count}} more user report highlight",
     moreHighlightsOther: "{{count}} more user report highlights",
     whatPeopleLike: "What people like",
