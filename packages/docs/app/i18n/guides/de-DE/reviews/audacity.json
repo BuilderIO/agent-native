@@ -503,6 +503,10 @@
     "hl:audacity[1].source": {
       "h": "0a1dccdc95a6",
       "t": "Audacity Forum, 2026"
+    },
+    "rev:audacity:story:steady-noise.clip.alt": {
+      "h": "bea95ea1f310",
+      "t": "Audacity 4.0.2 für Mac mit einer generierten Podcast-Intro-Spur aus stetigem 60-Hz-Brummen und fiktiver Ansprache, bei der die Auswahl des reinen Brumm-Einlaufs, das Erfassen seines Rauschprofils und die Anwendung von Noise Reduction das Brummband ausdünnt, während die Ansprache intakt bleibt, und Undo dann die dicke Brummwellenform wiederherstellt"
     }
   }
 }

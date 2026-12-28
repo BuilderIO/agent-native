@@ -623,6 +623,18 @@
     "rev:pdfcraft:story:pages.clip.alt": {
       "h": "beac13d842b9",
       "t": "Na edição web do PdfCraft, arrastar a página verde da página dois para a página quatro move as páginas amarela e roxa para cima."
+    },
+    "rev:pdfcraft:story:edit-text.clip.alt": {
+      "h": "98a0d95a1cd5",
+      "t": "O PdfCraft web 0.23.2 em loopback com um PDF sintético de uma linha que diz The quick invented fox visits the harbor onde dar dois cliques e arrastar sobre invented e digitar curious substitui a palavra no lugar, e um desfazer restaura invented"
+    },
+    "rev:pdfcraft:story:redaction.clip.alt": {
+      "h": "bdc1a389c1be",
+      "t": "O PdfCraft web 0.23.2 em loopback com um PDF sintético de relatório de campo onde desenhar uma marca de tarjamento sobre o código de conta fictício PINE-4082 e aplicar os tarjamentos o cobre com uma barra preta sólida, e desfazer duas vezes remove a marca e restaura a página"
+    },
+    "forms": {
+      "h": "baf2be633c1c",
+      "t": "PdfCraft web 0.23.2 Preencher e assinar em um formulário fictício WorkshopPermit.pdf onde digitar um nome, endereço, data e assinatura digitada inventados nos quatro campos do formulário preenche o formulário em branco e desfazer limpa cada campo de volta"
     }
   }
 }

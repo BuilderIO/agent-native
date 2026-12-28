@@ -19,7 +19,4 @@ export const reviewCardCredits: Partial<
   "/store-preview/guides/premiere-pro/main-shotcut.webp": {
     credits: [works.fjords],
   },
-  "/store-preview/mods/mail-priority-inbox.webp": {
-    note: "Shown with our Priority Inbox mod.",
-  },
 };

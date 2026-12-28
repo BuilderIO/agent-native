@@ -557,8 +557,8 @@
       "t": "Excalidraw에서 화살표로 연결된 레이블이 붙은 컴포넌트 박스 두 개(Share dialog와 Access check). 둘 다 선택하고 은은한 파란색 hex 색상 코드를 입력하면 두 요소의 윤곽선과 레이블이 모두 파란색으로 바뀌고, 실행 취소하면 숯색으로 돌아갑니다."
     },
     "rev:excalidraw:story:customer-ready.clip.alt": {
-      "h": "e49c9b436257",
-      "t": "Excalidraw에서 화살표로 연결된 레이블이 붙은 컴포넌트 박스 두 개(Share dialog와 Access check). 둘 다 선택하고 은은한 파란색 hex 색상 코드를 입력하면 두 요소의 윤곽선과 레이블이 모두 파란색으로 바뀌고, 실행 취소하면 숯색으로 돌아갑니다."
+      "h": "bbc0fa579460",
+      "t": "On-call engineer와 Support queue용 라벨 상자 두 개를 그리고 둘 다 선택해 빨간 Stroke 스와치를 클릭하면 두 윤곽선과 라벨 텍스트가 한 번에 빨갛게 물들고, 검은색을 복원하고 삭제하면 빈 캔버스로 돌아가는 Excalidraw 웹 앱"
     },
     "rev:excalidraw:story:join-without-signing-up.clip.alt": {
       "h": "03813314f2d5",

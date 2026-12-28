@@ -547,6 +547,14 @@
     "rev:memos:story:find-a-note.clip.alt": {
       "h": "c9f13d5311af",
       "t": "El feed de Memos muestra tres notas ficticias donde escribir notebook en la búsqueda filtra hasta las dos notas coincidentes con notebook resaltado, y luego quitar el filtro restaura las tres notas"
+    },
+    "rev:memos:story:look-after-memos.clip.alt": {
+      "h": "1ed528be868a",
+      "t": "Memos 26.11.3 en bucle local con una nota ficticia de lista de equipaje de camping de fin de semana donde abrir el detalle de la nota desde su marca de tiempo muestra las acciones Edit, Write a comment y Share en este servidor propio, y luego Home vuelve a la línea de tiempo"
+    },
+    "rev:memos:story:capture-and-platforms.clip.alt": {
+      "h": "f607c64f4158",
+      "t": "Memos 26.11.3 en bucle local con una nota ficticia de lista de equipaje de camping de fin de semana donde abrir su detalle desde la marca de tiempo y expandir Share muestra Copy Link, Share as image y Manage share links sin crear ningún enlace, y luego Home vuelve a la línea de tiempo"
     }
   }
 }

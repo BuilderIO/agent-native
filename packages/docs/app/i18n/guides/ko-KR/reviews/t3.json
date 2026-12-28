@@ -555,6 +555,10 @@
     "orig:conductor:perf.evidence": {
       "h": "79dae7b411bf",
       "t": "두 앱과 모든 실행을 어떻게 측정했는지"
+    },
+    "rev:t3:story:copies.clip.alt": {
+      "h": "d585a4b8417b",
+      "t": "가상의 Fieldnotes 저장소가 있는 Linux의 T3 Code 0.1.17 베타에서 작성기 아래 체크아웃 선택기를 열면 New worktree가 강조 표시되고, Current checkout을 선택하면 워크트리를 만들지 않고 시작 초안으로 복원됩니다"
     }
   }
 }

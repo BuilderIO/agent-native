@@ -675,6 +675,10 @@
     "rev:openclaw:perf": {
       "h": "890dd7b9a819",
       "t": "O Manus inseriu texto mais rápido na caixa de mensagens da área de trabalho. O OpenClaw alternou entre telas mais rápido. Não medimos a rapidez com que cada assistente responde."
+    },
+    "rev:openclaw:story:skills.clip.alt": {
+      "h": "42cbd0053570",
+      "t": "Um terminal Linux em um espaço de demonstração fictício onde cat mostra o arquivo demo-notes SKILL.md e openclaw skills info demo-notes reconhece a habilidade localmente sem executar nada, e clear volta ao prompt limpo"
     }
   }
 }

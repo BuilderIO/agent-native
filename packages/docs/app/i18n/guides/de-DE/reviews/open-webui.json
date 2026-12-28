@@ -715,6 +715,10 @@
     "rev:open-webui:story:documents.clip.alt": {
       "h": "1b42d9af5ef7",
       "t": "Die Open-WebUI-Startseite, bei der das Anhängen der synthetischen Datei garden-handbook.md und das Tippen von When should I water the tomatoes? die gerenderte Dokumentvorschau neben dem Composer öffnet und das Entfernen der Datei und Leeren der Eingabe dann die saubere Startseite wiederherstellt"
+    },
+    "rev:open-webui:story:another-try.clip.alt": {
+      "h": "703199df5f40",
+      "t": "Die Open-WebUI-0.14.3-Startseite mit dem synthetischen Garden-Guide-Modell, bei der die Frage When should I water the tomatoes? eine erste Antwort erhält, Regenerate Suggest a change öffnet und Try Again eine zweite Antwort bei 2/2 mit Previous- und Next-Pfeilen erzeugt, der Wechsel zurück 1/2 zeigt und das Löschen des Chats dann zur sauberen Startseite zurückkehrt"
     }
   }
 }

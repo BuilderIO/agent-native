@@ -623,6 +623,18 @@
     "rev:pdfcraft:story:pages.clip.alt": {
       "h": "beac13d842b9",
       "t": "Dans l'édition web de PdfCraft, faire glisser la page verte de la deuxième à la quatrième page remonte les pages jaune et violette."
+    },
+    "rev:pdfcraft:story:edit-text.clip.alt": {
+      "h": "98a0d95a1cd5",
+      "t": "PdfCraft web 0.23.2 en boucle locale avec un PDF synthétique d’une ligne disant The quick invented fox visits the harbor où double-cliquer et glisser sur invented puis taper curious remplace le mot en place, puis une annulation restaure invented"
+    },
+    "rev:pdfcraft:story:redaction.clip.alt": {
+      "h": "bdc1a389c1be",
+      "t": "PdfCraft web 0.23.2 en boucle locale avec un PDF synthétique de rapport de terrain où dessiner une marque de caviardage sur le code de compte fictif PINE-4082 et appliquer les caviardages le couvre d’une barre noire pleine, puis annuler deux fois supprime la marque et restaure la page"
+    },
+    "forms": {
+      "h": "baf2be633c1c",
+      "t": "PdfCraft web 0.23.2 Remplir et signer sur un formulaire fictif WorkshopPermit.pdf où saisir un nom, une adresse, une date et une signature tapée inventés dans les quatre champs du formulaire remplit le formulaire vierge, puis annuler vide chaque champ"
     }
   }
 }

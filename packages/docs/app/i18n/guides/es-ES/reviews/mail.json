@@ -419,6 +419,10 @@
     "rev:mail:slides[1].caption": {
       "h": "342da78b4b1e",
       "t": "Mostrado con nuestro mod Docked Compose."
+    },
+    "rev:mail:story:keyboard-triage.clip.alt": {
+      "h": "40b6883c2cf5",
+      "t": "Bandeja de entrada de Agent-Native Mail en una cuenta ficticia donde pulsar j baja por la bandeja con el teclado, pulsar h abre el menú Remind me con la próxima semana resaltada y pulsar Escape cierra el menú de vuelta a la bandeja de entrada"
     }
   }
 }

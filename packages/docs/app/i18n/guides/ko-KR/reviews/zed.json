@@ -883,6 +883,10 @@
     "hl:zed[5].source": {
       "h": "dd17cd69c905",
       "t": "Hacker News, 2026"
+    },
+    "rev:zed:story:changes.clip.alt": {
+      "h": "085932ece36e",
+      "t": "가상의 schedule.ts 파일이 있는 Zed 편집기에서 rounds를 6에서 8로 편집해 저장하면 git 거터가 켜지고, git diff를 열면 Uncommitted Changes가 나란히 표시되며, 실행 취소하고 저장하면 rounds 6으로 복원됩니다"
     }
   }
 }

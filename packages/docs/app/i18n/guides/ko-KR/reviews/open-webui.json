@@ -715,6 +715,10 @@
     "rev:open-webui:story:documents.clip.alt": {
       "h": "1b42d9af5ef7",
       "t": "합성 파일 garden-handbook.md를 첨부하고 When should I water the tomatoes?를 입력하면 작성기 옆에 렌더링된 문서 미리보기 창이 열리고, 파일을 제거하고 입력을 지우면 깨끗한 홈으로 돌아가는 Open WebUI 홈"
+    },
+    "rev:open-webui:story:another-try.clip.alt": {
+      "h": "703199df5f40",
+      "t": "합성 Garden Guide 모델이 있는 Open WebUI 0.14.3 홈에서 When should I water the tomatoes?라고 묻자 첫 답변이 나오고, Regenerate로 Suggest a change가 열리며 Try Again이 Previous와 Next 화살표와 함께 2/2의 두 번째 답변을 만들며, 되돌아가면 1/2가 나타나고, 채팅을 삭제하면 깨끗한 홈으로 돌아갑니다"
     }
   }
 }

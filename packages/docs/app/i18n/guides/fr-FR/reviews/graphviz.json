@@ -557,12 +557,20 @@
       "t": "Des lignes aériennes disposées en réseau avec le moteur fdp dans Graphviz Online, avec le texte DOT à gauche et le graphe à droite. Faire glisser déplace tout le réseau dans le cadre, puis le ramène à son point de départ."
     },
     "rev:graphviz:story:exact.clip.alt": {
-      "h": "3d344c28721d",
-      "t": "Une liste inventée de lignes de ferry dans Graphviz Online. Choisir circo dans le menu Engine redessine la carte avec Harbor au centre et les autres arrêts autour. La carte est déplacée puis remise en place, puis dot ramène la première disposition."
+      "h": "bbbcbd78c577",
+      "t": "Graphviz Online avec un graphe d’itinéraires circulaire fictif en mise en page dot où passer Engine à neato et taper HillStation [pos=\"1,5!\"] épingle HillStation en haut au centre pendant que les autres lieux se rangent autour, puis annuler et revenir à dot restaure la mise en page"
     },
     "rev:graphviz:story:flowchart.clip.alt": {
       "h": "05d89f29c88f",
       "t": "Graphviz Online avec un organigramme fictif de retard de vol où taper C -> D; relie Announce à Board en direct dans l’aperçu, puis restaurer le texte d’origine déconnecte Board de nouveau"
+    },
+    "rev:graphviz:story:share.clip.alt": {
+      "h": "87d36aa625fe",
+      "t": "Graphviz Online avec une carte d’itinéraires circulaire fictive à côté de son éditeur DOT où déplacer la carte et masquer l’éditeur donne toute la fenêtre à la carte, puis réafficher l’éditeur restaure la vue partagée"
+    },
+    "rev:graphviz:story:arrange.clip.alt": {
+      "h": "c9546fc67fc1",
+      "t": "Graphviz Online avec un diagramme d’itinéraires fictif à trois groupes en mise en page horizontale LR où double-cliquer LR et taper TB redessine les groupes à la verticale, puis annuler la saisie restaure la mise en page horizontale exacte"
     }
   }
 }

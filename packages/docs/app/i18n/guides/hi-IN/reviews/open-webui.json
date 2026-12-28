@@ -715,6 +715,10 @@
     "rev:open-webui:story:documents.clip.alt": {
       "h": "1b42d9af5ef7",
       "t": "Open WebUI होम जहाँ सिंथेटिक garden-handbook.md फ़ाइल संलग्न करके When should I water the tomatoes? टाइप करने से कंपोज़र के बगल में रेंडर किया दस्तावेज़ पूर्वावलोकन पैनल खुलता है, फिर फ़ाइल हटाकर इनपुट साफ़ करने से साफ़ होम वापस आ जाता है"
+    },
+    "rev:open-webui:story:another-try.clip.alt": {
+      "h": "703199df5f40",
+      "t": "सिंथेटिक Garden Guide मॉडल के साथ Open WebUI 0.14.3 होम जहाँ When should I water the tomatoes? पूछने पर पहला उत्तर मिलता है, Regenerate से Suggest a change खुलता है और Try Again Previous व Next तीरों के साथ 2/2 पर दूसरा उत्तर बनाता है, वापस जाने पर 1/2 दिखता है, फिर चैट हटाने से साफ़ होम वापस आ जाता है"
     }
   }
 }

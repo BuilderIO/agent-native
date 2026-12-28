@@ -419,6 +419,10 @@
     "rev:mail:slides[1].caption": {
       "h": "342da78b4b1e",
       "t": "हमारे Docked Compose mod के साथ दिखाया गया।"
+    },
+    "rev:mail:story:keyboard-triage.clip.alt": {
+      "h": "40b6883c2cf5",
+      "t": "काल्पनिक खाते पर Agent-Native Mail इनबॉक्स जहाँ j दबाने से कीबोर्ड से इनबॉक्स में नीचे जाते हैं, h दबाने से Remind me मेनू खुलता है जिसमें अगला सप्ताह हाइलाइट है, और Escape दबाने से मेनू बंद होकर इनबॉक्स वापस आता है"
     }
   }
 }

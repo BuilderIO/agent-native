@@ -3,6 +3,7 @@ import {
   excalidrawArrowsAttached,
   excalidrawJoinLive,
   excalidrawManyDrawings,
+  excalidrawCustomerReady,
   excalidrawMermaid,
   excalidrawStroke,
   excalidrawTypedFlowchart,
@@ -176,7 +177,7 @@ export const excalidraw: AppGuide = {
     {
       kind: "story",
       id: "customer-ready",
-      clip: excalidrawStroke,
+      clip: excalidrawCustomerReady,
       heading: "Is a sketch clear enough to send to a client?",
       blocks: [
         {

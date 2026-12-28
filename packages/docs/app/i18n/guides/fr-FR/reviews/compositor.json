@@ -691,6 +691,10 @@
     "rev:compositor:method[7][0]": {
       "h": "959e3228a011",
       "t": "Image Photoshop : le titre est une image dans ce fichier. Pour en changer le texte, il faut donc remplacer le lettrage."
+    },
+    "rev:compositor:story:daily-editing.clip.alt": {
+      "h": "131851b927e3",
+      "t": "Compositor 1.9.5 pour Mac avec une affiche synthétique en calques de dégradé mer et sable, disque solaire et calques de texte de titre WORKSHOP où double-cliquer le titre et taper ATELIER modifie le mot du canevas pendant que le nom du calque reste WORKSHOP, puis annuler restaure WORKSHOP"
     }
   }
 }

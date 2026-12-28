@@ -557,12 +557,20 @@
       "t": "Graphviz Online 中用 fdp 引擎布局为网络的航线，左侧是 DOT 文本，右侧是图。拖动可平移框架内的整个网络，然后移回起始位置。"
     },
     "rev:graphviz:story:exact.clip.alt": {
-      "h": "3d344c28721d",
-      "t": "Graphviz Online 中一份虚构的渡轮路线列表。在 Engine 菜单中选择 circo，会以 Harbor 为中心、其他停靠点环绕四周重绘地图。地图被移动又放回，然后 dot 恢复了最初布局。"
+      "h": "bbbcbd78c577",
+      "t": "Graphviz Online 里一张虚构的环形路线图以 dot 布局显示，把 Engine 切到 neato 并输入 HillStation [pos=\"1,5!\"] 会把 HillStation 固定在顶部中央，其他地点在其周围落定，然后撤销并切回 dot 恢复布局"
     },
     "rev:graphviz:story:flowchart.clip.alt": {
       "h": "05d89f29c88f",
       "t": "Graphviz Online 显示一张虚构的航班延误流程图，输入 C -> D; 会在预览中实时把 Announce 连到 Board，然后恢复原文会再次断开 Board"
+    },
+    "rev:graphviz:story:share.clip.alt": {
+      "h": "87d36aa625fe",
+      "t": "Graphviz Online 里有一张虚构的环形路线图在其 DOT 编辑器旁，平移地图并隐藏编辑器后地图占满整个窗口，再次显示编辑器恢复分屏视图"
+    },
+    "rev:graphviz:story:arrange.clip.alt": {
+      "h": "c9546fc67fc1",
+      "t": "Graphviz Online 里一张虚构的三簇路线图以横向 LR 布局显示，双击 LR 输入 TB 会把各簇改画成竖排，然后撤销输入恢复确切的横向布局"
     }
   }
 }

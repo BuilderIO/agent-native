@@ -763,6 +763,10 @@
     "rev:wordcraft:story:reviewing.clip.alt": {
       "h": "c59ef350ee6b",
       "t": "O editor web do WordCraft na guia Review aceita edições com controle de alterações em um contrato de aluguel de estúdio fictício para que a taxa conste como $850 por mês enquanto as marcações e o comentário de outro revisor permanecem, e depois desfaz de volta às alterações registradas originais"
+    },
+    "rev:wordcraft:story:long-documents.clip.alt": {
+      "h": "40d9ecb51e45",
+      "t": "O WordCraft web 0.21.0 com um relatório fictício Winter Light Archive onde References e Table of Contents constrói uma lista de conteúdos Automatic Table 1 a partir dos títulos no topo do documento, e desfazer a remove de volta à visualização inicial"
     }
   }
 }

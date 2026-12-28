@@ -835,6 +835,18 @@
     "rev:gridcraft:story:compare-and-reshape.clip.alt": {
       "h": "bf5657093060",
       "t": "La edición web de GridCraft con una tabla ancha Region, Jan, Feb y Mar seleccionada donde Data y Unpivot Columns la reorganiza en seis filas ordenadas Region, Month y Sales en una nueva hoja Sheet1 (Unpivoted), y luego deshacer restaura la tabla ancha"
+    },
+    "rev:gridcraft:story:formulas.clip.alt": {
+      "h": "bf14ce957202",
+      "t": "La edición web de GridCraft en bucle local con una lista de piezas ficticia donde escribir =XLOOKUP(D2,A2:A6,B2:B6) bajo Lookup Monitor arm calcula 129 en vivo, volver a seleccionar el resultado muestra la fórmula junto a 129, y luego deshacer la quita de vuelta a la celda vacía"
+    },
+    "rev:gridcraft:story:macros.clip.alt": {
+      "h": "f85974c9cc92",
+      "t": "La edición web de GridCraft en bucle local con una hoja en blanco donde grabar una macro llamada Answer42 escribe 42 en B2, detenerla y ejecutarla en B5 reproduce 42 con un aviso Ran macro Answer42, y luego tres deshacer restauran la hoja en blanco"
+    },
+    "rev:gridcraft:story:pivottables.clip.alt": {
+      "h": "3b0f18d5a0b4",
+      "t": "La edición web de GridCraft en bucle local con una tabla ficticia Region, Month y Sales seleccionada donde Insert PivotTable, marcar Region, Month y Sales y mover Month a Column Labels muestra las regiones por Feb, Jan y Mar sumando 1803, y luego mover Month de vuelta y deshacer restaura la tabla seleccionada"
     }
   }
 }

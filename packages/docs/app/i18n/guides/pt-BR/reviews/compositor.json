@@ -691,6 +691,10 @@
     "rev:compositor:method[7][0]": {
       "h": "959e3228a011",
       "t": "Imagem do Photoshop: o título é uma imagem neste arquivo, então, para mudar o texto, é preciso substituir as letras."
+    },
+    "rev:compositor:story:daily-editing.clip.alt": {
+      "h": "131851b927e3",
+      "t": "O Compositor 1.9.5 para Mac com um pôster sintético em camadas de gradiente de mar e areia, disco solar e camadas de texto de título WORKSHOP onde dar dois cliques no título e digitar ATELIER edita a palavra na tela enquanto o nome da camada permanece WORKSHOP, e desfazer restaura WORKSHOP"
     }
   }
 }

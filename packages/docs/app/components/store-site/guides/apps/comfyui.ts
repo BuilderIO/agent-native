@@ -1,4 +1,4 @@
-import { comfyuiReopenWorkflow } from "../clips";
+import { comfyuiBoxes, comfyuiReopenWorkflow } from "../clips";
 import { midjourneyPerformance } from "../midjourney-performance";
 import type { AppGuide } from "../types";
 
@@ -167,6 +167,7 @@ export const comfyui: AppGuide = {
           ],
         },
       ],
+      clip: comfyuiBoxes,
     },
     {
       kind: "story",

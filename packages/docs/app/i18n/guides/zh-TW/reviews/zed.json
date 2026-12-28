@@ -883,6 +883,10 @@
     "hl:zed[5].source": {
       "h": "dd17cd69c905",
       "t": "Hacker News, 2026"
+    },
+    "rev:zed:story:changes.clip.alt": {
+      "h": "085932ece36e",
+      "t": "Zed 編輯器裡有一張虛構的 schedule.ts 檔案，把 rounds 從 6 改成 8 並儲存會點亮 git 邊欄，開啟 git diff 並排顯示 Uncommitted Changes，然後復原並儲存即恢復 rounds 6"
     }
   }
 }

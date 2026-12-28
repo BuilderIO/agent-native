@@ -567,6 +567,14 @@
     "rev:univer:story:filters.clip.alt": {
       "h": "6505a284c0f2",
       "t": "جدول Regional sales الخيالي في Univer Sheets حيث يمسح منسدل مرشح Region التحديد ويعلّم West فقط بحيث يترك Confirm الطلبات الغربية الثلاثة فقط، ثم يعيد Select All وConfirm الطلبات التسعة كلها"
+    },
+    "rev:univer:story:in-your-own-page.clip.alt": {
+      "h": "4893f4674c97",
+      "t": "Univer Sheets 0.6.6 على loopback في صفحة عرض أسعار Northwind Furniture خيالية حيث يؤدي تغيير كمية Oak side chair من 4 إلى 5 إلى تحديث الإجمالي المباشر إلى $3,360 والوديعة إلى $1,008 بجانب الورقة، ثم يعيد التراجع $3,140"
+    },
+    "rev:univer:story:what-costs-extra.clip.alt": {
+      "h": "a808ac6ffc46",
+      "t": "Univer Sheets 1.6.3 على loopback مع جدول مبيعات إقليمية خيالي محددًا حيث يفتح عنصر Quick pivot بالنقر الأيمن الشريط الجانبي للإضافة المجانية مع حقول Region و Month و Sales المستنتجة، ويكتب Update pivot ورقة الإجماليات بمجموع Grand Total بقيمة 3,767، ثم يعيد Undo الورقة الأصلية"
     }
   }
 }

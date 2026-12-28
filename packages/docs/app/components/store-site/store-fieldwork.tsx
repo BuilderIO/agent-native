@@ -19,6 +19,8 @@ export type Trial = {
   /** Keep all participants together even when the page compares a subset. */
   fullGroup?: boolean;
   pairedGradeNotice?: string;
+  /** The test details say which computer each app was timed on, so no line goes under the table. */
+  noSeparateNote?: boolean;
   separateGradeSources?: {
     shared: string;
     other: string;
@@ -602,7 +604,7 @@ export function separateTests(
   original?: string,
 ) {
   const separate = separateTestExtras(trial, extras);
-  if (!separate.length) return null;
+  if (!separate.length || trial.noSeparateNote) return null;
   if (trial.separateGradeSources) {
     const { shared, other, extra, sentence } = trial.separateGradeSources;
     return {

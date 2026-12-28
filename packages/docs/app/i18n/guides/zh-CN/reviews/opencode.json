@@ -667,6 +667,10 @@
     "hl:opencode[3].source": {
       "h": "dd17cd69c905",
       "t": "Hacker News，2026"
+    },
+    "rev:opencode:story:models.clip.alt": {
+      "h": "a0b8cac8d05f",
+      "t": "Linux 版 OpenCode 2.6.7 终端在虚构笔记工作区中，用其 leader 键打开模型选择器会列出未登录的模型目录并有选定项，然后按 Escape 关闭选择器回到提示符"
     }
   }
 }

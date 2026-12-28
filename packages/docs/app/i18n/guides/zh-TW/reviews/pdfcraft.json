@@ -623,6 +623,18 @@
     "rev:pdfcraft:story:pages.clip.alt": {
       "h": "beac13d842b9",
       "t": "在 PdfCraft 網頁版中，把綠色頁面從第 2 頁拖到第 4 頁，黃色和紫色頁面就會往上移。"
+    },
+    "rev:pdfcraft:story:edit-text.clip.alt": {
+      "h": "98a0d95a1cd5",
+      "t": "本機 loopback 的 PdfCraft 網頁版 0.23.2 裡有一份只有一列字的合成 PDF，內容為 The quick invented fox visits the harbor，雙擊並拖過 invented 輸入 curious 會原地取代該詞，然後一次復原即恢復 invented"
+    },
+    "rev:pdfcraft:story:redaction.clip.alt": {
+      "h": "bdc1a389c1be",
+      "t": "本機 loopback 的 PdfCraft 網頁版 0.23.2 裡有一份合成實地報告 PDF，在虛構的 Account code PINE-4082 上畫塗黑標記並套用塗黑會用一條實心黑條蓋住它，然後復原兩次即移除標記並恢復頁面"
+    },
+    "forms": {
+      "h": "baf2be633c1c",
+      "t": "PdfCraft web 0.23.2 的填寫並簽署中，在虛構的 WorkshopPermit.pdf 許可表單的四個表單欄位中輸入虛構的姓名、地址、日期和打字簽名可填滿空白表單，復原則將每個欄位清空"
     }
   }
 }

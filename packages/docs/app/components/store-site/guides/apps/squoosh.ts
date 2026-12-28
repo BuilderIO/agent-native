@@ -5,6 +5,8 @@ import {
 } from "../../workflow-clips";
 import {
   clipSlide,
+  squooshFormatsLimits,
+  squooshManyImages,
   squooshQuality,
   squooshResize,
   squooshTransparent,
@@ -259,6 +261,7 @@ export const squoosh: AppGuide = {
           ],
         },
       ],
+      clip: squooshManyImages,
       credit: [
         "Shown with our ",
         {
@@ -309,6 +312,7 @@ export const squoosh: AppGuide = {
           ],
         },
       ],
+      clip: squooshFormatsLimits,
       credit: creditParts([works.desertBus]),
     },
   ],

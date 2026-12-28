@@ -691,6 +691,10 @@
     "rev:compositor:method[7][0]": {
       "h": "959e3228a011",
       "t": "Photoshop 图片：此文件中的标题是图片，因此要修改文字就得替换这部分字样。"
+    },
+    "rev:compositor:story:daily-editing.clip.alt": {
+      "h": "131851b927e3",
+      "t": "Mac 版 Compositor 1.9.5 里有一张合成图层海报，由海天与沙地渐变、太阳圆盘和 WORKSHOP 标题文本层组成，双击标题输入 ATELIER 会编辑画布上的词而图层名仍为 WORKSHOP，然后撤销恢复 WORKSHOP"
     }
   }
 }

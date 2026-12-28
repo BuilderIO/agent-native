@@ -547,6 +547,14 @@
     "rev:memos:story:find-a-note.clip.alt": {
       "h": "c9f13d5311af",
       "t": "Memos 動態顯示三條虛構筆記，在 Search 中輸入 notebook 會篩選到兩條相符筆記並標示 notebook，然後移除篩選條件即恢復全部三條筆記"
+    },
+    "rev:memos:story:look-after-memos.clip.alt": {
+      "h": "1ed528be868a",
+      "t": "本機 loopback 中的 Memos 26.11.3 有一篇虛構的 Weekend camping pack list 備忘錄，從其時間戳開啟備忘錄詳情會在這台自己的伺服器上顯示 Edit、Write a comment 和 Share 操作，然後 Home 即回到時間軸"
+    },
+    "rev:memos:story:capture-and-platforms.clip.alt": {
+      "h": "f607c64f4158",
+      "t": "本機 loopback 中的 Memos 26.11.3 有一篇虛構的 Weekend camping pack list 備忘錄，從時間戳開啟其詳情並展開 Share 會顯示 Copy Link、Share as image 和 Manage share links 且不建立連結，然後 Home 即回到時間軸"
     }
   }
 }

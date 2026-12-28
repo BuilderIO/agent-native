@@ -581,8 +581,8 @@
       "t": "Un utilisateur de dbdiagram.io indique qu’il faut se connecter pour exporter. drawDB a enregistré un PNG sans compte."
     },
     "rev:drawdb:story:share.clip.alt": {
-      "h": "a531c3f8988c",
-      "t": "Le menu Exporter sous forme de dans drawDB ouvre l'option DBML pour une base de données de vols."
+      "h": "2c5073bba096",
+      "t": "drawDB 1.9.0 auto-hébergé en boucle locale avec un diagramme de vols synthétique airlines, airports et flights où File et Export as ouvrent le sous-menu avec DBML en surbrillance, puis Escape et un clic sur le canevas vide ferment les menus et reviennent au diagramme sans déclencher d’export"
     },
     "rev:drawdb:story:sql.clip.alt": {
       "h": "56caf2e9145a",
@@ -591,6 +591,10 @@
     "rev:drawdb:story:empty-default.clip.alt": {
       "h": "836f5c302be4",
       "t": "L’éditeur drawDB avec une table books PostgreSQL importée où cliquer les champs de la colonne note affiche une info-bulle Default: Not set après l’import de la valeur par défaut chaîne vide, à côté de status qui garde Default: draft"
+    },
+    "rev:drawdb:story:type-or-click.clip.alt": {
+      "h": "8c9fdff7cb34",
+      "t": "L’éditeur drawDB avec le DBML authors et books à côté d’un diagramme à deux tables où taper un bloc de table loans ajoute la carte loans et sa clé étrangère vers books en direct, puis annuler restaure le diagramme à deux tables"
     }
   }
 }

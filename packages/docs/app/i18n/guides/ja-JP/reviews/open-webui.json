@@ -715,6 +715,10 @@
     "rev:open-webui:story:documents.clip.alt": {
       "h": "1b42d9af5ef7",
       "t": "合成ファイル garden-handbook.md を添付し When should I water the tomatoes? と入力するとコンポーザーの横にレンダリングされたドキュメントプレビューペインが開き、ファイルを削除して入力をクリアするとクリーンなホームに戻る Open WebUI ホーム"
+    },
+    "rev:open-webui:story:another-try.clip.alt": {
+      "h": "703199df5f40",
+      "t": "合成 Garden Guide モデルを表示する Open WebUI 0.14.3 ホームで、When should I water the tomatoes? と尋ねると最初の回答が得られ、Regenerate で Suggest a change が開き、Try Again で Previous と Next の矢印付き 2/2 の2つ目の回答が生成され、戻ると 1/2 が表示され、チャットを削除するとクリーンなホームに戻ります"
     }
   }
 }

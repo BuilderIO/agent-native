@@ -623,6 +623,18 @@
     "rev:pdfcraft:story:pages.clip.alt": {
       "h": "beac13d842b9",
       "t": "在 PdfCraft 网页版中，把绿色页面从第 2 页拖到第 4 页后，黄色和紫色页面会向上移动。"
+    },
+    "rev:pdfcraft:story:edit-text.clip.alt": {
+      "h": "98a0d95a1cd5",
+      "t": "本地回环的 PdfCraft 网页版 0.23.2 里有一份只有一行字的合成 PDF，内容为 The quick invented fox visits the harbor，双击并拖过 invented 输入 curious 会原地替换该词，然后一次撤销恢复 invented"
+    },
+    "rev:pdfcraft:story:redaction.clip.alt": {
+      "h": "bdc1a389c1be",
+      "t": "本地回环的 PdfCraft 网页版 0.23.2 里有一份合成实地报告 PDF，在虚构的 Account code PINE-4082 上画涂黑标记并应用涂黑会用一条实心黑条盖住它，然后撤销两次移除标记并恢复页面"
+    },
+    "forms": {
+      "h": "baf2be633c1c",
+      "t": "PdfCraft web 0.23.2 的填写并签署中，在虚构的 WorkshopPermit.pdf 许可表单的四个表单字段中输入虚构的姓名、地址、日期和打字签名可填满空白表单，撤销则将每个字段清空"
     }
   }
 }

@@ -503,6 +503,10 @@
     "hl:audacity[1].source": {
       "h": "0a1dccdc95a6",
       "t": "Audacity Forum, 2026"
+    },
+    "rev:audacity:story:steady-noise.clip.alt": {
+      "h": "bea95ea1f310",
+      "t": "Audacity 4.0.2 para Mac con una pista de introducción de pódcast generada con zumbido constante de 60 Hz y narración ficticia donde seleccionar la entrada solo de zumbido, obtener su perfil de ruido y aplicar Noise Reduction adelgaza la banda de zumbido mientras la narración permanece intacta, y luego deshacer restaura la gruesa forma de onda de zumbido"
     }
   }
 }

@@ -1,3 +1,4 @@
+import { openclawSkills } from "../clips";
 import { manusPerformance } from "../manus-performance";
 import type { AppGuide } from "../types";
 
@@ -368,6 +369,7 @@ export const openclaw: AppGuide = {
           ],
         },
       ],
+      clip: openclawSkills,
       credit: [
         "Sources: ",
         {

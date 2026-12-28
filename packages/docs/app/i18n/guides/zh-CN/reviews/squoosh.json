@@ -169,8 +169,8 @@
       "t": "TinyPNG 会自动选择设置。Squoosh 会在您移动滑块时更新分屏预览，方便您判断缩小文件是否值得牺牲细节。"
     },
     "rev:squoosh:story:quality.clip.alt": {
-      "h": "5d4cc3d66cf1",
-      "t": "在 Squoosh 中打开 Heceta Head Lighthouse。将 MozJPEG Quality 滑块从 75 拖到 11 后，右侧会出现块状失真，文件也会从 374 kB 缩小到 48.8 kB。再把滑块拖回 75，图片便会恢复。"
+      "h": "def07be9c3bf",
+      "t": "本地回环中的 Squoosh 里有 Carol M. Highsmith 的 Heceta Head Lighthouse 照片，把 MozJPEG Quality 滑块从 75 一步步降到 11 会把文件从 374 kB 砍到 48.8 kB，天空变块状、边缘破碎，拖动对比把手显示压缩侧，然后恢复 Quality 75 回到起点"
     },
     "rev:squoosh:story:transparent.heading": {
       "h": "ab6ceea70df9",
@@ -595,6 +595,14 @@
     "rev:squoosh:story:transparent.clip.alt": {
       "h": "10e8e149bb84",
       "t": "Squoosh 里有一个透明六角形标志，左边是原图，右边 MozJPEG 把透明背景压成黑色，然后切换到无损 WebP 恢复透明背景并减小文件大小，再切回 MozJPEG 回到起点"
+    },
+    "rev:squoosh:story:formats-and-limits.clip.alt": {
+      "h": "11aa1d6f8a9a",
+      "t": "本地回环中的 Squoosh 里有一张 Matterhorn 照片，Quality 75、100 kB，设置 Limit size 200 kB 并点 Fit 会把 Quality 提升到 86、191 kB，拖动对比把手显示压缩侧，然后恢复 Quality 75 回到起点"
+    },
+    "rev:squoosh:story:many-images.clip.alt": {
+      "h": "210106433da1",
+      "t": "本地回环中的 Squoosh Batch 工作区里有其内置的两张演示 JPEG panda-photo.jpg 和 artwork-scan.jpg，批处理列表从 5.71 MB 变为 1.25 MB，打开 Compare 再返回会保留结果，然后单击 Save all JPEGs 会下载它们，之后工作区恢复"
     }
   }
 }

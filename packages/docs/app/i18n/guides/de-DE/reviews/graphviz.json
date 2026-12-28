@@ -557,12 +557,20 @@
       "t": "Flugrouten, die als Netzwerk mit der fdp-Engine in Graphviz Online angeordnet sind, mit dem DOT-Text links und dem Graphen rechts. Ziehen verschiebt das gesamte Netzwerk im Rahmen, dann zurück an den Ausgangspunkt."
     },
     "rev:graphviz:story:exact.clip.alt": {
-      "h": "3d344c28721d",
-      "t": "Eine erfundene Liste von Fährrouten in Graphviz Online. Die Auswahl von circo im Engine-Menü zeichnet die Karte mit Harbor in der Mitte und den anderen Haltestellen darum neu. Die Karte wird verschoben und zurückgesetzt, dann stellt dot das erste Layout wieder her."
+      "h": "bbbcbd78c577",
+      "t": "Graphviz Online mit einem fiktiven kreisförmigen Routengraphen im dot-Layout, bei dem der Wechsel der Engine zu neato und das Tippen von HillStation [pos=\"1,5!\"] HillStation oben in der Mitte festpinnt, während sich die anderen Orte darum ordnen, und Undo und der Wechsel zurück zu dot dann das Layout wiederherstellen"
     },
     "rev:graphviz:story:flowchart.clip.alt": {
       "h": "05d89f29c88f",
       "t": "Graphviz Online mit einem fiktiven Flugverspätungs-Flussdiagramm, bei dem die Eingabe von C -> D; Announce live in der Vorschau mit Board verbindet und die Wiederherstellung des ursprünglichen Textes Board dann wieder trennt"
+    },
+    "rev:graphviz:story:share.clip.alt": {
+      "h": "87d36aa625fe",
+      "t": "Graphviz Online mit einer fiktiven kreisförmigen Routenkarte neben seinem DOT-Editor, bei dem das Verschieben der Karte und das Ausblenden des Editors der Karte das ganze Fenster gibt und das erneute Einblenden des Editors dann die geteilte Ansicht wiederherstellt"
+    },
+    "rev:graphviz:story:arrange.clip.alt": {
+      "h": "c9546fc67fc1",
+      "t": "Graphviz Online mit einem fiktiven Drei-Cluster-Routendiagramm in horizontalem LR-Layout, bei dem ein Doppelklick auf LR und das Tippen von TB die Cluster vertikal neu zeichnet und Undo der Eingabe dann das genaue horizontale Layout wiederherstellt"
     }
   }
 }

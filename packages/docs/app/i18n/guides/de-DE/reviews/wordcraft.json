@@ -763,6 +763,10 @@
     "rev:wordcraft:story:reviewing.clip.alt": {
       "h": "c59ef350ee6b",
       "t": "Der WordCraft-Webeditor auf der Registerkarte Review nimmt nachverfolgte Änderungen in einem fiktiven Studio-Mietvertrag an, sodass die Gebühr $850 pro Monat lautet, während die Markierungen und der Kommentar eines anderen Reviewers bleiben, und macht dann die Änderungen rückgängig zurück zu den ursprünglichen nachverfolgten Änderungen"
+    },
+    "rev:wordcraft:story:long-documents.clip.alt": {
+      "h": "40d9ecb51e45",
+      "t": "WordCraft Web 0.21.0 mit einem fiktiven Winter-Light-Archive-Bericht, bei dem References und Table of Contents eine Automatic-Table-1-Inhaltsliste aus den Überschriften oben im Dokument aufbaut und Undo sie dann zur Ausgangsansicht entfernt"
     }
   }
 }

@@ -431,6 +431,10 @@
     "rev:vikunja:story:sharing-in-vikunja.clip.alt": {
       "h": "c521e68475d6",
       "t": "自架 Vikunja 2.9.1 的 Autumn Launch 專案清單中，Share this project 會開啟一個設為唯讀權限的連結共享對話框，然後 Cancel 關閉對話框回到專案清單"
+    },
+    "rev:vikunja:story:repeating-in-vikunja.clip.alt": {
+      "h": "c69cfa268cd4",
+      "t": "自架 Vikunja 2.9.1 裡有一份虛構的 Studio upkeep 清單，輸入 Water studio ferns every 2 weeks 會建立期限在 2 小時後的任務，開啟其詳情顯示 Repeat Every 2 weeks，然後刪除後即恢復清單"
     }
   }
 }

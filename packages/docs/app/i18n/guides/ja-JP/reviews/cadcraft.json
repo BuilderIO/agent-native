@@ -539,6 +539,10 @@
     "rev:cadcraft:story:check-a-hole.clip.alt": {
       "h": "14ec6ba64a27",
       "t": "CADCraft ウェブアプリに2つの通気口があるプレートの図面が表示され、左の円を選択すると Radius 49.0000 と Diameter 98.0000 を備えた Properties が開き、Escape を押すと選択が解除されます"
+    },
+    "rev:cadcraft:story:draft-a-panel.clip.alt": {
+      "h": "0d8051efb8d0",
+      "t": "合成 Jubilee back panel DXF を表示する CADCraft ウェブアプリで、ANSI31 がプリセットされた Hatch ダイアログが内側の点を選択し、すべての穴、スロット、切り欠きを空けたままパネルをハッチで満たし、ホイールでズームイン、ズームアウトし、Properties からハッチをシアンに再着色して2回元に戻すと素のパネルに戻ります"
     }
   }
 }

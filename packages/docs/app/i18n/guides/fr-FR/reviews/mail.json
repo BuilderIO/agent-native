@@ -419,6 +419,10 @@
     "rev:mail:slides[1].caption": {
       "h": "342da78b4b1e",
       "t": "Affiché avec notre mod Docked Compose."
+    },
+    "rev:mail:story:keyboard-triage.clip.alt": {
+      "h": "40b6883c2cf5",
+      "t": "Boîte de réception d’Agent-Native Mail sur un compte fictif où appuyer sur j descend dans la boîte au clavier, appuyer sur h ouvre le menu Remind me avec la semaine prochaine en surbrillance, puis appuyer sur Escape ferme le menu et revient à la boîte de réception"
     }
   }
 }

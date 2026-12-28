@@ -375,6 +375,10 @@
     "rev:notecraft:method[8][0]": {
       "h": "1fab4e12c2bd",
       "t": "Usamos o NoteCraft 0.0.42 em um Mac em dezembro de 2026 com notas nossas. Também executamos sua ferramenta de importação em cinco blocos de cursos que alunos compartilharam publicamente e abrimos um deles no NoteCraft. Em 24 de dezembro de 2026, experimentamos o NoteCraft 0.0.34 no Agent-Native Desktop 0.2.2099 em um Mac. Encerramos e reabrimos, clicamos em File e tentamos exportar um bloco de notas."
+    },
+    "rev:notecraft:story:searching-in-notecraft.clip.alt": {
+      "h": "9081ca8ad6c3",
+      "t": "O NoteCraft Desktop 0.0.42 com um caderno fictício de cinco páginas aberto onde digitar Aurora em Search all pages abre a lista suspensa de resultados ao lado da página destacando o trecho closing-notes correspondente entre cinco correspondências, e limpar a pesquisa volta à página aberta"
     }
   }
 }

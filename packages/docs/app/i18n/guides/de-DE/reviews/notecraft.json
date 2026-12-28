@@ -375,6 +375,10 @@
     "rev:notecraft:method[8][0]": {
       "h": "1fab4e12c2bd",
       "t": "Wir nutzten NoteCraft 0.0.42 auf einem Mac im Dezember 2026 mit eigenen Notizen. Wir ließen sein Importwerkzeug außerdem auf fünf Kurs-Notizbücher laufen, die Studierende öffentlich geteilt hatten, und öffneten eines davon in NoteCraft. Am 24. Dezember 2026 probierten wir NoteCraft 0.0.34 in Agent-Native Desktop 0.2.2099 auf einem Mac aus. Wir beendeten es und öffneten es erneut, klickten auf File und versuchten, ein Notizbuch zu exportieren."
+    },
+    "rev:notecraft:story:searching-in-notecraft.clip.alt": {
+      "h": "9081ca8ad6c3",
+      "t": "NoteCraft Desktop 0.0.42 mit einem offenen fiktiven Fünf-Seiten-Notizbuch, bei dem die Eingabe von Aurora in Search all pages das Ergebnis-Dropdown neben der Seite öffnet und den übereinstimmenden closing-notes-Ausschnitt unter fünf Treffern hervorhebt und das Leeren der Suche dann zur offenen Seite zurückkehrt"
     }
   }
 }

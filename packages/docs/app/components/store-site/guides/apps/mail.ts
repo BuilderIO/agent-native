@@ -1,3 +1,4 @@
+import { mailKeyboardTriage } from "../clips";
 import { mailPerformance } from "../gmail-mail";
 import type { AppGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -154,6 +155,7 @@ export const mail: AppGuide = {
           height: 900,
         },
       ],
+      clip: mailKeyboardTriage,
     },
     {
       kind: "images",

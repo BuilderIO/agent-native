@@ -451,6 +451,10 @@
     "rev:helio:cred[1].text": {
       "h": "0022098b395c",
       "t": "تسجيل شاشة أصلي لبرنامج Helio 3.18 على نظام Ubuntu 24.04، يضم مشروع MIDI مخترعًا من ثلاث مسارات اسمه Morning Tune."
+    },
+    "rev:helio:story:scales.clip.alt": {
+      "h": "8178f9032b6c",
+      "t": "Helio 3.18 على Mac مع لحنه التجريبي المدمج يُظهر مقطعي A Dorian و A Ionian حيث يغير تبديل التوقيع الموسيقي A Dorian إلى A Phrygian الصفوف المميزة دون تحريك النوتات، ثم يعيد التبديل عودة A Dorian"
     }
   }
 }

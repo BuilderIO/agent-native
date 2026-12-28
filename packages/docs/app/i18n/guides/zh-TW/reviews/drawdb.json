@@ -581,8 +581,8 @@
       "t": "有一位 dbdiagram.io 使用者表示，匯出時需要登入。drawDB 不需帳戶就能儲存 PNG。"
     },
     "rev:drawdb:story:share.clip.alt": {
-      "h": "a531c3f8988c",
-      "t": "在 drawDB 中，「Export as」選單會開啟 DBML 選項，適用於航班資料庫。"
+      "h": "2c5073bba096",
+      "t": "本機 loopback 自架 drawDB 1.9.0 裡有一張由 airlines、airports 和 flights 組成的合成航班圖，File 和 Export as 開啟子選單並反白 DBML，然後按下 Escape 並單擊空白畫布關閉選單回到圖上且不觸發任何匯出"
     },
     "rev:drawdb:story:sql.clip.alt": {
       "h": "56caf2e9145a",
@@ -591,6 +591,10 @@
     "rev:drawdb:story:empty-default.clip.alt": {
       "h": "836f5c302be4",
       "t": "drawDB 編輯器中匯入了 PostgreSQL 的 books 表，單擊 note 欄位會顯示 Default: Not set 提示，這是空字串預設值匯入之後的結果，而 status 保留了 Default: draft"
+    },
+    "rev:drawdb:story:type-or-click.clip.alt": {
+      "h": "8c9fdff7cb34",
+      "t": "drawDB 編輯器裡 authors 和 books 的 DBML 在兩張表圖旁，輸入 loans 表塊會即時加入 loans 卡片及其指向 books 的外鍵，然後復原即恢復兩張表圖"
     }
   }
 }

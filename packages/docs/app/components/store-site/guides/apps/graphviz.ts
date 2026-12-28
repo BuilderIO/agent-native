@@ -6,6 +6,9 @@ import {
   graphvizLayout,
   graphvizCircle,
   graphvizFlowchart,
+  graphvizShare,
+  graphvizExact,
+  graphvizArrange,
 } from "../clips";
 import type { AppGuide } from "../types";
 
@@ -186,6 +189,7 @@ export const graphviz: AppGuide = {
           ],
         },
       ],
+      clip: graphvizArrange,
       credit: [
         "Sources: ",
         {
@@ -247,7 +251,7 @@ export const graphviz: AppGuide = {
           ],
         },
       ],
-      clip: graphvizLayout,
+      clip: graphvizExact,
       credit: [
         "Source: ",
         {
@@ -298,6 +302,7 @@ export const graphviz: AppGuide = {
           ],
         },
       ],
+      clip: graphvizShare,
       credit: [
         "Sources: ",
         {

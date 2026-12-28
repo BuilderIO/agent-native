@@ -5,6 +5,8 @@ import {
   drawdbSchema,
   drawdbExport,
   drawdbSql,
+  drawdbTypeOrClick,
+  drawdbShare,
 } from "../clips";
 import { dbdiagramPerformance } from "../dbdiagram-performance";
 import type { AppGuide } from "../types";
@@ -158,6 +160,7 @@ export const drawdb: AppGuide = {
           ],
         },
       ],
+      clip: drawdbTypeOrClick,
     },
     {
       kind: "story",
@@ -244,7 +247,7 @@ export const drawdb: AppGuide = {
     {
       kind: "story",
       id: "share",
-      clip: drawdbExport,
+      clip: drawdbShare,
       heading: "Can I share a drawDB diagram privately?",
       blocks: [
         {

@@ -667,6 +667,10 @@
     "hl:opencode[3].source": {
       "h": "dd17cd69c905",
       "t": "Hacker News, 2026"
+    },
+    "rev:opencode:story:models.clip.alt": {
+      "h": "a0b8cac8d05f",
+      "t": "가상의 메모 워크스페이스에서 리더 키로 모델 선택기를 열면 로그아웃 상태의 모델 카탈로그와 선택 항목이 나열되고, Escape를 누르면 선택기가 닫혀 프롬프트로 돌아가는 OpenCode 2.6.7 Linux 터미널"
     }
   }
 }

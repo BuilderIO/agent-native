@@ -547,6 +547,14 @@
     "rev:memos:story:find-a-note.clip.alt": {
       "h": "c9f13d5311af",
       "t": "架空のノート3件を表示する Memos フィードで、Search に notebook と入力すると notebook がハイライトされた一致する2件に絞り込まれ、フィルターを取り除くと3件すべてが戻ります"
+    },
+    "rev:memos:story:look-after-memos.clip.alt": {
+      "h": "1ed528be868a",
+      "t": "ループバック上の Memos 26.11.3 で架空の Weekend camping pack list メモを表示し、そのタイムスタンプからメモ詳細を開くとこの自身のサーバーで Edit、Write a comment、Share のアクションが表示され、Home でタイムラインに戻ります"
+    },
+    "rev:memos:story:capture-and-platforms.clip.alt": {
+      "h": "f607c64f4158",
+      "t": "ループバック上の Memos 26.11.3 で架空の Weekend camping pack list メモを表示し、そのタイムスタンプから詳細を開いて Share を展開するとリンクを作成せず Copy Link、Share as image、Manage share links が表示され、Home でタイムラインに戻ります"
     }
   }
 }

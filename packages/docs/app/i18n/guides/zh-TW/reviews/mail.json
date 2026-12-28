@@ -419,6 +419,10 @@
     "rev:mail:slides[1].caption": {
       "h": "342da78b4b1e",
       "t": "畫面中使用的是我們的 Docked Compose mod。"
+    },
+    "rev:mail:story:keyboard-triage.clip.alt": {
+      "h": "40b6883c2cf5",
+      "t": "虛構帳號的 Agent-Native Mail 收件匣中，按 j 透過鍵盤在收件匣向下移動，按 h 開啟 Remind me 選單並反白顯示下週，按 Escape 關閉選單回到收件匣"
     }
   }
 }

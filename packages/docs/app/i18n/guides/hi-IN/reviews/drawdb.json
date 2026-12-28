@@ -581,8 +581,8 @@
       "t": "dbdiagram.io के एक उपयोगकर्ता ने बताया कि एक्सपोर्ट करने के लिए साइन इन करना पड़ा। drawDB ने बिना अकाउंट के PNG सेव किया।"
     },
     "rev:drawdb:story:share.clip.alt": {
-      "h": "a531c3f8988c",
-      "t": "drawDB में Export as मेनू एक उड़ानों के डेटाबेस के लिए DBML विकल्प खोलता है।"
+      "h": "2c5073bba096",
+      "t": "airlines, airports और flights के सिंथेटिक उड़ान आरेख के साथ लूपबैक पर स्व-होस्टेड drawDB 1.9.0 जहाँ File और Export as DBML हाइलाइट के साथ सबमेनू खोलते हैं, फिर Escape और खाली कैनवस क्लिक मेनू बंद करके बिना कोई निर्यात ट्रिगर किए आरेख पर वापस आते हैं"
     },
     "rev:drawdb:story:sql.clip.alt": {
       "h": "56caf2e9145a",
@@ -591,6 +591,10 @@
     "rev:drawdb:story:empty-default.clip.alt": {
       "h": "836f5c302be4",
       "t": "आयातित PostgreSQL books टेबल के साथ drawDB एडिटर जहाँ note कॉलम के फ़ील्ड पर क्लिक करने से खाली-स्ट्रिंग डिफ़ॉल्ट आयात के बाद Default: Not set टूलटिप दिखता है, जबकि status Default: draft बनाए रखता है"
+    },
+    "rev:drawdb:story:type-or-click.clip.alt": {
+      "h": "8c9fdff7cb34",
+      "t": "दो-टेबल आरेख के बगल में authors और books DBML के साथ drawDB एडिटर जहाँ loans टेबल ब्लॉक टाइप करने से loans कार्ड और books के लिए उसका विदेशी कुंजी लाइव जुड़ती है, फिर Undo करने से दो-टेबल आरेख वापस आता है"
     }
   }
 }

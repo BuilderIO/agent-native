@@ -907,6 +907,10 @@
     "rev:code-server:story:open-files.clip.alt": {
       "h": "d82df10e716b",
       "t": "code-server 4.151.0 auf Loopback mit sechs offenen Shop-App-Tabs, bei dem Command-P Quick Open jede offene Datei auflistet und die Eingabe von .test sie auf cart.test.ts und tax.test.ts verengt, und Escape und ein Klick auf cart.ts dann die Ausgangs-Tabs wiederherstellen"
+    },
+    "rev:code-server:story:extensions.clip.alt": {
+      "h": "277cf364b4cb",
+      "t": "code-server 4.151.0 auf Loopback mit offenem synthetischem pricing.ts-Arbeitsbereich, bei dem die Extensions-Seitenleisten-Suche nach @id:python.vscode-pylance No extensions found zeigt und das Leeren der Suche dann Explorer und pricing.ts wiederherstellt"
     }
   }
 }

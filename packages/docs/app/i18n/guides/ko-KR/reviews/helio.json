@@ -451,6 +451,10 @@
     "rev:helio:cred[1].text": {
       "h": "0022098b395c",
       "t": "Ubuntu 24.04에서 Helio 3.18을 실행해 만든 원본 화면 녹화본으로, 가상의 3트랙 MIDI 프로젝트 Morning Tune이 포함되어 있습니다."
+    },
+    "rev:helio:story:scales.clip.alt": {
+      "h": "8178f9032b6c",
+      "t": "Mac용 Helio 3.18에서 내장 데모 곡이 A Dorian과 A Ionian 섹션을 보여주며, A Dorian 조성을 A Phrygian으로 순환하면 음표를 움직이지 않고 강조 행이 바뀌고, 되돌리면 A Dorian으로 복원됩니다"
     }
   }
 }

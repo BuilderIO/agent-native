@@ -631,6 +631,10 @@
     "rev:zen:slides[1].clip.alt": {
       "h": "b1180a643652",
       "t": "Zen défile vers le bas dans un article sur les arbres de rue jusqu’à un graphique de température, puis revient vers le haut."
+    },
+    "rev:zen:story:can-i-see-two-pages-at-once.clip.alt": {
+      "h": "202d26596fd1",
+      "t": "Zen Browser 1.27.1b pour Mac avec des pages d’exemple locales fictives Studio schedule et Session notes servies en boucle locale où un clic droit sur l’onglet notes et Add Split View affiche Session notes à gauche et Studio schedule à droite en vue partagée native Zen, puis fermer le volet notes et rouvrir l’onglet notes restaure la page unique"
     }
   }
 }

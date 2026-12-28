@@ -169,8 +169,8 @@
       "t": "TinyPNG wählt die Einstellungen automatisch. In Squoosh wird die geteilte Vorschau beim Verschieben des Reglers aktualisiert. So können Sie entscheiden, ob sich die kleinere Datei trotz Detailverlust lohnt."
     },
     "rev:squoosh:story:quality.clip.alt": {
-      "h": "5d4cc3d66cf1",
-      "t": "Heceta Head Lighthouse ist in Squoosh geöffnet. Wenn Sie den MozJPEG-Regler für Quality von 75 auf 11 ziehen, wird die rechte Seite blockig und die Datei schrumpft von 374 kB auf 48.8 kB. Wenn Sie den Regler wieder auf 75 ziehen, wird das Bild wiederhergestellt."
+      "h": "def07be9c3bf",
+      "t": "Squoosh auf Loopback mit dem Heceta-Head-Lighthouse-Foto von Carol M. Highsmith, bei dem das schrittweise Absenken des MozJPEG-Quality-Reglers von 75 auf 11 die Datei mit blockigem Himmel und gebrochenen Kanten von 374 kB auf 48.8 kB kürzt, das Ziehen des Vergleichsgriffs die komprimierte Seite zeigt und die Wiederherstellung von Quality 75 dann zum Anfang zurückkehrt"
     },
     "rev:squoosh:story:transparent.heading": {
       "h": "ab6ceea70df9",
@@ -595,6 +595,14 @@
     "rev:squoosh:story:transparent.clip.alt": {
       "h": "10e8e149bb84",
       "t": "Squoosh mit einem transparenten Sechseck-Logo, bei dem das Original links sitzt und MozJPEG rechts den transparenten Hintergrund zu Schwarz abflacht, der Wechsel zu verlustfreiem WebP dann den transparenten Hintergrund wiederherstellt und die Dateigröße senkt, und der Zurückwechsel zu MozJPEG dann zum Anfang zurückkehrt"
+    },
+    "rev:squoosh:story:formats-and-limits.clip.alt": {
+      "h": "11aa1d6f8a9a",
+      "t": "Squoosh auf Loopback mit einem Matterhorn-Foto bei Quality 75 und 100 kB, bei dem Limit size 200 kB und Fit die Quality auf 86 bei 191 kB anheben und das Ziehen des Vergleichsgriffs die komprimierte Seite zeigt, und die Wiederherstellung von Quality 75 dann zum Anfang zurückkehrt"
+    },
+    "rev:squoosh:story:many-images.clip.alt": {
+      "h": "210106433da1",
+      "t": "Der Squoosh-Batch-Arbeitsbereich auf Loopback mit seinen beiden eingebauten Demo-JPEGs panda-photo.jpg und artwork-scan.jpg, bei dem die Batchliste von 5.71 MB auf 1.25 MB geht, das Öffnen von Compare und Zurückkehren die Ergebnisse behält und ein Klick auf Save all JPEGs sie dann herunterlädt, bevor sich der Arbeitsbereich wiederherstellt"
     }
   }
 }

@@ -581,8 +581,8 @@
       "t": "dbdiagram.io では、書き出しにサインインが必要だったというユーザーの報告があります。drawDB ではアカウントなしで PNG を保存できました。"
     },
     "rev:drawdb:story:share.clip.alt": {
-      "h": "a531c3f8988c",
-      "t": "drawDB の「Export as」メニューで、フライトのデータベース向けの DBML オプションが開きます。"
+      "h": "2c5073bba096",
+      "t": "ループバック上のセルフホスト drawDB 1.9.0 で airlines、airports、flights の合成フライト図を表示し、File と Export as が DBML をハイライトしたサブメニューを開き、Escape と空キャンバスのクリックでメニューが閉じてエクスポートは起動せず図に戻ります"
     },
     "rev:drawdb:story:sql.clip.alt": {
       "h": "56caf2e9145a",
@@ -591,6 +591,10 @@
     "rev:drawdb:story:empty-default.clip.alt": {
       "h": "836f5c302be4",
       "t": "インポートされた PostgreSQL の books テーブルを表示する drawDB エディターで、note 列のフィールドをクリックすると空文字列デフォルトのインポート後に Default: Not set ツールチップが表示され、status は Default: draft を保持します"
+    },
+    "rev:drawdb:story:type-or-click.clip.alt": {
+      "h": "8c9fdff7cb34",
+      "t": "2テーブル図の横に authors と books の DBML を表示する drawDB エディターで、loans テーブルブロックを入力すると loans カードと books への外部キーがライブで追加され、元に戻すと2テーブル図に戻ります"
     }
   }
 }

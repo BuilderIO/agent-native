@@ -161,8 +161,8 @@
       "t": "يتطلب Todoist جهدًا أقل. يمكنك تدوين المواعيد المستحقة من دون تخمين المدة اللازمة، لكن تحديد مدة للمهام فيه يتطلب اشتراك Pro."
     },
     "rev:super-productivity:story:plan-a-day.clip.alt": {
-      "h": "17036628513b",
-      "t": "ثلاث مهام افتراضية في عرض اليوم ضمن Super Productivity، مع نحو تسع ساعات من العمل المقدّر. يؤدي فتح مهمة Order supplies وتخطيطها للغد إلى إزالتها من القائمة، لتبقى مهمتان ونحو سبع ساعات."
+      "h": "0573cddd2d89",
+      "t": "عرض اليوم في تطبيق Super Productivity على الويب مع ثلاث مهام خيالية مجموع تقديرها نحو تسع ساعات حيث تؤدي جدولة Order supplies للغد إلى إزالتها تاركة مهمتين بنحو سبع ساعات، ثم تعيد جدولتها لليوم من Inbox ثلاث مهام بنحو تسع ساعات"
     },
     "rev:super-productivity:story:track-time.heading": {
       "h": "b0674261b1cf",
@@ -499,6 +499,10 @@
     "rev:super-productivity:story:track-time.clip.alt": {
       "h": "a0a5a80212bb",
       "t": "قائمة Super Productivity اليوم حيث يؤدي بدء المؤقت المباشر على Sketch garden layout إلى التشغيل حتى يصل Working today إلى 1m مقابل تقديره 30m، ثم تعيد الإيقاف المؤقت وإعادة ضبط Time Spent إلى 0m العرض البدئي"
+    },
+    "rev:super-productivity:story:integrations-and-focus.clip.alt": {
+      "h": "25ed5ba470b7",
+      "t": "تطبيق Super Productivity على الويب 20.4.0WB مع مهمتين خياليتين لليوم حيث تُدرج Settings ثم Plugins ثم Integrations إضافات موفر المشكلات بما فيها GitHub Issues دون توصيل أي منها، ثم يعيد Today قائمة البداية"
     }
   }
 }
