@@ -629,7 +629,7 @@ it("says when a mod can't be installed and plays its clip only on its own page",
 
 it.each([
   "pdfcraft-interleave-scans",
-  "syncthing-test-ignores",
+  "audacity-tame-sibilance",
   "squoosh-crop-freely",
   "pdfcraft-agent-mentions",
 ])("keeps %s available with a still and no playback", (id) => {

@@ -701,14 +701,6 @@
       "h": "dc13d852614a",
       "t": "**자동 요약이 항상 나타나지는 않았습니다.** Mac에서 Meetily 0.5.1로 10분짜리 모의 회의를 여러 번 녹음했습니다. 앱 로그에 따르면 두 번은 중지 버튼을 누른 후 각각 약 69초와 79초 만에 요약이 완성됐습니다. 메뉴 막대에서 녹음을 중지한 두 번은 11분이 지나도 요약이 나타나지 않았습니다. 이유는 알 수 없습니다. 비교할 수 있는 횟수가 부족해 속도 등급을 매기지 않았습니다."
     },
-    "alt:granola:app:meetily.slides[3].clip.alt": {
-      "h": "022c1ce00bd3",
-      "t": "Meetily 0.5.1 데스크톱 앱이 합성 오디오 녹음을 로컬로 가져오고 가져오기 대화상자에 The Cedar Workshop budget review로 시작하는 타임스탬프 전사본이 표시된 뒤 Meetily 홈 화면으로 돌아갑니다"
-    },
-    "alt:granola:app:meetily.slides[3].alt": {
-      "h": "022c1ce00bd3",
-      "t": "Meetily 0.5.1 데스크톱 앱이 합성 오디오 녹음을 로컬로 가져오고 가져오기 대화상자에 The Cedar Workshop budget review로 시작하는 타임스탬프 전사본이 표시된 뒤 Meetily 홈 화면으로 돌아갑니다"
-    },
     "orig:granola:ch[0].chk": {
       "h": "7c05274264fb",
       "t": "2026년 12월"
