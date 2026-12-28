@@ -1,4 +1,5 @@
 import { cloudPerformance } from "../amplitude-cloud";
+import { posthogSignupFunnel } from "../clips";
 import type { AppGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -106,6 +107,7 @@ export const posthog: AppGuide = {
           height: 928,
         },
       ],
+      clip: posthogSignupFunnel,
     },
     {
       kind: "story",
