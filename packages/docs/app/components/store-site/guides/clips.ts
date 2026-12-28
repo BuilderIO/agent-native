@@ -69,6 +69,15 @@ export const effectcraftIntro: StudyClip = {
   alt: "EffectCraft with its own intro title. Dragging the playhead forward brings in the letters, rings and tagline, then dragging it back shows them still coming in.",
 };
 
+export const openWebuiSwitchModel: StudyClip = {
+  src: "/store-preview/guides/open-webui/open-webui-switch-model.mp4?v=97edfbe1bc",
+  poster:
+    "/store-preview/guides/open-webui/open-webui-switch-model.webp?v=ba40a5dbed",
+  width: 1280,
+  height: 800,
+  alt: "Open WebUI 0.14.3 chat home showing the llama3.2:3b model selector where typing /model opens the model list, selecting qwen2.5:7b updates the selector in the same chat, then selecting llama3.2:3b again restores the original model",
+};
+
 export const hyperframesFilm: StudyClip = {
   src: "/store-preview/apps/hyperframes-clip.mp4?v=82292a3368",
   poster: "/store-preview/apps/hyperframes-clip.webp?v=e45d350d90",

@@ -703,6 +703,10 @@
     "rev:open-webui:story:documents.b[4].t[0]": {
       "h": "b60c13011543",
       "t": "**搜索可能会漏掉长文件里的段落。**发送整篇文档需要启用“预加载文件”，而且全文仍须装进模型的内存才行。"
+    },
+    "rev:open-webui:story:models-and-tools.clip.alt": {
+      "h": "0f83bd1a4204",
+      "t": "Open WebUI 0.14.3 聊天首页显示 llama3.2:3b 模型选择器，输入 /model 会打开模型列表，选择 qwen2.5:7b 会在同一聊天中更新选择器，然后再次选择 llama3.2:3b 恢复原模型"
     }
   }
 }

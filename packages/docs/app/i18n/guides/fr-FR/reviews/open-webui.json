@@ -703,6 +703,10 @@
     "rev:open-webui:story:documents.b[4].t[0]": {
       "h": "b60c13011543",
       "t": "**La recherche peut manquer des passages dans de longs fichiers.** Envoyer le document entier demande d’activer Preload files, et tout le texte doit toujours tenir dans la mémoire du modèle."
+    },
+    "rev:open-webui:story:models-and-tools.clip.alt": {
+      "h": "0f83bd1a4204",
+      "t": "L’écran d’accueil du chat Open WebUI 0.14.3 affiche le sélecteur de modèle llama3.2:3b où taper /model ouvre la liste des modèles, sélectionner qwen2.5:7b met à jour le sélecteur dans le même chat, puis resélectionner llama3.2:3b restaure le modèle d’origine"
     }
   }
 }
