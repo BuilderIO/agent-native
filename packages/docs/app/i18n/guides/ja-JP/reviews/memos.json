@@ -539,6 +539,10 @@
     "rev:memos:story:share-a-list.clip.alt": {
       "h": "cc6d879e5ae2",
       "t": "Memos は架空の Weekend camping pack list チェックリストを表示し、Share と Manage share links を開いてから、リンクを作成せずにリンクの有効期限メニューで 7 days を選択しています"
+    },
+    "rev:memos:story:organize-by-tag.clip.alt": {
+      "h": "d4b805380569",
+      "t": "Tags サイドバー付き Memos の完全なタイムライン フィードで、#garden をクリックするとフィードが Balcony garden チェックリストのノート1件だけに絞り込まれ、#garden を再クリックするとすべてのノートが戻ります"
     }
   }
 }

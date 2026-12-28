@@ -840,6 +840,8 @@ note(
   "/store-preview/guides/code-server/code-server-quick-open.webp",
   "/store-preview/guides/mermaid-review/mermaid-sequence.mp4",
   "/store-preview/guides/mermaid-review/mermaid-sequence.webp",
+  "/store-preview/guides/memos/memos-organize-by-tag.mp4",
+  "/store-preview/guides/memos/memos-organize-by-tag.webp",
   "/store-preview/mods/squoosh-presets.mp4",
   "/store-preview/mods/squoosh-presets-result.webp",
   "/store-preview/guides/excalidraw/excalidraw-mermaid-clip.mp4",

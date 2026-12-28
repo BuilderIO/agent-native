@@ -539,6 +539,10 @@
     "rev:memos:story:share-a-list.clip.alt": {
       "h": "cc6d879e5ae2",
       "t": "Memos muestra una lista de verificación ficticia llamada Weekend camping pack list, abre Share y Manage share links y luego selecciona 7 days en el menú de caducidad del enlace sin crear un enlace"
+    },
+    "rev:memos:story:organize-by-tag.clip.alt": {
+      "h": "d4b805380569",
+      "t": "El feed completo de la línea de tiempo de Memos con una barra lateral de etiquetas donde hacer clic en #garden filtra el feed hasta la única nota de lista de verificación Balcony garden, y luego hacer clic en #garden de nuevo restaura todas las notas"
     }
   }
 }

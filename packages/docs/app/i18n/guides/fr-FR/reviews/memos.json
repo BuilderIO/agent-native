@@ -539,6 +539,10 @@
     "rev:memos:story:share-a-list.clip.alt": {
       "h": "cc6d879e5ae2",
       "t": "Memos affiche une liste de contrôle fictive « Weekend camping pack list », ouvre Share et Manage share links, puis sélectionne 7 days dans le menu d’expiration du lien sans créer de lien"
+    },
+    "rev:memos:story:organize-by-tag.clip.alt": {
+      "h": "d4b805380569",
+      "t": "Le fil chronologique complet de Memos avec une barre latérale d’étiquettes où cliquer #garden filtre le fil jusqu’à la seule note de liste de contrôle Balcony garden, puis recliquer #garden restaure toutes les notes"
     }
   }
 }

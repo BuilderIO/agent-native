@@ -539,6 +539,10 @@
     "rev:memos:story:share-a-list.clip.alt": {
       "h": "cc6d879e5ae2",
       "t": "Memos يعرض قائمة تحقق خيالية باسم Weekend camping pack list، ويفتح Share وManage share links، ثم يختار 7 أيام في قائمة انتهاء صلاحية الرابط دون إنشاء رابط"
+    },
+    "rev:memos:story:organize-by-tag.clip.alt": {
+      "h": "d4b805380569",
+      "t": "خلاصة الخط الزمني الكاملة في Memos مع شريط جانبي للوسوم حيث يؤدي النقر على #garden إلى تصفية الخلاصة لتصبح ملاحظة Balcony garden checklist الوحيدة، ثم يعيد النقر على #garden مجددًا كل الملاحظات"
     }
   }
 }
