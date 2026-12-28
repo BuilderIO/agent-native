@@ -581,10 +581,10 @@ function DevelopmentPanel({
               item={charted}
               peak={chartPeak(charts)}
               alone
-              ariaLabel={
-                english
-                  ? undefined
-                  : `${t("gradePreview.changes", { period: chartPeriod })} ${charted.changes.commits
+              {...(english
+                ? {}
+                : {
+                    ariaLabel: `${t("gradePreview.changes", { period: chartPeriod })} ${charted.changes.commits
                       .map((count, i) => {
                         const monthKey =
                           developmentMonths[charted.changes.start + i];
@@ -593,8 +593,8 @@ function DevelopmentPanel({
                           : charted.changes.labels[i];
                         return `${label} ${count.toLocaleString(locale)}`;
                       })
-                      .join(", ")}`
-              }
+                      .join(", ")}`,
+                  })}
             />
           </div>
           {hasLine(charted) && (
