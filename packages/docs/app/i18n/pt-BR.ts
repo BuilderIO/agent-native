@@ -4604,6 +4604,8 @@ const ptBR = {
     sourceLink: "gratuito e de código aberto",
   },
   speed: {
+    linkedTests:
+      "O {{shared}} participou de dois testes, e o usamos para colocar {{extra}} na mesma escala do teste com {{other}}. Isso supõe que a diferença entre {{extra}} e {{shared}} seria a mesma nessas tarefas.",
     separateTests:
       "{{shared}} aparece em duas comparações. Sua nota vem do teste com {{other}}. A nota de {{extra}} vem de um teste separado contra {{shared}}.",
     timedVersion:

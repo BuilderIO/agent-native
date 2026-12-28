@@ -4340,6 +4340,8 @@ const messages = {
     sourceLink: "免費且開源",
   },
   speed: {
+    linkedTests:
+      "{{shared}} 參加了兩項測試，我們藉此把 {{extra}} 換算到與 {{other}} 測試相同的尺度上。這裡假設在那些工作上 {{extra}} 與 {{shared}} 的差距相同。",
     separateTests:
       "{{shared}} 出現在兩項比較中。它的評分來自與 {{other}} 的測試。{{extra}} 的評分來自與 {{shared}} 比較的獨立測試。",
     timedVersion:

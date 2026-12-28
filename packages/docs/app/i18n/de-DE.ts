@@ -4637,6 +4637,8 @@ const deDE = {
     sourceLink: "kostenlos und Open Source",
   },
   speed: {
+    linkedTests:
+      "{{shared}} war in zwei Tests dabei, und darüber haben wir {{extra}} auf dieselbe Skala wie den Test mit {{other}} gebracht. Das setzt voraus, dass der Abstand zwischen {{extra}} und {{shared}} bei diesen Aufgaben gleich groß wäre.",
     separateTests:
       "{{shared}} kommt in zwei Vergleichen vor. Die Bewertung stammt aus dem Test mit {{other}}. Die Bewertung von {{extra}} stammt aus einem separaten Test gegen {{shared}}.",
     timedVersion:

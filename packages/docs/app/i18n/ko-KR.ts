@@ -4526,6 +4526,8 @@ const koKR = {
     sourceLink: "무료 오픈 소스",
   },
   speed: {
+    linkedTests:
+      "{{shared}}은(는) 두 테스트에 모두 참여했고, 이를 기준으로 {{extra}}을(를) {{other}} 테스트와 같은 척도에 놓았습니다. 그 작업에서도 {{extra}}와(과) {{shared}}의 차이가 같다고 가정한 것입니다.",
     separateTests:
       "{{shared}} 앱은 두 가지 비교에 포함됩니다. 이 앱의 등급은 {{other}} 테스트에서 나온 것입니다. {{extra}}의 등급은 {{shared}} 대비 별도 테스트에서 나온 것입니다.",
     timedVersion:

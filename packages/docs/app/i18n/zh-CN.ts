@@ -4323,6 +4323,8 @@ const zhCN = {
     sourceLink: "免费且开源",
   },
   speed: {
+    linkedTests:
+      "{{shared}} 参加了两项测试，我们借此把 {{extra}} 换算到与 {{other}} 测试相同的标尺上。这里假设在那些任务上 {{extra}} 与 {{shared}} 的差距相同。",
     separateTests:
       "{{shared}} 出现在两项对比中。它的评分来自与 {{other}} 的测试。{{extra}} 的评分来自与 {{shared}} 对比的单独测试。",
     timedVersion:

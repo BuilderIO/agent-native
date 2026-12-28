@@ -4622,6 +4622,8 @@ const esES = {
     sourceLink: "gratuito y de código abierto",
   },
   speed: {
+    linkedTests:
+      "{{shared}} participó en dos pruebas y lo usamos para poner a {{extra}} en la misma escala que la prueba con {{other}}. Esto supone que la diferencia entre {{extra}} y {{shared}} sería la misma en esas tareas.",
     separateTests:
       "{{shared}} aparece en dos comparaciones. Su nota proviene de la prueba con {{other}}. La nota de {{extra}} proviene de una prueba separada contra {{shared}}.",
     timedVersion:

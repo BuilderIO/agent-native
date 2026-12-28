@@ -4564,6 +4564,8 @@ const jaJP = {
     sourceLink: "無料のオープンソース",
   },
   speed: {
+    linkedTests:
+      "{{shared}}は2つのテストに参加しており、これを基準に{{extra}}を{{other}}とのテストと同じ尺度に置きました。これは、それらの作業でも{{extra}}と{{shared}}の差が同じになると仮定しています。",
     separateTests:
       "{{shared}}は2つの比較に含まれています。そのグレードは{{other}}とのテストに基づいています。{{extra}}のグレードは{{shared}}との別のテストに基づいています。",
     timedVersion:
