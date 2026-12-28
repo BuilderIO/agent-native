@@ -12,16 +12,20 @@ let server: Server | undefined;
 
 afterEach(() => server?.close());
 
-async function liveSite(files: Record<string, string>): Promise<string> {
-  server = createServer((request, response) => {
-    const body = files[new URL(request.url!, "http://x").pathname.slice(1)];
+async function liveSite(
+  files: Partial<Record<string, string>>,
+): Promise<string> {
+  const live = createServer((request, response) => {
+    const body =
+      files[new URL(request.url ?? "/", "http://x").pathname.slice(1)];
     response.writeHead(body === undefined ? 404 : 200, {
       "content-type": "text/javascript",
     });
     response.end(body);
   });
-  await new Promise<void>((resolve) => server!.listen(0, resolve));
-  return `http://127.0.0.1:${(server!.address() as { port: number }).port}`;
+  server = live;
+  await new Promise<void>((resolve) => live.listen(0, resolve));
+  return `http://127.0.0.1:${(live.address() as { port: number }).port}`;
 }
 
 function build(name: string): string {

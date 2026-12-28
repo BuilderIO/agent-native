@@ -636,9 +636,15 @@ function useRememberPendingNavigation() {
   const { location } = useNavigation();
   useEffect(() => {
     if (!location) return;
-    rememberRouteChunkRecoveryNavigation(
-      `${location.pathname}${location.search}${location.hash}`,
-    );
+    const remember = () =>
+      rememberRouteChunkRecoveryNavigation(
+        `${location.pathname}${location.search}${location.hash}`,
+      );
+    remember();
+    // A target expires after 15s, and a slow connection can fail later than
+    // that. Renew it for as long as the router is still loading the page.
+    const renew = setInterval(remember, 5_000);
+    return () => clearInterval(renew);
   }, [location]);
 }
 

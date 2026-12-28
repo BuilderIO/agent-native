@@ -483,14 +483,17 @@ export function reloadForStaleChunk(
     return false;
   }
   const state = recoveryStates.get(win);
+  // Under Vite dev a failure is not a publish, so reload where the visitor is.
   const intended =
-    state && getFreshIntendedNavigation(state, win.location.href, now);
+    state && hasViteDevRecovery(win) !== true
+      ? getFreshIntendedNavigation(state, win.location.href, now)
+      : null;
   const lastReloadAt = readStaleChunkReloadAt(win);
   if (
     lastReloadAt > 0 &&
     now - lastReloadAt <= STALE_CHUNK_RELOAD_COOLDOWN_MS &&
     // A click made since the last reload is a new attempt, not a reload loop.
-    !(intended && state.clickedAt > lastReloadAt)
+    !(intended && state && state.clickedAt > lastReloadAt)
   ) {
     const navigatingAt = (win as unknown as Record<string, unknown>)[
       STALE_CHUNK_NAVIGATING_AT_KEY
@@ -582,6 +585,11 @@ function patchHistoryMethod(
 ): void {
   const original = win.history[method];
   win.history[method] = function patchedHistoryMethod(...args) {
+    // Rewriting the address of a page the visitor reached ends that navigation.
+    // Keeping its target would later send them back to the earlier address.
+    if (method === "replaceState" && state.intendedHref === win.location.href) {
+      forgetPendingNavigation(win, state);
+    }
     if (typeof args[2] === "string" || args[2] instanceof URL) {
       const href = sameOriginHref(win, String(args[2]));
       // A router pushes once it has the page. A replace only rewrites the

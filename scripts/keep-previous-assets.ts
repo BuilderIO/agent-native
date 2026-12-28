@@ -52,10 +52,7 @@ async function get(url: string): Promise<Response> {
   throw failure;
 }
 
-async function readHistory(
-  origin: string,
-  now: number,
-): Promise<AssetHistory | undefined> {
+async function readHistory(origin: string, now: number): Promise<AssetHistory> {
   const response = await get(`${origin}/${HISTORY_FILE}?at=${now}`);
   if (response.status === 404) return {};
   if (!response.ok) throw new Error(`HTTP ${response.status}`);
@@ -82,7 +79,7 @@ export async function keepPreviousAssets(options: {
 
   let previous: AssetHistory = {};
   try {
-    previous = (await readHistory(origin, now)) ?? {};
+    previous = await readHistory(origin, now);
   } catch (error) {
     console.log(
       `::warning::Could not read the live asset history, so tabs opened before this publish will reload: ${String(error)}`,
