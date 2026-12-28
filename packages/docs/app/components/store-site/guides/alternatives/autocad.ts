@@ -14,7 +14,7 @@ export const autocadAlternatives: AlternativesGuide = {
     intro:
       "Keep AutoCAD for **editable DWGs, linked drawings and sets of sheets** that span several files.",
     good: "**Keep the drawing in DWG.** When a client wants an editable AutoCAD file back, you can work in the original format. Autodesk’s eTransmit tool bundles the drawing with its linked files.",
-    bad: "**The subscription adds up.** Autodesk lists one US seat at $2,095 a year or $260 paid monthly. Autodesk also offers a 15-day trial.",
+    bad: "**The subscription adds up.** One US seat is $2,095 a year. The 2D-only AutoCAD LT is $540, and eligible students and teachers can use AutoCAD free.",
     slides: [
       {
         src: "/store-preview/guides/autocad/office-plan-autocad.webp",
@@ -34,7 +34,7 @@ export const autocadAlternatives: AlternativesGuide = {
         "**Manage sheets across drawings.** Autodesk’s Sheet Set Manager groups the sheets for a whole project, even when they live in separate files.",
       ],
       bad: [
-        "**The subscription adds up.** Autodesk lists one US seat at $2,095 a year or $260 paid monthly. Autodesk also offers a 15-day trial.",
+        "**The subscription adds up.** One US seat is $2,095 a year. The 2D-only AutoCAD LT is $540, and eligible students and teachers can use AutoCAD free.",
         "**Learning the commands takes time.** One new user still felt lost after two days of tutorials.",
       ],
       quotes: [
@@ -97,7 +97,8 @@ export const autocadAlternatives: AlternativesGuide = {
       intro:
         "CADCraft suits **standalone DXF plans**. You’ll recognize the command line below the drawing and the Properties panel on the right.",
       good: "**Show a plan at scale.** CADCraft’s guide shows how to put a scaled view of a drawing on a sheet.",
-      bad: "**The version you get here needs DXF for AutoCAD drawings.** It can’t open DWGs and has no autosave, so closing the tab can lose unsaved work.",
+      bad: "**It’s still pre-alpha, first released in October 2026.** Its makers advise against using it for client work.",
+          "**The version you get here needs DXF for AutoCAD drawings.** It can’t open DWGs and has no autosave, so closing the tab can lose unsaved work.",
       slides: [
         {
           src: "/store-preview/guides/cadcraft/twin-vent.png",
@@ -121,6 +122,7 @@ export const autocadAlternatives: AlternativesGuide = {
           "**Fill a panel without covering the holes.** The pattern on our panel printed in black and stayed editable in the saved DXF.",
         ],
         bad: [
+          "**It’s still pre-alpha, first released in October 2026.** Its makers advise against using it for client work.",
           "**The version you get here needs DXF for AutoCAD drawings.** It can’t open DWGs and has no autosave, so closing the tab can lose unsaved work.",
           "**Linked drawings need the desktop app.** The web app rejected a DWG attachment and opened a linked DXF in a separate tab instead of showing it in the plan.",
           "**AutoCAD plot styles don’t carry over.** CADCraft can’t read binary CTB or STB files, which control how lines look on paper.",
@@ -128,7 +130,7 @@ export const autocadAlternatives: AlternativesGuide = {
         quotes: [
           {
             emphasis: "my daily driver for my own projects",
-            text: "It's now my daily driver for my own projects",
+            text: "Less features, sure, but it does everything I need, other than .dwg write support. It's now my daily driver for my own projects, and I expect this will be the last year I pay my AutoCAD license for commercial work.",
             source: "Hacker News, 2026",
             url: "https://news.ycombinator.com/item?id=50802425",
             kind: "good",
@@ -353,7 +355,7 @@ export const autocadAlternatives: AlternativesGuide = {
           },
           {
             q: "Should I choose QCAD Community or LibreCAD for DWG files?",
-            a: "**Neither LibreCAD nor QCAD Community opened our DWGs.** Returning a DWG requires another app, such as AutoCAD.",
+            a: "**Neither opened our DWGs.** LibreCAD’s FAQ points to the free ODA File Converter. Convert the drawing to DXF, edit it, convert it back and check the result in AutoCAD if you can.",
             sources: [
               [
                 "LibreCAD’s FAQ",

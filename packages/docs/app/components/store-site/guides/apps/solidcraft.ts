@@ -338,7 +338,7 @@ export const solidcraft: AppGuide = {
     {
       name: "SolidCraft",
       love: "One user got a **3D model from a pencil sketch** and a short description. Another used SolidCraft to make parts to print at home.",
-      miss: "One user preferred FreeCAD after running into **bugs and slowdowns** in SolidCraft.",
+      miss: "One user preferred FreeCAD after running into **bugs and slowdowns** in SolidCraft, though it was the fastest of the three with one large file.",
       quotes: [
         {
           text: "I gave it a photo of a pencil sketch and a paragraph; a few minutes later I had a 3D model.",

@@ -275,7 +275,7 @@ export const abletonLiveAlternatives: AlternativesGuide = {
         },
       ],
       caption:
-        "Helio let us select an empty Live Set but didn’t open it. We haven’t tested MIDI exported from Live.",
+        "Helio let us select an empty Live Set but didn’t open it. A short MIDI melody exported from Live came into Helio with all 8 notes.",
     },
     body: "**Start every audio export at the same bar** so the parts line up. You’ll still need Live to change the original instruments, effects and scenes.",
     evidence: {

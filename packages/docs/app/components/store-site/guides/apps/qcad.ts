@@ -152,7 +152,7 @@ export const qcad: AppGuide = {
     },
   ],
   takeaway:
-    "**Use QCAD Community for self-contained DXF drawings and single-sheet PDFs.** You can type coordinates, repeat details and set the scale yourself.\n\nDWG support and links to other drawings go away when the Professional trial ends.\n\nIts Features grade reflects the comparison with AutoCAD, including 3D modeling and sheet sets. You can do without those for a simple 2D plan.\n\n**Keep AutoCAD for jobs that have to come back as DWG.** Our saved DXFs lost links between symbols and their values, and sheets lost their plan images.",
+    "**Use QCAD Community for self-contained DXF drawings and single-sheet PDFs.** You can type coordinates, repeat details and set the scale yourself.\n\nDWG support and links to other drawings go away when the Professional trial ends. If you need DWG now and then, QCAD Professional costs $48 once.\n\nIts Features grade reflects the comparison with AutoCAD, including 3D modeling and sheet sets. You can do without those for a simple 2D plan.\n\n**Keep AutoCAD for jobs that have to come back as DWG.** Our saved DXFs lost links between symbols and their values, and sheets lost their plan images.",
   feedback:
     "We built QCAD Community 27.1.0.0 from source on Linux (Debian 13.7) and made small changes for our Qt setup. We used a script to prepare our own starting drawings, then made the edits in QCAD’s window.",
   method: [

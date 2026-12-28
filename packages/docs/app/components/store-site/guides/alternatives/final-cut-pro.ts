@@ -256,6 +256,8 @@ export const finalCutProAlternatives: AlternativesGuide = {
           "**Part of your edit won’t arrive.** FilmCraft skips titles, separate audio clips, multicam clips and synced clips when it reads FCPXML.",
           "**Gradual slowdowns can export at normal speed.** When we set a clip to slow down gradually, FilmCraft played it at normal speed in both the preview and the exported video.",
           "**It won’t write your captions.** Speech recognition is switched off in FilmCraft. You can import an SRT file instead and save the captions to a new one.",
+          "**Exports were the slowest here.** A one-minute ProRes film took about 74 seconds, against about 6 in Final Cut Pro.",
+          "**It can stop during 4K work.** FilmCraft stopped twice with 4K clips, once at the end of an export.",
         ],
         quotes: [
           {
@@ -354,6 +356,7 @@ export const finalCutProAlternatives: AlternativesGuide = {
           "**Titles and effects work differently.** Text and sizing controls are under Filters. One former Final Cut Pro user missed the ready-made effects.",
           "**Long exports are much slower than in Final Cut Pro.** On our five-minute film, Shotcut took nearly twice as long as Kdenlive and over four times as long as Final Cut Pro.",
           "**You cut between cameras by hand.** Shotcut can line up clips by their sound, but we found no multicam switcher in the app or its feature list.",
+          "**Close your project before you quit.** Shotcut crashed every time we didn’t.",
         ],
         quotes: [
           {

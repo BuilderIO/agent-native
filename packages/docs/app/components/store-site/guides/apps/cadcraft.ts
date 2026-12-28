@@ -38,8 +38,8 @@ export const cadcraft: AppGuide = {
       "**You can lay out a drawing at scale.** Scale the view on the sheet while keeping the model at full size.",
     ],
     bad: [
+      "**It’s still pre-alpha.** Its makers advise against using it for client work.",
       "**Linked drawings won’t appear in the plan here.** The separate desktop app supports DWGs and linked drawings, but saving a DWG can drop objects.",
-      "**Save before closing the tab.** Otherwise you can lose the changes you just made.",
       "**Sending a drawing back to an AutoCAD office is risky.** Even drawings that looked right came back with changes.",
     ],
   },
@@ -324,7 +324,7 @@ export const cadcraft: AppGuide = {
       quotes: [
         {
           emphasis: "my daily driver for my own projects",
-          text: "It's now my daily driver for my own projects",
+          text: "Less features, sure, but it does everything I need, other than .dwg write support. It's now my daily driver for my own projects, and I expect this will be the last year I pay my AutoCAD license for commercial work.",
           source: "Hacker News, 2026",
           href: "https://news.ycombinator.com/item?id=50802425",
         },
