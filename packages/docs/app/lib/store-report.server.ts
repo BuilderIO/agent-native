@@ -294,8 +294,6 @@ function sharedSpeed(slug: string, name: string, reviewId?: string) {
       replacesSourceNote: true,
       note: "We timed opening, PNG export and PSD saving against Compositor on an M4 Mac with a 604 MB layered PSD. PhotoCraft couldn’t open the larger file in the main Pixelmator Pro test.",
     };
-  if (slug === "google-docs" && name === "GenOffice Docs")
-    return { source: "word", note: "Google Docs wasn’t in this test." };
   if (slug === "excel" && name === "Univer Sheets")
     return {
       source: "google-sheets",
@@ -334,16 +332,6 @@ function sharedSpeed(slug: string, name: string, reviewId?: string) {
     return {
       source: "word",
       note: "This speed letter comes from our test with Microsoft Word, alongside LibreOffice Writer and ONLYOFFICE. In our separate test against Google Docs, WordCraft earned an A.",
-    };
-  if (slug === "google-docs" && name === "LibreOffice Writer")
-    return {
-      source: "word",
-      note: "LibreOffice Writer got its speed letter in our test with Microsoft Word. Google Docs wasn’t in that test.",
-    };
-  if (slug === "google-docs" && name === "ONLYOFFICE Document Editor")
-    return {
-      source: "word",
-      note: "ONLYOFFICE Document Editor got its speed letter in our test with Microsoft Word. Google Docs wasn’t in that test.",
     };
   if (slug === "final-cut-pro" && name === "Shotcut")
     return {
