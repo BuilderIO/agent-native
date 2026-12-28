@@ -529,8 +529,8 @@
       "t": "يمكنك مراجعة التغييرات والالتزام دون مغادرة أي من الثلاثة."
     },
     "cmp:cursor:row:debugging.note": {
-      "h": "d2eab1c5d759",
-      "t": "يتضمن Cursor وZed أدوات لتصحيح الأخطاء. تعرض Open VSX أداة تصحيح أخطاء Python,. وفي VS Code (OSS)، يعمل تصحيح الأخطاء بالطريقة نفسها، بعد تثبيت أدوات تصحيح أخطاء اللغة كإضافات."
+      "h": "87a0d9a00ca4",
+      "t": "يتضمن Cursor وZed أدوات لتصحيح الأخطاء. تعرض Open VSX أداة تصحيح أخطاء Python. وفي VS Code (OSS)، يعمل تصحيح الأخطاء بالطريقة نفسها، بعد تثبيت أدوات تصحيح أخطاء اللغة كإضافات."
     },
     "cmp:cursor:row:vscode-extensions.note": {
       "h": "fd7a6599cf33",
@@ -565,8 +565,8 @@
       "t": "في Cursor وZed، يمكنك السؤال عن الشفرة من دون الإشارة إلى ملف، إذ يبحث الوكيل في المشروع نيابة عنك. وفي VS Code (OSS)، تتولى إضافة وكيل هذا البحث."
     },
     "cmp:cursor:row:extensions.note": {
-      "h": "7de3a0ff67b2",
-      "t": "يستخدم Cursor وVS Code (OSS) Open VSX، وهو أكبر بكثير. لدى Zed كتالوج خاص به."
+      "h": "8e7673ad219a",
+      "t": "يستخدم Cursor وVS Code (OSS) Open VSX، وهو أكبر بكثير. لدى Zed كتالوج خاص به. طلب منا Cursor تسجيل الدخول للبحث. تمكنا من تثبيت Python وJupyter وVim وCline وhttpYac عبر المعرّف دون تسجيل الدخول، لكن Cursor لم يعثر على Live Share أو إضافة C/C++ من Microsoft بهذه الطريقة."
     },
     "cmp:cursor:row:panels.note": {
       "h": "6086cfadf3d9",
@@ -589,24 +589,24 @@
       "t": "يدعم Cursor وZed بروتوكول MCP، وهو وسيلة لمنح الوكيل إمكانية استخدام أدوات مثل قاعدة بيانات أو متتبع للمهام. ويقرأ VS Code (OSS) إعدادات خوادم MCP أيضًا، ويمكن للوكلاء الوصول إليها عبر إضافة."
     },
     "cmp:cursor:row:agents.note": {
-      "h": "46594bba7650",
-      "t": "يدعم Cursor وZed Claude Code وCodex. وتعرض Open VSX الإضافتين كلتيهما,. يثبتهما VS Code (OSS) من Open VSX بدلًا من Marketplace التابعة لـ Microsoft."
+      "h": "dca8cebe2a9a",
+      "t": "يدعم Cursor وZed Claude Code وCodex. وتعرض Open VSX الإضافتين كلتيهما. يثبتهما VS Code (OSS) من Open VSX بدلًا من Marketplace التابعة لـ Microsoft."
     },
     "cmp:cursor:row:parallel.note": {
       "h": "dfe4ad7cfcc1",
       "t": "يمكن لـ Cursor وZed تشغيل أكثر من وكيل في الوقت نفسه. وفي VS Code (OSS)، تأتي الوكلاء من الإضافات، لذا يمكن تشغيل عدة وكلاء من خلالها."
     },
     "cmp:cursor:row:merge.note": {
-      "h": "af4d3ab329e0",
-      "t": "في Cursor، يمكنك أن تطلب من الوكيل حل تعارض واحد أو جميع التعارضات في ملف. ولا تذكر وثائقه عرضًا جنبًا إلى جنب. يعرض VS Code (OSS) النسختين فوق النتيجة. ويتيح لك Zed اختيار أي من الجانبين أو كليهما."
+      "h": "21a9aef71ff6",
+      "t": "في Cursor، يمكنك الإبقاء على أي من التغييرين أو كليهما داخل الملف مباشرة دون استخدام الذكاء الاصطناعي. لم نتمكن من فتح المحرر جنباً إلى جنب. يعرض VS Code (OSS) النسختين فوق النتيجة، ويتيح Zed اختيار أحد الجانبين أو كليهما."
     },
     "cmp:cursor:row:notebooks.note": {
       "h": "b2c673fb608e",
       "t": "يفتح Cursor دفاتر Jupyter باستخدام إضافة مجانية. ويتضمن VS Code (OSS) محررًا لملفات دفاتر Jupyter. لم نتحقق مما إذا كان بإمكانه تشغيل الخلايا. ويمكن لـ Zed تشغيل الخلايا في ملف عادي، لكنه لا يتضمن محرر دفاتر كاملًا."
     },
     "cmp:cursor:row:web-requests.note": {
-      "h": "d29794cee235",
-      "t": "يتضمن Cursor إضافة httpYac المجانية. وتعرضها Open VSX أيضًا,, وتعمل في VS Code (OSS) بالطريقة نفسها. أما إضافة Kulala HTTP في Zed فتتطلب أداة منفصلة."
+      "h": "7697f529847d",
+      "t": "يتضمن Cursor إضافة httpYac المجانية. وتعرضها Open VSX أيضًا, وتعمل في VS Code (OSS) بالطريقة نفسها. أما إضافة Kulala HTTP في Zed فتتطلب أداة منفصلة."
     },
     "cmp:cursor:row:containers.note": {
       "h": "c40a0533ceaf",

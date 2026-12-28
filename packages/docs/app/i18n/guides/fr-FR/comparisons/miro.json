@@ -425,8 +425,8 @@
       "t": "Passez à Excalidraw si vous esquissez, expliquez et faites du brainstorming surtout en petits groupes. Les invités peuvent esquisser ensemble gratuitement.\n\nPassez à Mermaid Live Editor si vos schémas doivent rester à côté du code ou des documents et changent souvent.\n\nSi vous avez déjà un organigramme Mermaid, collez son texte dans Excalidraw pour que le groupe puisse réorganiser les boîtes ensemble. Conservez le texte d’origine, car les modifications du dessin ne le mettront pas à jour.\n\n**Restez avec Miro si vous animez des ateliers**, invitez de nombreux invités ou gardez des tableaux durables sur lesquels toute une équipe compte. Les plans Starter et supérieurs incluent un minuteur et le vote.\n\nLes alternatives gratuites présentées ici n’égalent pas la combinaison d’outils d’atelier, de modèles et de connexions à d’autres applications de Miro."
     },
     "cmp:miro:method": {
-      "h": "4b9827e0baf2",
-      "t": "Miro a reçu des mises à jour pendant au moins 11 des 12 mois. Homebrew indique la version 0.11.134 au 1er mars 2026. Nous n’avons pas pu vérifier janvier, mais dans les deux cas, la note est A.\n\nNous avons utilisé les versions Web gratuites d’Excalidraw et de Mermaid Live Editor. Nous avons vérifié les fonctionnalités de Miro sur ses propres pages. Pour le déplacement et le zoom, nous avons utilisé l’aperçu public des organigrammes de Miro."
+      "h": "ce3a6e823398",
+      "t": "Pour l’image de Miro, nous avons créé un tableau d’exemple et masqué l’avatar, la bannière promotionnelle, l’invite IA et les commandes de réunion avec du CSS. Miro a reçu des mises à jour pendant au moins 11 des 12 mois. Homebrew indique la version 0.11.134 au 1er mars 2026. Nous n’avons pas pu vérifier janvier, mais dans les deux cas, la note est A.\n\nNous avons utilisé les versions Web gratuites d’Excalidraw et de Mermaid Live Editor. Nous avons vérifié les fonctionnalités de Miro sur ses propres pages. Pour le déplacement et le zoom, nous avons utilisé l’aperçu public des organigrammes de Miro."
     },
     "cmp:miro:row:together.note": {
       "h": "8ebab6a2f1c6",

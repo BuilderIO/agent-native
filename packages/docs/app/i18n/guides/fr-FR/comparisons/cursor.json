@@ -529,8 +529,8 @@
       "t": "Vous pouvez consulter les modifications et les valider sans quitter aucun des trois."
     },
     "cmp:cursor:row:debugging.note": {
-      "h": "d2eab1c5d759",
-      "t": "Cursor et Zed ont des débogueurs. Open VSX répertorie le débogueur Python,. Dans VS Code (OSS), le débogage fonctionne de la même façon, avec des débogueurs de langage installés comme extensions."
+      "h": "87a0d9a00ca4",
+      "t": "Cursor et Zed ont des débogueurs. Open VSX répertorie le débogueur Python. Dans VS Code (OSS), le débogage fonctionne de la même façon, avec des débogueurs de langage installés comme extensions."
     },
     "cmp:cursor:row:vscode-extensions.note": {
       "h": "fd7a6599cf33",
@@ -565,8 +565,8 @@
       "t": "Dans Cursor et Zed, vous pouvez poser des questions sur le code sans indiquer de fichier. L’agent recherche dans le projet pour vous. Dans VS Code (OSS), cette recherche est assurée par une extension d’agent."
     },
     "cmp:cursor:row:extensions.note": {
-      "h": "7de3a0ff67b2",
-      "t": "Cursor et VS Code (OSS) utilisent Open VSX, qui est beaucoup plus gros. Zed a son propre catalogue."
+      "h": "8e7673ad219a",
+      "t": "Cursor et VS Code (OSS) utilisent Open VSX, qui est beaucoup plus gros. Zed a son propre catalogue. Cursor nous a demandé de nous connecter pour effectuer une recherche. Sans connexion, nous avons pu installer Python, Jupyter, Vim, Cline et httpYac par identifiant. Cursor n’a pas trouvé Live Share ni l’extension C/C++ de Microsoft de cette manière."
     },
     "cmp:cursor:row:panels.note": {
       "h": "6086cfadf3d9",
@@ -589,24 +589,24 @@
       "t": "Cursor et Zed prennent en charge MCP, qui permet de donner à un agent l’accès à des outils comme une base de données ou un outil de suivi des tickets. VS Code (OSS) lit aussi les paramètres des serveurs MCP, auxquels les agents accèdent par une extension."
     },
     "cmp:cursor:row:agents.note": {
-      "h": "46594bba7650",
-      "t": "Cursor et Zed prennent en charge Claude Code et Codex. Open VSX répertorie les deux extensions,. VS Code (OSS) les installe depuis Open VSX plutôt que depuis la Marketplace de Microsoft."
+      "h": "dca8cebe2a9a",
+      "t": "Cursor et Zed prennent en charge Claude Code et Codex. Open VSX répertorie les deux extensions. VS Code (OSS) les installe depuis Open VSX plutôt que depuis la Marketplace de Microsoft."
     },
     "cmp:cursor:row:parallel.note": {
       "h": "dfe4ad7cfcc1",
       "t": "Cursor et Zed peuvent exécuter plusieurs agents à la fois. Dans VS Code (OSS), les agents viennent d’extensions, qui permettent donc d’en exécuter plusieurs."
     },
     "cmp:cursor:row:merge.note": {
-      "h": "af4d3ab329e0",
-      "t": "Dans Cursor, vous pouvez demander à l’agent de résoudre un conflit dans un fichier ou de tous les résoudre. Sa documentation ne mentionne pas d’affichage côte à côte. VS Code (OSS) affiche les deux versions au-dessus du résultat. Zed vous permet de choisir l’un ou l’autre côté, ou les deux."
+      "h": "21a9aef71ff6",
+      "t": "Dans Cursor, vous pouvez conserver l’une ou l’autre modification, ou les deux, directement dans le fichier, sans IA. Nous n’avons pas pu ouvrir l’éditeur côte à côte. VS Code (OSS) affiche les deux versions au-dessus du résultat. Zed vous permet de choisir l’un des côtés ou les deux."
     },
     "cmp:cursor:row:notebooks.note": {
       "h": "b2c673fb608e",
       "t": "Cursor ouvre les blocs-notes Jupyter avec une extension gratuite. VS Code (OSS) inclut un éditeur de fichiers de blocs-notes Jupyter. Nous n’avons pas vérifié s’il peut exécuter les cellules. Zed peut exécuter des cellules dans un fichier ordinaire, mais ne dispose pas d’un éditeur complet de blocs-notes."
     },
     "cmp:cursor:row:web-requests.note": {
-      "h": "d29794cee235",
-      "t": "Cursor propose l’extension gratuite httpYac. Open VSX la répertorie aussi,, et elle fonctionne de la même façon dans VS Code (OSS). L’extension HTTP Kulala de Zed nécessite un outil distinct."
+      "h": "7697f529847d",
+      "t": "Cursor propose l’extension gratuite httpYac. Open VSX la répertorie aussi, et elle fonctionne de la même façon dans VS Code (OSS). L’extension HTTP Kulala de Zed nécessite un outil distinct."
     },
     "cmp:cursor:row:containers.note": {
       "h": "c40a0533ceaf",

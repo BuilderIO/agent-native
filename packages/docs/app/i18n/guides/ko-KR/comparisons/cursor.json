@@ -529,8 +529,8 @@
       "t": "셋 중 어느 것도 떠나지 않고 변경을 검토하고 커밋할 수 있습니다."
     },
     "cmp:cursor:row:debugging.note": {
-      "h": "d2eab1c5d759",
-      "t": "Cursor와 Zed에는 디버거가 있습니다. Open VSX에는 Python 디버거가 등록되어 있습니다,. VS Code (OSS)에서도 언어별 디버거를 확장 프로그램으로 설치해 같은 방식으로 디버깅할 수 있습니다."
+      "h": "87a0d9a00ca4",
+      "t": "Cursor와 Zed에는 디버거가 있습니다. Open VSX에는 Python 디버거가 등록되어 있습니다. VS Code (OSS)에서도 언어별 디버거를 확장 프로그램으로 설치해 같은 방식으로 디버깅할 수 있습니다."
     },
     "cmp:cursor:row:vscode-extensions.note": {
       "h": "fd7a6599cf33",
@@ -565,8 +565,8 @@
       "t": "Cursor와 Zed에서는 파일을 지정하지 않고도 코드에 관해 질문할 수 있습니다. 에이전트가 프로젝트에서 관련 내용을 찾아줍니다. VS Code (OSS)에서는 에이전트 확장 프로그램이 검색을 담당합니다."
     },
     "cmp:cursor:row:extensions.note": {
-      "h": "7de3a0ff67b2",
-      "t": "Cursor와 VS Code (OSS)는 훨씬 더 큰 Open VSX를 씁니다. Zed에는 자체 카탈로그가 있습니다."
+      "h": "8e7673ad219a",
+      "t": "Cursor와 VS Code (OSS)는 훨씬 더 큰 Open VSX를 씁니다. Zed에는 자체 카탈로그가 있습니다. Cursor는 검색하려면 로그인하라고 요구했습니다. 로그아웃 상태에서도 ID로 Python, Jupyter, Vim, Cline, httpYac을 설치할 수 있었지만, Live Share나 Microsoft의 C/C++ 확장은 그 방법으로 찾지 못했습니다."
     },
     "cmp:cursor:row:panels.note": {
       "h": "6086cfadf3d9",
@@ -589,24 +589,24 @@
       "t": "Cursor와 Zed는 에이전트가 데이터베이스나 티켓 추적기 같은 도구에 접근하도록 하는 방법인 MCP를 지원합니다. VS Code (OSS)도 MCP 서버 설정을 읽을 수 있으며, 에이전트는 확장 프로그램을 통해 MCP 서버에 접근합니다."
     },
     "cmp:cursor:row:agents.note": {
-      "h": "46594bba7650",
-      "t": "Cursor와 Zed는 Claude Code와 Codex를 지원합니다. Open VSX에는 두 확장 프로그램이 모두 등록되어 있습니다,. VS Code (OSS)는 Microsoft Marketplace 대신 Open VSX에서 설치합니다."
+      "h": "dca8cebe2a9a",
+      "t": "Cursor와 Zed는 Claude Code와 Codex를 지원합니다. Open VSX에는 두 확장 프로그램이 모두 등록되어 있습니다. VS Code (OSS)는 Microsoft Marketplace 대신 Open VSX에서 설치합니다."
     },
     "cmp:cursor:row:parallel.note": {
       "h": "dfe4ad7cfcc1",
       "t": "Cursor와 Zed에서는 에이전트를 여러 개 동시에 실행할 수 있습니다. VS Code (OSS)에서는 확장 프로그램으로 에이전트를 제공하므로 여러 에이전트를 실행할 수 있습니다."
     },
     "cmp:cursor:row:merge.note": {
-      "h": "af4d3ab329e0",
-      "t": "Cursor에서는 파일의 충돌 하나 또는 전체를 에이전트에게 해결해 달라고 요청할 수 있습니다. 문서에는 나란히 비교하는 화면이 언급되어 있지 않습니다. VS Code (OSS)는 결과 위에 두 버전을 표시합니다. Zed에서는 어느 한쪽이나 양쪽 모두를 적용할 수 있습니다."
+      "h": "21a9aef71ff6",
+      "t": "Cursor에서는 AI 없이 파일 안에서 두 변경 사항 중 하나 또는 둘 다 바로 유지할 수 있습니다. 나란히 보기 병합 편집기는 열 수 없었습니다. VS Code (OSS)는 결과 위에 두 버전을 표시합니다. Zed에서는 한쪽 또는 양쪽 모두 선택할 수 있습니다."
     },
     "cmp:cursor:row:notebooks.note": {
       "h": "b2c673fb608e",
       "t": "Cursor에서는 무료 확장 프로그램으로 Jupyter 노트북을 열 수 있습니다. VS Code (OSS)에는 Jupyter 노트북 파일 편집기가 포함되어 있습니다. 셀을 실행할 수 있는지는 확인하지 못했습니다. Zed에서는 일반 파일의 셀을 실행할 수 있지만, 완전한 노트북 편집기는 없습니다."
     },
     "cmp:cursor:row:web-requests.note": {
-      "h": "d29794cee235",
-      "t": "Cursor에는 무료 httpYac 확장 프로그램이 있습니다. Open VSX에도 등록되어 있습니다,, VS Code (OSS)에서도 같은 방식으로 작동합니다. Zed의 Kulala HTTP 확장 프로그램은 별도 도구가 필요합니다."
+      "h": "7697f529847d",
+      "t": "Cursor에는 무료 httpYac 확장 프로그램이 있습니다. Open VSX에도 등록되어 있습니다, VS Code (OSS)에서도 같은 방식으로 작동합니다. Zed의 Kulala HTTP 확장 프로그램은 별도 도구가 필요합니다."
     },
     "cmp:cursor:row:containers.note": {
       "h": "c40a0533ceaf",

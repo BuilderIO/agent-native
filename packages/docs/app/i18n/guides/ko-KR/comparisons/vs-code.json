@@ -725,7 +725,7 @@
       "t": "네 편집기 모두 지원합니다. VS Code (OSS)에서는 편집기를 호스팅하는 컴퓨터에서 명령어가 실행됩니다."
     },
     "cmp:vs-code:row:debugging.note": {
-      "h": "fa37430017f9",
+      "h": "df465886686d",
       "t": "VS Code, Zed, Cursor에는 디버거가 있습니다. Open VSX에는 Python 디버거가 등록되어 있습니다. VS Code (OSS)에서도 같은 방식으로 디버깅할 수 있으며, 언어별 디버거는 확장 프로그램으로 설치합니다."
     },
     "cmp:vs-code:row:vscode-extensions.note": {
@@ -761,8 +761,8 @@
       "t": "VS Code, VS Code (OSS), Zed에서는 파일 두 개를 선택해 차이점을 확인할 수 있습니다. Cursor에서는 기본 제공되는 Compare Active File With… 명령을 사용하세요."
     },
     "cmp:vs-code:row:extensions.note": {
-      "h": "decfbe0317ea",
-      "t": "VS Code의 확장 프로그램 카탈로그가 가장 큽니다. VS Code (OSS)와 Cursor는 Open VSX라는 더 작은 카탈로그를 사용합니다. Zed에는 자체 카탈로그가 있습니다."
+      "h": "1280a39c7e3e",
+      "t": "VS Code의 확장 프로그램 카탈로그가 가장 큽니다. VS Code (OSS)와 Cursor는 Open VSX라는 더 작은 카탈로그를 사용합니다. Zed에는 자체 카탈로그가 있습니다. Cursor는 검색하려면 로그인하라고 요구했습니다. 로그아웃 상태에서도 ID로 Python, Jupyter, Vim, Cline, httpYac을 설치할 수 있었지만, Live Share나 Microsoft의 C/C++ 확장은 그 방법으로 찾지 못했습니다."
     },
     "cmp:vs-code:row:panels.note": {
       "h": "d005645f757f",
@@ -777,7 +777,7 @@
       "t": "VS Code와 Zed에서는 모델을 바꿀 수 있습니다. VS Code (OSS)에서 제안 기능을 사용하려면 무료 Twinny 확장 프로그램으로 Mistral, DeepSeek, OpenRouter를 지원합니다. Cursor에서도 모델을 바꿀 수 있지만, 새 개인 요금제에서는 에이전트에서 타사 모델을 사용하려면 월 $30 이상의 요금제와 사용량 요금이 필요합니다. 제공업체에 따라 사용료가 부과될 수 있습니다."
     },
     "cmp:vs-code:row:agents.note": {
-      "h": "6989b0de4338",
+      "h": "865cd1aafce2",
       "t": "VS Code, Zed, Cursor는 Claude Code와 Codex를 지원합니다. Open VSX에 두 확장 프로그램이 등록되어 있습니다. VS Code (OSS)는 Microsoft Marketplace 대신 Open VSX에서 설치합니다."
     },
     "cmp:vs-code:row:parallel.note": {
@@ -785,15 +785,15 @@
       "t": "VS Code, Zed, Cursor에서는 에이전트를 여러 개 동시에 실행할 수 있습니다. VS Code (OSS)에서는 에이전트가 확장 프로그램으로 제공되므로 여러 확장 프로그램을 통해 동시에 실행할 수 있습니다."
     },
     "cmp:vs-code:row:merge.note": {
-      "h": "ba1e31910706",
-      "t": "VS Code와 VS Code (OSS)는 결과 위에 두 버전을 표시합니다. Zed는 파일 안에서 충돌을 표시하고 양쪽 중 하나 또는 둘 다 적용할 수 있습니다. Cursor에서는 에이전트에게 충돌 해결을 요청할 수 있습니다."
+      "h": "bd38f5812cd7",
+      "t": "VS Code와 VS Code (OSS)는 결과 위에 두 버전을 표시합니다. Zed는 파일에 충돌을 표시하고 한쪽 또는 양쪽 모두 선택할 수 있게 합니다. Cursor에서는 AI 없이 파일 안에서 두 변경 사항 중 하나 또는 둘 다 바로 유지할 수 있습니다. 나란히 보기 병합 편집기는 열 수 없었습니다."
     },
     "cmp:vs-code:row:notebooks.note": {
       "h": "2a1142ad1eae",
       "t": "VS Code에서는 무료 확장 프로그램으로 Jupyter 노트북을 열 수 있습니다. VS Code (OSS)에는 Jupyter 노트북 파일 편집기가 포함되어 있습니다. 셀 실행도 가능한지는 확인하지 않았습니다. Zed에서는 일반 파일의 셀을 실행할 수 있지만, 완전한 노트북 편집기는 없습니다. Cursor에서는 무료 Jupyter 확장 프로그램으로 노트북 셀을 실행할 수 있습니다."
     },
     "cmp:vs-code:row:web-requests.note": {
-      "h": "57b4d94b7f2f",
+      "h": "df8cd66ea991",
       "t": "VS Code에는 무료 httpYac 확장 프로그램이 있습니다. Open VSX에도 등록되어 있으며, VS Code (OSS)에서도 같은 방식으로 작동합니다. Zed의 Kulala HTTP 확장 프로그램은 별도 도구가 필요합니다. Cursor에서는 Open VSX의 httpYac을 사용할 수 있습니다."
     },
     "cmp:vs-code:row:containers.note": {

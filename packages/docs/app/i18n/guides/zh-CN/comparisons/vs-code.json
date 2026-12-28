@@ -725,7 +725,7 @@
       "t": "四款编辑器都有终端。在 VS Code (OSS) 中，命令会在运行编辑器的那台机器上执行。"
     },
     "cmp:vs-code:row:debugging.note": {
-      "h": "fa37430017f9",
+      "h": "df465886686d",
       "t": "VS Code、Zed 和 Cursor 都有调试器。Open VSX 上列有 Python 调试器，。在 VS Code (OSS) 中，调试方式相同，只需通过扩展安装对应语言的调试器。"
     },
     "cmp:vs-code:row:vscode-extensions.note": {
@@ -761,8 +761,8 @@
       "t": "VS Code、VS Code (OSS) 和 Zed 都可以让你选择两个文件来查看差异。在 Cursor 中，使用内置的 Compare Active File With… 命令。"
     },
     "cmp:vs-code:row:extensions.note": {
-      "h": "decfbe0317ea",
-      "t": "VS Code 的扩展目录规模最大。VS Code (OSS) 使用较小的扩展目录 Open VSX，Cursor 也一样。Zed 有自己的扩展目录。"
+      "h": "1280a39c7e3e",
+      "t": "VS Code 的扩展目录规模最大。VS Code (OSS) 使用较小的扩展目录 Open VSX，Cursor 也一样。Zed 有自己的扩展目录。Cursor 要求登录才能搜索。在未登录状态下，我们可以通过 ID 安装 Python、Jupyter、Vim、Cline 和 httpYac，但 Cursor 无法通过这种方式找到 Live Share 或 Microsoft 的 C/C++ 扩展。"
     },
     "cmp:vs-code:row:panels.note": {
       "h": "d005645f757f",
@@ -777,7 +777,7 @@
       "t": "VS Code 和 Zed 都允许切换模型。在 VS Code (OSS) 中，免费扩展 Twinny 支持 Mistral、DeepSeek 和 OpenRouter，可用于获取建议。Cursor 也能切换模型，但在新的个人套餐中，要在智能体里使用其他公司的模型，需要订阅每月 $30 或更高的套餐，另加用量费用。服务商可能会按使用量收费。"
     },
     "cmp:vs-code:row:agents.note": {
-      "h": "6989b0de4338",
+      "h": "865cd1aafce2",
       "t": "VS Code、Zed 和 Cursor 都支持 Claude Code 和 Codex。Open VSX 上列有这两个扩展，。VS Code (OSS) 从 Open VSX 安装它们，而不是从 Microsoft 的市场安装。"
     },
     "cmp:vs-code:row:parallel.note": {
@@ -785,15 +785,15 @@
       "t": "VS Code、Zed 和 Cursor 都可以同时运行多个智能体。在 VS Code (OSS) 中，智能体通过扩展提供，因此可以通过这些扩展同时运行多个智能体。"
     },
     "cmp:vs-code:row:merge.note": {
-      "h": "ba1e31910706",
-      "t": "VS Code 和 VS Code (OSS) 会在结果上方显示两个版本。Zed 会在文件中标出冲突，并允许你采用任意一方或同时采用双方的内容。在 Cursor 中，你可以让智能体解决冲突。"
+      "h": "bd38f5812cd7",
+      "t": "VS Code 和 VS Code (OSS) 会在结果上方显示两个版本。Zed 会在文件中标出冲突，并允许你选择任意一方或双方。在 Cursor 中，无需 AI 即可直接在文件内保留其中一方或双方的更改。我们没能打开并排合并编辑器。"
     },
     "cmp:vs-code:row:notebooks.note": {
       "h": "2a1142ad1eae",
       "t": "VS Code 可以通过免费扩展打开 Jupyter 笔记本。VS Code (OSS) 内置 Jupyter 笔记本文件编辑器。我们尚未确认它能否运行单元格。Zed 可以运行普通文件中的单元格，但没有完整的笔记本编辑器。Cursor 可以通过免费的 Jupyter 扩展运行笔记本单元格。"
     },
     "cmp:vs-code:row:web-requests.note": {
-      "h": "57b4d94b7f2f",
+      "h": "df8cd66ea991",
       "t": "VS Code 有免费的 httpYac 扩展。Open VSX 上也列有它，，而且它在 VS Code (OSS) 中的使用方式相同。Zed 的 Kulala HTTP 扩展需要单独的工具。Cursor 可以使用来自 Open VSX 的 httpYac。"
     },
     "cmp:vs-code:row:containers.note": {

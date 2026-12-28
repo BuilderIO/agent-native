@@ -425,8 +425,8 @@
       "t": "Cámbiate a Excalidraw si sobre todo dibujas, explicas y haces lluvias de ideas en grupos pequeños. Los invitados pueden dibujar juntos gratis.\n\nCámbiate a Mermaid Live Editor si tus diagramas pertenecen junto al código o los documentos y cambian a menudo.\n\nSi ya tienes un diagrama de flujo Mermaid, pega su texto en Excalidraw para que el grupo pueda reorganizar los cuadros juntos. Conserva el texto original porque los cambios en el dibujo no lo actualizarán.\n\n**Quédate en Miro si organizas talleres**, invitas a muchos invitados o mantienes tableros duraderos de los que depende todo un equipo. Los planes Starter y superiores incluyen un temporizador y votación.\n\nLas alternativas gratuitas aquí no igualan la combinación de Miro de herramientas de taller, plantillas y conexiones con otras apps."
     },
     "cmp:miro:method": {
-      "h": "4b9827e0baf2",
-      "t": "Miro tuvo actualizaciones en al menos 11 de los 12 meses. Homebrew registra la versión 0.11.134 el 1 de marzo de 2026. No pudimos verificar enero, pero en cualquier caso la nota es A.\n\nUsamos las versiones web gratuitas de Excalidraw y Mermaid Live Editor. Consultamos las funciones de Miro en sus propias páginas. Para movernos y ampliar la vista, usamos la vista previa pública de diagramas de flujo de Miro."
+      "h": "ce3a6e823398",
+      "t": "Para la imagen de Miro, creamos un tablero de muestra y ocultamos el avatar, la promoción, el aviso de IA y los controles de reunión con CSS. Miro tuvo actualizaciones en al menos 11 de los 12 meses. Homebrew registra la versión 0.11.134 el 1 de marzo de 2026. No pudimos verificar enero, pero en cualquier caso la nota es A.\n\nUsamos las versiones web gratuitas de Excalidraw y Mermaid Live Editor. Consultamos las funciones de Miro en sus propias páginas. Para movernos y ampliar la vista, usamos la vista previa pública de diagramas de flujo de Miro."
     },
     "cmp:miro:row:together.note": {
       "h": "8ebab6a2f1c6",

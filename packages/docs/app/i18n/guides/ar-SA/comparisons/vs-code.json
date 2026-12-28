@@ -725,7 +725,7 @@
       "t": "تتوفر هذه الميزة في المحررات الأربعة. في VS Code (OSS)، تُنفّذ الأوامر على الجهاز الذي يستضيف المحرر."
     },
     "cmp:vs-code:row:debugging.note": {
-      "h": "fa37430017f9",
+      "h": "df465886686d",
       "t": "تتضمن VS Code وZed وCursor أدوات لتصحيح الأخطاء. يعرض Open VSX أداة تصحيح أخطاء Python. في VS Code (OSS)، يعمل تصحيح الأخطاء بالطريقة نفسها، مع تثبيت أدوات تصحيح اللغات كإضافات."
     },
     "cmp:vs-code:row:vscode-extensions.note": {
@@ -761,8 +761,8 @@
       "t": "تتيح لك VS Code وVS Code (OSS) وZed اختيار ملفين لمقارنة الاختلافات بينهما. وفي Cursor، استخدم أمر Compare Active File With… المدمج."
     },
     "cmp:vs-code:row:extensions.note": {
-      "h": "decfbe0317ea",
-      "t": "لدى VS Code أكبر كتالوج بفارق واضح. يستخدم VS Code (OSS) كتالوجًا أصغر يُسمى Open VSX، وكذلك Cursor. ولدى Zed كتالوجه الخاص."
+      "h": "1280a39c7e3e",
+      "t": "لدى VS Code أكبر كتالوج بفارق واضح. يستخدم VS Code (OSS) كتالوجًا أصغر يُسمى Open VSX، وكذلك Cursor. ولدى Zed كتالوجه الخاص. طلب منا Cursor تسجيل الدخول للبحث. تمكنا من تثبيت Python وJupyter وVim وCline وhttpYac عبر المعرّف دون تسجيل الدخول، لكن Cursor لم يعثر على Live Share أو إضافة C/C++ من Microsoft بهذه الطريقة."
     },
     "cmp:vs-code:row:panels.note": {
       "h": "d005645f757f",
@@ -777,7 +777,7 @@
       "t": "تتيح لك VS Code وZed تبديل النماذج. ولتقديم الاقتراحات في VS Code (OSS)، تدعم إضافة Twinny المجانية Mistral وDeepSeek وOpenRouter. يبدّل Cursor النماذج أيضًا، لكن استخدام نماذج شركات أخرى في وكيله يتطلب خطة شهرية بقيمة $30 أو أكثر في الخطط الفردية الجديدة، إضافةً إلى رسوم الاستخدام. وقد يفرض المزوّدون رسومًا على الاستخدام."
     },
     "cmp:vs-code:row:agents.note": {
-      "h": "6989b0de4338",
+      "h": "865cd1aafce2",
       "t": "تدعم VS Code وZed وCursor كلًا من Claude Code وCodex. يعرض Open VSX الإضافتين. ويثبّتهما VS Code (OSS) من Open VSX بدلًا من متجر Microsoft."
     },
     "cmp:vs-code:row:parallel.note": {
@@ -785,15 +785,15 @@
       "t": "يمكن لـ VS Code وZed وCursor تشغيل أكثر من وكيل في الوقت نفسه. في VS Code (OSS)، تأتي الوكلاء من الإضافات، لذا يمكن تشغيل عدة وكلاء من خلالها."
     },
     "cmp:vs-code:row:merge.note": {
-      "h": "ba1e31910706",
-      "t": "يعرض VS Code النسختين أعلى النتيجة. يحدد Zed موضع التعارض في الملف، ويتيح لك اختيار أي من الطرفين أو كليهما. وفي Cursor، يمكنك أن تطلب من الوكيل حل التعارضات."
+      "h": "bd38f5812cd7",
+      "t": "يعرض VS Code وVS Code (OSS) النسختين فوق النتيجة. يحدد Zed التعارض داخل الملف ويتيح لك اختيار أحد الجانبين أو كليهما. وفي Cursor، يمكنك الإبقاء على أي من التغييرين أو كليهما داخل الملف مباشرة دون استخدام الذكاء الاصطناعي. لم نتمكن من فتح المحرر جنباً إلى جنب."
     },
     "cmp:vs-code:row:notebooks.note": {
       "h": "2a1142ad1eae",
       "t": "يفتح VS Code دفاتر Jupyter بإضافة مجانية. ويتضمن VS Code (OSS) محررًا لملفات دفاتر Jupyter. لم نتحقق مما إذا كان يستطيع تشغيل الخلايا. يستطيع Zed تشغيل الخلايا في ملف عادي، لكنه لا يتضمن محرر دفاتر متكاملًا. ويشغّل Cursor خلايا الدفاتر باستخدام إضافة Jupyter المجانية."
     },
     "cmp:vs-code:row:web-requests.note": {
-      "h": "57b4d94b7f2f",
+      "h": "df8cd66ea991",
       "t": "يتضمن VS Code إضافة httpYac المجانية. ويعرضها Open VSX أيضًا، وتعمل في VS Code (OSS) بالطريقة نفسها. تحتاج إضافة Kulala HTTP في Zed إلى أداة منفصلة. ويمكن لـ Cursor استخدام httpYac من Open VSX."
     },
     "cmp:vs-code:row:containers.note": {
