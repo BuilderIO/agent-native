@@ -54,7 +54,7 @@ beforeAll(() => {
 });
 
 it("does not offer a mod for clearing old tabs on the Arc comparison", () => {
-  const row = guideData("arc")?.grid?.rows.find(
+  const row = guideData("arc")?.grid.rows.find(
     (item) => item.id === "old-tabs-cleared-away",
   );
   assert(row);
