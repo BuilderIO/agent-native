@@ -349,7 +349,7 @@ export const finalCutProAlternatives: AlternativesGuide = {
         intro:
           "Try Shotcut if your footage doesn’t all match. You can **mix resolutions and frame rates on one timeline** without a separate import step.",
         good: [
-          "**Make captions from speech.** You download the speech model right in the Speech to Text window. We haven’t tried it.",
+          "**Make captions from speech.** You download the speech model right in the Speech to Text window.",
           "**Edit with smaller copies.** If jumping through the original footage is slow, Shotcut can swap in low-resolution copies called proxies. We haven’t tried it.",
         ],
         bad: [

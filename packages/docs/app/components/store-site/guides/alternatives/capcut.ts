@@ -331,7 +331,7 @@ export const capcutAlternatives: AlternativesGuide = {
         intro:
           "Shotcut covers **basic edits on older computers**. One editor reported good results on a 2014 MacBook Pro.",
         good: [
-          "**Make captions from a recording.** You download a speech model from the Speech to Text window. We haven’t tried it.",
+          "**Make captions from a recording.** You download a speech model from the Speech to Text window.",
           "**Reuse the settings you like.** You can save layouts and filter presets. The Elements panel includes animated text, transitions and graphics.",
         ],
         bad: [
