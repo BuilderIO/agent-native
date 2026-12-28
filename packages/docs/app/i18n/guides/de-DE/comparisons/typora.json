@@ -61,8 +61,8 @@
       "t": "**Prüfen Sie die Anzahl der Spalten, bevor Sie eine Tabelle bearbeiten.** Beim Bearbeiten einer Zelle und Speichern wurde Text in einer Zeile mit mehr Zellen als Überschriften gelöscht. Beim Bearbeiten des Absatzes darunter blieb der zusätzliche Text erhalten."
     },
     "alt:typora:orig.rev.bad[3]": {
-      "h": "28caa2ccf310",
-      "t": "**Alle ersetzen bricht in einer sehr großen Datei mittendrin ab.** In einer Datei mit 5.881 Treffern änderte Typora dreimal hintereinander 5.001 und ließ 880 übrig, und ein zweiter Versuch änderte nichts. Zettlr und StackEdit änderten alle 5.881 auf einmal."
+      "h": "98093d79ba96",
+      "t": "**Alle ersetzen bricht in einer sehr großen Datei mittendrin ab.** In einer Datei mit 5.881 Treffern änderte Typora dreimal hintereinander 5.001 und ließ 880 übrig, und ein zweiter Versuch änderte nichts. Zettlr änderte alle 5.881 auf einmal."
     },
     "alt:typora:orig.rev.q[0].text": {
       "h": "b601af63e4af",
