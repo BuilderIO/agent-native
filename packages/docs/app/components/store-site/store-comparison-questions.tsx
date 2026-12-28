@@ -1,3 +1,6 @@
+import { useOptionalLocale } from "@agent-native/core/client/i18n";
+
+import { sitePathForLocale } from "../docs-locale";
 import { reviewFor } from "./guides";
 import { guideData } from "./guides/comparisons";
 import { Highlights } from "./store-highlights";
@@ -461,6 +464,7 @@ export function ComparisonQuestions({
   items?: Question[] | undefined;
   heading?: string | undefined;
 }) {
+  const locale = useOptionalLocale()?.locale;
   const items = override ?? questionsFor(slug);
   if (!items) return null;
   return (
@@ -483,7 +487,9 @@ export function ComparisonQuestions({
               ))}
               <a
                 className="text-sm underline underline-offset-4 hover:text-[var(--b-text-primary)]"
-                href={href}
+                href={href.replace(/^\/apps\/[^?#]*/, (path) =>
+                  sitePathForLocale(path, locale),
+                )}
               >
                 {label}
               </a>
