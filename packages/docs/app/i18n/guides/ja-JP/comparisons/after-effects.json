@@ -640,29 +640,17 @@
       "h": "af17052bd769",
       "t": "タイムラインの下に Speed グラフが開いています。"
     },
-    "cmp:after-effects:trial.gn[HyperFrames]": {
-      "h": "f4b391954dc4",
-      "t": "HyperFramesのグレードはLinuxでEffectCraftを相手にレンダリングした結果を対象としています。After Effectsはそのテストに含まれていませんでした。"
-    },
     "cmp:after-effects:add[0].scope": {
-      "h": "8fec63f40577",
-      "t": "作業ごとに3ラウンドの中央値 · Linux · 2026年12月27日"
+      "h": "d63962c323e7",
+      "t": "各作業3回の中央値 · Mac · 2026年12月27日"
     },
     "cmp:after-effects:add[0].summary": {
-      "h": "050b70189613",
-      "t": "NVIDIA L4を搭載したLinuxでの別なレンダリングテストでは、EffectCraftは各動画を4.6秒から6.8秒で完了しました。HyperFramesは8秒から9.6秒かかりました。各アプリはそれぞれのデフォルト品質を使用したため、ファイルサイズは大きく異なりました。画像付きの動画はEffectCraftで9.2 MB、HyperFramesで3.4 MBでした。"
+      "h": "15ec06cd865e",
+      "t": "**Macでは、HyperFramesはこれらの動画をEffectCraftのWeb版の約2～5倍の速さで書き出しました。**かかった時間はHyperFramesが5.5～19秒、EffectCraftが16～92秒です。"
     },
     "cmp:after-effects:add[0].method": {
-      "h": "e01628a632c6",
-      "t": "各アプリで同じ、音声のない10秒間のシーンを3つ作成しました。各レンダリングは、処理を開始してからH.264ファイルへの最後の書き込みまでを計測しました。最初に実行するアプリを交互にし、EffectCraftから始めました。18本すべての動画に、1920 × 1080、25フレーム/秒で250フレームが含まれていました。EffectCraftはテキストにプロセッサを、他の2つの作業にグラフィックスカードを選択しました。これらのグレードはレンダリングのみを対象としています。After Effectsに対するEffectCraftのグレードは、別なMacテストに基づいています。"
-    },
-    "cmp:after-effects:add[0].gn[HyperFrames]": {
-      "h": "5e0e1931c529",
-      "t": "HyperFramesとEffectCraftは異なる品質設定を使用し、生成されたファイルのサイズも大きく異なりました。この比較はLinux上のNVIDIA L4でのレンダリングのみを対象としています。"
-    },
-    "cmp:after-effects:add[0].gn[EffectCraft]": {
-      "h": "8f130b80446b",
-      "t": "このレンダリングのグレードは、After Effectsに対するMacテストとは別です。"
+      "h": "3cf9a4ada665",
+      "t": "無音の12秒のシーンを3つ、両アプリに同じ内容で作りました。動くたくさんの色付き長方形、フェードインする3つのタイトル、2枚の写真と1本の動画クリップです。M4チップ、16 GBメモリ、macOS 27.2の同じMacで、各アプリは1920 × 1080、毎秒25フレーム、300フレームのProRes 422 HQ動画を保存しました。HyperFramesのコマンドラインツール0.10.42と、Chrome 159.0.8154.113で動くEffectCraftのWeb版0.26.0を使いました。EffectCraftの計測はRenderをクリックした時点、HyperFramesはレンダリングコマンドの開始時点から始まり、どちらも動画ファイルが完成した時点で終わります。先に実行するアプリは交互に入れ替え、最初はEffectCraftにしました。この評価はレンダリングのみが対象で、プレビューや編集は含みません。After Effectsと比べたEffectCraftの評価は別のテストによるものです。NVIDIA L4グラフィックカードを積んだLinuxで別のシーンを試すと、EffectCraftのほうが速い結果でした。"
     },
     "alt:after-effects:app:effectcraft.slides[3].alt": {
       "h": "95daf58e058b",

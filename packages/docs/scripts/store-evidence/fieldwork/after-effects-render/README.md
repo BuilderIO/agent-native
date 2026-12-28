@@ -1,5 +1,7 @@
 # Rendering ten seconds of video
 
+The site now grades rendering from the Mac test in ../after-effects-render-mac. This Linux run stays here as a record.
+
 Median of three rounds per job · Linux · December 27, 2026
 
 We built the same three silent ten-second scenes in each app. We timed each render from starting the process until the last write to the H.264 file. We alternated which app ran first, starting with EffectCraft. All 18 videos contained 250 frames at 1920 × 1080 and 25 frames per second. EffectCraft chose the processor for text and the graphics card for the other two jobs.

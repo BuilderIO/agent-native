@@ -640,29 +640,17 @@
       "h": "af17052bd769",
       "t": "時間軸下方開啟的速度圖表。"
     },
-    "cmp:after-effects:trial.gn[HyperFrames]": {
-      "h": "f4b391954dc4",
-      "t": "HyperFrames 的等級涵蓋它在 Linux 上與 EffectCraft 進行渲染比較的結果。After Effects 並未參加那次測試。"
-    },
     "cmp:after-effects:add[0].scope": {
-      "h": "8fec63f40577",
-      "t": "每項工作三輪的中位數 · Linux · December 27, 2026"
+      "h": "d63962c323e7",
+      "t": "每項工作三輪的中位數 · Mac · 2026年12月27日"
     },
     "cmp:after-effects:add[0].summary": {
-      "h": "050b70189613",
-      "t": "在 Linux 上、配備 NVIDIA L4 的一項獨立渲染測試中，EffectCraft 每支影片花了 4.6 至 6.8 秒完成。HyperFrames 花了 8 至 9.6 秒。每個應用程式都使用各自預設的品質，所以檔案大小差很多。有畫面的那支影片在 EffectCraft 中是 9.2 MB，在 HyperFrames 中是 3.4 MB。"
+      "h": "15ec06cd865e",
+      "t": "**在 Mac 上，HyperFrames 算繪這些影片的速度約為 EffectCraft 網頁版的兩到五倍。**HyperFrames 花了 5.5 到 19 秒，EffectCraft 花了 16 到 92 秒。"
     },
     "cmp:after-effects:add[0].method": {
-      "h": "e01628a632c6",
-      "t": "我們在每個應用程式中製作了同樣的三段十秒無聲場景。我們從處理程序啟動開始計時，直到最後一次寫入 H.264 檔案為止。我們交替哪個應用程式先執行，先從 EffectCraft 開始。全部 18 支影片都是 1920 × 1080、每秒 25 個影格，共 250 個影格。EffectCraft 在文字工作上選擇處理器，在其他兩項工作上選擇顯示卡。這些評級僅涵蓋渲染。EffectCraft 對上 After Effects 的評級來自另外那項 Mac 測試。"
-    },
-    "cmp:after-effects:add[0].gn[HyperFrames]": {
-      "h": "5e0e1931c529",
-      "t": "HyperFrames 和 EffectCraft 使用了不同的品質設定，產生的檔案大小差異很大。這次比較只涵蓋在 Linux 上使用 NVIDIA L4 進行的渲染。"
-    },
-    "cmp:after-effects:add[0].gn[EffectCraft]": {
-      "h": "8f130b80446b",
-      "t": "這個渲染評級與在 Mac 上對上 After Effects 的測試是分開的。"
+      "h": "3cf9a4ada665",
+      "t": "我們為兩款應用程式建立了相同的三個 12 秒無聲場景：大量移動的彩色矩形、三個淡入的標題，以及兩張圖片加一段影片素材。每款應用程式都在同一台配備 M4 晶片、16 GB 記憶體、執行 macOS 27.2 的 Mac 上，儲存了 1920 × 1080、每秒 25 格、共 300 格的 ProRes 422 HQ 影片。我們使用 HyperFrames 命令列工具 0.10.42，以及在 Chrome 159.0.8154.113 中執行的 EffectCraft 網頁版 0.26.0。EffectCraft 從按下 Render 開始計時，HyperFrames 從算繪指令啟動開始計時，兩者都在影片檔寫完時結束。我們交替決定先執行哪款應用程式，第一輪從 EffectCraft 開始。這些評等只涵蓋算繪，不包括預覽或剪輯。EffectCraft 相對 After Effects 的評等來自另一項測試。在配備 NVIDIA L4 顯示卡的 Linux 上算繪其他場景時，EffectCraft 較快。"
     },
     "alt:after-effects:app:effectcraft.slides[3].alt": {
       "h": "95daf58e058b",
