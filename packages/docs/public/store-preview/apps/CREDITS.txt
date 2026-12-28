@@ -3354,3 +3354,7 @@ guides/drawdb-review/drawdb-sql.webp
 guides/opendaw/opendaw-edit-a-melody.mp4
 guides/opendaw/opendaw-edit-a-melody.webp
   openDAW Studio (AGPL-3.0-or-later); original synthetic melody, silent capture sped up slightly from stepped captures.
+
+guides/solidcraft-review/solidcraft-revise-a-part.mp4
+guides/solidcraft-review/solidcraft-revise-a-part.webp
+  SolidCraft web app (v0.75.0, MIT or Apache-2.0) modifying the built-in Sample Plate example; captured frame by frame.
