@@ -4224,16 +4224,23 @@ export function ensureCodeLayerNodeIdsInHtml(
     return { content: html, changed: false, stamped: 0 };
   }
 
-  let content = html;
+  const partsFromEnd: string[] = [];
+  let keptFrom = html.length;
   for (const edit of orderedEdits) {
-    content = `${content.slice(0, edit.start)}${edit.value}${content.slice(edit.end)}`;
+    partsFromEnd.push(html.slice(edit.end, keptFrom), edit.value);
+    keptFrom = edit.start;
     options.onSourceEdit?.({
       start: edit.start,
       end: edit.end,
       insertedLength: edit.value.length,
     });
   }
-  return { content, changed: true, stamped: orderedEdits.length };
+  partsFromEnd.push(html.slice(0, keptFrom));
+  return {
+    content: partsFromEnd.reverse().join(""),
+    changed: true,
+    stamped: orderedEdits.length,
+  };
 }
 
 interface IdHolder {

@@ -10025,14 +10025,14 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     rect: DOMRect,
     cs: CSSStyleDeclaration,
   ): unknown[] {
+    var isFlex = cs.display === "flex" || cs.display === "inline-flex";
+    var isGrid = cs.display === "grid" || cs.display === "inline-grid";
+    if (!isFlex && !isGrid) return [];
     var children = visibleLayoutChildren(el);
     if (children.length < 2) return [];
     var handles = [];
     var line = chromeLineScale();
     var tickLength = 8 * line;
-    var isFlex = cs.display === "flex" || cs.display === "inline-flex";
-    var isGrid = cs.display === "grid" || cs.display === "inline-grid";
-    if (!isFlex && !isGrid) return handles;
     var primaryAxis =
       isFlex && cs.flexDirection && cs.flexDirection.indexOf("column") === 0
         ? "y"
