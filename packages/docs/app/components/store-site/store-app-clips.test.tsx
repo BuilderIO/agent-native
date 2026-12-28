@@ -351,7 +351,7 @@ it("plays at once when someone presses play before the wait is over", async () =
   const { download, moving, settle, show } = startPlayer({ reduced: true });
   const { videos, button } = show();
   fireEvent.click(button);
-  await settle(16); // The playback coordinator selects a clip on the next frame.
+  await settle(16);
   expect(download).toHaveBeenCalledTimes(1);
   expect(moving(videos)).toEqual([true]);
 });
@@ -396,7 +396,9 @@ it("stops a clip when data saving is turned on", async () => {
 it("keeps the poster after autoplay is refused until the play button is used", async () => {
   const { moving, settle, show } = startPlayer();
   const refused = new DOMException("Not allowed", "NotAllowedError");
-  vi.spyOn(HTMLMediaElement.prototype, "play").mockRejectedValueOnce(refused);
+  vi.spyOn(HTMLMediaElement.prototype, "play")
+    .mockRejectedValueOnce(refused)
+    .mockRejectedValueOnce(refused);
   const { videos, button } = show(2);
   const pictures = () => document.querySelectorAll('img[src="blob:clip"]');
   await settle();
@@ -433,12 +435,8 @@ it("downloads a failed clip once more, for every place that shows it", async () 
   expect(moving(videos)).toEqual([false, false]);
   await settle(1000);
   expect(download).toHaveBeenCalledTimes(2);
-  // oracle-change: Both places share the retry, but only one can play at once.
-  expect(moving(videos)).toEqual([true, false]);
-  fireEvent.click(screen.getByRole("button", { name: "desktopHome.playFilm" }));
-  await settle(16);
-  expect(moving(videos)).toEqual([false, true]);
-  expect(download).toHaveBeenCalledTimes(2);
+  // oracle-change: Every clip in view now plays, so both places start.
+  expect(moving(videos)).toEqual([true, true]);
 });
 
 it("keeps the still after a second failure", async () => {
