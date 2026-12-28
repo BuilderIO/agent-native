@@ -122,6 +122,7 @@ const zhCN = {
     comfyResizeAlt: "ComfyUI 中的尺寸调整步骤和旁边缩小后的蝴蝶照片",
     comfyResizeCaption:
       "ComfyUI 调整一张蝴蝶照片的尺寸并显示结果。这个过程没有使用模型。",
+    codeServerPromoAlt: "在 VS Code (OSS) 中向 TypeScript 文件添加 dayPassFee。",
     t3PromoAlt:
       "T3 Code 为 trail-log 项目添加一项测试，运行测试后显示四项全部通过。",
     photocraftPromoAlt:

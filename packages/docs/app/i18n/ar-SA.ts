@@ -142,6 +142,7 @@ const arSA = {
     comfyResizeAlt: "خطوة تغيير الحجم في ComfyUI بجوار صورة الفراشة المصغّرة",
     comfyResizeCaption:
       "يغيّر ComfyUI حجم صورة فراشة ويعرض النتيجة دون استخدام أي نموذج.",
+    codeServerPromoAlt: "إضافة dayPassFee إلى ملف TypeScript في VS Code (OSS).",
     t3PromoAlt:
       "يضيف T3 Code اختبارًا إلى مشروع trail-log، ثم يشغّل الاختبارات ويعرض نجاح الاختبارات الأربعة.",
     photocraftPromoAlt:

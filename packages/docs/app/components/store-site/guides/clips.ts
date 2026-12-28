@@ -339,11 +339,11 @@ export const comfyuiBoxes: StudyClip = {
 };
 
 export const codeServerEdit: StudyClip = {
-  src: "/store-preview/apps/code-server-clip.mp4?v=ae45e295b2",
-  poster: "/store-preview/apps/code-server-clip.webp?v=1712b58c31",
+  src: "/store-preview/apps/code-server-clip.mp4?v=86a7045f0d",
+  poster: "/store-preview/apps/code-server-clip.webp?v=e9d1ddbc95",
   width: 1280,
   height: 800,
-  alt: "Editing the buildAgenda function in a TypeScript file in VS Code (OSS).",
+  alt: "Adding dayPassFee to a TypeScript file in VS Code (OSS).",
 };
 
 export const codeServerFold: StudyClip = {
