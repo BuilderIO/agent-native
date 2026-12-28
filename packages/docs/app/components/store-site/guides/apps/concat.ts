@@ -285,11 +285,11 @@ export const concat: AppGuide = {
     green:
       "Both have green-screen removal. Concat’s color key left streaks on an uneven blue sky; we didn’t test an actual green screen.",
     cutout:
-      "Both have automatic background removal. We haven’t tried either on people.",
+      "CapCut removed the background from a still picture in the preview but asked for Pro to export it. We haven’t tried Concat’s automatic cutout on people.",
     color:
       "Both have color wheels, with Lift, Gamma and Gain under Adjust in Concat. We couldn’t confirm scopes in either app.",
     noise:
-      "Both have noise removal. We turned it on in Concat but haven’t listened to the result.",
+      "CapCut asked for Pro to export with Reduce noise. We turned on noise removal in Concat but haven’t listened to the result.",
     steady:
       "Both have stabilization. We haven’t tried either on handheld footage.",
     tracking:

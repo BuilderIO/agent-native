@@ -94,7 +94,7 @@ const reports: Partial<Record<string, Report>> = {
         "Layer masks",
         "verified",
         "verified",
-        "In PhotoCraft’s Mac app, we reopened a project and painted on the same mask again. The original image stayed intact.",
+        "In PhotoCraft 0.24.6 installed here, we could still paint on the mask after saving and reopening the PSD. The Mac app also kept the mask editable.",
         evidenceUrl.replace(
           "/README.md",
           "/fieldwork/visual/README.md#painting-on-a-saved-photocraft-mask",
@@ -106,7 +106,7 @@ const reports: Partial<Record<string, Report>> = {
         "Curves adjustment layers",
         "verified",
         "verified",
-        "In PhotoCraft’s Mac app, our Curves sample looked almost identical to Photoshop’s original. When Photoshop reopened the saved copy, the pictures matched pixel for pixel.",
+        "In PhotoCraft 0.24.6 installed here, the Curves layer and its middle point stayed editable after saving and reopening the PSD. In PhotoCraft’s Mac app, our Curves sample looked almost identical to Photoshop’s original. When Photoshop reopened the saved copy, the pictures matched pixel for pixel.",
         macPsdResults + "#results",
         adobe +
           "adjust-color/color-corrections/apply-color-adjustments-with-adjustments-panel.html",
