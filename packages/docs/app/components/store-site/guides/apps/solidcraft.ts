@@ -65,8 +65,8 @@ export const solidcraft: AppGuide = {
         {
           app: "Part out for printing (STL/3MF)",
           cells: [
-            { status: "verified", text: "STL checked, 3MF documented" },
-            "Both STL files kept the plate’s dimensions in PrusaSlicer. Both holes stayed open through every layer. We didn’t print the part.",
+            { status: "verified", text: "STL and 3MF checked" },
+            "PrusaSlicer read the correct dimensions from both STL files and a separate 3MF file. All holes stayed open on every layer. We didn’t print either part.",
           ],
         },
         {
@@ -191,7 +191,7 @@ export const solidcraft: AppGuide = {
         },
         {
           text: [
-            "Both the standard and finest STL files from SolidCraft’s Mac command-line tool measured 60 × 40 × 8 mm in PrusaSlicer. Both holes stayed open through all 40 layers in each file. We didn’t print the part or test 3MF.",
+            "Both the standard and finest STL files from SolidCraft’s Mac command-line tool measured 60 × 40 × 8 mm in PrusaSlicer. Both holes stayed open through all 40 layers in each file. For a separate 3MF export from the web app, PrusaSlicer showed the same 50 × 30 × 4 mm plate we drew. Its 8 mm hole stayed open through all 20 layers. We didn’t print either part.",
           ],
         },
         {
@@ -227,14 +227,14 @@ export const solidcraft: AppGuide = {
   takeaway:
     "**SolidCraft fits new parts you plan to print.** Sketches stay editable and it exports STL, 3MF and multi-view drawings.\n\nFor hobby projects, SOLIDWORKS also offers a $48 yearly Makers edition. Commercial SOLIDWORKS can’t open native Makers files.\n\n**Keep SOLIDWORKS if customers need to revise your sketches or assemblies.** A STEP copy leaves the design history behind.\n\nIf you need to plan cuts for a mill, SOLIDWORKS includes basic milling with a subscription. FreeCAD is a free option for that job.",
   feedback:
-    "We compared SolidCraft 0.69.1 with SOLIDWORKS Design Standard. For shortcuts, drawing sheets, desktop chat and 3MF export, we relied on SolidCraft’s documentation.",
+    "We compared SolidCraft 0.69.1 with SOLIDWORKS Design Standard. For shortcuts, drawing sheets and desktop chat, we relied on SolidCraft’s documentation.",
   method: [
     ["We reopened a .sc design from the web version on a Mac."],
     [
       "Without plugins, SolidCraft 0.73.0 on Linux opened our STEP control file but none of the 10 verified .sldprt parts. We checked opening only.",
     ],
     [
-      "We saved the section view in SolidCraft 0.62.0. The mesh export picture shows the choices in 0.69.1. Both pictures come from the web app. We exported the plate separately with SolidCraft 0.75.0’s Mac command-line tool. Both STL meshes were closed, with less than 0.01% error in volume. We opened each file in PrusaSlicer 2.7.2 and sliced it at 0.2 mm per layer. We checked the toolpaths for all 40 layers and the previews for layers 1, 20 and 40. We didn’t test the desktop export window or the direct connection to a slicer.",
+      "We saved the section view in SolidCraft 0.62.0. The mesh export picture shows the choices in 0.69.1. Both pictures come from the web app. We exported the plate separately with SolidCraft 0.75.0’s Mac command-line tool. Both STL meshes were closed, with less than 0.01% error in volume. We opened each file in PrusaSlicer 2.7.2 and sliced it at 0.2 mm per layer. We checked the toolpaths for all 40 layers and the previews for layers 1, 20 and 40. In SolidCraft 0.75.0 in Chromium on Linux, we exported a different plate as 3MF using Save As Mesh at Standard quality. PrusaSlicer 2.7.2 sliced it at 0.2 mm per layer. We checked the toolpaths for all 20 layers. We didn’t test the desktop export window or the direct connection to a slicer.",
     ],
     [
       "SLDPRT is SOLIDWORKS’s own format, so its Compatibility says Native. Overall leaves it out.",
@@ -273,7 +273,7 @@ export const solidcraft: AppGuide = {
     "iges-files": "An older exchange format some suppliers still ask for.",
     "mesh-import": "Both bring in mesh models as a starting point.",
     "3mf-printing":
-      "Documented export for 3D printing; we haven’t tested it in a slicer.",
+      "PrusaSlicer kept the dimensions of the 3MF plate from SolidCraft’s web app. Its hole stayed open on all 20 layers.",
   },
   questions: [
     [
