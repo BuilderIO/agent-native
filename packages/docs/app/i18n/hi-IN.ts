@@ -135,6 +135,14 @@ const hiIN = {
     comfyResizeAlt: "ComfyUI में आकार बदलने के विकल्प के बगल में तितली की छोटी तस्वीर",
     comfyResizeCaption:
       "ComfyUI तितली की फ़ोटो का आकार बदलकर नतीजा दिखाता है। इसमें किसी मॉडल का इस्तेमाल नहीं होता।",
+    photocraftPromoAlt:
+      "PhotoCraft में Curves समायोजित करने से पूरी पहाड़ की फ़ोटो चमकदार हो जाती है और फिर मूल चमक बहाल हो जाती है।",
+    figcraftPromoAlt:
+      "FigCraft में लाइटहाउस फ़ोटो Pacific Light लेआउट में फैलती है और फिर उसके कोने गोल किए जाते हैं।",
+    hyperframesPromoAlt:
+      "टाइमलाइन दिखाई देते हुए HyperFrames में “My first video” स्टार्टर प्रोजेक्ट के माध्यम से स्क्रब करना।",
+    opencodePromoAlt:
+      "एक छोटे काल्पनिक प्रोजेक्ट trail-log के साथ खुला OpenCode। संदेश बॉक्स में @src टाइप करने पर src फ़ोल्डर और उसकी TypeScript व CSS फ़ाइलें सूचीबद्ध होती हैं, सूची स्क्रॉल होती है और फिर बॉक्स साफ़ हो जाता है।",
     clipsChaptersAlt:
       "Clips में Copy chapters मॉड पाँच अध्यायों के शीर्षक और उनके शुरू होने का समय दिखाता है।",
     clipsLoopAlt:
