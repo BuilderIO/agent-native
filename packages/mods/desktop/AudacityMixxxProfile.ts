@@ -58,6 +58,8 @@ const preferences = musicProfile<number>("scale.json", 125, (content) => {
 // HOME alone cannot isolate macOS preferences, system plug-ins or external libraries.
 // Keep the verified bundle read-only and exclude even private plug-ins from executable mappings.
 // The audio component registrar stays reachable: without it Core Audio cannot open the microphone.
+// Other makers' audio units would run in Apple's hosting service, outside this sandbox and its
+// network block, so that service and the plug-in extension directory stay out of reach.
 function sandbox(profile: string, bundleName: string) {
   const base = NodeFS.realpathSync(NodePath.dirname(profile));
   const home = NodePath.join(base, "profile");
@@ -78,7 +80,9 @@ function sandbox(profile: string, bundleName: string) {
   (subpath "/Library/Fonts") (subpath "/dev"))
 (allow file-read-data file-write* (subpath ${JSON.stringify(home)}) (literal "/dev/null"))
 (deny user-preference*)
-(deny network-outbound (remote ip "*:*"))`;
+(deny network-outbound (remote ip "*:*"))
+(deny mach-lookup (global-name "com.apple.pluginkit.pkd")
+  (global-name-regex #"AUHostingService") (xpc-service-name-regex #"AUHostingService"))`;
 }
 
 export function musicManifest(app: MusicApp): NativeExternalManifest {
