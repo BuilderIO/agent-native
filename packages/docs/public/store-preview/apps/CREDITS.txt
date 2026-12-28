@@ -3759,3 +3759,6 @@ guides/t3-review/t3-several-models.webp
 
 guides/super-productivity/super-productivity-phone.webp
   Phone screenshot: Super Productivity (MIT), github.com/super-productivity/super-productivity at commit ba2e1dbcba93d3192a746656177fca0f7d3f9322.
+
+guides/audacity/audacity-voice-music-envelope.webp
+  Audacity detail cropped from main-audacity.webp; see works.macleod credit in the guide.

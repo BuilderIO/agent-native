@@ -220,7 +220,7 @@
       "h": "0cd1f8e9545e",
       "t": "**클립에서 바로 음성 아래에 깔리는 음악의 볼륨을 낮출 수 있습니다.** 말이 멈추면 다시 높이면 됩니다."
     },
-    "rev:audacity:story:voice-and-music.b[2].t[0]": {
+    "rev:audacity:story:voice-and-music.b[3].t[0]": {
       "h": "a0836f6477b9",
       "t": "믹서 창이 없으므로 볼륨과 효과는 트랙 하나씩 설정합니다. 인터뷰에는 그 정도면 충분합니다. 트랙이 스무 개인 쇼에서는 Audition이 관리하기 더 쉽습니다."
     },
@@ -507,6 +507,14 @@
     "rev:audacity:story:steady-noise.clip.alt": {
       "h": "bea95ea1f310",
       "t": "Mac용 Audacity 4.0.2에서 생성한 팟캐스트 인트로 트랙에 60Hz 험과 가상의 내레이션이 있고, 험만 있는 리드인을 선택해 노이즈 프로필을 얻고 Noise Reduction을 적용하면 내레이션을 유지한 채 험 밴드가 얇아지며, 실행 취소하면 두꺼운 험 파형으로 복원됩니다"
+    },
+    "rev:audacity:story:voice-and-music.b[2].img[0].alt": {
+      "h": "6cf2d5fffbce",
+      "t": "Audacity 내레이터 파형 아래에서 목소리 아래로 내려갔다가 다시 올라오는 녹색 Theme 트랙의 볼륨 엔벨로프와 클립 안에 보이는 트랙 레이블"
+    },
+    "rev:audacity:story:voice-and-music.b[2].img[0].detail": {
+      "h": "465045299b29",
+      "t": "볼륨 엔벨로프"
     }
   }
 }

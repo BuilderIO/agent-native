@@ -220,7 +220,7 @@
       "h": "0cd1f8e9545e",
       "t": "**您可以直接在片段上调低人声下方的音乐音量**，等说话结束后再调高。"
     },
-    "rev:audacity:story:voice-and-music.b[2].t[0]": {
+    "rev:audacity:story:voice-and-music.b[3].t[0]": {
       "h": "a0836f6477b9",
       "t": "没有混音器窗口，所以您要逐条音轨设置音量和效果。对于访谈节目这没有问题。对于有二十条音轨的节目，Audition 更容易管理。"
     },
@@ -507,6 +507,14 @@
     "rev:audacity:story:steady-noise.clip.alt": {
       "h": "bea95ea1f310",
       "t": "Mac 版 Audacity 4.0.2 里有一条生成的播客片头音轨，含恒定 60 Hz 嗡嗡声和虚构旁白，选中只有嗡嗡声的开头、获取其噪声配置文件并应用 Noise Reduction 后，嗡嗡声带变细而旁白保持完整，然后撤销恢复粗嗡嗡波形"
+    },
+    "rev:audacity:story:voice-and-music.b[2].img[0].alt": {
+      "h": "6cf2d5fffbce",
+      "t": "Audacity 旁白波形下方是绿色 Theme 轨道的音量包络线，在人声处下沉随后回升，片段内可见轨道标签"
+    },
+    "rev:audacity:story:voice-and-music.b[2].img[0].detail": {
+      "h": "465045299b29",
+      "t": "音量包络"
     }
   }
 }

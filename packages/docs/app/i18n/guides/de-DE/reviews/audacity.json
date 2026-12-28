@@ -220,7 +220,7 @@
       "h": "0cd1f8e9545e",
       "t": "**Sie können die Musik direkt im Clip unter der Stimme leiser stellen** und wieder lauter machen, wenn nicht gesprochen wird."
     },
-    "rev:audacity:story:voice-and-music.b[2].t[0]": {
+    "rev:audacity:story:voice-and-music.b[3].t[0]": {
       "h": "a0836f6477b9",
       "t": "Es gibt kein Mixer-Fenster, sodass du Lautstärke und Effekte Spur für Spur einstellst. Für ein Interview ist das in Ordnung. Für eine Sendung mit zwanzig Spuren ist Audition leichter zu verwalten."
     },
@@ -507,6 +507,14 @@
     "rev:audacity:story:steady-noise.clip.alt": {
       "h": "bea95ea1f310",
       "t": "Audacity 4.0.2 für Mac mit einer generierten Podcast-Intro-Spur aus stetigem 60-Hz-Brummen und fiktiver Ansprache, bei der die Auswahl des reinen Brumm-Einlaufs, das Erfassen seines Rauschprofils und die Anwendung von Noise Reduction das Brummband ausdünnt, während die Ansprache intakt bleibt, und Undo dann die dicke Brummwellenform wiederherstellt"
+    },
+    "rev:audacity:story:voice-and-music.b[2].img[0].alt": {
+      "h": "6cf2d5fffbce",
+      "t": "Audacity-Sprecherwellenform über der grünen Volume-Envelope der Theme-Spur, die sich unter der Stimme senkt und danach wieder steigt, mit sichtbaren Track-Labels in den Clips"
+    },
+    "rev:audacity:story:voice-and-music.b[2].img[0].detail": {
+      "h": "465045299b29",
+      "t": "Volume-Envelope"
     }
   }
 }
