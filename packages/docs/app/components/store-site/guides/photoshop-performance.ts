@@ -2,7 +2,7 @@ import type { Trial } from "../store-fieldwork";
 import { photocraftCompositorPerformance } from "./photocraft-compositor-performance";
 
 const summary =
-  "**Photoshop was fastest on all three jobs.** Photoshop exported the PNG in less than half the time either free app took. GIMP and PhotoCraft’s web edition opened the PSD about equally fast. PhotoCraft was quicker to resize it, while GIMP was quicker to export it.";
+  "**Photoshop was fastest on all three jobs**, and far ahead at exporting the PNG. GIMP and PhotoCraft’s web edition opened the PSD about equally fast. PhotoCraft was quicker to resize it, while GIMP was quicker to export it.";
 
 export const photoshopMacTrial: Trial = {
   platform: "mac",
@@ -86,7 +86,7 @@ export const photoshopMacTrial: Trial = {
 };
 
 const compositorSummary =
-  "**Compositor opened a large PSD and saved a full-size PNG sooner than Photoshop on a Mac.** Resizing to half size took each about a second.";
+  "**Compositor opened a large PSD and saved a full-size PNG sooner than Photoshop on a Mac.** Resizing to half size took each about the same time.";
 
 export const photoshopCompositorTrial: Trial = {
   platform: "mac",

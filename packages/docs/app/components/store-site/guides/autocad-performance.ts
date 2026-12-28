@@ -2,7 +2,7 @@ import type { Trial } from "../store-fieldwork";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 const summary =
-  "**LibreCAD moved a large drawing soonest, while CADCraft opened it and made the PDF sooner.** Moving it took AutoCAD about ten seconds and QCAD Community about seven and a half. QCAD also took longest to open it and to make the PDF.";
+  "**LibreCAD moved a large drawing soonest, while CADCraft opened it and made the PDF sooner.** QCAD Community took longest to open it and to make the PDF.";
 const method =
   "On December 28, 2026 we timed all four apps on one MacBook Pro (M5 Pro, 48 GB of memory, macOS 27.2): AutoCAD 2027 (26.0.119.246, trial version), CADCraft 0.21.0 in Chrome with an empty profile, LibreCAD 2.2.1.7 and QCAD Community 3.33.1 (its maker’s download with the trial add-ons removed). The drawing is a 28.8 MB DXF file with 300,000 lines, circles, arcs and closed frames on six layers, made by our own script. Each app did every job three times and the middle time counts. Each app gets a tenth of a second per job without a deduction. The clock runs from the last click or Return until the screen stops changing, or, for the PDF, until the file stops growing.\n\nOpening runs from pressing Return in the file window until the whole drawing appears. LibreCAD needed one more click to fit it on screen, and that click is counted. For moving, we add up the waits after each step: select everything, choose Move, click a start point, click the target and, in LibreCAD and QCAD, confirm. The PDF is one A3 page showing the whole drawing. Zooming out took under a second in every app, so it doesn’t count.";
 const limits =

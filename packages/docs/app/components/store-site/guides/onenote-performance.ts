@@ -4,7 +4,7 @@ const note =
   "The gap may be smaller with everyday notes than with this 176,000-word example. Choose HTML to keep table text in NoteCraft. The saved note was complete, but the plain-text export lost all 1,332 words in its tables. The export time here is for HTML.";
 
 const summary =
-  "**NoteCraft opened the whole note almost immediately. In AFFiNE the wait was close to 18 seconds.** " +
+  "**NoteCraft opened the whole note far sooner than AFFiNE.** " +
   note;
 
 export const onenoteTrial: Trial = {
@@ -67,7 +67,7 @@ export const onenoteTrial: Trial = {
 };
 
 const onenoteTimes =
-  "**NoteCraft pasted a 176,000-word note in about a fifth of a second.** OneNote needed just over three seconds. Cutting the whole note and undoing the cut also took a fifth of a second or less in NoteCraft. Each took about a second and a half in OneNote.";
+  "**NoteCraft pasted a very long note, cut it and undid the cut far sooner than OneNote.**";
 
 export const onenoteNotecraftTrial: Trial = {
   graded: true,

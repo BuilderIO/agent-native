@@ -85,7 +85,7 @@ export const acrobatPerformance = {
 };
 
 const pdfEditorSummary =
-  "**PdfCraft saved the edited book sooner than ONLYOFFICE, by a few seconds.** PdfCraft also opened the big book sooner. ONLYOFFICE was quicker at jumping between pages, but only by a fraction of a second.\n\nONLYOFFICE earned a C and PdfCraft an A on these three jobs. The Acrobat test used different jobs, so its grades aren’t directly comparable.";
+  "**PdfCraft saved the edited book and opened the big book sooner than ONLYOFFICE.** ONLYOFFICE was only slightly quicker at jumping between pages.\n\nONLYOFFICE earned a C and PdfCraft an A on these three jobs. The Acrobat test used different jobs, so its grades aren’t directly comparable.";
 
 export const onlyofficePdfTrial: Trial = {
   graded: true,

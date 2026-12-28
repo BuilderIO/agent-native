@@ -1,7 +1,7 @@
 import type { Trial } from "../store-fieldwork";
 
 const summary =
-  "**Syncthing was quickest at moving 400 small files between two Macs.** Nextcloud took about twice as long, and Dropbox more than four times as long. A 256 MiB file arrived in a broadly similar time in all three. For an 8 MiB edit, Dropbox and Syncthing took about half as long as Nextcloud.";
+  "**Syncthing was quickest at moving many small files between two Macs**, ahead of Nextcloud, with Dropbox well behind. A large file arrived in a broadly similar time in all three. For an edit to a file, Dropbox and Syncthing were much quicker than Nextcloud.";
 const scope = "Median of five rounds per job · Mac · December 28, 2026";
 const method =
   "On December 28, 2026, we synced files between two M4 Mac minis with macOS 26.6.2 on the same network, using Dropbox Basic 283.4.6250, Syncthing 2.2.0 and Nextcloud Desktop 35.0.7 with Nextcloud Server 35.0.4 on the sending Mac. We timed each save until the second Mac had a complete, identical copy, checked by SHA-256. We used 400 files of 16 KiB in 20 folders, one 256 MiB file and an 8 MiB change in the middle of that file. Each app did each job five times, we changed which went first, and the middle time counts. We waited a random 30 to 60 seconds before each save.";

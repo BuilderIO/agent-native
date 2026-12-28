@@ -1,7 +1,7 @@
 import type { Trial } from "../store-fieldwork";
 
 const summary =
-  "**Expect much slower renders in EffectCraft.** Rendering took roughly ten times as long as After Effects, while building and stepping through previews stayed closer.\n\nThese timings used one shape-only animation, so projects with video, text or effects may behave differently.";
+  "**Expect much slower renders in EffectCraft.** After Effects was far ahead at rendering, while building and stepping through previews stayed closer.\n\nThese timings used one shape-only animation, so projects with video, text or effects may behave differently.";
 const method =
   "On December 26, 2026, we timed Adobe After Effects 27.0.1 and EffectCraft’s web edition 0.26.0 in Chrome 159.0.8154.113, on the same Mac with an M4 chip, 16 GB of memory and macOS 26.6.2. Each app ran three rounds, and the middle time counts. Both opened the same project: 69 layers in five compositions, with 2,400 rectangles that move, fade and blend into each other, at 1,920 by 1,080 pixels and 25 frames a second. The first job prepares all 300 frames for smooth playback, from switching on Cache Frames When Idle until the preview bar stops changing. The second shows eight frames at full resolution and adds up the eight waits. The third renders 12 seconds of 1080p video in ProRes 422 HQ, from the click on Render until the video file is complete. Both apps wait before they fill the preview, 2 seconds in After Effects (the lowest it accepts) and 1 second in EffectCraft, and those waits are in the first job’s times. Each app gets a tenth of a second per job without a deduction, eight tenths for the eight frames, and a job only counts if at least one app needed a second or more.";
 const limits =
