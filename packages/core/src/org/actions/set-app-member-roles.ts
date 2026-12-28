@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-import { defineAction } from "../../action.js";
+import { defineAction, fail } from "../../action.js";
 import { orgAdminAudit } from "../../audit/org-admin.js";
 import { requireOrgMember } from "../actions.js";
 import {
@@ -34,7 +34,12 @@ export default defineAction({
   run: async ({ appId, email, roles }, ctx) => {
     const caller = await requireOrgMember(ctx, true);
     const descriptor = getRegisteredAppRoles(appId);
-    if (!descriptor) throw new Error(`No app roles registered for ${appId}.`);
+    if (!descriptor) {
+      fail(`No app roles registered for ${appId}.`, {
+        statusCode: 404,
+        errorCode: "not_found",
+      });
+    }
     if (roles.some((role) => !descriptor.roles.includes(role)))
       throw new Error("The role list contains an undeclared role.");
     if (!(await isOrgMember(caller.orgId, email)))
