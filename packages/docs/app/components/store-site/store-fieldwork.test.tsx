@@ -1637,8 +1637,9 @@ it("grades all four editors on the Final Cut Pro page from one test", () => {
   const [exporting, others, ...rest] = data.additionalTrials ?? [];
   assert.isDefined(exporting);
   // oracle-change: A December 28 test without Final Cut Pro adds times that set no grade.
-  expect(others?.graded).toBeUndefined();
-  expect(others?.runs.map(({ app }) => app)).not.toContain("Final Cut Pro");
+  assert.isDefined(others);
+  expect(others.graded).toBeUndefined();
+  expect(others.runs.map(({ app }) => app)).not.toContain("Final Cut Pro");
   expect(rest).toEqual([]);
   const timed = ["Final Cut Pro", "Kdenlive", "FilmCraft", "Shotcut"];
   expect(data.trial.runs.map(({ app }) => app)).toEqual(timed);

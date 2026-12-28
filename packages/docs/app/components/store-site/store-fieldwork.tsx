@@ -862,6 +862,7 @@ export function TrialPictures({ trial }: { trial: Trial }) {
         <a href={image.src}>
           <img
             loading="lazy"
+            decoding="async"
             className="w-full rounded-lg"
             src={image.src}
             alt={image.alt}
