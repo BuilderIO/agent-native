@@ -10,6 +10,8 @@ export const hyperframes: AppGuide = {
   id: "hyperframes",
   name: "HyperFrames",
   path: "/apps/reviews/hyperframes/",
+  quickTake:
+    "Use **HyperFrames** for videos you generate from data. Keep After Effects for green-screen work.",
   title: "HyperFrames review: Can it replace After Effects in 2027?",
   description:
     "HyperFrames turns a web page into finished video, so the same animated template can be re-rendered with new words or numbers. Keep After Effects for compositing and .aep projects.",
@@ -209,7 +211,7 @@ export const hyperframes: AppGuide = {
   ],
   verdict: {
     intro:
-      "With HyperFrames, next week’s chart video can be this week’s with new numbers typed in. It builds each video from a web page instead of layers, so **how much hands-on editing would you give up to get there?**",
+      "The installed **HyperFrames** editor couldn’t export our video on Mac. The command line produced working MP4s.",
     good: [
       "**Reuse a chart each week.** You pass new values into a template, so the figures change and the animation stays.",
       "**An agent can get you a long way in one go.** One person let theirs look around their app and asked for a demo video. It still needed a lot of polishing, but the first try did enough to make the video feel possible.",

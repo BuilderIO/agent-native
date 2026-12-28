@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:finder:lead": {
-      "h": "b40ae3195ba9",
-      "t": "Para ordenar archivos entre carpetas en Finder, hay que cambiar de pestaña o colocar dos ventanas una junto a la otra. **¿Puede un gestor de archivos de doble panel agilizarlo sin renunciar a la integración de Finder con Mac?**"
+      "h": "d4d67d13135e",
+      "t": "**Dos archivos tenían la misma fecha pero contenidos distintos.** muCommander no vio la diferencia al comparar las carpetas."
+    },
+    "alt:finder:quickTake": {
+      "h": "587f2ac2eeb6",
+      "t": "**Finder** para iCloud, AirDrop y Mac anteriores a macOS 26. **RustyFiles** junto a él para ordenar entre dos carpetas. **muCommander** para mover archivos y conectar servidores todo el día."
     },
     "alt:finder:overview": {
       "h": "3de42817d03a",

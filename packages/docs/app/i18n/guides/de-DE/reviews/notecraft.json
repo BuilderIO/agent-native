@@ -57,8 +57,8 @@
       "t": "Die Desktop-App von NoteCraft speichert Notizen in gewöhnlichen Ordnern. Wir haben fünf OneNote-Notizbücher übertragen und geprüft, was mit Bildern, Handschrift und Seitendaten passiert."
     },
     "rev:notecraft:v.intro": {
-      "h": "da72f21762ab",
-      "t": "Mit NoteCraft können Sie Text, Bilder und Skizzen beliebig auf einer Notizbuchseite anordnen. Können Sie **eine Kopie behalten, die Sie außerhalb der App lesen können**?"
+      "h": "714162796d63",
+      "t": "Hervorhebungen auf der falschen Zeile können die Bedeutung einer Notiz verändern. Prüfe Stiftmarkierungen nach dem Import in **NoteCraft**."
     },
     "rev:notecraft:v.good[0]": {
       "h": "113f639b5453",
@@ -387,6 +387,10 @@
     "rev:notecraft:story:searching-in-notecraft.img[1].detail": {
       "h": "3c8b445822ff",
       "t": "Treffer für gedruckten Text"
+    },
+    "rev:notecraft:quickTake": {
+      "h": "bf5e2c16bdff",
+      "t": "Wähle **NoteCraft** für persönliche Notizen in Desktopordnern. Behalte ein gemeinsam genutztes Notizbuch anderswo."
     }
   }
 }

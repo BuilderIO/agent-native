@@ -9,6 +9,7 @@ const esES = {
     linkTitle: "Alternativas a {{product}}",
     hub: "Alternativas de código abierto",
     title: "Alternativas de código abierto a {{product}}",
+    guideTitle: "Las mejores alternativas gratis a {{product}} en 2027",
     workflow: "Qué puedes hacer",
     compare: "Comparar",
     diagram: {
@@ -4815,6 +4816,7 @@ const esES = {
     otherFilesCount:
       "{{passed}} de {{total}} archivos distintos · Solo apertura",
     fileCount: "{{passed}} de {{total}} archivos",
+    quickTake: "Resumen rápido",
     bookmarkCount: "{{passed}} de {{total}} marcadores",
     notYetGraded: "Aún sin nota",
     noLongerAvailable: "Ya no está disponible",

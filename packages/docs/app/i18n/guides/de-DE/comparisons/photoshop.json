@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:photoshop:lead": {
-      "h": "0a3645beb1e9",
-      "t": "Ihr Kunde möchte ein Wort auf einem Poster ändern. **Sind Schrift, Effekte und Ebenen noch bearbeitbar**, wenn Sie die PSD-Datei an Photoshop zurückgeben?"
+      "h": "9033f96acbd7",
+      "t": "**Eine Photoshop-Datei kann perfekt aussehen, bis du sie bearbeiten willst.** Mit welchen kostenlosen Alternativen kannst du deine Arbeit weiterbearbeiten?"
+    },
+    "alt:photoshop:quickTake": {
+      "h": "51ef82561be9",
+      "t": "Versuche **PhotoCraft** für eine Textänderung, **Compositor** für eine schnelle Mac-Retusche oder **GIMP** für Stapelarbeit. Behalte **Photoshop**, wenn der nächste Bearbeiter lebendige Smart Objects braucht."
     },
     "alt:photoshop:overview": {
       "h": "18b1729dff6a",

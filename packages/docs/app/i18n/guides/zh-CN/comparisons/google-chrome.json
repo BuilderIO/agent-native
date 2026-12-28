@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:google-chrome:lead": {
-      "h": "ed87e51436a1",
-      "t": "Chrome 熟悉顺手，并与你的 Google 账号紧密绑定。**Firefox、Brave 或 Zen 能否接手你的日常浏览，同时不丢掉重要的东西？**"
+      "h": "bcfd840ece1b",
+      "t": "**离开 Chrome 的一个原因是继续使用一款被 Chrome 放弃的扩展。** 你在哪里还能使用原版 uBlock Origin？"
+    },
+    "alt:google-chrome:quickTake": {
+      "h": "cd74b4fedfab",
+      "t": "**Firefox** 是最均衡的选择。想保留 Chrome 扩展？**Brave**。被标签页淹没？**Zen** 的项目工作区很出色。"
     },
     "alt:google-chrome:overview": {
       "h": "118cdc4a2902",
@@ -549,8 +553,8 @@
       "t": "Brave 涵盖了 Chrome 的大部分功能，还加入了 Chrome 所缺少的拦截功能。**它无法复制的是 Google 账号。**\n\nZen 是另一种类型的浏览器：擅长整理标签页，但没有手机应用。Firefox 提供 Mozilla 的附加组件和同步功能，界面则有所不同。"
     },
     "cmp:google-chrome:takeaway": {
-      "h": "b29f9b0d9abb",
-      "t": "**继续使用 Chrome**，如果你的密码、手机和工作都通过 Google 账号运行，或者你的雇主管理着你的浏览器。\n\n如果你主要想去掉广告，可以换到 Brave。**它可以从 Chrome 应用商店安装扩展**，检查你依赖的网站时，你也可以保留 Chrome 已安装。\n\n如果你真正的问题是标签页太多，并且你主要在电脑上工作，可以换到 Zen。两个带版权保护的公开视频在 Mac 上的 Zen 1.28b 中播放成功。我们尚未在该版本中试用订阅服务。"
+      "h": "304a89c806d9",
+      "t": "对大多数人来说，我们会从 **Firefox** 开始。如果你的工作依赖 Chrome 扩展，**Brave** 会让转换更容易。管理不同项目里几十个标签页时，我们会选 **Zen**。如果 Google 在你各设备间的紧密整合让你保持高效，就继续用 **Chrome**。"
     },
     "cmp:google-chrome:method": {
       "h": "bbb7fa4a7171",

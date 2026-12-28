@@ -10,7 +10,7 @@
     },
     "rev:zed:choice": {
       "h": "9b770c36a332",
-      "t": "免費開源的 VS Code 和 Cursor 替代方案，可執行你選擇的 AI agent"
+      "t": "免費開源的 VS Code 和 Cursor 替代方案，可執行你選擇的 AI 代理"
     },
     "rev:zed:reason": {
       "h": "fa8defd6d44e",
@@ -53,8 +53,8 @@
       "t": "Zed 是免費的開源程式碼編輯器，您可以選擇執行任何 AI 代理程式，也可以完全不使用代理程式。編輯時不需要帳戶。\n\nZed 有自己的擴充功能目錄，轉換前請先確認您依賴的工具是否在其中。"
     },
     "rev:zed:v.intro": {
-      "h": "28fe74dd5d7c",
-      "t": "**Zed 能否取代您雙手早已習慣的 VS Code 或 Cursor 操作環境？**"
+      "h": "d92156e4fc10",
+      "t": "如果你是在 VS Code 裡瀏覽資料庫，換到 **Zed** 可能意味著要開啟另一個應用程式。它的擴充功能無法新增面板。"
     },
     "rev:zed:v.good[0]": {
       "h": "7cccb76488fd",
@@ -887,6 +887,10 @@
     "rev:zed:story:changes.clip.alt": {
       "h": "085932ece36e",
       "t": "Zed 編輯器裡有一張虛構的 schedule.ts 檔案，把 rounds 從 6 改成 8 並儲存會點亮 git 邊欄，開啟 git diff 並排顯示 Uncommitted Changes，然後復原並儲存即恢復 rounds 6"
+    },
+    "rev:zed:quickTake": {
+      "h": "9b9a0673bc49",
+      "t": "需要內建 Python 和 TypeScript 除錯時可以試試 **Zed**。你可以不用帳號直接開始編輯。"
     }
   }
 }

@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:tldraw:lead": {
-      "h": "025064249516",
-      "t": "Un simple croquis peut devenir un projet composé de plusieurs pages de dessins et de notes. Si vous quittez tldraw, **pouvez-vous garder les dessins ensemble tout en continuant à les modifier ?**"
+      "h": "3f956b2febf8",
+      "t": "**Tu veux qu’un seul mot ressorte dans une étiquette ?** Tu peux le mettre en gras dans tldraw, mais Excalidraw met en forme toute l’étiquette."
+    },
+    "alt:tldraw:quickTake": {
+      "h": "387f77d93782",
+      "t": "Choisis **tldraw** pour les pages dans un tableau et les liens en lecture seule en direct. Croque aussitôt avec des invités ou intègre-le à un produit avec **Excalidraw**. Garde les tableaux près des notes avec **AFFiNE**."
     },
     "alt:tldraw:overview": {
       "h": "a6300ff9a55c",

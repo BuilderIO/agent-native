@@ -7,6 +7,8 @@ export const mail: AppGuide = {
   id: "mail",
   name: "Agent-Native Mail",
   path: "/apps/reviews/mail/",
+  quickTake:
+    "Try **Agent-Native Mail** for keyboard shortcuts across inboxes. This alpha needs an internet connection.",
   title: "Agent-Native Mail review 2027: Can it replace Gmail’s inbox?",
   description:
     "Agent-Native Mail brings several Gmail accounts into one keyboard-first inbox with one search across all of them. See what it handles beside Gmail.",
@@ -16,7 +18,7 @@ export const mail: AppGuide = {
     "We make Agent-Native Mail, a free inbox that combines several Gmail accounts into one keyboard-first list you can search at once. **Keep Gmail beside it for phone alerts and offline mail.**",
   verdict: {
     intro:
-      "Gmail spreads multiple accounts across separate tabs on a computer and keeps many shortcuts off by default. **Can one keyboard-first inbox handle several Gmail accounts at once, or will you still rely on Gmail beside it?**",
+      "**Agent-Native Mail** brings your Gmail accounts together on your computer. You’ll still need Gmail for phone alerts.",
     good: [
       "**Search several Gmail accounts at once.** One inbox brings connected Gmail accounts together so a single query covers all of them, instead of switching tabs as in Gmail on a computer.",
       "**Move through mail from the keyboard.** Step through threads with j and k or arrow keys, mark done or snooze in one keypress, and reply inline beside the conversation.",

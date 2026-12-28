@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:claude-code:lead": {
-      "h": "ce9f98a22bee",
-      "t": "Claude Code nutzt die Modelle von Anthropic. Sie können über ein Claude-Abonnement oder nach API-Nutzung zahlen. **Kann eine kostenlose Alternative mit freier Modellwahl dieselben Programmieraufgaben erledigen?**"
+      "h": "6a3d42aa386b",
+      "t": "**Rückgängig in Claude Code kann einige Edits zurücklassen.** Seine Checkpoints überspringen Änderungen durch Shell-Befehle."
+    },
+    "alt:claude-code:quickTake": {
+      "h": "3397b98e7884",
+      "t": "**Claude Code** für CLAUDE.md, Hooks und Anthropic-Cloudpläne. **OpenCode** für Anbieterwahl, lokale Modelle und kostenlose Public-Modelle. **Codex CLI** für OpenAI, Ollama/LM Studio und Codex Cloud."
     },
     "alt:claude-code:overview": {
       "h": "ab5eac512747",

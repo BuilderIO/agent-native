@@ -9,6 +9,7 @@ const hiIN = {
     linkTitle: "{{product}} के विकल्प",
     hub: "ओपन सोर्स विकल्प",
     title: "{{product}} के ओपन सोर्स विकल्प",
+    guideTitle: "2027 में {{product}} के सबसे अच्छे मुफ़्त विकल्प",
     workflow: "आप क्या कर सकते हैं",
     compare: "तुलना करें",
     diagram: {
@@ -4676,6 +4677,7 @@ const hiIN = {
     openingCount: "{{total}} में से {{passed}} फ़ाइलें · सिर्फ़ खोलना",
     otherFilesCount: "{{total}} अलग फ़ाइलों में से {{passed}} · सिर्फ़ खोलना",
     fileCount: "{{total}} में से {{passed}} फ़ाइलें",
+    quickTake: "संक्षिप्त निष्कर्ष",
     bookmarkCount: "{{total}} में से {{passed}} बुकमार्क",
     notYetGraded: "अभी ग्रेड नहीं दिया गया",
     noLongerAvailable: "अब उपलब्ध नहीं",

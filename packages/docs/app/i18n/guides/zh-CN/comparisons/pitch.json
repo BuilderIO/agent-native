@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:pitch:lead": {
-      "h": "56b930cfa80d",
-      "t": "如果您离开 Pitch，还能**发给客户一个链接，并查看谁打开了演示文稿**吗？"
+      "h": "c1cb98da8177",
+      "t": "**标题在搬到 Pitch 后保住了。** 填满 NASA 演示封面的那张望远镜照片消失了。"
+    },
+    "alt:pitch:quickTake": {
+      "h": "781154f6de3e",
+      "t": "团队实时编辑选 **Pitch**。免费编辑和发送 PowerPoint 文件用 **DeckCraft**。用编程智能体做新演示稿，用 **Open Slide** 发布到自己的网站。"
     },
     "alt:pitch:overview": {
       "h": "2715cdfa8eb9",

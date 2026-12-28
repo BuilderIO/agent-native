@@ -53,8 +53,8 @@
       "t": "MaterialCraft crée des matériaux 3D répétitifs à partir de blocs que vous pouvez régler avec des curseurs, puis génère les images finales. Découvrez ce qu’elle ne peut pas transmettre à une autre application."
     },
     "rev:materialcraft:v.intro": {
-      "h": "403f68a71d47",
-      "t": "Votre collègue aime le mur de pierre, mais souhaite réduire l’espacement. **Peut-il le régler lui-même**, ou devez-vous envoyer un autre jeu de textures ?"
+      "h": "2656a87e95fa",
+      "t": "Un curseur réduit les pierres d’un mur **MaterialCraft**. Garder ce changement modifiable dans Designer est plus difficile."
     },
     "rev:materialcraft:v.good[0]": {
       "h": "cdd0e17d9cd3",
@@ -427,6 +427,10 @@
     "rev:materialcraft:story:check-the-finish.clip.alt": {
       "h": "6362c5e6a3e8",
       "t": "Le graphe d’exemple Atomic et l’aperçu 3D du Rounded cube dans MaterialCraft. Régler Base Color sur cuivre et monter Metalness à 1 transforme le cube blanc en cuivre métallique brillant avec un relief pointillé, la vue 3D s’incline pour capter les reflets le long des coins, puis les réglages reviennent à la finition blanche."
+    },
+    "rev:materialcraft:quickTake": {
+      "h": "4d02b8374ea5",
+      "t": "Partagez un projet **MaterialCraft** dans le navigateur sans compte. Essayez tôt des motifs détaillés, car des textures fines peuvent déclencher des erreurs."
     }
   }
 }

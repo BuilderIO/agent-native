@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:outlook:lead": {
-      "h": "53a5b4d4851f",
-      "t": "**هل تفكر في ترك Outlook؟ هل يستطيع Thunderbird أو MailCraft التعامل مع بريد العمل وأرشيف Outlook القديم؟** Thunderbird تطبيق مجاني للبريد والتقويم، ويدعم استخدام عدة حسابات في الوقت نفسه. يعيد MailCraft تصميم المجلدات ولوحة القراءة والشريط إلى هيئة Outlook الكلاسيكي."
+      "h": "524a96d361ce",
+      "t": "**تنقل أرشيف بريد قديمًا إلى Thunderbird؟** يتطلب استيراد ملف .pst وجود Outlook على Windows."
+    },
+    "alt:outlook:quickTake": {
+      "h": "88b71f699f90",
+      "t": "**Outlook** يناسبك عندما تقود الاجتماعات و Quick Steps يومك. **Thunderbird** مجاني عبر حسابات، وبريد تفرزه بنفسك. **MailCraft** يناسب محبي Outlook الكلاسيكي، بعد إذن تقنية المعلومات ونجاح اختبار الإرسال."
     },
     "alt:outlook:overview": {
       "h": "2087a004f490",

@@ -53,8 +53,8 @@
       "t": "drawDB est un outil gratuit et open source de conception de bases de données, utilisable dans un navigateur sans compte. Les diagrammes gratuits restent dans un seul navigateur, et la modification en direct avec des collègues est payante."
     },
     "rev:drawdb:v.intro": {
-      "h": "6d39d4f55021",
-      "t": "Vous avez esquissé une base de données et un collègue souhaite travailler dessus avec vous. **Combien vous coûtera la modification simultanée du même diagramme ?**"
+      "h": "55f0f27a0f14",
+      "t": "Un schéma peut sembler correct dans **drawDB** et perdre des détails lorsque vous l’exportez à nouveau en DBML."
     },
     "rev:drawdb:v.good[0]": {
       "h": "bd75aef4afa1",
@@ -595,6 +595,10 @@
     "rev:drawdb:story:type-or-click.clip.alt": {
       "h": "8c9fdff7cb34",
       "t": "L’éditeur drawDB avec le DBML authors et books à côté d’un diagramme à deux tables où taper un bloc de table loans ajoute la carte loans et sa clé étrangère vers books en direct, puis annuler restaure le diagramme à deux tables"
+    },
+    "rev:drawdb:quickTake": {
+      "h": "fb92353ba208",
+      "t": "Esquissez dans **drawDB** sans compte. Téléchargez une copie du projet avant de changer de navigateur."
     }
   }
 }

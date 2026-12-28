@@ -9,6 +9,7 @@ const zhCN = {
     linkTitle: "{{product}} 的替代方案",
     hub: "开源替代方案",
     title: "{{product}} 的开源替代方案",
+    guideTitle: "2027 年最好用的免费 {{product}} 替代方案",
     workflow: "主要功能",
     compare: "比较",
     diagram: {
@@ -4512,6 +4513,7 @@ const zhCN = {
     otherFilesCount:
       "另一组 {{total}} 个文件中有 {{passed}} 个通过 · 仅测试打开",
     fileCount: "{{total}} 个文件中有 {{passed}} 个通过",
+    quickTake: "快速结论",
     bookmarkCount: "{{total}} 个书签中有 {{passed}} 个通过",
     notYetGraded: "尚未评分",
     noLongerAvailable: "不再提供",

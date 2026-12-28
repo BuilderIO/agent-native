@@ -2,7 +2,7 @@
   "units": {
     "rev:texturecraft:title": {
       "h": "145ab31f4747",
-      "t": "مراجعة TextureCraft: تطبيق مجاني لطلاء النماذج 3D، مقارنةً بـ Substance 3D Painter"
+      "t": "مراجعة TextureCraft: تطبيق مجاني لطلاء النماذج ثلاثية الأبعاد مقارنةً بـ Substance 3D Painter"
     },
     "rev:texturecraft:edition": {
       "h": "72f2560678de",
@@ -53,8 +53,8 @@
       "t": "TextureCraft تطبيق مجاني مفتوح المصدر لطلاء النماذج 3D، ويستخدم تخطيطًا مشابهًا لـ Painter: المواد على اليسار، والنموذج في الوسط، والطبقات على اليمين. لا يدعم قراءة ملفات SPP، لذلك تبقى مشاريع Painter المشتركة في Painter."
     },
     "rev:texturecraft:v.intro": {
-      "h": "8b9ecab6fb71",
-      "t": "عندما تكون في منتصف تلوين نموذج في Painter، يعتمد الانتقال إلى TextureCraft على **إبقاء طبقاتك وأقنعتك قابلة للتحرير**."
+      "h": "d76186bcd725",
+      "t": "يمكنك استخدام الخامات المصدّرة من Painter في **TextureCraft**. ولتعديل الطبقات الأصلية، ستظل بحاجة إلى Painter."
     },
     "rev:texturecraft:v.good[0]": {
       "h": "b3e6ff7d76fc",
@@ -499,6 +499,10 @@
     "rev:texturecraft:story:game-textures.clip.alt": {
       "h": "5ed29f06f67e",
       "t": "في TextureCraft، يعرض Budget maps مقدار الذاكرة التي تحتاجها قوام مزهرية طوبية وقاعدتها. يؤدي اختيار تنسيقات مضغوطة دون مستويات mip إلى خفض الإجمالي من 29.33 MB إلى 7 MB. ثم تُغلق النافذة."
+    },
+    "rev:texturecraft:quickTake": {
+      "h": "1e9a4751ec88",
+      "t": "ابدأ مشروعًا جديدًا في **TextureCraft** إذا أردت الرسم على خامة مسطحة ورؤية كل ضربة فرشاة على المجسم."
     }
   }
 }

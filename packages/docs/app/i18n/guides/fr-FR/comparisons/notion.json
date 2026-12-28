@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:notion:lead": {
-      "h": "344168bc4785",
-      "t": "Un espace de travail Notion peut réunir des années de notes de projet et les échéances de demain. **Dans quelle mesure pouvez-vous tout emporter** si vous passez à une application installée sur votre ordinateur ?"
+      "h": "3201062adab5",
+      "t": "**Une application gratuite peut relier les commandes aux produits comme Notion.** Pouvez-vous transférer l'espace de travail que votre équipe a déjà créé ?"
+    },
+    "alt:notion:quickTake": {
+      "h": "a112c597a439",
+      "t": "Choisis **AppFlowy** pour un espace personnel sur ton ordinateur. Utilise **AFFiNE** quand les tableaux doivent rester près des notes. Garde **Notion** pour les autorisations partagées et les commentaires."
     },
     "alt:notion:overview": {
       "h": "86d21d0d3250",

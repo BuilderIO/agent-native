@@ -53,8 +53,8 @@
       "t": "Agent-Native Mail은 여러 Gmail 계정을 모두를 아우르는 한 번의 검색을 갖춘 키보드 중심 받은편지함 하나로 모읍니다. Gmail과 비교해 어떤 기능을 처리하는지 확인하세요."
     },
     "rev:mail:v.intro": {
-      "h": "b2299bd97106",
-      "t": "Gmail은 컴퓨터에서 여러 계정을 별도 탭에 나누고 많은 단축키를 기본적으로 꺼 둡니다. **키보드 중심 받은편지함 하나가 여러 Gmail 계정을 한 번에 처리할 수 있을까요, 아니면 Gmail을 옆에 둬야 할까요?**"
+      "h": "923274ca1ed6",
+      "t": "**Agent-Native Mail**은 컴퓨터에서 Gmail 계정을 한데 모읍니다. 휴대폰 알림에는 여전히 Gmail이 필요합니다."
     },
     "rev:mail:v.good[0]": {
       "h": "d01a08b8a55b",
@@ -423,6 +423,10 @@
     "rev:mail:story:keyboard-triage.clip.alt": {
       "h": "40b6883c2cf5",
       "t": "가상 계정의 Agent-Native Mail 받은편지함에서 j를 누르면 키보드로 받은편지함 아래로 이동하고, h를 누르면 다음 주가 강조 표시된 Remind me 메뉴가 열리며, Escape를 누르면 메뉴가 닫혀 받은편지함으로 돌아갑니다"
+    },
+    "rev:mail:quickTake": {
+      "h": "d49155e367fa",
+      "t": "받은편지함을 넘나드는 키보드 단축키에는 **Agent-Native Mail**을 시험해 보세요. 이 알파 버전에는 인터넷 연결이 필요합니다."
     }
   }
 }

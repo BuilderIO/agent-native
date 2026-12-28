@@ -57,8 +57,8 @@
       "t": "如果您使用 Chrome，想要內建廣告封鎖功能，也想繼續使用 Chrome 線上應用程式商店，Brave 很適合您。如果您仰賴 Google 同步裝置，建議繼續使用 Chrome。"
     },
     "rev:brave:v.intro": {
-      "h": "3181c3a434ba",
-      "t": "在將它設為預設瀏覽器之前，**您能否在手機上接續電腦上的進度繼續瀏覽？**"
+      "h": "ba08ea5aa724",
+      "t": "**Brave** 支援 Chrome 擴充功能。要在手機上接著看筆電開啟的分頁，手機也得裝 Brave。"
     },
     "rev:brave:v.good[0]": {
       "h": "1de928c44e5f",
@@ -595,6 +595,10 @@
     "rev:brave:story:can-i-bring-everything-from-chrome.b[3].img[0].detail": {
       "h": "64759ebf5596",
       "t": "匯入選項"
+    },
+    "rev:brave:quickTake": {
+      "h": "5553f135ff1f",
+      "t": "想用瀏覽器內建的廣告封鎖功能，可以選 **Brave**。如果仰賴 Google 帳戶同步裝置，就繼續用 Chrome。"
     }
   }
 }

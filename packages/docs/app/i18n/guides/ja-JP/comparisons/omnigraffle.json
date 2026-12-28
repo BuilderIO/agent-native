@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:omnigraffle:lead": {
-      "h": "daa525b6adaa",
-      "t": "OmniGraffle の無料代替アプリのうち、**すべての線を手動で配置できる**ものと、ネットワークを自動でレイアウトできるものはどれですか？"
+      "h": "a3b2712ac606",
+      "t": "**Graphviz Online はネットワーク全体を円形に並べ替えることができます。** 難しいのはボックスを 1 つだけ手でずらすことです。"
+    },
+    "alt:omnigraffle:quickTake": {
+      "h": "ef6d79cdb331",
+      "t": "Apple デバイスで正確な縮尺の仕事には **OmniGraffle**。アカウントなしで一緒にスケッチするには **Excalidraw**。接続がすでにテキストにある場合は **Graphviz Online**。"
     },
     "alt:omnigraffle:overview": {
       "h": "a7bff0543d2a",

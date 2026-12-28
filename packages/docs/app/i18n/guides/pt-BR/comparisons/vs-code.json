@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:vs-code:lead": {
-      "h": "edd26617af46",
-      "t": "**Um editor gratuito pode substituir o VS Code sem você precisar reaprender os atalhos?** Você teria que trazer suas extensões, atalhos e configurações."
+      "h": "345a50e6f09a",
+      "t": "**Qual versão de um arquivo você deve manter?** O VS Code coloca os dois lados de um conflito acima do resultado ao mesclar."
+    },
+    "alt:vs-code:quickTake": {
+      "h": "4580a0a2b877",
+      "t": "**VS Code** pelo tamanho do catálogo, Copilot, Live Share e notebooks. **VS Code (OSS)** por agentes do Open VSX sem Copilot embutido. **Zed** por velocidade, Vim e colaboração ao vivo."
     },
     "alt:vs-code:overview": {
       "h": "27fa375708e3",

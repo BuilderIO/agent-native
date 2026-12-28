@@ -53,8 +53,8 @@
       "t": "Mit ONLYOFFICE können Sie Word-Dateien kostenlos und offline bearbeiten. Wir haben geprüft, was mit Seitenumbrüchen, Kommentaren und nachverfolgten Änderungen passiert, wenn wir eine Kopie für jemanden speichern, der Word verwendet."
     },
     "rev:onlyoffice:v.intro": {
-      "h": "c662472a7cbf",
-      "t": "Wenn zwei Personen einen Entwurf kommentieren, **muss jeder Kommentar bei der passenden Textstelle bleiben**. Was passiert, wenn Sie das Dokument zurück nach Word senden?"
+      "h": "56c5225d7ebd",
+      "t": "Seitenzahlen können gleich bleiben, selbst wenn Kommentare in einem von **ONLYOFFICE Document Editor** gespeicherten Dokument ihre Stelle verlieren."
     },
     "rev:onlyoffice:v.good[0]": {
       "h": "5178c65ea000",
@@ -711,6 +711,10 @@
     "rev:onlyoffice:story:writing-together.img[0].detail": {
       "h": "9cb6dbef67ba",
       "t": "Live-Zusammenarbeit"
+    },
+    "rev:onlyoffice:quickTake": {
+      "h": "f4dede00ccaa",
+      "t": "Nutze **ONLYOFFICE Document Editor** offline allein. Gemeinsames Bearbeiten erfordert einen verbundenen Dienst oder Server."
     }
   }
 }

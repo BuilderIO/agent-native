@@ -53,8 +53,8 @@
       "t": "Concat eignet sich für alle, die ihre Videos selbst kostenlos schneiden und mit Untertiteln versehen. Wenn Sie auf einem iPhone schneiden oder mit fertigen Vorlagen arbeiten, bleiben Sie bei CapCut."
     },
     "rev:concat:v.intro": {
-      "h": "d1e2f5567afb",
-      "t": "Nehmen Sie einen Sprechertext auf, und Concat erstellt daraus auf Ihrem eigenen Computer Untertitel. CapCut bietet fertige Vorlagen dafür. **Kommen Sie ohne diese Vorlagen aus?**"
+      "h": "5562f3487b3c",
+      "t": "Beschleunigen Sie die Erzählstimme in **Concat**, und die Untertitel folgen. Der nächste Clip kann an Ort und Stelle bleiben und eine Lücke hinterlassen."
     },
     "rev:concat:v.good[0]": {
       "h": "b45d0b8a2937",
@@ -599,6 +599,10 @@
     "rev:concat:story:join-clips.clip.alt": {
       "h": "5a33da67cb8e",
       "t": "Desktop-Editor Concat 0.2.15 mit einem synthetischen Trail-Cut-Projekt, bei dem das Ziehen von drei Farbclips auf die Zeitleiste sie direkt aneinanderfügt, das Ziehen des Abspielkopfs in den dritten Clip dessen volle Vorschau zeigt und das Löschen der Clips die Zeitleiste wieder leert"
+    },
+    "rev:concat:quickTake": {
+      "h": "2852e7f95701",
+      "t": "Probieren Sie die Beta von **Concat** für kurze Videos, die Sie selbst drehen, besonders wenn Sie einen Untertitelstil wiederverwenden."
     }
   }
 }

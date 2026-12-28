@@ -2,7 +2,7 @@
   "units": {
     "rev:filmcraft:title": {
       "h": "ae07ac369c0d",
-      "t": "FilmCraft im Test: Kann ein kostenloses Schnittprogramm Premiere Pro 2027 ersetzen?"
+      "t": "FilmCraft im Test: Kann ein kostenloses Schnittprogramm Premiere Pro im Jahr 2027 ersetzen?"
     },
     "rev:filmcraft:edition": {
       "h": "da41f3f2d015",
@@ -49,8 +49,8 @@
       "t": "FilmCraft ist ein kostenloses Videoschnittprogramm mit einer Timeline im Stil von Premiere. Hier erfahren Sie, wie es mit bestehenden Schnittprojekten, SRT-Untertiteln und 4K-Exporten umgeht."
     },
     "rev:filmcraft:v.intro": {
-      "h": "5beddb549546",
-      "t": "Mitten in der Bearbeitung festzustellen, dass Clips fehlen, ist besonders ärgerlich. **Was passiert mit den Projekten, die Sie bereits begonnen haben**, wenn Sie sie in FilmCraft öffnen, und kann das Programm die Aufnahmen Ihrer Kamera lesen?"
+      "h": "0743c6f70b58",
+      "t": "Eine Premiere-Zeitachse in **FilmCraft** zu öffnen war erst der Anfang. Wir mussten das Filmmaterial von Hand neu verbinden."
     },
     "rev:filmcraft:v.good[0]": {
       "h": "7829ba891c3d",
@@ -627,6 +627,10 @@
     "rev:filmcraft:story:color.clip.alt": {
       "h": "fcaa9982435d",
       "t": "Der Color-Grading-Arbeitsbereich von FilmCraft passt die Temperatur unter Basic Correction (-55.2) im Landschaftsclip Dawn.mp4 an. Daneben sind die Live-RGB-Parade-Scope-Anzeigen zu sehen."
+    },
+    "rev:filmcraft:quickTake": {
+      "h": "46930753380c",
+      "t": "Beginne einen neuen Schnitt in **FilmCraft**, wenn du bearbeitbare Untertitel brauchst. Get installiert die Web-Edition, die getrennt von der Mac-App gezeigt wird."
     }
   }
 }

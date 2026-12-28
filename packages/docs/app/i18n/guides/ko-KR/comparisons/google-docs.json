@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:google-docs:lead": {
-      "h": "ba8a96b3d400",
-      "t": "팀에서 Google Docs 사용을 중단한다면, 무료 편집기 중 **함께 글을 쓰고 인쇄할 때 보고서가 어떻게 보일지 조정할 수 있는** 앱은 무엇인가요?"
+      "h": "6e1c46b6f699",
+      "t": "**새 단어 하나 없이 예산이 아홉 페이지 늘었습니다.** 긴 표가 WordCraft의 PDF 내보내기에서 펼쳐졌습니다."
+    },
+    "alt:google-docs:quickTake": {
+      "h": "8209f9062889",
+      "t": "**Google Docs**는 하나의 공유 링크로 매일 일할 때. **LibreOffice Writer**는 혼자 쓰는 긴 보고서와 논문에. **ONLYOFFICE**는 내 서비스를 통한 공동 편집에."
     },
     "alt:google-docs:overview": {
       "h": "4278d9174558",

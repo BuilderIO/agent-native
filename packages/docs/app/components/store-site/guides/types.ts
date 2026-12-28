@@ -215,6 +215,7 @@ export type AppGuide = {
   edition: string;
   /** Opening paragraph, when it differs from the search description. */
   intro?: string;
+  quickTake?: string;
   /** The short review near the top. Grades and report totals come from the template. */
   verdict?: Verdict;
   /** Leave out to drop the launch test from this review. */
@@ -323,6 +324,7 @@ export type AlternativesGuide = {
   keepAppOrder?: boolean;
   slug: string;
   lead?: string;
+  quickTake?: string;
   overview?: string;
   heroNote?: string;
   original: ProductSection;

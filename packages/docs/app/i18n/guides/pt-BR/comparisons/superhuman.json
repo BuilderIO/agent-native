@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:superhuman:lead": {
-      "h": "284c73ca7bec",
-      "t": "O Superhuman permite dividir sua caixa de entrada e trabalhar nela pelo teclado. **Quanto dessa rotina você pode manter de graça, no computador ou no navegador?**"
+      "h": "7bd9e52589c5",
+      "t": "**O que você está pagando no Superhuman?** Uma caixa de entrada controlada pelo teclado, enquanto Gmail ou Microsoft 365 ainda guarda seu e-mail."
+    },
+    "alt:superhuman:quickTake": {
+      "h": "24ef9dd4c6b7",
+      "t": "**Superhuman** esvazia no teclado por 30 dólares por mês, caixa separada. **Thunderbird** é grátis offline, com Unified Folders. **Agent-Native Mail** ao lado do Gmail adiciona abas divididas e adiar no navegador."
     },
     "alt:superhuman:overview": {
       "h": "7bedda53f455",

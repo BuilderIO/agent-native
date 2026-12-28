@@ -53,8 +53,8 @@
       "t": "Agent-Native Mail réunit plusieurs comptes Gmail dans une seule boîte de réception pensée pour le clavier, avec une seule recherche sur tous. Voyez ce qu'il gère à côté de Gmail."
     },
     "rev:mail:v.intro": {
-      "h": "b2299bd97106",
-      "t": "Gmail répartit plusieurs comptes dans des onglets distincts sur ordinateur et désactive de nombreux raccourcis par défaut. **Une seule boîte de réception au clavier peut-elle gérer plusieurs comptes Gmail à la fois, ou devrez-vous garder Gmail à côté ?**"
+      "h": "923274ca1ed6",
+      "t": "**Agent-Native Mail** réunit vos comptes Gmail sur votre ordinateur. Vous aurez toujours besoin de Gmail pour les alertes sur téléphone."
     },
     "rev:mail:v.good[0]": {
       "h": "d01a08b8a55b",
@@ -423,6 +423,10 @@
     "rev:mail:story:keyboard-triage.clip.alt": {
       "h": "40b6883c2cf5",
       "t": "Boîte de réception d’Agent-Native Mail sur un compte fictif où appuyer sur j descend dans la boîte au clavier, appuyer sur h ouvre le menu Remind me avec la semaine prochaine en surbrillance, puis appuyer sur Escape ferme le menu et revient à la boîte de réception"
+    },
+    "rev:mail:quickTake": {
+      "h": "d49155e367fa",
+      "t": "Essayez **Agent-Native Mail** pour les raccourcis clavier entre boîtes de réception. Cette version alpha nécessite une connexion internet."
     }
   }
 }

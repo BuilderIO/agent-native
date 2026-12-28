@@ -15,6 +15,8 @@ export const deckcraft: AppGuide = {
   id: "deckcraft",
   name: "DeckCraft",
   path: "/apps/reviews/deckcraft/",
+  quickTake:
+    "Rehearse on the presenting computer. The web edition of **DeckCraft** can’t use your installed fonts.",
   title: "DeckCraft review: Can it replace PowerPoint in 2027?",
   description:
     "DeckCraft is a free, open-source editor for talks you write yourself, with tabs, thumbnails and speaker notes where PowerPoint puts them. Video in a talk and complex animations need rehearsal, and the web edition can’t use fonts installed on your computer.",
@@ -39,7 +41,7 @@ export const deckcraft: AppGuide = {
   originalLead: "/store-preview/guides/powerpoint/cover-powerpoint.webp",
   verdict: {
     intro:
-      "Will your PowerPoint deck **keep its custom fonts and animations** when you present it in DeckCraft?",
+      "Pasting an outline into **DeckCraft** on the web can strip links and bold text or replace a selected title.",
     good: [
       "**Everyday edits take little searching.** You can rewrite a heading on the slide and rearrange the talk in the slide sorter.",
       "**Your speaking notes are in reach.** They sit just below the slide as you write, so you can move a long explanation off the screen.",

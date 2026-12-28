@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:tableplus:lead": {
-      "h": "bd42328a2737",
-      "t": "兩個資料表和連接它們的查詢就佔了三個分頁。**有沒有免費的 TablePlus 替代方案能同時開著這三個分頁**，又不讓畫面變得雜亂？"
+      "h": "bc9ca8e85fdd",
+      "t": "**在 TablePlus 中，繪製圖可以建構資料庫。** 你可以直接在那裡新增表並將它們連結起來。"
+    },
+    "alt:tableplus:quickTake": {
+      "h": "305e018e0155",
+      "t": "**TablePlus** 適合 iPhone、即時看板和圖編輯。**DBeaver** 免費版涵蓋基礎功能；付費版增加圖表和整表比較。**DbGate** 免費版涵蓋 MongoDB；Premium 增加圖表和結構比較。"
     },
     "alt:tableplus:overview": {
       "h": "931b302c6983",

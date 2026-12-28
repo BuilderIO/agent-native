@@ -4,7 +4,9 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const vsCodeAlternatives: AlternativesGuide = {
   slug: "vs-code",
-  lead: "**Can a free editor replace VS Code without retraining your hands?** Your extensions, shortcuts and setup would all have to come with you.",
+  lead: "**Which version of a file should you keep?** VS Code puts both sides of a conflict above the result as you merge.",
+  quickTake:
+    "**VS Code** for catalog size, Copilot, Live Share, and notebooks. **VS Code (OSS)** for Open VSX agents without built-in Copilot. **Zed** for speed, Vim, and live collaboration.",
   overview:
     "**VS Code (OSS) keeps the familiar layout** inside Agent-Native, and you can host it yourself to reach the same workspace from another device. **Zed gives more of the window to your code.** **Cursor puts the agent first** and lets you drop into the code.",
   original: {

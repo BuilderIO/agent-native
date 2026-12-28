@@ -57,8 +57,8 @@
       "t": "MarkTextは無料のオープンソースMarkdownエディターで、Typoraのように書いた文章をその場で整えます。簡単なメモに向いていますが、保存前に表を確認してください。また、MacのチェックではMarkTextのダウンロードが拒否されます。"
     },
     "rev:marktext:v.intro": {
-      "h": "b908acb0375a",
-      "t": "**自分のメモを開く前に、大きな表で何ができるか試してみましょう。** MarkText では、書きながら Markdown が完成したページのように表示されます。"
+      "h": "d2860e05cd95",
+      "t": "**MarkText** は、セル内に縦棒がある表を保存するとテキストを失う場合があります。まずコピーを作ってください。"
     },
     "rev:marktext:v.good[0]": {
       "h": "aa8cb93075af",
@@ -487,6 +487,10 @@
     "rev:marktext:story:export-in-marktext.clip.alt": {
       "h": "ebd389eb034e",
       "t": "Linux 上の MarkText 0.24.0 が架空のハイキングノートで File、Export、Export as HTML を開き、Page、Style、Theme、Table of Contents タブを持つ Export Options ダイアログを表示した後、エディターに戻って閉じます"
+    },
+    "rev:marktext:quickTake": {
+      "h": "ddc33d94babc",
+      "t": "入力しながら書式を示すノートには **MarkText** を選んでください。macOSは未署名のダウンロードをブロックする場合があります。"
     }
   }
 }

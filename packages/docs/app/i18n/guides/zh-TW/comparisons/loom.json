@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:loom:lead": {
-      "h": "8b897ec094b7",
-      "t": "Loom 要付費才能剪輯影片。**您能改用免費錄影工具來工作，並把舊錄影集中在同一處嗎？**"
+      "h": "9ab929b95ac3",
+      "t": "**長錄影可能會在 Clips 產生 MP4 時耗盡瀏覽器記憶體。** Cap 免費匯出最高 4K。"
+    },
+    "alt:loom:quickTake": {
+      "h": "e9beeaeab918",
+      "t": "手機錄影加託管影片選 **Loom**。本地錄影和打磨用 **Cap**。想避開 Loom 免費的 25 個影片上限和付費裁剪，換用 **Agent-Native Clips**。"
     },
     "alt:loom:overview": {
       "h": "e20ccfd55e33",

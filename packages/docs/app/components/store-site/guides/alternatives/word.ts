@@ -12,7 +12,9 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const wordAlternatives: AlternativesGuide = {
   slug: "word",
-  lead: "A colleague asks you to check a clause on page 12 of a contract. If you open it in a free alternative to Word, **will page 12 still mean the same thing to both of you**?",
+  lead: "**Check the footnotes when a document comes back from LibreOffice Writer.** In Word, ours restarted at 8 instead of 1.",
+  quickTake:
+    "**Microsoft Word** when others edit daily, macros run, or exact page breaks matter. **LibreOffice Writer** for long solo work. **ONLYOFFICE** for shared drafts via a connected service.",
   overview:
     "**Page breaks, footnotes and tracked changes can shift** between editors. All four alternatives are free on Mac, Windows and Linux.\n\nWordCraft has familiar tabs, while LibreOffice Writer lets you manage a long report from its sidebar.\n\nONLYOFFICE lets a team edit one copy online. GenOffice says its assistant can show edits as tracked changes.",
   original: {

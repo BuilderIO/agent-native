@@ -53,8 +53,8 @@
       "t": "StackEdit은 브라우저에서 사용하는 무료 Markdown 편집기로, 작성한 내용과 완성된 페이지를 나란히 보여줍니다. 긴 문서와 글 옆에 저장된 이미지에서는 Typora와 차이가 납니다."
     },
     "rev:stackedit:v.intro": {
-      "h": "a6c048cc66d8",
-      "t": "**긴 글을 쓸 때는 마지막 문단을 꼭 확인하세요.** StackEdit은 브라우저에서 실행되는 Markdown 편집기로, 작성 중인 텍스트 옆에 완성된 페이지를 바로 보여줍니다. 짧은 글을 빠르게 작성할 때 편리합니다."
+      "h": "644037a7a1f6",
+      "t": "원고를 가져온 뒤에는 마지막 문단을 확인하세요. 로그아웃한 동안 **StackEdit**은 우리의 긴 초안을 짧게 잘랐습니다."
     },
     "rev:stackedit:v.good[0]": {
       "h": "e3017edfc008",
@@ -495,6 +495,10 @@
     "rev:stackedit:story:sync-in-stackedit.clip.alt": {
       "h": "358e406c31ae",
       "t": "로그아웃한 StackEdit 웹 편집기에서 가상의 Autumn trip notes Markdown 메모를 보여주며, 사이드 메뉴에서 Synchronize를 열면 연결된 계정 없이 Dropbox, GitHub, GitLab, Google Drive 계정 링크가 나열되고, 닫으면 메모로 돌아갑니다"
+    },
+    "rev:stackedit:quickTake": {
+      "h": "22cd3e633b13",
+      "t": "짧은 Markdown 초안에는 **StackEdit**을 선택하세요. 파일 옆에 둔 사진은 가져올 때 남겨집니다."
     }
   }
 }

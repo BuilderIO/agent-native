@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:typora:lead": {
-      "h": "517eab8edd61",
-      "t": "Typora 会在您写作时将 Markdown 显示为排版完成的页面。MarkText 或 Zettlr 能免费提供同样的视图，并且**编辑时不改动文件的其他内容**吗？"
+      "h": "e6500a33a4e1",
+      "t": "**在 MarkText 保存会删掉一张表的一部分，该表某个单元格里有 |。** 先切换到源代码视图就能保住文本。"
+    },
+    "alt:typora:quickTake": {
+      "h": "b42bc68b67c9",
+      "t": "**Typora**，如果已买且喜欢。**MarkText**，免费获得相同实时页面，含多余 | 的行先用副本。**Zettlr**，用于论文、书籍和引用作品。"
     },
     "alt:typora:overview": {
       "h": "bf756f41941d",

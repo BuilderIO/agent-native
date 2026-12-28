@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:datagrip:lead": {
-      "h": "e547ed50c00f",
-      "t": "重命名列之前，DataGrip 会显示哪些查询用到了该列。**免费的替代应用会在您更改之前标出相同的查询吗**"
+      "h": "ac71831a09be",
+      "t": "**筛选器可能漏掉你尚未加载的行。** 在 DataGrip 中，选择单元格上的 Filter by 来搜索整张表。"
+    },
+    "alt:datagrip:quickTake": {
+      "h": "c75854417927",
+      "t": "**DataGrip** 适合复杂 SQL、重命名预览、架构脚本和 Git。**DBeaver** 适合一个免费应用应对多种数据库。**DbGate** 适合免费 MongoDB 和简单 CSV 或 JSON 导出。"
     },
     "alt:datagrip:overview": {
       "h": "402a820c396f",

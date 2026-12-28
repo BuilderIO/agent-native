@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:lightroom:lead": {
-      "h": "00aa2c6d1e5d",
-      "t": "जब आप अपनी फ़ोटो Lightroom से बाहर ले जाते हैं, तो **सालों की रेटिंग और एडिट** का क्या होता है?"
+      "h": "d224d2bc2bdc",
+      "t": "**Lightroom Classic ने हमारी raw फोटो darktable के समय के लगभग आधे समय में एक्सपोर्ट कीं.** लेकिन darktable ने बैच सबसे तेज़ चमकाया."
+    },
+    "alt:lightroom:quickTake": {
+      "h": "4ca152c7ee48",
+      "t": "**darktable** चुनें बिना सब्सक्रिप्शन बैच एडिट के लिए। **Lightroom Classic** रखें अगर क्लाइंट JPEG का इंतज़ार कर रहे हों या आपको आपका मौजूदा कैटलॉग चाहिए।"
     },
     "alt:lightroom:overview": {
       "h": "95f5093eb22b",

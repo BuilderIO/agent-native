@@ -53,8 +53,8 @@
       "t": "Zed는 원하는 AI 에이전트를 실행하거나 에이전트 없이 사용할 수 있는 무료 오픈 소스 코드 편집기입니다. 편집할 때 계정이 필요하지 않습니다.\n\nZed에는 자체 확장 프로그램 카탈로그가 있으므로, 전환하기 전에 필요한 도구가 있는지 확인하세요."
     },
     "rev:zed:v.intro": {
-      "h": "28fe74dd5d7c",
-      "t": "**Zed가 손에 이미 익은 VS Code나 Cursor 환경을 대신할 수 있을까요?**"
+      "h": "d92156e4fc10",
+      "t": "VS Code 안에서 데이터베이스를 조회한다면 **Zed**로 전환하면 다른 앱을 열어야 할 수도 있습니다. 확장 기능으로는 패널을 추가할 수 없습니다."
     },
     "rev:zed:v.good[0]": {
       "h": "7cccb76488fd",
@@ -887,6 +887,10 @@
     "rev:zed:story:changes.clip.alt": {
       "h": "085932ece36e",
       "t": "가상의 schedule.ts 파일이 있는 Zed 편집기에서 rounds를 6에서 8로 편집해 저장하면 git 거터가 켜지고, git diff를 열면 Uncommitted Changes가 나란히 표시되며, 실행 취소하고 저장하면 rounds 6으로 복원됩니다"
+    },
+    "rev:zed:quickTake": {
+      "h": "9b9a0673bc49",
+      "t": "내장 Python 및 TypeScript 디버깅에는 **Zed**를 사용해 보세요. 계정 없이 편집을 시작할 수 있습니다."
     }
   }
 }

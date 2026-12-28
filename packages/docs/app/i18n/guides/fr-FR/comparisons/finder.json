@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:finder:lead": {
-      "h": "b40ae3195ba9",
-      "t": "Pour passer d’un dossier à l’autre dans Finder, il faut changer d’onglet ou placer deux fenêtres côte à côte. **Un gestionnaire de fichiers à deux volets peut-il accélérer les choses sans perdre l’intégration de Finder à Mac ?**"
+      "h": "d4d67d13135e",
+      "t": "**Deux fichiers avaient la même date mais des contenus différents.** muCommander a manqué la différence en comparant les dossiers."
+    },
+    "alt:finder:quickTake": {
+      "h": "587f2ac2eeb6",
+      "t": "**Finder** pour iCloud, AirDrop et les Mac avant macOS 26. **RustyFiles** à côté pour trier entre deux dossiers. **muCommander** pour déplacer des fichiers et se connecter à des serveurs toute la journée."
     },
     "alt:finder:overview": {
       "h": "3de42817d03a",

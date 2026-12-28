@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:audition:lead": {
-      "h": "000728fb6c0a",
-      "t": "**Você poderia cancelar o Audition e ainda recuperar uma gravação com ruído?** Audacity e SoundCraft são gratuitos, mas suas sessões antigas, plug-ins e tarefas em lote precisariam de um novo lugar."
+      "h": "658d31f93d4f",
+      "t": "**Confira os níveis antes de enviar a mixagem.** O SoundCraft transformou nossa gravação mono em um arquivo estéreo mais baixo."
+    },
+    "alt:audition:quickTake": {
+      "h": "f22cfaedca2b",
+      "t": "**Audacity** para limpar vozes em podcasts e narrações. **SoundCraft** para mixar gravações já limpas. **Adobe Audition** para resgates difíceis e entregas OMF."
     },
     "alt:audition:overview": {
       "h": "d6bd6acf4af9",

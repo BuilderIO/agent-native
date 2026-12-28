@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:manus:lead": {
-      "h": "d4acbe92a6ed",
-      "t": "Manus erledigt Rechercheaufgaben in der Cloud, während Ihr Laptop geschlossen ist. Wenn Sie zu einem Open-Source-Assistenten wechseln, den Sie selbst betreiben, **kann er nach Zeitplan weiterarbeiten, ohne dass Manus-Guthaben anfällt?**"
+      "h": "67ea07282f41",
+      "t": "**Manus kann aus einem Briefing ein fertiges Foliendeck machen.** Mit OpenClaw oder Hermes Agent müssen Sie das Layout selbst fertigstellen."
+    },
+    "alt:manus:quickTake": {
+      "h": "6feafcf825d1",
+      "t": "**Manus** für gehostete, präsentable Folien ohne Setup. **Hermes Agent**, wenn Sie Zeitpläne und Chat-Apps selbst betreiben. **OpenClaw** für günstige Routineaufgaben auf Ihrer Maschine."
     },
     "alt:manus:overview": {
       "h": "42053d4035a4",

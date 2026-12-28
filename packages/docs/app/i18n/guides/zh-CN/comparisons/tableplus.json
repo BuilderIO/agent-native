@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:tableplus:lead": {
-      "h": "bd42328a2737",
-      "t": "两张表和连接它们的查询占了三个标签页。**免费的 TablePlus 替代品能否同时打开这三个标签页**，又不让屏幕显得杂乱？"
+      "h": "bc9ca8e85fdd",
+      "t": "**在 TablePlus 中，绘制图可以构建数据库。** 你可以直接在那里添加表并将它们链接起来。"
+    },
+    "alt:tableplus:quickTake": {
+      "h": "305e018e0155",
+      "t": "**TablePlus** 适合 iPhone、实时看板和图编辑。**DBeaver** 免费版涵盖基础功能；付费版增加图表和整表比较。**DbGate** 免费版涵盖 MongoDB；Premium 增加图表和结构比较。"
     },
     "alt:tableplus:overview": {
       "h": "931b302c6983",

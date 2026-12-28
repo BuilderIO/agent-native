@@ -49,8 +49,8 @@
       "t": "FilmCraft es un editor de vídeo gratuito con una línea de tiempo al estilo de Premiere. Descubra cómo gestiona ediciones existentes, subtítulos SRT y exportaciones en 4K."
     },
     "rev:filmcraft:v.intro": {
-      "h": "5beddb549546",
-      "t": "Descubrir que faltan clips a mitad de una edición llega en mal momento. **¿Qué pasa con los proyectos que ya ha empezado** cuando los abre en FilmCraft? ¿Podrá leer lo que graba su cámara?"
+      "h": "0743c6f70b58",
+      "t": "Abrir una línea de tiempo de Premiere en **FilmCraft** fue solo el principio. Tuvimos que reconectar las imágenes a mano."
     },
     "rev:filmcraft:v.good[0]": {
       "h": "7829ba891c3d",
@@ -627,6 +627,10 @@
     "rev:filmcraft:story:color.clip.alt": {
       "h": "fcaa9982435d",
       "t": "Espacio de trabajo Color Grading de FilmCraft, ajustando Basic Correction Temperature (-55.2) en el clip de paisaje montañoso Dawn.mp4, junto a los medidores RGB Parade en tiempo real."
+    },
+    "rev:filmcraft:quickTake": {
+      "h": "46930753380c",
+      "t": "Empieza un corte nuevo en **FilmCraft** si necesitas subtítulos editables. Get instala la edición web mostrada por separado de la app para Mac."
     }
   }
 }

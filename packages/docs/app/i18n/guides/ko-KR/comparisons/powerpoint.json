@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:powerpoint:lead": {
-      "h": "967c7b2b3ad6",
-      "t": "다른 앱으로 다음 발표를 할 때 기존 PowerPoint 슬라이드의 **동영상과 애니메이션은 어떻게 되나요?**"
+      "h": "0a4d4ce8807c",
+      "t": "**DeckCraft에서 핸드아웃을 인쇄하려면 우회해야 합니다.** 각 시트의 슬라이드를 PDF 뷰어에서 정리하게 됩니다."
+    },
+    "alt:powerpoint:quickTake": {
+      "h": "c4d1ae48e0b7",
+      "t": "비디오와 복잡한 애니메이션에는 **Microsoft PowerPoint**를 유지하세요. 오프라인 기존 덱 편집에는 **DeckCraft**를 쓰고, 공유 초안은 **Google Slides**에서 함께 쓰세요."
     },
     "alt:powerpoint:overview": {
       "h": "94adb8b896df",

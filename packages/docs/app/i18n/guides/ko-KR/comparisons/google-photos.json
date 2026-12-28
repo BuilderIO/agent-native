@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:google-photos:lead": {
-      "h": "cc8c3d87aee8",
-      "t": "몇 년간 모은 가족 사진을 Google Photos에서 옮기는 건 첫 단계일 뿐입니다. **백업은 누가 계속 관리할까요**, 그리고 모두가 좋아하는 사진을 계속 쉽게 찾을 수 있을까요?"
+      "h": "3d56a4637b58",
+      "t": "**얼굴로 사진을 찾고 있나요?** Immich는 내 서버에서 이를 지원하지만, Agent-Native 판에서는 빠져 있습니다."
+    },
+    "alt:google-photos:quickTake": {
+      "h": "210dcbe642f4",
+      "t": "**Google Photos**는 내 서버 없는 자동 가족 백업용. **Ente Photos**는 암호화된 호스팅 백업용. **Immich**는 내 드라이브의 큰 라이브러리용."
     },
     "alt:google-photos:overview": {
       "h": "ea445216d57e",

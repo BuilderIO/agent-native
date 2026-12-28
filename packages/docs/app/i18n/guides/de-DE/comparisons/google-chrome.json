@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:google-chrome:lead": {
-      "h": "ed87e51436a1",
-      "t": "Chrome ist vertraut und mit deinem Google-Konto verknüpft. **Können Firefox, Brave oder Zen dein tägliches Surfen übernehmen, ohne dass Wichtiges verloren geht?**"
+      "h": "bcfd840ece1b",
+      "t": "**Ein Grund für den Wechsel von Chrome ist eine Erweiterung, die Chrome nicht mehr unterstützt.** Wo läuft das ursprüngliche uBlock Origin noch?"
+    },
+    "alt:google-chrome:quickTake": {
+      "h": "cd74b4fedfab",
+      "t": "**Firefox** ist der beste Allrounder. Chrome-Erweiterungen behalten? **Brave**. In Tabs ertrinken? **Zen** hat exzellente Projekt-Arbeitsbereiche."
     },
     "alt:google-chrome:overview": {
       "h": "118cdc4a2902",
@@ -549,8 +553,8 @@
       "t": "Brave bietet fast alles, was Chrome kann, und ergänzt die Blockierfunktionen, die Chrome fehlen. **Was Brave nicht ersetzen kann, ist das Google-Konto.**\n\nZen ist eine andere Art von Browser: stark bei der Organisation von Tabs, aber ohne Smartphone-App. Firefox bietet die Add-ons und die Synchronisierung von Mozilla, mit einer anderen Oberfläche."
     },
     "cmp:google-chrome:takeaway": {
-      "h": "b29f9b0d9abb",
-      "t": "**Bleiben Sie bei Chrome**, wenn Ihre Passwörter, Ihr Telefon und Ihre Arbeit alle über ein Google-Konto laufen oder wenn ein Arbeitgeber Ihren Browser verwaltet.\n\nWechseln Sie zu Brave, wenn Sie vor allem die Werbung loswerden möchten. **Es installiert Erweiterungen aus dem Chrome Web Store**, und Sie können Chrome installiert lassen, während Sie die Seiten prüfen, von denen Sie abhängen.\n\nWechseln Sie zu Zen, wenn Ihr eigentliches Problem zu viele Tabs sind und Sie hauptsächlich an einem Computer arbeiten. Zwei öffentliche Videos mit Kopierschutz wurden auf einem Mac in Zen 1.28b abgespielt. Wir haben Abonnementdienste in dieser Version noch nicht ausprobiert."
+      "h": "304a89c806d9",
+      "t": "Für die meisten würden wir mit **Firefox** starten. Hängt Ihre Arbeit von Chrome-Erweiterungen ab, macht **Brave** den Wechsel leichter. **Zen** würden wir für Dutzende Tabs über verschiedene Projekte wählen. Wenn Googles enge Integration über Ihre Geräte Sie produktiv hält, bleiben Sie bei **Chrome**."
     },
     "cmp:google-chrome:method": {
       "h": "bbb7fa4a7171",

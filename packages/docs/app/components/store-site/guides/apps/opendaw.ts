@@ -7,6 +7,8 @@ export const opendaw: AppGuide = {
   name: "openDAW",
   path: "/apps/reviews/opendaw/",
   opensWithClip: true,
+  quickTake:
+    "Try **openDAW** for its built-in instruments. Bring parts that rely on VST plug-ins over as audio.",
   title:
     "openDAW review: Can a free browser studio replace Ableton Live in 2027?",
   description:
@@ -19,7 +21,7 @@ export const opendaw: AppGuide = {
   slides: [],
   verdict: {
     intro:
-      "Open openDAW in a browser and you can have drums, a bass line and keys going without buying a single sound. It gets a harder test **when you want to record a singer or use a synth you already own**.",
+      "Ready to sing over your beat? **openDAW** records vocals on the website, but the installed edition can’t access your microphone.",
     good: [
       "**Built-in instruments are free.** Drums, synths and effects come included with no extra installs or licenses.",
       "**You can use it on almost any computer.** The website opens in a browser, so you and a bandmate can use the same studio on different machines.",
@@ -41,7 +43,7 @@ export const opendaw: AppGuide = {
   tradeoff:
     "**Vocal comping is a clear gap.** Ableton Live lets you build one vocal from the best parts of multiple takes, while openDAW puts each take on its own track and leaves the piecing together to you.",
   performance:
-    "**Expect pauses once a song gets big.** In a very dense song on openDAW’s website, moving every note to a new key took several seconds and saving the audio took about 16.\n\nThe chart shows it beside Helio, a free note editor that did each of those jobs in under a second. Smaller songs may feel quicker, but we didn’t time one.\n\nWe timed the website against Ableton Live separately on a Mac with 16 audio tracks.",
+    "**Expect pauses once a song gets big.** In a very dense song on openDAW’s website, moving every note to a new key took several seconds and saving the audio took about 16.\n\nThe chart shows it beside Ableton Live and Helio, a free note editor. Both did each of those jobs much sooner. Smaller songs may feel quicker, but we didn’t time one.",
   compatibility: {
     heading: "Can I open my Ableton Live songs in openDAW?",
     table: {

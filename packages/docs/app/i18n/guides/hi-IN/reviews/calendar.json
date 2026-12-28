@@ -53,8 +53,8 @@
       "t": "Agent-Native Calendar Google Calendar के ऊपर मल्टी-अकाउंट प्लानिंग, स्लॉट खोज और बुकिंग लिंक्स जोड़ता है। देखें कि यह क्या जोड़ता है और Google Calendar कहाँ जीतता है।"
     },
     "rev:calendar:v.intro": {
-      "h": "44d0cd8a65a5",
-      "t": "Google Calendar पहले से ही हर व्यक्तिगत खाते को फ़ोन ऐप और एक मुफ़्त बुकिंग पेज देता है। **क्या Agent-Native Calendar रोज़ की सप्ताह प्लानिंग और बुकिंग लिंक्स के लिए दूसरे टैब की क़ीमत पर्याप्त जोड़ता है, या Google Calendar पहले से ही आपका सप्ताह कवर करता है?**"
+      "h": "9b97c60ed3f6",
+      "t": "समय क्षेत्रों के बीच शेड्यूल कर रहे हैं? **Agent-Native Calendar** दोनों शहरों की घड़ियाँ साथ दिखाता है और इवेंट Google Calendar में रखता है।"
     },
     "rev:calendar:v.good[0]": {
       "h": "6c04f3692d0e",
@@ -503,6 +503,10 @@
     "rev:calendar:story:week-planning.clip.alt": {
       "h": "5e64d4eab2a2",
       "t": "Agent-Native Calendar में, सप्ताह ग्रिड के ऊपर “Orchid 30” की खोज खुलती है। खोज बंद करने पर वही सप्ताह फिर से दिखता है।"
+    },
+    "rev:calendar:quickTake": {
+      "h": "a220dc4c2619",
+      "t": "डेस्क पर योजना के लिए **Agent-Native Calendar** उपयोग करें। फ़ोन अलर्ट और दोहराए जाने वाले इवेंट आयात के लिए Google Calendar रखें।"
     }
   }
 }

@@ -53,8 +53,8 @@
       "t": "Agent-Native Mail reúne varias cuentas de Gmail en una bandeja de entrada donde prima el teclado, con una sola búsqueda en todas ellas. Mira qué gestiona junto a Gmail."
     },
     "rev:mail:v.intro": {
-      "h": "b2299bd97106",
-      "t": "Gmail reparte varias cuentas en pestañas separadas en un ordenador y mantiene muchos atajos desactivados de forma predeterminada. **¿Puede una bandeja de entrada donde prima el teclado gestionar varias cuentas de Gmail a la vez, o seguirás dependiendo de Gmail a su lado?**"
+      "h": "923274ca1ed6",
+      "t": "**Agent-Native Mail** reúne tus cuentas de Gmail en tu ordenador. Seguirás necesitando Gmail para los avisos en el móvil."
     },
     "rev:mail:v.good[0]": {
       "h": "d01a08b8a55b",
@@ -423,6 +423,10 @@
     "rev:mail:story:keyboard-triage.clip.alt": {
       "h": "40b6883c2cf5",
       "t": "Bandeja de entrada de Agent-Native Mail en una cuenta ficticia donde pulsar j baja por la bandeja con el teclado, pulsar h abre el menú Remind me con la próxima semana resaltada y pulsar Escape cierra el menú de vuelta a la bandeja de entrada"
+    },
+    "rev:mail:quickTake": {
+      "h": "d49155e367fa",
+      "t": "Prueba **Agent-Native Mail** para atajos de teclado entre bandejas. Esta versión alfa necesita conexión a internet."
     }
   }
 }

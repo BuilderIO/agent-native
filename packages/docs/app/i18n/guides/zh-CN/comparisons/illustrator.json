@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:illustrator:lead": {
-      "h": "30ae968c7eb5",
-      "t": "如果您改用免费的绘图应用，客户在 Illustrator 中打开您的 logo 后，**还能编辑其中的文字吗**？"
+      "h": "f856588738c7",
+      "t": "你在 Illustrator 文件里发现了一个错字。**如果文字已经变成图形，还能改吗？**"
+    },
+    "alt:illustrator:quickTake": {
+      "h": "ce17ea166f3a",
+      "t": "要交成 PDF 的标志选 **VectorCraft**，多页 SVG 项目选 **Inkscape**，快速修图标选 **SVG-Edit**。可编辑的 .ai 交付留给 **Illustrator**。"
     },
     "alt:illustrator:overview": {
       "h": "571a445493c8",
@@ -101,12 +105,12 @@
       "t": "**你的习惯能跟着你走**，连许多快捷键也一样。VectorCraft 才几个月大，所以边用边保存。"
     },
     "alt:illustrator:app:vectorcraft.rev.good[0]": {
-      "h": "4094b28bff08",
-      "t": "**先试试原始 .ai 文件。** 我们直接打开了一个，移动了一座小屋并撤销了移动。"
+      "h": "592ffd61a902",
+      "t": "**无需先把图稿转成 SVG。** 在我们用的 .ai 文件中，可以单独移动一组图形，其余部分保持不动。"
     },
     "alt:illustrator:app:vectorcraft.rev.good[1]": {
-      "h": "221643979fc1",
-      "t": "**绘图工具不只是画轮廓。** 我们将一张照片描摹成了可编辑形状。在网页版 VectorCraft 0.25.3 中，我们还重新打开了同一文件中的两块画板，并分别将其导出为 PNG 和 SVG。"
+      "h": "43a38aa19f45",
+      "t": "图像描摹能把照片变成**可编辑的图形**。你可以在一个文件中保存两个设计，再分别导出为 PNG 或 SVG。"
     },
     "alt:illustrator:app:vectorcraft.rev.bad[0]": {
       "h": "e3d2bc36c8b9",
@@ -377,8 +381,8 @@
       "t": "预期效果"
     },
     "alt:illustrator:compat.table.row[0].c[0]": {
-      "h": "8ca426919f16",
-      "t": "打开了一个 .ai 文件"
+      "h": "bbeff2708913",
+      "t": "一组图形仍可编辑"
     },
     "alt:illustrator:compat.table.row[0].c[1]": {
       "h": "39d7f5288278",
@@ -477,12 +481,12 @@
       "t": "如果你交付的是 PDF 或 SVG，**做标志、图标、海报和地图就选 VectorCraft**。它可以打开许多较旧的 .ai 文件，不过客户需要可编辑的 .ai 文件传回，或者日常工作中需要用到平板时，还是需要 Illustrator。\n\n做可编辑 SVG 和多页图形时选 Inkscape。偶尔需要修复图标的颜色、曲线或某个词时，用 SVG-Edit。\n\nSVG-Edit 的维护者已宣布正在寻找接班人，所以长期维护前景并不明朗。"
     },
     "cmp:illustrator:method": {
-      "h": "ccab3e7f3515",
-      "t": "Illustrator 是自身格式的基准，因此兼容性显示为“原生格式”。总体评分不计入这一项。\n\n我们把每张已发布的图稿在 Illustrator 中打开，并导出为 SVG 供其他应用使用。20 张中有 14 张本来就是 SVG。20 张导出的图稿中，有 7 张在重新用 Illustrator 打开时外观已经不同了。我们不计那些 Illustrator 自己的 SVG 版本也会出现的差异。这一规则决定了每个应用中的两张图稿。如果没有这一规则，SVG-Edit 会保持它的 C 级，VectorCraft 通过的图稿会是 20 张中的 9 张，而不是 11 张。两个不同的 AI 模型对图片进行了比较。两者意见不一致的地方，由另一位评读者裁定，使用与前两者之一相同的模型。在 SVG-Edit 中，20 张图稿里有 15 张外观正确，其中 14 张保留了我们的编辑，13 张放回 Illustrator 后外观也正确。在 VectorCraft 中，12 张外观正确，12 张全部保留了我们的编辑，11 张放回 Illustrator 后外观也正确。第 12 张我们无法确定：它在 VectorCraft 中外观正确，但在放回 Illustrator 的副本上，我们的评读者意见不一致，所以 VectorCraft 有 19 个明确结果。两款应用运行在不同 Mac 上的桌面浏览器中，因此安装的字体不同；Illustrator 在一台 Mac 上重新打开保存的副本。只有当一张图稿在应用中外观正确，在 Illustrator 中重新打开时没有修复提示、且我们的编辑仍然在位，并且在那里外观仍然正确，才算通过。一张图稿被排除，因为它也是这组中另一张图稿的一部分，所以剩下 20 张。\n\n12 个文件的打开计数来自 Linux 上的 Inkscape 1.2.2。我们另外在 Linux 上的 Inkscape 1.4.3 中，用默认 PDF 导入设置（包括“Draw missing fonts”）打开了两张美国国家公园管理局的地图。我们没有尝试保存地图并重新打开。\n\n我们还在 Mac 上的无头 Chrome 中，用网页版 VectorCraft 0.25.3 直接打开了来自 Illustrator CC 23.1 的 HutsScene.ai。我们将中间的小屋作为编组移动并撤销了移动。VectorCraft 报告称 Brushes 面板中遗漏了一支画笔。在其导出的 PNG 中，最近小屋下方的阴影比 Illustrator 图像中略深。我们重新打开了一份 .vectorcraft 副本，没有将其存回 .ai。这项检查不计入 SVG 评分。"
+      "h": "4b9ef7cda625",
+      "t": "Illustrator 是自身格式的基准，因此兼容性显示为“原生格式”。总体评分不计入这一项。\n\n我们把每张已发布的图稿在 Illustrator 中打开，并导出为 SVG 供其他应用使用。20 张中有 14 张本来就是 SVG。20 张导出的图稿中，有 7 张在重新用 Illustrator 打开时外观已经不同了。我们不计那些 Illustrator 自己的 SVG 版本也会出现的差异。这一规则决定了每个应用中的两张图稿。如果没有这一规则，SVG-Edit 会保持它的 C 级，VectorCraft 通过的图稿会是 20 张中的 9 张，而不是 11 张。两个不同的 AI 模型对图片进行了比较。两者意见不一致的地方，由另一位评读者裁定，使用与前两者之一相同的模型。在 SVG-Edit 中，20 张图稿里有 15 张外观正确，其中 14 张保留了我们的编辑，13 张放回 Illustrator 后外观也正确。在 VectorCraft 中，12 张外观正确，12 张全部保留了我们的编辑，11 张放回 Illustrator 后外观也正确。第 12 张我们无法确定：它在 VectorCraft 中外观正确，但在放回 Illustrator 的副本上，我们的评读者意见不一致，所以 VectorCraft 有 19 个明确结果。两款应用运行在不同 Mac 上的桌面浏览器中，因此安装的字体不同；Illustrator 在一台 Mac 上重新打开保存的副本。只有当一张图稿在应用中外观正确，在 Illustrator 中重新打开时没有修复提示、且我们的编辑仍然在位，并且在那里外观仍然正确，才算通过。一张图稿被排除，因为它也是这组中另一张图稿的一部分，所以剩下 20 张。\n\n12 个文件的打开计数来自 Linux 上的 Inkscape 1.2.2。我们另外在 Linux 上的 Inkscape 1.4.3 中，用默认 PDF 导入设置（包括“Draw missing fonts”）打开了两张美国国家公园管理局的地图。我们没有尝试保存地图并重新打开。\n\n在 HutsScene.ai（Illustrator CC 23.1）中，一组图形仍可整体移动，撤销后位置也能恢复。网页版 VectorCraft 0.25.3 提示画笔面板缺少一支画笔。导出的 PNG 中有一处阴影比 Illustrator 中的略深。.vectorcraft 副本可以重新打开。尚未验证能否存回 .ai 格式。这项检查在 Mac 上通过无头 Chrome 单独进行，不计入 SVG 评分。"
     },
     "cmp:illustrator:row:open-ai-files.note": {
-      "h": "f547ce0e5339",
-      "t": "在 VectorCraft 中，我们在一个 .ai 绘图中成功移动了一座小屋，Brushes 面板缺少一支画笔。SVG-Edit 需要 SVG。Linux 上的 Inkscape 1.4.3 保留了 Denali 地图的图层，但缺少字体，标签变成了形状。Yosemite 文件不含 PDF 图稿，因此只显示了 Adobe 的提示。"
+      "h": "116eda042f25",
+      "t": "在我们的 .ai 文件中，VectorCraft 保留了一组图形的编组，但画笔面板里少了一支画笔。SVG-Edit 需要 SVG。Linux 上的 Inkscape 1.4.3 保留了 Denali 地图的图层，但缺少字体，标签变成了形状。Yosemite 文件不含 PDF 图稿，因此只显示了 Adobe 的提示。"
     },
     "cmp:illustrator:row:draw-and-reshape-curves.note": {
       "h": "afa72da0c7a7",
@@ -637,8 +641,8 @@
       "t": "VectorCraft 能打开我的 .ai 文件吗？"
     },
     "cmp:illustrator:qa[0][1]": {
-      "h": "92c1ab7d4164",
-      "t": "**请用文件副本尝试。** 我们直接打开了一幅 .ai 绘图，移动了一座小屋并撤销了移动。VectorCraft 遗漏了 Brushes 面板中的一支画笔。其开发者提醒，部分画笔和效果可能会变成普通形状。"
+      "h": "7fdecb948245",
+      "t": "**能，但请保留原件。** 我们的 .ai 文件中有一组图形仍可编辑，但少了一支画笔。开发者提醒，部分画笔和效果可能会变成普通图形。"
     },
     "cmp:illustrator:qa[0][2]": {
       "h": "8e7a3e1e28ab",

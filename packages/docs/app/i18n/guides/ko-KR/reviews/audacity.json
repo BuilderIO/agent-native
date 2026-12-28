@@ -49,8 +49,8 @@
       "t": "녹음한 음성을 다듬고 비용을 아끼고 싶은 분께 Audacity가 잘 맞습니다. 파일을 폴더 단위로 처리하거나 세션을 주고받는다면 Audition을 계속 사용하세요."
     },
     "rev:audacity:v.intro": {
-      "h": "1e6f2b06dabb",
-      "t": "Audacity는 거친 음성 녹음에서 뒤에 깔린 팬 소음을 줄이고 MP3로 저장해 줍니다. 매달 Audition 요금을 내고 있다면 **가장 긴 방송과 가장 시끄러운 녹음도 처리할 수 있을까요**?"
+      "h": "e0816f413663",
+      "t": "인터뷰 중 멈춤은 녹음 전체에서 줄일 팬 소리 샘플을 **Audacity**에 제공합니다."
     },
     "rev:audacity:v.good[0]": {
       "h": "90dc46e799c5",
@@ -515,6 +515,10 @@
     "rev:audacity:story:voice-and-music.b[2].img[0].detail": {
       "h": "465045299b29",
       "t": "볼륨 엔벨로프"
+    },
+    "rev:audacity:quickTake": {
+      "h": "188fc95826e8",
+      "t": "인터뷰 편집에는 **Audacity**를 선택하세요. 같은 효과를 폴더 전체에 적용한다면 Audition이 도움이 됩니다."
     }
   }
 }

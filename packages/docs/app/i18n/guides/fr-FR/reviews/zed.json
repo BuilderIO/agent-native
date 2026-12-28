@@ -53,8 +53,8 @@
       "t": "Zed est un éditeur de code gratuit et open source qui exécute l’agent IA de votre choix, ou aucun agent. Vous n’avez pas besoin de compte pour modifier du code.\n\nZed a son propre catalogue d’extensions. Vérifiez que les outils dont vous dépendez y sont disponibles avant de changer d’éditeur."
     },
     "rev:zed:v.intro": {
-      "h": "28fe74dd5d7c",
-      "t": "**Zed peut-il remplacer la configuration VS Code ou Cursor que vos mains connaissent déjà ?**"
+      "h": "d92156e4fc10",
+      "t": "Si vous consultez des bases de données dans VS Code, passer à **Zed** peut signifier ouvrir une autre application. Ses extensions ne peuvent pas ajouter de panneaux."
     },
     "rev:zed:v.good[0]": {
       "h": "7cccb76488fd",
@@ -887,6 +887,10 @@
     "rev:zed:story:changes.clip.alt": {
       "h": "085932ece36e",
       "t": "L’éditeur Zed avec un fichier schedule.ts fictif où modifier rounds de 6 à 8 et enregistrer illumine la gouttière git, ouvrir git diff affiche Uncommitted Changes côte à côte, puis annuler et enregistrer restaure rounds 6"
+    },
+    "rev:zed:quickTake": {
+      "h": "9b9a0673bc49",
+      "t": "Essayez **Zed** pour le débogage intégré de Python et TypeScript. Vous pouvez commencer à modifier sans compte."
     }
   }
 }

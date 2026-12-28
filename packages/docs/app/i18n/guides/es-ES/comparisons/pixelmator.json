@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:pixelmator:lead": {
-      "h": "ce96010c52a3",
-      "t": "Un editor gratuito podría servirte para tu próximo cartel o retoque fotográfico. **¿Qué pasa con los proyectos que ya tienes guardados en Pixelmator Pro?**"
+      "h": "d54d2ab3d3de",
+      "t": "**Ambos editores gratuitos pueden deformar una foto.** Ninguno puede reabrir tu proyecto de Pixelmator Pro para cambiar una capa."
+    },
+    "alt:pixelmator:quickTake": {
+      "h": "9f707ab76670",
+      "t": "Elige **Compositor** para retoques rápidos en un Mac Apple silicon. Prueba **PhotoCraft** si también trabajas en Windows o Linux. Mantén **Pixelmator Pro** para tu archivo .pxd."
     },
     "alt:pixelmator:overview": {
       "h": "1bbcd6d89d08",

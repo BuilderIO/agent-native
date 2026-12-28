@@ -57,8 +57,8 @@
       "t": "Compositor는 최신 Mac을 사용하고, 간단한 사진 편집기로 이미지를 편집해 주로 공유하는 분에게 잘 맞습니다. 레이어가 포함된 PSD 파일을 주고받는다면 Photoshop을 계속 사용하세요."
     },
     "rev:compositor:v.intro": {
-      "h": "e0c9a210c64f",
-      "t": "오늘 바로 인쇄할 수 있는 포스터라도 다음 달에는 **Photoshop에서 한 번 더 수정해야 할 수 있습니다**. 색상, 글자, 레이어가 편집 과정을 거쳐도 그대로 유지될까요?"
+      "h": "5afb05a95703",
+      "t": "**Compositor**에서 아직 편집할 수 있는 제목도 포스터를 Photoshop으로 보내면 픽셀이 될 수 있습니다."
     },
     "rev:compositor:v.good[0]": {
       "h": "62e667f35c5d",
@@ -695,6 +695,10 @@
     "rev:compositor:story:daily-editing.clip.alt": {
       "h": "131851b927e3",
       "t": "Mac용 Compositor 1.9.5에서 바다와 모래 그라데이션, 태양 원반, WORKSHOP 제목 텍스트 레이어로 만든 합성 레이어 포스터를 보여주며 제목을 더블 클릭하고 ATELIER를 입력하면 레이어 이름은 WORKSHOP으로 유지된 채 캔버스 단어가 편집되고, 실행 취소하면 WORKSHOP으로 복원됩니다"
+    },
+    "rev:compositor:quickTake": {
+      "h": "99034c589d6d",
+      "t": "Apple silicon에서 내 그래픽에는 **Compositor**를 선택하세요. 편집 가능한 PSD를 기대하는 고객에게는 Photoshop을 유지하세요."
     }
   }
 }

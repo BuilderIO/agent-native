@@ -65,8 +65,8 @@
       "t": "GridCraft は、Excel に似たレイアウトで XLSX ファイルを扱える無料のオープンソース表計算ソフトです。マクロ、Power Query、共有ブックでは Excel と違いがあります。"
     },
     "rev:gridcraft:v.intro": {
-      "h": "8b133ce783fa",
-      "t": "同僚がExcelで売上レポートを開いても、**合計値や書式はそのまま保たれるでしょうか**？"
+      "h": "9edff0e80f10",
+      "t": "レイアウトが変わっても、**GridCraft** での編集は Excel に戻しても残ります。"
     },
     "rev:gridcraft:v.good[0]": {
       "h": "9f4811d473e9",
@@ -847,6 +847,10 @@
     "rev:gridcraft:story:pivottables.clip.alt": {
       "h": "3b0f18d5a0b4",
       "t": "ループバック上の GridCraft ウェブ版で架空の Region、Month、Sales テーブルが選択され、Insert PivotTable、Region、Month、Sales にチェックして Month を Column Labels に移動すると Feb、Jan、Mar ごとの地域と合計1803が表示され、Month を戻して元に戻すと選択テーブルに戻ります"
+    },
+    "rev:gridcraft:quickTake": {
+      "h": "a512f220bda9",
+      "t": "単独作業には **GridCraft** を使ってください。行を削除する前にフィルターを解除してください。非表示の行も消えてしまうからです。"
     }
   }
 }

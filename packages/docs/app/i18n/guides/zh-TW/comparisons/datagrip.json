@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:datagrip:lead": {
-      "h": "e547ed50c00f",
-      "t": "重新命名欄位前，DataGrip 會顯示哪些查詢使用了這個欄位。**免費替代方案會在您變更前標示相同的查詢嗎**？"
+      "h": "ac71831a09be",
+      "t": "**篩選器可能漏掉你尚未載入的列。** 在 DataGrip 中，選擇儲存格上的 Filter by 來搜尋整張表。"
+    },
+    "alt:datagrip:quickTake": {
+      "h": "c75854417927",
+      "t": "**DataGrip** 適合複雜 SQL、重新命名預覽、架構指令碼和 Git。**DBeaver** 適合一個免費應用應對多種資料庫。**DbGate** 適合免費 MongoDB 和簡單 CSV 或 JSON 匯出。"
     },
     "alt:datagrip:overview": {
       "h": "402a820c396f",

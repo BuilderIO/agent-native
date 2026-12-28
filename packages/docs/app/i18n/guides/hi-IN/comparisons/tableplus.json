@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:tableplus:lead": {
-      "h": "bd42328a2737",
-      "t": "दो टेबल और उन्हें जोड़ने वाली क्वेरी के लिए तीन टैब लगते हैं। **क्या TablePlus का कोई मुफ़्त विकल्प तीनों को खुला रख सकता है**, बिना स्क्रीन पर भीड़ किए?"
+      "h": "bc9ca8e85fdd",
+      "t": "**TablePlus में diagram बनाना database बना सकता है।** आप वहीं tables जोड़कर उन्हें link कर सकते हैं।"
+    },
+    "alt:tableplus:quickTake": {
+      "h": "305e018e0155",
+      "t": "**TablePlus** iPhone, live boards और diagram editing के लिए। **DBeaver** free basics कवर करता है; paid में charts और whole-table compare जुड़ता है। **DbGate** free MongoDB कवर करता है; Premium में charts और structure compare जुड़ता है।"
     },
     "alt:tableplus:overview": {
       "h": "931b302c6983",

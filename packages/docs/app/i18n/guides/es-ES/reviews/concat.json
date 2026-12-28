@@ -53,8 +53,8 @@
       "t": "Concat es ideal si edita y subtitula sus propios vídeos gratis. Quédese con CapCut si edita en un iPhone o empieza con plantillas listas para usar."
     },
     "rev:concat:v.intro": {
-      "h": "d1e2f5567afb",
-      "t": "Grabe una locución y Concat la convertirá en subtítulos en su propio ordenador. CapCut ofrece plantillas listas para añadirlos, así que **¿podría prescindir de ellas?**"
+      "h": "5562f3487b3c",
+      "t": "Acelera la narración en **Concat** y los subtítulos la seguirán. El siguiente clip puede quedarse en su sitio dejando un hueco."
     },
     "rev:concat:v.good[0]": {
       "h": "b45d0b8a2937",
@@ -599,6 +599,10 @@
     "rev:concat:story:join-clips.clip.alt": {
       "h": "5a33da67cb8e",
       "t": "Editor de escritorio Concat 0.2.15 con un proyecto sintético Trail-Cut donde arrastrar tres clips de color a la línea de tiempo los une seguidos, desplazar el cabezal hasta el tercer clip muestra su vista previa completa y borrar los clips vuelve a vaciar la línea de tiempo"
+    },
+    "rev:concat:quickTake": {
+      "h": "2852e7f95701",
+      "t": "Prueba la beta de **Concat** para vídeos cortos que grabes tú mismo, sobre todo si reutilizas un estilo de subtítulos."
     }
   }
 }

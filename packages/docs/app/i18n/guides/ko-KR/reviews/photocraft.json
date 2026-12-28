@@ -61,8 +61,8 @@
       "t": "PhotoCraft는 Photoshop의 레이아웃, 단축키, PSD 작업 방식을 무료 초기 알파 편집기에 담았습니다. Photoshop 플러그인, Generative Fill, 한 번의 클릭으로 깔끔하게 누끼를 따는 기능은 없습니다."
     },
     "rev:photocraft:v.intro": {
-      "h": "8b5081f0210a",
-      "t": "**수정할 수 있도록 텍스트, 오려낸 이미지, 효과가 준비된 PSD를 고객에게 전달할 수 있나요?**"
+      "h": "f416effbd870",
+      "t": "저희의 **PhotoCraft** 제목은 같은 글꼴과 자간으로 Photoshop에서도 편집 가능하게 남았습니다. 조금 왼쪽으로 이동하기도 했습니다."
     },
     "rev:photocraft:v.good[0]": {
       "h": "a7d9f876dda5",
@@ -755,6 +755,10 @@
     "rev:photocraft:story:removing-objects.clip.alt": {
       "h": "f8c755c8441d",
       "t": "PhotoCraft 웹 편집기에서 합성 하늘 사진의 열린 하늘에서 스팟 복원 브러시가 작은 어두운 먼지 얼룩을 제거하고 실행 취소하면 얼룩이 있는 원래 이미지로 돌아갑니다"
+    },
+    "rev:photocraft:quickTake": {
+      "h": "d70b745ea29f",
+      "t": "익숙한 Photoshop 단축키로 개인 프로젝트를 시도하려면 **PhotoCraft**를 사용하세요. 앱이 알파인 동안 자주 저장하세요."
     }
   }
 }

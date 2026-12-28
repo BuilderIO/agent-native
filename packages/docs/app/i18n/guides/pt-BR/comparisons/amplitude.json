@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:amplitude:lead": {
-      "h": "dce77cf374c8",
-      "t": "Quando as inscrições caem no Amplitude, você consegue descobrir em que momento as pessoas desistiram, mas os gráficos salvos e os preços podem pesar rapidamente. **PostHog ou Umami podem ajudar você a identificar a queda e o bug por trás dela por menos?**"
+      "h": "6cb1027efbe5",
+      "t": "**Cada visitante parecia usar a mesma versão do SO depois da nossa mudança para o PostHog.** O importador havia registrado a própria versão."
+    },
+    "alt:amplitude:quickTake": {
+      "h": "9c7fa5417b9e",
+      "t": "**Amplitude** se os gráficos ou o plano gratuito já servem. **PostHog** se engenheiros querem flags e rastreio de erros. **Umami** para funis e replays no seu servidor, sem conta por eventos."
     },
     "alt:amplitude:overview": {
       "h": "b9ef890b0e20",

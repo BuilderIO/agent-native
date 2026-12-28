@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:miro:lead": {
-      "h": "79ace49fa595",
-      "t": "讓大家一起使用白板，只是工作坊的起點。**免費的 Miro 替代方案能陪您從第一張草圖一路進行到限時投票嗎？**"
+      "h": "b3ad31dd7ef0",
+      "t": "**我們的訪客重新打開 Excalidraw 連結，看到了最新畫圖。** Mermaid Live Editor 連結會給每位訪客一份副本。"
+    },
+    "alt:miro:quickTake": {
+      "h": "aab7d014206e",
+      "t": "有計時器、投票和很多訪客的引導式工作坊選 **Miro**。小組即時塗畫用 **Excalidraw**。程式碼旁以文字保存的圖用 **Mermaid Live Editor**。"
     },
     "alt:miro:overview": {
       "h": "30c07e14be13",

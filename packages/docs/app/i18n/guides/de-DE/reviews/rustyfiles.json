@@ -49,8 +49,8 @@
       "t": "RustyFiles zeigt auf dem Mac zwei Ordner nebeneinander und lässt Sie ZIP-Dateien vor dem Entpacken durchsuchen. Bei selbst erstellten ZIP-Dateien können jedoch verknüpfte Dateien fehlen."
     },
     "rev:rustyfiles:v.intro": {
-      "h": "a4bc04be2513",
-      "t": "**Kann RustyFiles das Sortieren eines großen Fotoshootings und den Blick in ein ZIP-Archiv einfacher machen als das Jonglieren mit Finder-Fenstern?**"
+      "h": "a84c427849b9",
+      "t": "Eine ZIP kann versandbereit aussehen, selbst wenn sie unvollständig ist. **RustyFiles** ließ eine verknüpfte Datei ohne Warnung aus."
     },
     "rev:rustyfiles:v.good[0]": {
       "h": "ad280335df5d",
@@ -555,6 +555,10 @@
     "rev:rustyfiles:slides[3].clip.alt": {
       "h": "7a7fb652d280",
       "t": "RustyFiles 1.3.3 beim Durchsuchen eines erfundenen FieldKit.zip-Archivs, ohne es zu entpacken. Die Aufnahme ist beschleunigt."
+    },
+    "rev:rustyfiles:quickTake": {
+      "h": "81bde129cdd3",
+      "t": "Sortiere Fotos nebeneinander in **RustyFiles** auf dem Mac. Behalte Finder für AirDrop in der Agent-Native-Edition."
     }
   }
 }

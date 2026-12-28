@@ -8,6 +8,8 @@ export const brave: AppGuide = {
   id: "brave",
   name: "Brave",
   path: "/apps/reviews/brave/",
+  quickTake:
+    "Choose **Brave** for built-in ad blocking. Stick with Chrome if you rely on your Google Account to sync devices.",
   title: "Brave Browser review 2027: Is it worth switching from Chrome?",
   description:
     "Brave suits Chrome users who want built-in ad blocking and access to the Chrome Web Store. Keep Chrome if you rely on Google to sync your devices.",
@@ -390,7 +392,7 @@ export const brave: AppGuide = {
   ],
   verdict: {
     intro:
-      "Before you make it your default, **can you pick up on your phone where you left off on your computer?**",
+      "**Brave** runs Chrome extensions. To pick up a laptop tab on your phone, you’ll need Brave there too.",
     good: [
       "**Ad blocking is on from the start.** Brave says Shields blocks third-party ads and trackers without any setup.",
       "**You can still use the full uBlock Origin.** Chrome no longer runs it, while Brave keeps its own copy in extension settings for finer control alongside the Chrome Web Store.",

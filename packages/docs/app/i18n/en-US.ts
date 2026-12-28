@@ -5,6 +5,7 @@ const enUS = {
     linkTitle: "{{product}} alternatives",
     hub: "Open-source alternatives",
     title: "Open-source alternatives to {{product}}",
+    guideTitle: "Best free {{product}} alternatives in 2027",
     workflow: "What you can do",
     compare: "Compare",
     // i18n-copy-ignore: English editorial edition only. Localized guides retain their own introductions and diagram walkthroughs.
@@ -4724,6 +4725,7 @@ const enUS = {
     levelExtensions: "Extensions",
     levelSettings: "Settings",
     fileCount: "{{passed}} of {{total}} files",
+    quickTake: "Quick take",
     bookmarkCount: "{{passed}} of {{total}} bookmarks",
     noImport: "Opening only · no import",
     overallBreakdown: "How {{app}}’s overall grade adds up",

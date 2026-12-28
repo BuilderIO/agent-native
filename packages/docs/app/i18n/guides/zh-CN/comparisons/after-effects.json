@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:after-effects:lead": {
-      "h": "09ab72dff92e",
-      "t": "如果您取消订阅 After Effects，**还能打开旧项目，并使用工作中依赖的插件吗？** EffectCraft 和 HyperFrames 都是免费的，但它们的动画制作方式截然不同。"
+      "h": "77cdca049405",
+      "t": "**你打算如何交付动画？** EffectCraft 从命令行导出了 ProRes，但我们网页导出 H.264 失败了。"
+    },
+    "alt:after-effects:quickTake": {
+      "h": "18a9ee04a175",
+      "t": "**EffectCraft** 无截止压力，适合从命令行做自己频道标题。**HyperFrames** 用新文字重做一个模板。**Adobe After Effects** 留给客户 .aep 和插件。"
     },
     "alt:after-effects:overview": {
       "h": "780c082899bc",

@@ -53,8 +53,8 @@
       "t": "MaterialCraft 會用方塊建立可重複拼接的 3D 材質，您可以用滑桿調整，並輸出完成的圖像。看看它無法交給其他應用程式處理的部分。"
     },
     "rev:materialcraft:v.intro": {
-      "h": "403f68a71d47",
-      "t": "您的隊友喜歡石牆效果，但希望間距窄一點。**他們能自行調整間距嗎**，還是您得再傳一組材質給他們？"
+      "h": "2656a87e95fa",
+      "t": "一個滑桿就能縮小 **MaterialCraft** 牆面上的石頭。但讓同事在 Designer 裡仍能編輯這項更改更難。"
     },
     "rev:materialcraft:v.good[0]": {
       "h": "cdd0e17d9cd3",
@@ -427,6 +427,10 @@
     "rev:materialcraft:story:check-the-finish.clip.alt": {
       "h": "6362c5e6a3e8",
       "t": "MaterialCraft 中的 Atomic 範例節點圖與 Rounded cube 的 3D 預覽。將 Base Color 設為銅色並把 Metalness 調至 1 後，白色立方體會變成帶有圓點浮雕的光澤金屬銅，3D 檢視傾斜以呈現邊角高光，接著設定恢復為白色表面。"
+    },
+    "rev:materialcraft:quickTake": {
+      "h": "4d02b8374ea5",
+      "t": "無需帳號即可在瀏覽器裡分享 **MaterialCraft** 專案。盡早試試細節紋理圖案，因為細緻的紋理可能觸發錯誤。"
     }
   }
 }

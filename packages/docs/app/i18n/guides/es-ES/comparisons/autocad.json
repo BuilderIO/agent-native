@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:autocad:lead": {
-      "h": "3fd8c7739f15",
-      "t": "Si se cambia desde AutoCAD, **¿puede enviar un dibujo editado de vuelta** con sus dimensiones, unidades y diseños de hoja intactos?"
+      "h": "b19a2282df8c",
+      "t": "**Puedes conservar el dibujo y aun así perder partes de las láminas que necesitas imprimir.** ¿Qué recibirá tu cliente cuando cambies de AutoCAD?"
+    },
+    "alt:autocad:quickTake": {
+      "h": "fb6188fd7565",
+      "t": "**AutoCAD** para DWG editables y juegos de láminas entre archivos. **CADCraft** para planos DXF en solitario. **LibreCAD** para una hoja gratuita que reutiliza símbolos."
     },
     "alt:autocad:overview": {
       "h": "d018850a2c08",

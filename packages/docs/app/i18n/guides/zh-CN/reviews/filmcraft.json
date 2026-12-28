@@ -49,8 +49,8 @@
       "t": "FilmCraft 是一款免费的视频剪辑软件，采用类似 Premiere 的时间线。看看它如何处理已有剪辑、SRT 字幕和 4K 导出。"
     },
     "rev:filmcraft:v.intro": {
-      "h": "5beddb549546",
-      "t": "剪辑到一半才发现片段丢失，会很糟糕。用 FilmCraft 打开时，**你已经开始的项目会怎样**？它能读取相机录制的素材吗？"
+      "h": "0743c6f70b58",
+      "t": "在 **FilmCraft** 中打开 Premiere 时间线只是开始。我们必须手工重新连接素材。"
     },
     "rev:filmcraft:v.good[0]": {
       "h": "7829ba891c3d",
@@ -627,6 +627,10 @@
     "rev:filmcraft:story:color.clip.alt": {
       "h": "fcaa9982435d",
       "t": "FilmCraft 的 Color Grading 工作区正在调整山景片段 Dawn.mp4 的 Basic Correction Temperature（-55.2），旁边显示实时 RGB Parade 示波器。"
+    },
+    "rev:filmcraft:quickTake": {
+      "h": "46930753380c",
+      "t": "如果你需要可编辑字幕，就在 **FilmCraft** 里从新剪辑开始。Get 安装的是与 Mac 应用分开展示的网页版。"
     }
   }
 }

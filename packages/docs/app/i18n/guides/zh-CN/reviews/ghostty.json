@@ -57,8 +57,8 @@
       "t": "Ghostty 是一款免费的终端应用，支持标签页、分屏和搜索。了解它与 Warp 在日常命令和团队工作流程方面的差异。"
     },
     "rev:ghostty:v.intro": {
-      "h": "082c5656ceaf",
-      "t": "**当命令在一长串日志里报错时，你怎么快速找到它并分享给别人？** Warp 在编写命令和与队友分享结果方面能提供更多帮助。"
+      "h": "a2da5deda771",
+      "t": "**Ghostty** 会高亮日志中每一处可见的匹配。接下来该试哪条命令，要靠你自己判断。"
     },
     "rev:ghostty:v.good[0]": {
       "h": "83a7d15fd1de",
@@ -643,6 +643,10 @@
     "rev:ghostty:story:one-result.b[1].img[0].alt": {
       "t": "Ghostty 1.4.0 终端在 fieldnotes 提示符下显示三条合成命令，仅第二条命令的三行输出在 Command 三击后高亮，命令行、提示符和相邻输出未被选中",
       "h": "8677792ab28b"
+    },
+    "rev:ghostty:quickTake": {
+      "h": "22054268c8e5",
+      "t": "试试把 **Ghostty** 当作带下拉快捷键的 Mac 终端。在 Linux 上重开后需要重建分屏布局。"
     }
   }
 }

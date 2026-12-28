@@ -53,8 +53,8 @@
       "t": "SolidCraft 是一款免费、开源的 3D 设计应用，可用于制作打印零件。如果您需要编辑原生装配体或规划机加工，请选择 SOLIDWORKS。"
     },
     "rev:solidcraft:v.intro": {
-      "h": "4eba2327acb1",
-      "t": "SolidCraft 可以让您绘制零件草图、调整尺寸，并为打印做好准备。但是，如果设计来自 SOLIDWORKS，**您能做多少修改**？"
+      "h": "702d71c94622",
+      "t": "STEP 文件能把 SOLIDWORKS 零件的形状带进 **SolidCraft**，却把原来的草图留在原地。"
     },
     "rev:solidcraft:v.good[0]": {
       "h": "ad3aebbeb887",
@@ -603,6 +603,10 @@
     "rev:solidcraft:story:inspect-a-section.clip.alt": {
       "h": "c2f9cf3ad4cd",
       "t": "SolidCraft 显示其内置的 Sample Plate 零件，打开 25 mm 的 Section Analysis 会切出一个剖面，穿过中央轴套孔和两侧的孔，让每个孔都明显贯通，然后关闭剖面恢复实心板材"
+    },
+    "rev:solidcraft:quickTake": {
+      "h": "16341e257613",
+      "t": "要把零件送往切片软件时，请使用 **SolidCraft**。需要直接连接请选择桌面应用。"
     }
   }
 }

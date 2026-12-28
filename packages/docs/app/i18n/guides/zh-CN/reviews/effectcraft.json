@@ -53,8 +53,8 @@
       "t": "EffectCraft 免费提供图层、关键帧和图表编辑器。看看它处理标题和透明背景导出的效果。"
     },
     "rev:effectcraft:v.intro": {
-      "h": "1b9e7a5416a8",
-      "t": "客户想改动你去年制作的动画标题中的一个词。那时如果你已经改用 EffectCraft，**旧项目和明天就要交付的视频该怎么办？**"
+      "h": "fe1ce00a56f3",
+      "t": "在 **EffectCraft** 中重新链接的片段回到 After Effects 时可能显示为色条。把素材放在项目旁边对我们有帮助。"
     },
     "rev:effectcraft:v.good[0]": {
       "h": "0abf1fad152a",
@@ -519,6 +519,10 @@
     "rev:effectcraft:story:title-over-video.clip.alt": {
       "h": "03702415ce75",
       "t": "在 EffectCraft 中打开的一部关于北极挪威的影片。词语“北极挪威”在雪中的河流上方逐字出现，随后下方一行较小的文字渐渐显现，接着播放头回到开头。"
+    },
+    "rev:effectcraft:quickTake": {
+      "h": "f2ca4499d565",
+      "t": "**EffectCraft** 的网页版适用于动画标题。请为 ProRes 文件留足空间，因为我们的 MP4 导出失败了。"
     }
   }
 }

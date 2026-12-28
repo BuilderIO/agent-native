@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:outlook:lead": {
-      "h": "53a5b4d4851f",
-      "t": "**考虑弃用 Outlook：Thunderbird 或 MailCraft 能处理您的工作邮件和旧 Outlook 存档吗？** Thunderbird 是一款免费的邮件和日历应用，可同时管理多个账户。MailCraft 重现了经典 Outlook 的文件夹、阅读窗格和功能区。"
+      "h": "524a96d361ce",
+      "t": "**要把旧邮件存档带到 Thunderbird？** 导入 .pst 文件需要 Windows 上的 Outlook。"
+    },
+    "alt:outlook:quickTake": {
+      "h": "88b71f699f90",
+      "t": "**Outlook** 适合会议和 Quick Steps 主宰工作日的情形。**Thunderbird** 跨账户免费，邮件由你整理。**MailCraft** 适合经典 Outlook，须 IT 允许且发送测试通过。"
     },
     "alt:outlook:overview": {
       "h": "2087a004f490",

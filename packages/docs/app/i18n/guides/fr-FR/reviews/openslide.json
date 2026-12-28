@@ -53,8 +53,8 @@
       "t": "Open Slide crée de nouvelles présentations au format large, soit manuellement dans Agent-Native, soit avec Claude Code et Codex dans un terminal, sans importer de fichiers PowerPoint (.pptx) existants."
     },
     "rev:openslide:v.intro": {
-      "h": "8f10aa00870d",
-      "t": "Vous avez terminé vos diapositives, mais un collègue doit les mettre à jour avant la présentation. **Que pourra-t-il modifier dans PowerPoint** ?"
+      "h": "6efc2ba4fa98",
+      "t": "Une présentation créée dans **Open Slide** peut être prête à présenter tout en étant difficile à mettre à jour dans PowerPoint, surtout les graphiques."
     },
     "rev:openslide:v.good[0]": {
       "h": "776978049b7c",
@@ -443,6 +443,10 @@
     "rev:openslide:perf": {
       "h": "e1a4f2ab86b2",
       "t": "**PowerPoint a été le premier à créer un PDF d’une présentation de 465 diapositives.** Il lui a fallu quelques secondes, environ neuf à Open Slide et près de quatre minutes à la version web de DeckCraft. DeckCraft a enregistré un fichier PowerPoint un peu plus tôt que PowerPoint, et PowerPoint a ouvert la présentation en premier."
+    },
+    "rev:openslide:quickTake": {
+      "h": "24e4e6711523",
+      "t": "Créez une présentation à la main dans **Open Slide** ou demandez à un agent de code de la rédiger depuis le terminal."
     }
   }
 }

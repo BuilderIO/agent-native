@@ -53,8 +53,8 @@
       "t": "Memos 是一个私密的短笔记动态流，支持清单、表格和标签，可运行在您自己的电脑或服务器上。了解迁移 Apple Notes 需要做些什么。"
     },
     "rev:memos:v.intro": {
-      "h": "329b036d5b8e",
-      "t": "自己运行笔记订阅源，就得负责**确保每条笔记都能访问并有备份**。Apple Notes 归档也不会自动导入，共享清单的使用方式也有所不同。"
+      "h": "474bff4e5e20",
+      "t": "自行托管 **Memos**，你的笔记便归你掌控，但备份也由你负责。"
     },
     "rev:memos:v.good[0]": {
       "h": "c133f401f7c1",
@@ -555,6 +555,10 @@
     "rev:memos:story:capture-and-platforms.clip.alt": {
       "h": "f607c64f4158",
       "t": "本地回环中的 Memos 26.11.3 有一篇虚构的 Weekend camping pack list 备忘录，从时间戳打开其详情并展开 Share 会显示 Copy Link、Share as image 和 Manage share links 且不创建链接，然后 Home 回到时间线"
+    },
+    "rev:memos:quickTake": {
+      "h": "4ff22562c05d",
+      "t": "用 **Memos** 写快速的个人笔记。若每个人都需要勾选条目，共享清单请放在别处。"
     }
   }
 }

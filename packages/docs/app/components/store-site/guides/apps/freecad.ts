@@ -8,6 +8,8 @@ export const freecad: AppGuide = {
   id: "freecad",
   name: "FreeCAD",
   path: "/apps/reviews/freecad/",
+  quickTake:
+    "Choose **FreeCAD** for parts you make in several sizes. A spreadsheet can set the thickness for each version.",
   title: "FreeCAD review: Can it replace SOLIDWORKS?",
   description:
     "FreeCAD is a free, open-source CAD app for new parts, assemblies and milling jobs. Opening a customer’s SOLIDWORKS part is the harder side, so ask for STEP first.",
@@ -17,7 +19,7 @@ export const freecad: AppGuide = {
     "FreeCAD is a good fit for designing parts you expect to resize. The harder question is whether your next revision starts from a FreeCAD sketch or a customer’s SOLIDWORKS file.",
   verdict: {
     intro:
-      "A supplier asks you to move a mounting hole a few millimeters. Can you **edit the original sketch**, or do you have to rebuild the part?",
+      "Ask your supplier for a STEP copy. **FreeCAD** couldn’t open the original SOLIDWORKS parts we tried.",
     good: [
       "**Make several sizes from one design.** A spreadsheet can control a part’s thickness while its recess and threaded holes stay in place.",
       "**Show someone how it goes together.** Save a view with the parts pulled clear, and you can bring it back after closing the assembly.",

@@ -57,8 +57,8 @@
       "t": "Mit Squoosh können Sie ein Foto im Browser verkleinern und sehen, wie viele Details dabei verloren gehen, bevor Sie es speichern. TinyPNG verarbeitet bis zu 20 Bilder pro kostenloser Sitzung."
     },
     "rev:squoosh:v.intro": {
-      "h": "b2c40a3dc687",
-      "t": "**Wie stark können Sie ein Foto verkleinern**, bevor feine Details verloren gehen, ohne es auf den Server eines anderen hochzuladen? Und lohnt es sich, jedes Bild von Hand anzupassen, wenn Sie dafür TinyPNGs Stapelverarbeitung aufgeben?"
+      "h": "485320329620",
+      "t": "Wie viel Detail verliert ein kleineres Foto? **Squoosh** lässt dich die Kanten vor dem Speichern mit dem Original vergleichen."
     },
     "rev:squoosh:v.good[0]": {
       "h": "46df0738eaa8",
@@ -603,6 +603,10 @@
     "rev:squoosh:story:many-images.clip.alt": {
       "h": "210106433da1",
       "t": "Der Squoosh-Batch-Arbeitsbereich auf Loopback mit seinen beiden eingebauten Demo-JPEGs panda-photo.jpg und artwork-scan.jpg, bei dem die Batchliste von 5.71 MB auf 1.25 MB geht, das Öffnen von Compare und Zurückkehren die Ergebnisse behält und ein Klick auf Save all JPEGs sie dann herunterlädt, bevor sich der Arbeitsbereich wiederherstellt"
+    },
+    "rev:squoosh:quickTake": {
+      "h": "60506a41c3f6",
+      "t": "Nutze **Squoosh** für ein einzelnes Bild, das sich Feineinstellung von Hand lohnt. TinyPNG ist für einen ganzen Ordner einfacher."
     }
   }
 }

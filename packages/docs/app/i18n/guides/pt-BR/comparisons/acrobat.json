@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:acrobat:lead": {
-      "h": "a4cd65ea8bc8",
-      "t": "Uma alternativa gratuita ao Acrobat pode **remover de vez o nome de um cliente de um PDF**, até das descrições ocultas das imagens?"
+      "h": "703b85abbc63",
+      "t": "**Apagar uma página de PDF pode deixar o conteúdo para trás.** Recuperamos o original de cópias salvas no ONLYOFFICE."
+    },
+    "alt:acrobat:quickTake": {
+      "h": "174b8d8a8146",
+      "t": "Use o **PdfCraft** para combinar documentos e o **ONLYOFFICE** para corrigir um erro de digitação. Para tarjas sensíveis, mantenha o **Acrobat** e confira a cópia salva antes de compartilhar."
     },
     "alt:acrobat:overview": {
       "h": "f805dd6a3bfd",

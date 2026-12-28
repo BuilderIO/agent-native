@@ -57,8 +57,8 @@
       "t": "La version complète d’Immich sauvegarde les photos de votre téléphone sur un serveur que vous gérez et vous permet de les retrouver par visage ou par description."
     },
     "rev:immich:v.intro": {
-      "h": "3c1cd0f25379",
-      "t": "Quand un ordinateur sauvegarde les téléphones de toute la famille, **protéger les albums et leurs noms** compte autant que sauvegarder les photos."
+      "h": "26e66b9062f1",
+      "t": "Sauvegarder les photos de famille seul peut laisser derrière lui des années d’organisation. **Immich** a besoin de sa base de données pour restaurer albums et noms."
     },
     "rev:immich:v.good[0]": {
       "h": "75473c53afd9",
@@ -523,6 +523,10 @@
     "rev:immich:story:share-an-album.clip.alt": {
       "h": "0e9823dae0f9",
       "t": "Immich 4.0.1 auto-hébergé affichant un album fictif Coastal Lights où ouvrir Partager et Options et faire défiler le formulaire de création de lien montre les options de mot de passe, d’expiration, de métadonnées, de téléchargement et de téléversement, puis Annuler revient à l’album sans créer de lien"
+    },
+    "rev:immich:quickTake": {
+      "h": "003f752664a8",
+      "t": "Hébergez vos photos de famille avec **Immich**. Son éditeur web peut recadrer, faire pivoter et retourner les images."
     }
   }
 }

@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:lightroom:lead": {
-      "h": "00aa2c6d1e5d",
-      "t": "将照片从 Lightroom 移出后，**多年积累的评分和编辑记录**会怎样？"
+      "h": "d224d2bc2bdc",
+      "t": "**Lightroom Classic 用 darktable 大约一半的时间导出了我们的 RAW 照片。** 但 darktable 让整批变亮最快。"
+    },
+    "alt:lightroom:quickTake": {
+      "h": "4ca152c7ee48",
+      "t": "不想订阅又要批量编辑，选 **darktable**。客户等着 JPEG 或你需要现有目录时，留住 **Lightroom Classic**。"
     },
     "alt:lightroom:overview": {
       "h": "95f5093eb22b",

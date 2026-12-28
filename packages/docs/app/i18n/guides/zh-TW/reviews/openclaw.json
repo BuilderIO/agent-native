@@ -57,8 +57,8 @@
       "t": "OpenClaw 會在您管理的電腦上執行 AI 助理，您選擇的版本會決定它能否依排程工作。"
     },
     "rev:openclaw:v.intro": {
-      "h": "fa548ce36e1f",
-      "t": "如果您希望助理每天早上都有報告可看，請想想**筆電進入睡眠時會發生什麼事**。自行執行 OpenClaw，也代表您要負責模型費用、權限，以及哪些版本包含排程功能。"
+      "h": "d1f94eb4f88d",
+      "t": "夜間報告需要一台保持喚醒的電腦。**OpenClaw** 的 Agent-Native 版本會完全停用排程功能。"
     },
     "rev:openclaw:v.good[0]": {
       "h": "0b5ad8bb01c5",
@@ -687,6 +687,10 @@
     "rev:openclaw:story:browser-and-models.b[3].img[0].detail": {
       "h": "f873c1e1b69c",
       "t": "模型設定"
+    },
+    "rev:openclaw:quickTake": {
+      "h": "01473202b838",
+      "t": "如果你想在普通檔案中閱讀和編輯助手記住的內容，請選擇 **OpenClaw**。"
     }
   }
 }

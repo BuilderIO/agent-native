@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:midjourney:lead": {
-      "h": "85cbabe54dd0",
-      "t": "如果不再使用 Midjourney，改在自己的電腦上生成圖片，要怎麼**讓一系列插畫保持一致的風格**？"
+      "h": "5270a8cc8b5f",
+      "t": "**ComfyUI 的 PNG 能帶回造出它的步驟。** 去掉工作流資料，就只剩圖片。"
+    },
+    "alt:midjourney:quickTake": {
+      "h": "4c49e0d0fdeb",
+      "t": "**Midjourney** 用一句話快速出書封想法。**InvokeAI** 一次修一處。**ComfyUI** 對整個目錄重跑保存的步驟。"
     },
     "alt:midjourney:overview": {
       "h": "477e8489253a",

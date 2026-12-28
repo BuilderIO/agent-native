@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:google-sheets:lead": {
-      "h": "bf543fae3f5d",
-      "t": "Sua equipe divide um orçamento que busca preços em outra planilha. Se você deixar de usar o Google Sheets, **os números continuarão sendo atualizados para todos**?"
+      "h": "11d8298e5123",
+      "t": "**O GridCraft atualizou a soma, mas deixou o resultado do QUERY inalterado em silêncio** ao editarmos uma planilha do Google baixada."
+    },
+    "alt:google-sheets:quickTake": {
+      "h": "d053e61a5320",
+      "t": "**Google Sheets** para links compartilhados, permissões e orçamentos com IMPORTRANGE. **LibreOffice Calc** para um Excel privado seu. **GridCraft** para uma planilha privada familiar, totais conferidos."
     },
     "alt:google-sheets:overview": {
       "h": "a2ccc71a5d70",

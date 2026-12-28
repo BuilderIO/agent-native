@@ -49,8 +49,8 @@
       "t": "MuseScore Studio는 오케스트라 규모로, 인쇄하고 무료로 내보낼 수 있는 연결된 파트가 있는 전체 악보를 작성합니다. Sibelius에서 옮긴 뒤 무엇이 남고 레이아웃이 어디에서 달라지는지 확인하세요."
     },
     "rev:musescore:v.intro": {
-      "h": "7246e88e8739",
-      "t": "MuseScore Studio에서는 곡을 입력하고, 들어 보고, 연주자마다 파트를 출력할 수 있습니다. Sibelius를 떠나기 전에 **기존 악보와 연주자들이 익숙하게 의지하는 페이지 넘김이 어떻게 될지** 알아보세요."
+      "h": "93b9e4b35f76",
+      "t": "Sibelius Artist 또는 Ultimate 액세스를 잃기 전에 MusicXML을 내보내세요. **MuseScore Studio**는 .sib 파일을 직접 열지 못합니다."
     },
     "rev:musescore:v.good[0]": {
       "h": "537daeb7d7a4",
@@ -451,6 +451,10 @@
     "rev:musescore:story:notation-and-parts.clip.alt": {
       "h": "068622363608",
       "t": "가상의 현악 4성 악보를 표시하는 MuseScore Studio에서 File과 Export를 열면 Main score와 파트 체크박스가 있는 Export 대화상자가 표시되고, Cancel을 누르면 정지 상태의 악보로 돌아갑니다"
+    },
+    "rev:musescore:quickTake": {
+      "h": "e57d8c2e23bf",
+      "t": "**MuseScore Studio**에서 전체 관현악 악보를 무료로 쓰세요. 쉼표 위치에 페이지 넘김을 직접 배치할 시간을 두세요."
     }
   }
 }

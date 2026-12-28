@@ -53,8 +53,8 @@
       "t": "O Agent-Native Mail reúne várias contas Gmail em uma caixa de entrada focada no teclado, com uma única pesquisa por todas elas. Veja como ele se compara ao Gmail."
     },
     "rev:mail:v.intro": {
-      "h": "b2299bd97106",
-      "t": "O Gmail espalha várias contas por abas separadas em um computador e mantém muitos atalhos desligados por padrão. **Uma caixa de entrada focada no teclado pode lidar com várias contas Gmail ao mesmo tempo, ou você ainda vai depender do Gmail ao lado dele?**"
+      "h": "923274ca1ed6",
+      "t": "O **Agent-Native Mail** reúne suas contas do Gmail no seu computador. Você ainda precisará do Gmail para alertas no celular."
     },
     "rev:mail:v.good[0]": {
       "h": "d01a08b8a55b",
@@ -423,6 +423,10 @@
     "rev:mail:story:keyboard-triage.clip.alt": {
       "h": "40b6883c2cf5",
       "t": "Caixa de entrada do Agent-Native Mail em uma conta fictícia onde pressionar j desce pela caixa de entrada pelo teclado, pressionar h abre o menu Remind me com a próxima semana destacada e pressionar Escape fecha o menu de volta à caixa de entrada"
+    },
+    "rev:mail:quickTake": {
+      "h": "d49155e367fa",
+      "t": "Experimente o **Agent-Native Mail** para atalhos de teclado entre caixas de entrada. Este alfa precisa de conexão com a internet."
     }
   }
 }

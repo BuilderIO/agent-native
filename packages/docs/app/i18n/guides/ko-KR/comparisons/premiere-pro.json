@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:premiere-pro:lead": {
-      "h": "9441d530a01b",
-      "t": "**이미 시작한 편집을 다시 만들지 않고 Premiere Pro를 떠날 수 있나요?** Kdenlive, FilmCraft, Shotcut은 무료지만, 클라이언트가 Premiere 프로젝트를 요청하거나 After Effects 그래픽을 보낼 수도 있습니다."
+      "h": "4ef05ad15ed4",
+      "t": "**Kdenlive에서 저해상도 복사본을 편집하는 동안 가는 줄무늬가 사라졌습니다.** 4K 내보내기에서 다시 나타났습니다."
+    },
+    "alt:premiere-pro:quickTake": {
+      "h": "b4ec78d91969",
+      "t": "**Premiere Pro**는 고객이 편집 가능한 프로젝트를 돌려받길 원할 때 남습니다. **Kdenlive**는 직접 마칠 새 인터뷰를 그레이드합니다. **Shotcut**은 전달용이 아닌 완성 영상으로 컷을 건넵니다."
     },
     "alt:premiere-pro:overview": {
       "h": "619baea61f35",

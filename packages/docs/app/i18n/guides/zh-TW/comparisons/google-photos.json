@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:google-photos:lead": {
-      "h": "cc8c3d87aee8",
-      "t": "把多年來的家庭照片從 Google Photos 搬出來，只是第一步。**誰會負責持續備份**？大家還找得到最喜歡的照片嗎？"
+      "h": "3d56a4637b58",
+      "t": "**在按人臉找照片？** Immich 在你自己的伺服器上支援，但 Agent-Native 版本裡沒有。"
+    },
+    "alt:google-photos:quickTake": {
+      "h": "210dcbe642f4",
+      "t": "**Google Photos** 不用自己伺服器的自動家庭備份。**Ente Photos** 加密託管備份。**Immich** 自己硬碟上的大庫。"
     },
     "alt:google-photos:overview": {
       "h": "ea445216d57e",

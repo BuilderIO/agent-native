@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:dbdiagram-io:lead": {
-      "h": "3c42387a46fb",
-      "t": "dbdiagram.io에서 디자인을 내보내 수정한 뒤 다시 가져오면 **테이블 간 링크는 어떻게 되나요**?"
+      "h": "be88d3ca819a",
+      "t": "**drawDB에서 열 이름을 바꾸면 인덱스가 여전히 옛 이름을 가리킬 수 있습니다**, 저장한 뒤에도 그렇습니다."
+    },
+    "alt:dbdiagram-io:quickTake": {
+      "h": "ecb7c718a933",
+      "t": "작은 팀, VS Code, 게시에는 **dbdiagram.io**. 무료 SQL로 혼자 입력하려면 **drawDB**. SQL 입력, SQL 출력 워크플로에는 **ChartDB**."
     },
     "alt:dbdiagram-io:overview": {
       "h": "6e973454ad56",

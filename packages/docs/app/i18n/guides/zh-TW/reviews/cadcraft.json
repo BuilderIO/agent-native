@@ -53,8 +53,8 @@
       "t": "CADCraft 的免費網頁版適合不需要再用 AutoCAD 開啟的 DXF 圖面。如果客戶需要可編輯的圖面、3D 模型或跨多個檔案的圖紙集，請繼續使用 AutoCAD。"
     },
     "rev:cadcraft:v.intro": {
-      "h": "0a5434ab3885",
-      "t": "客戶傳來一份 AutoCAD 圖檔，要您做一個小修改。**您傳回檔案後，他們還能編輯嗎？**"
+      "h": "f31ac0b2b357",
+      "t": "我們的填充圖案列印清楚，在把圖紙儲存為 DXF 時仍能在 **CADCraft** 中編輯。"
     },
     "rev:cadcraft:v.good[0]": {
       "h": "bb5f7f012c3a",
@@ -543,6 +543,10 @@
     "rev:cadcraft:story:draft-a-panel.clip.alt": {
       "h": "0d8051efb8d0",
       "t": "CADCraft 網頁版應用中有合成的 Jubilee back panel DXF，預選 ANSI31 的 Hatch 對話框選一個內部點後用剖面線填滿面板，而每個孔、槽和缺口都留空，滾輪縮放後從 Properties 把剖面線改成青色，復原兩次即恢復素面板"
+    },
+    "rev:cadcraft:quickTake": {
+      "h": "6cdc02d99d4a",
+      "t": "交付為 PDF 的平面圖請使用 **CADCraft**。已安裝的網頁版打不開 DWG 檔案。"
     }
   }
 }

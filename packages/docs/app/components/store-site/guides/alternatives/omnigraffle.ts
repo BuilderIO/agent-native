@@ -5,7 +5,9 @@ import { works } from "../works";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const omnigraffleAlternatives: AlternativesGuide = {
   slug: "omnigraffle",
-  lead: "Which free alternatives to OmniGraffle let you **place every line by hand**, and which can lay out a network for you?",
+  lead: "**Graphviz Online can rearrange a whole network in a circle.** The hard part is nudging just one box by hand.",
+  quickTake:
+    "**OmniGraffle** for precise scale work on Apple devices. **Excalidraw** for sketching together with no account. **Graphviz Online** when connections already live in text.",
   overview:
     "Excalidraw lets guests draw without an account but can’t open OmniGraffle files. Graphviz Online takes DOT text, and we found no DOT export in OmniGraffle.",
   original: {

@@ -10,6 +10,8 @@ export const lightcraft: AppGuide = {
   name: "LightCraft",
   path: "/apps/reviews/lightcraft/",
   performance: lightroomPerformance.summary,
+  quickTake:
+    "Get is paused for **LightCraft** after large RAW exports crashed the alpha. Smaller batches worked in our tests.",
   title: "LightCraft review: Can it replace Lightroom in 2027?",
   description:
     "LightCraft has a familiar Lightroom layout. Large RAW exports crashed in the web edition we tested, so we’ve paused Get for now.",
@@ -27,7 +29,7 @@ export const lightcraft: AppGuide = {
   },
   verdict: {
     intro:
-      "Moving a shoot out of Lightroom means more than opening RAW files. You still need **matching colors and full-size exports** for the client.",
+      "A Lightroom preset can produce different colors in **LightCraft** if it relies on an Adobe profile.",
     good: [
       "**Compare focus without losing your place.** On the Mac, zooming one shot zooms the other too, and you can rate your pick in the same view.",
       "**The desktop app supports Lightroom presets.** Presets that need a separate Adobe color profile can look different or have no visible effect.",

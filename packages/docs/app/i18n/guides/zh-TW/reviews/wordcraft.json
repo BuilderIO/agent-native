@@ -53,8 +53,8 @@
       "t": "WordCraft 是免費的文書處理程式，提供 Word 的索引標籤、樣式和校閱工具，適合自己撰寫和編輯文件。它無法執行 Word 巨集，也不能和同事即時共同編輯。"
     },
     "rev:wordcraft:v.intro": {
-      "h": "dcb555325b3b",
-      "t": "如果報告裡有表格和圖片，同事用 Word 開啟時，**頁碼還會正確嗎？**"
+      "h": "5f66150bdb9c",
+      "t": "用 **WordCraft** 的命令列工具產生的 PDF 中，長表格讓我們的預算文件多出了好幾頁。"
     },
     "rev:wordcraft:v.good[0]": {
       "h": "ce9bb7a76d4a",
@@ -767,6 +767,10 @@
     "rev:wordcraft:story:long-documents.clip.alt": {
       "h": "40d9ecb51e45",
       "t": "WordCraft 網頁版 0.21.0 中有一篇虛構的 Winter Light Archive Report，References 和 Table of Contents 會從文件頂端的標題產生 Automatic Table 1 目錄，然後復原即移除它回到初始檢視"
+    },
+    "rev:wordcraft:quickTake": {
+      "h": "016a3d1f4058",
+      "t": "單獨草稿請使用 **WordCraft**。重新載入網頁版前請先儲存，因為沒有版本歷史可以退回去。"
     }
   }
 }

@@ -49,8 +49,8 @@
       "t": "MuseScore Studio erstellt Gesamtpartituren mit verknüpften Stimmen, die du kostenlos in Orchestergröße drucken und exportieren kannst. Sieh dir an, was einen Wechsel von Sibelius überlebt und wo sich das Layout verschiebt."
     },
     "rev:musescore:v.intro": {
-      "h": "7246e88e8739",
-      "t": "Mit MuseScore Studio können Sie eine Melodie eingeben, anhören und für jeden Musiker eine Stimme ausdrucken. Bevor Sie Sibelius dafür aufgeben, sollten Sie herausfinden, **was mit Ihren alten Partituren und den Seitenwechseln passiert, auf die sich Ihre Musiker verlassen**."
+      "h": "93b9e4b35f76",
+      "t": "Exportiere MusicXML, bevor du den Zugriff auf Sibelius Artist oder Ultimate verlierst. **MuseScore Studio** kann .sib-Dateien nicht direkt öffnen."
     },
     "rev:musescore:v.good[0]": {
       "h": "537daeb7d7a4",
@@ -451,6 +451,10 @@
     "rev:musescore:story:notation-and-parts.clip.alt": {
       "h": "068622363608",
       "t": "MuseScore Studio zeigt eine fiktive vierstimmige Streichpartitur, bei der das Öffnen von File und Export den Exportdialog mit Kontrollkästchen für Main score und die Stimmen öffnet und Cancel dann zur ruhenden Partitur zurückkehrt"
+    },
+    "rev:musescore:quickTake": {
+      "h": "e57d8c2e23bf",
+      "t": "Schreibe vollständige Orchesterpartituren kostenlos in **MuseScore Studio**. Plane Zeit ein, um Seitenumbrüche an Pausen selbst zu setzen."
     }
   }
 }

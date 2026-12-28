@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:onenote:lead": {
-      "h": "c022baf2d02f",
-      "t": "강의 슬라이드에서 밑줄은 특정 단어 하나를 가리킬 수 있습니다. OneNote 노트북을 다른 앱으로 옮기면, **펜으로 그은 표시가 제자리에 남아 있을까요**?"
+      "h": "674fff8494cf",
+      "t": "**NoteCraft에서는 우리 밑줄이 표시하려던 단어보다 약 두 줄 위에 찍혔습니다**. 우리가 변환한 노트북에서 말입니다."
+    },
+    "alt:onenote:quickTake": {
+      "h": "6420455236b0",
+      "t": "**NoteCraft**는 백업할 수 있는 폴더로 오래된 노트북을 열 때. **Microsoft OneNote**는 공유 노트북과 제자리의 펜 표시에. **AFFiNE**는 처음부터 글쓰기와 스케치에."
     },
     "alt:onenote:overview": {
       "h": "71766fd668ce",

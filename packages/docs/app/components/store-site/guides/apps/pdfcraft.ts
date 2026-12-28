@@ -18,6 +18,8 @@ export const pdfcraft: AppGuide = {
   id: "pdfcraft",
   name: "PdfCraft",
   path: "/apps/reviews/pdfcraft/",
+  quickTake:
+    "Use **PdfCraft** for sorting pages and filling forms. Choose another tool to redact sensitive information.",
   title: "PdfCraft review: Can you cancel Acrobat in 2027?",
   description:
     "PdfCraft is a free PDF editor for combining files, rearranging pages and filling forms. Changing one word shifted the layout in our test, and hidden text survived redaction.",
@@ -55,7 +57,7 @@ export const pdfcraft: AppGuide = {
   ],
   verdict: {
     intro:
-      "If you black out a client’s name in a PDF, **can someone still find it in the file**?",
+      "A screen reader can still read a name from a picture description after you black it out in **PdfCraft**.",
     good: [
       "**Find a page by its thumbnail.** You can spot an upside-down scan or a duplicate in a long document without opening each page.",
       "**Fill in ordinary forms.** In the web app you can enter your name and address, then type a signature and date.",

@@ -9,7 +9,9 @@ export const claudeCodeAlternatives: AlternativesGuide = {
       text: "Codex CLI pictures: earlier tries failed, and one broke the code.",
     },
   ],
-  lead: "Claude Code uses Anthropic’s models. You can pay through a Claude subscription or by API usage. **Can a free alternative with your own model choice do the same coding jobs?**",
+  lead: "**Undo in Claude Code can leave some edits behind.** Its checkpoints miss changes made through shell commands.",
+  quickTake:
+    "**Claude Code** for CLAUDE.md, hooks, and Anthropic cloud schedules. **OpenCode** for provider choice, local models, and free public models. **Codex CLI** for OpenAI, Ollama/LM Studio, and Codex Cloud.",
   overview:
     "**All three edit your project, run its tests and show what changed without leaving the conversation.** Claude Code can do this beside your file in VS Code, and OpenCode in its desktop app. Codex CLI works in a terminal, and its makers say you can also continue in its desktop app or on Codex Cloud.",
   original: {

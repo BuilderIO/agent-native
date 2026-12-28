@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:photoshop:lead": {
-      "h": "0a3645beb1e9",
-      "t": "Su cliente quiere cambiar una palabra del cartel. **¿Seguirán siendo editables el texto, los efectos y las capas** cuando devuelva el PSD a Photoshop?"
+      "h": "9033f96acbd7",
+      "t": "**Un archivo de Photoshop puede verse perfecto hasta que intentas editarlo.** ¿Qué alternativas gratuitas te permiten seguir editando tu trabajo?"
+    },
+    "alt:photoshop:quickTake": {
+      "h": "51ef82561be9",
+      "t": "Prueba **PhotoCraft** para cambiar un texto, **Compositor** para un retoque rápido en Mac o **GIMP** para trabajo por lotes. Mantén **Photoshop** cuando quien siga editando necesita objetos inteligentes activos."
     },
     "alt:photoshop:overview": {
       "h": "18b1729dff6a",

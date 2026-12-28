@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:typora:lead": {
-      "h": "517eab8edd61",
-      "t": "Typora 會在您寫作時，將 Markdown 顯示成完成後的頁面。MarkText 或 Zettlr 能免費提供相同的檢視效果，並且**編輯時不會更動檔案的其他內容**嗎？"
+      "h": "e6500a33a4e1",
+      "t": "**在 MarkText 儲存會刪掉一張表的一部分，該表某個儲存格裡有 |。** 先切換到原始碼視圖就能保住文字。"
+    },
+    "alt:typora:quickTake": {
+      "h": "b42bc68b67c9",
+      "t": "**Typora**，如果已買且喜歡。**MarkText**，免費獲得相同即時頁面，含多餘 | 的行先用副本。**Zettlr**，用於論文、書籍和引用作品。"
     },
     "alt:typora:overview": {
       "h": "bf756f41941d",

@@ -65,8 +65,8 @@
       "t": "GridCraft एक मुफ़्त, ओपन-सोर्स स्प्रेडशीट है, जिसका लेआउट Excel जैसा है और जो XLSX फ़ाइलें इस्तेमाल करता है। Macros, Power Query और साझा वर्कबुक में Excel अलग है।"
     },
     "rev:gridcraft:v.intro": {
-      "h": "8b133ce783fa",
-      "t": "जब आपका सहकर्मी Excel में आपकी बिक्री रिपोर्ट खोलता है, तो **क्या कुल आँकड़े और फ़ॉर्मैटिंग अब भी एक जैसे रहेंगे**?"
+      "h": "9edff0e80f10",
+      "t": "Excel में लौटते समय लेआउट बदलने पर भी **GridCraft** में आपके संपादन बच सकते हैं।"
     },
     "rev:gridcraft:v.good[0]": {
       "h": "9f4811d473e9",
@@ -847,6 +847,10 @@
     "rev:gridcraft:story:pivottables.clip.alt": {
       "h": "3b0f18d5a0b4",
       "t": "लूपबैक पर GridCraft वेब संस्करण के साथ काल्पनिक चुनी हुई Region, Month और Sales टेबल जहाँ Insert PivotTable, Region, Month और Sales चेक करके Month को Column Labels में ले जाने पर Feb, Jan और Mar के अनुसार क्षेत्र कुल 1803 दिखते हैं, फिर Month वापस ले जाकर Undo करने से चुनी टेबल वापस आती है"
+    },
+    "rev:gridcraft:quickTake": {
+      "h": "a512f220bda9",
+      "t": "अकेले काम के लिए **GridCraft** का उपयोग करें। पंक्तियाँ हटाने से पहले फ़िल्टर हटाएँ क्योंकि छिपी पंक्तियाँ भी गायब हो सकती हैं।"
     }
   }
 }

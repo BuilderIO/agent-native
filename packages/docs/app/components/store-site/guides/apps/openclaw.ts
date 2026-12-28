@@ -8,6 +8,8 @@ export const openclaw: AppGuide = {
   id: "openclaw",
   name: "OpenClaw",
   path: "/apps/reviews/openclaw/",
+  quickTake:
+    "Choose **OpenClaw** if you want to read and edit what your assistant remembers in ordinary files.",
   title: "OpenClaw review 2027: A free Manus alternative",
   description:
     "OpenClaw runs an AI assistant on a computer you manage, and the edition you choose determines whether it can work on a schedule.",
@@ -17,7 +19,7 @@ export const openclaw: AppGuide = {
     "OpenClaw’s own download can run jobs on a schedule and send the results to a chat app. The Agent-Native edition turns both features off.",
   verdict: {
     intro:
-      "If you want an assistant to have a report waiting every morning, think about **what happens while your laptop is asleep**. Running OpenClaw yourself also puts you in charge of model bills, permissions and which edition includes schedules.",
+      "Overnight reports need a computer that stays awake. The Agent-Native edition of **OpenClaw** disables scheduling altogether.",
     good: [
       "**The full version can send updates to chat apps.** OpenClaw documents connections to WhatsApp, iMessage and Discord.",
       "**You choose where the model runs.** Models can run on your own computer or at a provider you choose.",

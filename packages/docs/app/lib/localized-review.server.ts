@@ -49,7 +49,33 @@ export async function loadLocalizedReview(
   const slug = review.original;
   const labels = localizedFeatureRows(locale, slug, base.grid);
   const bundle = loadGuideI18n(locale, "comparison", slug);
-  const { trial, additionalTrials, speedNotes } = comparisonBundleInput(slug);
+  const {
+    trial,
+    additionalTrials,
+    speedNotes,
+    feedback: comparisonFeedback,
+  } = comparisonBundleInput(slug);
+  // Each quote belongs to its original report. Exclude stale pairs rather than
+  // putting an English quote or the wrong attribution on a translated page.
+  const reviewBundle = loadGuideI18n(locale, "review", review.id);
+  const feedback = base.feedback.map((item) => {
+    const own =
+      review.reports?.findIndex((report) => report.name === item.name) ?? -1;
+    const index =
+      own >= 0
+        ? own
+        : comparisonFeedback?.findIndex((report) => report.name === item.name);
+    const catalog = own >= 0 ? reviewBundle : bundle;
+    const prefix =
+      own >= 0 ? "rev:" + review.id + ":rep:fb" : "cmp:" + slug + ":fb";
+    const quotes = (item.quotes ?? []).flatMap((quote, i) => {
+      const key = prefix + "[" + index + "].q[" + i + "]";
+      const text = resolveUnit(catalog, key + ".text", quote.text);
+      const source = resolveUnit(catalog, key + ".source", quote.source);
+      return text && source ? [{ text, source, href: quote.href }] : [];
+    });
+    return { ...item, quotes };
+  });
   const local = walkGuideData(
     { slug, trial, additionalTrials, speedNotes },
     (key, en) => resolveUnit(bundle, key, en) ?? en,
@@ -127,6 +153,7 @@ export async function loadLocalizedReview(
   );
   return {
     ...base,
+    feedback,
     related,
     score,
     originalScores,

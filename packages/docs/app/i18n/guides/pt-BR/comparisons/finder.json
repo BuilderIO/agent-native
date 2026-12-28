@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:finder:lead": {
-      "h": "b40ae3195ba9",
-      "t": "Alternar entre pastas no Finder significa trocar de aba ou alinhar duas janelas. **Um gerenciador de arquivos com painel duplo pode agilizar isso sem abrir mão da integração do Finder com o Mac?**"
+      "h": "d4d67d13135e",
+      "t": "**Dois arquivos tinham a mesma data, mas conteúdos diferentes.** O muCommander não viu a diferença ao comparar as pastas."
+    },
+    "alt:finder:quickTake": {
+      "h": "587f2ac2eeb6",
+      "t": "**Finder** para iCloud, AirDrop e Macs antes do macOS 26. **RustyFiles** ao lado para organizar entre duas pastas. **muCommander** para mover arquivos e conectar servidores o dia todo."
     },
     "alt:finder:overview": {
       "h": "3de42817d03a",

@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:vs-code:lead": {
-      "h": "edd26617af46",
-      "t": "**免费编辑器能否取代 VS Code，而无需重新适应操作？** 您的扩展、快捷键和设置都得一起迁移。"
+      "h": "345a50e6f09a",
+      "t": "**你应该保留文件的哪个版本？** 合并时，VS Code 将冲突的双方放在结果上方。"
+    },
+    "alt:vs-code:quickTake": {
+      "h": "4580a0a2b877",
+      "t": "**VS Code** 适合目录规模、Copilot、Live Share 和笔记本。**VS Code (OSS)** 适合没有内置 Copilot 的 Open VSX 代理。**Zed** 适合速度、Vim 和实时协作。"
     },
     "alt:vs-code:overview": {
       "h": "27fa375708e3",

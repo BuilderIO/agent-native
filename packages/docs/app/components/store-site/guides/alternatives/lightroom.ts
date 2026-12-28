@@ -5,7 +5,9 @@ import { works } from "../works";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const lightroomAlternatives: AlternativesGuide = {
   slug: "lightroom",
-  lead: "What happens to **years of ratings and edits** when you move your photos out of Lightroom?",
+  lead: "**Lightroom Classic exported our raw photos in about half the time darktable took.** But darktable brightened the batch fastest.",
+  quickTake:
+    "Pick **darktable** for batch edits without a subscription. Keep **Lightroom Classic** if clients are waiting on JPEGs or you need your existing catalog.",
   overview:
     "All three let you keep photos on your computer. Stay with Lightroom if you rely on phone edits or shared online albums, or if existing ratings, albums and RAW colors need to match.",
   original: {

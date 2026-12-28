@@ -57,8 +57,8 @@
       "t": "Vikunja 是一款開源待辦事項應用程式，可在自己的伺服器上執行，也可以付費使用代管服務。您可以和別人共用專案，並以清單、看板、表格或時間軸檢視。手機應用程式尚未完成，重複日期的設定也比 Todoist 簡單。"
     },
     "rev:vikunja:v.intro": {
-      "h": "aa05957f1430",
-      "t": "**在將您的截止日期搬過去之前，請先決定團隊中由誰負責維護該伺服器。**Vikunja 可讓團隊在自己的伺服器上共享無限量的專案與任務。"
+      "h": "d5db024f3e98",
+      "t": "自架版 **Vikunja** 從我們 Todoist 格式的 CSV 匯入了一般日期，卻毫無警告地漏掉了一個每週期限。"
     },
     "rev:vikunja:v.good[0]": {
       "h": "99fbde328fd6",
@@ -435,6 +435,10 @@
     "rev:vikunja:story:repeating-in-vikunja.clip.alt": {
       "h": "c69cfa268cd4",
       "t": "自架 Vikunja 2.9.1 裡有一份虛構的 Studio upkeep 清單，輸入 Water studio ferns every 2 weeks 會建立期限在 2 小時後的任務，開啟其詳情顯示 Repeat Every 2 weeks，然後刪除後即恢復清單"
+    },
+    "rev:vikunja:quickTake": {
+      "h": "e44d457be193",
+      "t": "在自架版 **Vikunja** 中請在任務內部設定日期。我們測試中拖曳時間軸條塊並不會改變日期。"
     }
   }
 }

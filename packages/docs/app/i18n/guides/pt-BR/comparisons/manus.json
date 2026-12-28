@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:manus:lead": {
-      "h": "d4acbe92a6ed",
-      "t": "O Manus executa tarefas de pesquisa na nuvem enquanto seu laptop está fechado. Se você mudar para um assistente de código aberto que executa por conta própria, **ele consegue continuar trabalhando em um horário programado sem os custos de créditos do Manus?**"
+      "h": "67ea07282f41",
+      "t": "**O Manus pode transformar um briefing em um deck de slides pronto.** Com OpenClaw ou Hermes Agent, espere terminar o layout você mesmo."
+    },
+    "alt:manus:quickTake": {
+      "h": "6feafcf825d1",
+      "t": "**Manus** para slides hospedados apresentáveis sem configuração. **Hermes Agent** se você mesmo rodará agendamentos e apps de chat. **OpenClaw** para tarefas recorrentes baratas na sua máquina."
     },
     "alt:manus:overview": {
       "h": "42053d4035a4",

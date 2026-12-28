@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:finder:lead": {
-      "h": "b40ae3195ba9",
-      "t": "Um in Finder zwischen Ordnern hin und her zu wechseln, müssen Sie Tabs wechseln oder zwei Fenster nebeneinander anordnen. **Kann ein Dateimanager mit zwei Fenstern das beschleunigen, ohne die Mac-Integration von Finder aufzugeben?**"
+      "h": "d4d67d13135e",
+      "t": "**Zwei Dateien hatten dasselbe Datum, aber unterschiedliche Inhalte.** muCommander übersah den Unterschied beim Ordnervergleich."
+    },
+    "alt:finder:quickTake": {
+      "h": "587f2ac2eeb6",
+      "t": "**Finder** für iCloud, AirDrop und Macs vor macOS 26. **RustyFiles** daneben zum Sortieren zwischen zwei Ordnern. **muCommander** für Dauerbewegungen und Serververbindungen."
     },
     "alt:finder:overview": {
       "h": "3de42817d03a",

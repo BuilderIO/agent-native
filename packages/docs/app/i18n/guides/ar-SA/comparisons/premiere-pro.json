@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:premiere-pro:lead": {
-      "h": "9441d530a01b",
-      "t": "**هل يمكنك ترك Premiere Pro من دون إعادة بناء التعديلات التي بدأت بها؟** Kdenlive وFilmCraft وShotcut مجانية، لكن قد يطلب منك العملاء مشروع Premiere أو يرسلون إليك رسومات من After Effects."
+      "h": "4ef05ad15ed4",
+      "t": "**اختفت خطوط دقيقة أثناء تحريرنا نسخة منخفضة الدقة في Kdenlive.** عادت في تصدير 4K."
+    },
+    "alt:premiere-pro:quickTake": {
+      "h": "b4ec78d91969",
+      "t": "**Premiere Pro** يبقى عندما يريد العملاء مشروعًا قابلًا للتحرير. **Kdenlive** يدرج مقابلات جديدة تنهيها بنفسك. **Shotcut** يسلم قصًا فيديو منتهيًا، لا تسليمًا قابلًا للتحرير."
     },
     "alt:premiere-pro:overview": {
       "h": "619baea61f35",

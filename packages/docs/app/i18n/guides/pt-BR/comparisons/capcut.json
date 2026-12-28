@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:capcut:lead": {
-      "h": "93bb4690f7b8",
-      "t": "O CapCut é rápido até que um único efeito Pro atrase sua exportação. Quatro editores gratuitos poderiam substituí-lo no computador, mas **quanto das suas legendas, modelos e edições inacabadas você teria que refazer?**"
+      "h": "f1d76e88c3b8",
+      "t": "**Uma desaceleração gradual pode desaparecer no FilmCraft.** Confira a rampa de velocidade na exportação antes de enviar um corte."
+    },
+    "alt:capcut:quickTake": {
+      "h": "d70daabeca0b",
+      "t": "**Concat** cria curtos legendados no seu aparelho. **Kdenlive** serve para entrevistas com cor combinada entre takes. **CapCut** fica para editar no iPhone e modelos de celular."
     },
     "alt:capcut:overview": {
       "h": "ea05809a63bd",

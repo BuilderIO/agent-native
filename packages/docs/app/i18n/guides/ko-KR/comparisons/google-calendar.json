@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:google-calendar:lead": {
-      "h": "a80a46659d0d",
-      "t": "**두 번째 캘린더 앱을 사용해 볼까 고민 중이신가요? Google Calendar에 없는 어떤 기능을 얻을 수 있을까요?** Google Calendar를 사용하면 다른 사람이 일정을 예약할 수 있습니다. Thunderbird는 컴퓨터에서 Google 일정을 확인할 수 있는 무료 캘린더 앱이며, 저희가 만든 Agent-Native Calendar도 같은 캘린더와 연동됩니다."
+      "h": "bce95af6eb1c",
+      "t": "**Thunderbird는 Google 이벤트를 편집할 수 있습니다.** 공개 예약 페이지와 결제는 앱 밖에 남습니다."
+    },
+    "alt:google-calendar:quickTake": {
+      "h": "9667196964ab",
+      "t": "**Google Calendar**는 고객 예약이나 시간 과금이 있을 때 맞습니다. **Thunderbird**는 같은 이벤트를 데스크톱에서 무료로 보여줍니다. **Agent-Native Calendar**는 게스트 시간 선택을 맡고, 결제 수납은 미확인입니다."
     },
     "alt:google-calendar:overview": {
       "h": "c0503cb92edf",

@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:gmail:lead": {
-      "h": "1df9b26adf12",
-      "t": "Gmail trie les promotions et les messages sociaux dans des onglets. **Une application gratuite sur votre ordinateur vous conviendrait-elle mieux, ou une boîte de réception plus calme dans le navigateur ?**"
+      "h": "147de1908c98",
+      "t": "**Thunderbird vous permet de lire Gmail hors ligne entre comptes.** Il fonctionne sur Android, mais il vous faudra une autre application sur iPhone."
+    },
+    "alt:gmail:quickTake": {
+      "h": "70d2516e3116",
+      "t": "**Thunderbird** garde le Gmail de bureau hors ligne sur plusieurs comptes, gratuitement. **Agent-Native Mail** offre une boîte web plus légère sur le même Gmail. **Gmail** convient encore si onglets et applications suffisent."
     },
     "alt:gmail:overview": {
       "h": "ae0f644a424d",

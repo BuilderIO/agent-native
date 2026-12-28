@@ -53,8 +53,8 @@
       "t": "LibreCADは、DXFでやり取りし、縮尺付きのPDFシートとして印刷できる2D図面や部品を作成できます。シート、単位、文字が保存後も正しく保たれるかをご紹介します。"
     },
     "rev:librecad:v.intro": {
-      "h": "f4bbcf337f2c",
-      "t": "平面図の壁を動かして、図面をクライアントに送り返します。AutoCADで開いたとき、**すべてのシートが残っているでしょうか**？"
+      "h": "8abd6930bf6e",
+      "t": "**LibreCAD** の間取り図は正しく印刷できても、AutoCADでは見た目が変わることがあります。送る前にラベルを確認してください。"
     },
     "rev:librecad:v.good[0]": {
       "h": "1d68cf3d45b4",
@@ -571,6 +571,10 @@
     "rev:librecad:story:zoom-to-detail.clip.alt": {
       "h": "308c89b95d4c",
       "t": "架空のスタジオの LibreCAD 間取り図。Window Zoom でキッチンアイランドを囲み、2410 の寸法を表示した後、Auto Zoom で全体図に戻ります。"
+    },
+    "rev:librecad:quickTake": {
+      "h": "b2b5c59e8081",
+      "t": "縮尺で描いた1枚のシートには **LibreCAD** を使ってください。クライアントがDWGで戻すことを求める場合はAutoCADを維持してください。"
     }
   }
 }

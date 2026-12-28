@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:audition:lead": {
-      "h": "000728fb6c0a",
-      "t": "**Pourriez-vous vous passer d’Audition tout en sauvant un enregistrement parasité ?** Audacity et SoundCraft sont gratuits, mais il faudrait trouver un nouvel emplacement pour vos anciennes sessions, vos plug-ins et vos traitements par lots."
+      "h": "658d31f93d4f",
+      "t": "**Vérifiez les niveaux avant d'envoyer le mixage.** SoundCraft a transformé notre enregistrement mono en fichier stéréo plus bas."
+    },
+    "alt:audition:quickTake": {
+      "h": "f22cfaedca2b",
+      "t": "**Audacity** pour nettoyer les voix de podcasts et narration. **SoundCraft** pour mixer des enregistrements déjà propres. **Adobe Audition** pour des sauvetages difficiles et des transferts OMF."
     },
     "alt:audition:overview": {
       "h": "d6bd6acf4af9",

@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:substance-3d-painter:lead": {
-      "h": "38c1a784c02d",
-      "t": "新しい小道具を塗装してみるのも、Painter の代替アプリを試す方法のひとつです。**レイヤーやマスクをそのまま保った状態で、古いプロジェクトを引き継ぐこともできますか**"
+      "h": "5639a026525f",
+      "t": "**ペイントを始める前にベイクを確認してください。** Material Maker は警告なしに空白のマップを残すことがあります。"
+    },
+    "alt:substance-3d-painter:quickTake": {
+      "h": "8965dcce6631",
+      "t": "SPP プロジェクトとチーム共有には **Substance 3D Painter**。新しい小物に慣れた感覚の **TextureCraft**。サブスクなしで直接ペイントなら **ArmorPaint**。"
     },
     "alt:substance-3d-painter:overview": {
       "h": "c40d2ce5a2cf",

@@ -53,8 +53,8 @@
       "t": "Graphviz Online est une page gratuite qui organise un réseau de connexions à partir d’une liste saisie. Pour les plans, les maquettes filaires et les étiquettes placées à la main, OmniGraffle se distingue."
     },
     "rev:graphviz:v.intro": {
-      "h": "9a86a661e99f",
-      "t": "Une carte des itinéraires aériens peut vite devenir un enchevêtrement de lignes. Le défi consiste à **suivre un itinéraire sur la carte** lorsque Graphviz choisit l’emplacement de chaque ville."
+      "h": "3337e270ce02",
+      "t": "Le trajet dont nous avions besoin était difficile à suivre jusqu’à ce que **Graphviz Online** place les villes en cercle."
     },
     "rev:graphviz:v.good[0]": {
       "h": "6be4e98da184",
@@ -595,6 +595,10 @@
     "rev:graphviz:perf": {
       "h": "418a4a11044a",
       "t": "**Excalidraw a été le plus rapide sur l’ensemble de nos trois tâches d’organigramme.** Graphviz Online a ouvert le graphe le plus vite, mais a mis plus de quatre fois plus de temps que les deux autres à modifier une étiquette ou à remplacer le graphe. OmniGraffle a été le plus lent à l’ouvrir."
+    },
+    "rev:graphviz:quickTake": {
+      "h": "44f46f902761",
+      "t": "Choisissez **Graphviz Online** quand votre schéma commence par une liste de connexions. Gardez les schémas sensibles hors des liens partagés."
     }
   }
 }

@@ -53,8 +53,8 @@
       "t": "Graphviz Online 是一个免费网页，可以根据你输入的列表自动绘制关系图。平面图、线框图以及需要手动放置标签的图表，则是 OmniGraffle 更擅长的领域。"
     },
     "rev:graphviz:v.intro": {
-      "h": "9a86a661e99f",
-      "t": "航空路线图很容易变成一团线。当 Graphviz 决定每座城市的位置时，难点在于**沿着地图追踪一条路线**。"
+      "h": "3337e270ce02",
+      "t": "我们需要的那条路线很难追踪，直到 **Graphviz Online** 把城市排成圆形。"
     },
     "rev:graphviz:v.good[0]": {
       "h": "6be4e98da184",
@@ -595,6 +595,10 @@
     "rev:graphviz:perf": {
       "h": "418a4a11044a",
       "t": "**在三项流程图任务中，Excalidraw 总体最快。** Graphviz Online 打开节点图最快，但修改标签或替换节点图所用时间是另外两款的四倍以上。OmniGraffle 打开最慢。"
+    },
+    "rev:graphviz:quickTake": {
+      "h": "44f46f902761",
+      "t": "如果你的图从连接列表开始，就选 **Graphviz Online**。敏感图不要放进共享链接。"
     }
   }
 }

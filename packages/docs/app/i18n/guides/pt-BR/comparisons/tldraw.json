@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:tldraw:lead": {
-      "h": "025064249516",
-      "t": "Um esboço rápido pode virar um projeto com várias páginas de desenhos e anotações. Se você trocar o tldraw, **pode manter os desenhos juntos e continuar editando-os?**"
+      "h": "3f956b2febf8",
+      "t": "**Quer que só uma palavra se destaque num rótulo?** Você pode deixá-la em negrito no tldraw, mas o Excalidraw formata o rótulo inteiro."
+    },
+    "alt:tldraw:quickTake": {
+      "h": "387f77d93782",
+      "t": "Escolha o **tldraw** para páginas num quadro e links de visualização ao vivo. Desenhe na hora com convidados ou incorpore num produto com o **Excalidraw**. Mantenha quadros ao lado das notas com o **AFFiNE**."
     },
     "alt:tldraw:overview": {
       "h": "a6300ff9a55c",

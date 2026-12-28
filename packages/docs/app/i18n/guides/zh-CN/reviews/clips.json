@@ -53,8 +53,8 @@
       "t": "Agent-Native Clips 可以免费剪辑屏幕录制。了解什么时候值得设置自己的存储空间，什么时候继续使用 Loom 更合适。"
     },
     "rev:clips:v.intro": {
-      "h": "de7b3595640d",
-      "t": "录制屏幕，剪掉开头的手忙脚乱，再发送链接。我们开发的 Agent-Native Clips 不会像 Loom 那样对剪辑或密码保护收费，那么**你需要自己处理什么？**"
+      "h": "94ad24eead01",
+      "t": "你可以在 **Agent-Native Clips** 里撤销一次剪辑。录制前先决定谁可以看，会更稳妥。"
     },
     "rev:clips:v.good[0]": {
       "h": "010ff3e107ae",
@@ -415,6 +415,10 @@
     "rev:clips:story:comments.clip.alt": {
       "h": "8832efe9f6f5",
       "t": "Agent-Native Clips 显示一个虚构的 Juniper Supply 演练视频，暂停在开头。点击 0:08 的评论时间戳，播放器会直接跳转到 Delivery and settings 并高亮时间轴上的该条评论，然后向后拖动即可返回开头。"
+    },
+    "rev:clips:quickTake": {
+      "h": "0ae7ec90c185",
+      "t": "在 **Agent-Native Clips** 里录制前，请先检查共享设置。新录制默认公开。"
     }
   }
 }

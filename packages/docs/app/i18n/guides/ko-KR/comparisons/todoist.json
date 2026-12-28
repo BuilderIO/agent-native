@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:todoist:lead": {
-      "h": "7201dfd56b5d",
-      "t": "“격주 화요일마다 액자 제작자에게 전화하기”라고 입력하면 Todoist가 반복 작업으로 만들어 줍니다. Super Productivity로 **바쁜 하루에 그 통화 시간을 낼 수 있을까요**, 아니면 Vikunja에서 다른 사람과 프로젝트를 공유하는 편이 좋을까요?"
+      "h": "0f0f43ce90a4",
+      "t": "**작업은 Todoist에서 옮겨온 뒤에도 남을 수 있지만 다음 마감 기한을 잃을 수 있습니다.** 금요일 알림이 계속 반복될 것을 신뢰할 수 있나요?"
+    },
+    "alt:todoist:quickTake": {
+      "h": "f01187816b14",
+      "t": "시간 과금과 추정 시간으로 짜는 하루에는 **Super Productivity**를 고르세요. 내 서버 공유 프로젝트에는 **Vikunja**를 쓰고, 이미 공유 중인 폰 중심 목록에는 **Todoist**를 유지하세요."
     },
     "alt:todoist:overview": {
       "h": "97bf149e0019",

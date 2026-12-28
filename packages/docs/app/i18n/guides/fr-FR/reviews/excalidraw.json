@@ -53,8 +53,8 @@
       "t": "Excalidraw est un tableau blanc gratuit au style dessiné à la main qui transforme un petit organigramme en cases que vous pouvez déplacer. Miro propose le vote et un minuteur pour les ateliers dans ses forfaits payants."
     },
     "rev:excalidraw:v.intro": {
-      "h": "511fe3ff1409",
-      "t": "Quand la session de tableau blanc d’aujourd’hui se termine, **comment conserver le croquis modifiable** pour que votre équipe puisse reprendre là où elle en était la semaine prochaine ?"
+      "h": "cea6daf9f5a2",
+      "t": "Un coéquipier peut-il modifier le PNG que vous avez envoyé ? Dans **Excalidraw**, cela dépend de l’incorporation de la scène."
     },
     "rev:excalidraw:v.good[0]": {
       "h": "4b5cfbc59391",
@@ -579,6 +579,10 @@
     "rev:excalidraw:method[3][0]": {
       "h": "a5a1bd46d56b",
       "t": "Nous avons exporté le même dessin en PNG et en SVG avec Embed scene activé puis désactivé dans l’application web auto-hébergée. Nous avons lancé Chromium sous Linux séparément pour chaque fichier et l’avons déposé sur un canevas vide. Nous n’avons pas utilisé File > Open. Seul le test Mermaid compte pour la note de Compatibilité."
+    },
+    "rev:excalidraw:quickTake": {
+      "h": "882c939979ab",
+      "t": "Choisissez **Excalidraw** pour des croquis partagés rapides. Les ateliers gratuits ont besoin d’un autre moyen pour voter et garder le temps."
     }
   }
 }

@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:autocad:lead": {
-      "h": "3fd8c7739f15",
-      "t": "Wenn Sie von AutoCAD wechseln: **Können Sie eine bearbeitete Zeichnung zurückschicken**, wobei Bemaßungen, Einheiten und Layouts der Blätter erhalten bleiben?"
+      "h": "b19a2282df8c",
+      "t": "**Die Zeichnung bleibt beim Wechsel von AutoCAD womöglich erhalten, aber auf den Druckbögen fehlen Teile.** Was bekommt dein Kunde?"
+    },
+    "alt:autocad:quickTake": {
+      "h": "fb6188fd7565",
+      "t": "**AutoCAD** für bearbeitbare DWG und Blattsätze über Dateien. **CADCraft** für eigene DXF Pläne. **LibreCAD** für ein kostenloses Blatt mit wiederverwendeten Symbolen."
     },
     "alt:autocad:overview": {
       "h": "d018850a2c08",

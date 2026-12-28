@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:excel:lead": {
-      "h": "85d4f5088b5c",
-      "t": "월간 매출 보고서가 Excel 매크로로 실행됩니다. 무료 스프레드시트로 바꾸면 **매크로가 계속 실행될까요**, 아니면 다시 만들어야 할까요?"
+      "h": "2a0620cb7cab",
+      "t": "**MAR1은 제품 코드일까요, 날짜일까요?** Excel for Mac은 이를 3월 1일로 바꾸고 00123의 0을 제거했습니다."
+    },
+    "alt:excel:quickTake": {
+      "h": "77cde354da6b",
+      "t": "**LibreOffice Calc**는 Excel 기능 대부분을 무료로 다루고 일부 매크로를 실행합니다. **GridCraft**는 Excel과 가장 비슷합니다. **Microsoft Excel**은 Power Query, 매크로, 실시간 공동 편집에 여전히 필요합니다."
     },
     "alt:excel:overview": {
       "h": "904586be472f",

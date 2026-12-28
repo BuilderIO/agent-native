@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:audition:lead": {
-      "h": "000728fb6c0a",
-      "t": "**잡음이 있는 녹음을 살리면서 Audition을 취소할 수 있을까요?** Audacity와 SoundCraft는 무료지만, 기존 세션과 플러그인, 일괄 작업을 모두 옮겨야 합니다."
+      "h": "658d31f93d4f",
+      "t": "**믹스를 보내기 전에 레벨을 확인하세요.** SoundCraft는 모노 녹음을 더 조용한 스테레오 파일로 만들었습니다."
+    },
+    "alt:audition:quickTake": {
+      "h": "f22cfaedca2b",
+      "t": "**Audacity**는 팟캐스트와 내레이션의 목소리 정리에. **SoundCraft**는 이미 깨끗한 트랙 믹싱에. **Adobe Audition**은 어려운 복구와 OMF 전달에."
     },
     "alt:audition:overview": {
       "h": "d6bd6acf4af9",

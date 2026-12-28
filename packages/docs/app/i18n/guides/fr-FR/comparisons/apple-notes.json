@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:apple-notes:lead": {
-      "h": "72923c56e3b6",
-      "t": "Vos notes Apple Notes contiennent peut-être des années de scans, de croquis et de listes partagées. **Qu’emporter avec vous** si vous passez à un carnet gratuit que vous contrôlez ?"
+      "h": "995d698d1654",
+      "t": "**Apple Notes peut retrouver le nom d'un magasin dans un reçu scanné.** Exporter les notes en Markdown demande un export par note."
+    },
+    "alt:apple-notes:quickTake": {
+      "h": "75b2d02d8ea2",
+      "t": "**Apple Notes** pour les listes familiales, les scans, les enregistrements et l'écriture manuscrite. **Memos** pour les notes courtes étiquetées sur votre serveur. **AFFiNE** pour des notes près d'un tableau blanc."
     },
     "alt:apple-notes:overview": {
       "h": "c8baa866ae29",

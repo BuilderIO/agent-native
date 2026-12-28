@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:pixelmator:lead": {
-      "h": "ce96010c52a3",
-      "t": "免费编辑器或许就能满足您制作下一张海报或修饰照片的需求。**您已经保存在 Pixelmator Pro 中的项目会怎么样？**"
+      "h": "d54d2ab3d3de",
+      "t": "**两个免费编辑器都能扭曲照片。** 两者都不能重新打开你的 Pixelmator Pro 项目来改一层。"
+    },
+    "alt:pixelmator:quickTake": {
+      "h": "9f707ab76670",
+      "t": "Apple silicon Mac 上快速修图选 **Compositor**。也用 Windows 或 Linux 就试试 **PhotoCraft**。你的 .pxd 档案留给 **Pixelmator Pro**。"
     },
     "alt:pixelmator:overview": {
       "h": "1bbcd6d89d08",

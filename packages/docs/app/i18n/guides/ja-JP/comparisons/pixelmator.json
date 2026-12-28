@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:pixelmator:lead": {
-      "h": "ce96010c52a3",
-      "t": "無料エディターでも、次のポスター制作や写真のレタッチには十分かもしれません。**Pixelmator Proですでに保存したプロジェクトはどうなるのでしょうか？**"
+      "h": "d54d2ab3d3de",
+      "t": "**どちらの無料エディターも写真をゆがめられます。** どちらもレイヤーを変更するためにPixelmator Proプロジェクトを開き直すことはできません。"
+    },
+    "alt:pixelmator:quickTake": {
+      "h": "9f707ab76670",
+      "t": "Apple silicon Macでの素早い手直しには**Compositor**を選んでください。WindowsやLinuxでも作業する場合は**PhotoCraft**を試してください。.pxdアーカイブには**Pixelmator Pro**を残します。"
     },
     "alt:pixelmator:overview": {
       "h": "1bbcd6d89d08",

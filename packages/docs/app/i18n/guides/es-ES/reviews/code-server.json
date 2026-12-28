@@ -53,8 +53,8 @@
       "t": "VS Code (OSS) abre tus proyectos existentes en Agent-Native, pero en su catálogo de extensiones faltan algunas de las herramientas más populares de Microsoft."
     },
     "rev:code-server:v.intro": {
-      "h": "3480c402e61e",
-      "t": "**¿Se sentirán como en casa tus extensiones y tu configuración en VS Code (OSS)?**"
+      "h": "53b3c743d251",
+      "t": "Tus atajos pueden seguirte hasta **VS Code (OSS)**. Algunas de tus extensiones de Microsoft quizá tengan que quedarse atrás."
     },
     "rev:code-server:v.good[0]": {
       "h": "da67e840fbf0",
@@ -911,6 +911,10 @@
     "rev:code-server:story:extensions.clip.alt": {
       "h": "277cf364b4cb",
       "t": "code-server 4.151.0 en bucle local con un espacio de trabajo sintético pricing.ts abierto donde la búsqueda de la barra lateral Extensions de @id:python.vscode-pylance muestra No extensions found, y luego borrar la búsqueda restaura Explorer y pricing.ts"
+    },
+    "rev:code-server:quickTake": {
+      "h": "96b80f33c863",
+      "t": "Aloja **VS Code (OSS)** por tu cuenta para acceder desde distintos dispositivos. Protege ese acceso porque las visitas pueden ejecutar comandos en el anfitrión."
     }
   }
 }

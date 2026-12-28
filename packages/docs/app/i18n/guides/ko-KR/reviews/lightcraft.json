@@ -57,8 +57,8 @@
       "t": "LightCraft는 Lightroom과 익숙한 레이아웃을 갖췄습니다. 테스트한 웹 버전에서는 대용량 RAW 내보내기 중 앱이 다운되어 현재 Get을 일시 중지했습니다."
     },
     "rev:lightcraft:v.intro": {
-      "h": "c7115694f7b2",
-      "t": "Lightroom에서 촬영 작업을 옮기는 일은 RAW 파일을 여는 것만으로 끝나지 않습니다. 고객에게 전달할 **색감 일치와 원본 크기 내보내기**도 필요합니다."
+      "h": "a1eff1c18d05",
+      "t": "Lightroom 프리셋은 Adobe 프로필에 기대고 있으면 **LightCraft**에서 다른 색을 만들 수 있습니다."
     },
     "rev:lightcraft:v.good[0]": {
       "h": "ef3a42ccd28d",
@@ -867,6 +867,10 @@
     "rev:lightcraft:story:develop-and-export.b[8].img[0].detail": {
       "h": "4ce2a4a515e5",
       "t": "라이브러리 백업"
+    },
+    "rev:lightcraft:quickTake": {
+      "h": "e60e07263823",
+      "t": "큰 RAW 내보내기가 알파판을 충돌시킨 뒤 **LightCraft**의 Get은 일시 중단됐습니다. 더 작은 배치는 테스트에서 됐습니다."
     }
   }
 }

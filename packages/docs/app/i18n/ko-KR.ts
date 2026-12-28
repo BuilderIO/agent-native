@@ -9,6 +9,7 @@ const koKR = {
     linkTitle: "{{product}} 대안",
     hub: "오픈 소스 대안",
     title: "{{product}} 대체 오픈 소스 앱",
+    guideTitle: "2027년 {{product}} 무료 대체 앱 추천",
     workflow: "주요 기능",
     compare: "비교하기",
     diagram: {
@@ -4716,6 +4717,7 @@ const koKR = {
     openingCount: "파일 {{total}}개 중 {{passed}}개 · 열기만 테스트",
     otherFilesCount: "다른 파일 {{total}}개 중 {{passed}}개 · 열기만 테스트",
     fileCount: "파일 {{total}}개 중 {{passed}}개",
+    quickTake: "핵심 요약",
     bookmarkCount: "북마크 {{total}}개 중 {{passed}}개",
     notYetGraded: "아직 등급 없음",
     noLongerAvailable: "더 이상 사용할 수 없음",

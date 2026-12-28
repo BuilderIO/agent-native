@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:midjourney:lead": {
-      "h": "85cbabe54dd0",
-      "t": "Como você **mantém uma série de ilustrações com aparência consistente** se sair do Midjourney e gerar as imagens no seu próprio computador?"
+      "h": "5270a8cc8b5f",
+      "t": "**Um PNG do ComfyUI pode trazer de volta as etapas que o criaram.** Remova os dados do fluxo de trabalho e fica só a imagem."
+    },
+    "alt:midjourney:quickTake": {
+      "h": "4c49e0d0fdeb",
+      "t": "**Midjourney** para ideias rápidas de capa com uma frase. **InvokeAI** para retocar uma área de cada vez. **ComfyUI** para rodar de novo etapas salvas em um catálogo."
     },
     "alt:midjourney:overview": {
       "h": "477e8489253a",

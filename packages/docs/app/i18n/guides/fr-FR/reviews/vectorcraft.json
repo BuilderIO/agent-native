@@ -57,12 +57,12 @@
       "t": "VectorCraft est une application de dessin gratuite et open source. Elle reprend la disposition, les outils et les raccourcis d’Illustrator pour créer des logos, des icônes, des affiches et des cartes. Ses créateurs indiquent qu’elle ouvre de nombreux fichiers .ai, mais que les calques et les effets dynamiques risquent de ne pas être conservés lors de l’enregistrement au format .ai."
     },
     "rev:vectorcraft:v.intro": {
-      "h": "2a5e6e08b105",
-      "t": "Après avoir créé un logo ou une affiche ici, **quelle partie du dessin reste modifiable** quand un client l’ouvre dans Illustrator, et une version alpha est-elle assez fiable pour un travail rémunéré ?"
+      "h": "28330a07617b",
+      "t": "**VectorCraft** ouvre les dessins Illustrator, mais les réenregistrer dans ce format peut faire disparaître des calques que le client doit modifier."
     },
     "rev:vectorcraft:v.good[0]": {
-      "h": "f624030f515e",
-      "t": "**Nous avons pu modifier un dessin Illustrator directement.** Nous avons ouvert le fichier .ai d’origine, déplacé une cabane et annulé le déplacement."
+      "h": "592ffd61a902",
+      "t": "**Pas besoin de convertir le dessin en SVG.** Dans notre fichier .ai, nous avons pu déplacer un groupe de formes sans toucher au reste du dessin."
     },
     "rev:vectorcraft:v.good[1]": {
       "h": "324fa3493a4c",
@@ -109,8 +109,8 @@
       "t": "Illustrator sert de référence pour son propre format : sa compatibilité indique donc « Format natif ». La note globale n’en tient pas compte."
     },
     "rev:vectorcraft:method[1][0]": {
-      "h": "eeb11c439b9d",
-      "t": "Nous avons essayé Image Trace avec 16 couleurs et Expand sur une image de papillon de 2 000 pixels de large dans VectorCraft 0.25.3 pour le web. Dans un SVG, nous avons déplacé un point avec Direct Selection et la courbe adjacente a suivi. Dans Separations Preview, nous avons pu afficher uniquement l’encre cyan en nuances de gris. Nous n’avons pas imprimé le dessin. Nous avons lu le code source du serveur MCP sans l’exécuter. Lors d’un test distinct dans Chromium headless, nous avons enregistré un cercle et un rectangle sur des plans de travail différents et rouvert le fichier dans une session vierge. Nous avons exporté chaque plan de travail en PNG et en SVG. Dans ce document CMJN, certains nuanciers paraissaient bleus dans le sélecteur mais ont donné d’autres couleurs dans le fichier enregistré et les exports. Dans Chrome headless, nous avons utilisé Object > Create Gradient Mesh sur un rectangle, défini trois lignes et trois colonnes, changé la couleur de trois points et déplacé le point central. Nous avons rouvert le projet dans une session vierge et vérifié le filet et ses couleurs. Le SVG exporté contenait 113 polygones et aucun filet de dégradé.\n\nNous avons également ouvert HutsScene.ai issu d’Illustrator CC 23.1 directement dans VectorCraft 0.25.3 pour le web dans Chrome headless sur Mac. Nous avons déplacé la cabane du milieu en tant que groupe et annulé le déplacement. VectorCraft a signalé qu’il avait laissé un pinceau hors du panneau Brushes. Dans son export PNG, l’ombre sous la cabane la plus proche était légèrement plus sombre que dans l’image d’Illustrator. Nous avons rouvert une copie .vectorcraft. Nous ne l’avons pas réenregistrée en .ai. Cette vérification n’a pas compté dans la note SVG."
+      "h": "7eba3b407ae4",
+      "t": "Nous avons essayé Image Trace avec 16 couleurs et Expand sur une image de papillon de 2 000 pixels de large dans VectorCraft 0.25.3 pour le web. Dans un SVG, nous avons déplacé un point avec Direct Selection et la courbe adjacente a suivi. Dans Separations Preview, nous avons pu afficher uniquement l’encre cyan en nuances de gris. Nous n’avons pas imprimé le dessin. Nous avons lu le code source du serveur MCP sans l’exécuter. Lors d’un test distinct dans Chromium headless, nous avons enregistré un cercle et un rectangle sur des plans de travail différents et rouvert le fichier dans une session vierge. Nous avons exporté chaque plan de travail en PNG et en SVG. Dans ce document CMJN, certains nuanciers paraissaient bleus dans le sélecteur mais ont donné d’autres couleurs dans le fichier enregistré et les exports. Dans Chrome headless, nous avons utilisé Object > Create Gradient Mesh sur un rectangle, défini trois lignes et trois colonnes, changé la couleur de trois points et déplacé le point central. Nous avons rouvert le projet dans une session vierge et vérifié le filet et ses couleurs. Le SVG exporté contenait 113 polygones et aucun filet de dégradé.\n\nDans HutsScene.ai (Illustrator CC 23.1), un groupe de formes pouvait encore se déplacer d’un bloc et la commande Annuler a rétabli sa position. VectorCraft 0.25.3 pour le Web a signalé un pinceau manquant dans le panneau Formes. Une ombre était légèrement plus sombre dans le PNG exporté que dans Illustrator. La copie .vectorcraft s’est rouverte. Nous n’avons pas testé le réenregistrement en .ai. Cette vérification distincte dans Chrome sans interface sur Mac n’a pas influé sur la note SVG."
     },
     "rev:vectorcraft:method[2][0]": {
       "h": "014aaba12576",
@@ -149,12 +149,12 @@
       "t": "À quoi vous attendre"
     },
     "rev:vectorcraft:compat.table.row[0].c[0]": {
-      "h": "6ef2715db988",
-      "t": "Un fichier ouvert"
+      "h": "bbeff2708913",
+      "t": "Un groupe est resté modifiable"
     },
     "rev:vectorcraft:compat.table.row[0].c[1]": {
-      "h": "1c32f4b42b5d",
-      "t": "Nous avons pu déplacer une cabane en tant que groupe. VectorCraft a signalé qu’il avait laissé un pinceau hors du panneau Brushes."
+      "h": "cd49825ca1f3",
+      "t": "Dans notre fichier .ai, VectorCraft a gardé les formes d’un groupe ensemble, mais il manquait une forme de pinceau dans le panneau Formes."
     },
     "rev:vectorcraft:compat.table.row[1].c[0]": {
       "h": "1a04355d2847",
@@ -233,8 +233,8 @@
       "t": "VectorCraft peut-il ouvrir mes fichiers .ai ?"
     },
     "rev:vectorcraft:qa[1][1]": {
-      "h": "92c1ab7d4164",
-      "t": "**Essayez avec une copie de votre fichier.** Nous avons ouvert un dessin .ai directement, déplacé une cabane et annulé le déplacement. VectorCraft a laissé un pinceau hors du panneau Brushes. Ses créateurs préviennent que certains pinceaux et effets peuvent se transformer en formes simples."
+      "h": "7fdecb948245",
+      "t": "**Oui, mais gardez l’original.** Un groupe de formes est resté modifiable dans notre fichier .ai. Il manquait un pinceau et les développeurs préviennent que certains pinceaux et effets peuvent devenir de simples formes."
     },
     "rev:vectorcraft:qa[1][2]": {
       "h": "8e7a3e1e28ab",
@@ -289,8 +289,8 @@
       "t": "Inkscape"
     },
     "rev:vectorcraft:note:open-ai-files": {
-      "h": "4f7474a08642",
-      "t": "Nous avons pu déplacer un groupe dans le dessin .ai que nous avons essayé. VectorCraft a laissé un pinceau hors du panneau Brushes."
+      "h": "cd49825ca1f3",
+      "t": "Dans notre fichier .ai, VectorCraft a gardé les formes d’un groupe ensemble, mais il manquait une forme de pinceau dans le panneau Formes."
     },
     "rev:vectorcraft:note:save-an-ai-file-someone-else-can-edit": {
       "h": "5d4dc2fd6f0e",
@@ -483,6 +483,10 @@
     "rev:vectorcraft:story:print-and-type.b[3].img[0].detail": {
       "h": "a40174995a7d",
       "t": "Détail de la plaque Cyan"
+    },
+    "rev:vectorcraft:quickTake": {
+      "h": "31dd84c21b12",
+      "t": "Essayez **VectorCraft** pour créer vos propres dessins SVG. Gardez le fichier Illustrator si votre client doit modifier les effets."
     }
   }
 }

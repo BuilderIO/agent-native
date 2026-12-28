@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:google-sheets:lead": {
-      "h": "bf543fae3f5d",
-      "t": "チームで共有している予算表が、別のスプレッドシートから価格を取得しています。Google Sheets から移した場合、**全員の画面で数値は引き続き更新されますか**？"
+      "h": "11d8298e5123",
+      "t": "**ダウンロードした Google シートを編集したとき、GridCraft は合計を更新しましたが、QUERY の結果は静かにそのままにしました。**"
+    },
+    "alt:google-sheets:quickTake": {
+      "h": "d053e61a5320",
+      "t": "**Google Sheets** は共有リンク、権限、IMPORTRANGE の予算に。**LibreOffice Calc** は自分専用の Excel ファイルに。**GridCraft** は慣れた個人シートに。合計は確認してください。"
     },
     "alt:google-sheets:overview": {
       "h": "a2ccc71a5d70",

@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:excel:lead": {
-      "h": "85d4f5088b5c",
-      "t": "Seu relatório mensal de vendas usa uma macro do Excel. Se você trocar por uma planilha gratuita, **a macro ainda vai funcionar** ou será preciso recriá-la?"
+      "h": "2a0620cb7cab",
+      "t": "**MAR1 é um código de produto ou uma data?** O Excel para Mac o transformou em 1 de março e removeu os zeros de 00123."
+    },
+    "alt:excel:quickTake": {
+      "h": "77cde354da6b",
+      "t": "**LibreOffice Calc** cobre de graça a maioria dos recursos do Excel e executa algumas macros. **GridCraft** é o mais parecido com o Excel. **Microsoft Excel** continua necessário para Power Query, macros e coedição ao vivo."
     },
     "alt:excel:overview": {
       "h": "904586be472f",

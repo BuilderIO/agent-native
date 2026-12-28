@@ -53,8 +53,8 @@
       "t": "SolidCraft est une application gratuite et open source de conception 3D pour créer des pièces à imprimer. Choisissez SOLIDWORKS si vous devez modifier des assemblages natifs ou planifier l’usinage."
     },
     "rev:solidcraft:v.intro": {
-      "h": "4eba2327acb1",
-      "t": "SolidCraft vous permet d’esquisser une pièce, d’ajuster ses dimensions et de la préparer pour l’impression. Mais **dans quelle mesure pouvez-vous la modifier** si le modèle vient de SOLIDWORKS ?"
+      "h": "702d71c94622",
+      "t": "Un fichier STEP apporte la forme d'une pièce SOLIDWORKS dans **SolidCraft** mais laisse les esquisses d'origine derrière."
     },
     "rev:solidcraft:v.good[0]": {
       "h": "ad3aebbeb887",
@@ -603,6 +603,10 @@
     "rev:solidcraft:story:inspect-a-section.clip.alt": {
       "h": "c2f9cf3ad4cd",
       "t": "SolidCraft affiché avec sa pièce Sample Plate intégrée où ouvrir Section Analysis à 25 mm découpe une coupe hachurée à travers l’alésage central du bossage et les deux trous latéraux pour que chaque trou soit visiblement ouvert de part en part, puis fermer la coupe restaure la plaque pleine"
+    },
+    "rev:solidcraft:quickTake": {
+      "h": "16341e257613",
+      "t": "Utilisez **SolidCraft** pour les pièces envoyées à un trancheur. Choisissez l'application de bureau pour une connexion directe."
     }
   }
 }

@@ -57,8 +57,8 @@
       "t": "Vikunja es una app de tareas de código abierto que puede usar en su propio servidor o contratar con alojamiento incluido. Permite compartir proyectos y verlos como lista, tablero, tabla o cronograma. Sus apps para móvil aún no están terminadas y las repeticiones de fechas son más sencillas que en Todoist."
     },
     "rev:vikunja:v.intro": {
-      "h": "aa05957f1430",
-      "t": "**Antes de trasladar allí tus fechas límite, decide quién en tu equipo se encarga de ese servidor.** Vikunja permite que un equipo comparta proyectos y tareas ilimitados en su propio servidor."
+      "h": "d5db024f3e98",
+      "t": "**Vikunja** autohospedado importó una fecha normal de nuestro CSV al estilo de Todoist, pero descartó un plazo semanal sin aviso."
     },
     "rev:vikunja:v.good[0]": {
       "h": "99fbde328fd6",
@@ -435,6 +435,10 @@
     "rev:vikunja:story:repeating-in-vikunja.clip.alt": {
       "h": "c69cfa268cd4",
       "t": "Vikunja 2.9.1 autohospedado con una lista ficticia de mantenimiento del estudio donde escribir Water studio ferns every 2 weeks crea una tarea con vencimiento en 2 horas, abrir su detalle muestra Repeat Every 2 weeks, y luego borrarla restaura la lista"
+    },
+    "rev:vikunja:quickTake": {
+      "h": "e44d457be193",
+      "t": "Define las fechas dentro de la tarea en **Vikunja** autohospedado. Arrastrar una barra de la línea de tiempo no cambió las fechas en nuestra prueba."
     }
   }
 }

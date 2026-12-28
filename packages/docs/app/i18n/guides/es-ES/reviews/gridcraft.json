@@ -65,8 +65,8 @@
       "t": "GridCraft es una hoja de cálculo gratuita y de código abierto, con el diseño de Excel y archivos XLSX. Las macros, Power Query y los libros compartidos son las diferencias con Excel."
     },
     "rev:gridcraft:v.intro": {
-      "h": "8b133ce783fa",
-      "t": "Cuando un compañero abra su informe de ventas en Excel, **¿seguirán coincidiendo los totales y el formato**?"
+      "h": "9edff0e80f10",
+      "t": "Tus ediciones en **GridCraft** pueden sobrevivir al volver a Excel aunque el diseño cambie."
     },
     "rev:gridcraft:v.good[0]": {
       "h": "9f4811d473e9",
@@ -847,6 +847,10 @@
     "rev:gridcraft:story:pivottables.clip.alt": {
       "h": "3b0f18d5a0b4",
       "t": "La edición web de GridCraft en bucle local con una tabla ficticia Region, Month y Sales seleccionada donde Insert PivotTable, marcar Region, Month y Sales y mover Month a Column Labels muestra las regiones por Feb, Jan y Mar sumando 1803, y luego mover Month de vuelta y deshacer restaura la tabla seleccionada"
+    },
+    "rev:gridcraft:quickTake": {
+      "h": "a512f220bda9",
+      "t": "Usa **GridCraft** para el trabajo en solitario. Quita los filtros antes de borrar filas porque las filas ocultas también pueden desaparecer."
     }
   }
 }

@@ -57,8 +57,8 @@
       "t": "Ghostty est un terminal gratuit avec des onglets, des volets partagés et une recherche. Découvrez comment il se compare à Warp pour les commandes courantes et le travail en équipe."
     },
     "rev:ghostty:v.intro": {
-      "h": "082c5656ceaf",
-      "t": "**Lorsqu'une commande échoue dans un long journal, comment la retrouver et la transmettre ?** Warp offre davantage d'aide pour rédiger des commandes et partager les résultats avec vos collègues."
+      "h": "a2da5deda771",
+      "t": "**Ghostty** surligne chaque correspondance visible dans un journal. Décider quelle commande essayer ensuite vous appartient."
     },
     "rev:ghostty:v.good[0]": {
       "h": "83a7d15fd1de",
@@ -643,6 +643,10 @@
     "rev:ghostty:story:one-result.b[1].img[0].alt": {
       "t": "Terminal Ghostty 1.4.0 avec trois commandes synthétiques aux invites fieldnotes, où seules les trois lignes de sortie de la deuxième commande sont surlignées après un triple-clic Command, tandis que la ligne de commande, les invites et les sorties voisines restent non sélectionnées",
       "h": "8677792ab28b"
+    },
+    "rev:ghostty:quickTake": {
+      "h": "22054268c8e5",
+      "t": "Essayez **Ghostty** comme terminal Mac avec un raccourci déroulant. Sous Linux, il faudra reconstruire les dispositions de volets à la réouverture."
     }
   }
 }

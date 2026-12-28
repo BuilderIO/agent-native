@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:conductor:lead": {
-      "h": "863aa4df413e",
-      "t": "O Conductor dá uma cópia do seu projeto no Mac para cada agente de programação. Se você mudar para uma alternativa gratuita e de código aberto, **dá para manter esse fluxo de trabalho por tarefa com o mesmo acabamento?**"
+      "h": "a722059e6a80",
+      "t": "**O projeto novo estará pronto para rodar?** O T3 Code ignora a configuração em cópias criadas por um agente sem Full access."
+    },
+    "alt:conductor:quickTake": {
+      "h": "07228f2425e5",
+      "t": "**Conductor** para agentes em nuvem no Mac sem manter servidor. **T3 Code** para Windows, Linux, Android ou tarefas com vários repos. **Emdash** para uma cópia gratuita multiplataforma por tarefa."
     },
     "alt:conductor:overview": {
       "h": "d6b141391a9f",

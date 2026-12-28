@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:claude-code:lead": {
-      "h": "ce9f98a22bee",
-      "t": "يستخدم Claude Code نماذج Anthropic. يمكنك الدفع من خلال اشتراك Claude أو عن طريق استخدام واجهة برمجة التطبيقات (API). **هل يستطيع بديل مجاني يتيح لك اختيار النموذج إنجاز مهام البرمجة نفسها؟**"
+      "h": "6a3d42aa386b",
+      "t": "**قد يترك التراجع في Claude Code بعض التحريرات.** تتخطى نقاط حفظه التغييرات التي تتم بأوامر shell."
+    },
+    "alt:claude-code:quickTake": {
+      "h": "3397b98e7884",
+      "t": "**Claude Code** لـ CLAUDE.md وhooks وجداول Anthropic السحابية. **OpenCode** لاختيار المزود والنماذج المحلية والنماذج العامة المجانية. **Codex CLI** لـ OpenAI وOllama/LM Studio وCodex Cloud."
     },
     "alt:claude-code:overview": {
       "h": "ab5eac512747",

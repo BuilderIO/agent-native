@@ -53,8 +53,8 @@
       "t": "DeckCraft는 직접 작성한 발표 자료를 위한 무료 오픈 소스 편집기입니다. 탭, 미리 보기, 발표자 노트가 PowerPoint와 비슷한 위치에 있습니다. 발표 자료에 넣은 동영상과 복잡한 애니메이션은 리허설이 필요하며, 웹 버전에서는 컴퓨터에 설치된 글꼴을 사용할 수 없습니다."
     },
     "rev:deckcraft:v.intro": {
-      "h": "b9132366bdb7",
-      "t": "PowerPoint 프레젠테이션을 DeckCraft에서 발표해도 **사용자 지정 글꼴과 애니메이션이 그대로 유지될까요**?"
+      "h": "bdf94d63dfdf",
+      "t": "웹판 **DeckCraft**에 개요를 붙여넣으면 링크와 굵은 텍스트가 지워지거나 선택한 제목이 바뀔 수 있습니다."
     },
     "rev:deckcraft:v.good[0]": {
       "h": "5574ede02ceb",
@@ -515,6 +515,10 @@
     "rev:deckcraft:story:copy-and-paste-in-deckcraft.clip.alt": {
       "h": "0424a72cc18a",
       "t": "슬라이드 1에서 Northern Lights 제목이 선택된 DeckCraft 웹 편집기에서 Command-V가 일치하는 스타일로 일반 텍스트 Aurora Season Guide를 붙여 넣고, 실행 취소하면 Northern Lights로 복원됩니다"
+    },
+    "rev:deckcraft:quickTake": {
+      "h": "d068a7bc4e87",
+      "t": "발표 컴퓨터에서 리허설하세요. **DeckCraft** 웹판은 설치된 글꼴을 사용할 수 없습니다."
     }
   }
 }

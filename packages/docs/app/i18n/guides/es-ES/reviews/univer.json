@@ -57,8 +57,8 @@
       "t": "Univer Sheets integra una hoja de cálculo gratuita en tu aplicación web, con fórmulas, ordenación, filtros, comentarios y reglas de color. Los archivos de Excel, los gráficos y la edición en tiempo real son funciones de pago, desde $99 al mes."
     },
     "rev:univer:v.intro": {
-      "h": "fd2dbcee1031",
-      "t": "Sus clientes pueden cambiar las cantidades de un presupuesto en su sitio web. ¿Cuánto costará permitirles **descargarlo como archivo de Excel**?"
+      "h": "cc39b110b2e8",
+      "t": "Tus clientes pueden modificar un presupuesto gratis en **Univer Sheets**. Ofrecer la descarga en Excel cuesta más."
     },
     "rev:univer:v.good[0]": {
       "h": "0b20bb5c386a",
@@ -575,6 +575,10 @@
     "rev:univer:story:what-costs-extra.clip.alt": {
       "h": "a808ac6ffc46",
       "t": "Univer Sheets 1.6.3 en bucle local con una tabla ficticia de ventas regionales seleccionada donde el elemento Quick pivot con clic derecho abre la barra lateral del complemento gratuito con los campos Region, Month y Sales inferidos, Update pivot escribe la hoja de totales con Grand Total 3,767, y luego Undo vuelve a la hoja original"
+    },
+    "rev:univer:quickTake": {
+      "h": "1041f4a2ed6a",
+      "t": "Elige **Univer Sheets** para integrar una hoja de cálculo en tu web. Si tus clientes necesitan gráficos, tendrás que pagar un plan."
     }
   }
 }

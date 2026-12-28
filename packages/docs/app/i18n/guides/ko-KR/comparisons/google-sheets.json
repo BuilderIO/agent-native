@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:google-sheets:lead": {
-      "h": "bf543fae3f5d",
-      "t": "팀에서 다른 스프레드시트의 가격을 가져오는 예산표를 함께 사용하고 계신가요? Google Sheets에서 옮기면 **모든 사람에게 숫자가 계속 업데이트될까요**?"
+      "h": "11d8298e5123",
+      "t": "**다운로드한 Google 시트를 편집했을 때 GridCraft는 합계를 업데이트했지만 QUERY 결과는 조용히 그대로 뒀습니다.**"
+    },
+    "alt:google-sheets:quickTake": {
+      "h": "d053e61a5320",
+      "t": "**Google Sheets**는 공유 링크, 권한, IMPORTRANGE 예산에. **LibreOffice Calc**는 직접 소유한 비공개 Excel 파일에. **GridCraft**는 익숙한 비공개 시트에, 합계는 확인하며."
     },
     "alt:google-sheets:overview": {
       "h": "a2ccc71a5d70",

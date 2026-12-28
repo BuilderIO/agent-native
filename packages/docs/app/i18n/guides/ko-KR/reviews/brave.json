@@ -57,8 +57,8 @@
       "t": "Chrome처럼 사용하면서 광고 차단 기능을 기본으로 쓰고 Chrome 웹 스토어에도 접속하고 싶다면 Brave가 잘 맞습니다. Google로 기기 동기화를 이용하고 있다면 Chrome을 계속 사용하세요."
     },
     "rev:brave:v.intro": {
-      "h": "3181c3a434ba",
-      "t": "기본 브라우저로 정하기 전에, **컴퓨터에서 보던 페이지를 휴대폰에서 그대로 이어서 볼 수 있나요?**"
+      "h": "ba08ea5aa724",
+      "t": "**Brave**는 Chrome 확장 프로그램을 지원합니다. 노트북에서 열었던 탭을 휴대폰에서 이어 보려면 휴대폰에도 Brave가 필요합니다."
     },
     "rev:brave:v.good[0]": {
       "h": "1de928c44e5f",
@@ -595,6 +595,10 @@
     "rev:brave:story:can-i-bring-everything-from-chrome.b[3].img[0].detail": {
       "h": "64759ebf5596",
       "t": "가져오기 옵션"
+    },
+    "rev:brave:quickTake": {
+      "h": "5553f135ff1f",
+      "t": "광고 차단 기능이 내장된 브라우저를 원한다면 **Brave**를 선택하세요. Google 계정으로 기기를 동기화해야 한다면 Chrome을 유지하세요."
     }
   }
 }

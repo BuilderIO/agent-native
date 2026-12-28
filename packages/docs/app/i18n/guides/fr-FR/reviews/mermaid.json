@@ -53,8 +53,8 @@
       "t": "Mermaid Live Editor transforme du texte en diagrammes de séquence, organigrammes et diagrammes de base de données qui se réorganisent à mesure que vous écrivez. Découvrez dans quels cas la mise en page manuelle reste préférable."
     },
     "rev:mermaid:v.intro": {
-      "h": "0aab623ac335",
-      "t": "L’ajout d’une étape au milieu d’un organigramme peut obliger à déplacer les flèches alentour. **Jusqu’où pouvez-vous laisser Mermaid réorganiser le diagramme ?**"
+      "h": "4e645bbd5217",
+      "t": "Modifiez un diagramme dans **Mermaid Live Editor** et l’aperçu se met à jour instantanément. Le lien de votre équipe montre toujours l’ancien plan."
     },
     "rev:mermaid:v.good[0]": {
       "h": "a5b125dc2d1c",
@@ -591,6 +591,10 @@
     "rev:mermaid:story:picture.clip.alt": {
       "h": "de45d73d615c",
       "t": "Mermaid Live Editor avec un organigramme fictif de plan de vol à cinq nœuds où ouvrir le menu Export met en surbrillance Download PNG à côté de SVG, puis Escape ferme le menu et restaure l’éditeur"
+    },
+    "rev:mermaid:quickTake": {
+      "h": "1627c9deb353",
+      "t": "Choisissez **Mermaid Live Editor** pour des diagrammes que vous révisez en texte. Envoyez un lien neuf après chaque changement."
     }
   }
 }

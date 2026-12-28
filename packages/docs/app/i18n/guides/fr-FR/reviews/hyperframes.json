@@ -53,8 +53,8 @@
       "t": "HyperFrames transforme une page web en vidéo terminée. Vous pouvez ainsi réutiliser le même modèle animé avec de nouveaux textes ou chiffres. Gardez After Effects pour le compositing et les projets .aep."
     },
     "rev:hyperframes:v.intro": {
-      "h": "dea4e6cc3751",
-      "t": "Avec HyperFrames, la vidéo graphique de la semaine prochaine peut être celle de cette semaine, avec de nouveaux chiffres. L’outil crée chaque vidéo à partir d’une page web plutôt qu’avec des calques. **Jusqu’où accepteriez-vous de renoncer aux retouches manuelles pour y parvenir ?**"
+      "h": "3448c186014c",
+      "t": "L’éditeur installé de **HyperFrames** n’a pas pu exporter notre vidéo sur Mac. La ligne de commande a produit des MP4 fonctionnels."
     },
     "rev:hyperframes:v.good[0]": {
       "h": "feac5e2f1229",
@@ -423,6 +423,10 @@
     "rev:hyperframes:story:without-code.clip.alt": {
       "h": "2917a143a5e2",
       "t": "L’aperçu HyperFrames Studio d’une carte de titre Autumn show où cliquer le titre ouvre ses paramètres Inspector, modifier les mots en Winter show et la taille de 58px à 76px met à jour l’aperçu en direct, puis restaurer Autumn show à 58px désélectionne le titre"
+    },
+    "rev:hyperframes:quickTake": {
+      "h": "980453560c8c",
+      "t": "Utilisez **HyperFrames** pour des vidéos générées à partir de données. Gardez After Effects pour le fond vert."
     }
   }
 }

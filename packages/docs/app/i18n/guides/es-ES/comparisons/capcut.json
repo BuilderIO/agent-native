@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:capcut:lead": {
-      "h": "93bb4690f7b8",
-      "t": "CapCut es rápido hasta que un solo efecto Pro bloquea la exportación. Cuatro editores gratuitos podrían sustituirlo en un ordenador, pero **¿cuánto tendría que rehacer de sus subtítulos, plantillas y ediciones sin terminar?**"
+      "h": "f1d76e88c3b8",
+      "t": "**Una desaceleración gradual puede desaparecer en FilmCraft.** Revisa la rampa de velocidad en la exportación antes de enviar un corte."
+    },
+    "alt:capcut:quickTake": {
+      "h": "d70daabeca0b",
+      "t": "**Concat** crea cortos subtitulados en tu dispositivo. **Kdenlive** encaja en entrevistas con color igualado entre tomas. **CapCut** queda para editar en iPhone y plantillas móviles."
     },
     "alt:capcut:overview": {
       "h": "ea05809a63bd",

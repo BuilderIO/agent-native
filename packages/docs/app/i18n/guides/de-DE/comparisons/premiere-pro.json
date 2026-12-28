@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:premiere-pro:lead": {
-      "h": "9441d530a01b",
-      "t": "**Können Sie Premiere Pro verlassen, ohne die bereits begonnenen Bearbeitungen neu aufzubauen?** Kdenlive, FilmCraft und Shotcut sind kostenlos, aber Kunden verlangen möglicherweise weiterhin ein Premiere-Projekt oder schicken Ihnen Grafiken aus After Effects."
+      "h": "4ef05ad15ed4",
+      "t": "**Feine Streifen verschwanden, als wir eine niedrig aufgelöste Kopie in Kdenlive schnitten.** Im 4K-Export kamen sie zurück."
+    },
+    "alt:premiere-pro:quickTake": {
+      "h": "b4ec78d91969",
+      "t": "**Premiere Pro** bleibt, wenn Kunden ein bearbeitbares Projekt zurückwollen. **Kdenlive** graduert neue Interviews, die du selbst fertigstellst. **Shotcut** liefert einen Schnitt als fertiges Video, nicht als Übergabe."
     },
     "alt:premiere-pro:overview": {
       "h": "619baea61f35",

@@ -2,7 +2,7 @@
   "units": {
     "rev:designcraft:title": {
       "h": "b4bad9f40f62",
-      "t": "DesignCraft im Test: Kann es InDesign 2027 ersetzen?"
+      "t": "DesignCraft im Test: Kann es InDesign im Jahr 2027 ersetzen?"
     },
     "rev:designcraft:edition": {
       "h": "418c0de89d39",
@@ -57,8 +57,8 @@
       "t": "DesignCraft ist eine kostenlose Alternative zu InDesign für Newsletter, Zeitschriften und Bücher. Die App eignet sich besonders gut für die Veröffentlichung von PDFs, doch bearbeitbare Layouts lassen sich schwieriger teilen."
     },
     "rev:designcraft:v.intro": {
-      "h": "ec7c8b677616",
-      "t": "Ein Magazinartikel passt genau in die letzte Spalte. **Passt die ganze Geschichte noch hinein**, wenn ein anderer Designer das Layout in InDesign wieder öffnet?"
+      "h": "55df6c2730fd",
+      "t": "Ein Absatz kann ein Buch über sein Seitenlimit hinausdrängen. Das manuelle Verknüpfen von Textrahmen gibt Ihnen in **DesignCraft** mehr Kontrolle."
     },
     "rev:designcraft:v.good[0]": {
       "h": "7db000aded2b",
@@ -515,6 +515,10 @@
     "rev:designcraft:story:data-merge.clip.alt": {
       "h": "ba6a834fcc8f",
       "t": "DesignCraft Web-Edition öffnet Window, Utilities und Data Merge mit No data source, wobei ein Klick auf Select Data Source keinen Dateiauswahldialog öffnet und die Meldung Pass csv, rows, or bytes from the control channel zeigt, dann stellt Schließen des Panels das Einladungslayout wieder her"
+    },
+    "rev:designcraft:quickTake": {
+      "h": "e9f34af098d5",
+      "t": "Probieren Sie die Vorab-Alpha von **DesignCraft** für Publikationen, die Sie als PDF liefern. Prüfen Sie IDML-Dateien in InDesign, bevor Sie sie übergeben."
     }
   }
 }

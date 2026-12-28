@@ -49,8 +49,8 @@
       "t": "RustyFiles 可在 Mac 上並排顯示兩個資料夾，也能讓你在解壓縮前瀏覽 ZIP，但它建立的 ZIP 可能會漏掉連結檔案。"
     },
     "rev:rustyfiles:v.intro": {
-      "h": "a4bc04be2513",
-      "t": "**RustyFiles 能否讓整理大量攝影照片以及預覽 ZIP 壓縮檔內容，比切換多個 Finder 視窗更輕鬆？**"
+      "h": "a84c427849b9",
+      "t": "ZIP 即使不完整也可能看起來可直接傳送。**RustyFiles** 未經警告遺漏了一個連結檔案。"
     },
     "rev:rustyfiles:v.good[0]": {
       "h": "ad280335df5d",
@@ -555,6 +555,10 @@
     "rev:rustyfiles:slides[3].clip.alt": {
       "h": "7a7fb652d280",
       "t": "RustyFiles 1.3.3 在一個虛構的 FieldKit.zip 壓縮檔中瀏覽，沒有解壓縮。影片經過加速。"
+    },
+    "rev:rustyfiles:quickTake": {
+      "h": "81bde129cdd3",
+      "t": "在 Mac 上用 **RustyFiles** 並排整理照片。在 Agent-Native 版本中，AirDrop 請保留 Finder。"
     }
   }
 }

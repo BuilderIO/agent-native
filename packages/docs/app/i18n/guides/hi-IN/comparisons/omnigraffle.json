@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:omnigraffle:lead": {
-      "h": "daa525b6adaa",
-      "t": "OmniGraffle के कौन से मुफ़्त विकल्प आपको **हर लाइन हाथ से रखने** देते हैं, और कौन आपके लिए नेटवर्क का लेआउट बना सकते हैं?"
+      "h": "a3b2712ac606",
+      "t": "**Graphviz Online पूरे नेटवर्क को वृत्त में व्यवस्थित कर सकता है।** मुश्किल हिस्सा सिर्फ़ एक बॉक्स हाथ से खिसकाना है।"
+    },
+    "alt:omnigraffle:quickTake": {
+      "h": "ef6d79cdb331",
+      "t": "Apple डिवाइसों पर सटीक पैमाने के काम के लिए **OmniGraffle**। बिना खाते साथ स्केच करने के लिए **Excalidraw**। जब संबंध पहले से पाठ में रहते हैं, **Graphviz Online**।"
     },
     "alt:omnigraffle:overview": {
       "h": "a7bff0543d2a",

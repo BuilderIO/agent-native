@@ -513,7 +513,13 @@ it("leads the Figma guide with FigCraft and OpenPencil before Agent-Native Desig
     html.indexOf('id="matrix"'),
   );
   expect(html).toContain('href="/download/#store=app/figcraft"');
-  expect(html).toContain("how much of that work comes with you?");
+  // oracle-change: The Figma opening explains the handoff to teammates who stay in Figma.
+  const opening = alternativesGuide("figma")?.lead;
+  assert(opening);
+  expect(
+    decodeHtml(html.split("<table")[0]?.replace(/<[^>]+>/g, "") ?? ""),
+  ).toContain(opening.replaceAll("**", ""));
+  expect(markdown).toContain(opening);
   const section =
     html.split('id="option-figcraft"')[1]?.split('id="option-openpencil"')[0] ??
     "";

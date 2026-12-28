@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:capcut:lead": {
-      "h": "93bb4690f7b8",
-      "t": "CapCut est rapide jusqu’à ce qu’un seul effet Pro bloque votre export. Quatre éditeurs gratuits pourraient le remplacer sur ordinateur, mais **dans quelle mesure devriez-vous recréer vos sous-titres, modèles et montages inachevés ?**"
+      "h": "f1d76e88c3b8",
+      "t": "**Un ralentissement progressif peut disparaître dans FilmCraft.** Vérifiez la rampe de vitesse à l'exportation avant d'envoyer un montage."
+    },
+    "alt:capcut:quickTake": {
+      "h": "d70daabeca0b",
+      "t": "**Concat** crée des courts sous-titrés sur votre appareil. **Kdenlive** convient aux interviews à couleur assortie entre plans. **CapCut** reste pour le montage iPhone et les modèles mobiles."
     },
     "alt:capcut:overview": {
       "h": "ea05809a63bd",

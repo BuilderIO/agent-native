@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:excel:lead": {
-      "h": "85d4f5088b5c",
-      "t": "Votre rapport mensuel des ventes repose sur une macro Excel. Si vous passez à un tableur gratuit, **la macro fonctionnera-t-elle toujours** ou devrez-vous la recréer ?"
+      "h": "2a0620cb7cab",
+      "t": "**MAR1 est-il un code produit ou une date ?** Excel pour Mac en a fait le 1er mars et a retiré les zéros de 00123."
+    },
+    "alt:excel:quickTake": {
+      "h": "77cde354da6b",
+      "t": "**LibreOffice Calc** couvre gratuitement la plupart des fonctions Excel et exécute certaines macros. **GridCraft** ressemble le plus à Excel. **Microsoft Excel** reste nécessaire pour Power Query, les macros et la coédition en direct."
     },
     "alt:excel:overview": {
       "h": "904586be472f",

@@ -9,6 +9,7 @@ const ptBR = {
     linkTitle: "Alternativas ao {{product}}",
     hub: "Alternativas de código aberto",
     title: "Alternativas de código aberto ao {{product}}",
+    guideTitle: "Melhores alternativas gratuitas ao {{product}} em 2027",
     workflow: "O que você pode fazer",
     compare: "Comparar",
     diagram: {
@@ -4797,6 +4798,7 @@ const ptBR = {
     otherFilesCount:
       "{{passed}} de {{total}} arquivos diferentes · Apenas abertura",
     fileCount: "{{passed}} de {{total}} arquivos",
+    quickTake: "Resumo rápido",
     bookmarkCount: "{{passed}} de {{total}} favoritos",
     notYetGraded: "Ainda sem nota",
     noLongerAvailable: "Não está mais disponível",

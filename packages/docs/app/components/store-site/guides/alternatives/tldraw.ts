@@ -4,7 +4,9 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const tldrawAlternatives: AlternativesGuide = {
   slug: "tldraw",
-  lead: "A quick sketch can grow into a project with pages of drawings and notes. If you switch from tldraw, **can you keep the drawings together and still edit them?**",
+  lead: "**Want just one word in a label to stand out?** You can bold it in tldraw, but Excalidraw styles the whole label.",
+  quickTake:
+    "Choose **tldraw** for pages within one board and live view-only links. Sketch instantly with guests or embed it in a product with **Excalidraw**. Keep boards beside notes with **AFFiNE**.",
   overview:
     "Keep several pages in one tldraw drawing or turn a typed flowchart into movable boxes in Excalidraw. AFFiNE keeps your drawing and written notes together in one document.",
   compatibility: {

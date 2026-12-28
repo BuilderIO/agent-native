@@ -53,8 +53,8 @@
       "t": "MailCraft est une application gratuite de messagerie et de calendrier dans le style d’Outlook classique, avec une recherche locale rapide. Voyez où elle égale Outlook et où elle s’arrête."
     },
     "rev:mailcraft:v.intro": {
-      "h": "bce2ce0831c8",
-      "t": "**MailCraft fait revenir gratuitement la disposition classique d'Outlook.** La plus grande question est de savoir s'il gère votre boîte de réception quotidienne, vos réunions et votre compte de travail aussi bien qu'Outlook."
+      "h": "c872fe923e61",
+      "t": "**MailCraft** ressemble à l’ancien Outlook. Les réglages Microsoft de votre employeur peuvent toujours vous empêcher d’envoyer des courriels."
     },
     "rev:mailcraft:v.good[0]": {
       "h": "d289b9f5b7b6",
@@ -463,6 +463,10 @@
     "rev:mailcraft:story:daily-triage.img[1].detail": {
       "h": "99cdd31b403c",
       "t": "Ruban réduit"
+    },
+    "rev:mailcraft:quickTake": {
+      "h": "ed4bd5031984",
+      "t": "Vérifiez l’édition avant de changer. Hors Mac, Obtenir ouvre **MailCraft** dans un navigateur sans courrier réel."
     }
   }
 }

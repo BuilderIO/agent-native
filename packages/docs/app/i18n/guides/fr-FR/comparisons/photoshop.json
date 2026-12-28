@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:photoshop:lead": {
-      "h": "0a3645beb1e9",
-      "t": "Votre client veut modifier un seul mot sur une affiche. **Le texte, les effets et les calques resteront-ils modifiables** quand vous renverrez le PSD dans Photoshop ?"
+      "h": "9033f96acbd7",
+      "t": "**Un fichier Photoshop peut sembler parfait jusqu’au moment de le modifier.** Quelles solutions gratuites permettent de continuer à le retravailler ?"
+    },
+    "alt:photoshop:quickTake": {
+      "h": "51ef82561be9",
+      "t": "Essaie **PhotoCraft** pour changer un texte, **Compositor** pour une retouche rapide sur Mac ou **GIMP** pour le travail par lot. Garde **Photoshop** quand le prochain éditeur a besoin d’objets dynamiques actifs."
     },
     "alt:photoshop:overview": {
       "h": "18b1729dff6a",

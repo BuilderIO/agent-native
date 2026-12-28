@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:outlook:lead": {
-      "h": "53a5b4d4851f",
-      "t": "**Vous pensez quitter Outlook : Thunderbird ou MailCraft peuvent-ils gérer vos e-mails professionnels et vos anciennes archives Outlook ?** Thunderbird est une application gratuite de messagerie et de calendrier qui permet de gérer plusieurs comptes à la fois. MailCraft reprend les dossiers, le volet de lecture et le ruban de l’Outlook classique."
+      "h": "524a96d361ce",
+      "t": "**Vous emportez une ancienne archive de courriers vers Thunderbird ?** Importer un fichier .pst demande Outlook sous Windows."
+    },
+    "alt:outlook:quickTake": {
+      "h": "88b71f699f90",
+      "t": "**Outlook** convient quand réunions et Quick Steps mènent votre journée. **Thunderbird** est gratuit entre comptes, courrier trié par vous. **MailCraft** convient à l'Outlook classique, une fois l'informatique d'accord et l'envoi testé."
     },
     "alt:outlook:overview": {
       "h": "2087a004f490",

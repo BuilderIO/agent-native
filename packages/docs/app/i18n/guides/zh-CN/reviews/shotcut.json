@@ -53,8 +53,8 @@
       "t": "Shotcut 适合自己制作教程、访谈视频和家庭影片的人。如果别人会把项目文件发给您，或者您会使用多台摄像机，请继续使用 Premiere Pro。"
     },
     "rev:shotcut:v.intro": {
-      "h": "7bb33b293200",
-      "t": "在 Shotcut 中打开片段就能开始剪辑，无需导入。它缺少 Premiere Pro 的部分功能，所以**做长项目或双机位采访时，你会想念哪些功能吗？**"
+      "h": "d90f2076e0d3",
+      "t": "在 Mac 上，打开着项目退出时 **Shotcut** 崩溃了。先关闭项目可避免崩溃。"
     },
     "rev:shotcut:v.good[0]": {
       "h": "8c483f2b854d",
@@ -719,6 +719,10 @@
     "rev:shotcut:story:vertical.clip.alt": {
       "h": "b9e4517790a9",
       "t": "Shotcut 的 9:16 竖屏项目时间线上有一条宽幅气球片段，把 Size, Position & Rotate 里的 Position X 从 -545 改为 -260 会让气球居中于竖框内，然后恢复为 -545 回到初始构图"
+    },
+    "rev:shotcut:quickTake": {
+      "h": "69af6acb4271",
+      "t": "自己完成到底的视频请选择 **Shotcut**。多机位剪辑中切换机位角度的工作请保留 Premiere。"
     }
   }
 }

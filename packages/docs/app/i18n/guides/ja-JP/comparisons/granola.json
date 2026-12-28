@@ -2,8 +2,12 @@
   "locale": "ja-JP",
   "units": {
     "alt:granola:lead": {
-      "h": "0b02f96b8926",
-      "t": "コールの途中、Jon が期限をずらし、Maya が Sam に作業を渡します。**どの無料アプリなら、全員のやることリストを正しく保てるでしょうか？**"
+      "h": "bc1d328a951b",
+      "t": "議事録をそのまま送れますか？ **Meetily は通話に出てきた期限をすべて正しく記録**しましたが、仕事を引き渡した人を取り違えました。"
+    },
+    "alt:granola:quickTake": {
+      "h": "0071c71fbb37",
+      "t": "やることを整理するなら **Meetily**、Granola の過去のメモを取り込むなら **Yogurt**、文字起こしを自分で直すなら **Anarlog** がおすすめです。"
     },
     "alt:granola:overview": {
       "h": "fd46bea158a6",

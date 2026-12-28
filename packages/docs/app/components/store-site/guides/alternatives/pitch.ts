@@ -11,7 +11,9 @@ export const pitchAlternatives: AlternativesGuide = {
       href: "https://svs.gsfc.nasa.gov/14175",
     },
   ],
-  lead: "If you leave Pitch, can you still **send a client one link and see who opened the deck**?",
+  lead: "**The title survived the move to Pitch.** The telescope photo that filled the cover of NASA’s presentation disappeared.",
+  quickTake:
+    "Choose **Pitch** for live team editing. Use **DeckCraft** to edit and send PowerPoint files for free. Build with a coding agent in **Open Slide** for a new deck published on your own site.",
   overview:
     "**DeckCraft is for people with PowerPoint decks to keep working on.** Open Slide is for people who already work with an AI coding agent and want the deck as files they keep.",
   original: {

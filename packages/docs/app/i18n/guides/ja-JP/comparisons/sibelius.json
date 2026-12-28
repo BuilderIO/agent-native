@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:sibelius:lead": {
-      "h": "497d629c3612",
-      "t": "Sibelius は、スコアの五線が8段を超えるまでは無料です。MuseScore Studio や LilyPond に乗り換えた場合、**以前のスコアを開けますか？演奏者が無理なく譜めくりできる状態を保てますか？**"
+      "h": "5aa32a9a3eae",
+      "t": "**LilyPond では音楽をテキストとして編集できます。** 聴くには変換ステップと別のプレーヤーが必要です。"
+    },
+    "alt:sibelius:quickTake": {
+      "h": "f4d316c8a95d",
+      "t": "**MuseScore Studio** は無料で教えるためや 8 段以上の五線譜に。**LilyPond with Frescobaldi** は再生のしやすさより印刷ページを優先します。**Sibelius** は相手がそのファイルを期待するときに残ります。"
     },
     "alt:sibelius:overview": {
       "h": "a9d667f9ec6d",

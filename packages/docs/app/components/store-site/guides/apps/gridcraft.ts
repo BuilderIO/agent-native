@@ -18,6 +18,8 @@ export const gridcraft: AppGuide = {
   name: "GridCraft",
   path: "/apps/reviews/gridcraft/",
   opensWithClip: true,
+  quickTake:
+    "Use **GridCraft** for solo work. Clear filters before deleting rows because hidden rows can disappear too.",
   title: "GridCraft review: Can it replace Microsoft Excel in 2027?",
   description:
     "GridCraft is a free, open-source spreadsheet with Excel’s layout and XLSX files. Macros, Power Query and shared workbooks are where Excel differs.",
@@ -30,7 +32,7 @@ export const gridcraft: AppGuide = {
     "GridCraft keeps Excel’s layout and saves Excel files, so there’s little to relearn. It’s a young app that can’t run Excel macros, refresh Power Query or let two people edit at once.",
   verdict: {
     intro:
-      "When a colleague opens your sales report in Excel, **will the totals and formatting still match**?",
+      "Your edits in **GridCraft** can survive a trip back to Excel even when the layout changes.",
     good: [
       "**You can start working right away.** The tabs, the Name Box and the formula bar are in their Excel places, so most of what you know still applies.",
       "**Summarize sales by region and month.** A PivotTable can show how much each region sold without a separate formula for every month.",

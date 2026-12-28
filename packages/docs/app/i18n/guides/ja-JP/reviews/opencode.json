@@ -57,8 +57,8 @@
       "t": "OpenCode では、ターミナルまたはデスクトップアプリで、ローカル AI モデルとホスト型 AI モデルを切り替えられます。"
     },
     "rev:opencode:v.intro": {
-      "h": "804be1afc472",
-      "t": "**OpenCode は、Claude Code プロジェクトとその指示をそのまま引き継げますか？** フォルダーに CLAUDE.md と AGENTS.md の両方がある場合、Claude Code では CLAUDE.md が優先されます。\n\nOpenCode では AGENTS.md が優先されます。"
+      "h": "0b4c881ee397",
+      "t": "後続のルールが **OpenCode** の権限を打ち消すことがあります。一致するルールのうち最後のものが勝ちます。"
     },
     "rev:opencode:v.good[0]": {
       "h": "6b2956f61b22",
@@ -671,6 +671,10 @@
     "rev:opencode:story:models.clip.alt": {
       "h": "a0b8cac8d05f",
       "t": "架空のノートワークスペースにおける OpenCode 2.6.7 Linux ターミナルで、リーダーキーでモデルピッカーを開くとサインアウト済みのモデルカタログと選択項目が一覧表示され、Escape でピッカーが閉じてプロンプトに戻ります"
+    },
+    "rev:opencode:quickTake": {
+      "h": "79085467a85d",
+      "t": "異なるプログラミング作業を異なるモデルに任せるには **OpenCode** を使い、自分のコンピューターで動くモデルも含めてください。"
     }
   }
 }

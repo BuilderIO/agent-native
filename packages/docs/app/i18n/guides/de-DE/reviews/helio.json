@@ -49,8 +49,8 @@
       "t": "Helio ist eine kostenlose App, mit der Sie Melodien und Akkorde auf einem gemeinsamen Notenraster schreiben können. Stimmen oder Gitarre aufnehmen und abmischen müssen Sie in einer anderen App."
     },
     "rev:helio:v.intro": {
-      "h": "f527c49db754",
-      "t": "Geben Sie in Helio eine Tonleiter ein, und ihre Noten leuchten in einem großen Raster auf. So können Sie eine Melodie entwickeln und hören, wohin sie führt. Helio kann deutlich weniger als Ableton Live. **Hilft Ihnen das dabei, den Song fertigzustellen, oder bleiben Sie auf halbem Weg stecken?**"
+      "h": "2b4ed74a8a5a",
+      "t": "Erkenne eine falsche Note, bevor du sie hörst. **Helio** hebt deine gewählte Tonleiter hinter Melodie und Bass hervor."
     },
     "rev:helio:v.good[0]": {
       "h": "6f358b664f83",
@@ -85,8 +85,8 @@
       "t": "Vier verschiedenfarbige Teile im Noteneditor von Helio, oben mit den Angaben A Dorian und A Ionian"
     },
     "rev:helio:perf": {
-      "h": "32e27f9556ec",
-      "t": "**Helio bleibt selbst bei einem sehr dichten Song schnell.** Das Öffnen der Noten, das Verschieben aller Noten in eine neue Tonart und das Speichern der fertigen Audiodatei dauerten jeweils unter einer Sekunde.\n\nopenDAW ließ uns bei demselben Song warten. Alle Noten zu verschieben dauerte mehrere Sekunden und das Speichern des Audios etwa 16, rechne also in großen Arrangements mit Pausen. Kleinere Songs können sich schneller anfühlen, aber wir haben keinen gemessen.\n\nDiese Ergebnisse gelten für die Website von openDAW. Get installiert eine andere Edition. Die Ergebnisse von Ableton Live beziehen sich auf 16 Audiospuren und zeigen daher nicht, wie es diesen MIDI-Song verarbeitet."
+      "h": "58834fe0eea1",
+      "t": "**Helio und Ableton Live blieben auch bei einem sehr dichten Song flott.** openDAW ließ uns warten: Alle Noten zu verschieben dauerte etwa sieben Sekunden, das Speichern des Audios etwa sechzehn. Kleinere Songs fühlen sich vielleicht schneller an, aber wir haben keinen gemessen.\n\nDie Ergebnisse gelten für die Website von openDAW. „Get“ installiert eine andere Edition."
     },
     "rev:helio:method[0][0]": {
       "h": "ffc54f2df904",
@@ -377,20 +377,20 @@
       "t": "Ableton und Live sind Marken der Ableton AG. Dieses Unternehmen hat nichts mit diesem Guide zu tun."
     },
     "orig:ableton-live:perf.summary": {
-      "h": "32e27f9556ec",
-      "t": "**Helio bleibt selbst bei einem sehr dichten Song schnell.** Das Öffnen der Noten, das Verschieben aller Noten in eine neue Tonart und das Speichern der fertigen Audiodatei dauerten jeweils unter einer Sekunde.\n\nopenDAW ließ uns bei demselben Song warten. Alle Noten zu verschieben dauerte mehrere Sekunden und das Speichern des Audios etwa 16, rechne also in großen Arrangements mit Pausen. Kleinere Songs können sich schneller anfühlen, aber wir haben keinen gemessen.\n\nDiese Ergebnisse gelten für die Website von openDAW. Get installiert eine andere Edition. Die Ergebnisse von Ableton Live beziehen sich auf 16 Audiospuren und zeigen daher nicht, wie es diesen MIDI-Song verarbeitet."
+      "h": "58834fe0eea1",
+      "t": "**Helio und Ableton Live blieben auch bei einem sehr dichten Song flott.** openDAW ließ uns warten: Alle Noten zu verschieben dauerte etwa sieben Sekunden, das Speichern des Audios etwa sechzehn. Kleinere Songs fühlen sich vielleicht schneller an, aber wir haben keinen gemessen.\n\nDie Ergebnisse gelten für die Website von openDAW. „Get“ installiert eine andere Edition."
     },
     "orig:ableton-live:perf.scope": {
-      "h": "1f791256ca90",
-      "t": "Mediane Zeiten für drei MIDI- und WAV-Aufgaben, je drei Durchgänge · 27. Dezember 2026"
+      "h": "02b6503b64f9",
+      "t": "Mittlere Zeiten für drei MIDI- und WAV-Aufgaben, je fünf Runden · 28. Dezember 2026"
     },
     "orig:ableton-live:perf.method": {
-      "h": "c8f636351b80",
-      "t": "Am 27. Dezember 2026 haben wir Helio 3.18 und die Website von openDAW Studio (Release fd15acfc, in Chrome 159.0.8154.113) auf einem Mac mit M4-Chip, 16 GB Arbeitsspeicher und macOS 26.6.2 gemessen. Helio haben wir für diesen Mac aus dem 3.18-Quellcode des Herstellers gebaut. Beide Apps nutzten dieselbe MIDI-Datei mit 24.000 Noten und 125 Sekunden Länge. Jede App erledigte jede Aufgabe dreimal, wir wechselten die Reihenfolge, und die mittlere Zeit zählt. Jede App bekommt pro Aufgabe eine Zehntelsekunde ohne Abzug, und eine Aufgabe zählt nur, wenn mindestens eine App eine Sekunde oder länger brauchte. Das Importieren lief, bis die Noten im Noteneditor zu sehen waren. Beim Verschieben wurden alle Noten ausgewählt und um einen Halbton erhöht. Das Exportieren lief, bis die Stereo-WAV-Datei geschrieben war. Dateifenster wurden nicht gemessen."
+      "h": "71ed4295c37d",
+      "t": "Am 28. Dezember 2026 haben wir Ableton Live 12.4.17 Suite (Testversion), Helio 3.18 und die Website von openDAW Studio (Release fd15acfc, in Chrome 159.0.8154.113) auf einem Mac mit M4-Chip, 16 GB Arbeitsspeicher und macOS 26.6.2 gemessen. Helio haben wir für diesen Mac aus dem 3.18-Quellcode des Herstellers gebaut. Alle drei nutzten dieselbe MIDI-Datei mit 24.000 Noten und 125 Sekunden Länge. Jede App erledigte jede Aufgabe fünfmal, die Reihenfolge wechselte zwischen den Runden, und der mittlere Wert zählt. Jede App bekommt pro Aufgabe eine Zehntelsekunde ohne Abzug, und eine Aufgabe zählt nur, wenn mindestens eine App eine Sekunde oder länger brauchte. Importieren heißt, die Datei zu öffnen und dann den Noten-Editor, zusammengezählt. Live brauchte außerdem einen Klick, um das Tempo der Datei zu übernehmen. Verschieben heißt, alle Noten auszuwählen und um einen Halbton anzuheben, zusammengezählt. Exportieren lief, bis die Stereo-WAV-Datei geschrieben war. Die Dateiauswahl wurde nicht gemessen. Live spielte die Noten mit seinem Standardinstrument, openDAW und Helio mit einem einfachen Ton."
     },
     "orig:ableton-live:perf.limits": {
-      "h": "f8c0ed8e8e70",
-      "t": "Dies war ein separater Test, getrennt von dem mit Ableton Live. Ein Bildschirmtimer wartete nach jedem Schritt auf zwei ruhige Sekunden und zählte die kleine Animation von openDAW nach dem Verschieben nicht mit. Beide Apps verschoben alle 24.000 Noten auf die richtige Tonhöhe und Zeit. Die Notenlängen waren nicht exakt: Helio verkürzte jede Note, openDAW änderte 528. Ein Durchgang von openDAW wurde wiederholt, weil unser Timer zu früh stoppte. Dieser Test umfasst drei MIDI-Aufgaben mit einem künstlichen Song; Aufnahme und Mischen wurden nicht gemessen."
+      "h": "590eaaa8afbb",
+      "t": "Ein Schritt endet bei der letzten Änderung auf dem Bildschirm vor zwei ruhigen Sekunden; ein Export endet, wenn die Datei geschrieben ist. Live hat alle 24.000 Noten exakt verschoben. openDAW änderte die Länge von 528, und bei Helio haben wir Anfang und Tonhöhe geprüft. Ein Export von Live dauerte etwa 2,2 Sekunden statt etwa 1,5 wie die anderen; wir haben alle fünf behalten. In einem separaten Test am 27. Dezember dauerte das Anzeigen von 16 importierten Audiospuren in Live etwa eine Fünftelsekunde und in openDAW etwa fünfeinhalb Sekunden. Er zählt nicht für diese Noten. Aufnehmen und Mischen wurden nicht gemessen."
     },
     "orig:ableton-live:perf.evidence": {
       "h": "807d499e54d6",
@@ -451,6 +451,10 @@
     "rev:helio:story:scales.clip.alt": {
       "h": "8178f9032b6c",
       "t": "Helio 3.18 für Mac mit seiner eingebauten Demo-Melodie, die Abschnitte in A-Dorisch und A-Ionisch zeigt, bei dem das Wechseln der A-Dorisch-Tonart zu A-Phrygisch die hervorgehobenen Zeilen bei unbewegten Noten ändert und das Zurückwechseln dann A-Dorisch wiederherstellt"
+    },
+    "rev:helio:quickTake": {
+      "h": "26feb28554ab",
+      "t": "Probiere auf dem Mac in **Helio** ein anderes Ende und kehre zu einer gespeicherten Version zurück. Nimm Gesang anderswo auf."
     }
   }
 }

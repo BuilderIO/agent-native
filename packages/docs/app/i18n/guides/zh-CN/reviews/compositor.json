@@ -57,8 +57,8 @@
       "t": "如果您使用较新的 Mac，想要一款简单的照片编辑器，而且主要是分享成品图片，Compositor 很适合您。如果您需要交换分层 PSD 文件，建议继续使用 Photoshop。"
     },
     "rev:compositor:v.intro": {
-      "h": "e0c9a210c64f",
-      "t": "今天就能打印的海报，下个月也可能还需要**再用 Photoshop 编辑一轮**。来回处理后，颜色、文字和图层还能保持原样吗？"
+      "h": "5afb05a95703",
+      "t": "在 **Compositor** 里仍可编辑的标题，在把海报发给 Photoshop 时可能变成像素。"
     },
     "rev:compositor:v.good[0]": {
       "h": "62e667f35c5d",
@@ -695,6 +695,10 @@
     "rev:compositor:story:daily-editing.clip.alt": {
       "h": "131851b927e3",
       "t": "Mac 版 Compositor 1.9.5 里有一张合成图层海报，由海天与沙地渐变、太阳圆盘和 WORKSHOP 标题文本层组成，双击标题输入 ATELIER 会编辑画布上的词而图层名仍为 WORKSHOP，然后撤销恢复 WORKSHOP"
+    },
+    "rev:compositor:quickTake": {
+      "h": "99034c589d6d",
+      "t": "在 Apple silicon 上做自己的图形请选择 **Compositor**。期待可编辑 PSD 的客户请保留 Photoshop。"
     }
   }
 }

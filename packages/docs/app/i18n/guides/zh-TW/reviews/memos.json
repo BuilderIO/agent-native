@@ -53,8 +53,8 @@
       "t": "Memos 是一個私人短筆記串流，支援檢查清單、表格和標籤，可在自己的電腦或伺服器上使用。看看從 Apple Notes 搬過來需要做些什麼。"
     },
     "rev:memos:v.intro": {
-      "h": "329b036d5b8e",
-      "t": "自行維護筆記動態消息，代表您要負責**讓每則筆記都能存取並做好備份**。Apple Notes 封存檔也不會自動匯入，共用檢查清單的運作方式也不同。"
+      "h": "474bff4e5e20",
+      "t": "自行託管 **Memos**，你的筆記便歸你掌控，但備份也由你負責。"
     },
     "rev:memos:v.good[0]": {
       "h": "c133f401f7c1",
@@ -555,6 +555,10 @@
     "rev:memos:story:capture-and-platforms.clip.alt": {
       "h": "f607c64f4158",
       "t": "本機 loopback 中的 Memos 26.11.3 有一篇虛構的 Weekend camping pack list 備忘錄，從時間戳開啟其詳情並展開 Share 會顯示 Copy Link、Share as image 和 Manage share links 且不建立連結，然後 Home 即回到時間軸"
+    },
+    "rev:memos:quickTake": {
+      "h": "4ff22562c05d",
+      "t": "用 **Memos** 寫快速的個人筆記。若每個人都需要勾選條目，共享清單請放在別處。"
     }
   }
 }

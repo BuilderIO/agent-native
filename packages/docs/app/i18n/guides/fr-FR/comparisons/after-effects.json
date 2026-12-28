@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:after-effects:lead": {
-      "h": "09ab72dff92e",
-      "t": "Si vous résiliez After Effects, **pourrez-vous encore ouvrir vos anciens projets et utiliser les plug-ins dont dépend votre travail ?** EffectCraft et HyperFrames sont gratuits, et chacun propose une façon très différente de créer des animations."
+      "h": "77cdca049405",
+      "t": "**Comment livrerez-vous l'animation ?** EffectCraft a exporté du ProRes depuis la ligne de commande, mais notre exportation web vers H.264 a échoué."
+    },
+    "alt:after-effects:quickTake": {
+      "h": "18a9ee04a175",
+      "t": "**EffectCraft** convient aux titres de votre chaîne en ligne de commande, sans délais. **HyperFrames** refait un modèle avec de nouveaux mots. **Adobe After Effects** reste pour les .aep clients et les plug-ins."
     },
     "alt:after-effects:overview": {
       "h": "780c082899bc",

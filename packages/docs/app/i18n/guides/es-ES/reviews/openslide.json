@@ -53,8 +53,8 @@
       "t": "Open Slide crea nuevas presentaciones panorámicas, ya sea a mano en Agent-Native o con Claude Code y Codex desde un terminal, sin importar archivos de PowerPoint (.pptx) existentes."
     },
     "rev:openslide:v.intro": {
-      "h": "8f10aa00870d",
-      "t": "Ha terminado las diapositivas, pero un compañero tiene que actualizarlas antes de la presentación. **¿Cuánto podrá editar en PowerPoint?**"
+      "h": "6efc2ba4fa98",
+      "t": "Una presentación creada en **Open Slide** puede estar lista para presentar y aun así ser difícil de actualizar en PowerPoint, sobre todo los gráficos."
     },
     "rev:openslide:v.good[0]": {
       "h": "776978049b7c",
@@ -443,6 +443,10 @@
     "rev:openslide:perf": {
       "h": "e1a4f2ab86b2",
       "t": "**PowerPoint fue el primero en crear un PDF de una presentación de 465 diapositivas.** Tardó unos segundos, Open Slide unos nueve y la edición web de DeckCraft casi cuatro minutos. DeckCraft guardó un archivo de PowerPoint un poco antes que PowerPoint, y PowerPoint fue el primero en abrir la presentación."
+    },
+    "rev:openslide:quickTake": {
+      "h": "24e4e6711523",
+      "t": "Crea una presentación a mano en **Open Slide** o pide a un agente de codificación que la redacte desde la terminal."
     }
   }
 }

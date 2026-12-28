@@ -53,8 +53,8 @@
       "t": "MaterialCraft erstellt wiederholbare 3D-Materialien aus Blöcken, die Sie mit Schiebereglern anpassen können, und rendert die fertigen Bilder. Erfahren Sie, was sich nicht an eine andere App weitergeben lässt."
     },
     "rev:materialcraft:v.intro": {
-      "h": "403f68a71d47",
-      "t": "Ihrem Teamkollegen gefällt die Steinwand, aber er möchte schmalere Abstände. **Kann er die Abstände selbst anpassen**, oder müssen Sie ihm eine weitere Sammlung von Texturen schicken?"
+      "h": "2656a87e95fa",
+      "t": "Ein Regler verkleinert die Steine in einer **MaterialCraft**-Wand. Diese Änderung in Designer bearbeitbar zu halten ist schwieriger."
     },
     "rev:materialcraft:v.good[0]": {
       "h": "cdd0e17d9cd3",
@@ -427,6 +427,10 @@
     "rev:materialcraft:story:check-the-finish.clip.alt": {
       "h": "6362c5e6a3e8",
       "t": "Der Beispielgraph Atomic und die 3D-Vorschau des Rounded cube in MaterialCraft. Das Einstellen von Base Color auf Kupfer und das Anheben von Metalness auf 1 verwandelt den weißen Würfel in glänzendes metallisches Kupfer mit gepunktetem Relief, die 3D-Ansicht neigt sich, um Glanzlichter an den Kanten einzufangen, und danach kehren die Einstellungen zur weißen Oberfläche zurück."
+    },
+    "rev:materialcraft:quickTake": {
+      "h": "4d02b8374ea5",
+      "t": "Teile ein **MaterialCraft**-Projekt im Browser ohne Konto. Teste detaillierte Muster früh, denn feine Texturen können Fehler auslösen."
     }
   }
 }
