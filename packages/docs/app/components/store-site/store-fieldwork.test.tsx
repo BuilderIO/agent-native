@@ -393,7 +393,25 @@ it("grades the three web editors together on the picture board", () => {
 });
 
 // oracle-change: OmniGraffle now grades Excalidraw from the Mac test with both.
-it.each(["miro", "lucidchart"])(
+it("uses the sticky-note board for Miro and the Excalidraw review", () => {
+  const guide = alternatives.find((page) => page.slug === "miro");
+  const review = reviews.find((item) => item.id === "excalidraw");
+  assert(guide && review);
+  const { originalScores, rows, fieldwork } = guideScores(guide);
+  expect(originalScores.performance).toBeCloseTo(22.85, 2);
+  expect(fieldwork?.trial?.runs.map((r) => r.app)).toEqual([
+    "Miro",
+    "Excalidraw",
+  ]);
+  const row = rows.find((r) => r.app === "Excalidraw");
+  expect(row?.performance).toBe(100);
+  expect(row?.performanceNote).toContain("1,600 notes");
+  expect(reviewReport(review).score.performance).toBe(100);
+  expect(reviewReport(review).score.performanceNote).toContain("1,600 notes");
+});
+
+// oracle-change: Only Lucidchart still borrows the seating-chart grade.
+it.each(["lucidchart"])(
   "keeps Excalidraw’s seating-chart speed on the %s guide",
   (slug) => {
     const guide = alternatives.find((page) => page.slug === slug);

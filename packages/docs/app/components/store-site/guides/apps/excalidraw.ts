@@ -108,6 +108,8 @@ export const excalidraw: AppGuide = {
     ],
   ],
   original: "miro",
+  performance:
+    "Excalidraw reopened our board of 1,600 sticky notes in a quarter of a second. Miro took just over three seconds. Excalidraw kept the board in the browser, while Miro loaded it over the internet.",
   stories: [
     {
       kind: "story",
