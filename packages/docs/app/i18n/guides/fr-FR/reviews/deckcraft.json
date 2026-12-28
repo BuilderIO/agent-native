@@ -507,6 +507,10 @@
     "rev:deckcraft:story:fonts-in-deckcraft.clip.alt": {
       "h": "16a9dbd84616",
       "t": "L’éditeur web DeckCraft affiche la diapositive de titre Northern Lights sur une ligne où agrandir le titre pousse le titre sur deux lignes dans la diapositive comme dans la miniature, puis annuler restaure le titre sur une ligne"
+    },
+    "rev:deckcraft:story:presenting-with-deckcraft.clip.alt": {
+      "h": "bffb5a880a5a",
+      "t": "L’éditeur web DeckCraft sur le deck Northern Lights où l’onglet Transitions applique une transition Push à la diapositive 1 et change Duration de 0.7s à 1s, puis annuler et ouvrir l’onglet Home restaure la vue de départ"
     }
   }
 }

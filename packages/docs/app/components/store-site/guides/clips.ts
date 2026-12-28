@@ -1285,6 +1285,15 @@ export const deckcraftFonts: StudyClip = {
   alt: "DeckCraft web editor showing the Northern Lights title slide on one line where enlarging the title pushes the heading onto two lines in both the slide and thumbnail, then undoing restores the single-line heading",
 };
 
+export const deckcraftPresenting: StudyClip = {
+  src: "/store-preview/guides/powerpoint/deckcraft-presenting.mp4?v=067590bd18",
+  poster:
+    "/store-preview/guides/powerpoint/deckcraft-presenting.webp?v=2071f0ca12",
+  width: 1280,
+  height: 800,
+  alt: "DeckCraft web editor on the Northern Lights deck where the Transitions tab applies a Push transition to slide 1 and changes Duration from 0.7s to 1s, then undoing and opening the Home tab restores the starting view",
+};
+
 export const effectcraftGraph: StudyClip = {
   src: "/store-preview/guides/after-effects/effectcraft-graph-clip.mp4?v=85f5bffbce",
   poster:

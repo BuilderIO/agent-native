@@ -880,6 +880,8 @@ note(
   "/store-preview/guides/mermaid-review/mermaid-picture.webp",
   "/store-preview/guides/graphviz-review/graphviz-flowchart.mp4",
   "/store-preview/guides/graphviz-review/graphviz-flowchart.webp",
+  "/store-preview/guides/powerpoint/deckcraft-presenting.mp4",
+  "/store-preview/guides/powerpoint/deckcraft-presenting.webp",
   "/store-preview/mods/squoosh-presets.mp4",
   "/store-preview/mods/squoosh-presets-result.webp",
   "/store-preview/guides/excalidraw/excalidraw-mermaid-clip.mp4",
