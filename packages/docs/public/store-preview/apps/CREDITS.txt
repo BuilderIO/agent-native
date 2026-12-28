@@ -3482,3 +3482,7 @@ guides/squoosh/squoosh-transparent.webp
 guides/illustrator/svgedit-recolor-icon.mp4
 guides/illustrator/svgedit-recolor-icon.webp
   SVG-Edit 7.5.0 on loopback with a synthetic house icon; picking orange recolors only the selected walls. Captured frame by frame and sped up.
+
+guides/mermaid-review/mermaid-picture.mp4
+guides/mermaid-review/mermaid-picture.webp
+  Mermaid Live Editor with a fictional flight-plan flowchart; transitions disabled before capture and sped up slightly from stepped captures.
