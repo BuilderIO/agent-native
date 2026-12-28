@@ -563,6 +563,15 @@ export const openpencilBadge: StudyClip = {
   alt: "The Summit Pass card in OpenPencil. The coral EARLY ACCESS badge fill is dragged in the color picker to royal blue #4AB7FF, then undone back to coral.",
 };
 
+export const openpencilEditText: StudyClip = {
+  src: "/store-preview/guides/openpencil/openpencil-edit-text.mp4?v=2749f014ad",
+  poster:
+    "/store-preview/guides/openpencil/openpencil-edit-text.webp?v=e828550f64",
+  width: 1280,
+  height: 800,
+  alt: "Full-screen OpenPencil demo canvas with the fictional Hello. title selected where double-clicking edits the title to Spring launch notes are ready for everyone today, then undoing restores Hello.",
+};
+
 export const actualBudgetRegister: StudyClip = {
   src: "/store-preview/apps/actual-budget-clip.mp4?v=fbd67bb0bd",
   poster: "/store-preview/apps/actual-budget-clip.webp?v=593a7d7aad",

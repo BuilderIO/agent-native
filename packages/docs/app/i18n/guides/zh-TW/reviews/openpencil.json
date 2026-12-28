@@ -599,6 +599,10 @@
     "rev:openpencil:story:returned-to-figma.credit[2]": {
       "h": "c46701fbec13",
       "t": "CC BY 4.0"
+    },
+    "rev:openpencil:story:edit-a-figma-file.clip.alt": {
+      "h": "38b187c8b51f",
+      "t": "OpenPencil 全螢幕演示畫布上選取了虛構的 Hello. 標題，雙擊把它編輯為 Spring launch notes are ready for everyone today，然後還原即恢復 Hello."
     }
   }
 }
