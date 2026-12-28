@@ -525,8 +525,8 @@
       "t": "Google Chrome mit fünf Tabs oben, drei davon in einer blauen Tabgruppe „Winter trip“. Zu sehen ist ein erfundener Artikel aus dem Larkhollow Journal mit dem Foto eines Leuchtturms an der Küste."
     },
     "orig:google-chrome:perf.summary": {
-      "h": "27129c298264",
-      "t": "**Firefox und Zen zeichneten Miniaturen etwa viermal so schnell wie Chrome und Brave.** Das war der größte Abstand bei drei anspruchsvollen Seiten, die auf unserem Mac gespeichert waren. Firefox und Zen öffneten außerdem ein langes Handbuch und sortierten eine große Tabelle schneller. Chrome und Brave lagen durchgehend nah beieinander."
+      "h": "978d55c0630e",
+      "t": "**Firefox und Zen zeichneten Miniaturen etwa viermal so schnell wie Chrome und Brave.** Das war der größte Abstand bei drei anspruchsvollen lokalen Seiten unter macOS. Firefox und Zen öffneten außerdem ein langes Handbuch und sortierten eine große Tabelle schneller. Chrome und Brave lagen durchgehend nah beieinander."
     },
     "orig:google-chrome:perf.scope": {
       "h": "566b0b4dc2e0",
@@ -717,8 +717,8 @@
       "t": "Hacker News, 2026"
     },
     "cmp:google-chrome:trial.summary": {
-      "h": "27129c298264",
-      "t": "**Firefox und Zen zeichneten Miniaturen etwa viermal so schnell wie Chrome und Brave.** Das war der größte Abstand bei drei anspruchsvollen Seiten, die auf unserem Mac gespeichert waren. Firefox und Zen öffneten außerdem ein langes Handbuch und sortierten eine große Tabelle schneller. Chrome und Brave lagen durchgehend nah beieinander."
+      "h": "978d55c0630e",
+      "t": "**Firefox und Zen zeichneten Miniaturen etwa viermal so schnell wie Chrome und Brave.** Das war der größte Abstand bei drei anspruchsvollen lokalen Seiten unter macOS. Firefox und Zen öffneten außerdem ein langes Handbuch und sortierten eine große Tabelle schneller. Chrome und Brave lagen durchgehend nah beieinander."
     },
     "cmp:google-chrome:trial.method": {
       "h": "8ad0495ce7a8",

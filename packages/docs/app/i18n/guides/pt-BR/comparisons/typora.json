@@ -549,12 +549,12 @@
       "t": "Um romance inteiro vai deixar minha digitação lenta?"
     },
     "cmp:typora:qa[3][1]": {
-      "h": "f8721bb9b759",
-      "t": "**Não deixou em nenhum dos três apps.** Abrimos Moby-Dick como um único arquivo em um Mac M4. No Typora, MarkText e Zettlr, cada letra digitada no meio do texto apareceu em menos de um oitavo de segundo. Pesquisar uma palavra perto do fim levou cerca de um quarto de segundo ou menos."
+      "h": "656082d5ec09",
+      "t": "**Não deixou em nenhum dos três apps.** Com Moby-Dick em um único arquivo, digitar no meio do livro pareceu rápido no Typora, MarkText e Zettlr. Cada letra apareceu em menos de um oitavo de segundo. Pesquisar uma palavra perto do fim levou cerca de um quarto de segundo ou menos."
     },
     "cmp:typora:qa[3][2]": {
-      "h": "068a541cc9ab",
-      "t": "Como medimos o tempo"
+      "h": "dd20f0902248",
+      "t": "Resultados de digitação e busca (M4 Mac)"
     },
     "cmp:typora:qa[4][0]": {
       "h": "c654b53f351e",

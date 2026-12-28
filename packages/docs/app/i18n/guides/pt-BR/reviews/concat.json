@@ -41,8 +41,8 @@
       "t": "**Um rótulo não segue alguém sozinho.** O CapCut pode fazer isso automaticamente, mas no Concat você faz keyframe da posição você mesmo ou o rótulo fica parado enquanto o assunto se afasta. Não se deixe enganar pela configuração Tracking em Text, que só muda o espaço entre as letras."
     },
     "rev:concat:takeaway": {
-      "h": "f85cdfdaccdb",
-      "t": "**Mudaríamos para o Concat para corrigir legendas de uma narração.** O Concat permite corrigir as legendas, colocar as palavras na tela e manter um arquivo de legendas separado para a próxima versão.\n\n**Verifique sua mixagem antes de compartilhar.** Todas as três tomadas tocaram nos momentos certos em uma exportação. Medimos a temporização sem ouvir nem verificar a sincronização labial.\n\n**Continue com o CapCut se você edita em um iPhone, depende dos modelos para celular dele, precisa de rastreamento automático de movimento ou compartilha projetos editáveis com outros usuários do CapCut.**"
+      "h": "255a77d83c2e",
+      "t": "**Mudaríamos para o Concat para corrigir legendas de uma narração.** O Concat permite corrigir as legendas, colocar as palavras na tela e manter um arquivo de legendas separado para a próxima versão.\n\n**Verifique sua mixagem antes de compartilhar.** Todas as três tomadas tocaram nos momentos certos em uma exportação. Conferimos apenas a temporização, sem ouvir nem verificar a sincronização labial.\n\n**Continue com o CapCut se você edita em um iPhone, depende dos modelos para celular dele, precisa de rastreamento automático de movimento ou compartilha projetos editáveis com outros usuários do CapCut.**"
     },
     "rev:concat:activity": {
       "h": "bc5306fae533",
@@ -477,8 +477,8 @@
       "t": "O Concat tem rodas Lift, Gamma e Gain em Adjust. Não encontramos escopos lá. Os escopos do CapCut são gratuitos, mas exportar com as rodas de cor exige o Pro."
     },
     "rev:concat:note:noise": {
-      "h": "04d132298251",
-      "t": "O CapCut pediu o Pro para exportar com Reduce noise. Medimos menos ruído na exportação do Concat, mas não avaliamos o som de ouvido."
+      "h": "ba79cc0153a5",
+      "t": "O CapCut pediu o Pro para exportar com Reduce noise. O nível de ruído caiu na exportação do Concat, mas não avaliamos o som de ouvido."
     },
     "rev:concat:note:steady": {
       "h": "77b635a62162",

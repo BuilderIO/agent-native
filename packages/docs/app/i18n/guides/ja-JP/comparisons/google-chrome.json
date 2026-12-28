@@ -525,8 +525,8 @@
       "t": "上部に5つのタブが並ぶ Google Chrome。うち3つは青い「冬の旅行」タブグループにまとまり、海辺の灯台の写真を載せた架空の Larkhollow Journal の記事が表示されています"
     },
     "orig:google-chrome:perf.summary": {
-      "h": "27129c298264",
-      "t": "**Firefox と Zen は Chrome や Brave の約4倍の速さでサムネイルを描画しました。** これは私たちの Mac に保存された負荷の高い3つのページで最も大きな差でした。Firefox と Zen は長いマニュアルを開く処理や大きな表の並べ替えもより速く行いました。Chrome と Brave は終始僅差でした。"
+      "h": "978d55c0630e",
+      "t": "**Firefox と Zen は Chrome や Brave の約4倍の速さでサムネイルを描画しました。** これが macOS 上の負荷の高い3つのローカルページで最も大きな差でした。Firefox と Zen は長いマニュアルを開く処理や大きな表の並べ替えもより速く行いました。Chrome と Brave は終始僅差でした。"
     },
     "orig:google-chrome:perf.scope": {
       "h": "566b0b4dc2e0",
@@ -717,8 +717,8 @@
       "t": "Hacker News, 2026"
     },
     "cmp:google-chrome:trial.summary": {
-      "h": "27129c298264",
-      "t": "**Firefox と Zen は Chrome や Brave の約4倍の速さでサムネイルを描画しました。** これは私たちの Mac に保存された負荷の高い3つのページで最も大きな差でした。Firefox と Zen は長いマニュアルを開く処理や大きな表の並べ替えもより速く行いました。Chrome と Brave は終始僅差でした。"
+      "h": "978d55c0630e",
+      "t": "**Firefox と Zen は Chrome や Brave の約4倍の速さでサムネイルを描画しました。** これが macOS 上の負荷の高い3つのローカルページで最も大きな差でした。Firefox と Zen は長いマニュアルを開く処理や大きな表の並べ替えもより速く行いました。Chrome と Brave は終始僅差でした。"
     },
     "cmp:google-chrome:trial.method": {
       "h": "8ad0495ce7a8",

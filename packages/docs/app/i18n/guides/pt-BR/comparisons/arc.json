@@ -449,8 +449,8 @@
       "t": "da criadora do Arc, para importar espaços e senhas"
     },
     "orig:arc:perf.summary": {
-      "h": "98975f99f10d",
-      "t": "**O Zen desenhou miniaturas mais rápido do que o Chrome e o Brave.** Essa foi a maior diferença em três páginas exigentes armazenadas no nosso Mac. O Zen também abriu um manual longo e ordenou uma tabela grande mais rapidamente."
+      "h": "84afbc615f21",
+      "t": "**O Zen desenhou miniaturas mais rápido do que o Chrome e o Brave.** Essa foi a maior diferença em três páginas locais exigentes no macOS. O Zen também abriu um manual longo e ordenou uma tabela grande mais rapidamente."
     },
     "orig:arc:perf.scope": {
       "h": "566b0b4dc2e0",
@@ -577,8 +577,8 @@
       "t": "**Parece o Arc.**"
     },
     "cmp:arc:fb[1].miss": {
-      "h": "b64e8dc6fb74",
-      "t": "**Alto uso de memória e lentidão.** Uma pessoa achou o Zen lento em um M1 Max. Outra disse que ele funcionou bem em um computador mais antigo."
+      "h": "ef7c5cd8b8bb",
+      "t": "**Alto uso de memória e lentidão.** Um dono de M1 Max achou o Zen lento. Outro disse que ele funcionou bem em um computador mais antigo."
     },
     "cmp:arc:fb[1].q[0].text": {
       "h": "ee82122657af",
@@ -629,8 +629,8 @@
       "t": "Hacker News, 2025"
     },
     "cmp:arc:trial.summary": {
-      "h": "98975f99f10d",
-      "t": "**O Zen desenhou miniaturas mais rápido do que o Chrome e o Brave.** Essa foi a maior diferença em três páginas exigentes armazenadas no nosso Mac. O Zen também abriu um manual longo e ordenou uma tabela grande mais rapidamente."
+      "h": "84afbc615f21",
+      "t": "**O Zen desenhou miniaturas mais rápido do que o Chrome e o Brave.** Essa foi a maior diferença em três páginas locais exigentes no macOS. O Zen também abriu um manual longo e ordenou uma tabela grande mais rapidamente."
     },
     "cmp:arc:trial.method": {
       "h": "1bd078dc1e7d",

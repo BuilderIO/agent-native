@@ -525,8 +525,8 @@
       "t": "Google Chrome avec cinq onglets en haut, dont trois dans un groupe d’onglets bleu intitulé Winter trip, affichant un article fictif de Larkhollow Journal avec une photo d’un phare sur la côte"
     },
     "orig:google-chrome:perf.summary": {
-      "h": "27129c298264",
-      "t": "**Firefox et Zen ont affiché les miniatures environ quatre fois plus vite que Chrome et Brave.** C'était l'écart le plus important sur trois pages exigeantes stockées sur notre Mac. Firefox et Zen ont également ouvert un long manuel et trié un grand tableau plus rapidement. Chrome et Brave sont restés proches tout du long."
+      "h": "978d55c0630e",
+      "t": "**Firefox et Zen ont affiché les miniatures environ quatre fois plus vite que Chrome et Brave.** C'était l'écart le plus important sur trois pages locales exigeantes sous macOS. Firefox et Zen ont également ouvert un long manuel et trié un grand tableau plus rapidement. Chrome et Brave sont restés proches tout du long."
     },
     "orig:google-chrome:perf.scope": {
       "h": "566b0b4dc2e0",
@@ -717,8 +717,8 @@
       "t": "Hacker News, 2026"
     },
     "cmp:google-chrome:trial.summary": {
-      "h": "27129c298264",
-      "t": "**Firefox et Zen ont affiché les miniatures environ quatre fois plus vite que Chrome et Brave.** C'était l'écart le plus important sur trois pages exigeantes stockées sur notre Mac. Firefox et Zen ont également ouvert un long manuel et trié un grand tableau plus rapidement. Chrome et Brave sont restés proches tout du long."
+      "h": "978d55c0630e",
+      "t": "**Firefox et Zen ont affiché les miniatures environ quatre fois plus vite que Chrome et Brave.** C'était l'écart le plus important sur trois pages locales exigeantes sous macOS. Firefox et Zen ont également ouvert un long manuel et trié un grand tableau plus rapidement. Chrome et Brave sont restés proches tout du long."
     },
     "cmp:google-chrome:trial.method": {
       "h": "8ad0495ce7a8",

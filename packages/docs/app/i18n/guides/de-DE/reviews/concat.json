@@ -41,8 +41,8 @@
       "t": "**Eine Beschriftung folgt einer Person nicht von selbst.** CapCut kann das automatisch, aber in Concat setzen Sie die Position selbst per Keyframe, andernfalls bleibt die Beschriftung stehen, während sich das Motiv entfernt. Lassen Sie sich nicht von der Tracking-Einstellung unter Text irreführen, die nur den Abstand zwischen Buchstaben ändert."
     },
     "rev:concat:takeaway": {
-      "h": "f85cdfdaccdb",
-      "t": "**Wir würden zu Concat wechseln, um Untertitel für ein Voiceover zu korrigieren.** Mit Concat kannst du die Untertitel korrigieren, die Wörter auf den Bildschirm bringen und eine separate Untertiteldatei für die nächste Version behalten.\n\n**Prüfe deine Mischung vor dem Teilen.** Alle drei Takes wurden in einem Export zur richtigen Zeit abgespielt. Wir haben das Timing gemessen, ohne anzuhören oder die Lippensynchronität zu prüfen.\n\n**Behalte CapCut, wenn du auf einem iPhone schneidest, dich auf seine Handy-Vorlagen verlässt, automatisches Motion Tracking brauchst oder bearbeitbare Projekte mit anderen CapCut-Nutzern teilst.**"
+      "h": "255a77d83c2e",
+      "t": "**Wir würden zu Concat wechseln, um Untertitel für ein Voiceover zu korrigieren.** Mit Concat kannst du die Untertitel korrigieren, die Wörter auf den Bildschirm bringen und eine separate Untertiteldatei für die nächste Version behalten.\n\n**Prüfe deine Mischung vor dem Teilen.** Alle drei Takes wurden in einem Export zur richtigen Zeit abgespielt. Wir haben nur das Timing geprüft, ohne anzuhören oder die Lippensynchronität zu prüfen.\n\n**Behalte CapCut, wenn du auf einem iPhone schneidest, dich auf seine Handy-Vorlagen verlässt, automatisches Motion Tracking brauchst oder bearbeitbare Projekte mit anderen CapCut-Nutzern teilst.**"
     },
     "rev:concat:activity": {
       "h": "bc5306fae533",
@@ -477,8 +477,8 @@
       "t": "Concat hat Lift-, Gamma- und Gain-Räder unter Adjust. Scopes fanden wir dort nicht. Die Scopes von CapCut sind kostenlos, aber der Export mit den Farbrädern erfordert Pro."
     },
     "rev:concat:note:noise": {
-      "h": "04d132298251",
-      "t": "CapCut verlangte für den Export mit „Reduce noise“ Pro. Wir haben weniger Rauschen in Concats Export gemessen, den Ton aber nicht nach Gehör beurteilt."
+      "h": "ba79cc0153a5",
+      "t": "CapCut verlangte für den Export mit „Reduce noise“ Pro. Der Rauschpegel sank in Concats Export, aber wir haben den Ton nicht nach Gehör beurteilt."
     },
     "rev:concat:note:steady": {
       "h": "77b635a62162",

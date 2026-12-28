@@ -525,8 +525,8 @@
       "t": "Google Chrome com cinco abas na parte superior, três delas em um grupo de abas azul chamado Viagem de inverno, mostrando um artigo fictício do Larkhollow Journal com a foto de um farol no litoral"
     },
     "orig:google-chrome:perf.summary": {
-      "h": "27129c298264",
-      "t": "**O Firefox e o Zen desenharam miniaturas cerca de quatro vezes mais rápido do que o Chrome e o Brave.** Essa foi a maior diferença em três páginas exigentes armazenadas no nosso Mac. O Firefox e o Zen também abriram um manual longo e ordenaram uma tabela grande mais rapidamente. O Chrome e o Brave ficaram próximos o tempo todo."
+      "h": "978d55c0630e",
+      "t": "**O Firefox e o Zen desenharam miniaturas cerca de quatro vezes mais rápido do que o Chrome e o Brave.** Essa foi a maior diferença em três páginas locais exigentes no macOS. O Firefox e o Zen também abriram um manual longo e ordenaram uma tabela grande mais rapidamente. O Chrome e o Brave ficaram próximos o tempo todo."
     },
     "orig:google-chrome:perf.scope": {
       "h": "566b0b4dc2e0",
@@ -717,8 +717,8 @@
       "t": "Hacker News, 2026"
     },
     "cmp:google-chrome:trial.summary": {
-      "h": "27129c298264",
-      "t": "**O Firefox e o Zen desenharam miniaturas cerca de quatro vezes mais rápido do que o Chrome e o Brave.** Essa foi a maior diferença em três páginas exigentes armazenadas no nosso Mac. O Firefox e o Zen também abriram um manual longo e ordenaram uma tabela grande mais rapidamente. O Chrome e o Brave ficaram próximos o tempo todo."
+      "h": "978d55c0630e",
+      "t": "**O Firefox e o Zen desenharam miniaturas cerca de quatro vezes mais rápido do que o Chrome e o Brave.** Essa foi a maior diferença em três páginas locais exigentes no macOS. O Firefox e o Zen também abriram um manual longo e ordenaram uma tabela grande mais rapidamente. O Chrome e o Brave ficaram próximos o tempo todo."
     },
     "cmp:google-chrome:trial.method": {
       "h": "8ad0495ce7a8",

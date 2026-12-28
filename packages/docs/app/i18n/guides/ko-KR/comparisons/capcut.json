@@ -569,8 +569,8 @@
       "t": "CapCut에서 자막 저장하기"
     },
     "alt:capcut:compat.table.takeaway": {
-      "h": "2c518c5a564e",
-      "t": "**Concat**만 저희 CapCut 프로젝트를 열 수 있었습니다. 단순 컷은 유지됐지만 별도 테스트에서 2배속으로 재생되는 클립이 사라졌습니다."
+      "h": "b4604ede5439",
+      "t": "**Concat**만 저희 CapCut 프로젝트를 열 수 있었습니다. 단순 컷은 유지됐습니다. 다른 프로젝트에서는 2배속으로 재생되는 클립이 사라졌습니다."
     },
     "alt:capcut:compat.table.caption": {
       "h": "e5cecd7ddea4",
@@ -729,8 +729,8 @@
       "t": "CapCut은 흔들림이 보정된 비디오를 내보내려면 Pro를 요구했습니다. Concat은 내보내기에서 흔들림을 줄였습니다. Kdenlive는 크롭 및 줌인을 통해 모의 카메라 흔들림이 있는 클립을 안정화했습니다. FilmCraft의 Warp Stabilizer는 내보내기에서도 흔들림이 그대로 남았습니다."
     },
     "cmp:capcut:row:noise.note": {
-      "h": "f9ba974aee14",
-      "t": "CapCut에서는 Reduce noise를 켤 수 있었지만 내보낼 때 Pro를 요구했습니다. 음질을 평가할 수는 없었습니다. Concat의 내보내기에서는 노이즈가 줄어든 것을 측정했습니다. Kdenlive에는 노이즈 제거 효과가 있습니다. FilmCraft의 DeNoise를 합성 음향에 적용하니 조용한 부분의 잡음이 줄었습니다. 실제 음성은 시험하지 않았습니다."
+      "h": "2b08bc899ad7",
+      "t": "CapCut에서는 Reduce noise를 켤 수 있었지만 내보낼 때 Pro를 요구했습니다. 음질을 평가할 수는 없었습니다. Concat의 내보내기에서는 노이즈 수준이 낮아졌습니다. Kdenlive에는 노이즈 제거 효과가 있습니다. FilmCraft의 DeNoise를 합성 음향에 적용하니 조용한 부분의 잡음이 줄었습니다. 실제 음성은 시험하지 않았습니다."
     },
     "cmp:capcut:row:cutout.note": {
       "h": "5a37b993a3c9",
@@ -953,8 +953,8 @@
       "t": "자막을 자동으로 만드는 대안은 무엇인가요?"
     },
     "cmp:capcut:qa[1][1]": {
-      "h": "6ae9da7284f5",
-      "t": "**Concat과 Kdenlive 모두 Mac에서 자막을 만들었습니다.** 먼저 음성 모델을 다운로드하세요. Kdenlive에는 Speech to Text 플러그인도 필요합니다. Shotcut도 모델 다운로드를 제공합니다.\n\nConcat에서는 타임라인에 문구를 배치하기 전에 자막 스타일을 선택할 수 있습니다. FilmCraft에서는 자막 파일을 가져오거나 자막을 직접 입력해야 합니다."
+      "h": "449db6aa6b64",
+      "t": "**Concat과 Kdenlive는 Mac에서 자막을 생성할 수 있습니다.** 먼저 음성 모델을 다운로드하세요. Kdenlive에는 Speech to Text 플러그인도 필요합니다. Shotcut도 모델 다운로드를 제공합니다.\n\nConcat에서는 타임라인에 문구를 배치하기 전에 자막 스타일을 선택할 수 있습니다. FilmCraft에서는 자막 파일을 가져오거나 자막을 직접 입력해야 합니다."
     },
     "cmp:capcut:qa[1][2]": {
       "h": "d9aa5f00e4d7",

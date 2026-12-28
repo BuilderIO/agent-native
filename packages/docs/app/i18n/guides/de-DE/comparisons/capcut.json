@@ -569,8 +569,8 @@
       "t": "So speichern Sie Untertitel aus CapCut"
     },
     "alt:capcut:compat.table.takeaway": {
-      "h": "2c518c5a564e",
-      "t": "Nur **Concat** öffnete unsere CapCut-Projekte. Einfache Schnitte blieben erhalten, aber ein Clip mit doppelter Geschwindigkeit verschwand in einem separaten Test."
+      "h": "b4604ede5439",
+      "t": "Nur **Concat** öffnete unsere CapCut-Projekte. Einfache Schnitte blieben erhalten. In einem anderen Projekt verschwand ein Clip mit doppelter Geschwindigkeit."
     },
     "alt:capcut:compat.table.caption": {
       "h": "e5cecd7ddea4",
@@ -729,8 +729,8 @@
       "t": "CapCut verlangte Pro, um stabilisiertes Video zu exportieren. Concat reduzierte das Verwackeln in unserem Export. Kdenlive stabilisierte einen Clip mit simulierter Kamerabewegung durch Zuschneiden und Heranzoomen. Der Warp-Stabilisator von FilmCraft beließ das Verwackeln im Export."
     },
     "cmp:capcut:row:noise.note": {
-      "h": "f9ba974aee14",
-      "t": "CapCut ließ uns „Reduce noise“ einschalten, verlangte beim Export jedoch Pro. Die Tonqualität konnten wir nicht beurteilen. Wir haben weniger Rauschen in Concats Export gemessen. Kdenlive bietet einen Effekt zur Rauschreduzierung. Bei synthetischen Klängen verringerte „DeNoise“ in FilmCraft das Rauschen in den Pausen; echte Sprache wurde dort nicht getestet."
+      "h": "2b08bc899ad7",
+      "t": "CapCut ließ uns „Reduce noise“ einschalten, verlangte beim Export jedoch Pro. Die Tonqualität konnten wir nicht beurteilen. Der Rauschpegel sank in Concats Export. Kdenlive bietet einen Effekt zur Rauschreduzierung. Bei synthetischen Klängen verringerte „DeNoise“ in FilmCraft das Rauschen in den Pausen; echte Sprache wurde dort nicht getestet."
     },
     "cmp:capcut:row:cutout.note": {
       "h": "5a37b993a3c9",
@@ -953,8 +953,8 @@
       "t": "Welche Alternative erstellt Untertitel automatisch?"
     },
     "cmp:capcut:qa[1][1]": {
-      "h": "6ae9da7284f5",
-      "t": "**Concat und Kdenlive haben beide Untertitel auf unserem Mac erstellt.** Laden Sie zuerst ein Sprachmodell herunter. Kdenlive benötigt außerdem sein Speech-to-Text-Plugin. Shotcut bietet ebenfalls einen Modell-Download an.\n\nIn Concat können Sie einen Untertitelstil auswählen, bevor die Wörter auf der Timeline platziert werden. FilmCraft benötigt eine Untertiteldatei oder getippte Untertitel."
+      "h": "449db6aa6b64",
+      "t": "**Concat und Kdenlive können auf dem Mac Untertitel generieren.** Laden Sie zuerst ein Sprachmodell herunter. Kdenlive benötigt außerdem sein Speech-to-Text-Plugin. Shotcut bietet ebenfalls einen Modell-Download an.\n\nIn Concat können Sie einen Untertitelstil auswählen, bevor die Wörter auf der Timeline platziert werden. FilmCraft benötigt eine Untertiteldatei oder getippte Untertitel."
     },
     "cmp:capcut:qa[1][2]": {
       "h": "d9aa5f00e4d7",
