@@ -163,6 +163,15 @@ export const stackeditNotes: StudyClip = {
   alt: "StackEdit with Markdown notes on the left and the formatted page on the right. Both sides scroll to a checklist, where an item gets more text and a check mark. Then the edits are undone and the page scrolls back to the top.",
 };
 
+export const stackeditLivePreview: StudyClip = {
+  src: "/store-preview/guides/stackedit/stackedit-live-preview-clip.mp4?v=ba02ed9215",
+  poster:
+    "/store-preview/guides/stackedit/stackedit-live-preview-clip.webp?v=e587c1a026",
+  width: 1280,
+  height: 800,
+  alt: "A made-up Trail workshop brief open in StackEdit. Typing a Checklist heading and a bold checked task in Markdown on the left renders the formatted heading and checked box live on the right, then restores the start.",
+};
+
 export const readestReader: StudyClip = {
   src: "/store-preview/apps/readest-clip.mp4?v=7e7fcf9dc9",
   poster: "/store-preview/apps/readest-clip.webp?v=bec602d617",
@@ -250,6 +259,14 @@ export const memosExplore: StudyClip = {
   width: 1280,
   height: 800,
   alt: "Memos’ public demo timeline with tags and a calendar on the left. The feed scrolls down to a Point Reyes sunset sketch note and a quote note, then scrolls back to the top.",
+};
+
+export const memosShareList: StudyClip = {
+  src: "/store-preview/guides/memos/memos-share-a-list.mp4?v=6e05c2377f",
+  poster: "/store-preview/guides/memos/memos-share-a-list.webp?v=ab569f81ea",
+  width: 1280,
+  height: 800,
+  alt: "Memos showing a fictional Weekend camping pack list checklist, opening Share and Manage share links, then selecting 7 days in the link expiry menu without creating a link",
 };
 
 export const openpencilCard: StudyClip = {
@@ -371,6 +388,14 @@ export const drawdbEdit: StudyClip = {
   width: 1280,
   height: 800,
   alt: "The made-up Botanic garden schema in drawDB. Expanding the gardens table in the sidebar and clicking Add column adds a fifth row to the table card and raises Problems from 0 to 2, then undoing and collapsing returns the schema to the start.",
+};
+
+export const drawdbSql: StudyClip = {
+  src: "/store-preview/guides/drawdb-review/drawdb-sql.mp4?v=86b50d1f57",
+  poster: "/store-preview/guides/drawdb-review/drawdb-sql.webp?v=a6f09dc080",
+  width: 1280,
+  height: 800,
+  alt: "drawDB web editor importing a fictional PostgreSQL file with three tables and one view, showing Tables (3), Views (0) and Problems 0 with no warning, then clearing back to the blank canvas",
 };
 
 export const openslideNotes: StudyClip = {
@@ -522,6 +547,15 @@ export const opendawPlay: StudyClip = {
   alt: "A made-up eight-note hi-hat pattern in openDAW Studio. Pressing play moves the playhead across the timeline and piano roll while the level meter rises, then playback stops and rewinds to bar one.",
 };
 
+export const opendawEditMelody: StudyClip = {
+  src: "/store-preview/guides/opendaw/opendaw-edit-a-melody.mp4?v=10828d6324",
+  poster:
+    "/store-preview/guides/opendaw/opendaw-edit-a-melody.webp?v=da28787cba",
+  width: 1280,
+  height: 800,
+  alt: "openDAW Studio note editor showing a five-note melody where the middle E3 note is dragged down to C3 while the other notes stay in place, then dragged back to E3",
+};
+
 export const plannotatorComment: StudyClip = {
   src: "/store-preview/apps/plannotator-clip.mp4?v=088f437c1a",
   poster: "/store-preview/apps/plannotator-clip.webp?v=316c9232ba",
@@ -642,6 +676,15 @@ export const svgeditCampground: StudyClip = {
   width: 1280,
   height: 800,
   alt: "A made-up campsite drawing in SVG-Edit 7.5.0. The large green tent is selected and moves right, toward the lake, then back to its place.",
+};
+
+export const svgeditUngroupCurves: StudyClip = {
+  src: "/store-preview/guides/illustrator/svgedit-ungroup-and-curves-clip.mp4?v=6a67e40a3c",
+  poster:
+    "/store-preview/guides/illustrator/svgedit-ungroup-and-curves-clip.webp?v=f79bf98031",
+  width: 1280,
+  height: 800,
+  alt: "A made-up Trail Camp campfire badge in SVG-Edit 7.5.0. Right-clicking ungroups the shapes, dragging the outer flame’s top curve node reshapes the flame, and dragging it back and regrouping restores the start.",
 };
 
 export const opencodeMention: StudyClip = {

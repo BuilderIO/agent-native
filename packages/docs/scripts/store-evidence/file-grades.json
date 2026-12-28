@@ -373,7 +373,7 @@
         "passed": 10,
         "total": 10,
         "label": "Flowcharts opened as editable shapes",
-        "detail": "All 10 published Mermaid files opened as editable boxes and arrows. This is the same sample shown on the Miro page. None of these files came from Lucidchart."
+        "detail": "All 10 published Mermaid files opened as editable boxes and arrows. This is the same sample shown on the Miro page. None of these files came from Lucidchart. Our own Lucidchart exports opened only as pictures, or not at all."
       },
       "Mermaid Live Editor": {
         "method": "open",
@@ -381,7 +381,7 @@
         "passed": 10,
         "total": 10,
         "label": "Flowcharts rendered",
-        "detail": "All 10 published Mermaid files rendered. This is the same sample shown on the Miro page. None of these files came from Lucidchart."
+        "detail": "All 10 published Mermaid files rendered. This is the same sample shown on the Miro page. None of these files came from Lucidchart. Our free Lucidchart account offered no Mermaid export."
       },
       "drawDB": {
         "method": "open",
@@ -389,11 +389,11 @@
         "passed": 5,
         "total": 10,
         "label": "Sample database files opened",
-        "detail": "We selected the matching SQL dialect for each published sample database. Five files opened and five stopped with a syntax error. We didn’t check that every table came across. None of these files came from Lucidchart."
+        "detail": "We selected the matching SQL dialect for each published sample database. Five files opened and five stopped with a syntax error. We didn’t check that every table came across. None of these files came from Lucidchart. drawDB couldn’t use exports from our own Lucidchart diagram."
       }
     },
     "notes": {
-      "draw.io": "We opened 10 published Lucidchart VSDX diagrams in the draw.io 33.0.9 web editor on a Mac. All 14 pages opened with editable objects. We checked page counts, labels ignoring spacing, and the number of attached connectors where the source recorded connections. Eight files passed. In two, draw.io changed straight apostrophes to prime marks. We didn’t check visual layout or send files back to Lucidchart. Separately, 0 of 10 older VDX files opened. Those files don’t count toward the grade."
+      "draw.io": "We opened 10 published Lucidchart VSDX diagrams in the draw.io 33.0.9 web editor on a Mac. All 14 pages opened with editable objects. We checked page counts, labels ignoring spacing, and the number of attached connectors where the source recorded connections. Eight files passed. In two, draw.io changed straight apostrophes to prime marks. We didn’t check visual layout or send files back to Lucidchart. Separately, 0 of 10 older VDX files opened. Those files don’t count toward the grade. Our own two small Lucidchart diagrams, exported as VSDX, also opened as editable shapes."
     }
   },
   "ableton-live": {
@@ -885,7 +885,7 @@
       "PostHog": true
     },
     "notes": {
-      "PostHog": "PostHog imported all 10 events and 5 users and passed 248 property checks, but all 10 events showed the importer’s OS version instead of the visitor’s. Dates matched, but timestamps were 7 ms late. We used our own storage and added the worker by hand. We didn’t test the direct API, PostHog Cloud, groups or repeat imports."
+      "PostHog": "PostHog imported all 10 events and 5 users and passed 248 property checks, but all 10 events showed the importer’s OS version instead of the visitor’s. We used our own storage and added the worker by hand. We didn’t test the direct API, PostHog Cloud, groups or repeat imports."
     },
     "instead": {
       "Umami": "Umami has no way to import Amplitude events"

@@ -2068,7 +2068,7 @@ it("pins every generated separate-tests note across comparisons and reviews and 
       "PowerPoint and DeckCraft’s grades compare PowerPoint for Mac with DeckCraft’s web edition. Google Slides’ grade compares it with the same web edition. PowerPoint and Google Slides weren’t compared directly, so don’t set their grades side by side.",
     warp: "Speed grades here come from two separate tests, so they can’t all be compared with each other. Warp appears in both tests; its grade comes from the one with Ghostty.",
     "google-chrome":
-      "Speed grades here come from two separate tests, so they can’t all be compared with each other. Firefox was tested on Linux, Google Chrome, Brave and Zen on a Mac. Brave and Zen ran in both, and their grades come from the Mac.",
+      "Speed grades here come from two separate tests, so they can’t all be compared with each other. Google Chrome appears in both tests; its grade comes from the one with Brave.",
     datagrip:
       "Speed grades here come from two separate tests, so they can’t all be compared with each other. DataGrip appears in both tests; its grade comes from the one with DBeaver.",
     // oracle-change: Photoshop now has a speed grade from its own Mac test with GIMP and PhotoCraft.

@@ -455,6 +455,10 @@
     "hl:opendaw[1].source": {
       "h": "c129f189b2ed",
       "t": "Hacker News, 2025"
+    },
+    "rev:opendaw:story:edit-a-melody.clip.alt": {
+      "h": "a2813fb82cd3",
+      "t": "openDAW Studio 的音符編輯器顯示了一段五音符旋律，中間的 E3 音符被拖到 C3，而其他音符保持不動，隨後又被拖回 E3"
     }
   }
 }

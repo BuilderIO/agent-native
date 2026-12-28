@@ -415,6 +415,10 @@
     "orig:illustrator:win.alt": {
       "h": "e9645ce91f5f",
       "t": "Adobe Illustrator mit ausgewähltem Segelboot auf einem Plakat zu einem Bergsee und geöffnetem Ebenenpanel"
+    },
+    "rev:svgedit:story:ungroup-and-curves.clip.alt": {
+      "h": "ebbd67f1101c",
+      "t": "Ein fiktives Trail-Camp-Lagerfeuerabzeichen in SVG-Edit 7.5.0. Ein Rechtsklick hebt die Gruppierung der Formen auf, das Ziehen des oberen Kurvenknotens der äußeren Flamme verformt die Flamme, und das Zurückziehen samt erneutem Gruppieren stellt den Ausgangszustand wieder her."
     }
   }
 }

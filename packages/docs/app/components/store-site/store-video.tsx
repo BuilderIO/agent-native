@@ -116,7 +116,7 @@ export function StoreVideo({
           element.requestVideoFrameCallback(() => setCovered(!element.paused));
       },
       () => setPicture(element.src),
-      element.closest("[data-guide-motion]") ? joinPlayback : undefined,
+      joinPlayback,
     );
     return () => {
       detach?.();

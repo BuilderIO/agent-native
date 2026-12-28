@@ -246,7 +246,7 @@ export const lucidchart: GuideData = {
         id: "visio",
         name: "Open and save Visio files",
         values: ["partial", "missing", "missing", "missing", "partial"],
-        note: "Free Lucidchart can open a Visio file. Editing it or saving one needs a paid plan. For draw.io, choose VSDX. All 10 VSDX files opened in our test, and all 10 older VDX files were rejected.",
+        note: "Free Lucidchart can open a Visio file. Editing it or saving one needs a paid plan. Our new free account could still download Visio files in December 2026. For draw.io, choose VSDX. All 10 VSDX files opened in our test, and all 10 older VDX files were rejected.",
         sources: [
           "https://help.lucid.co/hc/en-us/articles/360056903132-Lucid-Plans",
           "https://plus.excalidraw.com/pricing",
@@ -433,7 +433,7 @@ export const lucidchart: GuideData = {
     ],
     [
       "Can I open my Lucidchart files in a free app?",
-      "**draw.io can import Lucidchart JSON, but that file can be hard to get.** Its makers recommend copying and pasting the diagram with keyboard shortcuts. Lucid says an AI assistant connected to Lucidchart can turn a diagram into Mermaid text, which you could paste into Mermaid Live Editor or Excalidraw. We haven’t tested copying into draw.io or converting diagrams to Mermaid. Otherwise, save finished diagrams as PDF or SVG and redraw the ones you still change. Lucidchart exports SQL without relationships and drawDB reads SQL, but we haven’t verified the transfer.",
+      "**draw.io can import Lucidchart JSON, but that file can be hard to get.** Its makers recommend copying and pasting the diagram with keyboard shortcuts. Lucid says an AI assistant connected to Lucidchart can turn a diagram into Mermaid text, which you could paste into Mermaid Live Editor or Excalidraw. Our two small diagrams exported as VSDX opened in draw.io as editable shapes. We haven’t tested copying into draw.io or converting diagrams to Mermaid. Otherwise, save finished diagrams as PDF or SVG and redraw the ones you still change. Lucid says its SQL export leaves out relationships, and our free account gave no SQL file drawDB could use.",
       "How to move Lucidchart diagrams to draw.io",
       "https://www.drawio.com/docs/manual/import/lucidchart-import/",
     ],

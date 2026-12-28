@@ -455,6 +455,10 @@
     "hl:opendaw[1].source": {
       "h": "c129f189b2ed",
       "t": "Hacker News, 2025"
+    },
+    "rev:opendaw:story:edit-a-melody.clip.alt": {
+      "h": "a2813fb82cd3",
+      "t": "openDAW Studioのノートエディターに5音のメロディが表示され、中央のE3音が他の音はそのままにC3までドラッグされ、その後E3に戻されます"
     }
   }
 }

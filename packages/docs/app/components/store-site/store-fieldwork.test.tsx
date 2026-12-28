@@ -320,19 +320,24 @@ it.each([
     expect(run.tasks.map(({ ms }) => ms.length)).toEqual([6, 6]);
 });
 
-it("scores Firefox on Linux and keeps the original Mac browser grades", () => {
+it("scores Firefox on the second Mac and keeps the original Mac browser grades", () => {
   const guide = alternatives.find((page) => page.slug === "google-chrome");
   const brave = reviews.find((item) => item.id === "brave");
   assert(guide && brave);
-  const { originalScores, rows } = guideScores(guide);
+  const { originalScores, rows, fieldwork } = guideScores(guide);
   const speed = (id: string) => rows.find((row) => row.id === id)?.performance;
   expect(originalScores.performance).toBeCloseTo(50.495, 3);
   expect(speed("brave")).toBeCloseTo(49.326, 3);
   expect(speed("zen")).toBe(100);
   expect(speed("firefox")).toBe(100);
-  const { trials, score } = reviewReport(brave);
+  const { score } = reviewReport(brave);
   expect(score.performance).toEqual(speed("brave"));
-  expect(trials[1]?.runs.map((run) => run.app)).toEqual([
+  // oracle-change: The Linux runs are now ungraded.
+  const [mac, linux] = fieldwork?.additionalTrials ?? [];
+  expect(mac.graded).toBe(true);
+  expect(mac.timesOnly).toEqual(["Google Chrome", "Zen"]);
+  expect(linux.graded).toBeFalsy();
+  expect(linux.runs.map((run) => run.app)).toEqual([
     "Firefox",
     "Brave",
     "Zen",
@@ -346,12 +351,12 @@ it("keeps Figma viewing separate from the three editing grades", () => {
   assert(guide);
   const { originalScores, rows, fieldwork } = guideScores(guide);
   // oracle-change: Allow 100 ms for each repeated action in the measured total.
-  expect(originalScores.performance).toBeCloseTo(74.89027, 4);
+  expect(originalScores.performance).toBeCloseTo(74.22043, 4);
   const viewing = fieldwork?.additionalTrials?.at(0);
   assert(viewing?.apart);
   const [figma, figcraft] = speedRatios(["Figma", "FigCraft"], viewing);
   assert(figma && figcraft);
-  expect(100 / figma).toBeCloseTo(74.89027, 4);
+  expect(100 / figma).toBeCloseTo(74.22043, 4);
   expect(100 / figcraft).toBeCloseTo(100, 4);
   const speed = (id: string) => rows.find((row) => row.id === id)?.performance;
   expect(speed("figcraft")).toBe(100);
@@ -445,22 +450,20 @@ it("uses all five and seven PDF rounds and retains the separate seating chart gr
   expect(old?.gradeNotes?.["draw.io"]).toContain("Without round one");
 });
 
-// oracle-change: Both clocks in the 1,600-table test stopped before the page was usable.
-it("uses only the completed 2,000-table comparison for database diagrams", () => {
+// oracle-change: The new three-app test includes the wait for a usable page.
+it("grades three diagram editors on the same 1,600 tables", () => {
   const guide = alternatives.find((page) => page.slug === "dbdiagram-io");
   assert(guide);
   const { originalScores, rows, fieldwork } = guideScores(guide);
-  expect(originalScores.performance).toBeNull();
+  expect(originalScores.performance).toBeCloseTo(74.4, 1);
   expect(fieldwork?.additionalTrials ?? []).toHaveLength(0);
   const speed = (id: string) => rows.find((row) => row.id === id)?.performance;
   const summary = fieldwork?.trial?.summary;
-  expect(speed("drawdb")).toBeCloseTo(68.29, 2);
-  expect(speed("chartdb")).toBeCloseTo(55.6566, 2);
-  expect(summary).toContain(
-    "ChartDB was quicker only after importing the SQL file",
-  );
+  expect(speed("drawdb")).toBeCloseTo(19.3, 1);
+  expect(speed("chartdb")).toBeCloseTo(38.3, 1);
+  expect(summary).toContain("ChartDB was ready first after renaming");
   expect(summary).toContain("Smaller diagrams may behave differently.");
-  expect(summary).not.toContain("1,600");
+  expect(summary).toContain("1,600");
 });
 
 // oracle-change: The Mac trial now grades Outlook and Thunderbird separately from MailCraft on Linux.

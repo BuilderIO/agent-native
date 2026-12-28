@@ -415,6 +415,10 @@
     "orig:illustrator:win.alt": {
       "h": "e9645ce91f5f",
       "t": "Adobe Illustrator，畫面顯示山湖海報上選取了一艘帆船，圖層面板已開啟"
+    },
+    "rev:svgedit:story:ungroup-and-curves.clip.alt": {
+      "h": "ebbd67f1101c",
+      "t": "在 SVG-Edit 7.5.0 中開啟的虛構 Trail Camp 營火徽章。按右鍵會取消形狀群組，拖曳外層火焰頂部的曲線節點可重塑火焰形狀，拖回原位並重新群組後即可恢復初始狀態。"
     }
   }
 }

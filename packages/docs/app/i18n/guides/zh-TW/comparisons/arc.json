@@ -809,12 +809,12 @@
       "t": "Zen 向下捲動一篇關於行道樹的文章，來到溫度圖表，然後再向上捲回頂端。"
     },
     "cmp:arc:row:netflix-and-other-protected-video.reasons.why[0]": {
-      "h": "7929e3e4a0a5",
-      "t": "已停運；新安裝無法進入"
+      "h": "9c4839f2497c",
+      "t": "Arc 已停運"
     },
     "cmp:arc:row:your-arc-spaces-imported.reasons.why[0]": {
-      "h": "b3a763fd224a",
-      "t": "不適用於 Arc"
+      "h": "9c4839f2497c",
+      "t": "Arc 已停運"
     }
   }
 }

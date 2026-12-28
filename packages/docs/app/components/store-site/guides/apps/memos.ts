@@ -1,4 +1,5 @@
 import { appleNotesPerformance } from "../apple-notes-performance";
+import { memosShareList } from "../clips";
 import type { AppGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -222,6 +223,7 @@ export const memos: AppGuide = {
           ],
         },
       ],
+      clip: memosShareList,
     },
   ],
   studies: {},

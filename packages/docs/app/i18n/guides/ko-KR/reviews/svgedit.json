@@ -415,6 +415,10 @@
     "orig:illustrator:win.alt": {
       "h": "e9645ce91f5f",
       "t": "산속 호수 포스터에서 돛단배를 선택하고 레이어 패널을 연 Adobe Illustrator 화면"
+    },
+    "rev:svgedit:story:ungroup-and-curves.clip.alt": {
+      "h": "ebbd67f1101c",
+      "t": "SVG-Edit 7.5.0에 열린 가상의 Trail Camp 캠프파이어 배지입니다. 오른쪽 클릭으로 도형 그룹을 해제하고, 바깥쪽 불꽃의 위쪽 곡선 노드를 드래그하면 불꽃 모양이 바뀌며, 다시 제자리로 끌어와 그룹을 묶으면 처음 상태로 돌아갑니다."
     }
   }
 }

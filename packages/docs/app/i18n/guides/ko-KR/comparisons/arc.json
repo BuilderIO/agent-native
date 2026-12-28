@@ -809,12 +809,12 @@
       "t": "Zen은 가로수에 관한 기사를 기온 차트까지 아래로 스크롤한 뒤 다시 위쪽으로 돌아갑니다."
     },
     "cmp:arc:row:netflix-and-other-protected-video.reasons.why[0]": {
-      "h": "7929e3e4a0a5",
-      "t": "종료됨, 새로 설치하면 들어갈 수 없음"
+      "h": "9c4839f2497c",
+      "t": "Arc는 종료되었습니다"
     },
     "cmp:arc:row:your-arc-spaces-imported.reasons.why[0]": {
-      "h": "b3a763fd224a",
-      "t": "Arc에는 해당 없음"
+      "h": "9c4839f2497c",
+      "t": "Arc는 종료되었습니다"
     }
   }
 }
