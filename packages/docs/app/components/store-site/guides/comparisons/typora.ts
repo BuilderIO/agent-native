@@ -327,7 +327,7 @@ export const typora: GuideData = {
     ],
     [
       "Will a whole novel slow down my typing?",
-      "**It didn’t in any of the three apps.** We opened *Moby-Dick* as one file on an M4 Mac. In Typora, MarkText and Zettlr, each letter we typed in the middle appeared in under an eighth of a second. Searching for a word near the end took about a quarter of a second or less.",
+      "**It didn’t in any of the three apps.** We opened Moby-Dick as one file on an M4 Mac. In Typora, MarkText and Zettlr, each letter we typed in the middle appeared in under an eighth of a second. Searching for a word near the end took about a quarter of a second or less.",
       "How we timed it",
       "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/typora-zettlr-mac/whole-novel.md",
     ],
