@@ -68,7 +68,7 @@ export const superProductivity: AppGuide = {
           app: "Repeating tasks written in English",
           cells: [
             { status: "partial", text: "Most keep repeating" },
-            "This covers English repeats. We haven’t verified it with a Todoist account.",
+            "Our repeating task kept its schedule. The importer’s guide covers repeats written in English.",
           ],
         },
         {
@@ -76,11 +76,11 @@ export const superProductivity: AppGuide = {
           cells: [
             {
               status: "verified",
-              text: "Listed in its import guide",
+              text: "Tasks imported",
               source:
                 "https://super-productivity.com/docs/how-to/import-from-todoist/",
             },
-            "We haven’t moved a real account. The list of what transfers comes from Super Productivity’s guide.",
+            "Super Productivity brought over our six tasks and one subtask, including due dates, a repeating schedule and a note.",
           ],
         },
       ],
@@ -344,7 +344,7 @@ export const superProductivity: AppGuide = {
   },
   method: [
     [
-      "Our description of Super Productivity comes from its guides, the Agent-Native local build notes and user reports on the Linux app store, Bluesky, Lemmy and the Mac App Store. We haven’t moved a real Todoist account.",
+      "We imported a test project from Todoist into Super Productivity 20.3.2 on a Mac. We also used the app’s guides, the Agent-Native local build notes and user reports on the Linux app store, Bluesky, Lemmy and the Mac App Store.",
     ],
   ],
 };

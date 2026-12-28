@@ -183,8 +183,9 @@ export const todoist: GuideData = {
           "https://www.todoist.com/importer/microsoft-todo",
           "https://super-productivity.com/docs/how-to/import-from-todoist/",
           "https://vikunja.io/help/import-and-export/",
+          "https://vikunja.io/docs/setup-todoist-migration/",
         ],
-        note: "Todoist opens CSV files and Microsoft To Do lists. The other two also have a Todoist importer.",
+        note: "Todoist accepts CSV files and lists from Microsoft To Do. Super Productivity imported our Todoist tasks directly. Self-hosted Vikunja requires setup for direct import.",
       },
       {
         id: "widget",
@@ -348,7 +349,7 @@ export const todoist: GuideData = {
     ],
     [
       "Can I move my tasks out of Todoist?",
-      "**Both apps offer Todoist importers**, though we haven’t moved a real account. Super Productivity needs a key from Todoist’s settings and can’t read CSV files.\n\nA CSV copy is still useful for your records. If you import it into Vikunja, check recurring tasks for missing dates.",
+      "**Use the direct importer in Super Productivity.** It needs a key from Todoist’s settings and can’t read CSV files. Our tasks, dates and subtask came across.\n\nOn a self-hosted server, Vikunja’s Todoist importer is off by default. The server administrator needs to register it with Todoist and enable it. Our CSV import lost four of six due dates.",
       "How to switch from Todoist to Super Productivity",
       "https://super-productivity.com/compare/todoist-vs-super-productivity/",
     ],
@@ -368,5 +369,5 @@ export const todoist: GuideData = {
   takeaway:
     "**Switch to Super Productivity** if you bill by the hour, lose track of your day or want more than a list.\n\n**Switch to Vikunja** if you share projects and want them on your own server.\n\n**Who should stay with Todoist?** Stay if you add most tasks from your phone, or if family and coworkers already share lists with you. Those are the hard parts to replace. If the free plan does the job, there’s nothing to gain by leaving.",
   method:
-    "Our description of Super Productivity comes from its guides. We used Vikunja 2.9.1 in a browser on a Mac, on our own local copy with made-up tasks. What we say about its sharing, paid hosting, email reminders and phone apps comes from its maker’s pages. What we say about importing a CSV file comes from two rows we made in Todoist’s layout, not a file saved by Todoist. The exhibition in our Vikunja pictures is a sample plan. We signed in to Todoist to time importing a project, opening a task and completing tasks. For the feature table, we used its help and pricing pages and accounts from people who use it. We haven’t moved a real Todoist account either. Each app’s guide describes its Todoist importer. Prices come from each maker’s own pages.\n\nEach report is one person describing their own use. Each app’s sources are listed with its reports. The reports show patterns, not what everyone thinks. The score counts praise as one and mixed feelings as half, so 100 would mean praise from everyone. An app only gets a grade once we have 3 reports about it, and lists of bug reports never count, because people go there when something breaks.",
+    "On a Mac, we imported a test project from Todoist into Super Productivity 20.3.2 and its CSV export into self-hosted Vikunja 2.9.1. We mapped the columns manually and compared tasks, dates, priorities and subtasks. We also tried a separate two-row sample with a repeating date in Vikunja. We didn’t test Vikunja’s direct Todoist importer. We checked the apps’ guides and pricing pages for plan limits and features we couldn’t try. The exhibition in our pictures is a sample plan.\n\nEach report is one person describing their own use. Each app’s sources are listed with its reports. The reports show patterns, not what everyone thinks. The score counts praise as one and mixed feelings as half, so 100 would mean praise from everyone. An app only gets a grade once we have 3 reports about it, and lists of bug reports never count, because people go there when something breaks.",
 };

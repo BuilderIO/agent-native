@@ -12,7 +12,7 @@ export const todoistAlternatives: AlternativesGuide = {
   quickTake:
     "Choose **Super Productivity** to bill by the hour and plan around estimates. Use **Vikunja** for shared projects on your own server. Keep **Todoist** for phone-first lists already shared.",
   overview:
-    "Super Productivity adds a timer and a plan for each day, and keeps your tasks on your own devices. Vikunja supports shared projects with other people.\n\nBoth offer Todoist importers, though we haven’t moved a real account, and our small Vikunja CSV check dropped a repeating date without warning.",
+    "Super Productivity adds a timer and a plan for each day, and keeps your tasks on your own devices. Vikunja supports shared projects with other people.\n\nSuper Productivity kept our due dates when we imported directly from Todoist. Vikunja lost four of six dates when we used a CSV file.",
   original: {
     intro:
       "Todoist turns a plain typed sentence into **a repeating task with the date already set**.",
@@ -238,10 +238,11 @@ export const todoistAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Can Vikunja import my Todoist account?",
-            a: "Yes, but on your own server the Todoist option starts switched off, and whoever runs the server must turn it on with a key from Todoist’s developer site. Vikunja also imports CSV files; set the title and due-date columns first, or tasks arrive untitled and dateless.",
+            a: "On a self-hosted server, Vikunja’s Todoist importer is off by default. The server administrator needs to register it with Todoist and enable it. We tried CSV instead. Even after we matched the columns, some due dates disappeared and priorities were reversed.",
             sources: [
               ["Vikunja’s guide", "https://vikunja.io/docs/config-options/"],
               ["Vikunja’s guide", "https://vikunja.io/help/import-and-export/"],
+              ["Todoist setup", "https://vikunja.io/docs/setup-todoist-migration/"],
             ],
           },
           {
@@ -267,28 +268,28 @@ export const todoistAlternatives: AlternativesGuide = {
     heading: "Can I bring my Todoist projects and tasks?",
     table: {
       takeaway:
-        "**Check repeating dates after a CSV import into Vikunja.** They can disappear without warning. Neither importer has been verified with a real Todoist account here.",
+        "**Try a small project before moving everything.** Super Productivity kept our subtask under its parent. Vikunja’s CSV import broke that link.",
       columns: ["Todoist import", "CSV import", "What to expect"],
       rows: [
         {
           app: "Super Productivity",
           cells: [
-            { status: "partial", text: "Importer offered" },
+            { status: "partial", text: "Tasks imported" },
             { status: "missing", text: "Can’t read CSV files" },
-            "Super Productivity says open tasks, labels and due dates come across. **Sections, reminders and attached files stay behind**.",
+            "Our tasks and dates came across. **Sections, reminders and attachments stay behind**, according to the import guide.",
           ],
         },
         {
           app: "Vikunja",
           cells: [
-            { status: "partial", text: "Importer offered" },
-            { status: "partial", text: "Columns decide the result" },
-            "On your own server the Todoist option starts switched off. For CSV files, map the columns yourself or **tasks can arrive untitled and without dates**.",
+            { status: "partial", text: "Setup required" },
+            { status: "partial", text: "Some dates lost" },
+            "The server administrator must set up direct import. With CSV, **check dates and priorities** even if you mapped the columns yourself.",
           ],
         },
       ],
     },
-    body: "**A task due “every Friday” lost both its date and its repeat in Vikunja.** The two-row CSV import gave no warning. We haven’t transferred a real Todoist account into either app.",
+    body: "**Seven tasks became eleven rows in Vikunja.** Only two of six due dates survived, and the priorities were reversed. We didn’t test Vikunja’s direct Todoist importer.",
     evidence: {
       label: "Vikunja’s guide to import and export",
       href: "https://vikunja.io/help/import-and-export/",
