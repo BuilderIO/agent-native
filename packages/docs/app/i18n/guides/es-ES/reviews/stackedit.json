@@ -25,8 +25,8 @@
       "t": "¿Qué tal se compara StackEdit con Typora?"
     },
     "rev:stackedit:body": {
-      "h": "7b8474c22613",
-      "t": "Typora sustituye los símbolos de Markdown por formato mientras escribe en una sola página. **StackEdit ofrece dos paneles.**\n\n**Con StackEdit es más fácil detectar errores, porque el texto que escribe permanece visible junto a la página terminada.** Ambos paneles se desplazan a la vez.\n\nSi los símbolos le distraen, Typora resulta más despejado."
+      "h": "54bcd56c6e23",
+      "t": "Typora convierte Markdown en formato mientras escribes. En StackEdit, **tu Markdown y la página terminada se desplazan lado a lado.**\n\nEso facilita detectar un símbolo que falta. Si prefieres ocultar los símbolos mientras escribes, Typora se siente más tranquilo."
     },
     "rev:stackedit:result": {
       "h": "7c8b963a05e9",
@@ -329,8 +329,8 @@
       "t": "para notas enlazadas, si no le importa que sea de código abierto"
     },
     "orig:typora:perf.summary": {
-      "h": "cec9c8690a37",
-      "t": "En un Mac, **Zettlr fue más rápido al cortar casi todo un libro y al guardarlo como PDF, y Typora fue más rápido al guardarlo como página web.** El corte tardó unos 1,86 segundos en Typora y 0,24 en Zettlr. El PDF tardó unos 6,2 segundos en Typora y 3,7 en Zettlr, y la página web (HTML) unos 1,9 en Typora y 2,8 en Zettlr. Ambas aplicaciones conservaron cada letra del libro en ambas exportaciones."
+      "h": "215d3e493ee7",
+      "t": "En un Mac, **Zettlr cortó casi un libro entero en aproximadamente una octava parte del tiempo que tardó Typora.** Zettlr también guardó el libro como PDF más rápido, mientras que Typora terminó antes la página web (HTML)."
     },
     "orig:typora:perf.scope": {
       "h": "741bb8d2cbe8",
@@ -369,12 +369,12 @@
       "t": "La nota de velocidad de StackEdit lo compara con Zettlr en un Mac. Typora no formaba parte de esta prueba."
     },
     "rev:stackedit:perf": {
-      "h": "7a5aadbd63d0",
-      "t": "**Zettlr terminó antes las tres ediciones.** Pegar el documento tardó 1,53 segundos en StackEdit y 0,23 en Zettlr. Reemplazar una palabra en 5.881 lugares tardó 2,95 segundos en StackEdit y 0,41 en Zettlr. Deshacer ese cambio tardó 2,07 segundos y 0,36 segundos, respectivamente. El tiempo de StackEdit incluye actualizar la vista previa con formato junto al texto."
+      "h": "97222351252a",
+      "t": "**Zettlr terminó las tres ediciones en menos de medio segundo cada una.** La mayor diferencia apareció al reemplazar una palabra en 5,881 lugares. StackEdit necesitó casi tres segundos para actualizar el texto y la vista previa con formato junto a él. Deshacer el cambio tomó otros dos segundos."
     },
     "rev:stackedit:perfText.summary": {
-      "h": "7a5aadbd63d0",
-      "t": "**Zettlr terminó antes las tres ediciones.** Pegar el documento tardó 1,53 segundos en StackEdit y 0,23 en Zettlr. Reemplazar una palabra en 5.881 lugares tardó 2,95 segundos en StackEdit y 0,41 en Zettlr. Deshacer ese cambio tardó 2,07 segundos y 0,36 segundos, respectivamente. El tiempo de StackEdit incluye actualizar la vista previa con formato junto al texto."
+      "h": "97222351252a",
+      "t": "**Zettlr terminó las tres ediciones en menos de medio segundo cada una.** La mayor diferencia apareció al reemplazar una palabra en 5,881 lugares. StackEdit necesitó casi tres segundos para actualizar el texto y la vista previa con formato junto a él. Deshacer el cambio tomó otros dos segundos."
     },
     "rev:stackedit:perfText.scope": {
       "h": "431cf2d0bd13",
@@ -433,8 +433,8 @@
       "t": "Hacker News, 2017"
     },
     "rev:stackedit:story:preview-in-stackedit.b[3].t[0]": {
-      "h": "bdd4fba06f0a",
-      "t": "En un archivo importado, los cuatro diagramas de Mermaid se quedaron como código. Typora encaja mejor si guardas imágenes junto a tu texto."
+      "h": "2a24303e42b9",
+      "t": "Importar un archivo existente dio un resultado distinto. Los cuatro diagramas Mermaid que contenía aparecieron como código."
     },
     "rev:stackedit:story:preview-while-you-write.b[1].img[0].alt": {
       "h": "b5ec70e6da8d",
@@ -449,8 +449,8 @@
       "t": "StackEdit mostrando nuestras notas ficticias sobre el cuidado de las plántulas, con un gráfico sencillo de Mermaid representado como un diagrama ramificado en la vista previa junto a su código fuente en Markdown"
     },
     "rev:stackedit:story:preview-in-stackedit.b[2].t[0]": {
-      "h": "074a5d90f085",
-      "t": "Un diagrama de Mermaid que escribimos en StackEdit apareció junto al código."
+      "h": "0e8184dbaadc",
+      "t": "Este diagrama Mermaid apareció en la vista previa cuando escribimos su código directamente en StackEdit."
     },
     "rev:stackedit:story:preview-in-stackedit.credit[0]": {
       "h": "37c41163c42a",

@@ -25,8 +25,8 @@
       "t": "Typora와 비교하면 StackEdit은 어떤가요?"
     },
     "rev:stackedit:body": {
-      "h": "7b8474c22613",
-      "t": "Typora는 한 페이지에서 입력하는 동안 Markdown 기호를 서식으로 바꿉니다. **StackEdit은 대신 두 개의 창을 보여 줍니다.**\n\n**입력한 내용이 완성된 페이지 옆에 그대로 보여서 StackEdit에서는 실수를 더 쉽게 찾을 수 있습니다.** 두 창은 함께 스크롤됩니다.\n\n기호가 거슬린다면 Typora가 더 깔끔합니다."
+      "h": "54bcd56c6e23",
+      "t": "Typora는 입력하는 대로 Markdown을 서식으로 바꿉니다. StackEdit에서는 **Markdown과 완성된 페이지가 나란히 스크롤됩니다.**\n\n그래서 빠져 있는 기호를 찾기 더 쉽습니다. 쓰는 동안 기호를 숨기고 싶다면 Typora가 더 차분하게 느껴집니다."
     },
     "rev:stackedit:result": {
       "h": "7c8b963a05e9",
@@ -329,8 +329,8 @@
       "t": "오픈 소스가 중요하지 않다면, 연결된 메모를 쓰기에 좋습니다"
     },
     "orig:typora:perf.summary": {
-      "h": "cec9c8690a37",
-      "t": "Mac에서 **Zettlr는 책 한 권 분량을 거의 전부 잘라내고 PDF로 저장하는 데 더 빨랐고, Typora는 웹 페이지로 저장하는 데 더 빨랐습니다.** 잘라내기는 Typora에서 약 1.86초, Zettlr에서 0.24초가 걸렸습니다. PDF는 Typora에서 약 6.2초, Zettlr에서 3.7초가 걸렸고, 웹 페이지(HTML)는 Typora에서 약 1.9초, Zettlr에서 2.8초가 걸렸습니다. 두 앱 모두 두 내보내기 형식에서 책의 모든 글자를 그대로 유지했습니다."
+      "h": "215d3e493ee7",
+      "t": "Mac에서는 **Zettlr이 Typora가 쓴 시간의 약 8분의 1 만에 책 거의 전체를 잘랐습니다.** Zettlr은 책을 PDF로 저장하는 데도 더 빨랐고 Typora는 웹 페이지(HTML)를 더 빨리 완료했습니다."
     },
     "orig:typora:perf.scope": {
       "h": "741bb8d2cbe8",
@@ -369,12 +369,12 @@
       "t": "StackEdit의 속도 등급은 Mac에서 Zettlr과의 비교입니다. Typora는 이 테스트에 포함되지 않았습니다."
     },
     "rev:stackedit:perf": {
-      "h": "7a5aadbd63d0",
-      "t": "**Zettlr가 세 가지 편집 작업을 모두 더 빨리 마쳤습니다.** 문서 붙여넣기는 StackEdit에서 1.53초, Zettlr에서 0.23초가 걸렸습니다. 5,881곳의 단어를 바꾸는 데는 StackEdit에서 2.95초, Zettlr에서 0.41초가 걸렸습니다. 그 변경을 실행 취소하는 데는 각각 2.07초와 0.36초가 걸렸습니다. StackEdit의 시간에는 텍스트 옆의 서식이 적용된 미리 보기를 업데이트하는 시간이 포함됩니다."
+      "h": "97222351252a",
+      "t": "**Zettlr은 편집 세 가지를 모두 각각 0.5초 미만에 마쳤습니다.** 가장 큰 차이는 5,881곳에서 단어를 교체할 때였습니다. StackEdit은 텍스트와 옆의 서식 있는 미리보기를 업데이트하는 데 거의 3초가 필요했습니다. 변경을 되돌리는 데 또 2초가 걸렸습니다."
     },
     "rev:stackedit:perfText.summary": {
-      "h": "7a5aadbd63d0",
-      "t": "**Zettlr가 세 가지 편집 작업을 모두 더 빨리 마쳤습니다.** 문서 붙여넣기는 StackEdit에서 1.53초, Zettlr에서 0.23초가 걸렸습니다. 5,881곳의 단어를 바꾸는 데는 StackEdit에서 2.95초, Zettlr에서 0.41초가 걸렸습니다. 그 변경을 실행 취소하는 데는 각각 2.07초와 0.36초가 걸렸습니다. StackEdit의 시간에는 텍스트 옆의 서식이 적용된 미리 보기를 업데이트하는 시간이 포함됩니다."
+      "h": "97222351252a",
+      "t": "**Zettlr은 편집 세 가지를 모두 각각 0.5초 미만에 마쳤습니다.** 가장 큰 차이는 5,881곳에서 단어를 교체할 때였습니다. StackEdit은 텍스트와 옆의 서식 있는 미리보기를 업데이트하는 데 거의 3초가 필요했습니다. 변경을 되돌리는 데 또 2초가 걸렸습니다."
     },
     "rev:stackedit:perfText.scope": {
       "h": "431cf2d0bd13",
@@ -433,8 +433,8 @@
       "t": "Hacker News, 2017"
     },
     "rev:stackedit:story:preview-in-stackedit.b[3].t[0]": {
-      "h": "bdd4fba06f0a",
-      "t": "가져온 파일에서는 Mermaid 다이어그램 네 개 모두 코드로 남았습니다. 글을 쓰면서 그림을 옆에 두는 환경이라면 Typora가 더 잘 맞습니다."
+      "h": "2a24303e42b9",
+      "t": "기존 파일을 가져오면 결과가 달랐습니다. 그 파일의 Mermaid 다이어그램 4개가 모두 코드로 나타났습니다."
     },
     "rev:stackedit:story:preview-while-you-write.b[1].img[0].alt": {
       "h": "b5ec70e6da8d",
@@ -449,8 +449,8 @@
       "t": "Markdown 소스 옆 미리보기에서 가지형 다이어그램으로 렌더링된 간단한 Mermaid 그래프와 함께 가상의 묘목 관리 노트를 보여 주는 StackEdit"
     },
     "rev:stackedit:story:preview-in-stackedit.b[2].t[0]": {
-      "h": "074a5d90f085",
-      "t": "StackEdit에 입력한 Mermaid 다이어그램이 코드 옆에 나타났습니다."
+      "h": "0e8184dbaadc",
+      "t": "StackEdit에 코드를 직접 쓸 때 이 Mermaid 다이어그램이 미리보기에 나타났습니다."
     },
     "rev:stackedit:story:preview-in-stackedit.credit[0]": {
       "h": "37c41163c42a",

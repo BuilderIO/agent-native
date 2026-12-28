@@ -749,8 +749,8 @@
       "t": "Mac에서 Photoshop, GIMP, PhotoCraft"
     },
     "cmp:photoshop:add[1].summary": {
-      "h": "d1b3791f5321",
-      "t": "**Photoshop이 세 가지 작업 모두 가장 빨랐습니다.** PNG를 쓰는 데 0.6초가 걸렸고, GIMP는 1.4초, PhotoCraft는 2.0초였습니다. GIMP와 PhotoCraft는 비슷한 시간에 파일을 열었습니다. 크기 조정은 PhotoCraft가 GIMP보다 빨랐습니다."
+      "h": "9c70f861e1d1",
+      "t": "**Photoshop이 세 가지 작업 모두에서 가장 빨랐습니다.** Photoshop은 무료 앱 어느 쪽보다 절반도 안 되는 시간에 PNG를 내보냈습니다. GIMP와 PhotoCraft 웹 에디션은 PSD를 거의 같은 속도로 열었습니다. PhotoCraft는 크기를 바꾸는 데 더 빨랐고 GIMP는 내보내는 데 더 빨랐습니다."
     },
     "cmp:photoshop:add[1].method": {
       "h": "98f7df8949f2",

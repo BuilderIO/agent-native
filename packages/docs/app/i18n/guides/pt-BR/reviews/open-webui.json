@@ -637,8 +637,8 @@
       "t": "Open WebUI com uma imagem de telescópio anexada a um chat e o rótulo de galeria sugerido pelo modelo"
     },
     "rev:open-webui:perf": {
-      "h": "4829ca7179ff",
-      "t": "Em quanto tempo você pode começar a digitar ou alternar entre conversas longas? É isso que a nota de velocidade cobre. Ela não diz nada sobre quanto tempo a IA leva para responder. O servidor local do Open WebUI já estava em execução quando iniciamos o Chrome. Iniciar o servidor também elevou o tempo mediano de inicialização para 5.51 segundos."
+      "h": "e98acd868e2d",
+      "t": "Em quanto tempo você pode começar a digitar ou alternar entre conversas longas? É isso que a nota de velocidade cobre. Ela não diz nada sobre quanto a IA leva para responder. O servidor local do Open WebUI já estava rodando quando lançamos o Chrome. Iniciá-lo do zero levou a espera típica para cerca de cinco segundos e meio."
     },
     "rev:open-webui:story:bring-chats.heading": {
       "h": "052ac4b4189f",

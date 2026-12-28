@@ -513,8 +513,8 @@
       "t": "Univer 付費版加了什麼"
     },
     "alt:excel:compat.table.caption": {
-      "h": "a0e13e8149a1",
-      "t": "每款應用程式我們完成了 20 本工作簿。"
+      "h": "de9b20262eed",
+      "t": "每個數字都表示 20 個試算表中有多少個通過了該項檢查。"
     },
     "alt:excel:compat.table.col[0]": {
       "h": "530928c6328b",
@@ -829,8 +829,8 @@
       "t": "Hacker News, 2024"
     },
     "cmp:excel:trial.scope": {
-      "h": "8b552bd78235",
-      "t": "我們在同一台 Mac 上，使用 Excel、LibreOffice Calc 和 GridCraft，評估重新計算、篩選、排序、重新整理樞紐分析表，以及儲存大型活頁簿的速度。"
+      "h": "f39647f3eff4",
+      "t": "同一台 Mac 上的 Excel、LibreOffice Calc 和 GridCraft · 重新計算、篩選、排序、PivotTable 更新和存檔"
     },
     "cmp:excel:trial.metric": {
       "h": "32b032c53ddb",
@@ -897,8 +897,8 @@
       "t": "**輸入產品代碼可能會改變內容。**五款應用程式都刪除了 00123 開頭的零。\n\nExcel for Mac 將 MAR1 和 1-2 視為日期，Calc 則將兩者保留為文字。GenOffice Sheets、GridCraft 網頁編輯器和 Univer 只將 1-2 轉換成日期，即使 Univer 仍顯示為 1-2。\n\n在 GridCraft 網頁編輯器和 Univer 中，前面加上單引號，就能讓 1-2 和 00123 維持原樣。"
     },
     "cmp:excel:qa[2][2]": {
-      "h": "b5c5a862d815",
-      "t": "我們如何測試檔案"
+      "h": "fadbb8bb46c5",
+      "t": "試算表檢查與結果"
     },
     "cmp:excel:qa[3][0]": {
       "h": "0567b929395d",
@@ -921,8 +921,8 @@
       "t": "**儲存的檔案在 Excel 中開啟時，版面可能會不同。** 表格計算的是同時保留我們的編輯，並在兩款應用程式中都外觀正確的複本數量。\n\n這些複本來自 GridCraft 網頁版、Calc 中的指令碼，以及 GenOffice Sheets 的命令列工具。我們在 Linux 速度測試中使用 GenOffice Sheets 的視窗儲存了另一份工作簿。\n\nUniver 將 Excel 匯出列為付費功能。"
     },
     "cmp:excel:qa[4][2]": {
-      "h": "b5c5a862d815",
-      "t": "我們如何測試檔案"
+      "h": "fadbb8bb46c5",
+      "t": "試算表檢查與結果"
     },
     "cmp:excel:qa[5][0]": {
       "h": "79c37c19ba03",
@@ -997,16 +997,16 @@
       "t": "LibreOffice Calc 重新計算圖片：我們的測試工作簿在 Calc 中的畫面，2026 年 12 月，從較大的截圖裁切至 Calc 視窗範圍。"
     },
     "cmp:excel:add[0].gn[GenOffice Sheets]": {
-      "h": "565411e74f82",
-      "t": "在另一次匯入的 120,000 列 Excel 試算表檔案檢查中，將 B2 從 1 改為 1.1 後，H5 仍停留在 2,471.6，而非 2,718.76，即使重新計算並儲存後亦然。GenOffice 還表示此檔案太大，無法排序。在新的 GenOffice 試算表檔案中，簡單公式能正確更新。"
+      "h": "5d359eb01d6d",
+      "t": "GenOffice Sheets 在匯入的 Excel 試算表中保留了過時的總計，即使重新計算並儲存後也是如此。把 B2 從 1 改成 1.1 後，H5 仍停留在 2,471.6，而不是 2,718.76。\n\nGenOffice 還說 120,000 列太多，無法排序。新 GenOffice 試算表中的簡單公式則能正確更新。"
     },
     "cmp:excel:add[1].dn[GenOffice Sheets]": {
       "h": "3434eb1c4f3f",
       "t": "GenOffice Sheets 0.15.893 得到 B，Ubuntu 的 LibreOffice Calc 24.2.7 得到 A。我們排除了公式與樞紐分析表，因為 12 月 22 日 GenOffice 沒有重新計算 Excel 活頁簿，也拒絕排序或重新整理其樞紐分析表。"
     },
     "cmp:excel:add[2].scope": {
-      "h": "27393e853a84",
-      "t": "我們計了啟動每款應用程式和開啟工作簿，但這些時間不計入評級。"
+      "h": "7edd41387f2d",
+      "t": "由於每個應用程式開啟時的視窗大小不同，啟動和開啟時間不計入評級。"
     },
     "cmp:excel:add[2].metric": {
       "h": "a5adaaed7521",

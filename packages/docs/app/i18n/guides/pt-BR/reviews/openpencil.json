@@ -77,8 +77,8 @@
       "t": "**Os clientes não podem clicar para percorrer um fluxo.** Botões e menus podem responder em uma prévia, e você pode apresentar slides, mas use o Figma ou o FigCraft para conectar telas inteiras."
     },
     "rev:openpencil:v.bad[1]": {
-      "h": "edc560eeea5c",
-      "t": "**A própria visualização do OpenPencil pode parecer errada mesmo quando o arquivo salvo está certo.** Todos os 11 arquivos que pudemos avaliar pareceram diferentes dentro do OpenPencil, enquanto 19 de 20 cópias retornadas coincidiram de volta no Figma."
+      "h": "4881cb010e4d",
+      "t": "**A prévia do OpenPencil pode enganar.** Um logotipo desapareceu em um design, mas quase todas as cópias pareceram certas quando reabertas no Figma."
     },
     "rev:openpencil:v.bad[2]": {
       "h": "fc3eb113b37c",
@@ -173,8 +173,8 @@
       "t": "O que você traz"
     },
     "rev:openpencil:compat.table.takeaway": {
-      "h": "fd66507ffbee",
-      "t": "**19 de 20 cópias retornadas coincidiram no Figma**, embora cada design que pudemos avaliar tenha parecido diferente dentro do próprio OpenPencil."
+      "h": "8d3e21c7f91a",
+      "t": "**Verifique o design final no Figma.** Todo design que pudemos julgar pareceu diferente no OpenPencil, embora quase todas as cópias salvas correspondessem no Figma."
     },
     "rev:openpencil:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -509,8 +509,8 @@
       "t": "Cronometramos o OpenPencil 0.18.0 (seu app para Mac) e o FigCraft 0.20.0 (no Chrome 159) em 25 de dezembro de 2026, no mesmo Mac mini (M4, 10 núcleos, 16 GB de memória, macOS 26.6.2), sem conexão com a internet. O teste usou um único design com 9,704 camadas e 36 imagens, então arquivos pequenos podem ter resultados mais próximos. O FigCraft foi executado a partir de uma cópia local, por isso os tempos não incluem o carregamento do app web. Cada app realizou cada tarefa três vezes. Os tempos de abertura do OpenPencil foram bem diferentes entre si, então os dois apps abriram o design mais duas vezes. Consideramos o tempo do meio. Cada app recebe um décimo de segundo por tarefa, sem desconto."
     },
     "orig:figma:perf.limits": {
-      "h": "3a7538203c91",
-      "t": "A abertura começa quando o arquivo é entregue ao app (19.6 MB, 36 imagens) e termina quando a página está totalmente desenhada. A duplicação começa com Cmd+D e termina quando as duas cópias estão desenhadas e nada mais muda na janela. A exportação soma duas esperas: de Export até a janela de exportação do app aparecer, e do clique em salvar até o arquivo ser gravado. A primeira abertura do OpenPencil levou 15.8 segundos; as quatro seguintes, de 12.4 a 12.7. O OpenPencil substituiu cinco fontes que não estavam no Mac. O FigCraft aproximou alguns estilos de linha vetorial e filtros de imagem. Cinco dos 75 objetos do design estão ocultos. O OpenPencil também os duplica; o FigCraft os omite. O FigCraft também teria ignorado 23 objetos bloqueados, então desbloqueamos esses objetos antes, fora do tempo medido. Uma pessoa fez uma comparação separada de imagens da página inteira e de cinco quadros dos dois apps, sem saber os tempos. Pelo que as imagens mostram, nada estava faltando. Medimos usando imagens da janela. As imagens do FigCraft apareceram com até 0.9 segundo de diferença durante a abertura do arquivo, então ele pode ter terminado um pouco antes do tempo registrado. Se considerarmos o momento mais cedo possível, as duas letras continuam iguais. Seja qual for a única rodada que excluirmos, o FigCraft é mais rápido nas três tarefas e as duas letras continuam iguais. Conferimos se o app estava em primeiro plano antes de cada ação, mas não gravamos a tela durante todo o teste, então uma breve interrupção pode ter passado despercebida."
+      "h": "092a25b74163",
+      "t": "Os resultados cobrem um design em um Mac. O FigCraft e o Agent-Native Design rodaram localmente no Chrome, e o OpenPencil rodou como um app de Mac. A nota do Figma cobre apenas a visualização."
     },
     "orig:figma:perf.evidence": {
       "h": "807d499e54d6",

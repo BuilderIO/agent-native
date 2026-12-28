@@ -417,8 +417,8 @@
       "t": "你的 PowerPoint 簡報能開啟嗎？"
     },
     "alt:powerpoint:compat.body": {
-      "h": "2fd1a9efb1c6",
-      "t": "**DeckCraft 開啟全部 19 個 PowerPoint 檔案，但 19 個中有 7 個在網頁編輯器中外觀不同**（19 個中有 18 個回到 PowerPoint 時外觀正確）。Open Slide 完全無法匯入 PowerPoint 簡報。\n\n**Google Slides 開啟另一組的全部 11 個檔案，但未評版面。** 我們只檢查能否到達最後一頁，因此等第無法說明投影片外觀或編輯回到 PowerPoint 的情形。"
+      "h": "904497533639",
+      "t": "**DeckCraft 開啟了全部 19 份簡報，但有七份在網頁編輯器中看起來不同。** 回到 PowerPoint 後，18 份看起來正確。Open Slide 無法匯入 PowerPoint 簡報。\n\n**Google Slides 在另一組測試中開啟了全部 11 個檔案，但未評分版面。** 我們只檢查能否到達最後一頁，因此評級無法說明投影片外觀，或編輯傳回 PowerPoint 時的情況。"
     },
     "alt:powerpoint:compat.evidence": {
       "h": "bbb33b2f76dc",
@@ -429,8 +429,8 @@
       "t": "**保留你的 PowerPoint 原本**，直到 DeckCraft 的副本已開啟並檢查完畢。"
     },
     "alt:powerpoint:compat.table.caption": {
-      "h": "08054822035c",
-      "t": "DeckCraft 網頁版無法使用你電腦的字型。在 26 份簡報的獨立檢查中，演講者註釋在 26 份中都相符，文字相符的是 25 份。"
+      "h": "dc3254b44903",
+      "t": "DeckCraft 的網頁編輯器無法使用我們嘗試的已安裝字體。在以命令列工具儲存的另一組 26 份簡報中，全部都保留了演講者備註，25 份保留了相同文字。"
     },
     "alt:powerpoint:compat.table.col[0]": {
       "h": "7dbd312626e6",
@@ -453,8 +453,8 @@
       "t": "可開啟，但有遺失"
     },
     "alt:powerpoint:compat.table.row[0].c[2]": {
-      "h": "38fddc3ac74e",
-      "t": "在 DeckCraft 網頁編輯器中，19 份簡報有 12 份外觀正確。回到 PowerPoint 時，全部 19 份保留編輯，18 份外觀正確。舊 .ppt 檔案在 DeckCraft 中**會遺失動畫、音效和影片**。"
+      "h": "2ad2f1bf7879",
+      "t": "七份簡報在 DeckCraft 的網頁編輯器中看起來不同。回到 PowerPoint 後，全部 19 份都保留了我們的編輯，18 份看起來正確。舊版 .ppt 檔案在 DeckCraft 中會**遺失動畫、聲音和影片**。"
     },
     "alt:powerpoint:compat.table.row[1].c[0]": {
       "h": "38f12553b332",
@@ -541,8 +541,8 @@
       "t": "Open Slide 用主題取代含佔位符的版面。你的代理程式建立每一頁。"
     },
     "cmp:powerpoint:row:pictures-and-charts.note": {
-      "h": "99ab593385c3",
-      "t": "在 Mac 版 PowerPoint 中，我們在投影片上放了圖片和圖表，改數字時圖表跟著變。DeckCraft 可插入圖片和圖表，但編輯圖表資料只做了一部分。Open Slide 終端機版可插入圖片，它的圖表以程式碼寫成。Agent-Native 版關閉了插入圖片。"
+      "h": "ba5190522aa9",
+      "t": "Mac 版 PowerPoint 可讓你插入圖片和圖表，編輯數字時圖表會更新。DeckCraft 可插入圖片和圖表，但編輯圖表資料僅完成了一部分。Open Slide 的終端機版可插入圖片，其圖表則以程式碼撰寫。Agent-Native 版停用了插入圖片功能。"
     },
     "cmp:powerpoint:row:themes.note": {
       "h": "a06bacd38ec1",
@@ -725,8 +725,8 @@
       "t": "Open Slide 能為我的團隊製作 PowerPoint 檔案嗎？"
     },
     "cmp:powerpoint:qa[3][1]": {
-      "h": "ac8ae2657817",
-      "t": "**可以做可編輯的**，依 Open Slide 的發布說明。人們回報動畫和表格不總是乾淨帶過去。"
+      "h": "85f275d5f8a3",
+      "t": "**你的團隊可以編輯文字和形狀。** 在 Mac 版 PowerPoint 中，六張投影片的匯出保留了全部演講者備註，但表格拆成了可編輯的方框，圖表則變成了圖片。\n\n使用者反映動畫和表格存在問題。我們未檢查動畫。"
     },
     "cmp:powerpoint:qa[3][2]": {
       "h": "3cdca098e62c",
@@ -785,16 +785,16 @@
       "t": "儲存三輪，開啟與複製各五輪 · Mac · 2026 年 12 月 27 日"
     },
     "cmp:powerpoint:trial.summary": {
-      "h": "2c152ec6a536",
-      "t": "**DeckCraft 在 0.57 秒內複製了 31 張投影片，PowerPoint 花了 1.74 秒。** PowerPoint 儲存檔案用了 0.65 秒，DeckCraft 則用了 1.31 秒。兩者在開啟上都花了約三秒。"
+      "h": "1769609c7c2f",
+      "t": "**DeckCraft 複製 31 張投影片所需的時間約為 PowerPoint 的三分之一。** PowerPoint 儲存檔案的時間只有一半。兩者開啟檔案都約需三秒。"
     },
     "cmp:powerpoint:trial.method": {
       "h": "f38f6bb75cf7",
       "t": "2026 年 12 月 27 日 · 我們在一台配備 M4 Max 的 Mac 上，使用 Mac 版 PowerPoint 16.118 和 DeckCraft 的 Mac 應用程式 0.20.0 進行測試。兩者都開啟同一份含 31 張投影片的 66 MB 簡報全新副本，並輪流讓不同應用程式先行。每項工作的時間都採用中間值。\n\n開啟在第一張投影片和投影片清單完全繪製完成時結束。我們從已儲存的螢幕錄影讀取該時間點，因為 DeckCraft 的更新通知和 PowerPoint 的歡迎提示有時會在稍後改變畫面。在第 11 輪中，通知與完成的投影片同時出現，因此 DeckCraft 的時間包含通知。複製在 PowerPoint 中以 Command-D 開始，在 DeckCraft 中以按一下 Duplicate Selected Slides 開始，並在投影片清單停止變化時結束。儲存時，我們更改了整份簡報中的一個字詞，按下 Command-S，等待檔案完成。\n\n這台 Mac 上同時有其他工作在執行。我們原先打算只在每項工作開始前處理器至少有一半時間閒置時，才計入該輪。基於此原因，我們刪除了第 8 輪和第 9 輪，而第 6 輪資料不完整。開啟與複製各進行了五輪，因為兩者的時間差異超過 15%。即使在 DeckCraft 輪到執行複製前，這台 Mac 的忙碌程度已超過我們的上限，我們仍保留了第 13 輪的複製結果。沒有這一輪，兩者的等級也維持不變。我們也嘗試在整份簡報中取代一個字詞，但兩個應用程式都在 0.4 秒內完成，快到無法評級。"
     },
     "cmp:powerpoint:trial.gn[Google Slides]": {
-      "h": "2ba6c04f4a8d",
-      "t": "我們在一台 Mac 上，針對 DeckCraft 計時開啟和匯出這份 465 張投影片的簡報。Google Slides 在線上執行，DeckCraft 則在本機執行。PowerPoint 不在此次測試範圍內。"
+      "h": "3356ddb6a9a1",
+      "t": "此比較涵蓋在一台 Mac 上開啟和匯出一份 465 張投影片的簡報。Google Slides 在線上運行，DeckCraft 在本機運行。PowerPoint 不在本比較範圍內。"
     },
     "cmp:powerpoint:trial.gn[Microsoft PowerPoint]": {
       "h": "5b52271252b5",
@@ -813,8 +813,8 @@
       "t": "開啟三輪，每項匯出五輪 · Mac · 2026 年 12 月 27 日"
     },
     "cmp:powerpoint:add[0].summary": {
-      "h": "9e1c262ba2cb",
-      "t": "Google Slides 在 19 秒內製作了 PDF。DeckCraft 花了超過三分鐘，但在儲存 PowerPoint 檔案時只花了 0.18 秒，Google 則花了 6.11 秒。"
+      "h": "31545ffb0a28",
+      "t": "對於這份 465 張投影片簡報的 PDF，Google Slides 在不到 20 秒內完成，DeckCraft 花了超過三分鐘。儲存 PowerPoint 檔案時結果相反。DeckCraft 幾乎立即完成，Google Slides 需要約六秒。"
     },
     "cmp:powerpoint:add[0].method": {
       "h": "f4e7b6fa4283",

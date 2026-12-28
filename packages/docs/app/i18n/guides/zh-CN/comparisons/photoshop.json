@@ -749,8 +749,8 @@
       "t": "Mac 上的 Photoshop、GIMP 和 PhotoCraft"
     },
     "cmp:photoshop:add[1].summary": {
-      "h": "d1b3791f5321",
-      "t": "**Photoshop 在三项任务中都最快。**它写出 PNG 用了 0.6 秒，而 GIMP 用了 1.4 秒，PhotoCraft 用了 2.0 秒。GIMP 和 PhotoCraft 打开文件几乎用了相同的时间。PhotoCraft 调整大小比 GIMP 更快。"
+      "h": "9c70f861e1d1",
+      "t": "**Photoshop 在三项任务中都是最快的。** Photoshop 导出 PNG 的用时不到两款免费应用的一半。GIMP 和 PhotoCraft 网页版打开 PSD 的速度大致相同。PhotoCraft 缩放速度更快，GIMP 导出速度更快。"
     },
     "cmp:photoshop:add[1].method": {
       "h": "98f7df8949f2",

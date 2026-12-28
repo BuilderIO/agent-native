@@ -349,8 +349,8 @@
       "t": "**它没有类似 Google Sheets 的共享链接。**多人可以编辑共享文件，但只有每个人保存后更改才会合并，而且使用 Google 链接的人看不到您的副本。"
     },
     "alt:google-sheets:app:libreoffice.rev.bad[1]": {
-      "h": "03ef07728328",
-      "t": "**前导零可能消失。** 当我们输入 00123 时，Calc 将其变成了 123。"
+      "h": "9bcfdba6e3a8",
+      "t": "**前导零可能消失。** 我们输入产品代码 00123 后，Calc 立刻将其变成了 123。"
     },
     "alt:google-sheets:app:libreoffice.rev.bad[2]": {
       "h": "fd7ea7d033de",
@@ -477,8 +477,8 @@
       "t": "打开和保存 Excel 文件是付费功能。免费版适合从头开始创建的表格。"
     },
     "alt:google-sheets:compat.table.row[2].c[0]": {
-      "h": "209f3e632081",
-      "t": "单独测试了 Excel 文件"
+      "h": "de9d9033ba32",
+      "t": "仅限 Excel 文件"
     },
     "alt:google-sheets:compat.table.row[2].c[1]": {
       "h": "5a37c219931c",
@@ -669,8 +669,8 @@
       "t": "重新计算、粘贴和排序一个 120,000 行的工作簿"
     },
     "cmp:google-sheets:trial.summary": {
-      "h": "779c21f99263",
-      "t": "**GridCraft 用 2.1 秒重新计算了 120,000 行，而 Google Sheets 用了 6.2 秒。** 另外两项中 Google Sheets 更快。它粘贴 60,000 行用了 2.1 秒，而对方用了 3 秒，排序这个工作簿用了 2.3 秒，而对方用了 5.5 秒。"
+      "h": "25c5404c279f",
+      "t": "**GridCraft 重新计算 120,000 行所用的时间约为 Google Sheets 的三分之一。** Google Sheets 在重新排列数据方面更快。它排序工作簿的速度不到对方一半的时间，并提前约一秒粘贴了 60,000 行。"
     },
     "cmp:google-sheets:trial.method": {
       "h": "d618e60d8468",
@@ -725,8 +725,8 @@
       "t": "慢速的 Google Sheets 表格在 GridCraft 中会更快吗？"
     },
     "cmp:google-sheets:qa[2][1]": {
-      "h": "90a6b0ecb23b",
-      "t": "**这取决于任务本身。** 对于一个 120,000 行的 Excel 工作簿，GridCraft 的重新计算速度快了将近三倍，但 Google Sheets 在粘贴和排序方面更快。有用户报告，GridCraft 处理大型文件时会出现延迟或冻结。\n\n下载一份 Excel 副本，除了等待时间，也检查一下总计。"
+      "h": "bf62fe836ee7",
+      "t": "**GridCraft 的网页编辑器重新计算一个大型 Excel 工作簿的速度几乎是 Google Sheets 的三倍。** Google Sheets 在粘贴和排序方面更快。一些用户报告 GridCraft 处理大型文件时会出现延迟或冻结。\n\n请下载一份 Excel 副本，并检查总数以及等待时间。"
     },
     "cmp:google-sheets:qa[2][2]": {
       "h": "bebed331b4f3",
@@ -817,8 +817,8 @@
       "t": "在 25,000 行数据上对五项任务进行三轮计时 · Linux · 2026年12月27日"
     },
     "cmp:google-sheets:add[1].summary": {
-      "h": "98d8c151316c",
-      "t": "**在 Linux 上，LibreOffice Calc 每项任务都比 Univer Sheets 更快。** 粘贴 25,000 行时，Calc 用了大约 0.6 秒，而 Univer Sheets 用了 2 秒；填充和重新计算在 Univer Sheets 中用了一秒多，在 Calc 中则几乎是瞬间完成；排序和筛选在两者中都在五分之一秒或更短时间内完成。"
+      "h": "cbbb383652b7",
+      "t": "**LibreOffice Calc 在 Linux 上比 Univer Sheets 更早完成每一项工作。** 在粘贴 25,000 行时差异最明显。Calc 用了远不到一秒，Univer Sheets 需要大约两秒。Calc 的填充和重新计算几乎瞬间完成。两个应用的排序和筛选耗时均为五分之一秒或更短。"
     },
     "cmp:google-sheets:add[1].method": {
       "h": "41f9178d156d",
@@ -833,8 +833,8 @@
       "t": "LibreOffice Calc 在本次 Linux 测试中保持了它在本页 Mac 测试中获得的速度评级。在本次 Linux 测试中，它每项任务都最先完成。"
     },
     "cmp:google-sheets:trial.gn[Google Sheets]": {
-      "h": "008596290559",
-      "t": "我们测试了 Google Sheets 在 Chrome 中对一个 120,000 行的 Excel 工作簿进行重新计算、粘贴和排序，并与 GridCraft 的网页版进行对比计时。Google Sheets 联网运行，GridCraft 在 Mac 上运行。"
+      "h": "d68b9cace21f",
+      "t": "此评级涵盖在 Chrome 中重新计算、粘贴和排序一个有 120,000 行的 Excel 工作簿。Google Sheets 在线上运行，GridCraft 的网页版在 Mac 本地运行。"
     },
     "cmp:google-sheets:trial.gn[GridCraft]": {
       "h": "fa0fed175886",

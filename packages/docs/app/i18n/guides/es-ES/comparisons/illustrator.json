@@ -353,8 +353,8 @@
       "t": "Lo que VectorCraft lee y escribe"
     },
     "alt:illustrator:compat.table.takeaway": {
-      "h": "50635148d62e",
-      "t": "**Ninguna de estas tres aplicaciones hace un viaje de ida y vuelta fiable con .ai nativo**, y las exportaciones a SVG aún pueden alterar efectos o fuentes."
+      "h": "c566aa33d08d",
+      "t": "**Conserva Illustrator si un cliente necesita un archivo .ai editable de vuelta.** Incluso una copia en SVG puede cambiar efectos o fuentes."
     },
     "alt:illustrator:compat.table.caption": {
       "h": "7d9230c827c4",
@@ -385,12 +385,12 @@
       "t": "Guarda .ai, pero no con fiabilidad"
     },
     "alt:illustrator:compat.table.row[0].c[2]": {
-      "h": "92c043558798",
-      "t": "11 de 20 dibujos superaron la prueba"
+      "h": "3cff4691b7b9",
+      "t": "11 superaron la prueba, 8 fallaron, 1 no quedó claro"
     },
     "alt:illustrator:compat.table.row[0].c[3]": {
-      "h": "47ac37bac151",
-      "t": "Algunos **pinceles y efectos se convierten en formas simples**. Los SVG exportados pueden incorporar cajas rosas detrás del texto y líneas finas sobre zonas sólidas de mapas (8 de 20 dibujos fallaron y 1 no quedó claro)."
+      "h": "ed9b08e09f5d",
+      "t": "Algunos **pinceles y efectos se convierten en formas simples**. Los SVG exportados pueden adquirir cajas rosas detrás del texto y líneas finas sobre áreas sólidas de un mapa."
     },
     "alt:illustrator:compat.table.row[1].c[0]": {
       "h": "3340a18108ef",
@@ -457,8 +457,8 @@
       "t": "¿Se puede editar un solo color después de calcar una foto?"
     },
     "orig:illustrator:st:vectorcraft-trace-a-photo.body": {
-      "h": "04e8c01eabc7",
-      "t": "**Expandir el trazado hace que cada parche sea editable por separado**, aunque los colores pueden cambiar y el detalle fino puede verse moteado. En nuestro caso, el naranja se volvió marrón en una foto de 2,000 píxeles, por encima de los 1,500 recomendados por la aplicación."
+      "h": "d2785154a93a",
+      "t": "**Expandir el trazado hace que las zonas individuales sean editables**, aunque los colores pueden cambiar y los detalles finos pueden verse moteados. VectorCraft convirtió en marrones las zonas naranjas del ala de la mariposa. Nuestra foto medía 2.000 píxeles de ancho, por encima de los 1.500 recomendados por la aplicación."
     },
     "orig:illustrator:st:vectorcraft-trace-a-photo.img[0].alt": {
       "h": "d12dbbf84d84",
@@ -665,20 +665,20 @@
       "t": "Estado actual de VectorCraft"
     },
     "cmp:illustrator:qa[3][0]": {
-      "h": "f44a9222be7f",
-      "t": "¿Funciona en un iPad?"
+      "h": "b5221e464761",
+      "t": "¿Puedo usar VectorCraft en un iPad?"
     },
     "cmp:illustrator:qa[3][1]": {
-      "h": "1740c78c5f2d",
-      "t": "Illustrator tiene una aplicación para iPad. VectorCraft no. Funciona en Mac, Windows, Linux y en un navegador de escritorio."
+      "h": "8903a50f62b8",
+      "t": "No. Illustrator tiene una aplicación para iPad. VectorCraft funciona en Mac, Windows, Linux y en un navegador de escritorio."
     },
     "cmp:illustrator:qa[3][2]": {
       "h": "e224b6a29cdd",
       "t": "Dónde funciona VectorCraft"
     },
     "cmp:illustrator:qa[4][0]": {
-      "h": "e966010f9b45",
-      "t": "¿Y qué hay de Inkscape?"
+      "h": "b446647e4297",
+      "t": "¿Inkscape puede guardar un archivo de Illustrator?"
     },
     "cmp:illustrator:qa[4][1]": {
       "h": "f6a69d6c0467",

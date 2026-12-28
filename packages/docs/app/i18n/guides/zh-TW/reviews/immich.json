@@ -505,8 +505,8 @@
       "t": "Hacker News, 2025"
     },
     "rev:immich:perf": {
-      "h": "d5e337c6c39b",
-      "t": "Google Photos 上傳 24 張相片的速度比對方快約 1.5 秒。Immich 下載相簿用時 1.5 秒，相較之下 Google Photos 用了 8.8 秒。兩者建立相簿都約花三秒。"
+      "h": "1ea5a00cc6c4",
+      "t": "Google Photos 上傳 24 張照片快了大約一秒半。Immich 下載相簿快得多，只花了不到五分之一的時間。兩個應用程式建立相簿都花了大約三秒。"
     },
     "rev:immich:slides[3].alt": {
       "h": "eff54c48bc1d",

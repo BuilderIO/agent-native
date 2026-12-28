@@ -409,8 +409,8 @@
       "t": "Agent-Native Mail 中的 New Split Inbox 表單，分頁名稱為 Studio reviews，主旨篩選條件為 “Studio review”"
     },
     "rev:mail:perf": {
-      "h": "bbb771f17ecd",
-      "t": "我們在 12 月 27 日修復 Agent-Native Mail 並重新測試後，收件匣前十列在 1.52 秒內出現，低於之前的 17.92 秒。Gmail 花了 1.04 秒。Mail 開啟有 44 封郵件的對話花了 2.00 秒，Gmail 則是 2.15 秒。"
+      "h": "5de15cc49eb1",
+      "t": "Gmail 依然先顯示收件匣，快了大約半秒。差距已經比以前小得多。我們在 12 月 27 日的修正，把 Agent-Native Mail 中前十列的等待時間，從近 18 秒縮短到大約一秒半。兩個應用程式開啟一封有 44 封訊息的對話，都花了大約兩秒。"
     },
     "rev:mail:slides[1].alt": {
       "h": "dc801212e924",

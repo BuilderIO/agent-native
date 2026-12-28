@@ -549,8 +549,8 @@
       "t": "Clip de Thunderbird: nuestra grabación de una carpeta inventada llamada Orders, sin mensajes reales."
     },
     "orig:superhuman:perf.summary": {
-      "h": "39e9c7873cbb",
-      "t": "Superhuman abrió la bandeja de entrada en 0.65 segundos y un mensaje en 0.71. Agent-Native Mail tardó 2.53 y 1.86 segundos. Mail fue mucho más rápido en la búsqueda. Siete búsquedas tardaron 0.64 segundos en total, frente a 2.14 en Superhuman."
+      "h": "af0cc9dc2748",
+      "t": "Superhuman fue más rápido para leer correo nuevo. Tanto la bandeja de entrada como un mensaje individual se abrieron en menos de un segundo. Agent-Native Mail fue más rápido para encontrar correo antiguo, terminando siete búsquedas en menos de un tercio del tiempo."
     },
     "orig:superhuman:perf.scope": {
       "h": "67559622f850",
@@ -573,8 +573,8 @@
       "t": "Cinco rondas para la bandeja de entrada y tres para cada una de las demás tareas · Mac · 27 de diciembre de 2026"
     },
     "cmp:superhuman:trial.summary": {
-      "h": "39e9c7873cbb",
-      "t": "Superhuman abrió la bandeja de entrada en 0.65 segundos y un mensaje en 0.71. Agent-Native Mail tardó 2.53 y 1.86 segundos. Mail fue mucho más rápido en la búsqueda. Siete búsquedas tardaron 0.64 segundos en total, frente a 2.14 en Superhuman."
+      "h": "af0cc9dc2748",
+      "t": "Superhuman fue más rápido para leer correo nuevo. Tanto la bandeja de entrada como un mensaje individual se abrieron en menos de un segundo. Agent-Native Mail fue más rápido para encontrar correo antiguo, terminando siete búsquedas en menos de un tercio del tiempo."
     },
     "cmp:superhuman:trial.method": {
       "h": "f295aaed30b8",
@@ -585,8 +585,8 @@
       "t": "Superhuman abrió la bandeja de entrada y un mensaje más rápido que Agent-Native Mail."
     },
     "cmp:superhuman:trial.gn[Agent-Native Mail]": {
-      "h": "7470024c0515",
-      "t": "Mail completó siete búsquedas en 0.64 segundos. Superhuman tardó 2.14. La C de Mail estuvo cerca de una D, pero al excluir cualquier ronda siguió siendo una C."
+      "h": "267f5b8057eb",
+      "t": "La ventaja de Mail fue la búsqueda. Su C estuvo cerca de una D, pero omitir cualquier ronda la mantuvo en C."
     }
   }
 }

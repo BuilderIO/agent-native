@@ -125,8 +125,8 @@
       "t": "Vos fichiers Illustrator s’ouvriront-ils dans VectorCraft ?"
     },
     "rev:vectorcraft:compat.body": {
-      "h": "27e0beba83f9",
-      "t": "**Les calques et les effets actifs peuvent changer lorsqu’ils sont enregistrés à nouveau en .ai**, et 8 SVG exportés sur 20 ont échoué au retour dans Illustrator (un était ambigu)."
+      "h": "b5838ee592ab",
+      "t": "**Gardez le fichier .ai d'origine si vous avez besoin de ses calques et effets dynamiques.** Réenregistrer en .ai peut modifier les deux."
     },
     "rev:vectorcraft:compat.evidence": {
       "h": "5475403f046b",
@@ -137,8 +137,8 @@
       "t": "Votre fichier"
     },
     "rev:vectorcraft:compat.table.takeaway": {
-      "h": "3c0a4ef2a5d8",
-      "t": "**Les pinceaux et les effets peuvent s’aplatir en simples formes**, et seuls 11 SVG exportés sur 20 sont revenus intacts dans Illustrator."
+      "h": "6b5b9e4172b5",
+      "t": "**Les pinceaux et les effets peuvent s'aplatir en formes plates.** Même les SVG peuvent prendre des cadres roses derrière le texte lorsque vous les rouvrez dans Illustrator."
     },
     "rev:vectorcraft:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -169,8 +169,8 @@
       "t": "11 fichiers sur 20 ont réussi"
     },
     "rev:vectorcraft:compat.table.row[2].c[1]": {
-      "h": "978d0d672b61",
-      "t": "**Les cadres roses derrière le texte** et les fines lignes sur les zones pleines des cartes étaient les deux problèmes les plus fréquents dans les huit dessins qui ont échoué."
+      "h": "abcb9876eaee",
+      "t": "Huit dessins ont échoué et un était difficile à juger. Les problèmes les plus courants étaient **des cadres roses derrière le texte** et des lignes fines sur des zones pleines dans les cartes."
     },
     "rev:vectorcraft:story:logo.heading": {
       "h": "284ecc5414fa",
@@ -241,8 +241,8 @@
       "t": "Puis-je envoyer un fichier VectorCraft à quelqu’un qui utilise Illustrator ?"
     },
     "rev:vectorcraft:qa[2][1]": {
-      "h": "b2b3787d1aa5",
-      "t": "**Le PDF fonctionne pour la visualisation ou l’impression**, tandis que 11 SVG exportés sur 20 sont revenus intacts dans Illustrator. VectorCraft enregistre aussi les fichiers .ai, même si des calques et des effets peuvent disparaître."
+      "h": "123c1e597f7d",
+      "t": "**Envoyez un PDF pour la consultation ou l'impression.** Pour les modifications, guettez les calques et effets manquants dans les fichiers .ai et les traits ou cadres parasites dans les SVG."
     },
     "rev:vectorcraft:qa[2][2]": {
       "h": "d5c8e608b514",
@@ -369,8 +369,8 @@
       "t": "Peut-on modifier une seule couleur après avoir vectorisé une photo ?"
     },
     "orig:illustrator:st:vectorcraft-trace-a-photo.body": {
-      "h": "6ed41a43bf00",
-      "t": "**L’extension du tracé a permis de modifier les formes individuellement.** Nous avons modifié une forme sur l’aile du papillon dans VectorCraft. Le tracé en 16 couleurs est passé de l’orange au brun et a rendu les détails fins mouchetés. Notre photo faisait 2 000 pixels de large, au-delà des 1 500 recommandés par l’application."
+      "h": "d2785154a93a",
+      "t": "**L’expansion du tracé rend les zones individuelles modifiables**, même si les couleurs peuvent changer et que les détails fins peuvent paraître mouchetés. VectorCraft a transformé des zones orange sur l’aile du papillon en brun. Notre photo faisait 2 000 pixels de large, au-dessus des 1 500 recommandés par l’application."
     },
     "orig:illustrator:st:vectorcraft-trace-a-photo.img[0].alt": {
       "h": "d12dbbf84d84",

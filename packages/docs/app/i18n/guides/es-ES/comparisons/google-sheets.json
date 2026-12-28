@@ -349,8 +349,8 @@
       "t": "**No hay un enlace compartido como en Google Sheets.** Varias personas pueden editar un archivo compartido, pero los cambios solo se combinan cuando cada persona guarda, y quienes tengan el enlace de Google nunca verán su copia."
     },
     "alt:google-sheets:app:libreoffice.rev.bad[1]": {
-      "h": "03ef07728328",
-      "t": "**Los ceros iniciales pueden desaparecer.** Cuando escribimos 00123, Calc lo convirtió en 123."
+      "h": "9bcfdba6e3a8",
+      "t": "**Los ceros a la izquierda pueden desaparecer.** Calc convirtió el código de producto 00123 en 123 en cuanto lo introdujimos."
     },
     "alt:google-sheets:app:libreoffice.rev.bad[2]": {
       "h": "fd7ea7d033de",
@@ -477,8 +477,8 @@
       "t": "Abrir y guardar archivos de Excel es una función de pago. La edición gratuita es adecuada para hojas que crea desde cero."
     },
     "alt:google-sheets:compat.table.row[2].c[0]": {
-      "h": "209f3e632081",
-      "t": "Archivos de Excel probados por separado"
+      "h": "de9d9033ba32",
+      "t": "Solo archivos de Excel"
     },
     "alt:google-sheets:compat.table.row[2].c[1]": {
       "h": "5a37c219931c",
@@ -669,8 +669,8 @@
       "t": "Recalcular, pegar y ordenar un libro de 120.000 filas"
     },
     "cmp:google-sheets:trial.summary": {
-      "h": "779c21f99263",
-      "t": "**GridCraft recalculó 120.000 filas en 2,1 segundos, y Google Sheets tardó 6,2.** Google Sheets fue más rápido en las otras dos tareas. Pegó 60.000 filas en 2,1 segundos frente a 3, y ordenó el libro en 2,3 segundos frente a 5,5."
+      "h": "25c5404c279f",
+      "t": "**GridCraft recalculó 120,000 filas en aproximadamente un tercio del tiempo que necesitó Google Sheets.** Google Sheets fue más rápido reorganizando datos. Ordenó el libro en menos de la mitad del tiempo y pegó 60,000 filas aproximadamente un segundo antes."
     },
     "cmp:google-sheets:trial.method": {
       "h": "d618e60d8468",
@@ -725,8 +725,8 @@
       "t": "¿Una hoja de Google Sheets lenta funcionará más rápido en GridCraft?"
     },
     "cmp:google-sheets:qa[2][1]": {
-      "h": "90a6b0ecb23b",
-      "t": "**Depende de la tarea.** Con un libro de Excel de 120.000 filas, GridCraft recalculó casi tres veces más rápido, pero Google Sheets fue más rápido al pegar y ordenar. Algunos usuarios informan de retrasos o bloqueos con archivos grandes en GridCraft.\n\nDescarga una copia de Excel y comprueba los totales además de la espera."
+      "h": "bf62fe836ee7",
+      "t": "**El editor web de GridCraft recalculó un libro de Excel grande casi tres veces más rápido que Google Sheets.** Google Sheets fue más rápido pegando y ordenando. Algunos usuarios informan de retrasos o bloqueos con archivos grandes en GridCraft.\n\nDescarga una copia en Excel y comprueba los totales además de la espera."
     },
     "cmp:google-sheets:qa[2][2]": {
       "h": "bebed331b4f3",
@@ -817,8 +817,8 @@
       "t": "Tres rondas cronometradas de cinco tareas sobre 25,000 filas · Linux · 27 de diciembre de 2026"
     },
     "cmp:google-sheets:add[1].summary": {
-      "h": "98d8c151316c",
-      "t": "**LibreOffice Calc fue más rápido que Univer Sheets en Linux en todas las tareas.** Pegar 25,000 filas llevó a Calc unos 0.6 segundos frente a los 2 segundos de Univer Sheets, rellenar y recalcular llevó más de un segundo en Univer Sheets y fue casi instantáneo en Calc, y ordenar y filtrar terminó en una quinta parte de segundo o menos en ambas aplicaciones."
+      "h": "cbbb383652b7",
+      "t": "**LibreOffice Calc terminó cada trabajo antes que Univer Sheets en Linux.** La diferencia fue más fácil de ver al pegar 25,000 filas. Calc tardó mucho menos de un segundo y Univer Sheets necesitó aproximadamente dos. Rellenar y recalcular fueron casi instantáneos en Calc. Ordenar y filtrar tomó una quinta parte de un segundo o menos en ambas aplicaciones."
     },
     "cmp:google-sheets:add[1].method": {
       "h": "41f9178d156d",
@@ -833,8 +833,8 @@
       "t": "LibreOffice Calc conserva la nota de velocidad que obtuvo en la prueba en Mac de esta página. En esta prueba en Linux terminó primero en cada tarea."
     },
     "cmp:google-sheets:trial.gn[Google Sheets]": {
-      "h": "008596290559",
-      "t": "Medimos Google Sheets frente a la edición web de GridCraft en Chrome al recalcular, pegar y ordenar un libro de Excel de 120.000 filas. Google Sheets funcionó en línea y GridCraft se ejecutó en el Mac."
+      "h": "d68b9cace21f",
+      "t": "Esta nota cubre recalcular, pegar y ordenar un libro de Excel de 120,000 filas en Chrome. Google Sheets se ejecutó en línea y la edición web de GridCraft se ejecutó localmente en el Mac."
     },
     "cmp:google-sheets:trial.gn[GridCraft]": {
       "h": "fa0fed175886",
