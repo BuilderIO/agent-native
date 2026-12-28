@@ -141,14 +141,18 @@
       "t": "**Vous pouvez affiner un détour ultérieurement.** Le masque est resté modifiable après l’enregistrement et la réouverture du projet."
     },
     "alt:photoshop:app:photocraft.rev.bad[0]": {
+      "h": "76bcf12071b2",
+      "t": "**Les gros PSD peuvent dépasser la limite de mémoire de l’application web.** PhotoCraft 0.24.6 a ouvert notre fichier de 604 Mo, mais a refusé un fichier de 708 Mo car ses pixels nécessitaient plus de mémoire que l’application ne l’autorisait."
+    },
+    "alt:photoshop:app:photocraft.rev.bad[1]": {
       "h": "564d5af29c83",
       "t": "**Les utilisateurs signalent des plantages et des menus lents.** Une personne a attendu plusieurs secondes pour que les menus s'ouvrent."
     },
-    "alt:photoshop:app:photocraft.rev.bad[1]": {
+    "alt:photoshop:app:photocraft.rev.bad[2]": {
       "h": "e6a11a6da05d",
       "t": "**Les courbes rapides peuvent paraître anguleuses dans l’application Mac.** Un petit pinceau dur a laissé des angles dans les boucles serrées. Un trait rapide à la souris dans l’édition web paraissait lisse."
     },
-    "alt:photoshop:app:photocraft.rev.bad[2]": {
+    "alt:photoshop:app:photocraft.rev.bad[3]": {
       "h": "a2f1520a5e0c",
       "t": "**Prévoyez de finir les bords fins à la main.** PhotoCraft a laissé une grande partie du fond autour des plumes de notre hibou, là où Photoshop a fait un détourage net."
     },

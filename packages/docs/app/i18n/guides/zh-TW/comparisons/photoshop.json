@@ -141,14 +141,18 @@
       "t": "**你可以稍後再精修剪裁。** 儲存並重新開啟專案後，遮罩仍可編輯。"
     },
     "alt:photoshop:app:photocraft.rev.bad[0]": {
+      "h": "76bcf12071b2",
+      "t": "**大型 PSD 可能會超出網頁應用程式的記憶體上限。** PhotoCraft 0.24.6 開啟了我們的 604 MB 檔案，但拒絕了 708 MB 檔案，因為其像素所需記憶體超出了應用程式允許的範圍。"
+    },
+    "alt:photoshop:app:photocraft.rev.bad[1]": {
       "h": "564d5af29c83",
       "t": "**使用者回報當機和選單反應慢。** 一名使用者等了好幾秒選單才打開。"
     },
-    "alt:photoshop:app:photocraft.rev.bad[1]": {
+    "alt:photoshop:app:photocraft.rev.bad[2]": {
       "h": "e6a11a6da05d",
       "t": "**快速曲線在 Mac app 裡可能看起來有稜角。** 小號硬邊筆刷在緊密迴圈裡留下轉折點。在網頁版裡快速滑鼠一筆，看起來卻很平滑。"
     },
-    "alt:photoshop:app:photocraft.rev.bad[2]": {
+    "alt:photoshop:app:photocraft.rev.bad[3]": {
       "h": "a2f1520a5e0c",
       "t": "**細邊緣要預期得靠手動修完。** PhotoCraft 在我們貓頭鷹的羽毛周圍留下了許多背景，Photoshop 則剪出乾淨的物件。"
     },
