@@ -353,8 +353,8 @@
       "t": "Open Slide issue 467"
     },
     "alt:powerpoint:app:google-slides.intro": {
-      "h": "bcace6e9f58a",
-      "t": "**Google Slides 讓團隊在瀏覽器共同編輯一份簡報。** 它開啟了我們試過的全部 11 個 PowerPoint 檔案，但我們尚未檢查版面或來回編輯。"
+      "h": "b450d0403133",
+      "t": "**Google Slides 讓團隊在瀏覽器共同編輯一份簡報。** 簡報 PowerPoint 檔案前，請先檢查圖表與換行。"
     },
     "alt:powerpoint:app:google-slides.rev.intro": {
       "h": "28cfe085b11d",
@@ -417,8 +417,8 @@
       "t": "你的 PowerPoint 簡報能開啟嗎？"
     },
     "alt:powerpoint:compat.body": {
-      "h": "904497533639",
-      "t": "**DeckCraft 開啟了全部 19 份簡報，但有七份在網頁編輯器中看起來不同。** 回到 PowerPoint 後，18 份看起來正確。Open Slide 無法匯入 PowerPoint 簡報。\n\n**Google Slides 在另一組測試中開啟了全部 11 個檔案，但未評分版面。** 我們只檢查能否到達最後一頁，因此評級無法說明投影片外觀，或編輯傳回 PowerPoint 時的情況。"
+      "h": "6c11ab0398ab",
+      "t": "**Google Slides 與 DeckCraft 在相同的 19 份簡報中各自通過了 12 份。** 其中 8 份在兩款應用程式中都通過，4 份僅在 Google Slides 中通過，4 份僅在 DeckCraft 中通過。3 份在兩款應用程式中皆未通過。\n\n在 Google Slides 中，一張手繪圖表消失了，另一份簡報中過大的箭頭蓋住了文字。在 DeckCraft 中，部分符號變成了空方框。Open Slide 無法匯入 PowerPoint 簡報。"
     },
     "alt:powerpoint:compat.evidence": {
       "h": "bbb33b2f76dc",
@@ -469,8 +469,8 @@
       "t": "那些演講重新開始，或留在 PowerPoint 或 DeckCraft。"
     },
     "alt:powerpoint:compat.table.row[2].c[0]": {
-      "h": "7b68d0b8f824",
-      "t": "11 個檔案中有 11 個成功開啟"
+      "h": "39256c69e213",
+      "t": "19 個中有 12 個通過"
     },
     "alt:powerpoint:compat.table.row[2].c[1]": {
       "h": "cdc09e2489fe",
@@ -533,8 +533,8 @@
       "t": "**若你倚賴視訊或複雜動畫，就繼續用 PowerPoint。** 偶爾演講時，先試免費網頁版。\n\n**你要在自己電腦上編輯既有簡報，就選 DeckCraft**，而且先排練一次，因為有些簡報遺失了符號或改變了版面。\n\n**共用草稿選 Google Slides**，新演講若你已經用程式碼代理、又不需要匯入舊簡報，就**選 Open Slide**。"
     },
     "cmp:powerpoint:method": {
-      "h": "984852f9dec3",
-      "t": "Open Slide 的圖片展示的是我們的 Agent-Native 版本。Google Slides 的功能評級來自 Google 的說明頁面。我們在 Google Slides 中開啟了一組另外的 11 份 PowerPoint 簡報，並到達了每份的最後一張。我們沒有比較版面，也沒有在 PowerPoint 中重新開啟編輯過的副本。\n\nGoogle 的發行說明不一定會說更新何時到了每個人那裡，所以我們無法確認 Google Slides 完整一年的發行日期。\n\nPowerPoint 是自身格式的基準，因此相容性顯示為「原生格式」。整體評分不計入這一項。\n\n2026 年 12 月 23 日，我們在 PowerPoint for Mac 16.118 中嘗試了巨集、更改字型和列印講義。12 月 24 日，我們在那裡加了一張圖片和一個圖表。Google 與 PowerPoint 的比較確認人們可以在 SharePoint 或 OneDrive 上共同編輯簡報。我們沒有自己試那個。\n\n我們找不到把 PowerPoint 檔案匯入 Open Slide 的方法，所以相容性給它零分，總分是 C。\n\nHomebrew 在我們檢查的 12 個月中，每個月都列出了一款新的 PowerPoint for Mac 版本。\n\nAgent-Native 安裝的是 DeckCraft 網頁版 0.20.0。我們在 Chrome 中用 19 個已發表的 PowerPoint 檔案測試它：12 個通過。一個檔案通過的條件是：它在 DeckCraft 中看起來正確，PowerPoint 以我們的編輯在內開啟了 DeckCraft 儲存的副本，而且那個副本在 PowerPoint 中看起來正確。分步驟看，DeckCraft 中看起來正確的有 19 個中的 12 個，19 個全部在 PowerPoint 中以編輯在內開啟，副本在 PowerPoint 中看起來正確的有 19 個中的 18 個。每份失敗的簡報都在第一步失敗。最常見的瑕疵是文字換行到額外的行並與其他東西重疊，以及符號顯示成空方塊。單獨的字型不同不算瑕疵。網頁版即使字型已安裝，也會替換有些字型，例如 Arial，它重新掃描已安裝字型的按鈕在我們的測試中什麼都載不進來。我們沒有證明任何失敗是字型造成的。兩個 AI 模型各判了每份簡報五張簡報的圖片，不是每一張。意見不一致的地方由第三個模型決定。七份失敗簡報中有兩份，各只因一張以 2 比 1 決定的圖片而失敗。我們原本規劃 20 份簡報，但通過我們的圖片權利和隱私細節檢查的太少了。兩組合併時，8 份較早簡報的結果已經知道了，其中四份用的是較舊的編輯清單。有一份簡報在第二台 Mac 上執行。\n\n在較早的一項獨立檢查中，我們用 DeckCraft 0.20.0 的命令列工具儲存了 26 份 PowerPoint 簡報，並比較了它們儲存前後的內容。它沒有測試網頁版，所以不計入等級。這些簡報來自 NASA 和公開的 GitHub 專案，包括講座、會議演講和中文簡報。文字相符的有 25 份，註釋在 26 份中都相符，全部 1,108 個動畫都還在，不過五份簡報中有些在內部改變了。三份從 DeckCraft 視窗再次儲存的簡報，與工具的檔案完全一致。然後我們在 PowerPoint for Mac 中開啟全部 26 份，並仔細看了一份簡報的幾張簡報。24 份中我們也改了一個字，儲存，再重新開啟簡報。那在 23 份中成功了。在一份中文簡報中，PowerPoint 移除了它讀不了的內容。這些總數沒有算我們也跑過的其他四份簡報，因為我們不能分享那些檔案。我們在 Open Slide 的 2.6.0 原始碼中找不到 PowerPoint 匯入器。我們在 Chrome 中用 Agent-Native 版本試了一個檔案。我們還沒有評定 AI 代理寫的簡報。\n\n每個應用程式的使用者意見回饋來源都列在它的回報旁。我們也引用 GitHub 問題來說明問題，但它們不計入等級。價格是在每家開發者的網站上檢查的。"
+      "h": "a5cd0aba8277",
+      "t": "Open Slide 的圖片展示的是我們的 Agent-Native 版本。Google Slides 的功能評級來自 Google 的說明頁面。我們以相同的 19 份簡報測試了 Google Slides 與 DeckCraft，每份簡報檢查五張投影片。它們必須在應用程式中顯示正常，且在我們修改一個字並儲存副本後，於 PowerPoint for Mac 16.118 中再次顯示正常。PowerPoint 必須能在沒有警告的情況下開啟該副本，投影片數量相同且修改內容保留到位。\n\n在兩款應用程式中，單純的項目符號變更皆不計為錯誤。在五份簡報中，Google Slides 將儲存副本裡的藍色或白色項目符號變成了黑色，在其中一個深色背景上難以看清。DeckCraft 在自身檢視中也會改變部分項目符號，包括將藍色箭頭變成小黑點。\n\nGoogle 的發行說明不一定會說更新何時到了每個人那裡，所以我們無法確認 Google Slides 完整一年的發行日期。\n\nPowerPoint 是自身格式的基準，因此相容性顯示為「原生格式」。整體評分不計入這一項。\n\n2026 年 12 月 23 日，我們在 PowerPoint for Mac 16.118 中嘗試了巨集、更改字型和列印講義。12 月 24 日，我們在那裡加了一張圖片和一個圖表。Google 與 PowerPoint 的比較確認人們可以在 SharePoint 或 OneDrive 上共同編輯簡報。我們沒有自己試那個。\n\n我們找不到把 PowerPoint 檔案匯入 Open Slide 的方法，所以相容性給它零分，總分是 C。\n\nHomebrew 在我們檢查的 12 個月中，每個月都列出了一款新的 PowerPoint for Mac 版本。\n\nAgent-Native 安裝的是 DeckCraft 網頁版 0.20.0。我們在 Chrome 中用 19 個已發表的 PowerPoint 檔案測試它：12 個通過。一個檔案通過的條件是：它在 DeckCraft 中看起來正確，PowerPoint 以我們的編輯在內開啟了 DeckCraft 儲存的副本，而且那個副本在 PowerPoint 中看起來正確。分步驟看，DeckCraft 中看起來正確的有 19 個中的 12 個，19 個全部在 PowerPoint 中以編輯在內開啟，副本在 PowerPoint 中看起來正確的有 19 個中的 18 個。每份失敗的簡報都在第一步失敗。最常見的瑕疵是文字換行到額外的行並與其他東西重疊，以及符號顯示成空方塊。單獨的字型不同不算瑕疵。網頁版即使字型已安裝，也會替換有些字型，例如 Arial，它重新掃描已安裝字型的按鈕在我們的測試中什麼都載不進來。我們沒有證明任何失敗是字型造成的。兩個 AI 模型各判了每份簡報五張簡報的圖片，不是每一張。意見不一致的地方由第三個模型決定。七份失敗簡報中有兩份，各只因一張以 2 比 1 決定的圖片而失敗。我們原本規劃 20 份簡報，但通過我們的圖片權利和隱私細節檢查的太少了。兩組合併時，8 份較早簡報的結果已經知道了，其中四份用的是較舊的編輯清單。有一份簡報在第二台 Mac 上執行。\n\n在較早的一項獨立檢查中，我們用 DeckCraft 0.20.0 的命令列工具儲存了 26 份 PowerPoint 簡報，並比較了它們儲存前後的內容。它沒有測試網頁版，所以不計入等級。這些簡報來自 NASA 和公開的 GitHub 專案，包括講座、會議演講和中文簡報。文字相符的有 25 份，註釋在 26 份中都相符，全部 1,108 個動畫都還在，不過五份簡報中有些在內部改變了。三份從 DeckCraft 視窗再次儲存的簡報，與工具的檔案完全一致。然後我們在 PowerPoint for Mac 中開啟全部 26 份，並仔細看了一份簡報的幾張簡報。24 份中我們也改了一個字，儲存，再重新開啟簡報。那在 23 份中成功了。在一份中文簡報中，PowerPoint 移除了它讀不了的內容。這些總數沒有算我們也跑過的其他四份簡報，因為我們不能分享那些檔案。我們在 Open Slide 的 2.6.0 原始碼中找不到 PowerPoint 匯入器。我們在 Chrome 中用 Agent-Native 版本試了一個檔案。我們還沒有評定 AI 代理寫的簡報。\n\n每個應用程式的使用者意見回饋來源都列在它的回報旁。我們也引用 GitHub 問題來說明問題，但它們不計入等級。價格是在每家開發者的網站上檢查的。"
     },
     "cmp:powerpoint:row:slide-layouts.note": {
       "h": "da2b700a8d64",
@@ -755,22 +755,6 @@
     "cmp:powerpoint:qa[5][2]": {
       "h": "4a5a757134ee",
       "t": "DeckCraft 的功能"
-    },
-    "gr:alternatives/powerpoint:DeckCraft:Compatibility.s": {
-      "h": "d5e8c8bf4cdc",
-      "t": "19 份檔案有明確結果。"
-    },
-    "gr:alternatives/powerpoint:DeckCraft:Compatibility.st": {
-      "h": "f83d298e6751",
-      "t": "未評級"
-    },
-    "gr:alternatives/powerpoint:Google Slides:Compatibility.s": {
-      "h": "59e9078f4689",
-      "t": "我們只計時了一份簡報。我們尚未檢查一組 PowerPoint 檔案在 Google Slides 中編輯和儲存後能保留多少內容。"
-    },
-    "gr:alternatives/powerpoint:Google Slides:Compatibility.st": {
-      "h": "51e3a01219f2",
-      "t": "未測試"
     },
     "cmp:powerpoint:speed[Open Slide]": {
       "h": "ee0be74a2a30",
