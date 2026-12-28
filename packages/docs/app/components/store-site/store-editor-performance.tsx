@@ -23,7 +23,7 @@ import {
 } from "./store-fieldwork";
 import { GradedHeading } from "./store-grade";
 import { Highlights } from "./store-highlights";
-import { formatDuration } from "./store-performance-reading";
+import { taskTimes } from "./store-performance-reading";
 
 // i18n-ignore: Only English reviews and the en-US Photoshop report render this chart.
 const copy = {
@@ -151,6 +151,7 @@ export function EditorPerformance({
           {english ? copy.mini : t("guideSections.speedByTask")}
         </span>
         <span
+          data-chart
           className={
             "gap-2 pb-1 sm:flex sm:gap-6 " +
             (graded.length < 4 ? "flex" : "grid grid-cols-2 gap-y-4")
@@ -161,6 +162,7 @@ export function EditorPerformance({
               (!english && taskLabels?.[row.task]) ||
               text.shortLabels?.[row.task] ||
               row.task;
+            const times = taskTimes(row.values, locale);
             const [task, ...context] = rawLabel.split("\n");
             return (
               <span
@@ -181,7 +183,8 @@ export function EditorPerformance({
                     thin
                     task={rawLabel}
                     app={row.names[i] ?? ""}
-                    time={formatDuration(value)}
+                    time={times[i] ?? ""}
+                    color={timingColor(chartNames, row.names.at(i) ?? "")}
                   >
                     <span className="block h-1.5 rounded-sm bg-[var(--b-border-subtle)]">
                       <span

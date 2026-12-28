@@ -11,11 +11,10 @@ import {
 } from "./store-community-data";
 import { development } from "./store-development";
 import {
-  chartPeak,
-  useChartCaption,
   ChangesLine,
   hasChanges,
   useActivityText,
+  useTakeaway,
 } from "./store-development-chart";
 import {
   matchedTasks,
@@ -32,6 +31,7 @@ import {
   feedbackSample,
 } from "./store-grade-labels";
 import type { GradedProduct } from "./store-grade-table";
+import { taskTimes } from "./store-performance-reading";
 import { Mark } from "./store-photo-report";
 import type { FeatureGrid } from "./store-photo-report-data";
 import {
@@ -374,16 +374,10 @@ function FeaturePanel({
   );
 }
 
-function DevelopmentPanel({
-  product,
-  products,
-}: {
-  product: GradedProduct;
-  products: GradedProduct[];
-}) {
+function DevelopmentPanel({ product }: { product: GradedProduct }) {
   const { t, english } = usePreviewLocale();
   const sentence = useActivityText();
-  const caption = useChartCaption();
+  const summary = useTakeaway();
   const item = development(product.name) ?? development(product.listed);
   if (!item)
     return (
@@ -393,27 +387,15 @@ function DevelopmentPanel({
           : t("gradePreview.activity.uncounted", { app: product.name })}
       </p>
     );
-  const charted = hasChanges(item) ? item : undefined;
-  const charts = products
-    .flatMap(
-      ({ name, listed }) => development(name) ?? development(listed) ?? [],
-    )
-    .filter(hasChanges);
   const reason = product.cells.at(4)?.reason?.sentence;
+  if (!hasChanges(item))
+    return <p className={title}>{reason ?? sentence(item)}</p>;
   return (
     <>
-      <p className={title}>{reason ?? sentence(item)}</p>
-      {charted && (
-        <>
-          <div className="mt-3">
-            <ChangesLine
-              item={charted}
-              peak={chartPeak(charts, charted.changes.unit)}
-            />
-          </div>
-          <p className={line + " mt-2"}>{caption(charted)}</p>
-        </>
-      )}
+      <p className={title}>{reason ?? summary(item)}</p>
+      <div className="mt-3">
+        <ChangesLine item={item} />
+      </div>
     </>
   );
 }
@@ -557,12 +539,12 @@ function PerformancePanel({
               >
                 {taskLabels[task] ?? task}
               </th>
-              {values.map((ms, i) => (
+              {taskTimes(values, locale).map((time, i) => (
                 <td
                   key={columns[i]?.name}
                   className="py-1 ps-3 text-end whitespace-nowrap"
                 >
-                  {shortTime(ms, Math.min(...values))}
+                  {time}
                 </td>
               ))}
             </tr>
@@ -584,12 +566,6 @@ function PerformancePanel({
       )}
     </>
   );
-}
-
-/** One unit per task, so its times are easy to compare. */
-function shortTime(ms: number, smallest: number) {
-  if (smallest >= 100) return (ms / 1000).toFixed(2) + " s";
-  return ms.toFixed(smallest >= 10 ? 0 : 1) + " ms";
 }
 
 function FeedbackPanel({
@@ -1027,7 +1003,7 @@ export function gradePanels({
         taskLabels={taskLabels}
       />
     ),
-    Development: <DevelopmentPanel product={product} products={products} />,
+    Development: <DevelopmentPanel product={product} />,
   };
   return [
     {

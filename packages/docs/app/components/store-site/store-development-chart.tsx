@@ -2,6 +2,7 @@ import { useOptionalLocale, useT } from "@agent-native/core/client/i18n";
 import { IconChevronDown } from "@tabler/icons-react";
 import { useState } from "react";
 
+import { ChartMark } from "./store-chart-tooltip";
 import {
   activityFacts,
   activitySummary,
@@ -10,6 +11,8 @@ import {
   developmentRule,
   developmentTitle,
   formatDevelopmentDate,
+  takeaway,
+  takeawayText,
   type DevelopmentReasons,
   type ProductDevelopment,
 } from "./store-development";
@@ -21,11 +24,18 @@ import { Highlights } from "./store-highlights";
 const text = {
   week: "Counted changes per week",
   month: "Improvements announced per month",
+  weekScale: "Tallest bar: {{count}} a week",
+  monthScale: "Tallest bar: {{count}} a month",
+  changes: "Counted changes",
+  improvements: "Improvements",
+  notRead: "We couldn’t read this month",
+  notReadKey: "Months we couldn’t read",
   weekOf: "Week of {{date}}. Counted changes: {{count}}",
   inMonth: "{{date}}. Improvements: {{count}}",
-  unread: "{{date}}: not checked",
-  shared:
-    "Counted changes per week, on the same scale. Each chart starts with the app’s first counted week.",
+  unread: "{{date}}: we couldn’t read this month",
+  weeklyChanges: "Counted changes per week, {{from}} to {{to}}.",
+  chartScale:
+    "Each chart has its own scale, so compare the numbers and not the height of the bars. “Usually” means the middle count among the weeks or months that had any.",
   method: "How we grade development",
   source: "Data and method",
 };
@@ -39,46 +49,80 @@ type Charted = ProductDevelopment & {
 export const hasChanges = (item: ProductDevelopment): item is Charted =>
   Boolean(item.changes);
 
-/** Apps counted the same way share a scale. */
-export function chartPeak(items: readonly Charted[], unit: Unit) {
-  return Math.max(
-    1,
-    ...items.flatMap(({ changes }) =>
-      changes.unit === unit ? changes.values.map((value) => value ?? 0) : [],
-    ),
-  );
-}
 type Unit = Charted["changes"]["unit"];
 
-/** When bar number `i` starts. */
+/** When bar number `i` starts, and the last day of its week. */
 function barDate(from: string, unit: Unit, i: number, locale: string) {
   const date = new Date(from + "T00:00:00Z");
   if (unit === "week") date.setUTCDate(date.getUTCDate() + 7 * i);
   else date.setUTCMonth(date.getUTCMonth() + i, 1);
-  return date.toLocaleDateString(locale, {
-    year: "numeric",
-    month: "long",
-    ...(unit === "week" && { day: "numeric" }),
-    timeZone: "UTC",
-  });
+  const end = new Date(date);
+  end.setUTCDate(end.getUTCDate() + 6);
+  const format = (month: "long" | "short") =>
+    new Intl.DateTimeFormat(locale, {
+      year: "numeric",
+      month,
+      ...(unit === "week" && { day: "numeric" }),
+      timeZone: "UTC",
+    });
+  return {
+    long: format("long").format(date),
+    title:
+      unit === "week"
+        ? format("short").formatRange(date, end)
+        : format("long").format(date),
+    // Chinese, Japanese and Korean months are numbers, and the word doesn’t fit.
+    initial: /^(ja|ko|zh)/.test(locale)
+      ? String(date.getUTCMonth() + 1)
+      : date.toLocaleDateString(locale, { month: "narrow", timeZone: "UTC" }),
+  };
 }
 
-export function useChartCaption() {
+function useChartText() {
   const t = useT();
   const locale = useOptionalLocale()?.locale ?? "en-US";
-  return ({ changes }: Charted) => {
-    const range = {
-      from: formatDevelopmentDate(changes.from, locale),
-      to: formatDevelopmentDate(changes.to, locale),
-    };
-    if (locale !== "en-US")
-      return t(
-        changes.unit === "week"
-          ? "gradePreview.weeklyChanges"
-          : "gradePreview.monthlyChanges",
-        range,
-      );
-    return `${text[changes.unit]}, ${range.from} to ${range.to}.`;
+  const number = (value: number) => value.toLocaleString(locale);
+  const say = (
+    key: Exclude<keyof typeof text, "chartScale" | "method" | "source">,
+    values: Record<string, string> = {},
+  ) =>
+    locale === "en-US"
+      ? fill(text[key], values)
+      : t(
+          // i18n-key-ignore -- the keys of text.
+          "gradePreview." + key,
+          values,
+        );
+  return { t, locale, number, say };
+}
+const fill = (sentence: string, values: Record<string, string | number>) =>
+  Object.entries(values).reduce(
+    (filled, [name, value]) =>
+      filled.replace(
+        "{{" + name + "}}",
+        typeof value === "number" ? value.toLocaleString("en-US") : value,
+      ),
+    sentence,
+  );
+
+/** What the chart under it says, from its counts alone. */
+export function useTakeaway() {
+  const { t, locale, number } = useChartText();
+  return (item: Charted) => {
+    const said = takeaway(item);
+    if (!said) return "";
+    return locale === "en-US"
+      ? fill(takeawayText[said.key], said.values)
+      : t(
+          // i18n-key-ignore -- the keys of takeawayText.
+          "gradePreview.takeaway." + said.key,
+          Object.fromEntries(
+            Object.entries(said.values).map(([name, value]) => [
+              name,
+              number(value),
+            ]),
+          ),
+        );
   };
 }
 
@@ -96,84 +140,122 @@ export function useActivityText() {
         t(
           // i18n-key-ignore -- one key for each sentence kind activityFacts returns.
           "gradePreview.activity." + key,
-          Object.fromEntries(
-            Object.entries(values).map(([name, value]) => [
+          Object.fromEntries([
+            ["app", item.name],
+            ...Object.entries(values).map(([name, value]) => [
               name,
               name === "date"
                 ? formatDevelopmentDate(String(value), locale)
                 : Number(value).toLocaleString(locale),
             ]),
-          ),
+          ]),
         ),
       )
       .join(locale === "ja-JP" || locale.startsWith("zh") ? "" : " ");
   };
 }
 
-export function ChangesLine({ item, peak }: { item: Charted; peak: number }) {
-  const t = useT();
-  const locale = useOptionalLocale()?.locale ?? "en-US";
-  const caption = useChartCaption();
-  const [open, setOpen] = useState<number>();
+const hatched =
+  "bg-[repeating-linear-gradient(135deg,var(--b-text-tertiary)_0_1px,transparent_1px_5px)] opacity-60";
+
+/** One app’s chart, on its own scale, and what it counts. */
+export function ChangesLine({ item }: { item: Charted }) {
+  const { locale, number, say } = useChartText();
+  const [active, setActive] = useState(0);
   const { values, unit, from } = item.changes;
-  // A newer app has fewer bars, at the same width as everyone else’s.
-  const slots = Math.max(unit === "week" ? 26 : 12, values.length);
-  const label = (value: number | null, i: number) => {
-    const key =
-      value === null ? "unread" : unit === "week" ? "weekOf" : "inMonth";
-    const shown = {
-      date: barDate(from, unit, i, locale),
-      count: (value ?? 0).toLocaleString(locale),
-    };
-    return locale === "en-US"
-      ? text[key]
-          .replace("{{date}}", shown.date)
-          .replace("{{count}}", shown.count)
-      : t(
-          // i18n-key-ignore -- weekOf, inMonth or unread.
-          "gradePreview." + key,
-          shown,
-        );
-  };
+  const peak = Math.max(...values.map((value) => value ?? 0));
+  const monthly = unit === "month";
+  const bars = values.map((value, i) => ({
+    value,
+    date: barDate(from, unit, i, locale),
+  }));
+  const label = (value: number | null, date: string) =>
+    value === null
+      ? say("unread", { date })
+      : say(monthly ? "inMonth" : "weekOf", { date, count: number(value) });
   return (
-    <div className="relative min-w-0">
+    <div className="min-w-0 text-xs">
+      {peak > 0 && (
+        <p className="m-0 mb-1 font-medium text-[var(--b-text-primary)] tabular-nums">
+          {say(monthly ? "monthScale" : "weekScale", { count: number(peak) })}
+        </p>
+      )}
       <ul
-        aria-label={`${item.name}: ${caption(item)}`}
-        className="m-0 flex h-12 list-none items-stretch border-b border-[var(--b-border-subtle)] p-0 text-[var(--b-text-link)]"
+        data-chart
+        aria-label={`${item.name}: ${say(unit)}`}
+        className="m-0 flex h-20 list-none items-stretch border-0 border-y border-solid border-y-[var(--b-border-default)] border-t-[var(--b-border-subtle)] p-0 text-[var(--b-text-link)]"
       >
-        {values.map((value, i) => (
-          <li key={i} className="flex" style={{ width: `${100 / slots}%` }}>
-            <button
-              type="button"
-              aria-label={label(value, i)}
-              className="flex w-full cursor-default items-end border-0 bg-transparent px-px py-0 text-inherit focus-visible:outline focus-visible:outline-2"
-              onPointerEnter={() => setOpen(i)}
-              onPointerLeave={() => setOpen(undefined)}
-              onFocus={() => setOpen(i)}
-              onBlur={() => setOpen(undefined)}
-              onClick={() => setOpen(i)}
+        {bars.map(({ value, date }, i) => (
+          <li key={i} className="flex min-w-0 flex-1">
+            <ChartMark
+              label={label(value, date.long)}
+              tabIndex={i === active ? 0 : -1}
+              onFocus={() => setActive(i)}
+              tip={{
+                title: date.title,
+                rows: [
+                  value === null
+                    ? {
+                        name: say("notRead"),
+                        swatch: { className: hatched },
+                      }
+                    : {
+                        name: say(monthly ? "improvements" : "changes"),
+                        value: number(value),
+                        swatch: { className: "bg-[var(--b-text-link)]" },
+                      },
+                ],
+              }}
+              className="flex w-full touch-pan-y items-end justify-center px-px py-0 hover:bg-[color-mix(in_oklab,var(--b-text-primary)_8%,transparent)]"
             >
-              {value === null ? null : (
+              {value === null ? (
                 <span
                   aria-hidden
-                  className="w-full bg-current"
-                  style={{ height: `${(96 * value) / peak}%` }}
+                  data-unread
+                  className={"h-full w-full max-w-6 " + hatched}
                 />
+              ) : value > 0 ? (
+                <span
+                  aria-hidden
+                  data-bar
+                  className="min-h-[3px] w-full max-w-6 rounded-t-[3px] bg-current"
+                  style={{ height: `${(100 * value) / peak}%` }}
+                />
+              ) : (
+                <span
+                  aria-hidden
+                  data-zero
+                  className="w-full max-w-6 text-center leading-4 text-[var(--b-text-secondary)]"
+                >
+                  {monthly ? (
+                    number(0)
+                  ) : (
+                    <span className="block h-px bg-[var(--b-text-tertiary)]" />
+                  )}
+                </span>
               )}
-            </button>
+            </ChartMark>
           </li>
         ))}
       </ul>
-      {open !== undefined && (
-        <span
-          role="tooltip"
-          className="pointer-events-none absolute bottom-full z-20 mb-1 w-max max-w-full rounded-md border border-[var(--b-border-subtle)] bg-[var(--b-bg-page)] px-2 py-1 text-xs text-[var(--b-text-primary)]"
-          style={
-            open < slots / 2 ? { insetInlineStart: 0 } : { insetInlineEnd: 0 }
-          }
+      {monthly && (
+        <div
+          aria-hidden
+          className="mt-1 flex text-[11px] text-[var(--b-text-tertiary)]"
         >
-          {label(values[open] ?? null, open)}
-        </span>
+          {bars.map(({ date }, i) => (
+            <span key={i} className="min-w-0 flex-1 text-center">
+              {date.initial}
+            </span>
+          ))}
+        </div>
+      )}
+      <p className={"mt-2 mb-0 " + muted}>{say(unit)}</p>
+      {values.includes(null) && (
+        <p className={"mt-1 mb-0 flex items-center gap-2 " + muted}>
+          <span aria-hidden className={"h-3 w-4 shrink-0 " + hatched} />
+          {say("notReadKey")}
+        </p>
       )}
     </div>
   );
@@ -187,35 +269,29 @@ function Letter({ item }: { item: ProductDevelopment }) {
   );
 }
 
-function Lines({
-  items,
-  reasons,
-  graded = false,
-}: {
-  items: ProductDevelopment[];
-  /** Shows each grade here, for apps without a chart to show it. */
-  graded?: boolean;
-  reasons?: DevelopmentReasons | undefined;
-}) {
+/** The totals and dates behind each chart. */
+function Counts({ items }: { items: readonly Charted[] }) {
+  const { say, locale } = useChartText();
   const sentence = useActivityText();
   return (
     <ul className="mt-3 mb-0 grid list-none gap-1 p-0">
       {items.map((item) => (
         <li key={item.name}>
-          {item.record?.source ? (
-            <a className={link} href={item.record.source}>
+          {item.changes.url ? (
+            <a className={link} href={item.changes.url}>
               {item.name}
             </a>
           ) : (
             item.name
           )}
-          {graded && item.score !== null && (
-            <>
-              {" "}
-              <Letter item={item} />
-            </>
-          )}
-          {": " + sentence(item, reasons)}
+          {": "}
+          {/* Announced improvements already come with their months. */}
+          {item.changes.unit === "week" &&
+            say("weeklyChanges", {
+              from: formatDevelopmentDate(item.changes.from, locale),
+              to: formatDevelopmentDate(item.changes.to, locale),
+            }) + " "}
+          {sentence(item)}
         </li>
       ))}
     </ul>
@@ -235,20 +311,19 @@ export function Development({
   const t = useT();
   const locale = useOptionalLocale()?.locale ?? "en-US";
   const english = locale === "en-US";
+  const sentence = useActivityText();
+  const summary = useTakeaway();
   const items = names.map(development).filter((item) => item !== undefined);
-  const caption = useChartCaption();
   if (!items.length) return null;
   const charts = items.filter(hasChanges);
-  const units = [...new Set(charts.map(({ changes }) => changes.unit))];
-  const inOpen = items.filter((item) => !hasChanges(item));
-  const chartGrid =
-    charts.length === 1
-      ? "grid-cols-1 max-w-xl"
-      : charts.length === 2
-        ? "grid-cols-1 sm:grid-cols-2 sm:gap-x-10"
-        : charts.length === 3
-          ? "grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 sm:gap-x-9"
-          : "grid-cols-2 sm:gap-x-9 lg:grid-cols-4";
+  const grid =
+    items.length === 1
+      ? "max-w-sm"
+      : items.length === 2
+        ? "max-w-3xl sm:grid-cols-2"
+        : items.length % 4 === 0 || items.length === 7
+          ? "sm:grid-cols-2 lg:grid-cols-4"
+          : "sm:grid-cols-2 lg:grid-cols-3";
   return (
     <section
       id="development"
@@ -257,62 +332,40 @@ export function Development({
       <h2 className="m-0 text-2xl font-medium tracking-tight">
         {english ? developmentTitle : t("guideSections.activeDevelopment")}
       </h2>
-      {note && (
-        <p className={"mt-4 mb-0 max-w-[68ch] leading-relaxed " + muted}>
-          <Highlights text={note} />
-        </p>
-      )}
-      {charts.length > 0 && (
-        <>
-          <ul
-            className={
-              "mt-6 mb-0 grid list-none gap-x-5 gap-y-6 p-0 " + chartGrid
-            }
-          >
-            {charts.map((item) => (
-              <li key={item.name} className="min-w-0">
-                <div className="mb-2 flex flex-col items-start gap-x-3 sm:flex-row sm:flex-wrap sm:items-end sm:justify-between">
+      <ul
+        className={
+          "mt-6 mb-0 grid list-none grid-cols-1 gap-x-10 gap-y-10 p-0 " + grid
+        }
+      >
+        {items.map((item) => {
+          const url = item.changes?.url ?? item.record?.source;
+          return (
+            <li key={item.name} className="min-w-0">
+              <div className="mb-3 flex flex-wrap items-end justify-between gap-x-3">
+                {url ? (
                   <a
-                    href={item.changes.url}
+                    href={url}
                     className="min-w-0 font-medium underline-offset-4 hover:underline"
                   >
                     <EditorLabel name={item.name} />
                   </a>
-                  <Letter item={item} />
-                </div>
-                <ChangesLine
-                  item={item}
-                  peak={chartPeak(charts, item.changes.unit)}
-                />
-              </li>
-            ))}
-          </ul>
-          {units.map((unit) => {
-            const group = charts.filter(({ changes }) => changes.unit === unit);
-            return (
-              <p key={unit} className={"mt-4 mb-0 text-sm " + muted}>
-                {units.length > 1 &&
-                  group.map(({ name }) => name).join(", ") + ": "}
-                {unit === "week" && group.length > 1
-                  ? english
-                    ? text.shared
-                    : t("guideSections.devChartsWeekly")
-                  : group.slice(0, 1).map(caption)}
+                ) : (
+                  <span className="min-w-0 font-medium">
+                    <EditorLabel name={item.name} />
+                  </span>
+                )}
+                <Letter item={item} />
+              </div>
+              {hasChanges(item) && <ChangesLine item={item} />}
+              <p className="mt-3 mb-0 text-sm leading-relaxed text-pretty">
+                {hasChanges(item) ? summary(item) : sentence(item, reasons)}
               </p>
-            );
-          })}
-          <div className={"max-w-[68ch] text-sm leading-relaxed " + muted}>
-            <Lines items={charts} reasons={reasons} />
-          </div>
-        </>
-      )}
-      {inOpen.length > 0 && (
-        <div className={"max-w-[68ch] text-sm leading-relaxed " + muted}>
-          <Lines items={inOpen} reasons={reasons} graded />
-        </div>
-      )}
+            </li>
+          );
+        })}
+      </ul>
       <details
-        className={"group mt-5 max-w-[68ch] text-sm leading-relaxed " + muted}
+        className={"group mt-8 max-w-[68ch] text-sm leading-relaxed " + muted}
       >
         <summary className="flex w-fit cursor-pointer list-none items-center gap-1.5 [&::-webkit-details-marker]:hidden">
           {english ? text.method : t("guideSections.howWeGradeDevelopment")}
@@ -322,6 +375,19 @@ export function Development({
             className="shrink-0 group-open:rotate-180"
           />
         </summary>
+        {charts.length > 0 && (
+          <>
+            <p className="mt-3 mb-0">
+              {english ? text.chartScale : t("guideSections.chartScale")}
+            </p>
+            <Counts items={charts} />
+          </>
+        )}
+        {note && (
+          <p className="mt-3 mb-0">
+            <Highlights text={note} />
+          </p>
+        )}
         <p className="mt-3 mb-0">
           {english ? developmentRule : t("guideSections.developmentRule")}{" "}
           {english ? developmentLimits : t("guideSections.developmentLimits")}

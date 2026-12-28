@@ -4844,8 +4844,8 @@ const enUS = {
       "Describe a feature you want to **add to {{name}}** in Agent-Native. The mods below aren’t available to install yet.",
   },
   guideSections: {
-    devChartsWeekly:
-      "Counted changes per week, on the same scale. Each chart starts with the app’s first counted week.",
+    chartScale:
+      "Each chart has its own scale, so compare the numbers and not the height of the bars. “Usually” means the middle count among the weeks or months that had any.",
     downloadMeasurements: "Download {{count}} measurements (CSV)",
     publisherImage: "Image from the publisher",
     appWithMod: "{{app}} with the {{mod}} mod",
@@ -4889,6 +4889,39 @@ const enUS = {
       "For open source apps, a change to 100 or more lines of code counts as one, and a change to 10 to 99 lines as half. One week counts for at most 20. For closed source apps, one yearly update with nothing else can’t get above a C. An app that has ended or released nothing gets an F. An app we haven’t finished counting keeps its earlier grade.",
   },
   gradePreview: {
+    takeaway: {
+      weekAll:
+        "Changes landed in all {{total}} weeks, usually about {{usual}} a week.",
+      weekNew:
+        "Changes landed in all {{total}} weeks since it started, usually about {{usual}} a week.",
+      weekSome:
+        "Changes landed in {{busy}} of {{total}} weeks, usually about {{usual}} in each.",
+      weekFew: "Changes landed in only {{busy}} of {{total}} weeks.",
+      weekNone: "No counted changes landed in these {{total}} weeks.",
+      monthAll:
+        "Improvements came every month, usually about {{usual}} a month.",
+      monthAllLeast:
+        "Improvements came every month, usually {{usual}} or more a month.",
+      monthEvery: "Improvements came every month.",
+      monthSome:
+        "Improvements came in {{busy}} of {{total}} months, usually about {{usual}} in each.",
+      monthSomeLeast:
+        "Improvements came in at least {{busy}} of {{total}} months, usually {{usual}} or more in each.",
+      monthFew: "Improvements came in only {{busy}} of {{total}} months.",
+      monthLeast: "Improvements came in at least {{busy}} of {{total}} months.",
+      monthFixes: "Only fixes came out, no improvements.",
+      monthNone: "No improvements were announced in these {{total}} months.",
+      monthUnread: "We found no improvements in the months we could read.",
+    },
+    week: "Counted changes per week",
+    month: "Improvements announced per month",
+    weekScale: "Tallest bar: {{count}} a week",
+    monthScale: "Tallest bar: {{count}} a month",
+    changes: "Counted changes",
+    improvements: "Improvements",
+    notRead: "We couldn’t read this month",
+    notReadKey: "Months we couldn’t read",
+    unread: "{{date}}: we couldn’t read this month",
     activity: {
       fromChangeLog:
         "draw.io publishes each release as one code change, so we count the improvements in its change log.",
@@ -4912,10 +4945,8 @@ const enUS = {
       kept: "We haven’t finished counting its recent work, so it keeps its earlier grade.",
       uncounted: "We haven’t counted {{app}}’s recent work yet.",
     },
-    monthlyChanges: "Improvements announced per month, {{from}} to {{to}}.",
     weekOf: "Week of {{date}}. Counted changes: {{count}}",
     inMonth: "{{date}}. Improvements: {{count}}",
-    unread: "{{date}}: not checked",
     weeklyChanges: "Counted changes per week, {{from}} to {{to}}.",
     can: "What {{app}} can do",
     half: "Partial support or a mod counts as half.",

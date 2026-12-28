@@ -105,6 +105,76 @@ export type ProductDevelopment = NonNullable<ReturnType<typeof development>>;
 /** Why apps have no grade, by the name `development` gives them. */
 export type DevelopmentReasons = ReadonlyMap<string, string>;
 
+const isNew = ({ weeks = [], from }: ActivityRecord) =>
+  // A count that ends early also has fewer weeks, but the app isn’t new.
+  weeks.length < 26 && from > "2026-06-29";
+
+// i18n-ignore: English comparison guides. The catalogs have the other languages.
+export const takeawayText = {
+  weekAll:
+    "Changes landed in all {{total}} weeks, usually about {{usual}} a week.",
+  weekNew:
+    "Changes landed in all {{total}} weeks since it started, usually about {{usual}} a week.",
+  weekSome:
+    "Changes landed in {{busy}} of {{total}} weeks, usually about {{usual}} in each.",
+  weekFew: "Changes landed in only {{busy}} of {{total}} weeks.",
+  weekNone: "No counted changes landed in these {{total}} weeks.",
+  monthAll: "Improvements came every month, usually about {{usual}} a month.",
+  monthAllLeast:
+    "Improvements came every month, usually {{usual}} or more a month.",
+  monthEvery: "Improvements came every month.",
+  monthSome:
+    "Improvements came in {{busy}} of {{total}} months, usually about {{usual}} in each.",
+  monthSomeLeast:
+    "Improvements came in at least {{busy}} of {{total}} months, usually {{usual}} or more in each.",
+  monthFew: "Improvements came in only {{busy}} of {{total}} months.",
+  monthLeast: "Improvements came in at least {{busy}} of {{total}} months.",
+  monthFixes: "Only fixes came out, no improvements.",
+  monthNone: "No improvements were announced in these {{total}} months.",
+  monthUnread: "We found no improvements in the months we could read.",
+};
+
+/** What an app’s chart shows, in one sentence. Only the counts decide it. */
+export function takeaway({ record, changes }: ProductDevelopment):
+  | {
+      key: keyof typeof takeawayText;
+      values: { busy: number; total: number; usual: number };
+    }
+  | undefined {
+  if (!record || !changes) return;
+  const active = changes.values
+    .filter((value) => value !== null && value > 0)
+    .sort((a, b) => Number(a) - Number(b));
+  const total = changes.values.length;
+  const busy = active.length;
+  const low = active[Math.floor((busy - 1) / 2)] ?? 0;
+  const middle = (low + (active[Math.floor(busy / 2)] ?? 0)) / 2;
+  const say = (key: keyof typeof takeawayText, usual = Math.round(middle)) => ({
+    key,
+    values: { busy, total, usual },
+  });
+  // Too few to call any number usual.
+  const few = busy < 3;
+  if (changes.unit === "week") {
+    if (!busy) return say("weekNone");
+    if (few) return say("weekFew");
+    if (busy < total) return say("weekSome");
+    return say(isNew(record) ? "weekNew" : "weekAll");
+  }
+  const unread = changes.values.includes(null);
+  if (record.fixOnly) return say("monthFixes");
+  if (!busy) return say(unread ? "monthUnread" : "monthNone");
+  if (unread || record.atLeast) {
+    // “1 or more” says nothing about a month that had one.
+    const vague = few || low < 2;
+    if (busy === total)
+      return vague ? say("monthEvery") : say("monthAllLeast", low);
+    return vague ? say("monthLeast") : say("monthSomeLeast", low);
+  }
+  if (few) return say("monthFew");
+  return say(busy === total ? "monthAll" : "monthSome");
+}
+
 /** Each sentence behind one grade, as a key and values so each language can say it. */
 export function activityFacts({ record, score }: ProductDevelopment): {
   key: ActivityKey;
@@ -136,9 +206,7 @@ export function activityFacts({ record, score }: ProductDevelopment): {
           opened: record.prsOpened,
         }),
       );
-    // A count that ends early also has fewer weeks, but the app isn’t new.
-    if (weeks.length < 26 && record.from > "2026-06-29")
-      facts.push(one("newApp"));
+    if (isNew(record)) facts.push(one("newApp"));
     if (record.shipsVsCode) facts.push(one("shipsVsCode"));
     return facts;
   }

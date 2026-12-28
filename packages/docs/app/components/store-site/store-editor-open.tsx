@@ -21,6 +21,9 @@ const rows = desktopEditors
     high: Math.ceil(high),
   }))
   .sort((a, b) => a.low - b.low);
+// Seconds, because the slowest app took more than one. Each range is rounded outward.
+const seconds = (low: number, high: number) =>
+  `${(Math.floor(low / 10) / 100).toFixed(2)}–${(Math.ceil(high / 10) / 100).toFixed(2)} s`;
 const end = Math.ceil(Math.max(...rows.map((r) => r.high)) / 100) * 100;
 
 export function EditorOpen() {
@@ -32,7 +35,7 @@ export function EditorOpen() {
           {copy.result}
         </p>
       </div>
-      <figure className="m-0 min-w-0">
+      <figure data-chart className="m-0 min-w-0">
         <figcaption className="mb-3 text-sm text-[var(--b-text-secondary)]">
           {copy.scale}
         </figcaption>
@@ -42,7 +45,12 @@ export function EditorOpen() {
             className="grid grid-cols-[5rem_1fr_7rem] items-center gap-2 border-t border-[var(--b-border-subtle)] py-3 text-sm"
           >
             <span>{name}</span>
-            <TimeBar task={copy.title} app={name} time={`${low}–${high} ms`}>
+            <TimeBar
+              task={copy.title}
+              app={name}
+              time={seconds(low, high)}
+              color="bg-sky-300"
+            >
               {/* Solid to the earliest the text could have shown, faint to the latest. */}
               <span className="flex h-2 overflow-hidden rounded-sm bg-white/10">
                 <span
@@ -55,9 +63,7 @@ export function EditorOpen() {
                 />
               </span>
             </TimeBar>
-            <span className="text-end tabular-nums">
-              {low}–{high} ms
-            </span>
+            <span className="text-end tabular-nums">{seconds(low, high)}</span>
           </div>
         ))}
         <a

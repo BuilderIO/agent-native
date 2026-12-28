@@ -4615,8 +4615,8 @@ const zhCN = {
       "告诉 Agent-Native 你想为 {{name}} **添加哪些功能**。下方的模组暂时无法安装。",
   },
   guideSections: {
-    devChartsWeekly:
-      "每周计入的改动数，使用同一刻度。每张图从该应用第一个计入的周开始。",
+    chartScale:
+      "每张图都有自己的刻度，请比较数字，而不是条形的高度。“通常”指有记录的那些周或月的中位数。",
     downloadMeasurements: "下载 {{count}} 条测量数据（CSV）",
     publisherImage: "图片由发布方提供",
     appWithMod: "使用 {{mod}} 模组的 {{app}}",
@@ -4660,6 +4660,36 @@ const zhCN = {
       "开源应用中，改动 100 行及以上代码计为 1，改动 10 到 99 行计为 0.5。一周最多计 20。闭源应用如果一年只有一次更新而没有别的，最高只能得 C。已停止运营或什么都没发布的应用得 F。尚未统计完成的应用保留原有评级。",
   },
   gradePreview: {
+    takeaway: {
+      weekAll: "这 {{total}} 周每周都有改动，通常每周约 {{usual}} 项。",
+      weekNew:
+        "自开始以来的 {{total}} 周每周都有改动，通常每周约 {{usual}} 项。",
+      weekSome:
+        "{{total}} 周中有 {{busy}} 周有改动，这些周通常各约 {{usual}} 项。",
+      weekFew: "{{total}} 周中只有 {{busy}} 周有改动。",
+      weekNone: "这 {{total}} 周没有计入的改动。",
+      monthAll: "每个月都有改进，通常每月约 {{usual}} 项。",
+      monthAllLeast: "每个月都有改进，通常每月 {{usual}} 项或更多。",
+      monthEvery: "每个月都有改进。",
+      monthSome:
+        "{{total}} 个月中有 {{busy}} 个月有改进，这些月通常各约 {{usual}} 项。",
+      monthSomeLeast:
+        "{{total}} 个月中至少有 {{busy}} 个月有改进，这些月通常各有 {{usual}} 项或更多。",
+      monthFew: "{{total}} 个月中只有 {{busy}} 个月有改进。",
+      monthLeast: "{{total}} 个月中至少有 {{busy}} 个月有改进。",
+      monthFixes: "只发布了修复，没有改进。",
+      monthNone: "这 {{total}} 个月没有公布任何改进。",
+      monthUnread: "在我们能查到的月份里，没有发现改进。",
+    },
+    week: "每周计入的改动数",
+    month: "每月公布的改进数",
+    weekScale: "最高的条形：每周 {{count}} 项",
+    monthScale: "最高的条形：每月 {{count}} 项",
+    changes: "计入的改动",
+    improvements: "改进",
+    notRead: "我们无法查到这个月的情况",
+    notReadKey: "我们无法查到的月份",
+    unread: "{{date}}：我们无法查到这个月的情况",
     activity: {
       fromChangeLog:
         "draw.io 把每个版本作为一次代码改动发布，因此我们统计其更新日志中的改进。",
@@ -4681,10 +4711,8 @@ const zhCN = {
       kept: "我们尚未统计完它近期的工作，因此沿用原有评级。",
       uncounted: "我们尚未统计 {{app}} 近期的工作。",
     },
-    monthlyChanges: "每月公布的改进数，{{from}}至{{to}}。",
     weekOf: "{{date}}起的一周：{{count}} 项改动",
     inMonth: "{{date}}：{{count}} 项改进",
-    unread: "{{date}}：未核实",
     weeklyChanges: "每周计入的改动数，{{from}}至{{to}}。",
     can: "{{app}} 能做什么",
     half: "部分支持或一个模组计为一半。",

@@ -6,6 +6,7 @@ import { buttonClassName } from "../website-redesign/ds/button";
 import { CarouselIconButton } from "../website-redesign/ds/carousel-icon-button";
 import { benchmarkHref, connections } from "./benchmark-pages";
 import { outsideApp, reviewFor } from "./guides";
+import { useChartTip } from "./store-chart-tooltip";
 import { fewReports } from "./store-community-data";
 import { storeApps } from "./store-content";
 import { Grade, display, gradeStatusLabel } from "./store-grade";
@@ -265,19 +266,14 @@ export function Ranking({
                 </div>
               ))}
               {bars.map((r) => (
-                <a
+                <BarLink
                   key={r.id}
-                  href={r.href}
-                  title={r.app + " · " + display(r.score)}
-                  aria-label={r.app + " · " + display(r.score)}
-                  className="group relative no-underline! flex min-w-0 items-center gap-2 py-2 pe-16 hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-2 md:max-w-32 md:flex-1 md:flex-col md:gap-0 md:p-0 md:pt-6"
+                  item={r}
+                  className="relative no-underline! flex min-w-0 items-center gap-2 py-2 pe-16 hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-2 md:max-w-32 md:flex-1 md:flex-col md:gap-0 md:p-0 md:pt-6"
                 >
                   <span className="flex w-28 shrink-0 items-center gap-2 md:order-last md:mt-3 md:w-full md:flex-col md:gap-1">
                     <AppIcon app={r.icon} size={22} />
-                    <span
-                      className="line-clamp-3 max-w-full min-w-0 leading-tight md:min-h-[2lh] md:text-center md:text-[11px]"
-                      title={r.app}
-                    >
+                    <span className="line-clamp-3 max-w-full min-w-0 leading-tight md:min-h-[2lh] md:text-center md:text-[11px]">
                       {/* A name too long for its line breaks before an inner capital. */}
                       {r.app
                         .replace(/([a-z])(?=[A-Z])/g, "$1\n")
@@ -307,7 +303,7 @@ export function Ranking({
                       </strong>
                     </span>
                   </span>
-                </a>
+                </BarLink>
               ))}
             </div>
           )}
@@ -482,6 +478,47 @@ type Listed = Ranked & {
   icon: Parameters<typeof AppIcon>[0]["app"];
   href: string;
 };
+/** One app in the chart. The tooltip names the grades its bar is made of. */
+function BarLink({
+  item: r,
+  className,
+  children,
+}: {
+  item: Listed;
+  className: string;
+  children: React.ReactNode;
+}) {
+  const { props, tooltip } = useChartTip(
+    {
+      title: r.app,
+      value: display(r.score),
+      rows: everyColumn.flatMap(({ field, i }) => {
+        const value = r.values[i] ?? null;
+        return value === null
+          ? []
+          : [
+              {
+                name: field,
+                value: display(value),
+                swatch: { style: { background: colors[i] } },
+              },
+            ];
+      }),
+    },
+    { link: true },
+  );
+  return (
+    <a
+      href={r.href}
+      aria-label={r.app + " · " + display(r.score)}
+      className={className}
+      {...props}
+    >
+      {children}
+      {tooltip}
+    </a>
+  );
+}
 const head = "pb-3 align-bottom font-medium";
 const box = rule + " py-3";
 /** One grade in the table, or the reason there is none. */

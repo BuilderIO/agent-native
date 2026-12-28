@@ -1,12 +1,14 @@
 // @vitest-environment jsdom
 import { cleanup, fireEvent, render } from "@testing-library/react";
-import { afterEach, expect, it } from "vitest";
+import { afterEach, expect, it, onTestFinished } from "vitest";
 
 import scores from "../../../scripts/store-evidence/activity/scores.json";
 import {
   activitySummary,
   development,
   developmentMarkdown,
+  takeaway,
+  takeawayText,
   type ActivityRecord,
 } from "./store-development";
 import { Development } from "./store-development-chart";
@@ -83,7 +85,8 @@ it("says a newer app is counted from its start and draws a bar for each week", (
     .map((chart) => chart.querySelectorAll("button").length);
   expect(gridcraft).toBe(11);
   expect(syncthing).toBe(26);
-  expect(view.getByText(/on the same scale/)).toBeTruthy();
+  // oracle-change: Each chart has its own scale and names its tallest bar.
+  expect(view.getAllByText(/^Tallest bar: [\d,]+ a week$/)).toHaveLength(2);
 });
 
 it("doesn’t call an app new when only its record ends early", () => {
@@ -109,27 +112,149 @@ it("counts what a closed source maker announced", () => {
   ).toMatch(/^https:\/\/www\.ableton\.com/);
 });
 
-it("says the date and count of a bar when you focus it", () => {
+const tooltip = (view: ReturnType<typeof render>) =>
+  // Date ranges have thin spaces in them.
+  view
+    .queryByRole("tooltip", { hidden: true })
+    ?.textContent.replace(/\s/g, " ");
+
+it("shows the date and count of a bar on focus, and arrows go to the next", () => {
   const view = render(<Development names={["Syncthing"]} />);
-  const first = view.getAllByRole("button", {
+  const [first, second] = view.getAllByRole("button", {
     name: /^Week of/,
-  })[0] as HTMLElement;
-  fireEvent.focus(first);
-  expect(view.getByRole("tooltip").textContent).toMatch(
+  }) as [HTMLElement, HTMLElement];
+  expect(first.getAttribute("aria-label")).toMatch(
     /^Week of June 29, 2026\. Counted changes: \d+$/,
   );
-  fireEvent.blur(first);
-  expect(view.queryByRole("tooltip")).toBeNull();
+  fireEvent.focus(first);
+  // oracle-change: The tooltip has the week as its title and the count beside its label.
+  expect(tooltip(view)).toMatch(/^Jun 29 – Jul 5, 2026Counted changes\d+$/);
+  fireEvent.keyDown(first, { key: "ArrowRight" });
+  expect(document.activeElement).toBe(second);
+  expect(tooltip(view)).toMatch(/^Jul 6 – 12, 2026/);
+  // Tab reaches the chart once.
+  expect([first.tabIndex, second.tabIndex]).toEqual([-1, 0]);
+  fireEvent.blur(second);
+  expect(tooltip(view)).toBeUndefined();
 });
 
-it("leaves a gap, not a zero, for a month we couldn’t read", () => {
-  const [name] = records.find(
-    ([, { months }]) => months?.includes(null) && months.some((m) => m),
-  ) ?? [""];
-  const view = render(<Development names={[name]} />);
-  const unread = view.getAllByRole("button", { name: /not checked$/ });
-  expect(unread.length).toBeGreaterThan(0);
-  expect(unread[0]?.querySelector("span")).toBeNull();
+it("follows the mouse, and stays after a tap", () => {
+  const view = render(<Development names={["Syncthing"]} />);
+  const [first, second] = view.getAllByRole("button", {
+    name: /^Week of/,
+  }) as [HTMLElement, HTMLElement];
+  const left = () => view.queryByRole("tooltip", { hidden: true })?.style.left;
+  Object.defineProperty(document.documentElement, "clientWidth", {
+    configurable: true,
+    value: 1000,
+  });
+  onTestFinished(() => {
+    Reflect.deleteProperty(document.documentElement, "clientWidth");
+  });
+  const mouse = { pointerType: "mouse", clientY: 200 };
+  fireEvent.pointerMove(first, { ...mouse, clientX: 100 });
+  expect(left()).toBe("114px");
+  fireEvent.pointerMove(first, { ...mouse, clientX: 130 });
+  expect(left()).toBe("144px");
+  // Past the edge it goes to the other side of the mouse.
+  fireEvent.pointerMove(first, { ...mouse, clientX: 990 });
+  expect(left()).toBe("976px");
+  fireEvent.pointerLeave(first, mouse);
+  expect(tooltip(view)).toBeUndefined();
+  fireEvent.pointerDown(second, { pointerType: "touch", clientX: 50 });
+  fireEvent.pointerLeave(second, { pointerType: "touch" });
+  expect(tooltip(view)).toMatch(/^Jul 6/);
+  fireEvent.pointerDown(document.body);
+  expect(tooltip(view)).toBeUndefined();
+});
+
+it("draws unread months, zeros and counts differently", () => {
+  const view = render(<Development names={["Premiere Pro"]} />);
+  const months = view.getAllByRole("button");
+  const kinds = months.map((month) =>
+    month.querySelector("[data-unread]")
+      ? null
+      : month.querySelector("[data-zero]")
+        ? 0
+        : Number(month.getAttribute("aria-label")?.match(/\d+$/)?.[0]),
+  );
+  // oracle-change: An unread month is hatched and explained under the chart, not left empty.
+  expect(kinds).toEqual(required("Premiere Pro").changes?.values);
+  expect(view.getByText("Months we couldn’t read")).toBeTruthy();
+  expect(months[0]?.getAttribute("aria-label")).toBe(
+    "December 2025: we couldn’t read this month",
+  );
+  expect(view.getByText(/^Improvements came in at least/).textContent).toBe(
+    "Improvements came in at least 5 of 12 months, usually 3 or more in each.",
+  );
+});
+
+// Every app’s takeaway, beside the counts it comes from.
+const takeaways = records.flatMap(([name]) => {
+  const item = required(name);
+  const said = takeaway(item);
+  if (!item.changes || !said) return [];
+  const { values } = item.changes;
+  return {
+    name,
+    ...said.values,
+    values,
+    active: values.filter((value) => value !== null && value > 0).map(Number),
+    sentence: takeawayText[said.key],
+    unsure: values.includes(null) || item.record?.atLeast === true,
+  };
+});
+const names = (items: typeof takeaways) => items.map(({ name }) => name);
+
+it("never says more than the counts do", () => {
+  expect(takeaways.length).toBeGreaterThan(100);
+  const wrong = {
+    counts: takeaways.filter(
+      ({ busy, total, active, values }) =>
+        busy !== active.length || total !== values.length,
+    ),
+    every: takeaways.filter(
+      ({ sentence, busy, total }) =>
+        /every month|in all/.test(sentence) && busy !== total,
+    ),
+    atLeast: takeaways.filter(
+      ({ sentence, unsure }) =>
+        unsure && !/at least|every month|Only fixes/.test(sentence),
+    ),
+    orMore: takeaways.filter(
+      ({ sentence, unsure }) =>
+        unsure &&
+        sentence.includes("{{usual}}") &&
+        !sentence.includes("{{usual}} or more"),
+    ),
+    usual: takeaways.filter(
+      ({ sentence, usual, active }) =>
+        sentence.includes("{{usual}}") &&
+        (active.length < 3 ||
+          active.filter((value) => value >= usual - 0.5).length * 2 <
+            active.length),
+    ),
+  };
+  expect(
+    Object.fromEntries(
+      Object.entries(wrong).map(([rule, items]) => [rule, names(items)]),
+    ),
+  ).toEqual({ counts: [], every: [], atLeast: [], orMore: [], usual: [] });
+});
+
+it("puts dates, totals and the method in the foldout, and the takeaway under its chart", () => {
+  const view = render(<Development names={["FilmCraft", "Premiere Pro"]} />);
+  const details = view.container.querySelector("details");
+  expect(details?.open).toBe(false);
+  expect(details?.textContent).toContain("Pull requests merged");
+  details?.remove();
+  const cards = [...view.container.querySelectorAll("section > ul > li")];
+  expect(cards.map((card) => card.textContent.match(/20\d\d/))).toEqual([
+    null,
+    null,
+  ]);
+  expect(cards[0]?.textContent).toContain("Changes landed in");
+  expect(cards[1]?.textContent).toContain("Improvements came in");
 });
 
 it("gives an app that shut down an F", () => {

@@ -4917,8 +4917,8 @@ const ptBR = {
       "Descreva no Agent-Native o recurso que você quer **adicionar ao {{name}}**. Ainda não é possível instalar os mods abaixo.",
   },
   guideSections: {
-    devChartsWeekly:
-      "Mudanças contadas por semana, na mesma escala. Cada gráfico começa na primeira semana contada do app.",
+    chartScale:
+      "Cada gráfico tem sua própria escala, então compare os números, não a altura das barras. “Geralmente” é o valor do meio entre as semanas ou os meses em que houve algo.",
     downloadMeasurements: "Baixar {{count}} medições (CSV)",
     publisherImage: "Imagem do desenvolvedor",
     appWithMod: "{{app}} com o mod {{mod}}",
@@ -4963,6 +4963,40 @@ const ptBR = {
       "Nos apps de código aberto, uma mudança de 100 linhas de código ou mais conta como uma, e de 10 a 99 linhas como meia. Uma semana conta no máximo 20. Nos de código fechado, uma única atualização anual sem mais nada não passa de C. Um app encerrado ou que não lançou nada recebe F. Um app que ainda não terminamos de contar mantém a nota anterior.",
   },
   gradePreview: {
+    takeaway: {
+      weekAll:
+        "Houve mudanças em todas as {{total}} semanas, geralmente cerca de {{usual}} por semana.",
+      weekNew:
+        "Houve mudanças em todas as {{total}} semanas desde o início, geralmente cerca de {{usual}} por semana.",
+      weekSome:
+        "Houve mudanças em {{busy}} de {{total}} semanas, geralmente cerca de {{usual}} em cada uma.",
+      weekFew: "Houve mudanças em apenas {{busy}} de {{total}} semanas.",
+      weekNone: "Não houve mudanças contadas nestas {{total}} semanas.",
+      monthAll:
+        "Houve melhorias todos os meses, geralmente cerca de {{usual}} por mês.",
+      monthAllLeast:
+        "Houve melhorias todos os meses, geralmente {{usual}} ou mais por mês.",
+      monthEvery: "Houve melhorias todos os meses.",
+      monthSome:
+        "Houve melhorias em {{busy}} de {{total}} meses, geralmente cerca de {{usual}} em cada um.",
+      monthSomeLeast:
+        "Houve melhorias em pelo menos {{busy}} de {{total}} meses, geralmente {{usual}} ou mais em cada um.",
+      monthFew: "Houve melhorias em apenas {{busy}} de {{total}} meses.",
+      monthLeast: "Houve melhorias em pelo menos {{busy}} de {{total}} meses.",
+      monthFixes: "Só saíram correções, sem melhorias.",
+      monthNone: "Nenhuma melhoria foi anunciada nestes {{total}} meses.",
+      monthUnread:
+        "Não encontramos melhorias nos meses que conseguimos consultar.",
+    },
+    week: "Mudanças contadas por semana",
+    month: "Melhorias anunciadas por mês",
+    weekScale: "Barra mais alta: {{count}} por semana",
+    monthScale: "Barra mais alta: {{count}} por mês",
+    changes: "Mudanças contadas",
+    improvements: "Melhorias",
+    notRead: "Não conseguimos consultar este mês",
+    notReadKey: "Meses que não conseguimos consultar",
+    unread: "{{date}}: não conseguimos consultar este mês",
     activity: {
       fromChangeLog:
         "O draw.io publica cada versão como uma única mudança de código, então contamos as melhorias do registro de alterações.",
@@ -4986,10 +5020,8 @@ const ptBR = {
       kept: "Ainda não terminamos de contar o trabalho recente, então a nota anterior continua.",
       uncounted: "Ainda não contamos o trabalho recente do {{app}}.",
     },
-    monthlyChanges: "Melhorias anunciadas por mês, de {{from}} a {{to}}.",
     weekOf: "Semana de {{date}}. Mudanças contadas: {{count}}",
     inMonth: "{{date}}. Melhorias: {{count}}",
-    unread: "{{date}}: não verificado",
     weeklyChanges: "Mudanças contadas por semana, de {{from}} a {{to}}.",
     can: "O que {{app}} pode fazer",
     half: "Suporte parcial ou um mod conta como metade.",

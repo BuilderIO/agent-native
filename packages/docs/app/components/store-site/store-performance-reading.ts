@@ -33,6 +33,32 @@ export function formatDuration(ms: number) {
     : formatMilliseconds(ms);
 }
 
+/**
+ * One task’s times in one unit, so readers can compare them at a glance. The
+ * slowest app picks it: seconds from 1 second up, or else milliseconds.
+ */
+export function taskTimes(times: readonly number[], locale = "en-US") {
+  const inSeconds = Math.max(...times) >= 1000;
+  const values = times.map(
+    (ms) => Number(ms.toPrecision(15)) / (inSeconds ? 1000 : 1),
+  );
+  // A short time never reads as zero, and two different ones under a second don’t read as a tie.
+  const clear = (digits: number) => {
+    const rounded = values.map((time) => Number(time.toFixed(digits)));
+    return (
+      rounded.every((time) => time > 0) &&
+      (inSeconds || new Set(rounded).size === new Set(values).size)
+    );
+  };
+  const choices = inSeconds ? [2, 3] : [0, 1, 2];
+  const digits = choices.find(clear) ?? choices.at(-1) ?? 0;
+  const format = new Intl.NumberFormat(locale, {
+    minimumFractionDigits: digits,
+    maximumFractionDigits: digits,
+  });
+  return values.map((time) => format.format(time) + (inSeconds ? " s" : " ms"));
+}
+
 function reading(task: string, ms: number) {
   return { task, time: formatDuration(ms) };
 }

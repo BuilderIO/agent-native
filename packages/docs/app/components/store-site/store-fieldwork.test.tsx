@@ -1506,7 +1506,8 @@ it("splits blank-line paragraphs in timed and untimed WorkflowTrial summaries", 
   ]);
 });
 
-it("rounds a matched median to two decimal places in the chart", () => {
+// oracle-change: Times in the chart keep a decimal only to tell two apps apart.
+it("shows a matched median in whole milliseconds in the chart", () => {
   // oracle-change: Use synthetic samples in place of the withdrawn browser runs.
   const names = ["A", "B"];
   const trial: Trial = {
@@ -1520,7 +1521,7 @@ it("rounds a matched median to two decimal places in the chart", () => {
     ],
   };
   const view = render(<WorkflowTrial trial={trial} names={names} />);
-  expect(within(view.getByRole("figure")).getByText("120.01 ms")).toBeTruthy();
+  expect(within(view.getByRole("figure")).getByText("120 ms")).toBeTruthy();
 });
 
 it("keeps five verified fits per app without grading Lucidchart navigation", () => {
