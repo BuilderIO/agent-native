@@ -4,7 +4,7 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const onenoteAlternatives: AlternativesGuide = {
   slug: "onenote",
-  lead: "**In NoteCraft, our underlines landed about two lines above the words we meant to mark** in the notebook we converted.",
+  lead: "**After we used NoteCraft’s separate importer, our underlines sat about two lines too high.** The version in Agent-Native couldn’t import the notebook.",
   quickTake:
     "**NoteCraft’s own desktop app** to open old notebooks in folders you can back up. **Microsoft OneNote** for shared notebooks and pen marks staying put. **AFFiNE** for writing plus sketching from scratch.",
   overview:
@@ -133,7 +133,7 @@ export const onenoteAlternatives: AlternativesGuide = {
           "**Handwriting can land in the wrong place.** Underlines and highlights can sit about two lines above their words.",
           "**Notebook export failed in Agent-Native.** The File menu froze and we couldn’t export a notebook when we tried.",
           "**NoteCraft’s makers call it an early version.** Two people sharing a notebook have to take turns editing, because NoteCraft can’t merge changes.",
-          "**Keep the OneNote originals.** We found a way to import OneNote sections, but no way to send an editable notebook back.",
+          "**Keep the OneNote originals.** NoteCraft’s separate importer can convert sections, but we found no way to send an editable notebook back.",
         ],
         quotes: [
           {
@@ -168,7 +168,7 @@ export const onenoteAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Does everything come across from OneNote to NoteCraft?",
-            a: "**No.** NoteCraft’s importer skips password-protected sections and original page dates.\n\nTags can disappear from sections with pictures, files or handwriting. Read the import messages and compare important pages with the originals.",
+            a: "**No.** NoteCraft’s separate importer skips password-protected sections and original page dates.\n\nTags can disappear from sections with pictures, files or handwriting. Read the import messages and compare important pages with the originals.",
             sources: [
               [
                 "NoteCraft’s documentation",
@@ -253,15 +253,15 @@ export const onenoteAlternatives: AlternativesGuide = {
     heading: "Will my notebooks transfer?",
     table: {
       takeaway:
-        "Move a copy, and **keep the OneNote original until you have compared it page by page**.",
+        "**NoteCraft in Agent-Native couldn’t import our files.** Use the separate importer on a copy and compare each page with the original.",
       columns: ["OneNote notebook", "Back to OneNote", "What to expect"],
       rows: [
         {
-          app: "NoteCraft",
+          app: "NoteCraft (separate Mac importer)",
           cells: [
             { status: "partial", text: "5 of 5 converted" },
             { status: "missing", text: "No editable return found" },
-            "The import reported missing pictures or files in two notebooks. In the one we opened, **underlines and highlights sat about two lines above their words** on both pages we checked.",
+            "The separate Mac importer reported missing pictures or files in two notebooks. In the one we opened, **underlines and highlights sat about two lines above their words** on both pages we checked.",
           ],
         },
         {
@@ -283,9 +283,9 @@ export const onenoteAlternatives: AlternativesGuide = {
         },
       ],
       caption:
-        "We found a way to import OneNote sections into NoteCraft, but no way to send an editable notebook back.",
+        "NoteCraft’s separate importer converted OneNote sections. We found no way to send an editable notebook back.",
     },
-    body: "Read NoteCraft’s import messages and **compare the pages you need with the originals**.",
+    body: "If you use the separate importer, read its warnings and **compare the pages you need with the originals**.",
     evidence: {
       label: "NoteCraft’s guide to moving notes",
       href: "https://github.com/AlienTechSoftware/notecraft/blob/main/docs/how-to/move-your-notes.md",

@@ -43,7 +43,7 @@ export const notecraft: AppGuide = {
   originalLead: "/store-preview/guides/onenote/official-onenote.webp",
   verdict: {
     intro:
-      "Highlights on the wrong line can change a note’s meaning. Check pen marks after importing into **NoteCraft**.",
+      "Highlights on the wrong line can change a note’s meaning. Check pen marks after using **NoteCraft’s separate importer**.",
     good: [
       "**Use NoteCraft’s separate import tool for OneNote notebooks.** It converted every notebook we tried but flagged missing pictures or files in some, so keep the originals.",
       "**You can type anywhere on the page.** Text sits in movable boxes alongside pictures, with notebooks, sections and the ribbon where OneNote users expect them.",
@@ -54,7 +54,7 @@ export const notecraft: AppGuide = {
       "**An underline can point to the wrong sentence.** Underlines and highlights can sit about two lines above the words they marked.",
       "**NoteCraft’s makers call it an early version.** Your computer may warn you about the download because it isn’t signed with a trusted certificate.",
       "**It’s hard to share or take with you.** In NoteCraft’s own desktop app, two people can use the same folder, but they have to take turns. There’s no iPhone or iPad app, and the Android one is a test version.",
-      "**Sending a notebook back is a problem.** We found a way to import OneNote sections, but no way to send an editable notebook back.",
+      "**Keep the original notebook.** NoteCraft’s separate importer converts OneNote sections, but we found no way to send an editable notebook back.",
     ],
   },
   headline: "How does NoteCraft feel next to OneNote?",
@@ -102,7 +102,7 @@ export const notecraft: AppGuide = {
         },
       ],
     },
-    body: "**Password-protected sections and page dates don’t come across on import.**",
+    body: "**NoteCraft’s separate importer skips password-protected sections and original page dates.**",
     evidence: {
       label: "What NoteCraft brings in from OneNote",
       href: "https://github.com/AlienTechSoftware/notecraft#readme",

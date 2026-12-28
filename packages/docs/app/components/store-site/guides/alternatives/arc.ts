@@ -11,7 +11,7 @@ export const arcAlternatives: AlternativesGuide = {
       text: "On our two sample pages, Brave’s Shields panel shows 5 items blocked on Harbor Ferries and 0 on Larkhollow Journal.",
     },
   ],
-  lead: "**Zen brings over your pinned Arc tabs but leaves the rest behind.** Arc’s list of links can help you rebuild them.",
+  lead: "**Zen says it can import pinned Arc tabs.** Save Arc’s list of links so you can reopen unpinned tabs yourself.",
   quickTake:
     "**Zen** for spaces, pinned tabs and link previews. We couldn’t verify the transfer from Arc. **Brave** for Chrome extensions and a phone app, groups rebuilt by hand. Keep **Arc** installed until sign-ins check out.",
   overview:
