@@ -209,8 +209,8 @@
       "t": "."
     },
     "rev:excalidraw:story:typed-flowchart.clip.alt": {
-      "h": "c17b522a4a40",
-      "t": "En un diagrama de flujo creado desde Mermaid, el cuadro Request access se desplaza hacia abajo y su flecha No lo sigue. Deshacer devuelve el cuadro a su posición original."
+      "h": "4153e8faa828",
+      "t": "El lienzo en blanco de Excalidraw donde abrir Mermaid to Excalidraw muestra en vista previa un diagrama de flujo de cuatro pasos Brief, Draft, Review, Ship y lo inserta como formas editables en el lienzo, y luego deshacer vacía el lienzo de nuevo"
     },
     "rev:excalidraw:story:customer-ready.heading": {
       "h": "06ee05065cb8",

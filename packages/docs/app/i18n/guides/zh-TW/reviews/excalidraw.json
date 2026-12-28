@@ -209,8 +209,8 @@
       "t": "。"
     },
     "rev:excalidraw:story:typed-flowchart.clip.alt": {
-      "h": "c17b522a4a40",
-      "t": "在從 Mermaid 建立的流程圖中，Request access 方塊會往下移動，它的 No 箭頭也會跟著移動。復原會把方塊還原到原來的位置。"
+      "h": "4153e8faa828",
+      "t": "Excalidraw 空白畫布上，開啟 Mermaid to Excalidraw 會預覽一張四步 Brief、Draft、Review、Ship 流程圖，並把它作為可編輯形狀插入畫布，然後復原把畫布清空回到起點"
     },
     "rev:excalidraw:story:customer-ready.heading": {
       "h": "06ee05065cb8",

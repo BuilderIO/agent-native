@@ -407,6 +407,15 @@ export const excalidrawArrowsAttached: StudyClip = {
   alt: "Excalidraw canvas with Draft, Review and Publish boxes where dragging the Review box down stretches both bound arrows so they stay attached to it, then Undo returns Review and both arrows to their starting places",
 };
 
+export const excalidrawTypedFlowchart: StudyClip = {
+  src: "/store-preview/guides/excalidraw/excalidraw-typed-flowchart.mp4?v=2e46c62ed3",
+  poster:
+    "/store-preview/guides/excalidraw/excalidraw-typed-flowchart.webp?v=d136ecda62",
+  width: 1280,
+  height: 800,
+  alt: "Blank Excalidraw canvas where opening Mermaid to Excalidraw previews a four-step Brief, Draft, Review, Ship flowchart and inserts it as editable shapes on the canvas, then undoing clears the canvas back to the start",
+};
+
 export const pdfcraftRotate: StudyClip = {
   src: "/store-preview/guides/pdfcraft/pdfcraft-rotate-clip.mp4?v=89a5fcfb3b",
   poster:

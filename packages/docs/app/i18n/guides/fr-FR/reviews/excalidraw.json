@@ -209,8 +209,8 @@
       "t": "."
     },
     "rev:excalidraw:story:typed-flowchart.clip.alt": {
-      "h": "c17b522a4a40",
-      "t": "Dans un diagramme de flux créé à partir de Mermaid, la boîte Request access descend et sa flèche No la suit. Annuler ramène la boîte à sa position d'origine."
+      "h": "4153e8faa828",
+      "t": "Le canevas vierge d’Excalidraw où ouvrir Mermaid to Excalidraw prévisualise un organigramme en quatre étapes Brief, Draft, Review, Ship et l’insère sous forme de formes modifiables sur le canevas, puis annuler vide le canevas jusqu’au départ"
     },
     "rev:excalidraw:story:customer-ready.heading": {
       "h": "06ee05065cb8",
