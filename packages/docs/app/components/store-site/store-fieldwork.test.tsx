@@ -1984,7 +1984,10 @@ it("grades TablePlus, DBeaver and DbGate from one test", () => {
     25.2,
     1,
   );
-  expect(rows.find((r) => r.app === "DbGate")?.performance).toBeCloseTo(73.8, 1);
+  expect(rows.find((r) => r.app === "DbGate")?.performance).toBeCloseTo(
+    73.8,
+    1,
+  );
 });
 
 // Grades in one column compare only when one test ties them together. A second
