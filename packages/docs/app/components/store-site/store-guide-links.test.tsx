@@ -7,7 +7,7 @@ import { docsI18nCatalog, loadDocsMessages } from "../../i18n";
 import { loadLocalizedReview } from "../../lib/localized-review.server";
 import { loader } from "../../routes/apps.alternatives.$slug";
 import { DOCS_LOCALES } from "../docs-locale";
-import { reviews } from "./guides";
+import { alternativesGuide, reviews } from "./guides";
 import { StoreAlternatives } from "./store-alternatives";
 import { alternatives } from "./store-alternatives-data";
 import evidence from "./store-evidence-labels.json";
@@ -19,6 +19,7 @@ it.each(DOCS_LOCALES)(
     const seg = locale === "en-US" ? undefined : locale.toLowerCase();
     const messages = await loadDocsMessages(locale);
     const missing: string[] = [];
+    const openingErrors: string[] = [];
     let photoshopFilesLinked = false;
     let oldDrawingExercise: boolean | undefined;
     let phoneCredits = 0;
@@ -37,14 +38,21 @@ it.each(DOCS_LOCALES)(
           <MemoryRouter initialEntries={[path]}>{node}</MemoryRouter>
         </AgentNativeI18nProvider>,
       );
-      if (path.endsWith("/reviews/brave/")) {
-        expect(
-          html.split(">" + messages.grades.quickTake + "</strong>"),
-        ).toHaveLength(2);
-        expect(html.indexOf(messages.grades.quickTake)).toBeLessThan(
-          html.indexOf('id="score-'),
-        );
-      }
+      const slug = path.split("/").at(-2);
+      const advice =
+        slug &&
+        (path.includes("/reviews/")
+          ? reviews.find((review) => review.id === slug)
+          : alternativesGuide(slug)
+        )?.quickTake;
+      const label = ">" + messages.grades.quickTake + "</strong>";
+      const table = html.indexOf('id="score-');
+      if (
+        advice &&
+        (html.split(label).length !== 2 ||
+          (table >= 0 && html.indexOf(label) > table))
+      )
+        openingErrors.push(path);
       if (path.endsWith("/alternatives/google-sheets/")) sheetsHtml = html;
       if (path.endsWith("/alternatives/notion/")) notionHtml = html;
       if (path.endsWith("/alternatives/substance-3d-designer/"))
@@ -95,6 +103,7 @@ it.each(DOCS_LOCALES)(
         />,
       );
     }
+    expect(openingErrors).toEqual([]);
     const row = (id: string) =>
       sheetsHtml.split('<tr id="score-' + id + '"')[1]?.split("</tr>")[0];
     expect(notionHtml).toContain("Two-way relation");
