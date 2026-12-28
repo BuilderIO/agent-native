@@ -136,42 +136,6 @@
       "h": "7699e2e2189d",
       "t": "WordCraft 0.21.0 中的 Open Studio Handbook 模板。点击 Why share a studio? 标题并选择 Center align，标题就会在页面上居中；点击 Left align 后，标题回到左边距。最后再点击一次，将光标移回标题。"
     },
-    "alt:word:app:wordcraft.slides[3].alt": {
-      "h": "557798b1e2b6",
-      "t": "WordCraft 0.21.0 中一份虚构的四行 Harbor 检查清单备忘录。选中三条清单内容并点击 Bullets，会将它们变成缩进项目符号列表；再次点击 Bullets 后，内容恢复为普通行。"
-    },
-    "alt:word:app:wordcraft.slides[3].clip.alt": {
-      "h": "557798b1e2b6",
-      "t": "WordCraft 0.21.0 中一份虚构的四行 Harbor 检查清单备忘录。选中三条清单内容并点击 Bullets，会将它们变成缩进项目符号列表；再次点击 Bullets 后，内容恢复为普通行。"
-    },
-    "alt:word:app:wordcraft.slides[4].alt": {
-      "h": "c8fdaeeaf7c5",
-      "t": "WordCraft 中一份带修订和评论的摄影合同"
-    },
-    "alt:word:app:wordcraft.slides[5].alt": {
-      "h": "a7870ccd7a51",
-      "t": "WordCraft 中一篇带公式的研究论文"
-    },
-    "alt:word:app:wordcraft.slides[6].alt": {
-      "h": "564dd1dd5b34",
-      "t": "WordCraft 中一份带宽幅星云照片的通讯"
-    },
-    "alt:word:app:wordcraft.slides[7].alt": {
-      "h": "51ff8b13ab39",
-      "t": "在 WordCraft 中的虚构服务协议里输入一句话。"
-    },
-    "alt:word:app:wordcraft.slides[7].clip.alt": {
-      "h": "51ff8b13ab39",
-      "t": "在 WordCraft 中的虚构服务协议里输入一句话。"
-    },
-    "alt:word:app:wordcraft.slides[8].alt": {
-      "h": "e50ab0e0b087",
-      "t": "在 WordCraft 中的虚构季节性模型文档里，将纸张尺寸从 Letter 改为 A4，再改回来。"
-    },
-    "alt:word:app:wordcraft.slides[8].clip.alt": {
-      "h": "e50ab0e0b087",
-      "t": "在 WordCraft 中的虚构季节性模型文档里，将纸张尺寸从 Letter 改为 A4，再改回来。"
-    },
     "alt:word:app:wordcraft.rev.intro": {
       "h": "37d5cae0674c",
       "t": "WordCraft 在修改草稿时让人感到熟悉，从边距批注到“引用”选项卡均是如此。桌面应用的 PDF 导出可用，但 Get 安装的版本导出失败。"
@@ -1159,6 +1123,34 @@
     "orig:word:ch[0].fit": {
       "h": "00d40f964434",
       "t": "适合在浏览器中免费实时编辑；它不是开源软件"
+    },
+    "alt:word:app:wordcraft.slides[3].alt": {
+      "h": "c8fdaeeaf7c5",
+      "t": "WordCraft 中一份带修订和评论的摄影合同"
+    },
+    "alt:word:app:wordcraft.slides[4].alt": {
+      "h": "a7870ccd7a51",
+      "t": "WordCraft 中一篇带公式的研究论文"
+    },
+    "alt:word:app:wordcraft.slides[5].alt": {
+      "h": "564dd1dd5b34",
+      "t": "WordCraft 中一份带宽幅星云照片的通讯"
+    },
+    "alt:word:app:wordcraft.slides[6].alt": {
+      "h": "51ff8b13ab39",
+      "t": "在 WordCraft 中的虚构服务协议里输入一句话。"
+    },
+    "alt:word:app:wordcraft.slides[6].clip.alt": {
+      "h": "51ff8b13ab39",
+      "t": "在 WordCraft 中的虚构服务协议里输入一句话。"
+    },
+    "alt:word:app:wordcraft.slides[7].alt": {
+      "h": "e50ab0e0b087",
+      "t": "在 WordCraft 中的虚构季节性模型文档里，将纸张尺寸从 Letter 改为 A4，再改回来。"
+    },
+    "alt:word:app:wordcraft.slides[7].clip.alt": {
+      "h": "e50ab0e0b087",
+      "t": "在 WordCraft 中的虚构季节性模型文档里，将纸张尺寸从 Letter 改为 A4，再改回来。"
     }
   }
 }

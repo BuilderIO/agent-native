@@ -568,10 +568,6 @@
       "h": "6505a284c0f2",
       "t": "Univer Sheets の架空の Regional sales 表で、Region フィルターのドロップダウンが選択をクリアして West のみをチェックし、Confirm を押すと West の注文3件だけが残り、その後 Select All と Confirm で9件すべてが戻ります"
     },
-    "rev:univer:story:in-your-own-page.clip.alt": {
-      "h": "e0550ba2fe5d",
-      "t": "Univer Sheets で椅子の数量を変更すると、見積合計と頭金が更新されます。"
-    },
     "rev:univer:story:what-costs-extra.clip.alt": {
       "h": "6d2d5e6ff180",
       "t": "Univer Sheets の Quick pivot で売上が地域と月別にグループ化されます。"

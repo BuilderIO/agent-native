@@ -568,10 +568,6 @@
       "h": "6505a284c0f2",
       "t": "Le tableau fictif Regional sales d’Univer Sheets où le menu déroulant du filtre Region efface la sélection et coche West uniquement pour que Confirm ne laisse que les trois commandes West, puis Select All et Confirm restaurent les neuf commandes"
     },
-    "rev:univer:story:in-your-own-page.clip.alt": {
-      "h": "e0550ba2fe5d",
-      "t": "Modifier la quantité de chaises dans Univer Sheets met à jour le total du devis et l'acompte."
-    },
     "rev:univer:story:what-costs-extra.clip.alt": {
       "h": "6d2d5e6ff180",
       "t": "Quick pivot dans Univer Sheets regroupe les ventes par région et par mois."

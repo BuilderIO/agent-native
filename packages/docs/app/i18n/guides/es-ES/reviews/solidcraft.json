@@ -597,8 +597,8 @@
       "t": "Una placa con orificios en SolidCraft. Check bed fit muestra que la pieza encaja en la cama de la impresora en las seis posiciones. La holgura se cambia a 25 mm y después se cierra el diálogo."
     },
     "rev:solidcraft:story:revise-a-part.clip.alt": {
-      "h": "f0f907738db2",
-      "t": "La app web de SolidCraft edita el boceto Holes en la Sample Plate, cambia el diámetro de un agujero de perno de 10.10 mm a 16.00 mm para que la placa 3D se reconstruya y luego deshace el cambio hasta volver al tamaño original"
+      "h": "06c3b995cee5",
+      "t": "Un orificio cambia de tamaño en el boceto de SolidCraft. La edición se deshace antes de terminar el boceto."
     },
     "rev:solidcraft:story:inspect-a-section.clip.alt": {
       "h": "c2f9cf3ad4cd",

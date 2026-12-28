@@ -568,10 +568,6 @@
       "h": "6505a284c0f2",
       "t": "Univer Sheets 虚构的 Regional sales 表中，Region 筛选下拉菜单清除选择并仅勾选 West，点击 Confirm 后只剩下三笔 West 订单，然后 Select All 和 Confirm 恢复全部九笔订单"
     },
-    "rev:univer:story:in-your-own-page.clip.alt": {
-      "h": "e0550ba2fe5d",
-      "t": "在 Univer Sheets 中更改椅子数量会更新报价总额和定金。"
-    },
     "rev:univer:story:what-costs-extra.clip.alt": {
       "h": "6d2d5e6ff180",
       "t": "Univer Sheets 中的 Quick pivot 按地区和月份对销售额进行分组。"

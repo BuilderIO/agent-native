@@ -136,42 +136,6 @@
       "h": "7699e2e2189d",
       "t": "Le modèle Open Studio Handbook dans WordCraft 0.21.0. Cliquer sur le titre Why share a studio? puis choisir Center align centre le titre sur la page. Cliquer ensuite sur Left align le ramène à la marge de gauche. Un dernier clic replace le curseur dans le titre."
     },
-    "alt:word:app:wordcraft.slides[3].alt": {
-      "h": "557798b1e2b6",
-      "t": "Un mémo fictif de quatre lignes avec une liste de contrôle Harbor dans WordCraft 0.21.0. Sélectionner les trois lignes de la liste, puis cliquer sur Bullets les transforme en liste à puces avec retrait. Cliquer de nouveau sur Bullets rétablit les lignes simples."
-    },
-    "alt:word:app:wordcraft.slides[3].clip.alt": {
-      "h": "557798b1e2b6",
-      "t": "Un mémo fictif de quatre lignes avec une liste de contrôle Harbor dans WordCraft 0.21.0. Sélectionner les trois lignes de la liste, puis cliquer sur Bullets les transforme en liste à puces avec retrait. Cliquer de nouveau sur Bullets rétablit les lignes simples."
-    },
-    "alt:word:app:wordcraft.slides[4].alt": {
-      "h": "c8fdaeeaf7c5",
-      "t": "Un contrat de photographie avec des modifications suivies et des commentaires dans WordCraft"
-    },
-    "alt:word:app:wordcraft.slides[5].alt": {
-      "h": "a7870ccd7a51",
-      "t": "Un article de recherche avec des équations dans WordCraft"
-    },
-    "alt:word:app:wordcraft.slides[6].alt": {
-      "h": "564dd1dd5b34",
-      "t": "Une lettre d’information avec une grande photo de nébuleuse dans WordCraft"
-    },
-    "alt:word:app:wordcraft.slides[7].alt": {
-      "h": "51ff8b13ab39",
-      "t": "Saisie d’une phrase dans un contrat de services fictif dans WordCraft."
-    },
-    "alt:word:app:wordcraft.slides[7].clip.alt": {
-      "h": "51ff8b13ab39",
-      "t": "Saisie d’une phrase dans un contrat de services fictif dans WordCraft."
-    },
-    "alt:word:app:wordcraft.slides[8].alt": {
-      "h": "e50ab0e0b087",
-      "t": "Modification du format de papier, de Letter à A4 puis retour à Letter, dans un document fictif de modèle saisonnier dans WordCraft."
-    },
-    "alt:word:app:wordcraft.slides[8].clip.alt": {
-      "h": "e50ab0e0b087",
-      "t": "Modification du format de papier, de Letter à A4 puis retour à Letter, dans un document fictif de modèle saisonnier dans WordCraft."
-    },
     "alt:word:app:wordcraft.rev.intro": {
       "h": "37d5cae0674c",
       "t": "WordCraft semble familier pour réviser un brouillon, des commentaires en marge à l’onglet Références. L’exportation PDF a fonctionné dans l’application de bureau, mais a échoué dans la version installée par Get."
@@ -1159,6 +1123,34 @@
     "orig:word:ch[0].fit": {
       "h": "00d40f964434",
       "t": "pour l’édition en direct gratuite dans un navigateur ; il n’est pas open source"
+    },
+    "alt:word:app:wordcraft.slides[3].alt": {
+      "h": "c8fdaeeaf7c5",
+      "t": "Un contrat de photographie avec des modifications suivies et des commentaires dans WordCraft"
+    },
+    "alt:word:app:wordcraft.slides[4].alt": {
+      "h": "a7870ccd7a51",
+      "t": "Un article de recherche avec des équations dans WordCraft"
+    },
+    "alt:word:app:wordcraft.slides[5].alt": {
+      "h": "564dd1dd5b34",
+      "t": "Une lettre d’information avec une grande photo de nébuleuse dans WordCraft"
+    },
+    "alt:word:app:wordcraft.slides[6].alt": {
+      "h": "51ff8b13ab39",
+      "t": "Saisie d’une phrase dans un contrat de services fictif dans WordCraft."
+    },
+    "alt:word:app:wordcraft.slides[6].clip.alt": {
+      "h": "51ff8b13ab39",
+      "t": "Saisie d’une phrase dans un contrat de services fictif dans WordCraft."
+    },
+    "alt:word:app:wordcraft.slides[7].alt": {
+      "h": "e50ab0e0b087",
+      "t": "Modification du format de papier, de Letter à A4 puis retour à Letter, dans un document fictif de modèle saisonnier dans WordCraft."
+    },
+    "alt:word:app:wordcraft.slides[7].clip.alt": {
+      "h": "e50ab0e0b087",
+      "t": "Modification du format de papier, de Letter à A4 puis retour à Letter, dans un document fictif de modèle saisonnier dans WordCraft."
     }
   }
 }

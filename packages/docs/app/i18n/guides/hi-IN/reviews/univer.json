@@ -568,10 +568,6 @@
       "h": "6505a284c0f2",
       "t": "Univer Sheets की काल्पनिक Regional sales तालिका जहाँ Region फ़िल्टर ड्रॉपडाउन चयन साफ़ करता है और केवल West चेक करता है जिससे Confirm केवल तीन West ऑर्डर छोड़ता है, फिर Select All और Confirm सभी नौ ऑर्डर वापस लाते हैं"
     },
-    "rev:univer:story:in-your-own-page.clip.alt": {
-      "h": "e0550ba2fe5d",
-      "t": "Univer Sheets में कुर्सी की मात्रा बदलने से कोट का कुल और जमा राशि अपडेट हो जाती है।"
-    },
     "rev:univer:story:what-costs-extra.clip.alt": {
       "h": "6d2d5e6ff180",
       "t": "Univer Sheets में Quick pivot बिक्री को क्षेत्र और महीने के अनुसार समूहीकृत करता है।"

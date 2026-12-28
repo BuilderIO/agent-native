@@ -568,10 +568,6 @@
       "h": "6505a284c0f2",
       "t": "La tabla ficticia Regional sales de Univer Sheets donde el desplegable del filtro Region borra la selección y marca solo West para que Confirm deje solo los tres pedidos de West, y luego Select All y Confirm restauran los nueve pedidos"
     },
-    "rev:univer:story:in-your-own-page.clip.alt": {
-      "h": "e0550ba2fe5d",
-      "t": "Cambiar la cantidad de sillas en Univer Sheets actualiza el total del presupuesto y el depósito."
-    },
     "rev:univer:story:what-costs-extra.clip.alt": {
       "h": "6d2d5e6ff180",
       "t": "Quick pivot en Univer Sheets agrupa las ventas por región y mes."
