@@ -567,6 +567,10 @@
     "rev:univer:story:filters.clip.alt": {
       "h": "6505a284c0f2",
       "t": "Univer Sheets の架空の Regional sales 表で、Region フィルターのドロップダウンが選択をクリアして West のみをチェックし、Confirm を押すと West の注文3件だけが残り、その後 Select All と Confirm で9件すべてが戻ります"
+    },
+    "rev:univer:story:in-your-own-page.clip.alt": {
+      "h": "4893f4674c97",
+      "t": "ループバック上の架空 Northwind Furniture 見積ページにおける Univer Sheets 0.6.6 で、Oak side chair の数量を4から5に変えるとシートの横でライブ合計が $3,360、頭金が $1,008 に更新され、元に戻すと $3,140 に復元されます"
     }
   }
 }

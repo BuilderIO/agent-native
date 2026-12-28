@@ -3630,3 +3630,7 @@ guides/excalidraw/excalidraw-customer-ready.webp
 guides/gridcraft/gridcraft-formulas.mp4
 guides/gridcraft/gridcraft-formulas.webp
   GridCraft web edition on loopback with a fictional parts list; =XLOOKUP(D2,A2:A6,B2:B6) returns 129 for Monitor arm. Captured frame by frame and sped up.
+
+guides/univer/univer-in-your-own-page.mp4
+guides/univer/univer-in-your-own-page.webp
+  Univer Sheets 0.6.6 on loopback in a fictional Northwind Furniture quote page; changing quantity 4 to 5 updates the $3,360 total and $1,008 deposit.

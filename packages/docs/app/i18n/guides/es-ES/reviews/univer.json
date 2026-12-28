@@ -567,6 +567,10 @@
     "rev:univer:story:filters.clip.alt": {
       "h": "6505a284c0f2",
       "t": "La tabla ficticia Regional sales de Univer Sheets donde el desplegable del filtro Region borra la selección y marca solo West para que Confirm deje solo los tres pedidos de West, y luego Select All y Confirm restauran los nueve pedidos"
+    },
+    "rev:univer:story:in-your-own-page.clip.alt": {
+      "h": "4893f4674c97",
+      "t": "Univer Sheets 0.6.6 en bucle local en una página de presupuesto ficticia de Northwind Furniture donde cambiar la cantidad de Oak side chair de 4 a 5 actualiza el total en vivo a $3,360 y el depósito a $1,008 junto a la hoja, y luego deshacer restaura $3,140"
     }
   }
 }
