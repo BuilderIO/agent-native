@@ -571,6 +571,10 @@
     "rev:excalidraw:story:join-without-signing-up.clip.alt": {
       "h": "03813314f2d5",
       "t": "एक लाइव रूम में पास-पास दो साइन-आउट Excalidraw विंडो, जहाँ एक अतिथि Guest idea बॉक्स बनाता है जो होस्ट के कैनवास पर लाइव दिखता है, फिर Undo उसे दोनों स्क्रीनों से हटा देता है"
+    },
+    "rev:excalidraw:story:arrows-stay-attached.clip.alt": {
+      "h": "7b1af0df49ff",
+      "t": "Draft, Review और Publish बॉक्स वाला Excalidraw कैनवास जहाँ Review बॉक्स को नीचे खींचने से दोनों बाउंड एरो फैलते हैं और उससे जुड़े रहते हैं, फिर Undo Review और दोनों एरो को उनकी शुरुआती जगह पर वापस लाता है"
     }
   }
 }

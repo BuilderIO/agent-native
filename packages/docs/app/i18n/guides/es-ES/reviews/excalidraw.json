@@ -571,6 +571,10 @@
     "rev:excalidraw:story:join-without-signing-up.clip.alt": {
       "h": "03813314f2d5",
       "t": "Dos ventanas de Excalidraw sin sesión iniciada una junto a la otra en una sala en vivo donde un invitado dibuja un cuadro Guest idea que aparece en vivo en el lienzo del anfitrión, y luego Undo lo elimina en ambas pantallas"
+    },
+    "rev:excalidraw:story:arrows-stay-attached.clip.alt": {
+      "h": "7b1af0df49ff",
+      "t": "El lienzo de Excalidraw con cuadros Draft, Review y Publish donde arrastrar el cuadro Review hacia abajo estira ambas flechas vinculadas para que sigan unidas a él, y luego Undo devuelve Review y ambas flechas a su sitio"
     }
   }
 }

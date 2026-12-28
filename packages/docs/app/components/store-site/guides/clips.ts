@@ -389,6 +389,15 @@ export const excalidrawJoinLive: StudyClip = {
   alt: "Two signed-out Excalidraw windows side by side in one live room where a guest draws a Guest idea box that appears live on the host canvas, then Undo removes it on both screens",
 };
 
+export const excalidrawArrowsAttached: StudyClip = {
+  src: "/store-preview/guides/excalidraw/excalidraw-arrows-stay-attached.mp4?v=ec8edb6def",
+  poster:
+    "/store-preview/guides/excalidraw/excalidraw-arrows-stay-attached.webp?v=253d6a36a5",
+  width: 1280,
+  height: 800,
+  alt: "Excalidraw canvas with Draft, Review and Publish boxes where dragging the Review box down stretches both bound arrows so they stay attached to it, then Undo returns Review and both arrows to their starting places",
+};
+
 export const pdfcraftRotate: StudyClip = {
   src: "/store-preview/guides/pdfcraft/pdfcraft-rotate-clip.mp4?v=89a5fcfb3b",
   poster:

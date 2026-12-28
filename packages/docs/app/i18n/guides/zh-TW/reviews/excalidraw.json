@@ -571,6 +571,10 @@
     "rev:excalidraw:story:join-without-signing-up.clip.alt": {
       "h": "03813314f2d5",
       "t": "同一個即時房間中並列的兩個未登入 Excalidraw 視窗裡，訪客畫出一個 Guest idea 方框，它即時出現在主機的畫布上，然後 Undo 在兩個畫面中都將其移除"
+    },
+    "rev:excalidraw:story:arrows-stay-attached.clip.alt": {
+      "h": "7b1af0df49ff",
+      "t": "Excalidraw 畫布上有 Draft、Review 和 Publish 三個方框，把 Review 方框往下拖會拉伸兩條綁定箭頭並讓它們保持連接，然後 Undo 把 Review 和兩條箭頭都恢復到起點"
     }
   }
 }

@@ -571,6 +571,10 @@
     "rev:excalidraw:story:join-without-signing-up.clip.alt": {
       "h": "03813314f2d5",
       "t": "하나의 라이브 룸에 나란히 놓인 로그아웃 상태의 Excalidraw 창 두 개에서 게스트가 Guest idea 상자를 그리면 호스트 캔버스에 실시간으로 나타나고, Undo를 누르면 양쪽 화면에서 사라집니다"
+    },
+    "rev:excalidraw:story:arrows-stay-attached.clip.alt": {
+      "h": "7b1af0df49ff",
+      "t": "Draft, Review, Publish 상자가 있는 Excalidraw 캔버스에서 Review 상자를 아래로 끌면 결합된 화살표 둘 다 늘어나면서 연결된 상태로 유지되고, Undo를 누르면 Review와 두 화살표가 시작 위치로 돌아갑니다"
     }
   }
 }

@@ -571,6 +571,10 @@
     "rev:excalidraw:story:join-without-signing-up.clip.alt": {
       "h": "03813314f2d5",
       "t": "Duas janelas do Excalidraw sem login lado a lado em uma sala ao vivo onde um convidado desenha uma caixa Guest idea que aparece ao vivo na tela do anfitrião, e Undo a remove nas duas telas"
+    },
+    "rev:excalidraw:story:arrows-stay-attached.clip.alt": {
+      "h": "7b1af0df49ff",
+      "t": "A tela do Excalidraw com caixas Draft, Review e Publish onde arrastar a caixa Review para baixo estica ambas as setas vinculadas para que permaneçam presas a ela, e Undo devolve Review e as duas setas ao lugar inicial"
     }
   }
 }

@@ -571,6 +571,10 @@
     "rev:excalidraw:story:join-without-signing-up.clip.alt": {
       "h": "03813314f2d5",
       "t": "一个实时房间里并排的两个未登录 Excalidraw 窗口中，访客画出一个 Guest idea 框，它实时出现在主机的画布上，然后 Undo 在两个屏幕上都将其移除"
+    },
+    "rev:excalidraw:story:arrows-stay-attached.clip.alt": {
+      "h": "7b1af0df49ff",
+      "t": "Excalidraw 画布上有 Draft、Review 和 Publish 三个框，把 Review 框往下拖会拉伸两条绑定箭头并让它们保持连接，然后 Undo 把 Review 和两条箭头都恢复到起点"
     }
   }
 }

@@ -1,5 +1,6 @@
 import {
   clipSlide,
+  excalidrawArrowsAttached,
   excalidrawJoinLive,
   excalidrawMermaid,
   excalidrawStroke,
@@ -228,6 +229,7 @@ export const excalidraw: AppGuide = {
           ],
         },
       ],
+      clip: excalidrawArrowsAttached,
     },
     {
       kind: "story",

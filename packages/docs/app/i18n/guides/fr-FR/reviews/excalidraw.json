@@ -571,6 +571,10 @@
     "rev:excalidraw:story:join-without-signing-up.clip.alt": {
       "h": "03813314f2d5",
       "t": "Deux fenêtres Excalidraw sans compte côte à côte dans un salon en direct où un invité dessine un encadré Guest idea qui apparaît en direct sur le canevas de l’hôte, puis Undo le supprime sur les deux écrans"
+    },
+    "rev:excalidraw:story:arrows-stay-attached.clip.alt": {
+      "h": "7b1af0df49ff",
+      "t": "Le canevas Excalidraw avec les encadrés Draft, Review et Publish où glisser l’encadré Review vers le bas étire les deux flèches liées pour qu’elles restent attachées, puis Undo ramène Review et les deux flèches à leur place de départ"
     }
   }
 }

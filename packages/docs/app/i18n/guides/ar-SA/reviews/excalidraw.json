@@ -571,6 +571,10 @@
     "rev:excalidraw:story:join-without-signing-up.clip.alt": {
       "h": "03813314f2d5",
       "t": "نافذتان لـ Excalidraw دون تسجيل دخول جنبًا إلى جنب في غرفة مباشرة واحدة، حيث يرسم ضيف صندوق Guest idea يظهر مباشرة على لوحة المضيف، ثم يزيله Undo على كلا الشاشتين"
+    },
+    "rev:excalidraw:story:arrows-stay-attached.clip.alt": {
+      "h": "7b1af0df49ff",
+      "t": "لوحة Excalidraw مع صناديق Draft وReview وPublish حيث يؤدي سحب صندوق Review إلى الأسفل إلى تمديد السهمين المرتبطين بحيث يبقيا متصلين به، ثم يعيد Undo صندوق Review والسهمين إلى أماكنهما الأصلية"
     }
   }
 }
