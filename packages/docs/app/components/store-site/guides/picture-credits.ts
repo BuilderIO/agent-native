@@ -822,6 +822,8 @@ note(
   "/store-preview/guides/mermaid-review/mermaid-flowchart-edit.webp",
   "/store-preview/guides/excalidraw/excalidraw-join-without-signing-up.mp4",
   "/store-preview/guides/excalidraw/excalidraw-join-without-signing-up.webp",
+  "/store-preview/guides/wordcraft/wordcraft-tracked-changes.mp4",
+  "/store-preview/guides/wordcraft/wordcraft-tracked-changes.webp",
   "/store-preview/mods/squoosh-presets.mp4",
   "/store-preview/mods/squoosh-presets-result.webp",
   "/store-preview/guides/excalidraw/excalidraw-mermaid-clip.mp4",

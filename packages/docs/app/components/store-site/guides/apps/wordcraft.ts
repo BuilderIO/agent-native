@@ -6,6 +6,7 @@ import {
   wordcraftLetter,
   wordcraftReportFull,
   wordcraftTable,
+  wordcraftTrackedChanges,
 } from "../clips";
 import type { AppGuide } from "../types";
 import { wordPerformance } from "../word-performance";
@@ -166,6 +167,7 @@ export const wordcraft: AppGuide = {
           href: "https://github.com/storytold/wordcraft/issues/11389",
         },
       ],
+      clip: wordcraftTrackedChanges,
     },
     {
       kind: "story",
