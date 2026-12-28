@@ -89,10 +89,6 @@
       "t": "Immich com fotos de paisagens agrupadas por dia e álbuns, favoritos e arquivo na barra lateral"
     },
     "rev:immich:slides[1].alt": {
-      "h": "6824363fc8da",
-      "t": "Um álbum de destaques de viagem no Immich com fotos de um farol e do deserto agrupadas por dia"
-    },
-    "rev:immich:slides[2].alt": {
       "h": "e9213fdc05d7",
       "t": "Um farol em um cabo arborizado aberto no visualizador de fotos do Immich"
     },
@@ -509,8 +505,8 @@
       "t": "O Google Fotos enviou as fotos mais cedo. O Immich foi bem mais rápido para baixar o álbum. Criar um álbum levou cerca do mesmo tempo nos dois apps."
     },
     "rev:immich:win.alt": {
-      "h": "6824363fc8da",
-      "t": "Um álbum de destaques de viagem no Immich com fotos de farol e deserto agrupadas por dia"
+      "h": "1a77d108cf62",
+      "t": "Immich com fotos de paisagens agrupadas por dia e álbuns, favoritos e arquivo na barra lateral"
     },
     "rev:immich:story:share-an-album.clip.alt": {
       "h": "0e9823dae0f9",
