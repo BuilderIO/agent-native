@@ -455,6 +455,10 @@
     "hl:opendaw[1].source": {
       "h": "c129f189b2ed",
       "t": "Hacker News, 2025"
+    },
+    "rev:opendaw:story:edit-a-melody.clip.alt": {
+      "h": "a2813fb82cd3",
+      "t": "openDAW Studio의 노트 편집기에서 다섯 음표로 된 멜로디가 표시되며, 가운데 E3 음표가 다른 음표는 그대로 둔 채 C3로 드래그된 뒤 다시 E3로 돌아갑니다"
     }
   }
 }

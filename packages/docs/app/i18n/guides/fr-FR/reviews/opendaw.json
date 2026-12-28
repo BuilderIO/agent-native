@@ -455,6 +455,10 @@
     "hl:opendaw[1].source": {
       "h": "c129f189b2ed",
       "t": "Hacker News, 2025"
+    },
+    "rev:opendaw:story:edit-a-melody.clip.alt": {
+      "h": "a2813fb82cd3",
+      "t": "L'éditeur de notes d'openDAW Studio affiche une mélodie de cinq notes où la note centrale E3 est glissée jusqu'à C3 pendant que les autres notes restent en place, puis ramenée à E3"
     }
   }
 }
