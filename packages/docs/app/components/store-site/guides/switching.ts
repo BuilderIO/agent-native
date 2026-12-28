@@ -131,20 +131,20 @@ const setups: Partial<Record<string, Setup>> = {
   },
   "google-chrome": {
     from: "Chrome",
-    lead: "**Brave brought our test bookmarks and history across.** We tried made-up Chrome data in Brave. Zen is untested.",
+    lead: "**Brave and Zen both brought our test bookmarks and history across.** We tried made-up Chrome data.",
     rows: [
       {
         bring: "Bookmarks",
         results: {
           brave: cell("verified", "All arrived, with folders"),
-          zen: untested,
+          zen: cell("verified", "Both test bookmarks arrived"),
         },
       },
       {
         bring: "History",
         results: {
           brave: cell("verified", "All three pages arrived"),
-          zen: untested,
+          zen: cell("verified", "Both test pages arrived"),
         },
       },
       {
@@ -163,6 +163,12 @@ const setups: Partial<Record<string, Setup>> = {
       },
     ],
     checked: [
+      {
+        app: "zen",
+        note: [
+          "We imported made-up data from Chrome 159 into Zen 1.28b on a Mac. Both bookmarks and the history for both pages arrived.",
+        ],
+      },
       {
         app: "brave",
         note: [
