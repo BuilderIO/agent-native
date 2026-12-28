@@ -743,6 +743,10 @@
     "rev:photocraft:story:brush-strokes.b[1].t[0]": {
       "h": "2f360b4f0e3c",
       "t": "在這裡取得的網頁版中，滑鼠快速一筆看起來很平滑。改筆刷設定並不會改變線條，所以在那裡無法比較硬邊與柔邊筆刷。"
+    },
+    "rev:photocraft:story:brush-strokes.clip.alt": {
+      "h": "be818efaafa0",
+      "t": "PhotoCraft 網頁版編輯器在空白的白色畫布上選取了畫筆工具，拖過畫布會畫出一條平滑的黑色 S 形曲線並更新直方圖，然後復原把畫布清空回空白"
     }
   }
 }

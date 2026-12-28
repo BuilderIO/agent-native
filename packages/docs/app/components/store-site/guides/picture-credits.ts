@@ -868,6 +868,8 @@ note(
   "/store-preview/guides/dbeaver/dbeaver-er-diagram.webp",
   "/store-preview/guides/kdenlive/kdenlive-timeline-edit.mp4",
   "/store-preview/guides/kdenlive/kdenlive-timeline-edit.webp",
+  "/store-preview/guides/photocraft/photocraft-paint-strokes.mp4",
+  "/store-preview/guides/photocraft/photocraft-paint-strokes.webp",
   "/store-preview/mods/squoosh-presets.mp4",
   "/store-preview/mods/squoosh-presets-result.webp",
   "/store-preview/guides/excalidraw/excalidraw-mermaid-clip.mp4",

@@ -743,6 +743,10 @@
     "rev:photocraft:story:brush-strokes.b[1].t[0]": {
       "h": "2f360b4f0e3c",
       "t": "Na edição web que você acessa aqui, um traço rápido com o mouse ficou suave. Alterar as configurações do pincel não mudou a linha, então não pudemos comparar pincéis duros e macios ali."
+    },
+    "rev:photocraft:story:brush-strokes.clip.alt": {
+      "h": "be818efaafa0",
+      "t": "O editor web do PhotoCraft em uma tela branca em branco com a ferramenta Pincel selecionada onde arrastar pela tela pinta uma curva em S preta suave e atualiza o histograma, e desfazer limpa a tela de volta ao branco"
     }
   }
 }
