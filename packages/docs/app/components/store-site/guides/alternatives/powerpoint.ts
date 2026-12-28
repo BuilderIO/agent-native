@@ -300,7 +300,7 @@ export const powerpointAlternatives: AlternativesGuide = {
     },
     "google-slides": {
       intro:
-        "**Google Slides lets a team edit one presentation in a browser.** It opened all 11 PowerPoint files we tried, though we haven’t checked layout or round-trip edits.",
+        "**Google Slides lets a team edit one presentation in a browser.** Like DeckCraft, it passed our PowerPoint file test with 12 of 19 presentations.",
       review: {
         intro:
           "Choose Slides if you want to review a deck together instead of passing copies around.",
@@ -381,7 +381,7 @@ export const powerpointAlternatives: AlternativesGuide = {
         {
           app: "Google Slides",
           cells: [
-            { status: "verified", text: "11 of 11 opened" },
+            { status: "partial", text: "12 of 19 passed" },
             {
               status: "verified",
               text: "Google lists .ppt",
@@ -394,7 +394,7 @@ export const powerpointAlternatives: AlternativesGuide = {
       caption:
         "DeckCraft’s web editor couldn’t use the installed fonts we tried. In a separate set of 26 decks saved with the command-line tool, all kept their speaker notes and 25 kept the same text.",
     },
-    body: "**DeckCraft opened all 19 decks, but seven looked different in its web editor.** Back in PowerPoint, 18 looked right. Open Slide can’t import a PowerPoint deck.\n\n**Google Slides opened all 11 files in a separate set, but layout was not graded.** We checked only that we could reach the last slide, so the grade says nothing about how slides look or how edits come back in PowerPoint.",
+    body: "**Google Slides and DeckCraft each passed 12 of the same 19 presentations.** Eight passed in both apps, four only in Google Slides and four only in DeckCraft. Three failed in both.\n\nIn Google Slides, one hand-drawn diagram disappeared and oversized arrowheads covered text in another deck. In DeckCraft, some symbols turned into empty boxes. Open Slide can’t import a PowerPoint deck.",
     evidence: {
       label: "DeckCraft’s documentation",
       href: "https://github.com/storytold/deckcraft#readme",
