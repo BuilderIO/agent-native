@@ -1,16 +1,16 @@
 app,task,round,ms
-SolidCraft,"Open a model with 4,000 parts",1,1023.5
-SolidCraft,"Open a model with 4,000 parts",2,1027.3
-SolidCraft,"Open a model with 4,000 parts",3,1017
+SolidCraft,"Open a model with 4,000 parts",1,3055.86
+SolidCraft,"Open a model with 4,000 parts",2,3222.06
+SolidCraft,"Open a model with 4,000 parts",3,3041.26
 SolidCraft,"Double the size of all 4,000 parts",1,5151.6
 SolidCraft,"Double the size of all 4,000 parts",2,5126.8
 SolidCraft,"Double the size of all 4,000 parts",3,5123.7
 SolidCraft,"Export the enlarged model as STEP",1,656.3
 SolidCraft,"Export the enlarged model as STEP",2,665.7
 SolidCraft,"Export the enlarged model as STEP",3,657
-FreeCAD,"Open a model with 4,000 parts",1,8004.7
-FreeCAD,"Open a model with 4,000 parts",2,7943.2
-FreeCAD,"Open a model with 4,000 parts",3,7937
+FreeCAD,"Open a model with 4,000 parts",1,8458.80
+FreeCAD,"Open a model with 4,000 parts",2,8433.89
+FreeCAD,"Open a model with 4,000 parts",3,8472.80
 FreeCAD,"Double the size of all 4,000 parts",1,4669.1
 FreeCAD,"Double the size of all 4,000 parts",2,4648.3
 FreeCAD,"Double the size of all 4,000 parts",3,4387.8
