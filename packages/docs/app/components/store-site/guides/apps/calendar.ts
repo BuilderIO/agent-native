@@ -16,7 +16,7 @@ export const calendar: AppGuide = {
     "Agent-Native Calendar works on top of your existing Google Calendar for multi-account planning, slot finding and booking links. **Nothing has to move, and Google Calendar stays beside it for phone alerts and recurring .ics imports.**",
   verdict: {
     intro:
-      "Scheduling across time zones? **Agent-Native Calendar** shows both cities’ clocks side by side and keeps events in Google Calendar.",
+      "**Agent-Native Calendar** helps you find a time across several Google calendars at your desk. Keep Google Calendar on your phone for alerts.",
     good: [
       "**Plan across accounts and teammates without moving your calendar.** Events stay in Google Calendar, with day, week and month views, teammate overlays, working locations and multi-calendar slot finding.",
       "**Booking links cover extras Google keeps on paid plans.** The open-source template code supports multiple durations, custom questions, required co-hosts, single-use links, guest reminder emails and Zoom or Google Meet links, though we haven’t tested them live.",

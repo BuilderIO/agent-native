@@ -14,7 +14,7 @@ export const marktext: AppGuide = {
     "MarkText is a free Markdown editor that works much like Typora, for people who want **that clean-page writing without paying**. It is being updated again after a four-year gap.",
   verdict: {
     intro:
-      "**MarkText** can lose text when saving a table with a vertical bar inside a cell. Make a copy first.",
+      "**MarkText** suits short notes if you want Typora’s live formatting for free. Back up tables before editing, especially if a cell contains a vertical bar.",
     good: [
       "**Simple notes look finished as you write.** Headings, bold text, links and lists turn into finished text as you type. Put your cursor back on a word and its symbols return.",
       "**Code, formulas and diagrams appear in the page.** You see colored code, equations and flowcharts right in the document.",

@@ -23,7 +23,7 @@ export const excalidraw: AppGuide = {
     "**Choose Excalidraw for a quick sketch.** Miro has more tools for running a workshop and tracking the work afterward.",
   verdict: {
     intro:
-      "Can a teammate edit the PNG you sent? In **Excalidraw**, that depends on whether you embedded the scene.",
+      "**Excalidraw** is a good fit for sketching with teammates. For a workshop with votes and timers, you’ll need another tool alongside it.",
     good: [
       "**Guests join by link and draw without an account.**",
       "**Start from an outline.** Convert a short Mermaid flowchart into shapes you can edit.",
