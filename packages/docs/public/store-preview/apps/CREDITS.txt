@@ -3756,3 +3756,6 @@ guides/openclaw/openclaw-model-picker.webp
 
 guides/t3-review/t3-several-models.webp
   T3 Code with a fictional Fieldnotes repository; cropped from a genuine model picker capture.
+
+guides/super-productivity/super-productivity-phone.webp
+  Phone screenshot: Super Productivity (MIT), github.com/super-productivity/super-productivity at commit ba2e1dbcba93d3192a746656177fca0f7d3f9322.

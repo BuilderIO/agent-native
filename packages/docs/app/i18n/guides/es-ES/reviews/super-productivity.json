@@ -503,6 +503,18 @@
     "rev:super-productivity:story:integrations-and-focus.clip.alt": {
       "h": "25ed5ba470b7",
       "t": "La aplicación web Super Productivity 20.4.0WB con dos tareas ficticias de Hoy donde Settings, Plugins e Integrations enumera los complementos de proveedores de incidencias, incluido GitHub Issues, sin ninguno conectado, y luego Hoy vuelve a la lista inicial"
+    },
+    "rev:super-productivity:story:use-on-a-phone.b[3].img[0].alt": {
+      "h": "1290ef9b85b9",
+      "t": "Lista de tareas Hoy de la app Android para teléfono de Super Productivity con tareas de demostración de ejemplo, navegación inferior para Hoy, Planificador, añadir, Paneles y Menú, y el titular Plan it. Do it. Done."
+    },
+    "rev:super-productivity:story:use-on-a-phone.b[3].img[0].detail": {
+      "h": "35e2c7a24f86",
+      "t": "Captura de pantalla del teléfono"
+    },
+    "rev:super-productivity:story:use-on-a-phone.credit[0]": {
+      "h": "8362c621f7d1",
+      "t": "Captura de pantalla del teléfono: Super Productivity (MIT), github.com/super-productivity/super-productivity"
     }
   }
 }

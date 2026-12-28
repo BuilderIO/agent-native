@@ -1057,6 +1057,14 @@ export const lightBackground = (src: string) =>
   lightBackgrounds.has(withoutVersion(src));
 
 /** Whether a clip shows its credit in a window too: a license or a note asks for it. */
+credit(
+  {
+    text: "Phone screenshot: Super Productivity (MIT), github.com/super-productivity/super-productivity",
+    href: "https://github.com/super-productivity/super-productivity",
+  },
+  "/store-preview/guides/super-productivity/super-productivity-phone.webp",
+);
+
 export function needsCredit(src: string) {
   const filed = pictureCredit(src);
   return Boolean(filed?.note ?? filed?.credits.some(({ license }) => license));
