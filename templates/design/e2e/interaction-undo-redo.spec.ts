@@ -74,11 +74,18 @@ async function box(page: Page, id: string) {
 }
 
 async function dragElement(
-  page: Page,
+  app: App,
+  designId: string,
   id: string,
   dx: number,
   dy: number,
 ): Promise<void> {
+  const { page } = app;
+  const savedPosition = async () => {
+    const { left, top } = await geom(page, designId, id);
+    return [left, top];
+  };
+  const before = await savedPosition();
   await selectViaTree(page, id === "box-a" ? "Box A" : "Box B");
   const b = await box(page, id);
   const cx = b.x + b.width / 2;
@@ -88,7 +95,10 @@ async function dragElement(
   await page.mouse.move(cx + dx, cy + dy, { steps: 16 });
   await page.waitForTimeout(300);
   await page.mouse.up();
-  await page.waitForTimeout(600);
+  await expect
+    .poll(savedPosition, { message: `the drag must save a new ${id} position` })
+    .not.toEqual(before);
+  await app.settled();
 }
 
 async function dumpTrace(page: Page): Promise<string> {
@@ -153,7 +163,7 @@ test("one drag-move is exactly one undo step, and redo re-applies the exact drop
   await openEditor(page, id);
 
   const before = await geom(page, id, "box-a");
-  await dragElement(page, "box-a", 90, 40);
+  await dragElement(app, id, "box-a", 90, 40);
   const dropped = await geom(page, id, "box-a");
   expect(
     [dropped.left, dropped.top],
@@ -161,7 +171,7 @@ test("one drag-move is exactly one undo step, and redo re-applies the exact drop
   ).not.toEqual([before.left, before.top]);
 
   await page.keyboard.press(UNDO);
-  await page.waitForTimeout(400);
+  await app.settled();
   const undone = await geom(page, id, "box-a");
   expect(
     [undone.left, undone.top],
@@ -169,7 +179,7 @@ test("one drag-move is exactly one undo step, and redo re-applies the exact drop
   ).toEqual([before.left, before.top]);
 
   await page.keyboard.press(REDO);
-  await page.waitForTimeout(400);
+  await app.settled();
   const redone = await geom(page, id, "box-a");
   expect(
     [redone.left, redone.top],
@@ -305,22 +315,22 @@ test("a fresh edit after undo clears the redo stack", async ({ app, page }) => {
   await openEditor(page, id);
 
   const aBefore = await geom(page, id, "box-a");
-  await dragElement(page, "box-a", 90, 0);
+  await dragElement(app, id, "box-a", 90, 0);
   const aDropped = await geom(page, id, "box-a");
   expect(aDropped.left).not.toBe(aBefore.left);
 
   await page.keyboard.press(UNDO);
-  await page.waitForTimeout(400);
+  await app.settled();
   const aUndone = await geom(page, id, "box-a");
   expect([aUndone.left, aUndone.top]).toEqual([aBefore.left, aBefore.top]);
 
   const bBefore = await geom(page, id, "box-b");
-  await dragElement(page, "box-b", 0, 60);
+  await dragElement(app, id, "box-b", 0, 60);
   const bDropped = await geom(page, id, "box-b");
   expect(bDropped.top).not.toBe(bBefore.top);
 
   await page.keyboard.press(REDO);
-  await page.waitForTimeout(400);
+  await app.settled();
   const aAfterRedo = await geom(page, id, "box-a");
   const bAfterRedo = await geom(page, id, "box-b");
   expect(
@@ -441,7 +451,7 @@ test("undo targets the file that was actually edited, not whichever screen curre
   await openEditor(page, id);
 
   const before = await geom(page, id, "box-a");
-  await dragElement(page, "box-a", 100, 0);
+  await dragElement(app, id, "box-a", 100, 0);
   const dropped = await geom(page, id, "box-a");
   expect(dropped.left).not.toBe(before.left);
 
@@ -456,9 +466,9 @@ test("undo targets the file that was actually edited, not whichever screen curre
   await page.waitForTimeout(300);
 
   await page.keyboard.press(UNDO);
-  await page.waitForTimeout(500);
+  await app.settled();
   await page.keyboard.press(UNDO);
-  await page.waitForTimeout(500);
+  await app.settled();
 
   const undone = await geom(page, id, "box-a");
   expect(
@@ -543,7 +553,7 @@ for (const theme of ["dark", "light"] as const) {
 
     await selectViaTree(page, "Box A");
     const before = await geom(page, id, "box-a");
-    await dragElement(page, "box-a", 80, 30);
+    await dragElement(app, id, "box-a", 80, 30);
     const dropped = await geom(page, id, "box-a");
     expect(dropped.left).not.toBe(before.left);
 
