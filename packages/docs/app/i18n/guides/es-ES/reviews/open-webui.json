@@ -637,8 +637,8 @@
       "t": "Open WebUI con una imagen de un telescopio adjunta a un chat y la etiqueta de galería sugerida por el modelo"
     },
     "rev:open-webui:perf": {
-      "h": "e98acd868e2d",
-      "t": "¿Qué tan pronto puedes empezar a escribir o cambiar entre conversaciones largas? Eso es lo que cubre la nota de velocidad. No dice nada sobre cuánto tarda la IA en responder. El servidor local de Open WebUI ya estaba en funcionamiento cuando lanzamos Chrome. Iniciarlo desde cero llevó la espera típica a aproximadamente cinco segundos y medio."
+      "h": "c156c9d7ca94",
+      "t": "¿En cuánto tiempo puedes empezar a escribir, cambiar entre conversaciones largas o pegar un informe largo? Eso es lo que cubre la nota de velocidad. No dice nada sobre cuánto tarda la IA en responder. El servidor local de Open WebUI ya estaba en funcionamiento cuando abrimos Chrome. Iniciarlo desde cero llevó la espera típica a aproximadamente cinco segundos y medio."
     },
     "rev:open-webui:story:bring-chats.heading": {
       "h": "052ac4b4189f",
