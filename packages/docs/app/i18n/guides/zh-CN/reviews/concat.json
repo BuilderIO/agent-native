@@ -587,6 +587,18 @@
     "gr:reviews/concat:Concat:Performance.st": {
       "h": "f83d298e6751",
       "t": "未评级"
+    },
+    "rev:concat:story:join-clips.heading": {
+      "h": "c0b0d1957311",
+      "t": "你能在时间线上对齐并预览多个片段吗？"
+    },
+    "rev:concat:story:join-clips.b[0].t[0]": {
+      "h": "d0090a0c5733",
+      "t": "**可以。将片段拖到 V1 轨道上会按顺序首尾相连地吸附。** 在序列上拖动播放头可立即预览每个镜头，选中轨道上的片段即可清除它们，方便重新开始。"
+    },
+    "rev:concat:story:join-clips.clip.alt": {
+      "h": "5a33da67cb8e",
+      "t": "Concat 0.2.15 桌面编辑器中的合成 Trail-Cut 项目，将三个彩色片段拖到时间线上首尾相连，拖动到第三个片段可查看其全屏预览，删除片段后时间线清空"
     }
   }
 }

@@ -587,6 +587,18 @@
     "gr:reviews/concat:Concat:Performance.st": {
       "h": "f83d298e6751",
       "t": "Non évalué"
+    },
+    "rev:concat:story:join-clips.heading": {
+      "h": "c0b0d1957311",
+      "t": "Pouvez-vous aligner et prévisualiser plusieurs clips sur la timeline ?"
+    },
+    "rev:concat:story:join-clips.b[0].t[0]": {
+      "h": "d0090a0c5733",
+      "t": "**Oui. Glisser des clips sur la piste V1 les accroche bout à bout dans l’ordre.** Faire défiler la tête de lecture sur la séquence prévisualise chaque plan immédiatement, et sélectionner des clips sur la piste permet de les effacer quand vous voulez recommencer."
+    },
+    "rev:concat:story:join-clips.clip.alt": {
+      "h": "5a33da67cb8e",
+      "t": "Éditeur bureau Concat 0.2.15 avec un projet synthétique Trail-Cut où glisser trois clips colorés sur la timeline les joint bout à bout, faire défiler jusqu’au troisième clip affiche son aperçu plein écran, puis supprimer les clips vide la timeline"
     }
   }
 }

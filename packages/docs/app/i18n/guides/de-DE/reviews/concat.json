@@ -587,6 +587,18 @@
     "gr:reviews/concat:Concat:Performance.st": {
       "h": "f83d298e6751",
       "t": "Nicht bewertet"
+    },
+    "rev:concat:story:join-clips.heading": {
+      "h": "c0b0d1957311",
+      "t": "Kannst du mehrere Clips auf der Timeline aneinanderreihen und in der Vorschau ansehen?"
+    },
+    "rev:concat:story:join-clips.b[0].t[0]": {
+      "h": "d0090a0c5733",
+      "t": "**Ja. Das Ziehen von Clips auf Spur V1 rastet sie in Reihenfolge aneinander ein.** Das Scrubben des Playheads über die Sequenz zeigt jeden Shot sofort in der Vorschau, und das Auswählen von Clips auf der Spur erlaubt es, sie zu löschen, wenn du von vorn beginnen willst."
+    },
+    "rev:concat:story:join-clips.clip.alt": {
+      "h": "5a33da67cb8e",
+      "t": "Concat 0.2.15 Desktop-Editor mit einem synthetischen Trail-Cut-Projekt, bei dem das Ziehen von drei Farbclips auf die Timeline sie aneinanderreiht, das Scrubben in den dritten Clip seine Vollbildvorschau zeigt und das Löschen der Clips die Timeline wieder leert"
     }
   }
 }

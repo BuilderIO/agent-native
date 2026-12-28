@@ -587,6 +587,18 @@
     "gr:reviews/concat:Concat:Performance.st": {
       "h": "f83d298e6751",
       "t": "등급 없음"
+    },
+    "rev:concat:story:join-clips.heading": {
+      "h": "c0b0d1957311",
+      "t": "타임라인에서 여러 클립을 나란히 정렬하고 미리 볼 수 있나요?"
+    },
+    "rev:concat:story:join-clips.b[0].t[0]": {
+      "h": "d0090a0c5733",
+      "t": "**네. 클립을 V1 트랙으로 드래그하면 순서대로 빈틈없이 붙습니다.** 재생 헤드를 시퀀스 위로 스크럽하면 각 샷이 즉시 미리 보이고 트랙에서 클립을 선택해 지우고 새로 시작할 수 있습니다."
+    },
+    "rev:concat:story:join-clips.clip.alt": {
+      "h": "5a33da67cb8e",
+      "t": "Concat 0.2.15 데스크톱 편집기에서 합성 Trail-Cut 프로젝트로, 세 개의 색상 클립을 타임라인에 드래그해 이어 붙이고 세 번째 클립까지 스크럽하면 전체 화면 미리 보기가 표시되며 클립을 삭제하면 타임라인이 비워집니다"
     }
   }
 }
