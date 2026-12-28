@@ -129,8 +129,8 @@
       "t": "Alle 26 Ergebnisse"
     },
     "rev:photocraft:method[4][0]": {
-      "h": "be1ef7a44426",
-      "t": "Über Get wird die von Agent-Native bereitgestellte Web-Version installiert. Die Photoshop-Vorlagen haben wir in der Web-Version geöffnet, die kleinen Beispieldateien und Poster in PhotoCrafts Mac-App. Ein RAW-Foto haben wir in der Web-Version entwickelt und zehn mit dem Befehlszeilenprogramm der Mac-App. Für den Farbtest haben wir in beiden Mac-Apps eine Ebene für Farbton/Sättigung in einem mehrschichtigen Hubble-Foto deaktiviert und die beiden Bilder verglichen. Die Funktionstabelle enthält Links zu unseren Tests und zur Dokumentation der Entwickler."
+      "h": "5cf01a41ae37",
+      "t": "Über Get wird die von Agent-Native bereitgestellte Web-Version installiert. Die Photoshop-Vorlagen haben wir in der Web-Version geöffnet, die kleinen Beispieldateien und Poster in PhotoCrafts Mac-App. Ein RAW-Foto haben wir in der Web-Version entwickelt und zehn mit dem Befehlszeilenprogramm der Mac-App. Wir öffneten huesaturation_rgb.psd in PhotoCraft 0.24.6, das wir über Get in Agent-Native Desktop 0.2.2425 installiert hatten, und exportierten die Datei, ohne die Sichtbarkeit der Ebenen zu ändern. Wir verglichen denselben Ausschnitt mit dem Gesamtbild, das Photoshop in der PSD gespeichert hatte. Die Funktionstabelle enthält Links zu unseren Tests und zur Dokumentation der Entwickler."
     },
     "rev:photocraft:method[5][0]": {
       "h": "985d4ff51243",
@@ -425,40 +425,32 @@
       "t": "Sieht eine Farbanpassung in Photoshop genauso aus?"
     },
     "rev:photocraft:st:color-adjustments.body": {
-      "h": "0f8bc585bfda",
-      "t": "**Anpassungsebenen können die Farbe beim Import verändern.** In den Mac-Apps sah eine Farbton/Sättigung-Anpassung fast identisch aus, aber eine andere Datei zeigte einen sichtbaren Farbunterschied."
+      "h": "0e956c044248",
+      "t": "**Schau etwas rechts von der Mitte.** In dieser PSD mit einer Korrektur von Farbton und Sättigung ist ein Bereich in Photoshop leuchtend grün und im Export von PhotoCraft fast grau."
+    },
+    "rev:photocraft:st:color-adjustments.img[0].detail": {
+      "h": "e9118208e303",
+      "t": "(wie im Original)"
     },
     "rev:photocraft:st:color-adjustments.img[0].alt": {
-      "h": "d849865cbf24",
-      "t": "Der Käfernebel mit goldenen Wolken in PhotoCraft, bevor die Farbton/Sättigung-Ebene ausgeschaltet wurde"
+      "h": "04796c713944",
+      "t": "Leuchtend grüner Streifen im Bild, das Photoshop in der PSD gespeichert hat"
     },
     "rev:photocraft:st:color-adjustments.img[1].alt": {
-      "h": "ecc1b77ea21a",
-      "t": "Der Käfernebel in Türkis in Photoshop, mit einer Farbton/Sättigung-Ebene ausgeschaltet"
-    },
-    "rev:photocraft:st:color-adjustments.img[2].alt": {
-      "h": "32e25d784682",
-      "t": "Derselbe türkisfarbene Nebel in PhotoCraft, mit derselben Ebene ausgeschaltet"
+      "h": "d617d87fbaf0",
+      "t": "Im Export von PhotoCraft ist der Streifen größtenteils grau, rechts bleibt ein schmaler grüner Streifen"
     },
     "rev:photocraft:st:color-adjustments.credit[0]": {
-      "h": "8addad66a108",
-      "t": "ESA/NASA und Albert Zijlstra"
+      "h": "98bff13d64bb",
+      "t": "psd-tools © 2019 Kota Yamaguchi"
     },
     "rev:photocraft:st:color-adjustments.credit[1]": {
       "h": "d03502c43d74",
       "t": ", "
     },
     "rev:photocraft:st:color-adjustments.credit[2]": {
-      "h": "c46701fbec13",
-      "t": "CC BY 4.0"
-    },
-    "rev:photocraft:st:color-adjustments.credit[3]": {
-      "h": "a137f17a19a0",
-      "t": " · "
-    },
-    "rev:photocraft:st:color-adjustments.credit[4]": {
-      "h": "cbabd1039ec1",
-      "t": "Beide Farbtests ansehen"
+      "h": "e5dcffe836b6",
+      "t": "MIT"
     },
     "rev:photocraft:st:color-adjustments.clip.alt": {
       "h": "ab75d9df8d83",

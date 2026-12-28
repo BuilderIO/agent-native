@@ -678,6 +678,10 @@ credit(
   "/store-preview/apps/pdfcraft-clip.webp",
 );
 credit(
+  works.bugNebulaFiles,
+  "/store-preview/guides/photocraft/photocraft-color-off.webp",
+);
+credit(
   [works.bugNebula, works.omegaNebula],
   "/store-preview/mods/photocraft-keep-the-warp.mp4",
   "/store-preview/mods/photocraft-keep-the-warp.webp",

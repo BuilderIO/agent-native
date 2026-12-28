@@ -129,8 +129,8 @@
       "t": "全部 26 项结果"
     },
     "rev:photocraft:method[4][0]": {
-      "h": "be1ef7a44426",
-      "t": "选择 Get 会安装由 Agent-Native 打包的网页版。我们在网页版中打开 Photoshop 模板，在 PhotoCraft Mac 应用中打开小型示例文件和海报。我们用网页版处理了一张 RAW 照片，并用 Mac 应用的命令行工具处理了十张。检查颜色时，我们在两款 Mac 应用中分别关闭一张分层 Hubble 照片里的 Hue/Saturation 图层，并比较两张图片。功能表中的链接会指向我们的测试和开发者文档。"
+      "h": "5cf01a41ae37",
+      "t": "选择 Get 会安装由 Agent-Native 打包的网页版。我们在网页版中打开 Photoshop 模板，在 PhotoCraft Mac 应用中打开小型示例文件和海报。我们用网页版处理了一张 RAW 照片，并用 Mac 应用的命令行工具处理了十张。我们通过 Agent-Native Desktop 0.2.2425 的 Get 安装了 PhotoCraft 0.24.6，在其中打开 huesaturation_rgb.psd，未更改任何图层的可见性就直接导出。我们对比了导出图片与 Photoshop 存入 PSD 的合成图像中的同一区域。功能表中的链接会指向我们的测试和开发者文档。"
     },
     "rev:photocraft:method[5][0]": {
       "h": "985d4ff51243",
@@ -425,40 +425,32 @@
       "t": "在 Photoshop 中调整颜色，效果会一样吗？"
     },
     "rev:photocraft:st:color-adjustments.body": {
-      "h": "0f8bc585bfda",
-      "t": "**调整图层导入时可能会改变颜色。** 在 Mac 应用中，一处 Hue/Saturation 调整看起来几乎一样，但另一个文件出现了明显的颜色差异。"
+      "h": "0e956c044248",
+      "t": "**请看中心稍偏右的位置。** 这份 PSD 使用了色相/饱和度调整。在 Photoshop 中呈亮绿色的区域，在 PhotoCraft 导出的图片中却接近灰色。"
+    },
+    "rev:photocraft:st:color-adjustments.img[0].detail": {
+      "h": "e9118208e303",
+      "t": "（与原图一致）"
     },
     "rev:photocraft:st:color-adjustments.img[0].alt": {
-      "h": "d849865cbf24",
-      "t": "关闭色相/饱和度图层前，PhotoCraft 中带金色云层的虫状星云"
+      "h": "04796c713944",
+      "t": "Photoshop 存入 PSD 的图像中有一条亮绿色条带"
     },
     "rev:photocraft:st:color-adjustments.img[1].alt": {
-      "h": "ecc1b77ea21a",
-      "t": "Photoshop 中呈青绿色的虫状星云，已关闭一个色相/饱和度图层"
-    },
-    "rev:photocraft:st:color-adjustments.img[2].alt": {
-      "h": "32e25d784682",
-      "t": "PhotoCraft 中同一片青绿色星云，已关闭相同图层"
+      "h": "d617d87fbaf0",
+      "t": "PhotoCraft 导出的图片中色带大部分呈灰色，右侧留有一条窄窄的绿色条带"
     },
     "rev:photocraft:st:color-adjustments.credit[0]": {
-      "h": "8addad66a108",
-      "t": "ESA/NASA 和 Albert Zijlstra"
+      "h": "98bff13d64bb",
+      "t": "psd-tools © 2019 Kota Yamaguchi"
     },
     "rev:photocraft:st:color-adjustments.credit[1]": {
       "h": "d03502c43d74",
-      "t": "，"
+      "t": ", "
     },
     "rev:photocraft:st:color-adjustments.credit[2]": {
-      "h": "c46701fbec13",
-      "t": "CC BY 4.0"
-    },
-    "rev:photocraft:st:color-adjustments.credit[3]": {
-      "h": "a137f17a19a0",
-      "t": " · "
-    },
-    "rev:photocraft:st:color-adjustments.credit[4]": {
-      "h": "cbabd1039ec1",
-      "t": "查看两项颜色测试"
+      "h": "e5dcffe836b6",
+      "t": "MIT"
     },
     "rev:photocraft:st:color-adjustments.clip.alt": {
       "h": "ab75d9df8d83",

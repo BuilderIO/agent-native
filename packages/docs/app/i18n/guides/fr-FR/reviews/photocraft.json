@@ -129,8 +129,8 @@
       "t": "Résultats des 26 fichiers"
     },
     "rev:photocraft:method[4][0]": {
-      "h": "be1ef7a44426",
-      "t": "Get installe l’édition web distribuée par Agent-Native. Nous avons ouvert les modèles Photoshop dans l’édition web, et les petits fichiers d’exemple et les affiches dans l’application Mac de PhotoCraft. Nous avons développé une photo RAW dans l’édition web et dix avec l’outil en ligne de commande de l’application Mac. Pour vérifier les couleurs, nous avons désactivé un calque Teinte/Saturation dans une photo Hubble avec calques, dans les deux applications Mac, puis comparé les images. Le tableau des fonctionnalités renvoie à nos tests et à la documentation des créateurs."
+      "h": "5cf01a41ae37",
+      "t": "Get installe l’édition web distribuée par Agent-Native. Nous avons ouvert les modèles Photoshop dans l’édition web, et les petits fichiers d’exemple et les affiches dans l’application Mac de PhotoCraft. Nous avons développé une photo RAW dans l’édition web et dix avec l’outil en ligne de commande de l’application Mac. Nous avons ouvert huesaturation_rgb.psd dans PhotoCraft 0.24.6, installé via Get dans Agent-Native Desktop 0.2.2425, puis exporté le fichier sans modifier la visibilité des calques. Nous avons comparé la même zone à l’image composite enregistrée par Photoshop dans le PSD. Le tableau des fonctionnalités renvoie à nos tests et à la documentation des créateurs."
     },
     "rev:photocraft:method[5][0]": {
       "h": "985d4ff51243",
@@ -425,40 +425,32 @@
       "t": "Un réglage de couleur aura-t-il le même rendu dans Photoshop ?"
     },
     "rev:photocraft:st:color-adjustments.body": {
-      "h": "0f8bc585bfda",
-      "t": "**Les calques de réglage peuvent modifier la couleur à l’importation.** Dans les applications Mac, un réglage Hue/Saturation semblait presque identique, mais un autre fichier présentait une différence de couleur visible."
+      "h": "0e956c044248",
+      "t": "**Regardez légèrement à droite du centre.** Dans ce PSD avec un réglage Teinte/Saturation, une zone vert vif dans Photoshop apparaît presque grise dans l’image exportée par PhotoCraft."
+    },
+    "rev:photocraft:st:color-adjustments.img[0].detail": {
+      "h": "e9118208e303",
+      "t": "(identique à l’original)"
     },
     "rev:photocraft:st:color-adjustments.img[0].alt": {
-      "h": "d849865cbf24",
-      "t": "La nébuleuse de l’Insecte avec des nuages dorés dans PhotoCraft, avant de désactiver le calque Teinte/Saturation"
+      "h": "04796c713944",
+      "t": "Bande vert vif dans l’image enregistrée par Photoshop dans le PSD"
     },
     "rev:photocraft:st:color-adjustments.img[1].alt": {
-      "h": "ecc1b77ea21a",
-      "t": "La nébuleuse de l’Insecte en turquoise dans Photoshop, avec un calque Teinte/Saturation désactivé"
-    },
-    "rev:photocraft:st:color-adjustments.img[2].alt": {
-      "h": "32e25d784682",
-      "t": "La même nébuleuse turquoise dans PhotoCraft, avec le même calque désactivé"
+      "h": "d617d87fbaf0",
+      "t": "Dans l’image exportée par PhotoCraft, la bande est en grande partie grise, avec une fine bande verte à droite"
     },
     "rev:photocraft:st:color-adjustments.credit[0]": {
-      "h": "8addad66a108",
-      "t": "ESA/NASA et Albert Zijlstra"
+      "h": "98bff13d64bb",
+      "t": "psd-tools © 2019 Kota Yamaguchi"
     },
     "rev:photocraft:st:color-adjustments.credit[1]": {
       "h": "d03502c43d74",
       "t": ", "
     },
     "rev:photocraft:st:color-adjustments.credit[2]": {
-      "h": "c46701fbec13",
-      "t": "CC BY 4.0"
-    },
-    "rev:photocraft:st:color-adjustments.credit[3]": {
-      "h": "a137f17a19a0",
-      "t": " · "
-    },
-    "rev:photocraft:st:color-adjustments.credit[4]": {
-      "h": "cbabd1039ec1",
-      "t": "Voir les deux tests de couleur"
+      "h": "e5dcffe836b6",
+      "t": "MIT"
     },
     "rev:photocraft:st:color-adjustments.clip.alt": {
       "h": "ab75d9df8d83",

@@ -129,8 +129,8 @@
       "t": "전체 26개 결과"
     },
     "rev:photocraft:method[4][0]": {
-      "h": "be1ef7a44426",
-      "t": "Get을 선택하면 Agent-Native가 패키징한 웹 버전이 설치됩니다. Photoshop 템플릿은 웹 버전에서, 작은 샘플 파일과 포스터는 PhotoCraft Mac 앱에서 열었습니다. RAW 사진 한 장은 웹 버전에서 현상했고, 열 장은 Mac 앱의 명령줄 도구로 현상했습니다. 색상 확인을 위해 두 Mac 앱에서 레이어가 있는 Hubble 사진의 Hue/Saturation 레이어 하나를 끄고 두 이미지를 비교했습니다. 기능 표에는 테스트와 제작사 문서 링크가 있습니다."
+      "h": "5cf01a41ae37",
+      "t": "Get을 선택하면 Agent-Native가 패키징한 웹 버전이 설치됩니다. Photoshop 템플릿은 웹 버전에서, 작은 샘플 파일과 포스터는 PhotoCraft Mac 앱에서 열었습니다. RAW 사진 한 장은 웹 버전에서 현상했고, 열 장은 Mac 앱의 명령줄 도구로 현상했습니다. Agent-Native Desktop 0.2.2425에서 Get으로 설치한 PhotoCraft 0.24.6으로 huesaturation_rgb.psd를 열고 레이어 표시 상태를 바꾸지 않고 내보냈습니다. Photoshop이 PSD에 저장한 합성 이미지와 같은 부분을 비교했습니다. 기능 표에는 테스트와 제작사 문서 링크가 있습니다."
     },
     "rev:photocraft:method[5][0]": {
       "h": "985d4ff51243",
@@ -425,40 +425,32 @@
       "t": "색상 조정 결과가 Photoshop에서도 똑같이 보이나요?"
     },
     "rev:photocraft:st:color-adjustments.body": {
-      "h": "0f8bc585bfda",
-      "t": "**Adjustment layers는 가져오기 과정에서 색상을 바꿀 수 있습니다.** Mac 앱에서는 Hue/Saturation 조정 하나는 거의 동일하게 보였지만, 다른 파일에서는 눈에 띄는 색상 차이가 나타났습니다."
+      "h": "0e956c044248",
+      "t": "**가운데에서 조금 오른쪽을 보세요.** 색조와 채도를 조정한 이 PSD에서 Photoshop에서는 선명한 초록색인 부분이 PhotoCraft로 내보낸 이미지에서는 거의 회색으로 보입니다."
+    },
+    "rev:photocraft:st:color-adjustments.img[0].detail": {
+      "h": "e9118208e303",
+      "t": "(원본과 일치)"
     },
     "rev:photocraft:st:color-adjustments.img[0].alt": {
-      "h": "d849865cbf24",
-      "t": "색조/채도 레이어를 끄기 전, PhotoCraft에서 금빛 구름으로 보이는 Bug Nebula"
+      "h": "04796c713944",
+      "t": "Photoshop이 PSD에 저장한 이미지의 선명한 초록색 띠"
     },
     "rev:photocraft:st:color-adjustments.img[1].alt": {
-      "h": "ecc1b77ea21a",
-      "t": "색조/채도 레이어 하나를 끈 Photoshop의 청록색 Bug Nebula"
-    },
-    "rev:photocraft:st:color-adjustments.img[2].alt": {
-      "h": "32e25d784682",
-      "t": "같은 레이어를 끈 PhotoCraft의 같은 청록색 성운"
+      "h": "d617d87fbaf0",
+      "t": "PhotoCraft로 내보낸 이미지에서 띠의 대부분이 회색이고 오른쪽에는 가느다란 초록색 띠가 남아 있음"
     },
     "rev:photocraft:st:color-adjustments.credit[0]": {
-      "h": "8addad66a108",
-      "t": "ESA/NASA & Albert Zijlstra"
+      "h": "98bff13d64bb",
+      "t": "psd-tools © 2019 Kota Yamaguchi"
     },
     "rev:photocraft:st:color-adjustments.credit[1]": {
       "h": "d03502c43d74",
       "t": ", "
     },
     "rev:photocraft:st:color-adjustments.credit[2]": {
-      "h": "c46701fbec13",
-      "t": "CC BY 4.0"
-    },
-    "rev:photocraft:st:color-adjustments.credit[3]": {
-      "h": "a137f17a19a0",
-      "t": " · "
-    },
-    "rev:photocraft:st:color-adjustments.credit[4]": {
-      "h": "cbabd1039ec1",
-      "t": "두 색상 테스트 비교"
+      "h": "e5dcffe836b6",
+      "t": "MIT"
     },
     "rev:photocraft:st:color-adjustments.clip.alt": {
       "h": "ab75d9df8d83",

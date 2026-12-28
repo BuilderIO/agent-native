@@ -129,8 +129,8 @@
       "t": "26点すべての結果"
     },
     "rev:photocraft:method[4][0]": {
-      "h": "be1ef7a44426",
-      "t": "Getを選ぶと、Agent-NativeがパッケージしたWeb版がインストールされます。PhotoshopテンプレートはWeb版で、小さなサンプルファイルとポスターはPhotoCraftのMacアプリで開きました。RAW写真1点はWeb版で現像し、10点はMacアプリのコマンドラインツールで現像しました。色の確認では、両方のMacアプリでレイヤー付きのHubble写真にある色相・彩度レイヤーを1つオフにして、画像を比較しました。機能表からテスト結果と開発元のドキュメントを確認できます。"
+      "h": "5cf01a41ae37",
+      "t": "Getを選ぶと、Agent-NativeがパッケージしたWeb版がインストールされます。PhotoshopテンプレートはWeb版で、小さなサンプルファイルとポスターはPhotoCraftのMacアプリで開きました。RAW写真1点はWeb版で現像し、10点はMacアプリのコマンドラインツールで現像しました。Agent-Native Desktop 0.2.2425のGetからインストールしたPhotoCraft 0.24.6でhuesaturation_rgb.psdを開き、レイヤーの表示状態を変えずに書き出しました。PhotoshopがPSDに保存した合成画像と同じ箇所を比較しました。機能表からテスト結果と開発元のドキュメントを確認できます。"
     },
     "rev:photocraft:method[5][0]": {
       "h": "985d4ff51243",
@@ -425,40 +425,32 @@
       "t": "色調補正はPhotoshopでも同じように見えますか？"
     },
     "rev:photocraft:st:color-adjustments.body": {
-      "h": "0f8bc585bfda",
-      "t": "**調整レイヤーは、インポート時に色を変えることがあります。** Mac アプリでは、ある Hue/Saturation 調整はほぼ同じに見えましたが、別のファイルでは目に見える色の差がありました。"
+      "h": "0e956c044248",
+      "t": "**中央より少し右に注目してください。** 色相・彩度を調整したこのPSDでは、Photoshopで鮮やかな緑に見える部分が、PhotoCraftで書き出すとほぼグレーになります。"
+    },
+    "rev:photocraft:st:color-adjustments.img[0].detail": {
+      "h": "e9118208e303",
+      "t": "（元の画像と一致）"
     },
     "rev:photocraft:st:color-adjustments.img[0].alt": {
-      "h": "d849865cbf24",
-      "t": "色相・彩度レイヤーをオフにする前の PhotoCraft のバグ星雲。金色の雲が広がっている"
+      "h": "04796c713944",
+      "t": "PhotoshopがPSDに保存した画像の鮮やかな緑の帯"
     },
     "rev:photocraft:st:color-adjustments.img[1].alt": {
-      "h": "ecc1b77ea21a",
-      "t": "色相・彩度レイヤーを1つオフにした Photoshop のバグ星雲。ターコイズ色になっている"
-    },
-    "rev:photocraft:st:color-adjustments.img[2].alt": {
-      "h": "32e25d784682",
-      "t": "同じレイヤーをオフにした PhotoCraft の同じターコイズ色の星雲"
+      "h": "d617d87fbaf0",
+      "t": "PhotoCraftで書き出した画像では帯の大部分がグレーで、右側に細い緑の帯が残っている"
     },
     "rev:photocraft:st:color-adjustments.credit[0]": {
-      "h": "8addad66a108",
-      "t": "ESA/NASA & Albert Zijlstra"
+      "h": "98bff13d64bb",
+      "t": "psd-tools © 2019 Kota Yamaguchi"
     },
     "rev:photocraft:st:color-adjustments.credit[1]": {
       "h": "d03502c43d74",
       "t": ", "
     },
     "rev:photocraft:st:color-adjustments.credit[2]": {
-      "h": "c46701fbec13",
-      "t": "CC BY 4.0"
-    },
-    "rev:photocraft:st:color-adjustments.credit[3]": {
-      "h": "a137f17a19a0",
-      "t": " · "
-    },
-    "rev:photocraft:st:color-adjustments.credit[4]": {
-      "h": "cbabd1039ec1",
-      "t": "2つの色テストを見る"
+      "h": "e5dcffe836b6",
+      "t": "MIT"
     },
     "rev:photocraft:st:color-adjustments.clip.alt": {
       "h": "ab75d9df8d83",
