@@ -982,6 +982,8 @@ note(
   "/store-preview/guides/squoosh/squoosh-many-images.webp",
   "/store-preview/guides/notecraft/notecraft-search-five-pages.mp4",
   "/store-preview/guides/notecraft/notecraft-search-five-pages.webp",
+  "/store-preview/guides/univer/univer-what-costs-extra.mp4",
+  "/store-preview/guides/univer/univer-what-costs-extra.webp",
   "/store-preview/mods/squoosh-presets.mp4",
   "/store-preview/mods/squoosh-presets-result.webp",
   "/store-preview/guides/excalidraw/excalidraw-mermaid-clip.mp4",

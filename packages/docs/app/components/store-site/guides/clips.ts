@@ -103,6 +103,15 @@ export const univerOwnPage: StudyClip = {
   alt: "Univer Sheets 0.6.6 on loopback in a fictional Northwind Furniture quote page where changing Oak side chair quantity from 4 to 5 updates the live total to $3,360 and deposit to $1,008 beside the sheet, then undoing restores $3,140",
 };
 
+export const univerWhatCostsExtra: StudyClip = {
+  src: "/store-preview/guides/univer/univer-what-costs-extra.mp4?v=6f4511bf36",
+  poster:
+    "/store-preview/guides/univer/univer-what-costs-extra.webp?v=51eae4fd8d",
+  width: 1280,
+  height: 800,
+  alt: "Univer Sheets 1.6.3 on loopback with a fictional Regional sales table selected where the right-click Quick pivot item opens the free add-on sidebar with inferred Region, Month and Sales fields, Update pivot writes the totals sheet with Grand Total 3,767, then Undo returns to the original sheet",
+};
+
 export const openWebuiBringChats: StudyClip = {
   src: "/store-preview/guides/open-webui/open-webui-bring-chats.mp4?v=ba0eb9a919",
   poster:

@@ -3694,3 +3694,7 @@ guides/squoosh/squoosh-many-images.webp
 guides/notecraft/notecraft-search-five-pages.mp4
 guides/notecraft/notecraft-search-five-pages.webp
   NoteCraft Desktop 0.0.42 with a fictional five-page notebook; Search all pages for Aurora lists five matches beside the open page. Captured frame by frame and sped up.
+
+guides/univer/univer-what-costs-extra.mp4
+guides/univer/univer-what-costs-extra.webp
+  Univer Sheets v1.6.3 on loopback with a fictional Regional sales table; the free Quick pivot add-on totals 3,767 on a new sheet, then Undo restores the source.
