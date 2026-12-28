@@ -22,10 +22,10 @@ index c1d7f50..1be48df 100644
    <!-- The CJK face, loaded when a page needs it (src/main.rs), with its licence -->
 diff --git a/apps/notecraft-web/src/folder.rs b/apps/notecraft-web/src/folder.rs
 new file mode 100644
-index 0000000..415ba24
+index 0000000..c535329
 --- /dev/null
 +++ b/apps/notecraft-web/src/folder.rs
-@@ -0,0 +1,88 @@
+@@ -0,0 +1,89 @@
 +//! Directory selection for notebook and vault imports. File names are relative to
 +//! the directory the user picked, never paths on the host.
 +use eframe::egui;
@@ -78,7 +78,7 @@ index 0000000..415ba24
 +    input.set_type("file");
 +    input.set_attribute("webkitdirectory", "").map_err(|_| unavailable())?;
 +    let ctx = ctx.clone();
-+    let done = Closure::once_into_js(move |event: web_sys::Event| {
++    let done = Closure::once(move |event: web_sys::Event| {
 +        let files = event.target().and_then(|t| t.dyn_into::<HtmlInputElement>().ok()).and_then(|i| i.files());
 +        spawn_local(async move {
 +            let result = match files {
@@ -89,9 +89,10 @@ index 0000000..415ba24
 +            ctx.request_repaint();
 +        });
 +    });
-+    input.add_event_listener_with_callback("cancel", done.unchecked_ref()).map_err(|_| unavailable())?;
-+    input.set_onchange(Some(done.unchecked_ref()));
-+    input.click();
++    input.add_event_listener_with_callback("cancel", done.as_ref().unchecked_ref()).map_err(|_| unavailable())?;
++    input.set_onchange(Some(done.as_ref().unchecked_ref()));
++    input.show_picker().map_err(|_| "Click the command again to choose a folder.".to_owned())?;
++    let _ = done.into_js_value();
 +    Ok(())
 +}
 +
@@ -115,7 +116,7 @@ index 0000000..415ba24
 +    Ok(files)
 +}
 diff --git a/apps/notecraft-web/src/main.rs b/apps/notecraft-web/src/main.rs
-index 2281cbb..f7aa5f0 100644
+index 2281cbb..bfce175 100644
 --- a/apps/notecraft-web/src/main.rs
 +++ b/apps/notecraft-web/src/main.rs
 @@ -17,9 +17,17 @@
@@ -145,7 +146,7 @@ index 2281cbb..f7aa5f0 100644
          /// The in-memory folder is kept in Files.
          persist: bool,
          /// Standalone site preferences use browser-local storage; invitation sessions stay transient.
-@@ -451,7 +460,22 @@ mod web {
+@@ -451,7 +460,26 @@ mod web {
  
          fn ui(&mut self, ui: &mut egui::Ui, _: &mut eframe::Frame) {
              self.app.enable_file_downloads();
@@ -160,15 +161,19 @@ index 2281cbb..f7aa5f0 100644
              self.app.show(ui);
 +            crate::browser_picker::show(&mut self.app.file_window, ui.ctx());
 +            if let Some(apply) = self.app.take_folder_request() {
-+                match folder::Pending::start(ui.ctx(), apply) {
-+                    Ok(pending) => self.folder = Some(pending),
-+                    Err(message) => self.app.alert("open-folder", "Open folder", &message),
++                if self.folder.is_some() {
++                    self.app.alert("open-folder", "Open folder", "Finish choosing the first folder before opening another.");
++                } else {
++                    match folder::Pending::start(ui.ctx(), apply) {
++                        Ok(pending) => self.folder = Some(pending),
++                        Err(message) => self.app.alert("open-folder", "Open folder", &message),
++                    }
 +                }
 +            }
              self.app.take_egui_clipboard_commands(ui.ctx());
              for file in self.app.take_file_downloads() {
                  if let Err(error) = download_picture(&file) {
-@@ -628,7 +652,7 @@ mod web {
+@@ -628,7 +656,7 @@ mod web {
                              let _ = fs::changes();
                          }
                          Ok(Box::new(Web {
@@ -430,6 +435,179 @@ index 0b2a47e..2b17fd5 100644
 +
 +#[cfg(target_arch = "wasm32")]
 +use notecraft_model::playground::std;
+diff --git a/crates/store/src/assets.rs b/crates/store/src/assets.rs
+index dd4dc81..8eebd15 100644
+--- a/crates/store/src/assets.rs
++++ b/crates/store/src/assets.rs
+@@ -76,7 +76,10 @@ fn set_recorded(page_dir: &Path, icon: &str, recorded: bool) -> Result<()> {
+ /// Whether a file of this name in the page's `assets` folder may be written as an icon: there
+ /// is none yet, or the one there is an icon NoteCraft made. A user's own file is never replaced.
+ fn icon_slot_free(page_dir: &Path, icon: &str) -> bool {
+-    !page_dir.join("assets").join(icon).exists() || is_generated_icon(page_dir, icon)
++    match fs::symlink_metadata(page_dir.join("assets").join(icon)) {
++        Err(e) => e.kind() == std::io::ErrorKind::NotFound,
++        Ok(m) => m.is_file() && is_generated_icon(page_dir, icon),
++    }
+ }
+ 
+ pub fn ensure_icon(page_dir: &Path, file_name: &str) -> Result<()> {
+@@ -91,7 +94,7 @@ pub fn ensure_icon(page_dir: &Path, file_name: &str) -> Result<()> {
+             Ok(()) => {
+                 set_recorded(page_dir, &format!("{safe}.png"), true)?;
+                 let fallback = format!("{safe}.svg");
+-                if dir.join(&fallback).is_file() && is_generated_icon(page_dir, &fallback) {
++                if fs::metadata(&dir.join(&fallback)).is_ok_and(|m| m.is_file()) && is_generated_icon(page_dir, &fallback) {
+                     fs::remove_file(dir.join(&fallback)).map_err(|e| StoreError::io("remove", &dir.join(&fallback), e))?;
+                     set_recorded(page_dir, &fallback, false)?;
+                 }
+@@ -162,7 +165,7 @@ fn create_attachment(
+     dir: &Path,
+     name: &str,
+     _permissions: Option<fs::Permissions>,
+-    mut write: impl FnMut(&mut fs::File, &Path) -> io::Result<()>,
++    mut write: impl FnMut(&mut ::std::fs::File, &Path) -> io::Result<()>,
+ ) -> Result<String> {
+     let mut taken = attachment_names(dir)?;
+     loop {
+@@ -186,7 +189,7 @@ fn create_attachment(
+         let result = write(&mut file, &target);
+         #[cfg(unix)]
+         let result = result.and_then(|()| {
+-            use std::os::unix::fs::PermissionsExt;
++            use ::std::os::unix::fs::PermissionsExt;
+             if let Some(permissions) = &_permissions {
+                 file.set_permissions(fs::Permissions::from_mode(permissions.mode() & 0o777))?;
+             }
+@@ -218,8 +221,10 @@ pub fn attach_bytes(page_dir: &Path, name: &str, bytes: &[u8]) -> Result<String>
+     let dir = assets_dir(page_dir)?;
+     let safe = names::safe_file_name(name);
+     #[cfg(not(target_arch = "wasm32"))]
+-    let name = create_attachment(&dir, &safe, None, |file, _| file.write_all(bytes))?;
+-    #[cfg(target_arch = "wasm32")]
++    if !crate::page::browser_files() {
++        let name = create_attachment(&dir, &safe, None, |file, _| file.write_all(bytes))?;
++        return Ok(format!("assets/{name}"));
++    }
+     let name = {
+         // The browser tree is thread-local and these operations run synchronously.
+         let name = unique_name(&dir, &safe)?;
+@@ -243,7 +248,7 @@ pub fn set_alt_text(page_dir: &Path, picture: &str, text: &str) -> Result<()> {
+     if picture.is_empty() || picture.starts_with('.') || picture.contains(['/', '\\']) {
+         return Err(StoreError::invalid("a picture is named by its file name in the page's assets"));
+     }
+-    if !page_dir.join("assets").join(picture).is_file() {
++    if !fs::metadata(&page_dir.join("assets").join(picture)).is_ok_and(|m| m.is_file()) {
+         return Err(StoreError::NotFound(format!("no picture {picture} in this page")));
+     }
+     let page = crate::page::load_page(page_dir)?;
+@@ -535,7 +540,7 @@ pub fn remove(page_dir: &Path, name: &str) -> Result<()> {
+         return Err(StoreError::invalid("that is not a file in this page's folder"));
+     }
+     let file = page_dir.join("assets").join(name);
+-    if !file.is_file() {
++    if !fs::metadata(&file).is_ok_and(|m| m.is_file()) {
+         return Err(StoreError::NotFound(format!("no attachment called {name}")));
+     }
+     // Generated application icons belong to the attachment, not to the user's file list. Which
+@@ -546,7 +551,7 @@ pub fn remove(page_dir: &Path, name: &str) -> Result<()> {
+     fs::remove_file(&file).map_err(|e| StoreError::io("remove", &file, e))?;
+     for icon in icons {
+         let path = page_dir.join("assets").join(&icon);
+-        if path.is_file() {
++        if fs::metadata(&path).is_ok_and(|m| m.is_file()) {
+             fs::remove_file(&path).map_err(|e| StoreError::io("remove", &path, e))?;
+         }
+         set_recorded(page_dir, &icon, false)?;
+@@ -567,7 +572,7 @@ pub fn attach_file(page_dir: &Path, source: &Path) -> Result<String> {
+     let safe = names::safe_file_name(&source.file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_default());
+     #[cfg(not(target_arch = "wasm32"))]
+     let name = {
+-        let input = fs::File::open(source).map_err(|e| StoreError::io("read", source, e))?;
++        let input = ::std::fs::File::open(source).map_err(|e| StoreError::io("read", source, e))?;
+         let opened = input.metadata().map_err(|e| StoreError::io("read", source, e))?;
+         if !opened.is_file() || opened.len() > MAX_ASSET_BYTES {
+             return Err(StoreError::invalid("only files within the attachment size limit can be attached"));
+@@ -602,7 +607,7 @@ fn copy_download_mark(source: &Path, target: &Path) -> io::Result<()> {
+         name.push(":Zone.Identifier");
+         name.into()
+     }
+-    let mark = match fs::File::open(stream(source)) {
++    let mark = match ::std::fs::File::open(stream(source)) {
+         Ok(mark) => mark,
+         // A source volume without named streams cannot carry a download mark.
+         Err(e) if e.kind() == io::ErrorKind::NotFound || matches!(e.raw_os_error(), Some(1 | 50 | 123)) => return Ok(()),
+@@ -654,10 +659,12 @@ impl IconOwners {
+ 
+     fn owns(&self, page_dir: &Path, name: &str) -> bool {
+         let Some((source, extension)) = name.rsplit_once('.') else { return false };
+-        if !matches!(extension.to_ascii_lowercase().as_str(), "png" | "svg") || !page_dir.join("assets").join(source).is_file() {
++        if !matches!(extension.to_ascii_lowercase().as_str(), "png" | "svg") || !fs::metadata(&page_dir.join("assets").join(source)).is_ok_and(|m| m.is_file()) {
+             return false;
+         }
+-        self.recorded.contains(name) || self.drawn_as_card_icon(name)
++        // An imported picture can have an empty alt attribute too. Only the
++        // browser's own icon record proves we can remove or replace it.
++        self.recorded.contains(name) || (!crate::page::browser_files() && self.drawn_as_card_icon(name))
+     }
+ 
+     /// Whether the page draws `name` as the icon of an attachment card: in HTML an `<img>` with
+@@ -683,6 +690,33 @@ mod tests {
+     use crate::testing::TempDir;
+     use notecraft_model::NodeKind;
+ 
++    #[cfg(not(target_arch = "wasm32"))]
++    #[test]
++    fn browser_attachments_survive_icon_collisions() {
++        crate::test_std::fs::with_playground(|| {
++            let dir = TempDir::new("browser-attachments");
++            let p = dir.path();
++            fs::create_dir_all(p).expect("page");
++            fs::write(p.join("index.html"), r#"<html><body><img src="assets/report.pdf.svg" alt=""></body></html>"#).expect("body");
++            let drawing = b"<svg>user drawing</svg>";
++            attach_bytes(p, "report.pdf.svg", drawing).expect("drawing");
++            attach_bytes(p, "report.pdf", b"report").expect("pdf");
++            ensure_icon(p, "report.pdf").expect("icon");
++            let file = |name: &str| p.join("assets").join(name);
++            assert_eq!(fs::read(file("report.pdf.svg")).expect("no overwrite"), drawing);
++            set_alt_text(p, "report.pdf.svg", "lake").expect("alt");
++            assert!(crate::page::load_page(p).expect("page").body.contains("alt=\"lake\""));
++            remove(p, "report.pdf").expect("remove");
++            assert_eq!(fs::read(file("report.pdf.svg")).expect("user file retained"), drawing);
++            attach_bytes(p, "other.pdf", b"other").expect("attachment");
++            ensure_icon(p, "other.pdf").expect("generate icon");
++            assert_eq!(list(p).len(), 2);
++            assert!(fs::metadata(file("other.pdf.svg")).is_ok());
++            remove(p, "other.pdf").expect("remove card");
++            assert!(fs::metadata(file("other.pdf.svg")).is_err());
++        });
++    }
++
+     fn page(t: &TempDir) -> std::path::PathBuf {
+         let s = Settings::at(t.path().join("s.toml"));
+         let nb = ops::create_notebook(&t.path().join("nb"), "NB", None, &s).expect("nb");
+@@ -989,14 +1023,14 @@ mod tests {
+     #[cfg(unix)]
+     #[test]
+     fn copied_private_attachment_keeps_private_permissions() {
+-        use std::os::unix::fs::PermissionsExt;
++        use ::std::os::unix::fs::PermissionsExt;
+         let t = TempDir::new("assets-private-source");
+         let p = page(&t);
+         let source = t.path().join("private.png");
+         fs::write(&source, b"private").expect("source");
+         fs::set_permissions(&source, fs::Permissions::from_mode(0o600)).expect("permissions");
+         let attached = p.join(attach_file(&p, &source).expect("attach"));
+-        assert_eq!(fs::metadata(attached).expect("metadata").permissions().mode() & 0o077, 0);
++        assert_eq!(::std::fs::metadata(attached).expect("metadata").permissions().mode() & 0o077, 0);
+     }
+ 
+     #[cfg(windows)]
+@@ -1109,3 +1143,5 @@ mod tests {
+ 
+ // Playground's browser build: files (patches/onenote.yaml).
+ #[cfg(target_arch = "wasm32")] use notecraft_model::playground::std;
++
++#[cfg(all(not(target_arch = "wasm32"), test))] use crate::test_std as std;
 diff --git a/crates/store/src/ops.rs b/crates/store/src/ops.rs
 index d039a03..f77cd4f 100644
 --- a/crates/store/src/ops.rs
@@ -453,7 +631,7 @@ index d039a03..f77cd4f 100644
          let text = fs::read_to_string(&file).map_err(|e| StoreError::io("read", &file, e))?;
          let line = format!("id = {}", kv::quote(&new_id()));
 diff --git a/crates/store/src/page.rs b/crates/store/src/page.rs
-index e5b3e53..4b5ff2e 100644
+index e5b3e53..d89e24b 100644
 --- a/crates/store/src/page.rs
 +++ b/crates/store/src/page.rs
 @@ -99,7 +99,7 @@ pub fn versions(dir: &Path) -> Result<Vec<Version>> {
@@ -465,7 +643,52 @@ index e5b3e53..4b5ff2e 100644
              continue;
          }
          let info = dir.join("version.toml");
-@@ -459,14 +459,14 @@ fn drop_unused_blobs(dir: &Path, versions: &[PathBuf]) {
+@@ -207,9 +207,9 @@ pub fn restore_version(dir: &Path, id: &str) -> Result<()> {
+             return Err(StoreError::io("create", &staging, e));
+         }
+         let tmp = staging.join(staging_name());
+-        let written = fs::OpenOptions::new().write(true).create_new(true).open(&tmp).and_then(|mut f| std::io::Write::write_all(&mut f, bytes));
++        let written = stage_version_file(&tmp, bytes);
+         if let Err(e) = written {
+-            let _ = fs::remove_file(&tmp);
++            if e.kind() != std::io::ErrorKind::AlreadyExists { let _ = fs::remove_file(&tmp); }
+             cleanup(&staged);
+             return Err(StoreError::io("write", &tmp, e));
+         }
+@@ -333,6 +333,19 @@ fn content_name(bytes: &[u8]) -> String {
+     format!("{:016x}{:016x}", sum(0xcbf2_9ce4_8422_2325), sum(0x84222325_cbf29ce4))
+ }
+ 
++// OpenOptions targets the host even in a browser. The in-memory tree is
++// thread-local, so the existence check and write run without interleaving.
++fn stage_version_file(path: &Path, bytes: &[u8]) -> std::io::Result<()> {
++    if browser_files() {
++        return match fs::metadata(path) {
++            Ok(_) => Err(std::io::ErrorKind::AlreadyExists.into()),
++            Err(e) if e.kind() == std::io::ErrorKind::NotFound => fs::write(path, bytes),
++            Err(e) => Err(e),
++        };
++    }
++    fs::OpenOptions::new().write(true).create_new(true).open(path).and_then(|mut f| std::io::Write::write_all(&mut f, bytes))
++}
++
+ /// Keeps a copy of some bytes among the versions' copies, once, and gives its name.
+ fn keep_blob(dir: &Path, bytes: &[u8]) -> Result<String> {
+     let blobs = blobs_dir(dir);
+@@ -348,10 +361,9 @@ fn keep_blob(dir: &Path, bytes: &[u8]) -> Result<String> {
+                 // A name nobody can know beforehand, made new here: nothing already there, a link
+                 // included, is written through.
+                 let tmp = blobs.join(format!(".{}.tmp", new_id()));
+-                let written =
+-                    fs::OpenOptions::new().write(true).create_new(true).open(&tmp).and_then(|mut f| std::io::Write::write_all(&mut f, bytes));
++                let written = stage_version_file(&tmp, bytes);
+                 if let Err(e) = written {
+-                    let _ = fs::remove_file(&tmp);
++                    if e.kind() != std::io::ErrorKind::AlreadyExists { let _ = fs::remove_file(&tmp); }
+                     return Err(StoreError::io("write", &tmp, e));
+                 }
+                 fs::rename(&tmp, &path).map_err(|e| {
+@@ -459,14 +471,14 @@ fn drop_unused_blobs(dir: &Path, versions: &[PathBuf]) {
          Ok(entries) => entries
              .flatten()
              .map(|e| e.path())
@@ -483,7 +706,7 @@ index e5b3e53..4b5ff2e 100644
          match read_manifest(version) {
              Ok(kept) => used.extend(kept.unwrap_or_default().into_iter().filter_map(|k| k.blob)),
              // A list that cannot be read may name any copy: none is taken away.
-@@ -491,7 +491,7 @@ fn valid_version_id(id: &str) -> bool {
+@@ -491,7 +503,7 @@ fn valid_version_id(id: &str) -> bool {
  }
  
  fn snapshot_current(dir: &Path, file: &Path, force: bool) -> Result<()> {
@@ -492,7 +715,7 @@ index e5b3e53..4b5ff2e 100644
          return Ok(());
      }
      let versions = version_dir(dir);
-@@ -499,7 +499,7 @@ fn snapshot_current(dir: &Path, file: &Path, force: bool) -> Result<()> {
+@@ -499,7 +511,7 @@ fn snapshot_current(dir: &Path, file: &Path, force: bool) -> Result<()> {
      let mut existing: Vec<PathBuf> = match fs::read_dir(&versions) {
          Ok(entries) => entries
              .filter_map(|entry| entry.ok().map(|e| e.path()))
@@ -501,7 +724,7 @@ index e5b3e53..4b5ff2e 100644
              .collect(),
          Err(e) if e.kind() == std::io::ErrorKind::NotFound => Vec::new(),
          Err(e) => return Err(StoreError::io("read", &versions, e)),
-@@ -745,7 +745,7 @@ pub fn ink_files(dir: &Path) -> Vec<String> {
+@@ -745,7 +757,7 @@ pub fn ink_files(dir: &Path) -> Vec<String> {
      let mut found: Vec<String> = Vec::new();
      for entry in entries.flatten() {
          let name = entry.file_name().to_string_lossy().into_owned();
@@ -510,8 +733,84 @@ index e5b3e53..4b5ff2e 100644
              continue;
          }
          let Ok(head) = read_head(&entry.path(), 4096) else { continue };
+@@ -1179,6 +1191,31 @@ fn write_atomic_file(path: &Path, text: &str) -> Result<()> {
+ 
+ #[cfg(test)]
+ mod tests {
++    #[cfg(not(target_arch = "wasm32"))]
++    #[test]
++    fn browser_history_restores_ink_pictures_and_files() {
++        crate::test_std::fs::with_playground(|| {
++            let dir = crate::testing::TempDir::new("browser-history");
++            let page = dir.path();
++            fs::create_dir_all(page.join("assets")).expect("assets");
++            fs::write(page.join("index.html"), "<html><body>before</body></html>").expect("page");
++            let ink = r#"<svg xmlns="http://www.w3.org/2000/svg" xmlns:nc="https://notecraft.org/ns/ink"></svg>"#;
++            fs::write(page.join("ink.svg"), ink).expect("ink");
++            fs::write(page.join("assets/one.png"), b"picture").expect("picture");
++            fs::write(page.join("assets/two.pdf"), b"file").expect("attachment");
++            save_body(page, "after").expect("change");
++            let saved = versions(page).expect("versions");
++            assert_eq!(saved[0].files, Some(3));
++            fs::remove_file(page.join("ink.svg")).expect("delete");
++            fs::remove_file(page.join("assets/one.png")).expect("delete");
++            fs::write(page.join("assets/two.pdf"), b"changed").expect("edit");
++            restore_version(page, &saved[0].id).expect("restore");
++            assert_eq!(fs::read(page.join("ink.svg")).expect("restored"), ink.as_bytes());
++            assert_eq!(fs::read(page.join("assets/one.png")).expect("restored"), b"picture");
++            assert_eq!(fs::read(page.join("assets/two.pdf")).expect("restored"), b"file");
++        });
++    }
++
+     #[test]
+     fn a_checked_page_save_updates_body_and_layout_together_in_both_formats() {
+         let t = crate::testing::TempDir::new("page-body-layout");
+@@ -1451,7 +1488,7 @@ mod tests {
+     #[cfg(unix)]
+     #[test]
+     fn unreadable_files_make_a_words_only_version() {
+-        use std::os::unix::fs::PermissionsExt;
++        use ::std::os::unix::fs::PermissionsExt;
+         let t = crate::testing::TempDir::new("page-version-unreadable");
+         let settings = crate::settings::Settings::at(t.path().join("settings.toml"));
+         let notebook = crate::ops::create_notebook(t.path(), "Notebook", None, &settings).expect("notebook");
+@@ -1924,3 +1961,12 @@ mod tests {
+ 
+ // Playground's browser build: files and the clock (patches/onenote.yaml).
+ #[cfg(target_arch = "wasm32")] use notecraft_model::playground::std;
++
++#[cfg(all(not(target_arch = "wasm32"), test))] use crate::test_std as std;
++
++pub(crate) fn browser_files() -> bool {
++    #[cfg(all(not(target_arch = "wasm32"), test))]
++    return crate::test_std::fs::active();
++    #[cfg(any(target_arch = "wasm32", not(test)))]
++    cfg!(target_arch = "wasm32")
++}
+diff --git a/crates/store/src/test_std.rs b/crates/store/src/test_std.rs
+index 8d6273f..3dc25ae 100644
+--- a/crates/store/src/test_std.rs
++++ b/crates/store/src/test_std.rs
+@@ -5,7 +5,7 @@ pub use ::std::*;
+ 
+ #[allow(dead_code)]
+ pub mod fs {
+-    pub use ::std::fs::{OpenOptions, read_link, set_permissions};
++    pub use ::std::fs::{Permissions, OpenOptions, read_link, set_permissions};
+     use ::std::{
+         cell::Cell,
+         ffi::OsString,
+@@ -19,7 +19,7 @@ pub mod fs {
+         static USE_PLAYGROUND: Cell<bool> = const { Cell::new(false) };
+     }
+ 
+-    fn active() -> bool {
++    pub(crate) fn active() -> bool {
+         USE_PLAYGROUND.with(Cell::get)
+     }
+ 
 diff --git a/crates/ui-egui/src/app.rs b/crates/ui-egui/src/app.rs
-index 39782f4..7aab54a 100644
+index 39782f4..ddd290d 100644
 --- a/crates/ui-egui/src/app.rs
 +++ b/crates/ui-egui/src/app.rs
 @@ -2682,6 +2682,10 @@ pub struct NoteCraftApp {
@@ -772,7 +1071,7 @@ index 39782f4..7aab54a 100644
                      }
                  }
              }
-@@ -21538,6 +21601,69 @@ impl NoteCraftApp {
+@@ -21538,6 +21601,75 @@ impl NoteCraftApp {
      }
  
      /// Does what the button that opened the browser does with a system dialog's answer.
@@ -798,6 +1097,9 @@ index 39782f4..7aab54a 100644
 +
 +    #[cfg(target_arch = "wasm32")]
 +    fn web_selection(&mut self, then: Picked, files: Vec<(String, Vec<u8>)>) -> Result<(), String> {
++        if self.import_job.is_some() {
++            return Err("Wait for the current import to finish, then choose the file or folder again.".into());
++        }
 +        // Keep input outside /NoteCraft. Only the imported or attached copy is persisted.
 +        let root = Path::new("/.picked");
 +        std::fs::create_dir(root).map_err(|e| e.to_string())?;
@@ -819,6 +1121,9 @@ index 39782f4..7aab54a 100644
 +            match then {
 +                Picked::Attach { dir } => self.add_file(&dir, &path, FileChoice::Copy),
 +                Picked::OpenNotebooks => {
++                    if first == "assets" || first.starts_with('.') {
++                        return Err("Rename the notebook folder to a visible name other than “assets”, then choose it again.".into());
++                    }
 +                    let mut notebooks = notecraft_store::tree::load_notebooks(&path).into_iter().map(|n| n.path).collect::<Vec<_>>();
 +                    if notecraft_store::tree::read_node(&path).is_some_and(|i| i.kind == NodeKind::Notebook) {
 +                        notebooks = vec![path];
@@ -842,7 +1147,7 @@ index 39782f4..7aab54a 100644
      fn picked(&mut self, then: Picked, path: PathBuf) {
          match then {
              Picked::OpenNotebooks => self.open_notebooks_from_folder(path),
-@@ -29082,21 +29208,3 @@ impl NoteCraftApp {
+@@ -29082,21 +29214,3 @@ impl NoteCraftApp {
  
  // Playground's browser build: files and the clock (patches/onenote.yaml).
  #[cfg(target_arch = "wasm32")] use notecraft_model::playground::std;
