@@ -621,8 +621,8 @@
       "t": "Kann ich Audacity und SoundCraft zusammen verwenden?"
     },
     "cmp:audition:qa[3][1]": {
-      "h": "dcab17dc468b",
-      "t": "**Ja, die beiden Apps ergänzen sich gut.** Bereinigen Sie jede Stimme in Audacity, exportieren Sie sie als WAV und mischen Sie sie anschließend in SoundCraft."
+      "h": "8ad9924cdcc6",
+      "t": "**Ja, die beiden Apps ergänzen sich gut.** Bereinigen Sie jede Stimme in Audacity, exportieren Sie sie als WAV und mischen Sie sie anschließend in SoundCraft. Prüfen Sie den Sprachpegel, bevor Sie Musik hinzufügen. Unsere SoundCraft-WAV-Datei war pro Kanal bereits 3 dB leiser als die Mono-Aufnahme, und FilmCraft hat diesen Pegel beibehalten."
     },
     "cmp:audition:qa[3][2]": {
       "h": "f6036521f1d0",

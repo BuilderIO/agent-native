@@ -537,8 +537,8 @@
       "t": "Lequel peut exporter un titre sur fond transparent ?"
     },
     "cmp:after-effects:qa[3][1]": {
-      "h": "0134a80d8473",
-      "t": "**Les trois le peuvent.** Dans EffectCraft, masquez les calques d’arrière-plan et exportez en ProRes 4444 ; cela a fonctionné en ligne de commande sur un Mac, même si nous ne l’avons pas essayé dans l’édition que Get installe.\n\nDans HyperFrames, laissez l’arrière-plan vide et exportez un MOV pour un éditeur vidéo ou un WebM pour une page web.\n\nUtilisez ces formats plutôt que le H.264 MP4 standard si vous avez besoin de transparence."
+      "h": "f91ce8761aa9",
+      "t": "**Les trois le peuvent.** Dans EffectCraft, masquez les calques d’arrière-plan et exportez en ProRes 4444 ; cela a fonctionné en ligne de commande sur un Mac, même si nous ne l’avons pas essayé dans l’édition que Get installe.\n\nDans HyperFrames, laissez l’arrière-plan vide et exportez un MOV pour un éditeur vidéo ou un WebM pour une page web.\n\nLa vidéo apparaissait à travers les zones transparentes de notre titre HyperFrames dans Kdenlive et Shotcut, et à travers notre titre EffectCraft dans l’édition web de FilmCraft. Utilisez ces formats plutôt que le H.264 MP4 standard si vous avez besoin de transparence."
     },
     "cmp:after-effects:qa[3][2]": {
       "h": "33d427a3b2a4",

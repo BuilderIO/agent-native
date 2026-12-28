@@ -1011,6 +1011,18 @@
     "cmp:premiere-pro:add[0].img[0].cap": {
       "h": "80a4617a2194",
       "t": "DaVinci Resolve 21.2.2 mit demselben Schnitt, jedoch mit harten Schnitten statt Überblendungen, ohne Anfangs- oder Schlusstitel (nur der zweizeilige Wasserfall-Titel) und nur annähernd angeglichenen Farben."
+    },
+    "cmp:premiere-pro:qa[5][0]": {
+      "h": "41b7f79bce02",
+      "t": "Kann ich Sprachaufnahme, einen transparenten Titel und ein Poster aus anderen Apps kombinieren?"
+    },
+    "cmp:premiere-pro:qa[5][1]": {
+      "h": "8fd924fac205",
+      "t": "**Ja. Stellen Sie das Kdenlive-Projekt zuerst auf 30 fps ein.** Nach dem Import blieb es bei 25 fps, bis wir es umstellten. Kdenlive, Shotcut, die Web-Edition von FilmCraft und DaVinci Resolve kombinierten jeweils ein Video, eine WAV-Datei, einen transparenten Titel und ein PNG-Poster zu einem abspielbaren 15-Sekunden-Video in 1080p. Der Titel blieb transparent und die Sprachaufnahme blieb synchron. Kdenlive fügte ein Bild hinzu.\n\n**Prüfen Sie den Sprachpegel.** Eine Mono-Sprachaufnahme kann am Ende 3 dB leiser sein. Kdenlive und Shotcut senkten ihn ab, als wir sie einem Stereoprojekt hinzufügten. In unserem Craft-Test war der Export aus SoundCraft bereits leiser. FilmCraft und Resolve behielten die Pegel der erhaltenen Stereodateien bei.\n\nWir haben die Dateien gemessen. Niemand hat sich den Ton angehört. Es gab keine Musik. Shotcut öffnete ein vorbereitetes Projekt, sodass wir einzelne Importwarnungen nicht geprüft haben. FilmCraft lief in Chrome. In Resolve nutzten wir die Skriptkonsole und die Deliver-Seite."
+    },
+    "cmp:premiere-pro:qa[5][2]": {
+      "h": "fcb70cc4b132",
+      "t": "Dateien, Pegel und Exporteinstellungen"
     }
   }
 }
