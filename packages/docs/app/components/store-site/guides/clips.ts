@@ -269,6 +269,15 @@ export const stackeditKeepingNotesSafe: StudyClip = {
   alt: "StackEdit split editor with a fictional Autumn trip notes Markdown note where opening Import and Export shows Export as Markdown highlighted in the panel, then closing the panel returns to the split editor",
 };
 
+export const stackeditSync: StudyClip = {
+  src: "/store-preview/guides/stackedit/stackedit-sync-in-stackedit.mp4?v=23bf641052",
+  poster:
+    "/store-preview/guides/stackedit/stackedit-sync-in-stackedit.webp?v=93a8430d4b",
+  width: 1280,
+  height: 800,
+  alt: "StackEdit web editor signed out with a fictional Autumn trip notes Markdown note where opening Synchronize from the side menu lists Dropbox, GitHub, GitLab and Google Drive account links with no account connected, then closing returns to the note",
+};
+
 export const readestReader: StudyClip = {
   src: "/store-preview/apps/readest-clip.mp4?v=7e7fcf9dc9",
   poster: "/store-preview/apps/readest-clip.webp?v=bec602d617",

@@ -491,6 +491,10 @@
     "rev:stackedit:story:keeping-notes-safe-in-stackedit.clip.alt": {
       "h": "aa379462c2d8",
       "t": "Der geteilte StackEdit-Editor mit einer fiktiven Autumn-Trip-Notes-Markdown-Notiz, bei dem das Öffnen von Import and Export Export as Markdown in der Leiste hervorgehoben zeigt und das Schließen der Leiste dann zum geteilten Editor zurückkehrt"
+    },
+    "rev:stackedit:story:sync-in-stackedit.clip.alt": {
+      "h": "358e406c31ae",
+      "t": "Der StackEdit-Webeditor abgemeldet mit einer fiktiven Autumn-Trip-Notes-Markdown-Notiz, bei dem das Öffnen von Synchronize aus dem Seitenmenü die Konto-Links Dropbox, GitHub, GitLab und Google Drive ohne verbundenes Konto auflistet und das Schließen dann zur Notiz zurückkehrt"
     }
   }
 }

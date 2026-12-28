@@ -491,6 +491,10 @@
     "rev:stackedit:story:keeping-notes-safe-in-stackedit.clip.alt": {
       "h": "aa379462c2d8",
       "t": "架空の Autumn trip notes Markdown ノートを表示する StackEdit 分割エディターで、Import and Export を開くとパネルで Export as Markdown がハイライトされ、パネルを閉じると分割エディターに戻ります"
+    },
+    "rev:stackedit:story:sync-in-stackedit.clip.alt": {
+      "h": "358e406c31ae",
+      "t": "サインアウトした StackEdit ウェブエディターで架空の Autumn trip notes Markdown ノートを表示し、サイドメニューから Synchronize を開くと Dropbox、GitHub、GitLab、Google Drive のアカウントリンクが一覧表示され、閉じるとノートに戻ります"
     }
   }
 }
