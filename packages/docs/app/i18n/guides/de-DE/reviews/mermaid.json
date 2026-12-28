@@ -53,8 +53,8 @@
       "t": "Mermaid Live Editor wandelt Text in Sequenzdiagramme, Flussdiagramme und Datenbankdiagramme um, die sich beim Tippen automatisch neu anordnen. Erfahren Sie, wann ein manuelles Layout weiterhin besser ist."
     },
     "rev:mermaid:v.intro": {
-      "h": "0aab623ac335",
-      "t": "Wenn Sie in der Mitte eines Flussdiagramms einen Schritt einfügen, müssen vielleicht auch die Pfeile drumherum verschoben werden. **Wie viel Umordnung können Sie Mermaid überlassen?**"
+      "h": "4e645bbd5217",
+      "t": "Ändere ein Diagramm in **Mermaid Live Editor**, und die Vorschau aktualisiert sich sofort. Der Link deines Teams zeigt noch den alten Plan."
     },
     "rev:mermaid:v.good[0]": {
       "h": "a5b125dc2d1c",
@@ -595,6 +595,10 @@
     "rev:mermaid:story:picture.clip.alt": {
       "h": "de45d73d615c",
       "t": "Mermaid Live Editor mit einem fiktiven Flugplan-Flussdiagramm mit fünf Knoten, bei dem das Öffnen des Export-Menüs Download PNG neben SVG hervorhebt und Escape das Menü dann schließt und den Editor wiederherstellt"
+    },
+    "rev:mermaid:quickTake": {
+      "h": "1627c9deb353",
+      "t": "Wähle **Mermaid Live Editor** für Diagramme, die du als Text überarbeitest. Sende nach jeder Änderung einen neuen Link."
     }
   }
 }

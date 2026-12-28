@@ -53,8 +53,8 @@
       "t": "Open Slide erstellt neue Präsentationen im Breitbildformat, entweder manuell in Agent-Native oder über Claude Code und Codex im Terminal. Bestehende PowerPoint-Dateien (.pptx) lassen sich nicht importieren."
     },
     "rev:openslide:v.intro": {
-      "h": "8f10aa00870d",
-      "t": "Sie haben Ihre Folien fertiggestellt, aber ein Kollege muss sie vor dem Vortrag noch aktualisieren. **Wie viel kann er in PowerPoint bearbeiten**?"
+      "h": "6efc2ba4fa98",
+      "t": "Ein in **Open Slide** erstelltes Deck kann präsentationsbereit sein und sich in PowerPoint doch schwer aktualisieren lassen, besonders die Diagramme."
     },
     "rev:openslide:v.good[0]": {
       "h": "776978049b7c",
@@ -443,6 +443,10 @@
     "rev:openslide:perf": {
       "h": "e1a4f2ab86b2",
       "t": "**PowerPoint erstellte am frühesten ein PDF aus einer Präsentation mit 465 Folien.** Es brauchte wenige Sekunden, Open Slide etwa neun und die Webversion von DeckCraft fast vier Minuten. DeckCraft speicherte eine PowerPoint-Datei etwas früher als PowerPoint, und PowerPoint öffnete die Präsentation zuerst."
+    },
+    "rev:openslide:quickTake": {
+      "h": "24e4e6711523",
+      "t": "Baue ein Deck von Hand in **Open Slide** oder bitte einen Codieragenten, es aus dem Terminal zu entwerfen."
     }
   }
 }

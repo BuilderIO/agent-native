@@ -8,6 +8,8 @@ export const librecad: AppGuide = {
   id: "librecad",
   name: "LibreCAD",
   path: "/apps/reviews/librecad/",
+  quickTake:
+    "Use **LibreCAD** for a single sheet drawn to scale. Keep AutoCAD if the client needs a DWG back.",
   title: "LibreCAD review: Can it replace AutoCAD?",
   description:
     "LibreCAD draws 2D plans and parts you exchange as DXF and print as a scaled PDF sheet. See how its sheets, units and text survive a round trip.",
@@ -17,7 +19,7 @@ export const librecad: AppGuide = {
     "LibreCAD suits 2D work you can finish on one sheet. You can draft from measurements and send a scaled PDF, but a client who expects an editable AutoCAD drawing back may need to change how you exchange files.",
   verdict: {
     intro:
-      "You move a wall in a floor plan and send the drawing back to your client. **Will every sheet still be there** when they open it in AutoCAD?",
+      "A **LibreCAD** floor plan can print correctly yet look different in AutoCAD. Check the labels before sending it.",
     good: [
       "**You can print only what matters.** Hide the furniture while you work on the walls, or keep a whole layer out of the print. Switch it back on and everything returns.",
       "**Keep repeated symbols consistent.** Copies of the same block update together, even after you close and reopen the drawing.",

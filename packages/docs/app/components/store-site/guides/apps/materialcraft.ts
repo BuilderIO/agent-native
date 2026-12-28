@@ -7,6 +7,8 @@ export const materialcraft: AppGuide = {
   id: "materialcraft",
   name: "MaterialCraft",
   path: "/apps/reviews/materialcraft/",
+  quickTake:
+    "Share a **MaterialCraft** project in the browser without an account. Try detailed patterns early because fine textures can trigger errors.",
   title:
     "MaterialCraft review: A free app for making 3D materials, compared with Substance 3D Designer",
   description:
@@ -17,7 +19,7 @@ export const materialcraft: AppGuide = {
     "**Build a surface once and change it with sliders.** Anyone you share the project with can open it in a browser without an account.",
   verdict: {
     intro:
-      "Your teammate likes the stone wall but wants narrower gaps. **Can they adjust the spacing themselves**, or do you need to send another set of textures?",
+      "A slider shrinks the stones in a **MaterialCraft** wall. Keeping that change editable in Designer is harder.",
     good: [
       "**You don’t have to build every part yourself.** MaterialCraft comes with a big library of ready-made parts to connect and adjust.",
       "**A slider can change a whole wall.** Make the stones smaller and the pattern updates on the model.",

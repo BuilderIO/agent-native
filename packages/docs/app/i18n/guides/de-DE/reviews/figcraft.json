@@ -57,8 +57,8 @@
       "t": "FigCraft ist eine kostenlose Open-Source-Design-App, die offline funktioniert. Sie bietet Zeichenwerkzeuge, Prototypen und die Übergabe an Entwickler. Beim Export einer Figma-Datei können jedoch Notizen und Musterfüllungen verloren gehen."
     },
     "rev:figcraft:v.intro": {
-      "h": "139f8388c29a",
-      "t": "Ihr Team ändert die Farbe eines Buttons, der in einem Dutzend Designs verwendet wird. **Wird jede Kopie aktualisiert**, auch in einer anderen Datei?"
+      "h": "45df225a7a34",
+      "t": "Probieren Sie eine Kopie aus, bevor Sie ein Figma-Projekt offline bearbeiten. Komplexe Dateien können **FigCraft** beim Import zum Absturz bringen."
     },
     "rev:figcraft:v.good[0]": {
       "h": "1ca5f18d4161",
@@ -567,6 +567,10 @@
     "hl:figcraft[1].source": {
       "h": "8bdfbd742036",
       "t": "GitHub, 2026"
+    },
+    "rev:figcraft:quickTake": {
+      "h": "35626aa53499",
+      "t": "Die Alpha von **FigCraft** lässt Sie Bildschirme zu einem Prototyp verknüpfen. Ohne Live-Zusammenarbeit vereinbaren Sie, wer die neueste Datei behält."
     }
   }
 }

@@ -53,8 +53,8 @@
       "t": "O aplicativo web gratuito do CADCraft atende a projetos em DXF que não serão enviados de volta ao AutoCAD. Continue com o AutoCAD se os clientes precisarem receber desenhos editáveis, modelos 3D ou conjuntos de folhas vinculadas."
     },
     "rev:cadcraft:v.intro": {
-      "h": "0a5434ab3885",
-      "t": "Um cliente envia um desenho do AutoCAD para você fazer uma pequena alteração. **Ele ainda vai conseguir editá-lo** quando você devolver o arquivo?"
+      "h": "f31ac0b2b357",
+      "t": "Nosso padrão de hachura imprimiu com clareza e continuou editável no **CADCraft** ao salvarmos o desenho em DXF."
     },
     "rev:cadcraft:v.good[0]": {
       "h": "bb5f7f012c3a",
@@ -543,6 +543,10 @@
     "rev:cadcraft:story:draft-a-panel.clip.alt": {
       "h": "0d8051efb8d0",
       "t": "O aplicativo web CADCraft com o DXF sintético Jubilee back panel onde a caixa de diálogo Hatch com ANSI31 pré-selecionado escolhe um ponto interno e preenche o painel com hachura deixando cada furo, rasgo e recorte livre, aproximando e afastando com a roda, e recolorear a hachura para ciano em Properties e desfazer duas vezes restaura o painel simples"
+    },
+    "rev:cadcraft:quickTake": {
+      "h": "6cdc02d99d4a",
+      "t": "Use **CADCraft** para planos entregues em PDF. A edição web instalada não abre arquivos DWG."
     }
   }
 }

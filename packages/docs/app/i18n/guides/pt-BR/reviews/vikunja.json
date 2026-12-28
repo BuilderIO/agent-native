@@ -57,8 +57,8 @@
       "t": "Vikunja é um app de tarefas de código aberto que você executa no seu próprio servidor ou paga para hospedar, com projetos compartilhados em formato de lista, quadro, tabela ou linha do tempo. Os apps para celular ainda não estão prontos, e as repetições de datas são mais simples que as do Todoist."
     },
     "rev:vikunja:v.intro": {
-      "h": "aa05957f1430",
-      "t": "**Antes de levar seus prazos para lá, decida quem na sua equipe vai cuidar desse servidor.** O Vikunja permite que uma equipe compartilhe projetos e tarefas ilimitados em seu próprio servidor."
+      "h": "d5db024f3e98",
+      "t": "O **Vikunja** auto-hospedado importou uma data simples do nosso CSV no formato do Todoist, mas descartou um prazo semanal sem aviso."
     },
     "rev:vikunja:v.good[0]": {
       "h": "99fbde328fd6",
@@ -435,6 +435,10 @@
     "rev:vikunja:story:repeating-in-vikunja.clip.alt": {
       "h": "c69cfa268cd4",
       "t": "O Vikunja 2.9.1 autossediado com uma lista fictícia de manutenção do estúdio onde digitar Water studio ferns every 2 weeks cria uma tarefa com vencimento em 2 horas, abrir seu detalhe mostra Repeat Every 2 weeks, e excluí-la restaura a lista"
+    },
+    "rev:vikunja:quickTake": {
+      "h": "e44d457be193",
+      "t": "Defina as datas dentro da tarefa no **Vikunja** auto-hospedado. Arrastar uma barra da linha do tempo não alterou as datas no nosso teste."
     }
   }
 }

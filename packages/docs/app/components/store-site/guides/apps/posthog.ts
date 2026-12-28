@@ -7,6 +7,8 @@ export const posthog: AppGuide = {
   id: "posthog",
   name: "PostHog",
   path: "/apps/reviews/posthog/",
+  quickTake:
+    "Estimate **PostHog** Cloud costs using the share of events tied to known users. Anonymous events cost less.",
   title: "PostHog review: Can it replace Amplitude?",
   description:
     "PostHog helps engineers trace a drop in signups from a chart to a recorded visit and assign an error to a teammate.",
@@ -33,7 +35,7 @@ export const posthog: AppGuide = {
   ],
   verdict: {
     intro:
-      "PostHog puts product analytics, session recordings, error tracking and feature flags in one place. **When signups dip, can it take you from the chart to the recording of someone who left?**",
+      "A funnel shows where signups drop off. **PostHog** lets you watch a recording of what happened at that step.",
     good: [
       "**You can assign an error to an engineer.** Both services let you jump from a funnel to session recordings, and PostHog also groups errors into assignable issues.",
       "**You can start without a card.** Collection stops at the free limit with no card on file, preventing surprise bills (though new events are dropped until the allowance renews).",

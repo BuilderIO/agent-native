@@ -53,8 +53,8 @@
       "t": "QCAD Community ist eine kostenlose 2D-Zeichen-App für DXF-Zeichnungen und maßstabsgetreue PDFs. Behalten Sie AutoCAD, wenn Kunden DWG-Dateien oder bearbeitbare Blattlayouts benötigen."
     },
     "rev:qcad:v.intro": {
-      "h": "5ec6a65c1e88",
-      "t": "Die Testversion von QCAD Professional ist abgelaufen, aber Ihre Zeichnung ist erst zur Hälfte fertig. **Welche Werkzeuge können Sie kostenlos weiterverwenden?**"
+      "h": "8437094b5620",
+      "t": "Deine DWG-Dateien öffnen sich nach Ende der Testphase womöglich nicht mehr. Bitte um DXF-Kopien, bevor du zu **QCAD Community** wechselst."
     },
     "rev:qcad:v.good[0]": {
       "h": "a5fb853fda42",
@@ -587,6 +587,10 @@
     "rev:qcad:method[15][0]": {
       "h": "87882379c172",
       "t": "Die Personen, die zu QCAD zitiert wurden, haben nicht angegeben, welche Edition sie verwendet haben. Zuletzt aktualisiert im Dezember 2026."
+    },
+    "rev:qcad:quickTake": {
+      "h": "28bd5e6627ee",
+      "t": "Wähle **QCAD Community** für eine Zeichnung, die du auf einem Blatt in präzisem Maßstab drucken musst."
     }
   }
 }

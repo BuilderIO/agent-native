@@ -57,8 +57,8 @@
       "t": "O DesignCraft é uma alternativa gratuita ao InDesign para boletins, revistas e livros. Ele se destaca na publicação de PDFs, mas é mais difícil compartilhar layouts editáveis."
     },
     "rev:designcraft:v.intro": {
-      "h": "ec7c8b677616",
-      "t": "Um artigo de revista cabe certinho na última coluna. **A matéria inteira ainda vai caber** quando outro designer reabrir o layout no InDesign?"
+      "h": "55df6c2730fd",
+      "t": "Um parágrafo pode empurrar um livro além do seu limite de páginas. Ligar os quadros de texto manualmente no **DesignCraft** dá mais controle."
     },
     "rev:designcraft:v.good[0]": {
       "h": "7db000aded2b",
@@ -511,6 +511,10 @@
     "rev:designcraft:story:data-merge.clip.alt": {
       "h": "ba6a834fcc8f",
       "t": "Edição web do DesignCraft abrindo Window, Utilities e Data Merge mostrando No data source, onde clicar em Select Data Source não abre nenhum seletor de arquivos e mostra a mensagem Pass csv, rows, or bytes from the control channel, depois fechar o painel restaura o layout do convite"
+    },
+    "rev:designcraft:quickTake": {
+      "h": "e9f34af098d5",
+      "t": "Experimente o pré-alfa do **DesignCraft** em publicações que você entrega em PDF. Confira os arquivos IDML no InDesign antes de entregá-los."
     }
   }
 }

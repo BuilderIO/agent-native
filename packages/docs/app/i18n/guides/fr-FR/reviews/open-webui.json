@@ -57,8 +57,8 @@
       "t": "Open WebUI exécute des modèles d’IA locaux ou hébergés dans une interface de chat gratuite que vous contrôlez. Vous renoncez à la recherche intégrée, aux outils d’image et à l’hébergement de ChatGPT au profit du choix du modèle et de l’utilisation hors ligne."
     },
     "rev:open-webui:v.intro": {
-      "h": "b54a477bcaf2",
-      "t": "En quittant le chat hébergé d’OpenAI, vous prenez en charge **l’ordinateur sur lequel il fonctionne, le modèle choisi et les frais éventuels**. La recherche sur le Web, la génération d’images et l’accès mobile dépendent aussi de votre configuration."
+      "h": "24270fdb1537",
+      "t": "Vous pouvez changer de modèle en plein chat dans **Open WebUI**. Choisir un modèle hébergé envoie vos messages à ce fournisseur."
     },
     "rev:open-webui:v.good[0]": {
       "h": "103eeb2ef811",
@@ -723,6 +723,10 @@
     "rev:open-webui:story:extra-setup.clip.alt": {
       "h": "436d70387991",
       "t": "Page Web Search des Admin Settings d’Open WebUI 0.14.3 dans une instance isolée où l’activation de Enable Web Search affiche le commutateur Web Search Confirmation, le sélecteur fermé Web Search Engine, Search Limits et Domain Filter List, puis sa désactivation les masque à nouveau sans saisir de clés API, sans choisir de moteur et sans lancer de recherche"
+    },
+    "rev:open-webui:quickTake": {
+      "h": "3e8bb06f2062",
+      "t": "Choisissez **Open WebUI** pour le chat local. L’édition complète offre la recherche de documents que l’édition installée laisse de côté."
     }
   }
 }

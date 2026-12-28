@@ -57,8 +57,8 @@
       "t": "O VectorCraft é um aplicativo de desenho gratuito e de código aberto, com layout, ferramentas e atalhos parecidos com os do Illustrator para criar logos, ícones, pôsteres e mapas. Seus criadores dizem que ele abre muitos arquivos .ai, mas as camadas e os efeitos ao vivo talvez não sejam preservados ao salvar de volta em .ai."
     },
     "rev:vectorcraft:v.intro": {
-      "h": "2a5e6e08b105",
-      "t": "Depois de criar um logo ou cartaz aqui, **quanto do desenho continua editável** quando o cliente o abre no Illustrator? E uma versão alpha é estável o bastante para trabalhos pagos?"
+      "h": "28330a07617b",
+      "t": "O **VectorCraft** abre desenhos do Illustrator, mas ao salvar novamente nesse formato você pode perder camadas que o cliente precisa editar."
     },
     "rev:vectorcraft:v.good[0]": {
       "h": "f624030f515e",
@@ -483,6 +483,10 @@
     "rev:vectorcraft:story:print-and-type.b[3].img[0].detail": {
       "h": "a40174995a7d",
       "t": "Detalhe da placa Cyan"
+    },
+    "rev:vectorcraft:quickTake": {
+      "h": "31dd84c21b12",
+      "t": "Experimente o **VectorCraft** para criar desenhos SVG do zero. Guarde o arquivo do Illustrator se o cliente precisar editar os efeitos."
     }
   }
 }

@@ -57,8 +57,8 @@
       "t": "MarkText 是一款免费的开源 Markdown 编辑器，能像 Typora 一样直接排版文字。它适合记简单的笔记，但保存前请检查表格；Mac 检查会拒绝它的下载。"
     },
     "rev:marktext:v.intro": {
-      "h": "b908acb0375a",
-      "t": "**在打开自己的笔记之前，先看看它处理宽表格的效果。**MarkText 会在您写作时将 Markdown 显示为排版完成的页面。"
+      "h": "d2860e05cd95",
+      "t": "保存带有单元格内竖线的表格时，**MarkText** 可能会丢失文本。请先做一份副本。"
     },
     "rev:marktext:v.good[0]": {
       "h": "aa8cb93075af",
@@ -487,6 +487,10 @@
     "rev:marktext:story:export-in-marktext.clip.alt": {
       "h": "ebd389eb034e",
       "t": "Linux 上的 MarkText 0.24.0 在一篇虚构的徒步笔记上打开 File、Export 和 Export as HTML，显示带有 Page、Style、Theme 和 Table of Contents 标签页的 Export Options 对话框，然后关闭回到编辑器"
+    },
+    "rev:marktext:quickTake": {
+      "h": "ddc33d94babc",
+      "t": "选择 **MarkText** 来写能实时显示格式的笔记。macOS 可能会拦截未签名的下载。"
     }
   }
 }

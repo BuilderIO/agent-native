@@ -6,6 +6,8 @@ export const musescore: AppGuide = {
   id: "musescore",
   name: "MuseScore Studio",
   path: "/apps/reviews/musescore/",
+  quickTake:
+    "Write full orchestral scores free in **MuseScore Studio**. Leave time to place page turns at rests yourself.",
   title: "MuseScore Studio review: Can it replace Sibelius in 2027?",
   description:
     "MuseScore Studio writes full scores with linked parts you can print and export for free, at orchestra size. See what survives a move from Sibelius and where layout shifts.",
@@ -28,7 +30,7 @@ export const musescore: AppGuide = {
   ],
   verdict: {
     intro:
-      "With MuseScore Studio you can type in a tune, hear it back and print a part for every player. Before you leave Sibelius for it, find out **what would happen to your old scores and to the page turns your players rely on**.",
+      "Export MusicXML before losing access to Sibelius Artist or Ultimate. **MuseScore Studio** can’t open .sib files directly.",
     good: [
       "**Nothing is held back for a paid edition.** Orchestra-sized scores, linked parts, PDFs, audio and MusicXML are all in the one free app. The free Sibelius stops at eight staves and can’t export a PDF.",
       "**You can hear the score as you write.** One musician especially liked hearing notes as they entered them. That’s useful for catching a wrong pitch before rehearsal.",

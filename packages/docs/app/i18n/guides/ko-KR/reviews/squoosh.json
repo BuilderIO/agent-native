@@ -57,8 +57,8 @@
       "t": "Squoosh를 사용하면 브라우저에서 사진 용량을 줄이고 저장하기 전에 디테일이 얼마나 손실되는지 확인할 수 있습니다. TinyPNG는 무료 세션당 사진을 최대 20장까지 처리합니다."
     },
     "rev:squoosh:v.intro": {
-      "h": "b2c40a3dc687",
-      "t": "다른 사람의 서버에 업로드하지 않고 사진을 **세부 묘사가 깨지기 전까지 얼마나 작게 줄일 수 있을까요**? TinyPNG의 일괄 처리 기능을 포기하고 사진마다 직접 조정할 만큼 가치가 있을까요?"
+      "h": "485320329620",
+      "t": "사진을 작게 만들면 디테일을 얼마나 잃을까요? **Squoosh**에서는 저장하기 전에 원본과 가장자리를 비교할 수 있습니다."
     },
     "rev:squoosh:v.good[0]": {
       "h": "dbc449ba50f8",
@@ -603,6 +603,10 @@
     "rev:squoosh:story:many-images.clip.alt": {
       "h": "210106433da1",
       "t": "루프백의 Squoosh Batch 워크스페이스에서 내장 데모 JPEG 두 개 panda-photo.jpg와 artwork-scan.jpg를 보여주며 배치 목록이 5.71 MB에서 1.25 MB가 되고, Compare를 열고 돌아와도 결과가 유지되며, Save all JPEGs를 클릭하면 다운로드된 뒤 워크스페이스가 복원됩니다"
+    },
+    "rev:squoosh:quickTake": {
+      "h": "60506a41c3f6",
+      "t": "손으로 다듬을 가치가 있는 이미지 한 장에는 **Squoosh**를 쓰고, 폴더 전체에는 TinyPNG가 더 쉽습니다."
     }
   }
 }

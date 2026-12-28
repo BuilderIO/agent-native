@@ -57,8 +57,8 @@
       "t": "MarkText محرر Markdown مجاني ومفتوح المصدر ينسّق كتابتك في مكانها، مثل Typora. يناسب تدوين الملاحظات البسيطة، لكن تحقّق من الجداول قبل الحفظ، إذ ترفض فحوصات Mac تنزيله."
     },
     "rev:marktext:v.intro": {
-      "h": "b908acb0375a",
-      "t": "**قبل أن تفتح ملاحظاتك فيه، تعرّف على ما يمكنه فعله مع جدول عريض.** يعرض MarkText ملفات Markdown لديك كصفحة مكتملة أثناء الكتابة."
+      "h": "d2860e05cd95",
+      "t": "قد يفقد **MarkText** نصًا عند حفظ جدول يحتوي على خط عمودي داخل خلية. اصنع نسخة أولًا."
     },
     "rev:marktext:v.good[0]": {
       "h": "aa8cb93075af",
@@ -487,6 +487,10 @@
     "rev:marktext:story:export-in-marktext.clip.alt": {
       "h": "ebd389eb034e",
       "t": "MarkText 0.24.0 على Linux يفتح File ثم Export ثم Export as HTML على ملاحظة تنزه خيالية لعرض مربع حوار Export Options مع تبويبات Page وStyle وTheme وTable of Contents، ثم يغلقه عائدًا إلى المحرر"
+    },
+    "rev:marktext:quickTake": {
+      "h": "ddc33d94babc",
+      "t": "اختر **MarkText** للملاحظات التي تعرض التنسيق أثناء الكتابة. قد يمنع macOS التنزيل غير الموقّع."
     }
   }
 }

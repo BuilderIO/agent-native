@@ -53,8 +53,8 @@
       "t": "QCAD Community est une application gratuite de dessin 2D pour les plans DXF et les PDF à l’échelle. Gardez AutoCAD si vos clients ont besoin de fichiers DWG ou de mises en page modifiables."
     },
     "rev:qcad:v.intro": {
-      "h": "5ec6a65c1e88",
-      "t": "L’essai de QCAD Professional est terminé, mais votre dessin n’est qu’à moitié fini. **Quels outils pouvez-vous continuer à utiliser gratuitement ?**"
+      "h": "8437094b5620",
+      "t": "Vos fichiers DWG peuvent cesser de s’ouvrir à la fin de l’essai. Demandez des copies DXF avant de passer à **QCAD Community**."
     },
     "rev:qcad:v.good[0]": {
       "h": "a5fb853fda42",
@@ -587,6 +587,10 @@
     "rev:qcad:method[15][0]": {
       "h": "87882379c172",
       "t": "Les personnes citées à propos de QCAD n’ont pas précisé quelle édition elles utilisaient. Dernière mise à jour : décembre 2026."
+    },
+    "rev:qcad:quickTake": {
+      "h": "28bd5e6627ee",
+      "t": "Choisissez **QCAD Community** pour un dessin à imprimer sur une seule feuille à une échelle précise."
     }
   }
 }

@@ -53,8 +53,8 @@
       "t": "LibreCAD로 2D 도면과 부품을 그린 뒤 DXF로 주고받고, 축척이 적용된 PDF 용지로 인쇄할 수 있습니다. 시트, 단위, 텍스트가 파일을 주고받는 과정에서 어떻게 유지되는지 살펴보세요."
     },
     "rev:librecad:v.intro": {
-      "h": "f4bbcf337f2c",
-      "t": "평면도에서 벽을 옮기고 도면을 고객에게 보냅니다. 고객이 AutoCAD에서 열었을 때 **모든 시트가 그대로 있을까요**?"
+      "h": "8abd6930bf6e",
+      "t": "**LibreCAD** 평면도는 올바르게 인쇄돼도 AutoCAD에서는 다르게 보일 수 있습니다. 보내기 전에 라벨을 확인하세요."
     },
     "rev:librecad:v.good[0]": {
       "h": "1d68cf3d45b4",
@@ -603,6 +603,10 @@
     "rev:librecad:story:zoom-to-detail.clip.alt": {
       "h": "308c89b95d4c",
       "t": "가상의 스튜디오를 그린 LibreCAD 평면도. Window Zoom으로 주방 아일랜드를 둘러싸면 2410 치수가 표시되고, 이후 Auto Zoom으로 전체 평면도로 돌아갑니다."
+    },
+    "rev:librecad:quickTake": {
+      "h": "b2b5c59e8081",
+      "t": "축척으로 그린 한 장에는 **LibreCAD**를 쓰세요. 고객이 DWG로 돌려받아야 한다면 AutoCAD를 유지하세요."
     }
   }
 }

@@ -49,8 +49,8 @@
       "t": "FilmCraft는 Premiere와 비슷한 타임라인을 갖춘 무료 동영상 편집 프로그램입니다. 기존 편집 작업, SRT 자막, 4K 내보내기를 어떻게 처리하는지 살펴보세요."
     },
     "rev:filmcraft:v.intro": {
-      "h": "5beddb549546",
-      "t": "편집 중간에 클립이 사라졌다는 사실을 알게 되면 곤란합니다. FilmCraft에서 열 때 **이미 시작한 프로젝트는 어떻게 되며**, 카메라가 녹화한 파일도 읽을 수 있을까요?"
+      "h": "0743c6f70b58",
+      "t": "**FilmCraft**에서 Premiere 타임라인을 여는 것은 시작일 뿐이었습니다. 영상을 손으로 다시 연결해야 했습니다."
     },
     "rev:filmcraft:v.good[0]": {
       "h": "7829ba891c3d",
@@ -627,6 +627,10 @@
     "rev:filmcraft:story:color.clip.alt": {
       "h": "fcaa9982435d",
       "t": "FilmCraft의 Color Grading 작업 공간에서 Dawn.mp4 산악 풍경 클립의 Basic Correction Temperature(-55.2)를 조정하는 모습과 실시간 RGB Parade 스코프."
+    },
+    "rev:filmcraft:quickTake": {
+      "h": "46930753380c",
+      "t": "편집 가능한 자막이 필요하다면 **FilmCraft**에서 새 컷을 시작하세요. Get은 Mac 앱과 별도로 표시된 웹 에디션을 설치합니다."
     }
   }
 }

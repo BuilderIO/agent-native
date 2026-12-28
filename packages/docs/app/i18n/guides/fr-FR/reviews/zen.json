@@ -57,8 +57,8 @@
       "t": "Zen regroupe les onglets en espaces, comme Arc. Zen indique que son outil d’import ignore les onglets non épinglés."
     },
     "rev:zen:v.intro": {
-      "h": "1f69c413e961",
-      "t": "**Zen peut-il retrouver votre façon de travailler dans les espaces d'Arc ?** Ses notes de version et son code décrivent comment importer les dossiers et les onglets épinglés. Nous n'avons pas pu tester l'importation nous-mêmes.\n\nEnregistrez séparément vos onglets non épinglés et cherchez les versions Firefox de vos extensions Chrome."
+      "h": "bb7113b596da",
+      "t": "Selon **Zen**, l’importation ignore les onglets non épinglés d’Arc. Nous n’avons pas pu vérifier le transfert, alors sauvegardez ces liens au préalable."
     },
     "rev:zen:v.good[0]": {
       "h": "fc849e9abf32",
@@ -635,6 +635,10 @@
     "rev:zen:story:can-i-see-two-pages-at-once.clip.alt": {
       "h": "202d26596fd1",
       "t": "Zen Browser 1.27.1b pour Mac avec des pages d’exemple locales fictives Studio schedule et Session notes servies en boucle locale où un clic droit sur l’onglet notes et Add Split View affiche Session notes à gauche et Studio schedule à droite en vue partagée native Zen, puis fermer le volet notes et rouvrir l’onglet notes restaure la page unique"
+    },
+    "rev:zen:quickTake": {
+      "h": "c0bbb160bf00",
+      "t": "Choisissez **Zen** pour donner à chaque projet son propre espace. Les onglets restent sur le côté, même si vous les préférez en haut."
     }
   }
 }

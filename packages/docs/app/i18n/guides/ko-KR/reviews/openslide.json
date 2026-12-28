@@ -53,8 +53,8 @@
       "t": "Open Slide는 Agent-Native에서 직접 만들거나 터미널에서 Claude Code 및 Codex를 사용해 새 와이드스크린 프레젠테이션을 만듭니다. 기존 PowerPoint(.pptx) 파일은 가져올 수 없습니다."
     },
     "rev:openslide:v.intro": {
-      "h": "8f10aa00870d",
-      "t": "슬라이드 작업을 마쳤는데 발표 전에 동료가 수정해야 합니다. PowerPoint에서 **얼마나 편집할 수 있을까요**?"
+      "h": "6efc2ba4fa98",
+      "t": "**Open Slide**으로 만든 덱은 발표 준비가 됐지만 PowerPoint에서 업데이트하기 어려울 수 있으며, 특히 차트가 그렇습니다."
     },
     "rev:openslide:v.good[0]": {
       "h": "776978049b7c",
@@ -443,6 +443,10 @@
     "rev:openslide:perf": {
       "h": "e1a4f2ab86b2",
       "t": "**465장 프레젠테이션의 PDF를 가장 먼저 만든 앱은 PowerPoint였습니다.** PowerPoint는 몇 초, Open Slide는 약 9초, DeckCraft 웹 버전은 거의 4분이 걸렸습니다. PowerPoint 파일 저장은 DeckCraft가 PowerPoint보다 조금 빨랐고, 프레젠테이션은 PowerPoint가 가장 먼저 열었습니다."
+    },
+    "rev:openslide:quickTake": {
+      "h": "24e4e6711523",
+      "t": "**Open Slide**에서 덱을 손으로 만들거나 터미널에서 코딩 에이전트에게 초안을 맡기세요."
     }
   }
 }

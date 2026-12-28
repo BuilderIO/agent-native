@@ -49,8 +49,8 @@
       "t": "Helio 是一款免费应用，可在同一音符网格上创作旋律和和弦。录制人声或吉他以及混音需要在其他应用中完成。"
     },
     "rev:helio:v.intro": {
-      "h": "f527c49db754",
-      "t": "在 Helio 中输入一个音阶，音符就会在一张大网格上亮起，方便你构思旋律并听出走向。它的功能远少于 Ableton Live。**这能帮你完成曲子，还是会让你写到一半就卡住？**"
+      "h": "2b4ed74a8a5a",
+      "t": "在听见之前先发现错音。**Helio** 会在旋律和低音的背后高亮你选择的音阶。"
     },
     "rev:helio:v.good[0]": {
       "h": "6f358b664f83",
@@ -455,6 +455,10 @@
     "rev:helio:story:scales.clip.alt": {
       "h": "8178f9032b6c",
       "t": "Mac 版 Helio 3.18 的内置示例曲显示 A Dorian 和 A Ionian 段落，把 A Dorian 调号循环到 A Phrygian 会改变高亮行而音符不动，再循环回去恢复 A Dorian"
+    },
+    "rev:helio:quickTake": {
+      "h": "26feb28554ab",
+      "t": "在 Mac 上试试 **Helio** 的不同结尾，再回到已保存的版本。人声请在别处录制。"
     }
   }
 }

@@ -8,6 +8,8 @@ export const qcad: AppGuide = {
   id: "qcad",
   name: "QCAD Community",
   path: "/apps/reviews/qcad/",
+  quickTake:
+    "Choose **QCAD Community** for a drawing you need to print on a single sheet at a precise scale.",
   title: "QCAD Community review: Can it replace AutoCAD?",
   description:
     "QCAD Community is a free 2D drafting app for DXF drawings and scaled PDFs. Keep AutoCAD if clients need DWG files or editable sheet layouts.",
@@ -17,7 +19,7 @@ export const qcad: AppGuide = {
     "QCAD Community suits 2D work you can deliver as a DXF drawing or a scaled PDF. If a client needs an editable DWG or a set of linked sheets, keep AutoCAD for that job.",
   verdict: {
     intro:
-      "The QCAD Professional trial is over, but your drawing is only half finished. **Which tools can you keep using for free?**",
+      "Your DWG files may stop opening when the trial ends. Ask for DXF copies before switching to **QCAD Community**.",
     good: [
       "**Draft from measurements.** Enter lengths and angles directly instead of lining up each corner by eye.",
       "**Keep repeated details consistent.** A single change to a block updates every copy of that block.",

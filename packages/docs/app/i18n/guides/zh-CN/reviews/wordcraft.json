@@ -53,8 +53,8 @@
       "t": "WordCraft 是一款免费的文字处理软件，提供 Word 的选项卡、样式和审阅工具，适合您独立撰写和编辑文档。它无法运行 Word 宏，也不能与同事实时协作编辑。"
     },
     "rev:wordcraft:v.intro": {
-      "h": "dcb555325b3b",
-      "t": "如果报告里有表格和图片，同事用 Word 打开时，**页码还会对得上吗？**"
+      "h": "5f66150bdb9c",
+      "t": "用 **WordCraft** 的命令行工具生成的 PDF 中，长表格让我们的预算文档多出了好几页。"
     },
     "rev:wordcraft:v.good[0]": {
       "h": "ce9bb7a76d4a",
@@ -767,6 +767,10 @@
     "rev:wordcraft:story:long-documents.clip.alt": {
       "h": "40d9ecb51e45",
       "t": "WordCraft 网页版 0.21.0 中有一篇虚构的 Winter Light Archive Report，References 和 Table of Contents 会从文档顶部的标题生成 Automatic Table 1 目录，然后撤销将其移除回到初始视图"
+    },
+    "rev:wordcraft:quickTake": {
+      "h": "016a3d1f4058",
+      "t": "单独草稿请使用 **WordCraft**。重新加载网页版前请先保存，因为没有版本历史可以退回去。"
     }
   }
 }

@@ -57,8 +57,8 @@
       "t": "T3 Code rassemble vos agents de codage dans une seule boîte de réception. Vous pouvez suivre leur travail depuis votre téléphone, mais votre ordinateur doit rester allumé."
     },
     "rev:t3:v.intro": {
-      "h": "da4f8a69ed6b",
-      "t": "**Lorsque plusieurs agents de codage tournent en même temps, comment savoir lequel attend une réponse ?** Une conversation active se met en retrait et revient dès que l'agent a terminé ou a une question. Si vous venez de Conductor, vérifiez où chaque agent va modifier les fichiers.\n\nT3 Code démarre dans votre projet existant, sauf si vous choisissez une copie séparée."
+      "h": "aa89a22c4336",
+      "t": "Des tâches de code séparées dans **T3 Code** peuvent modifier les mêmes fichiers. Choisissez un nouveau worktree pour garder les modifications à l'écart."
     },
     "rev:t3:v.good[0]": {
       "h": "724062b9a155",
@@ -567,6 +567,10 @@
     "rev:t3:story:several-models.b[1].img[0].detail": {
       "h": "8ab35adb3477",
       "t": "Sélecteur multi-modèles"
+    },
+    "rev:t3:quickTake": {
+      "h": "e3eda3bd9ebb",
+      "t": "Utilisez **T3 Code** pour répondre aux agents depuis votre téléphone pendant que votre ordinateur reste allumé."
     }
   }
 }

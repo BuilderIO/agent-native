@@ -53,8 +53,8 @@
       "t": "Agent-Native Clips te permite recortar grabaciones de pantalla gratis. Descubre cuándo merece la pena configurar tu propio almacenamiento y cuándo te conviene seguir con Loom."
     },
     "rev:clips:v.intro": {
-      "h": "de7b3595640d",
-      "t": "Grabe la pantalla, recorte los titubeos del principio y envíe un enlace. Agent-Native Clips, que creamos nosotros, no cobra por recortar ni por usar contraseñas como Loom, así que **¿de qué tendrá que encargarse usted?**"
+      "h": "94ad24eead01",
+      "t": "Puedes deshacer un recorte en **Agent-Native Clips**. Vale la pena decidir quién puede ver antes de grabar."
     },
     "rev:clips:v.good[0]": {
       "h": "010ff3e107ae",
@@ -419,6 +419,10 @@
     "rev:clips:story:comments.clip.alt": {
       "h": "8832efe9f6f5",
       "t": "Agent-Native Clips mostrando un recorrido inventado de Juniper Supply pausado al inicio. Al hacer clic en la marca de tiempo 0:08 del comentario, el reproductor salta directamente a Delivery and settings con el comentario resaltado en la línea de tiempo, y luego al retroceder vuelve al inicio."
+    },
+    "rev:clips:quickTake": {
+      "h": "0ae7ec90c185",
+      "t": "Revisa compartir antes de grabar en **Agent-Native Clips**. Las grabaciones nuevas son públicas por defecto."
     }
   }
 }

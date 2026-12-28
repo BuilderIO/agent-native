@@ -57,8 +57,8 @@
       "t": "ComfyUI 可以儲存製作圖片的步驟，之後免費重複使用。既然在 Midjourney 只要輸入一句話就能開始，額外的設定值得嗎？"
     },
     "rev:comfyui:v.intro": {
-      "h": "ccdaec4f225b",
-      "t": "第一張產品照調整妥當後，要做多少設定才能**將相同的編輯套用到整個商品目錄**？自行提供 AI 模型後，您的硬體也能應付嗎？"
+      "h": "e8e88d0e6b98",
+      "t": "需要同風格的另一張圖？**ComfyUI** 可以把工作流程保存在原始 PNG 內部。"
     },
     "rev:comfyui:v.good[0]": {
       "h": "4b194688b196",
@@ -551,6 +551,10 @@
     "rev:comfyui:story:many-pictures.b[2].img[1].detail": {
       "h": "3fb0cf8301a2",
       "t": "ComfyUI API 600x450"
+    },
+    "rev:comfyui:quickTake": {
+      "h": "dd6cf978e088",
+      "t": "需要用本機模型做可重複的工作時請選擇 **ComfyUI**。從提示字詞嘗試想法，Midjourney 更簡單。"
     }
   }
 }

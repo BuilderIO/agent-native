@@ -53,8 +53,8 @@
       "t": "EffectCraft vous propose des calques, des images clés et un Éditeur de graphiques, gratuitement. Découvrez comment il gère les titres et les exports avec transparence."
     },
     "rev:effectcraft:v.intro": {
-      "h": "1b9e7a5416a8",
-      "t": "Un client souhaite modifier un mot dans un titre que vous avez animé l’an dernier. Si vous êtes passé à EffectCraft entre-temps, **qu’adviendra-t-il de cet ancien projet et de la vidéo à livrer demain ?**"
+      "h": "fe1ce00a56f3",
+      "t": "Un clip reconnecté dans **EffectCraft** peut apparaître sous forme de barres de couleur dans After Effects. Garder les rushes près du projet nous a aidés."
     },
     "rev:effectcraft:v.good[0]": {
       "h": "0abf1fad152a",
@@ -519,6 +519,10 @@
     "rev:effectcraft:story:title-over-video.clip.alt": {
       "h": "03702415ce75",
       "t": "Un film sur la Norvège arctique ouvert dans EffectCraft. Les mots Norvège arctique apparaissent lettre par lettre au-dessus d'une rivière enneigée, une ligne plus petite apparaît en fondu en dessous, puis la tête de lecture revient au début."
+    },
+    "rev:effectcraft:quickTake": {
+      "h": "f2ca4499d565",
+      "t": "L’édition web d’**EffectCraft** fonctionne pour les titres animés. Prévoyez de la place pour les fichiers ProRes, car notre export MP4 a échoué."
     }
   }
 }

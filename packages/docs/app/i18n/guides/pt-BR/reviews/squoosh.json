@@ -57,8 +57,8 @@
       "t": "O Squoosh permite reduzir o tamanho de uma foto no navegador e ver quanto detalhe você perde antes de salvá-la. O TinyPNG processa até 20 imagens por sessão gratuita."
     },
     "rev:squoosh:v.intro": {
-      "h": "b2c40a3dc687",
-      "t": "**Até que ponto você pode reduzir uma foto** antes que os detalhes finos se percam, sem enviá-la para o servidor de outra pessoa? E vale a pena ajustar cada imagem à mão e abrir mão da fila em lote do TinyPNG?"
+      "h": "485320329620",
+      "t": "Quanto detalhe uma foto menor vai perder? O **Squoosh** permite conferir as bordas com o original antes de salvar."
     },
     "rev:squoosh:v.good[0]": {
       "h": "dbc449ba50f8",
@@ -603,6 +603,10 @@
     "rev:squoosh:story:many-images.clip.alt": {
       "h": "210106433da1",
       "t": "O espaço de trabalho Batch do Squoosh em loopback com seus dois JPEGs de demonstração integrados panda-photo.jpg e artwork-scan.jpg onde a lista em lote vai de 5.71 MB para 1.25 MB, abrir Compare e voltar mantém os resultados, e clicar em Save all JPEGs os baixa antes que o espaço de trabalho se restaure"
+    },
+    "rev:squoosh:quickTake": {
+      "h": "60506a41c3f6",
+      "t": "Use o **Squoosh** para uma única imagem que valha ajuste à mão. O TinyPNG é mais fácil para uma pasta inteira."
     }
   }
 }

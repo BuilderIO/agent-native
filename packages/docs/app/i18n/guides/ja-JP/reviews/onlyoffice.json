@@ -53,8 +53,8 @@
       "t": "ONLYOFFICE なら、Word ファイルをオフラインで無料編集できます。Word を使う人向けにコピーを保存したとき、改ページ、コメント、変更履歴がどうなるかを確認しました。"
     },
     "rev:onlyoffice:v.intro": {
-      "h": "c662472a7cbf",
-      "t": "2人のレビュアーが原稿にコメントを付けるとき、**それぞれのコメントが対応する箇所に残る必要があります**。文書を Word に戻すと、どうなるでしょうか？"
+      "h": "56c5225d7ebd",
+      "t": "**ONLYOFFICE Document Editor** が保存した文書では、コメントが位置を失ってもページ数は変わらないことがあります。"
     },
     "rev:onlyoffice:v.good[0]": {
       "h": "5178c65ea000",
@@ -711,6 +711,10 @@
     "rev:onlyoffice:story:writing-together.img[0].detail": {
       "h": "9cb6dbef67ba",
       "t": "ライブ共同編集"
+    },
+    "rev:onlyoffice:quickTake": {
+      "h": "f4dede00ccaa",
+      "t": "単独でオフラインで **ONLYOFFICE Document Editor** を使ってください。共同編集には接続されたサービスかサーバーが必要です。"
     }
   }
 }

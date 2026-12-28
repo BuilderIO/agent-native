@@ -57,8 +57,8 @@
       "t": "MarkText 是免費的開放原始碼 Markdown 編輯器，會像 Typora 一樣直接將格式套用在文字上。適合寫簡單筆記，但儲存前請檢查表格；Mac 的安全檢查會拒絕它的下載檔。"
     },
     "rev:marktext:v.intro": {
-      "h": "b908acb0375a",
-      "t": "**在把自己的筆記放進去之前，先看看它處理大型表格的效果。** MarkText 會在您撰寫時，將 Markdown 顯示成完成的頁面。"
+      "h": "d2860e05cd95",
+      "t": "儲存帶有儲存格內直線的表格時，**MarkText** 可能會遺失文字。請先做一份副本。"
     },
     "rev:marktext:v.good[0]": {
       "h": "aa8cb93075af",
@@ -487,6 +487,10 @@
     "rev:marktext:story:export-in-marktext.clip.alt": {
       "h": "ebd389eb034e",
       "t": "Linux 上的 MarkText 0.24.0 在一篇虛構的健行筆記中開啟 File、Export 和 Export as HTML，顯示帶有 Page、Style、Theme 和 Table of Contents 標籤頁的 Export Options 對話框，然後關閉回到編輯器"
+    },
+    "rev:marktext:quickTake": {
+      "h": "ddc33d94babc",
+      "t": "選擇 **MarkText** 來寫能即時顯示格式的筆記。macOS 可能會攔截未簽署的下載。"
     }
   }
 }

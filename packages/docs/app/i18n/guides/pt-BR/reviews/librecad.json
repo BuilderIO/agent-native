@@ -53,8 +53,8 @@
       "t": "O LibreCAD cria plantas e peças em 2D que você troca em DXF e imprime como uma folha PDF em escala. Veja como folhas, unidades e textos se comportam ao abrir e salvar os arquivos em outros apps."
     },
     "rev:librecad:v.intro": {
-      "h": "f4bbcf337f2c",
-      "t": "Você move uma parede na planta e envia o desenho de volta ao cliente. **Todas as folhas ainda vão estar lá** quando ele abrir o arquivo no AutoCAD?"
+      "h": "8abd6930bf6e",
+      "t": "Uma planta do **LibreCAD** pode imprimir corretamente e parecer diferente no AutoCAD. Confira os rótulos antes de enviá-la."
     },
     "rev:librecad:v.good[0]": {
       "h": "1d68cf3d45b4",
@@ -603,6 +603,10 @@
     "rev:librecad:story:zoom-to-detail.clip.alt": {
       "h": "308c89b95d4c",
       "t": "Planta baixa do LibreCAD de um estúdio inventado. Window Zoom enquadra a ilha da cozinha, mostrando sua dimensão 2410, e então Auto Zoom retorna à planta completa."
+    },
+    "rev:librecad:quickTake": {
+      "h": "b2b5c59e8081",
+      "t": "Use o **LibreCAD** para uma única folha desenhada em escala. Mantenha o AutoCAD se o cliente precisar de um DWG de volta."
     }
   }
 }

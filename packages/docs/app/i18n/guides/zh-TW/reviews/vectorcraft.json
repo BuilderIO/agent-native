@@ -57,8 +57,8 @@
       "t": "VectorCraft 是一款免費的開源繪圖應用程式，介面配置、工具和快捷鍵都與 Illustrator 相似，適合製作標誌、圖示、海報和地圖。開發者表示它能開啟許多 .ai 檔案，但圖層和即時效果存回 .ai 時可能無法保留。"
     },
     "rev:vectorcraft:v.intro": {
-      "h": "2a5e6e08b105",
-      "t": "在這裡製作標誌或海報後，客戶用 Illustrator 開啟時，**有多少圖稿仍可編輯**？alpha 版夠穩定，能用於付費工作嗎？"
+      "h": "28330a07617b",
+      "t": "**VectorCraft** 能開啟 Illustrator 圖稿，但存回原格式時可能遺失客戶需要編輯的圖層。"
     },
     "rev:vectorcraft:v.good[0]": {
       "h": "f624030f515e",
@@ -483,6 +483,10 @@
     "rev:vectorcraft:story:print-and-type.b[3].img[0].detail": {
       "h": "a40174995a7d",
       "t": "Cyan 色板細節"
+    },
+    "rev:vectorcraft:quickTake": {
+      "h": "31dd84c21b12",
+      "t": "想從頭繪製 SVG 圖形，可以試試 **VectorCraft**。如果客戶需要編輯效果，請保留 Illustrator 檔案。"
     }
   }
 }

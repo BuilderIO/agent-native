@@ -53,8 +53,8 @@
       "t": "Agent-Native Calendar 在 Google Calendar 之上增加了多帳號規劃、找時段和預約連結。看看它增加了什麼，以及 Google Calendar 在哪裡勝出。"
     },
     "rev:calendar:v.intro": {
-      "h": "44d0cd8a65a5",
-      "t": "Google Calendar 本來就讓每個個人帳號都有手機應用程式和一個免費預約頁面。**Agent-Native Calendar 在日常週規劃和預約連結上增加的功能，夠多到值得多開一個分頁嗎，還是 Google Calendar 本來就涵蓋你的這一週了？**"
+      "h": "9b97c60ed3f6",
+      "t": "跨時區安排日程？**Agent-Native Calendar** 會把兩個城市的時鐘並排顯示，並讓活動留在 Google Calendar 中。"
     },
     "rev:calendar:v.good[0]": {
       "h": "6c04f3692d0e",
@@ -503,6 +503,10 @@
     "rev:calendar:story:week-planning.clip.alt": {
       "h": "5e64d4eab2a2",
       "t": "在 Agent-Native Calendar 中，週檢視格線上方會開啟「Orchid 30」的搜尋。關閉搜尋後會再次顯示同一週。"
+    },
+    "rev:calendar:quickTake": {
+      "h": "a220dc4c2619",
+      "t": "在辦公桌前規劃時請使用 **Agent-Native Calendar**。手機提醒和匯入重複活動請保留 Google Calendar。"
     }
   }
 }

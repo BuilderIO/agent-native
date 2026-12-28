@@ -53,8 +53,8 @@
       "t": "Open Slide 可讓您直接在 Agent-Native 手動製作新的寬螢幕簡報，也可以在終端機透過 Claude Code 和 Codex 製作，不支援匯入現有的 PowerPoint (.pptx) 檔案。"
     },
     "rev:openslide:v.intro": {
-      "h": "8f10aa00870d",
-      "t": "您已完成投影片，但同事需要在演講前更新內容。**他們在 PowerPoint 中能編輯多少內容？**"
+      "h": "6efc2ba4fa98",
+      "t": "在 **Open Slide** 中製作的投影片可能已可展示，卻難以在 PowerPoint 中更新，尤其是圖表。"
     },
     "rev:openslide:v.good[0]": {
       "h": "776978049b7c",
@@ -443,6 +443,10 @@
     "rev:openslide:perf": {
       "h": "e1a4f2ab86b2",
       "t": "**最早把 465 張投影片的簡報做成 PDF 的是 PowerPoint。** PowerPoint 花了幾秒，Open Slide 約九秒，DeckCraft 網頁版將近四分鐘。DeckCraft 儲存 PowerPoint 檔案比 PowerPoint 稍早，而 PowerPoint 最先開啟簡報。"
+    },
+    "rev:openslide:quickTake": {
+      "h": "24e4e6711523",
+      "t": "在 **Open Slide** 中手動搭建投影片，或讓程式代理從終端機起草。"
     }
   }
 }

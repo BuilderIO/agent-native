@@ -53,8 +53,8 @@
       "t": "Excalidraw ist ein kostenloses Whiteboard mit handgezeichnetem Look. Es verwandelt ein kurzes Flussdiagramm in verschiebbare Kästchen. Miro bietet in kostenpflichtigen Tarifen Abstimmungen und einen Timer für Workshops."
     },
     "rev:excalidraw:v.intro": {
-      "h": "511fe3ff1409",
-      "t": "Wenn die heutige Whiteboard-Sitzung endet: **Wie halten Sie die Skizze bearbeitbar**, damit Ihr Team nächste Woche genau dort weitermachen kann?"
+      "h": "cea6daf9f5a2",
+      "t": "Kann ein Teammitglied das PNG bearbeiten, das Sie gesendet haben? In **Excalidraw** hängt das davon ab, ob Sie die Szene eingebettet haben."
     },
     "rev:excalidraw:v.good[0]": {
       "h": "4b5cfbc59391",
@@ -579,6 +579,10 @@
     "rev:excalidraw:method[3][0]": {
       "h": "a5a1bd46d56b",
       "t": "Wir haben dieselbe Zeichnung in der selbst gehosteten Web-App als PNG und SVG mit aktiviertem und deaktiviertem Embed scene exportiert. Für jede Datei starteten wir Chromium unter Linux neu und zogen sie auf eine leere Zeichenfläche. File > Open haben wir nicht verwendet. Für die Kompatibilitätsnote zählt nur der Mermaid-Test."
+    },
+    "rev:excalidraw:quickTake": {
+      "h": "882c939979ab",
+      "t": "Wählen Sie **Excalidraw** für schnelle gemeinsame Skizzen. Kostenlose Workshops brauchen einen anderen Weg für Abstimmungen und Zeitnahme."
     }
   }
 }

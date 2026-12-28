@@ -57,8 +57,8 @@
       "t": "OpenClaw 会在你管理的电脑上运行 AI 助手。你选择的版本决定了它能否按计划执行任务。"
     },
     "rev:openclaw:v.intro": {
-      "h": "fa548ce36e1f",
-      "t": "如果你希望每天早上都有一份报告等着助理处理，就要考虑**笔记本电脑休眠时会发生什么**。自己运行 OpenClaw，也意味着要负责模型费用、权限，以及哪个版本支持定时任务。"
+      "h": "d1f94eb4f88d",
+      "t": "夜间报告需要一台保持唤醒的电脑。**OpenClaw** 的 Agent-Native 版本会完全停用定时功能。"
     },
     "rev:openclaw:v.good[0]": {
       "h": "0b5ad8bb01c5",
@@ -687,6 +687,10 @@
     "rev:openclaw:story:browser-and-models.b[3].img[0].detail": {
       "h": "f873c1e1b69c",
       "t": "模型设置"
+    },
+    "rev:openclaw:quickTake": {
+      "h": "01473202b838",
+      "t": "如果你想在普通文件中阅读和编辑助手记住的内容，请选择 **OpenClaw**。"
     }
   }
 }

@@ -53,8 +53,8 @@
       "t": "ينشئ Open Slide عروضًا جديدة عريضة الشاشة يدويًا في Agent-Native أو باستخدام Claude Code وCodex في الطرفية، من دون استيراد ملفات PowerPoint (.pptx) موجودة."
     },
     "rev:openslide:v.intro": {
-      "h": "8f10aa00870d",
-      "t": "أنهيت شرائحك، لكن يحتاج زميل إلى تحديثها قبل العرض. **ما مقدار ما يمكنه تعديله في PowerPoint؟**"
+      "h": "6efc2ba4fa98",
+      "t": "قد يكون عرض صُنع في **Open Slide** جاهزاً للعرض لكن تحديثه في PowerPoint صعب، وخاصة الرسوم البيانية."
     },
     "rev:openslide:v.good[0]": {
       "h": "776978049b7c",
@@ -443,6 +443,10 @@
     "rev:openslide:perf": {
       "h": "e1a4f2ab86b2",
       "t": "**كان PowerPoint أول من أنشأ ملف PDF لعرض من 465 شريحة.** استغرق بضع ثوانٍ، وOpen Slide نحو تسع، وإصدار الويب من DeckCraft قرابة أربع دقائق. وحفظ DeckCraft ملف PowerPoint قبل PowerPoint بقليل، وفتح PowerPoint العرض أولًا."
+    },
+    "rev:openslide:quickTake": {
+      "h": "24e4e6711523",
+      "t": "ابنِ عرضاً يدوياً في **Open Slide** أو اطلب من وكيل ترميز صياغته من الطرفية."
     }
   }
 }

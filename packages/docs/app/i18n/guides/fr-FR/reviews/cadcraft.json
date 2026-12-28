@@ -53,8 +53,8 @@
       "t": "L’application web gratuite de CADCraft convient aux plans DXF qui ne retourneront pas dans AutoCAD. Gardez AutoCAD si vos clients ont besoin de récupérer des dessins modifiables, de modèles 3D ou de jeux de feuilles liés."
     },
     "rev:cadcraft:v.intro": {
-      "h": "0a5434ab3885",
-      "t": "Un client vous envoie un dessin AutoCAD pour une petite modification. **Pourra-t-il encore le modifier** quand vous le lui renverrez ?"
+      "h": "f31ac0b2b357",
+      "t": "Notre motif de trame s’est imprimé nettement et est resté modifiable dans **CADCraft** quand nous avons enregistré le plan en DXF."
     },
     "rev:cadcraft:v.good[0]": {
       "h": "bb5f7f012c3a",
@@ -543,6 +543,10 @@
     "rev:cadcraft:story:draft-a-panel.clip.alt": {
       "h": "0d8051efb8d0",
       "t": "L’application web CADCraft avec le DXF synthétique Jubilee back panel où la boîte Hatch avec ANSI31 présélectionné choisit un point intérieur et remplit le panneau de hachures en laissant chaque trou, fente et découpe libre, zoomant avec la molette, puis recolorer les hachures en cyan depuis Properties et annuler deux fois restaure le panneau nu"
+    },
+    "rev:cadcraft:quickTake": {
+      "h": "6cdc02d99d4a",
+      "t": "Utilisez **CADCraft** pour des plans livrés en PDF. L’édition web installée ne peut pas ouvrir les fichiers DWG."
     }
   }
 }

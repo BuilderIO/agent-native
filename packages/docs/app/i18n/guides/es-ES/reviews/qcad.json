@@ -53,8 +53,8 @@
       "t": "QCAD Community es una aplicación gratuita de dibujo técnico en 2D para planos DXF y PDF a escala. Siga usando AutoCAD si sus clientes necesitan archivos DWG o diseños de hojas editables."
     },
     "rev:qcad:v.intro": {
-      "h": "5ec6a65c1e88",
-      "t": "La prueba de QCAD Professional ha terminado, pero el dibujo está a medio hacer. **¿Qué herramientas puede seguir usando gratis?**"
+      "h": "8437094b5620",
+      "t": "Tus archivos DWG pueden dejar de abrirse cuando termine la prueba. Pide copias DXF antes de cambiar a **QCAD Community**."
     },
     "rev:qcad:v.good[0]": {
       "h": "a5fb853fda42",
@@ -587,6 +587,10 @@
     "rev:qcad:method[15][0]": {
       "h": "87882379c172",
       "t": "Las personas citadas sobre QCAD no dijeron qué edición usaban. Última actualización: diciembre de 2026."
+    },
+    "rev:qcad:quickTake": {
+      "h": "28bd5e6627ee",
+      "t": "Elige **QCAD Community** para un dibujo que debas imprimir en una sola hoja a una escala precisa."
     }
   }
 }

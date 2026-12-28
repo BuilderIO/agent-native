@@ -53,8 +53,8 @@
       "t": "Mermaid Live Editor convierte texto en diagramas de secuencia, diagramas de flujo y diagramas de bases de datos que se reorganizan mientras escribes. Descubre cuándo sigue siendo mejor organizar los elementos a mano."
     },
     "rev:mermaid:v.intro": {
-      "h": "0aab623ac335",
-      "t": "Añadir un paso en medio de un diagrama de flujo puede obligar a mover las flechas de alrededor. **¿Cuánto puede dejar que Mermaid reorganice por usted?**"
+      "h": "4e645bbd5217",
+      "t": "Cambia un diagrama en **Mermaid Live Editor** y la vista previa se actualiza al instante. El enlace de tu equipo sigue mostrando el plan antiguo."
     },
     "rev:mermaid:v.good[0]": {
       "h": "a5b125dc2d1c",
@@ -595,6 +595,10 @@
     "rev:mermaid:story:picture.clip.alt": {
       "h": "de45d73d615c",
       "t": "Mermaid Live Editor con un diagrama de flujo ficticio de plan de vuelo de cinco nodos donde abrir el menú Export resalta Download PNG junto a SVG, y luego pulsar Escape cierra el menú y restaura el editor"
+    },
+    "rev:mermaid:quickTake": {
+      "h": "1627c9deb353",
+      "t": "Elige **Mermaid Live Editor** para diagramas que revisas como texto. Envía un enlace nuevo después de cada cambio."
     }
   }
 }

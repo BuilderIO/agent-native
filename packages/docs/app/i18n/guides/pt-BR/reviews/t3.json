@@ -57,8 +57,8 @@
       "t": "O T3 Code reúne seus agentes de programação em uma única caixa de entrada. Você pode acompanhar o trabalho pelo celular, mas o computador precisa ficar ligado."
     },
     "rev:t3:v.intro": {
-      "h": "da4f8a69ed6b",
-      "t": "**Quando vários agentes de programação rodam ao mesmo tempo, como saber qual deles precisa de uma resposta?** Uma conversa ocupada sai do caminho e volta quando o agente termina ou tem uma dúvida. Se você está migrando do Conductor, verifique onde cada agente vai editar arquivos.\n\nO T3 Code começa no seu projeto atual, a menos que você escolha uma cópia separada."
+      "h": "aa89a22c4336",
+      "t": "Trabalhos de código separados no **T3 Code** podem alterar os mesmos arquivos. Escolha uma nova árvore de trabalho para manter as edições separadas."
     },
     "rev:t3:v.good[0]": {
       "h": "724062b9a155",
@@ -567,6 +567,10 @@
     "rev:t3:story:several-models.b[1].img[0].detail": {
       "h": "8ab35adb3477",
       "t": "Seletor multimodelo"
+    },
+    "rev:t3:quickTake": {
+      "h": "e3eda3bd9ebb",
+      "t": "Use o **T3 Code** para responder aos agentes pelo telefone enquanto seu computador continua ligado."
     }
   }
 }

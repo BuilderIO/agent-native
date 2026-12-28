@@ -53,8 +53,8 @@
       "t": "WordCraft는 Word의 탭, 스타일, 검토 도구를 갖춘 무료 워드 프로세서로, 혼자 작성하고 편집하는 문서에 적합합니다. Word 매크로를 실행하거나 동료와 실시간으로 함께 편집할 수는 없습니다."
     },
     "rev:wordcraft:v.intro": {
-      "h": "dcb555325b3b",
-      "t": "보고서에 표와 사진이 있다면 동료가 Word에서 열었을 때 **페이지 번호가 그대로 맞을까요**?"
+      "h": "5f66150bdb9c",
+      "t": "긴 표 때문에 **WordCraft** 명령줄 도구로 만든 PDF에서 저희 예산 문서가 여러 페이지 길어졌습니다."
     },
     "rev:wordcraft:v.good[0]": {
       "h": "ce9bb7a76d4a",
@@ -767,6 +767,10 @@
     "rev:wordcraft:story:long-documents.clip.alt": {
       "h": "40d9ecb51e45",
       "t": "가상의 Winter Light Archive Report가 있는 WordCraft 웹 0.21.0에서 References와 Table of Contents가 문서 상단 제목들로 Automatic Table 1 목차를 만들고, 실행 취소하면 사라져 시작 화면으로 돌아갑니다"
+    },
+    "rev:wordcraft:quickTake": {
+      "h": "016a3d1f4058",
+      "t": "혼자 쓰는 초안에는 **WordCraft**를 사용하세요. 웹 에디션을 다시 불러오기 전에 저장하세요. 되돌아갈 버전 기록이 없기 때문입니다."
     }
   }
 }

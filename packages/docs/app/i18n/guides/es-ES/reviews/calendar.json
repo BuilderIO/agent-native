@@ -53,8 +53,8 @@
       "t": "Agent-Native Calendar añade planificación con varias cuentas, búsqueda de huecos y enlaces de reserva sobre Google Calendar. Mira qué añade y dónde gana Google Calendar."
     },
     "rev:calendar:v.intro": {
-      "h": "44d0cd8a65a5",
-      "t": "Google Calendar ya ofrece a cada cuenta personal una app para teléfono y una página de reserva gratuita. **¿Añade Agent-Native Calendar lo suficiente para la planificación semanal diaria y los enlaces de reserva como para merecer una segunda pestaña, o Google Calendar ya cubre tu semana?**"
+      "h": "9b97c60ed3f6",
+      "t": "¿Programas entre zonas horarias? **Agent-Native Calendar** muestra ambos relojes de ciudades lado a lado y mantiene eventos en Google Calendar."
     },
     "rev:calendar:v.good[0]": {
       "h": "6c04f3692d0e",
@@ -503,6 +503,10 @@
     "rev:calendar:story:week-planning.clip.alt": {
       "h": "5e64d4eab2a2",
       "t": "En Agent-Native Calendar, se abre una búsqueda de «Orchid 30» sobre la cuadrícula semanal. Al cerrar la búsqueda, vuelve a mostrarse la misma semana."
+    },
+    "rev:calendar:quickTake": {
+      "h": "a220dc4c2619",
+      "t": "Usa **Agent-Native Calendar** para planificar en tu escritorio. Mantén Google Calendar para avisos del teléfono e importar eventos repetitivos."
     }
   }
 }

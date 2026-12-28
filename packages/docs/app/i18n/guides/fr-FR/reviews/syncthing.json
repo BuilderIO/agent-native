@@ -53,8 +53,8 @@
       "t": "Syncthing synchronise gratuitement des dossiers entre vos propres appareils. Les deux appareils doivent être connectés en même temps, et il n’y a pas de lien à envoyer à un client comme avec Dropbox."
     },
     "rev:syncthing:v.intro": {
-      "h": "1b65cbd99867",
-      "t": "**Pouvez-vous quitter Dropbox tout en accédant à vos fichiers lorsque vos ordinateurs sont éteints ?** Gardez Dropbox si vos clients doivent pouvoir ouvrir un lien dans un navigateur."
+      "h": "7b12492c42d3",
+      "t": "Fermez votre portable trop tôt et votre bureau gardera peut-être le brouillon d'hier. **Syncthing** a besoin des deux ordinateurs en ligne ensemble."
     },
     "rev:syncthing:v.good[0]": {
       "h": "c803e199c7c8",
@@ -591,6 +591,10 @@
     "rev:syncthing:story:can-two-people-edit-the-same-file.b[3].img[0].detail": {
       "h": "d053d72a81a0",
       "t": "Modifications récentes"
+    },
+    "rev:syncthing:quickTake": {
+      "h": "61931a1fc8cc",
+      "t": "Activez le versionnage dans **Syncthing** si vous voulez revenir sur une suppression accidentelle. Les suppressions se synchronisent aussi."
     }
   }
 }

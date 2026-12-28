@@ -53,8 +53,8 @@
       "t": "O PdfCraft é um editor de PDF gratuito para combinar arquivos, reorganizar páginas e preencher formulários. No nosso teste, alterar uma palavra deslocou o layout, e o texto oculto continuou no arquivo após a redação."
     },
     "rev:pdfcraft:v.intro": {
-      "h": "e7024fa510b2",
-      "t": "Se você ocultar o nome de um cliente em um PDF, **alguém ainda consegue encontrá-lo no arquivo**?"
+      "h": "c7fb8ae40e67",
+      "t": "Um leitor de tela ainda pode ler um nome de uma descrição de imagem depois que você o tarja no **PdfCraft**."
     },
     "rev:pdfcraft:v.good[0]": {
       "h": "c331458b2852",
@@ -635,6 +635,10 @@
     "forms": {
       "h": "baf2be633c1c",
       "t": "PdfCraft web 0.23.2 Preencher e assinar em um formulário fictício WorkshopPermit.pdf onde digitar um nome, endereço, data e assinatura digitada inventados nos quatro campos do formulário preenche o formulário em branco e desfazer limpa cada campo de volta"
+    },
+    "rev:pdfcraft:quickTake": {
+      "h": "f85201d4a444",
+      "t": "Use o **PdfCraft** para organizar páginas e preencher formulários. Escolha outra ferramenta para tarjar informações sensíveis."
     }
   }
 }

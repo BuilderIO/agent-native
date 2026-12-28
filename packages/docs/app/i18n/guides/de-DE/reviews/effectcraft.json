@@ -53,8 +53,8 @@
       "t": "EffectCraft bietet Ebenen, Keyframes und einen Graph-Editor kostenlos. Erfahren Sie, wie gut Titel und Exporte mit transparentem Hintergrund funktionieren."
     },
     "rev:effectcraft:v.intro": {
-      "h": "1b9e7a5416a8",
-      "t": "Ein Kunde möchte ein Wort in einem Titel ändern, den Sie letztes Jahr animiert haben. Wenn Sie inzwischen zu EffectCraft gewechselt sind, **was passiert mit dem alten Projekt und mit einem Video, das morgen fertig sein muss?**"
+      "h": "fe1ce00a56f3",
+      "t": "Ein in **EffectCraft** neu verknüpfter Clip kann in After Effects als Farbbalken erscheinen. Das Material neben dem Projekt zu behalten hat uns geholfen."
     },
     "rev:effectcraft:v.good[0]": {
       "h": "0abf1fad152a",
@@ -519,6 +519,10 @@
     "rev:effectcraft:story:title-over-video.clip.alt": {
       "h": "03702415ce75",
       "t": "Ein Film über das arktische Norwegen ist in EffectCraft geöffnet. Die Worte „Arctic Norway“ erscheinen Buchstabe für Buchstabe über einem verschneiten Fluss, darunter blendet eine kleinere Zeile ein, und dann springt die Abspielposition zurück an den Anfang."
+    },
+    "rev:effectcraft:quickTake": {
+      "h": "f2ca4499d565",
+      "t": "Die Web-Edition von **EffectCraft** funktioniert für animierte Titel. Kalkulieren Sie Platz für ProRes-Dateien ein, weil unser MP4-Export scheiterte."
     }
   }
 }

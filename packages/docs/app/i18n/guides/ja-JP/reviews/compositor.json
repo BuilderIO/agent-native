@@ -57,8 +57,8 @@
       "t": "新しいMacを使っていて、シンプルな写真編集アプリを探している方や、完成した画像を主に共有する方にはCompositorが向いています。レイヤー付きPSDをやり取りするなら、Photoshopを使い続けましょう。"
     },
     "rev:compositor:v.intro": {
-      "h": "e0c9a210c64f",
-      "t": "今日すぐ印刷できるポスターでも、来月には**Photoshopでさらに編集が必要になる**かもしれません。色や文字、レイヤーは往復しても保たれるでしょうか？"
+      "h": "5afb05a95703",
+      "t": "**Compositor** でまだ編集できる見出しも、ポスターをPhotoshopへ送るとピクセルになることがあります。"
     },
     "rev:compositor:v.good[0]": {
       "h": "62e667f35c5d",
@@ -695,6 +695,10 @@
     "rev:compositor:story:daily-editing.clip.alt": {
       "h": "131851b927e3",
       "t": "Mac 用 Compositor 1.9.5 で海と砂のグラデーション、太陽円盤、WORKSHOP 見出しテキストレイヤーからなる合成レイヤーポスターを表示し、見出しをダブルクリックして ATELIER と入力するとレイヤー名が WORKSHOP のままキャンバスの単語が編集され、元に戻すと WORKSHOP に復元されます"
+    },
+    "rev:compositor:quickTake": {
+      "h": "99034c589d6d",
+      "t": "Apple siliconでの自分のグラフィックスには **Compositor** を選んでください。編集可能なPSDを期待するクライアントにはPhotoshopを残してください。"
     }
   }
 }

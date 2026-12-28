@@ -53,8 +53,8 @@
       "t": "O Mermaid Live Editor transforma texto em diagramas de sequência, fluxogramas e diagramas de banco de dados que se reorganizam enquanto você digita. Veja em que situações o layout manual ainda é melhor."
     },
     "rev:mermaid:v.intro": {
-      "h": "0aab623ac335",
-      "t": "Adicionar uma etapa no meio de um fluxograma pode exigir mover as setas ao redor. **Quanto do rearranjo você pode deixar por conta do Mermaid?**"
+      "h": "4e645bbd5217",
+      "t": "Altere um diagrama no **Mermaid Live Editor** e a pré-visualização se atualiza na hora. O link da sua equipe ainda mostra o plano antigo."
     },
     "rev:mermaid:v.good[0]": {
       "h": "a5b125dc2d1c",
@@ -595,6 +595,10 @@
     "rev:mermaid:story:picture.clip.alt": {
       "h": "de45d73d615c",
       "t": "O Mermaid Live Editor com um fluxograma fictício de plano de voo de cinco nós onde abrir o menu Export destaca Download PNG ao lado de SVG, e pressionar Escape fecha o menu e restaura o editor"
+    },
+    "rev:mermaid:quickTake": {
+      "h": "1627c9deb353",
+      "t": "Escolha o **Mermaid Live Editor** para diagramas que você revisa como texto. Envie um link novo após cada alteração."
     }
   }
 }

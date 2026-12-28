@@ -53,8 +53,8 @@
       "t": "LibreCAD permet de dessiner des plans et des pièces en 2D, à échanger au format DXF et à imprimer en PDF à l’échelle. Découvrez comment les feuilles, les unités et le texte résistent à un aller-retour."
     },
     "rev:librecad:v.intro": {
-      "h": "f4bbcf337f2c",
-      "t": "Vous déplacez un mur sur un plan et renvoyez le dessin à votre client. **Toutes les feuilles seront-elles encore là** quand il l’ouvrira dans AutoCAD ?"
+      "h": "8abd6930bf6e",
+      "t": "Un plan issu de **LibreCAD** peut s’imprimer correctement tout en paraissant différent dans AutoCAD. Vérifiez les étiquettes avant de l’envoyer."
     },
     "rev:librecad:v.good[0]": {
       "h": "1d68cf3d45b4",
@@ -603,6 +603,10 @@
     "rev:librecad:story:zoom-to-detail.clip.alt": {
       "h": "308c89b95d4c",
       "t": "Plan d’étage LibreCAD d’un studio fictif. Window Zoom encadre l’îlot de cuisine et affiche sa cote 2410, puis Auto Zoom ramène au plan complet."
+    },
+    "rev:librecad:quickTake": {
+      "h": "b2b5c59e8081",
+      "t": "Utilisez **LibreCAD** pour une seule feuille dessinée à l’échelle. Gardez AutoCAD si le client a besoin d’un DWG en retour."
     }
   }
 }

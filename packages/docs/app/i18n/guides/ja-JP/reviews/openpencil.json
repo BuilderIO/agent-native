@@ -57,8 +57,8 @@
       "t": "OpenPencilならローカルのFigmaファイルを無料で編集できます。デザイン変更への対応や、プロトタイプ、プラグイン、チームライブラリが使えず困る場面をご紹介します。"
     },
     "rev:openpencil:v.intro": {
-      "h": "268ac90efe6d",
-      "t": "見出しだけを変更したい場合でも、Figmaに戻すと**ほかに何が変わるでしょうか**？"
+      "h": "0d9ca2879c0a",
+      "t": "デザインは **OpenPencil** では間違って見えても、同僚がFigmaで開くと元通りになることがあります。"
     },
     "rev:openpencil:v.good[0]": {
       "h": "0d04df1d7c84",
@@ -603,6 +603,10 @@
     "rev:openpencil:story:edit-a-figma-file.clip.alt": {
       "h": "38b187c8b51f",
       "t": "架空の Hello. タイトルが選択された全画面の OpenPencil デモキャンバスで、ダブルクリックするとタイトルが Spring launch notes are ready for everyone today に編集され、元に戻すと Hello. に復元されます"
+    },
+    "rev:openpencil:quickTake": {
+      "h": "efe6b29ef44d",
+      "t": "**OpenPencil** はアカウントなしでオフラインでデザインするために使い、画面同士をリンクするプロトタイプにはFigmaを使ってください。"
     }
   }
 }

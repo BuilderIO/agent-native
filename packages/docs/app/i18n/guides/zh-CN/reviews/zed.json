@@ -53,8 +53,8 @@
       "t": "Zed 是一款免费、开源的代码编辑器，可以运行您选择的 AI 智能体，也可以不使用智能体。编辑时无需账号。\n\nZed 有自己的扩展目录，切换前请先确认您依赖的工具是否可用。"
     },
     "rev:zed:v.intro": {
-      "h": "28fe74dd5d7c",
-      "t": "**Zed 能替代你已经用顺手的 VS Code 或 Cursor 配置吗？**"
+      "h": "d92156e4fc10",
+      "t": "如果你是在 VS Code 里浏览数据库，换到 **Zed** 可能意味着要打开另一个应用。它的扩展无法添加面板。"
     },
     "rev:zed:v.good[0]": {
       "h": "7cccb76488fd",
@@ -887,6 +887,10 @@
     "rev:zed:story:changes.clip.alt": {
       "h": "085932ece36e",
       "t": "Zed 编辑器里有一张虚构的 schedule.ts 文件，把 rounds 从 6 改成 8 并保存会点亮 git 边栏，打开 git diff 并排显示 Uncommitted Changes，然后撤销并保存恢复 rounds 6"
+    },
+    "rev:zed:quickTake": {
+      "h": "9b9a0673bc49",
+      "t": "需要内置 Python 和 TypeScript 调试时可以试试 **Zed**。你可以不用账号直接开始编辑。"
     }
   }
 }

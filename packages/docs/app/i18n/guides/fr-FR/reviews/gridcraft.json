@@ -65,8 +65,8 @@
       "t": "GridCraft est un tableur gratuit et open source qui reprend la présentation d’Excel et prend en charge les fichiers XLSX. Les macros, Power Query et les classeurs partagés sont des domaines où Excel se distingue."
     },
     "rev:gridcraft:v.intro": {
-      "h": "8b133ce783fa",
-      "t": "Quand un collègue ouvrira votre rapport de ventes dans Excel, **les totaux et la mise en forme seront-ils toujours identiques** ?"
+      "h": "9edff0e80f10",
+      "t": "Vos modifications dans **GridCraft** peuvent survivre au retour vers Excel même si la mise en page change."
     },
     "rev:gridcraft:v.good[0]": {
       "h": "9f4811d473e9",
@@ -847,6 +847,10 @@
     "rev:gridcraft:story:pivottables.clip.alt": {
       "h": "3b0f18d5a0b4",
       "t": "L’édition web GridCraft en boucle locale avec un tableau fictif Region, Month et Sales sélectionné où Insert PivotTable, cocher Region, Month et Sales et déplacer Month vers Column Labels affiche les régions par Feb, Jan et Mar totalisant 1803, puis ramener Month et annuler restaure le tableau sélectionné"
+    },
+    "rev:gridcraft:quickTake": {
+      "h": "a512f220bda9",
+      "t": "Utilisez **GridCraft** pour le travail en solo. Effacez les filtres avant de supprimer des lignes, car les lignes masquées peuvent aussi disparaître."
     }
   }
 }

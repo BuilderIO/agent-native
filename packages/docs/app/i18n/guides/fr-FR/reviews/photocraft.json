@@ -61,8 +61,8 @@
       "t": "PhotoCraft reprend la disposition, les raccourcis et la gestion des fichiers PSD de Photoshop dans un éditeur gratuit en alpha précoce, sans les plug-ins Photoshop, Remplissage génératif ni les détourages nets en un clic."
     },
     "rev:photocraft:v.intro": {
-      "h": "8b5081f0210a",
-      "t": "**Pouvez-vous remettre un PSD à un client** avec le texte, les détourages et les effets prêts pour une nouvelle retouche ?"
+      "h": "f416effbd870",
+      "t": "Notre titre **PhotoCraft** est resté modifiable dans Photoshop avec la même police et le même interlettrage. Il a aussi glissé légèrement vers la gauche."
     },
     "rev:photocraft:v.good[0]": {
       "h": "a7d9f876dda5",
@@ -755,6 +755,10 @@
     "rev:photocraft:story:removing-objects.clip.alt": {
       "h": "f8c755c8441d",
       "t": "Éditeur web PhotoCraft avec une photo de ciel synthétique où le Pinceau correcteur localisé supprime une petite tache de poussière sombre dans le ciel dégagé, puis Annuler restaure l’image d’origine avec la tache"
+    },
+    "rev:photocraft:quickTake": {
+      "h": "d70b745ea29f",
+      "t": "Essayez **PhotoCraft** pour des projets personnels avec des raccourcis Photoshop familiers. Enregistrez souvent pendant que l’application est en alpha."
     }
   }
 }

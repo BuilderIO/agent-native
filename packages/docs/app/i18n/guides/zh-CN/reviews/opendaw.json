@@ -49,8 +49,8 @@
       "t": "openDAW 是一款免费的浏览器音乐工作室，内置乐器并支持启动片段，但不支持 VST 插件，也不支持多次录音的人声合成。"
     },
     "rev:opendaw:v.intro": {
-      "h": "ee3717f2f642",
-      "t": "在浏览器中打开 openDAW，不用买任何音色，就能编出鼓点、贝斯和键盘声。**当你想录制歌手，或使用已有的合成器时**，它就要经受更严峻的考验。"
+      "h": "7ced24ff98df",
+      "t": "准备好在你的节拍上演唱了吗？**openDAW** 可在网站上录制人声，但安装版本无法访问你的麦克风。"
     },
     "rev:opendaw:v.good[0]": {
       "h": "93386c804ca7",
@@ -463,6 +463,10 @@
     "rev:opendaw:story:saving.clip.alt": {
       "h": "95be6411a97d",
       "t": "openDAW Studio 网页版应用中有个预置的鼓和贝斯项目，应用菜单高亮了用于可移植 .odb 捆绑包的 Save Bundle File to Disk，然后按 Escape 关闭菜单回到项目"
+    },
+    "rev:opendaw:quickTake": {
+      "h": "e001144e855f",
+      "t": "试试 **openDAW** 的内置乐器。依赖 VST 插件的部分请以音频形式带入。"
     }
   }
 }

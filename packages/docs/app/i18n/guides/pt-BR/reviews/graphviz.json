@@ -53,8 +53,8 @@
       "t": "O Graphviz Online é uma página gratuita que organiza um mapa de conexões a partir de uma lista digitada. Plantas, wireframes e rótulos posicionados manualmente são áreas em que o OmniGraffle se diferencia."
     },
     "rev:graphviz:v.intro": {
-      "h": "9a86a661e99f",
-      "t": "Um mapa de rotas aéreas pode virar um emaranhado de linhas. O desafio é **acompanhar uma rota pelo mapa** quando o Graphviz escolhe onde cada cidade fica."
+      "h": "3337e270ce02",
+      "t": "A rota de que precisávamos era difícil de rastrear até o **Graphviz Online** organizar as cidades em círculo."
     },
     "rev:graphviz:v.good[0]": {
       "h": "6be4e98da184",
@@ -595,6 +595,10 @@
     "rev:graphviz:perf": {
       "h": "418a4a11044a",
       "t": "**O Excalidraw foi o mais rápido no conjunto das nossas três tarefas de fluxograma.** O Graphviz Online abriu o grafo mais cedo, mas levou mais de quatro vezes o tempo dos outros dois para mudar um rótulo ou trocar o grafo. O OmniGraffle foi o mais lento para abri-lo."
+    },
+    "rev:graphviz:quickTake": {
+      "h": "44f46f902761",
+      "t": "Escolha o **Graphviz Online** quando seu diagrama começa como uma lista de conexões. Mantenha diagramas sensíveis longe de links compartilhados."
     }
   }
 }

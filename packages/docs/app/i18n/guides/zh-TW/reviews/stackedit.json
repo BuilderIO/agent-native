@@ -53,8 +53,8 @@
       "t": "StackEdit 是一款在瀏覽器中使用的免費 Markdown 編輯器，文字和完成後的頁面會並排顯示。處理長篇文件和存放在文章旁的圖片時，就能看出它和 Typora 的差異。"
     },
     "rev:stackedit:v.intro": {
-      "h": "a6c048cc66d8",
-      "t": "**面對長篇文章時，最後一段是最需要檢查的地方。**StackEdit 是一款在瀏覽器中執行的 Markdown 編輯器，成品頁面會直接顯示在文字旁，用來寫快速貼文相當方便。"
+      "h": "644037a7a1f6",
+      "t": "匯入稿件後請檢查最後一個段落。登出狀態下，**StackEdit** 把我們的長草稿截斷了。"
     },
     "rev:stackedit:v.good[0]": {
       "h": "e3017edfc008",
@@ -495,6 +495,10 @@
     "rev:stackedit:story:sync-in-stackedit.clip.alt": {
       "h": "358e406c31ae",
       "t": "登出的 StackEdit 網頁版編輯器裡有一篇虛構的 Autumn trip notes Markdown 筆記，從側邊選單開啟 Synchronize 會列出 Dropbox、GitHub、GitLab 和 Google Drive 帳戶連結且未連接任何帳戶，然後關閉即回到筆記"
+    },
+    "rev:stackedit:quickTake": {
+      "h": "22cd3e633b13",
+      "t": "短篇 Markdown 草稿請選擇 **StackEdit**。存放在檔案旁邊的圖片在匯入時不會跟過來。"
     }
   }
 }

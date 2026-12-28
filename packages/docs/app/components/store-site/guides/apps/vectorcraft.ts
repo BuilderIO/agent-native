@@ -12,6 +12,8 @@ export const vectorcraft: AppGuide = {
   id: "vectorcraft",
   name: "VectorCraft",
   path: "/apps/reviews/vectorcraft/",
+  quickTake:
+    "Try **VectorCraft** for original SVG artwork. Keep the Illustrator file handy for clients who need editable effects.",
   title: "VectorCraft review: Can it replace Illustrator in 2027?",
   intro:
     "After you build a logo or poster here, **how much of the drawing stays editable** when a client opens it in Illustrator, and is an alpha steady enough for paid work?",
@@ -39,7 +41,7 @@ export const vectorcraft: AppGuide = {
   ],
   verdict: {
     intro:
-      "After you build a logo or poster here, **how much of the drawing stays editable** when a client opens it in Illustrator, and is an alpha steady enough for paid work?",
+      "**VectorCraft** opens Illustrator artwork, but saving it back can lose layers your client needs to edit.",
     good: [
       "**We could edit an Illustrator drawing directly.** We opened the original .ai file, moved one hut and undid the move.",
       "**You can trace a photo into editable shapes.** You can also keep two designs in one file and export each separately.",

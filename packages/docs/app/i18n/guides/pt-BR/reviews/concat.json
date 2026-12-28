@@ -53,8 +53,8 @@
       "t": "O Concat é ideal para quem edita e legenda os próprios vídeos sem pagar. Continue com o CapCut se você edita no iPhone ou começa com modelos prontos."
     },
     "rev:concat:v.intro": {
-      "h": "d1e2f5567afb",
-      "t": "Grave uma narração e o Concat a transforma em legendas no seu próprio computador. O CapCut oferece modelos prontos para colocá-las. **Você conseguiria fazer sem esses modelos?**"
+      "h": "5562f3487b3c",
+      "t": "Acelere a narração no **Concat** e as legendas acompanharão. O próximo clipe pode ficar no lugar deixando uma lacuna."
     },
     "rev:concat:v.good[0]": {
       "h": "b45d0b8a2937",
@@ -599,6 +599,10 @@
     "rev:concat:story:join-clips.clip.alt": {
       "h": "5a33da67cb8e",
       "t": "Editor de desktop Concat 0.2.15 com um projeto sintético Trail-Cut onde arrastar três clipes de cor para a linha do tempo os une em sequência, mover o cursor de reprodução para o terceiro clipe mostra sua prévia completa e excluir os clipes limpa a linha do tempo de volta ao vazio"
+    },
+    "rev:concat:quickTake": {
+      "h": "2852e7f95701",
+      "t": "Experimente o beta do **Concat** em vídeos curtos que você grava por conta própria, especialmente se reutiliza um estilo de legenda."
     }
   }
 }

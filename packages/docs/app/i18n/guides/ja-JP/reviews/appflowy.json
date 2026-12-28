@@ -53,8 +53,8 @@
       "t": "Notion の使い勝手が好きでも、メモを自分のパソコンに保存したい人には AppFlowy が向いています。ワークスペースを他の人と共有しているなら、Notion を使い続けましょう。"
     },
     "rev:appflowy:v.intro": {
-      "h": "0deda29acced",
-      "t": "締め切りをずらしたり、ノート内の画像を失ったりせずに、Notionからプロジェクトを**移行できますか**？"
+      "h": "859ba16d6ba6",
+      "t": "**AppFlowy** はプロジェクトボードをあなたのコンピューターに置きます。締め切りに任せる前に、取り込んだ日付を確認してください。"
     },
     "rev:appflowy:v.good[0]": {
       "h": "b5c413de5de2",
@@ -467,6 +467,10 @@
     "rev:appflowy:story:tables-boards-and-calendars-in-appflowy.clip.alt": {
       "h": "3fa4f5268054",
       "t": "Mac 用 AppFlowy 0.16.0 の Grid テーブル表示で New Workshop tasks データベースを表示し、Board 表示に切り替えると Review、Build、Host の列が表示され、Grid に戻すとテーブルに戻ります"
+    },
+    "rev:appflowy:quickTake": {
+      "h": "b9e89ee78f4a",
+      "t": "アカウントなしのオフライン作業には **AppFlowy** を選んでください。クラウドでワークスペースを共有するには、さらに設定が必要です。"
     }
   }
 }

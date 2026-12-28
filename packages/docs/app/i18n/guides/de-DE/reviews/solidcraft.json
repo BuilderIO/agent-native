@@ -53,8 +53,8 @@
       "t": "SolidCraft ist eine kostenlose Open-Source-App für 3D-Design, mit der Sie Teile zum Drucken erstellen können. Wählen Sie SOLIDWORKS, wenn Sie native Baugruppen bearbeiten oder die Zerspanung planen müssen."
     },
     "rev:solidcraft:v.intro": {
-      "h": "4eba2327acb1",
-      "t": "Mit SolidCraft können Sie ein Bauteil skizzieren, seine Maße anpassen und es für den Druck vorbereiten. Doch **wie viel können Sie ändern**, wenn der Entwurf aus SOLIDWORKS stammt?"
+      "h": "702d71c94622",
+      "t": "Eine STEP-Datei bringt die Form eines SOLIDWORKS-Teils in **SolidCraft**, lässt die ursprünglichen Skizzen aber zurück."
     },
     "rev:solidcraft:v.good[0]": {
       "h": "ad3aebbeb887",
@@ -603,6 +603,10 @@
     "rev:solidcraft:story:inspect-a-section.clip.alt": {
       "h": "c2f9cf3ad4cd",
       "t": "SolidCraft zeigt sein eingebautes Sample-Plate-Teil, bei dem das Öffnen von Section Analysis mit 25 mm einen schraffierten Schnitt durch die zentrale Bossbohrung und beide Seitenlöcher legt, sodass jedes Loch sichtbar durchgehend offen ist, und das Schließen des Schnitts dann die massive Platte wiederherstellt"
+    },
+    "rev:solidcraft:quickTake": {
+      "h": "16341e257613",
+      "t": "Nutze **SolidCraft** für Teile, die du an einen Slicer schickst. Wähle die Desktop-App für eine direkte Verbindung."
     }
   }
 }

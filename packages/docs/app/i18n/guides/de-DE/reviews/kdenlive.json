@@ -53,8 +53,8 @@
       "t": "Kdenlive ist ein kostenloses Videobearbeitungsprogramm mit Farbrädern, Scopes und Untertiteln. Sieh dir an, was mit einer Premiere-Timeline passiert, wenn du sie dort öffnest."
     },
     "rev:kdenlive:v.intro": {
-      "h": "f8adf20dc776",
-      "t": "Der Schnitt, die Farbkorrektur, der Ton und die Untertitel für ein langes Interview können Tage dauern. **Können Sie Kdenlive ein Projekt anvertrauen, das Sie nicht verlieren dürfen**, und was passiert, wenn jemand anderes es öffnen muss?"
+      "h": "35b589eb5b74",
+      "t": "Einen Film in **Kdenlive** fertigzustellen ist einfacher, als einem Kunden ein Projekt zu übergeben, das er in Premiere wieder öffnen kann."
     },
     "rev:kdenlive:v.good[0]": {
       "h": "900e4354a47f",
@@ -643,6 +643,10 @@
     "rev:kdenlive:story:can-kdenlive-do-serious-color-work.clip.alt": {
       "h": "5273dbd57281",
       "t": "Im Lift/Gamma/Gain-Effekt von Kdenlive verschiebt das Ziehen des Gamma-Farbrads den synthetischen Vorschaoclip zu warmem Magenta, bevor er sanft zu neutral zurückkehrt"
+    },
+    "rev:kdenlive:quickTake": {
+      "h": "e15c5a663f67",
+      "t": "Versuche **Kdenlive** für Filme, die du selbst schneidest. Plane Extrazeit für automatische Untertitel ein."
     }
   }
 }

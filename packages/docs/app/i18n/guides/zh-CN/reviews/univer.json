@@ -57,8 +57,8 @@
       "t": "Univer Sheets 可在你自己的 Web 应用中嵌入免费电子表格，支持公式、排序、筛选、批注和颜色规则。Excel 文件、图表和实时编辑是付费功能，价格从每月 $99 起。"
     },
     "rev:univer:v.intro": {
-      "h": "fd2dbcee1031",
-      "t": "客户可以在你的网站报价单中调整数量。让他们**将报价单下载为 Excel 文件**要花多少钱？"
+      "h": "cc39b110b2e8",
+      "t": "客户可以在 **Univer Sheets** 中免费修改报价单。提供 Excel 下载功能则要额外付费。"
     },
     "rev:univer:v.good[0]": {
       "h": "0b20bb5c386a",
@@ -575,6 +575,10 @@
     "rev:univer:story:what-costs-extra.clip.alt": {
       "h": "a808ac6ffc46",
       "t": "本地回环中的 Univer Sheets 1.6.3 里选定了一张虚构的 Regional sales 表，右击 Quick pivot 项会打开带推断出的 Region、Month 和 Sales 字段的免费插件侧边栏，Update pivot 写出总计为 Grand Total 3,767 的汇总表，然后撤销回到原表"
+    },
+    "rev:univer:quickTake": {
+      "h": "1041f4a2ed6a",
+      "t": "想在网站里嵌入电子表格，可以选 **Univer Sheets**。如果客户需要图表，记得把付费套餐计入预算。"
     }
   }
 }

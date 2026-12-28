@@ -57,8 +57,8 @@
       "t": "O OpenClaw executa um assistente de IA em um computador que você gerencia. A versão escolhida determina se ele pode trabalhar com agendamentos."
     },
     "rev:openclaw:v.intro": {
-      "h": "fa548ce36e1f",
-      "t": "Se você quer que um assistente tenha um relatório pronto todas as manhãs, pense em **o que acontece enquanto seu laptop está suspenso**. Ao executar o OpenClaw por conta própria, você também fica responsável pelos custos dos modelos, pelas permissões e por qual edição inclui agendamentos."
+      "h": "d1f94eb4f88d",
+      "t": "Relatórios durante a noite precisam de um computador que fique acordado. A edição Agent-Native do **OpenClaw** desativa os agendamentos por completo."
     },
     "rev:openclaw:v.good[0]": {
       "h": "0b5ad8bb01c5",
@@ -687,6 +687,10 @@
     "rev:openclaw:story:browser-and-models.b[3].img[0].detail": {
       "h": "f873c1e1b69c",
       "t": "Configurações de modelos"
+    },
+    "rev:openclaw:quickTake": {
+      "h": "01473202b838",
+      "t": "Escolha o **OpenClaw** se quiser ler e editar em arquivos comuns o que seu assistente lembra."
     }
   }
 }

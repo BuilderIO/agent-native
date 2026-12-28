@@ -53,8 +53,8 @@
       "t": "PostHog ayuda a los equipos de ingeniería a seguir una caída en los registros desde un gráfico hasta una visita grabada y asignar un error a un compañero."
     },
     "rev:posthog:v.intro": {
-      "h": "db603d75daf6",
-      "t": "PostHog reúne en un mismo lugar la analítica de producto, las grabaciones de sesiones, el seguimiento de errores y las banderas de funciones. **Cuando bajan los registros, ¿puede llevarte del gráfico a la grabación de alguien que se fue?**"
+      "h": "801edeb8fb50",
+      "t": "Un embudo muestra dónde se pierden los registros. **PostHog** te permite ver una grabación de lo ocurrido en ese paso."
     },
     "rev:posthog:v.good[0]": {
       "h": "9fc986502a5a",
@@ -511,6 +511,10 @@
     "rev:posthog:story:funnels.clip.alt": {
       "h": "64de09c79a2a",
       "t": "PostHog en Linux muestra un embudo de registro ficticio. De 403 visitantes de la página principal, 42 llegaron a la página de registro y 21 se registraron. El gráfico muestra que 361 visitantes abandonaron en el primer paso. Seleccionar ese paso abre una lista de visitantes."
+    },
+    "rev:posthog:quickTake": {
+      "h": "bb34ffd974f2",
+      "t": "Estima los costos de **PostHog** Cloud según la proporción de eventos ligados a usuarios conocidos. Los eventos anónimos cuestan menos."
     }
   }
 }

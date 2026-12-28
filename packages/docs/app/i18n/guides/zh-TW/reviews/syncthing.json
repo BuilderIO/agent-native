@@ -53,8 +53,8 @@
       "t": "Syncthing 可免費同步你自己裝置之間的資料夾。兩台裝置必須同時上線，而且沒有 Dropbox 那種可傳給客戶的連結。"
     },
     "rev:syncthing:v.intro": {
-      "h": "1b65cbd99867",
-      "t": "**您能否離開 Dropbox，同時在電腦關機時依然存取您的檔案？**如果客戶需要在瀏覽器中開啟連結，請保留 Dropbox。"
+      "h": "7b12492c42d3",
+      "t": "太早合上筆記型電腦，桌上型電腦上可能還留著昨天的草稿。**Syncthing** 需要兩台電腦同時線上。"
     },
     "rev:syncthing:v.good[0]": {
       "h": "c803e199c7c8",
@@ -591,6 +591,10 @@
     "rev:syncthing:story:can-two-people-edit-the-same-file.b[3].img[0].detail": {
       "h": "d053d72a81a0",
       "t": "最近的變更"
+    },
+    "rev:syncthing:quickTake": {
+      "h": "61931a1fc8cc",
+      "t": "如果想在誤刪後還有退路，請在 **Syncthing** 裡開啟版本管理。刪除同樣會同步。"
     }
   }
 }

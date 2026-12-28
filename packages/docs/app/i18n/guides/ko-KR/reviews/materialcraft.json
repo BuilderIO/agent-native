@@ -53,8 +53,8 @@
       "t": "MaterialCraft는 슬라이더로 조정할 수 있는 블록을 연결해 반복되는 3D 재질을 만들고 완성된 이미지를 렌더링합니다. 다른 앱으로 넘길 수 없는 부분을 확인해 보세요."
     },
     "rev:materialcraft:v.intro": {
-      "h": "403f68a71d47",
-      "t": "팀원이 돌담은 마음에 들어 하지만 틈을 더 좁히고 싶어 합니다. **직접 간격을 조정할 수 있을까요**, 아니면 텍스처 세트를 다시 보내야 할까요?"
+      "h": "2656a87e95fa",
+      "t": "슬라이더 하나로 **MaterialCraft** 벽의 돌을 작게 만들 수 있습니다. Designer에서 그 변경을 편집 가능하게 유지하는 건 더 어렵습니다."
     },
     "rev:materialcraft:v.good[0]": {
       "h": "cdd0e17d9cd3",
@@ -427,6 +427,10 @@
     "rev:materialcraft:story:check-the-finish.clip.alt": {
       "h": "6362c5e6a3e8",
       "t": "MaterialCraft의 Atomic 샘플 그래프와 Rounded cube 3D 미리보기. Base Color를 구리색으로 설정하고 Metalness를 1로 높이면 흰색 정육면체가 점무늬 양각이 있는 광택 금속 구리로 바뀌고, 모서리의 하이라이트가 드러나도록 3D 보기가 기울어진 뒤 설정이 다시 흰색 마감으로 돌아갑니다."
+    },
+    "rev:materialcraft:quickTake": {
+      "h": "4d02b8374ea5",
+      "t": "계정 없이 브라우저에서 **MaterialCraft** 프로젝트를 공유하세요. 미세한 텍스처가 오류를 일으킬 수 있으니 세부 패턴은 일찍 시험하세요."
     }
   }
 }

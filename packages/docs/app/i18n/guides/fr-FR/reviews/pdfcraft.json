@@ -53,8 +53,8 @@
       "t": "PdfCraft est un éditeur PDF gratuit pour combiner des fichiers, réorganiser des pages et remplir des formulaires. Lors de notre test, la modification d’un mot a décalé la mise en page, et du texte masqué a subsisté après le masquage."
     },
     "rev:pdfcraft:v.intro": {
-      "h": "e7024fa510b2",
-      "t": "Si vous masquez le nom d’un client dans un PDF, **quelqu’un peut-il encore le retrouver dans le fichier** ?"
+      "h": "c7fb8ae40e67",
+      "t": "Un lecteur d’écran peut encore lire un nom depuis une description d’image après l’avoir noirci dans **PdfCraft**."
     },
     "rev:pdfcraft:v.good[0]": {
       "h": "c331458b2852",
@@ -635,6 +635,10 @@
     "forms": {
       "h": "baf2be633c1c",
       "t": "PdfCraft web 0.23.2 Remplir et signer sur un formulaire fictif WorkshopPermit.pdf où saisir un nom, une adresse, une date et une signature tapée inventés dans les quatre champs du formulaire remplit le formulaire vierge, puis annuler vide chaque champ"
+    },
+    "rev:pdfcraft:quickTake": {
+      "h": "f85201d4a444",
+      "t": "Utilisez **PdfCraft** pour trier des pages et remplir des formulaires. Choisissez un autre outil pour masquer des informations sensibles."
     }
   }
 }

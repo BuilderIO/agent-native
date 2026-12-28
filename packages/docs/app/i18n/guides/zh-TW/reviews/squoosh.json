@@ -57,8 +57,8 @@
       "t": "Squoosh 可讓您在瀏覽器中縮小照片，並在儲存前查看細節損失了多少。TinyPNG 每次免費使用最多可處理 20 張圖片。"
     },
     "rev:squoosh:v.intro": {
-      "h": "b2c40a3dc687",
-      "t": "不把照片上傳到別人的伺服器，**照片最多能縮小到什麼程度**，才不會讓細節變得模糊？手動調整每張圖片，值得放棄 TinyPNG 的批次處理佇列嗎？"
+      "h": "485320329620",
+      "t": "照片變小會遺失多少細節？**Squoosh** 讓您在儲存前拿邊緣和原圖對照檢查。"
     },
     "rev:squoosh:v.good[0]": {
       "h": "dbc449ba50f8",
@@ -603,6 +603,10 @@
     "rev:squoosh:story:many-images.clip.alt": {
       "h": "210106433da1",
       "t": "本機 loopback 中的 Squoosh Batch 工作區裡有其內建的兩張示範 JPEG panda-photo.jpg 和 artwork-scan.jpg，批次清單從 5.71 MB 變為 1.25 MB，開啟 Compare 再返回會保留結果，然後單擊 Save all JPEGs 會下載它們，之後工作區即恢復"
+    },
+    "rev:squoosh:quickTake": {
+      "h": "60506a41c3f6",
+      "t": "值得親手調整的單張圖片請用 **Squoosh**。處理整個資料夾時 TinyPNG 更容易。"
     }
   }
 }

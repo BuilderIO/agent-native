@@ -53,8 +53,8 @@
       "t": "Syncthing 可以免费在你自己的设备之间同步文件夹。两台设备需要同时联网，而且它没有 Dropbox 那种可以发给客户的链接。"
     },
     "rev:syncthing:v.intro": {
-      "h": "1b65cbd99867",
-      "t": "**离开 Dropbox 后，电脑关机时你还能访问自己的文件吗？** 如果客户需要直接在浏览器里打开链接，还是继续用 Dropbox 吧。"
+      "h": "7b12492c42d3",
+      "t": "太早合上笔记本，台式电脑上可能还留着昨天的草稿。**Syncthing** 需要两台电脑同时在线。"
     },
     "rev:syncthing:v.good[0]": {
       "h": "c803e199c7c8",
@@ -591,6 +591,10 @@
     "rev:syncthing:story:can-two-people-edit-the-same-file.b[3].img[0].detail": {
       "h": "d053d72a81a0",
       "t": "最近的更改"
+    },
+    "rev:syncthing:quickTake": {
+      "h": "61931a1fc8cc",
+      "t": "如果想在误删后还有退路，请在 **Syncthing** 里开启版本管理。删除同样会同步。"
     }
   }
 }

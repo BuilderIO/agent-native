@@ -53,8 +53,8 @@
       "t": "DBeaver Community는 여러 데이터베이스를 한 창에서 다룰 수 있는 무료 SQL 편집기입니다. 테이블 간 관계를 선으로 보여 주고, 변경 사항을 실행하기 전에 SQL로 미리 확인할 수 있습니다. 여러 쿼리에서 열 이름을 바꾸려면 주의가 필요하고, 쿼리 결과 차트는 유료 기능입니다."
     },
     "rev:dbeaver:v.intro": {
-      "h": "90634b1adca6",
-      "t": "실시간 데이터베이스의 셀 하나를 변경했습니다. 저장하기 전에 **DBeaver가 실행할 SQL을 확인할 수 있을까요**?"
+      "h": "1b4058f89bd2",
+      "t": "**DBeaver**가 멈춘 것처럼 보여도 쿼리는 이미 끝났을 수 있습니다. 큰 결과는 표시되는 데 시간이 걸릴 수 있습니다."
     },
     "rev:dbeaver:v.good[0]": {
       "h": "07918c6c7162",
@@ -927,6 +927,10 @@
     "rev:dbeaver:st:database-diagram.clip.alt": {
       "h": "cdb50637fefe",
       "t": "왼쪽에 펼쳐진 세 테이블 라이브러리 데이터베이스가 있는 DBeaver Community에서 새 다이어그램을 만들면 chapters, books, authors를 열과 외래 키 선으로 연결하는 ER 다이어그램이 열리고, 탭을 닫으면 시작 화면으로 돌아갑니다"
+    },
+    "rev:dbeaver:quickTake": {
+      "h": "919dd00cea1b",
+      "t": "**DBeaver** Community로 익숙하지 않은 데이터베이스를 무료로 살펴보세요. 열 이름을 바꾸기 전에 저장된 SQL에서 참조를 확인하세요."
     }
   }
 }

@@ -49,8 +49,8 @@
       "t": "FilmCraftは、Premiere風のタイムラインを備えた無料の動画編集ソフトです。既存の編集データ、SRT字幕、4K書き出しにどこまで対応できるかをご紹介します。"
     },
     "rev:filmcraft:v.intro": {
-      "h": "5beddb549546",
-      "t": "編集中にクリップが見つからないとわかるのは困ります。FilmCraftで開いたとき、**すでに着手したプロジェクトはどうなるでしょうか**？また、カメラの録画形式を読み込めますか？"
+      "h": "0743c6f70b58",
+      "t": "**FilmCraft** で Premiere のタイムラインを開くのは始まりにすぎませんでした。映像を手作業でつなぎ直す必要がありました。"
     },
     "rev:filmcraft:v.good[0]": {
       "h": "7829ba891c3d",
@@ -627,6 +627,10 @@
     "rev:filmcraft:story:color.clip.alt": {
       "h": "fcaa9982435d",
       "t": "FilmCraft のカラーグレーディングワークスペースで、山の風景を映した Dawn.mp4 の「Basic Correction Temperature (-55.2)」を調整。リアルタイムの RGB Parade スコープも表示されています。"
+    },
+    "rev:filmcraft:quickTake": {
+      "h": "46930753380c",
+      "t": "編集可能な字幕が必要なら **FilmCraft** で新しいカットを始めてください。Get は Mac アプリとは別に示されたウェブ版をインストールします。"
     }
   }
 }

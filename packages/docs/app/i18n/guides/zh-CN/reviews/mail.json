@@ -53,8 +53,8 @@
       "t": "Agent-Native Mail 将多个 Gmail 账户集中到一个以键盘为先的收件箱中，并能一次搜索所有账户。看看它与 Gmail 并排时能处理什么。"
     },
     "rev:mail:v.intro": {
-      "h": "b2299bd97106",
-      "t": "在电脑上，Gmail 把多个账户分散在不同的标签页中，许多快捷键默认关闭。**一个以键盘为先的收件箱能否一次处理多个 Gmail 账户，还是说你仍然需要 Gmail 在旁边配合？**"
+      "h": "923274ca1ed6",
+      "t": "**Agent-Native Mail** 在你的电脑上把 Gmail 账号放在一起。手机提醒仍然需要 Gmail。"
     },
     "rev:mail:v.good[0]": {
       "h": "d01a08b8a55b",
@@ -423,6 +423,10 @@
     "rev:mail:story:keyboard-triage.clip.alt": {
       "h": "40b6883c2cf5",
       "t": "虚构账号的 Agent-Native Mail 收件箱中，按 j 通过键盘在收件箱向下移动，按 h 打开 Remind me 菜单并高亮显示下周，按 Escape 关闭菜单回到收件箱"
+    },
+    "rev:mail:quickTake": {
+      "h": "d49155e367fa",
+      "t": "想在多个收件箱间使用键盘快捷键，请试试 **Agent-Native Mail**。这个 alpha 版本需要联网。"
     }
   }
 }

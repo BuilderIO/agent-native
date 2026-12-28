@@ -57,8 +57,8 @@
       "t": "Ghostty ist ein kostenloses Terminal mit Tabs, geteilten Bereichen und Suche. Erfahren Sie, wie es sich bei alltäglichen Befehlen und Team-Workflows mit Warp vergleicht."
     },
     "rev:ghostty:v.intro": {
-      "h": "082c5656ceaf",
-      "t": "**Wenn ein Befehl in einem langen Log fehlschlägt, wie finden Sie ihn und geben ihn weiter?** Warp bietet mehr Hilfe beim Schreiben von Befehlen und beim Teilen der Ergebnisse mit Teamkollegen."
+      "h": "a2da5deda771",
+      "t": "**Ghostty** hebt jeden sichtbaren Treffer in einem Log hervor. Welchen Befehl du als Nächstes versuchen willst, musst du selbst herausfinden."
     },
     "rev:ghostty:v.good[0]": {
       "h": "83a7d15fd1de",
@@ -643,6 +643,10 @@
     "rev:ghostty:story:one-result.b[1].img[0].alt": {
       "t": "Ghostty 1.4.0-Terminal mit drei synthetischen Befehlen an fieldnotes-Prompts, bei dem nur die drei Ausgabezeilen des zweiten Befehls nach Command-Dreifachklick hervorgehoben sind, während Befehlszeile, Prompts und benachbarte Ausgaben unmarkiert bleiben",
       "h": "8677792ab28b"
+    },
+    "rev:ghostty:quickTake": {
+      "h": "22054268c8e5",
+      "t": "Probiere **Ghostty** als Mac-Terminal mit Dropdown-Tastenkombination. Unter Linux musst du Pane-Layouts nach dem Wiederöffnen neu aufbauen."
     }
   }
 }

@@ -53,8 +53,8 @@
       "t": "TextureCraft ist eine kostenlose Open-Source-App zum Bemalen von 3D-Modellen und hat einen ähnlichen Aufbau wie Painter: Materialien links, das Modell in der Mitte und Ebenen rechts. Einen SPP-Reader gibt es nicht. Gemeinsame Painter-Projekte bleiben also in Painter."
     },
     "rev:texturecraft:v.intro": {
-      "h": "8b9ecab6fb71",
-      "t": "Wenn Sie mitten in der Bearbeitung eines Modells in Painter sind, hängt der Wechsel zu TextureCraft davon ab, **dass Ihre Ebenen und Masken bearbeitbar bleiben**."
+      "h": "d76186bcd725",
+      "t": "**TextureCraft** kann aus Painter exportierte Texturen verwenden. Für Korrekturen an den ursprünglichen Ebenen brauchst du weiterhin Painter."
     },
     "rev:texturecraft:v.good[0]": {
       "h": "b3e6ff7d76fc",
@@ -499,6 +499,10 @@
     "rev:texturecraft:story:game-textures.clip.alt": {
       "h": "5ed29f06f67e",
       "t": "In TextureCraft listet Budget maps, wie viel Speicher die Texturkarten einer Vase aus Ziegelstein und ihres Ständers benötigen. Die Wahl komprimierter Formate ohne Mip-Ebenen senkt die Gesamtmenge von 29.33 MB auf 7 MB. Dann schließt sich das Fenster."
+    },
+    "rev:texturecraft:quickTake": {
+      "h": "1e9a4751ec88",
+      "t": "Bei einem neuen Projekt in **TextureCraft** kannst du auf der flachen Textur malen und jeden Strich am Modell sehen."
     }
   }
 }

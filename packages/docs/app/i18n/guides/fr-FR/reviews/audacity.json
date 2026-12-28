@@ -49,8 +49,8 @@
       "t": "Audacity convient aux personnes qui enregistrent et nettoient des voix et veulent arrêter de payer. Gardez Audition si vous traitez les fichiers par dossier ou échangez des sessions."
     },
     "rev:audacity:v.intro": {
-      "h": "1e6f2b06dabb",
-      "t": "Audacity nettoie un enregistrement vocal approximatif, atténue le ventilateur en arrière-plan et vous fournit un MP3. Si vous payez Audition chaque mois, **pourrait-il gérer votre émission la plus longue et votre enregistrement le plus bruyant ?**"
+      "h": "e0816f413663",
+      "t": "Une pause dans une entrevue donne à **Audacity** un échantillon du bruit du ventilateur à réduire dans tout l’enregistrement."
     },
     "rev:audacity:v.good[0]": {
       "h": "90dc46e799c5",
@@ -515,6 +515,10 @@
     "rev:audacity:story:voice-and-music.b[2].img[0].detail": {
       "h": "465045299b29",
       "t": "Enveloppe de volume"
+    },
+    "rev:audacity:quickTake": {
+      "h": "188fc95826e8",
+      "t": "Choisissez **Audacity** pour monter des entrevues. Audition vous sauve si vous appliquez les mêmes effets à tout un dossier."
     }
   }
 }

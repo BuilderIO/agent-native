@@ -53,8 +53,8 @@
       "t": "Kdenlive는 컬러 휠, 스코프, 자막을 갖춘 무료 동영상 편집기입니다. Premiere 타임라인을 열면 어떻게 되는지 확인해 보세요."
     },
     "rev:kdenlive:v.intro": {
-      "h": "f8adf20dc776",
-      "t": "긴 인터뷰를 편집하고 색을 보정하고 믹싱하고 자막을 넣는 데 며칠이 걸립니다. **잃어버릴 수 없는 프로젝트를 Kdenlive에 맡겨도 될까요**? 다른 사람이 열어야 할 때는 어떻게 될까요?"
+      "h": "35b589eb5b74",
+      "t": "**Kdenlive**에서 영화를 완성하는 편이 고객이 Premiere에서 다시 열 프로젝트를 건네는 것보다 쉽습니다."
     },
     "rev:kdenlive:v.good[0]": {
       "h": "900e4354a47f",
@@ -643,6 +643,10 @@
     "rev:kdenlive:story:can-kdenlive-do-serious-color-work.clip.alt": {
       "h": "5273dbd57281",
       "t": "Kdenlive의 Lift/Gamma/Gain 효과에서 Gamma 색상 휠을 드래그하면 합성 미리보기 클립이 따뜻한 마젠타 쪽으로 이동했다가 부드럽게 중립으로 돌아옵니다"
+    },
+    "rev:kdenlive:quickTake": {
+      "h": "e15c5a663f67",
+      "t": "직접 편집하는 영화에는 **Kdenlive**를 시험해 보세요. 자동 자막을 위해 추가 설정 시간을 두세요."
     }
   }
 }

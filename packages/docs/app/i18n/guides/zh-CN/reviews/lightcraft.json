@@ -57,8 +57,8 @@
       "t": "LightCraft 的布局让人感觉很熟悉，和 Lightroom 类似。我们测试的网页版在导出大型 RAW 文件时崩溃了，因此目前已暂停 Get。"
     },
     "rev:lightcraft:v.intro": {
-      "h": "c7115694f7b2",
-      "t": "把一组照片从 Lightroom 迁出，不只是打开 RAW 文件。你还需要为客户保留**一致的色彩和原尺寸导出**。"
+      "h": "a1eff1c18d05",
+      "t": "如果 Lightroom 预设依赖某个 Adobe 配置文件，它在 **LightCraft** 里可能产生不同的颜色。"
     },
     "rev:lightcraft:v.good[0]": {
       "h": "ef3a42ccd28d",
@@ -867,6 +867,10 @@
     "rev:lightcraft:story:develop-and-export.b[8].img[0].detail": {
       "h": "4ce2a4a515e5",
       "t": "图库备份"
+    },
+    "rev:lightcraft:quickTake": {
+      "h": "e60e07263823",
+      "t": "**LightCraft** 的获取已暂停，因为大型 RAW 导出让 alpha 版崩溃了。我们的测试里，小批量运行正常。"
     }
   }
 }

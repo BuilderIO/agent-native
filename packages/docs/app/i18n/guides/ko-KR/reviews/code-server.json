@@ -53,8 +53,8 @@
       "t": "VS Code (OSS)는 기존 프로젝트를 Agent-Native에서 열 수 있지만, 확장 프로그램 카탈로그에 Microsoft의 인기 도구 일부가 없습니다."
     },
     "rev:code-server:v.intro": {
-      "h": "3480c402e61e",
-      "t": "**기존에 쓰던 확장 프로그램과 설정이 VS Code (OSS)에서도 익숙하게 잘 맞을까요?**"
+      "h": "53b3c743d251",
+      "t": "단축키는 **VS Code (OSS)**를 따라올 수 있습니다. Microsoft 확장 기능 일부는 남겨두어야 할 수도 있습니다."
     },
     "rev:code-server:v.good[0]": {
       "h": "da67e840fbf0",
@@ -911,6 +911,10 @@
     "rev:code-server:story:extensions.clip.alt": {
       "h": "277cf364b4cb",
       "t": "루프백의 code-server 4.151.0에서 합성 pricing.ts 워크스페이스가 열려 있는 가운데 Extensions 사이드바 검색 @id:python.vscode-pylance가 No extensions found를 표시하고, 검색을 지우면 Explorer와 pricing.ts로 복원됩니다"
+    },
+    "rev:code-server:quickTake": {
+      "h": "96b80f33c863",
+      "t": "여러 기기에서 접속하려면 **VS Code (OSS)**를 직접 호스팅하세요. 방문자가 호스트에서 명령을 실행할 수 있으므로 그 접근을 보호하세요."
     }
   }
 }

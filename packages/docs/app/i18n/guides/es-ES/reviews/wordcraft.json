@@ -53,8 +53,8 @@
       "t": "WordCraft es un procesador de textos gratuito con las pestañas, los estilos y las herramientas de revisión de Word, pensado para documentos que escribes y editas por tu cuenta. No puede ejecutar macros de Word ni editar documentos en directo con otras personas."
     },
     "rev:wordcraft:v.intro": {
-      "h": "dcb555325b3b",
-      "t": "Si un informe tiene tablas e imágenes, **¿seguirán coincidiendo los números de página** cuando un compañero lo abra en Word?"
+      "h": "5f66150bdb9c",
+      "t": "Las tablas largas alargaron nuestro documento de presupuesto varias páginas en un PDF creado con la herramienta de línea de comandos de **WordCraft**."
     },
     "rev:wordcraft:v.good[0]": {
       "h": "ce9bb7a76d4a",
@@ -767,6 +767,10 @@
     "rev:wordcraft:story:long-documents.clip.alt": {
       "h": "40d9ecb51e45",
       "t": "WordCraft web 0.21.0 con un informe ficticio Winter Light Archive donde References y Table of Contents construye una tabla de contenido Automatic Table 1 desde los encabezados al principio del documento, y luego deshacer la quita de vuelta a la vista inicial"
+    },
+    "rev:wordcraft:quickTake": {
+      "h": "016a3d1f4058",
+      "t": "Usa **WordCraft** para borradores en solitario. Guarda antes de recargar la edición web porque no hay historial de versiones al que recurrir."
     }
   }
 }

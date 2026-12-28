@@ -53,8 +53,8 @@
       "t": "LibreCAD 可用于绘制 2D 平面图和零件图，并以 DXF 格式交换，也可以打印成按比例缩放的 PDF 图纸。看看图纸布局、单位和文字在往返转换后是否保持完整。"
     },
     "rev:librecad:v.intro": {
-      "h": "f4bbcf337f2c",
-      "t": "你在平面图中移动了一面墙，再把图纸发回给客户。客户用 AutoCAD 打开时，**所有图纸页都会保留吗？**"
+      "h": "8abd6930bf6e",
+      "t": "**LibreCAD** 的平面图可能打印正确，却在 AutoCAD 里看起来不同。在发送前请检查标签。"
     },
     "rev:librecad:v.good[0]": {
       "h": "1d68cf3d45b4",
@@ -603,6 +603,10 @@
     "rev:librecad:story:zoom-to-detail.clip.alt": {
       "h": "308c89b95d4c",
       "t": "一个虚构工作室的 LibreCAD 平面图。Window Zoom 框住厨房岛，显示其 2410 的尺寸，然后 Auto Zoom 返回完整平面图。"
+    },
+    "rev:librecad:quickTake": {
+      "h": "b2b5c59e8081",
+      "t": "单张按比例绘制的图纸请用 **LibreCAD**。若客户需要 DWG 文件，则保留 AutoCAD。"
     }
   }
 }

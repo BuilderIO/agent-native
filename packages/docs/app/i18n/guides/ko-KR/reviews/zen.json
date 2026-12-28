@@ -57,8 +57,8 @@
       "t": "Zen은 Arc처럼 탭을 스페이스로 묶습니다. Zen에 따르면 가져오기 도구는 고정하지 않은 탭을 건너뜁니다."
     },
     "rev:zen:v.intro": {
-      "h": "1f69c413e961",
-      "t": "**Zen이 Arc의 스페이스에서 일하던 방식을 되살려 줄까요?** 릴리스 노트와 코드에는 폴더와 고정 탭을 가져오는 방법이 설명되어 있습니다. 가져오기 기능은 직접 시도해 보지 못했습니다.\n\n고정하지 않은 링크는 따로 저장해 두고, Chrome 확장 프로그램의 Firefox 버전을 찾아보세요."
+      "h": "bb7113b596da",
+      "t": "**Zen**에 따르면 Arc에서 고정하지 않은 탭은 가져오지 않습니다. 직접 확인하지 못했으니 먼저 해당 링크를 저장하세요."
     },
     "rev:zen:v.good[0]": {
       "h": "fc849e9abf32",
@@ -635,6 +635,10 @@
     "rev:zen:story:can-i-see-two-pages-at-once.clip.alt": {
       "h": "202d26596fd1",
       "t": "루프백으로 제공되는 가상의 로컬 Studio schedule 및 Session notes 샘플 페이지가 있는 Mac용 Zen Browser 1.27.1b에서 notes 탭을 마우스 오른쪽 버튼으로 클릭해 Add Split View를 선택하면 기본 Zen 분할 보기에서 Session notes가 왼쪽, Studio schedule이 오른쪽에 나타나고, notes 창을 닫고 notes 탭을 다시 열면 단일 페이지로 복원됩니다"
+    },
+    "rev:zen:quickTake": {
+      "h": "c0bbb160bf00",
+      "t": "프로젝트마다 별도 공간이 필요하다면 **Zen**을 선택하세요. 탭은 옆에 고정돼 있어 위로 옮길 수 없습니다."
     }
   }
 }

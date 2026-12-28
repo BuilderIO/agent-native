@@ -11,6 +11,8 @@ export const notecraft: AppGuide = {
   id: "notecraft",
   name: "NoteCraft",
   path: "/apps/reviews/notecraft/",
+  quickTake:
+    "Choose **NoteCraft** for personal notes in desktop folders. Keep a shared notebook elsewhere.",
   title: "NoteCraft review: can it replace OneNote?",
   description:
     "NoteCraft’s desktop app saves notes in ordinary folders. We tried moving five OneNote notebooks and checked what happened to pictures, handwriting and page dates.",
@@ -41,7 +43,7 @@ export const notecraft: AppGuide = {
   originalLead: "/store-preview/guides/onenote/official-onenote.webp",
   verdict: {
     intro:
-      "NoteCraft lets you arrange text, pictures and sketches anywhere on a notebook page. Can you **keep a copy you can read outside the app**?",
+      "Highlights on the wrong line can change a note’s meaning. Check pen marks after importing into **NoteCraft**.",
     good: [
       "**You can bring in OneNote notebooks.** The import tool converted every notebook we tried but flagged missing pictures or files in some, so keep the originals.",
       "**You can type anywhere on the page.** Text sits in movable boxes alongside pictures, with notebooks, sections and the ribbon where OneNote users expect them.",

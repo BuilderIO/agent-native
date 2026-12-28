@@ -53,8 +53,8 @@
       "t": "WordCraft は、Word のタブ、スタイル、校閲ツールを備えた無料のワープロです。自分で作成・編集する文書に向いています。Word のマクロは実行できず、同僚とリアルタイムで共同編集することもできません。"
     },
     "rev:wordcraft:v.intro": {
-      "h": "dcb555325b3b",
-      "t": "レポートに表や画像がある場合、同僚がWordで開いても**ページ番号はずれないでしょうか**？"
+      "h": "5f66150bdb9c",
+      "t": "長い表により、**WordCraft** のコマンドラインツールで作成した PDF では予算書が数ページ伸びました。"
     },
     "rev:wordcraft:v.good[0]": {
       "h": "ce9bb7a76d4a",
@@ -767,6 +767,10 @@
     "rev:wordcraft:story:long-documents.clip.alt": {
       "h": "40d9ecb51e45",
       "t": "架空の Winter Light Archive Report を表示する WordCraft ウェブ 0.21.0 で、References と Table of Contents がドキュメント冒頭の見出しから Automatic Table 1 目次を構築し、元に戻すと消えて元の表示に戻ります"
+    },
+    "rev:wordcraft:quickTake": {
+      "h": "016a3d1f4058",
+      "t": "**WordCraft** は単独の下書きに使ってください。ウェブ版を再読み込みする前に保存してください。元に戻せるバージョン履歴がないためです。"
     }
   }
 }

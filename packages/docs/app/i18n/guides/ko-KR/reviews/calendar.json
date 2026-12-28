@@ -53,8 +53,8 @@
       "t": "Agent-Native Calendar는 Google Calendar 위에 다중 계정 계획, 시간 슬롯 찾기, 예약 링크를 추가합니다. 무엇을 추가하는지, Google Calendar가 어디에서 이기는지 확인하세요."
     },
     "rev:calendar:v.intro": {
-      "h": "44d0cd8a65a5",
-      "t": "Google Calendar는 이미 모든 개인 계정에 휴대폰 앱과 무료 예약 페이지 하나를 제공합니다. **Agent-Native Calendar가 일상적인 주간 계획과 예약 링크를 위해 두 번째 탭을 들일 만큼 충분한 것을 추가합니까, 아니면 Google Calendar가 이미 여러분의 한 주를 커버합니까?**"
+      "h": "9b97c60ed3f6",
+      "t": "시간대를 넘나들며 일정을 잡고 있나요? **Agent-Native Calendar**는 두 도시의 시계를 나란히 보여주고 이벤트를 Google Calendar에 둡니다."
     },
     "rev:calendar:v.good[0]": {
       "h": "6c04f3692d0e",
@@ -503,6 +503,10 @@
     "rev:calendar:story:week-planning.clip.alt": {
       "h": "5e64d4eab2a2",
       "t": "Agent-Native Calendar에서 주간 격자 위에 ‘Orchid 30’ 검색 창이 열립니다. 검색을 닫으면 같은 주가 다시 표시됩니다."
+    },
+    "rev:calendar:quickTake": {
+      "h": "a220dc4c2619",
+      "t": "책상에서 계획할 때는 **Agent-Native Calendar**를 사용하세요. 전화 알림과 반복 일정 가져오기는 Google Calendar에 남겨두세요."
     }
   }
 }

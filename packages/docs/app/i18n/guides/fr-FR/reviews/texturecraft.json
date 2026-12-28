@@ -53,8 +53,8 @@
       "t": "TextureCraft est une application gratuite et open source pour peindre des modèles 3D. Son interface reprend celle de Painter : les matériaux à gauche, votre modèle au centre et les calques à droite. Elle ne peut pas lire les fichiers SPP, donc les projets Painter partagés restent dans Painter."
     },
     "rev:texturecraft:v.intro": {
-      "h": "8b9ecab6fb71",
-      "t": "Quand vous avez commencé à peindre un modèle dans Painter, passer à TextureCraft dépend de votre capacité à **garder vos calques et masques modifiables**."
+      "h": "d76186bcd725",
+      "t": "**TextureCraft** accepte les textures exportées depuis Painter. Pour retoucher les calques d’origine, il vous faudra toujours Painter."
     },
     "rev:texturecraft:v.good[0]": {
       "h": "b3e6ff7d76fc",
@@ -499,6 +499,10 @@
     "rev:texturecraft:story:game-textures.clip.alt": {
       "h": "5ed29f06f67e",
       "t": "Dans TextureCraft, Budget maps liste la mémoire nécessaire pour les textures d'un vase en briques et de son support. Choisir des formats compressés sans niveaux mip fait passer le total de 29.33 MB à 7 MB. La fenêtre se ferme ensuite."
+    },
+    "rev:texturecraft:quickTake": {
+      "h": "1e9a4751ec88",
+      "t": "Partez de zéro dans **TextureCraft** pour peindre sur une texture à plat et voir chaque coup de pinceau sur le modèle."
     }
   }
 }
