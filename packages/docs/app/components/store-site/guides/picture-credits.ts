@@ -971,8 +971,6 @@ note(
   "/store-preview/guides/designcraft/designcraft-print-pdf.webp",
   "/store-preview/guides/immich/immich-share-an-album.mp4",
   "/store-preview/guides/immich/immich-share-an-album.webp",
-  "/store-preview/guides/granola/meetily-import-audio.mp4",
-  "/store-preview/guides/granola/meetily-import-audio.webp",
   "/store-preview/guides/photocraft/photocraft-removing-objects.mp4",
   "/store-preview/guides/photocraft/photocraft-removing-objects.webp",
   "/store-preview/guides/mail/mail-keyboard-triage.mp4",
