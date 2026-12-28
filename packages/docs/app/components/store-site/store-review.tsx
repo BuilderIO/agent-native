@@ -245,10 +245,7 @@ export function StoreReview({
   }
   const products = [own, originalProduct];
   return (
-    <div
-      data-guide-motion=""
-      className="builder-brand-tokens font-[family-name:var(--b-font-sans)] text-[var(--b-text-primary)]"
-    >
+    <div className="builder-brand-tokens font-[family-name:var(--b-font-sans)] text-[var(--b-text-primary)]">
       <PageSection gridLines="edges" className="overflow-clip!">
         <GridInner className="flex flex-col gap-12 px-[var(--b-hero-px)] py-[var(--spacing-12)] md:gap-16">
           <header className={heroGrid(hero.length)}>

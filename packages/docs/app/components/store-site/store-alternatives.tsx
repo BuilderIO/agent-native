@@ -2018,10 +2018,7 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
 export function StoreAlternatives({ page }: { page: Page }) {
   const guide = alternatives.find((item) => item.path === page.path);
   return (
-    <div
-      data-guide-motion={guide ? "" : undefined}
-      className="builder-brand-tokens font-[family-name:var(--b-font-sans)] text-[var(--b-text-primary)]"
-    >
+    <div className="builder-brand-tokens font-[family-name:var(--b-font-sans)] text-[var(--b-text-primary)]">
       <PageSection gridLines="edges" className="overflow-clip!">
         <GridInner className={panel}>
           {guide ? <Guide guide={guide} page={page} /> : <Hub page={page} />}
