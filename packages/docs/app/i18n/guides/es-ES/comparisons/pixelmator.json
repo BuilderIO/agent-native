@@ -749,8 +749,32 @@
       "t": "GitHub, 2026"
     },
     "cmp:pixelmator:speed[PhotoCraft]": {
-      "h": "d555a19bb504",
-      "t": "Cronometramos la apertura, la exportación a PNG y el guardado en PSD frente a Compositor en un Mac M4 con un PSD en capas de 604 MB. PhotoCraft no pudo abrir el archivo más grande que usamos para Pixelmator Pro, así que no los cronometramos directamente."
+      "h": "5b934bb12fde",
+      "t": "Cronometramos la apertura, la exportación a PNG y el guardado en PSD frente a Compositor en un M4 Mac con un PSD por capas de 604 MB. PhotoCraft no pudo abrir el archivo más grande en la prueba principal de Pixelmator Pro."
+    },
+    "cmp:pixelmator:add[0].scope": {
+      "h": "d29af73a8ecd",
+      "t": "Tres rondas en un M5 Mac · 27 de diciembre de 2026"
+    },
+    "cmp:pixelmator:add[0].summary": {
+      "h": "fc19d0952dd4",
+      "t": "PhotoCraft exportó el PNG completo más rápido. Compositor guardó el PSD por capas más rápido. Estos resultados son independientes de las calificaciones principales."
+    },
+    "cmp:pixelmator:add[0].method": {
+      "h": "57e32749c31c",
+      "t": "Abrimos el mismo PSD de tres capas en un M5 Mac con 48 GB de memoria y macOS 27.2. La apertura incluía seleccionar otra capa y confirmar el aviso de memoria de PhotoCraft. Contamos el trabajo desde el cuadro de diálogo de guardado hasta el último cambio en el archivo. Los nueve PSD guardados se volvieron a abrir con sus tres capas con nombre."
+    },
+    "cmp:pixelmator:add[0].gn[Pixelmator Pro]": {
+      "h": "3fae2434e436",
+      "t": "Esta calificación depende de lo que contemos. Pixelmator Pro y PhotoCraft siguieron trabajando mientras la ventana de guardado estaba abierta, y contamos ese trabajo. Sin él, Pixelmator Pro obtendría una A (100), y Compositor (74.5) y PhotoCraft (73.9) una C. No sabemos cuánto de ese trabajo tendría que esperar una persona."
+    },
+    "cmp:pixelmator:add[0].gn[Compositor]": {
+      "h": "3fae2434e436",
+      "t": "Esta calificación depende de lo que contemos. Pixelmator Pro y PhotoCraft siguieron trabajando mientras la ventana de guardado estaba abierta, y contamos ese trabajo. Sin él, Pixelmator Pro obtendría una A (100), y Compositor (74.5) y PhotoCraft (73.9) una C. No sabemos cuánto de ese trabajo tendría que esperar una persona."
+    },
+    "cmp:pixelmator:add[0].gn[PhotoCraft]": {
+      "h": "3fae2434e436",
+      "t": "Esta calificación depende de lo que contemos. Pixelmator Pro y PhotoCraft siguieron trabajando mientras la ventana de guardado estaba abierta, y contamos ese trabajo. Sin él, Pixelmator Pro obtendría una A (100), y Compositor (74.5) y PhotoCraft (73.9) una C. No sabemos cuánto de ese trabajo tendría que esperar una persona."
     }
   }
 }

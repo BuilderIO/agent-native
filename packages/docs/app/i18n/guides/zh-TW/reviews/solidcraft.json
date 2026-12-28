@@ -603,6 +603,10 @@
     "rev:solidcraft:story:3d-printing.b[5].img[0].alt": {
       "h": "58dc12b9a786",
       "t": "SolidCraft 中有一塊帶孔的板子。Check bed fit 顯示零件在六種位置下都放得進列印平台。將間隙改為 25 mm 後，對話框關閉。"
+    },
+    "rev:solidcraft:story:revise-a-part.clip.alt": {
+      "h": "f0f907738db2",
+      "t": "SolidCraft 網頁應用程式正在編輯 Sample Plate 上的 Holes 草圖，將一個螺栓孔的直徑從 10.10 mm 改為 16.00 mm，使 3D 板件重新建構，然後復原變更並回到原始尺寸"
     }
   }
 }

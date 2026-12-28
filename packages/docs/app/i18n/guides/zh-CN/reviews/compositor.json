@@ -101,8 +101,8 @@
       "t": "Compositor 中太阳已移到左侧、位于 Riviera 海岸线后方的画面"
     },
     "rev:compositor:perf": {
-      "h": "562314cf48bf",
-      "t": "**在同一台 Mac 上，Compositor 导出全尺寸 PNG 的用时约为 PhotoCraft 的一半**。Compositor 打开和保存分层 PSD 也更快，每项任务快不到半秒。"
+      "h": "30db4e5f5a13",
+      "t": "**Compositor 在同一台 Mac 上打开一个 604 MB PSD 并导出全尺寸 PNG 的耗时，约为 PhotoCraft 的一半**。它保存分层 PSD 的速度也更快，约快三分之一秒。"
     },
     "rev:compositor:method[0][0]": {
       "h": "3cbe3aa032c0",

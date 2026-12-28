@@ -499,6 +499,10 @@
     "rev:deckcraft:story:fonts-in-deckcraft.img[3].alt": {
       "h": "d52e5ba5752f",
       "t": "A apresentação Northern Lights integrada do DeckCraft no Slide Sorter. O Flag overflow lista uma caixa de texto alta demais, no slide 1. Ao clicar nela, o slide abre com o subtítulo selecionado, sua segunda linha abaixo da caixa. Em seguida, os slides voltam ao normal."
+    },
+    "rev:deckcraft:perf": {
+      "h": "490015143c5a",
+      "t": "**O PowerPoint salva uma apresentação de 465 slides como PDF em poucos segundos, enquanto a edição web do DeckCraft precisa de quase quatro minutos.** O DeckCraft duplica todos os slides em cerca de um quinto do tempo de que o PowerPoint precisa. O PowerPoint abre a apresentação cerca de um segundo antes."
     }
   }
 }

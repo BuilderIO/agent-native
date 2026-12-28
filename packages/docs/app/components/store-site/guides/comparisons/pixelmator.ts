@@ -1,10 +1,11 @@
-import { pixelmatorTrial } from "../pixelmator-performance";
+import { pixelmatorTrial, layeredTrial } from "../pixelmator-performance";
 import type { GuideData } from "./types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const pixelmator: GuideData = {
   slug: "pixelmator",
   trial: pixelmatorTrial,
+  additionalTrials: [layeredTrial],
   grid: {
     apps: ["Pixelmator Pro", "Compositor", "PhotoCraft"],
     rows: [

@@ -4625,6 +4625,62 @@ const jaJP = {
     roundOmitted: "1ラウンドを除く",
     rangeTo: "〜",
   },
+  gradePreview: {
+    can: "{{app}}にできること",
+    releases: "{{app}}の{{summary}}",
+    noReleases: "{{app}}の公開リリース履歴は見つかりませんでした。",
+    tooFewMonths: "{{app}}のリリース履歴のすべての月を確認できませんでした。",
+    noVersions: "{{app}}の日付付きリリースノートは見つかりませんでした。",
+    noMonth: "{{app}}には、まだ確認できる1か月分のリリースがありません。",
+    fewUpdates:
+      "{{app}}は新しいアプリで、2週間以上あいた2回の更新を確認できませんでした。",
+    changes: "公開コードへの毎月の変更（{{period}}、自動変更を含む）。 ",
+    scale: "すべての折れ線グラフは同じスケールを使用しています。 ",
+    line: "評価には影響しません。",
+    oneLine: "この線は評価には影響しません。",
+    month: "この数には公開コードへの自動変更も含まれます。 ",
+    half: "部分的な対応やmodは半分として数えます。",
+    share:
+      "評価には3件の直接報告が必要です。10件未満はサンプル数が少なく、賛否が混ざった報告は半分として数えます。",
+    noFeatures: "{{app}}の機能は評価できるほど十分に確認できていません。",
+    noFiles: "{{app}}のファイル評価はありません。",
+    untested:
+      "他のアプリは{{app}}と比較します。保存されるコピーはテストしていないため、このアプリ自体の評価はありません。",
+    tested: "{{format}}ファイルでテストしました。",
+    noTimes: "{{app}}の速度評価はありません。",
+    separateTimes: "{{app}}の速度評価は別のテストに基づいています。",
+    separateWith: "{{app}}は{{others}}と別のテストで計測されました。",
+    times: "各タスクにかかった時間",
+    faster: "数値が小さいほど高速です。",
+    fewReports: "評価には3件の報告が必要です。",
+    reports: "{{app}}についての口コミ",
+    gone: "{{app}}は利用できなくなったため、総合スコアはありません。",
+    goFeatures: "機能表を見る",
+    goCompatibility: "ファイルテストを見る",
+    goPerformance: "速度テストを見る",
+    goDevelopment: "活発な開発状況を見る",
+    goFeedback: "口コミを見る",
+    fileTestPhotoshop:
+      "{{passed}}件の公開テンプレート（全{{total}}件）がアプリ内で正しく表示され、保存後のPhotoshopでも正しく表示されました。",
+    fileTestVsCode:
+      "{{passed}}件の拡張機能が見つかりました（探していたのは{{total}}件）。",
+    importChecksSentence: "{{passed}}件 / {{total}}件のインポートチェック。",
+    openingOnlySentence: "{{passed}}件 / {{total}}件のファイル（開くのみ）。",
+    fileSampleNote:
+      "評価には結果が明確なファイルが10件必要です。サンプル数が少ない場合は確実性が低くなります。",
+    reportPositive: "肯定的",
+    reportMixed: "賛否混在",
+    reportNegative: "否定的",
+    feedbackShare: "{{total}}件の報告（肯定的{{pct}}%）",
+    feedbackOneReport: "報告1件",
+    feedbackNoReports: "公開報告はまだありません",
+    commercialActive:
+      "長く提供されている商用製品で、今も定期的に更新されています。",
+    borderlineRange:
+      "この評価はボーダーラインです。1回分を除くと、スコアは{{low}}から{{high}}の範囲になります。",
+    partlyTested:
+      "{{done}}件 / {{total}}件の評価項目をこれまでにテストしました。",
+  },
   col: {
     overall: "総合",
     features: "機能",

@@ -1,5 +1,6 @@
 import { deckcraftFlagOverflow, workflowImage } from "../../workflow-clips";
 import { clipSlide, deckcraftSorterClip } from "../clips";
+import { powerpointPerformance } from "../powerpoint-performance";
 import type { AppGuide } from "../types";
 import { creditParts, works } from "../works";
 
@@ -53,6 +54,7 @@ export const deckcraft: AppGuide = {
   comparison: "Features",
   tradeoff:
     "**DeckCraft supports only some PowerPoint animations.** Slides that build up one step at a time can lose steps.\n\nDeckCraft lists an MCP server that lets a coding agent edit slides. For PowerPoint macros you’ll still need PowerPoint because DeckCraft can’t open .pptm files.",
+  performance: powerpointPerformance.summary,
   compatibility: {
     heading: "What should I check before sending a deck back?",
     table: {

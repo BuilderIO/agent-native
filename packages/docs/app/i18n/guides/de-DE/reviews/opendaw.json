@@ -455,6 +455,10 @@
     "hl:opendaw[1].source": {
       "h": "c129f189b2ed",
       "t": "Hacker News, 2025"
+    },
+    "rev:opendaw:story:edit-a-melody.clip.alt": {
+      "h": "a2813fb82cd3",
+      "t": "Der Noteneditor von openDAW Studio zeigt eine Melodie mit fünf Noten, bei der die mittlere E3-Note nach C3 gezogen wird, während die anderen Noten an Ort und Stelle bleiben, und dann wieder nach E3 zurückgezogen wird"
     }
   }
 }

@@ -535,6 +535,10 @@
     "rev:memos:story:share-a-list.b[2].t[0]": {
       "h": "ca8922e6de56",
       "t": "Ein Memos-Nutzer sagte, dass die Personen, mit denen er eine Checkliste geteilt hatte, die Punkte nicht abhaken konnten. Ein Link ist besser, wenn Ihre Familie die Liste nur lesen muss. Sie können festlegen, dass er nach einem Tag, einer Woche oder einem Monat abläuft."
+    },
+    "rev:memos:story:share-a-list.clip.alt": {
+      "h": "cc6d879e5ae2",
+      "t": "Memos zeigt eine fiktive Checkliste „Weekend camping pack list“. Es öffnet Share und Manage share links und wählt dann in der Auswahl zum Link-Ablauf 7 days, ohne einen Link zu erstellen."
     }
   }
 }

@@ -85,6 +85,15 @@ export const solidcraftPlate: StudyClip = {
   alt: "A gray plate with a raised cylinder and two holes in SolidCraft. Dragging turns the view about a third of the way around the part, then back to where it started.",
 };
 
+export const solidcraftRevisePart: StudyClip = {
+  src: "/store-preview/guides/solidcraft-review/solidcraft-revise-a-part.mp4?v=8a9c25c9d2",
+  poster:
+    "/store-preview/guides/solidcraft-review/solidcraft-revise-a-part.webp?v=ac91e7005e",
+  width: 1280,
+  height: 800,
+  alt: "SolidCraft web app editing the Holes sketch on the Sample Plate, changing one bolt hole diameter from 10.10 mm to 16.00 mm so the 3D plate rebuilds, then undoing back to the original size",
+};
+
 export const figcraftCards: StudyClip = {
   src: "/store-preview/guides/figcraft/figcraft-cards-clip.mp4?v=9b7ab6f096",
   poster:
@@ -261,6 +270,14 @@ export const memosExplore: StudyClip = {
   alt: "Memos’ public demo timeline with tags and a calendar on the left. The feed scrolls down to a Point Reyes sunset sketch note and a quote note, then scrolls back to the top.",
 };
 
+export const memosShareList: StudyClip = {
+  src: "/store-preview/guides/memos/memos-share-a-list.mp4?v=6e05c2377f",
+  poster: "/store-preview/guides/memos/memos-share-a-list.webp?v=ab569f81ea",
+  width: 1280,
+  height: 800,
+  alt: "Memos showing a fictional Weekend camping pack list checklist, opening Share and Manage share links, then selecting 7 days in the link expiry menu without creating a link",
+};
+
 export const openpencilCard: StudyClip = {
   src: "/store-preview/apps/openpencil-clip.mp4?v=29d776d982",
   poster: "/store-preview/apps/openpencil-clip.webp?v=e4c50bba71",
@@ -380,6 +397,14 @@ export const drawdbEdit: StudyClip = {
   width: 1280,
   height: 800,
   alt: "The made-up Botanic garden schema in drawDB. Expanding the gardens table in the sidebar and clicking Add column adds a fifth row to the table card and raises Problems from 0 to 2, then undoing and collapsing returns the schema to the start.",
+};
+
+export const drawdbSql: StudyClip = {
+  src: "/store-preview/guides/drawdb-review/drawdb-sql.mp4?v=86b50d1f57",
+  poster: "/store-preview/guides/drawdb-review/drawdb-sql.webp?v=a6f09dc080",
+  width: 1280,
+  height: 800,
+  alt: "drawDB web editor importing a fictional PostgreSQL file with three tables and one view, showing Tables (3), Views (0) and Problems 0 with no warning, then clearing back to the blank canvas",
 };
 
 export const openslideNotes: StudyClip = {
@@ -529,6 +554,15 @@ export const opendawPlay: StudyClip = {
   width: 1280,
   height: 800,
   alt: "A made-up eight-note hi-hat pattern in openDAW Studio. Pressing play moves the playhead across the timeline and piano roll while the level meter rises, then playback stops and rewinds to bar one.",
+};
+
+export const opendawEditMelody: StudyClip = {
+  src: "/store-preview/guides/opendaw/opendaw-edit-a-melody.mp4?v=10828d6324",
+  poster:
+    "/store-preview/guides/opendaw/opendaw-edit-a-melody.webp?v=da28787cba",
+  width: 1280,
+  height: 800,
+  alt: "openDAW Studio note editor showing a five-note melody where the middle E3 note is dragged down to C3 while the other notes stay in place, then dragged back to E3",
 };
 
 export const plannotatorComment: StudyClip = {

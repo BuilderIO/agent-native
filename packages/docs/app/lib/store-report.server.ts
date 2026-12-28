@@ -292,7 +292,7 @@ function sharedSpeed(slug: string, name: string, reviewId?: string) {
     return {
       source: "photoshop",
       replacesSourceNote: true,
-      note: "We timed opening, PNG export and PSD saving against Compositor on an M4 Mac with a 604 MB layered PSD. PhotoCraft couldn’t open the larger file we used for Pixelmator Pro, so we didn’t time them directly.",
+      note: "We timed opening, PNG export and PSD saving against Compositor on an M4 Mac with a 604 MB layered PSD. PhotoCraft couldn’t open the larger file in the main Pixelmator Pro test.",
     };
   if (slug === "google-docs" && name === "GenOffice Docs")
     return { source: "word", note: "Google Docs wasn’t in this test." };
@@ -418,11 +418,6 @@ function sharedSpeed(slug: string, name: string, reviewId?: string) {
     return {
       source: "dbdiagram-io",
       note: "drawDB got its speed letter in our test with ChartDB. Lucidchart wasn’t in that test.",
-    };
-  if (slug === "powerpoint" && name === "DeckCraft")
-    return {
-      source: "pitch",
-      note: "This speed letter covers DeckCraft’s web edition, the one Agent-Native installs, against Pitch and Open Slide. In our separate test against PowerPoint, DeckCraft’s Mac app earned a B.",
     };
   if ((slug === "gmail" || slug === "superhuman") && name === "Thunderbird")
     return {

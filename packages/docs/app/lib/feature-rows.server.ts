@@ -52,3 +52,25 @@ export function localizedFeatureRows(
   }
   return appendixNames ? { featureNames, appendixNames } : { featureNames };
 }
+
+/**
+ * Returns a copy of `grid` with row names replaced by their localized labels
+ * from `store-feature-row-registry.json`, leaving `grid` unchanged for `en-US`
+ * or when any row lacks a valid translation.
+ */
+export function localizeFeatureGrid(
+  locale: string,
+  slug: string,
+  grid?: FeatureGrid,
+): FeatureGrid | undefined {
+  if (!grid || locale === "en-US") return grid;
+  const { featureNames } = localizedFeatureRows(locale, slug, grid);
+  if (!featureNames) return grid;
+  return {
+    ...grid,
+    rows: grid.rows.map((row, i) => ({
+      ...row,
+      name: featureNames[i] ?? row.name,
+    })),
+  };
+}

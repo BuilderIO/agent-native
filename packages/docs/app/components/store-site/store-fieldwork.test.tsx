@@ -1202,7 +1202,7 @@ it("keeps the cloud results separate from the self-hosted Umami comparison", () 
   expect(report.originalScores.performance).toBeCloseTo(67.99, 2);
 });
 
-// oracle-change: PowerPoint and DeckCraft for Mac completed the 31-slide test. Google Slides keeps its separate 465-slide grade.
+// oracle-change: PowerPoint is now graded against DeckCraft’s web edition. The Mac app’s 31-slide test and Google Slides keep their own grades.
 it("grades PowerPoint and Google Slides in separate tests", () => {
   const guide = alternatives.find((page) => page.slug === "powerpoint");
   assert(guide);
@@ -1211,8 +1211,14 @@ it("grades PowerPoint and Google Slides in separate tests", () => {
     ["Microsoft PowerPoint", "DeckCraft"],
     fieldwork?.trial,
   );
-  expect(main[0]?.score).toBeCloseTo(71, 2);
-  expect(main[1]?.score).toBeCloseTo(83.09, 2);
+  expect(main[0]?.score).toBeCloseTo(63.41, 2);
+  expect(main[1]?.score).toBeCloseTo(25.36, 2);
+  const macApp = speedScores(
+    ["Microsoft PowerPoint", "DeckCraft"],
+    fieldwork?.additionalTrials?.[1],
+  );
+  expect(macApp[0]?.score).toBeCloseTo(71, 2);
+  expect(macApp[1]?.score).toBeCloseTo(83.09, 2);
   expect(originalScores.performance).toBe(main[0]?.score);
   const scores = speedScores(
     ["Google Slides", "DeckCraft"],
@@ -1223,9 +1229,9 @@ it("grades PowerPoint and Google Slides in separate tests", () => {
   expect(rows.find((row) => row.app === "Google Slides")?.performance).toBe(
     scores[0]?.score,
   );
-  expect(
-    rows.find((row) => row.app === "DeckCraft")?.performanceNote,
-  ).toContain("Pitch");
+  expect(rows.find((row) => row.app === "DeckCraft")?.performance).toBe(
+    main[1]?.score,
+  );
 });
 
 it("grades local terminal jobs in the guide and T3 Code review", () => {
@@ -1320,8 +1326,18 @@ it("grades Pixelmator Pro and Compositor on one large picture and names the vers
     rows.find((row) => row.app === app)?.performance;
   expect(speed("Compositor")).toBeCloseTo(85.26, 3);
   // oracle-change: PhotoCraft uses the Compositor result, not a Pixelmator timing.
-  expect(speed("PhotoCraft")).toBeCloseTo(74.66, 2);
+  expect(speed("PhotoCraft")).toBeCloseTo(60.16, 2);
   assert(fieldwork?.trial);
+  // oracle-change: The M5 comparison has its own grades and leaves the table above unchanged.
+  const layered = fieldwork.additionalTrials?.at(0);
+  assert(layered?.apart && layered.graded);
+  const ratios = speedRatios(
+    ["Pixelmator Pro", "Compositor", "PhotoCraft"],
+    layered,
+  );
+  expect(ratios.map((r) => r && Number((100 / r).toFixed(2)))).toEqual([
+    51.96, 92.36, 79.9,
+  ]);
   expect(fieldwork.trial.timedVersions).toEqual([
     { app: "Compositor", timed: "1.9.5", checked: "2.1.1" },
   ]);
@@ -1658,7 +1674,7 @@ it("grades GIMP on the Photoshop page using three Linux jobs", () => {
   expect(fieldwork?.trial?.unranked).not.toBe(true);
 });
 
-// oracle-change: Mac runs grade Compositor (A, 100) and PhotoCraft (C, 74.66) on the Photoshop page.
+// oracle-change: Mac runs grade Compositor (A, 100) and PhotoCraft (C, 60.16) on the Photoshop page.
 it("grades Compositor and PhotoCraft on the Photoshop page using three Mac jobs", () => {
   const guide = alternatives.find((page) => page.slug === "photoshop");
   assert(guide);
@@ -1675,7 +1691,7 @@ it("grades Compositor and PhotoCraft on the Photoshop page using three Mac jobs"
       ({ values }) => values,
     ),
   ).toEqual([
-    [2580.0, 3065.2],
+    [1561.9, 3632.1],
     [1565.2, 3331.6],
     [3872.0, 4171.7],
   ]);
@@ -1821,7 +1837,7 @@ it("links the Linux flowchart grades to their own test across guides, reviews an
 it.each([
   ["typora", "MarkText", 48.42, "Zettlr"],
   ["google-docs", "GenOffice Docs", 8.91, "LibreOffice Writer"],
-  ["pixelmator", "PhotoCraft", 74.66, "Compositor"],
+  ["pixelmator", "PhotoCraft", 60.16, "Compositor"],
 ] as const)(
   "links %s to the test that graded %s",
   (slug, name, score, against) => {

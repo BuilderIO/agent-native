@@ -535,6 +535,10 @@
     "rev:memos:story:share-a-list.b[2].t[0]": {
       "h": "ca8922e6de56",
       "t": "Memosのユーザーから、チェックリストを共有した相手が項目にチェックを付けられなかったという報告がありました。家族がリストを読むだけなら、リンクでの共有が便利です。有効期限は1日、1週間、1か月後に設定できます。"
+    },
+    "rev:memos:story:share-a-list.clip.alt": {
+      "h": "cc6d879e5ae2",
+      "t": "Memos は架空の Weekend camping pack list チェックリストを表示し、Share と Manage share links を開いてから、リンクを作成せずにリンクの有効期限メニューで 7 days を選択しています"
     }
   }
 }

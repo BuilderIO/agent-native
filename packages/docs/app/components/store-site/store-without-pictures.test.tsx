@@ -12,7 +12,7 @@ import { reviewReport } from "../../lib/store-review.server";
 import { loader } from "../../routes/apps.alternatives.$slug";
 import { meta } from "../../routes/apps.reviews.$slug";
 import { DEFAULT_SOCIAL_IMAGE, SITE_URL } from "../../seo";
-import type { DocsLocale } from "../docs-locale";
+import { DEFAULT_DOCS_LOCALE, type DocsLocale } from "../docs-locale";
 import { alternativesGuide, originalGuide, reviewFor, reviews } from "./guides";
 import { makerWindows } from "./guides/maker-windows";
 import type { AppGuide } from "./guides/types";
@@ -116,9 +116,11 @@ const heading = (html: string) => html.split("<table").at(0);
 
 function head(review: AppGuide, card?: string) {
   const tags = meta({
-    loaderData: { ...reviewReport(review), card } as Parameters<
-      typeof meta
-    >[0]["loaderData"],
+    loaderData: {
+      ...reviewReport(review),
+      locale: DEFAULT_DOCS_LOCALE,
+      card,
+    } as Parameters<typeof meta>[0]["loaderData"],
     matches: [],
     params: { slug: review.id },
     location: {

@@ -10,6 +10,13 @@ const limits =
 
 export const pixelmatorTrial: Trial = {
   fullGroup: true,
+  separateGradeSources: {
+    shared: "Compositor",
+    other: "Pixelmator Pro",
+    extra: "PhotoCraft",
+    sentence:
+      "The table compares Pixelmator Pro with Compositor on one file and PhotoCraft with Compositor on another. The M5 test below uses the same file for all three and doesn’t affect Overall.",
+  },
   summary,
   method: method + " " + limits,
   source:
@@ -67,4 +74,88 @@ export const pixelmatorPerformance = {
   scope:
     "Median times for three jobs with one large two-layer picture, three rounds each · December 25, 2026",
   evidence: "How we timed it, and every run",
+};
+
+const saveNote =
+  "This letter depends on what we count. Pixelmator Pro and PhotoCraft kept working while the save window was open, and we count that work. Without it, Pixelmator Pro would get an A (100), and Compositor (74.5) and PhotoCraft (73.9) a C. We don’t know how much of that work a person would have to wait for.";
+export const layeredTrial: Trial = {
+  platform: "mac",
+  graded: true,
+  apart: true,
+  fullGroup: true,
+  scope: "Three rounds on one M5 Mac · December 27, 2026",
+  summary:
+    "PhotoCraft exported the full PNG fastest. Compositor saved the layered PSD fastest. These results are separate from the main grades.",
+  method:
+    "We opened the same three-layer PSD on an M5 Mac with 48 GB of memory and macOS 27.2. Opening included selecting another layer and confirming PhotoCraft’s memory prompt. We counted work during the save dialog through the last file change. All nine saved PSDs reopened with their three named layers.",
+  gradeNotes: {
+    "Pixelmator Pro": saveNote,
+    Compositor: saveNote,
+    PhotoCraft: saveNote,
+  },
+  source:
+    "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/pixelmator-compositor/README.md#separate-three-app-check-on-december-27-2026",
+  images: [],
+  runs: [
+    {
+      app: "Pixelmator Pro",
+      tasks: [
+        {
+          task: "Open an 8,192 × 6,144 PSD",
+          ms: [2462.1, 2389.7, 2424.8],
+          rounds: [1, 2, 3],
+        },
+        {
+          task: "Export the full PNG",
+          ms: [9415, 9222.7, 9920.9],
+          rounds: [1, 2, 3],
+        },
+        {
+          task: "Save a layered PSD",
+          ms: [9792.5, 10581.3, 10659.3],
+          rounds: [1, 2, 3],
+        },
+      ],
+    },
+    {
+      app: "Compositor",
+      tasks: [
+        {
+          task: "Open an 8,192 × 6,144 PSD",
+          ms: [2541.4, 2538.3, 2616.6],
+          rounds: [1, 2, 3],
+        },
+        {
+          task: "Export the full PNG",
+          ms: [4261.6, 4212.8, 4350.6],
+          rounds: [1, 2, 3],
+        },
+        {
+          task: "Save a layered PSD",
+          ms: [3909.2, 4060.1, 4035.6],
+          rounds: [1, 2, 3],
+        },
+      ],
+    },
+    {
+      app: "PhotoCraft",
+      tasks: [
+        {
+          task: "Open an 8,192 × 6,144 PSD",
+          ms: [3116.5, 3137.4, 3193.2],
+          rounds: [1, 2, 3],
+        },
+        {
+          task: "Export the full PNG",
+          ms: [3294.4, 3280, 3269],
+          rounds: [1, 2, 3],
+        },
+        {
+          task: "Save a layered PSD",
+          ms: [6957, 6524.6, 6511.3],
+          rounds: [1, 2, 3],
+        },
+      ],
+    },
+  ],
 };

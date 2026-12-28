@@ -3342,3 +3342,19 @@ guides/stackedit/stackedit-live-preview-clip.mp4
 guides/stackedit/stackedit-live-preview-clip.webp
   Recorded in StackEdit hosted web editor (Apache-2.0) signed out, typing Markdown on the left while the live preview updates on the right, then restoring the start; trimmed static pauses.
   https://github.com/benweet/stackedit
+
+guides/memos/memos-share-a-list.mp4
+guides/memos/memos-share-a-list.webp
+  Memos 26.11.3 on a Mac with a fictional camping checklist; sped up slightly from stepped captures.
+
+guides/drawdb-review/drawdb-sql.mp4
+guides/drawdb-review/drawdb-sql.webp
+  drawDB web editor importing a fictional PostgreSQL schema; captured frame by frame and sped up.
+
+guides/opendaw/opendaw-edit-a-melody.mp4
+guides/opendaw/opendaw-edit-a-melody.webp
+  openDAW Studio (AGPL-3.0-or-later); original synthetic melody, silent capture sped up slightly from stepped captures.
+
+guides/solidcraft-review/solidcraft-revise-a-part.mp4
+guides/solidcraft-review/solidcraft-revise-a-part.webp
+  SolidCraft web app (v0.75.0, MIT or Apache-2.0) modifying the built-in Sample Plate example; captured frame by frame.

@@ -499,6 +499,10 @@
     "rev:deckcraft:story:fonts-in-deckcraft.img[3].alt": {
       "h": "d52e5ba5752f",
       "t": "DeckCraft에 내장된 Northern Lights 덱을 슬라이드 정렬 보기에서 본 모습입니다. Flag overflow는 1번 슬라이드에서 높이가 너무 큰 텍스트 상자 하나를 표시합니다. 이를 클릭하면 해당 부제목이 선택된 상태로 슬라이드가 열리고, 두 번째 줄은 상자 아래에 표시됩니다. 그러면 슬라이드 목록으로 돌아갑니다."
+    },
+    "rev:deckcraft:perf": {
+      "h": "490015143c5a",
+      "t": "**PowerPoint는 슬라이드 465개짜리 프레젠테이션을 몇 초 만에 PDF로 저장하지만, DeckCraft 웹 에디션은 거의 4분이 걸립니다.** DeckCraft는 PowerPoint가 쓰는 시간의 약 5분의 1 만에 모든 슬라이드를 복제합니다. 프레젠테이션을 여는 것은 PowerPoint가 약 1초 빠릅니다."
     }
   }
 }

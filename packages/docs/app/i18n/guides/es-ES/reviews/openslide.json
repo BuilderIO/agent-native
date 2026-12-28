@@ -409,8 +409,8 @@
       "t": "para presentaciones impecables en un Mac, iPhone o iPad"
     },
     "gr:reviews/openslide:Microsoft PowerPoint:Performance.s": {
-      "h": "c4ac2c64c60a",
-      "t": "En nuestra prueba de PowerPoint, dos de las tres tareas fueron demasiado rápidas para medirlas con fiabilidad."
+      "h": "686c96351453",
+      "t": "Solo cronometramos el desplazamiento entre diapositivas en PowerPoint y Open Slide, que fue demasiado rápido para calificarlo. La calificación de velocidad de PowerPoint está en nuestra [comparación de PowerPoint](/apps/alternatives/powerpoint/#performance)."
     },
     "gr:reviews/openslide:Microsoft PowerPoint:Performance.st": {
       "h": "f83d298e6751",

@@ -1,10 +1,10 @@
 import type { Trial } from "../store-fieldwork";
 
 const summary =
-  "**Compositor exported a full-size PNG in about half the time** PhotoCraft took on the same Mac. Compositor also opened and saved a layered PSD faster, by less than half a second per task.";
+  "**Compositor opened a 604 MB PSD and exported a full-size PNG in about half the time** PhotoCraft took on the same Mac. It also saved a layered PSD faster, by about a third of a second.";
 
 const method =
-  "On December 26, 2026, we ran Compositor 1.9.5 (build 91) as a Mac app and PhotoCraft 0.24.6 for the web in Google Chrome 159.0.8154.113 on the same Mac mini (M4, 10 cores, 16 GB of memory, macOS 26.6.2, 1920 × 1080 display). Both apps ran offline in separate sessions on the same Mac, not alternating. We haven’t timed Compositor 2.1.1, the version used for some feature checks on this page. After practice, each app ran three counted rounds on a synthetic uncompressed 8192 × 6144 RGB PSD (604 MB) with three opaque 8-bit raster layers, and the middle time counts for each job. We set the Folder window to the same starting state before each PhotoCraft round. Opening ran from confirming the file in the picker through the last visible canvas redraw and a click on the middle layer to confirm the editor responded, including PhotoCraft’s memory confirmation prompt. PhotoCraft scored 74.66, just below the B threshold of 75. In Compositor, a faint trace of the open dialog was still fading when our timer counted the picture as ready. Its opening time may be up to about 53 ms too short, and PhotoCraft’s grade could then be a B. PNG export and layered PSD save ran from the command through the last file change, excluding path entry and the five-second stability check. We inspected every finished picture ourselves before opening the times and verified every pixel in the PNG, the PSD preview and all three layers. These were simple image layers, so the test says nothing about keeping text, masks or effects editable. We timed Photoshop in a separate test with GIMP and PhotoCraft, shown below.";
+  "We ran Compositor 1.9.5 (build 91) as a Mac app and PhotoCraft 0.24.6 for the web in Google Chrome 159.0.8154.113 on the same Mac mini (M4, 10 cores, 16 GB of memory, macOS 26.6.2, 1920 × 1080 display). Both apps ran offline. We haven’t timed Compositor 2.1.1, the version used for some feature checks on this page. We used a synthetic uncompressed 8192 × 6144 RGB PSD (604 MB) with three opaque 8-bit raster layers. We set the Folder window to the same starting state before each PhotoCraft round. On December 26, 2026, each app exported both files three times in separate sessions. On December 27 the apps took turns opening the file first over five rounds on the same Mac. The middle time counts for each job. Opening ran from confirming the file in the picker to the last visible change, including PhotoCraft’s memory prompt, plus the answer to a click on the middle layer. PhotoCraft’s time includes the outline that blinks around the selected layer. Even without the blink, opening takes about three seconds and PhotoCraft still gets a C. PNG export and layered PSD save ran from the command through the last file change, excluding path entry and the five-second stability check. We inspected every finished picture ourselves before opening the times and verified every pixel in the PNG, the PSD preview and all three layers. These were simple image layers, so the test says nothing about keeping text, masks or effects editable. We timed Photoshop in a separate test with GIMP and PhotoCraft, shown below.";
 
 export const photocraftCompositorTrial: Trial = {
   separateGradeSources: {
@@ -36,8 +36,8 @@ export const photocraftCompositorTrial: Trial = {
       tasks: [
         {
           task: "Open the 604 MB PSD",
-          ms: [2580.0, 2545.6, 2584.4],
-          rounds: [1, 2, 3],
+          ms: [1589.8, 1549.2, 1561.9, 1567.7, 1553.4],
+          rounds: [1, 2, 3, 4, 5],
         },
         {
           task: "Export a full-size PNG",
@@ -56,8 +56,8 @@ export const photocraftCompositorTrial: Trial = {
       tasks: [
         {
           task: "Open the 604 MB PSD",
-          ms: [3054.8, 3065.2, 3073.8],
-          rounds: [1, 2, 3],
+          ms: [3632.1, 3616.9, 3662.7, 3662.2, 3609.7],
+          rounds: [1, 2, 3, 4, 5],
         },
         {
           task: "Export a full-size PNG",
@@ -78,7 +78,7 @@ export const photocraftCompositorPerformance = {
   summary,
   method,
   scope:
-    "Median times for three jobs with one 604 MB three-layer PSD, three rounds each · December 26, 2026",
+    "Median times for three jobs with one 604 MB three-layer PSD · five rounds for opening, three for each export · December 26 and 27, 2026",
   limits:
     "We tested one three-layer file on a Mac. We timed the web edition of PhotoCraft and the Mac app for Compositor. Photoshop wasn’t in this test.",
   evidence: "How we timed it, and every run",
