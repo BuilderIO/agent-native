@@ -1825,8 +1825,8 @@ it.each([
     "gridcraft",
     "excel",
     "D",
-    // oracle-change: The shorter note still distinguishes the timed Mac app from the web edition Get installs.
-    "GridCraft’s speed grade comes from our test against Excel. Its web edition also ran in our separate test against Google Sheets. This grade is for GridCraft’s Mac app. The web edition, which Get installs, also earned a D against Excel for Mac.",
+    // oracle-change: The Excel test now times the web edition Get installs.
+    "GridCraft’s speed grade comes from our test against Excel. Its web edition also ran in our separate test against Google Sheets. This grade is for GridCraft’s web edition, the one Get installs. Update Agent-Native Desktop to 0.2.2395 or later before pasting large tables. In older versions, Command-V can leave out most of the rows without showing an error.",
   ],
 ] as const)(
   "links the %s speed grade to its original test",
@@ -2038,7 +2038,7 @@ it("pins every generated separate-tests note across comparisons and reviews and 
     // oracle-change: Calc keeps its Mac grade in the table. Its Linux result against GenOffice is shown separately.
     // oracle-change: Univer Sheets was retimed on a Mac.
     excel:
-      "Only GridCraft and Calc have speed grades you can compare directly with Excel’s. GenOffice Sheets and Univer Sheets were each compared with GridCraft on a Mac.",
+      "You can compare the speed grades of Excel, LibreOffice Calc, GridCraft and GenOffice Sheets with each other. Univer Sheets’ grade comes from a separate comparison with GridCraft, so it isn’t on the same scale.",
     // oracle-change: Google Sheets has its own test against GridCraft’s web edition, so the note names all three tests.
     // oracle-change: One Mac test on December 27 grades all three Sibelius page apps, so that page has no two-test note.
     // oracle-change: The desktop comparison supplies OpenClaw’s grade alongside the separate Hermes terminal test.
@@ -2059,7 +2059,7 @@ it("pins every generated separate-tests note across comparisons and reviews and 
       "Speed grades here come from two tests. Google Docs ran in both, and we used it to put ONLYOFFICE Document Editor and GenOffice Docs on the same scale as the Google Docs test. This assumes ONLYOFFICE Document Editor and GenOffice Docs and Google Docs would differ by as much on those jobs.",
     // oracle-change: Calc is now linked through GridCraft, and Univer keeps its own test’s grade.
     "google-sheets":
-      "Speed grades here come from separate tests. GridCraft ran the same jobs against Google Sheets, Univer Sheets and LibreOffice Calc on a Mac, and we used it to put Univer Sheets and LibreOffice Calc on Google Sheets’ scale. GridCraft’s table grade is its Mac app’s, from the Excel comparison.",
+      "Speed grades here come from separate tests. GridCraft ran the same jobs against Google Sheets, Univer Sheets and LibreOffice Calc on a Mac, and we used it to put Univer Sheets and LibreOffice Calc on Google Sheets’ scale. GridCraft’s table grade is from the Excel comparison and covers opening, pasting and saving.",
     // oracle-change: These tests can’t be linked job by job, so each app keeps its own test’s grade.
     illustrator:
       "Speed grades here come from two separate tests, so they can’t all be compared with each other. VectorCraft appears in both tests; its grade comes from the one with Adobe Illustrator.",

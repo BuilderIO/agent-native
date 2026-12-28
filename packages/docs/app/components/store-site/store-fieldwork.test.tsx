@@ -2036,7 +2036,8 @@ it("keeps unlinked speed tests out of a speed column", () => {
     "substance-3d-painter": ["ArmorPaint", "Material Maker"],
     // oracle-change: All four Final Cut Pro page editors are now timed in one test.
     word: ["GenOffice Docs"],
-    excel: ["GenOffice Sheets", "Univer Sheets"],
+    // oracle-change: GenOffice Sheets now ran in the Excel test.
+    excel: ["Univer Sheets"],
     // oracle-change: Calc and Univer are both linked through GridCraft.
     "google-sheets": ["GridCraft"],
     // oracle-change: Open Slide now ran in the PowerPoint test.

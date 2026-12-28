@@ -128,7 +128,7 @@ export const googleSheetsTrial: Trial = {
     other: "Excel",
     extra: "Univer Sheets",
     sentence:
-      "Speed grades here come from separate tests. GridCraft ran the same jobs against Google Sheets, Univer Sheets and LibreOffice Calc on a Mac, and we used it to put Univer Sheets and LibreOffice Calc on Google Sheets’ scale. GridCraft’s table grade is its Mac app’s, from the Excel comparison.",
+      "Speed grades here come from separate tests. GridCraft ran the same jobs against Google Sheets, Univer Sheets and LibreOffice Calc on a Mac, and we used it to put Univer Sheets and LibreOffice Calc on Google Sheets’ scale. GridCraft’s table grade is from the Excel comparison and covers opening, pasting and saving.",
   },
   metric: "Recalculating, pasting and sorting a 120,000-row workbook",
   scope:
@@ -137,7 +137,7 @@ export const googleSheetsTrial: Trial = {
     "Google Sheets":
       "This grade covers recalculating, pasting and sorting a 120,000-row Excel workbook in Chrome. Google Sheets ran online and GridCraft’s web edition ran locally on the Mac.",
     GridCraft:
-      "GridCraft’s web edition ran in this test too. The table shows its Mac app’s grade from our Excel test.",
+      "GridCraft’s web edition ran in this test too. The table shows its grade from our Excel test.",
   },
   summary: sheetsSummary,
   method:

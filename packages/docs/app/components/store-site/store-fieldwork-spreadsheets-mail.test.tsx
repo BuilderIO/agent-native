@@ -53,7 +53,8 @@ it("uses each Excel file result on the guide and the reviews", () => {
   // oracle-change: Linked tests are now scaled job by job and need the same jobs and close shared times.
   // oracle-change: Univer Sheets was rerun within 15% of GridCraft, so it’s on Google Sheets’ scale.
   expect(scores(["univer"])[0]?.values[2]).toBeCloseTo(4.747, 2);
-  expect(scores(["genoffice"])[0]?.values[2]).toBeCloseTo(21.477, 3);
+  // oracle-change: GenOffice Sheets now shares one test with Excel, Calc and GridCraft.
+  expect(scores(["genoffice"])[0]?.values[2]).toBeCloseTo(40.683, 3);
   const sheets = rowsFor("google-sheets");
   const gridcraft = sheets.find((row) => row.id === "gridcraft");
   if (!gridcraft) throw new Error("Missing GridCraft");
@@ -149,9 +150,9 @@ async function guideHtml(slug: string) {
 }
 
 it("says beside GridCraft’s speed grade which edition we timed", async () => {
-  // oracle-change: The web edition Get installs has its own test against Google Sheets now.
+  // oracle-change: The Excel test now times the web edition Get installs.
   const note =
-    "This grade is for GridCraft’s Mac app. The web edition, which Get installs, also earned a D against Excel for Mac.";
+    "This grade is for GridCraft’s web edition, the one Get installs. Update Agent-Native Desktop to 0.2.2395 or later before pasting large tables. In older versions, Command-V can leave out most of the rows without showing an error.";
   const review = reviewFor("gridcraft");
   assert.isDefined(review);
   const guide = await guideHtml("excel");
