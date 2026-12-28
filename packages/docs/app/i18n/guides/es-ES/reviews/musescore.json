@@ -381,8 +381,8 @@
       "t": "La edición de pago Ultimate. Sibelius es una marca comercial de Avid, que no tiene relación con esta guía."
     },
     "orig:sibelius:perf.summary": {
-      "h": "abb26c6a64aa",
-      "t": "**MuseScore Studio abrió una partitura larga más rápido que nadie. Sibelius First fue el más rápido en cambiar su tonalidad.** En un Mac, ambos la transpusieron en menos de un segundo y exportaron MIDI casi al instante. LilyPond con Frescobaldi tardó varios segundos en abrirla y transponerla."
+      "h": "4c68c39033a3",
+      "t": "**MuseScore Studio abrió la partitura más rápido. Sibelius First fue el más rápido al cambiar su tonalidad.** En un Mac, ambos la transpusieron y exportaron MIDI casi al instante, mientras que LilyPond con Frescobaldi tardó mucho más en abrirla y transponerla.\n\nEn una partitura mucho más larga, Sibelius transpuso mucho más rápido, mientras que MuseScore abrió y pegó mucho más rápido."
     },
     "orig:sibelius:perf.scope": {
       "h": "b2708a5328cf",

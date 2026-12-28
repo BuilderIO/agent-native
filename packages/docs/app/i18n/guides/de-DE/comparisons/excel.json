@@ -573,8 +573,8 @@
       "t": "Microsofts Vorlage „Project Planner“ in Microsoft Excel"
     },
     "orig:excel:perf.summary": {
-      "h": "732831a12a39",
-      "t": "**GenOffice Sheets öffnete eine große Arbeitsmappe in weniger als der halben Zeit von Excel.** LibreOffice Calc brauchte mehr als doppelt so lange wie Excel, GridCraft fast dreimal so lange.\n\nExcel und GridCraft fügten eine große Tabelle fast sofort ein, Calc und GenOffice Sheets brauchten einige Sekunden. Excel speicherte am schnellsten, GenOffice Sheets lag knapp dahinter.\n\n**Früherer Test, 22. Dezember:** Calc berechnete und filterte die Arbeitsmappe am schnellsten. Calc und die Mac-App von GridCraft sortierten sie viel schneller als Excel. Diese Ergebnisse zählen nicht zu den Noten."
+      "h": "ee0f9cdab8eb",
+      "t": "**GenOffice Sheets hat eine große Arbeitsmappe deutlich schneller geöffnet als Excel**, während LibreOffice Calc und GridCraft weit zurücklagen.\n\nExcel und GridCraft fügten eine große Tabelle fast sofort ein, während Calc und GenOffice Sheets länger brauchten. Excel war am schnellsten beim Speichern, dicht gefolgt von GenOffice Sheets.\n\n**Früherer Test, 22. Dezember:** Calc hat die Arbeitsmappe am schnellsten neu berechnet und gefiltert. Calc und die Mac-App von GridCraft sortierten sie deutlich schneller als Excel. Diese Ergebnisse fließen nicht in die Noten ein."
     },
     "orig:excel:perf.scope": {
       "h": "b43a49c636dd",
@@ -841,8 +841,8 @@
       "t": "Öffnen, Einfügen und Speichern einer großen Arbeitsmappe"
     },
     "cmp:excel:trial.summary": {
-      "h": "732831a12a39",
-      "t": "**GenOffice Sheets öffnete eine große Arbeitsmappe in weniger als der halben Zeit von Excel.** LibreOffice Calc brauchte mehr als doppelt so lange wie Excel, GridCraft fast dreimal so lange.\n\nExcel und GridCraft fügten eine große Tabelle fast sofort ein, Calc und GenOffice Sheets brauchten einige Sekunden. Excel speicherte am schnellsten, GenOffice Sheets lag knapp dahinter.\n\n**Früherer Test, 22. Dezember:** Calc berechnete und filterte die Arbeitsmappe am schnellsten. Calc und die Mac-App von GridCraft sortierten sie viel schneller als Excel. Diese Ergebnisse zählen nicht zu den Noten."
+      "h": "ee0f9cdab8eb",
+      "t": "**GenOffice Sheets hat eine große Arbeitsmappe deutlich schneller geöffnet als Excel**, während LibreOffice Calc und GridCraft weit zurücklagen.\n\nExcel und GridCraft fügten eine große Tabelle fast sofort ein, während Calc und GenOffice Sheets länger brauchten. Excel war am schnellsten beim Speichern, dicht gefolgt von GenOffice Sheets.\n\n**Früherer Test, 22. Dezember:** Calc hat die Arbeitsmappe am schnellsten neu berechnet und gefiltert. Calc und die Mac-App von GridCraft sortierten sie deutlich schneller als Excel. Diese Ergebnisse fließen nicht in die Noten ein."
     },
     "cmp:excel:trial.method": {
       "h": "9957f578b421",
@@ -861,8 +861,8 @@
       "t": "Neu berechnen, Einfügen und Sortieren in Excel für Mac und der Web-Edition von GridCraft"
     },
     "cmp:excel:add[1].summary": {
-      "h": "5140506e752d",
-      "t": "**Excel berechnete eine große Arbeitsmappe meist in unter einer Sekunde neu und fügte eine große Tabelle ebenso schnell ein. Die Web-Edition von GridCraft brauchte dafür jeweils etwa drei Sekunden.** GridCraft sortierte die gesamte Arbeitsmappe etwa drei Sekunden schneller.\n\nDieser frühere Test zählt nicht zu den Geschwindigkeitsnoten."
+      "h": "4f029c242019",
+      "t": "**Excel hat eine große Arbeitsmappe meist schneller neu berechnet und eine große Tabelle schneller eingefügt als die Web-Edition von GridCraft.** GridCraft hat die gesamte Arbeitsmappe schneller sortiert.\n\nDieser frühere Test fließt nicht in die Geschwindigkeitsnoten ein."
     },
     "cmp:excel:add[1].method": {
       "h": "b48efdb9b9b8",
@@ -973,8 +973,8 @@
       "t": "Öffnen, Suchen und Speichern unter Linux"
     },
     "cmp:excel:add[2].summary": {
-      "h": "ad6dfbdfac1f",
-      "t": "**Unter Linux fand Calc jeden Treffer in weniger als der Hälfte der Zeit, die GenOffice Sheets brauchte.** GenOffice speicherte eine Kopie etwas schneller, und das Öffnen der Arbeitsmappe dauerte in beiden ungefähr gleich lange.\n\nDie Linux-Noten umfassen nur diese drei Aufgaben und sind mit den Mac-Noten nicht vergleichbar. In der Excel-Testarbeitsmappe gelang es GenOffice nicht, neu zu berechnen, zu sortieren oder eine PivotTable zu aktualisieren."
+      "h": "88ac68c07617",
+      "t": "**Unter Linux fand Calc jeden Treffer deutlich schneller als GenOffice Sheets.** GenOffice speicherte eine Kopie etwas schneller, und das Öffnen der Arbeitsmappe dauerte in beiden etwa gleich lange.\n\nDie Linux-Noten umfassen nur diese drei Aufgaben und sind nicht mit den Mac-Noten vergleichbar. Bei der Excel-Testarbeitsmappe konnte GenOffice nicht neu berechnen, sortieren oder eine PivotTable aktualisieren."
     },
     "cmp:excel:add[2].method": {
       "h": "0cf24f9e2ade",

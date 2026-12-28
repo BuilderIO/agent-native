@@ -677,8 +677,8 @@
       "t": "120,000행 통합 문서의 재계산, 붙여넣기 및 정렬"
     },
     "cmp:google-sheets:trial.summary": {
-      "h": "25c5404c279f",
-      "t": "**GridCraft는 120,000행을 재계산하는 데 Google Sheets가 필요로 한 시간의 약 3분의 1 만에 끝냈습니다.** Google Sheets는 데이터를 재배열하는 데 더 빨랐습니다. 통합 문서를 절반 미만의 시간에 정렬했고, 60,000행을 붙여넣는 데 약 1초 더 빨랐습니다."
+      "h": "bcb02c7ea270",
+      "t": "**GridCraft는 큰 시트의 재계산을 Google Sheets보다 훨씬 빨리 끝냈습니다.** 데이터 재배열은 Google Sheets가 더 빨랐습니다. 통합 문서를 정렬하고 행을 붙여넣는 속도가 더 빨랐습니다."
     },
     "cmp:google-sheets:trial.method": {
       "h": "d618e60d8468",
@@ -689,8 +689,8 @@
       "t": "작업별 3회 측정의 중앙값 · Mac · 2026년 12월 28일"
     },
     "cmp:google-sheets:add[0].summary": {
-      "h": "657bcabb552e",
-      "t": "**Mac에서 GridCraft는 세 가지 작업 모두 Univer Sheets보다 빨랐습니다.** Univer Sheets는 다시 계산에 약 12초, 60,000행 붙여넣기에 35초, 정렬에 14초가 걸렸습니다. GridCraft 웹 버전은 약 2초, 3.5초, 5초였습니다."
+      "h": "c2ee164e78c0",
+      "t": "**Mac에서 GridCraft는 재계산, 붙여넣기, 정렬 세 작업 모두 Univer Sheets보다 빨랐습니다.**"
     },
     "cmp:google-sheets:add[0].method": {
       "h": "7e6ffa76c6f9",

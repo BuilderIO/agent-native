@@ -373,8 +373,8 @@
       "t": "Comparer les alternatives à tldraw"
     },
     "orig:tldraw:perf.summary": {
-      "h": "e82f50511ed2",
-      "t": "**tldraw et Excalidraw ont tous deux semblé instantanés**, terminant chaque tâche en un tiers de seconde ou moins, même si l’annulation plus rapide d’Excalidraw lui a donné une note d’avance. AFFiNE était sensiblement en retard sur le même tableau, prenant plusieurs secondes par retouche."
+      "h": "db75a80f961a",
+      "t": "**tldraw et Excalidraw ont tous deux semblé instantanés sur chaque tâche**, même si l'annulation plus rapide d'Excalidraw lui a donné une note d'avance. AFFiNE était nettement à la traîne sur le même tableau."
     },
     "orig:tldraw:perf.scope": {
       "h": "d647cce2abdc",
@@ -597,8 +597,8 @@
       "t": "Médiane de trois séries · 26 décembre 2026"
     },
     "cmp:tldraw:trial.summary": {
-      "h": "e82f50511ed2",
-      "t": "**tldraw et Excalidraw ont tous deux semblé instantanés**, terminant chaque tâche en un tiers de seconde ou moins, même si l’annulation plus rapide d’Excalidraw lui a donné une note d’avance. AFFiNE était sensiblement en retard sur le même tableau, prenant plusieurs secondes par retouche."
+      "h": "db75a80f961a",
+      "t": "**tldraw et Excalidraw ont tous deux semblé instantanés sur chaque tâche**, même si l'annulation plus rapide d'Excalidraw lui a donné une note d'avance. AFFiNE était nettement à la traîne sur le même tableau."
     },
     "cmp:tldraw:trial.method": {
       "h": "3db64b5809f0",

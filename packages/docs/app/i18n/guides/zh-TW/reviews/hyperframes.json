@@ -397,12 +397,12 @@
       "t": "GitHub, 2026, on Linux"
     },
     "rev:hyperframes:perf": {
-      "h": "15ec06cd865e",
-      "t": "**在 Mac 上，HyperFrames 算繪這些影片的速度約為 EffectCraft 網頁版的兩到五倍。**HyperFrames 花了 5.5 到 19 秒，EffectCraft 花了 16 到 92 秒。"
+      "h": "eeaa957b11b3",
+      "t": "**在 Mac 上，HyperFrames 算繪這些影片的速度遠快於 EffectCraft 網頁版。**"
     },
     "rev:hyperframes:perfText.summary": {
-      "h": "15ec06cd865e",
-      "t": "**在 Mac 上，HyperFrames 算繪這些影片的速度約為 EffectCraft 網頁版的兩到五倍。**HyperFrames 花了 5.5 到 19 秒，EffectCraft 花了 16 到 92 秒。"
+      "h": "eeaa957b11b3",
+      "t": "**在 Mac 上，HyperFrames 算繪這些影片的速度遠快於 EffectCraft 網頁版。**"
     },
     "rev:hyperframes:perfText.scope": {
       "h": "d63962c323e7",

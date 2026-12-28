@@ -1109,8 +1109,8 @@
       "t": "编辑一份 2,400 页的 Word 文档"
     },
     "cmp:word:add[0].summary": {
-      "h": "13be2ba058dc",
-      "t": "**LibreOffice Writer 打开文档并编辑最后一行用了 2.74 秒，GenOffice Docs 用了 34.92 秒。** GenOffice 中文字出现得更早，但我们需要等到最后一页。约 33 秒花在等待全部 2,400 页加载完成上。较短的文档感受可能不同。\n\nGenOffice Docs 获评 D 级，LibreOffice Writer 获评 A 级。我们在带图示的 Word 测试中使用了不同的文件和任务，因此两个测试之间的评级不可直接比较。"
+      "h": "957836a483bd",
+      "t": "**LibreOffice Writer 打开长文档并让我们编辑最后一行的速度，比 GenOffice Docs 快得多。** GenOffice 中文字出现得更早，但我们需要的是最后一页，而它会先加载整个文档。较短的文档感受可能不同。\n\nGenOffice Docs 获得 D 级，LibreOffice Writer 获得 A 级。图示 Word 测试使用了不同的文件和任务，因此不同测试之间的等级不可直接比较。"
     },
     "cmp:word:add[0].method": {
       "h": "2dc4e3c5370b",

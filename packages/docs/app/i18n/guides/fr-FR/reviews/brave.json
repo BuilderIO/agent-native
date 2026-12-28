@@ -505,8 +505,8 @@
       "t": "Google Chrome avec cinq onglets en haut, dont trois réunis dans un groupe d’onglets bleu « Winter trip », affichant un article fictif de Larkhollow Journal avec une photo de phare sur la côte"
     },
     "orig:google-chrome:perf.summary": {
-      "h": "cbd5d6405dc1",
-      "t": "**Zen a créé une page de vignettes plus de trois fois plus vite** que Chrome et Brave. Il a aussi terminé le long manuel et le grand tableau en premier. Chrome et Brave étaient proches sur les trois tâches, malgré leurs notes différentes."
+      "h": "a1947ce5c235",
+      "t": "**Firefox et Zen ont terminé les trois tâches plus vite que Chrome et Brave**, et ont dessiné une page de miniatures bien plus vite. Chrome et Brave étaient proches sur les trois tâches."
     },
     "orig:google-chrome:perf.scope": {
       "h": "57778abae4c2",

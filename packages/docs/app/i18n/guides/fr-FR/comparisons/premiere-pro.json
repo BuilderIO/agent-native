@@ -941,8 +941,8 @@
       "t": "Les temps d’ouverture et d’importation de Kdenlive incluent de petits messages de l’application, qui disparaissent une fois que tout est chargé. Sans eux, Kdenlive obtiendrait D (30.1)."
     },
     "cmp:premiere-pro:trial.summary": {
-      "h": "9fc4ca0e7c69",
-      "t": "**FilmCraft a ouvert le projet le plus rapidement, en moins d’une demi-seconde contre environ six pour Premiere Pro.** Les quatre ont exporté une minute de vidéo H.264 en moins de 10 secondes. Ces notes viennent du test qui incluait Premiere Pro. Les avis sur FilmCraft, Kdenlive et Shotcut utilisent un test différent."
+      "h": "1dd5f0c60850",
+      "t": "**FilmCraft a ouvert le projet bien plus vite que Premiere Pro.** Les quatre ont rapidement exporté une courte vidéo H.264. Ces notes proviennent du test qui incluait Premiere Pro. Les avis sur FilmCraft, Kdenlive et Shotcut utilisent un test différent."
     },
     "cmp:premiere-pro:trial.gn[FilmCraft]": {
       "h": "ad9a71298879",

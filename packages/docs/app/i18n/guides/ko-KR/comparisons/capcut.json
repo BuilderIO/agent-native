@@ -913,8 +913,8 @@
       "t": "작업 네 가지 중간 시간, CapCut, Shotcut, Kdenlive, FilmCraft 각각 세 라운드, Concat 다섯 라운드 · 2026년 12월 24일부터 26일"
     },
     "cmp:capcut:trial.summary": {
-      "h": "0a02d0a228d4",
-      "t": "**CapCut은 편집기 5개 중 샷 사이를 이동하고 완성 영상을 내보내는 데 가장 빨랐습니다.** 점프마다 10분의 1초가 훨씬 안 걸렸습니다. Kdenlive에서는 점프에 0.5초가 넘게 걸려 원하는 샷을 찾을 때 느낄 정도입니다.\n\nConcat은 프로젝트 열기가 가장 빨랐고, FilmCraft는 영상 가져오기가 가장 빨랐습니다. CapCut은 홈 화면에서 시작해 편집기를 만들어야 합니다. FilmCraft, Shotcut, Kdenlive는 빈 편집기가 열린 상태로 시작합니다. Concat은 홈 화면에서 시작해 프로젝트가 열릴 때 편집기를 만듭니다.\n\nKdenlive는 영상 가져오기가 가장 느렸으므로 프로젝트 시작 시 멈춤이 있을 수 있습니다."
+      "h": "b6dab3bec182",
+      "t": "**CapCut은 다섯 편집기 중 샷 사이 이동과 완성된 동영상 내보내기가 가장 빨랐습니다.** Kdenlive에서는 샷을 찾을 때 이동이 느려서 알아챌 정도입니다.\n\nConcat은 프로젝트를 여는 속도가 가장 빨랐고, FilmCraft는 소스 가져오기가 가장 빨랐습니다. CapCut은 홈 화면에서 시작해 편집기를 만들어야 합니다. FilmCraft, Shotcut, Kdenlive는 빈 편집기가 이미 열린 상태에서 시작합니다. Concat은 홈 화면에서 시작하고 프로젝트가 열릴 때 편집기를 만듭니다.\n\nKdenlive는 소스 가져오기가 가장 느렸으므로 프로젝트 시작 시 잠시 멈출 수 있습니다."
     },
     "cmp:capcut:trial.method": {
       "h": "af53889407d8",

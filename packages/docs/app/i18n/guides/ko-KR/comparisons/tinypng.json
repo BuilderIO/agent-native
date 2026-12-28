@@ -390,7 +390,7 @@
     },
     "orig:tinypng:perf.summary": {
       "h": "dc54f3a4a082",
-      "t": "**Squoosh는 TinyPNG보다 훨씬 빠르게 JPEG를 압축했고**, PNG에서는 TinyPNG가 조금 더 빨랐습니다. MAZANOKE가 세 가지 작업 모두 가장 빠르게 끝냈지만 가장 큰 크기의 JPEG를 만들었습니다. TinyPNG가 가장 작은 크기를 만들었습니다. 품질 설정에 차이가 있었습니다."
+      "t": "**Squoosh는 JPEG 압축을 TinyPNG보다 훨씬 빨리 끝냈고**, PNG에서는 TinyPNG가 조금 더 빨랐습니다. MAZANOKE는 세 작업 모두 가장 빨랐지만 가장 큰 JPEG을 만들었습니다. TinyPNG는 가장 작은 파일을 만들었습니다. 품질 설정은 서로 달랐습니다."
     },
     "orig:tinypng:perf.scope": {
       "h": "d63962c323e7",
@@ -534,7 +534,7 @@
     },
     "cmp:tinypng:trial.summary": {
       "h": "dc54f3a4a082",
-      "t": "**Squoosh는 TinyPNG보다 훨씬 빠르게 JPEG를 압축했고**, PNG에서는 TinyPNG가 조금 더 빨랐습니다. MAZANOKE가 세 가지 작업 모두 가장 빠르게 끝냈지만 가장 큰 크기의 JPEG를 만들었습니다. TinyPNG가 가장 작은 크기를 만들었습니다. 품질 설정에 차이가 있었습니다."
+      "t": "**Squoosh는 JPEG 압축을 TinyPNG보다 훨씬 빨리 끝냈고**, PNG에서는 TinyPNG가 조금 더 빨랐습니다. MAZANOKE는 세 작업 모두 가장 빨랐지만 가장 큰 JPEG을 만들었습니다. TinyPNG는 가장 작은 파일을 만들었습니다. 품질 설정은 서로 달랐습니다."
     },
     "cmp:tinypng:trial.method": {
       "h": "39158c90db6a",

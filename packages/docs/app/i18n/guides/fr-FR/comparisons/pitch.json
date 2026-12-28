@@ -753,8 +753,8 @@
       "t": "Modifier une présentation de 465 diapositives"
     },
     "cmp:pitch:add[0].summary": {
-      "h": "02af0c6fac37",
-      "t": "**Avec 465 diapositives, DeckCraft a été plus rapide que Pitch dans tout, sauf pour ouvrir la présentation.** Dupliquer toutes les diapositives a pris 0.4 secondes à DeckCraft et 2.2 à Pitch. Annuler cette duplication a pris 0.3 secondes et 2.2."
+      "h": "1e4678f4572c",
+      "t": "**Avec une présentation très longue, DeckCraft a été plus rapide que Pitch pour tout, sauf pour l'ouverture.**"
     },
     "cmp:pitch:add[0].method": {
       "h": "b0c9eefa0ea8",

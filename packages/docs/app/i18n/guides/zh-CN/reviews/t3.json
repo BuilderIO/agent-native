@@ -517,12 +517,12 @@
       "t": "Bluesky，2026"
     },
     "rev:t3:perf": {
-      "h": "9c32db92a2ad",
-      "t": "**T3 Code 在终端中显示超大文件的速度是 Conductor 的十倍以上。** 重新打开项目最快的是 Conductor。Conductor 和 T3 Code 克隆项目所用时间不到 Emdash 的一半。"
+      "h": "afa27303984d",
+      "t": "**T3 Code 在终端中显示超大文件的速度远快于 Conductor。** Conductor 重新打开项目最快。Conductor 和 T3 Code 克隆一个项目的速度都远快于 Emdash。"
     },
     "rev:t3:perfText.summary": {
-      "h": "9c32db92a2ad",
-      "t": "**T3 Code 在终端中显示超大文件的速度是 Conductor 的十倍以上。** 重新打开项目最快的是 Conductor。Conductor 和 T3 Code 克隆项目所用时间不到 Emdash 的一半。"
+      "h": "afa27303984d",
+      "t": "**T3 Code 在终端中显示超大文件的速度远快于 Conductor。** Conductor 重新打开项目最快。Conductor 和 T3 Code 克隆一个项目的速度都远快于 Emdash。"
     },
     "rev:t3:perfText.scope": {
       "h": "18bbff5f9773",
@@ -541,8 +541,8 @@
       "t": "我们如何为这些应用计时，以及每次结果"
     },
     "orig:conductor:perf.summary": {
-      "h": "9c32db92a2ad",
-      "t": "**T3 Code 在终端中显示超大文件的速度是 Conductor 的十倍以上。** 重新打开项目最快的是 Conductor。Conductor 和 T3 Code 克隆项目所用时间不到 Emdash 的一半。"
+      "h": "afa27303984d",
+      "t": "**T3 Code 在终端中显示超大文件的速度远快于 Conductor。** Conductor 重新打开项目最快。Conductor 和 T3 Code 克隆一个项目的速度都远快于 Emdash。"
     },
     "orig:conductor:perf.method": {
       "h": "203da092744b",

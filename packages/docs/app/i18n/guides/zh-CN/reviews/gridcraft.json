@@ -605,8 +605,8 @@
       "t": "在 Microsoft Excel 中打开的 Microsoft Project Planner 模板"
     },
     "orig:excel:perf.summary": {
-      "h": "732831a12a39",
-      "t": "**GenOffice Sheets 打开大型工作簿所用时间不到 Excel 的一半。** LibreOffice Calc 用时是 Excel 的两倍多，GridCraft 接近三倍。\n\nExcel 和 GridCraft 几乎瞬间粘贴了大型表格，Calc 和 GenOffice Sheets 则用了几秒。保存最快的是 Excel，GenOffice Sheets 紧随其后。\n\n**较早的测试（12月22日）：** Calc 重新计算和筛选工作簿最快。Calc 和 GridCraft 的 Mac 应用排序比 Excel 快得多。这些结果不计入评级。"
+      "h": "ee0f9cdab8eb",
+      "t": "**GenOffice Sheets 打开大型工作簿的速度远快于 Excel**，LibreOffice Calc 和 GridCraft 则远远落后。\n\nExcel 和 GridCraft 几乎同时粘贴了大型表格，而 Calc 和 GenOffice Sheets 用时更长。保存最快的是 Excel，GenOffice Sheets 紧随其后。\n\n**较早的测试（12 月 22 日）：** Calc 重新计算和筛选工作簿最快。Calc 和 GridCraft 的 Mac 应用排序速度远快于 Excel。这些结果不计入等级。"
     },
     "orig:excel:perf.scope": {
       "h": "b43a49c636dd",

@@ -525,8 +525,8 @@
       "t": "Google Chrome com cinco abas na parte superior, três delas em um grupo de abas azul chamado Viagem de inverno, mostrando um artigo fictício do Larkhollow Journal com a foto de um farol no litoral"
     },
     "orig:google-chrome:perf.summary": {
-      "h": "06997b37edc5",
-      "t": "**Firefox e Zen terminaram as três tarefas antes de Chrome e Brave** e desenharam uma página de miniaturas cerca de quatro vezes mais rápido. Chrome e Brave ficaram próximos nas três tarefas."
+      "h": "a1947ce5c235",
+      "t": "**O Firefox e o Zen terminaram as três tarefas antes do Chrome e do Brave**, e desenharam uma página de miniaturas bem mais cedo. O Chrome e o Brave ficaram próximos nas três tarefas."
     },
     "orig:google-chrome:perf.scope": {
       "h": "57778abae4c2",
@@ -717,8 +717,8 @@
       "t": "Hacker News, 2026"
     },
     "cmp:google-chrome:trial.summary": {
-      "h": "06997b37edc5",
-      "t": "**Firefox e Zen terminaram as três tarefas antes de Chrome e Brave** e desenharam uma página de miniaturas cerca de quatro vezes mais rápido. Chrome e Brave ficaram próximos nas três tarefas."
+      "h": "a1947ce5c235",
+      "t": "**O Firefox e o Zen terminaram as três tarefas antes do Chrome e do Brave**, e desenharam uma página de miniaturas bem mais cedo. O Chrome e o Brave ficaram próximos nas três tarefas."
     },
     "cmp:google-chrome:trial.method": {
       "h": "8ad0495ce7a8",
@@ -874,7 +874,7 @@
     },
     "cmp:google-chrome:add[0].summary": {
       "h": "5a8a86ccb52d",
-      "t": "No Linux, o Firefox ficou bem próximo do Zen nas três tarefas. Brave e Chromium levaram mais tempo em cada uma. Chrome, Brave e Zen mantêm suas notas de Mac acima."
+      "t": "No Linux, o Firefox ficou muito perto do Zen nas três tarefas. O Brave e o Chromium levaram mais tempo em cada uma. Chrome, Brave e Zen mantêm as notas de Mac acima."
     },
     "cmp:google-chrome:add[0].method": {
       "h": "d0d8aef890d4",

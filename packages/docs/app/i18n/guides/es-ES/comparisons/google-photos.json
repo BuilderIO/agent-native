@@ -725,8 +725,8 @@
       "t": "Cómo lo medimos y cada prueba"
     },
     "orig:google-photos:perf.summary": {
-      "h": "96bf9481dadf",
-      "t": "Google Photos subió las fotos alrededor de un segundo y medio antes. Immich fue mucho más rápido al descargar el álbum, terminando en menos de una quinta parte del tiempo. Crear un álbum llevó unos tres segundos en ambas aplicaciones."
+      "h": "506bb4f86334",
+      "t": "Google Fotos subió las fotos antes. Immich fue mucho más rápido descargando el álbum. Crear un álbum tardó aproximadamente lo mismo en cualquiera de las dos apps."
     },
     "orig:google-photos:perf.scope": {
       "h": "b8109cb57dbc",
@@ -761,8 +761,8 @@
       "t": "Tres rondas emparejadas por tarea · Mac · 27 de diciembre de 2026"
     },
     "cmp:google-photos:trial.summary": {
-      "h": "96bf9481dadf",
-      "t": "Google Photos subió las fotos alrededor de un segundo y medio antes. Immich fue mucho más rápido al descargar el álbum, terminando en menos de una quinta parte del tiempo. Crear un álbum llevó unos tres segundos en ambas aplicaciones."
+      "h": "506bb4f86334",
+      "t": "Google Fotos subió las fotos antes. Immich fue mucho más rápido descargando el álbum. Crear un álbum tardó aproximadamente lo mismo en cualquiera de las dos apps."
     },
     "cmp:google-photos:trial.method": {
       "h": "bea4385ebfcf",

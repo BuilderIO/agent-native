@@ -417,8 +417,8 @@
       "t": "Kevin MacLeod"
     },
     "orig:audition:perf.summary": {
-      "h": "cdf73527ec31",
-      "t": "**Audition et Audacity vous font moins attendre lorsqu’un long enregistrement est prêt à exporter.** Limiter et enregistrer un enregistrement d’une demi-heure ne prenait que quelques secondes dans l’un ou l’autre, contre près d’une minute dans SoundCraft, une pause que vous ressentirez à chaque nouvel export.\n\nOuvrir un long enregistrement et mixer une douzaine de pistes courtes était assez rapide dans les trois pour ne pas décider. Les autres tâches d’édition et les effets n’ont pas été chronométrés."
+      "h": "69b385ed53ee",
+      "t": "**Audition et Audacity vous font bien moins attendre que SoundCraft lorsqu'un long enregistrement est prêt à être exporté**, une pause que vous ressentirez à chaque nouvel export.\n\nL'ouverture d'un long enregistrement et le mixage d'une douzaine de pistes courtes ont été assez rapides dans les trois pour ne pas trancher. Les autres tâches de montage et les effets n'ont pas été chronométrés."
     },
     "orig:audition:perf.scope": {
       "h": "171f83ad8584",
@@ -573,8 +573,8 @@
       "t": "Hacker News, 2026"
     },
     "cmp:audition:trial.summary": {
-      "h": "cdf73527ec31",
-      "t": "**Audition et Audacity vous font moins attendre lorsqu’un long enregistrement est prêt à exporter.** Limiter et enregistrer un enregistrement d’une demi-heure ne prenait que quelques secondes dans l’un ou l’autre, contre près d’une minute dans SoundCraft, une pause que vous ressentirez à chaque nouvel export.\n\nOuvrir un long enregistrement et mixer une douzaine de pistes courtes était assez rapide dans les trois pour ne pas décider. Les autres tâches d’édition et les effets n’ont pas été chronométrés."
+      "h": "69b385ed53ee",
+      "t": "**Audition et Audacity vous font bien moins attendre que SoundCraft lorsqu'un long enregistrement est prêt à être exporté**, une pause que vous ressentirez à chaque nouvel export.\n\nL'ouverture d'un long enregistrement et le mixage d'une douzaine de pistes courtes ont été assez rapides dans les trois pour ne pas trancher. Les autres tâches de montage et les effets n'ont pas été chronométrés."
     },
     "cmp:audition:trial.method": {
       "h": "93a0c54b5a04",

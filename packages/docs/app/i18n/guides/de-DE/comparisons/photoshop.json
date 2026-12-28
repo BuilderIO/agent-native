@@ -645,8 +645,8 @@
       "t": "CC0 1.0"
     },
     "cmp:photoshop:trial.summary": {
-      "h": "35d5243d7b34",
-      "t": "Auf demselben Mac **öffnete Compositor eine große Photoshop-Datei und exportierte ein PNG in voller Größe in etwa der halben Zeit, die PhotoCraft brauchte.** Auch das Speichern einer PSD-Datei mit Ebenen gelang etwa eine Drittelsekunde schneller."
+      "h": "83e45d2b5490",
+      "t": "Auf demselben Mac **öffnete Compositor eine große Photoshop-Datei und exportierte ein PNG in voller Größe deutlich schneller als PhotoCraft.** Auch das Speichern einer PSD-Datei mit Ebenen ging etwas schneller."
     },
     "cmp:photoshop:trial.method": {
       "h": "16e4afc8b87e",
@@ -757,8 +757,8 @@
       "t": "Photoshop, GIMP und PhotoCraft auf einem Mac"
     },
     "cmp:photoshop:add[2].summary": {
-      "h": "9c70f861e1d1",
-      "t": "**Photoshop war bei allen drei Aufgaben am schnellsten.** Photoshop exportierte das PNG in weniger als der Hälfte der Zeit, die eine der kostenlosen Apps brauchte. GIMP und die Web-Edition von PhotoCraft öffneten die PSD etwa gleich schnell. PhotoCraft war schneller beim Ändern der Größe, während GIMP beim Exportieren schneller war."
+      "h": "30ff0f0e5c7c",
+      "t": "**Photoshop war bei allen drei Aufgaben am schnellsten**, und lag beim Exportieren des PNG weit vorne. GIMP und die Web-Edition von PhotoCraft öffneten die PSD etwa gleich schnell. PhotoCraft war schneller beim Skalieren, GIMP schneller beim Exportieren."
     },
     "cmp:photoshop:add[2].method": {
       "h": "98f7df8949f2",
@@ -769,8 +769,8 @@
       "t": "Ein Skript führte die Aufgaben von Photoshop aus, sodass seine Zeiten Menüs und Dialoge auslassen. Wir steuerten GIMP und PhotoCraft über Tastatur und Maus."
     },
     "cmp:photoshop:add[1].summary": {
-      "h": "fdf4f8dd115c",
-      "t": "**Compositor öffnete auf dem Mac eine große PSD und speicherte ein PNG in voller Größe schneller als Photoshop.** Das Verkleinern auf die Hälfte dauerte bei beiden etwa eine Sekunde."
+      "h": "fc319e54cdd7",
+      "t": "**Compositor hat eine große PSD-Datei geöffnet und ein PNG in voller Größe schneller gespeichert als Photoshop auf einem Mac.** Das Verkleinern auf die halbe Größe dauerte bei beiden etwa gleich lang."
     },
     "cmp:photoshop:add[1].method": {
       "h": "ab532e6b4868",

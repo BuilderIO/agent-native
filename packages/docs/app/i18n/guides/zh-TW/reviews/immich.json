@@ -505,8 +505,8 @@
       "t": "Hacker News, 2025"
     },
     "rev:immich:perf": {
-      "h": "96bf9481dadf",
-      "t": "Google Photos 上傳這些照片快了大約一秒半。Immich 下載相簿快得多，不到五分之一的時間就完成了。兩款應用程式建立相簿都大約需要三秒。"
+      "h": "506bb4f86334",
+      "t": "Google Photos 上傳照片較快。Immich 下載相簿快得多。兩款應用程式建立相簿的時間大致相同。"
     },
     "rev:immich:win.alt": {
       "h": "6824363fc8da",

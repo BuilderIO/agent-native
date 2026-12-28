@@ -701,8 +701,8 @@
       "t": "開啟、閱讀和編輯 PDF"
     },
     "cmp:acrobat:add[0].summary": {
-      "h": "af56d2444088",
-      "t": "**PdfCraft 比 ONLYOFFICE 更早儲存編輯後的書籍，快了幾秒。** PdfCraft 開啟大書也較早。ONLYOFFICE 在頁面之間跳轉較快，但只快了零點幾秒。\n\n在這三項工作中，ONLYOFFICE 得到 C，PdfCraft 得到 A。Acrobat 測試使用不同工作，所以其評級不能直接比較。"
+      "h": "b3ab35418e85",
+      "t": "**PdfCraft 儲存編輯過的書籍與開啟大書的速度都快於 ONLYOFFICE。** ONLYOFFICE 在頁面間跳轉只略快一點。\n\n在這三項工作中，ONLYOFFICE 獲得 C 級，PdfCraft 獲得 A 級。Acrobat 測試使用的工作不同，因此其評級無法直接比較。"
     },
     "cmp:acrobat:add[0].method": {
       "h": "ef37a61da0e9",

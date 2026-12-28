@@ -397,12 +397,12 @@
       "t": "GitHub，2026，关于 Linux"
     },
     "rev:hyperframes:perf": {
-      "h": "15ec06cd865e",
-      "t": "**在 Mac 上，HyperFrames 渲染这些视频的速度约为 EffectCraft 网页版的两到五倍。**HyperFrames 用时 5.5 到 19 秒，EffectCraft 用时 16 到 92 秒。"
+      "h": "eeaa957b11b3",
+      "t": "**在 Mac 上，HyperFrames 渲染这些视频的速度远快于 EffectCraft 网页版。**"
     },
     "rev:hyperframes:perfText.summary": {
-      "h": "15ec06cd865e",
-      "t": "**在 Mac 上，HyperFrames 渲染这些视频的速度约为 EffectCraft 网页版的两到五倍。**HyperFrames 用时 5.5 到 19 秒，EffectCraft 用时 16 到 92 秒。"
+      "h": "eeaa957b11b3",
+      "t": "**在 Mac 上，HyperFrames 渲染这些视频的速度远快于 EffectCraft 网页版。**"
     },
     "rev:hyperframes:perfText.scope": {
       "h": "d63962c323e7",

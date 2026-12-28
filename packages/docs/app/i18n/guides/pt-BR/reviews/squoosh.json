@@ -94,7 +94,7 @@
     },
     "rev:squoosh:perf": {
       "h": "dc54f3a4a082",
-      "t": "**O Squoosh comprimiu o JPEG bem mais rápido que o TinyPNG**, enquanto o TinyPNG foi um pouco mais rápido no PNG. O MAZANOKE foi o mais rápido nas três tarefas, mas gerou os maiores JPEGs. O TinyPNG gerou os menores. As configurações de qualidade foram diferentes."
+      "t": "**O Squoosh comprimiu o JPEG bem antes do TinyPNG**, enquanto o TinyPNG foi um pouco mais rápido no PNG. O MAZANOKE foi o mais rápido nas três tarefas, mas gerou os JPEGs maiores. O TinyPNG gerou os menores. As configurações de qualidade foram diferentes."
     },
     "rev:squoosh:method[0][0]": {
       "h": "40542c7c911c",
@@ -361,8 +361,8 @@
       "t": "Compare com a alternativa gratuita ao TinyPNG"
     },
     "orig:tinypng:perf.summary": {
-      "h": "c6c99b37130e",
-      "t": "**Para um WebP grande, o MAZANOKE terminou primeiro.** No PNG, o Browser PNG do Squoosh levou cerca de dois segundos, enquanto no MAZANOKE levou um minuto e 45 segundos.\n\nO Squoosh mantém todos os pixels, enquanto o MAZANOKE reduz as cores e salva um arquivo com um terço do tamanho. Tente o Browser PNG se o OxiPNG travar, como aconteceu conosco.\n\nA exportação lenta de PNG foi o que reduziu a nota do MAZANOKE. Não cronometramos o serviço online do TinyPNG."
+      "h": "dc54f3a4a082",
+      "t": "**O Squoosh comprimiu o JPEG bem antes do TinyPNG**, enquanto o TinyPNG foi um pouco mais rápido no PNG. O MAZANOKE foi o mais rápido nas três tarefas, mas gerou os JPEGs maiores. O TinyPNG gerou os menores. As configurações de qualidade foram diferentes."
     },
     "orig:tinypng:perf.scope": {
       "h": "694dea681fb9",

@@ -437,8 +437,8 @@
       "t": "比较所有免费的 Illustrator 替代应用"
     },
     "orig:illustrator:perf.summary": {
-      "h": "79c1b093e979",
-      "t": "**Illustrator 和 VectorCraft 打开详细地图的速度大致相同**，SVG-Edit 慢了大约一秒。处理简单的标志时，你可能感觉不出多大差别。\n\n**三款应用保存为 SVG 都很快**，VectorCraft 略快一些。"
+      "h": "c9d476e9fc41",
+      "t": "**Illustrator 和 VectorCraft 打开详细地图的速度大致相同**，SVG-Edit 稍慢一些。对于简单的徽标，差异可能较小。\n\n**三款应用保存为 SVG 的速度都很快**，VectorCraft 略微领先。"
     },
     "orig:illustrator:perf.scope": {
       "h": "e54cb4173b8e",
@@ -621,16 +621,16 @@
       "t": "LightBurn Software Forum, 2023"
     },
     "cmp:illustrator:trial.summary": {
-      "h": "79c1b093e979",
-      "t": "**Illustrator 和 VectorCraft 打开详细地图的速度大致相同**，SVG-Edit 慢了大约一秒。处理简单的标志时，你可能感觉不出多大差别。\n\n**三款应用保存为 SVG 都很快**，VectorCraft 略快一些。"
+      "h": "c9d476e9fc41",
+      "t": "**Illustrator 和 VectorCraft 打开详细地图的速度大致相同**，SVG-Edit 稍慢一些。对于简单的徽标，差异可能较小。\n\n**三款应用保存为 SVG 的速度都很快**，VectorCraft 略微领先。"
     },
     "cmp:illustrator:trial.method": {
       "h": "a7c0448df2e2",
       "t": "2026 年 12 月 24 日，我们在一台搭载 M4 芯片、10 核和 16 GB 内存的 Mac mini 上，测试了 VectorCraft 0.25.3（网页版）和 SVG-Edit 7.5.0。系统为 macOS 26.6.2，浏览器为 Chrome 159。两款应用都通过同一台 Mac 上的小型服务器在 Chrome 中运行，并轮流测试。12 月 25 日，我们在另一台同型号、运行相同 macOS 的 Mac mini 上测试了 Adobe Illustrator 31.0.1。每款应用对每项任务测试五次，取中间值。我们在一张 35 MB 地图上分别测试三项任务，每次都使用新副本：打开地图、将一个岛屿变为黑色，以及将地图保存为 SVG。我们只点击界面中可见的命令，不计应用启动时间。这张地图是生成的岛屿图，尺寸为 8,100 × 5,400，包含 19,529 个不规则区域，每个区域有 112 个点，并带有四个方形角标。它的细节远多于一般徽标或图标。打开时间从首次点击菜单开始，到地图适应窗口、选中一个区域并取消选择为止。我们先打开测试地图，再打开另一张地图。只有最后一次打开测试地图的时间计入结果。改色时间从拖动选框圈住岛屿开始，到更改填充、取消选择、选中一个已修改区域并取消选择为止。保存时间从首次点击保存菜单开始，经过选项设置，到最后一次修改文件为止。为确认文件已保存而等待的两秒，以及重新打开文件检查修改的时间，都不计入。保存的副本保留了原始颜色。我们还在地图上组合了一个岛屿。三款应用都不到一秒，因此不计入结果。SVG-Edit 打开地图时需要点击两次才能让绘图适应窗口；VectorCraft 会自动适配。只要某款应用的速度在最快成绩的十分之一秒以内，我们就给满分，只计算超出部分的等待时间。Illustrator 在另一台同型号 Mac 上运行。三款应用在显示结果后，仍会在步骤之间继续使用处理器。我们在每一步的结果出现时停止计时。一轮测试下来，这些后台工作使用的处理器时间约为：Illustrator 28 到 30 秒，VectorCraft 23 到 25 秒，SVG-Edit 10 到 11 秒。每项任务都允许十分之一秒的误差。如果改为逐次点击计时，三款应用都会得到 A。VectorCraft 在两轮中约 2.1 秒打开地图，另外三轮约为 3.5 秒。我们不知道原因。我们无法确认每一步是否都已在屏幕上完成变化。如果只给部分应用这些步骤额外 57 毫秒，Illustrator 或 SVG-Edit 就可能达到 A，而两者都不会低于 B。"
     },
     "cmp:illustrator:add[0].summary": {
-      "h": "5dfacbb503cf",
-      "t": "**给密集地图的一部分重新上色时，Inkscape 感觉比 VectorCraft 慢约三倍。** 打开和保存，Inkscape 各多用不到一秒。"
+      "h": "cae140628fd8",
+      "t": "**为密集地图的一部分重新上色时，VectorCraft 比 Inkscape 快得多。** 打开和保存也略快一些。"
     },
     "cmp:illustrator:add[0].method": {
       "h": "9776e74aa2cc",

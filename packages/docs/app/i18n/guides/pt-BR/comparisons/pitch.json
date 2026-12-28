@@ -753,8 +753,8 @@
       "t": "Editar uma apresentação de 465 slides"
     },
     "cmp:pitch:add[0].summary": {
-      "h": "02af0c6fac37",
-      "t": "**Com 465 slides, o DeckCraft foi mais rápido que o Pitch em tudo, exceto ao abrir a apresentação.** Duplicar todos os slides levou 0.4 segundos no DeckCraft e 2.2 no Pitch. Desfazer isso levou 0.3 segundos e 2.2."
+      "h": "1e4678f4572c",
+      "t": "**Com uma apresentação muito longa, o DeckCraft foi mais rápido que o Pitch em tudo, exceto ao abri-la.**"
     },
     "cmp:pitch:add[0].method": {
       "h": "b0c9eefa0ea8",

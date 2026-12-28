@@ -677,8 +677,8 @@
       "t": "Recalcular, pegar y ordenar un libro de 120.000 filas"
     },
     "cmp:google-sheets:trial.summary": {
-      "h": "25c5404c279f",
-      "t": "**GridCraft recalculó 120.000 filas en aproximadamente un tercio del tiempo que necesitó Google Sheets.** Google Sheets fue más rápido reorganizando datos. Ordenó el libro en menos de la mitad del tiempo y pegó 60.000 filas aproximadamente un segundo antes."
+      "h": "bcb02c7ea270",
+      "t": "**GridCraft recalculó una hoja grande mucho antes que Google Sheets.** Google Sheets fue más rápido reorganizando datos: ordenó el libro y pegó filas antes."
     },
     "cmp:google-sheets:trial.method": {
       "h": "d618e60d8468",
@@ -689,8 +689,8 @@
       "t": "Mediana de tres rondas por tarea · Mac · 28 de diciembre de 2026"
     },
     "cmp:google-sheets:add[0].summary": {
-      "h": "657bcabb552e",
-      "t": "**En un Mac, GridCraft fue más rápido que Univer Sheets en las tres tareas.** Univer Sheets tardó unos 12 segundos en recalcular, 35 en pegar 60.000 filas y 14 en ordenar. La edición web de GridCraft tardó unos 2, 3,5 y 5."
+      "h": "c2ee164e78c0",
+      "t": "**GridCraft fue más rápido que Univer Sheets en las tres tareas en un Mac**: recalcular, pegar y ordenar."
     },
     "cmp:google-sheets:add[0].method": {
       "h": "7e6ffa76c6f9",

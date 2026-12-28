@@ -417,8 +417,8 @@
       "t": "Kevin MacLeod"
     },
     "orig:audition:perf.summary": {
-      "h": "cdf73527ec31",
-      "t": "**Audition e Audacity fazem você esperar menos quando uma gravação longa está pronta para exportar.** Limitar e salvar uma gravação de meia hora levou apenas alguns segundos em qualquer um dos dois, comparado com quase um minuto no SoundCraft, uma pausa que você vai sentir toda vez que refizer uma exportação.\n\nAbrir uma gravação longa e mixar uma dúzia de faixas curtas foram rápidos o suficiente nos três para não decidirem a escolha. Outros trabalhos de edição e efeitos não foram cronometrados."
+      "h": "69b385ed53ee",
+      "t": "**O Audition e o Audacity fazem você esperar bem menos que o SoundCraft quando uma gravação longa está pronta para exportar**, uma pausa que você vai sentir toda vez que refizer uma exportação.\n\nAbrir uma gravação longa e mixar uma dúzia de faixas curtas foi rápido o bastante nos três para não decidir a comparação. Outras tarefas de edição e efeitos não foram cronometradas."
     },
     "orig:audition:perf.scope": {
       "h": "171f83ad8584",
@@ -573,8 +573,8 @@
       "t": "Hacker News, 2026"
     },
     "cmp:audition:trial.summary": {
-      "h": "cdf73527ec31",
-      "t": "**Audition e Audacity fazem você esperar menos quando uma gravação longa está pronta para exportar.** Limitar e salvar uma gravação de meia hora levou apenas alguns segundos em qualquer um dos dois, comparado com quase um minuto no SoundCraft, uma pausa que você vai sentir toda vez que refizer uma exportação.\n\nAbrir uma gravação longa e mixar uma dúzia de faixas curtas foram rápidos o suficiente nos três para não decidirem a escolha. Outros trabalhos de edição e efeitos não foram cronometrados."
+      "h": "69b385ed53ee",
+      "t": "**O Audition e o Audacity fazem você esperar bem menos que o SoundCraft quando uma gravação longa está pronta para exportar**, uma pausa que você vai sentir toda vez que refizer uma exportação.\n\nAbrir uma gravação longa e mixar uma dúzia de faixas curtas foi rápido o bastante nos três para não decidir a comparação. Outras tarefas de edição e efeitos não foram cronometradas."
     },
     "cmp:audition:trial.method": {
       "h": "93a0c54b5a04",

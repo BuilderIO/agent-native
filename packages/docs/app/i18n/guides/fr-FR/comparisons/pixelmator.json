@@ -457,8 +457,8 @@
       "t": "pour modifier rapidement un PSD dans un navigateur"
     },
     "orig:pixelmator:perf.summary": {
-      "h": "8f6fb8848041",
-      "t": "**Pixelmator Pro a ouvert et redimensionné notre grand fichier PSD plus vite**, vous attendez donc moins longtemps avant de commencer une retouche. Sur cette image, les deux applications ont exporté le PNG en un peu moins de trois secondes.\n\nLes notes de vitesse couvrent Compositor 1.9.5 et Pixelmator Pro. La plupart des fonctions de Compositor présentées ici viennent de la version 2.1.1.\n\nPour PhotoCraft, la note de vitesse reflète une autre image dans une comparaison distincte."
+      "h": "69939e7279c9",
+      "t": "**Pixelmator Pro a ouvert et redimensionné notre gros PSD plus vite**, ce qui vous fait perdre moins de temps avant de commencer une retouche. Sur cette image, les deux applications ont exporté le PNG à peu près aussi vite.\n\nLes notes de vitesse concernent Compositor 1.9.5 et Pixelmator Pro. La plupart des fonctions de Compositor présentées ici proviennent de la version 2.1.1.\n\nPour PhotoCraft, la note de vitesse reflète une autre image, dans une comparaison distincte."
     },
     "orig:pixelmator:perf.scope": {
       "h": "ed9fc251a7ba",
@@ -665,8 +665,8 @@
       "t": "Hacker News, 2026"
     },
     "cmp:pixelmator:trial.summary": {
-      "h": "8f6fb8848041",
-      "t": "**Pixelmator Pro a ouvert et redimensionné notre grand fichier PSD plus vite**, vous attendez donc moins longtemps avant de commencer une retouche. Sur cette image, les deux applications ont exporté le PNG en un peu moins de trois secondes.\n\nLes notes de vitesse couvrent Compositor 1.9.5 et Pixelmator Pro. La plupart des fonctions de Compositor présentées ici viennent de la version 2.1.1.\n\nPour PhotoCraft, la note de vitesse reflète une autre image dans une comparaison distincte."
+      "h": "69939e7279c9",
+      "t": "**Pixelmator Pro a ouvert et redimensionné notre gros PSD plus vite**, ce qui vous fait perdre moins de temps avant de commencer une retouche. Sur cette image, les deux applications ont exporté le PNG à peu près aussi vite.\n\nLes notes de vitesse concernent Compositor 1.9.5 et Pixelmator Pro. La plupart des fonctions de Compositor présentées ici proviennent de la version 2.1.1.\n\nPour PhotoCraft, la note de vitesse reflète une autre image, dans une comparaison distincte."
     },
     "cmp:pixelmator:trial.method": {
       "h": "f663d16ca270",

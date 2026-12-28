@@ -1041,8 +1041,8 @@
       "t": "Modification et enregistrement d’un fichier Word de 116,000 mots"
     },
     "cmp:google-docs:trial.summary": {
-      "h": "b4418ca68867",
-      "t": "**WordCraft et LibreOffice Writer ont remplacé un mot 3,599 fois, l’ont annulé et ont enregistré un fichier Word plus vite que Google Docs sur un Mac.** LibreOffice Writer a été le plus rapide pour remplacer et enregistrer, WordCraft pour annuler. Nous avons exclu le collage car le texte n’apparaissait pas dans l’édition web de WordCraft publiée par ses créateurs. Dans la version installée par Get, une ligne de texte brut s’est collée normalement avec Command-V."
+      "h": "25488a639852",
+      "t": "**WordCraft et LibreOffice Writer ont remplacé un mot dans tout un long document, l'ont annulé et ont enregistré un fichier Word plus vite que Google Docs sur un Mac.** LibreOffice Writer a été le plus rapide pour remplacer et enregistrer, et WordCraft pour annuler. Nous avons exclu le collage, car le texte n'apparaissait pas dans l'édition web de WordCraft publiée par ses créateurs. Dans la version installée par Get, une ligne de texte brut s'est collée normalement avec Command-V."
     },
     "cmp:google-docs:trial.method": {
       "h": "4afb1eaa7405",
@@ -1061,8 +1061,8 @@
       "t": "Médiane de trois séries par tâche · Mac · 27 décembre 2026"
     },
     "cmp:google-docs:add[0].summary": {
-      "h": "7e37a119fb3c",
-      "t": "**LibreOffice Writer a remplacé un mot 3 599 fois en moins d’un cinquième de seconde.** GenOffice Docs a mis environ 3 secondes, ONLYOFFICE 12 et Google Docs 14. L’annulation a pris 2 à 3 secondes dans les trois applications de bureau et environ 7 dans Google Docs."
+      "h": "c7af17027824",
+      "t": "**LibreOffice Writer a remplacé un mot dans tout un long document bien plus vite que GenOffice Docs, ONLYOFFICE et Google Docs.** Les trois applications de bureau l'ont aussi annulé plus vite que Google Docs."
     },
     "cmp:google-docs:add[0].method": {
       "h": "70ea7bbe3e89",

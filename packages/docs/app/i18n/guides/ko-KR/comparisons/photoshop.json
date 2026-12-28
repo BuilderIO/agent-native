@@ -645,8 +645,8 @@
       "t": "CC0 1.0"
     },
     "cmp:photoshop:trial.summary": {
-      "h": "35d5243d7b34",
-      "t": "같은 Mac에서 **Compositor는 큰 Photoshop 파일을 열고 전체 크기 PNG를 내보내는 데 PhotoCraft가 걸린 시간의 약 절반만 걸렸습니다.** 레이어가 포함된 PSD 저장도 약 3분의 1초 더 빨랐습니다."
+      "h": "83e45d2b5490",
+      "t": "같은 Mac에서 **Compositor는 큰 Photoshop 파일을 열고 전체 크기 PNG를 내보내는 작업을 PhotoCraft보다 훨씬 빨리 끝냈습니다.** 레이어가 있는 PSD 저장도 조금 더 빨랐습니다."
     },
     "cmp:photoshop:trial.method": {
       "h": "16e4afc8b87e",
@@ -757,8 +757,8 @@
       "t": "Mac에서 Photoshop, GIMP, PhotoCraft"
     },
     "cmp:photoshop:add[2].summary": {
-      "h": "9c70f861e1d1",
-      "t": "**Photoshop이 세 가지 작업 모두에서 가장 빨랐습니다.** Photoshop은 무료 앱 어느 쪽보다 절반도 안 되는 시간에 PNG를 내보냈습니다. GIMP와 PhotoCraft 웹 에디션은 PSD를 거의 같은 속도로 열었습니다. PhotoCraft는 크기를 바꾸는 데 더 빨랐고 GIMP는 내보내는 데 더 빨랐습니다."
+      "h": "30ff0f0e5c7c",
+      "t": "**Photoshop은 세 작업 모두에서 가장 빨랐고, PNG 내보내기에서는 큰 차이로 앞섰습니다.** GIMP와 PhotoCraft 웹 버전은 PSD를 거의 같은 속도로 열었습니다. 크기 조정은 PhotoCraft가, 내보내기는 GIMP가 더 빨랐습니다."
     },
     "cmp:photoshop:add[2].method": {
       "h": "98f7df8949f2",
@@ -769,8 +769,8 @@
       "t": "Photoshop 작업은 스크립트로 실행했으므로 시간에 메뉴와 대화 상자가 포함되지 않았습니다. GIMP와 PhotoCraft는 키보드와 마우스로 실행했습니다."
     },
     "cmp:photoshop:add[1].summary": {
-      "h": "fdf4f8dd115c",
-      "t": "**Mac에서 Compositor는 큰 PSD를 열고 원본 크기 PNG를 저장하는 일을 Photoshop보다 빨리 끝냈습니다.** 절반 크기로 줄이기는 둘 다 약 1초였습니다."
+      "h": "fc319e54cdd7",
+      "t": "**Mac에서 Compositor는 큰 PSD를 열고 전체 크기 PNG를 저장하는 작업을 Photoshop보다 빨리 끝냈습니다.** 절반 크기로 줄이는 데는 두 앱 모두 비슷한 시간이 걸렸습니다."
     },
     "cmp:photoshop:add[1].method": {
       "h": "ab532e6b4868",

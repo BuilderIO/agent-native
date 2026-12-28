@@ -85,8 +85,8 @@
       "t": "**Elija un servidor de confianza.** Quien lo gestione puede leer incluso las notas marcadas como privadas, y si lo administra usted tendrá que encargarse de las actualizaciones y las copias de seguridad."
     },
     "rev:memos:perf": {
-      "h": "b1ae652c95e6",
-      "t": "**Apple Notes abrió una nota muy larga casi al instante. AFFiNE tardó unos 18 segundos.** Memos la abrió en menos de un segundo y fue la más rápida al pegarla y guardarla. El mismo pegado y guardado tardó varios minutos en AFFiNE. Apple Notes y Memos también encontraron una palabra más rápido. Las notas más cortas pueden sentirse mucho más parecidas."
+      "h": "dde0ce7e3ebd",
+      "t": "**Apple Notes abrió una nota muy larga casi al instante, muy por delante de AFFiNE.** Memos también la abrió rápido y fue el más veloz al pegarla y guardarla, algo que tardó mucho más en AFFiNE. Apple Notes y Memos también encontraron una palabra más rápido. En notas más cortas, la diferencia puede parecer mucho menor."
     },
     "rev:memos:method[0][0]": {
       "h": "005524f72f14",
@@ -321,8 +321,8 @@
       "t": "Apple Notes con #coast y #packing seleccionadas y dos notas coincidentes, «Viernes junto al mar» y «Picnic del sábado»"
     },
     "orig:apple-notes:perf.summary": {
-      "h": "c3336ca8e274",
-      "t": "**Apple Notes abrió una nota de unas 176,000 palabras en 0.14 segundos.** Memos tardó 0.79 segundos y AFFiNE, 18.3. Memos fue el más rápido al pegar el texto, con 0.40 segundos antes de Guardar, frente a 1.17 segundos en Apple Notes y 4 minutos 51 segundos en AFFiNE. Encontrar una palabra tardó 0.13 segundos en Memos con la búsqueda de Chrome, 0.19 en Apple Notes y 1.86 en AFFiNE. Con notas más breves, las diferencias pueden ser mucho menores."
+      "h": "dde0ce7e3ebd",
+      "t": "**Apple Notes abrió una nota muy larga casi al instante, muy por delante de AFFiNE.** Memos también la abrió rápido y fue el más veloz al pegarla y guardarla, algo que tardó mucho más en AFFiNE. Apple Notes y Memos también encontraron una palabra más rápido. En notas más cortas, la diferencia puede parecer mucho menor."
     },
     "orig:apple-notes:perf.scope": {
       "h": "be5f17cabe97",

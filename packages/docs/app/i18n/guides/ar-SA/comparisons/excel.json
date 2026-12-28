@@ -573,8 +573,8 @@
       "t": "قالب Project Planner من Microsoft مفتوح في Microsoft Excel"
     },
     "orig:excel:perf.summary": {
-      "h": "732831a12a39",
-      "t": "**فتح GenOffice Sheets مصنفًا كبيرًا في أقل من نصف الوقت الذي احتاجه Excel.** استغرق LibreOffice Calc أكثر من ضعف وقت Excel، وGridCraft نحو ثلاثة أضعافه.\n\nلصق Excel وGridCraft جدولًا كبيرًا بشكل شبه فوري، بينما احتاج Calc وGenOffice Sheets إلى بضع ثوانٍ. كان Excel الأسرع في الحفظ، وتبعه GenOffice Sheets بفارق ضئيل.\n\n**اختبار سابق، 22 ديسمبر:** أعاد Calc حساب المصنف وصفّاه أسرع من غيره. وفرزه Calc وتطبيق GridCraft على Mac أسرع بكثير من Excel. لا تدخل هذه النتائج في التقييمات."
+      "h": "ee0f9cdab8eb",
+      "t": "**فتح GenOffice Sheets مصنفًا كبيرًا أسرع بكثير من Excel**، مع تأخر LibreOffice Calc وGridCraft كثيرًا.\n\nلصق Excel وGridCraft جدولًا كبيرًا تقريبًا فورًا، بينما استغرق Calc وGenOffice Sheets وقتًا أطول. كان Excel الأسرع في الحفظ، وتبعه GenOffice Sheets عن قرب.\n\n**اختبار سابق، 22 ديسمبر:** أعاد Calc حساب المصنف وفلترته أسرع من غيره. وفرزه Calc وتطبيق Mac الخاص بـ GridCraft أسرع بكثير من Excel. هذه النتائج لا تدخل ضمن الدرجات."
     },
     "orig:excel:perf.scope": {
       "h": "b43a49c636dd",
@@ -841,8 +841,8 @@
       "t": "فتح مصنف كبير ولصقه وحفظه"
     },
     "cmp:excel:trial.summary": {
-      "h": "732831a12a39",
-      "t": "**فتح GenOffice Sheets مصنفًا كبيرًا في أقل من نصف الوقت الذي احتاجه Excel.** استغرق LibreOffice Calc أكثر من ضعف وقت Excel، وGridCraft نحو ثلاثة أضعافه.\n\nلصق Excel وGridCraft جدولًا كبيرًا بشكل شبه فوري، بينما احتاج Calc وGenOffice Sheets إلى بضع ثوانٍ. كان Excel الأسرع في الحفظ، وتبعه GenOffice Sheets بفارق ضئيل.\n\n**اختبار سابق، 22 ديسمبر:** أعاد Calc حساب المصنف وصفّاه أسرع من غيره. وفرزه Calc وتطبيق GridCraft على Mac أسرع بكثير من Excel. لا تدخل هذه النتائج في التقييمات."
+      "h": "ee0f9cdab8eb",
+      "t": "**فتح GenOffice Sheets مصنفًا كبيرًا أسرع بكثير من Excel**، مع تأخر LibreOffice Calc وGridCraft كثيرًا.\n\nلصق Excel وGridCraft جدولًا كبيرًا تقريبًا فورًا، بينما استغرق Calc وGenOffice Sheets وقتًا أطول. كان Excel الأسرع في الحفظ، وتبعه GenOffice Sheets عن قرب.\n\n**اختبار سابق، 22 ديسمبر:** أعاد Calc حساب المصنف وفلترته أسرع من غيره. وفرزه Calc وتطبيق Mac الخاص بـ GridCraft أسرع بكثير من Excel. هذه النتائج لا تدخل ضمن الدرجات."
     },
     "cmp:excel:trial.method": {
       "h": "9957f578b421",
@@ -861,8 +861,8 @@
       "t": "إعادة الحساب واللصق والفرز في Excel for Mac وإصدار الويب من GridCraft"
     },
     "cmp:excel:add[1].summary": {
-      "h": "5140506e752d",
-      "t": "**أعاد Excel عادةً حساب مصنف كبير ولصق جدولًا كبيرًا في أقل من ثانية. واحتاج إصدار الويب من GridCraft إلى نحو ثلاث ثوانٍ لكل مهمة.** وفرز GridCraft المصنف كاملًا أسرع بنحو ثلاث ثوانٍ.\n\nلا يدخل هذا الاختبار السابق في تقييمات السرعة."
+      "h": "4f029c242019",
+      "t": "**عادةً ما أعاد Excel حساب مصنف كبير ولصق جدول كبير أسرع من نسخة الويب من GridCraft.** وفرز GridCraft المصنف بالكامل أسرع.\n\nهذا الاختبار السابق لا يدخل ضمن درجات السرعة."
     },
     "cmp:excel:add[1].method": {
       "h": "b48efdb9b9b8",
@@ -973,8 +973,8 @@
       "t": "الفتح والبحث والحفظ على Linux"
     },
     "cmp:excel:add[2].summary": {
-      "h": "ad6dfbdfac1f",
-      "t": "**على Linux، وجد Calc كل مطابقة في أقل من نصف الوقت الذي استغرقه GenOffice Sheets.** حفظ GenOffice نسخة أسرع قليلا، واستغرق فتح المصنّف الوقت نفسه تقريبا في كليهما.\n\nتغطي درجات Linux تلك المهام الثلاث فقط وليست قابلة للمقارنة مع درجات Mac. على مصنّف اختبار Excel، فشل GenOffice في إعادة الحساب أو الفرز أو تحديث PivotTable."
+      "h": "88ac68c07617",
+      "t": "**على Linux، وجد Calc كل تطابق أسرع بكثير من GenOffice Sheets.** حفظ GenOffice نسخة أسرع قليلًا، واستغرق فتح المصنف الوقت نفسه تقريبًا في الاثنين.\n\nتغطي درجات Linux هذه المهام الثلاث فقط ولا تقبل المقارنة بدرجات Mac. في مصنف اختبار Excel، فشل GenOffice في إعادة الحساب أو الفرز أو تحديث PivotTable."
     },
     "cmp:excel:add[2].method": {
       "h": "0cf24f9e2ade",

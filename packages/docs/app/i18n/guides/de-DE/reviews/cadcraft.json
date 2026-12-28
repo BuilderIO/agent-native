@@ -101,8 +101,8 @@
       "t": "Drei Kreise auf einem CADCraft-Raster mit geöffneten Werkzeuggruppen, Ebenen und Eigenschaften. Das Menü File öffnet sich, Save As… wird hervorgehoben und das Menü schließt sich. Die Zeichnung ist weiterhin als ungespeichert markiert."
     },
     "rev:cadcraft:perf": {
-      "h": "6cc5cd87fc01",
-      "t": "**LibreCAD verschob eine große Zeichnung am schnellsten, während CADCraft sie schneller öffnete und schneller ein PDF daraus machte.** Das Verschieben dauerte in AutoCAD etwa zehn Sekunden und in QCAD Community etwa siebeneinhalb. QCAD brauchte auch zum Öffnen und für das PDF am längsten."
+      "h": "a1a14ee23898",
+      "t": "**LibreCAD hat eine große Zeichnung am schnellsten verschoben, während CADCraft sie schneller geöffnet und schneller ein PDF daraus erstellt hat.** QCAD Community brauchte am längsten zum Öffnen und für das PDF."
     },
     "rev:cadcraft:method[0][0]": {
       "h": "b749e8e21b9f",
@@ -473,8 +473,8 @@
       "t": "Bürogrundriss in AutoCAD für Mac mit Schreibtischreihen, ausgewählten grünen Stühlen und einer Palette wiederholter Formen"
     },
     "orig:autocad:perf.summary": {
-      "h": "6cc5cd87fc01",
-      "t": "**LibreCAD verschob eine große Zeichnung am schnellsten, während CADCraft sie schneller öffnete und schneller ein PDF daraus machte.** Das Verschieben dauerte in AutoCAD etwa zehn Sekunden und in QCAD Community etwa siebeneinhalb. QCAD brauchte auch zum Öffnen und für das PDF am längsten."
+      "h": "a1a14ee23898",
+      "t": "**LibreCAD hat eine große Zeichnung am schnellsten verschoben, während CADCraft sie schneller geöffnet und schneller ein PDF daraus erstellt hat.** QCAD Community brauchte am längsten zum Öffnen und für das PDF."
     },
     "orig:autocad:perf.scope": {
       "h": "b7be81ae8909",

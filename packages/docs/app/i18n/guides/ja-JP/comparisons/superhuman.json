@@ -557,8 +557,8 @@
       "t": "Thunderbird のクリップ: 架空の Orders フォルダを収録したものです。実際のメッセージは含まれていません。"
     },
     "orig:superhuman:perf.summary": {
-      "h": "af0cc9dc2748",
-      "t": "Superhuman は新しいメールを読むのが速かったです。受信トレイも個別のメッセージも 1 秒以内に開きました。Agent-Native Mail は古いメールを見つけるのが速く、7 件の検索を所要時間の 3 分の 1 未満で終えました。"
+      "h": "db6cc25060a1",
+      "t": "Superhuman は新着メールの閲覧が速く、受信トレイでも単一のメッセージでも速かったです。古いメールの検索は Agent-Native Mail がはるかに速かったです。"
     },
     "orig:superhuman:perf.scope": {
       "h": "67559622f850",
@@ -581,8 +581,8 @@
       "t": "受信トレイは 5 ラウンド、その他の作業はそれぞれ 3 ラウンド · Mac · 2026年12月27日"
     },
     "cmp:superhuman:trial.summary": {
-      "h": "af0cc9dc2748",
-      "t": "Superhuman は新しいメールを読むのが速かったです。受信トレイも個別のメッセージも 1 秒以内に開きました。Agent-Native Mail は古いメールを見つけるのが速く、7 件の検索を所要時間の 3 分の 1 未満で終えました。"
+      "h": "db6cc25060a1",
+      "t": "Superhuman は新着メールの閲覧が速く、受信トレイでも単一のメッセージでも速かったです。古いメールの検索は Agent-Native Mail がはるかに速かったです。"
     },
     "cmp:superhuman:trial.method": {
       "h": "f295aaed30b8",

@@ -593,8 +593,8 @@
       "t": "Hashnode，2026"
     },
     "orig:after-effects:perf.summary": {
-      "h": "96d503c6ebb0",
-      "t": "**請預期 EffectCraft 的渲染會慢得多。** 渲染花費的時間約為 After Effects 的十倍，至於建立預覽和逐步檢視預覽，兩者的差距就比較接近。\n\n這些計時只用了一個純形狀動畫，因此含有影片、文字或特效的專案表現可能會有所不同。"
+      "h": "9f9d8c842afe",
+      "t": "**預期 EffectCraft 的算繪會慢得多。** 算繪方面 After Effects 遙遙領先，而建立預覽和逐步瀏覽的速度則較為接近。\n\n這些計時使用的是純形狀動畫，因此包含影片、文字或特效的專案表現可能不同。"
     },
     "orig:after-effects:perf.scope": {
       "h": "b8e3637e53ec",
@@ -621,8 +621,8 @@
       "t": "Mac 上的 After Effects 和 EffectCraft"
     },
     "cmp:after-effects:trial.summary": {
-      "h": "96d503c6ebb0",
-      "t": "**請預期 EffectCraft 的渲染會慢得多。** 渲染花費的時間約為 After Effects 的十倍，至於建立預覽和逐步檢視預覽，兩者的差距就比較接近。\n\n這些計時只用了一個純形狀動畫，因此含有影片、文字或特效的專案表現可能會有所不同。"
+      "h": "9f9d8c842afe",
+      "t": "**預期 EffectCraft 的算繪會慢得多。** 算繪方面 After Effects 遙遙領先，而建立預覽和逐步瀏覽的速度則較為接近。\n\n這些計時使用的是純形狀動畫，因此包含影片、文字或特效的專案表現可能不同。"
     },
     "cmp:after-effects:trial.method": {
       "h": "f88456ae385d",
@@ -649,8 +649,8 @@
       "t": "每項工作三輪的中位數 · Mac · 2026年12月27日"
     },
     "cmp:after-effects:add[0].summary": {
-      "h": "15ec06cd865e",
-      "t": "**在 Mac 上，HyperFrames 算繪這些影片的速度約為 EffectCraft 網頁版的兩到五倍。**HyperFrames 花了 5.5 到 19 秒，EffectCraft 花了 16 到 92 秒。"
+      "h": "eeaa957b11b3",
+      "t": "**在 Mac 上，HyperFrames 算繪這些影片的速度遠快於 EffectCraft 網頁版。**"
     },
     "cmp:after-effects:add[0].method": {
       "h": "3cf9a4ada665",

@@ -641,8 +641,8 @@
       "t": "Linux 应用商店，2026"
     },
     "orig:todoist:perf.summary": {
-      "h": "66cddafa543d",
-      "t": "**导入项目时 Vikunja 更快；进入第一条任务时 Todoist 更早。**两者都在两秒以内完成了 250 条任务的勾选。"
+      "h": "435e86bb87fc",
+      "t": "**Vikunja 导入项目更快。Todoist 更快让你进入第一个任务。** 两者标记大量任务完成的速度大致相同。"
     },
     "orig:todoist:perf.scope": {
       "h": "bc23906f083f",
@@ -673,8 +673,8 @@
       "t": "每项任务测五轮 · Mac 和网页版 · 2026 年 12 月 27 日"
     },
     "cmp:todoist:trial.summary": {
-      "h": "66cddafa543d",
-      "t": "**导入项目时 Vikunja 更快；进入第一条任务时 Todoist 更早。**两者都在两秒以内完成了 250 条任务的勾选。"
+      "h": "435e86bb87fc",
+      "t": "**Vikunja 导入项目更快。Todoist 更快让你进入第一个任务。** 两者标记大量任务完成的速度大致相同。"
     },
     "cmp:todoist:trial.method": {
       "h": "4d1e047722a8",

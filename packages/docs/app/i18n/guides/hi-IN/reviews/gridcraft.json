@@ -605,8 +605,8 @@
       "t": "Microsoft Excel में खुला Microsoft का Project Planner टेम्पलेट"
     },
     "orig:excel:perf.summary": {
-      "h": "732831a12a39",
-      "t": "**GenOffice Sheets ने बड़ी वर्कबुक Excel के आधे से भी कम समय में खोली।** LibreOffice Calc को Excel से दोगुने से अधिक और GridCraft को लगभग तीन गुना समय लगा।\n\nExcel और GridCraft ने बड़ी तालिका लगभग तुरंत पेस्ट कीं, जबकि Calc और GenOffice Sheets को कुछ सेकंड लगे। सेव करने में Excel सबसे तेज़ था, GenOffice Sheets उसके ठीक पीछे।\n\n**पहले का परीक्षण, 22 दिसंबर:** वर्कबुक की पुनर्गणना और फ़िल्टर में Calc सबसे तेज़ था। Calc और GridCraft के Mac ऐप ने इसे Excel से बहुत तेज़ सॉर्ट किया। ये नतीजे ग्रेड में शामिल नहीं हैं।"
+      "h": "ee0f9cdab8eb",
+      "t": "**GenOffice Sheets ने बड़ी वर्कबुक Excel से कहीं जल्दी खोली, जबकि LibreOffice Calc और GridCraft काफ़ी पीछे रहे।**\n\nExcel और GridCraft ने बड़ी तालिका लगभग तुरंत पेस्ट कर दी, जबकि Calc और GenOffice Sheets को ज़्यादा समय लगा। सेव करने में Excel सबसे तेज़ था, GenOffice Sheets उसके ठीक पीछे था।\n\n**पिछला परीक्षण, 22 दिसंबर:** वर्कबुक की पुनर्गणना और फ़िल्टर में Calc सबसे तेज़ रहा। Calc और GridCraft के Mac ऐप ने उसे Excel से कहीं तेज़ सॉर्ट किया। ये नतीजे ग्रेड में शामिल नहीं हैं।"
     },
     "orig:excel:perf.scope": {
       "h": "b43a49c636dd",

@@ -649,8 +649,8 @@
       "t": "Concat 제작진에 따르면, 켜서 사용할 수 있는 마그네틱 타임라인이 필요할 때"
     },
     "orig:final-cut-pro:perf.summary": {
-      "h": "e6c5d9d89e5c",
-      "t": "**Final Cut Pro는 무료 편집기보다 훨씬 빠르게 내보냈습니다.** 1분짜리 영상을 ProRes로 내보내는 데 약 6초가 걸렸고, Kdenlive는 17초, Shotcut은 32초, FilmCraft는 74초였습니다.\n\n10분짜리 프로젝트를 열고 그 안에서 이동하는 것은 FilmCraft가 가장 빨랐습니다."
+      "h": "7f624e7c91fc",
+      "t": "**Final Cut Pro는 무료 편집기보다 훨씬 빠르게 내보냈습니다.**\n\n긴 프로젝트를 열고 그 안에서 이동하는 속도는 FilmCraft가 가장 빨랐습니다."
     },
     "orig:final-cut-pro:perf.scope": {
       "h": "687ff6d246bd",
@@ -853,8 +853,8 @@
       "t": "Linux 앱 스토어, 2026년 5월"
     },
     "cmp:final-cut-pro:trial.summary": {
-      "h": "e6c5d9d89e5c",
-      "t": "**Final Cut Pro는 무료 편집기보다 훨씬 빠르게 내보냈습니다.** 1분짜리 영상을 ProRes로 내보내는 데 약 6초가 걸렸고, Kdenlive는 17초, Shotcut은 32초, FilmCraft는 74초였습니다.\n\n10분짜리 프로젝트를 열고 그 안에서 이동하는 것은 FilmCraft가 가장 빨랐습니다."
+      "h": "7f624e7c91fc",
+      "t": "**Final Cut Pro는 무료 편집기보다 훨씬 빠르게 내보냈습니다.**\n\n긴 프로젝트를 열고 그 안에서 이동하는 속도는 FilmCraft가 가장 빨랐습니다."
     },
     "cmp:final-cut-pro:trial.method": {
       "h": "bc658f622c70",
@@ -865,8 +865,8 @@
       "t": "완성된 영상 내보내기"
     },
     "cmp:final-cut-pro:add[0].summary": {
-      "h": "4a6e03b85f38",
-      "t": "**Final Cut Pro가 내보내기 속도에서 훨씬 빠릅니다.** 5분짜리 영상 내보내기에 43초가 걸렸습니다. Kdenlive는 99초, Shotcut은 186초가 걸렸습니다."
+      "h": "eff4901a8155",
+      "t": "**Final Cut Pro는 내보내기가 Kdenlive와 Shotcut보다 훨씬 빠릅니다.**"
     },
     "cmp:final-cut-pro:add[0].method": {
       "h": "dc553e8a87de",

@@ -1041,8 +1041,8 @@
       "t": "編輯並儲存一個 116,000 字詞的 Word 檔案"
     },
     "cmp:google-docs:trial.summary": {
-      "h": "b4418ca68867",
-      "t": "**在 Mac 上，把一個詞取代 3,599 次、復原、儲存 Word 檔案，WordCraft 和 LibreOffice Writer 都比 Google Docs 快。**取代和儲存以 LibreOffice Writer 最快，復原以 WordCraft 最快。我們排除了貼上測試，因為在開發者發布的 WordCraft 網頁版中，文字沒有顯示。在透過 Get 安裝的版本中，用 Command-V 貼上一行純文字則正常運作。"
+      "h": "25488a639852",
+      "t": "**在 Mac 上，WordCraft 和 LibreOffice Writer 在長文件中取代一個字、復原並儲存 Word 檔案的速度都快於 Google Docs。** 取代與儲存以 LibreOffice Writer 最快，復原以 WordCraft 最快。我們排除了貼上，因為開發者公開的 WordCraft 網頁版中文字沒有出現。在透過 Get 安裝的版本中，用 Command-V 貼上一行純文字則正常。"
     },
     "cmp:google-docs:trial.method": {
       "h": "4afb1eaa7405",
@@ -1061,8 +1061,8 @@
       "t": "每項工作三輪的中位數 · Mac · 2026年12月27日"
     },
     "cmp:google-docs:add[0].summary": {
-      "h": "7e37a119fb3c",
-      "t": "**LibreOffice Writer 把一個詞取代 3,599 處，耗時不到五分之一秒。**GenOffice Docs 約 3 秒，ONLYOFFICE 12 秒，Google Docs 14 秒。復原操作，三款桌面應用程式耗時 2 到 3 秒，Google Docs 約 7 秒。"
+      "h": "c7af17027824",
+      "t": "**LibreOffice Writer 在長文件中取代一個字的速度遠快於 GenOffice Docs、ONLYOFFICE 和 Google Docs。** 三款桌面應用程式復原該操作的速度也都快於 Google Docs。"
     },
     "cmp:google-docs:add[0].method": {
       "h": "70ea7bbe3e89",

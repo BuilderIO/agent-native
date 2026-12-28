@@ -85,8 +85,8 @@
       "t": "Cuatro partes de distintos colores en el editor de notas de Helio, con A Dorian y A Ionian indicadas en la parte superior"
     },
     "rev:helio:perf": {
-      "h": "58834fe0eea1",
-      "t": "**Helio y Ableton Live se mantuvieron rápidos con una canción muy densa.** openDAW nos hizo esperar: mover todas las notas llevó unos siete segundos y guardar el audio, unos dieciséis. Las canciones más pequeñas pueden sentirse más rápidas, pero no cronometramos ninguna.\n\nEstos resultados corresponden a la web de openDAW. Get instala una edición distinta."
+      "h": "ac18dc5b229c",
+      "t": "**Helio y Ableton Live se mantuvieron rápidos con una canción muy densa.** openDAW nos hizo esperar al mover cada nota y al guardar el audio. Las canciones más pequeñas quizá se sientan más rápidas, pero no medimos ninguna.\n\nEstos resultados se aplican a la web de openDAW. Get instala otra edición."
     },
     "rev:helio:method[0][0]": {
       "h": "ffc54f2df904",
@@ -377,8 +377,8 @@
       "t": "Ableton y Live son marcas registradas de Ableton AG, que no tiene relación con esta guía."
     },
     "orig:ableton-live:perf.summary": {
-      "h": "58834fe0eea1",
-      "t": "**Helio y Ableton Live se mantuvieron rápidos con una canción muy densa.** openDAW nos hizo esperar: mover todas las notas llevó unos siete segundos y guardar el audio, unos dieciséis. Las canciones más pequeñas pueden sentirse más rápidas, pero no cronometramos ninguna.\n\nEstos resultados corresponden a la web de openDAW. Get instala una edición distinta."
+      "h": "ac18dc5b229c",
+      "t": "**Helio y Ableton Live se mantuvieron rápidos con una canción muy densa.** openDAW nos hizo esperar al mover cada nota y al guardar el audio. Las canciones más pequeñas quizá se sientan más rápidas, pero no medimos ninguna.\n\nEstos resultados se aplican a la web de openDAW. Get instala otra edición."
     },
     "orig:ableton-live:perf.scope": {
       "h": "02b6503b64f9",

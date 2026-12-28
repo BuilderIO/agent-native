@@ -505,8 +505,8 @@
       "t": "Google Chrome con cinco pestañas en la parte superior, tres de ellas en un grupo de pestañas azul llamado Winter trip, que muestra un artículo ficticio de Larkhollow Journal con una foto de un faro en la costa"
     },
     "orig:google-chrome:perf.summary": {
-      "h": "cbd5d6405dc1",
-      "t": "**Zen dibujó una página de miniaturas más de tres veces más rápido** que Chrome y Brave. También terminó antes el manual largo y la tabla grande. Chrome y Brave quedaron muy igualados en las tres pruebas, pese a sus distintas notas."
+      "h": "a1947ce5c235",
+      "t": "**Firefox y Zen terminaron las tres tareas antes que Chrome y Brave**, y dibujaron una página de miniaturas mucho antes. Chrome y Brave quedaron muy igualados en las tres tareas."
     },
     "orig:google-chrome:perf.scope": {
       "h": "57778abae4c2",

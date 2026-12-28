@@ -117,8 +117,8 @@
       "t": "LightCraft の写真グリッドに、キンギョソウ、マッターホルン、海岸の灯台が表示されています。マッターホルンを開くと、下に小さな写真が並び、写真が大きく表示されます。その後、グリッドに戻ります。"
     },
     "rev:lightcraft:perf": {
-      "h": "d925cef13833",
-      "t": "私たちのテストでは、**Lightroom Classic は darktable の約2倍の速さで RAW 写真を書き出せました。** RawTherapeeは明らかに時間がかかり、LightCraftは開発元公式リリースにないクラッシュ修正を入れても数分かかることがあります。\n\n新しいフォルダを開く処理はdarktableとRawTherapeeがほぼ瞬時に感じられ、バッチの明るさ調整が最も速いのはdarktableです。"
+      "h": "d63f4a62e217",
+      "t": "私たちのテストでは、**Lightroom Classic は RAW 写真の書き出しが darktable よりはるかに早かったです。** RawTherapee は明らかに時間がかかり、LightCraft はさらに長く、制作元の正式版にはないクラッシュ修正版でも同様でした。\n\n新しいフォルダーを開く操作では darktable と RawTherapee がほぼ瞬時に感じられ、バッチの明るさ調整は darktable が最も速かったです。"
     },
     "rev:lightcraft:method[0][0]": {
       "h": "c013dbbc61ce",
@@ -481,8 +481,8 @@
       "t": "大量の写真コレクションを整理する用途"
     },
     "orig:lightroom:perf.summary": {
-      "h": "63b2390185d8",
-      "t": "**納品までの時間が最も短かったのはLightroom Classicです。** 撮影データをフルサイズのJPEGとして書き出すと、Lightroom Classicでは約8秒、darktableではその2倍、RawTherapeeでは1分以上かかりました。\n\n書き出しのクラッシュを防ぐ修正を適用しても、LightCraftは約6分半かかりました。開発元が公開しているバージョンには、この修正がありません。\n\n整理では、darktableとRawTherapeeは写真をほぼすぐに表示しました。ただし、RawTherapeeで開いたのはフォルダだけです。サムネイル一式が最初に表示されたのはLightroom ClassicよりLightCraftのほうが早く、バッチを明るくする処理はdarktableが最速でした。"
+      "h": "d63f4a62e217",
+      "t": "私たちのテストでは、**Lightroom Classic は RAW 写真の書き出しが darktable よりはるかに早かったです。** RawTherapee は明らかに時間がかかり、LightCraft はさらに長く、制作元の正式版にはないクラッシュ修正版でも同様でした。\n\n新しいフォルダーを開く操作では darktable と RawTherapee がほぼ瞬時に感じられ、バッチの明るさ調整は darktable が最も速かったです。"
     },
     "orig:lightroom:perf.scope": {
       "h": "fc6d92ee8954",

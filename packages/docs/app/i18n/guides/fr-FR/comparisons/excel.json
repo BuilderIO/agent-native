@@ -573,8 +573,8 @@
       "t": "Le modèle Project Planner de Microsoft ouvert dans Microsoft Excel"
     },
     "orig:excel:perf.summary": {
-      "h": "732831a12a39",
-      "t": "**GenOffice Sheets a ouvert un grand classeur en moins de la moitié du temps d’Excel.** LibreOffice Calc a mis plus de deux fois plus de temps qu’Excel, et GridCraft près de trois fois plus.\n\nExcel et GridCraft ont collé un grand tableau presque instantanément, tandis qu’il a fallu quelques secondes à Calc et GenOffice Sheets. Excel a été le plus rapide à enregistrer, suivi de près par GenOffice Sheets.\n\n**Test précédent, 22 décembre :** Calc a recalculé et filtré le classeur le plus vite. Calc et l’application Mac de GridCraft l’ont trié bien plus vite qu’Excel. Ces résultats ne comptent pas dans les notes."
+      "h": "ee0f9cdab8eb",
+      "t": "**GenOffice Sheets a ouvert un grand classeur bien plus vite qu'Excel**, LibreOffice Calc et GridCraft étant loin derrière.\n\nExcel et GridCraft ont collé un grand tableau presque immédiatement, tandis que Calc et GenOffice Sheets ont pris plus de temps. Excel a été le plus rapide à enregistrer, GenOffice Sheets suivant de près.\n\n**Test précédent, 22 décembre :** Calc a recalculé et filtré le classeur le plus vite. Calc et l'application Mac de GridCraft l'ont trié bien plus vite qu'Excel. Ces résultats ne font pas partie des notes."
     },
     "orig:excel:perf.scope": {
       "h": "b43a49c636dd",
@@ -841,8 +841,8 @@
       "t": "Ouvrir, coller et enregistrer un grand classeur"
     },
     "cmp:excel:trial.summary": {
-      "h": "732831a12a39",
-      "t": "**GenOffice Sheets a ouvert un grand classeur en moins de la moitié du temps d’Excel.** LibreOffice Calc a mis plus de deux fois plus de temps qu’Excel, et GridCraft près de trois fois plus.\n\nExcel et GridCraft ont collé un grand tableau presque instantanément, tandis qu’il a fallu quelques secondes à Calc et GenOffice Sheets. Excel a été le plus rapide à enregistrer, suivi de près par GenOffice Sheets.\n\n**Test précédent, 22 décembre :** Calc a recalculé et filtré le classeur le plus vite. Calc et l’application Mac de GridCraft l’ont trié bien plus vite qu’Excel. Ces résultats ne comptent pas dans les notes."
+      "h": "ee0f9cdab8eb",
+      "t": "**GenOffice Sheets a ouvert un grand classeur bien plus vite qu'Excel**, LibreOffice Calc et GridCraft étant loin derrière.\n\nExcel et GridCraft ont collé un grand tableau presque immédiatement, tandis que Calc et GenOffice Sheets ont pris plus de temps. Excel a été le plus rapide à enregistrer, GenOffice Sheets suivant de près.\n\n**Test précédent, 22 décembre :** Calc a recalculé et filtré le classeur le plus vite. Calc et l'application Mac de GridCraft l'ont trié bien plus vite qu'Excel. Ces résultats ne font pas partie des notes."
     },
     "cmp:excel:trial.method": {
       "h": "9957f578b421",
@@ -861,8 +861,8 @@
       "t": "Recalcul, collage et tri dans Excel pour Mac et l’édition web de GridCraft"
     },
     "cmp:excel:add[1].summary": {
-      "h": "5140506e752d",
-      "t": "**Excel recalculait généralement un grand classeur et collait un grand tableau en moins d’une seconde. L’édition web de GridCraft a mis environ trois secondes pour chaque tâche.** GridCraft a trié tout le classeur environ trois secondes plus vite.\n\nCe test précédent ne compte pas dans les notes de vitesse."
+      "h": "4f029c242019",
+      "t": "**Excel a généralement recalculé un grand classeur et collé un grand tableau plus vite que l'édition web de GridCraft.** GridCraft a trié tout le classeur plus tôt.\n\nCe test précédent ne fait pas partie des notes de vitesse."
     },
     "cmp:excel:add[1].method": {
       "h": "b48efdb9b9b8",
@@ -973,8 +973,8 @@
       "t": "Ouverture, recherche et enregistrement sous Linux"
     },
     "cmp:excel:add[2].summary": {
-      "h": "ad6dfbdfac1f",
-      "t": "**Sous Linux, Calc a trouvé chaque occurrence en moins de la moitié du temps de GenOffice Sheets.** GenOffice a enregistré une copie un peu plus vite, et l’ouverture du classeur a pris environ le même temps dans les deux cas.\n\nLes notes Linux ne couvrent que ces trois tâches et ne sont pas comparables aux notes sur Mac. Sur le classeur de test Excel, GenOffice n’a pas réussi à recalculer, à trier ni à actualiser un PivotTable."
+      "h": "88ac68c07617",
+      "t": "**Sous Linux, Calc a trouvé chaque occurrence bien plus vite que GenOffice Sheets.** GenOffice a enregistré une copie un peu plus vite, et l'ouverture du classeur a pris à peu près le même temps dans les deux cas.\n\nLes notes Linux ne couvrent que ces trois tâches et ne sont pas comparables aux notes Mac. Sur le classeur de test Excel, GenOffice n'a pas réussi à recalculer, trier ou actualiser un tableau croisé dynamique."
     },
     "cmp:excel:add[2].method": {
       "h": "0cf24f9e2ade",

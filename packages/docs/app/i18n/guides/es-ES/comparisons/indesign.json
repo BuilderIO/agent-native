@@ -417,8 +417,8 @@
       "t": "Adobe InDesign 2027 con una foto de São Paulo Cathedral en la página izquierda y el marco del titular seleccionado sobre dos columnas de texto a la derecha"
     },
     "orig:indesign:perf.summary": {
-      "h": "0629665e660a",
-      "t": "**DesignCraft ahorra más tiempo cuando envías pruebas.** Exportar un PDF de todo el libro resultó aproximadamente seis veces más rápido que en InDesign.\n\nDesignCraft también abrió un libro largo notablemente más rápido, mientras que una búsqueda y reemplazo en todo el libro resultó rápido en ambos."
+      "h": "36516ae10bc2",
+      "t": "**DesignCraft ahorra más tiempo cuando envías pruebas de imprenta**, con una exportación a PDF de libro completo mucho más rápida que InDesign.\n\nDesignCraft también abrió un libro largo notablemente más rápido, mientras que una búsqueda y reemplazo en todo el libro se sintió rápida en ambos."
     },
     "orig:indesign:perf.scope": {
       "h": "0b066cf2a6d9",
@@ -545,16 +545,16 @@
       "t": "Hacker News, 2026"
     },
     "cmp:indesign:trial.summary": {
-      "h": "0629665e660a",
-      "t": "**DesignCraft ahorra más tiempo cuando envías pruebas.** Exportar un PDF de todo el libro resultó aproximadamente seis veces más rápido que en InDesign.\n\nDesignCraft también abrió un libro largo notablemente más rápido, mientras que una búsqueda y reemplazo en todo el libro resultó rápido en ambos."
+      "h": "36516ae10bc2",
+      "t": "**DesignCraft ahorra más tiempo cuando envías pruebas de imprenta**, con una exportación a PDF de libro completo mucho más rápida que InDesign.\n\nDesignCraft también abrió un libro largo notablemente más rápido, mientras que una búsqueda y reemplazo en todo el libro se sintió rápida en ambos."
     },
     "cmp:indesign:trial.method": {
       "h": "84466bd0322f",
       "t": "Medimos el tiempo de cada aplicación en su propio Mac mini del mismo modelo (M4, 10 núcleos, 16 GB de memoria, macOS 26.6.2) el 25 de diciembre de 2026. Usamos Adobe InDesign 2027 (22.0.1.10) y DesignCraft 0.22.0 en Google Chrome 159 con un perfil vacío. Cada aplicación realizó cada tarea tres veces y contamos el tiempo intermedio. El cronómetro se detiene cuando la imagen deja de cambiar o el archivo está completo. Cada aplicación recibe una décima de segundo por tarea sin penalización, y una tarea solo cuenta si al menos una aplicación tardó un segundo o más. El libro es un archivo IDML de 69.8 MB con las imágenes incluidas, creado a partir de un folleto de 28 páginas repetido cuatro veces. La apertura se mide desde el primer clic en File > Open hasta que termina de aparecer la primera página. La sustitución se mide desde el primer clic en Edit > Find/Change hasta que la aplicación indica 52 sustituciones, se cierra su ventana y la página deja de cambiar. La exportación se mide desde el primer clic en File > Export hasta que se termina de escribir el PDF del libro con la palabra sustituida. No cronometramos el inicio de las aplicaciones. InDesign requiere dos clics adicionales, y los contamos: OK después de sustituir (unos 0.24 segundos) y Continue to Export en la ventana Check Document (unos 0.9 segundos). Sin ellos, InDesign obtiene 38.1, que sigue siendo una D. Las aplicaciones se ejecutaron en dos Mac. Si los tiempos de cualquiera de las aplicaciones fueran un 5% más rápidos o más lentos, no cambiaría ninguna letra. Revisamos todos los PDF: 112 páginas, las 52 etiquetas sustituidas, textos, fuentes e imágenes. Las imágenes se comprimieron, pero no se redujeron de tamaño, y el PDF no estaba etiquetado. Ambas aplicaciones habían abierto antes un archivo de 28 páginas, una vez, antes de empezar a cronometrar."
     },
     "cmp:indesign:add[0].summary": {
-      "h": "3ed2866c738f",
-      "t": "**DesignCraft abrió, exportó y guardó un libro de 112 páginas antes que Scribus en un Mac.** La mayor diferencia estuvo en la exportación a PDF: unos 3 segundos frente a 19."
+      "h": "13bd2c204479",
+      "t": "**DesignCraft abrió, exportó y guardó un libro largo antes que Scribus en un Mac.** La mayor diferencia estuvo en la exportación a PDF."
     },
     "cmp:indesign:add[0].method": {
       "h": "5550ea1a4bfa",

@@ -97,8 +97,8 @@
       "t": "OpenPencil의 Summit Pass 카드입니다. 산호색 EARLY ACCESS 배지 채우기가 색상 선택기에서 로열 블루 #4AB7FF로 드래그된 뒤 다시 산호색으로 되돌려집니다."
     },
     "rev:openpencil:perf": {
-      "h": "f087c9184a9f",
-      "t": "**FigCraft는 세 작업 모두에서 계속 빨랐습니다.** 도형 수백 개를 복제하는 데 OpenPencil은 약 12초가 걸렸고, 큰 그림을 붙여넣을 때 가장 오래 멈춘 것은 Agent-Native Design(자사 제품)이었습니다.\n\n이미지 내보내기는 세 앱 모두 빠르게 느껴졌지만 Design은 약 1초가 걸렸습니다."
+      "h": "7283a8976deb",
+      "t": "**FigCraft는 세 작업 모두에서 빠르게 동작했습니다.** 많은 도형을 복제하는 작업은 OpenPencil이 느렸고, 큰 도면을 붙여넣을 때 가장 오래 멈춘 것은 Agent-Native Design(당사 제품)이었습니다.\n\n그림 내보내기는 세 앱 모두 빠르게 느껴졌지만 Design이 더 느렸습니다."
     },
     "rev:openpencil:method[0][0]": {
       "h": "b075618d4baa",
@@ -497,8 +497,8 @@
       "t": "오픈 소스 디자인 서버와 프로토타입을 원하는 팀에 적합"
     },
     "orig:figma:perf.summary": {
-      "h": "f087c9184a9f",
-      "t": "**FigCraft는 세 작업 모두에서 계속 빨랐습니다.** 도형 수백 개를 복제하는 데 OpenPencil은 약 12초가 걸렸고, 큰 그림을 붙여넣을 때 가장 오래 멈춘 것은 Agent-Native Design(자사 제품)이었습니다.\n\n이미지 내보내기는 세 앱 모두 빠르게 느껴졌지만 Design은 약 1초가 걸렸습니다."
+      "h": "7283a8976deb",
+      "t": "**FigCraft는 세 작업 모두에서 빠르게 동작했습니다.** 많은 도형을 복제하는 작업은 OpenPencil이 느렸고, 큰 도면을 붙여넣을 때 가장 오래 멈춘 것은 Agent-Native Design(당사 제품)이었습니다.\n\n그림 내보내기는 세 앱 모두 빠르게 느껴졌지만 Design이 더 느렸습니다."
     },
     "orig:figma:perf.scope": {
       "h": "99ae484e6bae",

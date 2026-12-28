@@ -101,8 +101,8 @@
       "t": "Compositorで太陽をリヴィエラの海岸線の背後、左側に移動した画面"
     },
     "rev:compositor:perf": {
-      "h": "35d5243d7b34",
-      "t": "同じMac上で、**Compositorは大きなPhotoshopファイルを開き、フルサイズのPNGをPhotoCraftの約半分の時間で書き出しました。** レイヤー付きPSDの保存も約3分の1秒速く完了しました。"
+      "h": "83e45d2b5490",
+      "t": "同じ Mac で、**Compositor は大きな Photoshop ファイルを開き、フルサイズの PNG を PhotoCraft よりはるかに早く書き出しました。** レイヤー付き PSD の保存も少し速かったです。"
     },
     "rev:compositor:method[0][0]": {
       "h": "3cbe3aa032c0",

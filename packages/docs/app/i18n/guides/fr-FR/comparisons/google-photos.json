@@ -725,8 +725,8 @@
       "t": "Notre méthode de chronométrage et chaque essai"
     },
     "orig:google-photos:perf.summary": {
-      "h": "96bf9481dadf",
-      "t": "Google Photos a importé les photos environ une seconde et demie plus vite. Immich a téléchargé l’album bien plus rapidement, en moins d’un cinquième du temps. Créer un album a pris environ trois secondes dans les deux applications."
+      "h": "506bb4f86334",
+      "t": "Google Photos a importé les photos plus tôt. Immich a été bien plus rapide pour télécharger l'album. Créer un album a pris à peu près le même temps dans les deux applications."
     },
     "orig:google-photos:perf.scope": {
       "h": "b8109cb57dbc",
@@ -761,8 +761,8 @@
       "t": "Trois manches appariées par tâche · Mac · 27 décembre 2026"
     },
     "cmp:google-photos:trial.summary": {
-      "h": "96bf9481dadf",
-      "t": "Google Photos a importé les photos environ une seconde et demie plus vite. Immich a téléchargé l’album bien plus rapidement, en moins d’un cinquième du temps. Créer un album a pris environ trois secondes dans les deux applications."
+      "h": "506bb4f86334",
+      "t": "Google Photos a importé les photos plus tôt. Immich a été bien plus rapide pour télécharger l'album. Créer un album a pris à peu près le même temps dans les deux applications."
     },
     "cmp:google-photos:trial.method": {
       "h": "bea4385ebfcf",

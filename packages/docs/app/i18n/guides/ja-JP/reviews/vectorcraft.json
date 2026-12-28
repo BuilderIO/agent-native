@@ -101,8 +101,8 @@
       "t": "VectorCraft の貢献者"
     },
     "rev:vectorcraft:perf": {
-      "h": "79c1b093e979",
-      "t": "**Illustrator と VectorCraft は、詳細な地図をほぼ同じ速さで開きました**。SVG-Edit は約1秒遅れていました。シンプルなロゴでは、差はあまり感じられないかもしれません。\n\n**SVG として保存する速さは3つのアプリすべてで速く感じられ**、VectorCraft が少し先行しました。"
+      "h": "c9d476e9fc41",
+      "t": "**Illustrator と VectorCraft は、詳細な地図をほぼ同じペースで開き、SVG-Edit はやや遅れました。** 単純なロゴでは差が小さく感じられるかもしれません。\n\n**SVG として保存する操作は 3 つとも速く感じられ、VectorCraft がわずかに先行しました。**"
     },
     "rev:vectorcraft:method[0][0]": {
       "h": "7f3993414f0b",
@@ -349,8 +349,8 @@
       "t": "Illustratorの無料代替アプリをすべて比較"
     },
     "orig:illustrator:perf.summary": {
-      "h": "5451df834ad6",
-      "t": "IllustratorとVectorCraftは、詳細な地図を約3.5秒で開き、SVG-Editよりおよそ1秒早く表示しました。シンプルなロゴでは、差が小さく感じられるかもしれません。\n\n**3つともSVGの保存はすばやく完了しました。** VectorCraftが最も早く、最も時間がかかったアプリでも2.5秒未満でした。"
+      "h": "c9d476e9fc41",
+      "t": "**Illustrator と VectorCraft は、詳細な地図をほぼ同じペースで開き、SVG-Edit はやや遅れました。** 単純なロゴでは差が小さく感じられるかもしれません。\n\n**SVG として保存する操作は 3 つとも速く感じられ、VectorCraft がわずかに先行しました。**"
     },
     "orig:illustrator:perf.scope": {
       "h": "e54cb4173b8e",

@@ -361,8 +361,8 @@
       "t": "适合将小型公司的邮件从 Microsoft 迁出"
     },
     "orig:outlook:perf.summary": {
-      "h": "9da631b7c125",
-      "t": "**在 Mac 上，MailCraft 桌面应用在显示收件箱、搜索和打开邮件方面最快。** MailCraft 和 Thunderbird 在不到一秒内打开了一批邮件，而 Outlook 约用了三秒。Outlook 比 Thunderbird 更早显示收件箱，但搜索更慢。"
+      "h": "7837c4348a1e",
+      "t": "**在 Mac 上，MailCraft 桌面应用显示收件箱、搜索和打开邮件的速度最快。** Outlook 打开一批邮件比 MailCraft 和 Thunderbird 慢。它显示收件箱比 Thunderbird 快，但搜索较慢。"
     },
     "orig:outlook:perf.scope": {
       "h": "9db6bfcfacc0",
@@ -513,8 +513,8 @@
       "t": "每项任务三轮测试的中间时间 · Mac · 2026年12月28日"
     },
     "cmp:outlook:trial.summary": {
-      "h": "9da631b7c125",
-      "t": "**在 Mac 上，MailCraft 桌面应用在显示收件箱、搜索和打开邮件方面最快。** MailCraft 和 Thunderbird 在不到一秒内打开了一批邮件，而 Outlook 约用了三秒。Outlook 比 Thunderbird 更早显示收件箱，但搜索更慢。"
+      "h": "7837c4348a1e",
+      "t": "**在 Mac 上，MailCraft 桌面应用显示收件箱、搜索和打开邮件的速度最快。** Outlook 打开一批邮件比 MailCraft 和 Thunderbird 慢。它显示收件箱比 Thunderbird 快，但搜索较慢。"
     },
     "cmp:outlook:trial.method": {
       "h": "b3262c1f599b",

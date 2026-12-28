@@ -390,7 +390,7 @@
     },
     "orig:tinypng:perf.summary": {
       "h": "dc54f3a4a082",
-      "t": "**SquooshはTinyPNGよりはるかに速くJPEGを圧縮しました**が、PNGではTinyPNGがわずかに速い結果でした。MAZANOKEは3つの処理すべてで最速でしたが、作成したJPEGは最も大きくなりました。TinyPNGが最も小さくなりました。画質設定は異なっていました。"
+      "t": "**Squoosh は JPEG の圧縮が TinyPNG よりはるかに早かったです。** PNG では TinyPNG がわずかに速かったです。MAZANOKE は 3 つの作業すべてで最も速かったものの、最も大きな JPEG を作成しました。最も小さくしたのは TinyPNG です。品質設定は異なっていました。"
     },
     "orig:tinypng:perf.scope": {
       "h": "d63962c323e7",
@@ -534,7 +534,7 @@
     },
     "cmp:tinypng:trial.summary": {
       "h": "dc54f3a4a082",
-      "t": "**SquooshはTinyPNGよりはるかに速くJPEGを圧縮しました**が、PNGではTinyPNGがわずかに速い結果でした。MAZANOKEは3つの処理すべてで最速でしたが、作成したJPEGは最も大きくなりました。TinyPNGが最も小さくなりました。画質設定は異なっていました。"
+      "t": "**Squoosh は JPEG の圧縮が TinyPNG よりはるかに早かったです。** PNG では TinyPNG がわずかに速かったです。MAZANOKE は 3 つの作業すべてで最も速かったものの、最も大きな JPEG を作成しました。最も小さくしたのは TinyPNG です。品質設定は異なっていました。"
     },
     "cmp:tinypng:trial.method": {
       "h": "39158c90db6a",

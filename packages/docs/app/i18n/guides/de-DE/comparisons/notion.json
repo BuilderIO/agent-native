@@ -362,7 +362,7 @@
     },
     "orig:notion:perf.summary": {
       "h": "b11d6774d2e8",
-      "t": "**AppFlowy hat eine sehr lange Seite am schnellsten exportiert und wieder geöffnet, und AFFiNE hat sie am schnellsten importiert.** Notion brauchte für den Import weit länger. Außerdem schneidet es eine lange Datei ohne Leerzeilen nach 100.000 Zeichen ab, obwohl es den Import als abgeschlossen meldet."
+      "t": "**AppFlowy hat eine sehr lange Seite am schnellsten exportiert und wieder geöffnet, und AFFiNE hat sie am schnellsten importiert.** Notion brauchte für den Import deutlich länger. Außerdem schneidet es eine lange Datei ohne Leerzeilen bei 100.000 Zeichen ab, obwohl es den Import als abgeschlossen meldet."
     },
     "orig:notion:perf.scope": {
       "h": "407d7c4254e2",
@@ -518,7 +518,7 @@
     },
     "cmp:notion:trial.summary": {
       "h": "b11d6774d2e8",
-      "t": "**AppFlowy hat eine sehr lange Seite am schnellsten exportiert und wieder geöffnet, und AFFiNE hat sie am schnellsten importiert.** Notion brauchte für den Import weit länger. Außerdem schneidet es eine lange Datei ohne Leerzeilen nach 100.000 Zeichen ab, obwohl es den Import als abgeschlossen meldet."
+      "t": "**AppFlowy hat eine sehr lange Seite am schnellsten exportiert und wieder geöffnet, und AFFiNE hat sie am schnellsten importiert.** Notion brauchte für den Import deutlich länger. Außerdem schneidet es eine lange Datei ohne Leerzeilen bei 100.000 Zeichen ab, obwohl es den Import als abgeschlossen meldet."
     },
     "cmp:notion:trial.method": {
       "h": "c19971a8a90c",

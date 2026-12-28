@@ -517,12 +517,12 @@
       "t": "Bluesky, 2026"
     },
     "rev:t3:perf": {
-      "h": "9c32db92a2ad",
-      "t": "**O T3 Code mostrou um arquivo muito grande no terminal mais de dez vezes mais rápido que o Conductor.** O Conductor reabriu um projeto primeiro. O Conductor e o T3 Code clonaram um em menos da metade do tempo do Emdash."
+      "h": "afa27303984d",
+      "t": "**O T3 Code mostrou um arquivo muito grande no terminal bem antes do Conductor.** O Conductor reabriu um projeto no menor tempo. O Conductor e o T3 Code clonaram um deles muito antes do Emdash."
     },
     "rev:t3:perfText.summary": {
-      "h": "9c32db92a2ad",
-      "t": "**O T3 Code mostrou um arquivo muito grande no terminal mais de dez vezes mais rápido que o Conductor.** O Conductor reabriu um projeto primeiro. O Conductor e o T3 Code clonaram um em menos da metade do tempo do Emdash."
+      "h": "afa27303984d",
+      "t": "**O T3 Code mostrou um arquivo muito grande no terminal bem antes do Conductor.** O Conductor reabriu um projeto no menor tempo. O Conductor e o T3 Code clonaram um deles muito antes do Emdash."
     },
     "rev:t3:perfText.scope": {
       "h": "18bbff5f9773",
@@ -541,8 +541,8 @@
       "t": "Como cronometramos os apps e cada execução"
     },
     "orig:conductor:perf.summary": {
-      "h": "9c32db92a2ad",
-      "t": "**O T3 Code mostrou um arquivo muito grande no terminal mais de dez vezes mais rápido que o Conductor.** O Conductor reabriu um projeto primeiro. O Conductor e o T3 Code clonaram um em menos da metade do tempo do Emdash."
+      "h": "afa27303984d",
+      "t": "**O T3 Code mostrou um arquivo muito grande no terminal bem antes do Conductor.** O Conductor reabriu um projeto no menor tempo. O Conductor e o T3 Code clonaram um deles muito antes do Emdash."
     },
     "orig:conductor:perf.method": {
       "h": "203da092744b",

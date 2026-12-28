@@ -357,8 +357,8 @@
       "t": "Homebrew enumera una nueva versión de OneNote para Mac en cada uno de los 12 meses que comprobamos."
     },
     "rev:notecraft:perf": {
-      "h": "29a97bb1ce11",
-      "t": "**NoteCraft pegó una nota de 176,000 palabras en aproximadamente una quinta parte de un segundo.** OneNote necesitó poco más de tres segundos. Cortar toda la nota y deshacer el corte también tomó una quinta parte de un segundo o menos en NoteCraft. Cada uno tomó aproximadamente un segundo y medio en OneNote.\n\n**NoteCraft abrió toda la nota casi al instante. En AFFiNE la espera fue cercana a 18 segundos.** La diferencia puede ser menor con notas cotidianas que con este ejemplo de 176,000 palabras. Elige HTML para conservar el texto de tablas en NoteCraft. La nota guardada estaba completa, pero la exportación a texto plano perdió las 1,332 palabras de sus tablas. El tiempo de exportación aquí es para HTML."
+      "h": "3471cd43be64",
+      "t": "**NoteCraft pegó una nota muy larga, la cortó y deshizo el corte mucho antes que OneNote.**\n\n**NoteCraft abrió la nota completa mucho antes que AFFiNE.** La diferencia puede ser menor con notas cotidianas que con este ejemplo de 176.000 palabras. Elige HTML para conservar el texto de las tablas en NoteCraft. La nota guardada estaba completa, pero la exportación en texto plano perdió las 1.332 palabras de sus tablas. El tiempo de exportación aquí corresponde a HTML."
     },
     "rev:notecraft:method[7][0]": {
       "h": "ae8e694cd403",

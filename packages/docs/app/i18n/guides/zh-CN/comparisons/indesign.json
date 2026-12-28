@@ -417,8 +417,8 @@
       "t": "Adobe InDesign 2027，左侧页面是圣保罗大教堂的照片，右侧选中了两栏正文上方的标题框"
     },
     "orig:indesign:perf.summary": {
-      "h": "0629665e660a",
-      "t": "**DesignCraft 在发送校样时最省时间。** 导出整本书的 PDF 感觉比在 InDesign 里快大约六倍。\n\nDesignCraft 打开长书也明显更快，两款的全书查找替换都很快。"
+      "h": "36516ae10bc2",
+      "t": "**发送校样时，DesignCraft 最能节省时间**，导出整本书 PDF 的速度比 InDesign 快得多。\n\nDesignCraft 打开长书也明显更快，而全书查找替换在两者中都感觉很快。"
     },
     "orig:indesign:perf.scope": {
       "h": "0b066cf2a6d9",
@@ -545,16 +545,16 @@
       "t": "Hacker News，2026"
     },
     "cmp:indesign:trial.summary": {
-      "h": "0629665e660a",
-      "t": "**DesignCraft 在发送校样时最省时间。** 导出整本书的 PDF 感觉比在 InDesign 里快大约六倍。\n\nDesignCraft 打开长书也明显更快，两款的全书查找替换都很快。"
+      "h": "36516ae10bc2",
+      "t": "**发送校样时，DesignCraft 最能节省时间**，导出整本书 PDF 的速度比 InDesign 快得多。\n\nDesignCraft 打开长书也明显更快，而全书查找替换在两者中都感觉很快。"
     },
     "cmp:indesign:trial.method": {
       "h": "84466bd0322f",
       "t": "2026 年 12 月 25 日，我们在同型号的 Mac mini（M4、10 核、16 GB 内存、macOS 26.6.2）上分别为每款应用计时。我们使用了 Adobe InDesign 2027 (22.0.1.10)，以及在 Google Chrome 159 空白配置文件中运行的 DesignCraft 0.22.0。每款应用的每项任务都运行三次，取中间值。等画面停止变化或文件生成完毕时停止计时。每项任务允许每款应用有 0.1 秒的时间，且不扣分；只有至少一款应用耗时达到一秒或更久的任务才计入。书籍是一个 69.8 MB 的 IDML 文件，图片嵌入其中，由一本 28 页的小册子重复四次制成。打开文件的计时从第一次点击 File > Open 开始，到第一页完全显示为止。替换文字的计时从第一次点击 Edit > Find/Change 开始，到应用报告已替换 52 处、窗口关闭且页面停止变化为止。导出的计时从第一次点击 File > Export 开始，到包含替换后文字的整本书 PDF 完全写入为止。应用启动时间不计入。InDesign 还需要额外点击两次，这些时间计入：替换后点击 OK（约 0.24 秒），以及在其 Check Document 窗口中点击 Continue to Export（约 0.9 秒）。不计入这两步时，InDesign 得分为 38.1，仍是 D。两款应用分别在两台 Mac 上运行。将任一应用的用时加快或减慢 5%，都不会改变字母等级。我们检查了每个 PDF：112 页，全部 52 处替换、文字、字体和图片均无误。图片经过压缩，但尺寸没有缩小，PDF 也没有加标签。计时开始前，两款应用都曾打开过一次 28 页的文件。"
     },
     "cmp:indesign:add[0].summary": {
-      "h": "3ed2866c738f",
-      "t": "**在 Mac 上，DesignCraft 打开、导出和保存一本 112 页的书都比 Scribus 快。**差距最大的是导出 PDF：约 3 秒对 19 秒。"
+      "h": "13bd2c204479",
+      "t": "**在 Mac 上，DesignCraft 打开、导出和保存长书的速度都快于 Scribus。** 差距最大的是 PDF 导出。"
     },
     "cmp:indesign:add[0].method": {
       "h": "5550ea1a4bfa",

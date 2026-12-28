@@ -101,8 +101,8 @@
       "t": "Colaboradores de VectorCraft"
     },
     "rev:vectorcraft:perf": {
-      "h": "79c1b093e979",
-      "t": "**Illustrator y VectorCraft abrieron un mapa detallado aproximadamente al mismo ritmo**, con SVG-Edit un segundo por detrás aproximadamente. En un logotipo sencillo quizá notes menos diferencia.\n\n**Guardar como SVG se sintió rápido en los tres**, con VectorCraft un poco por delante."
+      "h": "c9d476e9fc41",
+      "t": "**Illustrator y VectorCraft abrieron un mapa detallado a un ritmo similar**, con SVG-Edit un poco por detrás. En un logotipo sencillo quizá notes menos diferencia.\n\n**Guardar como SVG fue rápido en las tres**, con VectorCraft un poco por delante."
     },
     "rev:vectorcraft:method[0][0]": {
       "h": "7f3993414f0b",
@@ -349,8 +349,8 @@
       "t": "Compara todas las alternativas gratuitas a Illustrator"
     },
     "orig:illustrator:perf.summary": {
-      "h": "5451df834ad6",
-      "t": "Illustrator y VectorCraft abrieron nuestro mapa detallado en unos 3.5 segundos, aproximadamente un segundo antes que SVG-Edit. En un logotipo sencillo, quizá notes menos diferencia.\n\n**Guardar un SVG fue rápido en las tres aplicaciones.** VectorCraft terminó primero y hasta la más lenta tardó menos de 2.5 segundos."
+      "h": "c9d476e9fc41",
+      "t": "**Illustrator y VectorCraft abrieron un mapa detallado a un ritmo similar**, con SVG-Edit un poco por detrás. En un logotipo sencillo quizá notes menos diferencia.\n\n**Guardar como SVG fue rápido en las tres**, con VectorCraft un poco por delante."
     },
     "orig:illustrator:perf.scope": {
       "h": "e54cb4173b8e",

@@ -565,8 +565,8 @@
       "t": "책상이 줄지어 놓여 있고 초록색 의자가 선택된 상태이며 반복 도형 팔레트가 보이는 Mac용 AutoCAD 사무실 평면도"
     },
     "orig:autocad:perf.summary": {
-      "h": "6cc5cd87fc01",
-      "t": "**큰 도면 이동은 LibreCAD가 가장 빨랐고, 도면 열기와 PDF 만들기는 CADCraft가 빨랐습니다.** 이동에는 AutoCAD가 약 10초, QCAD Community가 약 7.5초 걸렸습니다. 여는 것과 PDF 만들기도 QCAD가 가장 오래 걸렸습니다."
+      "h": "a1a14ee23898",
+      "t": "**큰 도면을 이동하는 작업은 LibreCAD가 가장 빨랐고, 도면을 여는 작업과 PDF 생성은 CADCraft가 더 빨랐습니다.** QCAD Community는 도면을 여는 작업과 PDF 생성 모두 가장 오래 걸렸습니다."
     },
     "orig:autocad:perf.scope": {
       "h": "b7be81ae8909",
@@ -761,8 +761,8 @@
       "t": "GitHub, 2026, 축소해 보기에 대해"
     },
     "cmp:autocad:trial.summary": {
-      "h": "6cc5cd87fc01",
-      "t": "**큰 도면 이동은 LibreCAD가 가장 빨랐고, 도면 열기와 PDF 만들기는 CADCraft가 빨랐습니다.** 이동에는 AutoCAD가 약 10초, QCAD Community가 약 7.5초 걸렸습니다. 여는 것과 PDF 만들기도 QCAD가 가장 오래 걸렸습니다."
+      "h": "a1a14ee23898",
+      "t": "**큰 도면을 이동하는 작업은 LibreCAD가 가장 빨랐고, 도면을 여는 작업과 PDF 생성은 CADCraft가 더 빨랐습니다.** QCAD Community는 도면을 여는 작업과 PDF 생성 모두 가장 오래 걸렸습니다."
     },
     "cmp:autocad:trial.method": {
       "h": "6ecdcd2846db",

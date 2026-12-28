@@ -533,8 +533,8 @@
       "t": "महीने को खोलना, महीनों में घूमना और इवेंट ढूँढना"
     },
     "cmp:google-calendar:add[0].summary": {
-      "h": "e8cd3367d6a1",
-      "t": "**Agent-Native Calendar ने पाँच इवेंट Google Calendar को लगे समय के लगभग एक तिहाई समय में खोजे।** Agent-Native Calendar स्थानीय रूप से चला। Google Calendar के समय में इंटरनेट कनेक्शन शामिल है।"
+      "h": "24a64a575c50",
+      "t": "**Agent-Native Calendar ने इवेंट Google Calendar से कहीं जल्दी खोजे।** Agent-Native Calendar स्थानीय रूप से चला। Google Calendar के समय में इंटरनेट कनेक्शन शामिल है।"
     },
     "cmp:google-calendar:add[0].method": {
       "h": "fcf1764b3148",
@@ -565,8 +565,8 @@
       "t": "हर काम के लिए तीन राउंड · एक Mac · 27 दिसंबर, 2026"
     },
     "cmp:google-calendar:add[1].summary": {
-      "h": "6d7e8494cf11",
-      "t": "**Agent-Native Calendar ने पूरे कैलेंडर को सेकंडों में आयात कर लिया। Thunderbird को लगभग तीन मिनट लगे।** उसी Mac पर, Agent-Native Calendar महीनों के बीच भी तेज़ी से बदलता था, जबकि इवेंट ढूँढने में Thunderbird थोड़ा तेज़ था।"
+      "h": "347376540405",
+      "t": "**Agent-Native Calendar ने पूरे कैलेंडर को Thunderbird से कहीं जल्दी आयात कर लिया।** उसी Mac पर Agent-Native Calendar महीने बदलने में भी तेज़ था, जबकि इवेंट खोजने में Thunderbird थोड़ा तेज़ था।"
     },
     "cmp:google-calendar:add[1].method": {
       "h": "a48a41fa4de1",

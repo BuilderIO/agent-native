@@ -645,8 +645,8 @@
       "t": "CC0 1.0"
     },
     "cmp:photoshop:trial.summary": {
-      "h": "35d5243d7b34",
-      "t": "على جهاز Mac نفسه، **فتح Compositor ملف Photoshop كبيراً وصدّر صورة PNG بالحجم الكامل في نحو نصف الوقت الذي استغرقه PhotoCraft.** كما حفظ ملف PSD متعدد الطبقات بشكل أسرع بنحو ثلث ثانية."
+      "h": "83e45d2b5490",
+      "t": "على الجهاز نفسه، **فتح Compositor ملف Photoshop كبيرًا وصدّر صورة PNG بالحجم الكامل أسرع بكثير من PhotoCraft.** وحفظ أيضًا ملف PSD متعدد الطبقات بشكل أسرع قليلًا."
     },
     "cmp:photoshop:trial.method": {
       "h": "16e4afc8b87e",
@@ -757,8 +757,8 @@
       "t": "Photoshop وGIMP وPhotoCraft على جهاز Mac"
     },
     "cmp:photoshop:add[2].summary": {
-      "h": "9c70f861e1d1",
-      "t": "**كان Photoshop الأسرع في المهام الثلاث جميعها.** وصدّر Photoshop ملف PNG في أقل من نصف الوقت الذي استغرقه أي من التطبيقين المجانيين. وفتح GIMP وإصدار PhotoCraft على الويب ملف PSD بسرعة متقاربة تقريبًا. وكان PhotoCraft أسرع في تغيير حجمه، بينما كان GIMP أسرع في تصديره."
+      "h": "30ff0f0e5c7c",
+      "t": "**كان Photoshop الأسرع في المهام الثلاث كلها**، وتقدم بفارق كبير في تصدير ملف PNG. فتح GIMP ونسخة الويب من PhotoCraft ملف PSD بالسرعة نفسها تقريبًا. كان PhotoCraft أسرع في تغيير حجمه، بينما كان GIMP أسرع في تصديره."
     },
     "cmp:photoshop:add[2].method": {
       "h": "98f7df8949f2",
@@ -769,8 +769,8 @@
       "t": "شغّل نص برمجي مهام Photoshop، لذا تستبعد أوقاته القوائم ومربعات الحوار. شغلنا GIMP وPhotoCraft من لوحة المفاتيح والفأرة."
     },
     "cmp:photoshop:add[1].summary": {
-      "h": "fdf4f8dd115c",
-      "t": "**فتح Compositor ملف PSD كبيرًا وحفظ صورة PNG بالحجم الكامل أسرع من Photoshop على Mac.** واستغرق التصغير إلى النصف نحو ثانية في كليهما."
+      "h": "fc319e54cdd7",
+      "t": "**فتح Compositor ملف PSD كبيرًا وحفظ صورة PNG بالحجم الكامل أسرع من Photoshop على Mac.** واستغرق تصغيرها إلى النصف وقتًا متقاربًا في الاثنين."
     },
     "cmp:photoshop:add[1].method": {
       "h": "ab532e6b4868",

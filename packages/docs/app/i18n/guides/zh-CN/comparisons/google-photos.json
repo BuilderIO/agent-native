@@ -725,8 +725,8 @@
       "t": "计时方法和每次运行的结果"
     },
     "orig:google-photos:perf.summary": {
-      "h": "96bf9481dadf",
-      "t": "Google Photos 上传这些照片快了大约一秒半。Immich 下载相册快得多，不到五分之一的时间就完成了。两款应用创建相册都大约需要三秒。"
+      "h": "506bb4f86334",
+      "t": "Google Photos 更快地上传了照片。Immich 下载相册快得多。两款应用创建相册的时间大致相同。"
     },
     "orig:google-photos:perf.scope": {
       "h": "b8109cb57dbc",
@@ -761,8 +761,8 @@
       "t": "每项任务进行三轮配对测试 · Mac · 2026年12月27日"
     },
     "cmp:google-photos:trial.summary": {
-      "h": "96bf9481dadf",
-      "t": "Google Photos 上传这些照片快了大约一秒半。Immich 下载相册快得多，不到五分之一的时间就完成了。两款应用创建相册都大约需要三秒。"
+      "h": "506bb4f86334",
+      "t": "Google Photos 更快地上传了照片。Immich 下载相册快得多。两款应用创建相册的时间大致相同。"
     },
     "cmp:google-photos:trial.method": {
       "h": "bea4385ebfcf",

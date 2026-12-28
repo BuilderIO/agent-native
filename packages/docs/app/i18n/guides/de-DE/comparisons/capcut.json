@@ -913,8 +913,8 @@
       "t": "Mediane Zeiten für vier Aufgaben, drei Runden jede in CapCut, Shotcut, Kdenlive und FilmCraft und fünf in Concat · 24. bis 26. Dezember 2026"
     },
     "cmp:capcut:trial.summary": {
-      "h": "0a02d0a228d4",
-      "t": "**CapCut war unter den fünf Editoren am schnellsten beim Springen zwischen Einstellungen und beim Exportieren des fertigen Videos.** Jeder Sprung dauerte deutlich unter einer zehntel Sekunde. In Kdenlive dauert ein Sprung mehr als eine halbe Sekunde, genug, um es zu bemerken, wenn du nach einer Einstellung suchst.\n\nConcat öffnete ein Projekt am schnellsten, und FilmCraft brachte Filmmaterial am schnellsten herein. CapCut startet auf seinem Startbildschirm und muss seinen Editor aufbauen. FilmCraft, Shotcut und Kdenlive starten mit einem bereits offenen leeren Editor. Concat startet auf seinem Startbildschirm und baut seinen Editor, wenn ein Projekt sich öffnet.\n\nKdenlive war am langsamsten beim Hereinbringen von Filmmaterial, erwarte also eine Pause zu Beginn eines Projekts."
+      "h": "b6dab3bec182",
+      "t": "**CapCut war unter den fünf Editoren am schnellsten beim Springen zwischen Einstellungen und beim Exportieren des fertigen Videos.** In Kdenlive ist ein Sprung langsam genug, dass man ihn bemerkt, wenn man nach einer Einstellung sucht.\n\nConcat war am schnellsten beim Öffnen eines Projekts, und FilmCraft war am schnellsten beim Importieren von Material. CapCut startet auf seinem Startbildschirm und muss seinen Editor erst aufbauen. FilmCraft, Shotcut und Kdenlive starten mit bereits geöffnetem leerem Editor. Concat startet auf seinem Startbildschirm und baut seinen Editor auf, sobald ein Projekt geöffnet wird.\n\nKdenlive war beim Importieren von Material am langsamsten, daher sollten Sie zu Beginn eines Projekts mit einer Pause rechnen."
     },
     "cmp:capcut:trial.method": {
       "h": "af53889407d8",

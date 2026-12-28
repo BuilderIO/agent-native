@@ -725,8 +725,8 @@
       "t": "Como cronometramos e todos os resultados"
     },
     "orig:google-photos:perf.summary": {
-      "h": "96bf9481dadf",
-      "t": "O Google Photos enviou as fotos cerca de um segundo e meio antes. O Immich foi muito mais rápido para baixar o álbum, terminando em menos de um quinto do tempo. Criar um álbum levou cerca de três segundos em ambos os aplicativos."
+      "h": "506bb4f86334",
+      "t": "O Google Fotos enviou as fotos mais cedo. O Immich foi bem mais rápido para baixar o álbum. Criar um álbum levou cerca do mesmo tempo nos dois apps."
     },
     "orig:google-photos:perf.scope": {
       "h": "b8109cb57dbc",
@@ -761,8 +761,8 @@
       "t": "Três rodadas pareadas por tarefa · Mac · 27 de dezembro de 2026"
     },
     "cmp:google-photos:trial.summary": {
-      "h": "96bf9481dadf",
-      "t": "O Google Photos enviou as fotos cerca de um segundo e meio antes. O Immich foi muito mais rápido para baixar o álbum, terminando em menos de um quinto do tempo. Criar um álbum levou cerca de três segundos em ambos os aplicativos."
+      "h": "506bb4f86334",
+      "t": "O Google Fotos enviou as fotos mais cedo. O Immich foi bem mais rápido para baixar o álbum. Criar um álbum levou cerca do mesmo tempo nos dois apps."
     },
     "cmp:google-photos:trial.method": {
       "h": "bea4385ebfcf",

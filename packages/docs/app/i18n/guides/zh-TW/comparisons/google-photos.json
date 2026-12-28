@@ -725,8 +725,8 @@
       "t": "計時方式與每次測試結果"
     },
     "orig:google-photos:perf.summary": {
-      "h": "96bf9481dadf",
-      "t": "Google Photos 上傳這些照片快了大約一秒半。Immich 下載相簿快得多，不到五分之一的時間就完成了。兩款應用程式建立相簿都大約需要三秒。"
+      "h": "506bb4f86334",
+      "t": "Google Photos 上傳照片較快。Immich 下載相簿快得多。兩款應用程式建立相簿的時間大致相同。"
     },
     "orig:google-photos:perf.scope": {
       "h": "b8109cb57dbc",
@@ -761,8 +761,8 @@
       "t": "每項作業三輪配對測試 · Mac · 2026 年 12 月 27 日"
     },
     "cmp:google-photos:trial.summary": {
-      "h": "96bf9481dadf",
-      "t": "Google Photos 上傳這些照片快了大約一秒半。Immich 下載相簿快得多，不到五分之一的時間就完成了。兩款應用程式建立相簿都大約需要三秒。"
+      "h": "506bb4f86334",
+      "t": "Google Photos 上傳照片較快。Immich 下載相簿快得多。兩款應用程式建立相簿的時間大致相同。"
     },
     "cmp:google-photos:trial.method": {
       "h": "bea4385ebfcf",

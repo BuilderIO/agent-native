@@ -645,8 +645,8 @@
       "t": "CC0 1.0"
     },
     "cmp:photoshop:trial.summary": {
-      "h": "35d5243d7b34",
-      "t": "在同一台 Mac 上，**Compositor 打开大型 Photoshop 文件并导出全尺寸 PNG 所花的时间大约只有 PhotoCraft 的一半。** 它保存分层 PSD 也更快，大约快三分之一秒。"
+      "h": "83e45d2b5490",
+      "t": "在同一台 Mac 上，**Compositor 打开大型 Photoshop 文件并导出全尺寸 PNG 的速度远快于 PhotoCraft。** 保存分层 PSD 也略快一些。"
     },
     "cmp:photoshop:trial.method": {
       "h": "16e4afc8b87e",
@@ -757,8 +757,8 @@
       "t": "Mac 上的 Photoshop、GIMP 和 PhotoCraft"
     },
     "cmp:photoshop:add[2].summary": {
-      "h": "9c70f861e1d1",
-      "t": "**Photoshop 在三项任务中都是最快的。** Photoshop 导出 PNG 的用时不到两款免费应用的一半。GIMP 和 PhotoCraft 网页版打开 PSD 的速度大致相同。PhotoCraft 缩放速度更快，GIMP 导出速度更快。"
+      "h": "30ff0f0e5c7c",
+      "t": "**Photoshop 在三项任务中都最快，导出 PNG 时远远领先。** GIMP 和 PhotoCraft 网页版打开 PSD 的速度大致相同。PhotoCraft 调整尺寸更快，而 GIMP 导出更快。"
     },
     "cmp:photoshop:add[2].method": {
       "h": "98f7df8949f2",
@@ -769,8 +769,8 @@
       "t": "Photoshop 的任务由脚本运行，因此其耗时不包括菜单和对话框。我们通过键盘和鼠标运行了 GIMP 和 PhotoCraft。"
     },
     "cmp:photoshop:add[1].summary": {
-      "h": "fdf4f8dd115c",
-      "t": "**在 Mac 上，Compositor 打开大型 PSD、保存全尺寸 PNG 都比 Photoshop 快。**缩小到一半两者都约需一秒。"
+      "h": "fc319e54cdd7",
+      "t": "**在 Mac 上，Compositor 打开大型 PSD 并保存全尺寸 PNG 的速度快于 Photoshop。** 缩小到一半尺寸，两者耗时大致相同。"
     },
     "cmp:photoshop:add[1].method": {
       "h": "ab532e6b4868",

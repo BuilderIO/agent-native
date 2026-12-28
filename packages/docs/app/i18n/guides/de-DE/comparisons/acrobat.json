@@ -701,8 +701,8 @@
       "t": "Öffnen, Lesen und Bearbeiten einer PDF"
     },
     "cmp:acrobat:add[0].summary": {
-      "h": "af56d2444088",
-      "t": "**PdfCraft speicherte das bearbeitete Buch früher als ONLYOFFICE, um ein paar Sekunden.** PdfCraft öffnete das große Buch außerdem früher. ONLYOFFICE war beim Springen zwischen Seiten schneller, aber nur um einen Bruchteil einer Sekunde.\n\nONLYOFFICE erhielt ein C und PdfCraft ein A bei diesen drei Aufgaben. Der Acrobat-Test verwendete andere Aufgaben, sodass seine Noten nicht direkt vergleichbar sind."
+      "h": "b3ab35418e85",
+      "t": "**PdfCraft hat das bearbeitete Buch gespeichert und das große Buch früher geöffnet als ONLYOFFICE.** ONLYOFFICE war beim Springen zwischen Seiten nur minimal schneller.\n\nBei diesen drei Aufgaben erhielt ONLYOFFICE ein C und PdfCraft ein A. Der Acrobat-Test verwendete andere Aufgaben, daher sind seine Noten nicht direkt vergleichbar."
     },
     "cmp:acrobat:add[0].method": {
       "h": "ef37a61da0e9",

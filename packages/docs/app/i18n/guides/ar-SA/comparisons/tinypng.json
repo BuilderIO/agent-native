@@ -390,7 +390,7 @@
     },
     "orig:tinypng:perf.summary": {
       "h": "dc54f3a4a082",
-      "t": "**ضغط Squoosh ملف JPEG أسرع بكثير من TinyPNG**، بينما كان TinyPNG أسرع قليلًا في ملف PNG. وأنهى MAZANOKE جميع المهام الثلاث بأسرع وقت لكنه صنع أكبر ملفات JPEG. وصنع TinyPNG الأصغر. واختلفت إعدادات الجودة."
+      "t": "**ضغط Squoosh ملف JPEG أسرع بكثير من TinyPNG**، بينما كان TinyPNG أسرع قليلًا في ملف PNG. كان MAZANOKE الأسرع في المهام الثلاث كلها، لكنه أنتج أكبر ملفات JPEG. أما TinyPNG فأنتج أصغرها. وكانت إعدادات الجودة مختلفة."
     },
     "orig:tinypng:perf.scope": {
       "h": "d63962c323e7",
@@ -534,7 +534,7 @@
     },
     "cmp:tinypng:trial.summary": {
       "h": "dc54f3a4a082",
-      "t": "**ضغط Squoosh ملف JPEG أسرع بكثير من TinyPNG**، بينما كان TinyPNG أسرع قليلًا في ملف PNG. وأنهى MAZANOKE جميع المهام الثلاث بأسرع وقت لكنه صنع أكبر ملفات JPEG. وصنع TinyPNG الأصغر. واختلفت إعدادات الجودة."
+      "t": "**ضغط Squoosh ملف JPEG أسرع بكثير من TinyPNG**، بينما كان TinyPNG أسرع قليلًا في ملف PNG. كان MAZANOKE الأسرع في المهام الثلاث كلها، لكنه أنتج أكبر ملفات JPEG. أما TinyPNG فأنتج أصغرها. وكانت إعدادات الجودة مختلفة."
     },
     "cmp:tinypng:trial.method": {
       "h": "39158c90db6a",

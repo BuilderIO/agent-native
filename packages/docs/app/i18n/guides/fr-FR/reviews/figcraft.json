@@ -117,8 +117,8 @@
       "t": "Un rectangle dans FigCraft passe d’angles vifs à des angles arrondis, puis revient à des angles vifs lorsque le rayon des angles change."
     },
     "rev:figcraft:perf": {
-      "h": "f087c9184a9f",
-      "t": "**FigCraft est resté rapide sur les trois tâches.** Dupliquer quelques centaines de formes a pris une douzaine de secondes à OpenPencil, et c’est Agent-Native Design (le nôtre) qui s’est figé le plus longtemps en collant un grand dessin.\n\nL’export d’une image semblait rapide dans les trois, même si Design a mis environ une seconde."
+      "h": "7283a8976deb",
+      "t": "**FigCraft est resté rapide dans les trois tâches.** OpenPencil a été lent à dupliquer de nombreuses formes, et Agent-Native Design (que nous développons) a été le plus long à se figer lors du collage d'un grand dessin.\n\nL'export d'une image a semblé rapide dans les trois, bien que Design ait été plus lent."
     },
     "rev:figcraft:method[0][0]": {
       "h": "b075618d4baa",
@@ -481,8 +481,8 @@
       "t": "pour les équipes qui veulent un serveur de conception open source et des prototypes"
     },
     "orig:figma:perf.summary": {
-      "h": "f087c9184a9f",
-      "t": "**FigCraft est resté rapide sur les trois tâches.** Dupliquer quelques centaines de formes a pris une douzaine de secondes à OpenPencil, et c’est Agent-Native Design (le nôtre) qui s’est figé le plus longtemps en collant un grand dessin.\n\nL’export d’une image semblait rapide dans les trois, même si Design a mis environ une seconde."
+      "h": "7283a8976deb",
+      "t": "**FigCraft est resté rapide dans les trois tâches.** OpenPencil a été lent à dupliquer de nombreuses formes, et Agent-Native Design (que nous développons) a été le plus long à se figer lors du collage d'un grand dessin.\n\nL'export d'une image a semblé rapide dans les trois, bien que Design ait été plus lent."
     },
     "orig:figma:perf.scope": {
       "h": "99ae484e6bae",

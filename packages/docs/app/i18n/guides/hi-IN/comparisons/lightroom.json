@@ -633,8 +633,8 @@
       "t": "एक मुफ़्त, ओपन-सोर्स एडिटर के लिए जो कहता है कि वह Mac, Windows, Linux या Android पर Lightroom Classic कैटलॉग इंपोर्ट करता है"
     },
     "orig:lightroom:perf.summary": {
-      "h": "d925cef13833",
-      "t": "हमारे परीक्षणों में **Lightroom Classic ने RAW फ़ोटो को darktable से लगभग दोगुनी रफ़्तार से एक्सपोर्ट किया।** RawTherapee में काफ़ी ज़्यादा समय लगता है, और LightCraft में उसके निर्माताओं के अपने release में न मौजूद crash fix के साथ भी कई मिनट लग सकते हैं।\n\nनया folder खोलने के लिए darktable और RawTherapee लगभग तुरंत लगते हैं, और darktable किसी batch को सबसे तेज़ चमकाता है।"
+      "h": "d63f4a62e217",
+      "t": "हमारे परीक्षणों में **Lightroom Classic ने RAW फ़ोटो darktable से कहीं जल्दी निर्यात कीं।** RawTherapee काफ़ी ज़्यादा समय लेता है, और LightCraft तो और भी ज़्यादा, भले ही उसके निर्माताओं के अपने रिलीज़ में न मौजूद क्रैश फ़िक्स के साथ भी।\n\nनया फ़ोल्डर खोलने में darktable और RawTherapee लगभग तुरंत लगते हैं, और बैच को सबसे तेज़ darktable चमकाता है।"
     },
     "orig:lightroom:perf.scope": {
       "h": "fc6d92ee8954",
@@ -889,8 +889,8 @@
       "t": "Cameraderie, 2026"
     },
     "cmp:lightroom:trial.summary": {
-      "h": "d925cef13833",
-      "t": "हमारे परीक्षणों में **Lightroom Classic ने RAW फ़ोटो को darktable से लगभग दोगुनी रफ़्तार से एक्सपोर्ट किया।** RawTherapee में काफ़ी ज़्यादा समय लगता है, और LightCraft में उसके निर्माताओं के अपने release में न मौजूद crash fix के साथ भी कई मिनट लग सकते हैं।\n\nनया folder खोलने के लिए darktable और RawTherapee लगभग तुरंत लगते हैं, और darktable किसी batch को सबसे तेज़ चमकाता है।"
+      "h": "d63f4a62e217",
+      "t": "हमारे परीक्षणों में **Lightroom Classic ने RAW फ़ोटो darktable से कहीं जल्दी निर्यात कीं।** RawTherapee काफ़ी ज़्यादा समय लेता है, और LightCraft तो और भी ज़्यादा, भले ही उसके निर्माताओं के अपने रिलीज़ में न मौजूद क्रैश फ़िक्स के साथ भी।\n\nनया फ़ोल्डर खोलने में darktable और RawTherapee लगभग तुरंत लगते हैं, और बैच को सबसे तेज़ darktable चमकाता है।"
     },
     "cmp:lightroom:trial.method": {
       "h": "b3491c8dfe26",

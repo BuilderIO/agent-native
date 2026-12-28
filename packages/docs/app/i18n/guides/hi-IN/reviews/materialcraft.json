@@ -81,8 +81,8 @@
       "t": "Mac पर MaterialCraft में जुड़े हुए ब्लॉक्स और गोल घन पर चमकदार हरी टाइल"
     },
     "rev:materialcraft:perf": {
-      "h": "6e0eea62d497",
-      "t": "**Mac पर ग्राफ़ खोलने और बदलाव दिखाने में Material Maker सबसे तेज़ रहा।** Designer ने तीनों मैप एक सेकंड से कम में सेव किए, जबकि MaterialCraft को करीब दो और Material Maker को करीब ग्यारह सेकंड लगे।\n\nयह स्पीड ग्रेड MaterialCraft 0.5.0 के Mac ऐप के लिए है। Get वेब वर्ज़न खोलता है, जिसे उन्हीं कामों में लगभग 2 से 8 गुना समय लगा।"
+      "h": "982939e7cf1b",
+      "t": "**Mac पर ग्राफ़ खोलने और बदलाव दिखाने में Material Maker सबसे तेज़ था।** Designer ने तीनों मैप MaterialCraft से पहले सहेजे, जबकि Material Maker काफ़ी पीछे रहा।\n\nयह स्पीड ग्रेड MaterialCraft के 0.5.0 Mac ऐप के लिए है। Get वेब संस्करण खोलता है, जो उन्हीं कामों में धीमा था।"
     },
     "rev:materialcraft:method[0][0]": {
       "h": "1692883ed0a6",
@@ -385,8 +385,8 @@
       "t": "Substance 3D Designer में पत्थर का मटीरियल, जुड़े हुए ब्लॉक्स, सिलिंडर पर और सपाट इमेज के रूप में दिखाया गया है"
     },
     "orig:substance-3d-designer:perf.summary": {
-      "h": "6e0eea62d497",
-      "t": "**Mac पर ग्राफ़ खोलने और बदलाव दिखाने में Material Maker सबसे तेज़ रहा।** Designer ने तीनों मैप एक सेकंड से कम में सेव किए, जबकि MaterialCraft को करीब दो और Material Maker को करीब ग्यारह सेकंड लगे।\n\nयह स्पीड ग्रेड MaterialCraft 0.5.0 के Mac ऐप के लिए है। Get वेब वर्ज़न खोलता है, जिसे उन्हीं कामों में लगभग 2 से 8 गुना समय लगा।"
+      "h": "982939e7cf1b",
+      "t": "**Mac पर ग्राफ़ खोलने और बदलाव दिखाने में Material Maker सबसे तेज़ था।** Designer ने तीनों मैप MaterialCraft से पहले सहेजे, जबकि Material Maker काफ़ी पीछे रहा।\n\nयह स्पीड ग्रेड MaterialCraft के 0.5.0 Mac ऐप के लिए है। Get वेब संस्करण खोलता है, जो उन्हीं कामों में धीमा था।"
     },
     "orig:substance-3d-designer:perf.scope": {
       "h": "954b97b45b2a",

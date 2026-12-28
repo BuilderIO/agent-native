@@ -649,8 +649,8 @@
       "t": "pour une timeline magnétique que vous pouvez activer, selon les créateurs de Concat"
     },
     "orig:final-cut-pro:perf.summary": {
-      "h": "e6c5d9d89e5c",
-      "t": "**Final Cut Pro a exporté bien plus vite que les éditeurs gratuits.** Exporter un film d’une minute en ProRes lui a pris environ 6 secondes, 17 à Kdenlive, 32 à Shotcut et 74 à FilmCraft.\n\nFilmCraft a été le plus rapide pour ouvrir un projet de dix minutes et s’y déplacer."
+      "h": "7f624e7c91fc",
+      "t": "**Final Cut Pro exporte bien plus vite que les éditeurs gratuits.**\n\nFilmCraft a été le plus rapide pour ouvrir un long projet et pour s'y déplacer."
     },
     "orig:final-cut-pro:perf.scope": {
       "h": "687ff6d246bd",
@@ -853,8 +853,8 @@
       "t": "Boutique d’applications Linux, mai 2026"
     },
     "cmp:final-cut-pro:trial.summary": {
-      "h": "e6c5d9d89e5c",
-      "t": "**Final Cut Pro a exporté bien plus vite que les éditeurs gratuits.** Exporter un film d’une minute en ProRes lui a pris environ 6 secondes, 17 à Kdenlive, 32 à Shotcut et 74 à FilmCraft.\n\nFilmCraft a été le plus rapide pour ouvrir un projet de dix minutes et s’y déplacer."
+      "h": "7f624e7c91fc",
+      "t": "**Final Cut Pro exporte bien plus vite que les éditeurs gratuits.**\n\nFilmCraft a été le plus rapide pour ouvrir un long projet et pour s'y déplacer."
     },
     "cmp:final-cut-pro:trial.method": {
       "h": "bc658f622c70",
@@ -865,8 +865,8 @@
       "t": "Exporter un film terminé"
     },
     "cmp:final-cut-pro:add[0].summary": {
-      "h": "4a6e03b85f38",
-      "t": "**Final Cut Pro est beaucoup plus rapide pour l’exportation.** Un film de cinq minutes a pris 43 secondes, contre 99 dans Kdenlive et 186 dans Shotcut."
+      "h": "eff4901a8155",
+      "t": "**Final Cut Pro est bien plus rapide pour exporter** que Kdenlive et Shotcut."
     },
     "cmp:final-cut-pro:add[0].method": {
       "h": "dc553e8a87de",

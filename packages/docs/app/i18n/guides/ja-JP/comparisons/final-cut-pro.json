@@ -649,8 +649,8 @@
       "t": "Concatの開発元によると、オンに切り替えられるマグネティックタイムライン向け"
     },
     "orig:final-cut-pro:perf.summary": {
-      "h": "e6c5d9d89e5c",
-      "t": "**Final Cut Pro の書き出しは、無料の編集アプリよりはるかに速い結果でした。** 1分の映像の ProRes への書き出しは約6秒で、Kdenlive は17秒、Shotcut は32秒、FilmCraft は74秒でした。\n\n10分のプロジェクトを開く速さと、その中を移動する速さは FilmCraft が一番でした。"
+      "h": "7f624e7c91fc",
+      "t": "**Final Cut Pro の書き出しは、無料の編集ソフトよりはるかに速かったです。**\n\n長いプロジェクトを開くこととその中での移動は、FilmCraft が最も速かったです。"
     },
     "orig:final-cut-pro:perf.scope": {
       "h": "687ff6d246bd",
@@ -853,8 +853,8 @@
       "t": "Linux アプリストア、2026年5月"
     },
     "cmp:final-cut-pro:trial.summary": {
-      "h": "e6c5d9d89e5c",
-      "t": "**Final Cut Pro の書き出しは、無料の編集アプリよりはるかに速い結果でした。** 1分の映像の ProRes への書き出しは約6秒で、Kdenlive は17秒、Shotcut は32秒、FilmCraft は74秒でした。\n\n10分のプロジェクトを開く速さと、その中を移動する速さは FilmCraft が一番でした。"
+      "h": "7f624e7c91fc",
+      "t": "**Final Cut Pro の書き出しは、無料の編集ソフトよりはるかに速かったです。**\n\n長いプロジェクトを開くこととその中での移動は、FilmCraft が最も速かったです。"
     },
     "cmp:final-cut-pro:trial.method": {
       "h": "bc658f622c70",
@@ -865,8 +865,8 @@
       "t": "完成した動画の書き出し"
     },
     "cmp:final-cut-pro:add[0].summary": {
-      "h": "4a6e03b85f38",
-      "t": "**Final Cut Pro のほうが書き出しは大幅に速いです。** 5分の動画は43秒で完了しました。Kdenlive は99秒、Shotcut は186秒でした。"
+      "h": "eff4901a8155",
+      "t": "**Final Cut Pro は、書き出しが Kdenlive や Shotcut よりはるかに速いです。**"
     },
     "cmp:final-cut-pro:add[0].method": {
       "h": "dc553e8a87de",

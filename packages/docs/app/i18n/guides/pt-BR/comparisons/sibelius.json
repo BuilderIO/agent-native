@@ -337,8 +337,8 @@
       "t": "A edição paga Ultimate. Sibelius é uma marca registrada da Avid, que não tem ligação com este guia."
     },
     "orig:sibelius:perf.summary": {
-      "h": "979fb5394231",
-      "t": "**O MuseScore Studio abriu a partitura mais rápido. O Sibelius First foi o mais rápido para mudar sua tonalidade.** Num Mac, ambos a transposeram em menos de um segundo e exportaram MIDI quase instantaneamente. LilyPond com Frescobaldi levou vários segundos para abrir e transpor a partitura.\n\nEm uma partitura muito mais longa, o Sibelius transpôs muito mais rápido, enquanto o MuseScore abriu e colou muito mais rápido."
+      "h": "4c68c39033a3",
+      "t": "**O MuseScore Studio abriu a partitura mais rápido. O Sibelius First foi o mais rápido para mudar o tom.** Em um Mac, ambos a transpuseram e exportaram o MIDI quase instantaneamente, enquanto o LilyPond com o Frescobaldi levou bem mais tempo para abri-la e transpô-la.\n\nEm uma partitura muito mais longa, o Sibelius transpôs bem mais rápido, enquanto o MuseScore abriu e colou bem mais rápido."
     },
     "orig:sibelius:perf.scope": {
       "h": "b2708a5328cf",
@@ -473,8 +473,8 @@
       "t": "**Elas sentem falta de uma entrada de notas mais fluida.**"
     },
     "cmp:sibelius:trial.summary": {
-      "h": "979fb5394231",
-      "t": "**O MuseScore Studio abriu a partitura mais rápido. O Sibelius First foi o mais rápido para mudar sua tonalidade.** Num Mac, ambos a transposeram em menos de um segundo e exportaram MIDI quase instantaneamente. LilyPond com Frescobaldi levou vários segundos para abrir e transpor a partitura.\n\nEm uma partitura muito mais longa, o Sibelius transpôs muito mais rápido, enquanto o MuseScore abriu e colou muito mais rápido."
+      "h": "4c68c39033a3",
+      "t": "**O MuseScore Studio abriu a partitura mais rápido. O Sibelius First foi o mais rápido para mudar o tom.** Em um Mac, ambos a transpuseram e exportaram o MIDI quase instantaneamente, enquanto o LilyPond com o Frescobaldi levou bem mais tempo para abri-la e transpô-la.\n\nEm uma partitura muito mais longa, o Sibelius transpôs bem mais rápido, enquanto o MuseScore abriu e colou bem mais rápido."
     },
     "cmp:sibelius:trial.method": {
       "h": "06d7d07b0ab1",

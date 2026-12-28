@@ -405,8 +405,8 @@
       "t": "Eine grüne Malmaschine mit Farbtöpfen in Substance 3D Painter, links Materialien und rechts Ebenen"
     },
     "orig:substance-3d-painter:perf.summary": {
-      "h": "5af73ca64382",
-      "t": "**TextureCraft hat ein Projekt schneller angelegt und dessen Maps schneller gebacken als Substance 3D Painter** auf einem Mac, auf dem Painter über den Prozessor bäckt. Painter exportierte die Texturen in etwa der halben Zeit.\n\nDie Geschwindigkeitsnote gilt für die Mac-App von TextureCraft, Version 0.7.4. Get öffnet die Web-Version 0.7.3, die noch keine Geschwindigkeitsnote hat."
+      "h": "04d2c335b036",
+      "t": "**TextureCraft hat ein Projekt angelegt und seine Maps schneller gebacken als Substance 3D Painter** auf einem Mac, wo Painter über den Prozessor backt. Painter hat die Texturen deutlich schneller exportiert.\n\nDie Geschwindigkeitsnote gilt für die Mac-App von TextureCraft 0.7.4. Mit „Get“ wird die Web-Version 0.7.3 geöffnet, die noch keine Geschwindigkeitsnote hat."
     },
     "orig:substance-3d-painter:perf.scope": {
       "h": "b03eaf939d88",
@@ -521,8 +521,8 @@
       "t": "**Kinderkrankheiten einer frühen Version.** Ein Nutzer fand wichtige Pinselregler nur schwer, ein anderer erlebte Startabstürze unter Windows, bevor ein späteres Update eine verdächtige Speicherprüfung entfernte."
     },
     "cmp:substance-3d-painter:trial.summary": {
-      "h": "5af73ca64382",
-      "t": "**TextureCraft hat ein Projekt schneller angelegt und dessen Maps schneller gebacken als Substance 3D Painter** auf einem Mac, auf dem Painter über den Prozessor bäckt. Painter exportierte die Texturen in etwa der halben Zeit.\n\nDie Geschwindigkeitsnote gilt für die Mac-App von TextureCraft, Version 0.7.4. Get öffnet die Web-Version 0.7.3, die noch keine Geschwindigkeitsnote hat."
+      "h": "04d2c335b036",
+      "t": "**TextureCraft hat ein Projekt angelegt und seine Maps schneller gebacken als Substance 3D Painter** auf einem Mac, wo Painter über den Prozessor backt. Painter hat die Texturen deutlich schneller exportiert.\n\nDie Geschwindigkeitsnote gilt für die Mac-App von TextureCraft 0.7.4. Mit „Get“ wird die Web-Version 0.7.3 geöffnet, die noch keine Geschwindigkeitsnote hat."
     },
     "cmp:substance-3d-painter:trial.method": {
       "h": "4447209bf69a",

@@ -409,8 +409,8 @@
       "t": "Das Formular “New Split Inbox” in Agent-Native Mail, mit “Studio reviews” als Tabname und “Studio review” als Betreff-Filter"
     },
     "rev:mail:perf": {
-      "h": "04f8ff3d62ea",
-      "t": "**Gmail zeigte den Posteingang etwa eine halbe Sekunde früher.** Beide Apps öffneten eine lange Unterhaltung über einen Direktlink in etwa zwei Sekunden."
+      "h": "70ad8eec836b",
+      "t": "**Gmail hat den Posteingang früher angezeigt.** Beide Apps öffneten eine lange Unterhaltung über einen Direktlink etwa gleich schnell."
     },
     "rev:mail:slides[1].alt": {
       "h": "dc801212e924",

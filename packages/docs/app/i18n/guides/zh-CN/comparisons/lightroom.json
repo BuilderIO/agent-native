@@ -633,8 +633,8 @@
       "t": "适合免费开源的编辑器，称可在 Mac、Windows、Linux 或 Android 上导入 Lightroom Classic 目录"
     },
     "orig:lightroom:perf.summary": {
-      "h": "d925cef13833",
-      "t": "在我们的测试中，**Lightroom Classic 导出 RAW 照片的速度接近 darktable 的两倍。** RawTherapee 明显更慢，LightCraft 即使有制作方正式版没有的崩溃修复，也要花好几分钟。\n\n打开新文件夹时，darktable 和 RawTherapee 几乎是瞬间完成，darktable 提亮一批照片最快。"
+      "h": "d63f4a62e217",
+      "t": "在我们的测试中，**Lightroom Classic 导出 RAW 照片的速度远快于 darktable。** RawTherapee 明显更慢，LightCraft 则慢得多，即使使用了制作方正式版中缺少的崩溃修复也是如此。\n\n打开新文件夹时，darktable 和 RawTherapee 几乎是瞬间完成，而 darktable 批量提亮最快。"
     },
     "orig:lightroom:perf.scope": {
       "h": "fc6d92ee8954",
@@ -889,8 +889,8 @@
       "t": "Cameraderie，2026"
     },
     "cmp:lightroom:trial.summary": {
-      "h": "d925cef13833",
-      "t": "在我们的测试中，**Lightroom Classic 导出 RAW 照片的速度接近 darktable 的两倍。** RawTherapee 明显更慢，LightCraft 即使有制作方正式版没有的崩溃修复，也要花好几分钟。\n\n打开新文件夹时，darktable 和 RawTherapee 几乎是瞬间完成，darktable 提亮一批照片最快。"
+      "h": "d63f4a62e217",
+      "t": "在我们的测试中，**Lightroom Classic 导出 RAW 照片的速度远快于 darktable。** RawTherapee 明显更慢，LightCraft 则慢得多，即使使用了制作方正式版中缺少的崩溃修复也是如此。\n\n打开新文件夹时，darktable 和 RawTherapee 几乎是瞬间完成，而 darktable 批量提亮最快。"
     },
     "cmp:lightroom:trial.method": {
       "h": "b3491c8dfe26",

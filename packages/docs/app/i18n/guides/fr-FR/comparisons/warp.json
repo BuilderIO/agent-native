@@ -397,8 +397,8 @@
       "t": "pour un même terminal sur Mac, Linux et Windows"
     },
     "orig:warp:perf.summary": {
-      "h": "cb0b177082e4",
-      "t": "**Ghostty a traité un énorme volume de sortie bien plus vite que Warp.** Un énorme journal de serveur a pris environ une minute dans Ghostty et plus de six dans Warp. La sortie colorée et le texte japonais étaient aussi plus rapides dans Ghostty."
+      "h": "be55ce466205",
+      "t": "**Ghostty a traité des sorties énormes bien plus vite que Warp**, y compris les sorties colorées et le texte japonais."
     },
     "orig:warp:perf.scope": {
       "h": "57778abae4c2",
@@ -605,16 +605,16 @@
       "t": "Hacker News, 2026"
     },
     "cmp:warp:trial.summary": {
-      "h": "cb0b177082e4",
-      "t": "**Ghostty a traité un énorme volume de sortie bien plus vite que Warp.** Un énorme journal de serveur a pris environ une minute dans Ghostty et plus de six dans Warp. La sortie colorée et le texte japonais étaient aussi plus rapides dans Ghostty."
+      "h": "be55ce466205",
+      "t": "**Ghostty a traité des sorties énormes bien plus vite que Warp**, y compris les sorties colorées et le texte japonais."
     },
     "cmp:warp:trial.method": {
       "h": "40c9f253ba93",
       "t": "23 décembre 2026 · Nous avons chronométré le temps mis par chaque terminal pour traiter trois très gros flux de texte : un journal de serveur d’environ 403 millions de lignes (31.8 GB), une sortie de tests en couleur (6.8 GB) et une liste de produits en japonais (12.9 GB). Les deux applications étaient en plein écran, un mode où le terminal ne conserve pas les lignes précédentes pour les faire défiler. Warp affiche normalement la sortie par blocs, et nous n’avons pas chronométré ce mode. Nous n’avons pas chronométré les sorties courtes, la saisie, le défilement ni le démarrage. Nous avons effectué ces tests sur un Mac mini avec M4, 16 GB, sous macOS 26.6.2. Warp 0.2026.12.16.08.18.00 et Ghostty 1.4.0, sans session ouverte. Trois séries, en alternant l’application qui commençait. Chaque mesure va du premier texte envoyé au terminal à sa réponse après la dernière ligne, sans garantir que l’image affichée à l’écran soit complète. Les deux applications avaient la même zone de texte, de 128 colonnes sur 47 lignes. Pour cela, nous avons masqué la barre latérale des onglets de Warp et réglé la taille de sa fenêtre ; celle-ci était 63 pixels plus haute. Nous avons écarté une série pour les deux applications et l’avons recommencée, car macOS a enregistré de l’activité dans ses notifications pendant la mesure. Nous avons répété l’entraînement après avoir repéré un défaut dans notre méthode. macOS a enregistré une activité de mise à jour pendant la troisième série retenue. Nos relevés n’indiquent pas pendant quelle tâche. Warp s’ouvrait par défaut avec un deuxième onglet inactif. Nous n’avons pas mesuré séparément l’utilisation du processeur par cet onglet. Nous avons écarté une première série de trois mesures avant que quiconque ne consulte les résultats, car deux notifications macOS recouvraient un coin de la zone de texte de Warp."
     },
     "cmp:warp:add[0].summary": {
-      "h": "08ecf7ec355a",
-      "t": "**Warp a traversé un énorme volume de sortie bien plus vite qu’iTerm2.** Le texte japonais a pris à Warp un peu plus de 2 minutes et à iTerm2 environ 37. Cela compte si vous envoyez de très gros journaux dans votre terminal."
+      "h": "c813b5367e00",
+      "t": "**Warp a traité des sorties énormes bien plus vite qu'iTerm2.** Cela compte si vous envoyez de très gros journaux dans votre terminal."
     },
     "cmp:warp:add[0].method": {
       "h": "90ba3ff2d87d",

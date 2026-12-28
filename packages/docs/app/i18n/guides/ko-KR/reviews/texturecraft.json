@@ -105,8 +105,8 @@
       "t": "TextureCraft 베이킹 모드의 회색 카메라. 왼쪽에 베이킹할 맵 목록이 있습니다"
     },
     "rev:texturecraft:perf": {
-      "h": "5af73ca64382",
-      "t": "Painter가 프로세서에서 베이크하는 Mac 환경에서 **TextureCraft는 Substance 3D Painter보다 프로젝트를 빨리 만들고 맵도 빨리 베이크했습니다.** 텍스처 내보내기는 Painter가 약 절반의 시간에 끝냈습니다.\n\n속도 등급은 TextureCraft Mac 앱 0.7.4 버전 기준입니다. Get에서는 웹 버전 0.7.3이 열리며, 웹 버전의 속도 등급은 아직 없습니다."
+      "h": "04d2c335b036",
+      "t": "**Mac에서 TextureCraft는 프로젝트를 만들고 맵을 베이크하는 작업을 Substance 3D Painter보다 빨리 끝냈습니다.** Painter는 프로세서로 베이크합니다. 텍스처 내보내기는 Painter가 훨씬 빨랐습니다.\n\n이 속도 등급은 TextureCraft Mac 앱 0.7.4 기준입니다. Get은 웹 버전 0.7.3을 열며, 이 버전에는 아직 속도 등급이 없습니다."
     },
     "rev:texturecraft:method[0][0]": {
       "h": "243ac3c9dad7",
@@ -441,8 +441,8 @@
       "t": "왼쪽에는 재질, 오른쪽에는 레이어가 보이는 Substance 3D Painter 화면. 색상 통이 달린 초록색 페인팅 기계가 있습니다"
     },
     "orig:substance-3d-painter:perf.summary": {
-      "h": "1ab58ca4dede",
-      "t": "**TextureCraft는 Substance 3D Painter보다 프로젝트를 빨리 만들고 맵도 빨리 베이크했습니다.** 텍스처 내보내기는 Painter가 약 절반의 시간에 끝냈습니다.\n\n속도 등급은 TextureCraft Mac 앱 0.7.4 버전 기준입니다. Get에서는 웹 버전 0.7.3이 열리며, 웹 버전의 속도 등급은 아직 없습니다."
+      "h": "04d2c335b036",
+      "t": "**Mac에서 TextureCraft는 프로젝트를 만들고 맵을 베이크하는 작업을 Substance 3D Painter보다 빨리 끝냈습니다.** Painter는 프로세서로 베이크합니다. 텍스처 내보내기는 Painter가 훨씬 빨랐습니다.\n\n이 속도 등급은 TextureCraft Mac 앱 0.7.4 기준입니다. Get은 웹 버전 0.7.3을 열며, 이 버전에는 아직 속도 등급이 없습니다."
     },
     "orig:substance-3d-painter:perf.scope": {
       "h": "b03eaf939d88",

@@ -649,8 +649,8 @@
       "t": "für eine magnetische Timeline, die sich laut den Machern von Concat einschalten lässt"
     },
     "orig:final-cut-pro:perf.summary": {
-      "h": "e6c5d9d89e5c",
-      "t": "**Final Cut Pro exportierte weit schneller als die kostenlosen Editoren.** Der Export eines einminütigen Films in ProRes dauerte damit etwa 6 Sekunden, in Kdenlive 17, in Shotcut 32 und in FilmCraft 74.\n\nFilmCraft öffnete ein zehnminütiges Projekt am schnellsten und sprang darin am schnellsten umher."
+      "h": "7f624e7c91fc",
+      "t": "**Final Cut Pro exportierte deutlich schneller als die kostenlosen Editoren.**\n\nFilmCraft war am schnellsten beim Öffnen eines langen Projekts und beim Springen darin."
     },
     "orig:final-cut-pro:perf.scope": {
       "h": "687ff6d246bd",
@@ -853,8 +853,8 @@
       "t": "Linux-App-Store, Mai 2026"
     },
     "cmp:final-cut-pro:trial.summary": {
-      "h": "e6c5d9d89e5c",
-      "t": "**Final Cut Pro exportierte weit schneller als die kostenlosen Editoren.** Der Export eines einminütigen Films in ProRes dauerte damit etwa 6 Sekunden, in Kdenlive 17, in Shotcut 32 und in FilmCraft 74.\n\nFilmCraft öffnete ein zehnminütiges Projekt am schnellsten und sprang darin am schnellsten umher."
+      "h": "7f624e7c91fc",
+      "t": "**Final Cut Pro exportierte deutlich schneller als die kostenlosen Editoren.**\n\nFilmCraft war am schnellsten beim Öffnen eines langen Projekts und beim Springen darin."
     },
     "cmp:final-cut-pro:trial.method": {
       "h": "bc658f622c70",
@@ -865,8 +865,8 @@
       "t": "Einen fertigen Film exportieren"
     },
     "cmp:final-cut-pro:add[0].summary": {
-      "h": "4a6e03b85f38",
-      "t": "**Final Cut Pro exportiert deutlich schneller.** Ein fünfminütiger Film dauerte 43 Sekunden, verglichen mit 99 Sekunden in Kdenlive und 186 Sekunden in Shotcut."
+      "h": "eff4901a8155",
+      "t": "**Final Cut Pro exportiert deutlich schneller** als Kdenlive und Shotcut."
     },
     "cmp:final-cut-pro:add[0].method": {
       "h": "dc553e8a87de",

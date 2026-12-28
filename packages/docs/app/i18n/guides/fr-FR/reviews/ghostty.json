@@ -101,8 +101,8 @@
       "t": "Palette de commandes de Ghostty ouverte au-dessus d’un journal Git, avec les actions « split typed » et « matching » affichées"
     },
     "rev:ghostty:perf": {
-      "h": "cb0b177082e4",
-      "t": "**Ghostty a traité une énorme sortie nettement plus vite que Warp.** Un énorme log serveur a pris environ une minute à Ghostty et plus de six à Warp. La sortie colorée et le texte japonais étaient aussi plus rapides dans Ghostty."
+      "h": "be55ce466205",
+      "t": "**Ghostty a traité des sorties énormes bien plus vite que Warp**, y compris les sorties colorées et le texte japonais."
     },
     "rev:ghostty:method[0][0]": {
       "h": "ffa316e2a66c",
@@ -457,8 +457,8 @@
       "t": "pour un terminal unique sur Mac, Linux et Windows"
     },
     "orig:warp:perf.summary": {
-      "h": "828dcdaa0b0b",
-      "t": "**Ghostty a traité un énorme journal serveur en environ une minute.** Warp a pris plus de six minutes. Ghostty a aussi terminé plus vite l’affichage du texte coloré et du texte japonais, le tout en plein écran et sans défilement de l’historique."
+      "h": "be55ce466205",
+      "t": "**Ghostty a traité des sorties énormes bien plus vite que Warp**, y compris les sorties colorées et le texte japonais."
     },
     "orig:warp:perf.scope": {
       "h": "57778abae4c2",

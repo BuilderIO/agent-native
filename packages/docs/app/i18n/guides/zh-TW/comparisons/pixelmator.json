@@ -457,8 +457,8 @@
       "t": "適合在瀏覽器中快速編輯 PSD"
     },
     "orig:pixelmator:perf.summary": {
-      "h": "8f6fb8848041",
-      "t": "**Pixelmator Pro 開啟並調整我們大型 PSD 尺寸的速度更快**，因此開始編輯前的等待時間更短。在該張圖片上，兩款應用程式都在不到三秒內匯出了 PNG。\n\n速度等級涵蓋 Compositor 1.9.5 與 Pixelmator Pro。本頁多數 Compositor 功能來自 2.1.1。\n\n對於 PhotoCraft，速度等級反映的是在獨立比較中使用的另一張圖片。"
+      "h": "69939e7279c9",
+      "t": "**Pixelmator Pro 開啟並調整我們的大型 PSD 尺寸較快**，因此開始編輯前的等待時間較短。對那張圖片，兩款應用程式匯出 PNG 的速度大致相同。\n\n速度評級涵蓋 Compositor 1.9.5 和 Pixelmator Pro。本頁多數 Compositor 功能來自 2.1.1。\n\n至於 PhotoCraft，速度評級反映的是另一項獨立比較中的不同圖片。"
     },
     "orig:pixelmator:perf.scope": {
       "h": "ed9fc251a7ba",
@@ -665,8 +665,8 @@
       "t": "Hacker News，2026"
     },
     "cmp:pixelmator:trial.summary": {
-      "h": "8f6fb8848041",
-      "t": "**Pixelmator Pro 開啟並調整我們大型 PSD 尺寸的速度更快**，因此開始編輯前的等待時間更短。在該張圖片上，兩款應用程式都在不到三秒內匯出了 PNG。\n\n速度等級涵蓋 Compositor 1.9.5 與 Pixelmator Pro。本頁多數 Compositor 功能來自 2.1.1。\n\n對於 PhotoCraft，速度等級反映的是在獨立比較中使用的另一張圖片。"
+      "h": "69939e7279c9",
+      "t": "**Pixelmator Pro 開啟並調整我們的大型 PSD 尺寸較快**，因此開始編輯前的等待時間較短。對那張圖片，兩款應用程式匯出 PNG 的速度大致相同。\n\n速度評級涵蓋 Compositor 1.9.5 和 Pixelmator Pro。本頁多數 Compositor 功能來自 2.1.1。\n\n至於 PhotoCraft，速度評級反映的是另一項獨立比較中的不同圖片。"
     },
     "cmp:pixelmator:trial.method": {
       "h": "f663d16ca270",

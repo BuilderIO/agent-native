@@ -81,8 +81,8 @@
       "t": "**铣削需要使用其他工具。**SOLIDWORKS 订阅版包含基础铣削功能，而 SolidCraft 将加工功能列在开发路线图中。"
     },
     "rev:solidcraft:perf": {
-      "h": "6e5d10d8cab3",
-      "t": "**SolidCraft 在 Windows 上打开大型模型、移动零件和导出模型的速度最快。** SOLIDWORKS 打开模型和移动零件都比 FreeCAD 快，但 FreeCAD 导出要快得多。该模型使用了许多相同的零件，因此其他设计的结果可能不同。\n\nFreeCAD 仅在第一次移动时较慢，而且在之前于 Mac 上进行的测试中，它打开同一文件用了约 8 秒。"
+      "h": "d3f5585b5882",
+      "t": "**在 Windows 上，SolidCraft 在打开大型模型、移动零件和导出模型三项操作中都最快。** SOLIDWORKS 打开模型和移动零件比 FreeCAD 快，但 FreeCAD 导出快得多。该模型使用了许多相同的零件，因此其他设计的结果可能不同。\n\nFreeCAD 的移动操作只有第一次较慢。"
     },
     "rev:solidcraft:method[0][0]": {
       "h": "df3c66419458",
@@ -489,8 +489,8 @@
       "t": "需要 Premium 套餐。"
     },
     "orig:solidworks:perf.summary": {
-      "h": "c3f52fcdce09",
-      "t": "**SolidCraft 在 Windows 上打开大型模型、移动零件和导出模型的速度最快。** SOLIDWORKS 打开模型和移动零件都比 FreeCAD 快，但 FreeCAD 导出要快得多。该模型使用了许多相同的零件，因此其他设计的结果可能不同。"
+      "h": "d3f5585b5882",
+      "t": "**在 Windows 上，SolidCraft 在打开大型模型、移动零件和导出模型三项操作中都最快。** SOLIDWORKS 打开模型和移动零件比 FreeCAD 快，但 FreeCAD 导出快得多。该模型使用了许多相同的零件，因此其他设计的结果可能不同。\n\nFreeCAD 的移动操作只有第一次较慢。"
     },
     "orig:solidworks:perf.scope": {
       "h": "428ce516df11",

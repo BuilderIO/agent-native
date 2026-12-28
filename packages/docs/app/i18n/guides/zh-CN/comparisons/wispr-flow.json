@@ -586,8 +586,8 @@
       "t": "从停止听写到看到文字的时间"
     },
     "cmp:wispr-flow:trial.summary": {
-      "h": "3db39b0f8b11",
-      "t": "停止录音后，Handy 在不到 0.4 秒内就显示了最终文本。Wispr Flow 在短句上花了大约半秒，每段较长的录音则花了不到一秒。速度评级仅计算释放快捷键后等待最终文本的时间，涵盖了三种不同长度的录音。在三个花园测试中，OpenWhispr 每次都把 “overlooking the water” 写成了 “overlooking theoking the water”。Handy、Hex 和 Wispr Flow 在各自的九次尝试中每次都正确识别了全部词语。OpenWhispr 的正确率为九次中的四次。"
+      "h": "a16b4c725c98",
+      "t": "停止录音后，Handy 最快显示最终文本，Wispr Flow 紧随其后。速度等级只涵盖松开快捷键后等待完成文本的时间。在三次 garden 测试中，OpenWhispr 都把 “overlooking the water” 写成了 “overlooking theoking the water”。Handy、Hex 和 Wispr Flow 每次都正确识别了单词，OpenWhispr 则没有。"
     },
     "cmp:wispr-flow:trial.method": {
       "h": "2f7d6b75c00a",

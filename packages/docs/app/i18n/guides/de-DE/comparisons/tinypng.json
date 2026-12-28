@@ -390,7 +390,7 @@
     },
     "orig:tinypng:perf.summary": {
       "h": "dc54f3a4a082",
-      "t": "**Squoosh komprimierte das JPEG weitaus schneller als TinyPNG**, während TinyPNG bei der PNG etwas schneller war. MAZANOKE hat alle drei Aufgaben am schnellsten erledigt, erzeugte aber die größten JPEGs. TinyPNG erzeugte die kleinsten. Die Qualitätseinstellungen unterschieden sich."
+      "t": "**Squoosh hat das JPEG deutlich schneller komprimiert als TinyPNG**, während TinyPNG beim PNG etwas schneller war. MAZANOKE war bei allen drei Aufgaben am schnellsten, erzeugte aber die größten JPEGs. TinyPNG erzeugte die kleinsten. Die Qualitätseinstellungen unterschieden sich."
     },
     "orig:tinypng:perf.scope": {
       "h": "d63962c323e7",
@@ -534,7 +534,7 @@
     },
     "cmp:tinypng:trial.summary": {
       "h": "dc54f3a4a082",
-      "t": "**Squoosh komprimierte das JPEG weitaus schneller als TinyPNG**, während TinyPNG bei der PNG etwas schneller war. MAZANOKE hat alle drei Aufgaben am schnellsten erledigt, erzeugte aber die größten JPEGs. TinyPNG erzeugte die kleinsten. Die Qualitätseinstellungen unterschieden sich."
+      "t": "**Squoosh hat das JPEG deutlich schneller komprimiert als TinyPNG**, während TinyPNG beim PNG etwas schneller war. MAZANOKE war bei allen drei Aufgaben am schnellsten, erzeugte aber die größten JPEGs. TinyPNG erzeugte die kleinsten. Die Qualitätseinstellungen unterschieden sich."
     },
     "cmp:tinypng:trial.method": {
       "h": "39158c90db6a",

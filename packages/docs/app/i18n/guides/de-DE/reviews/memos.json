@@ -85,8 +85,8 @@
       "t": "**Wählen Sie einen Server, dem Sie vertrauen.** Sein Betreiber kann auch als privat markierte Notizen lesen. Wenn Sie den Server selbst betreiben, müssen Sie Updates und Backups verwalten."
     },
     "rev:memos:perf": {
-      "h": "b1ae652c95e6",
-      "t": "**Apple Notes öffnete eine sehr lange Notiz fast augenblicklich. AFFiNE brauchte etwa 18 Sekunden.** Memos öffnete sie in unter einer Sekunde und war beim Einfügen und Speichern am schnellsten. Dasselbe Einfügen und Speichern dauerte in AFFiNE mehrere Minuten. Auch Apple Notes und Memos fanden ein Wort schneller. Kürzere Notizen können sich viel ähnlicher anfühlen."
+      "h": "dde0ce7e3ebd",
+      "t": "**Apple Notes hat eine sehr lange Notiz fast augenblicklich geöffnet, weit vor AFFiNE.** Memos war beim Öffnen ebenfalls schnell und am schnellsten beim Einfügen und Speichern, was AFFiNE deutlich länger brauchte. Apple Notes und Memos fanden außerdem ein Wort schneller. Bei kürzeren Notizen können die Unterschiede deutlich kleiner wirken."
     },
     "rev:memos:method[0][0]": {
       "h": "005524f72f14",
@@ -321,8 +321,8 @@
       "t": "Apple Notes mit ausgewählten Tags #coast und #packing und zwei passenden Notizen: Freitag am Ufer und Picknick am Samstag"
     },
     "orig:apple-notes:perf.summary": {
-      "h": "c3336ca8e274",
-      "t": "**Apple Notes öffnete eine Notiz mit etwa 176,000 Wörtern in 0.14 Sekunden.** Memos brauchte 0.79 Sekunden und AFFiNE 18.3. Memos fügte den Text vor dem Speichern mit 0.40 Sekunden am schnellsten ein. Apple Notes brauchte dafür 1.17 Sekunden und AFFiNE 4 Minuten 51 Sekunden. Ein Wort zu finden dauerte in Memos mit der Suche von Chrome 0.13 Sekunden, in Apple Notes 0.19 und in AFFiNE 1.86. Bei kürzeren Notizen könnten die Unterschiede deutlich geringer ausfallen."
+      "h": "dde0ce7e3ebd",
+      "t": "**Apple Notes hat eine sehr lange Notiz fast augenblicklich geöffnet, weit vor AFFiNE.** Memos war beim Öffnen ebenfalls schnell und am schnellsten beim Einfügen und Speichern, was AFFiNE deutlich länger brauchte. Apple Notes und Memos fanden außerdem ein Wort schneller. Bei kürzeren Notizen können die Unterschiede deutlich kleiner wirken."
     },
     "orig:apple-notes:perf.scope": {
       "h": "be5f17cabe97",

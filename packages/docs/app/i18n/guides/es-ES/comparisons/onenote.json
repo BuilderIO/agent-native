@@ -581,8 +581,8 @@
       "t": "Pocos informes"
     },
     "orig:onenote:perf.summary": {
-      "h": "29a97bb1ce11",
-      "t": "**NoteCraft pegó una nota de 176.000 palabras en aproximadamente una quinta parte de segundo.** OneNote necesitó poco más de tres segundos. Cortar toda la nota y deshacer el corte también llevó una quinta parte de segundo o menos en NoteCraft. Cada acción llevó aproximadamente un segundo y medio en OneNote.\n\n**NoteCraft abrió toda la nota casi al instante. En AFFiNE la espera fue cercana a 18 segundos.** La diferencia puede ser menor con notas cotidianas que con este ejemplo de 176.000 palabras. Elige HTML para conservar el texto de las tablas en NoteCraft. La nota guardada estaba completa, pero la exportación a texto plano perdió las 1.332 palabras de sus tablas. El tiempo de exportación aquí corresponde a HTML."
+      "h": "3471cd43be64",
+      "t": "**NoteCraft pegó una nota muy larga, la cortó y deshizo el corte mucho antes que OneNote.**\n\n**NoteCraft abrió la nota completa mucho antes que AFFiNE.** La diferencia puede ser menor con notas cotidianas que con este ejemplo de 176.000 palabras. Elige HTML para conservar el texto de las tablas en NoteCraft. La nota guardada estaba completa, pero la exportación en texto plano perdió las 1.332 palabras de sus tablas. El tiempo de exportación aquí corresponde a HTML."
     },
     "orig:onenote:perf.scope": {
       "h": "a56babd31c6b",
@@ -601,8 +601,8 @@
       "t": "Cómo lo cronometramos, y cada ejecución"
     },
     "cmp:onenote:trial.summary": {
-      "h": "4f6cdddd5219",
-      "t": "**NoteCraft abrió toda la nota casi al instante. En AFFiNE la espera fue cercana a 18 segundos.** La diferencia puede ser menor con notas cotidianas que con este ejemplo de 176.000 palabras. Elige HTML para conservar el texto de las tablas en NoteCraft. La nota guardada estaba completa, pero la exportación a texto plano perdió las 1.332 palabras de sus tablas. El tiempo de exportación aquí corresponde a HTML."
+      "h": "29cb35219ebb",
+      "t": "**NoteCraft abrió la nota completa mucho antes que AFFiNE.** La diferencia puede ser menor con notas cotidianas que con este ejemplo de 176.000 palabras. Elige HTML para conservar el texto de las tablas en NoteCraft. La nota guardada estaba completa, pero la exportación en texto plano perdió las 1.332 palabras de sus tablas. El tiempo de exportación aquí corresponde a HTML."
     },
     "cmp:onenote:trial.method": {
       "h": "605207a394b9",
@@ -629,8 +629,8 @@
       "t": "Pegar y cortar una nota de 176,000 palabras"
     },
     "cmp:onenote:add[0].summary": {
-      "h": "f085302dceb7",
-      "t": "**NoteCraft pegó una nota de 176.000 palabras en aproximadamente una quinta parte de segundo.** OneNote necesitó poco más de tres segundos. Cortar toda la nota y deshacer el corte también llevó una quinta parte de segundo o menos en NoteCraft. Cada acción llevó aproximadamente un segundo y medio en OneNote."
+      "h": "d36b69fb4e40",
+      "t": "**NoteCraft pegó, cortó y deshizo el corte de una nota muy larga mucho antes que OneNote.**"
     },
     "cmp:onenote:add[0].method": {
       "h": "92a277b31ffd",

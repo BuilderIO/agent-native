@@ -873,8 +873,8 @@
       "t": "Mediana de cinco rodadas por tarefa · Mac · 28 de dezembro de 2026"
     },
     "cmp:dropbox:add[0].summary": {
-      "h": "ccd877b84169",
-      "t": "**O Syncthing foi o mais rápido ao mover 400 arquivos pequenos entre dois Macs.** O Nextcloud levou cerca do dobro do tempo, e o Dropbox mais de quatro vezes. Um arquivo de 256 MiB chegou em um tempo parecido nos três. Em uma alteração de 8 MiB, o Dropbox e o Syncthing levaram cerca de metade do tempo do Nextcloud."
+      "h": "934166ec890f",
+      "t": "**O Syncthing foi o mais rápido para mover muitos arquivos pequenos entre dois Macs**, à frente do Nextcloud, com o Dropbox bem atrás. Um arquivo grande chegou em tempo parecido nos três. Para editar um arquivo, o Dropbox e o Syncthing foram muito mais rápidos que o Nextcloud."
     },
     "cmp:dropbox:add[0].method": {
       "h": "3da45e6b3c98",

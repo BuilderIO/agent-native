@@ -517,12 +517,12 @@
       "t": "Bluesky, 2026"
     },
     "rev:t3:perf": {
-      "h": "9c32db92a2ad",
-      "t": "**T3 Code 在終端機顯示超大檔案的速度是 Conductor 的十倍以上。** 重新開啟專案最快的是 Conductor。Conductor 和 T3 Code 複製專案所用時間不到 Emdash 的一半。"
+      "h": "afa27303984d",
+      "t": "**T3 Code 在終端機中顯示超大檔案的速度遠快於 Conductor。** Conductor 重新開啟專案最快。Conductor 和 T3 Code 複製專案的速度都遠快於 Emdash。"
     },
     "rev:t3:perfText.summary": {
-      "h": "9c32db92a2ad",
-      "t": "**T3 Code 在終端機顯示超大檔案的速度是 Conductor 的十倍以上。** 重新開啟專案最快的是 Conductor。Conductor 和 T3 Code 複製專案所用時間不到 Emdash 的一半。"
+      "h": "afa27303984d",
+      "t": "**T3 Code 在終端機中顯示超大檔案的速度遠快於 Conductor。** Conductor 重新開啟專案最快。Conductor 和 T3 Code 複製專案的速度都遠快於 Emdash。"
     },
     "rev:t3:perfText.scope": {
       "h": "18bbff5f9773",
@@ -541,8 +541,8 @@
       "t": "我們如何為這些應用程式計時，以及每次結果"
     },
     "orig:conductor:perf.summary": {
-      "h": "9c32db92a2ad",
-      "t": "**T3 Code 在終端機顯示超大檔案的速度是 Conductor 的十倍以上。** 重新開啟專案最快的是 Conductor。Conductor 和 T3 Code 複製專案所用時間不到 Emdash 的一半。"
+      "h": "afa27303984d",
+      "t": "**T3 Code 在終端機中顯示超大檔案的速度遠快於 Conductor。** Conductor 重新開啟專案最快。Conductor 和 T3 Code 複製專案的速度都遠快於 Emdash。"
     },
     "orig:conductor:perf.method": {
       "h": "203da092744b",

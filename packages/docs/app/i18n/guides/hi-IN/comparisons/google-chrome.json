@@ -525,8 +525,8 @@
       "t": "Google Chrome में ऊपर पाँच टैब दिख रहे हैं। उनमें से तीन नीले Winter trip टैब ग्रुप में हैं। स्क्रीन पर समुद्र किनारे के लाइटहाउस की तस्वीर वाला काल्पनिक Larkhollow Journal लेख खुला है"
     },
     "orig:google-chrome:perf.summary": {
-      "h": "06997b37edc5",
-      "t": "**Firefox और Zen ने तीनों काम Chrome और Brave से पहले पूरे किए** और थंबनेल का पेज लगभग चार गुना तेज़ी से बनाया। तीनों कामों में Chrome और Brave आस-पास रहे।"
+      "h": "a1947ce5c235",
+      "t": "**Firefox और Zen ने तीनों काम Chrome और Brave से जल्दी पूरे किए**, और थंबनेल का पेज कहीं तेज़ी से बनाया। Chrome और Brave तीनों कामों में करीब-करीब बराबर रहे।"
     },
     "orig:google-chrome:perf.scope": {
       "h": "57778abae4c2",
@@ -717,8 +717,8 @@
       "t": "Hacker News, 2026"
     },
     "cmp:google-chrome:trial.summary": {
-      "h": "06997b37edc5",
-      "t": "**Firefox और Zen ने तीनों काम Chrome और Brave से पहले पूरे किए** और थंबनेल का पेज लगभग चार गुना तेज़ी से बनाया। तीनों कामों में Chrome और Brave आस-पास रहे।"
+      "h": "a1947ce5c235",
+      "t": "**Firefox और Zen ने तीनों काम Chrome और Brave से जल्दी पूरे किए**, और थंबनेल का पेज कहीं तेज़ी से बनाया। Chrome और Brave तीनों कामों में करीब-करीब बराबर रहे।"
     },
     "cmp:google-chrome:trial.method": {
       "h": "8ad0495ce7a8",
@@ -874,7 +874,7 @@
     },
     "cmp:google-chrome:add[0].summary": {
       "h": "5a8a86ccb52d",
-      "t": "Linux पर, Firefox ने तीनों कामों में Zen से करीब मेल खाया। Brave और Chromium ने हर एक में ज़्यादा समय लिया। Chrome, Brave और Zen ऊपर अपने Mac grade बरकरार रखते हैं।"
+      "t": "Linux पर Firefox तीनों कामों में Zen के काफ़ी करीब रहा। Brave और Chromium हर काम में ज़्यादा समय लेते हैं। Chrome, Brave और Zen अपने ऊपर दिए Mac ग्रेड बनाए रखते हैं।"
     },
     "cmp:google-chrome:add[0].method": {
       "h": "d0d8aef890d4",

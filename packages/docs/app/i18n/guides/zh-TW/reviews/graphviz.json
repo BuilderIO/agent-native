@@ -565,8 +565,8 @@
       "t": "Graphviz Online 裡一張虛構的三簇路線圖以橫向 LR 版面顯示，雙擊 LR 輸入 TB 會把各簇改畫成豎排，然後復原輸入即恢復確切的橫向版面"
     },
     "orig:omnigraffle:perf.summary": {
-      "h": "418a4a11044a",
-      "t": "**在三項流程圖工作中，Excalidraw 整體最快。** Graphviz Online 開啟節點圖最快，但修改標籤或替換節點圖所用時間是另外兩款的四倍以上。OmniGraffle 開啟最慢。"
+      "h": "3c7e65e4541c",
+      "t": "**在我們的三項流程圖工作中，Excalidraw 整體最快。** Graphviz Online 最快開啟圖表，但在修改標籤或替換圖表時，比另外兩款慢得多。OmniGraffle 開啟圖表最慢。"
     },
     "orig:omnigraffle:perf.scope": {
       "h": "cd6454198007",
@@ -585,8 +585,8 @@
       "t": "計時方式與每次測試結果"
     },
     "rev:graphviz:perf": {
-      "h": "418a4a11044a",
-      "t": "**在三項流程圖工作中，Excalidraw 整體最快。** Graphviz Online 開啟節點圖最快，但修改標籤或替換節點圖所用時間是另外兩款的四倍以上。OmniGraffle 開啟最慢。"
+      "h": "3c7e65e4541c",
+      "t": "**在我們的三項流程圖工作中，Excalidraw 整體最快。** Graphviz Online 最快開啟圖表，但在修改標籤或替換圖表時，比另外兩款慢得多。OmniGraffle 開啟圖表最慢。"
     },
     "rev:graphviz:quickTake": {
       "h": "44f46f902761",

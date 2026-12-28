@@ -641,8 +641,8 @@
       "t": "Loja de aplicativos Linux, 2026"
     },
     "orig:todoist:perf.summary": {
-      "h": "66cddafa543d",
-      "t": "**O Vikunja importa um projeto mais rápido. O Todoist leva você à primeira tarefa antes.** Ambos marcaram 250 tarefas como concluídas em menos de dois segundos."
+      "h": "435e86bb87fc",
+      "t": "**O Vikunja importa um projeto mais rápido. O Todoist leva você à primeira tarefa mais cedo.** Ambos marcaram muitas tarefas como concluídas quase na mesma velocidade."
     },
     "orig:todoist:perf.scope": {
       "h": "bc23906f083f",
@@ -673,8 +673,8 @@
       "t": "Cinco rodadas por tarefa · Mac e web · 27 de dezembro de 2026"
     },
     "cmp:todoist:trial.summary": {
-      "h": "66cddafa543d",
-      "t": "**O Vikunja importa um projeto mais rápido. O Todoist leva você à primeira tarefa antes.** Ambos marcaram 250 tarefas como concluídas em menos de dois segundos."
+      "h": "435e86bb87fc",
+      "t": "**O Vikunja importa um projeto mais rápido. O Todoist leva você à primeira tarefa mais cedo.** Ambos marcaram muitas tarefas como concluídas quase na mesma velocidade."
     },
     "cmp:todoist:trial.method": {
       "h": "4d1e047722a8",
