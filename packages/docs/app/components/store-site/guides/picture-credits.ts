@@ -660,7 +660,6 @@ credit(
 credit(
   works.fjords,
   "/store-preview/guides/premiere-pro/resolve-arctic.png",
-  "/store-preview/apps/hyperframes-clip.mp4",
   "/store-preview/guides/after-effects/effectcraft-arctic-clip.mp4",
   "/store-preview/guides/kdenlive/main-kdenlive.webp",
 );
@@ -1149,8 +1148,6 @@ credit(
   },
   "/store-preview/mods/figcraft-merge-shades.mp4",
   "/store-preview/mods/figcraft-merge-shades-result.webp",
-  "/store-preview/apps/figcraft-clip.mp4",
-  "/store-preview/apps/figcraft-clip.webp",
   "/store-preview/guides/figcraft/figcraft-design-lead.mp4",
   "/store-preview/guides/figcraft/figcraft-design-lead.webp",
   "/store-preview/guides/figma/figcraft-auto-layout-clip.mp4",
@@ -1223,3 +1220,26 @@ credit(
   "/store-preview/guides/arc/zen-glance.webp",
 );
 credit(works.yosemitePark, "/store-preview/guides/arc/zen-spaces.webp");
+
+credit(
+  [
+    {
+      text: "Heceta Head Lighthouse · Carol M. Highsmith Archive, Library of Congress",
+      href: "https://www.loc.gov/item/2011630340/",
+    },
+    {
+      text: "Flowers at the Desert Botanical Garden · Carol M. Highsmith Archive, Library of Congress",
+      href: "https://www.loc.gov/item/2011634320/",
+    },
+    {
+      text: "Point Montara Lighthouse · Carol M. Highsmith Archive, Library of Congress",
+      href: "https://www.loc.gov/item/2011630359/",
+    },
+    {
+      text: "Saguaro sunset · Carol M. Highsmith Archive, Library of Congress",
+      href: "https://www.loc.gov/item/2018703807/",
+    },
+  ],
+  "/store-preview/apps/figcraft-clip.mp4",
+  "/store-preview/apps/figcraft-clip.webp",
+);

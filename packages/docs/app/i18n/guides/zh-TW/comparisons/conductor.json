@@ -413,8 +413,8 @@
       "t": "**主要差異是 Conductor Cloud**。付費方案會在代管電腦上執行代理，並允許 Pro 使用者分享工作區（即時協作需要受邀才能加入 Team 方案）。\n\nT3 Code 和 Emdash 都不提供雲端電腦，因此都需要您自己的電腦保持開機。在自己的電腦上使用時，T3 Code 幾乎所有功能都免費提供，而 Emdash 則能像 Conductor 一樣自動建立獨立副本。"
     },
     "cmp:conductor:takeaway": {
-      "h": "62d4af943bf3",
-      "t": "**如果您使用 Windows 或 Linux、帶著 Android 手機，或需要在一項任務中處理多個儲存庫，請改用 T3 Code。**\n\n**如果您希望延續在 Conductor 中的工作方式，請改用 Emdash。** 每項任務都會取得自己的專案副本，變更和提取請求集中在同一個視窗中。它在 Mac、Windows 和 Linux 上都能免費使用。\n\n如果想在單一代理程式中切換模型，可以**試試 OpenCode**。在我們的測試中，兩個模型使用了同一個查價工具。伺服器啟動比較涵蓋 OpenCode 與 T3 Code。桌面圖表涵蓋的是執行 OpenCode 的 Emdash，而非單獨的 OpenCode。\n\n**如果您希望代理在雲端執行而不必自己維護伺服器，或 Conductor 從任務到合併提取請求的流程已符合您的需求，請繼續使用 Conductor。**"
+      "h": "7255521ad0ae",
+      "t": "**如果您使用 Windows 或 Linux、帶著 Android 手機，或需要在一項任務中處理多個儲存庫，請改用 T3 Code。**\n\n**如果您希望延續在 Conductor 中的工作方式，請改用 Emdash。** 每項任務都會取得自己的專案副本，變更和提取請求集中在同一個視窗中。它在 Mac、Windows 和 Linux 上都能免費使用。\n\n如果想在單一代理程式中切換模型，可以**試試 OpenCode**。在我們的測試中，兩個模型使用了同一個查價工具。針對現有存放庫，選擇 Add project 並選取其資料夾。我們在 OpenCode Desktop 中找不到複製命令。\n\n**如果您希望代理在雲端執行而不必自己維護伺服器，或 Conductor 從任務到合併提取請求的流程已符合您的需求，請繼續使用 Conductor。**"
     },
     "cmp:conductor:method": {
       "h": "2698466da1ec",
@@ -657,16 +657,16 @@
       "t": "OpenCode 評測"
     },
     "orig:conductor:perf.summary": {
-      "h": "afa27303984d",
-      "t": "**T3 Code 在終端機中顯示超大檔案的速度遠快於 Conductor。** Conductor 重新開啟專案最快。Conductor 和 T3 Code 複製專案的速度都遠快於 Emdash。"
+      "h": "61db0b495e2e",
+      "t": "**T3 Code 在終端機中顯示超大檔案的速度遠快於 Conductor。** 在三款應用程式測試中，Conductor 重新開啟專案的速度最快。Conductor 與 T3 Code 複製專案的速度都快於 Emdash。\n\n**OpenCode Desktop 顯示該檔案的速度也遠快於 Conductor。** 在那項單獨比較中，只有這項終端機任務能對齊條件，因此未計入評分。"
     },
     "orig:conductor:perf.scope": {
       "h": "18bbff5f9773",
       "t": "每項工作進行三輪的中間時間 · Mac · 2026 年 12 月 28 日"
     },
     "orig:conductor:perf.method": {
-      "h": "203da092744b",
-      "t": "2026 年 12 月 28 日 · 我們在配備 M4、16 GB 記憶體和 macOS 27.0.1 的 Mac 上使用 Conductor 0.107.2、T3 Code Beta 和 Emdash。複製使用 T3 Code 0.1.18 和 Emdash 1.2.29，重新開啟和終端機使用 T3 Code 0.1.17 和 Emdash 1.2.24。沒有向任何 AI 模型傳送內容。Conductor 已登入，T3 Code 未設定 AI 供應商，Emdash 使用 OpenCode 2.6.7。\n\n我們以每秒 60 幀錄製螢幕。每項工作以視窗最後一次大幅變化結束，之後五秒靜止時間不計入。各應用程式輪流先開始，取三輪的中間時間。\n\n複製時，我們複製了一個有 21,501 個檔案的專案，並把應用程式回應每次點按和 Return 的時間相加，直到新專案的聊天室可以輸入。打字和我們的停頓不計。Conductor 需要四次操作，其他應用程式需要五次。第一輪中，我們在 Conductor 的第一次點按沒有任何效果，因此三款應用程式都拿掉這一輪，另做第四輪。Conductor 第四輪中，一次延遲的重繪增加了約六秒。我們予以保留。\n\n重新開啟時，我們結束所有應用程式，從點按 Dock 開始計時，直到複製專案的聊天室可以輸入。Emdash 第一輪用時 8.2 秒，之後約 3.4 秒。\n\n終端機測試中，我們對顯示 110 MB、500 萬行檔案的指令按下 Return，計時到最後一行出現。各應用程式保持平常的終端機大小。Emdash 有一次用時 7.1 秒，其餘約 3 秒。"
+      "h": "1c919be21d57",
+      "t": "2026 年 12 月 28 日 · 我們在配備 M4、16 GB 記憶體和 macOS 27.0.1 的 Mac 上使用 Conductor 0.107.2、T3 Code Beta 和 Emdash。複製使用 T3 Code 0.1.18 和 Emdash 1.2.29，重新開啟和終端機使用 T3 Code 0.1.17 和 Emdash 1.2.24。沒有向任何 AI 模型傳送內容。Conductor 已登入，T3 Code 未設定 AI 供應商，Emdash 使用 OpenCode 2.6.7。\n\n我們以每秒 60 幀錄製螢幕。每項工作以視窗最後一次大幅變化結束，之後五秒靜止時間不計入。各應用程式輪流先開始，取三輪的中間時間。\n\n複製時，我們複製了一個有 21,501 個檔案的專案，並把應用程式回應每次點按和 Return 的時間相加，直到新專案的聊天室可以輸入。打字和我們的停頓不計。Conductor 需要四次操作，其他應用程式需要五次。第一輪中，我們在 Conductor 的第一次點按沒有任何效果，因此三款應用程式都拿掉這一輪，另做第四輪。Conductor 第四輪中，一次延遲的重繪增加了約六秒。我們予以保留。\n\n重新開啟時，我們結束所有應用程式，從點按 Dock 開始計時，直到複製專案的聊天室可以輸入。Emdash 第一輪用時 8.2 秒，之後約 3.4 秒。\n\n終端機測試中，我們對顯示 110 MB、500 萬行檔案的指令按下 Return，計時到最後一行出現。各應用程式保持平常的終端機大小。Emdash 有一次用時 7.1 秒，其餘約 3 秒。\n\n單獨測試，不計入評分。12 月 28 日，OpenCode Desktop 2.6.7 在 0.82 秒內顯示同一個 110 MB 檔案的最後一行與提示字元，Conductor 0.107.2 則為 20.49 秒。以上為三次執行的中位數。為使用其終端機，我們在計時前先建立了空白 OpenCode 工作階段。我們無法對齊其他任務。"
     },
     "orig:conductor:perf.limits": {
       "h": "81d674f95f3a",
@@ -681,8 +681,8 @@
       "t": "每項工作進行三輪的中間時間 · Mac · 2026 年 12 月 28 日"
     },
     "cmp:conductor:trial.summary": {
-      "h": "afa27303984d",
-      "t": "**T3 Code 在終端機中顯示超大檔案的速度遠快於 Conductor。** Conductor 重新開啟專案最快。Conductor 和 T3 Code 複製專案的速度都遠快於 Emdash。"
+      "h": "61db0b495e2e",
+      "t": "**T3 Code 在終端機中顯示超大檔案的速度遠快於 Conductor。** 在三款應用程式測試中，Conductor 重新開啟專案的速度最快。Conductor 與 T3 Code 複製專案的速度都快於 Emdash。\n\n**OpenCode Desktop 顯示該檔案的速度也遠快於 Conductor。** 在那項單獨比較中，只有這項終端機任務能對齊條件，因此未計入評分。"
     },
     "cmp:conductor:trial.method": {
       "h": "203da092744b",

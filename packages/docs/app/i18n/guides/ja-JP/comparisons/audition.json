@@ -621,8 +621,8 @@
       "t": "Audacity と SoundCraft を一緒に使えますか？"
     },
     "cmp:audition:qa[3][1]": {
-      "h": "dcab17dc468b",
-      "t": "**はい、相性のよい組み合わせです。** Audacity でそれぞれの声を整えて WAV 形式で書き出し、SoundCraft でミックスします。"
+      "h": "a9f4c9ff4ea2",
+      "t": "**はい、相性のよい組み合わせです。** Audacity でそれぞれの声を整えて WAV 形式で書き出し、SoundCraft でミックスします。音楽を加える前に声の音量を確認してください。SoundCraft の Web 版 (0.21.0) では、Bounce Mix が既定でモノラル録音をステレオに変換し、左右それぞれ 3 dB 小さくなります。FilmCraft でもその音量が維持されました。元の音量を保つには、クリップを選択して Cmd+Shift+K を押します。これでミックスを含めずにクリップを書き出せます。"
     },
     "cmp:audition:qa[3][2]": {
       "h": "f6036521f1d0",

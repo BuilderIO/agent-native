@@ -237,12 +237,12 @@
       "t": "**HyperFrames는 합성 도구가 아닙니다.** 손을 따라가거나 얼굴을 찾을 수는 있지만, 범용 모션 트래커, .aep 가져오기, After Effects 표현식, 그린 스크린 키어는 없습니다. 화면에서 요소를 드래그하고 크기를 조정하거나 조금씩 옮길 수 있지만, 일부 움직임은 코드에서만 바꿀 수 있습니다."
     },
     "alt:after-effects:app:hyperframes.slides[0].alt": {
-      "h": "2f81535cbc5b",
-      "t": "HyperFrames에서 만든 북극 노르웨이 다큐멘터리. 재생 헤드를 끌면 눈 덮인 강 위의 타이틀에서 트롬쇠의 일조 시간 차트로 이동한 뒤 다시 타이틀로 돌아옵니다."
+      "h": "7136a469308b",
+      "t": "타임라인이 보이는 상태에서 HyperFrames의 “My first video” 시작 프로젝트를 스크럽하는 모습."
     },
     "alt:after-effects:app:hyperframes.slides[0].clip.alt": {
-      "h": "2f81535cbc5b",
-      "t": "HyperFrames에서 만든 북극 노르웨이 다큐멘터리. 재생 헤드를 끌면 눈 덮인 강 위의 타이틀에서 트롬쇠의 일조 시간 차트로 이동한 뒤 다시 타이틀로 돌아옵니다."
+      "h": "7136a469308b",
+      "t": "타임라인이 보이는 상태에서 HyperFrames의 “My first video” 시작 프로젝트를 스크럽하는 모습."
     },
     "alt:after-effects:app:hyperframes.rev.intro": {
       "h": "70436ad869cb",
@@ -537,8 +537,8 @@
       "t": "투명 배경으로 제목을 내보낼 수 있는 앱은 무엇인가요?"
     },
     "cmp:after-effects:qa[3][1]": {
-      "h": "0134a80d8473",
-      "t": "**세 가지 모두 가능합니다.** EffectCraft에서는 배경 레이어를 숨기고 ProRes 4444로 내보내세요. Mac 명령줄에서는 작동했지만 Get이 설치하는 에디션에서는 시험하지 않았습니다.\n\nHyperFrames에서는 배경을 비워 두고 비디오 편집기용으로 MOV를, 웹 페이지용으로 WebM을 내보내세요.\n\n투명도가 필요하면 표준 H.264 MP4 대신 그런 형식을 사용하세요."
+      "h": "f91ce8761aa9",
+      "t": "**세 가지 모두 가능합니다.** EffectCraft에서는 배경 레이어를 숨기고 ProRes 4444로 내보내세요. Mac 명령줄에서는 작동했지만 Get이 설치하는 에디션에서는 시험하지 않았습니다.\n\nHyperFrames에서는 배경을 비워 두고 비디오 편집기용으로 MOV를, 웹 페이지용으로 WebM을 내보내세요.\n\nKdenlive와 Shotcut에서는 HyperFrames 타이틀의 투명한 부분을 통해, FilmCraft 웹 에디션에서는 EffectCraft 타이틀을 통해 영상이 비쳐 보였습니다. 투명도가 필요하면 표준 H.264 MP4 대신 그런 형식을 사용하세요."
     },
     "cmp:after-effects:qa[3][2]": {
       "h": "33d427a3b2a4",

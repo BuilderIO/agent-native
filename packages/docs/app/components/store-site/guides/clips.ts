@@ -103,11 +103,11 @@ export const helioScales: StudyClip = {
 };
 
 export const hyperframesFilm: StudyClip = {
-  src: "/store-preview/apps/hyperframes-clip.mp4?v=82292a3368",
-  poster: "/store-preview/apps/hyperframes-clip.webp?v=e45d350d90",
+  src: "/store-preview/apps/hyperframes-clip.mp4?v=02a1500d45",
+  poster: "/store-preview/apps/hyperframes-clip.webp?v=83018c0d3d",
   width: 1280,
   height: 800,
-  alt: "A film about Arctic Norway in HyperFrames. Dragging the playhead moves it from the title over a snowy river to a chart of daylight hours in Tromsø, then back to the title.",
+  alt: "Scrubbing through the “My first video” starter project in HyperFrames with the timeline visible.",
 };
 
 export const hyperframesWithoutCode: StudyClip = {
@@ -145,12 +145,12 @@ export const solidcraftInspectSection: StudyClip = {
   alt: "SolidCraft showing its built-in Sample Plate part where opening Section Analysis at 25 mm slices a hatched cutaway through the central boss bore and both side holes so every hole is visibly open all the way through, then closing the section restores the solid plate",
 };
 
-export const figcraftHike: StudyClip = {
-  src: "/store-preview/apps/figcraft-clip.mp4?v=c7f2358c82",
-  poster: "/store-preview/apps/figcraft-clip.webp?v=63623c70c7",
+export const figcraftPacificLight: StudyClip = {
+  src: "/store-preview/apps/figcraft-clip.mp4?v=14753fa886",
+  poster: "/store-preview/apps/figcraft-clip.webp?v=e7554a36a4",
   width: 1280,
   height: 800,
-  alt: "FigCraft with a hiking app’s screens. The pointer drags the Amber Ridge photo card above the other card, then puts it back.",
+  alt: "In FigCraft, the lighthouse photo expands across the Pacific Light layout, then its corners are rounded.",
 };
 export const figcraftDesign: StudyClip = {
   src: "/store-preview/guides/figcraft/figcraft-design-lead.mp4?v=ac689af29f",
@@ -1071,11 +1071,11 @@ export const openclawSkills: StudyClip = {
 };
 
 export const opencodeMention: StudyClip = {
-  src: "/store-preview/apps/opencode-clip.mp4?v=9904c87007",
-  poster: "/store-preview/apps/opencode-clip.webp?v=4b7d8391cb",
+  src: "/store-preview/apps/opencode-clip.mp4?v=0edd3a73e5",
+  poster: "/store-preview/apps/opencode-clip.webp?v=abf9f7d717",
   width: 1280,
   height: 800,
-  alt: "OpenCode web edition with an invented Summit Studio project open. Typing @src/ in the message box opens the file-mention picker and scrolls through TypeScript and CSS files, then closes and clears the composer.",
+  alt: "OpenCode with a small invented project, trail-log, open. Typing @src in the message box lists the src folder and its TypeScript and CSS files, the list scrolls, then the box is cleared.",
 };
 
 export const opencodeModelPicker: StudyClip = {
