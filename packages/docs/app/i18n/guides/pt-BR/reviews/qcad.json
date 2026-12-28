@@ -149,8 +149,8 @@
       "t": "O AutoCAD é a referência para o próprio formato, por isso a compatibilidade aparece como “Formato nativo”. A nota geral não a considera."
     },
     "rev:qcad:method[13][0]": {
-      "h": "d39937f04d71",
-      "t": "A nota de Recursos compara o QCAD Community com as ferramentas profissionais do AutoCAD e dá o mesmo peso a cada linha. Cinco linhas recebem meio ponto porque o QCAD vende esses recursos em Professional: arquivos DWG, cópias ao longo de um caminho, estilos de cota, viewports de folhas e desenhos vinculados."
+      "h": "5125f6350de4",
+      "t": "A nota de Recursos compara o QCAD Community com as ferramentas profissionais do AutoCAD e dá o mesmo peso a cada linha. Cinco recursos exigem o QCAD Professional e não ganham pontos no Community: arquivos DWG, cópias ao longo de um caminho, estilos de cota, viewports de folhas e desenhos vinculados."
     },
     "rev:qcad:compat.heading": {
       "h": "badbf9f61a15",

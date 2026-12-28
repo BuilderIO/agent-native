@@ -245,8 +245,8 @@
       "t": "Ai-je besoin d’un serveur pour Memos ?"
     },
     "rev:memos:qa[2][1]": {
-      "h": "c361c40abe77",
-      "t": "**Votre propre ordinateur peut faire fonctionner Memos.** Installez-le avec Docker ou lancez le programme vous-même.\n\nLa version installée avec Get ne nécessite aucune configuration, mais conserve vos notes sur un seul Mac. Après l’exportation, vérifiez le dossier Téléchargements, car le fichier ZIP risque de ne jamais arriver."
+      "h": "d1037d2043e5",
+      "t": "**Votre propre ordinateur peut faire fonctionner Memos.** Installez-le avec Docker ou lancez le programme vous-même.\n\nLa version que vous installez ici ne nécessite aucune configuration, mais conserve vos notes sur un seul Mac. Après l’exportation, vérifiez le dossier Téléchargements, car le fichier ZIP risque de ne jamais arriver."
     },
     "rev:memos:qa[2][2]": {
       "h": "4432453aa03f",

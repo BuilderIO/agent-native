@@ -149,8 +149,8 @@
       "t": "AutoCAD ist die Referenz für das eigene Format, daher steht bei der Kompatibilität „Natives Format“. In die Gesamtnote fließt sie nicht ein."
     },
     "rev:qcad:method[13][0]": {
-      "h": "d39937f04d71",
-      "t": "Die Bewertung für Funktionen vergleicht QCAD Community mit den professionellen Werkzeugen von AutoCAD und gewichtet jede Zeile gleich. Fünf Zeilen erhalten einen halben Punkt, weil QCAD diese Funktionen in Professional anbietet: DWG-Dateien, Kopien entlang eines Pfads, Bemaßungsstile, Ansichtsfenster für Blätter und verknüpfte Zeichnungen."
+      "h": "5125f6350de4",
+      "t": "Die Bewertung für Funktionen vergleicht QCAD Community mit den professionellen Werkzeugen von AutoCAD und gewichtet jede Zeile gleich. Fünf Funktionen erfordern QCAD Professional und erhalten für Community keine Punkte: DWG-Dateien, Kopien entlang eines Pfads, Bemaßungsstile, Ansichtsfenster für Blätter und verknüpfte Zeichnungen."
     },
     "rev:qcad:compat.heading": {
       "h": "badbf9f61a15",

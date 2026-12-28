@@ -137,8 +137,8 @@
       "t": "Figma 的 MCP 指南"
     },
     "rev:openpencil:method[5][4]": {
-      "h": "ba60e179e74d",
-      "t": "。OpenPencil 的本地服务器需要桌面应用或开发环境。它无法通过网页版的 Get 安装运行。我们没有运行这两个服务器中的任何一个。"
+      "h": "d1519553c20f",
+      "t": "。OpenPencil 的本地服务器需要桌面应用或开发环境。它无法在您在此处安装的版本中运行。我们没有运行这两个服务器中的任何一个。"
     },
     "rev:openpencil:method[6][0]": {
       "h": "35d0bddfe9ac",

@@ -105,8 +105,8 @@
       "t": "Die Kommandozeilen-Tools behielten bei 18 von 22 Dokumenten für ONLYOFFICE und WordCraft, bei 15 für LibreOffice Writer und bei 18 der 21 fertiggestellten GenOffice Docs-Dokumente die Seitenzahl bei. Jedes der anderen vier ONLYOFFICE-PDFs hatte eine Seite mehr oder weniger. Bei drei davon wechselten mindestens die Hälfte der Wörter die Seite."
     },
     "rev:onlyoffice:method[1][0]": {
-      "h": "f8c976e3bc54",
-      "t": "Mindestens 95 % der Wörter blieben in 13 WordCraft-Dateien und sieben ONLYOFFICE-Dateien etwa 2 mm von ihrer ursprünglichen Position entfernt. Wir verwendeten einen Mac und WordCraft 0.21.0, getrennt von den Installationen der Webversion Get."
+      "h": "3bf8164b8825",
+      "t": "Mindestens 95 % der Wörter blieben in 13 WordCraft-Dateien und sieben ONLYOFFICE-Dateien etwa 2 mm von ihrer ursprünglichen Position entfernt. Wir verwendeten einen Mac und WordCraft 0.21.0, getrennt von der Version, die Sie hier installieren."
     },
     "rev:onlyoffice:method[2][0]": {
       "h": "69a87232bc7d",

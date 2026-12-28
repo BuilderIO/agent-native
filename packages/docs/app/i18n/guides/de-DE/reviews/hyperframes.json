@@ -25,8 +25,8 @@
       "t": "**Stellen Sie sich darauf ein, eine neue Arbeitsweise zu lernen, sofern Sie nicht bereits Webseiten erstellen.** Es gibt eine Vorschau und eine Zeitleiste, aber die Webseite dahinter ist das eigentliche Projekt.\n\nWenn Sie kein HTML kennen, kann ein KI-Agent die Änderungen vornehmen.\n\n**HyperFrames eignet sich für Videos, die Sie immer wieder erstellen.** Compositing-Arbeiten erledigen Sie weiterhin in After Effects."
     },
     "rev:hyperframes:result": {
-      "h": "472537a9e94d",
-      "t": "**Planen Sie den Export über die Befehlszeile.** Damit konnten wir funktionierende MP4s erstellen.\n\nBeim Editor, den Sie mit Get installieren, schlug der Export auf einem Mac fehl, weil Chrome nicht gefunden oder heruntergeladen werden konnte."
+      "h": "bcd95346ace9",
+      "t": "**Planen Sie den Export über die Befehlszeile.** Damit konnten wir funktionierende MP4s erstellen.\n\nIn der Version, die Sie hier installieren, schlug der Export auf einem Mac fehl, weil Chrome nicht gefunden oder heruntergeladen werden konnte."
     },
     "rev:hyperframes:snag": {
       "h": "aa9849435053",
@@ -85,8 +85,8 @@
       "t": "After Effects ist die Referenz für das eigene Format, daher steht bei der Kompatibilität „Natives Format“. In die Gesamtnote fließt sie nicht ein."
     },
     "rev:hyperframes:method[1][0]": {
-      "h": "6b3274f4ce67",
-      "t": "Wir haben die Funktionen von HyperFrames anhand der Dokumentation und des Quellcodes überprüft. Mit dem Befehlszeilentool haben wir kurze MP4s gerendert und den MP4-Export im Editor, den Get auf einem Mac installiert, zweimal ausprobiert. Beide Versuche schlugen fehl, weil Chrome nicht gefunden oder eine eigene Kopie davon heruntergeladen werden konnte. Die Version war 0.10.42."
+      "h": "df290162a8d0",
+      "t": "Wir haben die Funktionen von HyperFrames anhand der Dokumentation und des Quellcodes überprüft. Mit dem Befehlszeilentool haben wir kurze MP4s gerendert und den MP4-Export in der Version, die Sie hier installieren, Version 0.10.42, auf einem Mac zweimal ausprobiert. Beide Versuche schlugen fehl, weil Chrome nicht gefunden oder eine eigene Kopie davon heruntergeladen werden konnte."
     },
     "rev:hyperframes:method[2][0]": {
       "h": "445d9fc880a4",
@@ -145,8 +145,8 @@
       "t": "Funktioniert; Export im Editor fehlgeschlagen"
     },
     "rev:hyperframes:compat.table.row[2].c[1]": {
-      "h": "f708756ecf8e",
-      "t": "Sie benötigen FFmpeg und einen Browser. **Der Export im Editor, den Sie mit Get installieren, schlug auf einem Mac fehl.**"
+      "h": "f8c9e50dfe22",
+      "t": "Sie benötigen FFmpeg und einen Browser. **Der Export schlug auf einem Mac fehl** in der Version, die Sie hier installieren."
     },
     "rev:hyperframes:story:your-footage.heading": {
       "h": "0eda39791898",
@@ -337,8 +337,8 @@
       "t": "HyperFrames verwendet Three.js für Kamerafahrten."
     },
     "rev:hyperframes:note:mp4": {
-      "h": "db958a88a54d",
-      "t": "HyperFrames erstellte MP4s über die Befehlszeile. Im Editor, den Sie mit Get installieren, schlug der Export auf einem Mac fehl, weil Chrome nicht gefunden oder heruntergeladen werden konnte."
+      "h": "f0e31b1b8320",
+      "t": "HyperFrames erstellte MP4s über die Befehlszeile. In der Version, die Sie hier installieren, schlug der Export auf einem Mac fehl, weil Chrome nicht gefunden oder heruntergeladen werden konnte."
     },
     "rev:hyperframes:note:presets": {
       "h": "213417d0e1a0",

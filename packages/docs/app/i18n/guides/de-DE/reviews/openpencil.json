@@ -137,8 +137,8 @@
       "t": "Figeas MCP-Anleitung"
     },
     "rev:openpencil:method[5][4]": {
-      "h": "ba60e179e74d",
-      "t": ". Der lokale Server von OpenPencil erfordert die Desktop-App oder eine Entwicklungsumgebung. Er läuft nicht in Installationen der Webversion, die über „Get“ bezogen wurden. Wir haben keinen der beiden Server gestartet."
+      "h": "d1519553c20f",
+      "t": ". Der lokale Server von OpenPencil erfordert die Desktop-App oder eine Entwicklungsumgebung. Er läuft nicht in der Version, die Sie hier installieren. Wir haben keinen der beiden Server gestartet."
     },
     "rev:openpencil:method[6][0]": {
       "h": "35d0bddfe9ac",

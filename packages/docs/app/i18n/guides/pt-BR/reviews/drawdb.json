@@ -85,8 +85,8 @@
       "t": "**Importações podem perder tabelas e views.** Muitos arquivos DBML não abriram, e tabelas de um arquivo PostgreSQL vieram sem a view."
     },
     "rev:drawdb:v.bad[4]": {
-      "h": "9a4f24ae52cd",
-      "t": "**Importações grandes podem travar a página.** O app público parou de responder depois que o diagrama apareceu, depois se recuperou; não verificamos essa pausa na versão que o Get instala."
+      "h": "7e96ace9e7a4",
+      "t": "**Importações grandes podem travar a página.** O app público parou de responder depois que o diagrama apareceu, depois se recuperou; não verificamos essa pausa na versão que você instala aqui."
     },
     "rev:drawdb:win.alt": {
       "h": "bbf4d8ea78ff",
@@ -113,12 +113,12 @@
       "t": "**Com 1,600 tabelas, o dbdiagram.io ficou pronto primeiro depois de importar e depois de organizar. O ChartDB ficou pronto primeiro depois de renomear uma coluna ou excluir uma tabela.**\n\ndrawDB mostra o diagrama rápido, depois a página trava por um tempo. Nossos tempos incluem essa espera.\n\nDiagramas menores podem se comportar de forma diferente."
     },
     "rev:drawdb:method[0][0]": {
-      "h": "7b8fafd1174b",
-      "t": "Dos 20 designs dos nossos apps, cinco não abriram na edição instalada por Get, incluindo os quatro designs com links."
+      "h": "379254ec29c1",
+      "t": "Dos 20 designs dos nossos apps, cinco não abriram na versão que você instala aqui, incluindo os quatro designs com links."
     },
     "rev:drawdb:method[1][0]": {
-      "h": "52282138255d",
-      "t": "Nas seis verificações do drawDB público 1.9.0, o app pausou por cerca de 22 segundos após importar o diagrama grande e voltou a funcionar sem travar. Não sabemos o motivo e não repetimos essa verificação na versão modificada instalada por Get."
+      "h": "a8862cd1f0f7",
+      "t": "Nas seis verificações do drawDB público 1.9.0, o app pausou por cerca de 22 segundos após importar o diagrama grande e voltou a funcionar sem travar. Não sabemos o motivo e não repetimos essa verificação na versão modificada que você instala aqui."
     },
     "rev:drawdb:method[2][0]": {
       "h": "776aad8130f3",
@@ -145,8 +145,8 @@
       "t": "Teste apenas de abertura, 26 de dezembro de 2026: abrimos os mesmos 10 designs DBML publicados no drawDB e no ChartDB em Linux e só contamos um design quando todas as tabelas do arquivo apareceram no diagrama. O drawDB abriu 7 e o ChartDB abriu 4. Um arquivo publicado não tinha tabelas, então o deixamos de lado e definimos um esquema substituto com 4 tabelas antes de testar qualquer editor nele. Este teste abre arquivos; não renomeia colunas nem exporta uma cópia, então as contagens de ida e volta acima permanecem iguais."
     },
     "rev:drawdb:method[8][0]": {
-      "h": "e1224df17877",
-      "t": "Recursos disponíveis apenas em um plano pago valem meio ponto cada tanto para drawDB quanto para dbdiagram.io."
+      "h": "b707eb5d6594",
+      "t": "Recursos pagos valem meio ponto apenas quando você pode desbloqueá-los no mesmo app. Recursos que exigem mudar para outra versão não ganham pontos."
     },
     "rev:drawdb:compat.heading": {
       "h": "6018e58654a1",
@@ -197,8 +197,8 @@
       "t": "1 de 20 completos"
     },
     "rev:drawdb:compat.table.row[2].c[1]": {
-      "h": "6bb89f72ec17",
-      "t": "A maioria dos designs falhou ao abrir na edição que o Get instala, não reabriu após salvar, ou perdeu padrões de texto vazio (5 não abriram, 2 não reabriram, e 12 perderam padrões de texto vazio)."
+      "h": "5263f2d32163",
+      "t": "A maioria dos designs falhou ao abrir na versão que você instala aqui, não reabriu após salvar, ou perdeu padrões de texto vazio (5 não abriram, 2 não reabriram, e 12 perderam padrões de texto vazio)."
     },
     "rev:drawdb:compat.table.row[3].c[0]": {
       "h": "8a66a4e99f95",
@@ -257,8 +257,8 @@
       "t": "Um campo em branco parece inofensivo, mas a distinção importa. Uma string vazia dá às novas linhas um valor para essa coluna mesmo quando você a omite."
     },
     "rev:drawdb:story:empty-default.b[2].img[0].alt": {
-      "h": "df51fd741ffd",
-      "t": "Nossa pequena tabela fictícia de livros na edição do drawDB instalada por Get, com as configurações da coluna de notas abertas e o campo Default vazio"
+      "h": "e55dc00f55a3",
+      "t": "Nossa pequena tabela fictícia de livros na versão do drawDB que você instala aqui, com as configurações da coluna de observação abertas e o campo Default vazio"
     },
     "rev:drawdb:story:arrange.heading": {
       "h": "19c0be41aa25",
@@ -465,8 +465,8 @@
       "t": "**Uma string vazia e a ausência de valor padrão são configurações diferentes.** No nosso arquivo DBML de exemplo, a versão do drawDB instalada pelo Agent-Native removeu um valor padrão vazio de uma coluna de texto. Ela manteve um valor não vazio em uma segunda cópia. Confira as configurações da coluna antes de usar o diagrama."
     },
     "orig:dbdiagram-io:st:drawdb-empty-default.img[0].alt": {
-      "h": "df51fd741ffd",
-      "t": "Nossa pequena tabela fictícia de livros na versão do drawDB instalada pelo Get, com as configurações da coluna note abertas e o campo Default vazio"
+      "h": "e55dc00f55a3",
+      "t": "Nossa pequena tabela fictícia de livros na versão do drawDB que você instala aqui, com as configurações da coluna de observação abertas e o campo Default vazio"
     },
     "gr:reviews/drawdb:drawDB:Compatibility.s": {
       "h": "b2a68d0fc18e",

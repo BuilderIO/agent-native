@@ -41,8 +41,8 @@
       "t": "기능: Open WebUI가 ChatGPT를 대체할 수 있을까요?"
     },
     "rev:open-webui:tradeoff": {
-      "h": "10ede918192d",
-      "t": "ChatGPT에는 웹 검색과 이미지 생성 기능이 기본으로 포함되어 있지만, Open WebUI에서는 두 기능을 직접 설정해야 합니다. **기능 표에는 Open WebUI 정식 버전의 전체 기능이 나와 있습니다.** Get에서 설치하는 버전에는 문서 검색 기능이 없습니다."
+      "h": "77128ea2c3db",
+      "t": "ChatGPT에는 웹 검색과 이미지 생성 기능이 포함되어 있습니다. Open WebUI에서는 두 기능을 직접 설정해야 합니다. **여기서 설치하는 버전에는 문서 검색 기능이 없습니다.**"
     },
     "rev:open-webui:takeaway": {
       "h": "266498d576de",

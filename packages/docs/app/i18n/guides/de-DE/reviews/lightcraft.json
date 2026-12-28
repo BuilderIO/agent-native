@@ -121,8 +121,8 @@
       "t": "**Lightroom Classic exportierte 20 Raw-Fotos in etwa der halben Zeit, die darktable brauchte.** RawTherapee braucht spürbar länger, und LightCraft kann selbst mit einem Absturzfix, den die eigene Veröffentlichung der Hersteller nicht enthält, mehrere Minuten brauchen.\n\nEinen neuen Ordner zu öffnen fühlt sich in darktable und RawTherapee fast augenblicklich an, und darktable hellt einen Stapel am schnellsten auf."
     },
     "rev:lightcraft:method[0][0]": {
-      "h": "9993270f0adf",
-      "t": "Wir verwendeten die Web- und Mac-Apps in den Versionen 0.22.0 und 0.23.0. Die Funktionsnote gilt für die Desktop-App, da wir im Web nur einige Funktionen geprüft haben. Angaben zur Katalogunterstützung auf dem Desktop stammen aus der Dokumentation. Auf einem Mac wandte LightCraft 0.23.0 ein synthetisches XMP-Preset auf ein PNG an. Die Belichtung stieg auf +0,50 und der Kontrast auf +25. Reset stellte die ursprünglichen Einstellungen wieder her. In einem separaten Test nutzten wir File > Import Profiles & Presets, um eine von Hand geschriebene .lrtemplate-Datei zu öffnen. Bei Amount 100 setzte das Preset Exposure auf −0,75 und Contrast auf −20. Die Einschränkung bei Preset-Profilen gilt für 0.23.0."
+      "h": "c013dbbc61ce",
+      "t": "Wir verwendeten die Web- und Mac-Apps in den Versionen 0.22.0 und 0.23.0. Die Version, die Sie hier installieren, erhielt keine Punkte für den Import eines Lightroom Classic-Katalogs. Angaben zur Katalogunterstützung auf dem Desktop stammen aus der Dokumentation. Auf einem Mac wandte LightCraft 0.23.0 ein synthetisches XMP-Preset auf ein PNG an. Die Belichtung stieg auf +0,50 und der Kontrast auf +25. Reset stellte die ursprünglichen Einstellungen wieder her. In einem separaten Test nutzten wir File > Import Profiles & Presets, um eine von Hand geschriebene .lrtemplate-Datei zu öffnen. Bei Amount 100 setzte das Preset Exposure auf −0,75 und Contrast auf −20. Die Einschränkung bei Preset-Profilen gilt für 0.23.0."
     },
     "rev:lightcraft:method[1][0]": {
       "h": "0e307fce8693",

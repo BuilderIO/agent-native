@@ -37,8 +37,8 @@
       "t": "Recursos: o OpenClaw pode substituir o Manus?"
     },
     "rev:openclaw:tradeoff": {
-      "h": "0af0e8dbda34",
-      "t": "**A edição instalada pelo Get desativa os apps de agendamento e chat; o download próprio do OpenClaw inclui os dois.** A documentação do Manus mostra como editar slides e sites no aplicativo, mas não encontramos um editor parecido no guia do OpenClaw."
+      "h": "452d5b0d9957",
+      "t": "**A versão que você instala aqui desativa os agendamentos e apps de chat; o próprio download do OpenClaw inclui ambos.** A documentação do Manus mostra como editar slides e sites no aplicativo, mas não encontramos um editor parecido no guia do OpenClaw."
     },
     "rev:openclaw:takeaway": {
       "h": "b2c948461aa5",
@@ -93,8 +93,8 @@
       "t": "OpenClaw com uma conversa sobre faturas vencidas à esquerda e um painel com gráfico e lista de clientes à direita"
     },
     "rev:openclaw:method[0][0]": {
-      "h": "468ae623f73c",
-      "t": "O OpenClaw recebe metade dos pontos em agendamentos e apps de chat porque a versão que oferecemos desativa os dois."
+      "h": "4d97beb2ea2a",
+      "t": "O OpenClaw não ganhou pontos por agendamentos ou apps de chat porque a versão que você instala aqui desativa ambos."
     },
     "rev:openclaw:method[1][0]": {
       "h": "dff7fb960afc",

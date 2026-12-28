@@ -5,8 +5,8 @@
       "t": "EffectCraft im Test: Eine kostenlose After-Effects-Alternative 2027"
     },
     "rev:effectcraft:edition": {
-      "h": "8ee482a9aadc",
-      "t": "Dezember 2026 · Wir haben Projektdateien und Exporte in der Webversion 0.26.0 getestet, die über Get installiert wird, sowie weitere Exporte mit dem Mac-Befehlszeilentool 0.27.0"
+      "h": "d1f9475c3c70",
+      "t": "Dezember 2026 · Wir haben Projektdateien und Exporte in der Version getestet, die Sie hier installieren (0.26.0 für das Web), sowie weitere Exporte mit dem Mac-Befehlszeilentool 0.27.0"
     },
     "rev:effectcraft:choice": {
       "h": "ed08e203c1cf",
@@ -65,12 +65,12 @@
       "t": "**Sie können es nutzen, wenn After Effects keine Option ist.** Es läuft im Browser und unter Linux, wobei eine Person unter Linux bei jedem Ziehen warten musste. Eine andere Person griff darauf zurück, weil ihre macOS-Version zu alt für das neueste After Effects ist."
     },
     "rev:effectcraft:v.good[2]": {
-      "h": "76bb61878aec",
-      "t": "**Ein Titel kann seinen transparenten Hintergrund behalten.** ProRes-4444-Exporte von der Befehlszeile können über einem anderen Clip durchsichtig bleiben, obwohl wir das in der Edition, die Get installiert, nicht ausprobiert haben."
+      "h": "d525a7331859",
+      "t": "**Ein Titel kann seinen transparenten Hintergrund behalten.** ProRes-4444-Exporte von der Befehlszeile können über einem anderen Clip durchsichtig bleiben, obwohl wir das in der Version, die Sie hier installieren, nicht ausprobiert haben."
     },
     "rev:effectcraft:v.bad[0]": {
-      "h": "fc09fcd6b6dc",
-      "t": "**Der MP4-Export ist fehlgeschlagen.** Der H.264-Export schlug in der von Get installierten Edition bei jedem Versuch fehl; ProRes funktionierte, erzeugt aber deutlich größere Dateien."
+      "h": "c8a63ee32250",
+      "t": "**Der MP4-Export ist fehlgeschlagen.** Der H.264-Export schlug in der Version, die Sie hier installieren, bei jedem Versuch fehl; ProRes funktionierte, erzeugt aber deutlich größere Dateien."
     },
     "rev:effectcraft:v.bad[1]": {
       "h": "a0649cde7dc2",
@@ -345,8 +345,8 @@
       "t": "Funktioniert EffectCraft im Browser?"
     },
     "rev:effectcraft:qa[1][1]": {
-      "h": "7123e8b8105d",
-      "t": "**Ja. Die Browser-Edition ist diejenige, die Get installiert.** Der H.264-MP4-Export schlug dort bei jedem Versuch fehl, während ProRes funktionierte."
+      "h": "0d27e0187421",
+      "t": "**Ja. Die Browser-Edition ist diejenige, die Sie hier installieren.** Der H.264-MP4-Export schlug dort bei jedem Versuch fehl, während ProRes funktionierte."
     },
     "rev:effectcraft:qa[1][2]": {
       "h": "0b40b9281ccb",
@@ -405,8 +405,8 @@
       "t": "EffectCraft enthält einen Greenscreen-Keyer."
     },
     "rev:effectcraft:note:mp4": {
-      "h": "0744239f19e8",
-      "t": "Der H.264-MP4-Export schlug in der Edition, die Get installiert, bei jedem Versuch fehl."
+      "h": "b99497eaf9b1",
+      "t": "Der H.264-MP4-Export schlug in der Version, die Sie hier installieren, bei jedem Versuch fehl."
     },
     "rev:effectcraft:note:mattes": {
       "h": "6509470e55db",
@@ -513,8 +513,8 @@
       "t": "**Verwenden Sie für einen transparenten Titel das Mac-Befehlszeilentool.** Sein ProRes 4444-Export behielt den Hintergrund in dem von uns geprüften Frame transparent. Die Transparenz im Web-Editor haben wir nicht überprüft."
     },
     "rev:effectcraft:story:title-over-video.b[2].t[0]": {
-      "h": "ab5ba9efe2f5",
-      "t": "Das darunterliegende Video schien in unserem Titel durch einen transluzenten Balken hindurch. Wir haben von der Befehlszeile exportiert und die Clips in FFmpeg kombiniert. In der Edition, die Sie mit „Get“ installieren, haben wir dies nicht ausprobiert."
+      "h": "fec491ba3b2f",
+      "t": "Das darunterliegende Video schien in unserem Titel durch einen transluzenten Balken hindurch. Wir haben von der Befehlszeile exportiert und die Clips in FFmpeg kombiniert. In der Version, die Sie hier installieren, haben wir dies nicht ausprobiert."
     },
     "rev:effectcraft:story:title-over-video.clip.alt": {
       "h": "03702415ce75",

@@ -68,18 +68,6 @@
       "h": "3db52bb62ca8",
       "t": "**Gliedern Sie eine Abschlussarbeit nach Kapiteln.** WordCraft erstellt aus den Überschriften ein Inhaltsverzeichnis und unterstützt laut Anbieter Zitate mit Zotero."
     },
-    "rev:wordcraft:v.bad[0]": {
-      "h": "de736bcb675c",
-      "t": "**Speichern Sie eine Kopie, bevor Sie neu laden.** In WordCraft 0.21.0 im Web war AutoSave ausgeschaltet. Wir akzeptierten die Browser-Warnung und verloren unsere nicht gespeicherte Bearbeitung. Es gibt keinen Versionsverlauf, auf den Sie zurückgreifen können."
-    },
-    "rev:wordcraft:v.bad[1]": {
-      "h": "1f840cd584dc",
-      "t": "**Das Programm ist für eine Person gedacht, die jeweils allein schreibt.** Behalten Sie Word, wenn Sie gemeinsam an Dokumenten arbeiten oder Word-Makros ausführen müssen."
-    },
-    "rev:wordcraft:v.bad[2]": {
-      "h": "234b618dbc1b",
-      "t": "**Seitenzahlen können von Word abweichen.** Lange Tabellen dehnten ein Budget um mehrere Seiten."
-    },
     "rev:wordcraft:win.alt": {
       "h": "334940d2daa0",
       "t": "Ein Bericht über Yosemite in WordCraft, mit geöffneter Registerkarte Design und einem Talbild über der Überschrift"
@@ -133,8 +121,8 @@
       "t": "**LibreOffice Writer öffnete und speicherte lange Dokumente mit Abbildungen am schnellsten. WordCraft ersetzte Text im ganzen Entwurf am schnellsten.** Diese Änderung dauerte in ONLYOFFICE mehr als fünf Minuten, in Word und den beiden anderen Editoren nur wenige Sekunden."
     },
     "rev:wordcraft:method[0][0]": {
-      "h": "eb76e9061213",
-      "t": "Die Bewertung der Funktionen von WordCraft sank von B auf C, weil der PDF-Export und der Vergleich zweier Entwürfe nun als teilweise verfügbar gelten. In der Mac-App funktionierte der PDF-Export bei einem kurzen Dokument, aber die Webversion lieferte uns keine Datei. Zum Vergleichen zweier Entwürfe braucht man die Desktop-App von WordCraft. In einer separaten Prüfung führten wir WordCraft Web 0.21.0 lokal in Chrome auf einem Mac aus. Wir tippten ein Wort in ein neues Dokument und luden ohne Speichern neu. Nachdem wir die Warnung bestätigt hatten, kehrte WordCraft ohne zuletzt geöffnete Dateien oder Wiederherstellungsabfrage zum Startbildschirm zurück."
+      "h": "1c78a435c037",
+      "t": "Die Version, die Sie hier installieren, erhielt keine Punkte für den PDF-Export oder den Vergleich zweier Entwürfe. Der PDF-Export funktionierte bei einem kurzen Dokument in der Mac-App, aber die Web-Edition lieferte uns keine Datei. Zum Vergleichen zweier Entwürfe braucht man die Desktop-App von WordCraft. In einer separaten Prüfung führten wir WordCraft Web 0.21.0 lokal in Chrome auf einem Mac aus. Wir tippten ein Wort in ein neues Dokument und luden ohne Speichern neu. Nachdem wir die Warnung bestätigt hatten, kehrte WordCraft ohne zuletzt geöffnete Dateien oder Wiederherstellungsabfrage zum Startbildschirm zurück."
     },
     "rev:wordcraft:method[1][0]": {
       "h": "240adf17ba04",
@@ -771,6 +759,22 @@
     "rev:wordcraft:quickTake": {
       "h": "016a3d1f4058",
       "t": "Nutze **WordCraft** für Entwürfe allein. Speichere vor dem Neuladen der Web-Edition, weil es keinen Versionsverlauf zum Zurückgreifen gibt."
+    },
+    "rev:wordcraft:v.bad[3]": {
+      "h": "234b618dbc1b",
+      "t": "**Seitenzahlen können von Word abweichen.** Lange Tabellen dehnten ein Budget um mehrere Seiten."
+    },
+    "rev:wordcraft:v.bad[2]": {
+      "h": "1f840cd584dc",
+      "t": "**Das Programm ist für eine Person gedacht, die jeweils allein schreibt.** Behalten Sie Word, wenn Sie gemeinsam an Dokumenten arbeiten oder Word-Makros ausführen müssen."
+    },
+    "rev:wordcraft:v.bad[1]": {
+      "h": "de736bcb675c",
+      "t": "**Speichern Sie eine Kopie, bevor Sie neu laden.** In WordCraft 0.21.0 im Web war AutoSave ausgeschaltet. Wir akzeptierten die Browser-Warnung und verloren unsere nicht gespeicherte Bearbeitung. Es gibt keinen Versionsverlauf, auf den Sie zurückgreifen können."
+    },
+    "rev:wordcraft:v.bad[0]": {
+      "h": "92367355e9c2",
+      "t": "**Der PDF-Export lieferte in der Version, die Sie hier installieren, keine Datei.** Bei einem kurzen Dokument in WordCrafts Mac-App funktionierte er. Auch für den Vergleich zweier Entwürfe ist die Desktop-App erforderlich."
     }
   }
 }

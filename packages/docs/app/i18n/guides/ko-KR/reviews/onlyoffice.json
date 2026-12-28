@@ -105,8 +105,8 @@
       "t": "명령줄 도구로 처리했을 때 ONLYOFFICE와 WordCraft는 22개 문서 중 18개에서 페이지 수가 같았고, LibreOffice Writer는 15개에서 같았습니다. GenOffice Docs는 완료된 21개 중 18개에서 같았습니다. 나머지 ONLYOFFICE PDF 네 개는 각각 페이지 수가 한 페이지 달랐고, 그중 세 개에서는 단어의 절반 이상이 다른 페이지로 이동했습니다."
     },
     "rev:onlyoffice:method[1][0]": {
-      "h": "f8c976e3bc54",
-      "t": "WordCraft 파일 13개와 ONLYOFFICE 파일 7개에서는 단어의 95% 이상이 원래 위치에서 약 2 mm 이내에 남았습니다. Mac과 WordCraft 0.21.0을 사용했으며, 웹 버전에서 Get으로 설치하는 앱과는 다릅니다."
+      "h": "3bf8164b8825",
+      "t": "WordCraft 파일 13개와 ONLYOFFICE 파일 7개에서는 단어의 95% 이상이 원래 위치에서 약 2 mm 이내에 남았습니다. Mac과 WordCraft 0.21.0을 사용했으며, 여기서 설치하는 버전과는 다릅니다."
     },
     "rev:onlyoffice:method[2][0]": {
       "h": "69a87232bc7d",

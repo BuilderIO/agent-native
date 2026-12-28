@@ -25,8 +25,8 @@
       "t": "**除非您已經會製作網頁，否則要有心理準備，得學一種新的工作方式。**雖然有預覽畫面和時間軸，但背後的網頁才是真正的專案。\n\n如果您不懂 HTML，可以請 AI 代理程式協助修改。\n\n**HyperFrames 適合反覆製作的影片。**合成工作還是交給 After Effects。"
     },
     "rev:hyperframes:result": {
-      "h": "472537a9e94d",
-      "t": "**先規劃從命令列匯出。**這樣才能成功輸出 MP4。\n\n在編輯器中選擇 Get 安裝後，我們在 Mac 上匯出失敗，因為它找不到或無法下載 Chrome。"
+      "h": "bcd95346ace9",
+      "t": "**先規劃從命令列匯出。**這樣才能成功輸出 MP4。\n\n在您在此安裝的版本中，Mac 上的匯出失敗了，因為它找不到或無法下載 Chrome。"
     },
     "rev:hyperframes:snag": {
       "h": "aa9849435053",
@@ -85,8 +85,8 @@
       "t": "After Effects 是自身格式的基準，因此相容性顯示為「原生格式」。整體評分不計入這一項。"
     },
     "rev:hyperframes:method[1][0]": {
-      "h": "6b3274f4ce67",
-      "t": "我們根據 HyperFrames 的文件和原始碼檢查了功能。我們用命令列工具輸出了短版 MP4，也在 Mac 上用 Get 安裝的編輯器（版本 0.10.42）嘗試匯出 MP4 兩次。兩次都失敗，因為它找不到 Chrome，也無法下載自己的 Chrome 副本。"
+      "h": "df290162a8d0",
+      "t": "我們根據 HyperFrames 的文件和原始碼檢查了功能。我們用命令列工具輸出了短版 MP4，也在 Mac 上在您在此安裝的版本（版本 0.10.42）中嘗試匯出 MP4 兩次。兩次都失敗，因為它找不到 Chrome，也無法下載自己的 Chrome 副本。"
     },
     "rev:hyperframes:method[2][0]": {
       "h": "445d9fc880a4",
@@ -145,8 +145,8 @@
       "t": "可用；編輯器匯出失敗"
     },
     "rev:hyperframes:compat.table.row[2].c[1]": {
-      "h": "f708756ecf8e",
-      "t": "您需要 FFmpeg 和瀏覽器。在您透過 Get 安裝的編輯器中，**Export failed on a Mac**。"
+      "h": "f8c9e50dfe22",
+      "t": "您需要 FFmpeg 和瀏覽器。在您在此安裝的版本中，**Export failed on a Mac**。"
     },
     "rev:hyperframes:story:your-footage.heading": {
       "h": "0eda39791898",
@@ -337,8 +337,8 @@
       "t": "HyperFrames 使用 Three.js 製作攝影機移動效果。"
     },
     "rev:hyperframes:note:mp4": {
-      "h": "db958a88a54d",
-      "t": "HyperFrames 能透過命令列製作 MP4。透過 Get 安裝的編輯器在 Mac 上匯出失敗，因為它找不到 Chrome，也無法下載 Chrome。"
+      "h": "f0e31b1b8320",
+      "t": "HyperFrames 能透過命令列製作 MP4。在您在此安裝的版本中，Mac 上的匯出失敗了，因為它找不到 Chrome，也無法下載 Chrome。"
     },
     "rev:hyperframes:note:presets": {
       "h": "213417d0e1a0",

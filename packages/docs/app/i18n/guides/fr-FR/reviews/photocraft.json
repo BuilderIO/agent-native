@@ -81,8 +81,8 @@
       "t": "**Les détourages et les grandes suppressions demandent du travail manuel.** Une petite étoile a disparu proprement, mais la suppression d’un bus a laissé une zone irrégulière à réparer avec le tampon de duplication."
     },
     "rev:photocraft:v.bad[2]": {
-      "h": "136b0e846214",
-      "t": "**Les traits rapides peuvent paraître dentelés dans l’application Mac.** Un petit pinceau dur a laissé des angles dans les boucles serrées. Une courbe rapide dans l’édition web paraissait lisse."
+      "h": "41aa3c389d84",
+      "t": "**Les traits rapides peuvent paraître dentelés dans l’application Mac.** Un petit pinceau dur a laissé des angles dans les boucles serrées. Une courbe rapide dans l’édition web paraissait lisse. Dans la version que vous installez ici, les commandes de taille et de dureté du pinceau n’ont pas modifié le trait."
     },
     "rev:photocraft:win.alt": {
       "h": "df83bf45bd30",
@@ -741,8 +741,8 @@
       "t": "avec un rectangle"
     },
     "rev:photocraft:story:brush-strokes.b[1].t[0]": {
-      "h": "2f360b4f0e3c",
-      "t": "Dans l’édition web que vous obtenez ici, un trait rapide à la souris paraissait lisse. Modifier les réglages du pinceau ne modifiait pas le trait, nous n’avons donc pas pu comparer les pinceaux durs et doux à cet endroit."
+      "h": "e1672df8a3cf",
+      "t": "Dans la version que vous installez ici, un trait rapide à la souris paraissait lisse, mais **modifier la taille ou la dureté du pinceau n’a pas modifié le trait**."
     },
     "rev:photocraft:story:brush-strokes.clip.alt": {
       "h": "be818efaafa0",

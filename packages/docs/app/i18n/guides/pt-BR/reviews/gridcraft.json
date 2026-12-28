@@ -125,8 +125,8 @@
       "t": "O Homebrew lista uma nova versão do Excel para Mac em cada um dos 12 meses que verificamos."
     },
     "rev:gridcraft:method[5][0]": {
-      "h": "f040ccd39242",
-      "t": "Substituímos duas das nossas 20 pastas de trabalho originais depois da primeira rodada. Uma pessoa que não tinha visto nenhum resultado escolheu as novas, e todos os aplicativos receberam as mesmas duas. Duas das 20 são arquivos de exemplo que uma biblioteca de software mantém para seus próprios testes. Dez vieram dos sites dos próprios editores. Oito são modelos de uma coleção pública de outra pessoa, e só conseguimos identificar quem os criou pelos próprios arquivos. Testamos a versão web do GridCraft, a instalada por Get. Alteramos uma célula, salvamos uma cópia e a conferimos no Excel para Mac. A nota de compatibilidade de arquivos considera as cópias que mantiveram a edição e ficaram corretas nos dois aplicativos. A nota de Desenvolvimento do GridCraft cobre apenas seu primeiro mês completo, novembro de 2026. Em um teste separado, outra pessoa executou "
+      "h": "bc88cb54302e",
+      "t": "Substituímos duas das nossas 20 pastas de trabalho originais depois da primeira rodada. Uma pessoa que não tinha visto nenhum resultado escolheu as novas, e todos os aplicativos receberam as mesmas duas. Duas das 20 são arquivos de exemplo que uma biblioteca de software mantém para seus próprios testes. Dez vieram dos sites dos próprios editores. Oito são modelos de uma coleção pública de outra pessoa, e só conseguimos identificar quem os criou pelos próprios arquivos. Testamos a versão web do GridCraft, a que você instala aqui. Alteramos uma célula, salvamos uma cópia e a conferimos no Excel para Mac. A nota de compatibilidade de arquivos considera as cópias que mantiveram a edição e ficaram corretas nos dois aplicativos. A nota de Desenvolvimento do GridCraft cobre apenas seu primeiro mês completo, novembro de 2026. Em um teste separado, outra pessoa executou "
     },
     "rev:gridcraft:method[5][1]": {
       "h": "e0e77e8005c4",

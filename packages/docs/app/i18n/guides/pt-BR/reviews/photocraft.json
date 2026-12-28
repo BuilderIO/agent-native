@@ -81,8 +81,8 @@
       "t": "**Recortes e remoções grandes exigem trabalho manual.** Uma estrela pequena desapareceu sem deixar marcas, mas remover um ônibus deixou uma área irregular que precisou de retoques com o Carimbo de Clonagem."
     },
     "rev:photocraft:v.bad[2]": {
-      "h": "136b0e846214",
-      "t": "**Traços rápidos podem parecer serrilhados no app para Mac.** Um pincel pequeno e duro deixou cantos em loops apertados. Uma curva rápida na edição web ficou suave."
+      "h": "41aa3c389d84",
+      "t": "**Traços rápidos podem parecer serrilhados no app para Mac.** Um pincel pequeno e duro deixou cantos em loops apertados. Uma curva rápida na edição web ficou suave. Na versão que você instala aqui, os controles de tamanho e dureza do pincel não alteraram o traço."
     },
     "rev:photocraft:win.alt": {
       "h": "df83bf45bd30",
@@ -741,8 +741,8 @@
       "t": "com uma caixa"
     },
     "rev:photocraft:story:brush-strokes.b[1].t[0]": {
-      "h": "2f360b4f0e3c",
-      "t": "Na edição web que você acessa aqui, um traço rápido com o mouse ficou suave. Alterar as configurações do pincel não mudou a linha, então não pudemos comparar pincéis duros e macios ali."
+      "h": "e1672df8a3cf",
+      "t": "Na versão que você instala aqui, um traço rápido com o mouse ficou suave, mas **alterar o tamanho ou a dureza do pincel não mudou a linha**."
     },
     "rev:photocraft:story:brush-strokes.clip.alt": {
       "h": "be818efaafa0",
