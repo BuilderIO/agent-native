@@ -1197,7 +1197,7 @@ it("keeps the cloud results separate from the self-hosted Umami comparison", () 
   expect(report.originalScores.performance).toBeCloseTo(67.99, 2);
 });
 
-// oracle-change: PowerPoint and DeckCraft for Mac completed the 31-slide test. Google Slides keeps its separate 465-slide grade.
+// oracle-change: PowerPoint is now graded against DeckCraft’s web edition. The Mac app’s 31-slide test and Google Slides keep their own grades.
 it("grades PowerPoint and Google Slides in separate tests", () => {
   const guide = alternatives.find((page) => page.slug === "powerpoint");
   assert(guide);
@@ -1206,8 +1206,14 @@ it("grades PowerPoint and Google Slides in separate tests", () => {
     ["Microsoft PowerPoint", "DeckCraft"],
     fieldwork?.trial,
   );
-  expect(main[0]?.score).toBeCloseTo(71, 2);
-  expect(main[1]?.score).toBeCloseTo(83.09, 2);
+  expect(main[0]?.score).toBeCloseTo(63.41, 2);
+  expect(main[1]?.score).toBeCloseTo(25.36, 2);
+  const macApp = speedScores(
+    ["Microsoft PowerPoint", "DeckCraft"],
+    fieldwork?.additionalTrials?.[1],
+  );
+  expect(macApp[0]?.score).toBeCloseTo(71, 2);
+  expect(macApp[1]?.score).toBeCloseTo(83.09, 2);
   expect(originalScores.performance).toBe(main[0]?.score);
   const scores = speedScores(
     ["Google Slides", "DeckCraft"],
@@ -1218,9 +1224,9 @@ it("grades PowerPoint and Google Slides in separate tests", () => {
   expect(rows.find((row) => row.app === "Google Slides")?.performance).toBe(
     scores[0]?.score,
   );
-  expect(
-    rows.find((row) => row.app === "DeckCraft")?.performanceNote,
-  ).toContain("Pitch");
+  expect(rows.find((row) => row.app === "DeckCraft")?.performance).toBe(
+    main[1]?.score,
+  );
 });
 
 it("grades local terminal jobs in the guide and T3 Code review", () => {

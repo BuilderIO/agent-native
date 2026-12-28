@@ -61,18 +61,17 @@ export const googleSlidesTrial: Trial = {
 };
 
 const powerpointSummary =
-  "**DeckCraft duplicated 31 slides in about a third of the time PowerPoint needed.** PowerPoint saved the file in half the time. Both opened it in about three seconds.";
+  "**PowerPoint saves a 465-slide deck as a PDF in a few seconds, while DeckCraft’s web edition needs almost four minutes.** DeckCraft duplicates every slide in about a fifth of the time PowerPoint needs. PowerPoint opens the deck about a second sooner.";
 
 export const powerpointTrial: Trial = {
   fullGroup: true,
   platform: "mac",
-  scope:
-    "Three rounds for saving and five for opening and duplicating · Mac · December 27, 2026",
+  scope: "Five rounds for each job · Mac · December 27, 2026",
   gradeNotes: {
     "Microsoft PowerPoint":
-      "The Mac comparison covers opening, duplicating and saving a 31-slide presentation in PowerPoint and DeckCraft.",
+      "This comparison covers opening, duplicating and making a PDF of a 465-slide presentation in PowerPoint for Mac and DeckCraft’s web edition.",
     DeckCraft:
-      "DeckCraft’s grade applies to the Mac app alongside PowerPoint for Mac. Agent-Native installs the web edition.",
+      "DeckCraft’s grade applies to its web edition, the one Agent-Native installs, alongside PowerPoint for Mac.",
     "Google Slides":
       "This comparison covers opening and exporting a 465-slide deck on one Mac. Google Slides ran online and DeckCraft ran locally. PowerPoint was outside this comparison.",
   },
@@ -81,9 +80,70 @@ export const powerpointTrial: Trial = {
     other: "Microsoft PowerPoint",
     extra: "Google Slides",
     sentence:
-      "PowerPoint’s grade compares it with DeckCraft’s Mac app. Google Slides’ grade compares it with DeckCraft’s web edition on a 465-slide deck. You can’t compare the two grades directly.",
+      "PowerPoint and DeckCraft’s grades compare PowerPoint for Mac with DeckCraft’s web edition. Google Slides’ grade compares it with the same web edition. PowerPoint and Google Slides weren’t compared directly, so don’t set their grades side by side.",
   },
   summary: powerpointSummary,
+  method:
+    "December 27, 2026 · We used PowerPoint for Mac 16.118 and DeckCraft’s web edition 0.20.0 in Chrome, running locally, on one Mac with an M4 Max. Both opened fresh copies of the same 465-slide presentation, and we alternated which app went first. We used the middle time for each job.\n\nOpening is two timed steps added together: opening the file, then pressing End until slide 465 was drawn. Duplicating started with Command-D in PowerPoint and a click on Duplicate Selected Slides in DeckCraft, and ended when the screen stopped changing. The PDF ended when the complete file was saved. Every PDF had 465 pages.\n\nPowerPoint offers two kinds of PDF. We counted “Best for printing”, which it makes on the Mac. In five earlier rounds our click missed that choice and Microsoft’s online service made the file, in 20 to 58 seconds. We don’t count those times, and both grades would be the same with them.\n\nOther work was running on this Mac, so we started a job only when the processor was at least half idle. We ran five rounds because times varied by more than 15%. The range divided by the median was 43.2% for PowerPoint’s duplicating, 20.6% for DeckCraft’s and 15.5% for PowerPoint’s PDF. Saving and undoing took under a second in both apps, too quick to grade.",
+  source:
+    "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/powerpoint-deckcraft-web/README.md",
+  images: [],
+  runs: [
+    {
+      app: "Microsoft PowerPoint",
+      tasks: [
+        {
+          task: "Open and jump to slide 465",
+          ms: [2271, 2383, 2297, 2168, 2126],
+          rounds: [2, 3, 4, 5, 6],
+        },
+        {
+          task: "Duplicate all 465 slides",
+          ms: [2138, 2001, 3009, 2334, 2340],
+          rounds: [2, 3, 4, 5, 6],
+        },
+        {
+          task: "Save as a PDF",
+          ms: [4166, 4907, 4287, 4773, 4900],
+          rounds: [6, 7, 8, 9, 10],
+        },
+      ],
+    },
+    {
+      app: "DeckCraft",
+      tasks: [
+        {
+          task: "Open and jump to slide 465",
+          ms: [3163, 3217, 3201, 3360, 3206],
+          rounds: [2, 3, 4, 5, 6],
+        },
+        {
+          task: "Duplicate all 465 slides",
+          ms: [562, 506, 495, 460, 473],
+          rounds: [2, 3, 4, 5, 6],
+        },
+        {
+          task: "Save as a PDF",
+          ms: [219899, 220932, 220190, 221704, 222179],
+          rounds: [6, 7, 8, 9, 10],
+        },
+      ],
+    },
+  ],
+};
+
+const macAppSummary =
+  "**DeckCraft duplicated 31 slides in about a third of the time PowerPoint needed.** PowerPoint saved the file in half the time. Both opened it in about three seconds.";
+
+export const deckcraftMacTrial: Trial = {
+  graded: true,
+  metric:
+    "Opening, duplicating and saving a 31-slide presentation in DeckCraft’s Mac app",
+  fullGroup: true,
+  platform: "mac",
+  scope:
+    "Three rounds for saving and five for opening and duplicating · Mac · December 27, 2026",
+  summary: macAppSummary,
   method:
     "December 27, 2026 · We used PowerPoint for Mac 16.118 and DeckCraft’s Mac app 0.20.0 on one Mac with an M4 Max. Both opened fresh copies of the same 66 MB presentation with 31 slides, and we alternated which app went first. We used the middle time for each job.\n\nOpening ended when the first slide and the slide list were fully drawn. We read that from the saved screen recordings, because DeckCraft’s update notice and a PowerPoint welcome tip sometimes changed the screen later. In round 11 the notice arrived with the finished slide, so DeckCraft’s time includes it. Duplicating started with Command-D in PowerPoint and a click on Duplicate Selected Slides in DeckCraft, and ended when the slide list stopped changing. For saving, we changed a word throughout the deck, pressed Command-S and waited for the finished file.\n\nOther work was running on this Mac. We planned to count a round only if the processor was at least half idle before each job. We dropped rounds 8 and 9 for that reason, and round 6 was incomplete. We ran five rounds for opening and duplicating because their times varied by more than 15%. We kept round 13 for duplicating even though the Mac was busier than our limit before DeckCraft’s turn. Without it, both grades stay the same. We also tried replacing a word throughout the deck, but both apps finished in under 0.4 seconds, too quick to grade.",
   source:
@@ -131,4 +191,14 @@ export const powerpointTrial: Trial = {
       ],
     },
   ],
+  apart: true,
+};
+
+export const powerpointPerformance = {
+  summary: powerpointSummary,
+  method: powerpointTrial.method,
+  limits:
+    "This is one long, picture-heavy deck. With 31 slides, PowerPoint and DeckCraft’s Mac app opened in about the same time. We didn’t compare playing a slide show.",
+  scope: powerpointTrial.scope,
+  evidence: "How we timed it, and every run",
 };
