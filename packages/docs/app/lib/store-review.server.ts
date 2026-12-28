@@ -334,7 +334,11 @@ export function buildReviewPages(
           "\n\n" +
           grid.apps
             .map((app, i) => {
-              const text = app + " · " + labels[requiredCell(item.values, i)];
+              const reason = item.shown?.includes(i)
+                ? item.reasons?.[i]
+                : undefined;
+              const text =
+                app + " · " + (reason ?? labels[requiredCell(item.values, i)]);
               const source = item.sources[i];
               return source ? `[${text}](${source})` : text;
             })
