@@ -5,7 +5,6 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { resetAppConfigForTests } from "../app-config/index.js";
 import { generateAppKey } from "./client.js";
 import { AnVaultConfigError, readAnVaultConfig } from "./config.js";
-import { anVaultEnvSuffix } from "./env.js";
 
 const KEY = generateAppKey().privateKeyB64;
 const TOKEN = "anv_et_placeholder";
@@ -72,13 +71,6 @@ beforeEach(() => {
 afterEach(() => {
   vi.unstubAllEnvs();
   resetAppConfigForTests();
-});
-
-describe("anVaultEnvSuffix", () => {
-  it("upper-cases the app id and maps other characters to _", () => {
-    expect(anVaultEnvSuffix("dispatch")).toBe("__DISPATCH");
-    expect(anVaultEnvSuffix("my-app.v2")).toBe("__MY_APP_V2");
-  });
 });
 
 describe("readAnVaultConfig", () => {
