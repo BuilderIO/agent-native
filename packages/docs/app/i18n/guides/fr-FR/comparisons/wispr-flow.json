@@ -584,6 +584,14 @@
     "cmp:wispr-flow:trial.method": {
       "h": "2f7d6b75c00a",
       "t": "Nous avons lu les mêmes trois enregistrements anglais synthétiques via un microphone virtuel sur un seul Mac à 48 kHz. Handy 0.10.3 et Hex 3.9.1 utilisaient Parakeet Unified English. OpenWhispr 1.12.8 utilisait Ribbon 1 avec le nettoyage désactivé. Nous avons démarré le chronomètre lorsque nous avons relâché la touche d'arrêt et nous nous sommes arrêtés à la première image d'écran affichant le texte final dans un champ de texte vide. Nous avons également vérifié l'image précédente. Handy, Hex et OpenWhispr sont chacun passés en premier une fois. Nous avons testé Wispr Flow 1.6.1959 plus tard sur le même Mac mini M4 avec les mêmes enregistrements. Le Mac était en ligne tout du long. Nous avons ignoré la ponctuation, la capitalisation, les espacements et les nombres écrits en chiffres lors de la vérification des mots. Nous avons utilisé la valeur médiane des trois temps par enregistrement. Les enregistrements duraient 2.822, 64.364 et 66.365 secondes. Le temps d'enregistrement est exclu."
+    },
+    "alt:wispr-flow:app:handy.rev.clip.alt": {
+      "h": "a6b921b4cb43",
+      "t": "Dans une démo Mac séparée utilisant le modèle Parakeet Unified English 0.6B de Handy, un enregistrement synthétique colle Field notes sync check. 3 bench notes ready for Friday review dans un document TextEdit vierge avant de tout effacer à nouveau"
+    },
+    "alt:wispr-flow:app:handy.rev.clip.caption": {
+      "h": "d9620068a635",
+      "t": "Dans une démo Mac séparée, Handy a utilisé Parakeet Unified English 0.6B pour transcrire un enregistrement dans TextEdit."
     }
   }
 }
