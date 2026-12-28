@@ -1695,6 +1695,22 @@
     "app:anicraft:features.3": {
       "h": "1e50a7ade8ae",
       "t": "키 포즈 사이의 움직임을 자동으로 만드세요"
+    },
+    "app:kdenlive:overview": {
+      "h": "2063849a1267",
+      "t": "Apple 실리콘 Mac에서 멀티트랙 타임라인으로 동영상을 편집합니다."
+    },
+    "app:kdenlive:features.0": {
+      "h": "f1a6bcfe265d",
+      "t": "여러 트랙에서 영상 자르기"
+    },
+    "app:kdenlive:features.1": {
+      "h": "bb6d20f88c63",
+      "t": "대사와 음악 믹싱"
+    },
+    "app:kdenlive:features.2": {
+      "h": "39e62054e902",
+      "t": "자막 추가"
     }
   }
 }

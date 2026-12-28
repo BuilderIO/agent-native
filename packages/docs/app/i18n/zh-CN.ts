@@ -786,6 +786,8 @@ const zhCN = {
       "pireel-correct-all": "查找和替换",
       "musescore-find-parallels": "查找平行五八度",
       "musescore-check-page-turns": "检查翻页位置",
+      "kdenlive-cut-pauses": "剪除停顿",
+      "kdenlive-vertical-copy": "生成竖屏副本",
       "audacity-detect-plosives": "检测爆破音",
       "audacity-tame-sibilance": "抑制齿音",
       "figcraft-classic-tools": "经典界面",
@@ -1058,6 +1060,8 @@ const zhCN = {
       "musescore-find-parallels":
         "在两个声部同时起音且各奏单音的位置，查找平行五度和平行八度。",
       "musescore-check-page-turns": "找出演奏者翻页时间不足的位置。",
+      "kdenlive-cut-pauses": "移除静音间隙，生成更紧凑的时间线副本。",
+      "kdenlive-vertical-copy": "将横屏项目转为 9:16 副本，仍可逐个片段调整。",
       "audacity-detect-plosives":
         "为语音录音中的爆破音和砰声添加标记，方便逐个修复。",
       "audacity-tame-sibilance": "柔化语音录音中刺耳的 S 和 SH 声。",
@@ -1456,6 +1460,7 @@ const zhCN = {
       pireel: "修剪片段、添加字幕并导出 MP4。",
       presenton: "手动起草幻灯片，或使用你选择的 AI 模型。",
 
+      kdenlive: "在配备 Apple 芯片的 Mac 上使用多轨时间线剪辑视频。",
       audacity: "清理并剪辑播客、访谈和旁白。",
       "chrome-devtools": "在 Chromium 中检查本地网页。",
       codeedit: "用 Swift 原生编辑器编辑项目。",

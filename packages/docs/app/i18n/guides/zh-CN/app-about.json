@@ -1695,6 +1695,22 @@
     "app:anicraft:features.3": {
       "h": "1e50a7ade8ae",
       "t": "自动生成关键姿势之间的动作"
+    },
+    "app:kdenlive:overview": {
+      "h": "2063849a1267",
+      "t": "在配备 Apple 芯片的 Mac 上使用多轨时间线剪辑视频。"
+    },
+    "app:kdenlive:features.0": {
+      "h": "f1a6bcfe265d",
+      "t": "多轨道剪辑视频"
+    },
+    "app:kdenlive:features.1": {
+      "h": "bb6d20f88c63",
+      "t": "混合人声与音乐"
+    },
+    "app:kdenlive:features.2": {
+      "h": "39e62054e902",
+      "t": "添加字幕"
     }
   }
 }

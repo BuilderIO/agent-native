@@ -1695,6 +1695,22 @@
     "app:anicraft:features.3": {
       "h": "1e50a7ade8ae",
       "t": "Créez automatiquement des mouvements entre les poses clés"
+    },
+    "app:kdenlive:overview": {
+      "h": "2063849a1267",
+      "t": "Montez vos vidéos sur une timeline multipiste sur un Mac Apple Silicon."
+    },
+    "app:kdenlive:features.0": {
+      "h": "f1a6bcfe265d",
+      "t": "Monter la vidéo sur plusieurs pistes"
+    },
+    "app:kdenlive:features.1": {
+      "h": "bb6d20f88c63",
+      "t": "Mixer dialogues et musique"
+    },
+    "app:kdenlive:features.2": {
+      "h": "39e62054e902",
+      "t": "Ajouter des sous-titres"
     }
   }
 }
