@@ -20,6 +20,7 @@ it.each(DOCS_LOCALES)(
     const messages = await loadDocsMessages(locale);
     if (!messages) throw new Error(locale);
     const quickTakeLabel = messages.grades.quickTake;
+    const compareApps = messages.alternatives.compareApps;
     const quoteCounts: Record<string, number> = {};
     const missing: string[] = [];
     const openingErrors: string[] = [];
@@ -44,9 +45,7 @@ it.each(DOCS_LOCALES)(
       const slug = path.split("/").at(-2);
       if (slug === "capcut" || slug === "google-photos") {
         const intro = html.split("<table")[0];
-        expect(intro).toContain(
-          `href="#interface">${messages.alternatives.compareApps}</a>`,
-        );
+        expect(intro).toContain(`href="#interface">${compareApps}</a>`);
         expect(intro).not.toContain("/download/#store=app/");
       }
       const advice =
