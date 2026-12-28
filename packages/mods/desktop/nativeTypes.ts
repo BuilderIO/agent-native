@@ -18,7 +18,8 @@ export type NativeExternalAppId =
   | "audacity"
   | "anarlog"
   | "mixxx"
-  | "kdenlive";
+  | "kdenlive"
+  | "shotcut";
 
 export interface NativeExternalLaunchOptions {
   /** Opt-in unpacked local WebExtension directories for this isolated launch (disabled by default). */

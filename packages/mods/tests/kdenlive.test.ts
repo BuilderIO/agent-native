@@ -151,7 +151,7 @@ test("it refuses what it cannot cut safely and never replaces a file", async () 
 test("project text survives the reader unchanged", async () => {
   const { profile } = await install([TALL]);
   const { parseXml } = await import(
-    join(profile, "AgentNative", TALL, "kdenlive_project.mjs")
+    join(profile, "AgentNative", TALL, "mlt.mjs")
   );
   const xml = `<mlt a="x &amp; &quot;y&quot; &#10;"><property name="n">a &lt; b &amp; c\n  [1]</property><blank length="2"/></mlt>`;
   const once = parseXml(xml).toString();
