@@ -1,0 +1,707 @@
+diff --git a/apps/photocraft-web/Cargo.toml b/apps/photocraft-web/Cargo.toml
+index 8171db5ed3..bbb1008585 100644
+--- a/apps/photocraft-web/Cargo.toml
++++ b/apps/photocraft-web/Cargo.toml
+@@ -32,11 +32,12 @@ serde_json = { workspace = true }
+ [target.'cfg(target_arch = "wasm32")'.dependencies]
+ # `wgpu` pulls egui-wgpu's defaults: WebGPU plus the WebGL2 fallback.
+ eframe = { workspace = true, features = ["wgpu", "accesskit", "clipboard"] }
+-rfd = { workspace = true }
++# `file-handle-inner`: a picked file's size, checked before it is read.
++rfd = { workspace = true, features = ["file-handle-inner"] }
+ wasm-bindgen = "0.2"
+ wasm-bindgen-futures = "0.4"
+ js-sys = "0.3"
+-web-sys = { version = "0.3", features = ["Window", "Document", "Element", "HtmlElement", "HtmlCanvasElement", "DomRect", "HtmlAnchorElement", "Blob", "BlobPropertyBag", "Url", "Location", "CssStyleDeclaration", "Storage", "Event", "EventTarget", "MouseEvent", "PointerEvent", "BeforeUnloadEvent", "AbortController", "AbortSignal", "DomException", "Response", "IdbFactory", "IdbOpenDbRequest", "IdbDatabase", "IdbRequest", "IdbTransaction", "IdbTransactionMode", "IdbObjectStore", "IdbCursor", "IdbCursorWithValue", "RequestInit", "RequestMode", "Navigator", "ErrorEvent", "PromiseRejectionEvent"] }
++web-sys = { version = "0.3", features = ["Window", "Document", "Element", "HtmlElement", "HtmlCanvasElement", "DomRect", "HtmlAnchorElement", "Blob", "File", "BlobPropertyBag", "Url", "Location", "CssStyleDeclaration", "Storage", "Event", "EventTarget", "MouseEvent", "PointerEvent", "BeforeUnloadEvent", "AbortController", "AbortSignal", "DomException", "Response", "IdbFactory", "IdbOpenDbRequest", "IdbDatabase", "IdbRequest", "IdbTransaction", "IdbTransactionMode", "IdbObjectStore", "IdbCursor", "IdbCursorWithValue", "RequestInit", "RequestMode", "Navigator", "ErrorEvent", "PromiseRejectionEvent"] }
+ 
+ [dev-dependencies]
+ photocraft-paint = { workspace = true }
+diff --git a/apps/photocraft-web/src/web.rs b/apps/photocraft-web/src/web.rs
+index 0aa0a7cfbb..c81b20e6ff 100644
+--- a/apps/photocraft-web/src/web.rs
++++ b/apps/photocraft-web/src/web.rs
+@@ -49,6 +49,27 @@ struct ServedFonts {
+ 
+ type Served = Arc<Mutex<ServedFonts>>;
+ 
++thread_local! {
++    /// Files not read because they don't fit in memory, reported on the next frame: (name, reason).
++    static UNREAD: std::cell::RefCell<Vec<(String, String)>> = const { std::cell::RefCell::new(Vec::new()) };
++}
++
++/// Whether `file` can be read into memory now. One that can't is reported to the user: reading it
++/// anyway would stop the app, with every open document.
++fn fits(name: &str, file: &web_sys::File) -> bool {
++    let size = file.size() as u64;
++    if photocraft_raster::headroom::ensure(size).is_ok() {
++        return true;
++    }
++    let reason = if size.saturating_add(photocraft_raster::headroom::RESERVE) > isize::MAX as u64 {
++        "the file is too large to open here (the limit is about 1.8 GB).".to_owned()
++    } else {
++        "there isn't enough memory left to read it. Close other documents or use Edit › Purge › All, then try again.".to_owned()
++    };
++    UNREAD.with(|u| u.borrow_mut().push((name.to_owned(), reason)));
++    false
++}
++
+ pub fn start() {
+     eframe::WebLogger::init(log::LevelFilter::Info).ok();
+     wasm_bindgen_futures::spawn_local(async {
+@@ -134,6 +155,7 @@ pub fn start() {
+                         app,
+                         inbox,
+                         place_inbox,
++                        dropped: Vec::new(),
+                         unsaved,
+                         served,
+                         database,
+@@ -377,6 +399,8 @@ struct WebShell {
+     inbox: Inbox,
+     /// Dropped files to place on the active document's canvas.
+     place_inbox: PlaceInbox,
++    /// Files dropped since the last frame, not read yet.
++    dropped: Vec<egui::DroppedFileHandle>,
+     /// Read by the `beforeunload` listener ([`guard_unload`]).
+     unsaved: Arc<AtomicBool>,
+     served: Served,
+@@ -500,6 +524,8 @@ impl eframe::App for WebShell {
+         // The clipboard key mapping (`Event::PasteImage`), legacy pinch, pen-hold and titlebar
+         // normalization live in the app hook and must run here too.
+         eframe::App::raw_input_hook(&mut self.app, ctx, raw_input);
++        // Taken before the UI runtime sees them: it would read and deliver each file a second time.
++        self.dropped.append(&mut raw_input.dropped_files);
+     }
+ 
+     fn logic(&mut self, ctx: &egui::Context, frame: &mut eframe::Frame) {
+@@ -507,7 +533,8 @@ impl eframe::App for WebShell {
+             self.inbox.lock().unwrap_or_else(PoisonError::into_inner).push(("Selection.png".to_owned(), bytes));
+             ctx.request_repaint();
+         }
+-        let dropped = ctx.input_mut(|i| std::mem::take(&mut i.raw.dropped_files));
++        let mut dropped = std::mem::take(&mut self.dropped);
++        dropped.retain(|f| f.web_file().is_none_or(|file| fits(&file.name(), file)));
+         if !dropped.is_empty() {
+             let names: Vec<String> =
+                 dropped.iter().map(|f| f.path().file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_else(|| "dropped".into())).collect();
+@@ -545,6 +572,9 @@ impl eframe::App for WebShell {
+                 }
+             });
+         }
++        for (name, reason) in UNREAD.with(|u| std::mem::take(&mut *u.borrow_mut())) {
++            self.app.open_failed(&name, &reason);
++        }
+         self.serve_fonts(ctx);
+         self.app.finish_download(ctx, save_result);
+         self.app.logic_frame(ctx, frame);
+@@ -789,16 +819,19 @@ fn services(inbox: Inbox, place_inbox: PlaceInbox, cursor_pos: photocraft_ui_egu
+                         Some(picked) if !picked.is_empty() => {
+                             let mut files = Vec::with_capacity(picked.len());
+                             for file in picked {
++                                if !fits(&file.file_name(), file.inner()) {
++                                    continue;
++                                }
+                                 files.push((file.file_name(), file.read().await));
+                             }
+-                            Some(FileDialogAnswer::ContentsMany(files))
++                            (!files.is_empty()).then_some(FileDialogAnswer::ContentsMany(files))
+                         }
+                         _ => None,
+                     }
+                 } else {
+                     match dialog.pick_file().await {
+-                        Some(file) => Some(FileDialogAnswer::Contents(file.file_name(), file.read().await)),
+-                        None => None,
++                        Some(file) if fits(&file.file_name(), file.inner()) => Some(FileDialogAnswer::Contents(file.file_name(), file.read().await)),
++                        _ => None,
+                     }
+                 };
+                 reply.send(answer);
+diff --git a/crates/engine-core/src/cmd/file_cmds/tests.rs b/crates/engine-core/src/cmd/file_cmds/tests.rs
+index 5c6c3e8f02..f7e5929acc 100644
+--- a/crates/engine-core/src/cmd/file_cmds/tests.rs
++++ b/crates/engine-core/src/cmd/file_cmds/tests.rs
+@@ -4299,6 +4299,16 @@ fn pending_preflights_bound_retained_bytes_and_charge_a_shared_buffer_once() {
+     assert!(s.cancel_pending_preflight(c_id).is_none());
+ }
+ 
++#[test]
++fn a_lone_file_over_the_queue_limit_can_wait_for_its_approval() {
++    let mut s = crate::session();
++    // Capacity is what counts, and it is never written, so no gigabyte is really used.
++    let big = || crate::jobs::OpenSource::Bytes(std::sync::Arc::new(Vec::with_capacity((1 << 30) + 1)));
++    let id = s.store_pending_preflight(memory_preflight("big.psd", big())).unwrap();
++    assert!(s.store_pending_preflight(memory_preflight("second.psd", big())).is_err(), "a queue stays limited");
++    assert!(s.cancel_pending_preflight(id).is_some());
++}
++
+ #[test]
+ fn pending_preflights_charge_the_retained_allocation_not_the_visible_length() {
+     let mut s = crate::session();
+diff --git a/crates/engine-core/src/jobs.rs b/crates/engine-core/src/jobs.rs
+index 812b56d03b..67275fe4a8 100644
+--- a/crates/engine-core/src/jobs.rs
++++ b/crates/engine-core/src/jobs.rs
+@@ -1118,7 +1118,9 @@ impl Session {
+     /// Queues an approval prompt, assigning its id, and enforces both the pending-count and
+     /// retained-byte limits.
+     pub fn store_pending_preflight(&mut self, preflight: PendingPsdPreflight) -> Result<u64> {
+-        self.store_pending_preflight_with_limit(preflight, Self::MAX_PENDING_PREFLIGHT_BYTES)
++        // The limit is for a queue: a file that waits alone is in memory already and fit there.
++        let byte_limit = if self.pending_preflights.is_empty() { u64::MAX } else { Self::MAX_PENDING_PREFLIGHT_BYTES };
++        self.store_pending_preflight_with_limit(preflight, byte_limit)
+     }
+ 
+     /// [`Self::store_pending_preflight`] with an explicit retention cap (tests use a tiny one so
+@@ -1327,7 +1329,7 @@ impl Session {
+                     OpenSource::Bytes(bytes) => {
+                         ctx.check()?;
+                         ctx.progress(0.02, "Decoding");
+-                        let res = ctx.stage(0.02, 0.95, "Decoding", |ctl| photocraft_io::import_for_open_with(&name_w, &bytes, &opts, ctl));
++                        let res = ctx.stage(0.02, 0.95, "Decoding", |ctl| photocraft_io::import_shared_for_open_with(&name_w, &bytes, &opts, ctl));
+                         match res {
+                             Ok(imported) => WorkResult::Decoded(Box::new(imported)),
+                             Err(photocraft_io::IoError::PsdApprovalRequired { required, soft_limit, hard_limit, available_ram }) if confirm_damage => {
+diff --git a/crates/engine/tests/global_state/memory_gate.rs b/crates/engine/tests/global_state/memory_gate.rs
+index 800a37a8d6..7636a04f00 100644
+--- a/crates/engine/tests/global_state/memory_gate.rs
++++ b/crates/engine/tests/global_state/memory_gate.rs
+@@ -155,6 +155,33 @@ fn layered_psd_is_refused_before_decode_without_changing_the_document() {
+     assert!(photocraft_engine::smart_cmds::source_image("layers.psd", &bytes, fmt).is_err());
+ }
+ 
++/// The web's file, its layers and the other open documents share one 4 GiB: a PSD whose layers don't
++/// fit beside them is refused before it is decoded.
++#[test]
++fn opening_a_psd_that_does_not_fit_fails_and_leaves_the_open_document_alone() {
++    use craft_psd::{LayerSpec, PixelData, PsdBuilder};
++    use photocraft_engine::jobs::{OpenSource, Started};
++
++    let room = Room::new(None);
++    let mut builder = PsdBuilder::new(1024, 1024);
++    for layer in 0..3 {
++        let rgba: Vec<u8> = (0..1024 * 1024).flat_map(|i| [(i % 251) as u8, layer, 160, 255]).collect();
++        builder.push_layer(LayerSpec::new(format!("layer {layer}"), 0, 0, 1024, 1024, PixelData::Rgba8(rgba)));
++    }
++    let bytes = std::sync::Arc::new(builder.to_bytes().unwrap());
++    let mut s = new_doc();
++    let before = state(&s);
++    room.set(Some(SMALL));
++    let err = s.start_open_for_user_with_background("big.psd", OpenSource::Bytes(bytes.clone()), false).unwrap_err().to_string();
++    assert!(err.contains("not enough memory") && err.contains("Close other documents"), "{err}");
++    assert_eq!((state(&s), s.documents().len()), (before, 1));
++
++    room.set(None);
++    let opened = s.start_open_for_user_with_background("big.psd", OpenSource::Bytes(bytes), false).unwrap();
++    assert!(matches!(opened, Started::Done(_)));
++    assert_eq!((state(&s).2, s.documents().len()), (3, 2));
++}
++
+ #[test]
+ fn small_flat_psd_still_places_and_renders() {
+     let room = Room::new(Some(SMALL));
+diff --git a/crates/io/src/lib.rs b/crates/io/src/lib.rs
+index a0d3b95b5a..0dc9d1d4f1 100644
+--- a/crates/io/src/lib.rs
++++ b/crates/io/src/lib.rs
+@@ -705,6 +705,23 @@ pub fn import_for_open_with(name: &str, bytes: &[u8], opts: &ImportOptions, ctl:
+     import_for_open_with_as(name, bytes, None, opts, ctl)
+ }
+ 
++/// A PSD/PSB this large is decoded in place by [`import_shared_for_open_with`].
++const SHARED_PSD_MIN_BYTES: usize = 64 << 20;
++
++/// [`import_for_open_with`] for contents the caller shares. A large PSD/PSB is decoded from them a
++/// band of rows at a time, as from a file ([`import_file_for_open_with`]), instead of from a copy.
++pub fn import_shared_for_open_with(
++    name: &str,
++    bytes: &std::sync::Arc<Vec<u8>>,
++    opts: &ImportOptions,
++    ctl: &photocraft_raster::Interrupt,
++) -> Result<(ImportResult, bool), IoError> {
++    if bytes.len() >= SHARED_PSD_MIN_BYTES && is_psd(bytes) && !has_extension(name, photocraft_format::EXTENSION) {
++        return import_source_with_options(name, craft_psd::Source::new(bytes.clone()), ctl, opts);
++    }
++    import_for_open_with(name, bytes, opts, ctl)
++}
++
+ fn import_for_open_with_as(
+     name: &str,
+     bytes: &[u8],
+@@ -771,6 +788,15 @@ fn import_psd(
+                     memory::MemorySnapshot::current(),
+                 )?;
+ 
++                // On the web the file and other open documents share the 4 GiB the limits above
++                // don't see, and running out of it stops the app.
++                photocraft_raster::headroom::ensure_in_pieces(est.total_bytes).map_err(|_| {
++                    IoError::OutOfMemory(format!(
++                        "opening this file needs about {} more. Close other documents or use Edit › Purge › All, then try again",
++                        memory::size_text(est.total_bytes)
++                    ))
++                })?;
++
+                 // 2. Cancellation-aware gate acquisition BEFORE any merged or layer pixel decoding/inflation.
+                 let guard = psd_gate::acquire_decode_admission(ctl)?;
+ 
+@@ -1525,6 +1551,39 @@ mod tests {
+     use super::{ImportOptions, ImportPreflight, import, import_for_open, import_preflight, is_psd_input, is_svg_input};
+     use craft_psd::{Compression, Version, testgen};
+ 
++    /// Shared contents decode in place, with the same result as a copy.
++    #[test]
++    fn a_shared_psd_opens_like_a_copied_one() {
++        for version in [Version::Psd, Version::Psb] {
++            for compression in [Compression::Raw, Compression::Rle, Compression::Zip, Compression::ZipPrediction] {
++                let bytes = std::sync::Arc::new(testgen::small(version, compression).to_bytes().unwrap());
++                let opts = ImportOptions::default();
++                let (copied, _) = import_for_open("a.psd", &bytes, &opts).unwrap();
++                let in_place = |b: &std::sync::Arc<Vec<u8>>| {
++                    super::import_source_with_options("a.psd", craft_psd::Source::new(b.clone()), &photocraft_raster::Interrupt::NONE, &opts)
++                };
++                let (shared, damaged) = in_place(&bytes).unwrap();
++                assert!(!damaged);
++                assert_eq!(shared.warnings, copied.warnings);
++                let saved = |doc| super::export(doc, "psd", &Default::default()).unwrap().bytes;
++                assert!(saved(&shared.document) == saved(&copied.document), "{version:?} {compression:?}");
++                assert_eq!(std::sync::Arc::strong_count(&bytes), 1, "the contents are let go once decoded");
++                // A file cut short gives the same warnings or the same reason, except that a merged
++                // picture nothing needs is not read, so damage in it alone goes unnoticed.
++                for len in (26..bytes.len()).step_by(bytes.len() / 97 + 1) {
++                    let cut = std::sync::Arc::new(bytes[..len].to_vec());
++                    let outcome = |r: Result<(super::ImportResult, bool), super::IoError>| r.map(|(r, _)| r.warnings).map_err(|e| e.to_string());
++                    let (shared, copied) = (outcome(in_place(&cut)), outcome(import_for_open("a.psd", &cut, &opts)));
++                    let merged_only = copied.as_ref().is_ok_and(|w| w.len() == 1 && w[0].starts_with("merged image could not be decoded"));
++                    assert!(
++                        shared == copied || (merged_only && shared.as_ref().is_ok_and(|w| w.is_empty())),
++                        "{version:?} {compression:?} cut at {len}: {shared:?} {copied:?}"
++                    );
++                }
++            }
++        }
++    }
++
+     /// The callers that fit several imports into one budget choose their option from this
+     /// classification, so it has to follow the same dispatch as [`super::import`].
+     #[test]
+diff --git a/crates/io/src/memory.rs b/crates/io/src/memory.rs
+index 061760c106..2b17e83d85 100644
+--- a/crates/io/src/memory.rs
++++ b/crates/io/src/memory.rs
+@@ -261,7 +261,7 @@ pub fn low_memory_advice(free_memory: &Option<u64>) -> String {
+ }
+ 
+ /// A size for people: "3.0 GiB", "900 MiB", "512 B".
+-fn size_text(bytes: u64) -> String {
++pub(crate) fn size_text(bytes: u64) -> String {
+     if bytes >= 1 << 30 {
+         format!("{:.1} GiB", bytes as f64 / (1u64 << 30) as f64)
+     } else if bytes >= 1 << 20 {
+diff --git a/crates/io/src/psd_budget.rs b/crates/io/src/psd_budget.rs
+index 841450116a..c808d8a06c 100644
+--- a/crates/io/src/psd_budget.rs
++++ b/crates/io/src/psd_budget.rs
+@@ -5,8 +5,8 @@
+ //! for pruning or tile sharing. Reserving before any worker starts makes scheduling irrelevant.
+ 
+ use craft_psd::{
+-    PsdFile,
+-    layer::{CHANNEL_REAL_USER_MASK, CHANNEL_USER_MASK, Rect},
++    Compression, PsdFile,
++    layer::{CHANNEL_REAL_USER_MASK, CHANNEL_TRANSPARENCY, CHANNEL_USER_MASK, ChannelData, Rect},
+ };
+ use photocraft_geom::TILE_SIZE;
+ 
+@@ -127,6 +127,37 @@ fn mul(a: u64, b: u64) -> Result<u64, IoError> {
+     a.checked_mul(b).ok_or_else(overflow)
+ }
+ 
++/// Bytes decoding `channel` holds beyond a band: a ZIP stream can't be entered part way, so it is
++/// inflated whole, with its encoded bytes read in first when they are still in the source. Raw and
++/// RLE channels are read a band of rows at a time.
++fn whole_plane_bytes(channel: Option<&ChannelData>, plane: u64) -> u64 {
++    match channel {
++        Some(c) if is_zip(c) => plane.saturating_add(c.stored.as_ref().map_or(0, |s| s.len)),
++        _ => 0,
++    }
++}
++
++/// Encoded bytes a band of `rows` rows reads in for `channel` when they are still in the source:
++/// the decoder copies the band's span out of the source before decoding it. In memory the band is
++/// borrowed. An RLE row's byte count is a `u16` in a PSD and a `u32` in a PSB, so padded rows can
++/// make the span far larger than the decoded band; the channel's own length bounds it. A channel of
++/// an unknown method is read in whole before the decoder refuses it.
++fn band_input_bytes(channel: Option<&ChannelData>, rows: u64, row_bytes: u64, psb: bool) -> u64 {
++    let Some((c, stored)) = channel.and_then(|c| Some((c, c.stored.as_ref()?))) else {
++        return 0;
++    };
++    match c.compression {
++        Some(Compression::Raw) => rows.saturating_mul(row_bytes).min(stored.len),
++        Some(Compression::Rle) => rows.saturating_mul(if psb { u64::from(u32::MAX) } else { u64::from(u16::MAX) }).min(stored.len),
++        Some(Compression::Unknown(_)) => stored.len,
++        _ => 0,
++    }
++}
++
++fn is_zip(channel: &ChannelData) -> bool {
++    matches!(channel.compression, Some(Compression::Zip | Compression::ZipPrediction))
++}
++
+ impl ImportBudget {
+     fn retain(&mut self, bytes: u64) -> Result<(), IoError> {
+         self.retained = self.retained.checked_add(bytes).ok_or_else(overflow)?;
+@@ -164,14 +195,15 @@ impl ImportBudget {
+ 
+ /// Computes the conservative preflight pixel memory and workspace estimate for `file`.
+ ///
+-/// No decoding here: even a compact ZIP stream must be refused before inflation. The sum
+-/// deliberately counts full decoded planes for every compression method, plus their row
+-/// buffers, interleave output and float conversion workspace.
++/// No decoding here: even a compact ZIP stream must be refused before inflation. Layers and masks
++/// are decoded into their tiles a band of rows at a time, so their workspace is one band's
++/// buffers plus the whole planes of any ZIP channels. The merged image is still decoded whole.
+ pub fn estimate(file: &PsdFile) -> Result<PsdMemoryEstimate, IoError> {
+     let mut budget = ImportBudget::default();
+     let h = &file.header;
+     h.validate()?;
+     let sample = u64::from(h.depth.div_ceil(8));
++    let psb = h.version.is_psb();
+     let cc = match h.color_mode {
+         // Unknown modes use the RGB fallback, including its alpha channel.
+         craft_psd::ColorMode::Unknown(_) => 3,
+@@ -183,9 +215,24 @@ pub fn estimate(file: &PsdFile) -> Result<PsdMemoryEstimate, IoError> {
+                 let (w, hh) = rec.rect.size()?;
+                 let pixels = mul(w as u64, hh as u64)?;
+                 budget.surface(rec.rect, cc + 1, sample)?;
+-                // Whole ZIP planes + band planes + interleave + temporary float pixels.
+-                // Counting a full layer for each band buffer also covers a single very wide row.
+-                let workspace = mul(pixels, mul(cc + 1, sample * 3 + 4)?)?.checked_add(inflate_scratch(mul(pixels, sample)?, cc + 1)?).ok_or_else(overflow)?;
++                // One band's planes + interleave + temporary float pixels, as the importer's
++                // `band_rows` cuts them, even for a single very wide row.
++                let row_bytes = usize::try_from(mul(w as u64, mul(cc + 1, sample)?)?).unwrap_or(usize::MAX);
++                let band_rows = (super::psd_import::band_height(row_bytes) as u64).min(hh as u64);
++                let band = mul(mul(w as u64, band_rows)?, mul(cc + 1, sample * 3 + 4)?)?;
++                // The ZIP channels' planes are inflated side by side and live until the layer ends.
++                let plane = mul(pixels, sample)?;
++                let ids = || (0..cc as i16).chain([CHANNEL_TRANSPARENCY]);
++                // Only ZIP channels inflate, so only they need the inflate scratch.
++                let zip = ids().filter(|&id| rec.channel(id).is_some_and(is_zip)).count() as u64;
++                let scratch = if zip == 0 { 0 } else { inflate_scratch(plane, zip)? };
++                // Every channel's band is decoded at once, each with its encoded input.
++                let workspace = ids().try_fold(band.checked_add(scratch).ok_or_else(overflow)?, |sum, id| {
++                    let channel = rec.channel(id);
++                    sum.checked_add(whole_plane_bytes(channel, plane))
++                        .and_then(|sum| sum.checked_add(band_input_bytes(channel, band_rows, w as u64 * sample, psb)))
++                        .ok_or_else(overflow)
++                })?;
+                 // RLE row indexes live beside decoded planes.
+                 budget.scratch(workspace.checked_add(mul(hh as u64 + 1, (cc + 1) * 8)?).ok_or_else(overflow)?);
+             }
+@@ -198,7 +245,19 @@ pub fn estimate(file: &PsdFile) -> Result<PsdMemoryEstimate, IoError> {
+                     budget.surface(rect, 1, sample)?;
+                     // The layer's ZIP decoders have been dropped before record_mask runs.
+                     let pixels = mul(w as u64, hh as u64)?;
+-                    budget.scratch(mul(pixels, sample * 3 + 4)?.checked_add(inflate_scratch(mul(pixels, sample)?, 1)?).ok_or_else(overflow)?);
++                    let band_rows = (hh as u64).min(TILE_SIZE as u64);
++                    let band = mul(mul(w as u64, band_rows)?, sample * 3 + 4)?
++                        .checked_add(band_input_bytes(rec.channel(id), band_rows, w as u64 * sample, psb))
++                        .ok_or_else(overflow)?;
++                    let plane = mul(pixels, sample)?;
++                    // A ZIP mask is inflated whole, with the inflate scratch beside it; an RLE one
++                    // keeps its row index (the layer's RLE row indexes are charged likewise).
++                    let extra = match rec.channel(id) {
++                        Some(c) if is_zip(c) => inflate_scratch(plane, 1)?,
++                        Some(c) if c.compression == Some(Compression::Rle) => mul(hh as u64 + 1, 8)?,
++                        _ => 0,
++                    };
++                    budget.scratch(band.checked_add(whole_plane_bytes(rec.channel(id), plane)).and_then(|b| b.checked_add(extra)).ok_or_else(overflow)?);
+                 }
+             }
+         }
+diff --git a/crates/io/src/psd_budget/tests.rs b/crates/io/src/psd_budget/tests.rs
+index 9767440ccb..41c2204fb4 100644
+--- a/crates/io/src/psd_budget/tests.rs
++++ b/crates/io/src/psd_budget/tests.rs
+@@ -80,6 +80,123 @@ fn user_mask_bounds_count_even_when_the_layer_is_small() {
+     assert!(matches!(check(&file, before), Err(IoError::PsdImportBudget { .. })));
+ }
+ 
++/// One layer of `w` x `h` 8-bit RGBA, every channel stored with `compression`.
++fn one_layer(w: u32, h: u32, compression: Compression) -> PsdMemoryEstimate {
++    let mut file = testgen::small(Version::Psd, compression);
++    let record = file.layers()[0].clone();
++    file.layer_info.as_mut().unwrap().layers = vec![record];
++    file.layers_mut()[0].rect = Rect::from_xywh(0, 0, w, h);
++    for channel in &mut file.layers_mut()[0].channels {
++        channel.compression = Some(compression);
++    }
++    super::estimate(&file).unwrap()
++}
++
++/// The workspace `estimate` should charge an 8-bit RGBA layer: one band of `band_height` rows
++/// (planes + interleave + float pixels), the inflate scratch of its `zip_planes` ZIP channels,
++/// their whole planes and the RLE row indexes.
++fn expected_layer_workspace(w: u64, h: u64, zip_planes: u64) -> u64 {
++    let rows = (crate::psd_import::band_height((w * 4) as usize) as u64).min(h);
++    let plane = w * h;
++    let scratch = if zip_planes == 0 { 0 } else { inflate_scratch(plane, zip_planes).unwrap() };
++    w * rows * 4 * 7 + scratch + zip_planes * plane + (h + 1) * 4 * 8
++}
++
++#[test]
++fn a_layer_decoded_in_bands_is_not_charged_for_whole_layer_buffers() {
++    // #11465: a 7750x10963 8-bit layer was charged 2.4 GB of workspace the band decoder never uses.
++    let rle = one_layer(7750, 10963, Compression::Rle);
++    assert_eq!(rle.workspace_bytes, expected_layer_workspace(7750, 10963, 0), "{rle:?}");
++    assert!(rle.total_bytes < 1 << 30, "{rle:?}");
++    // A ZIP channel is inflated whole, so it still pays for its planes.
++    let zip = one_layer(7750, 10963, Compression::Zip);
++    assert_eq!(zip.workspace_bytes, expected_layer_workspace(7750, 10963, 4), "{zip:?}");
++}
++
++#[test]
++fn a_layer_shorter_than_a_band_is_charged_for_its_own_rows() {
++    let short = one_layer(7750, 300, Compression::Rle);
++    assert_eq!(short.workspace_bytes, expected_layer_workspace(7750, 300, 0), "{short:?}");
++}
++
++#[test]
++fn only_zip_channels_pay_for_a_whole_plane() {
++    let source = |len: u64| Some(craft_psd::Stored { source: craft_psd::Source::new(vec![0; 4]), offset: 0, len });
++    let channel = |compression, stored| craft_psd::layer::ChannelData { stored, ..craft_psd::layer::ChannelData::new(0, compression, Vec::new()) };
++    for (compression, expected) in
++        [(Some(Compression::Zip), 1000), (Some(Compression::ZipPrediction), 1000), (Some(Compression::Rle), 0), (Some(Compression::Raw), 0), (None, 0)]
++    {
++        assert_eq!(whole_plane_bytes(Some(&channel(compression, None)), 1000), expected, "{compression:?}");
++        // Left in the source, a ZIP channel also reads its encoded bytes in; others are banded.
++        assert_eq!(whole_plane_bytes(Some(&channel(compression, source(77))), 1000), if expected > 0 { 1077 } else { 0 }, "{compression:?}");
++    }
++    assert_eq!(whole_plane_bytes(None, 1000), 0, "a missing channel pays nothing");
++}
++
++#[test]
++fn a_band_read_from_the_source_pays_for_its_encoded_bytes() {
++    let source = |len: u64| Some(craft_psd::Stored { source: craft_psd::Source::new(vec![0; 4]), offset: 0, len });
++    let channel = |compression, stored| craft_psd::layer::ChannelData { stored, ..craft_psd::layer::ChannelData::new(0, compression, Vec::new()) };
++    let input = |compression, stored, psb| band_input_bytes(Some(&channel(Some(compression), stored)), 256, 4000, psb);
++    assert_eq!(input(Compression::Rle, None, false), 0, "a band in memory is borrowed");
++    assert_eq!(input(Compression::Rle, source(10_000_000), false), 10_000_000, "the channel's length bounds the span");
++    // Rows padded to the largest byte count a PSD row can declare.
++    assert_eq!(input(Compression::Rle, source(1 << 30), false), 256 * u64::from(u16::MAX));
++    assert_eq!(input(Compression::Rle, source(1 << 30), true), 1 << 30, "a PSB row count is a u32");
++    assert_eq!(input(Compression::Raw, source(1 << 30), false), 256 * 4000);
++    assert_eq!(input(Compression::Zip, source(1 << 30), false), 0, "a ZIP channel pays its whole plane instead");
++    assert_eq!(input(Compression::Unknown(9), source(1 << 30), false), 1 << 30, "read in whole before it is refused");
++    assert_eq!(input(Compression::Unknown(9), None, false), 0);
++    assert_eq!(band_input_bytes(None, 256, 4000, false), 0);
++}
++
++#[test]
++fn a_mask_left_in_the_source_pays_for_its_encoded_band() {
++    let bytes = testgen::small(Version::Psd, Compression::Rle).to_bytes().unwrap();
++    let mut file = PsdFile::from_source(craft_psd::Source::new(bytes)).unwrap();
++    let craft_psd::layer::MaskData::Mask(mask) = &mut file.layers_mut()[0].mask else { panic!("fixture needs a parsed mask") };
++    mask.rect = Rect::from_xywh(0, 0, 4000, 4000);
++    let stored = file.layers()[0].channel(CHANNEL_USER_MASK).and_then(|c| c.stored.as_ref()).expect("the mask is left in the source").len;
++    let band = 4000 * TILE_SIZE as u64 * 7 + 4001 * 8;
++    assert_eq!(super::estimate(&file).unwrap().workspace_bytes, band + stored.min(TILE_SIZE as u64 * u64::from(u16::MAX)));
++}
++
++#[test]
++fn a_zip_mask_pays_for_its_whole_plane() {
++    let mask = |compression| {
++        let mut file = testgen::small(Version::Psd, compression);
++        let craft_psd::layer::MaskData::Mask(mask) = &mut file.layers_mut()[0].mask else { panic!("fixture needs a parsed mask") };
++        mask.rect = Rect::from_xywh(0, 0, 4000, 4000);
++        for channel in &mut file.layers_mut()[0].channels {
++            channel.compression = Some(compression);
++        }
++        super::estimate(&file).unwrap().workspace_bytes
++    };
++    // One tile row of planes + interleave + float pixels; an RLE mask adds its row index, a ZIP
++    // one its whole plane and the inflate scratch.
++    let band = 4000 * TILE_SIZE as u64 * 7;
++    assert_eq!(mask(Compression::Rle), band + 4001 * 8);
++    assert_eq!(mask(Compression::Zip), band + 4000 * 4000 + inflate_scratch(4000 * 4000, 1).unwrap());
++}
++
++#[test]
++fn zip_channels_left_in_the_source_pay_for_their_encoded_bytes() {
++    // The exact per-channel charge is `only_zip_channels_pay_for_a_whole_plane`; this checks a real
++    // lazily parsed file reaches it.
++    let bytes = testgen::small(Version::Psd, Compression::Zip).to_bytes().unwrap();
++    let in_memory = PsdFile::from_bytes(&bytes).unwrap();
++    let from_source = PsdFile::from_source(craft_psd::Source::new(bytes)).unwrap();
++    assert!(super::estimate(&from_source).unwrap().workspace_bytes > super::estimate(&in_memory).unwrap().workspace_bytes);
++}
++
++#[test]
++fn a_huge_layer_with_tiny_data_is_still_charged_for_its_tiles() {
++    // Banding cuts the workspace, not the tiles the layer will keep.
++    let huge = one_layer(100_000, 100_000, Compression::Rle);
++    assert!(huge.retained_bytes >= 100_000 * 100_000 * 4, "{huge:?}");
++    assert!(huge.total_bytes > 10 * huge.workspace_bytes, "{huge:?}");
++}
++
+ #[test]
+ fn merged_bitmap_and_multichannel_expansion_are_budgeted() {
+     for (mode, depth) in [(ColorMode::Bitmap, 1), (ColorMode::Multichannel, 8), (ColorMode::Rgb, 32)] {
+@@ -331,7 +448,7 @@ fn preflight_rejection_and_approval_files_release_gate() {
+ 
+     // Set RAM such that file falls in confirmation range
+     let est = estimate(&file);
+-    let snap_mid = crate::memory::MemorySnapshot { available_ram: Some(est * 2), swap_free: None, commit_headroom: None };
++    let snap_mid = crate::memory::MemorySnapshot { available_ram: Some(est / 2 * 3), swap_free: None, commit_headroom: None };
+     crate::memory::with_mock_memory(snap_mid, || {
+         assert!(!crate::psd_gate::is_holding_admission());
+         let res = crate::import_with_options("mid.psd", &bytes, &crate::ImportOptions::default());
+diff --git a/crates/io/src/psd_import.rs b/crates/io/src/psd_import.rs
+index 16b9c5aefb..6c5c464a7d 100644
+--- a/crates/io/src/psd_import.rs
++++ b/crates/io/src/psd_import.rs
+@@ -94,9 +94,14 @@ const BAND_BYTES: usize = 32 << 20;
+ /// layer in: each ends on a tile row boundary, so no tile is written by two bands, and holds
+ /// about [`BAND_BYTES`] of `row_bytes`-byte rows.
+ fn band_rows(top: i32, h: usize, row_bytes: usize) -> Vec<(usize, usize)> {
++    row_bands(top, h, band_height(row_bytes))
++}
++
++/// Rows in a band of a layer with `row_bytes`-byte interleaved rows: a positive multiple of
++/// [`TILE_SIZE`], about [`BAND_BYTES`] of them. The memory estimate charges a layer for one band.
++pub(crate) fn band_height(row_bytes: usize) -> usize {
+     let tile = TILE_SIZE as usize;
+-    let rows = (BAND_BYTES / row_bytes.max(1)).max(tile) / tile * tile;
+-    row_bands(top, h, rows)
++    (BAND_BYTES / row_bytes.max(1)).max(tile) / tile * tile
+ }
+ 
+ // `rows` is a positive multiple of TILE_SIZE. Mask decoding uses one tile row at a
+diff --git a/crates/raster/src/headroom.rs b/crates/raster/src/headroom.rs
+index 9e38b58f31..5e442a26a9 100644
+--- a/crates/raster/src/headroom.rs
++++ b/crates/raster/src/headroom.rs
+@@ -81,6 +81,32 @@ pub fn ensure(need: u64) -> Result<(), AllocationError> {
+     if can_allocate(total) { Ok(()) } else { Err(AllocationError::NotEnoughMemory { bytes }) }
+ }
+ 
++/// [`ensure`] for a need made of many small buffers, such as a document's tiles: it may be more
++/// than one block can hold, and need not fit in one gap.
++pub fn ensure_in_pieces(need: u64) -> Result<(), AllocationError> {
++    let total = need.saturating_add(RESERVE);
++    let bytes = usize::try_from(total).map_err(|_| AllocationError::SizeOverflow)?;
++    let fits = simulated().map_or_else(|| trial_in_pieces(bytes), |available| total <= available);
++    if fits { Ok(()) } else { Err(AllocationError::NotEnoughMemory { bytes }) }
++}
++
++#[cfg(target_arch = "wasm32")]
++fn trial_in_pieces(bytes: usize) -> bool {
++    const PIECE: usize = 64 << 20;
++    let mut held: Vec<Vec<u8>> = Vec::new();
++    (0..bytes.div_ceil(PIECE)).all(|_| {
++        let mut piece = Vec::new();
++        let fits = piece.try_reserve_exact(PIECE).is_ok();
++        held.push(piece);
++        fits
++    })
++}
++
++#[cfg(not(target_arch = "wasm32"))]
++fn trial_in_pieces(_bytes: usize) -> bool {
++    true
++}
++
+ /// `true` while the module's linear memory is within `bytes` of the 4 GiB wasm32 ceiling (web
+ /// only; always `false` elsewhere unless a simulation is set). Allocates nothing, unlike
+ /// [`ensure`]. Linear memory is a high-water mark, so this errs towards `true`: room freed inside
+diff --git a/crates/ui-egui/src/app/files.rs b/crates/ui-egui/src/app/files.rs
+index 4c998ec23e..12c743c369 100644
+--- a/crates/ui-egui/src/app/files.rs
++++ b/crates/ui-egui/src/app/files.rs
+@@ -68,6 +68,13 @@ impl PhotocraftApp {
+         self.open_bytes_from(name, bytes, None)
+     }
+ 
++    /// [`Self::open_bytes`] for contents the caller is done with: a large PSD/PSB is decoded from
++    /// them, not from a copy, so it is held in memory once.
++    pub(crate) fn open_owned_bytes(&mut self, name: &str, bytes: Vec<u8>) -> Result<Vec<String>, String> {
++        let shared = std::sync::Arc::new(bytes);
++        self.open_contents_placed(name, &shared, Some(&shared), None, None, None)
++    }
++
+     /// [`Self::open_bytes`] for a file read from `path` (File › Save writes back there; it goes
+     /// to Open Recent), when known.
+     pub(crate) fn open_bytes_from(&mut self, name: &str, bytes: &[u8], path: Option<&str>) -> Result<Vec<String>, String> {
+@@ -83,14 +90,28 @@ impl PhotocraftApp {
+         path: Option<&str>,
+         slot: Option<usize>,
+         order: Option<crate::jobs_ui::OpenOrder>,
++    ) -> Result<Vec<String>, String> {
++        self.open_contents_placed(name, bytes, None, path, slot, order)
++    }
++
++    /// [`Self::open_bytes_placed`], with the same `bytes` as `shared` when they needn't be copied.
++    fn open_contents_placed(
++        &mut self,
++        name: &str,
++        bytes: &[u8],
++        shared: Option<&std::sync::Arc<Vec<u8>>>,
++        path: Option<&str>,
++        slot: Option<usize>,
++        order: Option<crate::jobs_ui::OpenOrder>,
+     ) -> Result<Vec<String>, String> {
+         if let Some(r) = preset_files_ui::open(self, name, bytes) {
+             return r.map(|()| Vec::new());
+         }
++        let source = || shared.map_or_else(|| jobs_ui::bytes(bytes), |b| photocraft_engine::jobs::OpenSource::Bytes(b.clone()));
+         // Decoded on a worker: a tab with progress appears now, the document when it's ready
+         // (warnings are shown then).
+         if self.background_jobs {
+-            jobs_ui::start_open(self, name, path.map(str::to_string), jobs_ui::bytes(bytes), slot, order)?;
++            jobs_ui::start_open(self, name, path.map(str::to_string), source(), slot, order)?;
+             return Ok(Vec::new());
+         }
+         let import = self.services.import.as_ref().ok_or("no importer configured")?;
+@@ -108,10 +129,14 @@ impl PhotocraftApp {
+             // Read PSD damage as structured information in the same decode, not by
+             // retrying an error or matching the text of a compatibility warning. A TIFF never
+             // sets it: its layered import has no damaged-content confirmation.
+-            let (r, damaged) = match photocraft_io::import_for_open(name, bytes, &opts) {
++            let decoded = match shared {
++                Some(b) => photocraft_io::import_shared_for_open_with(name, b, &opts, &photocraft_raster::Interrupt::NONE),
++                None => photocraft_io::import_for_open(name, bytes, &opts),
++            };
++            let (r, damaged) = match decoded {
+                 Ok(result) => result,
+                 Err(photocraft_io::IoError::PsdApprovalRequired { .. }) => {
+-                    jobs_ui::start_open(self, name, path.map(str::to_string), jobs_ui::bytes(bytes), slot, order)?;
++                    jobs_ui::start_open(self, name, path.map(str::to_string), source(), slot, order)?;
+                     return Ok(Vec::new());
+                 }
+                 Err(error) => return Err(error.to_string()),
+diff --git a/crates/ui-egui/src/app/frame.rs b/crates/ui-egui/src/app/frame.rs
+index 02babef808..33db93c519 100644
+--- a/crates/ui-egui/src/app/frame.rs
++++ b/crates/ui-egui/src/app/frame.rs
+@@ -129,7 +129,7 @@ impl PhotocraftApp {
+         let arrived: Vec<(String, Vec<u8>)> =
+             self.services.inbox.as_ref().map(|q| std::mem::take(&mut *q.lock().unwrap_or_else(|e| e.into_inner()))).unwrap_or_default();
+         for (name, bytes) in arrived {
+-            if let Err(e) = self.open_bytes(&name, &bytes) {
++            if let Err(e) = self.open_owned_bytes(&name, bytes) {
+                 self.open_failed(&name, &e);
+             }
+         }
+diff --git a/crates/ui-egui/src/file_dialog.rs b/crates/ui-egui/src/file_dialog.rs
+index cbc014657f..ea6f0a1e2d 100644
+--- a/crates/ui-egui/src/file_dialog.rs
++++ b/crates/ui-egui/src/file_dialog.rs
+@@ -470,7 +470,7 @@ impl PhotocraftApp {
+     fn open_contents(&mut self, mut files: Vec<(String, Vec<u8>)>) {
+         files.sort_by(|a, b| crate::file_open::natural_cmp(&a.0, &b.0));
+         for (name, bytes) in files {
+-            if let Err(e) = self.open_bytes(&name, &bytes) {
++            if let Err(e) = self.open_owned_bytes(&name, bytes) {
+                 self.open_failed(&name, &e);
+             }
+         }
