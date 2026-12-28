@@ -300,16 +300,10 @@ function sharedSpeed(slug: string, name: string, reviewId?: string) {
       note: "Univer Sheets got its speed letter in our test with GridCraft on a Mac. Excel wasn’t in that test.",
     };
   if (
-    (slug === "omnigraffle" && name === "Graphviz Online") ||
-    ((slug === "lucidchart" || slug === "miro") &&
-      name === "Mermaid Live Editor")
+    (slug === "lucidchart" || slug === "miro") &&
+    name === "Mermaid Live Editor"
   ) {
-    const original =
-      slug === "omnigraffle"
-        ? "OmniGraffle"
-        : slug === "lucidchart"
-          ? "Lucidchart"
-          : "Miro";
+    const original = slug === "lucidchart" ? "Lucidchart" : "Miro";
     return {
       source: "omnigraffle",
       replacesSourceNote: true,

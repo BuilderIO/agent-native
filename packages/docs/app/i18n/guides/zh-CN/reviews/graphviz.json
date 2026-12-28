@@ -571,6 +571,30 @@
     "rev:graphviz:story:arrange.clip.alt": {
       "h": "c9546fc67fc1",
       "t": "Graphviz Online 里一张虚构的三簇路线图以横向 LR 布局显示，双击 LR 输入 TB 会把各簇改画成竖排，然后撤销输入恢复确切的横向布局"
+    },
+    "orig:omnigraffle:perf.summary": {
+      "h": "418a4a11044a",
+      "t": "**在三项流程图任务中，Excalidraw 总体最快。** Graphviz Online 打开节点图最快，但修改标签或替换节点图所用时间是另外两款的四倍以上。OmniGraffle 打开最慢。"
+    },
+    "orig:omnigraffle:perf.scope": {
+      "h": "cd6454198007",
+      "t": "每项任务三轮 · Mac · 2026年12月28日"
+    },
+    "orig:omnigraffle:perf.method": {
+      "h": "5dd776d0d59d",
+      "t": "2026年12月28日，我们在一台配备 M1 芯片、16 GB 内存和 macOS 26.6.2 的 Mac mini 上运行了 OmniGraffle 7.26.1、excalidraw.com 上的 Excalidraw 和 Graphviz Online，两个网站使用 Chrome 159。三者都使用包含 300 个节点和 450 条连接的网格。我们打开它、修改一个节点的标签，再替换为另一个 300 节点的图。每项时间算到屏幕上最后一次变化，由同一个屏幕录制工具读取。三轮测试中轮换先运行的应用，每项任务取中间值。"
+    },
+    "orig:omnigraffle:perf.limits": {
+      "h": "cb53a6201cf2",
+      "t": "Graphviz Online 没有可打开的文件，因此我们打开一个携带节点图的网址。修改标签时，在 OmniGraffle 和 Excalidraw 中先选好节点再输入新标签，在 Graphviz Online 中修改文本里的一个词。输入时间计入各项时间。Excalidraw 的连线没有绑定到方框上。OmniGraffle 使用已经开始的免费试用版，两个网站在练习一次后已缓存。"
+    },
+    "orig:omnigraffle:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "计时方法和每次测试记录"
+    },
+    "rev:graphviz:perf": {
+      "h": "418a4a11044a",
+      "t": "**在三项流程图任务中，Excalidraw 总体最快。** Graphviz Online 打开节点图最快，但修改标签或替换节点图所用时间是另外两款的四倍以上。OmniGraffle 打开最慢。"
     }
   }
 }

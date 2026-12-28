@@ -571,6 +571,30 @@
     "rev:graphviz:story:arrange.clip.alt": {
       "h": "c9546fc67fc1",
       "t": "Graphviz Online con un diagrama de rutas ficticio de tres grupos en diseño horizontal LR donde hacer doble clic en LR y escribir TB redibuja los grupos en vertical, y luego deshacer la escritura restaura el diseño horizontal exacto"
+    },
+    "orig:omnigraffle:perf.summary": {
+      "h": "418a4a11044a",
+      "t": "**Excalidraw fue el más rápido en el conjunto de nuestras tres tareas con diagramas de flujo.** Graphviz Online fue el que antes abrió el grafo, pero tardó más de cuatro veces que los otros dos en cambiar una etiqueta o sustituir el grafo. OmniGraffle fue el más lento al abrirlo."
+    },
+    "orig:omnigraffle:perf.scope": {
+      "h": "cd6454198007",
+      "t": "Tres rondas por tarea · Mac · 28 de diciembre de 2026"
+    },
+    "orig:omnigraffle:perf.method": {
+      "h": "5dd776d0d59d",
+      "t": "El 28 de diciembre de 2026 ejecutamos OmniGraffle 7.26.1, Excalidraw en excalidraw.com y Graphviz Online en un Mac mini con chip M1, 16 GB de memoria y macOS 26.6.2, con las dos webs en Chrome 159. Los tres usaron una cuadrícula de 300 nodos y 450 conexiones. La abrimos, cambiamos la etiqueta de un nodo y la sustituimos por un segundo grafo de 300 nodos. Cada tiempo duró hasta el último cambio en pantalla, leído con un mismo grabador de pantalla. En tres rondas fuimos cambiando qué app iba primero y usamos el tiempo central de cada tarea."
+    },
+    "orig:omnigraffle:perf.limits": {
+      "h": "cb53a6201cf2",
+      "t": "Graphviz Online no tiene ningún archivo que abrir, así que abrimos una dirección web que contiene el grafo. Para cambiar la etiqueta, escribimos una nueva en OmniGraffle y Excalidraw con el nodo ya seleccionado, y cambiamos una palabra del texto en Graphviz Online. La escritura cuenta en cada tiempo. Las líneas de Excalidraw no estaban unidas a sus cajas. OmniGraffle funcionó con una prueba gratuita ya activa, y las webs estaban en caché tras un turno de práctica."
+    },
+    "orig:omnigraffle:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "Cómo medimos los tiempos y cada ejecución"
+    },
+    "rev:graphviz:perf": {
+      "h": "418a4a11044a",
+      "t": "**Excalidraw fue el más rápido en el conjunto de nuestras tres tareas con diagramas de flujo.** Graphviz Online fue el que antes abrió el grafo, pero tardó más de cuatro veces que los otros dos en cambiar una etiqueta o sustituir el grafo. OmniGraffle fue el más lento al abrirlo."
     }
   }
 }

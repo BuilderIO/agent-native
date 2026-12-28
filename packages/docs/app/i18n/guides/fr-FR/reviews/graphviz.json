@@ -571,6 +571,30 @@
     "rev:graphviz:story:arrange.clip.alt": {
       "h": "c9546fc67fc1",
       "t": "Graphviz Online avec un diagramme d’itinéraires fictif à trois groupes en mise en page horizontale LR où double-cliquer LR et taper TB redessine les groupes à la verticale, puis annuler la saisie restaure la mise en page horizontale exacte"
+    },
+    "orig:omnigraffle:perf.summary": {
+      "h": "418a4a11044a",
+      "t": "**Excalidraw a été le plus rapide sur l’ensemble de nos trois tâches d’organigramme.** Graphviz Online a ouvert le graphe le plus vite, mais a mis plus de quatre fois plus de temps que les deux autres à modifier une étiquette ou à remplacer le graphe. OmniGraffle a été le plus lent à l’ouvrir."
+    },
+    "orig:omnigraffle:perf.scope": {
+      "h": "cd6454198007",
+      "t": "Trois tours par tâche · Mac · 28 décembre 2026"
+    },
+    "orig:omnigraffle:perf.method": {
+      "h": "5dd776d0d59d",
+      "t": "Le 28 décembre 2026, nous avons exécuté OmniGraffle 7.26.1, Excalidraw sur excalidraw.com et Graphviz Online sur un Mac mini doté d’une puce M1, de 16 Go de mémoire et de macOS 26.6.2, les deux sites dans Chrome 159. Les trois ont utilisé une grille de 300 nœuds et 450 connexions. Nous l’avons ouverte, avons modifié l’étiquette d’un nœud et l’avons remplacée par un second graphe de 300 nœuds. Chaque temps courait jusqu’au dernier changement à l’écran, relevé par un seul enregistreur d’écran. Sur trois tours, nous avons changé l’app qui passait en premier et retenu le temps médian de chaque tâche."
+    },
+    "orig:omnigraffle:perf.limits": {
+      "h": "cb53a6201cf2",
+      "t": "Graphviz Online n’a pas de fichier à ouvrir : nous avons donc ouvert une adresse web qui contient le graphe. Pour l’étiquette, nous en avons saisi une nouvelle dans OmniGraffle et Excalidraw, le nœud étant déjà sélectionné, et changé un mot du texte dans Graphviz Online. La saisie est comprise dans chaque temps. Les lignes d’Excalidraw n’étaient pas attachées à ses boîtes. OmniGraffle tournait avec un essai gratuit déjà actif, et les sites étaient en cache après un passage d’entraînement."
+    },
+    "orig:omnigraffle:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "Notre méthode de chronométrage et tous les essais"
+    },
+    "rev:graphviz:perf": {
+      "h": "418a4a11044a",
+      "t": "**Excalidraw a été le plus rapide sur l’ensemble de nos trois tâches d’organigramme.** Graphviz Online a ouvert le graphe le plus vite, mais a mis plus de quatre fois plus de temps que les deux autres à modifier une étiquette ou à remplacer le graphe. OmniGraffle a été le plus lent à l’ouvrir."
     }
   }
 }

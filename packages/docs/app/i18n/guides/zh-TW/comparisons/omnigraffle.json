@@ -740,23 +740,23 @@
       "h": "9b19e8f36645",
       "t": "Excalidraw 的速度評級來自我們與 tldraw 進行的座位圖測試。兩款編輯器都是在我們自製的測試頁面中離線運行，每張圖表有 3,240 個座位。OmniGraffle 未包含在該測試中。"
     },
-    "cmp:omnigraffle:trial.scope": {
+    "cmp:omnigraffle:add[0].scope": {
       "h": "8415a66a196a",
       "t": "Graphviz Online 和 Mermaid Live Editor 四項作業的中位時間，每項作業各三輪 · Linux · 2026 年 12 月 27 日"
     },
-    "cmp:omnigraffle:trial.summary": {
+    "cmp:omnigraffle:add[0].summary": {
       "h": "8580074bf5a5",
       "t": "**Mermaid Live Editor 在標籤變更或貼上取代整個圖表後，幾乎立即重新繪製了大型流程圖。** Graphviz Online 顯示這兩種變更都需要幾秒鐘。\n\nMermaid 開啟圖表的速度也較快。兩者儲存 PNG 都約需三分之一秒。"
     },
-    "cmp:omnigraffle:trial.method": {
+    "cmp:omnigraffle:add[0].method": {
       "h": "12ef4df101c5",
       "t": "2026 年 12 月 27 日，我們在一台 Linux 電腦（8 核心、30 GB 記憶體）上，以離線方式在 Chromium 156 中計時本機副本的 Graphviz Online 和 Mermaid Live Editor，未登入，每次應用程式操作都使用全新的空白設定檔。我們製作了一張包含 300 個節點和 450 條連接的流程圖，並以 DOT 和 Mermaid 文字各寫一份。開啟的時間計算從導覽開始，直到整張圖出現在畫面上為止。變更標籤的時間計算以鍵盤編輯一個節點名稱為準，直到新的圖面出現為止。更換的時間計算貼上另一張相同規模圖表的時間，直到該圖表繪製完成為止。匯出的時間計算按下下載後，直到 PNG 檔案完整為止，兩個編輯器都以 1,216 像素寬匯出。每次作業後，我們都檢查全部 300 個節點、450 條連接和標籤。每個應用程式每項作業有十分之一秒的寬限時間，不扣分，而且只有至少一個應用程式耗時一秒以上時，該項作業才列入計算。匯出作業在兩個應用程式中都不到一秒，因此不計入評分。我們在三輪測試中交替安排先使用哪個編輯器。兩個編輯器中的版面看起來不同。Graphviz Online 將圖表繪製成一條狹長的直欄，因此整張圖很難一眼看懂。這些評分只比較這兩個 Linux 編輯器。評分不涵蓋託管頁面、Excalidraw、draw.io 或 tldraw，也不與那些測試合併計算。"
     },
-    "cmp:omnigraffle:trial.gn[Graphviz Online]": {
+    "cmp:omnigraffle:add[0].gn[Graphviz Online]": {
       "h": "c269fd84207c",
       "t": "這個獨立的 Linux 測試僅比較 Graphviz Online 和 Mermaid Live Editor。評級不包括 draw.io、Excalidraw 或 tldraw。"
     },
-    "cmp:omnigraffle:trial.gn[Mermaid Live Editor]": {
+    "cmp:omnigraffle:add[0].gn[Mermaid Live Editor]": {
       "h": "c269fd84207c",
       "t": "這個獨立的 Linux 測試僅比較 Graphviz Online 和 Mermaid Live Editor。評級不包括 draw.io、Excalidraw 或 tldraw。"
     },
@@ -764,25 +764,53 @@
       "h": "4c8bde0c9645",
       "t": "Linux 結果是將 Graphviz Online 與 Mermaid Live Editor 進行比較。OmniGraffle 並未參加這次測試。"
     },
-    "cmp:omnigraffle:add[0].scope": {
+    "cmp:omnigraffle:add[1].scope": {
       "h": "77bb340d2881",
       "t": "每項工作三輪 · 2026 年 12 月 27 日"
     },
-    "cmp:omnigraffle:add[0].metric": {
+    "cmp:omnigraffle:add[1].metric": {
       "h": "9e7f6efbec66",
       "t": "在 Mac 上比較 OmniGraffle 與 Excalidraw"
     },
-    "cmp:omnigraffle:add[0].summary": {
+    "cmp:omnigraffle:add[1].summary": {
       "h": "99d2803fbad7",
       "t": "Excalidraw 在不到一秒內開啟了一張包含 2,400 個形狀的圖紙。OmniGraffle 光是顯示視窗就近十秒。在 OmniGraffle 中，複製 10,000 個形狀和刪除它們各需十秒以上，而在 Excalidraw 中各需不到一秒。"
     },
-    "cmp:omnigraffle:add[0].method": {
+    "cmp:omnigraffle:add[1].method": {
       "h": "1a68b0283caa",
       "t": "2026 年 12 月 27 日 · 我們在同一台執行 macOS 26.6.2 的 Mac 上，測試了 OmniGraffle 7.26.1 與 Chrome 159 中的 Excalidraw。離線前，我們先載入了 Excalidraw。我們使用各應用程式本身的格式製作相同的圖稿。兩個應用程式都已在執行中。由於我們無法錄製 OmniGraffle 的畫面，因此開啟計時在它的視窗出現時結束。對於 Excalidraw，我們則等到圖稿出現為止。這讓 OmniGraffle 享有先行一步的優勢。先前的一次測試中包含了啟動 OmniGraffle 的時間，因此我們重新測試了開啟作業。\n\n計時開始前，我們先選取全部 10,000 個形狀。我們從按下按鍵開始計時，直到形狀達到 20,000 個或畫布變空為止。我們檢查了 OmniGraffle 的選取狀態與 Excalidraw 的畫布。計時工具都已在執行，因此計時不包含指令碼啟動與等待時間。由於在 OmniGraffle 的練習測試中，僅按一個按鍵移動選取範圍會逾時，因此我們在第一輪開始前，將 Move 改為 Delete。由於兩個應用程式開始寫入檔案的時機不同，分別處於儲存對話框的不同階段，因此我們取消了 PNG 匯出測試。我們輪流讓不同應用程式先執行，並保留全部三輪的結果。Excalidraw 的 Delete 時間介於 144 至 191 ms 之間，差距為中位數的 32.4%。47 ms 的差異在我們 100 ms 的容許範圍內。"
     },
-    "cmp:omnigraffle:add[0].gn[OmniGraffle]": {
-      "h": "0431420570cf",
-      "t": "與 Excalidraw 的 Mac 比較中，OmniGraffle 的視窗一出現就開始計時。Graphviz Online 的結果來自另一個 Linux 比較。"
+    "cmp:omnigraffle:trial.summary": {
+      "h": "418a4a11044a",
+      "t": "**在三項流程圖工作中，Excalidraw 整體最快。** Graphviz Online 開啟節點圖最快，但修改標籤或替換節點圖所用時間是另外兩款的四倍以上。OmniGraffle 開啟最慢。"
+    },
+    "cmp:omnigraffle:trial.scope": {
+      "h": "cd6454198007",
+      "t": "每項工作三輪 · Mac · 2026年12月28日"
+    },
+    "cmp:omnigraffle:trial.method": {
+      "h": "287b18d5d8c0",
+      "t": "2026年12月28日，我們在一台配備 M1 晶片、16 GB 記憶體和 macOS 26.6.2 的 Mac mini 上執行 OmniGraffle 7.26.1、excalidraw.com 上的 Excalidraw 和 Graphviz Online，兩個網站使用 Chrome 159。三者都使用包含 300 個節點和 450 條連線的格狀圖。我們開啟它、修改一個節點的標籤，再替換為另一個 300 節點的圖。每項時間算到螢幕上最後一次變化，由同一個螢幕錄製工具讀取。三輪測試中輪換先執行的應用程式，每項工作取中間值。Graphviz Online 沒有可開啟的檔案，因此我們開啟一個帶有節點圖的網址。修改標籤時，在 OmniGraffle 和 Excalidraw 中先選好節點再輸入新標籤，在 Graphviz Online 中修改文字裡的一個詞。輸入時間計入各項時間。Excalidraw 的連線沒有繫結到方框上。OmniGraffle 使用已經開始的免費試用版，兩個網站在練習一次後已快取。"
+    },
+    "orig:omnigraffle:perf.summary": {
+      "h": "418a4a11044a",
+      "t": "**在三項流程圖工作中，Excalidraw 整體最快。** Graphviz Online 開啟節點圖最快，但修改標籤或替換節點圖所用時間是另外兩款的四倍以上。OmniGraffle 開啟最慢。"
+    },
+    "orig:omnigraffle:perf.scope": {
+      "h": "cd6454198007",
+      "t": "每項工作三輪 · Mac · 2026年12月28日"
+    },
+    "orig:omnigraffle:perf.method": {
+      "h": "5dd776d0d59d",
+      "t": "2026年12月28日，我們在一台配備 M1 晶片、16 GB 記憶體和 macOS 26.6.2 的 Mac mini 上執行 OmniGraffle 7.26.1、excalidraw.com 上的 Excalidraw 和 Graphviz Online，兩個網站使用 Chrome 159。三者都使用包含 300 個節點和 450 條連線的格狀圖。我們開啟它、修改一個節點的標籤，再替換為另一個 300 節點的圖。每項時間算到螢幕上最後一次變化，由同一個螢幕錄製工具讀取。三輪測試中輪換先執行的應用程式，每項工作取中間值。"
+    },
+    "orig:omnigraffle:perf.limits": {
+      "h": "cb53a6201cf2",
+      "t": "Graphviz Online 沒有可開啟的檔案，因此我們開啟一個帶有節點圖的網址。修改標籤時，在 OmniGraffle 和 Excalidraw 中先選好節點再輸入新標籤，在 Graphviz Online 中修改文字裡的一個詞。輸入時間計入各項時間。Excalidraw 的連線沒有繫結到方框上。OmniGraffle 使用已經開始的免費試用版，兩個網站在練習一次後已快取。"
+    },
+    "orig:omnigraffle:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "計時方式與每次測試結果"
     }
   }
 }

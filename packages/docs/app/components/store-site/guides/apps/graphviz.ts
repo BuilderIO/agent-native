@@ -10,10 +10,12 @@ import {
   graphvizExact,
   graphvizArrange,
 } from "../clips";
+import { omniTrioPerformance } from "../omnigraffle-performance";
 import type { AppGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const graphviz: AppGuide = {
+  performance: omniTrioPerformance.summary,
   id: "graphviz",
   name: "Graphviz Online",
   path: "/apps/reviews/graphviz/",
