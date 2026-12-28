@@ -30,7 +30,6 @@ import {
   officialStoreInstallItem,
   StoreInstallCount,
 } from "./store-install-count";
-import { useModCopy } from "./store-mods-copy";
 import { InterfaceGallery } from "./store-interface-gallery";
 import {
   listingCopy,
@@ -38,6 +37,7 @@ import {
   screenshotAlt,
   useListingCopy,
 } from "./store-listing-copy";
+import { useModCopy } from "./store-mods-copy";
 import { modsForApp } from "./store-mods-data";
 import { sourceLink, StoreActions } from "./store-open";
 import { listingGuides } from "./store-pages";
