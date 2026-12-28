@@ -28,6 +28,10 @@ describe("integration categories", () => {
     expect(uncategorized).toEqual([]);
   });
 
+  it("lists Atomic Mail under Productivity", () => {
+    expect(integrationCategory("atomicmail")).toBe("productivity");
+  });
+
   it("keeps a template's own preset on the page under Other", () => {
     expect(integrationCategory("acme-internal")).toBe("other");
   });

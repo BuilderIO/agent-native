@@ -7,6 +7,16 @@ import {
 } from "../src/app/eject/remote-mcp-presets.js";
 
 describe("ejected MCP preset UI", () => {
+  it("includes the Atomic Mail OAuth preset after ejection", () => {
+    expect(DEFAULT_MCP_INTEGRATIONS).toContainEqual(
+      expect.objectContaining({
+        id: "atomicmail",
+        url: "https://mcp.atomicmail.ai/mcp",
+        authMode: "oauth",
+      }),
+    );
+  });
+
   it("lets caller overrides win and injects the merged catalog into UI", () => {
     const github = DEFAULT_MCP_INTEGRATIONS.find(
       (integration) => integration.id === "github",
