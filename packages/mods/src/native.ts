@@ -605,10 +605,11 @@ function runningZed(profile: string) {
   const end = "/Contents/MacOS/my-editor";
   for (const line of list.stdout.split("\n")) {
     const match = /^\s*(\d+)\s+(.+)$/.exec(line);
-    const command = match?.[2];
+    if (!match) continue;
+    const command = match[2];
     if (command?.startsWith(built) && command.includes(end))
       return {
-        pid: Number(match![1]),
+        pid: Number(match[1]),
         executable: command.slice(0, command.indexOf(end) + end.length),
       };
   }
