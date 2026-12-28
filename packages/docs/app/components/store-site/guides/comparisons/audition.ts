@@ -252,7 +252,7 @@ export const audition: GuideData = {
     ],
     [
       "Can I use Audacity and SoundCraft together?",
-      "**Yes, and it’s a good pairing.** Clean each voice in Audacity, export it as WAV, then mix in SoundCraft. Check the voice level before adding music. Our SoundCraft WAV was already 3 dB quieter per channel than the mono recording, and FilmCraft kept that level.",
+      "**Yes, and it’s a good pairing.** Clean each voice in Audacity, export it as WAV, then mix in SoundCraft. Check the voice level before adding music. In SoundCraft’s web version (0.21.0), Bounce Mix turns a mono recording into stereo by default, 3 dB quieter on each side. FilmCraft kept that level. To keep the original level, select the clip and press Cmd+Shift+K. That exports the clip without your mix.",
       "What SoundCraft can open",
       "https://github.com/storytold/soundcraft/blob/main/docs/file-format-parity.md",
     ],
