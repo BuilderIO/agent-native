@@ -1,0 +1,349 @@
+diff --git a/apps/designcraft-web/src/main.rs b/apps/designcraft-web/src/main.rs
+index c478d88..086a98b 100644
+--- a/apps/designcraft-web/src/main.rs
++++ b/apps/designcraft-web/src/main.rs
+@@ -25,6 +25,12 @@
+ #[cfg(any(target_arch = "wasm32", test))]
+ mod browser_policy;
+ 
++#[cfg(target_arch = "wasm32")]
++use designcraft_ui_egui as picker_ui;
++#[cfg(target_arch = "wasm32")]
++#[path = "../../../crates/ui-egui/src/browser_picker.rs"]
++mod browser_picker;
++
+ #[cfg(target_arch = "wasm32")]
+ mod web;
+ 
+diff --git a/apps/designcraft-web/src/web.rs b/apps/designcraft-web/src/web.rs
+index f1eedc1..93b5efe 100644
+--- a/apps/designcraft-web/src/web.rs
++++ b/apps/designcraft-web/src/web.rs
+@@ -367,6 +367,11 @@ struct WebShell {
+ 
+ impl eframe::App for WebShell {
+     fn logic(&mut self, ctx: &egui::Context, _frame: &mut eframe::Frame) {
++        if let Some(finish) = self.app.services.file_window.finish()
++            && let Err(error) = finish(&mut self.app)
++        {
++            self.app.status(error);
++        }
+         let graphics = self.graphics.clone();
+         let errors = std::mem::take(&mut *self.read_errors.lock().unwrap_or_else(|e| e.into_inner()));
+         if let Some(error) = errors.into_iter().last() {
+@@ -445,6 +450,7 @@ impl eframe::App for WebShell {
+ 
+     fn ui(&mut self, ui: &mut egui::Ui, _frame: &mut eframe::Frame) {
+         let _ = self.graphics.run_if_healthy(|| self.app.ui(ui));
++        crate::browser_picker::show(&mut self.app.services.file_window, ui.ctx());
+     }
+ 
+     fn as_any_mut(&mut self) -> Option<&mut dyn std::any::Any> {
+diff --git a/crates/engine/src/cmd/book.rs b/crates/engine/src/cmd/book.rs
+index c24aeae..c674795 100644
+--- a/crates/engine/src/cmd/book.rs
++++ b/crates/engine/src/cmd/book.rs
+@@ -295,7 +295,7 @@ pub fn specs() -> Vec<CommandSpec> {
+             #[cfg(not(target_arch = "wasm32"))]
+             let text = crate::io::read_to_string(&path).map_err(EngineError::Other)?;
+             #[cfg(target_arch = "wasm32")]
+-            let text = String::new();
++            let text = str_param(p, "text").ok_or_else(|| bad("book.open", "Choose a DesignCraft book."))?.to_owned();
+             let mut b: Book = serde_json::from_str(&text).map_err(|e| bad("book.open", format!("not a book: {e}")))?;
+             b.path = path;
+             let n = b.documents.len();
+diff --git a/crates/engine/src/cmd/colorsettings.rs b/crates/engine/src/cmd/colorsettings.rs
+index fc1d062..55ad9c1 100644
+--- a/crates/engine/src/cmd/colorsettings.rs
++++ b/crates/engine/src/cmd/colorsettings.rs
+@@ -42,6 +42,12 @@ pub fn specs() -> Vec<CommandSpec> {
+             |_s, p| set(p)
+         ),
+         cmd!(noundo "color.loadProfile", "Load Profile…", [], None, "{path} — an ICC profile (.icc/.icm) to use as a working space or proof target", always, |_s, p| {
++            #[cfg(target_arch = "wasm32")]
++            if let Some(encoded) = str_param(p, "base64") {
++                let bytes = crate::cmd::base64_decode(encoded);
++                let info = cms::register_icc(&bytes, None).map_err(|e| bad("color.loadProfile", e.to_string()))?;
++                return Ok(json!(info));
++            }
+             let path = str_param(p, "path").ok_or_else(|| bad("color.loadProfile", "`path` required"))?;
+             #[cfg(not(target_arch = "wasm32"))]
+             {
+diff --git a/crates/engine/src/cmd/export/formats.rs b/crates/engine/src/cmd/export/formats.rs
+index 8828f00..c20e722 100644
+--- a/crates/engine/src/cmd/export/formats.rs
++++ b/crates/engine/src/cmd/export/formats.rs
+@@ -286,12 +286,14 @@ pub(super) fn export_epub(s: &mut Session, p: &Value) -> Result<Value> {
+     let ropts = designcraft_render::RenderOptions { printing_only: true, ..Default::default() };
+     let mut warnings: Vec<String> = Vec::new();
+     // A cover image file (PNG or JPEG), else the first page rendered when `cover` asks for it.
+-    let cover = match p.get("coverImage").and_then(Value::as_str).filter(|_| !fixed) {
++    let cover = if let Some(bytes) = p.get("coverBytes").and_then(Value::as_str).filter(|_| !fixed) {
++        Some(crate::cmd::base64_decode(bytes))
++    } else { match p.get("coverImage").and_then(Value::as_str).filter(|_| !fixed) {
+         Some(path) => {
+             Some(crate::cmd::datamerge::read_path_capped(path, crate::cmd::datamerge::MAX_IMAGE_FILE_BYTES).map_err(crate::EngineError::Other)?)
+         }
+         None => (want_cover && !fixed).then(|| rr.render_page(&st.doc, &s.cache, 0, 2.0, false, &ropts).map(|img| img.to_png())).flatten(),
+-    };
++    }    };
+     if let Some(c) = &cover
+         && !(c.starts_with(b"\x89PNG") || c.starts_with(&[0xFF, 0xD8, 0xFF]))
+     {
+diff --git a/crates/ui-egui/src/app/file_dialogs.rs b/crates/ui-egui/src/app/file_dialogs.rs
+index 9d4db1b..6b5d573 100644
+--- a/crates/ui-egui/src/app/file_dialogs.rs
++++ b/crates/ui-egui/src/app/file_dialogs.rs
+@@ -102,6 +102,20 @@ impl DesignApp {
+     /// Ask for a file to open for `purpose` (`open`, `place`, `relink`…: it sets the file types).
+     /// `then` runs with its path on a later frame; Cancel runs nothing.
+     #[track_caller]
++    #[cfg(target_arch = "wasm32")]
++    pub(crate) fn pick_bytes(&mut self, purpose: &str, bound: Bound,
++        apply: impl FnOnce(&mut DesignApp, String, Vec<u8>) -> Result<Value, String> + 'static,
++    ) -> Result<Value, String> {
++        let target = self.session.active().map(|doc| doc.uid);
++        self.services.file_window.ask(open_filters(purpose)[0].extensions, 128 << 20, move |app, name, bytes| {
++            if bound == Bound::Document && app.session.active().map(|doc| doc.uid) != target {
++                return Err("Return to the original document and choose the file again.".into());
++            }
++            apply(app, name, bytes).map(|_| ())
++        });
++        Ok(Value::Null)
++    }
++
+     pub(crate) fn ask_open(
+         &mut self,
+         purpose: &str,
+@@ -119,8 +133,64 @@ impl DesignApp {
+         }
+         #[cfg(target_arch = "wasm32")]
+         {
+-            let _ = (purpose, bound, then);
+-            Err(NO_PICKER.into())
++            match purpose {
++                "dataMerge" => self.pick_bytes(purpose, bound, |app, name, bytes| {
++                    app.run("data.source.select", json!({"name": name, "bytes": designcraft_engine::cmd::base64_encode(&bytes)}))
++                }),
++                "library" => self.pick_bytes(purpose, bound, |app, _, bytes| {
++                    let text = String::from_utf8(bytes).map_err(|_| "Choose a DesignCraft library.")?;
++                    app.run("library.open", json!({"json": text}))
++                }),
++                "xml" | "dtd" => {
++                    let id = if purpose == "xml" { "file.importXml" } else { "xml.loadDtd" };
++                    self.pick_bytes(purpose, bound, move |app, _, bytes| {
++                        let text = String::from_utf8(bytes).map_err(|_| "Choose a UTF-8 text file.")?;
++                        app.run(id, json!({"text": text}))
++                    })
++                }
++                "place" => self.pick_bytes("relink", bound, |app, name, bytes| {
++                    app.run("media.options", json!({"poster": {"name": name, "base64": designcraft_engine::cmd::base64_encode(&bytes)}}))
++                }),
++                "book" => self.pick_bytes(purpose, bound, |app, name, bytes| {
++                    let text = String::from_utf8(bytes).map_err(|_| "Choose a DesignCraft book.")?;
++                    app.run("book.open", json!({"path": name, "text": text}))
++                }),
++                "open" => self.pick_bytes("chapter", bound, |app, name, bytes| {
++                    let mut book = app.session.book.clone().ok_or("Open a book first.")?;
++                    designcraft_engine::cmd::from_bytes(&bytes).map_err(|e| e.to_string())?;
++                    book.documents.push(name);
++                    let data = serde_json::to_vec_pretty(&book).map_err(|e| e.to_string())?;
++                    app.services.download.as_mut().ok_or("Could not save the updated book.")?(&book.path, &data)?;
++                    app.session.book = Some(book);
++                    Ok(Value::Null)
++                }),
++                "coverImage" => self.pick_bytes(purpose, bound, |app, name, bytes| {
++                    if designcraft_render::image_size(&bytes).is_none() {
++                        return Err("Choose a PNG or JPEG image.".into());
++                    }
++                    if let Some(dialog) = app.ui.dialog.as_mut().filter(|d| d.id == "epubExport") {
++                        dialog.fields.insert("coverImage".into(), json!(name));
++                        dialog.fields.insert("pickedCover".into(), json!(name));
++                        dialog.fields.insert("coverBytes".into(), json!(designcraft_engine::cmd::base64_encode(&bytes)));
++                    }
++                    Ok(Value::Null)
++                }),
++                "icc" => self.pick_bytes(purpose, bound, |app, _, bytes| {
++                    app.run("color.loadProfile", json!({"base64": designcraft_engine::cmd::base64_encode(&bytes)}))?;
++                    let settings = app.session.execute("color.settings", &json!({})).map_err(|e| e.to_string())?;
++                    if let Some(dialog) = app.ui.dialog.as_mut().filter(|d| d.id == "colorSettings") {
++                        dialog.fields.insert("profiles".into(), settings["profiles"].clone());
++                    }
++                    Ok(Value::Null)
++                }),
++                "script" => self.pick_bytes(purpose, bound, move |app, name, bytes| {
++                    let previous = app.services.read.replace(Box::new(move |_| Ok(bytes.clone())));
++                    let result = then(app, name);
++                    app.services.read = previous;
++                    result
++                }),
++                _ => Err("This file needs the desktop edition of DesignCraft.".into()),
++            }
+         }
+     }
+ 
+@@ -386,18 +456,16 @@ fn folder_of(path: &str) -> Option<std::path::PathBuf> {
+ }
+ 
+ /// One file-type row in an open dialog.
+-#[cfg(not(target_arch = "wasm32"))]
+ struct OpenFilter {
+     name: &'static str,
+     extensions: &'static [&'static str],
+ }
+ 
+-#[cfg(not(target_arch = "wasm32"))]
+ const GRAPHICS: &[&str] = &["png", "jpg", "jpeg", "gif", "webp", "tif", "tiff", "bmp", "psd", "svg", "pdf", "ai", "eps"];
+ 
+-#[cfg(not(target_arch = "wasm32"))]
+ fn open_filters(purpose: &str) -> &'static [OpenFilter] {
+     match purpose {
++        "chapter" => &[OpenFilter { name: "DesignCraft", extensions: &["designcraft"] }],
+         "swatches" => &[OpenFilter { name: "Swatch Exchange (ASE)", extensions: &["ase"] }],
+         "script" => &[OpenFilter { name: "Script", extensions: &["dcscript", "txt", "json"] }],
+         "shortcuts" => &[OpenFilter { name: "Shortcut set (JSON, InDesign text)", extensions: &["json", "txt"] }],
+@@ -460,7 +528,6 @@ fn open_filters(purpose: &str) -> &'static [OpenFilter] {
+ 
+ /// The "All files" pattern. The macOS panel merges every filter into one list of allowed types,
+ /// which takes type identifiers as well as extensions: `public.data` admits any file.
+-#[cfg(not(target_arch = "wasm32"))]
+ const ALL_FILES: &str = if cfg!(target_os = "macos") { "public.data" } else { "*" };
+ 
+ /// The extension of the file name a save dialog suggests (`Brochure.designcraft`), if it has one.
+diff --git a/crates/ui-egui/src/dialogs.rs b/crates/ui-egui/src/dialogs.rs
+index 9476c3f..341a50b 100644
+--- a/crates/ui-egui/src/dialogs.rs
++++ b/crates/ui-egui/src/dialogs.rs
+@@ -5433,7 +5433,13 @@ fn confirm_part3(app: &mut DesignApp, d: Dialog) -> Result<Value, String> {
+             // A cover image file named in the dialog; empty, the first page is the cover.
+             let cover = d.s("coverImage");
+             let cover = cover.trim();
+-            let params = if cover.is_empty() { json!({}) } else { json!({"coverImage": cover}) };
++            let params = if cover.is_empty() {
++                json!({})
++            } else if d.s("pickedCover") == cover {
++                json!({"coverBytes": d.fields.get("coverBytes")})
++            } else {
++                json!({"coverImage": cover})
++            };
+             crate::menus::export_epub(app, &params)
+         }
+         "pdfExport" => {
+@@ -5715,10 +5721,13 @@ fn confirm_part5(app: &mut DesignApp, d: Dialog) -> Result<Value, String> {
+                 json!({"path": d.s("path"), "paragraph": checked("paragraph"), "character": checked("character"), "conflicts": d.s("conflicts")}),
+             )
+         }
+-        "importOptions" => app.open_file(
+-            "file.place",
+-            json!({"path": d.s("path"), "removeStyles": d.b("removeStyles"), "styleConflicts": d.s("styleConflicts"), "styleMap": d.fields.get("map").cloned().unwrap_or(json!({}))}),
+-        ),
++        "importOptions" => {
++            let mut source = d.fields.get("source").cloned().unwrap_or_else(|| json!({"path": d.s("path")}));
++            source["removeStyles"] = json!(d.b("removeStyles"));
++            source["styleConflicts"] = json!(d.s("styleConflicts"));
++            source["styleMap"] = d.fields.get("map").cloned().unwrap_or(json!({}));
++            app.open_file("file.place", source)
++        }
+         "fittingOptions" => {
+             let m = |k: &str| d.m(k).unwrap_or(0.0);
+             app.run(
+diff --git a/crates/ui-egui/src/lib.rs b/crates/ui-egui/src/lib.rs
+index b1dfc70..fda603d 100644
+--- a/crates/ui-egui/src/lib.rs
++++ b/crates/ui-egui/src/lib.rs
+@@ -15,6 +15,9 @@ pub const UPDATE_APP: craft_update::app::App = craft_update::app::App {
+     ..craft_update::suite::DESIGNCRAFT
+ };
+ 
++#[cfg(any(target_arch = "wasm32", test))]
++pub mod file_window;
++
+ pub mod about;
+ pub mod canvas;
+ pub mod channel;
+diff --git a/crates/ui-egui/src/menus/run.rs b/crates/ui-egui/src/menus/run.rs
+index cce87f5..d5499a6 100644
+--- a/crates/ui-egui/src/menus/run.rs
++++ b/crates/ui-egui/src/menus/run.rs
+@@ -40,7 +40,27 @@ fn toggle_tabs_panel(app: &mut DesignApp) {
+ /// chosen file under `key`.
+ #[track_caller]
+ fn rerun_with_path(app: &mut DesignApp, purpose: &str, id: &str, p: &Value, key: &'static str) -> Result<Value, String> {
++    #[cfg(target_arch = "wasm32")]
++    {
++        let cell = id == "app.graphicCell";
++        return app.pick_bytes(if cell { "relink" } else { purpose }, Bound::Document, move |app, name, bytes| {
++            let source = json!({"name": name, "base64": designcraft_engine::cmd::base64_encode(&bytes)});
++            if cell {
++                return app.run("table.placeGraphic", source);
++            }
++            if !matches!(craft_file_formats::detect(&name, &bytes), Some(craft_file_formats::Format::Docx | craft_file_formats::Format::Rtf)) {
++                return app.place_file(source);
++            }
++            let info = app.run("place.styles", source.clone())?;
++            app.ui.dialog = Some(crate::dialogs::Dialog::new("importOptions",
++                json!({"source": source, "path": name, "styles": info["paragraph"], "charStyles": info["character"],
++                    "conflicts": info["conflicts"], "styleConflicts": "useExisting", "removeStyles": false, "map": {}})));
++            Ok(Value::Null)
++        });
++    }
++    #[cfg(not(target_arch = "wasm32"))]
+     let (id, p) = (id.to_string(), p.clone());
++    #[cfg(not(target_arch = "wasm32"))]
+     app.ask_open(purpose, Bound::Document, move |app, path| run_ui(app, &id, &with_path(&p, key, path)).unwrap_or(Ok(Value::Null)))
+ }
+ 
+diff --git a/crates/ui-egui/src/panels/datamerge.rs b/crates/ui-egui/src/panels/datamerge.rs
+index 8920698..60ba446 100644
+--- a/crates/ui-egui/src/panels/datamerge.rs
++++ b/crates/ui-egui/src/panels/datamerge.rs
+@@ -31,6 +31,9 @@ pub fn show(app: &mut DesignApp, ui: &mut egui::Ui) {
+         }
+         let has_source = source_name.is_some();
+         if ui.add_enabled(has_source, egui::Button::new(w(ui, &lang, "Update"))).clicked() {
++            #[cfg(target_arch = "wasm32")]
++            select_source(app);
++            #[cfg(not(target_arch = "wasm32"))]
+             let _ = app.run("data.source.update", json!({}));
+         }
+         if ui.add_enabled(has_source, egui::Button::new(w(ui, &lang, "Remove"))).clicked() {
+@@ -39,9 +42,6 @@ pub fn show(app: &mut DesignApp, ui: &mut egui::Ui) {
+     });
+     ui.separator();
+ 
+-    if fields.is_empty() {
+-        dim(ui, &t, &lang, "Pass csv, rows, or bytes from the control channel.");
+-    }
+     for field in &fields {
+         let name = field["name"].as_str().unwrap_or("").to_string();
+         let kind = field["kind"].as_str().unwrap_or("text").to_string();
+@@ -187,12 +187,10 @@ pub fn show(app: &mut DesignApp, ui: &mut egui::Ui) {
+ }
+ 
+ fn select_source(app: &mut DesignApp) {
+-    let asked = app.ask_open("dataMerge", Bound::Document, |app, path| {
+-        let _ = app.run("data.source.select", json!({"path": path}));
+-        Ok(Value::Null)
+-    });
+-    if asked.is_err() {
+-        app.status(tr(&app.ui.language, "Pass csv, rows, or bytes from the control channel."));
++    if let Err(error) = app.ask_open("dataMerge", Bound::Document, |app, path| {
++        app.run("data.source.select", json!({"path": path}))
++    }) {
++        app.status(error);
+     }
+ }
+ 
+diff --git a/crates/ui-egui/src/services.rs b/crates/ui-egui/src/services.rs
+index 8fe521a..265d79f 100644
+--- a/crates/ui-egui/src/services.rs
++++ b/crates/ui-egui/src/services.rs
+@@ -57,6 +57,8 @@ pub type Inbox = std::sync::Arc<std::sync::Mutex<Vec<ImportedFile>>>;
+ /// app asks for them itself and the host shows them (`DesignApp::show_file_dialogs`).
+ #[derive(Default)]
+ pub struct Services {
++    #[cfg(target_arch = "wasm32")]
++    pub file_window: crate::file_window::FileWindow<crate::DesignApp>,
+     pub read: Option<ReadFn>,
+     pub write: Option<WriteFn>,
+     /// Asynchronous open dialog for a purpose (`open`, `place`); the chosen file arrives later
