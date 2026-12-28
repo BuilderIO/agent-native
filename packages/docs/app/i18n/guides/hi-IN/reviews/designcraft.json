@@ -506,7 +506,7 @@
     },
     "rev:designcraft:story:print-pdf.clip.alt": {
       "h": "9306a3a3c589",
-      "t": "DesignCraft web app के export dialog में Commercial Printing preset के साथ जहां PDF/X Standard शुरुआत में None पर सेट होता है और PDF/X-4 चुनने से Preset label Custom में बदल जाता है, फिर Cancel dialog बंद करता है बिना export किए"
+      "t": "DesignCraft वेब ऐप के एक्सपोर्ट डायलॉग में Commercial Printing प्रीसेट के साथ जहां PDF/X Standard शुरुआत में None पर सेट होता है, PDF/X-4 चुनने से Preset लेबल बदलकर Custom हो जाता है, और फिर Cancel बिना एक्सपोर्ट किए डायलॉग बंद कर देता है"
     }
   }
 }

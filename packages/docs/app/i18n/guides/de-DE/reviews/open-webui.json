@@ -722,7 +722,7 @@
     },
     "rev:open-webui:story:extra-setup.clip.alt": {
       "h": "436d70387991",
-      "t": "Open WebUI 0.14.3 Admin-Einstellungen Web Search Seite in einer isolierten Instanz, bei der das Einschalten von Enable Web Search die Web Search Confirmation-Umschaltung, den geschlossenen Web Search Engine-Auswahlfeld, Search Limits und Domain Filter List zeigt, dann schaltet Ausschalten sie wieder aus, ohne API-Schlüssel einzugeben, ohne Engine zu wählen und ohne Suche auszuführen"
+      "t": "Web-Search-Seite in den Admin Settings von Open WebUI 0.14.3 in einer isolierten Instanz, auf der das Einschalten von Enable Web Search den Schalter Web Search Confirmation, das geschlossene Auswahlfeld Web Search Engine, Search Limits und Domain Filter List einblendet und das erneute Ausschalten sie wieder ausblendet, ohne API-Schlüssel einzugeben, eine Engine auszuwählen oder eine Suche auszuführen"
     }
   }
 }
