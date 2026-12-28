@@ -3337,3 +3337,8 @@ guides/illustrator/svgedit-ungroup-and-curves-clip.mp4
 guides/illustrator/svgedit-ungroup-and-curves-clip.webp
   Recorded in SVG-Edit 7.5.0 (MIT) ungrouping a made-up Trail Camp campfire badge, reshaping the outer flame's top curve node, and restoring and regrouping it; trimmed static pauses.
   https://github.com/SVG-Edit/svgedit
+
+guides/stackedit/stackedit-live-preview-clip.mp4
+guides/stackedit/stackedit-live-preview-clip.webp
+  Recorded in StackEdit hosted web editor (Apache-2.0) signed out, typing Markdown on the left while the live preview updates on the right, then restoring the start; trimmed static pauses.
+  https://github.com/benweet/stackedit
