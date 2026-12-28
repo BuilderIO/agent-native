@@ -3768,3 +3768,7 @@ guides/vectorcraft/vectorcraft-cyan-detail.webp
 
 guides/google-chrome/brave-import-chrome.webp
   Brave on Linux showing import options for a fictional Google Chrome Fieldnotes profile.
+
+guides/kdenlive/kdenlive-color-wheels.mp4
+guides/kdenlive/kdenlive-color-wheels.webp
+  Kdenlive with a synthetic preview clip; sped up slightly from stepped captures.

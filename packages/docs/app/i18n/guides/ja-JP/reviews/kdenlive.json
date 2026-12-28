@@ -639,6 +639,10 @@
     "rev:kdenlive:story:can-you-trust-kdenlive-with-an-important-project.clip.alt": {
       "h": "aa3f26cf1702",
       "t": "ビデオトラック V1 に並んだデモクリップ3本の Kdenlive で、中央のクリップを削除するとタイムラインに空白が残り、Undo を押すとクリップが復元されタイムラインの先頭に戻ります"
+    },
+    "rev:kdenlive:story:can-kdenlive-do-serious-color-work.clip.alt": {
+      "h": "5273dbd57281",
+      "t": "Kdenlive の Lift/Gamma/Gain エフェクトで Gamma カラーホイールをドラッグすると、合成プレビュークリップが暖かいマゼンタに寄り、その後スムーズにニュートラルに戻ります"
     }
   }
 }

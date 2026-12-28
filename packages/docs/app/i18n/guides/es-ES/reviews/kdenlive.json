@@ -639,6 +639,10 @@
     "rev:kdenlive:story:can-you-trust-kdenlive-with-an-important-project.clip.alt": {
       "h": "aa3f26cf1702",
       "t": "Kdenlive con tres clips de demostración alineados en la pista de vídeo V1 donde borrar el clip central deja un hueco abierto en la línea de tiempo, y luego pulsar Undo restaura el clip y vuelve al principio de la línea de tiempo"
+    },
+    "rev:kdenlive:story:can-kdenlive-do-serious-color-work.clip.alt": {
+      "h": "5273dbd57281",
+      "t": "En el efecto Lift/Gamma/Gain de Kdenlive, arrastrar la rueda de color Gamma desplaza el clip de vista previa sintético hacia un magenta cálido antes de volver suavemente al neutro"
     }
   }
 }

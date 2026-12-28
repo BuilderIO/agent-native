@@ -639,6 +639,10 @@
     "rev:kdenlive:story:can-you-trust-kdenlive-with-an-important-project.clip.alt": {
       "h": "aa3f26cf1702",
       "t": "Kdenlive 的视频轨道 V1 上排着三个演示片段，删除中间的片段会在时间线上留下空缺，然后按 Undo 恢复该片段并回到时间线开头"
+    },
+    "rev:kdenlive:story:can-kdenlive-do-serious-color-work.clip.alt": {
+      "h": "5273dbd57281",
+      "t": "在 Kdenlive 的 Lift/Gamma/Gain 效果中，拖动 Gamma 色轮会将合成预览片段推向暖品红色，随后平滑地恢复中性"
     }
   }
 }
