@@ -333,8 +333,8 @@
       "t": "Können Sie ein Video für TikTok und YouTube erstellen?"
     },
     "rev:concat:story:vertical-video.body": {
-      "h": "2ac12d1f85df",
-      "t": "**Ja, aber rechne damit, Einstellung für Einstellung neu zu rahmen.** Weite und vertikale Clips müssen vergrößert oder mit keyframed Zoom und Schwenk versehen werden, um schwarze Balken zu vermeiden und das Motiv im Bild zu halten.\n\nWir haben den Export von echtem Handymaterial oder einer breiten Version nicht ausprobiert; unser vertikaler Export verwendete animierte Fotos."
+      "h": "feb5981c2b2f",
+      "t": "**Ja, aber rechne damit, Einstellung für Einstellung neu zu rahmen.** Weite und vertikale Clips müssen vergrößert oder mit keyframed Zoom und Schwenk versehen werden, um schwarze Balken zu vermeiden und das Motiv im Bild zu halten.\n\nFür unseren Hochformat-Export haben wir animierte Fotos verwendet. In einem separaten Projekt haben wir die MCP-Tools von Concat genutzt, um ein Breitbildvideo mit bewegtem Bild-im-Bild zu exportieren. Dasselbe Projekt haben wir nicht in beiden Formaten exportiert, und echte Handyaufnahmen haben wir nicht ausprobiert."
     },
     "rev:concat:story:vertical-video.img[0].alt": {
       "h": "f5648d129376",

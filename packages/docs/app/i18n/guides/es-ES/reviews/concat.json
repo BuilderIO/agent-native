@@ -333,8 +333,8 @@
       "t": "¿Puedes hacer un vídeo para TikTok y YouTube?"
     },
     "rev:concat:story:vertical-video.body": {
-      "h": "2ac12d1f85df",
-      "t": "**Sí, pero espera tener que reencuadrar plano a plano.** Los clips anchos y verticales necesitan ampliarse o aplicar zoom y panorámica con fotogramas clave para evitar barras negras y mantener el sujeto en cuadro.\n\nNo hemos probado exportar metraje real de teléfono ni una versión ancha; nuestra exportación vertical usó fotos animadas."
+      "h": "feb5981c2b2f",
+      "t": "**Sí, pero espera tener que reencuadrar plano a plano.** Los clips anchos y verticales necesitan ampliarse o aplicar zoom y panorámica con fotogramas clave para evitar barras negras y mantener el sujeto en cuadro.\n\nNuestra exportación vertical usó fotos animadas. En un proyecto aparte, usamos las herramientas MCP de Concat para exportar un vídeo panorámico con un recuadro en movimiento. No hemos exportado el mismo proyecto en ambos formatos ni probado grabaciones reales de teléfono."
     },
     "rev:concat:story:vertical-video.img[0].alt": {
       "h": "f5648d129376",

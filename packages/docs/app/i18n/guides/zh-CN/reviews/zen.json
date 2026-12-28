@@ -121,8 +121,8 @@
       "t": "显示了它会跳过哪些标签页。"
     },
     "rev:zen:method[1][0]": {
-      "h": "56496bea330e",
-      "t": "上次更新于 December 2026。本评测针对 Mac 版 Zen 1.27.1b。"
+      "h": "05860a81cc37",
+      "t": "上次更新于 December 2026。本评测针对 Mac 版 Zen 1.27.1b。 在 Mac 上的 Zen 1.28b 中，我们使用脚本创建了一个空间和一条匹配网址部分内容的规则。我们检查了链接在何处打开，但没有通过“设置”来配置该规则。我们无法确认在页面内点击不匹配的链接会发生什么。Studio 图片是另一个单独示例。"
     },
     "rev:zen:method[2][0]": {
       "h": "51b512f47b70",
@@ -281,8 +281,8 @@
       "t": "您选择网址的一部分，以及匹配的链接应在哪个空间打开。"
     },
     "rev:zen:story:links-in-the-right-space.b[3].t[0]": {
-      "h": "7786a5e5d8e9",
-      "t": "我们尚未在所评测的版本中检查这一点。"
+      "h": "338d97a472c9",
+      "t": "在 Mac 上的 Zen 1.28b 中，点击页面上匹配的链接会切换到选定的空间。从 Zen 外部打开同一个链接会在该空间的后台添加一个标签页。不匹配的外部链接则在单独的小窗口中打开。"
     },
     "rev:zen:story:links-in-the-right-space.credit[0]": {
       "h": "c707ee4ecc24",
@@ -465,8 +465,8 @@
       "t": "Zen 将此功能称为 Glance。"
     },
     "rev:zen:note:links-that-open-in-the-right-space": {
-      "h": "07a998cef636",
-      "t": "Zen 介绍了将网站发送到指定空间的功能，类似于 Arc 的 Air Traffic Control。"
+      "h": "1e5f562df561",
+      "t": "在 Mac 上的 Zen 1.28b 中，点击匹配的链接会切换到选定的空间。"
     },
     "rev:zen:note:change-how-a-site-looks": {
       "h": "858a8781abd2",

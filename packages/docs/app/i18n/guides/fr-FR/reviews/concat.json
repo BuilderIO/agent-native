@@ -333,8 +333,8 @@
       "t": "Peut-on créer une vidéo pour TikTok et YouTube ?"
     },
     "rev:concat:story:vertical-video.body": {
-      "h": "2ac12d1f85df",
-      "t": "**Oui, mais attendez-vous à recadrer plan par plan.** Les clips larges et verticaux doivent être agrandis ou zoomés et déplacés par images clés pour éviter les barres noires et garder le sujet dans le cadre.\n\nNous n'avons pas essayé d'exporter de vraies images de téléphone ni une version large ; notre export vertical utilisait des photos animées."
+      "h": "feb5981c2b2f",
+      "t": "**Oui, mais attendez-vous à recadrer plan par plan.** Les clips larges et verticaux doivent être agrandis ou zoomés et déplacés par images clés pour éviter les barres noires et garder le sujet dans le cadre.\n\nNotre export vertical utilisait des photos animées. Dans un projet distinct, nous avons utilisé les outils MCP de Concat pour exporter une vidéo large avec une incrustation en mouvement. Nous n’avons pas exporté le même projet dans les deux formats ni essayé de vraies séquences filmées au téléphone."
     },
     "rev:concat:story:vertical-video.img[0].alt": {
       "h": "f5648d129376",

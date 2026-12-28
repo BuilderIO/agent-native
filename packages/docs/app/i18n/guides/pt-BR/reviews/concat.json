@@ -333,8 +333,8 @@
       "t": "Você consegue criar um vídeo para o TikTok e o YouTube?"
     },
     "rev:concat:story:vertical-video.body": {
-      "h": "2ac12d1f85df",
-      "t": "**Sim, mas espere enquadrar cena por cena.** Clipes horizontais e verticais precisam de ampliação ou zoom e panorâmica com keyframes para evitar barras pretas e manter o assunto em vista.\n\nNão tentamos exportar gravações reais de celular nem uma versão horizontal; nossa exportação vertical usou fotos animadas."
+      "h": "feb5981c2b2f",
+      "t": "**Sim, mas espere enquadrar cena por cena.** Clipes horizontais e verticais precisam de ampliação ou zoom e panorâmica com keyframes para evitar barras pretas e manter o assunto em vista.\n\nNossa exportação vertical usou fotos animadas. Em um projeto separado, usamos as ferramentas MCP do Concat para exportar um vídeo widescreen com um quadro inserido em movimento. Não exportamos o mesmo projeto nos dois formatos nem testamos filmagens reais de celular."
     },
     "rev:concat:story:vertical-video.img[0].alt": {
       "h": "f5648d129376",

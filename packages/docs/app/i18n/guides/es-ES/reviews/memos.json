@@ -37,8 +37,8 @@
       "t": "Funciones"
     },
     "rev:memos:tradeoff": {
-      "h": "02f753e703dc",
-      "t": "**Apple Notes es mejor para tomar notas a mano y en papel.** Le permite escanear una página y escribir directamente en una nota. No encontramos ningún escáner integrado en la documentación de Memos.\n\nMemos le permite adjuntar una foto y dibujar sobre ella, o hacer un boceto aparte. No hemos probado las herramientas de dibujo."
+      "h": "3cc25049adaf",
+      "t": "**Apple Notes es mejor para tomar notas a mano y en papel.** Le permite escanear una página y escribir directamente en una nota. No encontramos ningún escáner integrado en la documentación de Memos.\n\nMemos abre un lienzo separado para dibujar. Cuando anotamos una imagen adjunta, Memos conservó el original junto a la copia anotada."
     },
     "rev:memos:takeaway": {
       "h": "6f88293b0e63",
@@ -97,8 +97,8 @@
       "t": "Confirmamos dos actualizaciones de Apple Notes en Mac, pero no pudimos saber si Notes cambió en otros cinco meses."
     },
     "rev:memos:method[2][0]": {
-      "h": "4ffd84393340",
-      "t": "Para Memos 26.11.3 consultamos su documentación, el código publicado y las opiniones de los usuarios. Probamos a importar archivos en Apple Notes y creamos una lista de comprobación de ejemplo en un Mac. También usamos "
+      "h": "110e9520528c",
+      "t": "En Memos 26.11.3 en Linux, dibujamos un boceto y anotamos una imagen adjunta en el navegador. Tras iniciar sesión de nuevo en una sesión limpia del navegador, pudimos volver a abrir ambos para editarlos con nuestros trazos intactos. No probamos un lápiz óptico ni un dispositivo móvil. También consultamos la documentación, el código publicado y las opiniones de los usuarios de Memos. Probamos a importar archivos en Apple Notes y creamos una lista de comprobación de ejemplo en un Mac. También usamos "
     },
     "rev:memos:method[2][1]": {
       "h": "6446d3df08f0",
@@ -269,8 +269,8 @@
       "t": "¿Memos puede escanear papel o tomar notas a mano?"
     },
     "rev:memos:qa[4][1]": {
-      "h": "2b91951769aa",
-      "t": "**Para escanear y escribir a mano directamente en una nota, usa Apple Notes.** Memos permite adjuntar una foto, marcarla o hacer un dibujo aparte, aunque no hemos probado sus herramientas de dibujo."
+      "h": "4170c2d11da7",
+      "t": "**Para escanear y escribir a mano directamente en una nota, usa Apple Notes.** En la aplicación web de Memos, pudimos volver a abrir tanto un boceto como una imagen anotada para editarlos tras iniciar sesión de nuevo."
     },
     "rev:memos:qa[4][2]": {
       "h": "cb356457f310",
@@ -289,8 +289,8 @@
       "t": "La persona que administra un servidor de Memos puede leer las notas privadas que contiene."
     },
     "rev:memos:note:handwriting": {
-      "h": "8fe8b41899ca",
-      "t": "En Memos, puede dibujar en un boceto aparte o sobre una imagen, pero no en la propia nota. No lo hemos probado."
+      "h": "adfa4bcb207b",
+      "t": "Memos abre un lienzo separado. Nuestro boceto y las marcas que añadimos a una imagen seguían allí tras volver a iniciar sesión."
     },
     "rev:memos:note:import-folder": {
       "h": "5756fdf9e208",

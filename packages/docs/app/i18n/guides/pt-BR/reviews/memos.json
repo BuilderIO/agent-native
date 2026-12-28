@@ -37,8 +37,8 @@
       "t": "Recursos"
     },
     "rev:memos:tradeoff": {
-      "h": "02f753e703dc",
-      "t": "**O Apple Notes é melhor para papel e escrita à mão.** Ele permite digitalizar uma página e escrever diretamente em uma nota. Não encontramos documentação sobre um scanner integrado ao Memos.\n\nO Memos permite anexar uma foto e desenhar nela ou fazer um esboço separado. Não testamos as ferramentas de desenho."
+      "h": "3cc25049adaf",
+      "t": "**O Apple Notes é melhor para papel e escrita à mão.** Ele permite digitalizar uma página e escrever diretamente em uma nota. Não encontramos documentação sobre um scanner integrado ao Memos.\n\nO Memos abre uma tela separada para desenhar. Quando fizemos anotações em uma imagem anexada, o Memos manteve o original ao lado da cópia anotada."
     },
     "rev:memos:takeaway": {
       "h": "6f88293b0e63",
@@ -97,8 +97,8 @@
       "t": "Confirmamos duas atualizações do Apple Notes no Mac, mas não conseguimos saber se o Notes mudou em outros cinco meses."
     },
     "rev:memos:method[2][0]": {
-      "h": "4ffd84393340",
-      "t": "Para o Memos 26.11.3, usamos a documentação, o código publicado e relatos de usuários. Tentamos importar arquivos para o Apple Notes e criamos uma lista de verificação de exemplo em um Mac. Também usamos "
+      "h": "110e9520528c",
+      "t": "No Memos 26.11.3 no Linux, fizemos um esboço e anotamos uma imagem anexada no navegador. Após entrar novamente em uma nova sessão do navegador, conseguimos reabrir ambos para edição com nossos traços intactos. Não testamos caneta stylus nem dispositivo móvel. Também usamos a documentação, o código publicado e relatos de usuários do Memos. Tentamos importar arquivos para o Apple Notes e criamos uma lista de verificação de exemplo em um Mac. Também usamos "
     },
     "rev:memos:method[2][1]": {
       "h": "6446d3df08f0",
@@ -269,8 +269,8 @@
       "t": "O Memos pode digitalizar papel ou capturar escrita à mão?"
     },
     "rev:memos:qa[4][1]": {
-      "h": "2b91951769aa",
-      "t": "**Para digitalizar e escrever à mão diretamente em uma nota, use o Apple Notes.** O Memos permite anexar uma foto, fazer marcações nela ou desenhar um esboço separado, embora não tenhamos testado as ferramentas de desenho."
+      "h": "4170c2d11da7",
+      "t": "**Para digitalizar e escrever à mão diretamente em uma nota, use o Apple Notes.** No app web do Memos, conseguimos reabrir tanto um esboço quanto uma imagem anotada para edição após entrar novamente."
     },
     "rev:memos:qa[4][2]": {
       "h": "cb356457f310",
@@ -289,8 +289,8 @@
       "t": "Quem administra um servidor do Memos pode ler as notas privadas nele."
     },
     "rev:memos:note:handwriting": {
-      "h": "8fe8b41899ca",
-      "t": "No Memos, você desenha em um esboço separado ou sobre uma imagem, não na própria nota. Não testamos esse recurso."
+      "h": "adfa4bcb207b",
+      "t": "O Memos abre uma tela separada. Nosso esboço e as marcações que adicionamos a uma imagem continuavam lá depois que entramos novamente."
     },
     "rev:memos:note:import-folder": {
       "h": "5756fdf9e208",

@@ -121,8 +121,8 @@
       "t": "說明了哪些分頁會被略過。"
     },
     "rev:zen:method[1][0]": {
-      "h": "56496bea330e",
-      "t": "最後更新於 December 2026。本篇評測涵蓋 Mac 版 Zen 1.27.1b。"
+      "h": "05860a81cc37",
+      "t": "最後更新於 December 2026。本篇評測涵蓋 Mac 版 Zen 1.27.1b。 在 Mac 上的 Zen 1.28b 中，我們使用腳本建立了一個工作區，以及一條比對網址部分內容的規則。我們檢查了連結開啟的位置，但沒有透過「設定」來建立該規則。我們無法確認在頁面內點選不符合條件的連結會發生什麼。Studio 圖片是另一個獨立範例。"
     },
     "rev:zen:method[2][0]": {
       "h": "51b512f47b70",
@@ -281,8 +281,8 @@
       "t": "您能選取網址的一部分，並選擇相符的連結要在哪些空間開啟。"
     },
     "rev:zen:story:links-in-the-right-space.b[3].t[0]": {
-      "h": "7786a5e5d8e9",
-      "t": "我們尚未在評測的版本中檢查這一點。"
+      "h": "338d97a472c9",
+      "t": "在 Mac 上的 Zen 1.28b 中，點選頁面上符合條件的連結會切換至所選的工作區。從 Zen 外部開啟同一個連結時，會在該工作區的背景新增一個分頁。不符合條件的外部連結則會在獨立的小視窗中開啟。"
     },
     "rev:zen:story:links-in-the-right-space.credit[0]": {
       "h": "c707ee4ecc24",
@@ -465,8 +465,8 @@
       "t": "Zen 將這項功能稱為 Glance。"
     },
     "rev:zen:note:links-that-open-in-the-right-space": {
-      "h": "07a998cef636",
-      "t": "Zen 說明了如何將網站傳送到指定空間，方式和 Arc 的 Air Traffic Control 類似。"
+      "h": "1e5f562df561",
+      "t": "在 Mac 上的 Zen 1.28b 中，點選符合條件的連結會切換至所選的工作區。"
     },
     "rev:zen:note:change-how-a-site-looks": {
       "h": "858a8781abd2",
