@@ -224,6 +224,7 @@ import {
   signupAttributionFromCookieHeader,
   type SignupAttributionContext,
 } from "./attribution.js";
+import { MagicLinkDeliveryError } from "./auth-email-logging.js";
 import { getAuthGuardPath } from "./auth-guard-path.js";
 import { getAuthLoginMode } from "./auth-login-mode.js";
 import {
@@ -8254,6 +8255,13 @@ async function mountBetterAuthRoutes(
           ...(desktopFlow ?? {}),
         };
       } catch (e: any) {
+        if (e instanceof MagicLinkDeliveryError) {
+          setResponseStatus(event, 503);
+          return {
+            error: AUTH_MAGIC_LINK_FALLBACK,
+            code: "MAGIC_LINK_DELIVERY_FAILED",
+          };
+        }
         if (!isExpectedAuthFailure(e)) {
           captureAuthError(e, { route: "magic-link", email });
         }

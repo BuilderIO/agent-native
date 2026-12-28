@@ -1,5 +1,13 @@
 import { EmailProviderError, type EmailReadiness } from "./email.js";
 
+// Never forward provider payloads, addresses or sign-in URLs to error tracking.
+export class MagicLinkDeliveryError extends Error {
+  constructor() {
+    super("Sign-in email rejected by mail provider");
+    this.name = "MagicLinkDeliveryError";
+  }
+}
+
 export function verificationEmailFailureLogFields(
   error: unknown,
   emailReadiness: EmailReadiness,

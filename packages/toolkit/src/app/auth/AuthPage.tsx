@@ -2406,14 +2406,17 @@ export function AuthPage(props: AuthPageProps) {
             }),
           },
         );
-        if (!response.ok) {
+        if (!response.ok || data.ok !== true || data.error) {
           setNotice("magic-link", {
             kind: "error",
-            text: authErrorText(
-              data,
-              t("magicLinkFailed"),
-              t("signupInviteOnly"),
-            ),
+            text:
+              response.ok || data.code === "MAGIC_LINK_DELIVERY_FAILED"
+                ? t("magicLinkFailed")
+                : authErrorText(
+                    data,
+                    t("magicLinkFailed"),
+                    t("signupInviteOnly"),
+                  ),
           });
           return;
         }
