@@ -885,7 +885,7 @@
       "PostHog": true
     },
     "notes": {
-      "PostHog": "PostHog imported all 10 events and 5 users and passed 248 property checks, but all 10 events showed the importer’s OS version instead of the visitor’s. Dates matched, but timestamps were 7 ms late. We used our own storage and added the worker by hand. We didn’t test the direct API, PostHog Cloud, groups or repeat imports."
+      "PostHog": "PostHog imported all 10 events and 5 users and passed 248 property checks, but all 10 events showed the importer’s OS version instead of the visitor’s. We used our own storage and added the worker by hand. We didn’t test the direct API, PostHog Cloud, groups or repeat imports."
     },
     "instead": {
       "Umami": "Umami has no way to import Amplitude events"
