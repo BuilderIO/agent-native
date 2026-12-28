@@ -258,7 +258,8 @@ it("says what a Development grade measures under the ranking", () => {
       })
       .closest("tr")?.textContent;
   // oracle-change: Brave is no longer ranked; PostHog’s Development grade is also an A.
-  expect(line("PostHog")).toContain("A96.9");
+  // oracle-change: PostHog’s count now ends at the last full week we could read, so no empty weeks lower it.
+  expect(line("PostHog")).toContain("A100");
   expect(line("PostHog")).not.toContain("months");
   expect(view.container.textContent).toContain(
     "Development measures how much real work landed recently and how steadily.",
