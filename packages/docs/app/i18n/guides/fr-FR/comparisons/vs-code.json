@@ -137,8 +137,8 @@
       "t": "**Vous pouvez modifier l’application elle-même.** Les mods peuvent aller plus loin que les extensions. L’un d’eux déplace, par exemple, vos fichiers ouverts dans une barre latérale consultable."
     },
     "alt:vs-code:app:code-server.rev.good[2]": {
-      "h": "0c62b62fdcee",
-      "t": "**Vous pouvez récupérer vos raccourcis.** Coder indique que vous pouvez copier vos paramètres et raccourcis clavier de VS Code."
+      "h": "da67e840fbf0",
+      "t": "**Notre raccourci personnalisé a survécu à un redémarrage.** Dans code-server auto-hébergé, nos paramètres copiés depuis VS Code ont aussi conservé le thème clair, les numéros de ligne relatifs et le retour à la ligne automatique."
     },
     "alt:vs-code:app:code-server.rev.bad[0]": {
       "h": "c0bf775158c0",
@@ -509,8 +509,8 @@
       "t": "Depuis Open VSX"
     },
     "alt:vs-code:compat.table.row[0].c[2]": {
-      "h": "bd8342529330",
-      "t": "**Coder indique que vous pouvez copier vos paramètres et raccourcis clavier de VS Code.** Python et Jupyter sont disponibles dans Open VSX."
+      "h": "ade878de0c9a",
+      "t": "**Nos paramètres et un raccourci ont fonctionné dans code-server auto-hébergé.** Python et Jupyter sont dans Open VSX."
     },
     "alt:vs-code:compat.table.row[1].c[0]": {
       "h": "9d1eca48679d",

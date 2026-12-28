@@ -133,8 +133,8 @@
       "t": "**O LibreOffice Writer abriu e salvou documentos longos com ilustrações mais rápido, enquanto o WordCraft foi o mais rápido para substituir texto em todo o rascunho.** Essa edição levou mais de cinco minutos no ONLYOFFICE e apenas alguns segundos no Word e nos outros dois editores."
     },
     "rev:wordcraft:method[0][0]": {
-      "h": "3d6fa8efe176",
-      "t": "A nota de Recursos do WordCraft caiu de B para C porque a exportação para PDF e a comparação entre duas versões agora contam como parcialmente disponíveis. A exportação para PDF funcionou com um documento curto no aplicativo para Mac, mas a versão web não gerou nenhum arquivo. Para comparar duas versões, é preciso usar o aplicativo do WordCraft para desktop."
+      "h": "eb76e9061213",
+      "t": "A nota de Recursos do WordCraft caiu de B para C porque a exportação para PDF e a comparação entre duas versões agora contam como parcialmente disponíveis. A exportação para PDF funcionou com um documento curto no aplicativo para Mac, mas a versão web não gerou nenhum arquivo. Para comparar duas versões, é preciso usar o aplicativo do WordCraft para desktop. Em uma verificação separada, executamos o WordCraft web 0.21.0 localmente no Chrome em um Mac. Digitamos uma palavra em um novo documento e recarregamos sem salvar. Depois que confirmamos o aviso, o WordCraft voltou à tela inicial sem arquivos recentes nem aviso de recuperação."
     },
     "rev:wordcraft:method[1][0]": {
       "h": "240adf17ba04",
@@ -337,8 +337,8 @@
       "t": "O WordCraft é seguro para documentos importantes?"
     },
     "rev:wordcraft:qa[1][1]": {
-      "h": "290e6fb8ca88",
-      "t": "O WordCraft diz que seu app desktop **salva cópias de recuperação, exceto para arquivos protegidos por senha**. Não verificamos a recuperação na versão que você instala aqui."
+      "h": "0293de1fdbf7",
+      "t": "**Salve antes de recarregar o WordCraft no navegador.** Na edição web, o AutoSave parecia estar desativado. Confirmamos o aviso de recarregamento do navegador e perdemos a edição não salva.\n\nO WordCraft diz que seu aplicativo para desktop salva cópias de recuperação, exceto em arquivos protegidos por senha. Não testamos recuperação após travamento nem recarregar com o AutoSave ativado."
     },
     "rev:wordcraft:qa[1][2]": {
       "h": "c4666edef3b8",

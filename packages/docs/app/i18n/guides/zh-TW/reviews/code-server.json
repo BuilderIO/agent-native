@@ -57,8 +57,8 @@
       "t": "**您的擴充功能與設定在 VS Code (OSS) 中能無縫銜接嗎？**"
     },
     "rev:code-server:v.good[0]": {
-      "h": "3a845283157c",
-      "t": "**Coder 表示，您可以從 VS Code 複製設定和快捷鍵。**我們尚未確認搬移後哪些項目仍可使用。"
+      "h": "da67e840fbf0",
+      "t": "**我們的自訂快捷鍵在重新啟動後依然有效。** 在自架的 code-server 中，複製過來的 VS Code 設定也保留了淺色主題、相對行號和自動換行。"
     },
     "rev:code-server:v.good[1]": {
       "h": "b706811ad377",
@@ -105,8 +105,8 @@
       "t": "**在三項大檔案任務中，Zed 都快得多。** VS Code 第二，Cursor 居次，VS Code (OSS) 是四者中最慢的。"
     },
     "rev:code-server:method[0][0]": {
-      "h": "a3742b73d0e5",
-      "t": "由於無法確認 Get 安裝的版本包含足夠的功能，我們撤下了 VS Code (OSS) 的功能和整體評分。標示為未知的功能仍可能可以使用。"
+      "h": "a11144cd9aca",
+      "t": "由於無法確認 Get 安裝的版本包含足夠的功能，我們撤下了 VS Code (OSS) 的功能和整體評分。標示為未知的功能仍可能可以使用。 我們將為測試建立的 settings.json 和 keybindings.json 複製到 Mac 上自架的 code-server 4.150.0 中。在重新啟動伺服器前後，我們檢查了主題、相對行號和自動換行，接著使用 Alt+Shift+U 並檢查儲存後的文字。我們沒有在 Get 安裝的版本中嘗試此移轉。"
     },
     "rev:code-server:method[1][0]": {
       "h": "86cd4ebc3157",
@@ -157,8 +157,8 @@
       "t": "複製的設定生效"
     },
     "rev:code-server:compat.table.row[1].c[1]": {
-      "h": "97f79bbef548",
-      "t": "**Coder 表示，您可以從 VS Code 複製設定和快捷鍵。**自行架設的瀏覽器分頁可能會攔截部分快捷鍵。"
+      "h": "586319cd0349",
+      "t": "**我們的設定和一個快捷鍵在自架的 code-server 中生效了。** 自架工作階段中的瀏覽器分頁仍可能攔截部分快捷鍵。"
     },
     "rev:code-server:compat.table.row[2].c[0]": {
       "h": "afa18d17d255",
@@ -229,8 +229,8 @@
       "t": "可以保留 VS Code 快捷鍵嗎？"
     },
     "rev:code-server:story:feel.b[0].t[0]": {
-      "h": "ca438a3e30dc",
-      "t": "**Coder 表示，您可以複製自己的 VS Code 快捷鍵。**在自架工作階段中，瀏覽器仍可能攔截快捷鍵，當您本想關閉檔案時，反而關閉了瀏覽器分頁。"
+      "h": "2502e8705e12",
+      "t": "**Alt+Shift+U 將選取的文字轉換成了大寫。** 我們將自訂快捷鍵複製到 Mac 上自架的 code-server 4.150.0 中。重新啟動伺服器並在全新的 Chrome 設定檔中開啟編輯器後，它再次生效。瀏覽器仍可能攔截快捷鍵，在你本想關閉檔案時把瀏覽器分頁關掉。"
     },
     "rev:code-server:story:feel.b[1].img[0].alt": {
       "h": "d9f008db502a",

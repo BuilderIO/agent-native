@@ -229,8 +229,8 @@
       "t": "我写作时 WordCraft 崩溃了会怎样？"
     },
     "alt:google-docs:app:wordcraft.rev.qa[0].a": {
-      "h": "866d0f38671b",
-      "t": "WordCraft 表示其桌面应用**会保存恢复副本，但受密码保护的文件除外**。我们还没有检查网页版的恢复功能。"
+      "h": "0293de1fdbf7",
+      "t": "**在浏览器中重新加载 WordCraft 前请先保存。** 在网页版中，AutoSave 似乎处于关闭状态。我们确认了浏览器的重新加载警告后，丢失了未保存的修改。\n\nWordCraft 表示其桌面应用会为非密码保护的文件保存恢复副本。我们没有测试崩溃恢复，也没有测试开启 AutoSave 后的重新加载。"
     },
     "alt:google-docs:app:wordcraft.rev.qa[0].sources[0]": {
       "h": "b0b246d2efc7",
