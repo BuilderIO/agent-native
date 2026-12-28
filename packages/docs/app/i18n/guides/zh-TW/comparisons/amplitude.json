@@ -461,8 +461,8 @@
       "t": "Amplitude 稱之為旅程。PostHog 免費方案有基本路徑。進階路徑功能，例如分組相似頁面，需要付費方案。Umami 秀你先選的 3 到 7 步驟裡的最熱旅程。"
     },
     "cmp:amplitude:row:behavioral-cohorts.note": {
-      "h": "9ad26f60c8a1",
-      "t": "Amplitude 把儲存的行為人群排除在免費方案外。Umami 讓你存一群在日期範圍內造訪 URL 或觸發事件的人，包括在你自己伺服器上。那比 PostHog 的儲存人群窄，PostHog 的能從好幾個動作建群。"
+      "h": "db9c9fc27194",
+      "t": "Amplitude 的價目表將儲存使用者群組列為付費功能，但我們在 12 月 28 日用新建的免費工作區成功儲存了一個群組。Umami 讓你存一群在日期範圍內造訪 URL 或觸發事件的人，包括在你自己伺服器上。那比 PostHog 的儲存人群窄，PostHog 的能從好幾個動作建群。"
     },
     "cmp:amplitude:row:session-replay.note": {
       "h": "47c4683538cf",

@@ -235,7 +235,7 @@ export const posthog: AppGuide = {
     "replay-masking":
       "Both PostHog and Amplitude mask what people type into forms by default, while other text on the page can still appear.",
     "behavioral-cohorts":
-      "Amplitude leaves saved behavioral cohorts out of its free plan. Plus includes 20.",
+      "Amplitude lists saved cohorts as a paid feature, but we saved one in a new free workspace on December 28.",
     "error-tracking":
       "Amplitude shows errors inside a recording and lets you chart them. PostHog also groups them into issues you can assign and resolve.",
     "user-activity":

@@ -357,8 +357,8 @@
       "t": "Hacker News, 2023"
     },
     "rev:posthog:note:behavioral-cohorts": {
-      "h": "6037a0223dde",
-      "t": "Amplitude n’inclut pas les cohortes comportementales enregistrées dans son forfait gratuit. Le forfait Plus en inclut 20."
+      "h": "b2e365438600",
+      "t": "Selon Amplitude, enregistrer des cohortes nécessite un abonnement payant. Le 28 décembre, nous avons pu en enregistrer une dans un nouvel espace gratuit."
     },
     "rev:posthog:note:error-tracking": {
       "h": "7345e9c30be6",

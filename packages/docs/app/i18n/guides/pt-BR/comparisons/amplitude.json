@@ -461,8 +461,8 @@
       "t": "O Amplitude chama isso de Jornadas. O plano gratuito do PostHog tem caminhos básicos. Recursos avançados de caminhos, como agrupar páginas semelhantes, precisam do plano pago. O Umami mostra as principais jornadas em 3 a 7 etapas que você escolhe primeiro."
     },
     "cmp:amplitude:row:behavioral-cohorts.note": {
-      "h": "9ad26f60c8a1",
-      "t": "O Amplitude deixa coortes comportamentais salvas fora de seu plano gratuito. O Umami permite salvar um grupo que visitou uma URL ou acionou um evento em um período de datas, inclusive no seu próprio servidor. Isso é mais restrito que as coortes salvas do PostHog, que podem construir um grupo a partir de várias ações."
+      "h": "db9c9fc27194",
+      "t": "A tabela de preços do Amplitude diz que salvar coortes exige um plano pago, mas em 28 de dezembro salvamos uma em um novo espaço de trabalho gratuito. O Umami permite salvar um grupo que visitou uma URL ou acionou um evento em um período de datas, inclusive no seu próprio servidor. Isso é mais restrito que as coortes salvas do PostHog, que podem construir um grupo a partir de várias ações."
     },
     "cmp:amplitude:row:session-replay.note": {
       "h": "47c4683538cf",
