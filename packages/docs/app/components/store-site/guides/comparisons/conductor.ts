@@ -7,6 +7,10 @@ export const conductor: GuideData = {
   trial: conductorTrial,
   links: [
     {
+      label: "Codex CLI sign-in and billing",
+      href: "https://developers.openai.com/codex/auth/",
+    },
+    {
       label: "Conductor workflow",
       href: "https://www.conductor.build/docs/concepts/workflow",
     },
@@ -241,7 +245,7 @@ export const conductor: GuideData = {
     ],
     [
       "Can I use my Claude or ChatGPT plan with T3 Code or Emdash?",
-      "**Yes.** T3 Code runs the Claude Code or Codex you’ve already signed in to, and Emdash finds the agents installed on your machine and runs them on your own plans too.",
+      "**Check that your plan includes Claude Code or Codex CLI.** T3 Code and Emdash use the agents you sign in to. Codex CLI is free to install. If you use an OpenAI API key, usage is billed separately from ChatGPT.",
       "Claude in T3 Code",
       "https://github.com/pingdotgg/t3code/blob/main/docs/user/providers-claude.md",
     ],
