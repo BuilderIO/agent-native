@@ -21,6 +21,7 @@ editor under the MIT License while retaining upstream `LICENSE-MIT`,
   - `003-web-save-clear-dirty-and-title.patch`
   - `004-warn-before-saving-without-macros.patch`
   - `005-report-unsaved-macro-drafts.patch`
+  - `006-paste-every-row.patch`
 
 ## What `001-total-row-refuse-occupied.patch` changes
 
@@ -136,3 +137,19 @@ workbook is still unsaved."`). Outcomes only apply when their request ID
   before quitting even when another workbook is in front.
 - Discarding the draft clears its warning. Applying it leaves the workbook
   marked as edited until the workbook is saved.
+
+## What `006-paste-every-row.patch` changes
+
+- Cmd/Ctrl+V pastes the whole clipboard text. The shared UI runtime cuts every
+  paste event to 1,048,576 characters before the grid reads it, so larger
+  pastes lost their last rows with no message, and the last row that did arrive
+  could be cut mid-cell. The app now keeps the whole text from the frame's raw
+  input. Copying a large range in GridCraft and pressing Cmd/Ctrl+V keeps its
+  formulas and formatting again.
+- Extra windows in the native app do not pass that input step, so they read
+  the system clipboard again. If the whole text cannot be read, GridCraft says
+  so and pastes nothing.
+- Refuses pasted text that would run past the last row or column, with the
+  message used for copied cells, instead of dropping what does not fit.
+- One Undo takes the whole paste back. Text fields and the cell editor keep the
+  runtime's limit.

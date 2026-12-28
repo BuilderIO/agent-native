@@ -1,0 +1,208 @@
+diff --git a/crates/engine/src/cmd/edit/clipboard.rs b/crates/engine/src/cmd/edit/clipboard.rs
+index 9feb380..0c32b14 100644
+--- a/crates/engine/src/cmd/edit/clipboard.rs
++++ b/crates/engine/src/cmd/edit/clipboard.rs
+@@ -314,6 +314,11 @@ fn paste_text(s: &mut Session, p: &Json, text: &str) -> Result<Json> {
+     let rows: Vec<Vec<String>> = parse_tsv(text);
+     let h = rows.len();
+     let w = rows.iter().map(Vec::len).max().unwrap_or(0);
++    // Copied cells that run off the sheet are refused (`paste_special`), and so is text.
++    let off_sheet = |ri: usize, ci: usize| at.offset(ri as i64, ci as i64).is_none();
++    if rows.iter().enumerate().any(|(ri, row)| row.iter().rposition(|v| !v.is_empty()).is_some_and(|ci| off_sheet(ri, ci))) {
++        return Err(EngineError::Other("The copied cells don't fit here: paste them where the whole copied area fits on the sheet.".into()));
++    }
+     // The HTML flavour, when the host passed it: the number behind each cell's shown text. Read
+     // only as far as the text's own shape, so spans in the markup can't expand without bound.
+     let html = str_param(p, "html").map(|html| crate::clip_html::table_cells(html, h, w)).unwrap_or_default();
+diff --git a/crates/engine/src/cmd/edit/tests.rs b/crates/engine/src/cmd/edit/tests.rs
+index 5044153..cdcc852 100644
+--- a/crates/engine/src/cmd/edit/tests.rs
++++ b/crates/engine/src/cmd/edit/tests.rs
+@@ -636,6 +636,23 @@ fn cut_paste_that_overflows_the_grid_moves_nothing() {
+     assert_eq!(get(&mut s, "XFD2")["value"], json!(2.0));
+ }
+ 
++#[test]
++fn text_that_overflows_the_grid_pastes_nothing() {
++    let mut s = Session::new();
++    s.new_workbook();
++    let value = |s: &mut Session, cell: &str| s.execute("cell.get", json!({"cell": cell})).unwrap()["value"].clone();
++    s.execute("cell.set", json!({"cell": "A1048575", "input": "kept"})).unwrap();
++    for (at, text) in [("A1048575", "1\n2\n3\n"), ("XFC1", "1\t2\t3")] {
++        let refused = s.execute("edit.paste", json!({"at": at, "text": text})).unwrap_err().to_string();
++        assert!(refused.contains("don't fit here"), "{refused}");
++    }
++    assert_eq!(value(&mut s, "A1048575"), json!("kept"));
++    assert!(value(&mut s, "XFC1").is_null());
++    // Text that ends on the last row fits, with or without trailing line breaks.
++    s.execute("edit.paste", json!({"at": "A1048575", "text": "1\n2\n\n"})).unwrap();
++    assert_eq!(value(&mut s, "A1048576"), json!(2.0));
++}
++
+ #[test]
+ fn transposed_paste_turns_the_formula_with_the_cell_that_carries_it() {
+     // #2450: the values moved but the formula kept the offset it had in the source column,
+diff --git a/crates/ui-egui/src/app.rs b/crates/ui-egui/src/app.rs
+index 267ea6d..c8b5e8b 100644
+--- a/crates/ui-egui/src/app.rs
++++ b/crates/ui-egui/src/app.rs
+@@ -79,6 +79,7 @@ impl SheetApp {
+             selected_object: None,
+             chart_cache: Default::default(),
+             clipboard_text_at_copy: None,
++            long_pastes: Vec::new(),
+             cut_text: None,
+             tab_run: None,
+             macros: macro_ui::MacroUi::default(),
+diff --git a/crates/ui-egui/src/app/clipboard.rs b/crates/ui-egui/src/app/clipboard.rs
+index 4b7cc74..e6f48ec 100644
+--- a/crates/ui-egui/src/app/clipboard.rs
++++ b/crates/ui-egui/src/app/clipboard.rs
+@@ -1,3 +1,5 @@
++use craft_ui::runtime::egui::input::INPUT_TEXT_LIMIT;
++
+ use super::{Json, SheetApp, json};
+ 
+ impl SheetApp {
+@@ -24,6 +26,31 @@ impl SheetApp {
+         ctx.copy_text(text.to_string());
+     }
+ 
++    /// The UI runtime cuts every paste event at [`INPUT_TEXT_LIMIT`] characters before the grid reads
++    /// it, so long ones are kept whole here, while the frame's raw input still holds them.
++    pub(super) fn keep_long_pastes(&mut self, events: &[egui::Event]) {
++        let long = events.iter().filter_map(|event| match event {
++            egui::Event::Paste(text) if may_be_cut(text) => Some(text.clone()),
++            _ => None,
++        });
++        self.long_pastes = long.collect();
++    }
++
++    /// Cmd/Ctrl+V on the grid. A paste the runtime may have cut is replaced by its whole text, or
++    /// refused when that is gone: part of a table must never land as if it were all of it.
++    pub fn paste_event(&mut self, text: String) {
++        if !may_be_cut(&text) {
++            return self.paste_external(text);
++        }
++        let kept = self.long_pastes.iter().position(|whole| whole.starts_with(&text)).map(|at| self.long_pastes.remove(at));
++        // A second desktop window's input never passes the raw input hook, but its host can read
++        // the clipboard again.
++        match kept.or_else(|| self.system_clipboard_text().filter(|whole| whole.starts_with(&text))) {
++            Some(whole) => self.paste_external(whole),
++            None => self.alert("The copied text is too long to paste, so nothing was pasted. Save it as a CSV file and open that instead.".into()),
++        }
++    }
++
+     /// Paste text that came from the system clipboard (Cmd/Ctrl+V, or the ribbon and menu Paste),
+     /// with the clipboard's HTML flavour when the host can read it.
+     ///
+@@ -105,6 +132,12 @@ impl SheetApp {
+     }
+ }
+ 
++/// Whether a paste event with this text is, or will be, cut by the UI runtime. A text of exactly the
++/// limit counts: once cut, it can't be told from a longer one.
++fn may_be_cut(text: &str) -> bool {
++    text.len() >= INPUT_TEXT_LIMIT && text.chars().nth(INPUT_TEXT_LIMIT - 1).is_some()
++}
++
+ /// Largest clipboard picture pasted, per side and in total (an 8K screenshot fits).
+ const MAX_PICTURE_SIDE: u32 = 16_384;
+ const MAX_PICTURE_PIXELS: u64 = 64 * 1024 * 1024;
+diff --git a/crates/ui-egui/src/app/input.rs b/crates/ui-egui/src/app/input.rs
+index 45a7c5f..050ce06 100644
+--- a/crates/ui-egui/src/app/input.rs
++++ b/crates/ui-egui/src/app/input.rs
+@@ -24,6 +24,7 @@ impl SheetApp {
+             self.synthetic_pending = true;
+             self.synthetic_injected_at_pass = Some(ctx.cumulative_pass_nr());
+         }
++        self.keep_long_pastes(&raw.events);
+         // Wayland never ends a wheel touch, so egui would keep an earlier Ctrl+wheel's Ctrl (#2213).
+         // After the synthetic batch is added, so agent-sent wheel events are tracked too.
+         if cfg!(all(unix, not(target_vendor = "apple"))) {
+diff --git a/crates/ui-egui/src/grid/keyboard.rs b/crates/ui-egui/src/grid/keyboard.rs
+index 393ae68..3c6b840 100644
+--- a/crates/ui-egui/src/grid/keyboard.rs
++++ b/crates/ui-egui/src/grid/keyboard.rs
+@@ -64,7 +64,7 @@ pub(super) fn keyboard(app: &mut SheetApp, ctx: &egui::Context, resp: &egui::Res
+             egui::Event::Cut => {
+                 app.copy_to_clipboard(ctx, "edit.cut");
+             }
+-            egui::Event::Paste(text) => app.paste_external(text),
++            egui::Event::Paste(text) => app.paste_event(text),
+             // A picture with no text on the clipboard (a screenshot, a browser image) is pasted as
+             // a floating picture at the active cell, as Excel does.
+             egui::Event::PasteImage(image) => app.paste_color_image(&image),
+diff --git a/crates/ui-egui/src/lib.rs b/crates/ui-egui/src/lib.rs
+index 393f176..923175e 100644
+--- a/crates/ui-egui/src/lib.rs
++++ b/crates/ui-egui/src/lib.rs
+@@ -342,6 +342,8 @@ pub struct SheetApp {
+     /// control-channel or MCP `edit.copy`/`edit.cut`). While the system clipboard still holds this
+     /// text, GridCraft's copy is the newer one and Paste uses it.
+     clipboard_text_at_copy: Option<String>,
++    /// The whole text of this frame's pastes that the UI runtime cuts before the grid sees them.
++    long_pastes: Vec<String>,
+     /// The system clipboard's text right after GridCraft's last cut (the published text, or the
+     /// text noted for an unpublished cut); `None` after a copy, or once the clipboard is seen
+     /// holding other text. Once the cut has been pasted, Paste leaves this text alone.
+diff --git a/crates/ui-egui/tests/it/clipboard.rs b/crates/ui-egui/tests/it/clipboard.rs
+index 38c6ea2..92584eb 100644
+--- a/crates/ui-egui/tests/it/clipboard.rs
++++ b/crates/ui-egui/tests/it/clipboard.rs
+@@ -559,3 +559,54 @@ fn ribbon_paste_prefers_clipboard_text_over_a_picture() {
+     assert_eq!(value_at(&h, "D2"), Some(Value::from("words")));
+     assert!(pictures(&h).is_empty());
+ }
++
++/// Cmd/Ctrl+V as a host delivers it: through the app's raw input hook, then into egui.
++fn paste_key(h: &mut egui_kittest::Harness<'static, SheetApp>, text: String) {
++    let ctx = h.ctx.clone();
++    let mut raw = egui::RawInput { events: vec![Event::Paste(text)], ..Default::default() };
++    h.state_mut().raw_input_hook(&ctx, &mut raw);
++    h.input_mut().events.append(&mut raw.events);
++    h.run_steps(2);
++}
++
++fn long_rows(rows: u32) -> String {
++    (1..=rows).map(|n| format!("{n}\té{n:->60}\n")).collect()
++}
++
++fn column_a(h: &egui_kittest::Harness<'static, SheetApp>) -> Vec<Value> {
++    let sheet = h.state().session.active().and_then(|d| d.wb.active()).unwrap();
++    (0..sheet.used_range().map_or(0, |used| used.end.row + 1)).map(|row| sheet.value(CellRef::new(row, 0))).collect()
++}
++
++#[test]
++fn a_long_paste_brings_every_row_and_one_undo_takes_it_back() {
++    let mut h = harness(Services::default());
++    h.state_mut().run("selection.set", json!({"cell": "A1"})).unwrap();
++    let before = column_a(&h);
++    paste_key(&mut h, long_rows(20_000));
++    assert_eq!(column_a(&h), (1..=20_000).map(|n| Value::number(f64::from(n))).collect::<Vec<_>>());
++    let last = h.state().session.active().and_then(|d| d.wb.active().map(|s| s.value(CellRef::new(19_999, 1))));
++    assert_eq!(last, Some(Value::text(format!("é{:->60}", 20_000))));
++    h.state_mut().run("edit.undo", json!({})).unwrap();
++    assert_eq!(column_a(&h), before);
++}
++
++#[test]
++fn a_long_paste_whose_whole_text_is_gone_changes_nothing_and_says_so() {
++    let mut h = harness(Services::default());
++    let before = column_a(&h);
++    // No raw input hook ran for this event and the host can't read the clipboard.
++    h.input_mut().events.push(Event::Paste(long_rows(20_000)));
++    h.run_steps(2);
++    assert_eq!(column_a(&h), before);
++    assert!(h.state().message.as_ref().is_some_and(|(_, text)| text.contains("nothing was pasted")));
++}
++
++#[test]
++fn a_long_paste_in_a_second_desktop_window_reads_the_clipboard_again() {
++    let mut h = harness(Services { paste_text: Some(Box::new(|| Some(long_rows(20_000)))), ..Default::default() });
++    h.state_mut().run("selection.set", json!({"cell": "A1"})).unwrap();
++    h.input_mut().events.push(Event::Paste(long_rows(20_000)));
++    h.run_steps(2);
++    assert_eq!(column_a(&h).len(), 20_000);
++}

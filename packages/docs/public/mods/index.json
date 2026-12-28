@@ -403,6 +403,10 @@
         {
           "file": "005-report-unsaved-macro-drafts.patch",
           "digest": "26f4038bf817dbdf12847e6823893c200bb815f12af8e8c5dc5856a73cfa8195"
+        },
+        {
+          "file": "006-paste-every-row.patch",
+          "digest": "d83b17469966af0d750d67d4c8d64bc3ebcde8c9cae784bbaac4dc7660578130"
         }
       ]
     },
