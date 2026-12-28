@@ -40,7 +40,7 @@ export const capcutAlternatives: AlternativesGuide = {
         "**Exports finish quickly.** CapCut exported a one-minute video in under five seconds on a Mac, faster than the other four editors.",
       ],
       bad: [
-        "**A single Pro effect can hold up an export.** You can try paid tools while editing, but you must remove or replace them, or upgrade, before exporting. Some automatic caption options also require Pro.",
+        "**A single Pro effect can hold up an export.** You can try paid tools while editing, but you must remove or replace them, or upgrade, before exporting. On a Mac while signed out, CapCut generated captions for free but asked for Pro to export the video with them.",
         "**The desktop gallery is smaller.** It has CapCut’s official templates, while community templates stay on the phone app.",
       ],
       quotes: [
@@ -69,7 +69,7 @@ export const capcutAlternatives: AlternativesGuide = {
       questions: [
         {
           q: "Will a free 4K export have a watermark?",
-          a: "**It may, on the web.** CapCut says a free 4K web export can carry a watermark or a lower bit rate, and its desktop instructions don’t say which plan covers 4K.",
+          a: "**It may, on the web.** CapCut says a free 4K web export can carry a watermark or a lower bit rate, and its desktop instructions don’t say which plan covers 4K. Our plain 1080p Mac export had no watermark or end card.",
           sources: [
             [
               "CapCut on web exports",

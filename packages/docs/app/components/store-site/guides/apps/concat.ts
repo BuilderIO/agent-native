@@ -22,7 +22,7 @@ export const concat: AppGuide = {
       "Speed up the narration in **Concat** and the captions follow. The next clip can stay put, leaving a gap.",
     good: [
       "**You can take your captions with you.** Fix mistakes in the caption list beside the video and export the corrected words and timings as an SRT file you can reuse outside Concat.",
-      "**You can finish a video without paying.** You don’t need an account. Our standard export and a six-second 4K clip both came out without a visible watermark. Some CapCut caption options can trigger a Pro prompt at export.",
+      "**You can finish a video without paying.** You don’t need an account. Our standard export and a six-second 4K clip both came out without a visible watermark. On a Mac while signed out, CapCut generated captions for free but asked for Pro to export the video with them.",
       "**Moving a file doesn’t mean rebuilding the edit.** Concat flags the clips that use a video you’ve moved, and locating it once reconnects them all. They stayed connected after we saved and reopened.",
     ],
     bad: [
@@ -277,7 +277,7 @@ export const concat: AppGuide = {
   original: "capcut",
   notes: {
     captions:
-      "Concat’s automatic captions needed two word corrections on a synthetic voice. CapCut says some caption options require Pro; we haven’t verified CapCut’s automatic captions on a free plan.",
+      "Concat’s automatic captions needed two word corrections on a synthetic voice. On a Mac while signed out, CapCut generated captions for free but asked for Pro to export the video with them.",
     templates:
       "CapCut supplies ready-made designs. In Concat, you can save your own intro and reuse it with new footage. Choose the replacement clip when you create the project. The titles and dissolve stayed editable, and the fixed clip came along even after we moved the original project.",
     ramps:
@@ -298,7 +298,7 @@ export const concat: AppGuide = {
     phone:
       "CapCut offers iPhone and Android versions. Concat has an Android version, but its iPhone builds have stopped.",
     watermark:
-      "CapCut says a free 4K web export may carry a watermark. Neither the standard Concat export nor a six-second 4K clip showed a watermark at the start, middle or end.",
+      "Our plain 1080p export from CapCut on Mac had no watermark or end card. CapCut says a free 4K web export may carry a watermark. Neither the standard Concat export nor a six-second 4K clip showed a watermark at the start, middle or end.",
     exchange:
       "Concat can open a simple CapCut cut with its clips in order, but we found no way to send an editable timeline back to CapCut.",
     srt: "CapCut imported an SRT on Mac but asked for Pro to export it. Concat imports and exports edited SRT files; remove lines past the last shot or export continues over black.",
