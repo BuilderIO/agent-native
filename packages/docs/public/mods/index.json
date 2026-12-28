@@ -372,6 +372,10 @@
         {
           "file": "002-confirm-desktop-presentation-saves.patch",
           "digest": "473adba9b6a0e542c59c056a8b926b0af098b2ced5a6c17db6b723b428b4412a"
+        },
+        {
+          "file": "003-vector-pdf-export.patch",
+          "digest": "1cc12318b734348dd062c2d460f5560cb00508e7a05944ab4cf4fd2acd4c1960"
         }
       ]
     },
