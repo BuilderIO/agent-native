@@ -117,8 +117,8 @@
       "t": "Modelos de IA avaliaram nossas capturas de tela. Depois da primeira rodada, definimos como tratar essas imagens, configurações e marcações. Em seguida, outros modelos de IA avaliaram novamente o arquivo afetado no MarkText e no Typora, sem ver os resultados anteriores. Para a cópia salva pelo MarkText e aberta novamente no Typora, contamos apenas o que havia mudado."
     },
     "rev:marktext:method[5][0]": {
-      "h": "3e729f4cca5b",
-      "t": "Não temos resultados próprios para documentos do Word. Em uma execução separada do MarkText 0.24.0 no Linux, movemos uma linha de tabela para cima e a arrastamos de volta, e não testamos arrastar colunas. Verificamos o texto do PDF no Linux. Para a verificação de layout, compilamos o MarkText 0.24.0 a partir do código-fonte porque o download oficial para Mac não abriu nenhuma janela. Inspecionamos 12 de 592 páginas. O livro não continha imagens, tabelas ou código. A verificação ortográfica não marcou nenhum dos nossos dois erros de ortografia, e não conseguimos descobrir o porquê, então teste-o no seu próprio computador antes de depender dele."
+      "h": "0834cab61cb0",
+      "t": "Em um Mac separado, usamos o MarkText 0.24.0 com o Pandoc 3.15 para exportar um arquivo Markdown curto. Verificamos a estrutura do documento dentro do arquivo .docx quanto a estilos de título, texto do parágrafo e numeração de listas. Não verificamos o layout no Word. Em uma execução separada do MarkText 0.24.0 no Linux, movemos uma linha de tabela para cima e a arrastamos de volta, e não testamos arrastar colunas. Verificamos o texto do PDF no Linux. Para a verificação de layout, compilamos o MarkText 0.24.0 a partir do código-fonte porque o download oficial para Mac não abriu nenhuma janela. Inspecionamos 12 de 592 páginas. O livro não continha imagens, tabelas ou código. A verificação ortográfica não marcou nenhum dos nossos dois erros de ortografia, e não conseguimos descobrir o porquê, então teste-o no seu próprio computador antes de depender dele."
     },
     "rev:marktext:method[6][0]": {
       "h": "bd7ed6060681",
@@ -213,8 +213,8 @@
       "t": "O MarkText pode salvar um PDF ou documento do Word?"
     },
     "rev:marktext:story:export-in-marktext.body": {
-      "h": "4decc92f6e09",
-      "t": "**O MarkText pode exportar um livro longo como PDF, mas deixa de fora os números de página.** No Linux, o texto exportado correspondeu ao livro letra por letra. Em um Mac, usamos uma cópia construída a partir do código-fonte. As primeiras oito e as últimas quatro páginas de seu PDF de 592 páginas tiveram títulos e parágrafos limpos, sem texto cortado.\n\nEscolha o Typora se você precisa de números de página. Ambos os editores precisam de um ajudante gratuito chamado Pandoc para arquivos do Word. Não testamos a exportação para Word em nenhum deles."
+      "h": "05afeccbba93",
+      "t": "**O MarkText pode exportar um livro longo como PDF, mas deixa de fora os números de página.** No Linux, o texto exportado correspondeu ao livro letra por letra. Em um Mac, usamos uma cópia construída a partir do código-fonte. As primeiras oito e as últimas quatro páginas de seu PDF de 592 páginas tiveram títulos e parágrafos limpos, sem texto cortado.\n\nEscolha o Typora se precisar de números de página. Ambos os editores precisam de um utilitário gratuito chamado Pandoc para arquivos do Word. No MarkText, ative Enable Pandoc conversion em Preferences → Images & export e escolha File → Convert with Pandoc → Word (.docx). Nosso arquivo do Word manteve os dois níveis de título, o parágrafo e os três itens da lista. Não testamos a exportação para Word no Typora."
     },
     "rev:marktext:story:export-in-marktext.credit[0]": {
       "h": "5acbbc1e691b",

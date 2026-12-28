@@ -117,8 +117,8 @@
       "t": "Des modèles d’IA ont évalué nos captures d’écran. Après le premier tour, nous avons décidé comment traiter ces images, paramètres et balises, puis d’autres modèles d’IA ont réévalué le fichier concerné dans MarkText et Typora, sans voir les résultats précédents. Pour la copie enregistrée par MarkText puis rouverte dans Typora, nous n’avons compté que les changements."
     },
     "rev:marktext:method[5][0]": {
-      "h": "3e729f4cca5b",
-      "t": "Nous n'avons aucun résultat qui nous soit propre pour les documents Word. Lors d'un test Linux séparé de MarkText 0.24.0, nous avons déplacé une ligne de tableau vers le haut puis l'avons ramenée par glisser-déposer, sans tester le déplacement des colonnes. Nous avons vérifié le texte du PDF Linux. Pour le contrôle de la mise en page, nous avons compilé MarkText 0.24.0 depuis les sources, car le téléchargement Mac officiel n'ouvrait aucune fenêtre. Nous avons inspecté 12 pages sur 592. Le livre ne contenait ni images, ni tableaux, ni code. Le correcteur orthographique n'a signalé aucune de nos deux fautes, et nous n'avons pas pu en déterminer la raison : essayez donc sur votre propre ordinateur avant de vous y fier."
+      "h": "0834cab61cb0",
+      "t": "Sur un autre Mac, nous avons utilisé MarkText 0.24.0 avec Pandoc 3.15 pour exporter un court fichier Markdown. Nous avons vérifié la structure du document dans le fichier .docx (styles de titre, texte du paragraphe et numérotation des listes). Nous n’avons pas vérifié la mise en page dans Word. Lors d'un test Linux séparé de MarkText 0.24.0, nous avons déplacé une ligne de tableau vers le haut puis l'avons ramenée par glisser-déposer, sans tester le déplacement des colonnes. Nous avons vérifié le texte du PDF Linux. Pour le contrôle de la mise en page, nous avons compilé MarkText 0.24.0 depuis les sources, car le téléchargement Mac officiel n'ouvrait aucune fenêtre. Nous avons inspecté 12 pages sur 592. Le livre ne contenait ni images, ni tableaux, ni code. Le correcteur orthographique n'a signalé aucune de nos deux fautes, et nous n'avons pas pu en déterminer la raison : essayez donc sur votre propre ordinateur avant de vous y fier."
     },
     "rev:marktext:method[6][0]": {
       "h": "bd7ed6060681",
@@ -213,8 +213,8 @@
       "t": "MarkText peut-il enregistrer un PDF ou un document Word ?"
     },
     "rev:marktext:story:export-in-marktext.body": {
-      "h": "4decc92f6e09",
-      "t": "**MarkText peut exporter un long livre en PDF, mais il omet les numéros de page.** Sur Linux, le texte exporté correspondait au livre lettre pour lettre. Sur un Mac, nous avons utilisé une copie construite depuis les sources. Les huit premières et les quatre dernières pages de son PDF de 592 pages avaient des en-têtes et des paragraphes nets, sans texte coupé.\n\nChoisissez Typora si vous avez besoin de numéros de page. Les deux éditeurs ont besoin d'un assistant gratuit appelé Pandoc pour les fichiers Word. Nous n'avons pas testé l'export Word dans l'un ou l'autre."
+      "h": "05afeccbba93",
+      "t": "**MarkText peut exporter un long livre en PDF, mais il omet les numéros de page.** Sur Linux, le texte exporté correspondait au livre lettre pour lettre. Sur un Mac, nous avons utilisé une copie construite depuis les sources. Les huit premières et les quatre dernières pages de son PDF de 592 pages avaient des en-têtes et des paragraphes nets, sans texte coupé.\n\nChoisissez Typora si vous avez besoin de numéros de page. Les deux éditeurs nécessitent un outil gratuit appelé Pandoc pour les fichiers Word. Dans MarkText, activez Enable Pandoc conversion sous Preferences → Images & export, puis choisissez File → Convert with Pandoc → Word (.docx). Notre fichier Word a conservé les deux niveaux de titre, le paragraphe et les trois puces. Nous n’avons pas testé l’export Word dans Typora."
     },
     "rev:marktext:story:export-in-marktext.credit[0]": {
       "h": "5acbbc1e691b",

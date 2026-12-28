@@ -117,8 +117,8 @@
       "t": "KI-Modelle bewerteten unsere Screenshots. Nach der ersten Runde legten wir fest, wie diese Bilder, Einstellungen und Zeichen behandelt werden. Anschließend ließen wir andere KI-Modelle die betroffenen Dateien erneut in MarkText und Typora bewerten, ohne die früheren Ergebnisse zu sehen. Bei der von MarkText gespeicherten und anschließend in Typora geöffneten Kopie zählten wir nur die Änderungen."
     },
     "rev:marktext:method[5][0]": {
-      "h": "3e729f4cca5b",
-      "t": "Wir haben keine eigenen Ergebnisse für Word-Dokumente. In einem separaten Linux-Lauf mit MarkText 0.24.0 haben wir eine Tabellenzeile nach oben verschoben und wieder zurückgezogen, und das Ziehen von Spalten haben wir nicht getestet. Wir haben den Text der Linux-PDF geprüft. Für die Layoutprüfung haben wir MarkText 0.24.0 aus dem Quellcode gebaut, weil beim offiziellen Mac-Download kein Fenster geöffnet wurde. Wir haben 12 von 592 Seiten geprüft. Das Buch enthielt keine Bilder, Tabellen oder Code. Die Rechtschreibprüfung markierte keine unserer beiden falschen Schreibweisen, und wir konnten nicht herausfinden, warum; probieren Sie es also auf Ihrem eigenen Computer aus, bevor Sie sich darauf verlassen."
+      "h": "0834cab61cb0",
+      "t": "Auf einem separaten Mac nutzten wir MarkText 0.24.0 mit Pandoc 3.15, um eine kurze Markdown-Datei zu exportieren. Wir prüften die Dokumentstruktur in der .docx-Datei auf Überschriftenformate, Absatztext und Listennummerierung. Das Layout in Word prüften wir nicht. In einem separaten Linux-Lauf mit MarkText 0.24.0 haben wir eine Tabellenzeile nach oben verschoben und wieder zurückgezogen, und das Ziehen von Spalten haben wir nicht getestet. Wir haben den Text der Linux-PDF geprüft. Für die Layoutprüfung haben wir MarkText 0.24.0 aus dem Quellcode gebaut, weil beim offiziellen Mac-Download kein Fenster geöffnet wurde. Wir haben 12 von 592 Seiten geprüft. Das Buch enthielt keine Bilder, Tabellen oder Code. Die Rechtschreibprüfung markierte keine unserer beiden falschen Schreibweisen, und wir konnten nicht herausfinden, warum; probieren Sie es also auf Ihrem eigenen Computer aus, bevor Sie sich darauf verlassen."
     },
     "rev:marktext:method[6][0]": {
       "h": "bd7ed6060681",
@@ -213,8 +213,8 @@
       "t": "Kann MarkText eine PDF- oder Word-Datei speichern?"
     },
     "rev:marktext:story:export-in-marktext.body": {
-      "h": "4decc92f6e09",
-      "t": "**MarkText kann ein langes Buch als PDF exportieren, lässt aber Seitenzahlen aus.** Unter Linux stimmte der exportierte Text Buchstabe für Buchstabe mit dem Buch überein. Auf einem Mac nutzten wir eine aus dem Quellcode erstellte Kopie. Die ersten acht und letzten vier Seiten seines 592-seitigen PDF hatten saubere Überschriften und Absätze, ohne abgeschnittenen Text.\n\nWähle Typora, wenn du Seitenzahlen brauchst. Beide Editoren brauchen einen kostenlosen Helfer namens Pandoc für Word-Dateien. Wir haben den Word-Export in keinem von beiden getestet."
+      "h": "05afeccbba93",
+      "t": "**MarkText kann ein langes Buch als PDF exportieren, lässt aber Seitenzahlen aus.** Unter Linux stimmte der exportierte Text Buchstabe für Buchstabe mit dem Buch überein. Auf einem Mac nutzten wir eine aus dem Quellcode erstellte Kopie. Die ersten acht und letzten vier Seiten seines 592-seitigen PDF hatten saubere Überschriften und Absätze, ohne abgeschnittenen Text.\n\nWählen Sie Typora, wenn Sie Seitenzahlen benötigen. Beide Editoren brauchen für Word-Dateien ein kostenloses Hilfsprogramm namens Pandoc. Aktivieren Sie in MarkText unter Preferences → Images & export die Option Enable Pandoc conversion und wählen Sie dann File → Convert with Pandoc → Word (.docx). Unsere Word-Datei behielt beide Überschriftenebenen, den Absatz und die drei Aufzählungspunkte bei. Den Word-Export in Typora haben wir nicht getestet."
     },
     "rev:marktext:story:export-in-marktext.credit[0]": {
       "h": "5acbbc1e691b",
