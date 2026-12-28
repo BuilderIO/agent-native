@@ -135,7 +135,7 @@ export const drawdb: AppGuide = {
       "Opening-only test, December 26, 2026: we opened the same 10 published DBML designs in drawDB and ChartDB on Linux and counted a design only when every table in the file appeared in the diagram. drawDB opened 7 and ChartDB opened 4. One published file held no tables, so we set it aside and froze a replacement schema with 4 tables before either editor was tested on it. This test opens files; it does not rename a column or export a copy back, so the round-trip counts above stay as they are.",
     ],
     [
-      "Features available only on a paid plan earn half a point each for both drawDB and dbdiagram.io.",
+      "Paid features earn half a point only when you can unlock them in the same app. Features that require switching to another version earn no points.",
     ],
   ],
   original: "dbdiagram-io",
