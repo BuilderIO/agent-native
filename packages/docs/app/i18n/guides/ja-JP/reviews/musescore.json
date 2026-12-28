@@ -85,8 +85,8 @@
       "t": "MuseScore Studio で開いたベートーヴェンの弦楽四重奏曲「大フーガ」第1ページ"
     },
     "rev:musescore:perf": {
-      "h": "371d700d91c6",
-      "t": "MuseScore Studio は Linux で 240 小節を 0.33 秒で移調しました。Mac での別のテストでは、1,920 小節の移調に 25.92 秒かかりました。表では MuseScore Studio には Linux の結果を使っています。"
+      "h": "6444703ed257",
+      "t": "MuseScore Studio は Linux で240小節を0.33秒で移調しました。表の評価は、1,920小節の楽譜を使った Sibelius First との Mac テストによるもので、移調には25.92秒かかりました。"
     },
     "rev:musescore:method[0][0]": {
       "h": "5c3c0ca46012",

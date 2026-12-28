@@ -85,8 +85,8 @@
       "t": "MuseScore Studio 開啟貝多芬弦樂四重奏作品《大賦格》第一頁"
     },
     "rev:musescore:perf": {
-      "h": "371d700d91c6",
-      "t": "MuseScore Studio 在 Linux 上以 0.33 秒轉調了 240 小節。在另外一項 Mac 測試中，轉調 1,920 小節用了 25.92 秒。表格中 MuseScore Studio 使用的是 Linux 結果。"
+      "h": "6444703ed257",
+      "t": "在 Linux 上，MuseScore Studio 用 0.33 秒移調 240 小節。表格中的評級來自與 Sibelius First 比較的 Mac 測試，使用 1,920 小節的樂譜，移調花了 25.92 秒。"
     },
     "rev:musescore:method[0][0]": {
       "h": "5c3c0ca46012",

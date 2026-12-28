@@ -28,9 +28,6 @@ export type Trial = {
   unranked?: boolean;
   /** On an additional trial: its tasks count, and an app that skipped them isn’t graded. */
   graded?: boolean;
-  /** On an additional trial: a job one app couldn’t finish still needs timing,
-   * so it doesn’t yet replace the main test’s grades. */
-  awaitingJob?: boolean;
   platform?: "mac" | "linux";
   apart?: boolean;
   scope?: string;
@@ -452,7 +449,7 @@ export function speedScores(
   // another app never changes the first test's scores. Tests with the page's
   // own product come first: its grade answers the question the page asks.
   const hasOriginal = (test: Trial) =>
-    !test.awaitingJob && test.runs.some(({ app }) => app === original);
+    test.runs.some(({ app }) => app === original);
   const perTrial: (SpeedScore | null)[][] = [
     { test: trial, rows: gradedTasks(names, trial, pooled) },
     ...separate.map((test) => ({ test, rows: gradedTasks(names, test) })),
@@ -563,9 +560,7 @@ export function separateTests(
   // speedScores takes the shared apps' grades from there.
   const direct =
     original && !mainSet.has(original)
-      ? graded.find(
-          (t) => !t.awaitingJob && t.runs.some((r) => r.app === original),
-        )
+      ? graded.find((t) => t.runs.some((r) => r.app === original))
       : undefined;
   const sharedApps = mainApps.filter((name) =>
     (direct ? [direct] : graded).some((t) =>
