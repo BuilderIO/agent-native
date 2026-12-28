@@ -114,24 +114,26 @@ export const onenote: GuideData = {
       {
         id: "history",
         name: "Go back to an older version",
-        values: ["verified", "verified", "verified"],
+        values: ["verified", "missing", "verified"],
+        tested: [1],
         sources: [
           "https://td.byui.edu/TDClient/79/ITHelpCenter/KB/ArticleDet?ID=11806",
           "https://github.com/AlienTechSoftware/notecraft/blob/main/docs/feature-parity.md",
           "https://affine.pro/pricing",
         ],
-        note: "AFFiNE’s free cloud keeps seven days.",
+        note: "In NoteCraft 0.0.42 in Agent-Native, our edits survived a restart, but Page Versions listed only the current page. We couldn’t restore an earlier copy. AFFiNE’s free cloud keeps seven days.",
       },
       {
         id: "search-pictures",
         name: "Find words inside pictures",
-        values: ["verified", "partial", "missing"],
+        values: ["verified", "missing", "missing"],
+        tested: [1],
         sources: [
           "https://atus.wwu.edu/kb/onenote-capture-organize-and-search-notes-any-device",
           "https://github.com/AlienTechSoftware/notecraft/blob/main/docs/feature-parity.md",
           "https://github.com/toeverything/AFFiNE/blob/v0.27.4/packages/common/reader/src/reader.ts#L719-L725",
         ],
-        note: "After we set up NoteCraft’s text reader, it found QUERCUS printed only in a picture. It misread three earlier versions of the picture. AFFiNE’s search covers a picture’s caption, not the words in the picture.",
+        note: "NoteCraft 0.0.42 in Agent-Native couldn’t read text in our picture because the files its text reader needs were missing. AFFiNE searches picture captions only.",
       },
       {
         id: "password",
