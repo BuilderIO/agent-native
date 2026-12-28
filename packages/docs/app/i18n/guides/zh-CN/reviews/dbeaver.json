@@ -153,12 +153,12 @@
       "t": "DBeaver 打开了全部十个文件。我们没有连接数据库，也没有运行 SQL。"
     },
     "rev:dbeaver:compat.table.row[1].c[0]": {
-      "h": "e872bdd3db14",
-      "t": "列在 DBeaver 的导入指南中"
+      "h": "e26e21e15596",
+      "t": "已导入连接信息"
     },
     "rev:dbeaver:compat.table.row[1].c[1]": {
-      "h": "f44c15460015",
-      "t": "该指南涵盖了连接配置的导入，但你需要**单独提供密码和 SSH 密钥**。我们尚未实际测试导入流程。"
+      "h": "fcc09cd49860",
+      "t": "我们手动编写的项目文件中有两个连接，DBeaver 26.3.1 保留了两者的主机和用户名。**请重新输入密码并重新配置 SSH 隧道。**"
     },
     "rev:dbeaver:compat.table.row[2].c[0]": {
       "h": "7623b3d1fa6b",

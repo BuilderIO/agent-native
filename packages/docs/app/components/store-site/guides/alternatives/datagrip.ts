@@ -191,7 +191,7 @@ export const datagripAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "How easy is the move from DataGrip to DBeaver?",
-            a: "**DBeaver can import your connections.** Enter your passwords and set up SSH tunnels again. In two connections from hand-written DataGrip project files, DBeaver 26.3.1 kept the driver, host, port, database and username.",
+            a: "**DBeaver can import your connections.** Enter your passwords and set up SSH tunnels again. DBeaver kept the driver, host, port, database and username from our sample project files.",
             sources: [
               [
                 "DBeaver on importing connections",

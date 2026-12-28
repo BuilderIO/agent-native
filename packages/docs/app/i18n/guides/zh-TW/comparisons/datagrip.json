@@ -241,8 +241,8 @@
       "t": "從 DataGrip 搬到 DBeaver 有多容易？"
     },
     "alt:datagrip:app:dbeaver.rev.qa[0].a": {
-      "h": "dbf965e2b136",
-      "t": "**DBeaver 可以匯入你的連線。** 你需要重新輸入密碼並重新設定 SSH 通道。我們手動編寫了 DataGrip 專案檔，其中的兩個連線匯入 DBeaver 26.3.1 後都保留了驅動程式、主機、連接埠、資料庫和使用者名稱。"
+      "h": "1b0cb2651ac9",
+      "t": "**DBeaver 可以匯入你的連線。** 你需要重新輸入密碼並重新設定 SSH 通道。DBeaver 保留了範例專案檔中的驅動程式、主機、連接埠、資料庫和使用者名稱。"
     },
     "alt:datagrip:app:dbeaver.rev.qa[0].sources[0]": {
       "h": "3761412b9347",
