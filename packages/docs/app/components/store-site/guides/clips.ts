@@ -1005,6 +1005,15 @@ export const wordcraftLetter: StudyClip = {
   alt: "Bolding the date line in an invented three-line letter in WordCraft.",
 };
 
+export const wordcraftTrackedChanges: StudyClip = {
+  src: "/store-preview/guides/wordcraft/wordcraft-tracked-changes.mp4?v=73f090f87d",
+  poster:
+    "/store-preview/guides/wordcraft/wordcraft-tracked-changes.webp?v=1136308915",
+  width: 1280,
+  height: 800,
+  alt: "WordCraft web editor on the Review tab accepting tracked edits in a fictional studio rental agreement so the fee reads $850 per month while another reviewer's markup and comment remain, then undoing back to the original tracked changes",
+};
+
 export const photocraftBrushClip: StudyClip = {
   src: "/store-preview/guides/photocraft/photocraft-brush-clip.mp4?v=16db9205f4",
   poster:
