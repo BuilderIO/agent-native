@@ -93,8 +93,8 @@
       "t": "Conductor 的云端任务只得一半分数，因为至少需要 Pro 套餐。"
     },
     "rev:t3:method[1][0]": {
-      "h": "a390f38003ce",
-      "t": "我们于 2026 年 12 月将 T3 Code 0.1.17 (Beta) 与 Conductor 0.107.2 进行了比较。关于这两款应用的内容来自其开发者文档和用户反馈。\n\n本次评测中，我们截取了 T3 Code 消息框的图片，并将它与 Conductor 进行了计时对比。我们还在方法页面介绍了一项独立的脚本测试，用于检查它在编辑失败后如何恢复；该测试不计入本次评测。\n\n我们仅在速度测试中使用了免费的 Conductor 账号。"
+      "h": "fbb3e46596af",
+      "t": "我们于 2026 年 12 月将 T3 Code 0.1.17 (Beta) 与 Conductor 0.107.2 进行了比较。关于这两款应用的内容来自其开发者文档和用户反馈。\n\n本次评测中，我们截取了 T3 Code 消息框的图片，并将它与 Conductor 进行了计时对比。我们还在方法页面介绍了一项独立的脚本测试，用于检查它在编辑失败后如何恢复；该测试不计入本次评测。\n\n我们在速度测试中使用了免费的 Conductor 账号。12 月 27 日，我们还在全新配置文件中测试了 T3 Code 的历史记录导入。导入的 Codex 聊天记住了切换前的一个暗号词。我们没有测试来自 Conductor 的 Claude Code 聊天。"
     },
     "rev:t3:method[2][0]": {
       "h": "96369fcfc48f",
@@ -113,8 +113,8 @@
       "t": "可以把 Conductor 项目带到 T3 Code 吗？"
     },
     "rev:t3:compat.body": {
-      "h": "ca8b811731cf",
-      "t": "**切换前，请先在 Conductor 中完成重要对话。** 如果你从电脑导入 Claude Code 或 Codex 聊天记录，请重新把附件发送给智能体。"
+      "h": "a9198d8602fd",
+      "t": "**在继续导入的 Codex 聊天前，请先退出 Conductor。** Conductor 保持打开时，Codex 不会接收我们的下一条消息。如果你从电脑导入 Claude Code 或 Codex 聊天记录，请重新把附件发送给智能体。"
     },
     "rev:t3:compat.evidence": {
       "h": "20949017b7d1",
@@ -153,12 +153,12 @@
       "t": "**T3 Code 表示可以从您的电脑导入它们。**"
     },
     "rev:t3:compat.table.row[2].c[0]": {
-      "h": "b717b8284ec0",
-      "t": "测试需要登录 Conductor"
+      "h": "deb0147a950c",
+      "t": "部分支持"
     },
     "rev:t3:compat.table.row[2].c[1]": {
-      "h": "235bf1e7ee13",
-      "t": "我们无法确认 T3 Code 是否能找到你在 Conductor 中开始的对话。"
+      "h": "73950edccff2",
+      "t": "我们导入了一条未完成的 Codex 聊天记录。退出 Conductor 后，我们可以在 T3 Code 中继续这条对话。提示词、回复、模型、文件夹和分支都保留了下来。正在运行的命令、中断状态以及 High 推理强度设置没有保留。T3 Code 将 Conductor 的隐藏指令显示为我们自己的消息，并将其用作聊天标题。"
     },
     "rev:t3:story:copies.heading": {
       "h": "a063779bf693",

@@ -93,8 +93,8 @@
       "t": "Conductor obtient la moitié des points pour les tâches dans le cloud, qui nécessitent au minimum un abonnement Pro."
     },
     "rev:t3:method[1][0]": {
-      "h": "a390f38003ce",
-      "t": "Nous avons comparé T3 Code 0.1.17 (Beta) à Conductor 0.107.2 en décembre 2026. Nos informations sur les deux applications proviennent de la documentation de leurs éditeurs et de personnes qui les utilisent.\n\nPour cet avis, nous avons pris une capture de la zone de message de T3 Code et chronométré l’application face à Conductor. Un test distinct, réalisé par script, sur sa capacité à récupérer après une modification qui échoue est présenté sur notre page de méthode et n’est pas pris en compte ici.\n\nNous avons utilisé un compte Conductor gratuit uniquement pour le test de vitesse."
+      "h": "fbb3e46596af",
+      "t": "Nous avons comparé T3 Code 0.1.17 (Beta) à Conductor 0.107.2 en décembre 2026. Nos informations sur les deux applications proviennent de la documentation de leurs éditeurs et de personnes qui les utilisent.\n\nPour cet avis, nous avons pris une capture de la zone de message de T3 Code et chronométré l’application face à Conductor. Un test distinct, réalisé par script, sur sa capacité à récupérer après une modification qui échoue est présenté sur notre page de méthode et n’est pas pris en compte ici.\n\nNous avons utilisé un compte Conductor gratuit pour le test de vitesse. Le 27 décembre, nous avons aussi essayé l’importation d’historique de T3 Code dans un profil neuf. La conversation Codex importée s’est souvenue d’un mot de code donné avant le changement. Nous n’avons pas testé les conversations Claude Code issues de Conductor."
     },
     "rev:t3:method[2][0]": {
       "h": "96369fcfc48f",
@@ -113,8 +113,8 @@
       "t": "Pouvez-vous transférer vos projets Conductor vers T3 Code ?"
     },
     "rev:t3:compat.body": {
-      "h": "ca8b811731cf",
-      "t": "**Terminez les conversations importantes dans Conductor avant de changer d’application.** Si vous importez une conversation Claude Code ou Codex depuis votre ordinateur, envoyez de nouveau à l’agent les pièces jointes."
+      "h": "a9198d8602fd",
+      "t": "**Quittez Conductor avant de poursuivre une conversation Codex importée.** Tant que Conductor restait ouvert, Codex n’acceptait pas notre message suivant. Si vous importez une conversation Claude Code ou Codex depuis votre ordinateur, envoyez de nouveau à l’agent les pièces jointes."
     },
     "rev:t3:compat.evidence": {
       "h": "20949017b7d1",
@@ -153,12 +153,12 @@
       "t": "**T3 Code indique qu’il peut les importer depuis votre ordinateur.**"
     },
     "rev:t3:compat.table.row[2].c[0]": {
-      "h": "b717b8284ec0",
-      "t": "Test impossible sans compte Conductor"
+      "h": "deb0147a950c",
+      "t": "En partie"
     },
     "rev:t3:compat.table.row[2].c[1]": {
-      "h": "235bf1e7ee13",
-      "t": "Nous n’avons pas pu confirmer si T3 Code peut retrouver une conversation commencée dans Conductor."
+      "h": "73950edccff2",
+      "t": "Nous avons importé une conversation Codex inachevée. Après avoir quitté Conductor, nous avons pu la poursuivre dans T3 Code. L’invite, la réponse, le modèle, le dossier et la branche ont été repris. La commande en cours, l’état interrompu et le réglage d’effort High n’ont pas suivi. T3 Code a affiché les instructions masquées de Conductor comme nos propres messages et les a utilisées comme titre de la conversation."
     },
     "rev:t3:story:copies.heading": {
       "h": "a063779bf693",
