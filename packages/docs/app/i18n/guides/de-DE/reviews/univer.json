@@ -413,8 +413,8 @@
       "t": "Microsofts Vorlage Project Planner in Microsoft Excel"
     },
     "orig:excel:perf.summary": {
-      "h": "bc072fa02fc1",
-      "t": "**GridCraft und LibreOffice Calc sortierten die Arbeitsmappe in weniger als drei Sekunden.** Excel brauchte fast zehn.\n\nCalc war auch am schnellsten, als wir einen Satz änderten oder die Liste filterten. Excel speicherte die Arbeitsmappe am schnellsten und aktualisierte eine PivotTable am schnellsten."
+      "h": "ee0f9cdab8eb",
+      "t": "**GenOffice Sheets hat eine große Arbeitsmappe deutlich schneller geöffnet als Excel**, während LibreOffice Calc und GridCraft weit zurücklagen.\n\nExcel und GridCraft fügten eine große Tabelle fast sofort ein, während Calc und GenOffice Sheets länger brauchten. Excel war am schnellsten beim Speichern, dicht gefolgt von GenOffice Sheets.\n\n**Früherer Test, 22. Dezember:** Calc hat die Arbeitsmappe am schnellsten neu berechnet und gefiltert. Calc und die Mac-App von GridCraft sortierten sie deutlich schneller als Excel. Diese Ergebnisse fließen nicht in die Noten ein."
     },
     "orig:excel:perf.scope": {
       "h": "b43a49c636dd",

@@ -1061,8 +1061,8 @@
       "t": "الوسيط من ثلاث جولات لكل مهمة · Mac · 27 ديسمبر 2026"
     },
     "cmp:google-docs:add[0].summary": {
-      "h": "7e37a119fb3c",
-      "t": "**استبدل LibreOffice Writer كلمة 3,599 مرة في أقل من خُمس ثانية.** استغرق GenOffice Docs نحو 3 ثوانٍ، وONLYOFFICE ‏12 ثانية، وGoogle Docs ‏14 ثانية. واستغرق التراجع من ثانيتين إلى 3 ثوانٍ في تطبيقات سطح المكتب الثلاثة ونحو 7 ثوانٍ في Google Docs."
+      "h": "c7af17027824",
+      "t": "**استبدل LibreOffice Writer كلمة في مستند طويل أسرع بكثير من GenOffice Docs وONLYOFFICE وGoogle Docs.** كما تراجعت التطبيقات المكتبية الثلاثة عن التغيير أسرع من Google Docs."
     },
     "cmp:google-docs:add[0].method": {
       "h": "70ea7bbe3e89",

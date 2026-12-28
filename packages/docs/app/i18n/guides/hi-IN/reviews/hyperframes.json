@@ -397,12 +397,12 @@
       "t": "GitHub, 2026, Linux पर"
     },
     "rev:hyperframes:perf": {
-      "h": "15ec06cd865e",
-      "t": "**Mac पर HyperFrames ने ये वीडियो EffectCraft के वेब संस्करण से लगभग दो से पाँच गुना तेज़ रेंडर किए।** इसमें 5.5 से 19 सेकंड लगे, और EffectCraft में 16 से 92 सेकंड।"
+      "h": "eeaa957b11b3",
+      "t": "**Mac पर HyperFrames ने ये वीडियो EffectCraft के वेब संस्करण से कहीं तेज़ी से रेंडर किए।**"
     },
     "rev:hyperframes:perfText.summary": {
-      "h": "15ec06cd865e",
-      "t": "**Mac पर HyperFrames ने ये वीडियो EffectCraft के वेब संस्करण से लगभग दो से पाँच गुना तेज़ रेंडर किए।** इसमें 5.5 से 19 सेकंड लगे, और EffectCraft में 16 से 92 सेकंड।"
+      "h": "eeaa957b11b3",
+      "t": "**Mac पर HyperFrames ने ये वीडियो EffectCraft के वेब संस्करण से कहीं तेज़ी से रेंडर किए।**"
     },
     "rev:hyperframes:perfText.scope": {
       "h": "d63962c323e7",

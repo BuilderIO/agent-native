@@ -586,8 +586,8 @@
       "t": "音声入力を止めてからテキストが表示されるまでの時間"
     },
     "cmp:wispr-flow:trial.summary": {
-      "h": "3db39b0f8b11",
-      "t": "Handy は録音を停止してから 0.4 秒未満で最終テキストを表示しました。Wispr Flow は短い文で約半秒、長い各文章で1秒弱かかりました。スピード評価は、ショートカットを離してから完成テキストが表示されるまでの待ち時間のみを対象とし、長さの異なる3回の録音で測定しました。3回の庭のテストすべてにおいて、OpenWhispr は「overlooking the water」の代わりに「overlooking theoking the water」と書きました。Handy、Hex、Wispr Flow は9回すべての試行で言葉を正しく得ました。OpenWhispr は9回中4回で正しく得ました。"
+      "h": "a16b4c725c98",
+      "t": "Handy は録音を停止した後、最終テキストを最も早く表示し、Wispr Flow が僅差で続きました。この速度評価は、ショートカットを離した後に完成したテキストが表示されるまでの待ち時間のみを対象としています。3 つの「garden」テストすべてで、OpenWhispr は “overlooking the water” の代わりに “overlooking theoking the water” と書きました。Handy、Hex、Wispr Flow は毎回正しく単語を認識しました。OpenWhispr は認識できませんでした。"
     },
     "cmp:wispr-flow:trial.method": {
       "h": "2f7d6b75c00a",

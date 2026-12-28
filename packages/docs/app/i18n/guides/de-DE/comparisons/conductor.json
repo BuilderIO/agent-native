@@ -657,8 +657,8 @@
       "t": "Conductor-Workflow"
     },
     "orig:conductor:perf.summary": {
-      "h": "9c32db92a2ad",
-      "t": "**T3 Code zeigte eine sehr große Datei im Terminal mehr als zehnmal so schnell wie Conductor.** Conductor öffnete ein Projekt am schnellsten wieder. Conductor und T3 Code klonten eines in weniger als der halben Zeit von Emdash."
+      "h": "afa27303984d",
+      "t": "**T3 Code hat eine sehr große Datei in seinem Terminal deutlich schneller angezeigt als Conductor.** Conductor hat ein Projekt am schnellsten wieder geöffnet. Conductor und T3 Code haben eines deutlich schneller geklont als Emdash."
     },
     "orig:conductor:perf.scope": {
       "h": "18bbff5f9773",
@@ -681,8 +681,8 @@
       "t": "Mittlere Zeit aus drei Runden pro Aufgabe · Mac · 28. Dezember 2026"
     },
     "cmp:conductor:trial.summary": {
-      "h": "9c32db92a2ad",
-      "t": "**T3 Code zeigte eine sehr große Datei im Terminal mehr als zehnmal so schnell wie Conductor.** Conductor öffnete ein Projekt am schnellsten wieder. Conductor und T3 Code klonten eines in weniger als der halben Zeit von Emdash."
+      "h": "afa27303984d",
+      "t": "**T3 Code hat eine sehr große Datei in seinem Terminal deutlich schneller angezeigt als Conductor.** Conductor hat ein Projekt am schnellsten wieder geöffnet. Conductor und T3 Code haben eines deutlich schneller geklont als Emdash."
     },
     "cmp:conductor:trial.method": {
       "h": "203da092744b",

@@ -94,7 +94,7 @@
     },
     "rev:squoosh:perf": {
       "h": "dc54f3a4a082",
-      "t": "**Squoosh 压缩 JPEG 的速度远快于 TinyPNG**，而 TinyPNG 处理 PNG 稍快一些。MAZANOKE 完成全部三项任务的速度最快，但生成的 JPEG 体积最大。TinyPNG 生成的体积最小。质量设置有所不同。"
+      "t": "**Squoosh 压缩 JPEG 的速度远快于 TinyPNG**，而 TinyPNG 处理 PNG 略快。MAZANOKE 在三项任务中都最快，但生成的 JPEG 最大。TinyPNG 生成的最小。两者的画质设置不同。"
     },
     "rev:squoosh:method[0][0]": {
       "h": "40542c7c911c",
@@ -361,8 +361,8 @@
       "t": "比较免费的 TinyPNG 替代方案"
     },
     "orig:tinypng:perf.summary": {
-      "h": "c6c99b37130e",
-      "t": "**处理大型 WebP 时，MAZANOKE 最先完成。** 处理 PNG 时，Squoosh 的 Browser PNG 用时约两秒，而 MAZANOKE 用时 1 分 45 秒。\n\nSquoosh 会保留每个像素，而 MAZANOKE 会减少颜色数量，将文件压缩到原来的三分之一大小。如果 OxiPNG 卡住了（我们测试时就是如此），可以试试 Browser PNG。\n\nPNG 导出速度慢，拉低了 MAZANOKE 的评分。我们没有计时 TinyPNG 的在线服务。"
+      "h": "dc54f3a4a082",
+      "t": "**Squoosh 压缩 JPEG 的速度远快于 TinyPNG**，而 TinyPNG 处理 PNG 略快。MAZANOKE 在三项任务中都最快，但生成的 JPEG 最大。TinyPNG 生成的最小。两者的画质设置不同。"
     },
     "orig:tinypng:perf.scope": {
       "h": "694dea681fb9",

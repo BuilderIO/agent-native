@@ -121,8 +121,8 @@
       "t": "Eine graue Halterung mit zwei Bohrungen in FreeCAD. Die Ansicht dreht sich von einer schrägen Position senkrecht nach oben und wieder zurück."
     },
     "rev:freecad:perf": {
-      "h": "6e5d10d8cab3",
-      "t": "**SolidCraft war am schnellsten beim Öffnen eines großen Modells, beim Verschieben eines Teils und beim Exportieren des Modells unter Windows.** SOLIDWORKS öffnete das Modell und verschob ein Teil schneller als FreeCAD, aber FreeCAD exportierte es viel schneller. Das Modell verwendete viele identische Teile, sodass andere Designs andere Ergebnisse liefern können.\n\nDas Verschieben in FreeCAD war nur beim ersten Mal langsam, und in einem früheren Test auf einem Mac öffnete es dieselbe Datei in etwa 8 Sekunden."
+      "h": "d3f5585b5882",
+      "t": "**SolidCraft war unter Windows am schnellsten beim Öffnen eines großen Modells, beim Verschieben eines Teils und beim Exportieren des Modells.** SOLIDWORKS öffnete das Modell und verschob ein Teil schneller als FreeCAD, aber FreeCAD exportierte es deutlich schneller. Das Modell verwendete viele identische Teile, daher können andere Konstruktionen andere Ergebnisse liefern.\n\nFreeCADs Verschieben war nur beim ersten Mal langsam."
     },
     "rev:freecad:method[0][0]": {
       "h": "3dc60a2d4a71",
@@ -513,8 +513,8 @@
       "t": "Erfordert den Premium-Tarif."
     },
     "orig:solidworks:perf.summary": {
-      "h": "c3f52fcdce09",
-      "t": "**SolidCraft war am schnellsten beim Öffnen eines großen Modells, beim Verschieben eines Teils und beim Exportieren des Modells unter Windows.** SOLIDWORKS öffnete das Modell und verschob ein Teil schneller als FreeCAD, aber FreeCAD exportierte es viel schneller. Das Modell verwendete viele identische Teile, sodass andere Designs andere Ergebnisse liefern können."
+      "h": "d3f5585b5882",
+      "t": "**SolidCraft war unter Windows am schnellsten beim Öffnen eines großen Modells, beim Verschieben eines Teils und beim Exportieren des Modells.** SOLIDWORKS öffnete das Modell und verschob ein Teil schneller als FreeCAD, aber FreeCAD exportierte es deutlich schneller. Das Modell verwendete viele identische Teile, daher können andere Konstruktionen andere Ergebnisse liefern.\n\nFreeCADs Verschieben war nur beim ersten Mal langsam."
     },
     "orig:solidworks:perf.scope": {
       "h": "428ce516df11",

@@ -329,8 +329,8 @@
       "t": "مادة حجرية في Substance 3D Designer، معروضة كوحدات مترابطة، وعلى أسطوانة، وكصورة مسطحة"
     },
     "orig:substance-3d-designer:perf.summary": {
-      "h": "6e0eea62d497",
-      "t": "**كان Material Maker الأسرع على Mac في فتح المخطط وإظهار التغيير.** حفظ Designer الخرائط الثلاث في أقل من ثانية، بينما استغرق MaterialCraft نحو ثانيتين وMaterial Maker نحو إحدى عشرة ثانية.\n\nتقييم السرعة خاص بتطبيق MaterialCraft 0.5.0 لنظام Mac. يفتح Get نسخة الويب، التي استغرقت نحو ضعفين إلى 8 أضعاف الوقت في المهام نفسها."
+      "h": "982939e7cf1b",
+      "t": "**فتح Material Maker الرسم البياني وأظهر تغييرًا أسرع من غيره على Mac.** حفظ Designer الخرائط الثلاث أسرع من غيره، متقدمًا على MaterialCraft، بينما تأخر Material Maker كثيرًا.\n\nدرجة السرعة تخص تطبيق MaterialCraft 0.5.0 لنظام Mac. أما Get فيفتح نسخة الويب، وكانت أبطأ في المهام نفسها."
     },
     "orig:substance-3d-designer:perf.scope": {
       "h": "954b97b45b2a",
@@ -457,8 +457,8 @@
       "t": "GitHub, 2026"
     },
     "cmp:substance-3d-designer:trial.summary": {
-      "h": "6e0eea62d497",
-      "t": "**كان Material Maker الأسرع على Mac في فتح المخطط وإظهار التغيير.** حفظ Designer الخرائط الثلاث في أقل من ثانية، بينما استغرق MaterialCraft نحو ثانيتين وMaterial Maker نحو إحدى عشرة ثانية.\n\nتقييم السرعة خاص بتطبيق MaterialCraft 0.5.0 لنظام Mac. يفتح Get نسخة الويب، التي استغرقت نحو ضعفين إلى 8 أضعاف الوقت في المهام نفسها."
+      "h": "982939e7cf1b",
+      "t": "**فتح Material Maker الرسم البياني وأظهر تغييرًا أسرع من غيره على Mac.** حفظ Designer الخرائط الثلاث أسرع من غيره، متقدمًا على MaterialCraft، بينما تأخر Material Maker كثيرًا.\n\nدرجة السرعة تخص تطبيق MaterialCraft 0.5.0 لنظام Mac. أما Get فيفتح نسخة الويب، وكانت أبطأ في المهام نفسها."
     },
     "cmp:substance-3d-designer:trial.method": {
       "h": "af0fcd11525d",
@@ -585,8 +585,8 @@
       "t": "Material Maker 1.8 يبني مادة خشبية، مع كتلتي Warp وBlend متصلتين في المنتصف، ومكتبة الكتل على اليسار، وحبيبات الخشب على مكعب مستدير في معاينة 3D في الأسفل يمينًا"
     },
     "cmp:substance-3d-designer:add[0].summary": {
-      "h": "324b04e9e6c1",
-      "t": "**يستجيب Material Maker بشكل أسرع من نسخة الويب لـ MaterialCraft** عند تغيير قيمة واحدة في كل مرة. يحدث ضبط المستويات هناك فورًا تقريبًا، بينما قد يتوقف MaterialCraft لنحو تسع ثوانٍ.\n\nيفتح Material Maker المشاريع أيضًا ويصدّر النسيجات المنتهية بسرعة أكبر. لا يُدرج Substance 3D Designer هنا، وقد تختلف النتائج على مخططات أخرى."
+      "h": "116558a32946",
+      "t": "**يستجيب Material Maker أسرع بكثير من نسخة الويب من MaterialCraft** عند تغيير قيمة واحدة في كل مرة، خاصة عند ضبط المستويات.\n\nكما يفتح Material Maker المشاريع ويصدّر الخامات الجاهزة أسرع. لم يُدرج Substance 3D Designer هنا، وقد تختلف النتائج على رسوم بيانية أخرى."
     },
     "cmp:substance-3d-designer:trial.scope": {
       "h": "954b97b45b2a",

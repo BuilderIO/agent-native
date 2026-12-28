@@ -677,8 +677,8 @@
       "t": "Recalcular, colar e ordenar uma pasta de trabalho de 120.000 linhas"
     },
     "cmp:google-sheets:trial.summary": {
-      "h": "25c5404c279f",
-      "t": "**O GridCraft recalculou 120.000 linhas em cerca de um terço do tempo que o Google Sheets precisou.** O Google Sheets foi mais rápido ao reorganizar dados. Ele ordenou a pasta de trabalho em menos da metade do tempo e colou 60.000 linhas cerca de um segundo mais rápido."
+      "h": "bcb02c7ea270",
+      "t": "**O GridCraft recalculou uma planilha grande muito antes do Google Sheets.** O Google Sheets foi mais rápido para reorganizar dados: ordenou a pasta de trabalho e colou linhas mais cedo."
     },
     "cmp:google-sheets:trial.method": {
       "h": "d618e60d8468",
@@ -689,8 +689,8 @@
       "t": "Mediana de três rodadas por tarefa · Mac · 28 de dezembro de 2026"
     },
     "cmp:google-sheets:add[0].summary": {
-      "h": "657bcabb552e",
-      "t": "**No Mac, o GridCraft foi mais rápido que o Univer Sheets nas três tarefas.** O Univer Sheets levou cerca de 12 segundos para recalcular, 35 para colar 60.000 linhas e 14 para classificar. A edição web do GridCraft levou cerca de 2, 3,5 e 5."
+      "h": "c2ee164e78c0",
+      "t": "**No Mac, o GridCraft foi mais rápido que o Univer Sheets nas três tarefas**: recalcular, colar e ordenar."
     },
     "cmp:google-sheets:add[0].method": {
       "h": "7e6ffa76c6f9",

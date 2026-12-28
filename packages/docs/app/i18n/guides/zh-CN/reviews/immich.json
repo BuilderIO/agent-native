@@ -505,8 +505,8 @@
       "t": "Hacker News，2025"
     },
     "rev:immich:perf": {
-      "h": "96bf9481dadf",
-      "t": "Google Photos 上传这些照片快了大约一秒半。Immich 下载相册快得多，不到五分之一的时间就完成了。两款应用创建相册都大约需要三秒。"
+      "h": "506bb4f86334",
+      "t": "Google Photos 更快地上传了照片。Immich 下载相册快得多。两款应用创建相册的时间大致相同。"
     },
     "rev:immich:win.alt": {
       "h": "6824363fc8da",

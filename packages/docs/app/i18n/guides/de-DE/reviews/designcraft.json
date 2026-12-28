@@ -101,8 +101,8 @@
       "t": "Das Cover eines Beispielmagazins in DesignCraft. Beim Öffnen des Bedienfelds „Pages“ wechselt die Ansicht zu einer zweiseitigen Doppelseite und dann zurück zum Cover."
     },
     "rev:designcraft:perf": {
-      "h": "0629665e660a",
-      "t": "**DesignCraft spart am meisten Zeit, wenn Sie Proofs ausgeben.** Der Export eines vollständigen Buch-PDFs fühlte sich ungefähr sechsmal schneller an als in InDesign.\n\nDesignCraft öffnete ein langes Buch außerdem spürbar schneller, während die Suche-und-Ersetzen im ganzen Buch in beiden schnell wirkte."
+      "h": "36516ae10bc2",
+      "t": "**DesignCraft spart beim Versenden von Korrekturabzügen am meisten Zeit**, mit einem deutlich schnelleren PDF-Export des ganzen Buchs als bei InDesign.\n\nDesignCraft hat außerdem ein langes Buch spürbar schneller geöffnet, während eine Suche und Ersetzung im ganzen Buch in beiden schnell wirkte."
     },
     "rev:designcraft:method[0][0]": {
       "h": "0f6d23ddbeaf",
@@ -405,8 +405,8 @@
       "t": "Adobe InDesign 2027 mit einem Foto der São Paulo Cathedral auf der linken Seite und dem ausgewählten Schlagzeilenrahmen über zwei Textspalten auf der rechten Seite"
     },
     "orig:indesign:perf.summary": {
-      "h": "4d4e7318c253",
-      "t": "**DesignCraft spart beim Versenden von Korrekturabzügen am meisten Zeit.** Wir konnten ein neues PDF des ganzen Buchs in etwa 2.5 Sekunden exportieren, verglichen mit fast 15 Sekunden in InDesign.\n\nDesignCraft öffnete auch die IDML-Datei schneller. Bei kleinen Korrekturen war der Unterschied weniger wichtig: In beiden Apps dauerte es etwa eine Sekunde, ein Wort im ganzen Buch zu ersetzen."
+      "h": "36516ae10bc2",
+      "t": "**DesignCraft spart beim Versenden von Korrekturabzügen am meisten Zeit**, mit einem deutlich schnelleren PDF-Export des ganzen Buchs als bei InDesign.\n\nDesignCraft hat außerdem ein langes Buch spürbar schneller geöffnet, während eine Suche und Ersetzung im ganzen Buch in beiden schnell wirkte."
     },
     "orig:indesign:perf.scope": {
       "h": "0b066cf2a6d9",

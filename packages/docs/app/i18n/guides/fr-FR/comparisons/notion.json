@@ -362,7 +362,7 @@
     },
     "orig:notion:perf.summary": {
       "h": "b11d6774d2e8",
-      "t": "**AppFlowy a exporté et rouvert une très longue page le plus vite, et AFFiNE l’a importée le plus vite.** Notion a mis beaucoup plus de temps à l’importer. Il coupe aussi à 100 000 caractères un long fichier sans lignes vides, tout en annonçant que l’importation est terminée."
+      "t": "**AppFlowy a exporté et rouvert une très longue page le plus vite, et AFFiNE l'a importée le plus vite.** Notion a mis beaucoup plus de temps à l'importer. Il coupe aussi, à 100 000 caractères, un long fichier sans lignes vides, bien qu'il annonce que l'importation est terminée."
     },
     "orig:notion:perf.scope": {
       "h": "407d7c4254e2",
@@ -518,7 +518,7 @@
     },
     "cmp:notion:trial.summary": {
       "h": "b11d6774d2e8",
-      "t": "**AppFlowy a exporté et rouvert une très longue page le plus vite, et AFFiNE l’a importée le plus vite.** Notion a mis beaucoup plus de temps à l’importer. Il coupe aussi à 100 000 caractères un long fichier sans lignes vides, tout en annonçant que l’importation est terminée."
+      "t": "**AppFlowy a exporté et rouvert une très longue page le plus vite, et AFFiNE l'a importée le plus vite.** Notion a mis beaucoup plus de temps à l'importer. Il coupe aussi, à 100 000 caractères, un long fichier sans lignes vides, bien qu'il annonce que l'importation est terminée."
     },
     "cmp:notion:trial.method": {
       "h": "c19971a8a90c",

@@ -101,8 +101,8 @@
       "t": "CADCraft 网格上有三个圆，Tool Sets、Layers 和 Properties 面板已打开。打开 File 菜单并高亮 Save As… 后关闭菜单。图纸仍标记为未保存。"
     },
     "rev:cadcraft:perf": {
-      "h": "6cc5cd87fc01",
-      "t": "**LibreCAD 移动大型图纸最快，而 CADCraft 打开图纸和生成 PDF 更快。** 移动图纸，AutoCAD 用了约十秒，QCAD Community 约七秒半。QCAD 打开图纸和生成 PDF 也最慢。"
+      "h": "a1a14ee23898",
+      "t": "**LibreCAD 移动大型图纸最快，而 CADCraft 打开图纸和生成 PDF 更快。** QCAD Community 打开图纸和生成 PDF 耗时最长。"
     },
     "rev:cadcraft:method[0][0]": {
       "h": "b749e8e21b9f",
@@ -473,8 +473,8 @@
       "t": "Mac 版 AutoCAD 中的办公室平面图，排列着多排办公桌，选中了绿色椅子，旁边是重复形状的调色板"
     },
     "orig:autocad:perf.summary": {
-      "h": "6cc5cd87fc01",
-      "t": "**LibreCAD 移动大型图纸最快，而 CADCraft 打开图纸和生成 PDF 更快。** 移动图纸，AutoCAD 用了约十秒，QCAD Community 约七秒半。QCAD 打开图纸和生成 PDF 也最慢。"
+      "h": "a1a14ee23898",
+      "t": "**LibreCAD 移动大型图纸最快，而 CADCraft 打开图纸和生成 PDF 更快。** QCAD Community 打开图纸和生成 PDF 耗时最长。"
     },
     "orig:autocad:perf.scope": {
       "h": "b7be81ae8909",

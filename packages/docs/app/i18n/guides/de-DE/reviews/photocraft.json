@@ -113,8 +113,8 @@
       "t": "Photoshop entfernte den Hintergrund rund um die Eule mit einem Klick"
     },
     "rev:photocraft:perf": {
-      "h": "35d5243d7b34",
-      "t": "Auf demselben Mac **öffnete Compositor eine große Photoshop-Datei und exportierte ein PNG in voller Größe in etwa der halben Zeit, die PhotoCraft brauchte.** Auch das Speichern einer PSD-Datei mit Ebenen gelang etwa eine Drittelsekunde schneller."
+      "h": "83e45d2b5490",
+      "t": "Auf demselben Mac **öffnete Compositor eine große Photoshop-Datei und exportierte ein PNG in voller Größe deutlich schneller als PhotoCraft.** Auch das Speichern einer PSD-Datei mit Ebenen ging etwas schneller."
     },
     "rev:photocraft:method[0][0]": {
       "h": "8eb67fccb978",

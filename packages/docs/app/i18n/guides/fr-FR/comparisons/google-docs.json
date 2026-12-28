@@ -1061,8 +1061,8 @@
       "t": "Médiane de trois séries par tâche · Mac · 27 décembre 2026"
     },
     "cmp:google-docs:add[0].summary": {
-      "h": "7e37a119fb3c",
-      "t": "**LibreOffice Writer a remplacé un mot 3 599 fois en moins d’un cinquième de seconde.** GenOffice Docs a mis environ 3 secondes, ONLYOFFICE 12 et Google Docs 14. L’annulation a pris 2 à 3 secondes dans les trois applications de bureau et environ 7 dans Google Docs."
+      "h": "c7af17027824",
+      "t": "**LibreOffice Writer a remplacé un mot dans tout un long document bien plus vite que GenOffice Docs, ONLYOFFICE et Google Docs.** Les trois applications de bureau l'ont aussi annulé plus vite que Google Docs."
     },
     "cmp:google-docs:add[0].method": {
       "h": "70ea7bbe3e89",

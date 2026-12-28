@@ -397,12 +397,12 @@
       "t": "GitHub, 2026, sous Linux"
     },
     "rev:hyperframes:perf": {
-      "h": "15ec06cd865e",
-      "t": "**Sur Mac, HyperFrames a effectué le rendu de ces vidéos environ deux à cinq fois plus vite que la version web d’EffectCraft.** Il a mis de 5,5 à 19 secondes, et EffectCraft de 16 à 92."
+      "h": "eeaa957b11b3",
+      "t": "**Sur Mac, HyperFrames a rendu ces vidéos bien plus vite que l'édition web d'EffectCraft.**"
     },
     "rev:hyperframes:perfText.summary": {
-      "h": "15ec06cd865e",
-      "t": "**Sur Mac, HyperFrames a effectué le rendu de ces vidéos environ deux à cinq fois plus vite que la version web d’EffectCraft.** Il a mis de 5,5 à 19 secondes, et EffectCraft de 16 à 92."
+      "h": "eeaa957b11b3",
+      "t": "**Sur Mac, HyperFrames a rendu ces vidéos bien plus vite que l'édition web d'EffectCraft.**"
     },
     "rev:hyperframes:perfText.scope": {
       "h": "d63962c323e7",

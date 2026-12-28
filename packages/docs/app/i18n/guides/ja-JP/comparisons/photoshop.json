@@ -645,8 +645,8 @@
       "t": "CC0 1.0"
     },
     "cmp:photoshop:trial.summary": {
-      "h": "35d5243d7b34",
-      "t": "同じMac上で、**Compositorは大きなPhotoshopファイルを開き、フルサイズのPNGをPhotoCraftの約半分の時間で書き出しました。** レイヤー付きPSDの保存も約3分の1秒速く完了しました。"
+      "h": "83e45d2b5490",
+      "t": "同じ Mac で、**Compositor は大きな Photoshop ファイルを開き、フルサイズの PNG を PhotoCraft よりはるかに早く書き出しました。** レイヤー付き PSD の保存も少し速かったです。"
     },
     "cmp:photoshop:trial.method": {
       "h": "16e4afc8b87e",
@@ -757,8 +757,8 @@
       "t": "Mac上のPhotoshop、GIMP、PhotoCraft"
     },
     "cmp:photoshop:add[2].summary": {
-      "h": "9c70f861e1d1",
-      "t": "**3 件のジョブすべてで Photoshop が最速でした。** Photoshop は PNG を、無料アプリ 2 件のどちらよりも半分以下の時間でエクスポートしました。GIMP と PhotoCraft の Web 版は PSD をほぼ同じ速さで開きました。リサイズが速かったのは PhotoCraft で、エクスポートが速かったのは GIMP でした。"
+      "h": "30ff0f0e5c7c",
+      "t": "**Photoshop は 3 つの作業すべてで最も速く、PNG の書き出しでは大きくリードしました。** GIMP と PhotoCraft のウェブ版は PSD を開く速さがほぼ同じでした。サイズ変更は PhotoCraft が速く、書き出しは GIMP が速かったです。"
     },
     "cmp:photoshop:add[2].method": {
       "h": "98f7df8949f2",
@@ -769,8 +769,8 @@
       "t": "Photoshopの作業はスクリプトで実行したため、その時間にはメニューやダイアログは含まれていません。GIMPとPhotoCraftは、キーボードとマウスで操作しました。"
     },
     "cmp:photoshop:add[1].summary": {
-      "h": "fdf4f8dd115c",
-      "t": "**Mac では、Compositor は大きな PSD を開き、フルサイズの PNG を保存する作業を Photoshop より速く終えました。**半分への縮小はどちらも約1秒でした。"
+      "h": "fc319e54cdd7",
+      "t": "**Mac では、Compositor は大きな PSD を開き、フルサイズの PNG を保存するのが Photoshop より早かったです。** 半分のサイズへの変更は、それぞれほぼ同じ時間でした。"
     },
     "cmp:photoshop:add[1].method": {
       "h": "ab532e6b4868",

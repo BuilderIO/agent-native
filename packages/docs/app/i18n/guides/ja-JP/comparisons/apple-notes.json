@@ -333,8 +333,8 @@
       "t": "「#coast」と「#packing」を選択したApple Notes。該当するノートは「Friday at the shore」と「Saturday picnic」の2件"
     },
     "orig:apple-notes:perf.summary": {
-      "h": "b1ae652c95e6",
-      "t": "**Apple Notes は非常に長いノートをほぼ瞬時に開きました。AFFiNE は約 18 秒かかりました。** Memos は 1 秒未満で開き、貼り付けと保存が最も速かったです。同じ貼り付けと保存は AFFiNE では数分かかりました。Apple Notes と Memos は単語の検索も速かったです。短いノートでは差ははるかに小さく感じられるかもしれません。"
+      "h": "dde0ce7e3ebd",
+      "t": "**Apple Notes は、非常に長いノートをほぼ瞬時に開き、AFFiNE よりはるかに先行しました。** Memos もそれを素早く開き、貼り付けと保存が最も速かったのに対し、AFFiNE はかなり時間がかかりました。Apple Notes と Memos は単語の検索も速かったです。短いノートでは差がずっと小さく感じられるかもしれません。"
     },
     "orig:apple-notes:perf.scope": {
       "h": "56cebcac6600",
@@ -489,8 +489,8 @@
       "t": "GitHub, 2026"
     },
     "cmp:apple-notes:trial.summary": {
-      "h": "b1ae652c95e6",
-      "t": "**Apple Notes は非常に長いノートをほぼ瞬時に開きました。AFFiNE は約 18 秒かかりました。** Memos は 1 秒未満で開き、貼り付けと保存が最も速かったです。同じ貼り付けと保存は AFFiNE では数分かかりました。Apple Notes と Memos は単語の検索も速かったです。短いノートでは差ははるかに小さく感じられるかもしれません。"
+      "h": "dde0ce7e3ebd",
+      "t": "**Apple Notes は、非常に長いノートをほぼ瞬時に開き、AFFiNE よりはるかに先行しました。** Memos もそれを素早く開き、貼り付けと保存が最も速かったのに対し、AFFiNE はかなり時間がかかりました。Apple Notes と Memos は単語の検索も速かったです。短いノートでは差がずっと小さく感じられるかもしれません。"
     },
     "cmp:apple-notes:trial.method": {
       "h": "64d29b07a0d8",

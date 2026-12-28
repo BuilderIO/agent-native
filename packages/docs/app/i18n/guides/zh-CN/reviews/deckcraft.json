@@ -501,8 +501,8 @@
       "t": "DeckCraft 内置的 Northern Lights 演示文稿显示在 Slide Sorter 中。Flag overflow 列出了第 1 张幻灯片上 1 个过高的文本框。点击它会打开该幻灯片并选中副标题，其中第 2 行位于文本框下方。随后又回到幻灯片列表视图。"
     },
     "rev:deckcraft:perf": {
-      "h": "4b5740128a43",
-      "t": "**最早把 465 页演示文稿做成 PDF 的是 PowerPoint。** PowerPoint 用了几秒，Open Slide 约九秒，DeckCraft 网页版将近四分钟。DeckCraft 保存 PowerPoint 文件比 PowerPoint 稍早，而 PowerPoint 最先打开演示文稿。此后，DeckCraft 的 PDF 导出速度提升到了大约两倍。"
+      "h": "0b40a68f8af0",
+      "t": "**PowerPoint 将超长演示文稿导出为 PDF 的速度最快，领先于 Open Slide，DeckCraft 网页版则远远落后。** DeckCraft 保存 PowerPoint 文件比 PowerPoint 略快，但 PowerPoint 先打开了演示文稿。DeckCraft 的 PDF 导出此后已变得更快。"
     },
     "rev:deckcraft:story:fonts-in-deckcraft.clip.alt": {
       "h": "16a9dbd84616",

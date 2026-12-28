@@ -525,8 +525,8 @@
       "t": "Google Chrome avec cinq onglets en haut, dont trois dans un groupe d’onglets bleu intitulé Winter trip, affichant un article fictif de Larkhollow Journal avec une photo d’un phare sur la côte"
     },
     "orig:google-chrome:perf.summary": {
-      "h": "06997b37edc5",
-      "t": "**Firefox et Zen ont terminé les trois tâches avant Chrome et Brave** et ont dessiné une page de miniatures environ quatre fois plus vite. Chrome et Brave étaient proches sur les trois tâches."
+      "h": "a1947ce5c235",
+      "t": "**Firefox et Zen ont terminé les trois tâches plus vite que Chrome et Brave**, et ont dessiné une page de miniatures bien plus vite. Chrome et Brave étaient proches sur les trois tâches."
     },
     "orig:google-chrome:perf.scope": {
       "h": "57778abae4c2",
@@ -717,8 +717,8 @@
       "t": "Hacker News, 2026"
     },
     "cmp:google-chrome:trial.summary": {
-      "h": "06997b37edc5",
-      "t": "**Firefox et Zen ont terminé les trois tâches avant Chrome et Brave** et ont dessiné une page de miniatures environ quatre fois plus vite. Chrome et Brave étaient proches sur les trois tâches."
+      "h": "a1947ce5c235",
+      "t": "**Firefox et Zen ont terminé les trois tâches plus vite que Chrome et Brave**, et ont dessiné une page de miniatures bien plus vite. Chrome et Brave étaient proches sur les trois tâches."
     },
     "cmp:google-chrome:trial.method": {
       "h": "8ad0495ce7a8",
@@ -874,7 +874,7 @@
     },
     "cmp:google-chrome:add[0].summary": {
       "h": "5a8a86ccb52d",
-      "t": "Sous Linux, Firefox a égalé Zen de près sur les trois tâches. Brave et Chromium ont pris plus longtemps sur chacune. Chrome, Brave et Zen conservent leurs notes sur Mac ci-dessus."
+      "t": "Sous Linux, Firefox a été très proche de Zen sur les trois tâches. Brave et Chromium ont pris plus de temps sur chacune. Chrome, Brave et Zen conservent en haut leurs notes Mac."
     },
     "cmp:google-chrome:add[0].method": {
       "h": "d0d8aef890d4",

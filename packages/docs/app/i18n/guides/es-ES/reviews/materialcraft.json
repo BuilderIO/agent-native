@@ -81,8 +81,8 @@
       "t": "Bloques conectados y un azulejo verde esmaltado sobre un cubo redondeado en MaterialCraft para Mac"
     },
     "rev:materialcraft:perf": {
-      "h": "6e0eea62d497",
-      "t": "**En un Mac, Material Maker fue la que antes abrió el grafo y mostró un cambio.** Designer guardó los tres mapas en menos de un segundo, mientras que MaterialCraft tardó unos dos y Material Maker unos once.\n\nLa nota de velocidad corresponde a la aplicación MaterialCraft 0.5.0 para Mac. Get abre la versión web, que tardó entre unas 2 y 8 veces más en las mismas tareas."
+      "h": "982939e7cf1b",
+      "t": "**Material Maker abrió el grafo y mostró un cambio en el menor tiempo en un Mac.** Designer guardó los tres mapas en el menor tiempo, por delante de MaterialCraft, con Material Maker muy atrás.\n\nLa nota de velocidad corresponde a la app de Mac de MaterialCraft 0.5.0. Get abre la versión web, que fue más lenta en las mismas tareas."
     },
     "rev:materialcraft:method[0][0]": {
       "h": "1692883ed0a6",
@@ -385,8 +385,8 @@
       "t": "Un material de piedra en Substance 3D Designer, mostrado como bloques conectados, sobre un cilindro y como imagen plana"
     },
     "orig:substance-3d-designer:perf.summary": {
-      "h": "6e0eea62d497",
-      "t": "**En un Mac, Material Maker fue la que antes abrió el grafo y mostró un cambio.** Designer guardó los tres mapas en menos de un segundo, mientras que MaterialCraft tardó unos dos y Material Maker unos once.\n\nLa nota de velocidad corresponde a la aplicación MaterialCraft 0.5.0 para Mac. Get abre la versión web, que tardó entre unas 2 y 8 veces más en las mismas tareas."
+      "h": "982939e7cf1b",
+      "t": "**Material Maker abrió el grafo y mostró un cambio en el menor tiempo en un Mac.** Designer guardó los tres mapas en el menor tiempo, por delante de MaterialCraft, con Material Maker muy atrás.\n\nLa nota de velocidad corresponde a la app de Mac de MaterialCraft 0.5.0. Get abre la versión web, que fue más lenta en las mismas tareas."
     },
     "orig:substance-3d-designer:perf.scope": {
       "h": "954b97b45b2a",

@@ -441,8 +441,8 @@
       "t": "A apresentação exportada pelo Open Slide, aberta no PowerPoint com sua caixa de texto SCIENCE selecionada para edição"
     },
     "rev:openslide:perf": {
-      "h": "4b5740128a43",
-      "t": "**O PowerPoint foi o primeiro a criar um PDF de uma apresentação de 465 slides.** Levou alguns segundos, o Open Slide cerca de nove e a edição web do DeckCraft quase quatro minutos. O DeckCraft salvou um arquivo do PowerPoint um pouco antes do PowerPoint, e o PowerPoint abriu a apresentação primeiro. Desde então, a exportação em PDF do DeckCraft ficou cerca de duas vezes mais rápida."
+      "h": "0b40a68f8af0",
+      "t": "**O PowerPoint gerou o PDF de uma apresentação muito longa no menor tempo**, à frente do Open Slide, com a edição web do DeckCraft bem atrás. O DeckCraft salvou um arquivo do PowerPoint um pouco antes do PowerPoint, e o PowerPoint abriu a apresentação primeiro. A exportação para PDF do DeckCraft ficou mais rápida desde então."
     },
     "rev:openslide:qa[6][0]": {
       "h": "10661b8e3939",

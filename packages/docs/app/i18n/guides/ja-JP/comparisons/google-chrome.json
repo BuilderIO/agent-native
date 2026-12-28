@@ -525,8 +525,8 @@
       "t": "上部に5つのタブが並ぶ Google Chrome。うち3つは青い「冬の旅行」タブグループにまとまり、海辺の灯台の写真を載せた架空の Larkhollow Journal の記事が表示されています"
     },
     "orig:google-chrome:perf.summary": {
-      "h": "06997b37edc5",
-      "t": "**Firefox と Zen は3つの処理すべてを Chrome と Brave より早く終え**、サムネイルのページを約4倍の速さで描きました。Chrome と Brave は3つの処理とも僅差でした。"
+      "h": "a1947ce5c235",
+      "t": "**Firefox と Zen は 3 つの作業すべてを Chrome と Brave より早く終え、サムネイルのページの描画もはるかに早かったです。** Chrome と Brave は 3 つの作業すべてで僅差でした。"
     },
     "orig:google-chrome:perf.scope": {
       "h": "57778abae4c2",
@@ -717,8 +717,8 @@
       "t": "Hacker News, 2026"
     },
     "cmp:google-chrome:trial.summary": {
-      "h": "06997b37edc5",
-      "t": "**Firefox と Zen は3つの処理すべてを Chrome と Brave より早く終え**、サムネイルのページを約4倍の速さで描きました。Chrome と Brave は3つの処理とも僅差でした。"
+      "h": "a1947ce5c235",
+      "t": "**Firefox と Zen は 3 つの作業すべてを Chrome と Brave より早く終え、サムネイルのページの描画もはるかに早かったです。** Chrome と Brave は 3 つの作業すべてで僅差でした。"
     },
     "cmp:google-chrome:trial.method": {
       "h": "8ad0495ce7a8",
@@ -874,7 +874,7 @@
     },
     "cmp:google-chrome:add[0].summary": {
       "h": "5a8a86ccb52d",
-      "t": "Linuxでは、Firefoxが3つの作業すべてでZenに僅差で追随しました。BraveとChromiumは各作業でより時間がかかりました。Chrome、Brave、Zenは上記のMac評価を維持します。"
+      "t": "Linux では、Firefox が 3 つの作業すべてで Zen に近い結果を出しました。Brave と Chromium は各作業でより時間がかかりました。Chrome、Brave、Zen の Mac 評価は上記のとおりです。"
     },
     "cmp:google-chrome:add[0].method": {
       "h": "d0d8aef890d4",

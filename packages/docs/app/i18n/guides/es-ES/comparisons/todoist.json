@@ -641,8 +641,8 @@
       "t": "Tienda de aplicaciones de Linux, 2026"
     },
     "orig:todoist:perf.summary": {
-      "h": "66cddafa543d",
-      "t": "**Vikunja es más rápido al importar un proyecto. Todoist te lleva antes a la primera tarea.** Ambos marcaron 250 tareas como completadas en menos de dos segundos."
+      "h": "435e86bb87fc",
+      "t": "**Vikunja importa un proyecto más rápido. Todoist te lleva antes a la primera tarea.** Ambos marcaron muchas tareas como completadas casi con la misma rapidez."
     },
     "orig:todoist:perf.scope": {
       "h": "bc23906f083f",
@@ -673,8 +673,8 @@
       "t": "Cinco rondas por trabajo · Mac y web · 27 de diciembre de 2026"
     },
     "cmp:todoist:trial.summary": {
-      "h": "66cddafa543d",
-      "t": "**Vikunja es más rápido al importar un proyecto. Todoist te lleva antes a la primera tarea.** Ambos marcaron 250 tareas como completadas en menos de dos segundos."
+      "h": "435e86bb87fc",
+      "t": "**Vikunja importa un proyecto más rápido. Todoist te lleva antes a la primera tarea.** Ambos marcaron muchas tareas como completadas casi con la misma rapidez."
     },
     "cmp:todoist:trial.method": {
       "h": "4d1e047722a8",

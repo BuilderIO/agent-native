@@ -586,8 +586,8 @@
       "t": "받아쓰기를 중지한 시점부터 텍스트가 보이는 순간까지의 시간"
     },
     "cmp:wispr-flow:trial.summary": {
-      "h": "3db39b0f8b11",
-      "t": "Handy는 녹음을 중지한 후 0.4초 미만에 최종 텍스트를 표시했습니다. Wispr Flow는 짧은 문장에서 약 0.5초가 걸렸고, 더 긴 구간마다 1초 미만이 걸렸습니다. 속도 등급은 길이가 다른 세 개의 녹음에서 단축 키를 놓은 뒤 완성된 텍스트가 나올 때까지 기다린 시간만을 다룹니다. 세 번의 정원 테스트 모두에서 OpenWhispr는 “overlooking the water” 대신 “overlooking theoking the water”로 적었습니다. Handy와 Hex, Wispr Flow는 각각 아홉 번씩 시도한 모두에서 단어를 올바르게 알아들었습니다. OpenWhispr는 아홉 번 중 네 번만 그렇게 했습니다."
+      "h": "a16b4c725c98",
+      "t": "녹음을 멈춘 뒤 최종 텍스트가 가장 빨리 나타난 것은 Handy였고, Wispr Flow가 바로 뒤를 이었습니다. 이 속도 등급은 단축키에서 손을 뗀 뒤 완성된 텍스트가 나올 때까지의 대기 시간만 다룹니다. 세 번의 garden 테스트 모두에서 OpenWhispr는 “overlooking the water” 대신 “overlooking theoking the water”라고 적었습니다. Handy, Hex, Wispr Flow는 매번 단어를 정확히 인식했습니다. OpenWhispr는 그렇지 못했습니다."
     },
     "cmp:wispr-flow:trial.method": {
       "h": "2f7d6b75c00a",

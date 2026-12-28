@@ -701,8 +701,8 @@
       "t": "Cómo cronometramos ambas aplicaciones y cada ronda"
     },
     "orig:miro:perf.summary": {
-      "h": "5da9774b1098",
-      "t": "**Excalidraw reabrió un tablero concurrido casi al instante. Miro tardó poco más de tres segundos.** Excalidraw también copió notas y añadió fotos más rápido. Borrar, exportar y ampliar tardaron mucho menos de un segundo en ambas aplicaciones. En tableros más pequeños, la diferencia puede ser más difícil de notar."
+      "h": "dd204a9c0306",
+      "t": "**Excalidraw reabrió un tablero lleno mucho antes que Miro.** También copió notas y añadió fotos más rápido. Borrar, exportar y hacer zoom se sintieron rápidos en ambas apps. En tableros más pequeños, la diferencia quizá cueste más de notar."
     },
     "orig:miro:perf.scope": {
       "h": "42358f5072fb",
@@ -721,8 +721,8 @@
       "t": "Tiempos medianos de tres tareas en un tablero con 1,600 notas adhesivas, tres rondas por aplicación · 27 de diciembre de 2026"
     },
     "cmp:miro:trial.summary": {
-      "h": "5da9774b1098",
-      "t": "**Excalidraw reabrió un tablero concurrido casi al instante. Miro tardó poco más de tres segundos.** Excalidraw también copió notas y añadió fotos más rápido. Borrar, exportar y ampliar tardaron mucho menos de un segundo en ambas aplicaciones. En tableros más pequeños, la diferencia puede ser más difícil de notar."
+      "h": "dd204a9c0306",
+      "t": "**Excalidraw reabrió un tablero lleno mucho antes que Miro.** También copió notas y añadió fotos más rápido. Borrar, exportar y hacer zoom se sintieron rápidos en ambas apps. En tableros más pequeños, la diferencia quizá cueste más de notar."
     },
     "cmp:miro:trial.method": {
       "h": "68b836a64b83",

@@ -85,8 +85,8 @@
       "t": "**Choisissez un serveur auquel vous faites confiance.** Son administrateur peut lire même les notes marquées comme privées. Si vous gérez votre propre serveur, vous devez vous occuper des mises à jour et des sauvegardes."
     },
     "rev:memos:perf": {
-      "h": "b1ae652c95e6",
-      "t": "**Apple Notes a ouvert une note très longue presque instantanément. AFFiNE a pris environ 18 secondes.** Memos l’a ouverte en moins d’une seconde et a été le plus rapide pour la coller et l’enregistrer. Le même collage et enregistrement a pris plusieurs minutes dans AFFiNE. Apple Notes et Memos ont aussi trouvé un mot plus vite. Des notes plus courtes peuvent sembler beaucoup plus proches."
+      "h": "dde0ce7e3ebd",
+      "t": "**Apple Notes a ouvert une note très longue presque instantanément, bien devant AFFiNE.** Memos a aussi été rapide à l'ouvrir et a été le plus rapide pour la coller et l'enregistrer, ce qui a pris bien plus de temps dans AFFiNE. Apple Notes et Memos ont aussi trouvé un mot plus vite. Avec des notes plus courtes, l'écart peut sembler beaucoup plus faible."
     },
     "rev:memos:method[0][0]": {
       "h": "005524f72f14",
@@ -321,8 +321,8 @@
       "t": "Apple Notes avec #coast et #packing sélectionnés et deux notes correspondantes, Vendredi au bord de l’eau et Pique-nique du samedi"
     },
     "orig:apple-notes:perf.summary": {
-      "h": "c3336ca8e274",
-      "t": "**Apple Notes a ouvert une note d’environ 176,000 mots en 0.14 seconde.** Memos a mis 0.79 seconde et AFFiNE 18.3. Memos a été le plus rapide pour coller le texte, en 0.40 seconde avant l’enregistrement, contre 1.17 seconde dans Apple Notes et 4 minutes 51 secondes dans AFFiNE. La recherche d’un mot a pris 0.13 seconde dans Memos avec la recherche de Chrome, 0.19 dans Apple Notes et 1.86 dans AFFiNE. Avec des notes plus courtes, les différences peuvent sembler bien plus faibles."
+      "h": "dde0ce7e3ebd",
+      "t": "**Apple Notes a ouvert une note très longue presque instantanément, bien devant AFFiNE.** Memos a aussi été rapide à l'ouvrir et a été le plus rapide pour la coller et l'enregistrer, ce qui a pris bien plus de temps dans AFFiNE. Apple Notes et Memos ont aussi trouvé un mot plus vite. Avec des notes plus courtes, l'écart peut sembler beaucoup plus faible."
     },
     "orig:apple-notes:perf.scope": {
       "h": "be5f17cabe97",

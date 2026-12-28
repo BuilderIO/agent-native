@@ -1061,8 +1061,8 @@
       "t": "Mediana de três rodadas por tarefa · Mac · 27 de dezembro de 2026"
     },
     "cmp:google-docs:add[0].summary": {
-      "h": "7e37a119fb3c",
-      "t": "**O LibreOffice Writer substituiu uma palavra 3.599 vezes em menos de um quinto de segundo.** O GenOffice Docs levou cerca de 3 segundos, o ONLYOFFICE 12 e o Google Docs 14. Desfazer levou de 2 a 3 segundos nos três apps de computador e cerca de 7 no Google Docs."
+      "h": "c7af17027824",
+      "t": "**O LibreOffice Writer substituiu uma palavra em um documento longo bem antes do GenOffice Docs, do ONLYOFFICE e do Google Docs.** Os três aplicativos de desktop também desfizeram a mudança antes do Google Docs."
     },
     "cmp:google-docs:add[0].method": {
       "h": "70ea7bbe3e89",

@@ -329,8 +329,8 @@
       "t": "Substance 3D Designerで作成した石のマテリアル。つながったブロック、円柱に適用した状態、平面画像を表示"
     },
     "orig:substance-3d-designer:perf.summary": {
-      "h": "6e0eea62d497",
-      "t": "**Mac でグラフを開くのと変更の表示が最も速かったのは Material Maker でした。** Designer は 3 枚のマップを 1 秒未満で保存し、MaterialCraft は約 2 秒、Material Maker は約 11 秒かかりました。\n\nこの速度評価はMaterialCraft 0.5.0のMacアプリに対するものです。GetではWeb版が開き、Web版は同じ作業に約2～8倍の時間がかかりました。"
+      "h": "982939e7cf1b",
+      "t": "**Mac では、Material Maker がグラフを開き、変更を表示するのが最も速かったです。** Designer は 3 枚のマップを MaterialCraft より早く保存し、Material Maker は大きく遅れました。\n\nこの速度評価は MaterialCraft 0.5.0 の Mac アプリに対するものです。Get はウェブ版を開きますが、同じ作業では遅くなります。"
     },
     "orig:substance-3d-designer:perf.scope": {
       "h": "954b97b45b2a",
@@ -457,8 +457,8 @@
       "t": "GitHub、2026年"
     },
     "cmp:substance-3d-designer:trial.summary": {
-      "h": "6e0eea62d497",
-      "t": "**Mac でグラフを開くのと変更の表示が最も速かったのは Material Maker でした。** Designer は 3 枚のマップを 1 秒未満で保存し、MaterialCraft は約 2 秒、Material Maker は約 11 秒かかりました。\n\nこの速度評価はMaterialCraft 0.5.0のMacアプリに対するものです。GetではWeb版が開き、Web版は同じ作業に約2～8倍の時間がかかりました。"
+      "h": "982939e7cf1b",
+      "t": "**Mac では、Material Maker がグラフを開き、変更を表示するのが最も速かったです。** Designer は 3 枚のマップを MaterialCraft より早く保存し、Material Maker は大きく遅れました。\n\nこの速度評価は MaterialCraft 0.5.0 の Mac アプリに対するものです。Get はウェブ版を開きますが、同じ作業では遅くなります。"
     },
     "cmp:substance-3d-designer:trial.method": {
       "h": "af0fcd11525d",
@@ -585,8 +585,8 @@
       "t": "Material Maker 1.8 で木材マテリアルを作成中。中央には Warp と Blend のブロックが接続され、左側にはブロックライブラリがあり、右下の 3D プレビューでは角の丸いキューブ上に木目が表示されています。"
     },
     "cmp:substance-3d-designer:add[0].summary": {
-      "h": "324b04e9e6c1",
-      "t": "**値を 1 つずつ変更するとき、Material Maker は MaterialCraft の Web 版より速く反応します。** レベルの調整はここではほぼ即時ですが、MaterialCraft ではほぼ 9 秒間止まることがあります。\n\nMaterial Maker はプロジェクトを開くことと完成テクスチャのエクスポートも速いです。Substance 3D Designer はここには含まれておらず、結果は他のグラフで異なる場合があります。"
+      "h": "116558a32946",
+      "t": "**1 度に 1 つの値を変更するとき、特にレベルを調整する場合は、Material Maker が MaterialCraft のウェブ版よりはるかに速く反応します。**\n\nMaterial Maker はプロジェクトを開くことや完成したテクスチャの書き出しも速いです。Substance 3D Designer はここには含まれておらず、他のグラフでは結果が異なる場合があります。"
     },
     "cmp:substance-3d-designer:trial.scope": {
       "h": "954b97b45b2a",

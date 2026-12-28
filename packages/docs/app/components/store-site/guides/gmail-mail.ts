@@ -1,7 +1,7 @@
 import type { Trial } from "../store-fieldwork";
 
 const summary =
-  "**Gmail showed the inbox about half a second sooner.** Both apps opened a long conversation from a direct link in about two seconds.";
+  "**Gmail showed the inbox sooner.** Both apps opened a long conversation from a direct link about equally fast.";
 export const mailPerformance = {
   summary,
   scope: "Median of five rounds per job · Mac · December 27, 2026",

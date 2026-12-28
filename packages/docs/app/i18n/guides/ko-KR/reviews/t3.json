@@ -513,12 +513,12 @@
       "t": "Bluesky, 2026"
     },
     "rev:t3:perf": {
-      "h": "9c32db92a2ad",
-      "t": "**T3 Code는 아주 큰 파일을 Conductor보다 열 배 넘게 빠르게 터미널에 표시했습니다.** 프로젝트를 다시 여는 것은 Conductor가 가장 빨랐습니다. 클론은 Conductor와 T3 Code가 Emdash의 절반도 안 되는 시간에 끝냈습니다."
+      "h": "afa27303984d",
+      "t": "**T3 Code는 아주 큰 파일을 터미널에 표시하는 속도가 Conductor보다 훨씬 빨랐습니다.** 프로젝트를 다시 여는 속도는 Conductor가 가장 빨랐습니다. 프로젝트 클론은 Conductor와 T3 Code 모두 Emdash보다 훨씬 빨리 끝냈습니다."
     },
     "rev:t3:perfText.summary": {
-      "h": "9c32db92a2ad",
-      "t": "**T3 Code는 아주 큰 파일을 Conductor보다 열 배 넘게 빠르게 터미널에 표시했습니다.** 프로젝트를 다시 여는 것은 Conductor가 가장 빨랐습니다. 클론은 Conductor와 T3 Code가 Emdash의 절반도 안 되는 시간에 끝냈습니다."
+      "h": "afa27303984d",
+      "t": "**T3 Code는 아주 큰 파일을 터미널에 표시하는 속도가 Conductor보다 훨씬 빨랐습니다.** 프로젝트를 다시 여는 속도는 Conductor가 가장 빨랐습니다. 프로젝트 클론은 Conductor와 T3 Code 모두 Emdash보다 훨씬 빨리 끝냈습니다."
     },
     "rev:t3:perfText.scope": {
       "h": "18bbff5f9773",
@@ -537,8 +537,8 @@
       "t": "앱을 측정한 방법과 모든 실행"
     },
     "orig:conductor:perf.summary": {
-      "h": "9c32db92a2ad",
-      "t": "**T3 Code는 아주 큰 파일을 Conductor보다 열 배 넘게 빠르게 터미널에 표시했습니다.** 프로젝트를 다시 여는 것은 Conductor가 가장 빨랐습니다. 클론은 Conductor와 T3 Code가 Emdash의 절반도 안 되는 시간에 끝냈습니다."
+      "h": "afa27303984d",
+      "t": "**T3 Code는 아주 큰 파일을 터미널에 표시하는 속도가 Conductor보다 훨씬 빨랐습니다.** 프로젝트를 다시 여는 속도는 Conductor가 가장 빨랐습니다. 프로젝트 클론은 Conductor와 T3 Code 모두 Emdash보다 훨씬 빨리 끝냈습니다."
     },
     "orig:conductor:perf.method": {
       "h": "203da092744b",

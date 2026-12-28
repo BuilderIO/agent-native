@@ -101,8 +101,8 @@
       "t": "在 FigCraft 原型播放器中打开的商品界面：Pot of House Filter"
     },
     "rev:figcraft:perf": {
-      "h": "f087c9184a9f",
-      "t": "**FigCraft 三项任务都很快。** 复制几百个形状，OpenPencil 用了大约十二秒；粘贴大型图稿时停顿最久的是 Agent-Native Design（我们的产品）。\n\n导出图片在三者中都感觉很快，不过 Design 用了大约一秒。"
+      "h": "7283a8976deb",
+      "t": "**FigCraft 在三项任务中都保持快速。** OpenPencil 复制大量形状较慢，而粘贴大型图稿时停顿最久的是 Agent-Native Design（我们自己的产品）。\n\n导出图片在三者中都感觉很快，不过 Design 稍慢。"
     },
     "rev:figcraft:method[0][0]": {
       "h": "b075618d4baa",
@@ -465,8 +465,8 @@
       "t": "适合想要使用开源设计服务器和原型的团队"
     },
     "orig:figma:perf.summary": {
-      "h": "f087c9184a9f",
-      "t": "**FigCraft 三项任务都很快。** 复制几百个形状，OpenPencil 用了大约十二秒；粘贴大型图稿时停顿最久的是 Agent-Native Design（我们的产品）。\n\n导出图片在三者中都感觉很快，不过 Design 用了大约一秒。"
+      "h": "7283a8976deb",
+      "t": "**FigCraft 在三项任务中都保持快速。** OpenPencil 复制大量形状较慢，而粘贴大型图稿时停顿最久的是 Agent-Native Design（我们自己的产品）。\n\n导出图片在三者中都感觉很快，不过 Design 稍慢。"
     },
     "orig:figma:perf.scope": {
       "h": "99ae484e6bae",

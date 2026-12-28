@@ -1,7 +1,7 @@
 import type { Trial } from "../store-fieldwork";
 
 const superhumanSummary =
-  "Superhuman was quicker for reading new mail. Both the inbox and an individual message opened in under a second. With both apps already open, Agent-Native Mail found old mail faster, finishing seven subject searches in less than a third of the time.";
+  "Superhuman opened the inbox and individual messages faster. With both apps already open, Agent-Native Mail found old messages faster.";
 
 export const superhumanPerformance = {
   summary: superhumanSummary,

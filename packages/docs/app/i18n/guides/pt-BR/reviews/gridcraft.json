@@ -605,8 +605,8 @@
       "t": "O modelo Project Planner da Microsoft aberto no Microsoft Excel"
     },
     "orig:excel:perf.summary": {
-      "h": "732831a12a39",
-      "t": "**O GenOffice Sheets abriu uma pasta de trabalho grande em menos da metade do tempo do Excel.** O LibreOffice Calc levou mais que o dobro do tempo do Excel, e o GridCraft quase o triplo.\n\nO Excel e o GridCraft colaram uma tabela grande quase na hora, enquanto o Calc e o GenOffice Sheets levaram alguns segundos. O Excel foi o mais rápido para salvar, com o GenOffice Sheets logo atrás.\n\n**Teste anterior, 22 de dezembro:** o Calc recalculou e filtrou a pasta de trabalho mais rápido. O Calc e o app para Mac do GridCraft a classificaram muito mais rápido que o Excel. Esses resultados não contam para as notas."
+      "h": "ee0f9cdab8eb",
+      "t": "**O GenOffice Sheets abriu uma pasta de trabalho grande muito antes do Excel**, com o LibreOffice Calc e o GridCraft bem atrás.\n\nO Excel e o GridCraft colaram uma tabela grande quase de imediato, enquanto o Calc e o GenOffice Sheets levaram mais tempo. O Excel foi o mais rápido para salvar, com o GenOffice Sheets logo atrás.\n\n**Teste anterior, 22 de dezembro:** o Calc recalculou e filtrou a pasta de trabalho mais rápido. O Calc e o app para Mac do GridCraft a ordenaram muito mais rápido que o Excel. Esses resultados não fazem parte das notas."
     },
     "orig:excel:perf.scope": {
       "h": "b43a49c636dd",

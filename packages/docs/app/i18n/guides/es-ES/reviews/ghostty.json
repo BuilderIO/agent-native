@@ -101,8 +101,8 @@
       "t": "La paleta de comandos de Ghostty abierta sobre un registro de Git, con acciones divididas, escritas y coincidentes en la lista"
     },
     "rev:ghostty:perf": {
-      "h": "cb0b177082e4",
-      "t": "**Ghostty gestionó una salida enorme mucho más rápido que Warp.** Un registro de servidor enorme tardó en Ghostty aproximadamente un minuto y en Warp más de seis. La salida con color y el texto en japonés también fueron más rápidos en Ghostty."
+      "h": "be55ce466205",
+      "t": "**Ghostty procesó salidas enormes mucho más rápido que Warp**, incluidas las salidas en color y el texto en japonés."
     },
     "rev:ghostty:method[0][0]": {
       "h": "ffa316e2a66c",
@@ -453,8 +453,8 @@
       "t": "para usar un solo terminal en Mac, Linux y Windows"
     },
     "orig:warp:perf.summary": {
-      "h": "828dcdaa0b0b",
-      "t": "**Ghostty procesó un registro enorme del servidor en aproximadamente un minuto.** Warp tardó más de seis minutos. Ghostty también terminó antes con la salida en color y el texto en japonés, todo en modo de pantalla completa y sin historial para desplazarse."
+      "h": "be55ce466205",
+      "t": "**Ghostty procesó salidas enormes mucho más rápido que Warp**, incluidas las salidas en color y el texto en japonés."
     },
     "orig:warp:perf.scope": {
       "h": "57778abae4c2",

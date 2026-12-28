@@ -457,8 +457,8 @@
       "t": "ブラウザーですばやくPSDを編集するなら"
     },
     "orig:pixelmator:perf.summary": {
-      "h": "8f6fb8848041",
-      "t": "**Pixelmator Pro の方が大きな PSD を速く開いてリサイズできる**ため、編集を始めるまでの待ち時間が短くなります。その画像では、どちらのアプリも 3 秒弱で PNG を書き出しました。\n\n速度グレードの対象は Compositor 1.9.5 と Pixelmator Pro です。このページの Compositor の機能の大半は 2.1.1 のものです。\n\nPhotoCraft の速度グレードは、別の比較で使った別の画像に基づくものです。"
+      "h": "69939e7279c9",
+      "t": "**Pixelmator Pro は大きな PSD を開いてサイズ変更するのが速く、編集を始めるまでの待ち時間が短くなります。** その画像では、両アプリとも PNG の書き出しがほぼ同じ速さでした。\n\n速度評価の対象は Compositor 1.9.5 と Pixelmator Pro です。ここで紹介している Compositor の機能の大半は 2.1.1 のものです。\n\nPhotoCraft の速度評価は、別の比較での別の画像を反映したものです。"
     },
     "orig:pixelmator:perf.scope": {
       "h": "ed9fc251a7ba",
@@ -665,8 +665,8 @@
       "t": "Hacker News、2026年"
     },
     "cmp:pixelmator:trial.summary": {
-      "h": "8f6fb8848041",
-      "t": "**Pixelmator Pro の方が大きな PSD を速く開いてリサイズできる**ため、編集を始めるまでの待ち時間が短くなります。その画像では、どちらのアプリも 3 秒弱で PNG を書き出しました。\n\n速度グレードの対象は Compositor 1.9.5 と Pixelmator Pro です。このページの Compositor の機能の大半は 2.1.1 のものです。\n\nPhotoCraft の速度グレードは、別の比較で使った別の画像に基づくものです。"
+      "h": "69939e7279c9",
+      "t": "**Pixelmator Pro は大きな PSD を開いてサイズ変更するのが速く、編集を始めるまでの待ち時間が短くなります。** その画像では、両アプリとも PNG の書き出しがほぼ同じ速さでした。\n\n速度評価の対象は Compositor 1.9.5 と Pixelmator Pro です。ここで紹介している Compositor の機能の大半は 2.1.1 のものです。\n\nPhotoCraft の速度評価は、別の比較での別の画像を反映したものです。"
     },
     "cmp:pixelmator:trial.method": {
       "h": "f663d16ca270",

@@ -101,8 +101,8 @@
       "t": "FigCraft のプロトタイププレーヤーで開いた商品画面「Pot of House Filter」"
     },
     "rev:figcraft:perf": {
-      "h": "f087c9184a9f",
-      "t": "**FigCraft は3つの作業すべてで速いままでした。** 数百個の図形の複製に OpenPencil は約12秒かかり、大きな図の貼り付けで最も長く止まったのは Agent-Native Design（当社製）でした。\n\n画像の書き出しは3つとも速く感じられましたが、Design は約1秒かかりました。"
+      "h": "7283a8976deb",
+      "t": "**FigCraft は 3 つの作業すべてで速いままでした。** 多数の図形の複製は OpenPencil が遅く、大きな図の貼り付けで最も長く止まったのは Agent-Native Design（当社製）でした。\n\n画像の書き出しは 3 つとも速く感じられましたが、Design の方が遅かったです。"
     },
     "rev:figcraft:method[0][0]": {
       "h": "b075618d4baa",
@@ -465,8 +465,8 @@
       "t": "オープンソースのデザインサーバーとプロトタイプを求めるチーム向け"
     },
     "orig:figma:perf.summary": {
-      "h": "f087c9184a9f",
-      "t": "**FigCraft は3つの作業すべてで速いままでした。** 数百個の図形の複製に OpenPencil は約12秒かかり、大きな図の貼り付けで最も長く止まったのは Agent-Native Design（当社製）でした。\n\n画像の書き出しは3つとも速く感じられましたが、Design は約1秒かかりました。"
+      "h": "7283a8976deb",
+      "t": "**FigCraft は 3 つの作業すべてで速いままでした。** 多数の図形の複製は OpenPencil が遅く、大きな図の貼り付けで最も長く止まったのは Agent-Native Design（当社製）でした。\n\n画像の書き出しは 3 つとも速く感じられましたが、Design の方が遅かったです。"
     },
     "orig:figma:perf.scope": {
       "h": "99ae484e6bae",

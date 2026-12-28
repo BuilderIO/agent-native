@@ -409,8 +409,8 @@
       "t": "Agent-Native Mail의 New Split Inbox 양식으로, 탭 이름은 Studio reviews이고, 제목 필터는 “Studio review”입니다"
     },
     "rev:mail:perf": {
-      "h": "04f8ff3d62ea",
-      "t": "**Gmail은 받은편지함을 약 0.5초 먼저 표시했습니다.** 두 앱 모두 직접 링크로 긴 대화를 약 2초 만에 열었습니다."
+      "h": "70ad8eec836b",
+      "t": "**Gmail이 받은편지함을 더 빨리 표시했습니다.** 두 앱 모두 직접 링크에서 긴 대화를 여는 속도는 거의 같았습니다."
     },
     "rev:mail:slides[1].alt": {
       "h": "dc801212e924",

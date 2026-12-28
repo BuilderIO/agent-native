@@ -85,8 +85,8 @@
       "t": "**請選擇您信任的伺服器。** 即使是標記為私人內容的筆記，伺服器營運者也能讀取；自行架設則需要管理更新和備份。"
     },
     "rev:memos:perf": {
-      "h": "b1ae652c95e6",
-      "t": "**Apple Notes 幾乎瞬間打開了一篇很長的筆記。AFFiNE 花了約 18 秒。** Memos 打開它不到一秒，而且貼上和儲存最快。同一項貼上和儲存操作在 AFFiNE 中花了幾分鐘。Apple Notes 和 Memos 尋找單字也更快。筆記較短時，差距可能小得多。"
+      "h": "dde0ce7e3ebd",
+      "t": "**Apple Notes 幾乎瞬間開啟了一篇很長的筆記，遠遠領先 AFFiNE。** Memos 開啟它也很快，貼上與儲存最快，而 AFFiNE 在這些操作上耗時長得多。Apple Notes 和 Memos 尋找字詞也較快。較短的筆記差距可能小得多。"
     },
     "rev:memos:method[0][0]": {
       "h": "005524f72f14",
@@ -321,8 +321,8 @@
       "t": "Apple Notes 中選取了 #coast 和 #packing，並顯示 2 則相符筆記：「Friday at the shore」和「Saturday picnic」"
     },
     "orig:apple-notes:perf.summary": {
-      "h": "c3336ca8e274",
-      "t": "**Apple Notes 開啟一則約 176,000 字的備忘錄用了 0.14 秒。**Memos 用了 0.79 秒，AFFiNE 則用了 18.3 秒。貼上文字後、按下 Save 前，Memos 用時最短，為 0.40 秒；Apple Notes 用了 1.17 秒，AFFiNE 用了 4 分 51 秒。在 Memos 中使用 Chrome 搜尋找出一個詞用了 0.13 秒，Apple Notes 用了 0.19 秒，AFFiNE 用了 1.86 秒。較短的備忘錄，使用體驗可能會更接近。"
+      "h": "dde0ce7e3ebd",
+      "t": "**Apple Notes 幾乎瞬間開啟了一篇很長的筆記，遠遠領先 AFFiNE。** Memos 開啟它也很快，貼上與儲存最快，而 AFFiNE 在這些操作上耗時長得多。Apple Notes 和 Memos 尋找字詞也較快。較短的筆記差距可能小得多。"
     },
     "orig:apple-notes:perf.scope": {
       "h": "be5f17cabe97",

@@ -753,8 +753,8 @@
       "t": "編輯一份 465 張投影片的簡報"
     },
     "cmp:pitch:add[0].summary": {
-      "h": "02af0c6fac37",
-      "t": "**面對 465 張投影片，DeckCraft 在開啟簡報以外的所有工作都比 Pitch 快。**複製所有投影片，DeckCraft 只花 0.4 秒，Pitch 花 2.2 秒。復原同樣動作，DeckCraft 花 0.3 秒，Pitch 花 2.2 秒。"
+      "h": "1e4678f4572c",
+      "t": "**面對超長簡報，除了開啟簡報，DeckCraft 在其他所有工作上都快於 Pitch。**"
     },
     "cmp:pitch:add[0].method": {
       "h": "b0c9eefa0ea8",

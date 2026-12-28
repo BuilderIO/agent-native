@@ -649,8 +649,8 @@
       "t": "據 Concat 開發者表示，可開啟磁性時間軸"
     },
     "orig:final-cut-pro:perf.summary": {
-      "h": "e6c5d9d89e5c",
-      "t": "**Final Cut Pro 的輸出速度遠快於免費編輯器。** 將一分鐘的影片輸出為 ProRes，它花了約 6 秒，Kdenlive 花了 17 秒，Shotcut 32 秒，FilmCraft 74 秒。\n\n開啟十分鐘的專案並在其中跳轉，FilmCraft 最快。"
+      "h": "7f624e7c91fc",
+      "t": "**Final Cut Pro 的匯出速度遠快於免費剪輯軟體。**\n\n開啟長專案並在其中跳轉，FilmCraft 最快。"
     },
     "orig:final-cut-pro:perf.scope": {
       "h": "687ff6d246bd",
@@ -853,8 +853,8 @@
       "t": "Linux 應用程式商店，2026 年 5 月"
     },
     "cmp:final-cut-pro:trial.summary": {
-      "h": "e6c5d9d89e5c",
-      "t": "**Final Cut Pro 的輸出速度遠快於免費編輯器。** 將一分鐘的影片輸出為 ProRes，它花了約 6 秒，Kdenlive 花了 17 秒，Shotcut 32 秒，FilmCraft 74 秒。\n\n開啟十分鐘的專案並在其中跳轉，FilmCraft 最快。"
+      "h": "7f624e7c91fc",
+      "t": "**Final Cut Pro 的匯出速度遠快於免費剪輯軟體。**\n\n開啟長專案並在其中跳轉，FilmCraft 最快。"
     },
     "cmp:final-cut-pro:trial.method": {
       "h": "bc658f622c70",
@@ -865,8 +865,8 @@
       "t": "匯出完成的影片"
     },
     "cmp:final-cut-pro:add[0].summary": {
-      "h": "4a6e03b85f38",
-      "t": "**Final Cut Pro 的匯出速度快得多。**五分鐘影片需時 43 秒；Kdenlive 需 99 秒，Shotcut 則需 186 秒。"
+      "h": "eff4901a8155",
+      "t": "**Final Cut Pro 匯出的速度遠快於 Kdenlive 和 Shotcut。**"
     },
     "cmp:final-cut-pro:add[0].method": {
       "h": "dc553e8a87de",

@@ -1109,8 +1109,8 @@
       "t": "Editar um documento do Word de 2,400 páginas"
     },
     "cmp:word:add[0].summary": {
-      "h": "13be2ba058dc",
-      "t": "**O LibreOffice Writer levou 2.74 segundos para abrir o documento e editar a última linha. O GenOffice Docs levou 34.92 segundos.** O texto apareceu mais cedo no GenOffice, mas precisávamos da última página. Cerca de 33 segundos foram gastos esperando todas as 2,400 páginas carregarem. Documentos mais curtos podem parecer diferentes.\n\nO GenOffice Docs recebeu nota D e o LibreOffice Writer nota A. Usamos arquivos e tarefas diferentes no teste ilustrado do Word, então as notas não são comparáveis entre testes."
+      "h": "957836a483bd",
+      "t": "**O LibreOffice Writer abriu o documento longo e nos deixou editar a última linha bem antes do GenOffice Docs.** O texto apareceu mais cedo no GenOffice, mas precisávamos da última página, e ele carrega o documento inteiro primeiro. Documentos mais curtos podem parecer diferentes.\n\nO GenOffice Docs recebeu nota D e o LibreOffice Writer nota A. Usamos arquivos e tarefas diferentes no teste ilustrado do Word, então as notas não são comparáveis entre os testes."
     },
     "cmp:word:add[0].method": {
       "h": "2dc4e3c5370b",

@@ -373,8 +373,8 @@
       "t": "Compare alternativas ao tldraw"
     },
     "orig:tldraw:perf.summary": {
-      "h": "e82f50511ed2",
-      "t": "**tldraw e Excalidraw pareceram instantâneos**, terminando cada tarefa em um terço de segundo ou menos, embora o desfazer mais rápido do Excalidraw o tenha colocado uma nota à frente. O AFFiNE ficou visivelmente atrás no mesmo quadro, levando vários segundos por edição."
+      "h": "db75a80f961a",
+      "t": "**O tldraw e o Excalidraw pareceram instantâneos em todas as tarefas**, embora o desfazer mais rápido do Excalidraw lhe dê uma nota a mais. O AFFiNE ficou visivelmente para trás no mesmo quadro."
     },
     "orig:tldraw:perf.scope": {
       "h": "d647cce2abdc",
@@ -597,8 +597,8 @@
       "t": "Mediana de três rodadas · 26 de dezembro de 2026"
     },
     "cmp:tldraw:trial.summary": {
-      "h": "e82f50511ed2",
-      "t": "**tldraw e Excalidraw pareceram instantâneos**, terminando cada tarefa em um terço de segundo ou menos, embora o desfazer mais rápido do Excalidraw o tenha colocado uma nota à frente. O AFFiNE ficou visivelmente atrás no mesmo quadro, levando vários segundos por edição."
+      "h": "db75a80f961a",
+      "t": "**O tldraw e o Excalidraw pareceram instantâneos em todas as tarefas**, embora o desfazer mais rápido do Excalidraw lhe dê uma nota a mais. O AFFiNE ficou visivelmente para trás no mesmo quadro."
     },
     "cmp:tldraw:trial.method": {
       "h": "3db64b5809f0",

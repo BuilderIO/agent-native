@@ -1,7 +1,7 @@
 import type { Trial } from "../store-fieldwork";
 
 const summary =
-  "**Zettlr finished all three edits in less than half a second each.** The biggest difference came when replacing a word in 5,881 places. StackEdit needed nearly three seconds to update the text and the formatted preview beside it. Undoing the change took another two seconds.";
+  "**Zettlr finished all three edits almost at once.** The biggest difference came when replacing a word thousands of times, where StackEdit took much longer to update the text and the formatted preview beside it, and to undo the change.";
 
 const method =
   "On December 26, 2026, we ran StackEdit in Chrome and Zettlr 4.11.1 as a desktop app on the same Mac. We loaded StackEdit while signed out and went offline before editing. A script pasted the same Markdown document into each empty editor. We replaced every occurrence of Draft with Final, then undid that change. We timed each edit until the formatted text finished updating and checked the entire document afterwards. We ran three rounds, alternating which editor went first. The middle time counts.";

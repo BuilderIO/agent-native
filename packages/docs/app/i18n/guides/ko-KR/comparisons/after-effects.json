@@ -593,8 +593,8 @@
       "t": "Hashnode, 2026"
     },
     "orig:after-effects:perf.summary": {
-      "h": "96d503c6ebb0",
-      "t": "**EffectCraft에서는 렌더링이 훨씬 느릴 것으로 예상하세요.** 렌더링은 After Effects보다 대략 열 배 오래 걸렸고, 미리보기 생성과 단계별 이동은 더 가까웠습니다.\n\n이 시간 측정은 도형 전용 애니메이션 하나를 사용했으므로, 비디오, 텍스트, 효과가 있는 프로젝트는 다르게 동작할 수 있습니다."
+      "h": "9f9d8c842afe",
+      "t": "**EffectCraft의 렌더링은 훨씬 느릴 것으로 예상하세요.** 렌더링은 After Effects가 크게 앞섰지만, 미리보기 생성과 단계별 탐색은 차이가 더 작았습니다.\n\n이 측정은 도형만 있는 애니메이션 하나로 진행했으므로, 동영상, 텍스트, 효과가 포함된 프로젝트에서는 결과가 다를 수 있습니다."
     },
     "orig:after-effects:perf.scope": {
       "h": "b8e3637e53ec",
@@ -621,8 +621,8 @@
       "t": "Mac에서 After Effects와 EffectCraft"
     },
     "cmp:after-effects:trial.summary": {
-      "h": "96d503c6ebb0",
-      "t": "**EffectCraft에서는 렌더링이 훨씬 느릴 것으로 예상하세요.** 렌더링은 After Effects보다 대략 열 배 오래 걸렸고, 미리보기 생성과 단계별 이동은 더 가까웠습니다.\n\n이 시간 측정은 도형 전용 애니메이션 하나를 사용했으므로, 비디오, 텍스트, 효과가 있는 프로젝트는 다르게 동작할 수 있습니다."
+      "h": "9f9d8c842afe",
+      "t": "**EffectCraft의 렌더링은 훨씬 느릴 것으로 예상하세요.** 렌더링은 After Effects가 크게 앞섰지만, 미리보기 생성과 단계별 탐색은 차이가 더 작았습니다.\n\n이 측정은 도형만 있는 애니메이션 하나로 진행했으므로, 동영상, 텍스트, 효과가 포함된 프로젝트에서는 결과가 다를 수 있습니다."
     },
     "cmp:after-effects:trial.method": {
       "h": "f88456ae385d",
@@ -649,8 +649,8 @@
       "t": "작업별 3회 측정의 중앙값 · Mac · 2026년 12월 27일"
     },
     "cmp:after-effects:add[0].summary": {
-      "h": "15ec06cd865e",
-      "t": "**Mac에서 HyperFrames는 이 영상들을 EffectCraft 웹 버전보다 약 2~5배 빠르게 렌더링했습니다.** HyperFrames는 5.5~19초, EffectCraft는 16~92초가 걸렸습니다."
+      "h": "eeaa957b11b3",
+      "t": "**Mac에서 HyperFrames는 이 동영상들을 EffectCraft 웹 버전보다 훨씬 빠르게 렌더링했습니다.**"
     },
     "cmp:after-effects:add[0].method": {
       "h": "3cf9a4ada665",

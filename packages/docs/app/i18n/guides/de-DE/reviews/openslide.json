@@ -441,8 +441,8 @@
       "t": "Das Deck, das Open Slide exportierte, geöffnet in PowerPoint mit ausgewählter SCIENCE-Textbox zum Bearbeiten"
     },
     "rev:openslide:perf": {
-      "h": "4b5740128a43",
-      "t": "**PowerPoint erstellte am frühesten ein PDF aus einer Präsentation mit 465 Folien.** Es brauchte wenige Sekunden, Open Slide etwa neun und die Webversion von DeckCraft fast vier Minuten. DeckCraft speicherte eine PowerPoint-Datei etwas früher als PowerPoint, und PowerPoint öffnete die Präsentation zuerst. Der PDF-Export von DeckCraft ist inzwischen etwa doppelt so schnell geworden."
+      "h": "0b40a68f8af0",
+      "t": "**PowerPoint hat ein PDF aus einer sehr langen Präsentation am schnellsten erstellt**, vor Open Slide, während die Web-Edition von DeckCraft weit zurücklag. DeckCraft speicherte eine PowerPoint-Datei etwas schneller als PowerPoint, und PowerPoint öffnete die Präsentation zuerst. Der PDF-Export von DeckCraft ist inzwischen schneller geworden."
     },
     "rev:openslide:qa[6][0]": {
       "h": "10661b8e3939",

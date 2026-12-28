@@ -645,8 +645,8 @@
       "t": "CC0 1.0"
     },
     "cmp:photoshop:trial.summary": {
-      "h": "35d5243d7b34",
-      "t": "En el mismo Mac, **Compositor abrió un archivo grande de Photoshop y exportó un PNG a tamaño completo en aproximadamente la mitad del tiempo que tardó PhotoCraft.** También guardó un PSD con capas más rápido, por alrededor de un tercio de segundo."
+      "h": "83e45d2b5490",
+      "t": "En el mismo Mac, **Compositor abrió un archivo grande de Photoshop y exportó un PNG a tamaño completo mucho antes que PhotoCraft.** También guardó un PSD con capas un poco más rápido."
     },
     "cmp:photoshop:trial.method": {
       "h": "16e4afc8b87e",
@@ -757,8 +757,8 @@
       "t": "Photoshop, GIMP y PhotoCraft en un Mac"
     },
     "cmp:photoshop:add[2].summary": {
-      "h": "9c70f861e1d1",
-      "t": "**Photoshop fue el más rápido en las tres tareas.** Photoshop exportó el PNG en menos de la mitad del tiempo que cualquiera de las aplicaciones gratuitas. GIMP y la edición web de PhotoCraft abrieron el PSD aproximadamente igual de rápido. PhotoCraft fue más rápido al redimensionarlo, mientras que GIMP fue más rápido al exportarlo."
+      "h": "30ff0f0e5c7c",
+      "t": "**Photoshop fue el más rápido en las tres tareas**, y muy por delante al exportar el PNG. GIMP y la edición web de PhotoCraft abrieron el PSD casi a la misma velocidad. PhotoCraft fue más rápido al redimensionarlo, mientras que GIMP lo fue al exportarlo."
     },
     "cmp:photoshop:add[2].method": {
       "h": "98f7df8949f2",
@@ -769,8 +769,8 @@
       "t": "Un script ejecutó las tareas de Photoshop, así que sus tiempos no incluyen menús ni diálogos. Ejecutamos GIMP y PhotoCraft con teclado y ratón."
     },
     "cmp:photoshop:add[1].summary": {
-      "h": "fdf4f8dd115c",
-      "t": "**Compositor abrió un PSD grande y guardó un PNG a tamaño completo antes que Photoshop en un Mac.** Reducirlo a la mitad llevó cerca de un segundo en ambos."
+      "h": "fc319e54cdd7",
+      "t": "**Compositor abrió un PSD grande y guardó un PNG a tamaño completo antes que Photoshop en un Mac.** Reducirlo a la mitad tardó aproximadamente lo mismo en ambos."
     },
     "cmp:photoshop:add[1].method": {
       "h": "ab532e6b4868",

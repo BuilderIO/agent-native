@@ -573,8 +573,8 @@
       "t": "Microsoft का Project Planner टेम्पलेट Microsoft Excel में खुला हुआ"
     },
     "orig:excel:perf.summary": {
-      "h": "732831a12a39",
-      "t": "**GenOffice Sheets ने बड़ी वर्कबुक Excel के आधे से भी कम समय में खोली।** LibreOffice Calc को Excel से दोगुने से अधिक और GridCraft को लगभग तीन गुना समय लगा।\n\nExcel और GridCraft ने बड़ी तालिका लगभग तुरंत पेस्ट कीं, जबकि Calc और GenOffice Sheets को कुछ सेकंड लगे। सेव करने में Excel सबसे तेज़ था, GenOffice Sheets उसके ठीक पीछे।\n\n**पहले का परीक्षण, 22 दिसंबर:** वर्कबुक की पुनर्गणना और फ़िल्टर में Calc सबसे तेज़ था। Calc और GridCraft के Mac ऐप ने इसे Excel से बहुत तेज़ सॉर्ट किया। ये नतीजे ग्रेड में शामिल नहीं हैं।"
+      "h": "ee0f9cdab8eb",
+      "t": "**GenOffice Sheets ने बड़ी वर्कबुक Excel से कहीं जल्दी खोली, जबकि LibreOffice Calc और GridCraft काफ़ी पीछे रहे।**\n\nExcel और GridCraft ने बड़ी तालिका लगभग तुरंत पेस्ट कर दी, जबकि Calc और GenOffice Sheets को ज़्यादा समय लगा। सेव करने में Excel सबसे तेज़ था, GenOffice Sheets उसके ठीक पीछे था।\n\n**पिछला परीक्षण, 22 दिसंबर:** वर्कबुक की पुनर्गणना और फ़िल्टर में Calc सबसे तेज़ रहा। Calc और GridCraft के Mac ऐप ने उसे Excel से कहीं तेज़ सॉर्ट किया। ये नतीजे ग्रेड में शामिल नहीं हैं।"
     },
     "orig:excel:perf.scope": {
       "h": "b43a49c636dd",
@@ -841,8 +841,8 @@
       "t": "एक बड़ी वर्कबुक खोलना, पेस्ट करना और सेव करना"
     },
     "cmp:excel:trial.summary": {
-      "h": "732831a12a39",
-      "t": "**GenOffice Sheets ने बड़ी वर्कबुक Excel के आधे से भी कम समय में खोली।** LibreOffice Calc को Excel से दोगुने से अधिक और GridCraft को लगभग तीन गुना समय लगा।\n\nExcel और GridCraft ने बड़ी तालिका लगभग तुरंत पेस्ट कीं, जबकि Calc और GenOffice Sheets को कुछ सेकंड लगे। सेव करने में Excel सबसे तेज़ था, GenOffice Sheets उसके ठीक पीछे।\n\n**पहले का परीक्षण, 22 दिसंबर:** वर्कबुक की पुनर्गणना और फ़िल्टर में Calc सबसे तेज़ था। Calc और GridCraft के Mac ऐप ने इसे Excel से बहुत तेज़ सॉर्ट किया। ये नतीजे ग्रेड में शामिल नहीं हैं।"
+      "h": "ee0f9cdab8eb",
+      "t": "**GenOffice Sheets ने बड़ी वर्कबुक Excel से कहीं जल्दी खोली, जबकि LibreOffice Calc और GridCraft काफ़ी पीछे रहे।**\n\nExcel और GridCraft ने बड़ी तालिका लगभग तुरंत पेस्ट कर दी, जबकि Calc और GenOffice Sheets को ज़्यादा समय लगा। सेव करने में Excel सबसे तेज़ था, GenOffice Sheets उसके ठीक पीछे था।\n\n**पिछला परीक्षण, 22 दिसंबर:** वर्कबुक की पुनर्गणना और फ़िल्टर में Calc सबसे तेज़ रहा। Calc और GridCraft के Mac ऐप ने उसे Excel से कहीं तेज़ सॉर्ट किया। ये नतीजे ग्रेड में शामिल नहीं हैं।"
     },
     "cmp:excel:trial.method": {
       "h": "9957f578b421",
@@ -861,8 +861,8 @@
       "t": "Excel for Mac और GridCraft के वेब संस्करण में पुनर्गणना, पेस्ट और सॉर्ट"
     },
     "cmp:excel:add[1].summary": {
-      "h": "5140506e752d",
-      "t": "**Excel ने आम तौर पर बड़ी वर्कबुक की पुनर्गणना और बड़ी तालिका का पेस्ट एक सेकंड से कम में पूरा किया। GridCraft के वेब संस्करण को हर काम में लगभग तीन सेकंड लगे।** पूरी वर्कबुक को GridCraft ने लगभग तीन सेकंड पहले सॉर्ट किया।\n\nयह पहले का परीक्षण स्पीड ग्रेड में शामिल नहीं है।"
+      "h": "4f029c242019",
+      "t": "**Excel ने बड़ी वर्कबुक की पुनर्गणना और बड़ी तालिका का पेस्ट आम तौर पर GridCraft के वेब संस्करण से जल्दी पूरा किया।** GridCraft ने पूरी वर्कबुक जल्दी सॉर्ट की।\n\nयह पिछला परीक्षण स्पीड ग्रेड का हिस्सा नहीं है।"
     },
     "cmp:excel:add[1].method": {
       "h": "b48efdb9b9b8",
@@ -973,8 +973,8 @@
       "t": "Linux पर खोलना, खोजना और सहेजना"
     },
     "cmp:excel:add[2].summary": {
-      "h": "ad6dfbdfac1f",
-      "t": "**Linux पर, Calc ने GenOffice Sheets के समय के आधे से कम में हर मेल पाया।** GenOffice ने copy थोड़ी तेज़ save की, और workbook खोलने में दोनों में करीब समान समय लगा।\n\nLinux grade सिर्फ़ वे तीन काम कवर करते हैं और Mac grade से तुलनीय नहीं हैं। Excel परीक्षण workbook पर, GenOffice फिर से गिनने, क्रमित करने या PivotTable ताज़ा करने में विफल रहा।"
+      "h": "88ac68c07617",
+      "t": "**Linux पर Calc ने हर मिलान GenOffice Sheets से कहीं जल्दी खोजा।** GenOffice ने कॉपी थोड़ी तेज़ी से सहेजी, और वर्कबुक खोलने में दोनों का समय लगभग बराबर था।\n\nLinux के ग्रेड केवल इन्हीं तीन कामों को कवर करते हैं और Mac ग्रेड से तुलनीय नहीं हैं। Excel परीक्षण वर्कबुक पर GenOffice पुनर्गणना, सॉर्ट या PivotTable रिफ़्रेश करने में विफल रहा।"
     },
     "cmp:excel:add[2].method": {
       "h": "0cf24f9e2ade",

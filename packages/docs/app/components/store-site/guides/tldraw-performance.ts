@@ -1,7 +1,7 @@
 import type { Trial } from "../store-fieldwork";
 
 const summary =
-  "**tldraw and Excalidraw both felt instant**, finishing every task in a third of a second or less, though Excalidraw’s faster undo put it a grade ahead. AFFiNE lagged noticeably behind on the same board, taking several seconds per edit.";
+  "**tldraw and Excalidraw both felt instant on every task**, though Excalidraw’s faster undo put it a grade ahead. AFFiNE lagged noticeably behind on the same board.";
 const method =
   "We opened the public web apps in Chrome 159.0.8154.113 on one Mac (Apple M4, 16 GB, macOS 27.2.1). We stayed signed out and took each tab offline after loading. We arranged the same 560 small pictures on one board in each editor, using Edgeless in AFFiNE. We took the middle time from three rounds, rotating which app went first.";
 const limits =

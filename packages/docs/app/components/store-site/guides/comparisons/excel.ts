@@ -373,7 +373,7 @@ export const excel: GuideData = {
       metric: "Opening, searching and saving on Linux",
       scope: "Three rounds on one Linux computer, December 26, 2026",
       summary:
-        "**On Linux, Calc found every match in less than half the time GenOffice Sheets took.** GenOffice saved a copy a little faster, and opening the workbook took about the same time in both.\n\nThe Linux grades cover only those three tasks and aren’t comparable to the Mac grades. On the Excel test workbook, GenOffice failed to recalculate, sort or refresh a PivotTable.",
+        "**On Linux, Calc found every match much sooner than GenOffice Sheets.** GenOffice saved a copy a little faster, and opening the workbook took about the same time in both.\n\nThe Linux grades cover only those three tasks and aren’t comparable to the Mac grades. On the Excel test workbook, GenOffice failed to recalculate, sort or refresh a PivotTable.",
       detailNotes: {
         "GenOffice Sheets":
           "GenOffice Sheets 0.15.893 earned a B and Ubuntu’s LibreOffice Calc 24.2.7 earned an A. We left out formulas and PivotTables because on December 22 GenOffice didn’t recalculate the Excel workbook and refused to sort it or refresh its PivotTable.",

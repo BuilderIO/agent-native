@@ -381,8 +381,8 @@
       "t": "付費版 Ultimate。Sibelius 是 Avid 的商標，Avid 與本指南沒有關聯。"
     },
     "orig:sibelius:perf.summary": {
-      "h": "abb26c6a64aa",
-      "t": "**MuseScore Studio 開啟長樂譜最快，Sibelius First 改變調性最快。**在 Mac 上，兩者都在一秒內完成移調，並幾乎立即匯出 MIDI。用 LilyPond 加 Frescobaldi 開啟和移調該樂譜則需要數秒。"
+      "h": "4c68c39033a3",
+      "t": "**MuseScore Studio 開啟樂譜最快，Sibelius First 變更調號最快。** 在 Mac 上，兩者都幾乎瞬間完成移調並匯出 MIDI，而 LilyPond 搭配 Frescobaldi 開啟和移調則慢得多。\n\n在長得多的樂譜上，Sibelius 移調快得多，而 MuseScore 開啟與貼上快得多。"
     },
     "orig:sibelius:perf.scope": {
       "h": "b2708a5328cf",

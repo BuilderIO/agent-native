@@ -101,8 +101,8 @@
       "t": "Compositor avec le soleil déplacé à gauche, derrière le littoral de la Riviera"
     },
     "rev:compositor:perf": {
-      "h": "35d5243d7b34",
-      "t": "Sur le même Mac, **Compositor a ouvert un gros fichier Photoshop et exporté un PNG en taille réelle en environ moitié moins de temps que PhotoCraft.** Il a aussi enregistré un PSD avec calques plus vite, d’environ un tiers de seconde."
+      "h": "83e45d2b5490",
+      "t": "Sur le même Mac, **Compositor a ouvert un gros fichier Photoshop et exporté un PNG en taille réelle bien plus vite que PhotoCraft.** Il a aussi enregistré un PSD avec calques un peu plus vite."
     },
     "rev:compositor:method[0][0]": {
       "h": "3cbe3aa032c0",

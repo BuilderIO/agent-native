@@ -505,8 +505,8 @@
       "t": "위쪽에 탭 5개가 있는 Google Chrome. 그중 3개는 파란색 Winter trip 탭 그룹에 있습니다. 해안 등대 사진이 담긴 가상의 Larkhollow Journal 기사가 표시되어 있습니다"
     },
     "orig:google-chrome:perf.summary": {
-      "h": "cbd5d6405dc1",
-      "t": "**Zen은 Chrome과 Brave보다 세 배 넘게 빠르게** 썸네일 한 페이지를 그렸습니다. 긴 사용 설명서와 큰 표도 가장 먼저 끝냈습니다. 등급은 달랐지만 세 항목 모두 Chrome과 Brave의 결과는 비슷했습니다."
+      "h": "a1947ce5c235",
+      "t": "**Firefox와 Zen은 세 작업 모두 Chrome과 Brave보다 빨리 끝냈고, 썸네일 페이지도 훨씬 빨리 그렸습니다.** Chrome과 Brave는 세 작업 모두 비슷했습니다."
     },
     "orig:google-chrome:perf.scope": {
       "h": "57778abae4c2",

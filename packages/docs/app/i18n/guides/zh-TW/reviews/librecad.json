@@ -93,8 +93,8 @@
       "t": "LibreCAD 中一棟三臥房住宅，房間有標籤，還有車棚，圖層樹中玻璃已標亮"
     },
     "rev:librecad:perf": {
-      "h": "6cc5cd87fc01",
-      "t": "**LibreCAD 移動大型圖面最快，而 CADCraft 開啟圖面和產生 PDF 較快。** 移動圖面，AutoCAD 花了約十秒，QCAD Community 約七秒半。QCAD 開啟圖面和產生 PDF 也最慢。"
+      "h": "a1a14ee23898",
+      "t": "**LibreCAD 移動大型圖面最快，而 CADCraft 開啟圖面與產生 PDF 較快。** QCAD Community 開啟圖面和產生 PDF 花費最長。"
     },
     "rev:librecad:method[0][0]": {
       "h": "c0df9bff1966",
@@ -509,8 +509,8 @@
       "t": "AutoCAD for Mac 中的辦公室樓層平面圖，包含成排辦公桌、選取中的綠色椅子，以及重複圖形的調色盤"
     },
     "orig:autocad:perf.summary": {
-      "h": "6cc5cd87fc01",
-      "t": "**LibreCAD 移動大型圖面最快，而 CADCraft 開啟圖面和產生 PDF 較快。** 移動圖面，AutoCAD 花了約十秒，QCAD Community 約七秒半。QCAD 開啟圖面和產生 PDF 也最慢。"
+      "h": "a1a14ee23898",
+      "t": "**LibreCAD 移動大型圖面最快，而 CADCraft 開啟圖面與產生 PDF 較快。** QCAD Community 開啟圖面和產生 PDF 花費最長。"
     },
     "orig:autocad:perf.scope": {
       "h": "b7be81ae8909",

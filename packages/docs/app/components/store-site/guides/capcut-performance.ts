@@ -46,7 +46,7 @@ export const capcutTrial: Trial = {
   source:
     "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/capcut-shotcut/README.md",
   summary:
-    "**CapCut was the quickest of the five editors at jumping between shots and exporting the finished video.** Each jump took well under a tenth of a second. In Kdenlive a jump takes more than half a second, enough to notice when you’re hunting for a shot.\n\nConcat was fastest to open a project, and FilmCraft was fastest to bring in footage. " +
+    "**CapCut was the quickest of the five editors at jumping between shots and exporting the finished video.** In Kdenlive a jump is slow enough to notice when you’re hunting for a shot.\n\nConcat was fastest to open a project, and FilmCraft was fastest to bring in footage. " +
     startScreens +
     " Concat starts on its home screen and builds its editor when a project opens." +
     "\n\nKdenlive was the slowest to bring in footage, so expect a pause at the start of a project.",

@@ -81,8 +81,8 @@
       "t": "Blocos conectados e um azulejo verde esmaltado em um cubo arredondado no MaterialCraft para Mac"
     },
     "rev:materialcraft:perf": {
-      "h": "6e0eea62d497",
-      "t": "**No Mac, o Material Maker foi o que abriu o grafo e mostrou uma mudança mais rápido.** O Designer salvou os três mapas em menos de um segundo, enquanto o MaterialCraft levou cerca de dois e o Material Maker cerca de onze.\n\nA nota de velocidade é do app MaterialCraft 0.5.0 para Mac. O Get abre a versão web, que levou cerca de 2 a 8 vezes mais tempo nas mesmas tarefas."
+      "h": "982939e7cf1b",
+      "t": "**No Mac, o Material Maker abriu o grafo e mostrou uma mudança no menor tempo.** O Designer salvou os três mapas no menor tempo, à frente do MaterialCraft, com o Material Maker bem atrás.\n\nA nota de velocidade é do aplicativo para Mac do MaterialCraft 0.5.0. O Get abre a versão web, que foi mais lenta nas mesmas tarefas."
     },
     "rev:materialcraft:method[0][0]": {
       "h": "1692883ed0a6",
@@ -385,8 +385,8 @@
       "t": "Um material de pedra no Substance 3D Designer, mostrado como blocos conectados, em um cilindro e como imagem plana"
     },
     "orig:substance-3d-designer:perf.summary": {
-      "h": "6e0eea62d497",
-      "t": "**No Mac, o Material Maker foi o que abriu o grafo e mostrou uma mudança mais rápido.** O Designer salvou os três mapas em menos de um segundo, enquanto o MaterialCraft levou cerca de dois e o Material Maker cerca de onze.\n\nA nota de velocidade é do app MaterialCraft 0.5.0 para Mac. O Get abre a versão web, que levou cerca de 2 a 8 vezes mais tempo nas mesmas tarefas."
+      "h": "982939e7cf1b",
+      "t": "**No Mac, o Material Maker abriu o grafo e mostrou uma mudança no menor tempo.** O Designer salvou os três mapas no menor tempo, à frente do MaterialCraft, com o Material Maker bem atrás.\n\nA nota de velocidade é do aplicativo para Mac do MaterialCraft 0.5.0. O Get abre a versão web, que foi mais lenta nas mesmas tarefas."
     },
     "orig:substance-3d-designer:perf.scope": {
       "h": "954b97b45b2a",

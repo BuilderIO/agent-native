@@ -505,8 +505,8 @@
       "t": "Hacker News, 2025"
     },
     "rev:immich:perf": {
-      "h": "96bf9481dadf",
-      "t": "Google Photos a importé les photos environ une seconde et demie plus vite. Immich a téléchargé l’album bien plus rapidement, en moins d’un cinquième du temps. Créer un album a pris environ trois secondes dans les deux applications."
+      "h": "506bb4f86334",
+      "t": "Google Photos a importé les photos plus tôt. Immich a été bien plus rapide pour télécharger l'album. Créer un album a pris à peu près le même temps dans les deux applications."
     },
     "rev:immich:win.alt": {
       "h": "6824363fc8da",

@@ -525,8 +525,8 @@
       "t": "Google Chrome 頂端有五個分頁，其中三個位於藍色的冬季旅行分頁群組，畫面顯示一篇虛構的 Larkhollow Journal 文章，配有海岸燈塔照片"
     },
     "orig:google-chrome:perf.summary": {
-      "h": "06997b37edc5",
-      "t": "**Firefox 和 Zen 完成三項工作都比 Chrome 和 Brave 快**，繪製縮圖頁面的速度約為後者的四倍。Chrome 和 Brave 在三項工作上都很接近。"
+      "h": "a1947ce5c235",
+      "t": "**Firefox 和 Zen 完成三項工作都快於 Chrome 和 Brave**，繪製縮圖頁面的速度也遠快得多。Chrome 和 Brave 在三項工作中都很接近。"
     },
     "orig:google-chrome:perf.scope": {
       "h": "57778abae4c2",
@@ -717,8 +717,8 @@
       "t": "Hacker News, 2026"
     },
     "cmp:google-chrome:trial.summary": {
-      "h": "06997b37edc5",
-      "t": "**Firefox 和 Zen 完成三項工作都比 Chrome 和 Brave 快**，繪製縮圖頁面的速度約為後者的四倍。Chrome 和 Brave 在三項工作上都很接近。"
+      "h": "a1947ce5c235",
+      "t": "**Firefox 和 Zen 完成三項工作都快於 Chrome 和 Brave**，繪製縮圖頁面的速度也遠快得多。Chrome 和 Brave 在三項工作中都很接近。"
     },
     "cmp:google-chrome:trial.method": {
       "h": "8ad0495ce7a8",
@@ -874,7 +874,7 @@
     },
     "cmp:google-chrome:add[0].summary": {
       "h": "5a8a86ccb52d",
-      "t": "在 Linux 上，Firefox 在三項工作中與 Zen 非常接近。Brave 與 Chromium 每項都較久。上面保留了 Chrome、Brave 與 Zen 的 Mac 評級。"
+      "t": "在 Linux 上，Firefox 在三項工作中都與 Zen 非常接近。Brave 和 Chromium 每項都較慢。Chrome、Brave 和 Zen 的 Mac 評級維持在上方。"
     },
     "cmp:google-chrome:add[0].method": {
       "h": "d0d8aef890d4",

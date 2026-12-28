@@ -645,8 +645,8 @@
       "t": "CC0 1.0"
     },
     "cmp:photoshop:trial.summary": {
-      "h": "35d5243d7b34",
-      "t": "उसी Mac पर, **Compositor ने एक बड़ी Photoshop फ़ाइल खोली और फ़ुल-साइज़ PNG को PhotoCraft के मुकाबले लगभग आधे समय में एक्सपोर्ट कर दिया।** इसने लेयर्ड PSD भी लगभग एक-तिहाई सेकंड ज़्यादा तेज़ी से सेव किया।"
+      "h": "83e45d2b5490",
+      "t": "उसी Mac पर **Compositor ने बड़ी Photoshop फ़ाइल खोली और पूरे आकार का PNG PhotoCraft से कहीं जल्दी निर्यात किया।** लेयर वाली PSD भी थोड़ी तेज़ी से सहेजी।"
     },
     "cmp:photoshop:trial.method": {
       "h": "16e4afc8b87e",
@@ -757,8 +757,8 @@
       "t": "Mac पर Photoshop, GIMP और PhotoCraft"
     },
     "cmp:photoshop:add[2].summary": {
-      "h": "9c70f861e1d1",
-      "t": "**Photoshop तीनों कार्यों में सबसे तेज़ था।** Photoshop ने PNG को किसी भी मुफ़्त ऐप की तुलना में आधे से कम समय में निर्यात किया। GIMP और PhotoCraft के वेब संस्करण ने PSD को लगभग समान गति से खोला। PhotoCraft इसे आकार बदलने में तेज़ था, जबकि GIMP इसे निर्यात करने में तेज़ था।"
+      "h": "30ff0f0e5c7c",
+      "t": "**Photoshop तीनों कामों में सबसे तेज़ था**, और PNG निर्यात में काफ़ी आगे रहा। GIMP और PhotoCraft के वेब संस्करण ने PSD लगभग बराबर तेज़ी से खोला। आकार बदलने में PhotoCraft तेज़ था, जबकि निर्यात में GIMP तेज़ था।"
     },
     "cmp:photoshop:add[2].method": {
       "h": "98f7df8949f2",
@@ -769,8 +769,8 @@
       "t": "Photoshop के काम एक स्क्रिप्ट ने चलाए, इसलिए उसके समयों में मेनू और dialog शामिल नहीं हैं। हमने GIMP और PhotoCraft को कीबोर्ड और माउस से चलाया।"
     },
     "cmp:photoshop:add[1].summary": {
-      "h": "fdf4f8dd115c",
-      "t": "**Mac पर Compositor ने बड़ी PSD खोली और पूरे आकार की PNG, Photoshop से जल्दी सहेजी।** आधे आकार में बदलने में दोनों को लगभग एक सेकंड लगा।"
+      "h": "fc319e54cdd7",
+      "t": "**Mac पर Compositor ने बड़ी PSD खोली और पूरे आकार का PNG Photoshop से जल्दी सहेजा।** आधे आकार में बदलने में दोनों को लगभग एक जितना समय लगा।"
     },
     "cmp:photoshop:add[1].method": {
       "h": "ab532e6b4868",

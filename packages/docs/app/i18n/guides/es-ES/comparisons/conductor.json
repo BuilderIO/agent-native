@@ -657,8 +657,8 @@
       "t": "Flujo de trabajo de Conductor"
     },
     "orig:conductor:perf.summary": {
-      "h": "9c32db92a2ad",
-      "t": "**T3 Code mostró un archivo muy grande en su terminal más de diez veces más rápido que Conductor.** Conductor fue el primero en reabrir un proyecto. Conductor y T3 Code clonaron uno en menos de la mitad del tiempo de Emdash."
+      "h": "afa27303984d",
+      "t": "**T3 Code mostró un archivo muy grande en su terminal mucho antes que Conductor.** Conductor reabrió un proyecto antes que nadie. Conductor y T3 Code clonaron uno mucho antes que Emdash."
     },
     "orig:conductor:perf.scope": {
       "h": "18bbff5f9773",
@@ -681,8 +681,8 @@
       "t": "Tiempo intermedio de tres rondas por tarea · Mac · 28 de diciembre de 2026"
     },
     "cmp:conductor:trial.summary": {
-      "h": "9c32db92a2ad",
-      "t": "**T3 Code mostró un archivo muy grande en su terminal más de diez veces más rápido que Conductor.** Conductor fue el primero en reabrir un proyecto. Conductor y T3 Code clonaron uno en menos de la mitad del tiempo de Emdash."
+      "h": "afa27303984d",
+      "t": "**T3 Code mostró un archivo muy grande en su terminal mucho antes que Conductor.** Conductor reabrió un proyecto antes que nadie. Conductor y T3 Code clonaron uno mucho antes que Emdash."
     },
     "cmp:conductor:trial.method": {
       "h": "203da092744b",

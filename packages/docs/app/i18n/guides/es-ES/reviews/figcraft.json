@@ -101,8 +101,8 @@
       "t": "La pantalla del producto, Pot of House Filter, abierta en el reproductor de prototipos de FigCraft"
     },
     "rev:figcraft:perf": {
-      "h": "f087c9184a9f",
-      "t": "**FigCraft se mantuvo rápido en las tres tareas.** Duplicar unos cientos de formas le llevó a OpenPencil unos doce segundos, y Agent-Native Design (que es nuestro) fue el que más se detuvo al pegar un dibujo grande.\n\nExportar una imagen se sintió rápido en los tres, aunque Design tardó alrededor de un segundo."
+      "h": "7283a8976deb",
+      "t": "**FigCraft se mantuvo rápido en las tres tareas.** OpenPencil fue lento al duplicar muchas formas, y Agent-Native Design (que es nuestro) se quedó más tiempo congelado al pegar un dibujo grande.\n\nExportar una imagen se sintió rápido en los tres, aunque Design fue más lento."
     },
     "rev:figcraft:method[0][0]": {
       "h": "b075618d4baa",
@@ -465,8 +465,8 @@
       "t": "para equipos que quieren un servidor de diseño de código abierto y prototipos"
     },
     "orig:figma:perf.summary": {
-      "h": "f087c9184a9f",
-      "t": "**FigCraft se mantuvo rápido en las tres tareas.** Duplicar unos cientos de formas le llevó a OpenPencil unos doce segundos, y Agent-Native Design (que es nuestro) fue el que más se detuvo al pegar un dibujo grande.\n\nExportar una imagen se sintió rápido en los tres, aunque Design tardó alrededor de un segundo."
+      "h": "7283a8976deb",
+      "t": "**FigCraft se mantuvo rápido en las tres tareas.** OpenPencil fue lento al duplicar muchas formas, y Agent-Native Design (que es nuestro) se quedó más tiempo congelado al pegar un dibujo grande.\n\nExportar una imagen se sintió rápido en los tres, aunque Design fue más lento."
     },
     "orig:figma:perf.scope": {
       "h": "99ae484e6bae",

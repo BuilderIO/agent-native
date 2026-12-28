@@ -337,8 +337,8 @@
       "t": "Die kostenpflichtige Ultimate-Version. Sibelius ist eine Marke von Avid. Avid hat nichts mit diesem Ratgeber zu tun."
     },
     "orig:sibelius:perf.summary": {
-      "h": "979fb5394231",
-      "t": "**MuseScore Studio öffnete die Partitur am schnellsten. Sibelius First wechselte ihre Tonart am schnellsten.** Auf einem Mac transponierten beide sie in unter einer Sekunde und exportierten MIDI fast sofort. LilyPond mit Frescobaldi brauchte mehrere Sekunden, um die Partitur zu öffnen und zu transponieren.\n\nBei einer deutlich längeren Partitur transponierte Sibelius weitaus schneller, während MuseScore weitaus schneller öffnete und einfügte."
+      "h": "4c68c39033a3",
+      "t": "**MuseScore Studio hat die Partitur am schnellsten geöffnet. Sibelius First war am schnellsten beim Ändern der Tonart.** Auf einem Mac transponierten beide sie und exportierten MIDI fast sofort, während LilyPond mit Frescobaldi deutlich länger zum Öffnen und Transponieren brauchte.\n\nBei einer deutlich längeren Partitur transponierte Sibelius viel schneller, während MuseScore viel schneller öffnete und einfügte."
     },
     "orig:sibelius:perf.scope": {
       "h": "b2708a5328cf",
@@ -473,8 +473,8 @@
       "t": "**Sie vermissen reibungslosere Noteneingabe.**"
     },
     "cmp:sibelius:trial.summary": {
-      "h": "979fb5394231",
-      "t": "**MuseScore Studio öffnete die Partitur am schnellsten. Sibelius First wechselte ihre Tonart am schnellsten.** Auf einem Mac transponierten beide sie in unter einer Sekunde und exportierten MIDI fast sofort. LilyPond mit Frescobaldi brauchte mehrere Sekunden, um die Partitur zu öffnen und zu transponieren.\n\nBei einer deutlich längeren Partitur transponierte Sibelius weitaus schneller, während MuseScore weitaus schneller öffnete und einfügte."
+      "h": "4c68c39033a3",
+      "t": "**MuseScore Studio hat die Partitur am schnellsten geöffnet. Sibelius First war am schnellsten beim Ändern der Tonart.** Auf einem Mac transponierten beide sie und exportierten MIDI fast sofort, während LilyPond mit Frescobaldi deutlich länger zum Öffnen und Transponieren brauchte.\n\nBei einer deutlich längeren Partitur transponierte Sibelius viel schneller, während MuseScore viel schneller öffnete und einfügte."
     },
     "cmp:sibelius:trial.method": {
       "h": "06d7d07b0ab1",

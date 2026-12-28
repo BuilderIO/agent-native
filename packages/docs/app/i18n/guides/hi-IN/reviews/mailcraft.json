@@ -97,8 +97,8 @@
       "t": "MailCraft के कैलेंडर में मनगढंत बैठकों का एक सप्ताह"
     },
     "rev:mailcraft:perf": {
-      "h": "9da631b7c125",
-      "t": "**Mac पर MailCraft का डेस्कटॉप ऐप इनबॉक्स दिखाने, खोजने और संदेश खोलने में सबसे तेज़ था।** MailCraft और Thunderbird ने एक सेकंड से कम में संदेशों का बैच खोला, जबकि Outlook को लगभग तीन सेकंड लगे। Outlook ने Thunderbird से जल्दी इनबॉक्स दिखाया, लेकिन खोज धीमी की।"
+      "h": "7837c4348a1e",
+      "t": "**Mac पर MailCraft का डेस्कटॉप ऐप इनबॉक्स दिखाने, खोजने और संदेश खोलने में सबसे तेज़ था।** Outlook ने संदेशों का समूह MailCraft और Thunderbird से धीमे खोला। इनबॉक्स Thunderbird से जल्दी दिखाया, पर खोज धीमी थी।"
     },
     "rev:mailcraft:compat.heading": {
       "h": "23b3b2248a3c",
@@ -313,8 +313,8 @@
       "t": "छोटी कंपनी का मेल Microsoft से हटाने के लिए"
     },
     "orig:outlook:perf.summary": {
-      "h": "9da631b7c125",
-      "t": "**Mac पर MailCraft का डेस्कटॉप ऐप इनबॉक्स दिखाने, खोजने और संदेश खोलने में सबसे तेज़ था।** MailCraft और Thunderbird ने एक सेकंड से कम में संदेशों का बैच खोला, जबकि Outlook को लगभग तीन सेकंड लगे। Outlook ने Thunderbird से जल्दी इनबॉक्स दिखाया, लेकिन खोज धीमी की।"
+      "h": "7837c4348a1e",
+      "t": "**Mac पर MailCraft का डेस्कटॉप ऐप इनबॉक्स दिखाने, खोजने और संदेश खोलने में सबसे तेज़ था।** Outlook ने संदेशों का समूह MailCraft और Thunderbird से धीमे खोला। इनबॉक्स Thunderbird से जल्दी दिखाया, पर खोज धीमी थी।"
     },
     "orig:outlook:perf.scope": {
       "h": "9db6bfcfacc0",

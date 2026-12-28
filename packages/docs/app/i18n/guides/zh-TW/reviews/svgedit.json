@@ -97,8 +97,8 @@
       "t": "在 SVG-Edit 7.5.0 中繪製的虛構露營地。大型綠色帳篷已選取，向右移動到湖邊，再移回原位。"
     },
     "rev:svgedit:perf": {
-      "h": "79c1b093e979",
-      "t": "**Illustrator 和 VectorCraft 開啟詳細地圖的速度大致相同**，SVG-Edit 慢了大約一秒。若只是簡單標誌，你可能比較不容易注意到差異。\n\n**將檔案存為 SVG 時，三款應用程式都感覺很快**，VectorCraft 稍微領先一點。"
+      "h": "c9d476e9fc41",
+      "t": "**Illustrator 和 VectorCraft 開啟詳細地圖的速度大致相同**，SVG-Edit 稍慢。若是簡單的標誌，差異可能較小。\n\n**三款應用程式存成 SVG 的速度都很快**，VectorCraft 略為領先。"
     },
     "rev:svgedit:method[0][0]": {
       "h": "7f3993414f0b",
@@ -305,8 +305,8 @@
       "t": "比較所有免費的 Illustrator 替代方案"
     },
     "orig:illustrator:perf.summary": {
-      "h": "5451df834ad6",
-      "t": "Illustrator 和 VectorCraft 約 3.5 秒就開啟了我們的詳細地圖，比 SVG-Edit 快約一秒。若是簡單的標誌，您可能不太會感覺到差異。\n\n**三款應用程式儲存 SVG 都很快。** VectorCraft 最先完成，最慢的也不到 2.5 秒。"
+      "h": "c9d476e9fc41",
+      "t": "**Illustrator 和 VectorCraft 開啟詳細地圖的速度大致相同**，SVG-Edit 稍慢。若是簡單的標誌，差異可能較小。\n\n**三款應用程式存成 SVG 的速度都很快**，VectorCraft 略為領先。"
     },
     "orig:illustrator:perf.scope": {
       "h": "e54cb4173b8e",

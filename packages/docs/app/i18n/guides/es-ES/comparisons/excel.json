@@ -573,8 +573,8 @@
       "t": "La plantilla Project Planner de Microsoft abierta en Microsoft Excel"
     },
     "orig:excel:perf.summary": {
-      "h": "732831a12a39",
-      "t": "**GenOffice Sheets abrió un libro grande en menos de la mitad del tiempo que Excel.** LibreOffice Calc tardó más del doble que Excel, y GridCraft casi el triple.\n\nExcel y GridCraft pegaron una tabla grande casi al instante, mientras que Calc y GenOffice Sheets necesitaron unos segundos. Excel fue el más rápido al guardar, con GenOffice Sheets muy cerca.\n\n**Prueba anterior, 22 de diciembre:** Calc recalculó y filtró el libro más rápido. Calc y la app para Mac de GridCraft lo ordenaron mucho más rápido que Excel. Estos resultados no cuentan para las notas."
+      "h": "ee0f9cdab8eb",
+      "t": "**GenOffice Sheets abrió un libro de cálculo grande mucho antes que Excel**, con LibreOffice Calc y GridCraft muy por detrás.\n\nExcel y GridCraft pegaron una tabla grande casi al instante, mientras que Calc y GenOffice Sheets tardaron más. Excel fue el más rápido al guardar, con GenOffice Sheets muy cerca.\n\n**Prueba anterior, 22 de diciembre:** Calc recalculó y filtró el libro más rápido. Calc y la app de Mac de GridCraft lo ordenaron mucho más rápido que Excel. Estos resultados no forman parte de las notas."
     },
     "orig:excel:perf.scope": {
       "h": "b43a49c636dd",
@@ -841,8 +841,8 @@
       "t": "Abrir, pegar y guardar un libro grande"
     },
     "cmp:excel:trial.summary": {
-      "h": "732831a12a39",
-      "t": "**GenOffice Sheets abrió un libro grande en menos de la mitad del tiempo que Excel.** LibreOffice Calc tardó más del doble que Excel, y GridCraft casi el triple.\n\nExcel y GridCraft pegaron una tabla grande casi al instante, mientras que Calc y GenOffice Sheets necesitaron unos segundos. Excel fue el más rápido al guardar, con GenOffice Sheets muy cerca.\n\n**Prueba anterior, 22 de diciembre:** Calc recalculó y filtró el libro más rápido. Calc y la app para Mac de GridCraft lo ordenaron mucho más rápido que Excel. Estos resultados no cuentan para las notas."
+      "h": "ee0f9cdab8eb",
+      "t": "**GenOffice Sheets abrió un libro de cálculo grande mucho antes que Excel**, con LibreOffice Calc y GridCraft muy por detrás.\n\nExcel y GridCraft pegaron una tabla grande casi al instante, mientras que Calc y GenOffice Sheets tardaron más. Excel fue el más rápido al guardar, con GenOffice Sheets muy cerca.\n\n**Prueba anterior, 22 de diciembre:** Calc recalculó y filtró el libro más rápido. Calc y la app de Mac de GridCraft lo ordenaron mucho más rápido que Excel. Estos resultados no forman parte de las notas."
     },
     "cmp:excel:trial.method": {
       "h": "9957f578b421",
@@ -861,8 +861,8 @@
       "t": "Recalcular, pegar y ordenar en Excel para Mac y en la edición web de GridCraft"
     },
     "cmp:excel:add[1].summary": {
-      "h": "5140506e752d",
-      "t": "**Excel solía recalcular un libro grande y pegar una tabla grande en menos de un segundo. La edición web de GridCraft necesitó unos tres segundos para cada tarea.** GridCraft ordenó todo el libro unos tres segundos antes.\n\nEsta prueba anterior no cuenta para las notas de velocidad."
+      "h": "4f029c242019",
+      "t": "**Excel solía recalcular un libro grande y pegar una tabla grande antes que la edición web de GridCraft.** GridCraft ordenó todo el libro antes.\n\nEsta prueba anterior no forma parte de las notas de velocidad."
     },
     "cmp:excel:add[1].method": {
       "h": "b48efdb9b9b8",
@@ -973,8 +973,8 @@
       "t": "Apertura, búsqueda y guardado en Linux"
     },
     "cmp:excel:add[2].summary": {
-      "h": "ad6dfbdfac1f",
-      "t": "**En Linux, Calc encontró cada coincidencia en menos de la mitad del tiempo que tardó GenOffice Sheets.** GenOffice guardó una copia un poco más rápido, y abrir el libro tardó aproximadamente lo mismo en ambos.\n\nLas notas de Linux cubren solo esas tres tareas y no son comparables con las notas de Mac. En el libro de prueba de Excel, GenOffice no pudo recalcular, ordenar ni actualizar una tabla dinámica."
+      "h": "88ac68c07617",
+      "t": "**En Linux, Calc encontró cada coincidencia mucho antes que GenOffice Sheets.** GenOffice guardó una copia un poco más rápido, y abrir el libro tardó aproximadamente lo mismo en ambos.\n\nLas notas de Linux cubren solo esas tres tareas y no son comparables con las notas de Mac. En el libro de prueba de Excel, GenOffice no pudo recalcular, ordenar ni actualizar una tabla dinámica."
     },
     "cmp:excel:add[2].method": {
       "h": "0cf24f9e2ade",

@@ -417,8 +417,8 @@
       "t": "Adobe InDesign 2027 com uma foto da Catedral de São Paulo na página esquerda e o quadro do título selecionado acima de duas colunas de texto à direita"
     },
     "orig:indesign:perf.summary": {
-      "h": "0629665e660a",
-      "t": "**O DesignCraft economiza mais tempo quando você está enviando provas.** Exportar um PDF do livro inteiro foi cerca de seis vezes mais rápido do que no InDesign.\n\nO DesignCraft também abriu um livro longo visivelmente mais rápido, enquanto uma busca e substituição no livro inteiro foi rápida nos dois."
+      "h": "36516ae10bc2",
+      "t": "**O DesignCraft economiza mais tempo quando você envia provas**, com uma exportação em PDF do livro inteiro muito mais rápida que no InDesign.\n\nO DesignCraft também abriu um livro longo visivelmente mais rápido, enquanto a busca e substituição em todo o livro pareceu rápida nos dois."
     },
     "orig:indesign:perf.scope": {
       "h": "0b066cf2a6d9",
@@ -545,16 +545,16 @@
       "t": "Hacker News, 2026"
     },
     "cmp:indesign:trial.summary": {
-      "h": "0629665e660a",
-      "t": "**O DesignCraft economiza mais tempo quando você está enviando provas.** Exportar um PDF do livro inteiro foi cerca de seis vezes mais rápido do que no InDesign.\n\nO DesignCraft também abriu um livro longo visivelmente mais rápido, enquanto uma busca e substituição no livro inteiro foi rápida nos dois."
+      "h": "36516ae10bc2",
+      "t": "**O DesignCraft economiza mais tempo quando você envia provas**, com uma exportação em PDF do livro inteiro muito mais rápida que no InDesign.\n\nO DesignCraft também abriu um livro longo visivelmente mais rápido, enquanto a busca e substituição em todo o livro pareceu rápida nos dois."
     },
     "cmp:indesign:trial.method": {
       "h": "84466bd0322f",
       "t": "Cronometramos cada aplicativo em seu próprio Mac mini do mesmo modelo (M4, 10 núcleos, 16 GB de memória, macOS 26.6.2) em 25 de dezembro de 2026. Usamos o Adobe InDesign 2027 (22.0.1.10) e o DesignCraft 0.22.0 no Google Chrome 159 com um perfil vazio. Cada aplicativo executou cada tarefa três vezes, e usamos o tempo intermediário. O cronômetro para quando a imagem para de mudar ou quando o arquivo fica pronto. Cada aplicativo recebe uma tolerância de um décimo de segundo por tarefa, sem desconto, e uma tarefa só conta se pelo menos um aplicativo levou um segundo ou mais. O livro é um arquivo IDML de 69.8 MB com as imagens dentro, criado a partir de um livreto de 28 páginas repetido quatro vezes. Para abrir, contamos desde o primeiro clique em File > Open até a página inicial terminar de aparecer. Para substituir, contamos desde o primeiro clique em Edit > Find/Change até o aplicativo informar 52 substituições, sua janela fechar e a página parar de mudar. Para exportar, contamos desde o primeiro clique em File > Export até o PDF do livro com a palavra substituída ser totalmente gravado. A inicialização dos aplicativos não foi cronometrada. O InDesign precisa de dois cliques adicionais, que contamos: OK após a substituição (cerca de 0.24 segundos) e Continue to Export na janela Check Document (cerca de 0.9 segundos). Sem eles, o InDesign recebe 38.1, ainda uma nota D. Os aplicativos foram executados em dois Macs. Aumentar ou reduzir em 5% o tempo de qualquer aplicativo não muda a nota por letra. Conferimos cada PDF: 112 páginas, todos os 52 rótulos substituídos, textos, fontes e imagens. As imagens foram compactadas, mas não reduzidas, e o PDF não foi marcado com tags. Cada aplicativo já tinha aberto um arquivo de 28 páginas uma vez antes de o cronômetro começar."
     },
     "cmp:indesign:add[0].summary": {
-      "h": "3ed2866c738f",
-      "t": "**No Mac, o DesignCraft abriu, exportou e salvou um livro de 112 páginas antes do Scribus.** A maior diferença foi na exportação em PDF: cerca de 3 segundos contra 19."
+      "h": "13bd2c204479",
+      "t": "**No Mac, o DesignCraft abriu, exportou e salvou um livro longo mais rápido que o Scribus.** A maior diferença foi na exportação para PDF."
     },
     "cmp:indesign:add[0].method": {
       "h": "5550ea1a4bfa",

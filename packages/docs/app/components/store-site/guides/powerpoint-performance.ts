@@ -1,7 +1,7 @@
 import type { Trial } from "../store-fieldwork";
 
 const summary =
-  "**Google Slides saved a long presentation as a PDF in about 20 seconds. DeckCraft took under two minutes.** For a PowerPoint file, the advantage flipped. DeckCraft saved almost instantly, while Google Slides took about six seconds.";
+  "**Google Slides saved a long presentation as a PDF much sooner than DeckCraft.** For a PowerPoint file, the advantage flipped, and DeckCraft saved far sooner.";
 export const googleSlidesTrial: Trial = {
   summary,
   graded: true,
@@ -63,7 +63,7 @@ export const googleSlidesTrial: Trial = {
 };
 
 const powerpointSummary =
-  "**PowerPoint saves a long presentation as a PDF in a few seconds, while DeckCraft’s web edition needs almost four minutes.** DeckCraft duplicates every slide in about a fifth of the time PowerPoint needs. PowerPoint opens the deck about a second sooner. DeckCraft’s PDF export has since become about twice as fast.";
+  "**PowerPoint saves a long presentation as a PDF far sooner than DeckCraft’s web edition, and opens the deck a little sooner.** DeckCraft duplicates every slide much faster. DeckCraft’s PDF export has since become faster.";
 
 const powerpointScope = "Five rounds for each job · Mac · December 27, 2026";
 
@@ -125,7 +125,7 @@ export const powerpointTrial: Trial = {
 };
 
 const threeSummary =
-  "**PowerPoint made a PDF of a 465-slide deck soonest.** It took a few seconds, Open Slide about nine and DeckCraft’s web edition almost four minutes. DeckCraft saved a PowerPoint file a little sooner than PowerPoint, and PowerPoint opened the deck first. DeckCraft’s PDF export has since become about twice as fast.";
+  "**PowerPoint made a PDF of a very long deck soonest**, ahead of Open Slide, with DeckCraft’s web edition far behind. DeckCraft saved a PowerPoint file a little sooner than PowerPoint, and PowerPoint opened the deck first. DeckCraft’s PDF export has since become faster.";
 
 const threeScope =
   "Three or five rounds for each job · Mac · December 27 and 28, 2026";
@@ -208,7 +208,7 @@ export const powerpointThreeTrial: Trial = {
 };
 
 const macAppSummary =
-  "**DeckCraft duplicated 31 slides in about a third of the time PowerPoint needed.** PowerPoint saved the file in half the time. Both opened it in about three seconds.";
+  "**DeckCraft duplicated slides much sooner than PowerPoint.** PowerPoint saved the file sooner. Both opened it about equally fast.";
 
 export const deckcraftMacTrial: Trial = {
   graded: true,
@@ -279,7 +279,7 @@ export const powerpointPerformance = {
 };
 
 const impressSummary =
-  "**LibreOffice Impress made a PDF of a very long deck more than three times as fast as DeckCraft.** Open Slide needed only about a quarter of Impress’s time. Impress and DeckCraft opened the deck about equally fast, and DeckCraft was quickest to save a PowerPoint copy. PowerPoint wasn’t timed in this test, so don’t compare Impress’s grade with PowerPoint’s.";
+  "**LibreOffice Impress made a PDF of a very long deck much sooner than DeckCraft**, and Open Slide was sooner still. Impress and DeckCraft opened the deck about equally fast, and DeckCraft was quickest to save a PowerPoint copy. PowerPoint wasn’t timed in this test, so don’t compare Impress’s grade with PowerPoint’s.";
 
 export const impressTrial: Trial = {
   graded: true,

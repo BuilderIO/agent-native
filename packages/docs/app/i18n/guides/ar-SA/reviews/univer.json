@@ -413,8 +413,8 @@
       "t": "قالب Project Planner من Microsoft مفتوح في Microsoft Excel"
     },
     "orig:excel:perf.summary": {
-      "h": "bc072fa02fc1",
-      "t": "**فرز GridCraft وLibreOffice Calc المصنف في أقل من ثلاث ثوانٍ.** استغرق Excel نحو عشر ثوانٍ.\n\nكما أنهى Calc أولًا عند تغيير معدل أو تصفية القائمة. وكان Excel الأسرع في حفظ المصنف وتحديث جدول محوري."
+      "h": "ee0f9cdab8eb",
+      "t": "**فتح GenOffice Sheets مصنفًا كبيرًا أسرع بكثير من Excel**، مع تأخر LibreOffice Calc وGridCraft كثيرًا.\n\nلصق Excel وGridCraft جدولًا كبيرًا تقريبًا فورًا، بينما استغرق Calc وGenOffice Sheets وقتًا أطول. كان Excel الأسرع في الحفظ، وتبعه GenOffice Sheets عن قرب.\n\n**اختبار سابق، 22 ديسمبر:** أعاد Calc حساب المصنف وفلترته أسرع من غيره. وفرزه Calc وتطبيق Mac الخاص بـ GridCraft أسرع بكثير من Excel. هذه النتائج لا تدخل ضمن الدرجات."
     },
     "orig:excel:perf.scope": {
       "h": "b43a49c636dd",

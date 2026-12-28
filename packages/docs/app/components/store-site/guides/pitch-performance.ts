@@ -111,7 +111,7 @@ export const pitchTrial: Trial = {
 };
 
 const longDeckSummary =
-  "**With 465 slides, DeckCraft was faster than Pitch at everything except opening the deck.** Duplicating all the slides took DeckCraft 0.4 seconds and Pitch 2.2. Undoing that took 0.3 seconds and 2.2.";
+  "**With a very long deck, DeckCraft was faster than Pitch at everything except opening it.**";
 
 export const pitchLongDeckTrial: Trial = {
   graded: true,

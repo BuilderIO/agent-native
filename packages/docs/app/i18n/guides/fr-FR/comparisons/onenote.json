@@ -581,8 +581,8 @@
       "t": "Trop peu d'avis"
     },
     "orig:onenote:perf.summary": {
-      "h": "29a97bb1ce11",
-      "t": "**NoteCraft a collé une note de 176 000 mots en environ un cinquième de seconde.** OneNote a eu besoin d’un peu plus de trois secondes. Couper toute la note et annuler la coupe ont aussi pris un cinquième de seconde ou moins dans NoteCraft. Chacune a pris environ une seconde et demie dans OneNote.\n\n**NoteCraft a ouvert toute la note presque immédiatement. Dans AFFiNE, l’attente était proche de 18 secondes.** L’écart peut être plus petit avec des notes quotidiennes qu’avec cet exemple de 176 000 mots. Choisissez HTML pour conserver le texte des tableaux dans NoteCraft. La note enregistrée était complète, mais l’exportation en texte brut a perdu les 1 332 mots de ses tableaux. Le temps d’exportation ici concerne HTML."
+      "h": "3471cd43be64",
+      "t": "**NoteCraft a collé une note très longue, l'a coupée et a annulé la coupure bien plus vite qu'OneNote.**\n\n**NoteCraft a ouvert la note entière bien plus vite qu'AFFiNE.** L'écart est peut-être plus petit avec des notes du quotidien qu'avec cet exemple de 176 000 mots. Choisissez HTML pour conserver le texte des tableaux dans NoteCraft. La note enregistrée était complète, mais l'export en texte brut a perdu les 1 332 mots de ses tableaux. Le temps d'export indiqué ici concerne le HTML."
     },
     "orig:onenote:perf.scope": {
       "h": "a56babd31c6b",
@@ -601,8 +601,8 @@
       "t": "Comment nous l’avons chronométré, et chaque exécution"
     },
     "cmp:onenote:trial.summary": {
-      "h": "4f6cdddd5219",
-      "t": "**NoteCraft a ouvert toute la note presque immédiatement. Dans AFFiNE, l’attente était proche de 18 secondes.** L’écart peut être plus petit avec des notes quotidiennes qu’avec cet exemple de 176 000 mots. Choisissez HTML pour conserver le texte des tableaux dans NoteCraft. La note enregistrée était complète, mais l’exportation en texte brut a perdu les 1 332 mots de ses tableaux. Le temps d’exportation ici concerne HTML."
+      "h": "29cb35219ebb",
+      "t": "**NoteCraft a ouvert la note entière bien plus vite qu'AFFiNE.** L'écart est peut-être plus petit avec des notes du quotidien qu'avec cet exemple de 176 000 mots. Choisissez HTML pour conserver le texte des tableaux dans NoteCraft. La note enregistrée était complète, mais l'export en texte brut a perdu les 1 332 mots de ses tableaux. Le temps d'export indiqué ici concerne le HTML."
     },
     "cmp:onenote:trial.method": {
       "h": "605207a394b9",
@@ -629,8 +629,8 @@
       "t": "Coller et couper une note de 176,000 mots"
     },
     "cmp:onenote:add[0].summary": {
-      "h": "f085302dceb7",
-      "t": "**NoteCraft a collé une note de 176 000 mots en environ un cinquième de seconde.** OneNote a eu besoin d’un peu plus de trois secondes. Couper toute la note et annuler la coupe ont aussi pris un cinquième de seconde ou moins dans NoteCraft. Chacune a pris environ une seconde et demie dans OneNote."
+      "h": "d36b69fb4e40",
+      "t": "**NoteCraft a collé, coupé puis annulé la coupure d'une note très longue bien plus vite qu'OneNote.**"
     },
     "cmp:onenote:add[0].method": {
       "h": "92a277b31ffd",

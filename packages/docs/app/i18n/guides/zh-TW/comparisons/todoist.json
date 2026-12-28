@@ -641,8 +641,8 @@
       "t": "Linux app store, 2026"
     },
     "orig:todoist:perf.summary": {
-      "h": "66cddafa543d",
-      "t": "**匯入專案時 Vikunja 較快；進入第一項任務時 Todoist 較早。**兩者都在兩秒以內將 250 項任務標記完成。"
+      "h": "435e86bb87fc",
+      "t": "**匯入專案時 Vikunja 較快。進入第一項工作時 Todoist 較快。** 兩者標記大量工作完成的速度大致相同。"
     },
     "orig:todoist:perf.scope": {
       "h": "bc23906f083f",
@@ -673,8 +673,8 @@
       "t": "每項工作五輪 · Mac 與網頁 · 2026 年 12 月 27 日"
     },
     "cmp:todoist:trial.summary": {
-      "h": "66cddafa543d",
-      "t": "**匯入專案時 Vikunja 較快；進入第一項任務時 Todoist 較早。**兩者都在兩秒以內將 250 項任務標記完成。"
+      "h": "435e86bb87fc",
+      "t": "**匯入專案時 Vikunja 較快。進入第一項工作時 Todoist 較快。** 兩者標記大量工作完成的速度大致相同。"
     },
     "cmp:todoist:trial.method": {
       "h": "4d1e047722a8",

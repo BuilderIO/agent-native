@@ -329,8 +329,8 @@
       "t": "Um material de pedra no Substance 3D Designer, mostrado como blocos conectados, em um cilindro e como imagem plana"
     },
     "orig:substance-3d-designer:perf.summary": {
-      "h": "6e0eea62d497",
-      "t": "**No Mac, o Material Maker foi o que abriu o grafo e mostrou uma mudança mais rápido.** O Designer salvou os três mapas em menos de um segundo, enquanto o MaterialCraft levou cerca de dois e o Material Maker cerca de onze.\n\nA nota de velocidade é do app MaterialCraft 0.5.0 para Mac. O Get abre a versão web, que levou cerca de 2 a 8 vezes mais tempo nas mesmas tarefas."
+      "h": "982939e7cf1b",
+      "t": "**No Mac, o Material Maker abriu o grafo e mostrou uma mudança no menor tempo.** O Designer salvou os três mapas no menor tempo, à frente do MaterialCraft, com o Material Maker bem atrás.\n\nA nota de velocidade é do aplicativo para Mac do MaterialCraft 0.5.0. O Get abre a versão web, que foi mais lenta nas mesmas tarefas."
     },
     "orig:substance-3d-designer:perf.scope": {
       "h": "954b97b45b2a",
@@ -457,8 +457,8 @@
       "t": "GitHub, 2026"
     },
     "cmp:substance-3d-designer:trial.summary": {
-      "h": "6e0eea62d497",
-      "t": "**No Mac, o Material Maker foi o que abriu o grafo e mostrou uma mudança mais rápido.** O Designer salvou os três mapas em menos de um segundo, enquanto o MaterialCraft levou cerca de dois e o Material Maker cerca de onze.\n\nA nota de velocidade é do app MaterialCraft 0.5.0 para Mac. O Get abre a versão web, que levou cerca de 2 a 8 vezes mais tempo nas mesmas tarefas."
+      "h": "982939e7cf1b",
+      "t": "**No Mac, o Material Maker abriu o grafo e mostrou uma mudança no menor tempo.** O Designer salvou os três mapas no menor tempo, à frente do MaterialCraft, com o Material Maker bem atrás.\n\nA nota de velocidade é do aplicativo para Mac do MaterialCraft 0.5.0. O Get abre a versão web, que foi mais lenta nas mesmas tarefas."
     },
     "cmp:substance-3d-designer:trial.method": {
       "h": "af0fcd11525d",
@@ -585,8 +585,8 @@
       "t": "Material Maker 1.8 criando um material de madeira, com blocos Warp e Blend conectados no meio, a biblioteca de blocos à esquerda, e a textura da madeira em um cubo arredondado na pré-visualização 3D no canto inferior direito"
     },
     "cmp:substance-3d-designer:add[0].summary": {
-      "h": "324b04e9e6c1",
-      "t": "**O Material Maker responde mais rápido do que a versão web do MaterialCraft** quando você muda um valor por vez. Ajustar os níveis atualiza quase instantaneamente ali, enquanto o MaterialCraft pode pausar por quase nove segundos.\n\nO Material Maker também abre projetos e exporta texturas prontas mais rápido. O Substance 3D Designer não está incluído aqui, e os resultados podem diferir em outros grafos."
+      "h": "116558a32946",
+      "t": "**O Material Maker responde bem mais rápido que a versão web do MaterialCraft** quando você muda um valor por vez, especialmente ao ajustar níveis.\n\nO Material Maker também abre projetos e exporta texturas prontas mais rápido. O Substance 3D Designer não está incluído aqui, e os resultados podem variar em outros grafos."
     },
     "cmp:substance-3d-designer:trial.scope": {
       "h": "954b97b45b2a",

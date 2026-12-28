@@ -405,8 +405,8 @@
       "t": "Ableton 和 Live 是 Ableton AG 的商标，该公司与本指南无关。"
     },
     "orig:ableton-live:perf.summary": {
-      "h": "58834fe0eea1",
-      "t": "**面对音符非常密集的歌曲，Helio 和 Ableton Live 依然很快。** openDAW 让我们等了很久：移动全部音符用了约七秒，保存音频约十六秒。较小的歌曲可能感觉更快，但我们没有测过。\n\n这些结果适用于 openDAW 的网站。“Get”安装的是另一个版本。"
+      "h": "ac18dc5b229c",
+      "t": "**对于音符非常密集的歌曲，Helio 和 Ableton Live 依然很快。** openDAW 在移动每个音符和保存音频时让我们等待。较小的歌曲可能感觉更快，但我们没有计时。\n\n这些结果适用于 openDAW 的网站。Get 安装的是另一个版本。"
     },
     "orig:ableton-live:perf.scope": {
       "h": "02b6503b64f9",

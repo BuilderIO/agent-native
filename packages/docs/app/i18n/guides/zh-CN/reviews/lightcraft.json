@@ -117,8 +117,8 @@
       "t": "LightCraft 的照片网格中有金鱼草、马特洪峰和海岸灯塔。马特洪峰照片放大显示在下方一排小图上方，随后返回网格视图。"
     },
     "rev:lightcraft:perf": {
-      "h": "d925cef13833",
-      "t": "在我们的测试中，**Lightroom Classic 导出 RAW 照片的速度接近 darktable 的两倍。** RawTherapee 明显更慢，LightCraft 即使有制作方正式版没有的崩溃修复，也要花好几分钟。\n\n打开新文件夹时，darktable 和 RawTherapee 几乎是瞬间完成，darktable 提亮一批照片最快。"
+      "h": "d63f4a62e217",
+      "t": "在我们的测试中，**Lightroom Classic 导出 RAW 照片的速度远快于 darktable。** RawTherapee 明显更慢，LightCraft 则慢得多，即使使用了制作方正式版中缺少的崩溃修复也是如此。\n\n打开新文件夹时，darktable 和 RawTherapee 几乎是瞬间完成，而 darktable 批量提亮最快。"
     },
     "rev:lightcraft:method[0][0]": {
       "h": "c013dbbc61ce",
@@ -481,8 +481,8 @@
       "t": "适合整理大型照片收藏"
     },
     "orig:lightroom:perf.summary": {
-      "h": "63b2390185d8",
-      "t": "**Lightroom Classic 在交付环节节省的时间最多。** 将拍摄作品导出为全尺寸 JPEG，在 Lightroom Classic 中约需八秒，在 darktable 中约需两倍时间，在 RawTherapee 中则超过一分钟。\n\n即使使用了修复导出崩溃问题的补丁，LightCraft 仍耗时约六分半钟。开发者提供的版本没有这个补丁。\n\n整理照片时，darktable 和 RawTherapee 几乎立即显示照片，不过 RawTherapee 只是打开了文件夹。LightCraft 比 Lightroom Classic 更早显示完整的第一组缩略图，而 darktable 批量提亮照片的速度最快。"
+      "h": "d63f4a62e217",
+      "t": "在我们的测试中，**Lightroom Classic 导出 RAW 照片的速度远快于 darktable。** RawTherapee 明显更慢，LightCraft 则慢得多，即使使用了制作方正式版中缺少的崩溃修复也是如此。\n\n打开新文件夹时，darktable 和 RawTherapee 几乎是瞬间完成，而 darktable 批量提亮最快。"
     },
     "orig:lightroom:perf.scope": {
       "h": "fc6d92ee8954",

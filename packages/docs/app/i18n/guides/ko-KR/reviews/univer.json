@@ -413,8 +413,8 @@
       "t": "Microsoft Excel에서 Microsoft Project Planner 템플릿을 연 모습"
     },
     "orig:excel:perf.summary": {
-      "h": "bc072fa02fc1",
-      "t": "**GridCraft와 LibreOffice Calc는 3초 안에 통합 문서를 정렬했습니다.** Excel은 거의 10초가 걸렸습니다.\n\n요율을 바꾸거나 목록을 필터링했을 때도 Calc가 가장 먼저 끝났습니다. 통합 문서 저장과 피벗 테이블 새로 고침은 Excel이 가장 빨랐습니다."
+      "h": "ee0f9cdab8eb",
+      "t": "**GenOffice Sheets는 큰 통합 문서를 Excel보다 훨씬 빨리 열었고, LibreOffice Calc와 GridCraft는 크게 뒤처졌습니다.**\n\nExcel과 GridCraft는 큰 표를 거의 즉시 붙여넣었지만, Calc와 GenOffice Sheets는 더 오래 걸렸습니다. 저장은 Excel이 가장 빨랐고 GenOffice Sheets가 근소하게 뒤따랐습니다.\n\n**이전 테스트(12월 22일):** 통합 문서 재계산과 필터는 Calc가 가장 빨랐습니다. Calc와 GridCraft의 Mac 앱은 정렬을 Excel보다 훨씬 빨리 끝냈습니다. 이 결과는 등급에 포함되지 않습니다."
     },
     "orig:excel:perf.scope": {
       "h": "b43a49c636dd",

@@ -94,7 +94,7 @@
     },
     "rev:squoosh:perf": {
       "h": "dc54f3a4a082",
-      "t": "**Squoosh는 TinyPNG보다 훨씬 빠르게 JPEG를 압축했고**, PNG에서는 TinyPNG가 조금 더 빨랐습니다. MAZANOKE가 세 가지 작업 모두 가장 빠르게 끝냈지만 가장 큰 크기의 JPEG를 만들었습니다. TinyPNG가 가장 작은 크기를 만들었습니다. 품질 설정에 차이가 있었습니다."
+      "t": "**Squoosh는 JPEG 압축을 TinyPNG보다 훨씬 빨리 끝냈고**, PNG에서는 TinyPNG가 조금 더 빨랐습니다. MAZANOKE는 세 작업 모두 가장 빨랐지만 가장 큰 JPEG을 만들었습니다. TinyPNG는 가장 작은 파일을 만들었습니다. 품질 설정은 서로 달랐습니다."
     },
     "rev:squoosh:method[0][0]": {
       "h": "40542c7c911c",
@@ -361,8 +361,8 @@
       "t": "무료 TinyPNG 대안 비교"
     },
     "orig:tinypng:perf.summary": {
-      "h": "c6c99b37130e",
-      "t": "**용량이 큰 WebP는 MAZANOKE가 먼저 작업을 마쳤습니다.** PNG의 경우 Squoosh의 Browser PNG는 약 2초가 걸렸고, MAZANOKE는 1분 45초가 걸렸습니다.\n\nSquoosh는 모든 픽셀을 유지하지만 MAZANOKE는 색상을 줄여 파일 크기를 3분의 1로 저장합니다. 저희가 사용했을 때처럼 OxiPNG가 멈추면 Browser PNG를 사용해 보세요.\n\n느린 PNG 내보내기 때문에 MAZANOKE의 등급이 낮아졌습니다. TinyPNG 온라인 서비스의 작업 시간은 측정하지 않았습니다."
+      "h": "dc54f3a4a082",
+      "t": "**Squoosh는 JPEG 압축을 TinyPNG보다 훨씬 빨리 끝냈고**, PNG에서는 TinyPNG가 조금 더 빨랐습니다. MAZANOKE는 세 작업 모두 가장 빨랐지만 가장 큰 JPEG을 만들었습니다. TinyPNG는 가장 작은 파일을 만들었습니다. 품질 설정은 서로 달랐습니다."
     },
     "orig:tinypng:perf.scope": {
       "h": "694dea681fb9",

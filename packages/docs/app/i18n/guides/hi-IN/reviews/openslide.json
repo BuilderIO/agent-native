@@ -441,8 +441,8 @@
       "t": "Open Slide द्वारा निर्यात किया गया डेक, PowerPoint में खुला हुआ, जिसके SCIENCE टेक्स्ट बॉक्स को संपादन के लिए चुना गया है"
     },
     "rev:openslide:perf": {
-      "h": "4b5740128a43",
-      "t": "**465 स्लाइड वाले प्रेज़ेंटेशन की PDF सबसे पहले PowerPoint ने बनाई।** उसे कुछ सेकंड लगे, Open Slide को करीब नौ और DeckCraft के वेब संस्करण को लगभग चार मिनट। DeckCraft ने PowerPoint फ़ाइल PowerPoint से थोड़ा पहले सहेजी, और प्रेज़ेंटेशन सबसे पहले PowerPoint ने खोला। तब से DeckCraft का PDF एक्सपोर्ट लगभग दोगुना तेज़ हो गया है।"
+      "h": "0b40a68f8af0",
+      "t": "**बहुत लंबे डेक का PDF सबसे जल्दी PowerPoint ने बनाया, Open Slide से भी आगे, जबकि DeckCraft का वेब संस्करण काफ़ी पीछे रहा।** PowerPoint फ़ाइल को DeckCraft ने PowerPoint से थोड़ा जल्दी सहेजा, लेकिन डेक पहले PowerPoint ने खोला। तब से DeckCraft का PDF निर्यात और तेज़ हो गया है।"
     },
     "rev:openslide:qa[6][0]": {
       "h": "10661b8e3939",

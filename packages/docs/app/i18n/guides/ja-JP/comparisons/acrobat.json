@@ -701,8 +701,8 @@
       "t": "PDF を開く、読む、編集する"
     },
     "cmp:acrobat:add[0].summary": {
-      "h": "af56d2444088",
-      "t": "**PdfCraftは編集した書籍をONLYOFFICEより数秒早く保存しました。** PdfCraftは大きな書籍を開くのも早くなりました。ONLYOFFICEはページ間の移動が速くなりましたが、差は1秒未満でした。\n\nこれら3つの作業では、ONLYOFFICEはC、PdfCraftはAでした。Acrobatのテストでは異なる作業を用いたため、その評価は直接比較できません。"
+      "h": "b3ab35418e85",
+      "t": "**PdfCraft は、編集した書籍の保存と大きな書籍を開くのが ONLYOFFICE より早かったです。** ページ間のジャンプは ONLYOFFICE がわずかに速いだけでした。\n\nこの 3 つの作業では、ONLYOFFICE は C、PdfCraft は A でした。Acrobat のテストは別の作業を使用したため、その評価は直接比較できません。"
     },
     "cmp:acrobat:add[0].method": {
       "h": "ef37a61da0e9",

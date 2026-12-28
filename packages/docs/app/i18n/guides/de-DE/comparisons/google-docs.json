@@ -1061,8 +1061,8 @@
       "t": "Median von drei Durchgängen pro Aufgabe · Mac · 27. Dezember 2026"
     },
     "cmp:google-docs:add[0].summary": {
-      "h": "7e37a119fb3c",
-      "t": "**LibreOffice Writer ersetzte ein Wort 3.599-mal in weniger als einer Fünftelsekunde.** GenOffice Docs brauchte etwa 3 Sekunden, ONLYOFFICE 12 und Google Docs 14. Rückgängig dauerte in den drei Desktop-Apps 2 bis 3 Sekunden und in Google Docs etwa 7."
+      "h": "c7af17027824",
+      "t": "**LibreOffice Writer hat ein Wort im ganzen langen Dokument deutlich schneller ersetzt als GenOffice Docs, ONLYOFFICE und Google Docs.** Alle drei Desktop-Apps haben die Änderung ebenfalls schneller rückgängig gemacht als Google Docs."
     },
     "cmp:google-docs:add[0].method": {
       "h": "70ea7bbe3e89",

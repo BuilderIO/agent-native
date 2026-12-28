@@ -397,12 +397,12 @@
       "t": "GitHub、2026、Linux 上"
     },
     "rev:hyperframes:perf": {
-      "h": "15ec06cd865e",
-      "t": "**Macでは、HyperFramesはこれらの動画をEffectCraftのWeb版の約2～5倍の速さで書き出しました。**かかった時間はHyperFramesが5.5～19秒、EffectCraftが16～92秒です。"
+      "h": "eeaa957b11b3",
+      "t": "**Mac では、HyperFrames はこれらの動画を EffectCraft のウェブ版よりはるかに速くレンダリングしました。**"
     },
     "rev:hyperframes:perfText.summary": {
-      "h": "15ec06cd865e",
-      "t": "**Macでは、HyperFramesはこれらの動画をEffectCraftのWeb版の約2～5倍の速さで書き出しました。**かかった時間はHyperFramesが5.5～19秒、EffectCraftが16～92秒です。"
+      "h": "eeaa957b11b3",
+      "t": "**Mac では、HyperFrames はこれらの動画を EffectCraft のウェブ版よりはるかに速くレンダリングしました。**"
     },
     "rev:hyperframes:perfText.scope": {
       "h": "d63962c323e7",

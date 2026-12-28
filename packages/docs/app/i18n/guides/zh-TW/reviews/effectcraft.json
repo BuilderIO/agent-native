@@ -465,16 +465,16 @@
       "t": "在 EffectCraft 中將虛構的 Harbor Nights 標題圖層大小從 72px 放大至 92px。"
     },
     "rev:effectcraft:perf": {
-      "h": "96d503c6ebb0",
-      "t": "**請預期 EffectCraft 的渲染慢得多。** 渲染大約需要 After Effects 的十倍時間，而建立和逐步瀏覽預覽的速度則較接近。\n\n這些計時使用的是純形狀動畫，所以包含影片、文字或效果的專案表現可能不同。"
+      "h": "9f9d8c842afe",
+      "t": "**預期 EffectCraft 的算繪會慢得多。** 算繪方面 After Effects 遙遙領先，而建立預覽和逐步瀏覽的速度則較為接近。\n\n這些計時使用的是純形狀動畫，因此包含影片、文字或特效的專案表現可能不同。"
     },
     "rev:effectcraft:story:back-to-after-effects.b[4].img[0].alt": {
       "h": "183b8faec48e",
       "t": "EffectCraft 列出的 After Effects 專案複本將省略或變更的項目清單"
     },
     "orig:after-effects:perf.summary": {
-      "h": "14f9768ed222",
-      "t": "**在 EffectCraft 中算圖請做好久等的準備。**一段 12 秒的 1080p 影片花了約 91 秒，而 After Effects 不到 9 秒。\n\n預覽速度則較為接近。準備好 300 格以進行流暢播放花了約 13 秒（After Effects 為 9 秒），以全解析度顯示 8 格畫面花了約 3 秒（After Effects 為 1 秒）。\n\n我們是在 Chrome 中使用一個由移動矩形組成的專案來計時 EffectCraft 網頁版，因此包含影片、文字或特效的專案表現可能會有所不同。"
+      "h": "9f9d8c842afe",
+      "t": "**預期 EffectCraft 的算繪會慢得多。** 算繪方面 After Effects 遙遙領先，而建立預覽和逐步瀏覽的速度則較為接近。\n\n這些計時使用的是純形狀動畫，因此包含影片、文字或特效的專案表現可能不同。"
     },
     "orig:after-effects:perf.scope": {
       "h": "b8e3637e53ec",

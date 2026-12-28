@@ -505,8 +505,8 @@
       "t": "Hacker News, 2025"
     },
     "rev:immich:perf": {
-      "h": "96bf9481dadf",
-      "t": "O Google Photos enviou as fotos cerca de um segundo e meio antes. O Immich foi muito mais rápido para baixar o álbum, terminando em menos de um quinto do tempo. Criar um álbum levou cerca de três segundos em ambos os aplicativos."
+      "h": "506bb4f86334",
+      "t": "O Google Fotos enviou as fotos mais cedo. O Immich foi bem mais rápido para baixar o álbum. Criar um álbum levou cerca do mesmo tempo nos dois apps."
     },
     "rev:immich:win.alt": {
       "h": "6824363fc8da",

@@ -85,8 +85,8 @@
       "t": "**请选择您信任的服务器。** 即使标记为私密的笔记，服务器运营者也能读取；如果自己运行服务器，则需要管理更新和备份。"
     },
     "rev:memos:perf": {
-      "h": "b1ae652c95e6",
-      "t": "**Apple Notes 几乎瞬间打开了一篇很长的笔记。AFFiNE 花了约 18 秒。** Memos 打开它不到一秒，而且粘贴和保存最快。同一项粘贴和保存操作在 AFFiNE 中花了几分钟。Apple Notes 和 Memos 查找单词也更快。笔记较短时，差距可能小得多。"
+      "h": "dde0ce7e3ebd",
+      "t": "**Apple Notes 几乎瞬间打开了一篇很长的笔记，远远领先于 AFFiNE。** Memos 打开它也很快，粘贴和保存最快，而 AFFiNE 在这些操作上耗时要长得多。Apple Notes 和 Memos 查找单词也更快。较短的笔记可能感觉差距小得多。"
     },
     "rev:memos:method[0][0]": {
       "h": "005524f72f14",
@@ -321,8 +321,8 @@
       "t": "Apple Notes 中选中了 #coast 和 #packing，显示两条匹配笔记：“Friday at the shore”和“Saturday picnic”"
     },
     "orig:apple-notes:perf.summary": {
-      "h": "c3336ca8e274",
-      "t": "**Apple Notes 打开一篇约 176,000 个单词的笔记用了 0.14 秒。**Memos 用了 0.79 秒，AFFiNE 用了 18.3 秒。粘贴文本时，Memos 用时最短，在点击 Save 前用了 0.40 秒；Apple Notes 用了 1.17 秒，AFFiNE 用了 4 分钟 51 秒。在 Memos 中使用 Chrome 搜索查找一个词用了 0.13 秒，Apple Notes 用了 0.19 秒，AFFiNE 用了 1.86 秒。笔记较短时，体验上的差距可能会小得多。"
+      "h": "dde0ce7e3ebd",
+      "t": "**Apple Notes 几乎瞬间打开了一篇很长的笔记，远远领先于 AFFiNE。** Memos 打开它也很快，粘贴和保存最快，而 AFFiNE 在这些操作上耗时要长得多。Apple Notes 和 Memos 查找单词也更快。较短的笔记可能感觉差距小得多。"
     },
     "orig:apple-notes:perf.scope": {
       "h": "be5f17cabe97",

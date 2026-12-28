@@ -405,8 +405,8 @@
       "t": "Ableton et Live sont des marques déposées d’Ableton AG, qui n’a aucun lien avec ce guide."
     },
     "orig:ableton-live:perf.summary": {
-      "h": "58834fe0eea1",
-      "t": "**Helio et Ableton Live sont restés rapides avec un morceau très dense.** openDAW nous a fait attendre : déplacer toutes les notes a pris environ sept secondes, et enregistrer l’audio environ seize. Des morceaux plus petits peuvent sembler plus rapides, mais nous n’en avons chronométré aucun.\n\nCes résultats concernent le site web d’openDAW. Get installe une autre édition."
+      "h": "ac18dc5b229c",
+      "t": "**Helio et Ableton Live sont restés rapides avec un morceau très dense.** openDAW nous a fait attendre lors du déplacement de chaque note et de l'enregistrement de l'audio. Les morceaux plus petits peuvent sembler plus rapides, mais nous n'en avons chronométré aucun.\n\nCes résultats concernent le site web d'openDAW. Get installe une autre édition."
     },
     "orig:ableton-live:perf.scope": {
       "h": "02b6503b64f9",

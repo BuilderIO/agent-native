@@ -101,8 +101,8 @@
       "t": "Compositor 中的太陽已移到 Riviera 海岸線後方左側"
     },
     "rev:compositor:perf": {
-      "h": "35d5243d7b34",
-      "t": "在同一台 Mac 上，**Compositor 開啟大型 Photoshop 檔案並匯出全尺寸 PNG 所花的時間大約只有 PhotoCraft 的一半。** 它儲存分層 PSD 也更快，大約快三分之一秒。"
+      "h": "83e45d2b5490",
+      "t": "在同一台 Mac 上，**Compositor 開啟大型 Photoshop 檔案並匯出全尺寸 PNG 的速度遠快於 PhotoCraft。** 儲存分層 PSD 也略快一些。"
     },
     "rev:compositor:method[0][0]": {
       "h": "3cbe3aa032c0",

@@ -457,8 +457,8 @@
       "t": "para editar um PSD rapidamente no navegador"
     },
     "orig:pixelmator:perf.summary": {
-      "h": "8f6fb8848041",
-      "t": "**O Pixelmator Pro abriu e redimensionou nosso PSD grande mais rápido**, então você passa menos tempo esperando para começar a editar. Nessa imagem, os dois apps exportaram o PNG em pouco menos de três segundos.\n\nAs notas de velocidade cobrem o Compositor 1.9.5 e o Pixelmator Pro. A maioria dos recursos do Compositor aqui é da versão 2.1.1.\n\nPara o PhotoCraft, a nota de velocidade reflete uma imagem diferente em uma comparação separada."
+      "h": "69939e7279c9",
+      "t": "**O Pixelmator Pro abriu e redimensionou nosso PSD grande mais rápido**, então você gasta menos tempo esperando para começar uma edição. Nessa imagem, os dois apps exportaram o PNG quase na mesma velocidade.\n\nAs notas de velocidade cobrem o Compositor 1.9.5 e o Pixelmator Pro. A maioria dos recursos do Compositor aqui são da versão 2.1.1.\n\nPara o PhotoCraft, a nota de velocidade reflete outra imagem, em uma comparação separada."
     },
     "orig:pixelmator:perf.scope": {
       "h": "ed9fc251a7ba",
@@ -665,8 +665,8 @@
       "t": "Hacker News, 2026"
     },
     "cmp:pixelmator:trial.summary": {
-      "h": "8f6fb8848041",
-      "t": "**O Pixelmator Pro abriu e redimensionou nosso PSD grande mais rápido**, então você passa menos tempo esperando para começar a editar. Nessa imagem, os dois apps exportaram o PNG em pouco menos de três segundos.\n\nAs notas de velocidade cobrem o Compositor 1.9.5 e o Pixelmator Pro. A maioria dos recursos do Compositor aqui é da versão 2.1.1.\n\nPara o PhotoCraft, a nota de velocidade reflete uma imagem diferente em uma comparação separada."
+      "h": "69939e7279c9",
+      "t": "**O Pixelmator Pro abriu e redimensionou nosso PSD grande mais rápido**, então você gasta menos tempo esperando para começar uma edição. Nessa imagem, os dois apps exportaram o PNG quase na mesma velocidade.\n\nAs notas de velocidade cobrem o Compositor 1.9.5 e o Pixelmator Pro. A maioria dos recursos do Compositor aqui são da versão 2.1.1.\n\nPara o PhotoCraft, a nota de velocidade reflete outra imagem, em uma comparação separada."
     },
     "cmp:pixelmator:trial.method": {
       "h": "f663d16ca270",

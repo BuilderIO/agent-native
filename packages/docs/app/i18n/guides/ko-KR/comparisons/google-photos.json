@@ -725,8 +725,8 @@
       "t": "측정 방식과 모든 실행 결과"
     },
     "orig:google-photos:perf.summary": {
-      "h": "96bf9481dadf",
-      "t": "Google Photos가 사진을 약 1.5초 더 빨리 업로드했습니다. 앨범 다운로드는 Immich가 훨씬 빨라 5분의 1도 안 되는 시간에 끝났습니다. 앨범 생성은 두 앱 모두 약 3초가 걸렸습니다."
+      "h": "506bb4f86334",
+      "t": "Google Photos가 사진을 더 빨리 업로드했습니다. 앨범 다운로드는 Immich가 훨씬 빨랐습니다. 앨범 만들기는 두 앱에서 시간이 거의 같았습니다."
     },
     "orig:google-photos:perf.scope": {
       "h": "b8109cb57dbc",
@@ -761,8 +761,8 @@
       "t": "작업당 세 번의 쌍으로 이루어진 라운드 · Mac · 2026년 12월 27일"
     },
     "cmp:google-photos:trial.summary": {
-      "h": "96bf9481dadf",
-      "t": "Google Photos가 사진을 약 1.5초 더 빨리 업로드했습니다. 앨범 다운로드는 Immich가 훨씬 빨라 5분의 1도 안 되는 시간에 끝났습니다. 앨범 생성은 두 앱 모두 약 3초가 걸렸습니다."
+      "h": "506bb4f86334",
+      "t": "Google Photos가 사진을 더 빨리 업로드했습니다. 앨범 다운로드는 Immich가 훨씬 빨랐습니다. 앨범 만들기는 두 앱에서 시간이 거의 같았습니다."
     },
     "cmp:google-photos:trial.method": {
       "h": "bea4385ebfcf",

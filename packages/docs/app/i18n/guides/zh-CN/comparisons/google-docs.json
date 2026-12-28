@@ -1061,8 +1061,8 @@
       "t": "每项任务三轮的中位数 · Mac · 2026年12月27日"
     },
     "cmp:google-docs:add[0].summary": {
-      "h": "7e37a119fb3c",
-      "t": "**LibreOffice Writer 把一个词替换 3,599 处，用时不到五分之一秒。**GenOffice Docs 约 3 秒，ONLYOFFICE 12 秒，Google Docs 14 秒。撤销操作，三款桌面应用用时 2 到 3 秒，Google Docs 约 7 秒。"
+      "h": "c7af17027824",
+      "t": "**LibreOffice Writer 在长文档中替换一个词的速度远快于 GenOffice Docs、ONLYOFFICE 和 Google Docs。** 三款桌面应用撤销该操作的速度也都快于 Google Docs。"
     },
     "cmp:google-docs:add[0].method": {
       "h": "70ea7bbe3e89",

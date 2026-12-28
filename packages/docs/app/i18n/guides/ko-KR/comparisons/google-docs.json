@@ -1061,8 +1061,8 @@
       "t": "작업별 3회 측정의 중앙값 · Mac · 2026년 12월 27일"
     },
     "cmp:google-docs:add[0].summary": {
-      "h": "7e37a119fb3c",
-      "t": "**LibreOffice Writer는 한 단어를 3,599번 바꾸는 데 0.2초도 걸리지 않았습니다.** GenOffice Docs는 약 3초, ONLYOFFICE는 12초, Google Docs는 14초가 걸렸습니다. 실행 취소는 데스크톱 앱 세 개에서 2~3초, Google Docs에서 약 7초였습니다."
+      "h": "c7af17027824",
+      "t": "**LibreOffice Writer는 긴 문서에서 단어를 바꾸는 작업을 GenOffice Docs, ONLYOFFICE, Google Docs보다 훨씬 빨리 끝냈습니다.** 세 데스크톱 앱은 모두 실행 취소도 Google Docs보다 빨랐습니다."
     },
     "cmp:google-docs:add[0].method": {
       "h": "70ea7bbe3e89",

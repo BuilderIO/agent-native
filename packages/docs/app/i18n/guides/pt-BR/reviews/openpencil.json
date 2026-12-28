@@ -97,8 +97,8 @@
       "t": "O cartão Summit Pass no OpenPencil. O preenchimento coral do selo EARLY ACCESS é arrastado no seletor de cores até o azul royal #4AB7FF e depois desfeito de volta para coral."
     },
     "rev:openpencil:perf": {
-      "h": "f087c9184a9f",
-      "t": "**O FigCraft se manteve rápido nas três tarefas.** Duplicar algumas centenas de formas levou cerca de doze segundos no OpenPencil, e o Agent-Native Design (que é nosso) foi o que mais travou ao colar um desenho grande.\n\nExportar uma imagem pareceu rápido nos três, embora o Design tenha levado cerca de um segundo."
+      "h": "7283a8976deb",
+      "t": "**O FigCraft se manteve rápido nas três tarefas.** O OpenPencil foi lento para duplicar muitas formas, e o Agent-Native Design (que nós fazemos) ficou parado por mais tempo ao colar um desenho grande.\n\nExportar uma imagem pareceu rápido nos três, embora o Design tenha sido mais lento."
     },
     "rev:openpencil:method[0][0]": {
       "h": "b075618d4baa",
@@ -493,8 +493,8 @@
       "t": "para equipes que querem um servidor de design de código aberto e protótipos"
     },
     "orig:figma:perf.summary": {
-      "h": "f087c9184a9f",
-      "t": "**O FigCraft se manteve rápido nas três tarefas.** Duplicar algumas centenas de formas levou cerca de doze segundos no OpenPencil, e o Agent-Native Design (que é nosso) foi o que mais travou ao colar um desenho grande.\n\nExportar uma imagem pareceu rápido nos três, embora o Design tenha levado cerca de um segundo."
+      "h": "7283a8976deb",
+      "t": "**O FigCraft se manteve rápido nas três tarefas.** O OpenPencil foi lento para duplicar muitas formas, e o Agent-Native Design (que nós fazemos) ficou parado por mais tempo ao colar um desenho grande.\n\nExportar uma imagem pareceu rápido nos três, embora o Design tenha sido mais lento."
     },
     "orig:figma:perf.scope": {
       "h": "99ae484e6bae",

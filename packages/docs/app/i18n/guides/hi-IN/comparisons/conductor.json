@@ -657,8 +657,8 @@
       "t": "Conductor वर्कफ़्लो"
     },
     "orig:conductor:perf.summary": {
-      "h": "9c32db92a2ad",
-      "t": "**T3 Code ने बहुत बड़ी फ़ाइल अपने टर्मिनल में Conductor से दस गुना से भी तेज़ दिखाई।** प्रोजेक्ट को सबसे जल्दी Conductor ने दोबारा खोला। Conductor और T3 Code ने एक प्रोजेक्ट Emdash के आधे से भी कम समय में क्लोन किया।"
+      "h": "afa27303984d",
+      "t": "**T3 Code ने बहुत बड़ी फ़ाइल अपने टर्मिनल में Conductor से कहीं जल्दी दिखाई।** प्रोजेक्ट सबसे जल्दी Conductor ने दोबारा खोला। Conductor और T3 Code ने एक प्रोजेक्ट Emdash से कहीं जल्दी क्लोन किया।"
     },
     "orig:conductor:perf.scope": {
       "h": "18bbff5f9773",
@@ -681,8 +681,8 @@
       "t": "प्रति कार्य तीन दौरों का मध्य समय · Mac · December 28, 2026"
     },
     "cmp:conductor:trial.summary": {
-      "h": "9c32db92a2ad",
-      "t": "**T3 Code ने बहुत बड़ी फ़ाइल अपने टर्मिनल में Conductor से दस गुना से भी तेज़ दिखाई।** प्रोजेक्ट को सबसे जल्दी Conductor ने दोबारा खोला। Conductor और T3 Code ने एक प्रोजेक्ट Emdash के आधे से भी कम समय में क्लोन किया।"
+      "h": "afa27303984d",
+      "t": "**T3 Code ने बहुत बड़ी फ़ाइल अपने टर्मिनल में Conductor से कहीं जल्दी दिखाई।** प्रोजेक्ट सबसे जल्दी Conductor ने दोबारा खोला। Conductor और T3 Code ने एक प्रोजेक्ट Emdash से कहीं जल्दी क्लोन किया।"
     },
     "cmp:conductor:trial.method": {
       "h": "203da092744b",

@@ -505,8 +505,8 @@
       "t": "Google Chrome com cinco abas na parte superior, três delas em um grupo de abas azul chamado Winter trip, mostrando um artigo fictício do Larkhollow Journal com a foto de um farol no litoral"
     },
     "orig:google-chrome:perf.summary": {
-      "h": "cbd5d6405dc1",
-      "t": "**O Zen desenhou uma página de miniaturas mais de três vezes mais rápido** que o Chrome e o Brave. Ele também terminou primeiro o manual longo e a tabela grande. O Chrome e o Brave tiveram resultados próximos nos três testes, apesar das notas diferentes."
+      "h": "a1947ce5c235",
+      "t": "**O Firefox e o Zen terminaram as três tarefas antes do Chrome e do Brave**, e desenharam uma página de miniaturas bem mais cedo. O Chrome e o Brave ficaram próximos nas três tarefas."
     },
     "orig:google-chrome:perf.scope": {
       "h": "57778abae4c2",

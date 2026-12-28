@@ -941,8 +941,8 @@
       "t": "Kdenlive の開く時間と読み込み時間には、すべての読み込みが終わると消える Kdenlive 自身の小さな表示が含まれます。それを除くと、Kdenlive は D（30.1）になります。"
     },
     "cmp:premiere-pro:trial.summary": {
-      "h": "9fc4ca0e7c69",
-      "t": "**プロジェクトを開くのが最も速かったのは FilmCraft で、Premiere Pro の約 6 秒に対して 0.5 秒未満でした。** 4 つとも 1 分間の H.264 ビデオを 10 秒未満で書き出しました。ここでの評価は Premiere Pro を含むテストに基づきます。FilmCraft、Kdenlive、Shotcut のレビューでは別のテストを使っています。"
+      "h": "1dd5f0c60850",
+      "t": "**FilmCraft は、プロジェクトを Premiere Pro よりはるかに早く開きました。** 4 製品すべてが短い H.264 動画を速く書き出しました。これらの評価は Premiere Pro を含むテストによるものです。FilmCraft、Kdenlive、Shotcut のレビューは別のテストを使用しています。"
     },
     "cmp:premiere-pro:trial.gn[FilmCraft]": {
       "h": "ad9a71298879",

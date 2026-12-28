@@ -525,8 +525,8 @@
       "t": "Google Chrome mit fünf Tabs oben, drei davon in einer blauen Tabgruppe „Winter trip“. Zu sehen ist ein erfundener Artikel aus dem Larkhollow Journal mit dem Foto eines Leuchtturms an der Küste."
     },
     "orig:google-chrome:perf.summary": {
-      "h": "06997b37edc5",
-      "t": "**Firefox und Zen erledigten alle drei Aufgaben früher als Chrome und Brave** und zeichneten eine Seite mit Vorschaubildern etwa viermal so schnell. Chrome und Brave lagen bei allen drei Aufgaben nah beieinander."
+      "h": "a1947ce5c235",
+      "t": "**Firefox und Zen haben alle drei Aufgaben schneller abgeschlossen als Chrome und Brave**, und eine Seite mit Vorschaubildern deutlich schneller gezeichnet. Chrome und Brave lagen bei allen drei Aufgaben eng beieinander."
     },
     "orig:google-chrome:perf.scope": {
       "h": "57778abae4c2",
@@ -717,8 +717,8 @@
       "t": "Hacker News, 2026"
     },
     "cmp:google-chrome:trial.summary": {
-      "h": "06997b37edc5",
-      "t": "**Firefox und Zen erledigten alle drei Aufgaben früher als Chrome und Brave** und zeichneten eine Seite mit Vorschaubildern etwa viermal so schnell. Chrome und Brave lagen bei allen drei Aufgaben nah beieinander."
+      "h": "a1947ce5c235",
+      "t": "**Firefox und Zen haben alle drei Aufgaben schneller abgeschlossen als Chrome und Brave**, und eine Seite mit Vorschaubildern deutlich schneller gezeichnet. Chrome und Brave lagen bei allen drei Aufgaben eng beieinander."
     },
     "cmp:google-chrome:trial.method": {
       "h": "8ad0495ce7a8",
@@ -874,7 +874,7 @@
     },
     "cmp:google-chrome:add[0].summary": {
       "h": "5a8a86ccb52d",
-      "t": "Unter Linux kam Firefox bei allen drei Aufgaben Zen nahe. Brave und Chromium brauchten bei jeder länger. Chrome, Brave und Zen behalten ihre Mac-Noten oben."
+      "t": "Unter Linux war Firefox bei allen drei Aufgaben nah an Zen dran. Brave und Chromium brauchten bei jeder länger. Chrome, Brave und Zen behalten ihre Mac-Noten oben."
     },
     "cmp:google-chrome:add[0].method": {
       "h": "d0d8aef890d4",

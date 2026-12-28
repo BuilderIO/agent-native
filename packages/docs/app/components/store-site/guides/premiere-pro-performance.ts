@@ -49,7 +49,7 @@ export const premiereProTrial: Trial = {
   scope:
     "Premiere Pro ran five rounds and the other three editors ran three each. The grade uses the middle time.",
   summary:
-    "**FilmCraft opened the project fastest, in under half a second against about six for Premiere Pro.** All four exported a minute of H.264 video in under 10 seconds. These grades come from the test that included Premiere Pro. The FilmCraft, Kdenlive and Shotcut reviews use a different test.",
+    "**FilmCraft opened the project far sooner than Premiere Pro.** All four exported a short H.264 video quickly. These grades come from the test that included Premiere Pro. The FilmCraft, Kdenlive and Shotcut reviews use a different test.",
   method: [
     "We timed all four editors on the same Mac with the same clips on December 27, 2026. AI models that saw no times checked where each step ended. Premiere Pro’s fourth round stopped after its last timed step, and we kept its times.",
     ...variedNotes,

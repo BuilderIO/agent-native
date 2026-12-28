@@ -85,8 +85,8 @@
       "t": "Helio 音符編輯器中的四個不同顏色聲部，上方標示 A Dorian 和 A Ionian"
     },
     "rev:helio:perf": {
-      "h": "58834fe0eea1",
-      "t": "**面對音符非常密集的歌曲，Helio 和 Ableton Live 依然很快。** openDAW 讓我們等了很久：移動全部音符花了約七秒，儲存音訊約十六秒。較小的歌曲可能感覺更快，但我們沒有測過。\n\n這些結果適用於 openDAW 的網站。「Get」安裝的是另一個版本。"
+      "h": "ac18dc5b229c",
+      "t": "**即使是音符非常密集的歌曲，Helio 和 Ableton Live 仍然很快。** openDAW 在移動每個音符與儲存音訊時讓我們等待。較小的歌曲可能感覺較快，但我們沒有計時。\n\n這些結果適用於 openDAW 的網站。Get 安裝的是另一個版本。"
     },
     "rev:helio:method[0][0]": {
       "h": "ffc54f2df904",
@@ -377,8 +377,8 @@
       "t": "Ableton 和 Live 是 Ableton AG 的商標；Ableton AG 與本指南無關。"
     },
     "orig:ableton-live:perf.summary": {
-      "h": "58834fe0eea1",
-      "t": "**面對音符非常密集的歌曲，Helio 和 Ableton Live 依然很快。** openDAW 讓我們等了很久：移動全部音符花了約七秒，儲存音訊約十六秒。較小的歌曲可能感覺更快，但我們沒有測過。\n\n這些結果適用於 openDAW 的網站。「Get」安裝的是另一個版本。"
+      "h": "ac18dc5b229c",
+      "t": "**即使是音符非常密集的歌曲，Helio 和 Ableton Live 仍然很快。** openDAW 在移動每個音符與儲存音訊時讓我們等待。較小的歌曲可能感覺較快，但我們沒有計時。\n\n這些結果適用於 openDAW 的網站。Get 安裝的是另一個版本。"
     },
     "orig:ableton-live:perf.scope": {
       "h": "02b6503b64f9",

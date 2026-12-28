@@ -417,8 +417,8 @@
       "t": "Adobe InDesign 2027 mit einem Foto der São Paulo Cathedral auf der linken Seite und dem ausgewählten Schlagzeilenrahmen über zwei Textspalten auf der rechten Seite"
     },
     "orig:indesign:perf.summary": {
-      "h": "0629665e660a",
-      "t": "**DesignCraft spart am meisten Zeit, wenn Sie Korrekturexemplare versenden.** Ein komplettes Buch als PDF zu exportieren fühlte sich ungefähr sechsmal schneller an als in InDesign.\n\nDesignCraft öffnete auch ein langes Buch spürbar schneller, während ein buchweites Suchen-und-Ersetzen in beiden schnell wirkte."
+      "h": "36516ae10bc2",
+      "t": "**DesignCraft spart beim Versenden von Korrekturabzügen am meisten Zeit**, mit einem deutlich schnelleren PDF-Export des ganzen Buchs als bei InDesign.\n\nDesignCraft hat außerdem ein langes Buch spürbar schneller geöffnet, während eine Suche und Ersetzung im ganzen Buch in beiden schnell wirkte."
     },
     "orig:indesign:perf.scope": {
       "h": "0b066cf2a6d9",
@@ -545,16 +545,16 @@
       "t": "Hacker News, 2026"
     },
     "cmp:indesign:trial.summary": {
-      "h": "0629665e660a",
-      "t": "**DesignCraft spart am meisten Zeit, wenn Sie Korrekturexemplare versenden.** Ein komplettes Buch als PDF zu exportieren fühlte sich ungefähr sechsmal schneller an als in InDesign.\n\nDesignCraft öffnete auch ein langes Buch spürbar schneller, während ein buchweites Suchen-und-Ersetzen in beiden schnell wirkte."
+      "h": "36516ae10bc2",
+      "t": "**DesignCraft spart beim Versenden von Korrekturabzügen am meisten Zeit**, mit einem deutlich schnelleren PDF-Export des ganzen Buchs als bei InDesign.\n\nDesignCraft hat außerdem ein langes Buch spürbar schneller geöffnet, während eine Suche und Ersetzung im ganzen Buch in beiden schnell wirkte."
     },
     "cmp:indesign:trial.method": {
       "h": "84466bd0322f",
       "t": "Am 25. Dezember 2026 haben wir jede App auf einem eigenen Mac mini desselben Modells (M4, 10 Kerne, 16 GB Arbeitsspeicher, macOS 26.6.2) gemessen. Wir verwendeten Adobe InDesign 2027 (22.0.1.10) und DesignCraft 0.22.0 in Google Chrome 159 mit einem leeren Profil. Jede App führte jede Aufgabe dreimal aus; gewertet wird die mittlere Zeit. Die Zeitmessung endet, sobald sich das Bild nicht mehr ändert oder die Datei fertig ist. Für jede Aufgabe werden jeder App 0.1 Sekunden ohne Abzug angerechnet. Eine Aufgabe wird nur gewertet, wenn mindestens eine App dafür eine Sekunde oder länger benötigte. Das Buch ist eine 69.8 MB große IDML-Datei mit eingebetteten Bildern, erstellt aus einer 28-seitigen Broschüre, die viermal wiederholt wurde. Beim Öffnen messen wir ab dem ersten Klick auf File > Open, bis die erste Seite vollständig angezeigt wird. Beim Ersetzen messen wir ab dem ersten Klick auf Edit > Find/Change, bis die App 52 Ersetzungen meldet, das Fenster geschlossen ist und sich die Seite nicht mehr ändert. Beim Exportieren messen wir ab dem ersten Klick auf File > Export, bis das PDF des Buchs mit dem ersetzten Wort vollständig geschrieben ist. Das Starten der Apps wurde nicht gemessen. InDesign erfordert zwei zusätzliche Klicks, die mitgezählt werden: OK nach dem Ersetzen (etwa 0.24 Sekunden) und Continue to Export im Fenster Check Document (etwa 0.9 Sekunden). Ohne diese Klicks erreicht InDesign 38.1, weiterhin die Note D. Die Apps liefen auf zwei Macs. Werden die Zeiten einer der beiden Apps um 5 % schneller oder langsamer, ändert sich keine Note. Wir haben jedes PDF geprüft: 112 Seiten, alle 52 ersetzten Beschriftungen, Texte, Schriftarten und Bilder. Die Bilder wurden komprimiert, aber nicht verkleinert, und das PDF war nicht getaggt. Beide Apps hatten vor Beginn der Zeitmessung bereits einmal eine 28-seitige Datei geöffnet."
     },
     "cmp:indesign:add[0].summary": {
-      "h": "3ed2866c738f",
-      "t": "**DesignCraft öffnete, exportierte und speicherte ein 112-seitiges Buch auf dem Mac schneller als Scribus.** Der größte Abstand lag beim PDF-Export: etwa 3 Sekunden gegenüber 19."
+      "h": "13bd2c204479",
+      "t": "**DesignCraft hat ein langes Buch auf dem Mac schneller geöffnet, exportiert und gespeichert als Scribus.** Der größte Abstand lag beim PDF-Export."
     },
     "cmp:indesign:add[0].method": {
       "h": "5550ea1a4bfa",

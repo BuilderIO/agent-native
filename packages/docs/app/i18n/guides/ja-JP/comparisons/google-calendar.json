@@ -533,8 +533,8 @@
       "t": "月を開く、月を移動する、イベントを検索する"
     },
     "cmp:google-calendar:add[0].summary": {
-      "h": "e8cd3367d6a1",
-      "t": "**Agent-Native Calendar は、Google Calendar が必要とした時間の約 3 分の 1 で 5 件のイベントを見つけました。** Agent-Native Calendar はローカルで実行されました。Google Calendar の時間にはインターネット接続が含まれます。"
+      "h": "24a64a575c50",
+      "t": "**Agent-Native Calendar は、Google Calendar よりはるかに早く予定を見つけました。** Agent-Native Calendar はローカルで動作しました。Google Calendar の時間にはインターネット接続の時間が含まれます。"
     },
     "cmp:google-calendar:add[0].method": {
       "h": "fcf1764b3148",
@@ -565,8 +565,8 @@
       "t": "1 つの作業につき 3 ラウンド · Mac 1 台 · 2026年12月27日"
     },
     "cmp:google-calendar:add[1].summary": {
-      "h": "6d7e8494cf11",
-      "t": "**Agent-Native Calendar はカレンダー全体を数秒で読み込みました。Thunderbird はほぼ3分かかりました。** 同じMacでは、Agent-Native Calendar の方が月切り替えも速く、Thunderbird は予定検索でわずかに速かったです。"
+      "h": "347376540405",
+      "t": "**Agent-Native Calendar は、Thunderbird よりはるかに早くカレンダー全体を読み込みました。** 同じ Mac で、Agent-Native Calendar は月の切り替えも速く、予定の検索では Thunderbird がわずかに速かったです。"
     },
     "cmp:google-calendar:add[1].method": {
       "h": "a48a41fa4de1",
