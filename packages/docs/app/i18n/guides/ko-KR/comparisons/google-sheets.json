@@ -797,8 +797,8 @@
       "t": "LibreOffice Calc의 속도 등급은 Excel과의 테스트에서 나왔습니다. 그 테스트에는 Google Sheets가 포함되지 않았습니다."
     },
     "cmp:google-sheets:speed[GridCraft]": {
-      "h": "5b5c7c32958d",
-      "t": "GridCraft의 속도 등급은 Excel과의 테스트에서 나왔습니다. Google Sheets와의 별도 테스트에서는 웹 에디션이 C를 받았습니다. Excel 비교는 Mac용 GridCraft를 다룹니다. Get은 Google Sheets 비교에서 다룬 웹 에디션을 설치합니다."
+      "h": "b8c93be711a4",
+      "t": "GridCraft의 속도 등급은 Excel과의 테스트에서 나왔습니다. Google Sheets와의 별도 테스트에서는 웹 에디션이 C를 받았습니다. 이 등급은 GridCraft의 Mac 앱에 대한 것입니다. Get이 설치하는 웹 에디션도 Mac용 Excel과의 비교에서 똑같이 D를 받았습니다."
     },
     "alt:google-sheets:app:libreoffice.slides[1].alt": {
       "h": "39ac72f3ca9c",

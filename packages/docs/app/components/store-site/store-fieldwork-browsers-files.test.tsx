@@ -287,7 +287,17 @@ it("uses the same hosted inbox for Gmail and Mail and keeps Thunderbird’s sepa
 it("shows each separate spreadsheet pair with its own scores", () => {
   for (const [trial, expected] of [
     [
-      excel.additionalTrials?.find((t) => t.platform === "mac"),
+      excel.additionalTrials?.find((t) =>
+        t.runs.some((run) => run.app === "Microsoft Excel"),
+      ),
+      [87.9895, 35.8784],
+    ],
+    [
+      excel.additionalTrials?.find(
+        (t) =>
+          t.platform === "mac" &&
+          t.runs.some((run) => run.app === "GenOffice Sheets"),
+      ),
       [21.477, 84.328],
     ],
     [univerCalcLinuxTrial, [17.665, 100]],
@@ -302,7 +312,7 @@ it("shows each separate spreadsheet pair with its own scores", () => {
     expected.forEach((score, index) => {
       expect(scores[index]?.score).toBeCloseTo(score, 3);
       expect(rows[index]?.textContent).toContain(
-        score === 100 ? "100" : score.toFixed(1),
+        String(Number(score.toFixed(1))),
       );
     });
     view.unmount();

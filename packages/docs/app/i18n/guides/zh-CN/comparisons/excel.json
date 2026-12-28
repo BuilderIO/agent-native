@@ -845,22 +845,22 @@
       "t": "2026 年 12 月 22 日 · M4 Max，macOS 27.2 · Excel 16.118、GridCraft 0.20.0 和 LibreOffice 26.8.3。工作簿有 120,000 行和约 600,000 个公式。脚本在 Mac 应用中执行每条命令。计时不包括命令传送到各应用所需的时间。与最快应用相差不超过 0.1 秒的应用均得满分。我们在这些测试之后才决定采用这条小幅差异规则。若不采用，Excel 会得 D，LibreOffice Calc 会得 C。GridCraft 仍会得 D。我们在每个步骤前后检查了前台应用，中途没有检查。"
     },
     "cmp:excel:trial.gn[GridCraft]": {
-      "h": "dd4bae1b4af0",
-      "t": "Excel 比较涵盖 Mac 版 GridCraft。Get 安装的是 Google Sheets 比较中涵盖的网页版。"
+      "h": "196507c0dbac",
+      "t": "此评级针对 GridCraft 的 Mac 应用。Get 安装的网页版在与 Mac 版 Excel 的对比中同样获得 D 级。"
     },
-    "cmp:excel:add[0].scope": {
+    "cmp:excel:add[1].scope": {
       "h": "da91f3222bcc",
       "t": "同一台 Mac 上的三轮测试 · 2026年12月27日"
     },
-    "cmp:excel:add[0].metric": {
+    "cmp:excel:add[1].metric": {
       "h": "757953630159",
       "t": "在 Mac 上打开、粘贴和保存"
     },
-    "cmp:excel:add[0].summary": {
+    "cmp:excel:add[1].summary": {
       "h": "96dcf4a49d45",
       "t": "**GenOffice Sheets 打开 Excel 工作簿更快。GridCraft 打开 CSV、粘贴了 20,001 行并保存副本更快。** 这些评分仅比较这两款 Mac 应用。GridCraft 在主表中的评分来自 Excel 测试。"
     },
-    "cmp:excel:add[0].method": {
+    "cmp:excel:add[1].method": {
       "h": "8a01036fb79d",
       "t": "我们轮换两款应用的启动顺序，并使用 GenOffice Sheets 0.15.893 和 GridCraft 0.20.0 的全新副本。我们为每次启动计时，直至能读取最后一行。粘贴时，我们检查了粘贴数据中最后一个单元格。我们在 GenOffice 中使用 Save As 对话框，在 GridCraft 中使用保存命令，然后检查两份副本并抽样查看其单元格。我们保留了被中断轮次中的前三个测量值，仅为该应用重复缺失的保存步骤。每项任务我们都采用中间值作为用时。"
     },
@@ -960,19 +960,19 @@
       "h": "a396f0d83273",
       "t": "阅读 Google Sheets 指南"
     },
-    "cmp:excel:add[1].scope": {
+    "cmp:excel:add[2].scope": {
       "h": "ac2dd7ee5b18",
       "t": "在同一台 Linux 电脑上进行三轮测试，日期为 2026 年 12 月 26 日"
     },
-    "cmp:excel:add[1].metric": {
+    "cmp:excel:add[2].metric": {
       "h": "1ec9fb1b5a56",
       "t": "在 Linux 上打开、搜索和保存"
     },
-    "cmp:excel:add[1].summary": {
+    "cmp:excel:add[2].summary": {
       "h": "ad6dfbdfac1f",
       "t": "**在 Linux 上，Calc 找到每个匹配结果所用时间还不到 GenOffice Sheets 的一半。** GenOffice 保存副本略快一些，两款打开工作簿用时大约一样。\n\nLinux 等级只涵盖这三项任务，与 Mac 等级不可比。在 Excel 测试工作簿上，GenOffice 无法重算、排序或刷新数据透视表。"
     },
-    "cmp:excel:add[1].method": {
+    "cmp:excel:add[2].method": {
       "h": "0cf24f9e2ade",
       "t": "我们离线在同一台 Ubuntu 电脑上运行这两款应用。我们在应用已启动的情况下计时打开文件并用 Ctrl+End 跳转到最后一个单元格、查找全部 120 个匹配项，以及修改一个单元格后保存为新的 XLSX 文件。修改在保存计时开始之前完成。在三轮 GenOffice 测试中，从顶部用 Ctrl+Down 跳转都停在了第 111 行，尽管文件包含全部 120,000 行。Ctrl+End 在两款应用中都能到达最后一行。我们检查了每个已保存的单元格和数字格式。计时结果为三轮运行的中间值，且两款应用的先后顺序交替进行。"
     },
@@ -996,27 +996,27 @@
       "h": "705aa41cbe8e",
       "t": "LibreOffice Calc 重新计算图片：我们的测试工作簿在 Calc 中，时间为 2026 年 12 月，图片是从更大的截图中裁剪出的 Calc 窗口部分。"
     },
-    "cmp:excel:add[0].gn[GenOffice Sheets]": {
+    "cmp:excel:add[1].gn[GenOffice Sheets]": {
       "h": "5d359eb01d6d",
       "t": "即使在重新计算并保存之后，GenOffice Sheets 在导入的 Excel 工作簿中仍保留了一个过时的总数。将 B2 从 1 改为 1.1 后，H5 仍为 2,471.6，而不是 2,718.76。\n\nGenOffice 还表示 120,000 行太多，无法排序。在一个新的 GenOffice 工作簿中，一个简单公式正确更新了。"
     },
-    "cmp:excel:add[1].dn[GenOffice Sheets]": {
+    "cmp:excel:add[2].dn[GenOffice Sheets]": {
       "h": "3434eb1c4f3f",
       "t": "GenOffice Sheets 0.15.893 得到了 B，Ubuntu 的 LibreOffice Calc 24.2.7 得到了 A。我们排除了公式和数据透视表，因为 12月22日 GenOffice 没有重算那个 Excel 工作簿，还拒绝对它排序或刷新它的数据透视表。"
     },
-    "cmp:excel:add[2].scope": {
+    "cmp:excel:add[3].scope": {
       "h": "7edd41387f2d",
       "t": "启动和打开时间不计入评级，因为每个应用的打开窗口大小不同。"
     },
-    "cmp:excel:add[2].metric": {
+    "cmp:excel:add[3].metric": {
       "h": "a5adaaed7521",
       "t": "启动应用并打开一个大型工作簿"
     },
-    "cmp:excel:add[2].summary": {
+    "cmp:excel:add[3].summary": {
       "h": "c998d82bae65",
       "t": "从关闭状态启动应用时，Excel 打开工作簿比 GridCraft 快了大约一秒半。"
     },
-    "cmp:excel:add[2].method": {
+    "cmp:excel:add[3].method": {
       "h": "251d558a2375",
       "t": "我们还测了启动每个应用和打开工作簿，但这些时间不计入评分，因为每个应用按自己的窗口大小打开。其余五项所有窗口大小都一样。12 月 23 日之前，打开时间是计入评分的。去掉它们后，Excel 从 63.9 变为 58.4，GridCraft 从 34.3 变为 29.0，LibreOffice Calc 从 75.7 变为 77.0。没有任何等级改变。"
     },
@@ -1027,6 +1027,26 @@
     "cmp:excel:speed[Univer Sheets]": {
       "h": "35617653983e",
       "t": "我们在 Linux 上的 Chrome 中与 GridCraft 对照，计时了粘贴、填充和重新计算 25,000 行。我们没有使用 Excel 文件。计时器最多可能晚停 0.35 秒，足以改变评级。"
+    },
+    "cmp:excel:add[0].scope": {
+      "h": "24ee31c9ded5",
+      "t": "重新计算和粘贴各五轮，排序三轮 · Mac · 2026年12月27日"
+    },
+    "cmp:excel:add[0].metric": {
+      "h": "27622f49753d",
+      "t": "在 Mac 版 Excel 和 GridCraft 网页版中重新计算、粘贴和排序"
+    },
+    "cmp:excel:add[0].summary": {
+      "h": "b452cd9eb839",
+      "t": "**Excel 重新计算 120,000 行和粘贴 60,000 行通常都不到一秒。GridCraft 网页版每项大约需要三秒。** 对整个工作簿排序时，GridCraft 快了大约三秒。\n\n这些评级只比较 Mac 版 Excel 和 Get 安装的网页版。"
+    },
+    "cmp:excel:add[0].method": {
+      "h": "68f282f9f176",
+      "t": "2026年12月27日 · 我们在一台配备 M4 Max 的 Mac 上使用了 Mac 版 Excel 16.118，以及在 Chrome 159 中本地运行的 GridCraft 网页版 0.20.0。两者都打开同一工作簿的全新副本，其中有 120,000 行和约 600,000 个公式，并轮流先行。每项任务采用中位时间。\n\n重新计算时，我们更改一个汇率并按 Return 键。粘贴时，我们复制 60,000 行，在另一个工作表中选择一个单元格，然后按 Return 键。使用 Command-V 时，我们试了两次，GridCraft 两次都只粘贴了 13,053 行。排序时，我们在两个应用中设置相同的三列，然后点击“确定”。每项任务以单元格最后一次大幅变化为结束。每轮之后，我们都检查了总计、粘贴的最后一行，以及排序后的第一行和最后一行。\n\n由于用时差异超过 15%，重新计算和粘贴各进行了五轮。极差除以中位数，Excel 重新计算为 16.1%（用时在 0.39 到 0.46 秒之间），粘贴为 80.1%。Excel 粘贴在第一轮用了 1.19 秒，其余四轮为 0.66 或 0.67 秒。Excel 有两次粘贴因我们的准备问题而失败，之后重做。这台 Mac 上当时还运行着其他任务。\n\n排序后的行出现后，GridCraft 还继续工作了最多约半秒。如果计入这段时间，Excel 将正好处在 B 和 A 的分界线上。\n\n与 LibreOffice Calc 的测试涵盖五项任务和 GridCraft 的 Mac 应用，因此 Excel 在那里的评级不同。"
+    },
+    "cmp:excel:add[0].gn[GridCraft]": {
+      "h": "072bd41c42d5",
+      "t": "要在 GridCraft 网页版中粘贴大型表格，请先复制，再按 Return 键。使用 Command-V 时，一个 60,000 行的表格缺失了大部分内容，而且没有显示任何错误。"
     }
   }
 }
