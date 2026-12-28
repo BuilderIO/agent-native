@@ -777,8 +777,8 @@
       "t": "VS Code और Zed में मॉडल बदल सकते हैं। VS Code (OSS) में सुझावों के लिए मुफ़्त Twinny एक्सटेंशन Mistral, DeepSeek और OpenRouter को सपोर्ट करता है। Cursor में भी मॉडल बदले जा सकते हैं, लेकिन नए व्यक्तिगत प्लान पर इसके एजेंट में दूसरी कंपनियों के मॉडल इस्तेमाल करने के लिए $30 या उससे ज़्यादा का मासिक प्लान और इस्तेमाल के अलग शुल्क लगते हैं। प्रदाता इस्तेमाल के लिए शुल्क ले सकते हैं।"
     },
     "cmp:vs-code:row:agents.note": {
-      "h": "865cd1aafce2",
-      "t": "VS Code, Zed और Cursor Claude Code और Codex को सपोर्ट करते हैं। Open VSX में दोनों एक्सटेंशन की लिस्टिंग है। VS Code (OSS) इन्हें Microsoft Marketplace के बजाय Open VSX से इंस्टॉल करता है।"
+      "h": "dc1e270c8089",
+      "t": "VS Code, Zed और Cursor Claude Code और Codex को सपोर्ट करते हैं। VS Code में, हमारे एक स्थानीय Ollama मॉडल और एक कस्टम मॉडल कैटलॉग कॉन्फ़िगर करने के बाद Codex ने बिना साइन-इन के फ़ाइलें संपादित कीं और कमांड चलाए। Open VSX में दोनों एक्सटेंशन की लिस्टिंग है। VS Code (OSS) इन्हें Microsoft Marketplace के बजाय Open VSX से इंस्टॉल करता है।"
     },
     "cmp:vs-code:row:parallel.note": {
       "h": "767026dcd7b4",

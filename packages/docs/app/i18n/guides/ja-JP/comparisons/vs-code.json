@@ -777,8 +777,8 @@
       "t": "VS Code と Zed ではモデルを切り替えられます。VS Code (OSS) で候補を表示するには、無料の Twinny 拡張機能を使うと Mistral、DeepSeek、OpenRouter に対応できます。Cursor でもモデルを切り替えられますが、新しい個人向けプランでは、エージェントで他社のモデルを使うには月額 $30 以上のプランと利用料が必要です。プロバイダーによっては利用料がかかります。"
     },
     "cmp:vs-code:row:agents.note": {
-      "h": "865cd1aafce2",
-      "t": "VS Code、Zed、Cursor は Claude Code と Codex に対応しています。Open VSX にはどちらの拡張機能も掲載されています。VS Code (OSS) では Microsoft のマーケットプレイスではなく Open VSX からインストールします。"
+      "h": "dc1e270c8089",
+      "t": "VS Code、Zed、Cursor は Claude Code と Codex に対応しています。VS Code では、ローカルの Ollama モデルとカスタム モデル カタログを設定した後、Codex はサインインなしでファイルを編集し、コマンドを実行しました。Open VSX にはどちらの拡張機能も掲載されています。VS Code (OSS) では Microsoft のマーケットプレイスではなく Open VSX からインストールします。"
     },
     "cmp:vs-code:row:parallel.note": {
       "h": "767026dcd7b4",

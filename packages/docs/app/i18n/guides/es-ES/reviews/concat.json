@@ -461,8 +461,8 @@
       "t": "CapCut ofrece diseños listos para usar. En Concat puedes guardar tu propia introducción y reutilizarla con metraje nuevo. Elige el clip de sustitución al crear el proyecto. Los títulos y la disolvencia seguían siendo editables, y el clip fijo venía incluido incluso después de mover el proyecto original."
     },
     "rev:concat:note:ramps": {
-      "h": "760ba8c557cf",
-      "t": "La curva de velocidad Hero de Concat acortó la narración y desplazó los subtítulos automáticamente. La curva Montage acortó un clip y dejó un hueco antes de la siguiente foto."
+      "h": "3e173203db77",
+      "t": "CapCut pidió Pro cuando intentamos exportar con la curva de velocidad Montage en Mac. La curva de velocidad Hero de Concat acortó la narración y desplazó los subtítulos automáticamente. La curva Montage acortó un clip y dejó un hueco antes de la siguiente foto."
     },
     "rev:concat:note:green": {
       "h": "51737d7741bb",
@@ -517,8 +517,8 @@
       "t": "Ambas apps permiten hacer fundidos. Solo hemos probado los de Concat."
     },
     "rev:concat:note:keyframes": {
-      "h": "015b8d5907ff",
-      "t": "Ambas apps permiten ampliar y desplazar las tomas con fotogramas clave. Solo hemos probado esta función en Concat."
+      "h": "3814bee3b6ae",
+      "t": "Ambas apps permiten ampliar y desplazar las tomas con fotogramas clave. CapCut exportó nuestro zoom gratis en Mac."
     },
     "orig:capcut:plans": {
       "h": "33fe6fce48f9",

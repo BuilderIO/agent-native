@@ -777,8 +777,8 @@
       "t": "تتيح لك VS Code وZed تبديل النماذج. ولتقديم الاقتراحات في VS Code (OSS)، تدعم إضافة Twinny المجانية Mistral وDeepSeek وOpenRouter. يبدّل Cursor النماذج أيضًا، لكن استخدام نماذج شركات أخرى في وكيله يتطلب خطة شهرية بقيمة $30 أو أكثر في الخطط الفردية الجديدة، إضافةً إلى رسوم الاستخدام. وقد يفرض المزوّدون رسومًا على الاستخدام."
     },
     "cmp:vs-code:row:agents.note": {
-      "h": "865cd1aafce2",
-      "t": "تدعم VS Code وZed وCursor كلًا من Claude Code وCodex. يعرض Open VSX الإضافتين. ويثبّتهما VS Code (OSS) من Open VSX بدلًا من متجر Microsoft."
+      "h": "dc1e270c8089",
+      "t": "تدعم VS Code وZed وCursor كلًا من Claude Code وCodex. في VS Code، حرّر Codex الملفات وشغّل الأوامر دون تسجيل الدخول بعد تهيئة نموذج Ollama محلي ودليل نماذج مخصص. يعرض Open VSX الإضافتين. ويثبّتهما VS Code (OSS) من Open VSX بدلًا من متجر Microsoft."
     },
     "cmp:vs-code:row:parallel.note": {
       "h": "767026dcd7b4",
