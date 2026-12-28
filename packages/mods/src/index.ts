@@ -293,6 +293,7 @@ export async function run(args: string[]): Promise<Record<string, unknown>> {
       !!v.yes,
       value("expect-patch"),
       !!file,
+      !!v.json,
     );
   }
   if (action === "skills") {
@@ -807,6 +808,7 @@ async function launchMod(
   yes = false,
   expectedPatch?: string,
   offline = false,
+  json = false,
 ) {
   const requested = name === "t3-code" ? "t3" : name;
   const row =
@@ -867,6 +869,12 @@ async function launchMod(
       ref +
       ".",
   );
+  const pdfSource =
+    listed?.id === "pdfcraft" && listed.repo === "storytold/pdfcraft" && !repo;
+  const buildNotice = pdfSource
+    ? "This command prepares PdfCraft source. To build it, allow several minutes and use Rust 1.95 or later with Cargo, Git with your name and email set, and the Xcode Command Line Tools on Mac. You can also get PdfCraft in Agent-Native Desktop."
+    : undefined;
+  if (buildNotice && !plan && !json) console.error(buildNotice);
   let mod: Mod;
   if (!row) {
     check(external, "Missing mod package");
@@ -957,7 +965,9 @@ async function launchMod(
       appRevision: current?.base ?? target.base,
       mod: summary(mod),
       installed: !!receipt,
-      warning: cargoTools(id, repo ? dirname(resolve(repo)) : dir)?.warning,
+      warning:
+        buildNotice ??
+        cargoTools(id, repo ? dirname(resolve(repo)) : dir)?.warning,
       root: current?.root,
       custom,
       next,
@@ -1027,7 +1037,25 @@ async function launchMod(
     const next =
       "Changes prepared at " +
       location +
-      ". Follow the project's build instructions. Only run code from authors you trust.";
+      ". Only run code from authors you trust." +
+      (pdfSource && source
+        ? "\nBuild and open PdfCraft from the prepared folder with this command:\n" +
+          (process.platform === "win32"
+            ? "cargo run --release -p pdfcraft --manifest-path '" +
+              join(source, "Cargo.toml").replaceAll("'", "''") +
+              "'"
+            : "cd " +
+              shellQuote(source) +
+              " && cargo run --release -p pdfcraft") +
+          "\nThe default output is " +
+          join(
+            source,
+            "target",
+            "release",
+            process.platform === "win32" ? "pdfcraft.exe" : "pdfcraft",
+          ) +
+          "."
+        : " Follow the project's build instructions.");
     return {
       state: "source_ready",
       source,
