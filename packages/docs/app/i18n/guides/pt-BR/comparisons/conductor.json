@@ -569,8 +569,8 @@
       "t": "Posso usar meu plano do Claude ou do ChatGPT com o T3 Code ou o Emdash?"
     },
     "cmp:conductor:qa[1][1]": {
-      "h": "86943f4ae668",
-      "t": "**Sim.** O T3 Code executa o Claude Code ou o Codex em que você já fez login, e o Emdash encontra os agentes instalados na sua máquina e também os executa nos seus próprios planos."
+      "h": "bd3e2e95b22f",
+      "t": "**Verifique se o seu plano inclui Claude Code ou Codex CLI.** T3 Code e Emdash usam os agentes nos quais você faz login. A instalação do Codex CLI é gratuita. Se você usar uma chave de API da OpenAI, o uso é cobrado separadamente do ChatGPT."
     },
     "cmp:conductor:qa[1][2]": {
       "h": "ace8d96403cf",
@@ -653,8 +653,8 @@
       "t": "Bluesky, 2026"
     },
     "cmp:conductor:link[0]": {
-      "h": "5ce0faed26bc",
-      "t": "Fluxo de trabalho do Conductor"
+      "h": "09ffc8a855e8",
+      "t": "Login e cobrança do Codex CLI"
     },
     "orig:conductor:perf.summary": {
       "h": "afa27303984d",
@@ -687,6 +687,10 @@
     "cmp:conductor:trial.method": {
       "h": "203da092744b",
       "t": "28 de dezembro de 2026 · Usamos o Conductor 0.107.2, o T3 Code Beta e o Emdash em um Mac com M4, 16 GB de memória e macOS 27.0.1. A clonagem usou o T3 Code 0.1.18 e o Emdash 1.2.29. A reabertura e o terminal usaram o T3 Code 0.1.17 e o Emdash 1.2.24. Nada foi enviado a um modelo de IA. O Conductor estava conectado, o T3 Code não tinha nenhum provedor de IA configurado e o Emdash usava o OpenCode 2.6.7.\n\nGravamos a tela a 60 quadros por segundo. Cada tarefa terminava na última mudança grande na janela, seguida de cinco segundos de calma que não contam. Os apps se revezaram para começar, e usamos o tempo do meio de três rodadas.\n\nPara clonar, copiamos um projeto com 21.501 arquivos e somamos quanto cada app levava para responder a cada clique e a cada Return, até o chat do novo projeto ficar pronto para digitação. A digitação e nossas pausas não contam. O Conductor precisou de quatro ações e os outros de cinco. Na primeira rodada, nosso primeiro clique no Conductor não fez nada, então deixamos essa rodada de fora para os três apps e fizemos uma quarta. Na quarta rodada do Conductor, um redesenho tardio acrescentou cerca de seis segundos. Mantivemos o valor.\n\nPara reabrir, encerramos todos os apps e cronometramos desde um clique no Dock até o chat do projeto clonado ficar pronto para digitação. O Emdash levou 8,2 segundos na primeira rodada e cerca de 3,4 segundos depois.\n\nNo terminal, pressionamos Return em um comando que mostra um arquivo de 110 MB com 5 milhões de linhas e cronometramos até a última linha aparecer. Cada app manteve seu tamanho de terminal habitual. Uma execução do Emdash levou 7,1 segundos e as outras cerca de 3."
+    },
+    "cmp:conductor:link[1]": {
+      "h": "5ce0faed26bc",
+      "t": "Fluxo de trabalho do Conductor"
     }
   }
 }

@@ -9,8 +9,8 @@
       "t": "Behalte **Claude Code** für CLAUDE.md, Hooks und Cloud-Zeitpläne. **OpenCode** unterstützt lokale und kostenlose öffentliche Modelle. Wähle **Codex CLI** für Codex Cloud, Ollama oder LM Studio."
     },
     "alt:claude-code:overview": {
-      "h": "ab5eac512747",
-      "t": "**Mit allen drei Tools können Sie Ihr Projekt bearbeiten, Tests ausführen und Änderungen anzeigen lassen, ohne das Gespräch zu verlassen.** Claude Code erledigt das direkt neben Ihrer Datei in VS Code, OpenCode in seiner Desktop-App. Codex CLI läuft im Terminal. Laut den Entwicklern können Sie auch in der Desktop-App oder in Codex Cloud weiterarbeiten."
+      "h": "1f580256f6bd",
+      "t": "**Du möchtest Claude Code behalten und zusätzlich mit Codex oder OpenCode arbeiten?** T3 Code bündelt ihre Konversationen und Änderungen in einer Seitenleiste. Wenn du einen anderen Agenten suchst, vergleicht die Tabelle Claude Code, OpenCode und Codex CLI."
     },
     "alt:claude-code:orig.intro": {
       "h": "bd837983a393",
@@ -265,8 +265,8 @@
       "t": "Die Änderung ist noch nicht übernommen."
     },
     "alt:claude-code:app:codex-cli.rev.intro": {
-      "h": "27ab4c136eed",
-      "t": "**Die Entwickler sagen, Codex CLI läuft lokal auf Ihrem Computer.** Sie melden sich mit ChatGPT oder einem API-Schlüssel für die Modelle von OpenAI an oder verbinden die App mit einem Modellserver auf Ihrem eigenen Computer."
+      "h": "0ea5c23d5555",
+      "t": "**Codex CLI lässt sich kostenlos installieren.** Für OpenAI-Modelle meldest du dich mit einem ChatGPT-Konto an, das CLI-Zugriff enthält, oder nutzt einen separat abgerechneten API-Schlüssel. Wir haben auch ein lokales Modell ohne Anmeldung ausgeführt."
     },
     "alt:claude-code:app:codex-cli.rev.good[0]": {
       "h": "83240088b5f9",
@@ -337,8 +337,8 @@
       "t": "**Übernehmen Sie Anweisungen nach Möglichkeit in AGENTS.md,** und nutzen Sie Git zum Rückgängigmachen."
     },
     "alt:claude-code:compat.table.caption": {
-      "h": "9fd529a051f7",
-      "t": "Alle drei arbeiten direkt mit Ihrem Code. Eine Projektdatei müssen Sie daher nicht konvertieren. Jede App hat ihre eigene Einrichtung für Berechtigungen, Skills und Hooks."
+      "h": "b033697dac8b",
+      "t": "Diese Tools öffnen deinen vorhandenen Ordner. T3 Code führt den von dir gewählten Agenten aus, daher haben wir es nicht als vierten Agenten bewertet."
     },
     "alt:claude-code:compat.table.col[0]": {
       "h": "cd20ee42e310",
@@ -365,16 +365,16 @@
       "t": "OpenCode verwendet AGENTS.md, wenn ein Ordner beide enthält, und im Claude-Agent-Modus werden Claude-Code-Anweisungen übersprungen. Rückgängig überspringt ignorierte Dateien und **neue Dateien über 2 MB**."
     },
     "alt:claude-code:compat.table.row[1].c[0]": {
-      "h": "0ef7eb9d4f68",
-      "t": "Nur wenn Sie die Datei in den Einstellungen hinzufügen"
+      "h": "f607aebffef1",
+      "t": "Claude Code liest weiterhin CLAUDE.md"
     },
     "alt:claude-code:compat.table.row[1].c[1]": {
-      "h": "5e2c23eca99c",
-      "t": "Keine Funktion zum Rückgängigmachen von Dateiänderungen"
+      "h": "16f98a0b02c1",
+      "t": "Wähle New worktree für eine separate Kopie"
     },
     "alt:claude-code:compat.table.row[1].c[2]": {
-      "h": "08f50ae407ee",
-      "t": "Codex CLI liest AGENTS.md. Sie können in den Einstellungen CLAUDE.md als alternativen Dateinamen hinzufügen. Dann wird die Datei gelesen, wenn AGENTS.md fehlt. Wenn Sie zweimal Esc drücken, gehen Sie nur im Chat einen Schritt zurück. Bei Dateiänderungen hilft Git."
+      "h": "4781e33de573",
+      "t": "Öffne denselben Ordner und wähle Claude Code. Gib $ ein, um Skills anzuzeigen. Unter Settings → Tools findest du MCP-Server im Bereich Found in your agents."
     },
     "alt:claude-code:cred[0].text": {
       "h": "033f7d52de60",
@@ -401,8 +401,8 @@
       "t": "Claude Code in einem Terminal mit einer Sitzung, die Eingaben benötigt, einer laufenden und zwei abgeschlossenen Sitzungen"
     },
     "orig:claude-code:ch[0].fit": {
-      "h": "9d248eeb598a",
-      "t": "für die Arbeit im Terminal mit den Modellen von Google"
+      "h": "f5dd4dad9f73",
+      "t": "um Claude Code zu behalten und dessen Änderungen neben Codex und OpenCode zu prüfen"
     },
     "orig:claude-code:perf.summary": {
       "h": "d04d0e92fcee",
@@ -493,12 +493,12 @@
       "t": "."
     },
     "cmp:claude-code:gridIntro": {
-      "h": "c5268cc69851",
-      "t": "**Alle drei Apps unterstützen Projektanweisungen, Berechtigungen, Skills und Hilfsagenten.** Claude Code und OpenCode beschreiben Einschränkungen beim Rückgängigmachen. Codex CLI bietet keine Rückgängig-Funktion für Dateiänderungen.\n\nOpenCode unterstützt mehr Modellanbieter. Anthropic kann geplante Aufgaben von Claude Code ausführen, während Ihr Computer ausgeschaltet ist. Codex CLI kann eine Sitzung auf Codex Cloud öffnen."
+      "h": "50c77e733d92",
+      "t": "**Claude Code, OpenCode und Codex CLI unterstützen Projektanweisungen, Berechtigungen, Skills und Hilfsagenten.** Mit T3 Code nutzt du alle drei in einem Fenster, weshalb wir es separat als Arbeitsbereich vergleichen. Claude Code und OpenCode nennen Grenzen beim Rückgängigmachen, und Codex CLI bietet keine Rückgängig-Funktion für Dateibearbeitungen.\n\nOpenCode unterstützt mehr Modellanbieter. Anthropic kann geplante Aufgaben von Claude Code ausführen, während dein Computer ausgeschaltet ist, und Codex CLI kann eine Sitzung in Codex Cloud öffnen."
     },
     "cmp:claude-code:takeaway": {
-      "h": "e4a3c0771b52",
-      "t": "**Wechsle zu OpenCode**, wenn du verschiedene Modellanbieter nutzen oder ein Modell lokal ausführen willst, auch ein kostenloses Modell für ein öffentliches Projekt.\n\n**Wechsle zu Codex CLI**, wenn du OpenAIs Modelle im Terminal willst, ein Modell auf deinem eigenen Computer über Ollama oder LM Studio, oder eine Sitzung in Codex Cloud. OpenAIs Modelle brauchen einen ChatGPT-Plan oder API-Guthaben; ein lokales Modell braucht keines von beiden. **Codex CLI hat keine Rückgängig-Funktion für Dateibearbeitungen, deshalb ist Git dein Weg zurück.**\n\n**Bleibe bei Claude Code**, wenn du dich auf deine Claude-Einstellungen und Hooks verlässt oder willst, dass Anthropic geplante Aufgaben ausführt, während dein Laptop geschlossen ist."
+      "h": "cbed96b361b8",
+      "t": "**Wechsle zu OpenCode**, wenn du verschiedene Modellanbieter nutzen oder ein Modell lokal ausführen möchtest, einschließlich eines kostenlosen Modells in einem öffentlichen Projekt.\n\n**Wechsle zu Codex CLI**, wenn du Modelle von OpenAI im Terminal, ein Modell auf deinem eigenen Computer über Ollama oder LM Studio oder eine Sitzung in Codex Cloud möchtest. Die CLI ist kostenlos. OpenAI-Modelle nutzen dein berechtigtes ChatGPT-Kontingent oder einen separat abgerechneten API-Schlüssel. Ein lokales Modell braucht keines von beidem. **Codex CLI hat keine Rückgängig-Funktion für Dateibearbeitungen, daher ist Git dein Weg zurück.**\n\n**Probiere T3 Code aus**, wenn du Änderungen von Claude Code und Codex gemeinsam prüfen möchtest. Du nutzt weiterhin für jeden Agenten das jeweilige eigene Konto.\n\n**Bleibe bei Claude Code**, wenn du auf deine Claude-Einstellungen und Hooks angewiesen bist oder möchtest, dass Anthropic geplante Aufgaben ausführt, während dein Laptop zugeklappt ist."
     },
     "cmp:claude-code:method": {
       "h": "57bd1dd71d3b",
@@ -725,16 +725,16 @@
       "t": "Berechtigungen in OpenCode"
     },
     "cmp:claude-code:link[0]": {
-      "h": "a28c62554f55",
-      "t": "Claude-Code-Einrichtung"
+      "h": "c0aca1aa4cae",
+      "t": "T3 Code im Test"
     },
     "cmp:claude-code:link[1]": {
-      "h": "ddbfd197b92c",
-      "t": "Codex CLI"
+      "h": "09ffc8a855e8",
+      "t": "Codex CLI: Anmeldung und Abrechnung"
     },
     "cmp:claude-code:link[2]": {
-      "h": "9ac1a92890bd",
-      "t": "ChatGPT-Desktop-App für Windows"
+      "h": "ffe0ceda3bac",
+      "t": "MCP-Einstellungen von T3 Code"
     },
     "gr:alternatives/claude-code:Claude Code:Compatibility.s": {
       "h": "2a89f3794867",
@@ -757,12 +757,40 @@
       "t": "OpenCode-Webversion mit einem geöffneten fiktiven Summit-Studio-Projekt. Durch die Eingabe von @src/ im Nachrichtenfeld öffnet sich die Dateierwähnungs-Auswahl und scrollt durch TypeScript- und CSS-Dateien; anschließend wird sie geschlossen und das Eingabefeld geleert."
     },
     "orig:claude-code:ch[1].fit": {
+      "h": "9d248eeb598a",
+      "t": "für die Arbeit im Terminal mit den Modellen von Google"
+    },
+    "orig:claude-code:ch[2].fit": {
       "h": "20cd4534d173",
       "t": "für einen kostenlosen Open-Source-Terminalhelfer, der jede Änderung in Git committet, mit einem Modell deiner Wahl"
     },
-    "orig:claude-code:ch[2].fit": {
+    "cmp:claude-code:link[5]": {
+      "h": "9ac1a92890bd",
+      "t": "ChatGPT-Desktop-App für Windows"
+    },
+    "cmp:claude-code:link[4]": {
+      "h": "ddbfd197b92c",
+      "t": "Codex CLI"
+    },
+    "cmp:claude-code:link[3]": {
+      "h": "a28c62554f55",
+      "t": "Claude-Code-Einrichtung"
+    },
+    "orig:claude-code:ch[3].fit": {
       "h": "6a1059012a0e",
       "t": "für einen kostenlosen Open-Source-Agenten, der mit dem Modell deiner Wahl arbeitet"
+    },
+    "alt:claude-code:compat.table.row[2].c[0]": {
+      "h": "0ef7eb9d4f68",
+      "t": "Nur wenn Sie die Datei in den Einstellungen hinzufügen"
+    },
+    "alt:claude-code:compat.table.row[2].c[1]": {
+      "h": "5e2c23eca99c",
+      "t": "Keine Funktion zum Rückgängigmachen von Dateiänderungen"
+    },
+    "alt:claude-code:compat.table.row[2].c[2]": {
+      "h": "08f50ae407ee",
+      "t": "Codex CLI liest AGENTS.md. Sie können in den Einstellungen CLAUDE.md als alternativen Dateinamen hinzufügen. Dann wird die Datei gelesen, wenn AGENTS.md fehlt. Wenn Sie zweimal Esc drücken, gehen Sie nur im Chat einen Schritt zurück. Bei Dateiänderungen hilft Git."
     }
   }
 }
