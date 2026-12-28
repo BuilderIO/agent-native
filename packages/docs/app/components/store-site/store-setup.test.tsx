@@ -530,7 +530,7 @@ it("keeps App only on phones and opens desktop sharing for Agent-Native", async 
   const mail = await screen.findByRole("link", {
     name: "Email the link with your mail app",
   });
-  const draft = new URL(mail.getAttribute("href")!);
+  const draft = new URL(mail.getAttribute("href") ?? "");
   expect(draft.protocol).toBe("mailto:");
   expect(draft.searchParams.get("body")).toBe(
     "https://www.agent-native.com/download/#store=app/dbeaver",

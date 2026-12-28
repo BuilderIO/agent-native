@@ -544,7 +544,7 @@ export function StoreSetup(props: SetupProps) {
   );
   return (
     <Dialog open={open} onOpenChange={setOpen}>
-      {choiceApp ? (
+      {choiceApp && props.publisher ? (
         <Popover open={picking} onOpenChange={setPicking}>
           <PopoverTrigger asChild>{action}</PopoverTrigger>
           <PopoverContent
@@ -600,7 +600,7 @@ export function StoreSetup(props: SetupProps) {
                 <span className={choiceNote}>
                   {choiceApp.publisherDownload
                     ? t("downloadPage.appOnlyNote", { app: choiceApp.name })
-                    : new URL(props.publisher!).hostname}
+                    : new URL(props.publisher).hostname}
                 </span>
               </span>
             </a>
