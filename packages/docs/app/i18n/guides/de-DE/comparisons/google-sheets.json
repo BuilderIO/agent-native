@@ -670,7 +670,7 @@
     },
     "cmp:google-sheets:trial.summary": {
       "h": "25c5404c279f",
-      "t": "**GridCraft berechnete 120,000 Zeilen in etwa einem Drittel der Zeit neu, die Google Sheets brauchte.** Google Sheets war beim Umordnen von Daten schneller. Es sortierte die Arbeitsmappe in weniger als der Hälfte der Zeit und fügte 60,000 Zeilen etwa eine Sekunde früher ein."
+      "t": "**GridCraft berechnete 120.000 Zeilen in etwa einem Drittel der Zeit neu, die Google Sheets brauchte.** Google Sheets war beim Umordnen von Daten schneller. Es sortierte die Arbeitsmappe in weniger als der Hälfte der Zeit und fügte 60.000 Zeilen etwa eine Sekunde früher ein."
     },
     "cmp:google-sheets:trial.method": {
       "h": "d618e60d8468",
@@ -806,7 +806,7 @@
     },
     "cmp:google-sheets:trial.gn[Google Sheets]": {
       "h": "d68b9cace21f",
-      "t": "Diese Note deckt das Neuberechnen, Einfügen und Sortieren einer Excel-Arbeitsmappe mit 120,000 Zeilen in Chrome ab. Google Sheets lief online und GridCrafts Web-Edition lief lokal auf dem Mac."
+      "t": "Diese Note deckt das Neuberechnen, Einfügen und Sortieren einer Excel-Arbeitsmappe mit 120.000 Zeilen in Chrome ab. Google Sheets lief online und GridCrafts Web-Edition lief lokal auf dem Mac."
     },
     "cmp:google-sheets:trial.gn[GridCraft]": {
       "h": "66f0d56e77b8",
@@ -814,11 +814,11 @@
     },
     "cmp:google-sheets:add[1].summary": {
       "h": "96d09bd4763d",
-      "t": "**LibreOffice Calc berechnete auf dem Mac weit schneller neu und fügte weit schneller ein als die Web-Edition von GridCraft.** GridCraft sortierte 120,000 Zeilen viel schneller."
+      "t": "**LibreOffice Calc berechnete auf dem Mac weit schneller neu und fügte weit schneller ein als die Web-Edition von GridCraft.** GridCraft sortierte 120.000 Zeilen viel schneller."
     },
     "cmp:google-sheets:add[1].method": {
       "h": "163dc3d37970",
-      "t": "Am 28. Dezember 2026 haben wir LibreOffice Calc 26.8.4.1 und die Web-Edition 0.20.0 von GridCraft in Chrome 159.0.8154.113 auf einem Mac mit M4-Chip, 16 GB Arbeitsspeicher und macOS 26.6.2 gemessen. Beide enthielten dieselbe Arbeitsmappe mit 120,000 Zeilen, und jede Aufgabe begann mit einer frischen Kopie. Jede App berechnete nach einem geänderten Kurs neu, fügte 60,000 Zeilen ein und sortierte nach drei Spalten, dreimal, abwechselnd als erste. Ein Skript gab beiden Apps ihre Befehle direkt, deshalb enthalten die Zeiten keine Menüs. Wir stoppten bei der letzten großen Änderung in den Zellen und prüften jedes Ergebnis. GridCraft erledigte dieselben Aufgaben in unserem Test mit Google Sheets, deshalb haben wir damit LibreOffice Calc auf die Skala von Google Sheets gebracht."
+      "t": "Am 28. Dezember 2026 haben wir LibreOffice Calc 26.8.4.1 und die Web-Edition 0.20.0 von GridCraft in Chrome 159.0.8154.113 auf einem Mac mit M4-Chip, 16 GB Arbeitsspeicher und macOS 26.6.2 gemessen. Beide enthielten dieselbe Arbeitsmappe mit 120.000 Zeilen, und jede Aufgabe begann mit einer frischen Kopie. Jede App berechnete nach einem geänderten Kurs neu, fügte 60.000 Zeilen ein und sortierte nach drei Spalten, dreimal, abwechselnd als erste. Ein Skript gab beiden Apps ihre Befehle direkt, deshalb enthalten die Zeiten keine Menüs. Wir stoppten bei der letzten großen Änderung in den Zellen und prüften jedes Ergebnis. GridCraft erledigte dieselben Aufgaben in unserem Test mit Google Sheets, deshalb haben wir damit LibreOffice Calc auf die Skala von Google Sheets gebracht."
     },
     "cmp:google-sheets:add[1].scope": {
       "h": "18bbff5f9773",
