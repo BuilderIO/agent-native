@@ -80,11 +80,7 @@ export const arc: GuideData = {
         values: ["verified", "missing", "missing"],
         note: "Zen keeps old tabs open until you close them. We searched Brave’s settings for “archive”, “close” and “inactive” and found no option that closes or archives old tabs by itself. Memory Saver frees a tab’s memory but keeps the tab.",
         tested: [2],
-        sources: [
-          "https://news.ycombinator.com/item?id=38147071",
-          "",
-          "",
-        ],
+        sources: ["https://news.ycombinator.com/item?id=38147071", "", ""],
       },
       {
         id: "pinned-tabs-that-stay-put",
