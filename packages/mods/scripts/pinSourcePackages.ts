@@ -25,7 +25,7 @@ const shipped = check
       .split("\n");
 for (const file of shipped)
   if (
-    /\/(?:previous|reviewed)\/[0-9a-f]{64}\.patch$/.test(file) &&
+    /\/(?:previous|reviewed)\/[^/]+\.patch$/.test(file) &&
     !NodeFS.existsSync(NodePath.join(root, file))
   )
     throw new Error(`Restore mods/${file}. People still have it installed.`);
