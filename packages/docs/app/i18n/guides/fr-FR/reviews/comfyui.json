@@ -197,8 +197,8 @@
       "t": "Peut-on rouvrir un ancien workflow ?"
     },
     "rev:comfyui:story:recipe-in-picture.b[0].t[0]": {
-      "h": "58f98eee4cde",
-      "t": "**Oui, en faisant glisser une image PNG de ComfyUI sur le canevas, vous restaurez son workflow**, à condition que les métadonnées soient toujours présentes dans le fichier. Un utilisateur a indiqué avoir chargé une mise en page complète en faisant simplement glisser une capture d’écran de la documentation dans l’éditeur. Nous avons déposé un PNG enregistré sur un canevas vide et les six boîtes sont toutes revenues avec leurs réglages, les boîtes de résultat étant vides jusqu’à Run."
+      "h": "f1c0ffc3c764",
+      "t": "**Faites glisser le PNG d’origine de ComfyUI sur le canevas.** Si les métadonnées du workflow sont intactes, vous retrouverez vos étapes et vos réglages. Relancez le workflow pour voir les résultats."
     },
     "rev:comfyui:story:many-pictures.heading": {
       "h": "f3d97cefe0d2",

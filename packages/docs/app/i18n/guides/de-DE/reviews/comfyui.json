@@ -197,8 +197,8 @@
       "t": "Können Sie einen alten Workflow erneut öffnen?"
     },
     "rev:comfyui:story:recipe-in-picture.b[0].t[0]": {
-      "h": "58f98eee4cde",
-      "t": "**Ja, ziehst du eine ComfyUI-PNG-Datei auf die Arbeitsfläche, wird ihr Workflow wiederhergestellt**, sofern die Metadaten noch in der Datei enthalten sind. Ein Nutzer berichtete, ein vollständiges Layout einfach dadurch geladen zu haben, dass er einen Screenshot aus der Dokumentation in den Editor zog. Wir haben eine gespeicherte PNG-Datei auf eine leere Arbeitsfläche fallen lassen, und alle sechs Boxen kamen mit ihren Einstellungen zurück, die Ergebnisboxen blieben leer, bis Run ausgeführt wurde."
+      "h": "f1c0ffc3c764",
+      "t": "**Ziehe die ursprüngliche PNG-Datei aus ComfyUI auf die Arbeitsfläche.** Sind die Workflow-Metadaten noch intakt, erscheinen deine Schritte und Einstellungen wieder. Für die Ergebnisse musst du den Workflow erneut ausführen."
     },
     "rev:comfyui:story:many-pictures.heading": {
       "h": "f3d97cefe0d2",
