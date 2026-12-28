@@ -587,6 +587,10 @@
     "rev:drawdb:story:sql.clip.alt": {
       "h": "56caf2e9145a",
       "t": "drawDB 웹 에디터가 테이블 3개와 뷰 1개가 있는 가상의 PostgreSQL 파일을 가져오고, 경고 없이 Tables (3), Views (0), Problems 0을 표시한 다음 모두 지워 빈 캔버스로 돌아갑니다"
+    },
+    "rev:drawdb:story:empty-default.clip.alt": {
+      "h": "836f5c302be4",
+      "t": "가져온 PostgreSQL books 표가 있는 drawDB 편집기에서 note 열 필드를 클릭하면 빈 문자열 기본값 가져온 뒤 Default: Not set 도구 설명이 나타나고, status는 Default: draft를 유지합니다"
     }
   }
 }

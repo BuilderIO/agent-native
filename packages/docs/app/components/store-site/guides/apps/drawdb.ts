@@ -1,6 +1,7 @@
 import {
   clipSlide,
   drawdbEdit,
+  drawdbEmptyDefault,
   drawdbSchema,
   drawdbExport,
   drawdbSql,
@@ -214,6 +215,7 @@ export const drawdb: AppGuide = {
           ],
         },
       ],
+      clip: drawdbEmptyDefault,
     },
     {
       kind: "story",
