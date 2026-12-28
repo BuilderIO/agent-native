@@ -4929,6 +4929,20 @@ const jaJP = {
     switchNoteBackInPs:
       "**PhotoCraft 上で見た目が異なっても、Photoshop に戻すと正しく表示される場合があります。** 8-bit サンプル全 23 件は、Photoshop に戻した際にオリジナルと完全に一致しました。Web 版では空のレイヤーを追加したのみです。全 26 ファイルが、そのレイヤー、同じサイズ、色深度、レイヤーの種類を保持したまま再度開けました。 ",
     switchNoteBackInPsLink: "Photoshop に戻したファイル",
+    photoshopVerdict:
+      "**使い慣れたレイヤーとショートカットを求めるなら PhotoCraft を選んでください。** レイヤー付き PSD を修正用に差し戻すこともできますが、先に Photoshop で確認してください。\n\nよりシンプルな作業画面を好み、通常は完成画像を納品するなら、Mac での素早い編集には Compositor を選んでください。フィルターやスクリプト処理には GIMP が向いています。\n\nクライアントが PSD のあらゆる要素を編集可能なまま必要とする場合や、チームがプラグイン、アクション、再利用可能なスマートオブジェクトのモックアップに依存している場合は、Photoshop を使い続けてください。",
+    furtherReading: "参考資料",
+    viewSources: "出典を表示",
+    hideSources: "出典を隠す",
+    voiceLabel: "両方のエディターで試した名刺モックアップ",
+    voiceBody:
+      "Polygonus のテストでは、PhotoCraft でファイルを保存した後も Photoshop CC 2015 で文字とスマートオブジェクトを編集できました。ただし、PhotoCraft 0.23.1 内でテキストを編集すると書式がリセットされました。",
+    source0: "PhotoCraft の PSD 互換性テスト",
+    source1: "PhotoCraft のプラグインと形式の未対応点",
+    source2: "PhotoCraft 0.15.1 での Photoshop 再開封テスト",
+    source3: "Adobe のスマートオブジェクトガイド",
+    source4: "Photoshop のバッチ処理",
+    source5: "Adobe のプランと価格",
   },
 } satisfies PluralLocaleMessages;
 

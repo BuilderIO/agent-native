@@ -4978,6 +4978,20 @@ const ptBR = {
     switchNoteBackInPs:
       "**Um arquivo pode parecer diferente no PhotoCraft e ainda ficar correto de volta no Photoshop.** Todos os 23 exemplos de oito bits corresponderam exatamente aos originais de volta no Photoshop. Adicionamos apenas uma camada vazia na edição web. Todos os 26 arquivos reabriram com essa camada, as mesmas dimensões, profundidade de cor e tipos de camada. ",
     switchNoteBackInPsLink: "Arquivos de volta no Photoshop",
+    photoshopVerdict:
+      "**Escolha o PhotoCraft para camadas e atalhos familiares.** Você pode devolver um PSD em camadas para revisões, mas confira primeiro no Photoshop.\n\nEscolha o Compositor para edições rápidas no Mac se preferir um espaço de trabalho mais simples e geralmente entregar uma imagem finalizada. Escolha o GIMP para filtros e scripts.\n\nMantenha o Photoshop quando um cliente precisar que cada parte de um PSD continue editável ou quando sua equipe depender de plug-ins, ações ou mockups reutilizáveis com Smart Objects.",
+    furtherReading: "Leitura complementar",
+    viewSources: "Ver fontes",
+    hideSources: "Ocultar fontes",
+    voiceLabel: "Um mockup de cartão de visitas nos dois editores",
+    voiceBody:
+      "No teste da Polygonus, o Photoshop CC 2015 ainda conseguiu editar o texto e os Smart Objects depois que o PhotoCraft salvou o arquivo. Editar o texto dentro do PhotoCraft 0.23.1 redefiniu a formatação.",
+    source0: "Testes de compatibilidade PSD do PhotoCraft",
+    source1: "Lacunas de plug-ins e formatos do PhotoCraft",
+    source2: "Teste de reabertura no Photoshop com PhotoCraft 0.15.1",
+    source3: "Guia da Adobe sobre Smart Objects",
+    source4: "Processamento em lote no Photoshop",
+    source5: "Planos e preços da Adobe",
   },
 } satisfies PluralLocaleMessages;
 

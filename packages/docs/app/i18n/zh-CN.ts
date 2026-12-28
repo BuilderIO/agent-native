@@ -4681,6 +4681,20 @@ const zhCN = {
     switchNoteBackInPs:
       "**文件在 PhotoCraft 中显示不同，回到 Photoshop 后仍可能完全正常。**全部 23 个 8 位示例在回到 Photoshop 后都与原图完全一致。我们在网页版中只添加了一个空图层，全部 26 个文件重新打开后都保留了该图层，以及相同的尺寸、色深和图层类型。 ",
     switchNoteBackInPsLink: "回到 Photoshop 中的文件",
+    photoshopVerdict:
+      "**如果你看重熟悉的图层和快捷键，请选择 PhotoCraft。** 你可以把带图层的 PSD 发回给对方修改，但请先在 Photoshop 中检查一遍。\n\n如果你更喜欢更简洁的工作区，且通常只需交付最终成品图，可在 Mac 上选择 Compositor 进行快速编辑。需要滤镜和脚本时，请选择 GIMP。\n\n当客户要求 PSD 的每个部分都保持可编辑，或者团队依赖插件、动作或可复用的智能对象样机时，请继续使用 Photoshop。",
+    furtherReading: "延伸阅读",
+    viewSources: "查看来源",
+    hideSources: "隐藏来源",
+    voiceLabel: "在两款编辑器中测试名片样机",
+    voiceBody:
+      "在 Polygonus 的测试中，PhotoCraft 保存文件后，Photoshop CC 2015 仍可编辑其中的文字和智能对象。但在 PhotoCraft 0.23.1 中直接编辑文字会重置其样式。",
+    source0: "PhotoCraft 的 PSD 兼容性测试",
+    source1: "PhotoCraft 的插件与格式缺失项",
+    source2: "使用 PhotoCraft 0.15.1 在 Photoshop 中重新打开的测试",
+    source3: "Adobe 智能对象指南",
+    source4: "Photoshop 批处理",
+    source5: "Adobe 方案与价格",
   },
 } satisfies PluralLocaleMessages;
 

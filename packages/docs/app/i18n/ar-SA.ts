@@ -4878,6 +4878,20 @@ const arSA = {
     switchNoteBackInPs:
       "**يمكن أن يبدو الملف مختلفًا في PhotoCraft ومع ذلك يبدو سليمًا عند العودة إلى Photoshop.** طابقت جميع العينات الـ 23 بعمق 8 بت الأصل بدقة تامة عند العودة إلى Photoshop. أضفنا طبقة فارغة فقط في إصدار الويب. وأُعيد فتح جميع الملفات الـ 26 مع تلك الطبقة، وبنفس الأبعاد وعمق الألوان وأنواع الطبقات. ",
     switchNoteBackInPsLink: "الملفات بعد العودة إلى Photoshop",
+    photoshopVerdict:
+      "**اختر PhotoCraft للحصول على طبقات واختصارات مألوفة.** يمكنك إعادة إرسال ملف PSD متعدد الطبقات للمراجعة، لكن تحقّق منه في Photoshop أولًا.\n\nاختر Compositor للتعديلات السريعة على جهاز Mac إذا كنت تفضّل مساحة عمل أبسط وتسلّم عادةً صورة نهائية. واختر GIMP للمرشّحات والبرمجة النصية.\n\nاحتفظ بـ Photoshop عندما يحتاج العميل إلى بقاء كل جزء من ملف PSD قابلًا للتحرير أو عندما يعتمد فريقك على الإضافات أو الإجراءات أو نماذج Smart Object القابلة لإعادة الاستخدام.",
+    furtherReading: "قراءات إضافية",
+    viewSources: "عرض المصادر",
+    hideSources: "إخفاء المصادر",
+    voiceLabel: "نموذج بطاقة عمل في كلا المحررين",
+    voiceBody:
+      "في اختبار Polygonus، استطاع Photoshop CC 2015 الاستمرار في تحرير النصوص وكائنات Smart Objects بعد أن حفظ PhotoCraft الملف. أما تحرير النص داخل PhotoCraft 0.23.1 فأعاد ضبط تنسيقه.",
+    source0: "اختبارات توافق PSD في PhotoCraft",
+    source1: "ثغرات الإضافات والصيغ في PhotoCraft",
+    source2: "اختبار إعادة الفتح في Photoshop مع PhotoCraft 0.15.1",
+    source3: "دليل Adobe إلى Smart Objects",
+    source4: "المعالجة الدفعية في Photoshop",
+    source5: "خطط Adobe وأسعارها",
   },
 } satisfies PluralLocaleMessages;
 

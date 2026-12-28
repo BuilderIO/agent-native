@@ -73,6 +73,19 @@ it.each<DocsLocale>(["ja-JP", "de-DE", "hi-IN", "ar-SA", "zh-CN"])(
     expect(
       faqSection.querySelector('a[href="#file-compatibility"]'),
     ).not.toBeNull();
+
+    // #recommendation and #references restored and localized.
+    const rec = container.querySelector("#recommendation");
+    assert(rec, `#recommendation missing in ${locale}`);
+    expect(rec.textContent).not.toContain("Should you switch?");
+    expect(rec.textContent).not.toContain("Choose PhotoCraft for familiar");
+
+    const refs = container.querySelector("#references");
+    assert(refs, `#references missing in ${locale}`);
+    expect(refs.textContent).not.toContain("Further reading");
+    expect(refs.textContent).not.toContain("View sources");
+    expect(refs.textContent).not.toContain("A business card mockup");
+    expect(refs.querySelectorAll("#guide-references li")).toHaveLength(6);
   },
 );
 

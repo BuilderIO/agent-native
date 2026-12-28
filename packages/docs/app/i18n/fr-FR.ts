@@ -5043,6 +5043,20 @@ const frFR = {
     switchNoteBackInPs:
       "**Un fichier peut paraître différent dans PhotoCraft et pourtant s’afficher correctement de retour dans Photoshop.** Les 23 échantillons 8 bits correspondaient tous exactement aux originaux de retour dans Photoshop. Nous avons seulement ajouté un calque vide dans l’édition web. Les 26 fichiers se sont tous rouverts avec ce calque, les mêmes dimensions, la même profondeur de couleur et les mêmes types de calques. ",
     switchNoteBackInPsLink: "Fichiers de retour dans Photoshop",
+    photoshopVerdict:
+      "**Choisissez PhotoCraft pour retrouver des calques et des raccourcis familiers.** Vous pouvez renvoyer un PSD avec calques pour révision, mais vérifiez-le d’abord dans Photoshop.\n\nChoisissez Compositor pour des retouches rapides sur Mac si vous préférez un espace de travail plus simple et livrez généralement une image finale. Optez pour GIMP pour les filtres et les scripts.\n\nGardez Photoshop lorsqu’un client a besoin que chaque élément d’un PSD reste modifiable ou que votre équipe dépend de modules externes, d’actions ou de maquettes réutilisables avec objets dynamiques.",
+    furtherReading: "Pour aller plus loin",
+    viewSources: "Afficher les sources",
+    hideSources: "Masquer les sources",
+    voiceLabel: "Une maquette de carte de visite dans les deux éditeurs",
+    voiceBody:
+      "Dans le test de Polygonus, Photoshop CC 2015 pouvait toujours modifier le texte et les objets dynamiques après l’enregistrement du fichier par PhotoCraft. Modifier le texte dans PhotoCraft 0.23.1 réinitialisait toutefois sa mise en forme.",
+    source0: "Tests de compatibilité PSD de PhotoCraft",
+    source1: "Limites de modules externes et de formats de PhotoCraft",
+    source2: "Test de réouverture dans Photoshop avec PhotoCraft 0.15.1",
+    source3: "Guide Adobe sur les objets dynamiques",
+    source4: "Traitement par lots dans Photoshop",
+    source5: "Formules et tarifs Adobe",
   },
 } satisfies PluralLocaleMessages;
 

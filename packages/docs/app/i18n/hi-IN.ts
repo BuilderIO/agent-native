@@ -4853,6 +4853,20 @@ const hiIN = {
     switchNoteBackInPs:
       "**कोई फ़ाइल PhotoCraft में अलग दिख सकती है और फिर भी Photoshop में वापस सही दिख सकती है।** सभी 23 आठ-बिट नमूने Photoshop में वापस मूल से बिल्कुल मेल खाए। हमने वेब संस्करण में केवल एक खाली लेयर जोड़ी थी। सभी 26 फ़ाइलें उस लेयर, समान आयाम, रंग गहराई और लेयर प्रकारों के साथ फिर से खुल गईं। ",
     switchNoteBackInPsLink: "Photoshop में वापस फ़ाइलें",
+    photoshopVerdict:
+      "**परिचित लेयर्स और शॉर्टकट के लिए PhotoCraft चुनें।** आप संशोधन के लिए लेयर्ड PSD वापस भेज सकते हैं, लेकिन पहले उसे Photoshop में जांच लें।\n\nअगर आप सरल कार्यक्षेत्र पसंद करते हैं और आम तौर पर तैयार छवि सौंपते हैं, तो Mac पर त्वरित संपादन के लिए Compositor चुनें। फ़िल्टर और स्क्रिप्टिंग के लिए GIMP चुनें।\n\nजब किसी क्लाइंट को PSD का हर हिस्सा संपादन योग्य चाहिए या आपकी टीम प्लग-इन, एक्शन या दोबारा उपयोग होने वाले Smart Object मॉकअप पर निर्भर है, तो Photoshop ही रखें।",
+    furtherReading: "अधिक जानकारी",
+    viewSources: "स्रोत देखें",
+    hideSources: "स्रोत छिपाएं",
+    voiceLabel: "दोनों संपादकों में एक बिज़नेस कार्ड मॉकअप",
+    voiceBody:
+      "Polygonus के परीक्षण में, PhotoCraft द्वारा फ़ाइल सहेजने के बाद भी Photoshop CC 2015 टेक्स्ट और Smart Objects को संपादित कर सका। PhotoCraft 0.23.1 के भीतर टेक्स्ट संपादित करने पर उसकी स्टाइलिंग रीसेट हो गई।",
+    source0: "PhotoCraft के PSD संगतता परीक्षण",
+    source1: "PhotoCraft में प्लग-इन और फ़ॉर्मैट की कमियाँ",
+    source2: "PhotoCraft 0.15.1 के साथ Photoshop में फिर खोलने का परीक्षण",
+    source3: "Smart Objects के लिए Adobe गाइड",
+    source4: "Photoshop बैच प्रोसेसिंग",
+    source5: "Adobe प्लान और कीमतें",
   },
 } satisfies typeof enUS;
 
