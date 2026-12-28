@@ -587,6 +587,14 @@
     "rev:brave:story:can-i-put-my-tabs-down-the-side.clip.alt": {
       "h": "abad0ef979fa",
       "t": "Brave 1.101.68 在本地 Harbor picnic notes 页面上以横向标签页显示，开启 Vertical Tabs 后侧边栏会显示 Studio schedule 和 Reading list 标签，再关闭即恢复横向标签页"
+    },
+    "rev:brave:story:can-i-bring-everything-from-chrome.b[3].img[0].alt": {
+      "h": "1fe94c6ac4aa",
+      "t": "Linux 上的 Brave 中打开了适用于示例 Google Chrome Fieldnotes 配置文件的 Import bookmarks and settings 对话框，Cancel 和 Import 按钮旁的 Browsing history、Favorites/Bookmarks 和 Extensions 已勾选，仅显示选项，点击了 Cancel，未完成导入"
+    },
+    "rev:brave:story:can-i-bring-everything-from-chrome.b[3].img[0].detail": {
+      "h": "64759ebf5596",
+      "t": "导入选项"
     }
   }
 }

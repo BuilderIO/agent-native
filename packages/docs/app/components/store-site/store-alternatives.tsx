@@ -1562,6 +1562,7 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
           products={products}
           {...(page.featureNames ? { matrixLive: true } : {})}
           performanceLive={performanceLive}
+          filesLive={files}
           notice={
             page.separateTests
               ? page.locale === "en-US"

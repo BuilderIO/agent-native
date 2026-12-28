@@ -181,8 +181,8 @@
       "t": "**Pasar una edición de Premiere implica hacer reparaciones.** Kdenlive no abrió nuestros proyectos de Premiere y las líneas de tiempo exportadas llegaron sin algunos títulos o con imágenes redimensionadas, así que es mejor para trabajos nuevos."
     },
     "alt:premiere-pro:app:kdenlive.rev.bad[1]": {
-      "h": "1fd138027b46",
-      "t": "**La transcripción de voz requiere configuración, sobre todo en Mac.** Kdenlive necesita Python y un modelo de voz. Hay instrucciones para Python en Windows y Linux, pero no para Mac."
+      "h": "b25568f30107",
+      "t": "**La transcripción de voz requiere configuración.** Kdenlive necesita Python 3 y un modelo de voz."
     },
     "alt:premiere-pro:app:kdenlive.rev.q[0].text": {
       "h": "c94c2a300795",
@@ -229,8 +229,8 @@
       "t": "¿Puedo aislar a una persona en Kdenlive?"
     },
     "alt:premiere-pro:app:kdenlive.rev.qa[1].a": {
-      "h": "d8cccf878af9",
-      "t": "**Sí, con Object Mask.** Seleccione el sujeto y Kdenlive crea la máscara. Necesita Python y una descarga aparte.\n\nNo lo hemos probado."
+      "h": "0eb56cb4a6a6",
+      "t": "**Sí, con Object Mask.** Haz clic en el sujeto o dibuja un cuadro a su alrededor. Necesitas Python 3 y un modelo de detección de objetos.\n\nNo verificamos un recorte terminado en Mac."
     },
     "alt:premiere-pro:app:kdenlive.rev.qa[1].sources[0]": {
       "h": "6b02179939c2",
@@ -649,12 +649,12 @@
       "t": "No encontramos ninguna herramienta multicámara en Shotcut. Está prevista."
     },
     "cmp:premiere-pro:row:captions.note": {
-      "h": "c31de8c45bf2",
-      "t": "Premiere transcribió la voz, pero hubo que corregir algunas palabras. Kdenlive necesita Python y un modelo de voz, y no hay instrucciones de Python para Mac. Shotcut permite descargar un modelo desde la aplicación. En FilmCraft tiene que introducir las palabras, aunque las versiones de prueba posteriores incluyen subtítulos automáticos."
+      "h": "9eedc175fe02",
+      "t": "Premiere transcribió la voz, pero hubo que corregir algunas palabras. Kdenlive necesita Python 3 y un modelo de voz. Shotcut permite descargar un modelo desde la aplicación. En FilmCraft tiene que introducir las palabras, aunque las versiones de prueba posteriores incluyen subtítulos automáticos."
     },
     "cmp:premiere-pro:row:cutout.note": {
-      "h": "51d59f75b12e",
-      "t": "Object Mask de Premiere delimitó a una persona en un fotograma. No probamos el seguimiento a lo largo del plano. La herramienta de Kdenlive necesita Python y una descarga aparte. FilmCraft no tiene una herramienta similar. No encontramos ningún filtro de recorte automático en Shotcut."
+      "h": "45491f7a11fe",
+      "t": "Object Mask de Premiere delimitó a una persona en un fotograma. No probamos el seguimiento a lo largo del plano. Kdenlive necesita Python 3 y un modelo de detección de objetos. FilmCraft no tiene una herramienta similar. No encontramos ningún filtro de recorte automático en Shotcut."
     },
     "cmp:premiere-pro:row:steady.note": {
       "h": "2002347433a4",

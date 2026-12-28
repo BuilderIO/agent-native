@@ -587,6 +587,14 @@
     "rev:brave:story:can-i-put-my-tabs-down-the-side.clip.alt": {
       "h": "abad0ef979fa",
       "t": "स्थानीय Harbor पिकनिक नोट्स पृष्ठ पर क्षैतिज टैब के साथ Brave 1.101.68 जहाँ Vertical Tabs चालू करने से साइडबार में Studio schedule और Reading list टैब दिखते हैं, फिर बंद करने से क्षैतिज टैब वापस आ जाते हैं"
+    },
+    "rev:brave:story:can-i-bring-everything-from-chrome.b[3].img[0].alt": {
+      "h": "1fe94c6ac4aa",
+      "t": "Linux पर Brave में एक नमूना Google Chrome Fieldnotes profile के लिए Import bookmarks and settings dialog खुला है, Cancel और Import buttons के बगल में Browsing history, Favorites/Bookmarks और Extensions checked हैं, केवल विकल्प दिखाए गए हैं, Cancel क्लिक किया गया है और कोई import पूरा नहीं हुआ"
+    },
+    "rev:brave:story:can-i-bring-everything-from-chrome.b[3].img[0].detail": {
+      "h": "64759ebf5596",
+      "t": "Import विकल्प"
     }
   }
 }

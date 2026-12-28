@@ -1,15 +1,15 @@
 import type { Trial } from "../store-fieldwork";
 
 const summary =
-  "In a separate rendering test on Linux with an NVIDIA L4, EffectCraft finished each video in 4.6 to 6.8 seconds. HyperFrames took 8 to 9.6 seconds. Each app used its own default quality, so file sizes differed greatly. The video with pictures was 9.2 MB in EffectCraft and 3.4 MB in HyperFrames.";
+  "**On a Mac, HyperFrames rendered these videos about two to five times as fast as EffectCraft’s web edition.** It took 5.5 to 19 seconds, and EffectCraft took 16 to 92.";
 
 export const renderPerformance = {
   summary,
-  scope: "Median of three rounds per job · Linux · December 27, 2026",
+  scope: "Median of three rounds per job · Mac · December 27, 2026",
   method:
-    "We built the same three silent ten-second scenes in each app. We timed each render from starting the process until the last write to the H.264 file. We alternated which app ran first, starting with EffectCraft. All 18 videos contained 250 frames at 1920 × 1080 and 25 frames per second. EffectCraft chose the processor for text and the graphics card for the other two jobs.",
+    "We built the same three silent 12-second scenes for each app: many moving colored rectangles, three titles that fade in, and two pictures with one video clip. Each app saved a ProRes 422 HQ video of 300 frames at 1920 × 1080 and 25 frames per second, on the same Mac with an M4 chip, 16 GB of memory and macOS 27.2. We used HyperFrames’ command line tool 0.10.42, and EffectCraft’s web edition 0.26.0 in Chrome 159.0.8154.113. EffectCraft’s time starts when we click Render, and HyperFrames’ when the render command starts. Both end when the video file is complete. We alternated which app ran first, starting with EffectCraft.",
   limits:
-    "These grades cover rendering only. EffectCraft’s grade against After Effects comes from the separate Mac test.",
+    "These grades cover rendering only, not preview or editing. EffectCraft’s grade against After Effects comes from the separate test. With other scenes on Linux with an NVIDIA L4 graphics card, EffectCraft was faster.",
   evidence: "How we timed it, and every run",
 };
 
@@ -17,36 +17,30 @@ export const renderTrial = {
   graded: true,
   apart: true,
   fullGroup: true,
-  platform: "linux",
+  platform: "mac",
   scope: renderPerformance.scope,
   summary: renderPerformance.summary,
   method: renderPerformance.method + " " + renderPerformance.limits,
   source:
-    "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/after-effects-render/README.md",
-  gradeNotes: {
-    HyperFrames:
-      "HyperFrames and EffectCraft used different quality settings and produced files of very different sizes. This comparison covers rendering only, on Linux with an NVIDIA L4.",
-    EffectCraft:
-      "This rendering grade is separate from the Mac test against After Effects.",
-  },
+    "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/after-effects-render-mac/README.md",
   images: [],
   runs: [
     {
       app: "EffectCraft",
       tasks: [
         {
-          task: "Render moving text",
-          ms: [4730, 4697, 4618],
+          task: "Render moving rectangles",
+          ms: [91607, 90306, 95330],
           rounds: [1, 2, 3],
         },
         {
-          task: "Render pictures and video",
-          ms: [4547, 4571, 4571],
+          task: "Render fading titles",
+          ms: [16357, 16458, 16422],
           rounds: [1, 2, 3],
         },
         {
-          task: "Render moving shapes",
-          ms: [6731, 6870, 6808],
+          task: "Render pictures and a clip",
+          ms: [17951, 18059, 17988],
           rounds: [1, 2, 3],
         },
       ],
@@ -55,18 +49,18 @@ export const renderTrial = {
       app: "HyperFrames",
       tasks: [
         {
-          task: "Render moving text",
-          ms: [7986, 8038, 7915],
+          task: "Render moving rectangles",
+          ms: [18801, 18295, 18713],
           rounds: [1, 2, 3],
         },
         {
-          task: "Render pictures and video",
-          ms: [9276, 9356, 9327],
+          task: "Render fading titles",
+          ms: [5637, 5196, 5538],
           rounds: [1, 2, 3],
         },
         {
-          task: "Render moving shapes",
-          ms: [9584, 9630, 9515],
+          task: "Render pictures and a clip",
+          ms: [9001, 8789, 8961],
           rounds: [1, 2, 3],
         },
       ],

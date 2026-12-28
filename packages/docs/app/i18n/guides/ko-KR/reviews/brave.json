@@ -587,6 +587,14 @@
     "rev:brave:story:can-i-put-my-tabs-down-the-side.clip.alt": {
       "h": "abad0ef979fa",
       "t": "로컬 Harbor picnic notes 페이지에서 가로 탭을 보여주는 Brave 1.101.68로, Vertical Tabs를 켜면 사이드바에 Studio schedule과 Reading list 탭이 나타나고, 끄면 가로 탭으로 복원됩니다"
+    },
+    "rev:brave:story:can-i-bring-everything-from-chrome.b[3].img[0].alt": {
+      "h": "1fe94c6ac4aa",
+      "t": "Linux Brave에서 샘플 Google Chrome Fieldnotes 프로필을 위한 Import bookmarks and settings 대화상자가 열려 있고 Cancel 및 Import 버튼 옆에 Browsing history, Favorites/Bookmarks, Extensions가 체크되어 있으며 옵션만 표시되고 Cancel이 클릭되어 가져오기는 완료되지 않았습니다"
+    },
+    "rev:brave:story:can-i-bring-everything-from-chrome.b[3].img[0].detail": {
+      "h": "64759ebf5596",
+      "t": "가져오기 옵션"
     }
   }
 }

@@ -397,24 +397,24 @@
       "t": "GitHub，2026，关于 Linux"
     },
     "rev:hyperframes:perf": {
-      "h": "050b70189613",
-      "t": "在 Linux 上使用 NVIDIA L4 进行的另一次渲染测试中，EffectCraft 每段视频用 4.6 到 6.8 秒完成。HyperFrames 用了 8 到 9.6 秒。每款应用都使用各自的默认质量，所以文件大小差异很大。带图片的那段视频在 EffectCraft 中为 9.2 MB，在 HyperFrames 中为 3.4 MB。"
+      "h": "15ec06cd865e",
+      "t": "**在 Mac 上，HyperFrames 渲染这些视频的速度约为 EffectCraft 网页版的两到五倍。**HyperFrames 用时 5.5 到 19 秒，EffectCraft 用时 16 到 92 秒。"
     },
     "rev:hyperframes:perfText.summary": {
-      "h": "050b70189613",
-      "t": "在 Linux 上使用 NVIDIA L4 进行的另一次渲染测试中，EffectCraft 每段视频用 4.6 到 6.8 秒完成。HyperFrames 用了 8 到 9.6 秒。每款应用都使用各自的默认质量，所以文件大小差异很大。带图片的那段视频在 EffectCraft 中为 9.2 MB，在 HyperFrames 中为 3.4 MB。"
+      "h": "15ec06cd865e",
+      "t": "**在 Mac 上，HyperFrames 渲染这些视频的速度约为 EffectCraft 网页版的两到五倍。**HyperFrames 用时 5.5 到 19 秒，EffectCraft 用时 16 到 92 秒。"
     },
     "rev:hyperframes:perfText.scope": {
-      "h": "8fec63f40577",
-      "t": "每项任务三轮的中位数 · Linux · 2026年12月27日"
+      "h": "d63962c323e7",
+      "t": "每项任务三轮的中位数 · Mac · 2026年12月27日"
     },
     "rev:hyperframes:perfText.method": {
-      "h": "50b4e7b474b3",
-      "t": "我们在每个应用中构建了相同的三个十秒无声场景。我们从启动进程计时，直到最后一次写入 H.264 文件为止。我们交替决定哪个应用先运行，从 EffectCraft 开始。全部 18 段视频都包含 250 帧，分辨率为 1920 × 1080，每秒 25 帧。EffectCraft 为文字选择处理器，为其他两项任务选择显卡。"
+      "h": "51519cc4eb2f",
+      "t": "我们为两款应用搭建了相同的三个 12 秒无声场景：大量移动的彩色矩形、三个淡入的标题，以及两张图片加一段视频素材。每款应用都在同一台搭载 M4 芯片、16 GB 内存、运行 macOS 27.2 的 Mac 上，保存了 1920 × 1080、每秒 25 帧、共 300 帧的 ProRes 422 HQ 视频。我们使用 HyperFrames 命令行工具 0.10.42，以及在 Chrome 159.0.8154.113 中运行的 EffectCraft 网页版 0.26.0。EffectCraft 从点击 Render 开始计时，HyperFrames 从渲染命令启动开始计时，两者都在视频文件写完时结束。我们交替决定先运行哪款应用，第一轮从 EffectCraft 开始。"
     },
     "rev:hyperframes:perfText.limits": {
-      "h": "f930884a7127",
-      "t": "这些评分只涵盖渲染。EffectCraft 与 After Effects 对比的评分来自另一次 Mac 测试。"
+      "h": "21838c3c00d7",
+      "t": "这些评级只涉及渲染，不包括预览或剪辑。EffectCraft 相对 After Effects 的评级来自另一项测试。在配备 NVIDIA L4 显卡的 Linux 上渲染其他场景时，EffectCraft 更快。"
     },
     "rev:hyperframes:perfText.evidence": {
       "h": "807d499e54d6",

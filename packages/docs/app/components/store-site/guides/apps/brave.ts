@@ -162,6 +162,18 @@ export const brave: AppGuide = {
             "You can keep Chrome installed alongside Brave while you switch.",
           ],
         },
+        {
+          images: [
+            {
+              label: "Brave (Linux)",
+              detail: "Import options",
+              src: "/store-preview/guides/google-chrome/brave-import-chrome.webp?v=9d1a025398",
+              alt: "Brave on Linux with the Import bookmarks and settings dialog open for a sample Google Chrome Fieldnotes profile, with Browsing history, Favorites/Bookmarks and Extensions checked beside the Cancel and Import buttons, options shown only with Cancel clicked and no import completed",
+              width: 1536,
+              height: 1017,
+            },
+          ],
+        },
       ],
     },
     {

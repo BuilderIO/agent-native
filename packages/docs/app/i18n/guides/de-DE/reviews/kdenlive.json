@@ -77,8 +77,8 @@
       "t": "**Für gemeinsame Projekte eignet es sich schlecht.** Unsere Premiere-Pro-Projekte ließen sich in Kdenlive nicht öffnen, und keine der Timelines, die wir zwischen den beiden Programmen übertragen haben, kam intakt zurück. Auch bei Kdenlive-eigenen Timelines können Titel und Farben in anderen Editoren verloren gehen."
     },
     "rev:kdenlive:v.bad[2]": {
-      "h": "52d094256439",
-      "t": "**Zwei der cleversten Werkzeuge müssen erst eingerichtet werden.** Bevor Kdenlive Sprache in Untertitel umwandeln oder eine Person aus einer Aufnahme ausschneiden kann, müssen Sie Python, ein kostenloses Programmiertool, installieren und anschließend weitere Dateien herunterladen. Auf dem Mac müssen Sie selbst herausfinden, wie Sie Python einrichten."
+      "h": "7e6126a15a3c",
+      "t": "**Automatische Untertitel und Freistellungen erfordern zusätzliche Einrichtung.** Beide nutzen Python 3. Laden Sie ein Sprachmodell für Untertitel und ein Objekterkennungsmodell für Freistellungen herunter."
     },
     "rev:kdenlive:win.alt": {
       "h": "e4c5037343b6",
@@ -117,8 +117,8 @@
       "t": "Die meisten Einträge in der Funktionstabelle stammen aus dem Kdenlive-Handbuch 26.12 sowie von Seiten von Adobe oder Frame.io und verlinken jeweils auf ihre Quelle. Wir haben nicht tagelang mit Kdenlive geschnitten. Wir haben fertige Kurzfilme geöffnet, einzelne Schnitte verschoben und auf einem Mac die Farbräder und Scopes, die Untertitelspur und fertige Timelines angesehen."
     },
     "rev:kdenlive:method[4][0]": {
-      "h": "d74847d1a176",
-      "t": "Die Sprachuntertitel, Object Mask, Multicam und Sicherungen haben wir nicht selbst ausprobiert. Wir haben 20 verschiedene Timelines mit öffentlichen Videoclips geplant und per Skript erstellt."
+      "h": "de0babbdbeb4",
+      "t": "Wir haben Object Mask in Kdenlive 26.12.0 auf einem Mac aktiviert. Das Modell-Installationsprogramm stoppte bei „opencv-python required“. Ein erneuter Versuch schloss die Einrichtung nicht ab. Sprachuntertitel, Multicam und Sicherungen haben wir nicht ausprobiert. Wir haben 20 verschiedene Timelines mit öffentlichen Videoclips geplant und per Skript erstellt."
     },
     "rev:kdenlive:method[5][0]": {
       "h": "ffc882595843",
@@ -285,8 +285,8 @@
       "t": "**Sie sehen jeden Untertitel passend zum Filmmaterial angeordnet.** Wählen Sie einen aus, dann werden Text und Timing neben der Timeline geöffnet und können direkt bearbeitet werden."
     },
     "rev:kdenlive:story:can-kdenlive-add-captions-for-you.b[4].t[0]": {
-      "h": "eb059481030a",
-      "t": "**Erwarten Sie auf einem Mac, die Einrichtung selbst nachschlagen zu müssen.** Sie brauchen Python und ein Sprachmodell, und Kdenlives Python-Schritte decken nur Windows und Linux ab. Premiere Pro kann Sprache ebenfalls transkribieren, aber Sie müssen einige Wörter korrigieren."
+      "h": "9d15d9abf919",
+      "t": "**Richten Sie zuerst Python 3 ein und laden Sie ein Sprachmodell herunter.** Premiere Pro kann Sprache ebenfalls transkribieren, aber Sie müssen einige Wörter korrigieren."
     },
     "rev:kdenlive:story:can-kdenlive-add-captions-for-you.credit[0]": {
       "h": "1e549c5316aa",
@@ -381,16 +381,16 @@
       "t": "Kann Kdenlive eine Person ohne Greenscreen freistellen?"
     },
     "rev:kdenlive:story:can-kdenlive-cut-out-a-person-without-a-green-screen.b[0].t[0]": {
-      "h": "49b5d982b09d",
-      "t": "**Ja, mit einem Tool namens Object Mask.** Sie klicken die Person an oder zeichnen eine Box um sie, und Kdenlive erstellt eine Maske für diesen Teil des Clips. Wir haben es nicht getestet."
+      "h": "2870e5f181b2",
+      "t": "**Ja, mit einem Tool namens Object Mask.** Klicken Sie die Person an oder ziehen Sie einen Rahmen um sie, um den zu maskierenden Bereich auszuwählen."
     },
     "rev:kdenlive:story:can-kdenlive-cut-out-a-person-without-a-green-screen.b[1].t[0]": {
       "h": "370694f2b441",
       "t": "Du kannst einen übersehenen Bereich hinzufügen oder einen auslassen, bevor du die Maske erstellst. Wenn du einen Greenscreen hast, gibt es dafür eigene Werkzeuge."
     },
     "rev:kdenlive:story:can-kdenlive-cut-out-a-person-without-a-green-screen.b[2].t[0]": {
-      "h": "2e7d3f617878",
-      "t": "**Der Haken ist die Einrichtung.** Wie die Untertitel erfordert es zuerst Python und einen zusätzlichen Download, und für den Mac gibt es keine Python-Anleitung."
+      "h": "7e5ae47c7882",
+      "t": "**Installieren Sie zuerst Python 3 und ein Objekterkennungsmodell.** Wir konnten die Einrichtung von Object Mask auf einem Mac nicht abschließen und haben daher keine fertige Freistellung gesehen."
     },
     "rev:kdenlive:story:can-kdenlive-cut-out-a-person-without-a-green-screen.b[3].t[0]": {
       "h": "db464b947f86",
@@ -485,16 +485,16 @@
       "t": "Mit Kdenlive können Sie eine Sequenz als Clip in einer anderen Sequenz verwenden."
     },
     "rev:kdenlive:note:captions": {
-      "h": "e94373e91924",
-      "t": "Premiere Pro hat Sprache transkribiert, einige Korrekturen waren nötig. Für Kdenlive brauchen Sie zunächst Python und ein Sprachmodell. Eine Anleitung zur Python-Einrichtung gibt es nur für Windows und Linux."
+      "h": "6556eb2519cd",
+      "t": "Premiere Pro hat Sprache transkribiert, einige Korrekturen waren nötig. Kdenlive benötigt zuerst Python 3 und ein Sprachmodell."
     },
     "rev:kdenlive:note:steady": {
       "h": "6b47343cc7f6",
       "t": "Kdenlive bietet den Befehl „Stabilize“. Wir haben ihn nicht an verwackeltem Filmmaterial getestet."
     },
     "rev:kdenlive:note:cutout": {
-      "h": "dcc0ddda7443",
-      "t": "Premiere Pro hat eine Person in einem einzelnen Bild umrissen. Die Verfolgung haben wir nicht getestet. Für Kdenlives Object Mask brauchen Sie Python und einen separaten Download."
+      "h": "eaefb456b573",
+      "t": "Premiere Pro hat eine Person in einem einzelnen Bild umrissen. Die Verfolgung haben wir nicht getestet. Kdenlives Object Mask benötigt Python 3 und ein Objekterkennungsmodell."
     },
     "rev:kdenlive:note:mixer": {
       "h": "194c5cdc06db",

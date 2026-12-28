@@ -77,8 +77,8 @@
       "t": "**它不适合协作项目。** Kdenlive 无法打开我们的 Premiere Pro 项目，我们在两款软件之间传递的时间线也没有一条能完整还原。Kdenlive 自己的时间线在其他编辑器中也可能丢失标题和颜色。"
     },
     "rev:kdenlive:v.bad[2]": {
-      "h": "52d094256439",
-      "t": "**它最巧妙的两项工具都需要先设置。** Kdenlive 要将语音转换成字幕或从画面中抠出人物，你得先安装 Python 这款免费编程工具，再下载额外内容。在 Mac 上，Python 部分需要你自己摸索。"
+      "h": "7e6126a15a3c",
+      "t": "**自动字幕和抠像需要额外配置。**两者都使用 Python 3。字幕需要下载语音模型，抠像需要下载物体检测模型。"
     },
     "rev:kdenlive:win.alt": {
       "h": "e4c5037343b6",
@@ -117,8 +117,8 @@
       "t": "功能表中的大多数条目来自 Kdenlive 26.12 手册，以及 Adobe 或 Frame.io 的网页，每项都附有来源链接。我们还没有在 Kdenlive 中连续剪辑很长时间。我们在 Mac 上打开过完成的短片、移动过单个剪辑，也查看过色轮、示波器、字幕轨道和完成的时间线。"
     },
     "rev:kdenlive:method[4][0]": {
-      "h": "d74847d1a176",
-      "t": "我们没有亲自试用语音字幕、Object Mask、多机位或备份功能。我们使用公开的视频片段，通过脚本规划并制作了 20 条不同的时间线。"
+      "h": "de0babbdbeb4",
+      "t": "我们在 Mac 上的 Kdenlive 26.12.0 中开启了 Object Mask。模型安装程序停在了“opencv-python required”。重试后仍未完成配置。我们没有试用语音字幕、多机位或备份功能。我们使用公开的视频片段，通过脚本规划并制作了 20 条不同的时间线。"
     },
     "rev:kdenlive:method[5][0]": {
       "h": "ffc882595843",
@@ -285,8 +285,8 @@
       "t": "**你可以看到每条字幕与素材的对应位置。** 选中一条字幕后，它的文字和时间会显示在时间线旁边，方便修改。"
     },
     "rev:kdenlive:story:can-kdenlive-add-captions-for-you.b[4].t[0]": {
-      "h": "eb059481030a",
-      "t": "**在 Mac 上，请预备自行查找设置方法。**你需要 Python 和一个语音模型，而 Kdenlive 的 Python 步骤只涵盖 Windows 和 Linux。Premiere Pro 也能转录语音，不过你要校正一些词语。"
+      "h": "9d15d9abf919",
+      "t": "**请先配置 Python 3 并下载语音模型。** Premiere Pro 也能转录语音，不过你需要校正一些词语。"
     },
     "rev:kdenlive:story:can-kdenlive-add-captions-for-you.credit[0]": {
       "h": "1e549c5316aa",
@@ -381,16 +381,16 @@
       "t": "Kdenlive 不用绿幕也能抠出人物吗？"
     },
     "rev:kdenlive:story:can-kdenlive-cut-out-a-person-without-a-green-screen.b[0].t[0]": {
-      "h": "49b5d982b09d",
-      "t": "**可以，使用名为 Object Mask 的工具。** 你点击人物或在人物周围画一个框，Kdenlive 就会为片段的该部分生成遮罩。我们没有试过。"
+      "h": "2870e5f181b2",
+      "t": "**可以，使用名为 Object Mask 的工具。**点击人物或在人物周围画框，即可选中需要生成遮罩的区域。"
     },
     "rev:kdenlive:story:can-kdenlive-cut-out-a-person-without-a-green-screen.b[1].t[0]": {
       "h": "370694f2b441",
       "t": "在生成遮罩前，你可以补选遗漏的部分或排除多余区域。如果你确实有绿幕，软件也提供了专门的绿幕工具。"
     },
     "rev:kdenlive:story:can-kdenlive-cut-out-a-person-without-a-green-screen.b[2].t[0]": {
-      "h": "2e7d3f617878",
-      "t": "**美中不足的是配置过程。**和字幕功能一样，它需要先安装 Python 并额外下载组件，而且目前没有针对 Mac 的 Python 配置步骤。"
+      "h": "7e5ae47c7882",
+      "t": "**请先安装 Python 3 和物体检测模型。**我们在 Mac 上未能完成 Object Mask 的配置，因此尚未看到成品抠像效果。"
     },
     "rev:kdenlive:story:can-kdenlive-cut-out-a-person-without-a-green-screen.b[3].t[0]": {
       "h": "db464b947f86",
@@ -485,16 +485,16 @@
       "t": "Kdenlive 可以把一个序列作为片段放进另一个序列中。"
     },
     "rev:kdenlive:note:captions": {
-      "h": "e94373e91924",
-      "t": "Premiere Pro 转录了语音，但需要做一些修正。Kdenlive 需要先安装 Python 和语音模型，而 Python 安装步骤只适用于 Windows 和 Linux。"
+      "h": "6556eb2519cd",
+      "t": "Premiere Pro 转录了语音，但需要做一些修正。Kdenlive 需要先配置 Python 3 和语音模型。"
     },
     "rev:kdenlive:note:steady": {
       "h": "6b47343cc7f6",
       "t": "Kdenlive 有一个 Stabilize 命令。我们还没在抖动画面上测试过。"
     },
     "rev:kdenlive:note:cutout": {
-      "h": "dcc0ddda7443",
-      "t": "Premiere Pro 在一帧画面中勾勒出了人物轮廓。我们没有测试跟踪功能。Kdenlive 的 Object Mask 需要 Python 和单独下载的内容。"
+      "h": "eaefb456b573",
+      "t": "Premiere Pro 在一帧画面中勾勒出了人物轮廓。我们没有测试跟踪功能。Kdenlive 的 Object Mask 需要 Python 3 和物体检测模型。"
     },
     "rev:kdenlive:note:mixer": {
       "h": "194c5cdc06db",

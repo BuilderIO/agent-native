@@ -587,6 +587,14 @@
     "rev:brave:story:can-i-put-my-tabs-down-the-side.clip.alt": {
       "h": "abad0ef979fa",
       "t": "ローカルの Harbor picnic notes ページで横タブを表示する Brave 1.101.68 で、Vertical Tabs をオンにするとサイドバーに Studio schedule と Reading list のタブが表示され、オフに戻すと横タブに戻ります"
+    },
+    "rev:brave:story:can-i-bring-everything-from-chrome.b[3].img[0].alt": {
+      "h": "1fe94c6ac4aa",
+      "t": "Linux 版 Brave でサンプル Google Chrome Fieldnotes プロファイル向けに Import bookmarks and settings ダイアログが開いており、Cancel と Import ボタンの横で Browsing history、Favorites/Bookmarks、Extensions がチェックされていて、オプション表示のみで Cancel がクリックされ、インポートは完了していません"
+    },
+    "rev:brave:story:can-i-bring-everything-from-chrome.b[3].img[0].detail": {
+      "h": "64759ebf5596",
+      "t": "インポートオプション"
     }
   }
 }
