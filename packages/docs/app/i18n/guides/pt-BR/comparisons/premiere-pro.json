@@ -1011,6 +1011,18 @@
     "cmp:premiere-pro:add[0].img[0].cap": {
       "h": "80a4617a2194",
       "t": "DaVinci Resolve 21.2.2 com a mesma edição, exceto por cortes secos em vez de fusões, sem títulos de abertura ou encerramento (apenas o título de duas linhas sobre a cachoeira) e com a cor ajustada apenas aproximadamente."
+    },
+    "cmp:premiere-pro:qa[5][0]": {
+      "h": "41b7f79bce02",
+      "t": "Posso combinar narração, um título transparente e um pôster de outros aplicativos?"
+    },
+    "cmp:premiere-pro:qa[5][1]": {
+      "h": "8fd924fac205",
+      "t": "**Sim. Defina o projeto do Kdenlive para 30 fps primeiro.** Ele permaneceu em 25 fps após a importação até mudarmos. Kdenlive, Shotcut, a edição web do FilmCraft e o DaVinci Resolve combinaram um vídeo, um WAV, um título transparente e um pôster PNG em um vídeo 1080p reproduzível de 15 segundos. O título continuou transparente e a narração continuou sincronizada. O Kdenlive adicionou um quadro.\n\n**Verifique o nível da voz.** Uma narração mono pode ficar 3 dB mais baixa. Kdenlive e Shotcut reduziram o nível quando a adicionamos a um projeto estéreo. No nosso teste com o Craft, a exportação do SoundCraft já estava mais baixa. FilmCraft e Resolve mantiveram os níveis dos arquivos estéreo recebidos.\n\nMedimos os arquivos. Ninguém ouviu o som. Não havia música. O Shotcut abriu um projeto preparado, então não verificamos avisos de importação individuais. O FilmCraft rodou no Chrome. Usamos o console de scripts e a página Deliver do Resolve."
+    },
+    "cmp:premiere-pro:qa[5][2]": {
+      "h": "fcb70cc4b132",
+      "t": "Arquivos, níveis e configurações de exportação"
     }
   }
 }

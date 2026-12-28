@@ -537,8 +537,8 @@
       "t": "哪款应用可以导出透明背景的标题？"
     },
     "cmp:after-effects:qa[3][1]": {
-      "h": "0134a80d8473",
-      "t": "**三款都能。** 在 EffectCraft 中，隐藏背景图层并导出 ProRes 4444；这在 Mac 命令行中可行，不过我们尚未在 Get 安装的版本中试用。\n\n在 HyperFrames 中，留空背景，导出供视频编辑器使用的 MOV 或供网页使用的 WebM。\n\n如果你需要透明通道，请使用这些格式代替标准 H.264 MP4。"
+      "h": "f91ce8761aa9",
+      "t": "**三款都能。** 在 EffectCraft 中，隐藏背景图层并导出 ProRes 4444；这在 Mac 命令行中可行，不过我们尚未在 Get 安装的版本中试用。\n\n在 HyperFrames 中，留空背景，导出供视频编辑器使用的 MOV 或供网页使用的 WebM。\n\n在 Kdenlive 和 Shotcut 中，视频透过我们的 HyperFrames 标题的透明部分显示了出来；在 FilmCraft 网页版中，视频也透过我们的 EffectCraft 标题显示了出来。如果你需要透明通道，请使用这些格式代替标准 H.264 MP4。"
     },
     "cmp:after-effects:qa[3][2]": {
       "h": "33d427a3b2a4",

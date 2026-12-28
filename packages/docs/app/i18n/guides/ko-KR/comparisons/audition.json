@@ -621,8 +621,8 @@
       "t": "Audacity와 SoundCraft를 함께 사용할 수 있나요?"
     },
     "cmp:audition:qa[3][1]": {
-      "h": "dcab17dc468b",
-      "t": "**네, 함께 사용하면 좋습니다.** Audacity에서 각 목소리를 정리하고 WAV로 내보낸 다음 SoundCraft에서 믹싱하세요."
+      "h": "8ad9924cdcc6",
+      "t": "**네, 함께 사용하면 좋습니다.** Audacity에서 각 목소리를 정리하고 WAV로 내보낸 다음 SoundCraft에서 믹싱하세요. 음악을 추가하기 전에 목소리 레벨을 확인하세요. SoundCraft WAV는 채널당 이미 모노 녹음보다 3 dB 작았고, FilmCraft도 그 레벨을 유지했습니다."
     },
     "cmp:audition:qa[3][2]": {
       "h": "f6036521f1d0",

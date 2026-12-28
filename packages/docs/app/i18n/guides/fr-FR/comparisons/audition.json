@@ -621,8 +621,8 @@
       "t": "Puis-je utiliser Audacity et SoundCraft ensemble ?"
     },
     "cmp:audition:qa[3][1]": {
-      "h": "dcab17dc468b",
-      "t": "**Oui, et c’est une bonne combinaison.** Nettoyez chaque voix dans Audacity, exportez-la en WAV, puis faites le mixage dans SoundCraft."
+      "h": "8ad9924cdcc6",
+      "t": "**Oui, et c’est une bonne combinaison.** Nettoyez chaque voix dans Audacity, exportez-la en WAV, puis faites le mixage dans SoundCraft. Vérifiez le niveau de la voix avant d’ajouter de la musique. Notre WAV SoundCraft était déjà plus bas de 3 dB par canal que l’enregistrement mono, et FilmCraft a conservé ce niveau."
     },
     "cmp:audition:qa[3][2]": {
       "h": "f6036521f1d0",

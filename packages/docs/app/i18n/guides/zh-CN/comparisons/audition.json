@@ -621,8 +621,8 @@
       "t": "我可以同时使用 Audacity 和 SoundCraft 吗？"
     },
     "cmp:audition:qa[3][1]": {
-      "h": "dcab17dc468b",
-      "t": "**可以，而且搭配起来很合适。**在 Audacity 中清理每段人声，导出为 WAV，然后在 SoundCraft 中混音。"
+      "h": "8ad9924cdcc6",
+      "t": "**可以，而且搭配起来很合适。**在 Audacity 中清理每段人声，导出为 WAV，然后在 SoundCraft 中混音。添加音乐前请先检查人声音量。我们的 SoundCraft WAV 每个声道原本就比单声道录音低 3 dB，而 FilmCraft 保留了这个音量。"
     },
     "cmp:audition:qa[3][2]": {
       "h": "f6036521f1d0",

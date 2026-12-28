@@ -537,8 +537,8 @@
       "t": "투명 배경으로 제목을 내보낼 수 있는 앱은 무엇인가요?"
     },
     "cmp:after-effects:qa[3][1]": {
-      "h": "0134a80d8473",
-      "t": "**세 가지 모두 가능합니다.** EffectCraft에서는 배경 레이어를 숨기고 ProRes 4444로 내보내세요. Mac 명령줄에서는 작동했지만 Get이 설치하는 에디션에서는 시험하지 않았습니다.\n\nHyperFrames에서는 배경을 비워 두고 비디오 편집기용으로 MOV를, 웹 페이지용으로 WebM을 내보내세요.\n\n투명도가 필요하면 표준 H.264 MP4 대신 그런 형식을 사용하세요."
+      "h": "f91ce8761aa9",
+      "t": "**세 가지 모두 가능합니다.** EffectCraft에서는 배경 레이어를 숨기고 ProRes 4444로 내보내세요. Mac 명령줄에서는 작동했지만 Get이 설치하는 에디션에서는 시험하지 않았습니다.\n\nHyperFrames에서는 배경을 비워 두고 비디오 편집기용으로 MOV를, 웹 페이지용으로 WebM을 내보내세요.\n\nKdenlive와 Shotcut에서는 HyperFrames 타이틀의 투명한 부분을 통해, FilmCraft 웹 에디션에서는 EffectCraft 타이틀을 통해 영상이 비쳐 보였습니다. 투명도가 필요하면 표준 H.264 MP4 대신 그런 형식을 사용하세요."
     },
     "cmp:after-effects:qa[3][2]": {
       "h": "33d427a3b2a4",
