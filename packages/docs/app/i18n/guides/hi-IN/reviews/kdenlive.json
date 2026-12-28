@@ -639,6 +639,10 @@
     "rev:kdenlive:story:can-you-trust-kdenlive-with-an-important-project.clip.alt": {
       "h": "aa3f26cf1702",
       "t": "वीडियो ट्रैक V1 पर तीन डेमो क्लिप के साथ Kdenlive जहाँ बीच वाले क्लिप को हटाने से टाइमलाइन पर खुला गैप रह जाता है, फिर Undo दबाने से क्लिप बहाल हो जाती है और टाइमलाइन की शुरुआत पर वापस आ जाता है"
+    },
+    "rev:kdenlive:story:can-kdenlive-do-serious-color-work.clip.alt": {
+      "h": "5273dbd57281",
+      "t": "Kdenlive के Lift/Gamma/Gain effect में Gamma color wheel को खींचने से synthetic preview clip गर्म magenta की ओर खिसकता है और फिर smoothly neutral पर लौट आता है"
     }
   }
 }

@@ -639,6 +639,10 @@
     "rev:kdenlive:story:can-you-trust-kdenlive-with-an-important-project.clip.alt": {
       "h": "aa3f26cf1702",
       "t": "비디오 트랙 V1에 나란히 있는 데모 클립 세 개가 있는 Kdenlive에서 가운데 클립을 삭제하면 타임라인에 빈 공간이 남고, Undo를 누르면 클립이 복원되며 타임라인 시작으로 돌아갑니다"
+    },
+    "rev:kdenlive:story:can-kdenlive-do-serious-color-work.clip.alt": {
+      "h": "5273dbd57281",
+      "t": "Kdenlive의 Lift/Gamma/Gain 효과에서 Gamma 색상 휠을 드래그하면 합성 미리보기 클립이 따뜻한 마젠타 쪽으로 이동했다가 부드럽게 중립으로 돌아옵니다"
     }
   }
 }

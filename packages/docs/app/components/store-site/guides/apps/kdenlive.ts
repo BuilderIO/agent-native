@@ -1,6 +1,7 @@
 import {
   clipSlide,
   kdenliveCaptions,
+  kdenliveColorWheels,
   kdenlivePlay,
   kdenliveTimelineEdit,
 } from "../clips";
@@ -326,6 +327,7 @@ export const kdenlive: AppGuide = {
           ],
         },
       ],
+      clip: kdenliveColorWheels,
       credit: [...creditParts([works.fjords, works.macleod])],
     },
     {
