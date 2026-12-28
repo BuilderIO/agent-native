@@ -69,6 +69,23 @@ it("reuses canonical preparation for unchanged screen content", () => {
   expect(second).toBe(first);
 });
 
+it("does not scan an unchanged screen again", () => {
+  const content =
+    '<main data-agent-native-node-id="screen" data-an-primitive="text">Text</main>';
+  const prepare = () =>
+    prepareCanonicalSourceContent(content, {
+      fileId: "unscanned-screen",
+      fileType: "html",
+    });
+  const first = prepare();
+  const includes = vi.spyOn(String.prototype, "includes");
+  const second = prepare();
+  const scans = includes.mock.calls.length;
+  includes.mockRestore();
+  expect(second).toBe(first);
+  expect(scans).toBe(0);
+});
+
 it("keeps an oversized unchanged screen cached", () => {
   const content = `<main data-agent-native-node-id="screen">${" ".repeat(256 * 1024)}<button data-agent-native-node-id="cta">Continue</button></main>`;
 
@@ -308,6 +325,12 @@ it("stores the original URL of an image the canvas showed resized", () => {
         fileType: "html",
       }).changed,
     ).toBe(false);
+    expect(
+      prepareCanonicalSourceContent(fromFrame, {
+        fileId: "screen-resized-authored",
+        fileType: "html",
+      }),
+    ).toMatchObject({ content: authored, changed: true });
   } finally {
     vi.unstubAllGlobals();
   }

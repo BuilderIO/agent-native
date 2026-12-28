@@ -2343,6 +2343,8 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     return !!cloneRoot && !isSourceOwned(cloneRoot);
   }
 
+  var documentTemplates = document.getElementsByTagName("template");
+
   function repeatTemplateOwning(
     node: Element,
     templateSiblingsByParent?: WeakMap<Element, Element[]>,
@@ -2369,6 +2371,11 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
         templateSiblingsByParent.set(parent, cachedSiblings);
       }
       siblings = cachedSiblings;
+    } else if (
+      documentTemplates.length < parent.children.length &&
+      parent.getRootNode() === document
+    ) {
+      siblings = documentTemplates;
     } else {
       siblings = parent.children;
     }
@@ -2376,6 +2383,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       var sib = siblings[i];
       if (
         sib === node ||
+        sib.parentElement !== parent ||
         !sib.tagName ||
         (!memoizedTemplateSiblings && sib.tagName.toLowerCase() !== "template")
       ) {
@@ -5281,13 +5289,12 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       }
     ).computedStyleMap;
     if (typeof computedStyleMap !== "function") return undefined;
-    var map = computedStyleMap.call(el);
     var styles: Record<string, string> = {};
     ["width", "height"].forEach(function (property) {
-      var value = map.get(property);
-      if (value == null) return;
-      var cssText = String(value).trim();
-      if (cssText) styles[property] = cssText;
+      var typed = typedStyleValue(el, property);
+      if (typed.status === "available" && typed.value) {
+        styles[property] = typed.value;
+      }
     });
     return styles;
   }
@@ -5421,12 +5428,9 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     side: string,
     computedValue: string,
   ): boolean {
-    var typedElement = el as Element & {
-      computedStyleMap?: () => StylePropertyMap;
-    };
-    if (typeof typedElement.computedStyleMap === "function") {
-      var typedValue = typedElement.computedStyleMap().get("margin-" + side);
-      if (String(typedValue).trim().toLowerCase() === "auto") return true;
+    var typed = typedStyleValue(el, "margin-" + side);
+    if (typed.status === "available" && typed.value?.toLowerCase() === "auto") {
+      return true;
     }
     var inlineValue = (el as HTMLElement).style.getPropertyValue(
       "margin-" + side,
@@ -28557,11 +28561,6 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
         shieldOverlay.setPointerCapture(e.pointerId);
       } catch (_err) {}
     }
-    var suppressCrossScreenStartForCtrlReorder =
-      isIgnoreAutoLayoutChord(e) && isFlowReorderCandidate(dragTarget);
-    if (!readOnly && !e.altKey && !suppressCrossScreenStartForCtrlReorder) {
-      postCrossScreenDrag("start", dragTarget, e);
-    }
     var startX = e.clientX;
     var startY = e.clientY;
     var didStartDrag = false;
@@ -28672,9 +28671,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
         resetShieldModifierCycleState();
         return;
       }
-      if (!readOnly && !e.altKey) {
-        postCrossScreenDrag("cancel");
-      }
+      if (activeCrossScreenDeleteRequestId) postCrossScreenDrag("cancel");
       // The label's own click selects its frame.
       if (labeledFrame) return;
       if (ev) stopNativeInteraction(ev);
@@ -31310,6 +31307,31 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       var selectorGroups: unknown[] = Array.isArray(e.data.selectorGroups)
         ? e.data.selectorGroups
         : [];
+      var elementsByNodeIdSelector: Map<string, Element[]> | null = null;
+      function elementsMatching(selector: string): ArrayLike<Element> {
+        if (selectorGroups.length < 2) {
+          return document.querySelectorAll(selector);
+        }
+        if (!elementsByNodeIdSelector) {
+          elementsByNodeIdSelector = new Map();
+          var identified = document.querySelectorAll(
+            "[data-agent-native-node-id]",
+          );
+          for (var k = 0; k < identified.length; k += 1) {
+            var nodeSelector = attributeSelector(
+              identified[k],
+              "data-agent-native-node-id",
+            );
+            var sameId = elementsByNodeIdSelector.get(nodeSelector);
+            if (sameId) sameId.push(identified[k]);
+            else elementsByNodeIdSelector.set(nodeSelector, [identified[k]]);
+          }
+        }
+        return (
+          elementsByNodeIdSelector.get(selector) ||
+          document.querySelectorAll(selector)
+        );
+      }
       selectorGroups.forEach(function (group) {
         var selectors: string[] = [];
         if (Array.isArray(group)) {
@@ -31325,7 +31347,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
         }
         for (var i = 0; i < selectors.length; i += 1) {
           try {
-            var matches = document.querySelectorAll(selectors[i]);
+            var matches = elementsMatching(selectors[i]);
             for (var j = 0; j < matches.length; j += 1) {
               if (!isLayerInteractionBlocked(matches[j])) {
                 passiveTargets.push(matches[j]);
