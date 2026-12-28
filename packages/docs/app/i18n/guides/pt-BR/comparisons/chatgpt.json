@@ -697,84 +697,36 @@
       "t": "Ainda não testável"
     },
     "orig:chatgpt:perf.summary": {
-      "h": "c156c9d7ca94",
-      "t": "Em quanto tempo você pode começar a digitar, trocar entre conversas longas ou colar um relatório longo? É isso que a nota de velocidade cobre. Ela não diz nada sobre quanto tempo a IA leva para responder. O servidor local do Open WebUI já estava rodando quando abrimos o Chrome. Iniciá-lo do zero levou a espera típica para cerca de cinco segundos e meio."
+      "h": "f1cc9587942c",
+      "t": "**O Jan foi o mais rápido ao colar um rascunho longo**, enquanto o Gemini foi de longe o mais lento ao substituí-lo. A abertura pareceu muito parecida nos quatro."
     },
     "orig:chatgpt:perf.scope": {
-      "h": "6364826f3d75",
-      "t": "Mediana de três rodadas por tarefa · Mac · 27 e 28 de dezembro de 2026"
+      "h": "9cf780bb4b92",
+      "t": "Sete rodadas por tarefa · Mac · 28 de dezembro de 2026"
     },
     "orig:chatgpt:perf.method": {
-      "h": "5e37fef19fed",
-      "t": "Em um Mac M4 executando macOS 27.2.1, alternamos o Open WebUI 0.14.3 no Chrome 161 e o Jan 0.8.8 no desktop, começando com o Open WebUI. Cronometramos a inicialização até o editor aceitar um caractere. De uma biblioteca de 2,000 chats, abrimos um chat com 600 mensagens e 300 tabelas e depois alternamos para outro com 300 blocos de código e uma tabela de 512 linhas. Para cada chat, paramos quando sua última linha apareceu. Usamos as mesmas conversas sintéticas em um Mac e tomamos o tempo do meio de três execuções. Em 28 de dezembro, cronometramos mais três tarefas em um Mac M4 com 16 GB de memória e macOS 26.7, alternando o Open WebUI 0.14.3 no Chrome 161 e o Jan 0.8.8. Com 2.000 conversas salvas, medimos da abertura até aparecerem uma letra digitada e a lista de conversas. Depois colamos um relatório de 30.000 linhas na caixa de mensagem e substituímos esse rascunho por outro relatório de 30.000 linhas. Conferimos cada rascunho por inteiro. O Open WebUI foi mais rápido ao abrir uma conversa longa, trocar de conversa e abrir com a lista visível. O Jan foi mais rápido ao abrir e digitar, colar e substituir."
+      "h": "f1951b9878f8",
+      "t": "Testamos ChatGPT, Open WebUI 0.14.3, Jan 0.8.8 e Gemini em uma única sessão em um Mac M4 com 16 GB de memória e macOS 26.6.2. Os três apps web rodaram no Chrome 159. ChatGPT e Gemini estavam sem login e eram carregados pela internet. O servidor local do Open WebUI já estava em execução, com o login desativado. O Jan rodou como app de desktop. Nenhum app tinha conversas salvas, e não enviamos nada a uma IA. Pressionamos teclas de verdade, gravamos a tela e paramos cada cronômetro quando aparecia a próxima letra digitada. A abertura começava com o app totalmente fechado e inclui a inicialização do Chrome nos apps web. Colamos um registro de 28.900 caracteres e 14.402 linhas, substituímos por um registro revisado e depois limpamos a caixa. Após cada edição, conferimos o rascunho inteiro. O primeiro app mudava a cada rodada."
     },
     "orig:chatgpt:perf.limits": {
-      "h": "5758fe8b7bfd",
-      "t": "A abertura separada do Open WebUI com o servidor interrompido levou de 5.4 a 6.6 segundos. Isso não conta para a nota. O teste com o Jan excluiu ChatGPT e Gemini."
+      "h": "ca636226dc51",
+      "t": "Alguns tempos variaram mais de 15%, por isso fizemos sete rodadas, mantivemos todas e usamos o tempo do meio. O ChatGPT abriu em 0,77 a 1,12 segundo. O Gemini substituiu o rascunho em cerca de 8,2 segundos em três rodadas, 9,2 em uma e 11,5 a 11,9 nas outras três. Jan e Gemini limparam a caixa em cerca de 0,2 segundo, com variação de cerca de 0,03. Não sabemos por que os tempos variaram. Essas tarefas não incluem reabrir conversas salvas nem esperar uma resposta da IA. Em um teste separado em 27 de dezembro, abrir uma conversa salva com 600 mensagens levou cerca de 2,6 segundos no Jan e cerca de 0,09 no Open WebUI. Ele não conta para estas notas."
     },
     "cmp:chatgpt:trial.scope": {
-      "h": "6364826f3d75",
-      "t": "Mediana de três rodadas por tarefa · Mac · 27 e 28 de dezembro de 2026"
+      "h": "9cf780bb4b92",
+      "t": "Sete rodadas por tarefa · Mac · 28 de dezembro de 2026"
     },
     "cmp:chatgpt:trial.summary": {
-      "h": "c156c9d7ca94",
-      "t": "Em quanto tempo você pode começar a digitar, trocar entre conversas longas ou colar um relatório longo? É isso que a nota de velocidade cobre. Ela não diz nada sobre quanto tempo a IA leva para responder. O servidor local do Open WebUI já estava rodando quando abrimos o Chrome. Iniciá-lo do zero levou a espera típica para cerca de cinco segundos e meio."
+      "h": "f1cc9587942c",
+      "t": "**O Jan foi o mais rápido ao colar um rascunho longo**, enquanto o Gemini foi de longe o mais lento ao substituí-lo. A abertura pareceu muito parecida nos quatro."
     },
     "cmp:chatgpt:trial.method": {
-      "h": "20e5b2becff0",
-      "t": "Em um Mac M4 executando macOS 27.2.1, alternamos o Open WebUI 0.14.3 no Chrome 161 e o Jan 0.8.8 no desktop, começando com o Open WebUI. Cronometramos a inicialização até o editor aceitar um caractere. De uma biblioteca de 2,000 chats, abrimos um chat com 600 mensagens e 300 tabelas e depois alternamos para outro com 300 blocos de código e uma tabela de 512 linhas. Para cada chat, paramos quando sua última linha apareceu. Usamos as mesmas conversas sintéticas em um Mac e tomamos o tempo do meio de três execuções. Em 28 de dezembro, cronometramos mais três tarefas em um Mac M4 com 16 GB de memória e macOS 26.7, alternando o Open WebUI 0.14.3 no Chrome 161 e o Jan 0.8.8. Com 2.000 conversas salvas, medimos da abertura até aparecerem uma letra digitada e a lista de conversas. Depois colamos um relatório de 30.000 linhas na caixa de mensagem e substituímos esse rascunho por outro relatório de 30.000 linhas. Conferimos cada rascunho por inteiro. O Open WebUI foi mais rápido ao abrir uma conversa longa, trocar de conversa e abrir com a lista visível. O Jan foi mais rápido ao abrir e digitar, colar e substituir. A inicialização separada do Open WebUI com o servidor parado levou de 5.4 a 6.6 segundos. Ela não conta para a nota. O teste com o Jan excluiu ChatGPT e Gemini."
-    },
-    "cmp:chatgpt:trial.gn[Open WebUI]": {
-      "h": "63589b14e41c",
-      "t": "O servidor local já estava em execução. Estes tempos medem a interface, não as respostas da IA."
-    },
-    "cmp:chatgpt:trial.gn[Jan]": {
-      "h": "90b3c2f04569",
-      "t": "A nota do Jan cobre a inicialização, a abertura de chats salvos e a edição de rascunhos longos. Ela exclui a espera por uma resposta da IA."
+      "h": "525a740baba6",
+      "t": "Testamos ChatGPT, Open WebUI 0.14.3, Jan 0.8.8 e Gemini em uma única sessão em um Mac M4 com 16 GB de memória e macOS 26.6.2. Os três apps web rodaram no Chrome 159. ChatGPT e Gemini estavam sem login e eram carregados pela internet. O servidor local do Open WebUI já estava em execução, com o login desativado. O Jan rodou como app de desktop. Nenhum app tinha conversas salvas, e não enviamos nada a uma IA. Pressionamos teclas de verdade, gravamos a tela e paramos cada cronômetro quando aparecia a próxima letra digitada. A abertura começava com o app totalmente fechado e inclui a inicialização do Chrome nos apps web. Colamos um registro de 28.900 caracteres e 14.402 linhas, substituímos por um registro revisado e depois limpamos a caixa. Após cada edição, conferimos o rascunho inteiro. O primeiro app mudava a cada rodada. Alguns tempos variaram mais de 15%, por isso fizemos sete rodadas, mantivemos todas e usamos o tempo do meio. O ChatGPT abriu em 0,77 a 1,12 segundo. O Gemini substituiu o rascunho em cerca de 8,2 segundos em três rodadas, 9,2 em uma e 11,5 a 11,9 nas outras três. Jan e Gemini limparam a caixa em cerca de 0,2 segundo, com variação de cerca de 0,03. Não sabemos por que os tempos variaram. Essas tarefas não incluem reabrir conversas salvas nem esperar uma resposta da IA. Em um teste separado em 27 de dezembro, abrir uma conversa salva com 600 mensagens levou cerca de 2,6 segundos no Jan e cerca de 0,09 no Open WebUI. Ele não conta para estas notas."
     },
     "orig:chatgpt:perf.evidence": {
       "h": "807d499e54d6",
       "t": "Como cronometramos e todos os resultados"
-    },
-    "cmp:chatgpt:add[0].scope": {
-      "h": "ec97654ec9eb",
-      "t": "Três rodadas por tarefa · Mac · 27 de dezembro de 2026"
-    },
-    "cmp:chatgpt:add[0].summary": {
-      "h": "e1e28917b46f",
-      "t": "O site do ChatGPT sem login ficou pronto para digitar mais cedo, embora os tempos de abertura tenham variado em cerca de um terço. O Open WebUI no mesmo Mac colou um relatório de 10,000 linhas mais de cinco vezes mais rápido e o substituiu mais de três vezes mais rápido. Esses resultados cobrem apenas a redação. Nenhum dos apps enviou o relatório para uma IA."
-    },
-    "cmp:chatgpt:add[0].method": {
-      "h": "9596b372f5f9",
-      "t": "Iniciamos um processo novo do Chrome 161 em um Mac M4 com macOS 26.6.2 e esperamos até poder digitar. O ChatGPT carregou pela internet. O Open WebUI 0.14.3 tinha o login desativado e seu servidor local já estava em execução. Colamos um relatório de 10,000 linhas e depois selecionamos todo o rascunho e o substituímos por um relatório revisado. Esperamos a última linha e conferimos o texto completo em cada vez. Ambos os editores mantiveram o rascunho de 1 MB. Nunca o enviamos nem testamos limites de mensagem. Alternamos qual aplicativo ia primeiro e usamos o tempo do meio entre três tempos."
-    },
-    "cmp:chatgpt:add[0].gn[ChatGPT]": {
-      "h": "824b8bdae9c1",
-      "t": "Esta nota abrange editar um rascunho em comparação com o Open WebUI. O teste de conversas salvas com Jan usou um Mac diferente e tarefas diferentes."
-    },
-    "cmp:chatgpt:add[0].gn[Open WebUI]": {
-      "h": "5ec5824b87f1",
-      "t": "Esta nota cobre a edição de um rascunho em comparação com o ChatGPT. O teste de conversas salvas com o Jan usou outro Mac e outras tarefas."
-    },
-    "cmp:chatgpt:add[1].scope": {
-      "h": "5c96f4389fa9",
-      "t": "Edição de rascunho · Sete rodadas em um Mac · 27 de dezembro de 2026"
-    },
-    "cmp:chatgpt:add[1].summary": {
-      "h": "88c032a21105",
-      "t": "O Gemini abriu um pouco antes e limpou o rascunho mais rápido. Substituir o rascunho foi outra história. O Open WebUI geralmente terminava em menos de meio segundo, enquanto o Gemini precisou de cerca de sete segundos em seis das sete tentativas. Esses são tempos de edição, não tempos de resposta da IA."
-    },
-    "cmp:chatgpt:add[1].method": {
-      "h": "c048eb1b1221",
-      "t": "Usamos o Gemini sem login pela internet e o Open WebUI 0.14.3 no mesmo Mac M4 com seu servidor já em execução. Usamos o Chrome 159. O Gemini sem login cortava os rascunhos em 32,000 caracteres, então usamos o mesmo registro de 28,900 caracteres nos dois apps. Não enviamos nada. Colar levou menos de um segundo nos dois apps pela mediana dos tempos, então substituímos isso por limpar o rascunho. Os tempos de colar do Gemini variaram de 0.30 a 1.41 segundos. Como os tempos variaram, decidimos antes da quarta rodada executar sete rodadas e mantivemos todas elas. Os tempos de abertura do Gemini variaram 59.7%, a substituição variou 105.7% e a limpeza variou 23.6%. Uma substituição levou 0.35 segundos e as outras seis levaram de 6.9 a 7.8 segundos. O Google mostrou três layouts. Não sabemos por que os tempos diferiram."
-    },
-    "cmp:chatgpt:add[1].gn[Gemini]": {
-      "h": "a9b7321cf16e",
-      "t": "Esta nota cobre a edição de rascunhos no site sem login do Gemini em comparação com o Open WebUI rodando no mesmo Mac. Ela não diz nada sobre a rapidez com que as respostas chegam."
-    },
-    "cmp:chatgpt:add[1].gn[Open WebUI]": {
-      "h": "3f5382cf6fac",
-      "t": "A tabela principal usa o teste separado do Open WebUI contra o ChatGPT."
     },
     "cmp:chatgpt:speed[Open WebUI]": {
       "h": "5ec5824b87f1",

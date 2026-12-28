@@ -637,8 +637,8 @@
       "t": "Open WebUI com uma imagem de telescópio anexada a um chat e o rótulo de galeria sugerido pelo modelo"
     },
     "rev:open-webui:perf": {
-      "h": "c156c9d7ca94",
-      "t": "Em quanto tempo você pode começar a digitar, trocar entre conversas longas ou colar um relatório longo? É isso que a nota de velocidade cobre. Ela não diz nada sobre quanto tempo a IA leva para responder. O servidor local do Open WebUI já estava rodando quando abrimos o Chrome. Iniciá-lo do zero levou a espera típica para cerca de cinco segundos e meio."
+      "h": "f1cc9587942c",
+      "t": "**O Jan foi o mais rápido ao colar um rascunho longo**, enquanto o Gemini foi de longe o mais lento ao substituí-lo. A abertura pareceu muito parecida nos quatro."
     },
     "rev:open-webui:story:bring-chats.heading": {
       "h": "052ac4b4189f",

@@ -2070,7 +2070,7 @@ it("keeps unlinked speed tests out of a speed column", () => {
     lucidchart: ["Excalidraw", "Mermaid Live Editor", "drawDB"],
     // oracle-change: All four browsers on the Google Chrome page are now timed in one test.
     // oracle-change: Nextcloud was retimed on Macs and is linked to the Dropbox test through Syncthing.
-    chatgpt: ["Gemini", "Jan"],
+    // oracle-change: ChatGPT’s page now grades all four apps from one session.
     superhuman: ["Thunderbird"],
     outlook: ["MailCraft"],
     loom: ["Cap"],

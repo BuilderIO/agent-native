@@ -637,8 +637,8 @@
       "t": "Open WebUI mit einem Teleskopbild, das an einen Chat angehängt ist, und der vom Modell vorgeschlagenen Galeriebezeichnung"
     },
     "rev:open-webui:perf": {
-      "h": "c156c9d7ca94",
-      "t": "Wie schnell können Sie mit dem Tippen beginnen, zwischen langen Unterhaltungen wechseln oder einen langen Bericht einfügen? Das deckt die Geschwindigkeitsnote ab. Sie sagt nichts darüber aus, wie lange die KI zum Antworten braucht. Der lokale Server von Open WebUI lief bereits, als wir Chrome starteten. Ihn von Grund auf zu starten, brachte die typische Wartezeit auf etwa fünfeinhalb Sekunden."
+      "h": "f1cc9587942c",
+      "t": "**Jan war beim Einfügen eines langen Entwurfs am schnellsten**, während Gemini ihn mit großem Abstand am langsamsten ersetzte. Das Öffnen fühlte sich bei allen vier ähnlich an."
     },
     "rev:open-webui:story:bring-chats.heading": {
       "h": "052ac4b4189f",
