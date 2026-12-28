@@ -241,8 +241,8 @@
       "t": "從 DataGrip 搬到 DBeaver 有多容易？"
     },
     "alt:datagrip:app:dbeaver.rev.qa[0].a": {
-      "h": "e0d1dba09b2e",
-      "t": "**保留你的 DataGrip 專案資料夾。** DBeaver 有文件說明如何從中匯入連線。你需要另外提供密碼和 SSH 金鑰。"
+      "h": "dbf965e2b136",
+      "t": "**DBeaver 可以匯入你的連線。** 你需要重新輸入密碼並重新設定 SSH 通道。我們手動編寫了 DataGrip 專案檔，其中的兩個連線匯入 DBeaver 26.3.1 後都保留了驅動程式、主機、連接埠、資料庫和使用者名稱。"
     },
     "alt:datagrip:app:dbeaver.rev.qa[0].sources[0]": {
       "h": "3761412b9347",
@@ -417,16 +417,16 @@
       "t": "列出重新命名會影響的查詢，再寫出讓兩個結構描述一致的腳本。付費工作需要訂閱。"
     },
     "alt:datagrip:compat.table.row[1].c[0]": {
-      "h": "144d0bf265b7",
-      "t": "SQL 已開啟，匯入已有文件"
+      "h": "6f0fb1508beb",
+      "t": "成功開啟 SQL 檔並匯入兩個連線"
     },
     "alt:datagrip:compat.table.row[1].c[1]": {
       "h": "f3e7615e2f8e",
       "t": "結構差異列出是免費的"
     },
     "alt:datagrip:compat.table.row[1].c[2]": {
-      "h": "20ec07a94166",
-      "t": "連線方面，請匯入 DataGrip 專案資料夾，並**另外提供密碼和 SSH 金鑰**。產生符合綱要的指令碼或比較完整資料表需要 Enterprise 或 Ultimate。"
+      "h": "4bf61722b82c",
+      "t": "**匯入 DataGrip 專案資料夾**，再重新輸入密碼並重新設定 SSH 通道。產生符合綱要的指令碼或比較完整資料表需要 Enterprise 或 Ultimate。"
     },
     "alt:datagrip:compat.table.row[2].c[0]": {
       "h": "f02a9ee342da",
@@ -921,8 +921,8 @@
       "t": "離開 DataGrip 後，我會失去資料嗎？"
     },
     "cmp:datagrip:qa[2][1]": {
-      "h": "78b015edabdf",
-      "t": "**不會。無論您用哪款應用程式開啟，資料都會留在資料庫中。**DBeaver 可以匯入 DataGrip 的連線設定，但不會匯入密碼或 SSH 金鑰，請先準備好這些資料和使用者名稱。您的 SQL 檔案也能在 DBeaver 和 DbGate 中開啟，您可以同時使用這些應用程式，慢慢決定要用哪一款。"
+      "h": "cb74b8011714",
+      "t": "**你的資料仍在資料庫中。** DBeaver 可以匯入連線，但需要重新輸入密碼並重新設定 SSH 通道。DBeaver 和 DbGate 都能開啟你的 SQL 檔，你可以在使用 DataGrip 的同時試用它們。"
     },
     "cmp:datagrip:qa[2][2]": {
       "h": "e5783224508d",

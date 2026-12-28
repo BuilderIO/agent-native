@@ -393,7 +393,7 @@ export const datagrip: GuideData = {
     ],
     [
       "Will I lose my data if I leave DataGrip?",
-      "**No. Your data stays in your database, whichever app you open it with.** DBeaver can import your DataGrip connections, but not passwords or SSH keys, so have those and your user names handy. Your SQL files open in DBeaver and DbGate too, and you can run the apps side by side while you decide.",
+      "**Your data stays in the database.** DBeaver can import your connections. You’ll need to enter passwords and set up SSH tunnels again. Both DBeaver and DbGate open your SQL files, so you can try them alongside DataGrip.",
       "How DBeaver imports connections",
       "https://github.com/dbeaver/dbeaver/wiki/How-to-import-Connections-from-External-Tools",
     ],

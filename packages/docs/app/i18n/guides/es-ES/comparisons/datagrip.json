@@ -241,8 +241,8 @@
       "t": "¿Qué tan fácil es el paso de DataGrip a DBeaver?"
     },
     "alt:datagrip:app:dbeaver.rev.qa[0].a": {
-      "h": "e0d1dba09b2e",
-      "t": "**Conserva tu carpeta de proyecto de DataGrip.** DBeaver documenta cómo importar conexiones desde ella. Tendrás que proporcionar las contraseñas y las claves SSH por separado."
+      "h": "dbf965e2b136",
+      "t": "**DBeaver puede importar tus conexiones.** Vuelve a introducir las contraseñas y a configurar los túneles SSH. En las dos conexiones de archivos de proyecto de DataGrip creados a mano, DBeaver 26.3.1 conservó el controlador, el servidor, el puerto, la base de datos y el nombre de usuario."
     },
     "alt:datagrip:app:dbeaver.rev.qa[0].sources[0]": {
       "h": "3761412b9347",
@@ -417,16 +417,16 @@
       "t": "Enumera las consultas que afecta un cambio de nombre antes de renombrar, y escribe el script que pone dos esquemas en consonancia. Suscripción para trabajo de pago."
     },
     "alt:datagrip:compat.table.row[1].c[0]": {
-      "h": "144d0bf265b7",
-      "t": "SQL abierto, importación documentada"
+      "h": "6f0fb1508beb",
+      "t": "SQL abierto y ambas conexiones importadas"
     },
     "alt:datagrip:compat.table.row[1].c[1]": {
       "h": "f3e7615e2f8e",
       "t": "Estructura enumerada gratis"
     },
     "alt:datagrip:compat.table.row[1].c[2]": {
-      "h": "20ec07a94166",
-      "t": "Para las conexiones, importa la carpeta de proyecto de DataGrip y **proporciona las contraseñas y las claves SSH por separado**. Generar un script para igualar esquemas o comparar tablas completas requiere Enterprise o Ultimate."
+      "h": "4bf61722b82c",
+      "t": "**Importa la carpeta del proyecto de DataGrip**, vuelve a introducir las contraseñas y configura de nuevo los túneles SSH. Generar un script para igualar esquemas o comparar tablas completas requiere Enterprise o Ultimate."
     },
     "alt:datagrip:compat.table.row[2].c[0]": {
       "h": "f02a9ee342da",
@@ -921,8 +921,8 @@
       "t": "¿Perderé mis datos si dejo de usar DataGrip?"
     },
     "cmp:datagrip:qa[2][1]": {
-      "h": "78b015edabdf",
-      "t": "**No. Sus datos siguen en su base de datos, independientemente de la aplicación que use para abrirla.** DBeaver puede importar sus conexiones de DataGrip, pero no las contraseñas ni las claves SSH, así que tenga a mano esos datos y sus nombres de usuario. También puede abrir sus archivos SQL en DBeaver y DbGate, y usar las aplicaciones a la vez mientras decide."
+      "h": "cb74b8011714",
+      "t": "**Tus datos se quedan en la base de datos.** DBeaver puede importar tus conexiones. Tendrás que volver a introducir las contraseñas y configurar los túneles SSH. DBeaver y DbGate abren tus archivos SQL, así que puedes probarlos junto con DataGrip."
     },
     "cmp:datagrip:qa[2][2]": {
       "h": "e5783224508d",
