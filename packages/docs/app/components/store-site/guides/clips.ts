@@ -460,6 +460,15 @@ export const syncthingFolder: StudyClip = {
   alt: "Syncthing 2.2.0 on Studio Mac. The Studio Archive folder card expands to show its details, then collapses back.",
 };
 
+export const syncthingFileVersioning: StudyClip = {
+  src: "/store-preview/guides/dropbox/syncthing-file-versioning.mp4?v=d8f3c0a6b4",
+  poster:
+    "/store-preview/guides/dropbox/syncthing-file-versioning.webp?v=0ad70bc2a1",
+  width: 1280,
+  height: 800,
+  alt: "Syncthing main page listing a fictional Studio drafts folder where opening Edit and the File Versioning tab, then choosing Simple File Versioning, shows its Keep Versions options, then closing restores the main page",
+};
+
 export const drawdbEdit: StudyClip = {
   src: "/store-preview/guides/drawdb/drawdb-edit-clip.mp4?v=1cf077bccc",
   poster: "/store-preview/guides/drawdb/drawdb-edit-clip.webp?v=dcf2868a61",

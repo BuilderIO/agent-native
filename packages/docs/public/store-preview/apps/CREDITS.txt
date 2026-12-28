@@ -3414,3 +3414,7 @@ guides/mermaid-review/mermaid-sequence.webp
 guides/memos/memos-organize-by-tag.mp4
 guides/memos/memos-organize-by-tag.webp
   Memos 26.11.3 on loopback with fictional seeded notes; filtering by the garden tag leaves the Balcony garden checklist.
+
+guides/dropbox/syncthing-file-versioning.mp4
+guides/dropbox/syncthing-file-versioning.webp
+  Syncthing v1.29.7 offline on loopback on Linux with a fictional Studio drafts folder; choosing Simple File Versioning shows its Keep Versions options panel.

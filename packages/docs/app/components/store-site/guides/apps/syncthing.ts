@@ -1,4 +1,4 @@
-import { clipSlide, syncthingFolder } from "../clips";
+import { clipSlide, syncthingFileVersioning, syncthingFolder } from "../clips";
 import { syncPerformance } from "../dropbox-sync";
 import type { AppGuide } from "../types";
 
@@ -249,6 +249,7 @@ export const syncthing: AppGuide = {
           ],
         },
       ],
+      clip: syncthingFileVersioning,
     },
     {
       kind: "story",

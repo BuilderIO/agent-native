@@ -579,6 +579,10 @@
     "hl:syncthing[4].source": {
       "h": "642d35380ece",
       "t": "Bluesky، 2026"
+    },
+    "rev:syncthing:story:can-i-get-back-a-file-i-deleted.clip.alt": {
+      "h": "4bee27557942",
+      "t": "صفحة Syncthing الرئيسية تعرض مجلدًا خياليًا باسم Studio drafts حيث يؤدي فتح Edit وتبويب File Versioning ثم اختيار Simple File Versioning إلى عرض خيارات Keep Versions الخاصة به، ثم تعيد الإغلاق الصفحة الرئيسية"
     }
   }
 }
