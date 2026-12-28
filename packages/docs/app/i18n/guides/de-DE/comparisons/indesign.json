@@ -313,8 +313,8 @@
       "t": "Kann ich meine alten InDesign-Dateien auf Linux öffnen?"
     },
     "alt:indesign:app:designcraft.rev.qa[2].a": {
-      "h": "add9ef4cd57b",
-      "t": "**DesignCraft kann unter Linux einige InDesign-Dateien öffnen. Möglicherweise müssen Sie Schriften ersetzen und das Layout reparieren.** Wir haben einen .indd-Flyer in DesignCraft unter Linux ausprobiert. Wir konnten die Überschrift bearbeiten und eine DesignCraft-Kopie speichern, aber vier Schriften fehlten und ein Teil des Texts lief über seine Rahmen hinaus."
+      "h": "1ef9e96484cd",
+      "t": "**DesignCraft kann unter Linux einige InDesign-Dateien öffnen. Möglicherweise müssen Sie Schriften ersetzen und das Layout reparieren.** Bei dem einen .indd-Flyer, den wir ausprobiert haben, fehlten vier Schriften und ein Teil des Texts lief über seine Rahmen hinaus. Die Überschrift ließ sich trotzdem bearbeiten und als DesignCraft-Kopie speichern."
     },
     "alt:indesign:app:designcraft.rev.qa[2].sources[0]": {
       "h": "938c2f89ebe5",
