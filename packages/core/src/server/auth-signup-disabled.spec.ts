@@ -7,6 +7,16 @@ import { isExpectedAuthFailure, publicAuthError } from "./auth.js";
 // must answer that with a typed, specific message instead of the generic
 // "couldn't create your account" fallback.
 describe("sign-up disabled copy", () => {
+  it("refuses unavailable signups without suggesting an invitation or revealing account history", () => {
+    const error = { message: "SIGNUP_UNAVAILABLE" };
+    expect(isExpectedAuthFailure(error)).toBe(true);
+    expect(publicAuthError(error, "Fallback")).toMatchObject({
+      statusCode: 403,
+      code: "SIGNUP_UNAVAILABLE",
+      message: "We couldn't create an account with this email address.",
+    });
+  });
+
   it("treats a disabled sign-up as an expected failure", () => {
     expect(isExpectedAuthFailure({ message: "Sign up is disabled" })).toBe(
       true,
