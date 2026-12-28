@@ -265,6 +265,10 @@
         {
           "file": "008-fig-export-warning.patch",
           "digest": "d699d4284b6b8d3a0a8a2f777e462cbd4d21420aab67c9245bed03c4487fbb80"
+        },
+        {
+          "file": "012-export-dialog-height.patch",
+          "digest": "a8613cb5b6fbf199d4c9faacdd4c1ecb52bb6fe9aa364109af5cb4fdd52dd9c9"
         }
       ]
     },
