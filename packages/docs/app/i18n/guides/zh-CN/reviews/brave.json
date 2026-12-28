@@ -583,6 +583,10 @@
     "hl:brave[3].source": {
       "h": "c129f189b2ed",
       "t": "Hacker News，2025"
+    },
+    "rev:brave:story:can-i-put-my-tabs-down-the-side.clip.alt": {
+      "h": "abad0ef979fa",
+      "t": "Brave 1.101.68 在本地 Harbor picnic notes 页面上以横向标签页显示，开启 Vertical Tabs 后侧边栏会显示 Studio schedule 和 Reading list 标签，再关闭即恢复横向标签页"
     }
   }
 }

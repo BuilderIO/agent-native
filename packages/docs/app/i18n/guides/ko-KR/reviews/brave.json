@@ -583,6 +583,10 @@
     "hl:brave[3].source": {
       "h": "c129f189b2ed",
       "t": "Hacker News, 2025"
+    },
+    "rev:brave:story:can-i-put-my-tabs-down-the-side.clip.alt": {
+      "h": "abad0ef979fa",
+      "t": "로컬 Harbor picnic notes 페이지에서 가로 탭을 보여주는 Brave 1.101.68로, Vertical Tabs를 켜면 사이드바에 Studio schedule과 Reading list 탭이 나타나고, 끄면 가로 탭으로 복원됩니다"
     }
   }
 }

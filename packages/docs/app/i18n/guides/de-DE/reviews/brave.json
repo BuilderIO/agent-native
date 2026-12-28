@@ -583,6 +583,10 @@
     "hl:brave[3].source": {
       "h": "c129f189b2ed",
       "t": "Hacker News, 2025"
+    },
+    "rev:brave:story:can-i-put-my-tabs-down-the-side.clip.alt": {
+      "h": "abad0ef979fa",
+      "t": "Brave 1.101.68 mit horizontalen Tabs auf einer lokalen Harbor-Picknick-Notizseite, bei dem das Einschalten von Vertical Tabs die Tabs Studio schedule und Reading list in der Seitenleiste zeigt und das Ausschalten dann die horizontalen Tabs wiederherstellt"
     }
   }
 }

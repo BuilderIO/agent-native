@@ -725,6 +725,14 @@ export const braveScroll: StudyClip = {
   alt: "A made-up Harbor picnic notes page in Brave. The page scrolls down past colored cards, pauses, then scrolls back to the top.",
 };
 
+export const braveVerticalTabs: StudyClip = {
+  src: "/store-preview/guides/brave/brave-vertical-tabs.mp4?v=238f6b2502",
+  poster: "/store-preview/guides/brave/brave-vertical-tabs.webp?v=e0f7e4b75b",
+  width: 1280,
+  height: 800,
+  alt: "Brave 1.101.68 with horizontal tabs on a local Harbor picnic notes page where switching on Vertical Tabs shows the Studio schedule and Reading list tabs in the sidebar, then switching back restores the horizontal tabs",
+};
+
 export const zenScroll: StudyClip = {
   src: "/store-preview/apps/zen-clip.mp4?v=24b2cffec2",
   poster: "/store-preview/apps/zen-clip.webp?v=1539a176db",
