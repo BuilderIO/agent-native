@@ -557,12 +557,12 @@
       "t": "Puis-je transférer mes tâches depuis Todoist ?"
     },
     "cmp:todoist:qa[2][1]": {
-      "h": "0280323d276c",
-      "t": "**Téléchargez Super Productivity auprès de son éditeur pour importer depuis Todoist.** L’importateur ne s’est pas ouvert dans Agent-Native. Il nécessite une clé issue des paramètres de Todoist et ne peut pas lire les fichiers CSV. Nos tâches, dates et notre sous-tâche ont été transférées.\n\nSur un serveur auto-hébergé, l'importateur Todoist de Vikunja est désactivé par défaut. L'administrateur du serveur doit l'enregistrer auprès de Todoist et l'activer. Si vous utilisez plutôt un fichier CSV, vérifiez chaque date d'échéance."
+      "h": "ed637e5b1102",
+      "t": "**Utilisez l’application Mac de l’éditeur.** L’importateur ne s’est pas ouvert dans Agent-Native. Recherchez **Todoist** dans Settings, choisissez **Import from Todoist** et utilisez votre jeton API Todoist pour charger un aperçu. L’importateur ne peut pas lire les fichiers CSV.\n\nSur un serveur auto-hébergé, l'importateur Todoist de Vikunja est désactivé par défaut. L'administrateur du serveur doit l'enregistrer auprès de Todoist et l'activer. Si vous utilisez plutôt un fichier CSV, vérifiez chaque date d'échéance."
     },
     "cmp:todoist:qa[2][2]": {
-      "h": "f34268e42a88",
-      "t": "Comment passer de Todoist à Super Productivity"
+      "h": "a3afd41eb11d",
+      "t": "Télécharger Super Productivity pour Mac"
     },
     "cmp:todoist:qa[3][0]": {
       "h": "623cb650f32f",

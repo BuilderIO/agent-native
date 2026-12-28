@@ -97,20 +97,20 @@
       "t": "क्या आप अपने Todoist टास्क Super Productivity में ला सकते हैं?"
     },
     "rev:super-productivity:compat.body": {
-      "h": "223893964ed4",
-      "t": "आधिकारिक Mac ऐप में, इंपोर्टर Todoist की सेटिंग से कॉपी की गई key के ज़रिए आपके अकाउंट से जुड़ता है। **उस key को पासवर्ड की तरह सुरक्षित रखें।**\n\nकुछ भी जोड़ने से पहले Super Productivity आपको दिखाता है कि उसे क्या मिला।"
+      "h": "d5f2fedaa4ae",
+      "t": "Mac ऐप में, Settings में **Todoist** खोजें और **Import from Todoist** चुनें।\n\nTodoist में, **Settings → Integrations → Developer** खोलें और अपना API टोकन कॉपी करें। **इसे पासवर्ड की तरह सुरक्षित रखें।** इसे Super Productivity में पेस्ट करें और इंपोर्ट करने से पहले प्रोजेक्ट चुनने के लिए **Load preview** चुनें।"
     },
     "rev:super-productivity:compat.evidence": {
-      "h": "ec2e2d8646d8",
-      "t": "Todoist से Super Productivity में क्या इम्पोर्ट होता है"
+      "h": "a3afd41eb11d",
+      "t": "Mac के लिए Super Productivity डाउनलोड करें"
     },
     "rev:super-productivity:compat.table.rowLabel": {
       "h": "910d55dffc5e",
       "t": "आप क्या ला सकते हैं"
     },
     "rev:super-productivity:compat.table.takeaway": {
-      "h": "6af26e243880",
-      "t": "**ये परिणाम आधिकारिक Mac ऐप के लिए हैं।** Get से इंस्टॉल किया गया वर्शन Todoist या Microsoft To Do इंपोर्टर नहीं खोल सका।"
+      "h": "25558a03d72d",
+      "t": "**ये परिणाम आधिकारिक Mac ऐप के लिए हैं।** Agent-Native में, न तो Todoist और न ही Microsoft To Do इंपोर्टर खुला।"
     },
     "rev:super-productivity:compat.table.col[0]": {
       "h": "6e7d50e84f47",

@@ -97,20 +97,20 @@
       "t": "Todoist 작업을 Super Productivity로 가져올 수 있나요?"
     },
     "rev:super-productivity:compat.body": {
-      "h": "223893964ed4",
-      "t": "공식 Mac 앱에서 가져오기 기능을 사용하려면 Todoist 설정에서 복사한 키로 계정에 연결해야 합니다. **이 키는 비밀번호처럼 취급하세요.**\n\nSuper Productivity는 항목을 추가하기 전에 가져올 내용을 보여 줍니다."
+      "h": "d5f2fedaa4ae",
+      "t": "Mac 앱의 Settings에서 **Todoist**를 검색하고 **Import from Todoist**를 선택하세요.\n\nTodoist에서 **Settings → Integrations → Developer**를 열고 API 토큰을 복사하세요. **비밀번호처럼 취급하세요.** Super Productivity에 붙여넣고 **Load preview**를 선택하여 가져오기 전에 프로젝트를 선택하세요."
     },
     "rev:super-productivity:compat.evidence": {
-      "h": "ec2e2d8646d8",
-      "t": "Todoist에서 Super Productivity로 가져오는 항목"
+      "h": "a3afd41eb11d",
+      "t": "Mac용 Super Productivity 다운로드"
     },
     "rev:super-productivity:compat.table.rowLabel": {
       "h": "910d55dffc5e",
       "t": "가져오는 항목"
     },
     "rev:super-productivity:compat.table.takeaway": {
-      "h": "6af26e243880",
-      "t": "**이 결과는 공식 Mac 앱 기준입니다.** 받기로 설치한 버전은 Todoist 또는 Microsoft To Do 가져오기 기능을 열 수 없었습니다."
+      "h": "25558a03d72d",
+      "t": "**이 결과는 공식 Mac 앱 기준입니다.** Agent-Native에서는 Todoist 및 Microsoft To Do 가져오기 도구가 모두 열리지 않았습니다."
     },
     "rev:super-productivity:compat.table.col[0]": {
       "h": "6e7d50e84f47",

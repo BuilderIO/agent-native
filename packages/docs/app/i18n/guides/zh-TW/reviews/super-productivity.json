@@ -97,20 +97,20 @@
       "t": "可以把 Todoist 任務匯入 Super Productivity 嗎？"
     },
     "rev:super-productivity:compat.body": {
-      "h": "223893964ed4",
-      "t": "在官方 Mac 應用程式中，匯入工具會使用你從 Todoist 設定中複製的金鑰連結帳戶。**請像保護密碼一樣保管這組金鑰。**\n\nSuper Productivity 會先顯示找到的內容，確認後才開始匯入。"
+      "h": "d5f2fedaa4ae",
+      "t": "在 Mac 應用程式中，在 Settings 中搜尋 **Todoist** 並選擇 **Import from Todoist**。\n\n在 Todoist 中，開啟 **Settings → Integrations → Developer** 並複製你的 API token。**請像保護密碼一樣保管它。** 將其貼至 Super Productivity 並選擇 **Load preview** 以在匯入前選取專案。"
     },
     "rev:super-productivity:compat.evidence": {
-      "h": "ec2e2d8646d8",
-      "t": "Super Productivity 從 Todoist 匯入的內容"
+      "h": "a3afd41eb11d",
+      "t": "下載 Mac 版 Super Productivity"
     },
     "rev:super-productivity:compat.table.rowLabel": {
       "h": "910d55dffc5e",
       "t": "匯入內容"
     },
     "rev:super-productivity:compat.table.takeaway": {
-      "h": "6af26e243880",
-      "t": "**這些結果適用於官方 Mac 應用程式。** 透過「取得」安裝的版本無法開啟 Todoist 或 Microsoft To Do 匯入工具。"
+      "h": "25558a03d72d",
+      "t": "**這些結果適用於官方 Mac 應用程式。** 在 Agent-Native 中，Todoist 和 Microsoft To Do 匯入工具都無法開啟。"
     },
     "rev:super-productivity:compat.table.col[0]": {
       "h": "6e7d50e84f47",

@@ -97,20 +97,20 @@
       "t": "هل يمكنك نقل مهام Todoist إلى Super Productivity؟"
     },
     "rev:super-productivity:compat.body": {
-      "h": "223893964ed4",
-      "t": "في تطبيق Mac الرسمي، يتصل المستورِد بحسابك باستخدام مفتاح تنسخه من إعدادات Todoist. **تعامل مع هذا المفتاح كما تتعامل مع كلمة مرور.**\n\nيعرض لك Super Productivity ما عثر عليه قبل إضافة أي شيء."
+      "h": "d5f2fedaa4ae",
+      "t": "في تطبيق Mac، ابحث في Settings عن **Todoist** واختر **Import from Todoist**.\n\nفي Todoist، افتح **Settings → Integrations → Developer** وانسخ رمز API المميز الخاص بك. **تعامل معه كما تتعامل مع كلمة مرور.** والصقه في Super Productivity واختر **Load preview** لتحديد المشاريع قبل الاستيراد."
     },
     "rev:super-productivity:compat.evidence": {
-      "h": "ec2e2d8646d8",
-      "t": "ما الذي يستورده Super Productivity من Todoist"
+      "h": "a3afd41eb11d",
+      "t": "تنزيل Super Productivity لنظام Mac"
     },
     "rev:super-productivity:compat.table.rowLabel": {
       "h": "910d55dffc5e",
       "t": "ما الذي تنقله"
     },
     "rev:super-productivity:compat.table.takeaway": {
-      "h": "6af26e243880",
-      "t": "**هذه النتائج خاصة بتطبيق Mac الرسمي.** لم يتمكن الإصدار المثبت عبر Get من فتح أداة استيراد Todoist أو Microsoft To Do."
+      "h": "25558a03d72d",
+      "t": "**هذه النتائج خاصة بتطبيق Mac الرسمي.** في Agent-Native، لم تفتح أداة استيراد Todoist ولا أداة استيراد Microsoft To Do."
     },
     "rev:super-productivity:compat.table.col[0]": {
       "h": "6e7d50e84f47",
