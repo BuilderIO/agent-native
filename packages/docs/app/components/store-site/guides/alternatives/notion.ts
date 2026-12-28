@@ -118,7 +118,7 @@ export const notionAlternatives: AlternativesGuide = {
         good: [
           "**One list can do several jobs.** In AppFlowy, a table can switch to a board grouped by status or a calendar for dated tasks.",
           "**You can take your work out one page at a time.** Export pages as PDF, HTML or Markdown with their pictures alongside, and tables as CSV.",
-          "**You can link tables and write formulas.** AppFlowy’s release notes list both, though you’ll need to rebuild formulas after importing a CSV.",
+          "**You can link tables and write formulas.** When we renamed a product, its linked order showed the new name right away. You’ll need to rebuild formulas after importing a CSV.",
         ],
         bad: [
           "**Pages lost their formatting on the way back to Notion.** All 12 of our pages kept their edits, but headings, quotes and tables turned into plain text with visible formatting marks.",
