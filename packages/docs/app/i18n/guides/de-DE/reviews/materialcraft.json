@@ -374,7 +374,7 @@
     },
     "orig:substance-3d-designer:plans": {
       "h": "00dea5c5e94c",
-      "t": "Adobe verkauft Designer in der Substance 3D Collection für $59.99 pro Monat.\n\nAuf Steam kostet der Indie-Tarif mit Designer und Painter $24.99 pro Monat. Alternativ können Sie **die Version von 2026 für $199.99 direkt kaufen** und bis März 2027 Updates erhalten. Stand: Dezember 2026."
+      "t": "Adobe verkauft Designer in der Substance 3D Collection für $59.99 pro Monat.\n\nAuf Steam kostet der Indie-Tarif mit Designer und Painter $24.99 pro Monat. Alternativ können Sie **die Version 2026 für $199.99 dauerhaft kaufen**. Updates gibt es bis März 2027. Stand: Dezember 2026."
     },
     "orig:substance-3d-designer:guideLink": {
       "h": "2a1c9e1c98de",
@@ -382,27 +382,27 @@
     },
     "orig:substance-3d-designer:slides[0].alt": {
       "h": "60277c905aa5",
-      "t": "Ein Steinmaterial in Substance 3D Designer, als verbundene Blöcke, auf einem Zylinder und als flaches Bild dargestellt"
+      "t": "Ein Steinmaterial in Substance 3D Designer: als verbundene Bausteine, auf einem Zylinder und als flaches Bild"
     },
     "orig:substance-3d-designer:perf.summary": {
-      "h": "7fcaee5a7976",
-      "t": "**Mit Material Maker lässt sich eine Textur einfacher Schritt für Schritt feinabstimmen.** Eine Levels-Anpassung dauerte in Material Maker einen Sekundenbruchteil und in MaterialCraft fast neun Sekunden.\n\nMaterial Maker öffnete das Projekt außerdem früher und exportierte die Texturen schneller. Wir haben ein Material gemessen und konnten Designer nicht einbeziehen, da dafür eine Adobe-Anmeldung erforderlich war."
+      "h": "a4449f3cffef",
+      "t": "**Designer hat alle drei Aufgaben schneller beendet.** Nachdem wir einen Wert geändert hatten, wurde die Farbkarte in Designer in etwa einer halben Sekunde aktualisiert und in MaterialCraft in anderthalb Sekunden."
     },
     "orig:substance-3d-designer:perf.scope": {
-      "h": "f30e6dc7a6d3",
-      "t": "Medianzeiten für drei Materialaufgaben mit 4096 Pixeln unter Linux (NVIDIA L4), jeweils fünf Durchläufe · 26. Dezember 2026"
+      "h": "c6f60f9b9ed8",
+      "t": "Drei Runden auf einem Mac mit 4,096 × 4,096 Pixeln · 27. Dezember 2026"
     },
     "orig:substance-3d-designer:perf.method": {
-      "h": "743ebf1d62cc",
-      "t": "Wir haben am 26. Dezember 2026 Material Maker 1.8 (native Linux-Version mit Vulkan auf der NVIDIA L4) und MaterialCraft Web 0.5.0 (in Chrome for Testing 159.0.8154.112 mit hardwarebeschleunigtem OpenGL über --use-angle=gl auf derselben NVIDIA L4) auf demselben Ubuntu-24.04-Linux-Rechner getestet (16 virtuelle CPUs, 64 GB Arbeitsspeicher, NVIDIA-L4-GPU). Beide Apps verwendeten denselben selbst erstellten Graphen aus zwei 4096x4096 großen 8-Bit-PNG-Bitmaps über Levels/Tones und einen Multiply-Mischmodus, um BaseColour-, Height- und Roughness-Maps zu erzeugen. MaterialCraft berechnet intern mit 16 Bit pro Kanal auf einem CPU-Thread in WebAssembly und exportiert 8-Bit-Raw-PNGs in einer unkomprimierten ZIP-Datei. Material Maker rendert Node-Graphen standardmäßig auf der GPU mit 16-Bit-Gleitkommazahlen pro Kanal (rgba16f) und exportiert drei separate 8-Bit-PNG-Dateien. Jede App führte alle drei Aufgaben fünfmal in wechselnder Reihenfolge aus. Dabei war jeweils nur eine App in einem neuen Prozess geöffnet, und gewertet wurde die mittlere Zeit. Für jede Aufgabe erhält die App ohne Abzug eine Zehntelsekunde. Eine Aufgabe zählt nur, wenn mindestens eine App eine Sekunde oder länger brauchte. Die Zeit fürs Öffnen messen wir ab dem Bestätigen der Projektdatei, bis die 512-Pixel-Vorschau vollständig gezeichnet ist und sich zwei Sekunden lang nicht mehr verändert. Beim Ändern einer Levels-Begrenzung setzen wir das maximale Red-Ausgangssignal der Farbeingabe von 0.90 auf 0.00 und verwenden eine 2048-Pixel-Vorschau. Die Zeit endet, wenn sich die Vorschau mit dem neu eingefärbten Ergebnis zwei Sekunden lang nicht mehr verändert. Beim Export messen wir ab dem Klick auf Export/Open, bis sich die Ausgabedateien zwei Sekunden lang nicht mehr verändern, in einer neuen Sitzung ohne vorherigen Export."
+      "h": "8eb6f508c804",
+      "t": "Wir haben Substance 3D Designer 16.1.2 und MaterialCraft 0.5.0 am 27. Dezember 2026 auf einem M4 Mac mit 16 GB Arbeitsspeicher und macOS 26.6.2 ausgeführt. Beide arbeiteten mit 4,096 × 4,096 Pixeln. In drei Runden wechselten wir ab, welche App zuerst startete, und verwendeten für jede Aufgabe die mittlere Zeit. Wir haben die Bearbeitung von der Taste, die die Zahl übernahm, bis zur Aktualisierung der endgültigen Farbkarte vermessen. Das war Return in Designer und in MaterialCraft die Ziffer selbst."
     },
     "orig:substance-3d-designer:perf.limits": {
-      "h": "5a687b45c0fb",
-      "t": "Wir haben unter Linux mit einer NVIDIA L4-Grafikkarte getestet, nicht unter macOS oder Windows. Substance 3D Designer erfordert eine Adobe-Anmeldung und war daher nicht Teil dieses Linux-Tests. Der Test umfasst einen bitmapbasierten Levels- und Multiply-Graphen. Bei prozeduralen Rauschmustern, FX-Maps und größeren Projekten mit mehreren Graphen können die Ergebnisse anders ausfallen."
+      "h": "9321c3cc2986",
+      "t": "MaterialCraft startet mit einer Vorschau von 512 Pixeln. Wir haben diese erhöht, damit sie zu Designer passt, sodass MaterialCraft in seiner Standardeinstellung schneller wirken könnte. Frühere Durchgänge mit anderen Auflösungen haben wir ausgelassen. Die Note von Material Maker stammt aus einem separaten Linux-Test gegen MaterialCraft."
     },
     "orig:substance-3d-designer:perf.evidence": {
       "h": "807d499e54d6",
-      "t": "So haben wir gemessen: jeder Durchlauf"
+      "t": "So haben wir gemessen und alle Durchläufe"
     },
     "gr:reviews/materialcraft:MaterialCraft:Development.s": {
       "h": "6c968f0b846d",

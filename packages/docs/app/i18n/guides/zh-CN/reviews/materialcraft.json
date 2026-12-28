@@ -374,35 +374,35 @@
     },
     "orig:substance-3d-designer:plans": {
       "h": "00dea5c5e94c",
-      "t": "Adobe 在 Substance 3D Collection 中以每月 $59.99 的价格销售 Designer。\n\n在 Steam 上，包含 Designer 和 Painter 的 Indie 方案每月 $24.99；您也可以**一次性购买 2026 版本，价格为 $199.99**，并获得截至 2027 年 3 月的更新。核实于 2026 年 12 月。"
+      "t": "Adobe 在 Substance 3D Collection 中以每月 $59.99 的价格提供 Designer。\n\n在 Steam 上，包含 Designer 和 Painter 的 Indie 套餐每月 $24.99；你也可以**一次性购买 2026 版本，价格为 $199.99**，并享受截至 2027 年 3 月的更新。信息核实于 2026 年 12 月。"
     },
     "orig:substance-3d-designer:guideLink": {
       "h": "2a1c9e1c98de",
-      "t": "查看所有 Substance 3D Designer 替代品"
+      "t": "查看所有 Substance 3D Designer 替代方案"
     },
     "orig:substance-3d-designer:slides[0].alt": {
       "h": "60277c905aa5",
-      "t": "Substance 3D Designer 中的石材材质：以连接节点、圆柱体和扁平图像的形式展示"
+      "t": "Substance 3D Designer 中的石材材质，以连接模块的形式展示，并呈现在圆柱体上及平面图像中"
     },
     "orig:substance-3d-designer:perf.summary": {
-      "h": "7fcaee5a7976",
-      "t": "**Material Maker 更方便逐步微调纹理。**在 Material Maker 中调整 Levels 只花了不到一秒，而在 MaterialCraft 中将近九秒。\n\nMaterial Maker 打开项目和导出纹理也更快。我们只测了一种材质，没能把 Designer 纳入测试，因为它需要登录 Adobe 账号。"
+      "h": "a4449f3cffef",
+      "t": "**Designer 在三项任务中全部更快完成。** 更改一个数值后，Designer 的颜色贴图更新耗时约半秒，而 MaterialCraft 用了约一秒半。"
     },
     "orig:substance-3d-designer:perf.scope": {
-      "h": "f30e6dc7a6d3",
-      "t": "Linux（NVIDIA L4）上三项 4096 像素材质任务的中位用时，每项测试五轮 · 2026 年 12 月 26 日"
+      "h": "c6f60f9b9ed8",
+      "t": "在一台 Mac 上以 4,096 × 4,096 像素进行的三轮测试 · 2026 年 12 月 27 日"
     },
     "orig:substance-3d-designer:perf.method": {
-      "h": "743ebf1d62cc",
-      "t": "2026 年 12 月 26 日，我们在同一台 Ubuntu 24.04 Linux 机器上（16 个虚拟 CPU、64 GB 内存、NVIDIA L4 GPU）测试了 Material Maker 1.8（使用 NVIDIA L4 上 Vulkan 的原生 Linux 版本）和 MaterialCraft 网页版 0.5.0（在 Chrome for Testing 159.0.8154.112 中，通过 --use-angle=gl 使用硬件 OpenGL，运行于同一块 NVIDIA L4）。两款应用都运行同一个自制节点图：由两张 4096x4096 的 8 位 PNG 位图，经 Levels/Tones 和 Multiply 混合，生成 BaseColour、Height 和 Roughness 贴图。MaterialCraft 在 WebAssembly 中使用一个 CPU 线程，以每通道 16 位进行内部计算，并将 8 位 Raw PNG 导出到一个未压缩的 ZIP 文件中；Material Maker 默认在 GPU 上以每通道 16 位浮点数（rgba16f）渲染节点图，并分别导出三张 8 位 PNG 文件。每款应用按交替顺序各运行三项任务五次，每次只打开一款应用，并在全新进程中运行；取中间值。每项任务允许用时十分之一秒，不扣分；只有至少一款应用用时达到一秒或更久，该任务才计入。打开项目的计时从确认项目文件开始，到 512 像素预览完成绘制并连续两秒不再变化为止。更改一个 Levels 边界时，将颜色输入的 Red 输出最大值从 0.90 设为 0.00，预览为 2048 像素；计时到预览稳定显示重新着色后的结果并持续两秒为止。导出的计时从点击 Export/Open 开始，到输出文件连续两秒不再变化为止；在没有此前导出记录的新会话中进行。"
+      "h": "8eb6f508c804",
+      "t": "我们于 2026 年 12 月 27 日在一台配有 16 GB 内存并运行 macOS 26.6.2 的 M4 Mac 上运行了 Substance 3D Designer 16.1.2 和 MaterialCraft 0.5.0。两者都以 4,096 × 4,096 像素工作。我们三轮交替由不同应用先行，每项任务取中间用时。编辑计时从应用数值的按键开始，直到最终颜色贴图更新完成为止。在 Designer 中那是 Return 键，在 MaterialCraft 中则是数字键本身。"
     },
     "orig:substance-3d-designer:perf.limits": {
-      "h": "5a687b45c0fb",
-      "t": "我们在 Linux 上使用 NVIDIA L4 显卡进行测试，没有在 macOS 或 Windows 上测试。Substance 3D Designer 需要登录 Adobe 账号，因此没有纳入这次 Linux 测试。本测试涵盖一个基于位图的 Levels 和 Multiply 图表；程序化噪声、FX-Maps 和更大型的多图表项目可能会有不同结果。"
+      "h": "9321c3cc2986",
+      "t": "MaterialCraft 默认以 512 像素预览启动。我们将它调到与 Designer 一致，因此在默认设置下使用时，MaterialCraft 可能显得更快。我们没有采用早期在不同分辨率下运行的测试结果。Material Maker 的等级来自与 MaterialCraft 在 Linux 上单独进行的一次测试。"
     },
     "orig:substance-3d-designer:perf.evidence": {
       "h": "807d499e54d6",
-      "t": "计时方法和每次运行记录"
+      "t": "计时方法和每次测试记录"
     },
     "gr:reviews/materialcraft:MaterialCraft:Development.s": {
       "h": "6c968f0b846d",

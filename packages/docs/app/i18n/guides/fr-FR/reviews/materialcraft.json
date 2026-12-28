@@ -374,35 +374,35 @@
     },
     "orig:substance-3d-designer:plans": {
       "h": "00dea5c5e94c",
-      "t": "Adobe propose Designer dans la Collection Substance 3D à $59.99 par mois.\n\nSur Steam, l’offre Indie avec Designer et Painter coûte $24.99 par mois, ou vous pouvez **acheter définitivement la version 2026 pour $199.99**, avec des mises à jour jusqu’en mars 2027. Vérifié en décembre 2026."
+      "t": "Adobe vend Designer dans la Substance 3D Collection à $59.99 par mois.\n\nSur Steam, l’offre Indie avec Designer et Painter coûte $24.99 par mois. Vous pouvez aussi **acheter directement la version 2026 pour $199.99**, avec des mises à jour jusqu’en mars 2027. Vérifié en décembre 2026."
     },
     "orig:substance-3d-designer:guideLink": {
       "h": "2a1c9e1c98de",
-      "t": "Voir toutes les alternatives à Substance 3D Designer"
+      "t": "Découvrez toutes les alternatives à Substance 3D Designer"
     },
     "orig:substance-3d-designer:slides[0].alt": {
       "h": "60277c905aa5",
-      "t": "Un matériau en pierre dans Substance 3D Designer, présenté sous forme de blocs connectés, sur un cylindre et en image à plat"
+      "t": "Un matériau en pierre dans Substance 3D Designer, représenté sous forme de blocs reliés, sur un cylindre et comme image à plat"
     },
     "orig:substance-3d-designer:perf.summary": {
-      "h": "7fcaee5a7976",
-      "t": "**Material Maker facilite le réglage précis d’une texture**, une modification à la fois. Un réglage Levels a pris une fraction de seconde dans Material Maker et près de neuf secondes dans MaterialCraft.\n\nMaterial Maker a aussi ouvert le projet et exporté ses textures plus rapidement. Nous avons chronométré un matériau et n’avons pas pu inclure Designer, car il fallait se connecter à Adobe."
+      "h": "a4449f3cffef",
+      "t": "**Designer a terminé les trois tâches plus tôt.** Après le changement d’une valeur, la carte de couleurs s’est mise à jour en environ une demi-seconde dans Designer et en une seconde et demie dans MaterialCraft."
     },
     "orig:substance-3d-designer:perf.scope": {
-      "h": "f30e6dc7a6d3",
-      "t": "Temps médians pour trois tâches de matériaux de 4096 pixels sous Linux (NVIDIA L4), cinq séries chacune · 26 décembre 2026"
+      "h": "c6f60f9b9ed8",
+      "t": "Trois séries sur un Mac à 4,096 × 4,096 pixels · 27 décembre 2026"
     },
     "orig:substance-3d-designer:perf.method": {
-      "h": "743ebf1d62cc",
-      "t": "Nous avons chronométré Material Maker 1.8 (version native Linux utilisant Vulkan sur la NVIDIA L4) et MaterialCraft web 0.5.0 (dans Chrome for Testing 159.0.8154.112 avec OpenGL matériel via --use-angle=gl sur la même NVIDIA L4) le 26 décembre 2026, sur la même machine Linux Ubuntu 24.04 (16 processeurs virtuels, 64 GB de mémoire, GPU NVIDIA L4). Les deux applications ont utilisé le même graphe créé par nos soins à partir de deux images bitmap PNG 8 bits de 4096x4096 pixels, passant par Levels/Tones et un mélange Multiply pour produire les cartes BaseColour, Height et Roughness. MaterialCraft effectue ses calculs en interne sur 16 bits par canal avec un seul thread du processeur en WebAssembly et exporte des PNG Raw 8 bits dans un seul fichier ZIP non compressé ; Material Maker effectue le rendu des graphes de nœuds sur le GPU en virgule flottante 16 bits par canal (rgba16f) par défaut et exporte trois fichiers PNG 8 bits distincts. Chaque application a exécuté les trois tâches cinq fois dans un ordre alterné, une application ouverte à la fois dans un nouveau processus ; le temps médian est retenu. Chaque application reçoit un dixième de seconde par tâche sans pénalité, et une tâche n’est comptabilisée que si au moins une application a eu besoin d’une seconde ou plus. Pour les mesures d’ouverture, le chronomètre part de la confirmation du fichier projet et s’arrête quand l’aperçu de 512 pixels a fini de s’afficher et reste stable pendant deux secondes. Pour la modification d’une limite de Levels, l’entrée couleur est réglée sur une valeur maximale de sortie Red de 0.90 à 0.00 dans l’aperçu de 2048 pixels ; le temps s’arrête quand l’aperçu du résultat recoloré est stable pendant deux secondes. Pour l’exportation, le chronomètre part du clic sur Export/Open et s’arrête quand les fichiers de sortie cessent de changer pendant deux secondes, dans une nouvelle session sans exportation précédente."
+      "h": "8eb6f508c804",
+      "t": "Nous avons exécuté Substance 3D Designer 16.1.2 et MaterialCraft 0.5.0 sur un Mac M4 doté de 16 Go de mémoire et de macOS 26.6.2 le 27 décembre 2026. Les deux applications travaillaient en 4,096 × 4,096 pixels. Nous avons alterné l’ordre de passage sur trois séries et retenu le temps médian pour chaque tâche. Nous avons chronométré la modification depuis la touche qui applique le nombre jusqu’à la mise à jour finale de la carte de couleurs. Il s’agissait de Return dans Designer et du chiffre lui-même dans MaterialCraft."
     },
     "orig:substance-3d-designer:perf.limits": {
-      "h": "5a687b45c0fb",
-      "t": "Nous avons effectué les tests sur Linux avec une carte graphique NVIDIA L4, et non sur macOS ou Windows. Substance 3D Designer nécessite une connexion à Adobe ; il n’a donc pas été inclus dans ce test Linux. Ce test porte sur un graphe Levels et Multiply basé sur des bitmaps ; les bruits procéduraux, les FX-Maps et les projets plus volumineux comportant plusieurs graphes peuvent donner des résultats différents."
+      "h": "9321c3cc2986",
+      "t": "MaterialCraft démarre avec un aperçu de 512 pixels. Nous l’avons augmenté pour correspondre à Designer, MaterialCraft peut donc paraître plus rapide avec son réglage par défaut. Nous avons exclu les séries antérieures effectuées à d’autres résolutions. La note de Material Maker provient d’un test Linux distinct face à MaterialCraft."
     },
     "orig:substance-3d-designer:perf.evidence": {
       "h": "807d499e54d6",
-      "t": "Comment nous avons chronométré, et chaque série"
+      "t": "Notre méthode de chronométrage et tous les essais"
     },
     "gr:reviews/materialcraft:MaterialCraft:Development.s": {
       "h": "6c968f0b846d",
