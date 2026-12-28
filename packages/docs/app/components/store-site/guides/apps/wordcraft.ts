@@ -3,6 +3,7 @@ import {
   wordcraftAlign,
   wordcraftItalic,
   wordcraftList,
+  wordcraftLongDocuments,
   wordcraftLetter,
   wordcraftReportFull,
   wordcraftTable,
@@ -242,6 +243,7 @@ export const wordcraft: AppGuide = {
         },
         ".",
       ],
+      clip: wordcraftLongDocuments,
     },
   ],
   questions: [

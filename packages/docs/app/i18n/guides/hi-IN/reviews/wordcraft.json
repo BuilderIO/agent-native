@@ -763,6 +763,10 @@
     "rev:wordcraft:story:reviewing.clip.alt": {
       "h": "c59ef350ee6b",
       "t": "Review टैब पर WordCraft वेब एडिटर एक काल्पनिक स्टूडियो किराया समझौते में ट्रैक किए गए संपादन स्वीकार करता है जिससे शुल्क $850 प्रति माह पढ़ा जाता है, जबकि दूसरे समीक्षक के निशान और टिप्पणी बनी रहती है, फिर मूल ट्रैक किए गए परिवर्तनों पर वापस Undo किया जाता है"
+    },
+    "rev:wordcraft:story:long-documents.clip.alt": {
+      "h": "40d9ecb51e45",
+      "t": "काल्पनिक Winter Light Archive Report के साथ WordCraft web 0.21.0 जहाँ References और Table of Contents दस्तावेज़ के शीर्ष पर शीर्षकों से Automatic Table 1 सामग्री सूची बनाता है, फिर Undo करने से वह शुरुआती दृश्य में वापस हट जाती है"
     }
   }
 }
