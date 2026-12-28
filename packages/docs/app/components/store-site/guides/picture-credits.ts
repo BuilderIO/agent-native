@@ -898,6 +898,8 @@ note(
   "/store-preview/guides/brave/brave-vertical-tabs.webp",
   "/store-preview/guides/gridcraft/gridcraft-compare-and-reshape.mp4",
   "/store-preview/guides/gridcraft/gridcraft-compare-and-reshape.webp",
+  "/store-preview/guides/illustrator/svgedit-limits-and-print.mp4",
+  "/store-preview/guides/illustrator/svgedit-limits-and-print.webp",
   "/store-preview/mods/squoosh-presets.mp4",
   "/store-preview/mods/squoosh-presets-result.webp",
   "/store-preview/guides/excalidraw/excalidraw-mermaid-clip.mp4",

@@ -975,6 +975,15 @@ export const svgeditRecolorIcon: StudyClip = {
   alt: "SVG-Edit house illustration where selecting the blue house body and picking an orange swatch recolors only the walls while leaving the roof, windows, door and sun unchanged, then undoing restores the blue walls",
 };
 
+export const svgeditLimitsPrint: StudyClip = {
+  src: "/store-preview/guides/illustrator/svgedit-limits-and-print.mp4?v=f88eae8f08",
+  poster:
+    "/store-preview/guides/illustrator/svgedit-limits-and-print.webp?v=503d0fa0f7",
+  width: 1280,
+  height: 800,
+  alt: "SVG-Edit 7.5.0 loopback with a red logo rectangle on the canvas where the Export dialog opens showing PNG image type and Quality 100, then Escape closes the dialog back to the canvas",
+};
+
 export const opencodeMention: StudyClip = {
   src: "/store-preview/apps/opencode-clip.mp4?v=9904c87007",
   poster: "/store-preview/apps/opencode-clip.webp?v=4b7d8391cb",
