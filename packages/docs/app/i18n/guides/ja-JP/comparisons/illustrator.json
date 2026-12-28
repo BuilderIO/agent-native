@@ -460,6 +460,10 @@
       "h": "d2785154a93a",
       "t": "**トレースを展開すると個々のパッチを編集できます**が、色がずれたり、細部がまだらに見えたりすることがあります。VectorCraft では、蝶の羽のオレンジ色のパッチが茶色になりました。元の写真は横幅 2,000 ピクセルで、アプリ推奨の 1,500 ピクセルを超えていました。"
     },
+    "orig:illustrator:st:vectorcraft-trace-a-photo.img[0].detail": {
+      "h": "030fde2a7d0e",
+      "t": "Image Trace の適用後"
+    },
     "orig:illustrator:st:vectorcraft-trace-a-photo.img[0].alt": {
       "h": "d12dbbf84d84",
       "t": "VectorCraft 0.25.3で、上の羽に茶色のパッチがあるトレース済みの蝶を表示"

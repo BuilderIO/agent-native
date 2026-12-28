@@ -460,6 +460,10 @@
       "h": "d2785154a93a",
       "t": "**추적을 확장하면 개별 패치를 편집할 수 있습니다**. 다만 색상이 달라지고 가는 디테일이 거칠게 보일 수 있습니다. VectorCraft는 나비 날개의 주황색 패치를 갈색으로 바꿨습니다. 우리 사진은 너비가 2,000픽셀이었고 앱이 권장한 1,500픽셀보다 컸습니다."
     },
+    "orig:illustrator:st:vectorcraft-trace-a-photo.img[0].detail": {
+      "h": "030fde2a7d0e",
+      "t": "Image Trace 적용 후"
+    },
     "orig:illustrator:st:vectorcraft-trace-a-photo.img[0].alt": {
       "h": "d12dbbf84d84",
       "t": "VectorCraft 0.25.3에서 날개 위쪽 패치가 갈색으로 바뀐 벡터 변환 나비를 보여 주는 화면"

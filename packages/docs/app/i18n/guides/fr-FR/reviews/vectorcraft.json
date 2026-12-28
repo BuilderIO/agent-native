@@ -208,6 +208,10 @@
       "h": "bda581d18317",
       "t": "**L’orange du papillon est devenu brun après le traçage.** Les détails fins peuvent aussi paraître tachetés. Le traçage est donc un meilleur point de départ pour une illustration stylisée que pour une copie fidèle.\n\nExpand vous permet de recolorer des formes individuelles, mais c’est lent sur une photo chargée. VectorCraft recommande de partir d’une image de 1 500 pixels de large maximum."
     },
+    "rev:vectorcraft:story:trace-a-photo.img[0].detail": {
+      "h": "030fde2a7d0e",
+      "t": "Après Image Trace"
+    },
     "rev:vectorcraft:story:trace-a-photo.img[0].alt": {
       "h": "d12dbbf84d84",
       "t": "VectorCraft 0.25.3 affichant le papillon vectorisé, avec une tache brune sur l’aile supérieure"
@@ -371,6 +375,10 @@
     "orig:illustrator:st:vectorcraft-trace-a-photo.body": {
       "h": "d2785154a93a",
       "t": "**L’expansion du tracé rend les zones individuelles modifiables**, même si les couleurs peuvent changer et que les détails fins peuvent paraître mouchetés. VectorCraft a transformé des zones orange sur l’aile du papillon en brun. Notre photo faisait 2 000 pixels de large, au-dessus des 1 500 recommandés par l’application."
+    },
+    "orig:illustrator:st:vectorcraft-trace-a-photo.img[0].detail": {
+      "h": "030fde2a7d0e",
+      "t": "Après Image Trace"
     },
     "orig:illustrator:st:vectorcraft-trace-a-photo.img[0].alt": {
       "h": "d12dbbf84d84",

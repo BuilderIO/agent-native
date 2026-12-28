@@ -208,6 +208,10 @@
       "h": "bda581d18317",
       "t": "**나비의 주황색이 트레이싱 후 갈색으로 변했습니다.** 가는 디테일은 얼룩져 보일 수도 있습니다. 그래서 트레이싱은 충실한 복사본보다는 스타일화된 일러스트의 출발점으로 더 적합합니다.\n\nExpand를 사용하면 도형마다 색을 다시 칠할 수 있지만, 복잡한 사진에서는 느립니다. VectorCraft는 너비가 1,500픽셀을 넘지 않는 이미지로 시작할 것을 권장합니다."
     },
+    "rev:vectorcraft:story:trace-a-photo.img[0].detail": {
+      "h": "030fde2a7d0e",
+      "t": "Image Trace 적용 후"
+    },
     "rev:vectorcraft:story:trace-a-photo.img[0].alt": {
       "h": "d12dbbf84d84",
       "t": "위쪽 날개에 갈색 부분이 생긴 나비 트레이스 결과를 보여 주는 VectorCraft 0.25.3"
@@ -371,6 +375,10 @@
     "orig:illustrator:st:vectorcraft-trace-a-photo.body": {
       "h": "d2785154a93a",
       "t": "**추적을 확장하면 개별 패치를 편집할 수 있습니다**. 다만 색상이 달라지고 가는 디테일이 거칠게 보일 수 있습니다. VectorCraft는 나비 날개의 주황색 패치를 갈색으로 바꿨습니다. 우리 사진은 너비가 2,000픽셀이었고 앱이 권장한 1,500픽셀보다 컸습니다."
+    },
+    "orig:illustrator:st:vectorcraft-trace-a-photo.img[0].detail": {
+      "h": "030fde2a7d0e",
+      "t": "Image Trace 적용 후"
     },
     "orig:illustrator:st:vectorcraft-trace-a-photo.img[0].alt": {
       "h": "d12dbbf84d84",

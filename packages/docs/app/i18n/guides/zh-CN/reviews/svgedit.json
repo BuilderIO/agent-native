@@ -332,6 +332,10 @@
       "h": "d2785154a93a",
       "t": "**展开描摹图后，各个色块都可以编辑了**，不过颜色可能发生偏移，细微细节可能看起来斑驳。VectorCraft 把蝴蝶翅膀上的橙色色块变成了棕色。我们的照片宽 2,000 像素，高于该应用建议的 1,500 像素。"
     },
+    "orig:illustrator:st:vectorcraft-trace-a-photo.img[0].detail": {
+      "h": "030fde2a7d0e",
+      "t": "使用 Image Trace 后"
+    },
     "orig:illustrator:st:vectorcraft-trace-a-photo.img[0].alt": {
       "h": "d12dbbf84d84",
       "t": "VectorCraft 0.25.3 显示描摹后的蝴蝶，翅膀上方有一块棕色"

@@ -208,6 +208,10 @@
       "h": "bda581d18317",
       "t": "**تحوّل برتقالي الفراشة إلى بني بعد التتبع.** قد تبدو التفاصيل الدقيقة منقّطة أيضا. هذا يجعل التتبع نقطة بداية أفضل لرسمة منمّقة منه لنسخة مطابقة.\n\nيتيح Expand إعادة تلوين الأشكال منفردة، لكن ذلك بطيء على صورة مزدحمة. يوصي VectorCraft بالبدء بصورة لا يزيد عرضها عن 1,500 بكسل."
     },
+    "rev:vectorcraft:story:trace-a-photo.img[0].detail": {
+      "h": "030fde2a7d0e",
+      "t": "بعد استخدام Image Trace"
+    },
     "rev:vectorcraft:story:trace-a-photo.img[0].alt": {
       "h": "d12dbbf84d84",
       "t": "VectorCraft 0.25.3 يعرض الفراشة بعد تحويلها إلى رسم، مع بقعة بنية على جناحها العلوي"
@@ -371,6 +375,10 @@
     "orig:illustrator:st:vectorcraft-trace-a-photo.body": {
       "h": "d2785154a93a",
       "t": "**توسيع التتبع يجعل البقع الفردية قابلة للتحرير**، رغم أن الألوان قد تتغير وقد تبدو التفاصيل الدقيقة منقطة. حوّل VectorCraft البقع البرتقالية في جناح الفراشة إلى بنية. وكان عرض صورتنا 2,000 بكسل، فوق الحد الموصى به للتطبيق وهو 1,500."
+    },
+    "orig:illustrator:st:vectorcraft-trace-a-photo.img[0].detail": {
+      "h": "030fde2a7d0e",
+      "t": "بعد استخدام Image Trace"
     },
     "orig:illustrator:st:vectorcraft-trace-a-photo.img[0].alt": {
       "h": "d12dbbf84d84",

@@ -217,7 +217,8 @@ export const vectorcraft: AppGuide = {
       body: "**The butterfly’s orange turned brown after tracing.** Fine details can look speckled too. That makes tracing a better starting point for a stylized illustration than for a faithful copy.\n\nExpand lets you recolor individual shapes, but that’s slow on a busy photo. VectorCraft recommends starting with an image no wider than 1,500 pixels.",
       images: [
         {
-          label: "After Image Trace",
+          label: "VectorCraft",
+          detail: "After Image Trace",
           src: "/store-preview/guides/illustrator/butterfly-trace-vectorcraft.webp",
           alt: "VectorCraft 0.25.3 showing the traced butterfly with a brown patch on its upper wing",
           width: 1760,

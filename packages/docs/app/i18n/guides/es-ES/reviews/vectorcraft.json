@@ -208,6 +208,10 @@
       "h": "bda581d18317",
       "t": "**El naranja de la mariposa se volvió marrón tras el trazado.** Los detalles finos también pueden verse moteados. Por eso el trazado es un mejor punto de partida para una ilustración estilizada que para una copia fiel.\n\nExpand te permite recolorear formas individuales, pero es lento con una foto con mucho detalle. VectorCraft recomienda empezar con una imagen de no más de 1.500 píxeles de ancho."
     },
+    "rev:vectorcraft:story:trace-a-photo.img[0].detail": {
+      "h": "030fde2a7d0e",
+      "t": "Después de usar Image Trace"
+    },
     "rev:vectorcraft:story:trace-a-photo.img[0].alt": {
       "h": "d12dbbf84d84",
       "t": "VectorCraft 0.25.3 muestra la mariposa trazada con una zona marrón en la parte superior del ala"
@@ -371,6 +375,10 @@
     "orig:illustrator:st:vectorcraft-trace-a-photo.body": {
       "h": "d2785154a93a",
       "t": "**Expandir el trazado hace que las zonas individuales sean editables**, aunque los colores pueden cambiar y los detalles finos pueden verse moteados. VectorCraft convirtió en marrones las zonas naranjas del ala de la mariposa. Nuestra foto medía 2.000 píxeles de ancho, por encima de los 1.500 recomendados por la aplicación."
+    },
+    "orig:illustrator:st:vectorcraft-trace-a-photo.img[0].detail": {
+      "h": "030fde2a7d0e",
+      "t": "Después de usar Image Trace"
     },
     "orig:illustrator:st:vectorcraft-trace-a-photo.img[0].alt": {
       "h": "d12dbbf84d84",
