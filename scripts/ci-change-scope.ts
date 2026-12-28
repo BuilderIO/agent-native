@@ -2930,6 +2930,18 @@ export function isExecutionLeasePath(
   );
 }
 
+export const CORE_SPEC_FILTER = "{packages/core}";
+
+function isCoreUnitSpec(path: string): boolean {
+  return (
+    path.startsWith("packages/core/src/") &&
+    /\.spec\.tsx?$/u.test(path) &&
+    !path.startsWith("packages/core/src/templates/") &&
+    !path.includes("/e2e/") &&
+    !/(?:\.(?:integration|e2e|live|perf)|\/create-e2e)\.spec\.tsx?$/u.test(path)
+  );
+}
+
 export function classifyChangedPaths(
   paths: readonly string[],
   sameDirectoryPureDesignSpecRenames: readonly string[] = [],
@@ -2952,12 +2964,22 @@ export function classifyChangedPaths(
   const markdownOnly =
     changedPaths.length > 0 &&
     changedPaths.every((path) => isDocsPath(path) || isMarkdownPath(path));
+  // Core excludes specs from its build. A rename can hide a runtime source
+  // deletion behind a spec destination, so require ordinary edits on both sides.
+  const coreSpecsOnly =
+    options?.regularEditsWithChangesetsOnly === true &&
+    paths.length > 0 &&
+    paths.every(isCoreUnitSpec);
   const workspaceFilters = markdownOnly
     ? []
-    : workspaceFiltersForPaths(changedPaths);
+    : coreSpecsOnly
+      ? [`${CORE_SPEC_FILTER}...`]
+      : workspaceFiltersForPaths(changedPaths);
   const testWorkspaceFilters = markdownOnly
     ? []
-    : testWorkspaceFiltersForPaths(changedPaths);
+    : coreSpecsOnly
+      ? [CORE_SPEC_FILTER]
+      : testWorkspaceFiltersForPaths(changedPaths);
   const allDesignCanvasE2eSpecs = designCanvasE2eSpecsForPaths(
     changedPaths,
     repositoryRoot,

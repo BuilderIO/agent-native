@@ -11,6 +11,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 import {
+  CORE_SPEC_FILTER,
   GIT_DIFF_MAX_BUFFER,
   VISUAL_TEST_PACKAGES,
   isDocsPath,
@@ -1098,6 +1099,20 @@ async function main(): Promise<void> {
         ...(fullCore ? [] : cliEntryCoreSpecs(changedPaths)),
       ]),
     ];
+    if (filters.includes(CORE_SPEC_FILTER)) {
+      if (!core || !selected.includes(core) || !changedPaths.length) {
+        throw new Error(
+          "Core spec plan requires a Core workspace and a nonempty diff",
+        );
+      }
+      const collected = new Set(
+        coreTestFiles.map((file) => `${CORE_DIR}/${file}`),
+      );
+      const missing = changedPaths.filter((file) => !collected.has(file));
+      if (missing.length) {
+        throw new Error(`Missing changed Core specs: ${missing.join(", ")}`);
+      }
+    }
     coreFiles = coreTestFiles.length;
     lanes = partitionTargetedWeighted(
       weighPackages(rest, timings),
