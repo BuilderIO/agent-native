@@ -69,8 +69,8 @@ it("shows the verified minimum when missing months could change the letter", () 
   );
   // oracle-change: Manus now has eleven confirmed months and one unknown, like Miro.
   expect(required("Manus").score).toBeCloseTo(91.67, 2);
-  // oracle-change: Graphviz Online shipped share and presentation changes in December and March.
-  expect(required("Graphviz Online").score).toBeCloseTo((100 * 2) / 12, 2);
+  // oracle-change: Graphviz Online is open source with a stable change in March, so two active months now read B.
+  expect(required("Graphviz Online").score).toBe(75);
   expect(required("Gemini").score).toBe(100);
   // oracle-change: The editor deployed to GitHub Pages in January through November.
   expect(required("Mermaid Live Editor").score).toBeCloseTo((100 * 11) / 12, 2);
@@ -168,8 +168,8 @@ it("grades originals and alternatives by the same rule, under either name", () =
   expect(required("SVG-Edit").score).toBe(0);
   // oracle-change: Eleven public deployments and November’s 1.9.0 release cover the whole year.
   expect(required("drawDB").score).toBe(100);
-  // oracle-change: Homebrew dates Helio 3.17 and 3.18, and nothing came out in between.
-  expect(required("Helio").score).toBeCloseTo(16.7, 1);
+  // oracle-change: Helio is open source with a stable release in the past year, so it gets at least a B.
+  expect(required("Helio").score).toBe(75);
   // oracle-change: Dated stable versions cover CapCut in all twelve months.
   expect(required("CapCut").score).toBe(100);
   // oracle-change: Sibelius has a verified commercial update in November.
