@@ -5153,6 +5153,7 @@ const deDE = {
     freeTier: "Gratis-Tarif",
     freeNonCommercial: "Kostenlos für nicht kommerzielle Nutzung",
     freeAppHosted: "Kostenlose App, 10 GB Hosting gratis",
+    freeAppAi: "App kostenlos, KI ggf. kostenpflichtig",
     freeServerExtra: "Kostenlose Software, Server extra",
     includedWithMac: "Beim Mac dabei",
     unavailable: "Nicht erhältlich",

@@ -141,8 +141,8 @@
       "t": "OpenCode en un terminal, con las líneas añadidas en verde, una línea eliminada en rojo y las pruebas superadas debajo"
     },
     "alt:claude-code:app:opencode.slides[1].alt": {
-      "h": "fbe7a9680817",
-      "t": "Aplicación de escritorio de OpenCode con una solicitud de modo oscuro completada a la izquierda y el nuevo código a la derecha"
+      "h": "a7b2ccdbaf15",
+      "t": "OpenCode informa de cuatro pruebas superadas a la izquierda y muestra el cambio de kilómetros a millas a la derecha"
     },
     "alt:claude-code:app:opencode.rev.intro": {
       "h": "549d370f0882",
@@ -337,8 +337,8 @@
       "t": "**Lleva las instrucciones en AGENTS.md cuando puedas** y usa Git para deshacer cambios."
     },
     "alt:claude-code:compat.table.caption": {
-      "h": "b033697dac8b",
-      "t": "Estas herramientas abren tu carpeta actual. T3 Code ejecuta el agente que elijas, así que no lo puntuamos como un cuarto agente."
+      "h": "f4b37b2328bc",
+      "t": "Editamos a mano las descripciones de los paquetes en T3 Code. OpenCode y Codex CLI añadieron una línea en blanco mediante respuestas automatizadas. Los diez proyectos conservaron cada cambio, pero solo los agentes hicieron el mismo trabajo."
     },
     "alt:claude-code:compat.table.col[0]": {
       "h": "cd20ee42e310",
@@ -369,12 +369,12 @@
       "t": "Claude Code sigue leyendo CLAUDE.md"
     },
     "alt:claude-code:compat.table.row[1].c[1]": {
-      "h": "16f98a0b02c1",
-      "t": "Elige New worktree para una copia independiente"
+      "h": "d53ed95b5a2b",
+      "t": "Elige New worktree para deshacer cambios de archivos desde el chat"
     },
     "alt:claude-code:compat.table.row[1].c[2]": {
-      "h": "4781e33de573",
-      "t": "Abre la misma carpeta y selecciona Claude Code. Escribe $ para ver las habilidades. En Settings → Tools, busca los servidores MCP en Found in your agents."
+      "h": "1d1677e183cd",
+      "t": "Los nuevos hilos de Claude Code usaron nuestras skills de Claude y herramientas MCP sin necesidad de importarlas. Para compartir una herramienta también con Codex, añádela en Settings → Tools."
     },
     "alt:claude-code:cred[0].text": {
       "h": "033f7d52de60",

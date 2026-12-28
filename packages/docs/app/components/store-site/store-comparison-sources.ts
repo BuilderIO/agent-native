@@ -27,6 +27,11 @@ export const customizationGrades: ByName<string> = {
   settings: "D",
 };
 
+/** A provider fee does not change how readers get the free client. */
+export function isFreeApp(label: string) {
+  return label === "Free" || label === "Free app, AI may cost extra";
+}
+
 export function editorPrice(name: string) {
   const price = prices[name];
   if (!price) throw new Error("Missing price for " + name);

@@ -81,12 +81,12 @@
       "t": "**Les personnes qui viennent de PyCharm y reviennent souvent.** Un développeur Python continuait de revenir à PyCharm. Un autre a trouvé que VS Code gérait mieux un gros projet TypeScript."
     },
     "rev:zed:win.alt": {
-      "h": "62042fd90867",
-      "t": "Zed ouvert sur le projet de planification, avec le code de round-robin.ts au centre et les fichiers du projet à droite"
+      "h": "d5f3e507663a",
+      "t": "Zed avec le projet trail-log à gauche et du code TypeScript pour des randonnées dans index.ts"
     },
     "rev:zed:slides[0].alt": {
-      "h": "62042fd90867",
-      "t": "Zed ouvert sur le projet de planification, avec le code de round-robin.ts au centre et les fichiers du projet à droite"
+      "h": "d5f3e507663a",
+      "t": "Zed avec le projet trail-log à gauche et du code TypeScript pour des randonnées dans index.ts"
     },
     "rev:zed:perf": {
       "h": "3ced30af05fc",

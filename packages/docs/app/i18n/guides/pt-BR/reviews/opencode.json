@@ -89,8 +89,8 @@
       "t": "OpenCode no terminal, com linhas adicionadas em verde, cinco testes aprovados e um painel lateral mostrando que 3% da conversa foi usado"
     },
     "rev:opencode:slides[0].alt": {
-      "h": "36e71bdcf016",
-      "t": "Aplicativo para desktop do OpenCode, com testes aprovados e um resumo à esquerda e dois arquivos alterados à direita"
+      "h": "a7b2ccdbaf15",
+      "t": "O OpenCode relata quatro testes aprovados à esquerda e mostra a mudança de quilômetros para milhas à direita"
     },
     "rev:opencode:perf": {
       "h": "fe05b9af1f0c",

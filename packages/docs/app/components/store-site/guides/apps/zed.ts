@@ -32,16 +32,16 @@ export const zed: AppGuide = {
   },
   window: {
     src: "/store-preview/guides/vs-code/d-zed-main.webp",
-    width: 1600,
-    height: 1000,
-    alt: "Zed open on the scheduling project, with round-robin.ts code in the middle and the project files on the right",
+    width: 1280,
+    height: 800,
+    alt: "Zed with the trail-log project on the left and TypeScript code for hikes in index.ts",
   },
   slides: [
     {
       src: "/store-preview/guides/vs-code/d-zed-main.webp",
-      alt: "Zed open on the scheduling project, with round-robin.ts code in the middle and the project files on the right",
-      width: 1600,
-      height: 1000,
+      alt: "Zed with the trail-log project on the left and TypeScript code for hikes in index.ts",
+      width: 1280,
+      height: 800,
     },
   ],
   originalLead: "/store-preview/guides/vs-code/d-vs-main.webp",

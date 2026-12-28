@@ -192,7 +192,9 @@ export const vsCodeAlternatives: AlternativesGuide = {
       slides: [
         {
           src: "/store-preview/guides/vs-code/d-zed-main.webp",
-          alt: "Zed open on the scheduling project, with round-robin.ts code in the middle and the project files on the right",
+          width: 1280,
+          height: 800,
+          alt: "Zed with the trail-log project on the left and TypeScript code for hikes in index.ts",
         },
         clipSlide(zedEdit),
         {

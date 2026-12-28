@@ -5008,6 +5008,7 @@ const arSA = {
     freeTier: "خطة مجانية",
     freeNonCommercial: "مجاني للاستخدام غير التجاري",
     freeAppHosted: "تطبيق مجاني مع استضافة 10 GB مجانًا",
+    freeAppAi: "التطبيق مجاني، وقد تكون خدمات الذكاء الاصطناعي مدفوعة",
     freeServerExtra: "برنامج مجاني والخادم بتكلفة إضافية",
     includedWithMac: "مضمّن مع Mac",
     unavailable: "غير متاح",

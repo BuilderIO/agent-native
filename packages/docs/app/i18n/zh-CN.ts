@@ -4801,6 +4801,7 @@ const zhCN = {
     freeTier: "有免费版",
     freeNonCommercial: "非商业用途免费",
     freeAppHosted: "应用免费，含 10 GB 免费托管空间",
+    freeAppAi: "应用免费，AI 可能收费",
     freeServerExtra: "软件免费，服务器另收费",
     includedWithMac: "Mac 自带",
     unavailable: "无法获取",
