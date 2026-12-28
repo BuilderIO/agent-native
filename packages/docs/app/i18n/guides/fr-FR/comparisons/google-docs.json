@@ -1068,10 +1068,6 @@
       "h": "1e0b67abd4af",
       "t": "Nous avons chronométré Google Docs face à WordCraft dans Chrome sur le remplacement d’un mot 3,599 fois, son annulation et le téléchargement d’un fichier Word. Google Docs travaillait en ligne et WordCraft tournait sur le Mac."
     },
-    "cmp:google-docs:trial.gn[WordCraft]": {
-      "h": "5bdae82e0883",
-      "t": "WordCraft a obtenu un A dans ce test face à Google Docs. Le tableau indique la note qu’il a obtenue dans notre test avec Microsoft Word."
-    },
     "cmp:google-docs:add[0].scope": {
       "h": "d63962c323e7",
       "t": "Médiane de trois séries par tâche · Mac · 27 décembre 2026"

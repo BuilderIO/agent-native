@@ -121,8 +121,8 @@
       "t": "Die Bewertung für Entwicklung von Notion sank von A auf B, nachdem wir die vollständige Liste der Releases geprüft und festgestellt hatten, dass für Juni und November keine Einträge vorhanden waren."
     },
     "rev:appflowy:method[2][0]": {
-      "h": "6a72cd715337",
-      "t": "Für die Prüfung der Funktionen haben wir AppFlowy 0.15.3 im Dezember 2026 auf einem Mac ohne Konto verwendet. Wir haben zwei Markdown-Seiten und drei CSV-Dateien importiert, die wir im Notion-Format erstellt hatten. Außerdem haben wir ein Board und einen Kalender angelegt und Seiten und Tabellen exportiert. Für diese Prüfung haben wir uns weder bei Notion noch bei der AppFlowy-Cloud angemeldet. Für die Funktionen von Notion sowie AppFlowys Cloud-Importe, Freigaben, verknüpfte Tabellen und Formeln haben wir die Anleitungen, Preisseiten und Release Notes der Anbieter verwendet. Am 25. Dezember 2026 konnten AppFlowy 0.15.3 und 0.16.0 die 1.4 MB große Markdown-Datei auf einem abgemeldeten Mac nicht importieren. Beide Versionen akzeptierten die Datei, nachdem sie in drei Teile aufgeteilt war."
+      "h": "ae1d1fc8057c",
+      "t": "Für die Funktionsprüfung nutzten wir AppFlowy 0.15.3 im Dezember 2026 auf einem Mac ohne Konto. Wir importierten zwei Markdown-Seiten und drei CSV-Dateien im Notion-Format. Wir erstellten ein Board und einen Kalender und exportierten Seiten und Tabellen. Für diese Prüfung meldeten wir uns weder bei Notion noch in der AppFlowy-Cloud an. Für Notions Funktionen sowie AppFlowys Cloud-Importe, Freigaben und verknüpfte Tabellen nutzten wir die Handbücher, Preisseiten und Versionshinweise der Hersteller. Eine Formel testeten wir separat in einem lokalen Arbeitsbereich in AppFlowy 0.16.0 auf einem Mac. Die Summe aktualisierte sich beim Ändern der Menge, aber die App blieb beim Neustart hängen. Am 25. Dezember 2026 lehnten sowohl AppFlowy 0.15.3 als auch 0.16.0 die 1,4 MB große Markdown-Datei auf einem Mac im abgemeldeten Zustand ab. Beide Versionen akzeptierten die in drei Teile geteilte Datei."
     },
     "rev:appflowy:method[3][0]": {
       "h": "7df4036ac844",
@@ -301,8 +301,8 @@
       "t": "Unterstützt AppFlowy Formeln und verknüpfte Tabellen?"
     },
     "rev:appflowy:qa[4][1]": {
-      "h": "c60a2611d1b4",
-      "t": "AppFlowy bietet sowohl Formeln als auch verknüpfte Tabellen. Wir haben beides nicht ausprobiert."
+      "h": "372e0767c884",
+      "t": "Ja. In einer lokalen Tabelle in AppFlowy 0.16.0 auf einem Mac aktualisierte das Ändern der Menge von 4 auf 6 bei einem Preis von 25 die Summe von 100 auf 150. Nach dem erneuten Öffnen konnten wir das Ergebnis nicht überprüfen. AppFlowy bietet auch verknüpfte Tabellen, die wir nicht getestet haben."
     },
     "rev:appflowy:qa[4][2]": {
       "h": "cc83c343eeb3",

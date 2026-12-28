@@ -1068,10 +1068,6 @@
       "h": "1e0b67abd4af",
       "t": "Medimos Google Docs frente a WordCraft en Chrome al reemplazar una palabra 3,599 veces, deshacerlo y descargar un archivo de Word. Google Docs funcionó en línea y WordCraft se ejecutó en el Mac."
     },
-    "cmp:google-docs:trial.gn[WordCraft]": {
-      "h": "5bdae82e0883",
-      "t": "WordCraft obtuvo una A en esta prueba frente a Google Docs. La tabla muestra su nota de nuestra prueba con Microsoft Word."
-    },
     "cmp:google-docs:add[0].scope": {
       "h": "d63962c323e7",
       "t": "Mediana de tres rondas por tarea · Mac · 27 de diciembre de 2026"

@@ -2012,8 +2012,9 @@ it("pins every generated separate-tests note across comparisons and reviews and 
     // oracle-change: The OSS edition retains its separate December 24 test.
     "vs-code":
       "You can compare the December 27 grades for VS Code, Cursor and Zed directly. VS Code (OSS) keeps its December 24 grade, which covers different files and jobs.",
+    // oracle-change: Helio and openDAW were retimed on a Mac on December 27.
     "ableton-live":
-      "Ableton Live’s and openDAW’s speed grades compare them on a Mac with 16 audio tracks. Helio’s grade compares it with openDAW on MIDI jobs on Linux.",
+      "Ableton Live’s and openDAW’s speed grades compare them on a Mac with 16 audio tracks. Helio’s grade compares it with openDAW on MIDI jobs on a Mac.",
     // oracle-change: Conductor and T3 Code have their own test, and Emdash keeps the one with T3 Code.
     conductor:
       "Speed grades here come from two tests. T3 Code ran in both, and we used it to put Emdash on the same scale as the Conductor test. This assumes Emdash and T3 Code would differ by as much on those jobs.",
@@ -2032,8 +2033,9 @@ it("pins every generated separate-tests note across comparisons and reviews and 
     // oracle-change: Google Calendar and Thunderbird now share a direct calendar test.
     "google-calendar":
       "Google Calendar and Thunderbird are graded against each other. Agent-Native Calendar’s grade compares its local edition with Google Calendar.",
+    // oracle-change: The December 27 Mac test of Immich and Ente replaces the Linux one.
     "google-photos":
-      "Speed grades here come from two separate tests, so they can’t all be compared with each other. Ente Photos was tested on Linux, Google Photos and Immich on a Mac. Immich ran in both, and its grade comes from the Mac.",
+      "Speed grades here come from two separate tests, so they can’t all be compared with each other. Immich appears in both tests; its grade comes from the one with Google Photos.",
     // oracle-change: Cap and Loom now have a separate recording comparison.
     loom: "Loom’s table grade covers recording against Clips. Cap recorded locally, while Loom uploaded the video. Their head-to-head results appear separately.",
     amplitude:
@@ -2065,8 +2067,9 @@ it("pins every generated separate-tests note across comparisons and reviews and 
     todoist:
       "Speed grades here come from two separate tests, so they can’t all be compared with each other. Vikunja appears in both tests; its grade comes from the one with Todoist.",
     // oracle-change: three desktop apps were timed against Google Docs on a Mac.
+    // oracle-change: One scale now, through Google Docs.
     "google-docs":
-      "Speed grades here come from two separate tests, so they can’t all be compared with each other. Google Docs appears in both tests; its grade comes from the one with WordCraft.",
+      "Speed grades here come from two tests. Google Docs ran in both, and we used it to put LibreOffice Writer, ONLYOFFICE Document Editor and GenOffice Docs on the same scale as the Google Docs test. This assumes LibreOffice Writer, ONLYOFFICE Document Editor and GenOffice Docs and Google Docs would differ by as much on those jobs.",
     // oracle-change: Univer Sheets was retimed against GridCraft on a Mac.
     "google-sheets":
       "Speed grades here come from separate tests. GridCraft ran the same jobs against Google Sheets and against Univer Sheets on a Mac, and we used it to put Univer Sheets on Google Sheets’ scale. GridCraft and LibreOffice Calc keep their Mac grades from the Excel comparison.",

@@ -1068,10 +1068,6 @@
       "h": "1e0b67abd4af",
       "t": "我们在 Chrome 中将 Google Docs 与 WordCraft 进行了计时对比，测试内容包括替换一个单词 3,599 次、撤销该操作以及下载一份 Word 文件。Google Docs 在线运行，WordCraft 则在 Mac 上运行。"
     },
-    "cmp:google-docs:trial.gn[WordCraft]": {
-      "h": "5bdae82e0883",
-      "t": "WordCraft 在本次与 Google Docs 的对比测试中获得 A 级。表格中显示的是它在我们与 Microsoft Word 测试中的评分。"
-    },
     "cmp:google-docs:add[0].scope": {
       "h": "d63962c323e7",
       "t": "每项任务三轮的中位数 · Mac · 2026年12月27日"

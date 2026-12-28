@@ -22,6 +22,7 @@ it.each(DOCS_LOCALES)(
     let oldDrawingExercise: boolean | undefined;
     let phoneCredits = 0;
     let cadHtml = "";
+    let docsHtml = "";
     function check(path: string, node: React.ReactNode) {
       const html = renderToStaticMarkup(
         <AgentNativeI18nProvider
@@ -32,6 +33,7 @@ it.each(DOCS_LOCALES)(
           <MemoryRouter initialEntries={[path]}>{node}</MemoryRouter>
         </AgentNativeI18nProvider>,
       );
+      if (path.endsWith("/alternatives/google-docs/")) docsHtml = html;
       if (path.endsWith("/reviews/super-productivity/")) {
         phoneCredits =
           html
@@ -77,6 +79,10 @@ it.each(DOCS_LOCALES)(
         />,
       );
     }
+    // The desktop timings stay visible without a second, unscaled grade list.
+    expect(docsHtml).toContain("google-docs-desktop/README.md");
+    expect(docsHtml).toContain(">73.7<");
+    expect(docsHtml).not.toContain(">99.7<");
     expect(phoneCredits).toBe(1);
     for (const id of ["cadcraft-total-paths", "cadcraft-group-circles"]) {
       expect(

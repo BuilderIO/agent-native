@@ -777,24 +777,16 @@
       "t": "Le téléversement de photos, la création d'un album et son téléchargement dépendent tous de votre connexion et de la rapidité de réponse de chaque serveur."
     },
     "cmp:google-photos:add[0].method": {
-      "h": "58ebc615e2e3",
-      "t": "Nous avons exécuté les deux applications web auto-hébergées dans Chromium sur le même ordinateur Linux, une à la fois. Nous avons créé 4,200 fichiers distincts à partir de 13 photos en modifiant leurs dates et leurs noms. Après chaque envoi, nous avons vérifié les 300 aperçus immédiatement, puis toutes les 10 secondes jusqu’à ce qu’ils soient prêts. Nous avons chronométré la connexion jusqu’à ce que le premier écran soit net. Les deux applis ont renvoyé un seul ZIP. Nous avons vérifié chaque original octet par octet après le chronométrage. Les temps d’Ente incluent le chiffrement et le déchiffrement. Sa liste facultative de villes n’a pas pu se charger hors ligne. Lors d’essais antérieurs, la limite par défaut d’Ente autorisait 400 fichiers sur 520 dans un seul lot. Nous avons laissé les limites inchangées et utilisé des lots de 300. Ce test Linux excluait la sauvegarde du téléphone et Google Photos. Immich est passé en premier dans la manche 1 et Ente dans les manches 2 et 4. Nous avons abandonné la manche 3 pour les deux applis après que deux trames sont arrivées dans le désordre dans Ente, y compris lors de la seule nouvelle tentative. La manche 4 l’a remplacée. Les relevés du processeur incluent les applis elles-mêmes, nous n’avons donc pas pu comparer séparément leur utilisation en arrière-plan."
+      "h": "20457a2e915c",
+      "t": "Le 27 décembre 2026, nous avons chronométré les applications web auto-hébergées d’Immich 4.0.1 et d’Ente Photos sur un même Mac avec puce M4, 16 Go de mémoire et macOS 26.6.2, dans Chrome 159 sans fenêtre visible. Les deux serveurs tournaient sur ce Mac dans une machine virtuelle Linux locale. Nous avons utilisé 300 fichiers de notre test précédent sous Linux, créés à partir de 13 photos en changeant leurs dates et leurs noms. Chaque application a effectué chaque tâche trois fois, en alternant celle qui commençait, et le temps médian compte. L’envoi allait de la remise des fichiers au chargement du premier écran de nouvelles photos. Immich a nécessité des rechargements pour cela. Le téléchargement allait du bouton de téléchargement de l’album à l’enregistrement du ZIP, et nous avons vérifié chaque fichier. La première connexion allait du premier envoi dans un nouveau navigateur à l’apparition du premier écran. Chaque application dispose d’un dixième de seconde par tâche sans pénalité, et une tâche ne compte que si au moins une application a eu besoin d’une seconde ou plus. C’était un test distinct de celui avec Google Photos. Nous avons lu dans la page la fin de chaque tâche. La création de l’album a pris moins d’une seconde dans les deux cas et ne compte donc pas. Les temps d’Ente incluent le chiffrement et le déchiffrement. Nous avons utilisé les dernières versions publiées du serveur et du web d’Ente au 26 décembre."
     },
     "cmp:google-photos:add[0].scope": {
-      "h": "1e8edd03bca7",
-      "t": "Médiane de trois séries sur un même ordinateur Linux · 26-27 décembre 2026"
+      "h": "d63962c323e7",
+      "t": "Médiane de trois séries par tâche · Mac · 27 décembre 2026"
     },
     "cmp:google-photos:add[0].summary": {
-      "h": "97623f707e80",
-      "t": "**Immich a affiché les 300 nouveaux aperçus en moins d’une demi-minute.** Ente Photos a eu besoin de près de deux minutes. Les deux bibliothèques contenaient déjà 3 900 photos. Immich a aussi téléchargé l’album en moins d’une seconde, alors qu’Ente a eu besoin de presque 14 secondes.\n\nDans un nouveau navigateur, se connecter et voir des aperçus nets a pris environ dix fois moins de temps dans Immich que dans Ente. Recharger une bibliothèque ouverte a pris moins d’une seconde dans les deux applications, donc seule la première connexion compte pour la note."
-    },
-    "cmp:google-photos:add[0].gn[Immich]": {
-      "h": "1b377c703bc8",
-      "t": "Les deux applications auto-hébergées tournaient sur le même ordinateur Linux. La première connexion inclut l’attente des aperçus nets. Ente chiffre et déchiffre aussi les photos dans le navigateur."
-    },
-    "cmp:google-photos:add[0].gn[Ente Photos]": {
-      "h": "1b377c703bc8",
-      "t": "Les deux applications auto-hébergées tournaient sur le même ordinateur Linux. La première connexion inclut l’attente des aperçus nets. Ente chiffre et déchiffre aussi les photos dans le navigateur."
+      "h": "38337cce6767",
+      "t": "**Sur Mac, Ente Photos a fini d’ajouter 300 photos un peu plus tôt.** Immich a été bien plus rapide pour télécharger l’album et se connecter dans un nouveau navigateur."
     }
   }
 }

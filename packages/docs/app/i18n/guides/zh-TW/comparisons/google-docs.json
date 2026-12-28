@@ -1068,10 +1068,6 @@
       "h": "1e0b67abd4af",
       "t": "我們在 Chrome 中測量 Google Docs 與 WordCraft 取代一個詞 3,599 次、復原它，以及下載一份 Word 檔案的速度。Google Docs 在線上運作，WordCraft 則在 Mac 上執行。"
     },
-    "cmp:google-docs:trial.gn[WordCraft]": {
-      "h": "5bdae82e0883",
-      "t": "WordCraft 在這次對戰 Google Docs 的測試中拿下 A。表內顯示的是它在我們與 Microsoft Word 測試中的等級。"
-    },
     "cmp:google-docs:add[0].scope": {
       "h": "d63962c323e7",
       "t": "每項工作三輪的中位數 · Mac · 2026年12月27日"

@@ -555,7 +555,7 @@ it("separates the CSV save from database query speed", () => {
 
 // oracle-change: The checked Google Sheets guide leaves out the old cell-selection timings.
 // oracle-change: Google Docs and WordCraft completed three jobs on the same Word file.
-it("grades Google Docs against WordCraft and keeps WordCraft’s Word test grade", () => {
+it("grades Google Docs and WordCraft from the test of the two", () => {
   const guide = alternatives.find((page) => page.slug === "google-docs");
   assert(guide);
   const { rows, originalScores, fieldwork } = guideScores(guide);
@@ -563,10 +563,19 @@ it("grades Google Docs against WordCraft and keeps WordCraft’s Word test grade
   expect(scores[0]?.score).toBeCloseTo(8.65, 2);
   expect(scores[1]?.score).toBe(100);
   expect(originalScores.performance).toBe(scores[0]?.score);
-  expect(rows.find((row) => row.app === "WordCraft")?.performance).toBeCloseTo(
-    82.63,
-    2,
-  );
+  // oracle-change: The Google Docs page now takes WordCraft’s grade from its test against Google Docs.
+  expect(rows.find((row) => row.app === "WordCraft")?.performance).toBe(100);
+  // The desktop test shares Google Docs with the WordCraft test.
+  for (const [app, score] of [
+    ["LibreOffice Writer", 73.7],
+    ["GenOffice Docs", 34.4],
+    ["ONLYOFFICE Document Editor", 14.2],
+  ] as const) {
+    expect(rows.find((row) => row.app === app)?.performance).toBeCloseTo(
+      score,
+      1,
+    );
+  }
 });
 
 // oracle-change: The long document has separate grades and leaves all four illustrated Word scores intact.
@@ -1142,16 +1151,21 @@ it("uses the long-note test on Apple Notes and the Memos review", () => {
 });
 
 // oracle-change: Only the two alternatives could hold 3,000 open tasks in one project.
-// oracle-change: The December 27 network test grades Todoist and Vikunja together.
+// oracle-change: The five matched December 27 rounds use the first task’s details as the opening endpoint.
 it("keeps the 300-task network grades separate from the 3,000-task local test", () => {
   const guide = alternatives.find((page) => page.slug === "todoist");
   assert(guide);
   const { originalScores, rows, fieldwork } = guideScores(guide);
-  expect(originalScores.performance).toBeCloseTo(50.56, 2);
+  expect(originalScores.performance).toBeCloseTo(70.7352, 3);
   const network = speedScores(["Todoist", "Vikunja"], fieldwork?.trial);
-  expect(network[0]?.range?.map((value) => value.toFixed(2))).toEqual([
-    "49.28",
-    "50.38",
+  // oracle-change: Neither app crosses a letter cutoff when a pair is omitted.
+  expect(network.map((result) => result?.range)).toEqual([
+    undefined,
+    undefined,
+  ]);
+  expect(network.map((result) => result?.score.toFixed(2))).toEqual([
+    "70.74",
+    "69.89",
   ]);
   const local = fieldwork?.additionalTrials?.at(0);
   expect(
@@ -1159,7 +1173,7 @@ it("keeps the 300-task network grades separate from the 3,000-task local test", 
   ).toBeCloseTo(70.102, 3);
   for (const [id, score, apps] of [
     ["super-productivity", 100, ["Super Productivity", "Vikunja"]],
-    ["vikunja", 74.4086, ["Todoist", "Vikunja"]],
+    ["vikunja", 69.8898, ["Todoist", "Vikunja"]],
   ] as const) {
     const review = reviews.find((item) => item.id === id);
     assert(review);
@@ -1168,7 +1182,7 @@ it("keeps the 300-task network grades separate from the 3,000-task local test", 
       3,
     );
     const report = reviewReport(review);
-    expect(report.originalScores.performance).toBeCloseTo(50.56, 2);
+    expect(report.originalScores.performance).toBeCloseTo(70.7352, 3);
     expect(report.score.performance).toBeCloseTo(score, 3);
     expect(report.trials[0]?.runs.map((run) => run.app)).toEqual(apps);
   }
@@ -2048,12 +2062,7 @@ it("keeps unlinked speed tests out of a speed column", () => {
     "premiere-pro": ["FilmCraft", "Kdenlive", "Shotcut"],
     capcut: ["CapCut", "Concat"],
     datagrip: ["DbGate"],
-    "google-docs": [
-      "GenOffice Docs",
-      "LibreOffice Writer",
-      "ONLYOFFICE Document Editor",
-      "WordCraft",
-    ],
+    // oracle-change: The desktop test is now linked to the WordCraft test through Google Docs.
   };
   const found: Record<string, string[]> = {};
   for (const guide of alternatives) {

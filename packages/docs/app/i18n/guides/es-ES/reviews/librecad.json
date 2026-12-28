@@ -129,8 +129,8 @@
       "t": "Mover todo"
     },
     "rev:librecad:method[0][0]": {
-      "h": "2fc3d0cc1432",
-      "t": "Un tramo midió 111 a ojo y 110 con el ajuste a extremos. En la comprobación de estiramiento, la cota cambió de 37 a 47."
+      "h": "c0df9bff1966",
+      "t": "Una sección midió 111 a ojo y 110 con ajuste a puntos finales. En la pieza escalonada, la cota cambió de 37 a 47. En una comprobación aparte en LibreCAD 2.2.1.6 en Ubuntu 24.04.5, colocamos los puntos de referencia de la cota 5 mm por encima de las esquinas superiores del rectángulo. Seleccionamos ambas esquinas derechas cada vez y las desplazamos 20 mm hacia la derecha. La altura se mantuvo en 50 mm. Esta comprobación no afectó a las notas."
     },
     "rev:librecad:method[1][0]": {
       "h": "6d68b98e6ea1",
@@ -265,8 +265,8 @@
       "t": "¿Una pieza conserva su forma al estirarla?"
     },
     "rev:librecad:story:stretch-dimensions.body": {
-      "h": "0678d51837ea",
-      "t": "**Estirar deformó nuestra pieza aunque la cota se actualizó.** Con los puntos de cota incluidos, la medida cambió de 37 a 47, pero los hombros rectos se convirtieron en pendientes.\n\nNo pudimos confirmar si las cotas siguen las ediciones automáticamente."
+      "h": "4aee7aba5d13",
+      "t": "**Estirar deformó nuestra pieza aunque la cota se actualizó.** Con los puntos de cota incluidos, la medida cambió de 37 a 47, pero los hombros rectos se convirtieron en pendientes.\n\nIncluye el punto de referencia de la cota al estirar un dibujo. Estiramos dos rectángulos idénticos de 100 mm a 120 mm. La etiqueta se quedó en 100 mm en la copia donde dejamos el punto de referencia derecho fuera de la selección. En la otra copia lo incluimos y la etiqueta cambió a 120 mm. Ambas etiquetas se mantuvieron así después de volver a abrir los archivos."
     },
     "rev:librecad:story:stretch-dimensions.img[0].alt": {
       "h": "ff59c1498ae5",
