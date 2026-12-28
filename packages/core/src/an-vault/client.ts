@@ -139,10 +139,22 @@ export class AnVaultError extends Error {
     readonly status: number,
     readonly code: string,
     message: string,
+    /** From `Retry-After` on a 429 or 503: how long the vault asks callers to wait. */
+    readonly retryAfterMs?: number,
   ) {
     super(message);
     this.name = "AnVaultError";
   }
+}
+
+/** `Retry-After` as milliseconds from now: delta-seconds or an HTTP date. */
+function retryAfterMs(response: Response): number | undefined {
+  if (response.status !== 429 && response.status !== 503) return undefined;
+  const value = response.headers.get("retry-after")?.trim();
+  if (!value) return undefined;
+  if (/^\d+$/.test(value)) return Number(value) * 1000;
+  const at = Date.parse(value);
+  return Number.isFinite(at) ? Math.max(at - Date.now(), 0) : undefined;
 }
 
 export async function readVaultResponse<T>(response: Response): Promise<T> {
@@ -155,6 +167,7 @@ export async function readVaultResponse<T>(response: Response): Promise<T> {
       response.status,
       "invalid_response",
       `AN Vault returned HTTP ${response.status} with a body that isn't JSON`,
+      retryAfterMs(response),
     );
   }
   if (!response.ok) {
@@ -165,6 +178,7 @@ export async function readVaultResponse<T>(response: Response): Promise<T> {
       response.status,
       error?.code ?? "http_error",
       error?.message ?? `AN Vault returned HTTP ${response.status}`,
+      retryAfterMs(response),
     );
   }
   return json as T;

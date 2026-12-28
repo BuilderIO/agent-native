@@ -55,11 +55,18 @@ const backoffMs = (failures: number) =>
 /** The vault saw a code or refresh token used twice, locked the app and alerted its owners. */
 const REUSE_CODES = new Set(["refresh_token_reused", "enrollment_code_reused"]);
 /**
- * A branch app revoked by idle expiry or branch delete answers `app_unavailable`;
- * one someone else re-keyed answers `invalid_signature`. Either way the branch
- * container enrolls again with a new key, and the vault refuses ids it blocked.
+ * A branch app the vault freed (idle expiry, branch revoke, an owner's "free
+ * id") or someone else re-keyed: the branch container enrolls it again with
+ * the enroll-only token and a new key.
  */
-const BRANCH_REENROLL_CODES = new Set(["app_unavailable", "invalid_signature"]);
+const BRANCH_REENROLL_CODES = new Set([
+  "app_expired",
+  "app_branch_revoked",
+  "app_freed",
+  "invalid_signature",
+]);
+/** The vault blocked the app (owner revoke, reuse suspension) or it isn't active: never enrolled around. */
+const BLOCKED_CODES = new Set(["app_unavailable", "app_blocked"]);
 /**
  * A deployed app's enroll that got no answer may still have redeemed the code,
  * and redeeming it again trips reuse detection, so it isn't retried unless the
@@ -75,12 +82,15 @@ const ENROLLMENT_UNANSWERED = "enrollment_unanswered";
 /** Data-plane refusals worth renewing the access token for once. */
 const RENEW_CODES = new Set([
   "invalid_token",
-  "app_unavailable",
-  "invalid_signature",
+  ...BRANCH_REENROLL_CODES,
+  ...BLOCKED_CODES,
 ]);
+/** The longest `Retry-After` this process honors. */
+const MAX_RETRY_AFTER_MS = 60 * 60_000;
 
 export type AnVaultCredentialFailure =
   | "locked"
+  | "blocked"
   | "no_enrollment_code"
   | "key_file"
   | "invalid_tokens"
@@ -246,9 +256,13 @@ class AppCredential implements AnVaultClient {
           // Renewal runs only for a stale or refused token: don't send it again.
           this.#session = undefined;
           const count = (this.#failure?.count ?? 0) + 1;
+          const asked =
+            error instanceof AnVaultError ? (error.retryAfterMs ?? 0) : 0;
           this.#failure = {
             error,
-            until: this.#now() + backoffMs(count),
+            until:
+              this.#now() +
+              Math.max(backoffMs(count), Math.min(asked, MAX_RETRY_AFTER_MS)),
             count,
           };
           throw error;
@@ -310,6 +324,21 @@ class AppCredential implements AnVaultClient {
   }
 
   async #underLease(
+    stored: StoredCredential | null,
+    owner: string,
+    rejected: string | undefined,
+  ): Promise<Session> {
+    try {
+      return await this.#flow(stored, owner, rejected);
+    } catch (error) {
+      if (error instanceof AnVaultError && BLOCKED_CODES.has(error.code)) {
+        throw this.#blocked(error.code);
+      }
+      throw error;
+    }
+  }
+
+  async #flow(
     stored: StoredCredential | null,
     owner: string,
     rejected: string | undefined,
@@ -393,7 +422,7 @@ class AppCredential implements AnVaultClient {
         throw error;
       }
       this.#deps.log(
-        `AN Vault refused ${this.appId}'s key or tokens (${error.code}): it was revoked or re-keyed. Enrolling it again with the enroll-only token and a new key.`,
+        `AN Vault refused ${this.appId}'s key or tokens (${error.code}): it was freed or re-keyed. Enrolling it again with the enroll-only token and a new key.`,
       );
       return this.#createAndEnroll(flow, owner);
     }
@@ -528,6 +557,18 @@ class AppCredential implements AnVaultClient {
     return new AnVaultCredentialError(
       `AN Vault locked ${this.appId} (${code}) and alerted its owners. ${recovery}`,
       "locked",
+      code,
+    );
+  }
+
+  #blocked(code: string): AnVaultCredentialError {
+    const recovery =
+      this.#config.flow.kind === "static"
+        ? "If it waits for approval, another owner can approve it in the AN Vault console; if it was revoked, re-enroll it with the deploy command."
+        : `Once an owner frees ${this.appId} in the AN Vault console, this container enrolls it again on its own.`;
+    return new AnVaultCredentialError(
+      `AN Vault blocked ${this.appId} or it isn't active (${code}). ${recovery}`,
+      "blocked",
       code,
     );
   }

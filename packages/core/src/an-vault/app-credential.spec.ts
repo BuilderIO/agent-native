@@ -49,6 +49,7 @@ class FakeVault {
       publicKey: string;
       status: "active" | "revoked" | "needs_reenroll";
       blocked: boolean;
+      revokedCode?: string;
       generation: number;
     }
   >();
@@ -73,6 +74,8 @@ class FakeVault {
   dropNext: string | undefined;
   /** Lets a test refuse the connection before the vault sees the request. */
   refuseNext: string | undefined;
+  /** Lets a test rate-limit app creation until this time, answering with `Retry-After`. */
+  rateLimitedUntil = 0;
 
   fetch: typeof fetch = async (input, init) => {
     const url = new URL(String(input));
@@ -106,10 +109,15 @@ class FakeVault {
     return app;
   }
 
-  revoke(appId: string, blocked = false): void {
+  /** Idle expiry, a branch revoke or an owner's "free id" free the id; an owner's revoke blocks it. */
+  revoke(
+    appId: string,
+    why: "expired" | "branch_revoked" | "freed" | "owner",
+  ): void {
     const app = this.app(appId);
     app.status = "revoked";
-    app.blocked = blocked;
+    app.blocked = why === "owner";
+    app.revokedCode = why === "owner" ? undefined : `app_${why}`;
     app.generation += 1;
   }
 
@@ -132,7 +140,9 @@ class FakeVault {
     if (app instanceof Response) return app;
     const [appId, row] = app;
     if (row.status !== "active")
-      return error(403, "app_unavailable", "App is not active");
+      return row.revokedCode && !row.blocked
+        ? error(403, row.revokedCode, "App id was freed")
+        : error(403, "app_unavailable", "App is not active");
     if (route === "POST /v1/auth/enroll") {
       const code = this.codes.get(JSON.parse(body).code);
       if (!code || code.appId !== appId)
@@ -187,8 +197,16 @@ class FakeVault {
     const { workspaceId, appId, publicKey } = JSON.parse(body);
     if (!/^[A-Za-z0-9][A-Za-z0-9._-]*--[A-Za-z0-9][A-Za-z0-9._-]*$/.test(appId))
       return error(400, "branch_app_id_required", "Branch ids only");
+    if (this.now < this.rateLimitedUntil) {
+      const response = error(429, "rate_limited", "Too many app changes");
+      response.headers.set(
+        "retry-after",
+        String(Math.ceil((this.rateLimitedUntil - this.now) / 1000)),
+      );
+      return response;
+    }
     const existing = this.apps.get(appId);
-    if (existing?.blocked) return error(409, "app_exists", "Id is blocked");
+    if (existing?.blocked) return error(409, "app_blocked", "Id is blocked");
     if (existing?.publicKey === publicKey)
       return error(409, "app_key_unchanged", "Use a new key");
     this.apps.set(appId, {
@@ -547,10 +565,13 @@ describe("static flow", () => {
   it("fails closed when the app was revoked, without creating anything", async () => {
     const { config } = deployedApp();
     await client(config).request("GET", "/v1/items/x");
-    vault.revoke("dispatch");
+    vault.revoke("dispatch", "owner");
     const error = await failure(client(config).request("GET", "/v1/items/x"));
-    expect(error).toBeInstanceOf(AnVaultError);
-    expect((error as AnVaultError).code).toBe("app_unavailable");
+    expect(error).toMatchObject({
+      reason: "blocked",
+      vaultCode: "app_unavailable",
+    });
+    expect((error as Error).message).toContain("deploy command");
     expect(vault.count("POST /v1/manage/apps")).toBe(0);
     expect((await storedRow())?.access_token).toBeTruthy();
   });
@@ -570,7 +591,7 @@ describe("static flow", () => {
     const { config } = deployedApp();
     const app = client(config);
     await app.request("GET", "/v1/items/x");
-    vault.revoke("dispatch");
+    vault.revoke("dispatch", "owner");
     vault.now += ACCESS_TTL_MS;
     await failure(app.request("GET", "/v1/items/x"));
     const calls = vault.calls.length;
@@ -719,23 +740,26 @@ describe("branch flow", () => {
     expect(vault.count("POST /v1/auth/enroll")).toBe(1);
   });
 
-  it("enrolls again with a new key after idle expiry or branch revoke", async () => {
-    await client(branchConfig()).request("GET", "/v1/items/x");
-    const oldKey = fs.readFileSync(keyFile(appId), "utf8");
-    vault.revoke(appId);
-    vault.now += ACCESS_TTL_MS;
-    await expect(
-      client(branchConfig()).request("GET", "/v1/items/x"),
-    ).resolves.toMatchObject({ appId });
-    expect(vault.count("POST /v1/manage/apps")).toBe(2);
-    expect(fs.readFileSync(keyFile(appId), "utf8")).not.toBe(oldKey);
-    expect(logs.join("\n")).toContain("app_unavailable");
-  });
+  it.each(["expired", "branch_revoked", "freed"] as const)(
+    "enrolls again with a new key after the vault freed the id (%s)",
+    async (why) => {
+      await client(branchConfig()).request("GET", "/v1/items/x");
+      const oldKey = fs.readFileSync(keyFile(appId), "utf8");
+      vault.revoke(appId, why);
+      vault.now += ACCESS_TTL_MS;
+      await expect(
+        client(branchConfig()).request("GET", "/v1/items/x"),
+      ).resolves.toMatchObject({ appId });
+      expect(vault.count("POST /v1/manage/apps")).toBe(2);
+      expect(fs.readFileSync(keyFile(appId), "utf8")).not.toBe(oldKey);
+      expect(logs.join("\n")).toContain(`app_${why}`);
+    },
+  );
 
   it("enrolls again when a running instance's access token stops working after a revoke", async () => {
     const app = client(branchConfig());
     await app.request("GET", "/v1/items/x");
-    vault.revoke(appId);
+    vault.revoke(appId, "branch_revoked");
     await expect(app.request("GET", "/v1/items/x")).resolves.toMatchObject({
       appId,
     });
@@ -760,15 +784,56 @@ describe("branch flow", () => {
     expect(fs.existsSync(keyFile(appId))).toBe(true);
   });
 
-  it("fails closed when the vault keeps the id blocked", async () => {
+  it("fails closed while an owner keeps the id blocked, and enrolls again on its own once they free it", async () => {
+    const app = client(branchConfig());
+    await app.request("GET", "/v1/items/x");
+    vault.revoke(appId, "owner");
+    const error = await failure(app.request("GET", "/v1/items/x"));
+    expect(error).toMatchObject({
+      reason: "blocked",
+      vaultCode: "app_unavailable",
+    });
+    expect((error as Error).message).toContain("frees");
+    expect(vault.count("POST /v1/manage/apps")).toBe(1);
+
+    vault.revoke(appId, "freed");
+    vault.now += 5_001;
+    await expect(app.request("GET", "/v1/items/x")).resolves.toMatchObject({
+      appId,
+    });
+    expect(vault.count("POST /v1/manage/apps")).toBe(2);
+  });
+
+  it("fails closed when the vault refuses to re-key a blocked id", async () => {
     await client(branchConfig()).request("GET", "/v1/items/x");
-    vault.revoke(appId, true);
-    vault.now += ACCESS_TTL_MS;
+    vault.revoke(appId, "owner");
+    fs.rmSync(keyFile(appId));
     const error = await failure(
       client(branchConfig()).request("GET", "/v1/items/x"),
     );
-    expect(error).toBeInstanceOf(AnVaultError);
-    expect((error as AnVaultError).code).toBe("app_exists");
+    expect(error).toMatchObject({
+      reason: "blocked",
+      vaultCode: "app_blocked",
+    });
+    expect(vault.count("POST /v1/auth/enroll")).toBe(1);
+  });
+
+  it("waits as long as the vault's Retry-After asks before creating the app again", async () => {
+    const app = client(branchConfig());
+    vault.rateLimitedUntil = vault.now + 120_000;
+    const error = await failure(app.request("GET", "/v1/items/x"));
+    expect(error).toMatchObject({
+      code: "rate_limited",
+      retryAfterMs: 120_000,
+    });
+    vault.now += 60_000;
+    await failure(app.request("GET", "/v1/items/x"));
+    expect(vault.count("POST /v1/manage/apps")).toBe(1);
+    vault.now += 60_000;
+    await expect(app.request("GET", "/v1/items/x")).resolves.toMatchObject({
+      appId,
+    });
+    expect(vault.count("POST /v1/manage/apps")).toBe(2);
   });
 
   it("locks on reuse and never re-enrolls on its own", async () => {
@@ -829,7 +894,7 @@ describe("secrecy", () => {
     vault.rekey("dispatch--austral-3fa9c1d2e4");
     vault.now += ACCESS_TTL_MS;
     await app.request("GET", "/v1/items/x");
-    vault.revoke("dispatch--austral-3fa9c1d2e4", true);
+    vault.revoke("dispatch--austral-3fa9c1d2e4", "owner");
     vault.now += ACCESS_TTL_MS;
     const error = await failure(app.request("GET", "/v1/items/x"));
     const visible = [

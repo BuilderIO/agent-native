@@ -5,7 +5,7 @@ import {
   verify,
 } from "node:crypto";
 
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 
 import {
   AN_VAULT_ID_PATTERN,
@@ -225,6 +225,33 @@ describe("readVaultResponse", () => {
       status: 502,
       code: "http_error",
       message: "AN Vault returned HTTP 502",
+    });
+  });
+
+  it("keeps the vault's Retry-After on a rate limit, in seconds or as a date", async () => {
+    const limited = (retryAfter: string, status = 429) =>
+      readVaultResponse(
+        new Response(
+          JSON.stringify({ error: { code: "rate_limited", message: "Slow" } }),
+          { status, headers: { "retry-after": retryAfter } },
+        ),
+      ).catch((e: unknown) => e);
+    expect(await limited("120")).toMatchObject({
+      code: "rate_limited",
+      retryAfterMs: 120_000,
+    });
+    vi.useFakeTimers();
+    vi.setSystemTime(Date.parse("2027-01-04T10:00:00.000Z"));
+    try {
+      expect(await limited("Mon, 04 Jan 2027 10:01:30 GMT", 503)).toMatchObject(
+        { retryAfterMs: 90_000 },
+      );
+    } finally {
+      vi.useRealTimers();
+    }
+    expect(await limited("soon")).toMatchObject({ retryAfterMs: undefined });
+    expect(await limited("120", 403)).toMatchObject({
+      retryAfterMs: undefined,
     });
   });
 
