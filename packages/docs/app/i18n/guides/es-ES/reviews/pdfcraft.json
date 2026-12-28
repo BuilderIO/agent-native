@@ -630,7 +630,7 @@
     },
     "rev:pdfcraft:story:redaction.clip.alt": {
       "h": "bdc1a389c1be",
-      "t": "PdfCraft web 0.23.2 en bucle local con un PDF sintético de informe de campo donde dibujar una marca de redacción sobre el código de cuenta ficticio PINE-4082 y aplicar las redacciones lo cubre con una barra negra sólida, y luego deshacer dos veces quita la marca y restaura la página"
+      "t": "PdfCraft web 0.23.2 en bucle local con un PDF sintético de informe de campo donde dibujar una marca de ocultación sobre el código de cuenta ficticio PINE-4082 y aplicar las ocultaciones lo cubre con una barra negra sólida, y luego deshacer dos veces quita la marca y restaura la página"
     }
   }
 }

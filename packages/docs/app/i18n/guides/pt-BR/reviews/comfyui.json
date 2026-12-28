@@ -542,7 +542,7 @@
     },
     "rev:comfyui:story:boxes.clip.alt": {
       "h": "aa85733958a4",
-      "t": "O ComfyUI 0.50.0 frontend 1.62.4 em CPU loopback com um fluxo de trabalho de imagem de jardim sintético onde esfregar a caixa central Upscale Image de 512 para 1024 e arrastá-la para a direita e de volta mantém os links conectados, e digitar 512 de volta restaura o fluxo inicial"
+      "t": "O ComfyUI 0.50.0 frontend 1.62.4 em CPU loopback com um fluxo de trabalho de imagem de jardim sintético onde arrastar a caixa central Upscale Image de 512 para 1024 e arrastá-la para a direita e de volta mantém os links conectados, e digitar 512 de volta restaura o fluxo inicial"
     }
   }
 }
