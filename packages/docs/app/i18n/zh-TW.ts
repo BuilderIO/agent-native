@@ -4688,6 +4688,8 @@ const messages = {
         "{{total}} 個月中至少有 {{busy}} 個月有改進，這些月通常各有 {{usual}} 項或更多。",
       monthFew: "{{total}} 個月中只有 {{busy}} 個月有改進。",
       monthLeast: "{{total}} 個月中至少有 {{busy}} 個月有改進。",
+      monthGaps:
+        "我們在 {{total}} 個月中的 {{busy}} 個月裡找到了 {{found}} 項改進。有 {{unread}} 個月我們無法查到，所以實際可能更多。",
       monthFixes: "只推出了修正，沒有改進。",
       monthNone: "這 {{total}} 個月沒有公布任何改進。",
       monthUnread: "在我們能查到的月份裡，沒有發現改進。",
@@ -4725,6 +4727,8 @@ const messages = {
     },
     weekOf: "{{date}}起的一週：{{count}} 項變更",
     inMonth: "{{date}}：{{count}} 項改進",
+    similarScores:
+      "數量相差很大，得分也可能相近。超過一定數量後，更多的變更或改進不再加分，持續穩定的工作也計入得分。",
     weeklyChanges: "每週計入的變更數，{{from}}至{{to}}。",
     can: "{{app}} 能做什麼",
     half: "部分支援或模組以一半計算。",

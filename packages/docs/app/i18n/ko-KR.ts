@@ -4886,6 +4886,8 @@ const koKR = {
         "{{total}}개월 중 적어도 {{busy}}개월에 개선이 있었고, 그런 달에는 보통 {{usual}}건 이상이었습니다.",
       monthFew: "{{total}}개월 중 {{busy}}개월에만 개선이 있었습니다.",
       monthLeast: "{{total}}개월 중 적어도 {{busy}}개월에 개선이 있었습니다.",
+      monthGaps:
+        "{{total}}개월 중 {{busy}}개월에서 개선 {{found}}건을 찾았습니다. {{unread}}개월은 확인할 수 없었으므로 실제로는 더 많을 수 있습니다.",
       monthFixes: "수정만 나왔고 개선은 없었습니다.",
       monthNone: "이 {{total}}개월 동안 발표된 개선이 없었습니다.",
       monthUnread: "확인할 수 있었던 달에는 개선을 찾지 못했습니다.",
@@ -4924,6 +4926,8 @@ const koKR = {
     },
     weekOf: "{{date}} 주: 변경 {{count}}건",
     inMonth: "{{date}}: 개선 {{count}}건",
+    similarScores:
+      "건수가 크게 달라도 점수는 비슷할 수 있습니다. 일정한 양을 넘으면 변경이나 개선이 더 많아도 점수가 오르지 않으며, 꾸준히 작업했는지도 점수에 들어갑니다.",
     weeklyChanges: "주별로 센 변경 수, {{from}}~{{to}}.",
     can: "{{app}}가 할 수 있는 것",
     half: "부분 지원 또는 모드는 절반으로 계산합니다.",

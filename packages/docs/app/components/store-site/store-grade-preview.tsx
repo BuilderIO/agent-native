@@ -393,9 +393,11 @@ function DevelopmentPanel({ product }: { product: GradedProduct }) {
   return (
     <>
       <p className={title}>{reason ?? summary(item)}</p>
-      <div className="mt-3">
-        <ChangesLine item={item} />
-      </div>
+      {!item.changes.sparse && (
+        <div className="mt-3">
+          <ChangesLine item={item} />
+        </div>
+      )}
     </>
   );
 }
