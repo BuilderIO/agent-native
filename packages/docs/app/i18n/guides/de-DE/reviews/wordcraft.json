@@ -245,12 +245,12 @@
       "t": "Ein Bericht eines Reviewers mit Kommentaren, die den Text abdecken"
     },
     "rev:wordcraft:story:word-files.heading": {
-      "h": "ec85b025df44",
-      "t": "Bleibt eine Tabelle auf derselben Seite wie in Word?"
+      "h": "f525fe36b336",
+      "t": "Bleiben Tabellenüberschriften bei einem Seitenumbruch zusammen?"
     },
     "rev:wordcraft:story:word-files.b[0].t[0]": {
-      "h": "4fed5c9ee31d",
-      "t": "**Eine Tabelle kann auf die nächste Seite wandern, selbst wenn die Seitenzahl stimmt.** Wenn dich ein Kollege in Word auf eine Seite verweist, ist der Tabellentitel ein besserer Anhaltspunkt."
+      "h": "d2727fd42fc3",
+      "t": "**Prüfen Sie Tabellenüberschriften an Seitenumbrüchen.** In einer 13-seitigen Arbeit hielt Word die Spaltenüberschriften zusammen. WordCraft ließ „Percentage“ unten auf einer Seite und „(%)“ oben auf der nächsten."
     },
     "rev:wordcraft:story:word-files.b[1].t[0]": {
       "h": "af90dcdd77aa",

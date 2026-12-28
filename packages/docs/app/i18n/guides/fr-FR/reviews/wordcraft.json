@@ -245,12 +245,12 @@
       "t": "Le rapport d’un relecteur sur des commentaires couvrant le texte"
     },
     "rev:wordcraft:story:word-files.heading": {
-      "h": "ec85b025df44",
-      "t": "Un tableau restera-t-il sur la même page que dans Word ?"
+      "h": "f525fe36b336",
+      "t": "Les en-têtes de tableau restent-ils ensemble lors d’un saut de page ?"
     },
     "rev:wordcraft:story:word-files.b[0].t[0]": {
-      "h": "4fed5c9ee31d",
-      "t": "**Un tableau peut passer à la page suivante même lorsque le nombre de pages correspond.** Si un collègue vous indique une page dans Word, le titre du tableau est un meilleur repère."
+      "h": "d2727fd42fc3",
+      "t": "**Vérifiez les en-têtes de tableau aux sauts de page.** Dans un article de 13 pages, Word a gardé les en-têtes de colonnes ensemble. WordCraft a laissé « Percentage » en bas d’une page et « (%) » en haut de la suivante."
     },
     "rev:wordcraft:story:word-files.b[1].t[0]": {
       "h": "af90dcdd77aa",

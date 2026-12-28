@@ -245,12 +245,12 @@
       "t": "一位审阅者关于覆盖正文的评论的报告"
     },
     "rev:wordcraft:story:word-files.heading": {
-      "h": "ec85b025df44",
-      "t": "表格会像在 Word 中一样留在同一页吗？"
+      "h": "f525fe36b336",
+      "t": "表格标题在分页处会保持在一起吗？"
     },
     "rev:wordcraft:story:word-files.b[0].t[0]": {
-      "h": "4fed5c9ee31d",
-      "t": "**即使页数一致，表格也可能移到下一页。**如果同事在 Word 中指给您看某一页，表格标题是更好的参照。"
+      "h": "d2727fd42fc3",
+      "t": "**检查分页处的表格标题。** 在一篇 13 页的论文中，Word 让列标题保持在一起。WordCraft 却把“Percentage”留在了前一页底部，把“(%)”分到了下一页顶部。"
     },
     "rev:wordcraft:story:word-files.b[1].t[0]": {
       "h": "af90dcdd77aa",

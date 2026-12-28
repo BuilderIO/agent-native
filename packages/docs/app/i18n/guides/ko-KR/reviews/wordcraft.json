@@ -245,12 +245,12 @@
       "t": "텍스트를 덮은 주석에 관한 리뷰어의 보고서"
     },
     "rev:wordcraft:story:word-files.heading": {
-      "h": "ec85b025df44",
-      "t": "표가 Word에서와 같은 페이지에 머무르나요?"
+      "h": "f525fe36b336",
+      "t": "페이지 나누기에서 표 머리글이 함께 유지되나요?"
     },
     "rev:wordcraft:story:word-files.b[0].t[0]": {
-      "h": "4fed5c9ee31d",
-      "t": "**페이지 수는 같아도 표가 다음 페이지로 넘어갈 수 있습니다.** 동료가 Word의 특정 페이지를 알려준다면, 표 제목을 기준으로 찾는 편이 더 낫습니다."
+      "h": "d2727fd42fc3",
+      "t": "**페이지 나누기에서 표 머리글을 확인하세요.** 13쪽짜리 논문 하나에서 Word는 열 머리글을 함께 유지했습니다. WordCraft는 ‘Percentage’를 한 페이지 맨 아래에 두고 ‘(%)’를 다음 페이지 맨 위로 넘겼습니다."
     },
     "rev:wordcraft:story:word-files.b[1].t[0]": {
       "h": "af90dcdd77aa",
