@@ -4915,7 +4915,7 @@ const deDE = {
     importGmailAgentNativeMail:
       "Agent-Native Mail bietet keine Möglichkeit, E-Mail-Dateien (.eml oder .mbox) zu öffnen.",
     importTodoistSuperProductivity:
-      "Super Productivity in Agent-Native kann keine Todoist-CSV-Dateien importieren oder den Todoist-Importer öffnen. Die Mac-App des Herstellers importierte unsere Aufgaben und behielt deren Daten bei.",
+      "Super Productivity in Agent-Native kann keine Todoist-CSV-Dateien importieren oder den Todoist-Importer öffnen. Die Mac-App des Herstellers übernahm die Aufgaben samt Fälligkeitsterminen.",
     importAmplitudeUmami:
       "Umami bietet keine Möglichkeit, Amplitude-Ereignisse zu importieren.",
     notYetGraded: "Noch nicht bewertet",

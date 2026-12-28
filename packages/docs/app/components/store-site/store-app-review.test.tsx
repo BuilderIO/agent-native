@@ -125,9 +125,20 @@ it("puts one sentence above the good points and Get after the review link", asyn
   }
 }, 60_000);
 
+// oracle-change: The setup video belongs only beside setup instructions on the review.
+it("leads the Open WebUI option with an answer and no setup video", async () => {
+  const section = (await servedPage("chatgpt")).querySelector(
+    "#option-open-webui",
+  );
+  assert(section);
+  expect(section.querySelector("video")).toBeNull();
+  expect(
+    section.querySelector('img[src*="open-webui-retry.webp"]'),
+  ).not.toBeNull();
+});
+
 it.each([
   ["manus", "openclaw"],
-  ["chatgpt", "open-webui"],
   ["loom", "clips"],
   ["google-calendar", "calendar"],
 ])(
