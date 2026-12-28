@@ -109,8 +109,8 @@
       "t": "Illustrator ist die Referenz für das eigene Format, daher steht bei der Kompatibilität „Natives Format“. In die Gesamtnote fließt sie nicht ein."
     },
     "rev:vectorcraft:method[1][0]": {
-      "h": "11d27514025e",
-      "t": "Wir probierten Image Trace mit 16 Farben und Expand an einem 2.000 Pixel breiten Schmetterlingsbild in VectorCraft 0.25.3 für das Web aus. In einer SVG-Datei verschoben wir einen Punkt mit Direct Selection und die angrenzende Kurve bewegte sich mit. In Separations Preview konnten wir allein die Cyan-Farbe in Graustufen anzeigen. Wir haben die Zeichnung nicht gedruckt. Unsere Angaben zur .ai-Unterstützung stammen aus der Dokumentation der Entwickler, und wir haben den Quellcode des MCP-Servers gelesen, ohne ihn auszuführen. In einem separaten Test in Headless-Chromium speicherten wir einen Kreis und ein Rechteck auf verschiedenen Zeichenflächen und öffneten die Datei in einer neuen Sitzung erneut. Wir exportierten jede Zeichenfläche als PNG und als SVG. In diesem CMYK-Dokument wirkten einige Farbfelder im Wähler blau, ergaben in der gespeicherten Datei und den Exporten jedoch andere Farben. Verlaufsgitter haben wir nicht getestet."
+      "h": "aa08bc46c4a9",
+      "t": "Wir probierten Image Trace mit 16 Farben und Expand an einem 2.000 Pixel breiten Schmetterlingsbild in VectorCraft 0.25.3 für das Web aus. In einer SVG-Datei verschoben wir einen Punkt mit Direct Selection und die angrenzende Kurve bewegte sich mit. In Separations Preview konnten wir allein die Cyan-Farbe in Graustufen anzeigen. Wir haben die Zeichnung nicht gedruckt. Unsere Angaben zur .ai-Unterstützung stammen aus der Dokumentation der Entwickler, und wir haben den Quellcode des MCP-Servers gelesen, ohne ihn auszuführen. In einem separaten Test in Headless-Chromium speicherten wir einen Kreis und ein Rechteck auf verschiedenen Zeichenflächen und öffneten die Datei in einer neuen Sitzung erneut. Wir exportierten jede Zeichenfläche als PNG und als SVG. In diesem CMYK-Dokument wirkten einige Farbfelder im Wähler blau, ergaben in der gespeicherten Datei und den Exporten jedoch andere Farben. In Headless-Chrome nutzten wir Object > Create Gradient Mesh für ein Rechteck, stellten drei Zeilen und drei Spalten ein, änderten die Farben von drei Punkten und verschoben den Mittelpunkt. Wir öffneten das Projekt in einer neuen Sitzung erneut und prüften das Gitter und seine Farben. Die exportierte SVG-Datei enthielt 113 Polygone und kein Verlaufsgitter."
     },
     "rev:vectorcraft:method[2][0]": {
       "h": "014aaba12576",
@@ -417,8 +417,8 @@
       "t": "Beide Programme können einzelne Druckfarben vor dem Druck in der Vorschau anzeigen. In VectorCrafts Separationsvorschau wird Cyan in Graustufen dargestellt. Wir haben damit nicht gedruckt."
     },
     "rev:vectorcraft:note:gradient-mesh": {
-      "h": "2085c4a12dd5",
-      "t": "Beide unterstützen Verlaufsnetze für weiche Farbübergänge über eine Fläche. Wir haben Verlaufsnetze in VectorCraft selbst nicht getestet."
+      "h": "1ef52d7782c2",
+      "t": "Beide unterstützen Verlaufsgitter. Behalten Sie die VectorCraft-Datei, wenn das Gitter erhalten bleiben soll. Beim erneuten Öffnen blieben Punktfarben und Positionen erhalten. Die SVG-Datei verwendete stattdessen 113 farbige Polygone."
     },
     "rev:vectorcraft:story:logo.b[1].img[0].detail": {
       "h": "6dfbd9bfc6aa",

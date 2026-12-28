@@ -109,8 +109,8 @@
       "t": "Illustrator 是自身格式的基准，因此兼容性显示为“原生格式”。总体评分不计入这一项。"
     },
     "rev:vectorcraft:method[1][0]": {
-      "h": "11d27514025e",
-      "t": "我们在网页版 VectorCraft 0.25.3 中对一张宽 2,000 像素的蝴蝶图片测试了 16 色 Image Trace 和 Expand。在 SVG 中，我们用 Direct Selection 移动一个锚点，相邻曲线也随之移动。在 Separations Preview 中，我们可以只以灰度查看青色油墨。我们没有打印这幅图。关于 .ai 支持的信息来自开发团队文档，我们阅读了 MCP 服务器源码但未运行。在无头 Chromium 的另一项测试中，我们在不同画板上保存了一个圆形和一个矩形，并在新会话中重新打开文件，将每块画板分别导出为 PNG 和 SVG。在这个 CMYK 文档中，有些色板在拾色器中呈蓝色，但在保存的文件和导出结果中变成了其他颜色。我们尚未测试渐变网格。"
+      "h": "aa08bc46c4a9",
+      "t": "我们在网页版 VectorCraft 0.25.3 中对一张宽 2,000 像素的蝴蝶图片测试了 16 色 Image Trace 和 Expand。在 SVG 中，我们用 Direct Selection 移动一个锚点，相邻曲线也随之移动。在 Separations Preview 中，我们可以只以灰度查看青色油墨。我们没有打印这幅图。关于 .ai 支持的信息来自开发团队文档，我们阅读了 MCP 服务器源码但未运行。在无头 Chromium 的另一项测试中，我们在不同画板上保存了一个圆形和一个矩形，并在新会话中重新打开文件，将每块画板分别导出为 PNG 和 SVG。在这个 CMYK 文档中，有些色板在拾色器中呈蓝色，但在保存的文件和导出结果中变成了其他颜色。在无头 Chrome 中，我们对一个矩形使用了 Object > Create Gradient Mesh，设置了三行三列，修改了三个点的颜色并移动了中心点。我们在新会话中重新打开项目，检查了网格及其颜色。导出的 SVG 包含 113 个多边形，没有渐变网格。"
     },
     "rev:vectorcraft:method[2][0]": {
       "h": "014aaba12576",
@@ -417,8 +417,8 @@
       "t": "两款应用都支持在打印前预览单独的油墨颜色。在 VectorCraft 的分色预览中，青色会以灰度显示；我们没有用它实际打印。"
     },
     "rev:vectorcraft:note:gradient-mesh": {
-      "h": "2085c4a12dd5",
-      "t": "两款应用都支持渐变网格，可在表面实现柔和的色彩融合。我们自己没有测试过 VectorCraft 的渐变网格。"
+      "h": "1ef52d7782c2",
+      "t": "两者都支持渐变网格。如果要保留网格，请保留 VectorCraft 文件；重新打开时它保留了各点的颜色和位置，而导出的 SVG 改用了 113 个彩色多边形。"
     },
     "rev:vectorcraft:story:logo.b[1].img[0].detail": {
       "h": "6dfbd9bfc6aa",
