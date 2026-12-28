@@ -642,51 +642,18 @@ export async function resolveOAuthCredentialAccess<
   const baselineRevision = state.revision;
   const holder = dependencies.holderId();
   while (dependencies.now() - startedAt <= maxWaitMs) {
-    let lease = await acquireLease(
+    // Allow taking over an expired lease (crash/redeploy mid-refresh): the
+    // immediate re-read below returns any token the prior holder already saved,
+    // and otherwise attempts recovery instead of permanently locking out.
+    const lease = await acquireLease(
       identity,
       holder,
       state.revision,
       !state.credential.oauthLifecycle,
       leaseMs,
       dependencies.now(),
+      true,
     );
-    if (lease === "abandoned") {
-      // A prior holder may have crashed, scaled down, or redeployed mid-refresh
-      // before releasing its lease. Check whether it already persisted a rotated
-      // token; if not, take over the expired lease and attempt refresh instead of
-      // permanently locking out the connection.
-      state = await readStoredOAuthCredentialState<T>(
-        identity,
-        stateReadOptions(options, dependencies.now()),
-      );
-      if (
-        state.kind === "connected" &&
-        (state.revision !== baselineRevision ||
-          isUsable(state.credential, state.revision, dependencies.now()))
-      ) {
-        return { state, accessToken: state.credential.tokens.access_token };
-      }
-      if (
-        state.kind === "missing" ||
-        state.kind === "malformed" ||
-        state.kind === "reconnect_required"
-      ) {
-        return { state, accessToken: null };
-      }
-      lease = await acquireLease(
-        identity,
-        holder,
-        state.revision,
-        !state.credential.oauthLifecycle,
-        leaseMs,
-        dependencies.now(),
-        true,
-      );
-      if (lease !== "acquired") {
-        await dependencies.sleep(waitMs);
-        continue;
-      }
-    }
     if (lease === "held") {
       await dependencies.sleep(waitMs);
       state = await readStoredOAuthCredentialState<T>(
