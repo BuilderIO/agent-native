@@ -445,8 +445,8 @@
       "t": "我可以把 Lucidchart 的数据库图表导入 drawDB 吗？"
     },
     "alt:lucidchart:app:drawdb.rev.qa[2].a": {
-      "h": "664847aa26e8",
-      "t": "在我们的测试中不能。我们的 Lucidchart 免费账户没有给出任何 drawDB 能用的 SQL 文件，drawDB 也拒绝了 JSON 导出。另外，10 个公开的示例数据库 SQL 文件中有 5 个能打开，其余因语法错误停止。Lucid 表示其 SQL 导出不含关系，所以请保留一份图表以便重新连接各表。"
+      "h": "2c955e03cc79",
+      "t": "在我们的测试中不能。我们的 Lucidchart 免费账户没有给出任何 drawDB 能用的 SQL 文件，drawDB 也拒绝了 JSON 导出。Lucid 表示其 SQL 导出不含关系，所以请保留一份图表以便重新连接各表。\n\ndrawDB 打开了我们尝试的十个公开 SQL 样本中的一半。其余的遇到了语法错误，而且没有一个来自 Lucidchart。"
     },
     "alt:lucidchart:app:drawdb.rev.qa[2].sources[0]": {
       "h": "d25c56f5460d",
@@ -597,8 +597,8 @@
       "t": "可以读取 SQL 文件"
     },
     "alt:lucidchart:compat.table.row[2].c[2]": {
-      "h": "8c3b19ec6734",
-      "t": "我们的 Lucidchart 免费账户**没有给出任何 drawDB 能用的 SQL 文件**。我们的表是用普通矩形画的。drawDB 也拒绝了 Lucidchart 的 JSON 导出。另外，10 个公开的示例数据库 SQL 文件中有 5 个能在这里打开（仅打开），其余 5 个因语法错误停止，多出在 CREATE TABLE 之外的语句上，一个 PostgreSQL 文件的视图也被漏掉了。"
+      "h": "b052628e1c64",
+      "t": "我们的 Lucidchart 免费账户**没有给出任何 drawDB 能用的 SQL 文件**。我们的表是用普通矩形画的。drawDB 也拒绝了 Lucidchart 的 JSON 导出。十个公开 SQL 样本中只有一半能在 drawDB 中打开。其余的遇到了语法错误，通常不止 CREATE TABLE。一个 PostgreSQL 视图不见了。这些文件没有一个来自 Lucidchart，我们只检查了打开情况。"
     },
     "alt:lucidchart:compat.table.row[3].c[0]": {
       "h": "b92c45a7f145",

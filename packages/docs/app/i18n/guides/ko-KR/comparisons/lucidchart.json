@@ -445,8 +445,8 @@
       "t": "Lucidchart 데이터베이스 다이어그램을 drawDB로 가져올 수 있나요?"
     },
     "alt:lucidchart:app:drawdb.rev.qa[2].a": {
-      "h": "664847aa26e8",
-      "t": "저희 시험에서는 안 됐습니다. 무료 Lucidchart 계정에서는 drawDB가 쓸 수 있는 SQL 파일을 얻지 못했고, drawDB는 JSON 내보내기를 거부했습니다. 이와 별도로, 공개된 예제 데이터베이스 SQL 파일 10개 중 5개는 열렸고 나머지는 문법 오류로 멈췄습니다. Lucid는 SQL 내보내기에 관계가 빠진다고 하므로, 테이블을 다시 연결할 수 있도록 다이어그램 사본을 보관하세요."
+      "h": "2c955e03cc79",
+      "t": "저희 시험에서는 안 됐습니다. 무료 Lucidchart 계정에서는 drawDB가 쓸 수 있는 SQL 파일을 얻지 못했고, drawDB는 JSON 내보내기를 거부했습니다. Lucid는 SQL 내보내기에 관계가 빠진다고 하므로, 테이블을 다시 연결할 수 있도록 다이어그램 사본을 보관하세요.\n\ndrawDB는 시도한 공개 SQL 샘플 10개 중 절반을 열었습니다. 나머지는 구문 오류가 났고 어느 것도 Lucidchart에서 온 것이 아닙니다."
     },
     "alt:lucidchart:app:drawdb.rev.qa[2].sources[0]": {
       "h": "d25c56f5460d",
@@ -597,8 +597,8 @@
       "t": "SQL 파일 읽기 가능"
     },
     "alt:lucidchart:compat.table.row[2].c[2]": {
-      "h": "8c3b19ec6734",
-      "t": "무료 Lucidchart 계정에서는 **drawDB가 쓸 수 있는 SQL 파일을 얻지 못했습니다**. 테이블은 단순한 사각형으로 그렸습니다. drawDB는 Lucidchart의 JSON 내보내기도 거부했습니다. 이와 별도로, 공개된 예제 데이터베이스 SQL 파일 10개 중 5개는 여기서 열렸습니다(열기만). 나머지 5개는 주로 CREATE TABLE 이외의 구문에서 문법 오류로 멈췄고, PostgreSQL 파일의 뷰는 빠졌습니다."
+      "h": "b052628e1c64",
+      "t": "무료 Lucidchart 계정에서는 **drawDB가 쓸 수 있는 SQL 파일을 얻지 못했습니다**. 테이블은 단순한 사각형으로 그렸습니다. drawDB는 Lucidchart의 JSON 내보내기도 거부했습니다. 공개 SQL 샘플 10개 중 절반만 drawDB에서 열렸습니다. 나머지는 CREATE TABLE을 넘어서 자주 구문 오류가 났습니다. PostgreSQL 뷰 1개가 사라졌습니다. 이 파일들은 어느 것도 Lucidchart에서 온 것이 아니며 열기만 확인했습니다."
     },
     "alt:lucidchart:compat.table.row[3].c[0]": {
       "h": "b92c45a7f145",

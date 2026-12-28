@@ -445,8 +445,8 @@
       "t": "Lucidchart のデータベース図を drawDB に取り込めますか？"
     },
     "alt:lucidchart:app:drawdb.rev.qa[2].a": {
-      "h": "664847aa26e8",
-      "t": "当社のテストではできませんでした。無料の Lucidchart アカウントからは drawDB で使える SQL ファイルが得られず、drawDB は JSON の書き出しも受け付けませんでした。これとは別に、公開されているサンプルデータベースの SQL ファイル10件のうち5件は開けましたが、残りは構文エラーで止まりました。Lucid によると SQL の書き出しにはリレーションが含まれないため、テーブルをつなぎ直せるよう図の控えを残してください。"
+      "h": "2c955e03cc79",
+      "t": "当社のテストではできませんでした。無料の Lucidchart アカウントからは drawDB で使える SQL ファイルが得られず、drawDB は JSON の書き出しも受け付けませんでした。Lucid によると SQL の書き出しにはリレーションが含まれないため、テーブルをつなぎ直せるよう図の控えを残してください。\n\ndrawDB は、試した公開 SQL サンプル 10 件の半分を開けました。残りは構文エラーになり、いずれも Lucidchart からのものではありませんでした。"
     },
     "alt:lucidchart:app:drawdb.rev.qa[2].sources[0]": {
       "h": "d25c56f5460d",
@@ -597,8 +597,8 @@
       "t": "SQL ファイルを読み込めます"
     },
     "alt:lucidchart:compat.table.row[2].c[2]": {
-      "h": "8c3b19ec6734",
-      "t": "無料の Lucidchart アカウントからは、**drawDB で使える SQL ファイルは得られませんでした**。テーブルはただの長方形で描いていました。drawDB は Lucidchart の JSON 書き出しも受け付けませんでした。これとは別に、公開されているサンプルデータベースの SQL ファイル10件のうち5件はここで開けました（開くだけ）。残り5件は、主に CREATE TABLE 以外の文で構文エラーになり、PostgreSQL ファイルのビューは取り込まれませんでした。"
+      "h": "b052628e1c64",
+      "t": "無料の Lucidchart アカウントからは、**drawDB で使える SQL ファイルは得られませんでした**。テーブルはただの長方形で描いていました。drawDB は Lucidchart の JSON 書き出しも受け付けませんでした。公開 SQL サンプル 10 件のうち開けたのは半分だけでした。残りは CREATE TABLE を超えることもある構文エラーになりました。PostgreSQL ビューが 1 件失われました。これらのファイルはいずれも Lucidchart からのものではなく、開く動作のみを確認しました。"
     },
     "alt:lucidchart:compat.table.row[3].c[0]": {
       "h": "b92c45a7f145",

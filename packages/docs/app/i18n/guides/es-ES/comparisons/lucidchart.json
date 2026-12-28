@@ -445,8 +445,8 @@
       "t": "¿Puedo importar a drawDB un diagrama de base de datos de Lucidchart?"
     },
     "alt:lucidchart:app:drawdb.rev.qa[2].a": {
-      "h": "664847aa26e8",
-      "t": "En nuestra prueba, no. Nuestra cuenta gratuita de Lucidchart no nos dio ningún archivo SQL que drawDB pudiera usar, y drawDB rechazó la exportación JSON. Aparte, abrimos 5 de 10 archivos SQL publicados de bases de datos de ejemplo; el resto se detuvo con un error de sintaxis. Lucid dice que su exportación SQL omite las relaciones, así que guarda una copia del diagrama para volver a conectar las tablas."
+      "h": "2c955e03cc79",
+      "t": "En nuestra prueba, no. Nuestra cuenta gratuita de Lucidchart no nos dio ningún archivo SQL que drawDB pudiera usar, y drawDB rechazó la exportación JSON. Lucid dice que su exportación SQL omite las relaciones, así que guarda una copia del diagrama para volver a conectar las tablas.\n\ndrawDB abrió la mitad de las diez muestras SQL públicas que probamos. El resto presentó errores de sintaxis y ninguna procedía de Lucidchart."
     },
     "alt:lucidchart:app:drawdb.rev.qa[2].sources[0]": {
       "h": "d25c56f5460d",
@@ -597,8 +597,8 @@
       "t": "Lee archivos SQL"
     },
     "alt:lucidchart:compat.table.row[2].c[2]": {
-      "h": "8c3b19ec6734",
-      "t": "Nuestra cuenta gratuita de Lucidchart **no nos dio ningún archivo SQL que drawDB pudiera usar**. Dibujamos las tablas como rectángulos simples. drawDB también rechazó la exportación JSON de Lucidchart. Aparte, abrimos aquí 5 de 10 archivos SQL publicados de bases de datos de ejemplo (solo apertura); los otros cinco se detuvieron con un error de sintaxis, a menudo en instrucciones distintas de CREATE TABLE, y se omitió la vista de un archivo PostgreSQL."
+      "h": "b052628e1c64",
+      "t": "Nuestra cuenta gratuita de Lucidchart **no nos dio ningún archivo SQL que drawDB pudiera usar**. Dibujamos las tablas como rectángulos simples. drawDB también rechazó la exportación JSON de Lucidchart. Solo la mitad de las diez muestras SQL públicas se abrió en drawDB. Las demás presentaron errores de sintaxis, a menudo más allá de CREATE TABLE. Faltaba una vista de PostgreSQL. Ninguno de estos archivos procedía de Lucidchart y comprobamos solo la apertura."
     },
     "alt:lucidchart:compat.table.row[3].c[0]": {
       "h": "b92c45a7f145",

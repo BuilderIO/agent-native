@@ -337,7 +337,7 @@ export const lucidchartAlternatives: AlternativesGuide = {
           },
           {
             q: "Can I bring a Lucidchart database diagram into drawDB?",
-            a: "Not in our test. Our free Lucidchart account gave us no SQL file drawDB could use, and drawDB rejected the JSON export. We opened 5 of 10 published sample-database SQL files in drawDB; the rest stopped with a syntax error. Lucid says its SQL export omits relationships, so keep a copy of the diagram to reconnect the tables.",
+            a: "Not in our test. Our free Lucidchart account gave us no SQL file drawDB could use, and drawDB rejected the JSON export. Lucid says its SQL export omits relationships, so keep a copy of the diagram to reconnect the tables.\n\ndrawDB opened half the ten public SQL samples we tried. The rest hit syntax errors, and none came from Lucidchart.",
             sources: [
               [
                 "Lucidchart on database diagrams",
@@ -447,7 +447,7 @@ export const lucidchartAlternatives: AlternativesGuide = {
           cells: [
             { status: "missing", text: "No usable Lucidchart file" },
             { status: "partial", text: "Reads SQL files" },
-            "Our free Lucidchart account **gave us no SQL file drawDB could use**. We drew the tables as plain rectangles. drawDB also rejected Lucidchart’s JSON export. We opened 5 of 10 published sample-database SQL files here (opening only); the other five stopped with a syntax error, often on statements beyond CREATE TABLE. A PostgreSQL file’s view was also left out.",
+            "Our free Lucidchart account **gave us no SQL file drawDB could use**. We drew the tables as plain rectangles. drawDB also rejected Lucidchart’s JSON export. Only half the ten public SQL samples opened in drawDB. The others hit syntax errors, often beyond CREATE TABLE. One PostgreSQL view went missing. None of these files came from Lucidchart, and we checked opening only.",
           ],
         },
         {

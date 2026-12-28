@@ -445,8 +445,8 @@
       "t": "我可以將 Lucidchart 的資料庫圖表帶到 drawDB 嗎？"
     },
     "alt:lucidchart:app:drawdb.rev.qa[2].a": {
-      "h": "664847aa26e8",
-      "t": "在我們的測試中不能。我們的 Lucidchart 免費帳戶沒有給出任何 drawDB 能用的 SQL 檔案，drawDB 也拒絕了 JSON 匯出。另外，10 個公開的範例資料庫 SQL 檔案中有 5 個能開啟，其餘因語法錯誤停止。Lucid 表示其 SQL 匯出不含關聯，所以請保留一份圖表以便重新連接各資料表。"
+      "h": "2c955e03cc79",
+      "t": "在我們的測試中不能。我們的 Lucidchart 免費帳戶沒有給出任何 drawDB 能用的 SQL 檔案，drawDB 也拒絕了 JSON 匯出。Lucid 表示其 SQL 匯出不含關聯，所以請保留一份圖表以便重新連接各資料表。\n\ndrawDB 開啟了我們嘗試的十個公開 SQL 範例中的一半。其餘都出現語法錯誤，且沒有一個來自 Lucidchart。"
     },
     "alt:lucidchart:app:drawdb.rev.qa[2].sources[0]": {
       "h": "d25c56f5460d",
@@ -597,8 +597,8 @@
       "t": "可讀取 SQL 檔案"
     },
     "alt:lucidchart:compat.table.row[2].c[2]": {
-      "h": "8c3b19ec6734",
-      "t": "我們的 Lucidchart 免費帳戶**沒有給出任何 drawDB 能用的 SQL 檔案**。我們的資料表是用一般矩形畫的。drawDB 也拒絕了 Lucidchart 的 JSON 匯出。另外，10 個公開的範例資料庫 SQL 檔案中有 5 個能在這裡開啟（僅開啟），其餘 5 個因語法錯誤停止，多出在 CREATE TABLE 以外的陳述式上，一個 PostgreSQL 檔案的檢視表也被漏掉了。"
+      "h": "b052628e1c64",
+      "t": "我們的 Lucidchart 免費帳戶**沒有給出任何 drawDB 能用的 SQL 檔案**。我們的資料表是用一般矩形畫的。drawDB 也拒絕了 Lucidchart 的 JSON 匯出。十個公開 SQL 範例中只有一半能在 drawDB 中開啟。其餘出現語法錯誤，通常不只在 CREATE TABLE 之外。一個 PostgreSQL 檢視遺失了。這些檔案都不是來自 Lucidchart，我們也只檢查了開啟功能。"
     },
     "alt:lucidchart:compat.table.row[3].c[0]": {
       "h": "b92c45a7f145",

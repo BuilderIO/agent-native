@@ -445,8 +445,8 @@
       "t": "Puis-je importer dans drawDB un diagramme de base de données Lucidchart ?"
     },
     "alt:lucidchart:app:drawdb.rev.qa[2].a": {
-      "h": "664847aa26e8",
-      "t": "Pas dans notre test. Notre compte Lucidchart gratuit ne nous a fourni aucun fichier SQL utilisable par drawDB, et drawDB a refusé l’export JSON. Par ailleurs, nous avons ouvert 5 des 10 fichiers SQL publiés de bases d’exemple ; les autres se sont arrêtés sur une erreur de syntaxe. Lucid indique que son export SQL omet les relations : gardez une copie du diagramme pour relier les tables."
+      "h": "2c955e03cc79",
+      "t": "Pas dans notre test. Notre compte Lucidchart gratuit ne nous a fourni aucun fichier SQL utilisable par drawDB, et drawDB a refusé l’export JSON. Lucid indique que son export SQL omet les relations : gardez une copie du diagramme pour relier les tables.\n\ndrawDB a ouvert la moitié des dix exemples SQL publics que nous avons essayés. Les autres ont entraîné des erreurs de syntaxe, et aucun ne venait de Lucidchart."
     },
     "alt:lucidchart:app:drawdb.rev.qa[2].sources[0]": {
       "h": "d25c56f5460d",
@@ -597,8 +597,8 @@
       "t": "Lit les fichiers SQL"
     },
     "alt:lucidchart:compat.table.row[2].c[2]": {
-      "h": "8c3b19ec6734",
-      "t": "Notre compte Lucidchart gratuit **ne nous a fourni aucun fichier SQL utilisable par drawDB**. Nous avions dessiné les tables avec de simples rectangles. drawDB a aussi refusé l’export JSON de Lucidchart. Par ailleurs, nous avons ouvert ici 5 des 10 fichiers SQL publiés de bases d’exemple (ouverture seule) ; les cinq autres se sont arrêtés sur une erreur de syntaxe, souvent sur des instructions autres que CREATE TABLE, et la vue d’un fichier PostgreSQL a été laissée de côté."
+      "h": "b052628e1c64",
+      "t": "Notre compte Lucidchart gratuit **ne nous a fourni aucun fichier SQL utilisable par drawDB**. Nous avions dessiné les tables avec de simples rectangles. drawDB a aussi refusé l’export JSON de Lucidchart. Seule la moitié des dix exemples SQL publics s’est ouverte dans drawDB. Les autres ont entraîné des erreurs de syntaxe, souvent au-delà de CREATE TABLE. Une vue PostgreSQL a disparu. Aucun de ces fichiers ne venait de Lucidchart, et nous avons vérifié uniquement l’ouverture."
     },
     "alt:lucidchart:compat.table.row[3].c[0]": {
       "h": "b92c45a7f145",

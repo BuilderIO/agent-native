@@ -445,8 +445,8 @@
       "t": "Posso trazer um diagrama de banco de dados do Lucidchart para o drawDB?"
     },
     "alt:lucidchart:app:drawdb.rev.qa[2].a": {
-      "h": "664847aa26e8",
-      "t": "Não no nosso teste. Nossa conta gratuita do Lucidchart não gerou nenhum arquivo SQL que o drawDB pudesse usar, e o drawDB recusou a exportação JSON. Separadamente, abrimos 5 de 10 arquivos SQL publicados de bancos de exemplo; os demais pararam com erro de sintaxe. A Lucid diz que a exportação SQL omite os relacionamentos, então guarde uma cópia do diagrama para religar as tabelas."
+      "h": "2c955e03cc79",
+      "t": "Não no nosso teste. Nossa conta gratuita do Lucidchart não gerou nenhum arquivo SQL que o drawDB pudesse usar, e o drawDB recusou a exportação JSON. A Lucid diz que a exportação SQL omite os relacionamentos, então guarde uma cópia do diagrama para religar as tabelas.\n\nO drawDB abriu metade das dez amostras SQL públicas que tentamos. As demais tiveram erros de sintaxe, e nenhuma veio do Lucidchart."
     },
     "alt:lucidchart:app:drawdb.rev.qa[2].sources[0]": {
       "h": "d25c56f5460d",
@@ -597,8 +597,8 @@
       "t": "Lê arquivos SQL"
     },
     "alt:lucidchart:compat.table.row[2].c[2]": {
-      "h": "8c3b19ec6734",
-      "t": "Nossa conta gratuita do Lucidchart **não gerou nenhum arquivo SQL que o drawDB pudesse usar**. Desenhamos as tabelas como retângulos simples. O drawDB também recusou a exportação JSON do Lucidchart. Separadamente, abrimos aqui 5 de 10 arquivos SQL publicados de bancos de exemplo (só abertura); os outros cinco pararam com erro de sintaxe, muitas vezes em comandos além de CREATE TABLE, e a view de um arquivo PostgreSQL ficou de fora."
+      "h": "b052628e1c64",
+      "t": "Nossa conta gratuita do Lucidchart **não gerou nenhum arquivo SQL que o drawDB pudesse usar**. Desenhamos as tabelas como retângulos simples. O drawDB também recusou a exportação JSON do Lucidchart. Apenas metade das dez amostras SQL públicas abriu no drawDB. As outras tiveram erros de sintaxe, muitas vezes além do CREATE TABLE. Uma visão do PostgreSQL desapareceu. Nenhum desses arquivos veio do Lucidchart, e verificamos apenas a abertura."
     },
     "alt:lucidchart:compat.table.row[3].c[0]": {
       "h": "b92c45a7f145",
