@@ -8,7 +8,7 @@ export const marktext: AppGuide = {
   name: "MarkText",
   path: "/apps/reviews/marktext/",
   quickTake:
-    "Choose **MarkText** for notes that show formatting as you type. macOS may block the unsigned download.",
+    "Choose **MarkText** for notes that show formatting as you type. Our Mac blocked the unsigned download.",
   title: "MarkText review: can a free app replace Typora in 2027?",
   description:
     "MarkText is a free, open-source Markdown editor that formats your writing in place, like Typora. It suits simple notes, but check tables before you save, and its Mac download is rejected by Mac checks.",
