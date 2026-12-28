@@ -41,8 +41,8 @@
       "t": "**MailCraft 的桌面应用在用经典 Outlook 文件夹和规则处理多个收件箱方面看起来最强。**其作者描述了一个 All Inboxes 视图和针对 Microsoft 账户的服务器端规则。\n\n对工作账户而言有两点限制：MailCraft 无法打开或保存加密邮件的附件，也无法预订会议室。"
     },
     "rev:mailcraft:takeaway": {
-      "h": "c439731aa260",
-      "t": "**如果你想念经典 Outlook 的布局，或想要一款 Linux 上快速的桌面邮件应用，可以试试 MailCraft。**\n\n**如果你依赖 Quick Steps、会议室预订、Outlook 加载项或 iPhone 应用，请继续用 Outlook**，或者你的雇主不批准另一款邮件应用。"
+      "h": "69982090e9ad",
+      "t": "**如果你想念经典 Outlook 的布局，可以试试 MailCraft。** 若要在 Linux 上使用实时收件箱，请尝试 MailCraft 自带的桌面应用。你在此处获取的浏览器版本可打开示例邮件和本地文件。我们尚未检查实时账户。\n\n**如果你依赖 Quick Steps、会议室预订、Outlook 加载项或 iPhone 应用，请继续用 Outlook**，或者你的雇主不批准另一款邮件应用。"
     },
     "rev:mailcraft:feedback": {
       "h": "21bdf11d7642",

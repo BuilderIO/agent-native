@@ -105,8 +105,8 @@
       "t": "**在三項大檔案任務中，Zed 都快得多。** VS Code 第二，Cursor 居次，VS Code (OSS) 是四者中最慢的。"
     },
     "rev:code-server:method[0][0]": {
-      "h": "a11144cd9aca",
-      "t": "由於無法確認 Get 安裝的版本包含足夠的功能，我們撤下了 VS Code (OSS) 的功能和整體評分。標示為未知的功能仍可能可以使用。 我們將為測試建立的 settings.json 和 keybindings.json 複製到 Mac 上自架的 code-server 4.150.0 中。在重新啟動伺服器前後，我們檢查了主題、相對行號和自動換行，接著使用 Alt+Shift+U 並檢查儲存後的文字。我們沒有在 Get 安裝的版本中嘗試此移轉。"
+      "h": "cd1835e156f5",
+      "t": "我們檢查了您在此安裝之版本的功能。標示為未知的功能仍可能可以使用。 我們將為測試建立的 settings.json 和 keybindings.json 複製到 Mac 上自架的 code-server 4.150.0 中。在重新啟動伺服器前後，我們檢查了主題、相對行號和自動換行，接著使用 Alt+Shift+U 並檢查儲存後的文字。我們沒有在 Get 安裝的版本中嘗試此移轉。"
     },
     "rev:code-server:method[1][0]": {
       "h": "86cd4ebc3157",

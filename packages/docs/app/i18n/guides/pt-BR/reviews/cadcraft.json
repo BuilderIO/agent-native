@@ -101,8 +101,8 @@
       "t": "Três círculos em uma grade do CADCraft, com Tool Sets, Layers e Properties abertos. O menu File é aberto, Save As… fica destacado e o menu se fecha. O desenho continua marcado como não salvo."
     },
     "rev:cadcraft:perf": {
-      "h": "ef9aeeacbb64",
-      "t": "**Mover um plano inteiro foi muito mais rápido no CADCraft.** Mal percebemos diferença ao abrir o desenho."
+      "h": "6cc5cd87fc01",
+      "t": "**O LibreCAD moveu um desenho grande mais rápido, enquanto o CADCraft abriu o desenho e gerou o PDF antes.** Mover levou cerca de dez segundos no AutoCAD e cerca de sete e meio no QCAD Community. O QCAD também foi o que mais demorou para abrir e para gerar o PDF."
     },
     "rev:cadcraft:method[0][0]": {
       "h": "b749e8e21b9f",
@@ -473,20 +473,20 @@
       "t": "Planta de escritório no AutoCAD para Mac, com fileiras de mesas, cadeiras verdes selecionadas e uma paleta de formas repetidas"
     },
     "orig:autocad:perf.summary": {
-      "h": "b3f0aa9540ea",
-      "t": "**O CADCraft economizou mais tempo quando movemos um desenho inteiro.** Em uma planta grande como a nossa, esperamos cerca de dois segundos, em vez de onze no AutoCAD.\n\nO CADCraft também reduziu o zoom e gerou um PDF mais rápido. Ele abriu o arquivo um pouco mais depressa, mas os dois apps foram rápidos o bastante para que você mal percebesse a diferença."
+      "h": "6cc5cd87fc01",
+      "t": "**O LibreCAD moveu um desenho grande mais rápido, enquanto o CADCraft abriu o desenho e gerou o PDF antes.** Mover levou cerca de dez segundos no AutoCAD e cerca de sete e meio no QCAD Community. O QCAD também foi o que mais demorou para abrir e para gerar o PDF."
     },
     "orig:autocad:perf.scope": {
-      "h": "7c0e18e3d3fc",
-      "t": "Tempos medianos de quatro tarefas em um desenho com 300,000 objetos, três rodadas cada · 25 de dezembro de 2026"
+      "h": "b7be81ae8909",
+      "t": "Tempos do meio de quatro tarefas em um desenho com 300.000 objetos, três rodadas cada · 28 de dezembro de 2026"
     },
     "orig:autocad:perf.method": {
-      "h": "cb00ee5391cf",
-      "t": "Medimos os dois aplicativos no mesmo MacBook Pro (M5 Pro, 48 GB de memória, macOS 27.2) em 25 de dezembro de 2026: AutoCAD 2027 (26.0.119.246, versão de teste) e CADCraft 0.21.0 em uma versão de teste do Chrome com um perfil vazio. O desenho é um arquivo DXF de 28.8 MB com 300,000 linhas, círculos, arcos e contornos fechados em seis camadas, criado com um script nosso. Cada aplicativo executou cada tarefa três vezes, e usamos o tempo intermediário. O cronômetro para quando a imagem deixa de mudar ou quando o arquivo fica pronto. Cada aplicativo recebe uma margem de um décimo de segundo por tarefa, sem desconto, e uma tarefa só conta se pelo menos um aplicativo levou um segundo ou mais. Uma pessoa avaliou as imagens sem ver os tempos e confirmou onde o cronômetro parou. Para abrir, contamos desde o clique em Open na janela de arquivos até o desenho aparecer por completo. Para reduzir o zoom, contamos desde um clique no comando para mostrar tudo até a imagem parar de mudar. Para mover, somamos as esperas depois de cada ação: selecionar tudo, escolher Move, clicar no ponto inicial e clicar no destino. O PDF mostra o desenho movido, e o tempo vai do último clique ou de Return até o arquivo ser gravado por completo. Também salvamos o desenho movido como DXF. Os dois aplicativos levaram bem menos de um segundo, então essa tarefa não conta."
+      "h": "15992cb40105",
+      "t": "Em 28 de dezembro de 2026, cronometramos os quatro apps no mesmo MacBook Pro (M5 Pro, 48 GB de memória, macOS 27.2): AutoCAD 2027 (26.0.119.246, versão de avaliação), CADCraft 0.21.0 no Chrome com um perfil vazio, LibreCAD 2.2.1.7 e QCAD Community 3.33.1 (o download do fabricante sem os complementos de avaliação). O desenho é um arquivo DXF de 28,8 MB com 300.000 linhas, círculos, arcos e molduras fechadas em seis camadas, criado pelo nosso próprio script. Cada app fez cada tarefa três vezes e vale o tempo do meio. Cada app tem um décimo de segundo por tarefa sem desconto. O relógio vai do último clique ou Return até a tela parar de mudar ou, no PDF, até o arquivo parar de crescer.\n\nA abertura vai do Return na janela de arquivos até o desenho inteiro aparecer. O LibreCAD precisou de um clique a mais para ajustá-lo à tela, e esse clique conta. Para mover, somamos as esperas depois de cada passo: selecionar tudo, escolher Mover, clicar em um ponto inicial, clicar no destino e, no LibreCAD e no QCAD, confirmar. O PDF é uma página A3 com o desenho inteiro. Afastar o zoom levou menos de um segundo em todos os apps, então não conta."
     },
     "orig:autocad:perf.limits": {
-      "h": "02e232df93a4",
-      "t": "A longa espera do AutoCAD ao mover começa depois que você clica no ponto inicial: cerca de nove dos onze segundos. Selecionar tudo levou cerca de meio segundo no AutoCAD e um segundo no CADCraft. Não sabemos por que o ponto inicial demora tanto. Escolhemos Move no menu do AutoCAD porque, no primeiro teste de prática, o botão da barra de ferramentas mostrou uma caixa de dica sobre o desenho. Abrir esse menu levou menos de um milésimo de segundo, e a nota do AutoCAD é a mesma sem contar esse tempo. Ao reduzir o zoom, o AutoCAD desliza até a nova vista, o que consome a maior parte dos seus 1.2 segundos. O CADCraft muda de vista em uma etapa. Mantivemos essa configuração como estava. Mesmo sem contar o tempo do deslize, o AutoCAD ainda receberia D. O CADCraft não mostrou o desenho inteiro logo após a abertura. Foi necessário mais um clique para ajustá-lo à tela, e esse clique foi contado. O AutoCAD mostrou o desenho inteiro de uma vez. Na rodada 2, o CADCraft continuou trabalhando por 1.9 segundos entre as etapas do movimento. Incluir esses 1.9 segundos na rodada 2 não alteraria a mediana nem as notas. Outro programa removeu arquivos deste Mac até 30 segundos antes da rodada 2 do CADCraft. O uso dos outros programas ficou dentro do nosso limite, então a rodada conta. Nossas próprias verificações foram executadas durante parte da abertura nos dois aplicativos: cerca de 8% do tempo no AutoCAD e 5% no CADCraft. Descontá-las não altera as notas. Nenhuma rodada foi descartada e nenhum aplicativo travou em uma rodada contabilizada. As letras comparam apenas esses dois aplicativos. Nas três rodadas do AutoCAD, o teste de zoom começou com o zoom aproximado na parte do desenho logo acima da que planejávamos. Não medimos se isso altera o tempo. A lista de janelas foi registrada somente no início do teste de cada rodada, não durante todo o teste."
+      "h": "c9a47828e30a",
+      "t": "A maior parte da espera do AutoCAD ao mover vem depois do clique no ponto inicial, cerca de oito segundos, enquanto ele redesenha o desenho em faixas. Digitamos os comandos do AutoCAD e desligamos a caixa de entrada junto ao cursor, a captura de objetos e as dicas ao passar o mouse. LibreCAD, QCAD e CADCraft se revezaram para começar. O AutoCAD rodou depois, alternando com o CADCraft, cujos tempos ficaram dentro de 15% dos anteriores. Em um movimento no QCAD, a confirmação veio antes de a janela fechar, então o substituímos por uma rodada extra. Outros programas mantiveram o Mac ocupado durante um PDF do CADCraft e essa rodada extra do QCAD. Os resultados valem para um desenho grande em um Mac."
     },
     "orig:autocad:perf.evidence": {
       "h": "807d499e54d6",

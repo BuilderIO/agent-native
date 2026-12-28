@@ -4723,7 +4723,7 @@ const jaJP = {
     lightroomClassicGrade:
       "darktableはC、Lightroom Classic、RawTherapee、LightCraftはDでした。写真を明るくする処理はdarktableが、書き出しはLightroom Classicが最も速く終わりました。新しいフォルダーの表示はLightroom Classicが、写真を明るくする処理はRawTherapeeが最も長くかかり、書き出しはLightCraftがずば抜けて長くかかりました。",
     designAppsTimed:
-      "9,704 レイヤーのデザインを使い、FigCraft、OpenPencil、自社製の Agent-Native Design で所要時間を測りました。小さなファイルでは差が縮まることがあります。両方のウェブアプリをローカルで実行し、アプリ自体の読み込み時間は除きました。",
+      "自分たちで作った単純な図を使い、FigCraft、OpenPencil、自社製の Agent-Native Design の所要時間を測りました。お使いのファイルでは結果が異なる場合があります。FigCraft と Design はテスト用の Mac から配信したため、アプリの読み込み時間は含みません。",
     taskAppsTimed:
       "同じMacのChromeで、3,000件のタスクを使ってSuper ProductivityとVikunjaの処理時間を測定しました。Todoistではプロジェクトごとに未完了のタスクは300件までです。",
     whiteboardAppsTimed:
@@ -4755,6 +4755,7 @@ const jaJP = {
     openingCount: "{{total}} ファイル中 {{passed}} 件 · 開く操作のみ",
     otherFilesCount: "別のファイル {{total}} 件中 {{passed}} 件 · 開く操作のみ",
     fileCount: "{{total}} ファイル中 {{passed}} 件",
+    bookmarkCount: "{{total}} ブックマーク中 {{passed}} 件",
     notYetGraded: "まだ評価されていません",
     noLongerAvailable: "提供終了",
     doesNotApply: "該当なし",

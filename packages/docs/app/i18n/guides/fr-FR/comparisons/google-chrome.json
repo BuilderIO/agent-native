@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:google-chrome:lead": {
-      "h": "2bc4fb88b4db",
-      "t": "Chrome est familier et lié à votre compte Google. **Brave ou Zen peuvent-ils remplacer votre navigateur habituel sans vous faire perdre ce qui compte ?**"
+      "h": "ed87e51436a1",
+      "t": "Chrome est familier et lié à votre compte Google. **Firefox, Brave ou Zen peuvent-ils prendre le relais au quotidien sans rien perdre d’essentiel ?**"
     },
     "alt:google-chrome:overview": {
-      "h": "4840743324a1",
-      "t": "Brave indique utiliser le même magasin d’extensions que Chrome et bloquer les publicités tierces dès le départ. **Zen offre un espace distinct à chaque projet, mais nécessite des modules complémentaires Firefox.**"
+      "h": "118cdc4a2902",
+      "t": "Firefox traduit les pages sur votre appareil et importe vos favoris Chrome. Brave indique utiliser la même boutique d’extensions que Chrome et bloquer les publicités tierces dès le départ. **Zen donne à chaque projet son propre espace, mais nécessite des modules complémentaires Firefox.**"
     },
     "alt:google-chrome:orig.intro": {
       "h": "95a404547daa",
@@ -181,8 +181,8 @@
       "t": "**Certains sites demandent des contrôles supplémentaires.** Une personne affirme que les sites qu'elle visitait sans problème ont commencé à lui demander de prouver qu'elle était humaine."
     },
     "alt:google-chrome:app:brave.rev.bad[2]": {
-      "h": "9cac81773b86",
-      "t": "**Les mots de passe enregistrés ne passent pas de Chrome à Brave.** Gardez Chrome disponible jusqu’à ce que vous puissiez vous connecter aux sites dont vous avez besoin depuis Brave."
+      "h": "50d08fe17563",
+      "t": "**Brave n’a pas proposé les mots de passe lors de notre importation depuis Chrome.** Vous pouvez les déplacer séparément par CSV. Supprimez le fichier juste après l’avoir importé, car toute personne qui l’ouvre peut lire les mots de passe."
     },
     "alt:google-chrome:app:brave.rev.q[0].text": {
       "h": "a3b2b252438c",

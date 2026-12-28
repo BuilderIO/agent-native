@@ -97,6 +97,7 @@ export const premierePro: GuideData = {
       {
         id: "proxies",
         name: "Proxies for heavy footage",
+        note: "In Kdenlive for Mac, x264 gave us a 640 × 360 editing copy. Automatic (VideoToolBox) kept it at 4K. With Use Proxy Clips off for export, the 4K video kept fine stripes that disappeared in the proxy.",
         values: ["verified", "verified", "verified", "verified"],
         sources: [
           "https://blog.frame.io/2024/07/29/updated-guide-premiere-pro-proxies-and-proxy-workflows/",

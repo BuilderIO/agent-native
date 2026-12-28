@@ -41,8 +41,8 @@
       "t": "**Le code d'Agent-Native Calendar regroupe les vérifications de conflits multi-calendriers, les liens de réservation avec questions personnalisées, les courriels de rappel aux invités et les lieux de travail dans un seul espace gratuit**, même si nous ne les avons pas testés en réel. Nous n'avons trouvé ni option de paiement, ni liste de tâches, ni application mobile.\n\nGoogle Calendar donne à chaque compte personnel une page de réservation gratuite, tandis que les vérifications multi-calendriers, les rappels et les paiements Stripe se situent sur des offres payantes éligibles, et le lieu de travail et le bloc de concentration nécessitent des offres Google Workspace éligibles pour le travail ou l'école."
     },
     "rev:calendar:takeaway": {
-      "h": "edec12c3c99e",
-      "t": "**Essayez Agent-Native Calendar si vous planifiez sur plusieurs calendriers Google ou avec des collègues** et que vous voulez une navigation au clavier, une recherche de créneaux multi-calendriers et des liens de réservation plus riches sans payer un niveau Google supérieur.\n\n**Restez avec Google Calendar si vous avez besoin de paiements Stripe sur les réservations, d'une liste de tâches, d'importations récurrentes de .ics ou d'une seule application sur téléphone et ordinateur.** Sa page de réservation gratuite suffit déjà lorsqu'un seul lien vérifié sur un seul calendrier couvre votre programme."
+      "h": "cf0102588677",
+      "t": "**Essayez Agent-Native Calendar si vous planifiez sur plusieurs calendriers Google.** Il vous aide à repérer les créneaux libres dans une semaine chargée. Testez le lien de réservation sur un calendrier secondaire avant de l’envoyer à des clients.\n\n**Restez avec Google Calendar si vous avez besoin de paiements Stripe sur les réservations, d'une liste de tâches, d'importations récurrentes de .ics ou d'une seule application sur téléphone et ordinateur.** Sa page de réservation gratuite suffit déjà lorsqu'un seul lien vérifié sur un seul calendrier couvre votre programme."
     },
     "rev:calendar:feedback": {
       "h": "ad808efb04e7",
@@ -69,8 +69,8 @@
       "t": "**La navigation au clavier reflète celle de Google Calendar.** Changez de vue avec D, W ou M, avancez avec J ou K, affichez les calendriers des collègues avec P, et recherchez des événements depuis / ou ⌘K."
     },
     "rev:calendar:v.bad[0]": {
-      "h": "8e7dee705173",
-      "t": "**C'est une alpha gratuite avec des lacunes dans ce que nous avons testé.** Nous n'avons vérifié ni la synchronisation Google réelle ni les pages de réservation sur un compte réel."
+      "h": "b00d82490b23",
+      "t": "**Les invités peuvent voir des créneaux qu’ils ne peuvent pas réserver.** Deux créneaux semblaient libres dans notre copie locale mais sont revenus comme déjà pris. Nous n’avons vérifié ni la synchronisation Google en direct ni les réservations hébergées."
     },
     "rev:calendar:v.bad[1]": {
       "h": "87d82a955e17",
@@ -273,8 +273,8 @@
       "t": "À quoi s’attendre"
     },
     "rev:calendar:compat.table.row[0].c[0]": {
-      "h": "78bc40451cbe",
-      "t": "Synchronisation avec Google"
+      "h": "1f5be3d26862",
+      "t": "Synchronisation Google présente dans le code, non testée en direct"
     },
     "rev:calendar:compat.table.row[0].c[1]": {
       "h": "6ef9ec443649",
@@ -429,8 +429,8 @@
       "t": " qui expirent après une réservation et "
     },
     "rev:calendar:story:bookings.b[3].t[0]": {
-      "h": "28689bb3e33a",
-      "t": "**La page de réservation locale a masqué deux conflits de calendrier.** Un invité a réservé à 10 h et la réunion est apparue dans le calendrier. Le visiteur suivant ne voyait plus ce créneau. Deux autres horaires semblaient disponibles, mais ont été refusés comme déjà pris lorsque l’invité a essayé de réserver.\n\nAgent-Native Calendar ne collecte pas de paiements. Nous n’avons pas vérifié les réservations hébergées, les e-mails de rappel ni la synchronisation Google en conditions réelles."
+      "h": "a2f8295d446a",
+      "t": "**Deux créneaux semblaient libres mais n’ont pas pu être réservés.** Un invité a réservé à 10 h et la réunion est apparue dans le calendrier. Le visiteur suivant ne voyait plus ce créneau. Deux autres horaires semblaient disponibles, mais ont été refusés comme déjà pris lorsque l’invité a essayé de réserver.\n\nAgent-Native Calendar ne collecte pas de paiements. Nous n’avons pas vérifié les réservations hébergées, les e-mails de rappel ni la synchronisation Google en conditions réelles."
     },
     "rev:calendar:story:planning-limits.heading": {
       "h": "bcaca1b6ccd8",

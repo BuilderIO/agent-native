@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:google-chrome:lead": {
-      "h": "2bc4fb88b4db",
-      "t": "Chrome ist vertraut und mit Ihrem Google-Konto verknüpft. **Können Brave oder Zen Ihr tägliches Surfen übernehmen, ohne dass Wichtiges verloren geht?**"
+      "h": "ed87e51436a1",
+      "t": "Chrome ist vertraut und mit deinem Google-Konto verknüpft. **Können Firefox, Brave oder Zen dein tägliches Surfen übernehmen, ohne dass Wichtiges verloren geht?**"
     },
     "alt:google-chrome:overview": {
-      "h": "4840743324a1",
-      "t": "Brave gibt an, denselben Erweiterungs-Store wie Chrome zu verwenden und Werbung von Drittanbietern von Anfang an zu blockieren. **Zen bietet jedem Projekt einen eigenen Bereich, benötigt aber Firefox-Add-ons.**"
+      "h": "118cdc4a2902",
+      "t": "Firefox übersetzt Seiten direkt auf deinem Gerät und importiert deine Chrome-Lesezeichen. Laut Brave nutzt es denselben Erweiterungs-Store wie Chrome und blockiert von Anfang an Werbung von Drittanbietern. **Zen gibt jedem Projekt einen eigenen Bereich, braucht aber Firefox-Add-ons.**"
     },
     "alt:google-chrome:orig.intro": {
       "h": "95a404547daa",
@@ -181,8 +181,8 @@
       "t": "**Manche Seiten verlangen zusätzliche Prüfungen.** Eine Person sagt, Seiten, die sie früher problemlos besuchte, baten sie nun, zu beweisen, dass sie ein Mensch ist."
     },
     "alt:google-chrome:app:brave.rev.bad[2]": {
-      "h": "9cac81773b86",
-      "t": "**Gespeicherte Passwörter wechseln nicht von Chrome zu Brave.** Behalte Chrome verfügbar, bis du dich bei den Websites, die du brauchst, von Brave aus anmelden kannst."
+      "h": "50d08fe17563",
+      "t": "**Brave bot bei unserem Chrome-Import keine Passwörter an.** Sie können sie separat per CSV übertragen. Löschen Sie die Datei direkt nach dem Importieren, da jeder, der sie öffnet, die Passwörter lesen kann."
     },
     "alt:google-chrome:app:brave.rev.q[0].text": {
       "h": "a3b2b252438c",

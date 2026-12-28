@@ -109,70 +109,66 @@
       "t": "O Syncthing foi o mais rápido com 400 arquivos pequenos. O Dropbox foi o mais rápido com um arquivo grande e com uma edição nesse arquivo. O Google Drive foi o mais lento nas três tarefas. O Syncthing passou de A (100) para B (76,6) porque o teste anterior o comparava apenas com o Nextcloud, enquanto este o compara com o Dropbox e o Google Drive."
     },
     "rev:syncthing:method[0][0]": {
-      "h": "c5e06adece35",
-      "t": "Removemos a nota de Desenvolvimento do Dropbox porque não conseguimos confirmar se o aplicativo de sincronização de arquivos mudou em julho, agosto ou setembro."
-    },
-    "rev:syncthing:method[1][0]": {
       "h": "9f750f89f4b3",
       "t": "Usamos um script para configurar duas cópias locais do Syncthing 2.2.0 em um Mac. Verificamos as regras de ignorar em uma das três pastas compartilhadas.\n\nO Syncthing listou uma versão de cada arquivo: a legenda e o JPEG excluído. Não restauramos nenhum dos dois.\n\nA tabela de recursos se baseia na documentação do Syncthing e nas páginas de ajuda e preços do Dropbox."
     },
-    "rev:syncthing:method[2][0]": {
+    "rev:syncthing:method[1][0]": {
       "h": "6dc611a2e4d9",
       "t": "O Syncthing explica como "
     },
-    "rev:syncthing:method[2][1]": {
+    "rev:syncthing:method[1][1]": {
       "h": "01b481217c63",
       "t": "parear dispositivos e compartilhar pastas"
     },
-    "rev:syncthing:method[2][2]": {
+    "rev:syncthing:method[1][2]": {
       "h": "2bac7607784b",
       "t": " e como "
     },
-    "rev:syncthing:method[2][3]": {
+    "rev:syncthing:method[1][3]": {
       "h": "8037dcf9117f",
       "t": "limitar quais dispositivos podem enviar alterações"
     },
+    "rev:syncthing:method[1][4]": {
+      "h": "cdb4ee2aea69",
+      "t": "."
+    },
+    "rev:syncthing:method[2][0]": {
+      "h": "0f1f9452b2aa",
+      "t": "Veja como o Syncthing lida com "
+    },
+    "rev:syncthing:method[2][1]": {
+      "h": "44313c5a973b",
+      "t": "alterações conflitantes"
+    },
+    "rev:syncthing:method[2][2]": {
+      "h": "6201111b83a0",
+      "t": " e "
+    },
+    "rev:syncthing:method[2][3]": {
+      "h": "eab85c969601",
+      "t": "versões anteriores"
+    },
     "rev:syncthing:method[2][4]": {
+      "h": "b02d69de2314",
+      "t": ", e como o Dropbox lida com "
+    },
+    "rev:syncthing:method[2][5]": {
+      "h": "3784a10c4006",
+      "t": "cópias conflitantes"
+    },
+    "rev:syncthing:method[2][6]": {
+      "h": "6201111b83a0",
+      "t": " e "
+    },
+    "rev:syncthing:method[2][7]": {
+      "h": "6ac2bb81735c",
+      "t": "arquivos excluídos"
+    },
+    "rev:syncthing:method[2][8]": {
       "h": "cdb4ee2aea69",
       "t": "."
     },
     "rev:syncthing:method[3][0]": {
-      "h": "0f1f9452b2aa",
-      "t": "Veja como o Syncthing lida com "
-    },
-    "rev:syncthing:method[3][1]": {
-      "h": "44313c5a973b",
-      "t": "alterações conflitantes"
-    },
-    "rev:syncthing:method[3][2]": {
-      "h": "6201111b83a0",
-      "t": " e "
-    },
-    "rev:syncthing:method[3][3]": {
-      "h": "eab85c969601",
-      "t": "versões anteriores"
-    },
-    "rev:syncthing:method[3][4]": {
-      "h": "b02d69de2314",
-      "t": ", e como o Dropbox lida com "
-    },
-    "rev:syncthing:method[3][5]": {
-      "h": "3784a10c4006",
-      "t": "cópias conflitantes"
-    },
-    "rev:syncthing:method[3][6]": {
-      "h": "6201111b83a0",
-      "t": " e "
-    },
-    "rev:syncthing:method[3][7]": {
-      "h": "6ac2bb81735c",
-      "t": "arquivos excluídos"
-    },
-    "rev:syncthing:method[3][8]": {
-      "h": "cdb4ee2aea69",
-      "t": "."
-    },
-    "rev:syncthing:method[4][0]": {
       "h": "1a163a33a171",
       "t": "Imagens: mostram duas cópias do Syncthing em um Mac, chamadas Studio (listada como Studio Mac) e Laptop. Configuramos regras para ignorar uma pasta no Studio Mac; a subpasta Archive e um arquivo .tmp permaneceram nessa cópia.\n\nAs três entradas de Captions.txt correspondem à primeira sincronização e a duas alterações posteriores. Não restauramos nenhum dos arquivos.\n\nAdicionamos um rascunho à pasta somente para recebimento no Laptop; onze segundos depois de o rascunho ser adicionado, ele não estava mais no Studio."
     },

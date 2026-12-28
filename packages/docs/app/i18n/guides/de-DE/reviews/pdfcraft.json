@@ -61,8 +61,8 @@
       "t": "**Finden Sie eine Seite anhand ihrer Miniaturansicht.** So entdecken Sie einen auf dem Kopf stehenden Scan oder ein Duplikat in einem langen Dokument, ohne jede Seite einzeln zu öffnen."
     },
     "rev:pdfcraft:v.good[1]": {
-      "h": "3fc36f8da025",
-      "t": "**Fülle gewöhnliche Formulare aus.** Drei Formulare behielten ihre Antworten in einem anderen Reader nach dem Speichern über die Kommandozeile, aber wir haben sie nicht in Acrobat geprüft."
+      "h": "307d9e4eb56d",
+      "t": "**Fülle gewöhnliche Formulare aus.** In der Web-App kannst du deinen Namen und deine Adresse eingeben und dann eine Signatur und ein Datum tippen."
     },
     "rev:pdfcraft:v.good[2]": {
       "h": "6bdfd55e31c7",
@@ -153,8 +153,8 @@
       "t": "Get installiert die Webversion. Wir haben „Save“ mit PdfCraft 0.23.2 in Agent-Native Desktop 0.2.2099 geprüft und die Oberfläche in den Mac-Apps verglichen."
     },
     "rev:pdfcraft:method[1][0]": {
-      "h": "13ca2f14b8f1",
-      "t": "Unsere 23 PDFs umfassten drei Originale und 20 Dateien aus veröffentlichten Präsentationen. Zusätzlich teilten wir auf dem Mac ein Buch in zehn Dateien auf und füllten über die Befehlszeile drei Formulare aus. Die Antworten prüften wir in MuPDF, nicht in Acrobat."
+      "h": "2d9713e6b4a0",
+      "t": "Unsere 23 PDFs umfassten drei Originale und 20 Dateien aus veröffentlichten Präsentationen. Zusätzlich teilten wir auf dem Mac ein Buch in zehn Dateien auf und füllten über die Befehlszeile drei Formulare aus. Wir lasen sechs Felder pro Formular in MuPDF. Unsere Prüfung akzeptierte eine Übereinstimmung allein beim ersten Zeichen, konnte also nicht jede Antwort vollständig bestätigen. Wir haben die Antworten nicht in Acrobat geprüft."
     },
     "rev:pdfcraft:method[2][0]": {
       "h": "0ac8a82ba2cc",
@@ -261,8 +261,12 @@
       "t": "Kann PdfCraft ein Formular ausfüllen und unterschreiben?"
     },
     "rev:pdfcraft:story:forms.body": {
-      "h": "f85ea609ad0e",
-      "t": "**Gewöhnliche Formularantworten blieben in einem anderen Reader sichtbar, aber wir haben sie nicht in Acrobat geprüft.** PdfCraft warnt, dass manche älteren Behördenformulare nur begrenzt unterstützt werden.\n\nDu kannst eine Signatur und ein Datum tippen, wie hier gezeigt. Du kannst keinen vertrauenswürdigen Zeitstempel hinzufügen, um zu belegen, wann du signiert hast."
+      "h": "74fb291c69fc",
+      "t": "**Öffne die gespeicherte Kopie erneut und prüfe jede Antwort, bevor du sie versendest.** Wir haben drei Formulare in einem anderen Reader geprüft, aber nicht jedes Zeichen verifiziert. PdfCraft warnt, dass manche älteren Behördenformulare nur begrenzt unterstützt werden.\n\nDu kannst eine Signatur und ein Datum tippen, wie hier gezeigt. Du kannst keinen vertrauenswürdigen Zeitstempel hinzufügen, um zu belegen, wann du signiert hast."
+    },
+    "rev:pdfcraft:story:forms.clip.alt": {
+      "h": "baf2be633c1c",
+      "t": "PdfCraft web 0.23.2 Fill and Sign auf einem fiktiven WorkshopPermit.pdf-Genehmigungsformular, bei dem das Eintippen eines fiktiven Namens, einer Adresse, eines Datums und einer getippten Signatur in die vier Formularfelder das leere Formular ausfüllt, und anschließendes Rückgängigmachen jedes Feld wieder leert"
     },
     "rev:pdfcraft:story:forms.img[0].alt": {
       "h": "5724f9b03b61",
@@ -541,8 +545,8 @@
       "t": "PdfCrafts offenes Issue zu Bildern"
     },
     "rev:pdfcraft:note:fill-forms": {
-      "h": "5d397a759ec2",
-      "t": "Die Antworten blieben in den gespeicherten Kopien von PdfCraft von drei gewöhnlichen Formularen erhalten. Es unterstützt einen älteren Formulartyp, den einige Behörden verwenden, nur teilweise. In Acrobat Pro blieben Text, Kontrollkästchen und Listenauswahl in einem Formular nach dem Speichern und erneuten Öffnen bearbeitbar."
+      "h": "2ea6f6acc52f",
+      "t": "Wir fanden Text in den Feldern, die wir auf drei gespeicherten Formularen geprüft haben. Wir haben nicht jedes Zeichen verifiziert. Es unterstützt einen älteren Formulartyp, den einige Behörden verwenden, nur teilweise. In Acrobat Pro blieben Text, Kontrollkästchen und Listenauswahl in einem Formular nach dem Speichern und erneuten Öffnen bearbeitbar."
     },
     "rev:pdfcraft:note:edit-text": {
       "h": "0cd757ca5e24",

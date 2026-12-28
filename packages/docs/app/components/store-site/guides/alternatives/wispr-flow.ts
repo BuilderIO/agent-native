@@ -26,17 +26,19 @@ export const wisprFlowAlternatives: AlternativesGuide = {
           kind: "bad",
           text: "there's a clear regression: Word Error Rate rose from 9.0% to 11.2% (lower is better)",
           emphasis: "Word Error Rate rose from 9.0% to 11.2%",
-          source: "Hacker News, June 2026",
+          source:
+            "A competitor’s test of one speaker reading synthetic prompts, Hacker News, June 2026",
           url: "https://news.ycombinator.com/item?id=48548002",
         },
       ],
       good: [
         "**It dictates in any app.** Wispr Flow lists dictation in any app on its pricing page, with formatting that takes the app name and the surrounding textbox into account.",
-        "**It runs on your phone too.** Wispr Flow offers Mac, Windows, iPhone and Android apps, which none of the three free apps here has.",
+        "**It runs on your phone too.** Wispr Flow offers Mac, Windows, iPhone and Android apps. OpenWhispr also offers an iPhone and iPad app.",
       ],
       bad: [
         "**Transcription always happens in the cloud.** Wispr's own data controls page says so, so there is no offline dictation in Wispr Flow.",
         "**Model training is on by default on Free and Pro.** Wispr's help center says the choice is on unless you switch it off in Settings > Data and Privacy, or choose Don't use my data for training while signing up.",
+        "**The error rates quoted here come from a competitor.** One person read 525 synthetic prompts. Your results may differ.",
         "**The free plan runs out.** Free includes a weekly dictation allowance. Pro costs $15 a month, or $12 a month billed yearly.",
       ],
       questions: [
@@ -294,7 +296,7 @@ export const wisprFlowAlternatives: AlternativesGuide = {
         bad: [
           "**The default model cannot use its dictionary.** OpenWhispr's makers say Ribbon 1 can't use your dictionary for dictation, so added words did not change our result. The name Priya came out wrong every try.",
           '**Fillers stay unless you turn cleanup on.** In our test "um" and "you know" stayed, one sentence split in the wrong place, and the space before $1,240 was missing.',
-          "**Cloud mode needs an account, and there is no phone app.** Cloud processing only happens with a provider you connect, and OpenWhispr's maker lists the personal cloud API and MCP features as paid. There are no phone apps; OpenWhispr is for Mac, Windows and Linux.",
+          "**Cloud mode needs an account.** You connect a provider yourself. OpenWhispr charges for its personal cloud API and MCP features.",
           "**Exported subtitles can cover only part of the audio.** When we imported a 10.7-second clip with Ribbon, OpenWhispr 1.12.8 exported a single SRT caption covering only the first three seconds.",
         ],
         questions: [

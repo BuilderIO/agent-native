@@ -1,3 +1,4 @@
+import { openWebuiExtraSetup } from "../clips";
 import type { AlternativesGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -121,6 +122,7 @@ export const chatgptAlternatives: AlternativesGuide = {
         },
       ],
       review: {
+        clip: openWebuiExtraSetup,
         intro:
           "**Open WebUI suits a household or a small team that wants one shared chat app**, and has someone willing to look after it.",
         good: [

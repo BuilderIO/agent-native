@@ -11,9 +11,9 @@ export const googleChromeAlternatives: AlternativesGuide = {
       text: "On our two sample pages, Brave’s Shields panel shows 5 items blocked on Harbor Ferries and 0 on Larkhollow Journal.",
     },
   ],
-  lead: "Chrome is familiar, and tied to your Google Account. **Can Brave or Zen take over your everyday browsing without losing what matters?**",
+  lead: "Chrome is familiar, and tied to your Google Account. **Can Firefox, Brave or Zen take over your everyday browsing without losing what matters?**",
   overview:
-    "Brave says it uses the same extension store as Chrome and blocks third-party ads from the start. **Zen gives each project its own space, but needs Firefox add-ons.**",
+    "Firefox translates pages on your device and imports your Chrome bookmarks. Brave says it uses the same extension store as Chrome and blocks third-party ads from the start. **Zen gives each project its own space, but needs Firefox add-ons.**",
   original: {
     intro:
       "**Google’s browser keeps your bookmarks and passwords handy across devices when you sign in.**",
@@ -159,7 +159,7 @@ export const googleChromeAlternatives: AlternativesGuide = {
         bad: [
           "**You may still see ads in the browser itself.** One person left Brave over ads on the start page.",
           "**Some sites ask for extra checks.** One person says sites they used to visit without trouble started asking them to prove they were human.",
-          "**Saved passwords don’t move from Chrome to Brave.** Keep Chrome available until you can sign in to the sites you need from Brave.",
+          "**Brave didn’t offer passwords in our Chrome import.** You can move them separately by CSV. Delete the file right after importing it because anyone who opens it can read the passwords.",
         ],
         quotes: [
           {

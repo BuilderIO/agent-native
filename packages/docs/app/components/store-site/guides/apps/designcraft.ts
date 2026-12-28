@@ -36,6 +36,7 @@ export const designcraft: AppGuide = {
       "**Fast PDF exports.** We could proof a whole book again in a few seconds after a correction.",
     ],
     bad: [
+      "**Save before reloading the web app.** You can lose unsaved edits.",
       "**Imported text can disappear.** We lost headings when fonts were missing, and DesignCraft skips endnotes without warning.",
       "**Unreliable InDesign handoffs.** Only 5 of 16 layouts came back to InDesign intact.",
       "**Blue gradients can band in PDF/X-1a.** One user reported gray or brown bands in blue gradients exported to PDF/X-1a.",
@@ -284,7 +285,7 @@ export const designcraft: AppGuide = {
     "contents-indexes-and-multi-file-books":
       "DesignCraft can join chapters into a book and make one table of contents. It can’t build one index across the book.",
     "personalized-copies-from-a-spreadsheet":
-      "Both apps call this Data Merge. You can’t choose a spreadsheet here, so use InDesign or DesignCraft’s separate desktop app for a mailing.",
+      "For personalized letters, use InDesign. In DesignCraft’s web edition, we couldn’t select our address list in Data Merge.",
     "indesign-plug-ins-and-scripts":
       "DesignCraft supports its own scripts and AI assistants. InDesign plug-ins and scripts won’t run there.",
     "open-and-save-idml":

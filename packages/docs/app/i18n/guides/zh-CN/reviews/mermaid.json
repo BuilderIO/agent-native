@@ -129,26 +129,22 @@
       "t": "关于编辑器的反馈不包括仅讨论 Mermaid 语言的帖子。"
     },
     "rev:mermaid:method[1][0]": {
-      "h": "2e8df4e5a9db",
-      "t": "Lucid 的发行说明涵盖多个应用。我们无法确认 Lucidchart 本身在哪些月份有更新，因此没有给 Lucidchart 的开发评分。"
-    },
-    "rev:mermaid:method[2][0]": {
       "h": "9580325eb8bc",
       "t": "关于如何将 Lucidchart 图表迁移到 Mermaid，我们的说法依据 Lucid 自己的页面。其中一个页面列出了"
     },
-    "rev:mermaid:method[2][1]": {
+    "rev:mermaid:method[1][1]": {
       "h": "8efe879f8ac4",
       "t": "可以连接 AI 助手的套餐"
     },
-    "rev:mermaid:method[2][2]": {
+    "rev:mermaid:method[1][2]": {
       "h": "4044a011a80a",
       "t": "。另一个页面发表于 2026年11月，其中提到"
     },
-    "rev:mermaid:method[2][3]": {
+    "rev:mermaid:method[1][3]": {
       "h": "746ce0726c11",
       "t": "Lucid 目前无法导出为 Mermaid 格式"
     },
-    "rev:mermaid:method[2][4]": {
+    "rev:mermaid:method[1][4]": {
       "h": "cdb4ee2aea69",
       "t": "。"
     },

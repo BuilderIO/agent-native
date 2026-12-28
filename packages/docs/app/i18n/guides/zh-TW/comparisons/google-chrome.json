@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:google-chrome:lead": {
-      "h": "2bc4fb88b4db",
-      "t": "Chrome 很熟悉，而且與您的 Google 帳戶相連。**Brave 或 Zen 能接手您的日常瀏覽，又不會讓您失去重要內容嗎？**"
+      "h": "ed87e51436a1",
+      "t": "Chrome 熟悉順手，並與你的 Google 帳號緊密綁定。**Firefox、Brave 或 Zen 能否接手你的日常瀏覽，同時不遺失重要的東西？**"
     },
     "alt:google-chrome:overview": {
-      "h": "4840743324a1",
-      "t": "Brave 表示它使用與 Chrome 相同的擴充功能商店，並預設封鎖第三方廣告。**Zen 會為每個專案提供獨立空間，但需要使用 Firefox 附加元件。**"
+      "h": "118cdc4a2902",
+      "t": "Firefox 可在裝置本機翻譯網頁並匯入你的 Chrome 書籤。Brave 表示自己使用與 Chrome 相同的擴充功能商店，並從一開始就封鎖第三方廣告。**Zen 為每個專案提供獨立空間，但需要 Firefox 附加元件。**"
     },
     "alt:google-chrome:orig.intro": {
       "h": "95a404547daa",
@@ -181,8 +181,8 @@
       "t": "**有些網站會要求額外驗證。**有一人說，他以往毫無問題造訪的網站，開始要求他證明自己是人類。"
     },
     "alt:google-chrome:app:brave.rev.bad[2]": {
-      "h": "9cac81773b86",
-      "t": "**已儲存的密碼無法從 Chrome 移到 Brave。** 請保留 Chrome，直到你能在 Brave 中登入需要的網站為止。"
+      "h": "50d08fe17563",
+      "t": "**Brave 在我們的 Chrome 匯入中未提供密碼移轉。**您可以透過 CSV 單獨移轉密碼。匯入後請立即刪除該檔案，因為任何開啟它的人都能讀取密碼。"
     },
     "alt:google-chrome:app:brave.rev.q[0].text": {
       "h": "a3b2b252438c",

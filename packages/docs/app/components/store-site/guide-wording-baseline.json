@@ -45,7 +45,6 @@
   "/apps/alternatives/notion/ Compatibility grades come from a separate check of opening ten published Markdown files in each app.",
   "/apps/alternatives/openai-skydive/ All four free options list Mac, Windows and Linux builds, and we tested on Mac and Linux (and Freefall’s Windows and Linux builds are previews, while LocalDive needs X11 on Linux).",
   "/apps/alternatives/openai-skydive/ Freefall finished 8 of 9, Opensky 6, LocalDive 3 and DeskDive 0.",
-  "/apps/alternatives/openai-skydive/ Freefall saved the right note twice in one attempt, so we counted eight successes out of nine.",
   "/apps/alternatives/openai-skydive/ From Send to the requested action, the median was 0.85 seconds to select Wednesday Muffins, 0.77 to tick Gift wrap and 1.69 to type  and save it.",
   "/apps/alternatives/openai-skydive/ It finished 6 of 9 attempts with GPT-6.1 Terra and 0 of 9 with Claude Sonnet 5.",
   "/apps/alternatives/openai-skydive/ LocalDive completed 0 of 6 typed steps with both its tiny and balanced models.",

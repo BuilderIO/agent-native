@@ -475,5 +475,5 @@ export const lucidchart: GuideData = {
     },
   ],
   method:
-    "Lucid’s release notes cover several apps. We couldn’t tell which months Lucidchart itself changed, so we left Lucidchart’s Development ungraded.\n\nIn drawDB, we used a made-up database. We added one table with the mouse, typed a crew table and linked it to the flights table. We timed Lucidchart on the web. Our feature notes also draw on Lucid’s documentation and reports from people who use it.\n\nWe checked draw.io’s features in its public code and documentation. We tried opening 10 Lucidchart VSDX files and 10 older VDX files in the web editor. Only the VSDX test counts toward the grade.",
+    "In drawDB, we used a made-up database. We added one table with the mouse, typed a crew table and linked it to the flights table. We timed Lucidchart on the web. Our feature notes also draw on Lucid’s documentation and reports from people who use it.\n\nWe checked draw.io’s features in its public code and documentation. We tried opening 10 Lucidchart VSDX files and 10 older VDX files in the web editor. Only the VSDX test counts toward the grade.",
 };

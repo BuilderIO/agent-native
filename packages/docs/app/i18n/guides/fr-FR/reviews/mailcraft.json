@@ -41,8 +41,8 @@
       "t": "**L'application de bureau de MailCraft semble la plus adaptée pour gérer plusieurs boîtes de réception avec les dossiers et les règles d'Outlook classique.** Ses créateurs décrivent une vue All Inboxes et des règles côté serveur pour les comptes Microsoft.\n\nDeux limites comptent pour un compte de travail : MailCraft ne peut ni ouvrir ni enregistrer les pièces jointes des messages chiffrés, et il ne peut pas réserver une salle de réunion."
     },
     "rev:mailcraft:takeaway": {
-      "h": "c439731aa260",
-      "t": "**Essayez MailCraft si la disposition d'Outlook classique vous manque ou si vous voulez une application de courrier de bureau rapide sous Linux.**\n\n**Restez avec Outlook si vous dépendez de Quick Steps, de la réservation de salles, des modules complémentaires Outlook ou d'une application iPhone**, ou si votre employeur n'approuve pas une autre application de courrier."
+      "h": "69982090e9ad",
+      "t": "**Essayez MailCraft si la disposition classique d’Outlook vous manque.** Pour une boîte de réception en direct sous Linux, essayez la propre application de bureau de MailCraft. La version pour navigateur que vous obtenez ici ouvre des exemples de messages et des fichiers locaux. Nous n’avons pas vérifié de compte en conditions réelles.\n\n**Restez avec Outlook si vous dépendez de Quick Steps, de la réservation de salles, des modules complémentaires Outlook ou d'une application iPhone**, ou si votre employeur n'approuve pas une autre application de courrier."
     },
     "rev:mailcraft:feedback": {
       "h": "21bdf11d7642",

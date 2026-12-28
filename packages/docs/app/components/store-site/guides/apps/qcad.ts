@@ -1,4 +1,4 @@
-import { linuxCadPerformance } from "../autocad-performance";
+import { autocadPerformance } from "../autocad-performance";
 import { qcadMove } from "../clips";
 import type { AppGuide } from "../types";
 import { creditParts, works } from "../works";
@@ -56,8 +56,7 @@ export const qcad: AppGuide = {
   comparison: "Features",
   tradeoff:
     "**QCAD Community works best for a self-contained drawing.** You can trim edges, hatch a ring and rotate copies around a center.\n\nYou need Professional to link other drawings, save named dimension styles or add viewports to a sheet.\n\nMany of the missing rows are AutoCAD’s tools for 3D work, linked tables and projects with many sheets.",
-  performance: linuxCadPerformance.summary,
-  performanceText: linuxCadPerformance,
+  performance: autocadPerformance.summary,
   compatibility: {
     heading: "Can I send an edited drawing back to AutoCAD?",
     table: {

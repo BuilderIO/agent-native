@@ -501,8 +501,8 @@
       "t": "DesignCraft는 챕터를 책으로 합치고 목차 하나를 만들 수 있습니다. 책 전체에 인덱스 하나를 만들 수는 없습니다. Scribus 목차를 만들지만 안정 데이터 시트는 인덱스를 제시하지 않습니다. 데이터 시트에서는 다중 파일 책 동기화를 찾지 못했습니다."
     },
     "cmp:indesign:row:personalized-copies-from-a-spreadsheet.note": {
-      "h": "978bf996c028",
-      "t": "InDesign과 DesignCraft는 이를 데이터 병합이라고 부릅니다. 이름, 주소, 사진을 템플릿에 채웁니다. Get이 설치하는 웹 버전에는 스프레드시트 파일을 고를 방법이 없고 제작자는 데스크톱 앱에서 이를 제공합니다. Scribus 자체에는 스프레드시트 병합이 없지만 별도 Scribus Generator 애드온이 스프레드시트 데이터로 템플릿을 채우니 추가 다운로드가 필요합니다."
+      "h": "e13ee0784ed4",
+      "t": "InDesign과 DesignCraft는 이를 Data Merge라고 부릅니다. 템플릿에 이름, 주소 또는 사진을 채워 넣습니다. DesignCraft 웹 버전에서는 주소록을 선택할 수 없었습니다. 데스크톱 앱에는 CSV 가져오기가 표시되어 있지만 우편물 작업을 끝까지 완료할 수 있는지는 확인하지 않았습니다. Scribus 자체에는 스프레드시트 병합 기능이 없지만, 별도의 Scribus Generator 애드온이 스프레드시트 데이터로 템플릿을 채워 주므로 추가 다운로드가 필요합니다."
     },
     "cmp:indesign:row:indesign-plug-ins-and-scripts.note": {
       "h": "43f9b072d0b8",

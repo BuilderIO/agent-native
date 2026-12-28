@@ -187,7 +187,15 @@ function ReviewContent({
     trial && original.performance && review.performance
       ? {
           trial,
-          text: { ...original.performance, ...review.performanceText },
+          text:
+            trial.apart && !review.performanceText
+              ? {
+                  scope: trial.scope ?? "",
+                  method: trial.method,
+                  limits: "",
+                  evidence: original.performance.evidence,
+                }
+              : { ...original.performance, ...review.performanceText },
           summary: review.performance,
         }
       : undefined;

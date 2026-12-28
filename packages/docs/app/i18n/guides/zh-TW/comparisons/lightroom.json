@@ -625,8 +625,8 @@
       "t": "適合整理大量照片"
     },
     "orig:lightroom:perf.summary": {
-      "h": "31f6622c87a1",
-      "t": "**Lightroom Classic 匯出已完成的拍攝成果最快，darktable 緊追在後。** RawTherapee 明顯較慢，LightCraft 即使套用修復當機的修正，仍可能要花好幾分鐘，而製作團隊自己的版本並沒有這項修正。\n\n開啟新資料夾時，darktable 與 RawTherapee 幾乎瞬間完成，darktable 調亮整批照片最快。"
+      "h": "702d4b968317",
+      "t": "**Lightroom Classic 匯出 20 張 RAW 相片的時間約為 darktable 的一半。** RawTherapee 明顯較慢，LightCraft 即使套用修復當機的修正，仍可能要花好幾分鐘，而製作團隊自己的版本並沒有這項修正。\n\n開啟新資料夾時，darktable 與 RawTherapee 幾乎瞬間完成，darktable 調亮整批照片最快。"
     },
     "orig:lightroom:perf.scope": {
       "h": "fc6d92ee8954",
@@ -881,8 +881,8 @@
       "t": "Cameraderie，2026"
     },
     "cmp:lightroom:trial.summary": {
-      "h": "31f6622c87a1",
-      "t": "**Lightroom Classic 匯出已完成的拍攝成果最快，darktable 緊追在後。** RawTherapee 明顯較慢，LightCraft 即使套用修復當機的修正，仍可能要花好幾分鐘，而製作團隊自己的版本並沒有這項修正。\n\n開啟新資料夾時，darktable 與 RawTherapee 幾乎瞬間完成，darktable 調亮整批照片最快。"
+      "h": "702d4b968317",
+      "t": "**Lightroom Classic 匯出 20 張 RAW 相片的時間約為 darktable 的一半。** RawTherapee 明顯較慢，LightCraft 即使套用修復當機的修正，仍可能要花好幾分鐘，而製作團隊自己的版本並沒有這項修正。\n\n開啟新資料夾時，darktable 與 RawTherapee 幾乎瞬間完成，darktable 調亮整批照片最快。"
     },
     "cmp:lightroom:trial.method": {
       "h": "b3491c8dfe26",

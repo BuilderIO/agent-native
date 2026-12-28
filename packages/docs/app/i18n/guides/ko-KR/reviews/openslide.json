@@ -93,8 +93,8 @@
       "t": "2026년 12월 23일, PowerPoint for Mac 16.118에서 매크로, 글꼴 변경, 유인물 인쇄를 시도했습니다. 12월 24일에는 그림과 차트를 추가해 보았습니다. Google의 PowerPoint 비교 안내를 통해 SharePoint나 OneDrive에서 여러 사람이 함께 발표 자료를 편집할 수 있음을 확인했습니다. 직접 시험해 보지는 않았습니다."
     },
     "rev:openslide:method[2][0]": {
-      "h": "e65cb264d554",
-      "t": "Open Slide로 PowerPoint 파일을 가져올 방법을 찾지 못해 호환성은 0점, 종합 등급은 C를 주었습니다. 반대 방향으로는 Chrome에서 Agent-Native 버전의 Open Slide 2.6.0으로 텍스트 슬라이드 3장을 내보내 Mac용 PowerPoint 16.118에서 텍스트 순서와 줄 바꿈을 확인했습니다. 이미지 전용 내보내기는 테스트하지 않았습니다. 별도로 Open Slide core 2.6.0과 CLI 2.0.1로 만든 6장짜리 덱은 복구 안내 없이 Mac용 PowerPoint 16.118에서 열렸습니다. Windows와 동영상은 확인하지 않았습니다. Open Slide 2.6.0의 별도 로컬 빌드에서는 코드로 사각형 하나에 600 ms 페이드를 넣고 다른 하나는 정적으로 두었습니다. Present 모드에서 앞뒤로 이동하며 페이드를 확인했습니다. 내보낸 슬라이드의 XML에 두 도형은 모두 들어 있었지만 애니메이션 타이밍은 없었습니다. 그 파일은 PowerPoint에서 재생하지 않았습니다."
+      "h": "64b9af6f5fce",
+      "t": "Open Slide로 PowerPoint 파일을 가져올 방법을 찾지 못해 호환성은 0점을 주었습니다. 반대 방향으로는 Chrome에서 Agent-Native 버전의 Open Slide 2.6.0으로 텍스트 슬라이드 3장을 내보내 Mac용 PowerPoint 16.118에서 텍스트 순서와 줄 바꿈을 확인했습니다. 이미지 전용 내보내기는 테스트하지 않았습니다. 별도로 Open Slide core 2.6.0과 CLI 2.0.1로 만든 6장짜리 덱은 복구 안내 없이 Mac용 PowerPoint 16.118에서 열렸습니다. Windows와 동영상은 확인하지 않았습니다. Open Slide 2.6.0의 별도 로컬 빌드에서는 코드로 사각형 하나에 600 ms 페이드를 넣고 다른 하나는 정적으로 두었습니다. Present 모드에서 앞뒤로 이동하며 페이드를 확인했습니다. 내보낸 슬라이드의 XML에 두 도형은 모두 들어 있었지만 애니메이션 타이밍은 없었습니다. 그 파일은 PowerPoint에서 재생하지 않았습니다."
     },
     "rev:openslide:method[3][0]": {
       "h": "d122444353f7",

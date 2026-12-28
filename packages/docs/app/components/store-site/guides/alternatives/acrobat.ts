@@ -139,7 +139,7 @@ export const acrobatAlternatives: AlternativesGuide = {
           "**Long documents are easy to navigate.** Combining two PDFs gives each its own bookmark while keeping its inner bookmarks underneath.",
           "**You can work offline.** PdfCraft runs locally without an upload or an account.",
           "**The version Get installs saves a copy in Downloads.** It kept our page deletion even in a PDF it had repaired, leaving the original alone.",
-          "**You can fill in ordinary forms.** Saved answers appeared in another PDF reader, though we didn’t check them in Acrobat.",
+          "**You can fill in ordinary forms.** We filled out a permit in the web app. Reopen your saved copy to check the answers before you send it.",
         ],
         bad: [
           "**Don’t rely on it to redact private details.** Blacking out a label can erase the entire photo behind it, and the word still survived in hidden picture descriptions even after cleanup.",
@@ -207,7 +207,7 @@ export const acrobatAlternatives: AlternativesGuide = {
           },
           {
             q: "Will a form I fill in with PdfCraft open for the other person?",
-            a: "Our saved answers showed up in MuPDF, another PDF reader, **but we didn’t check them in Acrobat**.",
+            a: "MuPDF found text in the fields we checked on three saved forms. **We didn’t verify every character or check the answers in Acrobat.**",
             sources: [
               [
                 "PdfCraft on what’s missing",
@@ -245,7 +245,7 @@ export const acrobatAlternatives: AlternativesGuide = {
         good: [
           "**It edits the words in a PDF for free.** ONLYOFFICE says Edit Text is in the free Community Edition, letting you change words inside text boxes.",
           "**Pages are easy to put right.** Drag thumbnails to reorder pages, insert or delete them, and copy pages between PDFs.",
-          "**Redaction is built in.** ONLYOFFICE says its Redact tab blacks out text or pages, finds every match and removes hidden data when you save.",
+          "**The Redact tab can find repeated names.** ONLYOFFICE documents this feature. We didn’t test redaction.",
         ],
         bad: [
           "**Reading a scan won’t make a PDF searchable.** ONLYOFFICE’s OCR plugin runs in Document Editor only, pulling text from a picture into a document rather than adding a text layer to the PDF.",
@@ -256,7 +256,7 @@ export const acrobatAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Can ONLYOFFICE remove a name for good?",
-            a: "**Use its Redact tab, not a black box.** ONLYOFFICE says it blacks out visible text and pages, finds every match and strips hidden data such as metadata and comments.",
+            a: "**We haven’t verified permanent removal.** ONLYOFFICE says its Redact tab removes text and hidden data. Try it on a disposable copy with a made-up name and check the saved PDF for recoverable text before trusting it with private information.",
             sources: [
               [
                 "ONLYOFFICE on redacting PDFs",

@@ -97,8 +97,8 @@
       "t": "Die Summit Pass Karte in OpenPencil. Die korallenrote Füllung des EARLY ACCESS Abzeichens wird in der Farbauswahl zu Königsblau #4AB7FF gezogen und dann zu Korallenrot zurückgesetzt."
     },
     "rev:openpencil:perf": {
-      "h": "1d3d3bcddf69",
-      "t": "**FigCraft fühlte sich bei einem großen Design deutlich schneller an**, besonders beim Öffnen einer schweren Datei oder beim gleichzeitigen Duplizieren von Dutzenden Objekten. OpenPencil brauchte länger zum Öffnen, und Agent-Native Design (das wir herstellen) pausierte beim Duplizieren am längsten.\n\n**Der Export eines großen PNG fühlte sich in allen drei schnell an**, mit wenig Unterschied zwischen ihnen. Agent-Native Design speichert Änderungen während des Zeichnens, während FigCraft und OpenPencil speichern, wenn Sie es tun."
+      "h": "f087c9184a9f",
+      "t": "**FigCraft blieb bei allen drei Aufgaben flott.** Das Duplizieren einiger hundert Formen dauerte bei OpenPencil etwa zwölf Sekunden, und Agent-Native Design (von uns) stockte beim Einfügen einer großen Zeichnung am längsten.\n\nDer Bildexport fühlte sich bei allen drei schnell an, auch wenn Design etwa eine Sekunde brauchte."
     },
     "rev:openpencil:method[0][0]": {
       "h": "b075618d4baa",
@@ -497,20 +497,20 @@
       "t": "für Teams, die einen Open-Source-Designserver und Prototypen möchten"
     },
     "orig:figma:perf.summary": {
-      "h": "366dd32ef431",
-      "t": "Wenn Sie den ganzen Tag zwischen großen Dateien wechseln, **sparen Sie mit FigCraft beim Öffnen am meisten Zeit**. Unser Design öffnete sich in FigCraft in etwa 1.5 Sekunden und in OpenPencil in 12.6 Sekunden.\n\nFigCraft kopierte auch die Seite schneller, bei einem PNG-Export war der Unterschied jedoch geringer. Figma und Agent-Native Design waren nicht Teil dieses Tests."
+      "h": "f087c9184a9f",
+      "t": "**FigCraft blieb bei allen drei Aufgaben flott.** Das Duplizieren einiger hundert Formen dauerte bei OpenPencil etwa zwölf Sekunden, und Agent-Native Design (von uns) stockte beim Einfügen einer großen Zeichnung am längsten.\n\nDer Bildexport fühlte sich bei allen drei schnell an, auch wenn Design etwa eine Sekunde brauchte."
     },
     "orig:figma:perf.scope": {
-      "h": "4caf44f3fb55",
-      "t": "Mittlere Zeiten für drei Aufgaben mit einem Design · December 25, 2026"
+      "h": "99ae484e6bae",
+      "t": "Mittlere Zeiten für drei Aufgaben mit selbst erstellten Zeichnungen · 28. Dezember 2026"
     },
     "orig:figma:perf.method": {
-      "h": "c44c71bc7fdc",
-      "t": "Wir haben OpenPencil 0.18.0 (die Mac-App) und FigCraft 0.20.0 (in Chrome 159) am 25. Dez. 2026 auf demselben Mac mini (M4, 10 Kerne, 16 GB Arbeitsspeicher, macOS 26.6.2) ohne Internetverbindung gemessen. Es handelte sich um ein Design mit 9,704 Ebenen und 36 Bildern. Bei kleinen Dateien kann der Unterschied daher geringer ausfallen. FigCraft lief mit einer lokalen Kopie, daher beinhalten die Zeiten nicht das Laden der Web-App. Jede App führte jeden Vorgang dreimal aus. Die Öffnungszeiten von OpenPencil lagen weit auseinander, daher öffneten beide Apps das Design noch zweimal. Gewertet wird jeweils die mittlere Zeit. Jede App erhält pro Vorgang einen Zehntelpunkt, ohne Abzug."
+      "h": "b14d6696cb19",
+      "t": "Am 28. Dezember 2026 haben wir OpenPencil 0.19.0 von seiner eigenen Website und, vom Testrechner aus, die Web-Version 0.20.0 von FigCraft und Agent-Native Design (Commit a1d352b1) ausgeführt. Alle drei nutzten dasselbe neue Chrome-159-Profil auf einem Mac mini (M4, 10 Kerne, 16 GB Arbeitsspeicher, macOS 26.6.2). Den Produktions-Build von Design haben wir ohne Anmeldung betrieben, wofür der Server die Entwicklungseinstellung braucht. Ob diese Einstellung die Zeiten verändert, haben wir nicht gemessen. Eine spätere Korrektur am Einfügen in Design war in der getesteten Version nicht enthalten. Figma war nicht Teil dieses Tests.\n\nDie Zeichnungen waren einfache, selbst erstellte Formen: 3.150 zum Einfügen, 315 zum Duplizieren und 70 zum Exportieren. Einfügen lief von Cmd+V in einer neuen, leeren Datei bis zur letzten Änderung auf dem Bildschirm. Vor dem Einfügen haben wir auf die Zeichenfläche geklickt und dann in Design 10 Sekunden, in OpenPencil 1 und in FigCraft eine halbe Sekunde gewartet. Diese Wartezeit zählt nicht. Duplizieren lief von der Wahl von „Duplizieren“ im Menü bis zur letzten Änderung. Export lief vom letzten Export-Button bis zum fertigen PNG mit 1.600 × 1.000. Wir haben je Aufgabe den mittleren von drei Werten genommen und eine Zehntelsekunde Spielraum gegeben.\n\nIn Design flackerte das Bild nach dem Duplizieren einmal. Eine späte Änderung haben wir nur dann nicht mitgezählt, wenn das Bild davor und danach exakt gleich war. Mit dem Flackern käme die Zeit zum Duplizieren auf etwa 3,9 Sekunden, bei gleicher Note. Der erste Export von Design, in der Übung, dauerte etwa 4 Sekunden."
     },
     "orig:figma:perf.limits": {
-      "h": "092a25b74163",
-      "t": "Die Ergebnisse betreffen ein Design auf einem Mac. FigCraft und Agent-Native Design liefen lokal in Chrome, und OpenPencil lief als Mac-App. Die Note von Figma betrifft nur das Ansehen."
+      "h": "1ae8fe637abf",
+      "t": "Die Ergebnisse gelten für einfache Zeichnungen auf einem Mac. FigCraft und Agent-Native Design liefen vom Testrechner, OpenPencil von seiner Website. Die Note von Figma gilt nur fürs Ansehen."
     },
     "orig:figma:perf.evidence": {
       "h": "807d499e54d6",

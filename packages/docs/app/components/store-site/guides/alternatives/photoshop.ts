@@ -299,7 +299,7 @@ export const photoshopAlternatives: AlternativesGuide = {
     },
     gimp: {
       intro:
-        "GIMP is a free photo editor for people who want to **customize filters or automate a batch of pictures**. Our results cover GIMP 3.2.2 on Linux only.",
+        "GIMP is a free photo editor for people who want to **customize filters or automate a batch of pictures**. Our speed results cover GIMP 3.2.8 on Mac and 3.2.2 on Linux.",
       slides: [
         {
           src: "/store-preview/guides/photoshop/gimp-saturn.webp",

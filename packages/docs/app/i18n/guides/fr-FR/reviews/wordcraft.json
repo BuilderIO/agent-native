@@ -69,8 +69,8 @@
       "t": "**Organisez une thèse par chapitre.** WordCraft crée une table des matières à partir des titres et indique prendre en charge les citations Zotero."
     },
     "rev:wordcraft:v.bad[0]": {
-      "h": "4cd5409c6f55",
-      "t": "**Enregistrez une copie datée avant une modification importante.** WordCraft est encore en version alpha, des utilisateurs ont signalé des plantages et il n’y a pas d’historique des versions pour revenir en arrière."
+      "h": "de736bcb675c",
+      "t": "**Enregistrez une copie avant de recharger.** Dans WordCraft 0.21.0 sur le web, AutoSave était désactivé. Nous avons accepté l’avertissement du navigateur et perdu notre modification non enregistrée. Il n’y a pas d’historique des versions pour revenir en arrière."
     },
     "rev:wordcraft:v.bad[1]": {
       "h": "1f840cd584dc",
@@ -337,8 +337,8 @@
       "t": "WordCraft est-il sûr pour les documents importants ?"
     },
     "rev:wordcraft:qa[1][1]": {
-      "h": "0293de1fdbf7",
-      "t": "**Enregistrez avant de recharger WordCraft dans votre navigateur.** Dans l’édition web, AutoSave semblait désactivé. Nous avons confirmé l’avertissement de rechargement du navigateur et perdu notre modification non enregistrée.\n\nWordCraft indique que son application de bureau enregistre des copies de récupération, sauf pour les fichiers protégés par mot de passe. Nous n’avons pas testé la récupération après plantage ni le rechargement avec AutoSave activé."
+      "h": "b209b556622e",
+      "t": "WordCraft affirme que son application de bureau **enregistre des copies de récupération, sauf pour les fichiers protégés par mot de passe**. Notre vérification a porté sur un simple rechargement dans l’application web. Nous n’avons pas testé la récupération après plantage ni activé AutoSave."
     },
     "rev:wordcraft:qa[1][2]": {
       "h": "c4666edef3b8",

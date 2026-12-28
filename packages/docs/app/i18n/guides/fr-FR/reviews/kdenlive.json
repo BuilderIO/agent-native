@@ -37,8 +37,8 @@
       "t": "Fonctionnalités"
     },
     "rev:kdenlive:tradeoff": {
-      "h": "d78e9835bfbc",
-      "t": "**Sur le papier, Kdenlive égale Premiere Pro sur la plupart des fonctions du quotidien**, notamment le multicam, les proxies et la stabilisation d'un plan tremblant. Les sous-titres générés à partir de la parole et le détourage d'une personne sont aussi présents, mais il faut d'abord les configurer.\n\n**C'est sur le son que vous remarquerez des manques.** La table de mixage permet de régler le volume de chaque piste, mais nous n'avons trouvé aucun moyen d'enregistrer les mouvements des faders. Kdenlive peut régler un mixage selon la norme de volume de diffusion, bien que nous n'ayons trouvé aucun sonomètre pour le vérifier."
+      "h": "0e48616f96a6",
+      "t": "**Vous pouvez couper entre plusieurs caméras et monter avec des copies en plus basse définition.** Lors de notre test sur Mac, Kdenlive a utilisé les rushes 4K d’origine pour la vidéo finale. Les sous-titres générés depuis la voix et le détourage d’une personne sont aussi présents, mais il faut d’abord les configurer.\n\n**C'est sur le son que vous remarquerez des manques.** La table de mixage permet de régler le volume de chaque piste, mais nous n'avons trouvé aucun moyen d'enregistrer les mouvements des faders. Kdenlive peut régler un mixage selon la norme de volume de diffusion, bien que nous n'ayons trouvé aucun sonomètre pour le vérifier."
     },
     "rev:kdenlive:takeaway": {
       "h": "10edcb756c99",
@@ -117,8 +117,8 @@
       "t": "La plupart des lignes du tableau des fonctionnalités viennent du manuel de Kdenlive 26.12 et des pages d’Adobe ou de Frame.io. Chacune renvoie à sa source. Nous n’avons pas passé de longues journées à monter dans Kdenlive. Nous avons ouvert des courts métrages terminés, déplacé des coupes individuelles et vu les roues chromatiques et les oscilloscopes, la piste de sous-titres et des timelines terminées sur un Mac."
     },
     "rev:kdenlive:method[4][0]": {
-      "h": "bb287d508d82",
-      "t": "Nous avons activé Object Mask dans Kdenlive 26.12.0 sur Mac. L’installateur du modèle s’est arrêté sur « opencv-python required ». Réessayer n’a pas terminé l’installation. Nous n’avons pas essayé le sous-titrage vocal. Pour vérifier la sauvegarde, nous avons enregistré un projet avec un clip, ajouté un second clip sur une autre piste et enregistré à nouveau. La sauvegarde correspondait octet par octet au premier enregistrement. Son ouverture a laissé le second fichier intact sur le disque. Dans un projet distinct de six secondes, nous avons cliqué entre deux angles pendant la lecture avec Multicam Tool. Nous avons vérifié les coupes dans la timeline enregistrée et comparé des images du MP4 1280 × 720 exporté. Nous n’avons testé ni les touches numériques ni l’alignement automatique. Nous avons prévu 20 timelines différentes à partir de clips vidéo publics et les avons construites par script."
+      "h": "b96f72669e0e",
+      "t": "Dans Kdenlive 26.12.0 sur Mac, Automatic (VideoToolBox) a conservé le proxy en 4K même avec la largeur réglée sur 640 pixels. Le passage à x264 nous a donné une copie en 640 × 360. Nous l’avons placée sur la timeline et exportée avec Use Proxy Clips désactivé. L’export 4K a conservé les fines rayures de l’original, qui avaient disparu dans le proxy.\n\nNous avons activé Object Mask dans Kdenlive 26.12.0 sur Mac. L’installateur du modèle s’est arrêté sur « opencv-python required ». Réessayer n’a pas terminé l’installation. Nous n’avons pas essayé le sous-titrage vocal. Pour vérifier la sauvegarde, nous avons enregistré un projet avec un clip, ajouté un second clip sur une autre piste et enregistré à nouveau. La sauvegarde correspondait octet par octet au premier enregistrement. Son ouverture a laissé le second fichier intact sur le disque. Dans un projet distinct de six secondes, nous avons cliqué entre deux angles pendant la lecture avec Multicam Tool. Nous avons vérifié les coupes dans la timeline enregistrée et comparé des images du MP4 1280 × 720 exporté. Nous n’avons testé ni les touches numériques ni l’alignement automatique. Nous avons prévu 20 timelines différentes à partir de clips vidéo publics et les avons construites par script."
     },
     "rev:kdenlive:method[5][0]": {
       "h": "ffc882595843",

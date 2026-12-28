@@ -1,7 +1,7 @@
 import type { Trial } from "../store-fieldwork";
 
 const summary =
-  "MAZANOKE finished all three jobs fastest. It compressed the JPEG in 1.1 seconds, compared with 3.2 seconds for Squoosh and 25.1 seconds for TinyPNG. TinyPNG beat Squoosh on the PNG, 5.3 seconds to 6.8. The earlier test covered conversion only, left out TinyPNG and gave MAZANOKE a lower grade because of its slow PNG export.";
+  "MAZANOKE finished all three jobs fastest but made the largest JPEGs. TinyPNG made the smallest. The quality settings differed. It compressed the JPEG in 1.1 seconds, compared with 3.2 seconds for Squoosh and 25.1 seconds for TinyPNG. TinyPNG beat Squoosh on the PNG, 5.3 seconds to 6.8. The earlier test covered conversion only, left out TinyPNG and gave MAZANOKE a lower grade because of its slow PNG export.";
 export const compressionPerformance = {
   summary,
   scope: "Median of three rounds per job · Mac · December 27, 2026",

@@ -4670,7 +4670,7 @@ const arSA = {
     lightroomClassicGrade:
       "حصل darktable على الدرجة C، وحصل كل من Lightroom Classic وRawTherapee وLightCraft على الدرجة D. كان darktable الأسرع في تفتيح الصور، وكان Lightroom Classic الأسرع في تصديرها. استغرق Lightroom Classic أطول وقت لعرض مجلد جديد، واستغرق RawTherapee أطول وقت لتفتيح الصور، واستغرق LightCraft أطول وقت بفارق كبير لتصديرها.",
     designAppsTimed:
-      "قسنا الوقت في FigCraft وOpenPencil وتطبيقنا Agent-Native Design باستخدام تصميم واحد فيه 9,704 طبقات. قد يقل الفرق مع الملفات الأصغر. شغّلنا تطبيقي الويب محليًا واستبعدنا وقت تحميلهما.",
+      "قسنا الوقت في FigCraft وOpenPencil وتطبيقنا Agent-Native Design باستخدام رسومات بسيطة من صنعنا. قد تختلف النتائج مع ملفاتك. شُغّل FigCraft وDesign من جهاز الاختبار، لذا لا تشمل أوقاتهما تحميل التطبيق.",
     taskAppsTimed:
       "قسنا سرعة Super Productivity وVikunja في Chrome على جهاز Mac نفسه باستخدام ٣٬٠٠٠ مهمة. يسمح Todoist بما يصل إلى ٣٠٠ مهمة مفتوحة في كل مشروع.",
     whiteboardAppsTimed:
@@ -4702,6 +4702,7 @@ const arSA = {
     openingCount: "{{passed}} من {{total}} ملفًا · الفتح فقط",
     otherFilesCount: "{{passed}} من {{total}} ملفًا مختلفًا · الفتح فقط",
     fileCount: "{{passed}} من {{total}} ملفًا",
+    bookmarkCount: "{{passed}} من {{total}} إشارة مرجعية",
     notYetGraded: "لم يُقيَّم بعد",
     noLongerAvailable: "لم يعد متاحًا",
     doesNotApply: "لا ينطبق",

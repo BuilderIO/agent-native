@@ -172,7 +172,7 @@ export const indesign: GuideData = {
         id: "personalized-copies-from-a-spreadsheet",
         name: "Personalized copies from a spreadsheet",
         values: ["verified", "partial", "partial"],
-        note: "InDesign and DesignCraft call this Data Merge. It fills names, addresses or pictures into a template. In the web edition that Get installs, there is no way to choose a spreadsheet file; the maker offers this in its desktop app. Scribus itself has no spreadsheet merge, but the separate Scribus Generator add-on fills a template from spreadsheet data, so it needs an extra download.",
+        note: "InDesign and DesignCraft call this Data Merge. It fills names, addresses or pictures into a template. We couldn’t select our address list in DesignCraft’s web edition. Its desktop app lists CSV import, but we haven’t verified that it can complete a mailing. Scribus itself has no spreadsheet merge, but the separate Scribus Generator add-on fills a template from spreadsheet data, so it needs an extra download.",
         sources: [
           "https://helpx.adobe.com/indesign/desktop/automation-and-scripting/merge-data/merge-data.html",
           "https://github.com/storytold/designcraft/blob/v0.22.0/docs/target-app-parity.md#L285",

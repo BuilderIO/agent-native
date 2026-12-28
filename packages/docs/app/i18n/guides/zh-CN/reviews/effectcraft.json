@@ -509,8 +509,8 @@
       "t": "GitHub, 2026"
     },
     "rev:effectcraft:story:title-over-video.b[1].t[0]": {
-      "h": "b14f790e3c67",
-      "t": "**要在其他视频编辑器中添加标题，请将其保存为 ProRes 4444**，这样背景会保持透明。"
+      "h": "9513d66fb992",
+      "t": "**若需透明标题，请使用 Mac 命令行工具。** 在我们检查的帧中，其 ProRes 4444 导出保留了透明背景。我们尚未在网页编辑器中验证透明度。"
     },
     "rev:effectcraft:story:title-over-video.b[2].t[0]": {
       "h": "ab5ba9efe2f5",

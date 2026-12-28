@@ -625,8 +625,8 @@
       "t": "para organizar una gran colección de fotos"
     },
     "orig:lightroom:perf.summary": {
-      "h": "31f6622c87a1",
-      "t": "**Lightroom Classic es el más rápido para exportar una sesión terminada, con darktable muy cerca.** RawTherapee tarda notablemente más, y LightCraft puede tardar varios minutos incluso con una corrección de fallos que su propia versión oficial no incluye.\n\nPara abrir una carpeta nueva, darktable y RawTherapee parecen casi instantáneos, y darktable aclara un lote más rápido."
+      "h": "702d4b968317",
+      "t": "**Lightroom Classic exportó 20 fotos raw en aproximadamente la mitad de tiempo que darktable.** RawTherapee tarda notablemente más, y LightCraft puede tardar varios minutos incluso con una corrección de fallos que su propia versión oficial no incluye.\n\nPara abrir una carpeta nueva, darktable y RawTherapee parecen casi instantáneos, y darktable aclara un lote más rápido."
     },
     "orig:lightroom:perf.scope": {
       "h": "fc6d92ee8954",
@@ -881,8 +881,8 @@
       "t": "Cameraderie, 2026"
     },
     "cmp:lightroom:trial.summary": {
-      "h": "31f6622c87a1",
-      "t": "**Lightroom Classic es el más rápido para exportar una sesión terminada, con darktable muy cerca.** RawTherapee tarda notablemente más, y LightCraft puede tardar varios minutos incluso con una corrección de fallos que su propia versión oficial no incluye.\n\nPara abrir una carpeta nueva, darktable y RawTherapee parecen casi instantáneos, y darktable aclara un lote más rápido."
+      "h": "702d4b968317",
+      "t": "**Lightroom Classic exportó 20 fotos raw en aproximadamente la mitad de tiempo que darktable.** RawTherapee tarda notablemente más, y LightCraft puede tardar varios minutos incluso con una corrección de fallos que su propia versión oficial no incluye.\n\nPara abrir una carpeta nueva, darktable y RawTherapee parecen casi instantáneos, y darktable aclara un lote más rápido."
     },
     "cmp:lightroom:trial.method": {
       "h": "b3491c8dfe26",

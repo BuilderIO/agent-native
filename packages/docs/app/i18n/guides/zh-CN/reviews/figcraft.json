@@ -117,8 +117,8 @@
       "t": "FigCraft 中的矩形会随圆角半径变化，在直角和圆角之间切换。"
     },
     "rev:figcraft:perf": {
-      "h": "1d3d3bcddf69",
-      "t": "**FigCraft 在大型设计上明显感觉更快**，尤其是在打开重文件或一次复制几十个对象时。OpenPencil 打开时更慢，而 Agent-Native Design（我们开发的）在复制时停顿最久。\n\n**三款应用导出大型 PNG 时都感觉很快**，彼此差距很小。Agent-Native Design 在绘制时即保存更改，而 FigCraft 和 OpenPencil 则在你操作时才保存。"
+      "h": "f087c9184a9f",
+      "t": "**FigCraft 三项任务都很快。** 复制几百个形状，OpenPencil 用了大约十二秒；粘贴大型图稿时停顿最久的是 Agent-Native Design（我们的产品）。\n\n导出图片在三者中都感觉很快，不过 Design 用了大约一秒。"
     },
     "rev:figcraft:method[0][0]": {
       "h": "b075618d4baa",
@@ -521,20 +521,20 @@
       "t": "适合想要使用开源设计服务器和原型的团队"
     },
     "orig:figma:perf.summary": {
-      "h": "366dd32ef431",
-      "t": "如果您整天在大型文件之间切换，**FigCraft 在打开文件时最省时间**。我们的设计在 FigCraft 中约 1.5 秒打开，在 OpenPencil 中则需要 12.6 秒。\n\nFigCraft 复制页面也更快，但导出 PNG 时差距较小。本次测试未包含 Figma 和 Agent-Native Design。"
+      "h": "f087c9184a9f",
+      "t": "**FigCraft 三项任务都很快。** 复制几百个形状，OpenPencil 用了大约十二秒；粘贴大型图稿时停顿最久的是 Agent-Native Design（我们的产品）。\n\n导出图片在三者中都感觉很快，不过 Design 用了大约一秒。"
     },
     "orig:figma:perf.scope": {
-      "h": "4caf44f3fb55",
-      "t": "同一设计中三项任务的中位用时 · December 25, 2026"
+      "h": "99ae484e6bae",
+      "t": "自制图稿上三项任务的中间用时 · 2026年12月28日"
     },
     "orig:figma:perf.method": {
-      "h": "c44c71bc7fdc",
-      "t": "我们于 Dec 25, 2026，在同一台 Mac mini（M4，10 核，16 GB 内存，macOS 26.6.2）上离线测试了 OpenPencil 0.18.0（其 Mac 应用）和 FigCraft 0.20.0（在 Chrome 159 中运行）。测试使用了一个包含 9,704 个图层和 36 张图片的设计，因此小文件的体验差距可能更小。FigCraft 使用本地副本运行，因此测试时间不包括加载网页应用的时间。每款应用都将每项任务执行了三次。OpenPencil 的打开时间差异较大，因此两款应用都又打开设计两次。我们取中间值。每款应用每项任务耗时在十分之一秒以内，即可获得满分。"
+      "h": "b14d6696cb19",
+      "t": "2026 年 12 月 28 日，我们运行了来自官网的 OpenPencil 0.19.0，以及由测试 Mac 提供的 FigCraft 网页版 0.20.0 和 Agent-Native Design（提交 a1d352b1）。三者使用同一个新建的 Chrome 159 配置文件，运行在一台 Mac mini 上（M4、10 核、16 GB 内存、macOS 26.6.2）。我们在关闭登录的情况下运行 Design 的生产版本，这需要服务器使用开发设置。我们没有测量该设置是否会改变用时。之后对 Design 粘贴功能的修复不在本次测试的版本中。本次测试不包含 Figma。\n\n图稿是自制的简单形状：粘贴 3,150 个、复制 315 个、导出 70 个。粘贴从在全新空白文件中按 Cmd+V 算起，到屏幕上最后一次变化为止。粘贴前我们点击画布，然后在 Design 中等待 10 秒，OpenPencil 中 1 秒，FigCraft 中半秒。这段等待不计时。复制从在菜单中选择“复制”算起，到屏幕上最后一次变化为止。导出从点击最后的导出按钮算起，到 1,600 × 1,000 的 PNG 完成为止。每项任务取三次的中间值，并给予十分之一秒的宽限。\n\nDesign 的画面在复制后闪烁过一次。只有当较晚变化前后的画面完全相同时，我们才在它之前停表。如果计入闪烁，复制用时约 3.9 秒，评级不变。Design 在练习中的首次导出用了约 4 秒。"
     },
     "orig:figma:perf.limits": {
-      "h": "092a25b74163",
-      "t": "结果涵盖 Mac 上的一份设计。FigCraft 和 Agent-Native Design 在 Chrome 中本地运行，OpenPencil 作为 Mac 应用运行。Figma 的评级仅涵盖查看。"
+      "h": "1ae8fe637abf",
+      "t": "结果适用于 Mac 上的简单图稿。FigCraft 和 Agent-Native Design 由测试 Mac 提供，OpenPencil 来自官网。Figma 的评级仅针对查看。"
     },
     "orig:figma:perf.evidence": {
       "h": "807d499e54d6",

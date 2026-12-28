@@ -73,14 +73,18 @@
       "t": "**Exportación rápida a PDF.** Tras una corrección, pudimos volver a revisar un libro entero en unos segundos."
     },
     "rev:designcraft:v.bad[0]": {
+      "h": "b8f621041be6",
+      "t": "**Guarda antes de recargar la app web.** Puedes perder las ediciones no guardadas."
+    },
+    "rev:designcraft:v.bad[1]": {
       "h": "cff3d08c10e3",
       "t": "**El texto importado puede desaparecer.** Perdimos títulos cuando faltaban fuentes y DesignCraft omite las notas finales sin avisar."
     },
-    "rev:designcraft:v.bad[1]": {
+    "rev:designcraft:v.bad[2]": {
       "h": "84dac5a861e2",
       "t": "**Transferencias poco fiables a InDesign.** Solo 5 de 16 maquetaciones volvieron intactas a InDesign."
     },
-    "rev:designcraft:v.bad[2]": {
+    "rev:designcraft:v.bad[3]": {
       "h": "e1a97b05c534",
       "t": "**Los degradados azules pueden presentar bandas en PDF/X-1a.** Un usuario informó de bandas grises o marrones en degradados azules exportados a PDF/X-1a."
     },
@@ -473,8 +477,8 @@
       "t": "DesignCraft puede unir capítulos en un libro y crear un único índice. No puede crear un solo índice alfabético para todo el libro."
     },
     "rev:designcraft:note:personalized-copies-from-a-spreadsheet": {
-      "h": "a2c6ce0a77f2",
-      "t": "Ambas apps llaman a esta función Data Merge. Aquí no puedes elegir una hoja de cálculo, así que usa InDesign o la app de escritorio independiente de DesignCraft para preparar un envío postal."
+      "h": "6b86c08e6ca9",
+      "t": "Para cartas personalizadas, usa InDesign. En la edición web de DesignCraft, no pudimos seleccionar nuestra lista de direcciones en Data Merge."
     },
     "rev:designcraft:note:indesign-plug-ins-and-scripts": {
       "h": "2b589968304b",

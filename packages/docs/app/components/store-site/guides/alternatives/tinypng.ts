@@ -20,7 +20,7 @@ export const tinypngAlternatives: AlternativesGuide = {
   ],
   lead: "Can you replace TinyPNG and still **shrink a whole batch of product photos**, or do you need to adjust quality one picture at a time?",
   overview:
-    "Keep TinyPNG for automatic WordPress uploads. If you choose your own formats, Squoosh previews AVIF and JPEG XL before you save.",
+    "Keep TinyPNG for automatic WordPress uploads. It made the smallest JPEGs in our test. MAZANOKE was fastest but made the largest at the settings we used. If you choose your own formats, Squoosh previews AVIF and JPEG XL before you save.",
   original: {
     intro:
       "A website that **shrinks a batch of pictures for you**, with nothing to set.",

@@ -117,22 +117,18 @@
       "t": "AppFlowy 在 2026 年 9 月的 0.14.5 版加入公式功能。它匯出的 Markdown 幾乎沒有空白行，而且我們的 12 個頁面匯回 Notion 後，沒有一個看起來正常。"
     },
     "rev:appflowy:method[1][0]": {
-      "h": "efbea5169149",
-      "t": "我們檢查 Notion 的完整版本發布清單後，發現 6 月和 11 月都沒有發布項目，因此開發評等從 A 降為 B。"
-    },
-    "rev:appflowy:method[2][0]": {
       "h": "b351fc394e08",
       "t": "功能檢查時，我們於 2026 年 12 月在未登入的 Mac 上使用 AppFlowy 0.15.3，匯入兩份自製 Notion 格式的 Markdown 頁面與三份 CSV 檔案，建立了看板與行事曆，並匯出頁面與資料表。此次檢查未登入 Notion 或 AppFlowy 雲端。Notion 功能以及 AppFlowy 的雲端匯入與共用，依據官方指南、定價頁與發行說明。我們在 Mac 版 AppFlowy 0.16.0 的本機工作區另行測試公式：編輯數量時總計隨之更新，但應用程式在重新啟動時停住。在 0.16.0 的另一個本機工作區中，我們於 Orders 加入 Relation 並開啟 Two-way relation，AppFlowy 在 Products 自動加入反向連結到 Orders 的欄位；我們在重新命名產品並重新啟動應用程式後檢查了兩邊的連結。2026 年 12 月 25 日，未登入的 Mac 上 AppFlowy 0.15.3 與 0.16.0 皆拒絕 1.4 MB 的 Markdown 檔案，而拆成三份後兩個版本皆可接受。"
     },
-    "rev:appflowy:method[3][0]": {
+    "rev:appflowy:method[2][0]": {
       "h": "7df4036ac844",
       "t": "相容性評等使用同一份公開 Notion 匯出資料中的十個 Markdown 頁面，來源是 Blendle 員工手冊。我們在離線的 Mac 上，以 AppFlowy 0.15.3 的 Text & Markdown 匯入頁面，逐一檢查標題，並將每頁開頭和結尾與原始文字比對。我們沒有匯入 ZIP 檔或整個工作空間。標題中包含檔案 ID。我們沒有評分版面、連結、圖片或資料庫。"
     },
-    "rev:appflowy:method[4][0]": {
+    "rev:appflowy:method[3][0]": {
       "h": "5319b0d46613",
       "t": "另外的回傳測試使用我們在 Notion 製作並匯出為 Markdown 的 12 個頁面。在兩位評審查看任何 AppFlowy 頁面之前，我們就已選定這 12 個頁面。我們在 AppFlowy 0.15.3 開啟這些頁面。其中 11 個頁面是在未登入帳戶且封鎖應用程式網路存取的 Mac 上執行。第一個頁面是在另一台連上網路的 Mac 上執行，我們沒有記錄 AppFlowy 是否連上網路或已登入。在每個主頁面中，我們修改一小段文字，將頁面匯出為 Markdown，再匯回 Notion。我們將 AppFlowy 儲存的 ZIP 檔原樣交給 Notion，沒有嘗試解壓縮後單獨匯入 Markdown 檔案。用來開啟 Notion 的瀏覽器使用替代的鑰匙圈，而非 Mac 自己的密碼儲存庫。其中一個頁面有資料庫，我們將它匯入為 CSV，並只在 AppFlowy 中評估。另一個頁面有兩個子頁面，我們只評估主頁面。這些部分比原定時間晚匯入，因此它們以獨立頁面顯示時，我們沒有因此扣 AppFlowy 的分數。12 個頁面都沒有圖片。頁面必須在 AppFlowy 和 Notion 中都顯示正常，且保留我們的修改，才算通過。標題重複出現或多出檔名中的文字，不會單獨導致頁面不通過。評審是兩個不同的 AI 模型。他們查看了每個頁面的圖片，這些圖片不公開。"
     },
-    "rev:appflowy:method[5][0]": {
+    "rev:appflowy:method[4][0]": {
       "h": "81c263c9cc3b",
       "t": "圖片：不必登入帳戶，AppFlowy 就能匯入文字、Markdown 和 CSV 檔案。"
     },

@@ -501,8 +501,8 @@
       "t": "DesignCraft 可以将章节合并成一本书，并生成一个目录，但无法为整本书创建一个索引。Scribus 可以生成目录，但其稳定版数据表中没有列出索引功能。我们在其数据表中也没有找到多文件书籍同步功能。"
     },
     "cmp:indesign:row:personalized-copies-from-a-spreadsheet.note": {
-      "h": "978bf996c028",
-      "t": "InDesign 和 DesignCraft 都将此功能称为 Data Merge。它可以把姓名、地址或图片填入模板。Get 安装的网页版无法选择电子表格文件；开发者在其桌面应用中提供了此功能。Scribus 本身没有电子表格合并功能，但独立的 Scribus Generator 插件可以用电子表格数据填充模板，因此需要额外下载。"
+      "h": "e13ee0784ed4",
+      "t": "InDesign 和 DesignCraft 将此功能称为 Data Merge，可把姓名、地址或图片填入模板。我们在 DesignCraft 网页版中无法选择地址列表。其桌面版列出了 CSV 导入，但我们尚未验证它能否完成整套邮件合并。Scribus 本身没有表格合并功能，但独立的 Scribus Generator 插件可以从电子表格数据填充模板，因此需要额外下载。"
     },
     "cmp:indesign:row:indesign-plug-ins-and-scripts.note": {
       "h": "43f9b072d0b8",

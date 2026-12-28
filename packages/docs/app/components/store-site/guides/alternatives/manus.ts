@@ -1,3 +1,4 @@
+import { openclawSkills } from "../clips";
 import type { AlternativesGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -175,6 +176,7 @@ export const manusAlternatives: AlternativesGuide = {
         },
       ],
       review: {
+        clip: openclawSkills,
         intro:
           "OpenClaw can handle small recurring chores cheaply if you’re willing to tinker, though **the version Get installs leaves out its chat apps and schedules**.",
         good: [

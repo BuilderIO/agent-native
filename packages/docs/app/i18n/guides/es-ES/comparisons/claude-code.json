@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:claude-code:lead": {
-      "h": "aa2d8d427eca",
-      "t": "Claude Code te vincula a los modelos y la suscripción de Anthropic. **¿Puede una alternativa gratuita en la que tú eliges el modelo hacer los mismos trabajos de programación?**"
+      "h": "ce9f98a22bee",
+      "t": "Claude Code utiliza los modelos de Anthropic. Puedes pagar a través de una suscripción a Claude o mediante el uso de la API. **¿Puede una alternativa gratuita en la que tú eliges el modelo hacer los mismos trabajos de programación?**"
     },
     "alt:claude-code:overview": {
       "h": "ab5eac512747",

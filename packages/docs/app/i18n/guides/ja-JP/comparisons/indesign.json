@@ -501,8 +501,8 @@
       "t": "DesignCraft は章を1冊の本にまとめ、1つの目次を作れます。本全体を貫く索引は作れません。Scribus は目次を作りますが、安定版データシートに索引は挙がっていません。そのデータシートに複数ファイルの本の同期は見つかりませんでした。"
     },
     "cmp:indesign:row:personalized-copies-from-a-spreadsheet.note": {
-      "h": "978bf996c028",
-      "t": "InDesign と DesignCraft はこれを Data Merge と呼びます。名前、住所、画像をテンプレートに入力します。Get がインストールするウェブ版では、スプレッドシートファイルを選ぶ方法がありません。開発者はデスクトップアプリでこれを提供しています。Scribus 自体にはスプレッドシート統合がありませんが、別途ある Scribus Generator アドオンはスプレッドシートデータからテンプレートを入力するので、追加ダウンロードが必要です。"
+      "h": "e13ee0784ed4",
+      "t": "InDesignとDesignCraftではこれをData Mergeと呼びます。テンプレートに氏名・住所・画像を流し込みます。DesignCraftのWeb版では住所録を選択できませんでした。デスクトップ版にはCSV取り込みの記載がありますが、差し込み印刷を完了できるかは確認していません。Scribus本体に表計算の差し込み機能はありませんが、別売ではなく独立したアドオンのScribus Generatorが表データからテンプレートを埋められるため、追加ダウンロードが必要です。"
     },
     "cmp:indesign:row:indesign-plug-ins-and-scripts.note": {
       "h": "43f9b072d0b8",

@@ -41,8 +41,8 @@
       "t": "**El código de Agent-Native Calendar reúne controles de conflictos en varios calendarios, enlaces de reserva con preguntas personalizadas, correos de recordatorio para invitados y ubicaciones de trabajo en un solo espacio gratuito**, aunque no los hemos probado en vivo. No encontramos opción de pago, lista de tareas ni app para teléfono.\n\nGoogle Calendar ofrece a cada cuenta personal una página de reserva gratuita, mientras que los controles en varios calendarios, los recordatorios y los pagos con Stripe están en planes de pago elegibles, y la ubicación de trabajo y el tiempo de enfoque necesitan planes elegibles de Google Workspace para trabajo o educación."
     },
     "rev:calendar:takeaway": {
-      "h": "edec12c3c99e",
-      "t": "**Prueba Agent-Native Calendar si planificas con varios calendarios de Google o con compañeros** y quieres navegación con el teclado, búsqueda de huecos en varios calendarios y enlaces de reserva más completos sin pagar un nivel superior de Google.\n\n**Quédate con Google Calendar si necesitas pagos con Stripe en las reservas, una lista de tareas, importaciones periódicas .ics o una sola app en teléfono y escritorio.** Su página de reserva gratuita ya basta cuando un enlace contrastado con un calendario cubre tu horario."
+      "h": "cf0102588677",
+      "t": "**Prueba Agent-Native Calendar si planificas en varios calendarios de Google.** Te ayuda a detectar huecos en una semana ocupada. Prueba el enlace de reserva en un calendario secundario antes de enviarlo a clientes.\n\n**Quédate con Google Calendar si necesitas pagos con Stripe en las reservas, una lista de tareas, importaciones periódicas .ics o una sola app en teléfono y escritorio.** Su página de reserva gratuita ya basta cuando un enlace contrastado con un calendario cubre tu horario."
     },
     "rev:calendar:feedback": {
       "h": "ad808efb04e7",
@@ -69,8 +69,8 @@
       "t": "**La navegación con el teclado refleja Google Calendar.** Cambia de vista con D, W o M, avanza con J o K, muestra los calendarios de compañeros con P y busca eventos desde / o ⌘K."
     },
     "rev:calendar:v.bad[0]": {
-      "h": "8e7dee705173",
-      "t": "**Es una alfa gratuita con huecos en lo que hemos probado.** No hemos comprobado la sincronización en vivo con Google ni las páginas de reserva en una cuenta real."
+      "h": "b00d82490b23",
+      "t": "**Los invitados pueden ver horarios que no pueden reservar.** Dos huecos parecían libres en nuestra copia local pero se devolvieron como ocupados. No hemos comprobado la sincronización en directo con Google ni las reservas alojadas."
     },
     "rev:calendar:v.bad[1]": {
       "h": "87d82a955e17",
@@ -273,8 +273,8 @@
       "t": "Qué puedes esperar"
     },
     "rev:calendar:compat.table.row[0].c[0]": {
-      "h": "78bc40451cbe",
-      "t": "Se sincroniza con Google"
+      "h": "1f5be3d26862",
+      "t": "Sincronización con Google en el código, no probada en vivo"
     },
     "rev:calendar:compat.table.row[0].c[1]": {
       "h": "6ef9ec443649",
@@ -429,8 +429,8 @@
       "t": " que caducan tras una reserva y "
     },
     "rev:calendar:story:bookings.b[3].t[0]": {
-      "h": "28689bb3e33a",
-      "t": "**La página de reserva local ocultó dos conflictos de calendario.** Un invitado reservó a las 10 a. m. y la reunión apareció en el calendario. El siguiente visitante ya no veía ese hueco. Otros dos horarios aparecían como disponibles, pero al intentar reservarlos el invitado recibió el aviso de que estaban ocupados.\n\nAgent-Native Calendar no cobra pagos. No hemos comprobado las reservas alojadas, los correos de recordatorio ni la sincronización en directo con Google."
+      "h": "a2f8295d446a",
+      "t": "**Dos huecos parecían libres pero no se pudieron reservar.** Un invitado reservó a las 10 a. m. y la reunión apareció en el calendario. El siguiente visitante ya no veía ese hueco. Otros dos horarios aparecían como disponibles, pero al intentar reservarlos el invitado recibió el aviso de que estaban ocupados.\n\nAgent-Native Calendar no cobra pagos. No hemos comprobado las reservas alojadas, los correos de recordatorio ni la sincronización en directo con Google."
     },
     "rev:calendar:story:planning-limits.heading": {
       "h": "bcaca1b6ccd8",

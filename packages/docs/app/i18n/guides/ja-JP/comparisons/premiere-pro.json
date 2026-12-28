@@ -648,6 +648,10 @@
       "h": "798784fe5ecd",
       "t": "Shotcut にマルチカメラ機能は見つかりませんでした。今後の対応が予定されています。"
     },
+    "cmp:premiere-pro:row:proxies.note": {
+      "h": "a91805d3e4e5",
+      "t": "Mac 版 Kdenlive では、x264 を使うと 640 × 360 の編集用コピーが作成されました。Automatic (VideoToolBox) では4Kのままでした。書き出し時に Use Proxy Clips をオフにすると、プロキシでは消えた細かい縞模様が4K動画で保たれました。"
+    },
     "cmp:premiere-pro:row:captions.note": {
       "h": "9eedc175fe02",
       "t": "Premiere は音声を文字起こしできましたが、一部の単語は修正が必要でした。Kdenlive には Python 3 と音声モデルが必要です。Shotcut ではアプリ内でモデルをダウンロードできます。FilmCraft では文字を自分で入力する必要がありますが、後のテスト版では自動字幕に対応しています。"

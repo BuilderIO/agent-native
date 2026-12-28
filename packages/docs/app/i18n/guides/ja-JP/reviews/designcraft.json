@@ -73,14 +73,18 @@
       "t": "**PDF をすばやく書き出せます。** 修正後、本全体を数秒でもう一度校正用に書き出せました。"
     },
     "rev:designcraft:v.bad[0]": {
+      "h": "b8f621041be6",
+      "t": "**ウェブアプリを再読み込みする前に保存してください。** 未保存の編集内容が失われる可能性があります。"
+    },
+    "rev:designcraft:v.bad[1]": {
       "h": "cff3d08c10e3",
       "t": "**読み込んだテキストが消えることがあります。** フォントが見つからないと見出しが消え、DesignCraft は警告なしに後注を省略しました。"
     },
-    "rev:designcraft:v.bad[1]": {
+    "rev:designcraft:v.bad[2]": {
       "h": "84dac5a861e2",
       "t": "**InDesign への引き継ぎは不安定です。** 16 件中、InDesign でレイアウトが保たれたのは 5 件だけでした。"
     },
-    "rev:designcraft:v.bad[2]": {
+    "rev:designcraft:v.bad[3]": {
       "h": "e1a97b05c534",
       "t": "**青のグラデーションは PDF/X-1a でバンディングが出ることがあります。** あるユーザーが、PDF/X-1a に書き出した青のグラデーションに灰色や茶色の帯が出たと報告しました。"
     },
@@ -473,8 +477,8 @@
       "t": "DesignCraft では章をまとめて1冊の本にし、目次を作成できます。本全体を通した1つの索引は作成できません。"
     },
     "rev:designcraft:note:personalized-copies-from-a-spreadsheet": {
-      "h": "a2c6ce0a77f2",
-      "t": "どちらのアプリもこの機能を「Data Merge」と呼びます。ここではスプレッドシートを選べないため、宛名印刷には InDesign か DesignCraft の別のデスクトップアプリを使います。"
+      "h": "6b86c08e6ca9",
+      "t": "宛名差し込みの文書にはInDesignを使ってください。DesignCraftのWeb版では、Data Mergeで住所録を選択できませんでした。"
     },
     "rev:designcraft:note:indesign-plug-ins-and-scripts": {
       "h": "2b589968304b",

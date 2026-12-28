@@ -73,14 +73,18 @@
       "t": "**快速匯出 PDF。**修正內容後，我們只花了幾秒鐘就重新校對完整本書。"
     },
     "rev:designcraft:v.bad[0]": {
+      "h": "b8f621041be6",
+      "t": "**重新載入網頁應用程式前請先儲存。**您可能會遺失未儲存的編輯。"
+    },
+    "rev:designcraft:v.bad[1]": {
       "h": "cff3d08c10e3",
       "t": "**匯入的文字可能會消失。**缺少字型時，我們發現標題不見了；DesignCraft 也會略過尾註，且不會提醒您。"
     },
-    "rev:designcraft:v.bad[1]": {
+    "rev:designcraft:v.bad[2]": {
       "h": "84dac5a861e2",
       "t": "**交接給 InDesign 不可靠。**16 個版面中只有 5 個能完整回到 InDesign。"
     },
-    "rev:designcraft:v.bad[2]": {
+    "rev:designcraft:v.bad[3]": {
       "h": "e1a97b05c534",
       "t": "**PDF/X-1a 中的藍色漸層可能出現色帶。** 一名使用者回報，匯出為 PDF/X-1a 的藍色漸層出現了灰色或棕色色帶。"
     },
@@ -417,8 +421,8 @@
       "t": "DesignCraft 可以將章節合併成一本書，並建立一份目錄，但無法建立涵蓋全書的索引。"
     },
     "rev:designcraft:note:personalized-copies-from-a-spreadsheet": {
-      "h": "a2c6ce0a77f2",
-      "t": "兩款應用程式都將這項功能稱為 Data Merge。這裡無法選擇試算表，因此要製作郵件，請使用 InDesign 或 DesignCraft 獨立的桌面應用程式。"
+      "h": "6b86c08e6ca9",
+      "t": "製作個人化信件請使用 InDesign。在 DesignCraft 網頁版中，我們無法在 Data Merge 中選取地址清單。"
     },
     "rev:designcraft:note:indesign-plug-ins-and-scripts": {
       "h": "2b589968304b",

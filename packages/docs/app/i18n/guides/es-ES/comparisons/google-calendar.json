@@ -176,6 +176,10 @@
       "h": "09cf945c4bfe",
       "t": "Creamos Agent-Native Calendar y este análisis trata sobre su **aplicación web más reciente, independiente de la versión de código abierto**."
     },
+    "alt:google-calendar:app:calendar.rev.clip.alt": {
+      "h": "5e64d4eab2a2",
+      "t": "En Agent-Native Calendar, se abre una búsqueda de «Orchid 30» sobre la cuadrícula semanal. Al cerrar la búsqueda, vuelve a mostrarse la misma semana."
+    },
     "alt:google-calendar:app:calendar.rev.good[0]": {
       "h": "d7388aa5a584",
       "t": "**Conserva tu Google Calendar.** Los cambios que hagas se sincronizan con él."
@@ -261,8 +265,8 @@
       "t": "**Prueba Thunderbird primero** si quieres una aplicación de calendario gratuita para el ordenador y tus eventos de Google. Prueba Agent-Native Calendar si te interesan sus mods y tienes una cuenta de Google sin nada importante. Sigue con Google Calendar si tus clientes reservan citas contigo, cobras por ellas o planificas desde el móvil."
     },
     "cmp:google-calendar:method": {
-      "h": "c42bc652954a",
-      "t": "La información sobre Google Calendar procede de las páginas de ayuda de Google. Esta página trata la aplicación web más reciente de Agent-Native Calendar. El mod Focus Blocks procede de una imagen que hemos publicado. Todo lo que no hemos podido confirmar aparece como desconocido, y hay demasiadas incógnitas para puntuar sus funciones. Agent-Native Calendar no pudo importar cuatro archivos de calendario con eventos repetidos que creamos para una prueba. La aplicación nos indicó que los importáramos en Google Calendar. Sí importó los dos archivos sin eventos repetidos que probamos. Creamos Agent-Native Calendar. La información sobre Thunderbird evalúa el calendario de escritorio gratuito de su versión estable actual, a partir del código de sus creadores. Appointment solo se menciona como su servicio independiente de reservas con inicio de sesión. Para las imágenes, abrimos Thunderbird 153.9, su versión de soporte a largo plazo, en Linux con correos y eventos inventados. No conectamos ninguna cuenta ni probamos sus funciones.\n\nUn modelo Gemini ayudó a clasificar las opiniones de los usuarios de esta página. Google, su creador, también desarrolla Google Calendar.\n\nGoogle Calendar es una marca comercial de Google LLC. Esta guía no está avalada por Google ni está afiliada a la empresa de ninguna manera."
+      "h": "6d2f1d666a58",
+      "t": "La información sobre Google Calendar procede de las páginas de ayuda de Google. Esta página trata la aplicación web más reciente de Agent-Native Calendar. El mod Focus Blocks procede de una imagen que hemos publicado. Marcamos las funciones que no pudimos confirmar como desconocidas. Agent-Native Calendar no pudo importar cuatro archivos de calendario con eventos repetidos que creamos para una prueba. La aplicación nos indicó que los importáramos en Google Calendar. Sí importó los dos archivos sin eventos repetidos que probamos. Creamos Agent-Native Calendar. La información sobre Thunderbird evalúa el calendario de escritorio gratuito de su versión estable actual, a partir del código de sus creadores. Appointment solo se menciona como su servicio independiente de reservas con inicio de sesión. Para las imágenes, abrimos Thunderbird 153.9, su versión de soporte a largo plazo, en Linux con correos y eventos inventados. No conectamos ninguna cuenta ni probamos sus funciones.\n\nUn modelo Gemini ayudó a clasificar las opiniones de los usuarios de esta página. Google, su creador, también desarrolla Google Calendar.\n\nGoogle Calendar es una marca comercial de Google LLC. Esta guía no está avalada por Google ni está afiliada a la empresa de ninguna manera."
     },
     "cmp:google-calendar:row:views.note": {
       "h": "8f4b346f3235",

@@ -45,8 +45,8 @@
       "t": "**最大的差異在於安裝廣告封鎖器之前會發生什麼事。**Chrome 只會過濾最惱人的廣告，而 Brave 表示，Shields 預設會封鎖第三方廣告和追蹤器。"
     },
     "rev:brave:takeaway": {
-      "h": "b0eff4959ca5",
-      "t": "**若你喜歡 Chrome 的版面，而且想減少廣告，可以試試 Brave。** 密碼不會從 Chrome 移到 Brave，因此一開始登入時請保留 Chrome。\n\n若你的公司負責管理 Chrome，或你希望手機和電腦透過 Google 繼續共用分頁，就應該繼續使用 Chrome。\n\n若你想要每個專案都有獨立空間，而且可以接受 Firefox 外掛，可以試試 Zen。"
+      "h": "88605428cf0b",
+      "t": "**若你喜歡 Chrome 的版面，而且想減少廣告，可以試試 Brave。** 在我們的測試中，Brave 的 Chrome 匯入工具未提供密碼移轉。登入時請保留 Chrome，或透過 CSV 單獨移轉密碼。匯入後請立即刪除該可讀檔案。\n\n若你的公司負責管理 Chrome，或你希望手機和電腦透過 Google 繼續共用分頁，就應該繼續使用 Chrome。\n\n若你想要每個專案都有獨立空間，而且可以接受 Firefox 外掛，可以試試 Zen。"
     },
     "rev:brave:feedback": {
       "h": "2f465d2421f3",

@@ -59,7 +59,7 @@ export const wordcraft: AppGuide = {
       "**Organize a thesis by chapter.** WordCraft builds a contents list from headings and lists support for Zotero citations.",
     ],
     bad: [
-      "**Save a dated copy before a big edit.** WordCraft is still in alpha, users have reported crashes and there’s no version history to fall back on.",
+      "**Save a copy before you reload.** In WordCraft 0.21.0 on the web, AutoSave was off. We accepted the browser warning and lost our unsaved edit. There’s no version history to fall back on.",
       "**It’s for one writer at a time.** Keep Word if you need to edit together or run Word macros.",
       "**Page numbers can differ from Word’s.** Long tables stretched a budget by several pages.",
     ],
@@ -255,7 +255,7 @@ export const wordcraft: AppGuide = {
     ],
     [
       "Is WordCraft safe for important documents?",
-      "**Save before reloading WordCraft in your browser.** In the web edition, AutoSave appeared to be off. We confirmed the browser’s reload warning and lost our unsaved edit.\n\nWordCraft says its desktop app saves recovery copies except for password-protected files. We didn’t test crash recovery or reloading with AutoSave on.",
+      "WordCraft says its desktop app **saves recovery copies except for password-protected files**. Our check covered an ordinary reload in the web app. We didn’t test crash recovery or turn AutoSave on.",
       "How WordCraft recovers your work",
       "https://github.com/storytold/wordcraft/blob/main/docs/recovery.md",
     ],

@@ -176,6 +176,10 @@
       "h": "09cf945c4bfe",
       "t": "私たちは Agent-Native Calendar を作っています。このレビューでは、**オープンソース版とは別の新しいウェブアプリ**を取り上げます。"
     },
+    "alt:google-calendar:app:calendar.rev.clip.alt": {
+      "h": "5e64d4eab2a2",
+      "t": "Agent-Native Calendar で、週グリッドの上に「Orchid 30」の検索が開きます。検索を閉じると、同じ週が再び表示されます。"
+    },
     "alt:google-calendar:app:calendar.rev.good[0]": {
       "h": "d7388aa5a584",
       "t": "**Google Calendar を使い続けられます。** 変更内容は Google Calendar と同期されます。"
@@ -261,8 +265,8 @@
       "t": "Google の予定を使える無料のデスクトップカレンダーをお探しなら、まずは **Thunderbird を試してみてください**。Agent-Native Calendar の Mod に興味があり、大切な情報が入っていない Google アカウントをお持ちなら、Agent-Native Calendar もお試しいただけます。お客様との予定を予約してもらう場合や、予約料金を請求する場合、スマートフォンで予定を管理する場合は、Google Calendar をお使いください。"
     },
     "cmp:google-calendar:method": {
-      "h": "c42bc652954a",
-      "t": "Google Calendar の情報は、Google のヘルプページに基づいています。このページでは、新しい Agent-Native Calendar のウェブアプリを紹介します。Focus Blocks Mod の情報は、公開されている画像に基づいています。確認できなかった内容には「不明」と記載しています。不明な点が多いため、機能の評価は付けていません。テスト用に作成した、繰り返し予定を含むカレンダーファイル4つは、Agent-Native Calendar に読み込めませんでした。アプリには、代わりに Google Calendar から読み込むよう案内されました。繰り返し予定を含まないファイル2つは読み込めました。Agent-Native Calendar は当社が開発しています。Thunderbird については、開発元のコードをもとに、現在の安定版に含まれる無料のデスクトップカレンダーを評価しています。Appointment は、開発元が提供する別のサインイン式予約サービスとしてのみ紹介しています。画像を確認するため、Linux で Thunderbird 153.9 の長期サポート版を開き、架空のメールと予定を使いました。アカウントには接続しておらず、機能のテストもしていません。\n\nこのページのユーザーレビューの分類には、Gemini モデルを使用しました。開発元の Google は Google Calendar も開発しています。\n\nGoogle Calendar は Google LLC の商標です。このガイドは Google の後援を受けておらず、Google との提携関係もありません。"
+      "h": "6d2f1d666a58",
+      "t": "Google Calendar の情報は、Google のヘルプページに基づいています。このページでは、新しい Agent-Native Calendar のウェブアプリを紹介します。Focus Blocks Mod の情報は、公開されている画像に基づいています。確認できなかった機能には「不明」と記載しています。テスト用に作成した、繰り返し予定を含むカレンダーファイル4つは、Agent-Native Calendar に読み込めませんでした。アプリには、代わりに Google Calendar から読み込むよう案内されました。繰り返し予定を含まないファイル2つは読み込めました。Agent-Native Calendar は当社が開発しています。Thunderbird については、開発元のコードをもとに、現在の安定版に含まれる無料のデスクトップカレンダーを評価しています。Appointment は、開発元が提供する別のサインイン式予約サービスとしてのみ紹介しています。画像を確認するため、Linux で Thunderbird 153.9 の長期サポート版を開き、架空のメールと予定を使いました。アカウントには接続しておらず、機能のテストもしていません。\n\nこのページのユーザーレビューの分類には、Gemini モデルを使用しました。開発元の Google は Google Calendar も開発しています。\n\nGoogle Calendar は Google LLC の商標です。このガイドは Google の後援を受けておらず、Google との提携関係もありません。"
     },
     "cmp:google-calendar:row:views.note": {
       "h": "8f4b346f3235",

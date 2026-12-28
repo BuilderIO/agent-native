@@ -73,14 +73,18 @@
       "t": "**快速导出 PDF。**修改后，我们几秒钟就能重新校对整本书。"
     },
     "rev:designcraft:v.bad[0]": {
+      "h": "b8f621041be6",
+      "t": "**在重新加载网页应用前请保存。** 你可能会丢失未保存的编辑。"
+    },
+    "rev:designcraft:v.bad[1]": {
       "h": "cff3d08c10e3",
       "t": "**导入的文字可能会消失。**缺少字体时，标题会丢失；DesignCraft 还会在不提示的情况下跳过尾注。"
     },
-    "rev:designcraft:v.bad[1]": {
+    "rev:designcraft:v.bad[2]": {
       "h": "84dac5a861e2",
       "t": "**与 InDesign 交接不可靠。**16 份版面中只有 5 份能完整地回到 InDesign。"
     },
-    "rev:designcraft:v.bad[2]": {
+    "rev:designcraft:v.bad[3]": {
       "h": "e1a97b05c534",
       "t": "**蓝色渐变在 PDF/X-1a 中可能出现条带。** 一位用户反馈，导出为 PDF/X-1a 的蓝色渐变出现了灰色或棕色条带。"
     },
@@ -417,8 +421,8 @@
       "t": "DesignCraft 可以将章节合并成一本书，并生成一个目录，但无法为整本书建立统一索引。"
     },
     "rev:designcraft:note:personalized-copies-from-a-spreadsheet": {
-      "h": "a2c6ce0a77f2",
-      "t": "两款应用都将此功能称为 Data Merge。这里无法选择电子表格，因此请使用 InDesign 或 DesignCraft 的独立桌面应用来制作邮件。"
+      "h": "6b86c08e6ca9",
+      "t": "制作个性化信件请使用 InDesign。在 DesignCraft 网页版中，我们无法在 Data Merge 中选择地址列表。"
     },
     "rev:designcraft:note:indesign-plug-ins-and-scripts": {
       "h": "2b589968304b",

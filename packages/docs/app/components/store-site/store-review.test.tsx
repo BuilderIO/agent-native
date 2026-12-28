@@ -612,3 +612,53 @@ it("reserves workflow pictures for their examples and keeps the opening out of t
     expect(sources).not.toContain(windows[1]?.src.split("?")[0]);
   }
 });
+
+function reviewEvidence(slug: string) {
+  const site = "https://www.agent-native.com";
+  const report = loader({
+    params: { slug },
+    request: new Request(site + "/apps/reviews/" + slug + "/"),
+  });
+  assert("score" in report);
+  const { questions, ...props } = report;
+  const html = renderToStaticMarkup(
+    <AgentNativeI18nProvider catalog={docsI18nCatalog} initialLocale="en-US">
+      <MemoryRouter initialEntries={[report.review.path]}>
+        <StoreReview {...props} {...(questions && { questions })} />
+      </MemoryRouter>
+    </AgentNativeI18nProvider>,
+  );
+  const md = buildReviewPages(guideScore, site).find(
+    (r) => r.path === report.review.path,
+  )?.markdown;
+  assert.isDefined(md);
+  return {
+    outputs: [decodeHtml(html.replace(/<[^>]+>/g, "")), md],
+    trial: report.trials[0],
+  };
+}
+
+it.each(["calendar", "super-productivity", "mailcraft"])(
+  "uses the review’s own timing method for %s",
+  (slug) => {
+    const { outputs, trial } = reviewEvidence(slug);
+    assert.isDefined(trial);
+    for (const content of outputs) expect(content).toContain(trial.method);
+  },
+);
+it("keeps the unverified desktop mailing path out of DesignCraft advice", () => {
+  for (const content of reviewEvidence("designcraft").outputs) {
+    expect(content).toContain("For personalized letters, use InDesign.");
+    expect(content).not.toContain("desktop app for a mailing");
+  }
+});
+it.each(["zen", "brave"])(
+  "counts bookmarks in %s HTML and Markdown",
+  (slug) => {
+    for (const content of reviewEvidence(slug).outputs) {
+      expect(content).toContain("20 of 20 bookmarks");
+      expect(content).not.toContain("20 of 20 files");
+      expect(content).not.toContain("A grade needs 10 files");
+    }
+  },
+);

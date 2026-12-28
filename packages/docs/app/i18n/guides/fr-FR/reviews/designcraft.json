@@ -73,14 +73,18 @@
       "t": "**Exportation rapide en PDF.** Après une correction, nous avons pu relire tout un livre en quelques secondes."
     },
     "rev:designcraft:v.bad[0]": {
+      "h": "b8f621041be6",
+      "t": "**Enregistrez avant de recharger l’application web.** Vous risquez de perdre les modifications non enregistrées."
+    },
+    "rev:designcraft:v.bad[1]": {
       "h": "cff3d08c10e3",
       "t": "**Le texte importé peut disparaître.** Des titres ont disparu lorsque des polices manquaient, et DesignCraft ignore les notes de fin sans avertissement."
     },
-    "rev:designcraft:v.bad[1]": {
+    "rev:designcraft:v.bad[2]": {
       "h": "84dac5a861e2",
       "t": "**Transfert vers InDesign peu fiable.** Seulement 5 mises en page sur 16 ont été récupérées intactes dans InDesign."
     },
-    "rev:designcraft:v.bad[2]": {
+    "rev:designcraft:v.bad[3]": {
       "h": "e1a97b05c534",
       "t": "**Les dégradés bleus peuvent présenter des bandes en PDF/X-1a.** Un utilisateur a signalé des bandes grises ou brunes dans des dégradés bleus exportés en PDF/X-1a."
     },
@@ -473,8 +477,8 @@
       "t": "DesignCraft permet de réunir des chapitres dans un livre et de créer un sommaire unique. Il ne peut pas générer un index unique pour tout le livre."
     },
     "rev:designcraft:note:personalized-copies-from-a-spreadsheet": {
-      "h": "a2c6ce0a77f2",
-      "t": "Les deux applications appellent cette fonction Data Merge. Vous ne pouvez pas choisir de feuille de calcul ici. Pour un publipostage, utilisez InDesign ou l’application de bureau distincte de DesignCraft."
+      "h": "6b86c08e6ca9",
+      "t": "Pour des courriers personnalisés, utilisez InDesign. Dans l’édition web de DesignCraft, nous n’avons pas pu sélectionner notre liste d’adresses dans Data Merge."
     },
     "rev:designcraft:note:indesign-plug-ins-and-scripts": {
       "h": "2b589968304b",

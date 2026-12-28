@@ -106,9 +106,18 @@ it.each([
       assert(opening.includes(next.caption), next.caption);
     const section = html.split(`id="option-${id}"`)[1]?.split("</section>")[0];
     assert(section);
-    expect(section.match(/<figure[^>]*>.*?<a href="([^"]+)"/s)?.[1]).toBe(
-      first.src,
-    );
+    const clip = alternativesGuide(slug)?.apps[id]?.review?.clip;
+    // oracle-change: With video first, the original still stays in the gallery picker.
+    const figure = section.match(/<figure[^>]*>(.*?)<\/figure>/s)?.[1];
+    assert(figure);
+    const cover = clip
+      ? figure
+          .split("<")
+          .find((tag) => tag.startsWith("img "))
+          ?.match(/\bsrc="([^"]+)"/)?.[1]
+      : figure.match(/<a href="([^"]+)"/)?.[1];
+    expect(cover).toBe(clip?.poster ?? first.src);
+    expect(section).toContain('src="' + first.src + '"');
   },
 );
 
@@ -390,6 +399,12 @@ it("shows Wispr Flow alongside the three earlier dictation results", async () =>
   expect(html).toContain("24.6");
   expect(html).toContain("57.3");
   expect(html).not.toContain("couldn’t sign in to Wispr Flow");
+  expect(html).toContain("openwhispr.com/use-cases/iphone");
+  expect(html.replace(/<[^>]*>/g, "")).toContain(
+    "The error rates quoted here come from a competitor. One person read 525 synthetic prompts.",
+  );
+  expect(html).toContain("OpenWhispr offers an iPhone and iPad app");
+  expect(html).not.toContain("There are no phone apps");
   expect(html).not.toContain('id="score-wispr-flow"');
 });
 

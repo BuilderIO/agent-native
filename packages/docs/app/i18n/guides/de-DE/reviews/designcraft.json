@@ -73,14 +73,18 @@
       "t": "**Schnelle PDF-Exporte.** Nach einer Korrektur konnten wir ein ganzes Buch in wenigen Sekunden erneut Korrektur lesen."
     },
     "rev:designcraft:v.bad[0]": {
+      "h": "b8f621041be6",
+      "t": "**Speichern Sie vor dem Neuladen der Web-App.** Sie können nicht gespeicherte Bearbeitungen verlieren."
+    },
+    "rev:designcraft:v.bad[1]": {
       "h": "cff3d08c10e3",
       "t": "**Importierter Text kann verschwinden.** Bei fehlenden Schriftarten gingen Überschriften verloren, und DesignCraft lässt Endnoten ohne Warnung aus."
     },
-    "rev:designcraft:v.bad[1]": {
+    "rev:designcraft:v.bad[2]": {
       "h": "84dac5a861e2",
       "t": "**Unzuverlässige Übergaben an InDesign.** Nur 5 von 16 Layouts ließen sich unversehrt in InDesign öffnen."
     },
-    "rev:designcraft:v.bad[2]": {
+    "rev:designcraft:v.bad[3]": {
       "h": "e1a97b05c534",
       "t": "**Blaue Farbverläufe können in PDF/X-1a banding-artige Streifen bekommen.** Ein Nutzer berichtete von grauen oder braunen Streifen in blauen Farbverläufen, die nach PDF/X-1a exportiert wurden."
     },
@@ -473,8 +477,8 @@
       "t": "DesignCraft kann Kapitel zu einem Buch zusammenfügen und ein gemeinsames Inhaltsverzeichnis erstellen. Einen gemeinsamen Index für das ganze Buch kann es nicht erstellen."
     },
     "rev:designcraft:note:personalized-copies-from-a-spreadsheet": {
-      "h": "a2c6ce0a77f2",
-      "t": "Beide Apps nennen diese Funktion Data Merge. Hier kannst du keine Tabellenkalkulation auswählen. Verwende für einen Serienbrief daher InDesign oder die separate Desktop-App von DesignCraft."
+      "h": "6b86c08e6ca9",
+      "t": "Für personalisierte Briefe nutze InDesign. In der Web-Edition von DesignCraft konnten wir unsere Adressliste in Data Merge nicht auswählen."
     },
     "rev:designcraft:note:indesign-plug-ins-and-scripts": {
       "h": "2b589968304b",

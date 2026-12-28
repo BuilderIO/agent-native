@@ -45,8 +45,8 @@
       "t": "**A maior diferença está no que acontece antes de você instalar um bloqueador de anúncios.** O Chrome filtra apenas os anúncios mais invasivos, enquanto o Brave diz que o Shields bloqueia anúncios e rastreadores de terceiros por padrão."
     },
     "rev:brave:takeaway": {
-      "h": "b0eff4959ca5",
-      "t": "**Experimente o Brave se você gosta do layout do Chrome e quer menos anúncios.** Senhas não migram do Chrome para o Brave, então mantenha o Chrome para acessos no início.\n\nContinue com o Chrome se seu empregador o gerencia ou se você quer que celular e computador continuem compartilhando abas pelo Google.\n\nExperimente o Zen se você quer um espaço separado para cada projeto e pode usar complementos do Firefox."
+      "h": "88605428cf0b",
+      "t": "**Mude para o Brave se você quer o suporte a sites do Chrome sem os anúncios do Google e não se importa em digitar as senhas uma vez.** O Chrome importa favoritos e histórico, não senhas salvas. Você pode exportá-las do Chrome como um arquivo CSV e importá-lo no Brave.\n\nContinue com o Chrome se seu empregador o gerencia ou se você quer que celular e computador continuem compartilhando abas pelo Google.\n\nExperimente o Zen se você quer um espaço separado para cada projeto e pode usar complementos do Firefox."
     },
     "rev:brave:feedback": {
       "h": "2f465d2421f3",

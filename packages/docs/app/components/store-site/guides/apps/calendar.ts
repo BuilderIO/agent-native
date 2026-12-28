@@ -24,7 +24,7 @@ export const calendar: AppGuide = {
       "**Keyboard navigation mirrors Google Calendar.** Switch views with D, W or M, step with J or K, show teammate calendars with P, and search events from / or ⌘K.",
     ],
     bad: [
-      "**It’s a free alpha with gaps in what we’ve tested.** We haven’t checked live Google sync or booking pages on a real account.",
+      "**Guests can see times they can’t book.** Two slots looked free in our local copy but came back as taken. We haven’t checked live Google sync or hosted bookings.",
       "**No payment collection, tasks list or phone app.** Keep Google Calendar for paid client bookings, task lists and phone notifications.",
       "**Repeating events don’t import from files.** It rejected all four .ics files with repeating events that we tried. Outlook and iCloud calendars connect only as read-only share links.",
     ],
@@ -65,7 +65,10 @@ export const calendar: AppGuide = {
         {
           app: "Existing Google Calendar",
           cells: [
-            { status: "verified", text: "Syncs with Google" },
+            {
+              status: "unknown",
+              text: "Google sync in the code, untested live",
+            },
             "Your events stay in Google Calendar, so **nothing has to move**. We haven’t tested two-way sync live.",
           ],
         },
@@ -100,7 +103,7 @@ export const calendar: AppGuide = {
     },
   },
   takeaway:
-    "**Try Agent-Native Calendar if you plan across multiple Google calendars or teammates** and want keyboard navigation, multi-calendar slot finding and richer booking links without paying for a higher Google tier.\n\n**Stay with Google Calendar if you need Stripe payments on bookings, a tasks list, recurring .ics imports or one app across phone and desktop.** Its free booking page is already enough when one link checked against one calendar covers your schedule.",
+    "**Try Agent-Native Calendar if you plan across several Google calendars.** It helps you spot gaps in a busy week. Try the booking link on a spare calendar before sending it to clients.\n\n**Stay with Google Calendar if you need Stripe payments on bookings, a tasks list, recurring .ics imports or one app across phone and desktop.** Its free booking page is already enough when one link checked against one calendar covers your schedule.",
   feedback:
     "Builder.io makes Agent-Native Calendar and runs this site. We grade our own apps by the same rules as the others. Each app’s user feedback sources are listed with its reports.",
   original: "google-calendar",
@@ -225,7 +228,7 @@ export const calendar: AppGuide = {
         },
         {
           text: [
-            "**The local booking page hid two calendar conflicts.** A guest booked 10 a.m. and the meeting appeared on the calendar. The next visitor no longer saw that slot. Two other times showed as available but came back as taken when the guest tried to book.\n\nAgent-Native Calendar doesn’t collect payments. We haven’t checked hosted bookings, reminder emails or live Google sync.",
+            "**Two slots looked free but couldn’t be booked.** A guest booked 10 a.m. and the meeting appeared on the calendar. The next visitor no longer saw that slot. Two other times showed as available but came back as taken when the guest tried to book.\n\nAgent-Native Calendar doesn’t collect payments. We haven’t checked hosted bookings, reminder emails or live Google sync.",
           ],
         },
         {

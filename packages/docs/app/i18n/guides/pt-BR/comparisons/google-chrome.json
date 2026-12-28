@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:google-chrome:lead": {
-      "h": "2bc4fb88b4db",
-      "t": "O Chrome é familiar e está vinculado à sua Conta do Google. **Brave ou Zen podem substituir seu navegador do dia a dia sem que você perca o que é importante?**"
+      "h": "ed87e51436a1",
+      "t": "O Chrome é familiar e ligado à sua Conta do Google. **Firefox, Brave ou Zen conseguem assumir sua navegação diária sem perder o que importa?**"
     },
     "alt:google-chrome:overview": {
-      "h": "4840743324a1",
-      "t": "O Brave diz que usa a mesma loja de extensões do Chrome e bloqueia anúncios de terceiros desde o início. **O Zen dá a cada projeto seu próprio espaço, mas precisa de complementos do Firefox.**"
+      "h": "118cdc4a2902",
+      "t": "O Firefox traduz páginas no seu dispositivo e importa seus favoritos do Chrome. O Brave diz que usa a mesma loja de extensões do Chrome e bloqueia anúncios de terceiros desde o início. **O Zen dá a cada projeto seu próprio espaço, mas precisa de complementos do Firefox.**"
     },
     "alt:google-chrome:orig.intro": {
       "h": "95a404547daa",
@@ -181,8 +181,8 @@
       "t": "**Alguns sites pedem verificações extras.** Uma pessoa diz que sites que ela visitava sem problema começaram a pedir que ela provasse que é humana."
     },
     "alt:google-chrome:app:brave.rev.bad[2]": {
-      "h": "9cac81773b86",
-      "t": "**Senhas salvas não migram do Chrome para o Brave.** Mantenha o Chrome disponível até conseguir entrar nos sites de que você precisa a partir do Brave."
+      "h": "50d08fe17563",
+      "t": "**O Brave não ofereceu senhas na nossa importação do Chrome.** Você pode transferi-las separadamente por CSV. Exclua o arquivo logo após importá-lo, pois qualquer pessoa que o abrir poderá ler as senhas."
     },
     "alt:google-chrome:app:brave.rev.q[0].text": {
       "h": "a3b2b252438c",

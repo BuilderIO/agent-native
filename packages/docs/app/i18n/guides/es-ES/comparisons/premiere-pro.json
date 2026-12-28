@@ -648,6 +648,10 @@
       "h": "798784fe5ecd",
       "t": "No encontramos ninguna herramienta multicámara en Shotcut. Está prevista."
     },
+    "cmp:premiere-pro:row:proxies.note": {
+      "h": "a91805d3e4e5",
+      "t": "En Kdenlive para Mac, x264 nos dio una copia de edición de 640 × 360. Automatic (VideoToolBox) la mantuvo en 4K. Con Use Proxy Clips desactivado al exportar, el vídeo en 4K conservó rayas finas que desaparecieron en el proxy."
+    },
     "cmp:premiere-pro:row:captions.note": {
       "h": "9eedc175fe02",
       "t": "Premiere transcribió la voz, pero hubo que corregir algunas palabras. Kdenlive necesita Python 3 y un modelo de voz. Shotcut permite descargar un modelo desde la aplicación. En FilmCraft tiene que introducir las palabras, aunque las versiones de prueba posteriores incluyen subtítulos automáticos."

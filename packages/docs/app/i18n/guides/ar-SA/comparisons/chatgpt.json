@@ -132,6 +132,10 @@
       "h": "a84c6d3eecf5",
       "t": "**يناسب Open WebUI منزلًا أو فريقًا صغيرًا يريد تطبيق محادثة مشتركًا واحدًا**، ولديه شخص مستعد للاهتمام به."
     },
+    "alt:chatgpt:app:open-webui.rev.clip.alt": {
+      "h": "436d70387991",
+      "t": "صفحة Web Search في Admin Settings في Open WebUI 0.14.3 في نسخة معزولة حيث يؤدي تشغيل Enable Web Search إلى عرض مفتاح Web Search Confirmation ومحدد Web Search Engine المغلق وSearch Limits وDomain Filter List ثم يؤدي إيقافه إلى إخفائها مجددًا دون إدخال مفاتيح API أو اختيار محرك أو تشغيل بحث"
+    },
     "alt:chatgpt:app:open-webui.rev.good[0]": {
       "h": "9de5e4ffd368",
       "t": "**يمكنك أخذ رأي ثانٍ.** يوضّح دليله كيف يجيب نموذجان عن السؤال نفسه جنبًا إلى جنب، لتختار الرد الذي تريد البناء عليه."

@@ -73,8 +73,8 @@
       "t": "**Ele é gratuito e voltou a receber atualizações.** Depois de mais de quatro anos sem lançamentos, novas versões vêm sendo disponibilizadas desde maio de 2026. O Typora custa $14.99 uma única vez, antes dos impostos."
     },
     "rev:marktext:v.bad[0]": {
-      "h": "a7aef433d5f4",
-      "t": "**Linhas de tabela largas podem perder texto ao salvar.** Salvar após alterar um título cortou texto em linhas mais largas que seus títulos, enquanto editar primeiro na visualização de código-fonte (Ctrl+E) manteve o texto."
+      "h": "2e366df19122",
+      "t": "**Faça uma cópia antes de editar uma tabela com um | dentro de uma célula.** Salvar um arquivo perdeu cerca de 8.000 palavras em 212 linhas. Mudar para a visualização de código-fonte (Ctrl+E) antes de editar manteve o texto."
     },
     "rev:marktext:v.bad[1]": {
       "h": "01e297bcdee4",

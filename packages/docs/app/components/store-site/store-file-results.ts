@@ -43,6 +43,7 @@ type FileResults = Partial<
           }
         >
       >;
+      bookmarks?: boolean;
       openingOnly?: boolean;
       importChecks?: Partial<Record<string, boolean>>;
       /** When an app used a different number of files from the rest of the set. */
@@ -97,6 +98,7 @@ export function fileGrade(
   return test && passed !== undefined
     ? {
         passed,
+        ...(test.bookmarks && { bookmarks: true }),
         ...(test.importChecks?.[app]
           ? { importChecks: true }
           : test.openingOnly && { openingOnly: true }),

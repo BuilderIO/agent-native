@@ -4782,7 +4782,7 @@ const esES = {
     lightroomClassicGrade:
       "darktable obtuvo una C, y Lightroom Classic, RawTherapee y LightCraft, una D. darktable fue el más rápido al aclarar las fotos, y Lightroom Classic, al exportarlas. Lightroom Classic fue el que más tardó en mostrar una carpeta nueva, RawTherapee el que más tardó en aclarar las fotos y LightCraft, con mucha diferencia, el que más tardó en exportarlas.",
     designAppsTimed:
-      "Medimos el tiempo en FigCraft, OpenPencil y nuestra aplicación Agent-Native Design con un diseño de 9704 capas. En archivos pequeños puede haber menos diferencia. Las dos aplicaciones web se ejecutaron en local y excluimos su tiempo de carga.",
+      "Cronometramos FigCraft, OpenPencil y nuestro Agent-Native Design con dibujos sencillos inventados. Con tus archivos los resultados pueden ser distintos. FigCraft y Design se ejecutaron desde el Mac de pruebas, así que sus tiempos no incluyen cargar la aplicación.",
     taskAppsTimed:
       "Medimos los tiempos de Super Productivity y Vikunja en Chrome en el mismo Mac con 3000 tareas. Todoist limita cada proyecto a 300 tareas pendientes.",
     whiteboardAppsTimed:
@@ -4815,6 +4815,7 @@ const esES = {
     otherFilesCount:
       "{{passed}} de {{total}} archivos distintos · Solo apertura",
     fileCount: "{{passed}} de {{total}} archivos",
+    bookmarkCount: "{{passed}} de {{total}} marcadores",
     notYetGraded: "Aún sin nota",
     noLongerAvailable: "Ya no está disponible",
     doesNotApply: "No se aplica",

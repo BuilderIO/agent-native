@@ -221,7 +221,7 @@ export function EditorPerformance({
             <p key={note}>{note}</p>
           ))}
           <p>{text.method}</p>
-          <p>{text.limits}</p>
+          {text.limits && <p>{text.limits}</p>}
           {gradedExtras.map((extra) => {
             const extraNames = extra.runs.map((r) => r.app);
             const extraDetailNotes = [

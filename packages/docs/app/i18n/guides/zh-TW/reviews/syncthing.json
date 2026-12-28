@@ -109,70 +109,66 @@
       "t": "Syncthing 在 400 個小檔案方面最快。Dropbox 在一個大型檔案和該檔案的一次編輯方面最快。Google Drive 在三項工作中都是最慢的。由於先前的測試只把 Syncthing 與 Nextcloud 比較，而這次是與 Dropbox 和 Google Drive 比較，Syncthing 從 A (100) 降到 B (76.6)。"
     },
     "rev:syncthing:method[0][0]": {
-      "h": "c5e06adece35",
-      "t": "我們移除了 Dropbox 的「開發」評分，因為無法確認它的檔案同步應用程式是在 7 月、8 月還是 9 月更新。"
-    },
-    "rev:syncthing:method[1][0]": {
       "h": "9f750f89f4b3",
       "t": "我們使用指令碼，在一台 Mac 上設定兩個 Syncthing 2.2.0 本機副本。我們檢查了三個共享資料夾其中一個的忽略規則。\n\nSyncthing 各列出了一個字幕檔和已刪除 JPEG 的版本。我們沒有還原任何一個檔案。\n\n功能表格參考 Syncthing 說明文件，以及 Dropbox 的說明與價格頁面。"
     },
-    "rev:syncthing:method[2][0]": {
+    "rev:syncthing:method[1][0]": {
       "h": "6dc611a2e4d9",
       "t": "Syncthing 說明如何"
     },
-    "rev:syncthing:method[2][1]": {
+    "rev:syncthing:method[1][1]": {
       "h": "01b481217c63",
       "t": "配對裝置並分享資料夾"
     },
-    "rev:syncthing:method[2][2]": {
+    "rev:syncthing:method[1][2]": {
       "h": "2bac7607784b",
       "t": "，以及如何"
     },
-    "rev:syncthing:method[2][3]": {
+    "rev:syncthing:method[1][3]": {
       "h": "8037dcf9117f",
       "t": "限制哪些裝置可以傳送變更"
     },
+    "rev:syncthing:method[1][4]": {
+      "h": "cdb4ee2aea69",
+      "t": "。"
+    },
+    "rev:syncthing:method[2][0]": {
+      "h": "0f1f9452b2aa",
+      "t": "查看 Syncthing 如何處理"
+    },
+    "rev:syncthing:method[2][1]": {
+      "h": "44313c5a973b",
+      "t": "衝突編輯"
+    },
+    "rev:syncthing:method[2][2]": {
+      "h": "6201111b83a0",
+      "t": "和"
+    },
+    "rev:syncthing:method[2][3]": {
+      "h": "eab85c969601",
+      "t": "舊版本"
+    },
     "rev:syncthing:method[2][4]": {
+      "h": "b02d69de2314",
+      "t": "，以及 Dropbox 如何處理"
+    },
+    "rev:syncthing:method[2][5]": {
+      "h": "3784a10c4006",
+      "t": "衝突副本"
+    },
+    "rev:syncthing:method[2][6]": {
+      "h": "6201111b83a0",
+      "t": "和"
+    },
+    "rev:syncthing:method[2][7]": {
+      "h": "6ac2bb81735c",
+      "t": "已刪除的檔案"
+    },
+    "rev:syncthing:method[2][8]": {
       "h": "cdb4ee2aea69",
       "t": "。"
     },
     "rev:syncthing:method[3][0]": {
-      "h": "0f1f9452b2aa",
-      "t": "查看 Syncthing 如何處理"
-    },
-    "rev:syncthing:method[3][1]": {
-      "h": "44313c5a973b",
-      "t": "衝突編輯"
-    },
-    "rev:syncthing:method[3][2]": {
-      "h": "6201111b83a0",
-      "t": "和"
-    },
-    "rev:syncthing:method[3][3]": {
-      "h": "eab85c969601",
-      "t": "舊版本"
-    },
-    "rev:syncthing:method[3][4]": {
-      "h": "b02d69de2314",
-      "t": "，以及 Dropbox 如何處理"
-    },
-    "rev:syncthing:method[3][5]": {
-      "h": "3784a10c4006",
-      "t": "衝突副本"
-    },
-    "rev:syncthing:method[3][6]": {
-      "h": "6201111b83a0",
-      "t": "和"
-    },
-    "rev:syncthing:method[3][7]": {
-      "h": "6ac2bb81735c",
-      "t": "已刪除的檔案"
-    },
-    "rev:syncthing:method[3][8]": {
-      "h": "cdb4ee2aea69",
-      "t": "。"
-    },
-    "rev:syncthing:method[4][0]": {
       "h": "1a163a33a171",
       "t": "圖片：圖中顯示同一台 Mac 上的兩個 Syncthing 副本，名稱分別是 Studio（列為 Studio Mac）和 Laptop。我們在 Studio Mac 的一個資料夾設定了忽略規則；Archive 子資料夾和一個 .tmp 檔案仍留在該副本中。\n\nCaptions.txt 的三筆記錄涵蓋第一次同步和之後兩次編輯。我們沒有還原任何一個檔案。\n\n我們在 Laptop 的僅接收資料夾中新增了一份草稿；草稿新增 11 秒後，Studio 上已看不到它。"
     },
