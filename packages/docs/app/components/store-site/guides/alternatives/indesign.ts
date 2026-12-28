@@ -282,7 +282,10 @@ export const indesignAlternatives: AlternativesGuide = {
         {
           app: "DesignCraft",
           cells: [
-            { status: "partial", text: "Opens on Linux" },
+            {
+              status: "partial",
+              text: "Opened one file each on Mac and Linux",
+            },
             {
               status: "partial",
               text: "5 passed, 11 failed. None of the five that passed had linked pictures, and four came from one project.",

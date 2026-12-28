@@ -183,7 +183,7 @@ export const designcraft: AppGuide = {
         },
         {
           text: [
-            "If you use the app from this page, ask for an IDML copy too. That’s the format we verified there.",
+            "Ask for an IDML copy too. On a Mac, we could edit the text in one .indd template, but DesignCraft had to substitute two fonts. Check the line breaks before you print.",
           ],
         },
       ],
