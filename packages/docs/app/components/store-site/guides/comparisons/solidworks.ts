@@ -224,7 +224,7 @@ export const solidworks: GuideData = {
         id: "ai-assistant",
         name: "An AI assistant can build parts",
         values: ["partial", "verified", "partial"],
-        note: "SOLIDWORKS documents adding holes from a description, but we couldn’t confirm a whole part from a prompt. SolidCraft documents connecting your own assistant in its desktop app, and users describe modeling with AI there. FreeCAD’s Robust MCP Bridge needs a separate server. We haven’t tried AI modeling in any of the three.",
+        note: "SolidCraft’s built-in assistant requires its separate desktop app. It was disabled in the version we installed with Get. We haven’t tested building a part in Agent-Native’s own chat. SOLIDWORKS documents adding holes from a description, but we couldn’t confirm a whole part from a prompt. FreeCAD’s Robust MCP Bridge needs a separate server.",
         sources: [
           "https://blogs.solidworks.com/products/solidworks/ai-purpose-built-for-the-way-engineers-work-whats-new-in-solidworks-ai-r2026x-fd04/",
           "https://github.com/tangency-labs/solidcraft/blob/v0.69.1/docs/agent-chat.md",
