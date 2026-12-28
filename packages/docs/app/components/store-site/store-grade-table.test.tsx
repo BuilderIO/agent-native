@@ -2065,8 +2065,9 @@ it("pins every generated separate-tests note across comparisons and reviews and 
     todoist:
       "Speed grades here come from two separate tests, so they can’t all be compared with each other. Vikunja appears in both tests; its grade comes from the one with Todoist.",
     // oracle-change: three desktop apps were timed against Google Docs on a Mac.
+    // oracle-change: One scale now, through Google Docs.
     "google-docs":
-      "Speed grades here come from two separate tests, so they can’t all be compared with each other. Google Docs appears in both tests; its grade comes from the one with WordCraft.",
+      "Speed grades here come from two tests. Google Docs ran in both, and we used it to put LibreOffice Writer, ONLYOFFICE Document Editor and GenOffice Docs on the same scale as the Google Docs test. This assumes LibreOffice Writer, ONLYOFFICE Document Editor and GenOffice Docs and Google Docs would differ by as much on those jobs.",
     // oracle-change: Univer Sheets was retimed against GridCraft on a Mac.
     "google-sheets":
       "Speed grades here come from separate tests. GridCraft ran the same jobs against Google Sheets and against Univer Sheets on a Mac, and we used it to put Univer Sheets on Google Sheets’ scale. GridCraft and LibreOffice Calc keep their Mac grades from the Excel comparison.",

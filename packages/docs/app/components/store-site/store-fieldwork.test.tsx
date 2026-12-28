@@ -2046,12 +2046,7 @@ it("keeps unlinked speed tests out of a speed column", () => {
     "premiere-pro": ["FilmCraft", "Kdenlive", "Shotcut"],
     capcut: ["CapCut", "Concat"],
     datagrip: ["DbGate"],
-    "google-docs": [
-      "GenOffice Docs",
-      "LibreOffice Writer",
-      "ONLYOFFICE Document Editor",
-      // oracle-change: The Google Docs page now takes WordCraft’s grade from its test against Google Docs.
-    ],
+    // oracle-change: The desktop test is now linked to the WordCraft test through Google Docs.
   };
   const found: Record<string, string[]> = {};
   for (const guide of alternatives) {
