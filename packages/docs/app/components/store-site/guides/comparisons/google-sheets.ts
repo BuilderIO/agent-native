@@ -284,8 +284,8 @@ export const googleSheets: GuideData = {
     [
       "What’s the best free alternative to Google Sheets?",
       "**LibreOffice Calc suits private Excel files**, and GridCraft is a familiar alternative for solo work. Google Sheets is already free for teams.\n\nUniver Sheets lets developers build a spreadsheet into their own app.",
-      "Get GridCraft",
-      "/apps/store/gridcraft/",
+      "Download LibreOffice",
+      "https://www.libreoffice.org/download/download-libreoffice/",
     ],
     [
       "What gets left behind when I move a sheet?",

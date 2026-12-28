@@ -51,6 +51,7 @@ export const notecraft: AppGuide = {
       "**You can read your notes without NoteCraft.** NoteCraft’s own desktop app saves each page in a folder with its text and pictures. To use a second computer, keep the notebook in a folder you sync through Dropbox or iCloud.",
     ],
     bad: [
+      "**Exporting failed in Agent-Native.** The File menu froze, and deleting a page or section brought up a recycle bin error.",
       "**An underline can point to the wrong sentence.** Underlines and highlights can sit about two lines above the words they marked.",
       "**NoteCraft’s makers call it an early version.** Your computer may warn you about the download because it isn’t signed with a trusted certificate.",
       "**It’s hard to share or take with you.** In NoteCraft’s own desktop app, two people can use the same folder, but they have to take turns. There’s no iPhone or iPad app, and the Android one is a test version.",

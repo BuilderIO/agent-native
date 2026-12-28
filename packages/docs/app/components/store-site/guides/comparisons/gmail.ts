@@ -193,6 +193,12 @@ export const gmail: GuideData = {
   ],
   questions: [
     [
+      "Is Gmail changing how it collects other mail?",
+      "**Yes.** Gmail says people who already fetch another account’s mail on the web with POP can do so until January 2027. You can still add those accounts in the Gmail app, or use Thunderbird on a computer.",
+      "Google’s help page",
+      "https://support.google.com/mail/answer/16604719",
+    ],
+    [
       "Do I need a new email address?",
       "**No.** Agent-Native Mail is made for the Gmail account you already have, and Thunderbird connects to it too. With your permission Agent-Native Mail can read your messages and attachments, send mail you write, and change labels and settings. You can take that access away in your Google Account.",
       "How Agent-Native handles Google data",

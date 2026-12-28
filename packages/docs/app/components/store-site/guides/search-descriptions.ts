@@ -82,7 +82,7 @@ export const searchDescriptions: Partial<Record<string, string>> = {
   onenote:
     "NoteCraft’s own desktop app keeps notes on your computer. AFFiNE suits a fresh start and sketching. Keep OneNote if you write by hand or share notebooks.",
   outlook:
-    "Thunderbird brings several inboxes together. On a Mac, Get builds MailCraft’s Mac edition; elsewhere it opens a sample inbox.",
+    "Thunderbird brings several inboxes together for free. MailCraft looks like classic Outlook. Compare work accounts, calendars and old .pst files.",
   photoshop:
     "PhotoCraft suits most people leaving Photoshop. Compositor is a simpler editor for newer Macs. Keep Photoshop for plug-ins, actions and Smart Object mockups.",
   pitch:

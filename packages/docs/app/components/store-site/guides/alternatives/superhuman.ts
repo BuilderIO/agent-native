@@ -81,7 +81,7 @@ export const superhumanAlternatives: AlternativesGuide = {
   apps: {
     thunderbird: {
       intro:
-        "Thunderbird is a free desktop mail app from Mozilla that **works with Gmail and Microsoft 365 and keeps copies offline**. In the clip, Order is already in Quick Filter with 24 invented messages selected, and Tag 1 Important turns the selected rows red by hand. Remove All Tags then clears every tag on the selection - sorting help, not an automatic rule.",
+        "Thunderbird is a free desktop mail app from Mozilla that **works with Gmail and Microsoft 365 and keeps copies offline**.",
       slides: [
         {
           src: "/store-preview/guides/superhuman/mail-thunderbird.webp",
