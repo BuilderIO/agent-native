@@ -392,7 +392,7 @@ export const brave: AppGuide = {
   ],
   verdict: {
     intro:
-      "You can switch to **Brave** and keep using Chrome extensions. To pick up a laptop tab on your phone, you’ll need Brave there too.",
+      "**Brave** runs Chrome extensions. To pick up a laptop tab on your phone, you’ll need Brave there too.",
     good: [
       "**Ad blocking is on from the start.** Brave says Shields blocks third-party ads and trackers without any setup.",
       "**You can still use the full uBlock Origin.** Chrome no longer runs it, while Brave keeps its own copy in extension settings for finer control alongside the Chrome Web Store.",
