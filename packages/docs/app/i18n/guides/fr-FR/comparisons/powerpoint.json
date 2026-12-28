@@ -827,6 +827,30 @@
     "cmp:powerpoint:add[1].metric": {
       "h": "d1cbf09da438",
       "t": "Ouverture, duplication et enregistrement d’une présentation de 31 diapositives dans l’application Mac de DeckCraft"
+    },
+    "orig:powerpoint:perf.summary": {
+      "h": "490015143c5a",
+      "t": "**PowerPoint enregistre une présentation de 465 diapositives en PDF en quelques secondes, alors que l’édition web de DeckCraft met presque quatre minutes.** DeckCraft duplique toutes les diapositives en environ un cinquième du temps nécessaire à PowerPoint. PowerPoint ouvre la présentation environ une seconde plus tôt."
+    },
+    "orig:powerpoint:perf.scope": {
+      "h": "15bf56ebb1cc",
+      "t": "Cinq passages pour chaque tâche · Mac · 27 décembre 2026"
+    },
+    "orig:powerpoint:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "Comment nous avons chronométré, avec tous les essais"
+    },
+    "orig:powerpoint:perf.method": {
+      "h": "a7ff47a8dd3e",
+      "t": "27 décembre 2026 · Nous avons utilisé PowerPoint pour Mac 16.118 et l’édition web 0.20.0 de DeckCraft dans Chrome, en local, sur un Mac équipé d’un M4 Max. Les deux applications ont ouvert des copies neuves de la même présentation de 465 diapositives, et nous avons alterné celle qui démarrait en premier. Nous avons retenu le temps médian pour chaque tâche.\n\nL’ouverture correspond à deux étapes chronométrées additionnées : l’ouverture du fichier, puis la touche Fin enfoncée jusqu’à l’affichage de la diapositive 465. La duplication démarrait avec Command-D dans PowerPoint et un clic sur Dupliquer les diapositives sélectionnées dans DeckCraft, et se terminait lorsque l’écran cessait de changer. La tâche PDF se terminait lorsque le fichier complet était enregistré. Chaque PDF comptait 465 pages.\n\nPowerPoint propose deux types de PDF. Nous avons chronométré « Best for printing », qu’il génère sur le Mac. Lors de cinq séries précédentes, notre clic avait manqué cette option et le service en ligne de Microsoft avait créé le fichier, en 20 à 58 secondes. Nous ne comptons pas ces temps, et les deux notes auraient été identiques en les incluant.\n\nD’autres tâches tournaient sur ce Mac, alors nous ne lancions un travail que lorsque le processeur était au moins à moitié oisif. Nous avons effectué cinq séries, car les temps variaient de plus de 15 %. L’écart rapporté à la médiane était de 43,2 % pour la duplication dans PowerPoint, de 20,6 % pour celle de DeckCraft et de 15,5 % pour le PDF de PowerPoint. L’enregistrement et l’annulation prenaient moins d’une seconde dans les deux applications, un délai trop court pour être noté."
+    },
+    "orig:powerpoint:perf.limits": {
+      "h": "09db5ae70134",
+      "t": "Il s’agit d’une présentation longue et riche en images. Avec 31 diapositives, PowerPoint et l’application Mac de DeckCraft s’ouvraient en un temps à peu près équivalent. Nous n’avons pas comparé la lecture d’un diaporama."
+    },
+    "cmp:powerpoint:trial.method": {
+      "h": "a7ff47a8dd3e",
+      "t": "27 décembre 2026 · Nous avons utilisé PowerPoint pour Mac 16.118 et l’édition web 0.20.0 de DeckCraft dans Chrome, en local, sur un Mac équipé d’un M4 Max. Les deux applications ont ouvert des copies neuves de la même présentation de 465 diapositives, et nous avons alterné celle qui démarrait en premier. Nous avons retenu le temps médian pour chaque tâche.\n\nL’ouverture correspond à deux étapes chronométrées additionnées : l’ouverture du fichier, puis la touche Fin enfoncée jusqu’à l’affichage de la diapositive 465. La duplication démarrait avec Command-D dans PowerPoint et un clic sur Dupliquer les diapositives sélectionnées dans DeckCraft, et se terminait lorsque l’écran cessait de changer. La tâche PDF se terminait lorsque le fichier complet était enregistré. Chaque PDF comptait 465 pages.\n\nPowerPoint propose deux types de PDF. Nous avons chronométré « Best for printing », qu’il génère sur le Mac. Lors de cinq séries précédentes, notre clic avait manqué cette option et le service en ligne de Microsoft avait créé le fichier, en 20 à 58 secondes. Nous ne comptons pas ces temps, et les deux notes auraient été identiques en les incluant.\n\nD’autres tâches tournaient sur ce Mac, alors nous ne lancions un travail que lorsque le processeur était au moins à moitié oisif. Nous avons effectué cinq séries, car les temps variaient de plus de 15 %. L’écart rapporté à la médiane était de 43,2 % pour la duplication dans PowerPoint, de 20,6 % pour celle de DeckCraft et de 15,5 % pour le PDF de PowerPoint. L’enregistrement et l’annulation prenaient moins d’une seconde dans les deux applications, un délai trop court pour être noté."
     }
   }
 }
