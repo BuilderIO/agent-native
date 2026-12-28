@@ -801,12 +801,12 @@
       "t": "SolidCraft y FreeCAD en un Mac"
     },
     "cmp:solidworks:add[0].summary": {
-      "h": "3fa234c9a3af",
-      "t": "**En un Mac, SolidCraft reconstruyó una pieza, abrió un ensamblaje y abrió un plano antes que FreeCAD.** SOLIDWORKS no estaba en esta prueba."
+      "h": "6e2ff2e43f2e",
+      "t": "**En un Mac, SolidCraft reconstruyó una pieza y abrió un plano antes que FreeCAD.** Ambos tardaron algo más de seis segundos en terminar de abrir un ensamblaje. El modelo de SolidCraft estaba en pantalla en cerca de un segundo, pero su mensaje «Opened» siguió cambiando hasta los 6,45 segundos. SOLIDWORKS no estaba en esta prueba."
     },
     "cmp:solidworks:add[0].method": {
-      "h": "c37d0bd33230",
-      "t": "28 de diciembre de 2026 · SolidCraft 0.76.0 y FreeCAD 26.3.0 se ejecutaron como apps de Mac en un Mac mini con chip M4, 16 GB de memoria y macOS 26.7. El modelo era nuestra propia placa con 1200 agujeros. Las tres tareas fueron reconstruirla tras cambiar su ancho de 80 a 60 mm, abrir su ensamblaje y abrir su plano. El orden cambió entre rondas y cuenta el tiempo del medio de tres. El reloj de la reconstrucción empezó con la primera pulsación de tecla. Cada tarea terminó con el último cambio en pantalla, sin contar los avisos que se desvanecen solos. Esto importa con el aviso «Opened» de SolidCraft, que siguió cambiando hasta unos 6,45 segundos después de abrir el ensamblaje. El tiempo de reconstrucción de SolidCraft incluye su barra de progreso. Estos resultados cubren un solo modelo y no se combinan con la prueba de Windows."
+      "h": "bbdab67db631",
+      "t": "28 de diciembre de 2026 · La prueba usó la app de SolidCraft para Mac del fabricante, 0.76.0, y FreeCAD 26.3.0 para Mac. «Get» instala la edición web de SolidCraft, que esta prueba no cubrió. Ambas se ejecutaron en un Mac mini con chip M4, 16 GB de memoria y macOS 26.7. El modelo era nuestra propia placa con 1200 agujeros. Las tres tareas fueron reconstruirla tras cambiar su ancho de 80 a 60 mm, abrir su ensamblaje y abrir su plano. El orden cambió entre rondas y cuenta el tiempo del medio de tres. El reloj de la reconstrucción empezó con la primera pulsación de tecla. Cada tarea terminó con el último cambio en pantalla, incluido el mensaje de la propia app de que había terminado. En el ensamblaje fue el mensaje «Opened» de SolidCraft, a los 6,45 segundos, aunque el modelo estaba en pantalla en cerca de un segundo. El tiempo de reconstrucción de SolidCraft incluye su barra de progreso. Estos resultados cubren un solo modelo y no se combinan con la prueba de Windows."
     }
   }
 }

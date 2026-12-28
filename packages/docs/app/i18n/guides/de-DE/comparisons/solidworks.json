@@ -801,12 +801,12 @@
       "t": "SolidCraft und FreeCAD auf einem Mac"
     },
     "cmp:solidworks:add[0].summary": {
-      "h": "3fa234c9a3af",
-      "t": "**Auf einem Mac baute SolidCraft ein Teil neu auf, öffnete eine Baugruppe und eine Zeichnung früher als FreeCAD.** SOLIDWORKS war nicht in diesem Test."
+      "h": "6e2ff2e43f2e",
+      "t": "**Auf einem Mac baute SolidCraft ein Teil früher neu auf und öffnete eine Zeichnung früher als FreeCAD.** Beide brauchten etwas über sechs Sekunden, bis eine Baugruppe fertig geöffnet war. Das Modell von SolidCraft war nach etwa einer Sekunde zu sehen, seine Meldung „Opened“ änderte sich aber bis 6,45 Sekunden. SOLIDWORKS war nicht in diesem Test."
     },
     "cmp:solidworks:add[0].method": {
-      "h": "c37d0bd33230",
-      "t": "28. Dezember 2026 · SolidCraft 0.76.0 und FreeCAD 26.3.0 liefen als Mac-Apps auf einem Mac mini mit M4-Chip, 16 GB Arbeitsspeicher und macOS 26.7. Das Modell war unsere eigene Platte mit 1.200 Löchern. Die drei Aufgaben: die Platte neu aufbauen, nachdem die Breite von 80 auf 60 mm geändert wurde, ihre Baugruppe öffnen und ihre Zeichnung öffnen. Die Reihenfolge wechselte zwischen den Durchgängen und die mittlere Zeit aus drei zählt. Die Uhr für den Neuaufbau startete beim ersten Tastendruck. Jede Aufgabe endete bei der letzten Änderung auf dem Bildschirm, wobei Hinweise, die von selbst verblassen, ignoriert wurden. Das ist wichtig beim Hinweis „Opened“ von SolidCraft, der sich nach dem Öffnen der Baugruppe noch bis etwa 6,45 Sekunden änderte. Die Zeit von SolidCraft für den Neuaufbau schließt seinen Fortschrittsbalken ein. Diese Ergebnisse gelten nur für ein Modell und werden nicht mit dem Windows-Test zusammengefasst."
+      "h": "bbdab67db631",
+      "t": "28. Dezember 2026 · Getestet wurden die Mac-App SolidCraft 0.76.0 des Herstellers und FreeCAD 26.3.0 für Mac. „Get“ installiert die Web-Edition von SolidCraft, die dieser Test nicht abdeckt. Beide liefen auf einem Mac mini mit M4-Chip, 16 GB Arbeitsspeicher und macOS 26.7. Das Modell war unsere eigene Platte mit 1.200 Löchern. Die drei Aufgaben: die Platte neu aufbauen, nachdem die Breite von 80 auf 60 mm geändert wurde, ihre Baugruppe öffnen und ihre Zeichnung öffnen. Die Reihenfolge wechselte zwischen den Durchgängen und die mittlere Zeit aus drei zählt. Die Uhr für den Neuaufbau startete beim ersten Tastendruck. Jede Aufgabe endete bei der letzten Änderung auf dem Bildschirm, einschließlich der eigenen Fertigmeldung einer App. Bei der Baugruppe war das die Meldung „Opened“ von SolidCraft bei 6,45 Sekunden, obwohl das Modell nach etwa einer Sekunde zu sehen war. Die Zeit von SolidCraft für den Neuaufbau schließt seinen Fortschrittsbalken ein. Diese Ergebnisse gelten nur für ein Modell und werden nicht mit dem Windows-Test zusammengefasst."
     }
   }
 }

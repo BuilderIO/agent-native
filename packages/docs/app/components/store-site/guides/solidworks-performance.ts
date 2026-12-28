@@ -98,9 +98,9 @@ export const solidworksMacTrial: Trial = {
   metric: "SolidCraft and FreeCAD on a Mac",
   scope: "Three rounds on one Mac · December 28, 2026",
   summary:
-    "**On a Mac, SolidCraft rebuilt a part, opened an assembly and opened a drawing sooner than FreeCAD.** SOLIDWORKS wasn’t in this test.",
+    "**On a Mac, SolidCraft rebuilt a part and opened a drawing sooner than FreeCAD.** Both took a little over six seconds to finish opening an assembly. SolidCraft’s model was on screen after about a second, but its “Opened” message kept changing until 6.45 seconds. SOLIDWORKS wasn’t in this test.",
   method:
-    "December 28, 2026 · SolidCraft 0.76.0 and FreeCAD 26.3.0 ran as Mac apps on one Mac mini with an M4 chip, 16 GB of memory and macOS 26.7. The model was our own plate with 1,200 holes. The three jobs were rebuilding it after changing its width from 80 to 60 mm, opening its assembly and opening its drawing. The order changed between rounds and the middle time of three counts. The rebuild clock started at the first key press. Each job ended at the last change on screen, ignoring notices that fade by themselves. This matters for SolidCraft’s “Opened” notice, which kept changing until about 6.45 seconds after opening the assembly. SolidCraft’s rebuild time includes its progress bar. These results cover one model only and aren’t combined with the Windows test.",
+    "December 28, 2026 · The test used the maker’s SolidCraft Mac app, 0.76.0, and FreeCAD 26.3.0 for Mac. Get installs SolidCraft’s web edition, which this test didn’t cover. Both ran on one Mac mini with an M4 chip, 16 GB of memory and macOS 26.7. The model was our own plate with 1,200 holes. The three jobs were rebuilding it after changing its width from 80 to 60 mm, opening its assembly and opening its drawing. The order changed between rounds and the middle time of three counts. The rebuild clock started at the first key press. Each job ended at the last change on screen, including an app’s own message that it had finished. For the assembly that was SolidCraft’s “Opened” message, at 6.45 seconds, although the model was on screen after about a second. SolidCraft’s rebuild time includes its progress bar. These results cover one model only and aren’t combined with the Windows test.",
   source:
     "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/cad-native-mac/README.md",
   images: [],
@@ -115,7 +115,7 @@ export const solidworksMacTrial: Trial = {
         },
         {
           task: "Open an assembly",
-          ms: [1031.2, 1061.5, 1045.4],
+          ms: [6447.9, 6461.5, 6445.4],
           rounds: [1, 2, 3],
         },
         {
