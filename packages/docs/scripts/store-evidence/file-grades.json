@@ -776,7 +776,7 @@
         "passed": 10,
         "total": 10,
         "label": "Projects that kept the exact edit",
-        "detail": "On Ubuntu 24.04, version 1.19.6 saved the exact edit in 10 of 10 projects. We checked all 74 files and found no other changes. Visual Studio Code couldn’t start to reopen the projects, so we haven’t graded the round trip."
+        "detail": "OpenCode 1.19.6 added exactly one blank line to package.json in all 10 projects. We checked all 74 files and found no other changes. OpenCode ran offline with scripted replies. We couldn’t reopen the projects because Visual Studio Code wouldn’t start."
       },
       "Codex CLI": {
         "method": "save",
@@ -784,7 +784,7 @@
         "passed": 10,
         "total": 10,
         "label": "Projects that kept one extra blank line in package.json",
-        "detail": "Codex CLI 0.180.0 saved exactly one extra blank line in all 10 projects. We checked all 76 files and found no other changes. We ran nine projects on Ubuntu 24.04 with the sandbox off and one on macOS 26.6.2 with the workspace-write sandbox. We used chownr in place of agent-base because our check expected the wrong line ending in agent-base. This grade covers only that edit. We didn’t check reopening in another editor."
+        "detail": "Codex CLI 0.180.0 added exactly one blank line to package.json in the same 10 projects as OpenCode, including agent-base. We checked all 74 files and found no other changes. We used scripted replies offline on Linux with the sandbox off. We didn’t check reopening in another editor."
       }
     }
   },

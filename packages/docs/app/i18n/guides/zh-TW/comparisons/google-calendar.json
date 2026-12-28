@@ -489,52 +489,48 @@
       "t": "Google Calendar 顯示一週內的五個活動，從工作室規劃到星期五的收尾會議"
     },
     "orig:google-calendar:perf.summary": {
-      "h": "11bfc4a7edf4",
-      "t": "**Agent-Native Calendar 在 1.2 秒內匯入了 5,000 個活動。Thunderbird 花了將近三分鐘。** 在 Agent-Native Calendar 中瀏覽五個月也比較快。Thunderbird 尋找五個活動則稍快一點。"
+      "h": "f99a29f02346",
+      "t": "**兩個行事曆開啟速度一樣快。** Thunderbird 切換月份和尋找活動的時間不到 Google Calendar 所需時間的一半。"
     },
     "orig:google-calendar:perf.scope": {
-      "h": "6190e6b76186",
-      "t": "每項工作三輪 · 一台 Mac · 2026 年 12 月 27 日"
+      "h": "ae5aef23fced",
+      "t": "一台 Mac · 2026 年 12 月 27 日 · 五次啟動、三輪月份切換和五輪搜尋"
     },
     "orig:google-calendar:perf.method": {
-      "h": "a48a41fa4de1",
-      "t": "我們在一台 Mac 上本機執行這兩款應用程式，並交替調整先後順序。我們使用相同的 5,000 個虛構活動。Agent-Native Calendar 每個檔案最多接受 250 個活動，所以我們一次放入 20 個檔案。Thunderbird 則匯入一個包含全部 5,000 個活動的檔案。我們在開始計時前先選好檔案，並在第一次看到確認匯入完成的畫面時停止計時。\n\n兩款應用程式中，單次切換月份或搜尋都不到一秒。我們將五次切換月份的等待時間相加，並另外將五次已知活動搜尋的時間相加。我們不計算各項操作之間的間隔。每段等待都在結果可讀取時結束。我們擷取 Agent-Native Calendar 畫面的間隔約為每 16 毫秒，Thunderbird 約為每 200 至 470 毫秒，因此細微差異的確定性較低。Google Calendar 不在本次比較範圍內。"
+      "h": "027626b80620",
+      "t": "我們在同一台 M5 Mac 上，使用 Chrome 中的線上版 Google Calendar，以及搭配本機行事曆的 Thunderbird 162。Google 的時間包含網路等待時間。每次啟動前，我們都會完整結束兩個應用程式。我們在兩個行事曆的 2026 年 12 月都加入了相同的 420 個假活動，並計時每次啟動，直到 12 月的格線和活動都可使用為止。每次啟動後，我們都確認可以移動到 1 月。Google 開啟所需時間為 1.17 至 1.71 秒。兩個中間時間之間的差異，小於錄製畫面之間的間隔。\n\n在加入 12 月活動之前，我們用 2027 年相同的 5,000 個活動測試了五次月份切換和五次搜尋。我們將每組五次的等待時間相加。三次 Google 搜尋在第一次嘗試時沒有顯示結果。我們計時了成功的重試。Thunderbird 的 25 次搜尋全部在第一次嘗試就完成了。"
     },
     "orig:google-calendar:perf.limits": {
-      "h": "57480eba1251",
-      "t": "這些結果涵蓋的是本機版 Agent-Native Calendar 與 Thunderbird 行事曆。它們不衡量 Google Calendar、託管版 Agent-Native Calendar 或電子郵件。"
+      "h": "154421208756",
+      "t": "這些時間僅涵蓋 Thunderbird 的行事曆。其郵件結果另行計算。"
     },
     "orig:google-calendar:perf.evidence": {
-      "h": "3632e009b46c",
-      "t": "查看全部三輪測試及我們的計時方法"
+      "h": "574968aca80b",
+      "t": "我們如何為兩個行事曆和每一輪計時"
     },
     "cmp:google-calendar:trial.scope": {
-      "h": "6190e6b76186",
-      "t": "每項工作三輪 · 一台 Mac · 2026 年 12 月 27 日"
+      "h": "ae5aef23fced",
+      "t": "一台 Mac · 2026 年 12 月 27 日 · 五次啟動、三輪月份切換和五輪搜尋"
     },
     "cmp:google-calendar:trial.summary": {
-      "h": "11bfc4a7edf4",
-      "t": "**Agent-Native Calendar 在 1.2 秒內匯入了 5,000 個活動。Thunderbird 花了將近三分鐘。** 在 Agent-Native Calendar 中瀏覽五個月也比較快。Thunderbird 尋找五個活動則稍快一點。"
+      "h": "f99a29f02346",
+      "t": "**兩個行事曆開啟速度一樣快。** Thunderbird 切換月份和尋找活動的時間不到 Google Calendar 所需時間的一半。"
     },
     "cmp:google-calendar:trial.method": {
-      "h": "a48a41fa4de1",
-      "t": "我們在一台 Mac 上本機執行這兩款應用程式，並交替調整先後順序。我們使用相同的 5,000 個虛構活動。Agent-Native Calendar 每個檔案最多接受 250 個活動，所以我們一次放入 20 個檔案。Thunderbird 則匯入一個包含全部 5,000 個活動的檔案。我們在開始計時前先選好檔案，並在第一次看到確認匯入完成的畫面時停止計時。\n\n兩款應用程式中，單次切換月份或搜尋都不到一秒。我們將五次切換月份的等待時間相加，並另外將五次已知活動搜尋的時間相加。我們不計算各項操作之間的間隔。每段等待都在結果可讀取時結束。我們擷取 Agent-Native Calendar 畫面的間隔約為每 16 毫秒，Thunderbird 約為每 200 至 470 毫秒，因此細微差異的確定性較低。Google Calendar 不在本次比較範圍內。"
-    },
-    "cmp:google-calendar:trial.gn[Agent-Native Calendar]": {
-      "h": "fba5d7f0c18e",
-      "t": "我們在與 Thunderbird 相同的 Mac 上本機執行 Agent-Native Calendar。Google Calendar 和託管版不在本次測試範圍內。"
+      "h": "027626b80620",
+      "t": "我們在同一台 M5 Mac 上，使用 Chrome 中的線上版 Google Calendar，以及搭配本機行事曆的 Thunderbird 162。Google 的時間包含網路等待時間。每次啟動前，我們都會完整結束兩個應用程式。我們在兩個行事曆的 2026 年 12 月都加入了相同的 420 個假活動，並計時每次啟動，直到 12 月的格線和活動都可使用為止。每次啟動後，我們都確認可以移動到 1 月。Google 開啟所需時間為 1.17 至 1.71 秒。兩個中間時間之間的差異，小於錄製畫面之間的間隔。\n\n在加入 12 月活動之前，我們用 2027 年相同的 5,000 個活動測試了五次月份切換和五次搜尋。我們將每組五次的等待時間相加。三次 Google 搜尋在第一次嘗試時沒有顯示結果。我們計時了成功的重試。Thunderbird 的 25 次搜尋全部在第一次嘗試就完成了。"
     },
     "cmp:google-calendar:trial.gn[Thunderbird]": {
-      "h": "36b8afe0db88",
-      "t": "我們將 Thunderbird 行事曆與 Agent-Native Calendar 進行計時比較。其郵件結果來自另一項測試。"
+      "h": "154421208756",
+      "t": "這些時間僅涵蓋 Thunderbird 的行事曆。其郵件結果另行計算。"
     },
     "cmp:google-calendar:add[0].metric": {
       "h": "0a44c4a07b7e",
       "t": "開啟月份、瀏覽不同月份並搜尋活動"
     },
     "cmp:google-calendar:add[0].summary": {
-      "h": "5e865247e2cc",
-      "t": "**五次搜尋在 Agent-Native Calendar 中耗時 2.5 秒，在 Google Calendar 中則耗時 7.7 秒。** Agent-Native Calendar 是在本機執行。Google Calendar 的時間包含網路連線時間。"
+      "h": "e8cd3367d6a1",
+      "t": "**Agent-Native Calendar 尋找五個活動的時間約為 Google Calendar 所需時間的三分之一。** Agent-Native Calendar 在本機執行。Google Calendar 的時間包含網際網路連線時間。"
     },
     "cmp:google-calendar:add[0].method": {
       "h": "fcf1764b3148",
@@ -552,9 +548,33 @@
       "h": "9dac0b175802",
       "t": "此評分在同一台 Mac 上比較 Agent-Native Calendar 的本機副本與線上的 Google Calendar，不涵蓋代管版本。"
     },
-    "cmp:google-calendar:speed[Agent-Native Calendar]": {
-      "h": "9dac0b175802",
-      "t": "此評分在同一台 Mac 上比較 Agent-Native Calendar 的本機副本與線上的 Google Calendar，不涵蓋代管版本。"
+    "cmp:google-calendar:trial.gn[Google Calendar]": {
+      "h": "a558a95ac44e",
+      "t": "Google Calendar 在 Chrome 中線上執行，因此其時間包含網路延遲。Thunderbird 使用本機行事曆。"
+    },
+    "cmp:google-calendar:add[1].metric": {
+      "h": "f631cbb8ec19",
+      "t": "同一台 Mac 上的 Agent-Native Calendar 和 Thunderbird"
+    },
+    "cmp:google-calendar:add[1].scope": {
+      "h": "6190e6b76186",
+      "t": "每項工作三輪 · 一台 Mac · 2026 年 12 月 27 日"
+    },
+    "cmp:google-calendar:add[1].summary": {
+      "h": "11bfc4a7edf4",
+      "t": "**Agent-Native Calendar 在 1.2 秒內匯入了 5,000 個活動。Thunderbird 花了將近三分鐘。** 在 Agent-Native Calendar 中瀏覽五個月也比較快。Thunderbird 尋找五個活動則稍快一點。"
+    },
+    "cmp:google-calendar:add[1].method": {
+      "h": "a48a41fa4de1",
+      "t": "我們在一台 Mac 上本機執行這兩款應用程式，並交替調整先後順序。我們使用相同的 5,000 個虛構活動。Agent-Native Calendar 每個檔案最多接受 250 個活動，所以我們一次放入 20 個檔案。Thunderbird 則匯入一個包含全部 5,000 個活動的檔案。我們在開始計時前先選好檔案，並在第一次看到確認匯入完成的畫面時停止計時。\n\n兩款應用程式中，單次切換月份或搜尋都不到一秒。我們將五次切換月份的等待時間相加，並另外將五次已知活動搜尋的時間相加。我們不計算各項操作之間的間隔。每段等待都在結果可讀取時結束。我們擷取 Agent-Native Calendar 畫面的間隔約為每 16 毫秒，Thunderbird 約為每 200 至 470 毫秒，因此細微差異的確定性較低。Google Calendar 不在本次比較範圍內。"
+    },
+    "cmp:google-calendar:add[1].gn[Agent-Native Calendar]": {
+      "h": "fba5d7f0c18e",
+      "t": "我們在與 Thunderbird 相同的 Mac 上本機執行 Agent-Native Calendar。Google Calendar 和託管版不在本次測試範圍內。"
+    },
+    "cmp:google-calendar:add[1].gn[Thunderbird]": {
+      "h": "36b8afe0db88",
+      "t": "我們將 Thunderbird 行事曆與 Agent-Native Calendar 進行計時比較。其郵件結果來自另一項測試。"
     }
   }
 }
