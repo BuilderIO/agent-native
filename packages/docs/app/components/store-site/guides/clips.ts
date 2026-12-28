@@ -614,6 +614,15 @@ export const mermaidTickets: StudyClip = {
   alt: "A made-up support-ticket flowchart in Mermaid Live Editor. Typing three lines adds a yellow Ship fix box and Post reply box at the bottom, then Undo removes them back to the start.",
 };
 
+export const mermaidFlowchartEdit: StudyClip = {
+  src: "/store-preview/guides/mermaid-review/mermaid-flowchart-edit.mp4?v=e1d881f641",
+  poster:
+    "/store-preview/guides/mermaid-review/mermaid-flowchart-edit.webp?v=67ad23ea95",
+  width: 1280,
+  height: 800,
+  alt: "Mermaid Live Editor with a fictional three-lane flight delay flowchart where typing D --> E adds a cross-lane arrow from Notify gate agent to Post boarding time and rearranges the layout, then deleting the line restores the original diagram",
+};
+
 export const storybookThemes: StudyClip = {
   src: "/store-preview/apps/storybook-clip.mp4?v=3539f714c1",
   poster: "/store-preview/apps/storybook-clip.webp?v=a8395b99ac",
