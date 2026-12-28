@@ -453,8 +453,8 @@
       "t": "두 앱 모두 한 사람을 열어 그 사람의 이벤트를 보여 줍니다. Amplitude는 이벤트를 세션별로 묶어 최신순으로 표시합니다. PostHog에서는 이벤트를 검색하고 필터링할 수도 있습니다."
     },
     "rev:posthog:perf": {
-      "h": "9a2cd42072f0",
-      "t": "PostHog Cloud는 트렌드 보고서와 리텐션 보고서를 각각 약 1.8초 만에 열었습니다. Amplitude는 각각 약 3.3초가 걸렸습니다. 3단계 퍼널은 Amplitude에서 약 1.5초, PostHog Cloud에서 약 1.8초가 걸렸습니다."
+      "h": "d1c69d2ea1b9",
+      "t": "일별 트렌드와 리텐션 보고서는 PostHog Cloud가 더 빨리 열었습니다. 3단계 퍼널은 Amplitude가 조금 더 빨리 열었습니다."
     },
     "hl:posthog[0].text": {
       "h": "aeebf4557278",
