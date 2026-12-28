@@ -1,9 +1,10 @@
 name: Fetch pull request history
-description: >-
-  Complete a depth-1 pull request checkout with the pull request merge commit's
-  full ancestry and the base branch, blobless, so merge-base and base...head
-  diffs resolve exactly without fetching every branch in the repository.
-  Use a depth-1 checkout. Only sparse worktrees need to filter the initial fetch.
+description: Fetch blobless pull request ancestry and the base branch for exact Git diffs.
+
+inputs:
+  diff-only:
+    description: Only require the event's base...head diff and the merge commit's parents.
+    default: "false"
 
 runs:
   using: composite
@@ -11,15 +12,34 @@ runs:
     - name: Fetch merge commit ancestry and base branch
       shell: bash
       env:
+        DIFF_ONLY: ${{ inputs.diff-only }}
         PR_BASE_REF: ${{ github.base_ref }}
         PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
         PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
       run: |
         set -euo pipefail
-        git fetch --no-tags --filter=blob:none --depth=2147483647 origin \
-          "$GITHUB_SHA" \
-          "$PR_BASE_SHA" \
-          "+refs/heads/${PR_BASE_REF}:refs/remotes/origin/${PR_BASE_REF}"
+        # A shallow boundary looks like a root. Finding a merge base alone
+        # doesn't rule out another path cut short above it by the checkout.
+        if [[ "$DIFF_ONLY" == "true" ]] &&
+          base=$(git --no-lazy-fetch merge-base --all "$PR_BASE_SHA" "$PR_HEAD_SHA") &&
+          [[ "$base" =~ ^[0-9a-f]{40}$ ]] &&
+          roots=$(git --no-lazy-fetch rev-list --max-parents=0 "$PR_BASE_SHA" "$PR_HEAD_SHA" "^$base") &&
+          [[ -z "$roots" ]] &&
+          git --no-lazy-fetch rev-parse --verify --quiet HEAD^1 > /dev/null; then
+          echo "Checkout contains the complete PR diff from $base"
+          exit 0
+        fi
+
+        fetch_history() {
+          timeout --kill-after=5s "$1" git fetch --no-tags --filter=blob:none --depth=2147483647 origin \
+            "$GITHUB_SHA" \
+            "$PR_BASE_SHA" \
+            "+refs/heads/${PR_BASE_REF}:refs/remotes/origin/${PR_BASE_REF}"
+        }
+        if ! fetch_history 30s; then
+          echo "::warning::PR history fetch failed or timed out. Retrying once."
+          fetch_history 120s
+        fi
         git merge-base "origin/${PR_BASE_REF}" HEAD > /dev/null
         git merge-base "$PR_BASE_SHA" "$PR_HEAD_SHA" > /dev/null
         git rev-parse --verify --quiet HEAD^1 > /dev/null
