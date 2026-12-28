@@ -107,8 +107,10 @@ it("groups public listings by product and keeps their canonical paths", () => {
       ? undefined
       : listingCopy(app.id)?.alternative;
     // oracle-change: The English Typora guide leaves out StackEdit, so this reads the names search uses.
-    expect(alternativeNames(app.id), app.id).toEqual(
-      product ? expect.arrayContaining([product]) : [],
+    const products = alternativeNames(app.id);
+    assert(
+      product ? products.includes(product) : products.length === 0,
+      app.id,
     );
   }
   // oracle-change: Granola, Skydive and Wispr Flow compare standalone editions.
