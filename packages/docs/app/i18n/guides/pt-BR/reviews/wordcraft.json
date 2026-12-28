@@ -245,12 +245,12 @@
       "t": "Relatório de um revisor com comentários cobrindo o texto"
     },
     "rev:wordcraft:story:word-files.heading": {
-      "h": "ec85b025df44",
-      "t": "Uma tabela vai ficar na mesma página que no Word?"
+      "h": "f525fe36b336",
+      "t": "Os cabeçalhos de tabela ficam juntos em uma quebra de página?"
     },
     "rev:wordcraft:story:word-files.b[0].t[0]": {
-      "h": "4fed5c9ee31d",
-      "t": "**Uma tabela pode passar para a página seguinte mesmo quando a contagem de páginas coincide.** Se um colega indicar uma página no Word, o título da tabela é uma referência melhor."
+      "h": "d2727fd42fc3",
+      "t": "**Verifique os cabeçalhos de tabela nas quebras de página.** Em um artigo de 13 páginas, o Word manteve os cabeçalhos de coluna juntos. O WordCraft deixou “Percentage” no rodapé de uma página e “(%)” no topo da seguinte."
     },
     "rev:wordcraft:story:word-files.b[1].t[0]": {
       "h": "af90dcdd77aa",
