@@ -1053,27 +1053,26 @@ it("grades Lightroom Classic and darktable on the Lightroom guide", () => {
   );
 });
 
-// oracle-change: SolidCraft and FreeCAD completed the December 25 test. SOLIDWORKS only runs on Windows and wasn’t in it.
-it("grades SolidCraft and FreeCAD on one model and leaves SOLIDWORKS ungraded", () => {
+// oracle-change: All three apps were timed on one Windows PC on December 27.
+it("grades SOLIDWORKS, FreeCAD and SolidCraft on one model on one PC", () => {
   const guide = alternatives.find((page) => page.slug === "solidworks");
   assert(guide);
   const { originalScores, rows, fieldwork } = guideScores(guide);
-  expect(originalScores.performance).toBeNull();
   const speed = (app: string) =>
     rows.find((row) => row.app === app)?.performance;
-  expect(speed("SolidCraft")).toBeCloseTo(97.476, 2);
-  expect(speed("FreeCAD")).toBeCloseTo(58.675, 2);
+  expect(speed("SolidCraft")).toBe(100);
+  expect(speed("FreeCAD")).toBeLessThan(50);
+  expect(originalScores.performance).toBeLessThan(50);
   assert(fieldwork?.trial);
   expect(
-    matchedTasks(["SolidCraft", "FreeCAD"], fieldwork.trial).map(
-      ({ values }) => values,
+    matchedTasks(["SOLIDWORKS", "FreeCAD", "SolidCraft"], fieldwork.trial).map(
+      ({ task }) => task,
     ),
   ).toEqual([
-    [3055.86, 8458.8],
-    [5126.8, 4648.3],
-    [657, 1398.1],
+    "Open a model with 4,000 parts",
+    "Export the model as STEP",
+    "Move one part by 10 mm",
   ]);
-  // oracle-change: Timed-version notes live in detailNotes (shown inside Show all timings), not visible gradeNotes.
   for (const [id, name] of [
     ["solidcraft", "SolidCraft"],
     ["freecad", "FreeCAD"],
@@ -1082,7 +1081,7 @@ it("grades SolidCraft and FreeCAD on one model and leaves SOLIDWORKS ungraded", 
     assert(review);
     expect(reviewReport(review).score.performanceNote).toBeUndefined();
     expect(fieldwork.trial.detailNotes?.[name]).toMatch(
-      /^We timed (SolidCraft 0\.71\.0|FreeCAD 26\.3\.0) on a Mac\./,
+      /^We timed (SolidCraft 0\.71\.0|FreeCAD 26\.3\.0) on Windows\./,
     );
   }
 });

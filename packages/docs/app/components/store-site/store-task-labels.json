@@ -283,7 +283,9 @@
     "Clone a 21,501-file project": "استنساخ مشروع من 21,501 ملف",
     "Make four new images": "أنشئ أربع صور جديدة",
     "Change part of an image": "غيّر جزءًا من صورة",
-    "Make subtle variations": "أنشئ تنويعات طفيفة"
+    "Make subtle variations": "أنشئ تنويعات طفيفة",
+    "Export the model as STEP": "تصدير النموذج بصيغة STEP",
+    "Move one part by 10 mm": "تحريك قطعة واحدة مسافة 10 mm"
   },
   "de-DE": {
     "Add 400 small files in 20 folders": "400 kleine Dateien in 20 Ordnern hinzufügen",
@@ -569,7 +571,9 @@
     "Clone a 21,501-file project": "Ein Projekt mit 21.501 Dateien klonen",
     "Make four new images": "Vier neue Bilder erzeugen",
     "Change part of an image": "Einen Teil eines Bildes ändern",
-    "Make subtle variations": "Leichte Variationen erzeugen"
+    "Make subtle variations": "Leichte Variationen erzeugen",
+    "Export the model as STEP": "Das Modell als STEP exportieren",
+    "Move one part by 10 mm": "Ein Teil um 10 mm verschieben"
   },
   "es-ES": {
     "Add 400 small files in 20 folders": "Añadir 400 archivos pequeños en 20 carpetas",
@@ -855,7 +859,9 @@
     "Clone a 21,501-file project": "Clonar un proyecto de 21.501 archivos",
     "Make four new images": "Crear cuatro imágenes nuevas",
     "Change part of an image": "Cambiar una parte de una imagen",
-    "Make subtle variations": "Crear variaciones sutiles"
+    "Make subtle variations": "Crear variaciones sutiles",
+    "Export the model as STEP": "Exportar el modelo como STEP",
+    "Move one part by 10 mm": "Mover una pieza 10 mm"
   },
   "fr-FR": {
     "Add 400 small files in 20 folders": "Ajouter 400 petits fichiers dans 20 dossiers",
@@ -1141,7 +1147,9 @@
     "Clone a 21,501-file project": "Cloner un projet de 21 501 fichiers",
     "Make four new images": "Créer quatre nouvelles images",
     "Change part of an image": "Modifier une partie d’une image",
-    "Make subtle variations": "Créer des variations subtiles"
+    "Make subtle variations": "Créer des variations subtiles",
+    "Export the model as STEP": "Exporter le modèle en STEP",
+    "Move one part by 10 mm": "Déplacer une pièce de 10 mm"
   },
   "hi-IN": {
     "Add 400 small files in 20 folders": "20 फ़ोल्डरों में 400 छोटी फ़ाइलें जोड़ें",
@@ -1427,7 +1435,9 @@
     "Clone a 21,501-file project": "21,501 फ़ाइलों वाला प्रोजेक्ट क्लोन करें",
     "Make four new images": "चार नई तस्वीरें बनाएँ",
     "Change part of an image": "तस्वीर का एक हिस्सा बदलें",
-    "Make subtle variations": "हल्के वेरिएशन बनाएँ"
+    "Make subtle variations": "हल्के वेरिएशन बनाएँ",
+    "Export the model as STEP": "मॉडल को STEP में एक्सपोर्ट करें",
+    "Move one part by 10 mm": "एक पार्ट को 10 mm खिसकाएँ"
   },
   "ja-JP": {
     "Add 400 small files in 20 folders": "20個のフォルダに小さなファイルを400個追加する",
@@ -1713,7 +1723,9 @@
     "Clone a 21,501-file project": "21,501ファイルのプロジェクトをクローン",
     "Make four new images": "新しい画像を4枚作成",
     "Change part of an image": "画像の一部を変更",
-    "Make subtle variations": "わずかに違うバリエーションを作成"
+    "Make subtle variations": "わずかに違うバリエーションを作成",
+    "Export the model as STEP": "モデルをSTEPで書き出す",
+    "Move one part by 10 mm": "部品を1つ10 mm移動する"
   },
   "ko-KR": {
     "Add 400 small files in 20 folders": "폴더 20개에 작은 파일 400개 추가",
@@ -1999,7 +2011,9 @@
     "Clone a 21,501-file project": "파일 21,501개 프로젝트 복제",
     "Make four new images": "새 그림 네 장 만들기",
     "Change part of an image": "그림의 일부 바꾸기",
-    "Make subtle variations": "미세한 변형 만들기"
+    "Make subtle variations": "미세한 변형 만들기",
+    "Export the model as STEP": "모델을 STEP으로 내보내기",
+    "Move one part by 10 mm": "부품 하나를 10 mm 옮기기"
   },
   "pt-BR": {
     "Add 400 small files in 20 folders": "Adicionar 400 arquivos pequenos em 20 pastas",
@@ -2285,7 +2299,9 @@
     "Clone a 21,501-file project": "Clonar um projeto de 21.501 arquivos",
     "Make four new images": "Criar quatro imagens novas",
     "Change part of an image": "Alterar parte de uma imagem",
-    "Make subtle variations": "Criar variações sutis"
+    "Make subtle variations": "Criar variações sutis",
+    "Export the model as STEP": "Exportar o modelo como STEP",
+    "Move one part by 10 mm": "Mover uma peça 10 mm"
   },
   "zh-CN": {
     "Add 400 small files in 20 folders": "添加 400 个小文件到 20 个文件夹中",
@@ -2571,7 +2587,9 @@
     "Clone a 21,501-file project": "克隆含 21,501 个文件的项目",
     "Make four new images": "生成四张新图片",
     "Change part of an image": "修改图片的一部分",
-    "Make subtle variations": "生成细微变体"
+    "Make subtle variations": "生成细微变体",
+    "Export the model as STEP": "将模型导出为 STEP",
+    "Move one part by 10 mm": "将一个零件移动 10 mm"
   },
   "zh-TW": {
     "Add 400 small files in 20 folders": "在 20 個資料夾中新增 400 個小檔案",
@@ -2857,6 +2875,8 @@
     "Clone a 21,501-file project": "複製含 21,501 個檔案的專案",
     "Make four new images": "產生四張新圖片",
     "Change part of an image": "修改圖片的一部分",
-    "Make subtle variations": "產生細微變化"
+    "Make subtle variations": "產生細微變化",
+    "Export the model as STEP": "將模型匯出為 STEP",
+    "Move one part by 10 mm": "將一個零件移動 10 mm"
   }
 }
