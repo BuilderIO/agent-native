@@ -323,6 +323,12 @@ function startPlayer({ reduced = false } = {}) {
       )),
     );
     const videos = [...container.querySelectorAll("video")];
+    // jsdom reports zero area even when the intersection observer says visible.
+    videos.forEach((video, index) => {
+      vi.spyOn(video, "getBoundingClientRect").mockReturnValue(
+        new DOMRect(100, 300 + index * 180, 320, 160),
+      );
+    });
     const button = container.querySelector("button");
     if (!button) throw new Error("Missing playback button");
     return { videos, button };
@@ -345,7 +351,7 @@ it("plays at once when someone presses play before the wait is over", async () =
   const { download, moving, settle, show } = startPlayer({ reduced: true });
   const { videos, button } = show();
   fireEvent.click(button);
-  await settle(0);
+  await settle(16); // The playback coordinator selects a clip on the next frame.
   expect(download).toHaveBeenCalledTimes(1);
   expect(moving(videos)).toEqual([true]);
 });
@@ -387,26 +393,25 @@ it("stops a clip when data saving is turned on", async () => {
   expect(button.hidden).toBe(false);
 });
 
-it("starts clips the browser refused on the first tap anywhere", async () => {
+it("starts the selected clip the browser refused on the first tap anywhere", async () => {
   const { moving, settle, show } = startPlayer();
   const refused = new DOMException("Not allowed", "NotAllowedError");
-  vi.spyOn(HTMLMediaElement.prototype, "play")
-    .mockRejectedValueOnce(refused)
-    .mockRejectedValueOnce(refused);
+  vi.spyOn(HTMLMediaElement.prototype, "play").mockRejectedValueOnce(refused);
   const { videos, button } = show(2);
   const pictures = () => document.querySelectorAll('img[src="blob:clip"]');
   await settle();
   expect(moving(videos)).toEqual([false, false]);
   // Until then Safari can show the same file as a moving picture.
-  expect(pictures()).toHaveLength(2);
-  fireEvent.click(document.body);
-  await settle();
-  expect(moving(videos)).toEqual([true, true]);
-  // A clip someone pauses stays paused and doesn't move as a picture either.
-  fireEvent.click(button);
+  // oracle-change: Only the selected clip attempts autoplay or needs a fallback.
   expect(pictures()).toHaveLength(1);
   fireEvent.click(document.body);
-  expect(moving(videos)).toEqual([false, true]);
+  await settle();
+  expect(moving(videos)).toEqual([true, false]);
+  // A clip someone pauses stays paused and doesn't move as a picture either.
+  fireEvent.click(button);
+  expect(pictures()).toHaveLength(0);
+  fireEvent.click(document.body);
+  expect(moving(videos)).toEqual([false, false]);
 });
 
 it("downloads a failed clip once more, for every place that shows it", async () => {
@@ -423,7 +428,12 @@ it("downloads a failed clip once more, for every place that shows it", async () 
   expect(moving(videos)).toEqual([false, false]);
   await settle(1000);
   expect(download).toHaveBeenCalledTimes(2);
-  expect(moving(videos)).toEqual([true, true]);
+  // oracle-change: Both places share the retry, but only one can play at once.
+  expect(moving(videos)).toEqual([true, false]);
+  fireEvent.click(screen.getByRole("button", { name: "desktopHome.playFilm" }));
+  await settle(16);
+  expect(moving(videos)).toEqual([false, true]);
+  expect(download).toHaveBeenCalledTimes(2);
 });
 
 it("keeps the still after a second failure", async () => {
