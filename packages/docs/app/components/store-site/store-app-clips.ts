@@ -78,13 +78,6 @@ const clips: Record<string, AppClip> = {
     height: 800,
     alt: "Lapce editor with invented TypeScript ferry route code and a comment added.",
   },
-  t3: {
-    src: "/store-preview/apps/t3-clip.mp4?v=27d1a7aafc",
-    poster: "/store-preview/apps/t3-clip.webp?v=fcf09ac7ba",
-    width: 1280,
-    height: 800,
-    alt: "T3 Code adds a test to the trail-log project, runs the tests and shows all four passing.",
-  },
   opencode: opencodeMention,
   rustyfiles: rustyfilesRename,
   "actual-budget": actualBudgetRegister,
