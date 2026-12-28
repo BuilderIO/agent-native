@@ -29,3 +29,7 @@ The load rule was in place before the counted rounds. The table below lists the 
 | Cursor        | 2547.83   | 1338.34        | 3127.18                |
 | VS Code (OSS) | 3060.01   | 2084.57        | 3623.45                |
 | Zed           | 161.12    | 134.60         | 342.50                 |
+
+## Comparing two files
+
+In a separate, untimed check on a Mac, we used Cursor 3.36.4’s built-in **Compare Active File With…** command twice. Both times it showed the differences between the two files.

@@ -124,6 +124,7 @@ export const cursor: GuideData = {
         values: ["verified", "verified", "verified"],
         note: "Zed and VS Code (OSS) can compare two files. In Cursor, use the built-in Compare Active File With… command.",
         sources: [
+          "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/vs-code-cursor/README.md#comparing-two-files",
           "https://github.com/microsoft/vscode/wiki/Differences-between-the-repository-and-Visual-Studio-Code",
           "https://github.com/zed-industries/zed/blob/main/crates/project_panel/src/project_panel.rs",
         ],

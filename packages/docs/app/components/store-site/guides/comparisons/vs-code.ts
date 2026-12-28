@@ -136,6 +136,7 @@ export const vsCode: GuideData = {
           "https://code.visualstudio.com/docs/editing/userinterface",
           "https://github.com/microsoft/vscode/wiki/Differences-between-the-repository-and-Visual-Studio-Code",
           "https://github.com/zed-industries/zed/blob/main/crates/project_panel/src/project_panel.rs",
+          "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/vs-code-cursor/README.md#comparing-two-files",
         ],
       },
       {

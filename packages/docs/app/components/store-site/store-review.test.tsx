@@ -633,7 +633,11 @@ function reviewEvidence(slug: string) {
   )?.markdown;
   assert.isDefined(md);
   return {
-    outputs: [decodeHtml(html.replace(/<[^>]+>/g, "")), md],
+    // oracle-change: MailCraft’s Mac method and limits occupy adjacent paragraphs in HTML.
+    outputs: [
+      decodeHtml(html.replaceAll("</p><p>", " ").replace(/<[^>]+>/g, "")),
+      md,
+    ],
     trial: report.trials[0],
   };
 }

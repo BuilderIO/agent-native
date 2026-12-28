@@ -93,7 +93,7 @@ export const openclaw: AppGuide = {
     "**OpenClaw’s public code changed more than 7,000 times a month** from June through November 2026. The chart includes automated changes to the original project. The Development grade counts months with a dated release.",
   method: [
     [
-      "OpenClaw gets half credit for schedules and chat apps because the edition we offer turns both off.",
+      "OpenClaw earned no points for schedules or chat apps because the version you install here turns both off.",
     ],
     [
       "Manus’s blog and Homebrew show updates in at least 11 of the 12 months. We couldn’t confirm that January’s update reached everyone.",
