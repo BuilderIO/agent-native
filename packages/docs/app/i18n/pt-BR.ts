@@ -1678,6 +1678,10 @@ const ptBR = {
     alternativeToSince2023:
       "Os relatos do AlternativeTo são de 2023 em diante.",
     ownVideo: "Contado a partir de comentários no nosso próprio vídeo.",
+    trackerVerdicts:
+      "A maioria destes relatos vem do próprio rastreador do projeto no GitHub, aonde as pessoas vão principalmente com problemas. Relatos de travamentos e bugs sem uma opinião geral não são contados.",
+    trackerEarly:
+      "A maioria destes relatos vem do próprio rastreador do projeto no GitHub, aonde as pessoas vão principalmente com problemas. Relatos de travamentos e bugs sem uma opinião geral não são contados. Eles tratam de versões iniciais, em geral 0.1 a 0.4, de novembro e dezembro de 2026.",
     noneFound: "Não encontramos relatos em primeira mão para dar uma nota.",
     designSearch:
       "Não encontramos relatos recentes em primeira mão de pessoas de fora da equipe do Agent-Native.",
@@ -4654,6 +4658,8 @@ const ptBR = {
     doesNotApply: "Não se aplica",
     native: "Formato nativo",
     nativeNote: "É o formato do próprio {{app}}, então não há o que avaliar.",
+    weightedOther:
+      "{{app}}: a nota geral é uma média ponderada das outras notas.",
     borderline: "no limite",
     borderlineNote:
       "{{column}} ({{app}}): Esta nota está no limite. A pontuação varia de {{low}} a {{high}} com uma rodada omitida.",
@@ -4674,6 +4680,7 @@ const ptBR = {
     notCompared: "Não comparado",
     cantTestYet: "Ainda não dá para testar",
     tooFewReports: "Poucos relatos",
+    notEnoughReviews: "Ainda não há avaliações suficientes",
     new: "Novo",
     noDatedReleases: "Sem lançamentos com data",
     couldntCheck: "Não foi possível verificar",
