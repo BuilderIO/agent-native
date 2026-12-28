@@ -106,9 +106,10 @@ it("links the two Mac sync tests without displaying a second grade list", () => 
   expect(speed("syncthing")).toBeCloseTo(76.6, 1);
   // oracle-change: Nextcloud was retimed on Macs and is linked to the Dropbox test through Syncthing.
   const extra = comparison.fieldwork?.additionalTrials?.[0];
-  expect(extra?.linkThrough).toBe("Syncthing");
+  // oracle-change: Linked tests are now scaled job by job and need the same jobs and close shared times.
+  expect(extra?.linkThrough).toBeUndefined();
   expect(extra?.apart).toBeFalsy();
-  expect(speed("nextcloud")).toBeCloseTo(49.72593, 3);
+  expect(speed("nextcloud")).toBeCloseTo(64.22762, 3);
   expect(page.score.performance).toBe(speed("syncthing"));
   expect(page.trials[0]?.runs.map((run) => run.app)).toEqual([
     "Syncthing",

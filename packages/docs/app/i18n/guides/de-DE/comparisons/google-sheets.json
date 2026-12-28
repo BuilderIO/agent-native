@@ -685,8 +685,8 @@
       "t": "**Auf dem Mac war GridCraft bei allen drei Aufgaben schneller als Univer Sheets.** Univer Sheets brauchte etwa 12 Sekunden zum Neuberechnen, 34 zum Einfügen von 60.000 Zeilen und 14 zum Sortieren. Die Webversion von GridCraft brauchte etwa 2, 3,5 und 5."
     },
     "cmp:google-sheets:add[0].method": {
-      "h": "5c69c09c807e",
-      "t": "Am 27. Dezember 2026 haben wir die kostenlose Edition Univer Sheets 1.7.0 und die Webversion GridCraft 0.20.0 in Chrome 159.0.8154.113 auf demselben Mac mit M4-Chip, 16 GB Arbeitsspeicher und macOS 26.6.2 gemessen. Beide enthielten dieselbe Arbeitsmappe mit 120.000 Zeilen und Formeln. Das kostenlose Univer Sheets kann keine Excel-Dateien öffnen, deshalb haben wir dieselben Werte und Formeln vor der Messung hineingeladen. Jede App berechnete nach einem geänderten Kurs neu, fügte 60.000 Zeilen ein und sortierte nach drei Spalten, jeweils dreimal und abwechselnd zuerst. Ein Skript gab beiden Apps die Befehle direkt, die Zeiten enthalten also keine Menüs. Wir haben bei der letzten größeren Änderung in den Zellen gestoppt und jedes Ergebnis geprüft. Direkt nach dem Sortieren zeigte die Übersichtszelle für die letzte Zeile in Univer Sheets noch den alten Wert. GridCraft erledigte dieselben Aufgaben in unserem Test mit Google Sheets, deshalb haben wir damit Univer Sheets auf die Skala von Google Sheets gebracht."
+      "h": "dfc1a492f371",
+      "t": "Am 27. Dezember 2026 haben wir die kostenlose Edition Univer Sheets 1.7.0 und die Webversion GridCraft 0.20.0 in Chrome 159.0.8154.113 auf demselben Mac mit M4-Chip, 16 GB Arbeitsspeicher und macOS 26.6.2 gemessen. Beide enthielten dieselbe Arbeitsmappe mit 120.000 Zeilen und Formeln. Das kostenlose Univer Sheets kann keine Excel-Dateien öffnen, deshalb haben wir dieselben Werte und Formeln vor der Messung hineingeladen. Jede App berechnete nach einem geänderten Kurs neu, fügte 60.000 Zeilen ein und sortierte nach drei Spalten, jeweils dreimal und abwechselnd zuerst. Ein Skript gab beiden Apps die Befehle direkt, die Zeiten enthalten also keine Menüs. Wir haben bei der letzten größeren Änderung in den Zellen gestoppt und jedes Ergebnis geprüft. Direkt nach dem Sortieren zeigte die Übersichtszelle für die letzte Zeile in Univer Sheets noch den alten Wert."
     },
     "cmp:google-sheets:qa[0][0]": {
       "h": "675c8ccc8491",
@@ -809,8 +809,20 @@
       "t": "Diese Note deckt das Neuberechnen, Einfügen und Sortieren einer Excel-Arbeitsmappe mit 120,000 Zeilen in Chrome ab. Google Sheets lief online und GridCrafts Web-Edition lief lokal auf dem Mac."
     },
     "cmp:google-sheets:trial.gn[GridCraft]": {
-      "h": "fa0fed175886",
-      "t": "Die Web-Edition von GridCraft erhielt in diesem Test gegen Google Sheets ein C. Die Tabelle zeigt die Note der Mac-App aus unserem Excel-Test."
+      "h": "66f0d56e77b8",
+      "t": "Die Web-Edition von GridCraft lief auch in diesem Test. Die Tabelle zeigt die Note der Mac-App aus unserem Excel-Test."
+    },
+    "cmp:google-sheets:add[1].summary": {
+      "h": "96d09bd4763d",
+      "t": "**LibreOffice Calc berechnete auf dem Mac weit schneller neu und fügte weit schneller ein als die Web-Edition von GridCraft.** GridCraft sortierte 120,000 Zeilen viel schneller."
+    },
+    "cmp:google-sheets:add[1].method": {
+      "h": "163dc3d37970",
+      "t": "Am 28. Dezember 2026 haben wir LibreOffice Calc 26.8.4.1 und die Web-Edition 0.20.0 von GridCraft in Chrome 159.0.8154.113 auf einem Mac mit M4-Chip, 16 GB Arbeitsspeicher und macOS 26.6.2 gemessen. Beide enthielten dieselbe Arbeitsmappe mit 120,000 Zeilen, und jede Aufgabe begann mit einer frischen Kopie. Jede App berechnete nach einem geänderten Kurs neu, fügte 60,000 Zeilen ein und sortierte nach drei Spalten, dreimal, abwechselnd als erste. Ein Skript gab beiden Apps ihre Befehle direkt, deshalb enthalten die Zeiten keine Menüs. Wir stoppten bei der letzten großen Änderung in den Zellen und prüften jedes Ergebnis. GridCraft erledigte dieselben Aufgaben in unserem Test mit Google Sheets, deshalb haben wir damit LibreOffice Calc auf die Skala von Google Sheets gebracht."
+    },
+    "cmp:google-sheets:add[1].scope": {
+      "h": "18bbff5f9773",
+      "t": "Median aus drei Runden pro Aufgabe · Mac · 28. Dezember 2026"
     }
   }
 }

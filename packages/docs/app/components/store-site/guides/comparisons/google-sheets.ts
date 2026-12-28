@@ -1,5 +1,6 @@
 import {
   googleSheetsTrial,
+  calcGridcraftMacTrial,
   univerGridcraftMacTrial,
 } from "../google-sheets-performance";
 import type { GuideData } from "./types";
@@ -12,7 +13,7 @@ const PRICES = "https://univer.ai/pricing/";
 export const googleSheets: GuideData = {
   slug: "google-sheets",
   trial: googleSheetsTrial,
-  additionalTrials: [univerGridcraftMacTrial],
+  additionalTrials: [univerGridcraftMacTrial, calcGridcraftMacTrial],
   links: [
     {
       label: "Google Sheets: print area and orientation",

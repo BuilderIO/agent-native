@@ -84,17 +84,17 @@ export const itermTrial: Trial = {
       app: "Warp",
       tasks: [
         {
-          task: "Process 403 million server log lines (31.8 GB)",
+          task: "Work through a server log of 403 million lines",
           ms: [368535.673709, 375818.929542, 359173.568209],
           rounds: [1, 2, 3],
         },
         {
-          task: "Process 67 million colored test result lines (6.8 GB)",
+          task: "Work through 6.8 GB of colored test output",
           ms: [74647.554084, 75360.524709, 73886.16275],
           rounds: [1, 2, 3],
         },
         {
-          task: "Process 134 million lines of Japanese text (12.9 GB)",
+          task: "Work through 12.9 GB of Japanese text",
           ms: [131306.104917, 131877.0445, 130263.288417],
           rounds: [1, 2, 3],
         },
@@ -104,17 +104,17 @@ export const itermTrial: Trial = {
       app: "iTerm2",
       tasks: [
         {
-          task: "Process 403 million server log lines (31.8 GB)",
+          task: "Work through a server log of 403 million lines",
           ms: [576740.360833, 574381.132208, 577027.343125],
           rounds: [1, 2, 3],
         },
         {
-          task: "Process 67 million colored test result lines (6.8 GB)",
+          task: "Work through 6.8 GB of colored test output",
           ms: [631630.201958, 633956.699167, 634813.124042],
           rounds: [1, 2, 3],
         },
         {
-          task: "Process 134 million lines of Japanese text (12.9 GB)",
+          task: "Work through 12.9 GB of Japanese text",
           ms: [2211248.838416, 2239195.658208, 2217072.903959],
           rounds: [1, 2, 3],
         },

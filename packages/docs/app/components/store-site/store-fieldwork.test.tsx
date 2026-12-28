@@ -558,16 +558,16 @@ it("grades Google Docs and WordCraft from the test of the two", () => {
   assert(guide);
   const { rows, originalScores, fieldwork } = guideScores(guide);
   const scores = speedScores(["Google Docs", "WordCraft"], fieldwork?.trial);
-  expect(scores[0]?.score).toBeCloseTo(8.65, 2);
+  // oracle-change: The Mac 21 run saves a Word file in both apps, and replaces the download jobs.
+  expect(scores[0]?.score).toBeCloseTo(10.4, 2);
   expect(scores[1]?.score).toBe(100);
-  expect(originalScores.performance).toBe(scores[0]?.score);
-  // oracle-change: The Google Docs page now takes WordCraft’s grade from its test against Google Docs.
-  expect(rows.find((row) => row.app === "WordCraft")?.performance).toBe(100);
-  // The desktop test shares Google Docs with the WordCraft test.
+  // oracle-change: LibreOffice Writer ran the same jobs on that Mac, and the desktop apps join job by job.
+  expect(originalScores.performance).toBeCloseTo(7.3, 1);
   for (const [app, score] of [
-    ["LibreOffice Writer", 73.7],
-    ["GenOffice Docs", 34.4],
-    ["ONLYOFFICE Document Editor", 14.2],
+    ["WordCraft", 78.6],
+    ["LibreOffice Writer", 63.3],
+    ["GenOffice Docs", 29.1],
+    ["ONLYOFFICE Document Editor", 11.9],
   ] as const) {
     expect(rows.find((row) => row.app === app)?.performance).toBeCloseTo(
       score,
@@ -654,13 +654,16 @@ it("grades Univer Sheets through GridCraft on a Mac and keeps GridCraft's Excel 
   const { rows, originalScores, fieldwork } = guideScores(guide);
   const speed = (app: string) =>
     rows.find((row) => row.app === app)?.performance;
-  // oracle-change: Univer was retimed against GridCraft on a Mac.
-  expect(speed("Univer Sheets")).toBeCloseTo(13.46, 2);
+  // oracle-change: Linked tests are now scaled job by job and need the same jobs and close shared times.
+  expect(speed("Univer Sheets")).toBeCloseTo(19.91, 2);
+  // oracle-change: LibreOffice Calc ran the same three jobs against GridCraft’s web edition on December 28.
+  expect(speed("LibreOffice Calc")).toBeCloseTo(54.86, 2);
   // oracle-change: Google Sheets and GridCraft’s web edition completed three jobs on the same workbook.
   const scores = speedScores(["Google Sheets", "GridCraft"], fieldwork?.trial);
   expect(scores[0]?.score).toBeCloseTo(71.12, 2);
   expect(scores[1]?.score).toBeCloseTo(67.58, 2);
-  expect(originalScores.performance).toBe(scores[0]?.score);
+  // oracle-change: Calc’s faster recalculating now counts for every app in the column.
+  expect(originalScores.performance).toBeCloseTo(26.11, 2);
   const excelGuide = alternatives.find((page) => page.slug === "excel");
   assert(excelGuide);
   expect(speed("GridCraft")).toBe(
@@ -670,7 +673,9 @@ it("grades Univer Sheets through GridCraft on a Mac and keeps GridCraft's Excel 
   const mac = fieldwork?.additionalTrials?.at(0);
   assert(mac);
   expect(mac.apart).toBe(true);
-  expect(mac.linkThrough).toBe("GridCraft");
+  // oracle-change: Linked tests are now scaled job by job and need the same jobs and close shared times.
+  expect(mac.linkThrough).toBeUndefined();
+  expect(fieldwork?.additionalTrials?.at(1)?.linkThrough).toBe("GridCraft");
   expect(mac.runs.map(({ tasks }) => tasks.length)).toEqual([3, 3]);
   expect(
     100 / (speedRatios(["Univer Sheets", "GridCraft"], mac)[0] ?? 0),
@@ -934,7 +939,7 @@ it("grades iTerm2 against Warp without changing the Warp and Ghostty grades", ()
     rows.find((row) => row.app === app)?.performance;
   expect(speed("Ghostty")).toBe(100);
   // oracle-change: iTerm2 is now on Ghostty’s scale, through Warp.
-  expect(speed("iTerm2")).toBeCloseTo(3.92716, 5);
+  expect(speed("iTerm2")).toBeCloseTo(3.92406, 5);
   // No chart puts iTerm2 beside Ghostty.
   const extra = fieldwork?.additionalTrials?.at(0);
   expect(extra?.runs.map(({ app }) => app)).toEqual(["Warp", "iTerm2"]);
@@ -986,9 +991,9 @@ it("uses the same two-Mac sync test for all three apps and keeps Nextcloud separ
     14.8,
     1,
   );
-  // oracle-change: Nextcloud was retimed on Macs and is linked to the Dropbox test through Syncthing.
+  // oracle-change: Syncthing’s large-file time moved 17% between the tests, so Nextcloud keeps its own grade.
   expect(rows.find((r) => r.app === "Nextcloud")?.performance).toBeCloseTo(
-    49.73,
+    64.23,
     2,
   );
   expect(rows.find((r) => r.app === "Nextcloud")?.performanceNote).toContain(
@@ -1272,9 +1277,9 @@ it("grades Conductor and T3 Code from their own test in the guide and T3 Code re
     82.71,
     2,
   );
-  // oracle-change: Emdash’s test with T3 Code is put on the Conductor test’s scale through T3 Code.
+  // oracle-change: The two tests ran different jobs, so Emdash keeps its own test’s grade.
   expect(rows.find((row) => row.app === "Emdash")?.performance).toBeCloseTo(
-    58.67,
+    70.93,
     2,
   );
   expect(reviewReport(review).score.performance).toBeCloseTo(82.71, 2);
@@ -2008,8 +2013,9 @@ it("grades DbGate on the paired MySQL runs and keeps the original TablePlus and 
     97.3,
     2,
   );
+  // oracle-change: The two tests ran different jobs, so DbGate keeps its own test’s grade.
   expect(rows.find(({ app }) => app === "DbGate")?.performance).toBeCloseTo(
-    98.86,
+    97.3,
     2,
   );
   expect(originalScores.performance).toBeCloseTo(70.75, 2);
@@ -2028,8 +2034,12 @@ it("keeps unlinked speed tests out of a speed column", () => {
     photoshop: ["GIMP"],
     "google-photos": ["Ente Photos"],
     miro: ["Mermaid Live Editor"],
-    // oracle-change: Inkscape, iTerm2 and DbGate are now linked through an app their tests share with the page’s product.
-    // oracle-change: Scribus now links to the InDesign test through DesignCraft on the same kind of Mac.
+    // oracle-change: Inkscape, Scribus, Emdash, DbGate, Nextcloud and Univer lost links that don’t meet the job-by-job rule.
+    illustrator: ["Inkscape"],
+    indesign: ["Scribus"],
+    conductor: ["Emdash"],
+    tableplus: ["DbGate"],
+    dropbox: ["Nextcloud"],
     autocad: ["LibreCAD", "QCAD Community"],
     "vs-code": ["VS Code (OSS)"],
     cursor: ["VS Code (OSS)"],
@@ -2042,8 +2052,8 @@ it("keeps unlinked speed tests out of a speed column", () => {
     // oracle-change: All four Final Cut Pro page editors are now timed in one test.
     word: ["GenOffice Docs"],
     excel: ["GenOffice Sheets", "Univer Sheets"],
-    // oracle-change: Univer Sheets now sits on Google Sheets’ scale through GridCraft.
-    "google-sheets": ["GridCraft", "LibreOffice Calc"],
+    // oracle-change: Calc is linked through GridCraft, and Univer is not.
+    "google-sheets": ["GridCraft", "Univer Sheets"],
     powerpoint: ["Google Slides", "Open Slide"],
     acrobat: ["ONLYOFFICE Document Editor"],
     onenote: ["AFFiNE"],

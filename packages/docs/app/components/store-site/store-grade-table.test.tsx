@@ -1833,7 +1833,7 @@ it.each([
     "excel",
     "D",
     // oracle-change: The shorter note still distinguishes the timed Mac app from the web edition Get installs.
-    "GridCraft’s speed grade comes from our test against Excel. In our separate test against Google Sheets, its web edition earned a C. This grade is for GridCraft’s Mac app. The web edition, which Get installs, also earned a D against Excel for Mac.",
+    "GridCraft’s speed grade comes from our test against Excel. Its web edition also ran in our separate test against Google Sheets. This grade is for GridCraft’s Mac app. The web edition, which Get installs, also earned a D against Excel for Mac.",
   ],
 ] as const)(
   "links the %s speed grade to its original test",
@@ -1849,7 +1849,7 @@ it.each([
     // oracle-change: Cursor joined the three-editor trial on December 27.
     // oracle-change: Google Sheets has its own speed test against GridCraft’s web edition.
     expect(page.originalScores.performance?.toFixed(2)).toBe(
-      slug === "cursor" ? "15.22" : "71.12",
+      slug === "cursor" ? "15.22" : "26.11",
     );
     expect(score.performance).toBe(original.performance);
     expect(letterGrade(score.performance)).toBe(letter);
@@ -2071,17 +2071,15 @@ it("pins every generated separate-tests note across comparisons and reviews and 
     // oracle-change: three desktop apps were timed against Google Docs on a Mac.
     // oracle-change: One scale now, through Google Docs.
     "google-docs":
-      "Speed grades here come from two tests. Google Docs ran in both, and we used it to put LibreOffice Writer, ONLYOFFICE Document Editor and GenOffice Docs on the same scale as the Google Docs test. This assumes LibreOffice Writer, ONLYOFFICE Document Editor and GenOffice Docs and Google Docs would differ by as much on those jobs.",
-    // oracle-change: Univer Sheets was retimed against GridCraft on a Mac.
+      "Speed grades here come from two tests. Google Docs ran in both, and we used it to put ONLYOFFICE Document Editor and GenOffice Docs on the same scale as the Google Docs test. This assumes ONLYOFFICE Document Editor and GenOffice Docs and Google Docs would differ by as much on those jobs.",
+    // oracle-change: Calc is now linked through GridCraft, and Univer keeps its own test’s grade.
     "google-sheets":
-      "Speed grades here come from separate tests. GridCraft ran the same jobs against Google Sheets and against Univer Sheets on a Mac, and we used it to put Univer Sheets on Google Sheets’ scale. GridCraft and LibreOffice Calc keep their Mac grades from the Excel comparison.",
-    // oracle-change: Inkscape was timed against VectorCraft on a Mac on December 27, replacing its Linux run.
-    // oracle-change: Inkscape is now linked to the Illustrator test through VectorCraft.
+      "Speed grades here come from separate tests. GridCraft ran the same jobs against Google Sheets, Univer Sheets and LibreOffice Calc on a Mac, and we used it to put LibreOffice Calc on Google Sheets’ scale. Univer Sheets keeps the grade from its own run with GridCraft. GridCraft’s table grade is its Mac app’s, from the Excel comparison.",
+    // oracle-change: These tests can’t be linked job by job, so each app keeps its own test’s grade.
     illustrator:
-      "Speed grades here come from two tests. VectorCraft ran in both, and we used it to put Inkscape on the same scale as the Adobe Illustrator test. This assumes Inkscape and VectorCraft would differ by as much on those jobs.",
-    // oracle-change: Scribus’s Mac test links to the InDesign test through DesignCraft.
+      "Speed grades here come from two separate tests, so they can’t all be compared with each other. VectorCraft appears in both tests; its grade comes from the one with Adobe Illustrator.",
     indesign:
-      "Speed grades here come from two tests. DesignCraft ran in both, and we used it to put Scribus on the same scale as the Adobe InDesign test. This assumes Scribus and DesignCraft would differ by as much on those jobs.",
+      "Speed grades here come from two separate tests, so they can’t all be compared with each other. DesignCraft appears in both tests; its grade comes from the one with Adobe InDesign.",
     // oracle-change: LibreCAD now has its own Mac test with CADCraft, beside the Linux one.
     autocad:
       "Speed grades here come from three separate tests, so they can’t all be compared with each other. CADCraft appears in more than one test; its grade comes from the one with AutoCAD.",
@@ -2096,7 +2094,7 @@ it("pins every generated separate-tests note across comparisons and reviews and 
       "The table compares Pixelmator Pro with Compositor on one file and PhotoCraft with Compositor on another. The M5 test below uses the same file for all three and doesn’t affect Overall.",
     // oracle-change: Chrome now has a single four-browser test. Only the native Designer test supplies grades.
     tableplus:
-      "Speed grades here come from two tests. TablePlus ran in both, and we used it to put DbGate on the same scale as the TablePlus test. This assumes DbGate and TablePlus would differ by as much on those jobs.",
+      "Speed grades here come from two separate tests, so they can’t all be compared with each other. TablePlus appears in both tests; its grade comes from the one with DBeaver.",
     // oracle-change: DbGate is now linked to the DBeaver test through DataGrip.
     datagrip:
       "Speed grades here come from two tests. DataGrip ran in both, and we used it to put DbGate on the same scale as the DataGrip test. This assumes DbGate and DataGrip would differ by as much on those jobs.",
@@ -2104,6 +2102,11 @@ it("pins every generated separate-tests note across comparisons and reviews and 
     photoshop:
       "Photoshop, GIMP and PhotoCraft’s speed grades compare the three on the same Mac. Compositor’s grade only compares it with PhotoCraft, so don’t set it beside theirs.",
   };
+  // oracle-change: Emdash and Nextcloud are no longer linked, so their pages name two separate tests.
+  expectedBySlug.conductor =
+    "Speed grades here come from two separate tests, so they can’t all be compared with each other. T3 Code appears in both tests; its grade comes from the one with Conductor.";
+  expectedBySlug.dropbox =
+    "Speed grades here come from two separate tests, so they can’t all be compared with each other. Syncthing appears in both tests; its grade comes from the one with Dropbox.";
   const actualBySlug: Record<string, string> = {};
   for (const guide of alternatives) {
     const { originalScores, rows, fieldwork } = guideScores(guide);
