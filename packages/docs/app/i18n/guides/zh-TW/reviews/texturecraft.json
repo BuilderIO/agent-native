@@ -105,7 +105,7 @@
       "t": "TextureCraft 烘焙模式中的灰色相機，左側列出要烘焙的貼圖"
     },
     "rev:texturecraft:perf": {
-      "h": "4dcd8d06e34a",
+      "h": "1ab58ca4dede",
       "t": "**TextureCraft 建立專案和烘焙貼圖都比 Substance 3D Painter 快。** Painter 匯出紋理只用了大約一半的時間。\n\n這項速度評級針對 TextureCraft 的 Mac 應用程式 0.7.4 版。Get 開啟的是 0.7.3 網頁版，目前尚無速度評級。"
     },
     "rev:texturecraft:method[0][0]": {
@@ -441,7 +441,7 @@
       "t": "Substance 3D Painter 中一台綠色的繪圖機和幾罐顏料，左側顯示材質，右側顯示圖層"
     },
     "orig:substance-3d-painter:perf.summary": {
-      "h": "4dcd8d06e34a",
+      "h": "1ab58ca4dede",
       "t": "**TextureCraft 建立專案和烘焙貼圖都比 Substance 3D Painter 快。** Painter 匯出紋理只用了大約一半的時間。\n\n這項速度評級針對 TextureCraft 的 Mac 應用程式 0.7.4 版。Get 開啟的是 0.7.3 網頁版，目前尚無速度評級。"
     },
     "orig:substance-3d-painter:perf.scope": {

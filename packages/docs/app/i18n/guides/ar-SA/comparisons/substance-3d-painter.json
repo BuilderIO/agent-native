@@ -405,7 +405,7 @@
       "t": "آلة طلاء خضراء مع أوعية ألوان في Substance 3D Painter، والمواد على اليسار والطبقات على اليمين"
     },
     "orig:substance-3d-painter:perf.summary": {
-      "h": "4dcd8d06e34a",
+      "h": "1ab58ca4dede",
       "t": "**أنشأ TextureCraft المشروع وخبز خرائطه أسرع من Substance 3D Painter.** وصدّر Painter الخامات في نحو نصف الوقت.\n\nتقييم السرعة خاص بتطبيق TextureCraft لنظام Mac، الإصدار 0.7.4. يفتح Get نسخة الويب 0.7.3، التي لا تملك تقييم سرعة بعد."
     },
     "orig:substance-3d-painter:perf.scope": {
@@ -521,7 +521,7 @@
       "t": "**صعوبات الإصدار المبكر.** وجد أحد المستخدمين صعوبة في اكتشاف عناصر التحكم الأساسية بالفرشاة، وواجه آخر تعطلًا عند بدء التشغيل على Windows قبل أن يزيل تحديث لاحق فحصًا للذاكرة اشتُبه في تسببه بذلك."
     },
     "cmp:substance-3d-painter:trial.summary": {
-      "h": "4dcd8d06e34a",
+      "h": "1ab58ca4dede",
       "t": "**أنشأ TextureCraft المشروع وخبز خرائطه أسرع من Substance 3D Painter.** وصدّر Painter الخامات في نحو نصف الوقت.\n\nتقييم السرعة خاص بتطبيق TextureCraft لنظام Mac، الإصدار 0.7.4. يفتح Get نسخة الويب 0.7.3، التي لا تملك تقييم سرعة بعد."
     },
     "cmp:substance-3d-painter:trial.method": {
