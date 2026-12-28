@@ -1,7 +1,5 @@
 import { chatPerformance } from "../chatgpt-chat";
-import {
-  openWebuiExtraSetup,
-} from "../clips";
+import { openWebuiExtraSetup } from "../clips";
 import type { AppGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
