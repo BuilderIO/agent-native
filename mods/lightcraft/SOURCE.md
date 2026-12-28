@@ -19,11 +19,12 @@ Use white text on the dark background of standard notifications in both themes. 
 
 ## Base patch: `003-export-downloads.patch`
 
-Every export in the browser now ends in a file or in a message that can be seen. In the 0.23.0 web build three exports ended in neither:
+Every export in the browser now ends in a file or in a message that can be seen. In the 0.23.0 web build these did not:
 
-- **An empty Folder field stopped the export.** The browser has no folder to offer, so the field starts empty. LightCraft refused to export, and its message was painted underneath the Export dialog. In the browser the dialog no longer asks for a folder (`crates/ui-egui/src/{control.rs,dialogs/export/core.rs}`): the browser decides where downloads go. When an export, a contact sheet, a slideshow export or a print is refused, the dialog now shows the reason above its buttons (`crates/ui-egui/src/dialogs.rs`), on the desktop as well.
+- **An empty Folder field stopped the export.** The browser has no folder to offer, so the field starts empty. LightCraft refused to export, and its message was painted underneath the Export dialog. In the browser the dialog no longer asks for a folder (`crates/ui-egui/src/{control.rs,dialogs/export/core.rs}`): the browser decides where downloads go. When an export, a contact sheet, a slideshow export or a print is refused, the dialog now shows the reason beside its buttons, where it stays in view in a short window (`crates/ui-egui/src/dialogs.rs`), on the desktop as well.
 - **Large batches lost files.** Each photo was its own download, and Chromium drops some when a page starts many at once. All files of one export now leave together (`crates/ui-egui/src/{services.rs,export_task.rs}`, `apps/lightcraft-web/src/downloads.rs`): one file downloads as it is, several as `LightCraft Export.zip`, with their subfolder inside. The ZIP is built file by file outside WebAssembly memory, and a second one starts before the first reaches 4 GB. Cancelling still delivers the photos that were finished, and photos that failed are named.
 - **An export stopped while its tab was in the background.** The stepped export of `001-export-memory.patch` advanced only when the page was drawn. It now goes on in the background, and its result is shown when you return to the tab (`apps/lightcraft-web/src/web.rs`).
+- **A single large photo showed no progress.** The page stands still while it exports a photo, up to a minute for a large raw, and that began before the dialog had closed and before the progress panel appeared. The panel now shows at once, and the first photo waits a third of a second for it (`crates/ui-egui/src/{export_task.rs,panels/activity.rs}`).
 
 The result of an export also stays on screen for 6 seconds instead of 1.4. A photo of more than 178 megapixels, which cannot be decoded in one piece of WebAssembly memory, is refused with a message instead of stopping LightCraft (`crates/engine/src/export/prepare.rs`).
 

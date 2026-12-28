@@ -415,8 +415,21 @@ index 663af1c..8680629 100644
                  if let Some(el) = window().and_then(|w| w.document()).and_then(|d| d.get_element_by_id("lightcraft_loading")) {
                      el.remove();
                  }
+diff --git a/crates/engine/src/export.rs b/crates/engine/src/export.rs
+index cc9c16b..98f4ce3 100644
+--- a/crates/engine/src/export.rs
++++ b/crates/engine/src/export.rs
+@@ -44,7 +44,7 @@ pub use prepare::{
+     AfterExport, Destination, DngCompression, Exported, PreparedExport, SUBFOLDER_ALBUM_NAME_EMPTY_PART, SUBFOLDER_ALBUM_NAME_EMPTY_TO_FOLDER,
+     SUBFOLDER_ALBUM_NAME_EMPTY_TO_ORIGINALS, SUBFOLDER_ALBUM_WARNINGS, SUBFOLDER_NO_ALBUM_PART, SUBFOLDER_NO_ALBUM_TO_FOLDER,
+     SUBFOLDER_NO_ALBUM_TO_ORIGINALS, export_batch, export_memory_bytes, export_memory_bytes_with_held, export_photo, output_size, prepare_batch,
+-    WEB_MEMORY_LIMIT_MSG, batch_eviction_needed, prepare_batch_tolerant, prepare_batch_tolerant_with_held, prepare_export,
++    WEB_MEMORY_LIMIT_MSG, WEB_PHOTO_LIMIT_MSG, batch_eviction_needed, prepare_batch_tolerant, prepare_batch_tolerant_with_held, prepare_export,
+     subfolder_album_warning, too_big_for_memory_limit, total_ram_bytes,
+ };
+ #[cfg(test)]
 diff --git a/crates/engine/src/export/prepare.rs b/crates/engine/src/export/prepare.rs
-index 1ea20d5..c5a31ef 100644
+index 1ea20d5..27bd03c 100644
 --- a/crates/engine/src/export/prepare.rs
 +++ b/crates/engine/src/export/prepare.rs
 @@ -292,6 +292,11 @@ fn prepare_guarded(
@@ -426,16 +439,26 @@ index 1ea20d5..c5a31ef 100644
 +        // Whatever the size asked for, the decoded photo is one allocation (RGB f32), and WebAssembly allows none
 +        // over 2 GiB: asking for it would stop the whole app.
 +        if cfg!(target_arch = "wasm32") && (full_px as u64).saturating_mul(12) > i32::MAX as u64 {
-+            return Err(format!("{}: {WEB_MEMORY_LIMIT_MSG}", p.file_name));
++            return Err(format!("{}: {WEB_PHOTO_LIMIT_MSG}", p.file_name));
 +        }
          let (w, h) = output_size(&p, o);
          let (nw, nh) = lightcraft_pipeline::native_output_size(p.width.max(1) as usize, p.height.max(1) as usize, &p.develop);
          let native_px = (nw.round().max(1.0) * nh.round().max(1.0)) as usize;
+@@ -375,6 +380,9 @@ pub(super) fn too_big_for_memory(out: (usize, usize), native_px: usize, weight:
+ /// User-facing error when a WebAssembly export exceeds the memory LightCraft can use.
+ pub const WEB_MEMORY_LIMIT_MSG: &str = "This export needs more memory than LightCraft can use. Choose a smaller size.";
+ 
++/// User-facing error when a photo is too large for WebAssembly to decode, whatever size is asked for.
++pub const WEB_PHOTO_LIMIT_MSG: &str = "This photo is too large for LightCraft to export.";
++
+ /// Platform RAM / WebAssembly usable memory limit in bytes, when known.
+ pub fn total_ram_bytes() -> Option<u64> {
+     crate::memory::total_ram().map(|r| r as u64)
 diff --git a/crates/ui-egui/locales/cs.json b/crates/ui-egui/locales/cs.json
-index e501f50..d03efeb 100644
+index e501f50..f24c5ac 100644
 --- a/crates/ui-egui/locales/cs.json
 +++ b/crates/ui-egui/locales/cs.json
-@@ -2575,6 +2575,7 @@
+@@ -2575,10 +2575,12 @@
    "Right-click ▸ Locate Missing File… to find it again.": "Klikněte pravým tlačítkem → Najít chybějící soubor… a najděte jej znovu.",
    "Right-click ▸ Reload from Disk to try again.": "Klikněte pravým tlačítkem → Znovu načíst z disku a zkuste to znovu.",
    "Album name (empty outside an album view)": "Název alba (prázdné mimo zobrazení alba)",
@@ -443,11 +466,17 @@ index e501f50..d03efeb 100644
    "Export date (YYYYMMDD)": "Datum exportu (YYYYMMDD)",
    "Export time (HHMM)": "Čas exportu (HHMM)",
    "Insert variable": "Vložit proměnnou",
+   "Insert…": "Vložit…",
+   "none  ({album}, {date}, {hour})": "žádné  ({album}, {date}, {hour})",
+-  "This export needs more memory than LightCraft can use. Choose a smaller size.": "Tento export vyžaduje více paměti, než může LightCraft použít. Zvolte menší velikost."
++  "This export needs more memory than LightCraft can use. Choose a smaller size.": "Tento export vyžaduje více paměti, než může LightCraft použít. Zvolte menší velikost.",
++  "This photo is too large for LightCraft to export.": "Tato fotografie je příliš velká, LightCraft ji nemůže exportovat."
+ }
 diff --git a/crates/ui-egui/locales/de.json b/crates/ui-egui/locales/de.json
-index 890ba1c..959c363 100644
+index 890ba1c..c822fb7 100644
 --- a/crates/ui-egui/locales/de.json
 +++ b/crates/ui-egui/locales/de.json
-@@ -3632,6 +3632,7 @@
+@@ -3632,10 +3632,12 @@
    "Right-click ▸ Locate Missing File… to find it again.": "Rechtsklick → Fehlende Datei suchen…, um sie wiederzufinden.",
    "Right-click ▸ Reload from Disk to try again.": "Rechtsklick → Vom Datenträger neu laden, um es erneut zu versuchen.",
    "Album name (empty outside an album view)": "Albumname (leer außerhalb einer Albumansicht)",
@@ -455,11 +484,17 @@ index 890ba1c..959c363 100644
    "Export date (YYYYMMDD)": "Exportdatum (YYYYMMDD)",
    "Export time (HHMM)": "Exportzeit (HHMM)",
    "Insert variable": "Variable einfügen",
+   "Insert…": "Einfügen…",
+   "none  ({album}, {date}, {hour})": "keine  ({album}, {date}, {hour})",
+-  "This export needs more memory than LightCraft can use. Choose a smaller size.": "Dieser Export benötigt mehr Arbeitsspeicher, als LightCraft verwenden kann. Wähle eine kleinere Größe."
++  "This export needs more memory than LightCraft can use. Choose a smaller size.": "Dieser Export benötigt mehr Arbeitsspeicher, als LightCraft verwenden kann. Wähle eine kleinere Größe.",
++  "This photo is too large for LightCraft to export.": "Dieses Foto ist zu groß, um von LightCraft exportiert zu werden."
+ }
 diff --git a/crates/ui-egui/locales/es.json b/crates/ui-egui/locales/es.json
-index 36f2924..d3fd558 100644
+index 36f2924..72834af 100644
 --- a/crates/ui-egui/locales/es.json
 +++ b/crates/ui-egui/locales/es.json
-@@ -2529,6 +2529,7 @@
+@@ -2529,10 +2529,12 @@
    "Right-click ▸ Locate Missing File… to find it again.": "Clic derecho → Localizar archivo que falta… para encontrarlo de nuevo.",
    "Right-click ▸ Reload from Disk to try again.": "Clic derecho → Recargar desde el disco para intentarlo de nuevo.",
    "Album name (empty outside an album view)": "Nombre del álbum (vacío fuera de una vista de álbum)",
@@ -467,11 +502,17 @@ index 36f2924..d3fd558 100644
    "Export date (YYYYMMDD)": "Fecha de exportación (YYYYMMDD)",
    "Export time (HHMM)": "Hora de exportación (HHMM)",
    "Insert variable": "Insertar variable",
+   "Insert…": "Insertar…",
+   "none  ({album}, {date}, {hour})": "ninguno  ({album}, {date}, {hour})",
+-  "This export needs more memory than LightCraft can use. Choose a smaller size.": "Esta exportación necesita más memoria de la que LightCraft puede usar. Elige un tamaño más pequeño."
++  "This export needs more memory than LightCraft can use. Choose a smaller size.": "Esta exportación necesita más memoria de la que LightCraft puede usar. Elige un tamaño más pequeño.",
++  "This photo is too large for LightCraft to export.": "Esta foto es demasiado grande para que LightCraft la exporte."
+ }
 diff --git a/crates/ui-egui/locales/fi.json b/crates/ui-egui/locales/fi.json
-index 8bf2d40..f720fbf 100644
+index 8bf2d40..84184ab 100644
 --- a/crates/ui-egui/locales/fi.json
 +++ b/crates/ui-egui/locales/fi.json
-@@ -2483,6 +2483,7 @@
+@@ -2483,10 +2483,12 @@
    "Stars on hover: flags and colour labels always show; the stars and the edited mark appear while a photo is hovered or selected.": "Tähdet osoitettaessa: liput ja värimerkinnät näkyvät aina; tähdet ja muokattu-merkki näkyvät, kun kuvaa osoitetaan tai se on valittuna.",
    "Virtual copy": "Virtuaalikopio",
    "Album name (empty outside an album view)": "Albumin nimi (tyhjä albumnäkymän ulkopuolella)",
@@ -479,11 +520,17 @@ index 8bf2d40..f720fbf 100644
    "Export date (YYYYMMDD)": "Vientipäivämäärä (YYYYMMDD)",
    "Export time (HHMM)": "Vientiaika (HHMM)",
    "Insert variable": "Lisää muuttuja",
+   "Insert…": "Lisää…",
+   "none  ({album}, {date}, {hour})": "ei mitään  ({album}, {date}, {hour})",
+-  "This export needs more memory than LightCraft can use. Choose a smaller size.": "Tämä vienti tarvitsee enemmän muistia kuin LightCraft voi käyttää. Valitse pienempi koko."
++  "This export needs more memory than LightCraft can use. Choose a smaller size.": "Tämä vienti tarvitsee enemmän muistia kuin LightCraft voi käyttää. Valitse pienempi koko.",
++  "This photo is too large for LightCraft to export.": "Tämä kuva on liian suuri LightCraftin vietäväksi."
+ }
 diff --git a/crates/ui-egui/locales/fr.json b/crates/ui-egui/locales/fr.json
-index c3a5150..417ff07 100644
+index c3a5150..d4682f2 100644
 --- a/crates/ui-egui/locales/fr.json
 +++ b/crates/ui-egui/locales/fr.json
-@@ -3710,6 +3710,7 @@
+@@ -3710,10 +3710,12 @@
    "Right-click ▸ Locate Missing File… to find it again.": "Clic droit → Localiser le fichier manquant… pour le retrouver.",
    "Right-click ▸ Reload from Disk to try again.": "Clic droit → Recharger depuis le disque pour réessayer.",
    "Album name (empty outside an album view)": "Nom de l'album (vide hors vue d'album)",
@@ -491,11 +538,17 @@ index c3a5150..417ff07 100644
    "Export date (YYYYMMDD)": "Date d'export (YYYYMMDD)",
    "Export time (HHMM)": "Heure d'export (HHMM)",
    "Insert variable": "Insérer une variable",
+   "Insert…": "Insérer…",
+   "none  ({album}, {date}, {hour})": "aucun  ({album}, {date}, {hour})",
+-  "This export needs more memory than LightCraft can use. Choose a smaller size.": "Cette exportation nécessite plus de mémoire que LightCraft ne peut en utiliser. Choisissez une taille plus petite."
++  "This export needs more memory than LightCraft can use. Choose a smaller size.": "Cette exportation nécessite plus de mémoire que LightCraft ne peut en utiliser. Choisissez une taille plus petite.",
++  "This photo is too large for LightCraft to export.": "Cette photo est trop grande pour que LightCraft puisse l’exporter."
+ }
 diff --git a/crates/ui-egui/locales/id.json b/crates/ui-egui/locales/id.json
-index 4c935a2..dee229d 100644
+index 4c935a2..eec8fb3 100644
 --- a/crates/ui-egui/locales/id.json
 +++ b/crates/ui-egui/locales/id.json
-@@ -2497,6 +2497,7 @@
+@@ -2497,10 +2497,12 @@
    "Stars on hover: flags and colour labels always show; the stars and the edited mark appear while a photo is hovered or selected.": "Bintang saat kursor di atas: bendera dan label warna selalu tampil; bintang dan tanda telah diedit muncul saat kursor berada di atas foto atau foto dipilih.",
    "Virtual copy": "Salinan virtual",
    "Album name (empty outside an album view)": "Nama album (kosong di luar tampilan album)",
@@ -503,11 +556,17 @@ index 4c935a2..dee229d 100644
    "Export date (YYYYMMDD)": "Tanggal ekspor (YYYYMMDD)",
    "Export time (HHMM)": "Waktu ekspor (HHMM)",
    "Insert variable": "Sisipkan variabel",
+   "Insert…": "Sisipkan…",
+   "none  ({album}, {date}, {hour})": "tidak ada  ({album}, {date}, {hour})",
+-  "This export needs more memory than LightCraft can use. Choose a smaller size.": "Ekspor ini memerlukan lebih banyak memori daripada yang dapat digunakan LightCraft. Pilih ukuran yang lebih kecil."
++  "This export needs more memory than LightCraft can use. Choose a smaller size.": "Ekspor ini memerlukan lebih banyak memori daripada yang dapat digunakan LightCraft. Pilih ukuran yang lebih kecil.",
++  "This photo is too large for LightCraft to export.": "Foto ini terlalu besar untuk diekspor oleh LightCraft."
+ }
 diff --git a/crates/ui-egui/locales/it.json b/crates/ui-egui/locales/it.json
-index 71a492b..6854966 100644
+index 71a492b..da3c1ae 100644
 --- a/crates/ui-egui/locales/it.json
 +++ b/crates/ui-egui/locales/it.json
-@@ -2690,6 +2690,7 @@
+@@ -2690,10 +2690,12 @@
    "Right-click ▸ Locate Missing File… to find it again.": "Clic destro → Trova file mancante… per ritrovarlo.",
    "Right-click ▸ Reload from Disk to try again.": "Clic destro → Ricarica dal disco per riprovare.",
    "Album name (empty outside an album view)": "Nome dell'album (vuoto fuori dalla vista album)",
@@ -515,11 +574,17 @@ index 71a492b..6854966 100644
    "Export date (YYYYMMDD)": "Data di esportazione (YYYYMMDD)",
    "Export time (HHMM)": "Ora di esportazione (HHMM)",
    "Insert variable": "Inserisci variabile",
+   "Insert…": "Inserisci…",
+   "none  ({album}, {date}, {hour})": "nessuno  ({album}, {date}, {hour})",
+-  "This export needs more memory than LightCraft can use. Choose a smaller size.": "Questa esportazione richiede più memoria di quanta LightCraft possa usare. Scegli una dimensione più piccola."
++  "This export needs more memory than LightCraft can use. Choose a smaller size.": "Questa esportazione richiede più memoria di quanta LightCraft possa usare. Scegli una dimensione più piccola.",
++  "This photo is too large for LightCraft to export.": "Questa foto è troppo grande per essere esportata da LightCraft."
+ }
 diff --git a/crates/ui-egui/locales/ja.json b/crates/ui-egui/locales/ja.json
-index 74da02d..a770867 100644
+index 74da02d..814b0f6 100644
 --- a/crates/ui-egui/locales/ja.json
 +++ b/crates/ui-egui/locales/ja.json
-@@ -2528,6 +2528,7 @@
+@@ -2528,10 +2528,12 @@
    "Right-click ▸ Locate Missing File… to find it again.": "右クリック → 見つからないファイルを指定… で、ファイルをもう一度指定できます。",
    "Right-click ▸ Reload from Disk to try again.": "右クリック → ディスクから再読み込み で、もう一度試せます。",
    "Album name (empty outside an album view)": "アルバム名（アルバム表示外では空）",
@@ -527,11 +592,17 @@ index 74da02d..a770867 100644
    "Export date (YYYYMMDD)": "書き出し日 (YYYYMMDD)",
    "Export time (HHMM)": "書き出し時刻 (HHMM)",
    "Insert variable": "変数を挿入",
+   "Insert…": "挿入…",
+   "none  ({album}, {date}, {hour})": "なし  ({album}, {date}, {hour})",
+-  "This export needs more memory than LightCraft can use. Choose a smaller size.": "この書き出しには LightCraft が使用できる以上のメモリが必要です。より小さいサイズを選んでください。"
++  "This export needs more memory than LightCraft can use. Choose a smaller size.": "この書き出しには LightCraft が使用できる以上のメモリが必要です。より小さいサイズを選んでください。",
++  "This photo is too large for LightCraft to export.": "この写真は大きすぎるため、LightCraft では書き出せません。"
+ }
 diff --git a/crates/ui-egui/locales/ka.json b/crates/ui-egui/locales/ka.json
-index 401df38..7023c70 100644
+index 401df38..8375df3 100644
 --- a/crates/ui-egui/locales/ka.json
 +++ b/crates/ui-egui/locales/ka.json
-@@ -3791,6 +3791,7 @@
+@@ -3791,10 +3791,12 @@
    "Right-click ▸ Locate Missing File… to find it again.": "მარჯვენა დაწკაპუნება → დაკარგული ფაილის მოძებნა… ფაილის ხელახლა საპოვნელად.",
    "Right-click ▸ Reload from Disk to try again.": "მარჯვენა დაწკაპუნება → დისკიდან ხელახლა ჩატვირთვა, ხელახლა საცდელად.",
    "Album name (empty outside an album view)": "ალბომის სახელი (ცარიელია ალბომის ხედის გარეთ)",
@@ -539,11 +610,17 @@ index 401df38..7023c70 100644
    "Export date (YYYYMMDD)": "ექსპორტის თარიღი (YYYYMMDD)",
    "Export time (HHMM)": "ექსპორტის დრო (HHMM)",
    "Insert variable": "ცვლადის ჩასმა",
+   "Insert…": "ჩასმა…",
+   "none  ({album}, {date}, {hour})": "არცერთი  ({album}, {date}, {hour})",
+-  "This export needs more memory than LightCraft can use. Choose a smaller size.": "ამ ექსპორტს იმაზე მეტი მეხსიერება სჭირდება, ვიდრე LightCraft-ს შეუძლია გამოიყენოს. აირჩიეთ უფრო მცირე ზომა."
++  "This export needs more memory than LightCraft can use. Choose a smaller size.": "ამ ექსპორტს იმაზე მეტი მეხსიერება სჭირდება, ვიდრე LightCraft-ს შეუძლია გამოიყენოს. აირჩიეთ უფრო მცირე ზომა.",
++  "This photo is too large for LightCraft to export.": "ეს ფოტო ზედმეტად დიდია და LightCraft მას ვერ დააექსპორტებს."
+ }
 diff --git a/crates/ui-egui/locales/pl.json b/crates/ui-egui/locales/pl.json
-index 4ec1a28..feae984 100644
+index 4ec1a28..bd0a506 100644
 --- a/crates/ui-egui/locales/pl.json
 +++ b/crates/ui-egui/locales/pl.json
-@@ -2454,6 +2454,7 @@
+@@ -2454,10 +2454,12 @@
    "Right-click ▸ Locate Missing File… to find it again.": "Kliknij prawym przyciskiem → Znajdź brakujący plik…, aby go odnaleźć ponownie.",
    "Right-click ▸ Reload from Disk to try again.": "Kliknij prawym przyciskiem → Wczytaj ponownie z dysku, aby spróbować jeszcze raz.",
    "Album name (empty outside an album view)": "Nazwa albumu (pusta poza widokiem albumu)",
@@ -551,11 +628,17 @@ index 4ec1a28..feae984 100644
    "Export date (YYYYMMDD)": "Data eksportu (YYYYMMDD)",
    "Export time (HHMM)": "Czas eksportu (HHMM)",
    "Insert variable": "Wstaw zmienną",
+   "Insert…": "Wstaw…",
+   "none  ({album}, {date}, {hour})": "brak  ({album}, {date}, {hour})",
+-  "This export needs more memory than LightCraft can use. Choose a smaller size.": "Ten eksport wymaga więcej pamięci, niż LightCraft może użyć. Wybierz mniejszy rozmiar."
++  "This export needs more memory than LightCraft can use. Choose a smaller size.": "Ten eksport wymaga więcej pamięci, niż LightCraft może użyć. Wybierz mniejszy rozmiar.",
++  "This photo is too large for LightCraft to export.": "To zdjęcie jest zbyt duże, aby LightCraft mógł je wyeksportować."
+ }
 diff --git a/crates/ui-egui/locales/pt-br.json b/crates/ui-egui/locales/pt-br.json
-index aa838ea..1a869f2 100644
+index aa838ea..581cbdd 100644
 --- a/crates/ui-egui/locales/pt-br.json
 +++ b/crates/ui-egui/locales/pt-br.json
-@@ -2373,6 +2373,7 @@
+@@ -2373,10 +2373,12 @@
    "Right-click ▸ Locate Missing File… to find it again.": "Clique com o botão direito → Localizar arquivo ausente… para encontrá-lo de novo.",
    "Right-click ▸ Reload from Disk to try again.": "Clique com o botão direito → Recarregar do disco para tentar de novo.",
    "Album name (empty outside an album view)": "Nome do álbum (vazio fora de uma visualização de álbum)",
@@ -563,11 +646,17 @@ index aa838ea..1a869f2 100644
    "Export date (YYYYMMDD)": "Data de exportação (YYYYMMDD)",
    "Export time (HHMM)": "Hora de exportação (HHMM)",
    "Insert variable": "Inserir variável",
+   "Insert…": "Inserir…",
+   "none  ({album}, {date}, {hour})": "nenhum  ({album}, {date}, {hour})",
+-  "This export needs more memory than LightCraft can use. Choose a smaller size.": "Esta exportação precisa de mais memória do que o LightCraft pode usar. Escolha um tamanho menor."
++  "This export needs more memory than LightCraft can use. Choose a smaller size.": "Esta exportação precisa de mais memória do que o LightCraft pode usar. Escolha um tamanho menor.",
++  "This photo is too large for LightCraft to export.": "Esta foto é grande demais para o LightCraft exportar."
+ }
 diff --git a/crates/ui-egui/locales/ru.json b/crates/ui-egui/locales/ru.json
-index 34ecba0..45f7738 100644
+index 34ecba0..1b18c76 100644
 --- a/crates/ui-egui/locales/ru.json
 +++ b/crates/ui-egui/locales/ru.json
-@@ -2735,6 +2735,7 @@
+@@ -2735,10 +2735,12 @@
    "Right-click ▸ Locate Missing File… to find it again.": "Щёлкните правой кнопкой → Указать отсутствующий файл…, чтобы найти его снова.",
    "Right-click ▸ Reload from Disk to try again.": "Щёлкните правой кнопкой → Перезагрузить с диска, чтобы повторить попытку.",
    "Album name (empty outside an album view)": "Название альбома (пусто вне просмотра альбома)",
@@ -575,11 +664,17 @@ index 34ecba0..45f7738 100644
    "Export date (YYYYMMDD)": "Дата экспорта (YYYYMMDD)",
    "Export time (HHMM)": "Время экспорта (HHMM)",
    "Insert variable": "Вставить переменную",
+   "Insert…": "Вставить…",
+   "none  ({album}, {date}, {hour})": "нет  ({album}, {date}, {hour})",
+-  "This export needs more memory than LightCraft can use. Choose a smaller size.": "Для этого экспорта требуется больше памяти, чем может использовать LightCraft. Выберите меньший размер."
++  "This export needs more memory than LightCraft can use. Choose a smaller size.": "Для этого экспорта требуется больше памяти, чем может использовать LightCraft. Выберите меньший размер.",
++  "This photo is too large for LightCraft to export.": "Эта фотография слишком большая, LightCraft не может её экспортировать."
+ }
 diff --git a/crates/ui-egui/locales/sv.json b/crates/ui-egui/locales/sv.json
-index efadb8a..329bcf7 100644
+index efadb8a..210f0e2 100644
 --- a/crates/ui-egui/locales/sv.json
 +++ b/crates/ui-egui/locales/sv.json
-@@ -3913,6 +3913,7 @@
+@@ -3913,10 +3913,12 @@
    "Stars on hover: flags and colour labels always show; the stars and the edited mark appear while a photo is hovered or selected.": "Stjärnor vid pekaren: flaggor och färgetiketter visas alltid; stjärnorna och märket för redigerad visas när pekaren är över ett foto eller när det är markerat.",
    "Virtual copy": "Virtuell kopia",
    "Album name (empty outside an album view)": "Albumnamn (tomt utanför en albumvy)",
@@ -587,11 +682,17 @@ index efadb8a..329bcf7 100644
    "Export date (YYYYMMDD)": "Exportdatum (YYYYMMDD)",
    "Export time (HHMM)": "Exporttid (HHMM)",
    "Insert variable": "Infoga variabel",
+   "Insert…": "Infoga…",
+   "none  ({album}, {date}, {hour})": "ingen  ({album}, {date}, {hour})",
+-  "This export needs more memory than LightCraft can use. Choose a smaller size.": "Den här exporten kräver mer minne än LightCraft kan använda. Välj en mindre storlek."
++  "This export needs more memory than LightCraft can use. Choose a smaller size.": "Den här exporten kräver mer minne än LightCraft kan använda. Välj en mindre storlek.",
++  "This photo is too large for LightCraft to export.": "Det här fotot är för stort för att LightCraft ska kunna exportera det."
+ }
 diff --git a/crates/ui-egui/locales/uk.json b/crates/ui-egui/locales/uk.json
-index 3e32e07..3636192 100644
+index 3e32e07..9a246cc 100644
 --- a/crates/ui-egui/locales/uk.json
 +++ b/crates/ui-egui/locales/uk.json
-@@ -2525,6 +2525,7 @@
+@@ -2525,10 +2525,12 @@
    "Right-click ▸ Locate Missing File… to find it again.": "Клацніть правою кнопкою → Знайти відсутній файл…, щоб знайти його знову.",
    "Right-click ▸ Reload from Disk to try again.": "Клацніть правою кнопкою → Перезавантажити з диска, щоб спробувати ще раз.",
    "Album name (empty outside an album view)": "Назва альбому (порожньо поза переглядом альбому)",
@@ -599,11 +700,17 @@ index 3e32e07..3636192 100644
    "Export date (YYYYMMDD)": "Дата експорту (YYYYMMDD)",
    "Export time (HHMM)": "Час експорту (HHMM)",
    "Insert variable": "Вставити змінну",
+   "Insert…": "Вставити…",
+   "none  ({album}, {date}, {hour})": "немає  ({album}, {date}, {hour})",
+-  "This export needs more memory than LightCraft can use. Choose a smaller size.": "Для цього експорту потрібно більше пам’яті, ніж може використати LightCraft. Виберіть менший розмір."
++  "This export needs more memory than LightCraft can use. Choose a smaller size.": "Для цього експорту потрібно більше пам’яті, ніж може використати LightCraft. Виберіть менший розмір.",
++  "This photo is too large for LightCraft to export.": "Ця фотографія завелика, LightCraft не може її експортувати."
+ }
 diff --git a/crates/ui-egui/locales/vi.json b/crates/ui-egui/locales/vi.json
-index 836cf5f..cb3d7a7 100644
+index 836cf5f..c1f807a 100644
 --- a/crates/ui-egui/locales/vi.json
 +++ b/crates/ui-egui/locales/vi.json
-@@ -2809,6 +2809,7 @@
+@@ -2809,10 +2809,12 @@
    "Stars on hover: flags and colour labels always show; the stars and the edited mark appear while a photo is hovered or selected.": "Sao khi rê chuột: cờ và nhãn màu luôn hiển thị; sao và dấu đã chỉnh sửa xuất hiện khi ảnh được rê chuột qua hoặc được chọn.",
    "Virtual copy": "Bản sao ảo",
    "Album name (empty outside an album view)": "Tên album (trống ngoài chế độ xem album)",
@@ -611,11 +718,17 @@ index 836cf5f..cb3d7a7 100644
    "Export date (YYYYMMDD)": "Ngày xuất (YYYYMMDD)",
    "Export time (HHMM)": "Giờ xuất (HHMM)",
    "Insert variable": "Chèn biến",
+   "Insert…": "Chèn…",
+   "none  ({album}, {date}, {hour})": "không có  ({album}, {date}, {hour})",
+-  "This export needs more memory than LightCraft can use. Choose a smaller size.": "Bản xuất này cần nhiều bộ nhớ hơn mức LightCraft có thể sử dụng. Hãy chọn kích thước nhỏ hơn."
++  "This export needs more memory than LightCraft can use. Choose a smaller size.": "Bản xuất này cần nhiều bộ nhớ hơn mức LightCraft có thể sử dụng. Hãy chọn kích thước nhỏ hơn.",
++  "This photo is too large for LightCraft to export.": "Ảnh này quá lớn để LightCraft có thể xuất."
+ }
 diff --git a/crates/ui-egui/locales/zh-hans.json b/crates/ui-egui/locales/zh-hans.json
-index 777c9dc..c4d5dd9 100644
+index 777c9dc..905109a 100644
 --- a/crates/ui-egui/locales/zh-hans.json
 +++ b/crates/ui-egui/locales/zh-hans.json
-@@ -2528,6 +2528,7 @@
+@@ -2528,10 +2528,12 @@
    "Right-click ▸ Locate Missing File… to find it again.": "右键单击 → 定位缺失的文件…，即可重新找到它。",
    "Right-click ▸ Reload from Disk to try again.": "右键单击 → 从磁盘重新读取，即可重试。",
    "Album name (empty outside an album view)": "相册名称（在相册视图外为空）",
@@ -623,11 +736,17 @@ index 777c9dc..c4d5dd9 100644
    "Export date (YYYYMMDD)": "导出日期 (YYYYMMDD)",
    "Export time (HHMM)": "导出时间 (HHMM)",
    "Insert variable": "插入变量",
+   "Insert…": "插入…",
+   "none  ({album}, {date}, {hour})": "无  ({album}, {date}, {hour})",
+-  "This export needs more memory than LightCraft can use. Choose a smaller size.": "此导出所需的内存超出了 LightCraft 的可用上限。请选择更小的尺寸。"
++  "This export needs more memory than LightCraft can use. Choose a smaller size.": "此导出所需的内存超出了 LightCraft 的可用上限。请选择更小的尺寸。",
++  "This photo is too large for LightCraft to export.": "这张照片过大，LightCraft 无法导出。"
+ }
 diff --git a/crates/ui-egui/locales/zh-hant.json b/crates/ui-egui/locales/zh-hant.json
-index 07604b8..70c4aa5 100644
+index 07604b8..cb72dd6 100644
 --- a/crates/ui-egui/locales/zh-hant.json
 +++ b/crates/ui-egui/locales/zh-hant.json
-@@ -2529,6 +2529,7 @@
+@@ -2529,10 +2529,12 @@
    "Right-click ▸ Locate Missing File… to find it again.": "按右鍵 → 尋找遺失的檔案…，即可重新找到它。",
    "Right-click ▸ Reload from Disk to try again.": "按右鍵 → 從磁碟重新載入，即可重試。",
    "Album name (empty outside an album view)": "相簿名稱（在相簿檢視外為空）",
@@ -635,6 +754,12 @@ index 07604b8..70c4aa5 100644
    "Export date (YYYYMMDD)": "匯出日期 (YYYYMMDD)",
    "Export time (HHMM)": "匯出時間 (HHMM)",
    "Insert variable": "插入變數",
+   "Insert…": "插入…",
+   "none  ({album}, {date}, {hour})": "無  ({album}, {date}, {hour})",
+-  "This export needs more memory than LightCraft can use. Choose a smaller size.": "此匯出所需的記憶體超過 LightCraft 可使用的上限。請選擇較小的尺寸。"
++  "This export needs more memory than LightCraft can use. Choose a smaller size.": "此匯出所需的記憶體超過 LightCraft 可使用的上限。請選擇較小的尺寸。",
++  "This photo is too large for LightCraft to export.": "這張照片過大，LightCraft 無法匯出。"
+ }
 diff --git a/crates/ui-egui/src/app.rs b/crates/ui-egui/src/app.rs
 index 7a97e31..492c193 100644
 --- a/crates/ui-egui/src/app.rs
@@ -747,49 +872,60 @@ index b5c6bda..47f5301 100644
      }
      let to = Destination { dir: dir.clone(), exact };
 diff --git a/crates/ui-egui/src/dialogs.rs b/crates/ui-egui/src/dialogs.rs
-index 6a6a016..62b0ae4 100644
+index 6a6a016..e20fe71 100644
 --- a/crates/ui-egui/src/dialogs.rs
 +++ b/crates/ui-egui/src/dialogs.rs
-@@ -633,7 +633,13 @@ fn shell(app: &mut LightcraftApp, host: &mut egui::Ui, blocked: bool) {
+@@ -564,6 +564,10 @@ fn shell(app: &mut LightcraftApp, host: &mut egui::Ui, blocked: bool) {
+         // The dialog's own name field takes the focus when it opens (`dialog_field`); a dialog without one opens with
+         // nothing focused, so the first Tab reaches its first control, as before.
+         .initial_focus(craft::ui::runtime::focus::Initial::Keep);
++    // Why the confirm was refused, until a setting changes: beside the buttons, which stay in view however far the
++    // options scroll.
++    let refused = app.dialog_error.as_ref().filter(|(refused, _)| *refused == dlg).map(|(_, why)| crate::i18n::tr(why).to_string());
++    let caution = t.caution;
+     if !footer.buttons.is_empty() {
+         let (buttons, can_now, picked) = (&mut footer.buttons, &can_now, &picked);
+         let (ok, primary) = (footer.ok, footer.primary);
+@@ -576,7 +580,16 @@ fn shell(app: &mut LightcraftApp, host: &mut egui::Ui, blocked: bool) {
+                 button.enabled = can;
+                 button.primary = primary && can;
              }
-             ui.spacing_mut().item_spacing.y = 8.0;
-             // (the import review and Print size their own lists to the dialog)
-+            let error = app.dialog_error.as_ref().filter(|(refused, _)| *refused == dlg).map(|(_, why)| crate::i18n::tr(why).to_string());
-+            let error_h = error.as_ref().map_or(0.0, |why| dialog_error_height(ui, why));
-+            let body_max = (body_max - error_h).max(DIALOG_MIN_BODY);
-             fit_lists(ui, !import && !print, body_max, |ui| dialog_content(app, ui, &t, body_max, &mut confirm, &mut close, &mut dlg));
-+            if let Some(why) = error {
-+                dialog_error_row(ui, &t, &why, real);
+-            if let Some(at) = footer_buttons(ui, salt, &buttons[..]) {
++            let buttons_w = salt.with("buttons-width");
++            if let Some(why) = &refused {
++                let taken = ui.data(|d| d.get_temp::<f32>(buttons_w)).unwrap_or(240.0);
++                dialog_error_beside(ui, why, caution, (max_width - taken - 24.0).max(120.0));
 +            }
-             if import {
-                 crate::import::note_dialog_bottom(ui);
++            let (at, shown) = footer_button_responses(ui, salt, &buttons[..]);
++            if let Some(all) = shown.iter().map(|button| button.rect).reduce(egui::Rect::union) {
++                ui.data_mut(|d| d.insert_temp(buttons_w, all.width()));
++            }
++            if let Some(at) = at {
+                 picked.set(Some(at));
              }
-@@ -704,6 +710,24 @@ fn shell(app: &mut LightcraftApp, host: &mut egui::Ui, blocked: bool) {
+         });
+@@ -704,6 +717,20 @@ fn shell(app: &mut LightcraftApp, host: &mut egui::Ui, blocked: bool) {
      );
  }
  
-+/// The room [`dialog_error_row`] takes.
-+fn dialog_error_height(ui: &egui::Ui, why: &str) -> f32 {
-+    let font = egui::FontSelection::Default.resolve(ui.style());
-+    ui.painter().layout(why.to_owned(), font, egui::Color32::WHITE, ui.available_width()).size().y + ui.spacing().item_spacing.y
-+}
-+
-+/// Why the dialog refused its confirm button, as the last thing above the buttons and scrolled into view.
-+fn dialog_error_row(ui: &mut egui::Ui, t: &Tokens, why: &str, real: bool) {
-+    let shown = ui.add(egui::Label::new(egui::RichText::new(why).color(t.caution)).wrap());
-+    if real {
++/// Why the dialog refused its confirm button, `width` wide, on the buttons' line.
++fn dialog_error_beside(ui: &mut egui::Ui, why: &str, color: egui::Color32, width: f32) {
++    let shown = ui
++        .vertical(|ui| {
++            ui.set_max_width(width);
++            ui.add(egui::Label::new(egui::RichText::new(why).color(color)).wrap())
++        })
++        .inner;
++    if !ui.is_sizing_pass() && !craft::ui::runtime::measure::active(ui.ctx()) {
 +        crate::widgets::register_response("text:dialogError", shown.rect, &shown);
 +        crate::widgets::announce_live(&shown);
-+        if !ui.clip_rect().contains_rect(shown.rect) {
-+            shown.scroll_to_me(Some(egui::Align::BOTTOM));
-+        }
 +    }
 +}
 +
  /// What a pass made of the open dialog: what its body asked for, the window it drew, and what the
  /// framework and the footer reported.
  struct Closing<'a> {
-@@ -768,8 +792,12 @@ fn settle_dialog(app: &mut LightcraftApp, ctx: &egui::Context, mut dlg: Dialog,
+@@ -768,8 +795,12 @@ fn settle_dialog(app: &mut LightcraftApp, ctx: &egui::Context, mut dlg: Dialog,
          }
      }
      if confirm {
@@ -802,7 +938,7 @@ index 6a6a016..62b0ae4 100644
      // a dialog opened from inside this one (a button in Settings that shows a licence) takes its place
      if app.ui.dialog.as_ref().is_some_and(|now| *now != *at_start) {
          return;
-@@ -1094,7 +1122,13 @@ fn confirmed(app: &mut LightcraftApp, ctx: &egui::Context, dlg: &mut Dialog) ->
+@@ -1094,7 +1125,13 @@ fn confirmed(app: &mut LightcraftApp, ctx: &egui::Context, dlg: &mut Dialog) ->
                      | Dialog::LensDatabase { .. }
              ) =>
          {
@@ -818,7 +954,7 @@ index 6a6a016..62b0ae4 100644
          // the SAM 3 dialog stays open to show the download (or why it can't start)
          Err(e) if matches!(dlg, Dialog::SamModel { .. }) => {
 diff --git a/crates/ui-egui/src/dialogs/export/core.rs b/crates/ui-egui/src/dialogs/export/core.rs
-index d8e0651..ab3ec7d 100644
+index d8e0651..8b2bece 100644
 --- a/crates/ui-egui/src/dialogs/export/core.rs
 +++ b/crates/ui-egui/src/dialogs/export/core.rs
 @@ -583,7 +583,10 @@ fn export_destination_rows(app: &mut LightcraftApp, ui: &mut egui::Ui, t: &Token
@@ -882,7 +1018,27 @@ index d8e0651..ab3ec7d 100644
  }
  
  /// Export dialog: `{album}` outside an album view expands to nothing, so say so rather than write there silently.
-@@ -928,6 +951,61 @@ mod sdk_export_tests {
+@@ -734,6 +757,10 @@ mod sdk_export_tests {
+     type Writes = Arc<Mutex<Vec<(String, Vec<u8>)>>>;
+ 
+     fn fixture() -> (Headless, Writes) {
++        fixture_in([1600.0, 1500.0])
++    }
++
++    fn fixture_in(window: [f32; 2]) -> (Headless, Writes) {
+         let writes: Writes = Arc::default();
+         let output = writes.clone();
+         let services = Services {
+@@ -747,7 +774,7 @@ mod sdk_export_tests {
+         };
+         let mut app = LightcraftApp::new(lightcraft_engine::Session::with_demo(), services);
+         app.ui.view = crate::state::ViewMode::PhotoGrid;
+-        let mut h = Headless::new(app, [1600.0, 1500.0], 1.0);
++        let mut h = Headless::new(app, window, 1.0);
+         h.settle(T);
+         ask(&mut h, "engine.execute", json!({"command": "dialog.export", "params": {}}));
+         if let Some(Dialog::Export { full_size, resize, dir, .. }) = &mut h.app.ui.dialog {
+@@ -928,6 +955,90 @@ mod sdk_export_tests {
          h.settle(T);
      }
  
@@ -925,6 +1081,10 @@ index d8e0651..ab3ec7d 100644
 +        assert!(!h.app.widgets.iter().any(|(id, _)| id == "field:exportFolder"), "no folder to ask for");
 +        click(&mut h, "button:dialogOk");
 +        assert!(h.app.ui.dialog.is_none(), "{:?}", h.app.dialog_error);
++        // the first photo holds the page still: its progress must be on screen before it starts
++        let shown = |h: &Headless| h.painted_text().iter().any(|text| text.starts_with("0 of 4 · "));
++        assert!(h.step_until(T, |h| shown(h) || h.app.export.as_ref().is_none_or(|e| e.status()["done"] != 0)));
++        assert!(shown(&h), "progress shows before the first photo");
 +        assert!(h.step_until(T, |h| h.app.export.is_none()), "batch finishes");
 +        assert_eq!(downloads.borrow().iter().map(Vec::len).collect::<Vec<_>>(), [3], "the finished photos leave together, once");
 +        let said = h.app.ui.toast.as_ref().unwrap().0.clone();
@@ -941,20 +1101,41 @@ index d8e0651..ab3ec7d 100644
 +        h.settle(T);
 +    }
 +
++    fn rect(h: &Headless, id: &str) -> Option<egui::Rect> {
++        h.app.widgets.iter().find(|(w, _)| w == id).map(|(_, r)| *r)
++    }
++
++    /// The reason stands in the dialog, beside its buttons: a toast would be painted under a tall dialog, and what
++    /// stands among the options scrolls out of view.
++    fn assert_reason_beside_buttons(h: &Headless) {
++        let at = |id: &str| rect(h, id).unwrap_or_else(|| panic!("{id} not shown"));
++        let (dialog, why, cancel) = (at("dialog:window"), at("text:dialogError"), at("button:dialogCancel"));
++        assert!(dialog.contains_rect(why) && why.right() <= cancel.left() && why.bottom() > cancel.top(), "{why:?} in {dialog:?}, {cancel:?}");
++    }
++
++    /// In a window too short for the options, which scroll, the reason is in view without scrolling to it.
++    #[test]
++    fn sdk_export_refusal_is_in_view_in_a_short_window() {
++        let (mut h, _writes) = fixture_in([1000.0, 560.0]);
++        if let Some(Dialog::Export { dir, .. }) = &mut h.app.ui.dialog {
++            dir.clear();
++        }
++        h.settle(T);
++        click(&mut h, "button:dialogOk");
++        h.settle(T);
++        assert_reason_beside_buttons(&h);
++    }
++
      #[test]
      fn sdk_export_engine_refusal_keeps_empty_destination_and_writes_nothing() {
          let (mut h, writes) = fixture();
-@@ -936,10 +1014,19 @@ mod sdk_export_tests {
+@@ -936,10 +1047,15 @@ mod sdk_export_tests {
          assert!(dir.is_empty(), "clear must actually remove the destination before checking engine refusal");
          click(&mut h, "button:dialogOk");
          assert!(h.app.ui.dialog.is_some(), "missing destination remains correctable");
-+        // the reason stands in the dialog, above its buttons: a toast would be painted under a tall dialog
 +        h.settle(T);
-+        let rect = |h: &Headless, id: &str| h.app.widgets.iter().find(|(w, _)| w == id).map(|(_, r)| *r);
 +        assert_eq!(h.app.dialog_error.as_ref().map(|(_, why)| why.as_str()), Some(crate::control::NO_EXPORT_FOLDER));
-+        let (dialog, why, ok) =
-+            (rect(&h, "dialog:window").unwrap(), rect(&h, "text:dialogError").expect("reason shown"), rect(&h, "button:dialogOk").unwrap());
-+        assert!(dialog.contains_rect(why) && why.bottom() <= ok.top(), "{why:?} in {dialog:?} above {ok:?}");
++        assert_reason_beside_buttons(&h);
          assert!(h.app.export.is_none());
          assert!(writes.lock().unwrap().is_empty());
          assert!(h.app.session.last_export.is_none());
@@ -978,11 +1159,19 @@ index b8278a7..b2c80d9 100644
              assert_eq!(r.params(), params, "real serialization remains unchanged after refusal");
              assert_eq!(r.unchanged_document(), before);
 diff --git a/crates/ui-egui/src/export_task.rs b/crates/ui-egui/src/export_task.rs
-index 105bf1d..84224e9 100644
+index 105bf1d..64dbcad 100644
 --- a/crates/ui-egui/src/export_task.rs
 +++ b/crates/ui-egui/src/export_task.rs
-@@ -19,6 +19,8 @@ use crate::{LightcraftApp, OriginalReady};
+@@ -17,8 +17,16 @@ use serde_json::{Value, json};
  
+ use crate::{LightcraftApp, OriginalReady};
+ 
++/// How long a browser export shows its row in the activity stack before the first photo (ms): that photo holds the page
++/// still for as long as it takes, up to a minute for a large raw, so the dialog must be gone and the row painted by then.
++const SHOW_FIRST_MS: f64 = 300.0;
++/// The least passes those are, on a page that draws slowly.
++const SHOW_FIRST_PASSES: u32 = 4;
++
  struct SteppedExport {
      stepper: BatchStepper,
 +    /// Where the files go on a host that hands them to the browser ([`crate::Services::export_download`]).
@@ -990,7 +1179,16 @@ index 105bf1d..84224e9 100644
      after: AfterExport,
      /// Batch index (`stepper.done()`) for which an original load has already been requested, so
      /// an explicit export retries a previously failed original once instead of looping.
-@@ -51,6 +53,11 @@ pub struct ExportTask {
+@@ -26,6 +34,8 @@ struct SteppedExport {
+     /// Batch index (`stepper.done()`) for which the UI has already painted the current file name,
+     /// guaranteeing progress updates and Cancel clicks run between photos on single-threaded hosts.
+     painted_for: Option<usize>,
++    /// When the first photo was ready (ms) and the passes since: see [`SHOW_FIRST_MS`].
++    first_ready: Option<(f64, u32)>,
+ }
+ 
+ enum TaskKind {
+@@ -51,6 +61,16 @@ pub struct ExportTask {
  }
  
  impl ExportTask {
@@ -999,10 +1197,15 @@ index 105bf1d..84224e9 100644
 +        matches!(&self.kind, TaskKind::Stepped(s) if s.requested_for.is_some() && s.painted_for.is_none())
 +    }
 +
++    /// Whether the task `id` is this export and holds the page still while it works: its row shows at once.
++    pub(crate) fn holds_page(&self, id: u64) -> bool {
++        self.guard.id() == id && matches!(&self.kind, TaskKind::Stepped(s) if s.download.is_some())
++    }
++
      /// `{total, done, current}` for `ui.inspect`.
      pub fn status(&self) -> Value {
          let (done, current) = self.progress.lock().map(|g| g.clone()).unwrap_or_default();
-@@ -135,7 +142,8 @@ pub fn start_stepped(
+@@ -135,7 +155,8 @@ pub fn start_stepped(
      if app.export.is_some() {
          return Err("an export is already running".into());
      }
@@ -1012,16 +1215,16 @@ index 105bf1d..84224e9 100644
          return Err("no writer".into());
      }
      let total = items.len();
-@@ -150,7 +158,7 @@ pub fn start_stepped(
+@@ -150,7 +171,7 @@ pub fn start_stepped(
          total,
          progress,
          cancel,
 -        kind: TaskKind::Stepped(Box::new(SteppedExport { stepper, after, requested_for: None, painted_for: None })),
-+        kind: TaskKind::Stepped(Box::new(SteppedExport { stepper, download, after, requested_for: None, painted_for: None })),
++        kind: TaskKind::Stepped(Box::new(SteppedExport { stepper, download, after, requested_for: None, painted_for: None, first_ready: None })),
          guard,
          warning,
      });
-@@ -358,6 +366,7 @@ fn finish_export(
+@@ -358,6 +379,7 @@ fn finish_export(
      r: Result<(Vec<Value>, Option<Value>, bool), String>,
      total: usize,
      warning: Option<String>,
@@ -1029,7 +1232,7 @@ index 105bf1d..84224e9 100644
  ) {
      let cancelled = matches!(&r, Ok((_, _, true)));
      // Failures, Photos refusals or subfolder warnings stay on screen longer so the user can read
-@@ -365,6 +374,7 @@ fn finish_export(
+@@ -365,6 +387,7 @@ fn finish_export(
      let has_failures = matches!(&r, Ok((files, _, _)) if files.iter().any(|f| f.get("error").is_some()));
      let photos_failed = matches!(&r, Ok((_, Some(p), _)) if p.get("error").is_some());
      let warned = r.is_ok() && warning.is_some();
@@ -1037,7 +1240,7 @@ index 105bf1d..84224e9 100644
      let msg = match r {
          Ok((files, photos, _)) => {
              let mut m = export_summary(&files, photos.as_ref(), total, cancelled);
-@@ -374,15 +384,21 @@ fn finish_export(
+@@ -374,15 +397,21 @@ fn finish_export(
                  m += crate::i18n::tr(w);
                  last["warning"] = json!(w);
              }
@@ -1061,7 +1264,7 @@ index 105bf1d..84224e9 100644
      }
  }
  
-@@ -396,8 +412,13 @@ fn set_progress(task: &ExportTask, done: usize, detail: &str) {
+@@ -396,8 +425,13 @@ fn set_progress(task: &ExportTask, done: usize, detail: &str) {
  
  fn finish_stepped(app: &mut LightcraftApp, ctx: &egui::Context, stepped: SteppedExport, total: usize, warning: Option<String>, cancelled: bool) {
      let files = stepped.stepper.finish();
@@ -1076,7 +1279,22 @@ index 105bf1d..84224e9 100644
  }
  
  fn poll_stepped(app: &mut LightcraftApp, ctx: &egui::Context, mut task: ExportTask, mut stepped: Box<SteppedExport>) {
-@@ -459,9 +480,11 @@ fn poll_stepped(app: &mut LightcraftApp, ctx: &egui::Context, mut task: ExportTa
+@@ -449,7 +483,13 @@ fn poll_stepped(app: &mut LightcraftApp, ctx: &egui::Context, mut task: ExportTa
+ 
+     // Step 2: yield one paint frame before running this photo so the activity row updates and a
+     // Cancel click is observed before the synchronous render begins.
+-    if stepped.painted_for != Some(done) {
++    let show_first = done == 0 && stepped.download.is_some() && {
++        let now = crate::monotonic_ms();
++        let (since, passes) = stepped.first_ready.map_or((now, 0), |(since, passes)| (since, passes + 1));
++        stepped.first_ready = Some((since, passes));
++        now - since < SHOW_FIRST_MS || passes < SHOW_FIRST_PASSES
++    };
++    if stepped.painted_for != Some(done) || show_first {
+         set_progress(&task, done, &name);
+         stepped.painted_for = Some(done);
+         task.kind = TaskKind::Stepped(stepped);
+@@ -459,9 +499,11 @@ fn poll_stepped(app: &mut LightcraftApp, ctx: &egui::Context, mut task: ExportTa
      }
  
      // Step 3: export this one photo, then immediately release its original & cached source.
@@ -1091,7 +1309,7 @@ index 105bf1d..84224e9 100644
      };
      if let (Some(path), Some(release)) = (orig_path.as_deref(), app.services.release_original.as_mut()) {
          release(path);
-@@ -473,7 +496,7 @@ fn poll_stepped(app: &mut LightcraftApp, ctx: &egui::Context, mut task: ExportTa
+@@ -473,7 +515,7 @@ fn poll_stepped(app: &mut LightcraftApp, ctx: &egui::Context, mut task: ExportTa
      stepped.painted_for = None;
  
      match step_res {
@@ -1100,7 +1318,7 @@ index 105bf1d..84224e9 100644
          Ok(_) if stepped.stepper.is_done() => finish_stepped(app, ctx, *stepped, total, task.warning, false),
          Ok(_) => {
              let next_done = stepped.stepper.done();
-@@ -491,7 +514,7 @@ pub fn poll(app: &mut LightcraftApp, ctx: &egui::Context) {
+@@ -491,7 +533,7 @@ pub fn poll(app: &mut LightcraftApp, ctx: &egui::Context) {
      let Some(mut task) = app.export.take() else { return };
      match task.kind {
          TaskKind::Worker { rx } => match rx.try_recv() {
@@ -1109,6 +1327,32 @@ index 105bf1d..84224e9 100644
              Err(std::sync::mpsc::TryRecvError::Empty) => {
                  let (done, current) = task.progress.lock().map(|g| g.clone()).unwrap_or_default();
                  task.guard.progress(done as u64, task.total as u64);
+diff --git a/crates/ui-egui/src/i18n.rs b/crates/ui-egui/src/i18n.rs
+index f331580..a402547 100644
+--- a/crates/ui-egui/src/i18n.rs
++++ b/crates/ui-egui/src/i18n.rs
+@@ -228,13 +228,14 @@ pub fn language() -> Locale {
+ 
+ /// Translate known user-facing engine export errors while preserving any `"<file>: "` prefix.
+ pub fn translate_export_error(err: &str) -> String {
+-    let msg = lightcraft_engine::export::WEB_MEMORY_LIMIT_MSG;
+-    let localized = tr("This export needs more memory than LightCraft can use. Choose a smaller size.");
+-    if err == msg {
+-        return localized.to_string();
+-    }
+-    if let Some(prefix) = err.strip_suffix(msg) {
+-        return format!("{prefix}{localized}");
++    use lightcraft_engine::export::{WEB_MEMORY_LIMIT_MSG, WEB_PHOTO_LIMIT_MSG};
++    for (msg, localized) in [
++        (WEB_MEMORY_LIMIT_MSG, tr("This export needs more memory than LightCraft can use. Choose a smaller size.")),
++        (WEB_PHOTO_LIMIT_MSG, tr("This photo is too large for LightCraft to export.")),
++    ] {
++        if let Some(prefix) = err.strip_suffix(msg) {
++            return format!("{prefix}{localized}");
++        }
+     }
+     err.to_string()
+ }
 diff --git a/crates/ui-egui/src/lib.rs b/crates/ui-egui/src/lib.rs
 index accbcf9..22cb1e1 100644
 --- a/crates/ui-egui/src/lib.rs
@@ -1136,6 +1380,19 @@ index accbcf9..22cb1e1 100644
      /// The last slideshow export's end has been told (a toast).
      pub slideshow_export_reported: bool,
      /// The look the loupe shows while the pointer rests on a preset or profile (set by the
+diff --git a/crates/ui-egui/src/panels/activity.rs b/crates/ui-egui/src/panels/activity.rs
+index da53c75..9939e80 100644
+--- a/crates/ui-egui/src/panels/activity.rs
++++ b/crates/ui-egui/src/panels/activity.rs
+@@ -78,7 +78,7 @@ pub fn show(app: &mut LightcraftApp, ctx: &egui::Context) {
+     }
+     // look again soon: a young task becomes due, bars move
+     ctx.request_repaint_after(std::time::Duration::from_millis(100));
+-    let tasks: Vec<&TaskInfo> = all.iter().filter(|t| t.age_ms >= SHOW_AFTER_MS).collect();
++    let tasks: Vec<&TaskInfo> = all.iter().filter(|t| t.age_ms >= SHOW_AFTER_MS || app.export.as_ref().is_some_and(|e| e.holds_page(t.id))).collect();
+     if tasks.is_empty() {
+         return;
+     }
 diff --git a/crates/ui-egui/src/services.rs b/crates/ui-egui/src/services.rs
 index 71bb792..a6d3fbe 100644
 --- a/crates/ui-egui/src/services.rs
