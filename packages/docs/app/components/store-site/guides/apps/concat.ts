@@ -188,7 +188,7 @@ export const concat: AppGuide = {
       caption:
         "We couldn’t find 10 published CapCut projects with their original media and permission to reuse them. We made 10 in CapCut 10.0.0 with our own synthetic footage, sound and music. We fixed the files and checks before opening them in Concat 0.2.14. All 10 opened and kept our edit after we deleted the middle clip, saved and reopened. Seven passed every check. Two editable titles became smaller and heavier, and a hard cut replaced the Right Flick transition. We didn’t test sending projects back to CapCut.",
     },
-    body: "**Check the imported timeline.** In a separate project, Concat kept the two normal-speed clips, title words and music timing. It dropped the clip at double speed, the filter, blur, both transitions, music fades and title styling. We found no way to send an editable timeline back to CapCut.\n\n**Select the individual project folder.** Choosing its parent folder gives an error.",
+    body: "In Concat, choose **File → Open project** and select the project folder itself. Choosing its parent folder gives an error.\n\n**Compare the timeline with CapCut before deleting anything.** Concat kept the normal-speed clips, title words and music timing. We lost a double-speed clip, effects, transitions, music fades, title styling, stickers, rectangular masks and keyframes. If you delete a clip, check for a gap before exporting.",
     evidence: {
       label: "What Concat leaves out on import",
       href: "https://github.com/jub0t/Concat/blob/v0.2.14/src/crates/concat-host/src/capcut.rs#L90-L95",
@@ -215,7 +215,7 @@ export const concat: AppGuide = {
       "Six video excerpts had no audio track and six had silent tracks. The Linux machine had no audio output.",
     ],
     [
-      "In a separate CapCut project with audio in the source clips, Concat exported a 20.28-second MP4 that matched its preview at four points. The double-speed clip was missing. When the source videos had no audio track, the same edit failed to export.\n\nOn Mac, Concat 0.2.14 kept all three speech takes within 0.1 ms of their expected positions with effects off. In a separate single-clip export with Reduce noise on, the audio was 25 ms late throughout. We didn’t isolate the cause or listen to the mix.",
+      "In separate import checks with projects we made in CapCut 10.0.0, Concat 0.2.14 kept clip order and timing. We could still resize and reposition clips after saving and reopening. Deleting the middle clip left a gap. Eight seconds after import, no warning about lost edits was visible. We tested rectangular masks only.\n\nWith audio tracks in the source clips, Concat exported a 20.28-second MP4 that matched its preview at four points. The double-speed clip was missing. With no audio tracks in the source videos, export failed.\n\nOn Mac, Concat 0.2.14 kept all three speech takes within 0.1 ms of their expected positions with effects off. In a separate single-clip export with Reduce noise on, the audio was 25 ms late throughout. We didn’t isolate the cause or listen to the mix.",
     ],
     [
       "On Linux, we checked the controls for titles, stickers and masks against Concat’s published source. Concat confirmed a template save.",

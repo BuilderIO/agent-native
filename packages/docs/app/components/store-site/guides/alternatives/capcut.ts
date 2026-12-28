@@ -484,7 +484,7 @@ export const capcutAlternatives: AlternativesGuide = {
           cells: [
             { status: "partial", text: "7 of 10 passed" },
             { status: "verified", text: "Imports and retimes" },
-            "Choose Open project and select the project folder itself. In a separate project, Concat kept the two normal-speed clips, title words and music timing. It dropped the clip at double speed, the filter, blur, both transitions, music fades and title styling. We found no way to send an editable timeline back to CapCut.",
+            "In Concat, choose File → Open project and select the project folder itself. Compare the timeline with CapCut before deleting anything. Concat kept the normal-speed clips, title words and music timing. We lost a double-speed clip, effects, transitions, music fades, title styling, stickers, rectangular masks and keyframes.",
           ],
         },
         {
