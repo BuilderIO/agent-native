@@ -1856,6 +1856,8 @@ const deDE = {
     alternativeToSince2023:
       "Die Berichte von AlternativeTo stammen aus der Zeit ab 2023.",
     ownVideo: "Gezählt aus Kommentaren unter unserem eigenen Video.",
+    unknownPlatform:
+      "Bei den meisten dieser Berichte wissen wir nicht, von welchem System sie stammen, und wir haben keine bestätigten Berichte vom Mac gefunden.",
     trackerVerdicts:
       "Die meisten dieser Berichte stammen aus dem eigenen GitHub-Tracker des Projekts, an den sich Menschen vor allem mit Problemen wenden. Absturz- und Fehlermeldungen ohne Gesamturteil werden nicht gezählt.",
     trackerEarly:
@@ -4864,6 +4866,8 @@ const deDE = {
       "{{passed}} von {{total}} Aufgaben behielten das richtige Fälligkeitsdatum",
     folderCopyCount:
       "{{passed}} von {{total}} Ordnerkopien stimmten mit denen von Finder überein",
+    folderZipCount:
+      "{{passed}} von {{total}} Ordnerkopien und ZIP-Vorgängen wie im Finder",
     saveProjectCount: "{{passed}} von {{total}} Projekten, nur Speichertreue",
     openFormatCount:
       "{{passed}} von {{total}} · nur Öffnen von {{format}}-Dateien",

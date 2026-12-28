@@ -2353,9 +2353,10 @@ it.each(DOCS_LOCALES)(
     const guide = alternatives.find((g) => g.slug === "finder");
     assert(guide);
     const scores = guideScores(guide);
-    for (const [id, passed] of [
-      ["rustyfiles", "10"],
-      ["mucommander", "0"],
+    // oracle-change: RustyFiles' count now includes making and unpacking a ZIP, which lost a link.
+    for (const [id, passed, total, key] of [
+      ["rustyfiles", "10", "12", "folderZipCount"],
+      ["mucommander", "0", "10", "folderCopyCount"],
     ] as const) {
       const app = [
         ...guide.apps,
@@ -2374,9 +2375,9 @@ it.each(DOCS_LOCALES)(
       const products = [product];
       const messages = await loadDocsMessages(locale);
       assert(messages);
-      const expected = messages.grades.folderCopyCount
+      const expected = messages.grades[key]
         .replace("{{passed}}", passed)
-        .replace("{{total}}", "10");
+        .replace("{{total}}", total);
       const panel = gradePanels({ product, products }).find(
         (p) => p.label === "Compatibility",
       )?.panel;

@@ -1665,6 +1665,8 @@ const zhCN = {
     macLaunch: "两条负面反馈都来自在 Mac 上打不开它的用户（macOS Sequoia）。",
     alternativeToSince2023: "它在 AlternativeTo 上的反馈来自 2023 年及以后。",
     ownVideo: "根据我们自己视频下的评论统计。",
+    unknownPlatform:
+      "这些反馈大多无法判断来自哪个系统，我们也没有找到经核实的 Mac 反馈。",
     trackerVerdicts:
       "这些反馈大多来自项目自己的 GitHub 问题跟踪器，人们去那里通常是因为遇到了问题。没有整体评价的崩溃和缺陷报告不计入。",
     trackerEarly:
@@ -4543,6 +4545,8 @@ const zhCN = {
     fileCount: "{{total}} 个文件中有 {{passed}} 个通过",
     dueDateCount: "{{total}} 个任务中有 {{passed}} 个保留了正确的截止日期",
     folderCopyCount: "{{total}} 个文件夹副本中有 {{passed}} 个与访达的副本一致",
+    folderZipCount:
+      "{{total}} 项文件夹拷贝和 ZIP 操作中有 {{passed}} 项与访达一致",
     saveProjectCount: "{{passed}}/{{total}} 个项目，仅测保存保真度",
     openFormatCount: "{{passed}}/{{total}} · 仅测打开 {{format}} 文件",
     otherFormatCount: "{{passed}}/{{total}} 个不同的 {{format}} 文件，仅测打开",

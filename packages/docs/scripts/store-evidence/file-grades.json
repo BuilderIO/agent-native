@@ -7,9 +7,16 @@
       "RustyFiles": 10,
       "muCommander": 0
     },
+    "totals": { "RustyFiles": 12 },
+    "sampleLabels": {
+      "RustyFiles": "folder copies and ZIP jobs matched Finder"
+    },
+    "labels": {
+      "RustyFiles": "Folder copies and ZIP jobs that matched Finder"
+    },
     "note": "Checked on copies of 10 folders with tags, comments, links, a Finder alias and an app bundle.",
     "notes": {
-      "RustyFiles": "In all 10 folders we copied, RustyFiles matched Finder on contents, names, dates, permissions, tags, comments, link and alias targets, and app bundles.",
+      "RustyFiles": "In all 10 folders we copied, RustyFiles matched Finder on contents, names, dates, permissions, tags, comments, link and alias targets, and app bundles. Making a ZIP and unpacking one both lost a link and the mark that lets a file run, so those two jobs didn’t match.",
       "muCommander": "muCommander 1.6.2 finished all 10 copies from the read-only disk image. It kept the files and folder structure, but none of the 10 copies matched Finder’s. Every copy lost a tag and a Finder comment, changed file permissions and changed the symbolic link’s modification date."
     }
   },

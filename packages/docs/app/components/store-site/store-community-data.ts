@@ -158,6 +158,8 @@ export const reportNotes = {
     "Both negative reports are from people whose Mac couldn’t open it (macOS Sequoia).",
   alternativeToSince2023: "Its AlternativeTo reports are from 2023 on.",
   ownVideo: "Counted from comments on our own video.",
+  unknownPlatform:
+    "We can’t tell which system most of these reports came from, and we found no verified Mac reports.",
   trackerVerdicts:
     "Most of these reports come from the project’s own GitHub tracker, where people mostly go with problems. Crash and bug reports with no overall verdict aren’t counted.",
   trackerEarly:

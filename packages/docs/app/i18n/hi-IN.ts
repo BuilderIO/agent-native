@@ -1763,6 +1763,8 @@ const hiIN = {
       "दोनों नकारात्मक रिपोर्टें ऐसे लोगों की हैं जिनका Mac इसे खोल नहीं पाया (macOS Sequoia)।",
     alternativeToSince2023: "इसकी AlternativeTo रिपोर्टें 2023 या उसके बाद की हैं।",
     ownVideo: "हमारे अपने वीडियो पर आई टिप्पणियों से गिना गया।",
+    unknownPlatform:
+      "हम नहीं बता सकते कि इनमें से ज़्यादातर रिपोर्ट किस सिस्टम से आई हैं, और हमें Mac की कोई सत्यापित रिपोर्ट नहीं मिली।",
     trackerVerdicts:
       "इनमें से ज़्यादातर रिपोर्ट प्रोजेक्ट के अपने GitHub ट्रैकर से हैं, जहाँ लोग ज़्यादातर समस्याएँ लेकर जाते हैं। कुल राय के बिना लिखी क्रैश और बग रिपोर्ट नहीं गिनी जातीं।",
     trackerEarly:
@@ -4708,6 +4710,8 @@ const hiIN = {
     dueDateCount: "{{total}} में से {{passed}} कामों की नियत तारीख सही रही",
     folderCopyCount:
       "फ़ोल्डर की {{total}} में से {{passed}} कॉपियाँ Finder की कॉपियों से मेल खाईं",
+    folderZipCount:
+      "{{total}} में से {{passed}} फ़ोल्डर कॉपी और ZIP काम Finder से मेल खाए",
     saveProjectCount: "{{total}} में से {{passed}} प्रोजेक्ट, केवल सेव सटीकता",
     openFormatCount: "{{total}} में से {{passed}} · केवल {{format}} फ़ाइलें खोलना",
     otherFormatCount:
