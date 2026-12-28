@@ -1711,6 +1711,22 @@
     "app:kdenlive:features.2": {
       "h": "39e62054e902",
       "t": "أضف الترجمات"
+    },
+    "app:anarlog:overview": {
+      "h": "2a38be3d3018",
+      "t": "دوّن الملاحظات إلى جانب نص الاجتماع على جهاز Mac بشريحة Apple silicon يعمل بنظام macOS 26 أو أحدث."
+    },
+    "app:anarlog:features.0": {
+      "h": "f775ebad5697",
+      "t": "اكتب الملاحظات أثناء التسجيل"
+    },
+    "app:anarlog:features.1": {
+      "h": "bc649e1cf2b3",
+      "t": "اقرأ النص المنسوخ"
+    },
+    "app:anarlog:features.2": {
+      "h": "2b49de5edeff",
+      "t": "لخّص الاجتماع"
     }
   }
 }

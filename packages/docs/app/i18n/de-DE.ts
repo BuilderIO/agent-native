@@ -1617,6 +1617,8 @@ const deDE = {
       presenton:
         "Entwirf Folien von Hand oder mit einem KI-Modell deiner Wahl.",
 
+      anarlog:
+        "Erstelle Besprechungsnotizen und transkribiere Sprache auf einem Mac mit Apple Silicon ab macOS 26.",
       kdenlive:
         "Bearbeite Videos auf einer Mehrspur-Zeitleiste auf einem Mac mit Apple Silicon.",
       audacity:
