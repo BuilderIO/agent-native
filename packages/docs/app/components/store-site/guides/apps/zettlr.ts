@@ -223,7 +223,7 @@ export const zettlr: AppGuide = {
   ],
   method: [
     [
-      "We used Zettlr 4.11.1 in December 2026, on a Mac and on Linux (Debian 13). On the Mac we opened a guide in four chapters, searched it and looked at the export window. On Linux, 3 of 18 files passed in Zettlr; Typora itself got 7 of them right.",
+      "We used Zettlr 4.11.1 in December 2026, on a Mac and on Linux (Debian 13). Zettlr 4.11.1 on Mac exported four chapters in order to one HTML file without an account. Two citation keys became (Nair 2025) and (Park 2024), with both sources in the bibliography. We wrote the library file by hand in Zotero’s CSL JSON format. We didn’t export it from Zotero. On Linux, 3 of 18 files passed in Zettlr; Typora itself got 7 of them right.",
     ],
     [
       "On Linux we wrote four short chapters, edited a table, cited books from a small file we made, and linked notes. We also tried a footnote, a formula, a diagram, the outline, two looks and the daily word count. The rest of the feature table comes from each app’s guides or code. We also forced Zettlr to quit twice. For the file check, we added two words to a heading in each of 20 public Markdown files, saved each one and compared the text by script. We didn’t edit the tables in those files. We edited 20 files but count 18. Two are Chinese and Arabic translations of another one, an introduction to Vue. One of the 18 is only a short footnote sample. A file passed if it looked right in Zettlr and the saved copy opened in Typora with our edit in place and no new problems. We also opened each original in Typora 1.14.18’s free trial on a Mac, changed its first heading, saved it and opened it again. We counted visible faults such as missing or wrong text, tables, links and code, even when Typora shows the same ones. We didn’t count things like differences in fonts, colors or spacing, pictures that weren’t supplied with the file or couldn’t load online, picture settings such as {width=200px}, or website-specific marks such as ::: boxes, which GitHub also shows as plain text. AI models judged our screenshots. We settled how to treat those pictures, settings and marks after the first round, then had other AI models judge the affected file again in Typora, without seeing the earlier results. In Zettlr, that file failed because HTML showed as text, so we didn’t judge it again. For the copy saved by Zettlr and opened again in Typora, we counted only what had changed. Linux can behave differently from a Mac, above all when Zettlr quits or another program changes a file.",
@@ -300,9 +300,9 @@ export const zettlr: AppGuide = {
   ],
   notes: {
     citations:
-      "In Zettlr, you first save your Zotero library to a file. Typora has nothing built in. A free add-on called typora-plugin-zotero is designed to connect Typora to Zotero. It needs a separate plugin system and a Zotero plugin called Better BibTeX, both set up by hand. We haven’t tried it.",
+      "In Zettlr, choose a CSL JSON library under Settings > Citations to include citations and a bibliography in your export. Typora has nothing built in. A free add-on called typora-plugin-zotero is designed to connect Typora to Zotero. It needs a separate plugin system and a Zotero plugin called Better BibTeX, both set up by hand. We haven’t tried it.",
     "one-document":
-      "In Zettlr, a folder can become one project. People have asked for this in Typora, and the request is still open.",
+      "In Zettlr, choose Enable Project for the folder, put the chapters in order and choose a format under Profiles. Export the project for one document. File > Export saves only the current chapter. People have asked for this in Typora, and the request is still open.",
     "daily-count":
       "Typora counts the words in a document. There is no daily total in Typora itself. Its makers’ Writing Stats add-on counts the words you write each day, but it needs the Typora 2.0 beta.",
     "export-word":
