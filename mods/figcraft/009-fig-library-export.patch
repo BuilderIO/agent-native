@@ -1,8 +1,42 @@
 diff --git a/crates/format/src/fig/export.rs b/crates/format/src/fig/export.rs
-index 59aa42ab8..38807bc91 100644
+index 59aa42a..a39ab17 100644
 --- a/crates/format/src/fig/export.rs
 +++ b/crates/format/src/fig/export.rs
-@@ -300,6 +300,9 @@ fn collect_emitted_nodes(doc: &Document, exp: &Exporter<'_>) -> (BTreeSet<NodeId
+@@ -255,23 +255,22 @@ fn collect_style_images(doc: &Document, out: &mut BTreeSet<String>) {
+     }
+ }
+ 
+-fn count_clipped_subtree(doc: &Document, root: NodeId, visited: &mut BTreeSet<NodeId>) -> usize {
++fn count_clipped_subtree(doc: &Document, exp: &Exporter<'_>, root: NodeId, visited: &mut BTreeSet<NodeId>) -> usize {
+     let mut count = 1usize;
+-    let mut stack: Vec<NodeId> = doc.node(root).map(|n| n.children.clone()).unwrap_or_default();
++    let mut stack: Vec<NodeId> = doc
++        .node(root)
++        .filter(|n| !exp.is_mirrored_instance(n))
++        .map(|n| n.children.iter().copied().filter(|&c| exp.should_include_child(root, c)).collect())
++        .unwrap_or_default();
+     while let Some(cid) = stack.pop() {
+         if !visited.insert(cid) {
+             continue;
+         }
+         count += 1;
+-        if let Some(cn) = doc.node(cid) {
+-            let mirrored = matches!(
+-                &cn.kind,
+-                NodeKind::Instance { component, .. }
+-                    if doc.node(*component).is_some_and(|c| matches!(c.kind, NodeKind::Component { .. }))
+-            );
+-            if !mirrored {
+-                stack.extend(cn.children.iter().copied());
+-            }
++        if let Some(cn) = doc.node(cid)
++            && !exp.is_mirrored_instance(cn)
++        {
++            stack.extend(cn.children.iter().copied().filter(|&c| exp.should_include_child(cid, c)));
+         }
+     }
+     count
+@@ -300,6 +299,9 @@ fn collect_emitted_nodes(doc: &Document, exp: &Exporter<'_>) -> (BTreeSet<NodeId
      let mut exported_images = BTreeSet::new();
      let mut omitted_layers = 0usize;
      let mut stack: Vec<(NodeId, usize)> = Vec::new();
@@ -12,10 +46,88 @@ index 59aa42ab8..38807bc91 100644
      for info in exp.slot_frames.values() {
          for &c in info.content.iter().rev() {
              stack.push((c, 1));
-@@ -667,6 +670,10 @@ struct Exporter<'d> {
+@@ -314,28 +316,20 @@ fn collect_emitted_nodes(doc: &Document, exp: &Exporter<'_>) -> (BTreeSet<NodeId
+             continue;
+         }
+         let Some(n) = doc.node(id) else { continue };
+-        let has_assigned_main = matches!(
+-            &n.kind,
+-            NodeKind::Instance { component, .. }
+-                if exp.ids.contains_key(component)
+-                    && doc.node(*component).is_some_and(|c| matches!(c.kind, NodeKind::Component { .. }))
+-        );
+-        let mirrored_in_assign = matches!(
+-            &n.kind,
+-            NodeKind::Instance { component, .. }
+-                if doc.node(*component).is_some_and(|c| matches!(c.kind, NodeKind::Component { .. }))
+-        );
++        let mirrored = exp.is_mirrored_instance(n);
+         if depth > MAX_DEPTH || !exp.ids.contains_key(&id) {
+-            omitted_layers += count_clipped_subtree(doc, id, &mut visited);
++            omitted_layers += count_clipped_subtree(doc, exp, id, &mut visited);
+             continue;
+         }
+         emitted.insert(id);
+         figcraft_doc::node_images(n, &mut exported_images);
+-        if has_assigned_main {
++        if mirrored {
+             collect_override_images(doc, exp, n, &mut exported_images);
+-        } else if !mirrored_in_assign {
++        } else {
+             for &c in n.children.iter().rev() {
+-                stack.push((c, depth + 1));
++                if exp.should_include_child(id, c) {
++                    stack.push((c, depth + 1));
++                }
+             }
+         }
+     }
+@@ -343,9 +337,12 @@ fn collect_emitted_nodes(doc: &Document, exp: &Exporter<'_>) -> (BTreeSet<NodeId
+     (emitted, exported_images, omitted_layers)
+ }
+ 
+-fn count_omitted_images(doc: &Document, exported: &BTreeSet<String>) -> usize {
++fn count_omitted_images(doc: &Document, exp: &Exporter<'_>, exported: &BTreeSet<String>) -> usize {
+     let mut used = BTreeSet::new();
+     for n in doc.nodes() {
++        if exp.is_pruned_library_node(n.id) {
++            continue;
++        }
+         figcraft_doc::node_images(n, &mut used);
+     }
+     collect_style_images(doc, &mut used);
+@@ -374,6 +371,9 @@ pub fn preflight_export_loss(doc: &Document) -> FigExportLoss {
+     let mut downgraded_instances = 0usize;
+ 
+     for n in doc.nodes() {
++        if exp.is_pruned_library_node(n.id) {
++            continue;
++        }
+         match &n.kind {
+             NodeKind::Component { .. } => {
+                 if !emitted.contains(&n.id) {
+@@ -396,7 +396,7 @@ pub fn preflight_export_loss(doc: &Document) -> FigExportLoss {
+         }
+     }
+ 
+-    let omitted_images = count_omitted_images(doc, &exported_images);
++    let omitted_images = count_omitted_images(doc, &exp, &exported_images);
+ 
+     FigExportLoss { omitted_components, omitted_component_sets, downgraded_instances, omitted_images, omitted_layers }
+ }
+@@ -667,6 +667,19 @@ struct Exporter<'d> {
      set_ids: BTreeMap<&'d str, u32>,
      var_ids: BTreeMap<&'d str, u32>,
      mode_ids: BTreeMap<(&'d str, &'d str), u32>,
++    /// All nodes stored inside the hidden library store (used to distinguish intentionally pruned
++    /// unused library entries from omitted page content).
++    library_store_nodes: BTreeSet<NodeId>,
++    /// Nodes inside the hidden library store reachable from the document's pages (and their
++    /// ancestor containers up to the store root).
++    library_allowed: BTreeSet<NodeId>,
++    /// Containers inside the hidden library store whose children must be filtered by `library_allowed`
++    /// so deleted/unused sibling components or variants are never written.
++    pruned_library_containers: BTreeSet<NodeId>,
 +    /// Library-store roots emitted onto the hidden internal canvas so instances keep their mains.
 +    library_roots: Vec<NodeId>,
 +    /// Optional single bare wrapper from the library store whose `var_modes` belong on the internal canvas.
@@ -23,16 +135,50 @@ index 59aa42ab8..38807bc91 100644
      visited: BTreeSet<NodeId>,
      warnings: Vec<String>,
  }
-@@ -709,6 +716,8 @@ impl<'d> Exporter<'d> {
+@@ -709,11 +722,42 @@ impl<'d> Exporter<'d> {
              set_ids: BTreeMap::new(),
              var_ids: BTreeMap::new(),
              mode_ids: BTreeMap::new(),
++            library_store_nodes: BTreeSet::new(),
++            library_allowed: BTreeSet::new(),
++            pruned_library_containers: BTreeSet::new(),
 +            library_roots: Vec::new(),
 +            library_modes: None,
              visited: BTreeSet::new(),
              warnings: Vec::new(),
          }
-@@ -909,9 +918,16 @@ mod preflight_tests {
+     }
+ 
++    /// Whether `n` is an instance whose main component is present in `self.ids` and will be
++    /// mirrored rather than written out as a fallback frame with its own children.
++    /// Shared across `assign`, `emit`/`layer`, and `preflight_export_loss` so export and preflight
++    /// always agree on fallback frames.
++    pub(super) fn is_mirrored_instance(&self, n: &Node) -> bool {
++        matches!(
++            &n.kind,
++            NodeKind::Instance { component, .. }
++                if self.ids.contains_key(component)
++                    && self.doc.node(*component).is_some_and(|c| matches!(c.kind, NodeKind::Component { .. }))
++        )
++    }
++
++    /// Whether child `child_id` of `parent_id` should be assigned and emitted.
++    /// Containers inside the hidden library store only emit reachable components/variants; all
++    /// page nodes and layers inside reachable components are always included.
++    pub(super) fn should_include_child(&self, parent_id: NodeId, child_id: NodeId) -> bool {
++        !self.pruned_library_containers.contains(&parent_id) || self.library_allowed.contains(&child_id)
++    }
++
++    /// Whether `id` lives inside the hidden library store and is intentionally pruned because no
++    /// page references it (directly or through other components).
++    pub(super) fn is_pruned_library_node(&self, id: NodeId) -> bool {
++        self.library_store_nodes.contains(&id) && !self.library_allowed.contains(&id)
++    }
++
+     fn warn(&mut self, w: &str) {
+         if !self.warnings.iter().any(|x| x == w) {
+             self.warnings.push(w.to_string());
+@@ -909,9 +953,16 @@ mod preflight_tests {
          }
          insert_node(&mut doc, page, "Inst", NodeKind::Instance { component: comp, props: BTreeMap::new() });
          let loss = preflight_export_loss(&doc);
@@ -52,59 +198,208 @@ index 59aa42ab8..38807bc91 100644
      }
  
      #[test]
-@@ -968,17 +984,11 @@ mod preflight_tests {
+@@ -968,17 +1019,60 @@ mod preflight_tests {
          let loss = preflight_export_loss(&doc);
          assert!(!loss.has_loss(), "instance image override and slot image must not trigger false warning: {loss:?}");
  
 -        let store = doc.ensure_library_store();
 -        let lib_comp = insert_node(
--            &mut doc,
--            store,
--            "LibChip",
--            NodeKind::Component { description: String::new(), props: BTreeMap::new(), prop_order: Vec::new() },
--        );
--        insert_node(&mut doc, slot_mirror, "ChipInSlot", NodeKind::Instance { component: lib_comp, props: BTreeMap::new() });
 +        // Place a dangling instance (missing component) inside slot content -> must detect downgrade!
 +        let missing_comp = doc.alloc_id();
 +        insert_node(&mut doc, slot_mirror, "ChipInSlot", NodeKind::Instance { component: missing_comp, props: BTreeMap::new() });
++
++        let loss2 = preflight_export_loss(&doc);
++        assert_eq!(loss2.downgraded_instances, 1, "dangling instance inside slot content must be reported as downgraded");
++    }
++
++    #[test]
++    fn fallback_frame_instance_preflight_matches_export_for_images_and_nested_losses() {
++        let mut doc = Document::new("FallbackParity");
++        let page = doc.pages[0];
++
++        // Component exists in the document (inside the hidden library store), AND is unreachable
++        // from pages except we place an instance whose component is NOT assigned in exp.ids:
++        // create an unreferenced detached component outside pages and library store so it has no
++        // GUID in exp.ids, while doc.node(detached_comp) IS Some(Component).
++        let detached_page = doc.add_page("DetachedPage");
++        let detached_comp = insert_node(
+             &mut doc,
+-            store,
+-            "LibChip",
++            detached_page,
++            "DetachedComp",
+             NodeKind::Component { description: String::new(), props: BTreeMap::new(), prop_order: Vec::new() },
+         );
+-        insert_node(&mut doc, slot_mirror, "ChipInSlot", NodeKind::Instance { component: lib_comp, props: BTreeMap::new() });
++        // Remove detached_page from doc.pages so detached_comp still exists in doc.node()
++        // but is unassigned in exp.ids (the exact fallback-to-frame case where assign() and
++        // collect_emitted_nodes() previously disagreed).
++        doc.pages.retain(|&p| p != detached_page);
  
-         let loss2 = preflight_export_loss(&doc);
+-        let loss2 = preflight_export_loss(&doc);
 -        assert_eq!(loss2.omitted_components, 1);
 -        assert_eq!(loss2.downgraded_instances, 1, "library component instance inside slot content must be reported as downgraded");
-+        assert_eq!(loss2.downgraded_instances, 1, "dangling instance inside slot content must be reported as downgraded");
++        let mut rgba = image::RgbaImage::new(2, 2);
++        for px in rgba.pixels_mut() {
++            *px = image::Rgba([20, 140, 220, 255]);
++        }
++        let mut png = Vec::new();
++        image::DynamicImage::ImageRgba8(rgba).write_to(&mut std::io::Cursor::new(&mut png), image::ImageFormat::Png).unwrap();
++        let img_key = crate::image_hash(&png);
++        doc.images.insert(img_key.clone(), ImageData::new(Arc::new(png), 2, 2));
++
++        // Instance of detached_comp on page -> falls back to a frame whose children ARE written.
++        let fallback_inst = insert_node(&mut doc, page, "FallbackCard", NodeKind::Instance { component: detached_comp, props: BTreeMap::new() });
++        // Child photo inside the fallback frame: MUST be written (not reported as an omitted image!).
++        let photo = insert_node(&mut doc, fallback_inst, "Photo", NodeKind::Rectangle);
++        doc.node_mut(photo).unwrap().fills.push(Paint::image(img_key.clone(), ImageScaleMode::Fill));
++        // Nested dangling instance inside the fallback frame: MUST be detected as a second downgraded instance!
++        let missing_inner = doc.alloc_id();
++        insert_node(&mut doc, fallback_inst, "NestedMissing", NodeKind::Instance { component: missing_inner, props: BTreeMap::new() });
++
++        let loss = preflight_export_loss(&doc);
++        assert_eq!(loss.omitted_images, 0, "image inside fallback-frame instance is exported and must not be reported lost: {loss:?}");
++        assert_eq!(loss.downgraded_instances, 2, "both outer fallback instance and nested missing instance must be counted: {loss:?}");
++
++        // Verify the actual exported .fig really embeds the fallback-frame child image on reopen.
++        let (bytes, _) = export(&doc, None).unwrap();
++        let (reopened, _) = crate::fig::import(&bytes, "FallbackReopen").unwrap();
++        assert!(reopened.images.contains_key(&img_key), "fallback-frame child image must actually exist in exported .fig");
      }
  }
 diff --git a/crates/format/src/fig/export/assets.rs b/crates/format/src/fig/export/assets.rs
-index 5aab74452..221e3d300 100644
+index 5aab744..758b804 100644
 --- a/crates/format/src/fig/export/assets.rs
 +++ b/crates/format/src/fig/export/assets.rs
-@@ -7,21 +7,62 @@ use super::{
+@@ -7,21 +7,162 @@ use super::{
  impl<'d> Exporter<'d> {
      /// GUIDs for every layer (pages first, then depth-first), component property definitions,
      /// flow starting points and overlay settings, before anything refers to them.
 -    pub(super) fn assign(&mut self) {
-+    /// Collect top-level nodes from the hidden library store so imported and native library
-+    /// components serialize onto the internal canvas instead of being dropped.
++    /// Collect only the library-store components (and their ancestor containers) reachable from the
++    /// document's visible pages, directly or transitively through other components. Unused or
++    /// deleted library components (with their names, texts, and images) are never written.
 +    fn collect_library_roots(&mut self) {
 +        let doc = self.doc;
 +        let Some(store_id) = doc.library_store() else { return };
 +        let Some(store) = doc.node(store_id) else { return };
++
++        // 1. Index every node currently residing inside the hidden library store.
++        let mut store_stack = vec![store_id];
++        while let Some(id) = store_stack.pop() {
++            if !self.library_store_nodes.insert(id) {
++                continue;
++            }
++            if let Some(n) = doc.node(id) {
++                store_stack.extend(n.children.iter().copied());
++            }
++        }
++
++        // 2. Walk from every visible page and follow references into the library store:
++        //    - Instance.component
++        //    - INSTANCE_SWAP property assignments in Instance.props
++        //    - PropDef::InstanceSwap default component on reachable Component definitions
++        //    - Node.source links pointing into a library component
++        let mut visited: std::collections::BTreeSet<NodeId> = std::collections::BTreeSet::new();
++        let mut reachable_mains: std::collections::BTreeSet<NodeId> = std::collections::BTreeSet::new();
++        let mut queue: Vec<NodeId> = doc.pages.clone();
++
++        let enclosing_store_component = |target: NodeId| -> Option<NodeId> {
++            if !self.library_store_nodes.contains(&target) {
++                return None;
++            }
++            if doc.node(target).is_some_and(|n| matches!(n.kind, NodeKind::Component { .. })) {
++                return Some(target);
++            }
++            doc.ancestors(target)
++                .into_iter()
++                .take_while(|a| *a != store_id)
++                .find(|a| self.library_store_nodes.contains(a) && doc.node(*a).is_some_and(|n| matches!(n.kind, NodeKind::Component { .. })))
++        };
++
++        while let Some(id) = queue.pop() {
++            if !visited.insert(id) {
++                continue;
++            }
++            let Some(n) = doc.node(id) else { continue };
++            let mut mark_target = |target: NodeId, q: &mut Vec<NodeId>| {
++                if let Some(comp) = enclosing_store_component(target)
++                    && reachable_mains.insert(comp)
++                {
++                    q.push(comp);
++                }
++            };
++            match &n.kind {
++                NodeKind::Instance { component, props } => {
++                    mark_target(*component, &mut queue);
++                    for v in props.values() {
++                        if let Some(swap_id) = v.as_u64().map(NodeId) {
++                            mark_target(swap_id, &mut queue);
++                        }
++                    }
++                }
++                NodeKind::Component { props, .. } => {
++                    for d in props.values() {
++                        if let figcraft_doc::PropDef::InstanceSwap { default, .. } = d {
++                            mark_target(*default, &mut queue);
++                        }
++                    }
++                }
++                _ => {}
++            }
++            if let Some(src) = n.source {
++                mark_target(src, &mut queue);
++            }
++            queue.extend(n.children.iter().copied());
++        }
++
++        if reachable_mains.is_empty() {
++            return;
++        }
++
++        // 3. Allow every reachable library component and its full subtree, plus ancestor containers
++        //    (such as ComponentSets and wrapper frames) marked for child filtering so unused
++        //    sibling components or variants are excluded.
++        let mut subtree_stack: Vec<NodeId> = reachable_mains.iter().copied().collect();
++        while let Some(id) = subtree_stack.pop() {
++            if !self.library_allowed.insert(id) {
++                continue;
++            }
++            if let Some(n) = doc.node(id) {
++                subtree_stack.extend(n.children.iter().copied());
++            }
++        }
++        for &main_id in &reachable_mains {
++            for anc in doc.ancestors(main_id) {
++                if anc == store_id {
++                    break;
++                }
++                if self.library_store_nodes.contains(&anc) {
++                    self.library_allowed.insert(anc);
++                    if !reachable_mains.contains(&anc) {
++                        self.pruned_library_containers.insert(anc);
++                    }
++                }
++            }
++        }
++
++        // 4. Collect filtered library roots, unwrapping bare internal-canvas wrapper frames.
 +        if store.children.len() == 1
 +            && let Some(wrapper) = doc.node(store.children[0])
 +            && is_bare_internal_wrapper(wrapper, true)
 +        {
-+            if !wrapper.var_modes.is_empty() {
++            self.library_roots.extend(wrapper.children.iter().copied().filter(|id| self.library_allowed.contains(id)));
++            if !self.library_roots.is_empty() && !wrapper.var_modes.is_empty() {
 +                self.library_modes = Some(wrapper.id);
 +            }
-+            self.library_roots.extend(wrapper.children.iter().copied());
 +            return;
 +        }
 +        for &child in &store.children {
 +            if let Some(wrapper) = doc.node(child)
 +                && is_bare_internal_wrapper(wrapper, false)
 +            {
-+                self.library_roots.extend(wrapper.children.iter().copied());
-+            } else {
++                self.library_roots.extend(wrapper.children.iter().copied().filter(|id| self.library_allowed.contains(id)));
++            } else if self.library_allowed.contains(&child) {
 +                self.library_roots.push(child);
 +            }
 +        }
@@ -134,22 +429,20 @@ index 5aab74452..221e3d300 100644
 +            // children are not assigned GUIDs. Defer that decision until all pages and library
 +            // roots have been assigned so fallback-to-frame instances still preserve their children.
 +            match &n.kind {
-+                NodeKind::Instance { component, .. } => {
++                NodeKind::Instance { .. } => {
 +                    if descend_instances {
-+                        let mirrored =
-+                            self.ids.contains_key(component) && doc.node(*component).is_some_and(|c| matches!(c.kind, NodeKind::Component { .. }));
-+                        if !mirrored {
-+                            stack.extend(n.children.iter().rev());
++                        if !self.is_mirrored_instance(n) {
++                            stack.extend(n.children.iter().rev().copied().filter(|&c| self.should_include_child(id, c)));
 +                        }
 +                    } else {
 +                        deferred_instances.push(id);
 +                    }
 +                }
-+                _ => stack.extend(n.children.iter().rev()),
++                _ => stack.extend(n.children.iter().rev().copied().filter(|&c| self.should_include_child(id, c))),
              }
              match &n.kind {
                  NodeKind::Component { props, .. } => {
-@@ -73,6 +114,30 @@ impl<'d> Exporter<'d> {
+@@ -73,6 +214,27 @@ impl<'d> Exporter<'d> {
                  }
              }
          }
@@ -166,11 +459,8 @@ index 5aab74452..221e3d300 100644
 +        if self.assign_walk(&mut stack, &mut deferred_instances, false) {
 +            for inst_id in deferred_instances {
 +                let Some(n) = doc.node(inst_id) else { continue };
-+                let NodeKind::Instance { component, .. } = &n.kind else { continue };
-+                let mirrored =
-+                    self.ids.contains_key(component) && doc.node(*component).is_some_and(|c| matches!(c.kind, NodeKind::Component { .. }));
-+                if !mirrored {
-+                    stack.extend(n.children.iter().rev().copied());
++                if !self.is_mirrored_instance(n) {
++                    stack.extend(n.children.iter().rev().copied().filter(|&c| self.should_include_child(inst_id, c)));
 +                    if !self.assign_walk(&mut stack, &mut Vec::new(), true) {
 +                        break;
 +                    }
@@ -180,7 +470,7 @@ index 5aab74452..221e3d300 100644
          self.next_layer = u32::try_from(self.ids.len()).unwrap_or(u32::MAX);
          // An instance's own slot content is a private frame on the hidden page, named by the
          // instance's SLOT property assignment. Reserve GUIDs for that frame and for the layers
-@@ -92,6 +157,9 @@ impl<'d> Exporter<'d> {
+@@ -92,6 +254,9 @@ impl<'d> Exporter<'d> {
                  continue;
              };
              let Some(NodeKind::Instance { component, .. }) = doc.node(inst).map(|x| &x.kind) else { continue };
@@ -190,7 +480,7 @@ index 5aab74452..221e3d300 100644
              let Some(def) = self.def_for(*component, &prop, "SLOT") else {
                  self.warn("slot content without a matching slot property was left out");
                  continue;
-@@ -144,7 +212,7 @@ impl<'d> Exporter<'d> {
+@@ -144,7 +309,7 @@ impl<'d> Exporter<'d> {
      /// collections and the variables, each a node of its own.
      pub(super) fn assets(&mut self, pages: usize) {
          let doc = self.doc;
@@ -199,7 +489,7 @@ index 5aab74452..221e3d300 100644
              return;
          }
          let page = self.next_layer.saturating_add(1);
-@@ -157,6 +225,9 @@ impl<'d> Exporter<'d> {
+@@ -157,6 +322,9 @@ impl<'d> Exporter<'d> {
          ];
          f.extend(root_fields().into_iter().map(|(k, v)| if k == "visible" { (k, b(false)) } else { (k, v) }));
          f.push(("internalOnly", b(true)));
@@ -209,7 +499,7 @@ index 5aab74452..221e3d300 100644
          self.nodes.push(o(f));
          let mut index = 0usize;
          let mut head = |local: u32, ty: &'static str, name: &str| -> Fields {
-@@ -313,6 +384,14 @@ impl<'d> Exporter<'d> {
+@@ -313,6 +481,14 @@ impl<'d> Exporter<'d> {
                  self.emit(*c, frame_guid.clone(), i, parent, 1);
              }
          }
@@ -224,7 +514,7 @@ index 5aab74452..221e3d300 100644
      }
  
      /// A reference to variable `var` (a stored id: no name stands in for it, #1613) as variable data.
-@@ -474,3 +553,30 @@ impl<'d> Exporter<'d> {
+@@ -474,3 +650,30 @@ impl<'d> Exporter<'d> {
          Some(o(vec![("variableData", data), ("variableField", e("VARIANT_PROPERTIES"))]))
      }
  }
@@ -256,10 +546,27 @@ index 5aab74452..221e3d300 100644
 +        && (allow_var_modes || n.var_modes.is_empty())
 +}
 diff --git a/crates/format/src/fig/export/component.rs b/crates/format/src/fig/export/component.rs
-index f15ac7e11..97b3a891f 100644
+index f15ac7e..5dc6bc2 100644
 --- a/crates/format/src/fig/export/component.rs
 +++ b/crates/format/src/fig/export/component.rs
-@@ -195,6 +195,7 @@ impl<'d> Exporter<'d> {
+@@ -76,8 +76,14 @@ impl<'d> Exporter<'d> {
+     /// variants share; written on the set, as the format keeps them.
+     pub(super) fn set_props(&mut self, set: &Node, f: &mut Fields) {
+         let doc = self.doc;
+-        let variants: Vec<&Node> =
+-            set.children.iter().filter_map(|c| doc.node(*c)).filter(|c| matches!(c.kind, NodeKind::Component { .. })).collect();
++        let variants: Vec<&Node> = set
++            .children
++            .iter()
++            .copied()
++            .filter(|&c| self.should_include_child(set.id, c))
++            .filter_map(|c| doc.node(c))
++            .filter(|c| matches!(c.kind, NodeKind::Component { .. }))
++            .collect();
+         let mut order: Vec<(String, Vec<String>)> = Vec::new();
+         for v in &variants {
+             for (prop, value) in variant_pairs(&v.name) {
+@@ -195,6 +201,7 @@ impl<'d> Exporter<'d> {
              theirs: Fields,
              sized: bool,
              swap: Option<Kv<'static>>,
@@ -267,7 +574,7 @@ index f15ac7e11..97b3a891f 100644
          }
          let mut rows: Vec<Row> = Vec::new();
          let mut stack: Vec<(NodeId, NodeId)> = n.children.iter().rev().map(|c| (*c, n.id)).collect();
-@@ -239,7 +240,11 @@ impl<'d> Exporter<'d> {
+@@ -239,7 +246,11 @@ impl<'d> Exporter<'d> {
              let styles = self.changed_list_styles(d, &mine, &theirs);
              let mut changed = changed(mine, &theirs);
              self.bound_override_interactions(d, &mut changed);
@@ -280,7 +587,7 @@ index f15ac7e11..97b3a891f 100644
          }
          // An instance scaled as a whole (the Scale tool) is `factor` times its main in every length:
          // sizes, places and stroke weights, its own and its layers'. A resized one keeps its weights.
-@@ -299,6 +304,9 @@ impl<'d> Exporter<'d> {
+@@ -299,6 +310,9 @@ impl<'d> Exporter<'d> {
                  derived.push(o(df));
              }
              of.extend(r.swap.map(|g| ("overriddenSymbolID", g)));
@@ -290,7 +597,7 @@ index f15ac7e11..97b3a891f 100644
              if of.len() > 1 {
                  overrides.push(o(of));
              }
-@@ -307,23 +315,7 @@ impl<'d> Exporter<'d> {
+@@ -307,23 +321,7 @@ impl<'d> Exporter<'d> {
          if !derived.is_empty() {
              f.push(("derivedSymbolData", arr(derived)));
          }
@@ -315,7 +622,7 @@ index f15ac7e11..97b3a891f 100644
          // A slot whose content is this instance's own names the private frame that holds it. The
          // frame's GUID was reserved in `assign`; the importer resolves the property definition
          // (a variant's copy included) and expands the frame's layers into the instance's slot.
-@@ -350,7 +342,29 @@ impl<'d> Exporter<'d> {
+@@ -350,7 +348,29 @@ impl<'d> Exporter<'d> {
          }
      }
  
@@ -347,7 +654,7 @@ index f15ac7e11..97b3a891f 100644
      /// effective values, including empty clears, but do not freeze values supplied by the style.
      fn changed_list_styles(&mut self, n: &Node, mine: &Fields, theirs: &Fields) -> Vec<ListStyleOverride> {
 diff --git a/crates/format/src/fig/export/layer.rs b/crates/format/src/fig/export/layer.rs
-index 4aa120c44..811a0932f 100644
+index 4aa120c..c340940 100644
 --- a/crates/format/src/fig/export/layer.rs
 +++ b/crates/format/src/fig/export/layer.rs
 @@ -1,4 +1,4 @@
@@ -356,7 +663,31 @@ index 4aa120c44..811a0932f 100644
  use super::{
      AUX, AutoLayout, BoolOp, Bound, ContentAlign, CrossAlign, Exporter, Fields, HConstraint, Kv, LAYERS, LayoutMode, MAX_DEPTH, MainAlign, MaskType,
      Node, NodeId, NodeKind, STASH, Sizing, VConstraint, WindingRule, arr, b, blend_name, color, e, fl, grid_sizing, guid, int, matrix, o, position,
-@@ -146,7 +146,14 @@ impl<'d> Exporter<'d> {
+@@ -45,8 +45,12 @@ impl<'d> Exporter<'d> {
+         };
+         self.nodes.push(o(f));
+         if children {
+-            for (i, c) in n.children.iter().enumerate() {
+-                self.emit(*c, guid(LAYERS, local), i, Some(n), depth + 1);
++            let mut out_index = 0usize;
++            for &c in &n.children {
++                if self.should_include_child(id, c) {
++                    self.emit(c, guid(LAYERS, local), out_index, Some(n), depth + 1);
++                    out_index += 1;
++                }
+             }
+         }
+     }
+@@ -67,7 +71,7 @@ impl<'d> Exporter<'d> {
+         }
+         let main = match &n.kind {
+             NodeKind::Instance { component, .. } => {
+-                let found = self.ids.contains_key(component) && doc.node(*component).is_some_and(|c| matches!(c.kind, NodeKind::Component { .. }));
++                let found = self.is_mirrored_instance(n);
+                 if !found && !nested {
+                     self.warn("instances of components that aren't in the file were written as frames");
+                 }
+@@ -146,7 +150,14 @@ impl<'d> Exporter<'d> {
                              let ty = prop_type(d)?;
                              let id = *self.child_defs.get(&(n.id, name.clone(), ty))?;
                              let parent = *self.defs.get(&(set, name.clone(), ty))?;
@@ -372,7 +703,7 @@ index 4aa120c44..811a0932f 100644
                          })
                          .collect();
                      if !own.is_empty() {
-@@ -345,7 +352,7 @@ impl<'d> Exporter<'d> {
+@@ -345,7 +356,7 @@ impl<'d> Exporter<'d> {
      }
  
      /// The variable modes layer (or page) `n` sets for what is in it.
@@ -382,10 +713,10 @@ index 4aa120c44..811a0932f 100644
          for (coll, mode) in &n.var_modes {
              match (self.set_ids.get(coll.as_str()), self.mode_ids.get(&(coll.as_str(), mode.as_str()))) {
 diff --git a/crates/format/src/fig/source_identity_tests.rs b/crates/format/src/fig/source_identity_tests.rs
-index 09ec0c604..c0fdff6f6 100644
+index 09ec0c6..42b8131 100644
 --- a/crates/format/src/fig/source_identity_tests.rs
 +++ b/crates/format/src/fig/source_identity_tests.rs
-@@ -1126,3 +1126,965 @@ fn an_explicit_no_style_detaches_and_beats_the_older_style_field() {
+@@ -1126,3 +1126,1086 @@ fn an_explicit_no_style_detaches_and_beats_the_older_style_field() {
      assert!(find("Box")["styles"].get("fill").is_none(), "{}", find("Box")["styles"]);
      assert!(find("Linked")["styles"].get("fill").is_some(), "the older field still links when nothing detaches");
  }
@@ -1351,8 +1682,129 @@ index 09ec0c604..c0fdff6f6 100644
 +    assert_eq!(props.get("Trailing Content"), Some(&serde_json::json!(false)), "Trailing Content=false lost: {props:?}");
 +    assert_eq!(props.get("Trailing Icon Start"), Some(&serde_json::json!(false)), "Trailing Icon Start=false lost: {props:?}");
 +}
++
++
++#[test]
++fn fig_export_omits_unused_or_deleted_library_components_and_their_texts_and_images() {
++    use figcraft_doc::color::{ImageScaleMode, Paint};
++    use figcraft_doc::{ImageData, Node, NodeKind, TextData};
++    use std::collections::BTreeMap;
++    use std::sync::Arc;
++
++    let mut doc = figcraft_doc::Document::new("DeletedLibPrivacy");
++    let page = doc.pages[0];
++    let store = doc.ensure_library_store();
++
++    let used_png = tiny_png([30, 150, 220]);
++    let secret_png = tiny_png([210, 40, 40]);
++    let secret_var_png = tiny_png([40, 200, 70]);
++    let used_img = crate::image_hash(&used_png);
++    let secret_img = crate::image_hash(&secret_png);
++    let secret_variant_img = crate::image_hash(&secret_var_png);
++    doc.images.insert(used_img.clone(), ImageData::new(Arc::new(used_png), 4, 4));
++    doc.images.insert(secret_img.clone(), ImageData::new(Arc::new(secret_png), 4, 4));
++    doc.images.insert(secret_variant_img.clone(), ImageData::new(Arc::new(secret_var_png), 4, 4));
++
++    // Used library component (referenced by Page 1)
++    let used_comp = doc.alloc_id();
++    doc.insert(
++        Node::new(used_comp, NodeKind::Component { description: String::new(), props: BTreeMap::new(), prop_order: Vec::new() }, "PublicBadge", 80.0, 24.0),
++        store,
++        None,
++    ).unwrap();
++    let used_text = doc.alloc_id();
++    doc.insert(Node::new(used_text, NodeKind::Text(TextData::new("Public Label").into()), "PublicText", 60.0, 16.0), used_comp, None).unwrap();
++    let used_pic = doc.alloc_id();
++    let mut used_pic_node = Node::new(used_pic, NodeKind::Rectangle, "PublicPic", 20.0, 20.0);
++    used_pic_node.fills.push(Paint::image(used_img.clone(), ImageScaleMode::Fill));
++    doc.insert(used_pic_node, used_comp, None).unwrap();
++
++    // Standalone library component whose instance will be deleted from Page 1 before export
++    let deleted_comp = doc.alloc_id();
++    doc.insert(
++        Node::new(deleted_comp, NodeKind::Component { description: String::new(), props: BTreeMap::new(), prop_order: Vec::new() }, "DeletedSecretCard", 120.0, 60.0),
++        store,
++        None,
++    ).unwrap();
++    let secret_text = doc.alloc_id();
++    doc.insert(Node::new(secret_text, NodeKind::Text(TextData::new("Confidential Salary Note").into()), "SecretText", 100.0, 20.0), deleted_comp, None).unwrap();
++    let secret_pic = doc.alloc_id();
++    let mut secret_pic_node = Node::new(secret_pic, NodeKind::Rectangle, "SecretPic", 32.0, 32.0);
++    secret_pic_node.fills.push(Paint::image(secret_img.clone(), ImageScaleMode::Fill));
++    doc.insert(secret_pic_node, deleted_comp, None).unwrap();
++
++    // Library ComponentSet with 1 used variant and 1 unused/deleted variant
++    let set_id = doc.alloc_id();
++    doc.insert(Node::new(set_id, NodeKind::ComponentSet { description: String::new() }, "StatusSet", 200.0, 80.0), store, None).unwrap();
++    let used_var = doc.alloc_id();
++    doc.insert(
++        Node::new(used_var, NodeKind::Component { description: String::new(), props: BTreeMap::new(), prop_order: Vec::new() }, "State=Active", 80.0, 24.0),
++        set_id,
++        None,
++    ).unwrap();
++    let deleted_var = doc.alloc_id();
++    doc.insert(
++        Node::new(deleted_var, NodeKind::Component { description: String::new(), props: BTreeMap::new(), prop_order: Vec::new() }, "State=HiddenDraft", 80.0, 24.0),
++        set_id,
++        None,
++    ).unwrap();
++    let dv_text = doc.alloc_id();
++    doc.insert(Node::new(dv_text, NodeKind::Text(TextData::new("Unpublished Variant Copy").into()), "HiddenVariantText", 80.0, 16.0), deleted_var, None).unwrap();
++    let dv_pic = doc.alloc_id();
++    let mut dv_pic_node = Node::new(dv_pic, NodeKind::Rectangle, "HiddenVariantPic", 16.0, 16.0);
++    dv_pic_node.fills.push(Paint::image(secret_variant_img.clone(), ImageScaleMode::Fill));
++    doc.insert(dv_pic_node, deleted_var, None).unwrap();
++
++    // Place instances of PublicBadge, State=Active, and DeletedSecretCard on Page 1, then delete DeletedSecretCard's instance
++    let inst_used = doc.alloc_id();
++    doc.insert(Node::new(inst_used, NodeKind::Instance { component: used_comp, props: BTreeMap::new() }, "BadgeInst", 80.0, 24.0), page, None).unwrap();
++    let inst_var = doc.alloc_id();
++    doc.insert(Node::new(inst_var, NodeKind::Instance { component: used_var, props: BTreeMap::new() }, "StatusInst", 80.0, 24.0), page, None).unwrap();
++    let inst_deleted = doc.alloc_id();
++    doc.insert(Node::new(inst_deleted, NodeKind::Instance { component: deleted_comp, props: BTreeMap::new() }, "DeletedInst", 120.0, 60.0), page, None).unwrap();
++    doc.remove(inst_deleted).unwrap();
++
++    // Preflight must NOT report false loss for intentionally pruned unused library components/images.
++    let loss = super::preflight_export_loss(&doc);
++    assert!(!loss.has_loss(), "pruned unused library components must not trigger false export loss warning: {loss:?}");
++
++    let (bytes, warnings) = super::export(&doc, None).unwrap();
++    assert!(warnings.is_empty(), "unexpected warnings: {warnings:?}");
++
++    // Inspect raw archive images and decoded kiwi nodeChanges directly for zero leakage.
++    let archive = craft_fig::Archive::open(&bytes).unwrap();
++    let mut zip = zip::ZipArchive::new(std::io::Cursor::new(&bytes)).unwrap();
++    let zip_images: Vec<String> = (0..zip.len())
++        .filter_map(|i| zip.by_index(i).ok().and_then(|f| f.name().ok().map(|s| s.into_owned())))
++        .filter(|name| name.starts_with("images/"))
++        .collect();
++    assert_eq!(zip_images.len(), 1, "only the 1 used library image should be written into images/; got {zip_images:?}");
++
++    let (schema, message) = craft_fig::decode_canvas(&archive.canvas).unwrap();
++    let root = schema.find("Message").unwrap();
++    let msg = schema.decode_message(root, &message).unwrap();
++    let dumped = format!("{msg:?}");
++    assert!(dumped.contains("PublicBadge"), "used library component must be in canvas.fig");
++    assert!(dumped.contains("State=Active"), "used variant must be in canvas.fig");
++    assert!(!dumped.contains("DeletedSecretCard"), "deleted library component name must not leak");
++    assert!(!dumped.contains("Confidential Salary Note"), "deleted library component text must not leak");
++    assert!(!dumped.contains("HiddenDraft"), "unused library variant name must not leak into canvas or stateGroupPropertyValueOrders");
++    assert!(!dumped.contains("Unpublished Variant Copy"), "unused library variant text must not leak");
++
++    // Reopen must keep PublicBadge + StatusSet (State=Active) and contain zero deleted/unused items.
++    let (reopened, reopen_warnings) = super::import(&bytes, "Reopened").unwrap();
++    assert!(reopen_warnings.is_empty(), "unexpected reopen warnings: {reopen_warnings:?}");
++    let names: Vec<&str> = reopened.nodes().map(|n| n.name.as_str()).collect();
++    assert!(names.contains(&"PublicBadge"));
++    assert!(names.contains(&"State=Active"));
++    assert!(!names.contains(&"DeletedSecretCard"));
++    assert!(!names.contains(&"State=HiddenDraft"));
++    assert!(reopened.images.contains_key(&used_img));
++    assert!(!reopened.images.contains_key(&secret_img));
++    assert!(!reopened.images.contains_key(&secret_variant_img));
++}
 diff --git a/crates/render/src/fig_round_trip_tests.rs b/crates/render/src/fig_round_trip_tests.rs
-index 3008a85f9..fdab3aecb 100644
+index 3008a85..fdab3ae 100644
 --- a/crates/render/src/fig_round_trip_tests.rs
 +++ b/crates/render/src/fig_round_trip_tests.rs
 @@ -72,3 +72,103 @@ fn a_design_looks_the_same_after_a_fig_round_trip() {
@@ -1460,7 +1912,7 @@ index 3008a85f9..fdab3aecb 100644
 +    assert!(report.psnr_db > 40.0, "{}", report.to_json());
 +}
 diff --git a/crates/ui-egui/src/dialogs/export.rs b/crates/ui-egui/src/dialogs/export.rs
-index d1a237732..14486cb7f 100644
+index d1a2377..14486cb 100644
 --- a/crates/ui-egui/src/dialogs/export.rs
 +++ b/crates/ui-egui/src/dialogs/export.rs
 @@ -36,10 +36,11 @@ fn result_file_name(result: &Value) -> String {
@@ -1521,7 +1973,7 @@ index d1a237732..14486cb7f 100644
              None,
          )
 diff --git a/crates/ui-egui/src/save_as_tests.rs b/crates/ui-egui/src/save_as_tests.rs
-index f1f98761e..7620a279f 100644
+index f1f9876..7620a27 100644
 --- a/crates/ui-egui/src/save_as_tests.rs
 +++ b/crates/ui-egui/src/save_as_tests.rs
 @@ -166,7 +166,7 @@ fn a_fig_copy_reports_actual_engine_warnings_and_keeps_the_original_content() {
