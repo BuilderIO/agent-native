@@ -194,7 +194,7 @@ export const indesign: GuideData = {
     ],
   },
   gridIntro:
-    "**InDesign pulls ahead on long books, big tables and team reviews.** All three cover everyday layout work.\n\nWe tested .indd import in DesignCraft’s Linux app and command-line tool, and PDF/X in the command-line tool. We haven’t tried either in the web version Get installs.",
+    "**InDesign pulls ahead on long books, big tables and team reviews.** All three cover everyday layout work.\n\nDesignCraft’s Linux app and command-line tool both opened .indd files. Our PDF/X results cover only the command-line tool. We haven’t tried either in the web version Get installs.",
   feedback: [
     {
       name: "Adobe InDesign",

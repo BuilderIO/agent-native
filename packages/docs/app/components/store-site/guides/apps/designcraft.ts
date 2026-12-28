@@ -145,7 +145,7 @@ export const designcraft: AppGuide = {
       blocks: [
         {
           text: [
-            "**On Linux, we opened an .indd flyer and changed a headline.** The edit survived when we reopened the DesignCraft copy, but four fonts were missing and text overflowed its frames. In a separate check, all four .indd files we opened with the command-line tool lost text.",
+            "**On Linux, we opened an .indd flyer and changed a headline.** The edit survived when we reopened the DesignCraft copy, but four fonts were missing and text overflowed its frames. The command-line tool lost text in all four .indd files we tried separately.",
           ],
         },
         {
