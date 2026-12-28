@@ -213,8 +213,8 @@
       "t": "Wie gut arbeitet Open WebUI auf einem Telefon?"
     },
     "alt:chatgpt:app:open-webui.rev.qa[1].a": {
-      "h": "b577b04e8478",
-      "t": "**Es funktioniert im Browser des Smartphones, solange das Smartphone den Computer erreichen kann, auf dem Open WebUI läuft.** Wenn Sie unterwegs chatten, ist das ein Rückschritt gegenüber der ChatGPT-App. Für Spracheingabe benötigen Sie außerdem eine HTTPS-Adresse, damit der Browser Zugriff auf das Mikrofon anfordern kann."
+      "h": "41806f4d5823",
+      "t": "**Für den Smartphone-Zugriff betreiben Sie Ihren eigenen Open-WebUI-Server.** Die Version, die Get installiert, lässt sich nur auf Ihrem Computer öffnen. Der Browser Ihres Smartphones muss den Server erreichen können, und für den Sprachchat ist HTTPS für den Mikrofonzugriff erforderlich."
     },
     "alt:chatgpt:app:open-webui.rev.qa[1].sources[0]": {
       "h": "a8812b3f68ab",
@@ -293,8 +293,8 @@
       "t": "Was werden Sie von ChatGPT vermissen?"
     },
     "alt:chatgpt:app:jan.rev.qa[2].a": {
-      "h": "a3de97efca3b",
-      "t": "**Bilder, Stimme und Gedächtnis.** Die stabile Desktop-App kann kein Bild erstellen, nicht laut sprechen oder sich zwischen Chats an Sie erinnern, obwohl ein Vision-Modell ein von Ihnen hinzugefügtes Bild ansehen kann. Seine Hersteller haben offene Wünsche für Bilderstellung und Spracheingabe. Es gibt auch keine Telefon-App."
+      "h": "6f3966dc4e2a",
+      "t": "**Bilder, Stimme und Gedächtnis.** Die stabile Desktop-App kann kein Bild erstellen, nicht laut sprechen oder sich zwischen Chats an Sie erinnern, obwohl ein Vision-Modell ein von Ihnen hinzugefügtes Bild ansehen kann. Seine Hersteller haben offene Wünsche für Bilderstellung und Spracheingabe. Jan Web ist von der Desktop-App getrennt."
     },
     "alt:chatgpt:app:jan.rev.qa[2].sources[0]": {
       "h": "1f8b71c9190e",
@@ -497,8 +497,8 @@
       "t": "Bei ChatGPT benötigen Sie Plus, um während eines Gesprächs Live-Video zu nutzen. Open WebUI kann Kamerabilder als Standbilder teilen, wenn das Modell Bilder erkennen kann. In der stabilen Desktop-App von Jan gibt es weder Spracheingabe noch Vorlesen von Chats. In einer offenen Anfrage wird Spracheingabe von den Entwicklern gewünscht. Mit Gemini Live können Sie auf dem Smartphone ein Gespräch führen."
     },
     "cmp:chatgpt:row:phone.note": {
-      "h": "64500e489745",
-      "t": "Open WebUI lässt sich im Browser des Smartphones öffnen, sofern das Smartphone auf Ihren Server zugreifen kann. Jan bietet Desktop-Downloads für Mac, Windows und Linux. Die Entwickler bieten auch eine Browserversion an, aber keine Smartphone-App. Google bietet eine Gemini-App für Mobilgeräte an."
+      "h": "8556eae19420",
+      "t": "Das Open WebUI, das Get installiert, läuft nur auf Ihrem Computer. Ein Smartphone-Browser kann sich mit einem separaten Open-WebUI-Server verbinden, wenn das Smartphone ihn erreichen kann. Jan Web ist von Jans Desktop-App getrennt. ChatGPT und Gemini haben mobile Apps."
     },
     "cmp:chatgpt:row:group-chats.note": {
       "h": "191124049afa",

@@ -137,8 +137,8 @@
       "t": "**Browser-Designs laden als lokale .sc-Dateien herunter.** Das erneute Öffnen unserer heruntergeladenen Datei behielt den massiven Körper intakt."
     },
     "alt:solidworks:app:solidcraft.rev.good[3]": {
-      "h": "603c4bd2ce39",
-      "t": "**Sie können einen KI-Assistenten verbinden.** Das integrierte Chatfenster erfordert die Desktop-App. Ein Nutzer hat mit Codex über MCP anhand einer Bleistiftskizze ein Teil modelliert."
+      "h": "1c6ae68324bc",
+      "t": "**Sie können einen KI-Assistenten in SolidCrafts eigener Desktop-App verbinden.** Ein Nutzer hat mit Codex über MCP anhand einer Bleistiftskizze ein Teil modelliert."
     },
     "alt:solidworks:app:solidcraft.rev.bad[0]": {
       "h": "0274c4ef3d8b",
@@ -573,8 +573,8 @@
       "t": "SOLIDWORKS dokumentiert einfaches Fräsen mit einem Abonnement. SolidCraft führt die Zerspanung als geplant auf. In FreeCAD unter Linux haben wir beide Schnitte simuliert und ein Programm gespeichert. Eine Fräsmaschine haben wir nicht bedient."
     },
     "cmp:solidworks:row:ai-assistant.note": {
-      "h": "03867adbc19f",
-      "t": "SOLIDWORKS dokumentiert, wie sich Bohrungen anhand einer Beschreibung hinzufügen lassen. Wir konnten jedoch nicht bestätigen, dass sich ein ganzes Bauteil per Prompt erstellen lässt. SolidCraft dokumentiert, wie Sie Ihren eigenen Assistenten in der Desktop-App verbinden, und Nutzer berichten, dort mit KI zu modellieren. Für FreeCADs Robust MCP Bridge ist ein separater Server erforderlich. Wir haben die KI-Modellierung in keiner der drei Apps ausprobiert."
+      "h": "21ba525472a4",
+      "t": "Der integrierte Assistent von SolidCraft erfordert die separate Desktop-App. Er war in der Version deaktiviert, die wir mit Get installiert haben. Wir haben nicht getestet, ein Bauteil im eigenen Chat von Agent-Native zu erstellen. SOLIDWORKS dokumentiert, wie sich Bohrungen anhand einer Beschreibung hinzufügen lassen. Wir konnten jedoch nicht bestätigen, dass sich ein ganzes Bauteil per Prompt erstellen lässt. Für FreeCADs Robust MCP Bridge ist ein separater Server erforderlich."
     },
     "cmp:solidworks:fb[0].love": {
       "h": "8181b32381d2",

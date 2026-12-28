@@ -9,8 +9,8 @@
       "t": "文件檢視日期：2026 年 12 月"
     },
     "rev:open-webui:intro": {
-      "h": "b54a477bcaf2",
-      "t": "離開 OpenAI 的代管聊天服務後，您就要負責**執行它的電腦、選用的模型，以及相關費用**。網路搜尋、圖片生成和行動裝置存取，也取決於您的設定方式。"
+      "h": "e2c7ddf22640",
+      "t": "離開 OpenAI 的代管聊天服務後，您就要負責**執行它的電腦、選用的模型，以及相關費用**。網路搜尋和圖片生成取決於您的設定方式。"
     },
     "rev:open-webui:choice": {
       "h": "6e2460da6b68",
@@ -81,8 +81,8 @@
       "t": "**網路搜尋和圖片功能需要額外設定。**管理員必須啟用網路搜尋，而圖片生成功能則需要連接外部圖片服務。"
     },
     "rev:open-webui:v.bad[2]": {
-      "h": "68237d01d5ec",
-      "t": "**手機能否使用取決於你的伺服器。**手機上要透過瀏覽器使用，因此若要在外出時使用，必須能遠端連線到主機。"
+      "h": "bba0346e758d",
+      "t": "**商店版本只能在電腦上開啟。**若要在手機上聊天，請自行架設手機能連上的 Open WebUI 伺服器。"
     },
     "rev:open-webui:method[0][0]": {
       "h": "981015cd512d",
@@ -393,8 +393,8 @@
       "t": "在 Open WebUI 中，哪些 ChatGPT 功能需要額外設定？"
     },
     "rev:open-webui:story:extra-setup.b[0].t[0]": {
-      "h": "1f13ce8741a4",
-      "t": "**網頁搜尋、圖片生成和行動裝置存取都需要額外設定。**在 ChatGPT 中，登入後就能使用這些功能。"
+      "h": "83d64e902ec1",
+      "t": "**網頁搜尋和圖片生成都需要額外設定。**若要在手機上使用，您需要獨立的 Open WebUI 伺服器。"
     },
     "rev:open-webui:story:extra-setup.b[1].t[0]": {
       "h": "6a67cb370030",
@@ -425,8 +425,8 @@
       "t": "語音模式"
     },
     "rev:open-webui:story:extra-setup.b[2].t[2]": {
-      "h": "b2e80c2d5595",
-      "t": "，也能將相機畫面以靜態圖片分享給視覺模型；ChatGPT 則在 Plus 方案提供即時影片功能。手機只有在能連上伺服器時，才能透過瀏覽器使用 Open WebUI。有些使用者會透過 Tailscale 連線，也有人覺得在 iOS 上不太方便。"
+      "h": "0b77c768eda3",
+      "t": "，也能將相機畫面以靜態圖片分享給視覺模型；ChatGPT 則在 Plus 方案提供即時影片功能。有些人會使用 Tailscale 從手機連線到自己的 Open WebUI 伺服器。"
     },
     "rev:open-webui:story:extra-setup.credit[0]": {
       "h": "949b2bad4e06",
@@ -569,8 +569,8 @@
       "t": "在 ChatGPT 中，邊聊天邊觀看即時影片需要 Plus。Open WebUI 可以將相機畫面以靜態圖片分享給視覺模型。"
     },
     "rev:open-webui:note:phone": {
-      "h": "44fcc9e9368e",
-      "t": "ChatGPT 有 iPhone 和 Android 應用程式。如果手機能連上伺服器，也可以透過手機瀏覽器開啟 Open WebUI。"
+      "h": "7dfab90dd2bd",
+      "t": "ChatGPT 有 iPhone 和 Android 應用程式。透過「取得」安裝的 Open WebUI 版本只能在電腦上開啟。手機瀏覽器可以連線到您自行架設的獨立伺服器。"
     },
     "rev:open-webui:note:group-chats": {
       "h": "cb2c9d147ee5",

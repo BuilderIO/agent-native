@@ -65,8 +65,8 @@
       "t": "**Fournissez un dessin à l’atelier.** Placez plusieurs vues d’une pièce et leurs dimensions sur une seule feuille."
     },
     "rev:solidcraft:v.good[2]": {
-      "h": "8e9597ebd5f9",
-      "t": "**Des utilisateurs disent créer des pièces avec l’IA.** La discussion sur ordinateur prend en charge Claude Code et Codex."
+      "h": "1f1e187078dd",
+      "t": "**Des utilisateurs disent créer des pièces avec l’IA dans l’application de bureau de SolidCraft.** Sa discussion prend en charge Claude Code et Codex."
     },
     "rev:solidcraft:v.bad[0]": {
       "h": "ef66e06c6763",
@@ -213,8 +213,8 @@
       "t": "L’IA peut-elle dessiner une pièce pour moi ?"
     },
     "rev:solidcraft:story:build-with-ai.b[0].t[0]": {
-      "h": "88ce71a2ae47",
-      "t": "**Vous pouvez demander une première ébauche dans l’application de bureau.** Un utilisateur a fourni à Codex une photo d’une esquisse au crayon et un paragraphe, et a obtenu un modèle 3D."
+      "h": "02f6a9f5125b",
+      "t": "**Le chat intégré de SolidCraft était désactivé dans la version que nous avons installée avec Get.** Un utilisateur a fourni à Codex une photo d’une esquisse au crayon et un paragraphe, et a obtenu un modèle 3D."
     },
     "rev:solidcraft:story:build-with-ai.b[1].t[0]": {
       "h": "43ed8fa54d2f",
@@ -229,8 +229,8 @@
       "t": ". Vous pouvez annuler toutes les modifications apportées pour une même demande."
     },
     "rev:solidcraft:story:build-with-ai.b[2].t[0]": {
-      "h": "2c42576571fe",
-      "t": "Nous n'avons pas essayé l'assistant nous-mêmes, donc nous n'avons pas vérifié l'exactitude de ses dimensions."
+      "h": "e7d68a8fb270",
+      "t": "Nous n’avons pas testé la création d’une pièce dans le chat d’Agent-Native ni vérifié les dimensions d’une pièce générée par l’IA."
     },
     "rev:solidcraft:story:3d-printing.heading": {
       "h": "6127fee7e1e3",
@@ -401,8 +401,8 @@
       "t": "Demandez une copie STEP d’une pièce SLDPRT ou d’un assemblage SLDASM."
     },
     "rev:solidcraft:note:ai-assistant": {
-      "h": "d4ab61caf59c",
-      "t": "Des utilisateurs décrivent la fabrication de pièces avec l’IA dans SolidCraft, mais nous n’avons pas essayé son chat de bureau. SOLIDWORKS montre son assistant qui ajoute des trous à partir d’une consigne et rend les pièces STEP et IGES modifiables, mais nous n’avons pas pu confirmer qu’il crée une pièce complète à partir d’une description."
+      "h": "4e71f840ec94",
+      "t": "Le chat intégré de SolidCraft nécessite son application de bureau distincte. Nous n’avons pas essayé de créer une pièce avec le chat d’Agent-Native. SOLIDWORKS montre son assistant qui ajoute des trous à partir d’une consigne et rend les pièces STEP et IGES modifiables, mais nous n’avons pas pu confirmer qu’il crée une pièce complète à partir d’une description."
     },
     "rev:solidcraft:note:machining": {
       "h": "f7931d842743",
