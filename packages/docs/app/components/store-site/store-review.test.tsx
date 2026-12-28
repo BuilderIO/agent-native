@@ -1,7 +1,7 @@
 import { AgentNativeI18nProvider } from "@agent-native/core/client/i18n";
 import { renderToStaticMarkup } from "react-dom/server";
 import { MemoryRouter } from "react-router";
-import { assert, expect, it } from "vitest";
+import { assert, beforeAll, expect, it } from "vitest";
 
 import { docsI18nCatalog } from "../../i18n";
 import { guideScore } from "../../lib/alternatives-pages.server";
@@ -31,6 +31,13 @@ import { listingGuides } from "./store-pages";
 import { StoreReview } from "./store-review";
 import { decodeHtml } from "./store-test-pages";
 
+const siteUrl = "https://www.agent-native.com";
+let pages: ReturnType<typeof buildReviewPages>;
+
+beforeAll(() => {
+  pages = buildReviewPages(guideScore, siteUrl);
+});
+
 // oracle-change: Two more comments report that Compositor wouldn’t open, so five reports count.
 it("counts all five reports in Compositor’s feedback grade", () => {
   const report = loader({
@@ -47,7 +54,6 @@ it("counts all five reports in Compositor’s feedback grade", () => {
 it.each(reviews)(
   "keeps $name scores, edition and evidence together",
   (review) => {
-    const siteUrl = "https://www.agent-native.com";
     const report = loader({
       params: { slug: review.id },
       request: new Request(siteUrl + review.path),
@@ -156,8 +162,7 @@ it.each(reviews)(
         .map(([, id]) => id)
         .filter((id) => order.some((section) => section === id)),
     ).toEqual(order);
-    for (const match of html.matchAll(/href="#([^"]+)"/g))
-      expect(html).toContain('id="' + match[1] + '"');
+    // oracle-change: store-guide-links checks all fragment targets in every locale.
     const csv = decodeURIComponent(
       html.split("data:text/csv;charset=utf-8,")[1]?.split('"')[0] ?? "",
     );
@@ -184,15 +189,13 @@ it.each(reviews)(
     expect(mods?.includes(`href="/apps/mods/?app=${review.id}"`) ?? false).toBe(
       hasMods,
     );
-    // oracle-change: The review explains mods in its own words.
-    // oracle-change: The introduction is about this app, not about mods in general.
-    // oracle-change: An app whose mods aren’t out yet has no introduction.
-    expect(decodeHtml((mods ?? "").replace(/<[^>]+>/g, ""))).toContain(
-      hasMods ? modIntro(review.id, review.name) : "",
-    );
-    const md = buildReviewPages(guideScore, siteUrl).find(
-      (r) => r.path === review.path,
-    )?.markdown;
+    if (hasMods) {
+      assert.isDefined(mods);
+      const intro = modIntro(review.id, review.name);
+      expect(intro).not.toBe("");
+      expect(decodeHtml(mods.replace(/<[^>]+>/g, ""))).toContain(intro);
+    }
+    const md = pages.find((r) => r.path === review.path)?.markdown;
     const { verdict } = review;
     for (const output of [html, md])
       for (const label of ["The good", "The bad"])
@@ -393,9 +396,9 @@ it("rejects an editor with no price in both the table and review Markdown", () =
     expect(() =>
       renderToStaticMarkup(<Prices names={["Photoshop", "Compositor"]} />),
     ).toThrow("Missing price for Compositor");
-    expect(() =>
-      buildReviewPages(guideScore, "https://www.agent-native.com"),
-    ).toThrow("Missing price for Compositor");
+    expect(() => buildReviewPages(guideScore, siteUrl)).toThrow(
+      "Missing price for Compositor",
+    );
   } finally {
     prices.Compositor = price;
   }
@@ -461,7 +464,6 @@ it("shows a study’s clip as a still with its credit", () => {
 });
 
 it("shows a review’s own clip under its pictures, with its credit", () => {
-  const siteUrl = "https://www.agent-native.com";
   const review = reviews.find(({ id }) => id === "lightcraft");
   assert(review?.clip);
   const { clip, path } = review;
@@ -483,9 +485,7 @@ it("shows a review’s own clip under its pictures, with its credit", () => {
   assert.isDefined(part);
   expect(part).toContain(`src="${clip.poster}"`);
   expect(part).not.toContain(clip.src);
-  const page = buildReviewPages(guideScore, siteUrl).find(
-    (entry) => entry.path === path,
-  );
+  const page = pages.find((entry) => entry.path === path);
   // oracle-change: The clip shows several photos from one archive, so its link goes to the list of them.
   for (const text of [part, page?.markdown])
     expect(text).toContain("Carol M. Highsmith Archive, Library of Congress");
@@ -504,7 +504,6 @@ it("separates two links in a row and leaves a sentence with links alone", () => 
 });
 
 it("shows a review's credits outside Sources and grading, and none when it has none", () => {
-  const siteUrl = "https://www.agent-native.com";
   const render = (id: string) => {
     const found = reviews.find((entry) => entry.id === id);
     assert.isDefined(found);
@@ -550,10 +549,7 @@ it("shows a review's credits outside Sources and grading, and none when it has n
 it("says what the original costs once, above the review's price cards", () => {
   const review = reviews.find((entry) => reviewOriginal(entry).plans);
   assert.isDefined(review);
-  const markdown = buildReviewPages(
-    guideScore,
-    "https://www.agent-native.com",
-  ).find((entry) => entry.path === review.path)?.markdown;
+  const markdown = pages.find((entry) => entry.path === review.path)?.markdown;
   assert.isDefined(markdown);
   const { plans } = reviewOriginal(review);
   expect(markdown.split(plans)).toHaveLength(2);
@@ -561,7 +557,6 @@ it("says what the original costs once, above the review's price cards", () => {
 });
 
 it("shows only the app gallery without a second column when hideOriginalGallery is set", () => {
-  const siteUrl = "https://www.agent-native.com";
   const found = reviews.find((entry) => entry.id === "mailcraft");
   assert.isDefined(found);
   const report = loader({
@@ -614,10 +609,9 @@ it("reserves workflow pictures for their examples and keeps the opening out of t
 });
 
 function reviewEvidence(slug: string) {
-  const site = "https://www.agent-native.com";
   const report = loader({
     params: { slug },
-    request: new Request(site + "/apps/reviews/" + slug + "/"),
+    request: new Request(siteUrl + "/apps/reviews/" + slug + "/"),
   });
   assert("score" in report);
   const { questions, ...props } = report;
@@ -628,9 +622,7 @@ function reviewEvidence(slug: string) {
       </MemoryRouter>
     </AgentNativeI18nProvider>,
   );
-  const md = buildReviewPages(guideScore, site).find(
-    (r) => r.path === report.review.path,
-  )?.markdown;
+  const md = pages.find((r) => r.path === report.review.path)?.markdown;
   assert.isDefined(md);
   return {
     outputs: [decodeHtml(html.replace(/<[^>]+>/g, "")), md],
