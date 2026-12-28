@@ -281,7 +281,7 @@ it("keeps every guide complete, with its products, pictures and Markdown edition
       );
       const heading = "## " + storeMessages[locale].grades.quickTake + "\n\n";
       const parts = edition?.markdown?.split(heading);
-      expect(parts, guide.slug + " " + locale).toHaveLength(2);
+      expect(parts).toHaveLength(2);
       expect(parts?.[1]?.split("\n")[0]).toBeTruthy();
       expect(parts?.[1]?.startsWith(page.quickTake)).toBe(locale === "en-US");
     }

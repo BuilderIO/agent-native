@@ -2335,9 +2335,11 @@ it.each(["de-DE", "hi-IN"] as const)(
   },
 );
 
-it("names Firefox in the Chrome introduction and counts bookmark imports", () => {
+it("names Firefox in the Chrome Quick take and counts bookmark imports", () => {
   const chrome = alternativesGuide("google-chrome");
-  expect(chrome?.lead).toContain("Firefox");
+  // oracle-change: The hero raises the extension question. App names belong in the Quick take.
+  expect(chrome?.lead).toContain("extension Chrome dropped");
+  expect(chrome?.quickTake).toContain("Firefox");
   expect(chrome?.overview).toContain("Firefox");
   for (const slug of ["arc", "google-chrome"]) {
     for (const app of ["Brave", "Zen", "Firefox"]) {
