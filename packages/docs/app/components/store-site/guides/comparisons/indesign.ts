@@ -195,7 +195,7 @@ export const indesign: GuideData = {
     ],
   },
   gridIntro:
-    "**InDesign pulls ahead on long books, big tables and team reviews.** All three cover everyday layout work.\n\nOn a Mac, DesignCraft in Agent-Native opened a one-page .indd file with text only. It kept the page size and text but replaced two missing fonts. The Linux app opened an .indd flyer. Both kept our edits in DesignCraft copies. We tested PDF/X only with the command-line tool.",
+    "**InDesign pulls ahead on long books, big tables and team reviews.** All three cover everyday layout work.\n\nOn a Mac, DesignCraft in Agent-Native opened a one-page .indd file with text only. It kept the page size and text but replaced two missing fonts. The Linux app opened an .indd flyer. Both kept our edits in DesignCraft copies. Our PDF/X results cover only the command-line tool.",
   feedback: [
     {
       name: "Adobe InDesign",
