@@ -2,7 +2,7 @@ import type { Trial } from "../store-fieldwork";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 const summary =
-  "**With 1,600 tables, dbdiagram.io was ready first after importing and after arranging. ChartDB was ready first after renaming a column or deleting a table.**\n\ndrawDB shows the diagram fast, then the page freezes for a while. Our times include that wait.\n\nSmaller diagrams may behave differently.";
+  "**dbdiagram.io was quickest to import and lay out a large database diagram. ChartDB responded fastest to smaller edits** like renaming a column or deleting a table.\n\ndrawDB showed the diagram quickly, then froze. The times include that wait. Smaller diagrams may behave differently.";
 const method =
   "We gave all three the same made-up database with 1,600 tables and 1,599 links. We used the dbdiagram.io website without signing in, and the public versions of drawDB 1.9.0 and ChartDB 1.21.0 locally from source. Get installs a slightly different version of drawDB. We used Chrome 159 without a visible window on one Mac mini (M4, 10 cores, 16 GB of memory, macOS 26.7.4) on December 27, 2026. We used the middle time for each job, from five rounds for dbdiagram.io and four for the others, and allowed a tenth of a second per job before deducting points.";
 const limits =

@@ -333,8 +333,8 @@
       "t": "Die kostenpflichtige Ultimate-Version. Sibelius ist eine Marke von Avid. Avid hat nichts mit diesem Ratgeber zu tun."
     },
     "orig:sibelius:perf.summary": {
-      "h": "708b50646df6",
-      "t": "Sibelius First und MuseScore Studio waren bei allen drei Aufgaben mit einer Partitur von 240 Takten schnell. MuseScore Studio öffnete sie am schnellsten, Sibelius First transponierte sie am schnellsten. LilyPond mit Frescobaldi brauchte zum Öffnen und Transponieren mehrere Sekunden."
+      "h": "abb26c6a64aa",
+      "t": "**MuseScore Studio öffnete eine lange Partitur am schnellsten. Sibelius First wechselte ihre Tonart am schnellsten.** Auf einem Mac transponierten beide sie in unter einer Sekunde und exportierten MIDI fast sofort. LilyPond mit Frescobaldi brauchte mehrere Sekunden, um die Partitur zu öffnen und zu transponieren."
     },
     "orig:sibelius:perf.scope": {
       "h": "b2708a5328cf",
@@ -469,8 +469,8 @@
       "t": "**Sie vermissen reibungslosere Noteneingabe.**"
     },
     "cmp:sibelius:trial.summary": {
-      "h": "708b50646df6",
-      "t": "Sibelius First und MuseScore Studio waren bei allen drei Aufgaben mit einer Partitur von 240 Takten schnell. MuseScore Studio öffnete sie am schnellsten, Sibelius First transponierte sie am schnellsten. LilyPond mit Frescobaldi brauchte zum Öffnen und Transponieren mehrere Sekunden."
+      "h": "abb26c6a64aa",
+      "t": "**MuseScore Studio öffnete eine lange Partitur am schnellsten. Sibelius First wechselte ihre Tonart am schnellsten.** Auf einem Mac transponierten beide sie in unter einer Sekunde und exportierten MIDI fast sofort. LilyPond mit Frescobaldi brauchte mehrere Sekunden, um die Partitur zu öffnen und zu transponieren."
     },
     "cmp:sibelius:trial.method": {
       "h": "06d7d07b0ab1",

@@ -109,8 +109,8 @@
       "t": "Le menu Exporter sous forme de dans drawDB ouvre l'option DBML pour une base de données de vols."
     },
     "rev:drawdb:perf": {
-      "h": "3cfb9a86eaeb",
-      "t": "**Avec 1,600 tables, dbdiagram.io a été prêt le premier après l'importation et après la disposition. ChartDB a été prêt le premier après le renommage d'une colonne ou la suppression d'une table.**\n\ndrawDB affiche le diagramme rapidement, puis la page se bloque un moment. Nos temps incluent cette attente.\n\nLes diagrammes plus petits peuvent se comporter différemment."
+      "h": "db92c8b98443",
+      "t": "**dbdiagram.io a été le plus rapide à importer et à organiser un grand schéma de base de données. ChartDB a répondu le plus vite aux petites modifications** comme renommer une colonne ou supprimer une table.\n\ndrawDB a affiché le schéma rapidement, puis s’est figé. Ces temps incluent cette attente. Les schémas plus petits peuvent se comporter différemment."
     },
     "rev:drawdb:method[0][0]": {
       "h": "379254ec29c1",
@@ -437,8 +437,8 @@
       "t": "Comparer les alternatives à dbdiagram.io"
     },
     "orig:dbdiagram-io:perf.summary": {
-      "h": "3cfb9a86eaeb",
-      "t": "**Avec 1,600 tables, dbdiagram.io a été prêt le premier après l'importation et après la disposition. ChartDB a été prêt le premier après le renommage d'une colonne ou la suppression d'une table.**\n\ndrawDB affiche le diagramme rapidement, puis la page se bloque un moment. Nos temps incluent cette attente.\n\nLes diagrammes plus petits peuvent se comporter différemment."
+      "h": "db92c8b98443",
+      "t": "**dbdiagram.io a été le plus rapide à importer et à organiser un grand schéma de base de données. ChartDB a répondu le plus vite aux petites modifications** comme renommer une colonne ou supprimer une table.\n\ndrawDB a affiché le schéma rapidement, puis s’est figé. Ces temps incluent cette attente. Les schémas plus petits peuvent se comporter différemment."
     },
     "orig:dbdiagram-io:perf.scope": {
       "h": "5fb00ff78515",

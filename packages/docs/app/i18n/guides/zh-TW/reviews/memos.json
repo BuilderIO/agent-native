@@ -85,8 +85,8 @@
       "t": "**Apple Notes 封存檔無路可入。**Memos 的匯入頁面只接受它自己的 ZIP 備份，並拒絕了我們的 Apple Notes Markdown 檔案。"
     },
     "rev:memos:perf": {
-      "h": "0173b7be2816",
-      "t": "**Apple Notes 開啟一篇約 176,000 字的筆記只花了 0.14 秒。** Memos 花了 0.79 秒，AFFiNE 花了 18.3 秒。貼上和儲存最快的是 Memos，最慢的是 AFFiNE，差距以分鐘計。在 Apple Notes 和 Memos 中尋找一個單字很快，在 AFFiNE 中則較慢。如果筆記較短，體感差距可能小很多。"
+      "h": "b1ae652c95e6",
+      "t": "**Apple Notes 幾乎瞬間打開了一篇很長的筆記。AFFiNE 花了約 18 秒。** Memos 打開它不到一秒，而且貼上和儲存最快。同一項貼上和儲存操作在 AFFiNE 中花了幾分鐘。Apple Notes 和 Memos 尋找單字也更快。筆記較短時，差距可能小得多。"
     },
     "rev:memos:method[0][0]": {
       "h": "005524f72f14",

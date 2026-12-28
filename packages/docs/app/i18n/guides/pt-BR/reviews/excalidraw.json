@@ -565,8 +565,8 @@
       "t": "Duas janelas do Excalidraw sem login lado a lado em uma sala ao vivo onde um convidado desenha uma caixa Guest idea que aparece ao vivo na tela do anfitrião, e Undo a remove nas duas telas"
     },
     "rev:excalidraw:perf": {
-      "h": "cf36ad66f438",
-      "t": "O Excalidraw reabriu nosso quadro com 1.600 notas adesivas em um quarto de segundo. O Miro levou pouco mais de três segundos. O Excalidraw manteve o quadro no navegador, enquanto o Miro o carregou pela internet."
+      "h": "ce34a9f90f87",
+      "t": "O Excalidraw reabriu um quadro cheio quase instantaneamente do navegador. O Miro o carregou pela internet em um pouco mais de três segundos. Quadros menores podem parecer muito mais próximos."
     },
     "rev:excalidraw:story:arrows-stay-attached.clip.alt": {
       "h": "7b1af0df49ff",

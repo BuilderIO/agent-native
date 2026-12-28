@@ -701,8 +701,8 @@
       "t": "Cómo cronometramos ambas aplicaciones y cada ronda"
     },
     "orig:miro:perf.summary": {
-      "h": "f00e3bf2159b",
-      "t": "**Excalidraw volvió a abrir un tablero de 1,600 notas adhesivas en un cuarto de segundo. Miro tardó poco más de tres segundos.** Duplicar todas las notas llevó aproximadamente un tercio de segundo en Excalidraw y segundo y medio en Miro. Añadir diez fotos llevó menos de dos segundos en Excalidraw y más de cuatro en Miro. Eliminar, exportar y hacer zoom llevaron bastante menos de un segundo en ambos casos. Con tableros más pequeños, la diferencia puede resultar mucho menor."
+      "h": "5da9774b1098",
+      "t": "**Excalidraw reabrió un tablero concurrido casi al instante. Miro tardó poco más de tres segundos.** Excalidraw también copió notas y añadió fotos más rápido. Borrar, exportar y ampliar tardaron mucho menos de un segundo en ambas aplicaciones. En tableros más pequeños, la diferencia puede ser más difícil de notar."
     },
     "orig:miro:perf.scope": {
       "h": "42358f5072fb",
@@ -721,8 +721,8 @@
       "t": "Tiempos medianos de tres tareas en un tablero con 1,600 notas adhesivas, tres rondas por aplicación · 27 de diciembre de 2026"
     },
     "cmp:miro:trial.summary": {
-      "h": "f00e3bf2159b",
-      "t": "**Excalidraw volvió a abrir un tablero de 1,600 notas adhesivas en un cuarto de segundo. Miro tardó poco más de tres segundos.** Duplicar todas las notas llevó aproximadamente un tercio de segundo en Excalidraw y segundo y medio en Miro. Añadir diez fotos llevó menos de dos segundos en Excalidraw y más de cuatro en Miro. Eliminar, exportar y hacer zoom llevaron bastante menos de un segundo en ambos casos. Con tableros más pequeños, la diferencia puede resultar mucho menor."
+      "h": "5da9774b1098",
+      "t": "**Excalidraw reabrió un tablero concurrido casi al instante. Miro tardó poco más de tres segundos.** Excalidraw también copió notas y añadió fotos más rápido. Borrar, exportar y ampliar tardaron mucho menos de un segundo en ambas aplicaciones. En tableros más pequeños, la diferencia puede ser más difícil de notar."
     },
     "cmp:miro:trial.method": {
       "h": "68b836a64b83",

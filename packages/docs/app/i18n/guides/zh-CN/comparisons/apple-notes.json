@@ -333,8 +333,8 @@
       "t": "Apple Notes 中选中了 #coast 和 #packing，显示两条匹配的笔记：Friday at the shore 和 Saturday picnic"
     },
     "orig:apple-notes:perf.summary": {
-      "h": "0173b7be2816",
-      "t": "**Apple Notes 打开一篇约 176,000 词的笔记用了 0.14 秒。** Memos 用了 0.79 秒，AFFiNE 用了 18.3 秒。粘贴并保存的速度在 Memos 中最快，在 AFFiNE 中最慢，两者相差数分钟。在 Apple Notes 和 Memos 中查找一个单词的速度很快，在 AFFiNE 中则较慢。篇幅更短的笔记之间的差距可能要小得多。"
+      "h": "b1ae652c95e6",
+      "t": "**Apple Notes 几乎瞬间打开了一篇很长的笔记。AFFiNE 花了约 18 秒。** Memos 打开它不到一秒，而且粘贴和保存最快。同一项粘贴和保存操作在 AFFiNE 中花了几分钟。Apple Notes 和 Memos 查找单词也更快。笔记较短时，差距可能小得多。"
     },
     "orig:apple-notes:perf.scope": {
       "h": "56cebcac6600",
@@ -489,8 +489,8 @@
       "t": "GitHub, 2026"
     },
     "cmp:apple-notes:trial.summary": {
-      "h": "0173b7be2816",
-      "t": "**Apple Notes 打开一篇约 176,000 词的笔记用了 0.14 秒。** Memos 用了 0.79 秒，AFFiNE 用了 18.3 秒。粘贴并保存的速度在 Memos 中最快，在 AFFiNE 中最慢，两者相差数分钟。在 Apple Notes 和 Memos 中查找一个单词的速度很快，在 AFFiNE 中则较慢。篇幅更短的笔记之间的差距可能要小得多。"
+      "h": "b1ae652c95e6",
+      "t": "**Apple Notes 几乎瞬间打开了一篇很长的笔记。AFFiNE 花了约 18 秒。** Memos 打开它不到一秒，而且粘贴和保存最快。同一项粘贴和保存操作在 AFFiNE 中花了几分钟。Apple Notes 和 Memos 查找单词也更快。笔记较短时，差距可能小得多。"
     },
     "cmp:apple-notes:trial.method": {
       "h": "64d29b07a0d8",

@@ -409,8 +409,8 @@
       "t": "O formulário New Split Inbox no Agent-Native Mail, com Studio reviews como nome da aba e “Studio review” como filtro de assunto"
     },
     "rev:mail:perf": {
-      "h": "5de15cc49eb1",
-      "t": "O Gmail ainda mostrou a caixa de entrada primeiro, por cerca de meio segundo. A diferença costumava ser muito maior. Nossa correção de 27 de dezembro reduziu a espera pelas primeiras dez linhas no Agent-Native Mail de quase 18 segundos para cerca de um segundo e meio. Ambos os apps abriram uma conversa de 44 mensagens em cerca de dois segundos."
+      "h": "674f1ac1d06d",
+      "t": "**O Gmail mostrou a caixa de entrada cerca de meio segundo antes.** Ambos os apps abriram uma conversa longa a partir de um link direto em cerca de dois segundos. Uma correção de 27 de dezembro reduziu a espera pelas primeiras mensagens na caixa de entrada do Agent-Native Mail de quase 18 segundos para cerca de um segundo e meio."
     },
     "rev:mail:slides[1].alt": {
       "h": "dc801212e924",

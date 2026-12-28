@@ -701,8 +701,8 @@
       "t": "Wie wir beide Apps und jede Runde gemessen haben"
     },
     "orig:miro:perf.summary": {
-      "h": "f00e3bf2159b",
-      "t": "**Excalidraw öffnete ein Board mit 1.600 Haftnotizen in einer Viertelsekunde erneut. Miro brauchte etwas mehr als drei Sekunden.** Das Duplizieren aller Notizen dauerte in Excalidraw etwa eine Drittelsekunde und in Miro eineinhalb Sekunden. Zehn Fotos hinzuzufügen dauerte in Excalidraw unter zwei Sekunden, in Miro dagegen über vier Sekunden. Löschen, Exportieren und Zoomen nahmen in beiden Anwendungen deutlich weniger als eine Sekunde in Anspruch. Bei kleineren Boards kann sich der Unterschied deutlich geringer anfühlen."
+      "h": "5da9774b1098",
+      "t": "**Excalidraw öffnete ein volles Board fast sofort wieder. Miro brauchte knapp über drei Sekunden.** Excalidraw kopierte Notizen und fügte Fotos ebenfalls schneller ein. Löschen, Exportieren und Zoomen dauerten in beiden Apps deutlich unter einer Sekunde. Bei kleineren Boards ist der Unterschied möglicherweise schwerer zu bemerken."
     },
     "orig:miro:perf.scope": {
       "h": "42358f5072fb",
@@ -721,8 +721,8 @@
       "t": "Medianzeiten für drei Aufgaben auf einem Board mit 1.600 Haftnotizen, drei Durchgänge pro Anwendung · 27. Dezember 2026"
     },
     "cmp:miro:trial.summary": {
-      "h": "f00e3bf2159b",
-      "t": "**Excalidraw öffnete ein Board mit 1.600 Haftnotizen in einer Viertelsekunde erneut. Miro brauchte etwas mehr als drei Sekunden.** Das Duplizieren aller Notizen dauerte in Excalidraw etwa eine Drittelsekunde und in Miro eineinhalb Sekunden. Zehn Fotos hinzuzufügen dauerte in Excalidraw unter zwei Sekunden, in Miro dagegen über vier Sekunden. Löschen, Exportieren und Zoomen nahmen in beiden Anwendungen deutlich weniger als eine Sekunde in Anspruch. Bei kleineren Boards kann sich der Unterschied deutlich geringer anfühlen."
+      "h": "5da9774b1098",
+      "t": "**Excalidraw öffnete ein volles Board fast sofort wieder. Miro brauchte knapp über drei Sekunden.** Excalidraw kopierte Notizen und fügte Fotos ebenfalls schneller ein. Löschen, Exportieren und Zoomen dauerten in beiden Apps deutlich unter einer Sekunde. Bei kleineren Boards ist der Unterschied möglicherweise schwerer zu bemerken."
     },
     "cmp:miro:trial.method": {
       "h": "68b836a64b83",

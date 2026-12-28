@@ -81,8 +81,8 @@
       "t": "**Zum Fräsen benötigen Sie ein anderes Werkzeug.** SOLIDWORKS umfasst mit einem Abonnement einfaches Fräsen, während SolidCraft die Fertigung auf seiner Roadmap aufführt."
     },
     "rev:solidcraft:perf": {
-      "h": "d47871d84ad6",
-      "t": "**SolidCraft war unter Windows bei allen drei Aufgaben mit einem Modell aus 4.000 Teilen am schnellsten.** Es hat das Modell früher geöffnet, exportiert und ein Teil verschoben als SOLIDWORKS und FreeCAD. SOLIDWORKS war beim Öffnen und beim Verschieben eines Teils schneller als FreeCAD, und FreeCAD war beim Exportieren viel schneller.\n\nEs handelt sich um ein Modell mit vielen identischen Teilen. Bei anderen Modellen können die Zeiten abweichen."
+      "h": "c3f52fcdce09",
+      "t": "**SolidCraft war am schnellsten beim Öffnen eines großen Modells, beim Verschieben eines Teils und beim Exportieren des Modells unter Windows.** SOLIDWORKS öffnete das Modell und verschob ein Teil schneller als FreeCAD, aber FreeCAD exportierte es viel schneller. Das Modell verwendete viele identische Teile, sodass andere Designs andere Ergebnisse liefern können."
     },
     "rev:solidcraft:method[0][0]": {
       "h": "df3c66419458",
@@ -489,8 +489,8 @@
       "t": "Erfordert den Premium-Tarif."
     },
     "orig:solidworks:perf.summary": {
-      "h": "d47871d84ad6",
-      "t": "**SolidCraft war unter Windows bei allen drei Aufgaben mit einem Modell aus 4.000 Teilen am schnellsten.** Es hat das Modell früher geöffnet, exportiert und ein Teil verschoben als SOLIDWORKS und FreeCAD. SOLIDWORKS war beim Öffnen und beim Verschieben eines Teils schneller als FreeCAD, und FreeCAD war beim Exportieren viel schneller.\n\nEs handelt sich um ein Modell mit vielen identischen Teilen. Bei anderen Modellen können die Zeiten abweichen."
+      "h": "c3f52fcdce09",
+      "t": "**SolidCraft war am schnellsten beim Öffnen eines großen Modells, beim Verschieben eines Teils und beim Exportieren des Modells unter Windows.** SOLIDWORKS öffnete das Modell und verschob ein Teil schneller als FreeCAD, aber FreeCAD exportierte es viel schneller. Das Modell verwendete viele identische Teile, sodass andere Designs andere Ergebnisse liefern können."
     },
     "orig:solidworks:perf.scope": {
       "h": "428ce516df11",

@@ -85,8 +85,8 @@
       "t": "MuseScore Studio 開啟貝多芬弦樂四重奏作品《大賦格》第一頁"
     },
     "rev:musescore:perf": {
-      "h": "43fca9eba4e3",
-      "t": "在 Mac 上移調一份 240 小節的樂譜，MuseScore Studio 花費 0.57 秒，Sibelius First 為 0.40 秒，LilyPond 搭配 Frescobaldi 為 3.20 秒。"
+      "h": "8db54711d5e0",
+      "t": "在 Mac 上，MuseScore Studio 開啟長樂譜最快。Sibelius First 改變調性的速度稍快一些，但兩者都不到一秒。用 LilyPond 加 Frescobaldi 則需要數秒。"
     },
     "rev:musescore:method[0][0]": {
       "h": "5c3c0ca46012",
@@ -381,8 +381,8 @@
       "t": "付費版 Ultimate。Sibelius 是 Avid 的商標，Avid 與本指南沒有關聯。"
     },
     "orig:sibelius:perf.summary": {
-      "h": "708b50646df6",
-      "t": "在一份 240 小節的樂譜上，Sibelius First 和 MuseScore Studio 的三項工作都很快。MuseScore Studio 開啟最快，Sibelius First 移調最快。LilyPond 搭配 Frescobaldi 開啟和移調都花了幾秒鐘。"
+      "h": "abb26c6a64aa",
+      "t": "**MuseScore Studio 開啟長樂譜最快，Sibelius First 改變調性最快。**在 Mac 上，兩者都在一秒內完成移調，並幾乎立即匯出 MIDI。用 LilyPond 加 Frescobaldi 開啟和移調該樂譜則需要數秒。"
     },
     "orig:sibelius:perf.scope": {
       "h": "b2708a5328cf",

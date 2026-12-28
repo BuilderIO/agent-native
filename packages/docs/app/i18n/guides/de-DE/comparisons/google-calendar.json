@@ -569,8 +569,8 @@
       "t": "Drei Durchgänge pro Aufgabe · Ein Mac · 27. Dezember 2026"
     },
     "cmp:google-calendar:add[1].summary": {
-      "h": "11bfc4a7edf4",
-      "t": "**Agent-Native Calendar importierte 5,000 Termine in 1.2 Sekunden. Thunderbird brauchte fast drei Minuten.** Das Blättern durch fünf Monate war in Agent-Native Calendar ebenfalls schneller. Thunderbird fand fünf Termine ein wenig schneller."
+      "h": "6d7e8494cf11",
+      "t": "**Agent-Native Calendar importierte einen vollständigen Kalender in Sekunden. Thunderbird brauchte fast drei Minuten.** Auf demselben Mac wechselte Agent-Native Calendar auch schneller zwischen Monaten, während Thunderbird beim Finden von Terminen etwas schneller war."
     },
     "cmp:google-calendar:add[1].method": {
       "h": "a48a41fa4de1",

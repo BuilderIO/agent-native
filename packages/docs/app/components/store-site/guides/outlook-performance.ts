@@ -69,7 +69,7 @@ export const mailcraftTrial: Trial = {
 };
 
 const macSummary =
-  "**MailCraft’s desktop app was quickest at all three jobs on a Mac.** It and Thunderbird opened seven messages in under a second in total, while Outlook took about three seconds. Outlook showed the inbox sooner than Thunderbird after launch, but took longer to search.";
+  "**MailCraft’s desktop app was fastest on Mac at showing the inbox, searching and opening messages.** MailCraft and Thunderbird opened a batch of messages in under a second, while Outlook took about three seconds. Outlook showed the inbox sooner than Thunderbird but searched more slowly.";
 export const outlookPerformance = {
   summary: macSummary,
   scope: "Middle time of three rounds per job · Mac · December 28, 2026",

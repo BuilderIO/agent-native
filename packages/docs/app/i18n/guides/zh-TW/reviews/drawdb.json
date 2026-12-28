@@ -109,8 +109,8 @@
       "t": "在 drawDB 中，「Export as」選單會開啟 DBML 選項，適用於航班資料庫。"
     },
     "rev:drawdb:perf": {
-      "h": "3cfb9a86eaeb",
-      "t": "**有 1,600 張表時，dbdiagram.io 在匯入後和排列後最先就緒。ChartDB 則在重新命名欄位或刪除資料表後最先就緒。**\n\ndrawDB 顯示圖表很快，但隨後頁面會凍結一陣子。我們的計時包含這段等待時間。\n\n較小的圖表表現可能不同。"
+      "h": "db92c8b98443",
+      "t": "**dbdiagram.io 匯入和布局大型資料庫圖的速度最快。ChartDB 對較小編輯的回應最快**，例如重新命名一欄或刪除一張資料表。\n\ndrawDB 很快顯示了圖表，然後就卡住了。計時包含這段等待時間。較小的圖表表現可能不同。"
     },
     "rev:drawdb:method[0][0]": {
       "h": "379254ec29c1",
@@ -437,8 +437,8 @@
       "t": "比較 dbdiagram.io 的替代方案"
     },
     "orig:dbdiagram-io:perf.summary": {
-      "h": "3cfb9a86eaeb",
-      "t": "**有 1,600 張表時，dbdiagram.io 在匯入後和排列後最先就緒。ChartDB 則在重新命名欄位或刪除資料表後最先就緒。**\n\ndrawDB 顯示圖表很快，但隨後頁面會凍結一陣子。我們的計時包含這段等待時間。\n\n較小的圖表表現可能不同。"
+      "h": "db92c8b98443",
+      "t": "**dbdiagram.io 匯入和布局大型資料庫圖的速度最快。ChartDB 對較小編輯的回應最快**，例如重新命名一欄或刪除一張資料表。\n\ndrawDB 很快顯示了圖表，然後就卡住了。計時包含這段等待時間。較小的圖表表現可能不同。"
     },
     "orig:dbdiagram-io:perf.scope": {
       "h": "5fb00ff78515",

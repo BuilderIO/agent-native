@@ -333,8 +333,8 @@
       "t": "付费版 Ultimate。Sibelius 是 Avid 的商标，Avid 与本指南没有关联。"
     },
     "orig:sibelius:perf.summary": {
-      "h": "708b50646df6",
-      "t": "在一份 240 小节的乐谱上，Sibelius First 和 MuseScore Studio 的三项任务都很快。MuseScore Studio 打开最快，Sibelius First 移调最快。LilyPond 配合 Frescobaldi 打开和移调都用了几秒钟。"
+      "h": "abb26c6a64aa",
+      "t": "**MuseScore Studio 打开长乐谱最快，Sibelius First 改变调性最快。**在 Mac 上，两者都在一秒内完成移调，并几乎立即导出 MIDI。用 LilyPond 加 Frescobaldi 打开和移调该乐谱则需要数秒。"
     },
     "orig:sibelius:perf.scope": {
       "h": "b2708a5328cf",
@@ -469,8 +469,8 @@
       "t": "**他们怀念更顺手的输音方式。**"
     },
     "cmp:sibelius:trial.summary": {
-      "h": "708b50646df6",
-      "t": "在一份 240 小节的乐谱上，Sibelius First 和 MuseScore Studio 的三项任务都很快。MuseScore Studio 打开最快，Sibelius First 移调最快。LilyPond 配合 Frescobaldi 打开和移调都用了几秒钟。"
+      "h": "abb26c6a64aa",
+      "t": "**MuseScore Studio 打开长乐谱最快，Sibelius First 改变调性最快。**在 Mac 上，两者都在一秒内完成移调，并几乎立即导出 MIDI。用 LilyPond 加 Frescobaldi 打开和移调该乐谱则需要数秒。"
     },
     "cmp:sibelius:trial.method": {
       "h": "06d7d07b0ab1",

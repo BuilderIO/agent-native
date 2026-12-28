@@ -421,8 +421,8 @@
       "t": "Premium プランが必要です。"
     },
     "orig:solidworks:perf.summary": {
-      "h": "d47871d84ad6",
-      "t": "**Windowsで4,000部品のモデルを使った3つの作業では、すべてSolidCraftが最速でした。** モデルを開く、書き出す、部品を1つ移動するのいずれも、SOLIDWORKSとFreeCADより早く終わりました。開く作業と部品の移動はSOLIDWORKSがFreeCADより速く、書き出しはFreeCADのほうがずっと速い結果でした。\n\nこれは同じ部品が多数ある1つのモデルでの結果です。ほかのモデルでは速度が異なる場合があります。"
+      "h": "c3f52fcdce09",
+      "t": "**SolidCraftはWindowsで大きなモデルを開き、パーツを移動し、モデルを書き出すすべてで最速でした。** SOLIDWORKSはFreeCADよりも早くモデルを開き、パーツを移動しましたが、書き出しはFreeCADの方がはるかに速かったです。モデルには多数の同一パーツが使われていたため、他の設計では結果が異なる場合があります。"
     },
     "orig:solidworks:perf.scope": {
       "h": "428ce516df11",
@@ -681,8 +681,8 @@
       "t": "Hacker News、2025年、バージョン1.0について"
     },
     "cmp:solidworks:trial.summary": {
-      "h": "d47871d84ad6",
-      "t": "**Windowsで4,000部品のモデルを使った3つの作業では、すべてSolidCraftが最速でした。** モデルを開く、書き出す、部品を1つ移動するのいずれも、SOLIDWORKSとFreeCADより早く終わりました。開く作業と部品の移動はSOLIDWORKSがFreeCADより速く、書き出しはFreeCADのほうがずっと速い結果でした。\n\nこれは同じ部品が多数ある1つのモデルでの結果です。ほかのモデルでは速度が異なる場合があります。"
+      "h": "c3f52fcdce09",
+      "t": "**SolidCraftはWindowsで大きなモデルを開き、パーツを移動し、モデルを書き出すすべてで最速でした。** SOLIDWORKSはFreeCADよりも早くモデルを開き、パーツを移動しましたが、書き出しはFreeCADの方がはるかに速かったです。モデルには多数の同一パーツが使われていたため、他の設計では結果が異なる場合があります。"
     },
     "cmp:solidworks:trial.method": {
       "h": "6ca0be0664d2",

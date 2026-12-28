@@ -361,8 +361,8 @@
       "t": "小規模企業のメールをMicrosoftから移行するのに向いています"
     },
     "orig:outlook:perf.summary": {
-      "h": "099ce13cd284",
-      "t": "**Mac では MailCraft のデスクトップアプリが3つの作業すべてで最速でした。** MailCraft と Thunderbird は7通のメッセージを合計1秒未満で開き、Outlook は約3秒かかりました。起動後の受信トレイの表示は Outlook が Thunderbird より早かったものの、検索は Outlook のほうが時間がかかりました。"
+      "h": "9da631b7c125",
+      "t": "**MacではMailCraftのデスクトップアプリが、受信箱の表示、検索、メッセージを開く処理で最速でした。** MailCraftとThunderbirdはメッセージのまとまりを1秒未満で開きましたが、Outlookは約3秒かかりました。OutlookはThunderbirdより早く受信箱を表示しましたが、検索は遅かったです。"
     },
     "orig:outlook:perf.scope": {
       "h": "9db6bfcfacc0",
@@ -513,8 +513,8 @@
       "t": "各タスク 3 回の中央値 ・ Mac ・ 2026年12月28日"
     },
     "cmp:outlook:trial.summary": {
-      "h": "099ce13cd284",
-      "t": "**Mac では MailCraft のデスクトップアプリが3つの作業すべてで最速でした。** MailCraft と Thunderbird は7通のメッセージを合計1秒未満で開き、Outlook は約3秒かかりました。起動後の受信トレイの表示は Outlook が Thunderbird より早かったものの、検索は Outlook のほうが時間がかかりました。"
+      "h": "9da631b7c125",
+      "t": "**MacではMailCraftのデスクトップアプリが、受信箱の表示、検索、メッセージを開く処理で最速でした。** MailCraftとThunderbirdはメッセージのまとまりを1秒未満で開きましたが、Outlookは約3秒かかりました。OutlookはThunderbirdより早く受信箱を表示しましたが、検索は遅かったです。"
     },
     "cmp:outlook:trial.method": {
       "h": "b3262c1f599b",

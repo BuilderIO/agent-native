@@ -393,8 +393,8 @@
       "t": "Alternativas a dbdiagram.io"
     },
     "orig:dbdiagram-io:perf.summary": {
-      "h": "3cfb9a86eaeb",
-      "t": "**Con 1,600 tablas, dbdiagram.io estuvo listo primero tras la importación y tras la ordenación. ChartDB estuvo listo primero al renombrar una columna o eliminar una tabla.**\n\ndrawDB muestra el diagrama rápido, y luego la página se queda bloqueada un rato. Nuestros tiempos incluyen esa espera.\n\nLos diagramas más pequeños pueden comportarse de forma distinta."
+      "h": "db92c8b98443",
+      "t": "**dbdiagram.io fue lo más rápido en importar y organizar un diagrama de base de datos grande. ChartDB respondió más rápido a cambios menores** como renombrar una columna o eliminar una tabla.\n\ndrawDB mostró el diagrama rápidamente y luego se congeló. Los tiempos incluyen esa espera. Los diagramas más pequeños pueden comportarse de forma distinta."
     },
     "orig:dbdiagram-io:perf.scope": {
       "h": "5fb00ff78515",
@@ -589,8 +589,8 @@
       "t": "Tiempo intermedio hasta que la página volvió a estar lista para usarse, cuatro o cinco rondas en cada caso · 27 de diciembre de 2026"
     },
     "cmp:dbdiagram-io:trial.summary": {
-      "h": "3cfb9a86eaeb",
-      "t": "**Con 1,600 tablas, dbdiagram.io estuvo listo primero tras la importación y tras la ordenación. ChartDB estuvo listo primero al renombrar una columna o eliminar una tabla.**\n\ndrawDB muestra el diagrama rápido, y luego la página se queda bloqueada un rato. Nuestros tiempos incluyen esa espera.\n\nLos diagramas más pequeños pueden comportarse de forma distinta."
+      "h": "db92c8b98443",
+      "t": "**dbdiagram.io fue lo más rápido en importar y organizar un diagrama de base de datos grande. ChartDB respondió más rápido a cambios menores** como renombrar una columna o eliminar una tabla.\n\ndrawDB mostró el diagrama rápidamente y luego se congeló. Los tiempos incluyen esa espera. Los diagramas más pequeños pueden comportarse de forma distinta."
     },
     "cmp:dbdiagram-io:trial.method": {
       "h": "a93c88fad6cb",

@@ -121,8 +121,8 @@
       "t": "FreeCAD 中的灰色支架有兩個孔。視圖從斜角轉為正上方，再轉回來。"
     },
     "rev:freecad:perf": {
-      "h": "d47871d84ad6",
-      "t": "**在 Windows 上用 4,000 個零件的模型做三項工作，SolidCraft 全部最快。** 開啟模型、匯出模型和移動一個零件，它都比 SOLIDWORKS 和 FreeCAD 先完成。開啟和移動零件時 SOLIDWORKS 快於 FreeCAD，匯出時 FreeCAD 快得多。\n\n這只是一個由許多相同零件組成的模型，其他模型的速度可能不同。"
+      "h": "c3f52fcdce09",
+      "t": "**SolidCraft 在 Windows 上開啟大型模型、移動零件和匯出模型的速度最快。** SOLIDWORKS 開啟模型和移動零件都比 FreeCAD 快，但 FreeCAD 匯出要快得多。該模型使用了許多相同的零件，因此其他設計的結果可能不同。"
     },
     "rev:freecad:method[0][0]": {
       "h": "3dc60a2d4a71",
@@ -513,8 +513,8 @@
       "t": "需要 Premium 方案。"
     },
     "orig:solidworks:perf.summary": {
-      "h": "d47871d84ad6",
-      "t": "**在 Windows 上用 4,000 個零件的模型做三項工作，SolidCraft 全部最快。** 開啟模型、匯出模型和移動一個零件，它都比 SOLIDWORKS 和 FreeCAD 先完成。開啟和移動零件時 SOLIDWORKS 快於 FreeCAD，匯出時 FreeCAD 快得多。\n\n這只是一個由許多相同零件組成的模型，其他模型的速度可能不同。"
+      "h": "c3f52fcdce09",
+      "t": "**SolidCraft 在 Windows 上開啟大型模型、移動零件和匯出模型的速度最快。** SOLIDWORKS 開啟模型和移動零件都比 FreeCAD 快，但 FreeCAD 匯出要快得多。該模型使用了許多相同的零件，因此其他設計的結果可能不同。"
     },
     "orig:solidworks:perf.scope": {
       "h": "428ce516df11",

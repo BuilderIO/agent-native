@@ -481,8 +481,8 @@
       "t": "Um rascunho não enviado no Gmail com uma pauta para um workshop de design"
     },
     "orig:gmail:perf.summary": {
-      "h": "5de15cc49eb1",
-      "t": "O Gmail ainda mostrou a caixa de entrada primeiro, por cerca de meio segundo. A diferença costumava ser muito maior. Nossa correção de 27 de dezembro reduziu a espera pelas primeiras dez linhas no Agent-Native Mail de quase 18 segundos para cerca de um segundo e meio. Ambos os apps abriram uma conversa de 44 mensagens em cerca de dois segundos."
+      "h": "674f1ac1d06d",
+      "t": "**O Gmail mostrou a caixa de entrada cerca de meio segundo antes.** Ambos os apps abriram uma conversa longa a partir de um link direto em cerca de dois segundos. Uma correção de 27 de dezembro reduziu a espera pelas primeiras mensagens na caixa de entrada do Agent-Native Mail de quase 18 segundos para cerca de um segundo e meio."
     },
     "orig:gmail:perf.method": {
       "h": "c7aa8e43fcc7",
@@ -493,8 +493,8 @@
       "t": "Os tempos incluem a rede e os servidores. O navegador pode ter reutilizado dados em cache. A busca do Gmail variou de 2.33 a 5.97 segundos e a caixa de entrada do Mail de 1.46 a 2.30 segundos. Duas vezes, um atalho no Mail não conseguiu mostrar a mensagem em até 24 segundos. Nas cinco execuções cronometradas, usamos o link que o Mail criou quando abrimos a conversa. O Mail recebeu nota 90.84 (A). Retirar uma rodada de cada vez resultou em 86.99 a 90.77, com nota B em quatro dos cinco casos."
     },
     "cmp:gmail:trial.summary": {
-      "h": "5de15cc49eb1",
-      "t": "O Gmail ainda mostrou a caixa de entrada primeiro, por cerca de meio segundo. A diferença costumava ser muito maior. Nossa correção de 27 de dezembro reduziu a espera pelas primeiras dez linhas no Agent-Native Mail de quase 18 segundos para cerca de um segundo e meio. Ambos os apps abriram uma conversa de 44 mensagens em cerca de dois segundos."
+      "h": "674f1ac1d06d",
+      "t": "**O Gmail mostrou a caixa de entrada cerca de meio segundo antes.** Ambos os apps abriram uma conversa longa a partir de um link direto em cerca de dois segundos. Uma correção de 27 de dezembro reduziu a espera pelas primeiras mensagens na caixa de entrada do Agent-Native Mail de quase 18 segundos para cerca de um segundo e meio."
     },
     "cmp:gmail:trial.method": {
       "h": "f06ff4209288",

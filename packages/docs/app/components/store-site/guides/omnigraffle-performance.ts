@@ -1,6 +1,6 @@
 import type { Trial } from "../store-fieldwork";
 const summary =
-  "Excalidraw opened a drawing with 2,400 shapes in under a second. OmniGraffle needed nearly ten seconds just to show its window. Duplicating 10,000 shapes and deleting them each took over ten seconds in OmniGraffle and under a second in Excalidraw.";
+  "**Excalidraw opened a complex drawing in under a second. OmniGraffle took nearly ten seconds just to show its window.** On the same Mac, duplicating a large group of shapes and deleting it each took over ten seconds in OmniGraffle and under a second in Excalidraw.";
 export const omniMacTrial: Trial = {
   summary,
   fullGroup: true,

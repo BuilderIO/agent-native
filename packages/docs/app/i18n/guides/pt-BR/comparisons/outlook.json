@@ -361,8 +361,8 @@
       "t": "para tirar o e-mail de uma pequena empresa da Microsoft"
     },
     "orig:outlook:perf.summary": {
-      "h": "099ce13cd284",
-      "t": "**O app de desktop do MailCraft foi o mais rápido nas três tarefas em um Mac.** Ele e o Thunderbird abriram sete mensagens em menos de um segundo no total, enquanto o Outlook levou cerca de três segundos. O Outlook mostrou a caixa de entrada antes do Thunderbird ao iniciar, mas demorou mais para pesquisar."
+      "h": "9da631b7c125",
+      "t": "**O app de desktop do MailCraft foi o mais rápido no Mac para mostrar a caixa de entrada, buscar e abrir mensagens.** O MailCraft e o Thunderbird abriram um lote de mensagens em menos de um segundo, enquanto o Outlook levou cerca de três segundos. O Outlook mostrou a caixa de entrada mais cedo que o Thunderbird, mas buscou mais devagar."
     },
     "orig:outlook:perf.scope": {
       "h": "9db6bfcfacc0",
@@ -513,8 +513,8 @@
       "t": "Tempo do meio de três rodadas por tarefa · Mac · 28 de dezembro de 2026"
     },
     "cmp:outlook:trial.summary": {
-      "h": "099ce13cd284",
-      "t": "**O app de desktop do MailCraft foi o mais rápido nas três tarefas em um Mac.** Ele e o Thunderbird abriram sete mensagens em menos de um segundo no total, enquanto o Outlook levou cerca de três segundos. O Outlook mostrou a caixa de entrada antes do Thunderbird ao iniciar, mas demorou mais para pesquisar."
+      "h": "9da631b7c125",
+      "t": "**O app de desktop do MailCraft foi o mais rápido no Mac para mostrar a caixa de entrada, buscar e abrir mensagens.** O MailCraft e o Thunderbird abriram um lote de mensagens em menos de um segundo, enquanto o Outlook levou cerca de três segundos. O Outlook mostrou a caixa de entrada mais cedo que o Thunderbird, mas buscou mais devagar."
     },
     "cmp:outlook:trial.method": {
       "h": "b3262c1f599b",

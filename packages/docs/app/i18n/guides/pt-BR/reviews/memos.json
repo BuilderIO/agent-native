@@ -85,8 +85,8 @@
       "t": "**Não há como importar arquivos do Apple Notes.** A página de importação do Memos espera o próprio backup em ZIP e rejeitou nossos arquivos Markdown do Apple Notes."
     },
     "rev:memos:perf": {
-      "h": "0173b7be2816",
-      "t": "**O Apple Notes abriu uma nota de cerca de 176,000 palavras em 0.14 segundos.** O Memos levou 0.79 segundos e o AFFiNE, 18.3. Colar e salvar foi mais rápido no Memos e mais lento no AFFiNE, com diferença de minutos. Encontrar uma palavra foi rápido no Apple Notes e no Memos e mais lento no AFFiNE. Notas mais curtas podem parecer muito mais próximas."
+      "h": "b1ae652c95e6",
+      "t": "**O Apple Notes abriu uma nota muito longa quase instantaneamente. O AFFiNE levou cerca de 18 segundos.** O Memos a abriu em menos de um segundo e foi o mais rápido para colar e salvá-la. A mesma colagem e salvamento levou vários minutos no AFFiNE. O Apple Notes e o Memos também encontraram uma palavra mais rápido. Notas mais curtas podem parecer muito mais próximas."
     },
     "rev:memos:method[0][0]": {
       "h": "005524f72f14",

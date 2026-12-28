@@ -777,8 +777,8 @@
       "t": "OmniGraffle et Excalidraw sur un Mac"
     },
     "cmp:omnigraffle:add[1].summary": {
-      "h": "99d2803fbad7",
-      "t": "Excalidraw a ouvert un dessin avec 2 400 formes en moins d’une seconde. OmniGraffle a eu besoin de près de dix secondes rien que pour afficher sa fenêtre. Dupliquer 10 000 formes et les supprimer ont chacune pris plus de dix secondes dans OmniGraffle et moins d’une seconde dans Excalidraw."
+      "h": "78cabac6fa33",
+      "t": "**Excalidraw a ouvert un dessin complexe en moins d’une seconde. OmniGraffle a mis près de dix secondes juste pour afficher sa fenêtre.** Sur le même Mac, dupliquer un grand groupe de formes et le supprimer prenait à chaque fois plus de dix secondes dans OmniGraffle et moins d’une seconde dans Excalidraw."
     },
     "cmp:omnigraffle:add[1].method": {
       "h": "1a68b0283caa",

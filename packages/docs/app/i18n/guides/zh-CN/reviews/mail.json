@@ -409,8 +409,8 @@
       "t": "Agent-Native Mail 中的“新建拆分收件箱”表单，标签页名称为 Studio reviews，主题筛选条件为“Studio review”"
     },
     "rev:mail:perf": {
-      "h": "5de15cc49eb1",
-      "t": "Gmail 仍以大约半秒的优势先显示收件箱。差距过去要大得多。我们 12 月 27 日的修复将 Agent-Native Mail 中首十行的等待时间从近 18 秒缩短到大约一秒半。两个应用打开一个包含 44 封邮件的对话都用了大约两秒。"
+      "h": "674f1ac1d06d",
+      "t": "**Gmail 显示收件箱的速度大约快了半秒。** 两款应用从直接链接打开一封长会话都用了约两秒。12 月 27 日的修复把 Agent-Native Mail 收件箱首批邮件的等待时间从近 18 秒缩短到约一秒半。"
     },
     "rev:mail:slides[1].alt": {
       "h": "dc801212e924",

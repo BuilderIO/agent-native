@@ -81,8 +81,8 @@
       "t": "**Necesitarás otra herramienta para fresar.** SOLIDWORKS incluye funciones básicas de fresado con una suscripción, mientras que SolidCraft incluye el mecanizado en su hoja de ruta."
     },
     "rev:solidcraft:perf": {
-      "h": "d47871d84ad6",
-      "t": "**SolidCraft fue el más rápido en las tres tareas con un modelo de 4.000 piezas en Windows.** Abrió el modelo, lo exportó y movió una pieza antes que SOLIDWORKS y FreeCAD. SOLIDWORKS fue más rápido que FreeCAD al abrir y al mover una pieza, y FreeCAD fue mucho más rápido al exportar.\n\nEs un solo modelo con muchas piezas idénticas, así que la velocidad puede variar con otros modelos."
+      "h": "c3f52fcdce09",
+      "t": "**SolidCraft fue el más rápido al abrir un modelo grande, mover una pieza y exportar el modelo en Windows.** SOLIDWORKS abrió el modelo y movió una pieza más rápido que FreeCAD, pero FreeCAD lo exportó mucho más rápido. El modelo usaba muchas piezas idénticas, así que otros diseños pueden dar resultados distintos."
     },
     "rev:solidcraft:method[0][0]": {
       "h": "df3c66419458",
@@ -489,8 +489,8 @@
       "t": "Requiere el plan Premium."
     },
     "orig:solidworks:perf.summary": {
-      "h": "d47871d84ad6",
-      "t": "**SolidCraft fue el más rápido en las tres tareas con un modelo de 4.000 piezas en Windows.** Abrió el modelo, lo exportó y movió una pieza antes que SOLIDWORKS y FreeCAD. SOLIDWORKS fue más rápido que FreeCAD al abrir y al mover una pieza, y FreeCAD fue mucho más rápido al exportar.\n\nEs un solo modelo con muchas piezas idénticas, así que la velocidad puede variar con otros modelos."
+      "h": "c3f52fcdce09",
+      "t": "**SolidCraft fue el más rápido al abrir un modelo grande, mover una pieza y exportar el modelo en Windows.** SOLIDWORKS abrió el modelo y movió una pieza más rápido que FreeCAD, pero FreeCAD lo exportó mucho más rápido. El modelo usaba muchas piezas idénticas, así que otros diseños pueden dar resultados distintos."
     },
     "orig:solidworks:perf.scope": {
       "h": "428ce516df11",

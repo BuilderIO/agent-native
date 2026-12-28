@@ -777,8 +777,8 @@
       "t": "OmniGraffle وExcalidraw على جهاز Mac"
     },
     "cmp:omnigraffle:add[1].summary": {
-      "h": "99d2803fbad7",
-      "t": "فتح Excalidraw رسمًا فيه 2,400 شكل في أقل من ثانية. واحتاج OmniGraffle إلى ما يقرب من عشر ثوان فقط لعرض نافذته. واستغرق تكرار 10,000 شكل وحذفها أكثر من عشر ثوان في OmniGraffle وأقل من ثانية في Excalidraw."
+      "h": "78cabac6fa33",
+      "t": "**فتح Excalidraw رسمًا معقدًا في أقل من ثانية. استغرق OmniGraffle قرابة عشر ثوانٍ لمجرد إظهار نافذته.** على جهاز Mac نفسه، واستغرق كلٌّ من تكرار مجموعة كبيرة من الأشكال وحذفها أكثر من عشر ثوانٍ في OmniGraffle وأقل من ثانية في Excalidraw."
     },
     "cmp:omnigraffle:add[1].method": {
       "h": "1a68b0283caa",

@@ -361,8 +361,8 @@
       "t": "um die E-Mails eines kleinen Unternehmens von Microsoft weg zu verlagern"
     },
     "orig:outlook:perf.summary": {
-      "h": "099ce13cd284",
-      "t": "**MailCrafts Desktop-App war auf dem Mac bei allen drei Aufgaben am schnellsten.** Sie und Thunderbird öffneten sieben Nachrichten in insgesamt weniger als einer Sekunde, Outlook brauchte etwa drei Sekunden. Outlook zeigte nach dem Start den Posteingang früher als Thunderbird, brauchte aber länger für die Suche."
+      "h": "9da631b7c125",
+      "t": "**Die Desktop-App von MailCraft war auf dem Mac am schnellsten beim Anzeigen des Posteingangs, beim Suchen und beim Öffnen von Nachrichten.** MailCraft und Thunderbird öffneten eine Reihe von Nachrichten in unter einer Sekunde, während Outlook etwa drei Sekunden brauchte. Outlook zeigte den Posteingang früher als Thunderbird, suchte aber langsamer."
     },
     "orig:outlook:perf.scope": {
       "h": "9db6bfcfacc0",
@@ -513,8 +513,8 @@
       "t": "Mittlere Zeit aus drei Runden pro Aufgabe · Mac · 28. Dezember 2026"
     },
     "cmp:outlook:trial.summary": {
-      "h": "099ce13cd284",
-      "t": "**MailCrafts Desktop-App war auf dem Mac bei allen drei Aufgaben am schnellsten.** Sie und Thunderbird öffneten sieben Nachrichten in insgesamt weniger als einer Sekunde, Outlook brauchte etwa drei Sekunden. Outlook zeigte nach dem Start den Posteingang früher als Thunderbird, brauchte aber länger für die Suche."
+      "h": "9da631b7c125",
+      "t": "**Die Desktop-App von MailCraft war auf dem Mac am schnellsten beim Anzeigen des Posteingangs, beim Suchen und beim Öffnen von Nachrichten.** MailCraft und Thunderbird öffneten eine Reihe von Nachrichten in unter einer Sekunde, während Outlook etwa drei Sekunden brauchte. Outlook zeigte den Posteingang früher als Thunderbird, suchte aber langsamer."
     },
     "cmp:outlook:trial.method": {
       "h": "b3262c1f599b",

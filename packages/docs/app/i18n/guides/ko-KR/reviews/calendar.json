@@ -469,8 +469,8 @@
       "t": "시간대 두 개가 나란히 있고 Studio planning, Review new concepts, Design workshop 일정 세 개가 있는 Agent-Native Calendar의 주간 보기"
     },
     "rev:calendar:perf": {
-      "h": "11bfc4a7edf4",
-      "t": "**Agent-Native Calendar는 5,000개 일정을 1.2초에 가져왔습니다. Thunderbird는 거의 3분이 걸렸습니다.** 5개월을 이동하는 것도 Agent-Native Calendar가 더 빨랐습니다. Thunderbird가 일정 5개를 찾는 것은 조금 더 빨랐습니다."
+      "h": "6d7e8494cf11",
+      "t": "**Agent-Native Calendar는 캘린더 전체를 몇 초 만에 가져왔습니다. Thunderbird는 거의 3분이 걸렸습니다.** 같은 Mac에서 Agent-Native Calendar는 월 전환도 더 빨랐고, Thunderbird는 일정 찾기는 약간 더 빨랐습니다."
     },
     "rev:calendar:story:week-planning.b[0].t[0]": {
       "h": "6ea373b478fc",
