@@ -21,7 +21,7 @@ The mods list, mod page, app page, review and comparison page each have one shar
 
 ## Reviewing comparisons
 
-When editing a guide or a new page, jump straight to each changed section without reading the introduction. Can a reader name the app, see what they gain, choose the right edition and take the first step? Follow the link and check the destination and the named control. Repeat on the relevant promotion, detail page, website and Desktop paths. Keep platform and setup details here only when they change what to do. Put test setup in the method.
+When editing a guide or a new page, jump straight to each changed section without reading the introduction. Can a reader name the app, see what they gain, choose the right edition and take the first step? Follow the link and check the destination and the named control. Repeat on the relevant promotion, detail page, website and Desktop paths. Keep a limit beside the action only when it changes the choice or the next step. Put setup, versions, exact timings, counts, grade scope and test exceptions in expandable details. Keep attribution with the example it covers.
 
 Judge the words and the footage separately. A clear PhotoCraft demo still needs a label such as “Edit text in PhotoCraft” and a direct link to the standalone edition when that is the one readers need. Say what stayed editable in the finished example.
 
@@ -41,13 +41,12 @@ These apply when writing or checking listings, mods, reviews, comparisons, ranki
 - Start the section that compares how two apps feel with what will be familiar coming from the original. Save single shortcuts and settings for the details.
 - When a review covers a free alternative to a specific product, name that product in the search title and H1. Use the full name a reader would search for and save individual controls for the body.
 - Keep titles, subtitles, headings and summaries short, clear and consistent. Don’t list operating systems in them. If a platform limit changes the choice, explain it in the text.
-- In performance text, say what feels fast or slow and what that means for someone’s work. Keep file sizes, page counts, rounds and machines in the timings or method. Say so when an app was slower, failed or wasn’t timed.
+- In performance openings, name the app that finished each real task faster, or say when the results were close. Explain what the difference means for the reader. Mention failures and major competitors left out of the timings. Keep file sizes, page counts, rounds and machines in the method.
 - Call an app by its name. Mention a version, edition or platform only where it changes what the reader should choose, and record the rest in the method. Never let a result from one edition pass for another’s.
 - Cover the range of work a heading promises, not one button or one scripted action. Narrow the heading if you’ve only checked one part.
 - Keep sample sizes, exclusions and test conditions in the tables or method. In the text, give the result and what to do about it.
 - Aim for two sentences or fewer in a paragraph. Never drop a limit, failure or safety warning to get there.
 - Put the key takeaway in white with `**…**`, once in the opening text and once in each section. In the intro highlight the stakes. Elsewhere mark the specific conclusion a reader should remember, usually a short sentence or phrase, and never a whole paragraph, a label or metadata. Read alone, the marked phrases should give a fair summary, limits included. Use the marks only where the page renders them with `Highlights`; elsewhere the asterisks show.
-- Write performance openings around what felt quick or slow, compared with which app, and where the difference mattered. Name any major competitor missing from the timings.
 - Keep grade rows to labels and grades. Keep report counts with user feedback and file counts and edition notes in the details. Check that a full row fits on desktop and groups cleanly on phones.
 - In user feedback, keep each quote exact. Set `emphasis` to a short verbatim phrase that carries the point, including any necessary qualifier. Keep source links secondary. Prefer distinct firsthand voices from different sites and discussions when they support the same takeaway. Never pad a sample for variety.
 - In “What to expect” cells, use occasional `**…**` for a consequential limit or next step.
@@ -66,7 +65,8 @@ These apply when writing or checking listings, mods, reviews, comparisons, ranki
 ## Choosing what to show
 
 - On the Store, keep category filters with their results. Open a listing with its icon, name, purpose, available action and gallery. Give the reader a concrete reason to try it before listing features and related mods. Show the host and the actual change on a mod page. Keep Get off retired items.
-- Show both apps at the top when you have real, useful views. The gallery below can have fewer columns. Compare the same task at the same scale. Use a different view in the opening, the gallery, each workflow and the mod examples. Check visible frames as well as filenames.
+- Show both apps at the top when you have real, useful views. The gallery below can have fewer columns. Open with a familiar task and a visible result in the unmodified app. Reserve modified interfaces for named mod demonstrations. Show each result once. Cut repeated scenes, redundant stills and unrelated images. Caption what changed or where to look when the difference needs explanation.
+- Compare the same input and crop at the same scale. Label the original and each app’s output. Check that the difference is visible on a phone. Check the actual frames, poster and caption together at 390 and 1440 pixels.
 - Keep the owl cutout and layered space poster for photo editors. Retire the brush loops and waves. Prefer the same sales workbook, newsletter, captioned film or code project on both sides of a comparison. Choose a legible work diagram for a whiteboard.
 - Record at about 1280 pixels wide for a half-page example. Frame the changing area closely enough to read at 390 pixels. Start still, make one change and hold the result. Use a matching poster and a smooth return. Prefer four to eight seconds when the task fits. Preserve pause, reduced motion and data saving. Keep text and side-by-side results still. Put playback details in the controls or folded evidence, and keep required credit.
 - Show one useful, available mod early when a recording demonstrates it. Make it clear what the mod adds. Keep other choices discoverable without repeating the clip.
