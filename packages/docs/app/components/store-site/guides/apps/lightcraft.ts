@@ -308,7 +308,7 @@ export const lightcraft: AppGuide = {
     "open-raw-photos":
       "LightCraft supports most Canon, Nikon, Sony, Fujifilm and Panasonic files. Compressed Olympus and OM System files, Nikon High Efficiency files and some uncompressed Nikon files open only as the embedded JPEG preview. In the web app, single RAW exports up to 42 megapixels worked, while the 45-to-60-megapixel single files we tried and batches with a 42-megapixel photo crashed repeatedly (edits survived reopening).",
     "import-photos":
-      "Both apps can import a shoot from a folder or card. LightCraft can also catalog files in place, which we haven’t checked in the version available here.",
+      "Lightroom can import a folder or a card. In LightCraft from Agent-Native, choose Import Photos and select the files. Import from Folder was grayed out on our Mac. We didn’t try a memory card.",
     "light-and-color":
       "Both apps let you adjust exposure, contrast, highlights, shadows and saturation for the whole photo.",
     "white-balance":
@@ -329,9 +329,9 @@ export const lightcraft: AppGuide = {
     albums:
       "Adobe Lightroom and LightCraft can both fill an album for you from rules such as a rating or camera.",
     "find-by-date-or-keyword":
-      "Lightroom filters by date, keyword or camera model. LightCraft has Keywords and By Date views on desktop, but we haven’t checked those in its web app.",
+      "LightCraft grouped photos by date. We added a keyword and filtered by it to find the one matching photo out of 27. Lightroom also filters by camera model.",
     "clean-up-noise":
-      "LightCraft's desktop app has a one-switch cleanup for RAW files from most cameras, but not Fujifilm X-Trans files or JPEGs. It doesn't use an AI model unless you add one. Lightroom and LightCraft also have noise sliders you set yourself.",
+      "Use the Noise Reduction slider in LightCraft. It reduced grain in our export. AI Denoise was grayed out for a JPEG. On a RAW photo, setting it to 100 gave us exactly the same file as leaving it off.",
     "remove-objects":
       "LightCraft fills the spot from nearby parts of the photo, which suits dust and small marks. Lightroom can also create new detail to fill a bigger gap.",
     "select-sky-or-subject":
@@ -343,11 +343,11 @@ export const lightcraft: AppGuide = {
     "help-picking-the-best":
       "Adobe Lightroom and LightCraft can both group similar shots and spot blurry ones. LightCraft can't tell when someone's eyes are closed.",
     "find-people":
-      "LightCraft's desktop app needs extra downloads before it can find faces and suggest names.",
+      "In LightCraft from Agent-Native, Detect Faces found no one in our portraits. The separate desktop app needs extra downloads to suggest names.",
     "move-a-classic-catalog":
       "Lightroom leaves behind smart collections, folder structure and edit history. LightCraft’s desktop app turns smart collections into ordinary albums and can change the look of edited photos. The version available here can’t import a Lightroom catalog.",
     "print-photos":
-      "Lightroom Classic, included when you buy from Adobe, prints directly. LightCraft's desktop app lays out the page and saves a PDF for you to print.",
+      "Lightroom Classic prints directly. We opened LightCraft’s print preview on a Mac but didn’t print a page or make a contact sheet.",
     "enlarge-with-ai":
       "Lightroom's Super Resolution doubles a photo's width and height. LightCraft has no match for it.",
     "shoot-while-connected":
