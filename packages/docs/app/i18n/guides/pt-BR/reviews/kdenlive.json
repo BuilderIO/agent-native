@@ -501,8 +501,8 @@
       "t": "O Kdenlive tem um mixer de faixas, mas não encontramos uma forma de gravar movimentos dos faders."
     },
     "rev:kdenlive:note:srt": {
-      "h": "4460aeeef341",
-      "t": "Importamos e exportamos arquivos SRT no Premiere Pro. No Kdenlive, vimos as legendas do próprio filme na linha do tempo."
+      "h": "99179b7ed22b",
+      "t": "Importamos e exportamos arquivos SRT no Premiere Pro. O Kdenlive 26.12 importou e exportou um arquivo SRT escrito à mão. Ele manteve todas as seis legendas, o tempo delas, acentos e quebras de linha, adicionando um espaço final a duas linhas."
     },
     "orig:premiere-pro:plans": {
       "h": "f4c5c7565026",

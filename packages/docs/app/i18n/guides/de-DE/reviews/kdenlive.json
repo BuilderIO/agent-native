@@ -501,8 +501,8 @@
       "t": "Kdenlive hat einen Spur-Mixer, aber wir haben keine Möglichkeit gefunden, Fader-Bewegungen aufzuzeichnen."
     },
     "rev:kdenlive:note:srt": {
-      "h": "4460aeeef341",
-      "t": "In Premiere Pro haben wir SRT-Dateien importiert und exportiert. In Kdenlive haben wir die eingebetteten Untertitel des Films in der Zeitleiste gesehen."
+      "h": "99179b7ed22b",
+      "t": "In Premiere Pro haben wir SRT-Dateien importiert und exportiert. Kdenlive 26.12 importierte und exportierte eine handgeschriebene SRT-Datei. Es behielt alle sechs Untertitel, deren Timing, Akzente und Zeilenumbrüche bei und fügte an zwei Zeilen ein nachgestelltes Leerzeichen hinzu."
     },
     "orig:premiere-pro:plans": {
       "h": "f4c5c7565026",
