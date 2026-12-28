@@ -800,7 +800,7 @@ export const sourcePackages = {
   },
   "thread-compaction": {
     manifest: threadCompaction,
-    patchId: "e0fbeefcdc0c538ca94ff26a924dcef3f7dad09f026bc6ae0620000ddded027f",
+    patchId: "25ea55d201c10b2096c284c8aeddaca44118a8c5028b2501e32bbc5eaf53785a",
   },
   "last-project": {
     manifest: lastProject,

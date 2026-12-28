@@ -849,6 +849,17 @@ index 5f6a980..668740e 100644
                ...(input.group === undefined ? {} : { group: input.group }),
                ...(input.importedNativeThread === undefined
                  ? {}
+diff --git a/apps/server/src/provider/agentContextBudget.json b/apps/server/src/provider/agentContextBudget.json
+index 1a58615..addee8c 100644
+--- a/apps/server/src/provider/agentContextBudget.json
++++ b/apps/server/src/provider/agentContextBudget.json
+@@ -1,5 +1,5 @@
+ {
+   "claudeSystemAppendBytes": 6272,
+   "codexAdditionalContextBytes": 8076,
+-  "mcpToolListJsonBytes": 64165
++  "mcpToolListJsonBytes": 64450
+ }
 diff --git a/apps/server/src/server.ts b/apps/server/src/server.ts
 index cffb7df..06fed89 100644
 --- a/apps/server/src/server.ts
