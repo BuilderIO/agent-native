@@ -953,8 +953,8 @@
       "t": "Formats d’échange de FilmCraft"
     },
     "alt:final-cut-pro:app:filmcraft.rev.good[2]": {
-      "h": "0a462e9669c3",
-      "t": "**Enregistrez un mixage tout en le regardant.** La table de mixage peut enregistrer vos mouvements de curseurs pendant la lecture. Vous pouvez ensuite les modifier sur la timeline. Nous n’avons pas enregistré de mixage."
+      "h": "138a1d5291ed",
+      "t": "**Enregistrez vos variations de volume en écoutant.** Dans FilmCraft 0.21.1 pour Mac, nous avons déplacé le fader de piste pendant la lecture en mode Write. Le fader a répété ces mouvements après la réouverture du projet."
     },
     "cmp:final-cut-pro:speed[FilmCraft]": {
       "h": "141cc433d328",

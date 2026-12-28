@@ -953,8 +953,8 @@
       "t": "FilmCraft 的交换格式"
     },
     "alt:final-cut-pro:app:filmcraft.rev.good[2]": {
-      "h": "0a462e9669c3",
-      "t": "**观看时录制混音。**混音器可以在播放时录下推子操作，之后你还能在时间轴上调整。我们没有录制混音。"
+      "h": "138a1d5291ed",
+      "t": "**边听边录制音量变化。** 在 Mac 版 FilmCraft 0.21.1 中，我们在 Write 模式下于播放过程中移动了轨道推子。重新打开项目后，推子重复了这些移动。"
     },
     "cmp:final-cut-pro:speed[FilmCraft]": {
       "h": "141cc433d328",

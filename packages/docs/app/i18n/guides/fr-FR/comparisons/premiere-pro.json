@@ -293,8 +293,8 @@
       "t": "**Rognez au clavier.** Q et W effectuent des coupes avec raccord, et un moniteur affiche les deux côtés de la coupe."
     },
     "alt:premiere-pro:app:filmcraft.rev.good[2]": {
-      "h": "5040a14c1633",
-      "t": "**La musique peut accompagner une voix.** La table de mixage enregistre les mouvements des curseurs pendant la lecture, pour que vous puissiez les ajuster ensuite. Nous n’avons pas enregistré de mixage."
+      "h": "138a1d5291ed",
+      "t": "**Enregistrez vos variations de volume en écoutant.** Dans FilmCraft 0.21.1 pour Mac, nous avons déplacé le fader de piste pendant la lecture en mode Write. Le fader a répété ces mouvements après la réouverture du projet."
     },
     "alt:premiere-pro:app:filmcraft.rev.bad[0]": {
       "h": "27a5b370e62f",

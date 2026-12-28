@@ -953,8 +953,8 @@
       "t": "Die Austauschformate von FilmCraft"
     },
     "alt:final-cut-pro:app:filmcraft.rev.good[2]": {
-      "h": "0a462e9669c3",
-      "t": "**Nehmen Sie eine Mischung während der Wiedergabe auf.** Der Mixer kann Ihre Faderbewegungen während der Wiedergabe aufnehmen. Anschließend können Sie sie auf der Zeitleiste anpassen. Wir haben keine Mischung aufgenommen."
+      "h": "138a1d5291ed",
+      "t": "**Lautstärkeänderungen beim Zuhören aufzeichnen.** In FilmCraft 0.21.1 für Mac haben wir den Spur-Fader während der Wiedergabe im Write-Modus bewegt. Nach dem erneuten Öffnen des Projekts wiederholte der Fader diese Bewegungen."
     },
     "cmp:final-cut-pro:speed[FilmCraft]": {
       "h": "141cc433d328",

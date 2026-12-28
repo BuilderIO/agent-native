@@ -61,8 +61,8 @@
       "t": "**Ihre Untertitel bleiben bearbeitbar.** Sie können eine SRT-Datei importieren, den Text korrigieren und ihn wieder als separate Datei speichern."
     },
     "rev:filmcraft:v.good[2]": {
-      "h": "ee9dbdbe5b7d",
-      "t": "**Sie können den Mix während des Hörens anpassen.** Bewegen Sie einen Fader, während das Video läuft, und korrigieren Sie die Änderungen anschließend in der Timeline. Wir haben selbst keinen Mix auf diese Weise aufgenommen."
+      "h": "138a1d5291ed",
+      "t": "**Lautstärkeänderungen beim Zuhören aufzeichnen.** In FilmCraft 0.21.1 für Mac haben wir den Spur-Fader während der Wiedergabe im Write-Modus bewegt. Nach dem erneuten Öffnen des Projekts wiederholte der Fader diese Bewegungen."
     },
     "rev:filmcraft:v.bad[0]": {
       "h": "970ca2c3b935",
@@ -353,8 +353,8 @@
       "t": "Kann ich die Musik leiser machen, wenn jemand zu sprechen beginnt?"
     },
     "rev:filmcraft:story:audio.body": {
-      "h": "6750526c4ff5",
-      "t": "Wie in Premiere **kannst du die Musik während der Wiedergabe leiser machen und die Fader-Bewegungen auf der Zeitleiste bearbeiten.** Wir haben selbst keinen Mix aufgenommen.\n\n**Audio-Plug-ins bleiben zurück.** FilmCraft kann VST3 oder Audio Units nicht laden, sodass ein Mix, der davon abhängt, neu aufgebaut werden muss."
+      "h": "beaa34d14166",
+      "t": "**Der Mixer merkt sich, wie Sie den Spur-Fader bewegt haben.** In FilmCraft 0.21.1 für Mac haben wir ihn während der Wiedergabe im Write-Modus bewegt. Nach dem erneuten Öffnen des Projekts folgte der Fader diesen Änderungen, auch wenn die Lautstärkelinie auf dem Clip flach aussah.\n\n**Audio-Plug-ins bleiben zurück.** FilmCraft kann VST3 oder Audio Units nicht laden, sodass ein Mix, der davon abhängt, neu aufgebaut werden muss."
     },
     "rev:filmcraft:story:audio.img[0].alt": {
       "h": "876f51a69c01",
@@ -465,8 +465,8 @@
       "t": "Mit beiden Apps können Sie eine Sequenz als Clip in einer anderen verwenden. Wir haben in keiner der beiden Apps einen verschachtelten Schnitt erstellt."
     },
     "rev:filmcraft:note:mixer": {
-      "h": "7d9bd91f5293",
-      "t": "Beide können Fader-Bewegungen während der Wiedergabe aufnehmen. Wir haben in keiner der beiden Apps einen Mix aufgenommen."
+      "h": "07f5569b68ed",
+      "t": "Wir haben Bewegungen des Spur-Faders in FilmCraft 0.21.1 für Mac aufgezeichnet. In Premiere Pro und in der Web-Edition von FilmCraft haben wir das nicht ausprobiert."
     },
     "rev:filmcraft:note:loudness": {
       "h": "cc2625e82048",

@@ -61,8 +61,8 @@
       "t": "**Vos sous-titres restent modifiables.** Vous pouvez importer un fichier SRT, corriger le texte et l’enregistrer à nouveau dans un fichier séparé."
     },
     "rev:filmcraft:v.good[2]": {
-      "h": "ee9dbdbe5b7d",
-      "t": "**Vous pouvez régler le mixage à l’écoute.** Faites glisser un fader pendant la lecture de la vidéo, puis ajustez les mouvements sur la timeline. Nous n’avons pas enregistré de mixage de cette façon."
+      "h": "138a1d5291ed",
+      "t": "**Enregistrez vos variations de volume en écoutant.** Dans FilmCraft 0.21.1 pour Mac, nous avons déplacé le fader de piste pendant la lecture en mode Write. Le fader a répété ces mouvements après la réouverture du projet."
     },
     "rev:filmcraft:v.bad[0]": {
       "h": "970ca2c3b935",
@@ -353,8 +353,8 @@
       "t": "Puis-je baisser la musique dès que quelqu’un commence à parler ?"
     },
     "rev:filmcraft:story:audio.body": {
-      "h": "6750526c4ff5",
-      "t": "Comme dans Premiere, **vous pouvez baisser la musique pendant la lecture et modifier les mouvements du fader sur la timeline.** Nous n’avons pas enregistré de mix nous-mêmes.\n\n**Les plugins audio restent de côté.** FilmCraft ne peut pas charger de VST3 ni d’Audio Units : un mix qui en dépend doit donc être reconstruit."
+      "h": "beaa34d14166",
+      "t": "**La table de mixage mémorise la façon dont vous avez déplacé le fader de piste.** Dans FilmCraft 0.21.1 pour Mac, nous l’avons déplacé pendant la lecture en mode Write. Après la réouverture du projet, le fader a suivi ces variations même si la ligne de volume sur le clip paraissait plate.\n\n**Les plugins audio restent de côté.** FilmCraft ne peut pas charger de VST3 ni d’Audio Units : un mix qui en dépend doit donc être reconstruit."
     },
     "rev:filmcraft:story:audio.img[0].alt": {
       "h": "876f51a69c01",
@@ -465,8 +465,8 @@
       "t": "Les deux permettent d’utiliser une séquence comme clip dans une autre. Nous n’avons pas créé de montage imbriqué dans l’une ou l’autre application."
     },
     "rev:filmcraft:note:mixer": {
-      "h": "7d9bd91f5293",
-      "t": "Les deux peuvent enregistrer les mouvements des faders pendant la lecture. Nous n’avons enregistré de mixage dans aucune des deux applications."
+      "h": "07f5569b68ed",
+      "t": "Nous avons enregistré les mouvements du fader de piste dans FilmCraft 0.21.1 pour Mac. Nous n’avons essayé cela ni dans Premiere Pro ni dans l’édition web de FilmCraft."
     },
     "rev:filmcraft:note:loudness": {
       "h": "cc2625e82048",
