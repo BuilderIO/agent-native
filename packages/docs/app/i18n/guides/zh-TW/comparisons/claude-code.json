@@ -337,8 +337,8 @@
       "t": "**盡可能將指示放在 AGENTS.md 中，**並用 Git 來復原變更。"
     },
     "alt:claude-code:compat.table.caption": {
-      "h": "b033697dac8b",
-      "t": "這些工具都會直接開啟你現有的資料夾。T3 Code 會執行你所選的代理，因此我們沒有將它當作第四個代理來評分。"
+      "h": "f4b37b2328bc",
+      "t": "我們在 T3 Code 中手動編輯了套件說明；OpenCode 和 Codex CLI 則透過腳本回覆新增了一行空白行。十個專案都保留了每次編輯，但只有這兩個代理程式執行了相同的工作。"
     },
     "alt:claude-code:compat.table.col[0]": {
       "h": "cd20ee42e310",
@@ -373,8 +373,8 @@
       "t": "選擇 New worktree 以建立獨立副本"
     },
     "alt:claude-code:compat.table.row[1].c[2]": {
-      "h": "4781e33de573",
-      "t": "開啟同一個資料夾並選擇 Claude Code。輸入 $ 可檢視技能。在 Settings → Tools 中，於 Found in your agents 下尋找 MCP 伺服器。"
+      "h": "1d1677e183cd",
+      "t": "新的 Claude Code 對話不需要匯入，就能直接使用我們原有的 Claude skills 和 MCP 工具。如果想同時與 Codex 共用工具，請到 Settings → Tools 新增。"
     },
     "alt:claude-code:cred[0].text": {
       "h": "033f7d52de60",

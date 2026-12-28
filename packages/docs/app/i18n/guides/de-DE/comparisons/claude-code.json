@@ -337,8 +337,8 @@
       "t": "**Übernehmen Sie Anweisungen nach Möglichkeit in AGENTS.md,** und nutzen Sie Git zum Rückgängigmachen."
     },
     "alt:claude-code:compat.table.caption": {
-      "h": "b033697dac8b",
-      "t": "Diese Tools öffnen deinen vorhandenen Ordner. T3 Code führt den von dir gewählten Agenten aus, daher haben wir es nicht als vierten Agenten bewertet."
+      "h": "f4b37b2328bc",
+      "t": "Wir haben Paketbeschreibungen in T3 Code von Hand bearbeitet. OpenCode und Codex CLI fügten mit geskripteten Antworten eine Leerzeile hinzu. Alle zehn Projekte behielten jede Änderung bei, aber nur die Agenten erledigten dieselbe Aufgabe."
     },
     "alt:claude-code:compat.table.col[0]": {
       "h": "cd20ee42e310",
@@ -373,8 +373,8 @@
       "t": "Wähle New worktree für eine separate Kopie"
     },
     "alt:claude-code:compat.table.row[1].c[2]": {
-      "h": "4781e33de573",
-      "t": "Öffne denselben Ordner und wähle Claude Code. Gib $ ein, um Skills anzuzeigen. Unter Settings → Tools findest du MCP-Server im Bereich Found in your agents."
+      "h": "1d1677e183cd",
+      "t": "Neue Threads in Claude Code nutzten unsere Claude-Skills und MCP-Tools ohne Import. Um ein Tool auch mit Codex zu teilen, füge es unter Settings → Tools hinzu."
     },
     "alt:claude-code:cred[0].text": {
       "h": "033f7d52de60",
