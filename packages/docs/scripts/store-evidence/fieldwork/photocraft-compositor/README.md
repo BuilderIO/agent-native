@@ -21,11 +21,11 @@ Both apps ran offline on the same Mac mini (M4, 10 cores, 16 GB of memory, macOS
 | Editor     | Job                    | Round 1 | Round 2 | Round 3 | Round 4 | Round 5 | Median |
 | ---------- | ---------------------- | ------: | ------: | ------: | ------: | ------: | -----: |
 | Compositor | Open the 604 MB PSD    |  1589.8 |  1549.2 |  1561.9 |  1567.7 |  1553.4 | 1561.9 |
-| Compositor | Export a full-size PNG |  1568.8 |  1565.2 |  1512.6 |       — |       — | 1565.2 |
-| Compositor | Write a layered PSD    |  3841.5 |  3878.3 |  3872.0 |       — |       — | 3872.0 |
+| Compositor | Export a full-size PNG |  1568.8 |  1565.2 |  1512.6 |         |         | 1565.2 |
+| Compositor | Write a layered PSD    |  3841.5 |  3878.3 |  3872.0 |         |         | 3872.0 |
 | PhotoCraft | Open the 604 MB PSD    |  3632.1 |  3616.9 |  3662.7 |  3662.2 |  3609.7 | 3632.1 |
-| PhotoCraft | Export a full-size PNG |  3331.6 |  3342.1 |  3291.5 |       — |       — | 3331.6 |
-| PhotoCraft | Write a layered PSD    |  3988.5 |  4384.8 |  4171.7 |       — |       — | 4171.7 |
+| PhotoCraft | Export a full-size PNG |  3331.6 |  3342.1 |  3291.5 |         |         | 3331.6 |
+| PhotoCraft | Write a layered PSD    |  3988.5 |  4384.8 |  4171.7 |         |         | 4171.7 |
 
 Compositor was faster on all three jobs. For each job we gave full credit through 100 ms above the faster median. We divided each median by that limit, treating ratios below one as one. Each score is 100 divided by the geometric mean of the three ratios.
 
