@@ -733,8 +733,8 @@
       "t": "VS Code (OSS) 可以執行這些擴充功能，但它從名為 Open VSX 的開放市集取得擴充功能，而非 Microsoft 的市集。多數熱門擴充功能都找得到。Zed 無法執行這些擴充功能。Cursor 也使用 Open VSX，並以自家的擴充功能取代部分 Microsoft 擴充功能。"
     },
     "cmp:vs-code:row:ai.note": {
-      "h": "63ad92cb9742",
-      "t": "VS Code 內建 Copilot。Zed 和 Cursor 有自己的代理。Agent-Native 中的 VS Code (OSS) 包含 GitHub Copilot。我們開啟了聊天並進入 GitHub 登入畫面。我們沒有測試登入後的功能。"
+      "h": "3470b83a02f4",
+      "t": "VS Code 內建 Copilot。Zed 和 Cursor 有自己的代理。Agent-Native 中的 VS Code (OSS) 包含 GitHub Copilot。我們進入了 GitHub 登入畫面，但無法驗證程式碼建議或代理模式。"
     },
     "cmp:vs-code:row:predictions.note": {
       "h": "99c9c20102a4",

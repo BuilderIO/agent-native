@@ -313,8 +313,8 @@
       "t": "Linux에서 오래된 InDesign 파일을 열 수 있나요?"
     },
     "alt:indesign:app:designcraft.rev.qa[2].a": {
-      "h": "941d4cdd4da6",
-      "t": "**Linux용 DesignCraft 0.23.0에서 .indd 전단지 한 개를 열었습니다.** 글꼴 네 개가 누락되고 텍스트가 프레임을 넘쳤지만, 제목을 바꾸고 DesignCraft 사본으로 저장할 수 있었습니다."
+      "h": "add9ef4cd57b",
+      "t": "**Linux의 DesignCraft에서 일부 InDesign 파일을 열 수 있습니다. 글꼴을 교체하고 레이아웃을 수정해야 할 수도 있습니다.** Linux의 DesignCraft에서 .indd 전단지 한 개를 사용해 보았습니다. 제목을 수정하고 DesignCraft 사본으로 저장할 수 있었지만, 글꼴 네 개가 누락되었고 일부 텍스트가 프레임을 벗어났습니다."
     },
     "alt:indesign:app:designcraft.rev.qa[2].sources[0]": {
       "h": "938c2f89ebe5",

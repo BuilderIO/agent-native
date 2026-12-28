@@ -3,13 +3,13 @@ import type { Trial } from "../store-fieldwork";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const pitchTrial: Trial = {
   fullGroup: true,
+  ownSession: ["DeckCraft"],
   summary:
     "**Open Slide exported the big deck to PDF fastest by far, and Pitch was slowest at replacing pictures.** All three opened the deck quickly. Pitch showed each new picture almost at once, even though the slide kept changing for seconds afterward. DeckCraft’s grade covers its web edition only.",
   method:
-    "December 26, 2026 · We tested on a Mac mini with an M4 chip, 10 cores and 16 GB, running macOS 26.6.2 and Chrome 159.0.8154.113. We used Pitch on the web with its free plan, the Open Slide you install from a terminal, version 2.6.0, and DeckCraft’s web edition, version 0.20.0. Pitch works over the internet, so its times depend on the connection. The other two ran from a small server on the same Mac. The apps took turns for three rounds. Pitch’s opening times varied, so it got rounds 4 and 5. Open Slide and DeckCraft ran theirs afterwards, when we already knew the earlier times, and not in turn with Pitch. All five rounds count. The first three alone would give the same grades. The deck is NASA’s public 31-slide presentation about the Roman Space Telescope, plus two more sets of those slides with mirrored or cropped pictures. We tripled it to make a heavier test than a short everyday presentation. Pitch and DeckCraft got it as a PowerPoint file of about 51 MB, which we had imported into Pitch beforehand. Open Slide can’t open PowerPoint files, so we rebuilt the deck in its own format with the same slides, pictures and text. Opening ends with the last visible change on slide 1 or in the previews you can see beside it. We didn’t wait for all 93 previews. In Pitch and Open Slide, it starts with the click on the deck in the freshly loaded deck list. In DeckCraft, it starts when the file is chosen in an editor that was already running, which may help it. For the pictures, we replaced one on each of slides 1, 3, 10, 11, 15, 19, 23 and 27. The new ones were enlarged NASA pictures with grain added, up to 4.6 MB each. We add up eight waits, each from choosing the file until the slide stops changing. Pitch showed each new picture sharp, then softer, then sharp again, and our time ends with that last change. If we stopped at the first full picture instead, Pitch’s eight waits would add up to about 1.4 seconds rather than 28, and all three grades would stay the same. Open Slide’s saving time is included, until it says “Saved”. Pitch saves by itself and doesn’t show when, so no saving time is in its result. DeckCraft exports the edited deck without a save. For the PDF, we used the edited deck and timed from the last export click until the finished file was in the Downloads folder. Pitch makes the PDF on its own servers, so its time includes the download. We chose its high-quality PDF. On the free plan, it adds a page of its own after the 93 slides. Open Slide uses Chrome’s own printing, and our test browser saved the file without showing the print window, where you would also click Save. The PDFs differ a lot in size: about 73 MB from Open Slide, 307 MB from Pitch and 414 MB from DeckCraft. Before we looked at a round’s times, a script compared the last picture of every opened deck and replaced picture, and every PDF, with our own drawings of the slides. All were right. Moving between slides and opening menus isn’t in the times. The 3 seconds we wait to be sure a slide has stopped changing aren’t in the times either. Our timer can miss the last faint step of a fade, about 17 ms per picture. Our own checks used up to 12% of one of the ten processor cores, a little more with Pitch than with the others. A log kept about four times a second showed no other program in front of the browser. It could miss something shorter. A check planned beforehand would have given Open Slide a C; we left it out because it takes off more time than some of the waits lasted.\n\nDeckCraft’s D is close to a C. If our timer had stopped 57 ms too early at the opening and at every picture change in Open Slide, but not in DeckCraft, DeckCraft would get a C.",
+    "December 26 and 28, 2026 · We tested on two Mac minis of the same model, each with an M4 chip, 10 cores and 16 GB, running macOS 26.6.2 and Chrome 159.0.8154.113. We used Pitch on the web with its free plan, the Open Slide you install from a terminal, version 2.6.0, and DeckCraft’s web edition, version 0.20.0. Pitch works over the internet, so its times depend on the connection. The other two ran from a small server on the same Mac. All three apps took turns for three rounds on December 26. Pitch’s opening times varied, so it got rounds 4 and 5. Open Slide ran its own afterwards, when we already knew the earlier times, and not in turn with Pitch. DeckCraft’s times come from five rounds by itself on the second Mac on December 28, because the edition Get installs makes PDFs faster than the one we tested first. One run of that first edition on the second Mac came within 2% of its earlier times. All five rounds count for each app. The first three alone would give the same grades. DeckCraft’s C is close to a D: without the time to open the deck, it would get a D. The deck is NASA’s public 31-slide presentation about the Roman Space Telescope, plus two more sets of those slides with mirrored or cropped pictures. We tripled it to make a heavier test than a short everyday presentation. Pitch and DeckCraft got it as a PowerPoint file of about 51 MB, which we had imported into Pitch beforehand. Open Slide can’t open PowerPoint files, so we rebuilt the deck in its own format with the same slides, pictures and text. Opening ends with the last visible change on slide 1 or in the previews you can see beside it. We didn’t wait for all 93 previews. In Pitch and Open Slide, it starts with the click on the deck in the freshly loaded deck list. In DeckCraft, it starts when the file is chosen in an editor that was already running, which may help it. For the pictures, we replaced one on each of slides 1, 3, 10, 11, 15, 19, 23 and 27. The new ones were enlarged NASA pictures with grain added, up to 4.6 MB each. We add up eight waits, each from choosing the file until the slide stops changing. Pitch showed each new picture sharp, then softer, then sharp again, and our time ends with that last change. If we stopped at the first full picture instead, Pitch’s eight waits would add up to about 1.4 seconds rather than 28, and all three grades would stay the same. Open Slide’s saving time is included, until it says “Saved”. Pitch saves by itself and doesn’t show when, so no saving time is in its result. DeckCraft exports the edited deck without a save. For the PDF, we used the edited deck and timed from the last export click until the finished file was in the Downloads folder. Pitch makes the PDF on its own servers, so its time includes the download. We chose its high-quality PDF. On the free plan, it adds a page of its own after the 93 slides. Open Slide uses Chrome’s own printing, and our test browser saved the file without showing the print window, where you would also click Save. The PDFs differ a lot in size: about 73 MB from Open Slide, 305 MB from DeckCraft and 307 MB from Pitch. Before we looked at a round’s times, a script compared the last picture of every opened deck and replaced picture, and every PDF, with our own drawings of the slides. All were right. Moving between slides and opening menus isn’t in the times. The 3 seconds we wait to be sure a slide has stopped changing aren’t in the times either. Our timer can miss the last faint step of a fade, about 17 ms per picture. On December 26, our own checks used up to 12% of one of the ten processor cores, a little more with Pitch than with the others. A log kept about four times a second showed no other program in front of the browser. It could miss something shorter. A check planned beforehand would have given Open Slide a C; we left it out because it takes off more time than some of the waits lasted.",
   gradeNotes: {
     "Open Slide": "Close to a C on a stricter count.",
-    DeckCraft: "DeckCraft’s D is close to a C.",
     Pitch:
       "Pitch works over the internet, so its times depend on your connection. Counted only to the first full picture, Pitch would still get a D.",
   },
@@ -83,16 +83,16 @@ export const pitchTrial: Trial = {
         {
           task: "Open a 93-slide deck to the first slide",
           ms: [
-            1122.5286767656253, 1127.147033203124, 1121.9035527500018,
-            1121.4804960937508, 1122.1499052656254,
+            1121.162045906247, 1127.3524228594033, 1122.9689511874458,
+            1122.0605742187472, 1121.9237431562506,
           ],
           rounds: [1, 2, 3, 4, 5],
         },
         {
           task: "Replace 8 pictures in a 93-slide deck",
           ms: [
-            3190.5441777499946, 3187.4072929687245, 3177.3336679687272,
-            3183.0486669999736, 3192.7752959062127,
+            3369.880030265602, 3348.7801650936017, 3354.8050732655684,
+            3311.2431386407698, 3349.5720712812617,
           ],
           rounds: [1, 2, 3, 4, 5],
           actions: 8,
@@ -100,8 +100,8 @@ export const pitchTrial: Trial = {
         {
           task: "Export 93 pages as a PDF",
           ms: [
-            41728.78154199998, 41783.655792000005, 41813.979708,
-            41678.77129199999, 41668.40654199998,
+            26203.598999999987, 26013.95750000002, 26017.743958000094,
+            26125.231625000015, 26009.184584000148,
           ],
           rounds: [1, 2, 3, 4, 5],
         },
@@ -124,7 +124,7 @@ export const pitchLongDeckTrial: Trial = {
     Pitch:
       "Pitch opened the deck fastest, and it was already imported. It took longer at the other three jobs.",
     DeckCraft:
-      "DeckCraft’s web edition earned an A here and a D on the 93-slide deck. That test timed different jobs, including replacing pictures and exporting a PDF. The table shows the grade from that test.",
+      "DeckCraft’s web edition earned an A here and a C on the 93-slide deck. That test timed different jobs, including replacing pictures and exporting a PDF. The table shows the grade from that test.",
   },
   summary: longDeckSummary,
   method:

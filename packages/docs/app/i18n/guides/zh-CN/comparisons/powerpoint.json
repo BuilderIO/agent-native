@@ -843,6 +843,22 @@
     "cmp:powerpoint:add[2].metric": {
       "h": "4c08ebdd687a",
       "t": "PowerPoint 与 DeckCraft 网页版，含复制幻灯片"
+    },
+    "cmp:powerpoint:add[3].metric": {
+      "h": "d91f65f829fe",
+      "t": "LibreOffice Impress、DeckCraft 和 Open Slide"
+    },
+    "cmp:powerpoint:add[3].scope": {
+      "h": "2aeab90d0f88",
+      "t": "每项任务三轮 · Mac · 2026年12月28日"
+    },
+    "cmp:powerpoint:add[3].summary": {
+      "h": "c326cff2fdfa",
+      "t": "**LibreOffice Impress 将一份很长的演示文稿导出为 PDF 的速度是 DeckCraft 的三倍多。** Open Slide 仅需 Impress 约四分之一的时间。Impress 和 DeckCraft 打开演示文稿的速度大致相当，DeckCraft 保存 PowerPoint 副本最快。PowerPoint 本次测试未计入时间，因此不要将 Impress 的评级与 PowerPoint 相比。"
+    },
+    "cmp:powerpoint:add[3].method": {
+      "h": "bcd1f3e23bcf",
+      "t": "2026年12月28日 · 我们在一台配有 M4 芯片、16 GB 内存且运行 macOS 26.6.2 的 Mac mini 上，使用了 LibreOffice Impress 26.8.4.1、Get 安装的 DeckCraft 0.20.0 版本以及 Open Slide 2.6.0。DeckCraft 和 Open Slide 在同一台 Mac 上的 Chrome 159.0.8154.113 中运行。各款应用轮流进行了三轮，每项任务我们均取中间用时。所有任务的最大波动幅度为 10%。\n\nImpress 和 DeckCraft 每次都打开同一份包含 465 张幻灯片的 PowerPoint 文件的新副本。Open Slide 无法打开此类文件，因此它使用了以自身格式重建的演示文稿副本。我们将打开演示文稿的时间与跳转到最后一张幻灯片的时间相加。Open Slide 在跳转时需要多点一次。两次导出均在成品文件停止增长时结束。每个 PDF 均为 465 页，每份 PowerPoint 副本均为 465 张幻灯片。\n\n我们未将 PowerPoint 纳入测试，因为这台 Mac 没有其许可证。本页面上 PowerPoint 自身的时间来自一台更快的 Mac，因此无法直接对比时间。导出的 PDF 大小分别为：Impress 38 MB、Open Slide 55 MB、DeckCraft 285 MB。排除任何一轮测试，给出的字母评级均相同。"
     }
   }
 }

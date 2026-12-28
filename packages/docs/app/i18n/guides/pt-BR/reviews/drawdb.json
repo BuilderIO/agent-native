@@ -137,12 +137,12 @@
       "t": "Usamos um script para converter 20 designs de bancos de dados dos nossos próprios apps em SQL. Importamos cada arquivo SQL para o dbdiagram.io e salvamos o texto DBML do editor, porque o menu Export não oferece DBML. Verificamos se era possível importar o DBML no drawDB, renomear uma coluna, exportar o DBML e reabri-lo nos dois editores sem perder outras partes da estrutura do banco de dados. Em um design, uma chave composta por três colunas voltou escrita em cada coluna, em vez de em uma única linha. O dbdiagram.io continuou mostrando as mesmas três colunas da chave. Informamos a contagem sem uma letra porque esses arquivos vieram do nosso script."
     },
     "rev:drawdb:method[6][0]": {
-      "h": "9ca545c48081",
-      "t": "Começamos com 24 designs publicados, 19 em SQL e 5 em DBML. Pegamos o DBML dos 16 designs que o dbdiagram.io abriu e testamos no drawDB. Dos 6 que abriram, renomeamos uma coluna, exportamos o DBML e tentamos reabrir cada exportação nos dois editores. Apenas 2 dos 16 voltaram completos. Só os designs publicados contam para a nota. Antes de carregar o dbdiagram.io, bloqueamos Sentry, Crisp e community.dbdiagram.io. Desses três, a página tentou contatar apenas o Sentry."
+      "h": "dcc9beccb513",
+      "t": "Começamos com 24 designs publicados, 19 em SQL e 5 em DBML. Pegamos o DBML dos 16 designs que o dbdiagram.io abriu e testamos no drawDB. Dos 6 que abriram, renomeamos uma coluna, exportamos o DBML e tentamos reabrir cada exportação nos dois editores. Apenas 2 dos 16 voltaram completos. Antes de carregar o dbdiagram.io, bloqueamos Sentry, Crisp e community.dbdiagram.io. Desses três, a página tentou contatar apenas o Sentry."
     },
     "rev:drawdb:method[7][0]": {
-      "h": "325e70e32e4e",
-      "t": "Teste apenas de abertura, 26 de dezembro de 2026: abrimos os mesmos 10 designs DBML publicados no drawDB e no ChartDB em Linux e só contamos um design quando todas as tabelas do arquivo apareceram no diagrama. O drawDB abriu 7 e o ChartDB abriu 4. Um arquivo publicado não tinha tabelas, então o deixamos de lado e definimos um esquema substituto com 4 tabelas antes de testar qualquer editor nele. Este teste abre arquivos; não renomeia colunas nem exporta uma cópia, então as contagens de ida e volta acima permanecem iguais."
+      "h": "ab636ac18b7a",
+      "t": "Teste apenas de abertura, 26 de dezembro de 2026: abrimos os mesmos 10 designs DBML publicados no drawDB e no ChartDB em Linux e só contamos um design quando todas as tabelas do arquivo apareceram no diagrama. O drawDB abriu 7 e o ChartDB abriu 4. Um arquivo publicado não tinha tabelas, então o deixamos de lado e definimos um esquema substituto com 4 tabelas antes de testar qualquer editor nele. Este teste abre arquivos; não renomeia colunas nem exporta uma cópia. A nota usa estas contagens de abertura, porque os dois editores testaram os mesmos arquivos."
     },
     "rev:drawdb:method[8][0]": {
       "h": "b707eb5d6594",
@@ -165,8 +165,8 @@
       "t": "O que você traz"
     },
     "rev:drawdb:compat.table.takeaway": {
-      "h": "b50c6c27cfae",
-      "t": "Apenas designs publicados que voltaram intactos após uma renomeação de coluna contam para a nota. Mantenha seu DBML original ao lado de qualquer cópia que você mover."
+      "h": "e2675200ea80",
+      "t": "A nota conta apenas a abertura de 10 designs publicados, não a ida e volta após renomear uma coluna. Mantenha seu DBML original ao lado de qualquer cópia que você mover."
     },
     "rev:drawdb:compat.table.col[0]": {
       "h": "6e7d50e84f47",

@@ -843,6 +843,22 @@
     "cmp:powerpoint:add[2].metric": {
       "h": "4c08ebdd687a",
       "t": "PowerPoint 與 DeckCraft 網頁版，含複製投影片"
+    },
+    "cmp:powerpoint:add[3].metric": {
+      "h": "d91f65f829fe",
+      "t": "LibreOffice Impress、DeckCraft 和 Open Slide"
+    },
+    "cmp:powerpoint:add[3].scope": {
+      "h": "2aeab90d0f88",
+      "t": "每項工作三輪 · Mac · 2026 年 12 月 28 日"
+    },
+    "cmp:powerpoint:add[3].summary": {
+      "h": "c326cff2fdfa",
+      "t": "**LibreOffice Impress 將一份很長的簡報做成 PDF 的速度是 DeckCraft 的三倍以上。** Open Slide 只需要 Impress 約四分之一的時間。Impress 和 DeckCraft 開啟簡報的速度大致相同，而 DeckCraft 儲存 PowerPoint 副本最快。PowerPoint 在此測試中並未計時，所以請勿將 Impress 的評級與 PowerPoint 的評級相比。"
+    },
+    "cmp:powerpoint:add[3].method": {
+      "h": "bcd1f3e23bcf",
+      "t": "2026 年 12 月 28 日 · 我們在一台配備 M4 晶片、16 GB 記憶體與 macOS 26.6.2 的 Mac mini 上，使用 LibreOffice Impress 26.8.4.1、Get 安裝的 DeckCraft 0.20.0 版本以及 Open Slide 2.6.0。DeckCraft 與 Open Slide 在同一台 Mac 上的 Chrome 159.0.8154.113 中執行。各應用程式輪流進行三輪，每項工作我們採用中間值時間。任何工作的最大變動幅度為 10%。\n\nImpress 與 DeckCraft 每次都開啟同一份 465 張投影片的 PowerPoint 檔案全新副本。Open Slide 無法開啟這些檔案，因此使用了以其自家格式重建的簡報副本。我們將開啟簡報的時間與跳至最後一張投影片的時間相加。Open Slide 在跳頁時需要多按一次。兩項匯出都在完成檔案停止增長時結束。每份 PDF 都有 465 頁，每份 PowerPoint 副本都有 465 張投影片。\n\n我們排除 PowerPoint 是因為這台 Mac 沒有其授權。此頁面上 PowerPoint 自己的時間來自一台更快的 Mac，因此時間無法直接比較。PDF 大小為 Impress 38 MB、Open Slide 55 MB、DeckCraft 285 MB。去掉任何一輪評級結果都相同。"
     }
   }
 }

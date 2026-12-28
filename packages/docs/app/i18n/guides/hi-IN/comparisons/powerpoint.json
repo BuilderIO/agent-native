@@ -843,6 +843,22 @@
     "cmp:powerpoint:add[2].metric": {
       "h": "4c08ebdd687a",
       "t": "PowerPoint और DeckCraft का वेब संस्करण, स्लाइड की नकल के साथ"
+    },
+    "cmp:powerpoint:add[3].metric": {
+      "h": "d91f65f829fe",
+      "t": "LibreOffice Impress, DeckCraft और Open Slide"
+    },
+    "cmp:powerpoint:add[3].scope": {
+      "h": "2aeab90d0f88",
+      "t": "हर काम के लिए तीन राउंड · Mac · 28 दिसंबर, 2026"
+    },
+    "cmp:powerpoint:add[3].summary": {
+      "h": "c326cff2fdfa",
+      "t": "**LibreOffice Impress ने एक बहुत लंबे डेक की PDF DeckCraft से तीन गुना से अधिक तेज़ी से बनाई।** Open Slide को Impress के समय का लगभग एक चौथाई ही लगा। Impress और DeckCraft ने डेक लगभग बराबर तेज़ी से खोला, और PowerPoint कॉपी सहेजने में DeckCraft सबसे तेज़ था। इस टेस्ट में PowerPoint का समय नहीं मापा गया था, इसलिए Impress के ग्रेड की तुलना PowerPoint के ग्रेड से न करें।"
+    },
+    "cmp:powerpoint:add[3].method": {
+      "h": "bcd1f3e23bcf",
+      "t": "28 दिसंबर, 2026 · हमने M4 chip, 16 GB मेमोरी और macOS 26.6.2 वाले एक Mac mini पर LibreOffice Impress 26.8.4.1, Get से इंस्टॉल होने वाला DeckCraft 0.20.0 का संस्करण और Open Slide 2.6.0 इस्तेमाल किया। DeckCraft और Open Slide उसी Mac से Chrome 159.0.8154.113 में चले। ऐप तीन राउंड के लिए बारी-बारी चले, और हमने हर काम के लिए बीच का समय लिया। किसी भी काम में अधिकतम अंतर 10% था।\n\nImpress और DeckCraft ने हर बार उसी 465-स्लाइड PowerPoint फ़ाइल की नई कॉपी खोली। Open Slide उन्हें नहीं खोल सकता, इसलिए उसने अपने प्रारूप में दोबारा बनाए गए डेक की कॉपी इस्तेमाल की। हमने डेक खोलने के समय और आखिरी स्लाइड पर जाने के समय को जोड़ा। Open Slide को जाने के लिए एक क्लिक ज़्यादा लगा। दोनों एक्सपोर्ट तब समाप्त हुए जब तैयार फ़ाइल का बढ़ना बंद हो गया। हर PDF में 465 पेज और हर PowerPoint कॉपी में 465 स्लाइड थीं।\n\nहमने PowerPoint को बाहर रखा क्योंकि इस Mac पर उसका कोई लाइसेंस नहीं था। इस पेज पर PowerPoint के अपने समय एक तेज़ Mac से आते हैं, इसलिए समयों की सीधे तुलना नहीं की जा सकती। PDF Impress से 38 MB, Open Slide से 55 MB और DeckCraft से 285 MB की थीं। किसी भी एक राउंड को बाहर छोड़ने पर वही अक्षर मिलते हैं।"
     }
   }
 }

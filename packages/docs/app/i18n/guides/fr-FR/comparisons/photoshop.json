@@ -333,8 +333,8 @@
       "t": "Compositor ouvrira-t-il tous mes PSD ?"
     },
     "alt:photoshop:app:compositor.rev.qa[1].a": {
-      "h": "834b3b982978",
-      "t": "Compositor 2.1.1 a refusé nos PSD 32 bits et aplati les objets dynamiques dans les deux petits exemples qui en contenaient. Lisez les avertissements d’importation avant de travailler sur une copie.\n\nLe code accepte les fichiers RGB ou CMJN en 8 bits et 16 bits, mais refuse les niveaux de gris. Le README n’indique toujours que la prise en charge du RGB 8 bits."
+      "h": "c8947b261774",
+      "t": "**Non.** Compositor a refusé nos PSD 32 bits et aplati les Smart Objects dans les deux exemples qui en contenaient. Vérifiez les avertissements d'importation et conservez votre PSD d'origine."
     },
     "alt:photoshop:app:compositor.rev.qa[1].sources[0]": {
       "h": "c847bd470969",
@@ -353,8 +353,8 @@
       "t": "Compositor peut-il retoucher les photos RAW ?"
     },
     "alt:photoshop:app:compositor.rev.qa[2].a": {
-      "h": "b6d67438dd2f",
-      "t": "Compositor documente le développement RAW, mais nous n’avons pas ouvert de fichier RAW. Dans Compositor 1.9.5 pour Mac, nous avons utilisé le filtre Camera Raw sur une image synthétique. Régler Exposure sur +1 a éclairci les pixels exportés et −1 les a assombris. À zéro et après Undo, les pixels correspondaient à l’original."
+      "h": "9eb79e97a273",
+      "t": "**Nous n'avons pas vérifié que Compositor ouvre les fichiers RAW.** Le filtre Camera Raw a modifié l'exposition d'une image que nous avions déjà ouverte."
     },
     "alt:photoshop:app:compositor.rev.qa[2].sources[0]": {
       "h": "699856419c03",

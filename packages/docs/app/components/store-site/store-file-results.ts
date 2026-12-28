@@ -46,9 +46,13 @@ type FileResults = Partial<
       sampleLabel?: string;
       bookmarks?: boolean;
       openingOnly?: boolean;
+      /** The files are only camera RAW photos, so the column says “RAW support”. */
+      rawOnly?: boolean;
       importChecks?: Partial<Record<string, boolean>>;
       /** When an app used a different number of files from the rest of the set. */
       totals?: Partial<Record<string, number>>;
+      sampleLabels?: Partial<Record<string, string>>;
+      labels?: Partial<Record<string, string>>;
       passed: Partial<Record<string, number>>;
       /** What the files are, in a sentence that starts “Graded on”. */
       note?: string;
@@ -104,13 +108,16 @@ export function fileGrade(
   return test && passed !== undefined
     ? {
         passed,
-        ...(test.sampleLabel && { sampleLabel: test.sampleLabel }),
+        ...(test.sampleLabel && {
+          sampleLabel: test.sampleLabels?.[app] ?? test.sampleLabel,
+        }),
         ...(test.bookmarks && { bookmarks: true }),
+        ...(test.rawOnly && { rawOnly: true }),
         ...(test.importChecks?.[app]
           ? { importChecks: true }
           : test.openingOnly && { openingOnly: true }),
         total: test.totals?.[app] ?? test.total,
-        label: test.label,
+        label: test.labels?.[app] ?? test.label,
         // The set’s note says which files we tried. With no way to open them, we tried none.
         note: test.instead?.[app] ? undefined : test.note,
         detail: fromExcel

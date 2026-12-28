@@ -617,7 +617,6 @@ it("shows separate file grades without changing Overall or file-only rankings", 
     ["photoshop", "GIMP", 6, 12, true],
     ["illustrator", "Inkscape", 11, 12, true],
     // oracle-change: Google Slides now has the same full return test as DeckCraft.
-    ["dbdiagram-io", "ChartDB", 4, 10, true],
     // oracle-change: Both editors saved a one-word edit. Zed also added a final newline in one project.
     ["vs-code", "Zed", 9, 10, false],
     ["cursor", "Zed", 9, 10, false],
@@ -675,7 +674,6 @@ it("shows separate file grades without changing Overall or file-only rankings", 
     ["photoshop", "GIMP", 6, 12],
     // oracle-change: The shared 19-deck test replaces opening 11 different decks.
     ["illustrator", "Inkscape", 11, 12],
-    ["dbdiagram-io", "ChartDB", 4, 10],
   ] as const) {
     const other = fileGrade(slug, app);
     assert(other);
@@ -697,9 +695,10 @@ it("shows separate file grades without changing Overall or file-only rankings", 
   expect(imported.total).toBe(imported.passed + 10);
   expect(fileSample(imported)).toBe("263 of 273 import checks");
   expect(imported.detail).toContain("OS version");
+  // oracle-change: drawDB and ChartDB are graded on the same ten designs.
   expect(fileGrade("dbdiagram-io", "drawDB")).toMatchObject({
-    passed: 2,
-    total: 16,
+    passed: 7,
+    total: 10,
   });
 });
 
@@ -2353,9 +2352,10 @@ it.each(DOCS_LOCALES)(
     const guide = alternatives.find((g) => g.slug === "finder");
     assert(guide);
     const scores = guideScores(guide);
-    for (const [id, passed] of [
-      ["rustyfiles", "10"],
-      ["mucommander", "0"],
+    // oracle-change: RustyFiles' count now includes making and unpacking a ZIP, which lost a link.
+    for (const [id, passed, total, key] of [
+      ["rustyfiles", "10", "12", "folderZipCount"],
+      ["mucommander", "0", "10", "folderCopyCount"],
     ] as const) {
       const app = [
         ...guide.apps,
@@ -2374,9 +2374,9 @@ it.each(DOCS_LOCALES)(
       const products = [product];
       const messages = await loadDocsMessages(locale);
       assert(messages);
-      const expected = messages.grades.folderCopyCount
+      const expected = messages.grades[key]
         .replace("{{passed}}", passed)
-        .replace("{{total}}", "10");
+        .replace("{{total}}", total);
       const panel = gradePanels({ product, products }).find(
         (p) => p.label === "Compatibility",
       )?.panel;

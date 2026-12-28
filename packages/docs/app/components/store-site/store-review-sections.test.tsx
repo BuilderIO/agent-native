@@ -37,7 +37,12 @@ function grades(review: AppGuide) {
   });
   return {
     table: sections.map(({ column }) => {
-      const cell = [...row.children].at(columns.indexOf(column));
+      // The RAW-only guide names its Compatibility column after what it tested.
+      const header =
+        column === "Compatibility" && columns.includes("RAW support")
+          ? "RAW support"
+          : column;
+      const cell = [...row.children].at(columns.indexOf(header));
       // The link holds the grade. The panel after it explains the grade.
       const shown = cell?.querySelector("a") ?? cell;
       return [column, shown?.querySelector(".tabular-nums")?.textContent];
@@ -53,7 +58,14 @@ it.each(reviews)(
   "shows the table’s grades beside the $name review’s headings",
   (review) => {
     const { table, headings } = grades(review);
-    expect(headings).toEqual(table);
+    // oracle-change: OpenCode's grade counts saved files, so it doesn't answer what carries over from Claude Code.
+    const unlettered = review.id === "opencode" ? "Compatibility" : "";
+    expect(headings).toEqual(
+      table.map(([column, grade]) => [
+        column,
+        column === unlettered ? undefined : grade,
+      ]),
+    );
   },
 );
 

@@ -297,8 +297,8 @@
       "t": "AppFlowy propose-t-il des formules et des tableaux liés ?"
     },
     "rev:appflowy:qa[4][1]": {
-      "h": "ab9d7cfbcd80",
-      "t": "Oui. Dans un tableau local d’AppFlowy 0.16.0 sur Mac, le total se mettait à jour automatiquement quand la quantité changeait. Nous n’avons pas pu vérifier si la formule fonctionnait encore après la réouverture du tableau.\n\nDans un espace de travail local distinct, une commande liée a immédiatement affiché le nouveau nom du produit. Le lien entre les tableaux a survécu à un redémarrage dans les deux sens."
+      "h": "bfa73033659c",
+      "t": "Oui. Une formule a mis à jour automatiquement le total dans notre tableau local. Dans un autre espace de travail, une commande liée au produit a aussitôt affiché son nouveau nom. Le lien fonctionnait toujours dans les deux sens après un redémarrage. Nous n’avons pas pu vérifier si la formule fonctionnait toujours à la réouverture du tableau."
     },
     "rev:appflowy:qa[4][2]": {
       "h": "cc83c343eeb3",

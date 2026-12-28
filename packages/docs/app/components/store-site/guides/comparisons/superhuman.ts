@@ -192,7 +192,7 @@ export const superhuman: GuideData = {
         id: "m365",
         name: "Microsoft 365 accounts",
         values: ["verified", "missing", "partial"],
-        note: "Superhuman works with Gmail and Microsoft 365. The Agent-Native Mail version live on December 23, 2026, connects only to Gmail. You can set up a Microsoft 365 account in Thunderbird. We haven’t confirmed that sending works, so check that before you rely on it for work.",
+        note: "Superhuman works with Gmail and Microsoft 365. Agent-Native Mail connects only to Gmail. You can set up a Microsoft 365 account in Thunderbird. We haven’t confirmed that sending works, so check that before you rely on it for work.",
         sources: [
           "https://help.superhuman.com/hc/en-us/articles/46005777934733-Managing-Accounts",
           "https://www.agent-native.com/apps/mail/",
@@ -249,7 +249,7 @@ export const superhuman: GuideData = {
   questions: [
     [
       "Does Agent-Native Mail work with Outlook?",
-      "**Agent-Native Mail doesn’t.** The version live on December 23, 2026, connects only to Gmail. Superhuman works with Gmail and Microsoft 365.",
+      "**No.** Agent-Native Mail connects only to Gmail. Superhuman works with Gmail and Microsoft 365.",
       "Accounts Superhuman supports",
       "https://help.superhuman.com/hc/en-us/articles/46005777934733-Managing-Accounts",
     ],
@@ -287,5 +287,5 @@ export const superhuman: GuideData = {
   takeaway:
     "**Try Thunderbird first** if you want a free desktop app that works offline, brings several accounts into one inbox, or needs to connect to Microsoft 365.\n\n**Try Agent-Native Mail beside your current app** if you use Gmail and want keyboard triage, split tabs, snooze and AI summaries in a browser without paying monthly.\n\n**Keep Superhuman** if you depend on its speed, follow-up reminders, read receipts, or iPhone and offline support all in one place.",
   method:
-    "On December 27, 2026, we signed in to Superhuman and timed opening the inbox, opening a message and searching by subject. On December 28 we used eight sample messages in Superhuman to check search, keyboard shortcuts, labels and a reminder if nobody replied. We attached a text file to a draft and discarded it without sending. We used Superhuman’s help and plan pages for the remaining features. This page covers the newer Agent-Native Mail web app. We checked its public code in templates/mail, its listing in Apps & Mods and published mod pictures. On Linux we also tested sender blocking with a local stand-in for Gmail and checked two newsletters in Thunderbird 162.0. Anything we couldn’t confirm is marked unknown. We don’t grade an app’s features while the unknown ones could change its grade. We make Agent-Native Mail. Thunderbird’s answers come from its public code and release dates. For the pictures, we opened Thunderbird 153.9, its long-term release, on Linux with made-up mail and events. For that earlier photo session, we used no live account. In the later Linux test, Agent-Native Mail combined two simulated Gmail accounts in one inbox. Each app’s user feedback sources are listed with its reports. A user feedback grade needs 3 reports. Compatibility here means opening saved mail files (.eml and .mbox). All three apps can work with the same Gmail mailbox, so it only matters if you keep mail as files. We didn’t check attachment delivery.",
+    "We checked which accounts Agent-Native Mail supports on December 23, 2026. On December 27, 2026, we signed in to Superhuman and timed opening the inbox, opening a message and searching by subject. On December 28 we used eight sample messages in Superhuman to check search, keyboard shortcuts, labels and a reminder if nobody replied. We attached a text file to a draft and discarded it without sending. We used Superhuman’s help and plan pages for the remaining features. This page covers the newer Agent-Native Mail web app. We checked its public code in templates/mail, its listing in Apps & Mods and published mod pictures. On Linux we also tested sender blocking with a local stand-in for Gmail and checked two newsletters in Thunderbird 162.0. Anything we couldn’t confirm is marked unknown. We don’t grade an app’s features while the unknown ones could change its grade. We make Agent-Native Mail. Thunderbird’s answers come from its public code and release dates. For the pictures, we opened Thunderbird 153.9, its long-term release, on Linux with made-up mail and events. For that earlier photo session, we used no live account. In the later Linux test, Agent-Native Mail combined two simulated Gmail accounts in one inbox. Each app’s user feedback sources are listed with its reports. A user feedback grade needs 3 reports. Compatibility here means opening saved mail files (.eml and .mbox). All three apps can work with the same Gmail mailbox, so it only matters if you keep mail as files. We didn’t check attachment delivery.",
 };

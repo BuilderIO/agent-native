@@ -1843,6 +1843,8 @@ const ptBR = {
     alternativeToSince2023:
       "Os relatos do AlternativeTo são de 2023 em diante.",
     ownVideo: "Contado a partir de comentários no nosso próprio vídeo.",
+    rustyFilesPlatforms:
+      "Dos 92 relatos, 35 vieram de usuários do Windows e um de quem usou o RustyFiles tanto no Windows quanto no Mac. Os outros 56 não informaram o sistema. Por isso, os relatos dizem pouco sobre a versão para Mac.",
     trackerVerdicts:
       "A maioria destes relatos vem do próprio rastreador do projeto no GitHub, aonde as pessoas vão principalmente com problemas. Relatos de travamentos e bugs sem uma opinião geral não são contados.",
     trackerEarly:
@@ -4833,6 +4835,8 @@ const ptBR = {
       "{{passed}} de {{total}} tarefas mantiveram a data de vencimento correta",
     folderCopyCount:
       "{{passed}} de {{total}} cópias de pastas coincidiram com as do Finder",
+    folderZipCount:
+      "{{passed}} de {{total}} cópias de pastas e tarefas ZIP iguais às do Finder",
     saveProjectCount:
       "{{passed}} de {{total}} projetos, apenas fidelidade ao salvar",
     openFormatCount:
@@ -5048,6 +5052,7 @@ const ptBR = {
     performance: "Desempenho",
     userFeedback: "Feedback dos usuários",
     development: "Desenvolvimento",
+    rawSupport: "Suporte a RAW",
   },
   status: {
     notTested: "Não testado",

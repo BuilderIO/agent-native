@@ -131,7 +131,7 @@ export const acrobatAlternatives: AlternativesGuide = {
         {
           ...clipSlide(acrobatRedaction),
           caption:
-            "PdfCraft marks text cleanly on a text-only page, but in our Earth at Night test blacking out text erased a photo on the same page.",
+            "The clip shows PdfCraft’s web edition. In PdfCraft, click … and then Apply before you save, and search the saved copy for the word. Don’t use it on pages with photos. It can delete the whole picture.",
         },
       ],
       review: {
@@ -144,7 +144,7 @@ export const acrobatAlternatives: AlternativesGuide = {
           "**You can fill in ordinary forms.** We filled out a permit in the web app. Reopen your saved copy to check the answers before you send it.",
         ],
         bad: [
-          "**Don’t rely on it to redact private details.** Blacking out a label can erase the entire photo behind it, and the word still survived in hidden picture descriptions even after cleanup.",
+          "**Marking a word doesn’t remove it.** In PdfCraft, click … and then Apply before you save, and search the saved copy for the word. Don’t use it on pages with photos. It can delete the whole picture.",
           "**Printing can come out on the wrong paper or in color.** One person got color pages with grayscale on, and another got A3 paper instead of A4.",
           "**Small text edits can disturb the layout.** Replacing a word shifted bullets and indents on one page.",
           "**A large page save can fail without a word.** In PdfCraft’s web version, saving pages 100–300 of a 600-page PDF gave no file and no error.",

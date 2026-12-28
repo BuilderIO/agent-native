@@ -137,12 +137,12 @@
       "t": "Nous avons utilisé un script pour convertir 20 projets de bases de données de nos propres applications en SQL. Nous avons importé chaque fichier SQL dans dbdiagram.io et enregistré le texte DBML depuis son éditeur, car son menu Export ne propose pas DBML. Nous avons vérifié si nous pouvions importer le DBML dans drawDB, renommer une colonne, exporter le DBML et le rouvrir dans les deux éditeurs sans perdre d’autres éléments de la structure de la base de données. Dans un projet, une clé composée de trois colonnes a été réécrite sur chaque colonne au lieu de figurer sur une seule ligne. dbdiagram.io affichait toujours les mêmes trois colonnes dans la clé. Nous indiquons le nombre sans lettre, car ces fichiers ont été générés par notre script."
     },
     "rev:drawdb:method[6][0]": {
-      "h": "9ca545c48081",
-      "t": "Nous sommes partis de 24 projets publiés, 19 en SQL et 5 en DBML. Nous avons récupéré le DBML des 16 projets ouverts par dbdiagram.io et l’avons testé dans drawDB. Pour les 6 qui se sont ouverts, nous avons renommé une colonne, exporté le DBML et tenté de rouvrir chaque export dans les deux éditeurs. Seuls 2 des 16 ont été importés intégralement. Seuls les projets publiés comptent dans la note. Avant de charger dbdiagram.io, nous avons bloqué Sentry, Crisp et community.dbdiagram.io. Parmi ces trois services, seule la page a tenté de contacter Sentry."
+      "h": "dcc9beccb513",
+      "t": "Nous sommes partis de 24 projets publiés, 19 en SQL et 5 en DBML. Nous avons récupéré le DBML des 16 projets ouverts par dbdiagram.io et l’avons testé dans drawDB. Pour les 6 qui se sont ouverts, nous avons renommé une colonne, exporté le DBML et tenté de rouvrir chaque export dans les deux éditeurs. Seuls 2 des 16 ont été importés intégralement. Avant de charger dbdiagram.io, nous avons bloqué Sentry, Crisp et community.dbdiagram.io. Parmi ces trois services, seule la page a tenté de contacter Sentry."
     },
     "rev:drawdb:method[7][0]": {
-      "h": "325e70e32e4e",
-      "t": "Test d’ouverture uniquement, 26 décembre 2026 : nous avons ouvert les mêmes 10 projets DBML publiés dans drawDB et ChartDB sur Linux et n’avons compté un projet que si toutes les tables du fichier apparaissaient dans le diagramme. drawDB en a ouvert 7 et ChartDB 4. Un fichier publié ne contenait aucune table ; nous l’avons donc écarté et préparé un schéma de remplacement avec 4 tables avant de tester l’un ou l’autre éditeur. Ce test consiste à ouvrir les fichiers ; il ne comprend ni le renommage d’une colonne ni l’export d’une copie. Les résultats de conversion aller-retour ci-dessus restent donc inchangés."
+      "h": "ab636ac18b7a",
+      "t": "Test d’ouverture uniquement, 26 décembre 2026 : nous avons ouvert les mêmes 10 projets DBML publiés dans drawDB et ChartDB sur Linux et n’avons compté un projet que si toutes les tables du fichier apparaissaient dans le diagramme. drawDB en a ouvert 7 et ChartDB 4. Un fichier publié ne contenait aucune table ; nous l’avons donc écarté et préparé un schéma de remplacement avec 4 tables avant de tester l’un ou l’autre éditeur. Ce test consiste à ouvrir les fichiers ; il ne comprend ni le renommage d’une colonne ni l’export d’une copie. La note repose sur ces résultats d’ouverture, car les deux éditeurs ont essayé les mêmes fichiers."
     },
     "rev:drawdb:method[8][0]": {
       "h": "b707eb5d6594",
@@ -165,8 +165,8 @@
       "t": "Ce que vous apportez"
     },
     "rev:drawdb:compat.table.takeaway": {
-      "h": "b50c6c27cfae",
-      "t": "Seuls les designs publiés revenus intacts après un renommage de colonne comptent pour la note. Gardez votre DBML d’origine à côté de toute copie que vous déplacez."
+      "h": "e2675200ea80",
+      "t": "La note ne compte que l’ouverture de 10 designs publiés, pas l’aller-retour après un renommage de colonne. Gardez votre DBML d’origine à côté de toute copie que vous déplacez."
     },
     "rev:drawdb:compat.table.col[0]": {
       "h": "6e7d50e84f47",

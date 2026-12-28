@@ -193,8 +193,8 @@
       "t": "在 VS Code (OSS) 中，你能得到什麼 AI 協助？"
     },
     "alt:cursor:app:code-server.rev.qa[0].a": {
-      "h": "baefd26bcdd4",
-      "t": "**內建 GitHub Copilot。**在基於 code-server 4.150.0 的版本中，我們開啟了 Copilot 0.78.0 並進入 GitHub 登入畫面。我們沒有測試登入後的建議或代理模式。免費的 Twinny 擴充功能會接受 Mistral、DeepSeek 或 OpenRouter 的金鑰，供打字時提供建議，不過這些供應商可能按使用量收費。"
+      "h": "381efa891034",
+      "t": "**內建 GitHub Copilot，且需要登入 GitHub。** 我們進入了 GitHub 登入畫面，但無法驗證程式碼建議或代理模式。免費的 Twinny 擴充功能也能透過 Mistral、DeepSeek 或 OpenRouter 金鑰提供建議。這些供應商可能會收取使用費用。"
     },
     "alt:cursor:app:code-server.rev.qa[0].sources[0]": {
       "h": "8dffc492e80f",
@@ -501,8 +501,8 @@
       "t": "Cursor"
     },
     "cmp:cursor:gridIntro": {
-      "h": "9b06a1a4f19c",
-      "t": "**Cursor 讓您點選頁面的一部分，並請代理程式修改它。** Tab 建議是一些使用者繼續使用 Cursor 的原因。\n\n**Zed 讓您選擇代理程式**，但對筆記本和測試的支援較少。Agent-Native 中的 VS Code (OSS) 包含 GitHub Copilot。我們開啟了聊天並進入 GitHub 登入畫面。我們沒有測試登入後的功能。"
+      "h": "708140b9d917",
+      "t": "**Cursor 讓您點選頁面的一部分，並請代理程式修改它。** Tab 建議是一些使用者繼續使用 Cursor 的原因。\n\n**Zed 讓您選擇代理程式**，但對筆記本和測試的支援較少。Agent-Native 中的 VS Code (OSS) 包含 GitHub Copilot。我們進入了 GitHub 登入畫面，但無法驗證程式碼建議或代理模式。"
     },
     "cmp:cursor:takeaway": {
       "h": "4369f4935b2e",
@@ -513,8 +513,8 @@
       "t": "我們在登出狀態下計時了三項大檔案編輯。另外，我們在登入狀態下於 Cursor 的免費方案上嘗試了一項程式設計任務。結果通過了全部四項測試。我們沒有在每款編輯器中執行相同任務，因此不計入速度成績。在 Mac 上，我們也在兩者皆登出的狀態下，將一個測試設定檔從 Cursor 3.36.4 移至 Microsoft 的 VS Code 1.151.1。就 VS Code (OSS) 而言，我們比較的是 Agent-Native 版本，該版本執行 code-server 4.150.0。我們在 Mac 上使用內建命令，在 Cursor 3.36.4 中對兩個檔案進行了兩次比較。Cursor 的雲端代理計為 0.5 分，因為它們需要較高價位的方案。\n\n功能資訊來自各產品的文件、原始碼與擴充功能頁面。三款產品都使用相同的 36 項功能進行核對，其中包括使用者在留言中要求的功能。編輯器若具備某項功能即可得 1 分，即使該功能是由免費擴充功能提供的也一樣；部分支援則得 0.5 分。\n\nCursor 的畫面來自其網站。Zed 中並行代理的畫面來自 Zed 的網站。其他 Zed 畫面由我們拍攝。VS Code (OSS) 的畫面來自 Vertical Tabs mod 的上架頁面。我們檢查了 VS Code (OSS) 在 Open VSX 的上架資訊。\n\n開發追蹤 2025年12月至2026年11月中有正式公開發布日期的月份。我們檢查了 Cursor 的變更日誌，以及 VS Code (OSS) 與 Zed 的公開發布紀錄。圖表顯示程式碼的變更情況，這些圖表不納入評級。\n\n使用者回饋來自在公開貼文與留言中描述自身使用經驗的人。正面回饋計全分，混合評價計一半。編輯器總計至少需要 3 份報告才能獲得評級。\n\nClaude 起草了本指南，GPT 編輯了它，Gemini 與 Muse 協助整理了使用者報告。Anthropic、OpenAI、Google 與 Meta 是其廠商，他們都開發與 Cursor 競爭的程式設計代理。"
     },
     "cmp:cursor:row:ai.note": {
-      "h": "d3428be6c193",
-      "t": "Cursor 和 Zed 的代理程式可以讀取你的專案並編輯多個檔案。Agent-Native 中的 VS Code (OSS) 包含 GitHub Copilot。我們開啟了聊天並進入 GitHub 登入畫面。我們沒有測試登入後的功能。"
+      "h": "9886ceb31f15",
+      "t": "Cursor 和 Zed 的代理程式可以讀取你的專案並編輯多個檔案。Agent-Native 中的 VS Code (OSS) 包含 GitHub Copilot。我們進入了 GitHub 登入畫面，但無法驗證程式碼建議或代理模式。"
     },
     "cmp:cursor:row:predictions.note": {
       "h": "82f56d6df168",

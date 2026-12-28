@@ -84,7 +84,11 @@ export type Trial = {
       rounds?: number[];
       /** Number of timed actions in the job. Defaults to one. */
       actions?: 1 | 2 | 3 | 4 | 5 | 7 | 8 | 10 | 20 | 24;
-      /** A wait our timer misses in every round. It counts in the grade, and the page shows the measured times. */
+      /**
+       * A wait our timer misses in every round, or counts though the app is
+       * ready (negative). It counts in the grade, and the page shows the
+       * measured times.
+       */
       addedMs?: number;
     }[];
   }[];

@@ -245,8 +245,8 @@
       "t": "MailCraft 是舊 Outlook 封存檔的好歸宿嗎？"
     },
     "alt:outlook:app:mailcraft.rev.qa[0].a": {
-      "h": "e9b2e7269027",
-      "t": "**別依賴 Agent-Native 所安裝的版本來處理舊封存檔。** 透過 Agent-Native 安裝的 MailCraft 0.19.0 在 Mac 上拒絕了我們的合成 .pst 檔案。獨立的命令列工具在先前測試中曾成功匯入郵件。MailCraft 無法再存回 .pst。"
+      "h": "c7eb14ea7215",
+      "t": "**請保留 Outlook 以便查閱封存的郵件。** 在 Mac 上，Agent-Native 中的 MailCraft 無法開啟我們的 .pst 檔。在先前的測試中，獨立的命令列工具能匯入郵件，但 MailCraft 無法將郵件存回 .pst 檔。"
     },
     "alt:outlook:app:mailcraft.rev.qa[0].sources[0]": {
       "h": "d6d8def42958",
@@ -537,8 +537,8 @@
       "t": "我可以把舊的 Outlook 郵件帶到 MailCraft 嗎？"
     },
     "cmp:outlook:qa[1][1]": {
-      "h": "6a88bd8af12c",
-      "t": "**保留 Outlook 以處理您的封存檔。** 透過 Agent-Native 安裝的 MailCraft 0.19.0 在 Mac 上拒絕了我們的合成 .pst 檔案。獨立的命令列工具在先前測試中曾成功匯入郵件。"
+      "h": "c7eb14ea7215",
+      "t": "**請保留 Outlook 以便查閱封存的郵件。** 在 Mac 上，Agent-Native 中的 MailCraft 無法開啟我們的 .pst 檔。在先前的測試中，獨立的命令列工具能匯入郵件，但 MailCraft 無法將郵件存回 .pst 檔。"
     },
     "cmp:outlook:qa[1][2]": {
       "h": "050e37712135",

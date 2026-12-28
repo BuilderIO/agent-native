@@ -113,8 +113,8 @@
       "t": "**Mac에서 Zettlr는 책 대부분을 잘라내고 저장하는 일을 MarkText나 Typora보다 훨씬 빨리 했습니다.** 책 전체의 PDF 저장은 Typora보다 빠르고 MarkText보다 느렸으며, 열기는 Typora와 거의 같은 속도였습니다."
     },
     "rev:zettlr:method[0][0]": {
-      "h": "e0f24061c343",
-      "t": "2026년 12월 Mac과 Linux(Debian 13)에서 Zettlr 4.11.1을 사용했습니다. Mac에서는 4개 장으로 된 가이드를 열고 검색한 뒤 내보내기 창을 살펴봤습니다. Linux에서는 Zettlr에서 파일 18개 중 3개가 통과했고, Typora에서는 7개가 제대로 처리됐습니다."
+      "h": "c5f3f48396d4",
+      "t": "2026년 12월 Mac과 Linux(Debian 13)에서 Zettlr 4.11.1을 사용했습니다. Mac의 Zettlr 4.11.1에서는 계정 없이도 4개 장을 순서대로 하나의 HTML 파일로 내보냈습니다. 인용 키 2개는 (Nair 2025)와 (Park 2024)로 표시되었고 두 출처 모두 참고문헌에 포함되었습니다. 라이브러리 파일은 Zotero의 CSL JSON 형식으로 직접 작성했으며, Zotero에서 내보내지 않았습니다. Linux에서는 Zettlr에서 파일 18개 중 3개가 통과했고, Typora에서는 7개가 제대로 처리됐습니다."
     },
     "rev:zettlr:method[1][0]": {
       "h": "b168687e489c",
@@ -377,12 +377,12 @@
       "t": "Flathub, 2025"
     },
     "rev:zettlr:note:citations": {
-      "h": "dd263e30ba6f",
-      "t": "Zettlr에서는 먼저 Zotero 라이브러리를 파일로 저장해야 합니다. Typora에는 기본 기능이 없습니다. typora-plugin-zotero라는 무료 추가 기능을 사용하면 Typora와 Zotero를 연결할 수 있습니다. 별도의 플러그인 시스템과 Zotero 플러그인인 Better BibTeX가 필요하며, 둘 다 직접 설정해야 합니다. 저희는 사용해 보지 않았습니다."
+      "h": "56d89301c86f",
+      "t": "Zettlr에서는 내보내기에 인용 및 참고문헌을 포함하려면 Settings > Citations에서 CSL JSON 라이브러리를 선택하세요. Typora에는 기본 기능이 없습니다. typora-plugin-zotero라는 무료 추가 기능을 사용하면 Typora와 Zotero를 연결할 수 있습니다. 별도의 플러그인 시스템과 Zotero 플러그인인 Better BibTeX가 필요하며, 둘 다 직접 설정해야 합니다. 저희는 사용해 보지 않았습니다."
     },
     "rev:zettlr:note:one-document": {
-      "h": "b8dd968844a4",
-      "t": "Zettlr에서는 폴더 하나를 프로젝트로 만들 수 있습니다. Typora에도 이 기능을 추가해 달라는 요청이 있었지만, 아직 해결되지 않았습니다."
+      "h": "bfb6039b4870",
+      "t": "Zettlr에서는 폴더에 대해 Enable Project를 선택하고, 챕터를 순서대로 정리한 뒤 Profiles에서 형식을 선택하세요. 하나의 문서로 만들려면 프로젝트를 내보내기하세요. File > Export는 현재 챕터만 저장합니다. Typora에도 이 기능을 추가해 달라는 요청이 있었지만, 아직 해결되지 않았습니다."
     },
     "rev:zettlr:note:daily-count": {
       "h": "3fe8896b317c",

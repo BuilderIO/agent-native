@@ -1792,6 +1792,8 @@ const arSA = {
       "التقريران السلبيان كلاهما لشخصين لم يتمكن جهاز Mac لديهما من فتحه (macOS Sequoia).",
     alternativeToSince2023: "تقاريره على AlternativeTo من عام 2023 فصاعدًا.",
     ownVideo: "محسوبة من تعليقات على الفيديو الخاص بنا.",
+    rustyFilesPlatforms:
+      "من أصل 92 تجربة، نقل 35 شخصًا تجربتهم على Windows وشخص واحد تجربته مع RustyFiles على Windows وMac معًا. لم يذكر الباقون وعددهم 56 نظام التشغيل، لذا لا تكشف هذه التجارب إلا القليل عن إصدار Mac.",
     trackerVerdicts:
       "تأتي معظم هذه التقارير من متتبّع المشكلات الخاص بالمشروع على GitHub، حيث يذهب الناس غالباً بمشكلاتهم. لا تُحتسب تقارير الأعطال والأخطاء التي لا تتضمن حكماً عاماً.",
     trackerEarly:
@@ -4735,6 +4737,8 @@ const arSA = {
       "احتفظت {{passed}} من أصل {{total}} مهمة بتاريخ الاستحقاق الصحيح",
     folderCopyCount:
       "تطابقت {{passed}} من {{total}} نسخ للمجلدات مع نسخ Finder",
+    folderZipCount:
+      "{{passed}} من {{total}} من نسخ المجلدات ومهام ZIP طابقت Finder",
     saveProjectCount: "{{passed}} من {{total}} مشاريع، دقة الحفظ فقط",
     openFormatCount: "{{passed}} من {{total}} · فتح ملفات {{format}} فقط",
     otherFormatCount:
@@ -4938,6 +4942,7 @@ const arSA = {
     performance: "الأداء",
     userFeedback: "آراء المستخدمين",
     development: "التطوير",
+    rawSupport: "دعم RAW",
   },
   status: {
     notTested: "لم يُختبر",

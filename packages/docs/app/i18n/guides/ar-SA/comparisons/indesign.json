@@ -313,8 +313,8 @@
       "t": "هل يمكنني فتح ملفات InDesign القديمة الخاصة بي على Linux؟"
     },
     "alt:indesign:app:designcraft.rev.qa[2].a": {
-      "h": "941d4cdd4da6",
-      "t": "**فتحنا منشور .indd واحدًا في DesignCraft 0.23.0 على Linux.** كانت أربعة خطوط مفقودة وفاض النص خارج إطاراته، ومع ذلك تمكّنا من تغيير عنوان وحفظ نسخة DesignCraft."
+      "h": "add9ef4cd57b",
+      "t": "**يمكن لبرنامج DesignCraft فتح بعض ملفات InDesign على Linux. قد تحتاج إلى استبدال الخطوط وإصلاح التخطيط.** جربنا منشور .indd واحدًا في DesignCraft على Linux. تمكنا من تعديل العنوان وحفظ نسخة DesignCraft، لكن أربعة خطوط كانت مفقودة وفاض بعض النص خارج إطاراته."
     },
     "alt:indesign:app:designcraft.rev.qa[2].sources[0]": {
       "h": "938c2f89ebe5",

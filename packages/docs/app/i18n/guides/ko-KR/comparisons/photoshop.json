@@ -333,8 +333,8 @@
       "t": "Compositor에서 모든 PSD 파일을 열 수 있나요?"
     },
     "alt:photoshop:app:compositor.rev.qa[1].a": {
-      "h": "834b3b982978",
-      "t": "Compositor 2.1.1은 테스트한 32비트 PSD 파일을 열지 못했고, Smart Objects가 포함된 소규모 샘플 두 개에서는 Smart Objects가 모두 평면화되었습니다. 사본으로 작업하기 전에 가져오기 경고를 확인하세요.\n\n코드에서는 8비트 및 16비트 RGB나 CMYK 파일을 지원하지만, 그레이스케일 파일은 열지 못합니다. README에는 여전히 8비트 RGB만 지원한다고 나와 있습니다."
+      "h": "c8947b261774",
+      "t": "**아니요.** Compositor는 32비트 PSD 파일을 거부했고 Smart Objects가 포함된 두 샘플 모두에서 Smart Objects를 평면화했습니다. 가져오기 경고를 확인하고 원본 PSD를 보관하세요."
     },
     "alt:photoshop:app:compositor.rev.qa[1].sources[0]": {
       "h": "c847bd470969",
@@ -353,8 +353,8 @@
       "t": "Compositor에서 RAW 사진을 편집할 수 있나요?"
     },
     "alt:photoshop:app:compositor.rev.qa[2].a": {
-      "h": "b6d67438dd2f",
-      "t": "Compositor는 RAW 현상을 문서화하고 있지만, 저희는 RAW 파일을 열어 보지 않았습니다. Mac용 Compositor 1.9.5에서 합성 이미지에 Camera Raw 필터를 사용했습니다. Exposure를 +1로 설정하자 내보낸 픽셀이 밝아졌고 −1로 설정하자 어두워졌습니다. 0과 Undo 뒤에는 픽셀이 원본과 일치했습니다."
+      "h": "9eb79e97a273",
+      "t": "**저희는 Compositor가 RAW 파일을 여는지 확인하지 않았습니다.** Camera Raw 필터는 이미 열려 있던 이미지의 노출을 변경했습니다."
     },
     "alt:photoshop:app:compositor.rev.qa[2].sources[0]": {
       "h": "699856419c03",

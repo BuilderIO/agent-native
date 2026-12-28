@@ -5063,6 +5063,7 @@
     ]
   },
   "RustyFiles": {
+    "note": "rustyFilesPlatforms",
     "finalCheck": true,
     "sources": [
       {

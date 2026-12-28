@@ -113,8 +113,8 @@
       "t": "**在 Mac 上，Zettlr 剪切书的大部分并保存的速度远快于 MarkText 和 Typora。** 它将整本书保存为 PDF 比 Typora 快、比 MarkText 慢，打开速度几乎与 Typora 一样快。"
     },
     "rev:zettlr:method[0][0]": {
-      "h": "e0f24061c343",
-      "t": "我们于 2026 年 12 月在 Mac 和 Linux（Debian 13）上使用 Zettlr 4.11.1 进行测试。在 Mac 上，我们打开了一份分为四章的指南，搜索内容并查看了导出窗口。在 Linux 上，Zettlr 正确处理了 18 个文件中的 3 个；Typora 本身则正确处理了其中 7 个。"
+      "h": "c5f3f48396d4",
+      "t": "我们于 2026 年 12 月在 Mac 和 Linux（Debian 13）上使用 Zettlr 4.11.1 进行测试。Mac 上的 Zettlr 4.11.1 无需账户即可按顺序将四章内容导出为一个 HTML 文件。两个引用键变成了 (Nair 2025) 和 (Park 2024)，且两个来源都出现在了参考文献中。我们按照 Zotero 的 CSL JSON 格式手动编写了文献库文件，而不是从 Zotero 导出的。在 Linux 上，Zettlr 正确处理了 18 个文件中的 3 个；Typora 本身则正确处理了其中 7 个。"
     },
     "rev:zettlr:method[1][0]": {
       "h": "b168687e489c",
@@ -377,12 +377,12 @@
       "t": "Flathub，2025"
     },
     "rev:zettlr:note:citations": {
-      "h": "dd263e30ba6f",
-      "t": "在 Zettlr 中，你需要先将 Zotero 文库保存到文件。Typora 没有内置此功能。有一个名为 typora-plugin-zotero 的免费插件，专门用于连接 Typora 和 Zotero。它需要单独的插件系统和一个名为 Better BibTeX 的 Zotero 插件，两者都要手动设置。我们没有试用过。"
+      "h": "56d89301c86f",
+      "t": "在 Zettlr 中，在 Settings > Citations 下选择一个 CSL JSON 文献库，即可在导出中包含引用和参考文献。Typora 没有内置此功能。有一个名为 typora-plugin-zotero 的免费插件，专门用于连接 Typora 和 Zotero。它需要单独的插件系统和一个名为 Better BibTeX 的 Zotero 插件，两者都要手动设置。我们没有试用过。"
     },
     "rev:zettlr:note:one-document": {
-      "h": "b8dd968844a4",
-      "t": "在 Zettlr 中，可以将一个文件夹设为一个项目。有人为 Typora 提交过此功能请求，目前仍未解决。"
+      "h": "bfb6039b4870",
+      "t": "在 Zettlr 中，为文件夹选择 Enable Project，按顺序排列章节，并在 Profiles 下选择格式。导出项目即可生成一份文档。File > Export 仅保存当前章节。有人为 Typora 提交过此功能请求，目前仍未解决。"
     },
     "rev:zettlr:note:daily-count": {
       "h": "3fe8896b317c",

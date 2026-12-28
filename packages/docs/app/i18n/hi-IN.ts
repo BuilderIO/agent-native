@@ -1763,6 +1763,8 @@ const hiIN = {
       "दोनों नकारात्मक रिपोर्टें ऐसे लोगों की हैं जिनका Mac इसे खोल नहीं पाया (macOS Sequoia)।",
     alternativeToSince2023: "इसकी AlternativeTo रिपोर्टें 2023 या उसके बाद की हैं।",
     ownVideo: "हमारे अपने वीडियो पर आई टिप्पणियों से गिना गया।",
+    rustyFilesPlatforms:
+      "92 में से 35 प्रतिक्रियाएँ Windows उपयोगकर्ताओं की थीं और एक ऐसे व्यक्ति की थी जिसने Windows और Mac दोनों पर RustyFiles इस्तेमाल किया था। बाकी 56 में सिस्टम का ज़िक्र नहीं था, इसलिए इनसे Mac संस्करण के बारे में बहुत कम पता चलता है।",
     trackerVerdicts:
       "इनमें से ज़्यादातर रिपोर्ट प्रोजेक्ट के अपने GitHub ट्रैकर से हैं, जहाँ लोग ज़्यादातर समस्याएँ लेकर जाते हैं। कुल राय के बिना लिखी क्रैश और बग रिपोर्ट नहीं गिनी जातीं।",
     trackerEarly:
@@ -4708,6 +4710,8 @@ const hiIN = {
     dueDateCount: "{{total}} में से {{passed}} कामों की नियत तारीख सही रही",
     folderCopyCount:
       "फ़ोल्डर की {{total}} में से {{passed}} कॉपियाँ Finder की कॉपियों से मेल खाईं",
+    folderZipCount:
+      "{{total}} में से {{passed}} फ़ोल्डर कॉपी और ZIP काम Finder से मेल खाए",
     saveProjectCount: "{{total}} में से {{passed}} प्रोजेक्ट, केवल सेव सटीकता",
     openFormatCount: "{{total}} में से {{passed}} · केवल {{format}} फ़ाइलें खोलना",
     otherFormatCount:
@@ -4910,6 +4914,7 @@ const hiIN = {
     performance: "प्रदर्शन",
     userFeedback: "उपयोगकर्ता प्रतिक्रिया",
     development: "डेवलपमेंट",
+    rawSupport: "RAW सपोर्ट",
   },
   status: {
     notTested: "परीक्षण नहीं किया गया",

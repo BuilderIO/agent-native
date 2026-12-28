@@ -67,6 +67,7 @@ export function feedbackSample(count: number, t: Translator) {
 const sampleKeys: Partial<Record<string, string>> = {
   "tasks kept the right due date": "grades.dueDateCount",
   "folder copies matched Finder": "grades.folderCopyCount",
+  "folder copies and ZIP jobs matched Finder": "grades.folderZipCount",
   "themes, saved colors only": "grades.themeColorCount",
   "chats, JSON import only": "grades.chatJsonCount",
   "projects, exact blank-line saves only": "grades.blankLineCount",

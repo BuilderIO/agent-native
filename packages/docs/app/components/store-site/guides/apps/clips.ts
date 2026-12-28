@@ -4,6 +4,8 @@ import type { AppGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const clips: AppGuide = {
   performance: videoPerformance.summary,
+  // Its Performance grade comes from the recording test, so draw that one.
+  performanceText: { chart: ["Loom", "Agent-Native Clips"] },
   id: "clips",
   name: "Agent-Native Clips",
   path: "/apps/reviews/clips/",

@@ -158,6 +158,8 @@ export const reportNotes = {
     "Both negative reports are from people whose Mac couldn’t open it (macOS Sequoia).",
   alternativeToSince2023: "Its AlternativeTo reports are from 2023 on.",
   ownVideo: "Counted from comments on our own video.",
+  rustyFilesPlatforms:
+    "Of 92 reports, 35 came from people on Windows and one from someone who used RustyFiles on both Windows and Mac. The other 56 didn’t say, so these reports tell you little about the Mac version.",
   trackerVerdicts:
     "Most of these reports come from the project’s own GitHub tracker, where people mostly go with problems. Crash and bug reports with no overall verdict aren’t counted.",
   trackerEarly:

@@ -206,7 +206,7 @@ export const appflowy: AppGuide = {
     ],
     [
       "Does AppFlowy have formulas and linked tables?",
-      "Yes. In a local table in AppFlowy 0.16.0 on Mac, the total updated automatically when the quantity changed. We couldn’t verify whether the formula still worked after reopening the table.\n\nIn a separate local workspace, a linked order immediately showed the product’s new name. The link between the tables survived a restart in both directions.",
+      "Yes. A formula updated the total automatically in our local table. In another workspace, a linked order showed the product’s new name right away. The link still worked both ways after a restart. We couldn’t verify whether the formula still worked after reopening the table.",
       "AppFlowy 0.14.5, which added formulas",
       "https://github.com/AppFlowy-IO/AppFlowy/releases/tag/0.14.5",
     ],

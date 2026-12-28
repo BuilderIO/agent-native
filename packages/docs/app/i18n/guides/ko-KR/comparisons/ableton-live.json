@@ -508,14 +508,6 @@
       "h": "a056b2c66ed8",
       "t": "openDAW에는 잡은 화음을 한 노트씩 연주하는 아르페지오 기기가 있어요. Helio용 Arpeggio patterns 모드는 선택한 화음에 패턴 5개를 시도해요."
     },
-    "cmp:ableton-live:row:linux.note": {
-      "h": "c9bf2349b0a1",
-      "t": "openDAW는 거기서 브라우저로 실행돼요. 어떤 사람들은 Wine으로 Linux에서 Ableton Live를 실행하는데 Ableton 자체는 제공하지 않아요."
-    },
-    "cmp:ableton-live:row:phone.note": {
-      "h": "bb27a4c106cc",
-      "t": "openDAW에는 컴퓨터 화면이 필요합니다."
-    },
     "cmp:ableton-live:fb[0].love": {
       "h": "f20e7146bf90",
       "t": "**간결한 사용 방식이 장점입니다.** 사용자는 직관적인 작업 흐름과 불필요한 설정이 적은 점을 높이 평가합니다."
@@ -679,6 +671,14 @@
     "orig:ableton-live:ch[2].fit": {
       "h": "ea7ef870748a",
       "t": "VST 플러그인을 지원하는 풀 스튜디오용, 무료이지만 오픈 소스는 아님"
+    },
+    "cmp:ableton-live:row:instruments.note": {
+      "h": "1017cb7ea3f2",
+      "t": "Helio에는 피아노와 직접 추가한 소리를 재생하는 SoundFont 플레이어가 있습니다."
+    },
+    "cmp:ableton-live:row:effects.note": {
+      "h": "770896ff4ff4",
+      "t": "Helio에는 자체 효과가 없습니다. 효과는 VST 플러그인으로 추가합니다."
     }
   }
 }

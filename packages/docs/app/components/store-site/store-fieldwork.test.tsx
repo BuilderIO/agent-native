@@ -783,7 +783,8 @@ it("grades the five timed apps on CapCut and names the different starting screen
     "Shotcut",
   ]);
   const speed = (app: string) => timed.find((row) => row.app === app);
-  expect(speed("Concat")?.performance).toBeCloseTo(56.16, 2);
+  // oracle-change: Import ends when all eleven clips appear, before the notice clears.
+  expect(speed("Concat")?.performance).toBeCloseTo(90.27, 2);
   expect(speed("FilmCraft")?.performance).toBeCloseTo(85.27, 2);
   expect(speed("Shotcut")?.performance).toBeCloseTo(23.93, 2);
   expect(speed("Kdenlive")?.performance).toBeCloseTo(14.98, 2);
@@ -897,7 +898,8 @@ it("grades Pitch, Open Slide and DeckCraft on one 93-slide deck", () => {
   const timed = rows.filter((row) => row.performance !== null);
   // The rows are in order of their overall scores.
   expect(timed.map((row) => row.app)).toEqual(["DeckCraft", "Open Slide"]);
-  expect(timed[0]?.performance).toBeCloseTo(46.72, 2);
+  // oracle-change: DeckCraft was timed again with the build Get installs, which exports PDFs faster.
+  expect(timed[0]?.performance).toBeCloseTo(53.79, 2);
   expect(timed[1]?.performance).toBe(100);
 });
 
@@ -1241,6 +1243,14 @@ it("grades PowerPoint and Google Slides in separate tests", () => {
   expect(rows.find((row) => row.app === "DeckCraft")?.performance).toBe(
     main[1]?.score,
   );
+  // PowerPoint wasn’t in this test, so its grades stay out of the page’s table.
+  const impress = speedScores(
+    ["LibreOffice Impress", "DeckCraft", "Open Slide"],
+    fieldwork?.additionalTrials?.[3],
+  );
+  expect(impress[0]?.score).toBeCloseTo(58.48, 2);
+  expect(impress[1]?.score).toBeCloseTo(42.58, 2);
+  expect(impress[2]?.score).toBeCloseTo(51.62, 2);
 });
 
 // oracle-change: All three coding apps were timed together on December 28, so the page has one test.

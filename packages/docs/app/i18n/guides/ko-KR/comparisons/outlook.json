@@ -245,8 +245,8 @@
       "t": "MailCraft가 오래된 Outlook 보관함에 좋은 집인가요?"
     },
     "alt:outlook:app:mailcraft.rev.qa[0].a": {
-      "h": "e9b2e7269027",
-      "t": "**오래된 보관 파일에 Agent-Native가 설치하는 버전을 의지하지 마세요.** Agent-Native를 통해 설치한 MailCraft 0.19.0은 Mac에서 합성 .pst 파일을 거부했습니다. 별도의 명령줄 도구는 이전 테스트에서 메일을 가져왔습니다. MailCraft는 .pst로 다시 저장할 수 없습니다."
+      "h": "c7eb14ea7215",
+      "t": "**보관한 메일을 보려면 Outlook을 유지하세요.** Mac용 Agent-Native의 MailCraft에서는 저희 .pst 파일을 열 수 없었습니다. 이전 테스트에서는 별도 명령줄 도구로 메일을 가져올 수 있었지만 MailCraft에서는 .pst 파일로 다시 저장할 수 없습니다."
     },
     "alt:outlook:app:mailcraft.rev.qa[0].sources[0]": {
       "h": "d6d8def42958",
@@ -537,8 +537,8 @@
       "t": "예전 Outlook 메일을 MailCraft로 가져올 수 있나요?"
     },
     "cmp:outlook:qa[1][1]": {
-      "h": "6a88bd8af12c",
-      "t": "**보관 파일에는 Outlook을 계속 사용하세요.** Agent-Native를 통해 설치한 MailCraft 0.19.0은 Mac에서 합성 .pst 파일을 거부했습니다. 별도의 명령줄 도구는 이전 테스트에서 메일을 가져왔습니다."
+      "h": "c7eb14ea7215",
+      "t": "**보관한 메일을 보려면 Outlook을 유지하세요.** Mac용 Agent-Native의 MailCraft에서는 저희 .pst 파일을 열 수 없었습니다. 이전 테스트에서는 별도 명령줄 도구로 메일을 가져올 수 있었지만 MailCraft에서는 .pst 파일로 다시 저장할 수 없습니다."
     },
     "cmp:outlook:qa[1][2]": {
       "h": "050e37712135",

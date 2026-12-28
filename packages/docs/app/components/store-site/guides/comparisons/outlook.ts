@@ -241,7 +241,7 @@ export const outlook: GuideData = {
     ],
     [
       "Can I bring my old Outlook mail to MailCraft?",
-      "**Keep Outlook for your archives.** MailCraft 0.19.0 installed through Agent-Native rejected our synthetic .pst on a Mac. The separate command-line tool imported mail in an earlier test.",
+      "**Keep Outlook for your archives.** MailCraft in Agent-Native couldn’t open our .pst file on Mac. A separate command-line tool imported mail in an earlier test, but MailCraft can’t save it back to a .pst.",
       "What MailCraft can import",
       "https://github.com/UCSLabs/mailcraft",
     ],

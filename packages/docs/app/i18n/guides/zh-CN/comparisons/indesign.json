@@ -313,8 +313,8 @@
       "t": "我可以在 Linux 上打开旧的 InDesign 文件吗？"
     },
     "alt:indesign:app:designcraft.rev.qa[2].a": {
-      "h": "941d4cdd4da6",
-      "t": "**我们在 Linux 版 DesignCraft 0.23.0 中打开了一份 .indd 传单。** 缺少四种字体，文字溢出文本框，但我们仍能修改标题并保存为 DesignCraft 副本。"
+      "h": "add9ef4cd57b",
+      "t": "**DesignCraft 可以在 Linux 上打开部分 InDesign 文件。你可能需要替换字体并修复排版。** 我们在 Linux 上的 DesignCraft 中尝试了一份 .indd 传单。我们可以编辑标题并保存为 DesignCraft 副本，但缺少四种字体，且部分文字溢出了文本框。"
     },
     "alt:indesign:app:designcraft.rev.qa[2].sources[0]": {
       "h": "938c2f89ebe5",

@@ -297,8 +297,8 @@
       "t": "Unterstützt AppFlowy Formeln und verknüpfte Tabellen?"
     },
     "rev:appflowy:qa[4][1]": {
-      "h": "ab9d7cfbcd80",
-      "t": "Ja. In einer lokalen Tabelle in AppFlowy 0.16.0 auf dem Mac aktualisierte sich die Summe automatisch, wenn sich die Menge änderte. Wir konnten nicht prüfen, ob die Formel nach dem erneuten Öffnen der Tabelle noch funktionierte.\n\nIn einem separaten lokalen Arbeitsbereich zeigte eine verknüpfte Bestellung sofort den neuen Namen des Produkts. Die Verknüpfung zwischen den Tabellen überstand einen Neustart in beide Richtungen."
+      "h": "bfa73033659c",
+      "t": "Ja. In unserer lokalen Tabelle aktualisierte eine Formel die Summe automatisch. In einem anderen Arbeitsbereich zeigte eine verknüpfte Bestellung sofort den neuen Produktnamen. Die Verknüpfung funktionierte nach einem Neustart weiterhin in beide Richtungen. Ob die Formel nach dem erneuten Öffnen der Tabelle noch funktionierte, konnten wir nicht prüfen."
     },
     "rev:appflowy:qa[4][2]": {
       "h": "cc83c343eeb3",

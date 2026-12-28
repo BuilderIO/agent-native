@@ -201,7 +201,7 @@ export const outlookAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Is MailCraft a good home for old Outlook archives?",
-            a: "**Don’t rely on the version Agent-Native installs for old archives.** MailCraft 0.19.0 installed through Agent-Native rejected our synthetic .pst on a Mac. The separate command-line tool imported mail in an earlier test. MailCraft can’t save a .pst back out.",
+            a: "**Keep Outlook for your archives.** MailCraft in Agent-Native couldn’t open our .pst file on Mac. A separate command-line tool imported mail in an earlier test, but MailCraft can’t save it back to a .pst.",
             sources: [
               [
                 "MailCraft’s documentation",

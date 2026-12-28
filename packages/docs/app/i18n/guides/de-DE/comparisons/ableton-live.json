@@ -508,14 +508,6 @@
       "h": "a056b2c66ed8",
       "t": "openDAW hat ein Arpeggio-Gerät, das einen gehaltenen Akkord Note für Note abspielt. Der Arpeggio-Patterns-Mod für Helio versucht fünf Muster an dem von Ihnen ausgewählten Akkord."
     },
-    "cmp:ableton-live:row:linux.note": {
-      "h": "c9bf2349b0a1",
-      "t": "openDAW läuft dort in einem Browser. Manche Personen lassen Ableton Live unter Linux über Wine laufen, was Ableton selbst nicht anbietet."
-    },
-    "cmp:ableton-live:row:phone.note": {
-      "h": "bb27a4c106cc",
-      "t": "openDAW benötigt einen Computerbildschirm."
-    },
     "cmp:ableton-live:fb[0].love": {
       "h": "f20e7146bf90",
       "t": "**Die Bedienung ist einfach.** Nutzer loben den übersichtlichen Arbeitsablauf und dass unnötiges Herumprobieren entfällt."
@@ -679,6 +671,14 @@
     "orig:ableton-live:ch[2].fit": {
       "h": "ea7ef870748a",
       "t": "für ein vollständiges Studio mit VST-Plug-ins, kostenlos, aber nicht Open Source"
+    },
+    "cmp:ableton-live:row:instruments.note": {
+      "h": "1017cb7ea3f2",
+      "t": "Helio hat ein Klavier und einen SoundFont-Player für eigene Klänge."
+    },
+    "cmp:ableton-live:row:effects.note": {
+      "h": "770896ff4ff4",
+      "t": "Helio hat keine eigenen Effekte. Effekte fügst du als VST-Plug-ins hinzu."
     }
   }
 }

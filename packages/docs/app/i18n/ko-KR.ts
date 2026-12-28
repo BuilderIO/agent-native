@@ -1799,6 +1799,8 @@ const koKR = {
       "부정적인 후기 2건은 모두 Mac(macOS Sequoia)에서 앱을 열지 못한 사람들의 것입니다.",
     alternativeToSince2023: "AlternativeTo 후기는 2023년 이후의 것입니다.",
     ownVideo: "저희 동영상에 달린 댓글을 센 것입니다.",
+    rustyFilesPlatforms:
+      "후기 92건 중 35건은 Windows 사용자가, 1건은 Windows와 Mac에서 모두 RustyFiles를 써 본 사용자가 작성했습니다. 나머지 56건은 운영체제를 밝히지 않아 Mac 버전에 대한 정보는 거의 없습니다.",
     trackerVerdicts:
       "이 보고의 대부분은 프로젝트 자체 GitHub 트래커에서 가져온 것으로, 그곳에는 주로 문제가 있는 사람들이 찾아옵니다. 전체 평가가 없는 충돌 및 버그 보고는 세지 않습니다.",
     trackerEarly:
@@ -4749,6 +4751,8 @@ const koKR = {
     dueDateCount: "작업 {{total}}개 중 {{passed}}개의 마감일이 정확하게 유지됨",
     folderCopyCount:
       "폴더 복사본 {{total}}개 중 {{passed}}개가 Finder의 복사본과 일치",
+    folderZipCount:
+      "폴더 복사와 ZIP 작업 {{total}}건 중 {{passed}}건이 Finder와 일치",
     saveProjectCount:
       "{{total}}개 중 {{passed}}개 프로젝트, 저장 충실도만 확인",
     openFormatCount:
@@ -4957,6 +4961,7 @@ const koKR = {
     performance: "성능",
     userFeedback: "사용자 피드백",
     development: "개발",
+    rawSupport: "RAW 지원",
   },
   status: {
     notTested: "테스트하지 않음",

@@ -113,8 +113,8 @@
       "t": "**Mac では、Zettlr は本の大部分を切り取って保存するのが MarkText や Typora よりはるかに速い結果でした。** 本全体の PDF 保存は Typora より速く MarkText より遅く、開くのは Typora とほぼ同じ速さでした。"
     },
     "rev:zettlr:method[0][0]": {
-      "h": "e0f24061c343",
-      "t": "2026年12月に、MacとLinux（Debian 13）でZettlr 4.11.1を使いました。Macでは4章構成のガイドを開き、検索して書き出し画面を確認しました。Linuxでは、18個のファイルのうちZettlrで正しく処理できたのは3個でした。Typora本体では7個を正しく処理できました。"
+      "h": "c5f3f48396d4",
+      "t": "2026年12月に、MacとLinux（Debian 13）でZettlr 4.11.1を使いました。Mac上のZettlr 4.11.1はアカウントなしで4つの章を順番通りに1つのHTMLファイルにエクスポートしました。2つの引用キーは(Nair 2025)と(Park 2024)になり、両方の出典が参考文献に含まれました。ライブラリファイルはZoteroのCSL JSON形式で手作業で作成しました。Zoteroからエクスポートしたわけではありません。Linuxでは、18個のファイルのうちZettlrで正しく処理できたのは3個でした。Typora本体では7個を正しく処理できました。"
     },
     "rev:zettlr:method[1][0]": {
       "h": "b168687e489c",
@@ -377,12 +377,12 @@
       "t": "Flathub、2025年"
     },
     "rev:zettlr:note:citations": {
-      "h": "dd263e30ba6f",
-      "t": "Zettlr では、まず Zotero のライブラリをファイルに保存します。Typora には標準機能がありません。typora-plugin-zotero という無料のアドオンを使うと、Typora と Zotero を連携できます。別のプラグインシステムと Zotero 用プラグイン Better BibTeX が必要で、どちらも手動で設定します。こちらでは試していません。"
+      "h": "56d89301c86f",
+      "t": "Zettlr では、エクスポートに引用と参考文献を含めるために、Settings > Citations で CSL JSON ライブラリを選択します。Typora には標準機能がありません。typora-plugin-zotero という無料のアドオンを使うと、Typora と Zotero を連携できます。別のプラグインシステムと Zotero 用プラグイン Better BibTeX が必要で、どちらも手動で設定します。こちらでは試していません。"
     },
     "rev:zettlr:note:one-document": {
-      "h": "b8dd968844a4",
-      "t": "Zettlr では、フォルダを1つのプロジェクトにできます。Typora にもこの機能を求める声がありますが、要望はまだ対応中です。"
+      "h": "bfb6039b4870",
+      "t": "Zettlr では、フォルダに対して Enable Project を選択し、章を順番に並べ、Profiles でフォーマットを選択します。プロジェクトをエクスポートすると1つのドキュメントになります。File > Export では現在の章のみが保存されます。Typora にもこの機能を求める声がありますが、要望はまだ対応中です。"
     },
     "rev:zettlr:note:daily-count": {
       "h": "3fe8896b317c",

@@ -245,8 +245,8 @@
       "t": "MailCraft は古い Outlook アーカイブの良い居場所ですか？"
     },
     "alt:outlook:app:mailcraft.rev.qa[0].a": {
-      "h": "e9b2e7269027",
-      "t": "**古いアーカイブには Agent-Native がインストールするバージョンを当てにしないでください。** Agent-Native を通じてインストールした MailCraft 0.19.0 では、Mac 上で合成した .pst が拒否されました。以前のテストでは、別のコマンドラインツールがメールをインポートしました。MailCraft は .pst として保存し直せません。"
+      "h": "c7eb14ea7215",
+      "t": "**アーカイブ用にOutlookを残しておきましょう。** Mac 版の Agent-Native で使う MailCraft では、手元の .pst ファイルを開けませんでした。以前のテストでは別のコマンドラインツールではメールを取り込めましたが、MailCraftから.pst形式で書き戻すことはできません。"
     },
     "alt:outlook:app:mailcraft.rev.qa[0].sources[0]": {
       "h": "d6d8def42958",
@@ -537,8 +537,8 @@
       "t": "古い Outlook のメールを MailCraft に移せますか？"
     },
     "cmp:outlook:qa[1][1]": {
-      "h": "6a88bd8af12c",
-      "t": "**アーカイブ用に Outlook を残しておいてください。** Agent-Native を通じてインストールした MailCraft 0.19.0 では、Mac 上で合成した .pst が拒否されました。以前のテストでは、別のコマンドラインツールがメールをインポートしました。"
+      "h": "c7eb14ea7215",
+      "t": "**アーカイブ用にOutlookを残しておきましょう。** Mac 版の Agent-Native で使う MailCraft では、手元の .pst ファイルを開けませんでした。以前のテストでは別のコマンドラインツールではメールを取り込めましたが、MailCraftから.pst形式で書き戻すことはできません。"
     },
     "cmp:outlook:qa[1][2]": {
       "h": "050e37712135",

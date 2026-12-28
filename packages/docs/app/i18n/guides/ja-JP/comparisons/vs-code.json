@@ -733,8 +733,8 @@
       "t": "VS Code (OSS) でも実行できますが、Microsoft のマーケットプレイスではなく、Open VSX というオープンなカタログから入手します。人気の拡張機能の大半がそろっています。Zed では実行できません。Cursor も Open VSX を利用し、一部の Microsoft 製拡張機能を独自のものに置き換えています。"
     },
     "cmp:vs-code:row:ai.note": {
-      "h": "63ad92cb9742",
-      "t": "VS Code には Copilot が含まれています。Zed と Cursor にはそれぞれ独自のエージェントがあります。Agent-Native の VS Code (OSS) には GitHub Copilot が含まれています。チャットを開き、GitHub サインイン画面まで到達しました。サインイン後のテストは行っていません。"
+      "h": "3470b83a02f4",
+      "t": "VS Code には Copilot が含まれています。Zed と Cursor にはそれぞれ独自のエージェントがあります。Agent-Native の VS Code (OSS) には GitHub Copilot が含まれています。GitHub サインイン画面まで到達しましたが、提案やエージェントモードは確認できませんでした。"
     },
     "cmp:vs-code:row:predictions.note": {
       "h": "99c9c20102a4",

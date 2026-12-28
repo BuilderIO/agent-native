@@ -101,7 +101,7 @@ export const soundcraft: AppGuide = {
       "The 20 recordings are five-second excerpts from a public collection made for sound recognition research. All 20 recordings we edited in its web edition opened in Audition with the edits intact.",
     ],
     [
-      "On a Mac we mixed six clips of one narrator’s voice with three pieces of music. We made the separate voice and music files with SoundCraft’s command-line tool, and they matched the mix as it was before we raised the loudness.",
+      "With Surge XT installed, we reloaded SoundCraft 0.21.0 in Agent-Native. Its VST3 and CLAP lists were both empty. On a Mac we mixed six clips of one narrator’s voice with three pieces of music. We made the separate voice and music files with SoundCraft’s command-line tool, and they matched the mix as it was before we raised the loudness.",
     ],
     [
       "The maximizer raised that mix from −21.5 to −16 LUFS. With one clip still selected, the Mac exported only that clip.",
@@ -230,7 +230,7 @@ export const soundcraft: AppGuide = {
     ],
     [
       "Can SoundCraft run my plug-ins?",
-      "**The desktop app from its own site lists VST3, CLAP and Audio Units support.** We haven’t tried any plug-ins there or in the Agent-Native version.",
+      "**Keep Audition if you rely on plug-ins.** SoundCraft in Agent-Native didn’t list VST3 or CLAP plug-ins. The maker lists VST3, CLAP and Audio Units for its separate desktop app.",
       "What SoundCraft doesn’t do yet",
       "https://github.com/storytold/soundcraft/blob/main/docs/gaps.md",
     ],

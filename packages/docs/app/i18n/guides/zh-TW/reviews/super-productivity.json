@@ -65,8 +65,8 @@
       "t": "**完全不用額外付費。**沒有付費版、廣告或帳戶，您也能為每項任務選擇提醒時間；Todoist 免費方案的所有計時任務共用一個提醒設定，每項任務分別設定提醒則需要 Pro。"
     },
     "rev:super-productivity:v.good[3]": {
-      "h": "aef2cdd4c884",
-      "t": "**使用官方 Mac 應用程式從 Todoist 匯入。** 匯入工具在我們的商店版本中無法開啟。專案、待辦事項、標籤和到期日都能匯入；大多數英文重複待辦事項也會繼續重複，但區段、提醒和已完成的待辦事項不會匯入。因此，取消 Todoist 前，請先檢查一兩個專案。"
+      "h": "3953ea2db873",
+      "t": "**使用官方 Mac 應用程式從 Todoist 匯入。** 匯入工具在 Agent-Native 中無法開啟。專案、待辦事項、標籤和到期日都能匯入；大多數英文重複待辦事項也會繼續重複，但區段、提醒和已完成的待辦事項不會匯入。因此，取消 Todoist 前，請先檢查一兩個專案。"
     },
     "rev:super-productivity:v.bad[0]": {
       "h": "bed6e3ebaad4",
@@ -217,8 +217,8 @@
       "t": "Super Productivity 能搭配 Jira 和 GitHub 使用嗎？"
     },
     "rev:super-productivity:qa[2][1]": {
-      "h": "6b84dd8a131b",
-      "t": "**針對 GitHub，請使用官方應用程式。** 我們的商店版本缺少該外掛程式。使用者回報在官方應用程式中可以將時間記錄回報到 Jira。我們並未在商店版本中測試 Jira。"
+      "h": "c0fa264b6d4e",
+      "t": "**針對 GitHub，請使用官方應用程式。** Agent-Native 缺少 GitHub 外掛程式。使用者回報在官方應用程式中可以將時間記錄回報到 Jira。我們並未在 Agent-Native 中測試 Jira。"
     },
     "rev:super-productivity:qa[2][2]": {
       "h": "0b231b93ddc4",
@@ -277,8 +277,8 @@
       "t": "Super Productivity 的 iPhone 小工具於 2026 年 12 月推出。"
     },
     "rev:super-productivity:note:import": {
-      "h": "50c8813264eb",
-      "t": "Todoist 可以開啟 CSV 檔案和 Microsoft To Do 清單。Super Productivity 的官方 Mac 應用程式匯入了我們的 Todoist 任務。商店版本無法開啟這兩種匯入工具。"
+      "h": "3f7266244cc8",
+      "t": "Todoist 可以開啟 CSV 檔案和 Microsoft To Do 清單。Super Productivity 的官方 Mac 應用程式匯入了我們的 Todoist 任務。這兩種匯入工具在 Agent-Native 中都無法開啟。"
     },
     "orig:todoist:plans": {
       "h": "a02571f881b4",
@@ -305,8 +305,8 @@
       "t": "我能圍繞來自 Jira 或 GitHub 的議題來規劃一天嗎？"
     },
     "rev:super-productivity:story:integrations-and-focus.b[0].t[0]": {
-      "h": "2990f8b7db0f",
-      "t": "**針對 GitHub 議題，請使用官方應用程式。** 我們的商店版本缺少 GitHub 外掛程式。開啟"
+      "h": "635ce106a8a2",
+      "t": "**針對 GitHub 議題，請使用官方應用程式。** Agent-Native 缺少 GitHub 外掛程式。開啟 "
     },
     "rev:super-productivity:story:integrations-and-focus.b[0].t[1]": {
       "h": "047cfdebdd83",

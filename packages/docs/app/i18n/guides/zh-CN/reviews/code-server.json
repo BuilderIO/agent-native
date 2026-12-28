@@ -621,8 +621,8 @@
       "t": "两款编辑器都使用断点进行调试。在 VS Code (OSS) 中，各语言的调试器以扩展形式来自 Open VSX。"
     },
     "rev:code-server:note:ai": {
-      "h": "3df609c34a19",
-      "t": "Microsoft 的 VS Code 内置 Copilot。Agent-Native 中的 VS Code (OSS) 包含 GitHub Copilot。我们打开了聊天窗口，并到达了 GitHub 登录页面。我们没有测试登录后的使用情况。"
+      "h": "ce9760b0f6bd",
+      "t": "Microsoft 的 VS Code 包含 Copilot。Agent-Native 中的 VS Code (OSS) 包含 GitHub Copilot。我们到达了 GitHub 登录页面，但无法验证代码建议或智能体模式。"
     },
     "rev:code-server:note:predictions": {
       "h": "325340cbf945",

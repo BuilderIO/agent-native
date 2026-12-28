@@ -33,7 +33,7 @@ export const superProductivity: AppGuide = {
       "**You can compare your estimate with the time you spent.** A timer on each task shows where the hours went, which helps if you bill by the hour.",
       "**You can see if the work will fit.** The planner adds up your estimates for each day, and a task without an estimate adds nothing to the total, so allow for those yourself.",
       "**Nothing costs extra.** No paid version, ads or account, and you choose each task’s reminder time; Todoist’s free plan uses one reminder setting for all timed tasks, and a separate one per task takes Pro.",
-      "**Use the official Mac app to import from Todoist.** The importer didn’t open in our Store version. Projects, tasks, labels and due dates come across and most English repeating tasks keep repeating, while sections, reminders and finished tasks stay behind, so check a project or two before you cancel Todoist.",
+      "**Use the official Mac app to import from Todoist.** The importer didn’t open in Agent-Native. Projects, tasks, labels and due dates come across and most English repeating tasks keep repeating, while sections, reminders and finished tasks stay behind, so check a project or two before you cancel Todoist.",
     ],
     bad: [
       "**The Agent-Native version keeps tasks on one computer.** To see the same list on your phone, get Super Productivity from its maker and set up syncing on each device.",
@@ -191,7 +191,7 @@ export const superProductivity: AppGuide = {
       blocks: [
         {
           text: [
-            "**For GitHub issues, use the official app.** Our Store version lacks the GitHub plugin. Turn on ",
+            "**For GitHub issues, use the official app.** The GitHub plugin is missing in Agent-Native. Turn on ",
             {
               text: "Focus mode",
               href: "https://super-productivity.com/docs/explanation/timers-and-focus-mode/",
@@ -239,7 +239,7 @@ export const superProductivity: AppGuide = {
     ],
     [
       "Does Super Productivity work with Jira and GitHub?",
-      "**Use the official app for GitHub.** Our Store version lacks that plugin. Users report logging time back to Jira in the official app. We didn’t test Jira in the Store version.",
+      "**Use the official app for GitHub.** The GitHub plugin is missing in Agent-Native. Users report logging time back to Jira in the official app. We didn’t test Jira in Agent-Native.",
       "Services Super Productivity connects to",
       "https://super-productivity.com/docs/reference/issue-integration-comparison/",
     ],
@@ -340,7 +340,7 @@ export const superProductivity: AppGuide = {
     offline: "",
     repeating: "",
     import:
-      "Todoist opens CSV files and Microsoft To Do lists. Super Productivity’s official Mac app imported our Todoist tasks. The Store version couldn’t open either importer.",
+      "Todoist opens CSV files and Microsoft To Do lists. Super Productivity’s official Mac app imported our Todoist tasks. Neither importer opened in Agent-Native.",
   },
   method: [
     [

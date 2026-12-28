@@ -113,8 +113,8 @@
       "t": "**Sur un Mac, Zettlr a coupé l’essentiel d’un livre et l’a enregistré bien plus vite que MarkText ou Typora.** Il a enregistré le livre entier en PDF plus vite que Typora mais moins vite que MarkText, et l’a ouvert presque aussi vite que Typora."
     },
     "rev:zettlr:method[0][0]": {
-      "h": "e0f24061c343",
-      "t": "Nous avons utilisé Zettlr 4.11.1 en décembre 2026, sur Mac et Linux (Debian 13). Sur Mac, nous avons ouvert un guide en quatre chapitres, effectué une recherche et consulté la fenêtre d’exportation. Sous Linux, 3 fichiers sur 18 ont été correctement traités par Zettlr ; Typora en a correctement traité 7."
+      "h": "c5f3f48396d4",
+      "t": "Nous avons utilisé Zettlr 4.11.1 en décembre 2026, sur Mac et Linux (Debian 13). Sur Mac, Zettlr 4.11.1 a exporté quatre chapitres dans l’ordre vers un fichier HTML unique sans compte. Deux clés de citation sont devenues (Nair 2025) et (Park 2024), avec les deux sources dans la bibliographie. Nous avons rédigé le fichier de bibliothèque à la main au format CSL JSON de Zotero. Nous ne l’avons pas exporté depuis Zotero. Sous Linux, 3 fichiers sur 18 ont été correctement traités par Zettlr ; Typora en a correctement traité 7."
     },
     "rev:zettlr:method[1][0]": {
       "h": "b168687e489c",
@@ -377,12 +377,12 @@
       "t": "Flathub, 2025"
     },
     "rev:zettlr:note:citations": {
-      "h": "dd263e30ba6f",
-      "t": "Dans Zettlr, vous enregistrez d’abord votre bibliothèque Zotero dans un fichier. Typora n’intègre aucune fonction de ce type. Une extension gratuite appelée typora-plugin-zotero est conçue pour relier Typora à Zotero. Elle nécessite un système d’extensions distinct et une extension Zotero appelée Better BibTeX, à configurer manuellement toutes les deux. Nous ne l’avons pas essayée."
+      "h": "56d89301c86f",
+      "t": "Dans Zettlr, choisissez une bibliothèque CSL JSON sous Settings > Citations pour inclure les citations et une bibliographie dans votre exportation. Typora n’intègre aucune fonction de ce type. Une extension gratuite appelée typora-plugin-zotero est conçue pour relier Typora à Zotero. Elle nécessite un système d’extensions distinct et une extension Zotero appelée Better BibTeX, à configurer manuellement toutes les deux. Nous ne l’avons pas essayée."
     },
     "rev:zettlr:note:one-document": {
-      "h": "b8dd968844a4",
-      "t": "Dans Zettlr, un dossier peut devenir un projet. Des utilisateurs l’ont demandé pour Typora, et la demande est toujours ouverte."
+      "h": "bfb6039b4870",
+      "t": "Dans Zettlr, choisissez Enable Project pour le dossier, classez les chapitres dans l'ordre et choisissez un format sous Profiles. Exportez le projet pour obtenir un document unique. File > Export n'enregistre que le chapitre en cours. Des utilisateurs l’ont demandé pour Typora, et la demande est toujours ouverte."
     },
     "rev:zettlr:note:daily-count": {
       "h": "3fe8896b317c",
