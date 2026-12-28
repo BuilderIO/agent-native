@@ -974,6 +974,7 @@ note(
   "/store-preview/guides/pdfcraft-review/pdfcraft-redaction.webp",
   "/store-preview/guides/pdfcraft-review/pdfcraft-forms.mp4",
   "/store-preview/guides/pdfcraft-review/pdfcraft-forms.webp",
+  "/store-preview/guides/google-chrome/brave-import-chrome.webp",
   "/store-preview/guides/t3-review/t3-several-models.webp",
   "/store-preview/guides/openclaw/openclaw-model-picker.webp",
   "/store-preview/guides/comfyui/comfyui-batch-resize-after.webp",
