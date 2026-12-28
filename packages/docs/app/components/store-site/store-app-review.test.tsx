@@ -817,8 +817,14 @@ it.each(["lucidchart", "omnigraffle"])(
     );
     assert(pair);
     expect(pair.textContent).toContain("Mermaid Live EditorA100");
-    expect(pair.nextElementSibling?.textContent).toContain(
-      "separate Linux test",
+    // oracle-change: The two grades stay visible together. Their scope is now in How we timed it.
+    const method = [
+      ...(pair.closest("section")?.querySelectorAll("details") ?? []),
+    ].find((item) =>
+      item.querySelector("summary")?.textContent.includes("How we timed it"),
+    );
+    expect(method?.textContent).toContain(
+      "separate Linux test compares only Graphviz Online and Mermaid Live Editor",
     );
   },
 );
