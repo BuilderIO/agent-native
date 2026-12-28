@@ -5,8 +5,8 @@
       "t": "**¿Buscas una foto por el rostro?** Immich lo admite en tu propio servidor, pero la edición de Agent-Native lo omite."
     },
     "alt:google-photos:quickTake": {
-      "h": "e1e4d95d7e32",
-      "t": "**Google Photos** para copias familiares automáticas sin servidor propio. **Ente Photos** para copias cifradas alojadas. **Immich** para una biblioteca grande si ejecutas el servidor completo en tu propio hardware."
+      "h": "a6c16c9387d8",
+      "t": "**Google Photos** para copias familiares automáticas sin servidor propio. **Ente Photos** para copias cifradas alojadas. Para una biblioteca grande en tu propio hardware, ejecuta el servidor completo desde **immich.app**."
     },
     "alt:google-photos:overview": {
       "h": "ea445216d57e",

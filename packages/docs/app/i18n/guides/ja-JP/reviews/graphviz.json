@@ -73,20 +73,20 @@
       "t": "**自動レイアウトは無料です。** OmniGraffle もレイアウトに Graphviz を使い、手作業で図を仕上げるためのツールも備えています。"
     },
     "rev:graphviz:v.bad[0]": {
+      "h": "508a57b5f2c9",
+      "t": "**更新頻度が低いです。**"
+    },
+    "rev:graphviz:v.bad[1]": {
       "h": "735f4fd9c2cc",
       "t": "**ラベルをドラッグして移動することはできません。** Graphviz のドキュメントには、一部のレイアウトで図形を固定する方法が載っていますが、座標を入力する必要があります。"
     },
-    "rev:graphviz:v.bad[1]": {
+    "rev:graphviz:v.bad[2]": {
       "h": "6f67001de6f2",
       "t": "**フローチャートは追いにくくなることがあります。** 線が見出しを横切ったり、大きく遠回りしたりしますが、ドラッグして避けることはできません。"
     },
-    "rev:graphviz:v.bad[2]": {
+    "rev:graphviz:v.bad[3]": {
       "h": "bf4a829bede6",
       "t": "**オフラインになる前に PNG または SVG で保存してください。** 接続がないとエディターを再読み込みできません。PDF 形式には対応しておらず、後で編集するには DOT テキストが必要です。"
-    },
-    "rev:graphviz:v.bad[3]": {
-      "h": "7e39f6df81ed",
-      "t": "**非常に大きなマップはブラウザーで失敗することがある。** 2022年に、大規模な図がウェブエディターで失敗したと報告した人がいる。"
     },
     "rev:graphviz:win.alt": {
       "h": "f0205664809a",
@@ -157,8 +157,8 @@
       "t": "Graphviz Online と OmniGraffle の間で図を移動できますか?"
     },
     "rev:graphviz:compat.body": {
-      "h": "4359ee24dd95",
-      "t": "OmniGraffle は DOT を書き出し形式として挙げていません。逆方向では、**OmniGraffle は DOT の部分対応を挙げており**、Omni アカウントなしで試した1つの DOT ファイルは開けませんでした。"
+      "h": "677128cba6b8",
+      "t": "OmniGraffle は DOT を書き出し形式として挙げていません。逆方向では、**OmniGraffle は DOT の部分対応を挙げています**。"
     },
     "rev:graphviz:compat.evidence": {
       "h": "dd0d3b016a74",
@@ -193,8 +193,8 @@
       "t": "テストの DOT ファイルを読み込めました"
     },
     "rev:graphviz:compat.table.row[1].c[1]": {
-      "h": "8c44db4a2b06",
-      "t": "OmniGraffle は DOT 言語の一部のみ対応としています。OmniGraffle 7.26.1 ではテストの DOT ファイルをラベル付きで読み込めました。Omni アカウントなしで行った以前の試行では開けませんでした。"
+      "h": "9f6282664aa9",
+      "t": "OmniGraffle は DOT 言語の一部のみ対応としています。OmniGraffle 7.26.1 ではテストの DOT ファイルをラベル付きで読み込めました。"
     },
     "rev:graphviz:compat.table.row[2].c[0]": {
       "h": "4285c3b25dc4",
@@ -599,6 +599,10 @@
     "rev:graphviz:quickTake": {
       "h": "44f46f902761",
       "t": "図が接続のリストから始まる場合は **Graphviz Online** を選んでください。機密性の高い図は共有リンクに載せないでください。"
+    },
+    "rev:graphviz:v.bad[4]": {
+      "h": "7e39f6df81ed",
+      "t": "**非常に大きなマップはブラウザーで失敗することがある。** 2022年に、大規模な図がウェブエディターで失敗したと報告した人がいる。"
     }
   }
 }

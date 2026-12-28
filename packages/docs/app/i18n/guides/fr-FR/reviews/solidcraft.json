@@ -45,8 +45,8 @@
       "t": "**SolidCraft convient aux nouvelles pièces que vous prévoyez d'imprimer.** Les esquisses restent modifiables et il exporte en STL, 3MF et en dessins multivues.\n\nPour les projets de passionnés, SOLIDWORKS propose aussi une édition Makers annuelle à $48. SOLIDWORKS Commercial ne peut pas ouvrir les fichiers Makers natifs.\n\n**Gardez SOLIDWORKS si vos clients doivent réviser vos esquisses ou vos assemblages.** Une copie STEP laisse l'historique de conception derrière elle.\n\nSi vous devez planifier des découpes pour une fraiseuse, SOLIDWORKS inclut un fraisage de base avec un abonnement. FreeCAD est une option gratuite pour ce travail."
     },
     "rev:solidcraft:feedback": {
-      "h": "2b4360fb678d",
-      "t": "Nous avons comparé SolidCraft 0.69.1 à SOLIDWORKS Design Standard. Pour les raccourcis, les feuilles de mise en plan et le chat sur ordinateur, nous nous sommes appuyés sur la documentation de SolidCraft."
+      "h": "37000571f7df",
+      "t": "Nous avons comparé SolidCraft 0.69.1 à SOLIDWORKS Design Standard. Sur un Mac, nous avons essayé de créer une pièce avec Codex dans Agent-Native 0.2.2439 et SolidCraft 0.62.0. Le chat pouvait voir le modèle, mais ne disposait d’aucun outil pour le modifier. Pour les raccourcis, les feuilles de mise en plan et le chat sur ordinateur, nous nous sommes appuyés sur la documentation de SolidCraft."
     },
     "rev:solidcraft:desc": {
       "h": "a94af6c76380",
@@ -81,8 +81,8 @@
       "t": "**Il vous faudra un autre outil pour le fraisage.** SOLIDWORKS inclut des fonctions de fraisage de base avec un abonnement, tandis que SolidCraft indique que l’usinage figure sur sa feuille de route."
     },
     "rev:solidcraft:perf": {
-      "h": "c3f52fcdce09",
-      "t": "**SolidCraft a été le plus rapide pour ouvrir un grand modèle, déplacer une pièce et exporter le modèle sous Windows.** SOLIDWORKS a ouvert le modèle et déplacé une pièce plus vite que FreeCAD, mais FreeCAD l'a exporté beaucoup plus vite. Le modèle utilisait de nombreuses pièces identiques, d'autres conceptions peuvent donc donner des résultats différents."
+      "h": "6e5d10d8cab3",
+      "t": "**SolidCraft a été le plus rapide pour ouvrir un grand modèle, déplacer une pièce et exporter le modèle sous Windows.** SOLIDWORKS a ouvert le modèle et déplacé une pièce plus vite que FreeCAD, mais FreeCAD l'a exporté beaucoup plus vite. Le modèle utilisait de nombreuses pièces identiques, d'autres conceptions peuvent donc donner des résultats différents.\n\nLe déplacement dans FreeCAD n'a été lent que la première fois, et lors d'un test antérieur sur Mac, il a ouvert le même fichier en environ 8 secondes."
     },
     "rev:solidcraft:method[0][0]": {
       "h": "df3c66419458",
@@ -213,12 +213,12 @@
       "t": "L’IA peut-elle dessiner une pièce pour moi ?"
     },
     "rev:solidcraft:story:build-with-ai.b[0].t[0]": {
-      "h": "02f6a9f5125b",
-      "t": "**Le chat intégré de SolidCraft était désactivé dans la version que nous avons installée avec Get.** Un utilisateur a fourni à Codex une photo d’une esquisse au crayon et un paragraphe, et a obtenu un modèle 3D."
+      "h": "6a3740e5123f",
+      "t": "**Le chat d’Agent-Native n’a pas pu nous créer de pièce.** Il pouvait voir le modèle, mais ne disposait d’aucun outil pour le modifier. L’assistant intégré de SolidCraft était désactivé."
     },
     "rev:solidcraft:story:build-with-ai.b[1].t[0]": {
-      "h": "43ed8fa54d2f",
-      "t": "Dans l’application de bureau, "
+      "h": "bf0a665e02e4",
+      "t": "Dans l’application de bureau de SolidCraft, "
     },
     "rev:solidcraft:story:build-with-ai.b[1].t[1]": {
       "h": "94b740d182ac",
@@ -229,8 +229,8 @@
       "t": ". Vous pouvez annuler toutes les modifications apportées pour une même demande."
     },
     "rev:solidcraft:story:build-with-ai.b[2].t[0]": {
-      "h": "e7d68a8fb270",
-      "t": "Nous n’avons pas testé la création d’une pièce dans le chat d’Agent-Native ni vérifié les dimensions d’une pièce générée par l’IA."
+      "h": "81536e8f9ccf",
+      "t": "Un utilisateur a indiqué avoir transformé une esquisse au crayon et un paragraphe en modèle 3D avec Codex. Nous n’avons pas vérifié les dimensions de cette pièce."
     },
     "rev:solidcraft:story:3d-printing.heading": {
       "h": "6127fee7e1e3",
@@ -361,8 +361,8 @@
       "t": "Un utilisateur a obtenu un **modèle 3D à partir d’un croquis au crayon** et d’une courte description. Un autre a utilisé SolidCraft pour fabriquer des pièces à imprimer chez lui."
     },
     "rev:solidcraft:rep:fb[1].miss": {
-      "h": "7dd400f60967",
-      "t": "Un utilisateur a préféré FreeCAD après avoir rencontré des **bogues et des ralentissements** dans SolidCraft."
+      "h": "7793f32d2e9c",
+      "t": "Un utilisateur a préféré FreeCAD après avoir rencontré des **bogues et des ralentissements** dans SolidCraft, même si c’était le plus rapide des trois avec un gros fichier."
     },
     "rev:solidcraft:rep:fb[1].q[0].text": {
       "h": "1f0fff9737e4",
@@ -401,8 +401,8 @@
       "t": "Demandez une copie STEP d’une pièce SLDPRT ou d’un assemblage SLDASM."
     },
     "rev:solidcraft:note:ai-assistant": {
-      "h": "4e71f840ec94",
-      "t": "Le chat intégré de SolidCraft nécessite son application de bureau distincte. Nous n’avons pas essayé de créer une pièce avec le chat d’Agent-Native. SOLIDWORKS montre son assistant qui ajoute des trous à partir d’une consigne et rend les pièces STEP et IGES modifiables, mais nous n’avons pas pu confirmer qu’il crée une pièce complète à partir d’une description."
+      "h": "f072034d97d9",
+      "t": "Le chat d’Agent-Native pouvait voir notre modèle, mais n’a pas pu créer de pièce. L’assistant de SolidCraft nécessite son application de bureau distincte. SOLIDWORKS montre son assistant qui ajoute des trous à partir d’une consigne et rend les pièces STEP et IGES modifiables, mais nous n’avons pas pu confirmer qu’il crée une pièce complète à partir d’une description."
     },
     "rev:solidcraft:note:machining": {
       "h": "f7931d842743",

@@ -73,16 +73,16 @@
       "t": "**PhotoCraft est gratuit et open source, sans compte requis.** Vous pouvez l’utiliser hors ligne sur Mac, Windows et Linux."
     },
     "rev:photocraft:v.bad[0]": {
+      "h": "47cbbf4e6f8d",
+      "t": "**La taille et la dureté du pinceau n’avaient aucun effet dans la version installée ici.** Une courbe rapide restait fluide. Dans l’application Mac, un petit pinceau dur laissait des angles dans les boucles serrées."
+    },
+    "rev:photocraft:v.bad[1]": {
       "h": "ccb9eae94774",
       "t": "**Les utilisateurs signalent des plantages pendant l’édition**, y compris lors de la fusion de calques. Certains signalent aussi des menus et des réglages lents."
     },
-    "rev:photocraft:v.bad[1]": {
+    "rev:photocraft:v.bad[2]": {
       "h": "88bfb781e9a4",
       "t": "**Les détourages et les grandes suppressions demandent du travail manuel.** Une petite étoile a disparu proprement, mais la suppression d’un bus a laissé une zone irrégulière à réparer avec le tampon de duplication."
-    },
-    "rev:photocraft:v.bad[2]": {
-      "h": "41aa3c389d84",
-      "t": "**Les traits rapides peuvent paraître dentelés dans l’application Mac.** Un petit pinceau dur a laissé des angles dans les boucles serrées. Une courbe rapide dans l’édition web paraissait lisse. Dans la version que vous installez ici, les commandes de taille et de dureté du pinceau n’ont pas modifié le trait."
     },
     "rev:photocraft:win.alt": {
       "h": "df83bf45bd30",

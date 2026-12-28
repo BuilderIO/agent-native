@@ -81,16 +81,16 @@
       "t": "**無料で、Windows、Mac、Linux で使えます。** ブラウザー版もあり、2つのシート間で変更箇所を強調表示するものなど、Mod を追加できます。"
     },
     "rev:gridcraft:v.bad[0]": {
+      "h": "f84c599ed4ee",
+      "t": "**大きな表を貼り付ける前に更新してください。** 0.2.2395 より古い Agent-Native Desktop では、Command-V でエラーを出さずに大半の行が抜け落ちることがあります。"
+    },
+    "rev:gridcraft:v.bad[1]": {
       "h": "c758de5c365d",
       "t": "**フィルターをかけた行を削除すると、データが失われることがあります。** GridCraft の開発元によると、非表示の行も削除されます。フィルターが有効な間は行を削除しないでください。"
     },
-    "rev:gridcraft:v.bad[1]": {
+    "rev:gridcraft:v.bad[2]": {
       "h": "523105374ee9",
       "t": "**ほとんどのワークブックは、編集内容が保持されていても見た目が変わっていました。** また、あるユーザーは、Save Asを使ってもCSVファイルを保存できませんでした。"
-    },
-    "rev:gridcraft:v.bad[2]": {
-      "h": "0e12f21870e3",
-      "t": "**チームで使うブックは Excel に残しましょう。** GridCraft では Excel マクロを実行できず、Power Query を更新できません。また、2人で同じファイルに入力することもできません。"
     },
     "rev:gridcraft:slides[0].alt": {
       "h": "d3fd1ebdf58a",
@@ -855,6 +855,10 @@
     "orig:excel:perf.short[aa369bfccc60]": {
       "h": "f3380f7b44bd",
       "t": "貼り付け"
+    },
+    "rev:gridcraft:v.bad[3]": {
+      "h": "0e12f21870e3",
+      "t": "**チームで使うブックは Excel に残しましょう。** GridCraft では Excel マクロを実行できず、Power Query を更新できません。また、2人で同じファイルに入力することもできません。"
     }
   }
 }

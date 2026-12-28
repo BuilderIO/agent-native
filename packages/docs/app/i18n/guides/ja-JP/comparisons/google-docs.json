@@ -369,8 +369,8 @@
       "t": "LibreOffice のライセンスページ"
     },
     "alt:google-docs:app:onlyoffice.intro": {
-      "h": "a5fa15c2e2b6",
-      "t": "ONLYOFFICEは、パソコンで使える無料のオフィススイートです。**クラウドサービスや自分のサーバーにも接続できます。**"
+      "h": "de496920128f",
+      "t": "ONLYOFFICEは、パソコンで使える無料のオフィススイートです。**開発元の無料クラウド（2 GB）や自分のサーバーにも接続できます。**"
     },
     "alt:google-docs:app:onlyoffice.slides[0].alt": {
       "h": "ef25646b1b68",
@@ -737,8 +737,8 @@
       "t": "5つすべてで、ドキュメント全体の見出しを再スタイルできます。Google Docs は組み込みのタイトルと見出しで行います。"
     },
     "cmp:google-docs:row:live-coauthoring.note": {
-      "h": "7da7d9f1e57c",
-      "t": "Google Docs では全員が同じドキュメントに入力できます。ONLYOFFICE は自社クラウドか自社サーバーを通じてこれを提供します。無料のデスクトップアプリ単独では提供しません。WordCraft、LibreOffice Writer、GenOffice Docs ではファイルをやり取りします。"
+      "h": "7522036c32db",
+      "t": "Google Docs では全員が同じドキュメントに入力できます。ONLYOFFICE は開発元の無料 2 GB クラウドか自分のサーバーを通じてこれを提供し、無料のデスクトップアプリ単独では提供しません。WordCraft、LibreOffice Writer、GenOffice Docs ではファイルをやり取りします。"
     },
     "cmp:google-docs:row:comments.note": {
       "h": "8e589a0de871",
@@ -1087,6 +1087,10 @@
     "cmp:google-docs:add[0].method": {
       "h": "70ea7bbe3e89",
       "t": "2026年12月27日、M4チップと16 GBメモリの1台のMacで、Chrome上のGoogle Docs、LibreOffice Writer 26.8.4.1、ONLYOFFICE 10.0.0、GenOffice Docs 0.14.1121を計測しました。4つとも、短い段落3,600個、約116,000語の同じWordファイルを開きました。Google Docsはオンラインで動作しました。「glacier」を「icefield」に置き換え、それを元に戻し、置換後の文章をWordファイルに保存しました。置換はReplace Allのクリックで、元に戻す操作はキーボードショートカットで計測を始めました。どちらも画面の最後の大きな変化で終わりとし、その後の静止した10秒は時間に含めません。保存はクリックから、ファイル全体がディスクに書き込まれるまでです。保存した24ファイルすべての単語を確認しました。1回目と3回目はこの順番、2回目は逆順で実行しました。各作業は中央の時間を使います。"
+    },
+    "orig:google-docs:ch[0].fit": {
+      "h": "dd3f02615382",
+      "t": "複数人で共同編集できる、エンドツーエンド暗号化対応のオープンソースドキュメント向け（無料の公開サーバーあり）"
     }
   }
 }

@@ -249,8 +249,8 @@
       "t": "**Vous pouvez réutiliser un composant importé, mais OpenPencil ne peut pas se connecter aux bibliothèques d’équipe de Figma.** L’en-tête IT-Wallet propose toujours les options Color, Navigation et User Status, avec des avertissements concernant cinq polices."
     },
     "rev:openpencil:story:design-system.b[1].t[0]": {
-      "h": "f5f1f0c4b737",
-      "t": "Vous pouvez appliquer des styles existants, mais pas créer de nouveaux styles de texte ou de couleur. Pour partager des composants entre fichiers, publiez une bibliothèque OpenPencil ou conservez la bibliothèque existante de l’équipe dans Figma."
+      "h": "2cbed4bff895",
+      "t": "Vous pouvez appliquer des styles existants, mais pas créer de nouveaux styles de texte ou de couleur. Publiez une bibliothèque OpenPencil pour réutiliser des composants sur cet ordinateur. Conservez la bibliothèque partagée de l’équipe dans Figma."
     },
     "rev:openpencil:story:design-system.b[2].img[0].alt": {
       "h": "24131582a67f",
@@ -317,8 +317,8 @@
       "t": "Puis-je transférer notre système de design dans OpenPencil ?"
     },
     "rev:openpencil:qa[1][1]": {
-      "h": "6a59eafc9b91",
-      "t": "**Vous pouvez réutiliser les styles existants et définir des variables pour les couleurs et les tailles, mais vous ne pouvez pas créer ni modifier un style.** Les bibliothèques d’équipe de Figma ne sont pas connectées. Pour partager des éléments entre fichiers, vous devrez donc publier une bibliothèque OpenPencil."
+      "h": "3d0cd643f1d1",
+      "t": "**Vous pouvez réutiliser les styles existants et définir des variables pour les couleurs et les tailles, mais vous ne pouvez pas créer ni modifier un style.** Les bibliothèques d’équipe de Figma ne sont pas connectées. Publier une bibliothèque OpenPencil ici vous permet de réutiliser des éléments entre fichiers sur le même ordinateur."
     },
     "rev:openpencil:qa[1][2]": {
       "h": "2c8235daaf19",

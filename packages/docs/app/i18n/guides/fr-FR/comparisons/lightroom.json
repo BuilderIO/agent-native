@@ -625,8 +625,8 @@
       "t": "La même photo d’un coquillage ouverte dans Lightroom sur un ordinateur, une tablette et un téléphone"
     },
     "orig:lightroom:ch[0].fit": {
-      "h": "e6437b3ed5f9",
-      "t": "pour organiser une grande photothèque"
+      "h": "52575985a835",
+      "t": "pour un éditeur gratuit et open source qui annonce importer les catalogues Lightroom Classic, sur Mac, Windows, Linux ou Android"
     },
     "orig:lightroom:perf.summary": {
       "h": "d925cef13833",
@@ -913,8 +913,8 @@
       "t": "**Oui, s'il s'agit d'un catalogue Lightroom Classic.** Utilisez l'application de bureau de LightCraft de ses créateurs, dont le guide couvre le transfert. L'édition web n'a pas d'importation de catalogue, et son sélecteur de préréglages ne s'est pas ouvert. Vos fichiers d'origine restent en place. LightCraft ne peut pas reprendre une bibliothèque depuis le cloud d'Adobe, donc les albums ne seront pas transférés et les aspects modifiés peuvent différer."
     },
     "cmp:lightroom:qa[0][2]": {
-      "h": "2de86659fad2",
-      "t": "Ce que LightCraft importe depuis Lightroom Classic"
+      "h": "ad5ba8b6faee",
+      "t": "Télécharger l’application de bureau LightCraft"
     },
     "cmp:lightroom:qa[1][0]": {
       "h": "7aa356f9ece2",
@@ -1007,6 +1007,10 @@
     "cmp:lightroom:trial.dn[LightCraft]": {
       "h": "a2b8cdc6f632",
       "t": "Même avec notre correctif de plantage, exporter 20 JPEG pleine taille dans Chrome a pris environ six minutes et demie."
+    },
+    "orig:lightroom:ch[1].fit": {
+      "h": "e6437b3ed5f9",
+      "t": "pour organiser une grande photothèque"
     }
   }
 }

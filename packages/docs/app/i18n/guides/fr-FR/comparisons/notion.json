@@ -619,6 +619,14 @@
     "cmp:notion:row:relations.note": {
       "h": "41a1f1ecb79c",
       "t": "Dans AppFlowy, nous avons activé Two-way relation et relié une commande à un produit. Renommer le produit a mis à jour la commande immédiatement. Les deux liens ont survécu à un redémarrage."
+    },
+    "orig:notion:ch[1].fit": {
+      "h": "c07ad4db3a6c",
+      "t": "pour des notes et bases de données sauvegardables sur votre propre serveur ; formule gratuite, code source disponible mais pas sous licence open source"
+    },
+    "orig:notion:ch[2].fit": {
+      "h": "6caea1fe99ab",
+      "t": "pour des notes structurées gratuites et open source"
     }
   }
 }

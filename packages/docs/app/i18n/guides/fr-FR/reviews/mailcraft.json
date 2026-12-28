@@ -69,20 +69,20 @@
       "t": "**Planification de réunions pour les comptes de travail Microsoft 365.** Son application de bureau vérifie les disponibilités des collègues, envoie des invitations avec des liens Teams, suit les réponses et suggère un autre horaire, même si vous ne pouvez pas réserver une salle."
     },
     "rev:mailcraft:v.bad[0]": {
-      "h": "b3d378f3e0de",
-      "t": "**Hors Mac, Get ouvre une boîte de réception dans le navigateur qui ne peut pas se connecter aux courriels réels.** Elle lit des messages d’exemple et des fichiers locaux .eml ou .mbox. Sur un Mac, Get construit l’application native à partir des sources et laisse votre boîte aux lettres du navigateur intacte. Les comptes réels restent invérifiés dans cette édition."
+      "h": "eecec752a817",
+      "t": "**Hors Mac, Get ouvre une boîte de réception dans le navigateur sans courrier réel.** Sur un Mac, il compile l’application Mac, dans laquelle nous n’avons pas testé de compte réel."
     },
     "rev:mailcraft:v.bad[1]": {
+      "h": "c8847e4ad9b6",
+      "t": "**Il est récent.** MailCraft est sorti pour la première fois en octobre 2026."
+    },
+    "rev:mailcraft:v.bad[2]": {
       "h": "169567419b96",
       "t": "**Votre compte de travail ou Outlook.com peut bloquer la connexion ou l'envoi.** Un employeur peut devoir autoriser les applications tierces dans Microsoft 365, et les créateurs de MailCraft avertissent que de nombreux comptes Outlook.com plus récents peuvent recevoir du courrier mais ne peuvent pas en envoyer."
     },
-    "rev:mailcraft:v.bad[2]": {
+    "rev:mailcraft:v.bad[3]": {
       "h": "db6f640e14c9",
       "t": "**Focused Inbox, Quick Steps et Snooze sont absents.** Dans l'application de bureau, les comptes Gmail conservent les groupes de Gmail tandis que les règles pour les autres comptes sont à vous de créer."
-    },
-    "rev:mailcraft:v.bad[3]": {
-      "h": "6663c1cbe7c0",
-      "t": "**Silencieux lorsqu'il est fermé, avec une couverture mobile limitée.** Les rappels et les alertes de nouveau courrier n'apparaissent que pendant que MailCraft tourne (un réglage le garde en arrière-plan), le courrier programmé part en retard s'il ne tourne pas, et il n'y a pas d'application iPhone ; Android ne prend que les comptes Microsoft."
     },
     "rev:mailcraft:win.alt": {
       "h": "85e53decaec4",
@@ -467,6 +467,10 @@
     "rev:mailcraft:quickTake": {
       "h": "ed4bd5031984",
       "t": "Vérifiez l’édition avant de changer. Hors Mac, Obtenir ouvre **MailCraft** dans un navigateur sans courrier réel."
+    },
+    "rev:mailcraft:v.bad[4]": {
+      "h": "6663c1cbe7c0",
+      "t": "**Silencieux lorsqu'il est fermé, avec une couverture mobile limitée.** Les rappels et les alertes de nouveau courrier n'apparaissent que pendant que MailCraft tourne (un réglage le garde en arrière-plan), le courrier programmé part en retard s'il ne tourne pas, et il n'y a pas d'application iPhone ; Android ne prend que les comptes Microsoft."
     }
   }
 }

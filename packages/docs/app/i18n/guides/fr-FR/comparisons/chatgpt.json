@@ -5,8 +5,8 @@
       "t": "**Quitter ChatGPT ne signifie pas repartir avec un historique de chat vide.** Préférez-vous mener la prochaine conversation sur votre ordinateur portable ou la laisser héberger par quelqu'un d'autre ?"
     },
     "alt:chatgpt:quickTake": {
-      "h": "4c2f21bd045e",
-      "t": "**Open WebUI** pour votre propre serveur, mémoire et prompts planifiés. **Jan** pour un modèle local sans serveur. **ChatGPT** pour images, vidéo en direct et app mobile."
+      "h": "f2f1222e2494",
+      "t": "**Open WebUI** pour votre propre serveur, la mémoire et les prompts planifiés. **Jan** pour un modèle local sans serveur. **Gemini** pour des questions texte rapides sans connexion. **ChatGPT** pour les images, la vidéo en direct et l’app mobile."
     },
     "alt:chatgpt:overview": {
       "h": "e7de0c28406c",
@@ -739,6 +739,38 @@
     "cmp:chatgpt:speed[Open WebUI]": {
       "h": "5ec5824b87f1",
       "t": "Cette note porte sur la modification d’un brouillon face à ChatGPT. Le test des conversations enregistrées avec Jan utilisait un autre Mac et d’autres tâches."
+    },
+    "orig:chatgpt:ch[1].chk": {
+      "h": "7c05274264fb",
+      "t": "Décembre 2026"
+    },
+    "orig:chatgpt:ch[3].chk": {
+      "h": "7c05274264fb",
+      "t": "Décembre 2026"
+    },
+    "orig:chatgpt:ch[1].fit": {
+      "h": "f8056a0c6fb5",
+      "t": "pour créer des fichiers ou exécuter du code dans un chat hébergé gratuit. Il n’est pas open source"
+    },
+    "orig:chatgpt:ch[1].src": {
+      "h": "cc78c77260ce",
+      "t": "Tarifs de Claude"
+    },
+    "orig:chatgpt:ch[2].fit": {
+      "h": "924664657f7e",
+      "t": "pour un chat gratuit avec un compte Microsoft, dans certaines limites ; ce n’est pas open source"
+    },
+    "orig:chatgpt:ch[3].fit": {
+      "h": "2e8354e46825",
+      "t": "pour exécuter des modèles sur votre propre ordinateur, gratuit à la maison comme au travail ; l’application n’est pas open source"
+    },
+    "orig:chatgpt:ch[3].src": {
+      "h": "15ac130efe5c",
+      "t": "Conditions d’utilisation gratuite de LM Studio"
+    },
+    "orig:chatgpt:ch[4].fit": {
+      "h": "6ab59ef1b36b",
+      "t": "pour une application de bureau gratuite et open source qui fonctionne sur votre appareil sans compte"
     }
   }
 }

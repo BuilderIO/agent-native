@@ -185,28 +185,28 @@
       "t": "**昔ながらのOutlookを懐かしく思う人にはMailCraftが向いています**。実際に使えるかどうかは、職場のアカウントでサインインできるかがポイントです。"
     },
     "alt:outlook:app:mailcraft.rev.good[0]": {
-      "h": "2724c5f44386",
-      "t": "**元の Outlook アーカイブを残しておいてください。** Agent-Native を通じてインストールした MailCraft 0.19.0 では、Mac 上で合成した .pst が拒否されました。以前のテストでは、別のコマンドラインツールがメールをインポートしました。"
-    },
-    "alt:outlook:app:mailcraft.rev.good[1]": {
       "h": "f5efc8799459",
       "t": "**デスクトップアプリで会議を予定できます。** Microsoft 365 の仕事用アカウントでは、招待の送信と返信、同僚の空き時間の確認、Teams リンクの追加ができると MailCraft は説明しています。"
+    },
+    "alt:outlook:app:mailcraft.rev.good[1]": {
+      "h": "6f341c10bade",
+      "t": "**新しい Outlook からの脱出です。** クラシックなレイアウトを保持し、無料で、Windows、Mac、Linux で動作します。"
     },
     "alt:outlook:app:mailcraft.rev.good[2]": {
       "h": "6f341c10bade",
       "t": "**新しい Outlook からの脱出です。** クラシックなレイアウトを保持し、無料で、Windows、Mac、Linux で動作します。"
     },
     "alt:outlook:app:mailcraft.rev.bad[0]": {
-      "h": "d99ad76daa3e",
-      "t": "**会社が入れてくれない場合があります。** 勤務先が外部アプリを許可していないため、仕事用アカウントが拒否した人もいます。まず IT チームに確認してください。"
+      "h": "c8847e4ad9b6",
+      "t": "**新しいアプリです。** MailCraft は 2026 年 10 月に初めて公開されました。"
     },
     "alt:outlook:app:mailcraft.rev.bad[1]": {
-      "h": "8317456cf415",
-      "t": "**一部の Outlook.com アカウントでは、送信メールが Outbox に滞ってしまいます。** MailCraft の製作者もこれについて警告しています。"
+      "h": "44fcf9429045",
+      "t": "**元の Outlook アーカイブは残しておいてください。** Agent-Native の MailCraft 0.19.0 は、Mac でテスト用の .pst ファイルを拒否しました。別のコマンドラインツールは、以前のテストでメールを読み込めました。"
     },
     "alt:outlook:app:mailcraft.rev.bad[2]": {
-      "h": "5c948ee38f15",
-      "t": "**日常の道具がいくつか不足しています。** スヌーズボタン、Quick Steps、Focused Inbox はなく、メールを .pst として保存し戻すこともできません。"
+      "h": "d99ad76daa3e",
+      "t": "**会社が入れてくれない場合があります。** 勤務先が外部アプリを許可していないため、仕事用アカウントが拒否した人もいます。まず IT チームに確認してください。"
     },
     "alt:outlook:app:mailcraft.rev.q[0].text": {
       "h": "330ad7bd855a",
@@ -615,6 +615,14 @@
     "alt:outlook:orig.rev.qa[0].sources[0]": {
       "h": "fc263971e9d7",
       "t": "Thunderbird 向け Quick Steps"
+    },
+    "alt:outlook:app:mailcraft.rev.bad[3]": {
+      "h": "8317456cf415",
+      "t": "**一部の Outlook.com アカウントでは、送信メールが Outbox に滞ってしまいます。** MailCraft の製作者もこれについて警告しています。"
+    },
+    "alt:outlook:app:mailcraft.rev.bad[4]": {
+      "h": "5c948ee38f15",
+      "t": "**日常の道具がいくつか不足しています。** スヌーズボタン、Quick Steps、Focused Inbox はなく、メールを .pst として保存し戻すこともできません。"
     }
   }
 }

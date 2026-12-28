@@ -5,8 +5,8 @@
       "t": "Avis sur DeckCraft : peut-il remplacer PowerPoint en 2027 ?"
     },
     "rev:deckcraft:edition": {
-      "h": "f3b0e4b2d611",
-      "t": "DeckCraft 0.20.0 pour Mac, testé en décembre 2026. Le bouton Get installe la version web."
+      "h": "f0fd76c5043c",
+      "t": "Testé en décembre 2026. Les notes de fichiers et de vitesse concernent l’édition web installée par Get."
     },
     "rev:deckcraft:choice": {
       "h": "2dec089f6d2f",
@@ -273,8 +273,8 @@
       "t": "Quelle part d’une présentation existante puis-je réutiliser ?"
     },
     "rev:deckcraft:story:copy-and-paste-in-deckcraft.body": {
-      "h": "4bd67c7ff986",
-      "t": "**Utilisez Command-V dans DeckCraft 0.21.0 sur le web.** Il a collé du texte brut sans gras, italique, liens ni puces. Il a remplacé un titre sélectionné et Undo l’a restauré. Dans une zone de texte vide, il a placé le texte dans une nouvelle zone. Ni le bouton Paste du ruban ni Paste par clic droit n’ont eu d’effet lors de notre test dans le navigateur.\n\n**Dans DeckCraft 0.21.0 pour Mac, utilisez Command-V ou le collage par clic droit pour conserver le gras et l’italique.** Les deux ont transformé le lien et les puces en texte ordinaire. Après un collage par clic droit, le gras et l’italique ont survécu à la fermeture puis à la réouverture de la présentation. Le bouton Paste de l’onglet Home a supprimé toute la mise en forme. Annuler a annulé le collage."
+      "h": "d11bca60baa6",
+      "t": "**La version web colle du texte brut.** Command-V supprime le gras, les liens et les puces.\n\n**L’application Mac conserve le gras et l’italique** avec Command-V ou Coller par clic droit, mais les liens et les puces deviennent du texte ordinaire."
     },
     "rev:deckcraft:story:copy-and-paste-in-deckcraft.img[0].alt": {
       "h": "12cb577f2986",

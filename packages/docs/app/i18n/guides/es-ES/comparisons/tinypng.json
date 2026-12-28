@@ -389,8 +389,8 @@
       "t": "Compara la alternativa gratuita a TinyPNG"
     },
     "orig:tinypng:perf.summary": {
-      "h": "3310bc431133",
-      "t": "MAZANOKE terminó los tres trabajos más rápido pero generó los JPEG más grandes. TinyPNG generó los más pequeños. Los ajustes de calidad fueron distintos. Comprimió el JPEG en 1.1 segundos, frente a los 3.2 segundos de Squoosh y los 25.1 segundos de TinyPNG. TinyPNG superó a Squoosh con el PNG, 5.3 segundos frente a 6.8. La prueba anterior cubría solo la conversión, dejaba fuera a TinyPNG y dio a MAZANOKE una nota más baja por lo lenta que era su exportación a PNG."
+      "h": "dc54f3a4a082",
+      "t": "**Squoosh comprimió el JPEG mucho antes que TinyPNG**, mientras que TinyPNG fue un poco más rápido con el PNG. MAZANOKE fue el más rápido en los tres trabajos, pero generó los JPEG más grandes. TinyPNG generó los más pequeños. Los ajustes de calidad fueron distintos."
     },
     "orig:tinypng:perf.scope": {
       "h": "d63962c323e7",
@@ -533,8 +533,8 @@
       "t": "Hacker News, 2025"
     },
     "cmp:tinypng:trial.summary": {
-      "h": "3310bc431133",
-      "t": "MAZANOKE terminó los tres trabajos más rápido pero generó los JPEG más grandes. TinyPNG generó los más pequeños. Los ajustes de calidad fueron distintos. Comprimió el JPEG en 1.1 segundos, frente a los 3.2 segundos de Squoosh y los 25.1 segundos de TinyPNG. TinyPNG superó a Squoosh con el PNG, 5.3 segundos frente a 6.8. La prueba anterior cubría solo la conversión, dejaba fuera a TinyPNG y dio a MAZANOKE una nota más baja por lo lenta que era su exportación a PNG."
+      "h": "dc54f3a4a082",
+      "t": "**Squoosh comprimió el JPEG mucho antes que TinyPNG**, mientras que TinyPNG fue un poco más rápido con el PNG. MAZANOKE fue el más rápido en los tres trabajos, pero generó los JPEG más grandes. TinyPNG generó los más pequeños. Los ajustes de calidad fueron distintos."
     },
     "cmp:tinypng:trial.method": {
       "h": "39158c90db6a",
@@ -549,8 +549,8 @@
       "t": "Los tiempos de squoosh.app incluyen elegir OxiPNG y WebP después de abrir el archivo. Get instala una versión modificada."
     },
     "cmp:tinypng:trial.gn[MAZANOKE]": {
-      "h": "9a8398a111a7",
-      "t": "MAZANOKE terminó los tres trabajos más rápido y generó los JPEG comprimidos más grandes."
+      "h": "6d7d398b2982",
+      "t": "MAZANOKE terminó los tres trabajos más rápido y generó los JPEG comprimidos más grandes. Su lenta exportación de PNG muy grandes no se cuenta aquí."
     },
     "cmp:tinypng:qa[0][0]": {
       "h": "2d2ffcbad42e",

@@ -369,8 +369,8 @@
       "t": "La page de licence de LibreOffice"
     },
     "alt:google-docs:app:onlyoffice.intro": {
-      "h": "a5fa15c2e2b6",
-      "t": "ONLYOFFICE est une suite bureautique gratuite pour votre ordinateur qui peut aussi **se connecter à un service cloud ou à votre propre serveur**."
+      "h": "de496920128f",
+      "t": "ONLYOFFICE est une suite bureautique gratuite pour votre ordinateur qui peut aussi **se connecter au cloud gratuit de son éditeur (2 Go) ou à votre propre serveur**."
     },
     "alt:google-docs:app:onlyoffice.slides[0].alt": {
       "h": "ef25646b1b68",
@@ -737,8 +737,8 @@
       "t": "Les cinq vous permettent de restyler les titres dans tout un document. Google Docs le fait avec ses titres et en-têtes intégrés."
     },
     "cmp:google-docs:row:live-coauthoring.note": {
-      "h": "7da7d9f1e57c",
-      "t": "Google Docs laisse tout le monde taper dans le même document. ONLYOFFICE offre cela via son propre cloud ou votre propre serveur, pas dans la seule application de bureau gratuite. Avec WordCraft, LibreOffice Writer et GenOffice Docs, vous vous passez des fichiers."
+      "h": "7522036c32db",
+      "t": "Google Docs laisse tout le monde taper dans le même document. ONLYOFFICE offre cela via son propre cloud gratuit de 2 Go ou votre propre serveur, pas dans la seule application de bureau gratuite. Avec WordCraft, LibreOffice Writer et GenOffice Docs, vous vous échangez des fichiers."
     },
     "cmp:google-docs:row:comments.note": {
       "h": "8e589a0de871",
@@ -1087,6 +1087,10 @@
     "cmp:google-docs:add[0].method": {
       "h": "70ea7bbe3e89",
       "t": "Le 27 décembre 2026, nous avons chronométré Google Docs dans Chrome, LibreOffice Writer 26.8.4.1, ONLYOFFICE 10.0.0 et GenOffice Docs 0.14.1121 sur un Mac avec puce M4 et 16 Go de mémoire. Les quatre ont ouvert le même fichier Word, avec 3 600 courts paragraphes et environ 116 000 mots. Google Docs fonctionnait en ligne. Nous avons remplacé « glacier » par « icefield », annulé, puis enregistré un fichier Word du texte remplacé. Le remplacement commençait au clic sur Replace All et l’annulation au raccourci clavier. Les deux se terminaient au dernier grand changement à l’écran, suivi de dix secondes de calme non comptées. L’enregistrement commençait au clic et se terminait quand le fichier entier était sur le disque. Nous avons vérifié les mots des 24 fichiers enregistrés. Les applications sont passées dans cet ordre aux séries 1 et 3, et dans l’ordre inverse à la série 2. Chaque tâche retient le temps du milieu."
+    },
+    "orig:google-docs:ch[0].fit": {
+      "h": "dd3f02615382",
+      "t": "pour des documents open source chiffrés de bout en bout modifiables à plusieurs ; des serveurs publics gratuits sont disponibles"
     }
   }
 }

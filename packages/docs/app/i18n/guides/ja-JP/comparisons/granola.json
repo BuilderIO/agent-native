@@ -478,8 +478,8 @@
       "t": "Anarlog は PDF、テキスト、Markdown、Org ファイルを保存します。Yogurt は Markdown を保存します。私たちはそれぞれから、メモ、要約、トランスクリプトを含む Markdown ファイルを1つ保存しました。Granola は履歴全体を含む CSV を1つメールします。無料の Meetily ではテキストをコピーします。ファイルエクスポートは Pro の一部です。"
     },
     "cmp:granola:row:keep-audio.note": {
-      "h": "e0567ea31b86",
-      "t": "Granola は音声を保存しません。Meetily は私たちの Mac に audio.wav を保存しましたが、アプリ内にプレーヤーは見つかりませんでした。聞き直すには、音声プレーヤーでそのファイルを開きます。Yogurt ではそれをオフにでき、Anarlog では保持期間を選べます。"
+      "h": "07e83fd48809",
+      "t": "Granola は音声を保存しません。Mac 版 Meetily は audio.wav を保存しましたが、アプリ内にプレーヤーは見つかりませんでした。聞き直すには、音声プレーヤーでそのファイルを開きます。Yogurt ではそれをオフにでき、Anarlog では保持期間を選べます。"
     },
     "cmp:granola:row:import-audio.note": {
       "h": "96d68ae41bcd",
@@ -708,6 +708,30 @@
     "alt:granola:app:meetily.slides[3].alt": {
       "h": "022c1ce00bd3",
       "t": "Meetily 0.5.1 デスクトップアプリが合成音声録音をローカルにインポートし、インポートダイアログに The Cedar Workshop budget review で始まるタイムスタンプ付きトランスクリプトが表示されて、Meetily のホーム画面に戻ります"
+    },
+    "orig:granola:ch[0].chk": {
+      "h": "7c05274264fb",
+      "t": "2026年12月"
+    },
+    "orig:granola:ch[1].chk": {
+      "h": "7c05274264fb",
+      "t": "2026年12月"
+    },
+    "orig:granola:ch[0].fit": {
+      "h": "7cc0560a8979",
+      "t": "無料プランで無制限に録画できるホスト型の議事録アプリ向け（オープンソースではない）"
+    },
+    "orig:granola:ch[0].src": {
+      "h": "f74e1f0eaae3",
+      "t": "Fathom の料金プラン"
+    },
+    "orig:granola:ch[1].fit": {
+      "h": "6ec418626962",
+      "t": "パソコンやスマホで月300分まで無料で使えるリアルタイム文字起こし向け（オープンソースではない）"
+    },
+    "orig:granola:ch[1].src": {
+      "h": "8d39cfb040bd",
+      "t": "Otter の料金プラン"
     }
   }
 }

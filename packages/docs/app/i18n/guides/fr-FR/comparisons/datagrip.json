@@ -693,8 +693,8 @@
       "t": "**DbGate inclut MongoDB gratuitement.** DBeaver vous propose un plan d’exécution visuel. Gardez DataGrip pour renommer une colonne dans plusieurs requêtes enregistrées."
     },
     "cmp:datagrip:takeaway": {
-      "h": "377ced44b1ec",
-      "t": "Passez à DBeaver si vous utilisez de nombreux types de bases de données au travail et souhaitez une seule application gratuite.\n\nDbGate Community est également gratuit pour un usage professionnel et inclut MongoDB.\n\nGardez DataGrip si vous écrivez du SQL complexe presque toute la journée. **Ses fonctions de saisie automatique, de renommage sécurisé et de comparaison sont celles que les applications gratuites ne réunissent pas.**\n\nDataGrip indique quelles requêtes sont affectées par un renommage et génère un script pour aligner deux schémas. Un abonnement est nécessaire pour le travail rémunéré, mais les projets personnels sont gratuits."
+      "h": "2d4c857bc5ed",
+      "t": "Passez à DBeaver si vous utilisez de nombreux types de bases de données au travail et souhaitez une seule application gratuite. DbGate obtient un score global un peu plus élevé, mais DBeaver reprend davantage de fonctions de DataGrip.\n\nDbGate Community est également gratuit pour un usage professionnel et inclut MongoDB.\n\nGardez DataGrip si vous écrivez du SQL complexe presque toute la journée. **Ses fonctions de saisie automatique, de renommage sécurisé et de comparaison sont celles que les applications gratuites ne réunissent pas.**\n\nDataGrip indique quelles requêtes sont affectées par un renommage et génère un script pour aligner deux schémas. Un abonnement est nécessaire pour le travail rémunéré, mais les projets personnels sont gratuits."
     },
     "cmp:datagrip:method": {
       "h": "a58df6eb1851",

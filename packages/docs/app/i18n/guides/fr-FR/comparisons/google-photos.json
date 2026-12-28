@@ -5,8 +5,8 @@
       "t": "**Vous cherchez une photo par visage ?** Immich le permet sur votre propre serveur, mais l'édition Agent-Native l'omet."
     },
     "alt:google-photos:quickTake": {
-      "h": "e1e4d95d7e32",
-      "t": "**Google Photos** pour des sauvegardes familiales automatiques sans serveur propre. **Ente Photos** pour des sauvegardes chiffrées hébergées. **Immich** pour une grande bibliothèque si vous exécutez le serveur complet sur votre propre matériel."
+      "h": "a6c16c9387d8",
+      "t": "**Google Photos** pour des sauvegardes familiales automatiques sans serveur propre. **Ente Photos** pour des sauvegardes chiffrées hébergées. Pour une grande bibliothèque sur votre propre matériel, exécutez le serveur complet depuis **immich.app**."
     },
     "alt:google-photos:overview": {
       "h": "ea445216d57e",

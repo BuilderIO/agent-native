@@ -663,6 +663,22 @@
     "alt:after-effects:app:effectcraft.slides[3].clip.alt": {
       "h": "95daf58e058b",
       "t": "タイムラインの下に表示されたEffectCraftのグラフ画面。曲線上に速度ハンドルが表示されています。"
+    },
+    "orig:after-effects:ch[0].fit": {
+      "h": "8932a3f505ba",
+      "t": "Mac と Windows でのモーショングラフィックス向け（個人利用は無料、オープンソースではない）"
+    },
+    "orig:after-effects:ch[1].fit": {
+      "h": "1d8afc4da2b4",
+      "t": "3D タイトルとコンポジット向け（無料・オープンソース）"
+    },
+    "orig:after-effects:ch[2].fit": {
+      "h": "54eee91fdcc6",
+      "t": "ノードベースのコンポジット向け（無料・オープンソース）"
+    },
+    "orig:after-effects:ch[3].fit": {
+      "h": "6a2c0dfc3d29",
+      "t": "モーショングラフィックスとコンポジット向け（無料、オープンソースではない）"
     }
   }
 }

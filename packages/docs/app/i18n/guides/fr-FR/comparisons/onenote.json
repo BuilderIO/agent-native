@@ -373,8 +373,8 @@
       "t": "L’application de bureau de NoteCraft peut importer des blocs-notes OneNote, mais **les images et les tracés au stylet peuvent changer lors du transfert**. AFFiNE indique que l’importation depuis OneNote est expérimentale."
     },
     "cmp:onenote:takeaway": {
-      "h": "e5317e3a5eb6",
-      "t": "**Choisissez l’app bureau de NoteCraft pour ouvrir d’anciens carnets** et stocker les pages dans des dossiers que vous pouvez sauvegarder. **Choisissez AFFiNE pour repartir de zéro** en mêlant écriture et croquis. Gardez OneNote pour les carnets partagés ou lorsque les marques au stylet doivent rester exactement où vous les avez placées.\n\nVérifiez auprès de votre école ou de votre employeur avant de copier un carnet qui leur appartient."
+      "h": "88715362d6b9",
+      "t": "**Téléchargez l’app bureau de NoteCraft depuis le site de son éditeur pour ouvrir d’anciens carnets** et stocker les pages dans des dossiers que vous pouvez sauvegarder. L’exportation a échoué dans la version installée par Get. **Choisissez AFFiNE pour repartir de zéro** en mêlant écriture et croquis. Gardez OneNote pour les carnets partagés ou lorsque les marques au stylet doivent rester exactement où vous les avez placées.\n\nVérifiez auprès de votre école ou de votre employeur avant de copier un carnet qui leur appartient."
     },
     "cmp:onenote:method": {
       "h": "650d249611a6",
@@ -401,16 +401,16 @@
       "t": "L'application de bureau de NoteCraft enregistre le son, mais la version Agent-Native ne le peut pas. AFFiNE enregistre les réunions, sur Mac uniquement."
     },
     "cmp:onenote:row:ink-to-text.note": {
-      "h": "391dee083b2b",
-      "t": "L’application de bureau de OneNote peut transformer des tracés au stylet en texte dactylographié. Sur notre Mac, le choix de Ink to Text a fait planter NoteCraft 0.0.42 dans Agent-Native les deux fois. Nos tracés au stylet enregistrés ont survécu, mais ils ne se sont pas transformés en texte. La barre d’outils pinceau du tableau blanc d’AFFiNE ne modifie que l’épaisseur et la couleur du trait, et la conversion des tracés en texte brut produit « Brush Stroke » sans lire l’écriture manuscrite."
+      "h": "8f5f29c0adc9",
+      "t": "L’application de bureau de OneNote peut transformer des tracés au stylet en texte dactylographié. Le choix de Ink to Text a fait planter NoteCraft 0.0.42 dans Agent-Native sur un Mac les deux fois. Nos tracés au stylet enregistrés ont survécu, mais ils ne se sont pas transformés en texte. La barre d’outils pinceau du tableau blanc d’AFFiNE ne modifie que l’épaisseur et la couleur du trait, et la conversion des tracés en texte brut produit « Brush Stroke » sans lire l’écriture manuscrite."
     },
     "cmp:onenote:row:history.note": {
-      "h": "f829a92ee5bb",
-      "t": "Le cloud gratuit d'AFFiNE garde sept jours."
+      "h": "45b34454423b",
+      "t": "Dans NoteCraft 0.0.42 dans Agent-Native, nos modifications ont survécu à un redémarrage, mais Page Versions n'affichait que la page actuelle. Nous n'avons pas pu restaurer une copie antérieure. Le cloud gratuit d'AFFiNE garde sept jours."
     },
     "cmp:onenote:row:search-pictures.note": {
-      "h": "5eea7867e87e",
-      "t": "Après avoir configuré le lecteur de texte de NoteCraft, il a trouvé QUERCUS imprimé uniquement dans une image. Il a mal lu trois versions précédentes de l’image. La recherche d’AFFiNE couvre la légende d’une image, pas les mots dans l’image."
+      "h": "d43408e74ef1",
+      "t": "NoteCraft 0.0.42 dans Agent-Native n’a pas pu lire le texte dans notre image parce que les fichiers nécessaires à son lecteur de texte étaient manquants. AFFiNE recherche uniquement dans les légendes d’images."
     },
     "cmp:onenote:row:password.note": {
       "h": "84285e517700",

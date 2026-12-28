@@ -5,8 +5,8 @@
       "t": "**顔で写真を探していますか？** Immichは自分のサーバーでそれに対応しますが、Agent-Native版では省略されます。"
     },
     "alt:google-photos:quickTake": {
-      "h": "e1e4d95d7e32",
-      "t": "**Google Photos**は自分のサーバーなしの家族自動バックアップ用。**Ente Photos**は暗号化ホストバックアップ用。**Immich**は独自のハードウェア上でフルサーバーを実行する場合の大きなライブラリ用。"
+      "h": "a6c16c9387d8",
+      "t": "**Google Photos**は自分のサーバーなしの家族自動バックアップ用。**Ente Photos**は暗号化ホストバックアップ用。独自のハードウェア上で大きなライブラリを扱うなら、**immich.app**からフルサーバーを実行してください。"
     },
     "alt:google-photos:overview": {
       "h": "ea445216d57e",

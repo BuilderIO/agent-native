@@ -85,8 +85,8 @@
       "t": "Superhuman のウェブサイト"
     },
     "alt:superhuman:app:thunderbird.intro": {
-      "h": "12ef13b151f9",
-      "t": "Thunderbird は Mozilla が提供する無料のデスクトップメールアプリで、**Gmail や Microsoft 365 と連携し、コピーをオフラインで保持します**。クリップでは、架空のメッセージ 24 件が選択された状態で Order がすでに Quick Filter に入っており、Tag 1 Important を使うと選択した行を手動で赤くできます。Remove All Tags を使うと選択範囲のすべてのタグが解除されます。これは自動規則ではなく、整理を助ける機能です。"
+      "h": "961811936345",
+      "t": "Thunderbird は Mozilla が提供する無料のデスクトップメールアプリで、**Gmail や Microsoft 365 と連携し、コピーをオフラインで保持します**。"
     },
     "alt:superhuman:app:thunderbird.slides[0].alt": {
       "h": "1e0045b3a19c",
@@ -313,8 +313,8 @@
       "t": "Agent-Native Mail では、会話へのリンクをコピーできます。会話にコメントする機能は見つかりませんでした。Thunderbird では、メッセージへのリンクをコピーできますが、ウェブページではなくメールアプリで開き、コメントを追加することはできません。"
     },
     "cmp:superhuman:row:gmail.note": {
-      "h": "78e7cd649e9a",
-      "t": "Mail ページには、Gmail アカウントを使い続けられると書かれています。Thunderbird は Gmail アカウントに接続し、「All Mail」フォルダーを表示します。"
+      "h": "d25fa1e5796a",
+      "t": "Superhuman で Gmail の受信トレイを開いて検索しました。Agent-Native Mail も Gmail に対応しています。Thunderbird は Gmail アカウントに接続し、「All Mail」フォルダーを表示します。"
     },
     "cmp:superhuman:row:m365.note": {
       "h": "7f61741686d3",

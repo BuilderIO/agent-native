@@ -565,8 +565,8 @@
       "t": "Le lecteur intégré de PdfCraft oublie les accents : vérifiez les noms comme José. Installer Tesseract, un lecteur de texte gratuit, ajoute d’autres langues. ONLYOFFICE ne lit pas les documents numérisés dans un PDF. Son lecteur de documents numérisés copie seulement le texte d’une image vers un document."
     },
     "cmp:acrobat:row:permanent-redaction.note": {
-      "h": "8a06ae5c1cae",
-      "t": "Lors de notre test, PdfCraft a retiré le mot des pages. Son application Mac a aussi supprimé une photo située derrière le mot, et dans une copie créée avec l’outil en ligne de commande, le mot était toujours présent dans les descriptions d’image cachées. Évitez PdfCraft pour les documents numérisés, les photos et les informations vraiment sensibles. Acrobat a conservé la photo. Avec son nettoyage habituel activé, il a aussi supprimé le mot caché, mais a converti la plupart des pages en images sans texte sélectionnable. Avec le nettoyage désactivé, le mot caché est resté. ONLYOFFICE comporte un onglet Redact qui masque le texte et les pages, trouve toutes les occurrences d’un mot et supprime les données cachées comme les métadonnées lors de l’enregistrement."
+      "h": "48a35c3039bc",
+      "t": "Lors de notre test, PdfCraft a retiré le mot des pages. Son application Mac a aussi supprimé une photo située derrière le mot, et dans une copie créée avec l’outil en ligne de commande, le mot était toujours présent dans les descriptions d’image cachées. Évitez-le pour les documents numérisés, les photos et les informations vraiment sensibles. Acrobat a conservé la photo. Avec son nettoyage habituel activé, il a aussi supprimé le mot caché, mais a converti la plupart des pages en images sans texte sélectionnable. Avec le nettoyage désactivé, le mot caché est resté. ONLYOFFICE indique que son onglet Redact masque le texte et les pages, trouve toutes les occurrences d’un mot et supprime les données cachées comme les métadonnées lors de l’enregistrement. Nous n’avons pas testé cette fonction, vérifiez donc une copie enregistrée avant de lui confier des informations privées."
     },
     "cmp:acrobat:row:trusted-timestamps.note": {
       "h": "786619a5e7ee",
@@ -763,6 +763,14 @@
     "cmp:acrobat:trial.gn[ONLYOFFICE Document Editor]": {
       "h": "e41dfc859647",
       "t": "Sur un Mac, nous avons comparé ONLYOFFICE à PdfCraft sur l’ouverture d’un PDF de 600 pages, le passage d’une page à l’autre et l’enregistrement après suppression d’une page."
+    },
+    "alt:acrobat:app:pdfcraft.rev.bad[3]": {
+      "h": "4fd090295922",
+      "t": "**L’enregistrement d’un grand nombre de pages peut échouer sans message.** Dans la version web de PdfCraft, l’enregistrement des pages 100 à 300 d’un PDF de 600 pages n’a produit aucun fichier ni aucune erreur."
+    },
+    "orig:acrobat:ch[2].fit": {
+      "h": "d2ceabf4a34a",
+      "t": "pour un ensemble gratuit d’outils PDF sur Windows ; ce n’est pas open source"
     }
   }
 }

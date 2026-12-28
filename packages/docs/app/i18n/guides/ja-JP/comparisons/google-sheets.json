@@ -701,12 +701,12 @@
       "t": "Google Sheets に代わる無料アプリでおすすめは？"
     },
     "cmp:google-sheets:qa[0][1]": {
-      "h": "2f178ca04764",
-      "t": "**GridCraft は一人での作業に適しています**。ただしスプレッドシートの見た目は変わることがあります。Google Sheets はすでにチーム向けに無料です。\n\nUniver Sheets により、開発者はスプレッドシートを自社アプリに組み込めます。"
+      "h": "2bd7e04a281a",
+      "t": "**プライベートの Excel ファイルには LibreOffice Calc が適しており**、一人での作業には使い慣れた代替として GridCraft があります。Google Sheets はすでにチーム向けに無料です。\n\nUniver Sheets により、開発者はスプレッドシートを自社アプリに組み込めます。"
     },
     "cmp:google-sheets:qa[0][2]": {
-      "h": "bebed331b4f3",
-      "t": "GridCraft を入手"
+      "h": "a88643bac6ce",
+      "t": "LibreOffice をダウンロード"
     },
     "cmp:google-sheets:qa[1][0]": {
       "h": "effda9384632",

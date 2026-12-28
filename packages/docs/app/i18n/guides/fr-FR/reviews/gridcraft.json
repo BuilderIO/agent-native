@@ -81,16 +81,16 @@
       "t": "**C’est gratuit et l’application fonctionne sous Windows, Mac et Linux.** Il existe aussi une version pour navigateur, et vous pouvez ajouter des mods, par exemple un mod qui met en évidence les différences entre deux feuilles."
     },
     "rev:gridcraft:v.bad[0]": {
+      "h": "f84c599ed4ee",
+      "t": "**Mettez à jour avant de coller de grands tableaux.** Dans les versions d’Agent-Native Desktop antérieures à la 0.2.2395, Command-V peut omettre la plupart des lignes sans afficher d’erreur."
+    },
+    "rev:gridcraft:v.bad[1]": {
       "h": "c758de5c365d",
       "t": "**La suppression de lignes filtrées peut détruire des données.** Selon les créateurs de GridCraft, les lignes masquées sont également supprimées. Ne supprimez pas de lignes lorsqu’un filtre est activé."
     },
-    "rev:gridcraft:v.bad[1]": {
+    "rev:gridcraft:v.bad[2]": {
       "h": "523105374ee9",
       "t": "**La plupart des classeurs ont changé d'apparence** même si la modification a survécu. Une personne n'a pas non plus pu enregistrer un fichier CSV, même avec Save As."
-    },
-    "rev:gridcraft:v.bad[2]": {
-      "h": "0e12f21870e3",
-      "t": "**Gardez les classeurs d’équipe dans Excel.** GridCraft ne peut pas exécuter les macros Excel, actualiser Power Query ni permettre à deux personnes de saisir des données dans un même fichier."
     },
     "rev:gridcraft:slides[0].alt": {
       "h": "d3fd1ebdf58a",
@@ -855,6 +855,10 @@
     "orig:excel:perf.short[aa369bfccc60]": {
       "h": "f3380f7b44bd",
       "t": "Coller"
+    },
+    "rev:gridcraft:v.bad[3]": {
+      "h": "0e12f21870e3",
+      "t": "**Gardez les classeurs d’équipe dans Excel.** GridCraft ne peut pas exécuter les macros Excel, actualiser Power Query ni permettre à deux personnes de saisir des données dans un même fichier."
     }
   }
 }

@@ -185,8 +185,8 @@
       "t": "Nous avons vérifié le début, le milieu et la fin de l'export Mac par défaut pour relever un filigrane.\n\nDans Concat 0.2.14 beta sur un Mac, nous avons utilisé uniquement l'interface de script de l'application pour deux tests. Après avoir déplacé le projet d'origine, nous avons rempli un emplacement de modèle avec un plan différent. Les modifications du nouveau projet ont survécu à un redémarrage et n'ont pas touché le modèle ni l'original. Nous n'avons pas partagé le modèle entre ordinateurs.\n\nL'export 4K était un clip H.264 silencieux de six secondes, sans titres ni effets. Les 150 images se sont toutes décodées en 3840 × 2160. Nous avons vérifié le début, le milieu et la fin pour relever un filigrane."
     },
     "rev:concat:method[13][0]": {
-      "h": "8afd789c49ef",
-      "t": "Les avis des utilisateurs ne sont pas encore notés. Les problèmes et discussions sur GitHub ne sont pas pris en compte dans les avis des utilisateurs."
+      "h": "42224031d599",
+      "t": "Nous avons écrit et importé les lignes de sous-titres pour In Transit. Il utilise des séquences raccourcies et corrigées en couleur provenant de "
     },
     "rev:concat:method[14][0]": {
       "h": "42224031d599",
@@ -457,8 +457,8 @@
       "t": "Les sous-titres automatiques de Concat nécessitaient deux corrections de mots avec une voix synthétique. Sur un Mac, en étant déconnecté, CapCut a généré des sous-titres gratuitement mais a demandé Pro pour exporter la vidéo avec eux."
     },
     "rev:concat:note:templates": {
-      "h": "5f0847f9187b",
-      "t": "CapCut fournit des designs prêts à l'emploi. Dans Concat, vous pouvez enregistrer votre propre intro et la réutiliser avec de nouvelles séquences. Choisissez le plan de remplacement lorsque vous créez le projet. Les titres et le fondu enchaîné sont restés modifiables, et le plan fixe a suivi même après que nous avons déplacé le projet d'origine."
+      "h": "541934a69f62",
+      "t": "CapCut a exporté gratuitement notre propre préréglage réutilisable. Nous n'avons pas essayé ses designs prêts à l'emploi. Dans Concat, vous pouvez enregistrer votre propre intro et la réutiliser avec de nouvelles séquences. Choisissez le plan de remplacement lorsque vous créez le projet. Les titres et le fondu enchaîné sont restés modifiables, et le plan fixe a suivi même après que nous avons déplacé le projet d'origine."
     },
     "rev:concat:note:ramps": {
       "h": "3e173203db77",
@@ -473,8 +473,8 @@
       "t": "CapCut a supprimé l’arrière-plan d’une image fixe dans l’aperçu mais a demandé Pro pour l’exporter. Nous n’avons pas essayé le détourage automatique de Concat sur des personnes."
     },
     "rev:concat:note:color": {
-      "h": "9a3cb7eb785c",
-      "t": "Les deux ont des roues chromatiques. Dans Concat, Lift, Gamma et Gain se trouvent sous Adjust. Nous n’avons pas pu confirmer la présence de scopes dans les deux applications."
+      "h": "bb96495f795c",
+      "t": "Concat dispose de roues Lift, Gamma et Gain sous Adjust. Nous n’y avons trouvé aucun scope. Les scopes de CapCut sont gratuits, mais l’exportation avec les roues chromatiques nécessite Pro."
     },
     "rev:concat:note:noise": {
       "h": "120fd16225df",
@@ -509,12 +509,12 @@
       "t": "CapCut a importé un fichier SRT sur Mac mais a demandé de passer à Pro pour l’exporter. Concat importe et exporte les fichiers SRT modifiés ; supprimez les lignes qui dépassent le dernier plan, sinon l’export se poursuit sur fond noir."
     },
     "rev:concat:note:vertical": {
-      "h": "15168b34bcd4",
-      "t": "Concat bascule entre des mises en page verticale, carrée et large et exporte de la vidéo verticale, même si les clips larges doivent être agrandis ou déplacés par panoramique avec images clés pour remplir un cadre vertical."
+      "h": "2b8b576b2406",
+      "t": "CapCut a exporté une vidéo verticale gratuitement sans filigrane. Concat bascule entre des mises en page verticale, carrée et large et exporte de la vidéo verticale, même si les clips larges doivent être agrandis ou déplacés par panoramique avec images clés pour remplir un cadre vertical."
     },
     "rev:concat:note:dissolves": {
-      "h": "87c2899f18ec",
-      "t": "Les deux prennent en charge les fondus enchaînés. Nous n’avons essayé que celui de Concat."
+      "h": "5f070764bc4e",
+      "t": "Les deux ont exporté un fondu enchaîné. L’export 1080p gratuit de CapCut a bien mélangé les deux plans."
     },
     "rev:concat:note:keyframes": {
       "h": "3814bee3b6ae",
@@ -603,6 +603,46 @@
     "rev:concat:quickTake": {
       "h": "2852e7f95701",
       "t": "Essayez la bêta de **Concat** pour les courtes vidéos que vous tournez vous-même, surtout si vous réutilisez un style de sous-titres."
+    },
+    "rev:concat:method[13][1]": {
+      "h": "a89cfb4e586d",
+      "t": "Intel IoT DevKit"
+    },
+    "rev:concat:method[13][2]": {
+      "h": "32ebb1abcc1c",
+      "t": " ("
+    },
+    "rev:concat:method[13][3]": {
+      "h": "c46701fbec13",
+      "t": "CC BY 4.0"
+    },
+    "rev:concat:method[13][4]": {
+      "h": "d734478fe7a5",
+      "t": "). L’enregistrement d’hélicoptère de senorstudy et la pluie de cognito perceptu proviennent de "
+    },
+    "rev:concat:method[13][5]": {
+      "h": "e0d92170fd62",
+      "t": "la collection ESC-10 de Karol J. Piczak"
+    },
+    "rev:concat:method[13][6]": {
+      "h": "32ebb1abcc1c",
+      "t": " ("
+    },
+    "rev:concat:method[13][7]": {
+      "h": "afce57636292",
+      "t": "CC BY 3.0"
+    },
+    "rev:concat:method[13][8]": {
+      "h": "a024fc155a92",
+      "t": "). Nous avons séparé les deux sons dans le premier montage. Arctic Norway utilise des séquences modifiées par anotherview (CC BY 3.0) et "
+    },
+    "rev:concat:method[13][9]": {
+      "h": "235fec2440bf",
+      "t": "Frost Waltz de Kevin MacLeod"
+    },
+    "rev:concat:method[13][10]": {
+      "h": "042c1f12d0d8",
+      "t": " (CC BY 4.0)."
     }
   }
 }

@@ -41,8 +41,8 @@
       "t": "**QCAD Community funciona mejor para un dibujo autónomo.** Puedes recortar bordes, tramar un anillo y rotar copias alrededor de un centro.\n\nNecesitas Professional para vincular otros dibujos, guardar estilos de cota con nombre o añadir vistas a una lámina.\n\nMuchas de las filas que faltan son las herramientas de AutoCAD para trabajo 3D, tablas vinculadas y proyectos con muchas láminas."
     },
     "rev:qcad:takeaway": {
-      "h": "6ae9b304e50f",
-      "t": "**Usa QCAD Community para dibujos DXF autónomos y PDF de una sola lámina.** Puedes escribir coordenadas, repetir detalles y ajustar la escala tú mismo.\n\nEl soporte DWG y los vínculos a otros dibujos desaparecen cuando termina la prueba de Professional.\n\nSu nota de Funciones refleja la comparación con AutoCAD, incluido el modelado 3D y los conjuntos de láminas. Puedes prescindir de eso para un plano 2D sencillo.\n\n**Conserva AutoCAD para trabajos que tienen que volver como DWG.** Nuestros DXF guardados perdieron los vínculos entre símbolos y sus valores, y las láminas perdieron sus imágenes de plano."
+      "h": "81e4598678be",
+      "t": "**Usa QCAD Community para dibujos DXF autónomos y PDF de una sola lámina.** Puedes escribir coordenadas, repetir detalles y ajustar la escala tú mismo.\n\nEl soporte DWG y los vínculos a otros dibujos desaparecen cuando termina la prueba de Professional. Si necesitas DWG de vez en cuando, QCAD Professional cuesta $48 en un pago único.\n\nSu nota de Funciones refleja la comparación con AutoCAD, incluido el modelado 3D y los conjuntos de láminas. Puedes prescindir de eso para un plano 2D sencillo.\n\n**Conserva AutoCAD para trabajos que tienen que volver como DWG.** Nuestros DXF guardados perdieron los vínculos entre símbolos y sus valores, y las láminas perdieron sus imágenes de plano."
     },
     "rev:qcad:feedback": {
       "h": "0a4451d54522",

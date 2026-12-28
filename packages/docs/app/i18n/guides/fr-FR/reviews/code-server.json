@@ -65,8 +65,8 @@
       "t": "**Vous pouvez partager une même configuration entre vos appareils.** Si vous hébergez vous-même code-server, vous pouvez accéder à vos outils depuis un autre ordinateur portable ou un iPad avec un clavier."
     },
     "rev:code-server:v.good[2]": {
-      "h": "6914a8eac1c2",
-      "t": "**Vous pouvez modifier l’éditeur lui-même.** Coder publie le code source de code-server, que vous pouvez adapter et héberger vous-même."
+      "h": "dff21d1d6f00",
+      "t": "**Vous pouvez modifier l’éditeur lui-même.** Coder, qui crée code-server, publie son code source, vous pouvez donc l’adapter et héberger votre propre copie."
     },
     "rev:code-server:v.bad[0]": {
       "h": "7e9efcdb2a25",
