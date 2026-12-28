@@ -449,12 +449,12 @@
       "t": "由 Arc 的開發商推出，可用來匯入空間和密碼"
     },
     "orig:arc:perf.summary": {
-      "h": "80b89a621d60",
-      "t": "**Zen 在三項工作中都比 Chrome 和 Brave 先完成。** 最大的差距在於繪製縮圖。"
+      "h": "98975f99f10d",
+      "t": "**Zen 繪製縮圖的速度比 Chrome 和 Brave 更快。**這是儲存在我們 Mac 上的三個高負載頁面中最大的差距。Zen 開啟長篇手冊和排序大型表格的速度也更快。"
     },
     "orig:arc:perf.scope": {
-      "h": "57778abae4c2",
-      "t": "一台 Mac mini 上的三項操作，各測三輪。"
+      "h": "566b0b4dc2e0",
+      "t": "儲存在一台 Mac mini 上的三個高負載頁面，各測三輪。這些評級不衡量網站的載入速度。"
     },
     "orig:arc:perf.method": {
       "h": "1bd078dc1e7d",
@@ -577,8 +577,8 @@
       "t": "**用起來很像 Arc。**"
     },
     "cmp:arc:fb[1].miss": {
-      "h": "b9e7e0fb0d2b",
-      "t": "**速度快，網站呈現也正確。** Zen 使用 Firefox 的引擎，有些網站在這個引擎上的相容性較差。"
+      "h": "b64e8dc6fb74",
+      "t": "**高記憶體用量與速度變慢。**有人發現 Zen 在 M1 Max 上運行緩慢。另一人則表示它在較舊的電腦上運行良好。"
     },
     "cmp:arc:fb[1].q[0].text": {
       "h": "ee82122657af",
@@ -629,8 +629,8 @@
       "t": "Hacker News，2025"
     },
     "cmp:arc:trial.summary": {
-      "h": "80b89a621d60",
-      "t": "**Zen 在三項工作中都比 Chrome 和 Brave 先完成。** 最大的差距在於繪製縮圖。"
+      "h": "98975f99f10d",
+      "t": "**Zen 繪製縮圖的速度比 Chrome 和 Brave 更快。**這是儲存在我們 Mac 上的三個高負載頁面中最大的差距。Zen 開啟長篇手冊和排序大型表格的速度也更快。"
     },
     "cmp:arc:trial.method": {
       "h": "1bd078dc1e7d",

@@ -525,12 +525,12 @@
       "t": "Google Chrome 顶部有五个标签页，其中三个归在蓝色的“Winter trip”标签组中，页面显示一篇虚构的 Larkhollow Journal 文章，配有海岸灯塔照片"
     },
     "orig:google-chrome:perf.summary": {
-      "h": "06997b37edc5",
-      "t": "**Firefox 和 Zen 完成三项任务都比 Chrome 和 Brave 快**，绘制缩略图页面的速度约为后者的四倍。Chrome 和 Brave 在三项任务上都很接近。"
+      "h": "27129c298264",
+      "t": "**Firefox 和 Zen 绘制缩略图的速度约为 Chrome 和 Brave 的四倍。** 这是存储在我们 Mac 上的三个高负载页面中最大的差距。Firefox 和 Zen 打开长篇手册和对大型表格排序的速度也更快。Chrome 和 Brave 在整个测试中表现接近。"
     },
     "orig:google-chrome:perf.scope": {
-      "h": "57778abae4c2",
-      "t": "三项任务，在同一台 Mac mini 上各测试三轮。"
+      "h": "566b0b4dc2e0",
+      "t": "存储在一台 Mac mini 上的三个高负载页面，各测试三轮。这些评分并不衡量网站的加载速度。"
     },
     "orig:google-chrome:perf.method": {
       "h": "8ad0495ce7a8",
@@ -697,8 +697,8 @@
       "t": "**它把你留的标签页和不留的分开的方式。**"
     },
     "cmp:google-chrome:fb[2].miss": {
-      "h": "b842f5672d50",
-      "t": "**人们想要更多速度和剩余内存。** 有些人觉得网站慢或没反应。另一些人说 Zen 吃很多 RAM。"
+      "h": "e496d224637d",
+      "t": "**内存占用高且出现卡顿。** 有些人觉得网站慢或无响应。另一些人说 Zen 占用大量内存。"
     },
     "cmp:google-chrome:fb[2].q[0].text": {
       "h": "f7374a2c7852",
@@ -717,8 +717,8 @@
       "t": "Hacker News, 2026"
     },
     "cmp:google-chrome:trial.summary": {
-      "h": "06997b37edc5",
-      "t": "**Firefox 和 Zen 完成三项任务都比 Chrome 和 Brave 快**，绘制缩略图页面的速度约为后者的四倍。Chrome 和 Brave 在三项任务上都很接近。"
+      "h": "27129c298264",
+      "t": "**Firefox 和 Zen 绘制缩略图的速度约为 Chrome 和 Brave 的四倍。** 这是存储在我们 Mac 上的三个高负载页面中最大的差距。Firefox 和 Zen 打开长篇手册和对大型表格排序的速度也更快。Chrome 和 Brave 在整个测试中表现接近。"
     },
     "cmp:google-chrome:trial.method": {
       "h": "8ad0495ce7a8",

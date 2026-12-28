@@ -525,12 +525,12 @@
       "t": "Google Chrome avec cinq onglets en haut, dont trois dans un groupe d’onglets bleu intitulé Winter trip, affichant un article fictif de Larkhollow Journal avec une photo d’un phare sur la côte"
     },
     "orig:google-chrome:perf.summary": {
-      "h": "06997b37edc5",
-      "t": "**Firefox et Zen ont terminé les trois tâches avant Chrome et Brave** et ont dessiné une page de miniatures environ quatre fois plus vite. Chrome et Brave étaient proches sur les trois tâches."
+      "h": "27129c298264",
+      "t": "**Firefox et Zen ont affiché les miniatures environ quatre fois plus vite que Chrome et Brave.** C'était l'écart le plus important sur trois pages exigeantes stockées sur notre Mac. Firefox et Zen ont également ouvert un long manuel et trié un grand tableau plus rapidement. Chrome et Brave sont restés proches tout du long."
     },
     "orig:google-chrome:perf.scope": {
-      "h": "57778abae4c2",
-      "t": "Trois tâches, trois essais chacune sur un seul Mac mini."
+      "h": "566b0b4dc2e0",
+      "t": "Trois pages exigeantes stockées sur un Mac mini, trois séries chacune. Ces notes ne mesurent pas la vitesse de chargement des sites web."
     },
     "orig:google-chrome:perf.method": {
       "h": "8ad0495ce7a8",
@@ -697,8 +697,8 @@
       "t": "**La façon dont il sépare les onglets que vous conservez de ceux que vous ne conservez pas.**"
     },
     "cmp:google-chrome:fb[2].miss": {
-      "h": "b842f5672d50",
-      "t": "**Les gens veulent plus de vitesse et de mémoire disponible.** Certains trouvent les sites lents ou ne répondent pas. D'autres disent que Zen utilise beaucoup de RAM."
+      "h": "e496d224637d",
+      "t": "**Utilisation élevée de la mémoire et ralentissements.** Certains trouvent les sites lents ou qui ne répondent pas. D'autres disent que Zen utilise beaucoup de RAM."
     },
     "cmp:google-chrome:fb[2].q[0].text": {
       "h": "f7374a2c7852",
@@ -717,8 +717,8 @@
       "t": "Hacker News, 2026"
     },
     "cmp:google-chrome:trial.summary": {
-      "h": "06997b37edc5",
-      "t": "**Firefox et Zen ont terminé les trois tâches avant Chrome et Brave** et ont dessiné une page de miniatures environ quatre fois plus vite. Chrome et Brave étaient proches sur les trois tâches."
+      "h": "27129c298264",
+      "t": "**Firefox et Zen ont affiché les miniatures environ quatre fois plus vite que Chrome et Brave.** C'était l'écart le plus important sur trois pages exigeantes stockées sur notre Mac. Firefox et Zen ont également ouvert un long manuel et trié un grand tableau plus rapidement. Chrome et Brave sont restés proches tout du long."
     },
     "cmp:google-chrome:trial.method": {
       "h": "8ad0495ce7a8",

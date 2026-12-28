@@ -525,12 +525,12 @@
       "t": "Google Chrome com cinco abas na parte superior, três delas em um grupo de abas azul chamado Viagem de inverno, mostrando um artigo fictício do Larkhollow Journal com a foto de um farol no litoral"
     },
     "orig:google-chrome:perf.summary": {
-      "h": "06997b37edc5",
-      "t": "**Firefox e Zen terminaram as três tarefas antes de Chrome e Brave** e desenharam uma página de miniaturas cerca de quatro vezes mais rápido. Chrome e Brave ficaram próximos nas três tarefas."
+      "h": "27129c298264",
+      "t": "**O Firefox e o Zen desenharam miniaturas cerca de quatro vezes mais rápido do que o Chrome e o Brave.** Essa foi a maior diferença em três páginas exigentes armazenadas no nosso Mac. O Firefox e o Zen também abriram um manual longo e ordenaram uma tabela grande mais rapidamente. O Chrome e o Brave ficaram próximos o tempo todo."
     },
     "orig:google-chrome:perf.scope": {
-      "h": "57778abae4c2",
-      "t": "Três tarefas, três rodadas cada, em um Mac mini."
+      "h": "566b0b4dc2e0",
+      "t": "Três páginas exigentes armazenadas em um Mac mini, três rodadas cada. Essas notas não medem a rapidez com que os sites carregam."
     },
     "orig:google-chrome:perf.method": {
       "h": "8ad0495ce7a8",
@@ -697,8 +697,8 @@
       "t": "**O jeito como ele separa as abas que você guarda das que você não guarda.**"
     },
     "cmp:google-chrome:fb[2].miss": {
-      "h": "b842f5672d50",
-      "t": "**As pessoas querem mais velocidade e memória de sobra.** Alguns acham os sites lentos ou sem resposta. Outros dizem que o Zen usa muita RAM."
+      "h": "e496d224637d",
+      "t": "**Alto uso de memória e lentidão.** Alguns acham os sites lentos ou sem resposta. Outros dizem que o Zen usa muita RAM."
     },
     "cmp:google-chrome:fb[2].q[0].text": {
       "h": "f7374a2c7852",
@@ -717,8 +717,8 @@
       "t": "Hacker News, 2026"
     },
     "cmp:google-chrome:trial.summary": {
-      "h": "06997b37edc5",
-      "t": "**Firefox e Zen terminaram as três tarefas antes de Chrome e Brave** e desenharam uma página de miniaturas cerca de quatro vezes mais rápido. Chrome e Brave ficaram próximos nas três tarefas."
+      "h": "27129c298264",
+      "t": "**O Firefox e o Zen desenharam miniaturas cerca de quatro vezes mais rápido do que o Chrome e o Brave.** Essa foi a maior diferença em três páginas exigentes armazenadas no nosso Mac. O Firefox e o Zen também abriram um manual longo e ordenaram uma tabela grande mais rapidamente. O Chrome e o Brave ficaram próximos o tempo todo."
     },
     "cmp:google-chrome:trial.method": {
       "h": "8ad0495ce7a8",

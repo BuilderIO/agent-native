@@ -525,12 +525,12 @@
       "t": "Google Chrome 頂端有五個分頁，其中三個位於藍色的冬季旅行分頁群組，畫面顯示一篇虛構的 Larkhollow Journal 文章，配有海岸燈塔照片"
     },
     "orig:google-chrome:perf.summary": {
-      "h": "06997b37edc5",
-      "t": "**Firefox 和 Zen 完成三項工作都比 Chrome 和 Brave 快**，繪製縮圖頁面的速度約為後者的四倍。Chrome 和 Brave 在三項工作上都很接近。"
+      "h": "27129c298264",
+      "t": "**Firefox 和 Zen 繪製縮圖的速度約為 Chrome 和 Brave 的四倍。**這是儲存在我們 Mac 上的三個高負載頁面中最大的差距。Firefox 和 Zen 開啟長篇手冊和排序大型表格的速度也更快。Chrome 和 Brave 全程都很接近。"
     },
     "orig:google-chrome:perf.scope": {
-      "h": "57778abae4c2",
-      "t": "三項工作，在同一台 Mac mini 上各測三輪。"
+      "h": "566b0b4dc2e0",
+      "t": "儲存在一台 Mac mini 上的三個高負載頁面，各測三輪。這些評級不衡量網站的載入速度。"
     },
     "orig:google-chrome:perf.method": {
       "h": "8ad0495ce7a8",
@@ -697,8 +697,8 @@
       "t": "**它把你要留的分頁跟不要的分頁分開的方式。**"
     },
     "cmp:google-chrome:fb[2].miss": {
-      "h": "b842f5672d50",
-      "t": "**人們想要更多速度和剩餘記憶體。**有些人發現網站緩慢或無回應；其他人說 Zen 用很多 RAM。"
+      "h": "e496d224637d",
+      "t": "**高記憶體用量與速度變慢。**有些人發現網站緩慢或無回應。其他人說 Zen 使用大量 RAM。"
     },
     "cmp:google-chrome:fb[2].q[0].text": {
       "h": "f7374a2c7852",
@@ -717,8 +717,8 @@
       "t": "Hacker News, 2026"
     },
     "cmp:google-chrome:trial.summary": {
-      "h": "06997b37edc5",
-      "t": "**Firefox 和 Zen 完成三項工作都比 Chrome 和 Brave 快**，繪製縮圖頁面的速度約為後者的四倍。Chrome 和 Brave 在三項工作上都很接近。"
+      "h": "27129c298264",
+      "t": "**Firefox 和 Zen 繪製縮圖的速度約為 Chrome 和 Brave 的四倍。**這是儲存在我們 Mac 上的三個高負載頁面中最大的差距。Firefox 和 Zen 開啟長篇手冊和排序大型表格的速度也更快。Chrome 和 Brave 全程都很接近。"
     },
     "cmp:google-chrome:trial.method": {
       "h": "8ad0495ce7a8",
