@@ -35,6 +35,16 @@ export const claudeCode: OriginalGuide = {
       href: "https://antigravity.google/product/antigravity-cli",
       fit: "for working in the terminal with Google’s models",
     },
+    {
+      name: "Aider",
+      href: "https://aider.chat/",
+      fit: "for a free, open-source terminal helper that commits each change to Git, using a model you choose",
+    },
+    {
+      name: "Goose",
+      href: "https://github.com/aaif-goose/goose",
+      fit: "for a free, open-source agent that works with the model you choose",
+    },
   ],
   guideLink: "See Claude Code alternatives",
   performance: {
