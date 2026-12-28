@@ -2,6 +2,7 @@ import { existsSync } from "node:fs";
 
 import { assert, expect, it } from "vitest";
 
+import { DOCS_LOCALES, sitePathForLocale } from "../components/docs-locale";
 import {
   alternativesGuide,
   originalGuide,
@@ -23,6 +24,7 @@ import {
   guideScore,
 } from "./alternatives-pages.server";
 import { recordedFieldwork, storeFieldwork } from "./store-fieldwork.server";
+import { storeMessages } from "./store-messages.server";
 import { guideScores } from "./store-report.server";
 import { buildReviewPages, reviewReport } from "./store-review.server";
 
@@ -271,6 +273,17 @@ it("keeps every guide complete, with its products, pictures and Markdown edition
     for (const row of grid.rows) {
       expect(row.values).toHaveLength(grid.apps.length);
       expect(row.sources).toHaveLength(grid.apps.length);
+    }
+    for (const locale of DOCS_LOCALES) {
+      if (!page?.quickTake) continue;
+      const edition = pages.find(
+        ({ path }) => path === sitePathForLocale(guide.path, locale),
+      );
+      const heading = "## " + storeMessages[locale].grades.quickTake + "\n\n";
+      const parts = edition?.markdown.split(heading);
+      expect(parts, guide.slug + " " + locale).toHaveLength(2);
+      expect(parts?.[1]?.split("\n")[0]).toBeTruthy();
+      expect(parts?.[1]?.startsWith(page.quickTake)).toBe(locale === "en-US");
     }
     expect(pages.some(({ path }) => path === guide.path)).toBe(true);
     expect(
