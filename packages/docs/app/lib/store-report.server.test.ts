@@ -436,8 +436,9 @@ it("grades MarkText, Typora and Zettlr from one Mac test on every page", () => {
     78.6,
     1,
   );
+  // oracle-change: Thunderbird’s letter now comes from the ordinary-mailbox test on the Outlook page.
   expect(performance(guideScores(gmailGuide).rows, "Thunderbird")).toBeCloseTo(
-    12.87,
+    57.04,
     1,
   );
 });

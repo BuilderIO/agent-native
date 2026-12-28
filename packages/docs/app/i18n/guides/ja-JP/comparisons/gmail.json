@@ -465,8 +465,8 @@
       "t": "**接続が必要です。** Agent-Native Mail にはオフライン モードも専用のスマートフォンアプリもない。"
     },
     "cmp:gmail:speed[Thunderbird]": {
-      "h": "b95d8f6c88cf",
-      "t": "Thunderbird は MailCraft とのテストで速度の評価を受けました。Gmail はそのテストには含まれていませんでした。Linux の比較では、架空のメッセージ 100,000 件のローカルフォルダーを使用しました。計測されたのは MailCraft のデスクトップアプリであり、ブラウザ版や Mac 版ではありません。Thunderbird の検索には Quick Filter が使われました。最初の結果までの時間で数えても、Thunderbird は依然として D を得るでしょう。"
+      "h": "dc422b068e26",
+      "t": "Thunderbirdの速度評価は、OutlookとMailCraftと一緒に行ったテストによるものです。Gmailはそのテストに含まれていません。"
     },
     "alt:gmail:app:thunderbird.rev.clip.alt": {
       "h": "95b97ee8b730",

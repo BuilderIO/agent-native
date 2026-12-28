@@ -72,8 +72,12 @@ export function fileGrade(
   app: string,
   tests: FileResults = fileGrades,
 ): FileResult | undefined {
-  const calcFromExcel = slug === "google-sheets" && app === "LibreOffice Calc";
-  const test = tests[calcFromExcel ? "excel" : slug];
+  // The Excel test opens 20 workbooks and checks the saved copy, so it also
+  // grades these apps on the Google Sheets page.
+  const fromExcel =
+    slug === "google-sheets" &&
+    (app === "LibreOffice Calc" || app === "GridCraft");
+  const test = tests[fromExcel ? "excel" : slug];
   const separate = (
     slug === "cursor" && (app === "VS Code (OSS)" || app === "Zed")
       ? tests["vs-code"]
@@ -109,8 +113,8 @@ export function fileGrade(
         label: test.label,
         // The set’s note says which files we tried. With no way to open them, we tried none.
         note: test.instead?.[app] ? undefined : test.note,
-        detail: calcFromExcel
-          ? "We used published Excel workbooks for this grade. We haven’t tested Google Sheets downloads in Calc."
+        detail: fromExcel
+          ? `We used published Excel workbooks for this grade. We haven’t tested Google Sheets downloads in ${app === "GridCraft" ? app : "Calc"}.`
           : test.notes?.[app],
         instead: test.instead?.[app],
         insteadKey: test.insteadKey?.[app],
