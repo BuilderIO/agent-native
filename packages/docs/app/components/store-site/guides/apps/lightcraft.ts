@@ -12,7 +12,7 @@ export const lightcraft: AppGuide = {
   performance: lightroomPerformance.summary,
   title: "LightCraft review: Can it replace Lightroom in 2027?",
   description:
-    "LightCraft has a familiar Lightroom layout. Large RAW exports crashed in the web edition we tested, so we’ve paused Get for now.",
+    "LightCraft has a familiar Lightroom layout. Use standalone LightCraft for large RAW exports.",
   intro:
     "Moving a shoot out of Lightroom means more than opening RAW files. You still need **matching colors and full-size exports** for the client.",
   edition: "Reviewed December 2026 · Alpha",
@@ -27,14 +27,14 @@ export const lightcraft: AppGuide = {
   },
   verdict: {
     intro:
-      "**LightCraft** gives you familiar Lightroom controls for editing RAW photos. We’ve paused downloads here because large exports can crash the app.",
+      "**LightCraft** gives you familiar Lightroom controls for editing RAW photos. Use standalone LightCraft for large RAW exports.",
     good: [
       "**Compare focus without losing your place.** On the Mac, zooming one shot zooms the other too, and you can rate your pick in the same view.",
       "**The desktop app supports Lightroom presets.** Presets that need a separate Adobe color profile can look different or have no visible effect.",
       "**Your originals stay put.** The desktop app saves your edits separately on your computer.",
     ],
     bad: [
-      "We’ve paused Get because **large RAW exports crashed the app** without warning. Our edits survived, and smaller batches worked.",
+      "**The web app crashed when we exported large RAW files.** Our edits survived, and smaller batches worked.",
       "**RAW colors may not match Lightroom.** LightCraft estimates color for many cameras from an embedded JPEG, so matching the sliders can give you a different picture.",
       "**Automatic masks can spill into the background or miss the subject.** Sky and Subject follow simple rules without an AI model (ours pulled mountains into a sky mask and picked a soft patch in the middle for Subject).",
       "**There is no cloud library or phone app.** Photos stay on one computer with no online backup or shared web albums.",
@@ -123,7 +123,7 @@ export const lightcraft: AppGuide = {
     },
   },
   takeaway:
-    "**The standalone app fits single-computer editing if you can accept alpha limits and different RAW colors.** We’ve paused Get because large RAW exports crashed the web version offered here.\n\nKeep Lightroom if you edit on your phone, share web albums or need years of finished edits to look the same.",
+    "**The standalone app fits single-computer editing if you can accept alpha limits and different RAW colors.** The web app crashed when we exported large RAW files.\n\nKeep Lightroom if you edit on your phone, share web albums or need years of finished edits to look the same.",
   feedback:
     "One person found LightCraft’s layout very close to Lightroom’s. Another couldn’t get their photos to look good, and a third was let down by the masking.",
   method: [

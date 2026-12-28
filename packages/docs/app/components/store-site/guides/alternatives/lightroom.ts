@@ -210,7 +210,7 @@ export const lightroomAlternatives: AlternativesGuide = {
     },
     lightcraft: {
       intro:
-        "LightCraft puts the filmstrip and editing sliders where Lightroom users expect them. **Get is paused because large RAW exports crashed the web app**, though our edits survived.",
+        "LightCraft puts the filmstrip and editing sliders where Lightroom users expect them. **Use standalone LightCraft for large RAW exports.** The web app crashed when we exported large RAW files.",
       slides: [
         {
           src: "/store-preview/guides/lightroom/edit-lightcraft.webp",
