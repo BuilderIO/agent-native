@@ -117,8 +117,8 @@
       "t": "هل يمكن لزميلك متابعة الرسم في Excalidraw؟"
     },
     "rev:excalidraw:compat.body": {
-      "h": "5dead870ab91",
-      "t": "**أرسل ملف الرسم إذا احتاج أحد زملائك إلى إجراء تغييرات.** لم نتحقق مما إذا كان يمكن إعادة فتح صورة مُصدّرة وتعديلها."
+      "h": "a46e236b195c",
+      "t": "**فعّل Embed scene إذا احتاج أحد زملائك إلى تعديل ملف PNG أو SVG في Excalidraw.** عند تفعيله، تمكّنا من تغيير النص وتحريك المستطيل بشكل منفصل في كلتا الصيغتين. وعند إيقافه، لم نتمكن إلا من تحريك الرسم ككتلة واحدة."
     },
     "rev:excalidraw:compat.evidence": {
       "h": "e7f9699633a3",
@@ -137,12 +137,12 @@
       "t": "ما الذي تتوقعه"
     },
     "rev:excalidraw:compat.table.row[0].c[0]": {
-      "h": "1902f99b875f",
-      "t": "يُعاد فتحه إذا ضُمّن المشهد"
+      "h": "b2c506e57c95",
+      "t": "قابل للتحرير عند تفعيل Embed scene"
     },
     "rev:excalidraw:compat.table.row[0].c[1]": {
-      "h": "fe5307bff7de",
-      "t": "تتيح خيارات التصدير صيغتي PNG وSVG، مع خيار تضمين بيانات الرسم في ملف PNG."
+      "h": "9a8ae37b1a76",
+      "t": "اسحب ملف PNG أو SVG وأفلته على لوحة Excalidraw فارغة. من دون المشهد المضمّن، يتحرك الرسم كصورة واحدة."
     },
     "rev:excalidraw:compat.table.row[1].c[0]": {
       "h": "b79c23205215",
@@ -575,6 +575,10 @@
     "rev:excalidraw:story:many-drawings.clip.alt": {
       "h": "ef890eae25c7",
       "t": "تطبيق Excalidraw على الويب مع مخطط Draft و Review و Publish حيث يفتح حوار Save to ويُظهر خيارات Save to disk و Shareable link و Excalidraw+، ثم يغلق Escape الحوار ويعيد المخطط"
+    },
+    "rev:excalidraw:method[3][0]": {
+      "h": "a5a1bd46d56b",
+      "t": "صدّرنا الرسم نفسه بصيغتي PNG وSVG مع تفعيل Embed scene وإيقافه في تطبيق الويب المستضاف ذاتيًا. شغّلنا Chromium على Linux بشكل منفصل لكل ملف وأفلتناه على لوحة فارغة. لم نستخدم File > Open. ولا يُحتسب في درجة التوافق سوى اختبار Mermaid."
     }
   }
 }

@@ -25,8 +25,8 @@
       "t": "**Comme Premiere Pro, Kdenlive propose des espaces de travail distincts selon les tâches.** Dans un même projet, vous pouvez passer du tri des séquences au montage, au mixage audio et à l’étalonnage des couleurs."
     },
     "rev:kdenlive:result": {
-      "h": "27c550b760c3",
-      "t": "**Les outils que vous utilisez toute la journée sont là :** les coupes ripple et slip, les fondus enchaînés, les mouvements animés et les séquences plaçables dans d'autres séquences.\n\nPour couper entre caméras, vous cliquez sur une image ou appuyez sur un chiffre pendant la lecture des rushes. Nous ne l'avons pas essayé nous-mêmes.\n\nNaviguer dans un montage long demande de la patience. Il peut y avoir une pause notable avant chaque nouvelle image."
+      "h": "915db2b8c65d",
+      "t": "**Les outils que vous utilisez toute la journée sont là :** les coupes ripple et slip, les fondus enchaînés, les mouvements animés et les séquences plaçables dans d'autres séquences.\n\nPour couper d’une caméra à l’autre, cliquez sur l’angle voulu pendant la lecture. Dans Kdenlive 26.12.0 pour Mac, nous sommes passés d’un angle à l’autre puis revenus au premier. Le MP4 exporté a conservé les deux coupes.\n\nNaviguer dans un montage long demande de la patience. Il peut y avoir une pause notable avant chaque nouvelle image."
     },
     "rev:kdenlive:snag": {
       "h": "f65dd9165d79",
@@ -117,8 +117,8 @@
       "t": "La plupart des lignes du tableau des fonctionnalités viennent du manuel de Kdenlive 26.12 et des pages d’Adobe ou de Frame.io. Chacune renvoie à sa source. Nous n’avons pas passé de longues journées à monter dans Kdenlive. Nous avons ouvert des courts métrages terminés, déplacé des coupes individuelles et vu les roues chromatiques et les oscilloscopes, la piste de sous-titres et des timelines terminées sur un Mac."
     },
     "rev:kdenlive:method[4][0]": {
-      "h": "de0babbdbeb4",
-      "t": "Nous avons activé Object Mask dans Kdenlive 26.12.0 sur Mac. Le programme d’installation du modèle s’est arrêté sur « opencv-python required ». Une nouvelle tentative n’a pas terminé la configuration. Nous n’avons pas essayé les sous-titres générés à partir de la parole, le multicam ni les sauvegardes. Nous avons prévu 20 timelines différentes à partir de clips vidéo publics et les avons créées avec un script."
+      "h": "d3bf76bfcdb5",
+      "t": "Nous avons activé Object Mask dans Kdenlive 26.12.0 sur Mac. L’installateur du modèle s’est arrêté sur « opencv-python required ». Réessayer n’a pas terminé l’installation. Nous n’avons essayé ni le sous-titrage vocal ni les sauvegardes. Dans un projet distinct de six secondes, nous avons cliqué entre deux angles pendant la lecture avec Multicam Tool. Nous avons vérifié les coupes dans la timeline enregistrée et comparé des images du MP4 1280 × 720 exporté. Nous n’avons testé ni les touches numériques ni l’alignement automatique. Nous avons prévu 20 timelines différentes à partir de clips vidéo publics et les avons construites par script."
     },
     "rev:kdenlive:method[5][0]": {
       "h": "ffc882595843",
@@ -477,8 +477,8 @@
       "t": "Aucune des 12 timelines que nous avons exportées depuis Premiere n’a survécu intacte à une petite modification dans Kdenlive. Neuf semblaient déjà fausses lorsque Kdenlive les a ouvertes, et les trois autres sont revenues dans Premiere avec des plans plus petits."
     },
     "rev:kdenlive:note:multicam": {
-      "h": "6b7469f433fa",
-      "t": "Vous pouvez changer de caméra pendant la lecture. Nous n’avons pas essayé de passer d’un angle à l’autre."
+      "h": "781389e07d65",
+      "t": "Dans Kdenlive pour Mac, cliquer sur un angle pendant la lecture a créé une coupe sur la timeline."
     },
     "rev:kdenlive:note:nest": {
       "h": "c5955c54c435",

@@ -117,8 +117,8 @@
       "t": "Un collègue peut-il reprendre votre dessin Excalidraw ?"
     },
     "rev:excalidraw:compat.body": {
-      "h": "5dead870ab91",
-      "t": "**Envoyez le fichier du dessin si un collègue doit le modifier.** Nous n’avons pas vérifié si une image exportée peut être rouverte pour être modifiée."
+      "h": "a46e236b195c",
+      "t": "**Activez Embed scene si un collègue doit modifier votre PNG ou SVG dans Excalidraw.** Une fois activé, nous avons pu modifier le texte et déplacer le rectangle séparément dans les deux formats. Désactivé, nous pouvions seulement déplacer le dessin d’un bloc."
     },
     "rev:excalidraw:compat.evidence": {
       "h": "e7f9699633a3",
@@ -137,12 +137,12 @@
       "t": "À quoi s’attendre"
     },
     "rev:excalidraw:compat.table.row[0].c[0]": {
-      "h": "1902f99b875f",
-      "t": "Se rouvre si la scène est intégrée"
+      "h": "b2c506e57c95",
+      "t": "Modifiable avec Embed scene activé"
     },
     "rev:excalidraw:compat.table.row[0].c[1]": {
-      "h": "fe5307bff7de",
-      "t": "L’export propose PNG et SVG, avec la possibilité d’inclure les données du dessin dans le PNG."
+      "h": "9a8ae37b1a76",
+      "t": "Glissez le PNG ou le SVG sur un canevas Excalidraw vide. Sans la scène intégrée, le dessin se déplace comme une seule image."
     },
     "rev:excalidraw:compat.table.row[1].c[0]": {
       "h": "b79c23205215",
@@ -575,6 +575,10 @@
     "rev:excalidraw:story:many-drawings.clip.alt": {
       "h": "ef890eae25c7",
       "t": "L’application web Excalidraw avec un diagramme Draft, Review et Publish où la boîte Save to s’ouvre en affichant les options Save to disk, Shareable link et Excalidraw+, puis Escape ferme la boîte et revient au diagramme"
+    },
+    "rev:excalidraw:method[3][0]": {
+      "h": "a5a1bd46d56b",
+      "t": "Nous avons exporté le même dessin en PNG et en SVG avec Embed scene activé puis désactivé dans l’application web auto-hébergée. Nous avons lancé Chromium sous Linux séparément pour chaque fichier et l’avons déposé sur un canevas vide. Nous n’avons pas utilisé File > Open. Seul le test Mermaid compte pour la note de Compatibilité."
     }
   }
 }

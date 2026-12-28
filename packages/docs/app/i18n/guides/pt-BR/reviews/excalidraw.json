@@ -117,8 +117,8 @@
       "t": "Um colega consegue continuar seu desenho no Excalidraw?"
     },
     "rev:excalidraw:compat.body": {
-      "h": "5dead870ab91",
-      "t": "**Envie o arquivo do desenho se alguém da equipe precisar fazer alterações.** Não verificamos se uma imagem exportada pode ser aberta novamente para edição."
+      "h": "a46e236b195c",
+      "t": "**Ative Embed scene se um colega precisar editar seu PNG ou SVG no Excalidraw.** Com ele ativado, conseguimos alterar o texto e mover o retângulo separadamente nos dois formatos. Desativado, só conseguimos mover o desenho inteiro."
     },
     "rev:excalidraw:compat.evidence": {
       "h": "e7f9699633a3",
@@ -137,12 +137,12 @@
       "t": "O que esperar"
     },
     "rev:excalidraw:compat.table.row[0].c[0]": {
-      "h": "1902f99b875f",
-      "t": "Reabre se a cena estiver incorporada"
+      "h": "b2c506e57c95",
+      "t": "Editável com Embed scene ativado"
     },
     "rev:excalidraw:compat.table.row[0].c[1]": {
-      "h": "fe5307bff7de",
-      "t": "A exportação oferece PNG e SVG, com a opção de incluir os dados do desenho no PNG."
+      "h": "9a8ae37b1a76",
+      "t": "Arraste o PNG ou SVG para uma tela em branco do Excalidraw. Sem a cena incorporada, o desenho se move como uma única imagem."
     },
     "rev:excalidraw:compat.table.row[1].c[0]": {
       "h": "b79c23205215",
@@ -575,6 +575,10 @@
     "rev:excalidraw:story:many-drawings.clip.alt": {
       "h": "ef890eae25c7",
       "t": "O aplicativo web Excalidraw com um diagrama Draft, Review e Publish onde a caixa Save to abre mostrando as opções Save to disk, Shareable link e Excalidraw+, e Escape fecha a caixa de volta para o diagrama"
+    },
+    "rev:excalidraw:method[3][0]": {
+      "h": "a5a1bd46d56b",
+      "t": "Exportamos o mesmo desenho como PNG e SVG com Embed scene ativado e desativado no app web auto-hospedado. Iniciamos o Chromium no Linux separadamente para cada arquivo e o soltamos em uma tela em branco. Não usamos File > Open. Apenas o teste com Mermaid conta para a nota de Compatibilidade."
     }
   }
 }
