@@ -547,6 +547,10 @@
     "rev:memos:story:find-a-note.clip.alt": {
       "h": "c9f13d5311af",
       "t": "Le fil Memos affiche trois notes fictives où taper notebook dans la recherche filtre jusqu’aux deux notes correspondantes avec notebook surligné, puis retirer le filtre restaure les trois notes"
+    },
+    "rev:memos:story:look-after-memos.clip.alt": {
+      "h": "1ed528be868a",
+      "t": "Memos 26.11.3 en boucle locale avec une note fictive de liste de matériel de camping du week-end où ouvrir le détail de la note depuis son horodatage affiche les actions Edit, Write a comment et Share sur ce propre serveur, puis Home revient à la chronologie"
     }
   }
 }
