@@ -58,6 +58,8 @@ it.each(["change", "mod"] as const)(
       fireEvent.keyDown(tab, { key: "ArrowRight" });
     }
     expect(document.activeElement).toBe(tabs[0]);
+    // oracle-change: Both Zen demos relied on withdrawn browser modifications.
+    expect(reached.has("Zen Browser")).toBe(false);
     expect([...reached]).toEqual(
       expect.arrayContaining([
         "T3 Code",
@@ -65,7 +67,7 @@ it.each(["change", "mod"] as const)(
         "FigCraft",
         "Readest",
         "StackEdit",
-        "Zen Browser",
+
         "PhotoCraft",
         "ComfyUI",
       ]),

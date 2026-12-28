@@ -36,10 +36,6 @@ export const FILMS: Partial<Record<string, Loader>> = {
     import("./product-videos/agent-change/stackedit").then(
       (m) => m.CHANGE_STACKEDIT_PADDED,
     ),
-  "change-zen": () =>
-    import("./product-videos/agent-change/zen").then(
-      (m) => m.CHANGE_ZEN_PADDED,
-    ),
   "change-photocraft": () =>
     import("./product-videos/agent-change/photocraft").then(
       (m) => m.CHANGE_PHOTOCRAFT_PADDED,

@@ -56,11 +56,12 @@ afterEach(() => {
 });
 
 describe("homepage demo films", () => {
-  it("keeps the Zen split view demo and omits the unavailable archive mod", () => {
+  it("keeps distinct lead apps while Zen browser changes are unavailable", () => {
     const changeIds = playerAppsFor("change").map((a) => a.id);
     const modIds = playerAppsFor("mod").map((a) => a.id);
 
-    expect(changeIds[0]).toBe("zen");
+    // oracle-change: ComfyUI leads while the Zen sidebar change is withdrawn.
+    expect(changeIds[0]).toBe("comfyui");
     expect(modIds[0]).toBe("photocraft");
     expect(changeIds[0]).not.toBe(modIds[0]);
 
@@ -70,7 +71,6 @@ describe("homepage demo films", () => {
       "figcraft",
       "readest",
       "stackedit",
-      "zen",
       "photocraft",
       "comfyui",
       "zed",
@@ -80,10 +80,9 @@ describe("homepage demo films", () => {
     ];
     // oracle-change: Get does not install Archive idle tabs in Zen.
     expect([...changeIds].sort()).toEqual([...expected].sort());
-    expect([...modIds].sort()).toEqual(
-      expected.filter((id) => id !== "zen").sort(),
-    );
+    expect([...modIds].sort()).toEqual([...expected].sort());
     expect(FILMS).not.toHaveProperty("mod-zen");
+    expect(FILMS).not.toHaveProperty("change-zen");
   });
 
   it("registers every active homepage film and ships a matching poster image", () => {
@@ -104,7 +103,6 @@ describe("homepage demo films", () => {
 
   it("resolves shared Store icons and dedicated palettes for new apps", () => {
     for (const id of [
-      "zen",
       "photocraft",
       "comfyui",
       "zed",
@@ -120,7 +118,6 @@ describe("homepage demo films", () => {
   });
 
   it.each([
-    ["change-zen", "Compare self-hosted plans", "Split"],
     // oracle-change: The unavailable Zen archive film is excluded above.
     ["change-photocraft", "great-wave.jpg •", "Guides"],
     ["mod-photocraft", "great-wave.jpg •", "Before: original"],
@@ -193,11 +190,12 @@ describe("homepage demo films", () => {
     );
 
     const tabs = screen.getAllByRole("tab");
-    expect(tabs).toHaveLength(12);
+    // oracle-change: Eleven working demos remain after removing Zen.
+    expect(tabs).toHaveLength(11);
     expect(tabs[0]?.getAttribute("aria-selected")).toBe("true");
-    expect(tabs[0]?.textContent).toContain("Zen Browser");
+    expect(tabs[0]?.textContent).toContain("ComfyUI");
     expect(container.querySelector("img.home-video")?.getAttribute("src")).toBe(
-      "/videos/home/change-zen.jpg",
+      "/videos/home/change-comfyui.jpg",
     );
 
     const toggle = screen.getByRole("button", { name: "desktopHome.playFilm" });
@@ -209,9 +207,9 @@ describe("homepage demo films", () => {
     expect(tabs[1]?.getAttribute("aria-selected")).toBe("true");
     expect(tabs[1]?.textContent).toContain("PhotoCraft");
 
-    fireEvent.click(screen.getByRole("tab", { name: "ComfyUI" }));
+    fireEvent.click(screen.getByRole("tab", { name: "T3 Code" }));
     expect(tabs[2]?.getAttribute("aria-selected")).toBe("true");
-    expect(tabs[2]?.textContent).toContain("ComfyUI");
+    expect(tabs[2]?.textContent).toContain("T3 Code");
     expect(toggle.getAttribute("aria-pressed")).toBe("false");
   });
 });

@@ -1977,10 +1977,6 @@ export type Mod = (typeof mods)[number];
 
 export const isReleasedMod = (mod: Mod) =>
   isReleased(mod.id) && isReleased(mod.app);
-// Keep browser mods out of guides until a signed Get installs them in the browser.
-export const isGuideMod = (mod: Mod) =>
-  isReleasedMod(mod) && mod.app !== "zen" && mod.id !== "brave-ask-my-tabs";
-
 /** False while every mod of an app waits for its release. */
 export const offersMods = (appId: string) =>
   mods.some((mod) => mod.app === appId && isReleasedMod(mod));

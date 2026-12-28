@@ -19,7 +19,7 @@ import { notPlainlyOpenSource } from "./store-license";
 import { listingCopy, listingText, screenshotAlt } from "./store-listing-copy";
 import { modDetail } from "./store-mod-details";
 import { modSummary } from "./store-mods-copy";
-import { featuredMods, isGuideMod, modsForApp } from "./store-mods-data";
+import { featuredMods, isReleasedMod, modsForApp } from "./store-mods-data";
 import { modsHub, modsIntroId } from "./store-pages";
 
 // Shared copy for the English comparison guides and their Markdown editions.
@@ -111,7 +111,7 @@ export function comparisonPage(
   const apps = guide ? listed : [];
   const tasks = apps.flatMap((app) => {
     const available = modsForApp(app.id).flatMap((mod) => {
-      if (!isGuideMod(mod)) return [];
+      if (!isReleasedMod(mod)) return [];
       if (locale !== "en-US" && !names[mod.id]?.trim()) return [];
       const summary =
         locale === "en-US"

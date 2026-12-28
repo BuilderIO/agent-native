@@ -42,9 +42,8 @@ type PlayerKind = "change" | "mod";
 
 const PLAYER_APP_IDS: Record<PlayerKind, readonly string[]> = {
   change: [
-    "zen",
-    "photocraft",
     "comfyui",
+    "photocraft",
     "t3",
     "excalidraw",
     "figcraft",

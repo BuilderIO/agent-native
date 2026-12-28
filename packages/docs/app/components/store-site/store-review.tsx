@@ -44,7 +44,7 @@ import {
 import { Highlights, Recommendation } from "./store-highlights";
 import { InterfaceGallery } from "./store-interface-gallery";
 import { ReviewMods } from "./store-mods";
-import { isGuideMod, modsForApp } from "./store-mods-data";
+import { isReleasedMod, modsForApp } from "./store-mods-data";
 import { sourceLink, StoreActions } from "./store-open";
 import { StoreDisclaimer } from "./store-parts";
 import { FeatureReport } from "./store-photo-report";
@@ -165,7 +165,7 @@ function ReviewContent({
   const pictures = reviewMedia(review);
   const { windows } = pictures;
   const path = useStorePath();
-  const guideMods = modsForApp(app.id).filter(isGuideMod);
+  const guideMods = modsForApp(app.id).filter(isReleasedMod);
   const timings =
     trial && original.performance && review.performance
       ? {
