@@ -69,7 +69,7 @@ export const capcutAlternatives: AlternativesGuide = {
       questions: [
         {
           q: "Will a free 4K export have a watermark?",
-          a: "**It may, on the web.** CapCut says a free 4K web export can carry a watermark or a lower bit rate, and its desktop instructions don’t say which plan covers 4K. While signed out, we exported a plain clip at 1080p and 4K on Mac without a watermark or end card.",
+          a: "**On the web, a free 4K export can have a watermark** or a lower bit rate. On Mac, our plain 4K clip exported for free without a watermark or end card.",
           sources: [
             [
               "CapCut on web exports",
@@ -93,7 +93,7 @@ export const capcutAlternatives: AlternativesGuide = {
         },
         {
           q: "How much does CapCut Pro cost?",
-          a: "**It varies.** Across visits on December 22, 2026, CapCut listed Pro at $17.99 or $19.99 a month ($149.99 or $179.99 a year).",
+          a: "**Check the price before you subscribe.** On December 22, CapCut showed two monthly prices ($17.99 and $19.99) and two yearly prices ($149.99 and $179.99).",
           sources: [
             ["CapCut pricing", "https://www.capcut.com/pricing"],
             [
