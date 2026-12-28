@@ -65,7 +65,7 @@ export const lucidchartAlternatives: AlternativesGuide = {
       questions: [
         {
           q: "Can I send a Visio file back to a colleague?",
-          a: "Lucid lists Visio import on every plan. To export a Visio file, you need a paid plan.",
+          a: "Lucid lists Visio import on every plan. To export a Visio file, you need a paid plan. Our new free account could still download Visio files in December 2026.",
           sources: [
             [
               "Lucid’s plan comparison",

@@ -81,8 +81,8 @@
       "t": "Posso enviar um arquivo do Visio de volta para um colega?"
     },
     "alt:lucidchart:orig.rev.qa[0].a": {
-      "h": "76c2762c913f",
-      "t": "A Lucid oferece importação do Visio em todos os planos. Para exportar um arquivo do Visio, você precisa de um plano pago."
+      "h": "53a165fe9542",
+      "t": "A Lucid oferece importação do Visio em todos os planos. Para exportar um arquivo do Visio, você precisa de um plano pago. Mesmo assim, nossa nova conta gratuita conseguiu baixar arquivos do Visio em dezembro de 2026."
     },
     "alt:lucidchart:orig.rev.qa[0].sources[0]": {
       "h": "4f272d4cec59",
@@ -741,8 +741,8 @@
       "t": "O SQL do Lucidchart deixa de fora os links entre tabelas. O código de exportação PostgreSQL do drawDB escreve chaves estrangeiras para links entre tabelas. O editor web padrão do draw.io importa SQL mas não tem opção para exportar um diagrama como SQL."
     },
     "cmp:lucidchart:row:visio.note": {
-      "h": "6b470ed1578d",
-      "t": "A versão gratuita do Lucidchart pode abrir um arquivo Visio. Para editá-lo ou salvar um arquivo, é preciso ter um plano pago. No draw.io, escolha VSDX. Todos os 10 arquivos VSDX abriram no nosso teste, e todos os 10 arquivos VDX mais antigos foram rejeitados."
+      "h": "58f13c23933d",
+      "t": "A versão gratuita do Lucidchart pode abrir um arquivo Visio. Para editá-lo ou salvar um arquivo, é preciso ter um plano pago. Mesmo assim, nossa nova conta gratuita conseguiu baixar arquivos do Visio em dezembro de 2026. No draw.io, escolha VSDX. Todos os 10 arquivos VSDX abriram no nosso teste, e todos os 10 arquivos VDX mais antigos foram rejeitados."
     },
     "cmp:lucidchart:row:ai.note": {
       "h": "a7e8501108ea",

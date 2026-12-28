@@ -246,7 +246,7 @@ export const lucidchart: GuideData = {
         id: "visio",
         name: "Open and save Visio files",
         values: ["partial", "missing", "missing", "missing", "partial"],
-        note: "Free Lucidchart can open a Visio file. Editing it or saving one needs a paid plan. For draw.io, choose VSDX. All 10 VSDX files opened in our test, and all 10 older VDX files were rejected.",
+        note: "Free Lucidchart can open a Visio file. Editing it or saving one needs a paid plan. Our new free account could still download Visio files in December 2026. For draw.io, choose VSDX. All 10 VSDX files opened in our test, and all 10 older VDX files were rejected.",
         sources: [
           "https://help.lucid.co/hc/en-us/articles/360056903132-Lucid-Plans",
           "https://plus.excalidraw.com/pricing",

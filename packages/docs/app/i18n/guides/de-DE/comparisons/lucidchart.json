@@ -81,8 +81,8 @@
       "t": "Kann ich eine Visio-Datei an einen Kollegen zurückschicken?"
     },
     "alt:lucidchart:orig.rev.qa[0].a": {
-      "h": "76c2762c913f",
-      "t": "Laut Lucid ist der Visio-Import in jedem Tarif enthalten. Für den Export einer Visio-Datei brauchen Sie einen kostenpflichtigen Tarif."
+      "h": "53a165fe9542",
+      "t": "Laut Lucid ist der Visio-Import in jedem Tarif enthalten. Für den Export einer Visio-Datei brauchen Sie einen kostenpflichtigen Tarif. Unser neues kostenloses Konto konnte im Dezember 2026 trotzdem Visio-Dateien herunterladen."
     },
     "alt:lucidchart:orig.rev.qa[0].sources[0]": {
       "h": "4f272d4cec59",
@@ -741,8 +741,8 @@
       "t": "Das SQL von Lucidchart lässt die Links zwischen Tabellen aus. Der PostgreSQL-Exportcode von drawDB schreibt Fremdschlüssel für Links zwischen Tabellen. Der standardmäßige draw.io-Web-Editor importiert SQL, hat aber keine Option, ein Diagramm als SQL zu exportieren."
     },
     "cmp:lucidchart:row:visio.note": {
-      "h": "6b470ed1578d",
-      "t": "Die kostenlose Version von Lucidchart kann eine Visio-Datei öffnen. Zum Bearbeiten oder Speichern ist ein kostenpflichtiger Tarif erforderlich. Wählen Sie für draw.io VSDX. In unserem Test wurden alle 10 VSDX-Dateien geöffnet und alle 10 älteren VDX-Dateien abgewiesen."
+      "h": "58f13c23933d",
+      "t": "Die kostenlose Version von Lucidchart kann eine Visio-Datei öffnen. Zum Bearbeiten oder Speichern ist ein kostenpflichtiger Tarif erforderlich. Unser neues kostenloses Konto konnte im Dezember 2026 trotzdem Visio-Dateien herunterladen. Wählen Sie für draw.io VSDX. In unserem Test wurden alle 10 VSDX-Dateien geöffnet und alle 10 älteren VDX-Dateien abgewiesen."
     },
     "cmp:lucidchart:row:ai.note": {
       "h": "a7e8501108ea",
