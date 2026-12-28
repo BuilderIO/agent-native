@@ -2062,7 +2062,7 @@ it("keeps unlinked speed tests out of a speed column", () => {
           ...rows.map((row) => ({ ...row, name: row.app })),
           originalScores,
         ].flatMap((row) =>
-          row.performance === null || row.performance === undefined
+          row.performance === null
             ? []
             : [[trial.timedAs?.[row.name] ?? row.name, row] as const],
         ),
