@@ -94,3 +94,121 @@ export const appleNotesPerformance = {
     "Median times for one note of about 176,000 words, three rounds per app · December 26 and 27, 2026",
   evidence: "How we timed it, and every run",
 };
+
+export const obsidianNotesTrial: Trial = {
+  graded: true,
+  apart: true,
+  fullGroup: true,
+  platform: "mac",
+  metric: "Pasting, opening and cutting a very long note",
+  scope: "Median of five rounds, three for cutting · Mac · December 28, 2026",
+  summary:
+    "**Obsidian pasted and opened a very long note fastest, and earned the only A here.** Apple Notes opened it nearly as fast but took longer to paste it. Memos was slower than Obsidian at both. All three cut the whole note almost instantly, while AFFiNE took minutes to paste it and longer still to cut it.\\n\\nEach grade compares an app with the fastest one in the same test. Apple Notes scores lower here than in our other test because Obsidian pastes faster.",
+  method:
+    "On December 28, 2026, we timed Apple Notes 4.13, Obsidian 1.16.2, AFFiNE 0.27.4 and Memos 26.11.3 on one Mac with an M4 chip, 16 GB of memory and macOS 26.6.2. Memos ran in Chrome 159 from a server on the same Mac. Each app got the same made-up Markdown guide of about 176,000 words. We pasted it into a blank note, opened the saved note from the list, searched for a word in the last line, and cut the whole note. We rotated which app went first and used the middle time of five rounds, or three for cutting. Searching took less than a second in all four apps, so it doesn’t count toward the grades. The first tenth of a second behind the fastest app costs no points.\\n\\nA job ends when its result is on screen and stays still. Apple Notes, Obsidian and AFFiNE save on their own. For Memos we added the time from the click on Save, and left out our own pause before it. For AFFiNE’s minutes-long jobs we checked pictures of the window about once a second, so those times can be off by up to a second. We chose the cutting job after the other three, because searching turned out too quick to count. Apple Notes, Obsidian and Memos all cut the note in about a tenth of a second.\\n\\nThe cut text was complete in every app. AFFiNE’s plain-text copy leaves out tables, but its formatted copy has them, and they came back when we pasted it into a new AFFiNE page. AFFiNE was online without a sign-in. Obsidian’s search was sometimes three times as quick as at other times, and we don’t know why. We raised Memos’ limit for one memo to fit the guide.",
+  source:
+    "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/notes-long-guide/obsidian.md",
+  images: [],
+  runs: [
+    {
+      app: "Apple Notes",
+      tasks: [
+        {
+          task: "Paste about 176,000 words and save",
+          ms: [1133.9, 1157.3, 1164.7, 1152.2, 1147.7],
+          rounds: [1, 2, 3, 4, 5],
+        },
+        {
+          task: "Open the saved note",
+          ms: [365.6, 362.6, 382.5, 351.1, 371.7],
+          rounds: [1, 2, 3, 4, 5],
+        },
+        {
+          task: "Cut the whole note",
+          ms: [77.7, 92.7, 91.5],
+          rounds: [1, 2, 3],
+        },
+        {
+          task: "Find a word in the last line",
+          ms: [190.3, 158.7, 147.5, 137.6, 153.2],
+          rounds: [1, 2, 3, 4, 5],
+        },
+      ],
+    },
+    {
+      app: "Obsidian",
+      tasks: [
+        {
+          task: "Paste about 176,000 words and save",
+          ms: [298.2, 301.5, 290.7, 284.2, 293],
+          rounds: [1, 2, 3, 4, 5],
+        },
+        {
+          task: "Open the saved note",
+          ms: [311.4, 325.2, 309.7, 310.1, 328.8],
+          rounds: [1, 2, 3, 4, 5],
+        },
+        {
+          task: "Cut the whole note",
+          ms: [97.3, 95.7, 80.6],
+          rounds: [1, 2, 3],
+        },
+        {
+          task: "Find a word in the last line",
+          ms: [575.2, 579.1, 174.9, 163.6, 579.6],
+          rounds: [1, 2, 3, 4, 5],
+        },
+      ],
+    },
+    {
+      app: "AFFiNE",
+      tasks: [
+        {
+          task: "Paste about 176,000 words and save",
+          ms: [275069.9, 278975.9, 277613.1, 277369, 275883.8],
+          rounds: [1, 2, 3, 4, 5],
+        },
+        {
+          task: "Open the saved note",
+          ms: [17444.3, 17748.1, 17504.1, 17546.5, 17538.5],
+          rounds: [1, 2, 3, 4, 5],
+        },
+        {
+          task: "Cut the whole note",
+          ms: [431026, 432117, 437541],
+          rounds: [1, 2, 3],
+        },
+        {
+          task: "Find a word in the last line",
+          ms: [652.8, 651.7, 663.5, 657, 650.7],
+          rounds: [1, 2, 3, 4, 5],
+        },
+      ],
+    },
+    {
+      app: "Memos",
+      tasks: [
+        {
+          task: "Paste about 176,000 words and save",
+          ms: [699.8, 690.2, 696.1, 668.8, 705.4],
+          rounds: [1, 2, 3, 4, 5],
+        },
+        {
+          task: "Open the saved note",
+          ms: [618.7, 615.8, 622.7, 604.8, 613.9],
+          rounds: [1, 2, 3, 4, 5],
+        },
+        {
+          task: "Cut the whole note",
+          ms: [101.4, 114, 108.2],
+          rounds: [1, 2, 3],
+        },
+        {
+          task: "Find a word in the last line",
+          ms: [62.3, 59.1, 60, 62.8, 95.7],
+          rounds: [1, 2, 3, 4, 5],
+        },
+      ],
+    },
+  ],
+};
