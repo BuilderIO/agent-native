@@ -213,7 +213,6 @@
   "/apps/alternatives/powerpoint/ We timed opening and exporting a 465-slide deck against DeckCraft on one Mac.",
   "/apps/alternatives/premiere-pro/ Premiere Pro opened the project in about 1.5 seconds in two rounds and about 6 seconds in the other three.",
   "/apps/alternatives/premiere-pro/ We timed all four editors on the same Mac with the same clips on December 27, 2026.",
-  "/apps/alternatives/sibelius/ 8 of 12 imported Sibelius scores kept their parts, notes and lyrics; one lost two lyrics, and three opened only when warnings were ignored, changing some note lengths.",
   "/apps/alternatives/sibelius/ MuseScore Studio opened the score in 1.94 seconds against 10.01 for Sibelius First.",
   "/apps/alternatives/sibelius/ MuseScore Studio transposed 240 bars in 0.33 seconds on Linux, compared with 13.47 seconds in Frescobaldi.",
   "/apps/alternatives/sibelius/ Sibelius First transposed it in 2.52 seconds against 25.92 for MuseScore Studio.",

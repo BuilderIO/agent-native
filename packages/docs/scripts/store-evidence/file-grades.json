@@ -668,26 +668,17 @@
     }
   },
   "sibelius": {
-    "label": "MusicXML scores that opened correctly, opening only",
-    "total": 20,
+    "label": "MusicXML scores that matched on import",
+    "total": 63,
     "openingOnly": true,
-    "note": "Graded on 20 published MusicXML scores (OpenScore Lieder, CC0, exported from MuseScore). Opening only: LilyPond had to open each file and produce the same score. Sending an edited score back to Sibelius wasn’t tested.",
+    "note": "Both apps imported the same 63 unusually difficult medieval scores exported from Sibelius 7.5.1. We checked the music and words in each part and bar. We didn’t test sending edits back to Sibelius.",
     "passed": {
-      "LilyPond and Frescobaldi": 1
+      "MuseScore Studio": 41,
+      "LilyPond and Frescobaldi": 2
     },
     "notes": {
-      "LilyPond and Frescobaldi": "1 of 20 files, opening only (Frescobaldi uses the same LilyPond importer). One score came out right, 15 opened with mistakes (missing ties and hairpins, words under wrong notes), and 4 gave no page. No audio was checked."
-    },
-    "separate": {
-      "MuseScore Studio": {
-        "method": "open",
-        "otherFiles": true,
-        "format": "MusicXML",
-        "passed": 8,
-        "total": 12,
-        "label": "Sibelius MusicXML scores with matching parts, measures, notes and lyrics",
-        "detail": "8 of 12 medieval scores exported from Sibelius as MusicXML kept their parts, measures, notes and lyrics. One lost two lyrics, and three opened only after ignoring warnings, with some note lengths changed and 24 lyrics dropped in one. We didn’t check layout, playback or sending edits back to Sibelius. Measuring Polyphony, edited and encoded by Karen Desmond, CC BY 3.0 US."
-      }
+      "MuseScore Studio": "MuseScore Studio 4.7.8 preserved the music and words in 41 scores. Four more lost only lyrics. The other 18 opened only after we ignored warnings, and all 18 changed note lengths and lost tuplet brackets.",
+      "LilyPond and Frescobaldi": "LilyPond 2.26.0 produced 55 PDFs, but only two scores matched. Its MusicXML converter treated long notes with no written note type as whole notes. Eight scores failed during page breaking. Frescobaldi uses the same converter."
     }
   },
   "manus": {

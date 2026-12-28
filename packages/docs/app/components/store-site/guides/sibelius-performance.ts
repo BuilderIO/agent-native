@@ -22,7 +22,7 @@ export const sibeliusTrial: Trial = {
   source,
   detailNotes: {
     "LilyPond and Frescobaldi":
-      "Our speed test used LilyPond 2.24.3. The MusicXML file check on this page used LilyPond 2.24.4.",
+      "Our speed test used LilyPond 2.24.3. The MusicXML file check on this page used LilyPond 2.26.0.",
   },
   images: [],
   runs: [

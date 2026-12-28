@@ -611,7 +611,6 @@ it("shows separate file grades without changing Overall or file-only rankings", 
     ["claude-code", "Codex CLI", 10, 10, false],
     ["chatgpt", "Open WebUI", 10, 10, true],
     ["chatgpt", "Gemini", 10, 10, true],
-    ["sibelius", "MuseScore Studio", 8, 12, true],
     ["warp", "iTerm2", 20, 20, false],
     ["conductor", "T3 Code", 10, 10, false],
     // oracle-change: Emdash saved the same ten edits without a return test.
@@ -645,12 +644,15 @@ it("shows separate file grades without changing Overall or file-only rankings", 
   const saved = fileGrade("vs-code", "Zed");
   assert(saved);
   expect(fileSample(saved)).toBe("9 of 10 projects, save fidelity only");
-  const scores = fileGrade("sibelius", "MuseScore Studio");
-  assert(scores);
-  // oracle-change: MuseScore opened other scores than the apps beside it, so its label says so.
-  expect(fileSample(scores)).toBe(
-    "8 of 12 different MusicXML files, opening only",
-  );
+  // oracle-change: Both importers now use the same 63 Sibelius exports.
+  for (const [app, passed] of [
+    ["MuseScore Studio", 41],
+    ["LilyPond and Frescobaldi", 2],
+  ] as const) {
+    const result = fileGrade("sibelius", app);
+    expect(result).toMatchObject({ passed, total: 63, openingOnly: true });
+    expect(result?.separate).toBeFalsy();
+  }
   for (const [slug, app, passed, total] of [
     ["photoshop", "GIMP", 6, 12],
     ["powerpoint", "Google Slides", 11, 11],

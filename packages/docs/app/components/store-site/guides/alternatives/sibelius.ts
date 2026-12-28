@@ -242,17 +242,17 @@ export const sibeliusAlternatives: AlternativesGuide = {
         {
           app: "MuseScore Studio",
           cells: [
-            { status: "partial", text: "8 of 12 scores matched" },
+            { status: "partial", text: "41 of 63 scores matched" },
             { status: "verified", text: "Parts linked in tabs" },
-            "8 of 12 imported Sibelius scores kept their parts, notes and lyrics; one lost two lyrics, and **three opened only when warnings were ignored**, changing some note lengths.",
+            "**Check the rhythm before rehearsing.** Four scores lost only lyrics. The other 18 that didn’t match required ignoring warnings and changed note lengths.",
           ],
         },
         {
           app: "LilyPond and Frescobaldi",
           cells: [
-            { status: "partial", text: "Mostly needs repair" },
+            { status: "partial", text: "2 of 63 scores matched" },
             { status: "verified", text: "One file feeds all parts" },
-            "Of 20 MusicXML scores, 1 came out right, **15 had mistakes and 4 gave no page**.",
+            "**A PDF can still have the wrong rhythms.** LilyPond produced 55 PDFs, but only two matched the source. Eight scores failed during page breaking.",
           ],
         },
       ],
