@@ -257,12 +257,8 @@
       "t": "모델에 직접 그릴 수 있나요?"
     },
     "rev:texturecraft:story:painting-by-hand.body": {
-      "h": "5ae344f504d9",
-      "t": "**평평한 텍스처에 표시를 배치하기에는 좋지만, 펜 태블릿은 테스트하지 않았습니다.** 평평한 텍스처에 칠하면 그 획이 모델 어디에 찍히는지 볼 수 있습니다.\n\n평평한 텍스처에 칠한 표시가 내보낸 색상 맵과 거칠기 맵까지 그대로 이어졌습니다. TextureCraft는 뒷면에 표시가 생기지 않으면서 모델에서 이음선을 가로질러 직접 칠할 수 있다고도 설명합니다.\n\n**펜 지원은 Painter보다 최신입니다.** TextureCraft 릴리스 노트에서는 Mac과 Linux에서 압력 지원을 설명하지만, 가이드에서는 데스크톱 브라우저에서는 이를 제외한다고 말합니다.\n\n한 사람은 펜으로 붓 크기를 바꾸면서 hardness까지 함께 바꾸지 않기 어렵다고 말합니다. Adobe는 Painter에서 크기와 flow에 압력을 사용한다고 문서화합니다.\n\n어느 앱에서도 태블릿을 테스트하지 않았습니다."
-    },
-    "rev:texturecraft:story:painting-by-hand.img[0].alt": {
-      "h": "cf92c8009750",
-      "t": "TextureCraft에서 TV 옆면에 그린 빨강과 초록 크레용 꽃"
+      "h": "8d4f7e8152d0",
+      "t": "**평평한 텍스처에 표시를 배치하기에는 좋지만, 펜 태블릿은 테스트하지 않았습니다.** 평평한 텍스처에 칠하면 그 획이 모델 어디에 찍히는지 볼 수 있습니다. 반대 방향으로도 작동합니다. 구 위에 그은 이 획은 평평한 텍스처에도 나타납니다.\n\n평평한 텍스처에 칠한 표시가 내보낸 색상 맵과 거칠기 맵까지 그대로 이어졌습니다. TextureCraft는 뒷면에 표시가 생기지 않으면서 모델에서 이음선을 가로질러 직접 칠할 수 있다고도 설명합니다.\n\n**펜 지원은 Painter보다 최신입니다.** TextureCraft 릴리스 노트에서는 Mac과 Linux에서 압력 지원을 설명하지만, 가이드에서는 데스크톱 브라우저에서는 이를 제외한다고 말합니다.\n\n한 사람은 펜으로 붓 크기를 바꾸면서 hardness까지 함께 바꾸지 않기 어렵다고 말합니다. Adobe는 Painter에서 크기와 flow에 압력을 사용한다고 문서화합니다.\n\n어느 앱에서도 태블릿을 테스트하지 않았습니다."
     },
     "rev:texturecraft:story:game-textures.heading": {
       "h": "41bedfd6f5cf",
@@ -495,6 +491,10 @@
     "gr:reviews/texturecraft:TextureCraft:User feedback.st": {
       "h": "a1854e1350e4",
       "t": "보고가 너무 적음"
+    },
+    "rev:texturecraft:story:painting-by-hand.clip.alt": {
+      "h": "2089e8acb3db",
+      "t": "왼쪽에 무늬 없는 흰색 구가, 오른쪽에 빈 평평한 텍스처가 표시된 TextureCraft 화면. 포인터가 구를 가로질러 굵은 검붉은 획을 칠하면 평평한 텍스처에도 함께 나타나며, 이어서 그 획이 실행 취소됩니다."
     }
   }
 }

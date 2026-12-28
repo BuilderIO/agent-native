@@ -121,16 +121,16 @@
       "t": "EffectCraftでSignal Sweepアニメーションを表示し、タイムラインの下に速度グラフと速度ハンドルを開いた画面"
     },
     "alt:after-effects:app:effectcraft.slides[1].alt": {
+      "h": "03702415ce75",
+      "t": "北極のノルウェーを題材にしたフィルムが EffectCraft で開かれています。雪に覆われた川の上で「Arctic Norway」という文字が一字ずつ現れ、その下に小さな行がフェードインして、最後に再生ヘッドが先頭に戻ります。"
+    },
+    "alt:after-effects:app:effectcraft.slides[2].alt": {
       "h": "1a49896fd5d2",
       "t": "EffectCraftで自作のイントロタイトルを表示しています。再生ヘッドを先に進めると文字、リング、タグラインが現れ、戻すとまだ表示途中であることがわかります。"
     },
-    "alt:after-effects:app:effectcraft.slides[2].alt": {
-      "h": "95daf58e058b",
-      "t": "タイムラインの下に表示されたEffectCraftのグラフ画面。曲線上に速度ハンドルが表示されています。"
-    },
     "alt:after-effects:app:effectcraft.slides[2].clip.alt": {
-      "h": "95daf58e058b",
-      "t": "タイムラインの下に表示されたEffectCraftのグラフ画面。曲線上に速度ハンドルが表示されています。"
+      "h": "1a49896fd5d2",
+      "t": "EffectCraftで自作のイントロタイトルを表示しています。再生ヘッドを先に進めると文字、リング、タグラインが現れ、戻すとまだ表示途中であることがわかります。"
     },
     "alt:after-effects:app:effectcraft.rev.intro": {
       "h": "eef72816d01b",
@@ -633,8 +633,8 @@
       "t": "この速度グレードは After Effects と EffectCraft のみを比較します。HyperFrames はこのテストには含まれていませんでした。"
     },
     "alt:after-effects:app:effectcraft.slides[1].clip.alt": {
-      "h": "1a49896fd5d2",
-      "t": "EffectCraftで自作のイントロタイトルを表示しています。再生ヘッドを先に進めると文字、リング、タグラインが現れ、戻すとまだ表示途中であることがわかります。"
+      "h": "03702415ce75",
+      "t": "北極のノルウェーを題材にしたフィルムが EffectCraft で開かれています。雪に覆われた川の上で「Arctic Norway」という文字が一字ずつ現れ、その下に小さな行がフェードインして、最後に再生ヘッドが先頭に戻ります。"
     },
     "alt:after-effects:app:effectcraft.slides[0].caption": {
       "h": "af17052bd769",
@@ -663,6 +663,14 @@
     "cmp:after-effects:add[0].gn[EffectCraft]": {
       "h": "8f130b80446b",
       "t": "このレンダリングのグレードは、After Effectsに対するMacテストとは別です。"
+    },
+    "alt:after-effects:app:effectcraft.slides[3].alt": {
+      "h": "95daf58e058b",
+      "t": "タイムラインの下に表示されたEffectCraftのグラフ画面。曲線上に速度ハンドルが表示されています。"
+    },
+    "alt:after-effects:app:effectcraft.slides[3].clip.alt": {
+      "h": "95daf58e058b",
+      "t": "タイムラインの下に表示されたEffectCraftのグラフ画面。曲線上に速度ハンドルが表示されています。"
     }
   }
 }

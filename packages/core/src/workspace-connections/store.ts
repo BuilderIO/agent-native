@@ -1647,6 +1647,20 @@ export async function resolveWorkspaceConnectionForApp({
           normalizedConnectionOwnerEmail,
       )
     : candidateConnections;
+  if (ownerFilteredConnections.length === 0) {
+    return {
+      available: false,
+      connection: null,
+      appAccess: null,
+      reason: normalizedConnectionId
+        ? `Workspace connection "${normalizedConnectionId}" was not found in the current request scope.`
+        : normalizedAccountId
+          ? "Workspace connection for the requested account was not found in the current request scope."
+          : provider
+            ? `No available ${provider} workspace connection was found for ${normalizedAppId}.`
+            : `No available workspace connection was found for ${normalizedAppId}.`,
+    };
+  }
   const grants = [
     ...(await listWorkspaceConnectionGrants({
       ...(provider ? { provider } : {}),
@@ -1657,20 +1671,6 @@ export async function resolveWorkspaceConnectionForApp({
     })),
     ...ownedCalendar.grants,
   ];
-
-  if (
-    (normalizedConnectionId || normalizedAccountId) &&
-    ownerFilteredConnections.length === 0
-  ) {
-    return {
-      available: false,
-      connection: null,
-      appAccess: null,
-      reason: normalizedConnectionId
-        ? `Workspace connection "${normalizedConnectionId}" was not found in the current request scope.`
-        : "Workspace connection for the requested account was not found in the current request scope.",
-    };
-  }
 
   for (const connection of ownerFilteredConnections) {
     const connectionWithAccess = connectionForApp(
@@ -1763,6 +1763,7 @@ export async function resolveWorkspaceConnectionsForApp({
   const userConnections = (
     await filterWorkspaceConnectionsForUser(requestedConnections, scope)
   ).filter((connection) => usableByCaller(connection, scope));
+  if (userConnections.length === 0) return [];
   const grants = await listWorkspaceConnectionGrants({
     provider,
     appId: normalizedAppId,

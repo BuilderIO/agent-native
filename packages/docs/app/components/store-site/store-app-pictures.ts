@@ -24,8 +24,8 @@ const pictures: Record<string, AppPicture[]> = {
   compositor: [
     {
       src: "/store-preview/samples/riviera-compositor.webp",
-      width: 1300,
-      height: 816,
+      width: 1440,
+      height: 960,
       alt: "A Riviera travel poster in Compositor with five layers",
     },
     {

@@ -323,6 +323,17 @@ body {
   color: var(--docs-accent);
 }
 
+/* A docs page's one main action. */
+.docs-content a[href$="#start-download"]:not([class*="text-"]) {
+  display: inline-block;
+  padding: 8px 16px;
+  border-radius: 8px;
+  background: var(--fg);
+  color: var(--bg);
+  font-weight: 500;
+  text-decoration: none;
+}
+
 a {
   text-decoration: none;
 }
@@ -2365,6 +2376,16 @@ hr {
   line-height: 1.7;
   overflow-x: auto;
   background: var(--code-bg);
+}
+
+.code-block[data-wrap] pre,
+.code-block[data-wrap] pre code {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.code-block[data-wrap] pre {
+  padding-inline-end: 48px;
 }
 
 .code-block[data-collapsed] pre,

@@ -24,7 +24,107 @@ interface LocalWebModListing {
   readonly summary: string;
 }
 
+export const anarlogToolListings = [
+  {
+    appId: "anarlog",
+    id: "check-summary-details",
+    name: msg("Check summary details"),
+    summary: msg(
+      "Compare names, dates and amounts with related lines from the transcript.",
+    ),
+  },
+  {
+    appId: "anarlog",
+    id: "find-missed-notes",
+    name: msg("Find missed notes"),
+    summary: msg(
+      "See which lines in your memo have little in common with the summary.",
+    ),
+  },
+] as const;
+
+export const hexToolListings = [
+  {
+    appId: "hex",
+    id: "batch-transcription",
+    name: msg("Batch transcription"),
+    summary: msg(
+      "Transcribe several recordings locally and save them together as one text file.",
+    ),
+  },
+  {
+    appId: "hex",
+    id: "document-vocabulary",
+    name: msg("Vocabulary from writing"),
+    summary: msg(
+      "Find names and acronyms in pasted text, then add the ones you choose to Hex.",
+    ),
+  },
+] as const;
+
+export const handyToolListings = [
+  {
+    appId: "handy",
+    id: "spoken-formatting",
+    name: msg("Spoken formatting"),
+    summary: msg(
+      "Turn spoken line and paragraph commands into breaks in selected Handy transcript text.",
+    ),
+  },
+  {
+    appId: "handy",
+    id: "voice-snippets",
+    name: msg("Voice snippets"),
+    summary: msg(
+      "Expand a selected phrase from a Handy transcript into reusable text for this session.",
+    ),
+  },
+] as const;
+
+export const meetilyToolListings = [
+  {
+    appId: "meetily",
+    id: "correct-transcript",
+    name: msg("Correct transcript"),
+    summary: msg(
+      "Fix one or all occurrences of a name in a local transcript copy.",
+    ),
+  },
+  {
+    appId: "meetily",
+    id: "label-speakers",
+    name: msg("Label speakers"),
+    summary: msg(
+      "Select one speaker’s words and add their name to a local transcript copy.",
+    ),
+  },
+] as const;
+
+export const openWhisprToolListings = [
+  {
+    appId: "openwhispr",
+    id: "transcript-corrections",
+    name: msg("Fix transcript terms"),
+    summary: msg(
+      "Correct repeated names and phrases in a TXT transcript and save a new copy.",
+    ),
+  },
+  {
+    appId: "openwhispr",
+    id: "caption-check",
+    name: msg("Check captions"),
+    summary: msg(
+      "Check captions and save WebVTT. SRT times can be inaccurate. The tool preserves them.",
+    ),
+  },
+] as const;
+
 export const nativeToolListings = [
+  ...anarlogToolListings,
+  ...hexToolListings,
+  ...handyToolListings,
+  ...meetilyToolListings,
+  ...openWhisprToolListings,
   {
     appId: "bruno",
     id: "check-import",

@@ -461,8 +461,8 @@
       "t": "方法が見つからなかった"
     },
     "alt:powerpoint:compat.table.row[1].c[1]": {
-      "h": "51e3a01219f2",
-      "t": "未テスト"
+      "h": "1a481abafebe",
+      "t": "PowerPoint の読み込みはできません"
     },
     "alt:powerpoint:compat.table.row[1].c[2]": {
       "h": "5f62b32e42ed",
@@ -473,8 +473,8 @@
       "t": "11件中11件を開けました"
     },
     "alt:powerpoint:compat.table.row[2].c[1]": {
-      "h": "51e3a01219f2",
-      "t": "未検証"
+      "h": "cdc09e2489fe",
+      "t": "Google が .ppt を対応形式に記載"
     },
     "alt:powerpoint:compat.table.row[2].c[2]": {
       "h": "77b48ddd3b4d",

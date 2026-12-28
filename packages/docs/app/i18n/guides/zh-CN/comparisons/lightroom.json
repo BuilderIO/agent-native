@@ -549,8 +549,8 @@
       "t": "智能相册会变成普通相册。单张 RAW 导出在 42 MP 以下都能成功，但**45 到 60 MP 的照片以及包含 42 MP 照片的批次会让网页应用无警告地崩溃**。"
     },
     "alt:lightroom:compat.table.row[2].c[0]": {
-      "h": "fadeeb627d97",
-      "t": "没有确认支持导入目录"
+      "h": "60d8b1ef6970",
+      "t": "未列出目录导入"
     },
     "alt:lightroom:compat.table.row[2].c[1]": {
       "h": "b7cb3c9f789d",

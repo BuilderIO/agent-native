@@ -369,12 +369,12 @@
       "t": "19 份通过了 12 份"
     },
     "alt:pitch:compat.table.row[0].c[1]": {
-      "h": "3376bd93b5d9",
-      "t": "没有试过"
+      "h": "938e12a6eafa",
+      "t": "需要 Pitch 付费套餐"
     },
     "alt:pitch:compat.table.row[0].c[2]": {
-      "h": "f935cc9fcaf5",
-      "t": "19 个 PowerPoint 文件中，**12 个在 DeckCraft 里看起来正确，在 PowerPoint 中也看起来正确**，而且我们的编辑完好。我们还没试过从 Pitch 导出的演示文稿。"
+      "h": "360a38d759d6",
+      "t": "19 个 PowerPoint 文件中，**有 12 个在 DeckCraft 中以及返回 PowerPoint 后显示正常**，我们的修改也保留了。Pitch 仅在付费套餐中支持导出 PowerPoint（免费套餐导出带 Pitch 标识的 PDF），我们没有试过其导出文件。"
     },
     "alt:pitch:compat.table.row[1].c[0]": {
       "h": "38f12553b332",

@@ -936,6 +936,25 @@ describe("overview level of detail", () => {
     ]).toEqual(["warm"]);
   });
 
+  it("fills the visible overview without growing the offscreen pool", () => {
+    const candidates = Array.from({ length: 108 }, (_, i) => ({
+      id: String(i),
+      geometry: geom(i * 20, 0, 10, 10),
+    }));
+    const viewport = { left: 0, top: 0, right: 2200, bottom: 100 };
+    const previews = (right: number) =>
+      selectStaticPreviewScreenIds({
+        candidates,
+        viewport,
+        visibleViewport: { ...viewport, right },
+        retainedIds: new Set(),
+      });
+
+    // oracle-change: visible frames beyond the 32 live slots need previews.
+    expect(previews(2200).size).toBe(108);
+    expect(previews(200).size).toBe(64);
+  });
+
   it("mounts static previews nearest the viewport center within budget", () => {
     const viewport = { left: 0, top: 0, right: 1000, bottom: 1000 };
     const candidates = [

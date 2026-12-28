@@ -252,7 +252,12 @@ export const auditionAlternatives: AlternativesGuide = {
           app: "Audacity",
           cells: [
             { status: "verified", text: "20 of 20 reopened in Audition" },
-            { status: "unknown", text: "Not tried" },
+            {
+              status: "missing",
+              text: "No session import listed",
+              source:
+                "https://manual.audacityteam.org/man/importing_audio.html",
+            },
             "Short mono WAV edits came back intact, though Audacity can add **very faint noise outside the edited part**, too small to see in Audition’s normal view.",
           ],
         },
@@ -260,7 +265,12 @@ export const auditionAlternatives: AlternativesGuide = {
           app: "SoundCraft",
           cells: [
             { status: "verified", text: "20 of 20 reopened in Audition" },
-            { status: "unknown", text: "Not tried" },
+            {
+              status: "missing",
+              text: "No session import listed",
+              source:
+                "https://github.com/storytold/soundcraft/blob/main/docs/file-format-parity.md",
+            },
             "Short mono WAV edits came back intact, though SoundCraft saves 16-bit files as 24-bit, so copies are larger. Our nearly two-hour recording **lost its last 22 minutes on import**, with no warning, when sample rates didn’t match.",
           ],
         },

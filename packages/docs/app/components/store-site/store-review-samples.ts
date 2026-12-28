@@ -156,7 +156,7 @@ function results(
 const charts: Partial<Record<string, Chart>> = {
   openpencil: results(
     "Back in Figma",
-    "designs saved in OpenPencil and reopened in Figma",
+    "designs saved in OpenPencil on Mac and reopened in Figma",
     20,
     19,
     "Matched apart from our edit",
@@ -173,7 +173,7 @@ const charts: Partial<Record<string, Chart>> = {
   ),
   lightcraft: results(
     "RAW photo exports",
-    "batches that each included a 42 MP photo",
+    "web batches that included a 42 MP photo",
     8,
     2,
     "Didn’t crash",
@@ -181,7 +181,7 @@ const charts: Partial<Record<string, Chart>> = {
   ),
   designcraft: results(
     "InDesign layouts",
-    "IDML layouts edited in DesignCraft and sent back to InDesign",
+    "IDML layouts sent back from the web edition",
     16,
     5,
     "Passed",
@@ -189,7 +189,7 @@ const charts: Partial<Record<string, Chart>> = {
   ),
   cadcraft: results(
     "AutoCAD drawings",
-    "drawings we tried to edit and return to AutoCAD",
+    "drawings tested in the web edition",
     20,
     0,
     "Passed",
@@ -197,7 +197,7 @@ const charts: Partial<Record<string, Chart>> = {
   ),
   materialcraft: results(
     "Back in Designer",
-    "projects edited in MaterialCraft and checked by two AI reviewers",
+    "projects edited in the web edition and checked by two AI reviewers",
     12,
     4,
     "Kept the edit and looked right to both",
@@ -269,7 +269,7 @@ const charts: Partial<Record<string, Chart>> = {
   ),
   wordcraft: results(
     "Back in Word",
-    "GOV.UK documents edited in WordCraft and checked back in Word",
+    "GOV.UK documents edited in the web edition",
     12,
     9,
     "Looked right",
@@ -277,7 +277,7 @@ const charts: Partial<Record<string, Chart>> = {
   ),
   gridcraft: results(
     "Excel workbooks",
-    "workbooks checked in GridCraft and back in Excel",
+    "workbooks checked in the web edition and back in Excel",
     20,
     6,
     "Kept the edit and looked right",
@@ -285,7 +285,7 @@ const charts: Partial<Record<string, Chart>> = {
   ),
   deckcraft: results(
     "PowerPoint decks",
-    "decks checked in DeckCraft, five slides each",
+    "decks checked in the web edition, five slides each",
     19,
     12,
     "Looked right",
@@ -293,7 +293,7 @@ const charts: Partial<Record<string, Chart>> = {
   ),
   pdfcraft: results(
     "PDF edits",
-    "PDFs checked after rotating the first page and removing the second",
+    "PDFs checked after page edits in the web edition",
     23,
     10,
     "Looked right",
@@ -368,7 +368,7 @@ const feedback: Partial<Record<string, string>> = {
   comfyui:
     "Users like reusing workflows. Some find it hard to choose a model their computer can run.",
   squoosh:
-    "One user more than halved a JPEG’s size with no visible loss. Another worried Squoosh was neglected.",
+    "One user more than halved a JPEG’s size with no visible loss. Another worried the web app was neglected.",
   solidcraft:
     "One user turned a sketch into a 3D model in minutes. Another ran into slowdowns and bugs.",
   svgedit:
@@ -432,7 +432,7 @@ const advice: Partial<Record<string, string>> = {
   designcraft:
     "Try reopening old InDesign layouts. Check headings carefully if the original fonts are missing.",
   cadcraft:
-    "We could still edit hatches in our DXF. The version here couldn’t open our DWG files.",
+    "The web editor kept hatches editable in our DXF. It couldn’t open our DWG files.",
   texturecraft:
     "Paint directly on a 3D model, though pen pressure needs the separate desktop app. Don’t count on importing SBSAR materials.",
   audacity:

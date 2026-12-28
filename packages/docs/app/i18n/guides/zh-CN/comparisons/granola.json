@@ -458,8 +458,8 @@
       "t": "Meetily 和 Yogurt 会下载模型为你写摘要。Anarlog 需要你设置独立程序，例如 Ollama 或 LM Studio，或在受支持的 Mac 上使用 Apple Intelligence。Granola 的摘要在线写出。"
     },
     "cmp:granola:row:fix-transcript.note": {
-      "h": "f5d630d2e94f",
-      "t": "在 Anarlog 中，停止录音并选择转录上方铅笔。我们的更正和 Jon 的名字在重启后都还在。我们没有在 Yogurt 或 Meetily 中找到这样做的方法，其用户自 2026 年 3 月以来一直在要求此功能。Granola 帮助页面表示你可以复制或删除转录的一部分，但没有提及更改一个词的功能。"
+      "h": "6946361e504a",
+      "t": "在 Anarlog 中，停止录音并选择转录上方铅笔。我们的更正和 Jon 的名字在重启后都还在。我们没有在 Yogurt 或 Meetily 中找到这样做的方法，其用户自 2026 年 3 月以来一直在要求此功能。在 Mac 版 Granola 7.971.5 中，在选中的词上输入内容后它没有变化，我们也没有找到编辑转录文本的控件。"
     },
     "cmp:granola:row:edit-summary.note": {
       "h": "2e070d07d584",

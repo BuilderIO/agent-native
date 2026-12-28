@@ -61,7 +61,7 @@ case "$1" in
     trunk_version=0.22.2
     trunk_sha=26fca8a9952e46cd7d8b8b9a2e2c1786c090fc14b8e10b6678ab4d0f9f1a385f
     repo=UCSLabs/mailcraft
-    rev=6fb3439400eccf50ff2627dd4f4383fc1e433c46
+    rev=04be4d35179ec6f015729dfd952b5d5ad43f08c3
     fonts=b076417b5880bd4154bd22f00695b1d28c6bea83
     ;;
   notecraft)
@@ -140,10 +140,10 @@ elif [[ "$app" == lightcraft ]]; then
   cargo metadata --locked --no-deps --format-version 1 |
     jq -e '.packages[] | select(.name == "lightcraft-web") | .version == "0.23.0" and .license == "MIT OR Apache-2.0"'
 elif [[ "$app" == mailcraft ]]; then
-  # Verify the pinned v0.17.1 license before applying local patches under MIT.
+  # Verify the pinned v0.19.0 license before applying local patches under MIT.
   echo '9c7e8b3316a8abbe63353308206dfb3b4c354ec191c1f3068a0549fc61fc3a5e  LICENSE-MIT' | sha256sum -c -
   cargo metadata --locked --no-deps --format-version 1 |
-    jq -e '.packages[] | select(.name == "mailcraft-web") | .version == "0.17.1" and .license == "MIT OR Apache-2.0"'
+    jq -e '.packages[] | select(.name == "mailcraft-web") | .version == "0.19.0" and .license == "MIT OR Apache-2.0"'
 elif [[ "$app" == notecraft ]]; then
   # Verify the pinned v0.0.42 license before applying local patches under MIT.
   echo '4071a61b6906ad3ad81a48b048c51dd5f6f482dec8f5ba0cbacc13b4586d9e9e  LICENSE-MIT' | sha256sum -c -
@@ -218,7 +218,7 @@ else
       test -s "$asset"
       grep -Fq "${asset##*/}" "$dist/index.html"
     done
-    printf '%s\n' 0.17.1 > "$dist/VERSION"
+    printf '%s\n' 0.19.0 > "$dist/VERSION"
   elif [[ "$app" == notecraft ]]; then
     grep -Fq 'id="notecraft_canvas"' "$dist/index.html"
     for asset in "$dist"/*.js "$dist"/*.wasm; do

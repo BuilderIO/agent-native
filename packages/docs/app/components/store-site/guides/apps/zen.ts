@@ -10,7 +10,7 @@ export const zen: AppGuide = {
   path: "/apps/reviews/zen/",
   title: "Zen review 2027: Is it the new Arc?",
   description:
-    "Zen groups tabs in spaces like Arc. Zen says its importer skips unpinned tabs and protected video won’t play in the Mac and Windows release we reviewed.",
+    "Zen groups tabs in spaces like Arc. Zen says its importer skips unpinned tabs.",
   intro:
     "Zen is a free browser built on Firefox that organizes tabs into spaces by project. **Can your Arc setup, tabs, pins and sign-ins, come with you?**",
   performance: browserPerformance.summary,
@@ -55,7 +55,7 @@ export const zen: AppGuide = {
       "Zen describes sending a site to a chosen space, much like Arc’s Air Traffic Control.",
     "change-how-a-site-looks": "Zen also calls this Boosts.",
     "netflix-and-other-protected-video":
-      "Protected video didn’t play in the release we reviewed. Two public Widevine test videos played in Zen 1.28b on a Mac. We didn’t try Netflix. Whether Arc played protected video isn’t stated on the pages we could read, and Arc is no longer available to try.",
+      "A protected test video played in Zen 1.28b on a Mac. We didn’t try Netflix itself. Zen said protected video didn’t work in 1.27.1b.",
     "pinned-tabs-that-stay-put": "Zen’s import includes pinned tabs.",
   },
   comparison: "Features",
@@ -210,12 +210,12 @@ export const zen: AppGuide = {
       blocks: [
         {
           text: [
-            "**Netflix is still unconfirmed in Zen 1.28b.** Zen reported that protected video didn’t work on Mac or Windows in 1.27.1b, the version we reviewed.",
+            "**A protected test video played in Zen 1.28b on a Mac.** We didn’t try Netflix itself.",
           ],
         },
         {
           text: [
-            "Two public videos using Widevine, the copy protection Netflix uses, played in 1.28b on a Mac. We could skip ahead five minutes in one, and the other played at 1080p.",
+            "Two public videos using Widevine, the copy protection Netflix uses, played in 1.28b on a Mac. We could skip ahead five minutes in one, and the other played at 1080p. Zen said protected video didn’t work in 1.27.1b.",
           ],
         },
       ],
@@ -384,7 +384,7 @@ export const zen: AppGuide = {
       "**You can start with an ad blocker.** Zen offers to install the full uBlock Origin during setup. It’s preselected when available, and you can say no.",
     ],
     bad: [
-      "**Protected video wouldn’t play in the release we reviewed.** Netflix, Disney+, Prime Video and Spotify’s web player failed on Mac and Windows. Two public Widevine videos played in 1.28b on a Mac. We haven’t tried those services in that version.",
+      "**We haven’t tried Netflix itself.** A protected test video played in Zen 1.28b on a Mac. Zen said protected video didn’t work in 1.27.1b.",
       "**Chrome extensions don’t work.** Look for a Firefox version of each one you rely on before you move. Many have one, but not all.",
       "**There’s no Zen phone app.** Zen says Firefox on your phone can share bookmarks, passwords and history with Zen through a Mozilla account.",
       "**Memory and site glitches put some people off.** One user reports high memory use. Another went back to Arc because interactive sites looked wrong.",

@@ -213,13 +213,8 @@ export const univer: AppGuide = {
         {
           app: "Small list, cells copied by hand",
           cells: [
-            {
-              status: "verified",
-              text: "Paste is built in, per its code",
-              source:
-                "https://github.com/dream-num/univer/blob/dev/packages/sheets-ui/src/services/clipboard/clipboard.service.ts",
-            },
-            "We haven’t tried moving a list this way.",
+            { status: "verified", text: "Pasted into separate cells" },
+            "We pasted a small made-up list, and each value landed in its own cell.",
           ],
         },
         {

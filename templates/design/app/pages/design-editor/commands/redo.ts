@@ -72,6 +72,7 @@ import type {
 import {
   applyDuplicateStackHistoryChange,
   applyDuplicateStackHistoryChanges,
+  limitFileCreationHistory,
   MAX_DESIGN_UNDO_STACK,
   applyGeometryHistoryDiff,
   filterFileDeletionHistoryEntry,
@@ -1413,12 +1414,10 @@ export function runRedo({
     }
     const entries = redoStack.slice(batchStart);
     redoStack.splice(batchStart, entries.length);
-    fileCreationUndoStackRef.current = [
-      ...fileCreationUndoStackRef.current.slice(
-        -(MAX_DESIGN_UNDO_STACK - entries.length),
-      ),
+    fileCreationUndoStackRef.current = limitFileCreationHistory([
+      ...fileCreationUndoStackRef.current,
       ...entries,
-    ];
+    ]);
     historyOrderRef.current = [
       ...historyOrderRef.current.slice(-(MAX_DESIGN_UNDO_STACK - 1)),
       "file-created",
@@ -1531,12 +1530,10 @@ export function runRedo({
         }
         return retryEntry;
       });
-      fileCreationRedoStackRef.current = [
-        ...fileCreationRedoStackRef.current.slice(
-          -(MAX_DESIGN_UNDO_STACK - retryEntries.length),
-        ),
+      fileCreationRedoStackRef.current = limitFileCreationHistory([
+        ...fileCreationRedoStackRef.current,
         ...retryEntries,
-      ];
+      ]);
       redoOrderRef.current = [
         ...redoOrderRef.current.slice(-(MAX_DESIGN_UNDO_STACK - 1)),
         "file-created",

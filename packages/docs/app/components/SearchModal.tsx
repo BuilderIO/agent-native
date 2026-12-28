@@ -93,7 +93,7 @@ function resultHref(entry: SearchEntry) {
   return entry.sectionId ? `${entry.path}#${entry.sectionId}` : entry.path;
 }
 
-function search(query: string, index: SearchResult[]): SearchResult[] {
+export function search(query: string, index: SearchResult[]): SearchResult[] {
   if (!query.trim()) return [];
   const q = query.trim().toLowerCase();
   const words = q.split(/\s+/).filter(Boolean);
@@ -114,6 +114,8 @@ function search(query: string, index: SearchResult[]): SearchResult[] {
         if (textLower.includes(word)) score += 3;
       }
       if (keywordsLower.includes(q)) score += 35;
+      // A page that names the query as a whole keyword is the answer to it.
+      if (keywordsLower.split(",").some((k) => k.trim() === q)) score += 200;
       if (pageLower.includes(q)) score += isPageEntry ? 25 : 5;
       if (textLower.includes(q)) score += 20;
       if (sectionLower.includes(q)) score += 30;
@@ -225,7 +227,9 @@ export function SearchModal({
   const queryWords = query.toLowerCase().trim().split(/\s+/).filter(Boolean);
   const showThemeAction =
     queryWords.length === 0 ||
-    queryWords.every((word) => themeSearchTerms.includes(word));
+    queryWords.every(
+      (word) => word.length > 2 && themeSearchTerms.includes(word),
+    );
   const showSidebarAction =
     queryWords.length === 0 ||
     queryWords.every((word) => sidebarSearchTerms.includes(word));

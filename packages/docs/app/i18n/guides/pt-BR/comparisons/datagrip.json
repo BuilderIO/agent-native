@@ -189,8 +189,8 @@
       "t": "**As comparações gratuitas param na estrutura.** A edição Community pode listar diferenças entre esquemas. Comparar as linhas de duas tabelas inteiras exige Enterprise ou Ultimate."
     },
     "alt:datagrip:app:dbeaver.rev.bad[2]": {
-      "h": "80d39491d224",
-      "t": "**Uma renomeação deixa o SQL salvo para trás.** O DataGrip lista as consultas que usam uma coluna antes de você renomeá-la. Não encontramos lista equivalente no DBeaver."
+      "h": "dc95d02470b8",
+      "t": "**Renomear não atualiza o SQL salvo.** O DataGrip lista as consultas que usam uma coluna antes de renomeá-la. O DBeaver 26.3.1 não mostrou nenhuma lista assim no nosso teste com SQLite."
     },
     "alt:datagrip:app:dbeaver.rev.q[0].text": {
       "h": "2175fe278c1e",
@@ -425,16 +425,16 @@
       "t": "Para conexões, importe a pasta do projeto do DataGrip e **forneça senhas e chaves SSH separadamente**. Gerar um script para igualar esquemas ou comparar tabelas inteiras exige Enterprise ou Ultimate."
     },
     "alt:datagrip:compat.table.row[2].c[0]": {
-      "h": "8c3e12edb678",
-      "t": "Arquivos SQL abrem; conexões desconhecidas"
+      "h": "f02a9ee342da",
+      "t": "Abre arquivos SQL; não importa conexões"
     },
     "alt:datagrip:compat.table.row[2].c[1]": {
       "h": "8f19e9cb65d3",
       "t": "Comparação é Premium"
     },
     "alt:datagrip:compat.table.row[2].c[2]": {
-      "h": "ab3c65b66ab1",
-      "t": "Não verificamos se o DbGate pode importar conexões do DataGrip. Tenha à mão seus endereços de servidor, nomes de usuário e senhas."
+      "h": "96f91651caaa",
+      "t": "O DbGate não lista importação do DataGrip. Tenha à mão os endereços dos servidores, usuários e senhas."
     },
     "orig:datagrip:plans": {
       "h": "cab65bc1a2f0",

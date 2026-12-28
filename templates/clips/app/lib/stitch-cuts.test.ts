@@ -4,16 +4,23 @@ import { join } from "node:path";
 
 import { afterEach, assert, expect, it, vi } from "vitest";
 
-import { runFfmpeg } from "../../server/lib/video-remux";
+import { probeHasAudioStream, runFfmpeg } from "../../server/lib/video-remux";
 import { exportMp4, exportConcat, resetFfmpegInstance } from "./ffmpeg-export";
 
 const execute = vi.hoisted(() => vi.fn(async (_args: string[]) => 0));
+const silent = new Set<string>();
 vi.mock("@ffmpeg/ffmpeg", () => ({
   FFmpeg: class {
     load = vi.fn();
     writeFile = vi.fn();
-    readFile = () => new Uint8Array([1]);
-    deleteFile = vi.fn();
+    ffprobe = vi.fn();
+    terminate = vi.fn();
+    readFile(name: string) {
+      if (!name.endsWith(".json")) return new Uint8Array([1]);
+      const streams = [{ codec_type: "video" }];
+      if (!silent.has(name.slice(0, -5))) streams.push({ codec_type: "audio" });
+      return JSON.stringify({ streams });
+    }
     on = vi.fn();
     off = vi.fn();
     exec = execute;
@@ -24,6 +31,7 @@ vi.mock("@ffmpeg/util", () => ({
   toBlobURL: (url: string) => url,
 }));
 afterEach(() => {
+  silent.clear();
   resetFfmpegInstance();
   vi.unstubAllGlobals();
 });
@@ -160,4 +168,113 @@ it.each([
   } finally {
     await rm(dir, { recursive: true, force: true });
   }
+});
+
+async function renderAfterCuts(mode: "trim" | "silent join" | "mixed join") {
+  vi.stubGlobal("window", {});
+  const dir = await mkdtemp(join(tmpdir(), "clips-tracks-"));
+  try {
+    const video = join(dir, "silent.mp4");
+    const tone = join(dir, "tone.mp4");
+    const output = join(dir, "out.mp4");
+    await runFfmpeg(["-f", "lavfi", "-i", "color=s=16x16:r=10:d=4", video]);
+    const cuts = [{ startMs: 1000, endMs: 3000, excluded: true }];
+    const src = {
+      url: "/silent.mp4",
+      format: "mp4" as const,
+      width: 16,
+      height: 16,
+      durationMs: 4000,
+      cuts,
+    };
+    const mixed = mode === "mixed join";
+    if (mixed)
+      await runFfmpeg([
+        "-i",
+        video,
+        "-f",
+        "lavfi",
+        "-i",
+        "sine=frequency=440:duration=4",
+        "-c:v",
+        "copy",
+        tone,
+      ]);
+    silent.add("input.mp4");
+    silent.add("src0.mp4");
+    if (!mixed) silent.add("src1.mp4");
+    let hasAudio: boolean | undefined;
+    if (mode === "trim") {
+      await exportMp4(
+        {
+          id: "one",
+          videoUrl: src.url,
+          videoFormat: src.format,
+          durationMs: 4000,
+        },
+        JSON.stringify({ trims: cuts }),
+      );
+    } else {
+      const result = await exportConcat([
+        src,
+        { ...src, url: mixed ? "/tone.mp4" : src.url },
+      ]);
+      hasAudio = result.hasAudio;
+    }
+    const call = execute.mock.calls[execute.mock.calls.length - 1];
+    assert.isDefined(call);
+    const files: Record<string, string> = {
+      "input.mp4": video,
+      "src0.mp4": video,
+      "src1.mp4": mixed ? tone : video,
+      "output.mp4": output,
+      "stitched.mp4": output,
+    };
+    await runFfmpeg(call[0].map((arg) => files[arg] ?? arg));
+    const audio = await probeHasAudioStream(await readFile(output), "mp4");
+    if (!mixed) return { hasAudio, audio };
+    const raw = join(dir, "samples.raw");
+    await runFfmpeg([
+      "-i",
+      output,
+      "-ac",
+      "1",
+      "-ar",
+      "8000",
+      "-f",
+      "s16le",
+      raw,
+    ]);
+    const bytes = await readFile(raw);
+    const samples = new Int16Array(
+      bytes.buffer,
+      bytes.byteOffset,
+      bytes.length / 2,
+    );
+    return { hasAudio, audio, samples };
+  } finally {
+    await rm(dir, { recursive: true, force: true });
+  }
+}
+
+it("exports trimmed video without a sound track", async () => {
+  expect((await renderAfterCuts("trim")).audio).toBe(false);
+});
+
+it("reports a video-only join as silent", async () => {
+  expect(await renderAfterCuts("silent join")).toMatchObject({
+    hasAudio: false,
+    audio: false,
+  });
+});
+
+it("keeps the tone aligned after both sides of a mixed join are cut", async () => {
+  const { hasAudio, audio, samples } = await renderAfterCuts("mixed join");
+  expect(hasAudio).toBe(true);
+  expect(audio).toBe(true);
+  assert.isDefined(samples);
+  expect(
+    samples.findIndex((sample) => Math.abs(sample) > 500) / 8000,
+  ).toBeCloseTo(2, 1);
+  expect(samples.length / 8000).toBeCloseTo(4, 1);
 });

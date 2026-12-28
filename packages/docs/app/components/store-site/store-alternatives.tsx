@@ -696,17 +696,15 @@ function heroWindows({
     )) {
       const review = reviewMedia(page, app.id);
       const appLoop = loop(app);
-      // Keep both sides of a matched example together only for its original app.
       const pair =
         review?.original === slug && !pairedOriginal && !appLoop
-          ? review?.pairs?.windows
+          ? review.pairs?.windows
           : undefined;
       if (pair) pairedOriginal = pair[1];
       const opening = pair?.[0] ?? (review && openingWindow(review));
       const copy = Object.hasOwn(words.apps, app.id)
         ? words.apps[app.id]
         : undefined;
-      // The guide's own pictures are cleared: its gallery shows them below.
       const slides = opening ? undefined : copy?.slides;
       const first = slides?.[0];
       if (!opening && !first) continue;

@@ -153,7 +153,8 @@ export const calendar: AppGuide = {
           images: [
             {
               label: "Agent-Native Calendar running locally on a Mac",
-              detail: "19 events from Sunday, January 7 to Saturday, January 13",
+              detail:
+                "19 events from Sunday, January 7 to Saturday, January 13",
               src: "/store-preview/guides/calendar/studio-week.webp",
               width: 960,
               height: 782,

@@ -656,7 +656,6 @@ function NarrowGrades({ item: r, hidden }: { item: Listed; hidden: boolean }) {
   );
 }
 
-/** Starts the apps that have a score but no place yet. */
 function TestingHeading({ hidden }: { hidden: boolean }) {
   return (
     <tr hidden={hidden}>

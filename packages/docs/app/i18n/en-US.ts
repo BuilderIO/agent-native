@@ -266,7 +266,7 @@ const enUS = {
       "photocraft-smooth-brush": {
         task: "Draw quick curves with fewer visible corners",
         workflow:
-          "Pick a small hard brush and set Smoothing to 10%. Draw a quick loop on the photo: the curve comes out rounder, with fewer visible corners where the mouse points join. Draw a sharp corner or a Shift-click line to check the straight parts: straight segments stay straight, and a sharp corner may be slightly rounder than without the mod. Then undo the stroke. The curve also applies when Smoothing is at 0%. Pencil lines are not curved. With Spacing off or Build-up on, PhotoCraft uses its usual brush strokes.",
+          "Draw a quick curve with a small brush, then undo the stroke. Try the same path with and without Smooth brush. The bends looked rounder with the mod on.",
         alt: "In PhotoCraft, a black cursive flourish drawn quickly with a small brush across the sky of the Montara lighthouse photo. With Smooth brush the curve comes out rounder.",
         beforeAlt:
           "In PhotoCraft without Smooth brush, the same black flourish shows corners where the mouse points join.",
@@ -1253,6 +1253,8 @@ const enUS = {
       },
     },
     freeAlternative: "Free, open-source alternative to {{product}}",
+    installCount_one: "{{formatted}} install",
+    installCount_other: "{{formatted}} installs",
     terminalInstall: "Install from the terminal",
     getPaused: "Get is paused while we fix a crash with RAW photos.",
     getPausedSaving: "Get is paused while we fix saving in the Mac app.",
@@ -1286,8 +1288,77 @@ const enUS = {
         "In OCR Verify, compare the embedded text with a fresh scan. Keep the original invoice number, select the corrected total and apply the changes together.",
       hyperframes:
         "Select a caption in Narration, edit the line and choose a recording. Listen to both takes and check that the new one fits before the next cue. Apply the change to update the text and audio together.",
-      toolbarDiscussion: "Why Figma users asked for a top toolbar",
       host: "A mod for {{app}}",
+    },
+    community: {
+      all: "All",
+      official: "Official",
+      community: "Community",
+      originLabel: "Origin",
+      shelf: "Community mods",
+      appsShelf: "Community apps",
+      byCreator: "By {{creator}}",
+      revision: "Revision {{revision}}",
+      basicPassedDetail: "Basic checks passed",
+      basicFailed: "Basic checks failed",
+      basicPending: "Basic checks pending",
+      basicNotRun: "Basic checks not run",
+      aiPassed: "AI found no obvious security issues in the code.",
+      aiFailed: "Agent-Native AI scan found problems",
+      aiPending: "Agent-Native AI scan pending",
+      securityChecks: "Security checks",
+      loadingChanges: "Loading changes…",
+      changesError: "Couldn’t load the changes.",
+      viewChanges: "View code changes",
+      howChecksBody:
+        "Checks can miss harmful code. A mod can use the same files, accounts and tools as its app. Removing it cannot undo actions it already took.",
+      t3Access:
+        "This mod can access your chats, files and agent tools in T3 Code.",
+      accessTitle: "What can this code do?",
+      accessDescription:
+        "Community code can change any part of the app. It could read your files, run commands or send data over the internet.",
+      hostWarning:
+        "Only install if you trust {{creator}}. This code hasn’t been independently reviewed.",
+      hostWarningAccess: "This mod can use {{access}} in {{app}}.",
+      loading: "Loading community mods…",
+      appsLoading: "Loading community apps…",
+      loadError:
+        "Community mods aren’t loading right now. Official mods still work.",
+      loadErrorTitle: "Community mods aren’t loading",
+      empty: "No community mods are listed right now.",
+      appsLoadErrorTitle: "Community apps aren’t loading",
+      appsLoadError:
+        "Community apps aren’t loading right now. Official apps still work.",
+      appsEmpty: "No community apps are listed right now.",
+      retry: "Try again",
+      share: "Copy link",
+      copied: "Link copied",
+      copyFailed: "Copy the link from your address bar.",
+      inspect: "Inspect in the terminal",
+      homepage: "Creator homepage",
+      source: "View source on GitHub",
+    },
+    report: {
+      button: "Report",
+      title: "Report this mod",
+      appTitle: "Report this app",
+      body: "Tell us what happened with {{name}}.",
+      reasonLabel: "What’s wrong?",
+      reasonPlaceholder: "Describe the problem with this revision.",
+      reasonHint: "Leave out passwords and private details.",
+      send: "Send report",
+      sending: "Sending…",
+      cancel: "Cancel",
+      done: "Done",
+      sentTitle: "Thanks for reporting",
+      sentBody:
+        "We’ll review this revision. Reporting doesn’t change your installed copy; remove the mod in Agent-Native if you don’t want to keep it.",
+      appSentBody:
+        "We’ll look into this report. Your installed copy stays on your computer until you remove it.",
+      error:
+        "We couldn’t send the report. Your text is still here; try again in a moment.",
+      limit:
+        "Too many reports right now. Your text is still here; try again later.",
     },
     storeName: "Apps & Mods",
     discover: "Discover",
@@ -1987,6 +2058,10 @@ const enUS = {
     },
   },
   homepage: {
+    apps: {
+      title: "Apps built with Agent-Native",
+      compare: "Compare with Next.js, Remix and Astro",
+    },
     hero: {
       title: "The framework for apps that adapt to every user",
       bodyLine1: "People can make any part of your app their own with mods.",
@@ -4135,12 +4210,10 @@ const enUS = {
   nav: {
     mods: "Mods",
     cli: "CLI",
-    customFrontend: "Custom frontend",
     legacyApps: "Legacy apps",
     headlessApps: "Headless apps",
     modStart: "Quickstart",
-    modInstall: "Clone and launch apps",
-    modStack: "Find and stack mods",
+    modManage: "Manage apps and mods",
     modPublish: "Create and publish mods",
     modReference: "CLI reference",
     overview: "Overview",
@@ -4292,7 +4365,7 @@ const enUS = {
     workspaceGovernance: "Workspace Governance",
     recurringJobs: "Recurring Jobs",
     automations: "Automations",
-    modYourApp: "Mod your own app",
+    compareFrameworks: "Compare frameworks",
     dataPrograms: "Data Programs",
     multiAppWorkspaces: "Multi-App Workspaces",
     onboardingApiKeys: "Onboarding & API Keys",
@@ -4352,6 +4425,7 @@ const enUS = {
     planAutomations: "Events & Automations",
     planLocalAndDesktop: "Local Files & Desktop",
     planDevelopers: "Developer Guide",
+    appSkills: "App skills",
     turnIntoApp: "Turn Into App",
     prVisualRecap: "PR Visual Recap",
     planPluginMarketplace: "Plan Plugin & Marketplace",
@@ -4439,6 +4513,9 @@ const enUS = {
     use: "Use",
     appsTitle: "Free, infinitely customizable apps.",
     appsBody: "Sketch a design, edit photos, write code or browse the web.",
+    benchmarksBody:
+      "Not sure which to pick? Benchmark and compare open source apps here.",
+    benchmarksLink: "See the benchmarks",
     subscriptionTitle: "Use your existing subscription",
     subscriptionBody:
       "Use your ChatGPT plan with Codex or your Claude plan with Claude Code. Agent-Native also works with Antigravity, Muse Code, Grok Build, OpenCode, and more.",
@@ -4600,12 +4677,16 @@ type PluralKey =
   `${string}_${"zero" | "one" | "two" | "few" | "many" | "other"}`;
 
 /** Locales supply only the plural categories their language uses. */
-export type PluralLocaleMessages = Omit<typeof enUS, "siteContent"> & {
-  siteContent: {
-    [K in keyof typeof enUS.siteContent as K extends PluralKey
-      ? never
-      : K]: (typeof enUS.siteContent)[K];
-  } & Record<PluralKey, string>;
+type LocalizedPlurals<T> = {
+  [K in keyof T as K extends PluralKey ? never : K]: T[K];
+} & Record<PluralKey, string>;
+
+export type PluralLocaleMessages = Omit<
+  typeof enUS,
+  "siteContent" | "store"
+> & {
+  siteContent: LocalizedPlurals<typeof enUS.siteContent>;
+  store: typeof enUS.store & Record<PluralKey, string>;
 };
 
 export default enUS;

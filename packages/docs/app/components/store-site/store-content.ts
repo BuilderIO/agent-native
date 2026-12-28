@@ -1060,8 +1060,8 @@ const guideShots: Partial<Record<string, readonly Screenshot[]>> = {
   compositor: [
     {
       src: "/store-preview/samples/riviera-compositor.webp",
-      width: 1300,
-      height: 816,
+      width: 1440,
+      height: 960,
     },
     {
       src: "/store-preview/samples/lake-compositor.webp",
@@ -1288,10 +1288,7 @@ export function supportsLargeCards(appId: string) {
 }
 
 // Keep the package pinned for existing installs, but stop offering it on the site and in Desktop.
-export const withdrawnMods = new Set([
-  "photocraft-smooth-brush",
-  "figcraft-explode-layers",
-]);
+export const withdrawnMods = new Set(["figcraft-explode-layers"]);
 
 // Only Get and mod installs pause while a fix is on its way. Cards, pages and pictures
 // stay. Remove an ID once a Desktop release installs the fixed version.

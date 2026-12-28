@@ -409,24 +409,24 @@
       "t": "TablePlus 가져오기가 나열되어 있지 않음"
     },
     "alt:tableplus:compat.table.row[0].c[1]": {
-      "h": "7cc295762a9c",
-      "t": "여기서는 확인하지 않음"
+      "h": "59c11a68e9ea",
+      "t": "TablePlus 쿼리 가져오기 안내 없음"
     },
     "alt:tableplus:compat.table.row[0].c[2]": {
       "h": "88936f44ef72",
       "t": "연결을 다시 설정하거나 CSV에서 세부정보를 가져오세요."
     },
     "alt:tableplus:compat.table.row[1].c[0]": {
-      "h": "7cc295762a9c",
-      "t": "여기서는 확인하지 않음"
+      "h": "92b7cdebbaa1",
+      "t": "TablePlus 가져오기 안내 없음"
     },
     "alt:tableplus:compat.table.row[1].c[1]": {
-      "h": "7cc295762a9c",
-      "t": "여기서는 확인하지 않음"
+      "h": "92b7cdebbaa1",
+      "t": "TablePlus 가져오기 안내 없음"
     },
     "alt:tableplus:compat.table.row[1].c[2]": {
-      "h": "19baeeb0e36e",
-      "t": "DbGate에서 둘 중 어느 쪽이든 가져올 수 있는지 확인하지 않았으므로 **다시 설정할 시간을 확보하세요.**"
+      "h": "38e6860a2de8",
+      "t": "DbGate는 TablePlus 가져오기를 안내하지 않으므로 **둘 다 다시 설정할 시간을 잡으세요**."
     },
     "alt:tableplus:cred[0].text": {
       "h": "4cb990cdb5df",

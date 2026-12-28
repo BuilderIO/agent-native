@@ -477,8 +477,8 @@
       "t": "不存 Figma 檔案"
     },
     "alt:figma:compat.table.row[2].c[1]": {
-      "h": "7fe07e5c9efd",
-      "t": "畫面連結，未測試"
+      "h": "fced4aeeb424",
+      "t": "畫面連結無法運作"
     },
     "alt:figma:compat.table.row[2].c[2]": {
       "h": "ad99e2d3039d",
@@ -825,8 +825,8 @@
       "t": "僅檢視 · 在同一台 Mac 上進行三輪測試 · 2026 年 12 月 27 日"
     },
     "cmp:figma:add[0].summary": {
-      "h": "7bb0a12614ee",
-      "t": "FigCraft 開啟同一份 59 頁的設計用了 1.92 秒，Figma 則用了 4.80 秒。Figma 是在未登入的狀態下於其線上 Community 預覽中執行，因此開啟時間包含網路等待時間。FigCraft 則是在測試用的 Mac 本身執行。此評分僅針對檢視。"
+      "h": "5413790fe7c0",
+      "t": "FigCraft 開啟同一份 59 頁的設計用了 1.92 秒，Figma 則用了 4.80 秒。Figma 是在未登入的狀態下於其線上 Community 預覽中執行，因此開啟時間包含網路等待時間。FigCraft 則是在測試用的 Mac 本身執行。此評分僅針對檢視。\n\n登入後的編輯（不評分）：在 M2 Pro 晶片的 Mac mini 上，用鍵盤移動畫框七次，Figma 較快（2.71 秒，FigCraft 為 4.96 秒）。縮放七次兩者相當（2.36 秒和 2.43 秒）。開啟已儲存的設計，FigCraft 花 0.66 秒，Figma 花 2.41 秒，部分原因是 FigCraft 的檔案就在 Mac 上且編輯器已載入，而 Figma 需從雲端載入。"
     },
     "cmp:figma:add[0].method": {
       "h": "7cf2d4129ffa",

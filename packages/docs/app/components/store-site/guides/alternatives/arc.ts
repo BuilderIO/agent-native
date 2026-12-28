@@ -120,7 +120,7 @@ export const arcAlternatives: AlternativesGuide = {
         ],
         bad: [
           "**Your Chrome extensions stay behind.** Many have a Firefox version, but not all. One person who moved and stayed says the extensions are sometimes worse.",
-          "**Netflix, Disney+, Prime Video and Spotify’s web player were unavailable on Mac and Windows in Zen 1.27.1b.** Two public Widevine videos played on a Mac in 1.28b, but we haven’t tried those services in that version.",
+          "**We haven’t tried Netflix itself in Zen.** A protected test video played in 1.28b on a Mac. Zen said protected video didn’t work in 1.27.1b.",
           "**Interactive sites looked wrong in Zen for one person who went back to Arc, and Zen sometimes uses up memory for another.**",
         ],
         quotes: [
@@ -297,8 +297,16 @@ export const arcAlternatives: AlternativesGuide = {
         {
           app: "Zen",
           cells: [
-            { status: "unknown", text: "Described by Zen, not tried" },
-            { status: "unknown", text: "In its import code, not tried" },
+            {
+              status: "verified",
+              text: "Zen lists the import",
+              source: "https://zen-browser.app/release-notes/",
+            },
+            {
+              status: "verified",
+              text: "In Zen’s import code",
+              source: "https://zen-browser.app/release-notes/",
+            },
             "Zen’s release notes and code describe importing spaces, pinned tabs, folders and tab names. **Unpinned tabs are skipped**, and Arc’s list of links covers them.",
           ],
         },
@@ -306,7 +314,12 @@ export const arcAlternatives: AlternativesGuide = {
           app: "Brave",
           cells: [
             { status: "missing", text: "Spaces aren’t imported" },
-            { status: "unknown", text: "Not confirmed" },
+            {
+              status: "missing",
+              text: "No Arc import in its code",
+              source:
+                "https://github.com/brave/brave-core/blob/v1.101.67/common/importer/chrome_importer_utils.cc#L134-L266",
+            },
             "Open the pages you need from Arc’s list of links and put them into tab groups yourself. **The list leaves passwords out.** You can install your Chrome extensions again from the same store.",
           ],
         },

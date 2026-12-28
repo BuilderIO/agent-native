@@ -1,68 +1,40 @@
 ---
-title: "Mod CLI"
-description: "يطبّق الأمر an-mod التعديلات على نسخة محلية من التطبيق. يضيف هذا المثال Paste table إلى Excalidraw ويوضح كيفية التراجع عن ذلك."
+title: "البدء السريع مع CLI"
+description: "أضف Mod إلى تطبيق مفتوح المصدر من الطرفية بأمر واحد."
 ---
 
-# Mod CLI {#mod-cli}
+# البدء السريع مع CLI {#mod-cli}
 
-إذا كنت تستخدم Claude Code أو Codex أو وكيل برمجة آخر، فابدأ بـ[المهارات](/docs/skills/) وتخطَّ هذه الصفحة. تنفّذ المهارات أداة سطر الأوامر هذه نيابةً عنك.
+أضف Mod إلى تطبيق مفتوح المصدر من الطرفية. تستخدم وكيل برمجة؟ تشغّل [Skills](/docs/skills/) هذا عنك.
 
-استخدم `an-mod` مباشرةً في البرامج النصية أو لتنفيذ كل خطوة بنفسك. لا تحتاج إلى Agent-Native Desktop أو إلى حساب.
+تحتاج إلى [Node.js](https://nodejs.org/) 22.18 أو أحدث و[Git](https://git-scm.com/) مضبوطاً باسمك وبريدك.
 
-## إعداد واجهة سطر الأوامر {#setup}
-
-تحتاج إلى Node.js بالإصدار 22.18 أو أحدث وnpm وGit. تحقّق من أدواتك وهويتك في Git من داخل مجلد فارغ.
+## أضف Mod وافتح التطبيق {#paste-table}
 
 ```bash
-node --version
-git --version
-git var GIT_AUTHOR_IDENT
-npx an-mod@latest --help
+npx an-mod@latest excalidraw excalidraw-paste-table
 ```
 
-إذا تعذّر على Git تحديد هويتك، [اضبط اسمك وبريدك الإلكتروني](https://git-scm.com/book/en/v2/Getting-Started-First-Time-Git-Setup). راجع [متطلبات Excalidraw](/docs/mod-cli-install/#launch) لمنصتك.
+اضغط **Enter** لتثبيت نسخة جديدة. يفتح متصفحك Excalidraw مع Mod. لتتمكن من إيقافه بـ **Ctrl+C**، أضف `--foreground`.
 
-## تطبيق تعديل خطوة بخطوة {#paste-table}
+![جدول ملصق على لوحة Excalidraw عن رحلة على ساحل أوريغون.](/store-preview/mods/excalidraw-paste-table-result.webp)
 
-يحوّل [Paste table](/apps/mods/excalidraw-paste-table/) الخلايا المنسوخة إلى جدول قابل للتحرير. راجع أولًا [شيفرة Excalidraw المصدرية](https://github.com/excalidraw/excalidraw). ينزّل التثبيت التبعيات، وعند فتح التطبيق تعمل برامجه النصية.
+## ابحث عن Mod آخر {#find}
 
 ```bash
-npx an-mod@latest install excalidraw
-npx an-mod@latest find "paste table"
-npx an-mod@latest add excalidraw-paste-table --plan
+npx an-mod@latest find "dark mode"
 ```
 
-ابحث عن `excalidraw-paste-table` الذي يحمل العلامة `(source)`. قبل تطبيقه، تحقّق من `target` في الخطة (القيمة الافتراضية `~/.agent-native/apps/excalidraw`) ومن الملفات في `steps`.
+## أزِله {#remove}
 
 ```bash
-npx an-mod@latest add excalidraw-paste-table
-npx an-mod@latest status --repo excalidraw
-npx an-mod@latest open excalidraw --foreground
+npx an-mod@latest remove excalidraw-paste-table --repo excalidraw
 ```
 
-ابحث عن `excalidraw-paste-table` ضمن `mods`. اترك الطرفية مفتوحة. إذا لم يفتح المتصفح، فاتبع الرابط بجوار **Local** في الطرفية.
-
-انسخ السطرين والصقهما على لوحة الرسم واختر **Table**. انقر نقرًا مزدوجًا على الخلية التي تحتوي على **Lee**، واضغط على **Enter** واكتب اسمًا آخر.
-
-```text
-Name,Team
-Lee,Blue
-```
-
-أوقف التطبيق باستخدام **Ctrl+C** ثم تراجع عن آخر تغيير.
-
-```bash
-npx an-mod@latest rollback --repo excalidraw
-npx an-mod@latest status --repo excalidraw
-```
-
-في النسخة الجديدة، يصبح `mods` فارغًا الآن. للاحتفاظ بالتغييرات اللاحقة، [أزل Paste table وحده](/docs/mod-cli-stack/#undo).
+للمزيد، راجع [إدارة التطبيقات وMods](/docs/mod-cli-manage/) أو [مرجع CLI](/docs/mod-cli-reference/).
 
 ## عند حدوث مشكلة {#if-something-goes-wrong}
 
-- `Already installed. Use open excalidraw or specify a different --dir.` تحقّق من المسار باستخدام `npx an-mod@latest list --apps`. تخطَّ التثبيت لإعادة استخدام النسخة.
-- `Cannot read properties of undefined (reading 'endsWith')` إصدار Node.js لديك قديم جدًا. ثبّت الإصدار 22.18 أو أحدث.
-- `Already installed: excalidraw-paste-table` تخطَّ أمرَي `add` وانتقل مباشرةً إلى `status` و`open`.
-- `Nothing to roll back` استخدم `status --repo excalidraw` للتحقق من اختيار النسخة الصحيحة ومعرفة التعديلات المثبّتة فيها.
-
-يشرح [مرجع واجهة سطر الأوامر](/docs/mod-cli-reference/) كيفية اختصار الخطوات في أمر واحد ويعرض الخيارات ورموز الخروج.
+- `an-mod requires Node.js 22.18.0 or newer.` حدّث Node.js ثم شغّل الأمر من جديد.
+- تحتاج بعض التطبيقات إلى أدوات إضافية. يحتاج Ghostty إلى Xcode وZig، ويحتاج PhotoCraft إلى Rust.
+- على Windows، يحتاج Excalidraw أيضاً إلى Node.js 22 وYarn 1.22.22.

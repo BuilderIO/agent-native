@@ -57,7 +57,7 @@ export function StoreScreenshot({
   );
 }
 
-/** Width over height of the picture on a card, the shape of most captures. */
+/** Width over height of the tallest picture on a card, the shape of most captures. */
 const frameRatio = 1.6;
 const heroSizes = "(min-width: 1280px) 730px, (min-width: 480px) 58vw, 90vw";
 export const cardSizes =
@@ -140,7 +140,9 @@ export function FeatureCard({
   dimensions,
   eager = false,
   hero = false,
+  compact = false,
   note,
+  grade,
   action,
 }: {
   to: string;
@@ -155,8 +157,11 @@ export function FeatureCard({
   dimensions?: { width: number; height: number };
   eager?: boolean;
   hero?: boolean;
+  compact?: boolean;
   /** A line about the picture, such as its credit. */
   note?: { text: string; href?: string } | undefined;
+  /** Across from the name. */
+  grade?: ReactNode;
   action: string;
 }) {
   // A playback button or a credit's link can't sit inside a link, so a card
@@ -173,13 +178,11 @@ export function FeatureCard({
   ) : (
     name
   );
+  const shape = video ?? dimensions;
+  const ratio = shape ? shape.width / shape.height : frameRatio;
+  const tall = ratio < frameRatio;
   const clip = video && image && (
-    <div
-      className="rounded-[inherit]"
-      style={{
-        width: `min(100%, ${((video.width / video.height) * 100) / frameRatio}%)`,
-      }}
-    >
+    <div className="w-full rounded-[inherit]">
       <StoreVideo
         clip={video}
         poster={image}
@@ -187,7 +190,7 @@ export function FeatureCard({
         tile
         hero={eager}
         zoom={false}
-        sizes={hero ? heroSizes : cardSizes}
+        sizes={compact ? "160px" : hero ? heroSizes : cardSizes}
       />
     </div>
   );
@@ -195,21 +198,24 @@ export function FeatureCard({
     <StoreScreenshot
       hero={eager}
       fetchPriority={hero && eager ? "high" : undefined}
-      sizes={hero ? heroSizes : cardSizes}
+      sizes={compact ? "160px" : hero ? heroSizes : cardSizes}
       src={image}
       width={dimensions?.width}
       height={dimensions?.height}
       alt={imageAlt}
-      className={`absolute inset-0 size-full rounded-[inherit] object-contain ${hero ? "" : "object-bottom"}`}
+      className={`absolute inset-0 size-full rounded-[inherit] ${tall ? "object-cover object-top" : "object-contain object-top"}`}
     />
   );
   const headingBlock = (
     <>
-      <h3
-        className={`m-0 font-bold leading-[1.1] tracking-[-0.035em] [overflow-wrap:anywhere] [&:lang(ja)]:[word-break:auto-phrase] ${hero ? "text-[clamp(20px,3.4cqw,40px)]" : "text-[clamp(20px,4.6cqw,28px)]"}`}
-      >
-        {title}
-      </h3>
+      <div className="flex items-baseline justify-between gap-3 self-stretch">
+        <h3
+          className={`m-0 min-w-0 font-bold leading-[1.1] tracking-[-0.035em] [overflow-wrap:anywhere] [&:lang(ja)]:[word-break:auto-phrase] ${hero ? "text-[clamp(20px,3.4cqw,40px)]" : "text-[clamp(18px,3.6cqw,22px)]"}`}
+        >
+          {title}
+        </h3>
+        {grade}
+      </div>
       <p className="m-0 text-pretty text-base leading-snug text-[var(--b-text-secondary)] [&:lang(ja)]:[word-break:auto-phrase] [&:lang(ja)]:[overflow-wrap:anywhere]">
         {stripHighlights(summary)}
       </p>
@@ -218,6 +224,8 @@ export function FeatureCard({
           {note.href ? (
             <a
               href={note.href}
+              target="_blank"
+              rel="noreferrer"
               className="relative z-20 text-inherit underline underline-offset-4"
             >
               {note.text}
@@ -229,24 +237,46 @@ export function FeatureCard({
       )}
     </>
   );
-  // Every picture sits whole in the same frame, so the cards in a row match.
-  // Wide ones rest on the text below them. The hero's text is beside it.
-  const content = (
-    <div className={hero ? "store-hero" : "flex h-full flex-col"}>
+  // Every picture spans the card from its top edge. Tall ones lose their bottom
+  // edge, and wide ones leave a little space below, so pictures, names and
+  // text line up across a row. The hero's text is beside its picture, on one surface.
+  const content = compact ? (
+    <div className="store-review-row flex items-center gap-4 py-5">
+      <div className="flex min-w-0 flex-1 items-center gap-4">
+        {icon}
+        <div className="flex min-w-0 flex-1 flex-col gap-1.5">
+          {headingBlock}
+        </div>
+      </div>
       {image && (
         <div
-          className={`relative grid shrink-0 justify-items-center ${hero ? "store-hero-picture items-center" : "items-end rounded-t-2xl"} ${video ? "pointer-events-none" : ""}`}
+          className="relative hidden w-40 shrink-0 overflow-hidden rounded-lg sm:block"
           style={{ aspectRatio: frameRatio }}
         >
           {clip}
           {still}
         </div>
       )}
+      <CardAction>{action}</CardAction>
+    </div>
+  ) : (
+    <div className={hero ? "store-hero store-poster" : "flex h-full flex-col"}>
+      {image && (
+        <div
+          className={`relative grid shrink-0 overflow-hidden ${hero ? "store-hero-picture" : "rounded-t-2xl bg-[var(--b-bg-raised)] shadow-[inset_1px_0_var(--b-border-subtle),inset_-1px_0_var(--b-border-subtle)]"} items-start ${video ? "pointer-events-none" : ""}`}
+          style={{
+            aspectRatio: hero ? Math.max(ratio, frameRatio) : frameRatio,
+          }}
+        >
+          {clip}
+          {still}
+        </div>
+      )}
       <div
-        className={`store-poster flex flex-1 flex-col items-start gap-2.5 ${hero ? "store-hero-text" : `${image ? "rounded-b-2xl border-t-0!" : "rounded-2xl"} p-5 pt-6 @min-[480px]:flex-row @min-[480px]:items-center @min-[480px]:gap-4`}`}
+        className={`flex flex-1 flex-col items-start gap-2.5 ${hero ? "store-hero-text" : `store-poster ${image ? "rounded-b-2xl border-t-0!" : "rounded-2xl"} p-5 pt-6 @min-[480px]:flex-row @min-[480px]:gap-4`}`}
       >
         <div
-          className={`flex min-w-0 items-center gap-3 self-stretch ${hero ? "store-hero-heading" : "@min-[480px]:flex-1"}`}
+          className={`flex min-w-0 gap-3 self-stretch ${hero ? "store-hero-heading items-center" : "items-start @min-[480px]:flex-1"}`}
         >
           {icon}
           <div className="flex min-w-0 flex-1 flex-col items-start gap-1.5">

@@ -266,7 +266,7 @@ const deDE = {
       "photocraft-smooth-brush": {
         task: "Schnelle Kurven mit weniger sichtbaren Ecken zeichnen",
         workflow:
-          "Nimm einen kleinen harten Pinsel und stelle Glätten auf 10 %. Zeichne eine schnelle Schleife auf dem Foto: Die Kurve wird runder und zeigt weniger Ecken. Zeichne eine scharfe Ecke oder eine Linie mit Umschalt-Klick, um die geraden Teile zu prüfen: Gerade Abschnitte bleiben gerade, und eine scharfe Ecke kann etwas runder sein als ohne die Mod. Mache den Strich dann rückgängig. Die Kurve gilt auch, wenn Glätten auf 0 % steht. Bleistiftlinien werden nicht gekrümmt. Wenn du den Abstand ausschaltest oder den Farbaufbau einschaltest, malt PhotoCraft wie gewohnt.",
+          "Zeichne mit einem kleinen Pinsel eine schnelle Kurve und mache den Strich rückgängig. Probiere denselben Verlauf mit und ohne Smooth brush aus. Mit der Mod wirkten die Bögen runder.",
         alt: "In PhotoCraft ein schwarzer, kursiver Schwung, der schnell mit einem kleinen Pinsel über den Himmel des Montara-Leuchtturmfotos gezeichnet wurde. Mit Smooth brush wird die Kurve runder.",
         beforeAlt:
           "In PhotoCraft ohne Smooth brush zeigt derselbe schwarze Schwung Ecken an den Verbindungsstellen der Mauspositionen.",
@@ -1270,6 +1270,8 @@ const deDE = {
       },
     },
     freeAlternative: "Kostenlose Open-Source-Alternative zu {{product}}",
+    installCount_one: "{{formatted}} Installation",
+    installCount_other: "{{formatted}} Installationen",
     terminalInstall: "Über das Terminal installieren",
     getPaused:
       "Der Download ist pausiert, bis wir einen Absturz bei RAW-Fotos behoben haben.",
@@ -1306,9 +1308,78 @@ const deDE = {
         "Vergleiche in OCR Verify den eingebetteten Text mit einem neuen Scan. Behalte die Rechnungsnummer, wähle den korrigierten Gesamtbetrag und übernimm die Änderungen.",
       hyperframes:
         "Wähle in „Narration“ einen Untertitel aus, bearbeite die Zeile und wähle eine Aufnahme. Hör dir beide Aufnahmen an und prüfe, ob die neue vor dem nächsten Einsatz endet. Übernimm die Änderung, um Text und Ton zusammen zu aktualisieren.",
-      toolbarDiscussion:
-        "Warum sich Figma-Nutzer eine Werkzeugleiste am oberen Rand wünschen",
       host: "Eine Mod für {{app}}",
+    },
+    community: {
+      all: "Alle",
+      official: "Offiziell",
+      community: "Community",
+      originLabel: "Herkunft",
+      shelf: "Community-Mods",
+      appsShelf: "Community-Apps",
+      byCreator: "Von {{creator}}",
+      revision: "Revision {{revision}}",
+      basicPassedDetail: "Grundprüfung bestanden",
+      basicFailed: "Grundprüfungen fehlgeschlagen",
+      basicPending: "Grundprüfungen ausstehend",
+      basicNotRun: "Grundprüfungen nicht ausgeführt",
+      aiPassed:
+        "Die KI hat im Code keine offensichtlichen Sicherheitsprobleme gefunden.",
+      aiFailed: "KI-Scan von Agent-Native fand Probleme",
+      aiPending: "KI-Scan von Agent-Native ausstehend",
+      securityChecks: "Sicherheitsprüfungen",
+      loadingChanges: "Änderungen werden geladen…",
+      changesError: "Die Änderungen konnten nicht geladen werden.",
+      viewChanges: "Codeänderungen ansehen",
+      howChecksBody:
+        "Prüfungen können schädlichen Code übersehen. Ein Mod kann dieselben Dateien, Konten und Werkzeuge wie die App nutzen. Entfernen macht frühere Aktionen nicht rückgängig.",
+      t3Access:
+        "Dieser Mod kann in T3 Code auf deine Chats, Dateien und Agentenwerkzeuge zugreifen.",
+      accessTitle: "Was kann dieser Code tun?",
+      accessDescription:
+        "Community-Code kann jeden Teil der App verändern. Er könnte deine Dateien lesen, Befehle ausführen oder Daten über das Internet senden.",
+      hostWarning:
+        "Installiere diesen Code nur, wenn du {{creator}} vertraust. Er wurde nicht unabhängig geprüft.",
+      hostWarningAccess: "Dieser Mod kann in {{app}} auf {{access}} zugreifen.",
+      loading: "Community-Mods werden geladen…",
+      appsLoading: "Community-Apps werden geladen…",
+      loadError:
+        "Community-Mods werden gerade nicht geladen. Offizielle Mods funktionieren weiterhin.",
+      loadErrorTitle: "Community-Mods werden nicht geladen",
+      empty: "Gerade sind keine Community-Mods gelistet.",
+      appsLoadErrorTitle: "Community-Apps werden nicht geladen",
+      appsLoadError:
+        "Community-Apps werden gerade nicht geladen. Offizielle Apps funktionieren weiterhin.",
+      appsEmpty: "Gerade sind keine Community-Apps gelistet.",
+      retry: "Erneut versuchen",
+      share: "Link kopieren",
+      copied: "Link kopiert",
+      copyFailed: "Kopiere den Link aus deiner Adressleiste.",
+      inspect: "Im Terminal prüfen",
+      homepage: "Homepage des Erstellers",
+      source: "Quellcode auf GitHub ansehen",
+    },
+    report: {
+      button: "Melden",
+      title: "Diesen Mod melden",
+      appTitle: "Diese App melden",
+      body: "Was ist mit {{name}} passiert?",
+      reasonLabel: "Was ist falsch?",
+      reasonPlaceholder: "Beschreibe das Problem mit dieser Revision.",
+      reasonHint: "Lass Passwörter und private Angaben weg.",
+      send: "Bericht senden",
+      sending: "Wird gesendet…",
+      cancel: "Abbrechen",
+      done: "Fertig",
+      sentTitle: "Danke für die Meldung",
+      sentBody:
+        "Wir prüfen diese Revision. Deine installierte Kopie ändert sich dadurch nicht; entferne den Mod in Agent-Native, wenn du ihn nicht behalten willst.",
+      appSentBody:
+        "Wir schauen uns diese Meldung an. Deine installierte Kopie bleibt auf deinem Computer, bis du sie entfernst.",
+      error:
+        "Der Bericht konnte nicht gesendet werden. Dein Text ist noch da; versuch es gleich erneut.",
+      limit:
+        "Gerade zu viele Berichte. Dein Text ist noch da; versuch es später erneut.",
     },
     storeName: "Apps & Mods",
     discover: "Entdecken",
@@ -2040,6 +2111,10 @@ const deDE = {
     viewAllApps: "Alle Apps anzeigen",
   },
   homepage: {
+    apps: {
+      title: "Mit Agent-Native gebaute Apps",
+      compare: "Vergleich mit Next.js, Remix und Astro",
+    },
     hero: {
       title: "Das Framework für Apps, die sich jedem Nutzer anpassen",
       bodyLine1:
@@ -4230,12 +4305,10 @@ const deDE = {
   nav: {
     mods: "Mods",
     cli: "CLI",
-    customFrontend: "Eigene Oberfläche",
     legacyApps: "Alte Apps",
     headlessApps: "Apps ohne Oberfläche",
     modStart: "Schnellstart",
-    modInstall: "Apps klonen und starten",
-    modStack: "Mods finden und kombinieren",
+    modManage: "Apps und Mods verwalten",
     modPublish: "Mods erstellen und veröffentlichen",
     modReference: "CLI-Referenz",
     overview: "Überblick",
@@ -4387,7 +4460,7 @@ const deDE = {
     workspaceGovernance: "Workspace-Governance",
     recurringJobs: "Wiederkehrende Jobs",
     automations: "Automatisierungen",
-    modYourApp: "Eigene App modden",
+    compareFrameworks: "Frameworks vergleichen",
     dataPrograms: "Datenprogramme",
     multiAppWorkspaces: "Multi-App-Workspaces",
     onboardingApiKeys: "Onboarding und API-Schlüssel",
@@ -4444,6 +4517,7 @@ const deDE = {
     planAutomations: "Ereignisse und Automatisierungen",
     planLocalAndDesktop: "Lokale Dateien und Desktop",
     planDevelopers: "Entwicklerhandbuch",
+    appSkills: "App-Skills",
     turnIntoApp: "In App umwandeln",
     prVisualRecap: "Visuelle PR-Zusammenfassung",
     planPluginMarketplace: "Plan-Plugin und Marketplace",
@@ -4532,6 +4606,9 @@ const deDE = {
     appsTitle: "Kostenlose, unbegrenzt anpassbare Apps.",
     appsBody:
       "Skizziere einen Entwurf, bearbeite Fotos, schreibe Code oder surfe im Web.",
+    benchmarksBody:
+      "Noch unentschlossen? Hier kannst du Open-Source-Apps testen und vergleichen.",
+    benchmarksLink: "Zu den Benchmarks",
     subscriptionTitle: "Nutze dein bestehendes Abo",
     subscriptionBody:
       "Nutze dein ChatGPT-Abo mit Codex oder dein Claude-Abo mit Claude Code. Agent-Native unterstützt auch Antigravity, Muse Code, Grok Build, OpenCode und weitere Tools.",

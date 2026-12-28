@@ -244,10 +244,40 @@ const curatedExtraApps = (t3Id: string, t3Name: string) =>
       "Write sheet music, arrange full scores and audition parts on an Apple silicon Mac.",
     ],
     [
+      "anarlog",
+      "Anarlog",
+      "Audio",
+      "Transcribe recordings with Apple Speech and summarize meetings with Apple Intelligence on macOS 26 or later.",
+    ],
+    [
+      "hex",
+      "Hex",
+      "Audio",
+      "Dictate offline on an Apple silicon Mac with macOS 15 or later.",
+    ],
+    [
+      "meetily",
+      "Meetily Community",
+      "Audio",
+      "Transcribe a meeting recording and request a local summary on an Apple silicon Mac.",
+    ],
+    [
+      "openwhispr",
+      "OpenWhispr",
+      "Audio",
+      "Dictate or transcribe audio files locally on an Apple silicon Mac.",
+    ],
+    [
       "helio",
       "Helio",
       "Audio",
       "Sketch melodies and arrange music in a piano roll sequencer on an Apple silicon Mac.",
+    ],
+    [
+      "handy",
+      "Handy",
+      "Audio",
+      "Dictate into any text field with speech recognition on your Mac.",
     ],
     [
       "audacity",

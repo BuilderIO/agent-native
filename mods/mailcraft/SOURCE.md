@@ -2,7 +2,7 @@
 
 The MailCraft web editor built with this base patch is a modified build of the
 open-source [MailCraft](https://github.com/UCSLabs/mailcraft) mail client
-(`v0.17.1`, commit `6fb3439400eccf50ff2627dd4f4383fc1e433c46`).
+(`v0.19.0`, commit `04be4d35179ec6f015729dfd952b5d5ad43f08c3`).
 
 MailCraft is dual-licensed under the MIT License or the Apache License, Version
 2.0 (`MIT OR Apache-2.0`). The local patch in this folder is licensed under
@@ -10,8 +10,8 @@ MailCraft is dual-licensed under the MIT License or the Apache License, Version
 `NOTICE`, `ATTRIBUTION.md`, and the `craft-fonts` notices.
 
 - Upstream app: https://github.com/UCSLabs/mailcraft
-- Pinned release: `v0.17.1`
-- Pinned revision: `6fb3439400eccf50ff2627dd4f4383fc1e433c46`
+- Pinned release: `v0.19.0`
+- Pinned revision: `04be4d35179ec6f015729dfd952b5d5ad43f08c3`
 - Base patch: `001-save-mailbox-web.patch`
 
 ## What `001-save-mailbox-web.patch` changes

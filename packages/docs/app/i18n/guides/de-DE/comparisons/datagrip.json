@@ -189,8 +189,8 @@
       "t": "**Kostenlose Vergleiche enden bei der Struktur.** Community kann Unterschiede zwischen Schemas auflisten. Für den Vergleich der Zeilen in zwei ganzen Tabellen brauchen Sie Enterprise oder Ultimate."
     },
     "alt:datagrip:app:dbeaver.rev.bad[2]": {
-      "h": "80d39491d224",
-      "t": "**Eine Umbenennung lässt gespeichertes SQL zurück.** DataGrip listet die Abfragen auf, die eine Spalte verwenden, bevor Sie sie umbenennen. Wir fanden in DBeaver keine entsprechende Liste."
+      "h": "dc95d02470b8",
+      "t": "**Beim Umbenennen bleibt gespeichertes SQL zurück.** DataGrip listet vor dem Umbenennen die Abfragen auf, die die Spalte verwenden. DBeaver 26.3.1 zeigte in unserem SQLite-Test keine solche Liste."
     },
     "alt:datagrip:app:dbeaver.rev.q[0].text": {
       "h": "2175fe278c1e",
@@ -425,16 +425,16 @@
       "t": "Für Verbindungen importieren Sie den DataGrip-Projektordner und **geben Passwörter und SSH-Schlüssel gesondert an**. Ein Skript zu erstellen, das Schemata abgleicht, oder ganze Tabellen zu vergleichen, erfordert Enterprise oder Ultimate."
     },
     "alt:datagrip:compat.table.row[2].c[0]": {
-      "h": "8c3e12edb678",
-      "t": "SQL-Dateien öffnen; Verbindungen unbekannt"
+      "h": "f02a9ee342da",
+      "t": "SQL-Dateien öffnen; kein Verbindungsimport"
     },
     "alt:datagrip:compat.table.row[2].c[1]": {
       "h": "8f19e9cb65d3",
       "t": "Vergleich ist Premium"
     },
     "alt:datagrip:compat.table.row[2].c[2]": {
-      "h": "ab3c65b66ab1",
-      "t": "Wir haben nicht geprüft, ob DbGate DataGrip-Verbindungen importieren kann. Halten Sie Ihre Serveradressen, Benutzernamen und Passwörter bereit."
+      "h": "96f91651caaa",
+      "t": "DbGate führt keinen DataGrip-Import auf. Halten Sie Serveradressen, Benutzernamen und Passwörter bereit."
     },
     "orig:datagrip:plans": {
       "h": "cab65bc1a2f0",

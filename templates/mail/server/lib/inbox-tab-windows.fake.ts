@@ -55,12 +55,15 @@ export function inMemoryTabWindows(
         ];
       }),
     ),
-    previews: new Map(
-      params.tabs.map((tab) => [
-        tab.id,
-        rowsOf(tab.id).slice(0, params.previewLimit),
-      ]),
-    ),
+    previews:
+      params.previewLimit > 0
+        ? new Map(
+            params.tabs.map((tab) => [
+              tab.id,
+              rowsOf(tab.id).slice(0, params.previewLimit),
+            ]),
+          )
+        : new Map(),
     page: pool.slice(params.pageOffset, params.pageOffset + params.pageLimit),
     pageTotal: pool.length,
   };

@@ -477,8 +477,8 @@
       "t": "Aucun enregistrement de fichier Figma"
     },
     "alt:figma:compat.table.row[2].c[1]": {
-      "h": "7fe07e5c9efd",
-      "t": "Liens d'écran, non testé"
+      "h": "fced4aeeb424",
+      "t": "Les liens entre écrans ne fonctionnent pas"
     },
     "alt:figma:compat.table.row[2].c[2]": {
       "h": "ad99e2d3039d",
@@ -825,8 +825,8 @@
       "t": "Consultation uniquement · Trois séries sur un seul Mac · 27 décembre 2026"
     },
     "cmp:figma:add[0].summary": {
-      "h": "7bb0a12614ee",
-      "t": "FigCraft a ouvert le même design de 59 pages en 1,92 seconde contre 4,80 secondes pour Figma. Figma a fonctionné sans compte dans son aperçu communautaire en ligne, donc l’ouverture a inclus l’attente du réseau. FigCraft a fonctionné sur le Mac de test lui-même. La note porte uniquement sur la consultation."
+      "h": "5413790fe7c0",
+      "t": "FigCraft a ouvert le même design de 59 pages en 1,92 seconde contre 4,80 secondes pour Figma. Figma a fonctionné sans compte dans son aperçu communautaire en ligne, donc l’ouverture a inclus l’attente du réseau. FigCraft a fonctionné sur le Mac de test lui-même. La note porte uniquement sur la consultation.\n\nÉdition avec connexion, non notée : sur un Mac mini M2 Pro, Figma a été plus rapide pour déplacer un cadre sept fois au clavier (2,71 secondes contre 4,96 pour FigCraft). Sept zooms : à égalité (2,36 et 2,43 secondes). FigCraft a ouvert un design enregistré en 0,66 seconde contre 2,41 pour Figma, en partie parce que son fichier était sur le Mac et son éditeur déjà chargé, alors que Figma chargeait depuis le cloud."
     },
     "cmp:figma:add[0].method": {
       "h": "7cf2d4129ffa",

@@ -369,12 +369,12 @@
       "t": "12 sur 19 réussis"
     },
     "alt:pitch:compat.table.row[0].c[1]": {
-      "h": "3376bd93b5d9",
-      "t": "Pas essayé"
+      "h": "938e12a6eafa",
+      "t": "Nécessite une offre Pitch payante"
     },
     "alt:pitch:compat.table.row[0].c[2]": {
-      "h": "f935cc9fcaf5",
-      "t": "Sur 19 fichiers PowerPoint, **12 semblaient corrects dans DeckCraft et de retour dans PowerPoint** avec notre modification intacte. Nous n'avons pas essayé de deck exporté depuis Pitch."
+      "h": "360a38d759d6",
+      "t": "Sur 19 fichiers PowerPoint, **12 s’affichaient correctement dans DeckCraft puis dans PowerPoint**, avec notre modification intacte. Pitch n’exporte en PowerPoint qu’avec une offre payante (l’offre gratuite exporte un PDF à la marque Pitch), et nous n’en avons testé aucun."
     },
     "alt:pitch:compat.table.row[1].c[0]": {
       "h": "38f12553b332",

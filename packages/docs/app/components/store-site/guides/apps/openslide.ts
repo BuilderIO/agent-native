@@ -58,8 +58,8 @@ export const openslide: AppGuide = {
         {
           app: "Editable PowerPoint export",
           cells: [
-            { status: "partial", text: "Text and shapes stay editable" },
-            "**You can still edit the text.** All nine text boxes in three slides from the Agent-Native version stayed editable in PowerPoint for Mac. In a separate deck from the terminal version, the table became individual boxes.",
+            { status: "partial", text: "Table splits into boxes" },
+            "**Text and shapes stayed editable, but the table and chart didn’t.** Our six-slide deck opened in PowerPoint for Mac 16.118 without a repair warning, with its speaker notes. The table arrived as separate boxes and lines, the chart as a picture, and a heading font the Mac didn’t have showed as a plain one. We didn’t test animations.",
           ],
         },
       ],

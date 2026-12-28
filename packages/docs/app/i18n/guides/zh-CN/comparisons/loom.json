@@ -257,8 +257,8 @@
       "t": "使用须知"
     },
     "alt:loom:compat.table.row[0].c[0]": {
-      "h": "51e3a01219f2",
-      "t": "未测试"
+      "h": "02a7fbc9742c",
+      "t": "Cap Pro 提供导入工具"
     },
     "alt:loom:compat.table.row[0].c[1]": {
       "h": "599dc5ec71ca",
@@ -269,8 +269,8 @@
       "t": "Cap Pro 提供 Loom 导入工具，支持单个视频和批量迁移，并建议您在确认每次导入完成后再删除 Loom 中的内容。**免费套餐仅供个人使用。**"
     },
     "alt:loom:compat.table.row[1].c[0]": {
-      "h": "51e3a01219f2",
-      "t": "未测试"
+      "h": "1a3a3e687e3c",
+      "t": "提供 MP4 的公开视频"
     },
     "alt:loom:compat.table.row[1].c[1]": {
       "h": "d281daf6999a",

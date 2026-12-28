@@ -609,8 +609,8 @@
       "t": "Kdenlive no puede importar proyectos de CapCut como líneas de tiempo; una edición sin terminar tiene que reconstruirse desde los clips de origen."
     },
     "alt:capcut:compat.table.row[2].c[0]": {
-      "h": "b7d31ce7540c",
-      "t": "Sin importación documentada"
+      "h": "492f6c0d727a",
+      "t": "No se indica importación de CapCut"
     },
     "alt:capcut:compat.table.row[2].c[1]": {
       "h": "b2f63c7d230f",

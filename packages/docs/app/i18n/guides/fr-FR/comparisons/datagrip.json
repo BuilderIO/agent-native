@@ -189,8 +189,8 @@
       "t": "**Les comparaisons gratuites s'arrêtent à la structure.** La communauté peut répertorier les différences entre les schémas. La comparaison des lignes de deux tableaux entiers prend Enterprise ou Ultimate."
     },
     "alt:datagrip:app:dbeaver.rev.bad[2]": {
-      "h": "80d39491d224",
-      "t": "**Un changement de nom laisse le SQL enregistré derrière.** DataGrip répertorie les requêtes qui utilisent une colonne avant de la renommer. Nous n’avons trouvé aucune liste équivalente dans DBeaver."
+      "h": "dc95d02470b8",
+      "t": "**Un renommage ne met pas à jour le SQL enregistré.** DataGrip liste les requêtes qui utilisent une colonne avant de la renommer. DBeaver 26.3.1 n’a affiché aucune liste de ce type lors de notre test avec SQLite."
     },
     "alt:datagrip:app:dbeaver.rev.q[0].text": {
       "h": "2175fe278c1e",
@@ -425,16 +425,16 @@
       "t": "Pour les connexions, importez le dossier de projet DataGrip et **fournissez séparément les mots de passe et les clés SSH**. Générer un script pour faire correspondre les schémas ou comparer des tables entières requiert Enterprise ou Ultimate."
     },
     "alt:datagrip:compat.table.row[2].c[0]": {
-      "h": "8c3e12edb678",
-      "t": "Fichiers SQL ouverts ; connexions inconnues"
+      "h": "f02a9ee342da",
+      "t": "Ouvre les fichiers SQL ; pas d’import de connexions"
     },
     "alt:datagrip:compat.table.row[2].c[1]": {
       "h": "8f19e9cb65d3",
       "t": "Comparer est Premium"
     },
     "alt:datagrip:compat.table.row[2].c[2]": {
-      "h": "ab3c65b66ab1",
-      "t": "Nous n'avons pas vérifié si DbGate peut importer des connexions DataGrip. Ayez à portée de main les adresses de vos serveurs, vos noms d’utilisateur et vos mots de passe."
+      "h": "96f91651caaa",
+      "t": "DbGate n’indique aucun import DataGrip. Gardez sous la main les adresses des serveurs, noms d’utilisateur et mots de passe."
     },
     "orig:datagrip:plans": {
       "h": "cab65bc1a2f0",

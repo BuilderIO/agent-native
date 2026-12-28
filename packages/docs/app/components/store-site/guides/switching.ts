@@ -22,11 +22,6 @@ type Status = Extract<FileCell, object>["status"];
 const cell = (status: Status, text: string): FileCell => ({ status, text });
 /** An untested item is a gap, never a zero and never “doesn’t apply”. */
 const untested = cell("unknown", "Not tested");
-const allUntested = (apps: string[], items: string[]) =>
-  items.map((bring) => ({
-    bring,
-    results: Object.fromEntries(apps.map((id) => [id, untested])),
-  }));
 
 const evidence =
   "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/";
@@ -45,21 +40,52 @@ const templates = (app: string): FileCell | undefined => {
 const setups: Partial<Record<string, Setup>> = {
   "claude-code": {
     from: "Claude Code",
-    lead: "**Your Claude Code setup may need rebuilding in OpenCode.** Transfer of CLAUDE.md instructions, models, worktrees and MCP servers is unverified.",
-    rows: allUntested(
-      ["opencode"],
-      [
-        "Open changes and worktrees",
-        "Instructions in CLAUDE.md",
-        "Models and providers",
-        "MCP servers",
-      ],
-    ),
-    checked: [],
+    lead: "**OpenCode doesn’t pick up Claude Code’s MCP servers.** Project instructions and a Claude plan can carry over, with limits.",
+    rows: [
+      {
+        bring: "Open changes and worktrees",
+        results: {
+          opencode: cell("partial", "A worktree opened on its branch"),
+        },
+      },
+      {
+        bring: "Instructions in CLAUDE.md",
+        results: {
+          opencode: cell("partial", "Read when there’s no AGENTS.md"),
+        },
+      },
+      {
+        bring: "Models and providers",
+        results: {
+          opencode: cell("verified", "Claude plan through Claude Agent"),
+        },
+      },
+      {
+        bring: "MCP servers",
+        results: { opencode: cell("missing", "Add them again") },
+      },
+    ],
+    checked: [
+      {
+        note: [
+          "On December 27, 2026, OpenCode 2.6.7 listed no MCP servers in a test project whose .mcp.json Claude Code picked up. It also opened a git worktree on its branch. We didn’t send a prompt, so we didn’t see it read the changed files or load instructions. Those answers come from OpenCode’s ",
+          {
+            text: "instructions",
+            href: "https://opencode.ai/docs/rules/",
+          },
+          " and ",
+          {
+            text: "Claude Agent", // i18n-ignore: Product name.
+            href: "https://opencode.ai/docs/claude-agent/",
+          },
+          " pages. Claude Agent mode doesn’t load CLAUDE.md, skills or MCP servers from Claude Code.",
+        ],
+      },
+    ],
   },
   "vs-code": {
     from: "VS Code",
-    lead: "**Local source files open in Restricted Mode.** Whether your VS Code preferences, tasks, shortcuts and extensions transfer is still unclear.",
+    lead: "**Settings, tasks and two extensions carried over to code-server in our test.** It was one small project, so check the extensions you depend on.",
     rows: [
       {
         bring: "Source files on your computer",
@@ -67,31 +93,80 @@ const setups: Partial<Record<string, Setup>> = {
           "code-server": cell("partial", "Open in Restricted Mode"),
         },
       },
-      ...allUntested(
-        ["code-server"],
-        ["Preferences", "Tasks", "Keyboard shortcuts", "Extensions"],
-      ),
+      {
+        bring: "Preferences",
+        results: {
+          "code-server": cell("verified", "Copied settings worked"),
+        },
+      },
+      {
+        bring: "Tasks",
+        results: { "code-server": cell("verified", "Our task ran") },
+      },
+      {
+        bring: "Keyboard shortcuts",
+        results: {
+          "code-server": cell("partial", "Loaded; keypress not confirmed"),
+        },
+      },
+      {
+        bring: "Extensions",
+        results: {
+          "code-server": cell("verified", "2 of 2 copied ones loaded"),
+        },
+      },
     ],
     checked: [
       {
         note: [
-          "The version Get installs opens local source files in Restricted Mode. An extension listed in Open VSX isn’t proof that it works.",
+          "On December 27, 2026, we copied settings, shortcuts and the EditorConfig and Prettier extensions from VS Code 1.151.1 into code-server 4.151.0. The task stayed in its project folder. code-server installs new extensions from Open VSX, not Microsoft’s marketplace.",
+        ],
+      },
+      {
+        note: [
+          "The version Get installs opens local source files in Restricted Mode, which blocks tasks until you trust the folder.",
         ],
       },
     ],
   },
   "google-chrome": {
     from: "Chrome",
-    lead: "**Your Chrome profile may need setting up again.** Transfer of bookmarks, history, logins and extensions is unverified.",
-    rows: allUntested(
-      ["brave", "zen"],
-      ["Bookmarks", "History", "Logins", "Extensions"],
-    ),
+    lead: "**Brave brought our test bookmarks and history across.** We tried made-up Chrome data in Brave. Zen is untested.",
+    rows: [
+      {
+        bring: "Bookmarks",
+        results: {
+          brave: cell("verified", "All arrived, with folders"),
+          zen: untested,
+        },
+      },
+      {
+        bring: "History",
+        results: {
+          brave: cell("verified", "All three pages arrived"),
+          zen: untested,
+        },
+      },
+      {
+        bring: "Logins",
+        results: {
+          brave: cell("missing", "Not offered; use a file"),
+          zen: untested,
+        },
+      },
+      {
+        bring: "Extensions",
+        results: {
+          brave: cell("partial", "Web Store ones, per Brave’s code"),
+          zen: untested,
+        },
+      },
+    ],
     checked: [
       {
         app: "brave",
         note: [
-          "Brave’s guides say it imports Chrome bookmarks and you can install extensions from the Chrome Web Store. We haven’t tested the import. We haven’t checked whether installed extensions or their settings transfer.",
+          "We imported made-up data from Chrome 159 into Brave 1.101.68. All three bookmarks arrived with their folders. History for the three pages we visited in Chrome arrived too. Passwords weren’t offered, and our unpacked test extensions didn’t move. Brave’s code imports Chrome Web Store extensions, which we didn’t try.",
         ],
       },
     ],
@@ -117,7 +192,7 @@ const setups: Partial<Record<string, Setup>> = {
       {
         bring: "32-bit PSDs",
         results: {
-          photocraft: cell("unknown", "Couldn’t compare"),
+          photocraft: cell("partial", "Opened our small test file"),
           compositor: cell("missing", "Didn’t open"),
         },
       },

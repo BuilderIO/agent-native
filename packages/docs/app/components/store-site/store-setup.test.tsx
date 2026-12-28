@@ -8,6 +8,7 @@ import {
   waitFor,
   within,
 } from "@testing-library/react";
+import type { ReactElement } from "react";
 import { MemoryRouter } from "react-router";
 import { afterEach, expect, it, vi } from "vitest";
 
@@ -30,20 +31,24 @@ const release = {
       kind,
   })),
 };
+function renderStore(ua: string, content: ReactElement) {
+  vi.spyOn(navigator, "userAgent", "get").mockReturnValue(ua);
+  return render(content, {
+    wrapper: ({ children }) => (
+      <AgentNativeI18nProvider catalog={docsI18nCatalog} initialLocale="en-US">
+        <MemoryRouter>{children}</MemoryRouter>
+      </AgentNativeI18nProvider>
+    ),
+  });
+}
+
 function show(
   ua: string,
   id = "filmcraft",
   type: "app" | "mod" = "app",
   options: { hidePublisherLink?: boolean; align?: "start" | "end" } = {},
 ) {
-  vi.spyOn(navigator, "userAgent", "get").mockReturnValue(ua);
-  render(
-    <AgentNativeI18nProvider catalog={docsI18nCatalog} initialLocale="en-US">
-      <MemoryRouter>
-        <StoreActions type={type} id={id} {...options} />
-      </MemoryRouter>
-    </AgentNativeI18nProvider>,
-  );
+  renderStore(ua, <StoreActions type={type} id={id} {...options} />);
 }
 afterEach(() => {
   cleanup();
@@ -237,17 +242,8 @@ it.each([
 ])(
   "opens mod creation from %s without starting an install",
   async (appId, href) => {
-    vi.spyOn(navigator, "userAgent", "get").mockReturnValue(
-      "Macintosh; Intel Mac OS X",
-    );
     vi.stubGlobal("fetch", async () => Response.json(release));
-    render(
-      <AgentNativeI18nProvider catalog={docsI18nCatalog} initialLocale="en-US">
-        <MemoryRouter>
-          <MakeModAction appId={appId} />
-        </MemoryRouter>
-      </AgentNativeI18nProvider>,
-    );
+    renderStore("Macintosh; Intel Mac OS X", <MakeModAction appId={appId} />);
     const trigger = screen.getByRole("link", { name: "Make your own mod" });
     // oracle-change: This button leads to Get Agent-Native instead of the docs.
     expect(trigger.getAttribute("href")).toMatch(
@@ -398,8 +394,10 @@ it("gives every released mod the way into Desktop that fits it", () => {
     terminal,
     none: [],
   };
+  // Load the docs catalog once. A fresh key resets the dialog for each mod.
+  const { rerender } = renderStore("Macintosh; Intel Mac OS X", <></>);
   for (const mod of mods.filter(isReleasedMod)) {
-    show("Macintosh; Intel Mac OS X", mod.id, "mod");
+    rerender(<StoreActions key={mod.id} type="mod" id={mod.id} />);
     const get = screen.queryByRole("link", { name: "Get it in Agent-Native" });
     if (get) fireEvent.click(get);
     const links = document.querySelectorAll('a[href^="agentnative-app:"]');
@@ -423,7 +421,6 @@ it("gives every released mod the way into Desktop that fits it", () => {
             ? "search"
             : "wrong " + found.join();
     (kinds[kind] ??= []).push(mod.id);
-    cleanup();
   }
   // oracle-change: named by app, so a new VS Code mod needs no new count here.
   expect(terminal.sort()).toEqual(
@@ -435,9 +432,9 @@ it("gives every released mod the way into Desktop that fits it", () => {
       "zed-test-screenshot",
     ].sort(),
   );
-  // oracle-change: Smooth brush is withdrawn until its stroke endpoints match stock.
+  // oracle-change: Desktop 0.2.2233 opens Smooth brush v2 directly.
   expect(kinds.mod).toContain("photocraft-keep-the-warp");
-  expect(kinds.mod).not.toContain("photocraft-smooth-brush");
+  expect(kinds.mod).toContain("photocraft-smooth-brush");
   expect(kinds.mod).not.toContain("figcraft-explode-layers");
   expect(kinds.mod).toEqual(
     expect.arrayContaining([
@@ -451,7 +448,7 @@ it("gives every released mod the way into Desktop that fits it", () => {
       Object.entries(kinds).map(([kind, ids]) => [kind, ids.length]),
     ),
   ).toEqual({
-    mod: 165,
+    mod: 166,
     app: 27,
     search: 6,
     terminal: terminal.length,

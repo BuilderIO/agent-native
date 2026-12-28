@@ -609,8 +609,8 @@
       "t": "Kdenlive kann CapCut-Projekte nicht als Zeitleisten importieren; eine unfertige Bearbeitung muss aus Quellclips neu aufgebaut werden."
     },
     "alt:capcut:compat.table.row[2].c[0]": {
-      "h": "b7d31ce7540c",
-      "t": "Kein dokumentierter Import"
+      "h": "492f6c0d727a",
+      "t": "Kein CapCut-Import aufgeführt"
     },
     "alt:capcut:compat.table.row[2].c[1]": {
       "h": "b2f63c7d230f",

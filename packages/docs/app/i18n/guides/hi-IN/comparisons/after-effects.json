@@ -121,16 +121,16 @@
       "t": "EffectCraft में Signal Sweep animation दिख रही है। Timeline के नीचे Speed graph और velocity handles खुले हैं"
     },
     "alt:after-effects:app:effectcraft.slides[1].alt": {
+      "h": "03702415ce75",
+      "t": "EffectCraft में खुली हुई Arctic Norway के बारे में एक फिल्म। Arctic Norway शब्द एक बर्फीली नदी के ऊपर एक-एक अक्षर करके आते हैं, नीचे एक छोटी पंक्ति धीरे-धीरे दिखाई देती है, और फिर प्लेहेड शुरुआत पर वापस आ जाता है।"
+    },
+    "alt:after-effects:app:effectcraft.slides[2].alt": {
       "h": "1a49896fd5d2",
       "t": "अपने इंट्रो टाइटल के साथ EffectCraft। प्लेहेड को आगे खींचने पर अक्षर, रिंग और टैगलाइन आते हैं। पीछे खींचने पर दिखता है कि वे अभी भी आ रहे हैं।"
     },
-    "alt:after-effects:app:effectcraft.slides[2].alt": {
-      "h": "95daf58e058b",
-      "t": "टाइमलाइन के नीचे EffectCraft का ग्राफ़ व्यू, कर्व पर वेलॉसिटी हैंडल के साथ।"
-    },
     "alt:after-effects:app:effectcraft.slides[2].clip.alt": {
-      "h": "95daf58e058b",
-      "t": "टाइमलाइन के नीचे EffectCraft का ग्राफ़ व्यू, कर्व पर वेलॉसिटी हैंडल के साथ।"
+      "h": "1a49896fd5d2",
+      "t": "अपने इंट्रो टाइटल के साथ EffectCraft। प्लेहेड को आगे खींचने पर अक्षर, रिंग और टैगलाइन आते हैं। पीछे खींचने पर दिखता है कि वे अभी भी आ रहे हैं।"
     },
     "alt:after-effects:app:effectcraft.rev.intro": {
       "h": "eef72816d01b",
@@ -633,8 +633,8 @@
       "t": "यह गति ग्रेड केवल After Effects और EffectCraft की तुलना करता है। HyperFrames इस परीक्षण में नहीं था।"
     },
     "alt:after-effects:app:effectcraft.slides[1].clip.alt": {
-      "h": "1a49896fd5d2",
-      "t": "अपने इंट्रो टाइटल के साथ EffectCraft। प्लेहेड को आगे खींचने पर अक्षर, रिंग और टैगलाइन आते हैं। पीछे खींचने पर दिखता है कि वे अभी भी आ रहे हैं।"
+      "h": "03702415ce75",
+      "t": "EffectCraft में खुली हुई Arctic Norway के बारे में एक फिल्म। Arctic Norway शब्द एक बर्फीली नदी के ऊपर एक-एक अक्षर करके आते हैं, नीचे एक छोटी पंक्ति धीरे-धीरे दिखाई देती है, और फिर प्लेहेड शुरुआत पर वापस आ जाता है।"
     },
     "alt:after-effects:app:effectcraft.slides[0].caption": {
       "h": "af17052bd769",
@@ -663,6 +663,14 @@
     "cmp:after-effects:add[0].gn[EffectCraft]": {
       "h": "8f130b80446b",
       "t": "यह रेंडरिंग ग्रेड After Effects के विरुद्ध Mac परीक्षण से अलग है।"
+    },
+    "alt:after-effects:app:effectcraft.slides[3].alt": {
+      "h": "95daf58e058b",
+      "t": "टाइमलाइन के नीचे EffectCraft का ग्राफ़ व्यू, कर्व पर वेलॉसिटी हैंडल के साथ।"
+    },
+    "alt:after-effects:app:effectcraft.slides[3].clip.alt": {
+      "h": "95daf58e058b",
+      "t": "टाइमलाइन के नीचे EffectCraft का ग्राफ़ व्यू, कर्व पर वेलॉसिटी हैंडल के साथ।"
     }
   }
 }

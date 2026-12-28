@@ -153,8 +153,8 @@
       "t": "**T3 Code에서는 컴퓨터에서 파일을 가져올 수 있다고 합니다.**"
     },
     "rev:t3:compat.table.row[2].c[0]": {
-      "h": "d16948e73a68",
-      "t": "확인되지 않음"
+      "h": "b717b8284ec0",
+      "t": "시험하려면 Conductor 로그인 필요"
     },
     "rev:t3:compat.table.row[2].c[1]": {
       "h": "235bf1e7ee13",

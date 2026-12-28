@@ -145,12 +145,12 @@
       "t": "Univer présente **l’import et l’export Excel comme des fonctionnalités commerciales**, à partir de $99 par mois. Nous n’avons pas essayé la version commerciale."
     },
     "rev:univer:compat.table.row[1].c[0]": {
-      "h": "deba899946cd",
-      "t": "Le collage est intégré, selon son code"
+      "h": "688a964d1bf3",
+      "t": "Collé dans des cellules distinctes"
     },
     "rev:univer:compat.table.row[1].c[1]": {
-      "h": "c089192987fa",
-      "t": "Nous n'avons pas essayé de déplacer une liste de cette façon."
+      "h": "e5652ab291dc",
+      "t": "Nous avons collé une petite liste fictive, et chaque valeur est arrivée dans sa propre cellule."
     },
     "rev:univer:compat.table.row[2].c[0]": {
       "h": "91bfd82ecb8b",

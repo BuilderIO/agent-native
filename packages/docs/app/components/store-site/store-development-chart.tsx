@@ -10,7 +10,7 @@ import {
   type ProductDevelopment,
 } from "./store-development";
 import { EditorLabel } from "./store-editor-label";
-import { Grade } from "./store-grade";
+import { Grade, gradeStatusLabel } from "./store-grade";
 import { Highlights } from "./store-highlights";
 
 // i18n-ignore: English comparison guides.
@@ -132,6 +132,15 @@ export function ChangesLine({
   );
 }
 
+/** A shut-down app keeps its release history, but no letter for it. */
+function Letter({ item }: { item: ProductDevelopment }) {
+  return item.releases?.discontinued ? (
+    <span>{gradeStatusLabel("No longer available")}</span>
+  ) : (
+    <Grade value={item.score} />
+  );
+}
+
 function Releases({
   items,
   reasons,
@@ -166,7 +175,7 @@ function Releases({
           {graded && item.score !== null && (
             <>
               {" "}
-              <Grade value={item.score} />
+              <Letter item={item} />
             </>
           )}
           {": " + releaseLine(item, reasons)}
@@ -234,7 +243,7 @@ export function Development({
                     >
                       <EditorLabel name={item.name} />
                     </a>
-                    <Grade value={item.score} />
+                    <Letter item={item} />
                   </div>
                   <ChangesLine item={item} peak={peak} alone />
                 </li>
@@ -272,7 +281,7 @@ export function Development({
                       >
                         <EditorLabel name={item.name} />
                       </a>
-                      <Grade value={item.score} />
+                      <Letter item={item} />
                     </div>
                     <ChangesLine
                       item={item}

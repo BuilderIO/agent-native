@@ -1,6 +1,9 @@
 import { useT } from "@agent-native/core/client/i18n";
+import { IconBrandGithub } from "@tabler/icons-react";
 import type { ReactNode } from "react";
 
+import type { StoreClip } from "../../../../mods/desktop/store/videoPlayback";
+import { communityModPath, type CommunityMod } from "./store-community-mods";
 import {
   apps,
   isLinuxOnly,
@@ -40,11 +43,30 @@ const t3 = apps.find((app) => app.id === "t3");
 
 export function useAppName() {
   const copy = useModCopy();
-  return (id: ModAppId) =>
-    id === "t3" ? (t3?.name ?? "T3 Code") : copy.appName(id);
+  // A repository host ("owner/repo") has no catalog name, so the repo is its name.
+  return (id: ModAppId | (string & {})) =>
+    id.includes("/")
+      ? id
+      : id === "t3"
+        ? (t3?.name ?? "T3 Code")
+        : copy.appName(id as Exclude<ModAppId, "t3">);
 }
 
-export function AppBadge({ app, size }: { app: ModAppId; size: number }) {
+/** The mark for an app that has no official host: its GitHub repository. */
+function RepoMark({ size }: { size: number }) {
+  return (
+    <span
+      aria-hidden="true"
+      className="grid shrink-0 place-items-center rounded-[22%] bg-[var(--b-bg-raised)] text-[var(--b-text-secondary)] ring-1 ring-[var(--b-border-subtle)]"
+      style={{ width: size, height: size }}
+    >
+      <IconBrandGithub size={Math.round(size * 0.6)} />
+    </span>
+  );
+}
+
+export function AppBadge({ app, size }: { app: string; size: number }) {
+  if (app.includes("/")) return <RepoMark size={size} />;
   if (app === "hyperframes")
     return (
       <img
@@ -94,6 +116,119 @@ export function ModIcon({
   );
 }
 
+/**
+ * The one card/row view model for official and community mods. Official
+ * listings adapt the static catalog; community listings adapt the checked
+ * Labs feed. Cards and rows render only this shape.
+ */
+export interface ModListing {
+  key: string;
+  app: string;
+  name: string;
+  summary: string;
+  suffix?: string | undefined;
+  href: string;
+  icon: ReactNode;
+  image?: string | undefined;
+
+  video?: StoreClip | undefined;
+  dimensions?: { width: number; height: number } | undefined;
+}
+
+export function CommunityModIcon({
+  mod,
+  size = 52,
+  showHost = true,
+}: {
+  mod: CommunityMod;
+  showHost?: boolean;
+  size?: number;
+}) {
+  const badge = (
+    <span
+      data-host-badge=""
+      className="absolute -end-1 -bottom-1 rounded-[26%] bg-[var(--b-bg-page)] p-0.5"
+    >
+      <AppBadge app={mod.app} size={Math.round(size * 0.42)} />
+    </span>
+  );
+  if (mod.iconName) {
+    return (
+      <span
+        className="relative grid shrink-0 place-items-center rounded-[22%] bg-[var(--b-bg-raised)] ring-1 ring-[var(--b-border-subtle)]"
+        style={{ width: size, height: size, fontSize: Math.round(size * 0.6) }}
+        aria-hidden="true"
+      >
+        {mod.iconName}
+        {showHost && badge}
+      </span>
+    );
+  }
+  if (mod.icon) {
+    return (
+      <span className="relative shrink-0" style={{ width: size, height: size }}>
+        <img
+          loading="lazy"
+          decoding="async"
+          width={size}
+          height={size}
+          className="block size-full rounded-[22%] object-cover"
+          src={mod.icon}
+          alt=""
+        />
+        {showHost && badge}
+      </span>
+    );
+  }
+  return <AppBadge app={mod.app} size={size} />;
+}
+
+type Translate = ReturnType<typeof useT>;
+type StorePathFn = ReturnType<typeof useStorePath>;
+
+export function communityModListing(
+  mod: CommunityMod,
+  t: Translate,
+  path: StorePathFn,
+  includeOrigin = true,
+): ModListing {
+  const creator = t("store.community.byCreator", {
+    defaultValue: "By {{creator}}",
+    creator: mod.creator,
+  });
+  return {
+    key: mod.slug,
+    app: mod.app,
+    name: mod.name,
+    summary: mod.summary,
+    suffix: includeOrigin
+      ? creator +
+        " · " +
+        t("store.community.community", { defaultValue: "Community" })
+      : creator,
+    href: path(communityModPath(mod)),
+    icon: <CommunityModIcon mod={mod} />,
+    image: mod.screenshots[0],
+  };
+}
+
+function ListingCard({ listing }: { listing: ModListing }) {
+  const t = useT();
+  return (
+    <FeatureCard
+      to={listing.href}
+      name={listing.name}
+      summary={listing.summary}
+      note={listing.suffix ? { text: listing.suffix } : undefined}
+      action={t("store.viewDetails")}
+      icon={listing.icon}
+      image={listing.image}
+      video={listing.video}
+      {...(listing.dimensions ? { dimensions: listing.dimensions } : {})}
+    />
+  );
+}
+
 function ModTile({
   mod,
   summary,
@@ -106,40 +241,47 @@ function ModTile({
   const path = useStorePath();
   const copy = useModCopy();
   const t = useT();
-  const image = still ? modImage(mod) : modCardPoster(mod);
-  const text = stripHighlights(summary ?? copy.summary(mod.id));
-  return (
-    <FeatureCard
-      to={modHref(path, mod)}
-      name={copy.name(mod.id)}
-      summary={
-        withdrawnMods.has(mod.id)
-          ? `${text} · ${t("store.modDetail.unavailable", {
-              name: copy.name(mod.id),
-            })}`
-          : isLinuxOnly(mod.app)
-            ? `${text} · ${t("store.linuxOnly")}`
-            : text
-      }
-      action={t("store.viewDetails")}
-      icon={<ModIcon mod={mod} />}
-      image={image}
-      video={still ? undefined : modCardVideo(mod)}
-      {...("width" in mod ? { dimensions: mod } : {})}
-    />
-  );
+  const name = copy.name(mod.id);
+  const listing: ModListing = {
+    key: mod.id,
+    app: mod.app,
+    name,
+    summary: stripHighlights(summary ?? copy.summary(mod.id)),
+    suffix: withdrawnMods.has(mod.id)
+      ? t("store.modDetail.unavailable", { name })
+      : isLinuxOnly(mod.app)
+        ? t("store.linuxOnly")
+        : undefined,
+    href: modHref(path, mod),
+    icon: <ModIcon mod={mod} />,
+    image: still ? modImage(mod) : modCardPoster(mod),
+    video: still ? undefined : modCardVideo(mod),
+    dimensions: "width" in mod ? mod : undefined,
+  };
+  return <ListingCard listing={listing} />;
 }
 
-export function DiscoverMods() {
+export function DiscoverMods({
+  community = [],
+}: {
+  /** Curated, checked community listings for Discover. */
+  community?: readonly CommunityMod[];
+}) {
+  const t = useT();
+  const path = useStorePath();
   const ranked = rankPromos(everydayMods.filter(isPromoMod));
   const lead = ranked.at(0);
   const partner = ranked.find((mod) => mod.app !== lead?.app);
   const picks = [lead, partner].filter((mod) => mod !== undefined);
   const rows = everydayMods.filter((mod) => !picks.includes(mod)).slice(0, 6);
+  const featured = community
+    .slice(0, 2)
+    .map((mod) => communityModListing(mod, t, path));
   return (
     <>
       <ModPromoGrid list={picks} />
       <ModRows list={rows} showApp />
+      {featured.length > 0 && <ModListingRows listings={featured} showApp />}
     </>
   );
 }
@@ -170,6 +312,26 @@ export function leadMods(list: readonly Mod[], limit: number) {
   return picks.slice(0, picks.length - (picks.length % 2));
 }
 
+export function ModListingPromoGrid({
+  listings,
+}: {
+  listings: readonly ModListing[];
+}) {
+  return (
+    <div data-mods="large" className={promoGrid}>
+      {listings.map((listing) => (
+        <div
+          key={listing.key}
+          id={"mod-" + listing.key}
+          className="scroll-mt-36 rounded-2xl outline-offset-4 data-[highlighted=true]:outline-2 data-[highlighted=true]:outline-[var(--b-text-primary)] data-[highlighted=true]:outline-solid"
+        >
+          <ListingCard listing={listing} />
+        </div>
+      ))}
+    </div>
+  );
+}
+
 export function ModPromoGrid({
   list,
   summaries,
@@ -198,6 +360,50 @@ export function ModPromoGrid({
   );
 }
 
+export function ModListingRows({
+  listings,
+  showApp,
+  stack,
+}: {
+  listings: readonly ModListing[];
+  showApp?: boolean | undefined;
+  stack?: boolean | undefined;
+}) {
+  const appName = useAppName();
+  const t = useT();
+  if (!listings.length) return null;
+  return (
+    <div data-mods="rows" className={stack ? "grid gap-y-1" : rowGrid}>
+      {listings.map((listing) => (
+        <StoreRow
+          key={listing.key}
+          id={"mod-" + listing.key}
+          to={listing.href}
+          icon={listing.icon}
+          name={listing.name}
+          summary={
+            <>
+              {showApp && (
+                <>
+                  <span className="font-medium text-[var(--b-text-primary)]">
+                    {appName(listing.app as ModAppId)}
+                  </span>
+                  {" · "}
+                </>
+              )}
+              {stripHighlights(listing.summary)}
+              {listing.suffix && (
+                <span className="mt-1 block text-sm">{listing.suffix}</span>
+              )}
+            </>
+          }
+          action={t("store.viewDetails")}
+        />
+      ))}
+    </div>
+  );
+}
+
 export function ModRows({
   list,
   summaries,
@@ -206,47 +412,27 @@ export function ModRows({
 }: {
   list: readonly Mod[];
   summaries?: ModSummaries | undefined;
-  showApp?: boolean;
-  stack?: boolean;
+  showApp?: boolean | undefined;
+  stack?: boolean | undefined;
 }) {
   const path = useStorePath();
   const copy = useModCopy();
-  const appName = useAppName();
   const t = useT();
-  if (!list.length) return null;
-  return (
-    <div data-mods="rows" className={stack ? "grid gap-y-1" : rowGrid}>
-      {list.map((mod) => (
-        <StoreRow
-          key={mod.id}
-          id={"mod-" + mod.id}
-          to={modHref(path, mod)}
-          icon={<ModIcon mod={mod} />}
-          name={copy.name(mod.id)}
-          summary={
-            <>
-              {showApp && (
-                <>
-                  <span className="font-medium text-[var(--b-text-primary)]">
-                    {appName(mod.app)}
-                  </span>
-                  {" · "}
-                </>
-              )}
-              {stripHighlights(summaries?.[mod.id] ?? copy.summary(mod.id))}
-              {withdrawnMods.has(mod.id)
-                ? " · " +
-                  t("store.modDetail.unavailable", {
-                    name: copy.name(mod.id),
-                  })
-                : ""}
-            </>
-          }
-          action={t("store.viewDetails")}
-        />
-      ))}
-    </div>
-  );
+  const listings: ModListing[] = list.map((mod) => {
+    const name = copy.name(mod.id);
+    return {
+      key: mod.id,
+      app: mod.app,
+      name,
+      summary: summaries?.[mod.id] ?? copy.summary(mod.id),
+      suffix: withdrawnMods.has(mod.id)
+        ? t("store.modDetail.unavailable", { name })
+        : undefined,
+      href: modHref(path, mod),
+      icon: <ModIcon mod={mod} />,
+    };
+  });
+  return <ModListingRows listings={listings} showApp={showApp} stack={stack} />;
 }
 
 export function ModCards({

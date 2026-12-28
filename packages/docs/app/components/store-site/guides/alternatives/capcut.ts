@@ -496,7 +496,11 @@ export const capcutAlternatives: AlternativesGuide = {
         {
           app: "Shotcut",
           cells: [
-            { status: "unknown", text: "No documented import" },
+            {
+              status: "missing",
+              text: "No CapCut import listed",
+              source: "https://www.shotcut.org/features/",
+            },
             { status: "verified", text: "SRT supported" },
             "No documented way to open CapCut projects directly; an unfinished edit has to be rebuilt from source footage.",
           ],

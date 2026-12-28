@@ -537,8 +537,8 @@
       "t": "À quoi s’attendre"
     },
     "alt:final-cut-pro:compat.table.row[0].c[0]": {
-      "h": "8707cb6b5755",
-      "t": "Nous n’avons trouvé aucune méthode documentée"
+      "h": "d6dfb15a5464",
+      "t": "Aucun import de bibliothèque indiqué"
     },
     "alt:final-cut-pro:compat.table.row[0].c[1]": {
       "h": "0da8e948bcc3",
@@ -549,8 +549,8 @@
       "t": "Notre projet FCPXML ne s’ouvrait pas. Vous pouvez apporter les images originales ou un film terminé."
     },
     "alt:final-cut-pro:compat.table.row[1].c[0]": {
-      "h": "8707cb6b5755",
-      "t": "Nous n’avons trouvé aucune méthode documentée"
+      "h": "d6dfb15a5464",
+      "t": "Aucun import de bibliothèque indiqué"
     },
     "alt:final-cut-pro:compat.table.row[1].c[1]": {
       "h": "a8ccec394fd6",

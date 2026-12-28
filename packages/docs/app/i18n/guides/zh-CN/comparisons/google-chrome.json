@@ -269,8 +269,8 @@
       "t": "**每个项目有自己的一组标签页。** 一个窗口最多放四页，或瞥一眼链接而不丢位置。"
     },
     "alt:google-chrome:app:zen.bad": {
-      "h": "06ad211c9a72",
-      "t": "**Zen 需要用 Firefox 附加组件代替 Chrome 扩展，且没有手机应用。** 我们评测的版本中流媒体播放遇到问题。两个公开的 Widevine 测试视频在 Mac 上的 Zen 1.28b 中播放成功。我们没有测试 Netflix。"
+      "h": "4a7092a58bff",
+      "t": "**Zen 需要用 Firefox 附加组件代替 Chrome 扩展程序，也没有手机应用。** 在 Mac 上的 Zen 1.28b 中，一个受保护的测试视频可以播放。我们没有试用 Netflix。"
     },
     "alt:google-chrome:app:zen.slides[0].alt": {
       "h": "a5115b13e8f0",
@@ -301,8 +301,8 @@
       "t": "**不丢位置也能看链接。** Glance 在你当前页上方打开它。关掉它，或留作标签页。最多四页也能并排坐。"
     },
     "alt:google-chrome:app:zen.rev.bad[0]": {
-      "h": "6ff201f0a3ca",
-      "t": "**我们评测的版本中，受保护的视频和音乐无法播放。** 两个公开的 Widevine 测试视频在 Mac 上的 Zen 1.28b 中播放成功。我们没有测试 Netflix。"
+      "h": "cc092ca14b0e",
+      "t": "**我们没有在 Zen 中试用 Netflix 本身。** 在 Mac 上的 1.28b 中，一个受保护的测试视频可以播放。Zen 曾表示 1.27.1b 无法播放受保护视频。"
     },
     "alt:google-chrome:app:zen.rev.bad[1]": {
       "h": "21f735352c6d",
@@ -589,8 +589,8 @@
       "t": "Google Chrome：只拦截干扰性很强的广告。Firefox：会自动拦截已知跟踪器，但需要安装附加组件才能拦截广告本身。Zen 在设置过程中会预选免费的 uBlock Origin 附加组件（如果可用）。您可以拒绝安装。"
     },
     "cmp:google-chrome:row:netflix-and-other-protected-video.note": {
-      "h": "7cd9abbbedb6",
-      "t": "Google 表示，Chrome 支持 Widevine，即 Netflix 用于受保护视频的组件。Brave 表示，在安装 Widevine 之前它会先询问。Google 列出 Firefox Browser 支持 Widevine。两个公开的 Widevine 测试视频在 Mac 上的 Zen 1.28b 中播放成功。我们没有测试 Netflix，也没有检查其他浏览器中的播放情况。"
+      "h": "e92e8e3bf971",
+      "t": "一个受保护的测试视频在 Mac 上的 Chrome、Brave 1.101.68 和 Zen 1.28b 中可以播放。Brave 需要先开启 Widevine。我们没有试用 Netflix。Google 将 Firefox Browser 列为支持 Widevine；我们没有在其中播放视频。"
     },
     "cmp:google-chrome:row:private-windows.note": {
       "h": "dd23d59fb0de",

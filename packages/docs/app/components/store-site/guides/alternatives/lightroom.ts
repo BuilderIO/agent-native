@@ -406,7 +406,12 @@ export const lightroomAlternatives: AlternativesGuide = {
         {
           app: "RawTherapee",
           cells: [
-            { status: "unknown", text: "No confirmed catalog import" },
+            {
+              status: "missing",
+              text: "No catalog import listed",
+              source:
+                "https://rawpedia.rawtherapee.com/Sidecar_Files_-_Processing_Profiles",
+            },
             { status: "verified", text: "20 of 20 opened" },
             "RawTherapee opened 20 RAW photos from a folder and **exported all 20 as full-size JPEGs** after an exposure change. We haven’t tried transferring a catalog or edits.",
           ],

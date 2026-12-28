@@ -20,6 +20,7 @@ import {
 } from "./ci-change-scope.ts";
 import {
   loadTimings,
+  WALL_PREFIX,
   WALL_RATIO_PREFIX,
   type TestTimings,
 } from "./ci-test-timings.ts";
@@ -319,7 +320,7 @@ function wallRatio(dir: string, timings: TestTimings): number {
 
 function fileSeconds(timings: TestTimings): number[] {
   return [...timings]
-    .filter(([name]) => !name.startsWith(WALL_RATIO_PREFIX))
+    .filter(([name]) => !name.includes(":"))
     .map(([, seconds]) => seconds);
 }
 
@@ -340,6 +341,10 @@ function weighPackages(
   timings: TestTimings | null,
 ): WeightedPkg[] {
   return pkgs.map((pkg) => {
+    const wall = timings?.get(WALL_PREFIX + pkg.dir);
+    if (!pkg.shardable && wall !== undefined && wall > 0) {
+      return { ...pkg, files: wall };
+    }
     const tests = weighTests(pkg.dir, listTestFiles(pkg.dir), timings);
     return {
       startup: timings ? PACKAGE_STARTUP_SECONDS : 0,
@@ -402,7 +407,6 @@ export function cliEntryCoreSpecs(paths: readonly string[]): readonly string[] {
 const CATALOG_CONTRACT_CORE_SPECS = [
   "src/action-conformance-inventory.spec.ts",
   "src/mcp/advertised-tool-annotations.spec.ts",
-  "src/mcp/agent-mcp-parity.spec.ts",
   "src/mcp/mcp-read-app-views.spec.ts",
   "src/mcp/instructions-name-advertised-tools.spec.ts",
   "src/mcp/hidden-inline-apps.spec.ts",
@@ -620,7 +624,6 @@ interface PackageShard {
 interface Lane {
   lane: string;
   filters: string;
-  installFilter: string;
   packages: string[];
   packageShards: PackageShard[];
   files: number;
@@ -633,10 +636,7 @@ function splitWeight(total: number, index: number, count: number): number {
   const remainder = total % count;
   return Math.floor(total / count) + (index < remainder ? 1 : 0);
 }
-export function packTests(
-  tests: readonly TestFile[],
-  count: number,
-): TestFile[][] {
+function packTests(tests: readonly TestFile[], count: number): TestFile[][] {
   const bins: TestFile[][] = Array.from({ length: count }, () => []);
   const loads = new Array<number>(count).fill(0);
   const ordered = [...tests].sort(
@@ -675,7 +675,7 @@ function shardsOf(
  * Split each shardable package heavier than a fair lane share into Vitest
  * shards, so one large template no longer sets the floor for every lane.
  */
-export function splitLargePackages(
+function splitLargePackages(
   pkgs: readonly WeightedPkg[],
   laneCount: number,
   coreFiles: number,
@@ -691,16 +691,13 @@ export function splitLargePackages(
         `CI_MIN_PACKAGE_SHARDS: ${pkg.name} cannot support ${minimum} shards`,
       );
     }
-    const count = pkg.shardable
-      ? Math.min(
-          cap,
-          Math.max(
-            minimum,
-            Math.ceil(pkg.files / (fairShare * MAX_PIECE_OF_LANE)),
-          ),
-        )
-      : 1;
+    // On small PRs the fair share can be shorter than one Vitest startup.
+    // Only timed packages have a startup cost; counts stay in file units.
     const startup = pkg.startup ?? 0;
+    const shardWeight = Math.max(fairShare * MAX_PIECE_OF_LANE, 3 * startup);
+    const count = pkg.shardable
+      ? Math.min(cap, Math.max(minimum, Math.ceil(pkg.files / shardWeight)))
+      : 1;
     if (count < 2) return [{ name: pkg.name, files: pkg.files + startup }];
     return shardsOf(pkg.files, pkg.dir ? pkg.tests : undefined, count).map(
       (shard, index) => ({
@@ -773,11 +770,26 @@ export function partitionTargetedWeighted(
   const sorted = splitLargePackages(pkgs, laneCount, coreWeight, minimums).sort(
     (a, b) => b.files - a.files,
   );
-  const coreShardCount =
+  // A handful of catalog suites can outweigh hundreds of ordinary files.
+  // Splitting below the longest indivisible file can't shorten the run.
+  const target = Math.max(
+    3 * PACKAGE_STARTUP_SECONDS,
+    ...(coreTests ?? []).map((test) => test.weight),
+  );
+  const coreShardCount = Math.min(
+    laneCount,
+    coreTests?.length ?? coreFiles,
     coreMode === "changed"
-      ? Math.min(laneCount, coreFiles, Math.max(1, Math.ceil(coreFiles / 20)))
-      : Math.min(laneCount, coreFiles);
-  const count = Math.min(laneCount, Math.max(coreShardCount, sorted.length));
+      ? Math.max(Math.ceil(coreFiles / 20), Math.round(coreWeight / target))
+      : coreFiles,
+  );
+  // Keep a split suite off busy Core lanes when the runner budget allows it.
+  const count = Math.min(
+    laneCount,
+    sorted.some((item) => item.shard)
+      ? coreShardCount + sorted.length
+      : Math.max(coreShardCount, sorted.length),
+  );
   const coreShards = shardsOf(coreWeight, coreTests, coreShardCount);
   const bins: LaneBin[] = Array.from({ length: count }, (_, index) => ({
     items: [],
@@ -851,11 +863,13 @@ function planBins(
       ? laneCount - soloCount
       : Math.max(1, Math.min(laneCount, shared.length));
   const coreShards =
-    coreFiles !== null ? shardsOf(coreFiles, coreTests, n) : [];
+    coreFiles !== null
+      ? shardsOf(coreFiles, coreTests, Math.min(n, coreTests?.length ?? n))
+      : [];
   const sharedBins: LaneBin[] = Array.from({ length: n }, (_, index) => ({
     items: [],
     files: coreShards[index]?.weight ?? 0,
-    coreShard: coreFiles !== null ? `${index + 1}/${n}` : "",
+    coreShard: coreShards[index] ? `${index + 1}/${coreShards.length}` : "",
     ...(coreShards[index]?.files && { coreFiles: coreShards[index].files }),
   }));
   for (const item of shared) {
@@ -878,14 +892,9 @@ function toLanes(bins: LaneBin[], coreMode: "changed" | "full"): Lane[] {
       const packages = b.items
         .filter((item) => !item.shard)
         .map((item) => item.name);
-      const installed = b.items.map((item) => item.name);
       return {
         lane: `lane-${i + 1}`,
         filters: packages.map((p) => `--filter ${p}`).join(" "),
-        // Core tests load templates and plugins outside Core's dependency graph.
-        installFilter: b.coreShard
-          ? ""
-          : `{.} ${[...new Set(installed)].map((n) => `${n}...`).join(" ")}`,
         packages,
         packageShards: b.items.flatMap((item) =>
           item.shard

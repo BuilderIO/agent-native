@@ -277,4 +277,40 @@ describe("Gmail quota timestamps in PGlite", () => {
     const other = await store.readSyncAccounts("someone@example.com");
     expect(other[0]?.status).toBe("needs_reauth");
   }, 15_000);
+
+  it("refuses to claim a needs_reauth account atomically even when a stale preloaded row looks idle", async () => {
+    vi.stubEnv("DATABASE_URL", "pglite:memory");
+
+    const [{ default: initializeMailDb }, store, sync] = await Promise.all([
+      import("../plugins/db.js"),
+      import("./inbox-store.js"),
+      import("./inbox-sync.js"),
+    ]);
+    await initializeMailDb({});
+
+    const staleIdleRow = await store.ensureSyncAccountRow(
+      "owner@example.com",
+      "dead@example.com",
+    );
+    await store.patchSyncAccount("owner@example.com", "dead@example.com", {
+      status: "needs_reauth",
+      lastError: "invalid_grant",
+    });
+
+    await expect(
+      store.claimSyncAccount("owner@example.com", "dead@example.com", 60_000),
+    ).resolves.toBeNull();
+
+    const progress = await sync.syncInboxAccount(
+      "owner@example.com",
+      "dead@example.com",
+      { existingRow: staleIdleRow },
+    );
+    expect(progress.state).toBe("needs_reauth");
+    expect(progress.error).toBe("invalid_grant");
+
+    const rows = await store.readSyncAccounts("owner@example.com");
+    expect(rows[0]?.status).toBe("needs_reauth");
+    expect(rows[0]?.lastError).toBe("invalid_grant");
+  });
 });

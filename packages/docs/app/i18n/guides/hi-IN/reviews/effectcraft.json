@@ -316,18 +316,6 @@
       "h": "9b55abe55f38",
       "t": "**आपके क्लिप के ऊपर वाली लेयर पर शीर्षक वीडियो पर दिखाई देता है।**"
     },
-    "rev:effectcraft:story:title-over-video.b[1].img[0].alt": {
-      "h": "9c31b50df739",
-      "t": "EffectCraft में सूर्यास्त के समय बने बंदरगाह के चित्र पर सफ़ेद टाइटल। टाइमलाइन में टाइटल की लेयर harbor.mp4 के ऊपर है"
-    },
-    "rev:effectcraft:story:title-over-video.b[2].t[0]": {
-      "h": "b14f790e3c67",
-      "t": "**दूसरे वीडियो एडिटर में टाइटल जोड़ने के लिए, उसे ProRes 4444 में सहेजें**, इससे बैकग्राउंड पारदर्शी रहता है।"
-    },
-    "rev:effectcraft:story:title-over-video.b[3].t[0]": {
-      "h": "ab5ba9efe2f5",
-      "t": "हमारे शीर्षक में नीचे की video एक पारभासी पट्टी के माध्यम से दिखी। हमने command line से export किया और FFmpeg में clips को जोड़ा। हमने इसे Get से इंस्टॉल किए गए संस्करण में आज़माया नहीं है।"
-    },
     "rev:effectcraft:story:title-over-video.credit[0]": {
       "h": "c707ee4ecc24",
       "t": "स्रोत: "
@@ -519,6 +507,18 @@
     "hl:effectcraft[1].source": {
       "h": "8bdfbd742036",
       "t": "GitHub, 2026"
+    },
+    "rev:effectcraft:story:title-over-video.b[1].t[0]": {
+      "h": "b14f790e3c67",
+      "t": "**दूसरे वीडियो एडिटर में टाइटल जोड़ने के लिए, उसे ProRes 4444 में सहेजें**, इससे बैकग्राउंड पारदर्शी रहता है।"
+    },
+    "rev:effectcraft:story:title-over-video.b[2].t[0]": {
+      "h": "ab5ba9efe2f5",
+      "t": "हमारे शीर्षक में नीचे की video एक पारभासी पट्टी के माध्यम से दिखी। हमने command line से export किया और FFmpeg में clips को जोड़ा। हमने इसे Get से इंस्टॉल किए गए संस्करण में आज़माया नहीं है।"
+    },
+    "rev:effectcraft:story:title-over-video.clip.alt": {
+      "h": "03702415ce75",
+      "t": "EffectCraft में खुली हुई Arctic Norway के बारे में एक फिल्म। Arctic Norway शब्द एक बर्फीली नदी के ऊपर एक-एक अक्षर करके आते हैं, नीचे एक छोटी पंक्ति धीरे-धीरे दिखाई देती है, और फिर प्लेहेड शुरुआत पर वापस आ जाता है।"
     }
   }
 }

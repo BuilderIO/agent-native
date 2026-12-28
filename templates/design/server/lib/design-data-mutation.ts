@@ -206,6 +206,7 @@ interface MutateDesignDataOptions<TTransactionResult = undefined> {
     transactionResult: TTransactionResult | undefined,
   ) => Promise<void>;
   lockSourceMutation?: boolean;
+  lockBoardForPlacement?: boolean;
   maxAttempts?: number;
   now?: () => Date;
 }
@@ -218,6 +219,7 @@ async function mutateDesignDataUnlocked<TTransactionResult>({
   mutateInTransaction,
   afterCommit,
   lockSourceMutation = false,
+  lockBoardForPlacement = false,
   maxAttempts = DEFAULT_MAX_ATTEMPTS,
   now = () => new Date(),
 }: MutateDesignDataOptions<TTransactionResult>): Promise<{
@@ -260,13 +262,21 @@ async function mutateDesignDataUnlocked<TTransactionResult>({
           await lockDesignFilesTable(tx);
         }
 
-        const [currentRow] = await tx
+        const board = tx
           .select({
             data: schema.designs.data,
             updatedAt: schema.designs.updatedAt,
           })
           .from(schema.designs)
           .where(eq(schema.designs.id, designId));
+
+        // Initial placement races the editor's final position writes. Take
+        // the same row lock, but never ahead of a file or callback lock.
+        const [currentRow] = await (lockBoardForPlacement &&
+        !mutateFiles &&
+        !mutateInTransaction
+          ? board.for("no key update")
+          : board);
 
         if (!currentRow) {
           throw new Error(`Design "${designId}" not found.`);

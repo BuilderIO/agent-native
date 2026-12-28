@@ -35,8 +35,7 @@ it.each(reviews)(
     const page = show(review);
     const gallery = find(page, "#interface");
     expect(page.querySelector('img[src*="photocraft-brush"]')).toBeNull();
-    const example = page.querySelector("[data-mod-example]");
-    if (example) {
+    for (const example of page.querySelectorAll("[data-mod-example]")) {
       const poster = find(example, "img").getAttribute("src");
       expect(find(example, "a").getAttribute("href")).toContain(
         example.getAttribute("data-mod-example"),

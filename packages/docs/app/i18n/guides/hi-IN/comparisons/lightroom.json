@@ -549,8 +549,8 @@
       "t": "Smart Collections साधारण album बन जाती हैं। अलग-अलग RAW एक्सपोर्ट 42 MP तक काम किए, लेकिन **45 से 60 MP वाली तस्वीरें और 42 MP वाली तस्वीर वाला batch बिना चेतावनी के web app को क्रैश कर गए**।"
     },
     "alt:lightroom:compat.table.row[2].c[0]": {
-      "h": "fadeeb627d97",
-      "t": "कैटलॉग इंपोर्ट की पुष्टि नहीं हुई"
+      "h": "60d8b1ef6970",
+      "t": "कैटलॉग इम्पोर्ट सूचीबद्ध नहीं"
     },
     "alt:lightroom:compat.table.row[2].c[1]": {
       "h": "b7cb3c9f789d",

@@ -39,7 +39,11 @@ export interface Manifest {
   version: number;
   base: string;
   target?: { repo: string; subdir: string };
-  metadata: { intent: string; checks?: { file: string; includes: string }[] };
+  metadata: {
+    intent: string;
+    networkHosts?: string[];
+    checks?: { file: string; includes: string }[];
+  };
 }
 export interface Mod {
   url?: string;
@@ -55,15 +59,17 @@ export function safePath(path: string) {
   check(
     typeof path === "string" &&
       path.length > 0 &&
-      !/[\s\\:\x00-\x1f~*?\[\]]/.test(path) &&
+      !/[\\:\x00-\x1f~*?\[\]]/.test(path) &&
       !path.startsWith("-") &&
       path
         .split("/")
         .every(
           (p) =>
             p &&
+            p === p.trim() &&
             !p.endsWith(".") &&
-            !/^\.(?:git(?:hub|modules|attributes)?|agent-native|env(?:\..*)?)$/i.test(
+            p.toLowerCase() !== "node_modules" &&
+            !/^\.(?:git(?:modules|attributes)?|agent-native|env(?:\..*)?)$/i.test(
               p,
             ),
         ),
@@ -83,16 +89,20 @@ export function paths(patch: string) {
   const lines = patch.slice(0, -1).split("\n");
   let i = 0;
   while (i < lines.length) {
-    const head = /^diff --git a\/(\S+) b\/\1$/.exec(lines[i++] ?? "");
+    const head = /^diff --git a\/(.+) b\/\1$/.exec(lines[i++] ?? "");
     check(head?.[1], "Expected an ordinary Git diff");
     const path = safePath(head[1]);
     files.push(path);
-    const added = lines[i] === "new file mode 100644";
+    const added = /^new file mode 100(?:644|755)$/.test(lines[i] ?? "");
     if (added) i++;
-    if (/^index [0-9a-f]+\.\.[0-9a-f]+(?: 100644)?$/.test(lines[i] ?? "")) i++;
+    if (
+      /^index [0-9a-f]+\.\.[0-9a-f]+(?: 100(?:644|755))?$/.test(lines[i] ?? "")
+    )
+      i++;
     check(
-      lines[i++] === "--- " + (added ? "/dev/null" : "a/" + path) &&
-        lines[i++] === "+++ b/" + path,
+      lines[i++]?.replace(/\t$/, "") ===
+        "--- " + (added ? "/dev/null" : "a/" + path) &&
+        lines[i++]?.replace(/\t$/, "") === "+++ b/" + path,
       "Only regular text additions and edits are allowed",
     );
     let edits = 0;

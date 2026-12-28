@@ -257,12 +257,8 @@
       "t": "Posso pintar à mão diretamente no modelo?"
     },
     "rev:texturecraft:story:painting-by-hand.body": {
-      "h": "5ae344f504d9",
-      "t": "**Bom para colocar marcas na textura plana, embora não tenhamos testado uma mesa digitalizadora.** Você pode pintar na textura plana e ver onde o traço cai no modelo.\n\nUma marca que pintamos na textura plana foi transferida para os mapas de cor e rugosidade exportados. O TextureCraft também descreve pintar diretamente no modelo através das seams sem marcar o verso.\n\n**O suporte a caneta é mais novo que o do Painter.** As notas de versão do TextureCraft descrevem suporte a pressão no Mac e Linux, mas seu guia o exclui em navegadores de desktop.\n\nUma pessoa afirma que é difícil mudar o tamanho do pincel com uma caneta sem também mudar a dureza. A Adobe documenta pressão para tamanho e fluxo no Painter.\n\nNão testamos uma mesa digitalizadora em nenhum dos apps."
-    },
-    "rev:texturecraft:story:painting-by-hand.img[0].alt": {
-      "h": "cf92c8009750",
-      "t": "Uma flor de giz de cera vermelha e verde pintada na lateral de uma TV no TextureCraft"
+      "h": "8d4f7e8152d0",
+      "t": "**Bom para colocar marcas na textura plana, embora não tenhamos testado uma mesa digitalizadora.** Você pode pintar na textura plana e ver onde o traço cai no modelo. Também funciona ao contrário. Este traço em uma esfera aparece na sua textura plana.\n\nUma marca que pintamos na textura plana foi transferida para os mapas de cor e rugosidade exportados. O TextureCraft também descreve pintar diretamente no modelo através das seams sem marcar o verso.\n\n**O suporte a caneta é mais novo que o do Painter.** As notas de versão do TextureCraft descrevem suporte a pressão no Mac e Linux, mas seu guia o exclui em navegadores de desktop.\n\nUma pessoa afirma que é difícil mudar o tamanho do pincel com uma caneta sem também mudar a dureza. A Adobe documenta pressão para tamanho e fluxo no Painter.\n\nNão testamos uma mesa digitalizadora em nenhum dos apps."
     },
     "rev:texturecraft:story:game-textures.heading": {
       "h": "41bedfd6f5cf",
@@ -495,6 +491,10 @@
     "gr:reviews/texturecraft:TextureCraft:User feedback.st": {
       "h": "a1854e1350e4",
       "t": "Poucos relatos"
+    },
+    "rev:texturecraft:story:painting-by-hand.clip.alt": {
+      "h": "2089e8acb3db",
+      "t": "TextureCraft com uma esfera branca lisa à esquerda e sua textura plana em branco à direita. O ponteiro pinta um traço largo vermelho-escuro sobre a esfera, que também aparece na textura plana, e em seguida o traço é desfeito."
     }
   }
 }

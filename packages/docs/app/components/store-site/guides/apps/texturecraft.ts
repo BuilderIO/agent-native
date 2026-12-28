@@ -1,3 +1,4 @@
+import { texturecraftPaint } from "../clips";
 import { substance3dPainterPerformance } from "../substance-3d-painter-performance";
 import type { AppGuide } from "../types";
 
@@ -133,16 +134,9 @@ export const texturecraft: AppGuide = {
       kind: "images",
       id: "painting-by-hand",
       heading: "Can I paint on the model by hand?",
-      body: "**Good for placing marks on the flat texture, though we haven’t tested a pen tablet.** You can paint on the flat texture and see where the stroke lands on the model.\n\nA mark we painted on the flat texture carried through to exported color and roughness maps. TextureCraft also describes painting across seams directly on the model without marking the back.\n\n**Pen support is newer than Painter’s.** TextureCraft’s release notes describe pressure support on Mac and Linux, but its guide rules it out in desktop browsers.\n\nOne person says it’s hard to change brush size with a pen without also changing hardness. Adobe documents pressure for size and flow in Painter.\n\nWe haven’t tested a tablet in either app.",
-      images: [
-        {
-          label: "TextureCraft, the makers’ example from an early version",
-          src: "/store-preview/guides/texturecraft-review/workspace-texturecraft.webp",
-          alt: "A red and green crayon flower painted on the side of a TV in TextureCraft",
-          width: 1600,
-          height: 1000,
-        },
-      ],
+      body: "**Good for placing marks on the flat texture, though we haven’t tested a pen tablet.** You can paint on the flat texture and see where the stroke lands on the model. It works the other way too. This stroke on a ball appears on its flat texture.\n\nA mark we painted on the flat texture carried through to exported color and roughness maps. TextureCraft also describes painting across seams directly on the model without marking the back.\n\n**Pen support is newer than Painter’s.** TextureCraft’s release notes describe pressure support on Mac and Linux, but its guide rules it out in desktop browsers.\n\nOne person says it’s hard to change brush size with a pen without also changing hardness. Adobe documents pressure for size and flow in Painter.\n\nWe haven’t tested a tablet in either app.",
+      images: [],
+      clip: texturecraftPaint,
     },
     {
       kind: "images",

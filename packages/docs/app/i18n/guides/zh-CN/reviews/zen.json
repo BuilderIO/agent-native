@@ -53,8 +53,8 @@
       "t": "Zen 的功能评分是与 Arc 对比得出的。Chrome 指南使用的是另一套检查清单。"
     },
     "rev:zen:desc": {
-      "h": "9491b69dd003",
-      "t": "Zen 像 Arc 一样用空间来整理标签页。Zen 表示，导入时会跳过未固定的标签页；在我们评测的 Mac 和 Windows 版本中，受保护的视频无法播放。"
+      "h": "c7415964250b",
+      "t": "Zen 像 Arc 一样把标签页分到不同空间。Zen 表示其导入工具会跳过未固定的标签页。"
     },
     "rev:zen:v.intro": {
       "h": "1f69c413e961",
@@ -77,8 +77,8 @@
       "t": "**您可以从广告拦截器开始使用。** Zen 会在设置过程中询问是否安装完整的 uBlock Origin。若可用，它会默认选中；您也可以选择不安装。"
     },
     "rev:zen:v.bad[0]": {
-      "h": "63c1955feac2",
-      "t": "**我们评测的版本中，受保护的视频无法播放。** Netflix、Disney+、Prime Video 和 Spotify 的网页播放器在 Mac 和 Windows 上均失败。两个公开的 Widevine 视频在 Mac 上的 1.28b 中播放成功。我们尚未在该版本中试用这些服务。"
+      "h": "5ac940fb4124",
+      "t": "**我们没有试用 Netflix 本身。** 一个受保护的测试视频在 Mac 上的 Zen 1.28b 中可以播放。Zen 曾表示 1.27.1b 无法播放受保护视频。"
     },
     "rev:zen:v.bad[1]": {
       "h": "5be408a9d911",
@@ -253,12 +253,12 @@
       "t": "它能播放 Netflix 吗？"
     },
     "rev:zen:story:can-it-play-netflix.b[0].t[0]": {
-      "h": "5a3ace4cf4dd",
-      "t": "**Netflix 在 Zen 1.28b 中仍未得到确认。** Zen 报告称，在我们评测的 1.27.1b 版本中，受保护的视频在 Mac 和 Windows 上无法工作。"
+      "h": "5e444a0d535e",
+      "t": "**一个受保护的测试视频在 Mac 上的 Zen 1.28b 中可以播放。** 我们没有试用 Netflix 本身。"
     },
     "rev:zen:story:can-it-play-netflix.b[1].t[0]": {
-      "h": "44026247257c",
-      "t": "两个使用 Widevine（即 Netflix 所用的版权保护技术）的公开视频在 Mac 上的 1.28b 中播放成功。我们可以在其中一个视频中快进五分钟，另一个视频则以 1080p 播放。"
+      "h": "59f11ced9bf9",
+      "t": "两个使用 Widevine（Netflix 所用的版权保护技术）的公开视频在 Mac 上的 1.28b 中播放成功。其中一个可以向后跳五分钟，另一个以 1080p 播放。Zen 曾表示 1.27.1b 无法播放受保护视频。"
     },
     "rev:zen:story:links-in-the-right-space.heading": {
       "h": "73d308c17a03",
@@ -473,8 +473,8 @@
       "t": "Zen 也将此功能称为 Boosts。"
     },
     "rev:zen:note:netflix-and-other-protected-video": {
-      "h": "46cb7d7bccc5",
-      "t": "我们评测的版本中，受保护的视频无法播放。两个公开的 Widevine 测试视频在 Mac 上的 Zen 1.28b 中播放成功。我们没有测试 Netflix。Arc 是否播放了受保护的视频，在我们能阅读的页面上没有说明，而且 Arc 已无法再试用。"
+      "h": "621b4bb10576",
+      "t": "一个受保护的测试视频在 Mac 上的 Zen 1.28b 中可以播放。我们没有试用 Netflix 本身。Zen 曾表示 1.27.1b 无法播放受保护视频。"
     },
     "rev:zen:note:pinned-tabs-that-stay-put": {
       "h": "9cb493f10909",

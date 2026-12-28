@@ -3,7 +3,13 @@
 import { existsSync } from "node:fs";
 import { resolve } from "node:path";
 
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import {
+  cleanup,
+  fireEvent,
+  render,
+  screen,
+  within,
+} from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 import { afterEach, assert, expect, it, onTestFinished, vi } from "vitest";
 
@@ -618,7 +624,8 @@ it("says when a mod can't be installed and plays its clip only on its own page",
   }
 });
 
-it("says that the Smooth brush recording was sped up", () => {
+// oracle-change: The earlier clip did not use the released brush patch.
+it("offers Smooth brush without the old recording", () => {
   const { container } = render(
     <SnackbarProvider>
       <MemoryRouter>
@@ -626,7 +633,13 @@ it("says that the Smooth brush recording was sped up", () => {
       </MemoryRouter>
     </SnackbarProvider>,
   );
-  expect(container.textContent).toContain("store.modDetail.spedUp");
+  expect(container.textContent).not.toContain("store.modDetail.unavailable");
+  expect(modVideo(findMod("photocraft-smooth-brush"))).toBeUndefined();
+  expect(
+    screen
+      .getByRole("link", { name: "store.modDetail.get" })
+      .getAttribute("href"),
+  ).toBe("/download/#store=mod/photocraft-smooth-brush");
 });
 
 // oracle-change: Match names in Univer now shows a clip instead of a pair of pictures.
@@ -668,8 +681,10 @@ it.each([
       <ModsBrowser term={term} appId="all" />
     </MemoryRouter>,
   );
-  const first = screen.getAllByRole("link").at(0);
-  assert.isDefined(first);
+  const rows = document.querySelector<HTMLElement>('[data-mods="rows"]');
+  assert(rows, "expected mod search results");
+  const first = within(rows).getAllByRole("link").at(0);
+  assert(first, "expected the first mod row link");
   expect(first.textContent).toMatch(
     term === "Merge shades"
       ? /^Merge shades/

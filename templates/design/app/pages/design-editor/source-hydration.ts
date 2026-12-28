@@ -508,6 +508,10 @@ export class SourceHydration {
     return promise;
   }
 
+  get signal(): AbortSignal {
+    return this.controller.signal;
+  }
+
   dispose(): void {
     this.disposed = true;
     for (const entry of this.queue.splice(0)) entry.cancel();

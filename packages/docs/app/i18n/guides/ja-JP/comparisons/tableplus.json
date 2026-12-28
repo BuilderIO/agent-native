@@ -409,24 +409,24 @@
       "t": "TablePlus インポートは挙げられていません"
     },
     "alt:tableplus:compat.table.row[0].c[1]": {
-      "h": "7cc295762a9c",
-      "t": "ここでは未確認"
+      "h": "59c11a68e9ea",
+      "t": "TablePlus のクエリ読み込みは記載なし"
     },
     "alt:tableplus:compat.table.row[0].c[2]": {
       "h": "88936f44ef72",
       "t": "接続を再設定するか、CSV から詳細をインポートしてください。"
     },
     "alt:tableplus:compat.table.row[1].c[0]": {
-      "h": "7cc295762a9c",
-      "t": "ここでは未確認"
+      "h": "92b7cdebbaa1",
+      "t": "TablePlus の読み込みは記載なし"
     },
     "alt:tableplus:compat.table.row[1].c[1]": {
-      "h": "7cc295762a9c",
-      "t": "ここでは未確認"
+      "h": "92b7cdebbaa1",
+      "t": "TablePlus の読み込みは記載なし"
     },
     "alt:tableplus:compat.table.row[1].c[2]": {
-      "h": "19baeeb0e36e",
-      "t": "DbGateでどちらかを引き継げるかは確認していないため、**もう一度設定する時間を見込んでください**。"
+      "h": "38e6860a2de8",
+      "t": "DbGate には TablePlus の読み込みの記載がないため、**両方を設定し直す時間を確保してください**。"
     },
     "alt:tableplus:cred[0].text": {
       "h": "4cb990cdb5df",

@@ -1,21 +1,22 @@
 ---
 title: "Create and publish mods"
 description: "The CLI can turn a Git diff into a mod, check it locally and preview what you'd share on GitHub."
+search: "publish"
 ---
 
 # Create and publish mods
 
-A source mod packages a code change for others to install. You can use the [`an-mod-publish` skill](/docs/skills/) or try this example locally.
+A mod packages a code change for others to install. The easiest way is to ask your agent, with the [`an-mod-publish` skill](/docs/skills/):
 
-<Callout tone="warning">
-  `an-mod publish` pushes a new branch to GitHub right away, without asking. In
-  a public repository, anyone can see the branch and the Git name and email on
-  its commit. Run it with `--dry-run` first.
-</Callout>
+```text
+Use an-mod to save this change as a mod and publish it.
+```
+
+`publish` shows you what it will share and asks before it uploads. To do each step yourself, follow the rest of this page.
 
 ## Capture one change {#capture}
 
-In the [catalog copy of Excalidraw](/docs/mod-cli-install/#source), start with a clean checkout. Open `packages/excalidraw/locales/en.json`. Change the `exportImage` value from `Export image...` to `Export drawing as image...` and save it. Leave the edit uncommitted.
+In the [catalog copy of Excalidraw](/docs/mod-cli-manage/#source), start with a clean checkout. Open `packages/excalidraw/locales/en.json`. Change the `exportImage` value from `Export image...` to `Export drawing as image...` and save it. Leave the edit uncommitted.
 
 ```bash
 npx an-mod@latest diff --base HEAD
@@ -92,9 +93,9 @@ npx an-mod@latest publish .agent-native/mods/clear-menu-label \
   --to owner/repo/mods/clear-menu-label --dry-run
 ```
 
-Look for `planned` and the same `digest` (file fingerprint) as `validate`. This preview doesn't contact GitHub. Check the repository's visibility and your push access there. Review all three files for private data.
+Look for `planned` and the same `digest` (file fingerprint) as `validate`. This preview doesn't contact GitHub. Check that you can push to the repository.
 
-When you're ready to share, repeat the command without `--dry-run`. It pushes a new branch right away, without asking. In a public repository, anyone can see the branch and the Git name and email on its commit. Share the returned `url` so teammates can [inspect and install that exact commit](/docs/mod-cli-stack/#github). Publishing to GitHub doesn't submit the mod to Apps & Mods.
+When you're ready to share, repeat the command without `--dry-run`. `publish` shows you what it will share and asks `Publish this mod? [y/N]` before it pushes a new branch. In a script, add `--yes`. Share the returned `url` so teammates can [inspect and install that exact commit](/docs/mod-cli-manage/#github). Publishing to GitHub doesn't submit the mod to Apps & Mods.
 
 For updates, merge the branch into the destination's default branch first. Keep the same `id` and `app`, and increase the integer `version`.
 

@@ -18,7 +18,7 @@ import {
 } from "node:fs";
 import { createServer } from "node:http";
 import { tmpdir } from "node:os";
-import { basename, join, resolve } from "node:path";
+import { join, resolve } from "node:path";
 import { test } from "node:test";
 import { pathToFileURL } from "node:url";
 
@@ -26,6 +26,7 @@ import { liveComponentCommand, shortcut } from "../src/apps.ts";
 import { catalogData, listing } from "../src/catalog.ts";
 import { hasPrivateText, paths, remoteLocation } from "../src/packages.ts";
 import { hash, withLease, rootOf } from "../src/runtime.ts";
+import { trashUnusedCopies } from "../src/unused-copies.ts";
 import { job } from "../src/updates.ts";
 const cli = resolve("src/cli.ts");
 const git = (cwd, ...args) =>
@@ -73,8 +74,11 @@ function setup(
   const env = {
     ...process.env,
     HOME: home,
+    NODE_OPTIONS:
+      "--import=" + new URL("./fixtures/revocations.mjs", import.meta.url).href,
     USERPROFILE: home,
     T3CODE_HOME: join(home, ".agent-native-desktop"),
+    XDG_DATA_HOME: "",
     AGENT_NATIVE_APPS_DIR: "",
     AGENT_NATIVE_MODS_CATALOG: resolve("../docs/public/mods/index.json"),
     GIT_ALLOW_PROTOCOL: "file",
@@ -809,6 +813,9 @@ test("the public catalog distinguishes aliases, source mods and Desktop listings
   );
   assert.equal(listing(data, "ghostty-fix-this-error").status, "desktop");
   assert.equal(listing(data, "ghostty-tag-agent").status, "source");
+  // oracle-change: Explode layers was withdrawn from the source catalog.
+  assert.equal(listing(data, "figcraft-explode-layers").status, "desktop");
+  assert.equal(listing(data, "figcraft-explode-layers").source, undefined);
   assert.throws(() =>
     catalogData({ ...data, mods: [...data.mods, data.mods[0]] }),
   );
@@ -861,12 +868,21 @@ test("schedules pin the worker and never invoke npx", () => {
   assert.ok(task.windows.includes("WEEKLY"));
   assert.doesNotMatch(JSON.stringify(task), /npx/);
 });
+test("workflow and executable source files with spaces are valid", () => {
+  const file = ".github/workflows/my build.yml";
+  assert.deepEqual(
+    paths(
+      `diff --git a/${file} b/${file}\nindex abc..def 100755\n--- a/${file}\t\n+++ b/${file}\t\n@@ -1 +1 @@\n-a\n+b\n`,
+    ),
+    [file],
+  );
+});
 test("unsafe patch formats fail closed", () => {
   for (const name of [
     ".git/config",
     "../bad",
     ".agent-native/mods.lock.json",
-    ".github/workflows/run.yml",
+    "node_modules/unsafe.js",
     ".env",
   ])
     assert.throws(() =>
@@ -1648,7 +1664,7 @@ test("a Desktop GitHub publication targets its catalog app and keeps the pinned 
   assert.deepEqual(readdirSync(desktop), ["installed.json"]);
 
   const mod = files["mod.t3mod.json"];
-  const unsafe = mod.patch.replaceAll(file, ".github/workflows/run.yml");
+  const unsafe = mod.patch.replaceAll(file, ".git/config");
   for (const [changes, error] of [
     [{ "change.patch": mod.patch + " " }, /does not match/],
     [{ "mod.t3mod.json": { ...mod, base: "f".repeat(40) } }, /does not match/],
@@ -2345,6 +2361,7 @@ test("skills setup distinguishes cancellation, exclusions and completed installs
     "an-mod-add",
     "an-mod-search",
     "an-mod-publish",
+    "an-mod-publish-app",
   ];
   const report = names.map((name) => ({
     name,
@@ -2360,7 +2377,10 @@ test("skills setup distinguishes cancellation, exclusions and completed installs
   const partial = call(install, 1);
   assert.equal(partial.state, "error");
   assert.deepEqual(partial.missing, ["an-mod-publish"]);
-  assert.deepEqual(partial.skills, names.slice(0, 4));
+  assert.deepEqual(
+    partial.skills,
+    names.filter((name) => name !== "an-mod-publish"),
+  );
   report[4] = { name: "an-mod-publish", status: "installed", agents: [] };
   reply();
   assert.deepEqual(call(install, 1).missing, ["an-mod-publish"]);
@@ -2407,7 +2427,15 @@ test("app and mod command installs, runs and reopens the same branch while the c
   const run = (id, flags = [], status = 0) => {
     const result = spawnSync(
       process.execPath,
-      [join(src, "cli.ts"), id, "custom", "--json", "--foreground", ...flags],
+      [
+        join(src, "cli.ts"),
+        id,
+        "custom",
+        "--json",
+        "--foreground",
+        "--yes",
+        ...flags,
+      ],
       {
         env: {
           ...env,
@@ -2592,8 +2620,11 @@ test("native package launches pin the repository and revision before installing"
   manifest.target.repo = "microsoft/vscode";
   writeFileSync(path, JSON.stringify(manifest));
   const args = ["vscode", folder, "--plan"];
-  assert.match(call(args, 2).error, /Expected a package for microsoft\/vscode/);
-  manifest.base = "5333c1dd678257d8b3d71cbd683e0923ad2d3d0d";
+  const plan = call(args);
+  assert.equal(plan.appRevision, "5333c1dd678257d8b3d71cbd683e0923ad2d3d0d");
+  assert.equal(plan.mod.base, manifest.base);
+  assert.notEqual(plan.appRevision, plan.mod.base);
+  manifest.base = plan.appRevision;
   writeFileSync(path, JSON.stringify(manifest));
   assert.equal(call(args).state, "planned");
   manifest.target.repo = "other/vscode";
@@ -3024,10 +3055,10 @@ test("Ghostty Tag starts with its own settings file and never the person's", (t)
   assert.match(call(args, 1).error, /GhosttyKit with Zig 0\.17\.0 failed/);
   const profile = join(app.root, ".git/agent-native/ghostty");
   const commit = git(app.root, "rev-parse", "HEAD");
+  // The build lives in the one visible source folder, keyed by commit.
   const bundle = join(
     app.root,
-    ".git/agent-native/launch",
-    commit,
+    "../ghostty-source",
     "macos/build/ReleaseLocal/GhosttyTag.app/Contents",
   );
   mkdirSync(join(bundle, "MacOS"), { recursive: true });
@@ -3191,10 +3222,53 @@ chmod +x "$out/my-editor"`,
     readFileSync(join(home, "builds"), "utf8").trim().split("\n").length,
     1,
   );
+  // Leaving a version keeps its copy, because the app built from it opens with it again.
+  const gitApp = (...args) =>
+    execFileSync("git", args, { cwd: app.root, env, encoding: "utf8" }).trim();
+  const originalCommit = gitApp("rev-parse", "HEAD");
+  gitApp("commit", "-q", "--allow-empty", "-m", "Modded");
+  const modded = gitApp("rev-parse", "HEAD");
+  const copy = call(args).cwd;
+  // One stable visible source folder moves between commits; it is never
+  // a per-commit launch copy to trash.
+  assert.equal(copy, cwd);
+  assert.equal(
+    execFileSync("git", ["rev-parse", "HEAD"], {
+      cwd: copy,
+      env,
+      encoding: "utf8",
+    }).trim(),
+    modded,
+  );
+  gitApp("reset", "-q", "--hard", "HEAD~1");
+  const trash = { files: join(home, "trash") };
+  mkdirSync(trash.files);
+  const results = trashUnusedCopies(app.root, {
+    current: originalCommit,
+    trash,
+    programs: () => "",
+  });
+  // Nothing still needed may be trashed: the built app for the original
+  // commit stays keyed by that commit, outside the source folder.
+  assert.ok(results.every((r) => !r.trashed));
+  assert.equal(
+    existsSync(
+      join(
+        profile,
+        "built",
+        originalCommit,
+        "My Editor.app/Contents/Info.plist",
+      ),
+    ),
+    true,
+  );
+  gitApp("reset", "-q", "--hard", modded);
+  assert.equal(call(args).cwd, copy);
+  gitApp("reset", "-q", "--hard", "HEAD~1");
   const info = join(
     profile,
     "built",
-    basename(cwd),
+    originalCommit,
     "My Editor.app/Contents/Info.plist",
   );
   const plist = readFileSync(info, "utf8");
@@ -3351,7 +3425,7 @@ void test("bundled Excalidraw, Ghostty, VS Code, Zed and FigCraft mods plan offl
     ["vscode", "vscode-pr-map", "microsoft/vscode"],
     ["zed", "zed-test-screenshot", "zed-industries/zed"],
     ["figcraft", "figcraft-compare-gaps", "storytold/figcraft"],
-    ["figcraft", "figcraft-explode-layers", "storytold/figcraft"],
+    ["figcraft", "figcraft-merge-shades", "storytold/figcraft"],
   ]) {
     const { source } = listing(data, id);
     assert.ok(source);
@@ -3473,7 +3547,7 @@ test("detached commits keep saved mods visible and block unmodified launches and
     { mode: 0o755 },
   );
   env.PATH = home + ":/usr/bin:/bin";
-  assert.equal(call(open).commit, first.commit);
+  assert.equal(call([...open, "--yes"]).commit, first.commit);
   assert.equal(readFileSync(join(home, "ran"), "utf8"), "first\n");
 });
 
@@ -3786,7 +3860,7 @@ for (const id of ["figcraft", "photocraft"])
     git(home, "clone", "-q", "--bare", repo, id + ".git");
     env.GIT_CONFIG_VALUE_0 = "https://github.com/storytold/";
     env.PATH = home + ":/usr/bin:/bin";
-    const args = [app.id, manifest.id, "--foreground"];
+    const args = [app.id, manifest.id, "--foreground", "--yes"];
     writeFileSync(join(home, "cargo"), "#!/bin/sh\nexit 1\n", { mode: 0o755 });
     const rustc = join(home, "rustc");
     function expectNoInstall() {
@@ -3863,7 +3937,7 @@ if [ "$PWD" = "$HOME/other-project" ]; then echo rustc 1.80.0; else echo rustc 1
     const head = git(root, "rev-parse", "HEAD");
     const trees = git(root, "worktree", "list", "--porcelain");
     writeFileSync(rustc, "#!/bin/sh\necho rustc 1.94.0\n");
-    assert.equal(call(["open", id], 1).error, first);
+    assert.equal(call(["open", id, "--yes"], 1).error, first);
     assert.equal(call(args, 1).error, first);
     const plan = call([...args, "--plan"]);
     assert.equal(plan.installed, true);
@@ -3887,7 +3961,7 @@ if [ "$PWD" = "$HOME/other-project" ]; then echo rustc 1.80.0; else echo rustc 1
     assert.equal(launched(), "unset unset");
     env.RUSTUP_AUTO_INSTALL = "1";
     env.RUSTUP_TOOLCHAIN = env.EXPECTED_TOOLCHAIN = "my-toolchain";
-    assert.equal(call(["open", id, "--foreground"]).state, "closed");
+    assert.equal(call(["open", id, "--foreground", "--yes"]).state, "closed");
     assert.equal(launched(), "my-toolchain 1");
   });
 
@@ -3966,7 +4040,8 @@ exit "$BUILD_STATUS"
     { mode: 0o755 },
   );
   const common = join(app.root, ".git/agent-native");
-  const cwd = join(common, "launch", app.base);
+  // The visible sibling source folder the build must stay inside.
+  const cwd = join(app.root, "../figcraft-source");
   env.ARTIFACT = join(cwd, "target/release/figcraft");
   env.BUILD_STATUS = "1";
   assert.match(call(open, 1).error, /FigCraft failed to build/);
@@ -4002,4 +4077,177 @@ exit "$BUILD_STATUS"
   assert.match(call(open, 2).error, /changed build identity/);
   writeFileSync(file, JSON.stringify({ ...record, setup: ["cargo", "run"] }));
   assert.match(call(open, 2).error, /Invalid figcraft command/);
+});
+
+test("Store links resolve like IDs, without treating lookalike domains as trusted", (t) => {
+  const { call } = setup(t);
+  for (const url of [
+    "https://www.agent-native.com/apps/mods/simple-sidebar/?utm_source=github",
+    "https://agent-native.com/apps/?tab=mods&mod=simple-sidebar",
+  ])
+    assert.deepEqual(
+      call(["info", url]).mod,
+      call(["info", "simple-sidebar"]).mod,
+    );
+  call(
+    ["info", "https://agent-native.com.example.org/apps/mods/simple-sidebar"],
+    2,
+  );
+  call(
+    ["info", "https://agent-native.com/apps/?tab=mods&mod=inbox&mod=other"],
+    2,
+  );
+});
+
+test("startup edits require trust before running and withdrawal checks still apply", (t) => {
+  const { call, mod, env, home } = setup(t, true);
+  const root = call(["install", "example/fixture"]).root;
+  const startup = mod("startup", "package.json");
+  assert.match(
+    call(["validate", startup]).checks.warnings.join(" "),
+    /startup/,
+  );
+  call(["add", startup], 0, root);
+  const error = call(["open", "fixture", "--foreground"], 2, home).error;
+  assert.match(error, /trust the author/);
+  assert.match(error, /startup/);
+  assert.equal(existsSync(join(home, "ran")), false);
+  call(["remove", "startup"], 0, root);
+  const feature = mod("extra");
+  const digest = hash(readFileSync(join(feature, "changes.patch")));
+  env.FIXTURE_REVOCATIONS = JSON.stringify([digest]);
+  assert.match(call(["add", feature], 2, root).error, /withdrawn/);
+  assert.equal(call(["status"], 0, root).mods.length, 0);
+  env.FIXTURE_REVOCATIONS = "[]";
+  call(["add", feature], 0, root);
+  assert.match(
+    call(["open", "fixture", "--foreground"], 2, home).error,
+    /Only continue if you trust the author/,
+  );
+  call(["open", "fixture", "--foreground", "--yes"], 0, home);
+  // Finder shortcuts have no terminal. Consent only covers this exact stack.
+  call(["open", "fixture", "--foreground"], 0, home);
+  call(["add", mod("second", "README.md")], 0, root);
+  assert.match(
+    call(["open", "fixture", "--foreground"], 2, home).error,
+    /Only continue if you trust the author/,
+  );
+  call(["remove", "second"], 0, root);
+  env.FIXTURE_REVOCATIONS = JSON.stringify([digest]);
+  assert.match(
+    call(["open", "fixture", "--yes", "--foreground"], 2, home).error,
+    /withdrawn/,
+  );
+  env.FIXTURE_REVOCATIONS = "offline";
+  assert.match(
+    call(["open", "fixture", "--yes", "--foreground"], 1, home).error,
+    /Reconnect/,
+  );
+  call(["remove", "extra"], 0, root);
+});
+
+test("an unpinned native catalog app keeps editable source when no launcher exists", (t) => {
+  const { call, env, home, mod } = setup(t, false, {
+    "src-tauri/Cargo.toml": "# original\n",
+  });
+  env.AGENT_NATIVE_MODS_CATALOG = join(home, "catalog.json");
+  writeFileSync(
+    env.AGENT_NATIVE_MODS_CATALOG,
+    JSON.stringify({
+      schemaVersion: 1,
+      repository: "BuilderIO/agent-native",
+      mods: [],
+      apps: [{ id: "fixture", name: "Native app", repo: "example/fixture" }],
+    }),
+  );
+  const folder = mod("native", "src-tauri/Cargo.toml");
+  const digest = hash(readFileSync(join(folder, "changes.patch")));
+  const args = [
+    "fixture",
+    folder,
+    "--dir",
+    join(home, "apps"),
+    "--expect-patch",
+  ];
+  assert.match(call([...args, "0".repeat(64)], 2).error, /changed/);
+  assert.equal(existsSync(join(home, "apps", "fixture")), false);
+  const result = call([...args, digest]);
+  assert.equal(result.state, "source_ready");
+  assert.equal(
+    readFileSync(join(result.source, "src-tauri/Cargo.toml"), "utf8"),
+    "native\n",
+  );
+  assert.equal(
+    readFileSync(join(result.root, "src-tauri/Cargo.toml"), "utf8"),
+    "# original\n",
+  );
+  assert.equal(existsSync(join(home, "ran")), false);
+});
+
+test("a GitHub app outside the catalog launches with a mod from a clean home", (t) => {
+  const { call, mod, home, base, env } = setup(t, true);
+  const folder = mod("unlisted");
+  const dir = join(home, "unlisted-apps");
+  const url = "https://github.com/example/fixture";
+  const args = [url, folder, "--dir", dir, "--foreground"];
+  assert.equal(call([...args, "--plan"]).repo, "example/fixture");
+  assert.equal(existsSync(dir), false);
+  assert.match(call(args, 2).error, /trust the author/);
+  assert.equal(existsSync(join(home, "ran")), false);
+  const result = call([...args, "--yes"]);
+  assert.equal(
+    readFileSync(join(result.source, "item.txt"), "utf8"),
+    "unlisted\n",
+  );
+  assert.equal(readFileSync(join(home, "ran"), "utf8"), result.source);
+  assert.equal(
+    call(["fixture", folder, "--dir", dir, "--foreground"]).source,
+    result.source,
+  );
+  assert.match(
+    call(["example/other", folder, "--dir", dir], 2).error,
+    /different repository/,
+  );
+  const pinned = "example/fixture@" + base;
+  const run = ["app", pinned, "--dir", join(home, "direct"), "--foreground"];
+  assert.match(call(run, 2).error, /github.com\/example\/fixture/);
+  assert.equal(call([...run, "--yes"]).state, "closed");
+  env.FIXTURE_REVOCATIONS = JSON.stringify([base]);
+  assert.match(call([...run, "--yes"], 2).error, /withdrawn/);
+});
+test("add can fetch an unlisted app without running it", (t) => {
+  const { home, mod, call } = setup(t, true);
+  const dir = join(home, "auto");
+  const args = ["add", mod("tweak"), "--dir", dir];
+  assert.equal(call([...args, "--plan"]).install, true);
+  assert.equal(existsSync(dir), false);
+  call(args);
+  assert.equal(
+    call(["status", "--repo", "fixture", "--dir", dir]).mods[0].id,
+    "tweak",
+  );
+  assert.equal(existsSync(join(home, "ran")), false);
+});
+
+test("a Desktop handoff binds both the GitHub app revision and mod bytes", (t) => {
+  const { call, mod, home, base } = setup(t, true);
+  const folder = mod("pinned");
+  const dir = join(home, "pinned-apps");
+  const args = [folder, "--dir", dir, "--foreground", "--yes"];
+  const repo = "example/fixture@";
+  assert.match(call([repo + "main", ...args], 2).error, /different repository/);
+  assert.match(
+    call([repo + base, ...args, "--expect-patch", "a".repeat(64)], 2).error,
+    /mod changed/,
+  );
+  assert.equal(existsSync(dir), false);
+  const result = call([repo + base, ...args]);
+  assert.equal(
+    readFileSync(join(result.source, "item.txt"), "utf8"),
+    "pinned\n",
+  );
+  assert.match(
+    call([repo + "f".repeat(40), ...args], 2).error,
+    /differs from the pinned source/,
+  );
 });

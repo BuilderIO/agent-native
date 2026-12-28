@@ -396,7 +396,6 @@ function pool(sources: readonly Counted[]) {
   const total = positive + mixed + negative;
   return { total, score: (100 * (positive + mixed / 2)) / total };
 }
-/** An F is a D of exactly zero, so it isn’t a further step down. */
 const letterRank = (score: number) =>
   Math.min(3, "ABCDF".indexOf(letterGrade(score)));
 

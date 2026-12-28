@@ -18,7 +18,7 @@ Our first clock ran until the picture stopped changing. That included the whole 
 
 The counted runs saved only the number of pixels that differed from the finished screen. We recorded each app twice more with every frame saved. Two AI readers independently chose the first readable frame without seeing times or grades. We matched that point to the counted runs using the pixel counts. OpenClaw changed in one step, so its times stayed the same.
 
-On the New task screen in Manus, one reader could read the last words, “Explore more”, after about 0.40 seconds. The other picked the sharper frame at about 0.45 seconds. We used the first reading because a slight fade was allowed. The second gave 1762, 1728 and 1733 ms and 86.43 (B). The earliest frame either reader considered reasonable gave 89.49 (B). Manus accepted typing about 0.2 seconds after the click.
+On the New task screen in Manus, one reader could read the last words, “Explore more”, about 0.40 seconds after the screen started to change. The other picked the sharper frame at about 0.45 seconds. We used the first reading because a slight fade was allowed. The second gave 1762, 1728 and 1733 ms and 86.43 (B). The earliest frame either reader considered reasonable gave 89.49 (B). Manus accepted typing about 0.2 seconds after the click.
 
 ## Job selection and repeats
 

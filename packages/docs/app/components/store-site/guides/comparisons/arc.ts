@@ -134,9 +134,11 @@ export const arc: GuideData = {
       },
       {
         id: "netflix-and-other-protected-video",
-        name: "Netflix and other protected video",
+        name: "Protected video (DRM test)",
         values: ["unknown", "verified", "verified"],
-        note: "Two public Widevine test videos played in Zen 1.28b on a Mac. We didn’t try Netflix. Brave says it asks before installing Widevine, the component Netflix uses for protected video. Whether Arc played Netflix and other protected video isn’t stated on the pages we could read, and Arc is no longer available to try.",
+        note: "A protected test video played in Zen 1.28b and in Brave 1.101.68 on a Mac. Brave needed Widevine turned on first. We didn’t try Netflix itself. Zen said protected video didn’t work in 1.27.1b. Arc couldn’t be tested: a new install of Arc 1.178.2 on a Mac showed only a closing message, with no way to sign in.",
+        reasons: ["Closed; a new install won’t let you in"],
+        tested: [1, 2],
         sources: [
           "",
           "https://github.com/zen-browser/desktop/releases/tag/1.28b",
@@ -158,7 +160,9 @@ export const arc: GuideData = {
         id: "your-arc-spaces-imported",
         name: "Your Arc spaces, imported",
         values: ["unknown", "verified", "missing"],
-        note: "Brave’s code lists what its Mac importer brings over, and Arc spaces aren’t on it. Arc: this was about leaving Arc, so it doesn’t apply.",
+        note: "On a Mac, Zen 1.28b offered Arc as an import source, with spaces and pinned tabs. Brave 1.101.68 offered only Google Chrome and a bookmarks file. We couldn’t move real spaces, because a new Arc install won’t let you sign in. Arc: this was about leaving Arc, so it doesn’t apply.",
+        reasons: ["Doesn’t apply to Arc"],
+        tested: [2],
         sources: [
           "",
           "https://zen-browser.app/release-notes/",
@@ -303,5 +307,5 @@ export const arc: GuideData = {
   takeaway:
     "**Choose Zen first** if spaces, pinned tabs and link previews were the reason you used Arc.\n\n**Choose Brave** if you depend on a Chrome extension or want the same browser on your phone.\n\n**Choose Dia** if you want to bring passwords and extensions over from Arc and prefer to stay with the same company.",
   method:
-    "Last updated December 2026. The feature table covers Arc, Zen and Brave. Its answers come from the makers’ websites, documentation, release notes and public code, and from published reports about Arc. We tested Brave 1.101.68 ourselves on December 23, 2026 for old tabs, link previews and opening links in a chosen space. We tried Zen’s Glance in Zen 1.27.1b ourselves on December 23, 2026: Shift-click opened our test link over the page. Zen’s space-routing rules come from its 1.28b release notes. We also checked two public Widevine videos on a Mac in 1.28b, a later release than the 1.27.1b build we reviewed. Everything about Arc’s closing comes from its maker’s site, read on the day it closed. We couldn’t use Arc or try importing into Zen, because Arc had already closed. We left bookmarks and syncing between computers out of the feature table, because we couldn’t check them in Arc. What Zen imports comes from its release notes and source code. The list reflects what some Arc users want, like bringing Arc spaces over, so these grades differ from the ones on our Chrome page. The video check covers Mac only. Brave’s no for Arc spaces comes from the Mac import code in version 1.101.67. Two rows give Arc no points. We couldn’t verify Netflix playback, and importing spaces from Arc only applies to browsers you switch to.",
+    "Last updated December 2026. The feature table covers Arc, Zen and Brave. Its answers come from the makers’ websites, documentation, release notes and public code, and from published reports about Arc. We tested Brave 1.101.68 ourselves on December 23, 2026 for old tabs, link previews and opening links in a chosen space. We tried Zen’s Glance in Zen 1.27.1b ourselves on December 23, 2026: Shift-click opened our test link over the page. Zen’s space-routing rules come from its 1.28b release notes. On December 27 we also played public Widevine test videos on a Mac in Zen 1.28b, a later release than the 1.27.1b build we reviewed, and in Brave 1.101.68. Everything about Arc’s closing comes from its maker’s site, read on the day it closed. We couldn’t use Arc or try importing into Zen, because Arc had already closed. We left bookmarks and syncing between computers out of the feature table, because we couldn’t check them in Arc. What Zen imports comes from its release notes and source code. The list reflects what some Arc users want, like bringing Arc spaces over, so these grades differ from the ones on our Chrome page. The video check covers Mac only. Brave’s no for Arc spaces comes from the Mac import code in version 1.101.67. We also opened the import windows in Zen 1.28b and Brave 1.101.68. Two rows give Arc no points. We couldn’t verify Netflix playback, and importing spaces from Arc only applies to browsers you switch to.",
 };

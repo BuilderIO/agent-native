@@ -1,11 +1,12 @@
 ---
 title: "Mod でアプリをカスタマイズする"
-description: "アプリの見た目や動作を変える Mod を探し、あとで削除したり、自分の変更を AI エージェントに説明したりできます。"
+description: "アプリの見た目や動きを変える Mod を見つけたり、後で削除したり、変更内容を AI エージェントに伝えたりできます。"
+search: "mods"
 ---
 
 # Mod でアプリをカスタマイズする {#customize-an-app-with-mods}
 
-Mod はアプリの見た目や動作を変えます。[既存の Mod を見る](/apps/mods/)ことも、AI エージェントに作ってもらうこともできます。
+Mod はアプリの見た目や動きを変えます。[Mod を探す](/apps/mods/)か、AI エージェントに作ってもらいましょう。
 
 ## Mod をインストールする {#install-a-mod}
 
@@ -13,18 +14,47 @@ Mod はアプリの見た目や動作を変えます。[既存の Mod を見る]
 2. **アプリと Mod → Mods** を開き、アプリを検索します。
 3. Mod の **Get** をクリックし、求められたら AI アカウントを接続します。
 
-![Mods タブの FigCraft 用 Classic UI と Get ボタン。](/screenshots/mods-classic-ui.webp)
+![Get ボタンのある Excalidraw 用 Mod が並ぶ Mods タブ。](/screenshots/desktop-mods.webp)
 
-**Get** が **Manage** に変わったら、**My Apps** からアプリを開きます。たとえば、**Classic UI** は FigCraft の描画ツールをウィンドウの下部から上部に移動します。
+**Get** が **Manage** に変わったら、**My Apps** からアプリを開きます。たとえば **Code window** は、色分けされたコードを Excalidraw のキャンバスに描きます。
 
-![Classic UI をインストールした後、描画ツールが上部に表示された FigCraft。](/store-preview/mods/figcraft-classic-tools.webp)
+<Video
+  src="/store-preview/mods/excalidraw-code-window.mp4"
+  alt="オレゴン海岸の旅の Excalidraw ボードにコードウィンドウを追加する様子。"
+  autoplay
+  loop
+/>
 
-## Mod を管理する {#manage-your-mods}
+Mod の変更を元に戻すか削除するには、**Apps & Mods → Installed** を開き、その Mod の横の **Manage** を選びます。
 
-**アプリと Mod → Mods → Manage installed mods** を開きます。Mod の横にある **Manage** を選び、**Pause** があればそれを、なければ **Uninstall mod** を選びます。**再開** で一時停止中の Mod を再びオンにします。
+![Installed タブで Mod の Manage メニューを開き、Undo last change と Uninstall mod が表示されている様子。](/screenshots/desktop-manage-mod.webp)
 
 ## 自分の Mod を作る {#make-your-own-mod}
 
-**アプリと Mod → Mods → Make a mod** を選び、アプリを選んで、変更したい内容を説明します。たとえば「ズーム倍率の横に、キャンバスの倍率を 100% に戻すボタンを追加して」と伝えます。
+**Make a mod** を選び、アプリを選んで、変更内容を説明します。たとえば「ズーム倍率の横に、キャンバスの倍率を 100% に戻すボタンを追加して」と伝えます。
 
-変更をアプリで試します。調整するには、別の変更を依頼します。元に戻すには、以前のバージョンで **App options → History → Restore** を選びます。これにより、それ以降の変更も取り消されます。
+![Excalidraw ボードの横のチャットに入力した変更内容。](/screenshots/desktop-make-mod.webp)
+
+完了すると、アプリに新しいボタンが表示されます。
+
+![ズーム倍率の横にズームをリセットする新しいボタンがある Excalidraw。](/screenshots/desktop-make-mod-result.webp)
+
+元に戻すには、以前のバージョンで **App options → History → Restore** を選びます。それ以降の変更も取り消されます。
+
+## 自分のアプリの変更を保存する {#your-own-app}
+
+アプリと Mod にない、自分で作ったアプリでも使えます。GitHub に接続した Git 管理のコード、コーディングエージェント、[Mod スキル](/docs/skills#skills)が必要です。エージェントに変更を 1 つ頼んで試したら、次のように伝えます。
+
+```text
+Use an-mod to save that change as a mod called count-words.
+```
+
+その後、別のコピーへの追加や削除も頼めます。コマンドは [Mod の作成と公開](/docs/mod-cli-publish/) と [アプリと Mod の管理](/docs/mod-cli-manage/) を参照してください。
+
+## カスタムフロントエンドを使う {#custom-frontend}
+
+デスクトップアプリの画面を自分のビルドに差し替えられます。接続、設定、実行中のエージェントはそのまま残ります。
+
+**View → Use Custom Frontend…** を選び（Windows と Linux では **Alt** を押すとメニューが表示されます）、フォルダーまたはサーバーのアドレスを指定します。元に戻すには **View → Restore Bundled Frontend** を選びます。
+
+信頼できる人のビルドを使ってください。アプリ内であなたができることは、そのビルドにもできます。

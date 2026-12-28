@@ -1,0 +1,81 @@
+---
+title: "管理应用和 Mod"
+description: "使用已有副本、添加多个 Mod、再次打开应用以及撤销改动。"
+---
+
+# 管理应用和 Mod {#manage-apps-and-mods}
+
+## 使用已有副本 {#target}
+
+让命令指向你的文件夹。Mod 放在新分支上，你自己的工作保持原样。
+
+```bash
+npx an-mod@latest excalidraw excalidraw-paste-table --repo ~/Projects/excalidraw
+```
+
+Fork 也可以，只要它的 `origin` 或 `upstream` 是该应用在 GitHub 上的仓库。
+
+## 一次添加多个 Mod {#stack}
+
+```bash
+npx an-mod@latest add excalidraw-paste-table excalidraw-export-grid --repo excalidraw
+```
+
+加上 `--plan` 可先查看哪些文件会改变。`--repo` 接受应用名称或文件夹。
+
+## 再次打开应用 {#launch}
+
+```bash
+npx an-mod@latest open excalidraw
+```
+
+加上 `--foreground` 可查看应用输出，并用 **Ctrl+C** 停止。
+
+## 在 Dock 中保留图标 {#dock}
+
+在 Mac 上创建启动器，然后把 **Excalidraw Custom.app** 从 `~/Applications` 拖到 Dock。
+
+```bash
+npx an-mod@latest shortcut add excalidraw
+```
+
+`shortcut remove excalidraw` 会删除启动器并保留你的副本。
+
+## 只安装应用，不加 Mod {#source}
+
+```bash
+npx an-mod@latest install excalidraw
+```
+
+副本位于 `~/.agent-native/apps`。用 `--dir` 选择其他文件夹，也可以用 GitHub 的 `owner/repo` 代替应用名称。
+
+## 从 GitHub 链接安装 Mod {#github}
+
+Mod 不必上架。在你的应用副本中，用 Mod 文件夹的链接运行。
+
+```bash
+npx an-mod@latest add https://github.com/owner/repo/tree/main/mods/my-mod --repo .
+```
+
+Apps & Mods 中的 Mod 经过审核。别人发来的链接，请先看一下代码。
+
+## 当 Mod 不适配时 {#conflicts}
+
+有时应用在 Mod 制作之后已经改变。你的副本保持原样。CLI 会打印一行内容，粘贴给编程代理，由代理完成剩下的工作。
+
+## 撤销改动 {#undo}
+
+移除单个 Mod，或用 `rollback` 撤销整个上一次改动。
+
+```bash
+npx an-mod@latest remove excalidraw-export-grid --repo excalidraw
+npx an-mod@latest rollback --repo excalidraw
+```
+
+## 提交自己的改动 {#commits}
+
+在 `install` 创建的副本中，提交前先运行 `git switch -c my-changes`。如果提交后 Mod 不见了，`status` 会打印恢复它们的命令。
+
+```bash
+npx an-mod@latest status --repo excalidraw
+```

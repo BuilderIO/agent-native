@@ -53,8 +53,8 @@
       "t": "Zen의 기능 등급은 Arc와 비교한 결과입니다. Chrome 가이드는 다른 기준표를 사용합니다."
     },
     "rev:zen:desc": {
-      "h": "9491b69dd003",
-      "t": "Zen은 Arc처럼 스페이스에 탭을 모아 정리합니다. Zen에 따르면 가져오기 기능은 고정되지 않은 탭을 건너뛰며, 리뷰한 Mac 및 Windows 버전에서는 보호된 동영상을 재생할 수 없습니다."
+      "h": "c7415964250b",
+      "t": "Zen은 Arc처럼 탭을 스페이스로 묶습니다. Zen에 따르면 가져오기 도구는 고정하지 않은 탭을 건너뜁니다."
     },
     "rev:zen:v.intro": {
       "h": "1f69c413e961",
@@ -77,8 +77,8 @@
       "t": "**광고 차단기를 설치하고 시작할 수 있습니다.** Zen은 설정 중에 uBlock Origin 전체 버전을 설치할지 묻습니다. 사용 가능한 경우 미리 선택되어 있으며, 원하지 않으면 선택을 해제할 수 있습니다."
     },
     "rev:zen:v.bad[0]": {
-      "h": "63c1955feac2",
-      "t": "**리뷰한 릴리스에서는 보호된 영상이 재생되지 않았습니다.** Netflix, Disney+, Prime Video, Spotify 웹 플레이어는 Mac과 Windows에서 실패했습니다. Mac의 1.28b에서는 Widevine 공개 영상 두 개가 재생됐습니다. 해당 버전에서 이 서비스들은 아직 테스트하지 않았습니다."
+      "h": "5ac940fb4124",
+      "t": "**Netflix 자체는 써 보지 않았습니다.** Mac의 Zen 1.28b에서 보호된 테스트 영상이 재생됐습니다. Zen은 1.27.1b에서는 보호된 영상이 재생되지 않았다고 했습니다."
     },
     "rev:zen:v.bad[1]": {
       "h": "5be408a9d911",
@@ -253,12 +253,12 @@
       "t": "Netflix를 재생할 수 있나요?"
     },
     "rev:zen:story:can-it-play-netflix.b[0].t[0]": {
-      "h": "5a3ace4cf4dd",
-      "t": "**Netflix는 Zen 1.28b에서도 여전히 확인되지 않았습니다.** Zen은 리뷰한 버전인 1.27.1b에서 보호된 영상이 Mac이나 Windows에서 작동하지 않았다고 보고했습니다."
+      "h": "5e444a0d535e",
+      "t": "**Mac의 Zen 1.28b에서 보호된 테스트 영상이 재생됐습니다.** Netflix 자체는 써 보지 않았습니다."
     },
     "rev:zen:story:can-it-play-netflix.b[1].t[0]": {
-      "h": "44026247257c",
-      "t": "Netflix가 사용하는 복사 보호인 Widevine을 이용한 공개 영상 두 개가 Mac의 1.28b에서 재생됐습니다. 하나는 5분 앞으로 건너뛸 수 있었고, 다른 하나는 1080p로 재생됐습니다."
+      "h": "59f11ced9bf9",
+      "t": "Netflix가 사용하는 복사 방지 기술인 Widevine을 쓰는 공개 영상 두 개가 Mac의 1.28b에서 재생됐습니다. 하나는 5분 앞으로 건너뛸 수 있었고 다른 하나는 1080p로 재생됐습니다. Zen은 1.27.1b에서는 보호된 영상이 재생되지 않았다고 했습니다."
     },
     "rev:zen:story:links-in-the-right-space.heading": {
       "h": "73d308c17a03",
@@ -473,8 +473,8 @@
       "t": "Zen에서는 Boosts라고도 불러요."
     },
     "rev:zen:note:netflix-and-other-protected-video": {
-      "h": "46cb7d7bccc5",
-      "t": "리뷰한 릴리스에서는 보호된 영상이 재생되지 않았습니다. Mac의 Zen 1.28b에서는 Widevine 공개 테스트 영상 두 개가 재생됐습니다. Netflix는 테스트하지 않았습니다. 읽을 수 있었던 페이지에는 Arc에서 보호 영상이 재생됐는지는 나와 있지 않으며, Arc는 더 이상 시도해 볼 수 없습니다."
+      "h": "621b4bb10576",
+      "t": "Mac의 Zen 1.28b에서 보호된 테스트 영상이 재생됐습니다. Netflix 자체는 써 보지 않았습니다. Zen은 1.27.1b에서는 보호된 영상이 재생되지 않았다고 했습니다."
     },
     "rev:zen:note:pinned-tabs-that-stay-put": {
       "h": "9cb493f10909",

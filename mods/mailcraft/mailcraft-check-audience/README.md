@@ -8,4 +8,4 @@ Highlight recipients added since the previous reply alongside external and looka
 
 ## Source and verification
 
-Apply `changes.patch` to the pinned MailCraft `v0.17.1` revision (`6fb3439400eccf50ff2627dd4f4383fc1e433c46`). Open a multi-message thread, click **Reply All**, add a new external recipient or open a reply that added one, click **Check audience**, confirm added, external, and lookalike recipients are highlighted cleanly with one-click remove and undo, and press **Esc** to restore the stock compose bar.
+Apply `changes.patch` to the pinned MailCraft `v0.19.0` revision (`04be4d35179ec6f015729dfd952b5d5ad43f08c3`). Open a multi-message thread, click **Reply All**, add a new external recipient or open a reply that added one, click **Check audience**, confirm added, external, and lookalike recipients are highlighted cleanly with one-click remove and undo, and press **Esc** to restore the stock compose bar.

@@ -549,8 +549,8 @@
       "t": "智慧型相簿會變成普通相簿。單張 RAW 匯出在最高 42 MP 時可以正常運作，但**45 到 60 MP 的照片，以及含有一張 42 MP 照片的批次，都讓網頁應用程式無預警當機**。"
     },
     "alt:lightroom:compat.table.row[2].c[0]": {
-      "h": "fadeeb627d97",
-      "t": "沒有確認的目錄匯入功能"
+      "h": "60d8b1ef6970",
+      "t": "未列出目錄匯入"
     },
     "alt:lightroom:compat.table.row[2].c[1]": {
       "h": "b7cb3c9f789d",

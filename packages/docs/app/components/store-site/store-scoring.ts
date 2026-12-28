@@ -192,17 +192,9 @@ export function fitScore(row: RankedApp, weights: Weights) {
 const shownScore = ({ score }: { score: number | null }) =>
   score === null ? -1 : Number(display(score));
 
-/** How much of the grade we test before an app gets a place. */
 export const rankedFrom = 80;
-/** Why the apps under "Still being tested" have a score but no place. */
 export const testingNote = `We’ve tested less than ${rankedFrom}% of the grade for these apps, so they have a score but no rank yet.`;
 
-/**
- * Every app with a Features grade and at least 80% tested has a place. Equal
- * scores share a rank, with the better tested one listed first. An app the
- * weights leave nothing for goes last without one. The apps we’re still testing
- * follow in the same order, without places.
- */
 export function rankApps(
   rows: readonly RankedApp[],
   weights: Weights = defaults,
@@ -352,11 +344,17 @@ function explain(
           : item;
       if (
         grade === "Development" &&
-        cell.value != null &&
+        (cell.value != null || cell.gone) &&
         product.name &&
         releaseGradeNotes[product.name]
       )
-        return { ...cell, sourceNote: releaseGradeNotes[product.name] };
+        return {
+          ...cell,
+          sourceNote: releaseGradeNotes[product.name],
+          ...(cell.value == null && {
+            reason: missingReason(grade, cell, product, reasons),
+          }),
+        };
       if (
         grade === "Features" &&
         cell.value != null &&
@@ -429,7 +427,8 @@ export function originalValues(
           count: scores?.feedbackCount,
           sourceNote: scores?.feedbackSource,
         },
-        { value: values[3], gone },
+        // A shut-down app keeps its release history, but no letter for it.
+        { value: gone ? null : values[3], gone },
       ],
     },
     scores?.reasons,

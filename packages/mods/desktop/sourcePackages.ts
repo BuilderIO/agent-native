@@ -562,12 +562,16 @@ export const sourcePackages = {
   },
   "mailcraft-split-inbox": {
     manifest: mailcraftSplitInbox,
-    patchId: "d1289fb176461c0d4f8b5b618154fd2592e23b23d40b21d198fb124f4ab508ea",
+    patchId: "206b403566b8dcb035fe7ff1e0c36e4042a8c70a0db2f19ee10142298f8e1b20",
+    previousPatchIds: [
+      "d1289fb176461c0d4f8b5b618154fd2592e23b23d40b21d198fb124f4ab508ea",
+    ],
   },
   "mailcraft-check-audience": {
     manifest: mailcraftCheckAudience,
-    patchId: "e1c3137c1c6e12a772cdc74b81493ae27135c3f8d1125f52f9d034e2664df67b",
+    patchId: "676b12079ae3f2ae7766d01f46d825c680ef18ca68fc85cc634d82bbac6c25c9",
     previousPatchIds: [
+      "e1c3137c1c6e12a772cdc74b81493ae27135c3f8d1125f52f9d034e2664df67b",
       "332f89dcd75643c08f70398079746a92cd14ae80710f41bf676f0c0214faf0c7",
     ],
   },

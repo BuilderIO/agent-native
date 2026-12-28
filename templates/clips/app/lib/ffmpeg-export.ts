@@ -1,3 +1,5 @@
+import type { FFmpeg } from "@ffmpeg/ffmpeg";
+
 import {
   DEFAULT_EDITS,
   effectiveDuration,
@@ -31,7 +33,6 @@ export interface ExportResult {
 export interface ConcatSource {
   url: string;
   format?: "webm" | "mp4";
-  hasAudio?: boolean;
   width?: number;
   height?: number;
   /** The stored media's length; what the cuts are measured against. */
@@ -41,6 +42,7 @@ export interface ConcatSource {
 }
 
 export interface ConcatExportResult {
+  hasAudio: boolean;
   blob: Blob;
   width: number;
   height: number;
@@ -76,53 +78,63 @@ export function withTimeout<T>(
   ]).finally(() => clearTimeout(timeout));
 }
 
-function makeAggregateError(errors: Iterable<unknown>, message: string): Error {
-  const NativeAggregateError = (
-    globalThis as unknown as {
-      AggregateError: new (errors: Iterable<unknown>, message: string) => Error;
-    }
-  ).AggregateError;
-  return new NativeAggregateError(errors, message);
-}
-
-let ffmpegInstancePromise: Promise<any> | null = null;
+let coreURLs: Promise<[string, string]> | undefined;
+let ffmpegInstancePromise: Promise<FFmpeg> | null = null;
 let ffmpegLogListeners: Array<(msg: string) => void> = [];
 
-export async function loadFfmpeg(onLog?: (msg: string) => void): Promise<any> {
+// Each MP4 job owns its worker and virtual filesystem. Only the immutable
+// core assets are shared, so terminating a job cannot interrupt another one.
+async function createFfmpeg(
+  onLog?: (message: string) => void,
+): Promise<FFmpeg> {
   if (typeof window === "undefined") {
     throw new Error("ffmpeg.wasm is only available in the browser");
   }
+  const [{ FFmpeg }, util] = await Promise.all([
+    import("@ffmpeg/ffmpeg"),
+    import("@ffmpeg/util"),
+  ]);
+  const ffmpeg = new FFmpeg();
+  if (onLog) ffmpeg.on("log", ({ message }) => onLog(message));
+  const baseURL = "https://unpkg.com/@ffmpeg/core@0.12.10/dist/esm";
+  const assets = (coreURLs ??= Promise.all([
+    util.toBlobURL(`${baseURL}/ffmpeg-core.js`, "text/javascript"),
+    util.toBlobURL(`${baseURL}/ffmpeg-core.wasm`, "application/wasm"),
+  ]));
+  const timeoutMessage =
+    "Loading the video encoder timed out. Check your connection and try again.";
+  try {
+    const [coreURL, wasmURL] = await withTimeout(
+      assets,
+      FFMPEG_LOAD_TIMEOUT_MS,
+      timeoutMessage,
+    );
+    await withTimeout(
+      ffmpeg.load({ coreURL, wasmURL }),
+      FFMPEG_LOAD_TIMEOUT_MS,
+      timeoutMessage,
+    );
+    return ffmpeg;
+  } catch (error) {
+    if (coreURLs === assets) coreURLs = undefined;
+    ffmpeg.terminate();
+    throw error;
+  }
+}
+
+export async function loadFfmpeg(
+  onLog?: (msg: string) => void,
+): Promise<FFmpeg> {
   if (!ffmpegInstancePromise) {
-    ffmpegInstancePromise = (async () => {
-      const [{ FFmpeg }, util] = await Promise.all([
-        import("@ffmpeg/ffmpeg"),
-        import("@ffmpeg/util"),
-      ]);
-      const ffmpeg = new FFmpeg();
-      ffmpeg.on("log", ({ message }: { message: string }) => {
-        for (const listener of ffmpegLogListeners) {
-          try {
-            listener(message);
-          } catch {
-            // a busted listener must not block the others.
-          }
+    ffmpegInstancePromise = createFfmpeg((message) => {
+      for (const listener of ffmpegLogListeners) {
+        try {
+          listener(message);
+        } catch (error) {
+          console.warn("FFmpeg log listener failed", error);
         }
-      });
-      const baseURL = "https://unpkg.com/@ffmpeg/core@0.12.6/dist/esm";
-      await withTimeout(
-        (async () => {
-          const [coreURL, wasmURL] = await Promise.all([
-            util.toBlobURL(`${baseURL}/ffmpeg-core.js`, "text/javascript"),
-            util.toBlobURL(`${baseURL}/ffmpeg-core.wasm`, "application/wasm"),
-          ]);
-          await ffmpeg.load({ coreURL, wasmURL });
-        })(),
-        FFMPEG_LOAD_TIMEOUT_MS,
-        "Loading the video encoder timed out. Check your connection and try again.",
-        () => ffmpeg.terminate(),
-      );
-      return ffmpeg;
-    })().catch((err) => {
+      }
+    }).catch((err) => {
       ffmpegInstancePromise = null;
       throw err;
     });
@@ -185,7 +197,7 @@ export async function exportMp4(
   const onLog = (msg: string) => {
     onProgress?.({ progress: lastProgress, stage: "encoding", message: msg });
   };
-  const ffmpeg = await loadFfmpeg(onLog);
+  const ffmpeg = await createFfmpeg(onLog);
 
   const handleProgress = ({ progress }: { progress: number }) => {
     lastProgress = Math.max(0, Math.min(1, progress));
@@ -197,7 +209,6 @@ export async function exportMp4(
   ffmpeg.on("progress", handleProgress);
   const inputName = `input.${recording.videoFormat ?? "webm"}`;
   const outputName = "output.mp4";
-  let exportFailed = false;
 
   try {
     onProgress?.({ progress: 0, stage: "preparing" });
@@ -234,15 +245,21 @@ export async function exportMp4(
         throw new Error(`ffmpeg MP4 export failed with exit code ${exitCode}`);
       }
     } else {
+      const hasAudio = await hasAudioStream(ffmpeg, inputName);
       const filterParts: string[] = [];
       const concatInputs: string[] = [];
       kept.forEach((range, i) => {
         const { video, audio } = intervalFilters(range);
-        filterParts.push(`[0:v]${video}[v${i}]`, `[0:a]${audio}[a${i}]`);
-        concatInputs.push(`[v${i}][a${i}]`);
+        filterParts.push(`[0:v]${video}[v${i}]`);
+        concatInputs.push(`[v${i}]`);
+        if (hasAudio) {
+          filterParts.push(`[0:a]${audio}[a${i}]`);
+          concatInputs.push(`[a${i}]`);
+        }
       });
+      const { tail, args: audioArgs } = audioConcat(hasAudio);
       filterParts.push(
-        `${concatInputs.join("")}concat=n=${kept.length}:v=1:a=1[outv][outa]`,
+        `${concatInputs.join("")}concat=n=${kept.length}:v=1${tail}`,
       );
       const filterComplex = filterParts.join(";");
 
@@ -253,8 +270,6 @@ export async function exportMp4(
         filterComplex,
         "-map",
         "[outv]",
-        "-map",
-        "[outa]",
         "-fps_mode",
         "vfr",
         "-c:v",
@@ -263,10 +278,7 @@ export async function exportMp4(
         "veryfast",
         "-crf",
         "22",
-        "-c:a",
-        "aac",
-        "-b:a",
-        "128k",
+        ...audioArgs,
         "-movflags",
         "+faststart",
         outputName,
@@ -289,31 +301,8 @@ export async function exportMp4(
       durationMs: effective,
       filename: `${safeTitle}.mp4`,
     };
-  } catch (error) {
-    exportFailed = true;
-    throw error;
   } finally {
-    const cleanupErrors: unknown[] = [];
-    for (const name of [inputName, outputName]) {
-      try {
-        await ffmpeg.deleteFile(name);
-      } catch (error) {
-        cleanupErrors.push(error);
-      }
-    }
-    ffmpeg.off("progress", handleProgress);
-    removeFfmpegLogListener(onLog);
-    if (cleanupErrors.length > 0) {
-      const cleanupError = makeAggregateError(
-        cleanupErrors,
-        "Failed to clean up ffmpeg export files",
-      );
-      if (exportFailed) {
-        console.warn(cleanupError);
-      } else {
-        throw cleanupError;
-      }
-    }
+    ffmpeg.terminate();
   }
 }
 
@@ -465,59 +454,64 @@ export async function exportConcat(
     Math.ceil(Math.max(...dimensions.map(({ width }) => width)) / 2) * 2;
   const targetHeight =
     Math.ceil(Math.max(...dimensions.map(({ height }) => height)) / 2) * 2;
-  const ffmpeg = await loadFfmpeg();
-  const { fetchFile } = await import("@ffmpeg/util");
-
-  onProgress?.({ progress: 0, stage: "preparing" });
-  for (let i = 0; i < sources.length; i++) {
-    const source = sources[i] as (typeof sources)[number] | undefined;
-    if (!source) throw new Error(`Missing recording ${i + 1}`);
-    const name = `src${i}.${source.format ?? "webm"}`;
-    await withTimeout(
-      (async () => {
-        const file = await fetchFile(source.url);
-        await ffmpeg.writeFile(name, file);
-      })(),
-      FFMPEG_INPUT_TIMEOUT_MS,
-      `Loading recording ${i + 1} timed out. Check the recording and try again.`,
-      () => {
-        ffmpeg.terminate();
-        resetFfmpegInstance();
-      },
-    );
-  }
-
-  // FFmpeg measures its ratio against the first input. Prefer the output clock.
-  const handleProgress = ({
-    time,
-    progress,
-  }: {
-    time?: number;
-    progress?: number;
-  }) => {
-    const fraction =
-      typeof time === "number" && Number.isFinite(time)
-        ? Math.max(0, Math.min(1, time / 1000 / totalDurationMs))
-        : progress;
-    onProgress?.({
-      progress:
-        typeof fraction === "number" && fraction >= 0 && fraction <= 1
-          ? fraction
-          : null,
-      stage: "encoding",
-    });
-  };
-  ffmpeg.on("progress", handleProgress);
-
+  const ffmpeg = await createFfmpeg();
   try {
+    const { fetchFile } = await import("@ffmpeg/util");
+    const probedAudio: boolean[] = [];
+    onProgress?.({ progress: 0, stage: "preparing" });
+    for (let i = 0; i < sources.length; i++) {
+      const source = sources[i] as (typeof sources)[number] | undefined;
+      if (!source) throw new Error(`Missing recording ${i + 1}`);
+      const name = `src${i}.${source.format ?? "webm"}`;
+      await withTimeout(
+        (async () => {
+          const file = await fetchFile(source.url);
+          await ffmpeg.writeFile(name, file);
+        })(),
+        FFMPEG_INPUT_TIMEOUT_MS,
+        `Loading recording ${i + 1} timed out. Check the recording and try again.`,
+      );
+      probedAudio.push(await hasAudioStream(ffmpeg, name));
+    }
+
+    // FFmpeg measures its ratio against the first input. Prefer the output clock.
+    const handleProgress = ({
+      time,
+      progress,
+    }: {
+      time?: number;
+      progress?: number;
+    }) => {
+      const fraction =
+        typeof time === "number" && Number.isFinite(time)
+          ? Math.max(0, Math.min(1, time / 1000 / totalDurationMs))
+          : progress;
+      onProgress?.({
+        progress:
+          typeof fraction === "number" && fraction >= 0 && fraction <= 1
+            ? fraction
+            : null,
+        stage: "encoding",
+      });
+    };
+    ffmpeg.on("progress", handleProgress);
+
     const inputArgs = sources.flatMap((s, i) => [
       "-i",
       `src${i}.${s.format ?? "webm"}`,
     ]);
-    const includesAudio = sources.every((source) => source.hasAudio !== false);
+    const encodeTimeoutMs = Math.max(
+      FFMPEG_EXEC_TIMEOUT_MS,
+      totalDurationMs * FFMPEG_EXEC_BUDGET_PER_MEDIA_MS,
+    );
+    const includesAudio = probedAudio.some(Boolean);
+    const normalize =
+      includesAudio && probedAudio.includes(false)
+        ? ",aformat=sample_rates=48000:channel_layouts=stereo"
+        : "";
     const filterParts: string[] = [];
     const concatInputs: string[] = [];
-    sources.forEach((_, i) => {
+    sources.forEach((source, i) => {
       for (const range of keptBySource[i] ?? [null]) {
         const piece = concatInputs.length;
         const { video, audio } = intervalFilters(range);
@@ -525,15 +519,22 @@ export async function exportConcat(
           `[${i}:v]${video},scale=${targetWidth}:${targetHeight}:force_original_aspect_ratio=decrease,pad=${targetWidth}:${targetHeight}:(ow-iw)/2:(oh-ih)/2,setsar=1[v${piece}]`,
         );
         if (includesAudio) {
-          filterParts.push(`[${i}:a]${audio}[a${piece}]`);
+          const duration = range
+            ? range.endMs - range.startMs
+            : source.durationMs;
+          const track = probedAudio[i]
+            ? `[${i}:a]${audio}${normalize}`
+            : `anullsrc=r=48000:cl=stereo,atrim=duration=${duration / 1000}`;
+          filterParts.push(`${track}[a${piece}]`);
           concatInputs.push(`[v${piece}][a${piece}]`);
         } else {
           concatInputs.push(`[v${piece}]`);
         }
       }
     });
+    const { tail, args: audioArgs } = audioConcat(includesAudio);
     filterParts.push(
-      `${concatInputs.join("")}concat=n=${concatInputs.length}:v=1:a=${includesAudio ? 1 : 0}[outv]${includesAudio ? "[outa]" : ""}`,
+      `${concatInputs.join("")}concat=n=${concatInputs.length}:v=1${tail}`,
     );
     const outputArgs = [
       ...inputArgs,
@@ -549,24 +550,15 @@ export async function exportConcat(
       "22",
       "-fps_mode",
       "vfr",
-      ...(includesAudio
-        ? ["-map", "[outa]", "-c:a", "aac", "-b:a", "128k"]
-        : []),
+      ...audioArgs,
       "-movflags",
       "+faststart",
       "stitched.mp4",
     ];
     const exitCode = await withTimeout(
       ffmpeg.exec(outputArgs),
-      Math.max(
-        FFMPEG_EXEC_TIMEOUT_MS,
-        totalDurationMs * FFMPEG_EXEC_BUDGET_PER_MEDIA_MS,
-      ),
+      encodeTimeoutMs,
       "Combining recordings timed out. Try shorter recordings or try again.",
-      () => {
-        ffmpeg.terminate();
-        resetFfmpegInstance();
-      },
     );
     if (exitCode !== 0) {
       throw new Error(`Could not combine recordings (ffmpeg exit ${exitCode})`);
@@ -575,23 +567,61 @@ export async function exportConcat(
     onProgress?.({ progress: 1, stage: "finalizing" });
     const data = (await ffmpeg.readFile("stitched.mp4")) as Uint8Array;
     const blob = new Blob([data as BlobPart], { type: "video/mp4" });
-    try {
-      for (let i = 0; i < sources.length; i++) {
-        await ffmpeg.deleteFile(`src${i}.${sources[i].format ?? "webm"}`);
-      }
-      await ffmpeg.deleteFile("stitched.mp4");
-    } catch {
-      // noop
-    }
     return {
       blob,
+      hasAudio: includesAudio,
       width: targetWidth,
       height: targetHeight,
       durationMs: totalDurationMs,
     };
   } finally {
-    ffmpeg.off("progress", handleProgress);
+    ffmpeg.terminate();
   }
+}
+
+// Imports can have stale audio flags. Inspect the container before building
+// the graph, without trying to decode or discarding an unsupported track.
+async function hasAudioStream(ffmpeg: FFmpeg, input: string): Promise<boolean> {
+  const report = input + ".json";
+  // The wasm ffprobe status is -1 even on success. Its JSON distinguishes
+  // an unreadable input from a valid file containing only video.
+  await withTimeout(
+    ffmpeg.ffprobe([
+      "-v",
+      "error",
+      "-show_error",
+      "-show_entries",
+      "stream=codec_type",
+      "-of",
+      "json",
+      input,
+      "-o",
+      report,
+    ]),
+    FFMPEG_INPUT_TIMEOUT_MS,
+    "Exporting this recording timed out. Try again.",
+  );
+  const json = await ffmpeg.readFile(report, "utf8");
+  if (typeof json !== "string") throw new Error("Invalid ffprobe output");
+  const {
+    streams,
+    error,
+  }: { streams?: { codec_type: string }[]; error?: { string: string } } =
+    JSON.parse(json);
+  if (error) throw new Error(error.string);
+  if (!streams?.some((stream) => stream.codec_type === "video"))
+    throw new Error("No video stream found");
+  return streams.some((stream) => stream.codec_type === "audio");
+}
+
+/** The concat tail and, when sound survives, the output arguments for it. */
+function audioConcat(hasAudio: boolean): { tail: string; args: string[] } {
+  return hasAudio
+    ? {
+        tail: ":a=1[outv][outa]",
+        args: ["-map", "[outa]", "-c:a", "aac", "-b:a", "128k"],
+      }
+    : { tail: ":a=0[outv]", args: [] };
 }
 
 export function blobToDataUrl(blob: Blob): Promise<string> {

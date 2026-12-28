@@ -96,14 +96,14 @@ it.each([
   async (slug, id) => {
     const slides = alternativesGuide(slug)?.apps[id]?.slides;
     const first = slides?.[0];
-    // Open WebUI has one gallery picture here, so its review's window opens the guide.
     const next = slides?.[1] ?? reviewFor(id)?.window;
     assert(first && next);
     const { html } = await comparisonPage(slug);
-    const opening = html.split("<table")[0];
+    const opening = html.split("<table").at(0);
+    assert(opening);
     expect(opening).toContain(`href="${next.src}" aria-hidden="false"`);
     if ("caption" in next && next.caption)
-      expect(opening).toContain(next.caption);
+      assert(opening.includes(next.caption), next.caption);
     const section = html.split(`id="option-${id}"`)[1]?.split("</section>")[0];
     assert(section);
     expect(section.match(/<figure[^>]*>.*?<a href="([^"]+)"/s)?.[1]).toBe(

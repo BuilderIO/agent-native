@@ -94,6 +94,7 @@ describe("DocsSidebar", () => {
     expect(missing).toEqual([]);
   });
 
+  // oracle-change: "Mod your own app" and "Custom frontend" were folded into the Mods page.
   // oracle-change: App names the single desktop client in the docs navigation.
   it("has exactly App, Skills and Framework at the top level", () => {
     const sections = getDocsNavSections("en-US");
@@ -105,8 +106,6 @@ describe("DocsSidebar", () => {
     expect(sections[0]?.items.map(({ label, to }) => [label, to])).toEqual([
       ["Getting Started", "/docs/desktop/"],
       ["Mods", "/docs/mods/"],
-      ["Mod your own app", "/docs/mod-your-app/"],
-      ["Custom frontend", "/docs/custom-frontends/"],
     ]);
     expect(sections[1]?.items.map(({ label, to }) => [label, to])).toEqual([
       ["Getting Started", "/docs/skills/"],
@@ -115,8 +114,7 @@ describe("DocsSidebar", () => {
     expect(sections[1]?.items.at(-1)?.children?.map((item) => item.to)).toEqual(
       [
         "/docs/mod-cli/",
-        "/docs/mod-cli-install/",
-        "/docs/mod-cli-stack/",
+        "/docs/mod-cli-manage/",
         "/docs/mod-cli-publish/",
         "/docs/mod-cli-reference/",
       ],
@@ -137,8 +135,8 @@ describe("DocsSidebar", () => {
     expect(apps).not.toContain('href="/docs/mod-cli/"');
     expect(apps).not.toContain('href="/docs/key-concepts/"');
 
-    const cli = renderSidebar("/docs/mod-cli-stack/");
-    expect(getLinkMarkup(cli, "/docs/mod-cli-stack/")).toContain("is-active");
+    const cli = renderSidebar("/docs/mod-cli-manage/");
+    expect(getLinkMarkup(cli, "/docs/mod-cli-manage/")).toContain("is-active");
     expect(cli).toContain('aria-expanded="true"');
     expect(cli).not.toContain('href="/docs/mods/"');
   });
@@ -159,11 +157,13 @@ describe("DocsSidebar", () => {
     expect([...owners].filter(([, sections]) => sections.size > 1)).toEqual([]);
   });
 
+  // oracle-change: the framework comparison page joined the menu.
   it("keeps Framework's first pages and groups in order", () => {
     const { items } = framework();
     expect(items.map((item) => item.id)).toEqual([
       "getting-started",
       "create-with-an-agent",
+      "agent-native-vs-nextjs-remix-astro",
       "what-is-agent-native",
       "key-concepts",
       "deployment",

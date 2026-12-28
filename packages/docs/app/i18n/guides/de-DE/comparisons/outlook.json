@@ -5,8 +5,8 @@
       "t": "**Denken Sie darüber nach, Outlook den Rücken zu kehren? Können Thunderbird oder MailCraft Ihre geschäftlichen E-Mails und Ihre alten Outlook-Archive verwalten?** Thunderbird ist eine kostenlose Mail- und Kalender-App für mehrere Konten gleichzeitig. MailCraft bringt die Ordner, den Lesebereich und das Menüband des klassischen Outlook zurück."
     },
     "alt:outlook:overview": {
-      "h": "2dbf0662e33c",
-      "t": "Thunderbird und MailCraft vereinen E-Mail und Kalender ohne monatliche Kosten, gehen die Sache aber ganz unterschiedlich an. Thunderbird kann E-Mails aus Gmail, Outlook.com und geschäftlichen Microsoft 365-Konten in einer Liste anzeigen. Auch Google-Kalender lassen sich anzeigen.\n\nMailCraft bildet das klassische Outlook-Layout nach. Die Entwickler geben an, dass sich alte .pst-Archive in die Desktop-App importieren lassen."
+      "h": "2087a004f490",
+      "t": "Thunderbird und MailCraft vereinen E-Mail und Kalender ohne monatliche Kosten, gehen die Sache aber ganz unterschiedlich an. Thunderbird kann E-Mails aus Gmail, Outlook.com und geschäftlichen Microsoft 365-Konten in einer Liste anzeigen. Auch Google-Kalender lassen sich anzeigen.\n\nMailCraft bildet das klassische Outlook-Layout nach und kann alte .pst-Archive über die Befehlszeile importieren."
     },
     "alt:outlook:orig.intro": {
       "h": "5aa73f64427a",
@@ -157,8 +157,8 @@
       "t": "Das Importfenster von MailCraft mit Optionen, wohin die Inhalte einer alten Outlook-Datei gelangen"
     },
     "alt:outlook:app:mailcraft.slides[1].caption": {
-      "h": "6df3371c41eb",
-      "t": "Um Ihre eigene .pst-Datei zu importieren, verwenden Sie die Desktop-App."
+      "h": "36741f4190dd",
+      "t": "Um Ihre eigene .pst-Datei zu importieren, nutzen Sie das Befehlszeilenwerkzeug der Desktop-App."
     },
     "alt:outlook:app:mailcraft.slides[2].alt": {
       "h": "574a3d03d394",
@@ -185,8 +185,8 @@
       "t": "**MailCraft ist für alle, denen das klassische Outlook fehlt**. Entscheidend ist, ob Sie sich damit bei Ihrem Arbeitsplatz anmelden können."
     },
     "alt:outlook:app:mailcraft.rev.good[0]": {
-      "h": "bd0ccdf84c57",
-      "t": "**Die Desktop-App kann ein altes Outlook-Archiv öffnen.** MailCraft sagt, sie importiere E-Mails, Kontakte, Kalendereinträge und Aufgaben aus einer .pst-Datei."
+      "h": "14e719f90b41",
+      "t": "**Ein altes Outlook-Archiv lässt sich übernehmen.** Das Befehlszeilenwerkzeug hat E-Mails aus einer .pst-Testdatei importiert. Das Importfenster auf dem Mac hat nichts übernommen."
     },
     "alt:outlook:app:mailcraft.rev.good[1]": {
       "h": "f5efc8799459",
@@ -245,8 +245,8 @@
       "t": "Ist MailCraft ein gutes Zuhause für alte Outlook-Archive?"
     },
     "alt:outlook:app:mailcraft.rev.qa[0].a": {
-      "h": "3059b7123f8d",
-      "t": "**Vielleicht, aber betrachten Sie den Wechsel als Einbahnstraße.** Laut den Entwicklern kann die Desktop-App .pst-Dateien als separate Kopie importieren (wir haben es nicht ausprobiert). Spätere Änderungen in Outlook werden nicht übernommen, und MailCraft kann keine .pst-Datei zurückspeichern. Bewahren Sie daher die Originaldatei auf."
+      "h": "0af5c6114783",
+      "t": "**Möglicherweise, aber betrachten Sie es als Umzug ohne Rückweg.** Das Befehlszeilenwerkzeug importiert .pst-E-Mails als separate Kopie (das Mac-Importfenster übernahm in unserem Test von 0.19.0 nichts): Spätere Änderungen in Outlook werden nicht übernommen, und MailCraft kann nicht wieder als .pst speichern. Behalten Sie also die Originaldatei."
     },
     "alt:outlook:app:mailcraft.rev.qa[0].sources[0]": {
       "h": "d6d8def42958",
@@ -289,8 +289,8 @@
       "t": "**Ein altes .pst-Archiv braucht Outlook selbst unter Windows, um übertragen zu werden.**"
     },
     "alt:outlook:compat.table.caption": {
-      "h": "0522e5c60099",
-      "t": "Wir haben den .pst-Import der Desktop-Version von MailCraft nicht ausprobiert. Die Browser-Edition öffnet ein Beispielpostfach; für den Import Ihrer eigenen .pst-Datei benötigen Sie die Desktop-App."
+      "h": "538a287fec54",
+      "t": "Das Befehlszeilenwerkzeug von MailCraft 0.19.0 hat auf einem Mac eine .pst-Testdatei importiert; das Importfenster hat nichts übernommen. Die Browser-Version öffnet einen Beispiel-Posteingang."
     },
     "alt:outlook:compat.table.col[0]": {
       "h": "8afea86dc948",
@@ -317,8 +317,8 @@
       "t": "Ihr Arbeitgeber muss möglicherweise erst eine andere Mail-App zulassen, und **ein geschäftliches Konto muss E-Mails senden und nicht nur empfangen können**."
     },
     "alt:outlook:compat.table.row[1].c[0]": {
-      "h": "2a97b62fa263",
-      "t": "Von uns nicht getestet; Entwickler sagen, die Desktop-App importiert sie"
+      "h": "1a8478716764",
+      "t": "Desktop-App, laut Herstellern"
     },
     "alt:outlook:compat.table.row[1].c[1]": {
       "h": "bfcc14cf4248",
@@ -373,8 +373,8 @@
       "t": "Wie wir beide Apps und jede Runde gemessen haben"
     },
     "cmp:outlook:takeaway": {
-      "h": "5d5b1b66ebed",
-      "t": "**Probieren Sie zuerst Thunderbird aus**, wenn Sie eine kostenlose E-Mail- und Kalender-App für mehrere Konten suchen.\n\n**Probieren Sie die Desktop-App von MailCraft aus**, wenn Sie das klassische Outlook vermissen oder eine alte .pst-Datei öffnen müssen. Verwenden Sie Outlook währenddessen weiter.\n\nBleiben Sie bei Outlook, wenn Ihr Arbeitgeber keine andere E-Mail-App genehmigt."
+      "h": "eeff121fd906",
+      "t": "**Probieren Sie zuerst Thunderbird aus**, wenn Sie eine kostenlose E-Mail- und Kalender-App für mehrere Konten suchen.\n\n**Probieren Sie die Desktop-App von MailCraft aus**, wenn Sie das klassische Outlook vermissen, und verwenden Sie Outlook währenddessen weiter. Für eine alte .pst-Datei brauchen Sie voraussichtlich das Befehlszeilenwerkzeug.\n\nBleiben Sie bei Outlook, wenn Ihr Arbeitgeber keine andere E-Mail-App genehmigt."
     },
     "cmp:outlook:method": {
       "h": "b18ffec51245",
@@ -425,8 +425,8 @@
       "t": "Outlook for Mac unterstützt S/MIME mit einem Zertifikat. Die Desktop-App von MailCraft kann E-Mails signieren und verschlüsseln, aber Dateien in verschlüsselten Nachrichten lassen sich noch nicht öffnen oder speichern. Thunderbird kann E-Mails signieren und verschlüsseln. Dazu müssen Sie zuerst Ihren eigenen Schlüssel oder Ihr eigenes Zertifikat einrichten."
     },
     "cmp:outlook:row:pst.note": {
-      "h": "dfa910bc614e",
-      "t": "Outlook für Mac bietet einen Importbefehl für Windows-.pst-Archive. Die Desktop-App von MailCraft importiert die Datei, kann aber keine speichern. Die Browser-Edition hier kann sie nicht importieren. Thunderbird importiert über Outlook selbst, auf demselben Windows-Computer. Eine .pst-Datei allein reicht nicht."
+      "h": "177d6e9597c2",
+      "t": "Outlook für Mac bietet einen Importbefehl für Windows-.pst-Archive. In unserem Test übernahm das Mac-Importfenster von MailCraft 0.19.0 nichts. Das Befehlszeilenwerkzeug importierte die E-Mails. MailCraft kann keine .pst speichern. Die Browser-Edition hier kann sie nicht importieren. Thunderbird importiert über Outlook selbst, auf demselben Windows-Computer. Eine .pst-Datei allein reicht nicht."
     },
     "cmp:outlook:row:m365.note": {
       "h": "0a52dcf350be",
@@ -537,8 +537,8 @@
       "t": "Kann ich meine alten Outlook-E-Mails zu MailCraft mitnehmen?"
     },
     "cmp:outlook:qa[1][1]": {
-      "h": "aa0126ba4c28",
-      "t": "**Ja, in der Desktop-App.** Die Entwickler geben an, dass sich .pst-Dateien importieren lassen. Wir haben es nicht ausprobiert."
+      "h": "b94c2ec060cb",
+      "t": "**In unserem Test nur über die Befehlszeile.** Das Mac-Importfenster von MailCraft 0.19.0 übernahm nichts. Das Befehlszeilenwerkzeug importierte die E-Mails."
     },
     "cmp:outlook:qa[1][2]": {
       "h": "050e37712135",

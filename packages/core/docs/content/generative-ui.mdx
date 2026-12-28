@@ -24,7 +24,7 @@ The control is temporary and belongs to the chat it appears in. The generated
 HTML runs in an iframe with no access to the page around it, and it reaches the
 app only through scoped helper functions. When people need the same control
 again, add it to the app's code. If you have a copy of that code, you can save
-the change as [a mod](/docs/mod-your-app).
+the change as [a mod](/docs/mods#your-own-app).
 
 Generative UI is off by default. One switch in `server/plugins/agent-chat.ts`
 turns it on:
@@ -34,10 +34,6 @@ export default createAgentChatPlugin({
   frameworkTools: { extensions: true },
 });
 ```
-
-The same switch lets the agent create, change and delete saved extensions. Those
-are deprecated, so don't use them for new work. Turn it on only if you accept
-both.
 
 <Diagram id="doc-block-1fq3zwu" title="Generated UI in chat" summary="The agent writes the HTML, and chat shows it in a sandboxed frame.">
 

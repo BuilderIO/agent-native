@@ -1,21 +1,22 @@
 ---
 title: "모드 만들고 게시하기"
 description: "CLI로 Git 변경 내역을 모드로 만들고 로컬에서 검사한 다음 GitHub에 공유할 내용을 미리 볼 수 있습니다."
+search: "publish"
 ---
 
 # 모드 만들고 게시하기 {#create-and-publish-mods}
 
-소스 모드는 다른 사람이 설치할 수 있도록 코드 변경 사항을 패키지로 묶은 것입니다. [`an-mod-publish` 스킬](/docs/skills/)을 사용하거나 이 예시를 로컬에서 따라 해 보세요.
+Mod는 다른 사람이 설치할 수 있도록 코드 변경을 묶은 것입니다. 가장 쉬운 방법은 [`an-mod-publish` 스킬](/docs/skills/)로 에이전트에게 요청하는 것입니다:
 
-<Callout tone="warning">
-  `an-mod publish`는 확인을 요청하지 않고 즉시 새 브랜치를 GitHub에 푸시합니다.
-  공개 저장소에서는 누구나 해당 브랜치와 커밋에 기록된 Git 이름 및 이메일을 볼
-  수 있습니다. 먼저 `--dry-run`을 붙여 실행하세요.
-</Callout>
+```text
+an-mod로 이 변경을 Mod로 저장하고 게시해 줘.
+```
+
+`publish`는 공유할 내용을 보여 주고 업로드하기 전에 묻습니다. 각 단계를 직접 하려면 아래를 따르세요.
 
 ## 변경 사항 하나 추출하기 {#capture}
 
-[카탈로그에서 설치한 Excalidraw 사본](/docs/mod-cli-install/#source)에서 커밋하지 않은 변경 사항이 없는 상태로 시작하세요. `packages/excalidraw/locales/en.json`을 여세요. `exportImage` 값을 `Export image...`에서 `Export drawing as image...`로 바꾸고 저장하세요. 아직 커밋하지 마세요.
+[카탈로그에서 설치한 Excalidraw 사본](/docs/mod-cli-manage/#source)에서 커밋하지 않은 변경 사항이 없는 상태로 시작하세요. `packages/excalidraw/locales/en.json`을 여세요. `exportImage` 값을 `Export image...`에서 `Export drawing as image...`로 바꾸고 저장하세요. 아직 커밋하지 마세요.
 
 ```bash
 npx an-mod@latest diff --base HEAD
@@ -92,9 +93,9 @@ npx an-mod@latest publish .agent-native/mods/clear-menu-label \
   --to owner/repo/mods/clear-menu-label --dry-run
 ```
 
-`planned`가 표시되고 `digest` (파일 지문)가 `validate`의 결과와 같은지 확인하세요. 미리 보기에서는 GitHub에 연결하지 않습니다. GitHub에서 저장소 공개 범위와 본인의 푸시 권한을 확인하세요. 세 파일 모두에 비공개 정보가 없는지 살펴보세요.
+`planned`와 `validate`와 같은 `digest`(파일 지문)를 확인하세요. 이 미리보기는 GitHub에 접속하지 않습니다. 저장소에 푸시할 수 있는지 확인하세요.
 
-공유할 준비가 되면 `--dry-run`을 빼고 명령을 다시 실행하세요. 확인을 요청하지 않고 즉시 새 브랜치를 푸시합니다. 공개 저장소에서는 누구나 해당 브랜치와 커밋에 기록된 Git 이름 및 이메일을 볼 수 있습니다. 반환된 `url`을 공유하면 팀원이 [같은 커밋을 확인하고 설치](/docs/mod-cli-stack/#github)할 수 있습니다. GitHub에 게시해도 모드가 앱 및 모드에 제출되지는 않습니다.
+공유할 준비가 되면 `--dry-run` 없이 다시 실행하세요. `publish`는 공유할 내용을 보여 주고 `Publish this mod? [y/N]`라고 물은 뒤 새 브랜치를 푸시합니다. 스크립트에서는 `--yes`를 추가하세요. 반환된 `url`을 공유하면 팀이 [바로 그 커밋을 설치](/docs/mod-cli-manage/#github)할 수 있습니다. GitHub 게시는 Apps & Mods 제출이 아닙니다.
 
 업데이트하려면 먼저 해당 브랜치를 대상 저장소의 기본 브랜치에 병합하세요. `id`와 `app`은 그대로 두고 `version`의 정숫값을 늘리세요.
 

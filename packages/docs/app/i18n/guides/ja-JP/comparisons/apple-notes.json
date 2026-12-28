@@ -301,12 +301,12 @@
       "t": "テストした 20 件のメモはどれも完全な形では移行できず、**AFFiNE では 1 件のメモがドキュメントとして作成されませんでした**。"
     },
     "alt:apple-notes:compat.table.row[1].c[0]": {
-      "h": "b2adb9b14518",
-      "t": "直接インポートする方法が見つかりませんでした"
+      "h": "4674a8b5827f",
+      "t": "Memos 独自の ZIP のみ"
     },
     "alt:apple-notes:compat.table.row[1].c[1]": {
-      "h": "3376bd93b5d9",
-      "t": "未試行"
+      "h": "075ad3b15e0d",
+      "t": "Apple メモへの書き出しは見当たりません"
     },
     "alt:apple-notes:compat.table.row[1].c[2]": {
       "h": "c2f1a10099c3",

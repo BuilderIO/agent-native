@@ -5,8 +5,8 @@
       "t": "**Vous pensez quitter Outlook : Thunderbird ou MailCraft peuvent-ils gérer vos e-mails professionnels et vos anciennes archives Outlook ?** Thunderbird est une application gratuite de messagerie et de calendrier qui permet de gérer plusieurs comptes à la fois. MailCraft reprend les dossiers, le volet de lecture et le ruban de l’Outlook classique."
     },
     "alt:outlook:overview": {
-      "h": "2dbf0662e33c",
-      "t": "Thunderbird et MailCraft réunissent la messagerie et le calendrier sans abonnement mensuel, mais ils abordent les choses de façon opposée. Thunderbird peut afficher dans une seule liste les messages de Gmail, Outlook.com et des comptes professionnels Microsoft 365, ainsi que les calendriers Google.\n\nMailCraft reprend la disposition d’Outlook classique, et ses créateurs indiquent que l’application de bureau importe les anciennes archives .pst."
+      "h": "2087a004f490",
+      "t": "Thunderbird et MailCraft réunissent la messagerie et le calendrier sans abonnement mensuel, mais ils abordent les choses de façon opposée. Thunderbird peut afficher dans une seule liste les messages de Gmail, Outlook.com et des comptes professionnels Microsoft 365, ainsi que les calendriers Google.\n\nMailCraft reprend la disposition d’Outlook classique et peut importer les anciennes archives .pst en ligne de commande."
     },
     "alt:outlook:orig.intro": {
       "h": "5aa73f64427a",
@@ -157,8 +157,8 @@
       "t": "Fenêtre d'importation de MailCraft avec choix de destination du contenu d'un ancien fichier Outlook"
     },
     "alt:outlook:app:mailcraft.slides[1].caption": {
-      "h": "6df3371c41eb",
-      "t": "Pour importer votre propre fichier .pst, utilisez l’application de bureau."
+      "h": "36741f4190dd",
+      "t": "Pour importer votre propre fichier .pst, utilisez l’outil en ligne de commande de l’application de bureau."
     },
     "alt:outlook:app:mailcraft.slides[2].alt": {
       "h": "574a3d03d394",
@@ -185,8 +185,8 @@
       "t": "**MailCraft s’adresse aux personnes nostalgiques de l’ancien Outlook**, et le vrai test consiste à savoir si votre entreprise vous autorise à vous connecter."
     },
     "alt:outlook:app:mailcraft.rev.good[0]": {
-      "h": "bd0ccdf84c57",
-      "t": "**L'application de bureau peut ouvrir une ancienne archive Outlook.** MailCraft indique qu'elle importe le courrier, les contacts, les entrées de calendrier et les tâches à partir d'un fichier .pst."
+      "h": "14e719f90b41",
+      "t": "**Il peut récupérer une ancienne archive Outlook.** Son outil en ligne de commande a importé le courrier d’un fichier .pst de test. La fenêtre d’import sur Mac n’a rien récupéré."
     },
     "alt:outlook:app:mailcraft.rev.good[1]": {
       "h": "f5efc8799459",
@@ -245,8 +245,8 @@
       "t": "MailCraft est-il un bon hébergeur pour les anciennes archives Outlook ?"
     },
     "alt:outlook:app:mailcraft.rev.qa[0].a": {
-      "h": "3059b7123f8d",
-      "t": "**C’est peut-être possible, mais considérez cela comme un transfert à sens unique.** Ses créateurs indiquent que l’application de bureau importe les fichiers .pst (nous n’avons pas essayé) sous forme de copie distincte : les modifications ultérieures dans Outlook ne seront pas répercutées et MailCraft ne peut pas enregistrer au format .pst. Conservez donc le fichier d’origine."
+      "h": "0af5c6114783",
+      "t": "**C’est possible, mais considérez cela comme un aller simple.** Son outil en ligne de commande importe le courrier .pst comme une copie séparée (la fenêtre d’import sur Mac n’a rien récupéré lors de notre test de la 0.19.0) : les changements ultérieurs dans Outlook ne suivront pas et MailCraft ne peut pas réenregistrer en .pst. Gardez donc le fichier d’origine."
     },
     "alt:outlook:app:mailcraft.rev.qa[0].sources[0]": {
       "h": "d6d8def42958",
@@ -289,8 +289,8 @@
       "t": "**Une ancienne archive .pst requiert Outlook lui-même sous Windows pour être déplacée.**"
     },
     "alt:outlook:compat.table.caption": {
-      "h": "0522e5c60099",
-      "t": "Nous n'avons pas essayé l'importation .pst de bureau de MailCraft. L'édition navigateur ouvre une boîte de réception d'exemple ; pour importer votre propre fichier .pst, il faut l'application de bureau."
+      "h": "538a287fec54",
+      "t": "L’outil en ligne de commande de MailCraft 0.19.0 a importé un .pst de test sur un Mac ; sa fenêtre d’import n’a rien récupéré. L’édition navigateur ouvre une boîte d’exemple."
     },
     "alt:outlook:compat.table.col[0]": {
       "h": "8afea86dc948",
@@ -317,8 +317,8 @@
       "t": "Votre entreprise devra peut-être autoriser une autre application de messagerie, et **un compte professionnel doit pouvoir envoyer des messages, pas seulement en recevoir**."
     },
     "alt:outlook:compat.table.row[1].c[0]": {
-      "h": "2a97b62fa263",
-      "t": "Non testé par nos soins ; les fabricants disent que l'application de bureau l'importe"
+      "h": "1a8478716764",
+      "t": "Application de bureau, selon ses créateurs"
     },
     "alt:outlook:compat.table.row[1].c[1]": {
       "h": "bfcc14cf4248",
@@ -373,8 +373,8 @@
       "t": "Comment nous avons chronométré les deux applications et chaque manche"
     },
     "cmp:outlook:takeaway": {
-      "h": "5d5b1b66ebed",
-      "t": "**Essayez d’abord Thunderbird** si vous voulez une application de messagerie et de calendrier gratuite pour plusieurs comptes.\n\n**Essayez l’application de bureau de MailCraft** si l’interface classique d’Outlook vous manque ou si vous devez ouvrir un ancien fichier .pst, et gardez Outlook pendant que vous faites l’essai.\n\nRestez sur Outlook si votre employeur n’autorise pas l’utilisation d’une autre application de messagerie."
+      "h": "eeff121fd906",
+      "t": "**Essayez d’abord Thunderbird** si vous voulez une application de messagerie et de calendrier gratuite pour plusieurs comptes.\n\n**Essayez l’application de bureau de MailCraft** si l’interface classique d’Outlook vous manque, et gardez Outlook pendant ce temps. Pour un ancien fichier .pst, attendez-vous à utiliser son outil en ligne de commande.\n\nRestez sur Outlook si votre employeur n’autorise pas l’utilisation d’une autre application de messagerie."
     },
     "cmp:outlook:method": {
       "h": "b18ffec51245",
@@ -425,8 +425,8 @@
       "t": "Outlook pour Mac prend en charge S/MIME avec un certificat. L’application de bureau MailCraft peut signer et chiffrer les messages, mais vous ne pouvez pas encore ouvrir ni enregistrer les fichiers joints à un message chiffré. Thunderbird peut signer et chiffrer les messages. Vous devez d’abord configurer votre propre clé ou certificat."
     },
     "cmp:outlook:row:pst.note": {
-      "h": "dfa910bc614e",
-      "t": "Outlook pour Mac propose une commande d'importation pour les archives .pst Windows. L'application de bureau de MailCraft importe le fichier, mais ne peut pas en enregistrer. L'édition navigateur ici ne peut pas l'importer. Thunderbird importe via Outlook lui-même, sur le même ordinateur Windows. Un fichier .pst seul ne suffit pas."
+      "h": "177d6e9597c2",
+      "t": "Outlook pour Mac propose une commande d'importation pour les archives .pst Windows. Lors de notre test, la fenêtre d’import de MailCraft 0.19.0 sur Mac n’a rien récupéré. Son outil en ligne de commande a importé le courrier. MailCraft ne peut pas enregistrer de .pst. L'édition navigateur ici ne peut pas l'importer. Thunderbird importe via Outlook lui-même, sur le même ordinateur Windows. Un fichier .pst seul ne suffit pas."
     },
     "cmp:outlook:row:m365.note": {
       "h": "0a52dcf350be",
@@ -537,8 +537,8 @@
       "t": "Puis-je transférer mes anciens messages Outlook dans MailCraft ?"
     },
     "cmp:outlook:qa[1][1]": {
-      "h": "aa0126ba4c28",
-      "t": "**Oui, dans l’application de bureau.** Ses créateurs indiquent qu’elle importe les fichiers .pst. Nous ne l’avons pas essayé."
+      "h": "b94c2ec060cb",
+      "t": "**Seulement en ligne de commande lors de notre test.** La fenêtre d’import de MailCraft 0.19.0 sur Mac n’a rien récupéré. Son outil en ligne de commande a importé le courrier."
     },
     "cmp:outlook:qa[1][2]": {
       "h": "050e37712135",

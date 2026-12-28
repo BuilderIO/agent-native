@@ -145,12 +145,12 @@
       "t": "Univer indica que **la importación y exportación de Excel son funciones comerciales**, desde $99 al mes. No hemos probado la versión comercial."
     },
     "rev:univer:compat.table.row[1].c[0]": {
-      "h": "deba899946cd",
-      "t": "Pegar está incluido, según su código"
+      "h": "688a964d1bf3",
+      "t": "Se pegó en celdas separadas"
     },
     "rev:univer:compat.table.row[1].c[1]": {
-      "h": "c089192987fa",
-      "t": "No hemos probado mover una lista de esta forma."
+      "h": "e5652ab291dc",
+      "t": "Pegamos una pequeña lista inventada y cada valor quedó en su propia celda."
     },
     "rev:univer:compat.table.row[2].c[0]": {
       "h": "91bfd82ecb8b",

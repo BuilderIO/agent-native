@@ -409,24 +409,24 @@
       "t": "Nenhuma importação do TablePlus listada"
     },
     "alt:tableplus:compat.table.row[0].c[1]": {
-      "h": "7cc295762a9c",
-      "t": "Não verificado aqui"
+      "h": "59c11a68e9ea",
+      "t": "Nenhuma importação de consultas do TablePlus listada"
     },
     "alt:tableplus:compat.table.row[0].c[2]": {
       "h": "88936f44ef72",
       "t": "Configure as conexões de novo, ou importe os detalhes de um CSV."
     },
     "alt:tableplus:compat.table.row[1].c[0]": {
-      "h": "7cc295762a9c",
-      "t": "Não verificado aqui"
+      "h": "92b7cdebbaa1",
+      "t": "Nenhuma importação do TablePlus listada"
     },
     "alt:tableplus:compat.table.row[1].c[1]": {
-      "h": "7cc295762a9c",
-      "t": "Não verificado aqui"
+      "h": "92b7cdebbaa1",
+      "t": "Nenhuma importação do TablePlus listada"
     },
     "alt:tableplus:compat.table.row[1].c[2]": {
-      "h": "19baeeb0e36e",
-      "t": "Não verificamos se o DbGate consegue importar algum deles, então **reserve um tempo para configurá-los novamente**."
+      "h": "38e6860a2de8",
+      "t": "O DbGate não lista importação do TablePlus, então **reserve tempo para configurar os dois de novo**."
     },
     "alt:tableplus:cred[0].text": {
       "h": "4cb990cdb5df",

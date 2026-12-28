@@ -304,6 +304,9 @@ it("offers no way to get a held app or its mods", () => {
     expect(featuredMods.filter((mod) => mod.app === app.id)).toEqual([]);
   expect(isListed("lightcraft")).toBe(true);
   expect(storeDestination({ type: "app", id: "notecraft" })).toBeTruthy();
+  expect(
+    mods.filter((mod) => mod.app === "notecraft").map((mod) => mod.id),
+  ).toEqual(["notecraft-show-backlinks", "notecraft-find-broken-links"]);
   for (const id of [
     "excalidraw-run-diagram",
     "notecraft-show-backlinks",

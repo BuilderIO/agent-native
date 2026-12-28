@@ -264,8 +264,17 @@ export const onenoteAlternatives: AlternativesGuide = {
         {
           app: "AFFiNE",
           cells: [
-            { status: "unknown", text: "Import listed as experimental" },
-            { status: "unknown", text: "Not tried" },
+            {
+              status: "partial",
+              text: "Experimental; ours lost handwriting",
+              source:
+                "https://github.com/toeverything/AFFiNE/blob/canary/packages/frontend/i18n/src/resources/en.json",
+            },
+            {
+              status: "missing",
+              text: "No export to OneNote found",
+              source: "https://github.com/toeverything/AFFiNE",
+            },
             "AFFiNE has no notebooks split into sections. Try it with a copy, and expect to rebuild the order with folders, tags and links.",
           ],
         },

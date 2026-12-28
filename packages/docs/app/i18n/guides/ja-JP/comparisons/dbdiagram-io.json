@@ -529,8 +529,8 @@
       "t": "エージェントは無料で dbdiagram.io ファイルを編集し、図を更新できます。drawDB の有料接続ではエージェントが図を読めますが、変更はできません。ChartDB のオープンソースコードにはコーディングエージェント向け接続がありません。"
     },
     "cmp:dbdiagram-io:row:self-host.note": {
-      "h": "edbef0aef911",
-      "t": "drawDB は有料機能なしで Docker を使って自前のサーバーで実行できます。見つけた公開コードが DBML ツールのみを対象とするため、dbdiagram.io を自分でホストできるかどうかは確認できませんでした。ChartDB も Docker を使って自前のサーバーで実行できます。"
+      "h": "83f9caa75498",
+      "t": "drawDB は Docker で自分のサーバー上で実行できますが、有料機能は使えません。dbdiagram.io の料金ページでは、ドキュメントツールの dbdocs については依頼に応じてセルフホスティングを案内していますが、dbdiagram.io には記載がありません。ChartDB も Docker で自分のサーバーで実行できます。"
     },
     "cmp:dbdiagram-io:row:no-account.note": {
       "h": "141d43d09b0a",

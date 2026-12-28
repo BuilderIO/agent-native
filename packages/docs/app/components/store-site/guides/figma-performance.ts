@@ -101,7 +101,7 @@ export const figmaViewingTrial: Trial = {
   platform: "mac",
   scope: "Viewing only · Three rounds on one Mac · December 27, 2026",
   summary:
-    "FigCraft opened the same 59-page design in 1.92 seconds against Figma’s 4.80. Figma ran signed out in its online Community preview, so opening included the network wait. FigCraft ran on the test Mac itself. The grade covers viewing only.",
+    "FigCraft opened the same 59-page design in 1.92 seconds against Figma’s 4.80. Figma ran signed out in its online Community preview, so opening included the network wait. FigCraft ran on the test Mac itself. The grade covers viewing only.\n\nSigned-in editing, not graded: on a Mac mini with M2 Pro, Figma was faster at moving a frame seven times with the keyboard (2.71 seconds against FigCraft’s 4.96). Zooming seven times was level (2.36 and 2.43 seconds). FigCraft opened a saved design in 0.66 seconds against Figma’s 2.41, partly because its file was on the Mac and its editor was already loaded, while Figma loaded from the cloud.",
   method:
     "We used Chrome 159 on an M4 Mac with 16 GB of memory. We opened the USWDS Design Kit Beta with the browser cache off. In FigCraft 0.20.0 we dropped in the local file and dismissed the import report. We switched between four matching pages 20 times and zoomed in and out five times on the same color swatches. We timed 20 page changes and 10 zoom actions until the canvas updated. Figma scored 74.89, just below a B. Leaving out one round at a time gave 74.28 to 75.31, a C or a B. The apps fit the pages differently. FigCraft’s page switching varied by 36% between rounds. We kept all three.",
   gradeNotes: {

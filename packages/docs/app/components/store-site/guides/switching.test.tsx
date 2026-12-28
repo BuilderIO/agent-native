@@ -4,8 +4,7 @@ import { MemoryRouter } from "react-router";
 import { assert, expect, it } from "vitest";
 
 import { docsI18nCatalog } from "../../../i18n";
-import { buildReviewPages } from "../../../lib/store-review.server";
-import { guideScore } from "../store-file-results";
+import { buildAlternativesPages } from "../../../lib/alternatives-pages.server";
 import { SwitchingAnswer } from "../store-switching";
 import { reviews } from "./index";
 import { switchingFor } from "./switching";
@@ -23,10 +22,14 @@ it("answers only for the pairs we have results for", () => {
   });
 });
 
+// oracle-change: Brave is tested now, so Zen is the untested app. Its column is
+// on the Chrome alternatives page.
 it("shows an untested item as Not tested on the page and in Markdown", () => {
-  const review = reviews.find(({ id }) => id === "brave");
-  assert.isDefined(review);
-  const answer = switchingFor(review.original, [review]);
+  const brave = reviews.find(({ id }) => id === "brave");
+  assert.isDefined(brave);
+  const answer = switchingFor(brave.original, [
+    { ...brave, id: "zen", name: "Zen" },
+  ]);
   assert.isDefined(answer);
   const html = renderToStaticMarkup(
     <AgentNativeI18nProvider initialLocale="en-US" catalog={docsI18nCatalog}>
@@ -36,15 +39,10 @@ it("shows an untested item as Not tested on the page and in Markdown", () => {
     </AgentNativeI18nProvider>,
   );
   expect(html.match(/Not tested/g)).toHaveLength(4);
-  const markdown = buildReviewPages(
-    guideScore,
-    "https://www.agent-native.com",
-  ).find(({ path }) => path === review.path)?.markdown;
-  expect(markdown).toContain("## " + answer.heading);
+  const markdown = buildAlternativesPages("true").find(({ path }) =>
+    path.includes("/apps/alternatives/google-chrome"),
+  )?.markdown;
+  expect(markdown).toContain("## What can I bring with me from Chrome to");
   for (const item of ["Bookmarks", "History", "Logins", "Extensions"])
     expect(markdown).toMatch(new RegExp(item + ".*Not tested"));
-  // The page’s own answer is in the notes, so nothing it said is lost.
-  const [first] = review.compatibility.body.split("\n\n");
-  assert.isDefined(first);
-  expect(markdown).toContain(first);
 });

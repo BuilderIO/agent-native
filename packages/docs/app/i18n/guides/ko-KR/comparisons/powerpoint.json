@@ -461,8 +461,8 @@
       "t": "방법을 찾지 못함"
     },
     "alt:powerpoint:compat.table.row[1].c[1]": {
-      "h": "51e3a01219f2",
-      "t": "테스트하지 않음"
+      "h": "1a481abafebe",
+      "t": "PowerPoint 가져오기 없음"
     },
     "alt:powerpoint:compat.table.row[1].c[2]": {
       "h": "5f62b32e42ed",
@@ -473,8 +473,8 @@
       "t": "11개 중 11개 열림"
     },
     "alt:powerpoint:compat.table.row[2].c[1]": {
-      "h": "51e3a01219f2",
-      "t": "테스트하지 않음"
+      "h": "cdc09e2489fe",
+      "t": "Google이 .ppt 지원을 안내"
     },
     "alt:powerpoint:compat.table.row[2].c[2]": {
       "h": "77b48ddd3b4d",

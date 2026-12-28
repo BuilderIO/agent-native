@@ -5,8 +5,6 @@ let ffmpegExitCode = 0;
 let ffmpegProgressValues = [0.42];
 let outputTime: number | undefined;
 let readFileCount = 0;
-let deletedFiles: string[] = [];
-let deleteFileFailure: Error | null = null;
 let hangExec = false;
 let execStarted = false;
 let terminated = false;
@@ -46,14 +44,17 @@ class FakeFfmpeg {
     terminated = true;
   }
 
-  async readFile(): Promise<Uint8Array> {
-    readFileCount += 1;
-    return new Uint8Array([1, 2, 3]);
+  async ffprobe(): Promise<number> {
+    return -1;
   }
 
-  async deleteFile(name: string): Promise<void> {
-    deletedFiles.push(name);
-    if (deleteFileFailure) throw deleteFileFailure;
+  async readFile(name: string): Promise<Uint8Array | string> {
+    if (name.endsWith(".json"))
+      return JSON.stringify({
+        streams: [{ codec_type: "video" }, { codec_type: "audio" }],
+      });
+    readFileCount += 1;
+    return new Uint8Array([1, 2, 3]);
   }
 }
 
@@ -79,8 +80,6 @@ afterEach(() => {
   ffmpegProgressValues = [0.42];
   outputTime = undefined;
   readFileCount = 0;
-  deletedFiles = [];
-  deleteFileFailure = null;
   hangExec = false;
   execStarted = false;
   terminated = false;
@@ -378,7 +377,7 @@ describe("exportMp4 progress", () => {
     expect(updates.find((progress) => progress.message)?.progress).toBe(0);
   });
 
-  it("rejects a failed ffmpeg command and removes its temporary files", async () => {
+  it("discards the worker and its files after a failed command", async () => {
     Object.defineProperty(globalThis, "window", {
       configurable: true,
       value: {},
@@ -398,15 +397,14 @@ describe("exportMp4 progress", () => {
     ).rejects.toThrow("ffmpeg MP4 export failed with exit code 1");
 
     expect(readFileCount).toBe(0);
-    expect(deletedFiles).toEqual(["input.webm", "output.mp4"]);
+    expect(terminated).toBe(true);
   });
 
-  it("surfaces temporary-file cleanup failures after a successful export", async () => {
+  it("discards the worker and its files after a successful export", async () => {
     Object.defineProperty(globalThis, "window", {
       configurable: true,
       value: {},
     });
-    deleteFileFailure = new Error("worker stopped before cleanup");
 
     await expect(
       exportMp4(
@@ -418,9 +416,9 @@ describe("exportMp4 progress", () => {
         },
         null,
       ),
-    ).rejects.toThrow("Failed to clean up ffmpeg export files");
+    ).resolves.toMatchObject({ durationMs: 1000 });
 
     expect(readFileCount).toBe(1);
-    expect(deletedFiles).toEqual(["input.webm", "output.mp4"]);
+    expect(terminated).toBe(true);
   });
 });

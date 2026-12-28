@@ -2769,9 +2769,9 @@ Pictures in the HyperFrames review
   /store-preview/guides/hyperframes-review/hyperframes-chart-2025.webp, hyperframes-chart-2026.webp, hyperframes-title.webp
   Our own build of HyperFrames 0.10.42 (Apache-2.0, https://github.com/heygen-com/hyperframes) with mods in it. The project is made up.
 
-Pictures in the EffectCraft review
-  /store-preview/guides/effectcraft-review/effectcraft-title.webp
-  Our own build of EffectCraft 0.26.0 (MIT or Apache-2.0, https://github.com/storytold/effectcraft) with mods in it. The title is over a harbor clip we drew.
+Clip of a title in EffectCraft, recorded by us on Dec 27, 2026. The poster is the clip's first frame.
+  /store-preview/guides/after-effects/effectcraft-arctic-clip.mp4, effectcraft-arctic-clip.webp
+  Recorded in our own build of the EffectCraft (MIT or Apache-2.0, https://github.com/storytold/effectcraft) web edition, with mods in it. The footage is by anotherview, listed under "Video and pictures from films". We captured it frame by frame and sped it up slightly.
 
 Clip of Graphviz Online, recorded by us on Dec 25, 2026. The poster is the clip's first frame.
   /store-preview/apps/graphviz-clip.mp4, graphviz-clip.webp, graphviz-clip-640.webp, graphviz-clip-960.webp
@@ -2872,6 +2872,10 @@ syncthing-clip.webp
 openslide-notes-clip.mp4
 openslide-notes-clip.webp
   Speaker-notes clip recorded in Open Slide (MIT), Agent-Native version. We made the sample deck, and its claims and numbers are made up. We added the pointer and smoothed the playback.
+
+Clip of painting in TextureCraft, recorded by us on Dec 27, 2026. The poster is the clip's first frame.
+  /store-preview/guides/texturecraft-review/texturecraft-paint-clip.mp4, texturecraft-paint-clip.webp
+  Recorded in the TextureCraft 0.7.3 Mac app (MIT, https://github.com/storytold/texturecraft) on a plain ball we made.
 
 Clip of adding a column in drawDB. The poster is the clip's first frame.
   /store-preview/guides/drawdb/drawdb-edit-clip.mp4, drawdb-edit-clip.webp

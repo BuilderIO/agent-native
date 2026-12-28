@@ -370,7 +370,11 @@ export const powerpointAlternatives: AlternativesGuide = {
           app: "Open Slide",
           cells: [
             { status: "missing", text: "No way found" },
-            { status: "unknown", text: "Not tested" },
+            {
+              status: "missing",
+              text: "No PowerPoint import",
+              source: "https://github.com/1weiho/open-slide",
+            },
             "Start those talks again, or keep them in PowerPoint or DeckCraft.",
           ],
         },
@@ -378,7 +382,11 @@ export const powerpointAlternatives: AlternativesGuide = {
           app: "Google Slides",
           cells: [
             { status: "verified", text: "11 of 11 opened" },
-            { status: "unknown", text: "Not tested" },
+            {
+              status: "verified",
+              text: "Google lists .ppt",
+              source: "https://support.google.com/docs/answer/6055139",
+            },
             "Google says edits save back to the original Office file, **embedded charts and videos become pictures**, SmartArt becomes a Drawing, and macros do not work.",
           ],
         },

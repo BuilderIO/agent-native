@@ -90,7 +90,8 @@ export const excelAlternatives: AlternativesGuide = {
           width: 665,
           height: 581,
           alt: "LibreOffice Calc with our Margin workbook after the exchange rate change to 1.1: the Total margin and Visible net formulas have recalculated",
-          caption: "Calc after the exchange rate changed to 1.1, with the totals recalculated.",
+          caption:
+            "Calc after the exchange rate changed to 1.1, with the totals recalculated.",
         },
       ],
       review: {

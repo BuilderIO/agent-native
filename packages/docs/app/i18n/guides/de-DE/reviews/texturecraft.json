@@ -257,12 +257,8 @@
       "t": "Kann ich von Hand auf dem Modell malen?"
     },
     "rev:texturecraft:story:painting-by-hand.body": {
-      "h": "5ae344f504d9",
-      "t": "**Gut zum Setzen von Markierungen auf der flachen Textur, wobei wir kein Pen-Tablet getestet haben.** Du kannst auf der flachen Textur malen und sehen, wo der Strich auf dem Modell landet.\n\nEine auf der flachen Textur gemalte Markierung übertrug sich auf exportierte Farb- und Rauigkeitskarten. TextureCraft beschreibt außerdem das Malen über Nähte hinweg direkt auf dem Modell, ohne die Rückseite zu markieren.\n\n**Die Stiftunterstützung ist neuer als die von Painter.** Die Versionshinweise von TextureCraft beschreiben Druckunterstützung auf Mac und Linux, aber die Anleitung schließt sie in Desktop-Browsern aus.\n\nEine Person sagt, es sei schwer, mit einem Stift die Pinselgröße zu ändern, ohne auch die Härte zu ändern. Adobe dokumentiert Druck für Größe und Fluss in Painter.\n\nWir haben in keiner der beiden Apps ein Tablet getestet."
-    },
-    "rev:texturecraft:story:painting-by-hand.img[0].alt": {
-      "h": "cf92c8009750",
-      "t": "Eine rot-grüne Wachsmalblume, die auf die Seite eines Fernsehers in TextureCraft gemalt wurde"
+      "h": "8d4f7e8152d0",
+      "t": "**Gut zum Setzen von Markierungen auf der flachen Textur, wobei wir kein Pen-Tablet getestet haben.** Du kannst auf der flachen Textur malen und sehen, wo der Strich auf dem Modell landet. Es funktioniert auch umgekehrt. Dieser Strich auf einer Kugel erscheint auf ihrer flachen Textur.\n\nEine auf der flachen Textur gemalte Markierung übertrug sich auf exportierte Farb- und Rauigkeitskarten. TextureCraft beschreibt außerdem das Malen über Nähte hinweg direkt auf dem Modell, ohne die Rückseite zu markieren.\n\n**Die Stiftunterstützung ist neuer als die von Painter.** Die Versionshinweise von TextureCraft beschreiben Druckunterstützung auf Mac und Linux, aber die Anleitung schließt sie in Desktop-Browsern aus.\n\nEine Person sagt, es sei schwer, mit einem Stift die Pinselgröße zu ändern, ohne auch die Härte zu ändern. Adobe dokumentiert Druck für Größe und Fluss in Painter.\n\nWir haben in keiner der beiden Apps ein Tablet getestet."
     },
     "rev:texturecraft:story:game-textures.heading": {
       "h": "41bedfd6f5cf",
@@ -495,6 +491,10 @@
     "gr:reviews/texturecraft:TextureCraft:User feedback.st": {
       "h": "a1854e1350e4",
       "t": "Zu wenige Erfahrungsberichte"
+    },
+    "rev:texturecraft:story:painting-by-hand.clip.alt": {
+      "h": "2089e8acb3db",
+      "t": "TextureCraft mit einer schlichten weißen Kugel links und ihrer leeren flachen Textur rechts. Der Zeiger malt einen breiten dunkelroten Strich quer über die Kugel, der auch auf der flachen Textur erscheint, dann wird der Strich rückgängig gemacht."
     }
   }
 }

@@ -189,8 +189,8 @@
       "t": "**무료 비교는 구조에서 멈춥니다.** Community는 스키마 차이 나열이 가능합니다. 테이블 전체 두 개의 행을 비교하려면 Enterprise나 Ultimate가 필요합니다."
     },
     "alt:datagrip:app:dbeaver.rev.bad[2]": {
-      "h": "80d39491d224",
-      "t": "**이름 변경은 저장한 SQL을 남겨 둡니다.** DataGrip은 이름을 바꾸기 전에 열을 쓰는 쿼리를 나열합니다. DBeaver에서 동등한 목록은 찾지 못했습니다."
+      "h": "dc95d02470b8",
+      "t": "**이름을 바꿔도 저장한 SQL은 그대로입니다.** DataGrip은 이름을 바꾸기 전에 그 열을 쓰는 쿼리를 보여 줍니다. SQLite 테스트에서 DBeaver 26.3.1은 그런 목록을 보여 주지 않았습니다."
     },
     "alt:datagrip:app:dbeaver.rev.q[0].text": {
       "h": "2175fe278c1e",
@@ -425,16 +425,16 @@
       "t": "연결의 경우 DataGrip 프로젝트 폴더를 가져오고 **비밀번호와 SSH 키를 별도로 제공하세요**. 스키마를 일치시키는 스크립트 생성이나 전체 테이블 비교에는 Enterprise 또는 Ultimate가 필요합니다."
     },
     "alt:datagrip:compat.table.row[2].c[0]": {
-      "h": "8c3e12edb678",
-      "t": "SQL 파일은 열고 연결은 알 수 없음"
+      "h": "f02a9ee342da",
+      "t": "SQL 파일은 열림, 연결 가져오기 없음"
     },
     "alt:datagrip:compat.table.row[2].c[1]": {
       "h": "8f19e9cb65d3",
       "t": "비교는 Premium"
     },
     "alt:datagrip:compat.table.row[2].c[2]": {
-      "h": "ab3c65b66ab1",
-      "t": "DbGate가 DataGrip 연결을 가져올 수 있는지는 확인하지 않았습니다. 서버 주소와 사용자 이름, 비밀번호를 챙겨 두세요."
+      "h": "96f91651caaa",
+      "t": "DbGate는 DataGrip 가져오기를 안내하지 않습니다. 서버 주소, 사용자 이름, 비밀번호를 준비하세요."
     },
     "orig:datagrip:plans": {
       "h": "cab65bc1a2f0",

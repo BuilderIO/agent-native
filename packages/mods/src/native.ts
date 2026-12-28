@@ -67,6 +67,14 @@ export function checkCodeProduct(cwd: string, prepare = false) {
   );
 }
 
+/** VS Code's product.json as the launcher writes it. */
+export const brandedProduct = (original: string) =>
+  JSON.stringify({ ...JSON.parse(original), ...codeIdentity }, null, 2) + "\n";
+
+/** My Editor is kept outside its launch copy, which must then keep its branded source. */
+export const zedBuild = (common: string, commit: string) =>
+  join(common, "agent-native", "zed", "built", commit);
+
 class Stopped extends Failure {}
 
 function buildStep(
@@ -298,7 +306,14 @@ function checkGhosttyTools(cwd: string, env: NodeJS.ProcessEnv) {
   );
 }
 
-function ghosttyLaunch(cwd: string, common: string, env: NodeJS.ProcessEnv) {
+function ghosttyLaunch(
+  cwd: string,
+  common: string,
+  env: NodeJS.ProcessEnv,
+  // Builds are keyed by the mods commit, not the folder name, so one stable
+  // visible source folder can move between commits and still reuse warm builds.
+  commit = basename(cwd),
+) {
   check(
     process.platform === "darwin" && process.arch === "arm64",
     "Ghostty Tag requires Apple silicon, full Xcode and Zig 0.17.0.",
@@ -321,8 +336,10 @@ function ghosttyLaunch(cwd: string, common: string, env: NodeJS.ProcessEnv) {
   const products = join(cwd, "macos/build");
   const bundle = join(products, "ReleaseLocal/GhosttyTag.app/Contents");
   const executable = join(bundle, "MacOS/ghostty");
-  const marker = join(profile, "built", basename(cwd));
+  const marker = join(profile, "built", commit);
   return withLease(common, () => {
+    if (existsSync(marker) && existsSync(executable))
+      console.error("Reusing the existing Ghostty Tag build. Source: " + cwd);
     if (!existsSync(marker) || !existsSync(executable)) {
       checkGhosttyTools(cwd, env);
       rmSync(marker, { force: true });
@@ -392,8 +409,15 @@ const myEditorLogo = `<svg width="96" height="96" viewBox="0 0 96 96" fill="none
 
 // Only the detached launch checkout gets a new identity, so My Editor never shares
 // a name, bundle ID, data folder or keychain entry with the person's own Zed.
-function checkZedProduct(cwd: string, data: string, prepare: boolean) {
-  const changes: [string, string, string][] = [
+const zedDataChange = (data: string): [string, string, string] => [
+  "zed/src/main.rs",
+  "= args.user_data_dir.as_deref() {",
+  "= args.user_data_dir.as_deref().or(Some(" + JSON.stringify(data) + ")) {",
+];
+
+function zedChanges(data: string): [string, string, string][] {
+  return [
+    zedDataChange(data),
     // Zed checks at compile time that this matches the program's file name.
     [
       "paths/src/paths.rs",
@@ -415,14 +439,6 @@ function checkZedProduct(cwd: string, data: string, prepare: boolean) {
       "zed_credentials_provider/src/zed_credentials_provider.rs",
       "if use_development_provider {",
       'if use_development_provider || paths::APP_NAME == "My-Editor" {',
-    ],
-    // Opened from the Dock, it gets no arguments but still needs its own folder.
-    [
-      "zed/src/main.rs",
-      "= args.user_data_dir.as_deref() {",
-      "= args.user_data_dir.as_deref().or(Some(" +
-        JSON.stringify(data) +
-        ")) {",
     ],
     ["zed/Cargo.toml", 'default-run = "zed"', 'default-run = "my-editor"'],
     ["zed/Cargo.toml", '[[bin]]\nname = "zed"', '[[bin]]\nname = "my-editor"'],
@@ -453,7 +469,10 @@ function checkZedProduct(cwd: string, data: string, prepare: boolean) {
       '"Welcome back to My Editor"',
     ],
   ];
-  for (const [file, stock, branded] of changes) {
+}
+
+function checkZedProduct(cwd: string, data: string, prepare: boolean) {
+  for (const [file, stock, branded] of zedChanges(data)) {
     const path = join(cwd, "crates", file);
     check(realpathSync(path) === path, "Redirected My Editor source file");
     const text = read(path);
@@ -472,6 +491,32 @@ function checkZedProduct(cwd: string, data: string, prepare: boolean) {
   check(realpathSync(logo) === logo, "Redirected My Editor source file");
   if (prepare) atomic(logo, myEditorLogo);
   else check(read(logo) === myEditorLogo, "Unexpected My Editor logo");
+}
+
+/** The launcher's version of a Zed file (repo-relative path), or its original text. */
+export function brandedZed(file: string, original: string, data: string) {
+  if (file === "assets/images/zed_logo.svg") return myEditorLogo;
+  let text = original;
+  for (const [name, stock, branded] of zedChanges(data))
+    if (file === "crates/" + name) text = text.replace(stock, () => branded);
+  return text;
+}
+
+/**
+ * The launcher's version of a file it brands for isolation, or undefined for
+ * a file (or app) it never edits. Lets the active-source sync tell its own
+ * regenerable branding apart from a person's edits.
+ */
+export function brandedContent(
+  id: string,
+  file: string,
+  original: string,
+  data = "",
+) {
+  if (id === "vscode" && file === "product.json")
+    return brandedProduct(original);
+  if (id === "zed") return brandedZed(file, original, data);
+  return undefined;
 }
 
 const zedPlist = `<?xml version="1.0" encoding="UTF-8"?>
@@ -562,7 +607,12 @@ function runningZed(profile: string) {
   return undefined;
 }
 
-function zedLaunch(cwd: string, common: string, env: NodeJS.ProcessEnv) {
+function zedLaunch(
+  cwd: string,
+  common: string,
+  env: NodeJS.ProcessEnv,
+  commit = basename(cwd),
+) {
   check(
     process.platform === "darwin" && process.arch === "arm64",
     "My Editor requires a Mac with Apple silicon.",
@@ -571,7 +621,7 @@ function zedLaunch(cwd: string, common: string, env: NodeJS.ProcessEnv) {
   const home = join(profile, "home");
   const data = join(profile, "data");
   const target = join(profile, "target");
-  const app = join(profile, "built", basename(cwd), "My Editor.app");
+  const app = join(zedBuild(common, commit), "My Editor.app");
   const bundle = join(app, "Contents");
   const executable = join(bundle, "MacOS/my-editor");
   const info = join(bundle, "Info.plist");
@@ -599,6 +649,8 @@ function zedLaunch(cwd: string, common: string, env: NodeJS.ProcessEnv) {
     const settings = join(config, "settings.json");
     if (!existsSync(settings))
       save(settings, { telemetry: { diagnostics: false, metrics: false } });
+    if (existsSync(info) && existsSync(executable))
+      console.error("Reusing the existing My Editor build. Source: " + cwd);
     // The property list is written last, so it marks a finished build.
     if (!existsSync(info) || !existsSync(executable)) {
       checkZedTools(cwd, env, existsSync(target));
@@ -668,9 +720,10 @@ export function nativeLaunch(
   cwd: string,
   common: string,
   env: NodeJS.ProcessEnv,
+  commit = basename(cwd),
 ) {
-  if (id === "ghostty") return ghosttyLaunch(cwd, common, env);
-  if (id === "zed") return zedLaunch(cwd, common, env);
+  if (id === "ghostty") return ghosttyLaunch(cwd, common, env, commit);
+  if (id === "zed") return zedLaunch(cwd, common, env, commit);
   check(
     id === "vscode" && process.platform === "darwin",
     "VS Code builds require macOS.",
@@ -683,7 +736,7 @@ export function nativeLaunch(
   const name = codeIdentity.nameLong;
   const bundle = join(cwd, ".build/electron", name + ".app", "Contents");
   const executable = join(bundle, "MacOS", codeIdentity.nameShort);
-  const marker = join(profile, "built", basename(cwd));
+  const marker = join(profile, "built", commit);
   const ready = () =>
     existsSync(executable) &&
     existsSync(join(cwd, "out/main.js")) &&
@@ -694,6 +747,8 @@ export function nativeLaunch(
       join(profile, name),
     );
     for (const path of folders) codeDirectory(path);
+    if (existsSync(marker) && ready())
+      console.error("Reusing the existing My Code build. Source: " + cwd);
     if (!existsSync(marker) || !ready()) {
       checkCodeProduct(cwd, true);
       rmSync(marker, { force: true });

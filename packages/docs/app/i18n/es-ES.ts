@@ -268,7 +268,7 @@ const esES = {
       "photocraft-smooth-brush": {
         task: "Dibuja curvas rápidas con menos esquinas visibles",
         workflow:
-          "Elige un pincel duro pequeño y ajusta el Suavizado al 10 %. Dibuja un bucle rápido en la foto: la curva queda más redondeada y se ven menos ángulos. Dibuja una esquina pronunciada o una línea con Mayús+clic para comprobar las partes rectas: los segmentos rectos se mantienen rectos, y una esquina pronunciada puede ser ligeramente más redondeada que sin el mod. Luego deshaz el trazo. La curva también se aplica cuando el Suavizado está al 0 %. Las líneas de lápiz no se curvan. Si desactivas el espaciado o activas la acumulación, PhotoCraft conserva sus trazos habituales.",
+          "Traza una curva rápida con un pincel pequeño y deshaz el trazo. Repite el mismo recorrido con y sin el mod. Con el mod, las curvas se veían más redondeadas.",
         alt: "En PhotoCraft, un floreo cursivo negro dibujado rápidamente con un pincel pequeño sobre el cielo de la foto del faro de Montara. Con Smooth brush la curva queda más redondeada.",
         beforeAlt:
           "En PhotoCraft sin Smooth brush, el mismo floreo negro muestra esquinas donde se unen las posiciones del ratón.",
@@ -1269,6 +1269,9 @@ const esES = {
       },
     },
     freeAlternative: "Alternativa gratuita y de código abierto a {{product}}",
+    installCount_one: "{{formatted}} instalación",
+    installCount_many: "{{formatted}} instalaciones",
+    installCount_other: "{{formatted}} instalaciones",
     terminalInstall: "Instalar desde el terminal",
     getPaused:
       "La descarga está en pausa mientras corregimos un fallo con las fotos RAW.",
@@ -1303,9 +1306,78 @@ const esES = {
         "En OCR Verify, compara el texto incrustado con un nuevo escaneo. Conserva el número de factura, selecciona el total corregido y aplica los cambios.",
       hyperframes:
         "En «Narration», selecciona un subtítulo, edita la línea y elige una grabación. Escucha ambas tomas y comprueba que la nueva termine antes de la siguiente entrada. Aplica el cambio para actualizar el texto y el audio a la vez.",
-      toolbarDiscussion:
-        "Por qué los usuarios de Figma piden una barra de herramientas en la parte superior",
       host: "Un mod para {{app}}",
+    },
+    community: {
+      all: "Todo",
+      official: "Oficial",
+      community: "Comunidad",
+      originLabel: "Origen",
+      shelf: "Mods de la comunidad",
+      appsShelf: "Aplicaciones de la comunidad",
+      byCreator: "Por {{creator}}",
+      revision: "Revisión {{revision}}",
+      basicPassedDetail: "Comprobaciones básicas superadas",
+      basicFailed: "Las comprobaciones básicas fallaron",
+      basicPending: "Comprobaciones básicas pendientes",
+      basicNotRun: "Comprobaciones básicas no ejecutadas",
+      aiPassed:
+        "La IA no encontró problemas de seguridad evidentes en el código.",
+      aiFailed: "El escaneo con IA de Agent-Native encontró problemas",
+      aiPending: "Escaneo con IA de Agent-Native pendiente",
+      securityChecks: "Controles de seguridad",
+      loadingChanges: "Cargando cambios…",
+      changesError: "No se pudieron cargar los cambios.",
+      viewChanges: "Ver cambios en el código",
+      howChecksBody:
+        "Los controles pueden pasar por alto código malicioso. Un mod puede usar los mismos archivos, cuentas y herramientas que la aplicación. Eliminarlo no deshace las acciones que ya realizó.",
+      t3Access:
+        "Este mod puede acceder a tus chats, archivos y herramientas de agente en T3 Code.",
+      accessTitle: "¿Qué puede hacer este código?",
+      accessDescription:
+        "El código de la comunidad puede cambiar cualquier parte de la aplicación. Podría leer tus archivos, ejecutar comandos o enviar datos a través de internet.",
+      hostWarning:
+        "Instala el código solo si confías en {{creator}}. No se ha revisado de forma independiente.",
+      hostWarningAccess: "Este mod puede usar {{access}} en {{app}}.",
+      loading: "Cargando mods de la comunidad…",
+      appsLoading: "Cargando aplicaciones de la comunidad…",
+      loadError:
+        "Los mods de la comunidad no se están cargando ahora. Los mods oficiales siguen funcionando.",
+      loadErrorTitle: "Los mods de la comunidad no se cargan",
+      empty: "Ahora mismo no hay mods de la comunidad publicados.",
+      appsLoadErrorTitle: "Las aplicaciones de la comunidad no se cargan",
+      appsLoadError:
+        "Las aplicaciones de la comunidad no se están cargando ahora. Las aplicaciones oficiales siguen funcionando.",
+      appsEmpty: "Ahora mismo no hay aplicaciones de la comunidad publicadas.",
+      retry: "Intentar de nuevo",
+      share: "Copiar enlace",
+      copied: "Enlace copiado",
+      copyFailed: "Copia el enlace desde la barra de direcciones.",
+      inspect: "Revisar en la terminal",
+      homepage: "Página del creador",
+      source: "Ver código fuente en GitHub",
+    },
+    report: {
+      button: "Informar",
+      title: "Informar sobre este mod",
+      appTitle: "Informar sobre esta aplicación",
+      body: "Cuéntanos qué pasó con {{name}}.",
+      reasonLabel: "¿Qué está mal?",
+      reasonPlaceholder: "Describe el problema con esta revisión.",
+      reasonHint: "Omite las contraseñas y los datos privados.",
+      send: "Enviar informe",
+      sending: "Enviando…",
+      cancel: "Cancelar",
+      done: "Listo",
+      sentTitle: "Gracias por informar",
+      sentBody:
+        "Revisaremos esta revisión. Informar no cambia tu copia instalada; elimina el mod en Agent-Native si no quieres conservarlo.",
+      appSentBody:
+        "Revisaremos este informe. Tu copia instalada permanecerá en tu ordenador hasta que la elimines.",
+      error:
+        "No pudimos enviar el informe. Tu texto sigue ahí; inténtalo de nuevo en un momento.",
+      limit:
+        "Hay demasiados informes ahora mismo. Tu texto sigue ahí; inténtalo más tarde.",
     },
     storeName: "Apps y mods",
     discover: "Descubrir",
@@ -2029,6 +2101,10 @@ const esES = {
     viewAllApps: "Ver todas las aplicaciones",
   },
   homepage: {
+    apps: {
+      title: "Aplicaciones creadas con Agent-Native",
+      compare: "Comparar con Next.js, Remix y Astro",
+    },
     hero: {
       title: "El framework para apps que se adaptan a cada usuario",
       bodyLine1:
@@ -4214,12 +4290,10 @@ const esES = {
   nav: {
     mods: "Mods",
     cli: "CLI",
-    customFrontend: "Interfaz propia",
     legacyApps: "Apps anteriores",
     headlessApps: "Apps sin interfaz",
     modStart: "Inicio rápido",
-    modInstall: "Clonar y abrir apps",
-    modStack: "Buscar y combinar mods",
+    modManage: "Gestionar apps y mods",
     modPublish: "Crear y publicar mods",
     modReference: "Referencia de la CLI",
     overview: "Visión general",
@@ -4371,7 +4445,7 @@ const esES = {
     workspaceGovernance: "Gobernanza del workspace",
     recurringJobs: "Tareas recurrentes",
     automations: "Automatizaciones",
-    modYourApp: "Crear mods para tu propia aplicación",
+    compareFrameworks: "Comparar frameworks",
     dataPrograms: "Programas de datos",
     multiAppWorkspaces: "Workspaces multi-app",
     onboardingApiKeys: "Onboarding y claves API",
@@ -4428,6 +4502,7 @@ const esES = {
     planAutomations: "Eventos y automatizaciones",
     planLocalAndDesktop: "Archivos locales y escritorio",
     planDevelopers: "Guía para desarrolladores",
+    appSkills: "Skills de la app",
     turnIntoApp: "Convertir en app",
     prVisualRecap: "Resumen visual de PR",
     planPluginMarketplace: "Plugin y marketplace de Plan",
@@ -4517,6 +4592,9 @@ const esES = {
     appsTitle: "Apps gratuitas que puedes personalizar sin límites.",
     appsBody:
       "Boceta un diseño, edita fotos, escribe código o navega por la web.",
+    benchmarksBody:
+      "¿No sabes cuál elegir? Aquí puedes evaluar y comparar apps de código abierto.",
+    benchmarksLink: "Ver los benchmarks",
     subscriptionTitle: "Usa tu suscripción actual",
     subscriptionBody:
       "Usa tu plan de ChatGPT con Codex o el de Claude con Claude Code. Agent-Native también funciona con Antigravity, Muse Code, Grok Build, OpenCode y más.",

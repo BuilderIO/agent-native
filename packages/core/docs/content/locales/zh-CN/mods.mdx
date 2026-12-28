@@ -1,30 +1,60 @@
 ---
 title: "用模组自定义应用"
-description: "查找一个模组来改变应用的外观或工作方式，之后将其移除，或者向 AI 智能体描述你自己的更改。"
+description: "查找改变应用外观或功能的模组，之后可以移除，也可以向 AI 智能体描述你想要的改动。"
+search: "mods"
 ---
 
 # 用模组自定义应用 {#customize-an-app-with-mods}
 
-模组会改变应用的外观或工作方式。你可以[浏览现有模组](/apps/mods/)，也可以请 AI 智能体为你制作一个。
+模组会改变应用的外观或功能。[浏览模组](/apps/mods/)，或让 AI 智能体为你制作一个。
 
 ## 安装模组 {#install-a-mod}
 
-1. [获取该应用](/docs/desktop#local-apps-from-the-store)。
+1. [获取应用](/docs/desktop#local-apps-from-the-store)。
 2. 打开 **应用和模组 → 模组**，搜索你的应用。
-3. 点击模组旁的 **Get**，如果系统提示，请连接 AI 账号。
+3. 点击模组上的 **Get**，如有提示，请连接 AI 账户。
 
-![模组标签页中的 FigCraft Classic UI 模组，旁边有 Get 按钮。](/screenshots/mods-classic-ui.webp)
+![模组标签页列出了 Excalidraw 模组，每个都有 Get 按钮。](/screenshots/desktop-mods.webp)
 
-当 **Get** 变为 **Manage** 时，从 **My Apps** 打开该应用。例如，**Classic UI** 会将 FigCraft 的绘图工具从窗口底部移到顶部。
+当 **Get** 变为 **Manage** 时，从 **My Apps** 打开该应用。例如，**Code window** 会在 Excalidraw 画布上绘制高亮代码。
 
-![安装 Classic UI 后，FigCraft 的绘图工具位于顶部。](/store-preview/mods/figcraft-classic-tools.webp)
+<Video
+  src="/store-preview/mods/excalidraw-code-window.mp4"
+  alt="在一块关于俄勒冈海岸之旅的 Excalidraw 画板上添加代码窗口。"
+  autoplay
+  loop
+/>
 
-## 管理模组 {#manage-your-mods}
+要撤销或移除模组，请打开 **Apps & Mods → Installed**，然后选择它旁边的 **Manage**。
 
-打开 **应用和模组 → 模组 → 管理已安装的模组**。在某个模组旁选择 **Manage**，然后在有 **暂停** 时选择它，或者选择 **Uninstall mod**。选择 **继续** 可重新启用已暂停的模组。
+![Installed 标签页中打开了某个模组的 Manage 菜单，显示 Undo last change 和 Uninstall mod。](/screenshots/desktop-manage-mod.webp)
 
 ## 制作自己的模组 {#make-your-own-mod}
 
-选择 **应用和模组 → 模组 → Make a mod**，选择你的应用，并描述你想要的更改。例如，“在缩放比例旁添加一个按钮，点击后将画布重置为 100%。”
+选择 **Make a mod**，选一个应用并描述改动。例如，“在缩放比例旁添加一个按钮，点击后将画布重置为 100%。”
 
-在你的应用中试用它。要调整它，请提出另一项更改。要返回，请在较早版本上选择 **App options → History → Restore**。这也会撤销之后的所有更改。
+![在 Excalidraw 画板旁的聊天框中输入的修改要求。](/screenshots/desktop-make-mod.webp)
+
+完成后，应用中就会出现新按钮。
+
+![Excalidraw 的缩放比例旁新增了重置缩放按钮。](/screenshots/desktop-make-mod-result.webp)
+
+要返回，请在较早版本上选择 **App options → History → Restore**。这也会撤销之后的所有更改。
+
+## 保存自己应用中的改动 {#your-own-app}
+
+这适用于你自己开发的应用，即使它不在应用和模组中。你需要用 Git 管理并连接到 GitHub 的应用代码、一个编程智能体和[模组技能](/docs/skills#skills)。让智能体做一处改动，试用后说：
+
+```text
+Use an-mod to save that change as a mod called count-words.
+```
+
+之后可以让它把模组添加到另一个副本，或将其移除。命令见[创建和发布模组](/docs/mod-cli-publish/)和[管理应用和 Mod](/docs/mod-cli-manage/)。
+
+## 使用自定义前端 {#custom-frontend}
+
+你可以加载自己构建的桌面应用界面。连接、设置和正在运行的代理都会保留。
+
+选择 **View → Use Custom Frontend…**（在 Windows 和 Linux 上按 **Alt** 显示菜单），然后选择文件夹或服务器地址。要切换回来，请选择 **View → Restore Bundled Frontend**。
+
+使用你信任的人提供的构建。你在应用里能做的事，它也能做。

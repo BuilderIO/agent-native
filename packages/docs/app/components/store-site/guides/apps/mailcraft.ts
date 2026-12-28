@@ -9,17 +9,17 @@ export const mailcraft: AppGuide = {
   path: "/apps/reviews/mailcraft/",
   title: "MailCraft review 2027: Can it replace Outlook?",
   description:
-    "MailCraft is a free mail and calendar app in classic Outlook style, with fast local search and .pst import. See where it matches Outlook and where it stops.",
+    "MailCraft is a free mail and calendar app in classic Outlook style, with fast local search. See where it matches Outlook and where it stops.",
   edition: "Reviewed December 2026",
   choice: "A free Microsoft Outlook alternative for email and calendars",
   reason:
-    "MailCraft pairs classic Outlook’s three-pane layout with fast local search, inbox rules, calendar views and .pst archive import. **Your employer may block sign-in.** Sign-in, sending and meeting invitations remain unverified on a live work account.",
+    "MailCraft pairs classic Outlook’s three-pane layout with fast local search, inbox rules, calendar views and command-line .pst import. **Your employer may block sign-in.** Sign-in, sending and meeting invitations remain unverified on a live work account.",
   verdict: {
     intro:
       "**MailCraft brings back the classic Outlook layout, free.** The bigger question is whether it handles your everyday inbox, meetings and work account as smoothly as Outlook does.",
     good: [
       "**Familiar classic Outlook workspace.** Folders, message list and reading pane sit side by side, you can shrink the ribbon to one row, and Calendar, Contacts and Tasks live in the same window.",
-      "**Fast local search and .pst archive import.** MailCraft’s desktop app sorted and searched 100,000 made-up messages in under a second on Linux, and its makers say it imports mail, contacts, calendar entries, tasks and notes from Outlook .pst files (though notes have no viewer yet and it can’t save a .pst back out).",
+      "**Fast local search.** MailCraft’s desktop app sorted and searched 100,000 made-up messages in under a second on Linux, and its command-line tool imported mail from a test Outlook .pst file (it can’t save a .pst back out).",
       "**Meeting scheduling for Microsoft 365 work accounts.** Its desktop app checks colleagues’ free times, sends invites with Teams links, tracks replies and suggests another time, though you can’t book a room.",
     ],
     bad: [
@@ -51,7 +51,7 @@ export const mailcraft: AppGuide = {
   snag: "**Your account may be the sticking point.** Employers can block outside apps in Microsoft 365, and MailCraft’s makers warn that many newer Outlook.com accounts can’t send from it. We haven’t tested live accounts.",
   comparison: "Features",
   tradeoff:
-    "**MailCraft’s desktop app looks strongest for handling several inboxes with classic Outlook folders, rules and .pst archive imports.** Its makers describe an All Inboxes view and server-side rules for Microsoft accounts.\n\nTwo limits matter for a work account: MailCraft can’t open or save attachments from encrypted messages, and it can’t book a meeting room.",
+    "**MailCraft’s desktop app looks strongest for handling several inboxes with classic Outlook folders and rules.** Its makers describe an All Inboxes view and server-side rules for Microsoft accounts.\n\nTwo limits matter for a work account: MailCraft can’t open or save attachments from encrypted messages, and it can’t book a meeting room.",
   performance: mailcraftSummary,
   compatibility: {
     heading: "Does MailCraft work with Gmail, Outlook.com and local mailboxes?",
@@ -78,12 +78,8 @@ export const mailcraft: AppGuide = {
         {
           app: ".pst file (desktop app)",
           cells: [
-            {
-              status: "verified",
-              text: "Per its makers",
-              source: "https://github.com/storytold/mailcraft#readme",
-            },
-            "MailCraft says the desktop app imports mail, contacts, calendar entries and tasks from an Outlook .pst file and keeps them on your computer. Notes and journal entries are kept with no screen to read them yet, and MailCraft can’t save a .pst back out.",
+            { status: "partial", text: "Command line only in our test" },
+            "In version 0.19.0 on a Mac, choosing a .pst in the Import window brought nothing in. MailCraft’s command-line tool added 7 messages from the same file. MailCraft can’t save a .pst back out.",
           ],
         },
         {
@@ -140,7 +136,7 @@ export const mailcraft: AppGuide = {
       "Outlook’s Room Finder uses your organization’s room lists. MailCraft can show when people are free, but not rooms.",
     encrypted:
       "Outlook for Mac supports S/MIME with a certificate. MailCraft’s desktop app can sign and encrypt mail, but you can’t open or save the files attached to an encrypted message yet.",
-    pst: "Outlook for Mac offers an import command for Windows .pst archives. MailCraft’s desktop app imports the file but can’t save one. The browser edition can’t import it.",
+    pst: "Outlook for Mac offers an import command for Windows .pst archives. Its command-line tool imports the mail, but the Mac Import window brought nothing in during our test of 0.19.0. It can’t save a .pst. The browser edition can’t import it.",
     m365: "MailCraft’s desktop app can connect to it, though your company may need to approve that first. The browser edition can’t.",
     "outlook-com":
       "MailCraft can receive this mail. For many newer accounts Microsoft has switched off sending from other apps, so messages wait in the Outbox. Meeting invitations and replies you send may not arrive.",
@@ -158,7 +154,7 @@ export const mailcraft: AppGuide = {
     ],
     [
       "Can I use MailCraft and Outlook at the same time?",
-      "**Yes, with MailCraft’s desktop app.** If your mail lives on a server (Microsoft 365, Gmail), both apps show the same mailbox; an imported .pst file is a separate copy, and later changes won’t carry over.",
+      "**Yes, with MailCraft’s desktop app.** If your mail lives on a server (Microsoft 365, Gmail), both apps show the same mailbox; an imported .pst file is a separate copy, and later changes won’t carry over. In our Mac test of 0.19.0, only the command-line tool imported one.",
       "What MailCraft connects to",
       "https://github.com/UCSLabs/mailcraft/blob/v0.17.1/README.md?plain=1#L43-L98",
     ],
@@ -236,7 +232,7 @@ export const mailcraft: AppGuide = {
       kind: "images",
       id: "old-mail",
       heading: "Can I open an old Outlook archive in MailCraft?",
-      body: "**You need the desktop app to import an Outlook .pst archive.** The browser edition stopped us before we could even choose a file.\n\nMailCraft says the desktop app makes a separate local copy. It can’t open .ost files or save a new .pst. We haven’t tested the desktop import.",
+      body: "**Import an Outlook .pst archive from the command line.** The browser edition stopped us before we could even choose a file.\n\nOn a Mac, the 0.19.0 Import window brought nothing in from a .pst, but the command-line tool imported its mail. MailCraft says it can’t open .ost files or save a new .pst.",
       images: [
         {
           label: "MailCraft",

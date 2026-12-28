@@ -1161,7 +1161,6 @@ it("ranks every app with a Features grade, on the grades it has", () => {
     [
       { ...entry("a", 80, 80), performance: 80, feedback: null },
       { ...entry("b", 80, 80), performance: 80, feedback: 80 },
-      // Its better score doesn’t give it a place below 80% tested.
       { ...entry("testing", 100, null), performance: 100, feedback: null },
     ].map((item) => ({ ...item, app: "MaterialCraft" })),
   );
@@ -1440,7 +1439,7 @@ it("shows Compatibility when only the original has a grade in it", () => {
   expect(tested.note ?? "").not.toContain("Only Figma");
 });
 
-it("dates Arc’s historical A without giving it an Overall grade or a rank", () => {
+it("dates Arc’s release history without a letter, an Overall grade or a rank", () => {
   const guide = alternatives.find((item) => item.slug === "arc");
   assert.isDefined(guide);
   const arc = originalGrades(
@@ -1451,13 +1450,13 @@ it("dates Arc’s historical A without giving it an Overall grade or a rank", ()
     "reports",
   );
   const view = render(<GradeTable products={[arc]} />);
-  const cell = view
-    .getByText("12/2025–11/2026 · No longer available")
-    .closest("td");
-  expect(cell?.textContent).toContain("A");
+  // oracle-change: a shut-down app keeps its release months, without a letter.
+  const cell = view.getByText("12/2025–11/2026").closest("td");
+  expect(cell?.textContent).toContain("No longer available");
   expect(gradesMarkdown(arc, [true, true, true, true, true, true])).toContain(
-    "- Development · A · 100/100. Arc had a release every month from December 2025 to November 2026. It shut down on December 22, 2026.",
+    "- Development · No longer available. Arc had a release every month from December 2025 to November 2026. It shut down on December 22, 2026.",
   );
+  expect(arc.cells[4]?.value ?? null).toBeNull();
   expect(arc.overall).toBeNull();
   expect(overallLine(arc)).toBe("- Overall · No longer available");
   expect(
@@ -1473,11 +1472,14 @@ it("doesn’t wait for grades of a product that’s no longer available", () => 
     features: null,
     performance: null,
     feedback: null,
-    development: null,
+    development: 100,
     compares: false,
     discontinued: true,
   });
   expect(arc.pending).toBeUndefined();
+  // oracle-change: a shut-down app shows no Development letter.
+  expect(arc.cells[4]?.value ?? null).toBeNull();
+  expect(arc.cells[4]?.reason?.status).toBe("No longer available");
   expect(arc.cells[3]?.reason?.status).not.toBe("No longer available");
   expect(overallLine(arc)).toBe("- Overall · No longer available");
   const zen = graded({ slug: "arc" });
@@ -1935,15 +1937,16 @@ it("shows localized grade labels with the original first", async () => {
   expect(rows[0]?.textContent).not.toContain(products[1]?.name ?? "");
 });
 
+// oracle-change: Loom now has a Customization answer, so the gap uses a name with none.
 it("says Unverified, without a grade or a link, when we have no Customization answer", async () => {
-  expect(options.Loom).toBeUndefined();
+  expect(options["DeskDive"]).toBeUndefined();
   for (const [locale, label] of [
     ["en-US", "Unverified"],
     ["fr-FR", "Non vérifié"],
   ] as const) {
     const view = render(
       <GradeTable
-        products={["Loom", "Cap"].map((name) =>
+        products={["DeskDive", "Cap"].map((name) =>
           originalGrades(name, name, "", undefined, "reports"),
         )}
       />,
@@ -1955,9 +1958,9 @@ it("says Unverified, without a grade or a link, when we have no Customization an
         .getByRole("rowheader", { name })
         .closest("tr")
         ?.querySelector("td:last-child");
-    expect(last("Loom")?.textContent).toBe(label);
-    expect(last("Loom")?.querySelector("a")).toBeNull();
-    expect(last("Loom")?.innerHTML).not.toMatch(/emerald|amber|rose/);
+    expect(last("DeskDive")?.textContent).toBe(label);
+    expect(last("DeskDive")?.querySelector("a")).toBeNull();
+    expect(last("DeskDive")?.innerHTML).not.toMatch(/emerald|amber|rose/);
     expect(last("Cap")?.textContent).not.toBe(label);
     view.unmount();
   }

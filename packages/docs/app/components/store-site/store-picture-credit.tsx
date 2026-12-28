@@ -34,7 +34,7 @@ export function CreditLine({ credits }: { credits: readonly Credit[] }) {
         typeof part === "string" ? (
           part
         ) : (
-          <a key={i} href={part.href}>
+          <a key={i} href={part.href} target="_blank" rel="noreferrer">
             {part.text}
           </a>
         ),

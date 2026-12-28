@@ -409,24 +409,24 @@
       "t": "Aucune importation TablePlus répertoriée"
     },
     "alt:tableplus:compat.table.row[0].c[1]": {
-      "h": "7cc295762a9c",
-      "t": "Non vérifié ici"
+      "h": "59c11a68e9ea",
+      "t": "Aucun import de requêtes TablePlus indiqué"
     },
     "alt:tableplus:compat.table.row[0].c[2]": {
       "h": "88936f44ef72",
       "t": "Configurez à nouveau les connexions ou importez les détails à partir d'un CSV."
     },
     "alt:tableplus:compat.table.row[1].c[0]": {
-      "h": "7cc295762a9c",
-      "t": "Non vérifié ici"
+      "h": "92b7cdebbaa1",
+      "t": "Aucun import TablePlus indiqué"
     },
     "alt:tableplus:compat.table.row[1].c[1]": {
-      "h": "7cc295762a9c",
-      "t": "Non vérifié ici"
+      "h": "92b7cdebbaa1",
+      "t": "Aucun import TablePlus indiqué"
     },
     "alt:tableplus:compat.table.row[1].c[2]": {
-      "h": "19baeeb0e36e",
-      "t": "Nous n’avons pas vérifié si DbGate pouvait importer l’un ou l’autre. **Prévoyez donc du temps pour les configurer à nouveau**."
+      "h": "38e6860a2de8",
+      "t": "DbGate n’indique aucun import TablePlus : **prévoyez du temps pour reconfigurer les deux**."
     },
     "alt:tableplus:cred[0].text": {
       "h": "4cb990cdb5df",

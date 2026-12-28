@@ -169,8 +169,8 @@
       "t": "**Suas extensões do Chrome ficam para trás.** Muitas têm uma versão para Firefox, mas nem todas. Uma pessoa que migrou e continuou usando o Zen diz que às vezes as extensões são piores."
     },
     "alt:arc:app:zen.rev.bad[1]": {
-      "h": "750c8ebd8f80",
-      "t": "**A Netflix, o Disney+, o Prime Video e o player web do Spotify estavam indisponíveis no Mac e no Windows no Zen 1.27.1b.** Dois vídeos públicos do Widevine foram reproduzidos em um Mac no 1.28b, mas não testamos esses serviços nessa versão."
+      "h": "cc092ca14b0e",
+      "t": "**Não testamos a Netflix no Zen.** Um vídeo de teste protegido foi reproduzido no 1.28b em um Mac. O Zen disse que vídeo protegido não funcionava no 1.27.1b."
     },
     "alt:arc:app:zen.rev.bad[2]": {
       "h": "3d515abb0cb3",
@@ -393,12 +393,12 @@
       "t": "O que esperar"
     },
     "alt:arc:compat.table.row[0].c[0]": {
-      "h": "a40124bd38c9",
-      "t": "Descrito pelo Zen, não testado"
+      "h": "47645f0e523f",
+      "t": "O Zen lista a importação"
     },
     "alt:arc:compat.table.row[0].c[1]": {
-      "h": "7f7e83305f1b",
-      "t": "Está no código de importação, não testado"
+      "h": "8f64302e6e24",
+      "t": "No código de importação do Zen"
     },
     "alt:arc:compat.table.row[0].c[2]": {
       "h": "f7f7cf79cc65",
@@ -409,8 +409,8 @@
       "t": "Os espaços não são importados"
     },
     "alt:arc:compat.table.row[1].c[1]": {
-      "h": "bc1c29a467ae",
-      "t": "Não confirmado"
+      "h": "142581f8e8ee",
+      "t": "Sem importação do Arc no código"
     },
     "alt:arc:compat.table.row[1].c[2]": {
       "h": "169962a28a3f",
@@ -485,8 +485,8 @@
       "t": "**Escolha o Zen primeiro** se os espaços, as abas fixadas e as prévias de links eram o motivo de você usar o Arc.\n\n**Escolha o Brave** se você depende de uma extensão do Chrome ou quer usar o mesmo navegador no celular.\n\n**Escolha o Dia** se quiser trazer senhas e extensões do Arc e preferir continuar com a mesma empresa."
     },
     "cmp:arc:method": {
-      "h": "301ca158d76b",
-      "t": "Última atualização em dezembro de 2026. A tabela de recursos cobre Arc, Zen e Brave. As respostas vêm dos sites, da documentação, das notas de lançamento e do código público dos fabricantes, e de relatos publicados sobre o Arc. Testamos o Brave 1.101.68 nós mesmos em 23 de dezembro de 2026 para abas antigas, pré-visualizações de links e abertura de links em um espaço escolhido. Testamos o Glance do Zen no Zen 1.27.1b nós mesmos em 23 de dezembro de 2026: Shift-clique abriu nosso link de teste sobre a página. As regras de roteamento de espaços do Zen vêm das notas de lançamento do 1.28b dele. Também conferimos dois vídeos públicos do Widevine em um Mac no 1.28b, uma versão posterior à build 1.27.1b que revisamos. Tudo sobre o encerramento do Arc vem do site do fabricante, lido no dia em que ele encerrou. Não pudemos usar o Arc nem tentar importar para o Zen, porque o Arc já tinha encerrado. Deixamos marcadores e sincronização entre computadores fora da tabela de recursos, porque não pudemos verificá-los no Arc. O que o Zen importa vem das notas de lançamento e do código-fonte dele. A lista reflete o que alguns usuários do Arc desejam, como trazer os espaços do Arc, então essas notas diferem das da nossa página do Chrome. A verificação de vídeo cobre apenas o Mac. O “não” do Brave para espaços do Arc vem do código de importação para Mac na versão 1.101.67. Duas linhas dão zero pontos ao Arc. Não conseguimos verificar a reprodução da Netflix, e importar espaços do Arc só se aplica aos navegadores para os quais você muda."
+      "h": "2f92fb2c15e8",
+      "t": "Última atualização em dezembro de 2026. A tabela de recursos cobre Arc, Zen e Brave. As respostas vêm dos sites, da documentação, das notas de lançamento e do código público dos fabricantes, e de relatos publicados sobre o Arc. Testamos o Brave 1.101.68 nós mesmos em 23 de dezembro de 2026 para abas antigas, pré-visualizações de links e abertura de links em um espaço escolhido. Testamos o Glance do Zen no Zen 1.27.1b nós mesmos em 23 de dezembro de 2026: Shift-clique abriu nosso link de teste sobre a página. As regras de roteamento de espaços do Zen vêm das notas de lançamento do 1.28b dele. Em 27 de dezembro também reproduzimos vídeos de teste públicos do Widevine em um Mac no Zen 1.28b, uma versão posterior à 1.27.1b que revisamos, e no Brave 1.101.68. Tudo sobre o encerramento do Arc vem do site do fabricante, lido no dia em que ele encerrou. Não pudemos usar o Arc nem tentar importar para o Zen, porque o Arc já tinha encerrado. Deixamos marcadores e sincronização entre computadores fora da tabela de recursos, porque não pudemos verificá-los no Arc. O que o Zen importa vem das notas de lançamento e do código-fonte dele. A lista reflete o que alguns usuários do Arc desejam, como trazer os espaços do Arc, então essas notas diferem das da nossa página do Chrome. A verificação de vídeo cobre apenas o Mac. O “não” do Brave para espaços do Arc vem do código de importação para Mac na versão 1.101.67. Também abrimos as janelas de importação do Zen 1.28b e do Brave 1.101.68. Duas linhas dão zero pontos ao Arc. Não conseguimos verificar a reprodução da Netflix, e importar espaços do Arc só se aplica aos navegadores para os quais você muda."
     },
     "cmp:arc:row:a-space-for-each-project.note": {
       "h": "7954db48262c",
@@ -529,12 +529,12 @@
       "t": "Zen: também são chamados de Boosts. Brave: com uma extensão."
     },
     "cmp:arc:row:netflix-and-other-protected-video.note": {
-      "h": "1edc140b62c9",
-      "t": "Dois vídeos de teste públicos do Widevine foram reproduzidos no Zen 1.28b em um Mac. Não testamos a Netflix. O Brave diz que pergunta antes de instalar o Widevine, o componente que a Netflix usa para vídeo protegido. Se o Arc reproduzia Netflix e outros vídeos protegidos não está dito nas páginas que conseguimos ler, e o Arc não está mais disponível para teste."
+      "h": "85b5d3b5660e",
+      "t": "Um vídeo de teste protegido foi reproduzido no Zen 1.28b e no Brave 1.101.68 em um Mac. No Brave foi preciso ativar o Widevine antes. Não testamos a Netflix. O Zen disse que vídeo protegido não funcionava no 1.27.1b. Não foi possível testar o Arc: uma instalação nova do Arc 1.178.2 em um Mac mostrou só uma mensagem de despedida, sem como fazer login."
     },
     "cmp:arc:row:your-arc-spaces-imported.note": {
-      "h": "d3ef42d8b295",
-      "t": "O código do Brave lista o que o importador para Mac transfere, e os espaços do Arc não estão na lista. Arc: isso se referia a sair do Arc, então não se aplica."
+      "h": "486d4bfa5dbb",
+      "t": "Em um Mac, o Zen 1.28b ofereceu o Arc como origem de importação, com espaços e abas fixadas. O Brave 1.101.68 ofereceu só o Google Chrome e um arquivo de favoritos. Não conseguimos transferir espaços reais, porque uma instalação nova do Arc não permite fazer login. Arc: isso se referia a sair do Arc, então não se aplica."
     },
     "cmp:arc:fb[0].love": {
       "h": "bd22666ddc63",
@@ -807,6 +807,14 @@
     "alt:arc:app:zen.slides[1].clip.alt": {
       "h": "b1180a643652",
       "t": "O Zen rola um artigo sobre árvores de rua até um gráfico de temperatura e depois volta em direção ao topo."
+    },
+    "cmp:arc:row:netflix-and-other-protected-video.reasons.why[0]": {
+      "h": "7929e3e4a0a5",
+      "t": "Encerrado; uma instalação nova não deixa entrar"
+    },
+    "cmp:arc:row:your-arc-spaces-imported.reasons.why[0]": {
+      "h": "b3a763fd224a",
+      "t": "Não se aplica ao Arc"
     }
   }
 }

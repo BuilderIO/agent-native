@@ -269,8 +269,8 @@
       "t": "**Jedes Projekt bekommt seine eigenen Tabs.** Sie können bis zu vier Seiten in ein Fenster setzen oder einen Link ansehen, ohne Ihre Stelle zu verlieren."
     },
     "alt:google-chrome:app:zen.bad": {
-      "h": "06ad211c9a72",
-      "t": "**Zen benötigt Firefox-Add-ons statt Chrome-Erweiterungen und hat keine Handy-App.** Streaming hatte in der von uns getesteten Version Probleme. Zwei öffentliche Widevine-Testvideos wurden in Zen 1.28b auf einem Mac abgespielt. Wir haben Netflix nicht ausprobiert."
+      "h": "4a7092a58bff",
+      "t": "**Zen braucht Firefox-Add-ons statt Chrome-Erweiterungen und hat keine Handy-App.** Ein geschütztes Testvideo lief in Zen 1.28b auf einem Mac. Netflix haben wir nicht ausprobiert."
     },
     "alt:google-chrome:app:zen.slides[0].alt": {
       "h": "a5115b13e8f0",
@@ -301,8 +301,8 @@
       "t": "**Sie können einen Link prüfen, ohne Ihre Stelle zu verlieren.** Glance öffnet ihn über der aktuellen Seite. Schließen Sie ihn oder behalten Sie ihn als Tab. Bis zu vier Seiten können auch nebeneinander stehen."
     },
     "alt:google-chrome:app:zen.rev.bad[0]": {
-      "h": "6ff201f0a3ca",
-      "t": "**Geschützte Videos und Musik wurden in der von uns getesteten Version nicht abgespielt.** Zwei öffentliche Widevine-Testvideos wurden in Zen 1.28b auf einem Mac abgespielt. Wir haben Netflix nicht ausprobiert."
+      "h": "cc092ca14b0e",
+      "t": "**Netflix selbst haben wir in Zen nicht ausprobiert.** Ein geschütztes Testvideo lief in 1.28b auf einem Mac. Laut Zen lief geschütztes Video in 1.27.1b nicht."
     },
     "alt:google-chrome:app:zen.rev.bad[1]": {
       "h": "21f735352c6d",
@@ -589,8 +589,8 @@
       "t": "Google Chrome: Nur sehr aufdringliche Werbung. Firefox: Bekannte Tracker werden automatisch blockiert, für die Werbung selbst brauchen Sie jedoch eine Erweiterung. Zen wählt bei der Einrichtung uBlock Origin vor, eine kostenlose Erweiterung, sofern sie verfügbar ist. Sie können ablehnen."
     },
     "cmp:google-chrome:row:netflix-and-other-protected-video.note": {
-      "h": "7cd9abbbedb6",
-      "t": "Google sagt, Chrome unterstützt Widevine, die Komponente, die Netflix für geschützte Videos verwendet. Brave sagt, es fragt vor der Installation von Widevine. Google führt den Firefox Browser als Widevine-unterstützend auf. Zwei öffentliche Widevine-Testvideos wurden in Zen 1.28b auf einem Mac abgespielt. Wir haben Netflix nicht ausprobiert und die Wiedergabe in den anderen Browsern nicht geprüft."
+      "h": "e92e8e3bf971",
+      "t": "Ein geschütztes Testvideo lief in Chrome, Brave 1.101.68 und Zen 1.28b auf einem Mac. In Brave musste zuerst Widevine eingeschaltet werden. Netflix haben wir nicht ausprobiert. Google führt Firefox Browser als Widevine-fähig auf; darin haben wir kein Video abgespielt."
     },
     "cmp:google-chrome:row:private-windows.note": {
       "h": "dd23d59fb0de",

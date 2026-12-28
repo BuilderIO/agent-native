@@ -258,7 +258,7 @@ const jaJP = {
       "photocraft-smooth-brush": {
         task: "目立つ角の少ない素早い曲線を描く",
         workflow:
-          "小さなハードブラシを選んでスムージングを 10% に設定します。写真の上で素早くループを描きます。曲線がより滑らかになり、角が目立ちにくくなります。まっすぐな部分を確認するには、鋭い角や Shift クリックのラインを描きます。まっすぐな区間はまっすぐなままになり、鋭い角は Mod なしより少し丸くなることがあります。その後ストロークを取り消します。スムージングが 0% でもカーブは適用されます。鉛筆のラインはカーブしません。「間隔」がオフ、または「ビルドアップ」がオンの場合は、PhotoCraft 本来のブラシの動作に戻ります。",
+          "小さなブラシで素早く曲線を描き、元に戻します。MOD をオンにした場合とオフにした場合で同じ軌跡を描いてみてください。オンにすると、曲がり角がより丸く見えました。",
         alt: "PhotoCraft で、小さなブラシでモンタラ灯台の写真の空に素早く描いた黒い筆記体風のカーブです。Smooth brush では曲線がより滑らかになります。",
         beforeAlt:
           "Smooth brush のない PhotoCraft では、同じ黒いカーブがマウス位置のつながる部分に角を示します。",
@@ -1247,6 +1247,8 @@ const jaJP = {
       },
     },
     freeAlternative: "{{product}} に代わる無料のオープンソースアプリ",
+    installCount_one: "{{formatted}}件のインストール",
+    installCount_other: "{{formatted}}件のインストール",
     terminalInstall: "ターミナルからインストール",
     getPaused:
       "RAW 写真でクラッシュする問題を修正しているため、入手を一時停止しています。",
@@ -1283,8 +1285,78 @@ const jaJP = {
         "OCR Verify で埋め込みテキストと新しいスキャン結果を比較します。請求書番号はそのままにし、修正した合計金額を選んで変更を適用します。",
       hyperframes:
         "「Narration」で字幕を選び、その行を編集してから録音を選びます。両方のテイクを聴き、新しいテイクが次のキューまでに収まるか確認します。変更を適用すると、テキストと音声が同時に更新されます。",
-      toolbarDiscussion: "Figma ユーザーが上部ツールバーを望む理由",
       host: "{{app}} 用の Mod",
+    },
+    community: {
+      all: "すべて",
+      official: "公式",
+      community: "コミュニティ",
+      originLabel: "提供元",
+      shelf: "コミュニティ Mod",
+      appsShelf: "コミュニティアプリ",
+      byCreator: "{{creator}} さん",
+      revision: "リビジョン {{revision}}",
+      basicPassedDetail: "基本チェックに合格",
+      basicFailed: "基本チェックに失敗しました",
+      basicPending: "基本チェック保留中",
+      basicNotRun: "基本チェック未実行",
+      aiPassed:
+        "AI はコードに明らかなセキュリティ上の問題を検出しませんでした。",
+      aiFailed: "Agent-Native AI スキャンで問題が見つかりました",
+      aiPending: "Agent-Native AI スキャン保留中",
+      securityChecks: "セキュリティチェック",
+      loadingChanges: "変更を読み込み中…",
+      changesError: "変更を読み込めませんでした。",
+      viewChanges: "コードの変更を表示",
+      howChecksBody:
+        "チェックで有害なコードを見落とす場合があります。Mod はアプリと同じファイル、アカウント、ツールを使用できます。削除しても実行済みの操作は元に戻りません。",
+      t3Access:
+        "この Mod は T3 Code のチャット、ファイル、エージェントツールにアクセスできます。",
+      accessTitle: "このコードは何ができますか？",
+      accessDescription:
+        "コミュニティのコードはアプリのあらゆる部分を変更できます。ファイルを読む、コマンドを実行する、インターネット経由でデータを送信する可能性があります。",
+      hostWarning:
+        "{{creator}} を信頼できる場合にのみインストールしてください。このコードは独立した審査を受けていません。",
+      hostWarningAccess: "この Mod は {{app}} で {{access}} を使用できます。",
+      loading: "コミュニティ Mod を読み込み中…",
+      appsLoading: "コミュニティアプリを読み込み中…",
+      loadError:
+        "現在コミュニティ Mod を読み込めません。公式 Mod は引き続き利用できます。",
+      loadErrorTitle: "コミュニティ Mod を読み込めません",
+      empty: "現在コミュニティ Mod は掲載されていません。",
+      appsLoadErrorTitle: "コミュニティアプリを読み込めません",
+      appsLoadError:
+        "現在コミュニティアプリを読み込めません。公式アプリは引き続き利用できます。",
+      appsEmpty: "現在コミュニティアプリは掲載されていません。",
+      retry: "再試行",
+      share: "リンクをコピー",
+      copied: "リンクをコピーしました",
+      copyFailed: "アドレスバーからリンクをコピーしてください。",
+      inspect: "ターミナルで確認",
+      homepage: "作成者のホームページ",
+      source: "GitHub でソースを表示",
+    },
+    report: {
+      button: "報告",
+      title: "この Mod を報告",
+      appTitle: "このアプリを報告",
+      body: "{{name}} で何が起きたか教えてください。",
+      reasonLabel: "問題点は？",
+      reasonPlaceholder: "このリビジョンの問題を説明してください。",
+      reasonHint: "パスワードや個人情報は含めないでください。",
+      send: "報告を送信",
+      sending: "送信中…",
+      cancel: "キャンセル",
+      done: "完了",
+      sentTitle: "ご報告ありがとうございます",
+      sentBody:
+        "このリビジョンを確認します。報告してもインストール済みのコピーは変わりません。不要な場合は Agent-Native で Mod を削除してください。",
+      appSentBody:
+        "この報告を確認します。インストール済みのコピーは削除するまでコンピューターに残ります。",
+      error:
+        "報告を送信できませんでした。入力内容は保持されています。少し待って再試行してください。",
+      limit:
+        "報告が集中しています。入力内容は保持されています。しばらく待って再試行してください。",
     },
     storeName: "アプリと Mod",
     discover: "見つける",
@@ -1992,6 +2064,10 @@ const jaJP = {
     viewAllApps: "すべてのアプリを見る",
   },
   homepage: {
+    apps: {
+      title: "Agent-Native で作られたアプリ",
+      compare: "Next.js、Remix、Astro と比較",
+    },
     hero: {
       title: "一人ひとりに合わせて変わるアプリのためのフレームワーク",
       bodyLine1:
@@ -4155,12 +4231,10 @@ const jaJP = {
   nav: {
     mods: "Mod",
     cli: "CLI",
-    customFrontend: "カスタム画面",
     legacyApps: "旧アプリ",
     headlessApps: "画面のないアプリ",
     modStart: "クイックスタート",
-    modInstall: "アプリの複製と起動",
-    modStack: "Mod の検索と組み合わせ",
+    modManage: "アプリと Mod の管理",
     modPublish: "Mod の作成と公開",
     modReference: "CLI リファレンス",
     overview: "概要",
@@ -4312,7 +4386,7 @@ const jaJP = {
     workspaceGovernance: "Workspace ガバナンス",
     recurringJobs: "定期ジョブ",
     automations: "自動化",
-    modYourApp: "自分のアプリを Mod する",
+    compareFrameworks: "フレームワークを比較",
     dataPrograms: "データプログラム",
     multiAppWorkspaces: "マルチアプリ Workspaces",
     onboardingApiKeys: "オンボーディングと API キー",
@@ -4369,6 +4443,7 @@ const jaJP = {
     planAutomations: "イベントと自動化",
     planLocalAndDesktop: "ローカルファイルとデスクトップ",
     planDevelopers: "開発者ガイド",
+    appSkills: "アプリの Skills",
     turnIntoApp: "アプリに変換",
     prVisualRecap: "PR ビジュアル回顧",
     planPluginMarketplace: "Plan プラグインとマーケットプレイス",
@@ -4457,6 +4532,9 @@ const jaJP = {
     use: "使う",
     appsTitle: "自由自在にカスタマイズできる無料アプリ。",
     appsBody: "デザインの下書きから写真編集、コーディング、ウェブ閲覧まで。",
+    benchmarksBody:
+      "どれを選ぶか迷ったら、オープンソースアプリのベンチマークをここで比較できます。",
+    benchmarksLink: "ベンチマークを見る",
     subscriptionTitle: "今のサブスクリプションをそのまま使う",
     subscriptionBody:
       "ChatGPT のプランで Codex を、Claude のプランで Claude Code を使えます。Agent-Native は Antigravity、Muse Code、Grok Build、OpenCode などにも対応しています。",

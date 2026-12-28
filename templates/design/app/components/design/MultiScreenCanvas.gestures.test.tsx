@@ -2251,6 +2251,36 @@ describe("MultiScreenCanvas gesture cancellation and drag thresholds", () => {
     ).toBe("screen-a");
   });
 
+  it("selects the clicked group member when the pointer does not move", async () => {
+    const onPick = vi.fn();
+    await act(async () => {
+      root.render(<MultiSelectionHarness onPick={onPick} />);
+    });
+    const world = container.querySelector<HTMLElement>(
+      "[data-multi-screen-canvas-world]",
+    );
+    const surface = container.querySelector<HTMLElement>(
+      "[data-frame-drag-surface]",
+    );
+    const transform = world?.style.transform.match(
+      /translate\(([-\d.]+)px,\s*([-\d.]+)px\)\s*scale\(([-\d.]+)\)/,
+    );
+    if (!transform || !surface) throw new Error("Missing group drag surface");
+    const [, panX, panY, scale] = transform;
+    const x = Number(panX) + (SURFACE_PADDING + 580) * Number(scale);
+    const y = Number(panY) + (SURFACE_PADDING + 320) * Number(scale);
+    await act(async () => {
+      dispatchMouse(surface, "mousedown", x, y);
+      dispatchMouse(window, "mouseup", x, y);
+    });
+
+    // oracle-change: the group drag anchor is not the clicked member.
+    expect(onPick).toHaveBeenLastCalledWith("screen-b");
+    expect(
+      container.querySelector("[data-selected-screen-ids]")?.textContent,
+    ).toBe("screen-b");
+  });
+
   it("drags every screen in a multi-selection from the group outline", async () => {
     await act(async () => {
       root.render(

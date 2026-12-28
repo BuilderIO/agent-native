@@ -609,8 +609,8 @@
       "t": "Kdenlive は CapCut プロジェクトをタイムラインとしてインポートできません。未完成の編集はソースクリップから作り直す必要があります。"
     },
     "alt:capcut:compat.table.row[2].c[0]": {
-      "h": "b7d31ce7540c",
-      "t": "ドキュメントに記載されたインポートはありません"
+      "h": "492f6c0d727a",
+      "t": "CapCut の読み込みは記載なし"
     },
     "alt:capcut:compat.table.row[2].c[1]": {
       "h": "b2f63c7d230f",

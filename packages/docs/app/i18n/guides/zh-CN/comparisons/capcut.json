@@ -609,8 +609,8 @@
       "t": "Kdenlive 无法将 CapCut 项目作为时间线导入；未完成的剪辑必须用源片段重新搭建。"
     },
     "alt:capcut:compat.table.row[2].c[0]": {
-      "h": "b7d31ce7540c",
-      "t": "没有文档记载的导入方式"
+      "h": "492f6c0d727a",
+      "t": "未列出 CapCut 导入"
     },
     "alt:capcut:compat.table.row[2].c[1]": {
       "h": "b2f63c7d230f",

@@ -12,25 +12,17 @@ npx an-mod@latest --help
 npx an-mod@latest find "paste table" --json
 ```
 
-## Télécharger, appliquer et lancer {#download-apply-and-run}
+## App et mod {#download-apply-and-run}
 
-`<app> <mod>` utilise les identifiants du catalogue intégré. `--plan` affiche le dépôt, le commit et les fichiers sans rien installer.
+`<app> <mod>` est la [commande du démarrage rapide](/docs/mod-cli/#paste-table). Elle accepte ces options.
 
-```bash
-npx an-mod@latest t3-code simple-sidebar --plan
-npx an-mod@latest opencode opencode-diff-bookmarks --plan
-```
+- `--plan` montre le dépôt, le commit et les fichiers sans installer ni enregistrer de choix.
+- `--repo <clone>` choisit un clone et enregistre son chemin une fois le mod appliqué.
+- `--dir <folder>` choisit une copie de la CLI pour cette exécution seulement. Utilisez `--dir` ou `--repo`, pas les deux.
+- `--yes` saute la question. La CLI utilise le clone enregistré ou la copie par défaut. S’il n’y en a pas, elle en installe une et la lance. `--json`, `--dir`, la CI et l’absence de terminal la sautent aussi.
+- `--foreground` attend la fermeture de l’app.
 
-[T3 Code au commit `38bf07b`](https://github.com/pingdotgg/t3code/blob/38bf07b48706076ac2138b0cb508312acc2feb15/package.json) indique Node.js 26.14.0 et pnpm 12.26.0. [OpenCode au commit `d98c6c1`](https://github.com/anomalyco/opencode/blob/d98c6c183c72d0f9aa66108721b2a27c04936df2/package.json) indique Bun 1.4.4. Si le commit change, consultez le fichier `package.json` à la révision indiquée dans `mod.base` du plan.
-
-Sans `--plan`, la commande applique le mod et exécute les scripts de l’application. À l’invite, appuyez sur **Enter** pour installer ou choisissez **2** pour **Use an existing clone and remember it**.
-
-- `--repo <clone>` sélectionne un clone et enregistre son chemin une fois le mod appliqué. `--plan` ne mémorise aucun choix.
-- `--dir <folder>` sélectionne une copie de la CLI pour cette exécution uniquement. `<app> <mod>` accepte `--dir` ou `--repo`, mais pas les deux.
-- `--yes` évite la question. La CLI utilise le clone mémorisé ou la copie par défaut. À défaut, elle installe et lance une copie. La question est aussi omise avec `--json`, `--dir`, en intégration continue et sans terminal.
-- `--foreground` attend la fermeture de l’application.
-
-T3 Code s’ouvre dans votre navigateur avec ses propres données. Vos discussions existantes n’y figurent donc pas. La CLI n’isole pas les données des autres applications, qui peuvent utiliser les mêmes données que votre version actuelle.
+T3 Code s’ouvre dans le navigateur avec ses propres données, vos conversations existantes n’y sont donc pas. La CLI ne sépare pas les données des autres apps, qui peuvent utiliser les mêmes données que votre version actuelle.
 
 ## Options communes {#flags}
 
@@ -42,39 +34,48 @@ T3 Code s’ouvre dans votre navigateur avec ses propres données. Vos discussio
 
 ## Applications et recherche {#apps}
 
-| Commande                         | Fonction                                                                                                                                                                                                 |
-| -------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `list --apps`                    | Répertorie les installations de la CLI et de Desktop. Ajoutez `--dir` pour afficher les copies de la CLI d’un dossier.                                                                                   |
-| `install <app>`                  | Clone le projet désigné par un identifiant du catalogue ou `owner/repo[@ref]`. Les [options d’installation](/docs/mod-cli-install/#source) incluent `--dir`, `--no-setup`, `--desktop-base` et `--dock`. |
-| `open <app>`                     | Lance une application enregistrée en arrière-plan. Utilisez `--foreground` pour voir la sortie dans le terminal et arrêter l’application avec **Ctrl+C**. Sélectionnez une copie avec `--dir`.           |
-| `shortcut add <app>`             | Crée un lanceur macOS dans `~/Applications`. Accepte `--dir`.                                                                                                                                            |
-| `shortcut remove <app>`          | Supprime le lanceur et conserve la copie de travail. Accepte `--dir`.                                                                                                                                    |
-| `search [query]`, `find [query]` | Recherche dans les identifiants, titres, résumés et noms d’applications. Omettez la requête pour parcourir le catalogue. Filtrez avec `--repo`.                                                          |
-| `info <ref>`                     | Affiche les détails d’un identifiant d’Apps et mods, d’un identifiant source, d’un paquet local ou d’un mod GitHub.                                                                                      |
-| `skills install`                 | Installe les [cinq compétences](/docs/skills/#skills). Choisissez un agent avec `--agent <name>`. `--yes` ignore les invites et installe dans le projet, sauf si vous ajoutez `--global`.                |
+| Commande                         | Fonction                                                                                                                                                                                                |
+| -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `list --apps`                    | Répertorie les installations de la CLI et de Desktop. Ajoutez `--dir` pour afficher les copies de la CLI d’un dossier.                                                                                  |
+| `install <app>`                  | Clone le projet désigné par un identifiant du catalogue ou `owner/repo[@ref]`. Les [options d’installation](/docs/mod-cli-manage/#source) incluent `--dir`, `--no-setup`, `--desktop-base` et `--dock`. |
+| `open <app>`                     | Lance une application enregistrée en arrière-plan. Utilisez `--foreground` pour voir la sortie dans le terminal et arrêter l’application avec **Ctrl+C**. Sélectionnez une copie avec `--dir`.          |
+| `shortcut add <app>`             | Crée un lanceur macOS dans `~/Applications`. Accepte `--dir`.                                                                                                                                           |
+| `shortcut remove <app>`          | Supprime le lanceur et conserve la copie de travail. Accepte `--dir`.                                                                                                                                   |
+| `search [query]`, `find [query]` | Recherche dans les identifiants, titres, résumés et noms d’applications. Omettez la requête pour parcourir le catalogue. Filtrez avec `--repo`.                                                         |
+| `info <ref>`                     | Affiche les détails d’un identifiant d’Apps et mods, d’un identifiant source, d’un paquet local ou d’un mod GitHub.                                                                                     |
+| `skills install`                 | Installe les [cinq compétences](/docs/skills/#skills). Choisissez un agent avec `--agent <name>`. `--yes` ignore les invites et installe dans le projet, sauf si vous ajoutez `--global`.               |
 
 ## Commandes de pile {#stack}
 
-Pour une [pile](/docs/mod-cli-stack/) dans `~/Projects/apps/excalidraw`, utilisez `--repo excalidraw --dir ~/Projects/apps`. Dans un clone, `--repo .` suffit.
+Pour une [pile](/docs/mod-cli-manage/#stack) dans `~/Projects/apps/excalidraw`, utilisez `--repo excalidraw --dir ~/Projects/apps`. Dans un clone, `--repo .` suffit.
 
 | Commande              | Fonction                                                                                                                                                                            |
 | --------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `add <ref>...`        | Applique dans l’ordre 1 à 100 mods à une application. Examinez d’abord les étapes avec `--plan`.                                                                                    |
 | `list`, `status`      | Affiche la branche, le commit et les mods de la copie de travail sélectionnée ou actuelle. Hors d’un dépôt Git, sans cible ou avec seulement `--dir`, répertorie les installations. |
-| `resolve <operation>` | [Résolvez un conflit](/docs/mod-cli-stack/#conflicts) avec `--verify`, puis relancez la commande avec `--commit`.                                                                   |
+| `resolve <operation>` | [Résolvez un conflit](/docs/mod-cli-manage/#conflicts) avec `--verify`, puis relancez la commande avec `--commit`.                                                                  |
 | `remove <id>...`      | Retire de 1 à 100 mods installés à partir de leurs identifiants.                                                                                                                    |
 | `rollback`            | Annule la dernière modification de la pile dans un nouveau commit.                                                                                                                  |
 
-`add` accepte les identifiants d’Apps et mods, les dossiers de paquets locaux, `owner/repo/path@ref` et les [liens GitHub](/docs/mod-cli-stack/#github). Sans `--repo`, la commande cherche une installation correspondante avant d’essayer la copie de travail actuelle.
+`add` accepte les identifiants d’Apps et mods, les dossiers de paquets locaux, `owner/repo/path@ref` et les [liens GitHub](/docs/mod-cli-manage/#github). Sans `--repo`, la commande cherche une installation correspondante avant d’essayer la copie de travail actuelle.
 
 ## Création de mods {#authoring}
 
-| Commande                             | Fonction                                                                                                                                                                       |
-| ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `diff`                               | Affiche les modifications des fichiers suivis par rapport à `--base <ref>` (par défaut `HEAD`).                                                                                |
-| `init <id>`                          | Enregistre ce diff dans `.agent-native/mods/<id>`. Accepte la même option `--base`.                                                                                            |
-| `validate [dir]`                     | Vérifie le paquet et affiche son manifeste et son empreinte. Utilise par défaut le dossier actuel.                                                                             |
-| `publish [dir] --to owner/repo/path` | Envoie sans confirmation une branche contenant le paquet du dossier indiqué ou du dossier actuel. [Consultez d’abord l’aperçu](/docs/mod-cli-publish/#share) avec `--dry-run`. |
+| Commande                             | Fonction                                                                                                                                                                    |
+| ------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `diff`                               | Affiche les modifications des fichiers suivis par rapport à `--base <ref>` (par défaut `HEAD`).                                                                             |
+| `init <id>`                          | Enregistre ce diff dans `.agent-native/mods/<id>`. Accepte la même option `--base`.                                                                                         |
+| `validate [dir]`                     | Vérifie le paquet et affiche son manifeste et son empreinte. Utilise par défaut le dossier actuel.                                                                          |
+| `publish [dir] --to owner/repo/path` | Montre ce que vous allez partager, demande, puis pousse une branche avec le paquet. [Aperçu](/docs/mod-cli-publish/#share) avec `--dry-run`. Les scripts demandent `--yes`. |
+
+## Détails {#details}
+
+- Une pile est une liste ordonnée de mods sur une branche Git. La CLI ne touche ni à votre branche actuelle ni aux modifications non validées, et ne pousse rien vers GitHub.
+- Dans un plan, `drift: true` signifie que le mod a été écrit pour un autre commit de l’app. `mod.source.base` dans `info --json` est ce commit.
+- `prepared: false` signifie que les dépendances manquent. Lancez la commande `setup` indiquée dans `root`, ou utilisez `open`.
+- Vous pouvez figer un commit : `npx an-mod@latest install excalidraw/excalidraw@a2ec2889babf7d2295469c6d90ebe77fae57df84`.
+- Excalidraw utilise Node.js 22.x et Yarn Classic 1.22.22. Sous macOS et Linux, la CLI récupère les deux avec npm. Sous Windows, installez-les vous-même.
+- Pour résoudre un conflit à la main, lancez la commande avec `--json`. Modifiez seulement les `files` indiqués dans le dossier `candidate`, puis lancez `resolve <operation> --repo . --verify` et `--commit`.
 
 ## Recherche de mises à jour {#updates}
 
@@ -107,7 +108,7 @@ Vérifiez aussi `state` dans le JSON. Les plans, les demandes de lancement et le
 | `1`  | `error`            | Examinez le problème signalé, par exemple une erreur de récupération de données Git.                                              |
 | `2`  | `invalid`          | Corrigez la saisie ou vérifiez la restriction indiquée.                                                                           |
 | `3`  | `busy_or_stale`    | Lisez le message d’erreur. Une autre commande est peut-être en cours, vous avez plusieurs copies ou la copie de travail a changé. |
-| `4`  | `needs_resolution` | [Corrigez les fichiers enregistrés](/docs/mod-cli-stack/#conflicts), vérifiez le résultat et faites le commit.                    |
+| `4`  | `needs_resolution` | [Corrigez les fichiers enregistrés](/docs/mod-cli-manage/#conflicts), vérifiez le résultat et faites le commit.                   |
 
 ## En cas de problème {#if-something-goes-wrong}
 

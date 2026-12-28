@@ -77,8 +77,8 @@
       "t": "**Einige vertraute Funktionen kosten extra.** Diagramme aus Abfrageergebnissen und MongoDB-Unterstützung gibt es bei DBeaver in Lite für $113 pro Jahr. Um die Zeilen zweier vollständiger Tabellen zu vergleichen, brauchen Sie Enterprise für $255 pro Jahr oder Ultimate."
     },
     "rev:dbeaver:v.bad[2]": {
-      "h": "e75aff11cf34",
-      "t": "**Beim Umbenennen einer Spalte ist mehr Vorsicht gefragt.** JetBrains zeigt, wie DataGrip die Abfragen auflistet, die von einer Umbenennung betroffen wären. Ein entsprechendes Werkzeug haben wir in DBeaver nicht gefunden. Prüfen Sie daher Ihr gespeichertes SQL auf den alten Namen."
+      "h": "e1cfe3cb6af4",
+      "t": "**Beim Umbenennen einer Spalte ist mehr Sorgfalt nötig.** JetBrains zeigt, wie DataGrip die betroffenen Abfragen auflistet. DBeaver 26.3.1 hat unsere in einem SQLite-Test nicht aufgelistet. Suchen Sie deshalb in gespeichertem SQL nach dem alten Namen."
     },
     "rev:dbeaver:win.alt": {
       "h": "9c2f70b2998c",
@@ -877,12 +877,12 @@
       "t": "Jede Funktion, die nur in einer kostenpflichtigen Edition von DBeaver verfügbar ist, bringt einen halben Punkt für DBeaver Community."
     },
     "rev:dbeaver:compat.table.row[3].c[0]": {
-      "h": "3c906fe83e60",
-      "t": "Keine Liste betroffener Abfragen gefunden"
+      "h": "237ae23382a2",
+      "t": "Betroffene Abfragen nicht aufgelistet"
     },
     "rev:dbeaver:compat.table.row[3].c[1]": {
-      "h": "14ad532811cc",
-      "t": "**Durchsuche dein gespeichertes SQL selbst nach dem alten Namen**."
+      "h": "d24c4aa963f8",
+      "t": "**Suchen Sie selbst in gespeichertem SQL nach dem alten Namen.** Wir haben in DBeaver Community 26.3.1 mit SQLite und zwei verbundenen, gespeicherten Skripten eine Spalte umbenannt. Die Vorschau zeigte nur die ALTER-TABLE-Anweisung, kein Skript markierte den alten Namen, und der Fehler erschien erst beim Ausführen der Abfragen."
     },
     "hl:dbeaver[0].text": {
       "h": "9bcf86b83e30",

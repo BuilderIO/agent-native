@@ -369,12 +369,12 @@
       "t": "نجح 12 من 19"
     },
     "alt:pitch:compat.table.row[0].c[1]": {
-      "h": "3376bd93b5d9",
-      "t": "لم يُجرّب"
+      "h": "938e12a6eafa",
+      "t": "يتطلب خطة Pitch مدفوعة"
     },
     "alt:pitch:compat.table.row[0].c[2]": {
-      "h": "f935cc9fcaf5",
-      "t": "من 19 ملف PowerPoint، **بدا 12 صحيحًا في DeckCraft وعند العودة إلى PowerPoint** مع بقاء تعديلنا سليمًا. ولم نجرّب عرضًا مصدّرًا من Pitch."
+      "h": "360a38d759d6",
+      "t": "من 19 ملف PowerPoint، **بدا 12 صحيحًا في DeckCraft وعند العودة إلى PowerPoint** مع بقاء تعديلنا. يصدّر Pitch إلى PowerPoint في الخطط المدفوعة فقط (الخطة المجانية تصدّر PDF يحمل علامة Pitch)، ولم نجرّب ملفًا كهذا."
     },
     "alt:pitch:compat.table.row[1].c[0]": {
       "h": "38f12553b332",

@@ -8,7 +8,7 @@ export const outlookAlternatives: AlternativesGuide = {
   ],
   lead: "**Thinking of leaving Outlook: can Thunderbird or MailCraft handle your work mail and your old Outlook archives?** Thunderbird is a free mail and calendar app for several accounts at once. MailCraft brings back the folders, reading pane and ribbon of classic Outlook.",
   overview:
-    "Thunderbird and MailCraft both keep mail and calendar together without a monthly bill, but they start from opposite ends. Thunderbird can show mail from Gmail, Outlook.com and Microsoft 365 work accounts in one list, and it can show Google calendars too.\n\nMailCraft recreates the classic Outlook layout, and its makers say the desktop app imports old .pst archives.",
+    "Thunderbird and MailCraft both keep mail and calendar together without a monthly bill, but they start from opposite ends. Thunderbird can show mail from Gmail, Outlook.com and Microsoft 365 work accounts in one list, and it can show Google calendars too.\n\nMailCraft recreates the classic Outlook layout, and it can import old .pst archives from the command line.",
   original: {
     intro:
       "Outlook is Microsoft’s mail and calendar app, with contacts and tasks in the same place.",
@@ -135,7 +135,8 @@ export const outlookAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/outlook-alternatives/mailcraft-import-pst.webp",
           alt: "MailCraft’s import window with choices for where an old Outlook file’s contents go",
-          caption: "To import your own .pst file, use the desktop app.",
+          caption:
+            "To import your own .pst file, use the desktop app’s command-line tool.",
           source: "https://github.com/UCSLabs/mailcraft",
         },
         {
@@ -149,7 +150,7 @@ export const outlookAlternatives: AlternativesGuide = {
         intro:
           "**MailCraft is for people who miss classic Outlook**, and the real test is whether your workplace lets it sign in.",
         good: [
-          "**The desktop app can open an old Outlook archive.** MailCraft says it imports mail, contacts, calendar entries and tasks from a .pst file.",
+          "**It can bring in an old Outlook archive.** Its command-line tool imported mail from a test .pst file. The Mac Import window brought nothing in.",
           "**You can plan meetings in the desktop app.** With a Microsoft 365 work account, MailCraft says you can send and answer invitations and see when colleagues are free, with a Teams link.",
           "**It’s an escape from the new Outlook.** It keeps the classic layout, costs nothing and runs on Windows, Mac and Linux.",
         ],
@@ -191,7 +192,7 @@ export const outlookAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Is MailCraft a good home for old Outlook archives?",
-            a: "**Possibly, but treat it as a one-way move.** Its makers say the desktop app imports .pst files (we haven’t tried it) as a separate copy: later Outlook changes won’t carry over and MailCraft can’t save back out as .pst, so keep the original file.",
+            a: "**Possibly, but treat it as a one-way move.** Its command-line tool imports .pst mail as a separate copy (the Mac Import window brought nothing in during our test of 0.19.0): later Outlook changes won’t carry over and MailCraft can’t save back out as .pst, so keep the original file.",
             sources: [
               [
                 "MailCraft’s documentation",
@@ -243,8 +244,9 @@ export const outlookAlternatives: AlternativesGuide = {
           app: "MailCraft",
           cells: [
             {
-              status: "unknown",
-              text: "Not tested by us; makers say the desktop app imports it",
+              status: "verified",
+              text: "Desktop app, per its makers",
+              source: "https://github.com/storytold/mailcraft#readme",
             },
             {
               status: "partial",
@@ -255,7 +257,7 @@ export const outlookAlternatives: AlternativesGuide = {
         },
       ],
       caption:
-        "We haven’t tried MailCraft’s desktop .pst import. The browser edition opens a sample inbox; importing your own .pst needs the desktop app.",
+        "MailCraft 0.19.0’s command-line tool imported a test .pst on a Mac; its Import window brought nothing in. The browser edition opens a sample inbox.",
     },
     body: "**Mail on a server moves itself.** When you connect a Microsoft 365 or Gmail account, that mail comes down on its own, so a .pst file only matters for mail stored on your computer.",
     evidence: {

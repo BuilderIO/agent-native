@@ -256,7 +256,7 @@ const koKR = {
       "photocraft-smooth-brush": {
         task: "눈에 보이는 모서리가 적은 빠른 곡선 그리기",
         workflow:
-          "작은 하드 브러시를 선택하고 스무딩을 10%로 설정하세요. 사진 위에 빠른 루프를 그리면 곡선이 더 둥글어지고 각진 부분이 줄어듭니다. 직선 부분을 확인하려면 날카로운 모서리나 Shift 클릭 직선을 그려보세요. 직선 구간은 직선으로 유지되고, 날카로운 모서리는 Mod가 없을 때보다 약간 더 둥글어질 수 있습니다. 그런 다음 스트로크를 실행 취소하세요. 스무딩이 0%여도 곡선은 적용됩니다. 연필 선은 곡선으로 그려지지 않습니다. 간격을 끄거나 누적을 켜면 PhotoCraft의 기본 브러시 획이 적용됩니다.",
+          "작은 브러시로 곡선을 빠르게 그린 다음 실행을 취소하세요. 모드를 켰을 때와 껐을 때 같은 경로를 그려 보세요. 모드를 켜면 꺾이는 부분이 더 둥글게 보였습니다.",
         alt: "PhotoCraft에서 작은 브러시로 몬타라 등대 사진의 하늘에 빠르게 그린 검은 필기체 장식 곡선입니다. Smooth brush를 사용하면 곡선이 더 둥글어집니다.",
         beforeAlt:
           "Smooth brush가 없는 PhotoCraft에서는 같은 검은 장식 곡선이 마우스 위치가 이어지는 지점에 모서리를 보입니다.",
@@ -1244,6 +1244,8 @@ const koKR = {
       },
     },
     freeAlternative: "{{product}}의 무료 오픈 소스 대안",
+    installCount_one: "{{formatted}}회 설치",
+    installCount_other: "{{formatted}}회 설치",
     terminalInstall: "터미널에서 설치",
     getPaused:
       "RAW 사진에서 발생하는 충돌을 수정하는 동안 받기를 일시 중지했습니다.",
@@ -1280,8 +1282,78 @@ const koKR = {
         "OCR Verify에서 포함된 텍스트를 새 스캔 결과와 비교하세요. 청구서 번호는 유지하고 올바른 합계를 선택한 후 변경 사항을 적용하세요.",
       hyperframes:
         "Narration에서 자막을 선택하고 문구를 수정한 다음 녹음본을 선택하세요. 두 녹음본을 모두 들어 보고 새 녹음이 다음 큐 전에 끝나는지 확인하세요. 변경 사항을 적용하면 텍스트와 오디오가 함께 업데이트됩니다.",
-      toolbarDiscussion: "Figma 사용자가 상단 도구 모음을 요청한 이유",
       host: "{{app}}용 모드",
+    },
+    community: {
+      all: "전체",
+      official: "공식",
+      community: "커뮤니티",
+      originLabel: "출처",
+      shelf: "커뮤니티 모드",
+      appsShelf: "커뮤니티 앱",
+      byCreator: "{{creator}} 님",
+      revision: "리비전 {{revision}}",
+      basicPassedDetail: "기본 검사 통과",
+      basicFailed: "기본 검사 실패",
+      basicPending: "기본 검사 보류 중",
+      basicNotRun: "기본 검사가 실행되지 않음",
+      aiPassed: "AI가 코드에서 뚜렷한 보안 문제를 발견하지 못했습니다.",
+      aiFailed: "Agent-Native AI 스캔에서 문제가 발견됨",
+      aiPending: "Agent-Native AI 스캔 보류 중",
+      securityChecks: "보안 검사",
+      loadingChanges: "변경 사항을 불러오는 중…",
+      changesError: "변경 사항을 불러올 수 없습니다.",
+      viewChanges: "코드 변경 사항 보기",
+      howChecksBody:
+        "검사에서 유해한 코드를 놓칠 수 있습니다. 모드는 앱과 동일한 파일, 계정 및 도구를 사용할 수 있습니다. 삭제해도 이미 수행한 작업은 취소되지 않습니다.",
+      t3Access:
+        "이 모드는 T3 Code의 채팅, 파일 및 에이전트 도구에 접근할 수 있습니다.",
+      accessTitle: "이 코드가 무엇을 할 수 있나요?",
+      accessDescription:
+        "커뮤니티 코드는 앱의 모든 부분을 변경할 수 있습니다. 파일을 읽거나, 명령을 실행하거나, 인터넷으로 데이터를 보낼 수 있습니다.",
+      hostWarning:
+        "{{creator}} 님을 신뢰하는 경우에만 설치하세요. 이 코드는 독립적인 검토를 거치지 않았습니다.",
+      hostWarningAccess:
+        "이 모드는 {{app}}에서 {{access}}을(를) 사용할 수 있습니다.",
+      loading: "커뮤니티 모드를 불러오는 중…",
+      appsLoading: "커뮤니티 앱을 불러오는 중…",
+      loadError:
+        "지금은 커뮤니티 모드를 불러올 수 없습니다. 공식 모드는 계속 작동합니다.",
+      loadErrorTitle: "커뮤니티 모드를 불러올 수 없습니다",
+      empty: "지금은 등록된 커뮤니티 모드가 없습니다.",
+      appsLoadErrorTitle: "커뮤니티 앱을 불러올 수 없습니다",
+      appsLoadError:
+        "지금은 커뮤니티 앱을 불러올 수 없습니다. 공식 앱은 계속 작동합니다.",
+      appsEmpty: "지금은 등록된 커뮤니티 앱이 없습니다.",
+      retry: "다시 시도",
+      share: "링크 복사",
+      copied: "링크가 복사되었습니다",
+      copyFailed: "주소 표시줄에서 링크를 복사하세요.",
+      inspect: "터미널에서 확인",
+      homepage: "제작자 홈페이지",
+      source: "GitHub에서 소스 보기",
+    },
+    report: {
+      button: "신고",
+      title: "이 모드 신고",
+      appTitle: "이 앱 신고",
+      body: "{{name}}에서 어떤 일이 있었는지 알려 주세요.",
+      reasonLabel: "무엇이 잘못되었나요?",
+      reasonPlaceholder: "이 리비전의 문제를 설명해 주세요.",
+      reasonHint: "비밀번호나 개인정보는 적지 마세요.",
+      send: "신고 보내기",
+      sending: "보내는 중…",
+      cancel: "취소",
+      done: "완료",
+      sentTitle: "신고해 주셔서 감사합니다",
+      sentBody:
+        "이 리비전을 검토하겠습니다. 신고해도 설치된 사본은 바뀌지 않습니다. 더 이상 필요하지 않으면 Agent-Native에서 모드를 제거하세요.",
+      appSentBody:
+        "이 신고를 검토하겠습니다. 설치된 사본은 제거할 때까지 컴퓨터에 남아 있습니다.",
+      error:
+        "신고를 보내지 못했습니다. 입력한 내용은 그대로 있습니다. 잠시 후 다시 시도해 주세요.",
+      limit:
+        "지금은 신고가 많습니다. 입력한 내용은 그대로 있습니다. 나중에 다시 시도해 주세요.",
     },
     storeName: "앱 및 모드",
     discover: "둘러보기",
@@ -1980,6 +2052,10 @@ const koKR = {
     viewAllApps: "모든 앱 보기",
   },
   homepage: {
+    apps: {
+      title: "Agent-Native로 만든 앱",
+      compare: "Next.js, Remix, Astro와 비교",
+    },
     hero: {
       title: "모든 사용자에게 맞춰지는 앱을 위한 프레임워크",
       bodyLine1:
@@ -4118,12 +4194,10 @@ const koKR = {
   nav: {
     mods: "모드",
     cli: "CLI",
-    customFrontend: "사용자 지정 화면",
     legacyApps: "이전 앱",
     headlessApps: "화면 없는 앱",
     modStart: "빠른 시작",
-    modInstall: "앱 복제 및 실행",
-    modStack: "모드 찾기 및 조합",
+    modManage: "앱과 Mod 관리",
     modPublish: "모드 만들기 및 게시",
     modReference: "CLI 참조",
     overview: "개요",
@@ -4275,7 +4349,7 @@ const koKR = {
     workspaceGovernance: "Workspace 거버넌스",
     recurringJobs: "반복 작업",
     automations: "자동화",
-    modYourApp: "내 앱에 모드 만들기",
+    compareFrameworks: "프레임워크 비교",
     dataPrograms: "데이터 프로그램",
     multiAppWorkspaces: "멀티 앱 Workspaces",
     onboardingApiKeys: "온보딩 및 API 키",
@@ -4332,6 +4406,7 @@ const koKR = {
     planAutomations: "이벤트 및 자동화",
     planLocalAndDesktop: "로컬 파일 및 데스크톱",
     planDevelopers: "개발자 가이드",
+    appSkills: "앱 Skills",
     turnIntoApp: "앱으로 전환",
     prVisualRecap: "PR 시각적 요약",
     planPluginMarketplace: "Plan 플러그인 및 마켓플레이스",
@@ -4420,6 +4495,9 @@ const koKR = {
     appsTitle: "마음껏 맞춤 설정할 수 있는 무료 앱.",
     appsBody:
       "디자인을 스케치하고, 사진을 편집하고, 코드를 작성하거나 웹을 탐색하세요.",
+    benchmarksBody:
+      "어떤 앱을 고를지 고민되나요? 여기서 오픈 소스 앱의 벤치마크를 비교해 보세요.",
+    benchmarksLink: "벤치마크 보기",
     subscriptionTitle: "기존 구독을 그대로 사용하세요",
     subscriptionBody:
       "ChatGPT 구독으로 Codex를, Claude 구독으로 Claude Code를 사용할 수 있습니다. Agent-Native는 Antigravity, Muse Code, Grok Build, OpenCode 등도 지원합니다.",

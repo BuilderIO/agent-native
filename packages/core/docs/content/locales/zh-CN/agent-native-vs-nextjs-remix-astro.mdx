@@ -1,0 +1,37 @@
+---
+title: "Agent-Native 与 Next.js、Remix、Astro 对比"
+description: "各框架包含什么、Agent-Native 为带 AI 智能体的应用增加了什么，以及何时更适合选择其他框架。"
+---
+
+# Agent-Native 与 Next.js、Remix、Astro 对比
+
+Next.js、Remix 和 Astro 是 Web 框架。Agent-Native 是面向人与 AI 智能体共同使用的应用的框架：每个应用都有一个聊天智能体，界面能做的事它也能做。
+
+|              | Agent-Native                     | Next.js                            | Remix                                       | Astro                    |
+| ------------ | -------------------------------- | ---------------------------------- | ------------------------------------------- | ------------------------ |
+| 适用场景     | 内置智能体的应用                 | React 全栈应用和网站               | 基于 Web 标准的全栈应用                     | 内容网站                 |
+| 界面         | React 和 React Router            | React                              | 自有组件                                    | React、Vue、Svelte 等    |
+| 渲染         | 公开页面在服务器，登录后在浏览器 | 服务器与客户端组件，静态和流式     | 服务器渲染，选定部分激活                    | 静态 HTML 优先，交互群岛 |
+| 服务端代码   | 界面和智能体共用一个操作         | Server Functions 和 Route Handlers | 路由和控制器                                | Actions 和端点           |
+| 登录         | 内置                             | 添加库                             | 附带相关包                                  | 添加库                   |
+| 数据库       | PostgreSQL，本地开箱即用         | 自行选择                           | 支持 PostgreSQL、MySQL 和 SQLite 的查询工具 | 自行选择                 |
+| 应用内智能体 | 内置                             | 自己构建                           | 自己构建                                    | 自己构建                 |
+
+## Agent-Native 增加了什么 {#what-agent-native-adds}
+
+[操作](/docs/actions-overview)只需编写一次。界面调用它，应用的智能体把它当作工具，你还可以从命令行、通过 HTTP，或让其他智能体经由 [MCP 和 A2A](/docs/actions-other-surfaces) 访问它。聊天、登录和数据库随应用提供，智能体还知道[你正在看什么](/docs/context-awareness)。
+
+## 其他框架更强的地方 {#where-the-others-are-better}
+
+- **Next.js** 的社区大得多，对[缓存](https://nextjs.org/docs/app/getting-started/caching)、图片和字体的控制也更多。
+- **Remix** [只有一个运行时依赖，没有构建步骤](https://github.com/remix-run/remix#readme)，并贴近 Web 标准。
+- **Astro** 更适合博客、文档和营销网站。[除非你要求，否则不发送 JavaScript](https://docs.astro.build/en/concepts/why-astro/)。
+- **Agent-Native** 更新、规模更小。它以 React 和 PostgreSQL 为前提，如果应用用不到智能体，就显得多余。
+
+三者也都能帮助编程智能体：[Next.js](https://nextjs.org/docs/app/guides/ai-agents) 和 [Remix](https://docs.remix.run/) 在包中附带文档，[Astro](https://docs.astro.build/en/guides/build-with-ai/) 提供文档服务器。
+
+## 搭配使用 {#using-them-together}
+
+不必迁移。[`@agent-native/actions`](/docs/actions-package) 可以为现有的 [Next.js 应用](/docs/actions-package-next)添加操作。如果你在用 Remix v2，[它的直接继任者是 React Router](https://v2.remix.run/docs)，Agent-Native 正是基于它构建。Remix 3 是带有自有界面组件的新框架。
+
+已于 2026 年 12 月对照各项目的文档核实。

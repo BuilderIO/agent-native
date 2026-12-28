@@ -169,8 +169,8 @@
       "t": "**你的 Chrome 擴充功能無法帶過來。**很多擴充功能都有 Firefox 版本，但不是全部。有位換用 Zen 並持續使用的人表示，有些擴充功能的體驗比較差。"
     },
     "alt:arc:app:zen.rev.bad[1]": {
-      "h": "750c8ebd8f80",
-      "t": "**Netflix、Disney+、Prime Video 和 Spotify 的網頁播放器在 Mac 和 Windows 上的 Zen 1.27.1b 中無法使用。** 兩部公開的 Widevine 影片在 Mac 上的 1.28b 中播放成功，但我們尚未在該版本中測試那些服務。"
+      "h": "cc092ca14b0e",
+      "t": "**我們沒有在 Zen 中試用 Netflix 本身。** 在 Mac 上的 1.28b 中，一部受保護的測試影片可以播放。Zen 曾表示 1.27.1b 無法播放受保護影片。"
     },
     "alt:arc:app:zen.rev.bad[2]": {
       "h": "3d515abb0cb3",
@@ -393,12 +393,12 @@
       "t": "預期會有什麼結果"
     },
     "alt:arc:compat.table.row[0].c[0]": {
-      "h": "a40124bd38c9",
-      "t": "Zen 有相關說明，尚未實測"
+      "h": "47645f0e523f",
+      "t": "Zen 列出了此匯入功能"
     },
     "alt:arc:compat.table.row[0].c[1]": {
-      "h": "7f7e83305f1b",
-      "t": "匯入程式碼中有列出，尚未實測"
+      "h": "8f64302e6e24",
+      "t": "見於 Zen 的匯入程式碼"
     },
     "alt:arc:compat.table.row[0].c[2]": {
       "h": "f7f7cf79cc65",
@@ -409,8 +409,8 @@
       "t": "不會匯入工作區"
     },
     "alt:arc:compat.table.row[1].c[1]": {
-      "h": "bc1c29a467ae",
-      "t": "尚未確認"
+      "h": "142581f8e8ee",
+      "t": "程式碼中沒有 Arc 匯入"
     },
     "alt:arc:compat.table.row[1].c[2]": {
       "h": "169962a28a3f",
@@ -485,8 +485,8 @@
       "t": "**如果您使用 Arc 是因為空間、釘選分頁和連結預覽，請優先選 Zen。**\n\n**如果您仰賴 Chrome 擴充功能，或想在手機上使用同一款瀏覽器，請選 Brave。**\n\n**如果您想從 Arc 匯入密碼和擴充功能，並且偏好留在同一家公司，請選 Dia。**"
     },
     "cmp:arc:method": {
-      "h": "301ca158d76b",
-      "t": "最後更新於 2026 年 12 月。功能表格涵蓋 Arc、Zen 和 Brave。其答案來自開發商的網站、文件、發行說明和公開程式碼，也來自關於 Arc 的已發布報告。我們於 2026 年 12 月 23 日自行在 Brave 1.101.68 中測試了舊分頁、連結預覽，以及在選定的工作區中開啟連結。我們於 2026 年 12 月 23 日自行在 Zen 1.27.1b 中嘗試了 Zen 的 Glance：Shift 點擊會在頁面上方開啟我們的測試連結。Zen 的工作區路由規則來自其 1.28b 發行說明。我們也在 Mac 上的 1.28b 中檢查了兩部公開的 Widevine 影片，這是晚於我們評測的 1.27.1b 版本的後續版本。關於 Arc 關閉的一切資訊來自其開發商的網站，是在它關閉當天閱讀的。由於 Arc 已經關閉，我們無法使用 Arc，也無法嘗試匯入到 Zen。由於我們無法在 Arc 中檢查書籤和跨電腦同步，我們將它們排除在功能表格之外。Zen 匯入的內容來自其發行說明和原始碼。清單反映了一些 Arc 用戶想要的功能，例如遷移 Arc 工作區，因此這些評級與我們 Chrome 頁面上的評級不同。影片檢查僅涵蓋 Mac。Brave 不支援 Arc 工作區一項來自 1.101.67 版本 Mac 匯入程式碼。表格中有兩列讓 Arc 得零分。我們無法確認 Netflix 播放，而且從 Arc 匯入工作區僅適用於你要切換過去的瀏覽器。"
+      "h": "2f92fb2c15e8",
+      "t": "最後更新於 2026 年 12 月。功能表格涵蓋 Arc、Zen 和 Brave。其答案來自開發商的網站、文件、發行說明和公開程式碼，也來自關於 Arc 的已發布報告。我們於 2026 年 12 月 23 日自行在 Brave 1.101.68 中測試了舊分頁、連結預覽，以及在選定的工作區中開啟連結。我們於 2026 年 12 月 23 日自行在 Zen 1.27.1b 中嘗試了 Zen 的 Glance：Shift 點擊會在頁面上方開啟我們的測試連結。Zen 的工作區路由規則來自其 1.28b 發行說明。12月27日，我們也在 Mac 上用 Zen 1.28b（比我們評測的 1.27.1b 更新的版本）與 Brave 1.101.68 播放了公開的 Widevine 測試影片。關於 Arc 關閉的一切資訊來自其開發商的網站，是在它關閉當天閱讀的。由於 Arc 已經關閉，我們無法使用 Arc，也無法嘗試匯入到 Zen。由於我們無法在 Arc 中檢查書籤和跨電腦同步，我們將它們排除在功能表格之外。Zen 匯入的內容來自其發行說明和原始碼。清單反映了一些 Arc 用戶想要的功能，例如遷移 Arc 工作區，因此這些評級與我們 Chrome 頁面上的評級不同。影片檢查僅涵蓋 Mac。Brave 不支援 Arc 工作區一項來自 1.101.67 版本 Mac 匯入程式碼。我們也開啟了 Zen 1.28b 與 Brave 1.101.68 的匯入視窗。表格中有兩列讓 Arc 得零分。我們無法確認 Netflix 播放，而且從 Arc 匯入工作區僅適用於你要切換過去的瀏覽器。"
     },
     "cmp:arc:row:a-space-for-each-project.note": {
       "h": "7954db48262c",
@@ -529,12 +529,12 @@
       "t": "Zen：也稱為 Boosts。Brave：需搭配擴充功能。"
     },
     "cmp:arc:row:netflix-and-other-protected-video.note": {
-      "h": "1edc140b62c9",
-      "t": "兩部公開的 Widevine 測試影片在 Mac 上的 Zen 1.28b 中播放成功。我們沒有測試 Netflix。Brave 表示它會在安裝 Netflix 用於受保護影片的 Widevine 元件之前先詢問。我們能讀到的頁面沒有說明 Arc 是否播放了 Netflix 和其他受保護影片，而且 Arc 已無法再試用。"
+      "h": "85b5d3b5660e",
+      "t": "一部受保護的測試影片在 Mac 上的 Zen 1.28b 與 Brave 1.101.68 中可以播放。Brave 需要先開啟 Widevine。我們沒有試用 Netflix 本身。Zen 曾表示 1.27.1b 無法播放受保護影片。Arc 無法測試：在 Mac 上全新安裝 Arc 1.178.2 後只顯示告別訊息，沒有任何登入方式。"
     },
     "cmp:arc:row:your-arc-spaces-imported.note": {
-      "h": "d3ef42d8b295",
-      "t": "Brave 的程式碼列出了 Mac 匯入工具會帶入的項目，其中沒有 Arc spaces。Arc：這裡談的是離開 Arc，因此不適用。"
+      "h": "486d4bfa5dbb",
+      "t": "在 Mac 上，Zen 1.28b 將 Arc 列為匯入來源，包含工作區與釘選分頁。Brave 1.101.68 只提供 Google Chrome 與書籤檔案。由於全新安裝的 Arc 無法登入，我們無法搬移真實的工作區。Arc：這裡談的是離開 Arc，因此不適用。"
     },
     "cmp:arc:fb[0].love": {
       "h": "bd22666ddc63",
@@ -807,6 +807,14 @@
     "alt:arc:app:zen.slides[1].clip.alt": {
       "h": "b1180a643652",
       "t": "Zen 向下捲動一篇關於行道樹的文章，來到溫度圖表，然後再向上捲回頂端。"
+    },
+    "cmp:arc:row:netflix-and-other-protected-video.reasons.why[0]": {
+      "h": "7929e3e4a0a5",
+      "t": "已停運；新安裝無法進入"
+    },
+    "cmp:arc:row:your-arc-spaces-imported.reasons.why[0]": {
+      "h": "b3a763fd224a",
+      "t": "不適用於 Arc"
     }
   }
 }

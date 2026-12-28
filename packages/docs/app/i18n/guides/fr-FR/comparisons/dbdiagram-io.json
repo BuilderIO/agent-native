@@ -529,8 +529,8 @@
       "t": "Un agent peut modifier votre fichier dbdiagram.io et mettre à jour le diagramme gratuitement. La connexion payante de drawDB permet à un agent de lire vos diagrammes, mais pas de les modifier. ChartDB n'a aucune connexion pour les agents de codage dans son code open source."
     },
     "cmp:dbdiagram-io:row:self-host.note": {
-      "h": "edbef0aef911",
-      "t": "Vous pouvez lancer drawDB sur votre propre serveur avec Docker, sans ses fonctionnalités payantes. Nous n’avons pas pu confirmer si vous pouvez héberger dbdiagram.io vous-même, car le code public que nous avons trouvé ne couvre que les outils DBML. Vous pouvez aussi lancer ChartDB sur votre propre serveur avec Docker."
+      "h": "83f9caa75498",
+      "t": "Vous pouvez exécuter drawDB sur votre propre serveur avec Docker, sans ses fonctions payantes. La page des tarifs de dbdiagram.io propose l’auto-hébergement sur demande pour dbdocs, son outil de documentation, et n’en indique aucun pour dbdiagram.io. ChartDB s’exécute aussi sur votre serveur avec Docker."
     },
     "cmp:dbdiagram-io:row:no-account.note": {
       "h": "141d43d09b0a",

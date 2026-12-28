@@ -297,8 +297,12 @@ export const pitchAlternatives: AlternativesGuide = {
           app: "DeckCraft",
           cells: [
             { status: "partial", text: "12 of 19 passed" },
-            { status: "unknown", text: "Not tried" },
-            "Of 19 PowerPoint files, **12 looked right in DeckCraft and back in PowerPoint** with our edit intact. We haven’t tried a deck exported from Pitch.",
+            {
+              status: "partial",
+              text: "Needs a paid Pitch plan",
+              source: "https://pitch.com/pricing",
+            },
+            "Of 19 PowerPoint files, **12 looked right in DeckCraft and back in PowerPoint** with our edit intact. Pitch exports PowerPoint only on paid plans (the free plan exports a PDF with Pitch branding), and we haven’t tried one.",
           ],
         },
         {

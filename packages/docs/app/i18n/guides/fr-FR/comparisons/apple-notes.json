@@ -301,12 +301,12 @@
       "t": "Aucune des 20 notes testées n’a été importée correctement et **AFFiNE n’a créé aucun document pour l’une d’elles**."
     },
     "alt:apple-notes:compat.table.row[1].c[0]": {
-      "h": "b2adb9b14518",
-      "t": "Aucune importation directe trouvée"
+      "h": "4674a8b5827f",
+      "t": "Uniquement le ZIP de Memos"
     },
     "alt:apple-notes:compat.table.row[1].c[1]": {
-      "h": "3376bd93b5d9",
-      "t": "Pas essayé"
+      "h": "075ad3b15e0d",
+      "t": "Aucun export vers Apple Notes trouvé"
     },
     "alt:apple-notes:compat.table.row[1].c[2]": {
       "h": "c2f1a10099c3",

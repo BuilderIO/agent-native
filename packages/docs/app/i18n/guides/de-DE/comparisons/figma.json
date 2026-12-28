@@ -477,8 +477,8 @@
       "t": "Kein Speichern als Figma-Datei"
     },
     "alt:figma:compat.table.row[2].c[1]": {
-      "h": "7fe07e5c9efd",
-      "t": "Screen-Links, ungetestet"
+      "h": "fced4aeeb424",
+      "t": "Bildschirmverknüpfungen funktionieren nicht"
     },
     "alt:figma:compat.table.row[2].c[2]": {
       "h": "ad99e2d3039d",
@@ -825,8 +825,8 @@
       "t": "Nur das Ansehen · Drei Durchläufe auf einem Mac · 27. Dezember 2026"
     },
     "cmp:figma:add[0].summary": {
-      "h": "7bb0a12614ee",
-      "t": "FigCraft öffnete dasselbe 59-seitige Design in 1.92 Sekunden gegenüber Figmas 4.80. Figma lief ohne Anmeldung in seiner Online-Community-Vorschau, sodass das Öffnen die Wartezeit im Netzwerk einschloss. FigCraft lief auf dem Test-Mac selbst. Die Note bezieht sich nur auf das Ansehen."
+      "h": "5413790fe7c0",
+      "t": "FigCraft öffnete dasselbe 59-seitige Design in 1.92 Sekunden gegenüber Figmas 4.80. Figma lief ohne Anmeldung in seiner Online-Community-Vorschau, sodass das Öffnen die Wartezeit im Netzwerk einschloss. FigCraft lief auf dem Test-Mac selbst. Die Note bezieht sich nur auf das Ansehen.\n\nBearbeiten mit Anmeldung, ohne Note: Auf einem Mac mini mit M2 Pro war Figma schneller, als ein Frame siebenmal per Tastatur verschoben wurde (2,71 Sekunden gegenüber 4,96 bei FigCraft). Siebenmal Zoomen lag gleichauf (2,36 und 2,43 Sekunden). FigCraft öffnete ein gespeichertes Design in 0,66 Sekunden, Figma in 2,41 – auch weil die Datei auf dem Mac lag und der Editor schon geladen war, während Figma aus der Cloud lud."
     },
     "cmp:figma:add[0].method": {
       "h": "7cf2d4129ffa",

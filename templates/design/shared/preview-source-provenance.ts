@@ -6,6 +6,7 @@ import {
   MAX_CACHED_CONTENT_CHARS,
   memoizeByContent,
 } from "./memoize-by-content";
+import { OVERVIEW_SOURCE_LIMIT } from "./overview-budgets";
 import { sourceContentHash } from "./source-workspace";
 
 export interface SourceDocumentProvenance {
@@ -86,7 +87,7 @@ export function sourceDocumentProvenanceFromTree(
 }
 
 export const createSourceDocumentProvenance = memoizeByContent(
-  96,
+  OVERVIEW_SOURCE_LIMIT,
   (content: string) =>
     sourceDocumentProvenanceFromTree(parse(content), content),
   (previousContent, previous, content) =>

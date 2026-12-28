@@ -141,12 +141,12 @@
       "t": "**Open Slide 无法导入 PowerPoint 演示文稿。**把文件拖进去只会下载一份副本，并不会添加任何幻灯片，所以请做好重建现有幻灯片的准备。"
     },
     "rev:openslide:compat.table.row[1].c[0]": {
-      "h": "c76bf4bbddee",
-      "t": "文字和形状仍可编辑"
+      "h": "530d8345da7d",
+      "t": "表格会拆成多个框"
     },
     "rev:openslide:compat.table.row[1].c[1]": {
-      "h": "4f2c2ba8d683",
-      "t": "**文字仍然可以编辑。** Agent-Native 版本中三张幻灯片里的九个文本框，在 PowerPoint for Mac 中都保持可编辑。而在终端版本导出的另一份演示文稿里，表格变成了独立的文本框。"
+      "h": "d654d5b27967",
+      "t": "**文字和形状仍可编辑，但表格和图表不行。** 我们的六页幻灯片在 PowerPoint for Mac 16.118 中打开，没有修复提示，演讲者备注也在。表格变成了分开的框和线，图表变成图片，Mac 上没有的标题字体显示为普通字体。我们没有测试动画。"
     },
     "rev:openslide:story:agent.heading": {
       "h": "30bb2b0d3bce",

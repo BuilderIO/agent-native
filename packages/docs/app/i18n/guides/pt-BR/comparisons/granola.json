@@ -458,8 +458,8 @@
       "t": "Meetily e Yogurt baixam um modelo que o escreve para você. Para o Anarlog você configura um programa separado como o Ollama ou o LM Studio, ou usa o Apple Intelligence em um Mac suportado. Os resumos do Granola são escritos online."
     },
     "cmp:granola:row:fix-transcript.note": {
-      "h": "f5d630d2e94f",
-      "t": "No Anarlog, pare a gravação e escolha o lápis acima da transcrição. A nossa correção e o nome do Jon continuaram lá após uma reinicialização. Não encontramos um jeito de fazer isso no Yogurt ou no Meetily, cujos usuários pedem isso desde March 2026. A página de ajuda do Granola diz que você pode copiar ou apagar partes de uma transcrição, mas não menciona mudar uma palavra."
+      "h": "6946361e504a",
+      "t": "No Anarlog, pare a gravação e escolha o lápis acima da transcrição. A nossa correção e o nome do Jon continuaram lá após uma reinicialização. Não encontramos um jeito de fazer isso no Yogurt ou no Meetily, cujos usuários pedem isso desde March 2026. No Granola para Mac 7.971.5, digitar sobre uma palavra selecionada não a alterou, e não encontramos nenhum controle para editar a transcrição."
     },
     "cmp:granola:row:edit-summary.note": {
       "h": "2e070d07d584",

@@ -69,8 +69,8 @@
       "t": "**También puedes usar uBlock Origin completo.** Chrome ya no lo ejecuta, mientras que Brave conserva su propia copia en los ajustes de extensiones para ofrecer un control más preciso, además de Chrome Web Store."
     },
     "rev:brave:v.good[2]": {
-      "h": "c805999c46a0",
-      "t": "**Puedes importar tus marcadores.** Brave afirma que los importa desde Chrome. Mantén los dos navegadores mientras compruebas los sitios que necesitas."
+      "h": "9ee943956e14",
+      "t": "**Puedes llevarte tus marcadores.** Los nuestros llegaron desde Chrome con sus carpetas. Conserva ambos navegadores mientras revisas los sitios que necesitas."
     },
     "rev:brave:v.good[3]": {
       "h": "1a8ddc064137",
@@ -109,8 +109,8 @@
       "t": "Última actualización: diciembre de 2026. Comparamos Brave 1.101.67 y Google Chrome 159.0.8154.113 para Mac usando la documentación y las notas de las versiones de los navegadores."
     },
     "rev:brave:method[1][0]": {
-      "h": "15e4a92ca173",
-      "t": "Nuestras respuestas sobre cómo importar marcadores, sincronizar dispositivos y bloquear anuncios proceden de Brave. No verificamos la reproducción con una cuenta de Netflix."
+      "h": "20276a40de93",
+      "t": "Probamos la importación de marcadores con datos inventados de Chrome. Las respuestas sobre sincronizar dispositivos y bloquear anuncios proceden de Brave. Reprodujimos un vídeo de prueba protegido en Brave 1.101.68 en un Mac, pero no probamos Netflix."
     },
     "rev:brave:method[2][0]": {
       "h": "36e091155fba",
@@ -169,8 +169,8 @@
       "t": "El código de Brave los importa"
     },
     "rev:brave:compat.table.row[0].c[1]": {
-      "h": "9dd9086ef9c6",
-      "t": "**Brave afirma que importa los marcadores de Chrome.** No probamos a importarlos."
+      "h": "96767188e3ba",
+      "t": "**Brave importa los marcadores de Chrome.** Nuestros tres marcadores de prueba llegaron con sus carpetas."
     },
     "rev:brave:compat.table.row[1].c[0]": {
       "h": "4e27a1114fe0",
@@ -365,8 +365,8 @@
       "t": "¿Funciona Netflix?"
     },
     "rev:brave:qa[4][1]": {
-      "h": "eaf0ef88b43f",
-      "t": "**Brave te pide que instales Widevine para ver vídeos protegidos.** No probamos la reproducción con una cuenta de Netflix."
+      "h": "b283f0e04a0c",
+      "t": "**Activa Widevine para el vídeo protegido.** Después de hacerlo, un vídeo de prueba protegido se reprodujo en Brave 1.101.68 en un Mac. No probamos Netflix."
     },
     "rev:brave:qa[4][2]": {
       "h": "49309385a3e5",
@@ -477,8 +477,8 @@
       "t": "Chrome tiene Gemini. Brave tiene Leo."
     },
     "rev:brave:note:netflix-and-other-protected-video": {
-      "h": "7e1040821a9f",
-      "t": "Pide instalar Widevine para reproducir vídeos protegidos, como los de Netflix (documentado; no probado con una cuenta de Netflix)."
+      "h": "ea14a55d0a8d",
+      "t": "Un vídeo de prueba protegido se reprodujo en Brave 1.101.68 en un Mac después de activar Widevine. No probamos Netflix."
     },
     "rev:brave:note:sync-between-computers": {
       "h": "65b6ed1294a4",

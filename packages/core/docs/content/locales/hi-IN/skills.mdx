@@ -1,80 +1,67 @@
 ---
-title: "अपने कोडिंग एजेंट से ओपन सोर्स ऐप अपने हिसाब से बदलें"
-description: "Agent-Native स्किल इंस्टॉल करें ताकि आप अपने कोडिंग एजेंट से ओपन सोर्स ऐप की अपनी प्रति में मॉड खोजने, जोड़ने और हटाने को कह सकें।"
+title: "अपने कोडिंग एजेंट से ओपन सोर्स ऐप में Mod लगाएँ"
+description: "ओपन सोर्स ऐप की अपनी कॉपी में Mods खोजने, जोड़ने और हटाने के लिए Agent-Native Skills इंस्टॉल करें।"
+search: "skills, an-mod, install skills"
 ---
 
-# अपने कोडिंग एजेंट से ओपन सोर्स ऐप अपने हिसाब से बदलें {#skills-for-your-coding-agent}
+# अपने कोडिंग एजेंट से ओपन सोर्स ऐप में Mod लगाएँ {#skills-for-your-coding-agent}
 
-Agent-Native स्किल आपके कोडिंग एजेंट को [मॉड](/apps/mods/) खोजना, उन्हें ऐप की आपकी प्रति पर लागू करना और उसे आपके लिए खोलना सिखाती हैं। उदाहरण के लिए, **Paste table** से आप स्प्रेडशीट के सेल Excalidraw में पेस्ट कर सकते हैं और कैनवस पर उन्हें संपादित कर सकते हैं।
+Agent-Native Skills आपके कोडिंग एजेंट को [Mod](/apps/mods/) खोजना, उसे ऐप की आपकी कॉपी में जोड़ना और खोलना सिखाती हैं। ये Claude Code, Codex, OpenCode, Antigravity और [दूसरे एजेंट](https://github.com/vercel-labs/skills#supported-agents) के साथ काम करती हैं।
 
-## स्किल इंस्टॉल करें {#skills}
+<Video
+  src="/store-preview/mods/excalidraw-paste-table.mp4"
+  alt="स्प्रेडशीट के सेल ओरेगन तट की यात्रा वाले Excalidraw बोर्ड पर टेबल के रूप में पेस्ट हो रहे हैं।"
+  autoplay
+  loop
+/>
 
-आपको [Node.js](https://nodejs.org/) 22.18 या बाद का संस्करण और [Git](https://git-scm.com/) चाहिए होगा, जिसमें आपका नाम और ईमेल सेट हो। जिस फ़ोल्डर में आप अपने एजेंट का इस्तेमाल करते हैं, उसमें यह चलाएँ:
+## 1. Skills इंस्टॉल करें {#skills}
+
+जिस फ़ोल्डर में आप एजेंट इस्तेमाल करते हैं, वहाँ चलाएँ:
 
 ```bash
-npx an-mod@latest skills install
+npx an-mod skills install
 ```
 
-**Space** से अपना एजेंट चुनें और **Enter** से पुष्टि करें। इंस्टॉलर OpenCode, Antigravity, Claude Code, Codex और [दूसरे एजेंट](https://github.com/vercel-labs/skills#supported-agents) का समर्थन करता है। इस फ़ोल्डर में पाँच स्किल इंस्टॉल करने के लिए **Project** चुनें। आप **find-skills** छोड़ सकते हैं।
+**Space** से अपना एजेंट चुनें, **Enter** दबाएँ और **Project** चुनें। [Node.js](https://nodejs.org/) 22.18 या नया और नाम व ईमेल सेट किया हुआ [Git](https://git-scm.com/) चाहिए।
 
-## Paste table आज़माएँ {#try-paste-table}
+## 2. Mod माँगें {#ask-for-a-mod}
 
-उसी फ़ोल्डर में नई चैट शुरू करें और अपने एजेंट से कहें:
+उसी फ़ोल्डर में नई चैट शुरू करें और लिखें:
 
 ```text
-Use the an-mod skill to run Excalidraw with excalidraw-paste-table.
-Tell me where my copy is and how to stop it.
+/an-mod excalidraw excalidraw-paste-table
 ```
 
-अगर आपका एजेंट पूछे कि Excalidraw कहाँ चलाना है, तो नई प्रति चुनें। फिर वह मॉड जोड़कर आपकी प्रति खोल देता है।
+अगर आपका एजेंट स्लैश कमांड नहीं लेता, तो कहें: "an-mod skill से excalidraw-paste-table के साथ Excalidraw चलाओ।"
 
-नीचे की दोनों पंक्तियाँ कॉपी करें, उन्हें कैनवस पर पेस्ट करें और **Table** चुनें। किसी सेल को संपादित करने के लिए उस पर डबल-क्लिक करें और फिर **Enter** दबाएँ।
+## 3. आज़माएँ {#try-it}
+
+किसी स्प्रेडशीट के सेल या ये पंक्तियाँ कॉपी करें। उन्हें कैनवास पर पेस्ट करें और **Table** चुनें।
 
 ```text
-Name,Team
-Lee,Blue
+Day,Stop,Plan
+Sat,Cannon Beach,Sunset walk
+Sun,Newport,Crab lunch
 ```
 
-कुछ और आज़माने के लिए एजेंट को किसी ऐप का नाम बताकर उसके लिए मॉड खोजने को कहें। अपने एजेंट को बताएँ कि कौन सा मॉड जोड़ना है।
+## आप और क्या माँग सकते हैं {#other-skills}
 
-## अपनी प्रति दोबारा खोलें {#open-your-copy-again}
+| एजेंट से कहें                         | Skill            |
+| ------------------------------------- | ---------------- |
+| किसी ऐप के Mods खोजे                  | `an-mod-search`  |
+| Mod जोड़े या हटाए                     | `an-mod-add`     |
+| ऐप की कॉपी तैयार करे                  | `an-install`     |
+| आपके बदलाव को Mod के रूप में साझा करे | `an-mod-publish` |
 
-काम पूरा होने पर एजेंट से Excalidraw रोकने को कहें। बाद में इसका इस्तेमाल करने के लिए उसी फ़ोल्डर में चैट शुरू करें और यह संदेश भेजें।
+Skills हटाने के लिए उसी फ़ोल्डर में चलाएँ:
 
-```text
-Open my copy of Excalidraw with npx an-mod@latest open excalidraw.
-Tell me the address if my browser doesn't open.
+```bash
+npx skills remove an-mod an-install an-mod-search an-mod-add an-mod-publish
 ```
 
-Mac पर आप [Dock में एक आइकन](/docs/mod-cli-install/#dock) जोड़ने को भी कह सकते हैं।
+## अगर कुछ गड़बड़ हो {#if-something-goes-wrong}
 
-## बदलाव वापस लें {#undo-the-change}
-
-`an-mod-add` स्किल मॉड जोड़ भी सकता है और हटा भी सकता है। ऐप बना रहता है।
-
-```text
-Stop my copy of Excalidraw. Use an-mod-add to remove only
-excalidraw-paste-table from it. Reopen it and check it's gone.
-```
-
-### सब कुछ हटाएँ {#remove-everything}
-
-1. एजेंट से Excalidraw रोकने और आपकी प्रति मिटाने को कहें। इससे उसके कोड में आपके किए बदलाव भी मिट जाएँगे।
-2. प्रोजेक्ट के स्किल फ़ोल्डर (उदाहरण के लिए, `.agents/skills/` या `.claude/skills/`) से `an-mod`, `an-install`, `an-mod-search`, `an-mod-add` और `an-mod-publish` फ़ोल्डर मिटाएँ।
-
-## दूसरे स्किल {#other-skills}
-
-एजेंट को इन स्किल के नाम बताकर इनका इस्तेमाल करने को कहें।
-
-- [`an-install`](/docs/mod-cli-install/) ऐप की ऐसी प्रति तैयार करता है जिसे आप संपादित कर सकते हैं।
-- [`an-mod-search`](/docs/mod-cli-stack/#target) आपके ऐप के लिए मॉड खोजता है।
-- [`an-mod-add`](/docs/mod-cli-stack/#stack) मौजूदा प्रति में मॉड जोड़ता है या उससे मॉड हटाता है।
-- [`an-mod-publish`](/docs/mod-cli-publish/) आपके बदलावों का मॉड पैकेज बनाता है। यह स्किल एजेंट को कुछ भी अपलोड करने से पहले आपसे पूछने का निर्देश देता है।
-
-## अगर कोई समस्या आए {#if-something-goes-wrong}
-
-- `command not found: npx` [Node.js](https://nodejs.org/) इंस्टॉल करें। इसमें npx शामिल है। फिर टर्मिनल दोबारा खोलें।
-- `Multiple installs of excalidraw` एजेंट से सभी प्रतियों और उनके फ़ोल्डर की सूची दिखाने को कहें। उसे बताएँ कि कौन सी प्रति इस्तेमाल करनी है।
-- अगर एजेंट स्किल को नहीं पहचानता, तो उसी फ़ोल्डर में नई चैट शुरू करें जहाँ आपने उसे इंस्टॉल किया था।
-- अगर ऐप शुरू हो जाए लेकिन दिखाई न दे, तो एजेंट से उसका स्थानीय पता पूछें और उसे ब्राउज़र में खोलें।
-- अगर मॉड नहीं जुड़ता, तो एजेंट से पूछें कि क्या विफल हुआ और क्या आपकी प्रति में कोई बदलाव हुआ। आप [खुद भी कमांड चला सकते हैं](/docs/mod-cli/)।
+- `command not found: npx`: [Node.js](https://nodejs.org/) इंस्टॉल करें, फिर टर्मिनल दोबारा खोलें।
+- Skill पहचानी न जाए: जिस फ़ोल्डर में इंस्टॉल की थी, वहाँ नई चैट शुरू करें।
+- Mod न जुड़े: पूछें कि क्या विफल हुआ, या [कमांड खुद चलाएँ](/docs/mod-cli/)।

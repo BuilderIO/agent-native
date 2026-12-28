@@ -95,7 +95,7 @@ jobs:
             exit 1
           fi
           pnpm --filter @agent-native/core exec vitest run --dir src "${core_test_files[@]}" \
-            --reporter=default --reporter=json --outputFile.json=vitest-timings.json \
+            --reporter=default --reporter="$GITHUB_WORKSPACE/scripts/ci-test-timings.ts" \
             --exclude "**/*.db.test.ts" \
             --exclude "**/*.integration.spec.ts" \
             --exclude "**/*.integration.test.ts" \
@@ -111,8 +111,8 @@ jobs:
       - name: Run package fast tests for lane
         if: matrix.filters != ''
         run: >-
-          pnpm -r --no-bail --workspace-concurrency=1 ${{ matrix.filters }} run test
-          --reporter=default --reporter=json --outputFile.json=vitest-timings.json
+          pnpm -r --no-bail --workspace-concurrency=1 ${{ matrix.filters }} run --report-summary test
+          --reporter=default --reporter="$GITHUB_WORKSPACE/scripts/ci-test-timings.ts"
           --exclude "**/*.db.test.ts"
           --exclude "**/*.integration.spec.ts"
           --exclude "**/*.integration.test.ts"
@@ -158,7 +158,7 @@ jobs:
             fi
             echo "::group::$name ($shard)"
             pnpm --filter "$name" run test "${shard_files[@]}" \
-              --reporter=default --reporter=json "--outputFile.json=vitest-timings-$i.json" \
+              --reporter=default --reporter="$GITHUB_WORKSPACE/scripts/ci-test-timings.ts" \
               "${excludes[@]}" || status=1
             echo "::endgroup::"
           done

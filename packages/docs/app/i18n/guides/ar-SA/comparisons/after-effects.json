@@ -121,16 +121,16 @@
       "t": "يعرض EffectCraft حركة Signal Sweep مع فتح مخطط السرعة ومقابض السرعة أسفل المخطط الزمني"
     },
     "alt:after-effects:app:effectcraft.slides[1].alt": {
+      "h": "03702415ce75",
+      "t": "فيلم عن شمال النرويج القطبي مفتوح في EffectCraft. تظهر كلمات شمال النرويج القطبي حرفًا بحرف فوق نهر ثلجي، ثم يظهر سطر أصغر بخفوت في الأسفل، وبعد ذلك يعود مؤشر التشغيل إلى البداية."
+    },
+    "alt:after-effects:app:effectcraft.slides[2].alt": {
       "h": "1a49896fd5d2",
       "t": "EffectCraft مع عنوان المقدمة الخاص به. يؤدي سحب مؤشر التشغيل إلى الأمام إلى ظهور الحروف والحلقات والشعار النصي، ثم يبيّن سحبه إلى الخلف أنها ما زالت تظهر."
     },
-    "alt:after-effects:app:effectcraft.slides[2].alt": {
-      "h": "95daf58e058b",
-      "t": "عرض المخطط في EffectCraft أسفل المخطط الزمني، مع مقابض السرعة على منحنى."
-    },
     "alt:after-effects:app:effectcraft.slides[2].clip.alt": {
-      "h": "95daf58e058b",
-      "t": "عرض المخطط في EffectCraft أسفل المخطط الزمني، مع مقابض السرعة على منحنى."
+      "h": "1a49896fd5d2",
+      "t": "EffectCraft مع عنوان المقدمة الخاص به. يؤدي سحب مؤشر التشغيل إلى الأمام إلى ظهور الحروف والحلقات والشعار النصي، ثم يبيّن سحبه إلى الخلف أنها ما زالت تظهر."
     },
     "alt:after-effects:app:effectcraft.rev.intro": {
       "h": "eef72816d01b",
@@ -633,8 +633,8 @@
       "t": "تقارن درجة السرعة هذه After Effects وEffectCraft فقط. ولم يكن HyperFrames في هذا الاختبار."
     },
     "alt:after-effects:app:effectcraft.slides[1].clip.alt": {
-      "h": "1a49896fd5d2",
-      "t": "EffectCraft مع عنوان المقدمة الخاص به. يؤدي سحب مؤشر التشغيل إلى الأمام إلى ظهور الحروف والحلقات والشعار النصي، ثم يبيّن سحبه إلى الخلف أنها ما زالت تظهر."
+      "h": "03702415ce75",
+      "t": "فيلم عن شمال النرويج القطبي مفتوح في EffectCraft. تظهر كلمات شمال النرويج القطبي حرفًا بحرف فوق نهر ثلجي، ثم يظهر سطر أصغر بخفوت في الأسفل، وبعد ذلك يعود مؤشر التشغيل إلى البداية."
     },
     "alt:after-effects:app:effectcraft.slides[0].caption": {
       "h": "af17052bd769",
@@ -663,6 +663,14 @@
     "cmp:after-effects:add[0].gn[EffectCraft]": {
       "h": "8f130b80446b",
       "t": "تأتي درجة التصيير هذه منفصلة عن اختبار Mac مقابل After Effects."
+    },
+    "alt:after-effects:app:effectcraft.slides[3].alt": {
+      "h": "95daf58e058b",
+      "t": "عرض المخطط في EffectCraft أسفل المخطط الزمني، مع مقابض السرعة على منحنى."
+    },
+    "alt:after-effects:app:effectcraft.slides[3].clip.alt": {
+      "h": "95daf58e058b",
+      "t": "عرض المخطط في EffectCraft أسفل المخطط الزمني، مع مقابض السرعة على منحنى."
     }
   }
 }

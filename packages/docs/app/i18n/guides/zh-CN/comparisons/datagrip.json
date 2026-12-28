@@ -189,8 +189,8 @@
       "t": "**免费比较只到结构为止。** Community 可以列出 schema 差异。比较两张整表的数据需要 Enterprise 或 Ultimate。"
     },
     "alt:datagrip:app:dbeaver.rev.bad[2]": {
-      "h": "80d39491d224",
-      "t": "**重命名会留下一堆已保存的 SQL。** DataGrip 在你重命名前会列出使用某列的查询。我们在 DBeaver 里没有找到等价的列表。"
+      "h": "dc95d02470b8",
+      "t": "**重命名不会更新已保存的 SQL。** DataGrip 会在重命名前列出使用该列的查询。在我们的 SQLite 测试中，DBeaver 26.3.1 没有显示这样的列表。"
     },
     "alt:datagrip:app:dbeaver.rev.q[0].text": {
       "h": "2175fe278c1e",
@@ -425,16 +425,16 @@
       "t": "对于连接，请导入 DataGrip 项目文件夹，并**单独提供密码和 SSH 密钥**。生成与架构匹配的脚本或比较整张表需要 Enterprise 或 Ultimate 套餐。"
     },
     "alt:datagrip:compat.table.row[2].c[0]": {
-      "h": "8c3e12edb678",
-      "t": "SQL 文件能打开；连接未知"
+      "h": "f02a9ee342da",
+      "t": "可打开 SQL 文件；不能导入连接"
     },
     "alt:datagrip:compat.table.row[2].c[1]": {
       "h": "8f19e9cb65d3",
       "t": "比较是 Premium"
     },
     "alt:datagrip:compat.table.row[2].c[2]": {
-      "h": "ab3c65b66ab1",
-      "t": "我们还没有检查 DbGate 能否导入 DataGrip 连接。请准备好服务器地址、用户名和密码。"
+      "h": "96f91651caaa",
+      "t": "DbGate 未列出 DataGrip 导入。请备好服务器地址、用户名和密码。"
     },
     "orig:datagrip:plans": {
       "h": "cab65bc1a2f0",

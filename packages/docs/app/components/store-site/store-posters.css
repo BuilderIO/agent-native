@@ -5,16 +5,15 @@
   color: var(--b-text-primary);
 }
 
-/* The Featured card: the picture beside the text when there is room. */
+/* The Featured card: one surface, with the picture beside the text when there is room. */
 .store-hero {
   display: flex;
   height: 100%;
   flex-direction: column;
-  gap: 12px;
+  border-radius: 1rem;
 }
-.store-hero-picture,
-.store-hero-text {
-  border-radius: 14px;
+.store-hero-picture {
+  border-radius: 1rem 1rem 0 0;
 }
 .store-hero-text {
   justify-content: center;
@@ -24,10 +23,12 @@
   .store-hero {
     flex-direction: row-reverse;
     align-items: stretch;
+    padding: 12px;
   }
   .store-hero-picture {
     align-self: center;
     width: 62%;
+    border-radius: 8px;
   }
   .store-hero-text {
     min-width: 0;
@@ -57,5 +58,31 @@
   }
   .store-defer-small {
     contain-intrinsic-size: auto 480px;
+  }
+}
+
+.store-review-list .store-hero {
+  margin-bottom: 8px;
+}
+@container (width >= 480px) {
+  .store-review-list .store-hero-picture {
+    width: 44%;
+  }
+}
+.store-review-list .group:has(.store-review-row) + .group {
+  border-top: 1px solid var(--b-border-subtle);
+  border-radius: 0;
+}
+@container (width < 600px) {
+  .store-review-row > div:first-child {
+    align-items: start;
+    gap: 12px;
+  }
+  .store-review-row > div:first-child > img {
+    width: 36px !important;
+    height: 36px !important;
+  }
+  .store-review-row [data-card-action] {
+    display: none;
   }
 }

@@ -53,7 +53,7 @@ function currentCommercialRelease(record?: Releases) {
   const date = record?.commercialRelease;
   return Boolean(
     date &&
-    record?.source &&
+    record.source &&
     !record.discontinued &&
     /^\d{4}-\d{2}-\d{2}$/.test(date) &&
     date <= "2026-12-27",
@@ -304,9 +304,11 @@ export function developmentMarkdown(
         item.releases?.secondSource
           ? `[Second source](${item.releases.secondSource})`
           : undefined,
-        item.score === null
-          ? undefined
-          : `${letterGrade(item.score)} (${display(item.score)})`,
+        item.releases?.discontinued
+          ? gradeStatusLabel("No longer available")
+          : item.score === null
+            ? undefined
+            : `${letterGrade(item.score)} (${display(item.score)})`,
         releaseSummary(item, reasons),
         item.score === null && reasons?.has(item.name)
           ? undefined

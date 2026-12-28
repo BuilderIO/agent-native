@@ -40,12 +40,6 @@ type NavGroupConfig = {
 const APPS_ITEMS: NavItemConfig[] = [
   { id: "desktop", labelKey: "gettingStarted", slug: "desktop" },
   { id: "mods", labelKey: "mods", slug: "mods" },
-  { id: "mod-your-app", labelKey: "modYourApp", slug: "mod-your-app" },
-  {
-    id: "custom-frontends",
-    labelKey: "customFrontend",
-    slug: "custom-frontends",
-  },
 ];
 
 const SKILLS_ITEMS: NavItemConfig[] = [
@@ -56,11 +50,10 @@ const SKILLS_ITEMS: NavItemConfig[] = [
     children: [
       { id: "mod-cli", labelKey: "modStart", slug: "mod-cli" },
       {
-        id: "mod-cli-install",
-        labelKey: "modInstall",
-        slug: "mod-cli-install",
+        id: "mod-cli-manage",
+        labelKey: "modManage",
+        slug: "mod-cli-manage",
       },
-      { id: "mod-cli-stack", labelKey: "modStack", slug: "mod-cli-stack" },
       {
         id: "mod-cli-publish",
         labelKey: "modPublish",
@@ -85,6 +78,11 @@ const FRAMEWORK_ITEMS: NavItemConfig[] = [
     id: "create-with-an-agent",
     labelKey: "createWithAgent",
     slug: "create-with-an-agent",
+  },
+  {
+    id: "agent-native-vs-nextjs-remix-astro",
+    labelKey: "compareFrameworks",
+    slug: "agent-native-vs-nextjs-remix-astro",
   },
   {
     id: "what-is-agent-native",
@@ -660,7 +658,7 @@ const FRAMEWORK_GROUPS: NavGroupConfig[] = [
         labelKey: "writingAgentInstructions",
         slug: "writing-agent-instructions",
       },
-      { id: "skills-guide", labelKey: "skills", slug: "skills-guide" },
+      { id: "skills-guide", labelKey: "appSkills", slug: "skills-guide" },
       {
         id: "turn-into-app",
         labelKey: "turnIntoApp",

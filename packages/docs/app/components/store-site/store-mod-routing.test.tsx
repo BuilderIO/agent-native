@@ -392,16 +392,20 @@ it.each(published)("keeps $id focused on its own workflow", (mod) => {
 });
 
 // oracle-change: every mod of a listed app has a page. A retired app's mods don't.
-it("returns a 404 for missing slugs and retired apps' mods", () => {
+// Unknown well-formed slugs defer to community resolution after hydration,
+// where a missing listing still renders the 404.
+it("returns a 404 for malformed slugs and defers other slugs to community resolution", () => {
   const request = new Request(site + "/apps/mods/unknown/");
+  expect(loader({ request, params: { slug: "../install" } })).toMatchObject({
+    data: null,
+    init: { status: 404 },
+  });
   for (const slug of [
     "unknown",
-    "../install",
     ...mods.filter((mod) => !publicMod(mod.id)).map((mod) => mod.id),
   ]) {
-    expect(loader({ request, params: { slug } })).toMatchObject({
-      data: null,
-      init: { status: 404 },
+    expect(loader({ request, params: { slug } })).toEqual({
+      communitySlug: slug,
     });
   }
 });
@@ -491,6 +495,18 @@ it("keeps the CLI index aligned with Store labels and reachable listing URLs", (
       url: site + path,
     });
   }
+});
+
+it("offers the Smooth brush package verified in Desktop 0.2.2233", () => {
+  const id = "photocraft-smooth-brush";
+  const patch =
+    "f4ae200fd147eaca62da4aa13ad31423025f027d0e5cc1202ebd9e9de99d6600";
+  expect(commandMods).toContain(id);
+  expect(index.mods.find((mod) => mod.id === id)).toMatchObject({
+    app: "photocraft",
+    status: "source",
+    source: { id, version: 2, patch, identity: patch },
+  });
 });
 
 it("indexes each pinned source mod once and routes unlisted packages to GitHub", () => {

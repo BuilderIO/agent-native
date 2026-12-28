@@ -36,7 +36,12 @@ export function StoreModsPage() {
     setParams(next, { replace: true, preventScrollReset: true });
   }
   function modsPath(group?: string) {
-    return path("/apps/mods", group && "?category=" + group);
+    const next = new URLSearchParams();
+    const origin = params.get("origin");
+    if (origin === "community" || origin === "official")
+      next.set("origin", origin);
+    if (group) next.set("category", group);
+    return path("/apps/mods", next.size ? "?" + next.toString() : "");
   }
   const target = term ? undefined : (category?.id ?? appId);
   useLayoutEffect(() => {

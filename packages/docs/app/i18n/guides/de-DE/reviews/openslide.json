@@ -141,12 +141,12 @@
       "t": "**Open Slide kann eine PowerPoint-Präsentation nicht importieren.** Wenn man eine hineinzieht, wird nur eine Kopie heruntergeladen und keine Folien hinzugefügt. Planen Sie also, vorhandene Folien neu zu erstellen."
     },
     "rev:openslide:compat.table.row[1].c[0]": {
-      "h": "c76bf4bbddee",
-      "t": "Text und Formen bleiben bearbeitbar"
+      "h": "530d8345da7d",
+      "t": "Tabelle zerfällt in Kästen"
     },
     "rev:openslide:compat.table.row[1].c[1]": {
-      "h": "4f2c2ba8d683",
-      "t": "**Du kannst den Text weiterhin bearbeiten.** Alle neun Textfelder in drei Folien aus der Agent-Native-Version blieben in PowerPoint für Mac bearbeitbar. In einer separaten Präsentation aus der Terminal-Version wurde die Tabelle zu einzelnen Kästen."
+      "h": "d654d5b27967",
+      "t": "**Text und Formen blieben bearbeitbar, Tabelle und Diagramm nicht.** Unsere Präsentation mit sechs Folien öffnete sich in PowerPoint für Mac 16.118 ohne Reparaturwarnung, samt Sprechernotizen. Die Tabelle kam als einzelne Kästen und Linien an, das Diagramm als Bild, und eine auf dem Mac fehlende Überschriftenschrift wurde durch eine schlichte ersetzt. Animationen haben wir nicht getestet."
     },
     "rev:openslide:story:agent.heading": {
       "h": "30bb2b0d3bce",

@@ -257,12 +257,8 @@
       "t": "我能直接在模型上手绘吗？"
     },
     "rev:texturecraft:story:painting-by-hand.body": {
-      "h": "5ae344f504d9",
-      "t": "**在平面纹理上标记位置很好用，不过我们还没有测试过手绘板。** 你可以在平面纹理上涂抹，并看到笔触落在模型哪里。\n\n我们在平面纹理上画的一个标记传到了导出的颜色图和粗糙度图里。TextureCraft 还说可以直接在模型上跨接缝涂抹，不会在背面留痕。\n\n**压感支持比 Painter 的更新。** TextureCraft 的发行说明提到 Mac 和 Linux 上支持压感，但它的指南说桌面浏览器里不支持。\n\n有人说，用手写笔改变笔刷大小时很难不连带改变硬度。Adobe 的文档说明 Painter 里压感控制的是大小和流量。\n\n我们没有在任何一个应用里测试过手绘板。"
-    },
-    "rev:texturecraft:story:painting-by-hand.img[0].alt": {
-      "h": "cf92c8009750",
-      "t": "TextureCraft 中电视侧面画着红绿蜡笔花朵"
+      "h": "8d4f7e8152d0",
+      "t": "**在平面纹理上标记位置很好用，不过我们还没有测试过手绘板。** 你可以在平面纹理上涂抹，并看到笔触落在模型哪里。反过来也一样。在球体上画出的这一笔，也会出现在它的平面纹理上。\n\n我们在平面纹理上画的一个标记传到了导出的颜色图和粗糙度图里。TextureCraft 还说可以直接在模型上跨接缝涂抹，不会在背面留痕。\n\n**压感支持比 Painter 的更新。** TextureCraft 的发行说明提到 Mac 和 Linux 上支持压感，但它的指南说桌面浏览器里不支持。\n\n有人说，用手写笔改变笔刷大小时很难不连带改变硬度。Adobe 的文档说明 Painter 里压感控制的是大小和流量。\n\n我们没有在任何一个应用里测试过手绘板。"
     },
     "rev:texturecraft:story:game-textures.heading": {
       "h": "41bedfd6f5cf",
@@ -495,6 +491,10 @@
     "gr:reviews/texturecraft:TextureCraft:User feedback.st": {
       "h": "a1854e1350e4",
       "t": "报告数量不足"
+    },
+    "rev:texturecraft:story:painting-by-hand.clip.alt": {
+      "h": "2089e8acb3db",
+      "t": "TextureCraft 界面左侧是一个纯白球体，右侧是它空白的平面纹理。指针在球体上画出一条宽阔的暗红色笔触，平面纹理上也同步出现，随后该笔触被撤销。"
     }
   }
 }
