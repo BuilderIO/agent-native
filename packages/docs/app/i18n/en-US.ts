@@ -3,7 +3,7 @@ const enUS = {
     intro:
       "Which app could replace the one you use now? Compare features, file support and what you’d have to do differently.",
     linkTitle: "{{product}} alternatives",
-    hub: "Open-source alternatives",
+    hub: "Best free alternatives to popular apps",
     title: "Open-source alternatives to {{product}}",
     compareApps: "Compare the apps",
     guideTitle: "Best free {{product}} alternatives in 2027",
