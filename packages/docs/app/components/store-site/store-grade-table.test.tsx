@@ -1286,7 +1286,7 @@ it("grades feedback without a feature column and keeps the sample size", () => {
   expect(product.cells[0]?.value).toBeUndefined();
 });
 
-it("shows the available report count in an app’s grade row", () => {
+it("keeps the missing grade explanation without a count in the link", () => {
   const product = appGrades(
     app,
     "PhotoCraft",
@@ -1311,12 +1311,14 @@ it("shows the available report count in an app’s grade row", () => {
     );
     return view.container;
   };
-  // oracle-change: Feedback counts now appear alongside the grade.
+  // oracle-change: Report counts stay in the details behind the grade.
   for (const n of [9, 10]) {
     const row = feedback(n);
     expect(row.textContent).toContain("User feedback isn’t graded.");
     expect(row.querySelector("button[aria-controls]")).toBeNull();
-    expect(row.textContent).toContain(n + 10 + " reports");
+    const link = row.querySelector('a[aria-controls][href="#reports"]');
+    assert(link);
+    expect(link.textContent).not.toContain(n + 10 + " reports");
   }
 });
 
