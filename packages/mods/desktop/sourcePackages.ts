@@ -135,7 +135,7 @@ export const sourcePackages = {
   },
   "ghostty-tag-agent": {
     manifest: ghosttyTagAgent,
-    patchId: "6be8bf3ce51d715cee2c62d6580daa483c8cae755210298aebf3c381a76ac9eb",
+    patchId: "02fe1c60311f05f884c095baa951e14d8665a189263e62a3959f86a51009198d",
     previousPatchIds: [
       "baf53ede01434592c859e251c59b18e065313e3cff10930097e3c565f5388baf",
     ],

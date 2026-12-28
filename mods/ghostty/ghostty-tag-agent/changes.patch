@@ -895,12 +895,13 @@ index 8de3d82..1b6a4c5 100644
          nonisolated(unsafe) private let surface: ghostty_surface_t
 diff --git a/macos/Sources/Ghostty/TagAgent.swift b/macos/Sources/Ghostty/TagAgent.swift
 new file mode 100644
-index 0000000..5f12301
+index 0000000..03357bc
 --- /dev/null
 +++ b/macos/Sources/Ghostty/TagAgent.swift
-@@ -0,0 +1,484 @@
+@@ -0,0 +1,485 @@
 +import CoreGraphics
 +import Foundation
++import os
 +
 +/// Owned by one surface. Never retain a screen, a file, a directory or a reason.
 +struct AgentHistory {
@@ -1398,7 +1399,7 @@ index 9dd016e..6886e7e 100644
      /// Gets the contents of the pasteboard as a string following a specific set of semantics.
 diff --git a/macos/Tests/TagAgentTests.swift b/macos/Tests/TagAgentTests.swift
 new file mode 100644
-index 0000000..650903b
+index 0000000..ec1167d
 --- /dev/null
 +++ b/macos/Tests/TagAgentTests.swift
 @@ -0,0 +1,570 @@
@@ -1902,9 +1903,9 @@ index 0000000..650903b
 +            "You exceeded your current quota, please check your plan and billing details",
 +        ]
 +        for text in limits {
-+            #expect(TagAgent.isUsageLimit(Data(text.utf8), Data()), text)
-+            #expect(TagAgent.isUsageLimit(Data(), Data(text.utf8)), text)
-+            #expect(TagAgent.isUsageLimit(Data(text.uppercased().utf8), Data()), text)
++            #expect(TagAgent.isUsageLimit(Data(text.utf8), Data()), "\(text)")
++            #expect(TagAgent.isUsageLimit(Data(), Data(text.utf8)), "\(text)")
++            #expect(TagAgent.isUsageLimit(Data(text.uppercased().utf8), Data()), "\(text)")
 +        }
 +        for text in [
 +            "429 rate limit exceeded, retry shortly",

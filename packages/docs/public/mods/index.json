@@ -1533,8 +1533,8 @@
         "version": 1,
         "base": "83fb95624b0439ee660c2679b43b38c8b63769cd",
         "manifest": "f48191e8f2c37c5379fac1c5be4fa062a2934faf3ece2887d6beb10926ce870f",
-        "patch": "6be8bf3ce51d715cee2c62d6580daa483c8cae755210298aebf3c381a76ac9eb",
-        "identity": "6be8bf3ce51d715cee2c62d6580daa483c8cae755210298aebf3c381a76ac9eb"
+        "patch": "02fe1c60311f05f884c095baa951e14d8665a189263e62a3959f86a51009198d",
+        "identity": "02fe1c60311f05f884c095baa951e14d8665a189263e62a3959f86a51009198d"
       }
     },
     {
