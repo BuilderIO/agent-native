@@ -814,3 +814,159 @@ test("a marquee selection after an edit is not an undo step", async ({
     .toBe(widthBefore);
   await expect.poll(selectedLayerNames(page)).toEqual(["Box A"]);
 });
+
+const BOARD = "__board__.html";
+
+function svgMarkup(name: string, shapes = 2): string {
+  const rects = Array.from(
+    { length: shapes },
+    (_, i) =>
+      `<rect id="${name}-${i}" x="${(i % 50) * 4}" y="${Math.floor(i / 50) * 4}" width="3" height="3" fill="#16a34a"/>`,
+  );
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="200" height="120" viewBox="0 0 200 120">${rects.join("")}</svg>`;
+}
+
+async function newBlankDesign(app: App): Promise<string> {
+  const response = await app.page.request.post(
+    appPath("/_agent-native/actions/create-design"),
+    { data: { title: "e2e", projectType: "prototype" } },
+  );
+  if (!response.ok()) throw new Error(await response.text());
+  const { id } = (await response.json()) as { id: string };
+  app.adopt(id);
+  await app.page
+    .context()
+    .grantPermissions(["clipboard-read", "clipboard-write"]);
+  await openBlankDesign(app.page, id);
+  await expect
+    .poll(async () =>
+      (await app.savedRecord(id)).files.map((file) => file.filename),
+    )
+    .toEqual([BOARD]);
+  // A paste is ignored until the editor has loaded the new board file.
+  await app.settled();
+  return id;
+}
+
+async function openBlankDesign(page: Page, designId: string): Promise<void> {
+  await page.goto(appPath(`/design/${designId}`), {
+    waitUntil: "domcontentloaded",
+  });
+  await expect(
+    page.getByRole("button", { name: "Move", exact: true }),
+  ).toBeVisible();
+}
+
+/** Every pasted SVG as `name:shapes`, in the document the canvas shows. */
+function shownSvgs(page: Page): Promise<string[]> {
+  return page
+    .locator("iframe[data-design-preview-iframe]")
+    .evaluateAll((frames) =>
+      frames.flatMap((frame) =>
+        [
+          ...((frame as HTMLIFrameElement).contentDocument?.querySelectorAll(
+            'svg[data-an-primitive="pasted-svg"]',
+          ) ?? []),
+        ].map(
+          (svg) =>
+            `${/([a-z]+)-0$/.exec(svg.firstElementChild?.id ?? "")?.[1]}:${svg.childElementCount}`,
+        ),
+      ),
+    );
+}
+
+async function pasteSvg(page: Page, svg: string): Promise<void> {
+  await page.bringToFront();
+  await page.evaluate((text) => navigator.clipboard.writeText(text), svg);
+  await page.keyboard.press(`${MOD}+V`);
+}
+
+for (const { size, shapes } of [
+  { size: "small", shapes: 2 },
+  { size: "large", shapes: 1500 },
+]) {
+  test(`a ${size} SVG brought back by redo survives the next SVG paste, more undo and redo steps, and a reload`, async ({
+    app,
+    page,
+  }) => {
+    test.setTimeout(120_000);
+    const id = await newBlankDesign(app);
+    const shows = (...svgs: string[]) =>
+      expect.poll(() => shownSvgs(page), { timeout: 30_000 }).toEqual(svgs);
+    const first = `first:${shapes}`;
+
+    await pasteSvg(page, svgMarkup("first", shapes));
+    await shows(first);
+    await page.keyboard.press(UNDO);
+    await shows();
+    await page.keyboard.press(REDO);
+    await shows(first);
+
+    await page.keyboard.press("Escape");
+    await pasteSvg(page, svgMarkup("second"));
+    await shows(first, "second:2");
+    await page.keyboard.press("Escape");
+    await pasteSvg(page, svgMarkup("third", shapes));
+    await shows(first, "second:2", `third:${shapes}`);
+
+    await page.keyboard.press(UNDO);
+    await shows(first, "second:2");
+    await page.keyboard.press(UNDO);
+    await shows(first);
+    await page.keyboard.press(UNDO);
+    await shows();
+    await page.keyboard.press(REDO);
+    await shows(first);
+    await page.keyboard.press(REDO);
+    await shows(first, "second:2");
+    await page.keyboard.press("Escape");
+    await pasteSvg(page, svgMarkup("fourth"));
+    await shows(first, "second:2", "fourth:2");
+
+    await app.settled();
+    await page.reload({ waitUntil: "domcontentloaded" });
+    await shows(first, "second:2", "fourth:2");
+  });
+}
+
+test("an SVG paste keeps what another page added after this page's redo", async ({
+  app,
+  page,
+}) => {
+  test.setTimeout(120_000);
+  const id = await newBlankDesign(app);
+  const other = await page.context().newPage();
+  const bothShow = async (...svgs: string[]) => {
+    for (const tab of [page, other]) {
+      await expect
+        .poll(() => shownSvgs(tab), { timeout: 30_000 })
+        .toEqual(svgs);
+    }
+  };
+  try {
+    await pasteSvg(page, svgMarkup("first"));
+    await expect.poll(() => shownSvgs(page)).toEqual(["first:2"]);
+    await page.keyboard.press(UNDO);
+    await expect.poll(() => shownSvgs(page)).toEqual([]);
+    await page.keyboard.press(REDO);
+    await expect.poll(() => shownSvgs(page)).toEqual(["first:2"]);
+    await app.settled();
+
+    await openBlankDesign(other, id);
+    await bothShow("first:2");
+    await pasteSvg(other, svgMarkup("theirs"));
+    await bothShow("first:2", "theirs:2");
+
+    await page.bringToFront();
+    await page.keyboard.press("Escape");
+    await pasteSvg(page, svgMarkup("mine"));
+    await bothShow("first:2", "theirs:2", "mine:2");
+
+    await app.settled();
+    await page.reload({ waitUntil: "domcontentloaded" });
+    await other.reload({ waitUntil: "domcontentloaded" });
+    await bothShow("first:2", "theirs:2", "mine:2");
+  } finally {
+    await other.close();
+  }
+});
