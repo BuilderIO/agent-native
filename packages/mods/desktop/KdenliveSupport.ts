@@ -133,10 +133,10 @@ export function kdenliveEditPrompt(
   const run = (path: string) =>
     `ELECTRON_RUN_AS_NODE=1 ${quoteShell(runtime)} ${quoteShell(`${workspace}/${path}`)} PROJECT`;
   return `Help with the user's Kdenlive project. Tools are scripts under ${quoteShell(workspace)}; a folder exists only for a mod the user has turned on. Run them exactly as written here, replacing PROJECT with the project path in single quotes (write any single quote inside it as '\\''); they need no Python or developer tools.
-Ask the user to save in Kdenlive, and ask which .kdenlive file if it is not clear.
+Ask the user to save first. Both tools read the last saved .kdenlive file and leave unsaved timeline changes out of the copy. Ask which file to use if unclear.
 Cut the pauses: ${run("cut-pauses/cut_pauses.mjs")} --dry-run, then without --dry-run. Options: --min-pause, --threshold, --padding, --voice-track A1 when music plays under the voice (music is then cut at the same places).
 Vertical copy: ${run("vertical-copy/vertical_copy.mjs")}, with --focus 0..1 or --clip-focus CLIP=FOCUS to move the crop. Tell the user which clips are listed in checkByHand.
-Both write a new project beside the original. Tell the user to open it with File > Open; to undo, they reopen the original. Never edit, overwrite or delete the original, never close, quit or relaunch Kdenlive, and never claim to have changed the open window. If a script reports an error, explain it; do not edit the project by hand to get around it.`;
+When the tool returns an output path, give the exact filename and path and explain how to open the copy with File > Open. A null output means no copy was made. To undo, reopen the original. Never edit, overwrite or delete the original, never close, quit or relaunch Kdenlive, and never claim to have changed the open window. If a script reports an error, explain it; do not edit the project by hand to get around it.`;
 }
 
 const VERSION = "26.12";
