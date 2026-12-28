@@ -4689,25 +4689,36 @@ const esES = {
   gradePreview: {
     can: "Qué puede hacer {{app}}",
     releases: "{{app}} tuvo {{summary}}",
-    noReleases: "No hemos encontrado un historial de versiones público de {{app}}.",
-    tooFewMonths: "No hemos podido comprobar todos los meses del historial de versiones de {{app}}.",
+    noReleases:
+      "No hemos encontrado un historial de versiones público de {{app}}.",
+    tooFewMonths:
+      "No hemos podido comprobar todos los meses del historial de versiones de {{app}}.",
     noVersions: "No hemos encontrado notas de versión con fecha de {{app}}.",
-    noMonth: "{{app}} aún no tiene un mes completo de versiones para comprobar.",
-    fewUpdates: "{{app}} es nuevo y no hemos confirmado dos actualizaciones separadas por al menos dos semanas.",
-    changes: "Cambios en su código público cada mes, {{period}}, incluidos los automatizados. ",
+    noMonth:
+      "{{app}} aún no tiene un mes completo de versiones para comprobar.",
+    fewUpdates:
+      "{{app}} es nuevo y no hemos confirmado dos actualizaciones separadas por al menos dos semanas.",
+    changes:
+      "Cambios en su código público cada mes, {{period}}, incluidos los automatizados. ",
     scale: "Todos los gráficos de líneas usan la misma escala. ",
     line: "No afecta a la valoración.",
     oneLine: "La línea no afecta a la valoración.",
-    month: "Este recuento incluye los cambios automatizados en el código público. ",
+    month:
+      "Este recuento incluye los cambios automatizados en el código público. ",
     half: "El soporte parcial o un mod cuentan como medio.",
-    share: "Una valoración necesita 3 informes de primera mano. Menos de 10 es una muestra pequeña. Los informes mixtos cuentan como medio.",
-    noFeatures: "No hemos comprobado suficientes funciones de {{app}} para valorarlas.",
+    share:
+      "Una valoración necesita 3 informes de primera mano. Menos de 10 es una muestra pequeña. Los informes mixtos cuentan como medio.",
+    noFeatures:
+      "No hemos comprobado suficientes funciones de {{app}} para valorarlas.",
     noFiles: "{{app}} no tiene valoración de archivos.",
-    untested: "Comparamos las demás con {{app}}. No hemos probado las copias que guarda, así que no tiene una valoración propia.",
+    untested:
+      "Comparamos las demás con {{app}}. No hemos probado las copias que guarda, así que no tiene una valoración propia.",
     tested: "Lo hemos probado con archivos {{format}}.",
     noTimes: "{{app}} no tiene valoración de velocidad.",
-    separateTimes: "La valoración de velocidad de {{app}} procede de una prueba independiente.",
-    separateWith: "{{app}} se midió en una prueba independiente con {{others}}.",
+    separateTimes:
+      "La valoración de velocidad de {{app}} procede de una prueba independiente.",
+    separateWith:
+      "{{app}} se midió en una prueba independiente con {{others}}.",
     times: "Cuánto tardó cada tarea",
     faster: "Cuanto más bajo, más rápido.",
     fewReports: "Una valoración necesita 3 informes.",
@@ -4718,20 +4729,27 @@ const esES = {
     goPerformance: "Ver las pruebas de velocidad",
     goDevelopment: "Ver el desarrollo activo",
     goFeedback: "Ver qué dice la gente",
-    fileTestPhotoshop: "{{passed}} de {{total}} plantillas publicadas se veían bien en la aplicación y también en Photoshop después de guardarlas.",
-    fileTestVsCode: "{{passed}} de {{total}} extensiones que buscamos estaban disponibles.",
-    importChecksSentence: "{{passed}} de {{total}} comprobaciones de importación.",
+    fileTestPhotoshop:
+      "{{passed}} de {{total}} plantillas publicadas se veían bien en la aplicación y también en Photoshop después de guardarlas.",
+    fileTestVsCode:
+      "{{passed}} de {{total}} extensiones que buscamos estaban disponibles.",
+    importChecksSentence:
+      "{{passed}} de {{total}} comprobaciones de importación.",
     openingOnlySentence: "{{passed}} de {{total}} archivos, solo al abrirlos.",
-    fileSampleNote: "Una valoración necesita 10 archivos con resultados claros. Las muestras pequeñas son menos fiables.",
+    fileSampleNote:
+      "Una valoración necesita 10 archivos con resultados claros. Las muestras pequeñas son menos fiables.",
     reportPositive: "positivo",
     reportMixed: "mixto",
     reportNegative: "negativo",
     feedbackShare: "{{total}} informes ({{pct}}% positivo)",
     feedbackOneReport: "1 informe",
     feedbackNoReports: "Aún no hay informes públicos",
-    commercialActive: "Producto comercial consolidado, que sigue actualizándose periódicamente.",
-    borderlineRange: "Esta valoración es límite. La puntuación va de {{low}} a {{high}} sin contar una ronda.",
-    partlyTested: "Probado hasta ahora en {{done}} de {{total}} áreas valoradas.",
+    commercialActive:
+      "Producto comercial consolidado, que sigue actualizándose periódicamente.",
+    borderlineRange:
+      "Esta valoración es límite. La puntuación va de {{low}} a {{high}} sin contar una ronda.",
+    partlyTested:
+      "Probado hasta ahora en {{done}} de {{total}} áreas valoradas.",
   },
   col: {
     overall: "General",

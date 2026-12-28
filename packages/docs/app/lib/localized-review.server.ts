@@ -10,9 +10,9 @@ import {
   comparisonBundleInput,
   missingPairedNotes,
 } from "./comparison-bundle.server";
+import { localizeFeatureGrid } from "./feature-rows.server";
 import { walkGuideData } from "./guides-i18n-walk";
 import { loadGuideI18n, resolveUnit } from "./guides-i18n.server";
-import { localizeFeatureGrid } from "./feature-rows.server";
 import { localizedReviewCopy } from "./localized-review-copy.server";
 import { socialCard } from "./social-card.server";
 import { localizedSpeed } from "./store-report.server";

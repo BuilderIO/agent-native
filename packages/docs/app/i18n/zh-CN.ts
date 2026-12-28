@@ -4402,7 +4402,8 @@ const zhCN = {
     share: "评分需要 3 份一手报告。少于 10 份属于小样本。混合评价计为一半。",
     noFeatures: "我们还没有核查足够多的 {{app}} 功能，无法为其评分。",
     noFiles: "{{app}} 没有文件评分。",
-    untested: "我们以 {{app}} 为基准与其他应用进行比较。我们尚未测试它保存的副本，因此它本身没有评分。",
+    untested:
+      "我们以 {{app}} 为基准与其他应用进行比较。我们尚未测试它保存的副本，因此它本身没有评分。",
     tested: "我们用 {{format}} 文件测试了它。",
     noTimes: "{{app}} 没有速度评分。",
     separateTimes: "{{app}} 的速度评分来自一项单独的测试。",
@@ -4417,7 +4418,8 @@ const zhCN = {
     goPerformance: "查看速度测试",
     goDevelopment: "查看活跃的开发情况",
     goFeedback: "查看用户评价",
-    fileTestPhotoshop: "{{total}} 个已发布模板中，有 {{passed}} 个在应用中看起来正确，保存后在 Photoshop 中再次检查也正确。",
+    fileTestPhotoshop:
+      "{{total}} 个已发布模板中，有 {{passed}} 个在应用中看起来正确，保存后在 Photoshop 中再次检查也正确。",
     fileTestVsCode: "我们查找的 {{total}} 个扩展中，有 {{passed}} 个可用。",
     importChecksSentence: "{{total}} 项导入检查中通过 {{passed}} 项。",
     openingOnlySentence: "{{total}} 个文件中通过 {{passed}} 个，仅测试打开。",
@@ -4429,7 +4431,8 @@ const zhCN = {
     feedbackOneReport: "1 份报告",
     feedbackNoReports: "暂无公开报告",
     commercialActive: "成熟的商业产品，仍在定期更新。",
-    borderlineRange: "此评分处于临界水平。去掉一轮后，分数范围为 {{low}} 到 {{high}}。",
+    borderlineRange:
+      "此评分处于临界水平。去掉一轮后，分数范围为 {{low}} 到 {{high}}。",
     partlyTested: "目前已测试 {{total}} 个评分维度中的 {{done}} 个。",
   },
   col: {
