@@ -184,6 +184,7 @@ export const todoist: GuideData = {
           "https://super-productivity.com/docs/how-to/import-from-todoist/",
           "https://vikunja.io/docs/setup-todoist-migration/",
         ],
+        tested: [1, 2],
         note: "Todoist accepts CSV files and lists from Microsoft To Do. Super Productivity’s official Mac app imported our Todoist tasks. The Store version couldn’t open the importer. Self-hosted Vikunja requires setup for direct import.",
       },
       {
