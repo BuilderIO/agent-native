@@ -216,6 +216,15 @@ export const graphvizFlowchart: StudyClip = {
   alt: "Graphviz Online with a fictional flight-delay flowchart where typing C -> D; connects Announce to Board live in the preview, then restoring the original text disconnects Board again",
 };
 
+export const graphvizShare: StudyClip = {
+  src: "/store-preview/guides/graphviz-review/graphviz-share.mp4?v=45c1aa4af9",
+  poster:
+    "/store-preview/guides/graphviz-review/graphviz-share.webp?v=be4148f382",
+  width: 1280,
+  height: 800,
+  alt: "Graphviz Online with a fictional circular routes map beside its DOT editor where panning the map and hiding the editor gives the map the whole window, then showing the editor again restores the split view",
+};
+
 export const kdenlivePlay: StudyClip = {
   src: "/store-preview/guides/kdenlive/kdenlive-play-clip.mp4?v=98182d4c76",
   poster: "/store-preview/guides/kdenlive/kdenlive-play-clip.webp?v=03c86ae1c9",
