@@ -1,18 +1,13 @@
-import { createRequire } from "node:module";
+import type { PGlite } from "@electric-sql/pglite";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { afterEach, describe, expect, it, vi } from "vitest";
-
+import { useAnalyticsTestDb } from "../../tests/analytics-db.harness.js";
 import { assertFirstPartyAnalyticsBigQuerySql } from "./first-party-analytics-backend.js";
 import {
   scopedAnalyticsSql,
   validateFirstPartyAnalyticsSql,
 } from "./first-party-analytics.js";
 import { buildPanel } from "./first-party-metric-catalog.js";
-
-const { PGlite } = createRequire(
-  new URL("../../../../packages/core/package.json", import.meta.url),
-)("@electric-sql/pglite");
-type PGliteClient = Awaited<ReturnType<typeof PGlite.create>>;
 
 function interpolate(sql: string, values: Record<string, string>): string {
   return sql.replace(
@@ -30,15 +25,15 @@ let nextRowId = 0;
 let eventDay = "";
 
 describe("onboarding funnel metrics", () => {
-  let client: PGliteClient;
+  const beginTest = useAnalyticsTestDb();
+  let client: PGlite;
 
-  afterEach(async () => {
+  afterEach(() => {
     vi.unstubAllEnvs();
-    await client?.close();
   });
 
-  async function createEventsTable() {
-    client = await PGlite.create("memory://");
+  beforeEach(async () => {
+    client = await beginTest();
     eventDay = (
       (await client.query(
         "SELECT to_char(CURRENT_DATE, 'YYYY-MM-DD') AS today",
@@ -63,7 +58,7 @@ describe("onboarding funnel metrics", () => {
         owner_email text
       )
     `);
-  }
+  });
 
   async function insertEvent(
     eventName: string,
@@ -106,7 +101,6 @@ describe("onboarding funnel metrics", () => {
   }
 
   it("counts reached, completed, skipped, and unresolved users separately", async () => {
-    await createEventsTable();
     const step = {
       flow: "first_run",
       step_id: "choice",
@@ -139,7 +133,6 @@ describe("onboarding funnel metrics", () => {
   }, 20_000);
 
   it("joins pre-signup visits and later activity by canonical auth identity", async () => {
-    await createEventsTable();
     const anonymous = {
       email: null,
       anonymousId: "visitor-1",
@@ -203,7 +196,6 @@ describe("onboarding funnel metrics", () => {
   }, 20_000);
 
   it("joins a visitor without analytics consent to their signup in the same session", async () => {
-    await createEventsTable();
     const unconsented = {
       email: null,
       anonymousId: null,
@@ -251,7 +243,6 @@ describe("onboarding funnel metrics", () => {
   }, 20_000);
 
   it("keeps a signed-in event's own identity over its session's signup", async () => {
-    await createEventsTable();
     // Bea views the signup page without consent, and signs up in that session.
     await insertEvent(
       "auth.signup_viewed",
@@ -303,7 +294,6 @@ describe("onboarding funnel metrics", () => {
   }, 20_000);
 
   it("bridges no session that holds signups for two different emails", async () => {
-    await createEventsTable();
     const unconsented = {
       email: null,
       anonymousId: null,
@@ -337,7 +327,6 @@ describe("onboarding funnel metrics", () => {
   }, 20_000);
 
   it("bridges legacy signup email cohorts to a later auth ID", async () => {
-    await createEventsTable();
     const anonymous = {
       email: null,
       anonymousId: "legacy-visitor",
@@ -382,7 +371,6 @@ describe("onboarding funnel metrics", () => {
   }, 20_000);
 
   it("applies Builder-only filtering after signup identity stitching", async () => {
-    await createEventsTable();
     const anonymous = {
       email: null,
       anonymousId: "builder-only-visitor",
@@ -435,7 +423,6 @@ describe("onboarding funnel metrics", () => {
   }, 20_000);
 
   it("joins choice, Builder outcomes, and unresolved attempts by canonical identity and attempt id", async () => {
-    await createEventsTable();
     const step = { flow: "first_run", step_id: "choice", step_index: 1 };
     for (const user of ["u1", "u2", "u3", "u4", "u6", "u5+autoz", "internal"]) {
       await insertEvent("onboarding_step_viewed", user, step, {
@@ -548,7 +535,6 @@ describe("onboarding funnel metrics", () => {
   }, 20_000);
 
   it("keeps onboarding identity stable across the auth-user-id rollout", async () => {
-    await createEventsTable();
     const step = { flow: "first_run", step_id: "choice", step_index: 1 };
     await insertEvent("onboarding_step_viewed", "legacy", step, {
       email: "alice@example.com",
@@ -587,7 +573,6 @@ describe("onboarding funnel metrics", () => {
   }, 20_000);
 
   it("uses the canonical auth ID when a user's email changes", async () => {
-    await createEventsTable();
     const step = { flow: "first_run", step_id: "choice", step_index: 1 };
     await insertEvent("onboarding_step_viewed", "alice", step, {
       email: "alice-old@example.com",
@@ -624,7 +609,6 @@ describe("onboarding funnel metrics", () => {
   }, 20_000);
 
   it("filters email-valued user keys but not opaque identity keys", async () => {
-    await createEventsTable();
     const step = { flow: "first_run", step_id: "choice", step_index: 1 };
     for (const user of [
       {
@@ -684,7 +668,6 @@ describe("onboarding funnel metrics", () => {
 
   it("excludes the deployment's configured test identities through the query boundary", async () => {
     vi.stubEnv("AGENT_NATIVE_TEST_IDENTITY_EMAILS", "seed-reader@example.com");
-    await createEventsTable();
     const step = { flow: "first_run", step_id: "choice", step_index: 1 };
     for (const user of [
       { key: "reader@example.com", authId: "reader-auth-id" },
@@ -712,7 +695,6 @@ describe("onboarding funnel metrics", () => {
   }, 20_000);
 
   it("compares first_run_builder_credits variants per exposed person", async () => {
-    await createEventsTable();
     const choice = { flow: "first_run", step_id: "choice", step_index: 1 };
     const experiment = (variant: string) => ({
       ...choice,
