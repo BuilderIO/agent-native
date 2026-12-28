@@ -176,7 +176,8 @@ async function canRun(hook: string, config: string): Promise<boolean> {
   } catch (error) {
     if (error instanceof SyntaxError) return false;
     const code = (error as NodeJS.ErrnoException).code;
-    if (code === "ENOENT" || code === "EACCES" || code === "EPERM") return false;
+    if (code === "ENOENT" || code === "EACCES" || code === "EPERM")
+      return false;
     throw error;
   }
 }
