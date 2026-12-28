@@ -381,8 +381,8 @@
       "t": "Kdenliveでグリーンスクリーンなしに人物を切り抜けますか？"
     },
     "rev:kdenlive:story:can-kdenlive-cut-out-a-person-without-a-green-screen.b[0].t[0]": {
-      "h": "d98a74e06761",
-      "t": "**はい、Object Mask というツールを使います。** 人物をクリックするか周囲を枠で囲んで、マスクする範囲を選びます。Mac で切り抜きの完成結果は確認していません。"
+      "h": "754a9251fcdd",
+      "t": "**はい、Object Mask というツールを使います。** 人物をクリックするか周囲を枠で囲んで、マスクする範囲を選びます。私たちの Mac では、Kdenlive 26.12.0 のインストーラーが「opencv-python required」で止まりました。再試行してもセットアップが完了しなかったため、切り抜きをテストできませんでした。"
     },
     "rev:kdenlive:story:can-kdenlive-cut-out-a-person-without-a-green-screen.b[1].t[0]": {
       "h": "370694f2b441",

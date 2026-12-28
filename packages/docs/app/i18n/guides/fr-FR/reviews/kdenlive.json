@@ -381,8 +381,8 @@
       "t": "Kdenlive peut-il détourer une personne sans fond vert ?"
     },
     "rev:kdenlive:story:can-kdenlive-cut-out-a-person-without-a-green-screen.b[0].t[0]": {
-      "h": "d98a74e06761",
-      "t": "**Oui, avec un outil appelé Object Mask.** Cliquez sur la personne ou tracez un cadre autour d’elle pour sélectionner la zone à masquer. Nous n’avons pas vérifié de détourage terminé sur Mac."
+      "h": "754a9251fcdd",
+      "t": "**Oui, avec un outil appelé Object Mask.** Cliquez sur la personne ou tracez un cadre autour d’elle pour sélectionner la zone à masquer. Sur notre Mac, le programme d’installation de Kdenlive 26.12.0 s’est arrêté sur « opencv-python required ». Une nouvelle tentative n’a pas terminé la configuration, nous n’avons donc pas pu tester le détourage."
     },
     "rev:kdenlive:story:can-kdenlive-cut-out-a-person-without-a-green-screen.b[1].t[0]": {
       "h": "370694f2b441",

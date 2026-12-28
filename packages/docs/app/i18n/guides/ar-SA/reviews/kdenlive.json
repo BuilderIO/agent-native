@@ -381,8 +381,8 @@
       "t": "هل يستطيع Kdenlive عزل شخص من دون شاشة خضراء؟"
     },
     "rev:kdenlive:story:can-kdenlive-cut-out-a-person-without-a-green-screen.b[0].t[0]": {
-      "h": "d98a74e06761",
-      "t": "**نعم، باستخدام أداة تسمى Object Mask.** انقر على الشخص أو ارسم مربعًا حوله لتحديد المنطقة المطلوب وضع قناع عليها. لم نتحقق من قصّ مكتمل على Mac."
+      "h": "754a9251fcdd",
+      "t": "**نعم، باستخدام أداة تسمى Object Mask.** انقر على الشخص أو ارسم مربعًا حوله لتحديد المنطقة المطلوب وضع قناع عليها. على جهاز Mac لدينا، توقف مثبّت Kdenlive 26.12.0 عند «opencv-python required». لم تُنهِ إعادة المحاولة الإعداد، لذا لم نتمكن من اختبار القصّ."
     },
     "rev:kdenlive:story:can-kdenlive-cut-out-a-person-without-a-green-screen.b[1].t[0]": {
       "h": "370694f2b441",
