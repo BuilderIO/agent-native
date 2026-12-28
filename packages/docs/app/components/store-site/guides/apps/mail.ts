@@ -20,9 +20,9 @@ export const mail: AppGuide = {
     intro:
       "**Agent-Native Mail** brings your Gmail accounts together on your computer. You’ll still need Gmail for phone alerts.",
     good: [
-      "**Search several Gmail accounts at once.** One inbox brings connected Gmail accounts together so a single query covers all of them, instead of switching tabs as in Gmail on a computer.",
       "**Move through mail from the keyboard.** Step through threads with j and k or arrow keys, mark done or snooze in one keypress, and reply inline beside the conversation.",
       "**Shape your own inbox splits and rules.** Keep your Gmail labels, add custom tabs with Add Split, and write plain-language rules that label, archive, star or trash incoming mail.",
+      "**Several Gmail accounts share one inbox.** It’s built to search them all at once, though we haven’t tried that with two accounts.",
     ],
     bad: [
       "**Gmail accounts only.** It doesn’t connect to Outlook, iCloud or Yahoo mail.",
@@ -221,7 +221,7 @@ export const mail: AppGuide = {
       "We used its listing in Apps & Mods, the open-source template code and our published screenshots of synthetic mail. Our search results cover a single Gmail account. Cross-account search remains unverified, as do the pictured mods.",
     ],
     [
-      "Both apps open the same mailbox. We haven’t tested how well rules, signatures and settings come across, so there’s no Compatibility grade.",
+      "Both apps open the same mailbox. We haven’t tested how well rules, signatures and settings come across. The Compatibility grade covers only opening mail files.",
     ],
     [
       "A Gemini model helped sort the user reviews on this page. Its maker, Google, also makes Gmail.",

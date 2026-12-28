@@ -197,6 +197,7 @@ export const excelAlternatives: AlternativesGuide = {
         ],
         bad: [
           "All 20 workbooks kept our edit, but **only six looked right in both apps**. One user saw a repair prompt for a workbook with pictures.",
+          "**Update before pasting large tables.** In Agent-Native Desktop older than 0.2.2395, Command-V can drop most rows without an error.",
           "**Clear the filter before deleting rows.** Otherwise you can lose the hidden rows too. One user also lost work when GridCraft closed without asking to save.",
           "**Saving can be awkward.** In GridCraft’s own Mac app, Save As can leave out XLSX or close the app.",
           "**There are no Excel macros, Power Query or live co-editing.** If your team works in one file together, this isn’t the app for it.",
@@ -304,6 +305,7 @@ export const excelAlternatives: AlternativesGuide = {
           "**It’s careful with codes in a CSV file.** 1-2 stayed as it was, and 00123 kept its zeros. Typing them is different: 1-2 becomes a date and 00123 loses its zeros.",
         ],
         bad: [
+          "**A total can stay out of date.** In an imported workbook, we changed a number and GenOffice Sheets kept the old total, even after recalculating.",
           "**Save a copy before pasting over data.** In GenOffice Sheets 0.15.893 on a Mac, we pasted 10,000 rows and pressed Command-Z once. Rows 122 to 10,000 were empty in the copy we saved. In the saved copy, rows 5 to 121 contained plain numbers where formulas had been. The original file stayed intact.",
           "Most saved copies looked right back in Excel, but **fewer than half looked right in GenOffice Sheets** itself.",
           "**A designed workbook can be hard to read on screen.** In some templates, black areas hid the text in GenOffice Sheets, though the colors stayed in the saved copies.",
