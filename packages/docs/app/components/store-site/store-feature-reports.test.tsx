@@ -37,6 +37,37 @@ function render(ui: ReactNode) {
 }
 
 afterEach(cleanup);
+
+it("lists only feature marks, including marks in collapsed rows", () => {
+  const grid = guideData("arc")?.grid;
+  ok(grid);
+  const view = render(<FeatureReport slug="arc" grid={grid} />);
+  const legend = view.container.querySelector("#matrix ul");
+  ok(legend);
+  expect(legend.textContent).not.toContain("Unverified");
+  expect(view.getAllByText("Arc has shut down").length).toBeGreaterThan(0);
+  view.unmount();
+
+  const withMark = structuredClone(grid);
+  withMark.rows.push({
+    id: "extra-check",
+    name: "Extra check",
+    values: ["unknown", "verified", "unknown"],
+    reasons: ["Arc has shut down"],
+    shown: [0],
+    sources: ["", "https://zen-browser.app/", ""],
+  });
+  const extra = render(<FeatureReport slug="arc" grid={withMark} />);
+  expect(
+    extra.container
+      .querySelector("#matrix-extra-check")
+      ?.hasAttribute("hidden"),
+  ).toBe(true);
+  expect(extra.container.querySelector("#matrix ul")?.textContent).toContain(
+    "Unverified",
+  );
+});
+
 it.each(["vs-code", "miro"])(
   "keeps the %s comparison aligned with its sources",
   (slug) => {
