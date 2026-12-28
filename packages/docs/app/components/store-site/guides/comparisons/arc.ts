@@ -56,7 +56,7 @@ export const arc: GuideData = {
         id: "peek-at-a-link-without-leaving-the-page",
         name: "Peek at a link without leaving the page",
         values: ["verified", "verified", "partial"],
-        note: "Zen: It’s called Glance. In Brave, we saw no preview when hovering, in the right-click menu or with Shift-click, but Brave can open a link beside the page in split view. We didn’t test Option-click or middle-click.",
+        note: "Zen calls its link preview Glance. In Brave, you can open a link beside the current page in split view.",
         sources: [
           "https://resources.arc.net/hc/en-us/articles/44413577819159-Arc-Sunset-Frequently-Asked-Questions",
           "https://docs.zen-browser.app/user-manual/glance",
@@ -136,7 +136,7 @@ export const arc: GuideData = {
         id: "netflix-and-other-protected-video",
         name: "Protected video (DRM test)",
         values: ["unknown", "verified", "verified"],
-        note: "A protected test video played in Zen 1.28b and in Brave 1.101.68 on a Mac. Brave needed Widevine turned on first. We didn’t try Netflix itself. Zen said protected video didn’t work in 1.27.1b. Arc couldn’t be tested: a new install of Arc 1.178.2 on a Mac showed only a closing message, with no way to sign in.",
+        note: "Zen and Brave played protected video on a Mac. In Brave, turn on Widevine first. We didn’t check Netflix. Arc no longer lets you sign in.",
         reasons: ["Arc has shut down"],
         shown: [0],
         tested: [1, 2],

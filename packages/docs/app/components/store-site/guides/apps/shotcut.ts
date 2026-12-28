@@ -53,7 +53,7 @@ export const shotcut: AppGuide = {
     ],
     bad: [
       "**Your Premiere Pro projects won’t open.** We found no way to import an editable timeline from Premiere either.",
-      "**Close your project before you quit.** Shotcut crashed all 14 times we quit with one open, though our saved work was intact, and never in 11 tries when we closed it first. Other people report anything from frequent freezes to no trouble at all.",
+      "**Close your project before you quit.** Shotcut crashed whenever we quit with a project open. Our saved work stayed intact.",
       "**The first day can be confusing.** Text, size, position and color are all filters, so you have to know what to look for, and one reviewer suggested looking up a tutorial for the task at hand. The library of ready-made titles is small too.",
     ],
   },
@@ -197,7 +197,7 @@ export const shotcut: AppGuide = {
         },
         {
           text: [
-            "**Quitting with a project open crashed Shotcut all 14 times.** Closing the project first avoided it in all 11 tries, and our saved work was intact.",
+            "**Shotcut crashed whenever we quit with a project open.** Closing the project first prevented the crash. Our saved work stayed intact.",
           ],
         },
         {

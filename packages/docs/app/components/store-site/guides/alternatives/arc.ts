@@ -101,7 +101,7 @@ export const arcAlternatives: AlternativesGuide = {
       intro:
         "An open-source browser built on Firefox with **a sidebar, spaces and link previews** that Arc users will recognize.",
       good: "**Zen offers an Arc importer.** Zen says it imports Arc’s spaces, pinned tabs, folders and tab names. Zen says you can give each space its own sign-ins and open a link over the page you’re reading.",
-      bad: "**Your Chrome extensions stay behind.** Zen uses Firefox add-ons and has no phone app. Two public Widevine test videos played in Zen 1.28b on a Mac. We didn’t try Netflix.",
+      bad: "**Your Chrome extensions stay behind.** Zen uses Firefox add-ons and has no phone app.",
       slides: [
         {
           src: "/store-preview/guides/arc/zen-spaces.webp",
@@ -116,13 +116,13 @@ export const arcAlternatives: AlternativesGuide = {
           "**Zen is the closest thing to Arc you can still install**, as long as you can live without your Chrome extensions.",
         good: [
           "**Check your pinned tabs before removing Arc.** Zen for Mac offered to import them. We couldn’t test the transfer with real Arc spaces.",
-          "**Links still go where they belong.** In Zen 1.28b on a Mac, clicking a matching link on a page switched us to the space we chose. Opening the same link from another app put it there in the background.",
+          "**Send links to the right space.** Click a matching link in Zen to switch spaces. A link from another app opens in the assigned space in the background.",
           "**You can still peek at a link.** In a pinned tab, a link to another site opens over the page. Close the panel to return to what you were reading.",
           "**You can start with an ad blocker.** The full uBlock Origin can be installed during setup, preselected when available.",
         ],
         bad: [
           "**Your Chrome extensions stay behind.** Many have a Firefox version, but not all. One person who moved and stayed says the extensions are sometimes worse.",
-          "**We haven’t tried Netflix itself in Zen.** A protected test video played in 1.28b on a Mac. Zen said protected video didn’t work in 1.27.1b.",
+          "**Try your streaming service before switching.** Zen played protected video on a Mac, but we didn’t check Netflix.",
           "**Interactive sites looked wrong in Zen for one person who went back to Arc, and Zen sometimes uses up memory for another.**",
         ],
         quotes: [

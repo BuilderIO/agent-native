@@ -36,7 +36,7 @@ export const drawdb: AppGuide = {
       "**Be careful with private designs.** Opening Share can put a copy online. Send a file directly if you need to control who sees it.",
       "**Free diagrams stay in one browser.** Clearing its data can erase your work. Keep a project file of your own and avoid editing the same diagram in two tabs.",
       "**Imports can lose tables and views.** Many DBML files didn’t open, and a PostgreSQL file’s tables came through without the view.",
-      "**Large imports can freeze the page.** The public app stopped responding after the diagram appeared, then recovered; we didn’t check for this pause in the version you install here.",
+      "**Give large imports a moment.** The public web app paused after the diagram appeared, then recovered.",
     ],
   },
   window: {

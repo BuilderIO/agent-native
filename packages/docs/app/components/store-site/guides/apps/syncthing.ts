@@ -301,7 +301,7 @@ export const syncthing: AppGuide = {
     ],
     [
       "Does it work on a phone?",
-      "**Syncthing lists community apps for Android and iPhone, untested here.** Phone syncing wasn’t tried, so those apps may not behave like the desktop ones.",
+      "**Use a community app on Android or iPhone.** Syncthing lists the options for each phone. We haven’t checked mobile syncing.",
       "Syncthing’s list of community apps",
       "https://docs.syncthing.net/users/contrib.html",
     ],
