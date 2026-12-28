@@ -117,8 +117,8 @@
       "t": "Die meisten Einträge in der Funktionstabelle stammen aus dem Kdenlive-Handbuch 26.12 sowie von Seiten von Adobe oder Frame.io und verlinken jeweils auf ihre Quelle. Wir haben nicht tagelang mit Kdenlive geschnitten. Wir haben fertige Kurzfilme geöffnet, einzelne Schnitte verschoben und auf einem Mac die Farbräder und Scopes, die Untertitelspur und fertige Timelines angesehen."
     },
     "rev:kdenlive:method[4][0]": {
-      "h": "e675678f3720",
-      "t": "Auf einem Mac haben wir Object Mask aktiviert, aber keine fertige Freistellung überprüft. Sprachuntertitel, Multicam und Sicherungen haben wir nicht ausprobiert. Wir haben 20 verschiedene Timelines mit öffentlichen Videoclips geplant und per Skript erstellt."
+      "h": "de0babbdbeb4",
+      "t": "Wir haben Object Mask in Kdenlive 26.12.0 auf einem Mac aktiviert. Das Modell-Installationsprogramm stoppte bei „opencv-python required“. Ein erneuter Versuch schloss die Einrichtung nicht ab. Sprachuntertitel, Multicam und Sicherungen haben wir nicht ausprobiert. Wir haben 20 verschiedene Timelines mit öffentlichen Videoclips geplant und per Skript erstellt."
     },
     "rev:kdenlive:method[5][0]": {
       "h": "ffc882595843",
@@ -381,16 +381,16 @@
       "t": "Kann Kdenlive eine Person ohne Greenscreen freistellen?"
     },
     "rev:kdenlive:story:can-kdenlive-cut-out-a-person-without-a-green-screen.b[0].t[0]": {
-      "h": "754a9251fcdd",
-      "t": "**Ja, mit einem Tool namens Object Mask.** Klicken Sie die Person an oder ziehen Sie einen Rahmen um sie, um den zu maskierenden Bereich auszuwählen. Auf unserem Mac stoppte das Installationsprogramm von Kdenlive 26.12.0 bei „opencv-python required“. Ein erneuter Versuch schloss die Einrichtung nicht ab, sodass wir die Freistellung nicht testen konnten."
+      "h": "2870e5f181b2",
+      "t": "**Ja, mit einem Tool namens Object Mask.** Klicken Sie die Person an oder ziehen Sie einen Rahmen um sie, um den zu maskierenden Bereich auszuwählen."
     },
     "rev:kdenlive:story:can-kdenlive-cut-out-a-person-without-a-green-screen.b[1].t[0]": {
       "h": "370694f2b441",
       "t": "Du kannst einen übersehenen Bereich hinzufügen oder einen auslassen, bevor du die Maske erstellst. Wenn du einen Greenscreen hast, gibt es dafür eigene Werkzeuge."
     },
     "rev:kdenlive:story:can-kdenlive-cut-out-a-person-without-a-green-screen.b[2].t[0]": {
-      "h": "04ee03a283a4",
-      "t": "**Der Haken ist die Einrichtung.** Object Mask benötigt Python 3 und ein Objekterkennungsmodell."
+      "h": "7e5ae47c7882",
+      "t": "**Installieren Sie zuerst Python 3 und ein Objekterkennungsmodell.** Wir konnten die Einrichtung von Object Mask auf einem Mac nicht abschließen und haben daher keine fertige Freistellung gesehen."
     },
     "rev:kdenlive:story:can-kdenlive-cut-out-a-person-without-a-green-screen.b[3].t[0]": {
       "h": "db464b947f86",

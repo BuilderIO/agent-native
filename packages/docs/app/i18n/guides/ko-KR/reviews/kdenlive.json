@@ -117,8 +117,8 @@
       "t": "기능 표의 대부분은 Kdenlive 26.12 사용 설명서와 Adobe 또는 Frame.io 페이지를 참고했으며, 각 항목에 출처를 연결했습니다. Kdenlive로 오랜 시간 편집해 보지는 않았습니다. Mac에서 완성된 단편 영화를 열어 보고, 개별 컷을 옮기고, 색상 휠과 스코프, 자막 트랙, 완성된 타임라인을 확인했습니다."
     },
     "rev:kdenlive:method[4][0]": {
-      "h": "e675678f3720",
-      "t": "Mac에서는 Object Mask를 켜기만 했고 완성된 오려내기 결과는 확인하지 않았습니다. 음성 자막, 멀티캠, 백업 기능은 시험해 보지 않았습니다. 공개된 영상 클립을 사용해 서로 다른 타임라인 20개를 계획하고 스크립트로 만들었습니다."
+      "h": "de0babbdbeb4",
+      "t": "Mac의 Kdenlive 26.12.0에서 Object Mask를 켰습니다. 모델 설치 프로그램이 “opencv-python required”에서 멈췄습니다. 다시 시도해도 설정이 끝나지 않았습니다. 음성 자막, 멀티캠, 백업 기능은 시험해 보지 않았습니다. 공개된 영상 클립을 사용해 서로 다른 타임라인 20개를 계획하고 스크립트로 만들었습니다."
     },
     "rev:kdenlive:method[5][0]": {
       "h": "ffc882595843",
@@ -381,16 +381,16 @@
       "t": "그린 스크린 없이 Kdenlive에서 사람을 배경과 분리할 수 있나요?"
     },
     "rev:kdenlive:story:can-kdenlive-cut-out-a-person-without-a-green-screen.b[0].t[0]": {
-      "h": "754a9251fcdd",
-      "t": "**네, Object Mask라는 도구를 사용하면 됩니다.** 사람을 클릭하거나 주변에 상자를 그려 마스크를 적용할 영역을 선택하세요. 저희 Mac에서는 Kdenlive 26.12.0 설치 프로그램이 “opencv-python required”에서 멈췄습니다. 다시 시도해도 설정이 끝나지 않아 오려내기를 테스트할 수 없었습니다."
+      "h": "2870e5f181b2",
+      "t": "**네, Object Mask라는 도구를 사용하면 됩니다.** 사람을 클릭하거나 주변에 상자를 그려 마스크를 적용할 영역을 선택하세요."
     },
     "rev:kdenlive:story:can-kdenlive-cut-out-a-person-without-a-green-screen.b[1].t[0]": {
       "h": "370694f2b441",
       "t": "마스크를 만들기 전에 빠진 부분을 추가하거나 불필요한 부분을 제외할 수 있습니다. 그린 스크린이 있다면 이를 위한 별도 도구가 마련되어 있습니다."
     },
     "rev:kdenlive:story:can-kdenlive-cut-out-a-person-without-a-green-screen.b[2].t[0]": {
-      "h": "04ee03a283a4",
-      "t": "**단점은 설정 과정입니다.** Object Mask를 쓰려면 Python 3와 객체 감지 모델이 필요합니다."
+      "h": "7e5ae47c7882",
+      "t": "**먼저 Python 3와 객체 감지 모델을 설치하세요.** Mac에서 Object Mask 설정을 마치지 못해 완성된 오려내기 결과는 보지 못했습니다."
     },
     "rev:kdenlive:story:can-kdenlive-cut-out-a-person-without-a-green-screen.b[3].t[0]": {
       "h": "db464b947f86",

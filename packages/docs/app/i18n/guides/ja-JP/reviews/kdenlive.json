@@ -117,8 +117,8 @@
       "t": "機能表の多くの項目は、Kdenlive 26.12のマニュアル、AdobeやFrame.ioのページを参照しており、それぞれ出典にリンクしています。Kdenliveで長時間の編集作業はしていません。Macで完成済みの短編映画を開き、個々のカットを移動し、カラーホイールやスコープ、字幕トラック、完成したタイムラインを確認しました。"
     },
     "rev:kdenlive:method[4][0]": {
-      "h": "e675678f3720",
-      "t": "Mac では Object Mask をオンにしましたが、切り抜きの完成結果は確認していません。音声字幕、マルチカム、バックアップは試していません。公開されている動画クリップを使って20種類のタイムラインを考え、スクリプトで作成しました。"
+      "h": "de0babbdbeb4",
+      "t": "Mac の Kdenlive 26.12.0 で Object Mask をオンにしました。モデルのインストーラーが「opencv-python required」で止まりました。再試行してもセットアップは完了しませんでした。音声字幕、マルチカム、バックアップは試していません。公開されている動画クリップを使って20種類のタイムラインを考え、スクリプトで作成しました。"
     },
     "rev:kdenlive:method[5][0]": {
       "h": "ffc882595843",
@@ -381,16 +381,16 @@
       "t": "Kdenliveでグリーンスクリーンなしに人物を切り抜けますか？"
     },
     "rev:kdenlive:story:can-kdenlive-cut-out-a-person-without-a-green-screen.b[0].t[0]": {
-      "h": "754a9251fcdd",
-      "t": "**はい、Object Mask というツールを使います。** 人物をクリックするか周囲を枠で囲んで、マスクする範囲を選びます。私たちの Mac では、Kdenlive 26.12.0 のインストーラーが「opencv-python required」で止まりました。再試行してもセットアップが完了しなかったため、切り抜きをテストできませんでした。"
+      "h": "2870e5f181b2",
+      "t": "**はい、Object Mask というツールを使います。** 人物をクリックするか周囲を枠で囲んで、マスクする範囲を選びます。"
     },
     "rev:kdenlive:story:can-kdenlive-cut-out-a-person-without-a-green-screen.b[1].t[0]": {
       "h": "370694f2b441",
       "t": "マスクを作成する前に、抜けた部分を追加したり不要な部分を除外したりできます。グリーンバックがある場合は、専用の別ツールもあります。"
     },
     "rev:kdenlive:story:can-kdenlive-cut-out-a-person-without-a-green-screen.b[2].t[0]": {
-      "h": "04ee03a283a4",
-      "t": "**難点はセットアップです。** Object Mask には Python 3 と物体検出モデルが必要です。"
+      "h": "7e5ae47c7882",
+      "t": "**まず Python 3 と物体検出モデルをインストールしてください。** Mac で Object Mask のセットアップを完了できなかったため、切り抜きの完成結果は見ていません。"
     },
     "rev:kdenlive:story:can-kdenlive-cut-out-a-person-without-a-green-screen.b[3].t[0]": {
       "h": "db464b947f86",

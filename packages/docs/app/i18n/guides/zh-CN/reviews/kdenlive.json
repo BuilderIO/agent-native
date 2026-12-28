@@ -117,8 +117,8 @@
       "t": "功能表中的大多数条目来自 Kdenlive 26.12 手册，以及 Adobe 或 Frame.io 的网页，每项都附有来源链接。我们还没有在 Kdenlive 中连续剪辑很长时间。我们在 Mac 上打开过完成的短片、移动过单个剪辑，也查看过色轮、示波器、字幕轨道和完成的时间线。"
     },
     "rev:kdenlive:method[4][0]": {
-      "h": "e675678f3720",
-      "t": "我们在 Mac 上开启了 Object Mask，但未验证成品抠像效果。我们没有试用语音字幕、多机位或备份功能。我们使用公开的视频片段，通过脚本规划并制作了 20 条不同的时间线。"
+      "h": "de0babbdbeb4",
+      "t": "我们在 Mac 上的 Kdenlive 26.12.0 中开启了 Object Mask。模型安装程序停在了“opencv-python required”。重试后仍未完成配置。我们没有试用语音字幕、多机位或备份功能。我们使用公开的视频片段，通过脚本规划并制作了 20 条不同的时间线。"
     },
     "rev:kdenlive:method[5][0]": {
       "h": "ffc882595843",
@@ -381,16 +381,16 @@
       "t": "Kdenlive 不用绿幕也能抠出人物吗？"
     },
     "rev:kdenlive:story:can-kdenlive-cut-out-a-person-without-a-green-screen.b[0].t[0]": {
-      "h": "754a9251fcdd",
-      "t": "**可以，使用名为 Object Mask 的工具。**点击人物或在人物周围画框，即可选中需要生成遮罩的区域。在我们的 Mac 上，Kdenlive 26.12.0 的安装程序停在了“opencv-python required”。重试后仍未完成配置，因此我们无法测试抠像。"
+      "h": "2870e5f181b2",
+      "t": "**可以，使用名为 Object Mask 的工具。**点击人物或在人物周围画框，即可选中需要生成遮罩的区域。"
     },
     "rev:kdenlive:story:can-kdenlive-cut-out-a-person-without-a-green-screen.b[1].t[0]": {
       "h": "370694f2b441",
       "t": "在生成遮罩前，你可以补选遗漏的部分或排除多余区域。如果你确实有绿幕，软件也提供了专门的绿幕工具。"
     },
     "rev:kdenlive:story:can-kdenlive-cut-out-a-person-without-a-green-screen.b[2].t[0]": {
-      "h": "04ee03a283a4",
-      "t": "**美中不足的是配置过程。** Object Mask 需要 Python 3 和物体检测模型。"
+      "h": "7e5ae47c7882",
+      "t": "**请先安装 Python 3 和物体检测模型。**我们在 Mac 上未能完成 Object Mask 的配置，因此尚未看到成品抠像效果。"
     },
     "rev:kdenlive:story:can-kdenlive-cut-out-a-person-without-a-green-screen.b[3].t[0]": {
       "h": "db464b947f86",

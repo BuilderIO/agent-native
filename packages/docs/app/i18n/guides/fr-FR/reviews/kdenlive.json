@@ -117,8 +117,8 @@
       "t": "La plupart des lignes du tableau des fonctionnalités viennent du manuel de Kdenlive 26.12 et des pages d’Adobe ou de Frame.io. Chacune renvoie à sa source. Nous n’avons pas passé de longues journées à monter dans Kdenlive. Nous avons ouvert des courts métrages terminés, déplacé des coupes individuelles et vu les roues chromatiques et les oscilloscopes, la piste de sous-titres et des timelines terminées sur un Mac."
     },
     "rev:kdenlive:method[4][0]": {
-      "h": "e675678f3720",
-      "t": "Sur Mac, nous avons activé Object Mask mais nous n’avons pas vérifié de détourage terminé. Nous n’avons pas essayé les sous-titres générés à partir de la parole, le multicam ni les sauvegardes. Nous avons prévu 20 timelines différentes à partir de clips vidéo publics et les avons créées avec un script."
+      "h": "de0babbdbeb4",
+      "t": "Nous avons activé Object Mask dans Kdenlive 26.12.0 sur Mac. Le programme d’installation du modèle s’est arrêté sur « opencv-python required ». Une nouvelle tentative n’a pas terminé la configuration. Nous n’avons pas essayé les sous-titres générés à partir de la parole, le multicam ni les sauvegardes. Nous avons prévu 20 timelines différentes à partir de clips vidéo publics et les avons créées avec un script."
     },
     "rev:kdenlive:method[5][0]": {
       "h": "ffc882595843",
@@ -381,16 +381,16 @@
       "t": "Kdenlive peut-il détourer une personne sans fond vert ?"
     },
     "rev:kdenlive:story:can-kdenlive-cut-out-a-person-without-a-green-screen.b[0].t[0]": {
-      "h": "754a9251fcdd",
-      "t": "**Oui, avec un outil appelé Object Mask.** Cliquez sur la personne ou tracez un cadre autour d’elle pour sélectionner la zone à masquer. Sur notre Mac, le programme d’installation de Kdenlive 26.12.0 s’est arrêté sur « opencv-python required ». Une nouvelle tentative n’a pas terminé la configuration, nous n’avons donc pas pu tester le détourage."
+      "h": "2870e5f181b2",
+      "t": "**Oui, avec un outil appelé Object Mask.** Cliquez sur la personne ou tracez un cadre autour d’elle pour sélectionner la zone à masquer."
     },
     "rev:kdenlive:story:can-kdenlive-cut-out-a-person-without-a-green-screen.b[1].t[0]": {
       "h": "370694f2b441",
       "t": "Vous pouvez ajouter une zone oubliée ou en exclure une avant de créer le masque. Si vous avez un fond vert, il existe des outils dédiés pour cela."
     },
     "rev:kdenlive:story:can-kdenlive-cut-out-a-person-without-a-green-screen.b[2].t[0]": {
-      "h": "04ee03a283a4",
-      "t": "**Le hic, c’est la configuration.** Object Mask nécessite Python 3 et un modèle de détection d’objets."
+      "h": "7e5ae47c7882",
+      "t": "**Installez d’abord Python 3 et un modèle de détection d’objets.** Nous n’avons pas pu terminer la configuration d’Object Mask sur Mac, nous n’avons donc pas vu de détourage terminé."
     },
     "rev:kdenlive:story:can-kdenlive-cut-out-a-person-without-a-green-screen.b[3].t[0]": {
       "h": "db464b947f86",
