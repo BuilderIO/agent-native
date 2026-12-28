@@ -75,6 +75,14 @@ describe("ReviewMods i18n", () => {
     );
   });
 
+  it.each(NON_ENGLISH_LOCALES)(
+    "names PhotoCraft in the %s mods introduction",
+    async (locale) => {
+      const html = await renderReviewMods("photocraft", "PhotoCraft", locale);
+      expect(html).toContain("PhotoCraft");
+    },
+  );
+
   it("localizes ReviewMods across all 10 non-English locales with AI connection disclosure preserved", async () => {
     for (const locale of NON_ENGLISH_LOCALES) {
       for (const [appId, name] of [
@@ -82,28 +90,11 @@ describe("ReviewMods i18n", () => {
         ["photocraft", "PhotoCraft"],
       ] as const) {
         const html = await renderReviewMods(appId, name, locale);
-        expect(html, `${locale}/${appId} leaked What are mods?`).not.toContain(
-          "What are mods?",
-        );
-        expect(html, `${locale}/${appId} leaked See all mods`).not.toContain(
-          "See all mods",
-        );
-        expect(
-          html,
-          `${locale}/${appId} leaked English modIntro`,
-        ).not.toContain("In the Agent-Native desktop app");
-        expect(
-          html,
-          `${locale}/${appId} leaked English existing`,
-        ).not.toContain("Open a mod below");
-        expect(html, `${locale}/${appId} missing Agent-Native`).toContain(
-          "Agent-Native",
-        );
-        if (appId === "photocraft") {
-          expect(html, `${locale}/${appId} missing app name`).toContain(
-            "PhotoCraft",
-          );
-        }
+        expect(html).not.toContain("What are mods?");
+        expect(html).not.toContain("See all mods");
+        expect(html).not.toContain("In the Agent-Native desktop app");
+        expect(html).not.toContain("Open a mod below");
+        expect(html).toContain("Agent-Native");
       }
     }
   });

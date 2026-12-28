@@ -29,17 +29,21 @@ function find(root: ParentNode, selector: string) {
   return element;
 }
 
+it("shows the PhotoCraft paint demo in the brush strokes story", () => {
+  const review = reviews.find((item) => item.id === "photocraft");
+  assert(review);
+  const page = show(review);
+  expect(
+    page.querySelector('#brush-strokes img[src*="photocraft-paint-strokes"]'),
+  ).not.toBeNull();
+});
+
 it.each(reviews)(
   "keeps $name workflow pictures in their stories and distinct from the gallery",
   (review) => {
     const page = show(review);
     const gallery = find(page, "#interface");
     expect(page.querySelector('img[src*="photocraft-brush"]')).toBeNull();
-    if (review.id === "photocraft") {
-      expect(
-        page.querySelector('img[src*="photocraft-paint-strokes"]'),
-      ).not.toBeNull();
-    }
     for (const example of page.querySelectorAll("[data-mod-example]")) {
       const poster = find(example, "img").getAttribute("src");
       expect(find(example, "a").getAttribute("href")).toContain(
