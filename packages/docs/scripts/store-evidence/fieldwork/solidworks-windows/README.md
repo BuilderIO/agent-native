@@ -30,9 +30,6 @@ round 1 edits and SolidCraft round 4 have not been rechecked.
 This test replaces the Mac test of SolidCraft and FreeCAD on these pages, so all three apps share
 one PC and one scale. The Mac runs stay in ../solidcraft-freecad.
 
-Exports: all three apps' round 1 exports were read back with 4,000 parts at 1598 x 998 x 4 mm. The
-exports of the other rounds have not been checked yet.
-
 ## FreeCAD's part move
 
 Practice 0.463 s, counted 11.07, 12.06 and 10.88 s. Same command (Edit > Placement > OK) and plate.
