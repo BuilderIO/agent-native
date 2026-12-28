@@ -5060,7 +5060,7 @@ const arSA = {
     handoff: "كيف يقارن تطبيقا Mac",
     existing:
       "أُعيد فتح جميع الملفات الـ 26 المحفوظة في PhotoCraft داخل Photoshop. كان التعديل الوحيد طبقة فارغة. ومع ذلك قد تظل الأنماط وتعديلات الدرجة/التشبع تغيّر الألوان.",
-    breakdown: "إلى أي مدى طابق PhotoCraft برنامج Photoshop؟",
+    breakdown: "فروق الألوان في {{total}} ملف PSD",
     uncounted: "لا تغطي هذه النتائج صور 32-bit أو ألواح الرسم.",
     identical: "متطابق",
     accepted: "فروق طفيفة",

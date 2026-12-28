@@ -5121,7 +5121,7 @@ const jaJP = {
     handoff: "2 つの Mac アプリの比較",
     existing:
       "PhotoCraft で保存した全 26 ファイルは Photoshop で再度開けました。行った編集は空のレイヤーの追加のみです。パターンや色相・彩度の調整では色がずれる場合があります。",
-    breakdown: "PhotoCraft は Photoshop をどれだけ忠実に再現したか",
+    breakdown: "PSD {{total}} 件の色の違い",
     uncounted: "これらの結果には 32-bit 画像やアートボードは含まれません。",
     identical: "完全一致",
     accepted: "わずかな差",

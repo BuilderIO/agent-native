@@ -205,12 +205,12 @@
       "t": "색조 및 밝기 클립에는 여기에서 사용할 수 있는 버전이 표시됩니다."
     },
     "rev:photocraft:compat.heading": {
-      "h": "5142c9bd3efd",
-      "t": "기존 PSD 파일도 똑같이 보일까요?"
+      "h": "4d391812085f",
+      "t": "PhotoCraft에서도 PSD가 똑같이 보이나요?"
     },
     "rev:photocraft:compat.body": {
-      "h": "faf8e7a3cd43",
-      "t": "**Text, Levels and Curves는 Mac에서 테스트한 작은 샘플에서는 제대로 보였습니다.** Masks, patterns, Hue/Saturation와 블렌드 모드를 결합한 clipping에서는 차이가 나타났습니다.\n\n색상 비교에서는 32비트 파일과 아트보드를 제외했습니다.\n\n**대용량 PSD는 웹 앱의 메모리 한도를 초과할 수 있습니다.** PhotoCraft는 604 MB 파일을 열었지만 708 MB 파일은 거부했습니다. 픽셀만으로 2.84 GB의 메모리가 필요하다고 추정해 2.15 GB 한도를 넘었습니다."
+      "h": "60f71ee7f492",
+      "t": "**편집하기 전에 질감과 그림자, 하이라이트를 확인하세요.** PhotoCraft에서 일부가 밋밋해 보였지만 저장한 파일을 Photoshop에서 다시 열자 원래대로 보였습니다.\n\n**파일을 돌려보낼 때는 텍스트도 확인하세요.** 제목을 계속 편집할 수 있어도 위치가 달라질 수 있습니다."
     },
     "rev:photocraft:compat.evidence": {
       "h": "c7db2f782044",
@@ -751,6 +751,14 @@
     "rev:photocraft:story:removing-objects.clip.alt": {
       "h": "f8c755c8441d",
       "t": "PhotoCraft 웹 편집기에서 합성 하늘 사진의 열린 하늘에서 스팟 복원 브러시가 작은 어두운 먼지 얼룩을 제거하고 실행 취소하면 얼룩이 있는 원래 이미지로 돌아갑니다"
+    },
+    "rev:photocraft:compat.warning": {
+      "h": "28e51189ed61",
+      "t": "용량이 매우 큰 PSD는 웹 앱에서 열리지 않을 수 있습니다."
+    },
+    "rev:photocraft:compat.sampleDetails": {
+      "h": "b8acfac569b9",
+      "t": "**Text, Levels and Curves는 Mac에서 테스트한 작은 샘플에서는 제대로 보였습니다.** Masks, patterns, Hue/Saturation와 블렌드 모드를 결합한 clipping에서는 차이가 나타났습니다.\n\n**대용량 PSD는 웹 앱의 메모리 한도를 초과할 수 있습니다.** PhotoCraft는 604 MB 파일을 열었지만 708 MB 파일은 거부했습니다. 픽셀만으로 2.84 GB의 메모리가 필요하다고 추정해 2.15 GB 한도를 넘었습니다."
     }
   }
 }

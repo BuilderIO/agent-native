@@ -205,12 +205,12 @@
       "t": "Les extraits sur la teinte et la luminosité montrent la version disponible ici."
     },
     "rev:photocraft:compat.heading": {
-      "h": "5142c9bd3efd",
-      "t": "Vos anciens PSD auront-ils le même rendu ?"
+      "h": "4d391812085f",
+      "t": "Mon PSD aura-t-il le même aspect dans PhotoCraft ?"
     },
     "rev:photocraft:compat.body": {
-      "h": "faf8e7a3cd43",
-      "t": "**Text, Levels et Curves semblaient corrects dans nos petits échantillons sur Mac.** Les masques, les motifs, Hue/Saturation et le clipping avec les blend modes présentaient des différences.\n\nLa comparaison des couleurs exclut les fichiers 32-bit et les artboards.\n\n**Un gros PSD peut dépasser la limite de mémoire de l’application web.** PhotoCraft a ouvert notre fichier de 604 Mo, mais a refusé un fichier de 708 Mo. Il a estimé que les pixels seuls nécessitaient 2,84 Go de mémoire, au-dessus de sa limite de 2,15 Go."
+      "h": "60f71ee7f492",
+      "t": "**Vérifiez les textures, les ombres et les hautes lumières avant toute modification.** Certaines paraissaient plus plates dans PhotoCraft, mais ont retrouvé leur aspect initial à la réouverture du fichier enregistré dans Photoshop.\n\n**Avant de renvoyer le fichier, vérifiez aussi le texte.** Un titre peut rester modifiable tout en se décalant."
     },
     "rev:photocraft:compat.evidence": {
       "h": "c7db2f782044",
@@ -751,6 +751,14 @@
     "rev:photocraft:story:removing-objects.clip.alt": {
       "h": "f8c755c8441d",
       "t": "Éditeur web PhotoCraft avec une photo de ciel synthétique où le Pinceau correcteur localisé supprime une petite tache de poussière sombre dans le ciel dégagé, puis Annuler restaure l’image d’origine avec la tache"
+    },
+    "rev:photocraft:compat.warning": {
+      "h": "28e51189ed61",
+      "t": "Les très gros fichiers PSD risquent de ne pas s’ouvrir dans l’application web."
+    },
+    "rev:photocraft:compat.sampleDetails": {
+      "h": "b8acfac569b9",
+      "t": "**Text, Levels et Curves semblaient corrects dans nos petits échantillons sur Mac.** Les masques, les motifs, Hue/Saturation et le clipping avec les blend modes présentaient des différences.\n\n**Un gros PSD peut dépasser la limite de mémoire de l’application web.** PhotoCraft a ouvert notre fichier de 604 Mo, mais a refusé un fichier de 708 Mo. Il a estimé que les pixels seuls nécessitaient 2,84 Go de mémoire, au-dessus de sa limite de 2,15 Go."
     }
   }
 }

@@ -65,8 +65,11 @@ export const photocraft: AppGuide = {
     ],
   },
   compatibility: {
-    heading: "Will your old PSDs look the same?",
-    body: "**Text, Levels and Curves looked right in our small Mac samples.** Masks, patterns, Hue/Saturation and clipping with blend modes showed differences.\n\nThe color comparison excludes 32-bit files and artboards.\n\n**A large PSD can exceed the web app’s memory limit.** PhotoCraft opened our 604 MB file but refused a 708 MB file. It estimated that the pixels alone needed 2.84 GB of memory, above its 2.15 GB limit.",
+    heading: "Will my PSD look the same in PhotoCraft?",
+    body: "**Check textures, shadows and highlights before you make changes.** Some looked flatter in PhotoCraft, even though they looked right again when we reopened the saved file in Photoshop.\n\n**If you’re sending the file back, check the text too.** A headline can stay editable but move out of place.",
+    warning: "Very large PSDs may not open in the web app.",
+    sampleDetails:
+      "**Text, Levels and Curves looked right in our small Mac samples.** Masks, patterns, Hue/Saturation and clipping with blend modes showed differences.\n\n**A large PSD can exceed the web app’s memory limit.** PhotoCraft opened our 604 MB file but refused a 708 MB file. It estimated that the pixels alone needed 2.84 GB of memory, above its 2.15 GB limit.",
     evidence: {
       label: "See all 26 results",
       href: "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/psd-import/mac-apps/README.md",

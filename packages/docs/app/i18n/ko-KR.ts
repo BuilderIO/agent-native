@@ -5081,7 +5081,7 @@ const koKR = {
     handoff: "두 Mac 앱 비교",
     existing:
       "PhotoCraft에서 저장한 26개 파일 모두 Photoshop에서 다시 열렸습니다. 빈 레이어 하나만 추가하는 편집을 했습니다. 패턴과 색조/채도 보정에서는 여전히 색상이 달라질 수 있었습니다.",
-    breakdown: "PhotoCraft는 Photoshop과 얼마나 일치했나요?",
+    breakdown: "PSD 파일 {{total}}개의 색상 차이",
     uncounted:
       "이 결과에는 32-bit 이미지나 대지(아트보드)가 포함되지 않습니다.",
     identical: "동일",

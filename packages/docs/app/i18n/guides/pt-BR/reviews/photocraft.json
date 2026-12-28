@@ -205,12 +205,12 @@
       "t": "Os clipes de matiz e brilho mostram a versão disponível aqui."
     },
     "rev:photocraft:compat.heading": {
-      "h": "5142c9bd3efd",
-      "t": "Seus PSDs antigos vão ficar iguais?"
+      "h": "4d391812085f",
+      "t": "Meu PSD vai ficar igual no PhotoCraft?"
     },
     "rev:photocraft:compat.body": {
-      "h": "faf8e7a3cd43",
-      "t": "**Texto, Níveis e Curvas pareceram corretos em nossas pequenas amostras no Mac.** Máscaras, padrões, Matiz/Saturação e clipping com modos de mesclagem apresentaram diferenças.\n\nA comparação de cores exclui arquivos de 32 bits e pranchetas.\n\n**Um PSD grande pode exceder o limite de memória do aplicativo web.** O PhotoCraft abriu nosso arquivo de 604 MB, mas recusou um de 708 MB. Ele estimou que apenas os pixels precisavam de 2,84 GB de memória, acima do limite de 2,15 GB."
+      "h": "60f71ee7f492",
+      "t": "**Confira as texturas, as sombras e os realces antes de editar.** Alguns perderam profundidade no PhotoCraft, mas voltaram ao normal quando reabrimos o arquivo salvo no Photoshop.\n\n**Se for devolver o arquivo, confira também o texto.** Um título pode continuar editável e mesmo assim sair do lugar."
     },
     "rev:photocraft:compat.evidence": {
       "h": "c7db2f782044",
@@ -751,6 +751,14 @@
     "rev:photocraft:story:removing-objects.clip.alt": {
       "h": "f8c755c8441d",
       "t": "Editor web PhotoCraft com uma foto sintética do céu onde o Pincel de correção pontual remove uma pequena mancha de poeira escura do céu aberto e desfazer restaura a imagem original com a mancha"
+    },
+    "rev:photocraft:compat.warning": {
+      "h": "28e51189ed61",
+      "t": "Arquivos PSD muito grandes podem não abrir no aplicativo web."
+    },
+    "rev:photocraft:compat.sampleDetails": {
+      "h": "b8acfac569b9",
+      "t": "**Texto, Níveis e Curvas pareceram corretos em nossas pequenas amostras no Mac.** Máscaras, padrões, Matiz/Saturação e clipping com modos de mesclagem apresentaram diferenças.\n\n**Um PSD grande pode exceder o limite de memória do aplicativo web.** O PhotoCraft abriu nosso arquivo de 604 MB, mas recusou um de 708 MB. Ele estimou que apenas os pixels precisavam de 2,84 GB de memória, acima do limite de 2,15 GB."
     }
   }
 }

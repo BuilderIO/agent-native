@@ -4853,7 +4853,7 @@ const zhCN = {
     handoff: "两款 Mac 应用的对比",
     existing:
       "PhotoCraft 保存的全部 26 个文件都能在 Photoshop 中重新打开。唯一的编辑只是添加一个空图层。图案和色相/饱和度调整仍可能导致偏色。",
-    breakdown: "PhotoCraft 与 Photoshop 的还原度有多高？",
+    breakdown: "{{total}} 个 PSD 文件的颜色差异",
     uncounted: "这些结果不包含 32-bit 图像或画板。",
     identical: "完全一致",
     accepted: "细微差异",

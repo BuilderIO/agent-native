@@ -5207,7 +5207,7 @@ const deDE = {
     handoff: "Wie die beiden Mac-Apps im Vergleich abschneiden",
     existing:
       "Alle 26 in PhotoCraft gespeicherten Dateien ließen sich in Photoshop wieder öffnen. Die einzige Änderung war eine leere Ebene. Muster sowie Farbton/Sättigung-Korrekturen konnten dennoch Farben verschieben.",
-    breakdown: "Wie genau stimmte PhotoCraft mit Photoshop überein?",
+    breakdown: "Farbunterschiede bei {{total}} PSD-Dateien",
     uncounted:
       "Diese Ergebnisse decken keine 32-bit-Bilder oder Zeichenflächen ab.",
     identical: "Identisch",
