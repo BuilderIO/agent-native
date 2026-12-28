@@ -633,8 +633,8 @@
       "t": "Zen scrollt in einem Artikel über Straßenbäume nach unten zu einem Temperaturdiagramm und dann zurück nach oben."
     },
     "rev:zen:story:can-i-see-two-pages-at-once.clip.alt": {
-      "h": "202d26596fd1",
-      "t": "Zen Browser 1.27.1b für Mac mit fiktiven lokalen Studio-schedule- und Session-notes-Beispielseiten auf Loopback, bei dem ein Rechtsklick auf den Notizen-Tab und Add Split View Session notes links und Studio schedule rechts in nativer Zen-Split-Ansicht zeigt und das Schließen des Notizen-Bereichs und erneute Öffnen des Notizen-Tabs dann die einzelne Seite wiederherstellt"
+      "h": "e94689ad0417",
+      "t": "Zen Browser 1.27.1b für Mac mit fiktiven lokalen Studio-schedule- und Session-notes-Beispielseiten, bei dem ein Rechtsklick auf den Notizen-Tab und Add Split View Session notes links und Studio schedule rechts in nativer Zen-Split-Ansicht zeigt und das Schließen des Notizen-Bereichs und erneute Öffnen des Notizen-Tabs dann die einzelne Seite wiederherstellt"
     },
     "rev:zen:quickTake": {
       "h": "c0bbb160bf00",

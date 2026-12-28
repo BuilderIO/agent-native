@@ -421,8 +421,8 @@
       "t": "كيف قسنا الوقت، وكل جولة"
     },
     "rev:hyperframes:story:without-code.clip.alt": {
-      "h": "2917a143a5e2",
-      "t": "معاينة HyperFrames Studio لبطاقة عنوان Autumn show حيث يؤدي النقر على العنوان إلى فتح إعدادات Inspector الخاصة به، ويؤدي تحرير النصوص إلى Winter show والحجم من 58px إلى 76px إلى تحديث المعاينة مباشرة، ثم تعيد استعادة Autumn show بحجم 58px إلغاء تحديد العنوان"
+      "h": "1384cf00c551",
+      "t": "يُظهر HyperFrames Studio تغير العنوان من Autumn show إلى Winter show في المعاينة والعودة مجددًا."
     },
     "rev:hyperframes:quickTake": {
       "h": "980453560c8c",

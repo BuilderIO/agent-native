@@ -905,12 +905,12 @@
       "t": "slots.ts पर VS Code एडिटर जहाँ Cmd+P Quick Open SlotPicker.tsx तक फ़िल्टर करता है, उस पर क्लिक करने से एडिटर उस फ़ाइल पर जाता है और उसके अंदर स्क्रॉल करता है, फिर टैब बंद करने से slots.ts वापस आ जाता है"
     },
     "rev:code-server:story:open-files.clip.alt": {
-      "h": "d82df10e716b",
-      "t": "छह खुले shop-app टैब के साथ लूपबैक पर code-server 4.151.0 जहाँ Command-P Quick Open हर खुली फ़ाइल सूचीबद्ध करता है और .test टाइप करने से सूची cart.test.ts और tax.test.ts तक सीमित हो जाती है, फिर Escape और cart.ts पर क्लिक करने से शुरुआती टैब वापस आ जाते हैं"
+      "h": "c2035a14c2ba",
+      "t": "छह खुले shop-app टैब के साथ code-server 4.151.0 जहाँ Command-P Quick Open हर खुली फ़ाइल सूचीबद्ध करता है और .test टाइप करने से सूची cart.test.ts और tax.test.ts तक सीमित हो जाती है, फिर Escape और cart.ts पर क्लिक करने से शुरुआती टैब वापस आ जाते हैं"
     },
     "rev:code-server:story:extensions.clip.alt": {
-      "h": "277cf364b4cb",
-      "t": "लूपबैक पर code-server 4.151.0 के साथ खुला सिंथेटिक pricing.ts कार्यक्षेत्र जहाँ Extensions साइडबार खोज @id:python.vscode-pylance के लिए No extensions found दिखाती है, फिर खोज साफ़ करने से Explorer और pricing.ts वापस आते हैं"
+      "h": "fe1aff9c68e4",
+      "t": "code-server 4.151.0 के साथ खुला सिंथेटिक pricing.ts कार्यक्षेत्र जहाँ Extensions साइडबार खोज @id:python.vscode-pylance के लिए No extensions found दिखाती है, फिर खोज साफ़ करने से Explorer और pricing.ts वापस आते हैं"
     },
     "rev:code-server:quickTake": {
       "h": "96b80f33c863",

@@ -829,8 +829,8 @@
       "t": "إصدار GridCraft على الويب مع جدول واسع Region و Jan و Feb و Mar محددًا حيث يعيد Data ثم Unpivot Columns تشكيله في ستة صفوف Region و Month و Sales مرتبة على ورقة Sheet1 (Unpivoted) جديدة، ثم يعيد التراجع الجدول الواسع"
     },
     "rev:gridcraft:story:formulas.clip.alt": {
-      "h": "e900f7224e25",
-      "t": "إصدار GridCraft على الويب مع قائمة قطع خيالية حيث تحسب كتابة =XLOOKUP(D2,A2:A6,B2:B6) تحت Lookup Monitor arm القيمة 129 مباشرة، ويُظهر إعادة تحديد النتيجة الصيغة بجانب 129، ثم يزيل التراجع الصيغة ويعيد الخلية الفارغة"
+      "h": "aba340a42ebc",
+      "t": "يُظهر GridCraft القيمة 129 كنتيجة XLOOKUP لـ Monitor arm. ويُظهر تحديد الخلية الصيغة."
     },
     "rev:gridcraft:story:macros.clip.alt": {
       "h": "0bfbee318a02",

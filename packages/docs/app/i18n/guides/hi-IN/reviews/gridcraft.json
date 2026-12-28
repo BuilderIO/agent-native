@@ -829,8 +829,8 @@
       "t": "चुनी हुई चौड़ी Region, Jan, Feb और Mar टेबल के साथ GridCraft वेब संस्करण जहाँ Data और Unpivot Columns इसे नई Sheet1 (Unpivoted) शीट पर छह साफ़ Region, Month और Sales पंक्तियों में बदल देता है, फिर Undo करने से चौड़ी टेबल वापस आ जाती है"
     },
     "rev:gridcraft:story:formulas.clip.alt": {
-      "h": "e900f7224e25",
-      "t": "GridCraft वेब संस्करण के साथ काल्पनिक पुर्ज़ों की सूची जहाँ Lookup Monitor arm के नीचे =XLOOKUP(D2,A2:A6,B2:B6) टाइप करने से 129 लाइव गणना होता है, परिणाम फिर चुनने पर 129 के बगल में सूत्र दिखता है, फिर Undo करने से सूत्र हटकर खाली सेल वापस आ जाता है"
+      "h": "aba340a42ebc",
+      "t": "GridCraft Monitor arm के लिए XLOOKUP परिणाम के रूप में 129 दिखाता है। सेल चुनने पर सूत्र दिखता है।"
     },
     "rev:gridcraft:story:macros.clip.alt": {
       "h": "0bfbee318a02",

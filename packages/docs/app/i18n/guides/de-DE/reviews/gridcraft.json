@@ -829,8 +829,8 @@
       "t": "Die GridCraft-Webedition mit ausgewählter breiter Region-, Jan-, Feb- und Mar-Tabelle, bei der Data und Unpivot Columns sie in sechs geordnete Region-, Month- und Sales-Zeilen auf einem neuen Blatt Sheet1 (Unpivoted) umformt und Undo dann die breite Tabelle wiederherstellt"
     },
     "rev:gridcraft:story:formulas.clip.alt": {
-      "h": "e900f7224e25",
-      "t": "Die GridCraft-Webedition mit einer fiktiven Teileliste, bei der die Eingabe von =XLOOKUP(D2,A2:A6,B2:B6) unter Lookup Monitor arm live 129 berechnet, die erneute Auswahl des Ergebnisses die Formel neben 129 zeigt und Undo sie dann zur leeren Zelle entfernt"
+      "h": "aba340a42ebc",
+      "t": "GridCraft zeigt 129 als XLOOKUP-Ergebnis für Monitor arm. Das Auswählen der Zelle zeigt die Formel."
     },
     "rev:gridcraft:story:macros.clip.alt": {
       "h": "0bfbee318a02",

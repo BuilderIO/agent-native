@@ -629,12 +629,12 @@
       "t": "PdfCraft 웹 에디션에서 녹색 페이지를 두 번째 페이지에서 네 번째 페이지로 드래그하면 노란색과 보라색 페이지가 위로 이동합니다."
     },
     "rev:pdfcraft:story:edit-text.clip.alt": {
-      "h": "98a0d95a1cd5",
-      "t": "루프백의 PdfCraft 웹 0.23.2에서 The quick invented fox visits the harbor라고 쓰인 합성 한 줄 PDF를 보여주며, invented를 더블 클릭하고 드래그해 curious를 입력하면 제자리에서 단어가 교체되고, 한 번의 실행 취소로 invented가 복원됩니다"
+      "h": "b236d3c52d9a",
+      "t": "PdfCraft 웹 0.23.2에서 The quick invented fox visits the harbor라고 쓰인 합성 한 줄 PDF를 보여주며, invented를 더블 클릭하고 드래그해 curious를 입력하면 제자리에서 단어가 교체되고, 한 번의 실행 취소로 invented가 복원됩니다"
     },
     "rev:pdfcraft:story:redaction.clip.alt": {
-      "h": "bdc1a389c1be",
-      "t": "루프백의 PdfCraft 웹 0.23.2에서 합성 현장 보고서 PDF를 보여주며 가상의 Account code PINE-4082 위에 레댁션 표시를 그리고 레댁션을 적용하면 검은 막대로 덮이고, 두 번 실행 취소하면 표시가 사라져 페이지로 복원됩니다"
+      "h": "4fa46db5e74e",
+      "t": "PdfCraft 웹 0.23.2에서 합성 현장 보고서 PDF를 보여주며 가상의 Account code PINE-4082 위에 레댁션 표시를 그리고 레댁션을 적용하면 검은 막대로 덮이고, 두 번 실행 취소하면 표시가 사라져 페이지로 복원됩니다"
     },
     "forms": {
       "h": "baf2be633c1c",

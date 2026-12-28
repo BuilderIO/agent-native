@@ -829,8 +829,8 @@
       "t": "La edición web de GridCraft con una tabla ancha Region, Jan, Feb y Mar seleccionada donde Data y Unpivot Columns la reorganiza en seis filas ordenadas Region, Month y Sales en una nueva hoja Sheet1 (Unpivoted), y luego deshacer restaura la tabla ancha"
     },
     "rev:gridcraft:story:formulas.clip.alt": {
-      "h": "e900f7224e25",
-      "t": "La edición web de GridCraft con una lista de piezas ficticia donde escribir =XLOOKUP(D2,A2:A6,B2:B6) bajo Lookup Monitor arm calcula 129 en vivo, volver a seleccionar el resultado muestra la fórmula junto a 129, y luego deshacer la quita de vuelta a la celda vacía"
+      "h": "aba340a42ebc",
+      "t": "GridCraft muestra 129 como el resultado de XLOOKUP para Monitor arm. Al seleccionar la celda se muestra la fórmula."
     },
     "rev:gridcraft:story:macros.clip.alt": {
       "h": "0bfbee318a02",

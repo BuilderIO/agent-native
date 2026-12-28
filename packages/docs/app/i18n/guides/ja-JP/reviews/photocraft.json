@@ -749,8 +749,8 @@
       "t": "ブラシツールが選択された空白の白いキャンバス上の PhotoCraft ウェブエディターで、キャンバス上をドラッグすると滑らかな黒い S 字カーブが描かれヒストグラムが更新され、元に戻すとキャンバスが空白に戻ります"
     },
     "rev:photocraft:story:cutouts.clip.alt": {
-      "h": "14b2225b4fec",
-      "t": "ループバック上の PhotoCraft ウェブエディターで合成黒色矩形を表示し、Object Selection ボックスをドラッグしてレイヤーマスクを追加すると切り抜きの外側がチェッカーボード透過で隠れ、元に戻すと白背景の矩形に戻ります"
+      "h": "b8a8de0aa4d4",
+      "t": "PhotoCraft ウェブエディターで合成黒色矩形を表示し、Object Selection ボックスをドラッグしてレイヤーマスクを追加すると切り抜きの外側がチェッカーボード透過で隠れ、元に戻すと白背景の矩形に戻ります"
     },
     "rev:photocraft:story:removing-objects.clip.alt": {
       "h": "f8c755c8441d",

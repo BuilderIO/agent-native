@@ -93,12 +93,12 @@
       "t": "FigCraft 中的旅遊頁面，包含一張標題卡片和六張行程卡片。頁面變窄時，卡片會換行並減少欄數，接著頁面再度變寬。"
     },
     "rev:figcraft:slides[1].alt": {
-      "h": "9e1dd906a2f0",
-      "t": "FigCraft 原型連結串起一個虛構渡輪應用程式模型中的各個畫面。"
+      "h": "8da06631b857",
+      "t": "在 FigCraft 中，一條原型連結串接了兩個空白框架。"
     },
     "rev:figcraft:slides[1].clip.alt": {
-      "h": "9e1dd906a2f0",
-      "t": "FigCraft 原型連結串起一個虛構渡輪應用程式模型中的各個畫面。"
+      "h": "8da06631b857",
+      "t": "在 FigCraft 中，一條原型連結串接了兩個空白框架。"
     },
     "rev:figcraft:slides[2].alt": {
       "h": "2ee0c68984a5",

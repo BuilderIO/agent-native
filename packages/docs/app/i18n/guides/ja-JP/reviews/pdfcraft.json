@@ -629,12 +629,12 @@
       "t": "PdfCraft のウェブ版では、緑色のページを2ページ目から4ページ目へドラッグすると、黄色と紫色のページが上に移動します。"
     },
     "rev:pdfcraft:story:edit-text.clip.alt": {
-      "h": "98a0d95a1cd5",
-      "t": "ループバック上の PdfCraft ウェブ 0.23.2 で The quick invented fox visits the harbor と書かれた合成1行PDFを表示し、ダブルクリックして invented をドラッグ選択し curious と入力すると単語がその場で置き換わり、1回の元に戻しで invented に復元されます"
+      "h": "b236d3c52d9a",
+      "t": "PdfCraft ウェブ 0.23.2 で The quick invented fox visits the harbor と書かれた合成1行PDFを表示し、ダブルクリックして invented をドラッグ選択し curious と入力すると単語がその場で置き換わり、1回の元に戻しで invented に復元されます"
     },
     "rev:pdfcraft:story:redaction.clip.alt": {
-      "h": "bdc1a389c1be",
-      "t": "ループバック上の PdfCraft ウェブ 0.23.2 で合成フィールドレポートPDFを表示し、架空の Account code PINE-4082 の上にレダクションマークを描いてレダクションを適用すると黒いバーで覆われ、2回の元に戻しでマークが消えてページに戻ります"
+      "h": "4fa46db5e74e",
+      "t": "PdfCraft ウェブ 0.23.2 で合成フィールドレポートPDFを表示し、架空の Account code PINE-4082 の上にレダクションマークを描いてレダクションを適用すると黒いバーで覆われ、2回の元に戻しでマークが消えてページに戻ります"
     },
     "forms": {
       "h": "baf2be633c1c",

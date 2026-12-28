@@ -169,8 +169,8 @@
       "t": "TinyPNG は設定を自動で選びます。Squoosh ではスライダーを動かすと分割プレビューが更新されるため、細部の劣化に対してファイルサイズを小さくする価値があるか判断できます。"
     },
     "rev:squoosh:story:quality.clip.alt": {
-      "h": "def07be9c3bf",
-      "t": "ループバック上の Squoosh で Carol M. Highsmith の Heceta Head Lighthouse 写真を表示し、MozJPEG Quality スライダーを75から11へ段階的に下げるとファイルが374 kBから48.8 kBになり空がブロック状で縁が崩れ、比較ハンドルをドラッグすると圧縮側が表示され、Quality 75 を復元すると開始に戻ります"
+      "h": "84617cfd190f",
+      "t": "Squoosh で Carol M. Highsmith の Heceta Head Lighthouse 写真を表示し、MozJPEG Quality スライダーを75から11へ段階的に下げるとファイルが374 kBから48.8 kBになり空がブロック状で縁が崩れ、比較ハンドルをドラッグすると圧縮側が表示され、Quality 75 を復元すると開始に戻ります"
     },
     "rev:squoosh:story:transparent.heading": {
       "h": "ab6ceea70df9",
@@ -597,12 +597,12 @@
       "t": "透明な六角形ロゴのある Squoosh で、左に元の画像、右に透明な背景を黒に潰す MozJPEG が表示され、ロスレス WebP に切り替えると透明な背景が復元されファイルサイズが抑えられ、MozJPEG に戻すと開始状態に戻ります"
     },
     "rev:squoosh:story:formats-and-limits.clip.alt": {
-      "h": "11aa1d6f8a9a",
-      "t": "ループバック上の Squoosh で Matterhorn 写真を Quality 75、100 kB で表示し、Limit size 200 kB を設定して Fit を押すと Quality が 86、191 kB に上がり、比較ハンドルをドラッグすると圧縮側が表示され、Quality 75 を復元すると開始に戻ります"
+      "h": "ffc31b392290",
+      "t": "Squoosh で Matterhorn 写真を Quality 75、100 kB で表示し、Limit size 200 kB を設定して Fit を押すと Quality が 86、191 kB に上がり、比較ハンドルをドラッグすると圧縮側が表示され、Quality 75 を復元すると開始に戻ります"
     },
     "rev:squoosh:story:many-images.clip.alt": {
-      "h": "210106433da1",
-      "t": "ループバック上の Squoosh Batch ワークスペースで内蔵デモ JPEG 2点 panda-photo.jpg と artwork-scan.jpg を表示し、バッチリストが 5.71 MB から 1.25 MB になり、Compare を開いて戻っても結果は保たれ、Save all JPEGs をクリックするとダウンロードされ、ワークスペースが復元されます"
+      "h": "30399e9c21c0",
+      "t": "Squoosh Batch ワークスペースで内蔵デモ JPEG 2点 panda-photo.jpg と artwork-scan.jpg を表示し、バッチリストが 5.71 MB から 1.25 MB になり、Compare を開いて戻っても結果は保たれ、Save all JPEGs をクリックするとダウンロードされ、ワークスペースが復元されます"
     },
     "rev:squoosh:quickTake": {
       "h": "60506a41c3f6",

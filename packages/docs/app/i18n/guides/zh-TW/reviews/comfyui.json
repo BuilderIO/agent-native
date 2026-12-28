@@ -533,8 +533,8 @@
       "t": "ComfyUI 空白畫布上，放下一個已儲存的工作流程 PNG 會恢復四個已連接的節點（Load Image、Upscale Image、Sharpen Image 和 Preview Image）及其設定，預覽為空，然後清除工作流程回到空白畫布"
     },
     "rev:comfyui:story:boxes.clip.alt": {
-      "h": "aa85733958a4",
-      "t": "CPU 本機 loopback 的 ComfyUI 0.50.0 前端 1.62.4 裡有一條合成花園圖像工作流，把中間的 Upscale Image 框從 512 拖到 1024 並向右拖再拖回，連結保持連接，然後輸回 512 即恢復初始工作流"
+      "h": "2c71f2547233",
+      "t": "ComfyUI 0.50.0 前端 1.62.4 裡有一條合成花園圖像工作流，把中間的 Upscale Image 框從 512 拖到 1024 並向右拖再拖回，連結保持連接，然後輸回 512 即恢復初始工作流"
     },
     "rev:comfyui:story:many-pictures.b[2].img[0].alt": {
       "h": "5931a4b655de",

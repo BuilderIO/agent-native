@@ -569,12 +569,12 @@
       "t": "La tabla ficticia Regional sales de Univer Sheets donde el desplegable del filtro Region borra la selección y marca solo West para que Confirm deje solo los tres pedidos de West, y luego Select All y Confirm restauran los nueve pedidos"
     },
     "rev:univer:story:in-your-own-page.clip.alt": {
-      "h": "4893f4674c97",
-      "t": "Univer Sheets 0.6.6 en bucle local en una página de presupuesto ficticia de Northwind Furniture donde cambiar la cantidad de Oak side chair de 4 a 5 actualiza el total en vivo a $3,360 y el depósito a $1,008 junto a la hoja, y luego deshacer restaura $3,140"
+      "h": "3645fab469ed",
+      "t": "Univer Sheets 0.6.6 en una página de presupuesto ficticia de Northwind Furniture donde cambiar la cantidad de Oak side chair de 4 a 5 actualiza el total en vivo a $3,360 y el depósito a $1,008 junto a la hoja, y luego deshacer restaura $3,140"
     },
     "rev:univer:story:what-costs-extra.clip.alt": {
-      "h": "a808ac6ffc46",
-      "t": "Univer Sheets 1.6.3 en bucle local con una tabla ficticia de ventas regionales seleccionada donde el elemento Quick pivot con clic derecho abre la barra lateral del complemento gratuito con los campos Region, Month y Sales inferidos, Update pivot escribe la hoja de totales con Grand Total 3,767, y luego Undo vuelve a la hoja original"
+      "h": "9e7cbae5301b",
+      "t": "Univer Sheets 1.6.3 con una tabla ficticia de ventas regionales seleccionada donde el elemento Quick pivot con clic derecho abre la barra lateral del complemento gratuito con los campos Region, Month y Sales inferidos, Update pivot escribe la hoja de totales con Grand Total 3,767, y luego Undo vuelve a la hoja original"
     },
     "rev:univer:quickTake": {
       "h": "1041f4a2ed6a",
