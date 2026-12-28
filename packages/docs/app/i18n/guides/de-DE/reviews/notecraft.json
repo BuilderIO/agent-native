@@ -217,8 +217,8 @@
       "t": "Kann ich seitenübergreifend suchen, ohne meine Stelle zu verlieren?"
     },
     "rev:notecraft:story:searching-in-notecraft.body": {
-      "h": "15994b756635",
-      "t": "**Die Suche hält deine Treffer neben der offenen Seite.** Du kannst zwischen Ergebnissen wechseln, ohne von vorn zu beginnen. Jede Seite mit unserem Suchwort erschien in der Liste.\n\nNachdem wir den Textleser in NoteCraft 0.0.44 eingerichtet hatten, suchten wir nach QUERCUS, einem Wort, das nur in einem Bild gedruckt war. Ein Klick auf den einzigen Treffer öffnete die richtige Notiz. Drei frühere Versionen des Bildes las NoteCraft falsch."
+      "h": "3614c4902475",
+      "t": "**Suchergebnisse bleiben neben der offenen Seite.** Du kannst zwischen Treffern wechseln, ohne von vorn zu beginnen.\n\nNach Einrichtung der Texterkennung fand NoteCraft 0.0.44 die richtige Notiz über ein Wort, das nur in einem Bild vorkam. Es las drei frühere Versionen des Bildes falsch, sodass ein fehlendes Ergebnis eine Übereinstimmung nicht ausschließt."
     },
     "rev:notecraft:story:searching-in-notecraft.img[0].alt": {
       "h": "131bdfcd44c9",

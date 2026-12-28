@@ -251,7 +251,7 @@ export const figcraft: AppGuide = {
       blocks: [
         {
           text: [
-            "We changed the main button from white to orange. **All four product cards picked up the change at once.**",
+            "**A single button edit updated all four product cards.** There was no need to recolor each copy separately.",
           ],
         },
         {

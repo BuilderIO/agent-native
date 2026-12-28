@@ -61,12 +61,12 @@
       "t": "PhotoCraft lleva la distribución, los atajos y el flujo de trabajo con PSD de Photoshop a un editor gratuito en fase alfa temprana, pero no incluye plugins de Photoshop, Relleno generativo ni recortes limpios con un solo clic."
     },
     "rev:photocraft:v.intro": {
-      "h": "f416effbd870",
-      "t": "Nuestro titular de **PhotoCraft** siguió editable en Photoshop con la misma fuente y espaciado. También se desplazó ligeramente a la izquierda."
+      "h": "e0f24ef831bd",
+      "t": "Un titular puede seguir siendo editable en Photoshop y aun así desplazarse de su sitio al volver de **PhotoCraft**."
     },
     "rev:photocraft:v.good[0]": {
-      "h": "a7d9f876dda5",
-      "t": "**Un compañero aún puede editar textos sencillos en Photoshop.** El nombre de la ciudad que cambiamos en un póster siguió siendo editable al devolver el PSD."
+      "h": "8d4d66e248dc",
+      "t": "**Un compañero aún puede editar texto sencillo en Photoshop.** Un titular puede conservar su fuente y espaciado aunque cambie su posición."
     },
     "rev:photocraft:v.good[1]": {
       "h": "6dadcd6877bc",
@@ -485,8 +485,8 @@
       "t": "¿Podría un compañero abrir el PSD en Photoshop?"
     },
     "rev:photocraft:st:template-test.result": {
-      "h": "5cfb0b8ab461",
-      "t": "**Sí, en el caso de textos sencillos.** La palabra que cambiamos en un póster siguió siendo editable en Photoshop con la misma fuente, tamaño y espaciado entre letras, aunque quedó un poco más a la izquierda."
+      "h": "01e7d9c6862f",
+      "t": "**Sí, para texto sencillo.** El titular siguió siendo editable en Photoshop con la misma fuente, tamaño y espaciado entre letras. Comprueba la alineación antes de imprimir, ya que el texto se desplazó ligeramente a la izquierda."
     },
     "rev:photocraft:st:template-test.advice": {
       "h": "3b48be5bc4d8",

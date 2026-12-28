@@ -53,8 +53,8 @@
       "t": "O Shotcut é uma boa opção para quem faz seus próprios tutoriais, vídeos de pessoas falando e filmes de família. Continue com o Premiere Pro se as pessoas enviarem projetos feitos nele ou se você usar várias câmeras."
     },
     "rev:shotcut:v.intro": {
-      "h": "d90f2076e0d3",
-      "t": "No Mac, o **Shotcut** travou quando saímos com um projeto aberto. Fechar o projeto primeiro evitou o travamento."
+      "h": "e33f03e7fda9",
+      "t": "Mudar para o **Shotcut** no meio de um projeto significa reconstruir sua edição. Ele não consegue abrir uma timeline do Premiere Pro."
     },
     "rev:shotcut:v.good[0]": {
       "h": "8c483f2b854d",
@@ -297,8 +297,8 @@
       "t": "O Shotcut pode acompanhar um objeto em movimento?"
     },
     "rev:shotcut:story:tracking.b[0].t[0]": {
-      "h": "3aaff895b887",
-      "t": "Desenhamos uma caixa ao redor de uma cabana vermelha. **O Motion Tracker acompanhou a cabana pelo clipe.** "
+      "h": "2d29a262ea06",
+      "t": "**O Motion Tracker pode acompanhar um objeto ao longo do clipe.** "
     },
     "rev:shotcut:story:tracking.b[0].t[1]": {
       "h": "a03a7b49345b",

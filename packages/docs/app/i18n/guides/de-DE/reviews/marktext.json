@@ -181,8 +181,8 @@
       "t": "Kann ich eine Tabelle bearbeiten, ohne Markdown zu tippen?"
     },
     "rev:marktext:story:tables-in-marktext.body": {
-      "h": "43af9f52d113",
-      "t": "**Ja für Tabellen, die Sie selbst erstellen, weniger für eingefügte.** Sie legen Größe und Typ der Tabelle direkt in den Zellen fest, ohne dass Markdown-Symbole angezeigt werden, und Sie können Zeilen und Spalten per Ziehen in eine neue Reihenfolge bringen. Für eine Zeile fahren Sie knapp außerhalb der rechten Tabellenkante über den Bereich, halten den Griff dort kurz fest und ziehen dann. In unserem Linux-Test hat das die Zeile Menu cards über Poster run verschoben und wieder zurück.\n\nEingefügter tabulatorgetrennter Text kann in einer einzigen Zelle landen, prüfen Sie eine eingefügte Tabelle also, bevor Sie sich darauf verlassen. Auch Typora lässt Sie Größe und Typ in den Zellen festlegen, Tabellen sind also kein Grund zu wechseln."
+      "h": "716aa4ed71af",
+      "t": "**Tabellen sind einfacher zu erstellen als einzufügen.** Wähle Größe und Typ direkt in den Zellen. Du kannst Zeilen und Spalten in eine neue Reihenfolge ziehen. Halte unter Linux kurz an dem Griff knapp außerhalb der rechten Kante inne, bevor du eine Zeile ziehst.\n\nEingefügter, tabulatorgetrennter Text kann in einer einzigen Zelle landen, prüfe also das Ergebnis. Auch Typora lässt dich direkt in Zellen tippen, sodass Tabellen allein kaum ein Grund zum Wechseln sind."
     },
     "rev:marktext:story:tables-in-marktext.img[0].alt": {
       "h": "4370243a0f26",

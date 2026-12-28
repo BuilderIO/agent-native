@@ -19,7 +19,7 @@ export const materialcraft: AppGuide = {
     "**Build a surface once and change it with sliders.** Anyone you share the project with can open it in a browser without an account.",
   verdict: {
     intro:
-      "A slider shrinks the stones in a **MaterialCraft** wall. Keeping that change editable in Designer is harder.",
+      "A texture can look right in **MaterialCraft** yet lose edits when your teammate reopens the project in Designer.",
     good: [
       "**You don’t have to build every part yourself.** MaterialCraft comes with a big library of ready-made parts to connect and adjust.",
       "**A slider can change a whole wall.** Make the stones smaller and the pattern updates on the model.",

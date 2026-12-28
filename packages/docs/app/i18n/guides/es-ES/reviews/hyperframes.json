@@ -53,8 +53,8 @@
       "t": "HyperFrames convierte una página web en un vídeo terminado, así que puede volver a renderizar la misma plantilla animada con palabras o cifras nuevas. Sigue usando After Effects para la composición y los proyectos .aep."
     },
     "rev:hyperframes:v.intro": {
-      "h": "3448c186014c",
-      "t": "El editor instalado de **HyperFrames** no pudo exportar nuestro video en Mac. La línea de comandos produjo MP4 que funcionaban."
+      "h": "424a91cb1afc",
+      "t": "Exportar un MP4 desde el editor instalado de **HyperFrames** en Mac puede significar cambiar a la línea de comandos."
     },
     "rev:hyperframes:v.good[0]": {
       "h": "feac5e2f1229",

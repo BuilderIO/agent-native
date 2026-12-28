@@ -211,7 +211,7 @@ export const hyperframes: AppGuide = {
   ],
   verdict: {
     intro:
-      "The installed **HyperFrames** editor couldn’t export our video on Mac. The command line produced working MP4s.",
+      "Exporting an MP4 from the installed **HyperFrames** editor on Mac may mean switching to the command line.",
     good: [
       "**Reuse a chart each week.** You pass new values into a template, so the figures change and the animation stays.",
       "**An agent can get you a long way in one go.** One person let theirs look around their app and asked for a demo video. It still needed a lot of polishing, but the first try did enough to make the video feel possible.",

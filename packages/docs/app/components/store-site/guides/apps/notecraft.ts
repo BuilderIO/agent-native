@@ -156,7 +156,7 @@ export const notecraft: AppGuide = {
       kind: "images",
       id: "searching-in-notecraft",
       heading: "Can I search across pages without losing my place?",
-      body: "**Search keeps your matches beside the open page.** You can move between results without starting over. Every page with our search word appeared in the list.\n\nAfter we set up the text reader in NoteCraft 0.0.44, we searched for QUERCUS, a word printed only in a picture. Clicking the one result opened the right note. NoteCraft misread three earlier versions of the picture.",
+      body: "**Search results stay beside the open page.** You can move between matches without starting over.\n\nWith its text reader set up, NoteCraft 0.0.44 found the right note from a word that appeared only in a picture. It misread three earlier versions of the picture, so a missing result doesn’t rule out a match.",
       images: [
         {
           label: "NoteCraft, five matches for “mountain”",

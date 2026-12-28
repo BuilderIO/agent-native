@@ -53,8 +53,8 @@
       "t": "CADCraft 的免费网页版适合不需要再交回 AutoCAD 的 DXF 图纸。如果客户需要可编辑的图纸、3D 模型或关联的图纸集，请继续使用 AutoCAD。"
     },
     "rev:cadcraft:v.intro": {
-      "h": "f31ac0b2b357",
-      "t": "我们的填充图案打印清楚，在把图纸保存为 DXF 时仍能在 **CADCraft** 中编辑。"
+      "h": "59d36489e179",
+      "t": "一张图纸在 **CADCraft** 里看起来没问题，但客户在 AutoCAD 中打开时仍可能发生变化。"
     },
     "rev:cadcraft:v.good[0]": {
       "h": "bb5f7f012c3a",

@@ -49,8 +49,8 @@
       "t": "FilmCraft es un editor de vídeo gratuito con una línea de tiempo al estilo de Premiere. Descubra cómo gestiona ediciones existentes, subtítulos SRT y exportaciones en 4K."
     },
     "rev:filmcraft:v.intro": {
-      "h": "0743c6f70b58",
-      "t": "Abrir una línea de tiempo de Premiere en **FilmCraft** fue solo el principio. Tuvimos que reconectar las imágenes a mano."
+      "h": "849dc7fa4845",
+      "t": "Una línea de tiempo exportada desde Premiere puede abrirse en **FilmCraft** con cada corte en su sitio y cada toma desaparecida."
     },
     "rev:filmcraft:v.good[0]": {
       "h": "7829ba891c3d",
@@ -61,8 +61,8 @@
       "t": "**Puedes seguir editando los subtítulos.** Importa un archivo SRT, corrige el texto y vuelve a guardarlo como archivo independiente."
     },
     "rev:filmcraft:v.good[2]": {
-      "h": "138a1d5291ed",
-      "t": "**Graba los cambios de volumen mientras escuchas.** En FilmCraft 0.21.1 para Mac, movimos el fader de pista durante la reproducción en modo Write. El fader repitió esos movimientos después de volver a abrir el proyecto."
+      "h": "9b9cc432359a",
+      "t": "**Graba los cambios de volumen mientras escuchas.** En FilmCraft 0.21.1 para Mac, el modo Write guardó los movimientos del fader y los reprodujo al reabrir el proyecto."
     },
     "rev:filmcraft:v.bad[0]": {
       "h": "970ca2c3b935",
@@ -353,8 +353,8 @@
       "t": "¿Puedo bajar la música cuando alguien empieza a hablar?"
     },
     "rev:filmcraft:story:audio.body": {
-      "h": "beaa34d14166",
-      "t": "**El mezclador recuerda cómo moviste el fader de pista.** En FilmCraft 0.21.1 para Mac, lo movimos durante la reproducción en modo Write. Después de volver a abrir el proyecto, el fader siguió esos cambios aunque la línea de volumen del clip parecía plana.\n\n**Los complementos de audio se quedan fuera.** FilmCraft no puede cargar VST3 ni Audio Units, así que una mezcla que dependa de ellos necesita reconstruirse."
+      "h": "bf90856c88e5",
+      "t": "**El mezclador recuerda los cambios de volumen aunque la línea en el clip parezca plana.** En FilmCraft 0.21.1 para Mac, el fader de la pista reprodujo los cambios grabados en el modo Write después de reabrir el proyecto.\n\n**Los plug-ins de audio se quedan atrás.** FilmCraft no puede cargar VST3 ni Audio Units, así que una mezcla que dependa de ellos necesita reconstruirse."
     },
     "rev:filmcraft:story:audio.img[0].alt": {
       "h": "876f51a69c01",

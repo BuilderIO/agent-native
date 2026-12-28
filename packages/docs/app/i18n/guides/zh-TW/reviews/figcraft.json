@@ -269,8 +269,8 @@
       "t": "可以一次更新所有出現的按鈕嗎？"
     },
     "rev:figcraft:story:change-every-button.b[0].t[0]": {
-      "h": "f35ef054653c",
-      "t": "我們把主要按鈕從白色改成橘色。**四張產品卡片同時套用了變更。**"
+      "h": "65c1681bbb73",
+      "t": "**編輯一次按鈕，四張產品卡片就全部更新了。** 無需逐個為每個副本重新著色。"
     },
     "rev:figcraft:story:change-every-button.b[1].t[0]": {
       "h": "7d92cff03ded",

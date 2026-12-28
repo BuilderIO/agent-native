@@ -53,8 +53,8 @@
       "t": "CADCrafts kostenlose Web-App eignet sich für DXF-Pläne, die nicht zurück in AutoCAD müssen. Behalten Sie AutoCAD, wenn Kundinnen und Kunden bearbeitbare Zeichnungen zurückbrauchen, 3D-Modelle oder verknüpfte Plansätze benötigen."
     },
     "rev:cadcraft:v.intro": {
-      "h": "f31ac0b2b357",
-      "t": "Unser Schraffurmuster wurde klar gedruckt und blieb in **CADCraft** beim Speichern als DXF editierbar."
+      "h": "59d36489e179",
+      "t": "Eine Zeichnung kann in **CADCraft** richtig aussehen und sich dennoch ändern, wenn dein Kunde sie in AutoCAD öffnet."
     },
     "rev:cadcraft:v.good[0]": {
       "h": "bb5f7f012c3a",

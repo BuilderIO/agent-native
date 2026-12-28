@@ -53,8 +53,8 @@
       "t": "Graphviz Online 是免費網頁工具，會根據你輸入的清單自動畫出連線圖。OmniGraffle 則適合繪製平面圖、線框圖和需要手動擺放標籤的圖表。"
     },
     "rev:graphviz:v.intro": {
-      "h": "3337e270ce02",
-      "t": "我們需要的那條路線很難追蹤，直到 **Graphviz Online** 把城市排成圓形。"
+      "h": "f7929f0df9a4",
+      "t": "**Graphviz Online** 會自動排列你的圖表。讓某個特定的箭頭正好指向你想要的位置，會更難。"
     },
     "rev:graphviz:v.good[0]": {
       "h": "6be4e98da184",

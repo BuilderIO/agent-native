@@ -53,8 +53,8 @@
       "t": "Shotcut 適合自己製作教學影片、談話影片和家庭影片的人。如果別人會傳 Premiere Pro 專案給您，或您會使用多台攝影機，請繼續使用 Premiere Pro。"
     },
     "rev:shotcut:v.intro": {
-      "h": "d90f2076e0d3",
-      "t": "在 Mac 上，開著專案退出時 **Shotcut** 當機了。先關閉專案可避免當機。"
+      "h": "e33f03e7fda9",
+      "t": "在專案進行到一半時轉到 **Shotcut**，意味著要重建你的剪輯。它無法開啟 Premiere Pro 時間軸。"
     },
     "rev:shotcut:v.good[0]": {
       "h": "8c483f2b854d",
@@ -297,8 +297,8 @@
       "t": "Shotcut 能追蹤移動的主體嗎？"
     },
     "rev:shotcut:story:tracking.b[0].t[0]": {
-      "h": "3aaff895b887",
-      "t": "我們在一間紅色小木屋四周畫了一個方框。**動態追蹤器跟著小木屋橫越整段片段。** "
+      "h": "2d29a262ea06",
+      "t": "**Motion Tracker 可以在整段影片中追蹤主體。** "
     },
     "rev:shotcut:story:tracking.b[0].t[1]": {
       "h": "a03a7b49345b",

@@ -49,8 +49,8 @@
       "t": "SoundCraft 是一款免费开源的混音工作室，适合用干净的人声和音乐完成节目。要修复有噪音的录音或共享团队工程，Audition 更有优势。"
     },
     "rev:soundcraft:v.intro": {
-      "h": "5a5edf9c33e8",
-      "t": "我们的录音在 **SoundCraft** 里悄无声息地丢了结尾。把会话采样率与录音对齐后，它又恢复了。"
+      "h": "4ec1068155b5",
+      "t": "如果会话使用不同的采样率，**SoundCraft** 可能会悄无声息地截断长录音的结尾。"
     },
     "rev:soundcraft:v.good[0]": {
       "h": "f6e58e06ff98",

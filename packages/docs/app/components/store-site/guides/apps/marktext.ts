@@ -106,7 +106,7 @@ export const marktext: AppGuide = {
       kind: "images",
       id: "tables-in-marktext",
       heading: "Can I edit a table without typing Markdown?",
-      body: "**Yes for tables you make yourself, less so for ones you paste.** You choose the table’s size and type straight into the cells, with no Markdown symbols showing, and you can drag rows and columns into a new order. For a row, hover just outside the table’s right edge, hold the handle there briefly, then drag. In our Linux test, that moved the Menu cards row above Poster run, and back again.\n\nPasted tab-separated text can land in a single cell, so check a pasted table before relying on it. Typora also lets you pick a size and type in the cells, so tables aren’t a reason to switch.",
+      body: "**Tables are easier to build than to paste.** Choose a size and type directly into the cells. You can drag rows and columns into a new order. On Linux, pause briefly on the handle just outside the right edge before dragging a row.\n\nPasted tab-separated text can land in a single cell, so check the result. Typora also lets you type directly into cells, so tables alone are little reason to switch.",
       images: [
         {
           label: "MarkText, two tables in a passage report",

@@ -61,12 +61,12 @@
       "t": "PhotoCraft 將 Photoshop 的版面、快捷鍵和 PSD 工作流程帶進免費的早期 alpha 編輯器，但沒有 Photoshop 外掛程式、Generative Fill 或乾淨俐落的一鍵去背功能。"
     },
     "rev:photocraft:v.intro": {
-      "h": "f416effbd870",
-      "t": "我們在 **PhotoCraft** 中編輯的標題在 Photoshop 中仍可編輯，字型和字距相同，還略微左移。"
+      "h": "e0f24ef831bd",
+      "t": "標題從 **PhotoCraft** 返回時，在 Photoshop 中仍可編輯，卻可能偏離原位。"
     },
     "rev:photocraft:v.good[0]": {
-      "h": "a7d9f876dda5",
-      "t": "**隊友仍能在 Photoshop 中編輯簡單文字。**我們把 PSD 傳回去後，海報上修改過的城市名稱仍可編輯。"
+      "h": "8d4d66e248dc",
+      "t": "**同事仍可在 Photoshop 中編輯簡單文字。** 即使位置變化，標題也能保留字型和字距。"
     },
     "rev:photocraft:v.good[1]": {
       "h": "6dadcd6877bc",
@@ -485,8 +485,8 @@
       "t": "團隊成員可以在 Photoshop 中接手編輯 PSD 嗎？"
     },
     "rev:photocraft:st:template-test.result": {
-      "h": "5cfb0b8ab461",
-      "t": "**簡單文字可以。**我們在海報上修改的文字，在 Photoshop 中仍可編輯，字型、大小和字距都相同，不過位置稍微偏左了一點。"
+      "h": "01e7d9c6862f",
+      "t": "**簡單文字可以。** 該標題在 Photoshop 中仍可編輯，字型、大小和字距相同。文字略微左移，請在列印前檢查對齊。"
     },
     "rev:photocraft:st:template-test.advice": {
       "h": "3b48be5bc4d8",

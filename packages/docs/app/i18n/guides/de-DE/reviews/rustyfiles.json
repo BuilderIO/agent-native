@@ -49,8 +49,8 @@
       "t": "RustyFiles zeigt auf dem Mac zwei Ordner nebeneinander und lässt Sie ZIP-Dateien vor dem Entpacken durchsuchen. Bei selbst erstellten ZIP-Dateien können jedoch verknüpfte Dateien fehlen."
     },
     "rev:rustyfiles:v.intro": {
-      "h": "a84c427849b9",
-      "t": "Eine ZIP kann versandbereit aussehen, selbst wenn sie unvollständig ist. **RustyFiles** ließ eine verknüpfte Datei ohne Warnung aus."
+      "h": "bc68a3e0e550",
+      "t": "Prüfe den Inhalt, bevor du eine ZIP von **RustyFiles** sendest. Verknüpfte Dateien können ohne Warnung verschwinden."
     },
     "rev:rustyfiles:v.good[0]": {
       "h": "ad280335df5d",

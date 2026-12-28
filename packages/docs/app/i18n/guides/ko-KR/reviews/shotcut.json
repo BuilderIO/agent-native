@@ -53,8 +53,8 @@
       "t": "직접 튜토리얼, 토킹헤드 영상, 가족 영상을 만드는 분에게 Shotcut이 잘 맞습니다. 다른 사람이 Premiere Pro 프로젝트를 보내거나 여러 대의 카메라를 사용한다면 Premiere Pro를 계속 사용하세요."
     },
     "rev:shotcut:v.intro": {
-      "h": "d90f2076e0d3",
-      "t": "Mac에서 프로젝트가 열린 채 종료하면 **Shotcut**이 충돌했습니다. 프로젝트를 먼저 닫으면 충돌을 피할 수 있었습니다."
+      "h": "e33f03e7fda9",
+      "t": "프로젝트 중간에 **Shotcut**으로 옮기면 편집을 다시 구축해야 합니다. Premiere Pro 타임라인을 열 수 없습니다."
     },
     "rev:shotcut:v.good[0]": {
       "h": "8c483f2b854d",
@@ -297,8 +297,8 @@
       "t": "Shotcut이 움직이는 피사체를 추적할 수 있습니까?"
     },
     "rev:shotcut:story:tracking.b[0].t[0]": {
-      "h": "3aaff895b887",
-      "t": "빨간 오두막 주변에 상자를 그렸습니다. **Motion Tracker가 클립을 가로질러 그 오두막을 따라갔습니다.** "
+      "h": "2d29a262ea06",
+      "t": "**Motion Tracker로 클립 전체에서 피사체를 추적할 수 있습니다.** "
     },
     "rev:shotcut:story:tracking.b[0].t[1]": {
       "h": "a03a7b49345b",

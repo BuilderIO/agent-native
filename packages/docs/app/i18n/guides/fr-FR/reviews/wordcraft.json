@@ -53,8 +53,8 @@
       "t": "WordCraft est un traitement de texte gratuit avec les onglets, les styles et les outils de révision de Word, pour les documents que vous rédigez et modifiez vous-même. Il ne peut pas exécuter les macros Word ni vous permettre de modifier un document en direct avec des collègues."
     },
     "rev:wordcraft:v.intro": {
-      "h": "5f66150bdb9c",
-      "t": "De longs tableaux ont étiré notre document budgétaire de plusieurs pages dans un PDF créé avec l’outil en ligne de commande de **WordCraft**."
+      "h": "42b0f63af8e7",
+      "t": "Vérifiez les sauts de page avant d’envoyer un rapport. De longs tableaux peuvent ajouter des pages aux PDF créés avec l’outil en ligne de commande de **WordCraft**."
     },
     "rev:wordcraft:v.good[0]": {
       "h": "ce9bb7a76d4a",

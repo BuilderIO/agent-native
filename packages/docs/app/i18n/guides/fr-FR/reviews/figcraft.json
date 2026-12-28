@@ -269,8 +269,8 @@
       "t": "Pouvez-vous modifier un bouton partout où il apparaît ?"
     },
     "rev:figcraft:story:change-every-button.b[0].t[0]": {
-      "h": "f35ef054653c",
-      "t": "Nous avons fait passer le bouton principal du blanc à l’orange. **Les quatre cartes produits ont toutes pris le changement en une fois.**"
+      "h": "65c1681bbb73",
+      "t": "**Une seule modification du bouton a mis à jour les quatre cartes produit.** Il n’a pas fallu recolorer chaque copie séparément."
     },
     "rev:figcraft:story:change-every-button.b[1].t[0]": {
       "h": "7d92cff03ded",

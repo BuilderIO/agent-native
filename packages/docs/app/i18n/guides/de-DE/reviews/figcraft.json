@@ -269,8 +269,8 @@
       "t": "Können Sie eine Schaltfläche überall aktualisieren, wo sie vorkommt?"
     },
     "rev:figcraft:story:change-every-button.b[0].t[0]": {
-      "h": "f35ef054653c",
-      "t": "Wir haben die Haupt-Schaltfläche von Weiß zu Orange geändert. **Alle vier Produktkarten haben die Änderung sofort übernommen.**"
+      "h": "65c1681bbb73",
+      "t": "**Eine einzige Schaltflächenänderung aktualisierte alle vier Produktkarten.** Jede Kopie musste nicht separat neu eingefärbt werden."
     },
     "rev:figcraft:story:change-every-button.b[1].t[0]": {
       "h": "7d92cff03ded",

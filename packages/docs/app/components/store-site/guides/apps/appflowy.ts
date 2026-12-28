@@ -206,7 +206,7 @@ export const appflowy: AppGuide = {
     ],
     [
       "Does AppFlowy have formulas and linked tables?",
-      "Yes. In a local table in AppFlowy 0.16.0 on a Mac, changing the quantity from 4 to 6 at a price of 25 updated the total from 100 to 150. We couldn’t verify the formula after reopening.\n\nIn a separate local workspace, we linked an order to a product. When we renamed Oak Shelf to Oak Shelf Deluxe, the order showed the new name right away. Both tables still linked to each other after we restarted AppFlowy.",
+      "Yes. In a local table in AppFlowy 0.16.0 on Mac, the total updated automatically when the quantity changed. We couldn’t verify whether the formula still worked after reopening the table.\n\nIn a separate local workspace, a linked order immediately showed the product’s new name. The link between the tables survived a restart in both directions.",
       "AppFlowy 0.14.5, which added formulas",
       "https://github.com/AppFlowy-IO/AppFlowy/releases/tag/0.14.5",
     ],

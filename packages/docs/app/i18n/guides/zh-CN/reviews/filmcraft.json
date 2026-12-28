@@ -49,8 +49,8 @@
       "t": "FilmCraft 是一款免费的视频剪辑软件，采用类似 Premiere 的时间线。看看它如何处理已有剪辑、SRT 字幕和 4K 导出。"
     },
     "rev:filmcraft:v.intro": {
-      "h": "0743c6f70b58",
-      "t": "在 **FilmCraft** 中打开 Premiere 时间线只是开始。我们必须手工重新连接素材。"
+      "h": "849dc7fa4845",
+      "t": "从 Premiere 导出的时间线可以在 **FilmCraft** 中打开，每个剪切点都在原位，但每个镜头都不见了。"
     },
     "rev:filmcraft:v.good[0]": {
       "h": "7829ba891c3d",
@@ -61,8 +61,8 @@
       "t": "**字幕仍可编辑。** 你可以导入 SRT 文件、修改文字，然后再将字幕另存为单独的文件。"
     },
     "rev:filmcraft:v.good[2]": {
-      "h": "138a1d5291ed",
-      "t": "**边听边录制音量变化。** 在 Mac 版 FilmCraft 0.21.1 中，我们在 Write 模式下于播放过程中移动了轨道推子。重新打开项目后，推子重复了这些移动。"
+      "h": "9b9cc432359a",
+      "t": "**边听边记录音量变化。** 在 FilmCraft 0.21.1 for Mac 中，Write 模式保存了推子的移动，并在项目重新打开时播放出来。"
     },
     "rev:filmcraft:v.bad[0]": {
       "h": "970ca2c3b935",
@@ -353,8 +353,8 @@
       "t": "有人开始说话时，我能调低音乐声吗？"
     },
     "rev:filmcraft:story:audio.body": {
-      "h": "beaa34d14166",
-      "t": "**混音器会记住你如何移动轨道推子。** 在 Mac 版 FilmCraft 0.21.1 中，我们在 Write 模式下于播放过程中移动了它。重新打开项目后，尽管片段上的音量线看起来是平的，推子仍按这些变化移动。\n\n**音频插件会被留置在外。**FilmCraft 无法加载 VST3 或 Audio Units，因此依赖这些插件的混音需要重建。"
+      "h": "bf90856c88e5",
+      "t": "**即使片段上的线条看起来是平的，混音器也会记住音量变化。** 在 FilmCraft 0.21.1 for Mac 中，项目重新打开后，轨道推子重新播放了 Write 模式记录的变化。\n\n**音频插件会被落下。** FilmCraft 无法加载 VST3 或 Audio Units，因此依赖它们的混音需要重建。"
     },
     "rev:filmcraft:story:audio.img[0].alt": {
       "h": "876f51a69c01",

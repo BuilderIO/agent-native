@@ -53,8 +53,8 @@
       "t": "StackEdit es un editor gratuito de Markdown que funciona en el navegador y muestra el texto junto a la página terminada. Typora se diferencia cuando trabajas con documentos largos e imágenes guardadas junto al texto."
     },
     "rev:stackedit:v.intro": {
-      "h": "644037a7a1f6",
-      "t": "Revisa el último párrafo después de importar un manuscrito. **StackEdit** recortó nuestro borrador largo mientras no habíamos iniciado sesión."
+      "h": "81ab1a069394",
+      "t": "Si no has iniciado sesión en **StackEdit**, un manuscrito largo puede llegar sin su final. Conserva el original."
     },
     "rev:stackedit:v.good[0]": {
       "h": "e3017edfc008",

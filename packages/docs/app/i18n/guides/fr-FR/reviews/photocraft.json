@@ -61,12 +61,12 @@
       "t": "PhotoCraft reprend la disposition, les raccourcis et la gestion des fichiers PSD de Photoshop dans un éditeur gratuit en alpha précoce, sans les plug-ins Photoshop, Remplissage génératif ni les détourages nets en un clic."
     },
     "rev:photocraft:v.intro": {
-      "h": "f416effbd870",
-      "t": "Notre titre **PhotoCraft** est resté modifiable dans Photoshop avec la même police et le même interlettrage. Il a aussi glissé légèrement vers la gauche."
+      "h": "e0f24ef831bd",
+      "t": "Un titre peut rester modifiable dans Photoshop tout en se déplaçant de sa place au retour de **PhotoCraft**."
     },
     "rev:photocraft:v.good[0]": {
-      "h": "a7d9f876dda5",
-      "t": "**Un collègue peut toujours modifier du texte simple dans Photoshop.** Le nom de la ville que nous avons changé sur une affiche est resté modifiable lorsque nous avons renvoyé le PSD."
+      "h": "8d4d66e248dc",
+      "t": "**Un collègue peut toujours modifier un texte simple dans Photoshop.** Un titre peut garder sa police et son interlettrage même si sa position change."
     },
     "rev:photocraft:v.good[1]": {
       "h": "6dadcd6877bc",
@@ -485,8 +485,8 @@
       "t": "Un collègue pourrait-il reprendre le PSD dans Photoshop ?"
     },
     "rev:photocraft:st:template-test.result": {
-      "h": "5cfb0b8ab461",
-      "t": "**Oui pour le texte simple.** Le mot que nous avons changé sur une affiche est resté modifiable dans Photoshop avec la même police, la même taille et le même espacement des lettres, même s’il était légèrement plus à gauche."
+      "h": "01e7d9c6862f",
+      "t": "**Oui pour un texte simple.** Le titre est resté modifiable dans Photoshop avec la même police, la même taille et le même interlettrage. Vérifiez l’alignement avant d’imprimer, car le texte a glissé légèrement vers la gauche."
     },
     "rev:photocraft:st:template-test.advice": {
       "h": "3b48be5bc4d8",

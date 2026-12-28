@@ -53,8 +53,8 @@
       "t": "MaterialCraft crea materiales 3D repetibles a partir de bloques que puedes ajustar con controles deslizantes y renderiza las imágenes finales. Descubre qué no puedes pasar a otra app."
     },
     "rev:materialcraft:v.intro": {
-      "h": "2656a87e95fa",
-      "t": "Un deslizador reduce las piedras en un muro de **MaterialCraft**. Mantener ese cambio editable en Designer es más difícil."
+      "h": "1a3e1e7fee8a",
+      "t": "Una textura puede verse bien en **MaterialCraft** y aun así perder cambios cuando tu compañero reabre el proyecto en Designer."
     },
     "rev:materialcraft:v.good[0]": {
       "h": "cdd0e17d9cd3",

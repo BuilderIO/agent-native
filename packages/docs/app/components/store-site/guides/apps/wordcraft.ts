@@ -54,7 +54,7 @@ export const wordcraft: AppGuide = {
   ],
   verdict: {
     intro:
-      "Long tables stretched our budget document by several pages in a PDF made with **WordCraft**’s command-line tool.",
+      "Check page breaks before sending a report. Long tables can add pages to PDFs made with **WordCraft**’s command-line tool.",
     good: [
       "**Word’s tools are where you expect them.** Look under References for footnotes, Review for tracked changes and Insert for equations.",
       "**See who changed each passage.** Each reviewer gets a color, and you can accept or reject edits one at a time.",
