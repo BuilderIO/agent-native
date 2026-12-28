@@ -250,6 +250,18 @@ export const vectorcraft: AppGuide = {
             " for drawing and inspecting artwork. We haven’t run the server ourselves.",
           ],
         },
+        {
+          images: [
+            {
+              label: "VectorCraft",
+              detail: "Cyan plate detail",
+              src: "/store-preview/guides/vectorcraft/vectorcraft-cyan-detail.webp?v=fd8bda695a",
+              alt: "VectorCraft Separations Preview panel detail with only the Cyan eye active beside the dark full-density cyan plate circle segment",
+              width: 360,
+              height: 365,
+            },
+          ],
+        },
       ],
       clip: vectorcraftPrintAndType,
     },
