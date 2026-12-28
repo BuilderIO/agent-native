@@ -69,7 +69,7 @@ export const capcutAlternatives: AlternativesGuide = {
       questions: [
         {
           q: "Will a free 4K export have a watermark?",
-          a: "**It may, on the web.** CapCut says a free 4K web export can carry a watermark or a lower bit rate, and its desktop instructions don’t say which plan covers 4K. Our plain 1080p Mac export had no watermark or end card.",
+          a: "**It may, on the web.** CapCut says a free 4K web export can carry a watermark or a lower bit rate, and its desktop instructions don’t say which plan covers 4K. While signed out, we exported a plain clip at 1080p and 4K on Mac without a watermark or end card.",
           sources: [
             [
               "CapCut on web exports",

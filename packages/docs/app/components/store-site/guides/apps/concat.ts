@@ -298,7 +298,7 @@ export const concat: AppGuide = {
     phone:
       "CapCut offers iPhone and Android versions. Concat has an Android version, but its iPhone builds have stopped.",
     watermark:
-      "Our plain 1080p export from CapCut on Mac had no watermark or end card. CapCut says a free 4K web export may carry a watermark. Neither the standard Concat export nor a six-second 4K clip showed a watermark at the start, middle or end.",
+      "CapCut exported our plain clip at 1080p and 4K on Mac without a watermark or end card. CapCut says free 4K exports from its website may carry a watermark. We didn’t test the web version. Neither the standard Concat export nor a six-second 4K clip showed a watermark at the start, middle or end.",
     exchange:
       "Concat can open a simple CapCut cut with its clips in order, but we found no way to send an editable timeline back to CapCut.",
     srt: "CapCut imported an SRT on Mac but asked for Pro to export it. Concat imports and exports edited SRT files; remove lines past the last shot or export continues over black.",
