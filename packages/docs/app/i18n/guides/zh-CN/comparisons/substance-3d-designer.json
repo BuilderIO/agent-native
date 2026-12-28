@@ -325,16 +325,16 @@
       "t": "Substance 3D Designer 中的石材材质，以连接模块的形式展示，并呈现在圆柱体上及平面图像中"
     },
     "orig:substance-3d-designer:perf.summary": {
-      "h": "407c464604ff",
-      "t": "**Designer 在三项任务中全部比 MaterialCraft 的 Mac 应用更快完成。** 更改一个数值后，Designer 的颜色贴图更新耗时约半秒，而 MaterialCraft 用了约一秒半。Material Maker 在这里没有速度等级，因为它的对比使用的是 MaterialCraft 网页版。"
+      "h": "d5c97dfe178f",
+      "t": "**Designer 在三项任务中全部比 MaterialCraft 的 Mac 应用更快完成。** 更改一个数值后，Designer 的颜色贴图更新耗时约半秒，而 MaterialCraft 用了约一秒半。我们尚未将 Material Maker 与 Designer 直接对比计时，因此它在这里没有速度等级。"
     },
     "orig:substance-3d-designer:perf.scope": {
       "h": "c6f60f9b9ed8",
       "t": "在一台 Mac 上以 4,096 × 4,096 像素进行的三轮测试 · 2026 年 12 月 27 日"
     },
     "orig:substance-3d-designer:perf.method": {
-      "h": "8eb6f508c804",
-      "t": "我们于 2026 年 12 月 27 日在一台配有 16 GB 内存并运行 macOS 26.6.2 的 M4 Mac 上运行了 Substance 3D Designer 16.1.2 和 MaterialCraft 0.5.0。两者都以 4,096 × 4,096 像素工作。我们三轮交替由不同应用先行，每项任务取中间用时。编辑计时从应用数值的按键开始，直到最终颜色贴图更新完成为止。在 Designer 中那是 Return 键，在 MaterialCraft 中则是数字键本身。"
+      "h": "d6758cf26684",
+      "t": "我们于 2026 年 12 月 27 日在一台配有 16 GB 内存并运行 macOS 26.6.2 的 M4 Mac 上运行了 Substance 3D Designer 16.1.2 和 MaterialCraft 的 Mac 应用 (0.5.0)。两者都以 4,096 × 4,096 像素工作。我们三轮交替由不同应用先行，每项任务取中间用时。编辑计时从应用数值的按键开始，直到最终颜色贴图更新完成为止。在 Designer 中那是 Return 键，在 MaterialCraft 中则是数字键本身。"
     },
     "orig:substance-3d-designer:perf.limits": {
       "h": "0b6c7ea4325f",
@@ -453,12 +453,12 @@
       "t": "GitHub, 2026"
     },
     "cmp:substance-3d-designer:trial.summary": {
-      "h": "407c464604ff",
-      "t": "**Designer 在三项任务中全部比 MaterialCraft 的 Mac 应用更快完成。** 更改一个数值后，Designer 的颜色贴图更新耗时约半秒，而 MaterialCraft 用了约一秒半。Material Maker 在这里没有速度等级，因为它的对比使用的是 MaterialCraft 网页版。"
+      "h": "d5c97dfe178f",
+      "t": "**Designer 在三项任务中全部比 MaterialCraft 的 Mac 应用更快完成。** 更改一个数值后，Designer 的颜色贴图更新耗时约半秒，而 MaterialCraft 用了约一秒半。我们尚未将 Material Maker 与 Designer 直接对比计时，因此它在这里没有速度等级。"
     },
     "cmp:substance-3d-designer:trial.method": {
-      "h": "f15b633342b6",
-      "t": "我们于 2026 年 12 月 27 日在一台配有 16 GB 内存并运行 macOS 26.6.2 的 M4 Mac 上运行了 Substance 3D Designer 16.1.2 和 MaterialCraft 0.5.0。两者都以 4,096 × 4,096 像素工作。我们三轮交替由不同应用先行，每项任务取中间用时。编辑计时从应用数值的按键开始，直到最终颜色贴图更新完成为止。在 Designer 中那是 Return 键，在 MaterialCraft 中则是数字键本身。MaterialCraft 默认以 512 像素预览启动。我们将它调到与 Designer 一致，因此在默认设置下使用时，MaterialCraft 可能显得更快。我们没有采用早期在不同分辨率下运行的测试结果。我们在 Linux 上将 Material Maker 与 MaterialCraft 网页版进行了对比测试。Designer 测试使用的是 MaterialCraft 的 Mac 应用，因此我们无法将 Material Maker 放在同一标尺上。"
+      "h": "e0c07a0f02ca",
+      "t": "我们于 2026 年 12 月 27 日在一台配有 16 GB 内存并运行 macOS 26.6.2 的 M4 Mac 上运行了 Substance 3D Designer 16.1.2 和 MaterialCraft 的 Mac 应用 (0.5.0)。两者都以 4,096 × 4,096 像素工作。我们三轮交替由不同应用先行，每项任务取中间用时。编辑计时从应用数值的按键开始，直到最终颜色贴图更新完成为止。在 Designer 中那是 Return 键，在 MaterialCraft 中则是数字键本身。MaterialCraft 默认以 512 像素预览启动。我们将它调到与 Designer 一致，因此在默认设置下使用时，MaterialCraft 可能显得更快。我们没有采用早期在不同分辨率下运行的测试结果。我们在 Linux 上将 Material Maker 与 MaterialCraft 网页版进行了对比测试。Designer 测试使用的是 MaterialCraft 的 Mac 应用，因此我们无法将 Material Maker 放在同一标尺上。"
     },
     "cmp:substance-3d-designer:qa[0][0]": {
       "h": "b15c561718ba",

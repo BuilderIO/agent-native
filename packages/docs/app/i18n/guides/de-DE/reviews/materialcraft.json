@@ -81,8 +81,8 @@
       "t": "Verbundene Blöcke und eine glasierte grüne Kachel auf einem abgerundeten Würfel in MaterialCraft auf dem Mac"
     },
     "rev:materialcraft:perf": {
-      "h": "407c464604ff",
-      "t": "**Designer hat alle drei Aufgaben schneller beendet als die Mac-App von MaterialCraft.** Nachdem wir einen Wert geändert hatten, wurde die Farbkarte in Designer in etwa einer halben Sekunde aktualisiert und in MaterialCraft in anderthalb Sekunden. Material Maker hat hier keine Geschwindigkeitsnote, weil der Vergleich die Webversion von MaterialCraft nutzte."
+      "h": "d5c97dfe178f",
+      "t": "**Designer hat alle drei Aufgaben schneller beendet als die Mac-App von MaterialCraft.** Nachdem wir einen Wert geändert hatten, wurde die Farbkarte in Designer in etwa einer halben Sekunde aktualisiert und in MaterialCraft in anderthalb Sekunden. Wir haben Material Maker nicht direkt gegen Designer gemessen, daher hat es hier keine Geschwindigkeitsnote."
     },
     "rev:materialcraft:method[0][0]": {
       "h": "1692883ed0a6",
@@ -385,16 +385,16 @@
       "t": "Ein Steinmaterial in Substance 3D Designer: als verbundene Bausteine, auf einem Zylinder und als flaches Bild"
     },
     "orig:substance-3d-designer:perf.summary": {
-      "h": "407c464604ff",
-      "t": "**Designer hat alle drei Aufgaben schneller beendet als die Mac-App von MaterialCraft.** Nachdem wir einen Wert geändert hatten, wurde die Farbkarte in Designer in etwa einer halben Sekunde aktualisiert und in MaterialCraft in anderthalb Sekunden. Material Maker hat hier keine Geschwindigkeitsnote, weil der Vergleich die Webversion von MaterialCraft nutzte."
+      "h": "d5c97dfe178f",
+      "t": "**Designer hat alle drei Aufgaben schneller beendet als die Mac-App von MaterialCraft.** Nachdem wir einen Wert geändert hatten, wurde die Farbkarte in Designer in etwa einer halben Sekunde aktualisiert und in MaterialCraft in anderthalb Sekunden. Wir haben Material Maker nicht direkt gegen Designer gemessen, daher hat es hier keine Geschwindigkeitsnote."
     },
     "orig:substance-3d-designer:perf.scope": {
       "h": "c6f60f9b9ed8",
       "t": "Drei Runden auf einem Mac mit 4,096 × 4,096 Pixeln · 27. Dezember 2026"
     },
     "orig:substance-3d-designer:perf.method": {
-      "h": "8eb6f508c804",
-      "t": "Wir haben Substance 3D Designer 16.1.2 und MaterialCraft 0.5.0 am 27. Dezember 2026 auf einem M4 Mac mit 16 GB Arbeitsspeicher und macOS 26.6.2 ausgeführt. Beide arbeiteten mit 4,096 × 4,096 Pixeln. In drei Runden wechselten wir ab, welche App zuerst startete, und verwendeten für jede Aufgabe die mittlere Zeit. Wir haben die Bearbeitung von der Taste, die die Zahl übernahm, bis zur Aktualisierung der endgültigen Farbkarte vermessen. Das war Return in Designer und in MaterialCraft die Ziffer selbst."
+      "h": "d6758cf26684",
+      "t": "Wir haben Substance 3D Designer 16.1.2 und die Mac-App von MaterialCraft (0.5.0) am 27. Dezember 2026 auf einem M4 Mac mit 16 GB Arbeitsspeicher und macOS 26.6.2 ausgeführt. Beide arbeiteten mit 4,096 × 4,096 Pixeln. In drei Runden wechselten wir ab, welche App zuerst startete, und verwendeten für jede Aufgabe die mittlere Zeit. Wir haben die Bearbeitung von der Taste, die die Zahl übernahm, bis zur Aktualisierung der endgültigen Farbkarte vermessen. Das war Return in Designer und in MaterialCraft die Ziffer selbst."
     },
     "orig:substance-3d-designer:perf.limits": {
       "h": "0b6c7ea4325f",
