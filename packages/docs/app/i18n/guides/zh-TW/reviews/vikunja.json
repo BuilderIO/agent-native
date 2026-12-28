@@ -161,8 +161,8 @@
       "t": "Vikunja 可以在時間軸上顯示我的任務嗎？"
     },
     "rev:vikunja:story:timeline-in-vikunja.body": {
-      "h": "e83cf22dfe71",
-      "t": "**每個專案都包含免費的時間軸。**按一下即可在時間軸、清單、看板和表格之間切換。\n\n在 Vikunja 稱為「甘特圖」的時間軸上，每項任務是從開始到結束的長條。您可以拖曳長條來變更日期。\n\n如果您是以週和月來思考，請注意 Vikunja 內部沒有行事曆。Todoist 有，但只在付費方案中提供。"
+      "h": "a26037d0d52c",
+      "t": "**每個專案都包含免費的時間軸。**按一下即可在時間軸、清單、看板和表格之間切換。\n\n在 Vikunja 稱為「甘特圖」的時間軸上，每項任務是從開始到結束的長條。編輯任務日期即可移動其長條。我們試用的免費自架版本中，拖曳長條不會改變日期。\n\n如果您是以週和月來思考，請注意 Vikunja 內部沒有行事曆。Todoist 有，但只在付費方案中提供。"
     },
     "rev:vikunja:story:timeline-in-vikunja.img[0].alt": {
       "h": "09a74b7623ae",
@@ -423,6 +423,10 @@
     "rev:vikunja:story:sharing-in-vikunja.img[0].alt": {
       "h": "c1078a187efb",
       "t": "Vikunja的「Share this project」面板，顯示一個虛構的Neighborhood Tool Library專案，以唯讀方式分享給使用者sam，並有一個設定為List view的啟用中唯讀分享連結，兩者都附有刪除按鈕"
+    },
+    "rev:vikunja:story:timeline-in-vikunja.clip.alt": {
+      "h": "ace95ae12c53",
+      "t": "Vikunja 2.9.1 從虛構的秋季展覽任務清單切換到 Gantt 時間軸，此前將 Track lighting 的日期往後改了兩天，使其長條右移，隨後恢復原始日期和清單檢視"
     }
   }
 }

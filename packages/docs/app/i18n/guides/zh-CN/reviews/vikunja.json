@@ -161,8 +161,8 @@
       "t": "Vikunja 能在时间线上显示我的任务吗？"
     },
     "rev:vikunja:story:timeline-in-vikunja.body": {
-      "h": "e83cf22dfe71",
-      "t": "**每个项目都包含免费时间线。**点一下就能在时间线、列表、看板和表格之间切换。\n\n时间线上，在 Vikunja 里叫 Gantt，每个任务是一条从开始到结束的横条。你可以拖动横条来改日期。\n\n如果你按周和月思考，要注意 Vikunja 里面没有日历。Todoist 有，但只在付费套餐里。"
+      "h": "a26037d0d52c",
+      "t": "**每个项目都包含免费时间线。**点一下就能在时间线、列表、看板和表格之间切换。\n\n时间线上，在 Vikunja 里叫 Gantt，每个任务是一条从开始到结束的横条。编辑任务日期就能移动它的横条。我们试用的免费自托管版本里，拖动横条不会改变日期。\n\n如果你按周和月思考，要注意 Vikunja 里面没有日历。Todoist 有，但只在付费套餐里。"
     },
     "rev:vikunja:story:timeline-in-vikunja.img[0].alt": {
       "h": "09a74b7623ae",
@@ -423,6 +423,10 @@
     "rev:vikunja:story:sharing-in-vikunja.img[0].alt": {
       "h": "c1078a187efb",
       "t": "Vikunja 的 Share this project 面板，用于一个虚构的 Neighborhood Tool Library 项目，已以只读方式共享给用户 sam，并有一个设置为 List view 的活跃只读共享链接，每项都附有删除按钮"
+    },
+    "rev:vikunja:story:timeline-in-vikunja.clip.alt": {
+      "h": "ace95ae12c53",
+      "t": "Vikunja 2.9.1 从虚构的秋季展览任务列表切换到 Gantt 时间线，此前将 Track lighting 的日期往后改了两天，使其横条右移，随后恢复原日期和列表视图"
     }
   }
 }

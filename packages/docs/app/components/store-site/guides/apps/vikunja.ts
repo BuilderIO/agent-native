@@ -1,3 +1,4 @@
+import { vikunjaTimelineViews } from "../clips";
 import { todoistPerformance } from "../todoist-performance";
 import type { AppGuide } from "../types";
 
@@ -126,7 +127,7 @@ export const vikunja: AppGuide = {
       kind: "images",
       id: "timeline-in-vikunja",
       heading: "Can Vikunja show my tasks on a timeline?",
-      body: "**Every project includes a free timeline.** One click switches between the timeline, list, board and table.\n\nOn the timeline, called Gantt in Vikunja, each task is a bar from its start to its end. You can drag a bar to change its dates.\n\nIf you think in weeks and months, note that there’s no calendar inside Vikunja. Todoist has one, but only on its paid plans.",
+      body: "**Every project includes a free timeline.** One click switches between the timeline, list, board and table.\n\nOn the timeline, called Gantt in Vikunja, each task is a bar from its start to its end. Edit a task’s dates to move its bar. Dragging the bar didn’t change the dates in the free self-hosted version we tried.\n\nIf you think in weeks and months, note that there’s no calendar inside Vikunja. Todoist has one, but only on its paid plans.",
       images: [
         {
           label: "Vikunja, an exhibition on a timeline",
@@ -148,6 +149,7 @@ export const vikunja: AppGuide = {
           href: "https://www.todoist.com/pricing",
         },
       ],
+      clip: vikunjaTimelineViews,
     },
     {
       kind: "images",
