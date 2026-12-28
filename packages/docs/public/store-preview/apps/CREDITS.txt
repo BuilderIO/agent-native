@@ -3478,3 +3478,7 @@ guides/powerpoint/deckcraft-fonts.webp
 guides/squoosh/squoosh-transparent.mp4
 guides/squoosh/squoosh-transparent.webp
   Squoosh web app with a synthetic transparent hexagon logo; MozJPEG flattens the transparency to black while lossless WebP keeps it. Captured frame by frame and sped up.
+
+guides/illustrator/svgedit-recolor-icon.mp4
+guides/illustrator/svgedit-recolor-icon.webp
+  SVG-Edit 7.5.0 on loopback with a synthetic house icon; picking orange recolors only the selected walls. Captured frame by frame and sped up.

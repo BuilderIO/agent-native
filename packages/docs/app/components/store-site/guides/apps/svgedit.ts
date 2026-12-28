@@ -1,4 +1,9 @@
-import { clipSlide, svgeditCampground, svgeditUngroupCurves } from "../clips";
+import {
+  clipSlide,
+  svgeditCampground,
+  svgeditRecolorIcon,
+  svgeditUngroupCurves,
+} from "../clips";
 import { illustratorPerformance } from "../illustrator-performance";
 import type { AppGuide } from "../types";
 
@@ -157,6 +162,7 @@ export const svgedit: AppGuide = {
           height: 1280,
         },
       ],
+      clip: svgeditRecolorIcon,
     },
     {
       kind: "story",

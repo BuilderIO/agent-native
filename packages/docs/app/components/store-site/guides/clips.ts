@@ -888,6 +888,15 @@ export const svgeditUngroupCurves: StudyClip = {
   alt: "A made-up Trail Camp campfire badge in SVG-Edit 7.5.0. Right-clicking ungroups the shapes, dragging the outer flame’s top curve node reshapes the flame, and dragging it back and regrouping restores the start.",
 };
 
+export const svgeditRecolorIcon: StudyClip = {
+  src: "/store-preview/guides/illustrator/svgedit-recolor-icon.mp4?v=2237b2bdec",
+  poster:
+    "/store-preview/guides/illustrator/svgedit-recolor-icon.webp?v=4a64b48bbd",
+  width: 1280,
+  height: 800,
+  alt: "SVG-Edit house illustration where selecting the blue house body and picking an orange swatch recolors only the walls while leaving the roof, windows, door and sun unchanged, then undoing restores the blue walls",
+};
+
 export const opencodeMention: StudyClip = {
   src: "/store-preview/apps/opencode-clip.mp4?v=9904c87007",
   poster: "/store-preview/apps/opencode-clip.webp?v=4b7d8391cb",
