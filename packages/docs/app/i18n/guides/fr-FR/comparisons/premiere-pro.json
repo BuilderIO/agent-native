@@ -1017,7 +1017,7 @@
       "t": "Puis-je combiner une narration, un titre transparent et une affiche venant d’autres applications ?"
     },
     "cmp:premiere-pro:qa[5][1]": {
-      "h": "8fd924fac205",
+      "h": "14e4843d883a",
       "t": "**Oui. Réglez d’abord le projet Kdenlive sur 30 ips.** Il est resté à 25 ips après l’importation jusqu’à ce que nous le changions. Kdenlive, Shotcut, l’édition web de FilmCraft et DaVinci Resolve ont chacun combiné une vidéo, un fichier WAV, un titre transparent et une affiche PNG en une vidéo 1080p lisible de 15 secondes. Le titre est resté transparent et la narration est restée synchronisée. Kdenlive a ajouté une image.\n\n**Vérifiez le niveau de la voix.** Une narration mono peut finir 3 dB plus bas. Kdenlive et Shotcut l’ont abaissé lorsque nous l’avons ajoutée à un projet stéréo. Dans notre test Craft, l’export de SoundCraft était déjà plus bas. FilmCraft et Resolve ont conservé les niveaux des fichiers stéréo reçus.\n\nNous avons mesuré les fichiers. Personne n’a écouté le son. Il n’y avait pas de musique. Shotcut a ouvert un projet préparé, nous n’avons donc pas vérifié les avertissements d’importation individuels. FilmCraft tournait dans Chrome. Nous avons utilisé la console de scripts et la page Deliver de Resolve."
     },
     "cmp:premiere-pro:qa[5][2]": {

@@ -1017,7 +1017,7 @@
       "t": "我可以把其他应用导出的旁白、透明标题和海报合在一起吗？"
     },
     "cmp:premiere-pro:qa[5][1]": {
-      "h": "8fd924fac205",
+      "h": "14e4843d883a",
       "t": "**可以。请先将 Kdenlive 项目设为 30 fps。** 导入后它一直停留在 25 fps，直到我们手动修改。Kdenlive、Shotcut、FilmCraft 网页版和 DaVinci Resolve 都将一段视频、一个 WAV、一个透明标题和一张 PNG 海报合成为可播放的 15 秒 1080p 视频。标题保持透明，旁白也保持同步。Kdenlive 多加了一帧。\n\n**检查人声音量。** 单声道旁白最终可能会低 3 dB。将它加入立体声项目时，Kdenlive 和 Shotcut 降低了音量。在我们的 Craft 测试中，SoundCraft 导出的文件原本就已经偏低。FilmCraft 和 Resolve 则保留了收到的立体声文件的音量。\n\n我们只测量了文件，没有人听声音，也没有配乐。Shotcut 打开的是预先准备好的项目，因此我们没有检查单项导入警告。FilmCraft 在 Chrome 中运行。我们使用了 Resolve 的脚本控制台和 Deliver 页面。"
     },
     "cmp:premiere-pro:qa[5][2]": {

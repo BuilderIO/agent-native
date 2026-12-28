@@ -1017,7 +1017,7 @@
       "t": "다른 앱에서 만든 내레이션, 투명 타이틀, 포스터를 합칠 수 있나요?"
     },
     "cmp:premiere-pro:qa[5][1]": {
-      "h": "8fd924fac205",
+      "h": "14e4843d883a",
       "t": "**네. 먼저 Kdenlive 프로젝트를 30 fps로 설정하세요.** 가져오기 후에도 직접 바꾸기 전까지 25 fps로 유지되었습니다. Kdenlive, Shotcut, FilmCraft 웹 에디션, DaVinci Resolve 모두 영상, WAV, 투명 타이틀, PNG 포스터를 합쳐 재생 가능한 15초 1080p 영상을 만들었습니다. 타이틀은 투명하게 유지되었고 내레이션 싱크도 맞았습니다. Kdenlive는 1프레임을 더했습니다.\n\n**목소리 레벨을 확인하세요.** 모노 내레이션은 3 dB 작아질 수 있습니다. Kdenlive와 Shotcut은 스테레오 프로젝트에 추가했을 때 레벨을 낮췄습니다. Craft 테스트에서는 SoundCraft 내보내기 파일이 이미 더 작았습니다. FilmCraft와 Resolve는 받은 스테레오 파일의 레벨을 그대로 유지했습니다.\n\n파일을 측정했고 소리를 직접 듣지는 않았습니다. 음악은 없었습니다. Shotcut은 미리 준비된 프로젝트를 열었기 때문에 개별 가져오기 경고는 확인하지 않았습니다. FilmCraft는 Chrome에서 실행했습니다. Resolve에서는 스크립트 콘솔과 Deliver 페이지를 사용했습니다."
     },
     "cmp:premiere-pro:qa[5][2]": {
