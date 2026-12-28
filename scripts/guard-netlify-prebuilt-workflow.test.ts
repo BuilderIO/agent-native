@@ -3546,14 +3546,20 @@ describe("production Netlify site concurrency guard", () => {
       script,
       [{ filename: "packages/docs/content/guide.mdx" }],
       [{ sha: "commit-100" }],
+      "push",
+      false,
+      "1",
+      new Date().toISOString(),
+      treeApi(),
+      false,
     );
     assert.equal(stale.outputs.current, "false");
     assert.match(stale.notices[0] ?? "", /newer docs deployment inputs/);
     assert.deepEqual(stale.failures, []);
 
-    // Replay a backlogged queue with a newer docs input, including renames
+    // Replay a fresh push with a newer docs input, including renames
     // across the deployment control boundary. A rerun keeps its original SHA.
-    const delayedPush = (
+    const queuedPush = (
       file: { filename: string; previous_filename?: string },
       attempt = "1",
       event = "push",
@@ -3565,19 +3571,19 @@ describe("production Netlify site concurrency guard", () => {
         event,
         false,
         attempt,
-        "2020-01-01T00:00:00Z",
+        new Date().toISOString(),
       );
     const guide = { filename: "packages/docs/content/guide.mdx" };
-    const caughtUp = await delayedPush(guide);
+    const caughtUp = await queuedPush(guide);
     assert.equal(caughtUp.outputs.snapshot, "b".repeat(40));
     assert.equal(caughtUp.outputs.current, "true");
     assert.deepEqual(caughtUp.failures, []);
-    assert.equal((await delayedPush(guide, "2")).outputs.current, "false");
+    assert.equal((await queuedPush(guide, "2")).outputs.current, "false");
     assert.equal(
-      (await delayedPush(guide, "1", "workflow_dispatch")).outputs.current,
+      (await queuedPush(guide, "1", "workflow_dispatch")).outputs.current,
       "false",
     );
-    const controls = await delayedPush({
+    const controls = await queuedPush({
       ...guide,
       previous_filename: ".github/workflows/deploy-netlify-prebuilt.yml",
     });
