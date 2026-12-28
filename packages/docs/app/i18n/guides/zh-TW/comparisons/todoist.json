@@ -697,8 +697,8 @@
       "t": "在線上匯入、開啟與完成任務"
     },
     "cmp:todoist:trial.gn[Todoist]": {
-      "h": "8ccf51be605d",
-      "t": "Todoist 匯入 300 項任務的時間接近 Vikunja 的三倍，但從啟動瀏覽器到開啟一項任務僅需約三分之一的時間。"
+      "h": "e52ccf784fc4",
+      "t": "Vikunja 匯入任務清單的時間約為 Todoist 的三分之一，但啟動瀏覽器並開啟一項任務則花了約三倍時間。"
     },
     "cmp:todoist:add[0].metric": {
       "h": "e2733f35ff00",

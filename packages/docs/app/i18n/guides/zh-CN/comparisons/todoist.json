@@ -697,8 +697,8 @@
       "t": "在线导入、打开和完成任务"
     },
     "cmp:todoist:trial.gn[Todoist]": {
-      "h": "8ccf51be605d",
-      "t": "Todoist 导入 300 条任务的耗时接近 Vikunja 的三倍，但从启动浏览器到打开一条任务仅需约三分之一的时间。"
+      "h": "e52ccf784fc4",
+      "t": "Vikunja 导入任务列表的耗时约为 Todoist 的三分之一，但启动浏览器并打开一条任务的耗时约为其三倍。"
     },
     "cmp:todoist:add[0].metric": {
       "h": "e2733f35ff00",

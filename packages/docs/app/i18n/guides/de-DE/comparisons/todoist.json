@@ -697,8 +697,8 @@
       "t": "Aufgaben online importieren, öffnen und erledigen"
     },
     "cmp:todoist:trial.gn[Todoist]": {
-      "h": "8ccf51be605d",
-      "t": "Todoist brauchte fast dreimal so lange wie Vikunja, um 300 Aufgaben zu importieren, benötigte aber etwa ein Drittel der Zeit vom Browserstart bis zu einer geöffneten Aufgabe."
+      "h": "e52ccf784fc4",
+      "t": "Vikunja importierte die Aufgabenliste in etwa einem Drittel der Zeit, die Todoist brauchte. Den Browser zu starten und eine Aufgabe zu öffnen dauerte etwa dreimal so lange."
     },
     "cmp:todoist:add[0].metric": {
       "h": "e2733f35ff00",

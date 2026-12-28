@@ -697,8 +697,8 @@
       "t": "Importer, ouvrir et terminer des tâches en ligne"
     },
     "cmp:todoist:trial.gn[Todoist]": {
-      "h": "8ccf51be605d",
-      "t": "Todoist a mis près de trois fois plus de temps que Vikunja pour importer 300 tâches, mais environ un tiers du temps pour passer du lancement du navigateur à une tâche ouverte."
+      "h": "e52ccf784fc4",
+      "t": "Vikunja a importé la liste de tâches en environ un tiers du temps nécessaire à Todoist. Lancer le navigateur et ouvrir une tâche a pris environ trois fois plus de temps."
     },
     "cmp:todoist:add[0].metric": {
       "h": "e2733f35ff00",

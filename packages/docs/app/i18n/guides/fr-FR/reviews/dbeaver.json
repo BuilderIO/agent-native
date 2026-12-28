@@ -105,8 +105,8 @@
       "t": "**DataGrip a été plus rapide pour naviguer, DBeaver pour les exports.** DataGrip a affiché un gros résultat PostgreSQL plus tôt. DBeaver a terminé le gros export CSV plus tôt."
     },
     "rev:dbeaver:method[0][0]": {
-      "h": "91ca8c1be0cc",
-      "t": "Nous avons ouvert 10 fichiers SQL publiés dans DBeaver Community 26.3.1 sous Linux et vérifié les onglets de l'éditeur ainsi que le journal d'ouverture des fichiers.\n\nSur Mac, DBeaver 26.3.1 a importé deux connexions à partir de fichiers de projet DataGrip que nous avons créés à la main."
+      "h": "c8f514d440e5",
+      "t": "Nous avons ouvert 10 fichiers SQL publiés dans DBeaver Community 26.3.1 sous Linux et vérifié les onglets de l'éditeur ainsi que le journal d'ouverture des fichiers.\n\nSur Mac, DBeaver 26.3.1 a importé deux connexions à partir de fichiers de projet DataGrip que nous avons créés à la main.\n\nNous avons renommé une colonne dans DBeaver Community 26.3.1 avec deux scripts enregistrés connectés à SQLite. L’aperçu montrait uniquement l’instruction ALTER TABLE. Aucun des deux scripts ne surlignait l’ancien nom."
     },
     "rev:dbeaver:method[1][0]": {
       "h": "569d8151eb0f",
@@ -881,8 +881,8 @@
       "t": "N’a pas listé les requêtes concernées"
     },
     "rev:dbeaver:compat.table.row[3].c[1]": {
-      "h": "d24c4aa963f8",
-      "t": "**Cherchez vous-même l’ancien nom dans votre SQL enregistré.** Nous avons renommé une colonne dans DBeaver Community 26.3.1 avec SQLite et deux scripts enregistrés et connectés. L’aperçu n’affichait que l’instruction ALTER TABLE, aucun script ne signalait l’ancien nom et l’erreur n’est apparue qu’à l’exécution de chaque requête."
+      "h": "fa2b0086d15e",
+      "t": "**Recherchez l’ancien nom dans votre code SQL enregistré.** DBeaver a affiché un aperçu du changement de colonne sans signaler les requêtes qui allaient échouer. L’erreur n’est apparue qu’à leur exécution."
     },
     "hl:dbeaver[0].text": {
       "h": "9bcf86b83e30",
