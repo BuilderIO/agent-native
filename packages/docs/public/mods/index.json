@@ -228,6 +228,14 @@
         {
           "file": "004-frame-actions.patch",
           "digest": "13ec97957b53ce89a6afbabed2f785fb9c322eeb0edaf7026936a9d65c3d24ae"
+        },
+        {
+          "file": "005-store-actions.patch",
+          "digest": "b75a59efa7e39dd21cfd9fb5f9e00482fd370b91f06dc2ab1fbf3a88515086c0"
+        },
+        {
+          "file": "006-store-commands.patch",
+          "digest": "b6b2de090e7498a5a9b33b96e0e085b325e95d1f3ed5823bd892cee6677472f4"
         }
       ]
     },
