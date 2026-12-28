@@ -1286,6 +1286,14 @@ export const drawdbEmptyDefault: StudyClip = {
   alt: "drawDB editor with an imported PostgreSQL books table where clicking the note column fields shows a Default: Not set tooltip after the empty-string default import, beside status keeping Default: draft",
 };
 
+export const drawdbTypeOrClick: StudyClip = {
+  src: "/store-preview/guides/drawdb/drawdb-type-or-click.mp4?v=8e2eef8bbf",
+  poster: "/store-preview/guides/drawdb/drawdb-type-or-click.webp?v=eb02895cde",
+  width: 1280,
+  height: 800,
+  alt: "drawDB editor with authors and books DBML beside a two-table diagram where typing a loans table block adds the loans card and its foreign key to books live, then undoing restores the two-table diagram",
+};
+
 export const rustyfilesRename: StudyClip = {
   src: "/store-preview/apps/rustyfiles-clip.mp4?v=8f7b7c11f8",
   poster: "/store-preview/apps/rustyfiles-clip.webp?v=eb57e08d94",

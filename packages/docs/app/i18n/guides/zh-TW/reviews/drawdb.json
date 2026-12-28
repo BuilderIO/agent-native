@@ -591,6 +591,10 @@
     "rev:drawdb:story:empty-default.clip.alt": {
       "h": "836f5c302be4",
       "t": "drawDB 編輯器中匯入了 PostgreSQL 的 books 表，單擊 note 欄位會顯示 Default: Not set 提示，這是空字串預設值匯入之後的結果，而 status 保留了 Default: draft"
+    },
+    "rev:drawdb:story:type-or-click.clip.alt": {
+      "h": "8c9fdff7cb34",
+      "t": "drawDB 編輯器裡 authors 和 books 的 DBML 在兩張表圖旁，輸入 loans 表塊會即時加入 loans 卡片及其指向 books 的外鍵，然後復原即恢復兩張表圖"
     }
   }
 }
