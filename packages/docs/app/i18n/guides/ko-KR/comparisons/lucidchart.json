@@ -81,8 +81,8 @@
       "t": "동료에게 Visio 파일을 다시 보낼 수 있나요?"
     },
     "alt:lucidchart:orig.rev.qa[0].a": {
-      "h": "76c2762c913f",
-      "t": "Lucid의 모든 요금제에서 Visio 가져오기를 지원합니다. Visio 파일을 내보내려면 유료 요금제가 필요합니다."
+      "h": "53a165fe9542",
+      "t": "Lucid의 모든 요금제에서 Visio 가져오기를 지원합니다. Visio 파일을 내보내려면 유료 요금제가 필요합니다. 그래도 2026년 12월에 새로 만든 무료 계정으로 Visio 파일을 내려받을 수 있었습니다."
     },
     "alt:lucidchart:orig.rev.qa[0].sources[0]": {
       "h": "4f272d4cec59",
@@ -741,8 +741,8 @@
       "t": "Lucidchart의 SQL은 테이블 간 링크를 생략합니다. drawDB의 PostgreSQL 내보내기 코드는 테이블 간 링크에 대한 외부 키를 씁니다. 표준 draw.io 웹 편집기는 SQL을 가져오지만 다이어그램을 SQL로 내보내는 옵션은 없습니다."
     },
     "cmp:lucidchart:row:visio.note": {
-      "h": "6b470ed1578d",
-      "t": "무료 Lucidchart에서는 Visio 파일을 열 수 있습니다. 편집하거나 파일을 저장하려면 유료 요금제가 필요합니다. draw.io에서는 VSDX를 선택하세요. 테스트에서 VSDX 파일 10개는 모두 열렸고, 더 오래된 VDX 파일 10개는 모두 거부되었습니다."
+      "h": "58f13c23933d",
+      "t": "무료 Lucidchart에서는 Visio 파일을 열 수 있습니다. 편집하거나 파일을 저장하려면 유료 요금제가 필요합니다. 그래도 2026년 12월에 새로 만든 무료 계정으로 Visio 파일을 내려받을 수 있었습니다. draw.io에서는 VSDX를 선택하세요. 테스트에서 VSDX 파일 10개는 모두 열렸고, 더 오래된 VDX 파일 10개는 모두 거부되었습니다."
     },
     "cmp:lucidchart:row:ai.note": {
       "h": "a7e8501108ea",

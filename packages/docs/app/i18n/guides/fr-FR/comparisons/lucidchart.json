@@ -81,8 +81,8 @@
       "t": "Puis-je renvoyer un fichier Visio à un collègue ?"
     },
     "alt:lucidchart:orig.rev.qa[0].a": {
-      "h": "76c2762c913f",
-      "t": "Lucid propose l’importation Visio avec toutes ses formules. Pour exporter un fichier Visio, vous avez besoin d’une formule payante."
+      "h": "53a165fe9542",
+      "t": "Lucid propose l’importation Visio avec toutes ses formules. Pour exporter un fichier Visio, vous avez besoin d’une formule payante. Notre nouveau compte gratuit a tout de même pu télécharger des fichiers Visio en décembre 2026."
     },
     "alt:lucidchart:orig.rev.qa[0].sources[0]": {
       "h": "4f272d4cec59",
@@ -741,8 +741,8 @@
       "t": "Le SQL de Lucidchart omet les liens entre les tables. Le code d’exportation PostgreSQL de drawDB écrit des clés étrangères pour les liens entre tables. L’éditeur web standard de draw.io importe le SQL mais n’a aucune option pour exporter un schéma en SQL."
     },
     "cmp:lucidchart:row:visio.note": {
-      "h": "6b470ed1578d",
-      "t": "La version gratuite de Lucidchart peut ouvrir un fichier Visio. Pour le modifier ou en enregistrer un, il faut un forfait payant. Dans draw.io, choisissez VSDX. Les 10 fichiers VSDX se sont ouverts lors de notre test, et les 10 anciens fichiers VDX ont été refusés."
+      "h": "58f13c23933d",
+      "t": "La version gratuite de Lucidchart peut ouvrir un fichier Visio. Pour le modifier ou en enregistrer un, il faut un forfait payant. Notre nouveau compte gratuit a tout de même pu télécharger des fichiers Visio en décembre 2026. Dans draw.io, choisissez VSDX. Les 10 fichiers VSDX se sont ouverts lors de notre test, et les 10 anciens fichiers VDX ont été refusés."
     },
     "cmp:lucidchart:row:ai.note": {
       "h": "a7e8501108ea",

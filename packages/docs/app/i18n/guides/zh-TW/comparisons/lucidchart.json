@@ -81,8 +81,8 @@
       "t": "我可以把 Visio 檔案傳回給同事嗎？"
     },
     "alt:lucidchart:orig.rev.qa[0].a": {
-      "h": "76c2762c913f",
-      "t": "Lucid 的所有方案都支援匯入 Visio 檔案。若要匯出 Visio 檔案，則需要付費方案。"
+      "h": "53a165fe9542",
+      "t": "Lucid 的所有方案都支援匯入 Visio 檔案。若要匯出 Visio 檔案，則需要付費方案。不過，2026 年 12 月我們新註冊的免費帳戶仍能下載 Visio 檔案。"
     },
     "alt:lucidchart:orig.rev.qa[0].sources[0]": {
       "h": "4f272d4cec59",
@@ -741,8 +741,8 @@
       "t": "Lucidchart 的 SQL 會漏掉資料表之間的連結。drawDB 的 PostgreSQL 匯出程式碼會為資料表連結寫入外來鍵。標準的 draw.io 網頁編輯器可以匯入 SQL，但沒有匯出圖表為 SQL 的選項。"
     },
     "cmp:lucidchart:row:visio.note": {
-      "h": "6b470ed1578d",
-      "t": "Lucidchart 免費版可以開啟 Visio 檔案。若要編輯或儲存檔案，需要付費方案。使用 draw.io 時，請選擇 VSDX。我們測試的 10 個 VSDX 檔案都能開啟，10 個較舊的 VDX 檔案則都無法開啟。"
+      "h": "58f13c23933d",
+      "t": "Lucidchart 免費版可以開啟 Visio 檔案。若要編輯或儲存檔案，需要付費方案。不過，2026 年 12 月我們新註冊的免費帳戶仍能下載 Visio 檔案。使用 draw.io 時，請選擇 VSDX。我們測試的 10 個 VSDX 檔案都能開啟，10 個較舊的 VDX 檔案則都無法開啟。"
     },
     "cmp:lucidchart:row:ai.note": {
       "h": "a7e8501108ea",
