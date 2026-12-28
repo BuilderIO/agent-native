@@ -105,8 +105,8 @@
       "t": "Comentario de un antiguo probador de la beta sobre Audition"
     },
     "alt:audition:app:audacity.intro": {
-      "h": "1cdecd0d5dbd",
-      "t": "Audacity es el editor de audio gratuito con el que toda una generación ha aprendido a grabar y recortar sonido. **Para una jornada dedicada sobre todo a las voces, cubre todo el trabajo**: grabar, limpiar, recortar y exportar."
+      "h": "e3e8519d4560",
+      "t": "**Audacity es una opción gratuita para editar voz.** En nuestro Mac, tuvimos que abrirlo desde Finder para grabar."
     },
     "alt:audition:app:audacity.unique": {
       "h": "5c1b99c9762f",
@@ -137,8 +137,8 @@
       "t": "Una frase hablada en Audacity 4 con una palabra resaltada de 1.18 a 1.74 segundos. Un barrido suave sustituye la palabra seleccionada por un bloque sólido de tono senoidal de 1,000 Hz, y luego restaura la forma de onda hablada. Recortado."
     },
     "alt:audition:app:audacity.rev.intro": {
-      "h": "ddba946d58f5",
-      "t": "**Audacity es la opción gratuita para grabar y limpiar voces.** No tiene ventana de mezclador, así que resulta más fácil trabajar con muchos canales en Audition o SoundCraft."
+      "h": "16154552e274",
+      "t": "**Audacity puede limpiar una grabación de voz de forma gratuita.** No tiene ventana de mezclador, así que resulta más fácil trabajar con muchos canales en Audition o SoundCraft."
     },
     "alt:audition:app:audacity.rev.good[0]": {
       "h": "42aa696d5756",
@@ -189,8 +189,8 @@
       "t": "¿Qué versión de Audacity debería usar para grabar una voz?"
     },
     "alt:audition:app:audacity.rev.qa[1].a": {
-      "h": "5f4deba3b7e4",
-      "t": "**La descarga del sitio de Audacity es la que debe usar para grabar.** Su manual explica cómo elegir un micrófono.\n\nNo hemos probado la grabación con micrófono en la versión de Agent-Native."
+      "h": "8b95a9683741",
+      "t": "**Si falla la grabación en un Mac, pruebe a abrir Audacity desde Finder.** En nuestro Mac, Audacity 4.0.2 grabó cuando lo abrimos desde Finder. La misma aplicación mostró un error de frecuencia de muestreo cuando la lanzamos desde Agent-Native. Usamos BlackHole 2ch, una entrada de audio virtual. No probamos un micrófono físico."
     },
     "alt:audition:app:audacity.rev.qa[1].sources[0]": {
       "h": "8331dfc80bcb",
@@ -461,16 +461,16 @@
       "t": "CC BY 4.0"
     },
     "cmp:audition:takeaway": {
-      "h": "3f858606c675",
-      "t": "**Elige Audacity si grabas y limpias voces** para pódcast, narraciones, clases o entrevistas. Para la mayoría de esos trabajos no echarás de menos Audition.\n\n**Elige SoundCraft si tus grabaciones ya están limpias** y quieres mezclarlas bien con música.\n\n**Quédate con Audition si te ganas la vida arreglando grabaciones difíciles**, dependes de complementos específicos o compartes proyectos con un equipo que usa aplicaciones de Adobe. Ninguna de las dos aplicaciones gratuitas hace por sí sola las dos partes de su trabajo.\n\nPara sacar un proyecto de Audition, cuenta con exportar un archivo WAV independiente por pista."
+      "h": "4aa947c768f5",
+      "t": "**Elige Audacity si grabas y limpias voces** para pódcast, narraciones, clases o entrevistas. En nuestro Mac, tuvimos que abrir Audacity desde Finder para grabar.\n\n**Elige SoundCraft si tus grabaciones ya están limpias** y quieres mezclarlas bien con música.\n\n**Quédate con Audition si te ganas la vida arreglando grabaciones difíciles**, dependes de complementos específicos o compartes proyectos con un equipo que usa aplicaciones de Adobe. Ninguna de las dos aplicaciones gratuitas hace por sí sola las dos partes de su trabajo.\n\nPara sacar un proyecto de Audition, cuenta con exportar un archivo WAV independiente por pista."
     },
     "cmp:audition:method": {
-      "h": "54f2003ca9f5",
-      "t": "Las 20 grabaciones son fragmentos de cinco segundos de una colección pública creada para investigar el reconocimiento de sonidos. Las 20 grabaciones que editamos en Audacity se abrieron en Audition con los cambios intactos.\n\nEn Linux, usamos Audacity 4.0.2 para bajar 3 dB el volumen de un segundo de cada una de 20 grabaciones mono de cinco segundos y luego abrimos las copias WAV en Audition.\n\nLas 20 grabaciones que editamos en la versión web de SoundCraft se abrieron en Audition con los cambios intactos.\n\nComparamos Audition, Audacity y SoundCraft por sus funciones, las opiniones de sus usuarios, sus precios y su ritmo de desarrollo. Las notas de funciones se basan en el uso de las aplicaciones, su código fuente y las páginas de ayuda de sus creadores.\n\nCombinamos opiniones de primera mano de distintas fuentes. Los informes de errores y los foros de asistencia nos ayudan a identificar problemas, pero no cuentan para la nota de opiniones.\n\nAgent-Native instala la versión web de SoundCraft. En un Mac, mezclamos seis clips de voz y tres piezas de música.\n\nSu maximizador llevó esa mezcla a −16 LUFS. Con un clip aún seleccionado, SoundCraft exportó solo 20 segundos del programa de cuatro minutos.\n\nExportamos las pistas por separado con la herramienta de línea de comandos de SoundCraft.\n\nEn un Mac, SoundCraft 0.21.0 eliminó los últimos 22 minutos de una grabación de casi dos horas a 44.1 kHz en una sesión a 48 kHz. En Linux, el comando Bounce Mix convirtió las grabaciones mono en estéreo, con cada canal 3 dB más bajo.\n\nLa versión de Audacity 3 a la que nos referimos es la 3.7.9. La versión de prueba de 4.1 salió el 18 de diciembre de 2026.\n\nEn la versión web de SoundCraft (0.21.0), bajamos 3 dB el volumen de un segundo de cada una de 20 grabaciones mono cortas. Usamos Export Clips as Files y abrimos las copias WAV en Audition.\n\nNo evaluamos el sonido de oído.\n\nEn el propio Audition, hicimos el mismo cambio en las mismas 20 grabaciones: bajamos 3 dB el volumen de un segundo, las guardamos como WAV, las cerramos y las volvimos a abrir. Las 20 de 20 se recuperaron correctamente.\n\nEn ningún archivo cambió nada fuera del segundo editado, y la edición mide 3 dB en las 20 grabaciones. Se trata de un tipo de edición en grabaciones mono cortas, así que no permite sacar conclusiones sobre proyectos multipista, efectos, estéreo o archivos largos.\n\nLos modelos de IA evaluaron imágenes de la forma de onda, no el sonido, y nadie escuchó los archivos. Un archivo pasó con dos de tres votos.\n\nGrabaciones: ESC-50 (subconjunto ESC-10) de Karol J. Piczak, CC BY 3.0, clips de Freesound, https://github.com/karolpiczak/ESC-50.\n\nCambiamos el volumen.\n\nEn la versión web de SoundCraft, una aplicación de Normalize dejó dos clips con el mismo pico visible: las formas de onda pasaron de 14 y 27 píxeles a 29 cada una. No se midió el audio y no afirmamos que el volumen percibido sea igual."
+      "h": "fe178608980e",
+      "t": "Probamos a grabar en Audacity 4.0.2 en un Mac con Agent-Native 0.2.2439. Usamos BlackHole 2ch, una entrada de audio virtual. No probamos un micrófono físico.\n\nLas 20 grabaciones son fragmentos de cinco segundos de una colección pública creada para investigar el reconocimiento de sonidos. Las 20 grabaciones que editamos en Audacity se abrieron en Audition con los cambios intactos.\n\nEn Linux, usamos Audacity 4.0.2 para bajar 3 dB el volumen de un segundo de cada una de 20 grabaciones mono de cinco segundos y luego abrimos las copias WAV en Audition.\n\nLas 20 grabaciones que editamos en la versión web de SoundCraft se abrieron en Audition con los cambios intactos.\n\nComparamos Audition, Audacity y SoundCraft por sus funciones, las opiniones de sus usuarios, sus precios y su ritmo de desarrollo. Las notas de funciones se basan en el uso de las aplicaciones, su código fuente y las páginas de ayuda de sus creadores.\n\nCombinamos opiniones de primera mano de distintas fuentes. Los informes de errores y los foros de asistencia nos ayudan a identificar problemas, pero no cuentan para la nota de opiniones.\n\nAgent-Native instala la versión web de SoundCraft. En un Mac, mezclamos seis clips de voz y tres piezas de música.\n\nSu maximizador llevó esa mezcla a −16 LUFS. Con un clip aún seleccionado, SoundCraft exportó solo 20 segundos del programa de cuatro minutos.\n\nExportamos las pistas por separado con la herramienta de línea de comandos de SoundCraft.\n\nEn un Mac, SoundCraft 0.21.0 eliminó los últimos 22 minutos de una grabación de casi dos horas a 44.1 kHz en una sesión a 48 kHz. En Linux, el comando Bounce Mix convirtió las grabaciones mono en estéreo, con cada canal 3 dB más bajo.\n\nLa versión de Audacity 3 a la que nos referimos es la 3.7.9. La versión de prueba de 4.1 salió el 18 de diciembre de 2026.\n\nEn la versión web de SoundCraft (0.21.0), bajamos 3 dB el volumen de un segundo de cada una de 20 grabaciones mono cortas. Usamos Export Clips as Files y abrimos las copias WAV en Audition.\n\nNo evaluamos el sonido de oído.\n\nEn el propio Audition, hicimos el mismo cambio en las mismas 20 grabaciones: bajamos 3 dB el volumen de un segundo, las guardamos como WAV, las cerramos y las volvimos a abrir. Las 20 de 20 se recuperaron correctamente.\n\nEn ningún archivo cambió nada fuera del segundo editado, y la edición mide 3 dB en las 20 grabaciones. Se trata de un tipo de edición en grabaciones mono cortas, así que no permite sacar conclusiones sobre proyectos multipista, efectos, estéreo o archivos largos.\n\nLos modelos de IA evaluaron imágenes de la forma de onda, no el sonido, y nadie escuchó los archivos. Un archivo pasó con dos de tres votos.\n\nGrabaciones: ESC-50 (subconjunto ESC-10) de Karol J. Piczak, CC BY 3.0, clips de Freesound, https://github.com/karolpiczak/ESC-50.\n\nCambiamos el volumen.\n\nEn la versión web de SoundCraft, una aplicación de Normalize dejó dos clips con el mismo pico visible: las formas de onda pasaron de 14 y 27 píxeles a 29 cada una. No se midió el audio y no afirmamos que el volumen percibido sea igual."
     },
     "cmp:audition:row:recording.note": {
-      "h": "3399c4527614",
-      "t": "La edición de SoundCraft que instala Get no puede usar un micrófono. La versión de escritorio de su propio sitio sí puede grabar."
+      "h": "195b7411c41a",
+      "t": "En nuestro Mac, Audacity 4.0.2 grabó cuando lo abrimos desde Finder. La misma app mostró un error de frecuencia de muestreo cuando la lanzamos desde Agent-Native. Usamos BlackHole 2ch, una entrada de audio virtual. No probamos un micrófono físico. SoundCraft necesita su aplicación de escritorio independiente para grabar."
     },
     "cmp:audition:row:cut-clips.note": {
       "h": "972d2983234e",

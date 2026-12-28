@@ -105,8 +105,8 @@
       "t": "一位曾參與測試版的使用者對 Audition 的看法"
     },
     "alt:audition:app:audacity.intro": {
-      "h": "1cdecd0d5dbd",
-      "t": "Audacity 是一款免費音訊編輯器，陪伴好幾代使用者學會錄音和剪輯聲音。**如果一天的工作大多是處理人聲，它就能包辦整個流程**：錄音、清理、剪輯和匯出。"
+      "h": "e3e8519d4560",
+      "t": "**Audacity 是編輯人聲的免費選擇。**在我們的 Mac 上，必須從 Finder 開啟它才能錄音。"
     },
     "alt:audition:app:audacity.unique": {
       "h": "5c1b99c9762f",
@@ -137,8 +137,8 @@
       "t": "Audacity 4 中一句口說句子，從 1.18 秒到 1.74 秒標亮了一個字。平滑的擦拭把選取的字換成一塊實心的 1,000 Hz 正弦音色，之後再還原口說波形。已裁切。"
     },
     "alt:audition:app:audacity.rev.intro": {
-      "h": "ddba946d58f5",
-      "t": "**Audacity 是免費的錄音和人聲整理工具。**它沒有混音器視窗，因此使用多軌的節目在 Audition 或 SoundCraft 中處理會更方便。"
+      "h": "16154552e274",
+      "t": "**Audacity 可以免費清理人聲錄音。**它沒有混音器視窗，因此使用多軌的節目在 Audition 或 SoundCraft 中處理會更方便。"
     },
     "alt:audition:app:audacity.rev.good[0]": {
       "h": "42aa696d5756",
@@ -189,8 +189,8 @@
       "t": "要錄人聲，我該用哪個 Audacity？"
     },
     "alt:audition:app:audacity.rev.qa[1].a": {
-      "h": "5f4deba3b7e4",
-      "t": "**請使用從 Audacity 網站下載的版本錄音。** 使用手冊說明如何選擇麥克風。\n\n我們尚未測試 Agent-Native 版本的麥克風錄音功能。"
+      "h": "8b95a9683741",
+      "t": "**如果在 Mac 上錄音失敗，請試著從 Finder 開啟 Audacity。**在我們的 Mac 上，從 Finder 開啟 Audacity 4.0.2 時可以錄音。從 Agent-Native 啟動同一款應用程式時，則出現取樣率錯誤。我們使用的是虛擬音訊輸入 BlackHole 2ch，並未測試實體麥克風。"
     },
     "alt:audition:app:audacity.rev.qa[1].sources[0]": {
       "h": "8331dfc80bcb",
@@ -461,16 +461,16 @@
       "t": "CC BY 4.0"
     },
     "cmp:audition:takeaway": {
-      "h": "3f858606c675",
-      "t": "**如果您要錄製和清理人聲，請選 Audacity**，例如 Podcast、旁白、課程和訪談。大部分這類工作都不會用到 Audition 的功能。\n\n**如果錄音已經乾淨，而且想搭配音樂仔細混音，請選 SoundCraft。**\n\n**如果您以修復困難的錄音為業、仰賴特定外掛程式，或需要和使用 Adobe 應用程式的團隊交換專案，就繼續使用 Audition。**這兩款免費應用程式都無法單獨完成 Audition 的兩種主要用途。\n\n若要從 Audition 移出專案，請預留時間，將每個音軌分別匯出成 WAV。"
+      "h": "4aa947c768f5",
+      "t": "**如果您要錄製和清理人聲，請選 Audacity**，例如 Podcast、旁白、課程和訪談。在我們的 Mac 上，必須從 Finder 開啟 Audacity 才能錄音。\n\n**如果錄音已經乾淨，而且想搭配音樂仔細混音，請選 SoundCraft。**\n\n**如果您以修復困難的錄音為業、仰賴特定外掛程式，或需要和使用 Adobe 應用程式的團隊交換專案，就繼續使用 Audition。**這兩款免費應用程式都無法單獨完成 Audition 的兩種主要用途。\n\n若要從 Audition 移出專案，請預留時間，將每個音軌分別匯出成 WAV。"
     },
     "cmp:audition:method": {
-      "h": "54f2003ca9f5",
-      "t": "這 20 段錄音是取自一個供聲音辨識研究使用的公開資料集，每段長 5 秒。我們在 Audacity 編輯的 20 段錄音，都能在 Audition 中開啟，且編輯內容完整保留。\n\n在 Linux 上，我們使用 Audacity 4.0.2，將 20 段 5 秒單聲道錄音各自其中 1 秒的音量降低 3 dB，接著在 Audition 中開啟 WAV 副本。\n\n我們在 SoundCraft 網頁版編輯的 20 段錄音，都能在 Audition 中開啟，且編輯內容完整保留。\n\n我們比較了 Audition、Audacity 和 SoundCraft 的功能、使用者評價、價格及開發活躍度。功能評分來自實際操作應用程式、檢視原始碼，以及參考開發者自己的說明頁面。\n\n我們彙整不同來源的第一手意見。錯誤追蹤系統和支援論壇能幫助我們找出問題，但不計入使用者回饋評分。\n\nAgent-Native 會安裝 SoundCraft 網頁版。在 Mac 上，我們混合了 6 段人聲片段和 3 段音樂。\n\n它的最大化器將混音音量調整到 −16 LUFS。仍選取其中 1 段片段時，SoundCraft 匯出的只有這段 4 分鐘節目中的 20 秒。\n\n我們使用 SoundCraft 命令列工具匯出個別音軌。\n\n在 Mac 上，SoundCraft 0.21.0 在 48 kHz 工作階段中，將一段將近 2 小時、取樣率為 44.1 kHz 的錄音，最後 22 分鐘截掉了。在 Linux 上，它的 Bounce Mix 指令會把單聲道錄音轉成立體聲，而且左右聲道的音量都降低 3 dB。\n\n我們提到的 Audacity 3 版本是 3.7.9。測試版 4.1 於 2026 年 12 月 18 日推出。\n\n在 SoundCraft 網頁版（0.21.0）中，我們將 20 段短單聲道錄音各自其中 1 秒的音量降低 3 dB。接著使用 Export Clips as Files，並在 Audition 中開啟 WAV 副本。\n\n我們沒有用耳朵判斷音質。\n\n在 Audition 中，我們也對同樣的 20 段錄音做了相同修改：將其中 1 秒的音量降低 3 dB，存成 WAV，關閉後再重新開啟。其中 20 段中的 20 段全都能正確還原。\n\n每個檔案中，編輯的那 1 秒以外都沒有變動，而且 20 段錄音的修改幅度全都是 3 dB。這只測試了短單聲道錄音的一種編輯方式，無法說明多軌專案、效果、立體聲或長檔案的情況。\n\nAI 模型判斷的是波形圖片，而不是聲音，也沒有人聽過這些檔案。其中 1 個檔案獲得 3 票中的 2 票，判定通過。\n\n錄音來源：Karol J. Piczak 的 ESC-50（ESC-10 子集），CC BY 3.0，片段取自 Freesound，https://github.com/karolpiczak/ESC-50。\n\n我們調整了音量。\n\n在 SoundCraft 網頁版中，使用一次 Normalize 後，兩段片段的可見峰值相同：波形高度從 14 和 27 像素變成各 29 像素。我們沒有進行音訊測量，也不宣稱兩者的主觀響度相同。"
+      "h": "fe178608980e",
+      "t": "我們在安裝了 Agent-Native 0.2.2439 的 Mac 上，嘗試使用 Audacity 4.0.2 錄音。我們使用的是虛擬音訊輸入 BlackHole 2ch，並未測試實體麥克風。\n\n這 20 段錄音是取自一個供聲音辨識研究使用的公開資料集，每段長 5 秒。我們在 Audacity 編輯的 20 段錄音，都能在 Audition 中開啟，且編輯內容完整保留。\n\n在 Linux 上，我們使用 Audacity 4.0.2，將 20 段 5 秒單聲道錄音各自其中 1 秒的音量降低 3 dB，接著在 Audition 中開啟 WAV 副本。\n\n我們在 SoundCraft 網頁版編輯的 20 段錄音，都能在 Audition 中開啟，且編輯內容完整保留。\n\n我們比較了 Audition、Audacity 和 SoundCraft 的功能、使用者評價、價格及開發活躍度。功能評分來自實際操作應用程式、檢視原始碼，以及參考開發者自己的說明頁面。\n\n我們彙整不同來源的第一手意見。錯誤追蹤系統和支援論壇能幫助我們找出問題，但不計入使用者回饋評分。\n\nAgent-Native 會安裝 SoundCraft 網頁版。在 Mac 上，我們混合了 6 段人聲片段和 3 段音樂。\n\n它的最大化器將混音音量調整到 −16 LUFS。仍選取其中 1 段片段時，SoundCraft 匯出的只有這段 4 分鐘節目中的 20 秒。\n\n我們使用 SoundCraft 命令列工具匯出個別音軌。\n\n在 Mac 上，SoundCraft 0.21.0 在 48 kHz 工作階段中，將一段將近 2 小時、取樣率為 44.1 kHz 的錄音，最後 22 分鐘截掉了。在 Linux 上，它的 Bounce Mix 指令會把單聲道錄音轉成立體聲，而且左右聲道的音量都降低 3 dB。\n\n我們提到的 Audacity 3 版本是 3.7.9。測試版 4.1 於 2026 年 12 月 18 日推出。\n\n在 SoundCraft 網頁版（0.21.0）中，我們將 20 段短單聲道錄音各自其中 1 秒的音量降低 3 dB。接著使用 Export Clips as Files，並在 Audition 中開啟 WAV 副本。\n\n我們沒有用耳朵判斷音質。\n\n在 Audition 中，我們也對同樣的 20 段錄音做了相同修改：將其中 1 秒的音量降低 3 dB，存成 WAV，關閉後再重新開啟。其中 20 段中的 20 段全都能正確還原。\n\n每個檔案中，編輯的那 1 秒以外都沒有變動，而且 20 段錄音的修改幅度全都是 3 dB。這只測試了短單聲道錄音的一種編輯方式，無法說明多軌專案、效果、立體聲或長檔案的情況。\n\nAI 模型判斷的是波形圖片，而不是聲音，也沒有人聽過這些檔案。其中 1 個檔案獲得 3 票中的 2 票，判定通過。\n\n錄音來源：Karol J. Piczak 的 ESC-50（ESC-10 子集），CC BY 3.0，片段取自 Freesound，https://github.com/karolpiczak/ESC-50。\n\n我們調整了音量。\n\n在 SoundCraft 網頁版中，使用一次 Normalize 後，兩段片段的可見峰值相同：波形高度從 14 和 27 像素變成各 29 像素。我們沒有進行音訊測量，也不宣稱兩者的主觀響度相同。"
     },
     "cmp:audition:row:recording.note": {
-      "h": "3399c4527614",
-      "t": "透過 Get 安裝的 SoundCraft 版本無法使用麥克風。從官方網站下載的桌面版可以錄音。"
+      "h": "195b7411c41a",
+      "t": "在我們的 Mac 上，從 Finder 開啟 Audacity 4.0.2 時可以錄音。從 Agent-Native 啟動同一款應用程式時，則出現取樣率錯誤。我們使用的是虛擬音訊輸入 BlackHole 2ch，並未測試實體麥克風。SoundCraft 需要使用其獨立的桌面版應用程式才能錄音。"
     },
     "cmp:audition:row:cut-clips.note": {
       "h": "972d2983234e",

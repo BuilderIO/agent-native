@@ -21,8 +21,8 @@
       "t": "¿Qué tal se compara Audacity con Adobe Audition?"
     },
     "rev:audacity:body": {
-      "h": "c3cc7bcd0c12",
-      "t": "**Las tareas habituales para podcasts, locuciones y entrevistas siguen estando cubiertas.** Puede grabar una voz, reducir el ruido constante, bajar la música de fondo directamente en el clip mientras se narra y exportar un MP3.\n\nEl mayor cambio es que ya no hay una ventana de mezclas. La versión 4 también tiene un aspecto nuevo, y a una persona le costó acostumbrarse a los colores de las formas de onda."
+      "h": "4abe8b743537",
+      "t": "**Las tareas habituales para podcasts, locuciones y entrevistas siguen estando cubiertas.** En nuestro Mac, tuvimos que abrir Audacity desde Finder para grabar. Puede reducir el ruido constante, bajar la música de fondo directamente en el clip mientras se narra y exportar un MP3.\n\nEl mayor cambio es que ya no hay una ventana de mezclas. La versión 4 también tiene un aspecto nuevo, y a una persona le costó acostumbrarse a los colores de las formas de onda."
     },
     "rev:audacity:result": {
       "h": "39be32df3b44",
@@ -265,8 +265,8 @@
       "t": "¿Puede Audacity grabar desde un micrófono o una cinta antigua?"
     },
     "rev:audacity:qa[0][1]": {
-      "h": "404995e1d72c",
-      "t": "**Sí.** Audacity graba con cualquier micrófono que reconozca tu ordenador, y puedes digitalizar cintas mediante la entrada de audio del ordenador o un adaptador de audio USB.\n\nDescarga Audacity desde su propio sitio para grabar. No hemos comprobado la grabación con micrófono en la versión de Agent-Native."
+      "h": "155d1ca20998",
+      "t": "**Si falla la grabación en un Mac, prueba a abrir Audacity desde Finder.** La misma aplicación grabó desde una entrada virtual al abrirla desde Finder, pero dio un error de frecuencia de muestreo en Agent-Native. No probamos un micrófono físico. Para cintas, conecta el reproductor a la entrada de audio de tu ordenador o a un adaptador de audio USB."
     },
     "rev:audacity:qa[0][2]": {
       "h": "8331dfc80bcb",
@@ -353,8 +353,8 @@
       "t": "Audacity 4 no tiene ventana de mezclador. Cada pista tiene su propio volumen y efectos."
     },
     "rev:audacity:note:recording": {
-      "h": "630d5f8f5fc5",
-      "t": "La app estándar graba con un micrófono. No hemos comprobado la grabación con la versión de Agent-Native."
+      "h": "1b258fd66766",
+      "t": "En nuestro Mac, Audacity 4.0.2 grabó cuando lo abrimos desde Finder. La misma app mostró un error de frecuencia de muestreo cuando la lanzamos desde Agent-Native. Usamos BlackHole 2ch, una entrada de audio virtual. No probamos un micrófono físico."
     },
     "rev:audacity:note:wav-mix": {
       "h": "5068b08859e7",

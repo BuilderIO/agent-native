@@ -21,8 +21,8 @@
       "t": "Wie schlägt sich Audacity im Vergleich zu Adobe Audition?"
     },
     "rev:audacity:body": {
-      "h": "c3cc7bcd0c12",
-      "t": "**Die alltäglichen Aufgaben rund um Podcasts, Voice-over und Interviews bleiben gleich.** Sie nehmen eine Stimme auf, reduzieren gleichmäßige Hintergrundgeräusche, senken die Musik direkt im Clip unter der Erzählstimme ab und exportieren eine MP3.\n\nDie größte Änderung: Es gibt kein Mixer-Fenster. Version 4 hat außerdem ein neues Aussehen, und eine Person konnte sich nicht an die Farben der Wellenformen gewöhnen."
+      "h": "4abe8b743537",
+      "t": "**Die alltäglichen Aufgaben rund um Podcasts, Voice-over und Interviews bleiben gleich.** Auf unserem Mac mussten wir Audacity zum Aufnehmen über den Finder öffnen. Sie können gleichmäßige Hintergrundgeräusche reduzieren, die Musik direkt im Clip unter der Erzählstimme absenken und eine MP3 exportieren.\n\nDie größte Änderung: Es gibt kein Mixer-Fenster. Version 4 hat außerdem ein neues Aussehen, und eine Person konnte sich nicht an die Farben der Wellenformen gewöhnen."
     },
     "rev:audacity:result": {
       "h": "39be32df3b44",
@@ -265,8 +265,8 @@
       "t": "Kann Audacity mit einem Mikrofon oder einem alten Tonbandgerät aufnehmen?"
     },
     "rev:audacity:qa[0][1]": {
-      "h": "404995e1d72c",
-      "t": "**Ja.** Audacity nimmt mit jedem Mikrofon auf, das Ihr Computer erkennt. Sie können Kassetten über den Audioeingang Ihres Computers oder einen USB-Audioadapter digitalisieren.\n\nLaden Sie Audacity zum Aufnehmen von der eigenen Website herunter. Wir haben die Mikrofonaufnahme in der Agent-Native-Version nicht geprüft."
+      "h": "155d1ca20998",
+      "t": "**Wenn die Aufnahme auf einem Mac fehlschlägt, öffnen Sie Audacity über den Finder.** Dieselbe App nahm über einen virtuellen Eingang auf, wenn sie über den Finder geöffnet wurde, meldete in Agent-Native jedoch einen Abtastratenfehler. Ein physisches Mikrofon haben wir nicht getestet. Für Kassetten schließen Sie das Abspielgerät an den Audioeingang Ihres Computers oder an einen USB-Audioadapter an."
     },
     "rev:audacity:qa[0][2]": {
       "h": "8331dfc80bcb",
@@ -353,8 +353,8 @@
       "t": "Audacity 4 hat kein Mischpultfenster. Jede Spur hat eigene Lautstärke- und Effektregler."
     },
     "rev:audacity:note:recording": {
-      "h": "630d5f8f5fc5",
-      "t": "Die Standard-App nimmt über ein Mikrofon auf. Wir haben die Aufnahmefunktion in der Agent-Native-Version nicht geprüft."
+      "h": "1b258fd66766",
+      "t": "Auf unserem Mac nahm Audacity 4.0.2 auf, als wir es über den Finder öffneten. Dieselbe App meldete einen Abtastratenfehler, als wir sie über Agent-Native starteten. Wir haben BlackHole 2ch verwendet, einen virtuellen Audioeingang. Ein physisches Mikrofon haben wir nicht getestet."
     },
     "rev:audacity:note:wav-mix": {
       "h": "5068b08859e7",

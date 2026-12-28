@@ -21,8 +21,8 @@
       "t": "Como é usar o Audacity em comparação com o Adobe Audition?"
     },
     "rev:audacity:body": {
-      "h": "c3cc7bcd0c12",
-      "t": "**As tarefas do dia a dia com podcasts, locuções e entrevistas continuam funcionando.** Você grava a voz, reduz ruídos constantes, abaixa a música de fundo sob a narração direto no clipe e exporta um MP3.\n\nA maior mudança é que não há uma janela de mixagem. A versão 4 também tem um visual novo, e uma pessoa não conseguiu se acostumar com as cores das formas de onda."
+      "h": "4abe8b743537",
+      "t": "**As tarefas do dia a dia com podcasts, locuções e entrevistas continuam funcionando.** No nosso Mac, tivemos que abrir o Audacity pelo Finder para gravar. Você pode reduzir ruídos constantes, abaixar a música de fundo sob a narração direto no clipe e exportar um MP3.\n\nA maior mudança é que não há uma janela de mixagem. A versão 4 também tem um visual novo, e uma pessoa não conseguiu se acostumar com as cores das formas de onda."
     },
     "rev:audacity:result": {
       "h": "39be32df3b44",
@@ -265,8 +265,8 @@
       "t": "O Audacity consegue gravar com um microfone ou uma fita antiga?"
     },
     "rev:audacity:qa[0][1]": {
-      "h": "404995e1d72c",
-      "t": "**Sim.** O Audacity grava com qualquer microfone reconhecido pelo computador, e você pode digitalizar fitas usando a entrada de áudio do computador ou um adaptador de áudio USB.\n\nBaixe o Audacity no site oficial para gravar. Não verificamos a gravação com microfone na versão do Agent-Native."
+      "h": "155d1ca20998",
+      "t": "**Se a gravação falhar em um Mac, tente abrir o Audacity pelo Finder.** O mesmo app gravou de uma entrada virtual quando aberto pelo Finder, mas exibiu um erro de taxa de amostragem no Agent-Native. Não testamos um microfone físico. Para fitas, conecte o reprodutor à entrada de áudio do computador ou a um adaptador de áudio USB."
     },
     "rev:audacity:qa[0][2]": {
       "h": "8331dfc80bcb",
@@ -353,8 +353,8 @@
       "t": "O Audacity 4 não tem uma janela de mixagem. Cada faixa tem seu próprio volume e efeitos."
     },
     "rev:audacity:note:recording": {
-      "h": "630d5f8f5fc5",
-      "t": "O aplicativo padrão grava com um microfone. Não verificamos a gravação na versão do Agent-Native."
+      "h": "1b258fd66766",
+      "t": "No nosso Mac, o Audacity 4.0.2 gravou quando o abrimos pelo Finder. O mesmo app exibiu um erro de taxa de amostragem quando o iniciamos pelo Agent-Native. Usamos o BlackHole 2ch, uma entrada de áudio virtual. Não testamos um microfone físico."
     },
     "rev:audacity:note:wav-mix": {
       "h": "5068b08859e7",

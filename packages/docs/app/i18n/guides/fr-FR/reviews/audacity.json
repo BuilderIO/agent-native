@@ -21,8 +21,8 @@
       "t": "Que vaut Audacity face à Adobe Audition ?"
     },
     "rev:audacity:body": {
-      "h": "c3cc7bcd0c12",
-      "t": "**Les tâches courantes pour les podcasts, les voix off et les interviews restent les mêmes.** Vous enregistrez une voix, réduisez le bruit de fond constant, baissez le volume d’une musique sous la narration directement sur le clip et exportez un MP3.\n\nLa plus grande différence, c’est qu’il n’y a plus de fenêtre de mixage. La version 4 a aussi une nouvelle apparence, et une personne n’a pas réussi à s’habituer aux couleurs des formes d’onde."
+      "h": "4abe8b743537",
+      "t": "**Les tâches courantes pour les podcasts, les voix off et les interviews restent les mêmes.** Sur notre Mac, nous avons dû ouvrir Audacity depuis Finder pour enregistrer. Vous pouvez réduire le bruit de fond constant, baisser le volume d’une musique sous la narration directement sur le clip et exporter un MP3.\n\nLa plus grande différence, c’est qu’il n’y a plus de fenêtre de mixage. La version 4 a aussi une nouvelle apparence, et une personne n’a pas réussi à s’habituer aux couleurs des formes d’onde."
     },
     "rev:audacity:result": {
       "h": "39be32df3b44",
@@ -265,8 +265,8 @@
       "t": "Audacity peut-il enregistrer avec un microphone ou une vieille cassette ?"
     },
     "rev:audacity:qa[0][1]": {
-      "h": "404995e1d72c",
-      "t": "**Oui.** Audacity enregistre avec tout microphone reconnu par votre ordinateur. Vous pouvez aussi numériser des cassettes à l’aide de l’entrée audio de votre ordinateur ou d’un adaptateur audio USB.\n\nPour enregistrer, téléchargez Audacity depuis son propre site. Nous n’avons pas vérifié l’enregistrement avec la version Agent-Native."
+      "h": "155d1ca20998",
+      "t": "**Si l’enregistrement échoue sur un Mac, essayez d’ouvrir Audacity depuis Finder.** La même application a enregistré depuis une entrée virtuelle lorsqu’elle était ouverte depuis Finder, mais a affiché une erreur de fréquence d’échantillonnage dans Agent-Native. Nous n’avons pas testé de microphone physique. Pour les cassettes, connectez le lecteur à l’entrée audio de votre ordinateur ou à un adaptateur audio USB."
     },
     "rev:audacity:qa[0][2]": {
       "h": "8331dfc80bcb",
@@ -353,8 +353,8 @@
       "t": "Audacity 4 n’a pas de fenêtre de mixage. Chaque piste dispose de son propre volume et de ses propres effets."
     },
     "rev:audacity:note:recording": {
-      "h": "630d5f8f5fc5",
-      "t": "L’application standard enregistre à partir d’un microphone. Nous n’avons pas vérifié l’enregistrement avec la version Agent-Native."
+      "h": "1b258fd66766",
+      "t": "Sur notre Mac, Audacity 4.0.2 a enregistré lorsque nous l’avons ouvert depuis Finder. La même application a affiché une erreur de fréquence d’échantillonnage lorsque nous l’avons lancée depuis Agent-Native. Nous avons utilisé BlackHole 2ch, une entrée audio virtuelle. Nous n’avons pas testé de microphone physique."
     },
     "rev:audacity:note:wav-mix": {
       "h": "5068b08859e7",

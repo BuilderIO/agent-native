@@ -533,8 +533,8 @@
       "t": "O alfa do **FigCraft** permite ligar telas em um protótipo. Sem colaboração ao vivo, combinem quem fica com o arquivo mais recente."
     },
     "rev:figcraft:method[4][0]": {
-      "h": "633552895306",
-      "t": "Não testamos uma sessão ao vivo nem um servidor de equipe. No navegador, foi possível publicar um componente dentro de um arquivo, mas não conseguimos verificar a reutilização em um segundo arquivo."
+      "h": "14aac4ad2678",
+      "t": "No app web público do FigCraft, dois navegadores puderam editar juntos usando um código sem expiração. Não conseguimos confirmar a reutilização de uma biblioteca publicada em outro arquivo. A edição do Agent-Native bloqueia esse servidor."
     },
     "rev:figcraft:method[5][0]": {
       "h": "55d34d7a01f2",
