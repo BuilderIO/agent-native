@@ -2,7 +2,7 @@
 
 December 27, 2026
 
-We used OneNote 16.118 (build 26121439) and NoteCraft 0.0.42 (build 2501), both as Mac apps, on a Mac with an M4 Max chip, 48 GB of memory and macOS 27.2. The note is the made-up guide from our [test with AFFiNE](../notes/README.md): 176,271 words with 32 tables. OneNote kept its notebook on OneDrive. NoteCraft kept its notebook on the Mac.
+We used OneNote 16.118 (build 26121439) and NoteCraft 0.0.42 (build 2501), both as Mac apps, on a Mac with an M4 Max chip, 48 GB of memory and macOS 27.2. The note is a made-up text with 176,271 words and 32 tables. It’s as long as the guide in our [test with AFFiNE](../notes/README.md), but the text is different. OneNote kept its notebook on OneDrive. NoteCraft kept its notebook on the Mac.
 
 Milliseconds in round order
 
