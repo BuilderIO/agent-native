@@ -592,14 +592,6 @@
     "cmp:wispr-flow:trial.method": {
       "h": "2f7d6b75c00a",
       "t": "我們在同一台 Mac 上以 48 kHz 透過虛擬麥克風播放同樣的三段合成英文錄音。Handy 0.10.3 和 Hex 3.9.1 使用 Parakeet Unified English。OpenWhispr 1.12.8 使用 Ribbon 1，並關閉清理功能。我們在放開停止鍵時開始計時，並在空白文字欄位顯示最終文字的第一個畫面框架出現時停止計時。我們也檢查了前一個畫面框架。Handy、Hex 和 OpenWhispr 各有一次最快。我們稍後在同一台 M4 Mac mini 上以相同錄音測試 Wispr Flow 1.6.1959。Mac 在整個測試過程中都保持連線。在檢查文字內容時，我們忽略標點符號、大小寫、間距，以及以數字形式寫出的數字。每段錄音各取三次時間的中間值。錄音長度分別為 2.822、64.364 和 66.365 秒。錄音時間不計入其中。"
-    },
-    "alt:wispr-flow:app:handy.rev.clip.alt": {
-      "h": "a6b921b4cb43",
-      "t": "在一個單獨的 Mac 演示中，使用 Handy 的 Parakeet Unified English 0.6B 模型，合成錄音將 Field notes sync check. 3 bench notes ready for Friday review 貼到空白 TextEdit 文件中，隨後清空恢復空白"
-    },
-    "alt:wispr-flow:app:handy.rev.clip.caption": {
-      "h": "d9620068a635",
-      "t": "在一個單獨的 Mac 演示中，Handy 使用 Parakeet Unified English 0.6B 將錄音轉寫到 TextEdit 中。"
     }
   }
 }

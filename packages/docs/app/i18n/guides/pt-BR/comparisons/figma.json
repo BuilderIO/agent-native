@@ -145,18 +145,14 @@
       "t": "FigCraft com um pôster flat chamado First light, um sol amarelo atrás de colinas roxas. O ponteiro arrasta o sol para cima no céu e depois de volta para baixo atrás das colinas."
     },
     "alt:figma:app:figcraft.slides[2].alt": {
-      "h": "1f91248d3356",
-      "t": "Espaçamento do layout automático do FigCraft ajustado em um mock de cartão de balsa inventado."
-    },
-    "alt:figma:app:figcraft.slides[3].alt": {
       "h": "1c5d1d3f30e4",
       "t": "FigCraft com um pôster, uma capa de programa e um ingresso lado a lado, todos exibindo a gravura de Hokusai do Monte Fuji. O pôster está selecionado, com páginas e camadas à esquerda e tamanho e cores à direita."
     },
-    "alt:figma:app:figcraft.slides[4].alt": {
+    "alt:figma:app:figcraft.slides[3].alt": {
       "h": "f7759dc703ff",
       "t": "Arrastando um cartão inventado de Mountain Weather pela tela do FigCraft."
     },
-    "alt:figma:app:figcraft.slides[4].clip.alt": {
+    "alt:figma:app:figcraft.slides[3].clip.alt": {
       "h": "f7759dc703ff",
       "t": "Arrastando um cartão inventado de Mountain Weather pela tela do FigCraft."
     },
@@ -783,10 +779,6 @@
     "alt:figma:app:openpencil.slides[3].alt": {
       "h": "541823f5d23f",
       "t": "Texto selecionado abaixo do título no design IT-Wallet no OpenPencil, que avisa que cinco fontes estão indisponíveis ou foram substituídas"
-    },
-    "alt:figma:app:figcraft.slides[2].clip.alt": {
-      "h": "1f91248d3356",
-      "t": "Espaçamento do layout automático do FigCraft ajustado em um mock de cartão de balsa inventado."
     },
     "alt:figma:app:openpencil.slides[1].clip.alt": {
       "h": "48e74ea314de",

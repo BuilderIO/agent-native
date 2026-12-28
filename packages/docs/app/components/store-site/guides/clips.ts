@@ -1217,15 +1217,6 @@ export const notecraftChecklist: StudyClip = {
   alt: "NoteCraft checklist with invented ferry launch tasks.",
 };
 
-export const figcraftAutoLayout: StudyClip = {
-  src: "/store-preview/guides/figma/figcraft-auto-layout-clip.mp4?v=7b84391cb4",
-  poster:
-    "/store-preview/guides/figma/figcraft-auto-layout-clip.webp?v=5a37384050",
-  width: 1280,
-  height: 800,
-  alt: "FigCraft auto layout spacing adjusted on an invented ferry card mock.",
-};
-
 export const mermaidPicture: StudyClip = {
   src: "/store-preview/apps/mermaid-picture-clip.mp4?v=dec367b745",
   poster: "/store-preview/apps/mermaid-picture-clip.webp?v=a5ec7eaafa",
@@ -1542,17 +1533,6 @@ export const vectorcraftPrintAndType: StudyClip = {
   width: 1280,
   height: 800,
   alt: "VectorCraft shows the black plate on its own, then restores all four colors.",
-};
-
-export const handyDictation: StudyClip = {
-  src: "/store-preview/guides/wispr-flow/handy-dictation-clip.mp4?v=36011d9c1b",
-  poster:
-    "/store-preview/guides/wispr-flow/handy-dictation-clip.webp?v=88adae6a09",
-  width: 1280,
-  height: 800,
-  alt: "In a separate Mac demo using Handy's Parakeet Unified English 0.6B model, a synthetic recording pastes Field notes sync check. 3 bench notes ready for Friday review into a blank TextEdit document before clearing back to empty",
-  caption:
-    "In a separate Mac demo, Handy used Parakeet Unified English 0.6B to transcribe a recording into TextEdit.",
 };
 
 export const cadcraftPlan: StudyClip = {

@@ -145,18 +145,14 @@
       "t": "First light という名のフラットなポスターがある FigCraft。紫の丘の後ろに黄色い太陽があります。ポインターが太陽を空へドラッグし、次に丘の後ろへ戻します。"
     },
     "alt:figma:app:figcraft.slides[2].alt": {
-      "h": "1f91248d3356",
-      "t": "架空のフェリーカードのモックで FigCraft の自動レイアウトの間隔を調整したところ。"
-    },
-    "alt:figma:app:figcraft.slides[3].alt": {
       "h": "1c5d1d3f30e4",
       "t": "FigCraftでポスター、プログラム表紙、チケットを横に並べた画面。どれにも北斎の富士山の版画が使われています。ポスターが選択され、左側にページとレイヤー、右側にサイズと色が表示されています。"
     },
-    "alt:figma:app:figcraft.slides[4].alt": {
+    "alt:figma:app:figcraft.slides[3].alt": {
       "h": "f7759dc703ff",
       "t": "FigCraftのキャンバス上で、架空の Mountain Weather カードを1枚ドラッグしているところ。"
     },
-    "alt:figma:app:figcraft.slides[4].clip.alt": {
+    "alt:figma:app:figcraft.slides[3].clip.alt": {
       "h": "f7759dc703ff",
       "t": "FigCraftのキャンバス上で、架空の Mountain Weather カードを1枚ドラッグしているところ。"
     },
@@ -783,10 +779,6 @@
     "alt:figma:app:openpencil.slides[3].alt": {
       "h": "541823f5d23f",
       "t": "OpenPencil の IT-Wallet デザインで、見出しの下のテキストが選択されており、5 つのフォントフェイスが利用できないか置き換えられていると警告しています"
-    },
-    "alt:figma:app:figcraft.slides[2].clip.alt": {
-      "h": "1f91248d3356",
-      "t": "架空のフェリーカードのモックで FigCraft の自動レイアウトの間隔を調整したところ。"
     },
     "alt:figma:app:openpencil.slides[1].clip.alt": {
       "h": "48e74ea314de",

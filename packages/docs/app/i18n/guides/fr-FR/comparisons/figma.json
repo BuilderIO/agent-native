@@ -145,18 +145,14 @@
       "t": "FigCraft avec une affiche plate appelée First light, un soleil jaune derrière des collines violettes. Le pointeur traîne le soleil dans le ciel puis le ramène derrière les collines."
     },
     "alt:figma:app:figcraft.slides[2].alt": {
-      "h": "1f91248d3356",
-      "t": "Espacement de la mise en page automatique de FigCraft ajusté sur une maquette fictive de carte de ferry."
-    },
-    "alt:figma:app:figcraft.slides[3].alt": {
       "h": "1c5d1d3f30e4",
       "t": "FigCraft avec une affiche, une couverture de programme et un billet côte à côte, tous illustrés de l’estampe du mont Fuji de Hokusai. L’affiche est sélectionnée, avec les pages et les calques à gauche, et ses dimensions et couleurs à droite."
     },
-    "alt:figma:app:figcraft.slides[4].alt": {
+    "alt:figma:app:figcraft.slides[3].alt": {
       "h": "f7759dc703ff",
       "t": "Déplacement d’une carte fictive « Mountain Weather » sur la zone de travail dans FigCraft."
     },
-    "alt:figma:app:figcraft.slides[4].clip.alt": {
+    "alt:figma:app:figcraft.slides[3].clip.alt": {
       "h": "f7759dc703ff",
       "t": "Déplacement d’une carte fictive « Mountain Weather » sur la zone de travail dans FigCraft."
     },
@@ -783,10 +779,6 @@
     "alt:figma:app:openpencil.slides[3].alt": {
       "h": "541823f5d23f",
       "t": "Texte sélectionné sous le titre dans le design IT-Wallet dans OpenPencil, qui avertit que cinq polices sont indisponibles ou substituées"
-    },
-    "alt:figma:app:figcraft.slides[2].clip.alt": {
-      "h": "1f91248d3356",
-      "t": "Espacement de la mise en page automatique de FigCraft ajusté sur une maquette fictive de carte de ferry."
     },
     "alt:figma:app:openpencil.slides[1].clip.alt": {
       "h": "48e74ea314de",

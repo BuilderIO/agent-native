@@ -24,7 +24,6 @@ export const visibleCaptions = new Set([
   "funnel-posthog",
   "dashboard-posthog",
   "opensky-mac-demo",
-  "handy-dictation-clip",
 ]);
 
 export function captionBasename(src: string) {

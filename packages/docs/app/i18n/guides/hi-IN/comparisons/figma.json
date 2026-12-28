@@ -145,18 +145,14 @@
       "t": "FigCraft, First light नामक सपाट पोस्टर के साथ, बैंगनी पहाड़ियों के पीछे पीला सूर्य। पॉइंटर सूर्य को आकाश में ऊपर खींचता है और फिर पहाड़ियों के पीछे नीचे लौटाता है।"
     },
     "alt:figma:app:figcraft.slides[2].alt": {
-      "h": "1f91248d3356",
-      "t": "FigCraft में बनाई गई एक काल्पनिक फ़ेरी कार्ड डिज़ाइन में ऑटो लेआउट की स्पेसिंग बदली गई।"
-    },
-    "alt:figma:app:figcraft.slides[3].alt": {
       "h": "1c5d1d3f30e4",
       "t": "FigCraft में एक पोस्टर, एक प्रोग्राम कवर और एक टिकट साथ-साथ दिख रहे हैं। तीनों पर माउंट फ़ूजी की होकुसाई की प्रिंट है। पोस्टर चुना हुआ है। बाईं ओर पेज और लेयर्स हैं और दाईं ओर उसका आकार और रंग।"
     },
-    "alt:figma:app:figcraft.slides[4].alt": {
+    "alt:figma:app:figcraft.slides[3].alt": {
       "h": "f7759dc703ff",
       "t": "FigCraft में एक काल्पनिक Mountain Weather कार्ड को कैनवस पर खींचकर ले जाते हुए।"
     },
-    "alt:figma:app:figcraft.slides[4].clip.alt": {
+    "alt:figma:app:figcraft.slides[3].clip.alt": {
       "h": "f7759dc703ff",
       "t": "FigCraft में एक काल्पनिक Mountain Weather कार्ड को कैनवस पर खींचकर ले जाते हुए।"
     },
@@ -783,10 +779,6 @@
     "alt:figma:app:openpencil.slides[3].alt": {
       "h": "541823f5d23f",
       "t": "OpenPencil में IT-Wallet डिज़ाइन के शीर्षक के नीचे चुना गया टेक्स्ट, जो चेतावनी देता है कि पाँच फ़ॉन्ट फेस अनुपलब्ध हैं या बदले गए हैं"
-    },
-    "alt:figma:app:figcraft.slides[2].clip.alt": {
-      "h": "1f91248d3356",
-      "t": "FigCraft में बनाई गई एक काल्पनिक फ़ेरी कार्ड डिज़ाइन में ऑटो लेआउट की स्पेसिंग बदली गई।"
     },
     "alt:figma:app:openpencil.slides[1].clip.alt": {
       "h": "48e74ea314de",

@@ -145,18 +145,14 @@
       "t": "FigCraft con un cartel plano llamado First light, un sol amarillo tras colinas moradas. El puntero arrastra el sol hacia arriba en el cielo y luego de vuelta hacia abajo tras las colinas."
     },
     "alt:figma:app:figcraft.slides[2].alt": {
-      "h": "1f91248d3356",
-      "t": "Espaciado de diseño automático ajustado en una maqueta inventada de una tarjeta de ferry en FigCraft."
-    },
-    "alt:figma:app:figcraft.slides[3].alt": {
       "h": "1c5d1d3f30e4",
       "t": "FigCraft con un cartel, una portada de programa y una entrada, uno al lado del otro, todos con una estampa de Hokusai del monte Fuji. El cartel está seleccionado; a la izquierda aparecen las páginas y capas, y a la derecha, el tamaño y los colores."
     },
-    "alt:figma:app:figcraft.slides[4].alt": {
+    "alt:figma:app:figcraft.slides[3].alt": {
       "h": "f7759dc703ff",
       "t": "Arrastre de una tarjeta inventada de Mountain Weather por el lienzo de FigCraft."
     },
-    "alt:figma:app:figcraft.slides[4].clip.alt": {
+    "alt:figma:app:figcraft.slides[3].clip.alt": {
       "h": "f7759dc703ff",
       "t": "Arrastre de una tarjeta inventada de Mountain Weather por el lienzo de FigCraft."
     },
@@ -783,10 +779,6 @@
     "alt:figma:app:openpencil.slides[3].alt": {
       "h": "541823f5d23f",
       "t": "Texto seleccionado bajo el encabezado en el diseño de IT-Wallet en OpenPencil, que advierte de que cinco familias tipográficas no están disponibles o han sido sustituidas"
-    },
-    "alt:figma:app:figcraft.slides[2].clip.alt": {
-      "h": "1f91248d3356",
-      "t": "Espaciado de diseño automático ajustado en una maqueta inventada de una tarjeta de ferry en FigCraft."
     },
     "alt:figma:app:openpencil.slides[1].clip.alt": {
       "h": "48e74ea314de",

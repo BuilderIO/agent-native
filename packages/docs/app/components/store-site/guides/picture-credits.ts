@@ -950,8 +950,6 @@ note(
   "/store-preview/guides/pdfcraft-review/pdfcraft-forms.mp4",
   "/store-preview/guides/pdfcraft-review/pdfcraft-forms.webp",
   "/store-preview/guides/notecraft/notecraft-ocr-search-results.webp",
-  "/store-preview/guides/wispr-flow/handy-dictation-clip.mp4",
-  "/store-preview/guides/wispr-flow/handy-dictation-clip.webp",
   "/store-preview/guides/onlyoffice/onlyoffice-writing-together.webp",
   "/store-preview/guides/google-chrome/brave-import-chrome.webp",
   "/store-preview/guides/vectorcraft/vectorcraft-cyan-detail.webp",

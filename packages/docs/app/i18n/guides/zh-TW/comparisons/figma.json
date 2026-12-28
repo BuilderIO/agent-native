@@ -145,18 +145,14 @@
       "t": "FigCraft 中的平面海報「First light」，紫色山丘後有一顆黃太陽。指標把太陽拖上天空，再拖回山丘後面。"
     },
     "alt:figma:app:figcraft.slides[2].alt": {
-      "h": "1f91248d3356",
-      "t": "在虛構的渡輪卡片模型中調整 FigCraft 自動版面配置的間距。"
-    },
-    "alt:figma:app:figcraft.slides[3].alt": {
       "h": "1c5d1d3f30e4",
       "t": "FigCraft 中並排顯示海報、節目冊封面和票券，三者都使用葛飾北齋的富士山版畫。海報已選取，左側顯示頁面和圖層，右側顯示尺寸和顏色。"
     },
-    "alt:figma:app:figcraft.slides[4].alt": {
+    "alt:figma:app:figcraft.slides[3].alt": {
       "h": "f7759dc703ff",
       "t": "在 FigCraft 畫布上拖曳一張虛構的 Mountain Weather 卡片。"
     },
-    "alt:figma:app:figcraft.slides[4].clip.alt": {
+    "alt:figma:app:figcraft.slides[3].clip.alt": {
       "h": "f7759dc703ff",
       "t": "在 FigCraft 畫布上拖曳一張虛構的 Mountain Weather 卡片。"
     },
@@ -783,10 +779,6 @@
     "alt:figma:app:openpencil.slides[3].alt": {
       "h": "541823f5d23f",
       "t": "在 OpenPencil 的 IT-Wallet 設計中，標題下方選取的文字，OpenPencil 警告五種字型無法使用或已被取代"
-    },
-    "alt:figma:app:figcraft.slides[2].clip.alt": {
-      "h": "1f91248d3356",
-      "t": "在虛構的渡輪卡片模型中調整 FigCraft 自動版面配置的間距。"
     },
     "alt:figma:app:openpencil.slides[1].clip.alt": {
       "h": "48e74ea314de",

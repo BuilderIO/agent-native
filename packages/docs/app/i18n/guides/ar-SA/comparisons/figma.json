@@ -145,18 +145,14 @@
       "t": "FigCraft مع ملصق مسطح يسمى First light، شمس صفراء خلف تلال أرجوانية. المؤشر يسحب الشمس إلى السماء ثم يعيدها خلف التلال."
     },
     "alt:figma:app:figcraft.slides[2].alt": {
-      "h": "1f91248d3356",
-      "t": "تعديل تباعد التخطيط التلقائي في FigCraft على نموذج بطاقة عبّارة مبتكر."
-    },
-    "alt:figma:app:figcraft.slides[3].alt": {
       "h": "1c5d1d3f30e4",
       "t": "يعرض FigCraft ملصقًا وغلاف برنامج وتذكرة جنبًا إلى جنب، وكلها تُظهر طبعة هوكوساي لجبل فوجي. الملصق محدد، وتظهر الصفحات والطبقات على اليسار ومقاسه وألوانه على اليمين."
     },
-    "alt:figma:app:figcraft.slides[4].alt": {
+    "alt:figma:app:figcraft.slides[3].alt": {
       "h": "f7759dc703ff",
       "t": "سحب بطاقة مبتكرة واحدة من Mountain Weather عبر مساحة العمل في FigCraft."
     },
-    "alt:figma:app:figcraft.slides[4].clip.alt": {
+    "alt:figma:app:figcraft.slides[3].clip.alt": {
       "h": "f7759dc703ff",
       "t": "سحب بطاقة مبتكرة واحدة من Mountain Weather عبر مساحة العمل في FigCraft."
     },
@@ -783,10 +779,6 @@
     "alt:figma:app:openpencil.slides[3].alt": {
       "h": "541823f5d23f",
       "t": "نص محدد أسفل العنوان في تصميم IT-Wallet في OpenPencil، الذي يحذر من أن خمسة أوجه خط غير متاحة أو مستبدلة"
-    },
-    "alt:figma:app:figcraft.slides[2].clip.alt": {
-      "h": "1f91248d3356",
-      "t": "تعديل تباعد التخطيط التلقائي في FigCraft على نموذج بطاقة عبّارة مبتكر."
     },
     "alt:figma:app:openpencil.slides[1].clip.alt": {
       "h": "48e74ea314de",
