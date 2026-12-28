@@ -1061,8 +1061,8 @@
       "t": "Bearbeiten und Speichern einer Word-Datei mit 116,000 Wörtern"
     },
     "cmp:google-docs:trial.summary": {
-      "h": "7cb7bfc0bea2",
-      "t": "**WordCraft und LibreOffice Writer ersetzten auf dem Mac ein Wort 3,599 Mal, machten es rückgängig und speicherten eine Word-Datei schneller als Google Docs.** LibreOffice Writer war beim Ersetzen und Speichern am schnellsten, WordCraft beim Rückgängigmachen. Wir wollten auch die Zeit fürs Einfügen messen, aber in WordCraft 0.21.0 im Web blieb die Seite beim Einfügen mit Command-V in beiden Versuchen leer."
+      "h": "b4418ca68867",
+      "t": "**WordCraft und LibreOffice Writer ersetzten auf dem Mac ein Wort 3,599 Mal, machten es rückgängig und speicherten eine Word-Datei schneller als Google Docs.** LibreOffice Writer war beim Ersetzen und Speichern am schnellsten, WordCraft beim Rückgängigmachen. Das Einfügen haben wir ausgelassen, weil der Text in der von den Entwicklern veröffentlichten Web-Edition von WordCraft nicht erschien. In der Version, die Get installiert, wurde eine Zeile einfacher Text mit Command-V wie vorgesehen eingefügt."
     },
     "cmp:google-docs:trial.method": {
       "h": "4afb1eaa7405",

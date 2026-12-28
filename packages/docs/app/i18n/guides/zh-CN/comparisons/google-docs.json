@@ -1061,8 +1061,8 @@
       "t": "编辑并保存一个 116,000 词的 Word 文件"
     },
     "cmp:google-docs:trial.summary": {
-      "h": "7cb7bfc0bea2",
-      "t": "**在 Mac 上，把一个词替换 3,599 次、撤销、保存 Word 文件，WordCraft 和 LibreOffice Writer 都比 Google Docs 快。**替换和保存以 LibreOffice Writer 最快，撤销以 WordCraft 最快。我们原本还打算测粘贴，但在网页版 WordCraft 0.21.0 中，两次用 Command-V 粘贴后页面都是空白。"
+      "h": "b4418ca68867",
+      "t": "**在 Mac 上，把一个词替换 3,599 次、撤销、保存 Word 文件，WordCraft 和 LibreOffice Writer 都比 Google Docs 快。**替换和保存以 LibreOffice Writer 最快，撤销以 WordCraft 最快。我们没有计入粘贴，因为在开发者发布的 WordCraft 网页版中，粘贴后文本没有出现。在通过 Get 安装的版本中，用 Command-V 粘贴一行纯文本可以正常显示。"
     },
     "cmp:google-docs:trial.method": {
       "h": "4afb1eaa7405",
