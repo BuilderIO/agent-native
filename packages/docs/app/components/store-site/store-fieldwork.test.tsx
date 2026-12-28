@@ -429,23 +429,21 @@ it.each(["lucidchart"])(
   },
 );
 
-it("grades OmniGraffle on the guide and Graphviz review from the separate Mac test", () => {
+// oracle-change: One December 28 Mac session times all three apps on the same flowchart jobs.
+it("grades OmniGraffle, Excalidraw and Graphviz Online from one Mac session", () => {
   const guide = alternatives.find((g) => g.slug === "omnigraffle");
   const review = reviews.find((r) => r.id === "graphviz");
   assert(guide && review);
-  const { originalScores, fieldwork } = guideScores(guide);
-  const trial = fieldwork?.additionalTrials?.find((t) => t.platform === "mac");
-  assert(trial?.apart);
-  expect(
-    speedScores(["OmniGraffle", "Excalidraw"], trial).map((r) =>
-      r?.score.toFixed(2),
-    ),
-  ).toEqual(["5.68", "100.00"]);
-  expect(originalScores.performance).toBeCloseTo(5.67888, 4);
-  expect(reviewReport(review).originalScores.performance).toBeCloseTo(
-    5.67888,
-    4,
+  const { originalScores, rows } = guideScores(guide);
+  expect(originalScores.performance).toBeCloseTo(64.35, 1);
+  expect(rows.find((r) => r.app === "Excalidraw")?.performance).toBeCloseTo(
+    85.78,
+    1,
   );
+  expect(
+    rows.find((r) => r.app === "Graphviz Online")?.performance,
+  ).toBeCloseTo(35.49, 1);
+  expect(reviewReport(review).score.performance).toBeCloseTo(35.49, 1);
 });
 
 // oracle-change: The December 27 online trial now sets both grades. The offline trial stays separate.
@@ -1843,21 +1841,17 @@ it("grades Painter and TextureCraft from a Mac test, and ArmorPaint and Material
   expect(originalScores.performance).toBeCloseTo(67.451, 2);
 });
 
-// oracle-change: Both editors now share the separate Linux score across guides, reviews and rankings.
+// oracle-change: Graphviz Online now has its own Mac session; only Mermaid borrows the Linux score.
 it("links the Linux flowchart grades to their own test across guides, reviews and rankings", () => {
   const ranked = benchmarkRows();
   for (const [slug, id, name] of [
     ["lucidchart", "mermaid", "Mermaid Live Editor"],
-    ["omnigraffle", "graphviz", "Graphviz Online"],
   ] as const) {
     const guide = alternatives.find((g) => g.slug === slug);
     const review = reviews.find((r) => r.id === id);
     assert(guide && review);
     const { rows, fieldwork } = guideScores(guide);
-    const trial =
-      slug === "lucidchart"
-        ? fieldwork?.additionalTrials?.find((t) => t.apart)
-        : fieldwork?.trial;
+    const trial = fieldwork?.additionalTrials?.find((t) => t.apart);
     assert(trial?.apart);
     expect(trial.runs.map((run) => run.tasks.length)).toEqual([3, 3]);
     const [graphviz, mermaid] = speedScores(
@@ -1866,7 +1860,7 @@ it("links the Linux flowchart grades to their own test across guides, reviews an
     );
     expect(graphviz?.score).toBeCloseTo(16.4, 1);
     expect(mermaid?.score).toBe(100);
-    const score = id === "graphviz" ? 16.39 : 100;
+    const score = 100;
     const row = rows.find((item) => item.app === name);
     expect(row?.performance).toBeCloseTo(score, 2);
     expect(row?.performanceNote).toContain(guide.name + " wasn’t in this test");
@@ -2074,7 +2068,6 @@ it("keeps unlinked speed tests out of a speed column", () => {
     typora: ["StackEdit"],
     amplitude: ["Umami"],
     lucidchart: ["Excalidraw", "Mermaid Live Editor", "drawDB"],
-    omnigraffle: ["Graphviz Online"],
     // oracle-change: All four browsers on the Google Chrome page are now timed in one test.
     // oracle-change: Nextcloud was retimed on Macs and is linked to the Dropbox test through Syncthing.
     chatgpt: ["Gemini", "Jan"],
