@@ -793,8 +793,8 @@
       "t": "La calificación de velocidad de LibreOffice Calc procede de nuestra prueba frente a Excel. Google Sheets no participó en esa prueba."
     },
     "cmp:google-sheets:speed[GridCraft]": {
-      "h": "a9aac53f0026",
-      "t": "La nota de velocidad de GridCraft procede de nuestra prueba frente a Excel. Su edición web también participó en nuestra prueba independiente frente a Google Sheets. Esta nota es de la app para Mac de GridCraft y sale de nuestra prueba del 22 de diciembre con Excel y LibreOffice Calc."
+      "h": "2878ce38b1e8",
+      "t": "La nota de velocidad de GridCraft proviene de nuestra prueba frente a Excel. Su edición web también participó en nuestra prueba separada frente a Google Sheets. Esta nota cubre la apertura, el pegado y el guardado en la edición web de GridCraft. Deja fuera el recálculo, el filtrado, la ordenación y las PivotTables. Actualiza Agent-Native Desktop a la versión 0.2.2395 o posterior antes de pegar tablas grandes en GridCraft. En versiones anteriores, Command-V puede omitir la mayoría de las filas sin mostrar ningún error."
     },
     "alt:google-sheets:app:libreoffice.slides[1].alt": {
       "h": "39ac72f3ca9c",
@@ -813,8 +813,8 @@
       "t": "Esta nota cubre recalcular, pegar y ordenar un libro de Excel de 120.000 filas en Chrome. Google Sheets se ejecutó en línea y la edición web de GridCraft se ejecutó localmente en el Mac."
     },
     "cmp:google-sheets:trial.gn[GridCraft]": {
-      "h": "66f0d56e77b8",
-      "t": "La edición web de GridCraft también participó en esta prueba. La tabla muestra la calificación de su app para Mac de nuestra prueba con Excel."
+      "h": "53ee0af18f77",
+      "t": "La edición web de GridCraft también participó en esta prueba. La tabla muestra su calificación de nuestra prueba con Excel."
     },
     "cmp:google-sheets:add[1].summary": {
       "h": "96d09bd4763d",

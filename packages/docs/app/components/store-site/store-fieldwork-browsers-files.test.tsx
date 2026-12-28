@@ -287,8 +287,8 @@ it("uses the same hosted inbox for Gmail and Mail and keeps Thunderbird’s sepa
   expect(reviewReport(review).score.performance).toBeCloseTo(90.8428, 4);
 });
 
-// oracle-change: One Mac test grades Excel, Calc and GenOffice Sheets, so the GridCraft and GenOffice pair is gone.
-it("grades the three Mac spreadsheet apps together and the Linux pair apart", () => {
+// oracle-change: One Mac test grades four spreadsheet apps, so only the Linux pair keeps scores of its own.
+it("grades the Mac spreadsheet apps together and the Linux pair apart", () => {
   const { trial } = excel;
   const linux = excel.additionalTrials?.find((t) => t.platform === "linux");
   assert(trial && linux);
@@ -296,13 +296,14 @@ it("grades the three Mac spreadsheet apps together and the Linux pair apart", ()
     speedScores(
       test.runs.map((run) => run.app),
       test,
-    ).map((item) => Number(item?.score.toFixed(1)));
+    ).map((item) => Number(item?.score?.toFixed(1)));
   expect(trial.runs.map((run) => run.app)).toEqual([
     "Microsoft Excel",
     "LibreOffice Calc",
+    "GridCraft",
     "GenOffice Sheets",
   ]);
-  expect(score(trial)).toEqual([79.7, 16.5, 40.7]);
+  expect(score(trial)).toEqual([79.7, 16.5, 39.2, 40.7]);
   const rows = render(<ApartGrades trial={linux} />).getAllByRole("listitem");
   score(linux).forEach((value, index) =>
     expect(rows[index]?.textContent).toContain(String(value)),

@@ -347,17 +347,15 @@ export const excel: GuideData = {
   trial: excelTrial,
   additionalTrials: [
     {
-      graded: true,
-      apart: true,
       platform: "mac",
       metric:
         "Recalculating, filtering, sorting, refreshing a PivotTable and saving",
       scope:
         "GridCraft’s Mac app, Excel and LibreOffice Calc · December 22, 2026",
       summary:
-        "**Sorting a large workbook was much quicker in GridCraft’s Mac app and Calc than in Excel.** For recalculating and filtering, Calc led Excel and Excel beat GridCraft.\n\nExcel saved the workbook and refreshed a PivotTable fastest.",
+        "**Sorting a large workbook was much quicker in GridCraft’s Mac app and Calc than in Excel.** For recalculating and filtering, Calc led Excel and Excel beat GridCraft.\n\nExcel saved the workbook and refreshed a PivotTable fastest. This earlier test isn’t part of the speed grades.",
       method:
-        "December 22, 2026 · M4 Max, macOS 27.2 · Excel 16.118, GridCraft’s Mac app 0.20.0 and LibreOffice 26.8.3. The workbook has 120,000 rows and about 600,000 formulas. Scripts gave every command in the Mac apps. The times leave out how long a command takes to reach each app. On these five jobs, Calc scored 77.0, a B, Excel 58.4, a C, and GridCraft’s Mac app 29.0, a D. On December 28, we moved Excel, Calc and GenOffice Sheets to newer grades, because GenOffice Sheets couldn’t finish these five jobs. GridCraft’s D still comes from this test. We checked the front app before and after each step, not in between.",
+        "December 22, 2026 · M4 Max, macOS 27.2 · Excel 16.118, GridCraft’s Mac app 0.20.0 and LibreOffice 26.8.3. The workbook has 120,000 rows and about 600,000 formulas. Scripts gave every command in the Mac apps. The times leave out how long a command takes to reach each app. On these five jobs, Calc scored 77.0, a B, Excel 58.4, a C, and GridCraft’s Mac app 29.0, a D. We replaced this test in the grades on December 28 because GenOffice Sheets couldn’t finish the same jobs. We checked the front app before and after each step, not in between.",
       source:
         "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/excel/speed.md",
       runs: speed.runs.map(({ app, tasks }) => ({

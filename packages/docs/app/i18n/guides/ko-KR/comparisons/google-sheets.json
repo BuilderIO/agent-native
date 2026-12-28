@@ -793,8 +793,8 @@
       "t": "LibreOffice Calc의 속도 등급은 Excel과의 테스트에서 나왔습니다. 그 테스트에는 Google Sheets가 포함되지 않았습니다."
     },
     "cmp:google-sheets:speed[GridCraft]": {
-      "h": "a9aac53f0026",
-      "t": "GridCraft의 속도 등급은 Excel과 비교한 테스트에서 나온 것입니다. 웹 에디션은 Google Sheets와 비교한 별도 테스트에서도 실행했습니다. 이 등급은 GridCraft Mac 앱의 것으로, Excel 및 LibreOffice Calc와 함께한 12월 22일 테스트에서 나왔습니다."
+      "h": "2878ce38b1e8",
+      "t": "GridCraft의 속도 등급은 Excel과의 비교 테스트에서 나왔습니다. 웹 에디션은 Google Sheets와의 별도 테스트에서도 실행되었습니다. 이 등급은 GridCraft 웹 에디션의 열기, 붙여넣기 및 저장을 다룹니다. 재계산, 필터링, 정렬 및 PivotTable은 제외됩니다. GridCraft에 큰 표를 붙여넣기 전에 Agent-Native Desktop을 0.2.2395 이상으로 업데이트하세요. 이전 버전에서는 Command-V를 쓰면 오류 표시 없이 대부분의 행이 빠질 수 있습니다."
     },
     "alt:google-sheets:app:libreoffice.slides[1].alt": {
       "h": "39ac72f3ca9c",
@@ -813,8 +813,8 @@
       "t": "이 등급은 Chrome에서 Excel 통합 문서 120,000행을 재계산하고 붙여넣고 정렬하는 것을 다룹니다. Google Sheets는 온라인으로 실행됐고 GridCraft의 웹 에디션은 Mac에서 로컬로 실행됐습니다."
     },
     "cmp:google-sheets:trial.gn[GridCraft]": {
-      "h": "66f0d56e77b8",
-      "t": "이 테스트에서는 GridCraft 웹 에디션도 실행했습니다. 표에는 Excel 테스트에서 얻은 Mac 앱의 등급이 표시됩니다."
+      "h": "53ee0af18f77",
+      "t": "이 테스트에서는 GridCraft 웹 에디션도 실행했습니다. 표에는 Excel 테스트에서 얻은 등급이 표시됩니다."
     },
     "cmp:google-sheets:add[1].summary": {
       "h": "96d09bd4763d",
