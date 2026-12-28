@@ -80,7 +80,6 @@ describe("splitDroppedFiles", () => {
       media,
     });
   });
-  });
 });
 
 describe("pickImportFile", () => {
