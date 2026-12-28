@@ -629,8 +629,8 @@
       "t": "MuseScore Studio で開いた、ト調の String Quartet の 4 段譜スコアです。青いプレイヘッドが小節を横切って進み、その後開始位置に戻ります。"
     },
     "cmp:sibelius:trial.gn[Sibelius First]": {
-      "h": "45ceb3d59c63",
-      "t": "Sibeliusのグレードは無料のMac版であるSibelius Firstを対象としています。MuseScore Studioのグレードは別に行われたLinuxテストのものです。"
+      "h": "c414e3efaa1b",
+      "t": "Sibelius の評価は、無料の Mac 版 Sibelius First が対象です。このページの MuseScore Studio の評価は、同じ Mac テストによるものです。"
     },
     "cmp:sibelius:add[0].scope": {
       "h": "2d40577dd474",
@@ -641,12 +641,12 @@
       "t": "Mac で 1,920 小節の楽譜を編集する"
     },
     "cmp:sibelius:add[0].summary": {
-      "h": "7db1ff5aca62",
-      "t": "MuseScore Studio は楽譜を 1.94 秒で開きましたが、Sibelius First は 10.01 秒でした。Sibelius First はこれを 2.52 秒で移調しましたが、MuseScore Studio は 25.92 秒でした。"
+      "h": "32d36bef2879",
+      "t": "MuseScore Studio は長い楽譜を開く操作と全音符の貼り付けは速い一方、移調とスタッカートの追加は遅めでした。Sibelius First は移調とスタッカートの追加は速い一方、楽譜を開く操作と貼り付けは遅めでした。"
     },
     "cmp:sibelius:add[0].method": {
-      "h": "21a437174394",
-      "t": "1台の M4 Mac で、無料版の Sibelius First 26.11 と MuseScore Studio 4.7.8 をテストしました。順番を入れ替えて計測しました。各作業は最後の目に見える変化まで計測し、完成した楽譜も確認しました。4段譜の当社の MusicXML 楽譜には 1,920 小節と 61,440 音があり、ほとんどの楽譜よりはるかに長いものでした。より短い曲では、差は通常小さくなります。Sibelius のフルエディションは計測していません。実際には MuseScore は 2.2 秒で音符を貼り付けました。Sibelius First は 5.5 分後も処理中だったため、そこで停止しました。貼り付けの代わりに、すべての音符にスタッカートを付けました。貼り付けはどちらの評価にも含まれておらず、その分 Sibelius First が有利になっています。"
+      "h": "52de488fa5e6",
+      "t": "無料版の Sibelius First 26.11 と MuseScore Studio 4.7.8 を1台の M4 Mac でテストしました。各作業は画面の最後の変化までを計り、結果を画面で確認しました。4段の MusicXML 楽譜は1,920小節、61,440音符で、ほとんどの楽譜よりはるかに長いものです。短い曲では差はたいてい小さくなります。Sibelius の製品版は計っていません。貼り付けの計測では、楽譜を移調してから、元の1,920小節を上から貼り戻しました。先に試すアプリはラウンドごとに交互に入れ替えました。"
     }
   }
 }

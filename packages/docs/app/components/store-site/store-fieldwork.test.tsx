@@ -1930,13 +1930,14 @@ it("scores only Sibelius First in the separate Mac trial", () => {
   const guide = alternatives.find((g) => g.slug === "sibelius");
   assert(guide);
   const { originalScores, fieldwork } = guideScores(guide);
-  expect(originalScores.performance).toBeCloseTo(58.87, 2);
+  // oracle-change: Pasting is now timed, so the Mac test grades both apps with four jobs.
+  expect(originalScores.performance).toBeCloseTo(24.78, 2);
   expect(
     speedScores(
       ["Sibelius First", "MuseScore Studio"],
       fieldwork?.additionalTrials?.at(0),
     )[1]?.score,
-  ).toBeCloseTo(41.39, 2);
+  ).toBeCloseTo(51.61, 2);
 });
 
 it("uses the matched Mac graph for Designer and MaterialCraft and keeps Material Maker on Linux", () => {
@@ -2013,7 +2014,8 @@ it("keeps unlinked speed tests out of a speed column", () => {
     warp: ["iTerm2"],
     manus: ["Hermes Agent"],
     "ableton-live": ["Helio"],
-    sibelius: ["Sibelius"],
+    // oracle-change: The Mac test now grades both apps, so the Linux row is the unlinked one.
+    sibelius: ["LilyPond and Frescobaldi"],
     "after-effects": ["HyperFrames"],
     "final-cut-pro": ["FilmCraft", "Shotcut"],
     word: ["GenOffice Docs"],
