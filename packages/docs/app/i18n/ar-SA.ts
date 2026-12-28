@@ -4728,6 +4728,7 @@ const arSA = {
       "في تطبيق Agent-Native لسطح المكتب، يمكنك أن تطلب من الذكاء الاصطناعي إجراء تغييرات على {{name}}، مع حساب ذكاء اصطناعي متصل. التعديلات أدناه غير متاحة للتثبيت بعد.",
   },
   guideSections: {
+    downloadMeasurements: "تنزيل {{count}} قياس (CSV)",
     publisherImage: "صورة من الناشر",
     appWithMod: "{{app}} مع تعديل {{mod}}",
     moreHighlightsOne: "{{count}} مقتطف إضافي من تقارير المستخدمين",

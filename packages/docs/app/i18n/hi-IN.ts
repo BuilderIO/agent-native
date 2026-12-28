@@ -4701,6 +4701,7 @@ const hiIN = {
       "Agent-Native डेस्कटॉप ऐप में, आप जुड़े हुए AI अकाउंट के साथ {{name}} में बदलावों के लिए AI से कह सकते हैं। नीचे दिए गए मॉड्स अभी इंस्टॉल करने के लिए उपलब्ध नहीं हैं।",
   },
   guideSections: {
+    downloadMeasurements: "{{count}} माप डाउनलोड करें (CSV)",
     publisherImage: "प्रकाशक की ओर से दी गई तस्वीर",
     appWithMod: "{{mod}} मॉड के साथ {{app}}",
     moreHighlightsOne: "{{count}} और यूज़र रिपोर्ट हाइलाइट",

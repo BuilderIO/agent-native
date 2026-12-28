@@ -4742,6 +4742,7 @@ const koKR = {
       "Agent-Native 데스크톱 앱에서는 앱에 연결된 AI 계정으로 AI에게 {{name}} 변경을 요청할 수 있습니다. 아래 모드는 아직 설치할 수 없습니다.",
   },
   guideSections: {
+    downloadMeasurements: "측정값 {{count}}개 다운로드(CSV)",
     publisherImage: "제작사 제공 이미지",
     appWithMod: "{{mod}} 모드를 적용한 {{app}}",
     moreHighlightsOne: "사용자 리포트 하이라이트 {{count}}개 더 보기",

@@ -4824,6 +4824,7 @@ const ptBR = {
       "No app para desktop do Agent-Native, você pode pedir à IA alterações em {{name}}, com uma conta de IA conectada. Os mods abaixo ainda não estão disponíveis para instalação.",
   },
   guideSections: {
+    downloadMeasurements: "Baixar {{count}} medições (CSV)",
     publisherImage: "Imagem do desenvolvedor",
     appWithMod: "{{app}} com o mod {{mod}}",
     moreHighlightsOne: "Mais {{count}} destaque de relato de usuário",
