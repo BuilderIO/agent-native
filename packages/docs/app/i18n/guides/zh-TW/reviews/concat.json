@@ -61,8 +61,8 @@
       "t": "**字幕可以帶著走。** 您可以在影片旁的字幕清單中修正錯字，並將修正後的文字和時間匯出為 SRT 檔案，在 Concat 以外的地方重複使用。"
     },
     "rev:concat:v.good[1]": {
-      "h": "0a9ce631161e",
-      "t": "**你可以不用付費就完成影片。** 你不需要帳號。我們的標準匯出和一個六秒 4K 片段都沒有可見的浮水印。CapCut 的某些字幕選項可能會在匯出時觸發 Pro 提示。"
+      "h": "fe613c4aade7",
+      "t": "**你可以不用付費就完成影片。** 你不需要帳號。我們的標準匯出和一個六秒 4K 片段都沒有可見的浮水印。在 Mac 上未登入時，CapCut 免費產生了字幕，但要求 Pro 才能連同字幕匯出影片。"
     },
     "rev:concat:v.good[2]": {
       "h": "4c3ef6532c0e",
@@ -453,8 +453,8 @@
       "t": "GitHub，2026 年 12 月"
     },
     "rev:concat:note:captions": {
-      "h": "a08f05ce39db",
-      "t": "Concat 的自動字幕在合成語音中有兩個詞需要修正。CapCut 表示部分字幕選項需要 Pro；我們尚未確認免費方案是否能使用 CapCut 自動字幕。"
+      "h": "29e1846461f4",
+      "t": "Concat 的自動字幕在合成語音中有兩個詞需要修正。在 Mac 上未登入時，CapCut 免費產生了字幕，但要求 Pro 才能連同字幕匯出影片。"
     },
     "rev:concat:note:templates": {
       "h": "5f0847f9187b",
@@ -497,8 +497,8 @@
       "t": "CapCut 有 iPhone 和 Android 版本。Concat 有 Android 版本，但已停止推出 iPhone 版本。"
     },
     "rev:concat:note:watermark": {
-      "h": "a6aba39f6250",
-      "t": "CapCut 表示，免費的 4K 網頁匯出可能會帶有浮水印。Concat 的標準匯出和一個六秒 4K 片段在開頭、中間和結尾都沒有顯示浮水印。"
+      "h": "4bb29e2ee666",
+      "t": "CapCut 在 Mac 上匯出了我們的 1080p 和 4K 純片段，沒有浮水印或片尾卡。CapCut 表示從其網站進行免費 4K 匯出可能會帶有浮水印。我們沒有測試網頁版。Concat 的標準匯出和一個六秒 4K 片段在開頭、中間和結尾都沒有顯示浮水印。"
     },
     "rev:concat:note:exchange": {
       "h": "29df4b4af11e",
