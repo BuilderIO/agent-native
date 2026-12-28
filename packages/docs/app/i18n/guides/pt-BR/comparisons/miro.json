@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:miro:lead": {
-      "h": "79ace49fa595",
-      "t": "Reunir todo mundo em um quadro branco é só o começo de um workshop. **Uma alternativa gratuita ao Miro pode levar você do primeiro esboço a uma votação cronometrada?**"
+      "h": "1ed5f152ff47",
+      "t": "**Uma convidada voltou ao Excalidraw pelo mesmo link e viu o desenho atualizado.** O Mermaid Live Editor entrega uma cópia a cada visitante."
+    },
+    "alt:miro:quickTake": {
+      "h": "aab7d014206e",
+      "t": "Escolha o **Miro** para workshops facilitados com cronômetros, votação e muitos convidados. Desenhe ao vivo em grupos pequenos com o **Excalidraw**. Mantenha diagramas como texto ao lado do código no **Mermaid Live Editor**."
     },
     "alt:miro:overview": {
       "h": "30c07e14be13",

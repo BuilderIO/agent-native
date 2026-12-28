@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:claude-code:lead": {
-      "h": "aa2d8d427eca",
-      "t": "Claude Code 會綁定 Anthropic 的模型和訂閱。**有沒有免費的替代方案，讓您自行選擇模型，也能完成相同的編碼工作？**"
+      "h": "d0794242712d",
+      "t": "**透過 shell 的變更可能在 Claude Code 復原後保留。** 其檢查點略過僅透過 shell 的變更和大多數輔助編輯。OpenCode 需要 Git。Codex CLI 不復原檔案。"
+    },
+    "alt:claude-code:quickTake": {
+      "h": "3397b98e7884",
+      "t": "**Claude Code** 適合 CLAUDE.md、hooks 和 Anthropic 雲端排程。**OpenCode** 適合選擇提供商、本地模型和免費公開模型。**Codex CLI** 適合 OpenAI、Ollama/LM Studio 和 Codex Cloud。"
     },
     "alt:claude-code:overview": {
       "h": "ab5eac512747",

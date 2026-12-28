@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:conductor:lead": {
-      "h": "863aa4df413e",
-      "t": "Conductor 会在 Mac 上为每个编程代理提供一份项目副本。如果改用免费的开源替代品，**你能保留按任务分开的工作方式，同时不牺牲精致体验吗？**"
+      "h": "735125865199",
+      "t": "**你的新项目副本可能未经设置就启动。** 在 T3 Code 中，没有 Full access 时，代理创建的副本会跳过设置。Emdash 使用项目设置脚本。"
+    },
+    "alt:conductor:quickTake": {
+      "h": "07228f2425e5",
+      "t": "**Conductor** 适合 Mac 上无需运行服务器的云代理。**T3 Code** 适合 Windows、Linux、Android 或多仓库任务。**Emdash** 适合每个任务一份免费跨平台副本。"
     },
     "alt:conductor:overview": {
       "h": "d6b141391a9f",

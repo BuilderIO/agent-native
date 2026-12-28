@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:illustrator:lead": {
-      "h": "30ae968c7eb5",
-      "t": "Si se cambia a una aplicación de dibujo gratuita, **¿podrá un cliente seguir editando las letras** al abrir su logotipo en Illustrator?"
+      "h": "f6c0df833188",
+      "t": "**VectorCraft nos permitió mover una cabaña en un dibujo de Illustrator, pero omitió un pincel.** ¿Tu próxima entrega es un gráfico terminado o un archivo que otra persona debe editar?"
+    },
+    "alt:illustrator:quickTake": {
+      "h": "ce17ea166f3a",
+      "t": "Elige **VectorCraft** para un logotipo que entregarás como PDF, **Inkscape** para un proyecto SVG de varias páginas y **SVG-Edit** para reparar un icono rápido. Mantén **Illustrator** para entregas .ai editables."
     },
     "alt:illustrator:overview": {
       "h": "571a445493c8",

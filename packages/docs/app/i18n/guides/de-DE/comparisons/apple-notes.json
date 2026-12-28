@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:apple-notes:lead": {
-      "h": "72923c56e3b6",
-      "t": "In deinen Apple Notizen können sich jahrelange Scans, Skizzen und geteilte Listen angesammelt haben. **Was kannst du mitnehmen**, wenn du zu einem kostenlosen Notizbuch wechselst, das du selbst kontrollierst?"
+      "h": "c97fc4b5459c",
+      "t": "**Du kannst einen Shopnamen in einem gescannten Beleg in Apple Notes suchen.** Der Markdown-Export geht weiterhin Notiz für Notiz."
+    },
+    "alt:apple-notes:quickTake": {
+      "h": "75b2d02d8ea2",
+      "t": "**Apple Notes** für Familienlisten, Scans, Aufnahmen und Handschrift. **Memos** für getaggte kurze Notizen auf deinem Server. **AFFiNE** für Notizen neben einem Whiteboard."
     },
     "alt:apple-notes:overview": {
       "h": "c8baa866ae29",

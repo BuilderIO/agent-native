@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:premiere-pro:lead": {
-      "h": "9441d530a01b",
-      "t": "**Pouvez-vous quitter Premiere Pro sans refaire les montages déjà commencés ?** Kdenlive, FilmCraft et Shotcut sont gratuits, mais vos clients peuvent toujours demander un projet Premiere ou vous envoyer des éléments graphiques After Effects."
+      "h": "5c7e9180ddfe",
+      "t": "Kdenlive nous a permis de monter une copie légère tout en exportant les fines rayures que seul l'original 4K pouvait montrer. L'astuce sur notre Mac était de choisir x264."
+    },
+    "alt:premiere-pro:quickTake": {
+      "h": "b4ec78d91969",
+      "t": "**Premiere Pro** reste quand les clients veulent un projet modifiable. **Kdenlive** étale de nouvelles interviews que vous terminez vous-même. **Shotcut** livre un montage en vidéo finie, pas en transfert modifiable."
     },
     "alt:premiere-pro:overview": {
       "h": "619baea61f35",

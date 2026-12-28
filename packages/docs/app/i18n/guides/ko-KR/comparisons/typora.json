@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:typora:lead": {
-      "h": "517eab8edd61",
-      "t": "Typora는 글을 쓰는 동안 Markdown을 완성된 페이지처럼 보여 줍니다. MarkText나 Zettlr도 무료로 같은 화면을 제공하면서 **편집할 때 파일의 나머지 부분은 그대로 둘 수 있을까요**?"
+      "h": "598d863bf7c6",
+      "t": "**MarkText에서 제목을 바꾼 뒤 저장하자 제목 행보다 |가 많은 행의 추가 셀이 지워졌습니다.** 실행 취소로도 돌아오지 않았습니다."
+    },
+    "alt:typora:quickTake": {
+      "h": "b42bc68b67c9",
+      "t": "**Typora**는 구매했고 마음에 든다면. **MarkText**는 같은 실시간 페이지를 무료로, |가 초과한 행은 먼저 복사본으로. **Zettlr**는 논문, 책, 인용 작업에."
     },
     "alt:typora:overview": {
       "h": "bf756f41941d",

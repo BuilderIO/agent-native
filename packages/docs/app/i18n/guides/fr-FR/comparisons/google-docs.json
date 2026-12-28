@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:google-docs:lead": {
-      "h": "ba8a96b3d400",
-      "t": "Si votre équipe quitte Google Docs, quels éditeurs gratuits vous permettent de **rédiger ensemble et de maîtriser le rendu du rapport à l’impression** ?"
+      "h": "59023b128401",
+      "t": "**Exportez un budget des Nations unies de WordCraft en PDF : le long tableau a pris neuf pages de plus.**"
+    },
+    "alt:google-docs:quickTake": {
+      "h": "8209f9062889",
+      "t": "**Google Docs** pour le travail quotidien depuis un lien partagé. **LibreOffice Writer** pour les longs rapports et thèses en solo. **ONLYOFFICE** pour l'édition partagée via votre propre service."
     },
     "alt:google-docs:overview": {
       "h": "4278d9174558",

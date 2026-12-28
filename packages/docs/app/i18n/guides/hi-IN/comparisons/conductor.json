@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:conductor:lead": {
-      "h": "863aa4df413e",
-      "t": "Conductor Mac पर हर कोडिंग एजेंट को आपके प्रोजेक्ट की अपनी कॉपी देता है। मुफ़्त ओपन-सोर्स विकल्प पर जाने पर, **क्या आप उतनी ही आसानी से हर काम के लिए अलग वर्कफ़्लो रख पाएँगे?**"
+      "h": "735125865199",
+      "t": "**आपकी नई project copy बिना setup के शुरू हो सकती है।** T3 Code में agent बनाई copies Full access के बिना setup छोड़ देती हैं। Emdash project setup scripts इस्तेमाल करता है।"
+    },
+    "alt:conductor:quickTake": {
+      "h": "07228f2425e5",
+      "t": "**Conductor** Mac पर server चलाए बिना cloud agents के लिए। **T3 Code** Windows, Linux, Android या multi-repo tasks के लिए। **Emdash** हर task के लिए free cross-platform copy के लिए।"
     },
     "alt:conductor:overview": {
       "h": "d6b141391a9f",

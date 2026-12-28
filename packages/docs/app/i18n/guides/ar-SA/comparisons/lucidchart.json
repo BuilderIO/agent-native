@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:lucidchart:lead": {
-      "h": "3d48a82eea24",
-      "t": "يريد عميلك مواصلة تعديل مخطط أنشأته في Lucidchart. **هل يمكنك نقله إلى محرر مجاني** من دون إعادة رسمه بالكامل؟"
+      "h": "31f2d0f03c1b",
+      "t": "**قد يتوقف انتقالك من Lucidchart على نسخة الملف وحدها في draw.io.** تفتح ملفات VSDX الحديثة ولا تفتح VDX الأقدم."
+    },
+    "alt:lucidchart:quickTake": {
+      "h": "1c67f16d1edd",
+      "t": "**Lucidchart** للرسوم الرسمية الجماعية وVisio. **draw.io** لقوالب رسمية مصقولة. **Excalidraw** لرسوم حية، حتى من نص Mermaid."
     },
     "alt:lucidchart:overview": {
       "h": "72f5856618fb",

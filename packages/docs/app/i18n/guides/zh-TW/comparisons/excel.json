@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:excel:lead": {
-      "h": "85d4f5088b5c",
-      "t": "你的每月銷售報表是靠 Excel 巨集執行。如果改用免費的試算表，**巨集還能正常執行嗎**？還是您得重新建立？"
+      "h": "68701e3b0e72",
+      "t": "**在 Excel for Mac 輸入 MAR1，它會變成3月1日；00123 會變成123。** 至於 1-2，Calc 保留為文字，Excel 則變成日期。"
+    },
+    "alt:excel:quickTake": {
+      "h": "77cde354da6b",
+      "t": "**LibreOffice Calc** 免費涵蓋大多數 Excel 功能，並能執行某些巨集。**GridCraft** 最像 Excel。**Microsoft Excel** 在 Power Query、巨集和即時協作編輯上仍不可取代。"
     },
     "alt:excel:overview": {
       "h": "904586be472f",

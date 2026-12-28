@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:lucidchart:lead": {
-      "h": "3d48a82eea24",
-      "t": "고객이 Lucidchart에서 만든 다이어그램을 계속 편집하고 싶어 합니다. **전체를 다시 그리지 않고 무료 편집기로 옮길 수 있을까요?**"
+      "h": "31f2d0f03c1b",
+      "t": "**Lucidchart에서의 이관은 draw.io에서 파일 버전 하나에만 달릴 수 있습니다.** 최신 VSDX는 열리고 오래된 VDX는 열리지 않습니다."
+    },
+    "alt:lucidchart:quickTake": {
+      "h": "1c67f16d1edd",
+      "t": "공식 팀 다이어그램과 Visio 교환에는 **Lucidchart**. 다듬어진 공식 템플릿에는 **draw.io**. Mermaid 텍스트로 시작하는 라이브 스케치에는 **Excalidraw**."
     },
     "alt:lucidchart:overview": {
       "h": "72f5856618fb",

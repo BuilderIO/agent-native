@@ -5,7 +5,9 @@ import type { AlternativesGuide } from "../types";
 export const warpAlternatives: AlternativesGuide = {
   slug: "warp",
   credits: [{ text: "iTerm2 picture: needs shell integration." }],
-  lead: "A failed command buried in a terminal log is hard to pass on. Warp keeps each command and its output together, so **what would you do without that when something breaks?**",
+  lead: "**A long command is easier to rework in Warp's editor.** Warp supports bash, zsh, fish, and PowerShell. Ghostty and iTerm2 start your chosen shell.",
+  quickTake:
+    "**Warp** for blocks, output links, long commands, or Windows. **Ghostty** for a quiet Mac or Linux terminal, no account. **iTerm2** for clickable Mac settings and history suggestions.",
   overview:
     "**The difference shows up when you go back to an old command.** Warp gives each result its own box, with a menu to copy or share it. With Ghostty you select what one command printed. With iTerm2 you can click a command and search only its output. ",
   original: {

@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:outlook:lead": {
-      "h": "53a5b4d4851f",
-      "t": "**Outlook からの乗り換えを検討していますか？Thunderbird や MailCraft で、仕事のメールや以前の Outlook のアーカイブを扱えるでしょうか？** Thunderbird は、複数のアカウントを同時に使える無料のメール・カレンダーアプリです。MailCraft は、従来の Outlook のフォルダー、閲覧ウィンドウ、リボンを再現しています。"
+      "h": "52fc726b64d3",
+      "t": "**乗り換え時に古い .pst アーカイブが残ることがあります。** Thunderbird に取り込むには Windows 上の Outlook 本体が必要で、サーバーのメールは自動で移ります。"
+    },
+    "alt:outlook:quickTake": {
+      "h": "88b71f699f90",
+      "t": "**Outlook** は会議と Quick Steps が1日を回す場合に合います。**Thunderbird** はアカウント横断で無料で、メールは自分で仕分けます。**MailCraft** は旧 Outlook 向けで、IT 許可と送信テスト合格後です。"
     },
     "alt:outlook:overview": {
       "h": "2087a004f490",

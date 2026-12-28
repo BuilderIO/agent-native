@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:cursor:lead": {
-      "h": "3bb459f5c5c2",
-      "t": "Se você sair do Cursor, **poderá continuar usando seu agente de programação e os atalhos que usa todos os dias?** VS Code (OSS) e Zed são os editores gratuitos desta página, e suas extensões e configurações precisariam funcionar em um deles."
+      "h": "fc9bed939a06",
+      "t": "**Rejeitar uma edição não é restaurar um checkpoint.** O Cursor salva checkpoints antes de mudanças grandes. O Zed rejeita edições do agente sem listas de checkpoints."
+    },
+    "alt:cursor:quickTake": {
+      "h": "1be335c8dfd5",
+      "t": "**Cursor** se Tab, planos editáveis ou checkpoints importam no dia a dia. **Zed** primeiro se você usa sobretudo Claude Code ou Codex. **VS Code (OSS)** se o layout familiar e suas extensões do Open VSX servirem."
     },
     "alt:cursor:overview": {
       "h": "53955bbbc502",

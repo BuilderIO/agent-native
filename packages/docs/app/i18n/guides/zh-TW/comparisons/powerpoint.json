@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:powerpoint:lead": {
-      "h": "967c7b2b3ad6",
-      "t": "如果您改用其他應用程式發表下一場簡報，舊 PowerPoint 投影片中的**影片和動畫**會怎麼樣？"
+      "h": "b0e3aee1c104",
+      "t": "**DeckCraft 不是用自己的列印對話框，而是透過 PDF 檢視器印講義。** PowerPoint for Mac 可每頁多張幻燈片並帶筆記行。"
+    },
+    "alt:powerpoint:quickTake": {
+      "h": "c4d1ae48e0b7",
+      "t": "影片和複雜動畫留住 **Microsoft PowerPoint**。離線編輯已有簡報用 **DeckCraft**。共享草稿一起寫用 **Google Slides**。"
     },
     "alt:powerpoint:overview": {
       "h": "94adb8b896df",

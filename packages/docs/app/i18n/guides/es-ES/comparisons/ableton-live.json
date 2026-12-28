@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:ableton-live:lead": {
-      "h": "52e276982599",
-      "t": "Si dejas Ableton Live, **¿podrás conservar tus plug-ins, tus tomas de voz y tu forma de crear canciones a partir de clips?** openDAW y Helio son gratis, y cada uno tiene su propia forma de crear música."
+      "h": "1e6a04be9aa6",
+      "t": "Si cantas sobre un loop, abrir openDAW en un navegador te da un botón de grabación que la versión instalada no tiene."
+    },
+    "alt:ableton-live:quickTake": {
+      "h": "751c58031a70",
+      "t": "**openDAW** sirve para bocetos de loops y enseñanza en el navegador. **Helio** inicia melodías en el teléfono. **Ableton Live** queda para componer voces y VST."
     },
     "alt:ableton-live:overview": {
       "h": "b7d362996d65",

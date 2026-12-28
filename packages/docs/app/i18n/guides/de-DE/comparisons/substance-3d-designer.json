@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:substance-3d-designer:lead": {
-      "h": "08de06e3a946",
-      "t": "Wenn Sie Substance 3D Designer ersetzen, **kann ein Teammitglied Ihr Material in Painter weiterhin mit den von Ihnen erstellten Schiebereglern anpassen**?"
+      "h": "c2225925ee64",
+      "t": "**MaterialCraft änderte die Exportgröße an Kopien, die nach Designer zurückkamen.** Niemand hatte das verlangt, also vergleiche Exporte vor der Lieferung."
+    },
+    "alt:substance-3d-designer:quickTake": {
+      "h": "c90ff0798bea",
+      "t": "**Substance 3D Designer** hält SBSAR Regler in Painter funktionsfähig. **MaterialCraft** wirkt vertraut und liefert fertige Bilder. **Material Maker** baut eigene Materialien für Spiele."
     },
     "alt:substance-3d-designer:overview": {
       "h": "a5666d730b5e",

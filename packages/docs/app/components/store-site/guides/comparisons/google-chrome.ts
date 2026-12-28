@@ -327,7 +327,7 @@ export const googleChrome: GuideData = {
     ],
   ],
   takeaway:
-    "**Stay with Chrome** if your passwords, phone and work all run through a Google Account, or if an employer manages your browser.\n\nSwitch to Brave if you mostly want the ads gone. **It installs extensions from the Chrome Web Store**, and you can keep Chrome installed while you check the sites you depend on.\n\nSwitch to Zen if your real problem is too many tabs and you work mainly at a computer. Two public videos with copy protection played on a Mac in Zen 1.28b. We haven’t tried subscription services in that version.",
+    "For most people, we’d start with **Firefox**. If your work depends on Chrome extensions, **Brave** makes the transition easier. **Zen** is the one we’d choose for managing dozens of tabs across different projects. If Google’s tight integration across your devices keeps you productive, stick with **Chrome**.",
   method:
     "Last updated December 2026. The feature table covers Google Chrome, Brave, Zen and Firefox. We used the makers’ websites, documentation, release notes and public code, along with independent guides. We checked Zen’s profiles ourselves in Zen 1.27.1b on a Mac. Where we couldn’t find an answer there, we say so.\n\nA Gemini model helped sort the user reviews on this page. Its maker, Google, also makes Google Chrome.\n\nGoogle Chrome is a trademark of Google LLC. This guide isn’t endorsed by or affiliated with Google in any way.",
 };

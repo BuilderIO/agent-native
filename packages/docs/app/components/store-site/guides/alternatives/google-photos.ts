@@ -5,7 +5,9 @@ import { works } from "../works";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const googlePhotosAlternatives: AlternativesGuide = {
   slug: "google-photos",
-  lead: "Moving years of family pictures out of Google Photos is only the first step. **Who will keep the backups running**, and can everyone still find a favorite photo?",
+  lead: "**The installed Immich edition disables face and subject search.** Ente offers both after recognition is enabled.",
+  quickTake:
+    "**Google Photos** for automatic family backup without running a server. **Ente Photos** for encrypted hosted backup. **Immich** for a large library on your own drives.",
   overview:
     "Ente hosts up to 10 GB for free. Immich’s full version needs someone to run the server and keep a second copy of the library.",
   original: {

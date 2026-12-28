@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:google-calendar:lead": {
-      "h": "a80a46659d0d",
-      "t": "**想再開一個日曆應用程式嗎？您能得到哪些 Google Calendar 尚未提供的功能？** Google Calendar 讓其他人能預約與您會面的時間。Thunderbird 是免費的日曆應用程式，可在電腦上顯示您的 Google 行程；我們開發的 Agent-Native Calendar 也能搭配相同的日曆使用。"
+      "h": "2dfd70d823fc",
+      "t": "**Thunderbird 編輯時，你的 Google 日程仍留在 Google Calendar。** 預約和付款在桌面應用之外，公開頁面不會搬走。"
+    },
+    "alt:google-calendar:quickTake": {
+      "h": "9667196964ab",
+      "t": "**Google Calendar** 適合客戶預約或你按時間收費時。**Thunderbird** 在桌面免費顯示同一批日程。**Agent-Native Calendar** 處理訪客選時間；收款未確認。"
     },
     "alt:google-calendar:overview": {
       "h": "c0503cb92edf",

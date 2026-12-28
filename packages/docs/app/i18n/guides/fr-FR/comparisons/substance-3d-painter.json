@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:substance-3d-painter:lead": {
-      "h": "38c1a784c02d",
-      "t": "Peindre un nouveau modèle est une façon d’essayer une alternative à Painter. **Pouvez-vous aussi reprendre un ancien projet** avec ses calques et ses masques intacts ?"
+      "h": "038db9630c6f",
+      "t": "**Vous pouvez peindre sur une carte vide dans Material Maker sans aucun avertissement.** Vérifiez d’abord la cuisson."
+    },
+    "alt:substance-3d-painter:quickTake": {
+      "h": "8965dcce6631",
+      "t": "**Substance 3D Painter** pour les projets SPP et le travail en équipe. **TextureCraft** semble familier sur de nouveaux accessoires. **ArmorPaint** pour peindre directement sans abonnement."
     },
     "alt:substance-3d-painter:overview": {
       "h": "c40d2ce5a2cf",

@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:arc:lead": {
-      "h": "54dd603d7d6f",
-      "t": "Arc öffnet auf Mac- oder Windows-PCs keine Websites mehr, aber vielleicht haben Sie noch jahrelange Tabs auf Ihrem Computer. **Können Zen oder Brave Ihre gewohnte Arbeitsweise zurückbringen?**"
+      "h": "835957ecad5a",
+      "t": "**Lose Arc-Tabs werden nicht zu Zen-Tabs.** Spaces und angeheftete Tabs werden importiert, während Arcs Linkliste nur exportierte Adressen zum Wiederaufbau sind, ohne Passwörter."
+    },
+    "alt:arc:quickTake": {
+      "h": "ee3940986102",
+      "t": "**Zen** für Arc-Spaces, angeheftete Tabs und Linkvorschauen. **Brave** für Chrome-Erweiterungen und Handy-App, Gruppen neu gebaut. **Arc** installiert lassen, bis Logins laufen."
     },
     "alt:arc:overview": {
       "h": "a3e0034bd980",

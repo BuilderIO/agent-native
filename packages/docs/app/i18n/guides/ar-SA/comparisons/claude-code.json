@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:claude-code:lead": {
-      "h": "aa2d8d427eca",
-      "t": "يربطك Claude Code بنماذج Anthropic واشتراكها. **هل يستطيع بديل مجاني يتيح لك اختيار النموذج إنجاز مهام البرمجة نفسها؟**"
+      "h": "d0794242712d",
+      "t": "**قد تنجو تغييرات shell من التراجع في Claude Code.** تتخطى نقاط حفظه تغييرات shell فقط ومعظم المساعدين. يحتاج OpenCode Git. لا يلغي Codex CLI الملفات."
+    },
+    "alt:claude-code:quickTake": {
+      "h": "3397b98e7884",
+      "t": "**Claude Code** لـ CLAUDE.md وhooks وجداول Anthropic السحابية. **OpenCode** لاختيار المزود والنماذج المحلية والنماذج العامة المجانية. **Codex CLI** لـ OpenAI وOllama/LM Studio وCodex Cloud."
     },
     "alt:claude-code:overview": {
       "h": "ab5eac512747",

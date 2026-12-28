@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:google-docs:lead": {
-      "h": "ba8a96b3d400",
-      "t": "Wenn Ihr Team Google Docs nicht mehr nutzt, mit welchen kostenlosen Editoren können Sie **gemeinsam schreiben und das Druckbild des Berichts steuern**?"
+      "h": "59023b128401",
+      "t": "**Ein Budget der Vereinten Nationen aus WordCraft als PDF exportieren: Die lange Tabelle lief neun Seiten länger.**"
+    },
+    "alt:google-docs:quickTake": {
+      "h": "8209f9062889",
+      "t": "**Google Docs** für die tägliche Arbeit über einen gemeinsamen Link. **LibreOffice Writer** für lange Berichte und Abschlussarbeiten allein. **ONLYOFFICE** für gemeinsames Bearbeiten über deinen eigenen Dienst."
     },
     "alt:google-docs:overview": {
       "h": "4278d9174558",

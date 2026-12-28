@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:warp:lead": {
-      "h": "da21c7b3edef",
-      "t": "Une commande qui échoue, enfouie dans un journal de terminal, est difficile à transmettre. Warp associe chaque commande à son résultat, alors **que feriez-vous sans ça quand un problème survient ?**"
+      "h": "aaa4c26b4d14",
+      "t": "**Une longue commande se retravaille plus facilement dans l'éditeur de Warp.** Warp prend en charge bash, zsh, fish et PowerShell. Ghostty et iTerm2 démarrent votre shell choisi."
+    },
+    "alt:warp:quickTake": {
+      "h": "ae0352f0930d",
+      "t": "**Warp** pour les blocs, les liens de sortie, les longues commandes ou Windows. **Ghostty** pour un terminal Mac ou Linux calme, sans compte. **iTerm2** pour des réglages Mac cliquables et des suggestions d'historique."
     },
     "alt:warp:overview": {
       "h": "0d3b4e7634a8",

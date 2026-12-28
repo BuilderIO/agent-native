@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:outlook:lead": {
-      "h": "53a5b4d4851f",
-      "t": "**正在考慮離開 Outlook：Thunderbird 或 MailCraft 能處理您的工作郵件和舊 Outlook 封存嗎？** Thunderbird 是免費的郵件與行事曆應用程式，可同時使用多個帳戶。MailCraft 則帶回傳統 Outlook 的資料夾、閱讀窗格和功能區。"
+      "h": "52fc726b64d3",
+      "t": "**換應用時，你的舊 .pst 封存可能落下。** Thunderbird 需要 Windows 上的 Outlook 本身來匯入它，伺服器郵件則會自己過來。"
+    },
+    "alt:outlook:quickTake": {
+      "h": "88b71f699f90",
+      "t": "**Outlook** 適合會議和 Quick Steps 主宰工作日的時候。**Thunderbird** 跨帳戶免費，郵件由你整理。**MailCraft** 適合經典 Outlook，須 IT 核准且傳送測試通過。"
     },
     "alt:outlook:overview": {
       "h": "2087a004f490",

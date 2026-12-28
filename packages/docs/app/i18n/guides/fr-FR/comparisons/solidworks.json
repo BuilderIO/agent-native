@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:solidworks:lead": {
-      "h": "a467593a1dcc",
-      "t": "SolidCraft et FreeCAD vous permettent tous deux de concevoir gratuitement des pièces. **Lequel convient à votre atelier** si vous devez modifier un assemblage SOLIDWORKS, imprimer un prototype ou usiner la pièce finale ?"
+      "h": "4706ffbb17be",
+      "t": "**Un changement de tableur peut redimensionner des pièces FreeCAD et casser un bord arrondi.** D’autres tailles peuvent tenir, mais ce bord perd sa référence."
+    },
+    "alt:solidworks:quickTake": {
+      "h": "5d4014f856e7",
+      "t": "**SOLIDWORKS** si des fournisseurs éditent esquisses et liaisons. **SolidCraft** pour des pièces navigateur à imprimer soi-même. **FreeCAD** quand dessins et planification CNC s’ajoutent."
     },
     "alt:solidworks:overview": {
       "h": "05d770bbc905",

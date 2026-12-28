@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:powerpoint:lead": {
-      "h": "967c7b2b3ad6",
-      "t": "Que deviennent **les vidéos et les animations de vos anciennes diapositives PowerPoint** lorsque vous faites votre prochaine présentation dans une autre application ?"
+      "h": "b0e3aee1c104",
+      "t": "**DeckCraft imprime les documents via un lecteur PDF, pas son propre dialogue d’impression.** PowerPoint pour Mac propose plusieurs diapositives par page avec des lignes de notes."
+    },
+    "alt:powerpoint:quickTake": {
+      "h": "c4d1ae48e0b7",
+      "t": "Garde **Microsoft PowerPoint** pour la vidéo et les animations complexes. Modifie des présentations existantes hors ligne avec **DeckCraft**. Rédige ensemble dans **Google Slides**."
     },
     "alt:powerpoint:overview": {
       "h": "94adb8b896df",

@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:word:lead": {
-      "h": "9cb228a06d17",
-      "t": "Eine Kollegin oder ein Kollege bittet Sie, eine Klausel auf Seite 12 eines Vertrags zu prüfen. Wenn Sie ihn in einer kostenlosen Word-Alternative öffnen, **bedeutet Seite 12 für Sie beide dann noch dasselbe**?"
+      "h": "7494ef3427ce",
+      "t": "**In LibreOffice Writer bearbeiten, in Word erneut öffnen: In einem Dokument begannen Fußnoten bei 8 statt 1.**"
+    },
+    "alt:word:quickTake": {
+      "h": "541bd5aec840",
+      "t": "**Microsoft Word** wenn andere täglich bearbeiten, Makros laufen oder genaue Seitenumbrüche zählen. **LibreOffice Writer** für lange Arbeit allein. **ONLYOFFICE** für gemeinsame Entwürfe über einen verbundenen Dienst."
     },
     "alt:word:overview": {
       "h": "3c75a63f6897",

@@ -6,7 +6,9 @@ import { works } from "../works";
 export const indesignAlternatives: AlternativesGuide = {
   slug: "indesign",
   credits: [{ text: "Scribus picture: version 1.6.3, not the newest." }],
-  lead: "A magazine can look perfect as a PDF and still be a headache for the next designer. **Can a free layout app send an editable issue back to InDesign** without moving the text?",
+  lead: "**You can rescue the words in DesignCraft and still have to rebuild the layout back in InDesign.** Starting a new brochure is a much easier move than taking over a client’s magazine.",
+  quickTake:
+    "**Scribus** is the pick for a new print job. Try **DesignCraft** to rescue text from an old layout. Stick with **InDesign** when the client expects an editable .indd file.",
   overview:
     "Scribus has tools for checking a job before it goes to press. DesignCraft links text frames much like InDesign, but imported text can go missing.",
   original: {

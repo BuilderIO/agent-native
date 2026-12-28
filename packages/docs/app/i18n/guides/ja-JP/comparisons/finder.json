@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:finder:lead": {
-      "h": "b40ae3195ba9",
-      "t": "Finderでフォルダ間を移動するには、タブを切り替えるか、ウィンドウを2つ並べる必要があります。**FinderのMacとの連携を保ちながら、2ペインのファイルマネージャーでもっと速く作業できるでしょうか？**"
+      "h": "fd397e1717d6",
+      "t": "**muCommanderはフォルダ比較で新しい方や片側だけのファイルをマークしました。**日付が同じ内容変更はマークされませんでした。"
+    },
+    "alt:finder:quickTake": {
+      "h": "587f2ac2eeb6",
+      "t": "**Finder**はiCloud、AirDrop、macOS 26より前のMac用。**RustyFiles**は並べて2フォルダ間で整理する場合。**muCommander**は1日中ファイル移動とサーバー接続をする場合。"
     },
     "alt:finder:overview": {
       "h": "3de42817d03a",

@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:amplitude:lead": {
-      "h": "dce77cf374c8",
-      "t": "Amplitude 中的註冊數下降時，您可以追查使用者在哪個環節離開，但儲存圖表和價格可能很快就變得吃緊。**PostHog 或 Umami 能以較低成本幫您找出流失環節和背後的錯誤嗎？**"
+      "h": "a50c3d524569",
+      "t": "**記錄的匯入中，訪客作業系統變成了 PostHog 系統版本。** 匯入的事件帶著匯入方版本，所以匯入後的系統資料是錯的。"
+    },
+    "alt:amplitude:quickTake": {
+      "h": "9c7fa5417b9e",
+      "t": "**Amplitude** 圖表或免費版已合適時用。**PostHog** 工程師要開關和錯誤追蹤時用。**Umami** 在自己伺服器免事件帳單用漏斗和回放。"
     },
     "alt:amplitude:overview": {
       "h": "b9ef890b0e20",

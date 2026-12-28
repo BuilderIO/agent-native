@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:pixelmator:lead": {
-      "h": "ce96010c52a3",
-      "t": "قد يفي محرر مجاني بالغرض لملصقك التالي أو لتنقيح صورة. **ماذا سيحدث للمشاريع التي حفظتها بالفعل في Pixelmator Pro؟**"
+      "h": "5ca7aa5b9f5e",
+      "t": "**يستطيع المحرران المجانيان تشويه صورة. ولا يستطيع أي منهما فتح مشروع Pixelmator Pro مباشرة.** كم مرة تحتاج إلى العودة وتغيير طبقة؟"
+    },
+    "alt:pixelmator:quickTake": {
+      "h": "9f707ab76670",
+      "t": "اختر **Compositor** للمسات سريعة على Mac بشريحة Apple. جرّب **PhotoCraft** إذا كنت تعمل أيضا على Windows أو Linux. احتفظ بـ **Pixelmator Pro** لأرشيف .pxd الخاص بك."
     },
     "alt:pixelmator:overview": {
       "h": "1bbcd6d89d08",

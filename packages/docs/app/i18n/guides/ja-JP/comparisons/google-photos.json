@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:google-photos:lead": {
-      "h": "cc8c3d87aee8",
-      "t": "家族写真を何年分も Google Photos から移すのは、最初の一歩にすぎません。**バックアップを続けるのは誰でしょうか**。家族みんながお気に入りの写真を見つけられるでしょうか？"
+      "h": "3ba78ac8e34d",
+      "t": "**インストールされたImmich版は顔と被写体の検索を無効にします。** Enteは認識を有効にすれば両方を提供します。"
+    },
+    "alt:google-photos:quickTake": {
+      "h": "210dcbe642f4",
+      "t": "**Google Photos**は自分のサーバーなしの家族自動バックアップ用。**Ente Photos**は暗号化ホストバックアップ用。**Immich**は自分のドライブに置く大きなライブラリ用。"
     },
     "alt:google-photos:overview": {
       "h": "ea445216d57e",

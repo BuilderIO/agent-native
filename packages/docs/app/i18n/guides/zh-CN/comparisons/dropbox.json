@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:dropbox:lead": {
-      "h": "cd1703bacba7",
-      "t": "**免费应用能替代 Dropbox，同时保留共享链接和云端副本吗？** 使用 Syncthing，您的电脑会彼此直接传输文件，而且两台电脑需要同时联网。"
+      "h": "15353d4b444c",
+      "t": "**Nextcloud 只在你运行或租用的服务器上提供 Dropbox 式链接和在线副本。** Syncthing 在你的电脑上保留副本，没有中央副本。"
+    },
+    "alt:dropbox:quickTake": {
+      "h": "e340312492e8",
+      "t": "**Dropbox** 客户每天打开分享链接时用。**Nextcloud** 要那些链接加服务器在线副本时用。**Syncthing** 自己电脑间私密同步时用。"
     },
     "alt:dropbox:overview": {
       "h": "b6464aff823a",

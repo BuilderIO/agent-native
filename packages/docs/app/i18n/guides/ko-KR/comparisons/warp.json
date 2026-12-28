@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:warp:lead": {
-      "h": "da21c7b3edef",
-      "t": "터미널 로그에 묻힌 실패한 명령은 다른 사람에게 전달하기 어렵습니다. Warp는 각 명령과 출력을 함께 보여 주므로, **문제가 생겼을 때 이 기능이 없다면 어떻게 하시겠어요?**"
+      "h": "aaa4c26b4d14",
+      "t": "**긴 명령은 Warp 편집기에서 다시 쓰기 쉽습니다.** Warp는 bash, zsh, fish, PowerShell을 지원합니다. Ghostty와 iTerm2는 선택한 셸을 시작합니다."
+    },
+    "alt:warp:quickTake": {
+      "h": "ae0352f0930d",
+      "t": "**Warp**는 블록, 출력 링크, 긴 명령, Windows용입니다. **Ghostty**는 계정 없는 조용한 Mac 또는 Linux 터미널용입니다. **iTerm2**는 클릭식 Mac 설정과 기록 제안용입니다."
     },
     "alt:warp:overview": {
       "h": "0d3b4e7634a8",

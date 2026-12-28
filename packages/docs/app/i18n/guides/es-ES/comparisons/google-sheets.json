@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:google-sheets:lead": {
-      "h": "bf543fae3f5d",
-      "t": "Su equipo comparte un presupuesto que obtiene los precios de otra hoja de cálculo. Si lo saca de Google Sheets, **¿seguirán actualizándose los números para todos**?"
+      "h": "df93cb9ec9a1",
+      "t": "**Una descarga de Sheets dejó QUERY desactualizado en GridCraft, sin aviso.** SUM se actualizó tras editar."
+    },
+    "alt:google-sheets:quickTake": {
+      "h": "d053e61a5320",
+      "t": "**Google Sheets** para enlaces compartidos, permisos y presupuestos con IMPORTRANGE. **LibreOffice Calc** para un Excel privado tuyo. **GridCraft** para una hoja privada familiar, totales revisados."
     },
     "alt:google-sheets:overview": {
       "h": "a2ccc71a5d70",

@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:indesign:lead": {
-      "h": "23e79fa14c12",
-      "t": "杂志导出成 PDF 后看起来可能很完美，但下一个设计师接手时仍可能一头雾水。**免费的排版应用能否把可编辑的刊物交回 InDesign**，同时不让文字错位？"
+      "h": "00721d5db444",
+      "t": "**你可以在 DesignCraft 里救回文字，但仍要在 InDesign 里重建版式。** 从零做一本新小册子，比接手客户杂志容易得多。"
+    },
+    "alt:indesign:quickTake": {
+      "h": "d3b286c985d0",
+      "t": "新的印刷工作首选 **Scribus**。想从旧版式里抢救文字，试试 **DesignCraft**。客户需要可编辑的 .indd 文件时，留住 **InDesign**。"
     },
     "alt:indesign:overview": {
       "h": "e7bc34872d30",

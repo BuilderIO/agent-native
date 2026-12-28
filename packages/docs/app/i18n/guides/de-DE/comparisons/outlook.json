@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:outlook:lead": {
-      "h": "53a5b4d4851f",
-      "t": "**Denken Sie darüber nach, Outlook den Rücken zu kehren? Können Thunderbird oder MailCraft Ihre geschäftlichen E-Mails und Ihre alten Outlook-Archive verwalten?** Thunderbird ist eine kostenlose Mail- und Kalender-App für mehrere Konten gleichzeitig. MailCraft bringt die Ordner, den Lesebereich und das Menüband des klassischen Outlook zurück."
+      "h": "52fc726b64d3",
+      "t": "**Ihr altes .pst-Archiv kann beim Wechsel zurückbleiben.** Thunderbird braucht Outlook selbst unter Windows zum Import, Serverpost kommt von allein mit."
+    },
+    "alt:outlook:quickTake": {
+      "h": "88b71f699f90",
+      "t": "**Outlook** passt, wenn Besprechungen und Quick Steps Ihren Tag führen. **Thunderbird** ist kontenübergreifend kostenlos, mit von Ihnen sortierter Post. **MailCraft** passt zu klassischem Outlook, sobald IT zustimmt und Senden getestet ist."
     },
     "alt:outlook:overview": {
       "h": "2087a004f490",

@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:autocad:lead": {
-      "h": "3fd8c7739f15",
-      "t": "Wenn Sie von AutoCAD wechseln: **Können Sie eine bearbeitete Zeichnung zurückschicken**, wobei Bemaßungen, Einheiten und Layouts der Blätter erhalten bleiben?"
+      "h": "abce945e8ea4",
+      "t": "**Die Schraffur in CADCraft hielt die Bohrungen frei und blieb in der gespeicherten DXF bearbeitbar.** Die Webedition braucht weiterhin DXF statt DWG."
+    },
+    "alt:autocad:quickTake": {
+      "h": "fb6188fd7565",
+      "t": "**AutoCAD** für bearbeitbare DWG und Blattsätze über Dateien. **CADCraft** für eigene DXF Pläne. **LibreCAD** für ein kostenloses Blatt mit wiederverwendeten Symbolen."
     },
     "alt:autocad:overview": {
       "h": "d018850a2c08",

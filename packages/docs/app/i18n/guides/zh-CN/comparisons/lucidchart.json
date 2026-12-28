@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:lucidchart:lead": {
-      "h": "3d48a82eea24",
-      "t": "客户想继续编辑你用 Lucidchart 制作的图表。**你能把它移到免费的编辑器中吗**，而不用从头重画？"
+      "h": "31f2d0f03c1b",
+      "t": "**从 Lucidchart 迁移到 draw.io 时，成败可能只取决于文件版本。** 现代 VSDX 能打开，旧版 VDX 不能。"
+    },
+    "alt:lucidchart:quickTake": {
+      "h": "1c67f16d1edd",
+      "t": "正式团队图表与 Visio 交换用 **Lucidchart**。精修的正式模板用 **draw.io**。实时草图用 **Excalidraw**，甚至可从 Mermaid 文本开始。"
     },
     "alt:lucidchart:overview": {
       "h": "72f5856618fb",

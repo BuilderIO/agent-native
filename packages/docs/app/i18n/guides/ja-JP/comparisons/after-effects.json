@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:after-effects:lead": {
-      "h": "09ab72dff92e",
-      "t": "After Effects の契約を解約しても、**以前のプロジェクトを開いたり、仕事で使っているプラグインを引き続き使ったりできますか？** EffectCraft と HyperFrames は無料で、それぞれアニメーションの作り方が大きく異なります。"
+      "h": "f3cf4d40a7a1",
+      "t": "**EffectCraft でアニメーションする前に、仕上げ経路を選びましょう。** コマンドラインからは透過 ProRes を書き出せましたが、Web の H.264 は失敗しました。"
+    },
+    "alt:after-effects:quickTake": {
+      "h": "18a9ee04a175",
+      "t": "**EffectCraft** は締切なしで、コマンドラインから自分のチャンネルのタイトルを作るのに。**HyperFrames** は新しい文字でテンプレートを作り直します。**Adobe After Effects** は顧客の .aep とプラグイン用に残ります。"
     },
     "alt:after-effects:overview": {
       "h": "780c082899bc",

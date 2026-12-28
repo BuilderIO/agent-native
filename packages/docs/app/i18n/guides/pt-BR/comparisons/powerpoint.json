@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:powerpoint:lead": {
-      "h": "967c7b2b3ad6",
-      "t": "O que acontece com **os vídeos e as animações dos seus slides antigos do PowerPoint** quando você faz sua próxima apresentação em outro aplicativo?"
+      "h": "b0e3aee1c104",
+      "t": "**O DeckCraft imprime apostilas por um visualizador de PDF, não pela própria caixa de impressão.** O PowerPoint para Mac oferece vários slides por página com linhas de notas."
+    },
+    "alt:powerpoint:quickTake": {
+      "h": "c4d1ae48e0b7",
+      "t": "Mantenha o **Microsoft PowerPoint** para vídeo e animação complexa. Edite apresentações existentes offline com o **DeckCraft**. Escreva junto no **Google Slides**."
     },
     "alt:powerpoint:overview": {
       "h": "94adb8b896df",

@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:excel:lead": {
-      "h": "85d4f5088b5c",
-      "t": "Ihr monatlicher Verkaufsbericht basiert auf einem Excel-Makro. Wenn Sie zu einer kostenlosen Tabellenkalkulation wechseln, **läuft das Makro dann noch** oder müssen Sie es neu erstellen?"
+      "h": "68701e3b0e72",
+      "t": "**Tippe MAR1 in Excel für Mac, und es wird zum 1. März; 00123 wird zu 123.** Bei 1-2 behält Calc den Text, Excel macht ein Datum daraus."
+    },
+    "alt:excel:quickTake": {
+      "h": "77cde354da6b",
+      "t": "**LibreOffice Calc** deckt kostenlos die meisten Excel-Funktionen ab und führt manche Makros aus. **GridCraft** fühlt sich am meisten wie Excel an. **Microsoft Excel** bleibt für Power Query, Makros und gemeinsames Echtzeit-Bearbeiten nötig."
     },
     "alt:excel:overview": {
       "h": "904586be472f",

@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:superhuman:lead": {
-      "h": "284c73ca7bec",
-      "t": "Superhuman vous permet de diviser votre boîte de réception et de la parcourir à partir du clavier. **Quelle quantité de cette routine pouvez-vous conserver gratuitement, sur votre ordinateur ou dans le navigateur ?**"
+      "h": "b3d919e3a506",
+      "t": "**Superhuman est le client, pas la boîte mail.** Gmail ou Microsoft 365 garde toujours votre courrier, et les comptes restent séparés. Vous payez la vitesse au clavier."
+    },
+    "alt:superhuman:quickTake": {
+      "h": "24ef9dd4c6b7",
+      "t": "**Superhuman** vide au clavier pour 30 dollars par mois, boîte en plus. **Thunderbird** est gratuit hors ligne, avec Unified Folders. **Agent-Native Mail** à côté de Gmail ajoute onglets partagés et mise en attente au navigateur."
     },
     "alt:superhuman:overview": {
       "h": "7bedda53f455",

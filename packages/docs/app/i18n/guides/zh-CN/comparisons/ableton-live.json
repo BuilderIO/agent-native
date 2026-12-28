@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:ableton-live:lead": {
-      "h": "52e276982599",
-      "t": "如果您离开 Ableton Live，**还能继续使用自己的插件、演唱录音，以及用片段编曲的方式吗？** openDAW 和 Helio 都是免费的，各自都有独特的作曲方式。"
+      "h": "1e6a04be9aa6",
+      "t": "如果你对着循环唱，在浏览器里打开 openDAW 就有录音按钮，这是安装版没有的。"
+    },
+    "alt:ableton-live:quickTake": {
+      "h": "751c58031a70",
+      "t": "**openDAW** 适合浏览器循环草稿和教学。**Helio** 在手机上开始旋律。**Ableton Live** 留给人声拼接和 VST。"
     },
     "alt:ableton-live:overview": {
       "h": "b7d362996d65",

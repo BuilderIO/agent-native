@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:superhuman:lead": {
-      "h": "284c73ca7bec",
-      "t": "Mit Superhuman können Sie Ihr Postfach aufteilen und es von der Tastatur aus abarbeiten. **Wie viel von dieser Routine können Sie kostenlos behalten, auf Ihrem Computer oder im Browser?**"
+      "h": "b3d919e3a506",
+      "t": "**Superhuman ist der Client, nicht das Postfach.** Gmail oder Microsoft 365 hält Ihre Post weiter, und Konten bleiben getrennt. Sie zahlen für Tempo per Tastatur."
+    },
+    "alt:superhuman:quickTake": {
+      "h": "24ef9dd4c6b7",
+      "t": "**Superhuman** leert per Tastatur für 30 Dollar monatlich, Postfach separat. **Thunderbird** ist kostenlos offline, mit Unified Folders. **Agent-Native Mail** ergänzt Gmail im Browser um geteilte Tabs und Snooze."
     },
     "alt:superhuman:overview": {
       "h": "7bedda53f455",

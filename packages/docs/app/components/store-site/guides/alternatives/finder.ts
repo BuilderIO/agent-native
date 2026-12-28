@@ -9,7 +9,9 @@ export const finderAlternatives: AlternativesGuide = {
       text: "RustyFiles photos: NASA. Cosmic Cliffs: NASA, ESA, CSA and STScI",
     },
   ],
-  lead: "Sorting between folders in Finder means switching tabs or lining up two windows. **Can a dual-pane file manager make that faster without giving up Finder’s Mac integration?**",
+  lead: "**Two files can have the same date and different contents.** muCommander flagged newer files and those missing from one folder, but missed changes when the dates matched.",
+  quickTake:
+    "**Finder** for iCloud, AirDrop and Macs before macOS 26. **RustyFiles** beside it for two-folder sorting. **muCommander** for all-day moves and server connections.",
   overview:
     "Finder, RustyFiles and muCommander all work with your existing folders. **RustyFiles and muCommander also let you browse a ZIP like a folder** without unpacking it first.",
   original: {

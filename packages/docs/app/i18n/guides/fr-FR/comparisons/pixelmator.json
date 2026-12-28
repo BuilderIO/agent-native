@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:pixelmator:lead": {
-      "h": "ce96010c52a3",
-      "t": "Un éditeur gratuit peut suffire pour votre prochaine affiche ou retouche photo. **Que deviennent les projets que vous avez déjà enregistrés dans Pixelmator Pro ?**"
+      "h": "5ca7aa5b9f5e",
+      "t": "**Les deux éditeurs gratuits peuvent déformer une image. Aucun ne peut ouvrir directement ton projet Pixelmator Pro.** À quelle fréquence dois-tu revenir modifier un calque ?"
+    },
+    "alt:pixelmator:quickTake": {
+      "h": "9f707ab76670",
+      "t": "Choisis **Compositor** pour des retouches rapides sur un Mac Apple silicon. Essaie **PhotoCraft** si tu travailles aussi sous Windows ou Linux. Garde **Pixelmator Pro** pour ton archive .pxd."
     },
     "alt:pixelmator:overview": {
       "h": "1bbcd6d89d08",

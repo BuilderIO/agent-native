@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:arc:lead": {
-      "h": "54dd603d7d6f",
-      "t": "O Arc não abre mais sites em um Mac ou PC com Windows, mas você pode ter anos de abas no computador. **O Zen ou o Brave podem trazer de volta o jeito como você trabalhava?**"
+      "h": "835957ecad5a",
+      "t": "**Abas não fixadas do Arc não vão virar abas do Zen.** Espaços e abas fixadas são importados, enquanto a lista de links do Arc são apenas endereços exportados para reconstruir, sem senhas."
+    },
+    "alt:arc:quickTake": {
+      "h": "ee3940986102",
+      "t": "**Zen** para espaços, abas fixadas e prévias de links do Arc. **Brave** para extensões do Chrome e app de celular, grupos refeitos. Mantenha o **Arc** até conferir os logins."
     },
     "alt:arc:overview": {
       "h": "a3e0034bd980",

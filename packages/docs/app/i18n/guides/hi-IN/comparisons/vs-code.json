@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:vs-code:lead": {
-      "h": "edd26617af46",
-      "t": "**क्या बिना दोबारा सीखे कोई मुफ़्त एडिटर VS Code की जगह ले सकता है?** आपके एक्सटेंशन, शॉर्टकट और सेटअप, सबको आपके साथ आना होगा।"
+      "h": "0c4235811c59",
+      "t": "**Conflict में आप versions में से चुनते हैं।** VS Code और VS Code (OSS) result के ऊपर दोनों दिखाते हैं। Zed उसे file में mark करता है। Cursor agent इस्तेमाल कर सकता है।"
+    },
+    "alt:vs-code:quickTake": {
+      "h": "4580a0a2b877",
+      "t": "**VS Code** catalog size, Copilot, Live Share और notebooks के लिए। **VS Code (OSS)** built-in Copilot के बिना Open VSX agents के लिए। **Zed** speed, Vim और live collaboration के लिए।"
     },
     "alt:vs-code:overview": {
       "h": "27fa375708e3",

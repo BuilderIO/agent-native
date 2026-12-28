@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:cursor:lead": {
-      "h": "3bb459f5c5c2",
-      "t": "Si vous quittez Cursor, **pouvez-vous garder votre agent de codage et les raccourcis que vous utilisez au quotidien ?** VS Code (OSS) et Zed sont les éditeurs gratuits de ce comparatif. Vos extensions et vos réglages doivent fonctionner dans l’un d’eux."
+      "h": "fc9bed939a06",
+      "t": "**Rejeter une modification n'est pas restaurer un checkpoint.** Cursor enregistre des checkpoints avant les gros changements. Zed rejette les éditions d'agent sans listes de checkpoints."
+    },
+    "alt:cursor:quickTake": {
+      "h": "1be335c8dfd5",
+      "t": "**Cursor** si Tab, les plans modifiables ou les checkpoints comptent au quotidien. **Zed** d'abord si vous utilisez surtout Claude Code ou Codex. **VS Code (OSS)** si la disposition familière et vos extensions Open VSX conviennent."
     },
     "alt:cursor:overview": {
       "h": "53955bbbc502",

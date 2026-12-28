@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:acrobat:lead": {
-      "h": "a4cd65ea8bc8",
-      "t": "Kann eine kostenlose Acrobat-Alternative **den Namen eines Kunden dauerhaft aus einer PDF entfernen**, auch aus versteckten Bildbeschreibungen?"
+      "h": "9d6f45d96ef1",
+      "t": "**Das Löschen einer PDF-Seite kann ihre Inhalte in der Datei zurücklassen.** Aus jeder von uns in ONLYOFFICE gespeicherten Kopie konnten wir das Original wiederherstellen. Was kannst du sicher weitergeben?"
+    },
+    "alt:acrobat:quickTake": {
+      "h": "174b8d8a8146",
+      "t": "Nutze **PdfCraft**, um Dokumente zu kombinieren, und **ONLYOFFICE**, um einen Tippfehler zu korrigieren. Für heikle Schwärzungen behalte **Acrobat** und prüfe die gespeicherte Kopie vor dem Teilen."
     },
     "alt:acrobat:overview": {
       "h": "f805dd6a3bfd",

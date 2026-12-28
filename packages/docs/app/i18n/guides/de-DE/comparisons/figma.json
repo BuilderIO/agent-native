@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:figma:lead": {
-      "h": "8f04c37cc49b",
-      "t": "Die Buttons, Layouts und Prototypen Ihres Teams sind alle in Figma. Wenn Sie zu einem kostenlosen Design-Tool wechseln, **wie viel von dieser Arbeit können Sie mitnehmen?**"
+      "h": "1f6881c712c1",
+      "t": "**Der schwerste Teil, Figma zu verlassen, ist, dass dein Team vielleicht bleibt.** Ein Design kann in OpenPencil falsch aussehen und trotzdem intakt zurückkommen, wenn ein Teammitglied es in Figma öffnet."
+    },
+    "alt:figma:quickTake": {
+      "h": "a531589bdd58",
+      "t": "**OpenPencil** ist unsere Wahl für eine schnelle Textänderung. **FigCraft** ergibt mehr Sinn für einen Solo-Prototyp. **Figma** behältst du für ein Team, das dieselbe Datei gemeinsam bearbeitet."
     },
     "alt:figma:overview": {
       "h": "3b33c0812f29",

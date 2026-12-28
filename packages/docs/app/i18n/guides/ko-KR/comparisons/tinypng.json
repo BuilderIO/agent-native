@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:tinypng:lead": {
-      "h": "3955039c6759",
-      "t": "TinyPNG를 대체하면서도 **제품 사진을 한꺼번에 줄일 수 있을까요**, 아니면 사진마다 품질을 조정해야 할까요?"
+      "h": "f1c5020c8098",
+      "t": "**가장 빠른 압축 도구가 가장 큰 JPEG를 만들었습니다.** MAZANOKE가 가장 먼저 끝났고, 사용한 설정에서는 TinyPNG가 가장 많은 공간을 절약했습니다."
+    },
+    "alt:tinypng:quickTake": {
+      "h": "9cb19848d29d",
+      "t": "개인 사진 폴더에는 **MAZANOKE**, 이미지 한 장이 디테일을 얼마나 잃을지 보려면 **Squoosh**, WordPress 업로드를 자동으로 압축하려면 **TinyPNG**를 고르세요."
     },
     "alt:tinypng:overview": {
       "h": "a9387df443bc",

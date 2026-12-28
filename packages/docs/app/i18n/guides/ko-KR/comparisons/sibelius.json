@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:sibelius:lead": {
-      "h": "497d629c3612",
-      "t": "Sibelius는 악보에 보표가 8개를 초과하기 전까지 무료입니다. MuseScore Studio나 LilyPond로 옮기면 **기존 악보를 열 수 있고, 연주자들이 다루기 편한 페이지 넘김을 계속 사용할 수 있을까요?**"
+      "h": "264d31ff0bd2",
+      "t": "**악보를 편집 가능한 LilyPond 텍스트로 보존하면 재생 편의성을 잃습니다.** 들으려면 별도 플레이어와 변환이 필요합니다."
+    },
+    "alt:sibelius:quickTake": {
+      "h": "f4d316c8a95d",
+      "t": "**MuseScore Studio**는 무료로 가르치거나 여덟 단 넘게 쓸 때. **LilyPond with Frescobaldi**는 쉬운 재생보다 인쇄 페이지를 우선합니다. **Sibelius**는 파트너가 그 파일을 기대할 때 남습니다."
     },
     "alt:sibelius:overview": {
       "h": "a9d667f9ec6d",

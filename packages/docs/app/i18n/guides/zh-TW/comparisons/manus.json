@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:manus:lead": {
-      "h": "d4acbe92a6ed",
-      "t": "Manus 會在雲端執行研究任務，即使筆電闔上也能繼續。如果改用自行執行的開放原始碼助理，**它能依排程持續工作，又不產生 Manus 的點數費用嗎？**"
+      "h": "67ea07282f41",
+      "t": "**Manus 能把一份需求做成成品簡報。** 用 OpenClaw 或 Hermes Agent 時，排版要自己收尾。"
+    },
+    "alt:manus:quickTake": {
+      "h": "6feafcf825d1",
+      "t": "**Manus** 不用設定就有可展示的託管簡報。**Hermes Agent** 自己跑定時任務和聊天應用時用。**OpenClaw** 在自己機器上做低成本重複任務時用。"
     },
     "alt:manus:overview": {
       "h": "42053d4035a4",

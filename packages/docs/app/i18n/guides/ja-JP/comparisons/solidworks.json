@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:solidworks:lead": {
-      "h": "a467593a1dcc",
-      "t": "SolidCraft と FreeCAD は、どちらも無料で部品を設計できます。SOLIDWORKS のアセンブリを修正したいとき、試作品をプリントしたいとき、最終部品を加工したいとき、**あなたの作業場に合うのはどちらでしょうか**？"
+      "h": "4706ffbb17be",
+      "t": "**スプレッドシートの変更 1 つで FreeCAD の部品をリサイズでき、丸みのあるエッジが壊れることがあります。** 他のサイズは残っても、そのエッジは参照を失うことがあります。"
+    },
+    "alt:solidworks:quickTake": {
+      "h": "5d4014f856e7",
+      "t": "サプライヤーがスケッチと結合を編集するなら **SOLIDWORKS**。自分でプリントするブラウザ製部品なら **SolidCraft**。図面と CNC 計画も必要なら **FreeCAD**。"
     },
     "alt:solidworks:overview": {
       "h": "05d770bbc905",

@@ -10,7 +10,9 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const acrobatAlternatives: AlternativesGuide = {
   slug: "acrobat",
-  lead: "Can a free alternative to Acrobat **remove a client’s name from a PDF for good**, even from hidden picture descriptions?",
+  lead: "**Deleting a PDF page can leave its contents in the file.** We could recover the original from every copy we saved in ONLYOFFICE. What can you safely hand off?",
+  quickTake:
+    "Use **PdfCraft** to combine documents and **ONLYOFFICE** to fix a typo. For sensitive redactions, keep **Acrobat** and check the saved copy before sharing.",
   overview:
     "PdfCraft handles everyday reading, combining and organizing locally without an account, while ONLYOFFICE opens PDFs alongside Word files and edits text for free. **Acrobat still leads on trusted signing timestamps** and careful redaction.",
   original: {

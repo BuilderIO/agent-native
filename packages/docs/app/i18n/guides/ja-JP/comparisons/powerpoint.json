@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:powerpoint:lead": {
-      "h": "967c7b2b3ad6",
-      "t": "別のアプリで次の発表をするとき、以前のPowerPointスライドにあった**動画やアニメーション**はどうなるのでしょうか？"
+      "h": "b0e3aee1c104",
+      "t": "**DeckCraftは独自の印刷ダイアログではなくPDFビューアーで配布資料を印刷します。** PowerPoint for Macはノート行付きで1ページに数枚表示できます。"
+    },
+    "alt:powerpoint:quickTake": {
+      "h": "c4d1ae48e0b7",
+      "t": "ビデオと複雑なアニメーションには**Microsoft PowerPoint**を残してください。既存デッキをオフラインで編集するには**DeckCraft**を使い、共有ドラフトは**Google Slides**で書いてください。"
     },
     "alt:powerpoint:overview": {
       "h": "94adb8b896df",

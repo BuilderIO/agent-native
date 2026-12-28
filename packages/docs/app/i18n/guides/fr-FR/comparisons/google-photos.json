@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:google-photos:lead": {
-      "h": "cc8c3d87aee8",
-      "t": "Déplacer des années de photos de famille hors de Google Photos n’est que la première étape. **Qui veillera au bon fonctionnement des sauvegardes**, et tout le monde pourra-t-il encore retrouver ses photos préférées ?"
+      "h": "3ba78ac8e34d",
+      "t": "**L'édition Immich installée désactive la recherche par visage et par sujet.** Ente offre les deux après activation de la reconnaissance."
+    },
+    "alt:google-photos:quickTake": {
+      "h": "210dcbe642f4",
+      "t": "**Google Photos** pour des sauvegardes familiales automatiques sans serveur propre. **Ente Photos** pour des sauvegardes chiffrées hébergées. **Immich** pour une grande bibliothèque sur vos disques."
     },
     "alt:google-photos:overview": {
       "h": "ea445216d57e",

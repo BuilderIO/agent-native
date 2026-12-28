@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:warp:lead": {
-      "h": "da21c7b3edef",
-      "t": "É difícil repassar um comando que falhou e ficou perdido no registro do terminal. O Warp mantém cada comando junto com a saída, então **o que você faria sem isso quando algo desse errado?**"
+      "h": "aaa4c26b4d14",
+      "t": "**Um comando longo é mais fácil de refazer no editor do Warp.** O Warp suporta bash, zsh, fish e PowerShell. Ghostty e iTerm2 iniciam o shell escolhido."
+    },
+    "alt:warp:quickTake": {
+      "h": "ae0352f0930d",
+      "t": "**Warp** para blocos, links de saída, comandos longos ou Windows. **Ghostty** para um terminal tranquilo no Mac ou Linux, sem conta. **iTerm2** para configurações clicáveis no Mac e sugestões do histórico."
     },
     "alt:warp:overview": {
       "h": "0d3b4e7634a8",

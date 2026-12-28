@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:tldraw:lead": {
-      "h": "025064249516",
-      "t": "快速草圖可以慢慢發展成包含多頁繪圖和筆記的專案。如果您從 tldraw 換過來，**能把繪圖放在一起並繼續編輯嗎？**"
+      "h": "a00b302ee560",
+      "t": "**Excalidraw 不能把標籤裡的單個詞加粗，tldraw 和 AFFiNE 可以。** AFFiNE 也支援標籤裡的清單和連結。"
+    },
+    "alt:tldraw:quickTake": {
+      "h": "387f77d93782",
+      "t": "一塊畫板內分頁和即時唯讀連結選 **tldraw**。立刻和訪客塗畫或嵌入產品用 **Excalidraw**。筆記旁的畫板用 **AFFiNE**。"
     },
     "alt:tldraw:overview": {
       "h": "a6300ff9a55c",

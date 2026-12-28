@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:omnigraffle:lead": {
-      "h": "daa525b6adaa",
-      "t": "ما البدائل المجانية لـ OmniGraffle التي تتيح لك **رسم كل خط يدويًا**، وأيّها يمكنه تخطيط شبكة لك؟"
+      "h": "c43e564faf39",
+      "t": "**يمكنك إعادة رسم شبكة كاملة كدائرة أو رسم منتشر في Graphviz Online.** وما زلت لا تستطيع دفع صندوق واحد باليد."
+    },
+    "alt:omnigraffle:quickTake": {
+      "h": "ef6d79cdb331",
+      "t": "**OmniGraffle** لعمل مقاس دقيق على أجهزة Apple. **Excalidraw** للرسم معًا دون حساب. **Graphviz Online** عندما تعيش الروابط في نص أصلًا."
     },
     "alt:omnigraffle:overview": {
       "h": "a7bff0543d2a",

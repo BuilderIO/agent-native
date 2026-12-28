@@ -5,7 +5,9 @@ import { works } from "../works";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const autocadAlternatives: AlternativesGuide = {
   slug: "autocad",
-  lead: "If you switch from AutoCAD, **can you send an edited drawing back** with its dimensions, units and sheet layouts intact?",
+  lead: "**You can hatch a panel, keep its holes clear, and edit it later in CADCraft.** The web edition still needs DXF, not DWG.",
+  quickTake:
+    "**AutoCAD** for editable DWG and sheet sets across files. **CADCraft** for solo DXF plans. **LibreCAD** for a free sheet that reuses symbols.",
   overview:
     "CADCraft’s web edition can’t open DWGs or attach linked drawings, though its documentation says the desktop app can do both. On Linux, LibreCAD and QCAD Community couldn’t open the DWGs we tried, and both lost sheet content when we saved a DXF.",
   original: {

@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:dropbox:lead": {
-      "h": "cd1703bacba7",
-      "t": "**Kann eine kostenlose App Dropbox ersetzen, ohne dass Sie Ihre Freigabelinks und Ihre Online-Kopie verlieren?** Mit Syncthing übertragen Ihre Computer Dateien direkt untereinander. Beide müssen dafür gleichzeitig online sein."
+      "h": "15353d4b444c",
+      "t": "**Nextcloud bietet Dropbox-Links und eine Onlinekopie nur auf einem Server, den Sie betreiben oder mieten.** Syncthing bewahrt Kopien auf Ihren eigenen Rechnern, ohne zentrale Kopie."
+    },
+    "alt:dropbox:quickTake": {
+      "h": "e340312492e8",
+      "t": "**Dropbox**, wenn Kunden Ihre Links täglich öffnen. **Nextcloud** für diese Links plus Onlinekopie auf Ihrem Server. **Syncthing** für privaten Abgleich zwischen Ihren Rechnern."
     },
     "alt:dropbox:overview": {
       "h": "b6464aff823a",

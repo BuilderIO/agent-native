@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:todoist:lead": {
-      "h": "7201dfd56b5d",
-      "t": "輸入「每隔一個星期二打電話給大樓管理員」，Todoist 就會把它設成重複任務。Super Productivity 能幫您**把這通電話安排進忙碌的一天**嗎？還是您想在 Vikunja 和別人共用專案？"
+      "h": "1b769e0ac263",
+      "t": "**在核查的案例中，Super Productivity 只有在前面加 @ 時才懂 “every friday”。** Vikunja 不能設定第三個星期五重複。"
+    },
+    "alt:todoist:quickTake": {
+      "h": "f01187816b14",
+      "t": "按小時收費或圍著估時排一天選 **Super Productivity**。在自己伺服器共享專案用 **Vikunja**。已共享的手機清單留給 **Todoist**。"
     },
     "alt:todoist:overview": {
       "h": "97bf149e0019",

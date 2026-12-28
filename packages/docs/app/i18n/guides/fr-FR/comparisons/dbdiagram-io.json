@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:dbdiagram-io:lead": {
-      "h": "3c42387a46fb",
-      "t": "Si vous exportez un schéma depuis dbdiagram.io, **que deviennent les liens entre les tables** lorsque vous le modifiez puis le réimportez ?"
+      "h": "6e434b5d166a",
+      "t": "**Un seul renommage peut laisser un index pointant vers le mauvais nom dans drawDB.** Le fichier enregistré peut garder l’ancien nom."
+    },
+    "alt:dbdiagram-io:quickTake": {
+      "h": "ecb7c718a933",
+      "t": "**dbdiagram.io** pour petites équipes, VS Code et publication. **drawDB** pour taper seul avec SQL gratuit. **ChartDB** pour des flux SQL en entrée et sortie."
     },
     "alt:dbdiagram-io:overview": {
       "h": "6e973454ad56",

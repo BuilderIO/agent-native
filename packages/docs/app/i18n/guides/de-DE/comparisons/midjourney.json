@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:midjourney:lead": {
-      "h": "85cbabe54dd0",
-      "t": "Wie sorgen Sie dafür, dass **eine Illustrationsreihe einheitlich aussieht**, wenn Sie Midjourney verlassen und die Bilder auf Ihrem eigenen Computer erstellen?"
+      "h": "86482d1e55d2",
+      "t": "**Ein ComfyUI-PNG kann seinen Graphen ohne sein Modell wiederherstellen, aber zum Ausführen brauchen Sie dieses Modell weiterhin.** Ohne eingebetteten Text laden dieselben Pixel nur als Bild."
+    },
+    "alt:midjourney:quickTake": {
+      "h": "4c49e0d0fdeb",
+      "t": "**Midjourney** für schnelle Cover-Ideen aus einem Satz. **InvokeAI** zum Nachbearbeiten einzelner Bereiche. **ComfyUI** zum erneuten Ausführen gespeicherter Schritte für einen Katalog."
     },
     "alt:midjourney:overview": {
       "h": "477e8489253a",

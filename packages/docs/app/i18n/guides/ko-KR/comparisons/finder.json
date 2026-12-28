@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:finder:lead": {
-      "h": "b40ae3195ba9",
-      "t": "Finder에서 폴더 간 파일을 정리하려면 탭을 전환하거나 창 두 개를 나란히 배치해야 합니다. **Finder의 Mac 연동 기능을 포기하지 않고 듀얼 창 파일 관리자로 더 빠르게 작업할 수 있을까요?**"
+      "h": "fd397e1717d6",
+      "t": "**muCommander는 폴더 비교에서 더 새롭거나 한쪽에만 있는 파일을 표시했습니다.** 날짜가 같은 콘텐츠 변경은 표시되지 않았습니다."
+    },
+    "alt:finder:quickTake": {
+      "h": "587f2ac2eeb6",
+      "t": "**Finder**는 iCloud, AirDrop, macOS 26 이전 Mac용. **RustyFiles**는 나란히 두 폴더를 정리할 때. **muCommander**는 하루종일 파일을 옮기고 서버에 연결할 때."
     },
     "alt:finder:overview": {
       "h": "3de42817d03a",

@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:illustrator:lead": {
-      "h": "30ae968c7eb5",
-      "t": "무료 드로잉 앱으로 바꾸면 Illustrator에서 로고를 열었을 때 클라이언트가 **글자를 계속 편집할 수 있나요**?"
+      "h": "f6c0df833188",
+      "t": "**VectorCraft에서는 Illustrator 그림 속 오두막을 옮길 수 있었지만 브러시 하나가 빠졌습니다.** 다음 납품은 완성된 그래픽입니까, 아니면 다른 사람이 편집해야 하는 파일입니까?"
+    },
+    "alt:illustrator:quickTake": {
+      "h": "ce17ea166f3a",
+      "t": "PDF로 납품할 로고에는 **VectorCraft**, 여러 페이지 SVG 프로젝트에는 **Inkscape**, 빠른 아이콘 복구에는 **SVG-Edit**를 고르세요. 편집 가능한 .ai 전달에는 **Illustrator**를 유지하세요."
     },
     "alt:illustrator:overview": {
       "h": "571a445493c8",

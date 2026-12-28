@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:loom:lead": {
-      "h": "8b897ec094b7",
-      "t": "Loom le hace pagar para recortar un vídeo. **¿Podría cambiarse a una grabadora gratuita y seguir usándola para el trabajo, con sus grabaciones antiguas en un mismo sitio?**"
+      "h": "c2820b1433d8",
+      "t": "**Clips crea el MP4 en el navegador, así que las ediciones largas pueden quedarse sin memoria.** Cap exporta hasta 4K en su plan gratuito."
+    },
+    "alt:loom:quickTake": {
+      "h": "e9beeaeab918",
+      "t": "Elige **Loom** para grabar con el teléfono y videos alojados. Graba y pule en local con **Cap**. Cambia a **Agent-Native Clips** para evitar el límite gratuito de 25 videos de Loom y el recorte de pago."
     },
     "alt:loom:overview": {
       "h": "e20ccfd55e33",

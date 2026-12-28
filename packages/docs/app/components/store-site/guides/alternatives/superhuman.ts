@@ -11,7 +11,9 @@ export const superhumanAlternatives: AlternativesGuide = {
       text: "Thunderbird clip: our recording of an invented Orders folder - no real messages.",
     },
   ],
-  lead: "Superhuman lets you split your inbox and work through it from the keyboard. **How much of that routine can you keep for free, on your computer or in the browser?**",
+  lead: "**Superhuman is the client, not the mailbox.** Gmail or Microsoft 365 still holds your mail, and accounts stay separate. You pay for keyboard speed.",
+  quickTake:
+    "**Superhuman** clears mail by keyboard for $30/mo, mailbox separate. **Thunderbird** is free offline, with Unified Folders. **Agent-Native Mail** beside Gmail adds browser split tabs and snooze.",
   overview:
     "Thunderbird is the free desktop inbox, for Gmail and Microsoft 365 alike. Agent-Native Mail is the lighter web option for Gmail and still in alpha.\n\nIf you rely on Superhuman’s read receipts or keyboard routine, check those first.",
   original: {

@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:cursor:lead": {
-      "h": "3bb459f5c5c2",
-      "t": "अगर आप Cursor छोड़ते हैं, तो **क्या आप अपने कोडिंग एजेंट और रोज़ इस्तेमाल होने वाले शॉर्टकट बनाए रख सकते हैं?** यहाँ VS Code (OSS) और Zed मुफ़्त एडिटर हैं, और आपके एक्सटेंशन और सेटिंग इनमें से किसी एक में काम करने चाहिए।"
+      "h": "fc9bed939a06",
+      "t": "**Edit reject करना checkpoint restore करना नहीं है।** Cursor बड़े बदलावों से पहले checkpoints सेव करता है। Zed बिना checkpoint lists के agent edits reject करता है।"
+    },
+    "alt:cursor:quickTake": {
+      "h": "1be335c8dfd5",
+      "t": "**Cursor** यदि Tab, editable plans या checkpoints रोज़ मायने रखते हैं। **Zed** पहले यदि आप मुख्यतः Claude Code या Codex लाते हैं। **VS Code (OSS)** यदि familiar layout और आपके Open VSX extensions फिट हों।"
     },
     "alt:cursor:overview": {
       "h": "53955bbbc502",

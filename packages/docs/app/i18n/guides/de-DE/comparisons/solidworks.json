@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:solidworks:lead": {
-      "h": "a467593a1dcc",
-      "t": "Mit SolidCraft und FreeCAD können Sie beide kostenlos Bauteile konstruieren. **Was passt zu Ihrer Werkstatt**, wenn Sie eine SOLIDWORKS-Baugruppe überarbeiten, einen Prototyp drucken oder das fertige Teil bearbeiten möchten?"
+      "h": "4706ffbb17be",
+      "t": "**Eine Tabellenänderung kann FreeCAD Teile neu skalieren und eine abgerundete Kante brechen.** Andere Größen bleiben vielleicht, diese Kante verliert ihren Bezug."
+    },
+    "alt:solidworks:quickTake": {
+      "h": "5d4014f856e7",
+      "t": "**SOLIDWORKS**, wenn Lieferanten Skizzen und Verbindungen bearbeiten. **SolidCraft** für Browserteile zum selbst Drucken. **FreeCAD**, wenn Zeichnungen und CNC Planung dazukommen."
     },
     "alt:solidworks:overview": {
       "h": "05d770bbc905",

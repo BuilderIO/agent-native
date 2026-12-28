@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:typora:lead": {
-      "h": "517eab8edd61",
-      "t": "Typora zeigt Ihnen Ihr Markdown schon während des Schreibens als fertige Seite. Bieten MarkText oder Zettlr dieselbe Ansicht kostenlos und **lassen beim Bearbeiten den Rest Ihrer Datei unverändert**?"
+      "h": "598d863bf7c6",
+      "t": "**Das Speichern nach einer Titeländerung in MarkText löschte Extra-Zellen in einer Zeile mit mehr Pipes als ihre Kopfzeile.** Rückgängig stellte sie nicht wieder her."
+    },
+    "alt:typora:quickTake": {
+      "h": "b42bc68b67c9",
+      "t": "**Typora** wenn gekauft und geliebt. **MarkText** für dieselbe Live-Seite kostenlos, Kopien zuerst bei Extra-Pipe-Zeilen. **Zettlr** für Abschlussarbeiten, Bücher und zitierte Arbeit."
     },
     "alt:typora:overview": {
       "h": "bf756f41941d",

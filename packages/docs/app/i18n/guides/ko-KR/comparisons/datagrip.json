@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:datagrip:lead": {
-      "h": "e547ed50c00f",
-      "t": "열 이름을 바꾸기 전에 DataGrip에서 해당 열을 사용하는 쿼리를 보여줍니다. **무료 대체 앱도 변경하기 전에 같은 쿼리를 표시해 주나요**?"
+      "h": "d212b67c846a",
+      "t": "**헤더 필터는 로드되지 않은 행을 놓칠 수 있습니다.** DataGrip 셀의 Filter by 메뉴는 SQL 없이 전체 테이블을 필터할 수 있습니다."
+    },
+    "alt:datagrip:quickTake": {
+      "h": "c75854417927",
+      "t": "**DataGrip**은 복잡한 SQL, 이름 바꾸기 미리보기, 스키마 스크립트, Git용입니다. **DBeaver**는 하나의 무료 앱으로 다양한 데이터베이스용입니다. **DbGate**는 무료 MongoDB와 간단한 CSV/JSON 내보내기용입니다."
     },
     "alt:datagrip:overview": {
       "h": "402a820c396f",

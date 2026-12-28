@@ -8,7 +8,9 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const todoistAlternatives: AlternativesGuide = {
   slug: "todoist",
-  lead: "Type “call the framer every other Tuesday” and Todoist turns it into a repeating task. Can Super Productivity help you **fit that call into a busy day**, or would you rather share the project with someone in Vikunja?",
+  lead: "**A missing @ can turn a recurring task into a one-off.** Super Productivity recognized “@every friday” in our example. Vikunja couldn’t schedule every third Friday of the month.",
+  quickTake:
+    "Choose **Super Productivity** to bill by the hour and plan around estimates. Use **Vikunja** for shared projects on your own server. Keep **Todoist** for phone-first lists already shared.",
   overview:
     "Super Productivity adds a timer and a plan for each day, and keeps your tasks on your own devices. Vikunja supports shared projects with other people.\n\nBoth offer Todoist importers, though we haven’t moved a real account, and our small Vikunja CSV check dropped a repeating date without warning.",
   original: {

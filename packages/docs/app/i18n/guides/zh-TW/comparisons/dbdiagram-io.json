@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:dbdiagram-io:lead": {
-      "h": "3c42387a46fb",
-      "t": "如果您把設計移出 dbdiagram.io，編輯後再匯回，**資料表之間的連結會怎麼變化**？"
+      "h": "6e434b5d166a",
+      "t": "**一次重新命名就可能讓 drawDB 中的索引指向錯誤名稱。** 儲存的檔案可能還帶著舊名稱。"
+    },
+    "alt:dbdiagram-io:quickTake": {
+      "h": "ecb7c718a933",
+      "t": "小團隊、VS Code 與發布用 **dbdiagram.io**。免費 SQL 單人輸入用 **drawDB**。SQL 進、SQL 出的工作流程用 **ChartDB**。"
     },
     "alt:dbdiagram-io:overview": {
       "h": "6e973454ad56",

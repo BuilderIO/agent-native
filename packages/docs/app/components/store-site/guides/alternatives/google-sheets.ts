@@ -17,7 +17,9 @@ export const googleSheetsAlternatives: AlternativesGuide = {
       text: "LibreOffice Calc pivot picture: our test workbook pivot table in Calc, December 2026, cropped to the Calc window from a larger screenshot.",
     },
   ],
-  lead: "Your team shares a budget that pulls prices from another spreadsheet. If you move it off Google Sheets, **will the numbers still update for everyone**?",
+  lead: "**A Sheets download left QUERY stale in GridCraft, with no warning.** SUM updated after an edit.",
+  quickTake:
+    "**Google Sheets** for shared links, permissions and IMPORTRANGE budgets. **LibreOffice Calc** for a private Excel file you own. **GridCraft** for a familiar private sheet, totals checked.",
   overview:
     "GridCraft suits spreadsheets only you use, kept as Excel files on your computer. **Univer Sheets is for developers who want a spreadsheet inside their own app.** LibreOffice Calc is the free spreadsheet in the LibreOffice suite, for Excel files you keep yourself.",
   original: {

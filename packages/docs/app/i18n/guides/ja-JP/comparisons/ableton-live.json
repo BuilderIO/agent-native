@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:ableton-live:lead": {
-      "h": "52e276982599",
-      "t": "Ableton Live から乗り換えても、**プラグインやボーカルの録音、クリップを使った曲作りの方法をそのまま使えますか？** openDAW と Helio は無料で、それぞれ独自の作曲方法があります。"
+      "h": "1e6a04be9aa6",
+      "t": "ループに合わせて歌うなら、ブラウザで openDAW を開くと、インストール版にない録音ボタンが使えます。"
+    },
+    "alt:ableton-live:quickTake": {
+      "h": "751c58031a70",
+      "t": "**openDAW** はブラウザでのループスケッチや授業に。**Helio** はスマホでメロディを始めます。**Ableton Live** はボーカルのコンピングと VST 用に残ります。"
     },
     "alt:ableton-live:overview": {
       "h": "b7d362996d65",

@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:lightroom:lead": {
-      "h": "00aa2c6d1e5d",
-      "t": "Lightroomから写真を移すと、**何年分もの評価や編集内容**はどうなるのでしょうか？"
+      "h": "ead830526870",
+      "t": "**Lightroom ClassicはRAW写真のバッチを、darktableの約半分の時間で書き出しました。** しかしdarktableはバッチ全体を最も速く明るくしました。撮影ではどちらの待ち時間が重要ですか？"
+    },
+    "alt:lightroom:quickTake": {
+      "h": "4ca152c7ee48",
+      "t": "サブスクリプションなしのバッチ編集には**darktable**を選びます。クライアントがJPEGを待っている場合や既存カタログが必要な場合は**Lightroom Classic**を残します。"
     },
     "alt:lightroom:overview": {
       "h": "95f5093eb22b",

@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:midjourney:lead": {
-      "h": "85cbabe54dd0",
-      "t": "如果不再使用 Midjourney，改为在自己的电脑上生成图片，**怎样才能让一系列插画风格保持一致**？"
+      "h": "86482d1e55d2",
+      "t": "**ComfyUI 的 PNG 能在没有模型时恢复其图，但运行仍需要那个模型。** 去掉嵌入文本，同一像素只按图片加载。"
+    },
+    "alt:midjourney:quickTake": {
+      "h": "4c49e0d0fdeb",
+      "t": "**Midjourney** 用一句话快速出封面想法。**InvokeAI** 一次修一处。**ComfyUI** 对整个目录重跑保存的步骤。"
     },
     "alt:midjourney:overview": {
       "h": "477e8489253a",

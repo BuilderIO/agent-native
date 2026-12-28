@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:arc:lead": {
-      "h": "54dd603d7d6f",
-      "t": "Arc n’ouvre plus les sites web sur Mac ou PC Windows, mais vous avez peut-être des années d’onglets sur votre ordinateur. **Zen ou Brave peuvent-ils vous permettre de retrouver vos habitudes ?**"
+      "h": "835957ecad5a",
+      "t": "**Les onglets Arc non épinglés ne deviendront pas des onglets Zen.** Espaces et onglets épinglés s'importent, tandis que la liste de liens d'Arc n'est que des adresses exportées à reconstruire, sans mots de passe."
+    },
+    "alt:arc:quickTake": {
+      "h": "ee3940986102",
+      "t": "**Zen** pour espaces, onglets épinglés et aperçus de liens Arc. **Brave** pour extensions Chrome et app mobile, groupes reconstruits. Gardez **Arc** jusqu'à vérifier les connexions."
     },
     "alt:arc:overview": {
       "h": "a3e0034bd980",

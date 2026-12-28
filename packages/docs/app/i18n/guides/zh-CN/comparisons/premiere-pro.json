@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:premiere-pro:lead": {
-      "h": "9441d530a01b",
-      "t": "**不重做已经开始的剪辑，也能离开 Premiere Pro 吗？** Kdenlive、FilmCraft 和 Shotcut 都是免费的，但客户可能仍会要求 Premiere 项目文件，或发给您 After Effects 图形素材。"
+      "h": "5c7e9180ddfe",
+      "t": "Kdenlive 让我们编辑轻量副本，却仍能导出只有 4K 原片才能显示的细条纹。我们在 Mac 上的诀窍是选择 x264。"
+    },
+    "alt:premiere-pro:quickTake": {
+      "h": "b4ec78d91969",
+      "t": "**Premiere Pro** 留给客户需要可编辑项目时。**Kdenlive** 为你亲自完成的访谈调色。**Shotcut** 交付成品视频，而非可编辑交接。"
     },
     "alt:premiere-pro:overview": {
       "h": "619baea61f35",

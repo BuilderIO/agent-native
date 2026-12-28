@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:apple-notes:lead": {
-      "h": "72923c56e3b6",
-      "t": "Apple Notes에는 수년간의 스캔본, 스케치, 공유 목록이 쌓여 있을 수 있습니다. 내가 관리하는 무료 노트 앱으로 옮기면 **무엇을 가져갈 수 있을까요**?"
+      "h": "c97fc4b5459c",
+      "t": "**Apple Notes에서 스캔한 영수증 안의 가게 이름을 검색할 수 있습니다.** Markdown 내보내기는 여전히 노트 하나씩 진행됩니다."
+    },
+    "alt:apple-notes:quickTake": {
+      "h": "75b2d02d8ea2",
+      "t": "**Apple Notes**는 가족 목록, 스캔, 녹음, 손글씨에. **Memos**는 직접 호스팅하는 서버의 태그 짧은 노트에. **AFFiNE**는 화이트보드 옆 노트에."
     },
     "alt:apple-notes:overview": {
       "h": "c8baa866ae29",

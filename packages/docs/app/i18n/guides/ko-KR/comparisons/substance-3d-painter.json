@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:substance-3d-painter:lead": {
-      "h": "38c1a784c02d",
-      "t": "새 소품을 그려 보는 것도 Painter 대안을 사용해 보는 방법입니다. 레이어와 마스크를 그대로 유지하면서 **기존 프로젝트도 이어서 작업할 수 있나요**?"
+      "h": "038db9630c6f",
+      "t": "**Material Maker에서는 경고 없이 빈 맵 위에 페인팅하게 될 수 있습니다.** 먼저 베이크를 확인하세요."
+    },
+    "alt:substance-3d-painter:quickTake": {
+      "h": "8965dcce6631",
+      "t": "SPP 프로젝트와 팀 공유에는 **Substance 3D Painter**. 새 소품에서 익숙한 **TextureCraft**. 구독 없이 직접 페인팅하려면 **ArmorPaint**."
     },
     "alt:substance-3d-painter:overview": {
       "h": "c40d2ce5a2cf",

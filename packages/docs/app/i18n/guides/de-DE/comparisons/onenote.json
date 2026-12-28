@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:onenote:lead": {
-      "h": "c022baf2d02f",
-      "t": "Eine Unterstreichung auf einer Vorlesungsfolie kann auf ein einzelnes Wort hinweisen. Wenn Sie Ihre OneNote-Notizbücher in eine andere App verschieben, **bleiben Ihre Stiftmarkierungen an Ort und Stelle**?"
+      "h": "56350daa5cac",
+      "t": "**In dem einen umgewandelten Notizbuch, das wir öffneten, saßen Unterstriche und Markierungen in NoteCraft etwa zwei Zeilen über ihren Wörtern.**"
+    },
+    "alt:onenote:quickTake": {
+      "h": "6420455236b0",
+      "t": "**NoteCraft** um alte Notizbücher in Ordnern zu öffnen, die du sichern kannst. **Microsoft OneNote** für gemeinsame Notizbücher und Stiftmarkierungen an Ort und Stelle. **AFFiNE** für Schreiben plus Skizzieren von Grund auf."
     },
     "alt:onenote:overview": {
       "h": "71766fd668ce",

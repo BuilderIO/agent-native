@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:solidworks:lead": {
-      "h": "a467593a1dcc",
-      "t": "SolidCraft와 FreeCAD는 모두 무료로 부품을 설계할 수 있습니다. SOLIDWORKS 어셈블리를 수정하거나, 시제품을 출력하거나, 최종 부품을 가공해야 할 때 **어떤 프로그램이 작업장에 더 잘 맞을까요?**"
+      "h": "4706ffbb17be",
+      "t": "**스프레드시트 변경 한 번으로 FreeCAD 부품을 리사이즈하고 둥근 모서리를 깨뜨릴 수 있습니다.** 다른 크기는 살아남아도 그 모서리는 참조를 잃을 수 있습니다."
+    },
+    "alt:solidworks:quickTake": {
+      "h": "5d4014f856e7",
+      "t": "공급업체가 스케치와 결합을 편집한다면 **SOLIDWORKS**. 직접 출력할 브라우저 부품을 만든다면 **SolidCraft**. 도면과 CNC 계획이 함께 필요하다면 **FreeCAD**."
     },
     "alt:solidworks:overview": {
       "h": "05d770bbc905",

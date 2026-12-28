@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:substance-3d-designer:lead": {
-      "h": "08de06e3a946",
-      "t": "Se você substituir o Substance 3D Designer, **um colega ainda poderá ajustar seu material no Painter** usando os controles deslizantes que você criou?"
+      "h": "c2225925ee64",
+      "t": "**O MaterialCraft mudou o tamanho de exportação em cópias devolvidas ao Designer.** Ninguém pediu essa mudança, então compare as exportações antes de entregar."
+    },
+    "alt:substance-3d-designer:quickTake": {
+      "h": "c90ff0798bea",
+      "t": "**Substance 3D Designer** mantém os controles SBSAR funcionando no Painter. **MaterialCraft** parece familiar e entrega imagens finais. **Material Maker** cria seus materiais para jogos."
     },
     "alt:substance-3d-designer:overview": {
       "h": "a5666d730b5e",

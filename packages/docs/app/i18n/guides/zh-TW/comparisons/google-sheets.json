@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:google-sheets:lead": {
-      "h": "bf543fae3f5d",
-      "t": "團隊共用一份預算表，價格會從另一份試算表匯入。如果改用 Google 試算表以外的工具，**每個人看到的數字還會持續更新嗎**？"
+      "h": "df93cb9ec9a1",
+      "t": "**下載的 Sheets 副本讓 GridCraft 裡的 QUERY 停在舊結果，且沒有警告。** SUM 在編輯後更新了。"
+    },
+    "alt:google-sheets:quickTake": {
+      "h": "d053e61a5320",
+      "t": "**Google Sheets**，用於共享連結、權限和 IMPORTRANGE 預算。**LibreOffice Calc**，用於你自己的私有 Excel 檔案。**GridCraft**，用於熟悉的私有試算表，合計要核查。"
     },
     "alt:google-sheets:overview": {
       "h": "a2ccc71a5d70",

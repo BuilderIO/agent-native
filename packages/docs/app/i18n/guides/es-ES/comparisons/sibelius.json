@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:sibelius:lead": {
-      "h": "497d629c3612",
-      "t": "Sibelius es gratis hasta que su partitura necesita más de ocho pentagramas. Si se pasa a MuseScore Studio o LilyPond, **¿podrá abrir sus partituras antiguas y seguirán teniendo los músicos cambios de página que puedan manejar?**"
+      "h": "264d31ff0bd2",
+      "t": "**Conservar la partitura como texto editable de LilyPond cuesta reproducción fácil.** Escucharla necesita un reproductor separado y conversión."
+    },
+    "alt:sibelius:quickTake": {
+      "h": "f4d316c8a95d",
+      "t": "**MuseScore Studio** para enseñar y escribir gratis para más de ocho pentagramas. **LilyPond with Frescobaldi** favorece la página impresa sobre la reproducción fácil. **Sibelius** queda cuando los socios esperan sus archivos."
     },
     "alt:sibelius:overview": {
       "h": "a9d667f9ec6d",

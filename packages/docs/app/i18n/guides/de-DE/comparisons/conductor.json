@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:conductor:lead": {
-      "h": "863aa4df413e",
-      "t": "Conductor gibt jedem Coding-Agent eine eigene Kopie Ihres Projekts auf einem Mac. Wenn Sie zu einer kostenlosen Open-Source-Alternative wechseln, **können Sie den Ablauf mit einer Kopie pro Aufgabe beibehalten, ohne auf den Feinschliff zu verzichten?**"
+      "h": "735125865199",
+      "t": "**Deine neue Projektkopie kann ohne Setup starten.** Von Agenten erstellte Kopien in T3 Code überspringen Setup ohne Full access. Emdash nutzt Projekt-Setup-Skripte."
+    },
+    "alt:conductor:quickTake": {
+      "h": "07228f2425e5",
+      "t": "**Conductor** für Mac-Cloud-Agenten ohne eigenen Server. **T3 Code** für Windows, Linux, Android oder Multi-Repo-Aufgaben. **Emdash** für eine kostenlose plattformübergreifende Kopie pro Aufgabe."
     },
     "alt:conductor:overview": {
       "h": "d6b141391a9f",

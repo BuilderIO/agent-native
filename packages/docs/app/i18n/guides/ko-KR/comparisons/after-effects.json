@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:after-effects:lead": {
-      "h": "09ab72dff92e",
-      "t": "After Effects 구독을 취소하면 **기존 프로젝트를 계속 열고 작업에 필요한 플러그인을 사용할 수 있나요?** EffectCraft와 HyperFrames는 무료이며, 애니메이션을 만드는 방식은 서로 많이 다릅니다."
+      "h": "f3cf4d40a7a1",
+      "t": "**EffectCraft에서 애니메이션하기 전에 마무리 경로를 고르세요.** 명령줄에서는 투명 ProRes를 내보냈고 웹 H.264는 실패했습니다."
+    },
+    "alt:after-effects:quickTake": {
+      "h": "18a9ee04a175",
+      "t": "**EffectCraft**는 마감 없이 명령줄로 내 채널 제목을 만들 때. **HyperFrames**는 새 단어로 템플릿을 다시 만듭니다. **Adobe After Effects**는 고객 .aep 파일과 플러그인을 위해 남습니다."
     },
     "alt:after-effects:overview": {
       "h": "780c082899bc",

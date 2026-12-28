@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:gmail:lead": {
-      "h": "1df9b26adf12",
-      "t": "Gmail ordena las promociones y las novedades sociales en pestañas. **¿Te encaja mejor una app gratuita en tu ordenador o una bandeja de entrada más tranquila en el navegador?**"
+      "h": "84fd7153402e",
+      "t": "**Thunderbird te permite leer Gmail sin conexión y ver varias bandejas de entrada juntas.** Funciona en Android, pero en el iPhone necesitarás otra aplicación de correo."
+    },
+    "alt:gmail:quickTake": {
+      "h": "70d2516e3116",
+      "t": "**Thunderbird** mantiene Gmail de escritorio sin conexión en varias cuentas, gratis. **Agent-Native Mail** ofrece una bandeja web más ligera sobre el mismo Gmail. **Gmail** sigue encajando si pestañas y apps bastan."
     },
     "alt:gmail:overview": {
       "h": "ae0f644a424d",

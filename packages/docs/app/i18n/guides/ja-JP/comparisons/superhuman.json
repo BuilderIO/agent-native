@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:superhuman:lead": {
-      "h": "284c73ca7bec",
-      "t": "Superhuman では受信トレイを分割して、キーボードから処理できます。**その流れを、コンピューター上やブラウザーで無料でどこまで続けられるでしょうか？**"
+      "h": "b3d919e3a506",
+      "t": "**Superhuman はクライアントであり、メールボックスではありません。** メールは Gmail か Microsoft 365 が持ち、アカウントは分離したままです。支払うのはキーボードの速さです。"
+    },
+    "alt:superhuman:quickTake": {
+      "h": "24ef9dd4c6b7",
+      "t": "**Superhuman** は月30ドルでキーボードで空にし、メールボックスは別料金です。**Thunderbird** は無料オフラインで、Unified Folders 付きです。**Agent-Native Mail** は Gmail の横でブラウザの分割タブとスヌーズを加えます。"
     },
     "alt:superhuman:overview": {
       "h": "7bedda53f455",

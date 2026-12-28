@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:tinypng:lead": {
-      "h": "3955039c6759",
-      "t": "你能用别的工具替代 TinyPNG，仍然**批量压缩整组产品照片**吗？还是必须逐张调整画质？"
+      "h": "f1c5020c8098",
+      "t": "**最快的压缩工具给出了最大的 JPEG。** MAZANOKE 先完成，而在我们使用的设置下 TinyPNG 最省空间。"
+    },
+    "alt:tinypng:quickTake": {
+      "h": "9cb19848d29d",
+      "t": "私人照片文件夹选 **MAZANOKE**，想看一张图能丢多少细节选 **Squoosh**，想自动压缩 WordPress 上传选 **TinyPNG**。"
     },
     "alt:tinypng:overview": {
       "h": "a9387df443bc",

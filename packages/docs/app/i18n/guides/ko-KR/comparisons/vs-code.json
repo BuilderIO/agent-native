@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:vs-code:lead": {
-      "h": "edd26617af46",
-      "t": "**무료 편집기로 손에 익은 사용법을 바꾸지 않고 VS Code를 대체할 수 있을까요?** 확장 프로그램과 단축키, 설정을 모두 그대로 가져갈 수 있어야 합니다."
+      "h": "0c4235811c59",
+      "t": "**충돌에서는 버전 중 선택해야 합니다.** VS Code와 VS Code (OSS)는 결과 위에 둘 다 표시합니다. Zed는 파일에 표시합니다. Cursor는 에이전트를 사용할 수 있습니다."
+    },
+    "alt:vs-code:quickTake": {
+      "h": "4580a0a2b877",
+      "t": "**VS Code**는 카탈로그 규모, Copilot, Live Share, 노트북용입니다. **VS Code (OSS)**는 내장 Copilot 없는 Open VSX 에이전트용입니다. **Zed**는 속도, Vim, 실시간 협업용입니다."
     },
     "alt:vs-code:overview": {
       "h": "27fa375708e3",

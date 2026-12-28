@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:illustrator:lead": {
-      "h": "30ae968c7eb5",
-      "t": "إذا انتقلت إلى تطبيق رسم مجاني، **فهل سيظل بإمكان العميل تعديل الحروف** عند فتح شعارك في Illustrator؟"
+      "h": "f6c0df833188",
+      "t": "**سمح VectorCraft بنقل كوخ في رسم Illustrator، لكنه أغفل فرشاة.** هل تسليمك التالي رسم منته أم ملف يجب أن يحرّره شخص آخر؟"
+    },
+    "alt:illustrator:quickTake": {
+      "h": "ce17ea166f3a",
+      "t": "اختر **VectorCraft** لشعار ستسلّمه بصيغة PDF، و**Inkscape** لمشروع SVG متعدد الصفحات و**SVG-Edit** لإصلاح أيقونة سريع. احتفظ بـ **Illustrator** لتسليمات .ai قابلة للتحرير."
     },
     "alt:illustrator:overview": {
       "h": "571a445493c8",

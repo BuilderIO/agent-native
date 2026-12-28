@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:word:lead": {
-      "h": "9cb228a06d17",
-      "t": "同僚から、契約書の12ページにある条項を確認してほしいと頼まれました。Wordの無料代替アプリで開いても、**お互いに12ページが同じ内容を指していますか**？"
+      "h": "7494ef3427ce",
+      "t": "**LibreOffice Writer で編集し、Word で開き直す：1つの文書で脚注が1ではなく8から始まりました。**"
+    },
+    "alt:word:quickTake": {
+      "h": "541bd5aec840",
+      "t": "**Microsoft Word** は、他人が毎日編集する場合、マクロを使う場合、正確な改ページが重要な場合に。**LibreOffice Writer** は一人での長い作業に。**ONLYOFFICE** は接続したサービスでの共有草稿に。"
     },
     "alt:word:overview": {
       "h": "3c75a63f6897",

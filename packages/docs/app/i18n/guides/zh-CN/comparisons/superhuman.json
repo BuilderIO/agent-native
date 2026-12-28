@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:superhuman:lead": {
-      "h": "284c73ca7bec",
-      "t": "Superhuman 让你分开收件箱，用键盘处理完它。**这套习惯里多少能免费保留，在电脑上或浏览器里？**"
+      "h": "b3d919e3a506",
+      "t": "**Superhuman 是客户端，不是邮箱。** Gmail 或 Microsoft 365 仍存放你的邮件，账户保持分离。你付的是键盘速度。"
+    },
+    "alt:superhuman:quickTake": {
+      "h": "24ef9dd4c6b7",
+      "t": "**Superhuman** 用键盘清空，30 美元/月，邮箱另计。**Thunderbird** 免费离线，带 Unified Folders。**Agent-Native Mail** 在 Gmail 旁增加浏览器拆分标签和延期。"
     },
     "alt:superhuman:overview": {
       "h": "7bedda53f455",

@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:lucidchart:lead": {
-      "h": "3d48a82eea24",
-      "t": "Seu cliente quer continuar editando um diagrama que você criou no Lucidchart. **É possível levá-lo para um editor gratuito** sem refazer tudo?"
+      "h": "31f2d0f03c1b",
+      "t": "**Sua migração do Lucidchart pode depender só da versão do arquivo no draw.io.** O VSDX moderno abre, o VDX antigo não."
+    },
+    "alt:lucidchart:quickTake": {
+      "h": "1c67f16d1edd",
+      "t": "**Lucidchart** para diagramas formais de equipe e troca Visio. **draw.io** para modelos formais polidos. **Excalidraw** para esboços ao vivo, até a partir de texto Mermaid."
     },
     "alt:lucidchart:overview": {
       "h": "72f5856618fb",

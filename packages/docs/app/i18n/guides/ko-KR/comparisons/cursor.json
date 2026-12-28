@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:cursor:lead": {
-      "h": "3bb459f5c5c2",
-      "t": "Cursor를 떠나더라도 **코딩 에이전트와 매일 사용하는 단축키를 그대로 쓸 수 있을까요?** 여기서 무료 편집기는 VS Code (OSS)와 Zed이며, 확장 프로그램과 설정도 둘 중 하나에서 작동해야 합니다."
+      "h": "fc9bed939a06",
+      "t": "**편집 거부와 체크포인트 복원은 다릅니다.** Cursor는 큰 변경 전에 체크포인트를 저장합니다. Zed는 체크포인트 목록 없이 에이전트 편집을 거부합니다."
+    },
+    "alt:cursor:quickTake": {
+      "h": "1be335c8dfd5",
+      "t": "**Cursor**는 Tab, 수정 가능한 계획, 체크포인트가 매일 중요한 경우입니다. **Zed**를 먼저 시도하세요. 주로 Claude Code나 Codex를 가져오는 경우입니다. **VS Code (OSS)**는 익숙한 레이아웃과 Open VSX 확장 기능이 맞는 경우입니다."
     },
     "alt:cursor:overview": {
       "h": "53955bbbc502",

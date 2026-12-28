@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:finder:lead": {
-      "h": "b40ae3195ba9",
-      "t": "在 Finder 中整理資料夾時，得切換分頁或把兩個視窗並排。**雙窗格檔案管理程式能不能讓操作更快，同時保有 Finder 與 Mac 的整合？**"
+      "h": "fd397e1717d6",
+      "t": "**muCommander 在資料夾比較中標記更新或單邊檔案。** 日期相同的內容變更未被標記。"
+    },
+    "alt:finder:quickTake": {
+      "h": "587f2ac2eeb6",
+      "t": "**Finder** 用 iCloud、AirDrop 和早於 macOS 26 的 Mac。**RustyFiles** 並排整理兩個資料夾。**muCommander** 全天搬檔案和連伺服器。"
     },
     "alt:finder:overview": {
       "h": "3de42817d03a",

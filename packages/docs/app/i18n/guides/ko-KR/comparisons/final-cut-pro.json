@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:final-cut-pro:lead": {
-      "h": "59f3bfd2973d",
-      "t": "Final Cut Pro는 영화를 재배치할 때 샷과 제목, 음악을 함께 유지해 줍니다. Kdenlive, FilmCraft, Shotcut은 무료지만, **그렇게 만든 프로젝트를 두고 다른 편집기로 옮기면 어떻게 될까요?**"
+      "h": "edc0ced04cba",
+      "t": "**자막은 타임라인이 아니라 SRT 파일로 FilmCraft에 가져오세요.** 저희 자막은 편집 가능하게 돌아와 새 SRT로 저장됐습니다."
+    },
+    "alt:final-cut-pro:quickTake": {
+      "h": "148e3476681a",
+      "t": "**Kdenlive**는 Windows나 Linux에서 멀티캠을 자릅니다. **Shotcut**은 단일 카메라와 자막에 맞습니다. **Final Cut Pro**는 라이브러리와 연결 클립을 위해 남습니다."
     },
     "alt:final-cut-pro:overview": {
       "h": "1cf378ff4f20",

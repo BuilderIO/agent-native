@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:cursor:lead": {
-      "h": "3bb459f5c5c2",
-      "t": "如果您离开 Cursor，**还能继续使用您的编程智能体和每天都在用的快捷键吗？** 这里免费的编辑器有 VS Code (OSS) 和 Zed，您的扩展和设置需要能在其中一款编辑器中正常使用。"
+      "h": "fc9bed939a06",
+      "t": "**拒绝编辑不等于恢复检查点。** Cursor 在大的更改前保存检查点。Zed 拒绝代理编辑，但不保留检查点列表。"
+    },
+    "alt:cursor:quickTake": {
+      "h": "1be335c8dfd5",
+      "t": "**Cursor** 适合 Tab、可编辑计划或检查点每天都重要时。**Zed** 适合你主要使用 Claude Code 或 Codex 时先试。**VS Code (OSS)** 适合熟悉布局和你的 Open VSX 扩展都合适时。"
     },
     "alt:cursor:overview": {
       "h": "53955bbbc502",

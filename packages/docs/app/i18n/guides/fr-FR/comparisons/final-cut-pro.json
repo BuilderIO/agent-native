@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:final-cut-pro:lead": {
-      "h": "59f3bfd2973d",
-      "t": "Final Cut Pro garde un plan, son titre et sa musique ensemble quand vous réorganisez un film. Kdenlive, FilmCraft et Shotcut sont gratuits, mais **que deviennent les projets que vous avez créés de cette façon si vous changez d’outil ?**"
+      "h": "edc0ced04cba",
+      "t": "**Apportez les sous-titres à FilmCraft en fichier SRT, pas en timeline.** Les nôtres sont revenus modifiables et enregistrés en nouveau SRT."
+    },
+    "alt:final-cut-pro:quickTake": {
+      "h": "148e3476681a",
+      "t": "**Kdenlive** monte multicaméras sous Windows ou Linux. **Shotcut** convient à une caméra plus sous-titres. **Final Cut Pro** reste pour bibliothèques et clips liés."
     },
     "alt:final-cut-pro:overview": {
       "h": "1cf378ff4f20",

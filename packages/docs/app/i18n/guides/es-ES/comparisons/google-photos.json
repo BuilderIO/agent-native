@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:google-photos:lead": {
-      "h": "cc8c3d87aee8",
-      "t": "Trasladar años de fotos familiares fuera de Google Photos es solo el primer paso. **¿Quién se encargará de mantener las copias de seguridad**, y podrá todo el mundo seguir encontrando sus fotos favoritas?"
+      "h": "3ba78ac8e34d",
+      "t": "**La edición de Immich instalada desactiva la búsqueda por rostro y por motivo.** Ente ofrece ambas tras activar el reconocimiento."
+    },
+    "alt:google-photos:quickTake": {
+      "h": "210dcbe642f4",
+      "t": "**Google Photos** para copias familiares automáticas sin servidor propio. **Ente Photos** para copias cifradas alojadas. **Immich** para una biblioteca grande en tus discos."
     },
     "alt:google-photos:overview": {
       "h": "ea445216d57e",

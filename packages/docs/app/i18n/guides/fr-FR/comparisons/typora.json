@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:typora:lead": {
-      "h": "517eab8edd61",
-      "t": "Typora affiche votre Markdown comme une page terminée pendant que vous écrivez. MarkText ou Zettlr peuvent-ils vous offrir la même vue gratuitement et **laisser le reste de votre fichier intact lorsque vous le modifiez** ?"
+      "h": "598d863bf7c6",
+      "t": "**Enregistrer après un changement de titre dans MarkText a effacé des cellules en trop dans une ligne avec plus de | que son en-tête.** Annuler ne les a pas restaurées."
+    },
+    "alt:typora:quickTake": {
+      "h": "b42bc68b67c9",
+      "t": "**Typora** si acheté et aimé. **MarkText** pour la même page en direct gratuite, copies d'abord pour les lignes à | en trop. **Zettlr** pour thèses, livres et travaux cités."
     },
     "alt:typora:overview": {
       "h": "bf756f41941d",

@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:autocad:lead": {
-      "h": "3fd8c7739f15",
-      "t": "如果您從 AutoCAD 換過來，**能把編輯過的圖面傳回去，同時保留尺寸、單位和圖紙配置嗎？**"
+      "h": "abce945e8ea4",
+      "t": "**CADCraft 的填充保持孔洞暢通，並在已儲存的 DXF 中仍可編輯。** Web 版仍需要 DXF，而非 DWG。"
+    },
+    "alt:autocad:quickTake": {
+      "h": "fb6188fd7565",
+      "t": "需要可編輯 DWG 與跨檔案圖紙集時用 **AutoCAD**。單人 DXF 圖紙用 **CADCraft**。需要重複使用符號的免費單頁用 **LibreCAD**。"
     },
     "alt:autocad:overview": {
       "h": "d018850a2c08",

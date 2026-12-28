@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:acrobat:lead": {
-      "h": "a4cd65ea8bc8",
-      "t": "Acrobat 的免费替代品能否**彻底从 PDF 中删除客户姓名**，包括隐藏的图片描述中的姓名？"
+      "h": "9d6f45d96ef1",
+      "t": "**删除 PDF 页面可能把内容留在文件里。** 我们保存到 ONLYOFFICE 的每个副本都能恢复原文。你能安全交出的是什么？"
+    },
+    "alt:acrobat:quickTake": {
+      "h": "174b8d8a8146",
+      "t": "合并文档用 **PdfCraft**，改错别字用 **ONLYOFFICE**。敏感涂黑留给 **Acrobat**，分享前先检查保存的副本。"
     },
     "alt:acrobat:overview": {
       "h": "f805dd6a3bfd",

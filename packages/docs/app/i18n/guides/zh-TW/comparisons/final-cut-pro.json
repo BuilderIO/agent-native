@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:final-cut-pro:lead": {
-      "h": "59f3bfd2973d",
-      "t": "Final Cut Pro 會讓鏡頭、標題和音樂在你重新編排影片時保持在一起。Kdenlive、FilmCraft 和 Shotcut 都是免費的，但**如果你離開，這樣建立的專案會怎麼處理？**"
+      "h": "edc0ced04cba",
+      "t": "**把字幕以 SRT 檔案形式帶到 FilmCraft，而不是時間軸。** 我們的字幕回來時仍可編輯，並儲存為新的 SRT。"
+    },
+    "alt:final-cut-pro:quickTake": {
+      "h": "148e3476681a",
+      "t": "**Kdenlive** 在 Windows 或 Linux 上剪多機位。**Shotcut** 適合單機位加字幕。**Final Cut Pro** 留給資料庫和連接片段。"
     },
     "alt:final-cut-pro:overview": {
       "h": "1cf378ff4f20",

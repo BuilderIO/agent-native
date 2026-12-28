@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:conductor:lead": {
-      "h": "863aa4df413e",
-      "t": "Conductor 會在 Mac 上為每個編碼代理建立一份專案副本。如果改用免費的開放原始碼替代方案，**您能保留按任務分開處理的工作流程，同時維持精緻的使用體驗嗎？**"
+      "h": "735125865199",
+      "t": "**你的新專案副本可能未經設定就啟動。** 在 T3 Code 中，沒有 Full access 時，代理建立的副本會略過設定。Emdash 使用專案設定指令碼。"
+    },
+    "alt:conductor:quickTake": {
+      "h": "07228f2425e5",
+      "t": "**Conductor** 適合 Mac 上無需執行伺服器的雲端代理。**T3 Code** 適合 Windows、Linux、Android 或多儲存庫任務。**Emdash** 適合每個任務一份免費跨平台副本。"
     },
     "alt:conductor:overview": {
       "h": "d6b141391a9f",

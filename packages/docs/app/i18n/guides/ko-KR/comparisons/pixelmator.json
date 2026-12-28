@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:pixelmator:lead": {
-      "h": "ce96010c52a3",
-      "t": "무료 편집기로 다음 포스터를 만들거나 사진을 보정할 수 있습니다. **Pixelmator Pro에 이미 저장해 둔 프로젝트는 어떻게 될까요?**"
+      "h": "5ca7aa5b9f5e",
+      "t": "**두 무료 편집기 모두 사진을 왜곡할 수 있습니다. 어느 쪽도 Pixelmator Pro 프로젝트를 직접 열 수 없습니다.** 레이어를 바꾸러 얼마나 자주 돌아가야 합니까?"
+    },
+    "alt:pixelmator:quickTake": {
+      "h": "9f707ab76670",
+      "t": "Apple silicon Mac에서 빠른 다듬질에는 **Compositor**를 고르세요. Windows나 Linux에서도 작업한다면 **PhotoCraft**를 시도하세요. .pxd 아카이브를 위해서는 **Pixelmator Pro**를 유지하세요."
     },
     "alt:pixelmator:overview": {
       "h": "1bbcd6d89d08",

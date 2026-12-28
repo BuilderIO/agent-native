@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:outlook:lead": {
-      "h": "53a5b4d4851f",
-      "t": "**Pensando em deixar o Outlook: o Thunderbird ou o MailCraft dão conta do seu e-mail de trabalho e dos seus arquivos antigos do Outlook?** O Thunderbird é um app gratuito de e-mail e calendário para usar várias contas ao mesmo tempo. O MailCraft traz de volta as pastas, o painel de leitura e a faixa de opções do Outlook clássico."
+      "h": "52fc726b64d3",
+      "t": "**Seu arquivo .pst antigo pode ficar para trás na mudança.** O Thunderbird precisa do próprio Outlook no Windows para importá-lo, enquanto o e-mail do servidor vem sozinho."
+    },
+    "alt:outlook:quickTake": {
+      "h": "88b71f699f90",
+      "t": "**Outlook** serve quando reuniões e Quick Steps comandam seu dia. **Thunderbird** é grátis entre contas, com o e-mail organizado por você. **MailCraft** serve ao Outlook clássico, quando o TI permitir e o envio passar no teste."
     },
     "alt:outlook:overview": {
       "h": "2087a004f490",

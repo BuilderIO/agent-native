@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:audition:lead": {
-      "h": "000728fb6c0a",
-      "t": "**Könnten Sie Audition kündigen und trotzdem eine verrauschte Aufnahme retten?** Audacity und SoundCraft sind kostenlos, aber für Ihre alten Sessions, Plug-ins und Stapelverarbeitungsaufträge müssten Sie alle eine neue Lösung finden."
+      "h": "4662e6f8286e",
+      "t": "**Deine Mixpegel überleben SoundCrafts Export vielleicht nicht.** Unser Monoexport kam als leisere Stereodatei zurück."
+    },
+    "alt:audition:quickTake": {
+      "h": "f22cfaedca2b",
+      "t": "**Audacity** für Sprachbereinigung in Podcasts und Erzählungen. **SoundCraft** zum Mischen bereits sauberer Aufnahmen. **Adobe Audition** für schwierige Rettungen und OMF-Übergaben."
     },
     "alt:audition:overview": {
       "h": "d6bd6acf4af9",

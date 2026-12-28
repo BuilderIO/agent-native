@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:google-sheets:lead": {
-      "h": "bf543fae3f5d",
-      "t": "आपकी टीम ऐसा बजट साझा करती है जिसमें कीमतें किसी दूसरी स्प्रेडशीट से आती हैं। अगर आप इसे Google Sheets से बाहर ले जाएँ, तो **क्या सभी के लिए नंबर अपडेट होते रहेंगे**?"
+      "h": "df93cb9ec9a1",
+      "t": "**Sheets डाउनलोड ने GridCraft में QUERY को बिना चेतावनी पुराना रखा।** संपादन के बाद SUM अपडेट हुआ।"
+    },
+    "alt:google-sheets:quickTake": {
+      "h": "d053e61a5320",
+      "t": "**Google Sheets** साझा लिंक, अनुमति और IMPORTRANGE बजट के लिए। **LibreOffice Calc** आपकी निजी Excel फाइल के लिए। **GridCraft** परिचित निजी शीट के लिए, कुल जांचकर।"
     },
     "alt:google-sheets:overview": {
       "h": "a2ccc71a5d70",
