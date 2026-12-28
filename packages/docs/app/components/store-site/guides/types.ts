@@ -85,6 +85,8 @@ export type PerformanceText = {
   evidence: string;
   note?: string;
   shortLabels?: Record<string, string>;
+  /** The apps of the test drawn while the section is closed, if not the main one. */
+  chart?: string[];
 };
 
 /** An app we name beside the graded ones. It never gets a grade, a rank or a Get button. */

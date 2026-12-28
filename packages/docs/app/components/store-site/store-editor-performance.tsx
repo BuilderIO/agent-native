@@ -62,7 +62,6 @@ export function EditorPerformance({
     ...new Set(names.flatMap((name) => trial.detailNotes?.[name] ?? [])),
   ];
   // The short view leaves out tasks that measure something small, like a shortcut.
-  const graded = gradedTasks(names, trial, extras);
   const rowsFor = (t: Trial) => {
     const participants = t.runs.map((r) => r.app);
     return matchedTasks(participants, t).map((row) => ({
@@ -72,6 +71,27 @@ export function EditorPerformance({
   };
   const gradedExtras = separateTestExtras(trial, extras);
   const hasGradedExtras = gradedExtras.length > 0;
+  const charted =
+    gradedExtras.find(
+      (extra) =>
+        String(extra.runs.map((r) => r.app)) === String(text.chart ?? []),
+    ) ?? trial;
+  const chartNames = charted.runs.map((r) => r.app);
+  const graded = gradedTasks(
+    chartNames,
+    charted,
+    charted === trial ? extras : [],
+  );
+  const mainNotes =
+    !trial.apart &&
+    notes.map((note) => (
+      <p
+        key={note}
+        className="mt-0 mb-5 max-w-[68ch] text-sm text-[var(--b-text-secondary)]"
+      >
+        {note}
+      </p>
+    ));
   const methodLinks = new Map<string, Set<string>>();
   for (const extra of extras) {
     if (extra.source.split("#")[0] === trial.source) continue;
@@ -112,11 +132,11 @@ export function EditorPerformance({
         ))}
       </div>
       <ul className="m-0 mb-5 flex list-none flex-wrap gap-x-6 gap-y-2 p-0 text-sm">
-        {names.map((name) => (
+        {chartNames.map((name) => (
           <li key={name} className="flex items-center gap-2">
             <span
               aria-hidden
-              className={"size-3 rounded-sm " + timingColor(names, name)}
+              className={"size-3 rounded-sm " + timingColor(chartNames, name)}
             />
             <EditorLabel name={name} compact="inline" />
           </li>
@@ -125,15 +145,7 @@ export function EditorPerformance({
           {english ? copy.scale : t("guideSections.longerBarsFaster")}
         </li>
       </ul>
-      {!trial.apart &&
-        notes.map((note) => (
-          <p
-            key={note}
-            className="mt-0 mb-5 max-w-[68ch] text-sm text-[var(--b-text-secondary)]"
-          >
-            {note}
-          </p>
-        ))}
+      {charted === trial && mainNotes}
       <details className="group border-t border-[var(--b-border-subtle)]">
         <summary className="cursor-pointer list-none text-sm [&::-webkit-details-marker]:hidden">
           <span className="block pt-4 group-open:hidden" aria-hidden="true">
@@ -173,7 +185,7 @@ export function EditorPerformance({
                         <span
                           className={
                             "block h-full rounded-sm " +
-                            timingColor(names, row.names.at(i) ?? "")
+                            timingColor(chartNames, row.names.at(i) ?? "")
                           }
                           style={{
                             width: speedWidth(row.values, value),
@@ -214,6 +226,7 @@ export function EditorPerformance({
           showAll
           taskLabels={taskLabels}
         />
+        {charted !== trial && mainNotes}
         <div className="mt-5 max-w-[68ch] space-y-3 text-sm leading-relaxed text-[var(--b-text-secondary)]">
           <p>{text.scope}</p>
           {text.note && <p>{text.note}</p>}
