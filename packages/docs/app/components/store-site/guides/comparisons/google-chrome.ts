@@ -265,7 +265,7 @@ export const googleChrome: GuideData = {
     {
       name: "Zen",
       love: "**The way it separates tabs you keep from tabs you don’t.**",
-      miss: "**People want more speed and memory to spare.** Some find sites slow or unresponsive. Others say Zen uses a lot of RAM.",
+      miss: "**High memory use and slowdowns.** Some find sites slow or unresponsive. Others say Zen uses a lot of RAM.",
       quotes: [
         {
           text: "a breath of fresh air",

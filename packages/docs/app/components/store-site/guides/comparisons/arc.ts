@@ -202,7 +202,7 @@ export const arc: GuideData = {
     {
       name: "Zen",
       love: "**It feels like Arc.**",
-      miss: "**Speed, and sites that look right.** Zen runs on Firefox’s engine, which some sites handle less well.",
+      miss: "**High memory use and slowdowns.** One person found Zen slow on an M1 Max. Another said it ran well on an older computer.",
       quotes: [
         {
           text: "a near drop-in replacement for Arc, albeit built on Firefox",
