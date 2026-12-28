@@ -45,7 +45,7 @@ it.each(DOCS_LOCALES)(
       );
       const slug = path.split("/").at(-2);
       if (slug === "capcut" || slug === "google-photos") {
-        comparisonIntros.push(html.split("<table")[0]);
+        comparisonIntros.push(html.slice(0, html.indexOf("<table")));
       }
       const advice =
         slug &&
