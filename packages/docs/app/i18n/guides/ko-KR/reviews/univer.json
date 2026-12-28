@@ -569,12 +569,12 @@
       "t": "Univer Sheets의 가상의 Regional sales 표에서 Region 필터 드롭다운이 선택을 지우고 West만 체크하여 Confirm을 누르면 West 주문 세 건만 남고, 이후 Select All과 Confirm으로 아홉 건 모두 복원됩니다"
     },
     "rev:univer:story:in-your-own-page.clip.alt": {
-      "h": "3645fab469ed",
-      "t": "가상의 Northwind Furniture 견적 페이지에서 Univer Sheets 0.6.6을 보여주며 Oak side chair 수량을 4에서 5로 바꾸면 시트 옆에서 실시간 합계가 $3,360, 보증금이 $1,008로 업데이트되고, 실행 취소하면 $3,140으로 복원됩니다"
+      "h": "e0550ba2fe5d",
+      "t": "Univer Sheets에서 의자 수량을 변경하면 견적 합계와 보증금이 업데이트됩니다."
     },
     "rev:univer:story:what-costs-extra.clip.alt": {
-      "h": "9e7cbae5301b",
-      "t": "Univer Sheets 1.6.3에서 가상의 Regional sales 표가 선택되어 있고 마우스 오른쪽 버튼의 Quick pivot 항목이 추론된 Region, Month, Sales 필드가 있는 무료 애드온 사이드바를 열며, Update pivot이 Grand Total 3,767 합계 시트를 쓰고, 실행 취소하면 원래 시트로 돌아갑니다"
+      "h": "6d2d5e6ff180",
+      "t": "Univer Sheets의 Quick pivot이 매출을 지역 및 월별로 그룹화합니다."
     },
     "rev:univer:quickTake": {
       "h": "1041f4a2ed6a",

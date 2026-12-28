@@ -905,12 +905,12 @@
       "t": "Der VS-Code-Editor auf slots.ts, bei dem Cmd+P Quick Open nach SlotPicker.tsx filtert, ein Klick darauf den Editor zu dieser Datei wechselt und darin scrollt, und das Schließen des Tabs dann zu slots.ts zurückkehrt"
     },
     "rev:code-server:story:open-files.clip.alt": {
-      "h": "c2035a14c2ba",
-      "t": "code-server 4.151.0 mit sechs offenen Shop-App-Tabs, bei dem Command-P Quick Open jede offene Datei auflistet und die Eingabe von .test sie auf cart.test.ts und tax.test.ts verengt, und Escape und ein Klick auf cart.ts dann die Ausgangs-Tabs wiederherstellen"
+      "h": "4400d117a6da",
+      "t": "Quick Open filtert die Dateiliste während der Eingabe."
     },
     "rev:code-server:story:extensions.clip.alt": {
-      "h": "fe1aff9c68e4",
-      "t": "code-server 4.151.0 mit offenem synthetischem pricing.ts-Arbeitsbereich, bei dem die Extensions-Seitenleisten-Suche nach @id:python.vscode-pylance No extensions found zeigt und das Leeren der Suche dann Explorer und pricing.ts wiederherstellt"
+      "h": "d97fcd8aec76",
+      "t": "Die Suche nach Pylance in code-server liefert keine Erweiterungen."
     },
     "rev:code-server:quickTake": {
       "h": "96b80f33c863",

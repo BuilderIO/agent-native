@@ -905,12 +905,12 @@
       "t": "slots.ts を表示する VS Code エディターで、Cmd+P Quick Open が SlotPicker.tsx まで絞り込み、それをクリックするとエディターがそのファイルに切り替わり、その中をスクロールし、タブを閉じると slots.ts に戻ります"
     },
     "rev:code-server:story:open-files.clip.alt": {
-      "h": "c2035a14c2ba",
-      "t": "6つの開いた shop-app タブを表示する code-server 4.151.0 で、Command-P Quick Open がすべての開いたファイルを一覧表示し、.test と入力すると cart.test.ts と tax.test.ts に絞られ、Escape と cart.ts のクリックで元のタブに戻ります"
+      "h": "4400d117a6da",
+      "t": "Quick Open は入力に応じてファイル一覧を絞り込みます。"
     },
     "rev:code-server:story:extensions.clip.alt": {
-      "h": "fe1aff9c68e4",
-      "t": "code-server 4.151.0 で合成 pricing.ts ワークスペースを開いた状態で表示し、Extensions サイドバーの @id:python.vscode-pylance 検索が No extensions found を表示し、検索をクリアすると Explorer と pricing.ts に戻ります"
+      "h": "d97fcd8aec76",
+      "t": "code-server で Pylance を検索しても拡張機能は見つかりません。"
     },
     "rev:code-server:quickTake": {
       "h": "96b80f33c863",

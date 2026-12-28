@@ -833,12 +833,12 @@
       "t": "GridCraft Monitor arm के लिए XLOOKUP परिणाम के रूप में 129 दिखाता है। सेल चुनने पर सूत्र दिखता है।"
     },
     "rev:gridcraft:story:macros.clip.alt": {
-      "h": "0bfbee318a02",
-      "t": "GridCraft वेब संस्करण के साथ खाली शीट जहाँ Answer42 नामक मैक्रो रिकॉर्ड करने पर B2 में 42 टाइप होता है, रोककर B5 पर चलाने से Ran macro Answer42 टोस्ट के साथ 42 फिर चलता है, फिर तीन Undo खाली शीट वापस लाते हैं"
+      "h": "9d50263d2315",
+      "t": "मैक्रो चलाने पर दूसरे सेल में 42 दर्ज हो जाता है।"
     },
     "rev:gridcraft:story:pivottables.clip.alt": {
-      "h": "7783b8eb3e31",
-      "t": "GridCraft वेब संस्करण के साथ काल्पनिक चुनी हुई Region, Month और Sales टेबल जहाँ Insert PivotTable, Region, Month और Sales चेक करके Month को Column Labels में ले जाने पर Feb, Jan और Mar के अनुसार क्षेत्र कुल 1803 दिखते हैं, फिर Month वापस ले जाकर Undo करने से चुनी टेबल वापस आती है"
+      "h": "fa5797f32586",
+      "t": "GridCraft की पिवट टेबल हर महीने के कॉलम के साथ क्षेत्र के अनुसार बिक्री दिखाती है।"
     },
     "rev:gridcraft:quickTake": {
       "h": "a512f220bda9",

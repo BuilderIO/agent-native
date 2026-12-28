@@ -429,8 +429,8 @@
       "t": "SVG-Edit 的小房子插圖中，選取藍色房屋主體並點選橙色色票後，只有牆面變了顏色，屋頂、窗戶、門和太陽都不變，然後復原即恢復藍色牆面"
     },
     "rev:svgedit:story:limits-and-print.clip.alt": {
-      "h": "268f0d135eb2",
-      "t": "SVG-Edit 7.5.0 畫布上有一個紅色標誌矩形，Export 對話框開啟顯示 PNG 圖像類型和 Quality 100，然後按下 Escape 關閉對話框回到畫布"
+      "h": "1b4bbb871f70",
+      "t": "SVG-Edit 的匯出對話框顯示 PNG 為圖片類型。"
     },
     "rev:svgedit:quickTake": {
       "h": "b6d05f454a6b",

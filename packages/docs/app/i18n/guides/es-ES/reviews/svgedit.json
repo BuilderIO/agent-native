@@ -429,8 +429,8 @@
       "t": "La ilustración de casa en SVG-Edit donde seleccionar el cuerpo azul de la casa y elegir un tono naranja recolorea solo las paredes dejando el tejado, las ventanas, la puerta y el sol sin cambios, y luego deshacer restaura las paredes azules"
     },
     "rev:svgedit:story:limits-and-print.clip.alt": {
-      "h": "268f0d135eb2",
-      "t": "SVG-Edit 7.5.0 con un rectángulo de logotipo rojo en el lienzo donde se abre el diálogo Export mostrando el tipo de imagen PNG y Quality 100, y luego Escape cierra el diálogo de vuelta al lienzo"
+      "h": "1b4bbb871f70",
+      "t": "El cuadro de diálogo de exportación de SVG-Edit muestra PNG como tipo de imagen."
     },
     "rev:svgedit:quickTake": {
       "h": "b6d05f454a6b",

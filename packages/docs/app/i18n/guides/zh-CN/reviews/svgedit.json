@@ -429,8 +429,8 @@
       "t": "SVG-Edit 的小房子插图中，选中蓝色房屋主体并点选橙色色板后，只有墙面变了颜色，屋顶、窗户、门和太阳都不变，然后撤销恢复蓝色墙面"
     },
     "rev:svgedit:story:limits-and-print.clip.alt": {
-      "h": "268f0d135eb2",
-      "t": "SVG-Edit 7.5.0 画布上有一个红色标志矩形，Export 对话框打开显示 PNG 图片类型和 Quality 100，然后按 Escape 关闭对话框回到画布"
+      "h": "1b4bbb871f70",
+      "t": "SVG-Edit 的导出对话框将 PNG 显示为图像类型。"
     },
     "rev:svgedit:quickTake": {
       "h": "b6d05f454a6b",

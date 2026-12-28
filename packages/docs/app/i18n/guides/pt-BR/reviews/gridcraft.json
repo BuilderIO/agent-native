@@ -833,12 +833,12 @@
       "t": "O GridCraft mostra 129 como o resultado de XLOOKUP para Monitor arm. Selecionar a célula mostra a fórmula."
     },
     "rev:gridcraft:story:macros.clip.alt": {
-      "h": "0bfbee318a02",
-      "t": "A edição web do GridCraft com uma planilha em branco onde gravar uma macro chamada Answer42 digita 42 em B2, parar e executar em B5 reproduz 42 com um aviso Ran macro Answer42, e três desfazer restauram a planilha em branco"
+      "h": "9d50263d2315",
+      "t": "Executar a macro insere 42 em uma segunda célula."
     },
     "rev:gridcraft:story:pivottables.clip.alt": {
-      "h": "7783b8eb3e31",
-      "t": "A edição web do GridCraft com uma tabela fictícia Region, Month e Sales selecionada onde Insert PivotTable, marcar Region, Month e Sales e mover Month para Column Labels mostra as regiões por Feb, Jan e Mar totalizando 1803, e mover Month de volta e desfazer restaura a tabela selecionada"
+      "h": "fa5797f32586",
+      "t": "A tabela dinâmica do GridCraft mostra as vendas por região com uma coluna para cada mês."
     },
     "rev:gridcraft:quickTake": {
       "h": "a512f220bda9",

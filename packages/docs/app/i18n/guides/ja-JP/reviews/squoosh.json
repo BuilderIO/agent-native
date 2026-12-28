@@ -169,8 +169,8 @@
       "t": "TinyPNG は設定を自動で選びます。Squoosh ではスライダーを動かすと分割プレビューが更新されるため、細部の劣化に対してファイルサイズを小さくする価値があるか判断できます。"
     },
     "rev:squoosh:story:quality.clip.alt": {
-      "h": "84617cfd190f",
-      "t": "Squoosh で Carol M. Highsmith の Heceta Head Lighthouse 写真を表示し、MozJPEG Quality スライダーを75から11へ段階的に下げるとファイルが374 kBから48.8 kBになり空がブロック状で縁が崩れ、比較ハンドルをドラッグすると圧縮側が表示され、Quality 75 を復元すると開始に戻ります"
+      "h": "7f7d66b9c43e",
+      "t": "Squoosh で JPEG 品質を下げるとファイルが小さくなり、空がブロック状になります。"
     },
     "rev:squoosh:story:transparent.heading": {
       "h": "ab6ceea70df9",
@@ -597,8 +597,8 @@
       "t": "透明な六角形ロゴのある Squoosh で、左に元の画像、右に透明な背景を黒に潰す MozJPEG が表示され、ロスレス WebP に切り替えると透明な背景が復元されファイルサイズが抑えられ、MozJPEG に戻すと開始状態に戻ります"
     },
     "rev:squoosh:story:formats-and-limits.clip.alt": {
-      "h": "ffc31b392290",
-      "t": "Squoosh で Matterhorn 写真を Quality 75、100 kB で表示し、Limit size 200 kB を設定して Fit を押すと Quality が 86、191 kB に上がり、比較ハンドルをドラッグすると圧縮側が表示され、Quality 75 を復元すると開始に戻ります"
+      "h": "ef26d0b3880a",
+      "t": "Squoosh は写真を 200 kB の制限内に収め、191 kB にします。"
     },
     "rev:squoosh:quickTake": {
       "h": "60506a41c3f6",

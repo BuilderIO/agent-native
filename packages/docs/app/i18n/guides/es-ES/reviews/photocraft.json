@@ -749,8 +749,8 @@
       "t": "El editor web de PhotoCraft en un lienzo blanco en blanco con la herramienta Pincel seleccionada donde arrastrar por el lienzo pinta una curva S negra suave y actualiza el histograma, y luego deshacer limpia el lienzo de nuevo"
     },
     "rev:photocraft:story:cutouts.clip.alt": {
-      "h": "b8a8de0aa4d4",
-      "t": "El editor web de PhotoCraft con una forma de rectángulo negro sintética donde arrastrar un cuadro de Object Selection y añadir una máscara de capa oculta todo lo que está fuera del recorte sobre transparencia de damero, y luego deshacer restaura el rectángulo sobre blanco"
+      "h": "8f7befdc7c8e",
+      "t": "Una máscara de capa en PhotoCraft oculta el área fuera de la selección."
     },
     "rev:photocraft:story:removing-objects.clip.alt": {
       "h": "f8c755c8441d",

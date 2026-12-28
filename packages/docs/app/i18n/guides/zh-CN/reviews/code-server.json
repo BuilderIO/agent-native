@@ -905,12 +905,12 @@
       "t": "slots.ts 的 VS Code 编辑器中，Cmd+P Quick Open 过滤到 SlotPicker.tsx，点击后编辑器切换到该文件并在其中滚动，然后关闭标签页回到 slots.ts"
     },
     "rev:code-server:story:open-files.clip.alt": {
-      "h": "c2035a14c2ba",
-      "t": "code-server 4.151.0 有六个已打开的 shop-app 标签页，Command-P Quick Open 列出所有打开的文件，输入 .test 后缩小为 cart.test.ts 和 tax.test.ts，然后按 Escape 并单击 cart.ts 恢复起始标签页"
+      "h": "4400d117a6da",
+      "t": "Quick Open 随输入即时筛选文件列表。"
     },
     "rev:code-server:story:extensions.clip.alt": {
-      "h": "fe1aff9c68e4",
-      "t": "code-server 4.151.0 打开着一个合成的 pricing.ts 工作区，Extensions 侧边栏搜索 @id:python.vscode-pylance 显示 No extensions found，然后清除搜索恢复 Explorer 和 pricing.ts"
+      "h": "d97fcd8aec76",
+      "t": "在 code-server 中搜索 Pylance 未返回任何扩展。"
     },
     "rev:code-server:quickTake": {
       "h": "96b80f33c863",

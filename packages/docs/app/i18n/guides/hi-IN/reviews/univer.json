@@ -569,12 +569,12 @@
       "t": "Univer Sheets की काल्पनिक Regional sales तालिका जहाँ Region फ़िल्टर ड्रॉपडाउन चयन साफ़ करता है और केवल West चेक करता है जिससे Confirm केवल तीन West ऑर्डर छोड़ता है, फिर Select All और Confirm सभी नौ ऑर्डर वापस लाते हैं"
     },
     "rev:univer:story:in-your-own-page.clip.alt": {
-      "h": "3645fab469ed",
-      "t": "काल्पनिक Northwind Furniture कोट पृष्ठ में Univer Sheets 0.6.6 जहाँ Oak side chair मात्रा 4 से 5 बदलने पर शीट के बगल में लाइव कुल $3,360 और जमा $1,008 अद्यतन होता है, फिर Undo करने से $3,140 वापस आ जाता है"
+      "h": "e0550ba2fe5d",
+      "t": "Univer Sheets में कुर्सी की मात्रा बदलने से कोट का कुल और जमा राशि अपडेट हो जाती है।"
     },
     "rev:univer:story:what-costs-extra.clip.alt": {
-      "h": "9e7cbae5301b",
-      "t": "Univer Sheets 1.6.3 के साथ काल्पनिक चुनी हुई Regional sales टेबल जहाँ राइट-क्लिक Quick pivot आइटम अनुमानित Region, Month और Sales फ़ील्ड के साथ मुफ़्त ऐड-ऑन साइडबार खोलता है, Update pivot Grand Total 3,767 वाली कुल शीट लिखता है, फिर Undo मूल शीट पर वापस आता है"
+      "h": "6d2d5e6ff180",
+      "t": "Univer Sheets में Quick pivot बिक्री को क्षेत्र और महीने के अनुसार समूहीकृत करता है।"
     },
     "rev:univer:quickTake": {
       "h": "1041f4a2ed6a",

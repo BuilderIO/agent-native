@@ -749,8 +749,8 @@
       "t": "붓 도구가 선택된 빈 흰색 캔버스의 PhotoCraft 웹 편집기에서 캔버스를 가로질러 끌면 부드러운 검은 S자 곡선이 그려지고 히스토그램이 업데이트되며, 실행 취소하면 캔버스가 빈 상태로 돌아갑니다"
     },
     "rev:photocraft:story:cutouts.clip.alt": {
-      "h": "b8a8de0aa4d4",
-      "t": "PhotoCraft 웹 편집기에서 합성 검은 직사각형 모양을 보여주며, Object Selection 상자를 끌고 레이어 마스크를 추가하면 컷아웃 바깥이 체커보드 투명도로 숨겨지고, 실행 취소하면 흰색 위 직사각형으로 복원됩니다"
+      "h": "8f7befdc7c8e",
+      "t": "PhotoCraft의 레이어 마스크는 선택 영역 바깥을 숨깁니다."
     },
     "rev:photocraft:story:removing-objects.clip.alt": {
       "h": "f8c755c8441d",

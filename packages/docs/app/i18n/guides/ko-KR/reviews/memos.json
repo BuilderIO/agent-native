@@ -549,12 +549,12 @@
       "t": "가상의 노트 세 개를 표시하는 Memos 피드에서 Search에 notebook을 입력하면 notebook이 강조 표시된 일치 노트 두 개로 필터링되고, 필터를 제거하면 노트 세 개 모두 복원됩니다"
     },
     "rev:memos:story:look-after-memos.clip.alt": {
-      "h": "09a8a4f53378",
-      "t": "Memos 26.11.3에서 가상의 Weekend camping pack list 메모를 보여주며, 타임스탬프에서 메모 상세를 열면 이 자체 서버에서 Edit, Write a comment, Share 동작이 나타나고, Home을 누르면 타임라인으로 돌아갑니다"
+      "h": "0148243b8619",
+      "t": "Memos에서 메모를 열면 편집, 댓글 작성, 공유 옵션이 표시됩니다."
     },
     "rev:memos:story:capture-and-platforms.clip.alt": {
-      "h": "3ea035e5d735",
-      "t": "Memos 26.11.3에서 가상의 Weekend camping pack list 메모를 보여주며, 타임스탬프에서 상세를 열고 Share를 펼치면 링크를 만들지 않고 Copy Link, Share as image, Manage share links가 나타나고, Home을 누르면 타임라인으로 돌아갑니다"
+      "h": "96e9a0f5e94d",
+      "t": "Memos에서는 메모를 이미지나 링크로 공유할 수 있습니다."
     },
     "rev:memos:quickTake": {
       "h": "4ff22562c05d",

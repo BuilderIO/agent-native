@@ -629,12 +629,12 @@
       "t": "在 PdfCraft 網頁版中，把綠色頁面從第 2 頁拖到第 4 頁，黃色和紫色頁面就會往上移。"
     },
     "rev:pdfcraft:story:edit-text.clip.alt": {
-      "h": "b236d3c52d9a",
-      "t": "PdfCraft 網頁版 0.23.2 裡有一份只有一列字的合成 PDF，內容為 The quick invented fox visits the harbor，雙擊並拖過 invented 輸入 curious 會原地取代該詞，然後一次復原即恢復 invented"
+      "h": "d58d21589023",
+      "t": "在 PdfCraft 中直接就地修改單字。"
     },
     "rev:pdfcraft:story:redaction.clip.alt": {
-      "h": "4fa46db5e74e",
-      "t": "PdfCraft 網頁版 0.23.2 裡有一份合成實地報告 PDF，在虛構的 Account code PINE-4082 上畫塗黑標記並套用塗黑會用一條實心黑條蓋住它，然後復原兩次即移除標記並恢復頁面"
+      "h": "ca217881b548",
+      "t": "在 PdfCraft 中套用遮蔽會以黑條覆蓋帳號代碼。"
     },
     "forms": {
       "h": "baf2be633c1c",

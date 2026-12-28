@@ -549,12 +549,12 @@
       "t": "架空のノート3件を表示する Memos フィードで、Search に notebook と入力すると notebook がハイライトされた一致する2件に絞り込まれ、フィルターを取り除くと3件すべてが戻ります"
     },
     "rev:memos:story:look-after-memos.clip.alt": {
-      "h": "09a8a4f53378",
-      "t": "Memos 26.11.3 で架空の Weekend camping pack list メモを表示し、そのタイムスタンプからメモ詳細を開くとこの自身のサーバーで Edit、Write a comment、Share のアクションが表示され、Home でタイムラインに戻ります"
+      "h": "0148243b8619",
+      "t": "Memos でノートを開くと、編集、コメント、共有のオプションが表示されます。"
     },
     "rev:memos:story:capture-and-platforms.clip.alt": {
-      "h": "3ea035e5d735",
-      "t": "Memos 26.11.3 で架空の Weekend camping pack list メモを表示し、そのタイムスタンプから詳細を開いて Share を展開するとリンクを作成せず Copy Link、Share as image、Manage share links が表示され、Home でタイムラインに戻ります"
+      "h": "96e9a0f5e94d",
+      "t": "Memos ではノートを画像またはリンクとして共有できます。"
     },
     "rev:memos:quickTake": {
       "h": "4ff22562c05d",

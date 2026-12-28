@@ -169,8 +169,8 @@
       "t": "TinyPNG 会自动选择设置。Squoosh 会在您移动滑块时更新分屏预览，方便您判断缩小文件是否值得牺牲细节。"
     },
     "rev:squoosh:story:quality.clip.alt": {
-      "h": "84617cfd190f",
-      "t": "Squoosh 里有 Carol M. Highsmith 的 Heceta Head Lighthouse 照片，把 MozJPEG Quality 滑块从 75 一步步降到 11 会把文件从 374 kB 砍到 48.8 kB，天空变块状、边缘破碎，拖动对比把手显示压缩侧，然后恢复 Quality 75 回到起点"
+      "h": "7f7d66b9c43e",
+      "t": "在 Squoosh 中降低 JPEG 质量会使文件变小，并让天空呈现色块。"
     },
     "rev:squoosh:story:transparent.heading": {
       "h": "ab6ceea70df9",
@@ -597,8 +597,8 @@
       "t": "Squoosh 里有一个透明六角形标志，左边是原图，右边 MozJPEG 把透明背景压成黑色，然后切换到无损 WebP 恢复透明背景并减小文件大小，再切回 MozJPEG 回到起点"
     },
     "rev:squoosh:story:formats-and-limits.clip.alt": {
-      "h": "ffc31b392290",
-      "t": "Squoosh 里有一张 Matterhorn 照片，Quality 75、100 kB，设置 Limit size 200 kB 并点 Fit 会把 Quality 提升到 86、191 kB，拖动对比把手显示压缩侧，然后恢复 Quality 75 回到起点"
+      "h": "ef26d0b3880a",
+      "t": "Squoosh 将照片压缩至 191 kB，控制在 200 kB 限制之内。"
     },
     "rev:squoosh:quickTake": {
       "h": "60506a41c3f6",

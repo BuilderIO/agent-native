@@ -169,8 +169,8 @@
       "t": "TinyPNG choisit les réglages à votre place. Squoosh met à jour l’aperçu partagé lorsque vous déplacez le curseur. Vous pouvez ainsi décider si la réduction de taille vaut la perte de détails."
     },
     "rev:squoosh:story:quality.clip.alt": {
-      "h": "84617cfd190f",
-      "t": "Squoosh avec la photographie du phare Heceta Head de Carol M. Highsmith où descendre par paliers le curseur Quality MozJPEG de 75 à 11 réduit le fichier de 374 kB à 48.8 kB avec un ciel en blocs et des bords cassés, glisser la poignée de comparaison révèle le côté compressé, puis restaurer Quality 75 revient au départ"
+      "h": "7f7d66b9c43e",
+      "t": "Réduire la qualité JPEG dans Squoosh allège le fichier et rend le ciel pixélisé."
     },
     "rev:squoosh:story:transparent.heading": {
       "h": "ab6ceea70df9",
@@ -597,8 +597,8 @@
       "t": "Squoosh avec un logo hexagonal transparent où l’original est à gauche et MozJPEG aplatit le fond transparent en noir à droite, puis passer à WebP sans perte restaure le fond transparent et réduit la taille du fichier, puis revenir à MozJPEG ramène au départ"
     },
     "rev:squoosh:story:formats-and-limits.clip.alt": {
-      "h": "ffc31b392290",
-      "t": "Squoosh avec une photo du Matterhorn à Quality 75 et 100 kB où régler Limit size 200 kB et Fit élève Quality à 86 à 191 kB et faire glisser la poignée de comparaison révèle le côté compressé, puis restaurer Quality 75 revient au départ"
+      "h": "ef26d0b3880a",
+      "t": "Squoosh ajuste une photo sous la limite de 200 kB à 191 kB."
     },
     "rev:squoosh:quickTake": {
       "h": "60506a41c3f6",

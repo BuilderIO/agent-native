@@ -533,8 +533,8 @@
       "t": "A tela em branco do ComfyUI onde soltar um PNG de fluxo de trabalho salvo restaura quatro nós conectados (Load Image, Upscale Image, Sharpen Image e Preview Image) com suas configurações e uma prévia vazia, e depois limpar o fluxo de trabalho volta à tela em branco"
     },
     "rev:comfyui:story:boxes.clip.alt": {
-      "h": "2c71f2547233",
-      "t": "O ComfyUI 0.50.0 frontend 1.62.4 com um fluxo de trabalho de imagem de jardim sintético onde arrastar a caixa central Upscale Image de 512 para 1024 e arrastá-la para a direita e de volta mantém os links conectados, e digitar 512 de volta restaura o fluxo inicial"
+      "h": "5f9785cc6a28",
+      "t": "Mover o nó Upscale Image no ComfyUI mantém suas conexões intactas."
     },
     "rev:comfyui:story:many-pictures.b[2].img[0].alt": {
       "h": "5931a4b655de",

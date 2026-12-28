@@ -749,8 +749,8 @@
       "t": "PhotoCraft 网页版编辑器在空白的白色画布上选中了画笔工具，拖过画布会画出一条平滑的黑色 S 形曲线并更新直方图，然后撤销把画布清空回空白"
     },
     "rev:photocraft:story:cutouts.clip.alt": {
-      "h": "b8a8de0aa4d4",
-      "t": "PhotoCraft 网页版编辑器有一个合成的黑色矩形，拖出 Object Selection 框并添加图层蒙版后，抠图外的一切都会在棋盘格透明背景上隐藏，然后撤销恢复白底矩形"
+      "h": "8f7befdc7c8e",
+      "t": "PhotoCraft 中的图层蒙版会隐藏选区之外的区域。"
     },
     "rev:photocraft:story:removing-objects.clip.alt": {
       "h": "f8c755c8441d",

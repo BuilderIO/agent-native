@@ -833,12 +833,12 @@
       "t": "GridCraft 显示 Monitor arm 的 XLOOKUP 结果为 129。选中该单元格会显示公式。"
     },
     "rev:gridcraft:story:macros.clip.alt": {
-      "h": "0bfbee318a02",
-      "t": "GridCraft 网页版中有一张空白表，录制名为 Answer42 的宏会在 B2 输入 42，停止并在 B5 运行会播放 42 并弹出 Ran macro Answer42 提示，然后三次撤销恢复空白表"
+      "h": "9d50263d2315",
+      "t": "运行宏会在第二个单元格中输入 42。"
     },
     "rev:gridcraft:story:pivottables.clip.alt": {
-      "h": "7783b8eb3e31",
-      "t": "GridCraft 网页版中选中了一张虚构的 Region、Month 和 Sales 表，Insert PivotTable、勾选 Region、Month 和 Sales 并把 Month 移到 Column Labels 会按 Feb、Jan 和 Mar 显示各区并合计 1803，然后把 Month 移回并撤销恢复选定的表"
+      "h": "fa5797f32586",
+      "t": "GridCraft 的数据透视表按地区显示销售额，并为每个月份单独设列。"
     },
     "rev:gridcraft:quickTake": {
       "h": "a512f220bda9",

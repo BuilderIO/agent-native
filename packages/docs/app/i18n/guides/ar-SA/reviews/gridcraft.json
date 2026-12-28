@@ -833,12 +833,12 @@
       "t": "يُظهر GridCraft القيمة 129 كنتيجة XLOOKUP لـ Monitor arm. ويُظهر تحديد الخلية الصيغة."
     },
     "rev:gridcraft:story:macros.clip.alt": {
-      "h": "0bfbee318a02",
-      "t": "إصدار GridCraft على الويب مع ورقة فارغة حيث يؤدي تسجيل ماكرو باسم Answer42 إلى كتابة 42 في B2، ويعيد الإيقاف والتشغيل في B5 تشغيل 42 مع تنبيه Ran macro Answer42، ثم تعيد ثلاث تراجعات الورقة الفارغة"
+      "h": "9d50263d2315",
+      "t": "يؤدي تشغيل الماكرو إلى إدخال 42 في خلية ثانية."
     },
     "rev:gridcraft:story:pivottables.clip.alt": {
-      "h": "7783b8eb3e31",
-      "t": "إصدار GridCraft على الويب مع جدول Region و Month و Sales خيالي محددًا حيث يُظهر Insert PivotTable وتحديد Region و Month و Sales ونقل Month إلى Column Labels المناطق حسب Feb و Jan و Mar بمجموع 1803، ثم يعيد نقل Month عودة والتراجع الجدول المحدد"
+      "h": "fa5797f32586",
+      "t": "يعرض الجدول المحوري في GridCraft المبيعات حسب المنطقة مع عمود لكل شهر."
     },
     "rev:gridcraft:quickTake": {
       "h": "a512f220bda9",
