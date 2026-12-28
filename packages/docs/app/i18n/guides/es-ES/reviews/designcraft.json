@@ -507,6 +507,10 @@
     "rev:designcraft:story:print-pdf.clip.alt": {
       "h": "9306a3a3c589",
       "t": "Diálogo de exportación de la app web de DesignCraft con el ajuste preestablecido Commercial Printing, donde PDF/X Standard empieza en None y seleccionar PDF/X-4 cambia la etiqueta Preset a Custom, luego Cancelar cierra el diálogo sin exportar"
+    },
+    "rev:designcraft:story:data-merge.clip.alt": {
+      "h": "ba6a834fcc8f",
+      "t": "Edición web de DesignCraft que abre Window, Utilities y Data Merge mostrando No data source, donde hacer clic en Select Data Source no abre ningún selector de archivos y muestra el mensaje Pass csv, rows, or bytes from the control channel, y luego cerrar el panel restaura el diseño de la invitación"
     }
   }
 }

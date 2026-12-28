@@ -1,4 +1,9 @@
-import { clipSlide, designcraftMagazine, designcraftPrintPdf } from "../clips";
+import {
+  clipSlide,
+  designcraftMagazine,
+  designcraftPrintPdf,
+  designcraftDataMerge,
+} from "../clips";
 import { indesignPerformance } from "../indesign-performance";
 import type { AppGuide } from "../types";
 
@@ -234,6 +239,7 @@ export const designcraft: AppGuide = {
           ],
         },
       ],
+      clip: designcraftDataMerge,
     },
     {
       kind: "story",

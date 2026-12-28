@@ -507,6 +507,10 @@
     "rev:designcraft:story:print-pdf.clip.alt": {
       "h": "9306a3a3c589",
       "t": "DesignCraft ウェブアプリのエクスポートダイアログで Commercial Printing プリセットの PDF/X Standard が最初は None に設定されており、PDF/X-4 を選択すると Preset ラベルが Custom に変わり、キャンセルでダイアログが閉じてエクスポートされません"
+    },
+    "rev:designcraft:story:data-merge.clip.alt": {
+      "h": "ba6a834fcc8f",
+      "t": "DesignCraft ウェブ版で Window、Utilities、Data Merge を開くと No data source と表示され、Select Data Source をクリックしてもファイル選択ダイアログは開かず、Pass csv, rows, or bytes from the control channel というメッセージが表示され、パネルを閉じると招待状レイアウトに戻ります"
     }
   }
 }
