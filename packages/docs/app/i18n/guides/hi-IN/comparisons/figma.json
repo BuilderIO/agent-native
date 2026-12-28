@@ -809,12 +809,28 @@
       "t": "FigCraft का ग्रेड Figma वाली ही फ़ाइल देखने के लिए है, एडिटिंग के लिए नहीं। OpenPencil और Agent-Native Design को एडिटिंग पर ग्रेड दिया गया।"
     },
     "alt:figma:app:figcraft.slides[0].alt": {
-      "h": "0872cc2da6cf",
-      "t": "FigCraft में पेज संकरा होने पर छह ट्रैवल कार्ड कम कॉलम में सिमट जाते हैं."
+      "h": "ec3d0e672baf",
+      "t": "FigCraft में ट्रेल फ़ोटो और Start hike बटन के साथ हाइकिंग ऐप की स्क्रीन एडिट करना।"
     },
     "alt:figma:app:figcraft.slides[0].clip.alt": {
-      "h": "0872cc2da6cf",
-      "t": "FigCraft में पेज संकरा होने पर छह ट्रैवल कार्ड कम कॉलम में सिमट जाते हैं."
+      "h": "ec3d0e672baf",
+      "t": "FigCraft में ट्रेल फ़ोटो और Start hike बटन के साथ हाइकिंग ऐप की स्क्रीन एडिट करना।"
+    },
+    "alt:figma:app:figcraft.slides[1].alt": {
+      "h": "0219ba218837",
+      "t": "FigCraft में हाइकिंग ऐप के ट्रेल कार्ड्स का लेआउट समायोजित करना।"
+    },
+    "alt:figma:app:figcraft.slides[1].clip.alt": {
+      "h": "0219ba218837",
+      "t": "FigCraft में हाइकिंग ऐप के ट्रेल कार्ड्स का लेआउट समायोजित करना।"
+    },
+    "alt:figma:app:figcraft.slides[2].alt": {
+      "h": "f79485ffdcb7",
+      "t": "FigCraft में ट्रेल कार्ड के कोनों की गोलाई बदलना।"
+    },
+    "alt:figma:app:figcraft.slides[2].clip.alt": {
+      "h": "f79485ffdcb7",
+      "t": "FigCraft में ट्रेल कार्ड के कोनों की गोलाई बदलना।"
     }
   }
 }

@@ -1082,7 +1082,7 @@ const frFR = {
       "cadcraft-group-circles":
         "Comparez les cercles isolés par diamètre et copiez les coordonnées de leurs centres par calque.",
       "filmcraft-copy-chapters":
-        "Affichez les marqueurs de la timeline sous forme de chapitres YouTube et copiez les horodatages.",
+        "Copiez les horodatages de chapitres depuis vos marqueurs pour une vidéo YouTube.",
       "filmcraft-zoom-clicks":
         "Transformez les clics enregistrés en images clés de zoom modifiables sur un clip vidéo.",
       "zed-test-screenshot":
@@ -1143,7 +1143,7 @@ const frFR = {
       "presenton-flag-overflow":
         "Accédez aux diapositives dont le texte est coupé.",
       "pireel-import-captions":
-        "Importez un fichier SRT sous forme de sous-titres modifiables sur la timeline.",
+        "Cliquez sur Import SRT et choisissez votre fichier .srt pour ajouter des sous-titres modifiables sur la timeline.",
       "pireel-correct-all":
         "Remplacez le texte répété dans chaque sous-titre sans modifier le minutage.",
       "musescore-find-parallels":
@@ -1356,7 +1356,7 @@ const frFR = {
       "dbeaver-copy-mermaid":
         "Collez directement dans un README un diagramme modifiable des relations de la base de données.",
       "ghostty-toggle-tabs":
-        "Passez directement des journaux à un shell et inversement, même si six autres onglets les séparent.",
+        "Appuyez sur Command+B pour basculer entre Shell et Logs. La démo utilise une sortie fictive.",
       "zed-compare-syntax":
         "Repérez l’unique expression modifiée au milieu d’un fichier rempli de modifications de mise en forme.",
       "zed-open-workspace":

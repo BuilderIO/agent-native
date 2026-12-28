@@ -201,12 +201,12 @@
       "t": "AFFiNE 是一款免费的工作区应用，**页面可以变成白板，也可以再切回文档**。"
     },
     "alt:notion:app:affine.slides[0].alt": {
-      "h": "bcbf0c05e10d",
-      "t": "AFFiNE 中的本地 Harbor Ferry Ops 页面，带有一个包含三张卡片的看板。将卡片从 No Status 拖到 Todo 后，两列的卡片计数会更新，并添加 Todo 标记；随后点击 Undo，卡片便会移回原处。"
+      "h": "e9041582ee0e",
+      "t": "在 AFFiNE 中编辑 Hilltop Terrace 工作计划、滚动看板并撤销更改。"
     },
     "alt:notion:app:affine.slides[0].clip.alt": {
-      "h": "bcbf0c05e10d",
-      "t": "AFFiNE 中的本地 Harbor Ferry Ops 页面，带有一个包含三张卡片的看板。将卡片从 No Status 拖到 Todo 后，两列的卡片计数会更新，并添加 Todo 标记；随后点击 Undo，卡片便会移回原处。"
+      "h": "e9041582ee0e",
+      "t": "在 AFFiNE 中编辑 Hilltop Terrace 工作计划、滚动看板并撤销更改。"
     },
     "alt:notion:app:affine.slides[1].alt": {
       "h": "ac91f1570ec6",

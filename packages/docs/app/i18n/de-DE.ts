@@ -1079,7 +1079,7 @@ const deDE = {
       "cadcraft-group-circles":
         "Vergleiche einzelne Kreise nach Durchmesser und kopiere ihre Mittelpunkte nach Ebene.",
       "filmcraft-copy-chapters":
-        "Sieh dir die Zeitachsenmarken als YouTube-Kapitel an und kopiere die Zeitstempel.",
+        "Kopiere Kapitel-Zeitstempel aus deinen Markern für ein YouTube-Video.",
       "filmcraft-zoom-clicks":
         "Erstelle aus aufgezeichneten Klicks bearbeitbare Zoom-Keyframes für einen Videoclip.",
       "zed-test-screenshot":
@@ -1139,7 +1139,7 @@ const deDE = {
       "presenton-comments": "Bitte @Claude, eine Folie zu verfeinern.",
       "presenton-flag-overflow": "Springe zu Folien mit abgeschnittenem Text.",
       "pireel-import-captions":
-        "SRT-Datei als bearbeitbare Untertitel in die Zeitleiste laden.",
+        "Klicke auf Import SRT und wähle deine .srt-Datei aus, um bearbeitbare Untertitel zur Zeitleiste hinzuzufügen.",
       "pireel-correct-all":
         "Mehrfach vorkommenden Text innerhalb jedes Untertitels ersetzen, ohne die Zeiten zu ändern.",
       "musescore-find-parallels":
@@ -1351,7 +1351,7 @@ const deDE = {
       "dbeaver-copy-mermaid":
         "Füge ein bearbeitbares Beziehungsdiagramm der Datenbank direkt in eine README ein.",
       "ghostty-toggle-tabs":
-        "Springe direkt zwischen Logs und einer Shell hin und her, selbst wenn sechs weitere Tabs dazwischen liegen.",
+        "Drücke Command+B, um zwischen Shell und Logs zu wechseln. Die Demo verwendet fiktive Ausgaben.",
       "zed-compare-syntax":
         "Sieh dir den einen geänderten Ausdruck in einer Datei voller Formatierungsänderungen an.",
       "zed-open-workspace":

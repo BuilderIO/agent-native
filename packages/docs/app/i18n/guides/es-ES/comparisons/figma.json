@@ -809,12 +809,28 @@
       "t": "La nota de FigCraft cubre la visualización del mismo archivo que en Figma, no la edición. OpenPencil y Agent-Native Design se calificaron en edición."
     },
     "alt:figma:app:figcraft.slides[0].alt": {
-      "h": "0872cc2da6cf",
-      "t": "Seis tarjetas de viaje se reorganizan en menos columnas a medida que la página se estrecha en FigCraft."
+      "h": "ec3d0e672baf",
+      "t": "Editando la pantalla de una app de senderismo en FigCraft con una foto de ruta y un botón Start hike."
     },
     "alt:figma:app:figcraft.slides[0].clip.alt": {
-      "h": "0872cc2da6cf",
-      "t": "Seis tarjetas de viaje se reorganizan en menos columnas a medida que la página se estrecha en FigCraft."
+      "h": "ec3d0e672baf",
+      "t": "Editando la pantalla de una app de senderismo en FigCraft con una foto de ruta y un botón Start hike."
+    },
+    "alt:figma:app:figcraft.slides[1].alt": {
+      "h": "0219ba218837",
+      "t": "Ajustando el diseño de las tarjetas de rutas de una app de senderismo en FigCraft."
+    },
+    "alt:figma:app:figcraft.slides[1].clip.alt": {
+      "h": "0219ba218837",
+      "t": "Ajustando el diseño de las tarjetas de rutas de una app de senderismo en FigCraft."
+    },
+    "alt:figma:app:figcraft.slides[2].alt": {
+      "h": "f79485ffdcb7",
+      "t": "Cambiando el radio de las esquinas de una tarjeta de ruta en FigCraft."
+    },
+    "alt:figma:app:figcraft.slides[2].clip.alt": {
+      "h": "f79485ffdcb7",
+      "t": "Cambiando el radio de las esquinas de una tarjeta de ruta en FigCraft."
     }
   }
 }

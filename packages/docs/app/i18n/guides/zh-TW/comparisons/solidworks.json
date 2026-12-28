@@ -117,8 +117,8 @@
       "t": "SolidCraft 中剖開的零件，可看見內部，剖切面以剖面線標示"
     },
     "alt:solidworks:app:solidcraft.slides[1].alt": {
-      "h": "bc379eb6efb9",
-      "t": "SolidCraft 中的灰色板件，上方有凸起的圓柱和兩個孔。拖曳時，視角繞著零件轉過約三分之一圈，再回到起始位置。"
+      "h": "3e69444c1bae",
+      "t": "在 SolidCraft 中旋轉零件並返回初始視角。"
     },
     "alt:solidworks:app:solidcraft.rev.intro": {
       "h": "811b6f5de426",
@@ -765,8 +765,8 @@
       "t": "目前無法測試"
     },
     "alt:solidworks:app:solidcraft.slides[1].clip.alt": {
-      "h": "bc379eb6efb9",
-      "t": "SolidCraft 中的灰色板件，上方有凸起的圓柱和兩個孔。拖曳時，視角繞著零件轉過約三分之一圈，再回到起始位置。"
+      "h": "3e69444c1bae",
+      "t": "在 SolidCraft 中旋轉零件並返回初始視角。"
     },
     "alt:solidworks:app:solidcraft.slides[0].caption": {
       "h": "05c4669b86cc",

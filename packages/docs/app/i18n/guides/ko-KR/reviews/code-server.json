@@ -85,12 +85,12 @@
       "t": "편집기에서 노트북을 연 VS Code (OSS)"
     },
     "rev:code-server:slides[0].alt": {
-      "h": "101195dd15c5",
-      "t": "VS Code (OSS)에서 연 TypeScript 파일입니다. morning을 검색하면 1번째 줄과 4번째 줄에서 강조 표시됩니다. 아래쪽에 주석을 입력한 뒤 삭제하면 파일이 원래 상태로 돌아옵니다."
+      "h": "04f40ca89d08",
+      "t": "VS Code (OSS)에서 TypeScript 파일의 buildAgenda 함수를 편집하는 모습."
     },
     "rev:code-server:slides[0].clip.alt": {
-      "h": "101195dd15c5",
-      "t": "VS Code (OSS)에서 연 TypeScript 파일입니다. morning을 검색하면 1번째 줄과 4번째 줄에서 강조 표시됩니다. 아래쪽에 주석을 입력한 뒤 삭제하면 파일이 원래 상태로 돌아옵니다."
+      "h": "04f40ca89d08",
+      "t": "VS Code (OSS)에서 TypeScript 파일의 buildAgenda 함수를 편집하는 모습."
     },
     "rev:code-server:slides[1].alt": {
       "h": "a1393e3ab1ca",

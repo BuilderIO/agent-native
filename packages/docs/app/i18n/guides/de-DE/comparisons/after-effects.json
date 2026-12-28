@@ -657,12 +657,12 @@
       "t": "Wir haben dieselben drei stummen 12-Sekunden-Szenen für jede App erstellt: viele bewegte farbige Rechtecke, drei einblendende Titel und zwei Bilder mit einem Videoclip. Jede App speicherte ein ProRes-422-HQ-Video mit 300 Frames bei 1920 × 1080 und 25 Frames pro Sekunde, auf demselben Mac mit M4-Chip, 16 GB Arbeitsspeicher und macOS 27.2. Wir haben das Befehlszeilentool von HyperFrames 0.10.42 und die Webversion von EffectCraft 0.26.0 in Chrome 159.0.8154.113 verwendet. Die Zeit von EffectCraft beginnt beim Klick auf Render, die von HyperFrames beim Start des Render-Befehls. Beide enden, wenn die Videodatei vollständig ist. Wir haben abgewechselt, welche App zuerst lief, beginnend mit EffectCraft. Diese Bewertungen umfassen nur das Rendering, nicht die Vorschau oder das Bearbeiten. EffectCrafts Bewertung gegenüber After Effects stammt aus dem separaten Test. Bei anderen Szenen unter Linux mit einer NVIDIA-L4-Grafikkarte war EffectCraft schneller."
     },
     "alt:after-effects:app:effectcraft.slides[3].alt": {
-      "h": "95daf58e058b",
-      "t": "Die Diagrammansicht von EffectCraft unter der Zeitleiste mit Geschwindigkeitsgriffen an einer Kurve."
+      "h": "7f7cc23d213d",
+      "t": "Eine Kurve in der Diagrammansicht von EffectCraft bearbeiten."
     },
     "alt:after-effects:app:effectcraft.slides[3].clip.alt": {
-      "h": "95daf58e058b",
-      "t": "Die Diagrammansicht von EffectCraft unter der Zeitleiste mit Geschwindigkeitsgriffen an einer Kurve."
+      "h": "7f7cc23d213d",
+      "t": "Eine Kurve in der Diagrammansicht von EffectCraft bearbeiten."
     },
     "orig:after-effects:ch[0].fit": {
       "h": "8932a3f505ba",

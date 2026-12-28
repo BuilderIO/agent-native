@@ -149,12 +149,12 @@
       "t": "Una base de datos inventada de vuelos en drawDB como texto DBML junto al diagrama, con una tabla crew_members escrita abajo"
     },
     "alt:dbdiagram-io:app:drawdb.slides[4].alt": {
-      "h": "36884e8b02b3",
-      "t": "Escribir el nombre de un campo en el editor de campos del panel Structure para una tabla harbor_ferries ficticia en drawDB."
+      "h": "69a22595520e",
+      "t": "Escribir DBML en drawDB añade una tabla sailings vinculada a ferries."
     },
     "alt:dbdiagram-io:app:drawdb.slides[4].clip.alt": {
-      "h": "36884e8b02b3",
-      "t": "Escribir el nombre de un campo en el editor de campos del panel Structure para una tabla harbor_ferries ficticia en drawDB."
+      "h": "69a22595520e",
+      "t": "Escribir DBML en drawDB añade una tabla sailings vinculada a ferries."
     },
     "alt:dbdiagram-io:app:drawdb.rev.intro": {
       "h": "d5f5026e5f5c",

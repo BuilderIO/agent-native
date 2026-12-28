@@ -208,17 +208,13 @@
       "h": "b634a02b1643",
       "t": "**Selecione uma camada no FigCraft para ver seu tamanho e copiar seu CSS.**"
     },
-    "rev:figcraft:story:developer-handoff.b[1].t[0]": {
+    "rev:figcraft:story:developer-handoff.b[2].t[0]": {
       "h": "4a212e5d1ca3",
       "t": "O Dev Mode do Figma mostra medidas e código ao lado do design para colegas com uma licença Dev ou Full. O FigCraft é grátis, mas a exportação para Figma não inclui medidas nem notas para desenvolvedores, então envie essas informações separadamente."
     },
-    "rev:figcraft:story:developer-handoff.b[2].t[0]": {
+    "rev:figcraft:story:developer-handoff.b[3].t[0]": {
       "h": "39242f35f1f9",
       "t": "**Ambos oferecem suporte ao MCP, que permite que um assistente de programação com IA leia um design.** O servidor do Figma pode conectar designs a componentes da sua base de código por meio do Code Connect."
-    },
-    "rev:figcraft:story:developer-handoff.b[3].t[0]": {
-      "h": "3293d4be8042",
-      "t": "O FigCraft precisa de uma configuração MCP separada para inspecionar camadas e fazer capturas de tela."
     },
     "rev:figcraft:story:clickable-prototype.heading": {
       "h": "356a369d6429",
@@ -489,12 +485,56 @@
       "t": ". Não testamos esses recursos."
     },
     "rev:figcraft:slides[0].alt": {
-      "h": "0872cc2da6cf",
-      "t": "Seis cartões de viagem se ajustam em menos colunas conforme a página se estreita no FigCraft."
+      "h": "ec3d0e672baf",
+      "t": "Editando a tela de um aplicativo de trilhas no FigCraft com uma foto de trilha e um botão Start hike."
     },
     "rev:figcraft:slides[0].clip.alt": {
-      "h": "0872cc2da6cf",
-      "t": "Seis cartões de viagem se ajustam em menos colunas conforme a página se estreita no FigCraft."
+      "h": "ec3d0e672baf",
+      "t": "Editando a tela de um aplicativo de trilhas no FigCraft com uma foto de trilha e um botão Start hike."
+    },
+    "rev:figcraft:slides[1].alt": {
+      "h": "0219ba218837",
+      "t": "Ajustando o layout dos cartões de trilha de um aplicativo de trilhas no FigCraft."
+    },
+    "rev:figcraft:slides[1].clip.alt": {
+      "h": "0219ba218837",
+      "t": "Ajustando o layout dos cartões de trilha de um aplicativo de trilhas no FigCraft."
+    },
+    "rev:figcraft:slides[2].alt": {
+      "h": "f79485ffdcb7",
+      "t": "Alterando o raio dos cantos de um cartão de trilha no FigCraft."
+    },
+    "rev:figcraft:slides[2].clip.alt": {
+      "h": "f79485ffdcb7",
+      "t": "Alterando o raio dos cantos de um cartão de trilha no FigCraft."
+    },
+    "rev:figcraft:story:change-every-button.clip.alt": {
+      "h": "2dd50fdbd4af",
+      "t": "Alterar a cor do botão principal atualiza suas cópias vinculadas no aplicativo de trilhas."
+    },
+    "rev:figcraft:story:clickable-prototype.clip.alt": {
+      "h": "ecefa01ef542",
+      "t": "Reproduzindo o protótipo do aplicativo de trilhas no FigCraft."
+    },
+    "rev:figcraft:story:developer-handoff.b[4].t[0]": {
+      "h": "3293d4be8042",
+      "t": "O FigCraft precisa de uma configuração MCP separada para inspecionar camadas e fazer capturas de tela."
+    },
+    "rev:figcraft:story:developer-handoff.b[1].img[0].alt": {
+      "h": "407f26ccb911",
+      "t": "O botão Start hike selecionado no aplicativo de trilhas."
+    },
+    "rev:figcraft:story:developer-handoff.b[1].img[0].detail": {
+      "h": "053f8cfe2a5f",
+      "t": "FigCraft"
+    },
+    "rev:figcraft:story:developer-handoff.b[1].img[1].alt": {
+      "h": "5a3e3437518a",
+      "t": "O botão Start hike tem 353 pixels de largura por 52 de altura, com cantos de 16 pixels."
+    },
+    "rev:figcraft:story:developer-handoff.b[1].img[1].detail": {
+      "h": "053f8cfe2a5f",
+      "t": "FigCraft"
     }
   }
 }

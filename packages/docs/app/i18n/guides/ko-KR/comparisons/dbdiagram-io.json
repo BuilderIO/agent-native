@@ -149,12 +149,12 @@
       "t": "도표 옆에 DBML 텍스트로 있는 drawDB의 가상 flights 데이터베이스, 아래에 입력한 crew_members 테이블"
     },
     "alt:dbdiagram-io:app:drawdb.slides[4].alt": {
-      "h": "36884e8b02b3",
-      "t": "drawDB의 Structure 패널 필드 편집기에서 예시용 harbor_ferries 표의 필드 이름을 입력하는 모습입니다."
+      "h": "69a22595520e",
+      "t": "drawDB에서 DBML을 입력하면 ferries와 연결된 sailings 테이블이 추가됩니다."
     },
     "alt:dbdiagram-io:app:drawdb.slides[4].clip.alt": {
-      "h": "36884e8b02b3",
-      "t": "drawDB의 Structure 패널 필드 편집기에서 예시용 harbor_ferries 표의 필드 이름을 입력하는 모습입니다."
+      "h": "69a22595520e",
+      "t": "drawDB에서 DBML을 입력하면 ferries와 연결된 sailings 테이블이 추가됩니다."
     },
     "alt:dbdiagram-io:app:drawdb.rev.intro": {
       "h": "d5f5026e5f5c",

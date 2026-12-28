@@ -208,17 +208,13 @@
       "h": "b634a02b1643",
       "t": "**حدد طبقة في FigCraft لرؤية حجمها ونسخ CSS الخاص بها.**"
     },
-    "rev:figcraft:story:developer-handoff.b[1].t[0]": {
+    "rev:figcraft:story:developer-handoff.b[2].t[0]": {
       "h": "4a212e5d1ca3",
       "t": "يعرض Dev Mode في Figma القياسات والشفرة بجانب التصميم لأعضاء الفريق الذين لديهم مقعد Dev أو Full. FigCraft مجاني، لكن تصديره إلى Figma لا يتضمن القياسات وملاحظات المطوّرين، لذا أرسلها بشكل منفصل."
     },
-    "rev:figcraft:story:developer-handoff.b[2].t[0]": {
+    "rev:figcraft:story:developer-handoff.b[3].t[0]": {
       "h": "39242f35f1f9",
       "t": "**يدعم كلاهما MCP، ما يتيح لمساعد برمجة يعمل بالذكاء الاصطناعي قراءة التصميم.** يستطيع خادم Figma ربط التصميمات بمكوّنات قاعدة الشفرة لديك عبر Code Connect."
-    },
-    "rev:figcraft:story:developer-handoff.b[3].t[0]": {
-      "h": "3293d4be8042",
-      "t": "يحتاج FigCraft إلى إعداد MCP منفصل لفحص الطبقات والتقاط لقطات الشاشة."
     },
     "rev:figcraft:story:clickable-prototype.heading": {
       "h": "356a369d6429",
@@ -489,12 +485,56 @@
       "t": ". لم نجرّب هذه الميزات."
     },
     "rev:figcraft:slides[0].alt": {
-      "h": "0872cc2da6cf",
-      "t": "تلتف ست بطاقات سفر في أعمدة أقل مع تضييق الصفحة في FigCraft."
+      "h": "ec3d0e672baf",
+      "t": "تعديل شاشة تطبيق مشي في FigCraft تتضمن صورة مسار وزر Start hike."
     },
     "rev:figcraft:slides[0].clip.alt": {
-      "h": "0872cc2da6cf",
-      "t": "تلتف ست بطاقات سفر في أعمدة أقل مع تضييق الصفحة في FigCraft."
+      "h": "ec3d0e672baf",
+      "t": "تعديل شاشة تطبيق مشي في FigCraft تتضمن صورة مسار وزر Start hike."
+    },
+    "rev:figcraft:slides[1].alt": {
+      "h": "0219ba218837",
+      "t": "ضبط تخطيط بطاقات المسارات في تطبيق مشي داخل FigCraft."
+    },
+    "rev:figcraft:slides[1].clip.alt": {
+      "h": "0219ba218837",
+      "t": "ضبط تخطيط بطاقات المسارات في تطبيق مشي داخل FigCraft."
+    },
+    "rev:figcraft:slides[2].alt": {
+      "h": "f79485ffdcb7",
+      "t": "تغيير استدارة زوايا بطاقة مسار في FigCraft."
+    },
+    "rev:figcraft:slides[2].clip.alt": {
+      "h": "f79485ffdcb7",
+      "t": "تغيير استدارة زوايا بطاقة مسار في FigCraft."
+    },
+    "rev:figcraft:story:change-every-button.clip.alt": {
+      "h": "2dd50fdbd4af",
+      "t": "تغيير لون الزر الرئيسي يحدّث نسخه المرتبطة في تطبيق المشي."
+    },
+    "rev:figcraft:story:clickable-prototype.clip.alt": {
+      "h": "ecefa01ef542",
+      "t": "تشغيل النموذج الأولي لتطبيق المشي في FigCraft."
+    },
+    "rev:figcraft:story:developer-handoff.b[4].t[0]": {
+      "h": "3293d4be8042",
+      "t": "يحتاج FigCraft إلى إعداد MCP منفصل لفحص الطبقات والتقاط لقطات الشاشة."
+    },
+    "rev:figcraft:story:developer-handoff.b[1].img[0].alt": {
+      "h": "407f26ccb911",
+      "t": "زر Start hike محددًا في تطبيق المشي."
+    },
+    "rev:figcraft:story:developer-handoff.b[1].img[0].detail": {
+      "h": "053f8cfe2a5f",
+      "t": "FigCraft"
+    },
+    "rev:figcraft:story:developer-handoff.b[1].img[1].alt": {
+      "h": "5a3e3437518a",
+      "t": "عرض زر Start hike يبلغ 353 بكسل وارتفاعه 52 بكسل، مع زوايا بنصف قطر 16 بكسل."
+    },
+    "rev:figcraft:story:developer-handoff.b[1].img[1].detail": {
+      "h": "053f8cfe2a5f",
+      "t": "FigCraft"
     }
   }
 }

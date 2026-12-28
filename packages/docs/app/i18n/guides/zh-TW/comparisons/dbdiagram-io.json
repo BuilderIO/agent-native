@@ -149,12 +149,12 @@
       "t": "drawDB 中一張虛構航班資料庫，以 DBML 文字放在圖表旁，底部輸入了一張 crew_members 表"
     },
     "alt:dbdiagram-io:app:drawdb.slides[4].alt": {
-      "h": "36884e8b02b3",
-      "t": "在 drawDB 的 Structure 面板欄位編輯器中，為虛構的 harbor_ferries 資料表輸入欄位名稱。"
+      "h": "69a22595520e",
+      "t": "在 drawDB 中輸入 DBML，新增與 ferries 關聯的 sailings 資料表。"
     },
     "alt:dbdiagram-io:app:drawdb.slides[4].clip.alt": {
-      "h": "36884e8b02b3",
-      "t": "在 drawDB 的 Structure 面板欄位編輯器中，為虛構的 harbor_ferries 資料表輸入欄位名稱。"
+      "h": "69a22595520e",
+      "t": "在 drawDB 中輸入 DBML，新增與 ferries 關聯的 sailings 資料表。"
     },
     "alt:dbdiagram-io:app:drawdb.rev.intro": {
       "h": "d5f5026e5f5c",

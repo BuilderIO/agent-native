@@ -85,12 +85,12 @@
       "t": "VS Code (OSS) con un cuaderno abierto en el editor"
     },
     "rev:code-server:slides[0].alt": {
-      "h": "101195dd15c5",
-      "t": "Un archivo TypeScript abierto en VS Code (OSS). Al buscar la palabra morning, se resalta en las líneas 1 y 4. Se escribe un comentario al final y luego se borra, y el archivo queda como al principio."
+      "h": "04f40ca89d08",
+      "t": "Editando la función buildAgenda en un archivo TypeScript en VS Code (OSS)."
     },
     "rev:code-server:slides[0].clip.alt": {
-      "h": "101195dd15c5",
-      "t": "Un archivo TypeScript abierto en VS Code (OSS). Al buscar la palabra morning, se resalta en las líneas 1 y 4. Se escribe un comentario al final y luego se borra, y el archivo queda como al principio."
+      "h": "04f40ca89d08",
+      "t": "Editando la función buildAgenda en un archivo TypeScript en VS Code (OSS)."
     },
     "rev:code-server:slides[1].alt": {
       "h": "a1393e3ab1ca",

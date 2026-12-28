@@ -201,12 +201,12 @@
       "t": "AFFiNE 是免費工作區，**頁面可以切換成白板，也能再切回來**。"
     },
     "alt:notion:app:affine.slides[0].alt": {
-      "h": "bcbf0c05e10d",
-      "t": "AFFiNE 中的本機 Harbor Ferry Ops 頁面，包含三張卡片的 Kanban 看板。將卡片從 No Status 拖曳到 Todo 後，兩欄的卡片數量都會更新，並加上 Todo 標籤；接著按 Undo，卡片就會移回原處。"
+      "h": "e9041582ee0e",
+      "t": "在 AFFiNE 中編輯 Hilltop Terrace 工作計畫、捲動看板並復原變更。"
     },
     "alt:notion:app:affine.slides[0].clip.alt": {
-      "h": "bcbf0c05e10d",
-      "t": "AFFiNE 中的本機 Harbor Ferry Ops 頁面，包含三張卡片的 Kanban 看板。將卡片從 No Status 拖曳到 Todo 後，兩欄的卡片數量都會更新，並加上 Todo 標籤；接著按 Undo，卡片就會移回原處。"
+      "h": "e9041582ee0e",
+      "t": "在 AFFiNE 中編輯 Hilltop Terrace 工作計畫、捲動看板並復原變更。"
     },
     "alt:notion:app:affine.slides[1].alt": {
       "h": "ac91f1570ec6",

@@ -721,12 +721,12 @@
       "t": "在您在此安裝的版本中，滑鼠快速一筆看起來很平滑，但**更改筆刷大小或硬度並不會改變線條**。"
     },
     "rev:photocraft:story:brush-strokes.clip.alt": {
-      "h": "be818efaafa0",
-      "t": "PhotoCraft 網頁版編輯器在空白的白色畫布上選取了畫筆工具，拖過畫布會畫出一條平滑的黑色 S 形曲線並更新直方圖，然後復原把畫布清空回空白"
+      "h": "6db52bff5e06",
+      "t": "在 PhotoCraft 預設工作區中於海岸燈塔照片上繪製筆觸。"
     },
     "rev:photocraft:story:removing-objects.clip.alt": {
-      "h": "f8c755c8441d",
-      "t": "PhotoCraft 網頁編輯器中，污點修復筆將合成天空照片開闊天空中的一小塊深色塵斑去除，復原後恢復帶塵斑的原圖"
+      "h": "f0d5796d1b97",
+      "t": "在預設工作區中使用 PhotoCraft 修復工具從沙灘上移除救生圈。"
     },
     "rev:photocraft:compat.warning": {
       "h": "28e51189ed61",
