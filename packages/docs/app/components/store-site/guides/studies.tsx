@@ -1,6 +1,7 @@
-import { useT } from "@agent-native/core/client/i18n";
+import { useT, useOptionalLocale } from "@agent-native/core/client/i18n";
 import { Fragment } from "react";
 
+import { localizeStoreHref } from "../../docs-locale";
 import { Highlights } from "../store-highlights";
 import { ImageRow } from "../store-image-row";
 import { ClipCredit, creditText } from "../store-picture-credit";
@@ -26,12 +27,13 @@ const paragraph =
 const studyDivider = "border-t border-[var(--b-border-subtle)] pt-8 md:pt-10";
 
 export function InlineText({ parts }: { parts: Inline[] }) {
+  const locale = useOptionalLocale()?.locale;
   return separateLinks(parts).map((part, i) => (
     <Fragment key={i}>
       {typeof part === "string" ? (
         <Highlights text={part} />
       ) : (
-        <a href={part.href}>{part.text}</a>
+        <a href={localizeStoreHref(part.href, locale)}>{part.text}</a>
       )}
     </Fragment>
   ));
@@ -253,6 +255,7 @@ function StorySection({
 }
 
 function EditSection({ study }: { study: EditStudy }) {
+  const locale = useOptionalLocale()?.locale;
   const { original, more } = study;
   return (
     <section id={study.id} className={beside}>
@@ -266,7 +269,9 @@ function EditSection({ study }: { study: EditStudy }) {
           <a download href={original.download}>
             {original.action}
           </a>
-          <a href={study.evidence.href}>{study.evidence.label}</a>
+          <a href={localizeStoreHref(study.evidence.href, locale)}>
+            {study.evidence.label}
+          </a>
         </div>
         {more && (
           <div className="mt-2 grid max-w-[68ch] gap-2">
@@ -276,7 +281,7 @@ function EditSection({ study }: { study: EditStudy }) {
             </p>
             <a
               className="text-sm underline! underline-offset-4"
-              href={more.href}
+              href={localizeStoreHref(more.href, locale)}
             >
               {more.label}
             </a>

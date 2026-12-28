@@ -81,8 +81,8 @@
       "t": "Mac版 MaterialCraft で、つないだブロックと丸みのある立方体に表示された緑の釉薬タイル"
     },
     "rev:materialcraft:perf": {
-      "h": "8efadeb4a751",
-      "t": "**マテリアルを1つずつ調整するとき、Material Makerのほうがはるかに軽快に感じられます。** レベル調整はそちらではほぼ即座に反映されますが、MaterialCraftでは9秒近く止まることがあります。\n\nMaterial Makerはプロジェクトを開くのも完成テクスチャの書き出しも速かったです。Substance 3D Designerはここには含まれておらず、別のグラフでは結果が異なる場合があります。"
+      "h": "a4449f3cffef",
+      "t": "**Designer は 3 つの作業すべてをより早く終えた。** 1 つの値を変更した後、カラーマップは Designer では約半秒、MaterialCraft では 1 秒半で更新された。"
     },
     "rev:materialcraft:method[0][0]": {
       "h": "1692883ed0a6",
@@ -374,35 +374,35 @@
     },
     "orig:substance-3d-designer:plans": {
       "h": "00dea5c5e94c",
-      "t": "Adobeでは、Substance 3D CollectionのDesignerを月額$59.99で販売しています。\n\nSteamでは、DesignerとPainterを含むIndieプランが月額$24.99です。または、**2026年版を$199.99で買い切り購入**できます。アップデートは2027年3月までです。2026年12月確認。"
+      "t": "Adobeでは、Substance 3D Collectionに含まれるDesignerを月額$59.99で提供しています。\n\nSteamでは、DesignerとPainterが使えるIndieプランが月額$24.99です。または、**2026年版を$199.99で買い切り**できます。アップデートは2027年3月までです。2026年12月に確認。"
     },
     "orig:substance-3d-designer:guideLink": {
       "h": "2a1c9e1c98de",
-      "t": "Substance 3D Designer の代替アプリをすべて見る"
+      "t": "Substance 3D Designerの代替アプリをすべて見る"
     },
     "orig:substance-3d-designer:slides[0].alt": {
       "h": "60277c905aa5",
-      "t": "Substance 3D Designer の石のマテリアル。ブロックをつないだ画面、円柱上の表示、平面画像"
+      "t": "Substance 3D Designerで作成した石のマテリアル。つながったブロック、円柱に適用した状態、平面画像を表示"
     },
     "orig:substance-3d-designer:perf.summary": {
-      "h": "7fcaee5a7976",
-      "t": "**Material Makerなら、テクスチャを少しずつ調整しやすくなります。**Levelsの調整はMaterial Makerでは一瞬でしたが、MaterialCraftでは約9秒かかりました。\n\nMaterial Makerはプロジェクトを開くのも、テクスチャを書き出すのも早くできました。マテリアル1つの時間を計測しました。DesignerはAdobeへのサインインが必要だったため、比較に含められませんでした。"
+      "h": "a4449f3cffef",
+      "t": "**Designer は 3 つの作業すべてをより早く終えた。** 1 つの値を変更した後、カラーマップは Designer では約半秒、MaterialCraft では 1 秒半で更新された。"
     },
     "orig:substance-3d-designer:perf.scope": {
-      "h": "f30e6dc7a6d3",
-      "t": "Linux（NVIDIA L4）で4096ピクセルのマテリアル作業を3種類計測した中央値、各5回 · 2026年12月26日"
+      "h": "c6f60f9b9ed8",
+      "t": "1 台の Mac で 4,096 × 4,096 ピクセル、3 ラウンド · 2026 年 12 月 27 日"
     },
     "orig:substance-3d-designer:perf.method": {
-      "h": "743ebf1d62cc",
-      "t": "2026年12月26日、同じ Ubuntu 24.04 Linux マシン（仮想CPU 16個、メモリ64 GB、NVIDIA L4 GPU）で、Material Maker 1.8（NVIDIA L4 で Vulkan を使うネイティブ Linux ビルド）と MaterialCraft web 0.5.0（同じ NVIDIA L4 上で、--use-angle=gl を指定した Chrome for Testing 159.0.8154.112、ハードウェア OpenGL）を計測しました。両アプリで、4096x4096、8-bit の PNG ビットマップ2つを Levels/Tones と Multiply ブレンドにつないだ自作グラフを使い、BaseColour、Height、Roughness のマップを作成しました。MaterialCraft は内部で16-bit/チャンネル、WebAssembly のCPUスレッド1つを使って計算し、圧縮なしの ZIP ファイルに8-bit Raw PNG を書き出します。Material Maker はデフォルトで GPU 上にてチャンネルごとに16-bit浮動小数点（rgba16f）でノードグラフをレンダリングし、8-bit PNG ファイルを3つ別々に書き出します。各アプリで3つすべての作業を交互の順番で5回ずつ行い、毎回新しいプロセスでアプリを1つだけ開きました。計測値には中央の値を使っています。各作業は、0.1秒までは減点せず、少なくとも1つのアプリで1秒以上かかった場合にのみ評価対象としました。開く時間は、プロジェクトファイルを確定してから512ピクセルのプレビューが描画され、2秒間変化しなくなるまでを計測しました。Levels の境界値の変更は、2048ピクセルのプレビューで色入力の Red 出力の最大値を0.90から0.00に設定し、色が変わったプレビューが表示されて2秒間変化しなくなるまでを計測しました。書き出しは、書き出しを開始してから出力ファイルが2秒間変化しなくなるまでを、新しいセッションで以前の書き出しがない状態で計測しました。"
+      "h": "8eb6f508c804",
+      "t": "2026 年 12 月 27 日に、メモリ 16 GB と macOS 26.6.2 を搭載した 1 台の M4 Mac 上で Substance 3D Designer 16.1.2 と MaterialCraft 0.5.0 を実行した。どちらも 4,096 × 4,096 ピクセルで動作した。3 ラウンドにわたって先行するアプリを交互に入れ替え、各作業では中央値の所要時間を採用した。編集の計測は、数値を適用するキーから最終カラーマップが更新されるまでとした。Designer では Return、MaterialCraft では数字そのものがそのキーに当たる。"
     },
     "orig:substance-3d-designer:perf.limits": {
-      "h": "5a687b45c0fb",
-      "t": "LinuxとNVIDIA L4グラフィックカードでテストしました。macOSやWindowsではテストしていません。Substance 3D DesignerはAdobeへのサインインが必要なため、このLinuxテストには含めていません。今回のテスト対象は、ビットマップベースのLevelsとMultiplyを使ったグラフ1つです。プロシージャルノイズ、FX-Maps、大規模な複数グラフのプロジェクトでは、結果が異なる可能性があります。"
+      "h": "9321c3cc2986",
+      "t": "MaterialCraft は 512 ピクセルのプレビューから始まる。Designer に合わせてこれを引き上げたため、デフォルト設定では MaterialCraft の方が速く感じられる可能性がある。解像度の異なる以前の実行結果は除外した。Material Maker の評価は、MaterialCraft との別途実施した Linux テストに基づく。"
     },
     "orig:substance-3d-designer:perf.evidence": {
       "h": "807d499e54d6",
-      "t": "計測方法と全計測結果"
+      "t": "計測方法とすべての実行結果"
     },
     "gr:reviews/materialcraft:MaterialCraft:Development.s": {
       "h": "6c968f0b846d",
@@ -419,14 +419,6 @@
     "gr:reviews/materialcraft:MaterialCraft:User feedback.st": {
       "h": "a1854e1350e4",
       "t": "報告が少なすぎます"
-    },
-    "gr:reviews/materialcraft:Substance 3D Designer:Performance.s": {
-      "h": "e4a540ddbd6b",
-      "t": "Substance 3D Designerの時間は計測していません。Adobeへのサインインが必要なため、Linuxテストには含めていません。"
-    },
-    "gr:reviews/materialcraft:Substance 3D Designer:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "未テスト"
     },
     "rev:materialcraft:slides[0].alt": {
       "h": "748949bf1687",

@@ -4544,8 +4544,8 @@ const enUS = {
     sourceLink: "free and open source",
   },
   speed: {
-    pictureAppsTimed:
-      "Our speed grades for InvokeAI and ComfyUI compare those two apps only, with the same model on the same Mac. Each picture still took at least a minute in both. We timed ComfyUI’s own public code from Dec 16, 2026, not the modified copy that Get installs. Midjourney wasn’t in that test.",
+    linkedTests:
+      "{{shared}} ran in two tests, and we used it to put {{extra}} on the same scale as the {{other}} test. This assumes {{extra}} and {{shared}} would differ by as much on those jobs.",
     separateTests:
       "{{shared}} appears in two comparisons. Its grade comes from the {{other}} test. {{extra}}’s grade comes from a separate test against {{shared}}.",
     timedVersion:

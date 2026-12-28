@@ -1,11 +1,11 @@
 import type { Trial } from "../store-fieldwork";
 
 const summary =
-  "MuseScore Studio transposed 240 bars in 0.33 seconds on Linux, compared with 13.47 seconds in Frescobaldi. The Mac comparison with Sibelius First uses a much longer score, so the times aren’t directly comparable.";
+  "MuseScore Studio was much faster than Frescobaldi at all three jobs on Linux, but a mistake in our score file made Frescobaldi’s times too long. The Mac comparison with Sibelius First uses a much longer score, so the times aren’t directly comparable.";
 const method =
   "We timed MuseScore Studio 4.7.8 and LilyPond 2.24.3 with Frescobaldi 3.3.0 on December 26, 2026, on the same Linux machine (8 cores). Each app ran three rounds, alternating which app went first, after untimed practice passes, and the middle time counts. Each app gets a tenth of a second per job without a deduction, and a job only counts if at least one app needed a second or more. Opening runs from the confirming input (Run in Frescobaldi’s MusicXML import, Return in MuseScore Studio’s open dialog) until the finished pages first appear in a screen recording and then stay unchanged for two seconds; those two seconds are not counted. Transposing runs from OK in the transpose dialog in both apps to the same screen end; in Frescobaldi the extra Engrave click after the rewrite is inside that time. Exporting as MIDI runs from the final click until the exported file stops changing. We checked the finished pages in every round and that every MIDI file held the same 7,680 transposed notes.";
 const limits =
-  "Transposing in Frescobaldi needs one more click (Engrave) before the new pages appear, and that click is inside the timed job. The screen was recorded during the first two jobs in both apps, which made engraving in Frescobaldi about 6% slower; without that effect its score would be 6.1, still a D.";
+  "Transposing in Frescobaldi needs one more click (Engrave) before the new pages appear, and that click is inside the timed job. The screen was recorded during the first two jobs in both apps, which made engraving in Frescobaldi about 6% slower; without that effect it would still get a D. Our score file had a mistake. It gave each note four times its proper length. MuseScore Studio still laid out 240 bars, but Frescobaldi laid out 960 and had more pages to make, so its times are too long. Even at half those times, it would still get a D. We’re repeating this test with a corrected file.";
 const source =
   "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/musescore-lilypond/README.md";
 

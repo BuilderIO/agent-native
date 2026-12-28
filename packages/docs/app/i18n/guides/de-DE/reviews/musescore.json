@@ -366,23 +366,23 @@
     },
     "orig:sibelius:plans": {
       "h": "917b9d8b7c60",
-      "t": "Sibelius First ist für Partituren mit bis zu acht Notenzeilen kostenlos. Zum Bearbeiten größerer Partituren benötigen Sie eine kostenpflichtige Version. Die aktuellen Preise finden Sie auf der Seite von Avid. Stand: Dezember 2026."
+      "t": "Sibelius First ist für Partituren mit bis zu acht Systemen kostenlos. Zum Bearbeiten größerer Partituren benötigen Sie eine kostenpflichtige Version. Die aktuellen Preise finden Sie auf der Seite von Avid. Stand: Dezember 2026."
     },
     "orig:sibelius:guideLink": {
       "h": "dd0235db5035",
-      "t": "Die kostenlose Sibelius-Alternative ansehen"
+      "t": "Kostenlose Sibelius-Alternative ansehen"
     },
     "orig:sibelius:slides[0].alt": {
       "h": "188dcc5afcc9",
-      "t": "Sibelius Ultimate mit geöffneter Partitur für zwei Gitarren, mit Noten und Tabulatur unter den Notationswerkzeugen"
+      "t": "Sibelius Ultimate mit einer geöffneten Partitur für zwei Gitarren, die Noten und Tabulatur unter den Notationstools zeigt"
     },
     "orig:sibelius:slides[0].caption": {
       "h": "7d42e899bc6f",
-      "t": "Die kostenpflichtige Ultimate-Version. Sibelius ist eine Marke von Avid, das mit diesem Ratgeber nicht verbunden ist."
+      "t": "Die kostenpflichtige Ultimate-Version. Sibelius ist eine Marke von Avid. Avid hat nichts mit diesem Ratgeber zu tun."
     },
     "orig:sibelius:perf.summary": {
-      "h": "dc48d34def3f",
-      "t": "MuseScore Studio transponierte 240 Takte in 0,33 Sekunden unter Linux, gegenüber 13,47 Sekunden in Frescobaldi. Der Mac-Vergleich mit Sibelius First verwendet eine viel längere Partitur, die Zeiten sind also nicht direkt vergleichbar."
+      "h": "9f18c19c9e3e",
+      "t": "MuseScore Studio war unter Linux bei allen drei Aufgaben deutlich schneller als Frescobaldi, doch ein Fehler in unserer Partiturdatei hat die Zeiten von Frescobaldi zu lang gemacht. Der Mac-Vergleich mit Sibelius First verwendet eine deutlich längere Partitur, sodass die Zeiten nicht direkt vergleichbar sind."
     },
     "orig:sibelius:perf.scope": {
       "h": "03bc245795bc",
@@ -390,23 +390,23 @@
     },
     "orig:sibelius:perf.method": {
       "h": "5e039434bd14",
-      "t": "Wir haben MuseScore Studio 4.7.8 und LilyPond 2.24.3 mit Frescobaldi 3.3.0 am 26. Dezember 2026 auf demselben Linux-Rechner (8 Kerne) gemessen. Jede App durchlief nach ungemessenen Übungsdurchläufen drei Runden. Dabei wechselte sich ab, welche App zuerst lief, und es zählt jeweils die mittlere Zeit. Jede App erhält pro Aufgabe ein Zehntelpunkt ohne Abzug. Eine Aufgabe zählt nur, wenn mindestens eine App eine Sekunde oder länger brauchte. Beim Öffnen läuft die Zeit ab der Bestätigung der Eingabe (Run beim MusicXML-Import in Frescobaldi, Return im Öffnen-Dialog von MuseScore Studio), bis die fertigen Seiten erstmals in einer Bildschirmaufnahme erscheinen und anschließend zwei Sekunden unverändert bleiben. Diese zwei Sekunden zählen nicht mit. Beim Transponieren läuft die Zeit in beiden Apps ab OK im Transponieren-Dialog bis zum selben Ende auf dem Bildschirm. In Frescobaldi zählt der zusätzliche Klick auf Engrave nach der Neuberechnung mit. Beim Export als MIDI läuft die Zeit ab dem letzten Klick, bis sich die exportierte Datei nicht mehr ändert. Wir haben die fertigen Seiten in jeder Runde geprüft und kontrolliert, dass jede MIDI-Datei dieselben 7,680 transponierten Noten enthielt."
+      "t": "Wir haben MuseScore Studio 4.7.8 und LilyPond 2.24.3 mit Frescobaldi 3.3.0 am 26. Dezember 2026 auf demselben Linux-Rechner (8 Kerne) gemessen. Jede App lief nach nicht gewerteten Übungsdurchläufen drei Runden. Dabei wechselten wir ab, welche App zuerst startete. Gewertet wurde jeweils die mittlere Zeit. Für jede Aufgabe erhält eine App eine Zehntelsekunde, sofern sie nicht abgewertet wird. Eine Aufgabe zählt nur, wenn mindestens eine App eine Sekunde oder länger brauchte. Beim Öffnen messen wir ab der bestätigenden Eingabe (Run beim MusicXML-Import in Frescobaldi, Return im Öffnen-Dialog von MuseScore Studio), bis die fertigen Seiten in einer Bildschirmaufnahme erstmals erscheinen und anschließend zwei Sekunden lang unverändert bleiben. Diese zwei Sekunden werden nicht mitgezählt. Beim Transponieren messen wir ab OK im Transponieren-Dialog beider Apps bis zum gleichen Bildschirm-Endpunkt. In Frescobaldi zählt der zusätzliche Klick auf Engrave nach der Neuberechnung mit. Beim MIDI-Export messen wir ab dem letzten Klick, bis sich die exportierte Datei nicht mehr ändert. Wir haben die fertigen Seiten in jeder Runde geprüft und sichergestellt, dass jede MIDI-Datei dieselben 7,680 transponierten Noten enthielt."
     },
     "orig:sibelius:perf.limits": {
-      "h": "1604d52e925b",
-      "t": "Beim Transponieren in Frescobaldi ist ein zusätzlicher Klick auf Engrave nötig, bevor die neuen Seiten erscheinen. Dieser Klick zählt zur gemessenen Aufgabe. Während der ersten beiden Aufgaben in beiden Apps wurde der Bildschirm aufgenommen. Dadurch dauerte das Notenstechen in Frescobaldi etwa 6 % länger. Ohne diesen Effekt läge die Bewertung bei 6.1, also weiterhin bei D."
+      "h": "e0e379501fcf",
+      "t": "Das Transponieren in Frescobaldi braucht einen zusätzlichen Klick (Engrave), bevor die neuen Seiten erscheinen, und dieser Klick zählt zur gemessenen Zeit. Der Bildschirm wurde bei den ersten beiden Aufgaben in beiden Apps aufgezeichnet, was das Notensetzen in Frescobaldi um etwa 6% langsamer machte; ohne diesen Effekt würde Frescobaldi weiterhin eine D bekommen. Unsere Partiturdatei enthielt einen Fehler. Sie gab jeder Note die vierfache Länge. MuseScore Studio setzte weiterhin 240 Takte, Frescobaldi dagegen 960 und musste mehr Seiten erzeugen, sodass seine Zeiten zu lang sind. Selbst bei der Hälfte dieser Zeiten würde Frescobaldi weiterhin eine D bekommen. Wir wiederholen diesen Test mit einer korrigierten Datei."
     },
     "orig:sibelius:perf.evidence": {
       "h": "807d499e54d6",
-      "t": "So haben wir gemessen, mit jedem einzelnen Durchlauf"
+      "t": "So haben wir gemessen, alle Durchläufe"
     },
     "orig:sibelius:st:musescore-opening-an-imported-score.heading": {
       "h": "18655a7998ac",
       "t": "Was sollten Sie vor dem Drucken einer Stimme prüfen?"
     },
     "orig:sibelius:st:musescore-opening-an-imported-score.body": {
-      "h": "0dc4330a06d8",
-      "t": "**Zoomen Sie auf die Wörter und Dynamikangaben.** Bögen und Dynamikangaben wurden beim MusicXML-Import in MuseScore Studio übernommen, aber das Wort „sempre“ landete über „pp“. Die Partitur stammte aus einer früheren Version von MuseScore. Eine Partitur aus Sibelius haben wir nicht ausprobiert."
+      "h": "b0ccd1ed4bf3",
+      "t": "**Importierte Wörter und Dynamik können sich überlagern.** Bei diesem MusicXML-Import in MuseScore Studio wurden Bögen und Dynamik übertragen, aber „sempre“ landete auf „pp“ (die Datei stammte aus einer früheren MuseScore-Version; wir haben hier keinen Sibelius-Export getestet)."
     },
     "orig:sibelius:st:musescore-opening-an-imported-score.img[0].alt": {
       "h": "f4e97a075eba",

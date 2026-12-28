@@ -1,4 +1,4 @@
-import { useT } from "@agent-native/core/client/i18n";
+import { useOptionalLocale, useT } from "@agent-native/core/client/i18n";
 import { Link } from "react-router";
 
 import type { reviewReport } from "../../lib/store-review.server";
@@ -68,7 +68,7 @@ const link = "w-fit text-sm font-medium underline! underline-offset-4";
 const words = {
   compare: "Compare other ",
   alternatives: " alternatives",
-  verdict: "Should you switch?", // i18n-ignore: English review routes only.
+  verdict: "Should you switch?",
 };
 
 // Reviews don't link to the app page, which credits every clip. These show
@@ -104,8 +104,12 @@ export function StoreReview({
   original: localizedOriginal,
   questions: localizedQuestions,
   taskLabels,
+  featureNames,
+  appendixNames,
 }: ReturnType<typeof reviewReport> & {
   translatedSpeedNotes?: string[];
+  featureNames?: readonly string[] | undefined;
+  appendixNames?: readonly string[] | undefined;
   taskLabels?: Record<string, string> | undefined;
   original?: ReturnType<typeof reviewOriginal>;
   questions?: ReturnType<
@@ -113,6 +117,7 @@ export function StoreReview({
   >;
 }) {
   const t = useT();
+  const locale = useOptionalLocale()?.locale ?? "en-US";
   const listed = storeApps.find((entry) => entry.id === review.id);
   // An app that isn't in the Store links to its own website instead.
   const outside = listed ? undefined : outsideApp(review.name);
@@ -288,6 +293,7 @@ export function StoreReview({
             {hero.length > 0 && <EditorWindows windows={hero} />}
           </header>
           <GradeTable
+            matrixLive={Boolean(featureNames)}
             products={products}
             notice={separateSpeedNotice}
             notes={translatedSpeedNotes}
@@ -318,7 +324,7 @@ export function StoreReview({
           <SectionNav
             sections={{
               interface: true,
-              matrix: true,
+              matrix: locale === "en-US" || Boolean(featureNames),
               "file-compatibility": true,
               performance: Boolean(timings),
               workflows: studies.length > 0,
@@ -391,6 +397,8 @@ export function StoreReview({
             </section>
           )}
           <FeatureReport
+            resolvedNames={featureNames}
+            appendixNames={appendixNames}
             slug={review.original}
             intro={
               <div className="grid gap-3">
@@ -400,7 +408,9 @@ export function StoreReview({
                   to={path(`/apps/alternatives/${review.original}/`)}
                   className={link}
                 >
-                  {words.compare + original.name + words.alternatives}
+                  {locale === "en-US"
+                    ? words.compare + original.name + words.alternatives
+                    : t("alternatives.linkTitle", { product: original.name })}
                 </Link>
               </div>
             }
@@ -459,7 +469,12 @@ export function StoreReview({
             }
           />
           <ReviewMods appId={app.id} name={review.name} used={used} />
-          <Recommendation heading={words.verdict} text={review.takeaway} />
+          <Recommendation
+            heading={
+              locale === "en-US" ? words.verdict : t("section.recommendation")
+            }
+            text={review.takeaway}
+          />
           <ComparisonQuestions slug={review.id} items={localizedQuestions} />
 
           <RelatedGuides

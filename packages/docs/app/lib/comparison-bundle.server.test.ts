@@ -104,7 +104,7 @@ it("shares one translated explanation between the apps it covers", async () => {
   expect(lines[0]).toContain("AFFiNE");
 });
 
-it("keeps every English speed grade on each translated review with current notes", async () => {
+it("resolves feature tables and keeps speed grades on translated reviews with current notes", async () => {
   for (const review of reviews) {
     const english = await loadLocalizedReview("en-us", review.id);
     assert(english);
@@ -112,6 +112,8 @@ it("keeps every English speed grade on each translated review with current notes
       if (locale === "en-US") continue;
       const result = await loadLocalizedReview(locale.toLowerCase(), review.id);
       assert(result);
+      const names = "featureNames" in result ? result.featureNames : undefined;
+      expect(names?.length ?? 0).toBeGreaterThan(0);
       const table = gradeCoverage([
         appValues(guideScore(result.score)),
         originalValues(result.originalScores),

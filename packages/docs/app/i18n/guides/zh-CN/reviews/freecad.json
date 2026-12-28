@@ -121,8 +121,8 @@
       "t": "FreeCAD 中带有两个孔的灰色支架。视图从斜角转为正上方，然后再转回来。"
     },
     "rev:freecad:perf": {
-      "h": "0b4ca7e3b9b6",
-      "t": "**SolidCraft 比 FreeCAD 明显更利落**，尤其是在打开和导出沉重的 STEP 装配体时。FreeCAD 在缩放整个模型时稍快一些，不过它在那次任务中崩溃过一次。\n\nSOLIDWORKS 只在 Windows 上运行，所以这里没有计时，不同机型上的速度也可能不同。"
+      "h": "ec37b01d6d83",
+      "t": "**首次导入一个包含 4,000 个零件的模型时，SolidCraft 的速度几乎是 FreeCAD 的三倍。** SolidCraft 的导出速度也更快。FreeCAD 在缩放整个模型时稍快一些，不过它在那项操作中崩溃过一次。\n\n这里没有测试 SOLIDWORKS，因为它只能在 Windows 上运行，而且其他模型的速度可能会有所不同。"
     },
     "rev:freecad:method[0][0]": {
       "h": "3dc60a2d4a71",
@@ -494,7 +494,7 @@
     },
     "orig:solidworks:plans": {
       "h": "544ff8d54128",
-      "t": "**商用 SOLIDWORKS 的 Design Standard 单用户方案起价为每年 $2,820**，适用于美国用户，未含当地税费。\n\nProfessional 版增加照片级渲染功能，价格为每年 $3,456。Premium 版增加布线功能，价格为每年 $4,716。\n\n个人项目可选 SOLIDWORKS for Makers，价格为每年 $48。商用 SOLIDWORKS 无法打开 Makers 原生文件。\n\n价格核实于 2026 年 12 月。"
+      "t": "**商业版 SOLIDWORKS 的 Design Standard 套餐起价为每年 $2,820**，适用于一位美国用户，未含当地税费。\n\nProfessional 套餐每年 $3,456，增加照片级渲染功能。Premium 套餐每年 $4,716，增加电缆布线功能。\n\n个人项目可选 SOLIDWORKS for Makers，每年 $48。商业版 SOLIDWORKS 无法打开 Makers 原生文件。\n\n价格核实于2026年12月。"
     },
     "orig:solidworks:guideLink": {
       "h": "41705c39216b",
@@ -506,39 +506,39 @@
     },
     "orig:solidworks:slides[1].alt": {
       "h": "2c4408c6be0e",
-      "t": "SOLIDWORKS 中，线缆穿过透明的电子设备外壳"
+      "t": "SOLIDWORKS 中电缆布设在透明电子设备外壳内"
     },
     "orig:solidworks:slides[1].caption": {
       "h": "fbb2498de6a7",
-      "t": "需要 Premium 方案。"
+      "t": "需要 Premium 套餐。"
     },
     "orig:solidworks:perf.summary": {
-      "h": "0aa6b1dbffed",
-      "t": "**与 FreeCAD 相比，SolidCraft 用起来很快**，尤其是在打开大型模型时。在 SolidCraft 中，我们大约一秒就能看到整个模型，而 FreeCAD 花了八秒。\n\nSolidCraft 导出模型所用的时间也大约只有 FreeCAD 的一半。FreeCAD 调整模型大小快了半秒，不过在这项操作中崩溃过一次。\n\n我们在 Mac 上测试了一个大型模型。我们没有测 SOLIDWORKS 的用时，它运行于 Windows。"
+      "h": "ec37b01d6d83",
+      "t": "**首次导入一个包含 4,000 个零件的模型时，SolidCraft 的速度几乎是 FreeCAD 的三倍。** SolidCraft 的导出速度也更快。FreeCAD 在缩放整个模型时稍快一些，不过它在那项操作中崩溃过一次。\n\n这里没有测试 SOLIDWORKS，因为它只能在 Windows 上运行，而且其他模型的速度可能会有所不同。"
     },
     "orig:solidworks:perf.scope": {
-      "h": "a691251ea6ff",
-      "t": "三个任务的中位用时，每个任务使用一个包含 4,000 个零件的模型，各测试三轮 · 2026 年 12 月 25 日"
+      "h": "52018614c08e",
+      "t": "使用一个包含 4,000 个零件的模型进行三项操作测试，每项测试重复三轮，中位时间 · 2026 年 12 月 25 日和 27 日"
     },
     "orig:solidworks:perf.method": {
-      "h": "9a01649e6e0b",
-      "t": "2026 年 12 月 25 日，我们在同一台 Mac mini（M4，10 核，16 GB 内存，macOS 26.6.2）上，用同一个文件计时测试了 FreeCAD 26.3.0 和 SolidCraft 0.71.0 Mac 应用。每款应用每项任务都执行三次，取中间值。画面停止变化或文件完成写入时停止计时。每款应用每项任务均有 0.1 秒的宽限时间，不扣分。另一位评审在不知道计时结果的情况下检查了练习图片。每次导出后，我们都会重新打开文件并检查全部 4,000 个零件。模型是一个 32.6 MB 的 STEP 文件，包含 4,000 个相同的钻孔板件，由我们自己的脚本生成。打开计时从导入窗口中最后一次点击开始，直到整个模型显示完毕。放大模型的计时包括每次点击或按键后的等待时间：直到放大的预览出现，以及点击 OK 后的等待。在 FreeCAD 中，还包括确认原点后等待缩放字段出现的时间。导出计时从点击 Save 开始，直到文件完全写入。FreeCAD 放大模型的速度快了约半秒。SolidCraft 用时 0.7 秒导出，FreeCAD 用时 1.4 秒。我们没有计时 SOLIDWORKS。"
+      "h": "833a7e48c8d2",
+      "t": "我们在同一台 Mac mini（M4，10 核，16 GB 内存，macOS 26.6.2）上，用同一个文件测试了 FreeCAD 26.3.0 和 SolidCraft 0.71.0 Mac 版应用。我们在 2026 年 12 月 25 日测试了缩放和导出。12 月 27 日，我们在两个应用中重复了打开测试，因为在第一次测试中 SolidCraft 已经打开过这个文件。新的计时结果衡量的是首次导入。每个应用都把每项操作重复了三遍，取中间值。计时在画面停止变化或文件完成写入时停止。每项操作给每个应用 0.1 秒的宽限，不扣减。一位单独的核查人员在不看计时结果的情况下查看了练习截图。每次导出后，我们都会重新打开文件并检查全部 4,000 个零件。这个模型是一个 32.6 MB 的 STEP 文件，包含 4,000 块相同的钻孔板，由我们自己的脚本生成。打开的计时从导入窗口中的最后一次点击开始，直到整个模型完全显示出来。将尺寸加倍的计时包括每次点击或按键后的等待时间：直到放大后的预览出现，以及点击确定之后。在 FreeCAD 中，这还包括在确认原点后等待缩放字段出现的时间。导出的计时从点击保存开始，直到文件完全写入。FreeCAD 完成尺寸加倍大约快了半秒。SolidCraft 的导出用了 0.7 秒，FreeCAD 用了 1.4 秒。我们还没有测试 SOLIDWORKS。"
     },
     "orig:solidworks:perf.limits": {
-      "h": "549e344e3655",
-      "t": "FreeCAD 在四次计时尝试中崩溃过一次，发生在放大模型的第二步。我们不知道崩溃原因。测试脚本可能起了作用。我们舍弃了那次尝试并重新进行了该轮测试，计分只采用重试结果。在更早的一次非计时尝试中，点击 OK 缩放模型时 FreeCAD 也崩溃了。另外，在其他未计时的尝试中，我们正常退出 FreeCAD 后，macOS 显示“FreeCAD 意外退出”。有一次我们先导出了文件，文件已经完整写入。SolidCraft 的导出窗口打开时，计时开始前它已经完成了部分导出。把这部分工作加入两款应用后，评分和每项任务的最快应用都不变（FreeCAD 45.6，SolidCraft 97.5）。如果只给其中一款应用加上这部分工作，FreeCAD 的得分会是 40.8 到 47.4，仍为 D。在 FreeCAD 的两步练习中，评审看到完成画面的时间比我们的计时早：打开时早 0.46 秒，放大时早 0.16 秒。扣除这些时间后，FreeCAD 得分为 43.3，SolidCraft 为 96.4。字母等级均不变。SolidCraft 在 Open 窗口中等待时，仍在使用约一个处理器核心的 14% 算力。开始任何计分轮次前，我们都提高了两款应用在这类后台工作中的限制。放大后模型的位置有所不同：FreeCAD 围绕原点缩放，SolidCraft 围绕模型中心缩放。尺寸相同。计分前我们停止或搁置了其他十二次尝试，原因都不是应用故障。"
+      "h": "a2ba51058514",
+      "t": "FreeCAD 在四次计时测试中有一次崩溃，发生在尺寸加倍的第二步。我们不知道崩溃的原因。我们的测试脚本可能也有影响。我们剔除了那一次测试并重复了那一轮，只有重复测试的结果被计入。在一次更早的未计时尝试中，FreeCAD 在我们点击确定来缩放模型时也崩溃了。另外，在其他未计时的尝试中，我们正常退出后，macOS 却显示“FreeCAD 意外退出”。当我们先导出过文件时，文件已经是完整的了。SolidCraft 在导出窗口打开时已经完成了部分工作。我们在两个应用中都从点击保存开始计时。SolidCraft 在它的打开窗口中等待时，仍在使用大约一个处理器核心 14% 的占用。我们在任何计入结果的测试轮次开始前，都提高了两个应用在这类后台工作上的限制。放大后模型的位置不同：FreeCAD 围绕原点进行缩放，SolidCraft 围绕模型中间进行缩放。尺寸是相同的。我们在评分前停止或搁置了另外十二次尝试，没有一次是因为两个应用本身的故障。"
     },
     "orig:solidworks:perf.evidence": {
       "h": "807d499e54d6",
-      "t": "计时方法和每次测试记录"
+      "t": "计时方法和每次运行记录"
     },
     "orig:solidworks:st:resize-a-part.heading": {
       "h": "fdd8c7bf05ff",
-      "t": "能否只根据一个尺寸调整零件，而不用重新绘制孔？"
+      "t": "能否只修改一个尺寸就调整零件，而不用重新画孔？"
     },
     "orig:solidworks:st:resize-a-part.body": {
       "h": "56e8f549eab2",
-      "t": "在 Linux 上使用 FreeCAD 可以，只要将厚度关联到电子表格单元格。**在 14、16 和 22 mm 时，我们载具上的凹槽和两个螺纹孔都保持在原位**，不过每种尺寸仍需编辑单元格引用。SolidCraft 的建模指南介绍了如何根据草图尺寸更新关联特征；我们还没有在这个零件上测试过。"
+      "t": "在 Linux 上使用 FreeCAD 可以，前提是将厚度关联到电子表格单元格。**在 14、16 和 22 mm 时，我们载体的凹槽和两个螺纹孔都保持在原位**，不过每种尺寸仍需编辑单元格引用。SolidCraft 的建模指南介绍了如何根据草图尺寸更新相关特征；我们还没有在这个零件上测试。"
     },
     "orig:solidworks:st:resize-a-part.img[0].alt": {
       "h": "6467d3256200",
@@ -546,27 +546,27 @@
     },
     "orig:solidworks:st:resize-a-part.img[1].alt": {
       "h": "d127ddca0c68",
-      "t": "载具旁的 FreeCAD 电子表格，已选中 22 mm 单元格"
+      "t": "载体旁边显示 FreeCAD 电子表格，已选中 22 mm 单元格"
     },
     "orig:solidworks:st:resize-a-part.img[2].alt": {
       "h": "c49a0feb9c31",
       "t": "FreeCAD 中孔内螺旋螺纹的近景"
     },
     "orig:solidworks:st:shop-drawing-and-overlaps.heading": {
-      "h": "63fed8b55d21",
-      "t": "把图纸交给加工厂前，应该检查什么？"
+      "h": "d662a2760e1c",
+      "t": "FreeCAD 车间图纸还需要什么？"
     },
     "orig:solidworks:st:shop-drawing-and-overlaps.body": {
-      "h": "87841f775c1f",
-      "t": "我们的 FreeCAD 图纸在 PDF 中保留了全部四个视图和六个尺寸。交付前，**请检查标题栏中的示例材料和公差值**。我们的图纸还需要补充孔的标注和凹槽深度。我们还检查了另一个支架上的两个零件是否重叠。蓝色月牙形区域显示了它们在该位置会发生碰撞。我们没有测试完整的运动范围。"
+      "h": "176e5059e2c5",
+      "t": "**FreeCAD 的图纸模板标题栏里自带占位用的材料和公差数值。** 我们导出的 PDF 保留了全部四个视图和六个尺寸，但仍缺少孔标注和型腔深度。\n\nFreeCAD 还可以高亮显示两个选中零件在固定位置的重叠区域，图中用蓝色月牙形表示。我们没有测试全运动范围内的碰撞检测。"
     },
     "orig:solidworks:st:shop-drawing-and-overlaps.img[0].alt": {
       "h": "26d391c79fd1",
-      "t": "FreeCAD 中的 A3 图纸，展示载具的四个视图和六个尺寸"
+      "t": "FreeCAD 中的 A3 图纸，展示载体的四个视图和六个尺寸"
     },
     "orig:solidworks:st:shop-drawing-and-overlaps.img[1].alt": {
       "h": "85074ccb3de7",
-      "t": "FreeCAD 中，中央孔旁的蓝色月牙形区域标出了重叠材料"
+      "t": "FreeCAD 中中央孔旁的蓝色弧形标出了重叠材料"
     },
     "orig:solidworks:st:milling-simulation.heading": {
       "h": "4121ea486599",
@@ -574,11 +574,11 @@
     },
     "orig:solidworks:st:milling-simulation.body": {
       "h": "4be7ffc76f85",
-      "t": "**虚拟刀具在角落留下了两条细小残料。**FreeCAD 让我们在切割金属前发现了它们。GRBL 程序涵盖了凹槽和外边缘，螺纹孔留待另一道工序加工。FreeCAD 提示缺少机器。我们没有核实切削设置，也没有在铣床上运行该程序。SolidCraft 将加工功能列在了开发路线图中。"
+      "t": "**虚拟刀具在角落留下了两条细料。**FreeCAD 让我们在切割金属前发现了它们。GRBL 程序涵盖了凹槽和外边缘，螺纹孔则留待另一道工序加工。FreeCAD 提示未检测到机床。我们没有核实切割设置，也没有在铣床上运行该程序。SolidCraft 将加工功能列入了路线图。"
     },
     "orig:solidworks:st:milling-simulation.img[0].alt": {
       "h": "b0f73bb1ab83",
-      "t": "FreeCAD 仿真画面：刀具抬起在凹槽上方，角落处有细条状残料"
+      "t": "FreeCAD 仿真画面，刀具抬起在凹槽上方，角落留有窄条"
     },
     "gr:reviews/freecad:FreeCAD:Compatibility.s": {
       "h": "942597cc0972",

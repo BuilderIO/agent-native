@@ -1,6 +1,6 @@
 import { useOptionalLocale } from "@agent-native/core/client/i18n";
 
-import { sitePathForLocale } from "../docs-locale";
+import { localizeStoreHref } from "../docs-locale";
 import { reviewFor } from "./guides";
 import { guideData } from "./guides/comparisons";
 import { Highlights } from "./store-highlights";
@@ -487,9 +487,7 @@ export function ComparisonQuestions({
               ))}
               <a
                 className="text-sm underline underline-offset-4 hover:text-[var(--b-text-primary)]"
-                href={href.replace(/^\/apps\/[^?#]*/, (path) =>
-                  sitePathForLocale(path, locale),
-                )}
+                href={localizeStoreHref(href, locale)}
               >
                 {label}
               </a>

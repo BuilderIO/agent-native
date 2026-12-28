@@ -1865,11 +1865,7 @@ it.each([
 );
 
 it.each([
-  [
-    "midjourney",
-    // oracle-change: The shorter note gives the same reason, and only the local apps have a speed grade.
-    "Midjourney runs on its own servers, so only the local apps are graded.",
-  ],
+  // oracle-change: Midjourney was timed against ComfyUI, so it has a speed grade now.
   [
     "solidworks",
     "SOLIDWORKS only runs on Windows, so we can’t time it on the same Mac as FreeCAD and SolidCraft.",
@@ -2011,7 +2007,10 @@ it("pins every generated separate-tests note across comparisons and reviews and 
       "Ableton Live’s and openDAW’s speed grades compare them on a Mac with 16 audio tracks. Helio’s grade compares it with openDAW on MIDI jobs on Linux.",
     // oracle-change: Conductor and T3 Code have their own test, and Emdash keeps the one with T3 Code.
     conductor:
-      "Speed grades here come from two separate tests, so they can’t all be compared with each other. T3 Code appears in both tests; its grade comes from the one with Conductor.",
+      "Speed grades here come from two tests. T3 Code ran in both, and we used it to put Emdash on the same scale as the Conductor test. This assumes Emdash and T3 Code would differ by as much on those jobs.",
+    // oracle-change: Midjourney and ComfyUI have their own test, and InvokeAI keeps the one with ComfyUI.
+    midjourney:
+      "Speed grades here come from two tests. ComfyUI ran in both, and we used it to put InvokeAI on the same scale as the Midjourney test. This assumes InvokeAI and ComfyUI would differ by as much on those jobs.",
     dropbox:
       "Speed grades here come from two separate tests, so they can’t all be compared with each other. Nextcloud was tested on Linux, Syncthing, Dropbox and Google Drive on a Mac. Syncthing ran in both, and its grade comes from the Mac.",
 
@@ -2075,6 +2074,10 @@ it("pins every generated separate-tests note across comparisons and reviews and 
       "The table compares Pixelmator Pro with Compositor on one file and PhotoCraft with Compositor on another. The M5 test below uses the same file for all three and doesn’t affect Overall.",
     "google-chrome":
       "Speed grades here come from two separate tests, so they can’t all be compared with each other. Google Chrome appears in both tests; its grade comes from the one with Brave.",
+    "substance-3d-designer":
+      "Speed grades here come from two tests. MaterialCraft ran in both, and we used it to put Material Maker on the same scale as the Substance 3D Designer test. This assumes Material Maker and MaterialCraft would differ by as much on those jobs.",
+    tableplus:
+      "Speed grades here come from two tests. TablePlus ran in both, and we used it to put DbGate on the same scale as the TablePlus test. This assumes DbGate and TablePlus would differ by as much on those jobs.",
     datagrip:
       "Speed grades here come from two separate tests, so they can’t all be compared with each other. DataGrip appears in both tests; its grade comes from the one with DBeaver.",
     // oracle-change: Photoshop now has a speed grade from its own Mac test with GIMP and PhotoCraft.

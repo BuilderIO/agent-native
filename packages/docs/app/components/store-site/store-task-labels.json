@@ -15,6 +15,7 @@
     "Change an existing picture": "تغيير صورة موجودة",
     "Change one Levels output bound at 2048 px preview": "تغيير أحد حدود إخراج Levels عند معاينة 2048 px",
     "Change one label in a 300-node flowchart": "تغيير تسمية واحدة في مخطط انسيابي من 300 عقدة",
+    "Change one value and update the color map": "غيّر قيمة واحدة وحدّث خريطة الألوان",
     "Change the start date eight times": "تغيير تاريخ البدء ثماني مرات",
     "Clear the whole draft": "مسح المسودة بالكامل",
     "Complete 250 tasks at once": "إكمال 250 مهمة دفعة واحدة",
@@ -67,6 +68,7 @@
     "Export the transposed score as MIDI": "تصدير النوتة الموسيقية المنقولة بصيغة MIDI",
     "Export the whole drawing as an A3 PDF": "تصدير الرسمة بالكامل بصيغة PDF بحجم A3",
     "Export three 4096-pixel 8-bit Unreal Engine PBR maps": "تصدير ثلاث خرائط PBR خاصة بـ Unreal Engine بأبعاد 4096 بكسل و8 بت",
+    "Export three 4096-pixel maps": "صدّر ثلاث خرائط بدقة 4096 بكسل",
     "Export three 4096-pixel maps as 8-bit PNG": "تصدير ثلاث خرائط بأبعاد 4096 بكسل بصيغة PNG بـ 8 بت",
     "Export to CSV": "التصدير إلى CSV",
     "Fill one formula down 25,000 rows": "تعبئة صيغة واحدة لأسفل 25,000 صف",
@@ -138,6 +140,7 @@
     "Open a folder of 100,000 messages": "فتح مجلد يحتوي على 100,000 رسالة",
     "Open a full month": "فتح شهر كامل",
     "Open a manual with 36,000 entries and jump to the end": "افتح دليلاً يحتوي على 36,000 إدخال وانتقل إلى نهايته",
+    "Open a material graph": "افتح مخطط مادة",
     "Open a message from a link": "افتح رسالة من رابط",
     "Open a model with 4,000 parts": "افتح نموذجاً يحتوي على 4,000 جزء",
     "Open a project with 300 tasks and scroll to the end": "افتح مشروعاً يحتوي على 300 مهمة ومرر إلى نهايته",
@@ -275,7 +278,10 @@
     "Zoom out to all 300,000 objects": "صغّر لعرض جميع الكائنات البالغ عددها 300,000",
     "Show a 22 MB file in the terminal": "عرض ملف حجمه 22 MB في الطرفية",
     "Reopen the app": "إعادة فتح التطبيق",
-    "Clone a 21,501-file project": "استنساخ مشروع من 21,501 ملف"
+    "Clone a 21,501-file project": "استنساخ مشروع من 21,501 ملف",
+    "Make four new images": "أنشئ أربع صور جديدة",
+    "Change part of an image": "غيّر جزءًا من صورة",
+    "Make subtle variations": "أنشئ تنويعات طفيفة"
   },
   "de-DE": {
     "Add 400 small files in 20 folders": "400 kleine Dateien in 20 Ordnern hinzufügen",
@@ -293,6 +299,7 @@
     "Change an existing picture": "Ein vorhandenes Bild ändern",
     "Change one Levels output bound at 2048 px preview": "Einen Levels-Ausgabewert in der 2048 px Vorschau ändern",
     "Change one label in a 300-node flowchart": "Eine Beschriftung in einem Flussdiagramm mit 300 Knoten ändern",
+    "Change one value and update the color map": "Einen Wert ändern und die Farbkarte aktualisieren",
     "Change the start date eight times": "Das Startdatum achtmal ändern",
     "Clear the whole draft": "Den gesamten Entwurf leeren",
     "Complete 250 tasks at once": "250 Aufgaben auf einmal abschließen",
@@ -345,6 +352,7 @@
     "Export the transposed score as MIDI": "Die transponierte Partitur als MIDI exportieren",
     "Export the whole drawing as an A3 PDF": "Die gesamte Zeichnung als A3-PDF exportieren",
     "Export three 4096-pixel 8-bit Unreal Engine PBR maps": "Drei 4096-Pixel-8-Bit-Unreal-Engine-PBR-Karten exportieren",
+    "Export three 4096-pixel maps": "Drei Karten mit 4096 Pixeln exportieren",
     "Export three 4096-pixel maps as 8-bit PNG": "Drei 4096-Pixel-Karten als 8-Bit-PNG exportieren",
     "Export to CSV": "Als CSV exportieren",
     "Fill one formula down 25,000 rows": "Eine Formel über 25.000 Zeilen ausfüllen",
@@ -416,6 +424,7 @@
     "Open a folder of 100,000 messages": "Einen Ordner mit 100,000 Nachrichten öffnen",
     "Open a full month": "Einen vollständigen Monat öffnen",
     "Open a manual with 36,000 entries and jump to the end": "Öffne ein Handbuch mit 36,000 Einträgen und springe ans Ende",
+    "Open a material graph": "Einen Materialgraph öffnen",
     "Open a message from a link": "Öffne eine Nachricht über einen Link",
     "Open a model with 4,000 parts": "Öffne ein Modell mit 4,000 Teilen",
     "Open a project with 300 tasks and scroll to the end": "Öffne ein Projekt mit 300 Aufgaben und scrolle ans Ende",
@@ -553,7 +562,10 @@
     "Zoom out to all 300,000 objects": "Zoome heraus, um alle 300,000 Objekte zu sehen",
     "Show a 22 MB file in the terminal": "Eine 22-MB-Datei im Terminal anzeigen",
     "Reopen the app": "Die App neu öffnen",
-    "Clone a 21,501-file project": "Ein Projekt mit 21.501 Dateien klonen"
+    "Clone a 21,501-file project": "Ein Projekt mit 21.501 Dateien klonen",
+    "Make four new images": "Vier neue Bilder erzeugen",
+    "Change part of an image": "Einen Teil eines Bildes ändern",
+    "Make subtle variations": "Leichte Variationen erzeugen"
   },
   "es-ES": {
     "Add 400 small files in 20 folders": "Añadir 400 archivos pequeños en 20 carpetas",
@@ -571,6 +583,7 @@
     "Change an existing picture": "Cambiar una imagen existente",
     "Change one Levels output bound at 2048 px preview": "Cambiar un límite de salida de Levels en la vista previa de 2048 px",
     "Change one label in a 300-node flowchart": "Cambiar una etiqueta en un diagrama de flujo de 300 nodos",
+    "Change one value and update the color map": "Cambiar un valor y actualizar el mapa de color",
     "Change the start date eight times": "Cambiar la fecha de inicio ocho veces",
     "Clear the whole draft": "Borrar todo el borrador",
     "Complete 250 tasks at once": "Completar 250 tareas a la vez",
@@ -623,6 +636,7 @@
     "Export the transposed score as MIDI": "Exportar la partitura transpuesta como MIDI",
     "Export the whole drawing as an A3 PDF": "Exportar todo el dibujo como PDF A3",
     "Export three 4096-pixel 8-bit Unreal Engine PBR maps": "Exportar tres mapas PBR de Unreal Engine de 4096 píxeles y 8 bits",
+    "Export three 4096-pixel maps": "Exportar tres mapas de 4096 píxeles",
     "Export three 4096-pixel maps as 8-bit PNG": "Exportar tres mapas de 4096 píxeles como PNG de 8 bits",
     "Export to CSV": "Exportar a CSV",
     "Fill one formula down 25,000 rows": "Copiar una fórmula hacia abajo en 25,000 filas",
@@ -694,6 +708,7 @@
     "Open a folder of 100,000 messages": "Abrir una carpeta de 100,000 mensajes",
     "Open a full month": "Abrir un mes completo",
     "Open a manual with 36,000 entries and jump to the end": "Abre un manual con 36,000 entradas y salta al final",
+    "Open a material graph": "Abrir un grafo de material",
     "Open a message from a link": "Abre un mensaje desde un enlace",
     "Open a model with 4,000 parts": "Abre un modelo con 4,000 piezas",
     "Open a project with 300 tasks and scroll to the end": "Abre un proyecto con 300 tareas y desplázate hasta el final",
@@ -831,7 +846,10 @@
     "Zoom out to all 300,000 objects": "Aléjate con zoom para ver los 300,000 objetos",
     "Show a 22 MB file in the terminal": "Mostrar un archivo de 22 MB en el terminal",
     "Reopen the app": "Reabrir la app",
-    "Clone a 21,501-file project": "Clonar un proyecto de 21.501 archivos"
+    "Clone a 21,501-file project": "Clonar un proyecto de 21.501 archivos",
+    "Make four new images": "Crear cuatro imágenes nuevas",
+    "Change part of an image": "Cambiar una parte de una imagen",
+    "Make subtle variations": "Crear variaciones sutiles"
   },
   "fr-FR": {
     "Add 400 small files in 20 folders": "Ajouter 400 petits fichiers dans 20 dossiers",
@@ -849,6 +867,7 @@
     "Change an existing picture": "Modifier une image existante",
     "Change one Levels output bound at 2048 px preview": "Modifier une limite de sortie Levels sur un aperçu de 2048 px",
     "Change one label in a 300-node flowchart": "Modifier un libellé dans un organigramme à 300 nœuds",
+    "Change one value and update the color map": "Changer une valeur et mettre à jour la carte de couleurs",
     "Change the start date eight times": "Changer la date de début huit fois",
     "Clear the whole draft": "Effacer tout le brouillon",
     "Complete 250 tasks at once": "Terminer 250 tâches d’un coup",
@@ -901,6 +920,7 @@
     "Export the transposed score as MIDI": "Exporter la partition transposée en MIDI",
     "Export the whole drawing as an A3 PDF": "Exporter tout le dessin en PDF A3",
     "Export three 4096-pixel 8-bit Unreal Engine PBR maps": "Exporter trois cartes PBR Unreal Engine 8 bits de 4096 pixels",
+    "Export three 4096-pixel maps": "Exporter trois cartes de 4096 pixels",
     "Export three 4096-pixel maps as 8-bit PNG": "Exporter trois cartes de 4096 pixels en PNG 8 bits",
     "Export to CSV": "Exporter en CSV",
     "Fill one formula down 25,000 rows": "Étendre une formule sur 25 000 lignes",
@@ -972,6 +992,7 @@
     "Open a folder of 100,000 messages": "Ouvrir un dossier de 100,000 messages",
     "Open a full month": "Ouvrir un mois complet",
     "Open a manual with 36,000 entries and jump to the end": "Ouvrir un manuel de 36,000 entrées et passer à la fin",
+    "Open a material graph": "Ouvrir un graphe de matériau",
     "Open a message from a link": "Ouvrir un message à partir d'un lien",
     "Open a model with 4,000 parts": "Ouvrir un modèle avec 4,000 pièces",
     "Open a project with 300 tasks and scroll to the end": "Ouvrir un projet avec 300 tâches et faire défiler jusqu'à la fin",
@@ -1109,7 +1130,10 @@
     "Zoom out to all 300,000 objects": "Dézoomer pour voir les 300,000 objets",
     "Show a 22 MB file in the terminal": "Afficher un fichier de 22 MB dans le terminal",
     "Reopen the app": "Rouvrir l’application",
-    "Clone a 21,501-file project": "Cloner un projet de 21 501 fichiers"
+    "Clone a 21,501-file project": "Cloner un projet de 21 501 fichiers",
+    "Make four new images": "Créer quatre nouvelles images",
+    "Change part of an image": "Modifier une partie d’une image",
+    "Make subtle variations": "Créer des variations subtiles"
   },
   "hi-IN": {
     "Add 400 small files in 20 folders": "20 फ़ोल्डरों में 400 छोटी फ़ाइलें जोड़ें",
@@ -1127,6 +1151,7 @@
     "Change an existing picture": "मौजूदा तस्वीर बदलें",
     "Change one Levels output bound at 2048 px preview": "2048 px प्रीव्यू पर सीमित एक Levels आउटपुट बाउंड बदलें",
     "Change one label in a 300-node flowchart": "300-नोड वाले फ़्लोचार्ट में एक लेबल बदलें",
+    "Change one value and update the color map": "एक value बदलें और color map update करें",
     "Change the start date eight times": "प्रारंभ तिथि को आठ बार बदलें",
     "Clear the whole draft": "पूरा ड्राफ़्ट साफ़ करें",
     "Complete 250 tasks at once": "250 कार्यों को एक साथ पूरा करें",
@@ -1179,6 +1204,7 @@
     "Export the transposed score as MIDI": "ट्रांसपोज़ किए गए स्कोर को MIDI के रूप में निर्यात करें",
     "Export the whole drawing as an A3 PDF": "पूरी ड्रॉइंग को A3 PDF के रूप में निर्यात करें",
     "Export three 4096-pixel 8-bit Unreal Engine PBR maps": "तीन 4096-पिक्सेल 8-bit Unreal Engine PBR मैप निर्यात करें",
+    "Export three 4096-pixel maps": "तीन 4096-pixel maps export करें",
     "Export three 4096-pixel maps as 8-bit PNG": "तीन 4096-पिक्सेल मैप को 8-bit PNG के रूप में निर्यात करें",
     "Export to CSV": "CSV में निर्यात करें",
     "Fill one formula down 25,000 rows": "एक सूत्र को 25,000 पंक्तियों में नीचे तक भरें",
@@ -1250,6 +1276,7 @@
     "Open a folder of 100,000 messages": "100,000 संदेशों वाला फ़ोल्डर खोलें",
     "Open a full month": "पूरा महीना खोलें",
     "Open a manual with 36,000 entries and jump to the end": "36,000 प्रविष्टियों वाली मैनुअल खोलें और अंत में जाएं",
+    "Open a material graph": "एक material graph खोलें",
     "Open a message from a link": "लिंक से कोई संदेश खोलें",
     "Open a model with 4,000 parts": "4,000 भागों वाला मॉडल खोलें",
     "Open a project with 300 tasks and scroll to the end": "300 कार्यों वाली परियोजना खोलें और अंत तक स्क्रॉल करें",
@@ -1387,7 +1414,10 @@
     "Zoom out to all 300,000 objects": "सभी 300,000 ऑब्जेक्ट दिखाने के लिए ज़ूम आउट करें",
     "Show a 22 MB file in the terminal": "टर्मिनल में 22 MB की फ़ाइल दिखाएँ",
     "Reopen the app": "ऐप दोबारा खोलें",
-    "Clone a 21,501-file project": "21,501 फ़ाइलों वाला प्रोजेक्ट क्लोन करें"
+    "Clone a 21,501-file project": "21,501 फ़ाइलों वाला प्रोजेक्ट क्लोन करें",
+    "Make four new images": "चार नई तस्वीरें बनाएँ",
+    "Change part of an image": "तस्वीर का एक हिस्सा बदलें",
+    "Make subtle variations": "हल्के वेरिएशन बनाएँ"
   },
   "ja-JP": {
     "Add 400 small files in 20 folders": "20個のフォルダに小さなファイルを400個追加する",
@@ -1405,6 +1435,7 @@
     "Change an existing picture": "既存の画像を変更する",
     "Change one Levels output bound at 2048 px preview": "2048 pxプレビューに制限されたLevels出力の1つを変更する",
     "Change one label in a 300-node flowchart": "300ノードのフローチャートのラベルを1つ変更する",
+    "Change one value and update the color map": "値を 1 つ変更してカラーマップを更新する",
     "Change the start date eight times": "開始日を8回変更する",
     "Clear the whole draft": "下書きをすべて消去する",
     "Complete 250 tasks at once": "250件のタスクを一度に完了する",
@@ -1457,6 +1488,7 @@
     "Export the transposed score as MIDI": "移調した楽譜をMIDIとしてエクスポートする",
     "Export the whole drawing as an A3 PDF": "図面全体をA3 PDFとしてエクスポートする",
     "Export three 4096-pixel 8-bit Unreal Engine PBR maps": "4096ピクセルの8-bit Unreal Engine PBRマップを3つエクスポートする",
+    "Export three 4096-pixel maps": "4096 ピクセルのマップを 3 つエクスポートする",
     "Export three 4096-pixel maps as 8-bit PNG": "4096ピクセルのマップ3つを8-bit PNGとしてエクスポートする",
     "Export to CSV": "CSVにエクスポートする",
     "Fill one formula down 25,000 rows": "1つの数式を25,000行にコピーする",
@@ -1528,6 +1560,7 @@
     "Open a folder of 100,000 messages": "100,000件のメッセージが入ったフォルダを開く",
     "Open a full month": "1か月分すべてを開く",
     "Open a manual with 36,000 entries and jump to the end": "36,000件のマニュアルを開いて最後まで移動する",
+    "Open a material graph": "マテリアルグラフを開く",
     "Open a message from a link": "リンクからメッセージを開く",
     "Open a model with 4,000 parts": "4,000パーツのモデルを開く",
     "Open a project with 300 tasks and scroll to the end": "300タスクのプロジェクトを開いて最後までスクロールする",
@@ -1665,7 +1698,10 @@
     "Zoom out to all 300,000 objects": "300,000オブジェクトすべてが見えるまでズームアウトする",
     "Show a 22 MB file in the terminal": "22 MBのファイルをターミナルに表示",
     "Reopen the app": "アプリを再起動",
-    "Clone a 21,501-file project": "21,501ファイルのプロジェクトをクローン"
+    "Clone a 21,501-file project": "21,501ファイルのプロジェクトをクローン",
+    "Make four new images": "新しい画像を4枚作成",
+    "Change part of an image": "画像の一部を変更",
+    "Make subtle variations": "わずかに違うバリエーションを作成"
   },
   "ko-KR": {
     "Add 400 small files in 20 folders": "폴더 20개에 작은 파일 400개 추가",
@@ -1683,6 +1719,7 @@
     "Change an existing picture": "기존 그림 변경",
     "Change one Levels output bound at 2048 px preview": "2048 px 미리보기에 맞춰진 Levels 출력 범위 1개 변경",
     "Change one label in a 300-node flowchart": "300개 노드 흐름도에서 레이블 하나 변경",
+    "Change one value and update the color map": "값 하나를 바꾸고 컬러 맵 업데이트하기",
     "Change the start date eight times": "시작 날짜를 8번 변경",
     "Clear the whole draft": "초안 전체 지우기",
     "Complete 250 tasks at once": "작업 250개를 한 번에 완료",
@@ -1735,6 +1772,7 @@
     "Export the transposed score as MIDI": "이조된 악보를 MIDI로 내보내기",
     "Export the whole drawing as an A3 PDF": "그림 전체를 A3 PDF로 내보내기",
     "Export three 4096-pixel 8-bit Unreal Engine PBR maps": "4096픽셀 8-bit Unreal Engine PBR 맵 3개 내보내기",
+    "Export three 4096-pixel maps": "4096픽셀 맵 세 개 내보내기",
     "Export three 4096-pixel maps as 8-bit PNG": "4096픽셀 맵 3개를 8-bit PNG로 내보내기",
     "Export to CSV": "CSV로 내보내기",
     "Fill one formula down 25,000 rows": "수식 하나를 25,000행 아래로 채우기",
@@ -1806,6 +1844,7 @@
     "Open a folder of 100,000 messages": "메시지 100,000개가 들어 있는 폴더 열기",
     "Open a full month": "한 달 전체 열기",
     "Open a manual with 36,000 entries and jump to the end": "항목 36,000개가 있는 매뉴얼을 열고 끝으로 이동하기",
+    "Open a material graph": "재질 그래프 열기",
     "Open a message from a link": "링크에서 메시지 열기",
     "Open a model with 4,000 parts": "부품 4,000개가 있는 모델 열기",
     "Open a project with 300 tasks and scroll to the end": "작업 300개가 있는 프로젝트를 열고 끝까지 스크롤하기",
@@ -1943,7 +1982,10 @@
     "Zoom out to all 300,000 objects": "객체 300,000개 전체가 보이도록 축소하기",
     "Show a 22 MB file in the terminal": "터미널에 22 MB 파일 표시",
     "Reopen the app": "앱 다시 열기",
-    "Clone a 21,501-file project": "파일 21,501개 프로젝트 복제"
+    "Clone a 21,501-file project": "파일 21,501개 프로젝트 복제",
+    "Make four new images": "새 그림 네 장 만들기",
+    "Change part of an image": "그림의 일부 바꾸기",
+    "Make subtle variations": "미세한 변형 만들기"
   },
   "pt-BR": {
     "Add 400 small files in 20 folders": "Adicionar 400 arquivos pequenos em 20 pastas",
@@ -1961,6 +2003,7 @@
     "Change an existing picture": "Alterar uma imagem existente",
     "Change one Levels output bound at 2048 px preview": "Alterar um limite de saída dos Níveis em uma prévia de 2048 px",
     "Change one label in a 300-node flowchart": "Alterar um rótulo em um fluxograma com 300 nós",
+    "Change one value and update the color map": "Mudar um valor e atualizar o mapa de cores",
     "Change the start date eight times": "Alterar a data de início oito vezes",
     "Clear the whole draft": "Limpar todo o rascunho",
     "Complete 250 tasks at once": "Concluir 250 tarefas de uma vez",
@@ -2013,6 +2056,7 @@
     "Export the transposed score as MIDI": "Exportar a partitura transposta como MIDI",
     "Export the whole drawing as an A3 PDF": "Exportar o desenho inteiro como um PDF A3",
     "Export three 4096-pixel 8-bit Unreal Engine PBR maps": "Exportar três mapas PBR de 4096 pixels e 8 bits do Unreal Engine",
+    "Export three 4096-pixel maps": "Exportar três mapas de 4096 pixels",
     "Export three 4096-pixel maps as 8-bit PNG": "Exportar três mapas de 4096 pixels como PNG de 8 bits",
     "Export to CSV": "Exportar para CSV",
     "Fill one formula down 25,000 rows": "Preencher uma fórmula em 25.000 linhas",
@@ -2084,6 +2128,7 @@
     "Open a folder of 100,000 messages": "Abrir uma pasta com 100,000 mensagens",
     "Open a full month": "Abrir um mês inteiro",
     "Open a manual with 36,000 entries and jump to the end": "Abra um manual com 36,000 entradas e vá até o final",
+    "Open a material graph": "Abrir um grafo de material",
     "Open a message from a link": "Abra uma mensagem a partir de um link",
     "Open a model with 4,000 parts": "Abra um modelo com 4,000 peças",
     "Open a project with 300 tasks and scroll to the end": "Abra um projeto com 300 tarefas e role até o final",
@@ -2221,7 +2266,10 @@
     "Zoom out to all 300,000 objects": "Afaste para ver todos os 300,000 objetos",
     "Show a 22 MB file in the terminal": "Mostrar um arquivo de 22 MB no terminal",
     "Reopen the app": "Reabrir o app",
-    "Clone a 21,501-file project": "Clonar um projeto de 21.501 arquivos"
+    "Clone a 21,501-file project": "Clonar um projeto de 21.501 arquivos",
+    "Make four new images": "Criar quatro imagens novas",
+    "Change part of an image": "Alterar parte de uma imagem",
+    "Make subtle variations": "Criar variações sutis"
   },
   "zh-CN": {
     "Add 400 small files in 20 folders": "添加 400 个小文件到 20 个文件夹中",
@@ -2239,6 +2287,7 @@
     "Change an existing picture": "更改一张现有图片",
     "Change one Levels output bound at 2048 px preview": "更改一个 2048 px 预览的色阶输出边界",
     "Change one label in a 300-node flowchart": "修改一个有 300 个节点的流程图中的一个标签",
+    "Change one value and update the color map": "更改一个数值并更新颜色贴图",
     "Change the start date eight times": "更改八次开始日期",
     "Clear the whole draft": "清空整个草稿",
     "Complete 250 tasks at once": "一次性完成 250 项任务",
@@ -2291,6 +2340,7 @@
     "Export the transposed score as MIDI": "将移调后的乐谱导出为 MIDI",
     "Export the whole drawing as an A3 PDF": "将整张图纸导出为 A3 PDF",
     "Export three 4096-pixel 8-bit Unreal Engine PBR maps": "导出三张 4096 像素、8 位的 Unreal Engine PBR 纹理",
+    "Export three 4096-pixel maps": "导出三张 4096 像素贴图",
     "Export three 4096-pixel maps as 8-bit PNG": "将三张 4096 像素纹理导出为 8 位 PNG",
     "Export to CSV": "导出为 CSV",
     "Fill one formula down 25,000 rows": "将一个公式向下填充 25,000 行",
@@ -2362,6 +2412,7 @@
     "Open a folder of 100,000 messages": "打开一个包含 100,000 条消息的文件夹",
     "Open a full month": "打开完整一个月",
     "Open a manual with 36,000 entries and jump to the end": "打开一份包含 36,000 条记录的手册，并跳转到末尾",
+    "Open a material graph": "打开材质图形",
     "Open a message from a link": "通过链接打开一条消息",
     "Open a model with 4,000 parts": "打开一个包含 4,000 个部件的模型",
     "Open a project with 300 tasks and scroll to the end": "打开一个包含 300 个任务的项目，并滚动到末尾",
@@ -2499,7 +2550,10 @@
     "Zoom out to all 300,000 objects": "缩小视图以查看全部 300,000 个对象",
     "Show a 22 MB file in the terminal": "在终端中显示 22 MB 文件",
     "Reopen the app": "重新打开应用",
-    "Clone a 21,501-file project": "克隆含 21,501 个文件的项目"
+    "Clone a 21,501-file project": "克隆含 21,501 个文件的项目",
+    "Make four new images": "生成四张新图片",
+    "Change part of an image": "修改图片的一部分",
+    "Make subtle variations": "生成细微变体"
   },
   "zh-TW": {
     "Add 400 small files in 20 folders": "在 20 個資料夾中新增 400 個小檔案",
@@ -2517,6 +2571,7 @@
     "Change an existing picture": "修改一張現有的圖片",
     "Change one Levels output bound at 2048 px preview": "修改一項上下限為 2048 px 預覽的 Levels 輸出",
     "Change one label in a 300-node flowchart": "修改 300 節點流程圖中的一個標籤",
+    "Change one value and update the color map": "更改一個數值並更新色彩圖",
     "Change the start date eight times": "變更八次開始日期",
     "Clear the whole draft": "清除整份草稿",
     "Complete 250 tasks at once": "一次完成 250 項任務",
@@ -2569,6 +2624,7 @@
     "Export the transposed score as MIDI": "將移調後的樂譜匯出為 MIDI",
     "Export the whole drawing as an A3 PDF": "將整張圖面匯出為 A3 PDF",
     "Export three 4096-pixel 8-bit Unreal Engine PBR maps": "匯出三張 4096 像素、8 位元的 Unreal Engine PBR 貼圖",
+    "Export three 4096-pixel maps": "匯出三張 4096 像素貼圖",
     "Export three 4096-pixel maps as 8-bit PNG": "將三張 4096 像素貼圖匯出為 8 位元 PNG",
     "Export to CSV": "匯出為 CSV",
     "Fill one formula down 25,000 rows": "將一個公式向下填滿 25,000 列",
@@ -2640,6 +2696,7 @@
     "Open a folder of 100,000 messages": "開啟一個含 100,000 封訊息的資料夾",
     "Open a full month": "開啟完整一個月",
     "Open a manual with 36,000 entries and jump to the end": "開啟包含 36,000 個條目的手冊並跳到最後",
+    "Open a material graph": "開啟材質圖表",
     "Open a message from a link": "從連結開啟一則訊息",
     "Open a model with 4,000 parts": "開啟包含 4,000 個零件的模型",
     "Open a project with 300 tasks and scroll to the end": "開啟包含 300 項任務的專案並捲動到最後",
@@ -2777,6 +2834,9 @@
     "Zoom out to all 300,000 objects": "縮小到顯示全部 300,000 個物件",
     "Show a 22 MB file in the terminal": "在終端機顯示 22 MB 檔案",
     "Reopen the app": "重新開啟應用程式",
-    "Clone a 21,501-file project": "複製含 21,501 個檔案的專案"
+    "Clone a 21,501-file project": "複製含 21,501 個檔案的專案",
+    "Make four new images": "產生四張新圖片",
+    "Change part of an image": "修改圖片的一部分",
+    "Make subtle variations": "產生細微變化"
   }
 }

@@ -438,11 +438,6 @@ function sharedSpeed(slug: string, name: string, reviewId?: string) {
       source: "excel",
       note: `${name}’s speed grade comes from our test against Excel. ${name === "GridCraft" ? "In our separate test against Google Sheets, its web edition earned a C." : "Google Sheets wasn’t in that test."}`,
     };
-  if (slug === "tableplus" && name === "DbGate")
-    return {
-      source: "datagrip",
-      note: "DbGate’s speed letter comes from its test against DataGrip, not TablePlus.",
-    };
 }
 
 function seatingChartSpeed(original?: string) {

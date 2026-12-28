@@ -51,6 +51,11 @@ export type Trial = {
   }[];
   /** The edition we timed, for an app the page lists under another name. */
   timedAs?: Partial<Record<string, string>>;
+  /**
+   * An app that this extra test shares with a test of the page’s product. The
+   * test’s other apps are graded on that test’s scale, through this app.
+   */
+  linkThrough?: string;
   /** What translated pages say about the speed grades. English pages say it in gradeNotes. */
   translatedNotes?: readonly string[];
   /** Said about the original’s speed grade in reviews of apps we didn’t time. */
@@ -400,6 +405,111 @@ export type SpeedScore = {
   range?: ScoreRange;
 };
 
+/** One test’s scores, and the same scores again without each round in turn. */
+type TestScores = {
+  now: (number | null)[];
+  without: (number | null)[][];
+  link?: string | undefined;
+};
+
+/**
+ * Every test’s scores, the ones an app takes first at the front. A linked test
+ * is moved onto the scale of the first unlinked test that grades the app they
+ * share: an app scores what that one scored there, times how the two compared.
+ */
+function testScores(
+  names: readonly string[],
+  trial: Trial,
+  extras: readonly Trial[],
+  original: string | undefined,
+): TestScores[] {
+  const separate = separateTestExtras(trial, extras);
+  const pooled = extras.filter(
+    (extra) => extra.graded && !separate.includes(extra),
+  );
+  const hasOriginal = (test: Trial) =>
+    !test.awaitingJob && test.runs.some(({ app }) => app === original);
+  const scoresFrom = (ratios: (number | null)[]) =>
+    ratios.map((ratio) => (ratio === null ? null : scoreFor(ratio)));
+  const tests = [
+    { test: trial, rows: gradedTasks(names, trial, pooled), link: undefined },
+    ...separate.map((test) => ({
+      test,
+      rows: gradedTasks(names, test),
+      link: test.linkThrough,
+    })),
+  ]
+    .sort(
+      (a, b) =>
+        Number(Boolean(a.link)) - Number(Boolean(b.link)) ||
+        Number(hasOriginal(b.test)) - Number(hasOriginal(a.test)),
+    )
+    .map(
+      ({ rows, link }): TestScores => ({
+        link,
+        now: scoresFrom(ratiosFor(names, rows)),
+        without: everyRound(rows.flatMap(({ series }) => series)).map((left) =>
+          scoresFrom(
+            ratiosFor(
+              names,
+              rows.map((row) => ({
+                ...row,
+                values: mediansWithout(row.series, left),
+              })),
+            ),
+          ),
+        ),
+      }),
+    );
+  return tests.map((test) => {
+    if (!test.link) return test;
+    const via = names.indexOf(test.link);
+    const anchor = tests.find((other) => !other.link && other.now[via] != null);
+    const move = (
+      here: (number | null)[],
+      there: (number | null)[] | undefined,
+    ) =>
+      names.map((_, i) => {
+        const [score, shared, scale] = [here[i], here[via], there?.[via]];
+        return score == null || shared == null || scale == null
+          ? null
+          : Math.min(100, Number(((scale * score) / shared).toFixed(11)));
+      });
+    return {
+      link: test.link,
+      now: move(test.now, anchor?.now),
+      without: [
+        ...test.without.map((scores) => move(scores, anchor?.now)),
+        ...(anchor?.without ?? []).map((scores) => move(test.now, scores)),
+      ],
+    };
+  });
+}
+
+/**
+ * Apps whose grade comes from a second test that nothing ties to the first, so
+ * one column of grades would mix two scales.
+ */
+export function unlinkedSpeeds(
+  names: readonly string[],
+  trial?: Trial,
+  extras: readonly Trial[] = [],
+  original?: string,
+): string[] {
+  if (!trial || trial.unranked) return [];
+  const tests = testScores(names, trial, extras, original);
+  const from = names.map((name, i) =>
+    trial.timesOnly?.includes(name)
+      ? -1
+      : tests.findIndex((test) => test.now[i] != null),
+  );
+  const first = Math.min(...from.filter((index) => index >= 0));
+  return names.filter((_, i) => {
+    const index = from[i] ?? -1;
+    return index > first && !tests[index]?.link;
+  });
+}
+
 /**
  * Each app’s speed score. Near a cutoff, we work it out again without each round
  * in turn, for every app and task at once. The tasks themselves stay the same.
@@ -414,56 +524,25 @@ export function speedScores(
 ): (SpeedScore | null)[] {
   if (!trial || trial.unranked) return names.map(() => null);
   gradedTrials(trial, extras).forEach(checkRounds);
-  const scored = (
-    rows: ReturnType<typeof gradedTasks>,
-  ): (SpeedScore | null)[] => {
-    const checks = everyRound(rows.flatMap(({ series }) => series)).map(
-      (left) =>
-        ratiosFor(
-          names,
-          rows.map((row) => ({
-            ...row,
-            values: mediansWithout(row.series, left),
-          })),
-        ),
-    );
-    return ratiosFor(names, rows).map((ratio, i) => {
-      if (ratio === null) return null;
-      const score = scoreFor(ratio);
-      const near = letterCutoffs.some(
-        (cutoff) => Math.abs(score - cutoff) <= closeCall,
-      );
-      const without = checks.flatMap((ratios) => {
-        const other = ratios.at(i);
-        return other ? [scoreFor(other)] : [];
-      });
-      return near &&
-        without.some((other) => letterGrade(other) !== letterGrade(score))
-        ? { score, range: [Math.min(...without), Math.max(...without)] }
-        : { score };
-    });
-  };
-  const separate = separateTestExtras(trial, extras);
-  const pooled = extras.filter(
-    (extra) => extra.graded && !separate.includes(extra),
-  );
   // The main test scores with its pooled extras. A separate test scores its own
   // apps, and an app takes the first test that grades it, so a test against
   // another app never changes the first test's scores. Tests with the page's
   // own product come first: its grade answers the question the page asks.
-  const hasOriginal = (test: Trial) =>
-    !test.awaitingJob && test.runs.some(({ app }) => app === original);
-  const perTrial: (SpeedScore | null)[][] = [
-    { test: trial, rows: gradedTasks(names, trial, pooled) },
-    ...separate.map((test) => ({ test, rows: gradedTasks(names, test) })),
-  ]
-    .sort((a, b) => Number(hasOriginal(b.test)) - Number(hasOriginal(a.test)))
-    .map(({ rows }) => scored(rows));
-  return names.map((name, i) =>
-    trial.timesOnly?.includes(name)
-      ? null
-      : (perTrial.map((scores) => scores[i]).find((s) => s !== null) ?? null),
-  );
+  const tests = testScores(names, trial, extras, original);
+  return names.map((name, i) => {
+    if (trial.timesOnly?.includes(name)) return null;
+    const test = tests.find((item) => item.now[i] != null);
+    const score = test?.now[i];
+    if (!test || score == null) return null;
+    const near = letterCutoffs.some(
+      (cutoff) => Math.abs(score - cutoff) <= closeCall,
+    );
+    const without = test.without.flatMap((scores) => scores[i] ?? []);
+    return near &&
+      without.some((other) => letterGrade(other) !== letterGrade(score))
+      ? { score, range: [Math.min(...without), Math.max(...without)] }
+      : { score };
+  });
 }
 
 const milliseconds = new Intl.NumberFormat("en-US", {
@@ -578,6 +657,18 @@ export function separateTests(
     : mainApps.find((name) => !sharedApps.includes(name));
   const count = 1 + graded.length;
   const countWord = count === 2 ? "two" : count === 3 ? "three" : String(count);
+  const link = graded.at(0)?.linkThrough;
+  const scale = original && mainSet.has(original) ? original : first;
+  if (link && graded.every((test) => test.linkThrough === link)) {
+    const extra = joinNames(extraApps);
+    return {
+      shared: link,
+      other: scale,
+      extra,
+      linked: true,
+      sentence: `Speed grades here come from ${countWord} tests. ${link} ran in both, and we used it to put ${extra} on the same scale as the ${scale} test. This assumes ${extra} and ${link} would differ by as much on those jobs.`,
+    };
+  }
   const mainPlatform = trial.platform;
   const extraPlatforms = [
     ...new Set(graded.map((t) => t.platform).filter(Boolean)),

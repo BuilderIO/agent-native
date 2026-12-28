@@ -81,8 +81,8 @@
       "t": "MaterialCraft Mac 版中的連接方塊，以及圓角立方體上的綠色釉面磁磚"
     },
     "rev:materialcraft:perf": {
-      "h": "8efadeb4a751",
-      "t": "**逐項微調材質時，Material Maker 的反應明顯俐落得多**。調整階層值幾乎立即更新，而 MaterialCraft 可能停頓將近九秒。\n\nMaterial Maker 開啟專案和匯出完成紋理的速度也較快。這裡不包含 Substance 3D Designer，其他節點圖的結果可能不同。"
+      "h": "a4449f3cffef",
+      "t": "**Designer 在三項工作上都更快完成。** 更改一個數值後，色彩圖在 Designer 中約半秒更新，在 MaterialCraft 中則花了約一秒半。"
     },
     "rev:materialcraft:method[0][0]": {
       "h": "1692883ed0a6",
@@ -374,7 +374,7 @@
     },
     "orig:substance-3d-designer:plans": {
       "h": "00dea5c5e94c",
-      "t": "Adobe 在 Substance 3D Collection 中以每月 $59.99 的價格銷售 Designer。\n\n在 Steam 上，包含 Designer 和 Painter 的 Indie 方案每月 $24.99；您也可以**一次買斷 2026 版本，價格為 $199.99**，並獲得截至 2027 年 3 月的更新。資料查核於 2026 年 12 月。"
+      "t": "Adobe 在 Substance 3D Collection 中提供 Designer，每月 $59.99。\n\n在 Steam 上，包含 Designer 和 Painter 的 Indie 方案每月 $24.99；您也可以**一次買斷 2026 版本，價格為 $199.99**，更新提供至 March 2027。於 December 2026 查詢。"
     },
     "orig:substance-3d-designer:guideLink": {
       "h": "2a1c9e1c98de",
@@ -382,23 +382,23 @@
     },
     "orig:substance-3d-designer:slides[0].alt": {
       "h": "60277c905aa5",
-      "t": "Substance 3D Designer 中的石材質，顯示為相連區塊、圓柱上的材質，以及平面影像"
+      "t": "Substance 3D Designer 中的石材質，呈現為相連區塊、圓柱體上的材質和扁平圖片"
     },
     "orig:substance-3d-designer:perf.summary": {
-      "h": "7fcaee5a7976",
-      "t": "**Material Maker 更方便逐步微調紋理**，一次調整一項設定。在 Material Maker 中，Levels 調整只花了不到一秒；在 MaterialCraft 中則花了將近九秒。\n\nMaterial Maker 開啟專案和匯出紋理也更快。我們只測量了一種材質，無法納入 Designer，因為它需要登入 Adobe 帳號。"
+      "h": "a4449f3cffef",
+      "t": "**Designer 在三項工作上都更快完成。** 更改一個數值後，色彩圖在 Designer 中約半秒更新，在 MaterialCraft 中則花了約一秒半。"
     },
     "orig:substance-3d-designer:perf.scope": {
-      "h": "f30e6dc7a6d3",
-      "t": "Linux（NVIDIA L4）上三項 4096 像素材質工作所需時間的中位數，每項測試 5 輪 · 2026 年 12 月 26 日"
+      "h": "c6f60f9b9ed8",
+      "t": "在同一台 Mac 上以 4,096 × 4,096 像素進行三回合測試 · 2026 年 12 月 27 日"
     },
     "orig:substance-3d-designer:perf.method": {
-      "h": "743ebf1d62cc",
-      "t": "我們於 2026 年 12 月 26 日，在同一台 Ubuntu 24.04 Linux 電腦上，測試 Material Maker 1.8（使用 NVIDIA L4 上 Vulkan 的原生 Linux 版本）和 MaterialCraft 網頁版 0.5.0（透過 Chrome for Testing 159.0.8154.112，並在同一張 NVIDIA L4 上使用硬體 OpenGL，參數為 --use-angle=gl）。電腦配備 16 個虛擬 CPU、64 GB 記憶體和 NVIDIA L4 GPU。兩款應用程式都使用同一個自製節點圖，透過 Levels/Tones 和 Multiply 混合，將兩張 4096x4096 的 8 位元 PNG 點陣圖轉換成 BaseColour、Height 和 Roughness 貼圖。MaterialCraft 以 16 位元單通道精度在 WebAssembly 的單一 CPU 執行緒上進行內部運算，並將 8 位元 Raw PNG 匯出到單一未壓縮 ZIP 檔；Material Maker 預設在 GPU 上以每通道 16 位元浮點數（rgba16f）算繪節點圖，並分別匯出三個 8 位元 PNG 檔。每款應用程式都以交替順序執行三項工作各 5 次，每次只開啟一款應用程式，並在全新處理程序中執行；取中間值。每項工作允許使用 0.1 秒，不扣分；只有至少一款應用程式耗時 1 秒或以上，該工作才列入計算。開啟時間從確認專案檔開始計算，到 512 像素預覽完成繪製並停止變化 2 秒為止。更改一個 Levels 上限時，將色彩輸入的 Red 輸出最大值從 0.90 設為 0.00，預覽設為 2048 像素；到預覽穩定呈現重新著色的結果 2 秒為止。匯出時間從點擊 Export/Open 開始計算，到輸出檔案停止變化 2 秒為止，並在沒有先前匯出紀錄的新工作階段中執行。"
+      "h": "8eb6f508c804",
+      "t": "我們於 2026 年 12 月 27 日，在同一台配備 16 GB 記憶體、執行 macOS 26.6.2 的 M4 Mac 上執行 Substance 3D Designer 16.1.2 與 MaterialCraft 0.5.0。兩者都以 4,096 × 4,096 像素運作。我們共進行三回合，並輪流決定由哪個應用程式先執行，每項工作取中間值。編輯計時從套用數值的按鍵起算，直到最終色彩圖更新完成為止。在 Designer 中是 Return 完成，在 MaterialCraft 中則是輸入數字本身完成。"
     },
     "orig:substance-3d-designer:perf.limits": {
-      "h": "5a687b45c0fb",
-      "t": "我們在 Linux 上使用 NVIDIA L4 顯示卡進行測試，沒有在 macOS 或 Windows 上測試。Substance 3D Designer 需要登入 Adobe 帳號，因此未納入這次 Linux 測試。本次測試涵蓋一個以點陣圖為基礎的 Levels 和 Multiply 節點圖；程序化雜訊、FX-Maps 和較大的多節點圖專案，結果可能不同。"
+      "h": "9321c3cc2986",
+      "t": "MaterialCraft 預設以 512 像素預覽。我們將解析度提高到與 Designer 相同，因此 MaterialCraft 在預設設定下可能感覺更快。我們未納入先前使用不同解析度的測試結果。Material Maker 的成績來自與 MaterialCraft 進行的一項獨立 Linux 測試。"
     },
     "orig:substance-3d-designer:perf.evidence": {
       "h": "807d499e54d6",
@@ -419,14 +419,6 @@
     "gr:reviews/materialcraft:MaterialCraft:User feedback.st": {
       "h": "a1854e1350e4",
       "t": "回報太少"
-    },
-    "gr:reviews/materialcraft:Substance 3D Designer:Performance.s": {
-      "h": "e4a540ddbd6b",
-      "t": "我們沒有測量 Substance 3D Designer 的速度。它需要登入 Adobe 帳號，因此未納入 Linux 測試。"
-    },
-    "gr:reviews/materialcraft:Substance 3D Designer:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "未測試"
     },
     "rev:materialcraft:slides[0].alt": {
       "h": "748949bf1687",

@@ -81,8 +81,8 @@
       "t": "**Necesitarás otra herramienta para fresar.** SOLIDWORKS incluye funciones básicas de fresado con una suscripción, mientras que SolidCraft incluye el mecanizado en su hoja de ruta."
     },
     "rev:solidcraft:perf": {
-      "h": "0b4ca7e3b9b6",
-      "t": "**SolidCraft se siente mucho más ágil que FreeCAD** al abrir y exportar un ensamblaje STEP pesado. FreeCAD fue ligeramente más rápido al escalar el modelo completo, aunque se cerró una vez durante esa tarea.\n\nSOLIDWORKS no se cronometra aquí porque solo funciona en Windows, y las velocidades pueden diferir en otros modelos."
+      "h": "ec37b01d6d83",
+      "t": "**En la primera importación de un modelo de 4.000 piezas, SolidCraft fue casi tres veces más rápido que FreeCAD.** SolidCraft también lo exportó más rápido. FreeCAD fue ligeramente más rápido al escalar el modelo completo, aunque se cerró una vez durante esa tarea.\n\nSOLIDWORKS no se cronometra aquí porque solo funciona en Windows, y las velocidades pueden diferir en otros modelos."
     },
     "rev:solidcraft:method[0][0]": {
       "h": "df3c66419458",
@@ -470,7 +470,7 @@
     },
     "orig:solidworks:plans": {
       "h": "544ff8d54128",
-      "t": "**SOLIDWORKS comercial cuesta a partir de $2,820 al año** para un usuario en EE. UU. con Design Standard, antes de impuestos locales.\n\nProfessional añade renderizado fotorrealista por $3,456 al año. Premium añade enrutamiento de cables por $4,716 al año.\n\nPara proyectos personales, SOLIDWORKS for Makers cuesta $48 al año. SOLIDWORKS comercial no puede abrir archivos nativos de Makers.\n\nPrecios comprobados en diciembre de 2026."
+      "t": "**SOLIDWORKS comercial cuesta desde $2,820 al año** para un usuario de EE. UU. con Design Standard, antes de impuestos locales.\n\nProfessional añade renderizado fotorrealista por $3,456 al año. Premium añade el enrutamiento de cables por $4,716 al año.\n\nPara proyectos personales, SOLIDWORKS for Makers cuesta $48 al año. SOLIDWORKS comercial no puede abrir archivos nativos de Makers.\n\nPrecios comprobados en diciembre de 2026."
     },
     "orig:solidworks:guideLink": {
       "h": "41705c39216b",
@@ -478,43 +478,43 @@
     },
     "orig:solidworks:slides[0].alt": {
       "h": "ac0833fe0ed3",
-      "t": "Un panel de control de maquinaria en SOLIDWORKS con sus pequeños elementos de fijación seleccionados en azul"
+      "t": "Panel de control de una máquina en SOLIDWORKS con sus pequeños elementos de fijación seleccionados en azul"
     },
     "orig:solidworks:slides[1].alt": {
       "h": "2c4408c6be0e",
-      "t": "Cables enrutados por el interior de una carcasa electrónica transparente en SOLIDWORKS"
+      "t": "Cables enrutados por una carcasa de electrónica transparente en SOLIDWORKS"
     },
     "orig:solidworks:slides[1].caption": {
       "h": "fbb2498de6a7",
       "t": "Requiere el plan Premium."
     },
     "orig:solidworks:perf.summary": {
-      "h": "0aa6b1dbffed",
-      "t": "**SolidCraft nos pareció rápido en comparación con FreeCAD**, sobre todo al abrir nuestro modelo grande. Pudimos ver el modelo completo en aproximadamente un segundo en SolidCraft, frente a ocho segundos en FreeCAD.\n\nSolidCraft también exportó el modelo en aproximadamente la mitad de tiempo. FreeCAD lo redimensionó medio segundo más rápido, aunque se bloqueó una vez durante esa tarea.\n\nProbamos un modelo grande en un Mac. No hemos cronometrado SOLIDWORKS, que funciona en Windows."
+      "h": "ec37b01d6d83",
+      "t": "**En la primera importación de un modelo de 4.000 piezas, SolidCraft fue casi tres veces más rápido que FreeCAD.** SolidCraft también lo exportó más rápido. FreeCAD fue ligeramente más rápido al escalar el modelo completo, aunque se cerró una vez durante esa tarea.\n\nSOLIDWORKS no se cronometra aquí porque solo funciona en Windows, y las velocidades pueden diferir en otros modelos."
     },
     "orig:solidworks:perf.scope": {
-      "h": "a691251ea6ff",
-      "t": "Tiempos medianos de tres tareas con un modelo de 4,000 piezas, tres rondas cada una · 25 de diciembre de 2026"
+      "h": "52018614c08e",
+      "t": "Tiempos medianos para tres tareas con un modelo de 4.000 piezas, con tres rondas por tarea · 25 y 27 de diciembre de 2026"
     },
     "orig:solidworks:perf.method": {
-      "h": "9a01649e6e0b",
-      "t": "Cronometramos FreeCAD 26.3.0 y la app de SolidCraft 0.71.0 para Mac en el mismo Mac mini (M4, 10 núcleos, 16 GB de memoria, macOS 26.6.2) el 25 de diciembre de 2026, con el mismo archivo. Cada app realizó cada tarea tres veces y contamos el tiempo intermedio. El cronómetro se detiene cuando la imagen deja de cambiar o el archivo está completo. Cada app recibe una décima de segundo por tarea sin penalización. Una persona revisó por separado las imágenes de la prueba práctica sin ver los tiempos. Después de cada exportación, volvimos a abrir el archivo y comprobamos las 4.000 piezas. El modelo es un archivo STEP de 32,6 MB con 4.000 placas perforadas idénticas, creado con un script propio. La apertura se mide desde el último clic en la ventana de importación hasta que termina de aparecer el modelo completo. Para duplicar el tamaño, se suman las esperas después de cada clic o tecla: hasta que aparece la vista previa ampliada y después de pulsar OK. En FreeCAD también se incluye la espera de los campos de escala después de confirmar el origen. La exportación se mide desde el clic en Save hasta que se escribe el archivo completo. FreeCAD tardó aproximadamente medio segundo menos en duplicar el tamaño. La exportación tardó 0,7 segundos en SolidCraft y 1,4 en FreeCAD. No hemos cronometrado SOLIDWORKS."
+      "h": "833a7e48c8d2",
+      "t": "Cronometramos FreeCAD 26.3.0 y la aplicación de SolidCraft 0.71.0 para Mac en el mismo Mac mini (M4, 10 núcleos, 16 GB de memoria, macOS 26.6.2) con el mismo archivo. Cronometramos el escalado y la exportación el 25 de diciembre de 2026. El 27 de diciembre repetimos la prueba de apertura en ambas aplicaciones porque SolidCraft ya había abierto el archivo en nuestra primera prueba. Los nuevos tiempos miden la primera importación. Cada aplicación realizó cada tarea tres veces y cuenta el tiempo intermedio. El cronómetro se detiene cuando la imagen deja de cambiar o cuando el archivo está completo. Cada aplicación dispone de una décima de segundo por tarea sin descuento. Un revisor independiente comprobó las imágenes de práctica sin ver los tiempos. Después de cada exportación volvimos a abrir el archivo y comprobamos las 4.000 piezas. El modelo es un archivo STEP de 32,6 MB con 4.000 placas perforadas idénticas, creado con nuestro propio script. La apertura va desde el último clic en la ventana de importación hasta que el modelo completo termina de aparecer. Duplicar el tamaño suma las esperas después de cada clic o tecla: hasta que aparece la vista previa ampliada y después de pulsar OK. En FreeCAD también incluye la espera de los campos de escala después de confirmar el origen. La exportación va desde el clic en Guardar hasta que el archivo se escribe por completo. FreeCAD terminó de duplicar el tamaño aproximadamente medio segundo antes. La exportación tardó 0,7 segundos en SolidCraft y 1,4 en FreeCAD. No hemos cronometrado SOLIDWORKS."
     },
     "orig:solidworks:perf.limits": {
-      "h": "549e344e3655",
-      "t": "FreeCAD se bloqueó una vez en cuatro intentos cronometrados, durante el segundo paso de duplicar el tamaño. No sabemos qué causó el bloqueo. Es posible que nuestro script de prueba influyera. Dejamos fuera ese intento y repetimos la ronda; solo contamos la repetición. En una prueba anterior sin cronometrar, FreeCAD también se bloqueó al hacer clic en OK para escalar un modelo. Por separado, en otras pruebas sin cronometrar, macOS indicó “FreeCAD quit unexpectedly” después de que saliéramos de la app con normalidad. Cuando habíamos exportado un archivo primero, ya estaba completo. SolidCraft ya había realizado parte de la exportación antes de que empezara el cronómetro, mientras su ventana de exportación estaba abierta. Al sumar ese trabajo en ambas apps, las notas y la app más rápida en cada tarea no cambian (FreeCAD 45.6, SolidCraft 97.5). Si se suma solo para una de las dos apps, FreeCAD obtendría entre 40.8 y 47.4, que sigue siendo una D. En dos pasos de la prueba práctica de FreeCAD, el lector vio la imagen terminada antes de que nuestro cronómetro la registrara: 0.46 segundos antes al abrir y 0.16 segundos antes al duplicar el tamaño. Al descontar ese tiempo, FreeCAD obtiene 43.3 y SolidCraft 96.4. Ninguna nota cambia de letra. SolidCraft siguió usando aproximadamente un 14% de un núcleo del procesador mientras esperaba en su ventana Open. Antes de cualquier ronda contabilizada, elevamos el límite para ese tipo de trabajo en segundo plano en ambas apps. La posición final del modelo ampliado varía: FreeCAD escala alrededor del origen y SolidCraft, alrededor del centro del modelo. El tamaño es el mismo. Dejamos de lado otros doce intentos antes de calcular las notas; ninguno se debió a un fallo de alguna de las apps."
+      "h": "a2ba51058514",
+      "t": "FreeCAD se cerró una vez en cuatro intentos cronometrados, en el segundo paso para duplicar el tamaño. No sabemos qué causó el cierre. Nuestro script de prueba pudo influir. Excluimos ese intento y repetimos la ronda, y solo cuenta la repetición. En un intento anterior que no cronometramos, FreeCAD también se cerró al pulsar OK para escalar un modelo. Por separado, en otros intentos que no cronometramos, macOS mostró «FreeCAD se cerró de forma inesperada» después de que lo hubiéramos cerrado normalmente. Cuando habíamos exportado primero un archivo, el archivo ya estaba completo. SolidCraft hizo parte del trabajo mientras su ventana de exportación estaba abierta. Iniciamos el cronómetro en Guardar en ambas aplicaciones. SolidCraft seguía utilizando aproximadamente el 14 % de un núcleo del procesador mientras esperaba en su ventana Abrir. Aumentamos el límite para ese tipo de trabajo en segundo plano en ambas aplicaciones antes de cualquier ronda válida. La posición final del modelo ampliado difiere: FreeCAD escala alrededor del origen y SolidCraft alrededor del centro del modelo. El tamaño es el mismo. Detuvimos o descartamos otros doce intentos antes de puntuar, ninguno por un fallo de ninguna de las dos aplicaciones."
     },
     "orig:solidworks:perf.evidence": {
       "h": "807d499e54d6",
-      "t": "Cómo medimos el tiempo y cada ejecución"
+      "t": "Cómo lo cronometramos y todas las ejecuciones"
     },
     "orig:solidworks:st:resize-a-part.heading": {
       "h": "fdd8c7bf05ff",
-      "t": "¿Puedes cambiar el tamaño de una pieza a partir de una dimensión sin volver a dibujar los agujeros?"
+      "t": "¿Puedes redimensionar una pieza a partir de una dimensión sin volver a dibujar los agujeros?"
     },
     "orig:solidworks:st:resize-a-part.body": {
       "h": "56e8f549eab2",
-      "t": "En FreeCAD en Linux, sí, si vinculas el grosor a una celda de una hoja de cálculo. **Con 14, 16 y 22 mm, el rebaje de la pieza y los dos agujeros roscados se mantuvieron en su sitio**, aunque todavía tienes que editar la referencia a la celda para cada tamaño. La guía de modelado de SolidCraft describe cómo actualizar las funciones dependientes a partir de la dimensión de un croquis; no lo hemos probado en esta pieza."
+      "t": "En FreeCAD para Linux, sí, cuando vinculas el grosor a una celda de una hoja de cálculo. **Con 14, 16 y 22 mm, el rebaje de nuestra pieza de soporte y ambos agujeros roscados se mantuvieron en su sitio**, aunque todavía tienes que editar la referencia de la celda para cada tamaño. La guía de modelado de SolidCraft explica cómo actualizar las operaciones dependientes a partir de una dimensión del croquis; no lo hemos probado con esta pieza."
     },
     "orig:solidworks:st:resize-a-part.img[0].alt": {
       "h": "6467d3256200",
@@ -522,23 +522,23 @@
     },
     "orig:solidworks:st:resize-a-part.img[1].alt": {
       "h": "d127ddca0c68",
-      "t": "La pieza portadora junto a la hoja de cálculo de FreeCAD, con la celda de 22 mm seleccionada"
+      "t": "La pieza de soporte junto a la hoja de cálculo de FreeCAD, con la celda de 22 mm seleccionada"
     },
     "orig:solidworks:st:resize-a-part.img[2].alt": {
       "h": "c49a0feb9c31",
       "t": "Vista cercana de la rosca helicoidal dentro del orificio en FreeCAD"
     },
     "orig:solidworks:st:shop-drawing-and-overlaps.heading": {
-      "h": "63fed8b55d21",
-      "t": "¿Qué deberías comprobar antes de enviar un dibujo al taller?"
+      "h": "d662a2760e1c",
+      "t": "¿Qué necesita todavía un plano de fabricación de FreeCAD?"
     },
     "orig:solidworks:st:shop-drawing-and-overlaps.body": {
-      "h": "87841f775c1f",
-      "t": "Nuestro dibujo de FreeCAD conservó las cuatro vistas y las seis dimensiones en el PDF. **Comprueba los valores de muestra del material y la tolerancia en el cuadro de rotulación** antes de enviarlo. Al nuestro todavía le faltaban las indicaciones de los agujeros y la profundidad del rebaje. En otro soporte, comprobamos si dos piezas se solapaban. La media luna azul muestra dónde chocarían en esa posición. No probamos todo el rango de movimiento."
+      "h": "176e5059e2c5",
+      "t": "**La plantilla de dibujo de FreeCAD incluye valores provisionales de material y tolerancias en el cajetín.** Nuestro PDF exportado conservó las cuatro vistas y las seis cotas, pero todavía necesitaba las indicaciones de los agujeros y la profundidad del rebaje.\n\nFreeCAD también puede resaltar dónde se solapan dos piezas seleccionadas en una posición fija, como muestra aquí la media luna azul. No probamos la detección de colisiones en todo un rango de movimiento."
     },
     "orig:solidworks:st:shop-drawing-and-overlaps.img[0].alt": {
       "h": "26d391c79fd1",
-      "t": "Una hoja A3 en FreeCAD con cuatro vistas de la pieza portadora y seis dimensiones"
+      "t": "Una hoja A3 en FreeCAD con cuatro vistas de la pieza de soporte y seis cotas"
     },
     "orig:solidworks:st:shop-drawing-and-overlaps.img[1].alt": {
       "h": "85074ccb3de7",
@@ -546,15 +546,15 @@
     },
     "orig:solidworks:st:milling-simulation.heading": {
       "h": "4121ea486599",
-      "t": "¿Puedes comprobar qué deja una fresa CNC antes de cortar metal?"
+      "t": "¿Puedes comprobar qué deja una herramienta CNC antes de cortar metal?"
     },
     "orig:solidworks:st:milling-simulation.body": {
       "h": "4be7ffc76f85",
-      "t": "**La herramienta virtual dejó dos rebabas en las esquinas.** FreeCAD nos permitió detectarlas antes de cortar metal. El programa GRBL cubría el rebaje y el borde exterior, y dejaba los agujeros roscados para otra operación. FreeCAD avisó de que faltaba la máquina. No verificamos los ajustes de corte ni ejecutamos el programa en una fresadora. SolidCraft incluye el mecanizado en su hoja de ruta."
+      "t": "**La herramienta virtual dejó dos rebabas finas en las esquinas.** FreeCAD nos permitió detectarlas antes de cortar metal. El programa GRBL cubrió el rebaje y el borde exterior; los agujeros roscados quedaron para otra operación. FreeCAD avisó de que faltaba la máquina. No verificamos los parámetros de corte ni ejecutamos el programa en una fresadora. SolidCraft incluye el mecanizado en su hoja de ruta."
     },
     "orig:solidworks:st:milling-simulation.img[0].alt": {
       "h": "b0f73bb1ab83",
-      "t": "La simulación de FreeCAD muestra la herramienta elevada sobre el rebaje y unas franjas estrechas en las esquinas"
+      "t": "Simulación de FreeCAD con la herramienta levantada sobre el rebaje y tiras estrechas en las esquinas"
     },
     "gr:reviews/solidcraft:SOLIDWORKS:Performance.s": {
       "h": "6dbfc791ce67",

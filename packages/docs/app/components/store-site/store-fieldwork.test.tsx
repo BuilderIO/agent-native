@@ -30,6 +30,7 @@ import {
   withoutQuickTasks,
   type Trial,
   WorkflowTrial,
+  unlinkedSpeeds,
 } from "./store-fieldwork";
 import { appGrades, GradeTable } from "./store-grade-table";
 
@@ -1008,26 +1009,20 @@ it("grades AppFlowy and AFFiNE on three long-page jobs, and not Notion", () => {
   );
 });
 
-// oracle-change: InvokeAI and ComfyUI were timed on December 25. Midjourney makes its pictures on its own servers, so it stays untimed.
-// oracle-change: The note now leads with the two apps compared and keeps the public build date and Get distinction.
-it("grades InvokeAI and ComfyUI, and not Midjourney", () => {
+// oracle-change: Midjourney and ComfyUI now have their own test, so both take their grades from it. InvokeAI keeps its December 25 grade.
+it("grades Midjourney and ComfyUI from their own test, and keeps InvokeAI’s", () => {
   const guide = alternatives.find((page) => page.slug === "midjourney");
   assert(guide);
-  const { originalScores, rows, fieldwork } = guideScores(guide);
-  expect(originalScores.performance).toBeNull();
+  const { originalScores, rows } = guideScores(guide);
+  expect(originalScores.performance).toBe(100);
   const speed = (id: string) => rows.find((row) => row.id === id)?.performance;
-  expect(speed("invokeai")).toBeCloseTo(99.87, 2);
-  // oracle-change: Allow 100 ms for each repeated action in the measured total.
-  expect(speed("comfyui")).toBeCloseTo(94.5, 2);
-  // oracle-change: The takeaway still gives the one-minute minimum for both apps on comparable hardware.
-  expect(fieldwork?.trial?.summary).toContain(
-    "at least a minute per picture in either app on a 16 GB Mac",
-  );
+  // oracle-change: InvokeAI’s test with ComfyUI is put on the Midjourney test’s scale through ComfyUI.
+  expect(speed("invokeai")).toBeCloseTo(6.04, 2);
+  expect(speed("comfyui")).toBeCloseTo(5.72, 2);
   const review = reviews.find((item) => item.id === "comfyui");
   assert(review);
-  expect(reviewReport(review).score.performanceNote).toBe(
-    "Grades measure image generation and edits only, comparing InvokeAI and stock ComfyUI (not the modified copy Get installs, and not Midjourney).",
-  );
+  expect(reviewReport(review).score.performance).toBeCloseTo(5.72, 2);
+  expect(reviewReport(review).score.performanceNote).toBeUndefined();
 });
 
 // oracle-change: Lightroom Classic and darktable were timed beside RawTherapee on December 25. The page lists Lightroom Classic as Adobe Lightroom.
@@ -1079,14 +1074,14 @@ it("grades SolidCraft and FreeCAD on one model and leaves SOLIDWORKS ungraded", 
   const speed = (app: string) =>
     rows.find((row) => row.app === app)?.performance;
   expect(speed("SolidCraft")).toBeCloseTo(97.476, 2);
-  expect(speed("FreeCAD")).toBeCloseTo(42.466, 2);
+  expect(speed("FreeCAD")).toBeCloseTo(58.675, 2);
   assert(fieldwork?.trial);
   expect(
     matchedTasks(["SolidCraft", "FreeCAD"], fieldwork.trial).map(
       ({ values }) => values,
     ),
   ).toEqual([
-    [1023.5, 7943.2],
+    [3055.86, 8458.8],
     [5126.8, 4648.3],
     [657, 1398.1],
   ]);
@@ -1262,9 +1257,9 @@ it("grades Conductor and T3 Code from their own test in the guide and T3 Code re
     82.71,
     2,
   );
-  // oracle-change: Allow 100 ms for each repeated action in the measured total.
+  // oracle-change: Emdash’s test with T3 Code is put on the Conductor test’s scale through T3 Code.
   expect(rows.find((row) => row.app === "Emdash")?.performance).toBeCloseTo(
-    70.93,
+    58.67,
     2,
   );
   expect(reviewReport(review).score.performance).toBeCloseTo(82.71, 2);
@@ -1942,4 +1937,157 @@ it("scores only Sibelius First in the separate Mac trial", () => {
       fieldwork?.additionalTrials?.at(0),
     )[1]?.score,
   ).toBeCloseTo(41.39, 2);
+});
+
+it("uses the matched Mac graph for Designer and MaterialCraft and keeps Material Maker on Linux", () => {
+  const guide = alternatives.find(
+    (page) => page.slug === "substance-3d-designer",
+  );
+  const review = reviews.find((item) => item.id === "materialcraft");
+  assert(guide && review);
+  const { originalScores, rows, fieldwork } = guideScores(guide);
+  expect(originalScores.performance).toBe(100);
+  expect(rows.find((r) => r.app === "MaterialCraft")?.performance).toBeCloseTo(
+    60.28,
+    2,
+  );
+  expect(reviewReport(review).score.performance).toBeCloseTo(60.28, 2);
+  expect(rows.find((r) => r.app === "Material Maker")?.performance).toBe(100);
+  assert(fieldwork?.trial);
+  expect(
+    matchedTasks(
+      ["Substance 3D Designer", "MaterialCraft"],
+      fieldwork.trial,
+    ).map(({ values }) => values),
+  ).toEqual([
+    [2860, 3941],
+    [483, 1505],
+    [1950, 2723],
+  ]);
+});
+
+it("grades DbGate on the paired MySQL runs and keeps the original TablePlus and DBeaver grades", () => {
+  const guide = alternatives.find((page) => page.slug === "tableplus");
+  assert(guide);
+  const { originalScores, rows, fieldwork } = guideScores(guide);
+  const pair = fieldwork?.additionalTrials?.find((trial) =>
+    trial.runs.some(({ app }) => app === "DbGate"),
+  );
+  assert(pair);
+  expect(
+    matchedTasks(["TablePlus", "DbGate"], pair).map(({ values }) => values),
+  ).toEqual([
+    [5014, 4917],
+    [3832, 4268],
+    [23210, 7738],
+  ]);
+  expect(speedScores(["TablePlus", "DbGate"], pair)[1]?.score).toBeCloseTo(
+    97.3,
+    2,
+  );
+  expect(rows.find(({ app }) => app === "DbGate")?.performance).toBeCloseTo(
+    98.86,
+    2,
+  );
+  expect(originalScores.performance).toBeCloseTo(70.75, 2);
+  expect(rows.find(({ app }) => app === "DBeaver")?.performance).toBeCloseTo(
+    42.15,
+    2,
+  );
+});
+
+// Grades in one column compare only when one test ties them together. A second
+// test needs `linkThrough`. These pages mixed tests before that rule, so the list
+// only shrinks. It includes grades borrowed from another page’s test.
+it("keeps unlinked speed tests out of a speed column", () => {
+  const mixed: Record<string, string[]> = {
+    figma: ["Agent-Native Design", "OpenPencil"],
+    photoshop: ["GIMP"],
+    "google-photos": ["Ente Photos"],
+    miro: ["Mermaid Live Editor"],
+    illustrator: ["Inkscape"],
+    indesign: ["Scribus"],
+    autocad: ["LibreCAD", "QCAD Community"],
+    "vs-code": ["VS Code (OSS)"],
+    cursor: ["VS Code (OSS)"],
+    warp: ["iTerm2"],
+    manus: ["Hermes Agent"],
+    "ableton-live": ["Helio"],
+    sibelius: ["Sibelius"],
+    "after-effects": ["HyperFrames"],
+    "final-cut-pro": ["FilmCraft", "Shotcut"],
+    word: ["GenOffice Docs"],
+    excel: ["GenOffice Sheets", "Univer Sheets"],
+    "google-sheets": ["GridCraft", "LibreOffice Calc", "Univer Sheets"],
+    powerpoint: ["Google Slides", "Open Slide"],
+    acrobat: ["ONLYOFFICE Document Editor"],
+    onenote: ["AFFiNE"],
+    typora: ["MarkText", "StackEdit", "Typora", "Zettlr"],
+    amplitude: ["Umami"],
+    lucidchart: ["Excalidraw", "Mermaid Live Editor", "drawDB"],
+    omnigraffle: ["Graphviz Online"],
+    "google-chrome": ["Firefox"],
+    dropbox: ["Nextcloud"],
+    chatgpt: ["Gemini", "Jan"],
+    superhuman: ["Thunderbird"],
+    outlook: ["MailCraft"],
+    loom: ["Cap"],
+    "google-calendar": ["Agent-Native Calendar"],
+    todoist: ["Super Productivity"],
+    gmail: ["Thunderbird"],
+    pixelmator: ["PhotoCraft"],
+    "premiere-pro": ["FilmCraft", "Kdenlive", "Shotcut"],
+    capcut: ["CapCut", "Concat"],
+    datagrip: ["DbGate"],
+    "google-docs": [
+      "GenOffice Docs",
+      "LibreOffice Writer",
+      "ONLYOFFICE Document Editor",
+      "WordCraft",
+    ],
+  };
+  const found: Record<string, string[]> = {};
+  for (const guide of alternatives) {
+    const apps = new Set<string>();
+    const views = [
+      undefined,
+      ...reviews.filter((review) => review.original === guide.slug),
+    ];
+    for (const review of views) {
+      const { fieldwork, rows, originalScores } = guideScores(guide, review);
+      const trial = fieldwork?.trial;
+      if (!trial) continue;
+      const timed = new Map(
+        [
+          ...rows.map((row) => ({ ...row, name: row.app })),
+          originalScores,
+        ].flatMap((row) =>
+          row.performance === null
+            ? []
+            : [[trial.timedAs?.[row.name] ?? row.name, row] as const],
+        ),
+      );
+      const names = [
+        ...new Set([
+          ...trialNames(fieldwork),
+          ...(fieldwork.additionalTrials ?? []).flatMap((test) =>
+            test.graded && test.fullGroup
+              ? test.runs.map((run) => run.app)
+              : [],
+          ),
+        ]),
+      ];
+      const unlinked = unlinkedSpeeds(
+        names,
+        trial,
+        fieldwork.additionalTrials,
+        trial.timedAs?.[guide.name] ?? guide.name,
+      );
+      for (const [name, row] of timed)
+        if (unlinked.includes(name) || "performanceHref" in row)
+          apps.add(row.name);
+    }
+    if (apps.size) found[guide.slug] = [...apps].sort();
+  }
+  expect(found).toEqual(mixed);
 });

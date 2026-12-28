@@ -325,20 +325,20 @@
       "t": "Substance 3D Designer में पत्थर का मटीरियल, जुड़े हुए ब्लॉक्स, सिलिंडर पर और सपाट इमेज के रूप में दिखाया गया है"
     },
     "orig:substance-3d-designer:perf.summary": {
-      "h": "8efadeb4a751",
-      "t": "**सामग्री को एक-एक करके बदलते समय Material Maker कहीं अधिक तेज़ लगता है**। वहाँ स्तरों को समायोजित करना लगभग तुरंत अपडेट होता है, जबकि MaterialCraft लगभग नौ सेकंड तक रुक सकता है।\n\nMaterial Maker प्रोजेक्ट भी तेज़ी से खोलता है और तैयार टेक्सचर तेज़ी से एक्सपोर्ट करता है। Substance 3D Designer यहाँ शामिल नहीं है, और अन्य ग्राफ़ों पर परिणाम भिन्न हो सकते हैं।"
+      "h": "a4449f3cffef",
+      "t": "**Designer ने तीनों काम जल्दी पूरे किए।** एक value बदलने के बाद, color map Designer में करीब आधे सेकंड में और MaterialCraft में डेढ़ सेकंड में update हुआ।"
     },
     "orig:substance-3d-designer:perf.scope": {
-      "h": "f30e6dc7a6d3",
-      "t": "Linux (NVIDIA L4) पर 4096-पिक्सेल वाले मटीरियल के तीन कामों का माध्य समय, हर काम के पाँच दौर · 26 दिसंबर, 2026"
+      "h": "c6f60f9b9ed8",
+      "t": "एक Mac पर 4,096 × 4,096 pixels पर तीन rounds · 27 दिसंबर, 2026"
     },
     "orig:substance-3d-designer:perf.method": {
-      "h": "743ebf1d62cc",
-      "t": "हमने 26 दिसंबर, 2026 को एक ही Ubuntu 24.04 Linux मशीन (16 वर्चुअल CPU, 64 GB मेमोरी, NVIDIA L4 GPU) पर Material Maker 1.8 (NVIDIA L4 पर Vulkan इस्तेमाल करने वाला नेटिव Linux बिल्ड) और MaterialCraft वेब 0.5.0 (Chrome for Testing 159.0.8154.112 में, उसी NVIDIA L4 पर --use-angle=gl के ज़रिए हार्डवेयर OpenGL के साथ) का समय मापा। दोनों ऐप्स में दो 4096x4096 8-bit PNG बिटमैप से बना एक ही हमारा ग्राफ इस्तेमाल किया गया। इसमें Levels/Tones और Multiply blend से BaseColour, Height और Roughness मैप बनाए गए। MaterialCraft WebAssembly में एक CPU थ्रेड पर हर चैनल के लिए 16 बिट में गणना करता है और एक बिना कंप्रेशन वाली ZIP फ़ाइल में 8-bit Raw PNG एक्सपोर्ट करता है; Material Maker डिफ़ॉल्ट रूप से GPU पर node graph को हर चैनल के लिए 16-bit floating point (rgba16f) में रेंडर करता है और तीन अलग 8-bit PNG फ़ाइलें एक्सपोर्ट करता है। हर ऐप में तीनों काम पाँच बार बारी-बारी से चलाए गए। हर बार सिर्फ़ एक ऐप ताज़ा प्रोसेस में खुला था और बीच वाला समय दर्ज किया गया। हर ऐप को हर काम के लिए बिना कटौती के एक सेकंड का दसवाँ हिस्सा मिलता है। कोई काम तभी गिना जाता है जब कम से कम एक ऐप को उसमें एक सेकंड या उससे ज़्यादा लगे। प्रोजेक्ट फ़ाइल की पुष्टि से लेकर 512-पिक्सेल प्रीव्यू के पूरी तरह बनने और दो सेकंड तक बदलना बंद होने तक का समय खोलने का समय माना गया। रंग बदले हुए नतीजे का प्रीव्यू स्थिर होने तक, 2048-पिक्सेल प्रीव्यू में एक Levels सीमा बदली गई: रंग के इनपुट का Red आउटपुट अधिकतम 0.90 से 0.00 किया गया। एक्सपोर्ट का समय Export/Open पर क्लिक करने से लेकर आउटपुट फ़ाइलों के दो सेकंड तक बदलना बंद होने तक मापा गया। इसके लिए नया सेशन इस्तेमाल किया गया, जिसमें पहले कोई एक्सपोर्ट नहीं किया गया था।"
+      "h": "8eb6f508c804",
+      "t": "हमने 27 दिसंबर, 2026 को 16 GB memory और macOS 26.6.2 वाले एक M4 Mac पर Substance 3D Designer 16.1.2 और MaterialCraft 0.5.0 चलाए। दोनों ने 4,096 × 4,096 pixels पर काम किया। हमने तीन rounds में बारी-बारी से यह बदला कि कौन सा app पहले चलेगा और हर काम के लिए बीच वाला समय इस्तेमाल किया। हमने edit का समय उस key से नापा जिसने number लागू किया, तब तक जब तक अंतिम color map update नहीं हो गया। Designer में वह Return था और MaterialCraft में वही digit था।"
     },
     "orig:substance-3d-designer:perf.limits": {
-      "h": "5a687b45c0fb",
-      "t": "हमने NVIDIA L4 ग्राफ़िक्स कार्ड वाले Linux सिस्टम पर जाँच की, macOS या Windows पर नहीं। Substance 3D Designer को Adobe साइन-इन चाहिए, इसलिए Linux की इस जाँच में इसे शामिल नहीं किया गया। यह जाँच बिटमैप पर आधारित एक Levels और Multiply ग्राफ़ तक सीमित है; procedural noise, FX-Maps और कई बड़े ग्राफ़ वाले प्रोजेक्ट में नतीजे अलग हो सकते हैं।"
+      "h": "9321c3cc2986",
+      "t": "MaterialCraft 512-pixel preview के साथ शुरू होता है। हमने उसे Designer से मेल खाने के लिए बढ़ा दिया, इसलिए MaterialCraft अपनी default setting पर ज़्यादा तेज़ लग सकता है। हमने अलग-अलग resolutions वाले पहले के runs छोड़ दिए। Material Maker का grade MaterialCraft के साथ अलग Linux test से आता है।"
     },
     "orig:substance-3d-designer:perf.evidence": {
       "h": "807d499e54d6",
@@ -353,8 +353,8 @@
       "t": "**यदि अन्य लोग SBSAR फ़ाइलों के ज़रिए Painter में आपकी सामग्री एडजस्ट करते हैं तो Substance 3D Designer के साथ बने रहें**, या यदि आप उसकी लाइब्रेरी पर निर्भर हैं।\n\n**यदि आप गेमों के लिए सामग्री बनाते हैं तो Material Maker देखें** (Unity, Unreal या Godot) और साथ लाने के लिए Designer प्रोजेक्ट नहीं हैं। यह एक बार फिर प्रयास पर काम करने से पहले क्रैश हुआ।\n\n**यदि आप Designer जैसे लेआउट में सामग्री बनाना चाहते हैं और केवल तैयार छवियाँ चाहिए तो MaterialCraft आज़माएँ।**"
     },
     "cmp:substance-3d-designer:method": {
-      "h": "b47e1ad0bf65",
-      "t": "हमने Substance 3D Designer की सुविधाएँ Adobe के दस्तावेज़ों से लीं। SBS, Designer का अपना फ़ॉर्मैट है, इसलिए उसकी संगतता में “मूल फ़ॉर्मैट” लिखा है। समग्र ग्रेड में इसे नहीं गिना जाता।\n\nGet MaterialCraft का वेब संस्करण इंस्टॉल करता है। हमने टाइल, छवि एक्सपोर्ट और FX-Map जाँचों के लिए Mac ऐप और कमांड-लाइन टूल इस्तेमाल किया। हमने निर्माताओं के दस्तावेज़ और स्रोत कोड भी जाँचे।\n\nहमने MaterialCraft के वेब संस्करण (0.5.0) और Designer 16.1.2 में, दोनों Mac पर, 12 Designer प्रोजेक्ट आज़माए। सभी 12 अन्य लोगों ने बनाए और प्रकाशित किए। पाँच एक ही छह ब्लॉकों से अलग-अलग मानों के साथ बने धातु हैं।\n\nहमने प्रत्येक को MaterialCraft में 15 मिनट के भीतर खोला, एक मान बदला, उसे SBS के रूप में सहेजा और उसी परिवर्तन के साथ मूल के बगल में Designer में प्रति खोली। बीच में, हमने परिवर्तन के बाद पुनर्गणना के लिए 30 मिनट की सीमा रखी।\n\nदो प्रोजेक्टों को दूसरा प्रयास मिला क्योंकि पहला बिना परिणाम के समाप्त हुआ, और केवल दूसरा गिना जाता है। सभी 12 MaterialCraft में खुले, 12 सहेजी गई प्रतियों में से 7 हमारे परिवर्तन के साथ और बिना मरम्मत के Designer में खुलीं, और उन 7 में से 4 हमारे दोनों AI पाठकों को सही लगीं (दो AI मॉडलों ने व्यक्ति के बजाय सहेजी गई प्रतियों का न्याय किया)। 7 में से दो, एक पत्थर और एक जंग, मूलों की तुलना में सूक्ष्म विवरण दिखाए। MaterialCraft प्रति में 1024 px का चित्र आकार सहेजता है। उन मूलों ने कोई सेट नहीं किया था, इसलिए Designer उन्हें 256 px पर खींचता है। पाठकों ने अंतिम, लकड़ी के तख्तों के एक सेट, पर असहमति जताई। अन्य पाँच प्रतियाँ धातुएँ हैं। वे Designer में अपने ब्लॉकों के बीच कनेक्शन के बिना खुलीं, और हमारा परिवर्तन वहाँ मौजूद नहीं था। MaterialCraft में, उनकी specular और gloss तस्वीरें काली थीं, हालाँकि मूल Designer में रंग दिखाते हैं। हमने यह स्कोर नहीं किया कि अन्य सात MaterialCraft के अंदर कैसी दिखीं, क्योंकि हमने दो ऐपों को एक ही चित्र आकार या एक ही 3D प्रकाश पर सेट नहीं किया था। यह हमारी गलती थी, और पाठकों के उत्तर देखने के बाद हमने उस तुलना को छोड़ने का निर्णय लिया।\n\nMac पर, MaterialCraft के कमांड-लाइन टूल ने 180 पैटर्न, शोरों और सामग्रियों में से 163 को 1024 पिक्सेल पर रेंडर किया। अन्य 17 विफल हुए, जिनमें Dirt 4 शामिल है।\n\nहमने Material Maker 1.8 को Linux और Mac पर जाँचा। इसके Blender एक्सपोर्ट की सभी छह छवियाँ खुलीं। Linux पर हमने जुड़े ब्लॉक, लाइब्रेरी, 3D प्रीव्यू, SVG आर्टवर्क, एक्सपोर्ट, SBSAR प्रकाशन और समायोजन योग्य सामग्री जाँची; रंग नियंत्रण फिर से जोड़ते समय Material Maker Linux पर एक बार क्रैश हुआ, फिर पुनः प्रयास पर काम किया।\n\nMac पर हमने ग्राफ़ बुकमार्क खोजे। हमने वहाँ एक SBS फ़ाइल खोलने का भी प्रयास किया, जो हमने खुद MaterialCraft से बनाई थी, और कुछ नहीं खुला। Material Maker का कोड केवल अपनी दो प्रोजेक्ट फ़ाइल प्रकार लोड करता है, इसलिए इसका संगतता स्कोर 0 है। प्रत्येक पंक्ति बताती है कि हमने क्या आज़माया, और बाकी इसके दस्तावेज़ों और स्रोत कोड से आता है।\n\nहम सुविधा स्कोर दो बार निकालते हैं, पहले अज्ञातों को छोड़कर और फिर उन्हें गायब गिनकर। यदि अक्षर मेल खाते हैं, तो हम कम स्कोर इस्तेमाल करते हैं। यदि अक्षर भिन्न हों या पाँच में से एक से अधिक सुविधाएँ अज्ञात हों, तो हम कोई ग्रेड नहीं देते।\n\nहमने Linux पर NVIDIA L4 GPU के साथ उसी 4096-पिक्सेल सामग्री ग्राफ़ पर MaterialCraft और Material Maker का समय मापा; Substance 3D Designer को Adobe साइन-इन चाहिए, इसलिए यह इस Linux परीक्षण में नहीं था।"
+      "h": "ff25a2244d9b",
+      "t": "हमने Substance 3D Designer की features Adobe के documentation से लीं। SBS, Designer का अपना format है, इसलिए उसकी Compatibility में Native लिखा है। Overall उसे छोड़ देता है।\n\nGet, MaterialCraft का web edition installs करता है। tile, image export और FX-Map checks के लिए हमने Mac app और command-line tool इस्तेमाल किया। हमने makers का documentation और source code भी जांचा।\n\nहमने Mac पर MaterialCraft के web edition (0.5.0) और Designer 16.1.2 में 12 Designer projects आज़माए। बाकी लोगों ने ये सभी 12 बनाए और publish किए थे। पाँच metals हैं जो अलग-अलग values के साथ उन्हीं छह blocks से बने हैं।\n\nहमने हर एक को 15 मिनट के अंदर MaterialCraft में खोला, एक value बदली, उसे SBS के रूप में save किया और उसी बदलाव के साथ original के बगल में Designer में copy खोली। बीच में ही, बदलाव के बाद फिर से calculate करने के लिए हमने 30 मिनट की सीमा तय कर दी।\n\nदो projects को दूसरी कोशिश मिली क्योंकि पहली कोशिश बिना नतीजे के खत्म हो गई थी, और सिर्फ दूसरी कोशिश ही गिनी जाती है। सभी 12, MaterialCraft में खुले, 12 में से 7 saved copies हमारे बदलाव के साथ और बिना repair किए Designer में खुलीं, और उन 7 में से 4 दोनों AI readers को सही लगीं (किसी इंसान की बजाय दो AI models ने saved copies को परखा)। उन 7 में से दो, एक stone और एक rust, originals से ज़्यादा बारीक detail दिखाती थीं। MaterialCraft copy में 1024 px की picture size save करता है। उन originals में कोई size तय नहीं थी, इसलिए Designer उन्हें 256 px पर बनाता है। readers अंतिम वाली पर सहमत नहीं हुए, जो wood planks का एक set था। बाकी पाँच copies metals हैं। वे Designer में अपने blocks के बीच connections के बिना खुलीं, और हमारा बदलाव वहाँ मौजूद नहीं था। MaterialCraft में उनकी specular और gloss pictures काली थीं, हालांकि originals Designer में colors दिखाते हैं। हमने यह score नहीं किया कि बाकी सात MaterialCraft के अंदर कैसी दिखीं, क्योंकि हमने दोनों apps को एक ही picture size या एक ही 3D light पर set नहीं किया था। यह हमारी गलती थी, और readers के जवाब देखने के बाद हमने उस तुलना को छोड़ने का फैसला किया।\n\nMac पर, MaterialCraft के command-line tool ने 180 patterns, noises और materials में से 163 को 1024 pixels पर render किया। बाकी 17 fail हो गए, जिनमें Dirt 4 भी शामिल था।\n\nहमने Material Maker 1.8 को Linux और Mac पर जांचा। उसके Blender export की सभी छह images खुलीं। Linux पर हमने connected blocks, library, 3D preview, SVG artwork, exports, SBSAR publishing और adjustable materials जांचे; Material Maker एक color control को फिर से जोड़ते समय Linux पर एक बार crash हुआ, फिर दूसरी कोशिश में चल गया।\n\nMac पर हमने graph bookmarks ढूंढे। हमने वहाँ एक SBS file खोलने की भी कोशिश की, जिसे हमने खुद MaterialCraft से बनाया था, और कुछ भी नहीं खुला। Material Maker का code सिर्फ अपने दो project file types ही load करता है, इसलिए उसका compatibility score 0 है। हर row बताती है कि हमने क्या आज़माया, और बाकी जानकारी उसके documentation और source code से आती है।\n\nहम feature score दो बार calculate करते हैं, पहले unknowns को छोड़कर और फिर उन्हें missing मानकर। अगर letters मेल खाते हैं, तो हम कम वाला score इस्तेमाल करते हैं। अगर letters अलग हैं या पाँच में से एक से ज़्यादा features unknown हैं, तो हम कोई grade नहीं देते।\n\nहमने एक Mac पर 4,096 × 4,096 pixels पर Designer और MaterialCraft का समय नापा। हमने Linux पर NVIDIA L4 graphics card के साथ MaterialCraft और Material Maker का भी समय नापा।"
     },
     "cmp:substance-3d-designer:row:connected-blocks.note": {
       "h": "e60dfcbba702",
@@ -453,16 +453,12 @@
       "t": "GitHub, 2026"
     },
     "cmp:substance-3d-designer:trial.summary": {
-      "h": "8efadeb4a751",
-      "t": "**सामग्री को एक-एक करके बदलते समय Material Maker कहीं अधिक तेज़ लगता है**। वहाँ स्तरों को समायोजित करना लगभग तुरंत अपडेट होता है, जबकि MaterialCraft लगभग नौ सेकंड तक रुक सकता है।\n\nMaterial Maker प्रोजेक्ट भी तेज़ी से खोलता है और तैयार टेक्सचर तेज़ी से एक्सपोर्ट करता है। Substance 3D Designer यहाँ शामिल नहीं है, और अन्य ग्राफ़ों पर परिणाम भिन्न हो सकते हैं।"
+      "h": "a4449f3cffef",
+      "t": "**Designer ने तीनों काम जल्दी पूरे किए।** एक value बदलने के बाद, color map Designer में करीब आधे सेकंड में और MaterialCraft में डेढ़ सेकंड में update हुआ।"
     },
     "cmp:substance-3d-designer:trial.method": {
-      "h": "134dbf864f9e",
-      "t": "हमने 26 दिसंबर 2026 को Material Maker 1.8 (NVIDIA L4 पर Vulkan का इस्तेमाल करने वाला नेटिव Linux बिल्ड) और MaterialCraft web 0.5.0 (उसी NVIDIA L4 पर --use-angle=gl के ज़रिए हार्डवेयर OpenGL के साथ Chrome for Testing 159.0.8154.112 में) का समय मापा। दोनों ऐप्स को उसी Ubuntu 24.04 Linux मशीन पर चलाया गया (16 वर्चुअल CPU, 64 GB मेमोरी, NVIDIA L4 GPU)। दोनों ऐप्स में दो 4096x4096 8-बिट PNG बिटमैप से बना एक ही स्वयं बनाया ग्राफ इस्तेमाल किया गया। इन्हें Levels/Tones और Multiply ब्लेंड से गुज़ारकर BaseColour, Height और Roughness मैप बनाए गए। MaterialCraft, WebAssembly में एक CPU थ्रेड पर हर चैनल के लिए 16-बिट पर काम करता है और 8-बिट Raw PNG को एक बिना कंप्रेस की ZIP फ़ाइल में एक्सपोर्ट करता है। Material Maker, डिफ़ॉल्ट रूप से हर चैनल के लिए 16-बिट फ़्लोटिंग पॉइंट (rgba16f) में GPU पर नोड ग्राफ़ रेंडर करता है और तीन अलग 8-बिट PNG फ़ाइलें एक्सपोर्ट करता है। हर ऐप ने बारी-बारी से सभी तीन काम पाँच बार किए। हर बार एक ही ऐप ताज़ा प्रोसेस में खुला था और बीच वाला समय गिना गया। हर काम के लिए ऐप को एक सेकंड का दसवाँ हिस्सा बिना किसी कटौती के मिलता है। काम तभी गिना जाता है जब कम से कम एक ऐप को एक सेकंड या उससे ज़्यादा समय लगा हो। प्रोजेक्ट फ़ाइल की पुष्टि करने से लेकर 512-पिक्सेल प्रीव्यू के बनकर तैयार होने और दो सेकंड तक बदलना बंद करने तक का समय खोलने के समय के रूप में मापा गया। Levels की एक सीमा बदलकर रंग इनपुट का Red आउटपुट अधिकतम 0.90 से 0.00 किया गया। 2048-पिक्सेल प्रीव्यू में रंग बदला हुआ नतीजा दिखने और दो सेकंड तक स्थिर रहने तक का समय मापा गया। एक्सपोर्ट का समय Export/Open पर क्लिक करने से लेकर आउटपुट फ़ाइलों के दो सेकंड तक बदलना बंद करने तक मापा गया। हर बार नए सेशन में एक्सपोर्ट किया गया, जिसमें पहले कोई एक्सपोर्ट नहीं हुआ था। हमने NVIDIA L4 ग्राफ़िक्स कार्ड वाले Linux पर जाँच की, macOS या Windows पर नहीं। Substance 3D Designer के लिए Adobe में साइन इन करना ज़रूरी है, इसलिए इसे Linux जाँच में शामिल नहीं किया गया। यह जाँच बिटमैप पर आधारित एक Levels और Multiply ग्राफ़ तक सीमित है। प्रक्रियात्मक नॉइज़, FX-Maps और कई बड़े ग्राफ़ वाले प्रोजेक्ट में नतीजे अलग हो सकते हैं।"
-    },
-    "cmp:substance-3d-designer:trial.gn[Substance 3D Designer]": {
-      "h": "e4a540ddbd6b",
-      "t": "हमने Substance 3D Designer का समय नहीं मापा। इसके लिए Adobe में साइन इन करना पड़ता है, इसलिए यह हमारे Linux टेस्ट में शामिल नहीं था।"
+      "h": "9f29b3a37618",
+      "t": "हमने 27 दिसंबर, 2026 को 16 GB memory और macOS 26.6.2 वाले एक M4 Mac पर Substance 3D Designer 16.1.2 और MaterialCraft 0.5.0 चलाए। दोनों ने 4,096 × 4,096 pixels पर काम किया। हमने तीन rounds में बारी-बारी से यह बदला कि कौन सा app पहले चलेगा और हर काम के लिए बीच वाला समय इस्तेमाल किया। हमने edit का समय उस key से नापा जिसने number लागू किया, तब तक जब तक अंतिम color map update नहीं हो गया। Designer में वह Return था और MaterialCraft में वही digit था। MaterialCraft 512-pixel preview के साथ शुरू होता है। हमने उसे Designer से मेल खाने के लिए बढ़ा दिया, इसलिए MaterialCraft अपनी default setting पर ज़्यादा तेज़ लग सकता है। हमने अलग-अलग resolutions वाले पहले के runs छोड़ दिए। Material Maker का grade MaterialCraft के साथ अलग Linux test से आता है।"
     },
     "cmp:substance-3d-designer:qa[0][0]": {
       "h": "b15c561718ba",
@@ -552,14 +548,6 @@
       "h": "a1854e1350e4",
       "t": "बहुत कम रिपोर्टें"
     },
-    "gr:alternatives/substance-3d-designer:Substance 3D Designer:Performance.s": {
-      "h": "e4a540ddbd6b",
-      "t": "हमने Substance 3D Designer का समय नहीं मापा। इसके लिए Adobe में साइन इन करना पड़ता है, इसलिए यह हमारे Linux टेस्ट में शामिल नहीं था।"
-    },
-    "gr:alternatives/substance-3d-designer:Substance 3D Designer:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "परीक्षण नहीं किया गया"
-    },
     "alt:substance-3d-designer:orig.rev.q[0].text": {
       "h": "ee8558797768",
       "t": "मैंने Substance Designer में थोड़ी टेक्सचरिंग की है और उसका तरीका मुझे बहुत पसंद आया। बस, हाल में इस तरह का 3D काम नहीं कर रहा हूँ।"
@@ -591,6 +579,18 @@
     "alt:substance-3d-designer:app:material-maker.slides[1].alt": {
       "h": "b385ba48d428",
       "t": "Material Maker 1.8 लकड़ी का मैटेरियल बना रहा है, बीच में Warp और Blend ब्लॉक जुड़े हुए हैं, बाईं ओर ब्लॉक लाइब्रेरी है, और नीचे दाईं ओर 3D पूर्वावलोकन में एक गोल किनारों वाले क्यूब पर लकड़ी का दाना दिख रहा है"
+    },
+    "cmp:substance-3d-designer:add[0].summary": {
+      "h": "8efadeb4a751",
+      "t": "**सामग्री को एक-एक करके बदलते समय Material Maker कहीं अधिक तेज़ लगता है**। वहाँ स्तरों को समायोजित करना लगभग तुरंत अपडेट होता है, जबकि MaterialCraft लगभग नौ सेकंड तक रुक सकता है।\n\nMaterial Maker प्रोजेक्ट भी तेज़ी से खोलता है और तैयार टेक्सचर तेज़ी से एक्सपोर्ट करता है। Substance 3D Designer यहाँ शामिल नहीं है, और अन्य ग्राफ़ों पर परिणाम भिन्न हो सकते हैं।"
+    },
+    "cmp:substance-3d-designer:trial.scope": {
+      "h": "c6f60f9b9ed8",
+      "t": "एक Mac पर 4,096 × 4,096 pixels पर तीन rounds · 27 दिसंबर, 2026"
+    },
+    "cmp:substance-3d-designer:add[0].method": {
+      "h": "6959fad706ae",
+      "t": "हमने 26 दिसंबर, 2026 को एक ही Ubuntu 24.04 Linux machine (16 virtual CPUs, 64 GB memory, NVIDIA L4 GPU) पर Material Maker 1.8 (NVIDIA L4 पर Vulkan इस्तेमाल करने वाला native Linux build) और MaterialCraft web 0.5.0 (उसी NVIDIA L4 पर --use-angle=gl के ज़रिए hardware OpenGL के साथ Chrome for Testing 159.0.8154.112 में) का समय नापा। दोनों apps ने दो 4096x4096 8-bit PNG bitmaps से खुद बनाया गया वही graph चलाया, जिसे Levels/Tones और Multiply blend से गुज़ारकर BaseColour, Height और Roughness maps बनाए गए। MaterialCraft अंदरूनी तौर पर WebAssembly में एक CPU thread पर प्रति channel 16 bits पर calculate करता है और एक uncompressed ZIP file के अंदर 8-bit Raw PNGs export करता है; Material Maker default रूप से प्रति channel 16-bit floating point (rgba16f) में GPU पर node graphs render करता है और तीन अलग 8-bit PNG files export करता है। हर app ने तीनों काम पाँच बार बारी-बारी के क्रम में चलाए, एक समय में एक app खुला, एक नए process में, और बीच वाला समय गिना जाता है। हर app को हर काम के लिए 0.1 सेकंड बिना कटौती के मिलता है, और कोई काम तभी गिना जाता है जब कम से कम एक app को एक सेकंड या उससे ज़्यादा लगा हो। Opening, project file की पुष्टि करने से शुरू होता है और तब तक चलता है जब तक 512-pixel preview बनना पूरा करके दो सेकंड तक बदलना बंद नहीं कर देता। एक Levels bound बदलने से color input का Red output maximum 2048-pixel preview पर 0.90 से 0.00 हो जाता है, तब तक जब तक preview दो सेकंड के लिए recolored result पर स्थिर नहीं हो जाता। Exporting, Export/Open पर क्लिक करने से शुरू होता है और तब तक चलता है जब तक output files दो सेकंड तक बदलना बंद नहीं कर देतीं, एक नए session में जिसमें पहले कोई export न हुआ हो। हमने Linux पर NVIDIA L4 graphics card के साथ test किया, macOS या Windows पर नहीं। यह अलग Linux test, Material Maker की तुलना MaterialCraft से करता है। यह test एक bitmap-based Levels और Multiply graph को कवर करता है; procedural noises, FX-Maps और बड़े multi-graph projects अलग नतीजे दे सकते हैं।"
     }
   }
 }
