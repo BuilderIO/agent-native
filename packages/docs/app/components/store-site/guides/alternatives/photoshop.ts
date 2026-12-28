@@ -109,6 +109,7 @@ export const photoshopAlternatives: AlternativesGuide = {
           "**You can refine a cutout later.** The mask stayed editable after saving and reopening the project.",
         ],
         bad: [
+          "**Large PSDs can exceed the web app’s memory limit.** PhotoCraft 0.24.6 opened our 604 MB file but refused a 708 MB file because its pixels needed more memory than the app allowed.",
           "**Users report crashes and slow menus.** One person waited seconds for menus to open.",
           "**Fast curves can look angular in the Mac app.** A small hard brush left corners in tight loops. A quick mouse stroke in the web edition looked smooth.",
           "**Expect to finish fine edges by hand.** PhotoCraft left much of the background around our owl’s feathers, where Photoshop made a clean cutout.",
