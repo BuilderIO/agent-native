@@ -952,6 +952,10 @@ const messages = {
   "mcpIntegrations.toolsAvailable_other": "{{count}} tools available",
   "mcpIntegrations.failed": "Failed",
   "mcpIntegrations.docsLabel": "View {{name}} docs",
+  "mcpIntegrations.catalog.atomicmail.description":
+    "Search your inbox, read emails, and send replies.",
+  "mcpIntegrations.catalog.atomicmail.useCase":
+    "Email, inbox search, replies, follow-ups",
   "mcpIntegrations.catalog.context7.description":
     "Fetch current library docs in agent chats.",
   "mcpIntegrations.catalog.context7.useCase":

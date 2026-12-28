@@ -663,6 +663,10 @@ const messages: ToolkitAgentChatTranslation = {
   "mcpIntegrations.toolsAvailable_other": "{{count}} Tools verfügbar",
   "mcpIntegrations.failed": "Fehlgeschlagen",
   "mcpIntegrations.docsLabel": "Dokumentation zu {{name}} ansehen",
+  "mcpIntegrations.catalog.atomicmail.description":
+    "Durchsuche dein Postfach, lies E-Mails und antworte darauf.",
+  "mcpIntegrations.catalog.atomicmail.useCase":
+    "E-Mail, Postfachsuche, Antworten, Nachfragen",
   "mcpIntegrations.catalog.context7.description":
     "Aktuelle Bibliotheksdokumentation in Agent-Chats abrufen.",
   "mcpIntegrations.catalog.context7.useCase":

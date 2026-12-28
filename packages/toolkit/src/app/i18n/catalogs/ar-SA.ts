@@ -953,6 +953,10 @@ const messages: ToolkitAgentChatTranslation = {
   "mcpIntegrations.toolsAvailable_other": "{{count}} أداة متاحة",
   "mcpIntegrations.failed": "فشل",
   "mcpIntegrations.docsLabel": "عرض وثائق {{name}}",
+  "mcpIntegrations.catalog.atomicmail.description":
+    "ابحث في بريدك الوارد واقرأ الرسائل وأرسل الردود.",
+  "mcpIntegrations.catalog.atomicmail.useCase":
+    "البريد الإلكتروني، البحث في البريد الوارد، الردود، المتابعة",
   "mcpIntegrations.catalog.context7.description":
     "جلب الوثائق الحالية للمكتبات في دردشات الوكيل.",
   "mcpIntegrations.catalog.context7.useCase":

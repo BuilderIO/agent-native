@@ -1759,6 +1759,10 @@ const messages = {
     failed: "Failed",
     docsLabel: "View {{name}} docs",
     catalog: {
+      atomicmail: {
+        description: "Search your inbox, read emails, and send replies.",
+        useCase: "Email, inbox search, replies, follow-ups",
+      },
       context7: {
         description: "Fetch current library docs in agent chats.",
         useCase:

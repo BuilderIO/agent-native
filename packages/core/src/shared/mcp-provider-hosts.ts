@@ -1,5 +1,6 @@
 export const MCP_LINK_HOSTS: Record<string, string[]> = {
   amplitude: ["amplitude.com"],
+  atomicmail: ["atomicmail.ai"],
   apollo: ["apollo.io"],
   "common-room": ["commonroom.io"],
   context7: ["context7.com"],
@@ -42,6 +43,7 @@ export const MCP_PROVIDER_ENDPOINTS: Record<string, string> = {
   apollo: "https://mcp.apollo.io/mcp",
   asana: "https://mcp.asana.com/v2/mcp",
   atlassian: "https://mcp.atlassian.com/v1/mcp/authv2",
+  atomicmail: "https://mcp.atomicmail.ai/mcp",
   box: "https://mcp.box.com",
   "builder-cms": "https://mcp.builder.io/mcp/publish",
   canva: "https://mcp.canva.com/mcp",

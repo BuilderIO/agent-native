@@ -973,6 +973,10 @@ const messages: ToolkitAgentChatTranslation = {
   "mcpIntegrations.toolsAvailable_other": "{{count}} 個のツールを利用できます",
   "mcpIntegrations.failed": "失敗",
   "mcpIntegrations.docsLabel": "{{name}} のドキュメントを表示",
+  "mcpIntegrations.catalog.atomicmail.description":
+    "受信トレイでメールを検索し、内容を読んで返信できます。",
+  "mcpIntegrations.catalog.atomicmail.useCase":
+    "メール、受信トレイの検索、返信、フォローアップ",
   "mcpIntegrations.catalog.context7.description":
     "エージェントのチャットで最新のライブラリドキュメントを取得します。",
   "mcpIntegrations.catalog.context7.useCase":

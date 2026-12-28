@@ -179,6 +179,9 @@ describe("MCP integration catalog", () => {
   });
 
   it("searches names, providers, use cases, urls, and keywords", () => {
+    expect(filterMcpIntegrations("inbox").map((item) => item.id)).toContain(
+      "atomicmail",
+    );
     expect(filterMcpIntegrations("postgres").map((item) => item.id)).toEqual([
       "supabase",
       "neon",
@@ -315,11 +318,11 @@ describe("MCP integration catalog", () => {
     });
     expect(getMcpIntegrationApiFallback(figma, "analytics")).toBeNull();
     expect(getMcpIntegrationApiFallback(figma, null)).toBeNull();
-    expect(DEFAULT_MCP_INTEGRATIONS).toHaveLength(36);
+    expect(DEFAULT_MCP_INTEGRATIONS).toHaveLength(37);
     expect(
       new Set(DEFAULT_MCP_INTEGRATIONS.map((integration) => integration.id))
         .size,
-    ).toBe(36);
+    ).toBe(37);
     for (const integration of DEFAULT_MCP_INTEGRATIONS) {
       expect(integration.logoUrl).toMatch(
         /^data:image\/(?:png|svg\+xml|x-icon|vnd\.microsoft\.icon)(?:;base64,|,)/,
@@ -447,6 +450,10 @@ describe("MCP integration catalog", () => {
     expect(
       findMcpIntegrationForText("I cannot read this Notion page")?.id,
     ).toBe("notion");
+    expect(findMcpIntegrationForText("Search my Atomic Mail inbox")?.id).toBe(
+      "atomicmail",
+    );
+    expect(findMcpIntegrationForText("Search my email inbox")).toBeNull();
     expect(findMcpIntegrationForText("Explain linear algebra")).toBeNull();
     expect(findMcpIntegrationForText("Use monday for this task")).toBeNull();
     expect(findMcpIntegrationForText("Use monday.com for this task")?.id).toBe(
