@@ -26,7 +26,7 @@ vi.mock("@agent-native/core/server", () => ({
   getAppProductionUrl: vi.fn(() => "https://calendar.example.com"),
   isEmailConfigured: vi.fn(() => true),
   renderEmail: vi.fn((input: Record<string, unknown>) => input),
-  sendEmail: vi.fn(),
+  sendEmail: vi.fn(async () => ({ status: "sent", provider: "resend" })),
   toAbsoluteOpenUrl: vi.fn(
     (path: string, origin: string) => `${origin}${path}`,
   ),
@@ -86,20 +86,50 @@ describe("booking attendee notifications", () => {
     );
   });
 
-  it("sends confirmation and cancellation emails to additional guests", async () => {
-    const booking = {
-      id: "booking-1",
-      name: "Taylor",
-      email: "attendee@example.com",
-      additionalGuestEmails: ["guest-one@example.com", "guest-two@example.com"],
-      eventTitle: "Design review",
-      start: "2026-05-21T19:30:00.000Z",
-      end: "2026-05-21T20:00:00.000Z",
-      slug: "design-review",
-      status: "confirmed" as const,
-      createdAt: "2026-05-21T18:00:00.000Z",
-    };
+  const booking = {
+    id: "booking-1",
+    name: "Taylor",
+    email: "attendee@example.com",
+    additionalGuestEmails: ["guest-one@example.com", "guest-two@example.com"],
+    eventTitle: "Design review",
+    start: "2026-05-21T19:30:00.000Z",
+    end: "2026-05-21T20:00:00.000Z",
+    slug: "design-review",
+    status: "confirmed" as const,
+    createdAt: "2026-05-21T18:00:00.000Z",
+  };
 
+  it.each(["unconfigured", "suppressed", "dev", "failed", "sent"])(
+    "reports only the attendee confirmation outcome (%s)",
+    async (outcome) => {
+      vi.mocked(sendEmail).mockClear();
+      if (outcome === "unconfigured")
+        vi.mocked(isEmailConfigured).mockResolvedValueOnce(false);
+      if (outcome === "suppressed")
+        vi.mocked(sendEmail).mockResolvedValueOnce({
+          status: "suppressed",
+          reason: "test-identity",
+        });
+      if (outcome === "dev")
+        vi.mocked(sendEmail).mockResolvedValueOnce({
+          status: "sent",
+          provider: "dev",
+        });
+      if (outcome === "failed")
+        vi.mocked(sendEmail).mockRejectedValueOnce(
+          new Error("Provider rejected email"),
+        );
+      const sent = await sendBookingConfirmationEmails({
+        booking,
+        hostEmail: "host@example.com",
+        manageUrl: "https://calendar.example.com/manage/booking-1",
+      });
+      expect(sent).toBe(outcome === "sent");
+    },
+  );
+
+  it("sends confirmation and cancellation emails to additional guests", async () => {
+    vi.mocked(sendEmail).mockClear();
     await sendBookingConfirmationEmails({
       booking,
       hostEmail: "host@example.com",

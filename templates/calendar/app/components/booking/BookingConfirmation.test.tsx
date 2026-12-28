@@ -36,6 +36,31 @@ describe("BookingConfirmation", () => {
     vi.unstubAllGlobals();
   });
 
+  it.each([undefined, false, true])(
+    "only claims a sent email for a confirmed send (%s)",
+    async (confirmationEmailSent) => {
+      await act(async () => {
+        root.render(
+          <BookingConfirmation
+            booking={
+              {
+                eventTitle: "Project review",
+                start: "2026-09-26T16:00:00.000Z",
+                end: "2026-09-26T16:30:00.000Z",
+                name: "Alex Example",
+                confirmationEmailSent,
+              } as Booking
+            }
+          />,
+        );
+      });
+      expect(container.textContent).toContain("bookingLinks.bookingConfirmed");
+      expect(
+        container.textContent?.includes("bookingLinks.confirmationSent"),
+      ).toBe(confirmationEmailSent === true);
+    },
+  );
+
   it("explains that meeting details will follow when the link is pending", async () => {
     await act(async () => {
       root.render(
