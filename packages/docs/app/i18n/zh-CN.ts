@@ -3815,8 +3815,6 @@ const zhCN = {
     appOnly: "仅应用",
     standardWeb: "打开标准版 {{app}}",
     standardWebNote: "在浏览器中使用 {{app}}，不含 Agent-Native 的自定义工具。",
-    visitApp: "访问 {{app}}",
-    visitAppNote: "在项目网站上了解 {{app}}。",
     appOnlyNote: "不使用 Agent-Native 的自定义工具，直接下载 {{app}}。",
     viaTitle: "通过 Agent-Native 获取 {{app}}",
     viaSetup:

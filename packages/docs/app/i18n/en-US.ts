@@ -4021,8 +4021,6 @@ const enUS = {
     standardWeb: "Open standard {{app}}",
     standardWebNote:
       "Use {{app}} in your browser without Agent-Native’s customization tools.",
-    visitApp: "Visit {{app}}",
-    visitAppNote: "Learn about {{app}} on the project’s website.",
     appOnlyNote: "Download {{app}} without Agent-Native’s customization tools.",
     viaTitle: "Get {{app}} via Agent-Native",
     viaSetup:

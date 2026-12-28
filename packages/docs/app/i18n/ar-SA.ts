@@ -3992,8 +3992,6 @@ const arSA = {
     standardWeb: "فتح الإصدار القياسي من {{app}}",
     standardWebNote:
       "استخدم {{app}} في متصفحك بدون أدوات التخصيص من Agent-Native.",
-    visitApp: "زيارة موقع {{app}}",
-    visitAppNote: "تعرّف على {{app}} في موقع المشروع.",
     appOnlyNote: "نزّل {{app}} دون أدوات التخصيص من Agent-Native.",
     viaTitle: "احصل على {{app}} عبر Agent-Native",
     viaSetup:

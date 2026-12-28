@@ -4129,8 +4129,6 @@ const frFR = {
     standardWeb: "Ouvrir la version standard de {{app}}",
     standardWebNote:
       "Utilisez {{app}} dans votre navigateur sans les outils de personnalisation d’Agent-Native.",
-    visitApp: "Visiter le site de {{app}}",
-    visitAppNote: "Découvrez {{app}} sur le site du projet.",
     appOnlyNote:
       "Téléchargez {{app}} sans les outils de personnalisation d’Agent-Native.",
     viaTitle: "Obtenir {{app}} via Agent-Native",

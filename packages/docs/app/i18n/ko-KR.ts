@@ -4004,8 +4004,6 @@ const koKR = {
     standardWeb: "{{app}} 표준 버전 열기",
     standardWebNote:
       "Agent-Native 맞춤 설정 도구 없이 브라우저에서 {{app}} 앱을 사용하세요.",
-    visitApp: "{{app}} 사이트 방문",
-    visitAppNote: "프로젝트 웹사이트에서 {{app}} 앱에 대해 알아보세요.",
     appOnlyNote: "Agent-Native 맞춤 설정 도구 없이 {{app}}를 다운로드하세요.",
     viaTitle: "Agent-Native로 {{app}} 받기",
     viaSetup:

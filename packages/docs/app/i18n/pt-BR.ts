@@ -4080,8 +4080,6 @@ const ptBR = {
     standardWeb: "Abrir a versão padrão de {{app}}",
     standardWebNote:
       "Use {{app}} no navegador sem as ferramentas de personalização do Agent-Native.",
-    visitApp: "Visitar {{app}}",
-    visitAppNote: "Saiba mais sobre {{app}} no site do projeto.",
     appOnlyNote:
       "Baixe o {{app}} sem as ferramentas de personalização do Agent-Native.",
     viaTitle: "Obter {{app}} via Agent-Native",

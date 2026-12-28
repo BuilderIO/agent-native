@@ -195,6 +195,7 @@ export const apps: App[] = [
     name: "Lapce",
     category: "Developer tools",
     source: "https://github.com/lapce/lapce",
+    publisherDownload: "https://github.com/lapce/lapce/releases/latest",
     url: "https://lap.dev/lapce/",
     version: "0.4.6",
     icon: "lapce.svg",
@@ -359,6 +360,7 @@ export const apps: App[] = [
     name: "Actual Budget", // i18n-ignore: upstream product name
     category: "Finance",
     source: "https://github.com/actualbudget/actual",
+    publisherDownload: "https://github.com/actualbudget/actual/releases/latest",
     url: "https://actualbudget.org/",
     icon: "actual-budget.png",
   },

@@ -531,15 +531,15 @@ it.each([
   ],
   [
     "actual-budget",
-    "Visit Actual Budget",
-    "Learn about Actual Budget on the project’s website.",
-    "https://actualbudget.org/",
+    "App only",
+    "Download Actual Budget without Agent-Native’s customization tools.",
+    "https://github.com/actualbudget/actual/releases/latest",
   ],
   [
     "lapce",
-    "Visit Lapce",
-    "Learn about Lapce on the project’s website.",
-    "https://lap.dev/lapce/",
+    "App only",
+    "Download Lapce without Agent-Native’s customization tools.",
+    "https://github.com/lapce/lapce/releases/latest",
   ],
   [
     "meetily",

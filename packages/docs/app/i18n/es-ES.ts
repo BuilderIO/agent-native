@@ -4096,8 +4096,6 @@ const esES = {
     standardWeb: "Abrir la versión estándar de {{app}}",
     standardWebNote:
       "Usa {{app}} en tu navegador sin las herramientas de personalización de Agent-Native.",
-    visitApp: "Visitar {{app}}",
-    visitAppNote: "Conoce {{app}} en el sitio web del proyecto.",
     appOnlyNote:
       "Descarga {{app}} sin las herramientas de personalización de Agent-Native.",
     viaTitle: "Obtener {{app}} con Agent-Native",

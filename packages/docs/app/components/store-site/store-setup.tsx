@@ -111,10 +111,8 @@ function ListingIcon({
 }
 
 export function publisherUrl(app: App) {
-  const website = app.url.startsWith("https://") ? app.url : undefined;
-  return (
-    app.publisherDownload || (website !== app.source ? website : undefined)
-  );
+  const browser = app.browserApp && app.url.startsWith("https://");
+  return app.publisherDownload || (browser ? app.url : undefined);
 }
 
 function publisherCopy(app: App, t: ReturnType<typeof useT>) {
@@ -124,14 +122,9 @@ function publisherCopy(app: App, t: ReturnType<typeof useT>) {
       title: t("downloadPage.appOnly"),
       note: t("downloadPage.appOnlyNote", name),
     };
-  if (app.browserApp)
-    return {
-      title: t("downloadPage.standardWeb", name),
-      note: t("downloadPage.standardWebNote", name),
-    };
   return {
-    title: t("downloadPage.visitApp", name),
-    note: t("downloadPage.visitAppNote", name),
+    title: t("downloadPage.standardWeb", name),
+    note: t("downloadPage.standardWebNote", name),
   };
 }
 

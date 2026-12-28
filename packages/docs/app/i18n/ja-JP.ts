@@ -4034,8 +4034,6 @@ const jaJP = {
     standardWeb: "標準版の {{app}} を開く",
     standardWebNote:
       "Agent-Native のカスタマイズツールを使わずに、ブラウザーで {{app}} を使用します。",
-    visitApp: "{{app}} のサイトへ",
-    visitAppNote: "プロジェクトのサイトで {{app}} の詳細を確認できます。",
     appOnlyNote:
       "Agent-Native のカスタマイズツールなしで {{app}} をダウンロードします。",
     viaTitle: "Agent-Native で {{app}} を入手",
