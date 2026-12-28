@@ -97,20 +97,20 @@
       "t": "Pouvez-vous importer vos tâches Todoist dans Super Productivity ?"
     },
     "rev:super-productivity:compat.body": {
-      "h": "223893964ed4",
-      "t": "Dans l’application Mac officielle, l’importateur se connecte à votre compte avec une clé que vous copiez dans les paramètres de Todoist. **Traitez cette clé comme un mot de passe.**\n\nSuper Productivity vous montre ce qu’il a trouvé avant d’ajouter quoi que ce soit."
+      "h": "d5f2fedaa4ae",
+      "t": "Dans l’application Mac, recherchez **Todoist** dans Settings et choisissez **Import from Todoist**.\n\nDans Todoist, ouvrez **Settings → Integrations → Developer** et copiez votre jeton API. **Traitez-le comme un mot de passe.** Collez-le dans Super Productivity et choisissez **Load preview** pour sélectionner les projets avant d’importer."
     },
     "rev:super-productivity:compat.evidence": {
-      "h": "ec2e2d8646d8",
-      "t": "Ce que Super Productivity importe depuis Todoist"
+      "h": "a3afd41eb11d",
+      "t": "Télécharger Super Productivity pour Mac"
     },
     "rev:super-productivity:compat.table.rowLabel": {
       "h": "910d55dffc5e",
       "t": "Ce que vous transférez"
     },
     "rev:super-productivity:compat.table.takeaway": {
-      "h": "6af26e243880",
-      "t": "**Ces résultats concernent l’application Mac officielle.** La version installée avec Obtenir n’a pas pu ouvrir l’importateur Todoist ou Microsoft To Do."
+      "h": "25558a03d72d",
+      "t": "**Ces résultats concernent l’application Mac officielle.** Dans Agent-Native, ni l’importateur Todoist ni l’importateur Microsoft To Do ne s’est ouvert."
     },
     "rev:super-productivity:compat.table.col[0]": {
       "h": "6e7d50e84f47",

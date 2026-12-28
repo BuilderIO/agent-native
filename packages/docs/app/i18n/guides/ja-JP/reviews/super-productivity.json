@@ -97,20 +97,20 @@
       "t": "Todoist のタスクを Super Productivity に移せますか？"
     },
     "rev:super-productivity:compat.body": {
-      "h": "223893964ed4",
-      "t": "公式 Mac アプリでは、インポーターは、Todoist の設定からコピーしたキーを使ってアカウントに接続します。**そのキーはパスワードと同じように扱ってください。**\n\nSuper Productivity では、追加する前に取り込まれる内容を確認できます。"
+      "h": "d5f2fedaa4ae",
+      "t": "Mac アプリで、Settings で **Todoist** を検索し、**Import from Todoist** を選択します。\n\nTodoist で **Settings → Integrations → Developer** を開き、API トークンをコピーします。**パスワードと同じように扱ってください。** Super Productivity に貼り付けて **Load preview** を選択し、インポートするプロジェクトを選択します。"
     },
     "rev:super-productivity:compat.evidence": {
-      "h": "ec2e2d8646d8",
-      "t": "Super Productivity に取り込まれる Todoist の内容"
+      "h": "a3afd41eb11d",
+      "t": "Mac 版 Super Productivity をダウンロード"
     },
     "rev:super-productivity:compat.table.rowLabel": {
       "h": "910d55dffc5e",
       "t": "移行する内容"
     },
     "rev:super-productivity:compat.table.takeaway": {
-      "h": "6af26e243880",
-      "t": "**これらの結果は公式 Mac アプリのものです。** Get でインストールしたバージョンでは、Todoist または Microsoft To Do のインポーターを開けませんでした。"
+      "h": "25558a03d72d",
+      "t": "**これらの結果は公式 Mac アプリのものです。** Agent-Native では、Todoist と Microsoft To Do のどちらのインポーターも開きませんでした。"
     },
     "rev:super-productivity:compat.table.col[0]": {
       "h": "6e7d50e84f47",

@@ -557,12 +557,12 @@
       "t": "Todoist のタスクを移行できますか？"
     },
     "cmp:todoist:qa[2][1]": {
-      "h": "0280323d276c",
-      "t": "**Todoist からインポートするには、開発元から Super Productivity をダウンロードしてください。** Agent-Native ではインポーターが開きませんでした。Todoist の設定からキーが必要で、CSV ファイルは読み取れません。当社のタスク、日付、サブタスクは引き継がれました。\n\nセルフホストのサーバーでは、Vikunja の Todoist インポーターは初期状態でオフになっています。サーバー管理者が Todoist に登録して有効にする必要があります。代わりに CSV を使用する場合は、すべての期限を確認してください。"
+      "h": "ed637e5b1102",
+      "t": "**開発元の Mac アプリを使用してください。** Agent-Native ではインポーターが開きませんでした。Settings で **Todoist** を検索し、**Import from Todoist** を選択して、Todoist の API トークンを使ってプレビューを読み込みます。インポーターは CSV ファイルを読み取れません。\n\nセルフホストのサーバーでは、Vikunja の Todoist インポーターは初期状態でオフになっています。サーバー管理者が Todoist に登録して有効にする必要があります。代わりに CSV を使用する場合は、すべての期限を確認してください。"
     },
     "cmp:todoist:qa[2][2]": {
-      "h": "f34268e42a88",
-      "t": "Todoist から Super Productivity に乗り換える方法"
+      "h": "a3afd41eb11d",
+      "t": "Mac 版 Super Productivity をダウンロード"
     },
     "cmp:todoist:qa[3][0]": {
       "h": "623cb650f32f",

@@ -97,20 +97,20 @@
       "t": "¿Puedes importar tus tareas de Todoist a Super Productivity?"
     },
     "rev:super-productivity:compat.body": {
-      "h": "223893964ed4",
-      "t": "En la aplicación oficial para Mac, el importador se conecta a su cuenta con una clave que puede copiar en los ajustes de Todoist. **Trate esa clave como una contraseña.**\n\nSuper Productivity le muestra lo que ha encontrado antes de añadir nada."
+      "h": "d5f2fedaa4ae",
+      "t": "En la aplicación para Mac, busca **Todoist** en Settings y elige **Import from Todoist**.\n\nEn Todoist, abre **Settings → Integrations → Developer** y copia tu token de API. **Trátalo como una contraseña.** Pégalo en Super Productivity y elige **Load preview** para seleccionar los proyectos antes de importar."
     },
     "rev:super-productivity:compat.evidence": {
-      "h": "ec2e2d8646d8",
-      "t": "Qué importa Super Productivity de Todoist"
+      "h": "a3afd41eb11d",
+      "t": "Descarga Super Productivity para Mac"
     },
     "rev:super-productivity:compat.table.rowLabel": {
       "h": "910d55dffc5e",
       "t": "Qué se importa"
     },
     "rev:super-productivity:compat.table.takeaway": {
-      "h": "6af26e243880",
-      "t": "**Estos resultados corresponden a la aplicación oficial para Mac.** La versión instalada con Get no pudo abrir el importador de Todoist ni el de Microsoft To Do."
+      "h": "25558a03d72d",
+      "t": "**Estos resultados corresponden a la aplicación oficial para Mac.** En Agent-Native, no se abrió el importador de Todoist ni el de Microsoft To Do."
     },
     "rev:super-productivity:compat.table.col[0]": {
       "h": "6e7d50e84f47",
