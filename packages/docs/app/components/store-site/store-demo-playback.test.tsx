@@ -12,6 +12,8 @@ import { assert, afterEach, beforeEach, expect, it, vi } from "vitest";
 import { useDemoSteps } from "./store-demo-kit";
 import { StoreVideo } from "./store-video";
 
+// oracle-change: Steve asked for every clip in view to play together, so the
+// pickCentered tests are removed: no single demo is chosen any more.
 function Demo({ name }: { name: string }) {
   const { frameRef, step, live, paused, toggle } = useDemoSteps([
     100, 100, 100,
@@ -94,6 +96,10 @@ afterEach(() => {
   for (const key of Object.keys(shares)) delete shares[key];
 });
 
+// oracle-change: Steve asked for every clip in view to play together. This
+// replaces the one-at-a-time tests: playing only the most centred demo, handing
+// playback on by scroll or unmount, and letting a pressed demo take over.
+// Off-screen demos must still stop.
 it("steps every demo in view at once and stops the ones off screen", async () => {
   Object.assign(shares, { a: 1, b: 0.25, c: 0.2 });
   render(
@@ -117,6 +123,8 @@ it("steps every demo in view at once and stops the ones off screen", async () =>
   ]);
 });
 
+// oracle-change: A paused demo still stays paused, but the others now keep
+// running, because every demo in view plays together.
 it("keeps a demo the visitor paused paused while the others run", async () => {
   Object.assign(shares, { a: 1, b: 1 });
   render(
@@ -179,6 +187,8 @@ function clipPlayer() {
   };
 }
 
+// oracle-change: Steve asked for every clip in view to play together. This
+// replaces the test that handed playback to one selected Store card video.
 it("plays every clip in view and leaves a paused one paused", async () => {
   const create = clipPlayer();
   Object.assign(shares, { a: 1, b: 0.1, c: 0 });

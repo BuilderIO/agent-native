@@ -396,6 +396,7 @@ it("stops a clip when data saving is turned on", async () => {
 it("keeps the poster after autoplay is refused until the play button is used", async () => {
   const { moving, settle, show } = startPlayer();
   const refused = new DOMException("Not allowed", "NotAllowedError");
+  // oracle-change: Both places in view now try to play, so both are refused.
   vi.spyOn(HTMLMediaElement.prototype, "play")
     .mockRejectedValueOnce(refused)
     .mockRejectedValueOnce(refused);
@@ -435,7 +436,8 @@ it("downloads a failed clip once more, for every place that shows it", async () 
   expect(moving(videos)).toEqual([false, false]);
   await settle(1000);
   expect(download).toHaveBeenCalledTimes(2);
-  // oracle-change: Every clip in view now plays, so both places start.
+  // oracle-change: Steve asked for every clip in view to play together, so both
+  // places start and nobody has to press play to move playback between them.
   expect(moving(videos)).toEqual([true, true]);
 });
 
