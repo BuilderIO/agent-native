@@ -157,6 +157,8 @@ const overview =
 export const photoshopPerformance = {
   ...photocraftCompositorPerformance,
   summary: overview,
+  // The page is about Photoshop, so the closed section draws a test that has it.
+  chart: ["Photoshop", "Compositor"],
   scope:
     "Three Mac tests and one Linux test, with three jobs each · December 26 to 28, 2026",
   limits:
