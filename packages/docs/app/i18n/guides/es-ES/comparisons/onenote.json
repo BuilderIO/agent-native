@@ -164,22 +164,6 @@
       "h": "9e51053bc3aa",
       "t": "**Tú eliges dónde guardar la carpeta.** Puedes guardarla en un solo ordenador o sincronizarla con Dropbox o iCloud sin tener una cuenta de NoteCraft."
     },
-    "alt:onenote:app:notecraft.rev.bad[0]": {
-      "h": "cbd274776546",
-      "t": "**La escritura a mano puede caer en el sitio equivocado.** Los subrayados y resaltados pueden quedar unas dos líneas por encima de sus palabras."
-    },
-    "alt:onenote:app:notecraft.rev.bad[1]": {
-      "h": "1ec16dfb73eb",
-      "t": "**La exportación de cuadernos falló en Agent-Native.** El menú File se quedó congelado y no pudimos exportar un cuaderno cuando lo intentamos."
-    },
-    "alt:onenote:app:notecraft.rev.bad[2]": {
-      "h": "f2b5bf714a48",
-      "t": "**Los creadores de NoteCraft lo llaman una versión temprana.** Dos personas que comparten un cuaderno tienen que turnarse para editar, porque NoteCraft no puede fusionar cambios."
-    },
-    "alt:onenote:app:notecraft.rev.bad[3]": {
-      "h": "bafbc73bf336",
-      "t": "**Conserva los originales de OneNote.** Encontramos cómo importar secciones de OneNote, pero ninguna forma de devolver un bloc editable."
-    },
     "alt:onenote:app:notecraft.rev.q[0].text": {
       "h": "740cf56b9254",
       "t": "Por fin he encontrado una alternativa a OneNote. Por desgracia, todavía no puedo usarla de verdad porque el soporte táctil y de lápiz no funciona bien"
@@ -651,6 +635,26 @@
     "cmp:onenote:add[0].method": {
       "h": "92a277b31ffd",
       "t": "27 de diciembre de 2026 · Usamos las aplicaciones para Mac, OneNote 16.118 y NoteCraft 0.0.42, en un Mac con chip M4 Max, 48 GB de memoria y macOS 27.2. El bloc de notas de OneNote estaba en OneDrive y el de NoteCraft en el Mac. La nota inventada era igual de larga que la de nuestra prueba de AFFiNE, con 176.271 palabras y 32 tablas, pero el texto era distinto.\n\nCada cronómetro va desde la pulsación de la tecla hasta el último cambio importante en la página. Un cursor parpadeante y las marcas ortográficas no contaron. OneNote recibió texto con formato y NoteCraft recibió Markdown, así que ambas pudieron crear las tablas. Seleccionamos toda la nota antes de cronometrar el corte.\n\nUsamos el tiempo intermedio de tres por tarea y alternamos qué aplicación iba primero. Los tiempos de corte de OneNote variaron un 15.5%, pero ninguna ronda adicional habría cambiado ninguna de las dos letras.\n\nTambién cronometramos la apertura de la nota guardada, pero la dejamos fuera de la nota. OneNote siguió redibujando la página durante más de dos segundos después de que ya pudiéramos leerla. Descartamos buscar una palabra porque ambas aplicaciones tardaron menos de un segundo. También descartamos la exportación, que OneNote para Mac no pudo igualar, y la negrita, que nuestro cronómetro no detectó en NoteCraft."
+    },
+    "alt:onenote:app:notecraft.rev.bad[4]": {
+      "h": "bafbc73bf336",
+      "t": "**Conserva los originales de OneNote.** Encontramos cómo importar secciones de OneNote, pero ninguna forma de devolver un bloc editable."
+    },
+    "alt:onenote:app:notecraft.rev.bad[3]": {
+      "h": "f2b5bf714a48",
+      "t": "**Los creadores de NoteCraft lo llaman una versión temprana.** Dos personas que comparten un cuaderno tienen que turnarse para editar, porque NoteCraft no puede fusionar cambios."
+    },
+    "alt:onenote:app:notecraft.rev.bad[2]": {
+      "h": "1ec16dfb73eb",
+      "t": "**La exportación de cuadernos falló en Agent-Native.** El menú File se quedó congelado y no pudimos exportar un cuaderno cuando lo intentamos."
+    },
+    "alt:onenote:app:notecraft.rev.bad[1]": {
+      "h": "cbd274776546",
+      "t": "**La escritura a mano puede caer en el sitio equivocado.** Los subrayados y resaltados pueden quedar unas dos líneas por encima de sus palabras."
+    },
+    "alt:onenote:app:notecraft.rev.bad[0]": {
+      "h": "556dd9e18bd3",
+      "t": "**Copiar o cortar deja atrás las tablas.** Cuando pegas una página de NoteCraft en otro lugar, su texto llega sin las tablas."
     }
   }
 }

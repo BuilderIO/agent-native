@@ -164,22 +164,6 @@
       "h": "9e51053bc3aa",
       "t": "**Sie entscheiden, wo der Ordner gespeichert wird.** Bewahren Sie ihn auf einem Computer auf oder synchronisieren Sie ihn über Dropbox oder iCloud, ganz ohne NoteCraft-Konto."
     },
-    "alt:onenote:app:notecraft.rev.bad[0]": {
-      "h": "cbd274776546",
-      "t": "**Handschrift kann an der falschen Stelle landen.** Unterstreichungen und Hervorhebungen können etwa zwei Zeilen über ihren Wörtern sitzen."
-    },
-    "alt:onenote:app:notecraft.rev.bad[1]": {
-      "h": "1ec16dfb73eb",
-      "t": "**Der Notizbuch-Export schlug in Agent-Native fehl.** Das File-Menü fror ein und wir konnten kein Notizbuch exportieren, als wir es versuchten."
-    },
-    "alt:onenote:app:notecraft.rev.bad[2]": {
-      "h": "f2b5bf714a48",
-      "t": "**Die Hersteller von NoteCraft nennen es eine frühe Version.** Zwei Personen, die sich ein Notizbuch teilen, müssen sich beim Bearbeiten abwechseln, weil NoteCraft Änderungen nicht zusammenführen kann."
-    },
-    "alt:onenote:app:notecraft.rev.bad[3]": {
-      "h": "bafbc73bf336",
-      "t": "**Behalten Sie die OneNote-Originale.** Wir haben einen Weg gefunden, OneNote-Abschnitte zu importieren, aber keinen Weg, ein bearbeitbares Notizbuch zurückzusenden."
-    },
     "alt:onenote:app:notecraft.rev.q[0].text": {
       "h": "740cf56b9254",
       "t": "Ich habe endlich eine Alternative zu OneNote gefunden. Leider kann ich sie noch nicht wirklich nutzen, weil die Touch- und Stiftunterstützung nicht richtig funktioniert"
@@ -651,6 +635,26 @@
     "cmp:onenote:add[0].method": {
       "h": "92a277b31ffd",
       "t": "27. Dezember 2026 · Wir haben die Mac-Apps OneNote 16.118 und NoteCraft 0.0.42 auf einem Mac mit einem M4-Max-Chip, 48 GB Arbeitsspeicher und macOS 27.2 verwendet. Das Notizbuch von OneNote lag in OneDrive und das von NoteCraft auf dem Mac. Die selbst erstellte Notiz war genauso lang wie die aus unserem AFFiNE-Test, mit 176.271 Wörtern und 32 Tabellen, der Text war jedoch ein anderer.\n\nJede Messung läuft vom Tastendruck bis zur letzten großen Änderung auf der Seite. Ein blinkender Cursor und Rechtschreibmarkierungen zählten nicht. OneNote erhielt formatierten Text und NoteCraft Markdown, sodass beide die Tabellen aufbauen konnten. Wir haben die gesamte Notiz ausgewählt, bevor wir das Ausschneiden gemessen haben.\n\nWir haben für jede Aufgabe den mittleren der drei Zeiten verwendet und abgewechselt, welche App zuerst an der Reihe war. Die Zeiten von OneNote für das Ausschneiden variierten um 15.5%, aber keine zusätzliche Runde hätte eine der beiden Buchstabennoten ändern können.\n\nWir haben auch das Öffnen der gespeicherten Notiz gemessen, es aber aus der Note ausgelassen. OneNote zeichnete die Seite noch über zwei Sekunden lang neu, nachdem wir sie lesen konnten. Wir haben das Finden eines Wortes weggelassen, weil beide Apps unter einer Sekunde brauchten. Wir haben auch den Export weggelassen, den OneNote für Mac nicht abgleichen konnte, und das Fettformatieren, das unser Timer in NoteCraft nicht erfasst hat."
+    },
+    "alt:onenote:app:notecraft.rev.bad[4]": {
+      "h": "bafbc73bf336",
+      "t": "**Behalten Sie die OneNote-Originale.** Wir haben einen Weg gefunden, OneNote-Abschnitte zu importieren, aber keinen Weg, ein bearbeitbares Notizbuch zurückzusenden."
+    },
+    "alt:onenote:app:notecraft.rev.bad[3]": {
+      "h": "f2b5bf714a48",
+      "t": "**Die Hersteller von NoteCraft nennen es eine frühe Version.** Zwei Personen, die sich ein Notizbuch teilen, müssen sich beim Bearbeiten abwechseln, weil NoteCraft Änderungen nicht zusammenführen kann."
+    },
+    "alt:onenote:app:notecraft.rev.bad[2]": {
+      "h": "1ec16dfb73eb",
+      "t": "**Der Notizbuch-Export schlug in Agent-Native fehl.** Das File-Menü fror ein und wir konnten kein Notizbuch exportieren, als wir es versuchten."
+    },
+    "alt:onenote:app:notecraft.rev.bad[1]": {
+      "h": "cbd274776546",
+      "t": "**Handschrift kann an der falschen Stelle landen.** Unterstreichungen und Hervorhebungen können etwa zwei Zeilen über ihren Wörtern sitzen."
+    },
+    "alt:onenote:app:notecraft.rev.bad[0]": {
+      "h": "556dd9e18bd3",
+      "t": "**Beim Kopieren oder Ausschneiden bleiben Tabellen zurück.** Wenn Sie eine NoteCraft-Seite woanders einfügen, kommt der Text ohne die Tabellen an."
     }
   }
 }

@@ -505,8 +505,8 @@
       "t": "Ghostty 这项来自 Suggest commands 模组，仅在 Mac 上。配上自有 AI key 并同意后，iTerm2 的 Composer 能把“find large files”这类大白话请求变成建议的命令。默认关闭。"
     },
     "cmp:warp:row:command-palette.note": {
-      "h": "88facda12368",
-      "t": "Warp 和 Ghostty 有命令面板。iTerm2 的 Open Quickly，Cmd+Shift+O，搜会话、标签和主机，以斜杠开头的查询给出各种命令的快捷方式。它不是搜每个动作。"
+      "h": "b3d7b64db065",
+      "t": "Warp 和 Ghostty 都有命令面板。在 iTerm2 的 Open Quickly（Cmd+Shift+O）中，不加斜杠直接输入 split 或 find 就能找到菜单命令。我们可以运行 Show Composer，但还没有逐一检查所有操作。"
     },
     "cmp:warp:row:finish-alerts.note": {
       "h": "71b455f3ef5d",

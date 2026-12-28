@@ -164,22 +164,6 @@
       "h": "9e51053bc3aa",
       "t": "**Vous choisissez où conserver le dossier.** Gardez-le sur un seul ordinateur ou synchronisez-le avec Dropbox ou iCloud sans compte NoteCraft."
     },
-    "alt:onenote:app:notecraft.rev.bad[0]": {
-      "h": "cbd274776546",
-      "t": "**L’écriture manuscrite peut arriver au mauvais endroit.** Les soulignements et les surlignages peuvent se trouver environ deux lignes au-dessus de leurs mots."
-    },
-    "alt:onenote:app:notecraft.rev.bad[1]": {
-      "h": "1ec16dfb73eb",
-      "t": "**L'export de bloc-notes a échoué dans Agent-Native.** Le menu File s'est figé et nous n'avons pas pu exporter un bloc-notes lors de notre essai."
-    },
-    "alt:onenote:app:notecraft.rev.bad[2]": {
-      "h": "f2b5bf714a48",
-      "t": "**Les créateurs de NoteCraft la présentent comme une version précoce.** Deux personnes qui partagent un carnet doivent modifier à tour de rôle, car NoteCraft ne peut pas fusionner les modifications."
-    },
-    "alt:onenote:app:notecraft.rev.bad[3]": {
-      "h": "bafbc73bf336",
-      "t": "**Gardez les originaux OneNote.** Nous avons trouvé un moyen d'importer les sections OneNote, mais aucun moyen de renvoyer un bloc-notes modifiable."
-    },
     "alt:onenote:app:notecraft.rev.q[0].text": {
       "h": "740cf56b9254",
       "t": "J'ai enfin trouvé une alternative à OneNote. Malheureusement, je ne peux pas encore vraiment l'utiliser car la prise en charge tactile et du crayon ne fonctionne pas correctement."
@@ -651,6 +635,26 @@
     "cmp:onenote:add[0].method": {
       "h": "92a277b31ffd",
       "t": "27 décembre 2026 · Nous avons utilisé les applications Mac, OneNote 16.118 et NoteCraft 0.0.42, sur un Mac équipé d'une puce M4 Max, de 48 GB de mémoire et de macOS 27.2. Le bloc-notes de OneNote était sur OneDrive et celui de NoteCraft était sur le Mac. La note factice était aussi longue que celle de notre test AFFiNE, avec 176 271 mots et 32 tableaux, mais le texte était différent.\n\nChaque chronométrage va de l'appui sur la touche jusqu'au dernier grand changement sur la page. Un curseur clignotant et les marques d'orthographe ne comptaient pas. OneNote a reçu du texte formaté et NoteCraft a reçu du Markdown, afin que les deux puissent construire les tableaux. Nous avons sélectionné toute la note avant de chronométrer sa découpe.\n\nNous avons utilisé le temps médian des trois essais pour chaque tâche et alterné l'application qui passait en premier. Les temps de découpe de OneNote variaient de 15.5%, mais aucun passage supplémentaire n'aurait pu changer l'une ou l'autre lettre.\n\nNous avons aussi chronométré l'ouverture de la note enregistrée, mais nous l'avons exclue de la note. OneNote a continué à redessiner la page pendant plus de deux secondes après que nous pouvions la lire. Nous avons abandonné la recherche d'un mot car les deux applications ont pris moins d'une seconde. Nous avons aussi abandonné l'exportation, qu'OneNote pour Mac ne pouvait pas égaler, et le gras, que notre chronomètre n'a pas détecté dans NoteCraft."
+    },
+    "alt:onenote:app:notecraft.rev.bad[4]": {
+      "h": "bafbc73bf336",
+      "t": "**Gardez les originaux OneNote.** Nous avons trouvé un moyen d'importer les sections OneNote, mais aucun moyen de renvoyer un bloc-notes modifiable."
+    },
+    "alt:onenote:app:notecraft.rev.bad[3]": {
+      "h": "f2b5bf714a48",
+      "t": "**Les créateurs de NoteCraft la présentent comme une version précoce.** Deux personnes qui partagent un carnet doivent modifier à tour de rôle, car NoteCraft ne peut pas fusionner les modifications."
+    },
+    "alt:onenote:app:notecraft.rev.bad[2]": {
+      "h": "1ec16dfb73eb",
+      "t": "**L'export de bloc-notes a échoué dans Agent-Native.** Le menu File s'est figé et nous n'avons pas pu exporter un bloc-notes lors de notre essai."
+    },
+    "alt:onenote:app:notecraft.rev.bad[1]": {
+      "h": "cbd274776546",
+      "t": "**L’écriture manuscrite peut arriver au mauvais endroit.** Les soulignements et les surlignages peuvent se trouver environ deux lignes au-dessus de leurs mots."
+    },
+    "alt:onenote:app:notecraft.rev.bad[0]": {
+      "h": "556dd9e18bd3",
+      "t": "**Copier ou couper laisse les tableaux de côté.** Lorsque vous collez une page NoteCraft ailleurs, son texte arrive sans les tableaux."
     }
   }
 }
