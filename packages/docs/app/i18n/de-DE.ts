@@ -162,6 +162,8 @@ const deDE = {
       "ComfyUI verkleinert ein Schmetterlingsfoto und zeigt das Ergebnis an. Dabei wird kein Modell verwendet.",
     t3PromoAlt:
       "T3 Code fügt dem Projekt trail-log einen Test hinzu, führt die Tests aus und zeigt, dass alle vier bestanden sind.",
+    photocraftPromoAlt:
+      "Durch Anpassen von Curves in PhotoCraft wird das gesamte Bergfoto aufgehellt und anschließend wieder auf die ursprüngliche Helligkeit zurückgesetzt.",
     figcraftPromoAlt:
       "In FigCraft dehnt sich das Leuchtturmfoto über das Pacific-Light-Layout aus, anschließend werden seine Ecken abgerundet.",
     hyperframesPromoAlt:

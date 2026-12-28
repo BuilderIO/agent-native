@@ -165,6 +165,8 @@ const frFR = {
       "ComfyUI redimensionne une photo de papillon et affiche le résultat. Aucun modèle n’est utilisé.",
     t3PromoAlt:
       "T3 Code ajoute un test au projet trail-log, lance les tests et montre que les quatre ont réussi.",
+    photocraftPromoAlt:
+      "L’ajustement de Curves dans PhotoCraft éclaircit toute la photo de montagne, puis restaure la luminosité d’origine.",
     figcraftPromoAlt:
       "Dans FigCraft, la photo du phare s’étend sur la mise en page Pacific Light, puis ses coins sont arrondis.",
     hyperframesPromoAlt:

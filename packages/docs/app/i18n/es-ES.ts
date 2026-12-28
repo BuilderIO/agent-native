@@ -163,6 +163,8 @@ const esES = {
       "ComfyUI cambia el tamaño de una foto de una mariposa y muestra el resultado. No se usa ningún modelo.",
     t3PromoAlt:
       "T3 Code añade una prueba al proyecto trail-log, ejecuta las pruebas y muestra que las cuatro han pasado.",
+    photocraftPromoAlt:
+      "Ajustar Curves en PhotoCraft ilumina toda la foto de la montaña y luego restaura el brillo original.",
     figcraftPromoAlt:
       "En FigCraft, la foto del faro se expande por el diseño Pacific Light y después se redondean sus esquinas.",
     hyperframesPromoAlt:

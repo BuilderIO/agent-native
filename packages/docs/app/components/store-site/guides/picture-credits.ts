@@ -105,11 +105,11 @@ credit(
 );
 credit(
   {
-    text: "Fog Mountains by Matt Bango",
-    href: "https://stocksnap.io/photo/fog-mountains-VPT6IXPXNV",
+    text: "Foggy Mountains.jpg by Mr. Waleed Ahmed Khan, edited in PhotoCraft",
+    href: "https://commons.wikimedia.org/wiki/File:Foggy_Mountains.jpg",
     license: {
-      name: "CC0 1.0",
-      href: "https://creativecommons.org/publicdomain/zero/1.0/",
+      name: "CC BY-SA 3.0",
+      href: "https://creativecommons.org/licenses/by-sa/3.0/",
     },
   },
   "/store-preview/apps/photocraft-clip.mp4",
