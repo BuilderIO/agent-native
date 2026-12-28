@@ -948,6 +948,8 @@ const ptBR = {
       "zen-tab-cleanup": "Arquivar abas inativas",
       "zen-website-redesign": "Estilos de leitura do site",
       "brave-ask-my-tabs": "Comparar abas selecionadas",
+      "drawio-loose-connectors": "Verificar conectores soltos",
+      "drawio-compare-revisions": "Comparar versões",
       "rustyfiles-compare-folders": "Comparar pastas",
       "syncthing-sync-help": "Copiar relatório de sincronização",
       "syncthing-test-ignores": "Testar regras de ignorar",
@@ -1184,6 +1186,10 @@ const ptBR = {
         "Marque apenas o prazo em amarelo sem dividir um parágrafo em caixas separadas.",
       "excalidraw-insert-equation":
         "Digite uma fração em LaTeX e obtenha uma equação nítida que você pode reabrir e editar no quadro.",
+      "drawio-loose-connectors":
+        "Encontre pela barra de menus pontas soltas perto de formas em um diagrama salvo.",
+      "drawio-compare-revisions":
+        "Revise pela barra de menus as mudanças de rótulos e conexões entre dois diagramas salvos.",
       "rustyfiles-compare-folders":
         "Encontre arquivos ausentes e alterados em duas pastas pela barra de menus.",
       "univer-agent-mentions":
@@ -1604,6 +1610,7 @@ const ptBR = {
       lapce: "Edite código em um editor rápido escrito em Rust.",
       musescore: "Escreva partituras, ouça o resultado e imprima cada parte.",
       opendaw: "Crie batidas e músicas com instrumentos integrados.",
+      drawio: "Desenhe fluxogramas e diagramas de rede offline.",
       rustyfiles: "Um gerenciador de arquivos rápido escrito em Rust.",
       storybook: "Visualize e ajuste componentes no seu Storybook local.",
       appflowy: "Planeje projetos com notas e bancos de dados.",

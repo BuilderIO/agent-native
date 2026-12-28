@@ -892,6 +892,8 @@ const messages = {
       "zen-tab-cleanup": "封存閒置分頁",
       "zen-website-redesign": "網站閱讀樣式",
       "brave-ask-my-tabs": "比對選取的分頁",
+      "drawio-loose-connectors": "檢查鬆脫的連接線",
+      "drawio-compare-revisions": "比較版本",
       "rustyfiles-compare-folders": "比對資料夾",
       "syncthing-sync-help": "複製同步報告",
       "syncthing-test-ignores": "測試忽略規則",
@@ -1096,6 +1098,10 @@ const messages = {
         "只把截止日期標成黃色，不必將段落拆成多個文字方塊。",
       "excalidraw-insert-equation":
         "輸入 LaTeX 分數，即可得到可在白板上重新開啟並編輯的清晰公式。",
+      "drawio-loose-connectors":
+        "從選單列尋找已儲存圖表中靠近圖形卻未連接的線端。",
+      "drawio-compare-revisions":
+        "從選單列檢視兩個已儲存圖表之間的標籤和連接變更。",
       "rustyfiles-compare-folders":
         "透過選單列找出兩個資料夾中缺少和已變更的檔案。",
       "univer-agent-mentions":
@@ -1468,6 +1474,7 @@ const messages = {
       lapce: "在以 Rust 撰寫的快速編輯器中編輯程式碼。",
       musescore: "編寫樂譜、試聽效果，並列印每份分譜。",
       opendaw: "用內建樂器製作節拍和歌曲。",
+      drawio: "離線繪製流程圖和網路圖。",
       rustyfiles: "一款以 Rust 撰寫的快速檔案管理員。",
       storybook: "在本機 Storybook 中預覽和調整元件。",
       appflowy: "用筆記和資料庫規劃專案。",

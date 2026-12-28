@@ -946,6 +946,8 @@ const enUS = {
       "zen-tab-cleanup": "Archive idle tabs",
       "zen-website-redesign": "Site reading styles",
       "brave-ask-my-tabs": "Compare selected tabs",
+      "drawio-loose-connectors": "Check loose connectors",
+      "drawio-compare-revisions": "Compare revisions",
       "rustyfiles-compare-folders": "Compare folders",
       "syncthing-sync-help": "Copy a sync report",
       "syncthing-test-ignores": "Test ignores",
@@ -1179,6 +1181,10 @@ const enUS = {
         "Mark just the deadline in yellow without breaking a paragraph into separate boxes.",
       "excalidraw-insert-equation":
         "Type a LaTeX fraction and get a sharp equation you can reopen and edit on the board.",
+      "drawio-loose-connectors":
+        "Find loose ends near shapes in a saved diagram from the menu bar.",
+      "drawio-compare-revisions":
+        "Review label and connection changes between two saved diagrams from the menu bar.",
       "rustyfiles-compare-folders":
         "Find missing and changed files in two folders from the menu bar.",
       "univer-agent-mentions":
@@ -1586,6 +1592,7 @@ const enUS = {
       lapce: "Edit code in a fast editor written in Rust.",
       musescore: "Write sheet music, hear it back and print every part.",
       opendaw: "Make beats and songs with built-in instruments.",
+      drawio: "Draw flowcharts and network diagrams offline.",
       rustyfiles: "A fast file manager written in Rust.",
       storybook: "Preview and adjust components in your local Storybook.",
       appflowy: "Plan projects with notes and databases.",

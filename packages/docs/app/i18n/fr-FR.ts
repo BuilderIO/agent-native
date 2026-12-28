@@ -951,6 +951,8 @@ const frFR = {
       "zen-tab-cleanup": "Archiver les onglets inactifs",
       "zen-website-redesign": "Styles de lecture de sites",
       "brave-ask-my-tabs": "Comparer les onglets sélectionnés",
+      "drawio-loose-connectors": "Vérifier les connecteurs libres",
+      "drawio-compare-revisions": "Comparer les versions",
       "rustyfiles-compare-folders": "Comparer les dossiers",
       "syncthing-sync-help": "Copier un rapport de synchronisation",
       "syncthing-test-ignores": "Tester les exclusions",
@@ -1190,6 +1192,10 @@ const frFR = {
         "Surlignez uniquement l’échéance en jaune, sans découper un paragraphe en blocs séparés.",
       "excalidraw-insert-equation":
         "Saisissez une fraction LaTeX et obtenez une équation nette, que vous pourrez rouvrir et modifier sur le tableau.",
+      "drawio-loose-connectors":
+        "Trouvez depuis la barre des menus les extrémités libres près des formes dans un diagramme enregistré.",
+      "drawio-compare-revisions":
+        "Passez en revue depuis la barre des menus les changements de libellés et de liaisons entre deux diagrammes enregistrés.",
       "rustyfiles-compare-folders":
         "Trouvez les fichiers manquants et modifiés dans deux dossiers depuis la barre de menus.",
       "univer-agent-mentions":
@@ -1621,6 +1627,7 @@ const frFR = {
       musescore:
         "Écrivez des partitions, écoutez-les et imprimez chaque partie.",
       opendaw: "Créez des beats et des morceaux avec les instruments intégrés.",
+      drawio: "Dessinez des organigrammes et des schémas réseau hors ligne.",
       rustyfiles: "Un gestionnaire de fichiers rapide écrit en Rust.",
       storybook:
         "Prévisualisez et ajustez les composants de votre Storybook local.",

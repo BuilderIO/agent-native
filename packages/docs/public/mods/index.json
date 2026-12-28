@@ -40,6 +40,22 @@
       ]
     },
     {
+      "id": "hex",
+      "name": "Hex",
+      "aliases": ["dictation", "speech to text"],
+      "repo": "anomalyco/hex"
+    },
+    {
+      "id": "meetily",
+      "name": "Meetily Community",
+      "repo": "Zackriya-Solutions/meetily"
+    },
+    {
+      "id": "openwhispr",
+      "name": "OpenWhispr",
+      "repo": "OpenWhispr/openwhispr"
+    },
+    {
       "id": "audacity",
       "name": "Audacity",
       "repo": "audacity/audacity"
@@ -95,6 +111,11 @@
       "id": "rustyfiles",
       "name": "RustyFiles",
       "repo": "gelenmedya/rustyfiles"
+    },
+    {
+      "id": "drawio",
+      "name": "draw.io Desktop",
+      "repo": "jgraph/drawio-desktop"
     },
     {
       "id": "storybook",
@@ -529,6 +550,10 @@
         {
           "file": "006-toolbar-fit.patch",
           "digest": "bf1eb77980c79b968f99f4e106b5c3c799eef73c7161563e265492df9ee8ecf8"
+        },
+        {
+          "file": "007-invalid-library.patch",
+          "digest": "80aacc14482dceb9d0b3b1a8e3f9b6ae131aa9600cd867223908459fceb14afd"
         }
       ]
     },
@@ -707,6 +732,22 @@
     }
   ],
   "mods": [
+    {
+      "id": "drawio-loose-connectors",
+      "app": "drawio",
+      "title": "Check loose connectors",
+      "summary": "Find loose ends near shapes in a saved diagram from the menu bar.",
+      "url": "https://www.agent-native.com/apps/mods/drawio-loose-connectors/",
+      "status": "desktop"
+    },
+    {
+      "id": "drawio-compare-revisions",
+      "app": "drawio",
+      "title": "Compare revisions",
+      "summary": "Review label and connection changes between two saved diagrams from the menu bar.",
+      "url": "https://www.agent-native.com/apps/mods/drawio-compare-revisions/",
+      "status": "desktop"
+    },
     {
       "id": "simple-sidebar",
       "app": "t3",

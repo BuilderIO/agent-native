@@ -3723,6 +3723,38 @@
     "mod:svgedit-merge-shades:howTo": {
       "h": "0528567dc3ca",
       "t": "SVG-Edit メニューから Merge shades を選択します。分けたままにしたいグループの選択を外し、Merge を選択します。"
+    },
+    "mod:drawio-loose-connectors:intro": {
+      "h": "b1cfeb89c241",
+      "t": "線はつながって見えても、手前で止まっていることがあります。共有する前に、保存した図で**図形のすぐ手前で止まった端を見つけます**。"
+    },
+    "mod:drawio-loose-connectors:points.0": {
+      "h": "13751e8b5b8c",
+      "t": "確認する場所を示し、近くに図形が見つかった場合はその名前も表示します。"
+    },
+    "mod:drawio-loose-connectors:points.1": {
+      "h": "6a02cbd6f0d0",
+      "t": "ファイルは読み取るだけで変更しません。装飾用の線もあるため、動かす前に確認してください。"
+    },
+    "mod:drawio-loose-connectors:howTo": {
+      "h": "361b7402d047",
+      "t": "modを有効にして図を保存し、メニューバーから Check loose connectors を選んでファイルを指定します。"
+    },
+    "mod:drawio-compare-revisions:intro": {
+      "h": "a99abd76a634",
+      "t": "図の2つの保存版の間で、**どのラベルと接続が変わったか確認できます**。"
+    },
+    "mod:drawio-compare-revisions:points.0": {
+      "h": "70a0c44e67a0",
+      "t": "追加・削除されたページや図形、ページ名の変更、新しいラベル、つなぎ直した線が1件ずつ表示されます。"
+    },
+    "mod:drawio-compare-revisions:points.1": {
+      "h": "146a91f459b8",
+      "t": "移動とスタイルは比較しません。Visioを別々に読み込んだ図は対応しない場合があります。"
+    },
+    "mod:drawio-compare-revisions:howTo": {
+      "h": "7c00340884fd",
+      "t": "modを有効にし、メニューバーから Compare revisions を選んで、古いファイルと新しいファイルを指定します。"
     }
   }
 }

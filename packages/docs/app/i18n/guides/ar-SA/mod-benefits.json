@@ -3723,6 +3723,38 @@
     "mod:svgedit-merge-shades:howTo": {
       "h": "0528567dc3ca",
       "t": "اختر Merge shades من قائمة SVG-Edit. امسح المجموعات التي تريد إبقاءها منفصلة، ثم اختر Merge."
+    },
+    "mod:drawio-loose-connectors:intro": {
+      "h": "b1cfeb89c241",
+      "t": "قد يبدو الخط موصولًا وهو يتوقف قبل الشكل بقليل. **اعثر على الأطراف المتوقفة بجوار شكل مباشرة** في مخطط محفوظ قبل مشاركته."
+    },
+    "mod:drawio-loose-connectors:points.0": {
+      "h": "13751e8b5b8c",
+      "t": "تعرض الأداة موضع الفحص، وتذكر اسم شكل قريب إذا عثرت عليه."
+    },
+    "mod:drawio-loose-connectors:points.1": {
+      "h": "6a02cbd6f0d0",
+      "t": "يقرأ الملف دون تغييره. بعض الخطوط الحرة للزينة، فتحقق قبل نقل أحدها."
+    },
+    "mod:drawio-loose-connectors:howTo": {
+      "h": "361b7402d047",
+      "t": "فعّل التعديل واحفظ المخطط، ثم اختر Check loose connectors من شريط القوائم وحدد الملف."
+    },
+    "mod:drawio-compare-revisions:intro": {
+      "h": "a99abd76a634",
+      "t": "**اعرف التسميات والوصلات التي تغيرت بين حفظين** لمخطط."
+    },
+    "mod:drawio-compare-revisions:points.0": {
+      "h": "70a0c44e67a0",
+      "t": "تظهر واحدة تلو الأخرى الصفحات والأشكال المضافة والمحذوفة، والصفحات المعاد تسميتها، والتسميات الجديدة، والخطوط المعاد وصلها."
+    },
+    "mod:drawio-compare-revisions:points.1": {
+      "h": "146a91f459b8",
+      "t": "لا تُقارن الحركة ولا التنسيق، وقد لا يتطابق استيرادان منفصلان من Visio."
+    },
+    "mod:drawio-compare-revisions:howTo": {
+      "h": "7c00340884fd",
+      "t": "فعّل التعديل واختر Compare revisions من شريط القوائم، ثم حدد الملف الأقدم والأحدث."
     }
   }
 }

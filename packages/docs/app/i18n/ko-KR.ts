@@ -934,6 +934,8 @@ const koKR = {
       "zen-tab-cleanup": "비활성 탭 보관",
       "zen-website-redesign": "사이트 읽기 스타일",
       "brave-ask-my-tabs": "선택한 탭 비교",
+      "drawio-loose-connectors": "떨어진 연결선 확인",
+      "drawio-compare-revisions": "버전 비교",
       "rustyfiles-compare-folders": "폴더 비교",
       "syncthing-sync-help": "동기화 보고서 복사",
       "syncthing-test-ignores": "무시 규칙 테스트",
@@ -1168,6 +1170,10 @@ const koKR = {
         "문단을 별도 상자로 나누지 않고 마감 기한만 노란색으로 표시합니다.",
       "excalidraw-insert-equation":
         "LaTeX 분수를 입력하면 보드에서 다시 열어 편집할 수 있는 선명한 수식이 만들어집니다.",
+      "drawio-loose-connectors":
+        "저장한 다이어그램에서 도형 근처의 연결되지 않은 끝을 메뉴 막대에서 찾습니다.",
+      "drawio-compare-revisions":
+        "저장한 두 다이어그램 사이의 라벨과 연결 변경을 메뉴 막대에서 검토합니다.",
       "rustyfiles-compare-folders":
         "메뉴 막대에서 두 폴더의 누락되거나 변경된 파일을 찾습니다.",
       "univer-agent-mentions":
@@ -1581,6 +1587,7 @@ const koKR = {
       lapce: "Rust로 작성된 빠른 에디터에서 코드를 편집하세요.",
       musescore: "악보를 쓰고 들어 본 뒤 파트보를 모두 인쇄하세요.",
       opendaw: "내장 악기로 비트와 노래를 만드세요.",
+      drawio: "오프라인에서 순서도와 네트워크 다이어그램을 그립니다.",
       rustyfiles: "Rust로 작성된 빠른 파일 관리자입니다.",
       storybook: "로컬 Storybook에서 구성 요소를 미리 보고 조정하세요.",
       appflowy: "노트와 데이터베이스로 프로젝트를 계획하세요.",

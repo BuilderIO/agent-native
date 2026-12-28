@@ -948,6 +948,8 @@ const deDE = {
       "zen-tab-cleanup": "Inaktive Tabs archivieren",
       "zen-website-redesign": "Lesestile für Websites",
       "brave-ask-my-tabs": "Ausgewählte Tabs vergleichen",
+      "drawio-loose-connectors": "Lose Verbinder prüfen",
+      "drawio-compare-revisions": "Versionen vergleichen",
       "rustyfiles-compare-folders": "Ordner vergleichen",
       "syncthing-sync-help": "Synchronisationsbericht kopieren",
       "syncthing-test-ignores": "Ignorierregeln testen",
@@ -1186,6 +1188,10 @@ const deDE = {
         "Markiere nur die Frist gelb, ohne den Absatz in einzelne Textfelder zu zerlegen.",
       "excalidraw-insert-equation":
         "Gib einen LaTeX-Bruch ein und erhalte eine gestochen scharfe Gleichung, die du auf dem Board wieder öffnen und bearbeiten kannst.",
+      "drawio-loose-connectors":
+        "Lose Enden nahe an Formen in einem gespeicherten Diagramm über die Menüleiste finden.",
+      "drawio-compare-revisions":
+        "Änderungen an Beschriftungen und Verbindungen zwischen zwei gespeicherten Diagrammen über die Menüleiste prüfen.",
       "rustyfiles-compare-folders":
         "Finde fehlende und geänderte Dateien in zwei Ordnern über die Menüleiste.",
       "univer-agent-mentions":
@@ -1612,6 +1618,7 @@ const deDE = {
       lapce: "Bearbeite Code in einem schnellen, in Rust geschriebenen Editor.",
       musescore: "Schreibe Noten, höre sie dir an und drucke jede Stimme.",
       opendaw: "Mache Beats und Songs mit integrierten Instrumenten.",
+      drawio: "Flussdiagramme und Netzwerkpläne offline zeichnen.",
       rustyfiles: "Ein schneller Dateimanager, geschrieben in Rust.",
       storybook:
         "Sieh dir Komponenten in deinem lokalen Storybook an und passe sie an.",
