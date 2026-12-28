@@ -1332,8 +1332,18 @@ export function supportsLargeCards(appId: string) {
   return !compactOnly.has(appId);
 }
 
-// Keep the package pinned for existing installs, but stop offering it on the site and in Desktop.
-export const withdrawnMods = new Set<string>();
+// Restore each offer once a fresh Desktop install actually enables the
+// browser feature. Keep the mod pages and both browser downloads available.
+export const withdrawnMods = new Set<string>([
+  "brave-ask-my-tabs",
+  "zen-agent-split-view",
+  "zen-ask-my-tabs",
+  "zen-link-scrolling",
+  "zen-smart-history",
+  "zen-snooze-tabs",
+  "zen-tab-cleanup",
+  "zen-website-redesign",
+]);
 
 // The terminal build works, but Desktop must not offer it yet because its
 // keyboard flow is unverified in Desktop. Its source stays in the catalog

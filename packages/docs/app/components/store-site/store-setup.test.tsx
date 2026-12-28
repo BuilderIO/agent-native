@@ -451,8 +451,8 @@ it("gives every released mod the way into Desktop that fits it", () => {
     ),
   ).toEqual({
     mod: 168,
-    // oracle-change: draw.io adds two mods that open its Desktop app.
-    app: 29,
+    // oracle-change: seven Zen mods and one Brave mod are unavailable.
+    app: 21,
     search: 6,
     terminal: terminal.length,
     none: 4,
