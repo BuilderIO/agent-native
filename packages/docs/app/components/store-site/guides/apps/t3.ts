@@ -183,6 +183,8 @@ export const t3: AppGuide = {
           text: [
             "**Open the same Git folder in T3 Code, choose an agent and send a small task.** For example, “Show Hello, guest! when the name is empty. Leave the rest of the file alone.” Open the diff to compare the old and new lines. If it changed too much, comment on the extra lines and ask it to undo just those changes.",
           ],
+        },
+        {
           images: [
             {
               label: "T3 Code",

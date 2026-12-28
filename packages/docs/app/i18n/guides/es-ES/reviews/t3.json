@@ -572,15 +572,15 @@
       "h": "ccfba1e1ff47",
       "t": "**Abre la misma carpeta Git en T3 Code, elige un agente y envía una tarea pequeña.** Por ejemplo: «Show Hello, guest! when the name is empty. Leave the rest of the file alone.» Abre el diff para comparar las líneas antiguas y nuevas. Si cambió demasiado, comenta las líneas sobrantes y pídele que deshaga solo esos cambios."
     },
-    "rev:t3:story:switching.b[1].t[0]": {
+    "rev:t3:story:switching.b[2].t[0]": {
       "h": "222f6798f834",
       "t": "**Para chats locales de Claude Code y Codex, abre Settings → Projects → Import projects and their threads.** T3 Code busca sesiones activas en los últimos 30 días. Conserva el primer mensaje y los mensajes recientes, hasta 200 en total. Vuelve a enviar los archivos adjuntos y a ejecutar cualquier herramienta cuya salida necesites."
     },
-    "rev:t3:story:switching.b[2].t[0]": {
+    "rev:t3:story:switching.b[3].t[0]": {
       "h": "d37a34041cb6",
       "t": "**Si te quedas en ChatGPT, guarda el cambio en tu editor.** Pedimos un saludo que usara «guest» cuando el nombre estuviera en blanco. ChatGPT nos pidió que subiéramos el archivo. Cuando pedimos código para pegar en su lugar, nos dio un cambio que funcionaba. Tras reiniciar, el archivo seguía funcionando, pero el enlace al chat sin sesión iniciada abrió una conversación vacía."
     },
-    "rev:t3:story:switching.b[3].t[0]": {
+    "rev:t3:story:switching.b[4].t[0]": {
       "h": "73dffbd570e5",
       "t": "**Guarda una copia de las instrucciones que vayas a necesitar.** Si una decisión está en una conversación de ChatGPT, pega la parte relevante en el nuevo hilo. No hemos comprobado ningún método para importar el historial de ChatGPT."
     },
@@ -696,7 +696,7 @@
       "h": "b95d019c7781",
       "t": "para gestionar varios agentes sin salir del terminal"
     },
-    "rev:t3:story:switching.b[0].img[0].alt": {
+    "rev:t3:story:switching.b[1].img[0].alt": {
       "h": "7aaad49e83c6",
       "t": "El selector de proyectos de T3 Code abierto en trail-log, con una petición lista para enviar en un nuevo hilo"
     },

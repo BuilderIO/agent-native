@@ -572,15 +572,15 @@
       "h": "ccfba1e1ff47",
       "t": "**T3 Code에서 같은 Git 폴더를 열고 에이전트를 선택한 뒤 작은 작업을 보내세요.** 예를 들어 “Show Hello, guest! when the name is empty. Leave the rest of the file alone.”처럼 입력해 보세요. diff를 열어 이전 줄과 새 줄을 비교합니다. 너무 많이 바뀌었다면 불필요한 줄에 댓글을 남겨 그 변경만 되돌려 달라고 요청하세요."
     },
-    "rev:t3:story:switching.b[1].t[0]": {
+    "rev:t3:story:switching.b[2].t[0]": {
       "h": "222f6798f834",
       "t": "**로컬 Claude Code 및 Codex 대화는 Settings → Projects → Import projects and their threads를 여세요.** T3 Code는 최근 30일 동안 활성화된 세션을 찾습니다. 첫 번째 프롬프트와 최근 메시지를 합쳐 최대 200개까지 유지합니다. 첨부 파일은 다시 보내고, 출력이 필요한 도구는 다시 실행하세요."
     },
-    "rev:t3:story:switching.b[2].t[0]": {
+    "rev:t3:story:switching.b[3].t[0]": {
       "h": "d37a34041cb6",
       "t": "**ChatGPT를 계속 사용하는 경우 편집기에서 변경 사항을 저장하세요.** 이름이 비어 있을 때 “guest”를 사용하는 인사말을 요청했습니다. ChatGPT는 파일 업로드를 요청했습니다. 대신 붙여넣을 코드를 요청하자 정상 작동하는 변경 코드를 제공했습니다. 재시작 후에도 파일은 계속 작동했지만, 로그아웃된 상태의 채팅 링크를 열었을 때는 빈 대화가 열렸습니다."
     },
-    "rev:t3:story:switching.b[3].t[0]": {
+    "rev:t3:story:switching.b[4].t[0]": {
       "h": "73dffbd570e5",
       "t": "**필요한 지침은 사본을 보관해 두세요.** ChatGPT 대화에 결정된 내용이 있다면 관련 부분을 새 스레드에 붙여넣으세요. ChatGPT 기록을 가져오는 방법은 아직 확인되지 않았습니다."
     },
@@ -696,7 +696,7 @@
       "h": "b95d019c7781",
       "t": "터미널을 벗어나지 않고 여러 에이전트를 관리하는 앱"
     },
-    "rev:t3:story:switching.b[0].img[0].alt": {
+    "rev:t3:story:switching.b[1].img[0].alt": {
       "h": "7aaad49e83c6",
       "t": "trail-log에서 열린 T3 Code의 프로젝트 선택기와 새 스레드에서 보낼 준비가 된 요청"
     },

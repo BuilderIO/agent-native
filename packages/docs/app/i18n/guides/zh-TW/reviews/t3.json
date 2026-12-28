@@ -572,15 +572,15 @@
       "h": "ccfba1e1ff47",
       "t": "**在 T3 Code 中開啟同一個 Git 資料夾，選擇一個代理程式並送出一項小任務。** 例如：「Show Hello, guest! when the name is empty. Leave the rest of the file alone.」開啟差異檢視來比較新舊程式碼行。如果改動過多，請在多餘的行上留言，請它只復原那些變更。"
     },
-    "rev:t3:story:switching.b[1].t[0]": {
+    "rev:t3:story:switching.b[2].t[0]": {
       "h": "222f6798f834",
       "t": "**若要匯入本機的 Claude Code 與 Codex 對話，請開啟 Settings → Projects → Import projects and their threads。** T3 Code 會尋找過去 30 天內有活動的工作階段。它會保留第一則提示詞與最近的訊息，總計最多 200 則。附件需重新傳送，若需要工具輸出結果也請重新執行該工具。"
     },
-    "rev:t3:story:switching.b[2].t[0]": {
+    "rev:t3:story:switching.b[3].t[0]": {
       "h": "d37a34041cb6",
       "t": "**如果您繼續留在 ChatGPT，請在編輯器中儲存變更。** 我們要求產生一段在名稱為空白時使用「guest」的問候語。ChatGPT 要求我們上傳檔案。當我們改為要求提供可供貼上的程式碼時，它提供了可正常運作的修改。重新啟動後檔案依然運作正常，但未登入的對話連結開啟的卻是空白對話。"
     },
-    "rev:t3:story:switching.b[3].t[0]": {
+    "rev:t3:story:switching.b[4].t[0]": {
       "h": "73dffbd570e5",
       "t": "**保留您會需要的任何指示副本。** 如果某個決策存在於 ChatGPT 對話中，請將相關部分貼到新的執行緒中。我們尚未驗證匯入 ChatGPT 紀錄的方法。"
     },
@@ -696,7 +696,7 @@
       "h": "b95d019c7781",
       "t": "不離開終端機也能管理多個代理"
     },
-    "rev:t3:story:switching.b[0].img[0].alt": {
+    "rev:t3:story:switching.b[1].img[0].alt": {
       "h": "7aaad49e83c6",
       "t": "在 trail-log 上開啟的 T3 Code 專案選擇器，新討論串中已準備好送出請求"
     },

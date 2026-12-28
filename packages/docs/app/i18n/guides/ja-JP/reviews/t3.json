@@ -572,15 +572,15 @@
       "h": "ccfba1e1ff47",
       "t": "**T3 Code で同じ Git フォルダを開き、エージェントを選んで小さなタスクを送ります。** たとえば「Show Hello, guest! when the name is empty. Leave the rest of the file alone.」のように指定します。差分を開いて古い行と新しい行を比較してください。変更しすぎた場合は、余分な行にコメントしてその部分だけ元に戻すよう依頼します。"
     },
-    "rev:t3:story:switching.b[1].t[0]": {
+    "rev:t3:story:switching.b[2].t[0]": {
       "h": "222f6798f834",
       "t": "**ローカルの Claude Code や Codex のチャットを取り込むには、Settings → Projects → Import projects and their threads を開きます。** T3 Code は過去 30 日間にアクティブだったセッションを検索し、最初のプロンプトと最近のメッセージを合計 200 件まで保持します。添付ファイルは再送信し、出力が必要なツールは再実行してください。"
     },
-    "rev:t3:story:switching.b[2].t[0]": {
+    "rev:t3:story:switching.b[3].t[0]": {
       "h": "d37a34041cb6",
       "t": "**ChatGPT を使い続ける場合は、エディタで変更を保存してください。** 名前が空のときに「guest」を使用する挨拶を依頼しました。ChatGPT からファイルのアップロードを求められました。代わりに貼り付け用のコードを求めると、正常に動作する変更が得られました。再起動後もファイルは動作しましたが、サインアウトした状態のチャットリンクを開くと空の会話が表示されました。"
     },
-    "rev:t3:story:switching.b[3].t[0]": {
+    "rev:t3:story:switching.b[4].t[0]": {
       "h": "73dffbd570e5",
       "t": "**必要な指示のコピーを残しておきましょう。** 決定事項が ChatGPT の会話内にある場合は、該当部分を新しいスレッドに貼り付けてください。なお、ChatGPT の履歴をインポートする方法は確認できていません。"
     },
@@ -696,7 +696,7 @@
       "h": "b95d019c7781",
       "t": "ターミナルから離れずに複数のエージェントを管理する"
     },
-    "rev:t3:story:switching.b[0].img[0].alt": {
+    "rev:t3:story:switching.b[1].img[0].alt": {
       "h": "7aaad49e83c6",
       "t": "trail-log で開いた T3 Code のプロジェクトピッカーと、新しいスレッドで送信待ちのリクエスト"
     },

@@ -572,15 +572,15 @@
       "h": "ccfba1e1ff47",
       "t": "**Abra a mesma pasta Git no T3 Code, escolha um agente e envie uma tarefa pequena.** Por exemplo: “Show Hello, guest! when the name is empty. Leave the rest of the file alone.” Abra o diff para comparar as linhas antigas e novas. Se alterou demais, comente nas linhas extras e peça para desfazer apenas essas mudanças."
     },
-    "rev:t3:story:switching.b[1].t[0]": {
+    "rev:t3:story:switching.b[2].t[0]": {
       "h": "222f6798f834",
       "t": "**Para conversas locais do Claude Code e do Codex, abra Settings → Projects → Import projects and their threads.** O T3 Code procura sessões ativas nos últimos 30 dias. Ele mantém o primeiro prompt e as mensagens recentes, até 200 no total. Reenvie anexos e execute novamente qualquer ferramenta cuja saída você precise."
     },
-    "rev:t3:story:switching.b[2].t[0]": {
+    "rev:t3:story:switching.b[3].t[0]": {
       "h": "d37a34041cb6",
       "t": "**Se você continuar no ChatGPT, salve a alteração no seu editor.** Pedimos uma saudação que usasse “guest” quando o nome estivesse em branco. O ChatGPT nos pediu para fazer o upload do arquivo. Quando pedimos o código para colar em vez disso, ele forneceu uma alteração funcional. Após reiniciar, o arquivo continuou funcionando, mas o link do chat sem login abriu uma conversa vazia."
     },
-    "rev:t3:story:switching.b[3].t[0]": {
+    "rev:t3:story:switching.b[4].t[0]": {
       "h": "73dffbd570e5",
       "t": "**Mantenha uma cópia de quaisquer instruções de que você precisar.** Se uma decisão estiver em uma conversa do ChatGPT, cole a parte relevante na nova thread. Não verificamos uma forma de importar o histórico do ChatGPT."
     },
@@ -696,7 +696,7 @@
       "h": "b95d019c7781",
       "t": "para gerenciar vários agentes sem sair do terminal"
     },
-    "rev:t3:story:switching.b[0].img[0].alt": {
+    "rev:t3:story:switching.b[1].img[0].alt": {
       "h": "7aaad49e83c6",
       "t": "Seletor de projetos do T3 Code aberto em trail-log, com uma solicitação pronta para envio em uma nova conversa"
     },

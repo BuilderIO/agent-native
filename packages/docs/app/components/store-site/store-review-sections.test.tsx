@@ -119,3 +119,21 @@ it("keeps T3’s saved-file score in the table only", () => {
   expect(table).toContainEqual(["Compatibility", "A100"]);
   expect(headings).toContainEqual(["Compatibility", undefined]);
 });
+
+it("shows T3’s first project step alongside the project picker", () => {
+  const t3 = reviewFor("t3");
+  assert(t3);
+  const { container } = render(
+    <AgentNativeI18nProvider catalog={docsI18nCatalog} initialLocale="en-US">
+      <MemoryRouter>
+        <StoreReview {...reviewReport(t3)} />
+      </MemoryRouter>
+    </AgentNativeI18nProvider>,
+  );
+  expect(container.textContent).toContain(
+    "Open the same Git folder in T3 Code, choose an agent and send a small task.",
+  );
+  expect(
+    container.querySelector('img[src*="t3-existing-project"]'),
+  ).toBeTruthy();
+});

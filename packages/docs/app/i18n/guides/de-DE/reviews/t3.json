@@ -572,15 +572,15 @@
       "h": "ccfba1e1ff47",
       "t": "**Öffne denselben Git-Ordner in T3 Code, wähle einen Agenten und sende eine kleine Aufgabe.** Zum Beispiel: „Show Hello, guest! when the name is empty. Leave the rest of the file alone.“ Öffne den Diff, um alte und neue Zeilen zu vergleichen. Wenn zu viel geändert wurde, kommentiere die zusätzlichen Zeilen und bitte darum, nur diese Änderungen rückgängig zu machen."
     },
-    "rev:t3:story:switching.b[1].t[0]": {
+    "rev:t3:story:switching.b[2].t[0]": {
       "h": "222f6798f834",
       "t": "**Für lokale Chats aus Claude Code und Codex öffne Settings → Projects → Import projects and their threads.** T3 Code sucht nach Sitzungen, die in den letzten 30 Tagen aktiv waren. Es übernimmt den ersten Prompt und die jüngsten Nachrichten, insgesamt bis zu 200. Sende Anhänge erneut und führe Tools, deren Ausgabe du brauchst, noch einmal aus."
     },
-    "rev:t3:story:switching.b[2].t[0]": {
+    "rev:t3:story:switching.b[3].t[0]": {
       "h": "d37a34041cb6",
       "t": "**Wenn Sie in ChatGPT bleiben, speichern Sie die Änderung in Ihrem Editor.** Wir baten um eine Begrüßung, die „guest“ verwendet, wenn der Name leer war. ChatGPT forderte uns auf, die Datei hochzuladen. Als wir stattdessen nach Code zum Einfügen fragten, gab es uns eine funktionierende Änderung. Nach einem Neustart funktionierte die Datei weiterhin, aber der abgemeldete Chat-Link öffnete eine leere Unterhaltung."
     },
-    "rev:t3:story:switching.b[3].t[0]": {
+    "rev:t3:story:switching.b[4].t[0]": {
       "h": "73dffbd570e5",
       "t": "**Behalten Sie eine Kopie aller Anweisungen, die Sie benötigen.** Wenn eine Entscheidung in einer ChatGPT-Unterhaltung festgehalten ist, fügen Sie den relevanten Teil in den neuen Thread ein. Wir konnten bisher keine Möglichkeit verifizieren, den ChatGPT-Verlauf zu importieren."
     },
@@ -696,7 +696,7 @@
       "h": "b95d019c7781",
       "t": "für die Verwaltung mehrerer Agents direkt im Terminal"
     },
-    "rev:t3:story:switching.b[0].img[0].alt": {
+    "rev:t3:story:switching.b[1].img[0].alt": {
       "h": "7aaad49e83c6",
       "t": "Die Projektauswahl von T3 Code ist auf trail-log geöffnet, mit einer sendebereiten Anfrage in einem neuen Thread"
     },
