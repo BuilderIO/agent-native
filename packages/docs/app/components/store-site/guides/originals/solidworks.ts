@@ -29,7 +29,13 @@ export const solidworks: OriginalGuide = {
       height: 450,
     },
   ],
-  choices: [],
+  choices: [
+    {
+      name: "Onshape",
+      href: "https://www.onshape.com/en/pricing",
+      fit: "for opening SOLIDWORKS parts in a browser; the free plan is for non-commercial work and documents are public",
+    },
+  ],
   studies: [
     {
       kind: "images",
