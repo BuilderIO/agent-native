@@ -55,7 +55,9 @@ describe("useRunWhenReady", () => {
     rerender({ ready: true, scope: "design-1" });
     rerender({ ready: false, scope: "design-1" });
     rerender({ ready: true, scope: "design-1" });
-    act(() => vi.runAllTimers());
+    act(() => {
+      vi.runAllTimers();
+    });
 
     expect(order).toEqual(["first", "second"]);
     expect(onExpired).not.toHaveBeenCalled();
@@ -65,7 +67,9 @@ describe("useRunWhenReady", () => {
     const { result, rerender, onExpired } = setup(false);
     const run = vi.fn();
     result.current(run);
-    act(() => vi.runAllTimers());
+    act(() => {
+      vi.runAllTimers();
+    });
     expect(onExpired).toHaveBeenCalledTimes(1);
 
     rerender({ ready: true, scope: "design-1" });
@@ -82,7 +86,9 @@ describe("useRunWhenReady", () => {
 
     for (const step of steps) rerender(step);
     rerender({ ready: true, scope: "design-2" });
-    act(() => vi.runAllTimers());
+    act(() => {
+      vi.runAllTimers();
+    });
 
     expect(run).not.toHaveBeenCalled();
     expect(onExpired).not.toHaveBeenCalled();
@@ -94,7 +100,9 @@ describe("useRunWhenReady", () => {
     result.current(run);
 
     act(() => root?.unmount());
-    act(() => vi.runAllTimers());
+    act(() => {
+      vi.runAllTimers();
+    });
 
     expect(run).not.toHaveBeenCalled();
     expect(onExpired).not.toHaveBeenCalled();
