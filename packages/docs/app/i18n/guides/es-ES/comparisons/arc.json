@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:arc:lead": {
-      "h": "28e7d6052e73",
-      "t": "**Zen trae tus pestañas fijadas de Arc pero deja el resto atrás.** La lista de enlaces de Arc puede ayudarte a reconstruirlas."
+      "h": "952101b0b324",
+      "t": "**Zen dice que puede importar las pestañas fijadas de Arc.** Guarda la lista de enlaces de Arc para poder volver a abrir las pestañas no fijadas por tu cuenta."
     },
     "alt:arc:quickTake": {
-      "h": "ee3940986102",
-      "t": "**Zen** para espacios, fijadas y vistas previas de enlaces de Arc. **Brave** para extensiones de Chrome y app móvil, grupos reconstruidos. Deja **Arc** instalado hasta probar sesiones."
+      "h": "f5545a44f328",
+      "t": "**Zen** para espacios, fijadas y vistas previas de enlaces. No pudimos verificar la transferencia desde Arc. **Brave** para extensiones de Chrome y app móvil, grupos reconstruidos. Deja **Arc** instalado hasta probar sesiones."
     },
     "alt:arc:overview": {
       "h": "a3e0034bd980",
@@ -137,8 +137,8 @@
       "t": "Un navegador de código abierto basado en Firefox, con **barra lateral, espacios y vistas previas de enlaces** que reconocerán quienes usan Arc."
     },
     "alt:arc:app:zen.good": {
-      "h": "ce90a2bcaae1",
-      "t": "**Tus proyectos pueden conservar sus espacios.** Zen afirma que importa los espacios, las pestañas fijadas, las carpetas y los nombres de las pestañas de Arc. Zen dice que puedes usar credenciales distintas en cada espacio y abrir un enlace encima de la página que estás leyendo."
+      "h": "03ce3b936d27",
+      "t": "**Zen ofrece un importador para Arc.** Zen afirma que importa los espacios, las pestañas fijadas, las carpetas y los nombres de las pestañas de Arc. Zen dice que puedes usar credenciales distintas en cada espacio y abrir un enlace encima de la página que estás leyendo."
     },
     "alt:arc:app:zen.bad": {
       "h": "62a7bc83ef78",
@@ -153,8 +153,8 @@
       "t": "**Zen es lo más parecido a Arc que todavía puedes instalar**, siempre que puedas prescindir de tus extensiones de Chrome."
     },
     "alt:arc:app:zen.rev.good[0]": {
-      "h": "17d49d6925f8",
-      "t": "**Tus pestañas fijadas pueden venir contigo.** Zen dice que importa los espacios de Arc, las pestañas fijadas, las carpetas y los nombres de pestañas, aunque esa importación no se ha probado."
+      "h": "ad78e9c40a71",
+      "t": "**Comprueba tus pestañas fijadas antes de eliminar Arc.** Zen ofreció importarlas en nuestro Mac. No pudimos probar la transferencia con espacios reales de Arc."
     },
     "alt:arc:app:zen.rev.good[1]": {
       "h": "bb8abaa49c42",
@@ -373,8 +373,8 @@
       "t": "¿Puede conservar sus pestañas y ajustes de Arc?"
     },
     "alt:arc:compat.body": {
-      "h": "68849c4dc888",
-      "t": "**Mantenga Arc instalado hasta que haya comprobado su nuevo navegador.** Zen importa datos desde una copia instalada de Arc."
+      "h": "161f7cec1c39",
+      "t": "**Mantenga Arc instalado hasta que haya comprobado su nuevo navegador.** Zen dice que su importador necesita una copia instalada de Arc."
     },
     "alt:arc:compat.evidence": {
       "h": "9b6ac96df1f5",
@@ -485,8 +485,8 @@
       "t": "**Zen se parece más a Arc**: tiene sus espacios, carpetas de pestañas, vistas previas de enlaces e importación desde Arc.\n\nBrave mantiene las extensiones de Chrome y las aplicaciones para móviles, pero tendrás que volver a crear tus espacios como grupos de pestañas y perderás el archivado automático de pestañas."
     },
     "cmp:arc:takeaway": {
-      "h": "90bffc1a4668",
-      "t": "**Elige Zen primero** si usabas Arc por sus espacios, pestañas fijadas y vistas previas de enlaces.\n\n**Elige Brave** si dependes de una extensión de Chrome o quieres usar el mismo navegador en el móvil.\n\n**Elige Dia** si quieres importar contraseñas y extensiones desde Arc y prefieres seguir con la misma empresa."
+      "h": "7a9855fb3596",
+      "t": "**Elige Zen primero** si usabas Arc por sus espacios, pestañas fijadas y vistas previas de enlaces.\n\n**Elige Brave** si dependes de una extensión de Chrome o quieres usar el mismo navegador en el móvil.\n\n**Valora Dia** si lo que más te importa son las contraseñas y las extensiones. The Browser Company dice que Dia importa ambas desde Arc. No probamos ni cronometramos esa transferencia."
     },
     "cmp:arc:method": {
       "h": "313b3f786d49",

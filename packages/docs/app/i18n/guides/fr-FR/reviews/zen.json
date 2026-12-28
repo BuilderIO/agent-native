@@ -29,8 +29,8 @@
       "t": "**Chaque projet peut avoir son propre espace.** Zen place les onglets sur le côté, avec des dossiers pour les pages que vous épinglez. Vous pouvez séparer un projet professionnel de vos projets du week-end sans ouvrir une autre fenêtre."
     },
     "rev:zen:result": {
-      "h": "69c4e974e11a",
-      "t": "**L’importation de Zen conserve les onglets épinglés.** Nous avons consulté son code et ses notes de version, mais nous ne l’avons pas testée nous-mêmes. Enregistrez aussi vos liens non épinglés depuis l’écran d’Arc où vous n’êtes pas connecté."
+      "h": "b315b33494dd",
+      "t": "**Enregistrez vos liens non épinglés avant de quitter Arc.** Zen a proposé d’importer les espaces et les onglets épinglés sur notre Mac. Nous n’avons pas pu vérifier ce qui a réellement été transféré."
     },
     "rev:zen:snag": {
       "h": "2a52955c2dfe",
@@ -149,8 +149,8 @@
       "t": "Éléments transférés"
     },
     "rev:zen:compat.table.takeaway": {
-      "h": "7e8763a66536",
-      "t": "**Enregistrez vos liens non épinglés séparément.** L’importation de Zen inclut les onglets épinglés."
+      "h": "f91ac8ebe761",
+      "t": "**Enregistrez vos liens non épinglés séparément.** Zen indique que son importateur les ignore."
     },
     "rev:zen:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -161,8 +161,8 @@
       "t": "À quoi s’attendre"
     },
     "rev:zen:compat.table.row[0].c[0]": {
-      "h": "ccb81b2fd66c",
-      "t": "Le code de Zen les importe"
+      "h": "3531e4a26024",
+      "t": "Importation proposée, transfert non testé"
     },
     "rev:zen:compat.table.row[0].c[1]": {
       "h": "15ebbdf7650c",
@@ -181,8 +181,8 @@
       "t": "Récupéré lors de notre test"
     },
     "rev:zen:compat.table.row[2].c[1]": {
-      "h": "6385f3cf9dd3",
-      "t": "Nos favoris, l’historique et le mot de passe enregistré de test ont été repris. Les extensions Chrome ne fonctionnent pas dans Zen, mais un clic de plus a ajouté Dark Reader, que nous avions dans Chrome."
+      "h": "5b9478a7b98d",
+      "t": "Nos favoris, l’historique et le mot de passe enregistré de test de Chrome ont été repris. Les extensions Chrome ne fonctionnent pas dans Zen, mais un clic de plus a ajouté Dark Reader, que nous avions dans Chrome."
     },
     "rev:zen:story:can-it-keep-work-and-home-apart.heading": {
       "h": "d64623df827e",
@@ -441,8 +441,8 @@
       "t": "Hacker News, 2023"
     },
     "rev:zen:note:your-arc-spaces-imported": {
-      "h": "7dba15ca39bf",
-      "t": "Zen documente l’import. Nous ne l’avons pas essayé. Arc : il s’agit de quitter Arc, donc cela ne s’applique pas à Arc lui-même."
+      "h": "746663b4cef9",
+      "t": "Zen a proposé une importation Arc sur notre Mac. Nous n’avons pas pu la tester avec de vrais espaces Arc."
     },
     "rev:zen:note:a-space-for-each-project": {
       "h": "58ad0f324c31",
@@ -477,8 +477,8 @@
       "t": "Une vidéo de test protégée a fonctionné dans Zen 1.28b sur un Mac. Nous n’avons pas essayé Netflix. Zen indiquait que la vidéo protégée ne fonctionnait pas dans la 1.27.1b."
     },
     "rev:zen:note:pinned-tabs-that-stay-put": {
-      "h": "9cb493f10909",
-      "t": "L’importation de Zen inclut les onglets épinglés."
+      "h": "bdddf723d1f4",
+      "t": "Zen indique que son importateur inclut les onglets épinglés. Nous n’avons pas vérifié le transfert."
     },
     "orig:arc:plans": {
       "h": "6e8f8ca7b2cd",

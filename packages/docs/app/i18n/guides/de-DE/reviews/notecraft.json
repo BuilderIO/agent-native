@@ -57,12 +57,12 @@
       "t": "Die Desktop-App von NoteCraft speichert Notizen in gewöhnlichen Ordnern. Wir haben fünf OneNote-Notizbücher übertragen und geprüft, was mit Bildern, Handschrift und Seitendaten passiert."
     },
     "rev:notecraft:v.intro": {
-      "h": "714162796d63",
-      "t": "Hervorhebungen auf der falschen Zeile können die Bedeutung einer Notiz verändern. Prüfe Stiftmarkierungen nach dem Import in **NoteCraft**."
+      "h": "bbf3ac08ef80",
+      "t": "Hervorhebungen auf der falschen Zeile können die Bedeutung einer Notiz verändern. Prüfe Stiftmarkierungen, nachdem du den **separaten Importer von NoteCraft** verwendet hast."
     },
     "rev:notecraft:v.good[0]": {
-      "h": "113f639b5453",
-      "t": "**Sie können OneNote-Notizbücher importieren.** Das Importwerkzeug konvertierte jedes Notizbuch, das wir ausprobiert haben, wies bei einigen aber auf fehlende Bilder oder Dateien hin. Behalten Sie deshalb die Originale."
+      "h": "140d3c723461",
+      "t": "**Verwenden Sie das separate Importwerkzeug von NoteCraft für OneNote-Notizbücher.** Es konvertierte jedes Notizbuch, das wir ausprobiert haben, wies bei einigen aber auf fehlende Bilder oder Dateien hin. Behalten Sie deshalb die Originale."
     },
     "rev:notecraft:v.good[1]": {
       "h": "8654a0469452",
@@ -89,8 +89,8 @@
       "t": "**Teilen und Mitnehmen ist schwierig.** In der eigenen Desktop-App von NoteCraft können zwei Personen denselben Ordner nutzen, müssen sich aber abwechseln. Eine iPhone- oder iPad-App gibt es nicht, und die Android-App ist eine Testversion."
     },
     "rev:notecraft:v.bad[3]": {
-      "h": "f09f3f42d245",
-      "t": "**Ein Notizbuch zurückzusenden ist problematisch.** Wir haben einen Weg gefunden, OneNote-Abschnitte zu importieren, aber keinen, ein bearbeitbares Notizbuch zurückzusenden."
+      "h": "056e50b9d2f0",
+      "t": "**Behalten Sie das ursprüngliche Notizbuch.** Der separate Importer von NoteCraft wandelt OneNote-Abschnitte um, aber wir haben keinen Weg gefunden, ein bearbeitbares Notizbuch zurückzusenden."
     },
     "rev:notecraft:win.alt": {
       "h": "1abf500756b4",
@@ -105,16 +105,16 @@
       "t": "NoteCraft-Checkliste mit erfundenen Aufgaben zum Stapellauf einer Fähre."
     },
     "rev:notecraft:method[0][0]": {
-      "h": "8be1b7dfed6b",
-      "t": "Für die Dateinote haben wir den Text geprüft, den der Kommandozeilen-Importer von NoteCraft 0.0.44 unter Linux aus neun .one-Abschnitten und einem .onepkg-Notizbuchpaket in veröffentlichten Testsammlungen extrahiert hat. Alle zehn haben bestanden. Wir haben keine Kopien zurück an OneNote gesendet."
+      "h": "f5f5a66093b7",
+      "t": "In einem separaten Test haben wir den Text geprüft, den der Kommandozeilen-Importer von NoteCraft 0.0.44 unter Linux aus neun .one-Abschnitten und einem .onepkg-Notizbuchpaket in veröffentlichten Testsammlungen extrahiert hat. Alle zehn haben bestanden. Wir haben keine Kopien zurück an OneNote gesendet."
     },
     "rev:notecraft:method[1][0]": {
       "h": "7b83a35117ec",
       "t": "In einem separaten Mac-Test enthielten zwei der fünf Kursnotizbücher jeweils mehr als 1.000 Bilder. Wir haben die Stiftplatzierung auf zwei Seiten in einem Notizbuch geprüft."
     },
     "rev:notecraft:method[2][0]": {
-      "h": "6424c51b4531",
-      "t": "Das Dateimenü fror in NoteCraft 0.0.34 in Agent-Native Desktop 0.2.2099 ein, und Seite senden gab einen Exportfehler; in der Webversion 0.0.42 funktionierte es."
+      "h": "7d879367e397",
+      "t": "NoteCraft 0.0.42 in Agent-Native konnte auf unseren Macs keine Dateien importieren. Die Dateiauswahl öffnete sich nie. Das Dateimenü fror in NoteCraft 0.0.34 in Agent-Native Desktop 0.2.2099 ein, und Seite senden gab einen Exportfehler; in der Webversion 0.0.42 funktionierte es."
     },
     "rev:notecraft:method[3][0]": {
       "h": "b8e757bb181c",
@@ -129,8 +129,8 @@
       "t": "Kann NoteCraft meine OneNote-Notizbücher öffnen?"
     },
     "rev:notecraft:compat.body": {
-      "h": "09f8e51a60e5",
-      "t": "**Passwortgeschützte Abschnitte und Seitendaten werden beim Import nicht übernommen.**"
+      "h": "febc1d8f49b7",
+      "t": "**Der separate Importer von NoteCraft überspringt passwortgeschützte Abschnitte und ursprüngliche Seitendaten.**"
     },
     "rev:notecraft:compat.evidence": {
       "h": "9c7185926fd1",
@@ -141,8 +141,8 @@
       "t": "Was Sie übernehmen"
     },
     "rev:notecraft:compat.table.takeaway": {
-      "h": "621f542abfd8",
-      "t": "**Das A gilt nur für importierten Text.** Alle zehn Dateien bestanden diese Prüfung; Bilder und Handschrift sind nicht Teil dieser Note."
+      "h": "45ef9d13678f",
+      "t": "**Das Importieren von Dateien funktionierte in NoteCraft in Agent-Native nicht.** Die Ergebnisse unten gelten für das separate Importwerkzeug."
     },
     "rev:notecraft:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -285,16 +285,16 @@
       "t": "NoteCraft unter „Apps & Mods“"
     },
     "rev:notecraft:note:open-onenote": {
-      "h": "7043c60032f3",
-      "t": "Das Mac-Importwerkzeug von NoteCraft wandelte alle fünf Notizbücher um, markierte aber in zweien fehlende Bilder oder Dateien. Stiftstriche können etwa zwei Zeilen zu hoch sitzen."
+      "h": "2777e8814981",
+      "t": "NoteCraft 0.0.42 in Agent-Native konnte auf unseren Macs keine Dateien importieren. Die Dateiauswahl öffnete sich nie. Das separate Mac-Importwerkzeug von NoteCraft wandelte alle fünf Notizbücher um, markierte aber in zweien fehlende Bilder oder Dateien. Stiftstriche können etwa zwei Zeilen zu hoch sitzen."
     },
     "rev:notecraft:note:take-out": {
       "h": "858e34721f50",
       "t": "Für den Webexport von OneNote ist ein persönliches OneDrive-Notizbuch erforderlich. Die eigene Desktop-App von NoteCraft speichert Seiten in Ordnern, aber Send Page konnte in Agent-Native kein Notizbuch exportieren."
     },
     "rev:notecraft:note:ink-to-text": {
-      "h": "6eb92eccf87b",
-      "t": "Der Textleser von NoteCraft muss eingerichtet werden und ist für gedruckten Text gedacht. Wir haben ihn nicht mit Handschrift ausprobiert."
+      "h": "23e5a478b3b3",
+      "t": "Auf unserem Mac brachte die Auswahl von „Ink to Text“ NoteCraft 0.0.42 in Agent-Native beide Male zum Absturz. Unsere gespeicherten Stiftstriche blieben erhalten, wurden aber nicht in Text umgewandelt."
     },
     "rev:notecraft:note:search-pictures": {
       "h": "65593cf661d8",

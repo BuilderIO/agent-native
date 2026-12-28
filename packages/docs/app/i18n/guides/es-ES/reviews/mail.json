@@ -45,8 +45,8 @@
       "t": "**Prueba Agent-Native Mail si manejas varias cuentas de Gmail en un ordenador** y quieres una sola búsqueda en todas ellas, clasificación con el teclado y divisiones personalizadas de la bandeja sin dejar tu dirección de Gmail.\n\n**Quédate con Gmail si dependes del acceso sin conexión en Chrome o de una sola app en teléfono y escritorio.** Si solo quieres menos desorden en una sola bandeja, desactiva primero las pestañas Promotions y Social de Gmail."
     },
     "rev:mail:feedback": {
-      "h": "5b2d423181da",
-      "t": "Builder.io crea Agent-Native Mail y gestiona este sitio. Evaluamos nuestras propias apps con las mismas reglas que las demás.\n\nLas descripciones de Agent-Native Mail proceden de su ficha en Apps & Mods, del código de su plantilla de código abierto y de nuestras capturas publicadas, todo ello con correo sintético. Nuestros resultados de búsqueda cubren una sola cuenta de Gmail. La búsqueda entre cuentas sigue sin verificar, al igual que los mods que aparecen en las imágenes (Priority Inbox, Docked Compose, Unanswered questions y Split Reading Pane). Las descripciones de funciones de Gmail proceden de las páginas de ayuda de Google."
+      "h": "40dd5ad95e59",
+      "t": "Builder.io crea Agent-Native Mail y gestiona este sitio. Evaluamos nuestras propias apps con las mismas reglas que las demás.\n\nEn Linux, Agent-Native Mail combinó dos cuentas de Gmail simuladas en una sola bandeja de entrada. Probamos la búsqueda con una cuenta de Gmail conectada, así que no podemos decir cómo ordena los resultados entre cuentas. La nota de Compatibilidad cubre la apertura de archivos .eml y .mbox guardados. No probamos si las reglas, las firmas o la configuración de Gmail se transfieren. No probamos los mods que aparecen en las imágenes (Priority Inbox, Docked Compose, Unanswered questions y Split Reading Pane). Las descripciones de funciones de Gmail proceden de las páginas de ayuda de Google."
     },
     "rev:mail:desc": {
       "h": "6c6045fda8c9",
@@ -89,12 +89,12 @@
       "t": "Confirmamos actualizaciones de Gmail en la web en cinco meses. Los anuncios de Google no nos indican cuándo terminó cada despliegue."
     },
     "rev:mail:method[1][0]": {
-      "h": "c113f2fcc80a",
-      "t": "Usamos su ficha en Apps & Mods, el código de la plantilla de código abierto y nuestras capturas publicadas de correo sintético. Nuestros resultados de búsqueda cubren una sola cuenta de Gmail. La búsqueda entre cuentas sigue sin verificar, al igual que los mods que aparecen en las imágenes."
+      "h": "51483465a260",
+      "t": "Comprobamos la ficha del producto, el código de la plantilla y las capturas de pantalla. En Linux, Agent-Native Mail combinó dos cuentas de Gmail simuladas en una sola bandeja de entrada. Probamos la búsqueda con una cuenta de Gmail conectada, así que no podemos decir cómo ordena los resultados entre cuentas. No probamos los mods que aparecen en las imágenes."
     },
     "rev:mail:method[2][0]": {
-      "h": "a24f4c84bbc4",
-      "t": "Las dos apps abren el mismo buzón. No hemos probado si las reglas, las firmas y la configuración se transfieren correctamente, así que no hay nota de Compatibilidad."
+      "h": "ab74ace2eaf3",
+      "t": "La nota de Compatibilidad cubre la apertura de archivos .eml y .mbox guardados. No probamos si las reglas, las firmas o la configuración de Gmail se transfieren."
     },
     "rev:mail:method[3][0]": {
       "h": "78960f8bb682",
@@ -149,12 +149,12 @@
       "t": "Solo se conecta a Gmail, no a Outlook, iCloud ni Yahoo."
     },
     "rev:mail:compat.table.row[2].c[0]": {
-      "h": "f6751cc436bd",
-      "t": "Documentado"
+      "h": "81e4c28f6dc9",
+      "t": "Probado con cuentas simuladas"
     },
     "rev:mail:compat.table.row[2].c[1]": {
-      "h": "3c8683ae4264",
-      "t": "**Ve y busca mensajes de varias cuentas de Gmail a la vez.** Está documentado en el proyecto Mail y en el código de la plantilla; probamos la búsqueda solo con una cuenta."
+      "h": "9f6b7498c617",
+      "t": "**Lee varias cuentas en una sola lista.** En Linux, Agent-Native Mail combinó dos cuentas de Gmail simuladas en una sola bandeja de entrada. Probamos la búsqueda con una cuenta de Gmail conectada, así que no podemos decir cómo ordena los resultados entre cuentas."
     },
     "rev:mail:qa[0][0]": {
       "h": "242dec3ccd0c",

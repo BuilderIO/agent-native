@@ -45,8 +45,8 @@
       "t": "**Essayez Agent-Native Mail si vous jonglez avec plusieurs comptes Gmail sur un ordinateur** et que vous voulez une seule recherche sur tous, un tri au clavier et des divisions personnalisées de la boîte de réception sans quitter votre adresse Gmail.\n\n**Restez avec Gmail si vous dépendez de l'accès hors ligne dans Chrome ou d'une seule application sur téléphone et ordinateur.** Si vous voulez seulement moins d'encombrement dans une seule boîte de réception, désactivez d'abord les onglets Promotions et Social de Gmail."
     },
     "rev:mail:feedback": {
-      "h": "5b2d423181da",
-      "t": "Builder.io crée Agent-Native Mail et exploite ce site. Nous notons nos propres applications selon les mêmes règles que les autres.\n\nLes descriptions d'Agent-Native Mail viennent de sa fiche Apps & Mods, du code de son modèle open-source et de nos captures d'écran publiées, toutes avec du courrier synthétique. Nos résultats de recherche couvrent un seul compte Gmail. La recherche multi-comptes reste non vérifiée, tout comme les mods illustrés (Priority Inbox, Docked Compose, Unanswered questions et Split Reading Pane). Les descriptions des fonctionnalités de Gmail viennent des pages d'aide de Google."
+      "h": "40dd5ad95e59",
+      "t": "Builder.io crée Agent-Native Mail et exploite ce site. Nous notons nos propres applications selon les mêmes règles que les autres.\n\nSous Linux, Agent-Native Mail a combiné deux comptes Gmail simulés dans une seule boîte de réception. Nous avons testé la recherche avec un seul compte Gmail connecté, nous ne pouvons donc pas dire comment il classe les résultats entre plusieurs comptes. La note de Compatibilité couvre l'ouverture des fichiers .eml et .mbox enregistrés. Nous n'avons pas testé si les règles, signatures ou paramètres Gmail sont transférés. Nous n'avons pas testé les mods illustrés (Priority Inbox, Docked Compose, Unanswered questions et Split Reading Pane). Les descriptions des fonctionnalités de Gmail viennent des pages d'aide de Google."
     },
     "rev:mail:desc": {
       "h": "6c6045fda8c9",
@@ -89,12 +89,12 @@
       "t": "Nous avons confirmé des mises à jour de Gmail sur le web dans cinq mois. Les annonces de Google ne nous disent pas quand chaque déploiement s'est terminé."
     },
     "rev:mail:method[1][0]": {
-      "h": "c113f2fcc80a",
-      "t": "Nous avons utilisé sa fiche dans Apps & Mods, le code du modèle open-source et nos captures d'écran publiées de courrier synthétique. Nos résultats de recherche couvrent un seul compte Gmail. La recherche multi-comptes reste non vérifiée, tout comme les mods illustrés."
+      "h": "51483465a260",
+      "t": "Nous avons vérifié la fiche produit, le code du modèle et les captures d'écran. Sous Linux, Agent-Native Mail a combiné deux comptes Gmail simulés dans une seule boîte de réception. Nous avons testé la recherche avec un seul compte Gmail connecté, nous ne pouvons donc pas dire comment il classe les résultats entre plusieurs comptes. Nous n'avons pas testé les mods illustrés."
     },
     "rev:mail:method[2][0]": {
-      "h": "a24f4c84bbc4",
-      "t": "Les deux applications ouvrent la même boîte mail. Nous n’avons pas vérifié si les règles, les signatures et les paramètres sont bien transférés ; nous n’attribuons donc pas de note de Compatibilité."
+      "h": "ab74ace2eaf3",
+      "t": "La note de Compatibilité couvre l’ouverture des fichiers .eml et .mbox enregistrés. Nous n’avons pas testé si les règles, signatures ou paramètres Gmail sont transférés."
     },
     "rev:mail:method[3][0]": {
       "h": "78960f8bb682",
@@ -149,12 +149,12 @@
       "t": "Se connecte uniquement à Gmail, pas à Outlook, iCloud ou Yahoo."
     },
     "rev:mail:compat.table.row[2].c[0]": {
-      "h": "f6751cc436bd",
-      "t": "Documenté"
+      "h": "81e4c28f6dc9",
+      "t": "Testé avec des comptes simulés"
     },
     "rev:mail:compat.table.row[2].c[1]": {
-      "h": "3c8683ae4264",
-      "t": "**Voir et rechercher des messages provenant de plusieurs comptes Gmail ensemble.** Documenté dans le projet Mail et le code du modèle ; nous avons testé la recherche avec un seul compte."
+      "h": "9f6b7498c617",
+      "t": "**Lire plusieurs comptes dans une seule liste.** Sous Linux, Agent-Native Mail a combiné deux comptes Gmail simulés dans une seule boîte de réception. Nous avons testé la recherche avec un seul compte Gmail connecté, nous ne pouvons donc pas dire comment il classe les résultats entre plusieurs comptes."
     },
     "rev:mail:qa[0][0]": {
       "h": "242dec3ccd0c",
