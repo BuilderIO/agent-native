@@ -681,7 +681,8 @@ function PerformancePanel({
     trial.runs.some(({ app }) => app === item.name || app === item.listed);
   // When the main trial grades the pair, only pooled tasks contribute.
   // A smaller, separate comparison may include the very same app.
-  const [main, ...extras] = allTrials;
+  const main = allTrials.at(0);
+  const extras = allTrials.slice(1);
   const pageApp = products.find(({ id }) => !id);
   const separate = main ? separateTestExtras(main, extras) : [];
   const trials =

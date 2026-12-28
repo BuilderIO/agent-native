@@ -32,6 +32,7 @@ it.each(DOCS_LOCALES)(
     let cadHtml = "";
     let docsHtml = "";
     let sheetsHtml = "";
+    let photocraftHtml = "";
     let designerHtml = "";
     function check(path: string, node: React.ReactNode) {
       const html = renderToStaticMarkup(
@@ -63,13 +64,7 @@ it.each(DOCS_LOCALES)(
           (table >= 0 && html.indexOf(label) > table))
       )
         openingErrors.push(path);
-      if (path.endsWith("/reviews/photocraft/")) {
-        expect(html.includes(">Source code</a>")).toBe(locale === "en-US");
-        expect(html.includes(">Download the editable poster (PSD)</a>")).toBe(
-          locale === "en-US",
-        );
-        expect(html).toContain("/store-preview/samples/psd/riviera-type.psd");
-      }
+      if (path.endsWith("/reviews/photocraft/")) photocraftHtml = html;
       if (path.endsWith("/alternatives/google-sheets/")) sheetsHtml = html;
       if (path.endsWith("/alternatives/notion/")) notionHtml = html;
       if (path.endsWith("/alternatives/substance-3d-designer/"))
@@ -120,6 +115,17 @@ it.each(DOCS_LOCALES)(
         />,
       );
     }
+    expect(photocraftHtml).toContain(
+      ">" +
+        (locale === "en-US" ? "Source code" : messages.store.source) +
+        "</a>",
+    );
+    expect(
+      photocraftHtml.includes(">Download the editable poster (PSD)</a>"),
+    ).toBe(locale === "en-US");
+    expect(photocraftHtml).toContain(
+      "/store-preview/samples/psd/riviera-type.psd",
+    );
     expect(comparisonIntros).toHaveLength(2);
     for (const intro of comparisonIntros) {
       expect(intro).toContain(`href="#interface">${compareApps}</a>`);
