@@ -276,7 +276,7 @@ export function Ranking({
                   <span className="flex w-28 shrink-0 items-center gap-2 md:order-last md:mt-3 md:w-full md:flex-col md:gap-1">
                     <AppIcon app={r.icon} size={22} />
                     <span
-                      className="line-clamp-3 max-w-full min-w-0 leading-tight group-hover:underline md:min-h-[3lh] md:text-center md:text-[11px]"
+                      className="line-clamp-3 max-w-full min-w-0 leading-tight group-hover:underline md:min-h-[2lh] md:text-center md:text-[11px]"
                       title={r.app}
                     >
                       {/* A name too long for its line breaks before an inner capital. */}
@@ -398,11 +398,14 @@ export function Ranking({
       {ranked.length > 0 && (
         <table
           ref={table}
-          className="mt-7 mb-0 w-full border-separate border-spacing-0 text-sm tabular-nums"
+          className="mt-7 mb-0 w-full border-separate border-spacing-0 text-sm tabular-nums lg:[&_strong+span]:w-[4ch]"
         >
           <thead>
             <tr className={fine}>
-              <th scope="col" className={head + " w-10 pe-3 text-start"}>
+              <th
+                scope="col"
+                className={head + " w-10 pe-3 text-start lg:ps-3"}
+              >
                 <span aria-hidden>#</span>
                 <span className="sr-only">{text.rank}</span>
               </th>
@@ -416,7 +419,9 @@ export function Ranking({
                 <th
                   key={field}
                   scope="col"
-                  className={head + " hidden ps-3 text-end lg:table-cell"}
+                  className={
+                    head + " hidden ps-3 text-end lg:table-cell lg:last:pe-3"
+                  }
                 >
                   {field}
                 </th>
@@ -480,10 +485,6 @@ type Listed = Ranked & {
 };
 const head = "pb-3 align-bottom font-medium";
 const box = rule + " py-3";
-/** Marks a letter that opens an explanation. */
-const explained =
-  "inline-flex border-b border-dotted border-[var(--b-text-secondary)]";
-
 /** One grade in the table, or the reason there is none. */
 function gradeCell(r: Listed, { field, i }: (typeof everyColumn)[number]) {
   const value = r.values[i] ?? null;
@@ -550,10 +551,6 @@ function gradeCell(r: Listed, { field, i }: (typeof everyColumn)[number]) {
         ? gradeSample({ value, count: r.feedbackCount })
         : undefined,
     details: details.filter(Boolean).join(" "),
-    evidence:
-      field === "Performance" && r.performanceHref?.startsWith("https://")
-        ? r.performanceHref
-        : undefined,
   };
 }
 
@@ -591,7 +588,7 @@ function Row({
       hidden={hidden}
       className="group relative hover:bg-black/5 dark:hover:bg-white/5"
     >
-      <td className={box + " pe-3 " + muted}>
+      <td className={box + " pe-3 lg:ps-3 " + muted}>
         {overall == null ? (
           (r.rank ?? (r.testing ? null : "—"))
         ) : (
@@ -637,43 +634,34 @@ function Row({
       </td>
       {everyColumn.map((column) => {
         const { field } = column;
-        const { value, status, reports, details, evidence } = gradeCell(
-          r,
-          column,
-        );
+        const { value, status, reports, details } = gradeCell(r, column);
         const explanation = [reports, details].filter(Boolean).join(" · ");
         const grade =
           value === null ? (
             <span className={fine}>{status}</span>
-          ) : explanation ? (
-            <span className={explained}>
-              <Grade value={value} field={field} />
-            </span>
           ) : (
             <Grade value={value} field={field} />
           );
         return (
           <td
             key={field}
-            className={box + " hidden ps-3 text-end lg:table-cell"}
+            className={box + " hidden ps-3 text-end lg:table-cell lg:last:pe-3"}
           >
             {explanation ? (
               <GradeLink
                 name={r.app}
                 label={field}
-                href={evidence ?? r.href}
+                href={r.href}
+                navigateOnTouch
                 go={text.open}
                 side="bottom"
-                className="relative z-10 inline-flex rounded py-1"
+                className="relative z-10 inline-flex rounded"
                 panel={<p className={"m-0 text-sm " + muted}>{explanation}</p>}
               >
                 {grade}
               </GradeLink>
             ) : (
               grade
-            )}
-            {field === "User feedback" && reports && (
-              <span className={"block " + fine}>{reports}</span>
             )}
           </td>
         );
