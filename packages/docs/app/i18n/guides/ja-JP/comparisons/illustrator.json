@@ -297,8 +297,8 @@
       "t": "Inkscapeは、**SVGファイルをそのまま保存できる**無料の描画アプリです。ロゴ、図表、関連するイラスト一式の作成に使えます。"
     },
     "alt:illustrator:app:inkscape.rev.intro": {
-      "h": "2ef5bcdf7b8e",
-      "t": "**複数のロゴ案を1つのファイルにまとめて**、形や色を調整できます。Linux で Inkscape を使って確認しましたが、Mac と Windows では試していません。"
+      "h": "caa4ee5b4296",
+      "t": "**複数のロゴ案を1つのファイルにまとめて**、形や色を調整できます。機能は Linux で確認し、Inkscape の処理時間は Mac で測定しました。Windows では試していません。"
     },
     "alt:illustrator:app:inkscape.rev.good[0]": {
       "h": "dfd93ea5429c",

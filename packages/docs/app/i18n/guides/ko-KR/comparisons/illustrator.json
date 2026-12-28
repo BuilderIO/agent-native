@@ -297,8 +297,8 @@
       "t": "Inkscape는 **SVG 파일을 바로 저장하는** 무료 드로잉 앱입니다. 로고, 다이어그램 또는 서로 연관된 일러스트 모음에 사용해 보세요."
     },
     "alt:illustrator:app:inkscape.rev.intro": {
-      "h": "2ef5bcdf7b8e",
-      "t": "모양과 색상을 다듬는 동안 **여러 가지 로고 버전을 한 파일에 보관하세요.** Linux에서 Inkscape를 사용했고, Mac이나 Windows에서는 사용해 보지 않았습니다."
+      "h": "caa4ee5b4296",
+      "t": "모양과 색상을 다듬는 동안 **여러 가지 로고 버전을 한 파일에 보관하세요.** 기능은 Linux에서 확인하고 Inkscape의 처리 시간은 Mac에서 측정했습니다. Windows에서는 테스트하지 않았습니다."
     },
     "alt:illustrator:app:inkscape.rev.good[0]": {
       "h": "dfd93ea5429c",

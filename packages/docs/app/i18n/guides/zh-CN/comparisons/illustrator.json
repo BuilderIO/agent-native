@@ -297,8 +297,8 @@
       "t": "Inkscape 是一款免费的绘图应用，**可直接保存 SVG 文件**。可用来制作徽标、示意图或一组相关插画。"
     },
     "alt:illustrator:app:inkscape.rev.intro": {
-      "h": "2ef5bcdf7b8e",
-      "t": "**在同一个文件中保留多个 Logo 版本，**方便您调整形状和颜色。我们在 Linux 上使用了 Inkscape，尚未在 Mac 或 Windows 上试用。"
+      "h": "caa4ee5b4296",
+      "t": "**在同一个文件中保留多个 Logo 版本，**方便您调整形状和颜色。我们在 Linux 上测试了功能，在 Mac 上测量了 Inkscape 的处理时间。我们没有测试 Windows 版。"
     },
     "alt:illustrator:app:inkscape.rev.good[0]": {
       "h": "dfd93ea5429c",

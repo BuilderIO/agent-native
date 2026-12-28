@@ -297,8 +297,8 @@
       "t": "O Inkscape é um aplicativo de desenho gratuito que **salva arquivos SVG diretamente**. Use-o para logos, diagramas ou um conjunto de ilustrações relacionadas."
     },
     "alt:illustrator:app:inkscape.rev.intro": {
-      "h": "2ef5bcdf7b8e",
-      "t": "**Mantenha várias versões de um logotipo em um só arquivo** enquanto ajusta as formas e as cores. Usamos o Inkscape no Linux e ainda não testamos no Mac nem no Windows."
+      "h": "caa4ee5b4296",
+      "t": "**Mantenha várias versões de um logotipo em um só arquivo** enquanto ajusta as formas e as cores. Testamos os recursos no Linux e medimos a velocidade do Inkscape em um Mac. Não o testamos no Windows."
     },
     "alt:illustrator:app:inkscape.rev.good[0]": {
       "h": "dfd93ea5429c",

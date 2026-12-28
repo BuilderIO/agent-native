@@ -297,8 +297,8 @@
       "t": "Inkscape ist eine kostenlose Zeichen-App, die **SVG-Dateien direkt speichert**. Nutzen Sie sie für Logos, Diagramme oder eine Reihe zusammengehöriger Illustrationen."
     },
     "alt:illustrator:app:inkscape.rev.intro": {
-      "h": "2ef5bcdf7b8e",
-      "t": "**Mehrere Logo-Varianten in einer Datei speichern**, während Sie Formen und Farben weiter verfeinern. Wir haben Inkscape unter Linux verwendet und es nicht auf Mac oder Windows ausprobiert."
+      "h": "caa4ee5b4296",
+      "t": "**Mehrere Logo-Varianten in einer Datei speichern**, während Sie Formen und Farben weiter verfeinern. Wir haben die Funktionen unter Linux geprüft und die Geschwindigkeit von Inkscape auf einem Mac gemessen. Unter Windows haben wir es nicht getestet."
     },
     "alt:illustrator:app:inkscape.rev.good[0]": {
       "h": "dfd93ea5429c",
