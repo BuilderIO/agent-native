@@ -4594,21 +4594,25 @@ const koKR = {
     tooFewMonths: "{{app}}의 릴리스 기록에서 모든 달을 확인하지 못했습니다.",
     noVersions: "{{app}}의 날짜가 있는 릴리스 노트를 찾지 못했습니다.",
     noMonth: "{{app}}에는 아직 확인할 수 있는 한 달 분량의 릴리스가 없습니다.",
-    fewUpdates: "{{app}}는 새 앱이며, 최소 2주 간격으로 이뤄진 업데이트 2건을 확인하지 못했습니다.",
+    fewUpdates:
+      "{{app}}는 새 앱이며, 최소 2주 간격으로 이뤄진 업데이트 2건을 확인하지 못했습니다.",
     changes: "매월 공개 코드에 대한 변경 사항({{period}}, 자동 변경 포함). ",
     scale: "모든 선 차트에 동일한 척도를 사용합니다. ",
     line: "등급에는 영향을 주지 않습니다.",
     oneLine: "이 선은 등급에 영향을 주지 않습니다.",
     month: "이 수치에는 공개 코드에 대한 자동 변경이 포함됩니다. ",
     half: "부분 지원 또는 모드는 절반으로 계산합니다.",
-    share: "등급을 매기려면 직접 확인한 보고가 3건 필요합니다. 10건 미만은 표본이 작습니다. 의견이 엇갈리는 보고는 절반으로 계산합니다.",
+    share:
+      "등급을 매기려면 직접 확인한 보고가 3건 필요합니다. 10건 미만은 표본이 작습니다. 의견이 엇갈리는 보고는 절반으로 계산합니다.",
     noFeatures: "등급을 매길 만큼 {{app}}의 기능을 충분히 확인하지 못했습니다.",
     noFiles: "{{app}}에는 파일 등급이 없습니다.",
-    untested: "다른 앱들을 {{app}}와 비교합니다. 해당 앱이 저장하는 사본은 테스트하지 않았으므로 자체 등급은 없습니다.",
+    untested:
+      "다른 앱들을 {{app}}와 비교합니다. 해당 앱이 저장하는 사본은 테스트하지 않았으므로 자체 등급은 없습니다.",
     tested: "{{format}} 파일로 테스트했습니다.",
     noTimes: "{{app}}에는 속도 등급이 없습니다.",
     separateTimes: "{{app}}의 속도 등급은 별도의 테스트에서 가져왔습니다.",
-    separateWith: "{{app}}는 {{others}}와 함께 별도 테스트에서 시간을 측정했습니다.",
+    separateWith:
+      "{{app}}는 {{others}}와 함께 별도 테스트에서 시간을 측정했습니다.",
     times: "각 작업에 걸린 시간",
     faster: "낮을수록 빠릅니다.",
     fewReports: "등급을 매기려면 보고가 3건 필요합니다.",
@@ -4619,20 +4623,26 @@ const koKR = {
     goPerformance: "속도 테스트 보기",
     goDevelopment: "활발한 개발 현황 보기",
     goFeedback: "사용자 의견 보기",
-    fileTestPhotoshop: "게시된 템플릿 {{total}}개 중 {{passed}}개가 앱에서 올바르게 보였고, 저장 후 Photoshop에서도 올바르게 보였습니다.",
-    fileTestVsCode: "확인한 확장 {{total}}개 중 {{passed}}개를 사용할 수 있었습니다.",
+    fileTestPhotoshop:
+      "게시된 템플릿 {{total}}개 중 {{passed}}개가 앱에서 올바르게 보였고, 저장 후 Photoshop에서도 올바르게 보였습니다.",
+    fileTestVsCode:
+      "확인한 확장 {{total}}개 중 {{passed}}개를 사용할 수 있었습니다.",
     importChecksSentence: "가져오기 검사 {{total}}개 중 {{passed}}개 통과.",
     openingOnlySentence: "파일 {{total}}개 중 {{passed}}개 열기만 확인.",
-    fileSampleNote: "등급을 매기려면 결과가 명확한 파일이 10개 필요합니다. 표본이 작으면 확실성이 떨어집니다.",
+    fileSampleNote:
+      "등급을 매기려면 결과가 명확한 파일이 10개 필요합니다. 표본이 작으면 확실성이 떨어집니다.",
     reportPositive: "긍정",
     reportMixed: "혼합",
     reportNegative: "부정",
     feedbackShare: "보고 {{total}}건 ({{pct}}% 긍정)",
     feedbackOneReport: "보고 1건",
     feedbackNoReports: "아직 공개 보고 없음",
-    commercialActive: "오래된 상용 제품으로, 여전히 정기적으로 업데이트되고 있습니다.",
-    borderlineRange: "이 등급은 경계선상에 있습니다. 한 라운드를 제외하면 점수는 {{low}}에서 {{high}} 사이입니다.",
-    partlyTested: "지금까지 등급이 매겨진 영역 {{total}}개 중 {{done}}개를 테스트했습니다.",
+    commercialActive:
+      "오래된 상용 제품으로, 여전히 정기적으로 업데이트되고 있습니다.",
+    borderlineRange:
+      "이 등급은 경계선상에 있습니다. 한 라운드를 제외하면 점수는 {{low}}에서 {{high}} 사이입니다.",
+    partlyTested:
+      "지금까지 등급이 매겨진 영역 {{total}}개 중 {{done}}개를 테스트했습니다.",
   },
   col: {
     overall: "종합",

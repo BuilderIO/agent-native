@@ -35,7 +35,6 @@ import {
   missingPairedNotes,
 } from "../lib/comparison-bundle.server";
 import { localizedFeatureRows } from "../lib/feature-rows.server";
-import { localizedTaskLabels } from "../lib/task-labels.server";
 import { gradeReasons } from "../lib/grade-reasons.server";
 import { walkAppGuide } from "../lib/guides-i18n-walk";
 import {
@@ -50,6 +49,7 @@ import {
   pageOrders,
   localizedSpeed,
 } from "../lib/store-report.server";
+import { localizedTaskLabels } from "../lib/task-labels.server";
 import { SITE_URL, storeSocialImageMeta, withDefaultSocialImage } from "../seo";
 
 export async function loader({

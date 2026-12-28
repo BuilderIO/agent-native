@@ -4419,7 +4419,8 @@ const messages = {
     share: "評等需要 3 份第一手回報。少於 10 份屬小樣本。混合回報以一半計算。",
     noFeatures: "我們尚未檢查足夠多的 {{app}} 功能以便評等。",
     noFiles: "{{app}} 沒有檔案評等。",
-    untested: "我們以 {{app}} 為基準與其他應用程式比較。由於尚未測試其儲存的副本，它本身並無評等。",
+    untested:
+      "我們以 {{app}} 為基準與其他應用程式比較。由於尚未測試其儲存的副本，它本身並無評等。",
     tested: "我們使用 {{format}} 檔案進行測試。",
     noTimes: "{{app}} 沒有速度評等。",
     separateTimes: "{{app}} 的速度評等源自獨立測試。",
@@ -4434,10 +4435,12 @@ const messages = {
     goPerformance: "查看速度測試",
     goDevelopment: "查看積極開發情況",
     goFeedback: "查看使用者評價",
-    fileTestPhotoshop: "已發布範本中，有 {{passed}} / {{total}} 在應用程式中及存檔後於 Photoshop 中重新開啟時外觀正確。",
+    fileTestPhotoshop:
+      "已發布範本中，有 {{passed}} / {{total}} 在應用程式中及存檔後於 Photoshop 中重新開啟時外觀正確。",
     fileTestVsCode: "我們查找的擴充套件中，有 {{passed}} / {{total}} 可用。",
     importChecksSentence: "{{total}} 項匯入檢查中通過 {{passed}} 項。",
-    openingOnlySentence: "{{total}} 個檔案中通過 {{passed}} 個，僅測試開啟功能。",
+    openingOnlySentence:
+      "{{total}} 個檔案中通過 {{passed}} 個，僅測試開啟功能。",
     fileSampleNote: "評等需要 10 個結果明確的檔案。小樣本的確定性較低。",
     reportPositive: "正面",
     reportMixed: "混合",
@@ -4446,7 +4449,8 @@ const messages = {
     feedbackOneReport: "1 份回報",
     feedbackNoReports: "尚無公開回報",
     commercialActive: "成熟的商業產品，仍定期更新。",
-    borderlineRange: "此評等處於邊界。扣除一輪測試後，分數範圍介於 {{low}} 至 {{high}} 之間。",
+    borderlineRange:
+      "此評等處於邊界。扣除一輪測試後，分數範圍介於 {{low}} 至 {{high}} 之間。",
     partlyTested: "目前已測試評等項目中的 {{done}} / {{total}} 項。",
   },
   col: {
