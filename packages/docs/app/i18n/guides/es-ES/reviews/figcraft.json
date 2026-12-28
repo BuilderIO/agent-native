@@ -165,8 +165,8 @@
       "t": ". No pusimos en marcha ninguno de los dos servidores. La aplicación de línea de comandos de FigCraft ejecuta el servidor local junto con su aplicación de escritorio o sin ventana, por separado de las instalaciones de Get de la aplicación web."
     },
     "rev:figcraft:method[7][0]": {
-      "h": "0c60f3900f65",
-      "t": "Comprobamos el ajuste de texto, el cambio de tamaño de las capas, la vista para desarrolladores (incluido el espaciado), un cambio en un componente principal y un prototipo enlazado en nuestros propios diseños. La información sobre los prototipos exportados, los comentarios, la pestaña Agent de escritorio, los plugins y el historial de versiones procede de "
+      "h": "493d0ea6b510",
+      "t": "Comprobamos el ajuste de texto, el cambio de tamaño de las capas, la vista para desarrolladores (incluido el espaciado), un cambio en un componente principal y un prototipo enlazado en nuestros propios diseños. En una prueba aparte en FigCraft 0.21.0 para Mac, escribimos un nuevo ancho en el inspector para un marco importado de Figma. Ambas dimensiones cambiaron de Fixed a Fill al importar. El botón Wrap parecía desactivado, pero los elementos se ajustaron. Con Clip content activado, el marco creció de 100 a solo 104 píxeles de alto, demasiado poco para la tercera fila. La información sobre los prototipos exportados, los comentarios, la pestaña Agent de escritorio, los plugins y el historial de versiones procede de "
     },
     "rev:figcraft:method[7][1]": {
       "h": "e9b967e26f7b",
@@ -549,8 +549,8 @@
       "t": "FigCraft"
     },
     "rev:figcraft:story:trip-card-layout.b[2].t[0]": {
-      "h": "7c0966b93ac3",
-      "t": "No hemos probado el ajuste de texto en un diseño importado desde Figma."
+      "h": "ef2db0929437",
+      "t": "En un marco importado de Figma, ocho elementos formaban dos filas de cuatro. Cuando estrechamos el marco de 200 a 164 píxeles en FigCraft 0.21.0 para Mac, los elementos se ajustaron en filas de tres, tres y dos. El marco recortó la fila inferior. Restaurar el marco a 200 × 100 píxeles devolvió las dos filas completas."
     },
     "hl:figcraft[0].text": {
       "h": "1b2cfd173f24",

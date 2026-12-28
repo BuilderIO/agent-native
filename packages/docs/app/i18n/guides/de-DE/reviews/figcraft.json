@@ -165,8 +165,8 @@
       "t": ". Wir haben keinen der beiden Server gestartet. FigCrafts Kommandozeilen-App führt den lokalen Server zusammen mit der Desktop-App oder ohne Fenster aus. Das ist unabhängig von den Installationen über Get in der Web-App."
     },
     "rev:figcraft:method[7][0]": {
-      "h": "0c60f3900f65",
-      "t": "Wir haben Umbruch, Größenänderung von Ebenen, Entwickleransicht einschließlich Abständen, eine Änderung an einer Hauptkomponente und einen verknüpften Prototyp anhand unserer eigenen Designs geprüft. Unsere Beschreibungen zu exportierten Prototypen, Kommentaren, dem Desktop-Tab Agent, Plugins und dem Versionsverlauf stammen aus "
+      "h": "493d0ea6b510",
+      "t": "Wir haben Umbruch, Größenänderung von Ebenen, Entwickleransicht einschließlich Abständen, eine Änderung an einer Hauptkomponente und einen verknüpften Prototyp anhand unserer eigenen Designs geprüft. In einem separaten Test in FigCraft 0.21.0 für Mac gaben wir im Inspektor eine neue Breite für einen importierten Figma-Rahmen ein. Beim Import wechselten beide Maße von Fixed auf Fill. Die Schaltfläche Wrap wirkte deaktiviert, aber die Elemente brachen um. Bei aktiviertem Clip content wuchs der Rahmen von 100 auf nur 104 Pixel Höhe, zu wenig für die dritte Reihe. Unsere Beschreibungen zu exportierten Prototypen, Kommentaren, dem Desktop-Tab Agent, Plugins und dem Versionsverlauf stammen aus "
     },
     "rev:figcraft:method[7][1]": {
       "h": "e9b967e26f7b",
@@ -549,8 +549,8 @@
       "t": "FigCraft"
     },
     "rev:figcraft:story:trip-card-layout.b[2].t[0]": {
-      "h": "7c0966b93ac3",
-      "t": "Wir haben den Umbruch bei einem aus Figma importierten Layout nicht getestet."
+      "h": "ef2db0929437",
+      "t": "In einem aus Figma importierten Rahmen bildeten acht Elemente zwei Reihen zu je vier. Als wir den Rahmen in FigCraft 0.21.0 für Mac von 200 auf 164 Pixel verschmälerten, brachen die Elemente in Reihen zu drei, drei und zwei um. Der Rahmen schnitt die untere Reihe ab. Das Zurücksetzen des Rahmens auf 200 × 100 Pixel stellte die beiden vollständigen Reihen wieder her."
     },
     "hl:figcraft[0].text": {
       "h": "1b2cfd173f24",
