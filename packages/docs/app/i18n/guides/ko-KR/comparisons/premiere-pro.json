@@ -181,8 +181,8 @@
       "t": "**Premiere 편집본을 옮기면 손봐야 할 부분이 생깁니다.** Kdenlive는 Premiere 프로젝트를 열지 못했고, 내보낸 타임라인에는 제목이 빠지거나 이미지 크기가 바뀌었습니다. 새 작업에 쓰는 편이 좋습니다."
     },
     "alt:premiere-pro:app:kdenlive.rev.bad[1]": {
-      "h": "1fd138027b46",
-      "t": "**음성을 텍스트로 변환하려면 설정이 필요하며, 특히 Mac에서는 번거롭습니다.** Kdenlive에는 Python과 음성 모델이 필요합니다. Windows와 Linux용 Python 안내는 있지만 Mac용은 없습니다."
+      "h": "b25568f30107",
+      "t": "**음성을 텍스트로 변환하려면 설정이 필요합니다.** Kdenlive에는 Python 3와 음성 모델이 필요합니다."
     },
     "alt:premiere-pro:app:kdenlive.rev.q[0].text": {
       "h": "c94c2a300795",
@@ -229,8 +229,8 @@
       "t": "Kdenlive에서 인물만 분리할 수 있나요?"
     },
     "alt:premiere-pro:app:kdenlive.rev.qa[1].a": {
-      "h": "d8cccf878af9",
-      "t": "**Object Mask를 사용하면 가능합니다.** 피사체를 선택하면 Kdenlive가 마스크를 만듭니다. Python과 별도 다운로드가 필요합니다.\n\n직접 사용해 보지는 않았습니다."
+      "h": "0eb56cb4a6a6",
+      "t": "**네, Object Mask를 사용하면 됩니다.** 피사체를 클릭하거나 주변에 상자를 그리세요. Python 3와 객체 감지 모델이 필요합니다.\n\nMac에서 완성된 오려내기 결과는 확인하지 않았습니다."
     },
     "alt:premiere-pro:app:kdenlive.rev.qa[1].sources[0]": {
       "h": "6b02179939c2",
@@ -649,12 +649,12 @@
       "t": "Shotcut에서는 멀티캠 도구를 찾지 못했습니다. 개발 계획에는 포함되어 있습니다."
     },
     "cmp:premiere-pro:row:captions.note": {
-      "h": "c31de8c45bf2",
-      "t": "Premiere는 음성을 전사했지만 일부 단어는 수정해야 했습니다. Kdenlive에는 Python과 음성 모델이 필요하며, Mac용 Python 안내는 없습니다. Shotcut에서는 앱 안에서 모델을 다운로드할 수 있습니다. FilmCraft에서는 직접 단어를 입력해야 하지만, 이후 테스트 빌드에는 자동 자막 기능이 추가됩니다."
+      "h": "9eedc175fe02",
+      "t": "Premiere는 음성을 전사했지만 일부 단어는 수정해야 했습니다. Kdenlive에는 Python 3와 음성 모델이 필요합니다. Shotcut에서는 앱 안에서 모델을 다운로드할 수 있습니다. FilmCraft에서는 직접 단어를 입력해야 하지만, 이후 테스트 빌드에는 자동 자막 기능이 추가됩니다."
     },
     "cmp:premiere-pro:row:cutout.note": {
-      "h": "51d59f75b12e",
-      "t": "Premiere의 Object Mask는 한 프레임에서 사람의 윤곽을 잡았습니다. 장면 전체에서 추적되는지는 테스트하지 않았습니다. Kdenlive의 기능은 Python과 별도 다운로드가 필요합니다. FilmCraft에는 이와 같은 도구가 없습니다. Shotcut에서는 자동 오려내기 필터를 찾지 못했습니다."
+      "h": "45491f7a11fe",
+      "t": "Premiere의 Object Mask는 한 프레임에서 사람의 윤곽을 잡았습니다. 장면 전체에서 추적되는지는 테스트하지 않았습니다. Kdenlive에는 Python 3와 객체 감지 모델이 필요합니다. FilmCraft에는 이와 같은 도구가 없습니다. Shotcut에서는 자동 오려내기 필터를 찾지 못했습니다."
     },
     "cmp:premiere-pro:row:steady.note": {
       "h": "2002347433a4",
