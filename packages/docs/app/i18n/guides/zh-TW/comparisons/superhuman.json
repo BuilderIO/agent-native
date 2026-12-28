@@ -220,6 +220,10 @@
       "h": "25c23df5bcad",
       "t": "Agent-Native Mail 圖片：搭配我們的 Priority Inbox 和 Unanswered questions 模組展示。"
     },
+    "orig:superhuman:win.alt": {
+      "h": "3e6831054d02",
+      "t": "Superhuman 顯示搜尋 Wrenfield 找到的八封郵件"
+    },
     "orig:superhuman:plans": {
       "h": "67c6243162de",
       "t": "Superhuman Mail 沒有免費方案。Starter 每人每月 $30，按年計費則每月 $25。Business 每月 $40，按年計費則每月 $33，並提供自動草稿和詢問信件內容的功能。美國價格，資料查閱於 2026 年 12 月。"
@@ -591,10 +595,6 @@
     "cmp:superhuman:trial.gn[Agent-Native Mail]": {
       "h": "267f5b8057eb",
       "t": "Mail 的優勢在於搜尋。它的 C 級接近 D 級，但排除任何一輪，仍能保持在 C 級。"
-    },
-    "orig:superhuman:win.alt": {
-      "h": "3704bde793b8",
-      "t": "Superhuman 顯示一封附有 PDF 的週五潮汐時間郵件"
     }
   }
 }

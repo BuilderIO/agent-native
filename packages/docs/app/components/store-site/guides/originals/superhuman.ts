@@ -7,10 +7,10 @@ export const superhuman: OriginalGuide = {
   name: "Superhuman",
   icon: "/store-preview/brands/superhuman.png",
   window: {
-    src: "/store-preview/guides/superhuman/tide-times.png",
-    width: 1460,
-    height: 640,
-    alt: "Superhuman showing a message about Friday’s tide times with a PDF attached",
+    src: "/store-preview/guides/superhuman/wrenfield.png",
+    width: 2024,
+    height: 840,
+    alt: "Superhuman showing eight messages matching a search for Wrenfield",
   },
   slides: [],
   interfaceLink: {
