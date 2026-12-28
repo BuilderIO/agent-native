@@ -943,6 +943,14 @@
     "cmp:tableplus:speed[DbGate]": {
       "h": "7a35ec20d099",
       "t": "La lettre de vitesse de DbGate vient de son test face à DataGrip, pas de TablePlus."
+    },
+    "cmp:tableplus:add[0].summary": {
+      "h": "34eb202c2453",
+      "t": "**DbGate a exporté deux millions de lignes en moins de huit secondes. TablePlus a pris environ 23 secondes.** L’exécution d’une jointure et la consultation de 50 000 lignes ont pris à peu près le même temps dans les deux applications. Nos vérifications à l’écran étaient trop espacées pour départager ces deux tâches."
+    },
+    "cmp:tableplus:add[0].method": {
+      "h": "971a57a4846d",
+      "t": "Le 27 décembre 2026, nous avons utilisé DbGate Community 7.4.0 et TablePlus 27.6.0 (build 868) avec la même base de données de boutique MySQL 8.4.9 locale sur un Mac sous macOS 26.6.2. Nous avons pris le temps médian de trois exécutions, ou de cinq pour la jointure TablePlus. Pour les requêtes, nous avons attendu un résultat stable à l’écran, ce qui peut ajouter quelques secondes. Pour la grille, nous sommes également allés à la dernière ligne et avons cliqué sur une cellule. Nous avons chronométré chaque exportation de l’ouverture du menu d’exportation à la dernière écriture du fichier CSV complet. TablePlus conserve sa note issue du test DBeaver distinct."
     }
   }
 }
