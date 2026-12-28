@@ -63,11 +63,46 @@ it.each<DocsLocale>(["ja-JP", "de-DE", "hi-IN", "ar-SA", "zh-CN"])(
       expect(text).not.toContain(leak);
     }
 
+    // Main grade table rows link directly to #file-compatibility when filesLive.
+    for (const rowId of [
+      "score-photocraft",
+      "score-compositor",
+      "score-gimp",
+    ]) {
+      const row = container.querySelector(`#${rowId}`);
+      assert(row, `#${rowId} missing in ${locale}`);
+      expect(
+        row.querySelector('td a[href="#file-compatibility"]'),
+      ).not.toBeNull();
+    }
+
+    // Linked grade previews localize .sr-only compatibility samples (no English leak).
+    for (const optionId of [
+      "option-photocraft",
+      "option-compositor",
+      "option-gimp",
+    ]) {
+      const option = container.querySelector(`#${optionId}`);
+      assert(option, `#${optionId} missing in ${locale}`);
+      const compatLink = option.querySelector('a[href="#file-compatibility"]');
+      assert(
+        compatLink,
+        `#${optionId} compatibility link missing in ${locale}`,
+      );
+      const srText = Array.from(compatLink.querySelectorAll(".sr-only"))
+        .map((el) => el.textContent)
+        .join(" ");
+      expect(srText.trim().length).toBeGreaterThan(0);
+      expect(srText).not.toContain("16 of 19 files");
+      expect(srText).not.toContain("10 of 19 files");
+      expect(srText).not.toContain("6 of 12 different files, opening only");
+    }
+
     // Both grade table / preview and FAQ link to #file-compatibility.
     const fileLinks = container.querySelectorAll(
       'a[href="#file-compatibility"]',
     );
-    expect(fileLinks.length).toBeGreaterThanOrEqual(2);
+    expect(fileLinks.length).toBeGreaterThanOrEqual(8);
     const faqSection = container.querySelector("#questions");
     assert(faqSection, `#questions missing in ${locale}`);
     expect(
