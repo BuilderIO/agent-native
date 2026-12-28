@@ -1631,6 +1631,8 @@ export default {
       figImportSaving: "Guardando {{saved}} de {{total}} marcos",
       figImportFramesSkippedWarning:
         "Se omitieron {{count}} marcos demasiado complejos para importar: {{names}}",
+      figImportLayersSkippedWarning:
+        "Capas fuera de un marco sin importar ({{count}}): {{names}}",
       figUploadImagesSkippedWarning:
         "Skipped embedded images ({{count}}) because browser uploads have a per-image limit.",
       htmlDescription:

@@ -829,6 +829,7 @@ export function renderEditorCanvasArea({
                   editorScreenInspector,
                   editorLayerActions,
                   editorScreenRendering,
+                  editorSourceAndSync,
                   id,
                   design,
                   activeScreenLayoutGridStep,
