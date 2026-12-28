@@ -301,8 +301,8 @@
       "t": "Déplacez une page ou un projet à la fois et **gardez l’original dans Notion jusqu’à ce que vous ayez vérifié la copie**."
     },
     "alt:notion:compat.table.caption": {
-      "h": "f1f08c4787c4",
-      "t": "Les deux applications ont reçu des formats d’exportation Notion différents, alors ne comparez pas directement leurs nombres. Les notes de compatibilité proviennent d’une vérification distincte : nous avons ouvert dix fichiers Markdown publiés dans chaque application."
+      "h": "db4cf0647b0c",
+      "t": "La note reflète l’apparence des pages une fois réimportées dans Notion. Les formats d’export diffèrent, ce qui empêche de comparer directement les chiffres."
     },
     "alt:notion:compat.table.col[0]": {
       "h": "202a8009c56b",

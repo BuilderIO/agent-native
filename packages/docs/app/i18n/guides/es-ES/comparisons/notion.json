@@ -301,8 +301,8 @@
       "t": "Traslada una página o un proyecto cada vez y **conserva el original en Notion hasta comprobar la copia**."
     },
     "alt:notion:compat.table.caption": {
-      "h": "f1f08c4787c4",
-      "t": "Las dos apps recibieron archivos exportados de Notion en formatos distintos, así que no compares sus recuentos directamente. Las notas de compatibilidad proceden de una comprobación aparte: abrir diez archivos Markdown publicados en cada app."
+      "h": "db4cf0647b0c",
+      "t": "La nota refleja el aspecto de las páginas al volver a Notion. Las aplicaciones usaron formatos de exportación distintos, así que las cifras no son directamente comparables."
     },
     "alt:notion:compat.table.col[0]": {
       "h": "202a8009c56b",
