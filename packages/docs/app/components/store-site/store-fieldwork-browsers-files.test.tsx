@@ -287,39 +287,26 @@ it("uses the same hosted inbox for Gmail and Mail and keeps Thunderbird’s sepa
   expect(reviewReport(review).score.performance).toBeCloseTo(90.8428, 4);
 });
 
-it("shows each separate spreadsheet pair with its own scores", () => {
-  for (const [trial, expected] of [
-    [
-      excel.additionalTrials?.find((t) =>
-        t.runs.some((run) => run.app === "Microsoft Excel"),
-      ),
-      [87.9895, 35.8784],
-    ],
-    [
-      excel.additionalTrials?.find(
-        (t) =>
-          t.platform === "mac" &&
-          t.runs.some((run) => run.app === "GenOffice Sheets"),
-      ),
-      [21.477, 84.328],
-    ],
-    // oracle-change: the Univer Sheets and Calc Linux test is no longer on the site.
-  ] as const) {
-    assert(trial);
-    const scores = speedScores(
-      trial.runs.map((run) => run.app),
-      trial,
-    );
-    const view = render(<ApartGrades trial={trial} />);
-    const rows = view.getAllByRole("listitem");
-    expected.forEach((score, index) => {
-      expect(scores[index]?.score).toBeCloseTo(score, 3);
-      expect(rows[index]?.textContent).toContain(
-        String(Number(score.toFixed(1))),
-      );
-    });
-    view.unmount();
-  }
+// oracle-change: One Mac test grades Excel, Calc and GenOffice Sheets, so the GridCraft and GenOffice pair is gone.
+it("grades the three Mac spreadsheet apps together and the Linux pair apart", () => {
+  const { trial } = excel;
+  const linux = excel.additionalTrials?.find((t) => t.platform === "linux");
+  assert(trial && linux);
+  const score = (test: typeof trial) =>
+    speedScores(
+      test.runs.map((run) => run.app),
+      test,
+    ).map((item) => Number(item?.score.toFixed(1)));
+  expect(trial.runs.map((run) => run.app)).toEqual([
+    "Microsoft Excel",
+    "LibreOffice Calc",
+    "GenOffice Sheets",
+  ]);
+  expect(score(trial)).toEqual([79.7, 16.5, 40.7]);
+  const rows = render(<ApartGrades trial={linux} />).getAllByRole("listitem");
+  score(linux).forEach((value, index) =>
+    expect(rows[index]?.textContent).toContain(String(value)),
+  );
 });
 
 // oracle-change: One Chrome 159 session timed all four chat apps, so it replaces the separate draft tests. Saved chats are listed without a grade.

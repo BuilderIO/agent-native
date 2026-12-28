@@ -705,8 +705,8 @@
       "t": "Geteilte Ansichten in Zed."
     },
     "cmp:vs-code:gridIntro": {
-      "h": "9990a312e28a",
-      "t": "**Zed bietet fast alles, was VS Code kann, ohne dessen Code zu übernehmen.** Verzichten müssen Sie auf die Erweiterungen von VS Code, eine nebeneinander angeordnete Ansicht von Merge-Konflikten und die Arbeit im Browser. Notebooks sind nur eingeschränkt verfügbar.\n\nDafür ist Zed besser darin, viele Dateien auf einmal zu bearbeiten. **VS Code (OSS) nutzt denselben Open-Source-Kern wie VS Code.**\n\nLive-Zusammenarbeit, Entwicklungscontainer und Tastenkürzel erfordern lediglich mehr Einrichtung. **Cursor deckt den Großteil derselben Funktionen ab.** Merge-Konflikte, Live-Zusammenarbeit, Portweiterleitung und die Arbeit im Browser werden nur teilweise unterstützt, und der Code ist geschlossen."
+      "h": "02fd9d3b0c9b",
+      "t": "**Zed bietet fast alles, was VS Code kann, ohne dessen Code zu übernehmen.** Verzichten müssen Sie auf die Erweiterungen von VS Code, eine nebeneinander angeordnete Ansicht von Merge-Konflikten und die Arbeit im Browser. Notebooks sind nur eingeschränkt verfügbar.\n\nDafür ist Zed besser darin, viele Dateien auf einmal zu bearbeiten. **VS Code (OSS) nutzt denselben Open-Source-Kern wie VS Code.**\n\nLive-Zusammenarbeit, Entwicklungscontainer und Tastenkürzel erfordern lediglich mehr Einrichtung. **Cursor deckt den Großteil derselben Funktionen ab.** Live-Zusammenarbeit, Portweiterleitung und die Arbeit im Browser werden nur teilweise unterstützt, und der Code ist geschlossen."
     },
     "cmp:vs-code:takeaway": {
       "h": "641daa1c8eb8",
@@ -725,8 +725,8 @@
       "t": "Alle vier bieten die Funktion. In VS Code (OSS) werden Befehle auf dem Rechner ausgeführt, auf dem der Editor läuft."
     },
     "cmp:vs-code:row:debugging.note": {
-      "h": "fa37430017f9",
-      "t": "VS Code, Zed und Cursor bieten Debugger. Open VSX führt den Python-Debugger auf,. In VS Code (OSS) funktioniert Debugging genauso. Sprach-Debugger werden als Erweiterungen installiert."
+      "h": "df465886686d",
+      "t": "VS Code, Zed und Cursor bieten Debugger. Open VSX führt den Python-Debugger auf. In VS Code (OSS) funktioniert Debugging genauso. Sprach-Debugger werden als Erweiterungen installiert."
     },
     "cmp:vs-code:row:vscode-extensions.note": {
       "h": "bc883ba2e196",
@@ -761,8 +761,8 @@
       "t": "In VS Code, VS Code (OSS) und Zed können Sie zwei Dateien auswählen und ihre Unterschiede anzeigen. In Cursor nutzen Sie den integrierten Befehl Compare Active File With…."
     },
     "cmp:vs-code:row:extensions.note": {
-      "h": "decfbe0317ea",
-      "t": "VS Code hat mit Abstand den größten Katalog. VS Code (OSS) und Cursor nutzen den kleineren Katalog Open VSX. Zed hat einen eigenen Katalog."
+      "h": "1280a39c7e3e",
+      "t": "VS Code hat mit Abstand den größten Katalog. VS Code (OSS) und Cursor nutzen den kleineren Katalog Open VSX. Zed hat einen eigenen Katalog. Cursor forderte uns zum Suchen zur Anmeldung auf. Ohne Anmeldung konnten wir Python, Jupyter, Vim, Cline und httpYac über die ID installieren. Live Share und Microsofts C/C++-Erweiterung fand Cursor auf diesem Weg nicht."
     },
     "cmp:vs-code:row:panels.note": {
       "h": "d005645f757f",
@@ -777,24 +777,24 @@
       "t": "In VS Code und Zed können Sie das Modell wechseln. Für Vorschläge in VS Code (OSS) unterstützt die kostenlose Erweiterung Twinny Mistral, DeepSeek und OpenRouter. Auch in Cursor können Sie das Modell wechseln. Für Modelle anderer Unternehmen im Agent von Cursor ist bei neuen Einzeltarifen ein Abo für mindestens $30 monatlich plus nutzungsabhängige Kosten erforderlich. Anbieter können die Nutzung berechnen."
     },
     "cmp:vs-code:row:agents.note": {
-      "h": "6989b0de4338",
-      "t": "VS Code, Zed und Cursor unterstützen Claude Code und Codex. Open VSX führt beide Erweiterungen auf,. VS Code (OSS) installiert sie aus Open VSX statt aus Microsofts Marketplace."
+      "h": "865cd1aafce2",
+      "t": "VS Code, Zed und Cursor unterstützen Claude Code und Codex. Open VSX führt beide Erweiterungen auf. VS Code (OSS) installiert sie aus Open VSX statt aus Microsofts Marketplace."
     },
     "cmp:vs-code:row:parallel.note": {
       "h": "767026dcd7b4",
       "t": "VS Code, Zed und Cursor können mehr als einen Agenten gleichzeitig ausführen. In VS Code (OSS) kommen Agenten aus Erweiterungen, sodass mehrere über diese Erweiterungen laufen können."
     },
     "cmp:vs-code:row:merge.note": {
-      "h": "ba1e31910706",
-      "t": "VS Code und VS Code (OSS) zeigen die beiden Versionen über dem Ergebnis an. Zed markiert den Konflikt in der Datei und lässt Sie eine oder beide Seiten übernehmen. In Cursor können Sie den Agenten bitten, den Konflikt zu lösen."
+      "h": "f7ba1921560a",
+      "t": "VS Code und VS Code (OSS) zeigen beide Versionen über dem Ergebnis. Zed markiert den Konflikt in der Datei und lässt Sie eine der beiden Seiten oder beide übernehmen. In Cursor können Sie eine der beiden Änderungen oder beide direkt in der Datei übernehmen, ohne KI. Mit aktiviertem Git-Merge-Editor zeigte Cursor beide Änderungen nebeneinander über dem bearbeitbaren Ergebnis an."
     },
     "cmp:vs-code:row:notebooks.note": {
       "h": "2a1142ad1eae",
       "t": "VS Code öffnet Jupyter-Notebooks mit einer kostenlosen Erweiterung. VS Code (OSS) enthält einen Editor für Jupyter-Notebook-Dateien. Wir haben nicht geprüft, ob er die Zellen ausführen kann. Zed kann Zellen in einer gewöhnlichen Datei ausführen, bietet aber keinen vollständigen Notebook-Editor. Cursor führt Notebook-Zellen mit der kostenlosen Jupyter-Erweiterung aus."
     },
     "cmp:vs-code:row:web-requests.note": {
-      "h": "57b4d94b7f2f",
-      "t": "Für VS Code gibt es die kostenlose Erweiterung httpYac. Open VSX führt sie ebenfalls auf,, und sie funktioniert in VS Code (OSS) genauso. Zeds Kulala-HTTP-Erweiterung benötigt ein separates Tool. Cursor kann httpYac aus Open VSX verwenden."
+      "h": "df8cd66ea991",
+      "t": "Für VS Code gibt es die kostenlose Erweiterung httpYac. Open VSX führt sie ebenfalls auf, und sie funktioniert in VS Code (OSS) genauso. Zeds Kulala-HTTP-Erweiterung benötigt ein separates Tool. Cursor kann httpYac aus Open VSX verwenden."
     },
     "cmp:vs-code:row:containers.note": {
       "h": "7cad32c94b3c",

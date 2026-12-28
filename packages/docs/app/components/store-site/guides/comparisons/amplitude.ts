@@ -93,7 +93,7 @@ export const amplitude: GuideData = {
         id: "behavioral-cohorts",
         name: "Behavioral cohorts",
         values: ["partial", "verified", "partial"],
-        note: "Amplitude leaves saved behavioral cohorts out of its free plan. Umami lets you save a group who visited a URL or triggered an event in a date range, including on your own server. That is narrower than PostHog’s saved cohorts, which can build a group from several actions.",
+        note: "Amplitude lists saved cohorts as a paid feature, but we saved one in a new free workspace on December 28. Umami lets you save a group who visited a URL or triggered an event in a date range, including on your own server. That is narrower than PostHog’s saved cohorts, which can build a group from several actions.",
         sources: [
           "https://amplitude.com/pricing",
           "https://posthog.com/docs/data/cohorts",

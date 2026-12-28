@@ -725,8 +725,8 @@
       "t": "측정 방식과 모든 실행 결과"
     },
     "orig:google-photos:perf.summary": {
-      "h": "1ea5a00cc6c4",
-      "t": "Google Photos는 사진 24장을 약 1초 반 더 빨리 업로드했습니다. Immich는 앨범 다운로드가 훨씬 빨랐고 시간의 5분의 1도 안 돼서 완료했습니다. 앨범 만들기는 어느 앱에서든 약 3초 걸렸습니다."
+      "h": "96bf9481dadf",
+      "t": "Google Photos가 사진을 약 1.5초 더 빨리 업로드했습니다. 앨범 다운로드는 Immich가 훨씬 빨라 5분의 1도 안 되는 시간에 끝났습니다. 앨범 생성은 두 앱 모두 약 3초가 걸렸습니다."
     },
     "orig:google-photos:perf.scope": {
       "h": "b8109cb57dbc",
@@ -761,8 +761,8 @@
       "t": "작업당 세 번의 쌍으로 이루어진 라운드 · Mac · 2026년 12월 27일"
     },
     "cmp:google-photos:trial.summary": {
-      "h": "1ea5a00cc6c4",
-      "t": "Google Photos는 사진 24장을 약 1초 반 더 빨리 업로드했습니다. Immich는 앨범 다운로드가 훨씬 빨랐고 시간의 5분의 1도 안 돼서 완료했습니다. 앨범 만들기는 어느 앱에서든 약 3초 걸렸습니다."
+      "h": "96bf9481dadf",
+      "t": "Google Photos가 사진을 약 1.5초 더 빨리 업로드했습니다. 앨범 다운로드는 Immich가 훨씬 빨라 5분의 1도 안 되는 시간에 끝났습니다. 앨범 생성은 두 앱 모두 약 3초가 걸렸습니다."
     },
     "cmp:google-photos:trial.method": {
       "h": "bea4385ebfcf",
@@ -789,8 +789,8 @@
       "t": "작업별 3회 중앙값 · Mac · 2026년 12월 27일"
     },
     "cmp:google-photos:add[0].summary": {
-      "h": "38337cce6767",
-      "t": "**Mac에서 300장 추가는 Ente Photos가 조금 더 빨리 끝냈습니다.** 앨범 내려받기와 새 브라우저 로그인은 Immich가 훨씬 빨랐습니다."
+      "h": "90f094f8f5fc",
+      "t": "자체 서버에서는 **사진 추가는 Ente Photos가 약간 더 빨랐지만, 앨범 다운로드는 Immich가 훨씬 더 빨랐습니다.** 새 브라우저에서 로그인하는 속도도 Immich가 더 빨랐습니다."
     }
   }
 }

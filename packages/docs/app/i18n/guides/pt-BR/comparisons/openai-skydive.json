@@ -14,8 +14,8 @@
       "t": "O Skydive é a camada de voz e tela da OpenAI no app de desktop do ChatGPT. Você fala ou digita, e ele clica, digita e navega entre apps enquanto você observa, com desenhos e notas sobrepostos na sua tela. **Em um Mac, o Skydive concluiu todas as nove tentativas em um formulário de pedido de padaria em 27 de dezembro de 2026. O Freefall terminou 8 de 9, o Opensky 6, o LocalDive 3 e o DeskDive 0.** Pedimos a cada um que selecionasse um pedido, marcasse uma caixa e salvasse uma nota de entrega três vezes. Contamos uma tarefa apenas se o app fizesse exatamente o que pedimos e a nota salva sobrevivesse a um recarregamento.\n\n**Nos nossos testes de 26 de dezembro de 2026 em máquinas Linux alugadas com modelos locais, nenhuma das quatro opções gratuitas abaixo alterou corretamente a célula solicitada em uma planilha inventada.** O único sucesso visível do DeskDive foi um destaque na célula, o que é uma orientação, não uma edição.\n\nA OpenAI limita por plano e por semana: cerca de 5 horas por semana no Pro 100, 10 no Pro 200 e 25 no Pro 500 na velocidade padrão, tiradas do mesmo conjunto do ChatGPT e do Codex. **Se esse conjunto é o problema, a resposta é como cada opção gratuita gasta o seu próprio tempo de modelo, não uma cota mais longa.**"
     },
     "alt:openai-skydive:orig.intro": {
-      "h": "75abf65d9ade",
-      "t": "O Skydive é o modo de uso do computador do ChatGPT para Mac e Windows. Você descreve uma tarefa por voz ou texto e observa ela acontecer na sua tela."
+      "h": "c4d73b391bce",
+      "t": "O Skydive é o modo de uso do computador do ChatGPT para Mac e Windows. Você descreve uma tarefa por voz ou texto e observa ela acontecer na sua tela. Os agentes que deixarão de funcionar em 4 de janeiro de 2027 são do skydive.com, um produto diferente do Skydive da OpenAI."
     },
     "alt:openai-skydive:orig.rev.intro": {
       "h": "f75f1c538289",

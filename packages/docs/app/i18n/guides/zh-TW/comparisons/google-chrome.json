@@ -400,6 +400,14 @@
       "h": "3c3827938b0b",
       "t": "**Firefox 會封鎖追蹤器，但你可能仍會看到廣告。**Mozilla 建議使用擴充功能來阻擋廣告。"
     },
+    "alt:google-chrome:app:firefox.rev.q[0].text": {
+      "h": "4a7371192a9f",
+      "t": "幾年前我改用裝了 uBlock Origin 的 Firefox，再也不會換回 Google Chrome 了。"
+    },
+    "alt:google-chrome:app:firefox.rev.q[0].source": {
+      "h": "b315357fca76",
+      "t": "Bluesky, 2026-02-23"
+    },
     "alt:google-chrome:app:firefox.rev.qa[0].q": {
       "h": "884463e04029",
       "t": "Firefox 如何在裝置間同步？"

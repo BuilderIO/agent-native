@@ -565,8 +565,8 @@
       "t": "一个实时房间里并排的两个未登录 Excalidraw 窗口中，访客画出一个 Guest idea 框，它实时出现在主机的画布上，然后 Undo 在两个屏幕上都将其移除"
     },
     "rev:excalidraw:perf": {
-      "h": "cf36ad66f438",
-      "t": "Excalidraw 重新打开我们那块有 1,600 张便利贴的白板只用了四分之一秒。Miro 则用了三秒多。Excalidraw 将白板保存在浏览器中，而 Miro 是通过网络加载的。"
+      "h": "ce34a9f90f87",
+      "t": "Excalidraw 从浏览器几乎瞬间重新打开了一个拥挤的画板。Miro 通过互联网加载它，花了三秒多一点。较小的画板感觉起来可能要接近得多。"
     },
     "rev:excalidraw:story:arrows-stay-attached.clip.alt": {
       "h": "7b1af0df49ff",

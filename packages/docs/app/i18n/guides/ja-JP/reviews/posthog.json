@@ -357,8 +357,8 @@
       "t": "Hacker News、2023年"
     },
     "rev:posthog:note:behavioral-cohorts": {
-      "h": "6037a0223dde",
-      "t": "Amplitude の無料プランでは、保存済みの行動コホートを利用できません。Plus では 20 個まで使えます。"
+      "h": "b2e365438600",
+      "t": "Amplitude の料金表ではコホートの保存は有料ですが、12月28日に新しい無料ワークスペースで1件保存できました。"
     },
     "rev:posthog:note:error-tracking": {
       "h": "7345e9c30be6",

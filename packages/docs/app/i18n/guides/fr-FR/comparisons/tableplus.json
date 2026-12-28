@@ -669,8 +669,8 @@
       "t": "**Passez à DBeaver si les deux onglets gratuits de TablePlus ne vous suffisent plus** et que vous souhaitez davantage de possibilités, notamment des plans de requête PostgreSQL visuels.\n\n**Passez à DbGate si vous voulez MongoDB, Redis et un diagramme gratuit dans une seule application**, et que vous n’avez pas besoin de l’application iPhone ni de tableaux de bord actualisés en direct.\n\n**Restez sur TablePlus si vous l’avez déjà payé et qu’il vous convient**, ou si vous utilisez son application iPhone ou ses tableaux de bord actualisés en direct."
     },
     "cmp:tableplus:method": {
-      "h": "89f6bc1702d4",
-      "t": "Chaque fonctionnalité disponible uniquement dans une édition payante de DBeaver rapporte un demi-point à DBeaver Community. Les informations non testées sur les fonctionnalités, les prix, les licences et les bases de données prises en charge proviennent de la documentation de chaque application, de ses pages tarifaires et de son code source public, notamment DbGate 7.4.0."
+      "h": "5d64b92e22fc",
+      "t": "Les fonctionnalités qui exigent une édition payante distincte ne rapportent aucun point. DBeaver Community obtient un demi-point pour la comparaison de données parce que le mod Compare results ne vérifie que les lignes chargées dans deux résultats ouverts. Les informations non testées sur les fonctionnalités, les tarifs, les licences et les bases de données prises en charge proviennent de la documentation, des pages tarifaires et du code source public de chaque application (y compris DbGate 7.4.0)."
     },
     "cmp:tableplus:row:browse-tables.note": {
       "h": "8d953380e58f",

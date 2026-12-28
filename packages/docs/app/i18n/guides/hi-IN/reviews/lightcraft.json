@@ -117,8 +117,8 @@
       "t": "LightCraft की फ़ोटो ग्रिड में स्नैपड्रैगन, Matterhorn और समुद्र किनारे का लाइटहाउस दिखता है। Matterhorn की तस्वीर नीचे छोटी फ़ोटो की पट्टी के ऊपर बड़ी खुलती है, फिर ग्रिड वापस आ जाती है।"
     },
     "rev:lightcraft:perf": {
-      "h": "702d4b968317",
-      "t": "**Lightroom Classic ने 20 रॉ तस्वीरों को darktable के लगभग आधे समय में एक्सपोर्ट किया।** RawTherapee में काफ़ी ज़्यादा समय लगता है, और LightCraft में उसके निर्माताओं के अपने release में न मौजूद crash fix के साथ भी कई मिनट लग सकते हैं।\n\nनया folder खोलने के लिए darktable और RawTherapee लगभग तुरंत लगते हैं, और darktable किसी batch को सबसे तेज़ चमकाता है।"
+      "h": "d925cef13833",
+      "t": "हमारे परीक्षणों में **Lightroom Classic ने RAW फ़ोटो को darktable से लगभग दोगुनी रफ़्तार से एक्सपोर्ट किया।** RawTherapee में काफ़ी ज़्यादा समय लगता है, और LightCraft में उसके निर्माताओं के अपने release में न मौजूद crash fix के साथ भी कई मिनट लग सकते हैं।\n\nनया folder खोलने के लिए darktable और RawTherapee लगभग तुरंत लगते हैं, और darktable किसी batch को सबसे तेज़ चमकाता है।"
     },
     "rev:lightcraft:method[0][0]": {
       "h": "c013dbbc61ce",

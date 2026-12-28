@@ -356,6 +356,14 @@
       "h": "1a76160646cb",
       "t": "Hacker News、2024 年"
     },
+    "rev:univer:rep:fb[0].q[1].text": {
+      "h": "586c52181a65",
+      "t": "数式は機能し、ライセンス上の問題もありません。"
+    },
+    "rev:univer:rep:fb[0].q[1].source": {
+      "h": "52e0fd04d233",
+      "t": "DroidKernel、2026年（Univer OSS、React StrictMode 無効）"
+    },
     "rev:univer:note:excel-macros": {
       "h": "637c6df8bc7b",
       "t": "Univer Sheets では Excel マクロを実行できません。開発者は独自のコードで自動化できます。"

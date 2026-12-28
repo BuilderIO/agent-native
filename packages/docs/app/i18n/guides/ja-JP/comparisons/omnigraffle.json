@@ -65,12 +65,12 @@
       "t": "Hacker News、2022年"
     },
     "alt:omnigraffle:orig.rev.q[1].text": {
-      "h": "47b2c436556d",
-      "t": "Draw.io もいいですが、Omni には特別な洗練さがありました。"
+      "h": "666d816bbb7c",
+      "t": "研究論文に使う図を、簡単なものから複雑なものまで、OmniGraffle でたくさん作っています。"
     },
     "alt:omnigraffle:orig.rev.q[1].source": {
-      "h": "e8a31ec03d5c",
-      "t": "Hacker News、2021年"
+      "h": "14de70a38462",
+      "t": "TidBITS Talk, 2025-12-16"
     },
     "alt:omnigraffle:orig.rev.q[2].text": {
       "h": "0939daaaf1b8",
@@ -777,8 +777,8 @@
       "t": "Mac での OmniGraffle と Excalidraw"
     },
     "cmp:omnigraffle:add[1].summary": {
-      "h": "99d2803fbad7",
-      "t": "Excalidraw は図形 2,400 個の図面を 1 秒未満で開きました。OmniGraffle はウィンドウを表示するだけでも約 10 秒近くかかりました。図形 10,000 個を複製することと削除することは、OmniGraffle ではどちらも 10 秒以上かかり、Excalidraw では 1 秒未満でした。"
+      "h": "78cabac6fa33",
+      "t": "**Excalidraw は複雑な図を1秒未満で開きました。OmniGraffle はウィンドウを表示するだけでほぼ10秒かかりました。** 同じ Mac で、大量の図形のグループを複製することと削除することのそれぞれに、OmniGraffle では10秒以上、Excalidraw では1秒未満かかりました。"
     },
     "cmp:omnigraffle:add[1].method": {
       "h": "1a68b0283caa",

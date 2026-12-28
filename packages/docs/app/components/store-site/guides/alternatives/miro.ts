@@ -81,9 +81,10 @@ export const miroAlternatives: AlternativesGuide = {
         },
         {
           kind: "bad",
-          text: "I can never find what others have drawn nearly as quickly as I can find test in a 1D document.",
-          source: "Hacker News, 2023",
-          url: "https://news.ycombinator.com/item?id=34761577",
+          emphasis: "buggier and less intuitive",
+          text: "I hate to say it, but after a long time away from #Miro using #Figjam I find Miro buggier and less intuitive",
+          source: "Mastodon, 2026-10-16",
+          url: "https://mastodon.social/@edeverett/117450725855461547",
         },
         {
           kind: "bad",

@@ -505,8 +505,8 @@
       "t": "Hacker News, 2025"
     },
     "rev:immich:perf": {
-      "h": "1ea5a00cc6c4",
-      "t": "Google Photos lud 24 Fotos etwa anderthalb Sekunden früher hoch. Immich war beim Herunterladen des Albums viel schneller und beendete es in weniger als einem Fünftel der Zeit. Das Erstellen eines Albums dauerte in beiden Apps etwa drei Sekunden."
+      "h": "96bf9481dadf",
+      "t": "Google Photos lud die Fotos etwa anderthalb Sekunden schneller hoch. Immich lud das Album deutlich schneller herunter und war in weniger als einem Fünftel der Zeit fertig. Ein Album zu erstellen dauerte in beiden Apps etwa drei Sekunden."
     },
     "rev:immich:slides[3].alt": {
       "h": "eff54c48bc1d",

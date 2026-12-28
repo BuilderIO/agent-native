@@ -461,8 +461,8 @@
       "t": "Amplitude appelle cela Journeys. Le plan gratuit de PostHog a des parcours basiques. Les fonctionnalités avancées de parcours, comme le regroupement de pages similaires, exigent le plan payant. Umami montre les principaux parcours en 3 à 7 étapes que vous choisissez d'abord."
     },
     "cmp:amplitude:row:behavioral-cohorts.note": {
-      "h": "9ad26f60c8a1",
-      "t": "Amplitude laisse les cohortes comportementales enregistrées hors de son plan gratuit. Umami vous permet d'enregistrer un groupe qui a visité une URL ou déclenché un événement dans une plage de dates, y compris sur votre propre serveur. C'est plus étroit que les cohortes enregistrées de PostHog, qui peuvent construire un groupe à partir de plusieurs actions."
+      "h": "db9c9fc27194",
+      "t": "Selon Amplitude, enregistrer des cohortes nécessite un abonnement payant. Le 28 décembre, nous avons pu en enregistrer une dans un nouvel espace gratuit. Umami vous permet d'enregistrer un groupe qui a visité une URL ou déclenché un événement dans une plage de dates, y compris sur votre propre serveur. C'est plus étroit que les cohortes enregistrées de PostHog, qui peuvent construire un groupe à partir de plusieurs actions."
     },
     "cmp:amplitude:row:session-replay.note": {
       "h": "47c4683538cf",

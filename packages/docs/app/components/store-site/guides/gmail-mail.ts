@@ -1,7 +1,7 @@
 import type { Trial } from "../store-fieldwork";
 
 const summary =
-  "Gmail still showed the inbox first, by about half a second. The gap used to be much wider. Our December 27 fix cut the wait for the first ten rows in Agent-Native Mail from nearly 18 seconds to about a second and a half. Both apps opened a 44-message conversation in about two seconds.";
+  "**Gmail showed the inbox about half a second sooner.** Both apps opened a long conversation from a direct link in about two seconds. A December 27 fix cut the wait for the first messages in Agent-Native Mail’s inbox from nearly 18 seconds to about a second and a half.";
 export const mailPerformance = {
   summary,
   scope: "Median of five rounds per job · Mac · December 27, 2026",

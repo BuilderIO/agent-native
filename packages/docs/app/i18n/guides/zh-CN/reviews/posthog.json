@@ -357,8 +357,8 @@
       "t": "Hacker News，2023"
     },
     "rev:posthog:note:behavioral-cohorts": {
-      "h": "6037a0223dde",
-      "t": "Amplitude 的免费方案不包含已保存的行为群组。Plus 包含 20 个。"
+      "h": "b2e365438600",
+      "t": "Amplitude 的价目表将保存用户群组列为付费功能，但我们在 12 月 28 日用新建的免费工作区成功保存了一个群组。"
     },
     "rev:posthog:note:error-tracking": {
       "h": "7345e9c30be6",

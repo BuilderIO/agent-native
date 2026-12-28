@@ -505,8 +505,8 @@
       "t": "Hacker News, 2025"
     },
     "rev:immich:perf": {
-      "h": "1ea5a00cc6c4",
-      "t": "Google Photos는 사진 24장을 약 1.5초 더 빨리 업로드했습니다. Immich는 앨범 내려받기가 훨씬 빨라 시간의 5분의 1 미만에 마쳤습니다. 앨범 만들기는 두 앱 모두 약 3초가 걸렸습니다."
+      "h": "96bf9481dadf",
+      "t": "Google Photos가 사진을 약 1.5초 더 빨리 업로드했습니다. 앨범 다운로드는 Immich가 훨씬 빨라 5분의 1도 안 되는 시간에 끝났습니다. 앨범 생성은 두 앱 모두 약 3초가 걸렸습니다."
     },
     "rev:immich:slides[3].alt": {
       "h": "eff54c48bc1d",

@@ -67,7 +67,7 @@ export const cursor: GuideData = {
         id: "debugging",
         name: "Debugging",
         values: ["verified", "verified", "verified"],
-        note: "Cursor and Zed have debuggers. Open VSX lists the Python debugger,. In VS Code (OSS), debugging works the same way, with language debuggers installed as extensions.",
+        note: "Cursor and Zed have debuggers. Open VSX lists the Python debugger. In VS Code (OSS), debugging works the same way, with language debuggers installed as extensions.",
         sources: [
           "https://docs.grok.com/build/agents-window/guides/python",
           "https://open-vsx.org/extension/ms-python/debugpy",
@@ -166,9 +166,9 @@ export const cursor: GuideData = {
         id: "extensions",
         name: "Extension catalog",
         values: ["verified", "verified", "verified"],
-        note: "Cursor and VS Code (OSS) use Open VSX, which is much bigger. Zed has a catalog of its own.",
+        note: "Cursor and VS Code (OSS) use Open VSX, which is much bigger. Zed has a catalog of its own. Cursor asked us to sign in to search. We could install Python, Jupyter, Vim, Cline and httpYac by ID while signed out. Cursor couldn’t find Live Share or Microsoft’s C/C++ extension that way.",
         sources: [
-          "https://docs.grok.com/build/agents-window/help/customization/extensions",
+          "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/vs-code-cursor/README.md#merge-conflicts-and-extensions",
           "https://coder.com/docs/code-server/FAQ",
           "https://zed.dev/docs/extensions",
         ],
@@ -232,7 +232,7 @@ export const cursor: GuideData = {
         id: "agents",
         name: "Bring your own coding agent",
         values: ["verified", "verified", "verified"],
-        note: "Cursor and Zed support Claude Code and Codex. Open VSX lists both extensions,. VS Code (OSS) installs them from Open VSX instead of Microsoft’s Marketplace.",
+        note: "Cursor and Zed support Claude Code and Codex. Open VSX lists both extensions. VS Code (OSS) installs them from Open VSX instead of Microsoft’s Marketplace.",
         sources: [
           "https://code.claude.com/docs/en/vs-code",
           "https://open-vsx.org/extension/Anthropic/claude-code",
@@ -253,10 +253,10 @@ export const cursor: GuideData = {
       {
         id: "merge",
         name: "Resolving merge conflicts",
-        values: ["partial", "verified", "partial"],
-        note: "In Cursor, you can ask the agent to resolve one conflict or all of them in a file. Its documentation doesn’t mention a side-by-side view. VS Code (OSS) shows the two versions above the result. Zed lets you take either side or both.",
+        values: ["verified", "verified", "partial"],
+        note: "In Cursor, you can keep either change or both right in the file, without AI. With the Git merge editor enabled, Cursor showed both changes side by side above the editable result. VS Code (OSS) shows the two versions above the result. Zed lets you take either side or both.",
         sources: [
-          "https://docs.grok.com/build/agents-window/help/integrations/git",
+          "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/vs-code-cursor/README.md#merge-conflicts-and-extensions",
           "https://github.com/microsoft/vscode/blob/c1c08d4bc39acf595a956a93846b9cd257d466af/src/vs/workbench/contrib/mergeEditor/browser/view/mergeEditor.ts#L112-L132",
           "https://zed.dev/docs/git",
         ],
@@ -276,7 +276,7 @@ export const cursor: GuideData = {
         id: "web-requests",
         name: "Send web requests from a file",
         values: ["verified", "verified", "partial"],
-        note: "Cursor has the free httpYac extension. Open VSX lists it too,, and it works in VS Code (OSS) the same way. Zed’s Kulala HTTP extension needs a separate tool.",
+        note: "Cursor has the free httpYac extension. Open VSX lists it too, and it works in VS Code (OSS) the same way. Zed’s Kulala HTTP extension needs a separate tool.",
         sources: [
           "https://open-vsx.org/extension/anweber/vscode-httpyac",
           "https://open-vsx.org/extension/anweber/vscode-httpyac",

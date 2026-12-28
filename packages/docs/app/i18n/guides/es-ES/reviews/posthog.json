@@ -357,8 +357,8 @@
       "t": "Hacker News, 2023"
     },
     "rev:posthog:note:behavioral-cohorts": {
-      "h": "6037a0223dde",
-      "t": "Amplitude no incluye las cohortes de comportamiento guardadas en su plan gratis. El plan Plus incluye 20."
+      "h": "b2e365438600",
+      "t": "Amplitude indica que guardar cohortes es de pago, pero el 28 de diciembre guardamos una en un espacio de trabajo gratuito nuevo."
     },
     "rev:posthog:note:error-tracking": {
       "h": "7345e9c30be6",

@@ -117,8 +117,8 @@
       "t": "LightCraft の写真グリッドに、キンギョソウ、マッターホルン、海岸の灯台が表示されています。マッターホルンを開くと、下に小さな写真が並び、写真が大きく表示されます。その後、グリッドに戻ります。"
     },
     "rev:lightcraft:perf": {
-      "h": "702d4b968317",
-      "t": "**仕上がった撮影データを書き出すのが最も速いのはLightroom Classicで、darktableが僅差で続きます。** RawTherapeeは明らかに時間がかかり、LightCraftは開発元公式リリースにないクラッシュ修正を入れても数分かかることがあります。\n\n新しいフォルダを開く処理はdarktableとRawTherapeeがほぼ瞬時に感じられ、バッチの明るさ調整が最も速いのはdarktableです。"
+      "h": "d925cef13833",
+      "t": "私たちのテストでは、**Lightroom Classic は darktable の約2倍の速さで RAW 写真を書き出せました。** RawTherapeeは明らかに時間がかかり、LightCraftは開発元公式リリースにないクラッシュ修正を入れても数分かかることがあります。\n\n新しいフォルダを開く処理はdarktableとRawTherapeeがほぼ瞬時に感じられ、バッチの明るさ調整が最も速いのはdarktableです。"
     },
     "rev:lightcraft:method[0][0]": {
       "h": "c013dbbc61ce",

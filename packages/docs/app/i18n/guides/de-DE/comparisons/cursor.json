@@ -408,6 +408,10 @@
       "h": "73285fd54fb9",
       "t": "Zed hat einen eigenen Katalog, und Erweiterungen können keine benutzerdefinierten Panels hinzufügen. Daher **lassen sich manche VS-Code-Erweiterungen überhaupt nicht für Zed nachbilden**."
     },
+    "orig:cursor:win.alt": {
+      "h": "c3ff6df73305",
+      "t": "Cursor zeigt JavaScript für einen Warenkorb neben den Projektdateien"
+    },
     "orig:cursor:plans": {
       "h": "40f902672f8b",
       "t": "Cursor hat einen kostenlosen Tarif mit Einschränkungen. Bei neuen Einzeltarifen kosten Cloud-Agenten mit Premium ab $30 pro Monat. Drittanbieter-Modelle in Cursors Agent kosten extra. Stand: Dezember 2026."
@@ -529,7 +533,7 @@
       "t": "Sie können Änderungen prüfen und committen, ohne einen der drei zu verlassen."
     },
     "cmp:cursor:row:debugging.note": {
-      "h": "d2eab1c5d759",
+      "h": "87a0d9a00ca4",
       "t": "Cursor und Zed haben Debugger. Open VSX führt den Python-Debugger auf. In VS Code (OSS) funktioniert das Debugging genauso: Sprach-Debugger werden als Erweiterungen installiert."
     },
     "cmp:cursor:row:vscode-extensions.note": {
@@ -565,8 +569,8 @@
       "t": "In Cursor und Zed können Sie Fragen zum Code stellen, ohne eine Datei anzugeben. Der Agent durchsucht das Projekt für Sie. In VS Code (OSS) übernimmt diese Suche eine Agent-Erweiterung."
     },
     "cmp:cursor:row:extensions.note": {
-      "h": "7de3a0ff67b2",
-      "t": "Cursor und VS Code (OSS) nutzen Open VSX, das viel größer ist. Zed hat einen eigenen Katalog."
+      "h": "8e7673ad219a",
+      "t": "Cursor und VS Code (OSS) nutzen Open VSX, das viel größer ist. Zed hat einen eigenen Katalog. Cursor forderte uns zum Suchen zur Anmeldung auf. Ohne Anmeldung konnten wir Python, Jupyter, Vim, Cline und httpYac über die ID installieren. Live Share und Microsofts C/C++-Erweiterung fand Cursor auf diesem Weg nicht."
     },
     "cmp:cursor:row:panels.note": {
       "h": "6086cfadf3d9",
@@ -589,7 +593,7 @@
       "t": "Cursor und Zed unterstützen MCP. Damit erhält ein Agent Zugriff auf Tools wie eine Datenbank oder ein Ticket-System. VS Code (OSS) liest ebenfalls MCP-Server-Einstellungen, und Agenten greifen über eine Erweiterung darauf zu."
     },
     "cmp:cursor:row:agents.note": {
-      "h": "46594bba7650",
+      "h": "dca8cebe2a9a",
       "t": "Cursor und Zed unterstützen Claude Code und Codex. Open VSX führt beide Erweiterungen auf. VS Code (OSS) installiert sie von Open VSX statt aus dem Marketplace von Microsoft."
     },
     "cmp:cursor:row:parallel.note": {
@@ -597,15 +601,15 @@
       "t": "Cursor und Zed können mehrere Agenten gleichzeitig ausführen. In VS Code (OSS) kommen Agenten aus Erweiterungen, sodass dort mehrere Agenten über diese Erweiterungen laufen können."
     },
     "cmp:cursor:row:merge.note": {
-      "h": "af4d3ab329e0",
-      "t": "In Cursor können Sie den Agenten bitten, einen oder alle Konflikte in einer Datei zu lösen. Die Dokumentation erwähnt keine nebeneinander angezeigte Ansicht. VS Code (OSS) zeigt die beiden Versionen über dem Ergebnis an. In Zed können Sie eine Seite oder beide übernehmen."
+      "h": "0bef89135d84",
+      "t": "In Cursor können Sie eine der beiden Änderungen oder beide direkt in der Datei übernehmen, ohne KI. Mit aktiviertem Git-Merge-Editor zeigte Cursor beide Änderungen nebeneinander über dem bearbeitbaren Ergebnis an. VS Code (OSS) zeigt beide Versionen über dem Ergebnis. Mit Zed können Sie eine der beiden Seiten oder beide übernehmen."
     },
     "cmp:cursor:row:notebooks.note": {
       "h": "b2c673fb608e",
       "t": "Cursor öffnet Jupyter-Notebooks mit einer kostenlosen Erweiterung. VS Code (OSS) enthält einen Editor für Jupyter-Notebook-Dateien. Wir haben nicht geprüft, ob sich damit Zellen ausführen lassen. Zed kann Zellen in einer gewöhnlichen Datei ausführen, hat aber keinen vollständigen Notebook-Editor."
     },
     "cmp:cursor:row:web-requests.note": {
-      "h": "d29794cee235",
+      "h": "7697f529847d",
       "t": "Cursor bietet die kostenlose Erweiterung httpYac. Open VSX führt sie ebenfalls auf, und in VS Code (OSS) funktioniert sie genauso. Für die HTTP-Erweiterung Kulala von Zed ist ein separates Tool erforderlich."
     },
     "cmp:cursor:row:containers.note": {

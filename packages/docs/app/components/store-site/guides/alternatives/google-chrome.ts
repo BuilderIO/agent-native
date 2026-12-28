@@ -343,6 +343,15 @@ export const googleChromeAlternatives: AlternativesGuide = {
           "**Chrome extensions do not carry over.** Firefox uses its own add-ons, so look for a Firefox version of each extension you rely on.",
           "**Firefox blocks trackers, but you may still see ads.** Mozilla recommends an extension to block ads.",
         ],
+        quotes: [
+          {
+            kind: "good",
+            emphasis: "uBlock Origin",
+            text: "I switched over to Firefox with uBlock Origin a couple years ago and I will never go back to Google Chrome.",
+            source: "Bluesky, 2026-02-23",
+            url: "https://bsky.app/profile/hammerhead179.bsky.social/post/3mfkjrkfkns2n",
+          },
+        ],
         questions: [
           {
             q: "How does Firefox sync between devices?",

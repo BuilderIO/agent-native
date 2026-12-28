@@ -400,6 +400,14 @@
       "h": "3c3827938b0b",
       "t": "**Firefox はトラッカーをブロックしますが、広告がまだ見える場合があります。** Mozilla は広告をブロックする拡張機能を勧めています。"
     },
+    "alt:google-chrome:app:firefox.rev.q[0].text": {
+      "h": "4a7371192a9f",
+      "t": "数年前に uBlock Origin を入れた Firefox に乗り換えました。もう Google Chrome に戻ることはありません。"
+    },
+    "alt:google-chrome:app:firefox.rev.q[0].source": {
+      "h": "b315357fca76",
+      "t": "Bluesky, 2026-02-23"
+    },
     "alt:google-chrome:app:firefox.rev.qa[0].q": {
       "h": "884463e04029",
       "t": "Firefox はデバイス間でどのように同期しますか？"

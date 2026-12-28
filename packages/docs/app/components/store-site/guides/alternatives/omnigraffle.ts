@@ -53,10 +53,10 @@ export const omnigraffleAlternatives: AlternativesGuide = {
         },
         {
           kind: "good",
-          emphasis: "a special kind of polished",
-          text: "Draw.io is good, but Omni was a special kind of polished.",
-          source: "Hacker News, 2021",
-          url: "https://news.ycombinator.com/item?id=26493855",
+          emphasis: "diagrams for research articles",
+          text: "I do a lot of diagrams for research articles in OmniGraffle, both simple and complex.",
+          source: "TidBITS Talk, 2025-12-16",
+          url: "https://talk.tidbits.com/t/what-is-freeform-and-does-anyone-use-it/32508/4",
         },
         {
           kind: "bad",

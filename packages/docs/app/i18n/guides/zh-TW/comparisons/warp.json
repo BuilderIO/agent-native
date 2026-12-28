@@ -505,8 +505,8 @@
       "t": "Ghostty 靠僅 Mac 的「建議指令」模組得到這項。用你自己的 AI 金鑰與同意，iTerm2 的 Composer 能把「找大檔案」這樣的白話英文請求變成建議指令。預設關閉。"
     },
     "cmp:warp:row:command-palette.note": {
-      "h": "88facda12368",
-      "t": "Warp 與 Ghostty 有指令面板。iTerm2 的「快速開啟」（Cmd+Shift+O）搜尋工作階段、分頁與主機，以 / 開頭的查詢會給各種指令的快捷鍵。那不是每個動作的搜尋。"
+      "h": "b3d7b64db065",
+      "t": "Warp 和 Ghostty 都有命令面板。在 iTerm2 的 Open Quickly（Cmd+Shift+O）中，不加斜線直接輸入 split 或 find 就能找到選單命令。我們可以執行 Show Composer，但還沒有逐一檢查所有操作。"
     },
     "cmp:warp:row:finish-alerts.note": {
       "h": "71b455f3ef5d",

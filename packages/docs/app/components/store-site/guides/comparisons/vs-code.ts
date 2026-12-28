@@ -35,7 +35,7 @@ export const vsCode: GuideData = {
         id: "debugging",
         name: "Debugging",
         values: ["verified", "verified", "verified", "verified"],
-        note: "VS Code, Zed and Cursor have debuggers. Open VSX lists the Python debugger,. In VS Code (OSS), debugging works the same way, with language debuggers installed as extensions.",
+        note: "VS Code, Zed and Cursor have debuggers. Open VSX lists the Python debugger. In VS Code (OSS), debugging works the same way, with language debuggers installed as extensions.",
         sources: [
           "https://code.visualstudio.com/docs/debugtest/debugging",
           "https://open-vsx.org/extension/ms-python/debugpy",
@@ -143,12 +143,12 @@ export const vsCode: GuideData = {
         id: "extensions",
         name: "Extension catalog",
         values: ["verified", "verified", "verified", "verified"],
-        note: "VS Code has by far the biggest catalog. VS Code (OSS) uses a smaller one called Open VSX, as does Cursor. Zed has a catalog of its own.",
+        note: "VS Code has by far the biggest catalog. VS Code (OSS) uses a smaller one called Open VSX, as does Cursor. Zed has a catalog of its own. Cursor asked us to sign in to search. We could install Python, Jupyter, Vim, Cline and httpYac by ID while signed out. Cursor couldn’t find Live Share or Microsoft’s C/C++ extension that way.",
         sources: [
           "https://code.visualstudio.com/docs/configure/extensions/extension-marketplace",
           "https://coder.com/docs/code-server/FAQ",
           "https://zed.dev/docs/extensions",
-          "https://docs.grok.com/build/agents-window/help/customization/extensions",
+          "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/vs-code-cursor/README.md#merge-conflicts-and-extensions",
         ],
       },
       {
@@ -191,7 +191,7 @@ export const vsCode: GuideData = {
         id: "agents",
         name: "Bring your own coding agent",
         values: ["verified", "verified", "verified", "verified"],
-        note: "VS Code, Zed and Cursor support Claude Code and Codex. Open VSX lists both extensions,. VS Code (OSS) installs them from Open VSX instead of Microsoft’s Marketplace.",
+        note: "VS Code, Zed and Cursor support Claude Code and Codex. Open VSX lists both extensions. VS Code (OSS) installs them from Open VSX instead of Microsoft’s Marketplace.",
         sources: [
           "https://code.visualstudio.com/docs/agents/run/agent-harnesses",
           "https://open-vsx.org/extension/Anthropic/claude-code",
@@ -214,13 +214,13 @@ export const vsCode: GuideData = {
       {
         id: "merge",
         name: "Resolving merge conflicts",
-        values: ["verified", "verified", "partial", "partial"],
-        note: "VS Code and VS Code (OSS) show the two versions above the result. Zed marks the conflict in the file and lets you take either side or both. In Cursor, you can ask the agent to resolve them.",
+        values: ["verified", "verified", "partial", "verified"],
+        note: "VS Code and VS Code (OSS) show the two versions above the result. Zed marks the conflict in the file and lets you take either side or both. In Cursor, you can keep either change or both right in the file, without AI. With the Git merge editor enabled, Cursor showed both changes side by side above the editable result.",
         sources: [
           "https://code.visualstudio.com/docs/sourcecontrol/merge-conflicts",
           "https://github.com/microsoft/vscode/blob/c1c08d4bc39acf595a956a93846b9cd257d466af/src/vs/workbench/contrib/mergeEditor/browser/view/mergeEditor.ts#L112-L132",
           "https://zed.dev/docs/git",
-          "https://docs.grok.com/build/agents-window/help/integrations/git",
+          "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/vs-code-cursor/README.md#merge-conflicts-and-extensions",
         ],
       },
       {
@@ -239,7 +239,7 @@ export const vsCode: GuideData = {
         id: "web-requests",
         name: "Send web requests from a file",
         values: ["verified", "verified", "partial", "verified"],
-        note: "VS Code has the free httpYac extension. Open VSX lists it too,, and it works in VS Code (OSS) the same way. Zed’s Kulala HTTP extension needs a separate tool. Cursor can use httpYac from Open VSX.",
+        note: "VS Code has the free httpYac extension. Open VSX lists it too, and it works in VS Code (OSS) the same way. Zed’s Kulala HTTP extension needs a separate tool. Cursor can use httpYac from Open VSX.",
         sources: [
           "https://marketplace.visualstudio.com/items?itemName=anweber.vscode-httpyac",
           "https://open-vsx.org/extension/anweber/vscode-httpyac",
@@ -358,7 +358,7 @@ export const vsCode: GuideData = {
     ],
   },
   gridIntro:
-    "**Zed covers most of what VS Code does without borrowing its code.** What you give up is VS Code’s extensions, a side-by-side view of merge conflicts and working in a browser, and notebooks are limited.\n\nIn return, it’s better at editing many files at once. **VS Code (OSS) shares VS Code’s open-source core.**\n\nLive collaboration, dev containers and shortcuts just take more setup. **Cursor covers most of the same list.** Merge conflicts, live collaboration, port forwarding and working in a browser are only partly covered, and its code is closed.",
+    "**Zed covers most of what VS Code does without borrowing its code.** What you give up is VS Code’s extensions, a side-by-side view of merge conflicts and working in a browser, and notebooks are limited.\n\nIn return, it’s better at editing many files at once. **VS Code (OSS) shares VS Code’s open-source core.**\n\nLive collaboration, dev containers and shortcuts just take more setup. **Cursor covers most of the same list.** Live collaboration, port forwarding and working in a browser are only partly covered, and its code is closed.",
   feedback: [
     {
       name: "VS Code",

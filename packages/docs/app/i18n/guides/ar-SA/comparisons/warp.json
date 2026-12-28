@@ -505,8 +505,8 @@
       "t": "يحصل Ghostty على هذا من تعديل Suggest commands، على Mac فقط. بمفتاح ذكاء اصطناعي خاص بك وموافقة، يستطيع Composer في iTerm2 تحويل طلب إنجليزية بسيطة مثل \"اعثر على ملفات كبيرة\" إلى أمر مقترح. إنه متوقف افتراضيًا."
     },
     "cmp:warp:row:command-palette.note": {
-      "h": "88facda12368",
-      "t": "لدى Warp وGhostty لوحة أوامر. يبحث Open Quickly في iTerm2 (Cmd+Shift+O) في الجلسات وعلامات التبويب والمضيفين، واستعلام يبدأ بـ / يعطي اختصارات لأوامر متنوعة. ليس بحثًا في كل إجراء."
+      "h": "b3d7b64db065",
+      "t": "يمتلك كل من Warp وGhostty لوحة أوامر. في Open Quickly داخل iTerm2 (Cmd+Shift+O)، عثرنا على أوامر القوائم بكتابة split أو find دون شرطة مائلة. تمكنا من تشغيل Show Composer، لكننا لم نتحقق من كل إجراء."
     },
     "cmp:warp:row:finish-alerts.note": {
       "h": "71b455f3ef5d",

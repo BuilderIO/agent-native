@@ -357,8 +357,8 @@
       "t": "Hacker News, 2023년"
     },
     "rev:posthog:note:behavioral-cohorts": {
-      "h": "6037a0223dde",
-      "t": "Amplitude는 저장된 행동 코호트를 무료 요금제에서 제공하지 않습니다. Plus에서는 20개를 제공합니다."
+      "h": "b2e365438600",
+      "t": "Amplitude 요금표에는 코호트 저장이 유료 기능으로 나오지만, 12월 28일 새 무료 워크스페이스에서 하나를 저장할 수 있었습니다."
     },
     "rev:posthog:note:error-tracking": {
       "h": "7345e9c30be6",

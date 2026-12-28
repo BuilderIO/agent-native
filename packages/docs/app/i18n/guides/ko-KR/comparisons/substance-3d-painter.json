@@ -405,8 +405,8 @@
       "t": "Substance 3D Painter에서 초록색 페인팅 기계와 색 물감 병이 보이고, 왼쪽에는 재질, 오른쪽에는 레이어가 표시된 화면"
     },
     "orig:substance-3d-painter:perf.summary": {
-      "h": "5e9fccb99d23",
-      "t": "**TextureCraft는 Substance 3D Painter보다 프로젝트를 빨리 만들고 맵도 빨리 베이크했습니다.** 텍스처 내보내기는 Painter가 약 절반의 시간에 끝냈습니다."
+      "h": "1ab58ca4dede",
+      "t": "**TextureCraft는 Substance 3D Painter보다 프로젝트를 빨리 만들고 맵도 빨리 베이크했습니다.** 텍스처 내보내기는 Painter가 약 절반의 시간에 끝냈습니다.\n\n속도 등급은 TextureCraft Mac 앱 0.7.4 버전 기준입니다. Get에서는 웹 버전 0.7.3이 열리며, 웹 버전의 속도 등급은 아직 없습니다."
     },
     "orig:substance-3d-painter:perf.scope": {
       "h": "9da785302ae0",
@@ -521,8 +521,8 @@
       "t": "**초기 버전의 아쉬운 점.** 한 사용자는 주요 붓 조절 기능을 찾기 어렵다고 했고, 다른 사용자는 Windows에서 시작 시 충돌을 겪었습니다. 이후 업데이트에서 원인으로 의심된 메모리 검사가 제거됐습니다."
     },
     "cmp:substance-3d-painter:trial.summary": {
-      "h": "5e9fccb99d23",
-      "t": "**TextureCraft는 Substance 3D Painter보다 프로젝트를 빨리 만들고 맵도 빨리 베이크했습니다.** 텍스처 내보내기는 Painter가 약 절반의 시간에 끝냈습니다."
+      "h": "1ab58ca4dede",
+      "t": "**TextureCraft는 Substance 3D Painter보다 프로젝트를 빨리 만들고 맵도 빨리 베이크했습니다.** 텍스처 내보내기는 Painter가 약 절반의 시간에 끝냈습니다.\n\n속도 등급은 TextureCraft Mac 앱 0.7.4 버전 기준입니다. Get에서는 웹 버전 0.7.3이 열리며, 웹 버전의 속도 등급은 아직 없습니다."
     },
     "cmp:substance-3d-painter:trial.method": {
       "h": "9305d5f3d94f",

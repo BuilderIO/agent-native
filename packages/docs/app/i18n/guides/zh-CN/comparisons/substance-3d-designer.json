@@ -329,8 +329,8 @@
       "t": "Substance 3D Designer 中的石材材质，以连接模块的形式展示，并呈现在圆柱体上及平面图像中"
     },
     "orig:substance-3d-designer:perf.summary": {
-      "h": "0c0012a9614c",
-      "t": "**在 Mac 上，Material Maker 打开节点图和显示修改结果最快。** Designer 保存三张贴图用时不到一秒，MaterialCraft 约两秒，Material Maker 约十一秒。"
+      "h": "97db985c314f",
+      "t": "**在 Mac 上，Material Maker 打开节点图和显示修改结果最快。** Designer 保存三张贴图用时不到一秒，MaterialCraft 约两秒，Material Maker 约十一秒。\n\n该速度评级针对 MaterialCraft 的 Mac 应用。Get 打开的是网页版。两者均为 0.5.0，但只有 Mac 应用参与了本次对比。"
     },
     "orig:substance-3d-designer:perf.scope": {
       "h": "954b97b45b2a",
@@ -457,8 +457,8 @@
       "t": "GitHub, 2026"
     },
     "cmp:substance-3d-designer:trial.summary": {
-      "h": "0c0012a9614c",
-      "t": "**在 Mac 上，Material Maker 打开节点图和显示修改结果最快。** Designer 保存三张贴图用时不到一秒，MaterialCraft 约两秒，Material Maker 约十一秒。"
+      "h": "97db985c314f",
+      "t": "**在 Mac 上，Material Maker 打开节点图和显示修改结果最快。** Designer 保存三张贴图用时不到一秒，MaterialCraft 约两秒，Material Maker 约十一秒。\n\n该速度评级针对 MaterialCraft 的 Mac 应用。Get 打开的是网页版。两者均为 0.5.0，但只有 Mac 应用参与了本次对比。"
     },
     "cmp:substance-3d-designer:trial.method": {
       "h": "af0fcd11525d",

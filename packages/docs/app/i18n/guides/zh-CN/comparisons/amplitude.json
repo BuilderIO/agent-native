@@ -461,8 +461,8 @@
       "t": "Amplitude 称之为 Journeys。PostHog 免费套餐有基础路径。把相似页面分组这类高级路径功能需要付费套餐。Umami 用你先选的 3 到 7 步展示热门旅程。"
     },
     "cmp:amplitude:row:behavioral-cohorts.note": {
-      "h": "9ad26f60c8a1",
-      "t": "Amplitude 把已保存的行为人群分组排除在免费套餐之外。Umami 让你保存访问过某个 URL 或在日期范围内触发过某个事件的人群，自己服务器上也行。这比 PostHog 已保存的人群窄，后者可以从多个动作建群。"
+      "h": "db9c9fc27194",
+      "t": "Amplitude 的价目表将保存用户群组列为付费功能，但我们在 12 月 28 日用新建的免费工作区成功保存了一个群组。Umami 让你保存访问过某个 URL 或在日期范围内触发过某个事件的人群，自己服务器上也行。这比 PostHog 已保存的人群窄，后者可以从多个动作建群。"
     },
     "cmp:amplitude:row:session-replay.note": {
       "h": "47c4683538cf",

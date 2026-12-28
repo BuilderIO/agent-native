@@ -408,6 +408,14 @@
       "h": "e8a31ec03d5c",
       "t": "Hacker News，2021"
     },
+    "rev:librecad:rep:fb[1].q[4].text": {
+      "h": "c1d25345e77b",
+      "t": "有意思，我只用 LibreCAD（QCad 的分支）預覽 DXF 檔案（用 oda-file-converter 從 DWG 轉換），因為它啟動極快，比我找到的其他軟體都快，真的不到一秒。不過我覺得用它實際繪圖很難。"
+    },
+    "rev:librecad:rep:fb[1].q[4].source": {
+      "h": "88be652576c5",
+      "t": "OSArch Community, 2023"
+    },
     "rev:librecad:note:dwg-files": {
       "h": "44f2872441a7",
       "t": "LibreCAD 的基本 DWG 匯入器無法開啟我們的五個 DWG 檔案中的任何一個。"
@@ -557,8 +565,8 @@
       "t": "「功能」評分將 LibreCAD 與 AutoCAD 的專業工具比較，並為每個項目給予相同權重。這項評分不衡量 LibreCAD 處理簡單 2D 圖面的表現。"
     },
     "rev:librecad:method[17][0]": {
-      "h": "c336dee94253",
-      "t": "此處引用的留言來自 Hacker News。最後更新於 2026 年 12 月。"
+      "h": "6efa9a2f828b",
+      "t": "此處引用的留言來自 Hacker News 和 OSArch Community。最後更新於 2026 年 12 月。"
     },
     "rev:librecad:story:zoom-to-detail.heading": {
       "h": "4e8e5ef74529",

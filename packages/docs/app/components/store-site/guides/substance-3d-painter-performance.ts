@@ -86,7 +86,7 @@ export const substance3dPainterLinuxTrial: Trial = {
 };
 
 const macSummary =
-  "**TextureCraft created a project and baked its maps sooner than Substance 3D Painter.** Painter exported the textures in about half the time.";
+  "**TextureCraft created a project and baked its maps sooner than Substance 3D Painter.** Painter exported the textures in about half the time.\n\nThe speed grade is for TextureCraft’s 0.7.4 Mac app. Get opens the web version, 0.7.3, which has no speed grade yet.";
 
 export const substance3dPainterPerformance = {
   summary: macSummary,

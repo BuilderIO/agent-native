@@ -609,20 +609,20 @@
       "t": "Le modèle Project Planner de Microsoft ouvert dans Microsoft Excel"
     },
     "orig:excel:perf.summary": {
-      "h": "bc072fa02fc1",
-      "t": "**GridCraft et LibreOffice Calc ont trié le classeur en moins de trois secondes.** Excel a mis près de dix secondes.\n\nCalc a aussi terminé en premier lorsque nous avons modifié un taux ou filtré la liste. Excel a été le plus rapide pour enregistrer le classeur et actualiser un tableau croisé dynamique."
+      "h": "b450aed364da",
+      "t": "**GenOffice Sheets a ouvert un grand classeur en moins de la moitié du temps d’Excel.** LibreOffice Calc a mis plus de deux fois plus de temps qu’Excel.\n\nExcel a collé un grand tableau presque instantanément, tandis qu’il a fallu quelques secondes à Calc et GenOffice Sheets. Excel a été le plus rapide à enregistrer, suivi de près par GenOffice Sheets.\n\n**Test précédent, 22 décembre :** Calc a recalculé et filtré le classeur le plus vite. Calc et l’application Mac de GridCraft l’ont trié bien plus vite qu’Excel."
     },
     "orig:excel:perf.scope": {
-      "h": "4f06e3783db3",
-      "t": "Nous avons chronométré Excel, LibreOffice Calc et GridCraft sur le même M4 Max."
+      "h": "cd332a1c2ad4",
+      "t": "Les trois applications tournaient sur le même Mac avec une puce M4 Max."
     },
     "orig:excel:perf.method": {
-      "h": "55ea758c12af",
-      "t": "Cinq tâches comptent dans la note : recalculer, filtrer, trier, actualiser un tableau croisé dynamique et enregistrer. Pour chaque tâche, nous retenons le résultat médian d’au moins trois essais et le comparons à celui de l’application la plus rapide. Nous écartons les tâches qui prennent moins d’une seconde dans toutes les applications et accordons tous les points à toute application située à moins d’un dixième de seconde de la plus rapide, en ne comptant que l’attente supplémentaire. Nous avons choisi cette règle sur les petits écarts après ces essais. Sans elle, Excel aurait obtenu un D et LibreOffice Calc un C. GridCraft aurait toujours obtenu un D. Nous faisons la moyenne géométrique des cinq rapports, puis calculons la note en divisant 100 par cette moyenne. Une note basse signifie donc que l’application est plus lente que la plus rapide de ce test, pas qu’elle est lente à utiliser. Nous avons aussi chronométré le lancement de chaque application et l’ouverture du classeur, mais ces temps ne comptent pas dans la note, car chaque application s’est ouverte à sa propre taille de fenêtre. Pour les cinq autres tâches, toutes les fenêtres avaient la même taille. Jusqu’au 23 décembre, les temps d’ouverture comptaient. Leur exclusion a fait passer la note d’Excel de 63.9 à 58.4, celle de GridCraft de 34.3 à 29.0 et celle de LibreOffice Calc de 75.7 à 77.0. Aucune lettre n’a changé. Des scripts ont exécuté chaque commande : dans Excel via AppleScript depuis un autre programme, dans LibreOffice Calc via une macro exécutée dans l’application, et dans GridCraft via son propre port de contrôle. Chaque méthode a son propre délai ; nous avons donc chronométré une commande qui sélectionne seulement une cellule, puis soustrait ce délai : 0.07 seconde pour Excel, 0.05 pour LibreOffice Calc et 0.04 pour GridCraft. Pour l’enregistrement, nous avons soustrait le délai jusqu’au retour de la commande : 0.03 seconde pour Excel et presque rien pour les deux autres. Nous avons aussi modifié le taux en le saisissant au clavier. Dans chaque application, la médiane était à moins de 12% du résultat obtenu par script. Nous n’avons pas vérifié les autres tâches de cette façon."
+      "h": "bacdba9e013b",
+      "t": "Le 28 décembre 2026, nous avons chronométré Excel 16.118, LibreOffice Calc 26.8.4.1 et GenOffice Sheets 0.15.893. Les trois tournaient sur le même MacBook Pro avec une puce M4 Max, 48 GB de mémoire et macOS 27.2. Le classeur compte 120 000 lignes et environ 600 000 formules.\n\nNous avons choisi ces trois tâches parce que les trois applications peuvent les terminer. Un test précédent portait aussi sur le recalcul, le filtrage, le tri et les tableaux croisés dynamiques, mais GenOffice Sheets n’a pas recalculé ce classeur et a refusé de le trier ou d’actualiser son tableau croisé.\n\nNous avons utilisé de vrais clics et de vraies touches. L’ouverture commence au clic sur Ouvrir et se termine au dernier grand changement dans les cellules. Nous avons copié les lignes en texte brut depuis l’extérieur des applications, et le collage commence avec Commande-V. L’enregistrement comprend l’attente de la fenêtre d’enregistrement puis celle du fichier terminé. Calc affiche aussi une fenêtre d’importation au collage et demande le format du fichier à l’enregistrement. L’attente de ces fenêtres compte, mais pas le temps que nous avons mis à y répondre.\n\nNous avons changé l’ordre des applications à chaque série et retenu le temps médian de chaque tâche. Les temps de collage ont varié de plus de 15 % dans Excel et Calc, et les temps d’enregistrement dans Excel, Calc et GenOffice Sheets.\n\nD’autres programmes utilisaient de 19 % à 38 % du processeur du Mac pendant les tâches retenues. Excel a ouvert le fichier dans une fenêtre plus grande que les autres applications. Lors d’une vérification séparée, une fenêtre plus petite ne l’a pas rendu plus rapide. Nous avons vérifié chaque nombre de formules et chaque cellule collée dans les copies enregistrées."
     },
     "orig:excel:perf.limits": {
-      "h": "a1bb2db03642",
-      "t": "Toutes les applications étaient fermées avant le chronométrage du démarrage et de l’ouverture du classeur. Cette tâche se termine quand le premier écran de cellules est affiché et que l’application peut répondre à une question sur la dernière ligne. Pour le tableau croisé dynamique, le chronométrage s’arrête quand le tableau terminé apparaît à l’écran. Nous avons utilisé des captures d’écran enregistrées pour les deux, car la barre de défilement d’Excel et les notifications de macOS modifiaient sans cesse l’écran une fois le travail terminé. La comparaison ignore les différences trop faibles pour être visibles, la bande où apparaît la barre de défilement d’Excel et la partie de l’écran où s’affichent les notifications. Le recalcul, le filtrage et le tri s’arrêtent à la dernière modification des cellules. L’enregistrement s’arrête quand la commande est terminée et que le fichier ne change plus. Le démarrage et l’ouverture ont été mesurés quatre fois et le tableau croisé dynamique trois fois, toujours le soir. Les autres tâches ont été mesurées cinq fois : quatre l’après-midi et une le soir. Certains temps ont beaucoup varié. Le meilleur temps d’Excel pour le recalcul était de 0.48 seconde et le plus lent de 0.85. LibreOffice Calc obtient son B avec environ deux points d’avance, et aucune note ne change quand nous retirons un seul essai. Nous avons testé un très gros classeur sur un seul Mac ; les différences peuvent donc être faibles avec des fichiers plus petits. Excel fonctionnait avec AutoSave désactivé et le module complémentaire Acrobat d’Adobe chargé. Nous n’avons pas mesuré si ce module le ralentit. Nous avons vérifié la compatibilité des fichiers avec une version plus récente de LibreOffice, 26.8.4. Nous avons vérifié l’application au premier plan avant et après chaque étape, mais pas entre les deux."
+      "h": "c3ed9deff432",
+      "t": "Il s’agit d’un seul très grand classeur sur un seul Mac ; avec des fichiers plus petits, la différence peut être faible."
     },
     "orig:excel:perf.evidence": {
       "h": "97e9f32ec85e",
@@ -851,6 +851,18 @@
     "rev:gridcraft:quickTake": {
       "h": "a512f220bda9",
       "t": "Utilisez **GridCraft** pour le travail en solo. Effacez les filtres avant de supprimer des lignes, car les lignes masquées peuvent aussi disparaître."
+    },
+    "orig:excel:perf.short[ed077f3d8125]": {
+      "h": "ed077f3d8125",
+      "t": "Ouvrir"
+    },
+    "orig:excel:perf.short[f3380f7b44bd]": {
+      "h": "f3380f7b44bd",
+      "t": "Coller"
+    },
+    "orig:excel:perf.short[1509f561f241]": {
+      "h": "1509f561f241",
+      "t": "Enregistrer"
     }
   }
 }

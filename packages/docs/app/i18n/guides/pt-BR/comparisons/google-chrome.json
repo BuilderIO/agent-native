@@ -400,6 +400,14 @@
       "h": "3c3827938b0b",
       "t": "**O Firefox bloqueia rastreadores, mas você ainda pode ver anúncios.** A Mozilla recomenda uma extensão para bloquear anúncios."
     },
+    "alt:google-chrome:app:firefox.rev.q[0].text": {
+      "h": "4a7371192a9f",
+      "t": "Mudei para o Firefox com uBlock Origin há uns dois anos e nunca mais vou voltar ao Google Chrome."
+    },
+    "alt:google-chrome:app:firefox.rev.q[0].source": {
+      "h": "b315357fca76",
+      "t": "Bluesky, 2026-02-23"
+    },
     "alt:google-chrome:app:firefox.rev.qa[0].q": {
       "h": "884463e04029",
       "t": "Como o Firefox sincroniza entre dispositivos?"

@@ -65,12 +65,12 @@
       "t": "Hacker News, 2022"
     },
     "alt:omnigraffle:orig.rev.q[1].text": {
-      "h": "47b2c436556d",
-      "t": "O Draw.io é bom, mas o Omni tinha um acabamento especial."
+      "h": "666d816bbb7c",
+      "t": "Faço muitos diagramas para artigos científicos no OmniGraffle, tanto simples quanto complexos."
     },
     "alt:omnigraffle:orig.rev.q[1].source": {
-      "h": "e8a31ec03d5c",
-      "t": "Hacker News, 2021"
+      "h": "14de70a38462",
+      "t": "TidBITS Talk, 2025-12-16"
     },
     "alt:omnigraffle:orig.rev.q[2].text": {
       "h": "0939daaaf1b8",
@@ -777,8 +777,8 @@
       "t": "OmniGraffle e Excalidraw em um Mac"
     },
     "cmp:omnigraffle:add[1].summary": {
-      "h": "99d2803fbad7",
-      "t": "O Excalidraw abriu um desenho com 2,400 formas em menos de um segundo. O OmniGraffle precisou de quase dez segundos só para mostrar sua janela. Duplicar 10,000 formas e excluí-las levou mais de dez segundos em cada caso no OmniGraffle e menos de um segundo no Excalidraw."
+      "h": "78cabac6fa33",
+      "t": "**O Excalidraw abriu um desenho complexo em menos de um segundo. O OmniGraffle levou quase dez segundos só para mostrar sua janela.** No mesmo Mac, duplicar um grande grupo de formas e excluí-lo levou mais de dez segundos em cada caso no OmniGraffle e menos de um segundo no Excalidraw."
     },
     "cmp:omnigraffle:add[1].method": {
       "h": "1a68b0283caa",

@@ -105,8 +105,8 @@
       "t": "**DataGrip fue más rápido para explorar, DBeaver para exportar.** DataGrip mostró antes un resultado grande de PostgreSQL. DBeaver terminó antes la exportación grande a CSV."
     },
     "rev:dbeaver:method[0][0]": {
-      "h": "2260fb37924a",
-      "t": "Abrimos 10 archivos SQL publicados en DBeaver Community 26.3.1 en Linux y revisamos las pestañas del editor y el registro de apertura de archivos."
+      "h": "91ca8c1be0cc",
+      "t": "Abrimos 10 archivos SQL publicados en DBeaver Community 26.3.1 en Linux y revisamos las pestañas del editor y el registro de apertura de archivos.\n\nEn un Mac, DBeaver 26.3.1 importó dos conexiones de archivos de proyecto de DataGrip que creamos a mano."
     },
     "rev:dbeaver:method[1][0]": {
       "h": "569d8151eb0f",
@@ -153,12 +153,12 @@
       "t": "DBeaver abrió los diez archivos. No nos conectamos a una base de datos ni ejecutamos el SQL."
     },
     "rev:dbeaver:compat.table.row[1].c[0]": {
-      "h": "e872bdd3db14",
-      "t": "Incluido en la guía de importación de DBeaver"
+      "h": "e26e21e15596",
+      "t": "Datos de conexión importados"
     },
     "rev:dbeaver:compat.table.row[1].c[1]": {
-      "h": "f44c15460015",
-      "t": "La guía cubre las conexiones. Tendrás que **aportar las contraseñas y las claves SSH por separado**. No hemos probado la importación."
+      "h": "75f01a1b2d03",
+      "t": "**Tendrás que volver a introducir las contraseñas y configurar los túneles SSH.** DBeaver conservó el servidor y el nombre de usuario de nuestros archivos de proyecto de ejemplo."
     },
     "rev:dbeaver:compat.table.row[2].c[0]": {
       "h": "7623b3d1fa6b",
@@ -873,8 +873,8 @@
       "t": "DataGrip no tiene depurador para PostgreSQL. La versión gratuita de DBeaver necesita una extensión, y tu servidor también necesita una."
     },
     "rev:dbeaver:method[3][0]": {
-      "h": "4a2958369d36",
-      "t": "Cada función disponible solo en una edición de pago de DBeaver suma medio punto para DBeaver Community."
+      "h": "a58df6eb1851",
+      "t": "Las funciones que requieren una edición de pago independiente no obtienen puntos. DBeaver Community recibe medio punto en comparación de datos porque el mod Compare results solo comprueba las filas cargadas en dos resultados abiertos."
     },
     "rev:dbeaver:compat.table.row[3].c[0]": {
       "h": "237ae23382a2",

@@ -13,8 +13,8 @@
       "t": "Thunderbird es una aplicación de escritorio gratuita que se conecta a su cuenta de Gmail, funciona sin conexión y reúne varias cuentas. Agent-Native Mail es la opción web más ligera y todavía está en fase alfa.\n\nSi depende de las aplicaciones de Gmail para el móvil, tiene menos motivos para cambiarse."
     },
     "alt:gmail:orig.intro": {
-      "h": "93ef853db50b",
-      "t": "Gmail es el correo gratuito de Google, con filtro de spam, etiquetas y ordenación automática integrados."
+      "h": "9f3153435bb3",
+      "t": "Gmail es el correo gratuito de Google, con filtro de spam, etiquetas y ordenación automática integrados. En enero de 2027, Gmail en la web dejará de ofrecer Gmailify y de recoger correo de otros proveedores mediante POP. Podrás seguir consultando esas cuentas por separado en la aplicación móvil de Gmail."
     },
     "alt:gmail:orig.slides[0].alt": {
       "h": "948dadb090a2",
@@ -481,8 +481,8 @@
       "t": "Un borrador de Gmail sin enviar con el programa de un taller de diseño"
     },
     "orig:gmail:perf.summary": {
-      "h": "5de15cc49eb1",
-      "t": "Gmail aún mostró la bandeja de entrada primero, por aproximadamente medio segundo. La diferencia solía ser mucho mayor. Nuestra corrección del 27 de diciembre redujo la espera para las primeras diez filas en Agent-Native Mail de casi 18 segundos a aproximadamente un segundo y medio. Ambas aplicaciones abrieron una conversación de 44 mensajes en aproximadamente dos segundos."
+      "h": "674f1ac1d06d",
+      "t": "**Gmail mostró la bandeja de entrada unos medio segundo antes.** Ambas apps abrieron una conversación larga desde un enlace directo en unos dos segundos. Una corrección del 27 de diciembre redujo la espera para los primeros mensajes en la bandeja de entrada de Agent-Native Mail de casi 18 segundos a aproximadamente segundo y medio."
     },
     "orig:gmail:perf.method": {
       "h": "c7aa8e43fcc7",
@@ -493,8 +493,8 @@
       "t": "Los tiempos incluyen la red y los servidores. Es posible que el navegador reutilizara datos en caché. La búsqueda en Gmail osciló entre 2.33 y 5.97 segundos y la bandeja de entrada de Mail entre 1.46 y 2.30 segundos. En dos ocasiones, un acceso directo en Mail no mostró el mensaje en 24 segundos. En las cinco ejecuciones cronometradas usamos el enlace que Mail creó cuando abrimos la conversación. Mail obtuvo 90.84 (A). Si omitíamos una ronda cada vez, el resultado iba de 86.99 a 90.77, con una B en cuatro de los cinco casos."
     },
     "cmp:gmail:trial.summary": {
-      "h": "5de15cc49eb1",
-      "t": "Gmail aún mostró la bandeja de entrada primero, por aproximadamente medio segundo. La diferencia solía ser mucho mayor. Nuestra corrección del 27 de diciembre redujo la espera para las primeras diez filas en Agent-Native Mail de casi 18 segundos a aproximadamente un segundo y medio. Ambas aplicaciones abrieron una conversación de 44 mensajes en aproximadamente dos segundos."
+      "h": "674f1ac1d06d",
+      "t": "**Gmail mostró la bandeja de entrada unos medio segundo antes.** Ambas apps abrieron una conversación larga desde un enlace directo en unos dos segundos. Una corrección del 27 de diciembre redujo la espera para los primeros mensajes en la bandeja de entrada de Agent-Native Mail de casi 18 segundos a aproximadamente segundo y medio."
     },
     "cmp:gmail:trial.method": {
       "h": "f06ff4209288",

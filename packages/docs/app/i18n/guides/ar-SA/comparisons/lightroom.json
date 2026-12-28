@@ -629,8 +629,8 @@
       "t": "لتنظيم مجموعة كبيرة من الصور"
     },
     "orig:lightroom:perf.summary": {
-      "h": "702d4b968317",
-      "t": "**صدّر Lightroom Classic ‏20 صورة خام في حوالي نصف الوقت الذي استغرقه darktable.** يستغرق RawTherapee وقتا أطول بشكل ملحوظ، ويمكن أن يستغرق LightCraft عدة دقائق حتى مع إصلاح للتعطل يفتقده إصدار صانعيه نفسه.\n\nلفتح مجلد جديد، يبدو darktable و RawTherapee فوريين تقريبا، ويُضيء darktable دفعة بأسرع وقت."
+      "h": "d925cef13833",
+      "t": "في اختباراتنا، **صدّر Lightroom Classic صور RAW بسرعة تقارب ضعف سرعة darktable.** يستغرق RawTherapee وقتا أطول بشكل ملحوظ، ويمكن أن يستغرق LightCraft عدة دقائق حتى مع إصلاح للتعطل يفتقده إصدار صانعيه نفسه.\n\nلفتح مجلد جديد، يبدو darktable و RawTherapee فوريين تقريبا، ويُضيء darktable دفعة بأسرع وقت."
     },
     "orig:lightroom:perf.scope": {
       "h": "fc6d92ee8954",
@@ -885,8 +885,8 @@
       "t": "Cameraderie، 2026"
     },
     "cmp:lightroom:trial.summary": {
-      "h": "702d4b968317",
-      "t": "**صدّر Lightroom Classic ‏20 صورة خام في حوالي نصف الوقت الذي استغرقه darktable.** يستغرق RawTherapee وقتا أطول بشكل ملحوظ، ويمكن أن يستغرق LightCraft عدة دقائق حتى مع إصلاح للتعطل يفتقده إصدار صانعيه نفسه.\n\nلفتح مجلد جديد، يبدو darktable و RawTherapee فوريين تقريبا، ويُضيء darktable دفعة بأسرع وقت."
+      "h": "d925cef13833",
+      "t": "في اختباراتنا، **صدّر Lightroom Classic صور RAW بسرعة تقارب ضعف سرعة darktable.** يستغرق RawTherapee وقتا أطول بشكل ملحوظ، ويمكن أن يستغرق LightCraft عدة دقائق حتى مع إصلاح للتعطل يفتقده إصدار صانعيه نفسه.\n\nلفتح مجلد جديد، يبدو darktable و RawTherapee فوريين تقريبا، ويُضيء darktable دفعة بأسرع وقت."
     },
     "cmp:lightroom:trial.method": {
       "h": "b3491c8dfe26",

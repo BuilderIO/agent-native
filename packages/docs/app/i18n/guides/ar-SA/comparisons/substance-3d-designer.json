@@ -329,8 +329,8 @@
       "t": "مادة حجرية في Substance 3D Designer، معروضة كوحدات مترابطة، وعلى أسطوانة، وكصورة مسطحة"
     },
     "orig:substance-3d-designer:perf.summary": {
-      "h": "0c0012a9614c",
-      "t": "**كان Material Maker الأسرع على Mac في فتح المخطط وإظهار التغيير.** حفظ Designer الخرائط الثلاث في أقل من ثانية، بينما استغرق MaterialCraft نحو ثانيتين وMaterial Maker نحو إحدى عشرة ثانية."
+      "h": "97db985c314f",
+      "t": "**كان Material Maker الأسرع على Mac في فتح المخطط وإظهار التغيير.** حفظ Designer الخرائط الثلاث في أقل من ثانية، بينما استغرق MaterialCraft نحو ثانيتين وMaterial Maker نحو إحدى عشرة ثانية.\n\nتقييم السرعة خاص بتطبيق MaterialCraft لنظام Mac. يفتح Get نسخة الويب. كلاهما بالإصدار 0.5.0، لكن تطبيق Mac فقط هو الذي دخل في هذه المقارنة."
     },
     "orig:substance-3d-designer:perf.scope": {
       "h": "954b97b45b2a",
@@ -457,8 +457,8 @@
       "t": "GitHub, 2026"
     },
     "cmp:substance-3d-designer:trial.summary": {
-      "h": "0c0012a9614c",
-      "t": "**كان Material Maker الأسرع على Mac في فتح المخطط وإظهار التغيير.** حفظ Designer الخرائط الثلاث في أقل من ثانية، بينما استغرق MaterialCraft نحو ثانيتين وMaterial Maker نحو إحدى عشرة ثانية."
+      "h": "97db985c314f",
+      "t": "**كان Material Maker الأسرع على Mac في فتح المخطط وإظهار التغيير.** حفظ Designer الخرائط الثلاث في أقل من ثانية، بينما استغرق MaterialCraft نحو ثانيتين وMaterial Maker نحو إحدى عشرة ثانية.\n\nتقييم السرعة خاص بتطبيق MaterialCraft لنظام Mac. يفتح Get نسخة الويب. كلاهما بالإصدار 0.5.0، لكن تطبيق Mac فقط هو الذي دخل في هذه المقارنة."
     },
     "cmp:substance-3d-designer:trial.method": {
       "h": "af0fcd11525d",

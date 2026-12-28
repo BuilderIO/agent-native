@@ -201,9 +201,10 @@ describe("docs agent web generation", () => {
     expect(rows?.find((line) => line.includes("[MAZANOKE]"))).toMatch(
       /; Performance · A · 100\/100 \(MAZANOKE finished all three jobs fastest/,
     );
+    // oracle-change: Calc was retimed with Excel and GenOffice Sheets on December 28.
     // oracle-change: The speed grades are back, so LibreOffice Calc shows its Excel speed time again.
     expect(rows?.find((line) => line.includes("[LibreOffice Calc]"))).toMatch(
-      /; Performance · B · 77\/100/,
+      /; Performance · D · 16\.5\/100/,
     );
     // oracle-change: Zen keeps its score with the revised Arc timing caveat.
     expect(rows?.find((line) => line.includes("[Zen]"))).toMatch(

@@ -393,8 +393,8 @@
       "t": "比较 dbdiagram.io 的替代方案"
     },
     "orig:dbdiagram-io:perf.summary": {
-      "h": "3cfb9a86eaeb",
-      "t": "**数据库有 1,600 张表时，dbdiagram.io 在导入和整理后最先准备就绪。ChartDB 在重命名一列或删除一张表后最先准备就绪。**\n\ndrawDB 会很快显示图表，然后页面会冻结一段时间。我们的计时包含这段等待时间。\n\n较小的图表可能会有不同的表现。"
+      "h": "db92c8b98443",
+      "t": "**dbdiagram.io 导入和布局大型数据库图的速度最快。ChartDB 对较小编辑的响应最快**，例如重命名一列或删除一张表。\n\ndrawDB 很快显示了图表，然后就卡住了。计时包含这段等待时间。较小的图表表现可能不同。"
     },
     "orig:dbdiagram-io:perf.scope": {
       "h": "5fb00ff78515",
@@ -589,8 +589,8 @@
       "t": "页面再次可用的中间时间，每项四到五轮 · 2026年12月27日"
     },
     "cmp:dbdiagram-io:trial.summary": {
-      "h": "3cfb9a86eaeb",
-      "t": "**数据库有 1,600 张表时，dbdiagram.io 在导入和整理后最先准备就绪。ChartDB 在重命名一列或删除一张表后最先准备就绪。**\n\ndrawDB 会很快显示图表，然后页面会冻结一段时间。我们的计时包含这段等待时间。\n\n较小的图表可能会有不同的表现。"
+      "h": "db92c8b98443",
+      "t": "**dbdiagram.io 导入和布局大型数据库图的速度最快。ChartDB 对较小编辑的响应最快**，例如重命名一列或删除一张表。\n\ndrawDB 很快显示了图表，然后就卡住了。计时包含这段等待时间。较小的图表表现可能不同。"
     },
     "cmp:dbdiagram-io:trial.method": {
       "h": "a93c88fad6cb",

@@ -356,6 +356,14 @@
       "h": "1a76160646cb",
       "t": "Hacker News, 2024"
     },
+    "rev:univer:rep:fb[0].q[1].text": {
+      "h": "586c52181a65",
+      "t": "फ़ॉर्मूले काम करते हैं और लाइसेंस को लेकर कोई दिक्कत नहीं है।"
+    },
+    "rev:univer:rep:fb[0].q[1].source": {
+      "h": "52e0fd04d233",
+      "t": "DroidKernel, 2026 (Univer OSS में React StrictMode बंद था)"
+    },
     "rev:univer:note:excel-macros": {
       "h": "637c6df8bc7b",
       "t": "Univer Sheets, Excel मैक्रो नहीं चला सकता। डेवलपर अपना कोड लिखकर इसमें काम अपने आप कर सकते हैं।"

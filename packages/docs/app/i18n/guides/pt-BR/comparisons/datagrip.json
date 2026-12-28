@@ -241,8 +241,8 @@
       "t": "Quão fácil é a mudança do DataGrip para o DBeaver?"
     },
     "alt:datagrip:app:dbeaver.rev.qa[0].a": {
-      "h": "e0d1dba09b2e",
-      "t": "**Mantenha sua pasta de projeto do DataGrip.** O DBeaver documenta como importar conexões dela. Você precisará fornecer senhas e chaves SSH separadamente."
+      "h": "1b0cb2651ac9",
+      "t": "**O DBeaver pode importar suas conexões.** Digite as senhas de novo e reconfigure os túneis SSH. O DBeaver manteve o driver, o host, a porta, o banco de dados e o nome de usuário dos nossos arquivos de projeto de exemplo."
     },
     "alt:datagrip:app:dbeaver.rev.qa[0].sources[0]": {
       "h": "3761412b9347",
@@ -417,16 +417,16 @@
       "t": "Lista as consultas afetadas por uma renomeação antes de você renomear, e escreve o script que alinha dois esquemas. Assinatura para trabalho remunerado."
     },
     "alt:datagrip:compat.table.row[1].c[0]": {
-      "h": "144d0bf265b7",
-      "t": "SQL aberto, importação documentada"
+      "h": "6f0fb1508beb",
+      "t": "SQL aberto e duas conexões importadas"
     },
     "alt:datagrip:compat.table.row[1].c[1]": {
       "h": "f3e7615e2f8e",
       "t": "Estrutura listada gratuitamente"
     },
     "alt:datagrip:compat.table.row[1].c[2]": {
-      "h": "20ec07a94166",
-      "t": "Para conexões, importe a pasta do projeto do DataGrip e **forneça senhas e chaves SSH separadamente**. Gerar um script para igualar esquemas ou comparar tabelas inteiras exige Enterprise ou Ultimate."
+      "h": "4bf61722b82c",
+      "t": "**Importe a pasta do projeto do DataGrip**, digite as senhas de novo e reconfigure os túneis SSH. Gerar um script para igualar esquemas ou comparar tabelas inteiras exige Enterprise ou Ultimate."
     },
     "alt:datagrip:compat.table.row[2].c[0]": {
       "h": "f02a9ee342da",
@@ -697,8 +697,8 @@
       "t": "Troque para o DBeaver se você usa vários tipos de banco de dados no trabalho e quer um único app gratuito.\n\nO DbGate Community também é gratuito para uso no trabalho e inclui MongoDB.\n\nContinue com o DataGrip se você escreve SQL complexo durante a maior parte do dia. **Os recursos de conclusão, renomeação segura e comparação dele não são encontrados juntos nos apps gratuitos.**\n\nO DataGrip mostra quais consultas são afetadas por uma renomeação e cria um script para alinhar dois esquemas. É preciso ter uma assinatura para trabalhos pagos, mas projetos pessoais são gratuitos."
     },
     "cmp:datagrip:method": {
-      "h": "4a2958369d36",
-      "t": "Cada recurso disponível apenas em uma edição paga do DBeaver vale meio ponto para o DBeaver Community."
+      "h": "a58df6eb1851",
+      "t": "Recursos que exigem uma edição paga separada não recebem pontos. O DBeaver Community recebe meio ponto em comparação de dados porque o mod Compare results verifica apenas as linhas carregadas em dois resultados abertos."
     },
     "cmp:datagrip:row:browse-tables.note": {
       "h": "1d9351da7011",
@@ -921,8 +921,8 @@
       "t": "Vou perder meus dados se sair do DataGrip?"
     },
     "cmp:datagrip:qa[2][1]": {
-      "h": "78b015edabdf",
-      "t": "**Não. Seus dados continuam no banco de dados, seja qual for o app que você usar para acessá-lo.** O DBeaver pode importar suas conexões do DataGrip, mas não as senhas nem as chaves SSH, então deixe esses dados e seus nomes de usuário à mão. Seus arquivos SQL também abrem no DBeaver e no DbGate, e você pode usar os apps lado a lado enquanto decide."
+      "h": "cb74b8011714",
+      "t": "**Seus dados continuam no banco de dados.** O DBeaver pode importar suas conexões. Você precisará digitar as senhas de novo e reconfigurar os túneis SSH. O DBeaver e o DbGate abrem seus arquivos SQL, então você pode testá-los em paralelo com o DataGrip."
     },
     "cmp:datagrip:qa[2][2]": {
       "h": "e5783224508d",

@@ -773,8 +773,8 @@
       "t": "每項工作三輪或五輪 · Mac · 2026年12月27日和28日"
     },
     "cmp:powerpoint:add[2].summary": {
-      "h": "490015143c5a",
-      "t": "**PowerPoint 只需幾秒就能把 465 張投影片存成 PDF，DeckCraft 網頁版則需要將近四分鐘。** DeckCraft 複製所有投影片所需的時間約為 PowerPoint 的五分之一。PowerPoint 開啟簡報大約快一秒。"
+      "h": "4e1d772077af",
+      "t": "**PowerPoint 幾秒鐘就能將一份很長的簡報儲存為 PDF，而 DeckCraft 網頁版幾乎需要四分鐘。** DeckCraft 複製每一頁投影片的時間大約只有 PowerPoint 的五分之一。開啟簡報時，PowerPoint 快大約一秒。"
     },
     "cmp:powerpoint:trial.summary": {
       "h": "e1a4f2ab86b2",
@@ -789,8 +789,8 @@
       "t": "開啟三輪，每項匯出五輪 · Mac · 2026 年 12 月 27 日"
     },
     "cmp:powerpoint:add[0].summary": {
-      "h": "31545ffb0a28",
-      "t": "對於這份 465 張投影片簡報的 PDF，Google Slides 在不到 20 秒內完成，DeckCraft 花了超過三分鐘。儲存 PowerPoint 檔案時結果相反。DeckCraft 幾乎立即完成，Google Slides 需要約六秒。"
+      "h": "f983c451735e",
+      "t": "**Google Slides 幾秒鐘就把一份很長的簡報儲存成 PDF，而 DeckCraft 花了三分鐘以上。** 換成 PowerPoint 檔案時，優勢完全反轉：DeckCraft 幾乎瞬間完成儲存，而 Google Slides 花了大約六秒。"
     },
     "cmp:powerpoint:add[0].method": {
       "h": "f4e7b6fa4283",

@@ -250,9 +250,10 @@ export const miro: GuideData = {
           href: "https://news.ycombinator.com/item?id=49644282",
         },
         {
-          text: "I can never find what others have drawn nearly as quickly as I can find test in a 1D document.",
-          source: "Hacker News, 2023",
-          href: "https://news.ycombinator.com/item?id=34761577",
+          emphasis: "buggier and less intuitive",
+          text: "I hate to say it, but after a long time away from #Miro using #Figjam I find Miro buggier and less intuitive",
+          source: "Mastodon, 2026-10-16",
+          href: "https://mastodon.social/@edeverett/117450725855461547",
         },
         {
           emphasis: "_awful_ on an unreliable internet connection",
@@ -352,5 +353,5 @@ export const miro: GuideData = {
   takeaway:
     "Switch to Excalidraw if you mostly sketch, explain and brainstorm in small groups. Guests can sketch together for free.\n\nSwitch to Mermaid Live Editor if your diagrams belong next to code or documents and change often.\n\nIf you already have a Mermaid flowchart, paste its text into Excalidraw so the group can rearrange the boxes together. Keep the original text because changes to the drawing won’t update it.\n\n**Stay with Miro if you run workshops**, invite many guests, or keep long-lived boards that a whole team relies on. Starter and higher plans include a timer and voting.\n\nThe free alternatives here don’t match Miro’s combination of workshop tools, templates and connections to other apps.",
   method:
-    "Miro had updates in at least 11 of the 12 months. Homebrew records version 0.11.134 on March 1, 2026. We couldn’t verify January, but either way the grade is A.\n\nWe used the free web versions of Excalidraw and Mermaid Live Editor. We checked Miro’s features from its own pages. For moving and zooming, we used Miro’s public flowchart preview.",
+    "For the Miro picture, we made a sample board and hid the avatar, promotion, AI prompt and meeting controls with CSS. Miro had updates in at least 11 of the 12 months. Homebrew records version 0.11.134 on March 1, 2026. We couldn’t verify January, but either way the grade is A.\n\nWe used the free web versions of Excalidraw and Mermaid Live Editor. We checked Miro’s features from its own pages. For moving and zooming, we used Miro’s public flowchart preview.",
 };

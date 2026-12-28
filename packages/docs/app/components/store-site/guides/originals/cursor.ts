@@ -5,6 +5,12 @@ export const cursor: OriginalGuide = {
   slug: "cursor",
   name: "Cursor",
   icon: "/store-preview/brands/cursor.png",
+  window: {
+    src: "/store-preview/guides/cursor/cursor-page-picture.png",
+    width: 1920,
+    height: 1044,
+    alt: "Cursor showing JavaScript for a shopping cart beside the project files",
+  },
   slides: [
     {
       src: "/store-preview/guides/cursor/c-cur-main.webp",

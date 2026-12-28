@@ -97,8 +97,8 @@
       "t": "MailCraft 日曆中一週的虛構會議"
     },
     "rev:mailcraft:perf": {
-      "h": "099ce13cd284",
-      "t": "**在 Mac 上，MailCraft 桌面應用程式在三項工作中都最快。** 它和 Thunderbird 開啟七封郵件合計不到一秒，Outlook 大約用了三秒。啟動後，Outlook 比 Thunderbird 更早顯示收件匣，但搜尋耗時較長。"
+      "h": "9da631b7c125",
+      "t": "**在 Mac 上，MailCraft 桌面應用程式在顯示收件匣、搜尋和開啟郵件方面最快。** MailCraft 和 Thunderbird 在不到一秒內開啟了一批郵件，而 Outlook 約用了三秒。Outlook 比 Thunderbird 更早顯示收件匣，但搜尋更慢。"
     },
     "rev:mailcraft:compat.heading": {
       "h": "23b3b2248a3c",
@@ -313,8 +313,8 @@
       "t": "協助小型公司的郵件服務移出 Microsoft"
     },
     "orig:outlook:perf.summary": {
-      "h": "099ce13cd284",
-      "t": "**在 Mac 上，MailCraft 桌面應用程式在三項工作中都最快。** 它和 Thunderbird 開啟七封郵件合計不到一秒，Outlook 大約用了三秒。啟動後，Outlook 比 Thunderbird 更早顯示收件匣，但搜尋耗時較長。"
+      "h": "9da631b7c125",
+      "t": "**在 Mac 上，MailCraft 桌面應用程式在顯示收件匣、搜尋和開啟郵件方面最快。** MailCraft 和 Thunderbird 在不到一秒內開啟了一批郵件，而 Outlook 約用了三秒。Outlook 比 Thunderbird 更早顯示收件匣，但搜尋更慢。"
     },
     "orig:outlook:perf.scope": {
       "h": "9db6bfcfacc0",

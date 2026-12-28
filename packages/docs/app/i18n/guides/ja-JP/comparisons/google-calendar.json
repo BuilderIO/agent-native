@@ -569,8 +569,8 @@
       "t": "1 つの作業につき 3 ラウンド · Mac 1 台 · 2026年12月27日"
     },
     "cmp:google-calendar:add[1].summary": {
-      "h": "11bfc4a7edf4",
-      "t": "**Agent-Native Calendar は 5,000 件の予定を 1.2 秒で読み込みました。Thunderbird は約 3 分かかりました。** 5 か月分を移動するのも Agent-Native Calendar の方が速かったです。5 件の予定を探すのは Thunderbird の方が少し速かったです。"
+      "h": "6d7e8494cf11",
+      "t": "**Agent-Native Calendar はカレンダー全体を数秒で読み込みました。Thunderbird はほぼ3分かかりました。** 同じMacでは、Agent-Native Calendar の方が月切り替えも速く、Thunderbird は予定検索でわずかに速かったです。"
     },
     "cmp:google-calendar:add[1].method": {
       "h": "a48a41fa4de1",

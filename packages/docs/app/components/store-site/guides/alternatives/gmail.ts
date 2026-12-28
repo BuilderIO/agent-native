@@ -19,7 +19,7 @@ export const gmailAlternatives: AlternativesGuide = {
     "Thunderbird is a free desktop app that connects to your Gmail account, works offline and brings several accounts together. Agent-Native Mail is the lighter web option, and it is still in alpha.\n\nIf you rely on Gmail’s phone apps, there’s less reason to leave.",
   original: {
     intro:
-      "Gmail is Google’s free mail, with spam filtering, labels and automatic sorting built in.",
+      "Gmail is Google’s free mail, with spam filtering, labels and automatic sorting built in. In January 2027, Gmail on the web will drop Gmailify and stop fetching mail from other providers via POP. You can still check those accounts separately in the Gmail mobile app.",
     slides: [
       {
         src: "/store-preview/guides/gmail-alternatives/gmail-compose-by-google.webp",

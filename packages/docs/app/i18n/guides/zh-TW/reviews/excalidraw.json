@@ -565,8 +565,8 @@
       "t": "同一個即時房間中並列的兩個未登入 Excalidraw 視窗裡，訪客畫出一個 Guest idea 方框，它即時出現在主機的畫布上，然後 Undo 在兩個畫面中都將其移除"
     },
     "rev:excalidraw:perf": {
-      "h": "cf36ad66f438",
-      "t": "Excalidraw 只花了四分之一秒就重新開啟我們有 1,600 張便利貼的看板。Miro 花了超過三秒。Excalidraw 將看板存放在瀏覽器中，而 Miro 是透過網路載入。"
+      "h": "ce34a9f90f87",
+      "t": "Excalidraw 從瀏覽器幾乎瞬間重新開啟了一個擁擠的畫板。Miro 透過網際網路載入它，花了三秒多一點。較小的畫板感覺起來可能要接近得多。"
     },
     "rev:excalidraw:story:arrows-stay-attached.clip.alt": {
       "h": "7b1af0df49ff",

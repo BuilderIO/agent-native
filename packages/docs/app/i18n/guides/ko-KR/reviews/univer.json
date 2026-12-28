@@ -356,6 +356,14 @@
       "h": "1a76160646cb",
       "t": "Hacker News, 2024"
     },
+    "rev:univer:rep:fb[0].q[1].text": {
+      "h": "586c52181a65",
+      "t": "수식이 작동하고 라이선스 문제도 없습니다."
+    },
+    "rev:univer:rep:fb[0].q[1].source": {
+      "h": "52e0fd04d233",
+      "t": "DroidKernel, 2026년(Univer OSS, React StrictMode 비활성화)"
+    },
     "rev:univer:note:excel-macros": {
       "h": "637c6df8bc7b",
       "t": "Univer Sheets에서는 Excel 매크로를 실행할 수 없습니다. 개발자는 직접 작성한 코드로 자동화할 수 있습니다."

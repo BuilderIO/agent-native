@@ -6,6 +6,12 @@ export const autocad: OriginalGuide = {
   slug: "autocad",
   name: "AutoCAD",
   icon: "/store-preview/brands/autocad.png",
+  window: {
+    src: "/store-preview/guides/autocad/autocad-original.png",
+    width: 3180,
+    height: 1828,
+    alt: "A floor plan in AutoCAD for Mac with room labels and dimensions",
+  },
   plans:
     "AutoCAD costs **$2,095 a year or $260 a month** for one US seat, with a 15-day trial. Checked December 2026.",
   guideLink: "See free AutoCAD alternatives",

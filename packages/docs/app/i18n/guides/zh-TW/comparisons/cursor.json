@@ -408,6 +408,10 @@
       "h": "73285fd54fb9",
       "t": "Zed 有自己的目錄，而且擴充功能無法新增自訂面板，因此**有些 VS Code 擴充功能完全無法在 Zed 重現**。"
     },
+    "orig:cursor:win.alt": {
+      "h": "c3ff6df73305",
+      "t": "Cursor 在專案檔案旁顯示購物車的 JavaScript 程式碼"
+    },
     "orig:cursor:plans": {
       "h": "40f902672f8b",
       "t": "Cursor 提供有使用限制的免費方案。新的個人方案中，雲端代理程式搭配 Premium 每月 30 美元起。使用 Cursor 代理程式中的第三方模型需額外付費。資料查核時間：2026 年 12 月。"
@@ -529,7 +533,7 @@
       "t": "你可以在三款編輯器中的任何一款裡檢查變更並提交，不必離開它。"
     },
     "cmp:cursor:row:debugging.note": {
-      "h": "d2eab1c5d759",
+      "h": "87a0d9a00ca4",
       "t": "Cursor 和 Zed 都有除錯工具。Open VSX 列出了 Python 除錯工具，。在 VS Code (OSS) 中，除錯方式相同，需安裝語言除錯工具擴充功能。"
     },
     "cmp:cursor:row:vscode-extensions.note": {
@@ -565,8 +569,8 @@
       "t": "在 Cursor 和 Zed 中，你可以不指定檔案，直接詢問程式碼相關問題。代理程式會替你搜尋專案。在 VS Code (OSS) 中，這項搜尋功能由代理程式擴充功能提供。"
     },
     "cmp:cursor:row:extensions.note": {
-      "h": "7de3a0ff67b2",
-      "t": "Cursor 和 VS Code (OSS) 使用 Open VSX，規模大得多。Zed 有自己的目錄。"
+      "h": "8e7673ad219a",
+      "t": "Cursor 和 VS Code (OSS) 使用 Open VSX，規模大得多。Zed 有自己的目錄。Cursor 要求登入才能搜尋。在未登入狀態下，我們可以透過 ID 安裝 Python、Jupyter、Vim、Cline 和 httpYac，但 Cursor 無法透過這種方式找到 Live Share 或 Microsoft 的 C/C++ 擴充功能。"
     },
     "cmp:cursor:row:panels.note": {
       "h": "6086cfadf3d9",
@@ -589,7 +593,7 @@
       "t": "Cursor 和 Zed 支援 MCP，這是一種讓代理程式使用工具的方式，例如資料庫或工單追蹤工具。VS Code (OSS) 也會讀取 MCP 伺服器設定，代理程式則透過擴充功能連接這些伺服器。"
     },
     "cmp:cursor:row:agents.note": {
-      "h": "46594bba7650",
+      "h": "dca8cebe2a9a",
       "t": "Cursor 和 Zed 都支援 Claude Code 和 Codex。Open VSX 列出了這兩個擴充功能，。VS Code (OSS) 會從 Open VSX 安裝，而非 Microsoft Marketplace。"
     },
     "cmp:cursor:row:parallel.note": {
@@ -597,15 +601,15 @@
       "t": "Cursor 和 Zed 可以同時執行多個代理程式。在 VS Code (OSS) 中，代理程式由擴充功能提供，因此可以透過擴充功能同時執行多個代理程式。"
     },
     "cmp:cursor:row:merge.note": {
-      "h": "af4d3ab329e0",
-      "t": "在 Cursor 中，你可以要求代理程式解決檔案中的一個或所有衝突。其文件沒有提到並排檢視功能。VS Code (OSS) 會在結果上方顯示兩個版本。Zed 讓你選擇保留任一邊或兩邊的內容。"
+      "h": "0bef89135d84",
+      "t": "在 Cursor 中，無需 AI 即可直接在檔案內保留其中一方或雙方的變更。啟用 Git 合併編輯器後，Cursor 會在可編輯結果上方並排顯示兩處變更。VS Code (OSS) 會在結果上方顯示兩個版本。Zed 允許選擇任意一方或雙方。"
     },
     "cmp:cursor:row:notebooks.note": {
       "h": "b2c673fb608e",
       "t": "Cursor 透過免費擴充功能開啟 Jupyter 筆記本。VS Code (OSS) 內建 Jupyter 筆記本檔案編輯器。我們尚未確認它是否能執行儲存格。Zed 可以在一般檔案中執行儲存格，但沒有完整的筆記本編輯器。"
     },
     "cmp:cursor:row:web-requests.note": {
-      "h": "d29794cee235",
+      "h": "7697f529847d",
       "t": "Cursor 有免費的 httpYac 擴充功能。Open VSX 也有上架，。它在 VS Code (OSS) 中的運作方式相同。Zed 的 Kulala HTTP 擴充功能需要搭配獨立工具。"
     },
     "cmp:cursor:row:containers.note": {

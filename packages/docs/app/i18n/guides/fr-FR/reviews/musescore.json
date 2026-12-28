@@ -85,8 +85,8 @@
       "t": "Première page de la Grosse Fuge de Beethoven pour quatuor à cordes, ouverte dans MuseScore Studio"
     },
     "rev:musescore:perf": {
-      "h": "43fca9eba4e3",
-      "t": "MuseScore Studio a transposé une partition de 240 mesures en 0,57 seconde sur un Mac, contre 0,40 pour Sibelius First et 3,20 pour LilyPond avec Frescobaldi."
+      "h": "8db54711d5e0",
+      "t": "Sur Mac, MuseScore Studio a ouvert une longue partition le plus vite. Sibelius First en a changé la tonalité un peu plus vite, mais tous deux ont pris moins d’une seconde. LilyPond avec Frescobaldi a pris plusieurs secondes."
     },
     "rev:musescore:method[0][0]": {
       "h": "5c3c0ca46012",
@@ -381,8 +381,8 @@
       "t": "L’édition payante Ultimate. Sibelius est une marque commerciale d’Avid, qui n’a aucun lien avec ce guide."
     },
     "orig:sibelius:perf.summary": {
-      "h": "708b50646df6",
-      "t": "Sibelius First et MuseScore Studio ont été rapides dans les trois tâches sur une partition de 240 mesures. MuseScore Studio l’a ouverte le plus vite et Sibelius First l’a transposée le plus vite. LilyPond avec Frescobaldi a mis plusieurs secondes à l’ouvrir et à la transposer."
+      "h": "abb26c6a64aa",
+      "t": "**MuseScore Studio a ouvert une longue partition le plus vite. Sibelius First a été le plus rapide pour en changer la tonalité.** Sur Mac, tous deux l’ont transposée en moins d’une seconde et ont exporté le MIDI presque immédiatement. LilyPond avec Frescobaldi a pris plusieurs secondes pour ouvrir la partition et la transposer."
     },
     "orig:sibelius:perf.scope": {
       "h": "b2708a5328cf",

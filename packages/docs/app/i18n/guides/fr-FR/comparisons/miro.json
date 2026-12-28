@@ -69,12 +69,12 @@
       "t": "Hacker News, 2023"
     },
     "alt:miro:orig.rev.q[3].text": {
-      "h": "86c23444bf30",
-      "t": "Je ne retrouve jamais ce que d'autres ont dessiné aussi vite que je retrouve un texte dans un document 1D."
+      "h": "94b5c421a580",
+      "t": "Ça me coûte de le dire, mais après avoir longtemps utilisé #Figjam à la place de #Miro, je trouve Miro moins intuitif et plus sujet aux bugs."
     },
     "alt:miro:orig.rev.q[3].source": {
-      "h": "6c28bd25fb65",
-      "t": "Hacker News, 2023"
+      "h": "3a48214ad6a9",
+      "t": "Mastodon, 2026-10-16"
     },
     "alt:miro:orig.rev.q[4].text": {
       "h": "baff61c5e4e5",
@@ -396,6 +396,10 @@
       "h": "ff18ed59c883",
       "t": "Ouvrez le fichier .mmd et modifiez le texte pour changer le schéma. Un lien partagé donne à chaque personne **une copie séparée**."
     },
+    "orig:miro:win.alt": {
+      "h": "a6c6c66bcfd0",
+      "t": "Neuf notes autocollantes jaunes sur un tableau Miro pour préparer un échange de graines"
+    },
     "orig:miro:plans": {
       "h": "c16180f45e9a",
       "t": "L’offre gratuite de Miro vous permet de **modifier trois tableaux**. L’offre Starter payante ajoute le vote et un minuteur."
@@ -425,8 +429,8 @@
       "t": "Passez à Excalidraw si vous esquissez, expliquez et faites du brainstorming surtout en petits groupes. Les invités peuvent esquisser ensemble gratuitement.\n\nPassez à Mermaid Live Editor si vos schémas doivent rester à côté du code ou des documents et changent souvent.\n\nSi vous avez déjà un organigramme Mermaid, collez son texte dans Excalidraw pour que le groupe puisse réorganiser les boîtes ensemble. Conservez le texte d’origine, car les modifications du dessin ne le mettront pas à jour.\n\n**Restez avec Miro si vous animez des ateliers**, invitez de nombreux invités ou gardez des tableaux durables sur lesquels toute une équipe compte. Les plans Starter et supérieurs incluent un minuteur et le vote.\n\nLes alternatives gratuites présentées ici n’égalent pas la combinaison d’outils d’atelier, de modèles et de connexions à d’autres applications de Miro."
     },
     "cmp:miro:method": {
-      "h": "4b9827e0baf2",
-      "t": "Miro a reçu des mises à jour pendant au moins 11 des 12 mois. Homebrew indique la version 0.11.134 au 1er mars 2026. Nous n’avons pas pu vérifier janvier, mais dans les deux cas, la note est A.\n\nNous avons utilisé les versions Web gratuites d’Excalidraw et de Mermaid Live Editor. Nous avons vérifié les fonctionnalités de Miro sur ses propres pages. Pour le déplacement et le zoom, nous avons utilisé l’aperçu public des organigrammes de Miro."
+      "h": "ce3a6e823398",
+      "t": "Pour l’image de Miro, nous avons créé un tableau d’exemple et masqué l’avatar, la bannière promotionnelle, l’invite IA et les commandes de réunion avec du CSS. Miro a reçu des mises à jour pendant au moins 11 des 12 mois. Homebrew indique la version 0.11.134 au 1er mars 2026. Nous n’avons pas pu vérifier janvier, mais dans les deux cas, la note est A.\n\nNous avons utilisé les versions Web gratuites d’Excalidraw et de Mermaid Live Editor. Nous avons vérifié les fonctionnalités de Miro sur ses propres pages. Pour le déplacement et le zoom, nous avons utilisé l’aperçu public des organigrammes de Miro."
     },
     "cmp:miro:row:together.note": {
       "h": "8ebab6a2f1c6",
@@ -525,12 +529,12 @@
       "t": "Hacker News, 2026"
     },
     "cmp:miro:fb[0].q[1].text": {
-      "h": "86c23444bf30",
-      "t": "Je ne retrouve jamais ce que d'autres ont dessiné aussi vite que je retrouve un texte dans un document 1D."
+      "h": "94b5c421a580",
+      "t": "Ça me coûte de le dire, mais après avoir longtemps utilisé #Figjam à la place de #Miro, je trouve Miro moins intuitif et plus sujet aux bugs."
     },
     "cmp:miro:fb[0].q[1].source": {
-      "h": "6c28bd25fb65",
-      "t": "Hacker News, 2023"
+      "h": "3a48214ad6a9",
+      "t": "Mastodon, 2026-10-16"
     },
     "cmp:miro:fb[0].q[2].text": {
       "h": "123f0b4471ec",
@@ -697,8 +701,8 @@
       "t": "Comment nous avons chronométré les deux applications et chaque manche"
     },
     "orig:miro:perf.summary": {
-      "h": "f00e3bf2159b",
-      "t": "**Excalidraw a rouvert un tableau de 1,600 notes autocollantes en un quart de seconde. Miro a mis un peu plus de trois secondes.** Dupliquer chaque note a pris environ un tiers de seconde dans Excalidraw et une seconde et demie dans Miro. Ajouter dix photos a pris moins de deux secondes dans Excalidraw et plus de quatre dans Miro. Supprimer, exporter et zoomer a pris largement moins d'une seconde dans les deux. Avec des tableaux plus petits, l'écart peut sembler bien moindre."
+      "h": "5da9774b1098",
+      "t": "**Excalidraw a rouvert un tableau bondé presque instantanément. Miro a pris un peu plus de trois secondes.** Excalidraw a aussi copié les notes et ajouté des photos plus vite. La suppression, l’exportation et le zoom ont pris bien moins d’une seconde dans les deux applications. Sur de plus petits tableaux, la différence peut être plus difficile à remarquer."
     },
     "orig:miro:perf.scope": {
       "h": "42358f5072fb",
@@ -717,8 +721,8 @@
       "t": "Durées médianes pour trois tâches sur un tableau de 1,600 notes autocollantes, trois manches par application · 27 décembre 2026"
     },
     "cmp:miro:trial.summary": {
-      "h": "f00e3bf2159b",
-      "t": "**Excalidraw a rouvert un tableau de 1,600 notes autocollantes en un quart de seconde. Miro a mis un peu plus de trois secondes.** Dupliquer chaque note a pris environ un tiers de seconde dans Excalidraw et une seconde et demie dans Miro. Ajouter dix photos a pris moins de deux secondes dans Excalidraw et plus de quatre dans Miro. Supprimer, exporter et zoomer a pris largement moins d'une seconde dans les deux. Avec des tableaux plus petits, l'écart peut sembler bien moindre."
+      "h": "5da9774b1098",
+      "t": "**Excalidraw a rouvert un tableau bondé presque instantanément. Miro a pris un peu plus de trois secondes.** Excalidraw a aussi copié les notes et ajouté des photos plus vite. La suppression, l’exportation et le zoom ont pris bien moins d’une seconde dans les deux applications. Sur de plus petits tableaux, la différence peut être plus difficile à remarquer."
     },
     "cmp:miro:trial.method": {
       "h": "68b836a64b83",

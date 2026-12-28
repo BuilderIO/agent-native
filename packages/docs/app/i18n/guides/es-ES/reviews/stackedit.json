@@ -432,6 +432,14 @@
       "h": "449545b8d69d",
       "t": "Hacker News, 2017"
     },
+    "hl:stackedit[5].text": {
+      "h": "533426f83d56",
+      "t": "…el texto nuevo que escribo siempre se inserta en lugares sin sentido. ¿A qué se debe? Sincronizo con Google Drive."
+    },
+    "hl:stackedit[5].source": {
+      "h": "4d20be2494c7",
+      "t": "GitHub, 2025 (no incluido en el recuento)"
+    },
     "rev:stackedit:story:preview-in-stackedit.b[3].t[0]": {
       "h": "2a24303e42b9",
       "t": "Importar un archivo existente dio un resultado distinto. Los cuatro diagramas Mermaid que contenía aparecieron como código."

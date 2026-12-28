@@ -85,8 +85,8 @@
       "t": "Primera página de la Grosse Fuge de Beethoven para cuarteto de cuerda abierta en MuseScore Studio"
     },
     "rev:musescore:perf": {
-      "h": "43fca9eba4e3",
-      "t": "MuseScore Studio transportó una partitura de 240 compases en 0,57 segundos en un Mac, frente a 0,40 en Sibelius First y 3,20 en LilyPond con Frescobaldi."
+      "h": "8db54711d5e0",
+      "t": "En un Mac, MuseScore Studio abrió una partitura larga más rápido que nadie. Sibelius First cambió su tonalidad un poco más rápido, pero ambos tardaron menos de un segundo. LilyPond con Frescobaldi tardó varios segundos."
     },
     "rev:musescore:method[0][0]": {
       "h": "5c3c0ca46012",
@@ -381,8 +381,8 @@
       "t": "La edición de pago Ultimate. Sibelius es una marca comercial de Avid, que no tiene relación con esta guía."
     },
     "orig:sibelius:perf.summary": {
-      "h": "708b50646df6",
-      "t": "Sibelius First y MuseScore Studio fueron rápidos en las tres tareas con una partitura de 240 compases. MuseScore Studio fue el más rápido al abrirla y Sibelius First al transportarla. LilyPond con Frescobaldi tardó varios segundos en abrirla y transportarla."
+      "h": "abb26c6a64aa",
+      "t": "**MuseScore Studio abrió una partitura larga más rápido que nadie. Sibelius First fue el más rápido en cambiar su tonalidad.** En un Mac, ambos la transpusieron en menos de un segundo y exportaron MIDI casi al instante. LilyPond con Frescobaldi tardó varios segundos en abrirla y transponerla."
     },
     "orig:sibelius:perf.scope": {
       "h": "b2708a5328cf",

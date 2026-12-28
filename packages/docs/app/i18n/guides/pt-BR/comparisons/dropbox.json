@@ -496,6 +496,10 @@
       "h": "cd15cb4549de",
       "t": "Os arquivos transmitidos ainda contam no seu armazenamento do Google se forem seus. Os arquivos excluídos ficam na Lixeira por 30 dias e depois são excluídos para sempre. Restaure-os da Lixeira antes disso. **Todos os 17 arquivos em um ZIP baixado mantiveram seus nomes, locais e conteúdos.**"
     },
+    "orig:dropbox:win.alt": {
+      "h": "09adb6282a4f",
+      "t": "Dropbox mostra Packing list.csv nos resultados de busca"
+    },
     "orig:dropbox:plans": {
       "h": "6330249a3be0",
       "t": "O Dropbox oferece 2 GB grátis no plano Basic. Para uma pessoa, o Plus inclui 2 TB pelo preço normal nos EUA de $11.99 por mês ou $9.99 por mês com cobrança anual. Verificado em dezembro de 2026."
@@ -565,8 +569,8 @@
       "t": "**Continue com o Dropbox** se os clientes abrem seus links todos os dias, você usa computadores emprestados e quer que tudo seja gerenciado para você.\n\nEscolha o **Google Drive** se seus clientes só precisam de um link e você não quer manter um servidor. Os 15 GB gratuitos são compartilhados com o Gmail e o Google Fotos.\n\nEscolha o Nextcloud se você quer links no estilo do Dropbox e uma cópia online, e pode cuidar de um servidor ou pagar uma empresa de hospedagem por mês. O software é grátis, mas o servidor não. Ele não está em Apps & Mods.\n\nEscolha o Syncthing se você usa principalmente seus próprios computadores, prioriza a privacidade e pode deixar algo ligado em casa. Você não precisa de um servidor.\n\nUse mais de um se fizer sentido: **Nextcloud para os arquivos que você compartilha, Syncthing para as pastas grandes entre seus próprios computadores.**"
     },
     "cmp:dropbox:method": {
-      "h": "b1e58e731d89",
-      "t": "Última atualização dezembro de 2026. Baseamos a tabela de recursos nas páginas de ajuda e documentação dos fabricantes, consultadas em 24 de dezembro de 2026. Deixamos de fora da tabela de recursos o trabalho em pasta compartilhada e a busca de arquivos porque não conseguimos verificar esses pontos no Dropbox. Executamos o Nextcloud 35.0.4 para as imagens e usamos seus manuais para conferir os recursos. Cronometramos o Syncthing, o Dropbox e o Google Drive entre dois Macs em 27 de dezembro. Também cronometramos o Syncthing e o Nextcloud no Linux em 26 de dezembro. Recorremos a relatos de usuários para entender o que acontece quando os dispositivos ficam offline ou duas pessoas editam o mesmo arquivo."
+      "h": "96afed66af02",
+      "t": "Última atualização dezembro de 2026. Baseamos a tabela de recursos nas páginas de ajuda e documentação dos fabricantes, consultadas em 24 de dezembro de 2026. O Dropbox Basic encontrou o arquivo pelo nome. Quatro minutos depois de salvá-lo, a busca por uma palavra do conteúdo não trouxe resultados. Não sabemos se a indexação havia terminado. Não testamos o compartilhamento com outra pessoa. Executamos o Nextcloud 35.0.4 para as imagens e usamos seus manuais para conferir os recursos. Cronometramos o Syncthing, o Dropbox e o Google Drive entre dois Macs em 27 de dezembro. Também cronometramos o Syncthing e o Nextcloud no Linux em 26 de dezembro. Recorremos a relatos de usuários para entender o que acontece quando os dispositivos ficam offline ou duas pessoas editam o mesmo arquivo."
     },
     "cmp:dropbox:row:a-copy-online-even-with-your-computers-off.note": {
       "h": "a48c7505cfa2",

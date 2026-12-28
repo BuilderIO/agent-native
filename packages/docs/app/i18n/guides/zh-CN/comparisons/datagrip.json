@@ -241,8 +241,8 @@
       "t": "从 DataGrip 搬到 DBeaver 有多容易？"
     },
     "alt:datagrip:app:dbeaver.rev.qa[0].a": {
-      "h": "e0d1dba09b2e",
-      "t": "**保留你的 DataGrip 项目文件夹。** DBeaver 有文档说明如何从中导入连接。你需要单独提供密码和 SSH 密钥。"
+      "h": "1b0cb2651ac9",
+      "t": "**DBeaver 可以导入你的连接。** 你需要重新输入密码并重新配置 SSH 隧道。DBeaver 保留了示例项目文件中的驱动程序、主机、端口、数据库和用户名。"
     },
     "alt:datagrip:app:dbeaver.rev.qa[0].sources[0]": {
       "h": "3761412b9347",
@@ -417,16 +417,16 @@
       "t": "重命名前列出受影响的查询，并写出让两个 schema 对齐的脚本。付费工作需订阅。"
     },
     "alt:datagrip:compat.table.row[1].c[0]": {
-      "h": "144d0bf265b7",
-      "t": "SQL 已打开，导入有文档说明"
+      "h": "6f0fb1508beb",
+      "t": "成功打开 SQL 文件并导入两个连接"
     },
     "alt:datagrip:compat.table.row[1].c[1]": {
       "h": "f3e7615e2f8e",
       "t": "结构列表免费"
     },
     "alt:datagrip:compat.table.row[1].c[2]": {
-      "h": "20ec07a94166",
-      "t": "对于连接，请导入 DataGrip 项目文件夹，并**单独提供密码和 SSH 密钥**。生成与架构匹配的脚本或比较整张表需要 Enterprise 或 Ultimate 套餐。"
+      "h": "4bf61722b82c",
+      "t": "**导入 DataGrip 项目文件夹**，然后重新输入密码并重新配置 SSH 隧道。生成与架构匹配的脚本或比较整张表需要 Enterprise 或 Ultimate 套餐。"
     },
     "alt:datagrip:compat.table.row[2].c[0]": {
       "h": "f02a9ee342da",
@@ -697,8 +697,8 @@
       "t": "如果您在工作中会使用多种数据库，并且想要一款免费的应用，可以切换到 DBeaver。\n\nDbGate Community 也可免费用于工作，并支持 MongoDB。\n\n如果您每天大部分时间都在编写复杂的 SQL，可以继续使用 DataGrip。**它的补全、安全重命名和比较功能组合起来，是免费应用无法比拟的。**\n\nDataGrip 会显示重命名会影响哪些查询，并生成脚本以统一两个架构。工作用途需要订阅，个人项目则免费。"
     },
     "cmp:datagrip:method": {
-      "h": "4a2958369d36",
-      "t": "DBeaver 仅付费版才有的每个功能，为 DBeaver Community 得半分。"
+      "h": "a58df6eb1851",
+      "t": "需要单独付费版本的功能不计分。DBeaver Community 在数据对比项获得半分，因为 Compare results 模组只检查两个已打开结果中已加载的行。"
     },
     "cmp:datagrip:row:browse-tables.note": {
       "h": "1d9351da7011",
@@ -921,8 +921,8 @@
       "t": "离开 DataGrip 后，我的数据会丢失吗？"
     },
     "cmp:datagrip:qa[2][1]": {
-      "h": "78b015edabdf",
-      "t": "**不会。无论您用哪款应用打开，数据都保留在数据库中。**DBeaver 可以导入 DataGrip 的连接，但不会导入密码或 SSH 密钥，因此请准备好这些信息和用户名。您的 SQL 文件也能在 DBeaver 和 DbGate 中打开，您还可以同时运行这些应用，慢慢决定。"
+      "h": "cb74b8011714",
+      "t": "**你的数据仍在数据库中。** DBeaver 可以导入连接，但需要重新输入密码并重新配置 SSH 隧道。DBeaver 和 DbGate 都能打开你的 SQL 文件，你可以在使用 DataGrip 的同时试用它们。"
     },
     "cmp:datagrip:qa[2][2]": {
       "h": "e5783224508d",

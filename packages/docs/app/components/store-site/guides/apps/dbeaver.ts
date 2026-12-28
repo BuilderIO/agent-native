@@ -76,8 +76,8 @@ export const dbeaver: AppGuide = {
         {
           app: "DataGrip project",
           cells: [
-            { status: "partial", text: "Listed in DBeaver’s import guide" },
-            "The guide covers connections. You’ll need to **supply passwords and SSH keys separately**. We haven’t tried the import.",
+            { status: "partial", text: "Connection details imported" },
+            "**You’ll need to enter passwords and set up SSH tunnels again.** DBeaver kept the host and username from our sample project files.",
           ],
         },
         {
@@ -113,7 +113,7 @@ export const dbeaver: AppGuide = {
     "This review covers DBeaver Community for Mac. We used the makers’ documentation for project imports, comparison tools, SQL suggestions, toolbar settings and AI chat.",
   method: [
     [
-      "We opened 10 published SQL files in DBeaver Community 26.3.1 on Linux and checked the editor tabs and the file-open log.",
+      "We opened 10 published SQL files in DBeaver Community 26.3.1 on Linux and checked the editor tabs and the file-open log.\n\nOn a Mac, DBeaver 26.3.1 imported two connections from DataGrip project files we wrote by hand.",
     ],
     [
       "We checked how version 26.3.1 displayed 50,000 rows after we raised the limit from 200. We measured one pause with PostgreSQL and two with SQLite.\n\nThe waits were about 20 seconds with PostgreSQL and about eight with SQLite.",
@@ -122,7 +122,7 @@ export const dbeaver: AppGuide = {
       "The feature comparison uses DataGrip as the reference. Most of DBeaver’s user feedback comes from Hacker News.",
     ],
     [
-      "Each feature available only in a paid edition of DBeaver earns half a point for DBeaver Community.",
+      "Features that require a separate paid edition earn no points. DBeaver Community gets half credit for comparing data because the Compare results mod checks only the rows loaded in two open results.",
     ],
   ],
   original: "datagrip",

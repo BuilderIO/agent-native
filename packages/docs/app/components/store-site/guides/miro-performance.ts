@@ -1,7 +1,7 @@
 import type { Trial } from "../store-fieldwork";
 
 const summary =
-  "**Excalidraw reopened a board of 1,600 sticky notes in a quarter of a second. Miro took just over three seconds.** Duplicating every note took about a third of a second in Excalidraw and a second and a half in Miro. Adding ten photos took under two seconds in Excalidraw and over four in Miro. Deleting, exporting and zooming took well under a second in both. Smaller boards may feel much closer.";
+  "**Excalidraw reopened a crowded board almost instantly. Miro took just over three seconds.** Excalidraw also copied notes and added photos faster. Deleting, exporting and zooming took well under a second in both apps. On smaller boards the difference may be harder to notice.";
 const method =
   "On December 27, 2026, we used both web apps in Chrome 159.0.8154.113 on one Mac mini (M4, 10 cores, 16 GB of memory, macOS 27.2). Both boards held the same 1,600 sticky notes with the same text, sizes and positions. After practice we ran three rounds, alternating which app went first, and used the middle time. The first tenth of a second behind the faster app costs no points. We timed from the key press, click or drop to the last visible change on the board. A job counts toward the grade only if at least one app needs a second or more.";
 const limits =

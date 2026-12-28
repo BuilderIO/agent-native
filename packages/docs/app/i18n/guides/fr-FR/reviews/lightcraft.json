@@ -117,8 +117,8 @@
       "t": "La grille de photos de LightCraft montre des mufliers, le Cervin et un phare sur la côte. Le Cervin s’ouvre en grand au-dessus d’une rangée de petites images, puis la grille revient."
     },
     "rev:lightcraft:perf": {
-      "h": "702d4b968317",
-      "t": "**Lightroom Classic a exporté 20 photos raw en environ deux fois moins de temps que darktable.** RawTherapee prend sensiblement plus de temps, et LightCraft peut prendre plusieurs minutes, même avec un correctif de plantage que la version de ses créateurs ne comporte pas.\n\nPour ouvrir un nouveau dossier, darktable et RawTherapee semblent presque instantanés, et darktable éclaircit un lot le plus vite."
+      "h": "d925cef13833",
+      "t": "Dans nos tests, **Lightroom Classic a exporté les photos RAW presque deux fois plus vite que darktable.** RawTherapee prend sensiblement plus de temps, et LightCraft peut prendre plusieurs minutes, même avec un correctif de plantage que la version de ses créateurs ne comporte pas.\n\nPour ouvrir un nouveau dossier, darktable et RawTherapee semblent presque instantanés, et darktable éclaircit un lot le plus vite."
     },
     "rev:lightcraft:method[0][0]": {
       "h": "c013dbbc61ce",

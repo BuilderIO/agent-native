@@ -109,8 +109,8 @@
       "t": "O menu Export as no drawDB abre a opção DBML para um banco de dados de voos."
     },
     "rev:drawdb:perf": {
-      "h": "3cfb9a86eaeb",
-      "t": "**Com 1,600 tabelas, o dbdiagram.io ficou pronto primeiro depois de importar e depois de organizar. O ChartDB ficou pronto primeiro depois de renomear uma coluna ou excluir uma tabela.**\n\ndrawDB mostra o diagrama rápido, depois a página trava por um tempo. Nossos tempos incluem essa espera.\n\nDiagramas menores podem se comportar de forma diferente."
+      "h": "db92c8b98443",
+      "t": "**dbdiagram.io foi o mais rápido para importar e organizar um grande diagrama de banco de dados. O ChartDB respondeu mais rápido a edições menores** como renomear uma coluna ou excluir uma tabela.\n\nO drawDB mostrou o diagrama rapidamente e depois travou. Os tempos incluem essa espera. Diagramas menores podem se comportar de outra forma."
     },
     "rev:drawdb:method[0][0]": {
       "h": "379254ec29c1",
@@ -437,8 +437,8 @@
       "t": "Compare alternativas ao dbdiagram.io"
     },
     "orig:dbdiagram-io:perf.summary": {
-      "h": "3cfb9a86eaeb",
-      "t": "**Com 1,600 tabelas, o dbdiagram.io ficou pronto primeiro depois de importar e depois de organizar. O ChartDB ficou pronto primeiro depois de renomear uma coluna ou excluir uma tabela.**\n\ndrawDB mostra o diagrama rápido, depois a página trava por um tempo. Nossos tempos incluem essa espera.\n\nDiagramas menores podem se comportar de forma diferente."
+      "h": "db92c8b98443",
+      "t": "**dbdiagram.io foi o mais rápido para importar e organizar um grande diagrama de banco de dados. O ChartDB respondeu mais rápido a edições menores** como renomear uma coluna ou excluir uma tabela.\n\nO drawDB mostrou o diagrama rapidamente e depois travou. Os tempos incluem essa espera. Diagramas menores podem se comportar de outra forma."
     },
     "orig:dbdiagram-io:perf.scope": {
       "h": "5fb00ff78515",

@@ -705,8 +705,8 @@
       "t": "Zed 中的分割窗格。"
     },
     "cmp:vs-code:gridIntro": {
-      "h": "9990a312e28a",
-      "t": "**Zed 不依賴 VS Code 的程式碼，也能涵蓋 VS Code 的大部分功能。** 你會少了 VS Code 的擴充功能、並排檢視合併衝突的功能，以及在瀏覽器中工作的能力，筆記本功能也有限。\n\n相較之下，它更擅長一次編輯多個檔案。**VS Code (OSS) 採用 VS Code 的開放原始碼核心。**\n\n即時協作、開發容器和快捷鍵都需要多做一些設定。**Cursor 涵蓋了大部分相同項目。** 合併衝突、即時協作、連接埠轉送和在瀏覽器中工作僅能部分支援，而且它的程式碼是閉源的。"
+      "h": "02fd9d3b0c9b",
+      "t": "**Zed 不依賴 VS Code 的程式碼，也能涵蓋 VS Code 的大部分功能。** 你會少了 VS Code 的擴充功能、並排檢視合併衝突的功能，以及在瀏覽器中工作的能力，筆記本功能也有限。\n\n相較之下，它更擅長一次編輯多個檔案。**VS Code (OSS) 採用 VS Code 的開放原始碼核心。**\n\n即時協作、開發容器和快捷鍵都需要多做一些設定。**Cursor 涵蓋了大部分相同項目。** 即時協作、連接埠轉送和在瀏覽器中工作僅能部分支援，而且它的程式碼是閉源的。"
     },
     "cmp:vs-code:takeaway": {
       "h": "641daa1c8eb8",
@@ -725,7 +725,7 @@
       "t": "四款編輯器都有終端機。在 VS Code (OSS) 中，指令會在執行編輯器的那台機器上執行。"
     },
     "cmp:vs-code:row:debugging.note": {
-      "h": "fa37430017f9",
+      "h": "df465886686d",
       "t": "VS Code、Zed 和 Cursor 都有偵錯工具。Open VSX 上有 Python 偵錯工具，。VS Code (OSS) 的偵錯方式相同，只要透過擴充功能安裝語言偵錯工具即可。"
     },
     "cmp:vs-code:row:vscode-extensions.note": {
@@ -761,8 +761,8 @@
       "t": "VS Code、VS Code (OSS) 和 Zed 都能讓您選取兩個檔案並檢視差異。在 Cursor 中，請使用內建的 Compare Active File With… 命令。"
     },
     "cmp:vs-code:row:extensions.note": {
-      "h": "decfbe0317ea",
-      "t": "VS Code 的擴充功能市集規模遠大於其他產品。VS Code (OSS) 和 Cursor 使用規模較小的 Open VSX。Zed 則有自己的市集。"
+      "h": "1280a39c7e3e",
+      "t": "VS Code 的擴充功能市集規模遠大於其他產品。VS Code (OSS) 和 Cursor 使用規模較小的 Open VSX。Zed 則有自己的市集。Cursor 要求登入才能搜尋。在未登入狀態下，我們可以透過 ID 安裝 Python、Jupyter、Vim、Cline 和 httpYac，但 Cursor 無法透過這種方式找到 Live Share 或 Microsoft 的 C/C++ 擴充功能。"
     },
     "cmp:vs-code:row:panels.note": {
       "h": "d005645f757f",
@@ -777,7 +777,7 @@
       "t": "VS Code 和 Zed 都能切換模型。如需在 VS Code (OSS) 中取得建議，免費的 Twinny 擴充功能支援 Mistral、DeepSeek 和 OpenRouter。Cursor 也能切換模型，但新個人方案中，若要在代理中使用其他公司的模型，需要訂閱每月 $30 以上的方案，另計用量費用。服務商可能會收取使用費。"
     },
     "cmp:vs-code:row:agents.note": {
-      "h": "6989b0de4338",
+      "h": "865cd1aafce2",
       "t": "VS Code、Zed 和 Cursor 都支援 Claude Code 和 Codex。Open VSX 上有這兩款擴充功能，。VS Code (OSS) 從 Open VSX 安裝它們，而非從 Microsoft 的市集安裝。"
     },
     "cmp:vs-code:row:parallel.note": {
@@ -785,15 +785,15 @@
       "t": "VS Code、Zed 和 Cursor 都能同時執行多個代理。在 VS Code (OSS) 中，代理來自擴充功能，因此可透過擴充功能同時執行多個代理。"
     },
     "cmp:vs-code:row:merge.note": {
-      "h": "ba1e31910706",
-      "t": "VS Code 和 VS Code (OSS) 會在結果上方顯示兩個版本。Zed 會在檔案中標示衝突，並讓您選擇其中一方或保留雙方內容。在 Cursor 中，您可以請代理解決衝突。"
+      "h": "f7ba1921560a",
+      "t": "VS Code 和 VS Code (OSS) 會在結果上方顯示兩個版本。Zed 會在檔案中標出衝突，並允許你選擇任意一方或雙方。在 Cursor 中，無需 AI 即可直接在檔案內保留其中一方或雙方的變更。啟用 Git 合併編輯器後，Cursor 會在可編輯結果上方並排顯示兩處變更。"
     },
     "cmp:vs-code:row:notebooks.note": {
       "h": "2a1142ad1eae",
       "t": "VS Code 可透過免費擴充功能開啟 Jupyter 筆記本。VS Code (OSS) 內建 Jupyter 筆記本檔案編輯器。我們尚未確認它能否執行儲存格。Zed 能在一般檔案中執行儲存格，但沒有完整的筆記本編輯器。Cursor 可透過免費的 Jupyter 擴充功能執行筆記本儲存格。"
     },
     "cmp:vs-code:row:web-requests.note": {
-      "h": "57b4d94b7f2f",
+      "h": "df8cd66ea991",
       "t": "VS Code 有免費的 httpYac 擴充功能。Open VSX 上也有，。它在 VS Code (OSS) 中的運作方式相同。Zed 的 Kulala HTTP 擴充功能需要搭配另一個工具。Cursor 可使用來自 Open VSX 的 httpYac。"
     },
     "cmp:vs-code:row:containers.note": {

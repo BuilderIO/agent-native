@@ -409,8 +409,8 @@
       "t": "Le formulaire New Split Inbox dans Agent-Native Mail, avec Studio reviews comme nom d'onglet et « Studio review » comme filtre d'objet"
     },
     "rev:mail:perf": {
-      "h": "5de15cc49eb1",
-      "t": "Gmail a encore affiché la boîte de réception en premier, d'environ une demi-seconde. L'écart était autrefois beaucoup plus large. Notre correctif du 27 décembre a réduit l'attente des dix premières lignes dans Agent-Native Mail de près de 18 secondes à environ une seconde et demie. Les deux applications ont ouvert une conversation de 44 messages en environ deux secondes."
+      "h": "674f1ac1d06d",
+      "t": "**Gmail a affiché la boîte de réception environ une demi-seconde plus tôt.** Les deux applications ont ouvert une longue conversation depuis un lien direct en environ deux secondes. Un correctif daté du 27 décembre a réduit l’attente pour les premiers messages dans la boîte de réception d’Agent-Native Mail de près de 18 secondes à environ une seconde et demie."
     },
     "rev:mail:slides[1].alt": {
       "h": "dc801212e924",

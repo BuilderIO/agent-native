@@ -65,12 +65,12 @@
       "t": "Hacker News，2022"
     },
     "alt:omnigraffle:orig.rev.q[1].text": {
-      "h": "47b2c436556d",
-      "t": "Draw.io 很不错，但 Omni 的精致感很特别。"
+      "h": "666d816bbb7c",
+      "t": "我用 OmniGraffle 为研究论文绘制了很多图表，简单的和复杂的都有。"
     },
     "alt:omnigraffle:orig.rev.q[1].source": {
-      "h": "e8a31ec03d5c",
-      "t": "Hacker News，2021"
+      "h": "14de70a38462",
+      "t": "TidBITS Talk, 2025-12-16"
     },
     "alt:omnigraffle:orig.rev.q[2].text": {
       "h": "0939daaaf1b8",
@@ -777,8 +777,8 @@
       "t": "在 Mac 上对比 OmniGraffle 和 Excalidraw"
     },
     "cmp:omnigraffle:add[1].summary": {
-      "h": "99d2803fbad7",
-      "t": "Excalidraw 打开一张有 2,400 个图形的图纸不到一秒。OmniGraffle 仅显示窗口就需要近十秒。在 OmniGraffle 中复制 10,000 个图形并删除它们各需十多秒，而在 Excalidraw 中各需不到一秒。"
+      "h": "78cabac6fa33",
+      "t": "**Excalidraw 在不到一秒内打开了一张复杂图。OmniGraffle 仅显示窗口就花了近十秒。** 在同一台 Mac 上，复制一个大型形状组和删除它，每一步在 OmniGraffle 中都超过十秒，在 Excalidraw 中则不到一秒。"
     },
     "cmp:omnigraffle:add[1].method": {
       "h": "1a68b0283caa",

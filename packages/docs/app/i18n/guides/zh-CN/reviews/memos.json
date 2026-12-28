@@ -85,8 +85,8 @@
       "t": "**Apple Notes 归档无法导入。** Memos 的导入页面只接受其自己的 ZIP 备份，并拒绝了我们的 Apple Notes Markdown 文件。"
     },
     "rev:memos:perf": {
-      "h": "0173b7be2816",
-      "t": "**Apple Notes 打开一篇约 176,000 词的笔记用了 0.14 秒。** Memos 用了 0.79 秒，AFFiNE 用了 18.3 秒。粘贴并保存的速度在 Memos 中最快，在 AFFiNE 中最慢，两者相差数分钟。在 Apple Notes 和 Memos 中查找一个单词的速度很快，在 AFFiNE 中则较慢。篇幅更短的笔记之间的差距可能要小得多。"
+      "h": "b1ae652c95e6",
+      "t": "**Apple Notes 几乎瞬间打开了一篇很长的笔记。AFFiNE 花了约 18 秒。** Memos 打开它不到一秒，而且粘贴和保存最快。同一项粘贴和保存操作在 AFFiNE 中花了几分钟。Apple Notes 和 Memos 查找单词也更快。笔记较短时，差距可能小得多。"
     },
     "rev:memos:method[0][0]": {
       "h": "005524f72f14",

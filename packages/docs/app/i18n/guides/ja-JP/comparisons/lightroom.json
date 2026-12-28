@@ -629,8 +629,8 @@
       "t": "大量の写真コレクションを整理するなら"
     },
     "orig:lightroom:perf.summary": {
-      "h": "702d4b968317",
-      "t": "**仕上がった撮影データを書き出すのが最も速いのはLightroom Classicで、darktableが僅差で続きます。** RawTherapeeは明らかに時間がかかり、LightCraftは開発元公式リリースにないクラッシュ修正を入れても数分かかることがあります。\n\n新しいフォルダを開く処理はdarktableとRawTherapeeがほぼ瞬時に感じられ、バッチの明るさ調整が最も速いのはdarktableです。"
+      "h": "d925cef13833",
+      "t": "私たちのテストでは、**Lightroom Classic は darktable の約2倍の速さで RAW 写真を書き出せました。** RawTherapeeは明らかに時間がかかり、LightCraftは開発元公式リリースにないクラッシュ修正を入れても数分かかることがあります。\n\n新しいフォルダを開く処理はdarktableとRawTherapeeがほぼ瞬時に感じられ、バッチの明るさ調整が最も速いのはdarktableです。"
     },
     "orig:lightroom:perf.scope": {
       "h": "fc6d92ee8954",
@@ -885,8 +885,8 @@
       "t": "Cameraderie、2026"
     },
     "cmp:lightroom:trial.summary": {
-      "h": "702d4b968317",
-      "t": "**仕上がった撮影データを書き出すのが最も速いのはLightroom Classicで、darktableが僅差で続きます。** RawTherapeeは明らかに時間がかかり、LightCraftは開発元公式リリースにないクラッシュ修正を入れても数分かかることがあります。\n\n新しいフォルダを開く処理はdarktableとRawTherapeeがほぼ瞬時に感じられ、バッチの明るさ調整が最も速いのはdarktableです。"
+      "h": "d925cef13833",
+      "t": "私たちのテストでは、**Lightroom Classic は darktable の約2倍の速さで RAW 写真を書き出せました。** RawTherapeeは明らかに時間がかかり、LightCraftは開発元公式リリースにないクラッシュ修正を入れても数分かかることがあります。\n\n新しいフォルダを開く処理はdarktableとRawTherapeeがほぼ瞬時に感じられ、バッチの明るさ調整が最も速いのはdarktableです。"
     },
     "cmp:lightroom:trial.method": {
       "h": "b3491c8dfe26",

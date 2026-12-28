@@ -14,8 +14,8 @@
       "t": "Skydive 是 OpenAI 在 ChatGPT 桌面应用中的语音和屏幕操作层。您说话或打字，它就会在您观看时点击、输入，并在应用之间移动，屏幕上还会有标注和笔记覆盖显示。**在 Mac 上，2026 年 12 月 27 日，Skydive 在面包店订单表上完成了全部九次尝试。Freefall 完成了 9 次中的 8 次，Opensky 6 次，LocalDive 3 次，DeskDive 0 次。**我们要求每个应用各做三次：选择一份订单、勾选一个复选框并保存一份配送备注。只有当应用完全按您的要求操作，且保存的备注在重新加载后仍然存在时，我们才算一次任务成功。\n\n**在我们 2026 年 12 月 26 日在租用的 Linux 机器上使用本地模型的测试中，下面四款免费应用都没有在虚构的电子表格中正确修改所要求的单元格。**DeskDive 唯一一次看得见的成功，只是高亮了那个单元格，那是引导，不是编辑。\n\nOpenAI 按套餐和按周限制用量：Pro 100 约每周 5 小时，Pro 200 约 10 小时，Pro 500 约 25 小时（均为 Default 速度），与 ChatGPT 和 Codex 共用同一额度池。**如果问题出在那个额度池上，答案在于每款免费应用如何使用您自己的模型时间，而不是额度更长。**"
     },
     "alt:openai-skydive:orig.intro": {
-      "h": "75abf65d9ade",
-      "t": "Skydive 是 ChatGPT 在 Mac 和 Windows 上的电脑操作模式。你用语音或文字描述任务，看着它在屏幕上完成。"
+      "h": "c4d73b391bce",
+      "t": "Skydive 是 ChatGPT 在 Mac 和 Windows 上的电脑操作模式。你用语音或文字描述任务，看着它在屏幕上完成。将于 2027 年 1 月 4 日停止运行的智能体属于 skydive.com，这是与 OpenAI 的 Skydive 不同的产品。"
     },
     "alt:openai-skydive:orig.rev.intro": {
       "h": "f75f1c538289",

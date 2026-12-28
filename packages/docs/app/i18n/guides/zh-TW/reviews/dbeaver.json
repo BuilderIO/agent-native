@@ -105,8 +105,8 @@
       "t": "**DataGrip 瀏覽較快，DBeaver 匯出較快。** DataGrip 較早顯示出一份大型 PostgreSQL 結果。DBeaver 較早完成了大型 CSV 匯出。"
     },
     "rev:dbeaver:method[0][0]": {
-      "h": "2260fb37924a",
-      "t": "我們在 Linux 上的 DBeaver Community 26.3.1 中開啟了 10 個已公開的 SQL 檔案，並檢查了編輯器分頁與開檔日誌。"
+      "h": "91ca8c1be0cc",
+      "t": "我們在 Linux 上的 DBeaver Community 26.3.1 中開啟了 10 個已公開的 SQL 檔案，並檢查了編輯器分頁與開檔日誌。\n\n在 Mac 上，DBeaver 26.3.1 從我們手動編寫的 DataGrip 專案檔中匯入了兩個連線。"
     },
     "rev:dbeaver:method[1][0]": {
       "h": "569d8151eb0f",
@@ -153,12 +153,12 @@
       "t": "DBeaver 開啟了全部十個檔案。我們沒有連線到資料庫，也沒有執行 SQL。"
     },
     "rev:dbeaver:compat.table.row[1].c[0]": {
-      "h": "e872bdd3db14",
-      "t": "已列於 DBeaver 的匯入指南中"
+      "h": "e26e21e15596",
+      "t": "已匯入連線資訊"
     },
     "rev:dbeaver:compat.table.row[1].c[1]": {
-      "h": "f44c15460015",
-      "t": "該指南涵蓋了連線設定，但您仍需**另外提供密碼與 SSH 金鑰**。我們尚未實際測試過匯入流程。"
+      "h": "75f01a1b2d03",
+      "t": "**你需要重新輸入密碼並重新設定 SSH 通道。** DBeaver 保留了範例專案檔中的主機和使用者名稱。"
     },
     "rev:dbeaver:compat.table.row[2].c[0]": {
       "h": "7623b3d1fa6b",
@@ -873,8 +873,8 @@
       "t": "DataGrip 沒有 PostgreSQL 除錯器。免費版 DBeaver 需要安裝擴充功能，且您的伺服器端也必須安裝對應的擴充套件。"
     },
     "rev:dbeaver:method[3][0]": {
-      "h": "4a2958369d36",
-      "t": "每項僅在 DBeaver 付費版中提供的功能，會為 DBeaver Community 計入半分。"
+      "h": "a58df6eb1851",
+      "t": "需要另行付費版本的功能不計分。DBeaver Community 在資料比對項目獲得半分，因為 Compare results 模組只會檢查兩個已開啟結果中已載入的資料列。"
     },
     "rev:dbeaver:compat.table.row[3].c[0]": {
       "h": "237ae23382a2",

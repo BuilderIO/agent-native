@@ -336,6 +336,10 @@
       "h": "4b34b9f76eec",
       "t": "Imagen de MailCraft: para importar archivos .pst necesitas la aplicación de escritorio."
     },
+    "orig:outlook:win.alt": {
+      "h": "32113473c534",
+      "t": "Outlook para Mac con la bandeja de entrada a la izquierda y el calendario a la derecha"
+    },
     "orig:outlook:plans": {
       "h": "82727664e8c6",
       "t": "Outlook para Mac es gratis para uso personal. Microsoft ofrece correo sin anuncios por una cuota. Microsoft 365 Personal incluye Word y Excel y cuesta $9.99 al mes o $99.99 al año en EE. UU. Precios comprobados en diciembre de 2026."
@@ -357,8 +361,8 @@
       "t": "para trasladar el correo de una pequeña empresa fuera de Microsoft"
     },
     "orig:outlook:perf.summary": {
-      "h": "099ce13cd284",
-      "t": "**La app de escritorio de MailCraft fue la más rápida en las tres tareas en un Mac.** Ella y Thunderbird abrieron siete mensajes en menos de un segundo en total, mientras que Outlook tardó unos tres segundos. Outlook mostró la bandeja de entrada antes que Thunderbird al arrancar, pero tardó más en buscar."
+      "h": "9da631b7c125",
+      "t": "**La app de escritorio de MailCraft fue la más rápida en Mac al mostrar la bandeja de entrada, buscar y abrir mensajes.** MailCraft y Thunderbird abrieron un lote de mensajes en menos de un segundo, mientras que Outlook tardó unos tres segundos. Outlook mostró la bandeja de entrada antes que Thunderbird, pero buscó más lentamente."
     },
     "orig:outlook:perf.scope": {
       "h": "9db6bfcfacc0",
@@ -509,8 +513,8 @@
       "t": "Tiempo intermedio de tres rondas por tarea · Mac · 28 de diciembre de 2026"
     },
     "cmp:outlook:trial.summary": {
-      "h": "099ce13cd284",
-      "t": "**La app de escritorio de MailCraft fue la más rápida en las tres tareas en un Mac.** Ella y Thunderbird abrieron siete mensajes en menos de un segundo en total, mientras que Outlook tardó unos tres segundos. Outlook mostró la bandeja de entrada antes que Thunderbird al arrancar, pero tardó más en buscar."
+      "h": "9da631b7c125",
+      "t": "**La app de escritorio de MailCraft fue la más rápida en Mac al mostrar la bandeja de entrada, buscar y abrir mensajes.** MailCraft y Thunderbird abrieron un lote de mensajes en menos de un segundo, mientras que Outlook tardó unos tres segundos. Outlook mostró la bandeja de entrada antes que Thunderbird, pero buscó más lentamente."
     },
     "cmp:outlook:trial.method": {
       "h": "b3262c1f599b",

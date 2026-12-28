@@ -149,7 +149,7 @@ export const datagrip: GuideData = {
       {
         id: "compare-data",
         name: "Compare the data in two tables",
-        values: ["verified", "partial", "partial"],
+        values: ["verified", "partial", "missing"],
         note: "Comparing whole tables needs DBeaver Enterprise or Ultimate. For free DBeaver, the Compare results mod covers two open results, using only the rows already loaded. Comparing whole tables needs DbGate Premium.",
         sources: [
           "https://www.jetbrains.com/help/datagrip/compare-data.html",
@@ -160,7 +160,7 @@ export const datagrip: GuideData = {
       {
         id: "compare-structure",
         name: "Compare two database structures",
-        values: ["verified", "partial", "partial"],
+        values: ["verified", "partial", "missing"],
         note: "DataGrip and DBeaver both list the differences. DataGrip also writes the script that makes them match, which DBeaver keeps for Enterprise and Ultimate. DbGate’s database compare tool is part of Premium, so free DbGate has no structure compare.",
         sources: [
           "https://www.jetbrains.com/help/datagrip/schema-comparison-and-migration.html",
@@ -171,7 +171,7 @@ export const datagrip: GuideData = {
       {
         id: "result-charts",
         name: "Turn a result into a chart",
-        values: ["verified", "partial", "partial"],
+        values: ["verified", "missing", "missing"],
         note: "DBeaver’s charts for query results start with its paid Lite edition. DbGate’s charts are part of its paid Premium edition.",
         sources: [
           "https://www.jetbrains.com/help/datagrip/tables-view-data.html",
@@ -237,7 +237,7 @@ export const datagrip: GuideData = {
       {
         id: "visual-query-builder",
         name: "Build a query by dragging tables",
-        values: ["missing", "partial", "partial"],
+        values: ["missing", "missing", "missing"],
         note: "It’s a long-standing request for DataGrip. DBeaver has one in Lite and higher editions. DbGate’s visual query designer is part of Premium.",
         sources: [
           "https://youtrack.jetbrains.com/issue/DBE-2638",
@@ -259,7 +259,7 @@ export const datagrip: GuideData = {
       {
         id: "scheduled-tasks",
         name: "Run a job on a schedule",
-        values: ["missing", "partial", "partial"],
+        values: ["missing", "missing", "partial"],
         note: "DataGrip has no built-in scheduler for a query. DBeaver keeps its scheduler for Enterprise and Ultimate. DbGate schedules your own scripts from its server side, with a cron line at the top of the script.",
         sources: [
           "https://youtrack.jetbrains.com/issue/DBE-6657",
@@ -270,7 +270,7 @@ export const datagrip: GuideData = {
       {
         id: "ai-chat",
         name: "Ask AI about your database",
-        values: ["verified", "verified", "partial"],
+        values: ["verified", "verified", "missing"],
         note: "DataGrip’s assistant is a plug-in that needs a JetBrains AI plan, your own AI key or a model on your computer. Free DBeaver’s chat works with OpenAI, GitHub Copilot, or a model on your computer through Ollama. DbGate’s AI assistant is part of Premium.",
         sources: [
           "https://www.jetbrains.com/help/datagrip/ai-assistant.html",
@@ -292,7 +292,7 @@ export const datagrip: GuideData = {
       {
         id: "mongodb",
         name: "MongoDB",
-        values: ["verified", "partial", "verified"],
+        values: ["verified", "missing", "verified"],
         note: "DBeaver connects to MongoDB in Lite and higher editions. DbGate includes MongoDB in its free edition.",
         sources: [
           "https://www.jetbrains.com/help/datagrip/mongodb.html",
@@ -393,7 +393,7 @@ export const datagrip: GuideData = {
     ],
     [
       "Will I lose my data if I leave DataGrip?",
-      "**No. Your data stays in your database, whichever app you open it with.** DBeaver can import your DataGrip connections, but not passwords or SSH keys, so have those and your user names handy. Your SQL files open in DBeaver and DbGate too, and you can run the apps side by side while you decide.",
+      "**Your data stays in the database.** DBeaver can import your connections. You’ll need to enter passwords and set up SSH tunnels again. Both DBeaver and DbGate open your SQL files, so you can try them alongside DataGrip.",
       "How DBeaver imports connections",
       "https://github.com/dbeaver/dbeaver/wiki/How-to-import-Connections-from-External-Tools",
     ],
@@ -407,5 +407,5 @@ export const datagrip: GuideData = {
   takeaway:
     "Switch to DBeaver if you use many kinds of database at work and want one free app.\n\nDbGate Community is also free for work and includes MongoDB.\n\nStay with DataGrip if you write complex SQL for most of the day. **Its completion, safe renaming and comparisons are the parts the free apps don’t match together.**\n\nDataGrip shows which queries a rename affects and writes a script to bring two schemas into line. You need a subscription for paid work, but personal projects are free.",
   method:
-    "Each feature available only in a paid edition of DBeaver earns half a point for DBeaver Community.",
+    "Features that require a separate paid edition earn no points. DBeaver Community gets half credit for comparing data because the Compare results mod checks only the rows loaded in two open results.",
 };

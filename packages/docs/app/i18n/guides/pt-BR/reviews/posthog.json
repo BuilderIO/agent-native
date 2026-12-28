@@ -357,8 +357,8 @@
       "t": "Hacker News, 2023"
     },
     "rev:posthog:note:behavioral-cohorts": {
-      "h": "6037a0223dde",
-      "t": "O Amplitude não inclui coortes comportamentais salvas no plano grátis. O Plus inclui 20."
+      "h": "b2e365438600",
+      "t": "A tabela de preços do Amplitude diz que salvar coortes exige um plano pago, mas em 28 de dezembro salvamos uma em um novo espaço de trabalho gratuito."
     },
     "rev:posthog:note:error-tracking": {
       "h": "7345e9c30be6",

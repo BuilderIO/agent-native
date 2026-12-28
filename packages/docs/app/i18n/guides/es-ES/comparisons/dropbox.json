@@ -496,6 +496,10 @@
       "h": "cd15cb4549de",
       "t": "Los archivos transmitidos siguen contando para tu almacenamiento de Google si son tuyos. Los archivos eliminados permanecen en la Papelera durante 30 días y después se borran para siempre. Restáuralos desde la Papelera antes de que pase ese plazo. **Los 17 archivos de un ZIP descargado conservaron sus nombres, ubicaciones y contenido.**"
     },
+    "orig:dropbox:win.alt": {
+      "h": "09adb6282a4f",
+      "t": "Dropbox muestra Packing list.csv en los resultados de búsqueda"
+    },
     "orig:dropbox:plans": {
       "h": "6330249a3be0",
       "t": "Dropbox ofrece 2 GB gratis con Basic. Para una persona, Plus incluye 2 TB por el precio habitual en EE. UU. de $11.99 al mes o $9.99 al mes con facturación anual. Consultado en diciembre de 2026."
@@ -565,8 +569,8 @@
       "t": "**Siga con Dropbox** si sus clientes abren sus enlaces a diario, trabaja con ordenadores prestados y quiere que todo se gestione por usted.\n\nElige **Google Drive** si a tus clientes les basta con un enlace y no quieres mantener un servidor. Los 15 GB gratuitos se comparten con Gmail y Google Fotos.\n\nElija Nextcloud si quiere enlaces al estilo de Dropbox y una copia online, y puede administrar un servidor usted mismo o pagar mensualmente a una empresa de alojamiento. El software es gratis, pero el servidor no. No está en Apps & Mods.\n\nElija Syncthing si casi todo el uso es entre usted y sus propios ordenadores, la privacidad es lo más importante y puede dejar algo encendido en casa. No necesita un servidor.\n\nUse más de uno si le conviene: **Nextcloud para los archivos que comparte, Syncthing para las carpetas grandes entre sus propios ordenadores.**"
     },
     "cmp:dropbox:method": {
-      "h": "b1e58e731d89",
-      "t": "Última actualización: diciembre de 2026. Basamos la tabla de funciones en las páginas de ayuda y documentación de los fabricantes, consultadas el 24 de diciembre de 2026. Dejamos fuera de la tabla de funciones el trabajo en una carpeta compartida y la búsqueda de archivos porque no pudimos comprobarlo en Dropbox. Probamos Nextcloud 35.0.4 para las capturas y consultamos sus manuales para comprobar las funciones. Medimos Syncthing, Dropbox y Google Drive entre dos Mac el 27 de diciembre. También medimos Syncthing y Nextcloud en Linux el 26 de diciembre. Para saber qué ocurre cuando los dispositivos están sin conexión o cuando dos personas editan el mismo archivo, nos basamos en los informes de los usuarios."
+      "h": "96afed66af02",
+      "t": "Última actualización: diciembre de 2026. Basamos la tabla de funciones en las páginas de ayuda y documentación de los fabricantes, consultadas el 24 de diciembre de 2026. Dropbox Basic encontró un archivo por su nombre. Cuatro minutos después de guardarlo, buscar una palabra del contenido no dio resultados. No sabemos si había terminado la indexación. No probamos a compartirlo con otra persona. Probamos Nextcloud 35.0.4 para las capturas y consultamos sus manuales para comprobar las funciones. Medimos Syncthing, Dropbox y Google Drive entre dos Mac el 27 de diciembre. También medimos Syncthing y Nextcloud en Linux el 26 de diciembre. Para saber qué ocurre cuando los dispositivos están sin conexión o cuando dos personas editan el mismo archivo, nos basamos en los informes de los usuarios."
     },
     "cmp:dropbox:row:a-copy-online-even-with-your-computers-off.note": {
       "h": "a48c7505cfa2",

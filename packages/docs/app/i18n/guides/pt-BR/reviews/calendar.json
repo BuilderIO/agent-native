@@ -469,8 +469,8 @@
       "t": "Vista semanal do Agent-Native Calendar com dois fusos horários ao lado de três eventos, Studio planning, Review new concepts e Design workshop"
     },
     "rev:calendar:perf": {
-      "h": "11bfc4a7edf4",
-      "t": "**O Agent-Native Calendar importou 5,000 eventos em 1.2 segundos. O Thunderbird levou quase três minutos.** Navegar por cinco meses também foi mais rápido no Agent-Native Calendar. O Thunderbird encontrou cinco eventos um pouco mais rápido."
+      "h": "6d7e8494cf11",
+      "t": "**O Agent-Native Calendar importou um calendário inteiro em segundos. O Thunderbird levou quase três minutos.** No mesmo Mac, o Agent-Native Calendar também trocava de mês mais rápido, enquanto o Thunderbird era um pouco mais rápido ao encontrar eventos."
     },
     "rev:calendar:story:week-planning.b[0].t[0]": {
       "h": "6ea373b478fc",

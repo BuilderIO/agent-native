@@ -39,4 +39,11 @@ export const stackeditHighlights: ReviewQuote[] = [
     source: "Hacker News, 2017",
     url: "https://news.ycombinator.com/item?id=16019001",
   },
+  {
+    kind: "bad",
+    text: "…the new text I write is always spliced into incoherent places. What is causing this problem? I am syncing with Google Drive.",
+    emphasis: "syncing with Google Drive",
+    source: "GitHub, 2025 (not included in the count)",
+    url: "https://github.com/benweet/stackedit/issues/1882",
+  },
 ];

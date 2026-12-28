@@ -421,8 +421,8 @@
       "t": "需要 Premium 套餐。"
     },
     "orig:solidworks:perf.summary": {
-      "h": "d47871d84ad6",
-      "t": "**在 Windows 上用 4,000 个零件的模型做三项任务，SolidCraft 全部最快。** 打开模型、导出模型和移动一个零件，它都比 SOLIDWORKS 和 FreeCAD 先完成。打开和移动零件时 SOLIDWORKS 快于 FreeCAD，导出时 FreeCAD 快得多。\n\n这只是一个由许多相同零件组成的模型，其他模型上的速度可能不同。"
+      "h": "c3f52fcdce09",
+      "t": "**SolidCraft 在 Windows 上打开大型模型、移动零件和导出模型的速度最快。** SOLIDWORKS 打开模型和移动零件都比 FreeCAD 快，但 FreeCAD 导出要快得多。该模型使用了许多相同的零件，因此其他设计的结果可能不同。"
     },
     "orig:solidworks:perf.scope": {
       "h": "428ce516df11",
@@ -681,8 +681,8 @@
       "t": "Hacker News，2025，谈的是 1.0 版本"
     },
     "cmp:solidworks:trial.summary": {
-      "h": "d47871d84ad6",
-      "t": "**在 Windows 上用 4,000 个零件的模型做三项任务，SolidCraft 全部最快。** 打开模型、导出模型和移动一个零件，它都比 SOLIDWORKS 和 FreeCAD 先完成。打开和移动零件时 SOLIDWORKS 快于 FreeCAD，导出时 FreeCAD 快得多。\n\n这只是一个由许多相同零件组成的模型，其他模型上的速度可能不同。"
+      "h": "c3f52fcdce09",
+      "t": "**SolidCraft 在 Windows 上打开大型模型、移动零件和导出模型的速度最快。** SOLIDWORKS 打开模型和移动零件都比 FreeCAD 快，但 FreeCAD 导出要快得多。该模型使用了许多相同的零件，因此其他设计的结果可能不同。"
     },
     "cmp:solidworks:trial.method": {
       "h": "6ca0be0664d2",

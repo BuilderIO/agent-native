@@ -329,8 +329,8 @@
       "t": "Substance 3D Designer에서 만든 돌 머티리얼을 연결된 블록으로 표시한 모습, 원기둥에 적용한 모습, 평면 이미지"
     },
     "orig:substance-3d-designer:perf.summary": {
-      "h": "0c0012a9614c",
-      "t": "**Mac에서 그래프를 열고 변경을 보여주는 것은 Material Maker가 가장 빨랐습니다.** Designer는 맵 세 장을 1초도 안 되어 저장했고, MaterialCraft는 약 2초, Material Maker는 약 11초가 걸렸습니다."
+      "h": "97db985c314f",
+      "t": "**Mac에서 그래프를 열고 변경을 보여주는 것은 Material Maker가 가장 빨랐습니다.** Designer는 맵 세 장을 1초도 안 되어 저장했고, MaterialCraft는 약 2초, Material Maker는 약 11초가 걸렸습니다.\n\n속도 등급은 MaterialCraft Mac 앱 기준입니다. Get에서는 웹 버전이 열립니다. 둘 다 0.5.0이지만 이 비교에는 Mac 앱만 포함되었습니다."
     },
     "orig:substance-3d-designer:perf.scope": {
       "h": "954b97b45b2a",
@@ -457,8 +457,8 @@
       "t": "GitHub, 2026"
     },
     "cmp:substance-3d-designer:trial.summary": {
-      "h": "0c0012a9614c",
-      "t": "**Mac에서 그래프를 열고 변경을 보여주는 것은 Material Maker가 가장 빨랐습니다.** Designer는 맵 세 장을 1초도 안 되어 저장했고, MaterialCraft는 약 2초, Material Maker는 약 11초가 걸렸습니다."
+      "h": "97db985c314f",
+      "t": "**Mac에서 그래프를 열고 변경을 보여주는 것은 Material Maker가 가장 빨랐습니다.** Designer는 맵 세 장을 1초도 안 되어 저장했고, MaterialCraft는 약 2초, Material Maker는 약 11초가 걸렸습니다.\n\n속도 등급은 MaterialCraft Mac 앱 기준입니다. Get에서는 웹 버전이 열립니다. 둘 다 0.5.0이지만 이 비교에는 Mac 앱만 포함되었습니다."
     },
     "cmp:substance-3d-designer:trial.method": {
       "h": "af0fcd11525d",

@@ -97,8 +97,8 @@
       "t": "Una semana de reuniones inventadas en el calendario de MailCraft"
     },
     "rev:mailcraft:perf": {
-      "h": "099ce13cd284",
-      "t": "**La app de escritorio de MailCraft fue la más rápida en las tres tareas en un Mac.** Ella y Thunderbird abrieron siete mensajes en menos de un segundo en total, mientras que Outlook tardó unos tres segundos. Outlook mostró la bandeja de entrada antes que Thunderbird al arrancar, pero tardó más en buscar."
+      "h": "9da631b7c125",
+      "t": "**La app de escritorio de MailCraft fue la más rápida en Mac al mostrar la bandeja de entrada, buscar y abrir mensajes.** MailCraft y Thunderbird abrieron un lote de mensajes en menos de un segundo, mientras que Outlook tardó unos tres segundos. Outlook mostró la bandeja de entrada antes que Thunderbird, pero buscó más lentamente."
     },
     "rev:mailcraft:compat.heading": {
       "h": "23b3b2248a3c",
@@ -313,8 +313,8 @@
       "t": "para trasladar el correo de una pequeña empresa fuera de Microsoft"
     },
     "orig:outlook:perf.summary": {
-      "h": "099ce13cd284",
-      "t": "**La app de escritorio de MailCraft fue la más rápida en las tres tareas en un Mac.** Ella y Thunderbird abrieron siete mensajes en menos de un segundo en total, mientras que Outlook tardó unos tres segundos. Outlook mostró la bandeja de entrada antes que Thunderbird al arrancar, pero tardó más en buscar."
+      "h": "9da631b7c125",
+      "t": "**La app de escritorio de MailCraft fue la más rápida en Mac al mostrar la bandeja de entrada, buscar y abrir mensajes.** MailCraft y Thunderbird abrieron un lote de mensajes en menos de un segundo, mientras que Outlook tardó unos tres segundos. Outlook mostró la bandeja de entrada antes que Thunderbird, pero buscó más lentamente."
     },
     "orig:outlook:perf.scope": {
       "h": "9db6bfcfacc0",
