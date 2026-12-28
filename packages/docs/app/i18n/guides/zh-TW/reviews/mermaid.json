@@ -587,6 +587,10 @@
     "rev:mermaid:story:sequence.clip.alt": {
       "h": "789704f7e9b1",
       "t": "Mermaid Live Editor 顯示一張虛構的班機延誤時序圖，輸入 Gate->>Passengers: Boarding time 會新增一條交接箭頭，並把後面的 Gate change 訊息下移，然後刪除該行即恢復原始圖表"
+    },
+    "rev:mermaid:story:database.clip.alt": {
+      "h": "0dd9848768c7",
+      "t": "Mermaid Live Editor 顯示一張虛構的機場資料庫 erDiagram，輸入 BOOKING ||--|{ TICKET : \"issues\" 會在 BOOKING 下方新增一個已連結的 TICKET 表格，然後刪除該行即恢復三表圖"
     }
   }
 }

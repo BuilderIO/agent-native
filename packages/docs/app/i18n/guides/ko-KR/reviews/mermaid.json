@@ -587,6 +587,10 @@
     "rev:mermaid:story:sequence.clip.alt": {
       "h": "789704f7e9b1",
       "t": "가상의 항공편 지연 시퀀스 다이어그램을 보여주는 Mermaid Live Editor에서 Gate->>Passengers: Boarding time를 입력하면 새 인수인계 화살표가 추가되고 뒤쪽 Gate change 메시지가 아래로 이동하며, 그 줄을 삭제하면 원래 다이어그램으로 돌아옵니다"
+    },
+    "rev:mermaid:story:database.clip.alt": {
+      "h": "0dd9848768c7",
+      "t": "가상의 공항 데이터베이스 erDiagram을 보여주는 Mermaid Live Editor에서 BOOKING ||--|{ TICKET : \"issues\"를 입력하면 BOOKING 아래에 연결된 TICKET 테이블이 추가되고, 그 줄을 삭제하면 세 테이블 다이어그램으로 돌아옵니다"
     }
   }
 }

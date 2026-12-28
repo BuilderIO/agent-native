@@ -587,6 +587,10 @@
     "rev:mermaid:story:sequence.clip.alt": {
       "h": "789704f7e9b1",
       "t": "架空のフライト遅延シーケンス図を表示する Mermaid Live Editor で、Gate->>Passengers: Boarding time と入力すると新しい受け渡し矢印が追加され、後続の Gate change メッセージが下にずれ、その行を削除すると元の図に戻ります"
+    },
+    "rev:mermaid:story:database.clip.alt": {
+      "h": "0dd9848768c7",
+      "t": "架空の空港データベース erDiagram を表示する Mermaid Live Editor で、BOOKING ||--|{ TICKET : \"issues\" と入力すると BOOKING の下にリンクした TICKET テーブルが追加され、その行を削除すると3テーブルの図に戻ります"
     }
   }
 }
