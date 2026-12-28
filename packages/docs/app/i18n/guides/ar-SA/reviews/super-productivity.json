@@ -503,6 +503,18 @@
     "rev:super-productivity:story:integrations-and-focus.clip.alt": {
       "h": "25ed5ba470b7",
       "t": "تطبيق Super Productivity على الويب 20.4.0WB مع مهمتين خياليتين لليوم حيث تُدرج Settings ثم Plugins ثم Integrations إضافات موفر المشكلات بما فيها GitHub Issues دون توصيل أي منها، ثم يعيد Today قائمة البداية"
+    },
+    "rev:super-productivity:story:use-on-a-phone.b[3].img[0].alt": {
+      "h": "1290ef9b85b9",
+      "t": "قائمة مهام اليوم في تطبيق Super Productivity على Android للهاتف مع مهام تجريبية نموذجية وتنقل سفلي لـ Today وPlanner والإضافة وPanels وMenu والعنوان Plan it. Do it. Done."
+    },
+    "rev:super-productivity:story:use-on-a-phone.b[3].img[0].detail": {
+      "h": "35e2c7a24f86",
+      "t": "لقطة شاشة الهاتف"
+    },
+    "rev:super-productivity:story:use-on-a-phone.credit[0]": {
+      "h": "8362c621f7d1",
+      "t": "لقطة شاشة الهاتف: Super Productivity (MIT)، github.com/super-productivity/super-productivity"
     }
   }
 }
