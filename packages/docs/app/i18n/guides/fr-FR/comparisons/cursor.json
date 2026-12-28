@@ -852,41 +852,29 @@
       "h": "6cd49c0652e4",
       "t": "Impossible à tester pour l'instant"
     },
-    "cmp:cursor:speed[VS Code (OSS)]": {
-      "h": "f08301dd1ff0",
-      "t": "VS Code (OSS) tient sa note de rapidité de notre test du 24 décembre. Il ne participait pas au test avec Cursor."
-    },
     "cmp:cursor:trial.scope": {
-      "h": "e4190445263b",
-      "t": "Trois à cinq tours par tâche · Mac · 27 décembre 2026"
+      "h": "cd6454198007",
+      "t": "Trois tours par tâche · Mac · 28 décembre 2026"
     },
     "cmp:cursor:trial.summary": {
-      "h": "35a9bd4969f5",
-      "t": "**Zed a été nettement plus rapide sur les trois tâches impliquant de gros fichiers.** Cursor a trié légèrement plus vite que VS Code. VS Code a été légèrement plus rapide pour passer le texte en majuscules et supprimer les lignes en double."
+      "h": "496a02263bba",
+      "t": "**Zed a été beaucoup plus rapide sur les trois tâches avec de gros fichiers.** VS Code arrive deuxième, suivi de Cursor. VS Code (OSS) a été le plus lent des quatre."
     },
     "cmp:cursor:trial.method": {
-      "h": "461b6db7311f",
-      "t": "27 décembre 2026 · Nous avons testé Microsoft VS Code 1.151.1, Cursor (aujourd'hui Grok Build) 3.36.4 et Zed 1.33.0 sur un seul M4 Mac mini doté de 16 GB de mémoire sous macOS 26.6.2. Nous avons utilisé des profils neufs, sans connexion, et des fichiers texte fictifs de 27 et 49 MB. Nous avons vérifié chaque fichier enregistré par rapport au résultat attendu. Nous n'avons mesuré ni le démarrage, ni l'ouverture des fichiers, ni la frappe, ni l'IA, ni les projets comportant de nombreux fichiers. De petits fichiers peuvent donner des résultats différents.\n\nDans VS Code et Cursor, une extension chronométrait chaque commande jusqu'à ce que l'application signale l'enregistrement du fichier. Zed ne pouvait pas l'exécuter, nous avons donc chronométré depuis juste avant le raccourci clavier jusqu'à la dernière modification du fichier sur le disque. VS Code et Cursor se sont relayés pour commencer en premier sur le tri et le passage en majuscules. Nous avons ajouté deux tours aux trois prévus pour les deux tâches, car les temps de passage en majuscules de Cursor variaient de plus de 15%. Zed a exécuté ces tâches plus tard dans la journée. Nous redémarrions Zed avant chaque tâche et les autres une fois par tour. En revérifiant les deux tâches avec un redémarrage avant chacune, les temps ont varié d'au plus 13.4%, pour le passage en majuscules dans VS Code. Nous n'avons pas pu supprimer les espaces en fin de ligne dans Zed sur le gros fichier, nous avons donc choisi la suppression des doublons avant de chronométrer cette tâche. Les trois se sont relayés pour commencer en premier. Le test du 24 décembre utilisait des fichiers et des tâches différents, ses temps ne sont donc pas directement comparables."
+      "h": "e9e2f47406ed",
+      "t": "28 décembre 2026 · Nous avons testé Microsoft VS Code 1.151.1, Cursor (désormais Grok Build) 3.36.4, Zed 1.33.0 et VS Code (OSS), c’est-à-dire code-server 4.150.0 exécuté dans Agent-Native 0.2.2050. Les quatre tournaient sur un même Mac mini M4 avec 16 Go de mémoire et macOS 26.6.2, sans connexion à un compte, avec des fichiers texte factices de 27 et 49 Mo. Nous n’avons mesuré ni le démarrage, ni l’ouverture de fichiers, ni la frappe, ni l’IA, ni les projets comportant de nombreux fichiers. De petits fichiers peuvent donner d’autres résultats.\n\nNous avons utilisé les mêmes raccourcis clavier dans les quatre applications et enregistré juste après chaque commande. Le chronomètre tournait juste avant le raccourci jusqu’à la dernière écriture du fichier sur le disque. Chaque fichier enregistré correspondait au résultat attendu. Les applications passaient à tour de rôle en premier. VS Code, Cursor et Zed redémarraient avec un profil vierge avant chaque tâche. VS Code (OSS) gardait une seule session serveur ouverte et nous ouvrions un nouveau fichier pour chaque tâche. Il avertissait que chaque fichier était volumineux, et nous choisissions Open Anyway avant de lancer le chrono sans modifier aucun réglage. Agent-Native restait aussi ouvert, masqué, pendant que nous chronométrions les trois autres.\n\nNous avons répété le tour 2 pour les quatre applications parce que d’autres processus utilisaient 11,6 % du processeur juste avant que Zed ne supprime les lignes en double, contre 0,1 % à 0,3 % pour les autres applications. Notre seuil est un écart de 10 points entre applications sur une même tâche. Le script a répété les trois tâches, mais seule la suppression des doublons dépassait le seuil. Nous avons conservé les temps initiaux de tri et de mise en majuscules. Les temps exclus de suppression des doublons en millisecondes étaient de 2 501,75 pour VS Code, 3 127,18 pour Cursor, 3 623,45 pour VS Code (OSS) et 342,50 pour Zed. Ces temps remplacent nos tests des 24 et 27 décembre."
     },
     "cmp:cursor:trial.gn[Cursor]": {
-      "h": "094c211b181d",
-      "t": "Cursor a mis 2.5 secondes pour trier 800,000 lignes et enregistrer. Zed a mis 0.2. VS Code a été à peu près aussi lent que Cursor sur les trois tâches impliquant de gros fichiers."
+      "h": "ca5211186d50",
+      "t": "Cursor a mis 2,5 secondes pour trier 800 000 lignes et enregistrer. Zed a mis 0,2. Cursor a mis entre 9 % et 30 % de temps en plus que VS Code."
     },
-    "cmp:cursor:add[0].scope": {
-      "h": "bbf1007bf70c",
-      "t": "Cinq tours sur un seul Mac · 27 décembre 2026"
+    "cmp:cursor:trial.gn[VS Code]": {
+      "h": "75403d906ea7",
+      "t": "VS Code a mis 2,3 secondes pour trier 800 000 lignes et enregistrer. Zed a mis 0,2."
     },
-    "cmp:cursor:add[0].metric": {
-      "h": "063ed07d8416",
-      "t": "Cursor et code-server autonome"
-    },
-    "cmp:cursor:add[0].summary": {
-      "h": "8df52c0f08a6",
-      "t": "**Cursor a terminé les trois modifications importantes plus tôt.** Transformer un fichier entier en majuscules a pris environ deux fois moins de temps dans Cursor. Cette comparaison utilise code-server autonome. La note de VS Code (OSS) dans le tableau concerne la version intégrée à Agent-Native."
-    },
-    "cmp:cursor:add[0].method": {
-      "h": "cb8df01baf99",
-      "t": "Cursor s'est exécuté sous la forme de l'application de bureau Grok Build 3.36.4 déconnectée sur un Mac M4 avec macOS 26.6.2. Nous avons exécuté code-server 4.150.0 (Code 1.150.0) directement sur le Mac avec Chrome fonctionnant sans fenêtre visible. Les deux ont démarré avec des profils neufs. Une extension a chronométré chaque commande jusqu'à l'enregistrement du fichier. Nous avions sélectionné le texte au préalable et avons vérifié chaque fichier enregistré ensuite. Nous avons ajouté deux tours parce que les temps en majuscules de Cursor variaient de plus de 15%."
+    "cmp:cursor:trial.gn[VS Code (OSS)]": {
+      "h": "0a7f7a0a88d3",
+      "t": "VS Code (OSS) a mis 3,1 secondes pour trier 800 000 lignes et enregistrer. VS Code a mis 2,3 et Zed 0,2."
     }
   }
 }
