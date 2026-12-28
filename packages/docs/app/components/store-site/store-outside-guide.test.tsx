@@ -390,6 +390,9 @@ it("shows Wispr Flow alongside the three earlier dictation results", async () =>
   expect(html).toContain("24.6");
   expect(html).toContain("57.3");
   expect(html).not.toContain("couldn’t sign in to Wispr Flow");
+  expect(html).toContain("openwhispr.com/use-cases/iphone");
+  expect(html).toContain("OpenWhispr offers an iPhone and iPad app");
+  expect(html).not.toContain("There are no phone apps");
   expect(html).not.toContain('id="score-wispr-flow"');
 });
 

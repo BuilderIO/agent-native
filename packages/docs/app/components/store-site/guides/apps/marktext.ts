@@ -21,7 +21,7 @@ export const marktext: AppGuide = {
       "**It costs nothing, and it is being updated again.** After more than four years without a release, new versions have been coming since May 2026; Typora costs $14.99 once, before tax.",
     ],
     bad: [
-      "**Wide table rows can lose text on save.** Saving after a title change cut off text in rows wider than their headings, while editing in source view (Ctrl+E) first kept the text.",
+      "**Make a copy before editing a table with a | inside a cell.** Saving one file lost about 8,000 words across 212 rows. Switching to source view (Ctrl+E) before editing kept the text.",
       "**Your Mac may block it at first.** The Mac download is unsigned, so macOS may refuse to open it until you allow it.",
       "**Pasted table rows and exported pictures can break.** Tab-separated text pasted into a table collapsed rows into a single cell, and an exported web page linked to a picture on our own computer.",
     ],

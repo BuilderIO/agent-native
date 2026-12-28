@@ -36,6 +36,7 @@ export const designcraft: AppGuide = {
       "**Fast PDF exports.** We could proof a whole book again in a few seconds after a correction.",
     ],
     bad: [
+      "**Save before reloading the web app.** You can lose unsaved edits.",
       "**Imported text can disappear.** We lost headings when fonts were missing, and DesignCraft skips endnotes without warning.",
       "**Unreliable InDesign handoffs.** Only 5 of 16 layouts came back to InDesign intact.",
       "**Blue gradients can band in PDF/X-1a.** One user reported gray or brown bands in blue gradients exported to PDF/X-1a.",
