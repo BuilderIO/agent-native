@@ -317,7 +317,11 @@ function FeaturePanel({
               </th>
               {columns.map((i) => (
                 <td key={i} className="py-1 text-center align-middle">
-                  <Mark status={row.values[i] ?? "unknown"} />
+                  {row.shown?.includes(i) ? (
+                    <span className="block text-xs">{row.reasons?.[i]}</span>
+                  ) : (
+                    <Mark status={row.values[i] ?? "unknown"} />
+                  )}
                 </td>
               ))}
             </tr>

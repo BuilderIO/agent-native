@@ -312,6 +312,7 @@ export function FeatureReport({
                       sources,
                       mod,
                       tested,
+                      shown,
                     } = row;
                     const cellLabel = (status: Status, i: number) =>
                       (status === "unknown" && reasons?.[i]) ||
@@ -362,7 +363,11 @@ export function FeatureReport({
                               className="border-t border-[var(--b-border-subtle)] p-0 text-center"
                               key={apps[i]}
                             >
-                              {status === "mod" ? (
+                              {shown?.includes(i) ? (
+                                <span className="block px-1 py-2 text-xs text-[var(--b-text-secondary)]">
+                                  {reasons?.[i]}
+                                </span>
+                              ) : status === "mod" ? (
                                 <a
                                   href={sources[i]}
                                   className="inline-flex min-h-11 max-w-full flex-col items-center justify-center gap-1 py-1 text-xs [overflow-wrap:anywhere] max-sm:hyphens-auto max-sm:[hyphenate-limit-chars:10_4_4] max-sm:[-webkit-hyphenate-limit-before:4] max-sm:[-webkit-hyphenate-limit-after:4] text-lime-300 light:text-lime-800! sm:flex-row sm:text-sm hover:underline"
