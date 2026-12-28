@@ -1753,6 +1753,7 @@ it.each(["conductor", "tableplus"])(
     const { page, html } = await germanSpeedPage(slug);
     expect(page.separateTests).toBeFalsy();
     const grades = html.split("<tbody")[1]?.split("</tbody>")[0];
+    assert(grades);
     expect(grades.match(/href="#performance"/g)).toHaveLength(3);
     expect(html).not.toContain("war in zwei Tests dabei");
     expect(html).not.toContain("kommt in zwei Vergleichen vor");

@@ -2114,7 +2114,8 @@ it("pins every generated separate-tests note across comparisons and reviews and 
     ).toContain("About these grades");
   }
   // oracle-change: the second Dropbox page test now has Dropbox too, so the note names Google Drive.
-  expectedBySlug.dropbox = expectedBySlug.dropbox!.replace(
+  assert(expectedBySlug.dropbox);
+  expectedBySlug.dropbox = expectedBySlug.dropbox.replace(
     "the one with Dropbox.",
     "the one with Google Drive.",
   );

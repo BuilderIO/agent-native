@@ -7,10 +7,10 @@ export const googlePhotos: OriginalGuide = {
   name: "Google Photos",
   icon: "/store-preview/brands/google-photos.png",
   window: {
-    src: "/store-preview/guides/google-photos/phone-google-photos.webp",
-    width: 568,
-    height: 893,
-    alt: "The Google Photos home screen on a phone, with memories above recent photos",
+    src: "/store-preview/guides/google-photos/photos-picture-1228.webp",
+    width: 1600,
+    height: 913,
+    alt: "Google Photos showing cats, food and landscapes in the photo grid.",
   },
   slides: [
     {

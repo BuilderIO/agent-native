@@ -444,6 +444,10 @@
       "h": "351cb7e54b99",
       "t": "Immich 사진: Library of Congress"
     },
+    "orig:google-photos:win.alt": {
+      "h": "8744d766a2f7",
+      "t": "Google 포토의 격자 보기에 나란히 표시된 고양이, 음식, 풍경 사진."
+    },
     "orig:google-photos:plans": {
       "h": "611a4c5f65d0",
       "t": "Google은 Gmail 및 Drive와 공유하는 **15 GB를 무료로 제공합니다**.\n\n미국에서는 100 GB가 월 $1.99이고 5 TB가 $19.99입니다. 2026년 12월 확인."
@@ -451,10 +455,6 @@
     "orig:google-photos:guideLink": {
       "h": "28c8b507fe05",
       "t": "무료 Google Photos 대안 비교"
-    },
-    "orig:google-photos:win.alt": {
-      "h": "edff80f58fc6",
-      "t": "최근 사진 위에 추억이 표시된 휴대전화의 Google Photos 홈 화면"
     },
     "orig:google-photos:slides[0].alt": {
       "h": "edff80f58fc6",
