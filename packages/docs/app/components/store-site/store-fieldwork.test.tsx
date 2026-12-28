@@ -603,12 +603,14 @@ it("grades the Linux CAD apps apart and keeps the Mac grades", () => {
   const speed = (app: string) =>
     rows.find((row) => row.app === app)?.performance;
   expect(speed("CADCraft")).toBe(100);
-  expect(speed("LibreCAD")).toBeCloseTo(70.58364759938, 8);
+  // oracle-change: LibreCAD’s grade now comes from its December 27 Mac test.
+  expect(speed("LibreCAD")).toBeCloseTo(66.7336503462, 8);
   expect(speed("QCAD Community")).toBeCloseTo(17.10129660541, 8);
   expect(fieldwork?.trial?.runs.map(({ tasks }) => tasks.length)).toEqual([
     4, 4,
   ]);
-  const linux = fieldwork?.additionalTrials?.at(0);
+  // oracle-change: LibreCAD’s Mac test is listed before the Linux one.
+  const linux = fieldwork?.additionalTrials?.at(1);
   assert(linux);
   const linuxApps = ["CADCraft", "LibreCAD", "QCAD Community"];
   expect(100 / (speedRatios(linuxApps, linux)[0] ?? 0)).toBeCloseTo(
@@ -618,7 +620,13 @@ it("grades the Linux CAD apps apart and keeps the Mac grades", () => {
   const mac = fieldwork?.trial?.source;
   for (const [id, sources, apps, score] of [
     ["cadcraft", [mac], ["AutoCAD", "CADCraft"], 100],
-    ["librecad", [linux.source], linuxApps, 70.58],
+    // oracle-change: LibreCAD’s review takes its grade from the new Mac test.
+    [
+      "librecad",
+      [fieldwork?.additionalTrials?.at(0)?.source, linux.source],
+      ["CADCraft", "LibreCAD"],
+      66.73,
+    ],
     ["qcad", [linux.source], linuxApps, 17.1],
   ] as const) {
     const review = reviews.find((item) => item.id === id);
