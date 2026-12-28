@@ -569,8 +569,8 @@
       "t": "Posso levar meus rascunhos comigo?"
     },
     "alt:google-docs:compat.body": {
-      "h": "d7566a203a9d",
-      "t": "**Resolva comentários e sugestões primeiro.** Não testamos quão bem eles passam em um download."
+      "h": "ef2c909872b2",
+      "t": "**Comentários e sugestões podem vir juntos.** No nosso teste, um comentário, uma inserção sugerida e uma exclusão sugerida continuaram funcionando nos quatro apps. Não testamos respostas nem comentários resolvidos, então resolva esses primeiro."
     },
     "alt:google-docs:compat.evidence": {
       "h": "284631ccd89c",
@@ -997,8 +997,8 @@
       "t": "Posso levar meus documentos comigo?"
     },
     "cmp:google-docs:qa[1][1]": {
-      "h": "f9829b5e50d7",
-      "t": "**Sim. O Google Docs pode baixar um documento como um arquivo do Word**, e os quatro apps os abrem. Para mover tudo de uma vez, o Google Takeout pode exportar seu Drive inteiro. Resolva comentários e sugestões abertos primeiro, porque não testamos quão bem eles passam."
+      "h": "3145233b3935",
+      "t": "**Sim. O Google Docs pode baixar um documento como um arquivo do Word**, e os quatro apps os abrem. Para mover tudo de uma vez, o Google Takeout pode exportar seu Drive inteiro. No nosso teste, um comentário e duas sugestões vieram juntos e continuaram funcionando nos quatro apps. Não testamos respostas nem comentários resolvidos, então resolva esses primeiro."
     },
     "cmp:google-docs:qa[1][2]": {
       "h": "834ccb921cb1",

@@ -569,8 +569,8 @@
       "t": "Kann ich meine Entwürfe mitnehmen?"
     },
     "alt:google-docs:compat.body": {
-      "h": "d7566a203a9d",
-      "t": "**Klärung von Kommentaren und Vorschlägen zuerst.** Wir haben nicht getestet, wie gut sie bei einem Download übertragen werden."
+      "h": "ef2c909872b2",
+      "t": "**Kommentare und Vorschläge können mitkommen.** In unserem Test funktionierten ein Kommentar, eine vorgeschlagene Einfügung und eine vorgeschlagene Löschung in allen vier Apps weiter. Antworten oder erledigte Kommentare haben wir nicht ausprobiert, klären Sie diese also zuerst."
     },
     "alt:google-docs:compat.evidence": {
       "h": "284631ccd89c",
@@ -997,8 +997,8 @@
       "t": "Kann ich meine Dokumente mitnehmen?"
     },
     "cmp:google-docs:qa[1][1]": {
-      "h": "f9829b5e50d7",
-      "t": "**Ja. Google Docs kann ein Dokument als Word-Datei herunterladen**, und alle vier Apps öffnen sie. Um alles auf einmal zu verschieben, kann Google Takeout Ihr ganzes Drive exportieren. Klären Sie offene Kommentare und Vorschläge zuerst, weil wir nicht getestet haben, wie gut sie übertragen werden."
+      "h": "3145233b3935",
+      "t": "**Ja. Google Docs kann ein Dokument als Word-Datei herunterladen**, und alle vier Apps öffnen sie. Um alles auf einmal zu verschieben, kann Google Takeout Ihr ganzes Drive exportieren. In unserem Test wurden ein Kommentar und zwei Vorschläge übernommen und funktionierten in allen vier Apps weiter. Antworten oder erledigte Kommentare haben wir nicht ausprobiert, klären Sie diese also zuerst."
     },
     "cmp:google-docs:qa[1][2]": {
       "h": "834ccb921cb1",

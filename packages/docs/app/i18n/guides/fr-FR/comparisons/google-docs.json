@@ -569,8 +569,8 @@
       "t": "Puis-je emporter mes brouillons avec moi ?"
     },
     "alt:google-docs:compat.body": {
-      "h": "d7566a203a9d",
-      "t": "**Réglez d’abord les commentaires et suggestions.** Nous n’avons pas testé dans quelle mesure ils survivent à un téléchargement."
+      "h": "ef2c909872b2",
+      "t": "**Les commentaires et suggestions peuvent suivre.** Lors de notre test, un commentaire, une insertion suggérée et une suppression suggérée fonctionnaient toujours dans les quatre applications. Nous n’avons pas essayé les réponses ni les commentaires résolus, réglez-les donc d’abord."
     },
     "alt:google-docs:compat.evidence": {
       "h": "284631ccd89c",
@@ -997,8 +997,8 @@
       "t": "Puis-je emporter mes documents avec moi ?"
     },
     "cmp:google-docs:qa[1][1]": {
-      "h": "f9829b5e50d7",
-      "t": "**Oui. Google Docs peut télécharger un document au format Word**, et les quatre applications les ouvrent. Pour tout déplacer d’un coup, Google Takeout peut exporter tout votre Drive. Réglez d’abord les commentaires et suggestions ouverts, car nous n’avons pas testé dans quelle mesure ils survivent."
+      "h": "3145233b3935",
+      "t": "**Oui. Google Docs peut télécharger un document au format Word**, et les quatre applications les ouvrent. Pour tout déplacer d’un coup, Google Takeout peut exporter tout votre Drive. Lors de notre test, un commentaire et deux suggestions ont suivi et fonctionnaient toujours dans les quatre applications. Nous n’avons pas essayé les réponses ni les commentaires résolus, réglez-les donc d’abord."
     },
     "cmp:google-docs:qa[1][2]": {
       "h": "834ccb921cb1",
