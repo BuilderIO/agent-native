@@ -854,6 +854,14 @@ export const dbeaverFerries: StudyClip = {
   alt: "A made-up ferry table in DBeaver. A query keeps only the rows with 3 or more in the bikes_left column. A second query brings every ferry back.",
 };
 
+export const dbeaverErDiagram: StudyClip = {
+  src: "/store-preview/guides/dbeaver/dbeaver-er-diagram.mp4?v=19033227ee",
+  poster: "/store-preview/guides/dbeaver/dbeaver-er-diagram.webp?v=b56378d1ea",
+  width: 1280,
+  height: 800,
+  alt: "DBeaver Community with a three-table library database expanded on the left where creating a new diagram opens an ER diagram connecting chapters, books and authors with their columns and foreign-key lines, then closing the tab returns to the starting view",
+};
+
 export const svgeditCampground: StudyClip = {
   src: "/store-preview/guides/illustrator/campground-selection-svgedit-clip.mp4?v=5a2956816e",
   poster:

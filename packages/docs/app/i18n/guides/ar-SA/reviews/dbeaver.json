@@ -923,6 +923,10 @@
     "hl:dbeaver[4].source": {
       "h": "e8a31ec03d5c",
       "t": "Hacker News, 2021"
+    },
+    "rev:dbeaver:st:database-diagram.clip.alt": {
+      "h": "cdb50637fefe",
+      "t": "DBeaver Community مع قاعدة بيانات مكتبة من ثلاثة جداول موسعة على اليسار حيث يؤدي إنشاء مخطط جديد إلى فتح مخطط ER يربط chapters وbooks وauthors بأعمدتها وخطوط مفاتيحها الخارجية، ثم تعيد إغلاق التبويب العرض البدئي"
     }
   }
 }

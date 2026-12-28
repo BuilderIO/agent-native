@@ -923,6 +923,10 @@
     "hl:dbeaver[4].source": {
       "h": "e8a31ec03d5c",
       "t": "Hacker News, 2021"
+    },
+    "rev:dbeaver:st:database-diagram.clip.alt": {
+      "h": "cdb50637fefe",
+      "t": "DBeaver Community avec une base de données de bibliothèque à trois tables déployée à gauche où créer un nouveau diagramme ouvre un diagramme ER reliant chapters, books et authors avec leurs colonnes et lignes de clés étrangères, puis fermer l’onglet ramène à la vue de départ"
     }
   }
 }

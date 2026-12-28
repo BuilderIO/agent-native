@@ -3458,3 +3458,7 @@ guides/solidcraft-review/solidcraft-inspect-a-section.webp
 guides/stackedit/stackedit-mermaid-preview.mp4
 guides/stackedit/stackedit-mermaid-preview.webp
   StackEdit web editor, signed out, with a fictional Seedling care note; the Mermaid block renders live in the preview. Captured frame by frame and sped up.
+
+guides/dbeaver/dbeaver-er-diagram.mp4
+guides/dbeaver/dbeaver-er-diagram.webp
+  DBeaver Community 26.3.1 on Linux with a fictional three-table library SQLite database; the ER diagram links chapters, books and authors.
