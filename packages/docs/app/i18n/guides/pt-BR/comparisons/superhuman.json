@@ -549,8 +549,8 @@
       "t": "Clipe do Thunderbird: nossa gravação de uma pasta Orders inventada - sem mensagens reais."
     },
     "orig:superhuman:perf.summary": {
-      "h": "39e9c7873cbb",
-      "t": "O Superhuman abriu a caixa de entrada em 0.65 segundos e uma mensagem em 0.71. O Agent-Native Mail levou 2.53 e 1.86 segundos. O Mail foi muito mais rápido na busca. Sete buscas levaram 0.64 segundos no total, contra 2.14 no Superhuman."
+      "h": "af0cc9dc2748",
+      "t": "O Superhuman foi mais rápido para ler novos e-mails. Tanto a caixa de entrada quanto uma mensagem individual abriram em menos de um segundo. O Agent-Native Mail foi mais rápido para encontrar e-mails antigos, terminando sete buscas em menos de um terço do tempo."
     },
     "orig:superhuman:perf.scope": {
       "h": "67559622f850",
@@ -573,8 +573,8 @@
       "t": "Cinco rodadas para a caixa de entrada e três para cada outra tarefa · Mac · 27 de dezembro de 2026"
     },
     "cmp:superhuman:trial.summary": {
-      "h": "39e9c7873cbb",
-      "t": "O Superhuman abriu a caixa de entrada em 0.65 segundos e uma mensagem em 0.71. O Agent-Native Mail levou 2.53 e 1.86 segundos. O Mail foi muito mais rápido na busca. Sete buscas levaram 0.64 segundos no total, contra 2.14 no Superhuman."
+      "h": "af0cc9dc2748",
+      "t": "O Superhuman foi mais rápido para ler novos e-mails. Tanto a caixa de entrada quanto uma mensagem individual abriram em menos de um segundo. O Agent-Native Mail foi mais rápido para encontrar e-mails antigos, terminando sete buscas em menos de um terço do tempo."
     },
     "cmp:superhuman:trial.method": {
       "h": "f295aaed30b8",
@@ -585,8 +585,8 @@
       "t": "O Superhuman abriu a caixa de entrada e uma mensagem mais rápido que o Agent-Native Mail."
     },
     "cmp:superhuman:trial.gn[Agent-Native Mail]": {
-      "h": "7470024c0515",
-      "t": "O Mail concluiu sete buscas em 0.64 segundos. O Superhuman levou 2.14. O C do Mail ficou perto de um D, mas excluir qualquer rodada manteve a nota em C."
+      "h": "267f5b8057eb",
+      "t": "A vantagem do Mail foi a busca. Seu C estava perto de um D, mas deixar de fora qualquer rodada o manteve em C."
     }
   }
 }

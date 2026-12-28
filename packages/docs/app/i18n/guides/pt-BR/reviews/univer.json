@@ -555,6 +555,10 @@
     "rev:univer:method[5][0]": {
       "h": "d4654af9e80b",
       "t": "A nota do Univer Sheets em recursos passou de D para C porque agora damos meio ponto aos recursos que o criador vende na versão comercial paga. A versão gratuita não mudou."
+    },
+    "rev:univer:story:what-costs-extra.b[3].img[0].alt": {
+      "h": "42257525eaee",
+      "t": "Univer Sheets com uma tabela inventada de suprimentos de armazém e o painel Quick pivot aberto. Alternar para a aba Quick pivot mostra os totais por caixa, separados por armazém e item, e depois o Sheet1 volta."
     }
   }
 }

@@ -445,8 +445,8 @@
       "t": "Posso trazer um diagrama de banco de dados do Lucidchart para o drawDB?"
     },
     "alt:lucidchart:app:drawdb.rev.qa[2].a": {
-      "h": "006c51f71f03",
-      "t": "O Lucidchart pode exportar SQL, e o drawDB pode abrir arquivos SQL, mas não testamos nenhuma exportação feita pelo Lucidchart. Abrimos 5 dos 10 arquivos SQL de bancos de dados de exemplo publicados no drawDB. Os demais apresentaram um erro de sintaxe. A Lucid informa que a exportação não inclui as relações. Por isso, guarde uma cópia do diagrama para reconectar as tabelas."
+      "h": "31c27e6fff46",
+      "t": "**Mantenha seu diagrama para reconectar as tabelas.** O Lucid diz que sua exportação SQL omite relacionamentos.\n\no drawDB abriu metade das dez amostras SQL públicas que tentamos. As demais tiveram erros de sintaxe, e nenhuma veio do Lucidchart."
     },
     "alt:lucidchart:app:drawdb.rev.qa[2].sources[0]": {
       "h": "d25c56f5460d",
@@ -549,8 +549,8 @@
       "t": "Os criadores do draw.io recomendam copiar e colar o diagrama com atalhos de teclado."
     },
     "alt:lucidchart:compat.table.caption": {
-      "h": "d6a0a991d1d4",
-      "t": "O que dizemos sobre os recursos do Lucidchart vem da documentação da Lucid. As notas iniciais usam arquivos Mermaid publicados para Excalidraw e Mermaid Live Editor, e arquivos SQL de exemplo para o drawDB. Nenhum veio do Lucidchart. Avaliamos o draw.io com 10 exportações VSDX publicadas do Lucidchart. Os arquivos VDX mais antigos não contaram para essa nota. Não usamos a conversão por MCP da Lucid."
+      "h": "21cea17b5c3a",
+      "t": "O que dizemos sobre os recursos do Lucidchart vem da documentação do Lucid. As notas de abertura usam arquivos Mermaid publicados para o Excalidraw e o Mermaid Live Editor, e arquivos SQL de exemplo para o drawDB. Nenhum veio do Lucidchart. Apenas as dez exportações VSDX publicadas do Lucidchart contam para a nota do draw.io. Os arquivos VDX mais antigos são separados. Não usamos a conversão por MCP do Lucid."
     },
     "alt:lucidchart:compat.table.col[0]": {
       "h": "826fe93f12fe",
@@ -573,8 +573,8 @@
       "t": "Não grava SQL"
     },
     "alt:lucidchart:compat.table.row[0].c[2]": {
-      "h": "8125cd10858b",
-      "t": "O servidor MCP da Lucid pode exportar um diagrama como código Mermaid, que você poderia colar no Excalidraw para criar caixas e linhas simples. Testamos a abertura com 10 fluxogramas .mmd publicados, e todos abriram como formas editáveis. Não usamos a rota MCP, então nenhum arquivo criado no Lucidchart foi testado."
+      "h": "19630a29d7dc",
+      "t": "O Excalidraw transformou todos os dez fluxogramas Mermaid públicos em **formas editáveis**. O servidor MCP do Lucid pode converter um diagrama para texto Mermaid, mas nenhum dos nossos arquivos veio por esse caminho."
     },
     "alt:lucidchart:compat.table.row[1].c[0]": {
       "h": "34e371ba3581",
@@ -597,8 +597,8 @@
       "t": "Lê arquivos SQL"
     },
     "alt:lucidchart:compat.table.row[2].c[2]": {
-      "h": "0d4c8899ae9e",
-      "t": "A **exportação SQL do Lucidchart omite relacionamentos**, então as tabelas chegam desconectadas. Abrimos 5 de 10 arquivos SQL publicados de banco de dados de exemplo aqui (apenas abertura); os outros cinco pararam com um erro de sintaxe, muitas vezes em instruções além de CREATE TABLE. Nenhuma exportação SQL feita pelo Lucidchart foi testada, e a view de um arquivo PostgreSQL foi omitida depois da importação."
+      "h": "9bb1fcd09fc6",
+      "t": "O Lucid diz que sua **exportação SQL omite relacionamentos**, então você precisará reconectar as tabelas. Apenas metade das dez amostras SQL públicas abriu no drawDB. As outras tiveram erros de sintaxe, muitas vezes além do CREATE TABLE. Uma visão do PostgreSQL desapareceu. Nenhum desses arquivos veio do Lucidchart, e verificamos apenas a abertura."
     },
     "alt:lucidchart:compat.table.row[3].c[0]": {
       "h": "b92c45a7f145",
@@ -609,8 +609,8 @@
       "t": "O editor web importa SQL mas não pode exportá-lo"
     },
     "alt:lucidchart:compat.table.row[3].c[2]": {
-      "h": "aad1de4bce57",
-      "t": "Todos os 10 arquivos VSDX abriram, mas o draw.io trocou apóstrofos retos por marcas de prime em dois. Em um teste separado, **0 de 10 arquivos VDX mais antigos abriram**. Não tentamos copiar e colar, importar JSON nem mover SQL do Lucidchart para o draw.io."
+      "h": "69ac27b8f3ec",
+      "t": "Todos os 10 arquivos VSDX abriram, mas o draw.io mudou apóstrofos retos para marcas de prime em dois deles. **Todos os dez arquivos VDX mais antigos foram rejeitados.** Não tentamos copiar e colar, importar JSON ou mover SQL do Lucidchart para o draw.io."
     },
     "orig:lucidchart:plans": {
       "h": "6983b5378e41",
@@ -661,8 +661,8 @@
       "t": "Desfazer movimentos"
     },
     "cmp:lucidchart:gridIntro": {
-      "h": "5e78f5cda50c",
-      "t": "**A exportação para Visio fica nos planos pagos.** O Lucidchart a oferece nos planos pagos, e no draw.io ela exige a edição Atlassian."
+      "h": "95ef9c5dbf92",
+      "t": "**Ambos os apps cobram pela exportação para Visio.** Você precisa de um plano pago do Lucidchart ou da edição Atlassian do draw.io."
     },
     "cmp:lucidchart:takeaway": {
       "h": "9eb377f3a9cf",
@@ -881,8 +881,8 @@
       "t": "Usamos o mesmo diagrama inventado, com 80 formas e 79 conectores, no Chrome em um único Mac M4. Ambos os aplicativos funcionaram online e os tempos incluem a conexão. Não registramos o quanto o Mac estava ocupado com outros programas durante este teste. Importar um arquivo .drawio favorece o draw.io porque esse é o formato próprio do aplicativo. Usamos sua entrada de arquivo padrão com o seletor mais novo do navegador desativado. No Lucidchart, somamos a espera pela importação à espera entre clicar em Abrir documento e o diagrama aparecer, excluindo o intervalo antes desse clique. O plano gratuito tornou nosso diagrama original somente leitura depois que passamos de três documentos. Cronometramos as importações do draw.io de novo depois que o relógio original parou antes de o desenho se estabelecer. Repetimos um clique perdido no menu de PDF. O limite do plano gratuito impediu mais duas execuções de PDF do Lucidchart, então ele tem cinco. Mantivemos todas as sete rodadas de PDF do draw.io, que levaram de 3 a 4 segundos ou de 9 a 11 segundos. Não conseguimos estabelecer o motivo. Com 74.86, o draw.io ficou 0.14 pontos abaixo de um B. Omitir uma rodada de cada vez resultou em 71.9 a 83.3 para o draw.io e 20.0 a 22.6 para o Lucidchart, sempre um D."
     },
     "cmp:lucidchart:trial.gn[draw.io]": {
-      "h": "4290c2267e00",
-      "t": "Disputa acirrada. Com 74.86, o draw.io ficou logo abaixo de um B. Ele abriu e importou o diagrama em menos de meio segundo, mas suas exportações de PDF variaram de 3.3 a 11.1 segundos."
+      "h": "8e930e7ce799",
+      "t": "Com 74.86, o draw.io quase conseguiu um B. Abrir e importar o diagrama levou menos de meio segundo cada, mas a exportação de PDF mais lenta levou mais de três vezes o tempo da mais rápida."
     },
     "cmp:lucidchart:qa[0][0]": {
       "h": "1004f8544c3c",
@@ -901,8 +901,8 @@
       "t": "Qual aplicativo gratuito é mais parecido com o Lucidchart?"
     },
     "cmp:lucidchart:qa[1][1]": {
-      "h": "d0282c138a3e",
-      "t": "**draw.io**, porque foi desenvolvido para formas formais e modelos, e também é gratuito. Nosso teste prático incluiu a abertura de arquivos VSDX e VDX. O Excalidraw é a melhor opção para criar esboços de fluxos ao vivo em conjunto, e seu visual é bem mais informal."
+      "h": "2cdb30683a79",
+      "t": "**O draw.io é o que mais se aproxima em formas e modelos formais.** Ele abriu todas as dez exportações do Lucidchart no formato VSDX mais novo do Visio e rejeitou todos os arquivos VDX mais antigos que tentamos. O Excalidraw é a escolha quando você quer esboçar um fluxo junto com outras pessoas ao vivo, e sua aparência é muito mais informal."
     },
     "cmp:lucidchart:qa[1][2]": {
       "h": "ee7c29805d77",
@@ -997,20 +997,20 @@
       "t": "Tempos medianos para quatro tarefas, três rodadas cada uma no Graphviz Online e no Mermaid Live Editor · Linux · 27 de dezembro de 2026"
     },
     "cmp:lucidchart:add[0].summary": {
-      "h": "b20b43994996",
-      "t": "O Mermaid Live Editor foi mais rápido ao abrir, editar e substituir um fluxograma grande. Abrir o gráfico com 300 nós levou cerca de 0,68 segundo no Mermaid Live Editor e 1,93 segundo no Graphviz Online. Alterar um rótulo levou cerca de 0,47 segundo contra 3,21 segundos, e substituir todo o texto levou cerca de 0,18 segundo contra 4,47 segundos. Exportar um PNG com 1.216 pixels de largura levou cerca de 0,31 segundo nos dois."
+      "h": "8580074bf5a5",
+      "t": "**O Mermaid Live Editor redesenhou um fluxograma grande quase imediatamente** após uma mudança de rótulo ou uma colagem que substituiu o diagrama inteiro. O Graphviz Online levou vários segundos para mostrar qualquer uma das mudanças.\n\nO Mermaid também abriu o gráfico mais rápido. Ambos salvaram um PNG em cerca de um terço de segundo."
     },
     "cmp:lucidchart:add[0].method": {
       "h": "12ef4df101c5",
       "t": "Em 27 de dezembro de 2026, cronometramos o Graphviz Online e o Mermaid Live Editor a partir de cópias locais em um computador Linux (8 núcleos, 30 GB de memória), offline no Chromium 156, sem iniciar sessão, com um perfil novo e vazio para cada turno de cada app. Criamos um fluxograma com 300 nós e 450 conexões e o escrevemos em texto DOT e Mermaid. A abertura cronometrou a navegação até todo o desenho aparecer na tela. A alteração de um rótulo cronometrou a edição pelo teclado do nome de um nó até o novo desenho aparecer. A substituição cronometrou a colagem de um segundo gráfico do mesmo tamanho até ele ser desenhado. A exportação cronometrou o clique de download até o arquivo PNG ficar completo, com 1.216 pixels de largura nos dois editores. Verificamos todos os 300 nós, as 450 conexões e os rótulos após cada tarefa. Cada app recebe um décimo de segundo por tarefa sem desconto, e uma tarefa só conta se pelo menos um app precisar de um segundo ou mais. A exportação levou menos de um segundo nos dois, então não conta para a nota. Alternamos qual editor era usado primeiro ao longo de três rodadas. Os layouts têm aparências diferentes em cada editor. O Graphviz Online desenhou o gráfico como uma única coluna alta, então a imagem completa é difícil de ler de relance. Estas notas comparam apenas estes dois editores no Linux. Elas não abrangem as páginas hospedadas, o Excalidraw, o draw.io nem o tldraw, e não são combinadas com aqueles testes."
     },
     "cmp:lucidchart:add[0].gn[Graphviz Online]": {
-      "h": "5017ddac59b2",
-      "t": "Esta nota vem de um teste separado no Linux apenas contra o outro editor. Ela não é combinada com o draw.io, o Excalidraw nem o tldraw."
+      "h": "c269fd84207c",
+      "t": "Este teste separado em Linux compara apenas o Graphviz Online e o Mermaid Live Editor. As notas não incluem draw.io, Excalidraw ou tldraw."
     },
     "cmp:lucidchart:add[0].gn[Mermaid Live Editor]": {
-      "h": "5017ddac59b2",
-      "t": "Esta nota vem de um teste separado no Linux apenas contra o outro editor. Ela não é combinada com o draw.io, o Excalidraw nem o tldraw."
+      "h": "c269fd84207c",
+      "t": "Este teste separado em Linux compara apenas o Graphviz Online e o Mermaid Live Editor. As notas não incluem draw.io, Excalidraw ou tldraw."
     },
     "cmp:lucidchart:speed[Mermaid Live Editor]": {
       "h": "c913c8305960",
@@ -1021,8 +1021,8 @@
       "t": "Abrir, importar e exportar um diagrama em um Mac"
     },
     "cmp:lucidchart:trial.gn[Lucidchart]": {
-      "h": "f01c5e0721ae",
-      "t": "O Lucidchart levou 7.4 segundos para importar um diagrama de 80 formas e o draw.io 0.3. O Lucidchart exportou um PDF mais rápido, em 3.6 segundos contra 8.9."
+      "h": "4243b19f3f92",
+      "t": "O Lucidchart levou mais de 20 vezes mais tempo para importar um diagrama no formato próprio do draw.io. Para um PDF do mesmo diagrama, o Lucidchart levou menos da metade do tempo do draw.io."
     },
     "cmp:lucidchart:add[1].metric": {
       "h": "9e7240a272cf",
@@ -1037,16 +1037,16 @@
       "t": "Mediana do total de oito mapas de assentos em três rodadas · 26 de dezembro de 2026"
     },
     "cmp:lucidchart:add[1].summary": {
-      "h": "d4f91266d8ec",
-      "t": "O Excalidraw foi mais rápido nas três tarefas. **Desfazer fez a maior diferença** ao reorganizarmos um mapa de assentos grande. Cada mapa levou cerca de 0.17 segundos no Excalidraw e 0.37 segundos no draw.io."
+      "h": "39e188c317fc",
+      "t": "**O Excalidraw desfez um movimento em menos da metade do tempo que o draw.io levou** em um mapa de assentos grande. Abrir o gráfico e mover os assentos foram apenas ligeiramente mais rápidos no Excalidraw."
     },
     "cmp:lucidchart:add[1].method": {
       "h": "5933354f771b",
       "t": "Em 26 de dezembro de 2026, executamos cópias locais do editor web completo do draw.io 33.0.9 e do Excalidraw 0.18.1 offline em nossas páginas de teste. Usamos o Chrome sem interface 159.0.8154.113 em um Mac mini M4 com 10 núcleos de CPU, 16 GB de memória e macOS 26.6.2. Alternamos qual editor era usado primeiro. Cada tempo mostrado é o valor intermediário dos totais de três rodadas, cada uma com oito plantas. Consideramos iguais diferenças de até 100 ms por planta, então só o tempo de Desfazer tirou pontos do draw.io. Em uma planta com 3,240 assentos, o Excalidraw abriu o arquivo cerca de 31 ms antes e moveu todos os assentos cerca de 49 ms antes. Dois comandos de Desfazer no Excalidraw na primeira rodada levaram cerca de 0,4 segundo cada. Mantivemos ambos. Medimos cada ação até a planta finalizada aparecer e a página voltar a responder. Selecionamos os assentos antes de medir o arraste. A abertura inclui a pergunta do Chrome sobre sair de uma planta editada no draw.io. Confirmamos automaticamente. Em uma verificação separada, isso levou cerca de 11 ms por aviso e não alterou a nota. O Lucidchart não participou deste teste. Os resultados não abrangem os serviços hospedados, o aplicativo desktop do draw.io nem diagramas com texto e conectores."
     },
     "cmp:lucidchart:add[1].gn[draw.io]": {
-      "h": "0db3d86579e0",
-      "t": "O draw.io mal conseguiu um A. Sem a primeira rodada, ficaria com B. Ao retirar uma rodada de cada vez, as notas variaram de 89.9 a 93.0. Avaliamos o draw.io em comparação com o Excalidraw em oito plantas de assentos com 3,240 assentos cada. Os dois editores foram executados localmente e offline. O Lucidchart não participou deste teste. O A do Excalidraw vem do teste separado com o tldraw."
+      "h": "519a8c4b431a",
+      "t": "O draw.io por pouco conseguiu um A. Sem a primeira rodada, conseguiria um B. Omitir uma rodada por vez deu notas de 89.9 a 93.0. Aqui o draw.io competiu apenas com o Excalidraw, offline, em oito mapas de assentos com 3,240 assentos cada. O Lucidchart não estava neste teste. O A do Excalidraw reflete seu desempenho contra o tldraw."
     }
   }
 }

@@ -337,8 +337,8 @@
       "t": "Pitch 덱이 열릴까요?"
     },
     "alt:pitch:compat.body": {
-      "h": "d5d592e5bc46",
-      "t": "**내보낸 PowerPoint 복사본은 테스트하지 않았다.** 유료 Pitch 플랜은 DeckCraft용 PowerPoint 파일을 내보낼 수 있지만, 저희는 그 전송을 테스트하지 않았다.\n\n**애니메이션과 업로드한 비디오는 내보내기 후에도 살아남지 못한다.** 비디오는 정지 이미지로 변하고 Open Slide은 내보낸 덱을 가져올 수 없다."
+      "h": "62212e2040a0",
+      "t": "**Pitch에서 내보낸 PowerPoint는 애니메이션을 잃고 업로드한 비디오를 정지 그림으로 바꿉니다.** 내보내려면 유료 플랜이 필요합니다.\n\nDeckCraft는 PowerPoint 파일을 열지만 Pitch에서 온 파일은 시도하지 않았습니다. Open Slide은 내보낸 덱을 가져올 수 없습니다."
     },
     "alt:pitch:compat.evidence": {
       "h": "474e44d79d78",
@@ -677,8 +677,8 @@
       "t": "Pitch 덱을 무료 옵션으로 옮길 수 있나요?"
     },
     "cmp:pitch:qa[2][1]": {
-      "h": "9cd85bf9f8fb",
-      "t": "**DeckCraft에서 사용할 PowerPoint 파일을 내보내고 Pitch 원본은 그대로 보관하세요.** 요금제에 내보내기 기능이 포함되어 있는지 확인하세요. Open Slide는 파일을 가져올 수 없고, Pitch에서 내보낸 파일을 DeckCraft에서 테스트하지 않았습니다."
+      "h": "0c433218d2b9",
+      "t": "**Pitch 원본을 유지하세요.** 유료 플랜으로 PowerPoint 파일을 내보낼 수 있지만 Pitch 내보내기를 DeckCraft에서 여는 것은 시도하지 않았습니다. Open Slide은 가져올 수 없습니다."
     },
     "cmp:pitch:qa[2][2]": {
       "h": "eda24d0c7020",

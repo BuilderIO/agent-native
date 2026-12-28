@@ -235,11 +235,12 @@ export const drawdb: AppGuide = {
     {
       kind: "story",
       id: "share",
+      clip: drawdbExport,
       heading: "Can I share a drawDB diagram privately?",
       blocks: [
         {
           text: [
-            "**A file sent directly is the safer choice for a private diagram.** drawDB’s code shows that opening Share can put a copy online before you send the link. dbdiagram.io says new diagrams start out private.",
+            "**A file sent directly is the safer choice for a private diagram.** Choose File → Export as → DBML to send the table definitions. drawDB’s code shows that opening Share can put a copy online before you send the link. dbdiagram.io says new diagrams start out private.",
           ],
         },
       ],

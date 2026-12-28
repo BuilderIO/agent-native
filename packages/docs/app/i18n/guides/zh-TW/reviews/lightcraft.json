@@ -813,12 +813,8 @@
       "t": "LightCraft 中海邊的一座白燈塔、一間木屋和一棵迎風的樹。漸層在照片上由上往下移動，把畫面從天空到圍欄變暗，然後再往上移回來。"
     },
     "rev:lightcraft:story:develop-and-export.b[2].t[0]": {
-      "h": "a61f77f18c09",
-      "t": "**在網頁版中，大型 RAW 檔案匯出時可能會讓應用程式當機。** 五張不超過 42 百萬畫素的單張照片全數以原始尺寸匯出成功。四張介於 45 到 60 百萬畫素的照片都讓應用程式當機，不過重新開啟後，我們的編輯都還在。"
-    },
-    "rev:lightcraft:story:develop-and-export.b[3].t[0]": {
-      "h": "9d234e6dc7d5",
-      "t": "批次處理不超過 30 百萬畫素的照片時運作正常。但批次中只要有一張 42 百萬畫素的照片，八次匯出就有六次當機。"
+      "h": "a0224a293e79",
+      "t": "在網頁版編輯器中，請留意滑桿上方的直方圖。當曝光度提高時，峰值會往右移，淡色天空也會失去細節。雙擊滑桿即可重設。"
     },
     "rev:lightcraft:story:develop-and-export.b[1].img[0].alt": {
       "h": "65235d029c93",
@@ -837,18 +833,38 @@
       "t": "Canon RAW，相同的滑桿"
     },
     "rev:lightcraft:story:develop-and-export.b[4].t[0]": {
+      "h": "a61f77f18c09",
+      "t": "**在網頁版中，大型 RAW 檔案匯出時可能會讓應用程式當機。** 五張不超過 42 百萬畫素的單張照片全數以原始尺寸匯出成功。四張介於 45 到 60 百萬畫素的照片都讓應用程式當機，不過重新開啟後，我們的編輯都還在。"
+    },
+    "rev:lightcraft:story:develop-and-export.b[5].t[0]": {
+      "h": "9d234e6dc7d5",
+      "t": "批次處理不超過 30 百萬畫素的照片時運作正常。但批次中只要有一張 42 百萬畫素的照片，八次匯出就有六次當機。"
+    },
+    "rev:lightcraft:story:develop-and-export.b[3].img[0].detail": {
+      "h": "cedbb1899378",
+      "t": "以範例風景照說明曝光調整"
+    },
+    "rev:lightcraft:story:compare-shots.clip.alt": {
+      "h": "6dece53a1348",
+      "t": "LightCraft 以並排方式顯示馬特洪峰的黑白版與彩色版。Blink Compare 會在同一位置全尺寸交替顯示這兩種畫面，之後再回到並排檢視。"
+    },
+    "rev:lightcraft:story:develop-and-export.b[3].img[0].alt": {
+      "h": "e0cd53414bd6",
+      "t": "LightCraft 開啟內建的 LC01347 範例風景。把曝光滑桿從 0.00 拖到 +2.34 會讓影像變亮並把直方圖往右推，雙擊滑桿則會把曝光重設為 0.00。"
+    },
+    "rev:lightcraft:story:develop-and-export.b[6].t[0]": {
       "h": "94403a23cc6e",
       "t": "**編輯在沒有出現 JPEG 的情況下依然保留。** 在 LightCraft web 0.23.0 以單一 Canon RAW 檔案進行的另一次獨立測試中，匯出視窗保持開啟，沒有出現錯誤訊息。當我們結束並重新開啟 Chrome 時，曝光仍然維持在 +1。"
     },
-    "rev:lightcraft:story:develop-and-export.b[5].t[0]": {
+    "rev:lightcraft:story:develop-and-export.b[7].t[0]": {
       "h": "bd09e723f729",
       "t": "「檔案 → 備份圖庫」已儲存一個 ZIP 檔案，其中包含原始照片及其曝光設定。請在瀏覽器之外保留一份備份，以防你清除瀏覽器儲存空間。"
     },
-    "rev:lightcraft:story:develop-and-export.b[6].img[0].alt": {
+    "rev:lightcraft:story:develop-and-export.b[8].img[0].alt": {
       "h": "02b1c366b7a9",
       "t": "LightCraft 確認已備份一張原始照片（27.7 MB），並請我們將檔案妥善保存"
     },
-    "rev:lightcraft:story:develop-and-export.b[6].img[0].detail": {
+    "rev:lightcraft:story:develop-and-export.b[8].img[0].detail": {
       "h": "4ce2a4a515e5",
       "t": "圖庫備份"
     }

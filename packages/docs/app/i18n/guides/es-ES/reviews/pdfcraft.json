@@ -619,6 +619,10 @@
     "rev:pdfcraft:method[8][0]": {
       "h": "7cc5f653725f",
       "t": "Para la comprobación de escaneos, la herramienta de línea de comandos de PdfCraft en un Mac leyó diez páginas en inglés convertidas a imágenes. Contamos las palabras coincidentes independientemente del orden. No probamos escritura a mano ni un escáner."
+    },
+    "rev:pdfcraft:story:pages.clip.alt": {
+      "h": "beac13d842b9",
+      "t": "En la edición web de PdfCraft, al arrastrar la página verde de la página dos a la página cuatro, las páginas amarilla y morada suben."
     }
   }
 }

@@ -513,8 +513,8 @@
       "t": "Univer の有料版で追加されるもの"
     },
     "alt:excel:compat.table.caption": {
-      "h": "a0e13e8149a1",
-      "t": "各アプリで20件のワークブックを仕上げました。"
+      "h": "de9b20262eed",
+      "t": "各数値は、20 件のワークブックのうちそのチェックに合格した件数を数えています。"
     },
     "alt:excel:compat.table.col[0]": {
       "h": "530928c6328b",
@@ -829,8 +829,8 @@
       "t": "Hacker News、2024年"
     },
     "cmp:excel:trial.scope": {
-      "h": "8b552bd78235",
-      "t": "同じ Mac で Excel、LibreOffice Calc、GridCraft を使い、大きなブックの再計算、フィルター、並べ替え、PivotTable の更新、保存を評価しました。"
+      "h": "f39647f3eff4",
+      "t": "同じ Mac 上の Excel、LibreOffice Calc、GridCraft · 再計算、フィルター、並べ替え、PivotTable の更新、保存"
     },
     "cmp:excel:trial.metric": {
       "h": "32b032c53ddb",
@@ -897,8 +897,8 @@
       "t": "**商品コードを入力すると、値が変わることがあります。** 5つのアプリすべてで、00123 の先頭のゼロが削除されました。\n\nExcel for Mac は MAR1 と 1-2 を日付として扱いましたが、Calc はどちらもテキストとして保持しました。GenOffice Sheets、GridCraft の Web エディター、Univer は 1-2 のみを変換しました。Univer では表示は 1-2 のままでした。\n\nGridCraft の Web エディターと Univer では、先頭にアポストロフィを付けると、1-2 と 00123 が入力どおりに保持されました。"
     },
     "cmp:excel:qa[2][2]": {
-      "h": "b5c5a862d815",
-      "t": "ファイルのテスト方法"
+      "h": "fadbb8bb46c5",
+      "t": "ワークブックのチェックと結果"
     },
     "cmp:excel:qa[3][0]": {
       "h": "0567b929395d",
@@ -921,8 +921,8 @@
       "t": "**保存したファイルが Excel で別のレイアウトで開くことがあります。** 表は、私たちの編集を保持し両アプリで正しく見えたコピーを数えています。\n\nコピーは GridCraft の Web 版、Calc のスクリプト、GenOffice Sheets のコマンドラインツールから得たものです。Linux 速度テストでは、GenOffice Sheets のウィンドウを使って別のワークブックを保存しました。\n\nUniver は Excel エクスポートを有料機能として掲載しています。"
     },
     "cmp:excel:qa[4][2]": {
-      "h": "b5c5a862d815",
-      "t": "ファイルのテスト方法"
+      "h": "fadbb8bb46c5",
+      "t": "ワークブックのチェックと結果"
     },
     "cmp:excel:qa[5][0]": {
       "h": "79c37c19ba03",
@@ -997,16 +997,16 @@
       "t": "LibreOffice Calc の再計算画像: Calc 内の私たちのテスト用ワークブック（2026 年 12 月）。大きなスクリーンショットから Calc ウィンドウに切り取ったものです。"
     },
     "cmp:excel:add[0].gn[GenOffice Sheets]": {
-      "h": "565411e74f82",
-      "t": "インポートされた 120,000 行の Excel ワークブックを別途確認したところ、B2 を 1 から 1.1 に変更しても、再計算して保存した後でも H5 は 2,718.76 ではなく 2,471.6 のまま残りました。GenOffice ではこのファイルはソートするには大きすぎるとも表示されました。新しい GenOffice ワークブックでの簡単な数式は正しく更新されました。"
+      "h": "5d359eb01d6d",
+      "t": "GenOffice Sheets は、再計算と保存の後もインポートした Excel ワークブックに古い合計を残しました。B2 を 1 から 1.1 に変更しても、H5 は 2,718.76 ではなく 2,471.6 のままでした。\n\nGenOffice は、120,000 行は並べ替えには多すぎるとも述べました。新しい GenOffice ワークブックの単純な数式は正しく更新されました。"
     },
     "cmp:excel:add[1].dn[GenOffice Sheets]": {
       "h": "3434eb1c4f3f",
       "t": "GenOffice Sheets 0.15.893はB、UbuntuのLibreOffice Calc 24.2.7はAでした。12月22日にGenOfficeがExcelワークブックを再計算せず、並べ替えもPivotTableの更新も拒否したため、数式とPivotTableは除外しました。"
     },
     "cmp:excel:add[2].scope": {
-      "h": "27393e853a84",
-      "t": "各アプリの起動とワークブックを開く時間も計測しましたが、これらの時間は評価に含まれません。"
+      "h": "7edd41387f2d",
+      "t": "起動と開く時間はグレードに数えません。各アプリが異なるウィンドウサイズで開いたためです。"
     },
     "cmp:excel:add[2].metric": {
       "h": "a5adaaed7521",

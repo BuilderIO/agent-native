@@ -595,6 +595,14 @@
     "hl:solidcraft[2].source": {
       "h": "dd17cd69c905",
       "t": "Hacker News, 2026"
+    },
+    "rev:solidcraft:story:3d-printing.b[4].t[0]": {
+      "h": "eb6da4973dfa",
+      "t": "印刷前に、オプションの Check bed fit mod で、パーツがプリンターベッドにどのように収まるか確認できます。周囲に確保するスペースの量を設定することもできます。"
+    },
+    "rev:solidcraft:story:3d-printing.b[5].img[0].alt": {
+      "h": "58dc12b9a786",
+      "t": "SolidCraft の穴あきプレートです。Check bed fit により、パーツが6つの位置すべてでプリンターベッドに収まることが示されています。クリアランスが 25 mm に変更され、ダイアログが閉じます。"
     }
   }
 }

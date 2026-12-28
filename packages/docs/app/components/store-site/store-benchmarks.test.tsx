@@ -926,7 +926,7 @@ it("updates the ranking without inventing scores for apps with no weighted evide
   expect(value(releases, "PostHog")).toBe(development("PostHog")?.score);
   slide("Compatibility");
   expect(weights()).toEqual([0, 100, 0, 0, 0]);
-  // oracle-change: A tested zero (FigCraft) earns a rank. A count alone (PostHog) does not.
+  // oracle-change: A tested zero (FigCraft) earns a rank. PostHog’s real import now counts too.
   function expectUnranked(
     entry: ReturnType<typeof ranking>[number] | undefined,
     bars: ReturnType<typeof chart>,
@@ -953,8 +953,9 @@ it("updates the ranking without inventing scores for apps with no weighted evide
     expect(entry?.score).toBe(letterGrade(grade) + display(grade));
   }
   expect(value(compatibility, "FigCraft")).toBe(0);
+  // oracle-change: All ten incorrect OS versions count against the import grade.
   expect(compatibility.find((entry) => entry.app === "PostHog")?.score).toBe(
-    "No score",
+    "A" + display((263 * 100) / 273),
   );
   const ranks = compatibility.map(({ rank }) => rank);
   const numbered = ranks.map((rank) => /^\d+$/.test(rank));

@@ -89,12 +89,12 @@
       "t": "FreeCAD 中紅黑相間的 3D 印表機工具頭位於導軌上，左側列出零件"
     },
     "rev:freecad:slides[0].alt": {
-      "h": "360ecd2c4103",
-      "t": "FreeCAD 爆炸視圖，展示一個虛構渡輪模型的零件分解。"
+      "h": "e567ed1ac76f",
+      "t": "在 FreeCAD 的分解圖中，兩顆螺絲從板件上被抬起。"
     },
     "rev:freecad:slides[0].clip.alt": {
-      "h": "360ecd2c4103",
-      "t": "FreeCAD 爆炸視圖，展示一個虛構渡輪模型的零件分解。"
+      "h": "e567ed1ac76f",
+      "t": "在 FreeCAD 的分解圖中，兩顆螺絲從板件上被抬起。"
     },
     "rev:freecad:slides[1].alt": {
       "h": "363fb836fc74",
@@ -249,8 +249,8 @@
       "t": "我可以檢查零件是否能組合在一起嗎？"
     },
     "rev:freecad:story:moving-assembly.body": {
-      "h": "b00c44668681",
-      "t": "**您可以檢查零件如何移動，以及彼此在哪裡重疊。**接頭可以讓插銷沿軸線滑動，爆炸圖則能幫助他人組裝零件。\n\n要檢查間隙，請在特定位置選取兩個零件。我們尚未確認系統會在整個移動過程中自動偵測碰撞。"
+      "h": "37a2ee64c5f2",
+      "t": "**你可以檢查零件如何移動，以及會在哪裡重疊。** 接合點可以讓插銷沿著軸線滑動，分解檢視則顯示每個零件的裝配位置。注意那兩顆螺絲如何沿著各自的軸線從板件中抬起。\n\n要檢查間隙時，請在特定位置選取兩個零件。我們還沒有驗證整個運動過程中是否能自動偵測碰撞。"
     },
     "rev:freecad:story:moving-assembly.img[0].alt": {
       "h": "1585f041570d",
@@ -595,6 +595,10 @@
     "gr:reviews/freecad:SOLIDWORKS:Performance.st": {
       "h": "6cd49c0652e4",
       "t": "目前無法測試"
+    },
+    "rev:freecad:story:moving-assembly.clip.alt": {
+      "h": "e567ed1ac76f",
+      "t": "在 FreeCAD 的分解圖中，兩顆螺絲從板件上被抬起。"
     }
   }
 }

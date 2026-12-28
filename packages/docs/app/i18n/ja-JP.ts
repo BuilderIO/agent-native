@@ -4609,6 +4609,9 @@ const jaJP = {
     scoreBreakdown: "{{app}} の現時点のスコアの内訳",
     gradeWeight: "評価の {{n}}%",
     scoreWeight: "スコアの {{n}}%",
+    importChecks: "インポートの確認 {{total}} 項目中 {{passed}} 項目に合格",
+    amplitudeImport:
+      "PostHog は全 10 件のイベントと 5 人のユーザーを取り込み、プロパティの確認 248 項目に合格しましたが、全 10 件で訪問者ではなくインポートツールの OS バージョンが表示されました。",
     openingCount: "{{total}} ファイル中 {{passed}} 件 · 開く操作のみ",
     otherFilesCount: "別のファイル {{total}} 件中 {{passed}} 件 · 開く操作のみ",
     fileCount: "{{total}} ファイル中 {{passed}} 件",

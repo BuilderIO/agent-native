@@ -353,8 +353,8 @@
       "t": "VectorCraft 讀取和寫入什麼"
     },
     "alt:illustrator:compat.table.takeaway": {
-      "h": "50635148d62e",
-      "t": "**這三款應用程式都無法可靠地來回轉換原生 .ai 檔案**，而且 SVG 匯出仍可能改變特效或字型。"
+      "h": "c566aa33d08d",
+      "t": "**如果客戶需要可編輯的 .ai 檔案，請保留 Illustrator。** 即使是 SVG 副本，也可能改變效果或字體。"
     },
     "alt:illustrator:compat.table.caption": {
       "h": "7d9230c827c4",
@@ -385,12 +385,12 @@
       "t": "會存 .ai，但不可靠"
     },
     "alt:illustrator:compat.table.row[0].c[2]": {
-      "h": "92c043558798",
-      "t": "20 幅圖稿中，11 幅通過"
+      "h": "3cff4691b7b9",
+      "t": "11 項通過，8 項失敗，1 項不明確"
     },
     "alt:illustrator:compat.table.row[0].c[3]": {
-      "h": "47ac37bac151",
-      "t": "部分**筆刷和特效會變成平面形狀**。匯出的 SVG 可能會出現文字後方的粉紅色方塊，以及橫跨純色地圖區域的細線（20 張圖中有 8 張失敗，1 張不明確）。"
+      "h": "ed9b08e09f5d",
+      "t": "有些**筆刷和效果會變成純色形狀**。匯出的 SVG 可能會在文字後面出現粉紅色方框，並在地圖的純色區域橫跨細線。"
     },
     "alt:illustrator:compat.table.row[1].c[0]": {
       "h": "3340a18108ef",
@@ -457,8 +457,8 @@
       "t": "描繪照片後，可以只編輯一種顏色嗎？"
     },
     "orig:illustrator:st:vectorcraft-trace-a-photo.body": {
-      "h": "04e8c01eabc7",
-      "t": "**展開描摹後，每個色塊都可以個別編輯**，不過顏色可能偏移，細節也可能顯得斑駁。在我們的 2,000 像素照片上，橘色變成了棕色，這張照片超過應用程式建議的 1,500 像素。"
+      "h": "d2785154a93a",
+      "t": "**展開描摹後，每個獨立色塊都變得可編輯**，不過顏色可能偏移，細節也可能看起來斑駁。VectorCraft 把蝴蝶翅膀上的橙色色塊變成了棕色。我們的照片寬 2,000 像素，高於應用程式建議的 1,500 像素。"
     },
     "orig:illustrator:st:vectorcraft-trace-a-photo.img[0].alt": {
       "h": "d12dbbf84d84",
@@ -665,20 +665,20 @@
       "t": "VectorCraft 目前的狀態"
     },
     "cmp:illustrator:qa[3][0]": {
-      "h": "f44a9222be7f",
-      "t": "可以在 iPad 上使用嗎？"
+      "h": "b5221e464761",
+      "t": "我可以在 iPad 上使用 VectorCraft 嗎？"
     },
     "cmp:illustrator:qa[3][1]": {
-      "h": "1740c78c5f2d",
-      "t": "Illustrator 有 iPad 版應用程式，VectorCraft 則沒有。它可在 Mac、Windows、Linux 和桌面瀏覽器上執行。"
+      "h": "8903a50f62b8",
+      "t": "不行。Illustrator 有 iPad 應用程式。VectorCraft 可在 Mac、Windows、Linux 和桌面瀏覽器中運行。"
     },
     "cmp:illustrator:qa[3][2]": {
       "h": "e224b6a29cdd",
       "t": "VectorCraft 可在哪裡執行"
     },
     "cmp:illustrator:qa[4][0]": {
-      "h": "e966010f9b45",
-      "t": "那 Inkscape 呢？"
+      "h": "b446647e4297",
+      "t": "Inkscape 能儲存 Illustrator 檔案嗎？"
     },
     "cmp:illustrator:qa[4][1]": {
       "h": "f6a69d6c0467",

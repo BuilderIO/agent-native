@@ -165,16 +165,16 @@
       "t": "50 個中 36 個が掲載"
     },
     "rev:code-server:compat.table.row[2].c[1]": {
-      "h": "3c743a9b032a",
-      "t": "Open VSX には、私たちが調べた最も多くインストールされた VS Code 拡張機能50件中36件が掲載されていました (GitLens、Prettier、ESLint など)。**Pylance、Live Share、Remote SSH、Dev Containers、Microsoft C#/C++ は欠けていました。**"
+      "h": "8863072ee258",
+      "t": "最も多くインストールされた VS Code 拡張機能 50 件のうち、Open VSX には 36 件が掲載されており、GitLens、Prettier、ESLint も含まれていました。**Pylance、Live Share、Remote SSH、Dev Containers、Microsoft の C# および C++ ツールは欠けていました。**"
     },
     "rev:code-server:story:extensions.heading": {
       "h": "81f552705129",
       "t": "VS Code の拡張機能は VS Code (OSS) でも使える？"
     },
     "rev:code-server:story:extensions.b[0].t[0]": {
-      "h": "0193ce8d5f95",
-      "t": "**Open VSX で、最もインストール数の多い VS Code 拡張機能 50 件のうち 36 件が見つかりました。** これは VS Code (OSS) が使うカタログです。GitLens、Prettier、ESLint が含まれていました。"
+      "h": "c5f75971901b",
+      "t": "**GitLens、Prettier、ESLint は Open VSX で見つけられます**。Open VSX は VS Code (OSS) の拡張機能カタログです。"
     },
     "rev:code-server:story:extensions.b[1].t[0]": {
       "h": "62d6655f2266",
@@ -553,8 +553,8 @@
       "t": "VS Code (OSS) は、VS Code のオープンソースのコアを基にしています。Microsoft からダウンロードするアプリには、そのコアに独自の機能が追加されています。"
     },
     "rev:code-server:note:vscode-extensions": {
-      "h": "b34a0b72c039",
-      "t": "VS Code (OSS) は Open VSX を使います。インストール数上位50個の VS Code 拡張機能のうち、36個が掲載されていることを確認しました。"
+      "h": "3093d6e70b1c",
+      "t": "VS Code (OSS) は Open VSX を使います。そのカタログには GitLens、Prettier、ESLint が掲載されていましたが、Pylance と Live Share は欠けていました。"
     },
     "rev:code-server:note:panels": {
       "h": "44145d36deaf",

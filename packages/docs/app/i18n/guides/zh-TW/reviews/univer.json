@@ -555,6 +555,10 @@
     "rev:univer:method[5][0]": {
       "h": "d4654af9e80b",
       "t": "Univer Sheets 的功能評分從 D 升到 C，因為我們現在會為開發商在付費商業版中銷售的功能給半分。免費版沒有變更。"
+    },
+    "rev:univer:story:what-costs-extra.b[3].img[0].alt": {
+      "h": "42257525eaee",
+      "t": "Univer Sheets 顯示一張虛構的倉庫供應表，並開啟 Quick pivot 面板。切換到 Quick pivot 標籤頁後，會顯示各倉庫與項目的箱數總計，之後畫面回到 Sheet1。"
     }
   }
 }

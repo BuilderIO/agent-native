@@ -4590,6 +4590,9 @@ const enUS = {
     scoreBreakdown: "How {{app}}’s score adds up for now",
     gradeWeight: "{{n}}% of the grade",
     scoreWeight: "{{n}}% of the score",
+    importChecks: "{{passed}} of {{total}} import checks",
+    amplitudeImport:
+      "PostHog imported all 10 events and 5 users and passed 248 property checks, but all 10 events showed the importer’s OS version instead of the visitor’s.",
     openingCount: "{{passed}} of {{total}} files, opening only",
     otherFilesCount: "{{passed}} of {{total}} different files, opening only",
     notYetGraded: "Not yet graded",

@@ -69,8 +69,8 @@
       "t": "**Aus einzelnen Kapiteln wird ein Dokument.** Ordnen Sie sie in einem Projekt, legen Sie die Reihenfolge fest und speichern Sie alles als eine Datei."
     },
     "rev:zettlr:v.good[2]": {
-      "h": "0820c2a56fd7",
-      "t": "**Unsere Überschriftenbearbeitungen ließen den restlichen Text in Ruhe.** Gespeicherte Dateien behielten jedes Wort, selbst wenn sie auf dem Bildschirm anders aussahen (getestet unter Linux)."
+      "h": "96ac5a027d8f",
+      "t": "**Das Ändern einer Überschrift ließ den Rest des Textes intakt.** Unter Linux behielten selbst Dateien, die auf dem Bildschirm anders aussahen, beim Speichern jedes Wort."
     },
     "rev:zettlr:v.bad[0]": {
       "h": "feda4e11a620",
@@ -441,8 +441,8 @@
       "t": "für verknüpfte Notizen, wenn Ihnen Open Source nicht wichtig ist"
     },
     "orig:typora:perf.summary": {
-      "h": "a2fe9e31d281",
-      "t": "Unter Linux **hat Zettlr das Buch am schnellsten ausgeschnitten und gespeichert, während MarkText HTML und PDF am schnellsten exportiert hat.** Zettlr brauchte zum Ausschneiden und Speichern etwa 0.3 Sekunden, MarkText etwa 3.6 Sekunden. MarkText exportierte HTML in weniger als einer halben Sekunde, Zettlr brauchte etwa 4.6 Sekunden. Für den PDF-Export brauchte MarkText etwa 1.8 Sekunden, Zettlr etwa 5.7 Sekunden. Bei beiden Exporten blieb in jeder App jeder Buchstabe erhalten. Nach dem Ausschneiden blieb wie vorgesehen nur die letzte Zeile des Buchs übrig."
+      "h": "215d3e493ee7",
+      "t": "Auf einem Mac **schnitt Zettlr fast ein ganzes Buch in etwa einem Achtel der Zeit zu, die Typora brauchte.** Zettlr speicherte das Buch auch schneller als PDF, während Typora die Webseite (HTML) eher fertigstellte."
     },
     "orig:typora:perf.scope": {
       "h": "8d71b070db9f",

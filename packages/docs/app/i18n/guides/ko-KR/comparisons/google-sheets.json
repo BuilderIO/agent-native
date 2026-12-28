@@ -349,8 +349,8 @@
       "t": "**Google Sheets처럼 공유 링크로 함께 작업할 수는 없습니다.** 여러 사람이 공유 파일을 편집할 수 있지만, 변경 사항은 각자 저장해야 합쳐지며 Google 링크를 사용하는 사람은 내 사본을 볼 수 없습니다."
     },
     "alt:google-sheets:app:libreoffice.rev.bad[1]": {
-      "h": "03ef07728328",
-      "t": "**앞자리 0이 사라질 수 있습니다.** 00123을 입력했더니 Calc가 123으로 바꿨습니다."
+      "h": "9bcfdba6e3a8",
+      "t": "**앞부분 0이 사라질 수 있습니다.** Calc는 제품 코드 00123을 입력하자마자 123으로 바꿨습니다."
     },
     "alt:google-sheets:app:libreoffice.rev.bad[2]": {
       "h": "fd7ea7d033de",
@@ -477,8 +477,8 @@
       "t": "Excel 파일을 열고 저장하는 기능은 유료입니다. 무료 버전은 처음부터 만드는 시트에 적합합니다."
     },
     "alt:google-sheets:compat.table.row[2].c[0]": {
-      "h": "209f3e632081",
-      "t": "Excel 파일 별도 테스트"
+      "h": "de9d9033ba32",
+      "t": "Excel 파일만 해당"
     },
     "alt:google-sheets:compat.table.row[2].c[1]": {
       "h": "5a37c219931c",
@@ -669,8 +669,8 @@
       "t": "120,000행 통합 문서의 재계산, 붙여넣기 및 정렬"
     },
     "cmp:google-sheets:trial.summary": {
-      "h": "779c21f99263",
-      "t": "**GridCraft는 120,000행을 2.1초에 재계산했고, Google Sheets는 6.2초가 걸렸습니다.** 나머지 두 작업에서는 Google Sheets가 더 빨랐습니다. 60,000행을 붙여넣는 데 2.1초가 걸려 GridCraft의 3초보다 빨랐고, 통합 문서를 정렬하는 데는 2.3초가 걸려 GridCraft의 5.5초보다 빨랐습니다."
+      "h": "25c5404c279f",
+      "t": "**GridCraft는 120,000행을 재계산하는 데 Google Sheets가 필요로 한 시간의 약 3분의 1 만에 끝냈습니다.** Google Sheets는 데이터를 재배열하는 데 더 빨랐습니다. 통합 문서를 절반 미만의 시간에 정렬했고, 60,000행을 붙여넣는 데 약 1초 더 빨랐습니다."
     },
     "cmp:google-sheets:trial.method": {
       "h": "d618e60d8468",
@@ -725,8 +725,8 @@
       "t": "느린 Google Sheet가 GridCraft에서 더 빨라질까요?"
     },
     "cmp:google-sheets:qa[2][1]": {
-      "h": "90a6b0ecb23b",
-      "t": "**작업에 따라 다릅니다.** 120,000행 Excel 통합 문서에서는 GridCraft의 재계산 속도가 거의 세 배 빨랐지만, 붙여넣기와 정렬에서는 Google Sheets가 더 빨랐습니다. 일부 사용자는 GridCraft에서 대용량 파일 처리 중 지연이나 멈춤을 보고합니다.\n\nExcel 사본을 다운로드해 대기 시간뿐 아니라 합계도 확인하세요."
+      "h": "bf62fe836ee7",
+      "t": "**GridCraft의 웹 편집기는 대형 Excel 통합 문서를 Google Sheets보다 거의 3배 빠르게 재계산했습니다.** Google Sheets는 붙여넣기와 정렬에서 더 빨랐습니다. 일부 사용자는 GridCraft에서 대형 파일이 지연되거나 멈춘다고 보고합니다.\n\nExcel 사본을 내려받아 대기 시간뿐 아니라 합계도 확인하세요."
     },
     "cmp:google-sheets:qa[2][2]": {
       "h": "bebed331b4f3",
@@ -817,8 +817,8 @@
       "t": "25,000행 데이터로 다섯 가지 작업을 세 라운드 측정 · Linux · 2026년 12월 27일"
     },
     "cmp:google-sheets:add[1].summary": {
-      "h": "98d8c151316c",
-      "t": "**Linux에서 모든 작업을 LibreOffice Calc가 Univer Sheets보다 빠르게 처리했습니다.** 행 25,000개를 붙여넣는 데 Calc는 약 0.6초, Univer Sheets는 2초가 걸렸고, 채우기와 재계산은 Univer Sheets에서 1초 넘게 걸린 반면 Calc에서는 거의 즉시 끝났습니다. 정렬과 필터링은 둘 다 0.2초 이내에 끝났습니다."
+      "h": "cbbb383652b7",
+      "t": "**Linux에서는 LibreOffice Calc가 Univer Sheets보다 모든 작업을 더 빨리 마쳤습니다.** 차이는 25,000행을 붙여넣을 때 가장 쉽게 볼 수 있었습니다. Calc는 1초가 훨씬 안 걸렸고 Univer Sheets는 약 2초가 필요했습니다. 채우기와 재계산은 Calc에서 거의 즉시였습니다. 정렬과 필터링은 두 앱 모두 5분의 1초 이하가 걸렸습니다."
     },
     "cmp:google-sheets:add[1].method": {
       "h": "41f9178d156d",
@@ -833,8 +833,8 @@
       "t": "이 Linux 테스트에서도 LibreOffice Calc는 이 페이지의 Mac 테스트에서 받은 속도 등급을 유지합니다. 이 Linux 테스트에서는 모든 작업을 가장 먼저 마쳤습니다."
     },
     "cmp:google-sheets:trial.gn[Google Sheets]": {
-      "h": "008596290559",
-      "t": "Chrome에서 120,000행 Excel 통합 문서의 재계산, 붙여넣기, 정렬을 대상으로 Google Sheets와 GridCraft 웹 에디션을 비교해 측정했습니다. Google Sheets는 온라인으로 작업했고 GridCraft는 Mac에서 실행됐습니다."
+      "h": "d68b9cace21f",
+      "t": "이 등급은 Chrome에서 Excel 통합 문서 120,000행을 재계산하고 붙여넣고 정렬하는 것을 다룹니다. Google Sheets는 온라인으로 실행됐고 GridCraft의 웹 에디션은 Mac에서 로컬로 실행됐습니다."
     },
     "cmp:google-sheets:trial.gn[GridCraft]": {
       "h": "fa0fed175886",

@@ -437,12 +437,12 @@
       "t": "MailCraft는 Outlook의 세 창 레이아웃을 유지하고 메일 공간을 더 확보할 수 있도록 한 행 리본을 제공합니다. 메시지를 고정하거나 플래그를 붙이거나 색상으로 구분하고 All Inboxes 아래에 계정을 결합할 수 있습니다.\n\n**Gmail은 프로모션과 소셜 그룹을 유지합니다.** 다른 계정에서는 발신자를 마우스 오른쪽 버튼으로 클릭해 나만의 정렬 규칙을 만들 수 있습니다."
     },
     "rev:mailcraft:story:daily-triage.img[0].alt": {
-      "h": "525e898521b1",
-      "t": "리본이 한 행으로 접혀 있고 합성 고중요도 회의 업데이트가 읽기 창에 열려 있는 MailCraft 받은편지함"
+      "h": "7812bd866088",
+      "t": "MailCraft의 샘플 메시지를 스크롤해도 오른쪽에 열려 있는 이메일이 계속 보입니다."
     },
     "rev:mailcraft:story:daily-triage.img[0].detail": {
-      "h": "99cdd31b403c",
-      "t": "접힌 리본"
+      "h": "92dc6202312b",
+      "t": "데모 받은편지함 (0.17.1)"
     },
     "rev:mailcraft:compat.table.row[4].c[0]": {
       "h": "9712d240a3df",
@@ -455,6 +455,14 @@
     "rev:mailcraft:story:meetings.b[2].img[0].detail": {
       "h": "0b20c69fc7ee",
       "t": "로컬 캘린더"
+    },
+    "rev:mailcraft:story:daily-triage.img[1].alt": {
+      "h": "525e898521b1",
+      "t": "리본이 한 행으로 접혀 있고 합성 고중요도 회의 업데이트가 읽기 창에 열려 있는 MailCraft 받은편지함"
+    },
+    "rev:mailcraft:story:daily-triage.img[1].detail": {
+      "h": "99cdd31b403c",
+      "t": "접힌 리본"
     }
   }
 }

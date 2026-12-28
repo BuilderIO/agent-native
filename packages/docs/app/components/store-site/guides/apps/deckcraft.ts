@@ -1,3 +1,4 @@
+import { deckcraftFlagOverflow, workflowImage } from "../../workflow-clips";
 import { clipSlide, deckcraftSorterClip } from "../clips";
 import type { AppGuide } from "../types";
 import { creditParts, works } from "../works";
@@ -168,7 +169,7 @@ export const deckcraft: AppGuide = {
       kind: "images",
       id: "fonts-in-deckcraft",
       heading: "Will my PowerPoint headings still fit?",
-      body: "**A different font can push a heading onto a second line.** The slide sorter helps you spot crowded headings, but zoom in to check small labels.\n\nDeckCraft warns that Arabic or Hebrew letters can appear as boxes. On Mac, the separate desktop app uses installed fonts, though one user still had trouble with an Arabic typeface.",
+      body: "**A different font can push a heading onto a second line.** The slide sorter helps you spot crowded headings, but zoom in to check small labels.\n\nThe optional Flag overflow mod finds text that spills out of its box. Click a result to jump to the slide and select the box.\n\nDeckCraft warns that Arabic or Hebrew letters can appear as boxes. On Mac, the separate desktop app uses installed fonts, though one user still had trouble with an Arabic typeface.",
       images: [
         {
           label: "PowerPoint’s slide sorter",
@@ -184,6 +185,10 @@ export const deckcraft: AppGuide = {
           label: "Re-wrapped text in the web editor",
           src: "/store-preview/guides/powerpoint/nasa-reflow-deckcraft.webp",
           alt: "Slide 7 of the NASA deck in DeckCraft's web editor, with the heading and bullets re-wrapped and still readable",
+        },
+        {
+          label: "DeckCraft with the Flag overflow mod",
+          ...workflowImage(deckcraftFlagOverflow),
         },
       ],
       credit: [

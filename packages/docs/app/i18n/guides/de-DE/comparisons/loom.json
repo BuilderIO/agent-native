@@ -525,8 +525,8 @@
       "t": "Standardmäßige Sichtbarkeit von Clips-Aufnahmen"
     },
     "orig:loom:perf.summary": {
-      "h": "a8e1051996d9",
-      "t": "Cap exportierte ein 20-sekündiges Video in 1.55 Sekunden, und Clips brauchte 12.93 Sekunden. Beide erzeugten ein neues Video. Clips erzeugte die kleinere Datei, 6.3 MB gegenüber 18.5 MB. Der Import eines zweiminütigen Videos dauerte in beiden Apps knapp unter zehn Sekunden."
+      "h": "d4c09a7cd638",
+      "t": "Caps Befehlszeilentool exportierte ein 20-sekündiges Video etwa achtmal so schnell wie Clips. Clips erstellte eine kleinere Datei, 6.3 MB gegenüber 18.5 MB. Beide Apps brauchten knapp unter zehn Sekunden, um ein zweiminütiges Video zu importieren."
     },
     "orig:loom:perf.scope": {
       "h": "81174657f166",
@@ -545,8 +545,8 @@
       "t": "Median aus vier Exporten und drei Durchläufen pro weiterer Aufgabe · Mac · 27. Dezember 2026"
     },
     "cmp:loom:trial.summary": {
-      "h": "a8e1051996d9",
-      "t": "Cap exportierte ein 20-sekündiges Video in 1.55 Sekunden, und Clips brauchte 12.93 Sekunden. Beide erzeugten ein neues Video. Clips erzeugte die kleinere Datei, 6.3 MB gegenüber 18.5 MB. Der Import eines zweiminütigen Videos dauerte in beiden Apps knapp unter zehn Sekunden."
+      "h": "d4c09a7cd638",
+      "t": "Caps Befehlszeilentool exportierte ein 20-sekündiges Video etwa achtmal so schnell wie Clips. Clips erstellte eine kleinere Datei, 6.3 MB gegenüber 18.5 MB. Beide Apps brauchten knapp unter zehn Sekunden, um ein zweiminütiges Video zu importieren."
     },
     "cmp:loom:trial.method": {
       "h": "5b1a2c0fe43d",
@@ -565,8 +565,8 @@
       "t": "Clips erzeugte eine kleinere Datei. Der Export zählt doppelt, aber Clips würde selbst mit voller Punktzahl bei einer anderen dritten Aufgabe noch ein D erhalten."
     },
     "cmp:loom:add[0].summary": {
-      "h": "d30ba8019979",
-      "t": "Unter Linux importierte Cap die Aufnahme in 37.2 Sekunden, und Clips brauchte 94.8. Acht Sprünge dauerten in Cap 4.7 Sekunden und in Clips 5.9 Sekunden. Die Sprungzeiten variierten um 20% bzw. 21%."
+      "h": "330c5d117adb",
+      "t": "Unter Linux importierte Cap die Aufnahme in deutlich weniger als der Hälfte der Zeit, die Clips brauchte. Das Springen im Video war eine knappere Entscheidung. Cap beendete acht Sprünge etwa eine Sekunde früher, aber die Zeiten schwankten in Cap um 20% und in Clips um 21%."
     },
     "cmp:loom:add[0].method": {
       "h": "cc889737c295",
@@ -593,8 +593,8 @@
       "t": "Online-Aufnahme · Fünf Runden auf einem Mac · 27. Dezember 2026"
     },
     "cmp:loom:add[1].summary": {
-      "h": "608417b39c03",
-      "t": "Clips begann die Aufnahme etwas früher, in 4.5 Sekunden gegenüber 4.9 Sekunden bei Loom. Loom spielte die Aufnahme nach dem Stopp früher ab (5.7 Sekunden gegenüber 6.9 Sekunden) und öffnete sie in der Hälfte der Zeit erneut (1.8 Sekunden gegenüber 3.6 Sekunden)."
+      "h": "8617c9bf7bcb",
+      "t": "Online begann Clips die Aufnahme etwas früher. Loom war beim Teilen schneller. Die Aufnahme war etwa eine Sekunde früher abspielbereit, und das Wiederöffnen dauerte halb so lang."
     },
     "cmp:loom:add[1].method": {
       "h": "8c9f80e7a629",
@@ -629,8 +629,8 @@
       "t": "Lokales Clips gegen Online-Loom · Drei Runden auf einem Mac · 27. Dezember 2026"
     },
     "cmp:loom:add[3].summary": {
-      "h": "43128df847fb",
-      "t": "Clips begann die Aufnahme in 3,4 Sekunden und Loom in 5,0. Nachdem wir gestoppt hatten, spielte die Aufnahme in Clips in 2,1 Sekunden und in Loom in 5,4 Sekunden ab."
+      "h": "14b175223e11",
+      "t": "Mit lokal laufendem Clips begann die Aufnahme etwa anderthalb Sekunden früher als in Online-Loom. Nachdem wir Stopp gedrückt hatten, war die Wartezeit zum Ansehen der Aufnahme in Clips weniger als halb so lang."
     },
     "cmp:loom:add[3].method": {
       "h": "a6d480f7b663",

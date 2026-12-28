@@ -437,12 +437,12 @@
       "t": "MailCraft conserva el diseño de tres paneles de Outlook y ofrece una cinta de una sola fila para dejar más espacio al correo. Puedes fijar, marcar o codificar por colores los mensajes y combinar cuentas en All Inboxes.\n\n**Gmail conserva sus grupos Promotions y Social.** Para otras cuentas, haz clic con el botón derecho en un remitente para crear tus propias reglas de organización."
     },
     "rev:mailcraft:story:daily-triage.img[0].alt": {
-      "h": "525e898521b1",
-      "t": "La bandeja de MailCraft con la cinta contraída a una fila, mostrando una actualización sintética de reunión de alta importancia abierta en el panel de lectura"
+      "h": "7812bd866088",
+      "t": "Al desplazarse por los mensajes de ejemplo de MailCraft, el correo abierto permanece visible a la derecha."
     },
     "rev:mailcraft:story:daily-triage.img[0].detail": {
-      "h": "99cdd31b403c",
-      "t": "Cinta contraída"
+      "h": "92dc6202312b",
+      "t": "Bandeja de entrada de demostración (0.17.1)"
     },
     "rev:mailcraft:compat.table.row[4].c[0]": {
       "h": "9712d240a3df",
@@ -455,6 +455,14 @@
     "rev:mailcraft:story:meetings.b[2].img[0].detail": {
       "h": "0b20c69fc7ee",
       "t": "Calendario local"
+    },
+    "rev:mailcraft:story:daily-triage.img[1].alt": {
+      "h": "525e898521b1",
+      "t": "La bandeja de MailCraft con la cinta contraída a una fila, mostrando una actualización sintética de reunión de alta importancia abierta en el panel de lectura"
+    },
+    "rev:mailcraft:story:daily-triage.img[1].detail": {
+      "h": "99cdd31b403c",
+      "t": "Cinta contraída"
     }
   }
 }

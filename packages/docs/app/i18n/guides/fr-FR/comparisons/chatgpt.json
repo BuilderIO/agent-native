@@ -697,8 +697,8 @@
       "t": "Impossible à tester pour l’instant"
     },
     "orig:chatgpt:perf.summary": {
-      "h": "4829ca7179ff",
-      "t": "Combien de temps avant de pouvoir commencer à taper ou passer d'une longue conversation à une autre ? C'est ce que couvre la note de vitesse. Elle ne dit rien du temps que met l'IA à répondre. Le serveur local d'Open WebUI fonctionnait déjà lorsque nous avons lancé Chrome. Démarrer aussi le serveur a porté son temps de lancement médian à 5.51 secondes."
+      "h": "e98acd868e2d",
+      "t": "En combien de temps pouvez-vous commencer à taper ou passer d’une longue conversation à une autre ? C’est ce que couvre la note de vitesse. Elle ne dit rien du temps que met l’IA à répondre. Le serveur local d’Open WebUI tournait déjà lorsque nous avons lancé Chrome. Le démarrer depuis le début a porté l’attente habituelle à environ cinq secondes et demie."
     },
     "orig:chatgpt:perf.scope": {
       "h": "d63962c323e7",
@@ -717,8 +717,8 @@
       "t": "Médiane de trois passages par tâche · Mac · 27 décembre 2026"
     },
     "cmp:chatgpt:trial.summary": {
-      "h": "4829ca7179ff",
-      "t": "Combien de temps avant de pouvoir commencer à taper ou passer d'une longue conversation à une autre ? C'est ce que couvre la note de vitesse. Elle ne dit rien du temps que met l'IA à répondre. Le serveur local d'Open WebUI fonctionnait déjà lorsque nous avons lancé Chrome. Démarrer aussi le serveur a porté son temps de lancement médian à 5.51 secondes."
+      "h": "e98acd868e2d",
+      "t": "En combien de temps pouvez-vous commencer à taper ou passer d’une longue conversation à une autre ? C’est ce que couvre la note de vitesse. Elle ne dit rien du temps que met l’IA à répondre. Le serveur local d’Open WebUI tournait déjà lorsque nous avons lancé Chrome. Le démarrer depuis le début a porté l’attente habituelle à environ cinq secondes et demie."
     },
     "cmp:chatgpt:trial.method": {
       "h": "ae19b67cb4e7",
@@ -741,8 +741,8 @@
       "t": "Trois passages par tâche · Mac · 27 décembre 2026"
     },
     "cmp:chatgpt:add[0].summary": {
-      "h": "1b3248f82b13",
-      "t": "Nous avons mesuré l’ouverture de la zone de saisie, le collage d’un long rapport et le remplacement du brouillon sur le site ChatGPT sans compte connecté et dans Open WebUI exécuté sur le même Mac. Nous n’avons pas mesuré les réponses de l’IA. Les temps d’ouverture ont varié d’environ un tiers d’un passage à l’autre."
+      "h": "e1e28917b46f",
+      "t": "Le site ChatGPT déconnecté était prêt à taper plus tôt, même si les temps d’ouverture variaient d’environ un tiers. Open WebUI sur le même Mac a collé un rapport de 10 000 lignes plus de cinq fois plus vite et l’a remplacé plus de trois fois plus vite. Ces résultats ne couvrent que la rédaction. Ni l’une ni l’autre application n’a envoyé le rapport à une IA."
     },
     "cmp:chatgpt:add[0].method": {
       "h": "9596b372f5f9",
@@ -761,16 +761,16 @@
       "t": "Édition d’un brouillon · Sept séries sur un même Mac · 27 décembre 2026"
     },
     "cmp:chatgpt:add[1].summary": {
-      "h": "b48a5e27194b",
-      "t": "Gemini s’est ouvert légèrement plus tôt et a effacé le brouillon plus vite. Open WebUI l’a remplacé en 0,46 seconde contre 7,05 secondes dans Gemini. Nous avons chronométré les éditeurs, pas les réponses de l’IA."
+      "h": "88c032a21105",
+      "t": "Gemini s’est ouvert légèrement plus tôt et a effacé le brouillon plus vite. Remplacer le brouillon était une autre histoire. Open WebUI a généralement terminé en moins d’une demi-seconde, tandis que Gemini a eu besoin d’environ sept secondes dans six tentatives sur sept. Il s’agit de temps de modification, pas de temps de réponse de l’IA."
     },
     "cmp:chatgpt:add[1].method": {
       "h": "c048eb1b1221",
       "t": "Nous avons utilisé Gemini non connecté sur Internet et Open WebUI 0.14.3 sur le même Mac M4, avec son serveur déjà en cours d’exécution. Nous avons utilisé Chrome 159. Gemini non connecté limitait les brouillons à 32 000 caractères, alors nous avons utilisé le même journal de 28 900 caractères dans les deux applications. Nous n’avons rien envoyé. Le collage a pris moins d’une seconde dans les deux applications au temps médian, alors nous l’avons remplacé par l’effacement du brouillon. Les temps de collage de Gemini variaient de 0,30 à 1,41 seconde. Comme les temps variaient, nous avons décidé avant la quatrième série d’en exécuter sept et nous les avons toutes conservées. Les temps d’ouverture de Gemini variaient de 59,7 %, le remplacement de 105,7 % et l’effacement de 23,6 %. Un remplacement a pris 0,35 seconde et les six autres ont pris de 6,9 à 7,8 secondes. Google a affiché trois mises en page. Nous ne savons pas pourquoi les temps différaient."
     },
     "cmp:chatgpt:add[1].gn[Gemini]": {
-      "h": "58675313b28d",
-      "t": "Nous avons testé le site web non connecté face à Open WebUI exécuté sur le même Mac. Cela mesure l’édition d’un brouillon, pas la rapidité d’arrivée des réponses."
+      "h": "a9b7321cf16e",
+      "t": "Cette note couvre la modification de brouillons sur le site déconnecté de Gemini comparé à Open WebUI exécuté sur le même Mac. Elle ne dit rien de la vitesse d’arrivée des réponses."
     },
     "cmp:chatgpt:add[1].gn[Open WebUI]": {
       "h": "3f5382cf6fac",

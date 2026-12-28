@@ -247,6 +247,8 @@ export function GradeTable({
     ...(notice ? [notice] : []),
     ...products.flatMap(({ name, cells }) =>
       cells.flatMap((item, i) => {
+        if (shown[i + 1] && item.value != null && item.fileResult?.importChecks)
+          return [t("grades.amplitudeImport")];
         if (
           !shown[i + 1] ||
           item.value == null ||

@@ -29,8 +29,8 @@
       "t": "对于简单的墙面或涂漆表面，MaterialCraft 可以完成整套工作。您可以制作图案、在模型上查看效果、用滑块调整，并保存游戏或 3D 应用所需的图像。"
     },
     "rev:materialcraft:snag": {
-      "h": "fbbce48c1f08",
-      "t": "**某些素材库图块在更高分辨率下会渲染失败。** 180 个素材库项目中有 17 个在 1024 像素下渲染失败。"
+      "h": "8ea8e6d795de",
+      "t": "**一些素材库区块在更高分辨率下渲染失败。** Dirt 4 是无法在 1024 像素下渲染的图案之一。"
     },
     "rev:materialcraft:comparison": {
       "h": "5697d03daef4",
@@ -41,8 +41,8 @@
       "t": "**如果您需要在其他应用中调整材质，请选择 Designer。**它的 SBSAR 文件会一并保存您的滑块设置。\n\nMaterialCraft 通过大量现成组件满足基本需求。Designer 在字体方面提供了更多自由度。"
     },
     "rev:materialcraft:takeaway": {
-      "h": "481a4ffc9244",
-      "t": "**如果你的游戏或场景需要现成的成品图像，可以选择 MaterialCraft。** 12 个 Designer 项目里只有 4 个回来后外观正确，所以它不是编辑现有 SBS 素材库的安全往返工具。\n\n**如果客户需要可调整的 SBSAR 文件，请继续使用 Designer。** 赶工期时它也更稳妥，因为简化图案或缩小尺寸并不总能修复渲染失败。"
+      "h": "5010ad45f6a9",
+      "t": "**如果你的游戏或场景需要成品图像，请选择 MaterialCraft。** 请在 Designer 中保留你的原始 SBS 项目，因为将其移回可能会改变外观或破坏区块之间的连接。\n\n**如果客户需要可调整的 SBSAR 文件，请继续使用 Designer。** 在时间紧迫时它也更安全，因为简化图案或减小尺寸并不总能修复失败的渲染。"
     },
     "rev:materialcraft:feedback": {
       "h": "5a622464285f",
@@ -197,8 +197,8 @@
       "t": "我需要手动绘制每块瓷砖吗？"
     },
     "rev:materialcraft:story:ready-made-parts.body": {
-      "h": "861e940c7a4a",
-      "t": "**做一块瓷砖，让图案自动重复。** 在这个釉面图案里，一个图块改变每块瓷砖的颜色，另一个让边缘变柔和。\n\n你也可以从现成的素材库图案开始，不过 180 个中有 17 个在 1024 像素下渲染失败。"
+      "h": "f8fa3560b3c8",
+      "t": "**构建一块瓷砖，让图案重复。** 在这个釉面图案中，一个区块改变每块瓷砖的颜色，另一个区块柔化边缘。\n\n你也可以从素材库图案开始。其中一些，包括 Dirt 4，无法在 1024 像素下渲染。"
     },
     "rev:materialcraft:story:ready-made-parts.img[0].alt": {
       "h": "f46c83da3c61",
@@ -337,8 +337,8 @@
       "t": "Designer 的滑块可在 Substance 3D Painter 中使用。如果两款应用都已安装，MaterialCraft 的滑块可在 TextureCraft 桌面应用中使用。网页版只能显示这些滑块。"
     },
     "rev:materialcraft:note:ready-made-blocks": {
-      "h": "bd5d1a5ede35",
-      "t": "180 个素材库项目中有 163 个在 1024 像素下干净渲染，17 个失败。"
+      "h": "64cff94004ef",
+      "t": "在 1024 像素下，163 个素材库项目渲染干净，17 个失败，包括 Dirt 4。"
     },
     "rev:materialcraft:note:svg-artwork": {
       "h": "c3f4e52400d8",

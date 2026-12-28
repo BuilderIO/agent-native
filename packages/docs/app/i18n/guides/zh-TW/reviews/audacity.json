@@ -141,8 +141,8 @@
       "t": "**Audition 中的剪輯和效果在 Audacity 中無法保持可編輯。** 移轉專案需要將每個音軌匯出為音訊，而編輯過的 WAV 檔案傳回 Audition 時仍完整無缺。"
     },
     "rev:audacity:compat.table.caption": {
-      "h": "49a374fbc8c6",
-      "t": "使用短的單聲道 WAV 檔案測試。我們檢查波形在 Audition 中的外觀，而不是實際聲音。"
+      "h": "2f5f09137923",
+      "t": "這個結果涵蓋簡短的單聲道 WAV 檔案在 Audition 波形顯示中的樣子。我們沒有比較聲音。"
     },
     "rev:audacity:compat.table.col[0]": {
       "h": "6e7d50e84f47",

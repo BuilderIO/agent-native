@@ -741,8 +741,8 @@
       "t": "在 Mac 上，LightCraft 应用了 XMP 预设中的曝光和对比度。需要单独的 Adobe 色彩配置文件的预设可能看起来不同，或者没有可见效果。darktable 不会将 Lightroom 预设文件导入为预设。它可以读取部分编辑内容，例如曝光和裁剪，这些内容来自 Lightroom 保存在照片旁的小型设置文件（XMP），不过其开发者提醒，结果不会完全一致。RawTherapee 加载自己的 PP3 配置文件；我们没有找到加载 Lightroom 预设的方法。"
     },
     "cmp:lightroom:row:export-photo.note": {
-      "h": "bcfe4837f116",
-      "t": "在 Lightroom 和 LightCraft 中，你都可以把修好的照片保存为 JPEG，并选择尺寸和质量。LightCraft 网页版以全尺寸导出了最高 42 兆像素的单张 RAW 照片，但我们试过的 45 到 60 兆像素单张导出都崩溃了，包含 42 兆像素照片的批量任务也反复崩溃。darktable 和 RawTherapee 也能按你选择的尺寸和质量导出全尺寸 JPEG。"
+      "h": "2c5f9a989c55",
+      "t": "四款应用都可以选择 JPEG 大小和质量。LightCraft 0.23.0 网页应用以全尺寸导出了最高 42 兆像素的单个 RAW 照片。它在包含 42 兆像素照片的批次上反复崩溃，在我们尝试的 45 到 60 兆像素的每个单张导出中也都会崩溃。"
     },
     "cmp:lightroom:row:ratings-and-flags.note": {
       "h": "db9e923e187e",

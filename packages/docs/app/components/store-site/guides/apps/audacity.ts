@@ -90,7 +90,7 @@ export const audacity: AppGuide = {
         },
       ],
       caption:
-        "Tested on short mono WAV files. We checked how the waveforms looked in Audition, not how they sound.",
+        "This result covers how short mono WAV files looked in Audition’s waveform display. We didn’t compare the sound.",
     },
     body: "**Drop exported Audition tracks at the start of a new Audacity project** to line them up.",
     evidence: {

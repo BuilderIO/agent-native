@@ -4557,6 +4557,9 @@ const arSA = {
     scoreBreakdown: "كيف تُحتسب نتيجة {{app}} حتى الآن",
     gradeWeight: "{{n}}% من الدرجة",
     scoreWeight: "{{n}}% من النتيجة",
+    importChecks: "نجح {{passed}} من أصل {{total}} اختبار استيراد",
+    amplitudeImport:
+      "استورد PostHog الأحداث العشرة والمستخدمين الخمسة واجتاز 248 فحصًا للخصائص، لكن الأحداث العشرة عرضت إصدار نظام تشغيل أداة الاستيراد بدلًا من إصدار نظام الزائر.",
     openingCount: "{{passed}} من {{total}} ملفًا · الفتح فقط",
     otherFilesCount: "{{passed}} من {{total}} ملفًا مختلفًا · الفتح فقط",
     fileCount: "{{passed}} من {{total}} ملفًا",

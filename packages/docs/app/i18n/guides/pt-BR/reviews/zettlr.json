@@ -69,8 +69,8 @@
       "t": "**Capítulos separados viram um só documento.** Coloque-os em um projeto, escolha a ordem e salve todos em um único arquivo."
     },
     "rev:zettlr:v.good[2]": {
-      "h": "0820c2a56fd7",
-      "t": "**Nossas edições de título deixaram o resto do texto em paz.** Arquivos salvos mantiveram cada palavra, mesmo quando pareceram diferentes na tela (testado no Linux)."
+      "h": "96ac5a027d8f",
+      "t": "**Alterar um título deixou o resto do texto intacto.** No Linux, até arquivos que pareciam diferentes na tela mantiveram cada palavra ao serem salvos."
     },
     "rev:zettlr:v.bad[0]": {
       "h": "feda4e11a620",
@@ -441,8 +441,8 @@
       "t": "para notas vinculadas, se código aberto não for importante para você"
     },
     "orig:typora:perf.summary": {
-      "h": "a2fe9e31d281",
-      "t": "No Linux, **o Zettlr recortou o livro e salvou mais rápido, enquanto o MarkText exportou HTML e PDF mais rápido.** O Zettlr recortou e salvou em cerca de 0,3 segundo, contra cerca de 3,6 no MarkText. O MarkText exportou HTML em menos de meio segundo, contra cerca de 4,6 no Zettlr, e PDF em cerca de 1,8 segundo, contra cerca de 5,7 no Zettlr. Nas duas exportações, cada aplicativo manteve todas as letras do livro; depois do recorte, só restou a última linha do livro, como esperado."
+      "h": "215d3e493ee7",
+      "t": "Em um Mac, **o Zettlr cortou quase um livro inteiro em cerca de um oitavo do tempo que o Typora levou.** O Zettlr também salvou o livro como PDF mais rápido, enquanto o Typora terminou a página web (HTML) antes."
     },
     "orig:typora:perf.scope": {
       "h": "8d71b070db9f",

@@ -221,16 +221,12 @@
       "t": "A mesma fórmula XLOOKUP no Microsoft Excel, com o mesmo resultado"
     },
     "rev:gridcraft:story:formulas.b[2].t[0]": {
-      "h": "e3ec406e823c",
-      "t": "O GridCraft também lista o Preenchimento Relâmpago para completar uma coluna e Atingir Meta para calcular de trás para frente a partir de um resultado. A maioria das lacunas envolve dados externos, como STOCKHISTORY e WEBSERVICE. O Python no Excel também não funciona."
-    },
-    "rev:gridcraft:story:formulas.b[3].t[0]": {
-      "h": "f59a0189a8f5",
-      "t": "**Datas e vírgulas decimais podem ser interpretadas incorretamente.** Um usuário relatou que o GridCraft "
+      "h": "44bbbf93b424",
+      "t": "Na edição web, alterar um ID de item de EQ-101 para EQ-102 atualiza o preço de 129 para 179. Abra a célula do preço para ver quais colunas o XLOOKUP usa."
     },
     "rev:gridcraft:story:formulas.b[4].t[0]": {
-      "h": "5234c2877741",
-      "t": "Nesse relato, o GridCraft leu 107,689 em alemão como um número mil vezes maior e interpretou 1/4 como 4 de janeiro, em vez de 1º de abril. Os nomes das fórmulas precisam estar em inglês, então digite SUM mesmo que você costume usar SUMME."
+      "h": "e3ec406e823c",
+      "t": "O GridCraft também lista o Preenchimento Relâmpago para completar uma coluna e Atingir Meta para calcular de trás para frente a partir de um resultado. A maioria das lacunas envolve dados externos, como STOCKHISTORY e WEBSERVICE. O Python no Excel também não funciona."
     },
     "rev:gridcraft:story:macros.heading": {
       "h": "1c29db2033e6",
@@ -800,13 +796,37 @@
       "h": "8e62457b93b8",
       "t": "505 das 523 funções do Excel"
     },
-    "rev:gridcraft:story:formulas.b[3].t[1]": {
+    "rev:gridcraft:story:formulas.b[3].img[0].detail": {
+      "h": "3fbbeba3459f",
+      "t": "Alterando o ID do item na edição web"
+    },
+    "rev:gridcraft:story:compare-and-reshape.b[1].img[0].alt": {
+      "h": "070af4902fea",
+      "t": "Uma tabela mensal de duas linhas no Sheet1 do GridCraft. Data, Unpivot Columns cria uma tabela desagrupada de seis linhas em uma nova planilha, e o Undo remove a nova planilha, voltando ao início."
+    },
+    "rev:gridcraft:story:compare-and-reshape.b[1].img[0].detail": {
+      "h": "8a994c7817a0",
+      "t": "Duas linhas com três meses cada uma se tornam seis linhas em uma nova planilha."
+    },
+    "rev:gridcraft:story:formulas.b[3].img[0].alt": {
+      "h": "7c8972bc667f",
+      "t": "Uma lista inventada de equipamentos na edição web do GridCraft. Mudar o ID do Item de EQ-101 para EQ-102 atualiza o preço XLOOKUP de 129 para 179, a célula de preço abre para mostrar a fórmula, depois EQ-101 retorna."
+    },
+    "rev:gridcraft:story:formulas.b[5].t[0]": {
+      "h": "f59a0189a8f5",
+      "t": "**Datas e vírgulas decimais podem ser interpretadas incorretamente.** Um usuário relatou que o GridCraft "
+    },
+    "rev:gridcraft:story:formulas.b[5].t[1]": {
       "h": "5219da002398",
       "t": "ignorou as configurações regionais"
     },
-    "rev:gridcraft:story:formulas.b[3].t[2]": {
+    "rev:gridcraft:story:formulas.b[5].t[2]": {
       "h": "7149fefb2520",
       "t": " sem avisar."
+    },
+    "rev:gridcraft:story:formulas.b[6].t[0]": {
+      "h": "5234c2877741",
+      "t": "Nesse relato, o GridCraft leu 107,689 em alemão como um número mil vezes maior e interpretou 1/4 como 4 de janeiro, em vez de 1º de abril. Os nomes das fórmulas precisam estar em inglês, então digite SUM mesmo que você costume usar SUMME."
     }
   }
 }

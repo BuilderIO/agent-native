@@ -595,6 +595,14 @@
     "hl:solidcraft[2].source": {
       "h": "dd17cd69c905",
       "t": "Hacker News, 2026"
+    },
+    "rev:solidcraft:story:3d-printing.b[4].t[0]": {
+      "h": "eb6da4973dfa",
+      "t": "列印前，選配的 Check bed fit mod 會顯示零件在列印平台上的擺放方向。你可以設定要在零件周圍留多少空間。"
+    },
+    "rev:solidcraft:story:3d-printing.b[5].img[0].alt": {
+      "h": "58dc12b9a786",
+      "t": "SolidCraft 中有一塊帶孔的板子。Check bed fit 顯示零件在六種位置下都放得進列印平台。將間隙改為 25 mm 後，對話框關閉。"
     }
   }
 }

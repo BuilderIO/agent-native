@@ -349,8 +349,8 @@
       "t": "**Einen gemeinsamen Link wie bei Google Sheets gibt es nicht.** Mehrere Personen können eine freigegebene Datei bearbeiten, aber ihre Änderungen werden erst beim Speichern zusammengeführt. Wer den Google-Link nutzt, sieht Ihre Kopie nicht."
     },
     "alt:google-sheets:app:libreoffice.rev.bad[1]": {
-      "h": "03ef07728328",
-      "t": "**Führende Nullen können verschwinden.** Als wir 00123 eintippten, verwandelte Calc daraus 123."
+      "h": "9bcfdba6e3a8",
+      "t": "**Führende Nullen können verschwinden.** Calc verwandelte den Produktcode 00123 in 123, sobald wir ihn eingaben."
     },
     "alt:google-sheets:app:libreoffice.rev.bad[2]": {
       "h": "fd7ea7d033de",
@@ -477,8 +477,8 @@
       "t": "Das Öffnen und Speichern von Excel-Dateien ist eine kostenpflichtige Funktion. Die kostenlose Version eignet sich für Tabellen, die Sie von Grund auf neu erstellen."
     },
     "alt:google-sheets:compat.table.row[2].c[0]": {
-      "h": "209f3e632081",
-      "t": "Excel-Dateien separat getestet"
+      "h": "de9d9033ba32",
+      "t": "Nur Excel-Dateien"
     },
     "alt:google-sheets:compat.table.row[2].c[1]": {
       "h": "5a37c219931c",
@@ -669,8 +669,8 @@
       "t": "Neuberechnung, Einfügen und Sortieren einer Arbeitsmappe mit 120.000 Zeilen"
     },
     "cmp:google-sheets:trial.summary": {
-      "h": "779c21f99263",
-      "t": "**GridCraft berechnete 120.000 Zeilen in 2,1 Sekunden neu, und Google Sheets brauchte 6,2.** Google Sheets war bei den anderen beiden Aufgaben schneller. Es fügte 60.000 Zeilen in 2,1 Sekunden ein, gegenüber 3, und sortierte die Arbeitsmappe in 2,3 Sekunden, gegenüber 5,5."
+      "h": "25c5404c279f",
+      "t": "**GridCraft berechnete 120,000 Zeilen in etwa einem Drittel der Zeit neu, die Google Sheets brauchte.** Google Sheets war beim Umordnen von Daten schneller. Es sortierte die Arbeitsmappe in weniger als der Hälfte der Zeit und fügte 60,000 Zeilen etwa eine Sekunde früher ein."
     },
     "cmp:google-sheets:trial.method": {
       "h": "d618e60d8468",
@@ -725,8 +725,8 @@
       "t": "Wird eine langsame Google-Tabelle in GridCraft schneller?"
     },
     "cmp:google-sheets:qa[2][1]": {
-      "h": "90a6b0ecb23b",
-      "t": "**Es hängt von der Aufgabe ab.** Mit einer Excel-Arbeitsmappe mit 120.000 Zeilen berechnete GridCraft fast dreimal so schnell neu, aber Google Sheets war beim Einfügen und Sortieren schneller. Manche Nutzer berichten von Verzögerungen oder Einfrieren bei großen Dateien in GridCraft.\n\nLaden Sie eine Excel-Kopie herunter und prüfen Sie sowohl die Summen als auch die Wartezeit."
+      "h": "bf62fe836ee7",
+      "t": "**GridCrafts Web-Editor berechnete eine große Excel-Arbeitsmappe fast dreimal so schnell neu wie Google Sheets.** Google Sheets war beim Einfügen und Sortieren schneller. Einige Nutzer berichten von Verzögerungen oder Einfrierungen mit großen Dateien in GridCraft.\n\nLade eine Excel-Kopie herunter und prüfe die Summen sowie die Wartezeit."
     },
     "cmp:google-sheets:qa[2][2]": {
       "h": "bebed331b4f3",
@@ -817,8 +817,8 @@
       "t": "Drei zeitlich gemessene Runden mit fünf Aufgaben auf 25.000 Zeilen · Linux · 27. Dezember 2026"
     },
     "cmp:google-sheets:add[1].summary": {
-      "h": "98d8c151316c",
-      "t": "**LibreOffice Calc war unter Linux bei jeder Aufgabe schneller als Univer Sheets.** Das Einfügen von 25.000 Zeilen dauerte in Calc etwa 0,6 Sekunden gegenüber 2 Sekunden in Univer Sheets, Ausfüllen und Neuberechnen dauerte in Univer Sheets über eine Sekunde und war in Calc fast augenblicklich, und Sortieren und Filtern waren in beiden in einer Fünftelsekunde oder weniger fertig."
+      "h": "cbbb383652b7",
+      "t": "**LibreOffice Calc beendete jede Aufgabe früher als Univer Sheets unter Linux.** Der Unterschied war am leichtesten zu sehen beim Einfügen von 25,000 Zeilen. Calc brauchte deutlich unter einer Sekunde und Univer Sheets etwa zwei. Füllen und Neuberechnen waren in Calc nahezu sofort. Sortieren und Filtern dauerten in beiden Apps eine fünftel Sekunde oder weniger."
     },
     "cmp:google-sheets:add[1].method": {
       "h": "41f9178d156d",
@@ -833,8 +833,8 @@
       "t": "LibreOffice Calc behält die Geschwindigkeitsbewertung, die es im Mac-Test auf dieser Seite erhalten hat. In diesem Linux-Test war es bei jeder Aufgabe zuerst fertig."
     },
     "cmp:google-sheets:trial.gn[Google Sheets]": {
-      "h": "008596290559",
-      "t": "Wir haben Google Sheets in Chrome gegen die Web-Edition von GridCraft getestet, beim Neuberechnen, Einfügen und Sortieren einer Excel-Arbeitsmappe mit 120.000 Zeilen. Google Sheets arbeitete online, und GridCraft lief auf dem Mac."
+      "h": "d68b9cace21f",
+      "t": "Diese Note deckt das Neuberechnen, Einfügen und Sortieren einer Excel-Arbeitsmappe mit 120,000 Zeilen in Chrome ab. Google Sheets lief online und GridCrafts Web-Edition lief lokal auf dem Mac."
     },
     "cmp:google-sheets:trial.gn[GridCraft]": {
       "h": "fa0fed175886",

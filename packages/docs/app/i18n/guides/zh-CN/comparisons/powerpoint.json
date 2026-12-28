@@ -417,8 +417,8 @@
       "t": "你的 PowerPoint 演示文稿能打开吗？"
     },
     "alt:powerpoint:compat.body": {
-      "h": "2fd1a9efb1c6",
-      "t": "**DeckCraft 打开了全部 19 个 PowerPoint 文件，不过 19 个里有 7 个在它的网页编辑器里看起来不同**（19 个里有 18 个在 PowerPoint 中看起来正确）。Open Slide 根本无法导入 PowerPoint 演示文稿。\n\n**Google Slides 打开了另一组全部 11 个文件，但版式没有评分。** 我们只检查了能否到达最后一张，所以这个评级没有说明幻灯片看起来如何，也没有说明编辑返回 PowerPoint 后如何。"
+      "h": "904497533639",
+      "t": "**DeckCraft 打开了全部 19 份演示文稿，但有七份在它的网页编辑器中外观不同。** 放回 PowerPoint 后，18 份外观正确。Open Slide 无法导入 PowerPoint 演示文稿。\n\n**Google Slides 在另一组测试中打开了全部 11 个文件，但未评级版式。** 我们只检查了能否到达最后一张幻灯片，所以该评级无法说明幻灯片外观或编辑内容回到 PowerPoint 后是否正常。"
     },
     "alt:powerpoint:compat.evidence": {
       "h": "bbb33b2f76dc",
@@ -429,8 +429,8 @@
       "t": "**保留你的 PowerPoint 原件**，直到 DeckCraft 的副本已经打开并检查过。"
     },
     "alt:powerpoint:compat.table.caption": {
-      "h": "08054822035c",
-      "t": "DeckCraft 的网页版无法使用你电脑的字体。在 26 份演示文稿的单独检查中，演讲者备注在全部 26 份中都一致，文字在 25 份中一致。"
+      "h": "dc3254b44903",
+      "t": "DeckCraft 的网页编辑器无法使用我们尝试的已安装字体。在另一组用命令行工具保存的 26 份演示文稿中，全部保留了演讲者备注，25 份保留了相同文字。"
     },
     "alt:powerpoint:compat.table.col[0]": {
       "h": "7dbd312626e6",
@@ -453,8 +453,8 @@
       "t": "能打开，但有损失"
     },
     "alt:powerpoint:compat.table.row[0].c[2]": {
-      "h": "38fddc3ac74e",
-      "t": "在 DeckCraft 网页编辑器中，19 份演示文稿里有 12 份看起来正确。回到 PowerPoint 后，19 份都保留了我们的编辑，18 份看起来正确。旧的 .ppt 文件**在 DeckCraft 中会丢失动画、声音和视频**。"
+      "h": "2ad2f1bf7879",
+      "t": "七份演示文稿在 DeckCraft 网页编辑器中外观不同。放回 PowerPoint 后，全部 19 份都保留了我们的编辑，18 份外观正确。旧版 .ppt 文件在 DeckCraft 中会**丢失动画、声音和视频**。"
     },
     "alt:powerpoint:compat.table.row[1].c[0]": {
       "h": "38f12553b332",
@@ -541,8 +541,8 @@
       "t": "Open Slide 有主题，没有带占位符的版式。你的智能体逐页搭。"
     },
     "cmp:powerpoint:row:pictures-and-charts.note": {
-      "h": "99ab593385c3",
-      "t": "在 PowerPoint for Mac 里，我们往一张幻灯片放了图片和图表，改了数字图表跟着变。DeckCraft 能插入图片和图表，但编辑图表数据只做了一部分。Open Slide 终端版能插入图片，图表是写成代码的。在 Agent-Native 版本里，插入图片是关掉的。"
+      "h": "ba5190522aa9",
+      "t": "Mac 版 PowerPoint 可以插入图片和图表，编辑图表数字时图表会更新。DeckCraft 可以插入图片和图表，但编辑图表数据只完成了一部分。Open Slide 的终端版本可以插入图片，其图表以代码形式编写。Agent-Native 版本已关闭插入图片功能。"
     },
     "cmp:powerpoint:row:themes.note": {
       "h": "a06bacd38ec1",
@@ -725,8 +725,8 @@
       "t": "Open Slide 能为我的团队做一个 PowerPoint 文件吗？"
     },
     "cmp:powerpoint:qa[3][1]": {
-      "h": "ac8ae2657817",
-      "t": "**可以，能编辑的**，这是 Open Slide 发布说明里的说法。人们报告动画和表格不总能干净完整地过去。"
+      "h": "85f275d5f8a3",
+      "t": "**你的团队可以编辑文字和图形。** 在 Mac 版 PowerPoint 中，这份六张幻灯片的导出保留了全部演讲者备注，但表格被拆成可编辑的方框，图表变成了图片。\n\n用户报告动画和表格有问题。我们没有检查动画。"
     },
     "cmp:powerpoint:qa[3][2]": {
       "h": "3cdca098e62c",
@@ -785,16 +785,16 @@
       "t": "保存 3 轮，打开和复制 5 轮 · Mac · 2026 年 12 月 27 日"
     },
     "cmp:powerpoint:trial.summary": {
-      "h": "2c152ec6a536",
-      "t": "**DeckCraft 复制 31 张幻灯片用了 0.57 秒，PowerPoint 用了 1.74 秒。** PowerPoint 保存文件用了 0.65 秒，DeckCraft 用了 1.31 秒。两款应用打开都用了大约 3 秒。"
+      "h": "1769609c7c2f",
+      "t": "**DeckCraft 复制 31 张幻灯片的用时约为 PowerPoint 的三分之一。** PowerPoint 保存文件用了一半的时间。两者打开文件都约需三秒。"
     },
     "cmp:powerpoint:trial.method": {
       "h": "f38f6bb75cf7",
       "t": "2026 年 12 月 27 日 · 我们在一台装有 M4 Max 的 Mac 上使用了 PowerPoint for Mac 16.118 和 DeckCraft 的 Mac 应用 0.20.0。两款应用都打开了同一份 66 MB 演示文稿的新副本，其中有 31 张幻灯片，而且我们轮流让不同的应用先开始。每项任务我们都采用中间的时长。\n\n打开在第一张幻灯片和幻灯片列表完全绘制出来时结束。我们从保存下来的录屏中读取这一时刻，因为 DeckCraft 的更新提示和 PowerPoint 的欢迎小贴士有时会在之后改变屏幕。在第 11 轮中，提示与完成绘制的幻灯片同时出现，所以 DeckCraft 的计时包括了它。复制在 PowerPoint 中按 Command-D 开始，在 DeckCraft 中点击 Duplicate Selected Slides 开始，并在幻灯片列表不再变化时结束。保存时，我们在整个演示文稿中更改了一个词，按下 Command-S 后等待文件完成。\n\n这台 Mac 上还有其他任务在运行。我们计划只有在每项任务开始前处理器至少有一半空闲时，才计入该轮。为此我们舍弃了第 8 轮和第 9 轮，第 6 轮也不完整。我们为打开和复制各运行了 5 轮，因为它们的时长相差超过 15%。即使 DeckCraft 开始前这台 Mac 比我们的上限更忙，我们仍保留了复制的第 13 轮。没有它，两款应用的评级也不变。我们还尝试了在整个演示文稿中替换一个词，但两款应用都在 0.4 秒内完成，太快了，无法评级。"
     },
     "cmp:powerpoint:trial.gn[Google Slides]": {
-      "h": "2ba6c04f4a8d",
-      "t": "我们在同一台 Mac 上，将打开和导出一份有 465 张幻灯片的演示文稿与 DeckCraft 进行了计时对比。Google Slides 在线运行，DeckCraft 在本地运行。PowerPoint 不在此次测试范围内。"
+      "h": "3356ddb6a9a1",
+      "t": "此对比涵盖在同一台 Mac 上打开和导出一份 465 张幻灯片演示文稿。Google Slides 在线运行，DeckCraft 在本地运行。PowerPoint 不在此对比中。"
     },
     "cmp:powerpoint:trial.gn[Microsoft PowerPoint]": {
       "h": "5b52271252b5",
@@ -813,8 +813,8 @@
       "t": "打开操作三轮，每次导出五轮 · Mac · 2026年12月27日"
     },
     "cmp:powerpoint:add[0].summary": {
-      "h": "9e1c262ba2cb",
-      "t": "Google Slides 用 19 秒生成了 PDF。DeckCraft 用了三分多钟，但在保存 PowerPoint 文件时只用了 0.18 秒，而 Google 用了 6.11 秒。"
+      "h": "31545ffb0a28",
+      "t": "对于这份 465 张幻灯片演示文稿的 PDF，Google Slides 在不到 20 秒内完成，DeckCraft 需要三分钟多。保存 PowerPoint 文件时结果相反。DeckCraft 几乎立即完成，Google Slides 约需六秒。"
     },
     "cmp:powerpoint:add[0].method": {
       "h": "f4e7b6fa4283",

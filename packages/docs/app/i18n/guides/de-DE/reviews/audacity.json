@@ -141,8 +141,8 @@
       "t": "**Schnitte und Effekte aus Audition bleiben in Audacity nicht bearbeitbar.** Um ein Projekt zu verschieben, musst du jede Spur als Audio exportieren, während bearbeitete WAV-Dateien in Audition unversehrt zurückkamen."
     },
     "rev:audacity:compat.table.caption": {
-      "h": "49a374fbc8c6",
-      "t": "Getestet an kurzen Mono-WAV-Dateien. Wir prüften, wie die Wellenformen in Audition aussahen, nicht, wie sie klingen."
+      "h": "2f5f09137923",
+      "t": "Dieses Ergebnis deckt ab, wie kurze Mono-WAV-Dateien in Auditions Wellenformanzeige aussahen. Wir haben den Klang nicht verglichen."
     },
     "rev:audacity:compat.table.col[0]": {
       "h": "6e7d50e84f47",

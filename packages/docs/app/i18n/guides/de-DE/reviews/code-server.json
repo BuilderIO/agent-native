@@ -165,16 +165,16 @@
       "t": "36 von 50 aufgeführt"
     },
     "rev:code-server:compat.table.row[2].c[1]": {
-      "h": "3c743a9b032a",
-      "t": "Open VSX führte 36 der 50 häufigsten VS Code-Erweiterungen, die wir prüften (einschließlich GitLens, Prettier und ESLint); **Pylance, Live Share, Remote SSH, Dev Containers und Microsoft C#/C++ fehlten.**"
+      "h": "8863072ee258",
+      "t": "Von den 50 am häufigsten installierten VS-Code-Erweiterungen führte Open VSX 36 auf, darunter GitLens, Prettier und ESLint. **Pylance, Live Share, Remote SSH, Dev Containers und Microsofts C#- und C++-Tools fehlten.**"
     },
     "rev:code-server:story:extensions.heading": {
       "h": "81f552705129",
       "t": "Funktionieren VS-Code-Erweiterungen in VS Code (OSS)?"
     },
     "rev:code-server:story:extensions.b[0].t[0]": {
-      "h": "0193ce8d5f95",
-      "t": "**Wir fanden 36 der 50 häufigsten VS Code-Erweiterungen in Open VSX.** Das ist der Katalog, den VS Code (OSS) verwendet. Dazu gehörten GitLens, Prettier und ESLint."
+      "h": "c5f75971901b",
+      "t": "**Du findest GitLens, Prettier und ESLint in Open VSX**, dem Erweiterungskatalog für VS Code (OSS)."
     },
     "rev:code-server:story:extensions.b[1].t[0]": {
       "h": "62d6655f2266",
@@ -553,8 +553,8 @@
       "t": "VS Code (OSS) basiert auf dem Open-Source-Kern von VS Code. Die App, die Sie von Microsoft herunterladen, ergänzt diesen Kern um proprietäre Komponenten."
     },
     "rev:code-server:note:vscode-extensions": {
-      "h": "b34a0b72c039",
-      "t": "VS Code (OSS) verwendet Open VSX. Wir haben dort 36 der 50 meistinstallierten VS Code-Erweiterungen gefunden."
+      "h": "3093d6e70b1c",
+      "t": "VS Code (OSS) nutzt Open VSX. Sein Katalog führte GitLens, Prettier und ESLint auf, fehlte aber Pylance und Live Share."
     },
     "rev:code-server:note:panels": {
       "h": "44145d36deaf",

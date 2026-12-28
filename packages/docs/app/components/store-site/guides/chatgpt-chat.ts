@@ -1,7 +1,7 @@
 import type { Trial } from "../store-fieldwork";
 
 const summary =
-  "How soon can you start typing or switch between long conversations? That’s what the speed grade covers. It tells you nothing about how long the AI takes to reply. Open WebUI's local server was already running when we launched Chrome. Starting the server too brought its median launch time to 5.51 seconds.";
+  "How soon can you start typing or switch between long conversations? That’s what the speed grade covers. It tells you nothing about how long the AI takes to reply. Open WebUI’s local server was already running when we launched Chrome. Starting it from scratch brought the typical wait to about five and a half seconds.";
 
 export const chatPerformance = {
   summary,

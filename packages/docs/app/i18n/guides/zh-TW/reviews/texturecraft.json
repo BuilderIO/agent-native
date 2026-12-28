@@ -265,8 +265,8 @@
       "t": "我可以估算遊戲貼圖需要多少記憶體嗎？"
     },
     "rev:texturecraft:story:game-textures.body": {
-      "h": "08ae41dad600",
-      "t": "**免費的 Budget maps 模組可估算專案貼圖所需的記憶體。**將這裡的寬度和高度減半，預估值會從 9.33 MB 降到 2.33 MB。\n\nTextureCraft 列出 Unreal、Unity、Godot 和 Roblox 的匯出預設。Adobe 為 Painter 列出 Unreal、Unity 和 Roblox。\n\n兩者都提到可為使用不同貼圖打包方式的工作室自訂範本。我們沒有在遊戲引擎中測試匯出結果。"
+      "h": "17b11911e080",
+      "t": "**免費的 Budget maps mod 會估算專案紋理所需的記憶體。** 在靜態畫面中，把寬度和高度減半，估算值就從 9.33 MB 降到 2.33 MB。\n\n還有另一種降低記憶體用量的方法。對於片段中的花瓶和底座，選用壓縮格式並關閉 mip 等級，就能把估算值從 29.33 MB 降到 7 MB。\n\nTextureCraft 列出 Unreal、Unity、Godot 和 Roblox 的匯出預設值。Adobe 為 Painter 列出的則是 Unreal、Unity 和 Roblox。\n\n兩者都說明了自訂範本，適用於以不同方式打包貼圖的工作室。我們還沒有在遊戲引擎中試過匯出功能。"
     },
     "rev:texturecraft:story:game-textures.img[0].alt": {
       "h": "10cdc99166a1",
@@ -495,6 +495,10 @@
     "rev:texturecraft:story:painting-by-hand.clip.alt": {
       "h": "2089e8acb3db",
       "t": "TextureCraft 介面左側是一個純白球體，右側是它空白的平面紋理。指標在球體上畫出一道寬闊的暗紅色筆觸，平面紋理上也同步出現，隨後該筆觸被復原。"
+    },
+    "rev:texturecraft:story:game-textures.clip.alt": {
+      "h": "5ed29f06f67e",
+      "t": "在 TextureCraft 中，Budget maps 列出磚砌花瓶及其底座的紋理貼圖所需記憶體。選用不含 mip 等級的壓縮格式後，總量從 29.33 MB 降到 7 MB。接著視窗關閉。"
     }
   }
 }

@@ -697,8 +697,8 @@
       "t": "Todavía no se puede probar"
     },
     "orig:chatgpt:perf.summary": {
-      "h": "4829ca7179ff",
-      "t": "¿En cuánto tiempo puedes empezar a escribir o cambiar entre conversaciones largas? Eso es lo que cubre la nota de velocidad. No dice nada sobre cuánto tarda la IA en responder. El servidor local de Open WebUI ya estaba en funcionamiento cuando abrimos Chrome. Iniciar también el servidor elevó su tiempo mediano de apertura a 5.51 segundos."
+      "h": "e98acd868e2d",
+      "t": "¿En cuánto tiempo puedes empezar a escribir o cambiar entre conversaciones largas? Eso es lo que cubre la nota de velocidad. No dice nada sobre cuánto tarda la IA en responder. El servidor local de Open WebUI ya estaba en funcionamiento cuando abrimos Chrome. Iniciarlo desde cero llevó la espera típica a aproximadamente cinco segundos y medio."
     },
     "orig:chatgpt:perf.scope": {
       "h": "d63962c323e7",
@@ -717,8 +717,8 @@
       "t": "Mediana de tres rondas por tarea · Mac · 27 de diciembre de 2026"
     },
     "cmp:chatgpt:trial.summary": {
-      "h": "4829ca7179ff",
-      "t": "¿En cuánto tiempo puedes empezar a escribir o cambiar entre conversaciones largas? Eso es lo que cubre la nota de velocidad. No dice nada sobre cuánto tarda la IA en responder. El servidor local de Open WebUI ya estaba en funcionamiento cuando abrimos Chrome. Iniciar también el servidor elevó su tiempo mediano de apertura a 5.51 segundos."
+      "h": "e98acd868e2d",
+      "t": "¿En cuánto tiempo puedes empezar a escribir o cambiar entre conversaciones largas? Eso es lo que cubre la nota de velocidad. No dice nada sobre cuánto tarda la IA en responder. El servidor local de Open WebUI ya estaba en funcionamiento cuando abrimos Chrome. Iniciarlo desde cero llevó la espera típica a aproximadamente cinco segundos y medio."
     },
     "cmp:chatgpt:trial.method": {
       "h": "ae19b67cb4e7",
@@ -741,8 +741,8 @@
       "t": "Tres rondas por tarea · Mac · 27 de diciembre de 2026"
     },
     "cmp:chatgpt:add[0].summary": {
-      "h": "1b3248f82b13",
-      "t": "Cronometramos la apertura del cuadro de mensajes, el pegado de un informe largo y la sustitución del borrador en el sitio web de ChatGPT sin sesión iniciada y en Open WebUI ejecutándose en el mismo Mac. No cronometramos las respuestas de la IA. Los tiempos de apertura variaron aproximadamente un tercio entre rondas."
+      "h": "e1e28917b46f",
+      "t": "El sitio web de ChatGPT sin sesión iniciada estuvo listo para escribir antes, aunque los tiempos de apertura variaron aproximadamente un tercio. Open WebUI en el mismo Mac pegó un informe de 10.000 filas más de cinco veces más rápido y lo reemplazó más de tres veces más rápido. Estos resultados cubren solo la redacción. Ninguna aplicación envió el informe a una IA."
     },
     "cmp:chatgpt:add[0].method": {
       "h": "9596b372f5f9",
@@ -761,16 +761,16 @@
       "t": "Edición de borradores · Siete rondas en un Mac · 27 de diciembre de 2026"
     },
     "cmp:chatgpt:add[1].summary": {
-      "h": "b48a5e27194b",
-      "t": "Gemini se abrió ligeramente antes y borró el borrador más rápido. Open WebUI lo sustituyó en 0.46 segundos frente a 7.05 segundos en Gemini. Medimos los tiempos de los editores, no las respuestas de la IA."
+      "h": "88c032a21105",
+      "t": "Gemini se abrió ligeramente antes y borró el borrador más rápido. Reemplazar el borrador fue otra historia. Open WebUI solía terminar en menos de medio segundo, mientras que Gemini necesitó unos siete segundos en seis de los siete intentos. Estos son tiempos de edición, no tiempos de respuesta de la IA."
     },
     "cmp:chatgpt:add[1].method": {
       "h": "c048eb1b1221",
       "t": "Usamos Gemini sin sesión iniciada a través de internet y Open WebUI 0.14.3 en el mismo Mac M4, con su servidor ya en ejecución. Usamos Chrome 159. Gemini sin sesión iniciada cortaba los borradores a los 32,000 caracteres, así que usamos el mismo registro de 28,900 caracteres en ambas aplicaciones. No enviamos nada. Pegar tardó menos de un segundo en ambas aplicaciones según el tiempo intermedio, así que lo sustituimos por borrar el borrador. Los tiempos de pegado en Gemini variaron entre 0.30 y 1.41 segundos. Como los tiempos variaban, decidimos antes de la cuarta ronda ejecutar siete rondas y las conservamos todas. Los tiempos de apertura de Gemini variaron un 59.7%, la sustitución un 105.7% y el borrado un 23.6%. Una sustitución tardó 0.35 segundos y las otras seis entre 6.9 y 7.8 segundos. Google mostró tres diseños. No sabemos por qué diferían los tiempos."
     },
     "cmp:chatgpt:add[1].gn[Gemini]": {
-      "h": "58675313b28d",
-      "t": "Probamos el sitio web sin sesión iniciada frente a Open WebUI en ejecución en el mismo Mac. Esto mide la edición de un borrador, no la rapidez con la que llegan las respuestas."
+      "h": "a9b7321cf16e",
+      "t": "Esta nota cubre la edición de borradores en el sitio de Gemini sin sesión iniciada comparada con Open WebUI ejecutándose en el mismo Mac. No dice nada sobre la rapidez con la que llegan las respuestas."
     },
     "cmp:chatgpt:add[1].gn[Open WebUI]": {
       "h": "3f5382cf6fac",

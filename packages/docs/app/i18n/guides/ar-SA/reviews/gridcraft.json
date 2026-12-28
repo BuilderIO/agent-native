@@ -221,16 +221,12 @@
       "t": "صيغة XLOOKUP نفسها في Microsoft Excel، وتعطي النتيجة نفسها"
     },
     "rev:gridcraft:story:formulas.b[2].t[0]": {
-      "h": "e3ec406e823c",
-      "t": "يسرد GridCraft أيضًا Flash Fill لإكمال عمود وGoal Seek للرجوع إلى نتيجة. وتتعلق معظم النواقص بالبيانات الخارجية، مثل STOCKHISTORY وWEBSERVICE. ولا تعمل Python in Excel أيضًا."
-    },
-    "rev:gridcraft:story:formulas.b[3].t[0]": {
-      "h": "f59a0189a8f5",
-      "t": "**قد تُقرأ التواريخ والفواصل العشرية بشكل خاطئ.** أبلغ أحد المستخدمين أن GridCraft "
+      "h": "44bbbf93b424",
+      "t": "في إصدار الويب، يؤدي تغيير معرف عنصر من EQ-101 إلى EQ-102 إلى تحديث السعر من 129 إلى 179. افتح خلية السعر لمعرفة الأعمدة التي يستخدمها XLOOKUP."
     },
     "rev:gridcraft:story:formulas.b[4].t[0]": {
-      "h": "5234c2877741",
-      "t": "في ذلك التقرير، قرأ GridCraft الرقم 107,689 بالألمانية على أنه أكبر بألف مرة، واعتبر 1/4 تاريخ 4 يناير بدلًا من 1 أبريل. يجب أن تكون أسماء الصيغ بالإنجليزية، لذا اكتب SUM حتى لو كنت تستخدم عادةً SUMME."
+      "h": "e3ec406e823c",
+      "t": "يسرد GridCraft أيضًا Flash Fill لإكمال عمود وGoal Seek للرجوع إلى نتيجة. وتتعلق معظم النواقص بالبيانات الخارجية، مثل STOCKHISTORY وWEBSERVICE. ولا تعمل Python in Excel أيضًا."
     },
     "rev:gridcraft:story:macros.heading": {
       "h": "1c29db2033e6",
@@ -800,13 +796,37 @@
       "h": "8e62457b93b8",
       "t": "505 من أصل 523 دالة في Excel"
     },
-    "rev:gridcraft:story:formulas.b[3].t[1]": {
+    "rev:gridcraft:story:formulas.b[3].img[0].detail": {
+      "h": "3fbbeba3459f",
+      "t": "تغيير معرف العنصر في إصدار الويب"
+    },
+    "rev:gridcraft:story:compare-and-reshape.b[1].img[0].alt": {
+      "h": "070af4902fea",
+      "t": "جدول شهري من صفين في Sheet1 في GridCraft. ينشئ أمر Data, Unpivot Columns جدولًا غير محوري من ستة صفوف في ورقة جديدة، ثم يزيل Undo الورقة الجديدة ويعود إلى البداية."
+    },
+    "rev:gridcraft:story:compare-and-reshape.b[1].img[0].detail": {
+      "h": "8a994c7817a0",
+      "t": "يصبح صفان يحتوي كل منهما على ثلاثة أشهر ستة صفوف في ورقة جديدة."
+    },
+    "rev:gridcraft:story:formulas.b[3].img[0].alt": {
+      "h": "7c8972bc667f",
+      "t": "قائمة معدات مصنوعة في طبعة ويب GridCraft. تغيير Item ID من EQ-101 إلى EQ-102 يحدّث سعر XLOOKUP من 129 إلى 179، وتُفتح خلية السعر لإظهار الصيغة، ثم يعود EQ-101."
+    },
+    "rev:gridcraft:story:formulas.b[5].t[0]": {
+      "h": "f59a0189a8f5",
+      "t": "**قد تُقرأ التواريخ والفواصل العشرية بشكل خاطئ.** أبلغ أحد المستخدمين أن GridCraft "
+    },
+    "rev:gridcraft:story:formulas.b[5].t[1]": {
       "h": "5219da002398",
       "t": "تجاهل الإعدادات الإقليمية"
     },
-    "rev:gridcraft:story:formulas.b[3].t[2]": {
+    "rev:gridcraft:story:formulas.b[5].t[2]": {
       "h": "7149fefb2520",
       "t": " دون أي تنبيه."
+    },
+    "rev:gridcraft:story:formulas.b[6].t[0]": {
+      "h": "5234c2877741",
+      "t": "في ذلك التقرير، قرأ GridCraft الرقم 107,689 بالألمانية على أنه أكبر بألف مرة، واعتبر 1/4 تاريخ 4 يناير بدلًا من 1 أبريل. يجب أن تكون أسماء الصيغ بالإنجليزية، لذا اكتب SUM حتى لو كنت تستخدم عادةً SUMME."
     }
   }
 }

@@ -21,8 +21,8 @@
       "t": "AutoCAD를 사용한 뒤 LibreCAD는 얼마나 익숙할까요?"
     },
     "rev:librecad:body": {
-      "h": "974e29901491",
-      "t": "**레이어와 스냅은 익숙하게 느껴지지만 단축키는 다릅니다.** 이전 점을 기준으로 한 상대 좌표를 @로 여전히 입력할 수 있습니다. 세부 부분을 살펴보려면 Window Zoom으로 2,410 mm 크기의 주방 아일랜드를 둘러싸고, Auto Zoom으로 전체 평면도로 돌아갑니다."
+      "h": "9358543af2b6",
+      "t": "**레이어와 스냅 기능은 익숙하게 느껴지지만 단축키는 달라집니다.** @를 사용하면 마지막 점을 기준으로 상대 좌표를 여전히 입력할 수 있습니다."
     },
     "rev:librecad:result": {
       "h": "c8f093dcec19",
@@ -591,6 +591,18 @@
     "rev:librecad:method[17][0]": {
       "h": "c336dee94253",
       "t": "여기에 인용한 의견은 Hacker News에서 가져왔습니다. 마지막 업데이트: 2026년 12월."
+    },
+    "rev:librecad:story:zoom-to-detail.heading": {
+      "h": "4e8e5ef74529",
+      "t": "복잡한 도면에서 치수를 어떻게 확인하나요?"
+    },
+    "rev:librecad:story:zoom-to-detail.b[0].t[0]": {
+      "h": "906205f9e377",
+      "t": "**Window Zoom을 사용하면 상자로 지정한 세부 부분으로 바로 이동합니다.** 여기서는 주방 아일랜드의 너비 2,410 mm를 쉽게 읽을 수 있도록 확대합니다. Auto Zoom은 스튜디오 전체를 다시 화면에 표시합니다."
+    },
+    "rev:librecad:story:zoom-to-detail.clip.alt": {
+      "h": "308c89b95d4c",
+      "t": "가상의 스튜디오를 그린 LibreCAD 평면도. Window Zoom으로 주방 아일랜드를 둘러싸면 2410 치수가 표시되고, 이후 Auto Zoom으로 전체 평면도로 돌아갑니다."
     }
   }
 }

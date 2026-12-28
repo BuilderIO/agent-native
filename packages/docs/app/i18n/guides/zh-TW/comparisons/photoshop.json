@@ -33,8 +33,8 @@
       "t": "**它能執行你的外掛和動作。**Photoshop 的面板無法在 PhotoCraft 載入，動作也可能在不支援的步驟停下來。"
     },
     "alt:photoshop:orig.rev.good[3]": {
-      "h": "82dce215abdc",
-      "t": "**快速的一筆，小筆刷也能跟上。** 緊密的圈線在 Photoshop 中畫出來平滑，在 PhotoCraft 中則稜角分明。"
+      "h": "85caa0312201",
+      "t": "**小筆刷追得上快速筆觸。** 緊密的迴圈在 Photoshop 裡畫得很平滑，在 PhotoCraft for Mac 裡卻有稜角。"
     },
     "alt:photoshop:orig.rev.bad[0]": {
       "h": "3464952d9f89",
@@ -145,8 +145,8 @@
       "t": "**使用者回報當機和選單反應慢。** 一名使用者等了好幾秒選單才打開。"
     },
     "alt:photoshop:app:photocraft.rev.bad[1]": {
-      "h": "b8f265caa1e7",
-      "t": "**快速的曲線可能看起來有稜角。** 用滑鼠快速拖曳時，小型硬邊筆刷會留下短短的直線段。"
+      "h": "e6a11a6da05d",
+      "t": "**快速曲線在 Mac app 裡可能看起來有稜角。** 小號硬邊筆刷在緊密迴圈裡留下轉折點。在網頁版裡快速滑鼠一筆，看起來卻很平滑。"
     },
     "alt:photoshop:app:photocraft.rev.bad[2]": {
       "h": "a2f1520a5e0c",
@@ -193,8 +193,8 @@
       "t": "可以把 Photoshop 筆刷匯入 PhotoCraft 嗎？"
     },
     "alt:photoshop:app:photocraft.rev.qa[0].a": {
-      "h": "f14be4041b57",
-      "t": "可在 Brushes panel 以 Import Brushes 載入 ABR 檔案。我們尚未將筆觸與 Photoshop 比較。"
+      "h": "5c76dab52ed7",
+      "t": "你可以在 Brushes 面板中用 Import Brushes 載入 ABR 檔案。我們尚未將匯入的筆刷與 Photoshop 原版進行比較。"
     },
     "alt:photoshop:app:photocraft.rev.qa[0].sources[0]": {
       "h": "5d1da77c6790",
@@ -749,8 +749,8 @@
       "t": "Photoshop、GIMP 和 PhotoCraft 在 Mac 上的表現"
     },
     "cmp:photoshop:add[1].summary": {
-      "h": "d1b3791f5321",
-      "t": "**Photoshop 在三項工作上都是最快的。**它寫入 PNG 用了 0.6 秒，GIMP 用了 1.4 秒，PhotoCraft 用了 2.0 秒，GIMP 和 PhotoCraft 開啟檔案的用時大致相同。PhotoCraft 改變大小的速度比 GIMP 快。"
+      "h": "9c70f861e1d1",
+      "t": "**Photoshop 在三項工作上都是最快的。** Photoshop 匯出 PNG 所需的時間不到任一款免費應用程式的一半。GIMP 和 PhotoCraft 網頁版開啟 PSD 的速度大致相同。PhotoCraft 調整尺寸較快，GIMP 匯出較快。"
     },
     "cmp:photoshop:add[1].method": {
       "h": "98f7df8949f2",

@@ -301,8 +301,8 @@
       "t": "Kann FilmCraft eine Aufnahme ohne Plug-ins graden?"
     },
     "rev:filmcraft:story:color.body": {
-      "h": "d71dac8fdcc0",
-      "t": "Wie in Premiere sitzen die Scopes neben der Einstellung, sodass du die Glanzlichter beobachten kannst, während du das Bild anpasst.\n\nEs gibt separate Regler für Schatten, Mitteltöne und Glanzlichter, obwohl wir nur die Scopes angesehen haben.\n\n**Ein Look, der von einem OpenFX-Plug-in abhängt, muss neu aufgebaut werden**, weil FilmCraft kein solches laden kann."
+      "h": "c243faab39fa",
+      "t": "**Beobachten Sie die Messgeräte, während Sie die Einstellung anpassen.** Im Web-Editor von FilmCraft verändert das Verschieben des Temperaturreglers die Farbe der Berge und verschiebt die roten und blauen Kurven neben dem Bild.\n\nDie Mac-Screenshots zeigen denselben Wasserfall in beiden Editoren. FilmCraft bietet außerdem separate Farbräder für Schatten, Mitteltöne und Lichter. Wir haben diese Farbräder noch nicht ausprobiert.\n\n**Ein Look, der von einem OpenFX-Plug-in abhängt, muss neu aufgebaut werden**, weil FilmCraft kein solches Plug-in laden kann."
     },
     "rev:filmcraft:story:color.img[0].alt": {
       "h": "573734d267fc",
@@ -623,6 +623,10 @@
     "rev:filmcraft:method[19][0]": {
       "h": "64da1e50a5d2",
       "t": "Premiere Pro ist die Referenz für das eigene Format, daher steht bei der Kompatibilität „Natives Format“. In die Gesamtnote fließt sie nicht ein."
+    },
+    "rev:filmcraft:story:color.clip.alt": {
+      "h": "fcaa9982435d",
+      "t": "Der Color-Grading-Arbeitsbereich von FilmCraft passt die Temperatur unter Basic Correction (-55.2) im Landschaftsclip Dawn.mp4 an. Daneben sind die Live-RGB-Parade-Scope-Anzeigen zu sehen."
     }
   }
 }

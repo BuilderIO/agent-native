@@ -4368,6 +4368,9 @@ const zhCN = {
     scoreBreakdown: "{{app}} 目前得分的计算方式",
     gradeWeight: "占评级的 {{n}}%",
     scoreWeight: "占得分的 {{n}}%",
+    importChecks: "{{total}} 项导入检查中有 {{passed}} 项通过",
+    amplitudeImport:
+      "PostHog 成功导入了全部 10 个事件和 5 位用户，并通过了 248 项属性检查，但 10 个事件显示的都是导入程序的操作系统版本，而非访客的版本。",
     openingCount: "{{total}} 个文件中有 {{passed}} 个通过 · 仅测试打开",
     otherFilesCount:
       "另一组 {{total}} 个文件中有 {{passed}} 个通过 · 仅测试打开",

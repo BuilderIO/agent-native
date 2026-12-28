@@ -741,8 +741,8 @@
       "t": "En un Mac, LightCraft aplicó la exposición y el contraste de un preset XMP. Los presets que necesitan un perfil de color separado de Adobe pueden verse diferentes o no tener un efecto visible. darktable no importa los archivos de presets de Lightroom como presets. Puede leer algunos ajustes, como la exposición y el recorte, del pequeño archivo de ajustes (XMP) que Lightroom guarda junto a una foto, aunque sus creadores advierten que el resultado no coincidirá exactamente. RawTherapee carga sus propios perfiles PP3; no encontramos ninguna forma de cargar presets de Lightroom."
     },
     "cmp:lightroom:row:export-photo.note": {
-      "h": "bcfe4837f116",
-      "t": "En Lightroom y LightCraft, puedes guardar una foto editada como JPEG y elegir su tamaño y calidad. La aplicación web de LightCraft exportó fotos RAW únicas de hasta 42 megapíxeles a tamaño completo, pero falló en las exportaciones únicas de 45 a 60 megapíxeles que probamos y repetidamente en lotes con una foto de 42 megapíxeles. darktable y RawTherapee también exportan JPEG a tamaño completo con el tamaño y la calidad que elijas."
+      "h": "2c5f9a989c55",
+      "t": "Las cuatro aplicaciones permiten elegir el tamaño y la calidad del JPEG. La aplicación web 0.23.0 de LightCraft exportó fotos RAW individuales de hasta 42 megapíxeles a tamaño completo. Se cerró repetidamente en lotes que contenían una foto de 42 megapíxeles y en cada exportación individual que probamos de 45 a 60 megapíxeles."
     },
     "cmp:lightroom:row:ratings-and-flags.note": {
       "h": "db9e923e187e",

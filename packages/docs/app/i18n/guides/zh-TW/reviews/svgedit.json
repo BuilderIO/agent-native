@@ -125,8 +125,8 @@
       "t": "您提供的檔案"
     },
     "rev:svgedit:compat.table.takeaway": {
-      "h": "bd415bf89ae9",
-      "t": "**SVG-Edit 無法開啟或儲存 .ai 檔案**，而且匯出的 20 個 SVG 中有 13 個在 Illustrator 中正確返回。"
+      "h": "9d7b0c0392eb",
+      "t": "**SVG-Edit 不能開啟或儲存 .ai 檔案。** 先匯出 SVG，在 Illustrator 中重新開啟時檢查它的色彩和陰影。"
     },
     "rev:svgedit:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -329,8 +329,8 @@
       "t": "描繪照片後，可以編輯單一顏色嗎？"
     },
     "orig:illustrator:st:vectorcraft-trace-a-photo.body": {
-      "h": "6ed41a43bf00",
-      "t": "**展開描圖結果後，就能編輯個別區塊。**我們在 VectorCraft 中更改了蝴蝶翅膀上的一個區塊。16 色描圖將橘色改成棕色，也讓細節出現斑點。我們使用的照片寬 2,000 像素，超過應用程式建議的 1,500 像素。"
+      "h": "d2785154a93a",
+      "t": "**展開描摹後，每個獨立色塊都變得可編輯**，不過顏色可能偏移，細節也可能看起來斑駁。VectorCraft 把蝴蝶翅膀上的橙色色塊變成了棕色。我們的照片寬 2,000 像素，高於應用程式建議的 1,500 像素。"
     },
     "orig:illustrator:st:vectorcraft-trace-a-photo.img[0].alt": {
       "h": "d12dbbf84d84",
@@ -341,16 +341,16 @@
       "t": "**不用安裝，儲存也很快。** 即使是有 19,533 個形狀的詳細地圖，SVG-Edit 也能在幾秒內替形狀換色並儲存 SVG。"
     },
     "rev:svgedit:story:ungroup-and-curves.heading": {
-      "h": "1273d3f2b3a4",
-      "t": "可以取消群組並調整匯入圖稿的曲線嗎？"
+      "h": "6d98bfa956a4",
+      "t": "我可以編輯匯入圖稿中的單一部分嗎？"
     },
     "rev:svgedit:story:ungroup-and-curves.b[0].t[0]": {
-      "h": "7c01bfa0d55c",
-      "t": "**可以取消群組來編輯標籤或曲線，不過複雜圖稿可能會損壞。** 在 SVG-Edit 中，鋼筆工具稱為 Path tool，按一下滑鼠右鍵點選群組即可取消群組元素，進而編輯其中某一部分。"
+      "h": "1cb399b12177",
+      "t": "**右鍵點選群組並解除群組，就能編輯單一標籤或曲線。** SVG-Edit 把它的鋼筆稱為路徑工具。"
     },
     "rev:svgedit:story:ungroup-and-curves.b[1].t[0]": {
-      "h": "6a240f885a89",
-      "t": "20 個 Illustrator SVG 中有 13 個編輯後看起來正確，不過兩個把文字拆成了額外的片段，大多數問題與顏色或陰影有關。"
+      "h": "95ed1964c95e",
+      "t": "複雜的圖稿在傳回 Illustrator 時可能發生變化。兩張圖稿把文字拆成了額外的片段，大多數問題都涉及色彩或陰影。"
     },
     "rev:svgedit:story:ungroup-and-curves.b[2].t[0]": {
       "h": "312a19c02019",
