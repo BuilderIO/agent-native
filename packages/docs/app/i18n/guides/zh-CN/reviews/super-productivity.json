@@ -89,8 +89,8 @@
       "t": "Super Productivity 的“Today”视图中有三项虚构任务。打开“Draft field report”的详情面板，将优先级设为 High，再改回 None 并关闭面板。"
     },
     "rev:super-productivity:method[0][0]": {
-      "h": "cc08fee1bdc2",
-      "t": "我们对 Super Productivity 的介绍来自其使用指南、Agent-Native 本地构建说明，以及 Linux 应用商店、Bluesky、Lemmy 和 Mac App Store 上的用户反馈。我们没有迁移真实的 Todoist 账户。"
+      "h": "47d5b1b2f20c",
+      "t": "我们在 Mac 上将一个测试项目从 Todoist 导入了 Super Productivity 20.3.2。我们还使用了该应用的使用指南、Agent-Native 本地构建说明，以及 Linux 应用商店、Bluesky、Lemmy 和 Mac App Store 上的用户反馈。"
     },
     "rev:super-productivity:compat.heading": {
       "h": "c679699442dc",
@@ -133,16 +133,16 @@
       "t": "大多数会继续重复"
     },
     "rev:super-productivity:compat.table.row[1].c[1]": {
-      "h": "577bca90454b",
-      "t": "这适用于英文重复任务。我们尚未使用 Todoist 账户验证过。"
+      "h": "786089421145",
+      "t": "我们的重复任务保留了其排期。导入器的指南涵盖用英文书写的重复规则。"
     },
     "rev:super-productivity:compat.table.row[2].c[0]": {
-      "h": "80259beac1fb",
-      "t": "导入指南中已列出"
+      "h": "2a160b345270",
+      "t": "任务已导入"
     },
     "rev:super-productivity:compat.table.row[2].c[1]": {
-      "h": "866dda2052a8",
-      "t": "我们没有迁移真实账号。哪些内容可以迁移的信息来自 Super Productivity 的指南。"
+      "h": "8f4cd5173743",
+      "t": "Super Productivity 导入了我们的六个任务和一个子任务，包括截止日期、重复排期和一条备注。"
     },
     "rev:super-productivity:story:plan-a-day.heading": {
       "h": "400d67bba585",

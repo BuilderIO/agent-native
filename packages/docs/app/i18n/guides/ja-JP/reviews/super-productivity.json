@@ -89,8 +89,8 @@
       "t": "Super Productivity の今日の画面に表示した、架空のタスク3件。「Draft field report」の詳細パネルを開き、優先度を「High」に設定してから「None」に戻し、パネルを閉じます。"
     },
     "rev:super-productivity:method[0][0]": {
-      "h": "cc08fee1bdc2",
-      "t": "Super Productivity の説明は、ガイド、Agent-Native のローカルビルドに関するメモ、Linux アプリストア、Bluesky、Mac App Store のユーザー報告に基づいています。実際の Todoist アカウントは移行していません。"
+      "h": "47d5b1b2f20c",
+      "t": "Mac 上の Super Productivity 20.3.2 に Todoist からテストプロジェクトをインポートしました。また、アプリのガイド、Agent-Native のローカルビルドに関するメモ、Linux アプリストア、Bluesky、Lemmy、Mac App Store のユーザー報告も使用しました。"
     },
     "rev:super-productivity:compat.heading": {
       "h": "c679699442dc",
@@ -133,16 +133,16 @@
       "t": "ほとんどは繰り返しが続く"
     },
     "rev:super-productivity:compat.table.row[1].c[1]": {
-      "h": "577bca90454b",
-      "t": "英語の繰り返し設定についての説明です。Todoist アカウントでは検証していません。"
+      "h": "786089421145",
+      "t": "繰り返しのタスクはスケジュールを維持しました。インポーターのガイドでは英語で記述された繰り返しに対応しています。"
     },
     "rev:super-productivity:compat.table.row[2].c[0]": {
-      "h": "80259beac1fb",
-      "t": "読み込みガイドに記載"
+      "h": "2a160b345270",
+      "t": "インポートされたタスク"
     },
     "rev:super-productivity:compat.table.row[2].c[1]": {
-      "h": "866dda2052a8",
-      "t": "実際のアカウントは移行していません。移行される内容の一覧は、Super Productivity のガイドに基づいています。"
+      "h": "8f4cd5173743",
+      "t": "Super Productivity は、期限、繰り返しスケジュール、メモを含む 6 つのタスクと 1 つのサブタスクを引き継ぎました。"
     },
     "rev:super-productivity:story:plan-a-day.heading": {
       "h": "400d67bba585",

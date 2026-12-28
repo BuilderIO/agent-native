@@ -89,8 +89,8 @@
       "t": "Super Productivity의 Today 화면에 있는 임의로 만든 작업 세 개. Draft field report의 세부 정보 패널을 열어 우선순위를 High로 설정한 다음 None으로 되돌리고 패널을 닫습니다."
     },
     "rev:super-productivity:method[0][0]": {
-      "h": "cc08fee1bdc2",
-      "t": "Super Productivity에 대한 설명은 가이드, Agent-Native 로컬 빌드 노트, Linux 앱 스토어, Bluesky, Mac App Store의 사용자 의견을 바탕으로 작성했습니다. 실제 Todoist 계정을 옮겨 보지는 않았습니다."
+      "h": "47d5b1b2f20c",
+      "t": "Mac에서 Todoist의 테스트 프로젝트를 Super Productivity 20.3.2로 가져왔습니다. 또한 앱 가이드, Agent-Native 로컬 빌드 노트, Linux 앱 스토어, Bluesky, Lemmy, Mac App Store의 사용자 리포트를 활용했습니다."
     },
     "rev:super-productivity:compat.heading": {
       "h": "c679699442dc",
@@ -133,16 +133,16 @@
       "t": "대부분 반복 유지"
     },
     "rev:super-productivity:compat.table.row[1].c[1]": {
-      "h": "577bca90454b",
-      "t": "영어 반복 작업에 관한 내용입니다. Todoist 계정으로는 확인하지 않았습니다."
+      "h": "786089421145",
+      "t": "저희 반복 작업은 일정을 유지했습니다. 가져오기 도구 가이드는 영어로 작성된 반복을 다룹니다."
     },
     "rev:super-productivity:compat.table.row[2].c[0]": {
-      "h": "80259beac1fb",
-      "t": "가져오기 안내서에 있음"
+      "h": "2a160b345270",
+      "t": "작업 가져옴"
     },
     "rev:super-productivity:compat.table.row[2].c[1]": {
-      "h": "866dda2052a8",
-      "t": "실제 계정을 이전해 보지는 않았습니다. 이전되는 항목 목록은 Super Productivity 가이드를 바탕으로 작성했습니다."
+      "h": "8f4cd5173743",
+      "t": "Super Productivity는 마감일, 반복 일정, 메모를 포함하여 저희의 작업 6개와 하위 작업 1개를 가져왔습니다."
     },
     "rev:super-productivity:story:plan-a-day.heading": {
       "h": "400d67bba585",
