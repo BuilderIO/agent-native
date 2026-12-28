@@ -621,6 +621,13 @@
       "repo": "zen-browser/desktop"
     },
     {
+      "id": "affine",
+      "name": "AFFiNE",
+      "repo": "toeverything/AFFiNE",
+      "base": "c74befc12203a9655b3317c75fb497005a045254",
+      "recipe": []
+    },
+    {
       "id": "syncthing",
       "name": "Syncthing",
       "repo": "syncthing/syncthing"
@@ -3460,6 +3467,38 @@
       "summary": "Soften harsh S and SH sounds in a voice recording.",
       "url": "https://www.agent-native.com/apps/mods/audacity-tame-sibilance/",
       "status": "desktop"
+    },
+    {
+      "id": "affine-export-markdown",
+      "app": "affine",
+      "title": "Export everything",
+      "summary": "Save every doc as Markdown in one zip, with folders, links and attachments.",
+      "url": "https://github.com/BuilderIO/agent-native/tree/main/mods/affine/affine-export-markdown",
+      "status": "source",
+      "source": {
+        "id": "affine-export-markdown",
+        "version": 1,
+        "base": "c74befc12203a9655b3317c75fb497005a045254",
+        "manifest": "b8695f831d2a796b742ac13b5e08a09d71dd579e2cba5c7543141b67398ff3cc",
+        "patch": "dd41288ae41ebbacc43ea48032c068bfce5acd56a7bdee6b092b7bfc6463c3a9",
+        "identity": "dd41288ae41ebbacc43ea48032c068bfce5acd56a7bdee6b092b7bfc6463c3a9"
+      }
+    },
+    {
+      "id": "affine-reminders",
+      "app": "affine",
+      "title": "Remind me",
+      "summary": "Get a reminder about any line or to-do, while AFFiNE is open or when you return.",
+      "url": "https://github.com/BuilderIO/agent-native/tree/main/mods/affine/affine-reminders",
+      "status": "source",
+      "source": {
+        "id": "affine-reminders",
+        "version": 1,
+        "base": "c74befc12203a9655b3317c75fb497005a045254",
+        "manifest": "b4d8d53a8b61e89633da35169759b25e3505339dd3bb0a574a9dfc4c5984f585",
+        "patch": "24c49b8e8777e211c6552ec779999caf81f59fcd644a2864e8f29e82e0837b59",
+        "identity": "24c49b8e8777e211c6552ec779999caf81f59fcd644a2864e8f29e82e0837b59"
+      }
     },
     {
       "id": "figcraft-pdf-page-order",

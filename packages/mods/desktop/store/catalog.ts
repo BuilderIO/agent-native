@@ -224,6 +224,12 @@ const curatedExtraApps = (t3Id: string, t3Name: string) =>
       "Edit video on a timeline and play it back on your device.",
     ],
     [
+      "affine",
+      "AFFiNE",
+      "Productivity",
+      "Write docs, sketch on whiteboards and keep databases in one local workspace.",
+    ],
+    [
       "actual-budget",
       "Actual Budget",
       "Finance",
