@@ -162,8 +162,9 @@ export const audition: GuideData = {
       {
         id: "macros",
         name: "Batch macros",
-        values: ["verified", "missing", "partial"],
-        note: "Audition can run one job over a whole folder of files. Audacity 4.0 doesn’t have macros. They’re in a test version of 4.1, which won’t import your old ones, so stay on version 3 for now if you depend on them. SoundCraft’s command-line tool runs a saved list of commands on one session. We haven’t tried it on a folder of files.",
+        values: ["verified", "missing", "missing"],
+        note: "Audition can run one job over a whole folder of files. Audacity 4.0 doesn’t have macros. They’re in a test version of 4.1, which won’t import your old ones, so stay on version 3 for now if you depend on them. We found no macros in the Store version of SoundCraft. Its separate command-line tool runs saved commands on one session at a time.",
+        tested: [2],
         sources: [
           "https://helpx.adobe.com/audition/desktop/saving-and-exporting/saving-exporting-files1.html",
           "https://github.com/audacity/audacity/releases/tag/Audacity-4.0.0",

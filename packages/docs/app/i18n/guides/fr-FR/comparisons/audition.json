@@ -513,8 +513,8 @@
       "t": "Audition et SoundCraft intègrent un de-esser. Audacity en propose un avec le mod Tame sibilance."
     },
     "cmp:audition:row:macros.note": {
-      "h": "68132b30e1d1",
-      "t": "Audition peut exécuter une tâche sur tout un dossier de fichiers. Audacity 4.0 ne propose pas de macros. Elles sont disponibles dans une version de test de 4.1, qui ne permet pas d’importer vos anciennes macros. Si vous en dépendez, restez donc sur la version 3 pour le moment. L’outil en ligne de commande de SoundCraft exécute une liste de commandes enregistrée sur une session. Nous ne l’avons pas essayé sur un dossier de fichiers."
+      "h": "95ca5cd29e00",
+      "t": "Audition peut exécuter une tâche sur tout un dossier de fichiers. Audacity 4.0 ne propose pas de macros. Elles sont disponibles dans une version de test de 4.1, qui ne permet pas d’importer vos anciennes macros. Si vous en dépendez, restez donc sur la version 3 pour le moment. Nous n’avons trouvé aucune macro dans la version de SoundCraft proposée dans la boutique. Son outil en ligne de commande distinct exécute des commandes enregistrées sur une session à la fois."
     },
     "cmp:audition:row:omf.note": {
       "h": "2e0fc2120b49",
