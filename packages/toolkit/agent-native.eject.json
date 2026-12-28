@@ -152,7 +152,6 @@
         "slack",
         "asana",
         "hubspot",
-        "atomicmail",
         "apollo",
         "builder-cms",
         "common-room",
@@ -166,7 +165,8 @@
         "paypal",
         "box",
         "netlify",
-        "zapier"
+        "zapier",
+        "atomicmail"
       ],
       "entrypoints": ["./app/resources"],
       "strategy": "source-copy",

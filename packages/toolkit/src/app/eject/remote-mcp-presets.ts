@@ -79,7 +79,6 @@ export const DEFAULT_MCP_INTEGRATIONS: DefaultMcpIntegration[] = [
   preset("github"),
   preset("slack"),
   preset("asana"),
-  preset("atomicmail"),
   preset("hubspot"),
   preset("intercom"),
   preset("monday"),
@@ -88,6 +87,7 @@ export const DEFAULT_MCP_INTEGRATIONS: DefaultMcpIntegration[] = [
   preset("box"),
   preset("netlify"),
   preset("zapier"),
+  preset("atomicmail"),
 ];
 
 export const defaultMcpIntegrationOverrides = DEFAULT_MCP_INTEGRATIONS;
