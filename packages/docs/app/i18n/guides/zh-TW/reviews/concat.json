@@ -588,11 +588,15 @@
       "h": "f83d298e6751",
       "t": "未評級"
     },
-    "rev:concat:slides[5].alt": {
-      "h": "5a33da67cb8e",
-      "t": "桌面編輯器 Concat 0.2.15 開啟了合成的 Trail-Cut 專案，將三個彩色片段拖曳到時間軸上會首尾相連，把播放頭移到第三個片段會顯示完整預覽，刪除這些片段後時間軸恢復空白"
+    "rev:concat:story:join-clips.heading": {
+      "h": "c0b0d1957311",
+      "t": "你能在時間線上對齊並預覽多個片段嗎？"
     },
-    "rev:concat:slides[5].clip.alt": {
+    "rev:concat:story:join-clips.b[0].t[0]": {
+      "h": "d0090a0c5733",
+      "t": "**可以。將片段拖到 V1 軌道上會按順序首尾相連地吸附。** 在序列上拖動播放頭可立即預覽每個鏡頭，選取軌道上的片段即可清除它們，方便重新開始。"
+    },
+    "rev:concat:story:join-clips.clip.alt": {
       "h": "5a33da67cb8e",
       "t": "桌面編輯器 Concat 0.2.15 開啟了合成的 Trail-Cut 專案，將三個彩色片段拖曳到時間軸上會首尾相連，把播放頭移到第三個片段會顯示完整預覽，刪除這些片段後時間軸恢復空白"
     }

@@ -588,11 +588,15 @@
       "h": "f83d298e6751",
       "t": "Nicht bewertet"
     },
-    "rev:concat:slides[5].alt": {
-      "h": "5a33da67cb8e",
-      "t": "Desktop-Editor Concat 0.2.15 mit einem synthetischen Trail-Cut-Projekt, bei dem das Ziehen von drei Farbclips auf die Zeitleiste sie direkt aneinanderfügt, das Ziehen des Abspielkopfs in den dritten Clip dessen volle Vorschau zeigt und das Löschen der Clips die Zeitleiste wieder leert"
+    "rev:concat:story:join-clips.heading": {
+      "h": "c0b0d1957311",
+      "t": "Kannst du mehrere Clips auf der Timeline aneinanderreihen und in der Vorschau ansehen?"
     },
-    "rev:concat:slides[5].clip.alt": {
+    "rev:concat:story:join-clips.b[0].t[0]": {
+      "h": "d0090a0c5733",
+      "t": "**Ja. Das Ziehen von Clips auf Spur V1 rastet sie in Reihenfolge aneinander ein.** Das Scrubben des Playheads über die Sequenz zeigt jeden Shot sofort in der Vorschau, und das Auswählen von Clips auf der Spur erlaubt es, sie zu löschen, wenn du von vorn beginnen willst."
+    },
+    "rev:concat:story:join-clips.clip.alt": {
       "h": "5a33da67cb8e",
       "t": "Desktop-Editor Concat 0.2.15 mit einem synthetischen Trail-Cut-Projekt, bei dem das Ziehen von drei Farbclips auf die Zeitleiste sie direkt aneinanderfügt, das Ziehen des Abspielkopfs in den dritten Clip dessen volle Vorschau zeigt und das Löschen der Clips die Zeitleiste wieder leert"
     }

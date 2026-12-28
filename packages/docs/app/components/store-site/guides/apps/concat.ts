@@ -1,4 +1,4 @@
-import { clipSlide, concatJoinClips } from "../clips";
+import { concatJoinClips } from "../clips";
 import type { AppGuide } from "../types";
 import { creditParts, works } from "../works";
 
@@ -61,7 +61,6 @@ export const concat: AppGuide = {
       alt: "Concat on a Mac with a frozen waterfall beside the Lift, Gamma and Gain color wheels",
       credit: [works.fjords, works.macleod],
     },
-    clipSlide(concatJoinClips),
   ],
   hideOriginalGallery: true,
   headline: "What’s it like to cut a short in Concat?",
@@ -91,6 +90,19 @@ export const concat: AppGuide = {
         },
       ],
       credit: [...creditParts([works.hubbleDeepField])],
+    },
+    {
+      kind: "story",
+      id: "join-clips",
+      heading: "Can you line up and preview several clips on the timeline?",
+      blocks: [
+        {
+          text: [
+            "**Yes. Dragging clips onto track V1 snaps them back-to-back in order.** Scrubbing the playhead across the sequence previews each shot immediately, and selecting clips on the track lets you clear them when you want to start over.",
+          ],
+        },
+      ],
+      clip: concatJoinClips,
     },
     {
       kind: "images",

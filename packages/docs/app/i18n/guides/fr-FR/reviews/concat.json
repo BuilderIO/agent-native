@@ -588,11 +588,15 @@
       "h": "f83d298e6751",
       "t": "Non évalué"
     },
-    "rev:concat:slides[5].alt": {
-      "h": "5a33da67cb8e",
-      "t": "Éditeur de bureau Concat 0.2.15 avec un projet synthétique Trail-Cut où faire glisser trois clips de couleur sur la timeline les assemble bout à bout, déplacer la tête de lecture dans le troisième clip affiche son aperçu complet, puis supprimer les clips vide à nouveau la timeline"
+    "rev:concat:story:join-clips.heading": {
+      "h": "c0b0d1957311",
+      "t": "Pouvez-vous aligner et prévisualiser plusieurs clips sur la timeline ?"
     },
-    "rev:concat:slides[5].clip.alt": {
+    "rev:concat:story:join-clips.b[0].t[0]": {
+      "h": "d0090a0c5733",
+      "t": "**Oui. Glisser des clips sur la piste V1 les accroche bout à bout dans l’ordre.** Faire défiler la tête de lecture sur la séquence prévisualise chaque plan immédiatement, et sélectionner des clips sur la piste permet de les effacer quand vous voulez recommencer."
+    },
+    "rev:concat:story:join-clips.clip.alt": {
       "h": "5a33da67cb8e",
       "t": "Éditeur de bureau Concat 0.2.15 avec un projet synthétique Trail-Cut où faire glisser trois clips de couleur sur la timeline les assemble bout à bout, déplacer la tête de lecture dans le troisième clip affiche son aperçu complet, puis supprimer les clips vide à nouveau la timeline"
     }
