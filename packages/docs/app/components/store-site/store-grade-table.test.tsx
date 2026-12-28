@@ -2093,9 +2093,7 @@ it("pins every generated separate-tests note across comparisons and reviews and 
     // oracle-change: The three-app test is separate from the main pair grades.
     pixelmator:
       "The table compares Pixelmator Pro with Compositor on one file and PhotoCraft with Compositor on another. The M5 test below uses the same file for all three and doesn’t affect Overall.",
-    "google-chrome":
-      "Speed grades here come from two separate tests, so they can’t all be compared with each other. Google Chrome appears in both tests; its grade comes from the one with Brave.",
-    // oracle-change: Only the native Designer test supplies grades.
+    // oracle-change: Chrome now has a single four-browser test. Only the native Designer test supplies grades.
     tableplus:
       "Speed grades here come from two tests. TablePlus ran in both, and we used it to put DbGate on the same scale as the TablePlus test. This assumes DbGate and TablePlus would differ by as much on those jobs.",
     // oracle-change: DbGate is now linked to the DBeaver test through DataGrip.

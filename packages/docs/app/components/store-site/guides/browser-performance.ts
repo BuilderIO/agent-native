@@ -96,17 +96,16 @@ export const browserPerformance = {
   },
 };
 
-export const firefoxMacTrial: Trial = {
+export const browserMacTrial: Trial = {
   platform: "mac",
   fullGroup: true,
-  graded: true,
-  timesOnly: ["Google Chrome", "Zen"],
+  timesOnly: ["Chromium"],
   summary:
-    "Firefox and Zen were about equally fast. Both finished all three jobs sooner than Chrome, and drew a page of thumbnails about four times as fast.",
+    "**Firefox and Zen finished all three jobs sooner than Chrome and Brave**, and drew a page of thumbnails about four times as fast. Chrome and Brave were close on all three jobs.",
   method:
-    "December 27, 2026 · We ran Chrome 159.0.8154.113, Firefox 162.0.2 and Zen 1.28b on one Mac mini (M4, 10 cores, 16 GB of memory), in new signed-out profiles. Each browser went first once in three rounds. A script opened our local test page in each browser and left it alone while the clock ran. We checked a picture of every result. The times don’t cover starting a browser, loading websites or switching tabs.",
+    "December 28, 2026 · We ran Chrome 159.0.8154.113, Brave 1.101.68, Firefox 162.0.2 and Zen 1.28b on one Mac mini (M4, 16 GB of memory, macOS 26.6.2). Each opened our own test pages, stored on that Mac, in a new signed-out profile with one tab. After one practice, each browser did three rounds, taking turns to go first, and the middle time counts. The clock stops after the job, a check of the result and two more drawn frames. Zen’s sidebar left its page narrower than the others, but the part we tested was the same size in all four. Other browsers stayed open in the background. Other programs used at most 12% of the processor. We checked the results inside the page and took no pictures.",
   source:
-    "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/browsers-1227/README.md",
+    "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/browsers-1228/README.md",
   images: [],
   runs: [
     {
@@ -114,17 +113,37 @@ export const firefoxMacTrial: Trial = {
       tasks: [
         {
           task: "Open a manual with 36,000 entries and jump to the end",
-          ms: [1269.3, 1274.1, 1272.4],
+          ms: [1303.6, 1311.7, 1325.0],
           rounds: [1, 2, 3],
         },
         {
           task: "Search and sort 2.4 million stock records into a table",
-          ms: [1615.1, 1622, 1625.8],
+          ms: [1574.2, 1598.8, 1598.6],
           rounds: [1, 2, 3],
         },
         {
           task: "Draw 3,072 pictures as one sheet of thumbnails",
-          ms: [2192.8, 2162.4, 2158.6],
+          ms: [2458.1, 2303.7, 2426.6],
+          rounds: [1, 2, 3],
+        },
+      ],
+    },
+    {
+      app: "Brave",
+      tasks: [
+        {
+          task: "Open a manual with 36,000 entries and jump to the end",
+          ms: [1352.9, 1351.7, 1339.1],
+          rounds: [1, 2, 3],
+        },
+        {
+          task: "Search and sort 2.4 million stock records into a table",
+          ms: [1564.8, 1569.2, 1595.0],
+          rounds: [1, 2, 3],
+        },
+        {
+          task: "Draw 3,072 pictures as one sheet of thumbnails",
+          ms: [2379.3, 2448.5, 2300.3],
           rounds: [1, 2, 3],
         },
       ],
@@ -134,17 +153,17 @@ export const firefoxMacTrial: Trial = {
       tasks: [
         {
           task: "Open a manual with 36,000 entries and jump to the end",
-          ms: [731, 724, 740],
+          ms: [702, 692, 712],
           rounds: [1, 2, 3],
         },
         {
           task: "Search and sort 2.4 million stock records into a table",
-          ms: [948, 942, 950],
+          ms: [893, 855, 955],
           rounds: [1, 2, 3],
         },
         {
           task: "Draw 3,072 pictures as one sheet of thumbnails",
-          ms: [534, 541, 537],
+          ms: [591, 593, 591],
           rounds: [1, 2, 3],
         },
       ],
@@ -154,23 +173,32 @@ export const firefoxMacTrial: Trial = {
       tasks: [
         {
           task: "Open a manual with 36,000 entries and jump to the end",
-          ms: [723, 735, 726],
+          ms: [704, 684, 686],
           rounds: [1, 2, 3],
         },
         {
           task: "Search and sort 2.4 million stock records into a table",
-          ms: [952, 958, 964],
+          ms: [939, 888, 890],
           rounds: [1, 2, 3],
         },
         {
           task: "Draw 3,072 pictures as one sheet of thumbnails",
-          ms: [544, 535, 543],
+          ms: [612, 620, 590],
           rounds: [1, 2, 3],
         },
       ],
     },
   ],
 };
+
+export const browserMacPerformance = {
+  ...browserPerformance,
+  summary: browserMacTrial.summary,
+  method: browserMacTrial.method,
+  limits:
+    "The times don’t cover starting a browser, loading websites or switching tabs.",
+};
+
 export const firefoxLinuxTrial: Trial = {
   platform: "linux",
   fullGroup: true,
