@@ -160,8 +160,9 @@ export const indesign: GuideData = {
       {
         id: "contents-indexes-and-multi-file-books",
         name: "Contents, indexes and multi-file books",
-        values: ["verified", "partial", "partial"],
-        note: "DesignCraft can join chapters into a book and make one table of contents. It can’t build one index across the book. Scribus builds a table of contents, but its stable data sheet lists no index. We found no multi-file book sync in its data sheet.",
+        values: ["verified", "missing", "partial"],
+        tested: [1],
+        note: "In DesignCraft 0.22.0 in Agent-Native, we couldn’t combine documents into a book. New Book said it needed a file system, and Open showed no file picker. Scribus builds a table of contents, but its stable data sheet lists no index. We found no multi-file book sync in its data sheet.",
         sources: [
           "https://helpx.adobe.com/indesign/desktop/indexes-and-references/add-a-table-of-contents/generate-maintain-tocs.html",
           "https://github.com/storytold/designcraft/blob/main/docs/gaps.md#15-long-documents-in-depth-f",
