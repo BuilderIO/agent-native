@@ -97,8 +97,8 @@
       "t": "Helio hat keine Bewertung für Entwicklung, da wir die Veröffentlichungsdaten der Versionen in der Änderungsliste nicht überprüfen konnten."
     },
     "rev:helio:method[2][0]": {
-      "h": "99d0438fc099",
-      "t": "In einer 16-Noten-Melodie, die wir auf einem Mac aus Helio exportiert haben, stimmten alle Tonhöhen, Startzeiten und Notenlängen mit unseren Angaben überein. Die MIDI-Anschlagstärke jeder Note sank von 96 auf 95."
+      "h": "ed29ea7b8d4e",
+      "t": "Bei einer 16-Noten-Melodie, die wir auf einem Mac aus Helio exportierten, stimmten jede Tonhöhe, Startzeit und Notenlänge mit unserer Eingabe überein. Die MIDI-Anschlagstärke jeder Note sank von 96 auf 95. In Helio 3.18 für Mac exportierten wir vier Klaviernoten als WAV und FLAC. Beide Stereodateien dauerten 16 Sekunden und ließen sich bei 48 kHz zu identischen Audio-Samples dekodieren. Wir konnten Render to OGG mit unserer Automatisierung nicht auslösen, daher haben wir keine OGG-Datei zur Prüfung. Die Klangqualität haben wir nicht bewertet."
     },
     "rev:helio:method[3][0]": {
       "h": "53704dfd55fb",
@@ -225,8 +225,8 @@
       "t": "Kann Helio einen fertigen Song exportieren?"
     },
     "rev:helio:qa[2][1]": {
-      "h": "355315515248",
-      "t": "**Ja, als WAV, FLAC oder OGG**, und als MIDI, wenn du es woanders fertigstellen willst. Wir haben den Audioexport aus Helio selbst nicht getestet."
+      "h": "840e7f21f281",
+      "t": "**Ja, als WAV oder FLAC.** Beide behielten in unserem Mac-Test dasselbe Audio bei. Wir sahen OGG im Menü, konnten den Export aber nicht verifizieren. Wählen Sie MIDI, wenn Sie die Noten anderswo bearbeiten möchten."
     },
     "rev:helio:qa[2][2]": {
       "h": "1bd41fef4564",
@@ -345,8 +345,8 @@
       "t": "Zeichnen Sie die Kurve in Helio von Hand."
     },
     "rev:helio:note:mix-export": {
-      "h": "2dafa79324d3",
-      "t": "Helio speichert als WAV, FLAC und OGG."
+      "h": "ed1300732928",
+      "t": "Wir exportierten WAV- und FLAC-Dateien in Helio für Mac. Das Menü führt auch OGG auf, das wir nicht verifizieren konnten."
     },
     "rev:helio:note:vst": {
       "h": "8738ce78d493",

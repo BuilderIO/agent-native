@@ -97,8 +97,8 @@
       "t": "Helio não tem nota de Desenvolvimento, pois não conseguimos verificar as datas de lançamento das versões na lista de alterações."
     },
     "rev:helio:method[2][0]": {
-      "h": "99d0438fc099",
-      "t": "Em uma melodia de 16 notas que exportamos do Helio em um Mac, cada nota, tempo de início e duração correspondeu ao que havíamos escrito. A velocidade MIDI de cada nota caiu de 96 para 95."
+      "h": "ed29ea7b8d4e",
+      "t": "Em uma melodia de 16 notas que exportamos do Helio em um Mac, cada altura, instante inicial e duração de nota correspondeu ao que escrevemos. A velocidade MIDI de cada nota caiu de 96 para 95. No Helio 3.18 para Mac, exportamos quatro notas de piano em WAV e FLAC. Os dois arquivos estéreo duraram 16 segundos e foram decodificados em amostras de áudio idênticas a 48 kHz. Não conseguimos acionar Render to OGG com nossa automação, portanto não temos nenhum arquivo OGG para verificar. Não avaliamos a qualidade do som."
     },
     "rev:helio:method[3][0]": {
       "h": "53704dfd55fb",
@@ -225,8 +225,8 @@
       "t": "Helio pode exportar uma música finalizada?"
     },
     "rev:helio:qa[2][1]": {
-      "h": "355315515248",
-      "t": "**Sim, como WAV, FLAC ou OGG**, e como MIDI se você for finalizar em outro lugar. Não testamos a exportação de áudio do Helio nós mesmos."
+      "h": "840e7f21f281",
+      "t": "**Sim, em WAV ou FLAC.** Ambos mantiveram o mesmo áudio no nosso teste no Mac. Vimos OGG no menu, mas não conseguimos verificar a exportação. Escolha MIDI se quiser editar as notas em outro lugar."
     },
     "rev:helio:qa[2][2]": {
       "h": "1bd41fef4564",
@@ -345,8 +345,8 @@
       "t": "Desenhe a curva à mão no Helio."
     },
     "rev:helio:note:mix-export": {
-      "h": "2dafa79324d3",
-      "t": "O Helio salva em WAV, FLAC e OGG."
+      "h": "ed1300732928",
+      "t": "Exportamos arquivos WAV e FLAC no Helio para Mac. O menu também lista OGG, que não conseguimos verificar."
     },
     "rev:helio:note:vst": {
       "h": "8738ce78d493",
