@@ -413,8 +413,8 @@
       "t": "**主要缺少的是 Conductor Cloud**。它会在付费套餐中让代理在托管电脑上运行，并允许 Pro 用户共享工作区（实时协作需要仅限受邀用户加入的 Team 套餐）。\n\nT3 Code 和 Emdash 都不提供托管云电脑，因此两者都需要你自己的电脑持续开机。在自己的电脑上使用时，T3 Code 几乎所有功能都免费提供，Emdash 则能自动创建相互独立的项目副本，与 Conductor 类似。"
     },
     "cmp:conductor:takeaway": {
-      "h": "62d4af943bf3",
-      "t": "如果您使用 Windows 或 Linux、携带 Android 手机，或需要在一项任务中处理多个代码仓库，**请切换到 T3 Code**。\n\n如果您希望延续在 Conductor 中的大部分工作方式，**请切换到 Emdash**。每项任务都会获得一份独立的项目副本，修改内容和拉取请求都显示在同一个窗口中。它可在 Mac、Windows 和 Linux 上免费使用。\n\n如果想在单个智能体中切换模型，可以**试试 OpenCode**。在我们的测试中，两个模型使用了同一个查价工具。服务器启动对比涵盖 OpenCode 和 T3 Code。桌面图表反映的是运行 OpenCode 的 Emdash，而非单独的 OpenCode。\n\n如果您希望智能体在云端运行，无需维护服务器，或者 Conductor 从任务到合并拉取请求的流程已经符合您的需求，**请继续使用 Conductor**。"
+      "h": "7255521ad0ae",
+      "t": "如果您使用 Windows 或 Linux、携带 Android 手机，或需要在一项任务中处理多个代码仓库，**请切换到 T3 Code**。\n\n如果您希望延续在 Conductor 中的大部分工作方式，**请切换到 Emdash**。每项任务都会获得一份独立的项目副本，修改内容和拉取请求都显示在同一个窗口中。它可在 Mac、Windows 和 Linux 上免费使用。\n\n如果想在单个智能体中切换模型，可以**试试 OpenCode**。在我们的测试中，两个模型使用了同一个查价工具。对于现有仓库，选择 Add project 并选中其文件夹。我们在 OpenCode Desktop 中没有找到克隆命令。\n\n如果您希望智能体在云端运行，无需维护服务器，或者 Conductor 从任务到合并拉取请求的流程已经符合您的需求，**请继续使用 Conductor**。"
     },
     "cmp:conductor:method": {
       "h": "2698466da1ec",
@@ -657,16 +657,16 @@
       "t": "OpenCode 评测"
     },
     "orig:conductor:perf.summary": {
-      "h": "afa27303984d",
-      "t": "**T3 Code 在终端中显示超大文件的速度远快于 Conductor。** Conductor 重新打开项目最快。Conductor 和 T3 Code 克隆一个项目的速度都远快于 Emdash。"
+      "h": "1e74482e8ad9",
+      "t": "**T3 Code 在终端中显示超大文件的速度远快于 Conductor。** 在三款应用测试中，Conductor 重新打开项目的速度最快。Conductor 和 T3 Code 克隆项目的速度都快于 Emdash。\n\n**在另一项单独测试中，OpenCode Desktop 显示该文件的速度也远快于 Conductor。** 只有这一项终端任务能够匹配，因此未计入评分。"
     },
     "orig:conductor:perf.scope": {
       "h": "18bbff5f9773",
       "t": "每项任务三轮测试的中间时间 · Mac · 2026年12月28日"
     },
     "orig:conductor:perf.method": {
-      "h": "203da092744b",
-      "t": "2026年12月28日 · 我们在配备 M4、16 GB 内存和 macOS 27.0.1 的 Mac 上使用 Conductor 0.107.2、T3 Code Beta 和 Emdash。克隆使用 T3 Code 0.1.18 和 Emdash 1.2.29，重新打开和终端使用 T3 Code 0.1.17 和 Emdash 1.2.24。没有向任何 AI 模型发送内容。Conductor 已登录，T3 Code 未设置 AI 提供商，Emdash 使用 OpenCode 2.6.7。\n\n我们以每秒 60 帧录制屏幕。每项任务以窗口最后一次大的变化结束，之后五秒静止时间不计入。各应用轮流先开始，取三轮的中间时间。\n\n克隆时，我们复制了一个有 21,501 个文件的项目，并把应用响应每次点击和 Return 的时间相加，直到新项目的聊天框可以输入。打字和我们的停顿不计。Conductor 需要四次操作，其他应用需要五次。第一轮中，我们在 Conductor 里的第一次点击没有任何效果，因此三款应用都去掉这一轮，另做第四轮。Conductor 第四轮中，一次迟到的重绘增加了约六秒。我们予以保留。\n\n重新打开时，我们退出所有应用，从点击 Dock 开始计时，直到克隆项目的聊天框可以输入。Emdash 第一轮用时 8.2 秒，之后约 3.4 秒。\n\n终端测试中，我们对显示 110 MB、500 万行文件的命令按下 Return，计时到最后一行出现。各应用保持平常的终端大小。Emdash 有一次用时 7.1 秒，其余约 3 秒。"
+      "h": "1c919be21d57",
+      "t": "2026年12月28日 · 我们在配备 M4、16 GB 内存和 macOS 27.0.1 的 Mac 上使用 Conductor 0.107.2、T3 Code Beta 和 Emdash。克隆使用 T3 Code 0.1.18 和 Emdash 1.2.29，重新打开和终端使用 T3 Code 0.1.17 和 Emdash 1.2.24。没有向任何 AI 模型发送内容。Conductor 已登录，T3 Code 未设置 AI 提供商，Emdash 使用 OpenCode 2.6.7。\n\n我们以每秒 60 帧录制屏幕。每项任务以窗口最后一次大的变化结束，之后五秒静止时间不计入。各应用轮流先开始，取三轮的中间时间。\n\n克隆时，我们复制了一个有 21,501 个文件的项目，并把应用响应每次点击和 Return 的时间相加，直到新项目的聊天框可以输入。打字和我们的停顿不计。Conductor 需要四次操作，其他应用需要五次。第一轮中，我们在 Conductor 里的第一次点击没有任何效果，因此三款应用都去掉这一轮，另做第四轮。Conductor 第四轮中，一次迟到的重绘增加了约六秒。我们予以保留。\n\n重新打开时，我们退出所有应用，从点击 Dock 开始计时，直到克隆项目的聊天框可以输入。Emdash 第一轮用时 8.2 秒，之后约 3.4 秒。\n\n终端测试中，我们对显示 110 MB、500 万行文件的命令按下 Return，计时到最后一行出现。各应用保持平常的终端大小。Emdash 有一次用时 7.1 秒，其余约 3 秒。\n\n单独测试，不计入评分。12 月 28 日，OpenCode Desktop 2.6.7 在 0.82 秒内显示出同一个 110 MB 文件的最后一行和提示符，而 Conductor 0.107.2 用时 20.49 秒。以上为三次运行的中位数。为使用其终端，我们在计时前新建了一个空白 OpenCode 会话。其他任务无法进行匹配。"
     },
     "orig:conductor:perf.limits": {
       "h": "81d674f95f3a",
@@ -681,8 +681,8 @@
       "t": "每项任务三轮测试的中间时间 · Mac · 2026年12月28日"
     },
     "cmp:conductor:trial.summary": {
-      "h": "afa27303984d",
-      "t": "**T3 Code 在终端中显示超大文件的速度远快于 Conductor。** Conductor 重新打开项目最快。Conductor 和 T3 Code 克隆一个项目的速度都远快于 Emdash。"
+      "h": "1e74482e8ad9",
+      "t": "**T3 Code 在终端中显示超大文件的速度远快于 Conductor。** 在三款应用测试中，Conductor 重新打开项目的速度最快。Conductor 和 T3 Code 克隆项目的速度都快于 Emdash。\n\n**在另一项单独测试中，OpenCode Desktop 显示该文件的速度也远快于 Conductor。** 只有这一项终端任务能够匹配，因此未计入评分。"
     },
     "cmp:conductor:trial.method": {
       "h": "203da092744b",
