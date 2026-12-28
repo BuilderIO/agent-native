@@ -161,7 +161,7 @@ export const kdenlive: AppGuide = {
       "Most rows in the feature table come from Kdenlive’s 26.12 manual and Adobe’s or Frame.io’s pages, and each links to its source. We haven’t spent long days editing in Kdenlive. We’ve opened finished short films, moved individual cuts and seen the color wheels and scopes, the captions track and finished timelines on a Mac.",
     ],
     [
-      "We turned on Object Mask in Kdenlive 26.12.0 on a Mac. The model installer stopped at “opencv-python required”. Retrying didn’t finish setup. We haven’t tried speech captions or backups. In a separate six-second project, we clicked between two angles during playback with the Multicam Tool. We checked the cuts in the saved timeline and compared frames from the exported 1280 × 720 MP4. We didn’t test number keys or automatic alignment. We planned 20 different timelines using public video clips and built them with a script.",
+      "We turned on Object Mask in Kdenlive 26.12.0 on a Mac. The model installer stopped at “opencv-python required”. Retrying didn’t finish setup. We haven’t tried speech captions. For the backup check, we saved a project with one clip, added a second clip on another track and saved again. The backup matched the first save byte for byte. Opening it left the second file on disk unchanged. In a separate six-second project, we clicked between two angles during playback with the Multicam Tool. We checked the cuts in the saved timeline and compared frames from the exported 1280 × 720 MP4. We didn’t test number keys or automatic alignment. We planned 20 different timelines using public video clips and built them with a script.",
     ],
     [
       "In an order we’d set beforehand, we exported timelines from Premiere Pro and tested the first 12. They aren’t projects downloaded from other people.",
@@ -269,7 +269,7 @@ export const kdenlive: AppGuide = {
       blocks: [
         {
           text: [
-            "**Kdenlive makes a backup each time you save.** File > Open Backup File lets you reach earlier versions from the last hour, day and week.",
+            "**Choose File > Open Backup File to go back to an earlier edit.** In Kdenlive 26.12.0 for Mac, we opened the version from before we added a second clip. The newer version stayed on disk with both clips intact.",
           ],
         },
         {
