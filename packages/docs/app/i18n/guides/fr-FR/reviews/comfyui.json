@@ -97,8 +97,8 @@
       "t": "Étape de redimensionnement de ComfyUI à côté de la photo plus petite du papillon"
     },
     "rev:comfyui:perf": {
-      "h": "b6f219792521",
-      "t": "**Prévoyez au moins une minute par image dans l'une ou l'autre application sur un Mac de 16 GB.** InvokeAI est légèrement plus rapide sur la première image après le lancement, tandis que la modification d'une image existante prend environ le même temps dans les deux."
+      "h": "ed718ef2f046",
+      "t": "Midjourney a terminé les trois tâches d’image bien plus vite que ComfyUI sur un Mac de 16 GB."
     },
     "rev:comfyui:method[0][0]": {
       "h": "d6e2ecdb1236",
@@ -109,8 +109,8 @@
       "t": "Nous avons consulté la documentation des deux applications et lu des témoignages d’utilisateurs. Get installe une copie modifiée de ComfyUI 0.49.0 que nous n’avons pas testée."
     },
     "rev:comfyui:method[2][0]": {
-      "h": "3e69455ed116",
-      "t": "Nous n’avons pas souscrit d’abonnement Midjourney et n’avons pas testé la précision avec laquelle chaque application suit une consigne ou une image de référence."
+      "h": "95f82dfacd40",
+      "t": "Nous avons utilisé un abonnement Midjourney Basic uniquement pour le test de vitesse. Nous n’avons pas testé la précision avec laquelle chaque application suit une consigne ou une image de référence."
     },
     "rev:comfyui:cred[0].text": {
       "h": "227230db2e38",
@@ -141,8 +141,8 @@
       "t": "Vous pouvez modifier dans ComfyUI les images téléchargées depuis Midjourney, mais vous devrez créer les étapes vous-même et fournir tous les modèles d’IA utilisés."
     },
     "rev:comfyui:compat.table.caption": {
-      "h": "ef3fd52a1e33",
-      "t": "Nous n’avons pas testé ces options de fichier dans la version proposée ici ni acheté d’abonnement Midjourney."
+      "h": "779ceabd7811",
+      "t": "Nous n’avons pas testé ces options de fichier dans la version proposée ici ni dans Midjourney."
     },
     "rev:comfyui:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -305,20 +305,20 @@
       "t": "Chikorita"
     },
     "orig:midjourney:perf.summary": {
-      "h": "76e28c65c12a",
-      "t": "**Prévoyez au moins une minute par image dans chaque application sur un Mac comme le nôtre.** InvokeAI a produit la première image environ 13 secondes plus vite que ComfyUI, mais la retouche d’une image existante a pris à peu près autant de temps dans les deux applications.\n\nNous avons chronométré la génération et la retouche d’images, pas la réactivité des commandes. La comparaison exclut Midjourney et la version modifiée de ComfyUI installée par Get."
+      "h": "ed718ef2f046",
+      "t": "Midjourney a terminé les trois tâches d’image bien plus vite que ComfyUI sur un Mac de 16 GB."
     },
     "orig:midjourney:perf.scope": {
-      "h": "694dea681fb9",
-      "t": "Temps médians pour trois tâches, trois essais chacune · 25 décembre 2026"
+      "h": "c7bbff7041ca",
+      "t": "Temps médians pour trois tâches, trois essais chacune · 27 décembre 2026"
     },
     "orig:midjourney:perf.method": {
-      "h": "fe56da5b6f44",
-      "t": "Nous avons chronométré InvokeAI 7.0.1 et ComfyUI le Dec 25, 2026, sur le même Mac mini (M4, 10 cœurs, 16 Go de mémoire, macOS 26.6.2). Nous avons utilisé pour ComfyUI le code public de ses créateurs daté du Dec 16, 2026, qui se présente comme la version 0.49.0, et non la version modifiée installée par notre bouton Get. Les deux applications ont utilisé le même fichier de modèle (Juggernaut XL v9), le même prompt, une taille de 1024 x 1024 et 20 étapes pour chaque nouvelle image. La retouche d’une image a nécessité 12 étapes dans les deux applications. Nous avons envoyé les requêtes directement à chaque application. InvokeAI a mis 95 secondes pour la première image, puis environ 6½ minutes pour les quatre suivantes, contre 6¾ minutes dans ComfyUI. La retouche d’une image a pris environ une minute dans chaque application. Chaque application a effectué chaque tâche trois fois à tour de rôle, et nous avons retenu le temps médian. Aucun temps n’a varié de plus de 2% entre les essais. Chaque application reçoit un dixième de seconde par tâche sans déduction."
+      "h": "6d9cf454bac7",
+      "t": "Le 27 décembre 2026, nous avons chronométré le site de Midjourney avec l’abonnement mensuel Basic (V7, mode Fast, carré, Standard, personnalisation désactivée) et ComfyUI 0.50.0 avec SDXL Base 1.0 sur un Mac M4 doté de 16 GB de mémoire. ComfyUI a travaillé sur ce Mac, tandis que Midjourney tournait sur ses propres serveurs, via notre connexion internet. Chaque tâche était une seule demande produisant quatre images, et nous l’avons lancée trois fois. Nous avons chronométré depuis l’envoi de la demande jusqu’à l’affichage des quatre images terminées et la disparition de l’indicateur de progression, attente éventuelle dans une file comprise. Les images de ComfyUI mesuraient 1024 × 1024. La rédaction des consignes, le choix de Remix, la peinture du masque et le chargement des étapes ont eu lieu avant le départ du chronomètre. Les deux applications modifient une partie d’une image différemment. Midjourney a refait l’image à partir d’une nouvelle consigne avec Remix Strong, tandis que ComfyUI a repeint une zone que nous avions recouverte. Le chronomètre de Midjourney partait au premier signe à l’écran que la demande était prise en compte, celui de ComfyUI quand nous cliquions sur Run. Lors d’une modification dans Midjourney, la dernière image est apparue dans la bande latérale avant que nous puissions voir les quatre en taille réelle, et nous avons retenu ce moment plus précoce."
     },
     "orig:midjourney:perf.limits": {
-      "h": "a6b22cd56b5d",
-      "t": "Pour la première image, le chronométrage commence à l’envoi de la demande et s’arrête lorsque l’image terminée est enregistrée sur le disque. Le chargement du modèle est inclus. L’ouverture de l’application n’est pas chronométrée. Quatre images supplémentaires signifie quatre nouvelles images à la suite, jusqu’à ce que le dernier fichier soit terminé. Modifier une image signifie créer une nouvelle version d’une image donnée, jusqu’à ce que le fichier soit terminé. Les deux applications ont utilisé la même image de départ. Leurs images ne sont pas identiques, même si les réglages le sont. Nous n’avons pas évalué leur qualité visuelle. InvokeAI affiche toujours de petits aperçus pendant le traitement ; nous avons donc activé le même type d’aperçu dans ComfyUI. Avant chaque lancement, nous avons lu une fois le fichier de modèle complet afin qu’aucune application ne bénéficie du fait que l’autre l’avait déjà utilisé. Chaque image a reçu une nouvelle valeur de seed, afin qu’aucune application ne puisse réutiliser une image précédente. La consigne était la même, et nous avons laissé activée la méthode propre à chaque application pour réutiliser les étapes précédentes. Le journal de ComfyUI indique qu’il a réutilisé la consigne déjà lue. Les enregistrements d’InvokeAI ne précisent pas si l’application l’a fait. La fenêtre d’InvokeAI était ouverte pendant le test, tandis que ComfyUI s’exécutait sans fenêtre. Nous n’avons pas mesuré l’incidence de ce choix. Tous les autres réglages sont restés à leurs valeurs par défaut dans chaque application. InvokeAI a fonctionné en mode mono-utilisateur, sans compte."
+      "h": "1a12ba2c6f6d",
+      "t": "Ce test mesure le temps, pas la qualité des images ni la réactivité des commandes. D’autres ordinateurs donneront d’autres temps avec ComfyUI."
     },
     "orig:midjourney:perf.evidence": {
       "h": "807d499e54d6",
@@ -339,14 +339,6 @@
     "gr:reviews/comfyui:Midjourney:Compatibility.st": {
       "h": "51e3a01219f2",
       "t": "Non testé"
-    },
-    "gr:reviews/comfyui:Midjourney:Performance.s": {
-      "h": "db9b34e49aca",
-      "t": "Midjourney génère les images sur ses propres serveurs, tandis que ComfyUI utilise généralement votre ordinateur. Une comparaison du temps de génération mesurerait donc surtout les performances des machines."
-    },
-    "gr:reviews/comfyui:Midjourney:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "Pas encore testable"
     },
     "rev:comfyui:story:boxes.b[2].t[1]": {
       "h": "d54081f1225f",

@@ -1008,26 +1008,19 @@ it("grades AppFlowy and AFFiNE on three long-page jobs, and not Notion", () => {
   );
 });
 
-// oracle-change: InvokeAI and ComfyUI were timed on December 25. Midjourney makes its pictures on its own servers, so it stays untimed.
-// oracle-change: The note now leads with the two apps compared and keeps the public build date and Get distinction.
-it("grades InvokeAI and ComfyUI, and not Midjourney", () => {
+// oracle-change: Midjourney and ComfyUI now have their own test, so both take their grades from it. InvokeAI keeps its December 25 grade.
+it("grades Midjourney and ComfyUI from their own test, and keeps InvokeAI’s", () => {
   const guide = alternatives.find((page) => page.slug === "midjourney");
   assert(guide);
-  const { originalScores, rows, fieldwork } = guideScores(guide);
-  expect(originalScores.performance).toBeNull();
+  const { originalScores, rows } = guideScores(guide);
+  expect(originalScores.performance).toBe(100);
   const speed = (id: string) => rows.find((row) => row.id === id)?.performance;
   expect(speed("invokeai")).toBeCloseTo(99.87, 2);
-  // oracle-change: Allow 100 ms for each repeated action in the measured total.
-  expect(speed("comfyui")).toBeCloseTo(94.5, 2);
-  // oracle-change: The takeaway still gives the one-minute minimum for both apps on comparable hardware.
-  expect(fieldwork?.trial?.summary).toContain(
-    "at least a minute per picture in either app on a 16 GB Mac",
-  );
+  expect(speed("comfyui")).toBeCloseTo(5.72, 2);
   const review = reviews.find((item) => item.id === "comfyui");
   assert(review);
-  expect(reviewReport(review).score.performanceNote).toBe(
-    "Grades measure image generation and edits only, comparing InvokeAI and stock ComfyUI (not the modified copy Get installs, and not Midjourney).",
-  );
+  expect(reviewReport(review).score.performance).toBeCloseTo(5.72, 2);
+  expect(reviewReport(review).score.performanceNote).toBeUndefined();
 });
 
 // oracle-change: Lightroom Classic and darktable were timed beside RawTherapee on December 25. The page lists Lightroom Classic as Adobe Lightroom.

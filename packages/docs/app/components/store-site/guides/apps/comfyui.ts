@@ -98,7 +98,7 @@ export const comfyui: AppGuide = {
         },
       ],
       caption:
-        "We haven’t tried these file options in the version offered here or bought a Midjourney plan.",
+        "We haven’t tried these file options in the version offered here or in Midjourney.",
     },
     body: "**Keep your source photos and model files as well as the PNGs** if you might reopen a job later.",
     evidence: {
@@ -118,7 +118,7 @@ export const comfyui: AppGuide = {
       "We checked both apps’ documentation and read firsthand accounts. Get installs a modified copy of ComfyUI 0.49.0 that we didn’t test.",
     ],
     [
-      "We didn’t buy a Midjourney plan or test how closely either app follows a prompt or a reference picture.",
+      "We used a Midjourney Basic plan only for the speed test. We didn’t test how closely either app follows a prompt or a reference picture.",
     ],
   ],
   credits: [

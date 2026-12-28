@@ -541,11 +541,6 @@ export const gradeReasons: Partial<
           "A finished Midjourney picture doesn’t contain a ComfyUI workflow. We haven’t tested how well prompts and reference pictures come across.",
         status: "Not tested",
       },
-      Performance: {
-        sentence:
-          "Midjourney makes pictures on its own servers, while ComfyUI normally uses your computer, so a timing would mostly compare the machines.",
-        status: "Can't test yet",
-      },
     },
     InvokeAI: {
       Compatibility: {
@@ -987,11 +982,6 @@ export const gradeReasons: Partial<
         sentence:
           "A finished Midjourney picture doesn’t contain a ComfyUI workflow. We haven’t tested how well prompts and reference pictures come across.",
         status: "Not tested",
-      },
-      Performance: {
-        sentence:
-          "Midjourney makes pictures on its own servers, while ComfyUI normally uses your computer, so a timing would mostly compare the machines.",
-        status: "Can't test yet",
       },
     },
   },
