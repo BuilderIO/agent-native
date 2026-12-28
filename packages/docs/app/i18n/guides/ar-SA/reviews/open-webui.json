@@ -715,6 +715,10 @@
     "rev:open-webui:story:documents.clip.alt": {
       "h": "1b42d9af5ef7",
       "t": "الشاشة الرئيسية في Open WebUI حيث يفتح إرفاق الملف الاصطناعي garden-handbook.md وكتابة When should I water the tomatoes? لوحة معاينة المستند المعروضة بجانب المؤلف، ثم تعيد إزالة الملف ومسح الإدخال الشاشة الرئيسية النظيفة"
+    },
+    "rev:open-webui:story:another-try.clip.alt": {
+      "h": "703199df5f40",
+      "t": "الشاشة الرئيسية في Open WebUI 0.14.3 مع نموذج Garden Guide الاصطناعي حيث يحصل سؤال When should I water the tomatoes? على رد أول، ويفتح Regenerate خيار Suggest a change وينتج Try Again ردًا ثانيًا عند 2/2 مع أسهم Previous و Next، ويُظهر التبديل عودة 1/2، ثم تعيد إزالة المحادثة الشاشة الرئيسية النظيفة"
     }
   }
 }

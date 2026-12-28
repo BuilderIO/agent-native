@@ -3682,3 +3682,7 @@ guides/compositor/compositor-daily-editing.webp
 guides/cadcraft/cadcraft-draft-a-panel.mp4
 guides/cadcraft/cadcraft-draft-a-panel.webp
   CADCraft web 0.21.0 with the Jubilee back panel DXF by Joshua Vasquez (CC BY); ANSI31 hatch leaves every hole clear, recolored cyan then undone twice.
+
+guides/open-webui/open-webui-another-try.mp4
+guides/open-webui/open-webui-another-try.webp
+  Open WebUI v0.14.3 on loopback with a synthetic Garden Guide model; Try Again adds a second reply at 2/2 and Previous returns to 1/2 before the chat is deleted.

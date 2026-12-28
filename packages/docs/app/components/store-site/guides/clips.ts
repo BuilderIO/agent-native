@@ -129,6 +129,15 @@ export const helioScales: StudyClip = {
   alt: "Helio 3.18 for Mac with its built-in demo tune showing A Dorian and A Ionian sections where cycling the A Dorian key signature to A Phrygian changes the highlighted rows with notes unmoved, then cycling back restores A Dorian",
 };
 
+export const openWebuiAnotherTry: StudyClip = {
+  src: "/store-preview/guides/open-webui/open-webui-another-try.mp4?v=b8be288b9c",
+  poster:
+    "/store-preview/guides/open-webui/open-webui-another-try.webp?v=50ee1d2c64",
+  width: 1280,
+  height: 800,
+  alt: "Open WebUI 0.14.3 home with the synthetic Garden Guide model where asking When should I water the tomatoes? gets a first reply, Regenerate opens Suggest a change and Try Again produces a second reply at 2/2 with Previous and Next arrows, switching back shows 1/2, then deleting the chat returns to the clean home",
+};
+
 export const hyperframesFilm: StudyClip = {
   src: "/store-preview/apps/hyperframes-clip.mp4?v=82292a3368",
   poster: "/store-preview/apps/hyperframes-clip.webp?v=e45d350d90",

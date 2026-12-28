@@ -1,5 +1,6 @@
 import { chatPerformance } from "../chatgpt-chat";
 import {
+  openWebuiAnotherTry,
   openWebuiBringChats,
   openWebuiDocuments,
   openWebuiSwitchModel,
@@ -230,6 +231,7 @@ export const openWebui: AppGuide = {
           ],
         },
       ],
+      clip: openWebuiAnotherTry,
       credit: [
         "Sources: ",
         {
