@@ -327,6 +327,7 @@ it("grades MarkText, Typora and Zettlr from one Mac test on every page", () => {
     const score = (app: string) =>
       rows.find((row) => row.app === app)?.performance;
     expect(score("Zettlr")).toBeCloseTo(74.79, 2);
+    expect(letterGrade(score("Zettlr") ?? 0)).toBe("C");
     expect(score("MarkText")).toBeCloseTo(29.21, 2);
     expect(originalScores.performance).toBeCloseTo(38.52, 2);
   }
