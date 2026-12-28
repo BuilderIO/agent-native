@@ -462,7 +462,7 @@ export function FileCompatibility({
           }
           rest={text}
         >
-          <FileTable {...table} />
+          <FileTable {...table} evidenceHref={evidence.href} />
           {children}
         </BesideTable>
       ) : (
