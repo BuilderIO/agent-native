@@ -1897,9 +1897,9 @@ export function AgentActivityItem({
       previous.tools[activity.id] === next.tools[activity.id],
   );
   const [open, setOpen] = useState(false);
+  const subagentStepIds = useContext(AgentSubagentStepContext);
   const showAgent =
-    !activity.agentId ||
-    !useContext(AgentSubagentStepContext)?.has(activity.agentId);
+    !activity.agentId || !subagentStepIds?.has(activity.agentId);
   const agent = activity.agentId ? thread.agents[activity.agentId] : undefined;
   const agentName = resolveAgentName(
     thread,
