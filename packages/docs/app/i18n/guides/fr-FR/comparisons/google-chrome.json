@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:google-chrome:lead": {
-      "h": "2bc4fb88b4db",
-      "t": "Chrome est familier et lié à votre compte Google. **Brave ou Zen peuvent-ils remplacer votre navigateur habituel sans vous faire perdre ce qui compte ?**"
+      "h": "ed87e51436a1",
+      "t": "Chrome est familier et lié à votre compte Google. **Firefox, Brave ou Zen peuvent-ils prendre le relais au quotidien sans rien perdre d’essentiel ?**"
     },
     "alt:google-chrome:overview": {
-      "h": "4840743324a1",
-      "t": "Brave indique utiliser le même magasin d’extensions que Chrome et bloquer les publicités tierces dès le départ. **Zen offre un espace distinct à chaque projet, mais nécessite des modules complémentaires Firefox.**"
+      "h": "118cdc4a2902",
+      "t": "Firefox traduit les pages sur votre appareil et importe vos favoris Chrome. Brave indique utiliser la même boutique d’extensions que Chrome et bloquer les publicités tierces dès le départ. **Zen donne à chaque projet son propre espace, mais nécessite des modules complémentaires Firefox.**"
     },
     "alt:google-chrome:orig.intro": {
       "h": "95a404547daa",

@@ -473,8 +473,8 @@
       "t": "DesignCraft अध्यायों को एक किताब में जोड़ सकता है और सामग्री की एक सूची बना सकता है। यह पूरी किताब के लिए एक साझा इंडेक्स नहीं बना सकता।"
     },
     "rev:designcraft:note:personalized-copies-from-a-spreadsheet": {
-      "h": "a2c6ce0a77f2",
-      "t": "दोनों ऐप्स इसे Data Merge कहते हैं। यहाँ आप स्प्रेडशीट नहीं चुन सकते, इसलिए मेलिंग के लिए InDesign या DesignCraft का अलग डेस्कटॉप ऐप इस्तेमाल करें।"
+      "h": "6b86c08e6ca9",
+      "t": "व्यक्तिगत पत्रों के लिए InDesign का उपयोग करें। DesignCraft के वेब संस्करण में, हम Data Merge में अपनी पता सूची नहीं चुन सके।"
     },
     "rev:designcraft:note:indesign-plug-ins-and-scripts": {
       "h": "2b589968304b",
