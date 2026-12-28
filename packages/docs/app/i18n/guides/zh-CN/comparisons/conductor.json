@@ -413,8 +413,8 @@
       "t": "**主要缺少的是 Conductor Cloud**。它会在付费套餐中让代理在托管电脑上运行，并允许 Pro 用户共享工作区（实时协作需要仅限受邀用户加入的 Team 套餐）。\n\nT3 Code 和 Emdash 都不提供托管云电脑，因此两者都需要你自己的电脑持续开机。在自己的电脑上使用时，T3 Code 几乎所有功能都免费提供，Emdash 则能自动创建相互独立的项目副本，与 Conductor 类似。"
     },
     "cmp:conductor:takeaway": {
-      "h": "6b22710ecb32",
-      "t": "如果您使用 Windows 或 Linux、携带 Android 手机，或需要在一项任务中处理多个代码仓库，**请切换到 T3 Code**。\n\n如果您希望延续在 Conductor 中的大部分工作方式，**请切换到 Emdash**。每项任务都会获得一份独立的项目副本，修改内容和拉取请求都显示在同一个窗口中。它可在 Mac、Windows 和 Linux 上免费使用。\n\n如果你想在单个智能体中切换模型，**不妨试试 OpenCode**。在我们的测试中，两个模型共用了同一个查价工具。我们单独对比测试了 OpenCode 和 T3 Code 的服务器启动时间。桌面端图表展示的是 Emdash 运行 OpenCode 的表现，而非单独运行 OpenCode 的表现。\n\n如果您希望智能体在云端运行，无需维护服务器，或者 Conductor 从任务到合并拉取请求的流程已经符合您的需求，**请继续使用 Conductor**。"
+      "h": "62d4af943bf3",
+      "t": "如果您使用 Windows 或 Linux、携带 Android 手机，或需要在一项任务中处理多个代码仓库，**请切换到 T3 Code**。\n\n如果您希望延续在 Conductor 中的大部分工作方式，**请切换到 Emdash**。每项任务都会获得一份独立的项目副本，修改内容和拉取请求都显示在同一个窗口中。它可在 Mac、Windows 和 Linux 上免费使用。\n\n如果想在单个智能体中切换模型，可以**试试 OpenCode**。在我们的测试中，两个模型使用了同一个查价工具。服务器启动对比涵盖 OpenCode 和 T3 Code。桌面图表反映的是运行 OpenCode 的 Emdash，而非单独的 OpenCode。\n\n如果您希望智能体在云端运行，无需维护服务器，或者 Conductor 从任务到合并拉取请求的流程已经符合您的需求，**请继续使用 Conductor**。"
     },
     "cmp:conductor:method": {
       "h": "2698466da1ec",

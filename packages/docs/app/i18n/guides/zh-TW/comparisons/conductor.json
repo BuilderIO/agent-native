@@ -413,8 +413,8 @@
       "t": "**主要差異是 Conductor Cloud**。付費方案會在代管電腦上執行代理，並允許 Pro 使用者分享工作區（即時協作需要受邀才能加入 Team 方案）。\n\nT3 Code 和 Emdash 都不提供雲端電腦，因此都需要您自己的電腦保持開機。在自己的電腦上使用時，T3 Code 幾乎所有功能都免費提供，而 Emdash 則能像 Conductor 一樣自動建立獨立副本。"
     },
     "cmp:conductor:takeaway": {
-      "h": "6b22710ecb32",
-      "t": "**如果您使用 Windows 或 Linux、帶著 Android 手機，或需要在一項任務中處理多個儲存庫，請改用 T3 Code。**\n\n**如果您希望延續在 Conductor 中的工作方式，請改用 Emdash。** 每項任務都會取得自己的專案副本，變更和提取請求集中在同一個視窗中。它在 Mac、Windows 和 Linux 上都能免費使用。\n\n如果你想在單一代理程式中切換模型，**可以試試 OpenCode**。在我們的測試中，兩個模型共用了同一個價格查詢工具。我們也另外計時比較了 OpenCode 與 T3 Code 的伺服器啟動速度。桌面版圖表呈現的是透過 Emdash 執行 OpenCode 的結果，而非單獨執行 OpenCode。\n\n**如果您希望代理在雲端執行而不必自己維護伺服器，或 Conductor 從任務到合併提取請求的流程已符合您的需求，請繼續使用 Conductor。**"
+      "h": "62d4af943bf3",
+      "t": "**如果您使用 Windows 或 Linux、帶著 Android 手機，或需要在一項任務中處理多個儲存庫，請改用 T3 Code。**\n\n**如果您希望延續在 Conductor 中的工作方式，請改用 Emdash。** 每項任務都會取得自己的專案副本，變更和提取請求集中在同一個視窗中。它在 Mac、Windows 和 Linux 上都能免費使用。\n\n如果想在單一代理程式中切換模型，可以**試試 OpenCode**。在我們的測試中，兩個模型使用了同一個查價工具。伺服器啟動比較涵蓋 OpenCode 與 T3 Code。桌面圖表涵蓋的是執行 OpenCode 的 Emdash，而非單獨的 OpenCode。\n\n**如果您希望代理在雲端執行而不必自己維護伺服器，或 Conductor 從任務到合併提取請求的流程已符合您的需求，請繼續使用 Conductor。**"
     },
     "cmp:conductor:method": {
       "h": "2698466da1ec",
