@@ -159,12 +159,15 @@ function isWindowsInstaller(
   // Desktop publishes Agent-Native-<version>-<arch>.exe and may also attach
   // an unversioned name to the same immutable GitHub release.
   const arch = asset.kind === "windows-arm64" ? "arm64" : "x64";
+  const version = asset.version ?? manifest.version;
+  const tag = "v" + version;
   return (
     asset.size > 0 &&
     matchesChannel(manifest, channel) &&
-    (asset.name === "Agent-Native-" + manifest.version + "-" + arch + ".exe" ||
+    matchesChannel({ ...manifest, version, tag }, channel) &&
+    (asset.name === "Agent-Native-" + version + "-" + arch + ".exe" ||
       asset.name === "Agent-Native-" + arch + ".exe") &&
-    asset.url === releaseBase(manifest.tag) + asset.name
+    asset.url === releaseBase(tag) + asset.name
   );
 }
 
