@@ -125,8 +125,8 @@
       "t": "O Photoshop é a referência para o próprio formato, por isso a compatibilidade aparece como “Formato nativo”. A nota geral não a considera."
     },
     "rev:photocraft:method[2][0]": {
-      "h": "930322083d34",
-      "t": "Usamos modelos gratuitos do Photoshop de dois sites de design com a edição web do PhotoCraft, versão 0.24.6, e o Compositor 1.9.5. Comparamos a aparência de cada modelo no app e no Photoshop. Depois, fizemos uma edição no app, salvamos um PSD e o comparamos no Photoshop com a mesma edição feita lá. Um script verificou se cada edição estava presente. Dois avaliadores de IA compararam as imagens sem saber qual app as criou. Quando discordaram, um terceiro decidiu. Planejamos usar 20 modelos, mas apenas 19 se qualificaram para o teste. Um download ultrapassou nosso limite habitual de 100 MB. Depois que outros foram excluídos, aumentamos o limite para 250 MB para incluí-lo. Principais problemas nos modelos que não passaram no PhotoCraft: textura, brilho ou sombreamento ausentes ou mais achatados ao abrir o arquivo (3). Nos três casos, a cópia salva ficou correta no Photoshop."
+      "h": "efaf87d299a4",
+      "t": "Em uma verificação separada no Chrome em um Mac, tentamos abrir dois PSDs de três camadas com Command-O no PhotoCraft web 0.24.6. O arquivo de 8.192 × 6.144 abriu após um aviso de memória. O aplicativo recusou o arquivo de 10.240 × 7.680. Nenhum dos resultados entra na nota de compatibilidade.\n\nUsamos modelos gratuitos do Photoshop de dois sites de design com a edição web do PhotoCraft, versão 0.24.6, e o Compositor 1.9.5. Comparamos a aparência de cada modelo no app e no Photoshop. Depois, fizemos uma edição no app, salvamos um PSD e o comparamos no Photoshop com a mesma edição feita lá. Um script verificou se cada edição estava presente. Dois avaliadores de IA compararam as imagens sem saber qual app as criou. Quando discordaram, um terceiro decidiu. Planejamos usar 20 modelos, mas apenas 19 se qualificaram para o teste. Um download ultrapassou nosso limite habitual de 100 MB. Depois que outros foram excluídos, aumentamos o limite para 250 MB para incluí-lo. Principais problemas nos modelos que não passaram no PhotoCraft: textura, brilho ou sombreamento ausentes ou mais achatados ao abrir o arquivo (3). Nos três casos, a cópia salva ficou correta no Photoshop."
     },
     "rev:photocraft:method[3][0]": {
       "h": "a500be5de97d",
@@ -209,8 +209,8 @@
       "t": "Seus PSDs antigos vão ficar iguais?"
     },
     "rev:photocraft:compat.body": {
-      "h": "515b848a9d2e",
-      "t": "**Texto, Níveis e Curvas pareceram corretos em nossas pequenas amostras no Mac.** Máscaras, padrões, Matiz/Saturação e clipping com modos de mesclagem apresentaram diferenças.\n\nA comparação de cores exclui arquivos de 32 bits e pranchetas."
+      "h": "faf8e7a3cd43",
+      "t": "**Texto, Níveis e Curvas pareceram corretos em nossas pequenas amostras no Mac.** Máscaras, padrões, Matiz/Saturação e clipping com modos de mesclagem apresentaram diferenças.\n\nA comparação de cores exclui arquivos de 32 bits e pranchetas.\n\n**Um PSD grande pode exceder o limite de memória do aplicativo web.** O PhotoCraft abriu nosso arquivo de 604 MB, mas recusou um de 708 MB. Ele estimou que apenas os pixels precisavam de 2,84 GB de memória, acima do limite de 2,15 GB."
     },
     "rev:photocraft:compat.evidence": {
       "h": "c7db2f782044",
