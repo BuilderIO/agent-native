@@ -496,6 +496,10 @@
       "h": "cd15cb4549de",
       "t": "Los archivos transmitidos siguen contando para tu almacenamiento de Google si son tuyos. Los archivos eliminados permanecen en la Papelera durante 30 días y después se borran para siempre. Restáuralos desde la Papelera antes de que pase ese plazo. **Los 17 archivos de un ZIP descargado conservaron sus nombres, ubicaciones y contenido.**"
     },
+    "orig:dropbox:win.alt": {
+      "h": "09adb6282a4f",
+      "t": "Dropbox muestra Packing list.csv en los resultados de búsqueda"
+    },
     "orig:dropbox:plans": {
       "h": "6330249a3be0",
       "t": "Dropbox ofrece 2 GB gratis con Basic. Para una persona, Plus incluye 2 TB por el precio habitual en EE. UU. de $11.99 al mes o $9.99 al mes con facturación anual. Consultado en diciembre de 2026."

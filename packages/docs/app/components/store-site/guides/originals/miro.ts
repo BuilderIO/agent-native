@@ -8,9 +8,9 @@ export const miro: OriginalGuide = {
   name: "Miro",
   icon: "/store-preview/brands/miro.png",
   window: {
-    src: "/store-preview/guides/miro/miro-original-2026-12-28.png",
-    width: 1600,
-    height: 1000,
+    src: "/store-preview/guides/miro/miro-original-2026-12-28-nobar.png",
+    width: 1598,
+    height: 860,
     alt: "Nine yellow sticky notes on a Miro board for planning a seed swap",
   },
   slides: [],

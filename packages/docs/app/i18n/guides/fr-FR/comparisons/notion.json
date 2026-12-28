@@ -340,6 +340,10 @@
       "h": "558d54b5ea5d",
       "t": "**Les bases de données peuvent disparaître à l'importation** (nos trois pages qui en contenaient ont toutes perdu la leur, alors même que les tableaux étaient dans le fichier). AFFiNE présente son importation Notion comme expérimentale."
     },
+    "orig:notion:win.alt": {
+      "h": "90741293a425",
+      "t": "Tableau Notion indiquant l’état de quatre tâches d’entretien d’un sentier"
+    },
     "orig:notion:plans": {
       "h": "a069b9de89f0",
       "t": "**Notion propose une formule gratuite.** Avec une facturation annuelle, Plus coûte $10 par personne et par mois, et Business coûte $20. Vérifié en décembre 2026."
@@ -347,10 +351,6 @@
     "orig:notion:guideLink": {
       "h": "d03699d14626",
       "t": "Voir les alternatives à Notion"
-    },
-    "orig:notion:win.alt": {
-      "h": "60bad08db572",
-      "t": "Notion avec un calendrier marketing et une page de campagne ouverts côte à côte"
     },
     "orig:notion:slides[0].alt": {
       "h": "60bad08db572",

@@ -408,6 +408,10 @@
       "h": "73285fd54fb9",
       "t": "El catálogo de Zed es propio y las extensiones no pueden añadir paneles personalizados, así que **algunas extensiones de VS Code no se pueden recrear en Zed**."
     },
+    "orig:cursor:win.alt": {
+      "h": "c3ff6df73305",
+      "t": "Cursor muestra el código JavaScript de un carrito de compra junto a los archivos del proyecto"
+    },
     "orig:cursor:plans": {
       "h": "40f902672f8b",
       "t": "Cursor tiene un plan gratuito con límites. En los nuevos planes individuales, los agentes en la nube cuestan desde $30 al mes con Premium. Los modelos de terceros en el agente de Cursor tienen un coste adicional. Consultado en diciembre de 2026."

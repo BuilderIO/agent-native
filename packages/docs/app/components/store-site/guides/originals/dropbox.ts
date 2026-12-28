@@ -6,6 +6,12 @@ export const dropbox: OriginalGuide = {
   slug: "dropbox",
   name: "Dropbox",
   icon: "/store-preview/brands/dropbox.png",
+  window: {
+    src: "/store-preview/guides/dropbox/search-name.png",
+    width: 883,
+    height: 774,
+    alt: "Dropbox showing Packing list.csv in the search results",
+  },
   slides: [
     {
       src: "/store-preview/guides/dropbox/dropbox-files.webp",

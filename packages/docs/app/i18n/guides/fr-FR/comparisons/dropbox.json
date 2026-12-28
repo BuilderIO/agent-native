@@ -496,6 +496,10 @@
       "h": "cd15cb4549de",
       "t": "Les fichiers en streaming comptent quand même dans votre espace Google si vous en êtes propriétaire. Les fichiers supprimés restent dans la corbeille pendant 30 jours, puis sont définitivement supprimés. Restaurez-les depuis la corbeille avant cette échéance. **Les 17 fichiers d’une archive ZIP téléchargée ont conservé leur nom, leur emplacement et leur contenu.**"
     },
+    "orig:dropbox:win.alt": {
+      "h": "09adb6282a4f",
+      "t": "Dropbox affiche Packing list.csv dans les résultats de recherche"
+    },
     "orig:dropbox:plans": {
       "h": "6330249a3be0",
       "t": "Dropbox propose 2 GB gratuits avec Basic. Pour une personne, Plus comprend 2 TB au tarif habituel aux États-Unis de $11.99 par mois ou de $9.99 par mois avec une facturation annuelle. Vérifié en décembre 2026."

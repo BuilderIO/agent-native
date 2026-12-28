@@ -7,10 +7,10 @@ export const notion: OriginalGuide = {
   name: "Notion",
   icon: "/store-preview/brands/notion.png",
   window: {
-    src: "/store-preview/guides/notion/official-notion.webp",
-    width: 1800,
-    height: 1012,
-    alt: "Notion with a marketing calendar and a campaign page open beside it",
+    src: "/store-preview/guides/notion/release116-notion.png",
+    width: 840,
+    height: 912,
+    alt: "Notion table showing the status of four trail maintenance tasks",
   },
   plans:
     "**Notion has a free plan.** With annual billing, Plus costs $10 per person a month and Business costs $20. Checked December 2026.",

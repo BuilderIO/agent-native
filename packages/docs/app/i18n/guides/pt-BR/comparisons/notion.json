@@ -340,6 +340,10 @@
       "h": "558d54b5ea5d",
       "t": "**Bancos de dados podem sumir na importação** (todas as três páginas nossas com um banco perderam o deles, embora as tabelas estivessem no arquivo). O AFFiNE marca sua importação do Notion como experimental."
     },
+    "orig:notion:win.alt": {
+      "h": "90741293a425",
+      "t": "Tabela do Notion com o andamento de quatro tarefas de manutenção de uma trilha"
+    },
     "orig:notion:plans": {
       "h": "a069b9de89f0",
       "t": "**O Notion tem um plano gratuito.** Com cobrança anual, o Plus custa US$ 10 por pessoa ao mês e o Business custa US$ 20. Verificado em dezembro de 2026."
@@ -347,10 +351,6 @@
     "orig:notion:guideLink": {
       "h": "d03699d14626",
       "t": "Veja alternativas ao Notion"
-    },
-    "orig:notion:win.alt": {
-      "h": "60bad08db572",
-      "t": "Notion com um calendário de marketing e uma página de campanha abertos ao lado"
     },
     "orig:notion:slides[0].alt": {
       "h": "60bad08db572",

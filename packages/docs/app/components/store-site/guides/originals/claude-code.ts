@@ -5,6 +5,12 @@ export const claudeCode: OriginalGuide = {
   slug: "claude-code",
   name: "Claude Code",
   icon: "/store-preview/brands/claude-code.png",
+  window: {
+    src: "/store-preview/guides/claude-code/claude-code-start-screen.png",
+    width: 776,
+    height: 499,
+    alt: "Claude Code waiting for a prompt in the recipe-box project",
+  },
   slides: [
     {
       src: "/store-preview/guides/claude-code/claude-code-editor.webp",

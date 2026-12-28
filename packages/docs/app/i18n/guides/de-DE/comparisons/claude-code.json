@@ -380,6 +380,10 @@
       "h": "033f7d52de60",
       "t": "Codex-CLI-Bilder: Frühere Versuche schlugen fehl, und einer beschädigte den Code."
     },
+    "orig:claude-code:win.alt": {
+      "h": "e6196fdb30bd",
+      "t": "Claude Code wartet im Projekt recipe-box auf eine Eingabe"
+    },
     "orig:claude-code:plans": {
       "h": "97cec41bb633",
       "t": "Claude Code ist in Claude Pro für $20 im Monat oder $200 im Jahr sowie in den Abos für $100 und $200 enthalten. Bei API-Konten wird nach Nutzung abgerechnet. Stand: Dezember 2026."

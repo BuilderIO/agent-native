@@ -408,6 +408,10 @@
       "h": "73285fd54fb9",
       "t": "Zed 有自己的扩展目录，而且扩展无法添加自定义面板，因此**有些 VS Code 扩展完全无法在 Zed 中实现**。"
     },
+    "orig:cursor:win.alt": {
+      "h": "c3ff6df73305",
+      "t": "Cursor 在项目文件旁显示购物车的 JavaScript 代码"
+    },
     "orig:cursor:plans": {
       "h": "40f902672f8b",
       "t": "Cursor 提供有限制的免费方案。新的个人方案中，云端代理使用 Premium 套餐起价为每月 $30。在 Cursor 的代理中使用第三方模型需要额外付费。信息核实于 2026 年 12 月。"

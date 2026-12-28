@@ -380,6 +380,10 @@
       "h": "033f7d52de60",
       "t": "Codex CLI 이미지: 앞선 시도는 실패했고, 한 번은 코드가 망가졌습니다."
     },
+    "orig:claude-code:win.alt": {
+      "h": "e6196fdb30bd",
+      "t": "recipe-box 프로젝트에서 입력을 기다리는 Claude Code"
+    },
     "orig:claude-code:plans": {
       "h": "97cec41bb633",
       "t": "Claude Code는 월 $20 또는 연 $200인 Claude Pro와 $100 및 $200 요금제에 포함됩니다. API 계정은 사용량에 따라 요금을 냅니다. 2026년 12월 확인."

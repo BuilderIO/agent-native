@@ -408,6 +408,10 @@
       "h": "73285fd54fb9",
       "t": "Zed hat einen eigenen Katalog, und Erweiterungen können keine benutzerdefinierten Panels hinzufügen. Daher **lassen sich manche VS-Code-Erweiterungen überhaupt nicht für Zed nachbilden**."
     },
+    "orig:cursor:win.alt": {
+      "h": "c3ff6df73305",
+      "t": "Cursor zeigt JavaScript für einen Warenkorb neben den Projektdateien"
+    },
     "orig:cursor:plans": {
       "h": "40f902672f8b",
       "t": "Cursor hat einen kostenlosen Tarif mit Einschränkungen. Bei neuen Einzeltarifen kosten Cloud-Agenten mit Premium ab $30 pro Monat. Drittanbieter-Modelle in Cursors Agent kosten extra. Stand: Dezember 2026."

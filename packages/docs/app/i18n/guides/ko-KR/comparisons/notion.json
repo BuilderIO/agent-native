@@ -340,6 +340,10 @@
       "h": "558d54b5ea5d",
       "t": "**데이터베이스는 가져올 때 사라질 수 있습니다**(데이터베이스가 있는 저희 페이지 세 개 모두 잃었고, 파일에 테이블이 있었음에도 그랬습니다). AFFiNE는 Notion 가져오기를 실험적이라고 표시합니다."
     },
+    "orig:notion:win.alt": {
+      "h": "90741293a425",
+      "t": "산책로 정비 작업 네 건의 진행 상태를 보여 주는 Notion 표"
+    },
     "orig:notion:plans": {
       "h": "a069b9de89f0",
       "t": "**Notion에는 무료 요금제가 있습니다.** 연간 결제 시 Plus는 사용자 1명당 월 $10, Business는 $20입니다. 2026년 12월 확인."
@@ -347,10 +351,6 @@
     "orig:notion:guideLink": {
       "h": "d03699d14626",
       "t": "Notion 대안 살펴보기"
-    },
-    "orig:notion:win.alt": {
-      "h": "60bad08db572",
-      "t": "마케팅 캘린더와 캠페인 페이지를 나란히 열어 둔 Notion"
     },
     "orig:notion:slides[0].alt": {
       "h": "60bad08db572",

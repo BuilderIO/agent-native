@@ -340,6 +340,10 @@
       "h": "558d54b5ea5d",
       "t": "**数据库在导入时可能丢失**（我们带数据库的三个页面全部丢失了数据库，即使表格就在文件里）。AFFiNE 把它的 Notion 导入标为实验性功能。"
     },
+    "orig:notion:win.alt": {
+      "h": "90741293a425",
+      "t": "Notion 表格显示四项步道维护任务的进度"
+    },
     "orig:notion:plans": {
       "h": "a069b9de89f0",
       "t": "**Notion 有免费方案。**按年付费时，Plus 每人每月 $10，Business 每人每月 $20。信息核对于 2026 年 12 月。"
@@ -347,10 +351,6 @@
     "orig:notion:guideLink": {
       "h": "d03699d14626",
       "t": "查看 Notion 的替代应用"
-    },
-    "orig:notion:win.alt": {
-      "h": "60bad08db572",
-      "t": "Notion 中打开了营销日历，旁边显示着一个营销活动页面"
     },
     "orig:notion:slides[0].alt": {
       "h": "60bad08db572",

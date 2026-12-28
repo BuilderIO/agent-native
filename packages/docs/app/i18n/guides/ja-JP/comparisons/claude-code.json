@@ -380,6 +380,10 @@
       "h": "033f7d52de60",
       "t": "Codex CLI の画面：前の試行は失敗し、そのうち 1 回はコードを壊しました。"
     },
+    "orig:claude-code:win.alt": {
+      "h": "e6196fdb30bd",
+      "t": "recipe-box プロジェクトで指示を待つ Claude Code"
+    },
     "orig:claude-code:plans": {
       "h": "97cec41bb633",
       "t": "Claude Codeは、月額$20または年額$200のClaude Proと、$100および$200のプランに含まれています。APIアカウントは使用量に応じて支払います。2026年12月に確認。"

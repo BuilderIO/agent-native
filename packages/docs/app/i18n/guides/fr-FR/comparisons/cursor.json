@@ -408,6 +408,10 @@
       "h": "73285fd54fb9",
       "t": "Zed a son propre catalogue et les extensions ne peuvent pas ajouter de panneaux personnalisés. **Certaines extensions VS Code ne peuvent donc pas du tout être recréées dans Zed**."
     },
+    "orig:cursor:win.alt": {
+      "h": "c3ff6df73305",
+      "t": "Cursor affiche le code JavaScript d’un panier à côté des fichiers du projet"
+    },
     "orig:cursor:plans": {
       "h": "40f902672f8b",
       "t": "Cursor propose une formule gratuite avec des limites. Pour les nouvelles formules individuelles, les agents cloud commencent à $30 par mois avec Premium. Les modèles tiers utilisés par l’agent de Cursor coûtent plus cher. Vérifié en décembre 2026."

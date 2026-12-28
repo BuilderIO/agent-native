@@ -340,6 +340,10 @@
       "h": "558d54b5ea5d",
       "t": "**資料庫匯入時可能遺失**（我們三頁各含一個資料庫的全都遺失了，儘管表格就在檔案中）。AFFiNE 將其 Notion 匯入標為實驗性質。"
     },
+    "orig:notion:win.alt": {
+      "h": "90741293a425",
+      "t": "Notion 表格顯示四項步道維護工作的進度"
+    },
     "orig:notion:plans": {
       "h": "a069b9de89f0",
       "t": "**Notion 有免費方案。**按年計費時，Plus 每人每月 $10，Business 每人每月 $20。資料查核於 2026 年 12 月。"
@@ -347,10 +351,6 @@
     "orig:notion:guideLink": {
       "h": "d03699d14626",
       "t": "看看 Notion 的替代方案"
-    },
-    "orig:notion:win.alt": {
-      "h": "60bad08db572",
-      "t": "Notion 開著行銷日曆，旁邊顯示著活動頁面"
     },
     "orig:notion:slides[0].alt": {
       "h": "60bad08db572",

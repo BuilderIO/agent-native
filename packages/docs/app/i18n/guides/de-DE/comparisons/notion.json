@@ -340,6 +340,10 @@
       "h": "558d54b5ea5d",
       "t": "**Datenbanken können beim Import verschwinden** (alle drei unserer Seiten mit einer Datenbank verloren ihre, obwohl die Tabellen in der Datei waren). AFFiNE kennzeichnet seinen Notion-Import als experimentell."
     },
+    "orig:notion:win.alt": {
+      "h": "90741293a425",
+      "t": "Notion-Tabelle mit dem Stand von vier Aufgaben zur Wegpflege"
+    },
     "orig:notion:plans": {
       "h": "a069b9de89f0",
       "t": "**Notion hat einen kostenlosen Tarif.** Bei jährlicher Abrechnung kostet Plus $10 pro Person im Monat und Business $20. Stand: Dezember 2026."
@@ -347,10 +351,6 @@
     "orig:notion:guideLink": {
       "h": "d03699d14626",
       "t": "Notion-Alternativen ansehen"
-    },
-    "orig:notion:win.alt": {
-      "h": "60bad08db572",
-      "t": "Notion mit geöffnetem Marketingkalender und einer Kampagnenseite daneben"
     },
     "orig:notion:slides[0].alt": {
       "h": "60bad08db572",
