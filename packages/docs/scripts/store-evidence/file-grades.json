@@ -51,7 +51,7 @@
         "passed": 6,
         "total": 12,
         "label": "PSDs with matching canvas size and average color",
-        "detail": "6 of 12 published PSDs from psd-tools matched our canvas size and average color checks in GIMP 2.10.36 on Ubuntu 24.04. Two wouldn’t open, two were cropped and two differed in color."
+        "detail": "6 of 12 published PSDs from psd-tools matched our canvas size and average color checks in GIMP 2.10.36 on Ubuntu 24.04. Two wouldn’t open, two were cropped and two differed in color. Separately, GIMP 3.2.8 on a Mac opened all 12 PSD files we tried. Eight also kept a small edit after PSD export and reopening in GIMP. Our script couldn’t finish the edit on the other four, so we have no result for them. This doesn’t change the grade, and we haven’t tried the copies in Photoshop."
       }
     }
   },
