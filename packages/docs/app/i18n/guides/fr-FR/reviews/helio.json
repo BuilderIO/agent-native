@@ -97,8 +97,8 @@
       "t": "Helio n’a pas de note pour le développement, car nous n’avons pas pu vérifier les dates de sortie des versions mentionnées dans son historique des modifications."
     },
     "rev:helio:method[2][0]": {
-      "h": "ed29ea7b8d4e",
-      "t": "Dans une mélodie de 16 notes exportée depuis Helio sur Mac, chaque hauteur, instant de début et durée de note correspondait à ce que nous avions écrit. La vélocité MIDI de chaque note est passée de 96 à 95. Dans Helio 3.18 pour Mac, nous avons exporté quatre notes de piano en WAV et FLAC. Les deux fichiers stéréo duraient 16 secondes et se sont décodés en échantillons audio identiques à 48 kHz. Nous n’avons pas pu activer Render to OGG avec notre automatisation, nous n’avons donc aucun fichier OGG à vérifier. Nous n’avons pas jugé la qualité sonore."
+      "h": "5b7b32d43030",
+      "t": "Dans une mélodie de 16 notes exportée depuis Helio sur Mac, chaque hauteur, instant de début et durée de note correspondait à ce que nous avions écrit. La vélocité MIDI de chaque note est passée de 96 à 95. Dans Helio 3.18 pour Mac, nous avons exporté quatre notes de piano en WAV et FLAC. Les deux fichiers stéréo duraient 16 secondes et se sont décodés en échantillons audio identiques à 48 kHz. Dans un test séparé, nous avons recréé le projet et cliqué une fois sur Render to OGG. Aucun fichier n’est apparu, nous n’avons donc pas pu vérifier cet export. Nous n’avons pas jugé la qualité sonore."
     },
     "rev:helio:method[3][0]": {
       "h": "53704dfd55fb",
