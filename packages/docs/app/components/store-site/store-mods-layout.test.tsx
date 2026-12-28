@@ -14,7 +14,7 @@ import { reviews } from "./guides";
 import { StoreAlternatives } from "./store-alternatives";
 import { alternatives } from "./store-alternatives-data";
 import { AppDetail } from "./store-apps";
-import { storeApps } from "./store-content";
+import { apps, storeApps } from "./store-content";
 import { ModHost } from "./store-mods";
 import {
   isReleasedMod,
@@ -111,7 +111,7 @@ it.each(storeApps)("shows up to four large mods on $id's page", (app) => {
 it.each(["lapce", "codeedit", "mailspring", "chrome-devtools", "storybook"])(
   "shows German mod names on the %s Store page",
   async (id) => {
-    const app = storeApps.find((entry) => entry.id === id);
+    const app = apps.find((entry) => entry.id === id);
     assert(app);
     const messages = await loadDocsMessages("de-DE");
     assert(messages);
