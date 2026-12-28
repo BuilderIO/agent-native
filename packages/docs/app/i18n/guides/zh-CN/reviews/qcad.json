@@ -149,8 +149,8 @@
       "t": "AutoCAD 是自身格式的基准，因此兼容性显示为“原生格式”。总体评分不计入这一项。"
     },
     "rev:qcad:method[13][0]": {
-      "h": "5125f6350de4",
-      "t": "功能评分将 QCAD Community 与 AutoCAD 的专业工具进行对比，每项权重相同。有五项功能需要 QCAD Professional，Community 版不得分：DWG 文件、沿路径复制、尺寸样式、图纸视口和链接图纸。"
+      "h": "f1a33adebf9a",
+      "t": "功能评分中每项权重相同。QCAD Community 在 DWG 文件、沿路径复制、图纸视口和链接图纸方面不得分。在整张图纸的尺寸设置方面得半分。"
     },
     "rev:qcad:compat.heading": {
       "h": "badbf9f61a15",
@@ -453,8 +453,8 @@
       "t": "隐藏图层可简化视图，锁定图层可防止意外修改。QCAD 还提供仅显示当前图层的选项。"
     },
     "rev:qcad:note:dimension-styles": {
-      "h": "a237614173bf",
-      "t": "QCAD 将命名尺寸样式列为 Professional 功能。"
+      "h": "e9f94d2cc483",
+      "t": "更改文字高度会更新我们的尺寸标注。保存命名样式需要 QCAD Professional。"
     },
     "rev:qcad:note:geometric-constraints": {
       "h": "df6092960e9d",

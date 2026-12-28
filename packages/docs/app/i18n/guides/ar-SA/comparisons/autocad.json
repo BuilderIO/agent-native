@@ -633,8 +633,8 @@
       "t": "حرّر كتلة في أي من هذه التطبيقات فتتحدث نسخها. صح ذلك في LibreCAD وQCAD Community على Linux. فقط AutoCAD يستطيع إنشاء كتل ديناميكية، رغم أن CADCraft يستطيع ضبط الموجودة. يحتفظ QCAD بسمات الكتل لـ Professional."
     },
     "cmp:autocad:row:dimension-styles.note": {
-      "h": "af8ec5e25915",
-      "t": "يحفظ AutoCAD وCADCraft كلاهما أنماط أبعاد مسماة. يدرج QCAD أنماط الأبعاد كميزة Professional. يضبط LibreCAD حجم البعد ووحداته ودقته للرسم كله، دون أنماط مسماة للتبديل بينها."
+      "h": "143809849a78",
+      "t": "يحفظ AutoCAD وCADCraft أنماط أبعاد مسماة. في LibreCAD وQCAD Community على Mac، أدّى تغيير ارتفاع النص إلى تحديث الأبعاد في الرسم كله. ولا يتيح أيّ منهما التبديل بين أنماط مسماة."
     },
     "cmp:autocad:row:hatches.note": {
       "h": "b0ee7bc9cccf",

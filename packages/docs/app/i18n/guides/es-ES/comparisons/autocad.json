@@ -633,8 +633,8 @@
       "t": "Edita un bloque en cualquiera de estas apps y sus copias se actualizan. Eso se cumplió en LibreCAD y QCAD Community en Linux. Solo AutoCAD puede crear bloques dinámicos, aunque CADCraft puede ajustar los existentes. QCAD reserva los atributos de bloque para Professional."
     },
     "cmp:autocad:row:dimension-styles.note": {
-      "h": "af8ec5e25915",
-      "t": "AutoCAD y CADCraft guardan estilos de cota con nombre. QCAD enumera los estilos de cota como función de Professional. LibreCAD define el tamaño, las unidades y la precisión de la cota para todo el dibujo, sin estilos con nombre entre los que cambiar."
+      "h": "143809849a78",
+      "t": "AutoCAD y CADCraft guardan estilos de cota con nombre. En LibreCAD y QCAD Community en un Mac, cambiar la altura del texto actualizó las cotas en todo el dibujo. Ninguno permite cambiar entre estilos con nombre."
     },
     "cmp:autocad:row:hatches.note": {
       "h": "b0ee7bc9cccf",

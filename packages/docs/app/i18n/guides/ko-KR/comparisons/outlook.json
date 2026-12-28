@@ -9,8 +9,8 @@
       "t": "**Outlook**은 회의와 Quick Steps가 하루를 이끌 때 맞습니다. **Thunderbird**는 계정 전반에 무료이며 메일은 직접 정리합니다. **MailCraft**는 클래식 Outlook에 맞고, IT 승인과 보내기 테스트 통과 후입니다."
     },
     "alt:outlook:overview": {
-      "h": "2087a004f490",
-      "t": "Thunderbird와 MailCraft는 모두 월 요금 없이 메일과 캘린더를 함께 관리할 수 있지만, 출발점은 서로 다릅니다. Thunderbird에서는 Gmail, Outlook.com, Microsoft 365 회사 계정의 메일을 한 목록에서 볼 수 있고 Google 캘린더도 표시할 수 있습니다.\n\nMailCraft는 클래식 Outlook 레이아웃을 재현하며, 예전 .pst 보관 파일을 명령줄에서 가져올 수 있습니다."
+      "h": "82661b992182",
+      "t": "Thunderbird와 MailCraft는 모두 월 요금 없이 메일과 캘린더를 함께 관리할 수 있지만, 출발점은 서로 다릅니다. Thunderbird에서는 Gmail, Outlook.com, Microsoft 365 회사 계정의 메일을 한 목록에서 볼 수 있고 Google 캘린더도 표시할 수 있습니다.\n\nMailCraft는 클래식 Outlook 레이아웃을 재현합니다. 스토어 버전은 테스트용 .pst 보관 파일을 거부했습니다."
     },
     "alt:outlook:orig.intro": {
       "h": "5aa73f64427a",
@@ -157,8 +157,8 @@
       "t": "오래된 Outlook 파일 내용이 어디로 갈지 선택지가 있는 MailCraft 가져오기 창"
     },
     "alt:outlook:app:mailcraft.slides[1].caption": {
-      "h": "36741f4190dd",
-      "t": "내 .pst 파일을 가져오려면 데스크톱 앱의 명령줄 도구를 사용하세요."
+      "h": "776d60c2a241",
+      "t": "가져오기 창이 합성 .pst 파일을 거부했습니다."
     },
     "alt:outlook:app:mailcraft.slides[2].alt": {
       "h": "574a3d03d394",
@@ -185,8 +185,8 @@
       "t": "**예전 Outlook이 그리운 분이라면 MailCraft를 고려해 볼 만하며**, 실제로 써 보려면 직장에서 로그인을 허용하는지가 중요합니다."
     },
     "alt:outlook:app:mailcraft.rev.good[0]": {
-      "h": "14e719f90b41",
-      "t": "**예전 Outlook 보관 파일을 가져올 수 있습니다.** 명령줄 도구가 테스트용 .pst 파일의 메일을 가져왔습니다. Mac의 가져오기 창은 아무것도 가져오지 못했습니다."
+      "h": "2724c5f44386",
+      "t": "**원본 Outlook 보관 파일을 보관하세요.** Agent-Native를 통해 설치한 MailCraft 0.19.0은 Mac에서 합성 .pst 파일을 거부했습니다. 별도의 명령줄 도구는 이전 테스트에서 메일을 가져왔습니다."
     },
     "alt:outlook:app:mailcraft.rev.good[1]": {
       "h": "f5efc8799459",
@@ -245,8 +245,8 @@
       "t": "MailCraft가 오래된 Outlook 보관함에 좋은 집인가요?"
     },
     "alt:outlook:app:mailcraft.rev.qa[0].a": {
-      "h": "0af5c6114783",
-      "t": "**가능하지만 되돌릴 수 없는 이동으로 생각하세요.** 명령줄 도구는 .pst 메일을 별도 사본으로 가져옵니다(0.19.0 확인에서 Mac 가져오기 창은 아무것도 가져오지 못했습니다). 이후 Outlook의 변경 사항은 반영되지 않고 MailCraft는 .pst로 다시 저장할 수 없으니 원본 파일을 보관하세요."
+      "h": "e9b2e7269027",
+      "t": "**오래된 보관 파일에 Agent-Native가 설치하는 버전을 의지하지 마세요.** Agent-Native를 통해 설치한 MailCraft 0.19.0은 Mac에서 합성 .pst 파일을 거부했습니다. 별도의 명령줄 도구는 이전 테스트에서 메일을 가져왔습니다. MailCraft는 .pst로 다시 저장할 수 없습니다."
     },
     "alt:outlook:app:mailcraft.rev.qa[0].sources[0]": {
       "h": "d6d8def42958",
@@ -285,12 +285,12 @@
       "t": "MailCraft 문서"
     },
     "alt:outlook:compat.table.takeaway": {
-      "h": "a0d211dc77de",
-      "t": "**오래된 .pst 보관 파일은 Windows의 Outlook 자체가 있어야 이동할 수 있다.**"
+      "h": "0680c838b946",
+      "t": "**Thunderbird는 Windows의 Outlook이 필요하다. Agent-Native를 통해 설치한 MailCraft는 테스트한 .pst를 거부했다.**"
     },
     "alt:outlook:compat.table.caption": {
-      "h": "538a287fec54",
-      "t": "MailCraft 0.19.0의 명령줄 도구는 Mac에서 테스트용 .pst를 가져왔지만, 가져오기 창은 아무것도 가져오지 못했습니다. 브라우저판은 샘플 받은편지함을 엽니다."
+      "h": "0705d829823d",
+      "t": "Agent-Native를 통해 설치한 MailCraft 0.19.0은 Mac에서 합성 .pst 파일을 거부했습니다. 별도의 명령줄 도구는 이전 테스트에서 메일을 가져왔습니다."
     },
     "alt:outlook:compat.table.col[0]": {
       "h": "8afea86dc948",
@@ -317,20 +317,20 @@
       "t": "회사에서 다른 메일 앱 사용을 허용해야 할 수도 있으며, **회사 계정으로 메일을 받기만 하는 것이 아니라 보낼 수도 있어야 합니다**."
     },
     "alt:outlook:compat.table.row[1].c[0]": {
-      "h": "1a8478716764",
-      "t": "개발사 설명상 데스크톱 앱에서 지원"
+      "h": "9968951a5537",
+      "t": "테스트용 보관 파일이 거부됨"
     },
     "alt:outlook:compat.table.row[1].c[1]": {
       "h": "bfcc14cf4248",
       "t": "데스크톱 앱이 같은 서버 메일을 보여 줄 수 있음 (문서)"
     },
     "alt:outlook:compat.table.row[1].c[2]": {
-      "h": "5b14ef28e912",
-      "t": "가져온 .pst 파일은 별도의 복사본이므로 **나중에 변경한 내용은 반영되지 않습니다**. Quick Steps에 해당하는 기능도 없습니다."
+      "h": "5df33e569475",
+      "t": "별도의 명령줄 도구는 복사본을 가져옵니다. **나중에 변경한 내용은 반영되지 않습니다.** Quick Steps에 해당하는 기능도 없습니다."
     },
     "alt:outlook:cred[0].text": {
-      "h": "4b34b9f76eec",
-      "t": "MailCraft 이미지: .pst 파일을 가져오려면 데스크톱 앱이 필요합니다."
+      "h": "0f2cf04c5929",
+      "t": "MailCraft 이미지: 가져오기 창이 테스트용 .pst 파일을 거부했습니다."
     },
     "orig:outlook:win.alt": {
       "h": "32113473c534",
@@ -377,12 +377,12 @@
       "t": "세 앱과 모든 회차의 측정 방법"
     },
     "cmp:outlook:takeaway": {
-      "h": "eeff121fd906",
-      "t": "여러 계정에서 사용할 무료 메일 및 캘린더 앱을 찾는다면 **먼저 Thunderbird를 사용해 보세요**.\n\n클래식 Outlook이 그립다면 **MailCraft 데스크톱 앱을 사용해 보세요**. 사용하는 동안 Outlook도 계속 보관하세요. 예전 .pst 파일은 명령줄 도구를 써야 합니다.\n\n회사에서 다른 메일 앱을 허용하지 않는다면 Outlook을 계속 사용하세요."
+      "h": "645f35b77bd7",
+      "t": "여러 계정에서 사용할 무료 메일 및 캘린더 앱을 찾는다면 **먼저 Thunderbird를 사용해 보세요**.\n\n클래식 Outlook이 그립다면 **MailCraft 데스크톱 앱을 사용해 보세요**. 사용하는 동안 Outlook도 계속 보관하세요. 원본 .pst 파일은 보관하세요. Agent-Native가 설치하는 버전은 저희 테스트 파일을 가져오지 못했습니다.\n\n회사에서 다른 메일 앱을 허용하지 않는다면 Outlook을 계속 사용하세요."
     },
     "cmp:outlook:method": {
-      "h": "7d3f43c3d212",
-      "t": "Microsoft 도움말 페이지와 MailCraft 문서, 릴리스 노트, 알려진 부족 사항 목록을 비교했습니다. Outlook for Mac 16.118의 경우 앱 파일에서 영어 메뉴 명령과 계정 선택 항목을 확인했습니다. 사서함을 연결하거나 메시지를 보내거나 방을 예약하지 않았습니다. 브라우저 에디션 0.17.1에서는 .pst 가져오기 명령을 선택했습니다. MailCraft는 브라우저가 파일을 가져올 수 없다고 말했습니다. 파일을 선택하거나 계정을 연결하지 않았습니다. 로그인, 메일 보내기, 회의 준비에 대해서는 문서와 사용자 보고서에 의존했습니다. Thunderbird의 답변은 현재 안정 릴리스에서 제작자의 코드에서 나옵니다. 사진을 위해 Linux에서 만든 메일과 이벤트로 Thunderbird 153.9, 장기 릴리스를 열었습니다. 거기에서는 계정을 연결하거나 기능을 테스트하지 않았습니다. 기능 비교에는 메일 검색이나 파일 첨부가 포함되지 않습니다."
+      "h": "cb2715056a7d",
+      "t": "Microsoft 도움말 페이지와 MailCraft 문서, 릴리스 노트, 알려진 부족 사항 목록을 비교했습니다. Outlook for Mac 16.118의 경우 앱 파일에서 영어 메뉴 명령과 계정 선택 항목을 확인했습니다. 사서함을 연결하거나 메시지를 보내거나 방을 예약하지 않았습니다. 브라우저 에디션 0.17.1에서는 .pst 가져오기 명령을 선택했습니다. MailCraft는 브라우저가 파일을 가져올 수 없다고 말했습니다. 파일을 선택하거나 계정을 연결하지 않았습니다. Mac에서 Agent-Native를 통해 설치한 MailCraft 0.19.0에 메시지 두 개가 들어 있는 합성 .pst 파일을 가져오는 것도 시도해 보았습니다. Outlook에서 만든 보관 파일은 시도하지 않았습니다. 로그인, 메일 보내기, 회의 준비에 대해서는 문서와 사용자 보고서에 의존했습니다. Thunderbird의 답변은 현재 안정 릴리스에서 제작자의 코드에서 나옵니다. 사진을 위해 Linux에서 만든 메일과 이벤트로 Thunderbird 153.9, 장기 릴리스를 열었습니다. 거기에서는 계정을 연결하거나 기능을 테스트하지 않았습니다. 기능 비교에는 메일 검색이나 파일 첨부가 포함되지 않습니다."
     },
     "cmp:outlook:row:all-inboxes.note": {
       "h": "4d8516cdd836",
@@ -429,8 +429,8 @@
       "t": "Outlook for Mac은 인증서를 사용한 S/MIME을 지원합니다. MailCraft 데스크톱 앱에서는 메일에 서명하고 암호화할 수 있지만, 암호화된 메시지에 첨부된 파일은 아직 열거나 저장할 수 없습니다. Thunderbird에서도 메일에 서명하고 암호화할 수 있습니다. 먼저 직접 키나 인증서를 설정해야 합니다."
     },
     "cmp:outlook:row:pst.note": {
-      "h": "177d6e9597c2",
-      "t": "Outlook for Mac은 Windows .pst 보관 파일을 가져오는 명령을 제공합니다. 확인 결과 MailCraft 0.19.0의 Mac 가져오기 창은 아무것도 가져오지 못했습니다. 명령줄 도구는 메일을 가져왔습니다. MailCraft는 .pst를 저장할 수 없습니다. 여기 browser edition은 가져올 수 없습니다. Thunderbird는 같은 Windows 컴퓨터에서 Outlook 자체를 통해 가져옵니다. .pst 파일만으로는 충분하지 않습니다."
+      "h": "ba2e8252570d",
+      "t": "Outlook for Mac은 Windows .pst 보관 파일을 가져올 수 있습니다. Agent-Native를 통해 설치한 MailCraft 0.19.0은 Mac에서 합성 .pst 파일을 거부했습니다. 별도의 명령줄 도구는 이전 테스트에서 메일을 가져왔습니다. Thunderbird는 같은 Windows PC에 Outlook이 필요합니다."
     },
     "cmp:outlook:row:m365.note": {
       "h": "0a52dcf350be",
@@ -533,8 +533,8 @@
       "t": "예전 Outlook 메일을 MailCraft로 가져올 수 있나요?"
     },
     "cmp:outlook:qa[1][1]": {
-      "h": "b94c2ec060cb",
-      "t": "**확인 결과 명령줄에서만 가능했습니다.** MailCraft 0.19.0의 Mac 가져오기 창은 아무것도 가져오지 못했습니다. 명령줄 도구는 메일을 가져왔습니다."
+      "h": "6a88bd8af12c",
+      "t": "**보관 파일에는 Outlook을 계속 사용하세요.** Agent-Native를 통해 설치한 MailCraft 0.19.0은 Mac에서 합성 .pst 파일을 거부했습니다. 별도의 명령줄 도구는 이전 테스트에서 메일을 가져왔습니다."
     },
     "cmp:outlook:qa[1][2]": {
       "h": "050e37712135",

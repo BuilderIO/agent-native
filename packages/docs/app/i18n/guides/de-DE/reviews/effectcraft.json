@@ -69,8 +69,8 @@
       "t": "**Ein Titel kann seinen transparenten Hintergrund behalten.** ProRes-4444-Exporte von der Befehlszeile können über einem anderen Clip durchsichtig bleiben, obwohl wir das in der Version, die Sie hier installieren, nicht ausprobiert haben."
     },
     "rev:effectcraft:v.bad[0]": {
-      "h": "c8a63ee32250",
-      "t": "**Der MP4-Export ist fehlgeschlagen.** Der H.264-Export schlug in der Version, die Sie hier installieren, bei jedem Versuch fehl; ProRes funktionierte, erzeugt aber deutlich größere Dateien."
+      "h": "2082479d0222",
+      "t": "**Testen Sie zuerst einen kurzen Export.** EffectCraft 0.26.0 hat in Chrome auf einem Mac ein 12-sekündiges 1080p-MP4 exportiert. Drei frühere Versuche schlugen fehl."
     },
     "rev:effectcraft:v.bad[1]": {
       "h": "a0649cde7dc2",
@@ -133,8 +133,8 @@
       "t": "Die Anzahl stammt aus dem ersten Durchlauf, bei dem wir die fehlenden Clips erneut ausgewählt haben. Nachdem wir dieses Ergebnis gesehen hatten, führten wir den Test erneut durch und ließen die fehlenden Clips unverändert."
     },
     "rev:effectcraft:method[12][0]": {
-      "h": "a48e0b3c19d8",
-      "t": "Wir haben die Funktionen von EffectCraft anhand der Dokumentation und des Quellcodes geprüft. Die H.264-Exporte haben wir in der Web-Edition (0.26.0) auf M4 Mac minis ausprobiert: einmal von Hand unter macOS 26.6.2 und zweimal per Skript unter 27.0.1."
+      "h": "ec3602396bbf",
+      "t": "Wir haben die Funktionen von EffectCraft anhand der Dokumentation und des Quellcodes geprüft. Die H.264-Exporte haben wir in der Web-Edition (0.26.0) auf M4 Mac minis ausprobiert: einmal von Hand unter macOS 26.6.2 und zweimal per Skript unter 27.0.1. Diese drei Versuche schlugen fehl. In einem späteren Chrome-Test mit deaktiviertem Idle-Frame-Caching erzeugte die Renderwarteschlange ein 12-sekündiges H.264-Video mit 15 Mbit/s. Alle 300 Frames wurden dekodiert."
     },
     "rev:effectcraft:method[13][0]": {
       "h": "0ba78dbd829a",
@@ -345,8 +345,8 @@
       "t": "Funktioniert EffectCraft im Browser?"
     },
     "rev:effectcraft:qa[1][1]": {
-      "h": "0d27e0187421",
-      "t": "**Ja. Die Browser-Edition ist diejenige, die Sie hier installieren.** Der H.264-MP4-Export schlug dort bei jedem Versuch fehl, während ProRes funktionierte."
+      "h": "afd1530495c6",
+      "t": "**Ja.** EffectCraft 0.26.0 hat in Chrome auf einem Mac ein 12-sekündiges 1080p-MP4 exportiert. Drei frühere Versuche schlugen fehl. ProRes funktionierte ebenfalls."
     },
     "rev:effectcraft:qa[1][2]": {
       "h": "0b40b9281ccb",
@@ -405,8 +405,8 @@
       "t": "EffectCraft enthält einen Greenscreen-Keyer."
     },
     "rev:effectcraft:note:mp4": {
-      "h": "b99497eaf9b1",
-      "t": "Der H.264-MP4-Export schlug in der Version, die Sie hier installieren, bei jedem Versuch fehl."
+      "h": "a1d8cc3f2571",
+      "t": "EffectCraft 0.26.0 hat in Chrome auf einem Mac ein 12-sekündiges 1080p-MP4 exportiert. Drei frühere Versuche schlugen fehl."
     },
     "rev:effectcraft:note:mattes": {
       "h": "6509470e55db",
@@ -521,8 +521,8 @@
       "t": "Ein Film über das arktische Norwegen ist in EffectCraft geöffnet. Die Worte „Arctic Norway“ erscheinen Buchstabe für Buchstabe über einem verschneiten Fluss, darunter blendet eine kleinere Zeile ein, und dann springt die Abspielposition zurück an den Anfang."
     },
     "rev:effectcraft:quickTake": {
-      "h": "846bca7f3c77",
-      "t": "Planen Sie für animierte Titel in der Web-Edition von **EffectCraft** Platz für große ProRes-Dateien ein. Der MP4-Export kann fehlschlagen."
+      "h": "eec39d65e144",
+      "t": "**EffectCraft** hat auf unserem Mac ein kurzes MP4 exportiert, aber das erneute Verknüpfen von Filmmaterial kann zurück in After Effects zu Farbbalken führen."
     }
   }
 }

@@ -149,8 +149,8 @@
       "t": "AutoCAD 是自身格式的基準，因此相容性顯示為「原生格式」。整體評分不計入這一項。"
     },
     "rev:qcad:method[13][0]": {
-      "h": "5125f6350de4",
-      "t": "功能評分將 QCAD Community 與 AutoCAD 的專業工具比較，並讓每個項目占相同比重。有五項功能需要 QCAD Professional，在 Community 中不得分：DWG 檔案、沿路徑複製、尺寸樣式、圖紙視埠和連結圖面。"
+      "h": "f1a33adebf9a",
+      "t": "功能評分讓每個項目占相同比重。QCAD Community 在 DWG 檔案、沿路徑複製、圖紙視埠和連結圖面這四項不得分。它在全圖面尺寸設定方面獲得半分。"
     },
     "rev:qcad:compat.heading": {
       "h": "badbf9f61a15",
@@ -453,8 +453,8 @@
       "t": "隱藏圖層可簡化檢視畫面，鎖定圖層則可避免意外變更。QCAD 也列出只顯示目前圖層的選項。"
     },
     "rev:qcad:note:dimension-styles": {
-      "h": "a237614173bf",
-      "t": "QCAD 將命名尺寸樣式列為 Professional 功能。"
+      "h": "e9f94d2cc483",
+      "t": "變更文字高度會更新我們的尺寸標註。儲存命名樣式需要 QCAD Professional。"
     },
     "rev:qcad:note:geometric-constraints": {
       "h": "df6092960e9d",

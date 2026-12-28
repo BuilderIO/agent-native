@@ -633,8 +633,8 @@
       "t": "Modifiez un bloc dans l’une de ces applications et ses copies se mettent à jour. Cela a tenu dans LibreCAD et QCAD Community sur Linux. Seul AutoCAD peut créer des blocs dynamiques, bien que CADCraft puisse ajuster des blocs existants. QCAD réserve les attributs de bloc à Professional."
     },
     "cmp:autocad:row:dimension-styles.note": {
-      "h": "af8ec5e25915",
-      "t": "AutoCAD et CADCraft enregistrent tous deux des styles de cote nommés. QCAD présente les styles de cote comme une fonctionnalité Professional. LibreCAD définit taille, unités et précision des cotes pour tout le dessin, sans styles nommés entre lesquels basculer."
+      "h": "143809849a78",
+      "t": "AutoCAD et CADCraft enregistrent des styles de cote nommés. Dans LibreCAD et QCAD Community sur un Mac, modifier la hauteur du texte a mis à jour les cotes dans tout le dessin. Aucun des deux ne permet de basculer entre des styles nommés."
     },
     "cmp:autocad:row:hatches.note": {
       "h": "b0ee7bc9cccf",

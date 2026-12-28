@@ -633,8 +633,8 @@
       "t": "在这些应用里编辑块，其副本都会更新。这一点在 Linux 上的 LibreCAD 和 QCAD Community 里成立。只有 AutoCAD 能创建动态块，不过 CADCraft 能调整已有的块。QCAD 把块属性留给了 Professional。"
     },
     "cmp:autocad:row:dimension-styles.note": {
-      "h": "af8ec5e25915",
-      "t": "AutoCAD 和 CADCraft 都能保存命名的尺寸样式。QCAD 把尺寸样式列为 Professional 功能。LibreCAD 为整张图纸设置尺寸大小、单位和精度，没有可切换的命名样式。"
+      "h": "143809849a78",
+      "t": "AutoCAD 和 CADCraft 可以保存命名的尺寸样式。在 Mac 上的 LibreCAD 和 QCAD Community 中，更改文字高度会更新整张图纸的尺寸标注。两者都不支持在命名样式之间切换。"
     },
     "cmp:autocad:row:hatches.note": {
       "h": "b0ee7bc9cccf",

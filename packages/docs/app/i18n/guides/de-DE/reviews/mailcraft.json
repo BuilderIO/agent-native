@@ -13,8 +13,8 @@
       "t": "Eine kostenlose Alternative zu Microsoft Outlook für E-Mails und Kalender"
     },
     "rev:mailcraft:reason": {
-      "h": "d46f4c3b8989",
-      "t": "MailCraft verbindet das dreispaltige Layout des klassischen Outlook mit schneller lokaler Suche, Posteingangsregeln, Kalenderansichten und .pst-Import über die Befehlszeile. **Ihr Arbeitgeber kann die Anmeldung sperren.** Anmeldung, Senden und Besprechungseinladungen sind mit einem echten Arbeitskonto noch nicht geprüft."
+      "h": "27c5e2c559e2",
+      "t": "MailCraft verbindet das dreispaltige Layout des klassischen Outlook mit schneller lokaler Suche, Posteingangsregeln und Kalenderansichten. Die Version, die Agent-Native installiert, hat unser .pst-Testarchiv abgelehnt. **Ihr Arbeitgeber kann die Anmeldung sperren.** Anmeldung, Senden und Besprechungseinladungen sind mit einem echten Arbeitskonto noch nicht geprüft."
     },
     "rev:mailcraft:headline": {
       "h": "509f56ca98fc",
@@ -45,8 +45,8 @@
       "t": "**Probiere MailCraft aus, wenn du das Layout des klassischen Outlook vermisst.** Für einen Live-Posteingang unter Linux probiere die eigene Desktop-App von MailCraft aus. Die Browser-Version, die du hier erhältst, öffnet Beispielnachrichten und lokale Dateien. Ein Live-Konto haben wir nicht geprüft.\n\n**Bleibe bei Outlook, wenn du dich auf Quick Steps, Raumbuchungen, Outlook-Add-Ins oder eine iPhone-App verlässt**, oder wenn dein Arbeitgeber keine weitere Mail-App genehmigen will."
     },
     "rev:mailcraft:feedback": {
-      "h": "6a3f9270cd96",
-      "t": "Wir haben die Dokumentation, die Versionshinweise und die Liste bekannter Lücken von MailCraft verwendet, zusammen mit Berichten von Nutzern der App. In der Browser-Edition 0.17.1 haben wir den Befehl zum Importieren von .pst gewählt. MailCraft sagte, der Browser könne die Datei nicht importieren. Wir haben keine Datei ausgewählt und kein Konto verbunden.\n\nAbgesehen von der Geschwindigkeit stammen unsere Angaben zur Desktop-App von MailCraft aus ihrer Dokumentation. Die Beschreibungen des Builds der Mac-Edition und der Kopie des Browser-Postfachs (einschließlich gespeicherter Entwürfe und des Behaltens des vorhandenen Browser-Postfachs) stammen aus dem Quellcode von Agent-Native Desktop (öffentliche Desktop 0.2.2286), nicht aus Tests mit Live-Konten, und alle Screenshots und Clips von MailCraft zeigen synthetische Beispiel-Mail. Für Outlook haben wir Microsoft-Seiten verwendet, die bis zum 21. Dezember 2026 aufgezeichnet wurden. Für Outlook for Mac 16.118 haben wir die englischen Menübefehle und Kontoooptionen in den Dateien der App geprüft. Wir haben kein Postfach verbunden, keine Nachrichten gesendet und keine Räume gebucht. Berichte im Problemtracker von MailCraft selbst fließen nicht in eine Bewertung ein, weil Menschen dorthin gehen, wenn etwas kaputtgeht. Die Entwickler von MailCraft sind unabhängig von uns, aber wir haben die beiden Mods dafür erstellt. Die hier gezeigten Zitate aus GitHub-Issues sind in der Zählung der Nutzerberichte nicht enthalten."
+      "h": "7bc714bf108a",
+      "t": "Wir haben die Dokumentation, die Versionshinweise und die Liste bekannter Lücken von MailCraft verwendet, zusammen mit Berichten von Nutzern der App. In der Browser-Edition 0.17.1 haben wir den Befehl zum Importieren von .pst gewählt. MailCraft sagte, der Browser könne die Datei nicht importieren. Wir haben keine Datei ausgewählt und kein Konto verbunden.\n\nWir haben außerdem eine synthetische .pst-Datei mit zwei Nachrichten in dem über Agent-Native installierten MailCraft 0.19.0 auf einem Mac ausprobiert. Einen echten Outlook-Export haben wir nicht ausprobiert. Abgesehen von der Geschwindigkeit und Archivimporten stammen unsere Angaben zur Desktop-App von MailCraft aus ihrer Dokumentation. Die Beschreibungen des Builds der Mac-Edition und der Kopie des Browser-Postfachs (einschließlich gespeicherter Entwürfe und des Behaltens des vorhandenen Browser-Postfachs) stammen aus dem Quellcode von Agent-Native Desktop (öffentliche Desktop 0.2.2286), nicht aus Tests mit Live-Konten, und alle Screenshots und Clips von MailCraft zeigen synthetische Beispiel-Mail. Für Outlook haben wir Microsoft-Seiten verwendet, die bis zum 21. Dezember 2026 aufgezeichnet wurden. Für Outlook for Mac 16.118 haben wir die englischen Menübefehle und Kontoooptionen in den Dateien der App geprüft. Wir haben kein Postfach verbunden, keine Nachrichten gesendet und keine Räume gebucht. Berichte im Problemtracker von MailCraft selbst fließen nicht in eine Bewertung ein, weil Menschen dorthin gehen, wenn etwas kaputtgeht. Die Entwickler von MailCraft sind unabhängig von uns, aber wir haben die beiden Mods dafür erstellt. Die hier gezeigten Zitate aus GitHub-Issues sind in der Zählung der Nutzerberichte nicht enthalten."
     },
     "rev:mailcraft:desc": {
       "h": "9d5652d5aba0",
@@ -61,8 +61,8 @@
       "t": "**Vertrauter Arbeitsbereich des klassischen Outlook.** Ordner, Nachrichtenliste und Lesebereich sitzen nebeneinander, du kannst die Multifunktionsleiste auf eine Zeile verkleinern, und Calendar, Contacts und Tasks leben im selben Fenster."
     },
     "rev:mailcraft:v.good[1]": {
-      "h": "e3c2845f0d35",
-      "t": "**Schnelle lokale Suche.** Die Desktop-App von MailCraft hat unter Linux 100.000 erfundene Nachrichten in unter einer Sekunde sortiert und durchsucht, und ihr Befehlszeilenwerkzeug hat E-Mails aus einer Outlook-.pst-Testdatei importiert (zurück als .pst speichern kann sie nicht)."
+      "h": "49c6470d8aa1",
+      "t": "**Schnelle lokale Suche.** Die Desktop-App von MailCraft hat unter Linux 100.000 erfundene Nachrichten in unter einer Sekunde sortiert und durchsucht."
     },
     "rev:mailcraft:v.good[2]": {
       "h": "3d023cdf4ca2",
@@ -133,8 +133,8 @@
       "t": "Nur lokale Dateien"
     },
     "rev:mailcraft:compat.table.row[0].c[1]": {
-      "h": "b7db29a3c9e1",
-      "t": "Die Browser-Edition öffnet auf diesem Computer gespeicherte .eml- und .mbox-Maildateien. Sie **kann keine Verbindung zu einem Live-Posteingang herstellen, keine Mail senden oder empfangen** und keine .pst-Dateien öffnen; diese brauchen die Desktop-App."
+      "h": "d55b744976f5",
+      "t": "Die Browser-Edition öffnet auf diesem Computer gespeicherte .eml- und .mbox-Maildateien. Sie **kann keine Verbindung zu einem Live-Posteingang herstellen, keine Mail senden oder empfangen** und keine .pst-Dateien öffnen."
     },
     "rev:mailcraft:compat.table.row[1].c[0]": {
       "h": "0c023f63451d",
@@ -145,12 +145,12 @@
       "t": "Bestehende Browser-Nutzer behalten ihr Browser-Postfach und seine Mods unverändert. Nachdem du offene Entwürfe gespeichert und die Mac-Edition beendet hast, kopiert **Bring my mail** dein gespeichertes Browser-Postfach (einschließlich gespeicherter Entwürfe) in die Mac-Edition, bis zu 32 MB pro Postfach; frühere native Kopien bleiben umschaltbar."
     },
     "rev:mailcraft:compat.table.row[2].c[0]": {
-      "h": "f461cdc448dd",
-      "t": "In unserem Test nur per Befehlszeile"
+      "h": "3f304f2501a5",
+      "t": "Import hat unsere Datei abgelehnt"
     },
     "rev:mailcraft:compat.table.row[2].c[1]": {
-      "h": "460e7d197e2a",
-      "t": "In Version 0.19.0 auf einem Mac brachte die Auswahl einer .pst im Importfenster nichts ein. Das Befehlszeilenwerkzeug von MailCraft hat aus derselben Datei 7 Nachrichten hinzugefügt. MailCraft kann nicht wieder als .pst speichern."
+      "h": "e4b60d20bd3f",
+      "t": "Das über Agent-Native installierte MailCraft 0.19.0 hat unsere synthetische .pst auf einem Mac abgelehnt. Das separate Befehlszeilenwerkzeug hat in einem früheren Test E-Mails importiert. MailCraft kann nicht wieder als .pst speichern."
     },
     "rev:mailcraft:compat.table.row[3].c[0]": {
       "h": "7b6532014ad5",
@@ -165,8 +165,8 @@
       "t": "Kann ich ein altes Outlook-Archiv in MailCraft öffnen?"
     },
     "rev:mailcraft:story:old-mail.body": {
-      "h": "eca5f05110bb",
-      "t": "**Importieren Sie ein Outlook-.pst-Archiv über die Befehlszeile.** Die Browser-Version stoppte uns, bevor wir überhaupt eine Datei wählen konnten.\n\nAuf einem Mac übernahm das Importfenster von 0.19.0 nichts aus einer .pst, das Befehlszeilenwerkzeug importierte aber deren E-Mails. Laut MailCraft kann die App keine .ost-Dateien öffnen und keine neue .pst speichern."
+      "h": "97e63d7d0440",
+      "t": "**Behalten Sie Outlook für Ihr Archiv.** Das über Agent-Native installierte MailCraft 0.19.0 hat unsere synthetische .pst auf einem Mac abgelehnt. Das separate Befehlszeilenwerkzeug hat in einem früheren Test E-Mails importiert. Agent-Native installiert dieses Werkzeug nicht. Laut MailCraft kann die App keine .ost-Dateien öffnen und keine neue .pst speichern."
     },
     "rev:mailcraft:story:old-mail.img[0].alt": {
       "h": "7e23141b292b",
@@ -205,8 +205,8 @@
       "t": "Kann ich MailCraft und Outlook gleichzeitig verwenden?"
     },
     "rev:mailcraft:qa[1][1]": {
-      "h": "a68f4797e6ee",
-      "t": "**Ja, mit der Desktop-App von MailCraft.** Liegen Ihre E-Mails auf einem Server (Microsoft 365, Gmail), zeigen beide Apps dasselbe Postfach; eine importierte .pst-Datei ist eine separate Kopie, spätere Änderungen kommen nicht mit. In unserem Mac-Test von 0.19.0 hat nur das Befehlszeilenwerkzeug eine importiert."
+      "h": "443ca16d1835",
+      "t": "**Bei E-Mails auf einem Server können beide Apps dasselbe Postfach anzeigen.** Für alte Archive behalten Sie Outlook. Das über Agent-Native installierte MailCraft 0.19.0 hat unsere synthetische .pst auf einem Mac abgelehnt. Das separate Befehlszeilenwerkzeug hat in einem früheren Test E-Mails importiert."
     },
     "rev:mailcraft:qa[1][2]": {
       "h": "b9c83815329b",
@@ -397,8 +397,8 @@
       "t": "Outlook für Mac unterstützt S/MIME mit einem Zertifikat. Die Desktop-App von MailCraft kann E-Mails signieren und verschlüsseln. Dateien, die an eine verschlüsselte Nachricht angehängt sind, können Sie derzeit jedoch noch nicht öffnen oder speichern."
     },
     "rev:mailcraft:note:pst": {
-      "h": "dd82e3ea5f95",
-      "t": "Outlook für Mac bietet einen Importbefehl für Windows-.pst-Archive. Das Befehlszeilenwerkzeug von MailCraft importiert die E-Mails, aber das Mac-Importfenster übernahm in unserem Test von 0.19.0 nichts. Eine .pst speichern kann die App nicht. Die Browser-Version kann sie nicht importieren."
+      "h": "4025631b3002",
+      "t": "Outlook für Mac bietet einen Importbefehl für Windows-.pst-Archive. Das über Agent-Native installierte MailCraft 0.19.0 hat unsere synthetische .pst auf einem Mac abgelehnt. Das separate Befehlszeilenwerkzeug hat in einem früheren Test E-Mails importiert."
     },
     "rev:mailcraft:note:m365": {
       "h": "3ced2d55aa3e",
