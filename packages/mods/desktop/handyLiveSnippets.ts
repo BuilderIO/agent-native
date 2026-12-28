@@ -152,8 +152,9 @@ export async function liveSnippetState(
 
 /** Handy must be able to execute the hook, and the hook must be able to read snippets. */
 async function canRun(hook: string, config: string): Promise<boolean> {
-  if (!((await lstat(hook)).mode & 0o100)) return false;
   try {
+    if (!((await lstat(hook)).mode & 0o100)) return false;
+    if (!(await lstat(config)).isFile()) return false;
     const saved: unknown = JSON.parse(await readFile(config, "utf8"));
     // A hand edit that still works stays on.
     return (
@@ -166,13 +167,17 @@ async function canRun(hook: string, config: string): Promise<boolean> {
           !!s &&
           typeof s === "object" &&
           "phrase" in s &&
-          typeof s.phrase === "string",
-      )
+          typeof s.phrase === "string" &&
+          "value" in s &&
+          typeof s.value === "string",
+      ) &&
+      liveSnippetProblem(saved.snippets) === null
     );
   } catch (error) {
     if (error instanceof SyntaxError) return false;
-    missing(error);
-    return false;
+    const code = (error as NodeJS.ErrnoException).code;
+    if (code === "ENOENT" || code === "EACCES" || code === "EPERM") return false;
+    throw error;
   }
 }
 

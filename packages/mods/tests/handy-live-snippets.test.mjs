@@ -198,7 +198,14 @@ test("a hook that cannot work is reported, repaired or removed", async (t) => {
   assert.equal(await enableLiveSnippets(dir, snippets), "on");
   assert.equal(await liveSnippetState(dir), "on");
 
-  for (const edit of ["{", '{"snippets":5}', '{"snippets":[null]}']) {
+  for (const edit of [
+    "{",
+    '{"snippets":5}',
+    '{"snippets":[null]}',
+    '{"snippets":[]}',
+    '{"snippets":[{"phrase":"address"}]}',
+    '{"snippets":[{"phrase":"address","value":""}]}',
+  ]) {
     await writeFile(config, edit);
     assert.equal(await liveSnippetState(dir), "broken");
     assert.equal(await enableLiveSnippets(dir, snippets), "edited-snippets");
