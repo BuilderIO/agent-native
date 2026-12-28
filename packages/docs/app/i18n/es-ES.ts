@@ -4817,6 +4817,8 @@ const esES = {
     otherFilesCount:
       "{{passed}} de {{total}} archivos distintos · Solo apertura",
     fileCount: "{{passed}} de {{total}} archivos",
+    folderCopyCount:
+      "{{passed}} de {{total}} copias de carpetas coincidieron con las de Finder",
     saveProjectCount:
       "{{passed}} de {{total}} proyectos, solo fidelidad de guardado",
     openFormatCount:

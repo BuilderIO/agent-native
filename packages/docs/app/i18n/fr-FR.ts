@@ -4854,6 +4854,8 @@ const frFR = {
     otherFilesCount:
       "{{passed}} fichiers différents sur {{total}} · Ouverture uniquement",
     fileCount: "{{passed}} fichiers sur {{total}}",
+    folderCopyCount:
+      "{{passed}} copies de dossiers sur {{total}} étaient identiques à celles du Finder",
     saveProjectCount:
       "{{passed}} projets sur {{total}}, fidélité d’enregistrement uniquement",
     openFormatCount:

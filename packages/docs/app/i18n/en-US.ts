@@ -4726,6 +4726,7 @@ const enUS = {
     levelExtensions: "Extensions",
     levelSettings: "Settings",
     fileCount: "{{passed}} of {{total}} files",
+    folderCopyCount: "{{passed}} of {{total}} folder copies matched Finder",
     saveProjectCount: "{{passed}} of {{total}} projects, save fidelity only",
     openFormatCount: "{{passed}} of {{total}} · opening {{format}} files only",
     otherFormatCount:

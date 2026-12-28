@@ -770,7 +770,7 @@ export const fileSample = ({
   if (importChecks) return `${passed} of ${total} import checks`;
   if (otherFiles)
     return `${passed} of ${total} different ${format ? `${format} ` : ""}files, opening only`;
-  if (separate && sampleLabel) return `${passed} of ${total} ${sampleLabel}`;
+  if (sampleLabel) return `${passed} of ${total} ${sampleLabel}`;
   return instead
     ? openingOnly
       ? "Opening only · no import"

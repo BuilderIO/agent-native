@@ -4678,6 +4678,8 @@ const hiIN = {
     openingCount: "{{total}} में से {{passed}} फ़ाइलें · सिर्फ़ खोलना",
     otherFilesCount: "{{total}} अलग फ़ाइलों में से {{passed}} · सिर्फ़ खोलना",
     fileCount: "{{total}} में से {{passed}} फ़ाइलें",
+    folderCopyCount:
+      "फ़ोल्डर की {{total}} में से {{passed}} कॉपियाँ Finder की कॉपियों से मेल खाईं",
     saveProjectCount: "{{total}} में से {{passed}} प्रोजेक्ट, केवल सेव सटीकता",
     openFormatCount: "{{total}} में से {{passed}} · केवल {{format}} फ़ाइलें खोलना",
     otherFormatCount:

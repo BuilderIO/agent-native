@@ -1,5 +1,6 @@
 {
   "finder": {
+    "sampleLabel": "folder copies matched Finder",
     "label": "Folders that matched Finder’s copies",
     "total": 10,
     "passed": {

@@ -4799,6 +4799,8 @@ const ptBR = {
     otherFilesCount:
       "{{passed}} de {{total}} arquivos diferentes · Apenas abertura",
     fileCount: "{{passed}} de {{total}} arquivos",
+    folderCopyCount:
+      "{{passed}} de {{total}} cópias de pastas coincidiram com as do Finder",
     saveProjectCount:
       "{{passed}} de {{total}} projetos, apenas fidelidade ao salvar",
     openFormatCount:

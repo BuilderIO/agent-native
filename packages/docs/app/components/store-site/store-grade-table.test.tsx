@@ -2346,6 +2346,61 @@ it("names Firefox in the Chrome Quick take and counts bookmark imports", () => {
   }
 });
 
+it.each(DOCS_LOCALES)(
+  "keeps the folder copy scope in the compatibility cell, preview and panel in %s",
+  async (locale) => {
+    const guide = alternatives.find((g) => g.slug === "finder");
+    assert(guide);
+    const scores = guideScores(guide);
+    for (const [id, passed] of [
+      ["rustyfiles", "10"],
+      ["mucommander", "0"],
+    ] as const) {
+      const app = [
+        ...guide.apps,
+        ...(alternativesGuide("finder")?.outside ?? []),
+      ].find((a) => a.id === id);
+      assert(app, id);
+      const row = scores.rows.find((r) => r.id === app.id);
+      assert(row, id);
+      const product = appGrades(
+        app,
+        app.name,
+        row,
+        scores.fieldwork,
+        "reports-" + app.id,
+      );
+      const products = [product];
+      const messages = await loadDocsMessages(locale);
+      assert(messages);
+      const expected = messages.grades.folderCopyCount
+        .replace("{{passed}}", passed)
+        .replace("{{total}}", "10");
+      const panel = gradePanels({ product, products }).find(
+        (p) => p.label === "Compatibility",
+      )?.panel;
+      const view = testingRender(
+        <AgentNativeI18nProvider
+          catalog={docsI18nCatalog}
+          initialLocale={locale}
+          initialMessages={messages}
+        >
+          <GradeTable products={products} />
+          <PreviewGrades product={product} products={products} />
+          <section>{panel}</section>
+        </AgentNativeI18nProvider>,
+      );
+      expect(
+        view.getAllByText(expected).filter((el) => el.closest(".sr-only")),
+      ).toHaveLength(2);
+      expect(view.container.querySelector("section")?.textContent).toContain(
+        expected,
+      );
+      view.unmount();
+    }
+  },
+);
+
 it.each(DOCS_LOCALES.filter((locale) => locale !== "en-US"))(
   "keeps the localized save scope in the compatibility cell, preview and panel in %s",
   async (locale) => {

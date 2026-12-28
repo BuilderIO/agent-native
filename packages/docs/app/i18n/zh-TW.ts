@@ -4532,6 +4532,8 @@ const messages = {
     otherFilesCount:
       "另一組 {{total}} 個檔案中有 {{passed}} 個通過 · 僅測試開啟",
     fileCount: "{{total}} 個檔案中有 {{passed}} 個通過",
+    folderCopyCount:
+      "{{total}} 個檔案夾副本中有 {{passed}} 個與 Finder 的副本一致",
     saveProjectCount: "{{passed}}/{{total}} 個專案，僅測儲存保真度",
     openFormatCount: "{{passed}}/{{total}} · 僅測開啟 {{format}} 檔案",
     otherFormatCount: "{{passed}}/{{total}} 個不同的 {{format}} 檔案，僅測開啟",

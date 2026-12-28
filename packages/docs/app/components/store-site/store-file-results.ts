@@ -43,6 +43,7 @@ type FileResults = Partial<
           }
         >
       >;
+      sampleLabel?: string;
       bookmarks?: boolean;
       openingOnly?: boolean;
       importChecks?: Partial<Record<string, boolean>>;
@@ -98,6 +99,7 @@ export function fileGrade(
   return test && passed !== undefined
     ? {
         passed,
+        ...(test.sampleLabel && { sampleLabel: test.sampleLabel }),
         ...(test.bookmarks && { bookmarks: true }),
         ...(test.importChecks?.[app]
           ? { importChecks: true }
