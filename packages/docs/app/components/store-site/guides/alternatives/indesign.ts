@@ -185,7 +185,7 @@ export const indesignAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "If you’re used to InDesign, you’ll recognize the text frames and paragraph styles. In the version available here, we tried IDML but haven’t opened an .indd file.",
+          "If you’re used to InDesign, you’ll recognize the text frames and paragraph styles. On a Mac, the version available here opened an .indd template and kept our text edit in a DesignCraft copy. It had to substitute two fonts.",
         good: [
           "**You may be able to recover an old .indd layout without renewing InDesign.** We edited a headline in a flyer on Linux and reopened the DesignCraft copy with the change intact.",
           "**Text flows between frames.** When we added a line in one frame, the last line moved into the next.",
