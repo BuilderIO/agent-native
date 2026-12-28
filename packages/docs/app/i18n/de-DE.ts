@@ -4701,6 +4701,71 @@ const deDE = {
     roundOmitted: "mit einer ausgelassenen Runde",
     rangeTo: "bis",
   },
+  gradePreview: {
+    can: "Was {{app}} kann",
+    releases: "{{app}} hatte {{summary}}",
+    noReleases:
+      "Wir haben keine öffentliche Versionshistorie für {{app}} gefunden.",
+    tooFewMonths:
+      "Wir konnten nicht jeden Monat der Versionshistorie von {{app}} prüfen.",
+    noVersions:
+      "Wir haben keine datierten Versionshinweise für {{app}} gefunden.",
+    noMonth:
+      "{{app}} hat noch keinen vollständigen Monat mit Veröffentlichungen zur Prüfung.",
+    fewUpdates:
+      "{{app}} ist neu, und wir haben noch keine zwei Updates im Abstand von mindestens zwei Wochen bestätigt.",
+    changes:
+      "Änderungen am öffentlichen Code pro Monat, {{period}}, einschließlich automatischer Änderungen. ",
+    scale: "Alle Liniendiagramme verwenden dieselbe Skala. ",
+    line: "Das beeinflusst die Bewertung nicht.",
+    oneLine: "Die Linie beeinflusst die Bewertung nicht.",
+    month:
+      "Diese Zählung umfasst automatische Änderungen am öffentlichen Code. ",
+    half: "Teilweise Unterstützung oder ein Mod zählt als halb.",
+    share:
+      "Für eine Bewertung sind 3 Berichte aus erster Hand nötig. Weniger als 10 sind eine kleine Stichprobe. Gemischte Berichte zählen halb.",
+    noFeatures:
+      "Wir haben noch nicht genug Funktionen von {{app}} geprüft, um sie zu bewerten.",
+    noFiles: "{{app}} hat keine Dateibewertung.",
+    untested:
+      "Wir vergleichen die anderen mit {{app}}. Wir haben die Kopien, die sie speichert, noch nicht getestet, daher hat sie keine eigene Bewertung.",
+    tested: "Wir haben sie mit {{format}}-Dateien getestet.",
+    noTimes: "{{app}} hat keine Geschwindigkeitsbewertung.",
+    separateTimes:
+      "Die Geschwindigkeitsbewertung von {{app}} stammt aus einem separaten Test.",
+    separateWith:
+      "Die Zeit für {{app}} wurde in einem separaten Test mit {{others}} gemessen.",
+    times: "Wie lange jede Aufgabe gedauert hat",
+    faster: "Niedriger ist schneller.",
+    fewReports: "Für eine Bewertung sind 3 Berichte nötig.",
+    reports: "Was Leute über {{app}} sagen",
+    gone: "{{app}} ist nicht mehr verfügbar und hat daher keine Gesamtbewertung.",
+    goFeatures: "Funktionstabelle ansehen",
+    goCompatibility: "Dateitests ansehen",
+    goPerformance: "Geschwindigkeitstests ansehen",
+    goDevelopment: "Aktive Entwicklung ansehen",
+    goFeedback: "Lesen, was Leute sagen",
+    fileTestPhotoshop:
+      "{{passed}} von {{total}} veröffentlichten Vorlagen sahen in der App und nach dem Speichern erneut in Photoshop richtig aus.",
+    fileTestVsCode:
+      "{{passed}} von {{total}} gesuchten Erweiterungen waren verfügbar.",
+    importChecksSentence: "{{passed}} von {{total}} Importprüfungen.",
+    openingOnlySentence: "{{passed}} von {{total}} Dateien, nur Öffnen.",
+    fileSampleNote:
+      "Für eine Bewertung sind 10 Dateien mit eindeutigen Ergebnissen nötig. Kleine Stichproben sind weniger sicher.",
+    reportPositive: "positiv",
+    reportMixed: "gemischt",
+    reportNegative: "negativ",
+    feedbackShare: "{{total}} Berichte ({{pct}}% positiv)",
+    feedbackOneReport: "1 Bericht",
+    feedbackNoReports: "Noch keine öffentlichen Berichte",
+    commercialActive:
+      "Etabliertes kommerzielles Produkt, das noch regelmäßig aktualisiert wird.",
+    borderlineRange:
+      "Diese Bewertung ist grenzwertig. Die Punktzahl reicht von {{low}} bis {{high}}, wenn eine Runde ausgelassen wird.",
+    partlyTested:
+      "Bisher in {{done}} von {{total}} bewerteten Bereichen getestet.",
+  },
   col: {
     overall: "Gesamt",
     features: "Funktionen",

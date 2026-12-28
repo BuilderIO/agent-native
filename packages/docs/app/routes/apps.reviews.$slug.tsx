@@ -5,7 +5,10 @@ import {
   type MetaFunction,
 } from "react-router";
 
-import { DEFAULT_DOCS_LOCALE } from "../components/docs-locale";
+import {
+  DEFAULT_DOCS_LOCALE,
+  sitePathForLocale,
+} from "../components/docs-locale";
 import { reviewFor, reviewOriginal } from "../components/store-site/guides";
 import { makerWindows } from "../components/store-site/guides/maker-windows";
 import { searchTitles } from "../components/store-site/search-titles";
@@ -40,7 +43,10 @@ export function loader({
 export const meta: MetaFunction<typeof loader> = ({ loaderData }) => {
   if (!loaderData) return [{ name: "robots", content: "noindex" }];
   const { title, description, path, window, name } = loaderData.review;
-  const searchTitle = searchTitles[path] ?? title;
+  const searchTitle =
+    loaderData.locale === DEFAULT_DOCS_LOCALE
+      ? (searchTitles[path] ?? title)
+      : title;
   const url = SITE_URL + path;
   const useDefault = window && makerWindows.has(window.src);
   return withDefaultSocialImage([
@@ -63,7 +69,7 @@ export const meta: MetaFunction<typeof loader> = ({ loaderData }) => {
         "@type": "Article",
         headline: title,
         description,
-        url,
+        url: SITE_URL + sitePathForLocale(path, loaderData.locale),
         ...(window && {
           image: useDefault ? DEFAULT_SOCIAL_IMAGE : SITE_URL + window.src,
         }),

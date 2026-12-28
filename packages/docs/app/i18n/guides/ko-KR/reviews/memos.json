@@ -535,6 +535,10 @@
     "rev:memos:story:share-a-list.b[2].t[0]": {
       "h": "ca8922e6de56",
       "t": "Memos 사용자 한 명은 체크리스트를 공유한 사람들이 항목을 체크할 수 없었다고 전했습니다. 가족이 목록을 읽기만 하면 되는 경우에는 링크가 더 편리합니다. 링크는 하루, 일주일, 한 달 뒤에 만료되도록 설정할 수 있습니다."
+    },
+    "rev:memos:story:share-a-list.clip.alt": {
+      "h": "cc6d879e5ae2",
+      "t": "Memos는 가상의 Weekend camping pack list 체크리스트를 보여 주며 Share와 Manage share links를 열고 링크를 만들지 않은 채 링크 만료 메뉴에서 7 days를 선택합니다"
     }
   }
 }

@@ -749,8 +749,32 @@
       "t": "GitHub, 2026"
     },
     "cmp:pixelmator:speed[PhotoCraft]": {
-      "h": "d555a19bb504",
-      "t": "M4 Mac에서 604 MB 레이어 PSD 하나로 Compositor와 비교해 열기, PNG 내보내기, PSD 저장을 측정했습니다. PhotoCraft는 Pixelmator Pro에 사용한 더 큰 파일을 열 수 없어 직접 비교해 측정하지 않았습니다."
+      "h": "5b934bb12fde",
+      "t": "604 MB 레이어 PSD를 사용하는 M4 Mac에서 Compositor와 비교해 여는 시간, PNG 내보내기, PSD 저장을 측정했습니다. PhotoCraft는 본 Pixelmator Pro 테스트에서 더 큰 파일을 열지 못했습니다."
+    },
+    "cmp:pixelmator:add[0].scope": {
+      "h": "d29af73a8ecd",
+      "t": "M5 Mac 한 대에서 세 차례 테스트 · 2026년 12월 27일"
+    },
+    "cmp:pixelmator:add[0].summary": {
+      "h": "fc19d0952dd4",
+      "t": "PhotoCraft가 전체 PNG를 가장 빠르게 내보냈습니다. Compositor가 레이어 PSD를 가장 빠르게 저장했습니다. 이 결과는 본 등급과는 별개입니다."
+    },
+    "cmp:pixelmator:add[0].method": {
+      "h": "57e32749c31c",
+      "t": "메모리 48 GB를 갖춘 M5 Mac에서 macOS 27.2를 사용해 동일한 3개 레이어 PSD를 열었습니다. 여는 과정에는 다른 레이어를 선택하고 PhotoCraft의 메모리 안내를 확인하는 단계가 포함되었습니다. 저장 대화상자가 열린 시점부터 마지막 파일 변경까지의 작업을 측정했습니다. 저장된 PSD 9개 모두 이름이 지정된 3개 레이어와 함께 다시 열렸습니다."
+    },
+    "cmp:pixelmator:add[0].gn[Pixelmator Pro]": {
+      "h": "3fae2434e436",
+      "t": "이 등급은 무엇을 측정하느냐에 따라 달라집니다. Pixelmator Pro와 PhotoCraft는 저장 창이 열린 동안에도 계속 작동했고, 저희는 그 작업을 측정했습니다. 그 작업을 제외하면 Pixelmator Pro는 A (100)를 받고, Compositor (74.5)와 PhotoCraft (73.9)는 C를 받게 됩니다. 그 작업 중 사용자가 실제로 얼마나 기다려야 하는지는 알 수 없습니다."
+    },
+    "cmp:pixelmator:add[0].gn[Compositor]": {
+      "h": "3fae2434e436",
+      "t": "이 등급은 무엇을 측정하느냐에 따라 달라집니다. Pixelmator Pro와 PhotoCraft는 저장 창이 열린 동안에도 계속 작동했고, 저희는 그 작업을 측정했습니다. 그 작업을 제외하면 Pixelmator Pro는 A (100)를 받고, Compositor (74.5)와 PhotoCraft (73.9)는 C를 받게 됩니다. 그 작업 중 사용자가 실제로 얼마나 기다려야 하는지는 알 수 없습니다."
+    },
+    "cmp:pixelmator:add[0].gn[PhotoCraft]": {
+      "h": "3fae2434e436",
+      "t": "이 등급은 무엇을 측정하느냐에 따라 달라집니다. Pixelmator Pro와 PhotoCraft는 저장 창이 열린 동안에도 계속 작동했고, 저희는 그 작업을 측정했습니다. 그 작업을 제외하면 Pixelmator Pro는 A (100)를 받고, Compositor (74.5)와 PhotoCraft (73.9)는 C를 받게 됩니다. 그 작업 중 사용자가 실제로 얼마나 기다려야 하는지는 알 수 없습니다."
     }
   }
 }

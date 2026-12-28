@@ -409,8 +409,8 @@
       "t": "适合在 Mac、iPhone 或 iPad 上制作精美演讲"
     },
     "gr:reviews/openslide:Microsoft PowerPoint:Performance.s": {
-      "h": "c4ac2c64c60a",
-      "t": "在我们的 PowerPoint 试用中，三项任务里有两项太快，无法可靠计时。"
+      "h": "686c96351453",
+      "t": "我们只测试了在 PowerPoint 和 Open Slide 之间切换幻灯片的速度，这项操作太快，无法评分。PowerPoint 的速度评级见我们的 [PowerPoint 对比页面](/apps/alternatives/powerpoint/#performance)。"
     },
     "gr:reviews/openslide:Microsoft PowerPoint:Performance.st": {
       "h": "f83d298e6751",

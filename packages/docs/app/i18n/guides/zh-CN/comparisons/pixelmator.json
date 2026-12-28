@@ -749,8 +749,32 @@
       "t": "GitHub，2026"
     },
     "cmp:pixelmator:speed[PhotoCraft]": {
-      "h": "d555a19bb504",
-      "t": "我们在一台 M4 Mac 上用一份 604 MB 的分层 PSD 计时了打开、导出 PNG 和保存 PSD，并与 Compositor 对照。PhotoCraft 无法打开我们用于 Pixelmator Pro 的更大文件，所以我们没有直接对这两款应用计时。"
+      "h": "5b934bb12fde",
+      "t": "我们在 M4 Mac 上针对 Compositor 测试了一个 604 MB 的分层 PSD 文件，计时打开、PNG 导出和 PSD 保存。PhotoCraft 在 Pixelmator Pro 的主要测试中无法打开更大的文件。"
+    },
+    "cmp:pixelmator:add[0].scope": {
+      "h": "d29af73a8ecd",
+      "t": "在同一台 M5 Mac 上进行了三轮测试 · 2026年12月27日"
+    },
+    "cmp:pixelmator:add[0].summary": {
+      "h": "fc19d0952dd4",
+      "t": "PhotoCraft 导出完整 PNG 的速度最快。Compositor 保存分层 PSD 的速度最快。这些结果与主要评分分开计算。"
+    },
+    "cmp:pixelmator:add[0].method": {
+      "h": "57e32749c31c",
+      "t": "我们在配备 48 GB 内存并运行 macOS 27.2 的 M5 Mac 上打开了同一个三层 PSD。打开过程包括选择另一个图层，并确认 PhotoCraft 的内存提示。我们将从保存对话框到文件最后一次更改期间的工作纳入计时。所有九个已保存的 PSD 都能重新打开，包含各自的三个命名图层。"
+    },
+    "cmp:pixelmator:add[0].gn[Pixelmator Pro]": {
+      "h": "3fae2434e436",
+      "t": "这个评级取决于我们如何计算。Pixelmator Pro 和 PhotoCraft 在保存窗口打开期间仍在继续工作，而我们把这部分工作计入了计时。如果不计入，Pixelmator Pro 将获得 A (100)，Compositor (74.5) 和 PhotoCraft (73.9) 将获得 C。我们无法确定其中有多少工作是用户必须等待的。"
+    },
+    "cmp:pixelmator:add[0].gn[Compositor]": {
+      "h": "3fae2434e436",
+      "t": "这个评级取决于我们如何计算。Pixelmator Pro 和 PhotoCraft 在保存窗口打开期间仍在继续工作，而我们把这部分工作计入了计时。如果不计入，Pixelmator Pro 将获得 A (100)，Compositor (74.5) 和 PhotoCraft (73.9) 将获得 C。我们无法确定其中有多少工作是用户必须等待的。"
+    },
+    "cmp:pixelmator:add[0].gn[PhotoCraft]": {
+      "h": "3fae2434e436",
+      "t": "这个评级取决于我们如何计算。Pixelmator Pro 和 PhotoCraft 在保存窗口打开期间仍在继续工作，而我们把这部分工作计入了计时。如果不计入，Pixelmator Pro 将获得 A (100)，Compositor (74.5) 和 PhotoCraft (73.9) 将获得 C。我们无法确定其中有多少工作是用户必须等待的。"
     }
   }
 }

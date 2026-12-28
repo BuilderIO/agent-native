@@ -1,4 +1,10 @@
-import { clipSlide, drawdbEdit, drawdbSchema, drawdbExport } from "../clips";
+import {
+  clipSlide,
+  drawdbEdit,
+  drawdbSchema,
+  drawdbExport,
+  drawdbSql,
+} from "../clips";
 import { dbdiagramPerformance } from "../dbdiagram-performance";
 import type { AppGuide } from "../types";
 
@@ -168,6 +174,7 @@ export const drawdb: AppGuide = {
           ],
         },
       ],
+      clip: drawdbSql,
       credit: [
         {
           text: "The SQLite report",

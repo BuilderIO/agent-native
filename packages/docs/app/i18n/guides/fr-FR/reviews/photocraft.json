@@ -113,8 +113,8 @@
       "t": "Photoshop a supprimé l’arrière-plan autour du hibou en un seul clic"
     },
     "rev:photocraft:perf": {
-      "h": "562314cf48bf",
-      "t": "**Compositor a exporté un PNG pleine taille en environ la moitié du temps** de PhotoCraft sur le même Mac. Compositor a aussi ouvert et enregistré un PSD en calques plus vite, de moins d’une demi-seconde par tâche."
+      "h": "30db4e5f5a13",
+      "t": "**Compositor a ouvert un PSD de 604 MB et exporté un PNG pleine taille en environ la moitié du temps** que PhotoCraft a mis sur le même Mac. Il a aussi enregistré un PSD en couches plus rapidement, d’environ un tiers de seconde."
     },
     "rev:photocraft:method[0][0]": {
       "h": "8eb67fccb978",

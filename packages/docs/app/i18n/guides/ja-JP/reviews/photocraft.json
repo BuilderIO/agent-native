@@ -113,8 +113,8 @@
       "t": "Photoshop はフクロウの周りの背景を 1 回のクリックで除去した"
     },
     "rev:photocraft:perf": {
-      "h": "562314cf48bf",
-      "t": "**Compositor は同じ Mac で PhotoCraft がかかった時間の約半分でフルサイズ PNG をエクスポートしました。** Compositor はレイヤー付き PSD の開く処理と保存も速く、タスクあたり半秒未満の差でした。"
+      "h": "30db4e5f5a13",
+      "t": "**Compositor は 604 MB の PSD を開き、フルサイズの PNG を書き出すのにかかった時間が PhotoCraft の約半分だった**。同じ Mac で比較したもので、レイヤー付き PSD の保存も約3分の1秒ほど速かった。"
     },
     "rev:photocraft:method[0][0]": {
       "h": "8eb67fccb978",

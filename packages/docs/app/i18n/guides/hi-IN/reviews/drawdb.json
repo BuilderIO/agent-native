@@ -583,6 +583,10 @@
     "rev:drawdb:story:share.clip.alt": {
       "h": "a531c3f8988c",
       "t": "drawDB में Export as मेनू एक उड़ानों के डेटाबेस के लिए DBML विकल्प खोलता है।"
+    },
+    "rev:drawdb:story:sql.clip.alt": {
+      "h": "56caf2e9145a",
+      "t": "drawDB वेब एडिटर एक काल्पनिक PostgreSQL फ़ाइल आयात करता है जिसमें तीन तालिकाएँ और एक व्यू है, बिना किसी चेतावनी के Tables (3), Views (0) और Problems 0 दिखाता है, फिर सब साफ़ करके खाली कैनवास पर लौट आता है"
     }
   }
 }

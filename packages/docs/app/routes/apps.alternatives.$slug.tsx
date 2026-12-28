@@ -49,6 +49,7 @@ import {
   pageOrders,
   localizedSpeed,
 } from "../lib/store-report.server";
+import { localizedTaskLabels } from "../lib/task-labels.server";
 import { SITE_URL, storeSocialImageMeta, withDefaultSocialImage } from "../seo";
 
 export async function loader({
@@ -213,6 +214,10 @@ export async function loader({
     ),
     featureNames: localized.featureNames,
     appendixNames: localized.appendixNames,
+    taskLabels: localizedTaskLabels(locale, [
+      localizedFieldwork?.trial,
+      ...(localizedFieldwork?.additionalTrials ?? []),
+    ]),
     separateTests: report?.fieldwork?.trial
       ? separateTests(
           report.fieldwork.trial,

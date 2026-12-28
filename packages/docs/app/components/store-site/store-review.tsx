@@ -103,8 +103,10 @@ export function StoreReview({
   related,
   original: localizedOriginal,
   questions: localizedQuestions,
+  taskLabels,
 }: ReturnType<typeof reviewReport> & {
   translatedSpeedNotes?: string[];
+  taskLabels?: Record<string, string> | undefined;
   original?: ReturnType<typeof reviewOriginal>;
   questions?: ReturnType<
     typeof import("./store-comparison-questions").questionsFor
@@ -299,7 +301,10 @@ export function StoreReview({
                   trials: panelTrials,
                   reports: feedbackFor({ feedback }, product.listed),
                   results: [score],
-                  taskLabels: original.performance?.shortLabels,
+                  taskLabels: {
+                    ...taskLabels,
+                    ...original.performance?.shortLabels,
+                  },
                 }))
             }
           />
