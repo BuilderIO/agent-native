@@ -4559,9 +4559,12 @@ const zhCN = {
     separateFileTest: "这项单独测试不计入综合评级或排名。",
     quickTake: "快速结论",
     bookmarkCount: "{{total}} 个书签中有 {{passed}} 个通过",
-    importAfterEffectsHyperFrames: "HyperFrames 无法打开 After Effects 项目 (.aep)。",
-    importPremiereProFilmCraft: "FilmCraft 网页版不支持 Premiere Pro 项目 (.prproj)。",
-    importPremiereProKdenlive: "Mac 上的 Kdenlive 不支持直接打开 Premiere Pro 项目文件 (.prproj)。",
+    importAfterEffectsHyperFrames:
+      "HyperFrames 无法打开 After Effects 项目 (.aep)。",
+    importPremiereProFilmCraft:
+      "FilmCraft 网页版不支持 Premiere Pro 项目 (.prproj)。",
+    importPremiereProKdenlive:
+      "Mac 上的 Kdenlive 不支持直接打开 Premiere Pro 项目文件 (.prproj)。",
     importPremiereProShotcut: "此应用无法打开 Premiere Pro 项目。",
     importCapcutFilmCraft: "FilmCraft 网页版无法打开 CapCut 项目。",
     importCapcutKdenlive: "Kdenlive 无法将 CapCut 项目作为可编辑时间线打开。",
@@ -4570,12 +4573,16 @@ const zhCN = {
     importTldrawExcalidraw: "此应用无法打开 tldraw 文件。",
     importPowerpointOpenSlide: "此应用无法打开 PowerPoint 文件。",
     importOmnigraffleExcalidraw: "此应用无法打开 OmniGraffle 文件。",
-    importOmnigraffleGraphvizOnline: "此应用无法打开 OmniGraffle 文件，因为编辑器需要 DOT 文本。我们尝试的两份 .graffle 文件均提示语法错误。",
+    importOmnigraffleGraphvizOnline:
+      "此应用无法打开 OmniGraffle 文件，因为编辑器需要 DOT 文本。我们尝试的两份 .graffle 文件均提示语法错误。",
     importAbletonLiveopenDAW: "此应用无法打开 Ableton Live Sets。",
-    importSubstance3dDesignerMaterialMaker: "此应用无法打开 Substance 3D Designer 项目。",
+    importSubstance3dDesignerMaterialMaker:
+      "此应用无法打开 Substance 3D Designer 项目。",
     importAppleNotesMemos: "Memos 无法导入 Apple Notes Markdown 文件。",
-    importGmailAgentNativeMail: "Agent-Native Mail 无法打开邮件文件 (.eml 或 .mbox)。",
-    importTodoistSuperProductivity: "Agent-Native 中的 Super Productivity 无法导入 Todoist CSV 文件或打开 Todoist 导入工具。制作方的 Mac 应用导入了我们的任务并保留了它们的日期。",
+    importGmailAgentNativeMail:
+      "Agent-Native Mail 无法打开邮件文件 (.eml 或 .mbox)。",
+    importTodoistSuperProductivity:
+      "Agent-Native 中的 Super Productivity 无法导入 Todoist CSV 文件或打开 Todoist 导入工具。制作方的 Mac 应用导入了我们的任务并保留了它们的日期。",
     importAmplitudeUmami: "Umami 无法导入 Amplitude 事件。",
     notYetGraded: "尚未评分",
     noLongerAvailable: "不再提供",

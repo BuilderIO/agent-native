@@ -4772,24 +4772,36 @@ const koKR = {
       "이 별도 테스트는 종합 등급이나 순위에 반영되지 않습니다.",
     quickTake: "핵심 요약",
     bookmarkCount: "북마크 {{total}}개 중 {{passed}}개",
-    importAfterEffectsHyperFrames: "HyperFrames는 After Effects 프로젝트(.aep)를 열 수 없습니다.",
-    importPremiereProFilmCraft: "FilmCraft 웹 에디션은 Premiere Pro 프로젝트(.prproj)를 지원하지 않습니다.",
-    importPremiereProKdenlive: "Mac용 Kdenlive는 Premiere Pro 프로젝트 파일(.prproj)을 직접 여는 기능을 지원하지 않습니다.",
+    importAfterEffectsHyperFrames:
+      "HyperFrames는 After Effects 프로젝트(.aep)를 열 수 없습니다.",
+    importPremiereProFilmCraft:
+      "FilmCraft 웹 에디션은 Premiere Pro 프로젝트(.prproj)를 지원하지 않습니다.",
+    importPremiereProKdenlive:
+      "Mac용 Kdenlive는 Premiere Pro 프로젝트 파일(.prproj)을 직접 여는 기능을 지원하지 않습니다.",
     importPremiereProShotcut: "이 앱은 Premiere Pro 프로젝트를 열 수 없습니다.",
-    importCapcutFilmCraft: "FilmCraft 웹 에디션은 CapCut 프로젝트를 열 수 없습니다.",
-    importCapcutKdenlive: "Kdenlive는 CapCut 프로젝트를 편집 가능한 타임라인으로 열 수 없습니다.",
+    importCapcutFilmCraft:
+      "FilmCraft 웹 에디션은 CapCut 프로젝트를 열 수 없습니다.",
+    importCapcutKdenlive:
+      "Kdenlive는 CapCut 프로젝트를 편집 가능한 타임라인으로 열 수 없습니다.",
     importCapcutShotcut: "이 앱은 CapCut 프로젝트를 열 수 없습니다.",
-    importFinalCutProKdenlive: "이 앱은 Final Cut Pro 프로젝트를 열 수 없습니다.",
+    importFinalCutProKdenlive:
+      "이 앱은 Final Cut Pro 프로젝트를 열 수 없습니다.",
     importTldrawExcalidraw: "이 앱은 tldraw 파일을 열 수 없습니다.",
     importPowerpointOpenSlide: "이 앱은 PowerPoint 파일을 열 수 없습니다.",
     importOmnigraffleExcalidraw: "이 앱은 OmniGraffle 파일을 열 수 없습니다.",
-    importOmnigraffleGraphvizOnline: "이 앱은 편집기가 DOT 텍스트를 요구하므로 OmniGraffle 파일을 열 수 없습니다. 시도한 .graffle 파일 두 개 모두 구문 오류가 발생했습니다.",
+    importOmnigraffleGraphvizOnline:
+      "이 앱은 편집기가 DOT 텍스트를 요구하므로 OmniGraffle 파일을 열 수 없습니다. 시도한 .graffle 파일 두 개 모두 구문 오류가 발생했습니다.",
     importAbletonLiveopenDAW: "이 앱은 Ableton Live Sets를 열 수 없습니다.",
-    importSubstance3dDesignerMaterialMaker: "이 앱은 Substance 3D Designer 프로젝트를 열 수 없습니다.",
-    importAppleNotesMemos: "Memos는 Apple Notes Markdown 파일을 가져올 수 없습니다.",
-    importGmailAgentNativeMail: "Agent-Native Mail에는 메일 파일(.eml 또는 .mbox)을 여는 방법이 없습니다.",
-    importTodoistSuperProductivity: "Agent-Native의 Super Productivity는 Todoist CSV 파일을 가져오거나 Todoist 가져오기 도구를 열 수 없습니다. 제작사의 Mac 앱은 작업을 가져오고 날짜를 유지했습니다.",
-    importAmplitudeUmami: "Umami에는 Amplitude 이벤트를 가져오는 방법이 없습니다.",
+    importSubstance3dDesignerMaterialMaker:
+      "이 앱은 Substance 3D Designer 프로젝트를 열 수 없습니다.",
+    importAppleNotesMemos:
+      "Memos는 Apple Notes Markdown 파일을 가져올 수 없습니다.",
+    importGmailAgentNativeMail:
+      "Agent-Native Mail에는 메일 파일(.eml 또는 .mbox)을 여는 방법이 없습니다.",
+    importTodoistSuperProductivity:
+      "Agent-Native의 Super Productivity는 Todoist CSV 파일을 가져오거나 Todoist 가져오기 도구를 열 수 없습니다. 제작사의 Mac 앱은 작업을 가져오고 날짜를 유지했습니다.",
+    importAmplitudeUmami:
+      "Umami에는 Amplitude 이벤트를 가져오는 방법이 없습니다.",
     notYetGraded: "아직 등급 없음",
     noLongerAvailable: "더 이상 사용할 수 없음",
     doesNotApply: "해당 없음",

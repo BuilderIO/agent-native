@@ -4725,24 +4725,34 @@ const hiIN = {
     separateFileTest: "यह अलग परीक्षण समग्र ग्रेड या रैंकिंग में नहीं गिना जाता।",
     quickTake: "संक्षिप्त निष्कर्ष",
     bookmarkCount: "{{total}} में से {{passed}} बुकमार्क",
-    importAfterEffectsHyperFrames: "HyperFrames, After Effects प्रोजेक्ट (.aep) नहीं खोल सकता।",
-    importPremiereProFilmCraft: "FilmCraft का वेब संस्करण Premiere Pro प्रोजेक्ट (.prproj) का समर्थन नहीं करता।",
-    importPremiereProKdenlive: "Mac पर Kdenlive सीधे Premiere Pro प्रोजेक्ट फ़ाइलें (.prproj) खोलने का समर्थन नहीं करता।",
+    importAfterEffectsHyperFrames:
+      "HyperFrames, After Effects प्रोजेक्ट (.aep) नहीं खोल सकता।",
+    importPremiereProFilmCraft:
+      "FilmCraft का वेब संस्करण Premiere Pro प्रोजेक्ट (.prproj) का समर्थन नहीं करता।",
+    importPremiereProKdenlive:
+      "Mac पर Kdenlive सीधे Premiere Pro प्रोजेक्ट फ़ाइलें (.prproj) खोलने का समर्थन नहीं करता।",
     importPremiereProShotcut: "यह ऐप Premiere Pro प्रोजेक्ट नहीं खोल सकता।",
     importCapcutFilmCraft: "FilmCraft का वेब संस्करण CapCut प्रोजेक्ट नहीं खोल सकता।",
-    importCapcutKdenlive: "Kdenlive, CapCut प्रोजेक्ट को संपादन योग्य टाइमलाइन के रूप में नहीं खोल सकता।",
+    importCapcutKdenlive:
+      "Kdenlive, CapCut प्रोजेक्ट को संपादन योग्य टाइमलाइन के रूप में नहीं खोल सकता।",
     importCapcutShotcut: "यह ऐप CapCut प्रोजेक्ट नहीं खोल सकता।",
     importFinalCutProKdenlive: "यह ऐप Final Cut Pro प्रोजेक्ट नहीं खोल सकता।",
     importTldrawExcalidraw: "यह ऐप tldraw फ़ाइलें नहीं खोल सकता।",
     importPowerpointOpenSlide: "यह ऐप PowerPoint फ़ाइलें नहीं खोल सकता।",
     importOmnigraffleExcalidraw: "यह ऐप OmniGraffle फ़ाइलें नहीं खोल सकता।",
-    importOmnigraffleGraphvizOnline: "यह ऐप OmniGraffle फ़ाइलें नहीं खोल सकता क्योंकि एडिटर DOT टेक्स्ट की अपेक्षा करता है। हमारे द्वारा आज़माई गई दोनों .graffle फ़ाइलों ने सिंटैक्स एरर दिया।",
+    importOmnigraffleGraphvizOnline:
+      "यह ऐप OmniGraffle फ़ाइलें नहीं खोल सकता क्योंकि एडिटर DOT टेक्स्ट की अपेक्षा करता है। हमारे द्वारा आज़माई गई दोनों .graffle फ़ाइलों ने सिंटैक्स एरर दिया।",
     importAbletonLiveopenDAW: "यह ऐप Ableton Live Sets नहीं खोल सकता।",
-    importSubstance3dDesignerMaterialMaker: "यह ऐप Substance 3D Designer प्रोजेक्ट नहीं खोल सकता।",
-    importAppleNotesMemos: "Memos, Apple Notes Markdown फ़ाइलें इंपोर्ट नहीं कर सकता।",
-    importGmailAgentNativeMail: "Agent-Native Mail में मेल फ़ाइलें (.eml या .mbox) खोलने का कोई तरीका नहीं है।",
-    importTodoistSuperProductivity: "Agent-Native में Super Productivity, Todoist CSV फ़ाइलें इंपोर्ट नहीं कर सकता या Todoist इंपोर्टर नहीं खोल सकता। निर्माता के Mac ऐप ने हमारे कार्यों को इंपोर्ट किया और उनकी तारीखें बनाए रखीं।",
-    importAmplitudeUmami: "Umami में Amplitude इवेंट्स इंपोर्ट करने का कोई तरीका नहीं है।",
+    importSubstance3dDesignerMaterialMaker:
+      "यह ऐप Substance 3D Designer प्रोजेक्ट नहीं खोल सकता।",
+    importAppleNotesMemos:
+      "Memos, Apple Notes Markdown फ़ाइलें इंपोर्ट नहीं कर सकता।",
+    importGmailAgentNativeMail:
+      "Agent-Native Mail में मेल फ़ाइलें (.eml या .mbox) खोलने का कोई तरीका नहीं है।",
+    importTodoistSuperProductivity:
+      "Agent-Native में Super Productivity, Todoist CSV फ़ाइलें इंपोर्ट नहीं कर सकता या Todoist इंपोर्टर नहीं खोल सकता। निर्माता के Mac ऐप ने हमारे कार्यों को इंपोर्ट किया और उनकी तारीखें बनाए रखीं।",
+    importAmplitudeUmami:
+      "Umami में Amplitude इवेंट्स इंपोर्ट करने का कोई तरीका नहीं है।",
     notYetGraded: "अभी ग्रेड नहीं दिया गया",
     noLongerAvailable: "अब उपलब्ध नहीं",
     doesNotApply: "लागू नहीं होता",
