@@ -672,11 +672,13 @@ it("shows separate file grades without changing Overall or file-only rankings", 
   const chats = fileGrade("chatgpt", "Open WebUI");
   assert(chats);
   expect(fileSample(chats)).toBe("10 of 10 chats, JSON import only");
-  // oracle-change: the parser-only sample was replaced by a real import, shown with no letter.
-  expect(fileGrade("amplitude", "PostHog")).toMatchObject({
-    passed: 0,
-    total: 0,
-  });
+  // oracle-change: Each imported event had one wrong OS version, outside the 248 passing checks.
+  const imported = fileGrade("amplitude", "PostHog");
+  assert(imported);
+  expect(imported.passed).toBe(10 + 5 + 248);
+  expect(imported.total).toBe(imported.passed + 10);
+  expect(fileSample(imported)).toBe("263 of 273 import checks");
+  expect(imported.detail).toContain("OS version");
   expect(fileGrade("dbdiagram-io", "drawDB")).toMatchObject({
     passed: 2,
     total: 16,

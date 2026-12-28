@@ -4571,6 +4571,9 @@ const koKR = {
     scoreBreakdown: "{{app}} 현재 점수 산출 방식",
     gradeWeight: "등급의 {{n}}%",
     scoreWeight: "점수의 {{n}}%",
+    importChecks: "가져오기 검사 {{total}}개 중 {{passed}}개 통과",
+    amplitudeImport:
+      "PostHog는 이벤트 10개와 사용자 5명을 모두 가져오고 속성 검사 248개를 통과했지만, 이벤트 10개 모두 방문자 대신 가져오기 도구의 운영체제 버전을 표시했습니다.",
     openingCount: "파일 {{total}}개 중 {{passed}}개 · 열기만 테스트",
     otherFilesCount: "다른 파일 {{total}}개 중 {{passed}}개 · 열기만 테스트",
     fileCount: "파일 {{total}}개 중 {{passed}}개",

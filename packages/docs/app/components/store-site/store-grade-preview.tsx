@@ -787,16 +787,19 @@ export function gradePanels({
               : compatibility?.total
                 ? [
                     (
-                      (compatibility.openingOnly
-                        ? "{{passed}} of {{total}} files, opening only."
-                        : fileTests[row?.slug ?? ""]) ??
+                      (compatibility.importChecks
+                        ? "{{passed}} of {{total}} import checks."
+                        : compatibility.openingOnly
+                          ? "{{passed}} of {{total}} files, opening only."
+                          : fileTests[row?.slug ?? ""]) ??
                       compatibility.label + ": {{passed}} of {{total}}."
                     )
                       .replace("{{passed}}", String(compatibility.passed))
                       .replace("{{total}}", String(compatibility.total)),
                     tested && copy.tested.replace("{{format}}", tested),
                     compatibility.detail,
-                    "A grade needs 10 files with clear results. Small samples are less certain.",
+                    !compatibility.importChecks &&
+                      "A grade needs 10 files with clear results. Small samples are less certain.",
                   ]
                     .filter(Boolean)
                     .join(" ")

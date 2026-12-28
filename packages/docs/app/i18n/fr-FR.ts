@@ -4705,6 +4705,9 @@ const frFR = {
     scoreBreakdown: "Comment est calculé pour l’instant le score de {{app}}",
     gradeWeight: "{{n}} % de la note",
     scoreWeight: "{{n}} % du score",
+    importChecks: "{{passed}} contrôles sur {{total}} à l’importation",
+    amplitudeImport:
+      "PostHog a importé les 10 événements et les 5 utilisateurs et réussi 248 contrôles de propriétés, mais les 10 événements indiquaient la version du système d’exploitation de l’importateur au lieu de celle du visiteur.",
     openingCount: "{{passed}} fichiers sur {{total}} · Ouverture uniquement",
     otherFilesCount:
       "{{passed}} fichiers différents sur {{total}} · Ouverture uniquement",

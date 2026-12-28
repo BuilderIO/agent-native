@@ -4531,6 +4531,9 @@ const hiIN = {
     scoreBreakdown: "अभी तक {{app}} का स्कोर कैसे बनता है",
     gradeWeight: "ग्रेड का {{n}}%",
     scoreWeight: "स्कोर का {{n}}%",
+    importChecks: "इंपोर्ट की {{total}} में से {{passed}} जाँचें सफल",
+    amplitudeImport:
+      "PostHog ने सभी 10 इवेंट और 5 उपयोगकर्ता इंपोर्ट किए और प्रॉपर्टी की 248 जाँचें पास कीं, लेकिन सभी 10 इवेंट में विज़िटर के बजाय इंपोर्ट टूल के ऑपरेटिंग सिस्टम का वर्शन दिखा।",
     openingCount: "{{total}} में से {{passed}} फ़ाइलें · सिर्फ़ खोलना",
     otherFilesCount: "{{total}} अलग फ़ाइलों में से {{passed}} · सिर्फ़ खोलना",
     fileCount: "{{total}} में से {{passed}} फ़ाइलें",

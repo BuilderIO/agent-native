@@ -4683,6 +4683,9 @@ const deDE = {
       "So setzt sich der aktuelle Punktestand von {{app}} zusammen",
     gradeWeight: "{{n}} % der Note",
     scoreWeight: "{{n}} % der Punktzahl",
+    importChecks: "{{passed}} von {{total}} Importprüfungen",
+    amplitudeImport:
+      "PostHog importierte alle 10 Ereignisse und 5 Nutzer und bestand 248 Eigenschaftsprüfungen, aber bei allen 10 Ereignissen stand die Betriebssystemversion des Importprogramms statt der des Besuchers.",
     openingCount: "{{passed}} von {{total}} Dateien · Nur Öffnen",
     otherFilesCount: "{{passed}} von {{total}} anderen Dateien · Nur Öffnen",
     fileCount: "{{passed}} von {{total}} Dateien",
