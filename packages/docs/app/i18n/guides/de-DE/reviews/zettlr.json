@@ -113,8 +113,8 @@
       "t": "**Zettlr schnitt auf einem Mac den größten Teil eines Buchs weit schneller aus und speicherte ihn als MarkText oder Typora.** Das ganze Buch speicherte es schneller als Typora, aber langsamer als MarkText als PDF, und öffnete es fast so schnell wie Typora."
     },
     "rev:zettlr:method[0][0]": {
-      "h": "e0f24061c343",
-      "t": "Wir haben Zettlr 4.11.1 im Dezember 2026 auf einem Mac und unter Linux (Debian 13) verwendet. Auf dem Mac haben wir einen Leitfaden mit vier Kapiteln geöffnet, durchsucht und das Exportfenster angesehen. Unter Linux ließen sich in Zettlr 3 von 18 Dateien korrekt öffnen. Typora selbst öffnete 7 davon korrekt."
+      "h": "c5f3f48396d4",
+      "t": "Wir haben Zettlr 4.11.1 im Dezember 2026 auf einem Mac und unter Linux (Debian 13) verwendet. Zettlr 4.11.1 auf dem Mac exportierte vier Kapitel der Reihe nach ohne Account in eine HTML-Datei. Zwei Zitierschlüssel wurden zu (Nair 2025) und (Park 2024), mit beiden Quellen im Literaturverzeichnis. Wir haben die Bibliotheksdatei von Hand im CSL JSON-Format von Zotero geschrieben. Wir haben sie nicht aus Zotero exportiert. Unter Linux ließen sich in Zettlr 3 von 18 Dateien korrekt öffnen. Typora selbst öffnete 7 davon korrekt."
     },
     "rev:zettlr:method[1][0]": {
       "h": "b168687e489c",
@@ -377,12 +377,12 @@
       "t": "Flathub, 2025"
     },
     "rev:zettlr:note:citations": {
-      "h": "dd263e30ba6f",
-      "t": "In Zettlr speicherst du deine Zotero-Bibliothek zuerst in einer Datei. Typora hat keine integrierte Zotero-Funktion. Das kostenlose Add-on typora-plugin-zotero soll Typora mit Zotero verbinden. Dafür brauchst du ein separates Plugin-System und das Zotero-Plugin Better BibTeX. Beides musst du manuell einrichten. Wir haben es nicht ausprobiert."
+      "h": "56d89301c86f",
+      "t": "Wähle in Zettlr unter Settings > Citations eine CSL JSON-Bibliothek aus, um Zitate und ein Literaturverzeichnis in deinen Export einzubinden. Typora hat keine integrierte Zotero-Funktion. Das kostenlose Add-on typora-plugin-zotero soll Typora mit Zotero verbinden. Dafür brauchst du ein separates Plugin-System und das Zotero-Plugin Better BibTeX. Beides musst du manuell einrichten. Wir haben es nicht ausprobiert."
     },
     "rev:zettlr:note:one-document": {
-      "h": "b8dd968844a4",
-      "t": "In Zettlr kann ein Ordner zu einem Projekt werden. Nutzerinnen und Nutzer haben sich das für Typora gewünscht. Die Anfrage ist noch offen."
+      "h": "bfb6039b4870",
+      "t": "Wählen Sie in Zettlr Enable Project für den Ordner, bringen Sie die Kapitel in Reihenfolge und wählen Sie unter Profiles ein Format. Exportieren Sie das Projekt für ein einzelnes Dokument. File > Export speichert nur das aktuelle Kapitel. Nutzerinnen und Nutzer haben sich das für Typora gewünscht. Die Anfrage ist noch offen."
     },
     "rev:zettlr:note:daily-count": {
       "h": "3fe8896b317c",

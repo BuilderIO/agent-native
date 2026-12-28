@@ -105,8 +105,8 @@
       "t": "Die 20 Aufnahmen sind fünfsekündige Ausschnitte aus einer öffentlichen Sammlung für die Forschung zur Geräuscherkennung. Alle 20 Aufnahmen, die wir in der Webversion bearbeitet haben, ließen sich in Audition mit den erhaltenen Änderungen öffnen."
     },
     "rev:soundcraft:method[1][0]": {
-      "h": "c1968d36ea26",
-      "t": "Auf einem Mac haben wir sechs Clips mit der Stimme einer Sprecherin und drei Musikstücke gemischt. Die separaten Sprach- und Musikdateien haben wir mit dem Befehlszeilen-Tool von SoundCraft erstellt. Sie entsprachen dem Mix vor der Anhebung der Lautstärke."
+      "h": "84ad46e497ef",
+      "t": "Mit installiertem Surge XT haben wir SoundCraft 0.21.0 in Agent-Native neu geladen. Die VST3- und CLAP-Listen waren beide leer. Auf einem Mac haben wir sechs Clips mit der Stimme einer Sprecherin und drei Musikstücke gemischt. Die separaten Sprach- und Musikdateien haben wir mit dem Befehlszeilen-Tool von SoundCraft erstellt. Sie entsprachen dem Mix vor der Anhebung der Lautstärke."
     },
     "rev:soundcraft:method[2][0]": {
       "h": "46be9d89b39b",
@@ -301,8 +301,8 @@
       "t": "Kann SoundCraft meine Plug-ins ausführen?"
     },
     "rev:soundcraft:qa[2][1]": {
-      "h": "a5809452470c",
-      "t": "**Die Desktop-App von der eigenen Website führt Unterstützung für VST3, CLAP und Audio Units auf.** Wir haben dort oder in der Agent-Native-Version keine Plug-ins ausprobiert."
+      "h": "d157cb48baf6",
+      "t": "**Behalten Sie Audition, wenn Sie auf Plug-ins angewiesen sind.** SoundCraft in Agent-Native listete keine VST3- oder CLAP-Plug-ins auf. Der Hersteller führt VST3, CLAP und Audio Units für seine separate Desktop-App auf."
     },
     "rev:soundcraft:qa[2][2]": {
       "h": "c9ba9fa8ea83",

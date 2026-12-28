@@ -105,8 +105,8 @@
       "t": "Les 20 enregistrements sont des extraits de cinq secondes issus d’une collection publique créée pour la recherche sur la reconnaissance sonore. Les 20 enregistrements modifiés dans sa version web se sont ouverts dans Audition avec les modifications intactes."
     },
     "rev:soundcraft:method[1][0]": {
-      "h": "c1968d36ea26",
-      "t": "Sur Mac, nous avons mixé six clips de la voix d’une personne narratrice avec trois morceaux de musique. Nous avons créé les fichiers séparés de voix et de musique avec l’outil en ligne de commande de SoundCraft. Ils correspondaient au mixage avant que nous en augmentions le niveau sonore."
+      "h": "84ad46e497ef",
+      "t": "Avec Surge XT installé, nous avons rechargé SoundCraft 0.21.0 dans Agent-Native. Ses listes VST3 et CLAP étaient toutes deux vides. Sur Mac, nous avons mixé six clips de la voix d’une personne narratrice avec trois morceaux de musique. Nous avons créé les fichiers séparés de voix et de musique avec l’outil en ligne de commande de SoundCraft. Ils correspondaient au mixage avant que nous en augmentions le niveau sonore."
     },
     "rev:soundcraft:method[2][0]": {
       "h": "46be9d89b39b",
@@ -301,8 +301,8 @@
       "t": "SoundCraft peut-il utiliser mes plug-ins ?"
     },
     "rev:soundcraft:qa[2][1]": {
-      "h": "a5809452470c",
-      "t": "**L'application de bureau disponible sur son propre site répertorie la prise en charge de VST3, CLAP et Audio Units.** Nous n'avons essayé aucun module enfichable là-bas ni dans la version Agent-Native."
+      "h": "d157cb48baf6",
+      "t": "**Gardez Audition si vous dépendez des plug-ins.** SoundCraft dans Agent-Native n'affichait aucun plug-in VST3 ou CLAP. L'éditeur mentionne VST3, CLAP et Audio Units pour son application de bureau distincte."
     },
     "rev:soundcraft:qa[2][2]": {
       "h": "c9ba9fa8ea83",
