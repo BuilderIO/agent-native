@@ -115,8 +115,9 @@ export const autocad: GuideData = {
       {
         id: "dimension-styles",
         name: "Dimension styles",
-        values: ["verified", "verified", "missing", "missing"],
-        note: "AutoCAD and CADCraft both save named dimension styles. QCAD lists dimension styles as a Professional feature. LibreCAD sets dimension size, units and precision for the whole drawing, without named styles to switch between.",
+        values: ["verified", "verified", "partial", "partial"],
+        tested: [2, 3],
+        note: "AutoCAD and CADCraft save named dimension styles. In LibreCAD and QCAD Community on a Mac, changing the text height updated dimensions across the drawing. Neither lets you switch between named styles.",
         sources: [
           "https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-Core/files/GUID-5469B348-3425-41C6-9CEC-F267BF6CCCA2.htm",
           "https://github.com/storytold/cadcraft/blob/v0.22.1/crates/ui-egui/src/managers/dimstyle.rs",

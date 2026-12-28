@@ -133,7 +133,7 @@ export const outlook: GuideData = {
         name: "Open old Outlook data files (.pst)",
         values: ["verified", "missing", "partial"],
         tested: [1],
-        note: "Outlook for Mac can import a Windows .pst archive. MailCraft 0.19.0 from the Store rejected our synthetic .pst on a Mac. The separate command-line tool imported mail in an earlier test. Thunderbird needs Outlook on the same Windows PC.",
+        note: "Outlook for Mac can import a Windows .pst archive. MailCraft 0.19.0 installed through Agent-Native rejected our synthetic .pst on a Mac. The separate command-line tool imported mail in an earlier test. Thunderbird needs Outlook on the same Windows PC.",
         sources: [
           "#scoring",
           "https://github.com/UCSLabs/mailcraft/blob/v0.17.1/docs/file-format-parity.md?plain=1#L17",
@@ -241,7 +241,7 @@ export const outlook: GuideData = {
     ],
     [
       "Can I bring my old Outlook mail to MailCraft?",
-      "**Keep Outlook for your archives.** MailCraft 0.19.0 from the Store rejected our synthetic .pst on a Mac. The separate command-line tool imported mail in an earlier test.",
+      "**Keep Outlook for your archives.** MailCraft 0.19.0 installed through Agent-Native rejected our synthetic .pst on a Mac. The separate command-line tool imported mail in an earlier test.",
       "What MailCraft can import",
       "https://github.com/UCSLabs/mailcraft",
     ],
@@ -271,7 +271,7 @@ export const outlook: GuideData = {
     ],
   ],
   takeaway:
-    "**Try Thunderbird first** if you want a free mail and calendar app for several accounts.\n\n**Try MailCraft’s desktop app** if you miss classic Outlook, and keep Outlook while you do. Keep your original .pst files. The Store version couldn’t import ours.\n\nStay with Outlook if your employer won’t approve another mail app.",
+    "**Try Thunderbird first** if you want a free mail and calendar app for several accounts.\n\n**Try MailCraft’s desktop app** if you miss classic Outlook, and keep Outlook while you do. Keep your original .pst files. The version Agent-Native installs couldn’t import ours.\n\nStay with Outlook if your employer won’t approve another mail app.",
   method:
-    "We compared Microsoft’s help pages with MailCraft’s documentation, release notes and list of known gaps. For Outlook for Mac 16.118, we checked the English menu commands and account choices in the app’s files. We didn’t connect a mailbox, send messages or book rooms. In the browser edition, 0.17.1, we chose the .pst import command. MailCraft said the browser couldn’t import the file. We didn’t select a file or connect an account. On a Mac we also tried importing a synthetic .pst with two messages into MailCraft 0.19.0 from the Store. We didn’t try an archive created by Outlook. We relied on documentation and user reports for sign-in, sending mail and arranging meetings. Thunderbird’s answers come from its makers’ code in the current stable release. For the pictures, we opened Thunderbird 153.9, its long-term release, on Linux with made-up mail and events. We didn’t connect an account or test its features there. The feature comparison doesn’t cover searching mail or attaching files.",
+    "We compared Microsoft’s help pages with MailCraft’s documentation, release notes and list of known gaps. For Outlook for Mac 16.118, we checked the English menu commands and account choices in the app’s files. We didn’t connect a mailbox, send messages or book rooms. In the browser edition, 0.17.1, we chose the .pst import command. MailCraft said the browser couldn’t import the file. We didn’t select a file or connect an account. On a Mac we also tried importing a synthetic .pst with two messages into MailCraft 0.19.0 installed through Agent-Native. We didn’t try an archive created by Outlook. We relied on documentation and user reports for sign-in, sending mail and arranging meetings. Thunderbird’s answers come from its makers’ code in the current stable release. For the pictures, we opened Thunderbird 153.9, its long-term release, on Linux with made-up mail and events. We didn’t connect an account or test its features there. The feature comparison doesn’t cover searching mail or attaching files.",
 };
