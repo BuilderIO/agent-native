@@ -1028,6 +1028,14 @@ export const svgeditLimitsPrint: StudyClip = {
   alt: "SVG-Edit 7.5.0 loopback with a red logo rectangle on the canvas where the Export dialog opens showing PNG image type and Quality 100, then Escape closes the dialog back to the canvas",
 };
 
+export const openclawSkills: StudyClip = {
+  src: "/store-preview/guides/openclaw/openclaw-skills.mp4?v=d5bec1bcea",
+  poster: "/store-preview/guides/openclaw/openclaw-skills.webp?v=42b207a628",
+  width: 1280,
+  height: 800,
+  alt: "Linux terminal in a fictional demo workspace where cat shows the demo-notes SKILL.md file and openclaw skills info demo-notes recognizes the skill locally with nothing executed, then clear returns to the clean prompt",
+};
+
 export const opencodeMention: StudyClip = {
   src: "/store-preview/apps/opencode-clip.mp4?v=9904c87007",
   poster: "/store-preview/apps/opencode-clip.webp?v=4b7d8391cb",

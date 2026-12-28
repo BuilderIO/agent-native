@@ -675,6 +675,10 @@
     "rev:openclaw:perf": {
       "h": "890dd7b9a819",
       "t": "كان Manus أسرع في إدخال النص في مربع رسائل سطح المكتب. وكان OpenClaw أسرع في تبديل الشاشات. ولم نقس سرعة إجابة أي من المساعدين."
+    },
+    "rev:openclaw:story:skills.clip.alt": {
+      "h": "42cbd0053570",
+      "t": "طرفية Linux في مساحة عمل تجريبية خيالية حيث يُظهر cat ملف demo-notes SKILL.md ويتعرف openclaw skills info demo-notes على المهارة محليًا دون تنفيذ شيء، ثم يعيد clear الموجه النظيف"
     }
   }
 }

@@ -675,6 +675,10 @@
     "rev:openclaw:perf": {
       "h": "890dd7b9a819",
       "t": "Manus はデスクトップのメッセージ ボックスでより速くテキストを入力しました。OpenClaw はより速く画面を切り替えました。どちらのアシスタントがより速く答えるかは測定していません。"
+    },
+    "rev:openclaw:story:skills.clip.alt": {
+      "h": "42cbd0053570",
+      "t": "架空のデモワークスペースにおける Linux ターミナルで、cat が demo-notes SKILL.md ファイルを表示し、openclaw skills info demo-notes が何も実行せずスキルをローカルで認識し、clear でクリーンなプロンプトに戻ります"
     }
   }
 }
