@@ -35,14 +35,14 @@ const apps: Record<Id, [string, string, string, string]> = {
   openpencil: [
     "OpenPencil",
     "icons/openpencil.svg",
-    "One person found it **a good fit for everyday Figma work**.",
-    "Another noticed **lag while sketching**.",
+    "**Familiar tools for everyday Figma work.**",
+    "**Smoother sketching.** Drawing can lag.",
   ],
   photocraft: [
     "PhotoCraft",
     "icons/photocraft.png",
     "Photoshop users felt at home with **PhotoCraft’s controls**. Several praised its speed.",
-    "People wanted **smoother brush strokes**. Some reported lag, and one saw sharp corners on curves. Another found subject selection too clumsy to make the switch.",
+    "People wanted **smoother brush strokes** and easier subject selection. They reported lag and sharp corners on curves.",
   ],
   photoshop: [
     "Photoshop",
@@ -66,7 +66,7 @@ const apps: Record<Id, [string, string, string, string]> = {
     "Miro",
     "brands/miro.png",
     "**Live collaboration** helped more people join workshops.",
-    "One user found a growing board **hard to manage**.",
+    "**Easier navigation** as boards grow.",
   ],
   mermaid: [
     "Mermaid",
@@ -184,13 +184,11 @@ export function currentReports<T extends Reports>(
     return {
       ...item,
       ...rest,
-      sources: sources.map(
-        (source): Source => ({
-          ...source,
-          counts: triple(source.counts, name),
-          ...("finalCheck" in rest && { finalCheck: rest.finalCheck === true }),
-        }),
-      ),
+      sources: sources.map((source): Source => ({
+        ...source,
+        counts: triple(source.counts, name),
+        ...("finalCheck" in rest && { finalCheck: rest.finalCheck === true }),
+      })),
       searched: true,
       href: undefined,
     };

@@ -212,8 +212,8 @@ export const appflowy: AppGuide = {
   reports: [
     {
       name: "Notion",
-      love: "**Working together.** One person finds Notion’s collaboration tools “really powerful”.",
-      miss: "**An easier way around.** One person finds Notion clunky to move through once pages sit under other pages.",
+      love: "**Working together** in a shared workspace.",
+      miss: "**Easier navigation** through nested pages.",
       quotes: [
         {
           text: "The collaborative components feel really powerful.",

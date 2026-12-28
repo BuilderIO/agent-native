@@ -292,8 +292,8 @@ export const calendar: AppGuide = {
   reports: [
     {
       name: "Google Calendar",
-      love: "**Sharing a calendar.** One person says a shared Google Calendar “works way better” than what they used before. Another says their family “lives by Google calendar” for school and sports schedules.",
-      miss: "**Syncing with Outlook and traveling across time zones.** One person says syncing Outlook and Google Calendar over HTTP is “completely unreliable”. Another ran into “Two double-scheduling fiascos” while scheduling out of town.",
+      love: "**Sharing calendars** with other people.",
+      miss: "**Reliable Outlook sync** and fewer problems when traveling across time zones.",
       quotes: [
         {
           text: "Now we use a shared Google calendar, which works way better than prior solutions.",

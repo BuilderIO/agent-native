@@ -265,7 +265,7 @@ export const materialcraft: AppGuide = {
   reports: [
     {
       name: "MaterialCraft",
-      miss: "One user reported that **some noise patterns fail at larger sizes**.",
+      miss: "**Noise patterns that work at larger sizes.**",
       quotes: [
         {
           emphasis: "fail at higher scales",

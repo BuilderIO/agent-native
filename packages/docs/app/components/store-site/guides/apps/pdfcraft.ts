@@ -333,7 +333,7 @@ export const pdfcraft: AppGuide = {
   reports: [
     {
       name: "PdfCraft",
-      love: "Fans like **getting away from the subscription**. One has already cancelled Acrobat.",
+      love: "**An alternative to paying for Acrobat** every month.",
       miss: "People miss **printing they can count on and sharp text**. These complaints come from PdfCraft’s public issue list, where people go when something breaks.",
       quotes: [
         {

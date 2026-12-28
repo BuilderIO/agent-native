@@ -293,7 +293,7 @@ export const freecad: AppGuide = {
     {
       name: "SOLIDWORKS",
       love: "A carefully built SOLIDWORKS model can follow a single change in a sketch.",
-      miss: "One user reports **crashes, lost work** and trouble keeping file versions straight.",
+      miss: "**Fewer crashes and better file version management** to prevent lost work.",
       quotes: [
         {
           text: "Then you just change a value (sketch dimension or global constant), hit rebuild, and everything regenerates fairly reliably.",
@@ -311,8 +311,8 @@ export const freecad: AppGuide = {
     },
     {
       name: "FreeCAD",
-      love: "One user found FreeCAD **easier to use** after the 1.0 update. Another found editing as reliable as in SOLIDWORKS or Onshape.",
-      miss: "One user preferred working in SOLIDWORKS. Another reported **unexpected crashes** in FreeCAD.",
+      love: "**Easier, more reliable editing** after updates.",
+      miss: "**More stable editing** and a workflow closer to SOLIDWORKS.",
       quotes: [
         {
           text: "It so far has suited all my needs as well as being significantly easier to use than the pre 1.0 versions.",

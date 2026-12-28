@@ -369,8 +369,8 @@ export const word: GuideData = {
   feedback: [
     {
       name: "Microsoft Word",
-      love: "**Seeing a co-editor’s changes live.** One person likes that every change appears as it’s made.",
-      miss: "**Moving pictures without the guesswork.** One person has used Word nearly all their life and still can’t say what the rules are.",
+      love: "**Seeing coauthors’ edits** as they happen.",
+      miss: "**Moving pictures** without disrupting the rest of the page.",
       quotes: [
         {
           text: "You can see every change that your co-editors make as they make it. You can work on one file on two different devices at the same time. That is the kind of sync that I’d like.",
@@ -388,8 +388,8 @@ export const word: GuideData = {
     },
     {
       name: "WordCraft",
-      love: "One person says WordCraft **hasn’t crashed on them** and estimates it already has 90% of the features.",
-      miss: "One Mac user says WordCraft **crashed** when they changed a line of text to a heading.",
+      love: "**A broad range of editing tools.** Reports on stability are mixed.",
+      miss: "**More reliable formatting.** Changing text to a heading has triggered a crash on Mac.",
       quotes: [
         {
           text: "hasn't crashed on me and has 90% of the features already there.",
@@ -413,8 +413,8 @@ export const word: GuideData = {
     },
     {
       name: "LibreOffice Writer",
-      love: "Two people praise LibreOffice Writer for **long work**: one for a novel, one for a whole dissertation. Another **trades files with Word users** and rarely has a problem.",
-      miss: "Several people had trouble **exchanging files with Word**. One says their Word files still look different in LibreOffice. A small family business switched back because its documents came out misaligned. The Mac App Store copy costs $8.99. The download on LibreOffice’s own site is free.",
+      love: "**Long documents**, from novels to dissertations. Some writers also exchange files with Word users without trouble.",
+      miss: "**Consistent formatting** when moving documents between Writer and Word.",
       quotes: [
         {
           text: "Writing a novel in Writer is a pleasure.",
@@ -446,7 +446,7 @@ export const word: GuideData = {
     {
       name: "ONLYOFFICE Document Editor",
       love: "People like **how it handles Word files** and how they can write together.",
-      miss: "One person left after **losing several days of work** a few years ago.",
+      miss: "**Protection against lost work.** An older report describes losing several days of edits.",
       quotes: [
         {
           text: 'I edit things like "my resume" in both word and onlyoffice and see no formatting differences.',
@@ -470,7 +470,7 @@ export const word: GuideData = {
     },
     {
       name: "GenOffice Docs",
-      miss: "One reader saw **headers and footers shift** when converting older .doc files to .docx.",
+      miss: "**Headers and footers that stay put** when converting older .doc files to .docx.",
       quotes: [
         {
           text: "the conversion frequently breaks the layout (table widths, page setup, fonts, headers/footers drift)",

@@ -265,8 +265,8 @@ export const zettlr: AppGuide = {
   reports: [
     {
       name: "Zettlr",
-      love: "**Writing a thesis.** One person used Zettlr for an entire master’s thesis. Another switched from Typora and liked that Zettlr is free and open source.",
-      miss: "**Keeping open files up to date.** One person reports crashes when another program changes an open file. One using the Linux Flatpak needed another tool to open folders outside Documents.",
+      love: "**Long academic projects**, especially theses, in a free, open-source editor.",
+      miss: "**Keeping files up to date** without crashing when another program edits them. Opening folders can also take extra steps on Linux.",
       quotes: [
         {
           text: "I was using Typora, but now I use Zettlr. It's free for every desktop platform and open source.",

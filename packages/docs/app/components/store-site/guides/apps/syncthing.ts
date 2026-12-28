@@ -327,7 +327,7 @@ export const syncthing: AppGuide = {
   reports: [
     {
       name: "Syncthing",
-      love: "**One person reports years of trouble-free use.** Another found syncing easy.",
+      love: "**Simple folder syncing** that can run for years without trouble.",
       miss: "**A device that’s always on**, and less to sort out when edits to the same note conflict.",
       quotes: [
         {

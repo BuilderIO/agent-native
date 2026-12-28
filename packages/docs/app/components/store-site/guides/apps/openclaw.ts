@@ -433,8 +433,8 @@ export const openclaw: AppGuide = {
   reports: [
     {
       name: "Manus",
-      love: "Exploring ideas and deep research. One user calls it “a superior agent for RESEARCH”.",
-      miss: "Unpredictable credit costs and uneven conclusions. One person says it “ends up being expensive”, and another found its research conclusions “strange to say the least at times”.",
+      love: "**Exploring ideas and researching a topic in depth.**",
+      miss: "**More predictable credit costs** and more dependable conclusions.",
       quotes: [
         {
           text: "It is a superior agent for RESEARCH. To use it for other purposes is wasting its strength.",
@@ -458,8 +458,8 @@ export const openclaw: AppGuide = {
     },
     {
       name: "OpenClaw",
-      love: "Small daily chores and a memory they own. One person runs to-do lists and vocabulary practice for “about 25¢ per week”, and another says they have been “pretty happy about it” after a month.\n\nAnother likes keeping its memory in version control where they can read and edit it.",
-      miss: "Reliability, tinkering and token burn. One person says “it seems to fall apart when you give it any real work”, and another calls balancing model cost and intelligence “exhausting”.\n\nOf a first day with an expensive model, another says “it costs me ~$500”.",
+      love: "**Daily planning and personal memory** that stays under the user’s control.",
+      miss: "**More reliable results** without constant adjustments or high model costs.",
       quotes: [
         {
           text: "now it uses about 25¢ per week",
