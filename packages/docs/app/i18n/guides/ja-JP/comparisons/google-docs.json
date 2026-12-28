@@ -1068,10 +1068,6 @@
       "h": "1e0b67abd4af",
       "t": "Chrome で、単語を3,599回置き換える作業、元に戻す操作、Word ファイルのダウンロードについて Google Docs と WordCraft を計測しました。Google Docs はオンラインで動作し、WordCraft は Mac 上で実行しました。"
     },
-    "cmp:google-docs:trial.gn[WordCraft]": {
-      "h": "5bdae82e0883",
-      "t": "WordCraft は Google Docs とのこのテストで A を獲得しました。表に示しているのは Microsoft Word とのテストでの評価です。"
-    },
     "cmp:google-docs:add[0].scope": {
       "h": "d63962c323e7",
       "t": "各作業3回の中央値 · Mac · 2026年12月27日"

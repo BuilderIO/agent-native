@@ -12,8 +12,6 @@ export const googleDocsTrial: Trial = {
   gradeNotes: {
     "Google Docs":
       "We timed Google Docs against WordCraft in Chrome on replacing a word 3,599 times, undoing it and downloading a Word file. Google Docs worked online and WordCraft ran on the Mac.",
-    WordCraft:
-      "WordCraft earned an A in this test against Google Docs. The table shows its grade from our test with Microsoft Word.",
   },
   summary,
   method:

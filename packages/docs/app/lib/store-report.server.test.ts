@@ -339,10 +339,8 @@ it("grades MarkText, Typora and Zettlr from one Mac test on every page", () => {
   const gmailGuide = alternatives.find(({ slug }) => slug === "gmail");
   assert.isDefined(docsGuide);
   assert.isDefined(gmailGuide);
-  expect(performance(guideScores(docsGuide).rows, "WordCraft")).toBeCloseTo(
-    82.63,
-    1,
-  );
+  // oracle-change: The Google Docs page now takes WordCraft’s grade from its test against Google Docs.
+  expect(performance(guideScores(docsGuide).rows, "WordCraft")).toBe(100);
   expect(performance(guideScores(gmailGuide).rows, "Thunderbird")).toBeCloseTo(
     12.87,
     1,

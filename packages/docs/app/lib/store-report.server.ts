@@ -327,12 +327,6 @@ function sharedSpeed(slug: string, name: string, reviewId?: string) {
       source: "vs-code",
       note: "VS Code (OSS) has its speed grade from our December 24 test. It wasn’t in the test with Cursor.",
     };
-  // Awaiting a job: paste was dropped from the test with Google Docs.
-  if (slug === "google-docs" && name === "WordCraft")
-    return {
-      source: "word",
-      note: "This speed letter comes from our test with Microsoft Word, alongside LibreOffice Writer and ONLYOFFICE. In our separate test against Google Docs, WordCraft earned an A.",
-    };
   if (slug === "final-cut-pro" && name === "Shotcut")
     return {
       source: "capcut",

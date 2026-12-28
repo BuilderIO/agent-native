@@ -1068,10 +1068,6 @@
       "h": "1e0b67abd4af",
       "t": "Chrome에서 단어를 3,599번 바꾸고, 되돌리고, Word 파일을 다운로드하는 작업을 놓고 Google Docs와 WordCraft의 시간을 쟀습니다. Google Docs는 온라인으로 작업했고 WordCraft는 Mac에서 실행됐습니다."
     },
-    "cmp:google-docs:trial.gn[WordCraft]": {
-      "h": "5bdae82e0883",
-      "t": "WordCraft는 Google Docs와의 이 테스트에서 A 등급을 받았습니다. 표에는 Microsoft Word와의 테스트에서 받은 등급이 나와 있습니다."
-    },
     "cmp:google-docs:add[0].scope": {
       "h": "d63962c323e7",
       "t": "작업별 3회 측정의 중앙값 · Mac · 2026년 12월 27일"
